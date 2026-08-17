@@ -1,0 +1,42 @@
+name: Agent Governance
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  agent-governance:
+    name: agent-governance
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Enable package manager
+        run: corepack enable
+
+      - name: Confirm package manager
+        run: pnpm --version
+
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate Agent governance schemas and policies
+        run: pnpm validate:agent-governance
+
+      - name: Validate controlled work items and independent evidence declarations
+        run: pnpm validate:work-items
+
+      - name: Run repository verification
+        run: pnpm verify

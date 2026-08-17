@@ -1,0 +1,136 @@
+import { createHash } from "node:crypto";
+import { describe, expect, it, vi } from "vitest";
+import type { AppError } from "../errors.js";
+import type { SaveEncounterNoteDraftInput } from "../ports/encounter-note-repository.js";
+import {
+  PostgresEncounterNoteRepository,
+  type SqlExecutor,
+  type TransactionalSqlExecutor,
+} from "./encounter-note-repository.js";
+
+const baseInput: SaveEncounterNoteDraftInput = {
+  context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+  encounterId: "encounter-1",
+  patientId: "patient-1",
+  authorId: "dev-clinician-1",
+  idempotencyKey: "note-request-1",
+  correlationId: "correlation-1",
+  draft: { subjective: "咳嗽两天" },
+};
+
+function contentHash(input: SaveEncounterNoteDraftInput): string {
+  return createHash("sha256")
+    .update(
+      JSON.stringify({
+        subjective: input.draft.subjective ?? null,
+        objective: input.draft.objective ?? null,
+        assessment: input.draft.assessment ?? null,
+        plan: input.draft.plan ?? null,
+      }),
+    )
+    .digest("hex");
+}
+
+function row(overrides: Record<string, unknown> = {}) {
+  return {
+    id: "8faa5868-e2ad-4e1a-95b9-85c6f4e0c101",
+    encounter_id: "encounter-1",
+    patient_id: "patient-1",
+    status: "draft",
+    version: 1,
+    author_id: "dev-clinician-1",
+    subjective: "咳嗽两天",
+    objective: null,
+    assessment: null,
+    plan: null,
+    content_hash: contentHash(baseInput),
+    idempotency_key_hash: "a".repeat(64),
+    last_correlation_id: "correlation-1",
+    created_at: new Date("2026-08-17T00:00:00.000Z"),
+    updated_at: new Date("2026-08-17T00:00:00.000Z"),
+    ...overrides,
+  };
+}
+
+function database(
+  responses: Array<{ rows: unknown[] }>,
+): TransactionalSqlExecutor & { query: ReturnType<typeof vi.fn> } {
+  const query = vi.fn();
+  for (const response of responses) query.mockResolvedValueOnce(response);
+  return { query, transaction: async (work) => work({ query } as SqlExecutor) };
+}
+
+describe("PostgresEncounterNoteRepository", () => {
+  it("creates a draft and records an audit event that contains no clinical text", async () => {
+    const db = database([
+      { rows: [] },
+      { rows: [] },
+      { rows: [row()] },
+      { rows: [] },
+    ]);
+    const repository = new PostgresEncounterNoteRepository(db);
+
+    await expect(repository.saveDraft(baseInput)).resolves.toMatchObject({
+      status: "draft",
+      version: 1,
+    });
+    expect(db.query).toHaveBeenCalledTimes(4);
+    const auditSql = db.query.mock.calls[3]?.[0] as string;
+    const auditValues = db.query.mock.calls[3]?.[1] as unknown[];
+    expect(auditSql).toContain("clinical_audit_event");
+    expect(auditValues).not.toContain("咳嗽两天");
+    expect(auditValues).toContain(contentHash(baseInput));
+  });
+
+  it("returns the original result for an identical idempotency replay without a second audit event", async () => {
+    const db = database([{ rows: [row()] }]);
+    const repository = new PostgresEncounterNoteRepository(db);
+
+    await expect(repository.saveDraft(baseInput)).resolves.toMatchObject({
+      id: row().id,
+      version: 1,
+    });
+    expect(db.query).toHaveBeenCalledTimes(1);
+  });
+
+  it("refuses a reused idempotency key with a different clinical payload", async () => {
+    const db = database([{ rows: [row()] }]);
+    const repository = new PostgresEncounterNoteRepository(db);
+
+    await expect(
+      repository.saveDraft({ ...baseInput, draft: { subjective: "发热三天" } }),
+    ).rejects.toMatchObject<AppError>({
+      code: "IDEMPOTENCY_KEY_REUSED",
+      statusCode: 409,
+    });
+  });
+
+  it("requires the exact current version before updating an existing draft", async () => {
+    const existing = row({ version: 2 });
+    const withoutVersionRepository = new PostgresEncounterNoteRepository(
+      database([{ rows: [] }, { rows: [existing] }]),
+    );
+    const staleVersionRepository = new PostgresEncounterNoteRepository(
+      database([{ rows: [] }, { rows: [existing] }]),
+    );
+
+    await expect(
+      withoutVersionRepository.saveDraft({
+        ...baseInput,
+        draft: { subjective: "咳嗽好转" },
+      }),
+    ).rejects.toMatchObject<AppError>({
+      code: "NOTE_VERSION_REQUIRED",
+      statusCode: 409,
+    });
+    await expect(
+      staleVersionRepository.saveDraft({
+        ...baseInput,
+        draft: { subjective: "咳嗽好转", expectedVersion: 1 },
+      }),
+    ).rejects.toMatchObject<AppError>({
+      code: "NOTE_VERSION_CONFLICT",
+      statusCode: 409,
+    });
+  });
+});

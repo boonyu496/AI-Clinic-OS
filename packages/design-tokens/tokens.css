@@ -1,0 +1,58 @@
+:root {
+  color-scheme: light;
+
+  --clinic-font-sans:
+    "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+
+  --clinic-color-primary-600: #176b6d;
+  --clinic-color-primary-500: #1f7a7c;
+  --clinic-color-primary-100: #dff2f1;
+  --clinic-color-primary-50: #f1f9f8;
+
+  --clinic-color-text-primary: #172126;
+  --clinic-color-text-secondary: #526067;
+  --clinic-color-text-muted: #7a878d;
+  --clinic-color-border: #dde3e6;
+  --clinic-color-background: #f6f8f9;
+  --clinic-color-surface: #ffffff;
+  --clinic-color-surface-subtle: #f9fbfb;
+
+  --clinic-color-success: #1f7a4d;
+  --clinic-color-warning: #a76a12;
+  --clinic-color-danger: #b43a3a;
+  --clinic-color-info: #356ea8;
+
+  --clinic-color-ai-background: #f4f1fa;
+  --clinic-color-ai-border: #ded5f0;
+
+  --clinic-space-1: 4px;
+  --clinic-space-2: 8px;
+  --clinic-space-3: 12px;
+  --clinic-space-4: 16px;
+  --clinic-space-5: 20px;
+  --clinic-space-6: 24px;
+  --clinic-space-8: 32px;
+  --clinic-space-10: 40px;
+  --clinic-space-12: 48px;
+
+  --clinic-radius-control: 8px;
+  --clinic-radius-card: 12px;
+  --clinic-radius-overlay: 16px;
+  --clinic-radius-pill: 999px;
+
+  --clinic-font-size-caption: 12px;
+  --clinic-line-height-caption: 18px;
+  --clinic-font-size-body: 14px;
+  --clinic-line-height-body: 22px;
+  --clinic-font-size-body-large: 16px;
+  --clinic-line-height-body-large: 24px;
+  --clinic-font-size-section: 18px;
+  --clinic-line-height-section: 26px;
+  --clinic-font-size-title: 24px;
+  --clinic-line-height-title: 32px;
+  --clinic-font-size-display: 28px;
+  --clinic-line-height-display: 36px;
+
+  --clinic-shadow-overlay: 0 16px 48px rgb(23 33 38 / 16%);
+  --clinic-focus-ring: 0 0 0 3px rgb(31 122 124 / 22%);
+}

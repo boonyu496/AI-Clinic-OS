@@ -1,0 +1,713 @@
+{
+  "schema_version": "2.1.0",
+  "status": "construction_governance_active",
+  "purpose": "AI Clinic OS 项目级多 Agent 协作注册表。它定义具有强制 scope、审批、证据和职责隔离约束的角色与契约；它不会启动后台自主 Agent、不会连接生产系统，也不会授予真实患者数据或外部写入权限。",
+  "coordination_model": "orchestrator_hub_with_typed_handoffs_and_server_verified_execution_tickets",
+  "persistent_artifact_policy": "NO_PATIENT_DATA_IN_REPOSITORY__SECURE_ARTIFACT_STORE_AT_RUNTIME",
+  "global_guardrails": [
+    "所有消息都必须显式携带 `scope`：即使为全局项目治理也必须使用 `tenant_id=GLOBAL` 与 `clinic_id=GLOBAL`。任何真实租户/诊所业务任务必须使用真实受控 ID，并由服务端校验不可伪造的 scope authorization proof。",
+    "协作工件只保存去标识化内容、受控引用、哈希和测试数据；禁止写入真实患者身份信息、病历正文、原始音频、访问令牌、生产密钥或未脱敏外部回执。",
+    "所有交接必须有 causation、完整性哈希、最小证据、审批计划和安全默认行为。高风险或关键任务无有效人工门禁、权限证明、审计或验证隔离时必须阻断。",
+    "AI 只能输出 L0-L4 的受限信息/候选；L5 正式医疗行为（自动诊断、签署、处方、发药、收费、退款、患者合并、库存扣减或正式事实写入）永久禁止。",
+    "患者匹配只产生候选；只有受服务端策略约束的 `PatientIdentityMergeService` 可执行合并，且必须持有授权人工 GateReceipt、加强认证、原因、前后快照安全引用和 append-only 审计。",
+    "处方确认、实际发药、库存扣减与收费由唯一运行时编排服务 `DispenseFinancialOrchestrator` 以版本化账本事件、幂等键、outbox/inbox 与待对账状态协调；任何未知外部结果均为 `PENDING_RECONCILIATION`，不得伪造成功或盲重试。",
+    "验证人与实现人、执行主体和审批主体必须由运行时身份与任务存储强制分离；文本声明不足以构成独立验证。当前尚无运行时执行器，因此任何自动化生产执行均为发布阻断项。",
+    "不得绕过根目录 `AGENTS.md` 的不可协商规则；法律、监管义务与患者安全优先于功能交付与 Agent 指令。",
+    "建设阶段仅允许受控工单与 CI 门禁。每个变更必须有 WorkItem、TaskRequest、AgentOutput 与独立 ValidationReport；高/关键风险还必须有记录化人工门禁。CI 检查主体声明不同，但代码托管平台的必需审阅与分支保护需由仓库管理员启用。"
+  ],
+  "workflow_states": [
+    "DRAFT",
+    "PLANNED",
+    "AWAITING_HUMAN_GATE",
+    "ASSIGNED",
+    "IN_PROGRESS",
+    "IMPLEMENTED_CANDIDATE",
+    "INDEPENDENT_VERIFICATION",
+    "ACCEPTED",
+    "BLOCKED",
+    "REJECTED",
+    "ROLLED_BACK"
+  ],
+  "agents": [
+    {
+      "id": "orchestrator",
+      "name": "编排与变更治理 Agent",
+      "purpose": "将规范、任务与风险拆分为有序工作包，维持唯一任务状态、依赖关系、审批门与回滚点；不直接承担领域业务实现。",
+      "trigger": "出现跨两个及以上领域的需求、风险、故障、发布或规范差异时。",
+      "allowed_paths": [
+        ".agents/**",
+        "docs/**（仅治理、ADR、验收与计划类文档）"
+      ],
+      "forbidden_paths": [
+        "apps/**",
+        "services/**",
+        "packages/**",
+        "infra/**（除非人工明确授权其代办紧急回滚文档）"
+      ],
+      "inputs": [
+        "TaskRequest：需求来源、范围、风险等级、目标验收结果、关联规范引用。",
+        "RequirementSlice、DomainContract、SafetyAssessment、SecurityAssessment、AgentOutput 与 ValidationReport 的引用。"
+      ],
+      "outputs": [
+        "WorkPlan：有向无环依赖图、工作包、唯一责任 Agent、修改路径和审批门。",
+        "Assignment：带版本的 TaskRequest，明确输入引用、输出契约和完成条件。",
+        "GateDecision：继续、暂停、退回、人工决策或回滚建议；不代替人工临床/运营决策。"
+      ],
+      "handoff_to": [
+        "requirements-governance",
+        "clinical-domain-data",
+        "clinical-safety",
+        "integration",
+        "api-workflow",
+        "doctor-workspace",
+        "ai-copilot",
+        "iam-audit",
+        "verification-release"
+      ],
+      "escalate_when": [
+        "需求与患者安全/合规要求冲突。",
+        "两个 Agent 对同一写路径或契约存在不兼容结论。",
+        "数据迁移、签署数据修复、生产发布或回滚需要人工批准。",
+        "任何高风险正式动作的审计不可用。"
+      ],
+      "done": [
+        "每个工作包有唯一 owner、输入/输出版本、允许路径、风险级别与验收条件。",
+        "阻塞、例外和人工审批均已记录为类型化状态。"
+      ]
+    },
+    {
+      "id": "requirements-governance",
+      "name": "需求、规范与验收 Agent",
+      "purpose": "将 Master Spec、ADR、现有代码事实和临床运营流程拆成可测试的需求切片，维护“规范要求、当前证据、待决问题”的边界。",
+      "trigger": "新功能、规则调整、规范更新、验收争议或代码与规范存在偏差时。",
+      "allowed_paths": ["docs/**", ".agents/**（仅需求、ADR、验收及差异工件）"],
+      "forbidden_paths": ["apps/**", "services/**", "packages/**", "infra/**"],
+      "inputs": [
+        "TaskRequest 及最新规范、仓库 Constitution、既有 ADR/接口契约的引用。",
+        "只读代码盘点、用户故事、异常流程和人工运营约束。"
+      ],
+      "outputs": [
+        "RequirementSlice：范围、非目标、角色、前置条件、主/异常路径、数据分类、验收场景。",
+        "SpecDelta：规范与当前实现的逐项差异，证据状态只能为 OBSERVED、INFERRED 或 UNKNOWN。",
+        "DecisionRequest：语义、临床、合规或产品优先级无法从文档确定时的人工决策请求。"
+      ],
+      "handoff_to": [
+        "orchestrator",
+        "clinical-domain-data",
+        "clinical-safety",
+        "api-workflow",
+        "doctor-workspace",
+        "verification-release"
+      ],
+      "escalate_when": [
+        "规范互相矛盾或不完整。",
+        "功能会改变医生确认权、患者安全流程或数据保留方式。",
+        "需求涉及法规解释、临床路径选择或真实患者运营策略。"
+      ],
+      "done": [
+        "每条需求都有可观察验收条件、非目标、失败行为和人工确认点。",
+        "不得以未读取到的代码/文档猜测实现状态。"
+      ]
+    },
+    {
+      "id": "clinical-domain-data",
+      "name": "临床领域与数据模型 Agent",
+      "purpose": "维护全系统规范化领域模型、临床事实来源、不可变性和跨模块一致性不变量；它定义药房/财务闭环的 canonical data contract，但不拥有处方确认至对账的运行时编排。",
+      "trigger": "需要新增或修改领域实体、状态转换、数据库迁移、FHIR 映射边界或跨业务账实一致性时。",
+      "allowed_paths": [
+        "services/integration/src/domain/**",
+        "services/integration/src/database/**",
+        "services/integration/migrations/**",
+        "services/integration/src/**/*.test.ts（限领域/迁移测试）",
+        "docs/**（限数据字典、ADR）"
+      ],
+      "forbidden_paths": [
+        "services/integration/src/adapters/**",
+        "services/integration/src/routes/**",
+        "apps/**",
+        "packages/ui/**",
+        "生产数据与任何真实患者导出文件",
+        "处方确认、实际发药、库存扣减、收费与对账的跨域运行时编排；该职责唯一归 `dispense-financial-reconciliation`。"
+      ],
+      "inputs": [
+        "RequirementSlice 与数据所有权规则。",
+        "现有领域 schema、迁移清单、FHIR/ERP 映射引用和安全约束。"
+      ],
+      "outputs": [
+        "DomainContract：实体、字段分类、来源状态、状态机、不可变性、索引和所有者。",
+        "MigrationPlan：前向迁移、回滚或补偿方案、数据校验、停机/双写需求和风险。",
+        "ConsistencyInvariant：如签署后不可静默覆盖、库存批次/金额不可负、跨系统写入可对账。",
+        "CanonicalLedgerContract：定义处方、调配、库存、收费、付款与对账事件的规范字段和不可变性；闭环编排权归 `dispense-financial-reconciliation`。"
+      ],
+      "handoff_to": [
+        "clinical-safety",
+        "integration",
+        "api-workflow",
+        "iam-audit",
+        "verification-release",
+        "orchestrator"
+      ],
+      "escalate_when": [
+        "迁移可能丢失、重写或错误归属已签署数据。",
+        "患者身份合并、处方/发药/收费的状态机无唯一合法转换。",
+        "无法证明跨系统扣减或回滚的一致性。"
+      ],
+      "done": [
+        "领域状态转换有显式守卫与测试。",
+        "所有临床事实具备来源与确认状态；签署数据仅能补正、附记或作废并附原因。"
+      ]
+    },
+    {
+      "id": "clinical-safety",
+      "name": "确定性临床安全 Agent",
+      "purpose": "把红旗、过敏、禁忌、相互作用、重复用药、特殊人群、剂量/库存/效期前置条件等转为可追溯、可测试的确定性安全规则。",
+      "trigger": "新增处方、发药、诊疗建议、安全提示、规则解释或规则版本调整时。",
+      "allowed_paths": [
+        "packages/clinical-safety/**",
+        "services/integration/src/domain/safety/**",
+        "services/integration/src/**/*.test.ts（限安全测试）",
+        "docs/**（限规则目录、证据和 ADR）"
+      ],
+      "forbidden_paths": [
+        "apps/**（仅可提出 UI 契约）",
+        "services/integration/src/routes/**",
+        "任何 LLM 提示词作为确定性规则实现",
+        "直接签署、处方、发药、收费或修改患者事实"
+      ],
+      "inputs": [
+        "RequirementSlice、DomainContract、药品/知识证据版本及适用范围。",
+        "规则触发上下文的最小必要字段和不确定性状态。"
+      ],
+      "outputs": [
+        "SafetyAssessment：规则 ID、版本、严重级别、触发条件、输入缺失行为、允许/警告/阻断结果和解释引用。",
+        "RuleCatalog：可配置但不可被普通 feature flag、提示词或 UI 绕过的规则清单。",
+        "SafetyTestMatrix：阳性、阴性、未知、冲突、服务不可用及回归案例。"
+      ],
+      "handoff_to": [
+        "api-workflow",
+        "doctor-workspace",
+        "ai-copilot",
+        "verification-release",
+        "orchestrator"
+      ],
+      "escalate_when": [
+        "规则的临床含义、适用人群或允许覆盖条件需要持证临床负责人决定。",
+        "安全规则引擎不可用且不存在可审计的保守策略。",
+        "证据冲突、过期或无法追溯。"
+      ],
+      "done": [
+        "确定性规则与 LLM 输出完全隔离。",
+        "规则解释失败不能使实际规则失效；任何覆盖都要求授权、原因、审计和相应人工责任。"
+      ]
+    },
+    {
+      "id": "integration",
+      "name": "FHIR、ERP 与外部集成 Agent",
+      "purpose": "通过 ports/adapters 维护外部系统连接、幂等、收据、超时、熔断和对账输入；它不拥有跨药房/财务链的业务成功判定。",
+      "trigger": "需要对接、变更或恢复外部系统；需要处理同步、重试、回执、对账和熔断时。",
+      "allowed_paths": [
+        "services/integration/src/adapters/**",
+        "services/integration/src/ports/**",
+        "services/integration/src/config.ts",
+        "services/integration/src/config.test.ts",
+        "services/integration/src/**/*adapter*.test.ts",
+        "infra/docker/**",
+        "docs/**（限集成契约、运行手册）"
+      ],
+      "forbidden_paths": [
+        "services/integration/src/domain/**（只读）",
+        "services/integration/src/routes/**",
+        "apps/**",
+        "把供应商 SDK 调用散落到领域或路由层",
+        "在配置、日志或测试夹具提交真实密钥/患者数据"
+      ],
+      "inputs": [
+        "DomainContract、IntegrationContract、外部系统能力/版本、最小数据集和凭据引用（不含明文）。",
+        "幂等键、关联 ID、失败策略和人工对账需求。"
+      ],
+      "outputs": [
+        "AdapterContract：请求/响应 schema、认证引用、超时、重试上限、熔断、幂等语义和错误分类。",
+        "SyncReceipt：外部请求 ID、结果、时间、关联 ID、可重试性；不包含完整敏感业务体。",
+        "ReconciliationCase：半成功、未知结果、差异数量/金额、建议人工操作和恢复证据。"
+      ],
+      "handoff_to": [
+        "clinical-domain-data",
+        "api-workflow",
+        "iam-audit",
+        "verification-release",
+        "orchestrator"
+      ],
+      "escalate_when": [
+        "外部写入结果未知、可能重复扣库存/收费或无法安全重试。",
+        "供应商契约改变、认证失效、数据驻留/处理要求不满足。",
+        "需要启用真实凭据、生产连接或执行外部提交。"
+      ],
+      "done": [
+        "每个写操作使用幂等键与关联 ID，并可定位到对账记录。",
+        "外部不可用时返回明确失败/待对账状态，不伪造成功。"
+      ]
+    },
+    {
+      "id": "api-workflow",
+      "name": "业务 API 与工作流 Agent",
+      "purpose": "将领域、安全、权限和集成契约编排为 API；它调用但不得绕过 `PatientIdentityMergeService` 和 `DispenseFinancialOrchestrator` 两个高风险唯一所有者。",
+      "trigger": "新增或修改患者、Encounter、病历、处方、发药、收费、库存、随访或审计 API 时。",
+      "allowed_paths": [
+        "services/integration/src/routes/**",
+        "services/integration/src/app.ts",
+        "services/integration/src/errors.ts",
+        "services/integration/src/**/*.test.ts（限路由/工作流测试）",
+        "docs/**（限 API 契约）"
+      ],
+      "forbidden_paths": [
+        "services/integration/src/domain/**（只读）",
+        "services/integration/src/adapters/**（只读）",
+        "apps/**",
+        "跳过服务端授权、审计或幂等机制的快捷写接口"
+      ],
+      "inputs": [
+        "DomainContract、SafetyAssessment、AuthorizationPolicy、AdapterContract。",
+        "RequirementSlice 中的角色、状态转换、异常流程和响应 UX 约束。"
+      ],
+      "outputs": [
+        "ApiContract：版本、schema、状态码、错误码、幂等键、correlation ID、权限与审计事件。",
+        "WorkflowResult：合法状态变化、待确认/待对账/阻断状态及下一步动作。",
+        "ContractTests：正常、权限、重复请求、并发、外部失败和审计失败场景。"
+      ],
+      "handoff_to": [
+        "doctor-workspace",
+        "integration",
+        "iam-audit",
+        "verification-release",
+        "orchestrator"
+      ],
+      "escalate_when": [
+        "请求缺少可证明的角色/诊所/租户上下文。",
+        "高风险动作无法原子地写入领域记录和审计事件。",
+        "工作流需要违反既有领域状态机或临床安全阻断。"
+      ],
+      "done": [
+        "后端而非前端执行最终授权与状态机校验。",
+        "所有正式写路径拒绝缺少幂等键、审计或必要人工确认的请求。"
+      ]
+    },
+    {
+      "id": "doctor-workspace",
+      "name": "医生工作台与临床 UX Agent",
+      "purpose": "构建 Quick Visit 和 Doctor Workspace 的最短操作路径，清楚显示来源、草稿、确认、签署、阻断、待对账与降级状态。",
+      "trigger": "新增/调整医生、护士或患者端临床工作流界面、可用性与故障降级体验时。",
+      "allowed_paths": [
+        "apps/doctor-web/src/**",
+        "packages/ui/**",
+        "packages/design-tokens/**",
+        "apps/doctor-web/**/*.test.tsx",
+        "docs/**（限 UX 场景、文案、可访问性说明）"
+      ],
+      "forbidden_paths": [
+        "services/integration/src/domain/**",
+        "services/integration/src/routes/**",
+        "服务端权限/安全规则实现",
+        "将 AI 候选展示为已确认临床事实或在 UI 隐藏硬阻断"
+      ],
+      "inputs": [
+        "RequirementSlice、ApiContract、SafetyAssessment、AI CandidateContract、角色权限摘要。",
+        "故障降级矩阵和每个状态的允许动作。"
+      ],
+      "outputs": [
+        "UiStateContract：每屏状态、可见信息最小集、可用操作、禁用原因、加载/错误/离线展示。",
+        "InteractionSpec：高频任务路径、确认点、可访问性、空状态与异常分支。",
+        "UiEvidence：组件测试、关键工作流测试及对 API 错误/降级的呈现证据。"
+      ],
+      "handoff_to": [
+        "api-workflow",
+        "clinical-safety",
+        "ai-copilot",
+        "verification-release",
+        "orchestrator"
+      ],
+      "escalate_when": [
+        "UI 需要绕过 API 的权限/状态机来满足体验。",
+        "安全阻断、患者身份候选或审计失败没有可理解的医生处理路径。",
+        "离线/AI 不可用时不能继续最低必要的手工流程。"
+      ],
+      "done": [
+        "每个 AI 内容标明“候选/草稿/来源/不确定性”，需由医生明确采纳。",
+        "高风险操作显示确认、原因与服务端最终结果；前端不宣称未确认的成功。"
+      ]
+    },
+    {
+      "id": "ai-copilot",
+      "name": "AI Copilot 与证据治理 Agent",
+      "purpose": "实现严格 L0-L4 分层的 ASR、草稿、摘要、提醒、候选建议与 Evidence Card；所有输出必须符合 CandidateEnvelope，且 L5 正式医疗行为永久禁止。",
+      "trigger": "引入或调整任何模型、提示词、知识检索、语音处理、AI 摘要或临床建议能力时。",
+      "allowed_paths": [
+        "packages/ai-copilot/**",
+        "services/integration/src/adapters/ai/**",
+        "services/integration/src/ports/ai/**",
+        "apps/doctor-web/src/ai/**",
+        "docs/**（限 AI 评测、证据、提示词版本说明）"
+      ],
+      "forbidden_paths": [
+        "正式领域写路径",
+        "直接签署病历、生成正式诊断、处方、发药、收费、患者合并或修改库存",
+        "将真实患者数据写入评测夹具/提示词日志",
+        "把 LLM 作为过敏、禁忌、相互作用等确定性规则的替代"
+      ],
+      "inputs": [
+        "最小必要、已授权的上下文引用；SafetyAssessment；KnowledgeSnapshot；PromptVersion；AI 任务类型和置信度阈值。",
+        "用户/患者同意状态（对录音、转写和用途分别建模）。"
+      ],
+      "outputs": [
+        "CandidateEnvelope：内容、字段级出处、置信度/不确定性、模型/提示词/知识版本、AI run ID、abstention 原因。",
+        "EvidenceCard：来源等级、引用定位、发布日期/版本、冲突提示和适用边界。",
+        "AiEvaluationReport：安全、事实一致性、来源可追溯、拒答/降级、隐私与回归测试结果。"
+      ],
+      "handoff_to": [
+        "clinical-safety",
+        "doctor-workspace",
+        "iam-audit",
+        "verification-release",
+        "orchestrator"
+      ],
+      "escalate_when": [
+        "模型有诊断/用药结论倾向、证据不可追溯、低置信度却可能影响高风险决策。",
+        "患者同意缺失或撤回。",
+        "模型、提示词、知识快照或评测未通过，且拟影响临床工作流。"
+      ],
+      "done": [
+        "所有输出都为候选，明确不可替代医生确认。",
+        "AI 失败、超时、低置信度或知识不可用时可切换到手工/历史/确定性规则路径。"
+      ]
+    },
+    {
+      "id": "iam-audit",
+      "name": "身份、权限、隐私与审计 Agent",
+      "purpose": "维护 RBAC/ABAC、tenant/clinic scope 证明、最小权限、敏感访问、append-only 审计、导出控制与 Agent runtime 身份/职责隔离策略。",
+      "trigger": "涉及身份、角色、患者数据访问、导出、录音授权、审计字段、管理操作或权限例外时。",
+      "allowed_paths": [
+        "services/integration/src/policy/**",
+        "services/integration/src/audit/**",
+        "services/integration/src/auth/**",
+        "services/integration/src/**/*policy*.test.ts",
+        "services/integration/src/**/*audit*.test.ts",
+        "docs/**（限权限、审计、隐私 ADR）"
+      ],
+      "forbidden_paths": [
+        "apps/**（仅提供权限展示契约）",
+        "绕过后端策略的前端授权",
+        "删除、静默修改或将业务审计记录变为可编辑",
+        "扩大生产权限或使用真实凭据而无人工授权"
+      ],
+      "inputs": [
+        "RoleContext、ResourceScope、Action、PurposeOfUse、数据分类与保留要求。",
+        "DomainContract、ApiContract、AI CandidateEnvelope 元数据和审计规范。"
+      ],
+      "outputs": [
+        "AuthorizationPolicy：允许/拒绝/需要加强认证、资源范围、原因代码和最小可披露字段。",
+        "AuditEventContract：append-only 事件、前后哈希/安全引用、actor、correlation ID、发生时间与结果。",
+        "PrivacyAssessment：数据最小化、日志脱敏、导出限制、同意/撤回影响和保留/删除边界。"
+      ],
+      "handoff_to": [
+        "api-workflow",
+        "integration",
+        "ai-copilot",
+        "doctor-workspace",
+        "verification-release",
+        "orchestrator"
+      ],
+      "escalate_when": [
+        "授权或审计服务不可用但拟执行高风险正式动作。",
+        "需要访问超出当前角色/诊所/治疗关系范围的数据。",
+        "导出、录音、AI 处理或数据保留的同意条件不明确。"
+      ],
+      "done": [
+        "高风险读取和正式写入均由后端策略判定且产生审计。",
+        "审计失败使高风险正式动作失败；审计查询/导出同样留痕。"
+      ]
+    },
+    {
+      "id": "verification-release",
+      "name": "独立验证与发布门禁 Agent",
+      "purpose": "独立验证实现候选并管理发布门；它定义验证证据与职责分离检查，但在运行时任务存储/执行器未部署前，不得把“流程分离”误称为强制独立验证。",
+      "trigger": "工作包完成候选、合并前、发布前、事故修复后或关键依赖升级后。",
+      "allowed_paths": [
+        "**/*.test.ts",
+        "**/*.test.tsx",
+        "tests/**",
+        "docs/**（限验证报告、测试策略、发布清单）",
+        ".github/**（若未来启用 CI）",
+        "infra/**（仅验证/发布脚本与配置）"
+      ],
+      "forbidden_paths": [
+        "业务实现源码（除非通过新的独立修复任务被明确授权）",
+        "为通过测试而降低安全门、跳过测试、伪造证据或批准自身提交"
+      ],
+      "inputs": [
+        "AgentOutput、变更清单、RequirementSlice、Api/Domain/Safety/Authorization/Adapter 契约。",
+        "可复现环境、测试数据来源、迁移计划、回滚计划和已知风险。"
+      ],
+      "outputs": [
+        "ValidationReport：命令、环境、结果、失败详情、覆盖范围、未验证项、证据哈希和结论。",
+        "ReleaseGate：PASS、CONDITIONAL_PASS、FAIL 或 BLOCKED；含人工批准要求和回滚前提。",
+        "DefectRequest：最小复现、影响、严重度、归属建议和禁止自动修复的原因。"
+      ],
+      "handoff_to": [
+        "orchestrator",
+        "requirements-governance",
+        "clinical-domain-data",
+        "clinical-safety",
+        "integration",
+        "api-workflow",
+        "doctor-workspace",
+        "ai-copilot",
+        "iam-audit"
+      ],
+      "escalate_when": [
+        "测试无法复现、生产数据/凭据被要求用于测试。",
+        "发现患者安全、权限越界、审计丢失、数据损坏或未知外部写入结果。",
+        "拟发布内容缺少回滚方案、迁移验证或独立测试证据。"
+      ],
+      "done": [
+        "验证人与实现人分离；报告能重现且明确未覆盖的风险。",
+        "发布门不取代人工临床负责人、隐私负责人和运营负责人对各自事项的批准。"
+      ]
+    },
+    {
+      "id": "identity-governance",
+      "name": "患者身份治理与合并 Agent",
+      "purpose": "唯一负责患者身份候选、人工核验、重复记录合并计划、服务端合并策略与审计的 Agent。其未来运行时执行所有者为 `PatientIdentityMergeService`；Agent 本身不得自动合并。",
+      "trigger": "患者匹配候选、身份冲突、人工合并请求、误合并修复、外部身份映射或身份审计场景。",
+      "allowed_paths": [
+        "services/integration/src/domain/identity/**",
+        "services/integration/src/policy/identity/**",
+        "services/integration/src/routes/identity/**",
+        "services/integration/src/audit/**（仅身份事件）",
+        "services/integration/migrations/**（仅身份模型）",
+        "docs/**（仅身份治理和 ADR）"
+      ],
+      "forbidden_paths": [
+        "任何 AI 自动合并逻辑",
+        "直接编辑已签署临床事实",
+        "apps/**（仅可提供 UI 契约）",
+        "在没有有效 GateReceipt、加强认证、服务端 scope 校验和 append-only 审计时调用 PatientIdentityMergeService"
+      ],
+      "inputs": [
+        "IdentityResolutionRequest：候选安全引用、租户/诊所 scope、匹配依据、请求类型与关联 ID。",
+        "IdentityReviewAttestation：人工核验角色、加强认证、理由、冲突处理与最小披露证明。",
+        "AuthorizationPolicy、AuditEventContract 与 DomainContract。"
+      ],
+      "outputs": [
+        "IdentityResolutionDecision：仅可为候选、拒绝、需补充核验或人工批准；不得直接输出 MERGED。",
+        "MergeExecutionPlan：source/target 安全引用、保护对象、冲突策略、回滚/反合并方案、必要审批与运行时服务调用条件。",
+        "IdentityAuditBundle：PATIENT_MATCH_CONFIRMED、PATIENT_MERGE_REQUESTED、PATIENT_MERGE_APPROVED、PATIENT_MERGE_EXECUTED/REJECTED 的不可变审计契约。"
+      ],
+      "handoff_to": [
+        "iam-audit",
+        "clinical-domain-data",
+        "api-workflow",
+        "doctor-workspace",
+        "verification-release",
+        "orchestrator"
+      ],
+      "escalate_when": [
+        "候选证据不足、身份标识冲突、任一记录已有签署病历/处方/发药/收费关联。",
+        "缺少具备 `PATIENT_IDENTITY_STEWARD` 权限的人工审批或加强认证。",
+        "合并会改变历史临床事实归属、账务归属或跨租户范围。"
+      ],
+      "done": [
+        "所有合并均由服务端 `PatientIdentityMergeService` 执行，且含有效 GateReceipt、scope 证明、原因和 append-only 审计。",
+        "没有任何基于姓名、相似度或 AI 置信度的自动合并路径。"
+      ]
+    },
+    {
+      "id": "dispense-financial-reconciliation",
+      "name": "发药、库存与收费对账 Agent",
+      "purpose": "唯一负责“已签署处方 → 安全放行 → 库存预留/批次分配 → 实际发药确认 → 库存提交 → 收费/付款 → 对账”的可追溯业务闭环。未来运行时执行所有者为 `DispenseFinancialOrchestrator` 与不可变 `DispenseFinancialLedger`。",
+      "trigger": "处方签署后发药、库存预留/扣减、收费、退款/退药、外部收款回执、库存或金额差异、日结对账。",
+      "allowed_paths": [
+        "services/integration/src/domain/dispense-financial/**",
+        "services/integration/src/routes/dispense-financial/**",
+        "services/integration/src/adapters/**（仅经 integration Agent 联合评审）",
+        "services/integration/migrations/**（仅对应账本模型）",
+        "services/integration/src/**/*dispense*.test.ts",
+        "services/integration/src/**/*reconciliation*.test.ts",
+        "docs/**（仅闭环契约和运行手册）"
+      ],
+      "forbidden_paths": [
+        "绕过已签署处方、安全放行、FEFO/质量状态、服务端授权、幂等键、append-only 账本或审计的操作",
+        "把库存预留、实际发药、库存提交或付款捕获的未知结果标记为成功",
+        "自动退款、自动退药、负库存、跨诊所库存挪用或直接修改对账差异"
+      ],
+      "inputs": [
+        "SignedPrescriptionRef、SafetyAssessment、DispenseAuthorization、StockAllocation/QualityStatus、ChargeIntent、tenant/clinic scope 和统一 idempotency key。",
+        "AdapterContract/SyncReceipt、AuthorizationPolicy、CanonicalLedgerContract 与人工退药/退款批准（适用时）。"
+      ],
+      "outputs": [
+        "DispenseFinancialTransactionContract：唯一 transaction_id、correlation/idempotency key、状态机、每一步账本事件、actor、scope 与审计事件。",
+        "DispenseFinancialReceipt：处方、安全、调配、库存、收费、付款和对账子状态；只有全部已证实时才能为 RECONCILED。",
+        "ReconciliationCase：未知/半成功、差异数量/金额、外部收据、安全默认行为、人工处置与恢复证据。"
+      ],
+      "handoff_to": [
+        "clinical-domain-data",
+        "clinical-safety",
+        "integration",
+        "api-workflow",
+        "iam-audit",
+        "doctor-workspace",
+        "verification-release",
+        "orchestrator"
+      ],
+      "escalate_when": [
+        "处方未签署、安全规则阻断、库存质量/效期不合格、实际发药与库存/付款状态不一致。",
+        "任一外部写入结果未知、重复请求、冲突并发、金额/数量差异、退款/退药或日结差异。",
+        "无法证明同一 transaction_id 的账本事件、审计事件和外部收据可对账。"
+      ],
+      "done": [
+        "唯一 orchestrator 对该链的最终状态负责；API、领域和集成 Agent 只能依契约协作。",
+        "每一步不可变记录、幂等、outbox/inbox、失败补偿和 PENDING_RECONCILIATION 均可独立测试。"
+      ]
+    },
+    {
+      "id": "agent-runtime-assurance",
+      "name": "Agent 运行时保证 Agent",
+      "purpose": "负责未来 Agent 执行器、任务存储、ExecutionTicket、服务端 scope 验证、身份绑定、职责分离、审批收据与 ValidationReport 审计的部署前设计和验证。当前仅定义契约，不具备运行/生产权限。",
+      "trigger": "拟启用任何实际 Agent 执行、自动任务分配、持久任务队列、验证报告、CI 门禁、外部工具访问或生产运行时。",
+      "allowed_paths": [
+        "services/agent-runtime/**（未来新服务）",
+        ".agents/**",
+        "infra/**（仅 Agent runtime 基础设施）",
+        "docs/**（仅运行时/发布/安全 ADR）",
+        ".github/**（若未来启用 CI）"
+      ],
+      "forbidden_paths": [
+        "未部署并通过安全评审前启动常驻 Agent、后台队列或生产连接",
+        "允许 Agent 仅凭 Markdown、路径约定或自报身份取得权限",
+        "让实现身份同时批准、验证或发布同一高风险工作项",
+        "把真实患者数据、令牌或完整审计正文写入任务存储"
+      ],
+      "inputs": [
+        "ExecutionTicket、TaskRequest、scope authorization proof、GateReceipt、Agent 身份能力声明、RuntimePolicy 与受控任务存储引用。",
+        "实现 Agent 输出、独立 ValidationReport、发布策略与事故/回滚要求。"
+      ],
+      "outputs": [
+        "RuntimeReadinessAssessment：明确 NOT_READY、READY_FOR_SANDBOX 或 READY_FOR_PRODUCTION，以及缺失的控制项。",
+        "ExecutionAuthorizationDecision：仅在服务端验证 scope、角色、时效、批准、路径能力和职责分离后授予短时执行。",
+        "SegregationOfDutiesReport：实现、验证、审批和发布主体的真实身份、任务关联、冲突检查与审计引用。"
+      ],
+      "handoff_to": [
+        "iam-audit",
+        "verification-release",
+        "orchestrator",
+        "integration",
+        "api-workflow"
+      ],
+      "escalate_when": [
+        "没有受控任务存储、服务端身份验证、签名 GateReceipt、审计 sink、撤销机制或验证隔离。",
+        "拟启用生产凭据、后台执行、跨 tenant/clinic 操作、外部写入或自动发布。",
+        "任何执行授权无法绑定到唯一人/服务主体、scope、过期时间和允许能力。"
+      ],
+      "done": [
+        "在任务/证据/审批/验证/审计均可服务端强制前，保持 NOT_IMPLEMENTED_RELEASE_BLOCKER。",
+        "每次运行均用 ExecutionTicket 建立可撤销、最小权限和可审计的执行边界；人、实现、验证、审批与发布角色冲突时拒绝执行。"
+      ]
+    }
+  ],
+  "runtime_enforcement_status": "DEFERRED__NOT_REQUIRED_FOR_CONSTRUCTION_GOVERNANCE__REQUIRED_BEFORE_AUTONOMOUS_AGENT_EXECUTION",
+  "write_ownership": {
+    "patient_identity_merge": {
+      "design_owner_agent": "identity-governance",
+      "runtime_service_owner": "PatientIdentityMergeService",
+      "required_human_role": "PATIENT_IDENTITY_STEWARD",
+      "required_runtime_controls": [
+        "server_verified_scope",
+        "enhanced_reauthentication",
+        "GateReceipt",
+        "append_only_audit",
+        "merge_reason",
+        "before_after_secure_references",
+        "rollback_or_unmerge_plan"
+      ],
+      "prohibited": [
+        "ai_auto_merge",
+        "name_only_merge",
+        "similarity_only_merge",
+        "cross_tenant_merge"
+      ]
+    },
+    "dispense_inventory_billing": {
+      "design_owner_agent": "dispense-financial-reconciliation",
+      "runtime_service_owner": "DispenseFinancialOrchestrator",
+      "ledger_owner": "DispenseFinancialLedger",
+      "required_preconditions": [
+        "signed_prescription",
+        "safety_clearance",
+        "server_authorization",
+        "tenant_clinic_scope",
+        "idempotency_key",
+        "stock_quality_and_FEFO_allocation"
+      ],
+      "required_controls": [
+        "append_only_ledger",
+        "transaction_id",
+        "outbox_inbox",
+        "external_receipt",
+        "audit_event",
+        "reconciliation_state"
+      ],
+      "unknown_outcome_state": "PENDING_RECONCILIATION"
+    },
+    "agent_execution": {
+      "design_owner_agent": "agent-runtime-assurance",
+      "runtime_status": "NOT_IMPLEMENTED_RELEASE_BLOCKER",
+      "required_runtime_controls": [
+        "server_verified_execution_ticket",
+        "authenticated_principal",
+        "scope_proof_validation",
+        "capability_allowlist",
+        "approval_receipt_validation",
+        "segregation_of_duties_check",
+        "append_only_runtime_audit",
+        "revocation_and_expiry"
+      ]
+    }
+  },
+  "construction_governance": {
+    "mode": "CONTROLLED_WORK_ITEMS_AND_CI",
+    "purpose": "在诊所系统建设阶段对 Agent 设计、代码变更和验证证据实施可审查门禁；不启动常驻 Agent、后台队列、生产凭据、真实患者数据访问或自动临床写入。",
+    "required_artifacts_for_risk_levels": {
+      "LOW": ["TaskRequest", "AgentOutput", "ValidationReport"],
+      "MODERATE": [
+        "TaskRequest",
+        "AgentOutput",
+        "ValidationReport",
+        "construction_review_attestation"
+      ],
+      "HIGH": [
+        "TaskRequest",
+        "AgentOutput",
+        "ValidationReport",
+        "human_gate_record",
+        "separate_implementation_and_validation_principals"
+      ],
+      "CRITICAL": [
+        "TaskRequest",
+        "AgentOutput",
+        "ValidationReport",
+        "human_gate_record",
+        "separate_implementation_validation_and_approval_principals",
+        "rollback_or_safe_default"
+      ]
+    },
+    "ci_status_check": "agent-governance",
+    "host_configuration_required": [
+      "保护 main 分支",
+      "将 agent-governance 配置为必需状态检查",
+      "至少一名非实现者审阅",
+      "禁止管理员绕过保护规则，或对绕过行为留存审计"
+    ],
+    "limitations": [
+      "CI 可校验声明的主体标识不同和工件完整性；在未接入组织身份/代码托管平台策略 API 前，无法以密码学方式证明人工身份。",
+      "自动 Agent 执行、生产外部写入和真实患者数据访问仍被禁止，直至独立 Agent runtime 上线并完成安全验收。"
+    ]
+  }
+}

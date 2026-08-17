@@ -1,0 +1,53 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0102",
+  "title": "P0 Encounter 手工病历草稿的服务端安全闭环",
+  "construction_phase": "DOMAIN",
+  "status": "READY_FOR_IMPLEMENTATION",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "在当前 Quick Visit/Encounter 切片上增量实现手工病历草稿服务端边界，并将未配置环境保持为不写入的安全默认。",
+  "non_goals": [
+    "不实现医生签署、撤销、补正或对已签署病历的修改。",
+    "不把 AI 输出写入病历，也不将 AI 候选视为临床事实。",
+    "不提供无身份、无范围或无持久化审计边界的降级写入。"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/clinical-note.ts",
+    "services/integration/src/ports/clinical-gateway.ts",
+    "services/integration/src/ports/encounter-note-repository.ts",
+    "services/integration/src/ports/principal-resolver.ts",
+    "services/integration/src/routes/clinical-notes.ts",
+    "services/integration/src/routes/clinical-notes.test.ts",
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts",
+    "services/integration/src/app.ts",
+    "services/integration/src/app.test.ts",
+    ".agents/work-items/**"
+  ],
+  "forbidden_actions": [
+    "信任浏览器请求头、姓名或角色作为临床写权限凭据。",
+    "未验证 Encounter 属于 tenant/clinic 且处于 in-progress 时保存病历。",
+    "在仓储、临床平台或身份组件未配置时接受写入或伪造成功。",
+    "覆盖 signed note，或把本草稿端点用于签署和临床决策。"
+  ],
+  "acceptance_criteria": [
+    "现有 Patient Search、建档和 Quick Visit/Direct Encounter 测试继续通过。",
+    "草稿 API 使用既有 x-tenant-id/x-clinic-id、相关 ID、幂等键与统一错误信封。",
+    "服务端在写入前调用 scoped getEncounter，并仅通过服务端 PrincipalResolver 决定 CLINICIAN 权限。",
+    "临床平台、仓储或身份任一未配置时返回明确 503，不保存数据。"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "manus.development",
+  "validation_principal": "reviewer.independent",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0102.json",
+    "integrity_sha256": "19f5dcc15fcaf7fd5c5397b39bbfa0f542a86577d8271c92256969945efd7c8d"
+  },
+  "integrity_sha256": "709520cd92e7dccf84207a0cbf8c60b2fc501b20d7b5722eafc3e97e9141df4e"
+}

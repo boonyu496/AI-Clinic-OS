@@ -1,0 +1,43 @@
+# 审计规范
+
+状态：`BASELINE v0.1`。
+
+## 审计事件
+
+```text
+audit_id
+occurred_at
+tenant_id
+clinic_id
+actor_type
+actor_id
+actor_role
+action
+resource_type
+resource_id
+patient_id (when applicable)
+encounter_id (when applicable)
+result
+reason
+correlation_id
+source_ip
+user_agent
+before_hash / before_snapshot_ref
+after_hash / after_snapshot_ref
+metadata
+```
+
+审计覆盖读取敏感病历、创建/修改/签署、患者匹配确认、导出、录音授权与播放、处方确认、发药、库存变更、付款/退款/支出、权限变更和 AI 调用。
+
+## 约束
+
+- 审计与应用日志分离；普通日志不得记录完整病历、证件号、密钥或原始音频；
+- 时间使用 UTC 存储，UI 按诊所时区显示；
+- 已提交审计为 append-only；纠错以新事件关联旧事件；
+- 敏感 before/after 内容可存加密对象并在审计中保存哈希与引用；
+- 审计写入失败时，高风险正式动作必须失败并向用户明确提示；
+- 查询和导出审计本身也产生审计事件。
+
+## AI 专项
+
+保存 `ai_run_id`、model/provider/version、prompt version、knowledge snapshot、evidence IDs、rule version、input/output hash 和医生最终操作。不得仅保存最终文本而丢失生成条件。

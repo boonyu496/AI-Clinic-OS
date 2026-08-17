@@ -1,0 +1,110 @@
+.clinic-button {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--clinic-radius-control);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-weight: 500;
+  gap: var(--clinic-space-2);
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 var(--clinic-space-4);
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.clinic-button:focus-visible {
+  box-shadow: var(--clinic-focus-ring);
+  outline: none;
+}
+
+.clinic-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.clinic-button--primary {
+  background: var(--clinic-color-primary-600);
+  color: var(--clinic-color-surface);
+}
+
+.clinic-button--primary:not(:disabled):hover {
+  background: var(--clinic-color-primary-500);
+}
+
+.clinic-button--secondary {
+  background: var(--clinic-color-surface);
+  border-color: var(--clinic-color-border);
+  color: var(--clinic-color-text-primary);
+}
+
+.clinic-button--secondary:not(:disabled):hover,
+.clinic-button--quiet:not(:disabled):hover {
+  background: var(--clinic-color-primary-50);
+  border-color: var(--clinic-color-primary-100);
+}
+
+.clinic-button--quiet {
+  background: transparent;
+  color: var(--clinic-color-primary-600);
+}
+
+.clinic-card {
+  background: var(--clinic-color-surface);
+  border: 1px solid var(--clinic-color-border);
+  border-radius: var(--clinic-radius-card);
+  padding: var(--clinic-space-5);
+}
+
+.clinic-card__header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--clinic-space-4);
+}
+
+.clinic-card__title {
+  font-size: var(--clinic-font-size-section);
+  font-weight: 600;
+  line-height: var(--clinic-line-height-section);
+  margin: 0;
+}
+
+.clinic-status {
+  align-items: center;
+  border-radius: var(--clinic-radius-pill);
+  display: inline-flex;
+  font-size: var(--clinic-font-size-caption);
+  font-weight: 500;
+  gap: var(--clinic-space-1);
+  line-height: var(--clinic-line-height-caption);
+  padding: 3px var(--clinic-space-2);
+}
+
+.clinic-status--neutral {
+  background: var(--clinic-color-background);
+  color: var(--clinic-color-text-secondary);
+}
+
+.clinic-status--success {
+  background: #e8f5ee;
+  color: var(--clinic-color-success);
+}
+
+.clinic-status--warning {
+  background: #fff5df;
+  color: var(--clinic-color-warning);
+}
+
+.clinic-status--danger {
+  background: #fbeaea;
+  color: var(--clinic-color-danger);
+}
+
+.clinic-status--info {
+  background: #eaf2fb;
+  color: var(--clinic-color-info);
+}

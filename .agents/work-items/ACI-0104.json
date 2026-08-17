@@ -1,0 +1,40 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0104",
+  "title": "P0 医生签署、补正与作废状态机（受阻断）",
+  "construction_phase": "CLINICAL_SIGNATURE",
+  "status": "DRAFT",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "在 ACI-0103 被独立验证并获临床安全人工验收后，设计和实现医生签署、不可覆盖、补正、作废、签署审计和 UI 人工确认状态机。当前只建立阻断性工单，不实施代码。",
+  "non_goals": [
+    "本工单不会在 ACI-0103 获接受前实现、发布或启用任何签署代码。",
+    "不自动签署，不使用 AI 代替临床人员签署，不覆盖原签署内容。"
+  ],
+  "allowed_paths": [".agents/work-items/**"],
+  "forbidden_actions": [
+    "在没有 GATE-P0-0104 正式批准记录时创建或修改医生签署业务代码。",
+    "允许草稿端点直接产生 signed 状态。"
+  ],
+  "acceptance_criteria": [
+    "仅在 ACI-0103 接受、门禁获批和可验证临床身份存在后解除阻断。"
+  ],
+  "safe_default": "MANUAL_WORKFLOW",
+  "implementation_principal": "manus.development",
+  "validation_principal": "reviewer.independent",
+  "approval_principal": "clinical_safety_owner@construction",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0104-before-implementation.json",
+    "integrity_sha256": "3cfd1575ba44ceadd9d2abad1709719e8f82f1cebfa007630b281ab6bf90f716"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0104.json",
+    "integrity_sha256": "e5cfada703f4b9fb8de5ac81ce2e86d9249fe6a241d1f869a1dd4c6320f19c5a"
+  },
+  "integrity_sha256": "f68a135e1a4063f0b01646a4411226705c8a3629961f4b2bf71ea58f7e6c313e"
+}

@@ -1,0 +1,51 @@
+schema_version: 1
+validated_at: 2026-08-13
+validation_scope: source_contract_only
+
+platforms:
+  medplum:
+    repository: https://github.com/medplum/medplum
+    tag: v5.1.29
+    commit: f5d29461e0130c1df823887b4c434d6a41420fb1
+    license: Apache-2.0
+    runtime_dependency: true
+    source_contract_validated: true
+    runtime_validated: false
+    client_packages:
+      "@medplum/core": 5.1.29
+      "@medplum/fhirtypes": 5.1.29
+  frappe:
+    repository: https://github.com/frappe/frappe
+    tag: v16.31.0
+    commit: 6a329d068416768ec47ccd3326b9cc95a8d7bf99
+    license: MIT
+    runtime_dependency: true
+    source_contract_validated: true
+    runtime_validated: false
+    python: ">=3.14,<3.15"
+  erpnext:
+    repository: https://github.com/frappe/erpnext
+    tag: v16.32.0
+    commit: 81a6f97566b83609c3917404a560b673050e907d
+    license: GPL-3.0
+    runtime_dependency: true
+    source_contract_validated: true
+    runtime_validated: false
+    requires:
+      frappe: ">=16.21,<17"
+  marley:
+    repository: https://github.com/earthians/marley
+    tag: v16.5.1
+    commit: fe0af92825f3ad303dae4c6e241aa876ffd70841
+    license: GPL-3.0
+    runtime_dependency: true
+    source_contract_validated: true
+    runtime_validated: false
+    requires:
+      frappe: ">=16,<17"
+      erpnext: ">=16,<17"
+
+deployment_gates:
+  medplum: validated self-hosted runtime, migrations, healthcheck, OAuth client
+  erpnext_marley: custom image build, app installation, migrations, REST smoke test
+  legal: commercial open-source license review

@@ -1,0 +1,47 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-0100",
+  "work_item_id": "ACI-0100",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "developer.construction",
+  "validation_principal": "reviewer.governance",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "construction-governance-example",
+  "commands": [
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs"
+  ],
+  "results": [
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "secure://ci/ACI-0100/governance",
+        "integrity_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "secure://ci/ACI-0100/work-items",
+        "integrity_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      }
+    }
+  ],
+  "coverage": ["Schema 必填字段、scope、AI 层级、工单主体隔离"],
+  "unverified_items": ["代码托管平台的实际必需审阅由管理员配置。"],
+  "conclusion": "CONDITIONAL_PASS",
+  "evidence": [
+    {
+      "uri": "secure://ci/ACI-0100/summary",
+      "integrity_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+    }
+  ],
+  "integrity_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+}

@@ -1,0 +1,104 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "8403f8f2-feb8-4356-b41c-2058666a509f",
+  "work_item_id": "ACI-0105",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": ["orchestrator", "verification-release", "clinical-safety"],
+  "correlation_id": "74c34ee2-7e6f-47e4-a9e9-d8e87af487c2",
+  "causation_id": "f71523c1-34f4-4890-a688-5c9497aded49",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "contract",
+        "uri": "repo://.agents/CONTRACTS.md",
+        "integrity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "classification": "NO_PATIENT_DATA",
+        "note": "建设期范围证明；没有生产临床写入授权。"
+      },
+      "issuer": "ConstructionGovernance",
+      "policy_version": "2.1.0",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "scope_hash": "2222222222222222222222222222222222222222222222222222222222222222"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "verification_result",
+      "uri": "repo://.agents/work-items/evidence/ACI-0105-isolated-postgres-verification.json",
+      "integrity_sha256": "76e789f28706a192fefb359c858269743c96f9ba4ad37b2017009450a6cbbabd",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "NOT_REQUIRED",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": []
+  },
+  "claim_status": "BLOCKED",
+  "summary": "ACI-0105 已由实现主体在本机短生命周期、仅绑定 127.0.0.1 的 PostgreSQL 容器中执行。迁移首次执行、二次幂等、草稿作用域唯一约束、审计字段最小化和故意失败迁移的事务回滚均通过；容器、临时迁移与验证镜像均已清理。按主体分离要求，本输出不构成独立验证或 ACI-0103 人工门禁批准。",
+  "artifacts": [
+    {
+      "kind": "verification_result",
+      "uri": "repo://.agents/work-items/evidence/ACI-0105-isolated-postgres-verification.json",
+      "integrity_sha256": "76e789f28706a192fefb359c858269743c96f9ba4ad37b2017009450a6cbbabd",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "source_code",
+      "uri": "repo://services/integration/scripts/verify-isolated-postgres.ps1",
+      "integrity_sha256": "b4cbdd8947d395f9253654cc98a9d0b5d910d9b7e3829055216bd57bbdf365ea",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ACI-0105 隔离 PostgreSQL 迁移验证证据",
+    "ACI-0105 独立验证交接"
+  ],
+  "risk_and_fallback": "验证脚本不连接生产、共享或既有开发数据库；若独立验证未通过、证据失效或环境不满足隔离约束，则维持 STOP_NO_WRITE，不将 ACI-0103 或 ACI-0104 标记为可验收或可实现。",
+  "handoff": {
+    "next_agents": ["verification-release", "clinical-safety"],
+    "acceptance_conditions": [
+      "由 reviewer.independent 使用同一隔离脚本重跑并记录结果。",
+      "独立验证人确认不使用真实患者数据、生产凭据或共享数据库。",
+      "ACI-0103 高风险人工门禁继续由临床安全负责人单独裁决。"
+    ],
+    "blocked_by": [
+      "ACI-0105 需要 reviewer.independent 独立验证。",
+      "GATE-P0-0103 仍为 AWAITING_EVIDENCE_AND_APPROVAL。",
+      "ACI-0104 医生签署在 ACI-0103 验收前禁止实现。"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/manus.development",
+      "integrity_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/reviewer.independent",
+      "integrity_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/clinical_safety_owner@construction",
+      "integrity_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "3dcdf658c6e4d69902cd9c868d58bc17c5d1679d1240f3bed3169f5ebdc7b95b"
+}

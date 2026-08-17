@@ -1,0 +1,63 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0103",
+  "title": "P0 病历草稿 PostgreSQL 持久化、审计与建设期身份边界",
+  "construction_phase": "PERSISTENCE_AND_IDENTITY",
+  "status": "READY_FOR_IMPLEMENTATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "实现仅限建设期显式启用的 PostgreSQL EncounterNoteRepository 和固定本地开发主体解析器。草稿保存必须采用 tenant/clinic/encounter 范围、幂等键哈希、乐观并发、事务内不可变审计事件与配置失败关闭；未获得独立验证和人工验收前不得作为生产临床写入启用。",
+  "non_goals": [
+    "不实现医生签署、补正、作废、打印、处方、发药、收费、AI 写入或后台自动任务。",
+    "不接受客户端提供的用户 ID、临床角色或审批状态。",
+    "不把建设期固定主体解析器部署到 production 环境。"
+  ],
+  "allowed_paths": [
+    "services/integration/migrations/0002_create_encounter_note_draft.sql",
+    "services/integration/src/database/encounter-note-repository.ts",
+    "services/integration/src/database/encounter-note-repository.test.ts",
+    "services/integration/src/adapters/construction/fixed-principal-resolver.ts",
+    "services/integration/src/adapters/construction/fixed-principal-resolver.test.ts",
+    "services/integration/src/config.ts",
+    "services/integration/src/config.test.ts",
+    "services/integration/src/server.ts",
+    "services/integration/src/domain/clinical-note.ts",
+    "services/integration/src/routes/clinical-notes.ts",
+    "services/integration/src/routes/clinical-notes.test.ts",
+    "apps/doctor-web/src/App.tsx",
+    "apps/doctor-web/src/App.test.tsx",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    ".agents/work-items/**"
+  ],
+  "forbidden_actions": [
+    "在 NODE_ENV 非 development 时构造 FixedDevelopmentPrincipalResolver 或启用 DEVELOPMENT_CLINICAL_WRITES。",
+    "将临床正文、身份证件、电话或诊断原文写入审计事件；审计仅保存动作、范围、版本、主体、关联 ID 与内容哈希。",
+    "在更新草稿时忽略 expectedVersion，或在并发冲突时静默覆盖。",
+    "以浏览器 Header、Cookie 展示名或请求体字段决定 CLINICIAN 权限。",
+    "更改已签署病历语义；本工单只处理 draft。"
+  ],
+  "acceptance_criteria": [
+    "草稿更新必须提供 expectedVersion，除同幂等键重放外，版本不匹配返回明确冲突且不覆盖。",
+    "写入草稿与审计事件必须在单一数据库事务内完成；审计只包含不可逆内容哈希。",
+    "生产或任何未显式启用建设期开发写入的环境保持临床草稿端点关闭。",
+    "现有 Patient/Quick Visit/Encounter 和草稿路由测试不得回归。"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "manus.development",
+  "validation_principal": "reviewer.independent",
+  "approval_principal": "clinical_safety_owner@construction",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0103-before-acceptance.json",
+    "integrity_sha256": "53c6752812a90d6ab2343c8901b2c4f493487d9f7129035bafada6df610231b7"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0103.json",
+    "integrity_sha256": "6f37d21fc67bacee7bbca18a4c984497fefe85d1004174b2a36858235fb68dc6"
+  },
+  "integrity_sha256": "d4c5c5bff3729803b8f2edd3b8636d3585f64b9cad24a780eae7490e97275fe7"
+}

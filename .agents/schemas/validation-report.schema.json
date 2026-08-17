@@ -1,0 +1,282 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-clinic.example/schemas/construction/2.1.0/validation-report",
+  "title": "AI Clinic OS Construction ValidationReport",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "risk": {
+      "type": "string",
+      "enum": ["LOW", "MODERATE", "HIGH", "CRITICAL"]
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope_type", "tenant_id", "clinic_id"],
+      "properties": {
+        "scope_type": {
+          "type": "string",
+          "enum": ["PROJECT", "TENANT", "CLINIC"]
+        },
+        "tenant_id": {
+          "type": "string",
+          "pattern": "^(GLOBAL|ten_[A-Za-z0-9_-]{3,128})$"
+        },
+        "clinic_id": {
+          "type": "string",
+          "pattern": "^(GLOBAL|cli_[A-Za-z0-9_-]{3,128})$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "scope_type": {
+                "const": "PROJECT"
+              }
+            },
+            "required": ["scope_type"]
+          },
+          "then": {
+            "properties": {
+              "tenant_id": {
+                "const": "GLOBAL"
+              },
+              "clinic_id": {
+                "const": "GLOBAL"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scope_type": {
+                "const": "TENANT"
+              }
+            },
+            "required": ["scope_type"]
+          },
+          "then": {
+            "properties": {
+              "tenant_id": {
+                "pattern": "^ten_[A-Za-z0-9_-]{3,128}$"
+              },
+              "clinic_id": {
+                "const": "GLOBAL"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scope_type": {
+                "const": "CLINIC"
+              }
+            },
+            "required": ["scope_type"]
+          },
+          "then": {
+            "properties": {
+              "tenant_id": {
+                "pattern": "^ten_[A-Za-z0-9_-]{3,128}$"
+              },
+              "clinic_id": {
+                "pattern": "^cli_[A-Za-z0-9_-]{3,128}$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uri", "integrity_sha256"],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2048
+        },
+        "integrity_sha256": {
+          "$ref": "#/$defs/hash"
+        }
+      }
+    },
+    "principal": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9._@/-]{2,127}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "report_id",
+    "work_item_id",
+    "risk_level",
+    "scope",
+    "implementation_principal",
+    "validation_principal",
+    "validation_mode",
+    "commit_or_tree_ref",
+    "commands",
+    "results",
+    "coverage",
+    "unverified_items",
+    "conclusion",
+    "evidence",
+    "integrity_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.1.0"
+    },
+    "report_id": {
+      "type": "string",
+      "pattern": "^VR-[0-9]{4,}$"
+    },
+    "work_item_id": {
+      "type": "string",
+      "pattern": "^ACI-[0-9]{4,}$"
+    },
+    "risk_level": {
+      "$ref": "#/$defs/risk"
+    },
+    "scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "implementation_principal": {
+      "$ref": "#/$defs/principal"
+    },
+    "validation_principal": {
+      "$ref": "#/$defs/principal"
+    },
+    "approval_principal": {
+      "$ref": "#/$defs/principal"
+    },
+    "validation_mode": {
+      "type": "string",
+      "enum": [
+        "STATIC_GOVERNANCE",
+        "UNIT",
+        "INTEGRATION",
+        "CONTRACT",
+        "E2E",
+        "MIGRATION",
+        "SECURITY",
+        "FAULT_INJECTION",
+        "MIXED"
+      ]
+    },
+    "commit_or_tree_ref": {
+      "type": "string",
+      "minLength": 7,
+      "maxLength": 256
+    },
+    "commands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 3
+      }
+    },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["command", "status", "evidence_ref"],
+        "properties": {
+          "command": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["PASS", "FAIL", "NOT_RUN"]
+          },
+          "evidence_ref": {
+            "$ref": "#/$defs/reference"
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 5
+      }
+    },
+    "unverified_items": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conclusion": {
+      "type": "string",
+      "enum": ["PASS", "CONDITIONAL_PASS", "FAIL", "BLOCKED"]
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/reference"
+      }
+    },
+    "integrity_sha256": {
+      "$ref": "#/$defs/hash"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "risk_level": {
+            "enum": ["HIGH", "CRITICAL"]
+          }
+        },
+        "required": ["risk_level"]
+      },
+      "then": {
+        "required": ["approval_principal"]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "conclusion": {
+            "enum": ["PASS", "CONDITIONAL_PASS"]
+          }
+        },
+        "required": ["conclusion"]
+      },
+      "then": {
+        "properties": {
+          "results": {
+            "contains": {
+              "properties": {
+                "status": {
+                  "const": "PASS"
+                }
+              },
+              "required": ["status"]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

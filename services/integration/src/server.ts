@@ -1,0 +1,68 @@
+import { Pool } from "pg";
+import { createMedplumClinicalGateway } from "./adapters/medplum/medplum-clinical-gateway.js";
+import { FixedDevelopmentPrincipalResolver } from "./adapters/construction/fixed-principal-resolver.js";
+import { buildApp } from "./app.js";
+import { parseEnvironment } from "./config.js";
+import {
+  PostgresEncounterNoteRepository,
+  PostgresSqlDatabase,
+} from "./database/encounter-note-repository.js";
+
+const environment = parseEnvironment(process.env);
+const clinicalGateway =
+  environment.MEDPLUM_BASE_URL &&
+  environment.MEDPLUM_CLIENT_ID &&
+  environment.MEDPLUM_CLIENT_SECRET
+    ? createMedplumClinicalGateway({
+        baseUrl: environment.MEDPLUM_BASE_URL,
+        clientId: environment.MEDPLUM_CLIENT_ID,
+        clientSecret: environment.MEDPLUM_CLIENT_SECRET,
+        patientNumberSystem: environment.MEDPLUM_PATIENT_NUMBER_SYSTEM,
+      })
+    : undefined;
+
+const constructionNoteDependencies =
+  environment.DEVELOPMENT_CLINICAL_WRITES &&
+  environment.DATABASE_URL &&
+  environment.DEVELOPMENT_CLINICIAN_ID
+    ? (() => {
+        const pool = new Pool({ connectionString: environment.DATABASE_URL });
+        return {
+          pool,
+          encounterNoteRepository: new PostgresEncounterNoteRepository(
+            new PostgresSqlDatabase(pool),
+          ),
+          principalResolver: new FixedDevelopmentPrincipalResolver(
+            environment.DEVELOPMENT_CLINICIAN_ID,
+          ),
+        };
+      })()
+    : undefined;
+
+const app = buildApp({
+  logger: true,
+  ...(clinicalGateway ? { clinicalGateway } : {}),
+  ...(constructionNoteDependencies
+    ? {
+        encounterNoteRepository:
+          constructionNoteDependencies.encounterNoteRepository,
+        principalResolver: constructionNoteDependencies.principalResolver,
+      }
+    : {}),
+});
+
+if (constructionNoteDependencies) {
+  app.addHook("onClose", async () => {
+    await constructionNoteDependencies.pool.end();
+  });
+}
+
+try {
+  await app.listen({
+    host: environment.INTEGRATION_HOST,
+    port: environment.INTEGRATION_PORT,
+  });
+} catch (error) {
+  app.log.error(error, "Integration service failed to start");
+  process.exitCode = 1;
+}

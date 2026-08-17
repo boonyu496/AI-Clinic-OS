@@ -1,0 +1,77 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "1259e164-e577-4301-9b50-5a2bee0418aa",
+  "work_item_id": "ACI-0104",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "correlation_id": "c10a3fc2-90d9-45ac-873a-dd3389ed7c1b",
+  "causation_id": "437cd1f7-da2a-479c-9b30-7a94ca7a1ccd",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "contract",
+        "uri": "repo://.agents/CONTRACTS.md",
+        "integrity_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "ConstructionGovernance",
+      "policy_version": "2.1.0",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "scope_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "agent_output",
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0103.json",
+      "integrity_sha256": "ce7924aa96cdb7df3d939877b7d8c7e06ff2ea44acbc437d59d2bb6d1688c82a",
+      "classification": "NO_PATIENT_DATA",
+      "note": "前序草稿持久化仍被独立验证与高风险人工门禁阻断。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate_id": "GATE-P0-0104",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "CLINICAL_SAFETY_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["validation_report", "policy", "audit"]
+      }
+    ]
+  },
+  "objective": "在 ACI-0103 被独立验证并获临床安全人工验收后，设计和实现医生签署、不可覆盖、补正、作废、签署审计和 UI 人工确认状态机。当前只建立阻断性工单，不实施代码。",
+  "non_goals": [
+    "本工单不会在 ACI-0103 获接受前实现、发布或启用任何签署代码。",
+    "不自动签署，不使用 AI 代替临床人员签署，不覆盖原签署内容。"
+  ],
+  "allowed_paths": [".agents/work-items/**"],
+  "forbidden_actions": [
+    "在没有 GATE-P0-0104 正式批准记录时创建或修改医生签署业务代码。",
+    "允许草稿端点直接产生 signed 状态。"
+  ],
+  "inputs": [
+    {
+      "kind": "schema",
+      "uri": "repo://.agents/schemas/task-request.schema.json",
+      "integrity_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "获批准后才产生签署状态机设计、迁移、路由、UI 和独立验证证据。"
+  ],
+  "acceptance_criteria": [
+    "仅在 ACI-0103 接受、门禁获批和可验证临床身份存在后解除阻断。"
+  ],
+  "fallback": "保持草稿状态与人工线下签署流程；不生成数字签署或临床结论。",
+  "integrity_sha256": "765a6e3b16c8c37c958f6e6e58471edec654c1d862d30222a5559bbe95ca3b4e"
+}

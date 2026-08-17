@@ -1,0 +1,104 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "40f8bc7d-8a34-4c6d-9925-725cdb2a0ab2",
+  "work_item_id": "ACI-0101",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "requirements-governance",
+  "correlation_id": "2e1292c3-563e-4d57-b188-8238046d8b9a",
+  "causation_id": "9bd983d5-99f5-4fca-a1fe-370fa0409849",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "contract",
+        "uri": "repo://.agents/REPOSITORY-HOST-SETUP.md",
+        "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "classification": "NO_PATIENT_DATA",
+        "note": "建设期去标识化引用；不包含真实患者数据、凭据或生产回执。"
+      },
+      "issuer": "ConstructionGovernance",
+      "policy_version": "2.1.0",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "scope_hash": "1111111111111111111111111111111111111111111111111111111111111111"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-MASTER-DEVELOPMENT-SPEC-v2.0-SMALL-CLINIC-2026-08-17.md#5-7",
+      "integrity_sha256": "fcb1109be8d036888b8838e05b1fa323025bd7786e203532311a3e49f77b2fa3",
+      "classification": "NO_PATIENT_DATA",
+      "note": "建设期去标识化引用；不包含真实患者数据、凭据或生产回执。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://services/integration/src/app.test.ts",
+      "integrity_sha256": "3f8ecc4edf4a8f8223a3105b42a25907c92257f66f7b058461b9efaaffb9fc4d",
+      "classification": "NO_PATIENT_DATA",
+      "note": "建设期去标识化引用；不包含真实患者数据、凭据或生产回执。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://apps/doctor-web/src/App.test.tsx",
+      "integrity_sha256": "56672c1e9e355ca9aa274e86b0170d5111b0a2adad038adaa126f079dfe48f3f",
+      "classification": "NO_PATIENT_DATA",
+      "note": "建设期去标识化引用；不包含真实患者数据、凭据或生产回执。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "NOT_REQUIRED",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": []
+  },
+  "objective": "冻结现有 Patient Match、Quick Visit 与 Encounter 实现的可复现基线，明确“手工病历草稿—医生签署”最小闭环的领域、API、UI、权限、审计与故障降级验收条件，并拆出后续唯一写 owner 的子工单。",
+  "non_goals": [
+    "不接入真实患者数据、生产凭据或外部正式写入。",
+    "不实现 AI 诊断、自动签署、自动处方、自动发药或自动收费。",
+    "不改变 Patient Match 必须人工确认的规则。"
+  ],
+  "allowed_paths": [
+    "docs/**",
+    ".agents/work-items/**",
+    "services/integration/src/domain/**",
+    "services/integration/src/routes/**",
+    "apps/doctor-web/src/**"
+  ],
+  "forbidden_actions": [
+    "绕过服务端租户、诊所、角色、幂等或审计校验。",
+    "静默覆盖已签署病历或把 AI 候选写成医生确认事实。",
+    "将开发阶段工单用于系统运营、后台自动执行或生产外部写入。"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "classification": "NO_PATIENT_DATA",
+      "note": "建设期去标识化引用；不包含真实患者数据、凭据或生产回执。"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/CONTRACTS.md",
+      "integrity_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "classification": "NO_PATIENT_DATA",
+      "note": "建设期去标识化引用；不包含真实患者数据、凭据或生产回执。"
+    }
+  ],
+  "expected_outputs": [
+    "P0 差异验收矩阵。",
+    "手工病历草稿/签署的领域、API 与 UI 子工单边界。",
+    "不依赖 AI 的故障降级、权限与审计验收条件。"
+  ],
+  "acceptance_criteria": [
+    "现有前后端测试基线被记录，且新增工作不降低患者匹配人工确认与 Quick Visit 直接接诊能力。",
+    "后续实现子工单分别拥有唯一 code owner、明确允许路径、验收测试和失败安全默认。",
+    "任何病历签署设计均遵守原文锁定、补正/附记/作废有原因和审计的约束。"
+  ],
+  "fallback": "任一安全、审计、权限或状态机证据不足时，停止正式写路径设计并保持手工记录/只读历史的安全默认。",
+  "integrity_sha256": "fb4aa705fce7607811939ee7c4ef75eab2c981abc262229c1d5c0e69e67d0e34"
+}

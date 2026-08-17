@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "44444444-4444-4444-8444-444444444444",
+  "work_item_id": "ACI-0001",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": ["orchestrator", "verification-release"],
+  "correlation_id": "22222222-2222-4222-8222-222222222222",
+  "causation_id": "11111111-1111-4111-8111-111111111111",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "secure://policy-proofs/aci-0001-project-scope",
+        "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "classification": "NO_PATIENT_DATA",
+        "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+      },
+      "issuer": "PolicyService",
+      "policy_version": "2.0.0",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "scope_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "secure://test-runs/ACI-0001/domain-state-machine",
+      "integrity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "classification": "NO_PATIENT_DATA",
+      "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-CLINICAL-001",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "CLINICAL_SAFETY_OWNER",
+        "decision": "APPROVE_OR_REJECT",
+        "evidence_kinds": ["contract", "test", "audit"]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "已产出签署与补正状态机及迁移候选，并提供高风险执行审批收据和可重现测试证据。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/encounter.ts",
+      "integrity_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "classification": "NO_PATIENT_DATA",
+      "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+    }
+  ],
+  "contracts_produced": ["DomainContract@2.0.0"],
+  "risk_and_fallback": "若升级库验证失败，停止发布并按 MigrationPlan 执行补偿或回滚。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": ["独立重跑状态机和升级迁移测试"],
+    "blocked_by": []
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "secure://gate-receipts/aci-0001",
+        "integrity_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "classification": "NO_PATIENT_DATA",
+        "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/hashed",
+      "integrity_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "classification": "NO_PATIENT_DATA",
+      "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/hashed",
+      "integrity_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "classification": "NO_PATIENT_DATA",
+      "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/hashed",
+      "integrity_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "classification": "NO_PATIENT_DATA",
+      "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+    },
+    "separation_status": "RUNTIME_VERIFIED_SEPARATE"
+  },
+  "integrity_sha256": "6666666666666666666666666666666666666666666666666666666666666666"
+}

@@ -1,0 +1,125 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "a5155beb-768d-41de-a3b6-69ac84d127d3",
+  "work_item_id": "ACI-0102",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": ["orchestrator", "verification-release", "clinical-safety"],
+  "correlation_id": "c10a3fc2-90d9-45ac-873a-dd3389ed7c1b",
+  "causation_id": "ff33a24d-d525-4d64-9bc7-9d166bdf57e1",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "contract",
+        "uri": "repo://.agents/CONTRACTS.md",
+        "integrity_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "classification": "NO_PATIENT_DATA",
+        "note": "建设期范围契约；不含患者数据或凭据。"
+      },
+      "issuer": "ConstructionGovernance",
+      "policy_version": "2.1.0",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "scope_hash": "4444444444444444444444444444444444444444444444444444444444444444"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/routes/clinical-notes.test.ts",
+      "integrity_sha256": "d4c2d840f59612cfd5b657b56eb99f0e8b44b6443aef5ce7212723ff1a1f8d0c",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Vitest：3 个病历草稿路由安全用例通过。"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://apps/doctor-web/src/App.test.tsx",
+      "integrity_sha256": "649276328e5d0214a8e8f3314edd08d0ab6fa692c1ce864f6f5f6f6525b39e13",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Vitest：Quick Visit 与手工病历草稿交互用例通过。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "NOT_REQUIRED",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": []
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "已在既有 Patient Match/Quick Visit/Encounter 切片上增量实现手工病历草稿端点与工作台入口。写入必须经过 scoped Encounter 读取、CLINICIAN 角色解析、可注入草稿仓储和 Idempotency-Key；任一控制未配置时返回明确 503 且不保存。医生签署、补正、作废、AI 写入、处方、发药和收费均未实现。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/routes/clinical-notes.ts",
+      "integrity_sha256": "4c325884affca7161557733cf53c57da8d3814c3ab30d15309a101f5472a622b",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受范围、身份与配置门禁保护的草稿路由。"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+      "integrity_sha256": "449da98d45685276e1f877b11db1ca79d1d15e68d7807aac155ffb9d39e649cb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "新增 scoped active Encounter 读取。"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/App.tsx",
+      "integrity_sha256": "33f5bd87f0c470a3a0d4ff9f226aa7c87dfa479f66e20ee556c26d14158bbce6",
+      "classification": "NO_PATIENT_DATA",
+      "note": "接诊后手工草稿 UI，明确签署未启用。"
+    }
+  ],
+  "contracts_produced": [
+    "EncounterNoteDraft@P0",
+    "EncounterNoteRepository@P0",
+    "PrincipalResolver@P0",
+    "ClinicalGateway.getEncounter@P0"
+  ],
+  "risk_and_fallback": "当前没有生产仓储和经过验证的身份解析器注入，因此默认部署路径返回 CLINICAL_NOTE_WORKFLOW_UNCONFIGURED 或 CLINICAL_IDENTITY_UNCONFIGURED 并保持 STOP_NO_WRITE。不得通过内存缓存、浏览器本地存储或客户端角色头绕过该控制。",
+  "handoff": {
+    "next_agents": ["verification-release", "clinical-safety"],
+    "acceptance_conditions": [
+      "由不同于实现者的 reviewer 重跑服务端 22 个测试、前端 5 个测试、两端 TypeScript 检查和前端生产构建。",
+      "审阅生产仓储必须包含 tenant/clinic/encounter 作用域、不可变审计、乐观并发、签署后不可覆写和失败补偿。",
+      "在任何部署前审阅真实 IAM principal 绑定与代码托管平台必需检查。"
+    ],
+    "blocked_by": [
+      "真实生产级 EncounterNoteRepository、不可变审计存储和经验证身份解析器尚未实现。",
+      "医生签署及其补正/作废状态机未实现，故本切片只能作为草稿候选。"
+    ]
+  },
+  "approval_status": {
+    "state": "NOT_REQUIRED",
+    "safe_default_active": false,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/manus.development",
+      "integrity_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实现主体声明；尚无运行时身份绑定。"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/reviewer.independent",
+      "integrity_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "classification": "NO_PATIENT_DATA",
+      "note": "待独立验证主体；本输出不宣称验证已完成。"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/not-required",
+      "integrity_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+      "classification": "NO_PATIENT_DATA",
+      "note": "本 MODERATE 工单无需额外审批。"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "a92df32b845a83e996a70c2fd2ca8f08f540c04e025f8e187d1e679fec8220e3"
+}

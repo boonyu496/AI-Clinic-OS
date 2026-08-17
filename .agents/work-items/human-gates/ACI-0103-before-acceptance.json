@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-P0-0103",
+  "work_item_id": "ACI-0103",
+  "state": "AWAITING_EVIDENCE_AND_APPROVAL",
+  "approver_role": "CLINICAL_SAFETY_OWNER",
+  "approval_principal": "clinical_safety_owner@construction",
+  "decision_boundary": "BEFORE_ACCEPTANCE",
+  "safe_default": "STOP_NO_WRITE",
+  "required_evidence": [
+    "independent_validation_report",
+    "migration_review",
+    "audit_minimization_review",
+    "identity_boundary_review"
+  ],
+  "note": "此记录仅说明未来人工门禁要求，绝不表示批准已授予。",
+  "integrity_sha256": "45e54255abb81a2aecf0d6d7253286202b87190098c0a86ce2cce9f0a40837d8"
+}

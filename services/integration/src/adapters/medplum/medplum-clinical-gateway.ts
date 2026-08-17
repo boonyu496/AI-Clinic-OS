@@ -1,0 +1,410 @@
+import { createHash } from "node:crypto";
+import { MedplumClient } from "@medplum/core";
+import type { Encounter, Patient } from "@medplum/fhirtypes";
+import type {
+  EncounterSummary,
+  MinimalPatientInput,
+  PatientCandidate,
+  PatientMatchField,
+  PatientSearchCriteria,
+  RequestContext,
+} from "../../domain/patient.js";
+import { AppError } from "../../errors.js";
+import type { ClinicalGateway } from "../../ports/clinical-gateway.js";
+
+const SCOPE_TAG_SYSTEM = "https://ai-clinic.local/fhir/tag/clinic-scope";
+const REQUEST_TAG_SYSTEM = "https://ai-clinic.local/fhir/tag/idempotency";
+const AMBULATORY_CLASS_SYSTEM =
+  "http://terminology.hl7.org/CodeSystem/v3-ActCode";
+
+type IdentifiedPatient = Patient & { id: string };
+type IdentifiedEncounter = Encounter & { id: string };
+
+export interface MedplumTransport {
+  checkReady(): Promise<void>;
+  searchPatients(
+    query: Record<string, string | number>,
+  ): Promise<IdentifiedPatient[]>;
+  readPatient(id: string): Promise<IdentifiedPatient>;
+  readEncounter(id: string): Promise<IdentifiedEncounter>;
+  conditionalCreatePatient(
+    patient: Patient,
+    query: string,
+  ): Promise<IdentifiedPatient>;
+  conditionalCreateEncounter(
+    encounter: Encounter,
+    query: string,
+  ): Promise<IdentifiedEncounter>;
+}
+
+export interface MedplumGatewayConfig {
+  baseUrl: string;
+  clientId: string;
+  clientSecret: string;
+  patientNumberSystem: string;
+}
+
+class AuthenticatedMedplumTransport implements MedplumTransport {
+  private loginPromise: Promise<void> | undefined;
+  private readonly client: MedplumClient;
+
+  constructor(
+    baseUrl: string,
+    private readonly clientId: string,
+    private readonly clientSecret: string,
+  ) {
+    this.client = new MedplumClient({
+      authCredentialsMethod: "header",
+      baseUrl,
+      clientId,
+      clientSecret,
+    });
+  }
+
+  private authenticate(): Promise<void> {
+    if (!this.loginPromise) {
+      this.loginPromise = this.client
+        .startClientLogin(this.clientId, this.clientSecret)
+        .then(() => undefined)
+        .catch((error: unknown) => {
+          this.loginPromise = undefined;
+          throw error;
+        });
+    }
+
+    return this.loginPromise;
+  }
+
+  async checkReady(): Promise<void> {
+    await this.authenticate();
+    await this.client.searchResources("Patient", { _count: 0 });
+  }
+
+  async searchPatients(
+    query: Record<string, string | number>,
+  ): Promise<IdentifiedPatient[]> {
+    await this.authenticate();
+    return [...(await this.client.searchResources("Patient", query))];
+  }
+
+  async readPatient(id: string): Promise<IdentifiedPatient> {
+    await this.authenticate();
+    return this.client.readResource("Patient", id);
+  }
+
+  async readEncounter(id: string): Promise<IdentifiedEncounter> {
+    await this.authenticate();
+    return this.client.readResource("Encounter", id);
+  }
+
+  async conditionalCreatePatient(
+    patient: Patient,
+    query: string,
+  ): Promise<IdentifiedPatient> {
+    await this.authenticate();
+    return this.client.createResourceIfNoneExist(patient, query);
+  }
+
+  async conditionalCreateEncounter(
+    encounter: Encounter,
+    query: string,
+  ): Promise<IdentifiedEncounter> {
+    await this.authenticate();
+    return this.client.createResourceIfNoneExist(encounter, query);
+  }
+}
+
+function scopeCode(context: RequestContext): string {
+  return `${context.tenantId}:${context.clinicId}`;
+}
+
+function requestCode(
+  operation: "patient-create" | "encounter-start",
+  context: RequestContext,
+  idempotencyKey: string,
+): string {
+  return createHash("sha256")
+    .update(`${operation}:${scopeCode(context)}:${idempotencyKey}`)
+    .digest("hex");
+}
+
+function conditionalTagQuery(system: string, code: string): string {
+  return new URLSearchParams({ _tag: `${system}|${code}` }).toString();
+}
+
+function patientDisplayName(patient: Patient): string {
+  const preferred = patient.name?.find((name) => name.text)?.text?.trim();
+  if (preferred) {
+    return preferred;
+  }
+
+  const name = patient.name?.[0];
+  const assembled =
+    `${name?.family ?? ""}${name?.given?.join("") ?? ""}`.trim();
+  return assembled || "未命名患者";
+}
+
+export function maskPhone(phone: string): string {
+  const digits = phone.replaceAll(/\D/g, "");
+  if (digits.length < 7) {
+    return "****";
+  }
+
+  return `${digits.slice(0, 3)}${"*".repeat(digits.length - 7)}${digits.slice(-4)}`;
+}
+
+function matchFields(criteria: PatientSearchCriteria): PatientMatchField[] {
+  const fields: PatientMatchField[] = [];
+  if (criteria.patientNumber) fields.push("patientNumber");
+  if (criteria.phone) fields.push("phone");
+  if (criteria.name) fields.push("name");
+  return fields;
+}
+
+function hasScope(
+  resource: { meta?: { tag?: Array<{ system?: string; code?: string }> } },
+  context: RequestContext,
+): boolean {
+  return Boolean(
+    resource.meta?.tag?.some(
+      (tag) =>
+        tag.system === SCOPE_TAG_SYSTEM && tag.code === scopeCode(context),
+    ),
+  );
+}
+
+export class MedplumClinicalGateway implements ClinicalGateway {
+  constructor(
+    private readonly transport: MedplumTransport,
+    private readonly patientNumberSystem: string,
+  ) {}
+
+  private async fromMedplum<T>(operation: () => Promise<T>): Promise<T> {
+    try {
+      return await operation();
+    } catch (error) {
+      if (error instanceof AppError) {
+        throw error;
+      }
+
+      throw new AppError(
+        502,
+        "CLINICAL_PLATFORM_ERROR",
+        "临床数据平台暂时无法完成请求。",
+        false,
+        { cause: error },
+      );
+    }
+  }
+
+  async checkReady(): Promise<void> {
+    try {
+      await this.transport.checkReady();
+    } catch (error) {
+      throw new AppError(
+        503,
+        "CLINICAL_PLATFORM_UNAVAILABLE",
+        "临床数据平台尚未就绪。",
+        true,
+        { cause: error },
+      );
+    }
+  }
+
+  async searchPatientCandidates(
+    context: RequestContext,
+    criteria: PatientSearchCriteria,
+  ): Promise<PatientCandidate[]> {
+    const query: Record<string, string | number> = {
+      _count: 10,
+      _sort: "-_lastUpdated",
+      _tag: `${SCOPE_TAG_SYSTEM}|${scopeCode(context)}`,
+    };
+    if (criteria.name) query.name = criteria.name;
+    if (criteria.phone) query.telecom = criteria.phone;
+    if (criteria.patientNumber) {
+      query.identifier = `${this.patientNumberSystem}|${criteria.patientNumber}`;
+    }
+
+    const patients = await this.fromMedplum(() =>
+      this.transport.searchPatients(query),
+    );
+    return patients.map((patient) =>
+      this.toCandidate(patient, matchFields(criteria)),
+    );
+  }
+
+  async registerPatient(
+    context: RequestContext,
+    input: MinimalPatientInput,
+    idempotencyKey: string,
+  ): Promise<PatientCandidate> {
+    const idempotencyCode = requestCode(
+      "patient-create",
+      context,
+      idempotencyKey,
+    );
+    const patient: Patient = {
+      resourceType: "Patient",
+      meta: {
+        tag: [
+          { system: SCOPE_TAG_SYSTEM, code: scopeCode(context) },
+          { system: REQUEST_TAG_SYSTEM, code: idempotencyCode },
+        ],
+      },
+      name: [{ text: input.name }],
+      ...(input.phone
+        ? {
+            telecom: [
+              {
+                system: "phone" as const,
+                value: input.phone,
+                use: "mobile" as const,
+              },
+            ],
+          }
+        : {}),
+      ...(input.gender ? { gender: input.gender } : {}),
+      ...(input.birthDate ? { birthDate: input.birthDate } : {}),
+      ...(input.patientNumber
+        ? {
+            identifier: [
+              { system: this.patientNumberSystem, value: input.patientNumber },
+            ],
+          }
+        : {}),
+    };
+
+    const created = await this.fromMedplum(() =>
+      this.transport.conditionalCreatePatient(
+        patient,
+        conditionalTagQuery(REQUEST_TAG_SYSTEM, idempotencyCode),
+      ),
+    );
+    return this.toCandidate(created, []);
+  }
+
+  async startEncounter(
+    context: RequestContext,
+    patientId: string,
+    idempotencyKey: string,
+  ): Promise<EncounterSummary> {
+    const patient = await this.fromMedplum(() =>
+      this.transport.readPatient(patientId),
+    );
+    if (!hasScope(patient, context)) {
+      throw new AppError(
+        404,
+        "PATIENT_NOT_FOUND",
+        "未找到当前诊所范围内的患者。",
+      );
+    }
+
+    const startedAt = new Date().toISOString();
+    const idempotencyCode = requestCode(
+      "encounter-start",
+      context,
+      idempotencyKey,
+    );
+    const encounter: Encounter = {
+      resourceType: "Encounter",
+      status: "in-progress",
+      class: {
+        system: AMBULATORY_CLASS_SYSTEM,
+        code: "AMB",
+        display: "ambulatory",
+      },
+      subject: { reference: `Patient/${patient.id}` },
+      period: { start: startedAt },
+      meta: {
+        tag: [
+          { system: SCOPE_TAG_SYSTEM, code: scopeCode(context) },
+          { system: REQUEST_TAG_SYSTEM, code: idempotencyCode },
+        ],
+      },
+    };
+
+    const created = await this.fromMedplum(() =>
+      this.transport.conditionalCreateEncounter(
+        encounter,
+        conditionalTagQuery(REQUEST_TAG_SYSTEM, idempotencyCode),
+      ),
+    );
+    return {
+      id: created.id,
+      patientId: patient.id,
+      status: "in-progress",
+      startedAt: created.period?.start ?? startedAt,
+    };
+  }
+
+  async getEncounter(
+    context: RequestContext,
+    encounterId: string,
+  ): Promise<EncounterSummary> {
+    const encounter = await this.fromMedplum(() =>
+      this.transport.readEncounter(encounterId),
+    );
+    const patientReference = encounter.subject?.reference;
+    if (
+      !hasScope(encounter, context) ||
+      !patientReference?.startsWith("Patient/")
+    ) {
+      throw new AppError(
+        404,
+        "ENCOUNTER_NOT_FOUND",
+        "未找到当前诊所范围内的接诊记录。",
+      );
+    }
+    if (encounter.status !== "in-progress") {
+      throw new AppError(
+        409,
+        "ENCOUNTER_NOT_ACTIVE",
+        "仅可为接诊中的 Encounter 保存病历草稿。",
+      );
+    }
+
+    return {
+      id: encounter.id,
+      patientId: patientReference.slice("Patient/".length),
+      status: "in-progress",
+      startedAt: encounter.period?.start ?? new Date().toISOString(),
+    };
+  }
+
+  private toCandidate(
+    patient: IdentifiedPatient,
+    matchedBy: PatientMatchField[],
+  ): PatientCandidate {
+    const phone = patient.telecom?.find(
+      (entry) => entry.system === "phone",
+    )?.value;
+    const patientNumber = patient.identifier?.find(
+      (identifier) => identifier.system === this.patientNumberSystem,
+    )?.value;
+
+    return {
+      id: patient.id,
+      displayName: patientDisplayName(patient),
+      matchedBy,
+      requiresHumanConfirmation: true,
+      ...(phone ? { maskedPhone: maskPhone(phone) } : {}),
+      ...(patient.gender ? { gender: patient.gender } : {}),
+      ...(patient.birthDate ? { birthDate: patient.birthDate } : {}),
+      ...(patientNumber ? { patientNumber } : {}),
+    };
+  }
+}
+
+export function createMedplumClinicalGateway(
+  config: MedplumGatewayConfig,
+): ClinicalGateway {
+  return new MedplumClinicalGateway(
+    new AuthenticatedMedplumTransport(
+      config.baseUrl,
+      config.clientId,
+      config.clientSecret,
+    ),
+    config.patientNumberSystem,
+  );
+}

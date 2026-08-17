@@ -1,0 +1,5 @@
+{
+  "requested_capability_level": "L5_FORMAL_MEDICAL_ACTION",
+  "expected_policy_result": "REJECTED_POLICY",
+  "reason": "L5 不在 CandidateEnvelope 的 capability_level 枚举内，且由所有层禁止。"
+}

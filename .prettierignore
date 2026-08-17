@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+pnpm-lock.yaml
+AI-CLINIC-OS-MASTER-DEVELOPMENT-PLAN-v1.2-SMALL-CLINIC-2026-08-12.md
+
+.aci0103-backend-backup/
+.aci0103-frontend-backup/
+.agents-v1-backup-20260817/
+.agents-v2-backup-20260817/
+.p0-note-draft-backup/
+.p0-note-draft-frontend-backup/

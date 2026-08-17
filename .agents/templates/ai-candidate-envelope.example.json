@@ -1,0 +1,105 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "88888888-8888-4888-8888-888888888888",
+  "work_item_id": "ACI-0003",
+  "message_type": "CANDIDATE_ENVELOPE",
+  "producer": "ai-copilot",
+  "correlation_id": "99999999-9999-4999-8999-999999999999",
+  "causation_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+  "classification": "SECURE_REFERENCE_ONLY",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "secure://policy-proofs/aci-0001-project-scope",
+        "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "classification": "NO_PATIENT_DATA",
+        "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+      },
+      "issuer": "PolicyService",
+      "policy_version": "2.0.0",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "scope_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "capability_level": "L4_PATIENT_SPECIFIC_CLINICAL_CANDIDATE",
+  "disposition": "CLINICIAN_CONFIRMATION_REQUIRED",
+  "content_ref": {
+    "kind": "secure_data_reference",
+    "uri": "secure://candidate-content/aci-0003",
+    "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "classification": "NO_PATIENT_DATA",
+    "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+  },
+  "provenance": {
+    "ai_run_ref": {
+      "kind": "audit",
+      "uri": "secure://ai-runs/aci-0003",
+      "integrity_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+    },
+    "model_ref": {
+      "kind": "contract",
+      "uri": "secure://models/provider-version",
+      "integrity_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "classification": "NO_PATIENT_DATA",
+      "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+    },
+    "prompt_version": "2026.08.17.1",
+    "knowledge_snapshot_ref": {
+      "kind": "contract",
+      "uri": "secure://knowledge-snapshots/2026-08-17",
+      "integrity_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "classification": "NO_PATIENT_DATA",
+      "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+    },
+    "field_source_refs": [
+      {
+        "kind": "secure_data_reference",
+        "uri": "secure://facts/authorized-minimum-set",
+        "integrity_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "classification": "NO_PATIENT_DATA",
+        "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+      }
+    ]
+  },
+  "uncertainty": {
+    "confidence_band": "MEDIUM",
+    "abstention_reason": "无；但必须由医生独立核对，不能直接执行。",
+    "known_conflicts": ["示例无真实临床数据。"]
+  },
+  "safety_assessment_ref": {
+    "kind": "contract",
+    "uri": "secure://safety-assessments/aci-0003",
+    "integrity_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "classification": "NO_PATIENT_DATA",
+    "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+  },
+  "evidence_cards": [
+    {
+      "kind": "contract",
+      "uri": "secure://evidence-cards/aci-0003",
+      "integrity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "classification": "NO_PATIENT_DATA",
+      "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+    }
+  ],
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "secure://gate-receipts/aci-0001",
+        "integrity_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "classification": "NO_PATIENT_DATA",
+        "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+      }
+    ]
+  },
+  "integrity_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+}

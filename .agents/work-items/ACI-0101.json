@@ -1,0 +1,38 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0101",
+  "title": "P0 最小门诊闭环的续开发差异冻结与拆分",
+  "construction_phase": "GOVERNANCE",
+  "status": "DRAFT",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "在既有患者搜索、建档和直接接诊切片上，冻结继续开发而非重写的 P0 边界，并拆分手工病历草稿、医生签署、审计和医生工作台的实施子工单。",
+  "non_goals": [
+    "不在本工单直接声明任何临床功能已实现。",
+    "不进入系统运营或启动常驻/后台 Agent。",
+    "不引入 AI 临床结论或自动执行。"
+  ],
+  "allowed_paths": ["docs/**", ".agents/work-items/**"],
+  "forbidden_actions": [
+    "不经后续实现工单直接改写患者、Encounter、病历或签署业务逻辑。",
+    "不以文档状态替代独立测试、人工审阅或服务端安全控制。"
+  ],
+  "acceptance_criteria": [
+    "形成可供领域、API、工作台和验证 Agent 消费的 P0 子工单范围。",
+    "每个子工单均包含安全默认、唯一 owner、允许路径、测试和审计要求。",
+    "既有基线测试、规范版本和受控治理校验引用可被追溯。"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "manus.development",
+  "validation_principal": "reviewer.independent",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0101.json",
+    "integrity_sha256": "9b7eddc8425cea18cec8db0a916ed845b90d89ba8f4bd29ea56844eb00b0c3d1"
+  },
+  "integrity_sha256": "a3ee07d19f39d0a5af6457f35b39fc5001fe0d5296732a6b68366fe0d2a35b8f"
+}

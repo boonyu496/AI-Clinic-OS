@@ -1,0 +1,81 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "55555555-5555-4555-8555-555555555555",
+  "work_item_id": "ACI-0002",
+  "message_type": "DECISION_REQUIRED",
+  "producer": "clinical-safety",
+  "correlation_id": "66666666-6666-4666-8666-666666666666",
+  "causation_id": "77777777-7777-4777-8777-777777777777",
+  "risk_level": "CRITICAL",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "secure://policy-proofs/aci-0001-project-scope",
+        "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "classification": "NO_PATIENT_DATA",
+        "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+      },
+      "issuer": "PolicyService",
+      "policy_version": "2.0.0",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "scope_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "contract",
+      "uri": "repo://docs/07-AI-CLINICAL-SAFETY.md",
+      "integrity_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "classification": "NO_PATIENT_DATA",
+      "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-CLINICAL-001",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "CLINICAL_SAFETY_OWNER",
+        "decision": "APPROVE_OR_REJECT",
+        "evidence_kinds": ["contract", "test", "audit"]
+      }
+    ]
+  },
+  "decision_owner_role": "临床负责人",
+  "question": "某高风险相互作用规则是否允许在满足指定条件时由医生覆盖？",
+  "options": [
+    {
+      "id": "A",
+      "description": "始终阻断，不允许覆盖。",
+      "patient_safety_impact": "最保守，可避免在证据不足时放行。",
+      "compliance_impact": "保留最严格的规则执行与审计轨迹。",
+      "operational_impact": "可能增加转诊或替代治疗工作量。"
+    },
+    {
+      "id": "B",
+      "description": "允许指定角色在加强确认后覆盖。",
+      "patient_safety_impact": "需要经过临床论证与明确的风险告知。",
+      "compliance_impact": "需要记录授权、原因、证据与不可变审计。",
+      "operational_impact": "降低部分异常场景的阻断，但增加审批步骤。"
+    }
+  ],
+  "safe_default": "在决定前阻断正式处方和发药，只允许人工核对。",
+  "deadline_behavior": "超过决策时限继续阻断，绝不自动放行。",
+  "decision_evidence": [
+    {
+      "kind": "audit",
+      "uri": "secure://evidence/clinical-rule-review/aci-0002",
+      "integrity_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+      "classification": "NO_PATIENT_DATA",
+      "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+    }
+  ],
+  "integrity_sha256": "9999999999999999999999999999999999999999999999999999999999999999"
+}

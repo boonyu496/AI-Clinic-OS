@@ -1,0 +1,27 @@
+{
+    "schema_version":  "1.0.0",
+    "work_item_id":  "ACI-0105",
+    "classification":  "NO_PATIENT_DATA",
+    "executed_at_utc":  "2026-08-17T16:40:57.9063749Z",
+    "result":  "PASS",
+    "isolation":  {
+                      "container_name_prefix":  "aci0105-isolated-postgres-",
+                      "image":  "postgres:16-alpine",
+                      "port_binding":  "127.0.0.1:random -\u003e 5432/tcp",
+                      "data":  "synthetic only",
+                      "external_databases":  "not used"
+                  },
+    "results":  {
+                    "first_migration_run":  true,
+                    "second_migration_run":  true,
+                    "migration_ledger_idempotent":  true,
+                    "encounter_scope_unique_constraint":  true,
+                    "audit_schema_minimized":  true,
+                    "failed_migration_rolled_back":  true
+                },
+    "cleanup":  {
+                    "container_removed":  true,
+                    "temporary_migration_removed":  true
+                },
+    "failure_summary":  null
+}

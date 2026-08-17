@@ -1,0 +1,93 @@
+{
+  "schema_version": "2.0.0",
+  "ticket_id": "abababab-abab-4bab-8bab-abababababab",
+  "work_item_id": "ACI-0001",
+  "message_type": "EXECUTION_TICKET",
+  "assigned_agent": "clinical-domain-data",
+  "execution_principal_ref": {
+    "kind": "audit",
+    "uri": "secure://principals/runner/hashed",
+    "integrity_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+    "classification": "NO_PATIENT_DATA",
+    "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+  },
+  "implementation_principal_ref": {
+    "kind": "audit",
+    "uri": "secure://principals/implementation/hashed",
+    "integrity_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+    "classification": "NO_PATIENT_DATA",
+    "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+  },
+  "validation_principal_ref": {
+    "kind": "audit",
+    "uri": "secure://principals/validation/hashed",
+    "integrity_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+    "classification": "NO_PATIENT_DATA",
+    "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+  },
+  "approval_principal_ref": {
+    "kind": "audit",
+    "uri": "secure://principals/approval/hashed",
+    "integrity_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+    "classification": "NO_PATIENT_DATA",
+    "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+  },
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "secure://policy-proofs/aci-0001-project-scope",
+        "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "classification": "NO_PATIENT_DATA",
+        "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+      },
+      "issuer": "PolicyService",
+      "policy_version": "2.0.0",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "scope_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "task_request_ref": {
+    "kind": "contract",
+    "uri": "secure://task-requests/ACI-0001",
+    "integrity_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+    "classification": "NO_PATIENT_DATA",
+    "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+  },
+  "approval_receipts": [
+    {
+      "kind": "approval_receipt",
+      "uri": "secure://gate-receipts/aci-0001",
+      "integrity_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+      "classification": "NO_PATIENT_DATA",
+      "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+    }
+  ],
+  "allowed_paths": ["services/integration/src/domain/**"],
+  "capability_allowlist": [
+    "READ_REPOSITORY",
+    "WRITE_ALLOWLISTED_PATHS",
+    "RUN_TESTS",
+    "CREATE_SECURE_ARTIFACT",
+    "REQUEST_HUMAN_GATE"
+  ],
+  "expires_at": "2030-01-01T00:00:00Z",
+  "task_store_ref": {
+    "kind": "audit",
+    "uri": "secure://task-store/ACI-0001",
+    "integrity_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+    "classification": "NO_PATIENT_DATA",
+    "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+  },
+  "audit_sink_ref": {
+    "kind": "audit",
+    "uri": "secure://runtime-audit/ACI-0001",
+    "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "classification": "NO_PATIENT_DATA",
+    "note": "仅为 Schema 模板；不含患者数据或真实凭据。"
+  },
+  "integrity_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+}

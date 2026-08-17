@@ -1,0 +1,622 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-clinic.example/schemas/agent-governance/2.0.0/ai-clinic-os-candidateenvelope",
+  "title": "AI Clinic OS CandidateEnvelope",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "agent_id": {
+      "type": "string",
+      "enum": [
+        "orchestrator",
+        "requirements-governance",
+        "clinical-domain-data",
+        "clinical-safety",
+        "integration",
+        "api-workflow",
+        "doctor-workspace",
+        "ai-copilot",
+        "iam-audit",
+        "verification-release",
+        "identity-governance",
+        "dispense-financial-reconciliation",
+        "agent-runtime-assurance"
+      ]
+    },
+    "risk": {
+      "type": "string",
+      "enum": ["LOW", "MODERATE", "HIGH", "CRITICAL"]
+    },
+    "classification": {
+      "type": "string",
+      "enum": ["NO_PATIENT_DATA", "SECURE_REFERENCE_ONLY"]
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "uri", "integrity_sha256", "classification"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "spec",
+            "code",
+            "contract",
+            "test",
+            "audit",
+            "secure_data_reference",
+            "decision",
+            "external_receipt",
+            "approval_receipt",
+            "runtime_ticket"
+          ]
+        },
+        "uri": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 2048
+        },
+        "integrity_sha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "classification": {
+          "$ref": "#/$defs/classification"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope_type",
+        "tenant_id",
+        "clinic_id",
+        "authorization_proof"
+      ],
+      "properties": {
+        "scope_type": {
+          "type": "string",
+          "enum": ["PROJECT", "TENANT", "CLINIC"]
+        },
+        "tenant_id": {
+          "type": "string",
+          "pattern": "^(GLOBAL|ten_[A-Za-z0-9_-]{3,128})$"
+        },
+        "clinic_id": {
+          "type": "string",
+          "pattern": "^(GLOBAL|cli_[A-Za-z0-9_-]{3,128})$"
+        },
+        "authorization_proof": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "proof_ref",
+            "issuer",
+            "policy_version",
+            "expires_at",
+            "scope_hash"
+          ],
+          "properties": {
+            "proof_ref": {
+              "$ref": "#/$defs/reference"
+            },
+            "issuer": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 160
+            },
+            "policy_version": {
+              "type": "string",
+              "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+            },
+            "expires_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "scope_hash": {
+              "$ref": "#/$defs/hash"
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "scope_type": {
+                "const": "PROJECT"
+              }
+            },
+            "required": ["scope_type"]
+          },
+          "then": {
+            "properties": {
+              "tenant_id": {
+                "const": "GLOBAL"
+              },
+              "clinic_id": {
+                "const": "GLOBAL"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scope_type": {
+                "const": "TENANT"
+              }
+            },
+            "required": ["scope_type"]
+          },
+          "then": {
+            "properties": {
+              "tenant_id": {
+                "pattern": "^ten_[A-Za-z0-9_-]{3,128}$"
+              },
+              "clinic_id": {
+                "const": "GLOBAL"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scope_type": {
+                "const": "CLINIC"
+              }
+            },
+            "required": ["scope_type"]
+          },
+          "then": {
+            "properties": {
+              "tenant_id": {
+                "pattern": "^ten_[A-Za-z0-9_-]{3,128}$"
+              },
+              "clinic_id": {
+                "pattern": "^cli_[A-Za-z0-9_-]{3,128}$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "approval_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirement", "safe_default", "gates"],
+      "properties": {
+        "requirement": {
+          "type": "string",
+          "enum": [
+            "NOT_REQUIRED",
+            "REQUIRED_BEFORE_EXECUTION",
+            "REQUIRED_BEFORE_ACCEPTANCE",
+            "REQUIRED_BEFORE_RELEASE"
+          ]
+        },
+        "safe_default": {
+          "type": "string",
+          "enum": [
+            "STOP_NO_WRITE",
+            "READ_ONLY",
+            "MANUAL_WORKFLOW",
+            "PENDING_RECONCILIATION"
+          ]
+        },
+        "gates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "gate_id",
+              "when",
+              "approver_role",
+              "decision",
+              "evidence_kinds"
+            ],
+            "properties": {
+              "gate_id": {
+                "type": "string",
+                "pattern": "^GATE-[A-Z0-9_-]{3,64}$"
+              },
+              "when": {
+                "type": "string",
+                "enum": [
+                  "BEFORE_EXECUTION",
+                  "BEFORE_ACCEPTANCE",
+                  "BEFORE_RELEASE"
+                ]
+              },
+              "approver_role": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 128
+              },
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "APPROVE_OR_REJECT",
+                  "APPROVE_REJECT_OR_REQUEST_CHANGES"
+                ]
+              },
+              "evidence_kinds": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "requirement": {
+                "const": "NOT_REQUIRED"
+              }
+            },
+            "required": ["requirement"]
+          },
+          "then": {
+            "properties": {
+              "gates": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "gates": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "approval_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "safe_default_active", "gate_receipts"],
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": ["NOT_REQUIRED", "AWAITING", "GRANTED", "REJECTED", "EXPIRED"]
+        },
+        "safe_default_active": {
+          "type": "boolean"
+        },
+        "gate_receipts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "GRANTED"
+              }
+            },
+            "required": ["state"]
+          },
+          "then": {
+            "properties": {
+              "gate_receipts": {
+                "minItems": 1
+              },
+              "safe_default_active": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": ["AWAITING", "REJECTED", "EXPIRED"]
+              }
+            },
+            "required": ["state"]
+          },
+          "then": {
+            "properties": {
+              "safe_default_active": {
+                "const": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "segregation_attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "implementation_principal_ref",
+        "validation_principal_ref",
+        "approval_principal_ref",
+        "separation_status"
+      ],
+      "properties": {
+        "implementation_principal_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "validation_principal_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "approval_principal_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "separation_status": {
+          "type": "string",
+          "enum": [
+            "NOT_RUNTIME_VERIFIED",
+            "RUNTIME_VERIFIED_SEPARATE",
+            "CONFLICT_BLOCKED"
+          ]
+        }
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "message_id",
+    "work_item_id",
+    "message_type",
+    "producer",
+    "correlation_id",
+    "causation_id",
+    "classification",
+    "scope",
+    "capability_level",
+    "disposition",
+    "content_ref",
+    "provenance",
+    "uncertainty",
+    "approval_status",
+    "integrity_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "message_id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "work_item_id": {
+      "type": "string",
+      "pattern": "^ACI-[0-9]{4,}$"
+    },
+    "message_type": {
+      "const": "CANDIDATE_ENVELOPE"
+    },
+    "producer": {
+      "const": "ai-copilot"
+    },
+    "correlation_id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "causation_id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "classification": {
+      "$ref": "#/$defs/classification"
+    },
+    "scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "capability_level": {
+      "type": "string",
+      "enum": [
+        "L0_INFORMATION",
+        "L1_SUMMARY",
+        "L2_ALERT",
+        "L3_CANDIDATE_RECOMMENDATION",
+        "L4_PATIENT_SPECIFIC_CLINICAL_CANDIDATE"
+      ]
+    },
+    "disposition": {
+      "type": "string",
+      "enum": [
+        "INFORMATION_ONLY",
+        "DRAFT_ONLY",
+        "ATTENTION_REQUIRED",
+        "CLINICIAN_CONFIRMATION_REQUIRED",
+        "ABSTAINED"
+      ]
+    },
+    "content_ref": {
+      "$ref": "#/$defs/reference"
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ai_run_ref",
+        "model_ref",
+        "prompt_version",
+        "knowledge_snapshot_ref",
+        "field_source_refs"
+      ],
+      "properties": {
+        "ai_run_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "model_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "prompt_version": {
+          "type": "string",
+          "minLength": 3
+        },
+        "knowledge_snapshot_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "field_source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["confidence_band", "abstention_reason", "known_conflicts"],
+      "properties": {
+        "confidence_band": {
+          "type": "string",
+          "enum": ["HIGH", "MEDIUM", "LOW", "UNKNOWN"]
+        },
+        "abstention_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "known_conflicts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "safety_assessment_ref": {
+      "$ref": "#/$defs/reference"
+    },
+    "evidence_cards": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      }
+    },
+    "approval_status": {
+      "$ref": "#/$defs/approval_status"
+    },
+    "integrity_sha256": {
+      "$ref": "#/$defs/hash"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "capability_level": {
+            "const": "L0_INFORMATION"
+          }
+        },
+        "required": ["capability_level"]
+      },
+      "then": {
+        "properties": {
+          "disposition": {
+            "const": "INFORMATION_ONLY"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "capability_level": {
+            "const": "L1_SUMMARY"
+          }
+        },
+        "required": ["capability_level"]
+      },
+      "then": {
+        "properties": {
+          "disposition": {
+            "enum": ["DRAFT_ONLY", "ABSTAINED"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "capability_level": {
+            "const": "L2_ALERT"
+          }
+        },
+        "required": ["capability_level"]
+      },
+      "then": {
+        "properties": {
+          "disposition": {
+            "enum": ["ATTENTION_REQUIRED", "ABSTAINED"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "capability_level": {
+            "enum": [
+              "L3_CANDIDATE_RECOMMENDATION",
+              "L4_PATIENT_SPECIFIC_CLINICAL_CANDIDATE"
+            ]
+          }
+        },
+        "required": ["capability_level"]
+      },
+      "then": {
+        "required": ["evidence_cards", "safety_assessment_ref"],
+        "properties": {
+          "disposition": {
+            "const": "CLINICIAN_CONFIRMATION_REQUIRED"
+          },
+          "evidence_cards": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "capability_level": {
+            "const": "L4_PATIENT_SPECIFIC_CLINICAL_CANDIDATE"
+          }
+        },
+        "required": ["capability_level"]
+      },
+      "then": {
+        "properties": {
+          "approval_status": {
+            "properties": {
+              "state": {
+                "enum": ["AWAITING", "GRANTED"]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

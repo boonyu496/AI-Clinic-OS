@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-P0-0104",
+  "work_item_id": "ACI-0104",
+  "state": "BLOCKED_BY_ACI0103_ACCEPTANCE",
+  "approver_role": "CLINICAL_SAFETY_OWNER",
+  "approval_principal": "clinical_safety_owner@construction",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "MANUAL_WORKFLOW",
+  "required_evidence": [
+    "ACI0103_accepted_validation_report",
+    "clinical_signature_policy",
+    "legal_and_audit_review"
+  ],
+  "note": "医生签署是高风险医疗记录状态转移；本记录不授予实现或发布批准。",
+  "integrity_sha256": "ea59c9271094e97003f6c350cee096eb466735408de3439ba7de3819dbead237"
+}

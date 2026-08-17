@@ -1,0 +1,104 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "9c8616b9-30b3-4f21-a2fc-16348b4f9c30",
+  "work_item_id": "ACI-0103",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "correlation_id": "c10a3fc2-90d9-45ac-873a-dd3389ed7c1b",
+  "causation_id": "a5155beb-768d-41de-a3b6-69ac84d127d3",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "contract",
+        "uri": "repo://.agents/CONTRACTS.md",
+        "integrity_sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+        "classification": "NO_PATIENT_DATA",
+        "note": "建设期范围证明；没有生产写入授权。"
+      },
+      "issuer": "ConstructionGovernance",
+      "policy_version": "2.1.0",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "scope_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "agent_output",
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0102.json",
+      "integrity_sha256": "9480604a2e5fb5ff06de10d4b781c85670b0e01f5574e3a99023cb868dd0fccb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "前序手工草稿候选的真实交接；其仍待独立验证。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-P0-0103",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "CLINICAL_SAFETY_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["test", "audit", "migration", "security_review"]
+      }
+    ]
+  },
+  "objective": "实现仅限建设期显式启用的 PostgreSQL EncounterNoteRepository 和固定本地开发主体解析器。草稿保存必须采用 tenant/clinic/encounter 范围、幂等键哈希、乐观并发、事务内不可变审计事件与配置失败关闭；未获得独立验证和人工验收前不得作为生产临床写入启用。",
+  "non_goals": [
+    "不实现医生签署、补正、作废、打印、处方、发药、收费、AI 写入或后台自动任务。",
+    "不接受客户端提供的用户 ID、临床角色或审批状态。",
+    "不把建设期固定主体解析器部署到 production 环境。"
+  ],
+  "allowed_paths": [
+    "services/integration/migrations/0002_create_encounter_note_draft.sql",
+    "services/integration/src/database/encounter-note-repository.ts",
+    "services/integration/src/database/encounter-note-repository.test.ts",
+    "services/integration/src/adapters/construction/fixed-principal-resolver.ts",
+    "services/integration/src/adapters/construction/fixed-principal-resolver.test.ts",
+    "services/integration/src/config.ts",
+    "services/integration/src/config.test.ts",
+    "services/integration/src/server.ts",
+    "services/integration/src/domain/clinical-note.ts",
+    "services/integration/src/routes/clinical-notes.ts",
+    "services/integration/src/routes/clinical-notes.test.ts",
+    "apps/doctor-web/src/App.tsx",
+    "apps/doctor-web/src/App.test.tsx",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    ".agents/work-items/**"
+  ],
+  "forbidden_actions": [
+    "在 NODE_ENV 非 development 时构造 FixedDevelopmentPrincipalResolver 或启用 DEVELOPMENT_CLINICAL_WRITES。",
+    "将临床正文、身份证件、电话或诊断原文写入审计事件；审计仅保存动作、范围、版本、主体、关联 ID 与内容哈希。",
+    "在更新草稿时忽略 expectedVersion，或在并发冲突时静默覆盖。",
+    "以浏览器 Header、Cookie 展示名或请求体字段决定 CLINICIAN 权限。",
+    "更改已签署病历语义；本工单只处理 draft。"
+  ],
+  "inputs": [
+    {
+      "kind": "schema",
+      "uri": "repo://.agents/schemas/task-request.schema.json",
+      "integrity_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "可应用、不可变的 SQL 迁移，创建 encounter_note_draft 和 clinical_audit_event。",
+    "包含作用域、幂等键哈希、乐观并发、事务内审计写入的 PostgreSQL 草稿仓储。",
+    "仅在 development + 显式开关 + DATABASE_URL + 固定本地主体齐全时注入的运行组合；默认关闭。",
+    "覆盖首次保存、同键重放、版本冲突、作用域隔离、审计不含正文和生产环境拒绝的测试。"
+  ],
+  "acceptance_criteria": [
+    "草稿更新必须提供 expectedVersion，除同幂等键重放外，版本不匹配返回明确冲突且不覆盖。",
+    "写入草稿与审计事件必须在单一数据库事务内完成；审计只包含不可逆内容哈希。",
+    "生产或任何未显式启用建设期开发写入的环境保持临床草稿端点关闭。",
+    "现有 Patient/Quick Visit/Encounter 和草稿路由测试不得回归。"
+  ],
+  "fallback": "若数据库迁移、事务、身份环境约束、作用域隔离或审计最小化任一条件无法证明，停止注入仓储与主体解析器，路由继续返回 503，不进行任何本地或外部替代写入。",
+  "integrity_sha256": "fcdbb23ffc51b6bdb46285f4b2fae22264ad5c5a71544a1f87170899a4493752"
+}

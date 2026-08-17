@@ -1,0 +1,89 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "ff33a24d-d525-4d64-9bc7-9d166bdf57e1",
+  "work_item_id": "ACI-0102",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "clinical-domain-data",
+  "correlation_id": "c10a3fc2-90d9-45ac-873a-dd3389ed7c1b",
+  "causation_id": "40f8bc7d-8a34-4c6d-9925-725cdb2a0ab2",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "contract",
+        "uri": "repo://.agents/CONTRACTS.md",
+        "integrity_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "ConstructionGovernance",
+      "policy_version": "2.1.0",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "scope_hash": "4444444444444444444444444444444444444444444444444444444444444444"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "work_item",
+      "uri": "repo://.agents/work-items/ACI-0101.json",
+      "integrity_sha256": "3ffd636ac58fe1a933d7ca5604604d7d8e18bed7d9cd62c48c8ed71be7b105fd",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "NOT_REQUIRED",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": []
+  },
+  "objective": "为已进入接诊的 Encounter 增加手工病历草稿保存的领域契约、服务端路由、临床角色门禁、范围验证和测试。该切片只允许保存 draft，明确排除医生签署、AI 写入、处方、发药、收费和生产运行时启用。",
+  "non_goals": [
+    "不实现医生签署、撤销、补正或对已签署病历的修改。",
+    "不把 AI 输出写入病历，也不将 AI 候选视为临床事实。",
+    "不提供无身份、无范围或无持久化审计边界的降级写入。"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/clinical-note.ts",
+    "services/integration/src/ports/clinical-gateway.ts",
+    "services/integration/src/ports/encounter-note-repository.ts",
+    "services/integration/src/ports/principal-resolver.ts",
+    "services/integration/src/routes/clinical-notes.ts",
+    "services/integration/src/routes/clinical-notes.test.ts",
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts",
+    "services/integration/src/app.ts",
+    "services/integration/src/app.test.ts",
+    ".agents/work-items/**"
+  ],
+  "forbidden_actions": [
+    "信任浏览器请求头、姓名或角色作为临床写权限凭据。",
+    "未验证 Encounter 属于 tenant/clinic 且处于 in-progress 时保存病历。",
+    "在仓储、临床平台或身份组件未配置时接受写入或伪造成功。",
+    "覆盖 signed note，或把本草稿端点用于签署和临床决策。"
+  ],
+  "inputs": [
+    {
+      "kind": "schema",
+      "uri": "repo://.agents/schemas/task-request.schema.json",
+      "integrity_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "EncounterNoteDraft 领域模型与端口。",
+    "仅接受具备 CLINICIAN 角色、受范围保护且 in-progress Encounter 的草稿保存路由。",
+    "未配置仓储或身份解析器时返回 503 并保持 STOP_NO_WRITE。",
+    "服务端回归测试覆盖关闭、成功、非临床角色拒绝和 Encounter 范围调用。"
+  ],
+  "acceptance_criteria": [
+    "现有 Patient Search、建档和 Quick Visit/Direct Encounter 测试继续通过。",
+    "草稿 API 使用既有 x-tenant-id/x-clinic-id、相关 ID、幂等键与统一错误信封。",
+    "服务端在写入前调用 scoped getEncounter，并仅通过服务端 PrincipalResolver 决定 CLINICIAN 权限。",
+    "临床平台、仓储或身份任一未配置时返回明确 503，不保存数据。"
+  ],
+  "fallback": "如持久化审计、身份绑定、Encounter 范围或状态条件无法满足，立即停止写入并返回明确配置/权限错误；保留手工线下记录作为建设期安全默认。",
+  "integrity_sha256": "0f3850385c35ff915d74749b5e71e18274257b7b8b7f99a5e092d4fba6d0c441"
+}

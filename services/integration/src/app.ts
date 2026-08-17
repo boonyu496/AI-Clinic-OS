@@ -1,0 +1,152 @@
+import { randomUUID } from "node:crypto";
+import Fastify from "fastify";
+import { ZodError } from "zod";
+import { AppError } from "./errors.js";
+import type { ClinicalGateway } from "./ports/clinical-gateway.js";
+import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
+import type { PrincipalResolver } from "./ports/principal-resolver.js";
+import { registerPatientRoutes } from "./routes/patients.js";
+import { registerClinicalNoteRoutes } from "./routes/clinical-notes.js";
+
+const SERVICE_NAME = "clinic-integration";
+const SERVICE_VERSION = "0.2.0";
+const CORRELATION_ID_PATTERN = /^[A-Za-z0-9._:-]{1,128}$/;
+
+export interface BuildAppOptions {
+  logger?: boolean;
+  clinicalGateway?: ClinicalGateway;
+  encounterNoteRepository?: EncounterNoteRepository;
+  principalResolver?: PrincipalResolver;
+}
+
+function requestIdFromHeader(header: string | string[] | undefined): string {
+  if (typeof header === "string" && CORRELATION_ID_PATTERN.test(header)) {
+    return header;
+  }
+
+  return randomUUID();
+}
+
+export function buildApp(options: BuildAppOptions = {}) {
+  const app = Fastify({
+    logger: options.logger ?? false,
+    genReqId: (request) =>
+      requestIdFromHeader(request.headers["x-correlation-id"]),
+  });
+
+  app.addHook("onSend", async (request, reply, payload) => {
+    reply.header("x-correlation-id", request.id);
+    return payload;
+  });
+
+  app.setErrorHandler(async (error, request, reply) => {
+    if (error instanceof ZodError) {
+      await reply.status(400).send({
+        error: {
+          code: "VALIDATION_ERROR",
+          message: error.issues[0]?.message ?? "请求参数不正确。",
+          correlationId: request.id,
+          retryable: false,
+        },
+      });
+      return;
+    }
+
+    if (error instanceof AppError) {
+      request.log.warn(
+        { correlationId: request.id, errorCode: error.code },
+        "Handled application error",
+      );
+      await reply.status(error.statusCode).send({
+        error: {
+          code: error.code,
+          message: error.message,
+          correlationId: request.id,
+          retryable: error.retryable,
+        },
+      });
+      return;
+    }
+
+    const unexpectedError =
+      error instanceof Error ? error : new Error("Unknown request error");
+    request.log.error(
+      {
+        correlationId: request.id,
+        errorName: unexpectedError.name,
+        errorMessage: unexpectedError.message,
+        stack: unexpectedError.stack,
+      },
+      "Unhandled request error",
+    );
+    await reply.status(500).send({
+      error: {
+        code: "INTERNAL_ERROR",
+        message: "服务暂时无法完成请求。",
+        correlationId: request.id,
+        retryable: false,
+      },
+    });
+  });
+
+  app.get("/health/live", async (request) => ({
+    service: SERVICE_NAME,
+    status: "ok" as const,
+    version: SERVICE_VERSION,
+    timestamp: new Date().toISOString(),
+    correlationId: request.id,
+  }));
+
+  app.get("/health/ready", async (request, reply) => {
+    if (!options.clinicalGateway) {
+      return reply.status(503).send({
+        service: SERVICE_NAME,
+        status: "not_ready",
+        version: SERVICE_VERSION,
+        timestamp: new Date().toISOString(),
+        correlationId: request.id,
+        checks: { clinicalPlatform: "unconfigured" },
+      });
+    }
+
+    try {
+      await options.clinicalGateway.checkReady();
+      return {
+        service: SERVICE_NAME,
+        status: "ok" as const,
+        version: SERVICE_VERSION,
+        timestamp: new Date().toISOString(),
+        correlationId: request.id,
+        checks: { clinicalPlatform: "ok" as const },
+      };
+    } catch {
+      return reply.status(503).send({
+        service: SERVICE_NAME,
+        status: "not_ready",
+        version: SERVICE_VERSION,
+        timestamp: new Date().toISOString(),
+        correlationId: request.id,
+        checks: { clinicalPlatform: "unavailable" },
+      });
+    }
+  });
+
+  registerPatientRoutes(app, {
+    ...(options.clinicalGateway
+      ? { clinicalGateway: options.clinicalGateway }
+      : {}),
+  });
+  registerClinicalNoteRoutes(app, {
+    ...(options.clinicalGateway
+      ? { clinicalGateway: options.clinicalGateway }
+      : {}),
+    ...(options.encounterNoteRepository
+      ? { encounterNoteRepository: options.encounterNoteRepository }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+  });
+
+  return app;
+}

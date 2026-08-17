@@ -1,0 +1,165 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "437cd1f7-da2a-479c-9b30-7a94ca7a1ccd",
+  "work_item_id": "ACI-0103",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": ["orchestrator", "verification-release", "clinical-safety"],
+  "correlation_id": "c10a3fc2-90d9-45ac-873a-dd3389ed7c1b",
+  "causation_id": "9c8616b9-30b3-4f21-a2fc-16348b4f9c30",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "contract",
+        "uri": "repo://.agents/CONTRACTS.md",
+        "integrity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "classification": "NO_PATIENT_DATA",
+        "note": "建设期范围证明；没有生产临床写入授权。"
+      },
+      "issuer": "ConstructionGovernance",
+      "policy_version": "2.1.0",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "scope_hash": "2222222222222222222222222222222222222222222222222222222222222222"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/database/encounter-note-repository.test.ts",
+      "integrity_sha256": "f6fa012caf1da4e22e1b894f26250d74b36320bb614f902a5d1a10c8dd0b2eb3",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Vitest 覆盖草稿创建、审计最小化、同键重放与版本冲突。"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/migrations/0002_create_encounter_note_draft.sql",
+      "integrity_sha256": "b1af347dec15d87fcd5cce3b3c565e68f5cc0d127a983af2eb5ceb3be5fcc367",
+      "classification": "NO_PATIENT_DATA",
+      "note": "静态审阅的迁移候选；尚未在隔离 PostgreSQL 实例实际执行。"
+    },
+    {
+      "kind": "verification_result",
+      "uri": "repo://.agents/work-items/evidence/ACI-0105-isolated-postgres-verification.json",
+      "integrity_sha256": "76e789f28706a192fefb359c858269743c96f9ba4ad37b2017009450a6cbbabd",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "review_material",
+      "uri": "repo://.agents/work-items/evidence/ACI-0103-audit-minimization-review.md",
+      "integrity_sha256": "1826981352553ed24c77c60a7e96ffd214f09310b9a2bda547b2523f304af906",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "review_material",
+      "uri": "repo://.agents/work-items/evidence/ACI-0103-identity-boundary-review.md",
+      "integrity_sha256": "7e90f46a0e04f7faa630af6c7285b6954755c4385132e534fae7a0bc8a2de79e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "review_material",
+      "uri": "repo://.agents/work-items/evidence/ACI-0103-independent-validation-template.md",
+      "integrity_sha256": "8496f3b08741e10c97ae6e01209770fc628a8998fcbb0a01d370370600e48953",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-P0-0103",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "CLINICAL_SAFETY_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["test", "audit", "migration", "security_review"]
+      }
+    ]
+  },
+  "claim_status": "BLOCKED",
+  "summary": "已实现 PostgreSQL 草稿仓储候选、事务内审计事件、作用域限制、幂等键哈希、乐观并发、仅 development 显式启用的固定主体解析器及前端版本回传。该候选明确被独立验证、迁移实跑、真实 IAM 绑定和临床安全人工验收阻塞，未被声明为可部署或生产可用。 ACI-0105 隔离 PostgreSQL 验证证据及人工审查材料已追加；高风险人工门禁、独立验证与 STOP_NO_WRITE 状态保持不变。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/database/encounter-note-repository.ts",
+      "integrity_sha256": "9543c5b04d6a9dc3c70e0db14499db68299520f8073bfbfbb9305dd342e5f985",
+      "classification": "NO_PATIENT_DATA",
+      "note": "草稿与最小审计事件的事务仓储。"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/config.ts",
+      "integrity_sha256": "ef4e62bc3b78e9206c27a56634ce45c5c292c15a625847a0f8b4dec399efe305",
+      "classification": "NO_PATIENT_DATA",
+      "note": "development-only 写入开关与完整配置依赖。"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/server.ts",
+      "integrity_sha256": "65a3d8568e3d6d46607ee5a4c30c80c1946850310c080fb0a894237f2651e152",
+      "classification": "NO_PATIENT_DATA",
+      "note": "只有显式建设期配置才注入仓储与固定主体解析器。"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/App.tsx",
+      "integrity_sha256": "4e1da4d674d3e2d4948b259a65de05cfaf369f184a70cbba855a103ce13b1832",
+      "classification": "NO_PATIENT_DATA",
+      "note": "草稿版本回传与后续更新 expectedVersion 传递。"
+    }
+  ],
+  "contracts_produced": [
+    "PostgresEncounterNoteRepository@P0",
+    "ClinicalAuditEvent@P0",
+    "FixedDevelopmentPrincipalResolver@P0",
+    "DevelopmentClinicalWritesConfiguration@P0"
+  ],
+  "risk_and_fallback": "高风险草稿持久化在任何非 development 环境、未显式启用的环境、未配置数据库/主体环境或验证失败时均不注入；路由保持 STOP_NO_WRITE。审计只保存动作、范围、版本、主体、关联标识与正文哈希，不保存病历正文。",
+  "handoff": {
+    "next_agents": ["verification-release", "clinical-safety"],
+    "acceptance_conditions": [
+      "不同主体在隔离 PostgreSQL 上执行 0001/0002 迁移并验证迁移不可变校验、事务回滚、唯一约束与索引。",
+      "不同主体重跑后端 30 个测试、前端 5 个测试、TypeScript、ESLint、Prettier 与生产构建。",
+      "临床安全负责人审查审计最小化、固定建设期主体的 production 拒绝、范围隔离与版本冲突语义，并对 GATE-P0-0103 作出决定。"
+    ],
+    "blocked_by": [
+      "未在隔离 PostgreSQL 实例实跑迁移和真实事务。",
+      "固定建设期主体不是生产 IAM，不得用于 production。",
+      "独立验证与高风险人工门禁尚未完成。"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/manus.development",
+      "integrity_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实现主体；无运行时身份绑定。"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/reviewer.independent",
+      "integrity_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "classification": "NO_PATIENT_DATA",
+      "note": "待独立验证主体，本输出未声称已验证。"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/clinical_safety_owner@construction",
+      "integrity_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "classification": "NO_PATIENT_DATA",
+      "note": "待决高风险人工门禁主体。"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "5fe73349c7b85ed4039756f1ed0e557a4497eb74ec7688f728e70bd8358f4e57"
+}

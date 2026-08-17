@@ -1,0 +1,160 @@
+export interface PatientCandidate {
+  id: string;
+  displayName: string;
+  maskedPhone?: string;
+  gender?: "male" | "female" | "other" | "unknown";
+  birthDate?: string;
+  patientNumber?: string;
+  matchedBy: Array<"name" | "phone" | "patientNumber">;
+  requiresHumanConfirmation: true;
+}
+
+export interface EncounterSummary {
+  id: string;
+  patientId: string;
+  status: "in-progress";
+  startedAt: string;
+}
+
+export interface NoteDraftInput {
+  subjective?: string;
+  objective?: string;
+  assessment?: string;
+  plan?: string;
+  expectedVersion?: number;
+}
+
+export interface EncounterNoteDraft extends Omit<
+  NoteDraftInput,
+  "expectedVersion"
+> {
+  id: string;
+  encounterId: string;
+  patientId: string;
+  status: "draft";
+  version: number;
+  updatedAt: string;
+}
+
+export interface PatientSearchInput {
+  name?: string;
+  phone?: string;
+  patientNumber?: string;
+}
+
+export interface PatientRegistrationInput extends PatientSearchInput {
+  name: string;
+  gender?: "male" | "female" | "other" | "unknown";
+  birthDate?: string;
+}
+
+interface ApiErrorPayload {
+  error?: {
+    code?: string;
+    message?: string;
+  };
+}
+
+const tenantId = import.meta.env.VITE_CLINIC_TENANT_ID || "tenant-local";
+const clinicId = import.meta.env.VITE_CLINIC_ID || "clinic-local";
+
+export class ClinicApiError extends Error {
+  constructor(
+    readonly code: string,
+    message: string,
+  ) {
+    super(message);
+    this.name = "ClinicApiError";
+  }
+}
+
+async function apiRequest<T>(
+  path: string,
+  options: RequestInit = {},
+): Promise<T> {
+  const response = await fetch(`/api${path}`, {
+    ...options,
+    headers: {
+      Accept: "application/json",
+      "x-tenant-id": tenantId,
+      "x-clinic-id": clinicId,
+      ...options.headers,
+    },
+  });
+  const payload = (await response.json()) as T & ApiErrorPayload;
+  if (!response.ok) {
+    throw new ClinicApiError(
+      payload.error?.code ?? "REQUEST_FAILED",
+      payload.error?.message ?? "请求未完成，请稍后重试。",
+    );
+  }
+
+  return payload;
+}
+
+export async function searchPatients(
+  input: PatientSearchInput,
+): Promise<PatientCandidate[]> {
+  const query = new URLSearchParams();
+  if (input.name) query.set("name", input.name);
+  if (input.phone) query.set("phone", input.phone);
+  if (input.patientNumber) query.set("patientNumber", input.patientNumber);
+
+  const response = await apiRequest<{
+    data: { candidates: PatientCandidate[] };
+  }>(`/v1/patients/search?${query.toString()}`);
+  return response.data.candidates;
+}
+
+export async function registerPatient(
+  input: PatientRegistrationInput,
+  idempotencyKey: string,
+): Promise<PatientCandidate> {
+  const response = await apiRequest<{
+    data: { patient: PatientCandidate };
+  }>("/v1/patients", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": idempotencyKey,
+    },
+    body: JSON.stringify(input),
+  });
+  return response.data.patient;
+}
+
+export async function saveEncounterNoteDraft(
+  encounterId: string,
+  input: NoteDraftInput,
+  idempotencyKey: string,
+): Promise<EncounterNoteDraft> {
+  const response = await apiRequest<{ data: { note: EncounterNoteDraft } }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/note-draft`,
+    {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify(input),
+    },
+  );
+  return response.data.note;
+}
+
+export async function startEncounter(
+  patientId: string,
+  idempotencyKey: string,
+): Promise<EncounterSummary> {
+  const response = await apiRequest<{
+    data: { encounter: EncounterSummary };
+  }>("/v1/encounters", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": idempotencyKey,
+    },
+    body: JSON.stringify({ patientId }),
+  });
+  return response.data.encounter;
+}

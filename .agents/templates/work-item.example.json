@@ -1,0 +1,38 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0100",
+  "title": "建设阶段验证 Agent 治理静态门禁",
+  "construction_phase": "GOVERNANCE",
+  "status": "VALIDATED_CANDIDATE",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "验证 Agent 治理脚本、Schema 与建设期工单证据链；不访问真实业务数据。",
+  "non_goals": ["不启动后台 Agent", "不连接生产系统"],
+  "allowed_paths": [".agents/**", ".github/**"],
+  "forbidden_actions": ["访问真实患者数据", "使用生产凭据或外部写入"],
+  "acceptance_criteria": [
+    "治理与工单校验均通过",
+    "实施者和验证者 principal 不同"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "developer.construction",
+  "validation_principal": "reviewer.governance",
+  "task_request_ref": {
+    "uri": "templates/task-request.example.json",
+    "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "agent_output_ref": {
+    "uri": "templates/agent-output.example.json",
+    "integrity_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "validation_report_ref": {
+    "uri": "templates/validation-report.example.json",
+    "integrity_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "integrity_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+}
