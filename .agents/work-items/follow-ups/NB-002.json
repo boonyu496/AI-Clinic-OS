@@ -1,0 +1,9 @@
+{
+    "id":  "NB-002",
+    "status":  "OPEN",
+    "priority":  "NON_BLOCKING",
+    "title":  "清理主规格文档 trailing whitespace。",
+    "related_work_item":  "ACI-0105",
+    "scope":  "documentation follow-up only",
+    "do_not_block":  "ACI-0105"
+}

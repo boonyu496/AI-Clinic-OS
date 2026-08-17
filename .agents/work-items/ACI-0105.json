@@ -1,55 +1,73 @@
 {
-  "schema_version": "2.1.0",
-  "work_item_id": "ACI-0105",
-  "title": "ACI-0105 隔离 PostgreSQL 迁移与回滚验证",
-  "construction_phase": "INDEPENDENT_DATABASE_VERIFICATION",
-  "status": "AWAITING_VALIDATION",
-  "risk_level": "MODERATE",
-  "scope": {
-    "scope_type": "PROJECT",
-    "tenant_id": "GLOBAL",
-    "clinic_id": "GLOBAL"
-  },
-  "owner_agent": "verification-release",
-  "objective": "创建并运行可复现的本机短生命周期 PostgreSQL 验证脚本：应用迁移两次、验证迁移账本、唯一约束、审计表最小化字段和故意失败迁移的事务回滚。测试容器仅监听 127.0.0.1，使用随机密码与无患者测试数据，并在 finally 中删除容器。",
-  "non_goals": [
-    "不连接生产、共享或现有开发数据库。",
-    "不保存容器卷、密钥、真实患者数据或长期服务。",
-    "不改变 ACI-0103 的人工验收或独立验证状态。"
-  ],
-  "allowed_paths": [
-    "services/integration/scripts/verify-isolated-postgres.ps1",
-    "services/integration/migrations/9999_aci0105_intentional_failure.sql",
-    ".agents/work-items/**"
-  ],
-  "forbidden_actions": [
-    "使用未明确命名为 ACI-0105 的 Docker 容器或非 127.0.0.1 映射端口。",
-    "向任何外部数据库、Medplum、ERP 或浏览器服务发送数据。",
-    "在验证结束后保留容器、卷、临时故障迁移或测试凭据。"
-  ],
-  "acceptance_criteria": [
-    "脚本在 finally 中删除 ACI-0105 容器和临时故障迁移。",
-    "第二次迁移无新建记录。",
-    "同 tenant/clinic/encounter 的重复草稿插入被拒绝。",
-    "故意失败迁移后，临时表与迁移账本记录均不存在。"
-  ],
-  "safe_default": "STOP_NO_WRITE",
-  "implementation_principal": "manus.development",
-  "validation_principal": "reviewer.independent",
-  "task_request_ref": {
-    "uri": "repo://.agents/work-items/task-requests/ACI-0105.json",
-    "integrity_sha256": "cb8f5199c0065ec239ad020290591decd49c93b5fc4a84c1bed62829e454e073"
-  },
-  "integrity_sha256": "6f7dbc0a801de8256ff1e2be7299f283e7beb3252974fa12f1b9ddcd10b116a9",
-  "validation_evidence_ref": {
-    "kind": "verification_result",
-    "uri": "repo://.agents/work-items/evidence/ACI-0105-isolated-postgres-verification.json",
-    "integrity_sha256": "76e789f28706a192fefb359c858269743c96f9ba4ad37b2017009450a6cbbabd",
-    "classification": "NO_PATIENT_DATA"
-  },
-  "validation_note": "验证脚本由实现主体执行并已生成 PASS 证据；按 implementation_principal 与 validation_principal 分离要求，仍须 reviewer.independent 独立复核后方可结束本工单。",
-  "agent_output_ref": {
-    "uri": "repo://.agents/work-items/agent-outputs/ACI-0105.json",
-    "integrity_sha256": "3e57562b003c599c2f5bcc511fd5f37cf945d413ad513d7a5c0e2dce66921e62"
-  }
+    "schema_version":  "2.1.0",
+    "work_item_id":  "ACI-0105",
+    "title":  "ACI-0105 隔离 PostgreSQL 迁移与回滚验证",
+    "construction_phase":  "INDEPENDENT_DATABASE_VERIFICATION",
+    "status":  "DONE",
+    "risk_level":  "MODERATE",
+    "scope":  {
+                  "scope_type":  "PROJECT",
+                  "tenant_id":  "GLOBAL",
+                  "clinic_id":  "GLOBAL"
+              },
+    "owner_agent":  "verification-release",
+    "objective":  "创建并运行可复现的本机短生命周期 PostgreSQL 验证脚本：应用迁移两次、验证迁移账本、唯一约束、审计表最小化字段和故意失败迁移的事务回滚。测试容器仅监听 127.0.0.1，使用随机密码与无患者测试数据，并在 finally 中删除容器。",
+    "non_goals":  [
+                      "不连接生产、共享或现有开发数据库。",
+                      "不保存容器卷、密钥、真实患者数据或长期服务。",
+                      "不改变 ACI-0103 的人工验收或独立验证状态。"
+                  ],
+    "allowed_paths":  [
+                          "services/integration/scripts/verify-isolated-postgres.ps1",
+                          "services/integration/migrations/9999_aci0105_intentional_failure.sql",
+                          ".agents/work-items/**"
+                      ],
+    "forbidden_actions":  [
+                              "使用未明确命名为 ACI-0105 的 Docker 容器或非 127.0.0.1 映射端口。",
+                              "向任何外部数据库、Medplum、ERP 或浏览器服务发送数据。",
+                              "在验证结束后保留容器、卷、临时故障迁移或测试凭据。"
+                          ],
+    "acceptance_criteria":  [
+                                "脚本在 finally 中删除 ACI-0105 容器和临时故障迁移。",
+                                "第二次迁移无新建记录。",
+                                "同 tenant/clinic/encounter 的重复草稿插入被拒绝。",
+                                "故意失败迁移后，临时表与迁移账本记录均不存在。"
+                            ],
+    "safe_default":  "STOP_NO_WRITE",
+    "implementation_principal":  "manus.development",
+    "validation_principal":  "reviewer.independent",
+    "task_request_ref":  {
+                             "uri":  "repo://.agents/work-items/task-requests/ACI-0105.json",
+                             "integrity_sha256":  "cb8f5199c0065ec239ad020290591decd49c93b5fc4a84c1bed62829e454e073"
+                         },
+    "integrity_sha256":  "0f4a6077c8d4b72efc5bbd5f42c3f909e8d6d7d7c0122a6d05d1a4edb9d0c3e1",
+    "validation_evidence_ref":  {
+                                    "kind":  "verification_result",
+                                    "uri":  "repo://.agents/work-items/evidence/ACI-0105-isolated-postgres-verification.json",
+                                    "integrity_sha256":  "76e789f28706a192fefb359c858269743c96f9ba4ad37b2017009450a6cbbabd",
+                                    "classification":  "NO_PATIENT_DATA"
+                                },
+    "validation_note":  "Independent reviewer reviewer.independent concluded PASS for reviewed commit a513e1d39b4ad8066dcf692e7634c6fba55edca2; project owner approval recorded. doctor-web frontend remains NOT EXECUTED / NO TEST CASES DISCOVERED.",
+    "agent_output_ref":  {
+                             "uri":  "repo://.agents/work-items/agent-outputs/ACI-0105.json",
+                             "integrity_sha256":  "3e57562b003c599c2f5bcc511fd5f37cf945d413ad513d7a5c0e2dce66921e62"
+                         },
+    "approval_principal":  "project_owner@ai-clinic-os",
+    "validation_report_ref":  {
+                                  "uri":  "repo://.agents/work-items/validation-reports/ACI-0105-independent.json",
+                                  "integrity_sha256":  "f17a5231a172ec197f85813b4a3257f743e88010c689ae9a18aeeaaf3de6dbac"
+                              },
+    "human_gate_record":  {
+                              "uri":  "repo://.agents/work-items/approvals/ACI-0105-project-owner-approval.json",
+                              "integrity_sha256":  "f17a5231a172ec197f85813b4a3257f743e88010c689ae9a18aeeaaf3de6dbac"
+                          },
+    "approval_status":  {
+                            "state":  "APPROVED",
+                            "approval_record_ref":  "repo://.agents/work-items/approvals/ACI-0105-project-owner-approval.json",
+                            "independent_reviewer":  "reviewer.independent",
+                            "conclusion":  "PASS",
+                            "blocking_findings":  [
+
+                                                  ]
+                        }
 }

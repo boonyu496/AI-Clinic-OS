@@ -1,0 +1,28 @@
+{
+    "schema_version":  "1.0.0",
+    "record_type":  "PROJECT_OWNER_APPROVAL",
+    "work_item_id":  "ACI-0105",
+    "scope":  "ACI-0105 only",
+    "approved_by":  "AI Clinic OS project owner",
+    "approval_principal":  "project_owner@ai-clinic-os",
+    "approved_at":  "2026-08-18",
+    "reviewed_commit":  "a513e1d39b4ad8066dcf692e7634c6fba55edca2",
+    "independent_reviewer":  "reviewer.independent",
+    "independent_conclusion":  "PASS",
+    "validation_report_ref":  {
+                                  "uri":  "repo://.agents/work-items/validation-reports/ACI-0105-independent.json",
+                                  "integrity_sha256":  "f17a5231a172ec197f85813b4a3257f743e88010c689ae9a18aeeaaf3de6dbac"
+                              },
+    "blocking_findings":  [
+
+                          ],
+    "decision":  "APPROVED",
+    "boundaries":  [
+                       "不代表 doctor-web 前端测试通过；当前状态继续为 NOT EXECUTED / NO TEST CASES DISCOVERED",
+                       "主规格文档 trailing whitespace 为 NON_BLOCKING，不在本次范围内",
+                       "不修改 ACI-0105 已通过独立验证的业务代码、migration、验证脚本或测试",
+                       "不开始 ACI-0106",
+                       "不新增 Agent",
+                       "不修改产品功能"
+                   ]
+}

@@ -1,0 +1,10 @@
+{
+    "id":  "NB-001",
+    "status":  "OPEN",
+    "priority":  "NON_BLOCKING",
+    "title":  "修复 doctor-web 测试发现配置，使实际测试用例能够被执行。",
+    "related_work_item":  "ACI-0105",
+    "current_state":  "NOT EXECUTED / NO TEST CASES DISCOVERED",
+    "scope":  "governance follow-up only",
+    "do_not_block":  "ACI-0105"
+}

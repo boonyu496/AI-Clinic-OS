@@ -23,5 +23,12 @@
                     "container_removed":  true,
                     "temporary_migration_removed":  true
                 },
-    "failure_summary":  null
+    "failure_summary":  null,
+    "independent_validation_report":  {
+                                          "uri":  "repo://.agents/work-items/validation-reports/ACI-0105-independent.json",
+                                          "integrity_sha256":  "f17a5231a172ec197f85813b4a3257f743e88010c689ae9a18aeeaaf3de6dbac",
+                                          "reviewer":  "reviewer.independent",
+                                          "conclusion":  "PASS",
+                                          "reviewed_commit":  "a513e1d39b4ad8066dcf692e7634c6fba55edca2"
+                                      }
 }
