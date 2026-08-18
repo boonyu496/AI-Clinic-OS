@@ -1,0 +1,103 @@
+{
+    "schema_version":  "2.0.0",
+    "message_id":  "8e89d1ed-93c7-474d-a49b-16bd9087b985",
+    "work_item_id":  "ACI-0106",
+    "message_type":  "TASK_REQUEST",
+    "producer":  "requirements-governance",
+    "consumer":  "manus.governance",
+    "correlation_id":  "02a904fe-8b78-4e50-95a7-4d5bc53d9cc2",
+    "causation_id":  "4629e93b-6a2f-4b7a-bfd5-53d5e2b27348",
+    "risk_level":  "HIGH",
+    "classification":  "NO_PATIENT_DATA",
+    "scope":  {
+                  "scope_type":  "PROJECT",
+                  "tenant_id":  "GLOBAL",
+                  "clinic_id":  "GLOBAL",
+                  "authorization_proof":  {
+                                              "proof_ref":  "PENDING_PROJECT_OWNER_REMOTE_AUTHORIZATION",
+                                              "issuer":  "project_owner@ai-clinic-os",
+                                              "policy_version":  "2.1.0",
+                                              "expires_at":  "",
+                                              "scope_hash":  "15830acde1cacac46ac54c030cb02b1e77761e9a5f9c832a44b4e09104dcc108"
+                                          }
+              },
+    "evidence":  [
+                     {
+                         "kind":  "LOCAL_BASELINE_IDENTITY",
+                         "uri":  "git://local/main@2d8ea052a99c2dfb90b22fcf2f7873ec04f153a3",
+                         "integrity_sha256":  "326255cad9ceb093726df9d932e0e9cc6c8fecd11ae277b3068b1308a916832c",
+                         "classification":  "NO_PATIENT_DATA",
+                         "note":  "已验证的 main canonical baseline；不得在 implementation 前被静默改写。"
+                     },
+                     {
+                         "kind":  "HUMAN_GATE_RECORD",
+                         "uri":  "repo://.agents/work-items/human-gates/ACI-0106-before-remote-write.json",
+                         "integrity_sha256":  "f7992ec4ed85d2ef2db756b3971c8854cf2b27f45455169685d8d40268aa061d",
+                         "classification":  "NO_PATIENT_DATA",
+                         "note":  "远程目标授权待项目负责人明确提供。"
+                     }
+                 ],
+    "approval_plan":  {
+                          "requirement":  "PROJECT_OWNER_EXPLICIT_REMOTE_TARGET_AUTHORIZATION_REQUIRED_BEFORE_EXECUTION",
+                          "safe_default":  "STOP_NO_WRITE",
+                          "gates":  [
+                                        {
+                                            "gate_id":  "GATE-ACI-0106-REMOTE-WRITE",
+                                            "when":  "BEFORE_ANY_REMOTE_WRITE",
+                                            "approver_role":  "PROJECT_OWNER",
+                                            "decision":  "PENDING",
+                                            "evidence_kinds":  [
+                                                                   "CODE_HOSTING_PLATFORM",
+                                                                   "REPOSITORY_OWNER",
+                                                                   "CANONICAL_REPOSITORY"
+                                                               ]
+                                        }
+                                    ]
+                      },
+    "objective":  "为 AI Clinic OS 当前代码建立明确、可审计且安全的远程版本控制基线，并建立 main 分支的最基本远程治理门禁；本请求仅定义工作项，不授权或启动实施。",
+    "non_goals":  [
+                      "任何诊所产品功能、UI、数据库、API、医疗业务逻辑、AI 功能或测试功能重构。",
+                      "NB-001、NB-002、ACI-0107 或后续工作、CI/CD 大规模建设、deployment、production release、secret 或 credential 创建。",
+                      "猜测项目负责人 GitHub、GitLab 或其他托管平台身份，或在未授权目标执行任何 remote write。"
+                  ],
+    "allowed_paths":  [
+                          ".agents/work-items/**",
+                          "经人类门禁明确批准后才允许进行的本地 Git canonical remote 配置。"
+                      ],
+    "forbidden_actions":  [
+                              "在 gate PENDING 时创建远程仓库、修改 remote、push、force push、修改远程分支、修改 branch protection 或删除远程内容。",
+                              "未经批准的本地修改同步、重写已批准 main 历史或 force push。",
+                              "修改产品代码、Master Spec、ACI-0105、NB-001 或 NB-002。"
+                          ],
+    "inputs":  [
+                   {
+                       "kind":  "APPROVED_LOCAL_MAIN_BASELINE",
+                       "value":  "2d8ea052a99c2dfb90b22fcf2f7873ec04f153a3",
+                       "note":  "当前经过验证的 canonical local main SHA。"
+                   },
+                   {
+                       "kind":  "REMOTE_TARGET_AUTHORIZATION",
+                       "value":  "PENDING",
+                       "note":  "必须由项目负责人提供 code_hosting_platform、repository_owner 与 canonical_repository。"
+                   }
+               ],
+    "expected_outputs":  [
+                             "经项目负责人授权后可验证的 canonical remote 配置与首次同步记录。",
+                             "经项目负责人授权后可验证的 remote main SHA、基础 main protection 结果与治理审计证据。",
+                             "实施 PASS 后供 reviewer.independent 进行独立复核的证据包。"
+                         ],
+    "acceptance_criteria":  [
+                                "AC1 — implementation 开始前记录并确认批准的 local main SHA 为 2d8ea052a99c2dfb90b22fcf2f7873ec04f153a3；不得静默改变该起始事实。",
+                                "AC2 — 必须存在项目负责人明确确认的 code_hosting_platform、repository_owner 与 canonical_repository。",
+                                "AC3 — 人类门禁未满足前不得进行任何 remote write。",
+                                "AC4 — 人类门禁批准后，local canonical remote 必须准确指向获批准的 canonical repository。",
+                                "AC5 — 首次 synchronization 不得包含未批准本地修改、不得重写获批准 main 历史、不得 force push，且可证明 remote main 对应获批准的本地历史。",
+                                "AC6 — 在最终托管平台能力允许时，配置或验证 main 的基础保护：禁止普通直接写入、后续通过 branch review controlled merge、禁止非必要 force push 与删除 main。",
+                                "AC7 — 完成后记录 hosting platform、repository identity、remote configuration、local main SHA、remote main SHA、synchronization、branch protection 与 implementation governance evidence。",
+                                "AC8 — 所有本地治理步骤结束时 git status 必须 clean。",
+                                "AC9 — ACI-0106 implementation 不得自行宣称完成；必须进行 independent review。",
+                                "AC10 — 仅在 implementation PASS、independent review PASS 与必要治理证据完整后，ACI-0106 才能受控关闭。"
+                            ],
+    "fallback":  "STOP_NO_WRITE；保持 ACI-0106 为定义状态，保留本地 main 基线，不创建或修改任何远程资源。",
+    "integrity_sha256":  "7fbe01119f0e3466b43f19b124ce43f87b3c89e895c22163fa9cf1274c032ec4"
+}

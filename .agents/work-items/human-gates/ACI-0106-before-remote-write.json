@@ -1,0 +1,18 @@
+{
+    "schema_version":  "1.0.0",
+    "gate_id":  "GATE-ACI-0106-REMOTE-WRITE",
+    "work_item_id":  "ACI-0106",
+    "state":  "PENDING",
+    "approver_role":  "PROJECT_OWNER",
+    "approval_principal":  "project_owner@ai-clinic-os",
+    "decision_boundary":  "BEFORE_ANY_REMOTE_WRITE",
+    "safe_default":  "STOP_NO_WRITE",
+    "required_evidence":  [
+                              "项目负责人明确确认 code_hosting_platform。",
+                              "项目负责人明确确认 repository_owner。",
+                              "项目负责人明确确认 canonical_repository 的准确身份或 URL。",
+                              "执行前重新核验本地 main 的批准基线 SHA 为 2d8ea052a99c2dfb90b22fcf2f7873ec04f153a3。"
+                          ],
+    "note":  "本记录仅定义未来的远程写入人类门禁；不授予任何 implementation、remote configuration、remote repository creation、push、branch protection change 或 remote deletion 的批准。",
+    "integrity_sha256":  "f7992ec4ed85d2ef2db756b3971c8854cf2b27f45455169685d8d40268aa061d"
+}
