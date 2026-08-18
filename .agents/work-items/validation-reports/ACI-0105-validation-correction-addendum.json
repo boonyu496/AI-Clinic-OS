@@ -1,0 +1,31 @@
+{
+  "document_type": "VALIDATION_CORRECTION_ADDENDUM",
+  "work_item_id": "ACI-0105",
+  "addendum_id": "ACI-0105-NB-001-VALIDATION-CORRECTION",
+  "reviewer": "reviewer.independent",
+  "original_validation_report": "repo://.agents/work-items/validation-reports/ACI-0105-independent.json",
+  "original_validation_report_preserved": true,
+  "original_frontend_test_observation": "NOT EXECUTED / NO TEST CASES DISCOVERED",
+  "historical_revalidation": {
+    "reviewed_commit": "a513e1d39b4ad8066dcf692e7634c6fba55edca2",
+    "command": "corepack pnpm --filter @ai-clinic/doctor-web test",
+    "executed_test_file": "src/App.test.tsx",
+    "final_test_files": "1 passed (1)",
+    "final_tests": "5 passed (5)",
+    "exit_code": 0
+  },
+  "corrected_frontend_test_observation": "ACI-0105 FRONTEND OBSERVATION WAS INCORRECT",
+  "likely_cause": "Vitest 动态中间进度状态被误读为最终 summary。",
+  "correction_scope": "frontend_test_observation only",
+  "unaffected_independent_validation_areas": [
+    "migration",
+    "database",
+    "rollback",
+    "isolation"
+  ],
+  "aci_0105_overall_conclusion": "PASS_UNCHANGED",
+  "nb_001_disposition": "ORIGINAL_FINDING_INVALID",
+  "nb_001_candidate_commit": "eed1a2c3500b1679e1753b33731f60f7d0bd3b67",
+  "nb_001_merge_decision": "DO_NOT_MERGE",
+  "note": "本附录仅更正 frontend_test_observation；不覆盖、不修改或重新计算原始 ACI-0105 Independent ValidationReport。"
+}

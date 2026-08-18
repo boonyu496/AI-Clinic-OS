@@ -1,10 +1,15 @@
 {
-    "id":  "NB-001",
-    "status":  "OPEN",
-    "priority":  "NON_BLOCKING",
-    "title":  "修复 doctor-web 测试发现配置，使实际测试用例能够被执行。",
-    "related_work_item":  "ACI-0105",
-    "current_state":  "NOT EXECUTED / NO TEST CASES DISCOVERED",
-    "scope":  "governance follow-up only",
-    "do_not_block":  "ACI-0105"
+  "id": "NB-001",
+  "status": "CLOSED",
+  "priority": "NON_BLOCKING",
+  "title": "修复 doctor-web 测试发现配置，使实际测试用例能够被执行。",
+  "related_work_item": "ACI-0105",
+  "current_state": "ORIGINAL_FINDING_INVALID",
+  "scope": "governance follow-up only",
+  "do_not_block": "ACI-0105",
+  "disposition": "ORIGINAL_FINDING_INVALID",
+  "candidate_commit": "eed1a2c3500b1679e1753b33731f60f7d0bd3b67",
+  "merge_decision": "DO_NOT_MERGE",
+  "reason": "Base 本身已经正确发现并执行测试；Candidate 没有修复真实缺陷，并缩小 Vitest 默认测试发现范围。",
+  "evidence": "repo://.agents/work-items/validation-reports/ACI-0105-validation-correction-addendum.json"
 }
