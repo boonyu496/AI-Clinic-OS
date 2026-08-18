@@ -1,22 +1,22 @@
 {
-    "schema_version":  "1.0.0",
-    "gate_id":  "GATE-ACI-0106-REMOTE-WRITE",
-    "work_item_id":  "ACI-0106",
-    "state":  "PENDING",
-    "approver_role":  "PROJECT_OWNER",
-    "approval_principal":  "project_owner@ai-clinic-os",
-    "decision_boundary":  "BEFORE_ANY_REMOTE_WRITE",
-    "safe_default":  "STOP_NO_WRITE",
-    "required_evidence":  [
-                              "当前 canonical governance base 已核验为 d3b10cff2109a412d293421b6bc86298e83153f2，且项目所有者 PHI/PII final confirmation 已受控记录。",
-                              "GitHub target 保持 boonyu496/boonyu496/AI-Clinic-OS，PRIVATE，GitHub Free + PRIVATE。",
-                              "本确认 commit 已完成 fresh independent technical validation，并与最终 candidate SHA 绑定。",
-                              "项目负责人对单一 main bootstrap 给出单独、明确的 remote-write execution authorization。",
-                              "执行前最终只读核验 local worktree clean、target repository 仍为空且无 unexpected remote changes；执行后核验 remote main SHA 与实际 GitHub Actions run。"
-                          ],
-    "note":  "项目所有者已经完成 PHI/PII final confirmation；该记录保留 machine scan 的事实边界，未将自动扫描表述为绝对证明。此确认不授予 remote write。remote_write_execution=NOT_AUTHORIZED，安全默认=STOP_NO_WRITE；本 confirmation commit 仍须 fresh independent technical validation，之后仍须最终 candidate SHA 的单独 remote-write execution authorization。",
-    "governance_profile_status":  "APPROVED_FREE_PRIVATE_SINGLE_OWNER",
-    "phi_pii_gate_status":  "CONFIRMED_BY_PROJECT_OWNER",
-    "remote_write_authorization":  "NOT_AUTHORIZED",
-    "integrity_sha256":  "66ded27dca8ab3f4ae700eb1368d35af5167b589c67e8ea3b2ee8c1096f2ecaf"
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI-0106-REMOTE-WRITE",
+  "work_item_id": "ACI-0106",
+  "state": "PENDING",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_ANY_REMOTE_WRITE",
+  "safe_default": "STOP_NO_WRITE",
+  "required_evidence": [
+    "当前 canonical governance base 已核验为 d3b10cff2109a412d293421b6bc86298e83153f2，且项目所有者 PHI/PII final confirmation 已受控记录。",
+    "GitHub target 保持 boonyu496/boonyu496/AI-Clinic-OS，PRIVATE，GitHub Free + PRIVATE。",
+    "本确认 commit 已完成 fresh independent technical validation，并与最终 candidate SHA 绑定。",
+    "项目负责人对单一 main bootstrap 给出单独、明确的 remote-write execution authorization。",
+    "执行前最终只读核验 local worktree clean、target repository 仍为空且无 unexpected remote changes；执行后核验 remote main SHA 与实际 GitHub Actions run。"
+  ],
+  "note": "项目所有者已经完成 PHI/PII final confirmation；该记录保留 machine scan 的事实边界，未将自动扫描表述为绝对证明。此确认不授予 remote write。remote_write_execution=NOT_AUTHORIZED，安全默认=STOP_NO_WRITE；本 confirmation commit 仍须 fresh independent technical validation，之后仍须最终 candidate SHA 的单独 remote-write execution authorization。",
+  "governance_profile_status": "APPROVED_FREE_PRIVATE_SINGLE_OWNER",
+  "phi_pii_gate_status": "CONFIRMED_BY_PROJECT_OWNER",
+  "remote_write_authorization": "NOT_AUTHORIZED",
+  "integrity_sha256": "66ded27dca8ab3f4ae700eb1368d35af5167b589c67e8ea3b2ee8c1096f2ecaf"
 }

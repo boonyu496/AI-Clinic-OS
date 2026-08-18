@@ -1,13 +1,13 @@
 {
-    "id":  "NB-002",
-    "status":  "CLOSED",
-    "priority":  "NON_BLOCKING",
-    "title":  "清理主规格文档 trailing whitespace。",
-    "related_work_item":  "ACI-0105",
-    "scope":  "documentation follow-up only",
-    "do_not_block":  "ACI-0105",
-    "disposition":  "RESOLVED",
-    "candidate_commit":  "3203070179fedc6cc2058d4569935e3c19ce7117",
-    "reason":  "Resolved after independent review PASS and fast-forward merge to main at the implementation commit.",
-    "evidence":  "implementation_parent=bf84a12e76a4419dcf22f20e0d72c126d858ceab, merge_recommendation=MERGE_RECOMMENDED, merge_result=FAST_FORWARD_SUCCESS, main_head=3203070179fedc6cc2058d4569935e3c19ce7117, trailing_whitespace_before=17, trailing_whitespace_after=0, format_check=git_diff_check_exit_0_no_output"
+  "id": "NB-002",
+  "status": "CLOSED",
+  "priority": "NON_BLOCKING",
+  "title": "清理主规格文档 trailing whitespace。",
+  "related_work_item": "ACI-0105",
+  "scope": "documentation follow-up only",
+  "do_not_block": "ACI-0105",
+  "disposition": "RESOLVED",
+  "candidate_commit": "3203070179fedc6cc2058d4569935e3c19ce7117",
+  "reason": "Resolved after independent review PASS and fast-forward merge to main at the implementation commit.",
+  "evidence": "implementation_parent=bf84a12e76a4419dcf22f20e0d72c126d858ceab, merge_recommendation=MERGE_RECOMMENDED, merge_result=FAST_FORWARD_SUCCESS, main_head=3203070179fedc6cc2058d4569935e3c19ce7117, trailing_whitespace_before=17, trailing_whitespace_after=0, format_check=git_diff_check_exit_0_no_output"
 }

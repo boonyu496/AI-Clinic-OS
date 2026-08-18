@@ -1,116 +1,116 @@
 {
-    "schema_version":  "2.1.0",
-    "work_item_id":  "ACI-0106",
-    "title":  "ACI-0106 Version Control Baseline and Remote Governance Gate",
-    "construction_phase":  "GOVERNANCE",
-    "status":  "BLOCKED",
-    "risk_level":  "HIGH",
-    "scope":  {
-                  "scope_type":  "PROJECT",
-                  "tenant_id":  "GLOBAL",
-                  "clinic_id":  "GLOBAL"
-              },
-    "owner_agent":  "requirements-governance",
-    "objective":  "为 AI Clinic OS 当前代码建立明确、可审计且安全的远程版本控制基线；Free PRIVATE governance 与项目所有者 PHI/PII confirmation 已记录，但 remote bootstrap 须等待 fresh independent technical validation 与针对最终 candidate SHA 的单独 remote-write execution authorization。",
-    "non_goals":  [
-                      "任何诊所产品功能开发、UI 修改、数据库修改、API 修改、医疗业务逻辑修改、AI 功能开发或测试功能重构。",
-                      "文档内容重写、NB-001 或 NB-002 再修改、ACI-0107 或后续工作、CI/CD 大规模建设、deployment、production release、secret 或 credential 创建。",
-                      "猜测用户 GitHub、GitLab 或其他平台身份，或在未授权前创建远程仓库、修改 remote、push、force push、修改远程分支或 branch protection。"
-                  ],
-    "allowed_paths":  [
-                          ".agents/work-items/**",
-                          "仅在 GATE-ACI-0106-REMOTE-WRITE 获项目负责人明确批准后才允许的 local Git canonical remote 配置。"
-                      ],
-    "forbidden_actions":  [
-                              "未经明确 remote-write execution authorization，禁止 remote add/change、fetch、pull、push、force push、mirror、--all、批量 tag push、GitHub settings write、PR create 或 repository modification。",
-                              "禁止把 PHI/PII confirmation、remote sync、remote main SHA、GitHub Actions run、CI PASS、independent validation 或 ACI-0106 closure 写成已完成。",
-                              "禁止修改 canonical main、产品代码、workflow、ACI-0103 runtime scope、历史审批记录或 repository visibility/plan。"
-                          ],
-    "acceptance_criteria":  [
-                                "AC1 — 当前 canonical governance baseline d3b10cff2109a412d293421b6bc86298e83153f2 与完整可达历史 secret scan evidence 必须可引用。",
-                                "AC2 — GitHub Free + PRIVATE profile、boonyu496 与 boonyu496/AI-Clinic-OS 已由项目负责人确认；paid controls 保持 future team-scale classification。",
-                                "AC3 — 项目负责人 PHI/PII final confirmation 已受控记录，但不将自动扫描表述为绝对证明；remote write 仍未授权。",
-                                "AC4 — 未来获单独授权后，origin、remote main SHA、GitHub Actions actual run、existing governance/quality CI actual result 与 independent technical validation 必须以真实证据记录。",
-                                "AC5 — ACI-0103 PostgreSQL runtime validation / GitHub Actions integration 保持 ACI0103_SCOPE / FOLLOW_UP，不得吸收到 ACI-0106 completion condition。"
-                            ],
-    "safe_default":  "STOP_NO_WRITE",
-    "implementation_principal":  "manus.governance",
-    "validation_principal":  "reviewer.independent",
-    "task_request_ref":  {
-                             "uri":  "repo://.agents/work-items/task-requests/ACI-0106.json",
-                             "integrity_sha256":  "fb62cdcf11893d7bcf93afad4a562e9c016f81158a1c06961596690c1f4d1484"
-                         },
-    "approval_principal":  "project_owner@ai-clinic-os",
-    "approval_status":  "PENDING_REMOTE_WRITE_AUTHORIZATION",
-    "implementation_authorized":  "NO",
-    "human_gate_status":  "PENDING_REMOTE_WRITE_AUTHORIZATION",
-    "human_gate_record":  {
-                              "uri":  "repo://.agents/work-items/human-gates/ACI-0106-before-remote-write.json",
-                              "integrity_sha256":  "66ded27dca8ab3f4ae700eb1368d35af5167b589c67e8ea3b2ee8c1096f2ecaf"
-                          },
-    "dependencies":  [
-                         {
-                             "work_item_id":  "NB-001",
-                             "status":  "CLOSED",
-                             "relationship":  "COMPLETED_HISTORICAL_GOVERNANCE_CONTEXT_NOT_A_BLOCKER"
-                         },
-                         {
-                             "work_item_id":  "NB-002",
-                             "status":  "CLOSED",
-                             "relationship":  "COMPLETED_HISTORICAL_GOVERNANCE_CONTEXT_NOT_A_BLOCKER"
-                         }
-                     ],
-    "independent_review_required":  "YES",
-    "completion_rule":  "IMPLEMENTATION_PASS_AND_INDEPENDENT_REVIEW_PASS_AND_REQUIRED_GOVERNANCE_EVIDENCE",
-    "remote_write_policy":  "NO_REMOTE_WRITE_BEFORE_HUMAN_GATE_APPROVAL",
-    "governance_profile_status":  "APPROVED_FREE_PRIVATE_SINGLE_OWNER",
-    "phi_pii_gate_status":  "CONFIRMED_BY_PROJECT_OWNER",
-    "remote_write_authorization":  "NOT_AUTHORIZED",
-    "postgresql_scope":  "ACI0103_SCOPE / FOLLOW_UP",
-    "governance_profile_approval_ref":  {
-                                            "uri":  "repo://.agents/work-items/approvals/ACI-0106-free-private-governance-baseline-approval.json",
-                                            "integrity_sha256":  "baba8bcf13b6dee26dd37408d9f2a8971f19195b9168496010394dec85d74f44"
-                                        },
-    "governance_profile_evidence_ref":  {
-                                            "uri":  "repo://.agents/work-items/evidence/ACI-0106-free-private-governance-rebase.md",
-                                            "integrity_sha256":  "dde996bf5a94560de4e079d20e5f4c62a45aff764a7c0dfcce2c3fbb76c4715f"
-                                        },
-    "phi_pii_owner_confirmation_ref":  {
-                                           "uri":  "repo://.agents/work-items/approvals/ACI-0106-phi-pii-owner-confirmation.json",
-                                           "integrity_sha256":  "4453bfa617e4de57bfe9c6d11475fcd751da23821b14aaea88afbc319ce5f3e6"
-                                       },
-    "phi_pii_confirmation_evidence_ref":  {
-                                              "uri":  "repo://.agents/work-items/evidence/ACI-0106-phi-pii-owner-confirmation.md",
-                                              "integrity_sha256":  "c929501fa69cfe712c49889b580417608616df63a12448511805bc9e10745171"
-                                          },
-    "remote_bootstrap_status":  "PASS",
-    "remote_main_sha":  "815bdd956df981125c8b22f942e6be9eb1168262",
-    "first_remote_ci":  "FAIL",
-    "first_remote_ci_runs":  [
-                                 {
-                                     "id":  32145791197,
-                                     "workflow_file":  ".github/workflows/agent-governance.v1.yml",
-                                     "status":  "completed",
-                                     "conclusion":  "failure",
-                                     "failure_summary":  "Setup Node cache: pnpm executable was unavailable."
-                                 },
-                                 {
-                                     "id":  32145791185,
-                                     "workflow_file":  ".github/workflows/agent-governance.yml",
-                                     "status":  "completed",
-                                     "conclusion":  "failure",
-                                     "failure_summary":  "Repository verification failed at prettier --check . with 17 code-style issues."
-                                 }
-                             ],
-    "bootstrap_ci_failure_evidence_ref":  {
-                                              "uri":  "repo://.agents/work-items/evidence/ACI-0106-bootstrap-and-initial-ci-failure.md",
-                                              "integrity_sha256":  "43b575f56de433fc8435161e39b717fb57de93b723858fdb7e25042a9b6a7cbb"
-                                          },
-    "current_blocking_findings":  [
-                                      "First remote CI failed in both initial Agent Governance workflows.",
-                                      "The v1 workflow failed in Setup Node because cache: pnpm could not locate pnpm.",
-                                      "The unversioned workflow failed during prettier --check . because 17 files require formatting.",
-                                      "No further remote write is authorized pending local repair, independent review, canonical merge, and new project-owner authorization."
-                                  ],
-    "integrity_sha256":  "3c66fb1f6fa05b662f01b2ee8bbefa97ef68cd938f4e759bcaf0e432290362ee"
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0106",
+  "title": "ACI-0106 Version Control Baseline and Remote Governance Gate",
+  "construction_phase": "GOVERNANCE",
+  "status": "BLOCKED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "为 AI Clinic OS 当前代码建立明确、可审计且安全的远程版本控制基线；Free PRIVATE governance 与项目所有者 PHI/PII confirmation 已记录，但 remote bootstrap 须等待 fresh independent technical validation 与针对最终 candidate SHA 的单独 remote-write execution authorization。",
+  "non_goals": [
+    "任何诊所产品功能开发、UI 修改、数据库修改、API 修改、医疗业务逻辑修改、AI 功能开发或测试功能重构。",
+    "文档内容重写、NB-001 或 NB-002 再修改、ACI-0107 或后续工作、CI/CD 大规模建设、deployment、production release、secret 或 credential 创建。",
+    "猜测用户 GitHub、GitLab 或其他平台身份，或在未授权前创建远程仓库、修改 remote、push、force push、修改远程分支或 branch protection。"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "仅在 GATE-ACI-0106-REMOTE-WRITE 获项目负责人明确批准后才允许的 local Git canonical remote 配置。"
+  ],
+  "forbidden_actions": [
+    "未经明确 remote-write execution authorization，禁止 remote add/change、fetch、pull、push、force push、mirror、--all、批量 tag push、GitHub settings write、PR create 或 repository modification。",
+    "禁止把 PHI/PII confirmation、remote sync、remote main SHA、GitHub Actions run、CI PASS、independent validation 或 ACI-0106 closure 写成已完成。",
+    "禁止修改 canonical main、产品代码、workflow、ACI-0103 runtime scope、历史审批记录或 repository visibility/plan。"
+  ],
+  "acceptance_criteria": [
+    "AC1 — 当前 canonical governance baseline d3b10cff2109a412d293421b6bc86298e83153f2 与完整可达历史 secret scan evidence 必须可引用。",
+    "AC2 — GitHub Free + PRIVATE profile、boonyu496 与 boonyu496/AI-Clinic-OS 已由项目负责人确认；paid controls 保持 future team-scale classification。",
+    "AC3 — 项目负责人 PHI/PII final confirmation 已受控记录，但不将自动扫描表述为绝对证明；remote write 仍未授权。",
+    "AC4 — 未来获单独授权后，origin、remote main SHA、GitHub Actions actual run、existing governance/quality CI actual result 与 independent technical validation 必须以真实证据记录。",
+    "AC5 — ACI-0103 PostgreSQL runtime validation / GitHub Actions integration 保持 ACI0103_SCOPE / FOLLOW_UP，不得吸收到 ACI-0106 completion condition。"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "manus.governance",
+  "validation_principal": "reviewer.independent",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0106.json",
+    "integrity_sha256": "fb62cdcf11893d7bcf93afad4a562e9c016f81158a1c06961596690c1f4d1484"
+  },
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approval_status": "PENDING_REMOTE_WRITE_AUTHORIZATION",
+  "implementation_authorized": "NO",
+  "human_gate_status": "PENDING_REMOTE_WRITE_AUTHORIZATION",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0106-before-remote-write.json",
+    "integrity_sha256": "66ded27dca8ab3f4ae700eb1368d35af5167b589c67e8ea3b2ee8c1096f2ecaf"
+  },
+  "dependencies": [
+    {
+      "work_item_id": "NB-001",
+      "status": "CLOSED",
+      "relationship": "COMPLETED_HISTORICAL_GOVERNANCE_CONTEXT_NOT_A_BLOCKER"
+    },
+    {
+      "work_item_id": "NB-002",
+      "status": "CLOSED",
+      "relationship": "COMPLETED_HISTORICAL_GOVERNANCE_CONTEXT_NOT_A_BLOCKER"
+    }
+  ],
+  "independent_review_required": "YES",
+  "completion_rule": "IMPLEMENTATION_PASS_AND_INDEPENDENT_REVIEW_PASS_AND_REQUIRED_GOVERNANCE_EVIDENCE",
+  "remote_write_policy": "NO_REMOTE_WRITE_BEFORE_HUMAN_GATE_APPROVAL",
+  "governance_profile_status": "APPROVED_FREE_PRIVATE_SINGLE_OWNER",
+  "phi_pii_gate_status": "CONFIRMED_BY_PROJECT_OWNER",
+  "remote_write_authorization": "NOT_AUTHORIZED",
+  "postgresql_scope": "ACI0103_SCOPE / FOLLOW_UP",
+  "governance_profile_approval_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0106-free-private-governance-baseline-approval.json",
+    "integrity_sha256": "baba8bcf13b6dee26dd37408d9f2a8971f19195b9168496010394dec85d74f44"
+  },
+  "governance_profile_evidence_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0106-free-private-governance-rebase.md",
+    "integrity_sha256": "dde996bf5a94560de4e079d20e5f4c62a45aff764a7c0dfcce2c3fbb76c4715f"
+  },
+  "phi_pii_owner_confirmation_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0106-phi-pii-owner-confirmation.json",
+    "integrity_sha256": "4453bfa617e4de57bfe9c6d11475fcd751da23821b14aaea88afbc319ce5f3e6"
+  },
+  "phi_pii_confirmation_evidence_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0106-phi-pii-owner-confirmation.md",
+    "integrity_sha256": "c929501fa69cfe712c49889b580417608616df63a12448511805bc9e10745171"
+  },
+  "remote_bootstrap_status": "PASS",
+  "remote_main_sha": "815bdd956df981125c8b22f942e6be9eb1168262",
+  "first_remote_ci": "FAIL",
+  "first_remote_ci_runs": [
+    {
+      "id": 32145791197,
+      "workflow_file": ".github/workflows/agent-governance.v1.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "failure_summary": "Setup Node cache: pnpm executable was unavailable."
+    },
+    {
+      "id": 32145791185,
+      "workflow_file": ".github/workflows/agent-governance.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "failure_summary": "Repository verification failed at prettier --check . with 17 code-style issues."
+    }
+  ],
+  "bootstrap_ci_failure_evidence_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0106-bootstrap-and-initial-ci-failure.md",
+    "integrity_sha256": "43b575f56de433fc8435161e39b717fb57de93b723858fdb7e25042a9b6a7cbb"
+  },
+  "current_blocking_findings": [
+    "First remote CI failed in both initial Agent Governance workflows.",
+    "The v1 workflow failed in Setup Node because cache: pnpm could not locate pnpm.",
+    "The unversioned workflow failed during prettier --check . because 17 files require formatting.",
+    "No further remote write is authorized pending local repair, independent review, canonical merge, and new project-owner authorization."
+  ],
+  "integrity_sha256": "3c66fb1f6fa05b662f01b2ee8bbefa97ef68cd938f4e759bcaf0e432290362ee"
 }

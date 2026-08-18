@@ -1,37 +1,37 @@
 {
-    "schema_version":  "1.0.0",
-    "record_type":  "PROJECT_OWNER_PHI_PII_FINAL_CONFIRMATION",
-    "work_item_id":  "ACI-0106",
-    "decision":  "CONFIRMED_WITH_REMOTE_WRITE_NOT_AUTHORIZED",
-    "approved_at":  "2026-08-18",
-    "approved_by":  "AI Clinic OS project owner",
-    "approval_principal":  "project_owner@ai-clinic-os",
-    "scope":  {
-                  "scope_type":  "PROJECT",
-                  "tenant_id":  "GLOBAL",
-                  "clinic_id":  "GLOBAL"
-              },
-    "reviewed_commit":  "d3b10cff2109a412d293421b6bc86298e83153f2",
-    "related_governance_approval_ref":  {
-                                            "uri":  "repo://.agents/work-items/approvals/ACI-0106-free-private-governance-baseline-approval.json"
-                                        },
-    "confirmation":  "The project owner confirms no known real PHI/PII, real patient data, production database data, or production secrets in the canonical main and reachable history intended for first push.",
-    "evidence_boundary":  "This is an owner confirmation informed by machine history scan evidence; it does not claim automated scanning proves absolute absence of PHI/PII.",
-    "boundaries":  [
-                       "This approval authorizes only local ACI-0106 PHI/PII governance-record updates, validation, and one local governance commit on the isolated branch.",
-                       "This approval does not authorize remote add/change, fetch, pull, push, GitHub API/settings writes, PR creation, collaborator changes, visibility changes, or plan purchase."
-                   ],
-    "blocking_findings":  [
-                              "Remote write execution remains NOT_AUTHORIZED.",
-                              "This confirmation commit still requires fresh independent technical validation evidence.",
-                              "Final bootstrap requires a separate project-owner execution authorization for the final candidate SHA."
-                          ],
-    "phi_pii_gate":  "CONFIRMED_BY_PROJECT_OWNER",
-    "remote_write_authorization":  "NOT_AUTHORIZED",
-    "independent_conclusion":  "PENDING_FRESH_INDEPENDENT_TECHNICAL_VALIDATION",
-    "validation_report_ref":  {
-                                  "uri":  "repo://.agents/work-items/evidence/ACI-0106-phi-pii-owner-confirmation.md",
-                                  "integrity_sha256":  "c929501fa69cfe712c49889b580417608616df63a12448511805bc9e10745171"
-                              },
-    "integrity_sha256":  "4453bfa617e4de57bfe9c6d11475fcd751da23821b14aaea88afbc319ce5f3e6"
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_PHI_PII_FINAL_CONFIRMATION",
+  "work_item_id": "ACI-0106",
+  "decision": "CONFIRMED_WITH_REMOTE_WRITE_NOT_AUTHORIZED",
+  "approved_at": "2026-08-18",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "reviewed_commit": "d3b10cff2109a412d293421b6bc86298e83153f2",
+  "related_governance_approval_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0106-free-private-governance-baseline-approval.json"
+  },
+  "confirmation": "The project owner confirms no known real PHI/PII, real patient data, production database data, or production secrets in the canonical main and reachable history intended for first push.",
+  "evidence_boundary": "This is an owner confirmation informed by machine history scan evidence; it does not claim automated scanning proves absolute absence of PHI/PII.",
+  "boundaries": [
+    "This approval authorizes only local ACI-0106 PHI/PII governance-record updates, validation, and one local governance commit on the isolated branch.",
+    "This approval does not authorize remote add/change, fetch, pull, push, GitHub API/settings writes, PR creation, collaborator changes, visibility changes, or plan purchase."
+  ],
+  "blocking_findings": [
+    "Remote write execution remains NOT_AUTHORIZED.",
+    "This confirmation commit still requires fresh independent technical validation evidence.",
+    "Final bootstrap requires a separate project-owner execution authorization for the final candidate SHA."
+  ],
+  "phi_pii_gate": "CONFIRMED_BY_PROJECT_OWNER",
+  "remote_write_authorization": "NOT_AUTHORIZED",
+  "independent_conclusion": "PENDING_FRESH_INDEPENDENT_TECHNICAL_VALIDATION",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0106-phi-pii-owner-confirmation.md",
+    "integrity_sha256": "c929501fa69cfe712c49889b580417608616df63a12448511805bc9e10745171"
+  },
+  "integrity_sha256": "4453bfa617e4de57bfe9c6d11475fcd751da23821b14aaea88afbc319ce5f3e6"
 }

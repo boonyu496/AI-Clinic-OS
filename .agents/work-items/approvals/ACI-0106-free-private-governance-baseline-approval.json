@@ -1,45 +1,45 @@
 {
-    "schema_version":  "1.0.0",
-    "record_type":  "PROJECT_OWNER_GOVERNANCE_PROFILE_APPROVAL",
-    "work_item_id":  "ACI-0106",
-    "decision":  "APPROVED_WITH_PENDING_REMOTE_GATES",
-    "approved_at":  "2026-08-18",
-    "approved_by":  "AI Clinic OS project owner",
-    "approval_principal":  "project_owner@ai-clinic-os",
-    "scope":  {
-                  "scope_type":  "PROJECT",
-                  "tenant_id":  "GLOBAL",
-                  "clinic_id":  "GLOBAL"
-              },
-    "reviewed_commit":  "23b478c5ee108061944b81911cdab14d4c7169ac",
-    "supersedes":  {
-                       "uri":  "repo://.agents/work-items/approvals/ACI-0106-project-owner-approval.json",
-                       "reason":  "Historical approval is retained unchanged and predates the current canonical baseline."
-                   },
-    "approved_profile":  {
-                             "github_account":  "boonyu496",
-                             "canonical_repository":  "boonyu496/AI-Clinic-OS",
-                             "repository_visibility":  "PRIVATE",
-                             "governance_profile":  "GITHUB_FREE_PRIVATE_SINGLE_OWNER",
-                             "independent_review_model":  "ISOLATED_WORKTREE_FRESH_INDEPENDENT_TECHNICAL_VALIDATION",
-                             "postgresql_scope":  "ACI0103_SCOPE / FOLLOW_UP"
-                         },
-    "boundaries":  [
-                       "This approval authorizes only local ACI-0106 governance-record updates, local validation, and one local governance commit on the isolated branch.",
-                       "This approval does not authorize remote add/change, fetch, pull, push, GitHub API/settings writes, PR creation, collaborator changes, visibility changes, or plan purchase.",
-                       "Paid branch protection, paid rulesets, required GitHub human approval, required status-check enforcement, administrator no-bypass, and actor allowlists are future team-scale / production controls, not current closure blockers."
-                   ],
-    "blocking_findings":  [
-                              "PHI/PII final confirmation remains PENDING_PROJECT_OWNER_CONFIRMATION.",
-                              "Remote write execution remains NOT_AUTHORIZED.",
-                              "Current isolated governance update still requires fresh independent technical validation evidence."
-                          ],
-    "remote_write_authorization":  "NOT_AUTHORIZED",
-    "phi_pii_gate":  "PENDING_PROJECT_OWNER_CONFIRMATION",
-    "independent_conclusion":  "PENDING_FRESH_INDEPENDENT_TECHNICAL_VALIDATION",
-    "validation_report_ref":  {
-                                  "uri":  "repo://.agents/work-items/evidence/ACI-0106-free-private-governance-rebase.md",
-                                  "integrity_sha256":  "dde996bf5a94560de4e079d20e5f4c62a45aff764a7c0dfcce2c3fbb76c4715f"
-                              },
-    "integrity_sha256":  "baba8bcf13b6dee26dd37408d9f2a8971f19195b9168496010394dec85d74f44"
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_GOVERNANCE_PROFILE_APPROVAL",
+  "work_item_id": "ACI-0106",
+  "decision": "APPROVED_WITH_PENDING_REMOTE_GATES",
+  "approved_at": "2026-08-18",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "reviewed_commit": "23b478c5ee108061944b81911cdab14d4c7169ac",
+  "supersedes": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0106-project-owner-approval.json",
+    "reason": "Historical approval is retained unchanged and predates the current canonical baseline."
+  },
+  "approved_profile": {
+    "github_account": "boonyu496",
+    "canonical_repository": "boonyu496/AI-Clinic-OS",
+    "repository_visibility": "PRIVATE",
+    "governance_profile": "GITHUB_FREE_PRIVATE_SINGLE_OWNER",
+    "independent_review_model": "ISOLATED_WORKTREE_FRESH_INDEPENDENT_TECHNICAL_VALIDATION",
+    "postgresql_scope": "ACI0103_SCOPE / FOLLOW_UP"
+  },
+  "boundaries": [
+    "This approval authorizes only local ACI-0106 governance-record updates, local validation, and one local governance commit on the isolated branch.",
+    "This approval does not authorize remote add/change, fetch, pull, push, GitHub API/settings writes, PR creation, collaborator changes, visibility changes, or plan purchase.",
+    "Paid branch protection, paid rulesets, required GitHub human approval, required status-check enforcement, administrator no-bypass, and actor allowlists are future team-scale / production controls, not current closure blockers."
+  ],
+  "blocking_findings": [
+    "PHI/PII final confirmation remains PENDING_PROJECT_OWNER_CONFIRMATION.",
+    "Remote write execution remains NOT_AUTHORIZED.",
+    "Current isolated governance update still requires fresh independent technical validation evidence."
+  ],
+  "remote_write_authorization": "NOT_AUTHORIZED",
+  "phi_pii_gate": "PENDING_PROJECT_OWNER_CONFIRMATION",
+  "independent_conclusion": "PENDING_FRESH_INDEPENDENT_TECHNICAL_VALIDATION",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0106-free-private-governance-rebase.md",
+    "integrity_sha256": "dde996bf5a94560de4e079d20e5f4c62a45aff764a7c0dfcce2c3fbb76c4715f"
+  },
+  "integrity_sha256": "baba8bcf13b6dee26dd37408d9f2a8971f19195b9168496010394dec85d74f44"
 }

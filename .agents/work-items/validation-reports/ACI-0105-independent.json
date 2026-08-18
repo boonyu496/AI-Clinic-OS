@@ -1,13 +1,11 @@
 {
-    "report_type":  "INDEPENDENT_VALIDATION_REPORT_REFERENCE",
-    "work_item_id":  "ACI-0105",
-    "reviewer":  "reviewer.independent",
-    "reviewed_commit":  "a513e1d39b4ad8066dcf692e7634c6fba55edca2",
-    "conclusion":  "PASS",
-    "validation_report_sha256":  "f17a5231a172ec197f85813b4a3257f743e88010c689ae9a18aeeaaf3de6dbac",
-    "blocking_findings":  [
-
-                          ],
-    "source_evidence":  "repo://.agents/work-items/evidence/ACI-0105-isolated-postgres-verification.json",
-    "note":  "引用由项目负责人正式批准提供；本文件仅保存治理引用，不替代独立 ValidationReport 原文。"
+  "report_type": "INDEPENDENT_VALIDATION_REPORT_REFERENCE",
+  "work_item_id": "ACI-0105",
+  "reviewer": "reviewer.independent",
+  "reviewed_commit": "a513e1d39b4ad8066dcf692e7634c6fba55edca2",
+  "conclusion": "PASS",
+  "validation_report_sha256": "f17a5231a172ec197f85813b4a3257f743e88010c689ae9a18aeeaaf3de6dbac",
+  "blocking_findings": [],
+  "source_evidence": "repo://.agents/work-items/evidence/ACI-0105-isolated-postgres-verification.json",
+  "note": "引用由项目负责人正式批准提供；本文件仅保存治理引用，不替代独立 ValidationReport 原文。"
 }
