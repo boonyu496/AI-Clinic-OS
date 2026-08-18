@@ -8,16 +8,15 @@
     "decision_boundary":  "BEFORE_ANY_REMOTE_WRITE",
     "safe_default":  "STOP_NO_WRITE",
     "required_evidence":  [
-                              "当前 canonical local main SHA 已重新核验为 23b478c5ee108061944b81911cdab14d4c7169ac。",
-                              "项目负责人已确认 GitHub Free + PRIVATE profile、repository_owner=boonyu496 与 canonical_repository=boonyu496/AI-Clinic-OS。",
-                              "full reachable Git history secret scan evidence 已记录；PHI/PII final confirmation 仍为 PENDING_PROJECT_OWNER_CONFIRMATION。",
-                              "当前 isolated governance update 已完成 fresh independent technical validation，并与此 SHA 绑定。",
+                              "当前 canonical governance base 已核验为 d3b10cff2109a412d293421b6bc86298e83153f2，且项目所有者 PHI/PII final confirmation 已受控记录。",
+                              "GitHub target 保持 boonyu496/boonyu496/AI-Clinic-OS，PRIVATE，GitHub Free + PRIVATE。",
+                              "本确认 commit 已完成 fresh independent technical validation，并与最终 candidate SHA 绑定。",
                               "项目负责人对单一 main bootstrap 给出单独、明确的 remote-write execution authorization。",
-                              "执行前最终只读核验 worktree clean、target repository 仍符合批准事实，并在执行后核验 remote main SHA 与实际 GitHub Actions run。"
+                              "执行前最终只读核验 local worktree clean、target repository 仍为空且无 unexpected remote changes；执行后核验 remote main SHA 与实际 GitHub Actions run。"
                           ],
-    "note":  "项目所有者已批准 Free PRIVATE 单人开发治理 profile、GitHub account/target repository、canonical baseline 与 independent technical validation model。本记录不授予 remote write。PHI/PII final confirmation=PENDING_PROJECT_OWNER_CONFIRMATION；remote_write_execution=NOT_AUTHORIZED；安全默认=STOP_NO_WRITE。Paid branch protection、rulesets、required GitHub human approval、required status-check enforcement、administrator no-bypass 与 actor allowlists 为 future team-scale / production controls。",
+    "note":  "项目所有者已经完成 PHI/PII final confirmation；该记录保留 machine scan 的事实边界，未将自动扫描表述为绝对证明。此确认不授予 remote write。remote_write_execution=NOT_AUTHORIZED，安全默认=STOP_NO_WRITE；本 confirmation commit 仍须 fresh independent technical validation，之后仍须最终 candidate SHA 的单独 remote-write execution authorization。",
     "governance_profile_status":  "APPROVED_FREE_PRIVATE_SINGLE_OWNER",
-    "phi_pii_gate_status":  "PENDING_PROJECT_OWNER_CONFIRMATION",
+    "phi_pii_gate_status":  "CONFIRMED_BY_PROJECT_OWNER",
     "remote_write_authorization":  "NOT_AUTHORIZED",
-    "integrity_sha256":  "8fdc9d4ba7cb9e8681f47b93242c90fc03c983699757026e3ed18e6763127c1b"
+    "integrity_sha256":  "66ded27dca8ab3f4ae700eb1368d35af5167b589c67e8ea3b2ee8c1096f2ecaf"
 }

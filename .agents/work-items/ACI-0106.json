@@ -11,7 +11,7 @@
                   "clinic_id":  "GLOBAL"
               },
     "owner_agent":  "requirements-governance",
-    "objective":  "为 AI Clinic OS 当前代码建立明确、可审计且安全的远程版本控制基线；当前治理基线已重新绑定 canonical main，但 remote bootstrap 须等待 PHI/PII final confirmation、independent technical validation 与单独 remote-write execution authorization。",
+    "objective":  "为 AI Clinic OS 当前代码建立明确、可审计且安全的远程版本控制基线；Free PRIVATE governance 与项目所有者 PHI/PII confirmation 已记录，但 remote bootstrap 须等待 fresh independent technical validation 与针对最终 candidate SHA 的单独 remote-write execution authorization。",
     "non_goals":  [
                       "任何诊所产品功能开发、UI 修改、数据库修改、API 修改、医疗业务逻辑修改、AI 功能开发或测试功能重构。",
                       "文档内容重写、NB-001 或 NB-002 再修改、ACI-0107 或后续工作、CI/CD 大规模建设、deployment、production release、secret 或 credential 创建。",
@@ -27,9 +27,9 @@
                               "禁止修改 canonical main、产品代码、workflow、ACI-0103 runtime scope、历史审批记录或 repository visibility/plan。"
                           ],
     "acceptance_criteria":  [
-                                "AC1 — 当前 canonical local main 必须记录并核验为 23b478c5ee108061944b81911cdab14d4c7169ac；完整可达历史 secret scan evidence 必须可引用。",
-                                "AC2 — 项目负责人已确认 GitHub Free + PRIVATE profile、boonyu496 与 boonyu496/AI-Clinic-OS；paid branch protection/rulesets 等为 future controls。",
-                                "AC3 — PHI/PII final confirmation 必须保持 PENDING_PROJECT_OWNER_CONFIRMATION；human gate 满足前不得任何 remote write。",
+                                "AC1 — 当前 canonical governance baseline d3b10cff2109a412d293421b6bc86298e83153f2 与完整可达历史 secret scan evidence 必须可引用。",
+                                "AC2 — GitHub Free + PRIVATE profile、boonyu496 与 boonyu496/AI-Clinic-OS 已由项目负责人确认；paid controls 保持 future team-scale classification。",
+                                "AC3 — 项目负责人 PHI/PII final confirmation 已受控记录，但不将自动扫描表述为绝对证明；remote write 仍未授权。",
                                 "AC4 — 未来获单独授权后，origin、remote main SHA、GitHub Actions actual run、existing governance/quality CI actual result 与 independent technical validation 必须以真实证据记录。",
                                 "AC5 — ACI-0103 PostgreSQL runtime validation / GitHub Actions integration 保持 ACI0103_SCOPE / FOLLOW_UP，不得吸收到 ACI-0106 completion condition。"
                             ],
@@ -38,15 +38,15 @@
     "validation_principal":  "reviewer.independent",
     "task_request_ref":  {
                              "uri":  "repo://.agents/work-items/task-requests/ACI-0106.json",
-                             "integrity_sha256":  "93fb5185ef540ef33a985d6ba36334004c367badf17b44ca9e96f4d76bf9615a"
+                             "integrity_sha256":  "fb62cdcf11893d7bcf93afad4a562e9c016f81158a1c06961596690c1f4d1484"
                          },
     "approval_principal":  "project_owner@ai-clinic-os",
     "approval_status":  "PENDING_REMOTE_WRITE_AUTHORIZATION",
     "implementation_authorized":  "NO",
-    "human_gate_status":  "PENDING_PROJECT_OWNER_CONFIRMATION",
+    "human_gate_status":  "PENDING_REMOTE_WRITE_AUTHORIZATION",
     "human_gate_record":  {
                               "uri":  "repo://.agents/work-items/human-gates/ACI-0106-before-remote-write.json",
-                              "integrity_sha256":  "8fdc9d4ba7cb9e8681f47b93242c90fc03c983699757026e3ed18e6763127c1b"
+                              "integrity_sha256":  "66ded27dca8ab3f4ae700eb1368d35af5167b589c67e8ea3b2ee8c1096f2ecaf"
                           },
     "dependencies":  [
                          {
@@ -64,7 +64,7 @@
     "completion_rule":  "IMPLEMENTATION_PASS_AND_INDEPENDENT_REVIEW_PASS_AND_REQUIRED_GOVERNANCE_EVIDENCE",
     "remote_write_policy":  "NO_REMOTE_WRITE_BEFORE_HUMAN_GATE_APPROVAL",
     "governance_profile_status":  "APPROVED_FREE_PRIVATE_SINGLE_OWNER",
-    "phi_pii_gate_status":  "PENDING_PROJECT_OWNER_CONFIRMATION",
+    "phi_pii_gate_status":  "CONFIRMED_BY_PROJECT_OWNER",
     "remote_write_authorization":  "NOT_AUTHORIZED",
     "postgresql_scope":  "ACI0103_SCOPE / FOLLOW_UP",
     "governance_profile_approval_ref":  {
@@ -75,5 +75,13 @@
                                             "uri":  "repo://.agents/work-items/evidence/ACI-0106-free-private-governance-rebase.md",
                                             "integrity_sha256":  "dde996bf5a94560de4e079d20e5f4c62a45aff764a7c0dfcce2c3fbb76c4715f"
                                         },
-    "integrity_sha256":  "d9b98d680b035365bd7d1030186074d19de9819d5f82498bedb3399bf56619a8"
+    "phi_pii_owner_confirmation_ref":  {
+                                           "uri":  "repo://.agents/work-items/approvals/ACI-0106-phi-pii-owner-confirmation.json",
+                                           "integrity_sha256":  "4453bfa617e4de57bfe9c6d11475fcd751da23821b14aaea88afbc319ce5f3e6"
+                                       },
+    "phi_pii_confirmation_evidence_ref":  {
+                                              "uri":  "repo://.agents/work-items/evidence/ACI-0106-phi-pii-owner-confirmation.md",
+                                              "integrity_sha256":  "c929501fa69cfe712c49889b580417608616df63a12448511805bc9e10745171"
+                                          },
+    "integrity_sha256":  "d4dd6de0dd179a1ec586920c79240179b401696dfac43668c4cc1aefede370f1"
 }

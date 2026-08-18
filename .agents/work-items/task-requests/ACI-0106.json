@@ -54,7 +54,7 @@
                                         }
                                     ],
                           "governance_profile":  "APPROVED_FREE_PRIVATE_SINGLE_OWNER",
-                          "phi_pii_gate":  "PENDING_PROJECT_OWNER_CONFIRMATION",
+                          "phi_pii_gate":  "CONFIRMED_BY_PROJECT_OWNER",
                           "remote_write_execution":  "NOT_AUTHORIZED"
                       },
     "objective":  "为 AI Clinic OS 建立经项目所有者授权、可审计且安全的远程版本控制基线；当前采用 GitHub Free + PRIVATE 个人开发治理 profile，不授予任何 remote write。",
@@ -74,13 +74,13 @@
                               "不得修改产品代码、Master Spec、workflow、ACI-0103 runtime validation 范围或历史审批证据。"
                           ],
     "inputs":  [
-                   "canonical_main_sha=23b478c5ee108061944b81911cdab14d4c7169ac",
+                   "canonical_main_sha=d3b10cff2109a412d293421b6bc86298e83153f2",
                    "github_account=boonyu496",
                    "canonical_repository=boonyu496/AI-Clinic-OS",
                    "repository_visibility=PRIVATE",
                    "governance_profile=GITHUB_FREE_PRIVATE_SINGLE_OWNER",
                    "full_reachable_history_secret_scan=PASS_PATTERN_SCOPE",
-                   "phi_pii_gate=PENDING_PROJECT_OWNER_CONFIRMATION",
+                   "phi_pii_gate=CONFIRMED_BY_PROJECT_OWNER",
                    "remote_write_authorization=NOT_AUTHORIZED"
                ],
     "expected_outputs":  [
@@ -89,12 +89,12 @@
                              "实际 GitHub Actions 运行结果、既有 governance/quality CI 结果与独立 technical validation evidence；失败不得表述为 PASS。"
                          ],
     "acceptance_criteria":  [
-                                "当前 canonical local main SHA 必须记录并重新确认为 23b478c5ee108061944b81911cdab14d4c7169ac；不得静默改变该起始事实。",
-                                "必须保留项目负责人确认的 GitHub Free + PRIVATE profile、boonyu496 与 boonyu496/AI-Clinic-OS；remote write 仍须单独执行授权。",
-                                "PHI/PII final confirmation 保持 PENDING_PROJECT_OWNER_CONFIRMATION；在其满足前不得进行 remote bootstrap。",
-                                "首次 remote main SHA、GitHub Actions 实际运行与 independent technical validation 仅可在未来已授权执行后以真实证据记录。",
+                                "当前 canonical local main SHA 必须记录并确认其治理基线为 d3b10cff2109a412d293421b6bc86298e83153f2；不得静默改变起始事实。",
+                                "必须保留项目负责人确认的 GitHub Free + PRIVATE profile、boonyu496 与 boonyu496/AI-Clinic-OS；remote write 仍须单独 execution authorization。",
+                                "项目负责人 PHI/PII final confirmation 必须以受控 evidence 记录；该确认不把自动扫描表述为绝对证明，也不授权 remote bootstrap。",
+                                "首次 remote main SHA、GitHub Actions 实际运行与 independent technical validation 仅可在未来针对最终 candidate 获授权执行后以真实证据记录。",
                                 "Paid branch protection、rulesets、required GitHub human review、required status-check enforcement 与 actor allowlists 属于 future team-scale / production controls，不是当前 closure blocker。"
                             ],
     "fallback":  "保持 AUTHENTICATION_GATE_REQUIRED / STOP_NO_WRITE；若 PHI/PII confirmation、独立 technical validation 或最终 remote-write authorization 缺失，则停止在本地治理证据阶段。",
-    "integrity_sha256":  "93fb5185ef540ef33a985d6ba36334004c367badf17b44ca9e96f4d76bf9615a"
+    "integrity_sha256":  "fb62cdcf11893d7bcf93afad4a562e9c016f81158a1c06961596690c1f4d1484"
 }
