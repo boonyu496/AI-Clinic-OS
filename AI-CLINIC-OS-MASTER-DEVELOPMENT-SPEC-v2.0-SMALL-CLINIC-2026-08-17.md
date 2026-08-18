@@ -1,14 +1,14 @@
 # AI Clinic OS — 小诊所 AI 原生操作系统 Master Development Spec
 
-**版本：** v2.0  
-**日期：** 2026-08-17  
-**文档类型：** Product + UX + Architecture + AI + Data + Engineering Master Spec  
-**目标机构：** 1 名医生（SOLO） / 1 名医生 + 1 名护士（MICRO）  
+**版本：** v2.0
+**日期：** 2026-08-17
+**文档类型：** Product + UX + Architecture + AI + Data + Engineering Master Spec
+**目标机构：** 1 名医生（SOLO） / 1 名医生 + 1 名护士（MICRO）
 **建设原则：** AI Native，但 AI 不得成为基础医疗流程的单点依赖
 
-> 本文档由原《AI Clinic OS 总体开发方案 v1.2》与《需求优化方案 v1.3》的优点重新收敛而成。  
-> v1.2 保留：AI 原生定位、Medplum/FHIR + ERPNext、Knowledge Engine、RAG、Evidence/Safety、Ambient Scribe、完整 UI/UX、药柜位置和库存细节。  
-> v1.3 吸收：高风险状态机、采购验收、隔离/召回、病历签署后补正、退款—退药—库存联动、断网降级、地图公共域隔离、权限审计与放行门槛。  
+> 本文档由原《AI Clinic OS 总体开发方案 v1.2》与《需求优化方案 v1.3》的优点重新收敛而成。
+> v1.2 保留：AI 原生定位、Medplum/FHIR + ERPNext、Knowledge Engine、RAG、Evidence/Safety、Ambient Scribe、完整 UI/UX、药柜位置和库存细节。
+> v1.3 吸收：高风险状态机、采购验收、隔离/召回、病历签署后补正、退款—退药—库存联动、断网降级、地图公共域隔离、权限审计与放行门槛。
 > 本版不采用“第一版完全无 AI”的路线；正确策略是：**基础业务没有 AI 也能安全运行，但首个可用产品必须已经具备可关闭、可降级、可审计的 AI 辅助能力。**
 
 ---
@@ -1230,7 +1230,7 @@ RETURNED_TO_SUPPLIER
 
 默认 FEFO 推荐，但发药人必须确认实际批次。
 
-SOLO：医生可自核验，但记录 `SELF_DISPENSE_VERIFIED`。  
+SOLO：医生可自核验，但记录 `SELF_DISPENSE_VERIFIED`。
 MICRO：医生签方 + 护士发药确认。
 
 ## 12.6 库存流水
@@ -2175,10 +2175,10 @@ AuditEvent:
 
 ## 24.1 基线
 
-AI 不可用：仍能完成手工病历、处方、收费、发药。  
-ASR 不可用：停止录音/转写，继续手工。  
-Knowledge 不可用：隐藏/置灰证据区，不阻塞诊疗。  
-ERP 同步暂时失败：进入可靠队列，不重复扣库存/收费。  
+AI 不可用：仍能完成手工病历、处方、收费、发药。
+ASR 不可用：停止录音/转写，继续手工。
+Knowledge 不可用：隐藏/置灰证据区，不阻塞诊疗。
+ERP 同步暂时失败：进入可靠队列，不重复扣库存/收费。
 打印失败：记录失败，可重试，不回滚病历签署。
 
 ## 24.2 断网最小能力
@@ -2891,19 +2891,19 @@ AI Clinic OS 第一版最终应该让医生感受到：
 
 ## 官方法规/标准核验
 
-1. 国家卫生健康委员会 / 国家中医药局：《互联网诊疗监管细则（试行）》  
+1. 国家卫生健康委员会 / 国家中医药局：《互联网诊疗监管细则（试行）》
    https://www.nhc.gov.cn/yzygj/c100068/202203/2072f0e8988249e59d942e1b2a933916.shtml
 
-2. 国家药监局、国家卫生健康委：《关于颁布2025年版〈中华人民共和国药典〉的公告》（2025年第29号）  
+2. 国家药监局、国家卫生健康委：《关于颁布2025年版〈中华人民共和国药典〉的公告》（2025年第29号）
    https://www.gov.cn/zhengce/zhengceku/202503/content_7015682.htm
 
-3. 市场监管总局：《药品经营和使用质量监督管理办法》  
+3. 市场监管总局：《药品经营和使用质量监督管理办法》
    https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_db526cfcd7204874b8b23297fa3b02dc.html
 
-4. 中央网信办：《中华人民共和国个人信息保护法》  
+4. 中央网信办：《中华人民共和国个人信息保护法》
    https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm
 
-5. 腾讯位置服务（微信小程序 WebService API，实际开发时应再次核对最新接口与隐私要求）  
+5. 腾讯位置服务（微信小程序 WebService API，实际开发时应再次核对最新接口与隐私要求）
    https://lbs.qq.com/service/webService/webServiceGuide/miniprogram
 
 ---
