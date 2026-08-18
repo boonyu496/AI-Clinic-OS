@@ -1,15 +1,15 @@
 {
-  "id": "NB-001",
-  "status": "CLOSED",
-  "priority": "NON_BLOCKING",
-  "title": "修复 doctor-web 测试发现配置，使实际测试用例能够被执行。",
-  "related_work_item": "ACI-0105",
-  "current_state": "ORIGINAL_FINDING_INVALID",
-  "scope": "governance follow-up only",
-  "do_not_block": "ACI-0105",
-  "disposition": "ORIGINAL_FINDING_INVALID",
-  "candidate_commit": "eed1a2c3500b1679e1753b33731f60f7d0bd3b67",
-  "merge_decision": "DO_NOT_MERGE",
-  "reason": "Base 本身已经正确发现并执行测试；Candidate 没有修复真实缺陷，并缩小 Vitest 默认测试发现范围。",
-  "evidence": "repo://.agents/work-items/validation-reports/ACI-0105-validation-correction-addendum.json"
+    "id":  "NB-001",
+    "status":  "CLOSED",
+    "priority":  "NON_BLOCKING",
+    "title":  "修复 doctor-web 测试发现配置，使实际测试用例能够被执行。",
+    "related_work_item":  "ACI-0105",
+    "current_state":  "ORIGINAL_FINDING_INVALID",
+    "scope":  "governance follow-up only",
+    "do_not_block":  "ACI-0105",
+    "disposition":  "ORIGINAL_FINDING_INVALID",
+    "candidate_commit":  "eed1a2c3500b1679e1753b33731f60f7d0bd3b67",
+    "merge_decision":  "DO_NOT_MERGE",
+    "reason":  "Base Commit 65b0dc19edc181ab5f7d8b30d3bacbca23cf4ec7 已经实际发现并执行 src/App.test.tsx，最终 Test Files 1 passed (1)、Tests 5 passed (5)、Exit Code 0。独立 failure probe 在 Base 上人为制造必然失败断言后，得到 Test Files 1 failed (1)、Tests 1 failed | 5 passed (6)、Exit Code 1。因此 Base 原本就能正确发现、执行测试，并将真实测试失败传播为非零 exit code；原 NOT EXECUTED / NO TEST CASES DISCOVERED 属于无效历史发现。NB-001 classification 为 ORIGINAL_FINDING_INVALID，final disposition 为 CLOSED。Candidate 没有修复 Base 上可复现的真实缺陷，并且显式 include 缩小 Vitest 默认测试发现范围。",
+    "evidence":  "repo://.agents/work-items/validation-reports/ACI-0105-validation-correction-addendum.json"
 }
