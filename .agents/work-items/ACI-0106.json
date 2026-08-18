@@ -3,7 +3,7 @@
     "work_item_id":  "ACI-0106",
     "title":  "ACI-0106 Version Control Baseline and Remote Governance Gate",
     "construction_phase":  "GOVERNANCE",
-    "status":  "DRAFT",
+    "status":  "BLOCKED",
     "risk_level":  "HIGH",
     "scope":  {
                   "scope_type":  "PROJECT",
@@ -11,7 +11,7 @@
                   "clinic_id":  "GLOBAL"
               },
     "owner_agent":  "requirements-governance",
-    "objective":  "为 AI Clinic OS 当前代码建立明确、可审计、安全的远程版本控制基线，并建立 main 分支的最基本远程治理门禁；本文件仅为受控工作项定义，不构成 implementation authorization。",
+    "objective":  "为 AI Clinic OS 当前代码建立明确、可审计且安全的远程版本控制基线；当前治理基线已重新绑定 canonical main，但 remote bootstrap 须等待 PHI/PII final confirmation、independent technical validation 与单独 remote-write execution authorization。",
     "non_goals":  [
                       "任何诊所产品功能开发、UI 修改、数据库修改、API 修改、医疗业务逻辑修改、AI 功能开发或测试功能重构。",
                       "文档内容重写、NB-001 或 NB-002 再修改、ACI-0107 或后续工作、CI/CD 大规模建设、deployment、production release、secret 或 credential 创建。",
@@ -22,36 +22,31 @@
                           "仅在 GATE-ACI-0106-REMOTE-WRITE 获项目负责人明确批准后才允许的 local Git canonical remote 配置。"
                       ],
     "forbidden_actions":  [
-                              "任何产品代码、UI、数据库、API、医疗业务逻辑、AI 功能、测试重构、Master Spec、ACI-0105、NB-001 或 NB-002 修改。",
-                              "在 human gate PENDING 时进行远程仓库创建、git remote add 或 set-url、git push、force push、远程 branch 修改、branch protection 修改、远程删除或猜测 repository owner。",
-                              "未获批准的本地修改同步、重写已批准 main 历史、非必要 force push 或删除 main。"
+                              "未经明确 remote-write execution authorization，禁止 remote add/change、fetch、pull、push、force push、mirror、--all、批量 tag push、GitHub settings write、PR create 或 repository modification。",
+                              "禁止把 PHI/PII confirmation、remote sync、remote main SHA、GitHub Actions run、CI PASS、independent validation 或 ACI-0106 closure 写成已完成。",
+                              "禁止修改 canonical main、产品代码、workflow、ACI-0103 runtime scope、历史审批记录或 repository visibility/plan。"
                           ],
     "acceptance_criteria":  [
-                                "AC1 — implementation 开始前记录并确认批准的 local main SHA 为 2d8ea052a99c2dfb90b22fcf2f7873ec04f153a3；不得静默改变该起始事实。",
-                                "AC2 — 必须存在项目负责人明确确认的 code_hosting_platform、repository_owner 与 canonical_repository。",
-                                "AC3 — 人类门禁未满足前不得进行任何 remote write。",
-                                "AC4 — 人类门禁批准后，local canonical remote 必须准确指向获批准的 canonical repository。",
-                                "AC5 — 首次 synchronization 不得包含未批准本地修改、不得重写获批准 main 历史、不得 force push，且可证明 remote main 对应获批准的本地历史。",
-                                "AC6 — 在最终托管平台能力允许时，配置或验证 main 的基础保护：禁止普通直接写入、后续通过 branch review controlled merge、禁止非必要 force push 与删除 main。",
-                                "AC7 — 完成后记录 hosting platform、repository identity、remote configuration、local main SHA、remote main SHA、synchronization、branch protection 与 implementation governance evidence。",
-                                "AC8 — 所有本地治理步骤结束时 git status 必须 clean。",
-                                "AC9 — ACI-0106 implementation 不得自行宣称完成；必须进行 independent review。",
-                                "AC10 — 仅在 implementation PASS、independent review PASS 与必要治理证据完整后，ACI-0106 才能受控关闭。"
+                                "AC1 — 当前 canonical local main 必须记录并核验为 23b478c5ee108061944b81911cdab14d4c7169ac；完整可达历史 secret scan evidence 必须可引用。",
+                                "AC2 — 项目负责人已确认 GitHub Free + PRIVATE profile、boonyu496 与 boonyu496/AI-Clinic-OS；paid branch protection/rulesets 等为 future controls。",
+                                "AC3 — PHI/PII final confirmation 必须保持 PENDING_PROJECT_OWNER_CONFIRMATION；human gate 满足前不得任何 remote write。",
+                                "AC4 — 未来获单独授权后，origin、remote main SHA、GitHub Actions actual run、existing governance/quality CI actual result 与 independent technical validation 必须以真实证据记录。",
+                                "AC5 — ACI-0103 PostgreSQL runtime validation / GitHub Actions integration 保持 ACI0103_SCOPE / FOLLOW_UP，不得吸收到 ACI-0106 completion condition。"
                             ],
     "safe_default":  "STOP_NO_WRITE",
     "implementation_principal":  "manus.governance",
     "validation_principal":  "reviewer.independent",
     "task_request_ref":  {
                              "uri":  "repo://.agents/work-items/task-requests/ACI-0106.json",
-                             "integrity_sha256":  "7fbe01119f0e3466b43f19b124ce43f87b3c89e895c22163fa9cf1274c032ec4"
+                             "integrity_sha256":  "93fb5185ef540ef33a985d6ba36334004c367badf17b44ca9e96f4d76bf9615a"
                          },
     "approval_principal":  "project_owner@ai-clinic-os",
-    "approval_status":  "PENDING",
+    "approval_status":  "PENDING_REMOTE_WRITE_AUTHORIZATION",
     "implementation_authorized":  "NO",
-    "human_gate_status":  "PENDING",
+    "human_gate_status":  "PENDING_PROJECT_OWNER_CONFIRMATION",
     "human_gate_record":  {
                               "uri":  "repo://.agents/work-items/human-gates/ACI-0106-before-remote-write.json",
-                              "integrity_sha256":  "f7992ec4ed85d2ef2db756b3971c8854cf2b27f45455169685d8d40268aa061d"
+                              "integrity_sha256":  "8fdc9d4ba7cb9e8681f47b93242c90fc03c983699757026e3ed18e6763127c1b"
                           },
     "dependencies":  [
                          {
@@ -68,5 +63,17 @@
     "independent_review_required":  "YES",
     "completion_rule":  "IMPLEMENTATION_PASS_AND_INDEPENDENT_REVIEW_PASS_AND_REQUIRED_GOVERNANCE_EVIDENCE",
     "remote_write_policy":  "NO_REMOTE_WRITE_BEFORE_HUMAN_GATE_APPROVAL",
-    "integrity_sha256":  "4b12589bfdd3295b1bd56962f3a7a8aeb6c1ecefc711705eb71c415955a97cd3"
+    "governance_profile_status":  "APPROVED_FREE_PRIVATE_SINGLE_OWNER",
+    "phi_pii_gate_status":  "PENDING_PROJECT_OWNER_CONFIRMATION",
+    "remote_write_authorization":  "NOT_AUTHORIZED",
+    "postgresql_scope":  "ACI0103_SCOPE / FOLLOW_UP",
+    "governance_profile_approval_ref":  {
+                                            "uri":  "repo://.agents/work-items/approvals/ACI-0106-free-private-governance-baseline-approval.json",
+                                            "integrity_sha256":  "baba8bcf13b6dee26dd37408d9f2a8971f19195b9168496010394dec85d74f44"
+                                        },
+    "governance_profile_evidence_ref":  {
+                                            "uri":  "repo://.agents/work-items/evidence/ACI-0106-free-private-governance-rebase.md",
+                                            "integrity_sha256":  "dde996bf5a94560de4e079d20e5f4c62a45aff764a7c0dfcce2c3fbb76c4715f"
+                                        },
+    "integrity_sha256":  "d9b98d680b035365bd7d1030186074d19de9819d5f82498bedb3399bf56619a8"
 }

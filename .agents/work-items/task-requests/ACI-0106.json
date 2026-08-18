@@ -52,9 +52,12 @@
                                                                    "CANONICAL_REPOSITORY"
                                                                ]
                                         }
-                                    ]
+                                    ],
+                          "governance_profile":  "APPROVED_FREE_PRIVATE_SINGLE_OWNER",
+                          "phi_pii_gate":  "PENDING_PROJECT_OWNER_CONFIRMATION",
+                          "remote_write_execution":  "NOT_AUTHORIZED"
                       },
-    "objective":  "为 AI Clinic OS 当前代码建立明确、可审计且安全的远程版本控制基线，并建立 main 分支的最基本远程治理门禁；本请求仅定义工作项，不授权或启动实施。",
+    "objective":  "为 AI Clinic OS 建立经项目所有者授权、可审计且安全的远程版本控制基线；当前采用 GitHub Free + PRIVATE 个人开发治理 profile，不授予任何 remote write。",
     "non_goals":  [
                       "任何诊所产品功能、UI、数据库、API、医疗业务逻辑、AI 功能或测试功能重构。",
                       "NB-001、NB-002、ACI-0107 或后续工作、CI/CD 大规模建设、deployment、production release、secret 或 credential 创建。",
@@ -65,39 +68,33 @@
                           "经人类门禁明确批准后才允许进行的本地 Git canonical remote 配置。"
                       ],
     "forbidden_actions":  [
-                              "在 gate PENDING 时创建远程仓库、修改 remote、push、force push、修改远程分支、修改 branch protection 或删除远程内容。",
-                              "未经批准的本地修改同步、重写已批准 main 历史或 force push。",
-                              "修改产品代码、Master Spec、ACI-0105、NB-001 或 NB-002。"
+                              "未经项目负责人明确 remote-write execution authorization，禁止 remote add/change、fetch、pull、push、force push、mirror、--all、批量 tag push、GitHub settings write、PR create 或 repository modification。",
+                              "不得将 paid branch protection、rulesets、required GitHub reviewer 或 required status-check enforcement 误报为当前 ACI-0106 已满足或原始硬性要求。",
+                              "不得将 PHI/PII final confirmation、remote bootstrap、remote main SHA、GitHub Actions run 或 CI PASS 写成已完成。",
+                              "不得修改产品代码、Master Spec、workflow、ACI-0103 runtime validation 范围或历史审批证据。"
                           ],
     "inputs":  [
-                   {
-                       "kind":  "APPROVED_LOCAL_MAIN_BASELINE",
-                       "value":  "2d8ea052a99c2dfb90b22fcf2f7873ec04f153a3",
-                       "note":  "当前经过验证的 canonical local main SHA。"
-                   },
-                   {
-                       "kind":  "REMOTE_TARGET_AUTHORIZATION",
-                       "value":  "PENDING",
-                       "note":  "必须由项目负责人提供 code_hosting_platform、repository_owner 与 canonical_repository。"
-                   }
+                   "canonical_main_sha=23b478c5ee108061944b81911cdab14d4c7169ac",
+                   "github_account=boonyu496",
+                   "canonical_repository=boonyu496/AI-Clinic-OS",
+                   "repository_visibility=PRIVATE",
+                   "governance_profile=GITHUB_FREE_PRIVATE_SINGLE_OWNER",
+                   "full_reachable_history_secret_scan=PASS_PATTERN_SCOPE",
+                   "phi_pii_gate=PENDING_PROJECT_OWNER_CONFIRMATION",
+                   "remote_write_authorization=NOT_AUTHORIZED"
                ],
     "expected_outputs":  [
-                             "经项目负责人授权后可验证的 canonical remote 配置与首次同步记录。",
-                             "经项目负责人授权后可验证的 remote main SHA、基础 main protection 结果与治理审计证据。",
-                             "实施 PASS 后供 reviewer.independent 进行独立复核的证据包。"
+                             "受控的 Free PRIVATE governance baseline、human-gate 与 handoff/evidence 记录。",
+                             "在项目负责人另行授权后可验证的 canonical origin 配置、单一 main bootstrap 与 remote SHA 记录。",
+                             "实际 GitHub Actions 运行结果、既有 governance/quality CI 结果与独立 technical validation evidence；失败不得表述为 PASS。"
                          ],
     "acceptance_criteria":  [
-                                "AC1 — implementation 开始前记录并确认批准的 local main SHA 为 2d8ea052a99c2dfb90b22fcf2f7873ec04f153a3；不得静默改变该起始事实。",
-                                "AC2 — 必须存在项目负责人明确确认的 code_hosting_platform、repository_owner 与 canonical_repository。",
-                                "AC3 — 人类门禁未满足前不得进行任何 remote write。",
-                                "AC4 — 人类门禁批准后，local canonical remote 必须准确指向获批准的 canonical repository。",
-                                "AC5 — 首次 synchronization 不得包含未批准本地修改、不得重写获批准 main 历史、不得 force push，且可证明 remote main 对应获批准的本地历史。",
-                                "AC6 — 在最终托管平台能力允许时，配置或验证 main 的基础保护：禁止普通直接写入、后续通过 branch review controlled merge、禁止非必要 force push 与删除 main。",
-                                "AC7 — 完成后记录 hosting platform、repository identity、remote configuration、local main SHA、remote main SHA、synchronization、branch protection 与 implementation governance evidence。",
-                                "AC8 — 所有本地治理步骤结束时 git status 必须 clean。",
-                                "AC9 — ACI-0106 implementation 不得自行宣称完成；必须进行 independent review。",
-                                "AC10 — 仅在 implementation PASS、independent review PASS 与必要治理证据完整后，ACI-0106 才能受控关闭。"
+                                "当前 canonical local main SHA 必须记录并重新确认为 23b478c5ee108061944b81911cdab14d4c7169ac；不得静默改变该起始事实。",
+                                "必须保留项目负责人确认的 GitHub Free + PRIVATE profile、boonyu496 与 boonyu496/AI-Clinic-OS；remote write 仍须单独执行授权。",
+                                "PHI/PII final confirmation 保持 PENDING_PROJECT_OWNER_CONFIRMATION；在其满足前不得进行 remote bootstrap。",
+                                "首次 remote main SHA、GitHub Actions 实际运行与 independent technical validation 仅可在未来已授权执行后以真实证据记录。",
+                                "Paid branch protection、rulesets、required GitHub human review、required status-check enforcement 与 actor allowlists 属于 future team-scale / production controls，不是当前 closure blocker。"
                             ],
-    "fallback":  "STOP_NO_WRITE；保持 ACI-0106 为定义状态，保留本地 main 基线，不创建或修改任何远程资源。",
-    "integrity_sha256":  "7fbe01119f0e3466b43f19b124ce43f87b3c89e895c22163fa9cf1274c032ec4"
+    "fallback":  "保持 AUTHENTICATION_GATE_REQUIRED / STOP_NO_WRITE；若 PHI/PII confirmation、独立 technical validation 或最终 remote-write authorization 缺失，则停止在本地治理证据阶段。",
+    "integrity_sha256":  "93fb5185ef540ef33a985d6ba36334004c367badf17b44ca9e96f4d76bf9615a"
 }
