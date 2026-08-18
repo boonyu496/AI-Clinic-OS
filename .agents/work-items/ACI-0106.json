@@ -83,5 +83,34 @@
                                               "uri":  "repo://.agents/work-items/evidence/ACI-0106-phi-pii-owner-confirmation.md",
                                               "integrity_sha256":  "c929501fa69cfe712c49889b580417608616df63a12448511805bc9e10745171"
                                           },
-    "integrity_sha256":  "d4dd6de0dd179a1ec586920c79240179b401696dfac43668c4cc1aefede370f1"
+    "remote_bootstrap_status":  "PASS",
+    "remote_main_sha":  "815bdd956df981125c8b22f942e6be9eb1168262",
+    "first_remote_ci":  "FAIL",
+    "first_remote_ci_runs":  [
+                                 {
+                                     "id":  32145791197,
+                                     "workflow_file":  ".github/workflows/agent-governance.v1.yml",
+                                     "status":  "completed",
+                                     "conclusion":  "failure",
+                                     "failure_summary":  "Setup Node cache: pnpm executable was unavailable."
+                                 },
+                                 {
+                                     "id":  32145791185,
+                                     "workflow_file":  ".github/workflows/agent-governance.yml",
+                                     "status":  "completed",
+                                     "conclusion":  "failure",
+                                     "failure_summary":  "Repository verification failed at prettier --check . with 17 code-style issues."
+                                 }
+                             ],
+    "bootstrap_ci_failure_evidence_ref":  {
+                                              "uri":  "repo://.agents/work-items/evidence/ACI-0106-bootstrap-and-initial-ci-failure.md",
+                                              "integrity_sha256":  "43b575f56de433fc8435161e39b717fb57de93b723858fdb7e25042a9b6a7cbb"
+                                          },
+    "current_blocking_findings":  [
+                                      "First remote CI failed in both initial Agent Governance workflows.",
+                                      "The v1 workflow failed in Setup Node because cache: pnpm could not locate pnpm.",
+                                      "The unversioned workflow failed during prettier --check . because 17 files require formatting.",
+                                      "No further remote write is authorized pending local repair, independent review, canonical merge, and new project-owner authorization."
+                                  ],
+    "integrity_sha256":  "3c66fb1f6fa05b662f01b2ee8bbefa97ef68cd938f4e759bcaf0e432290362ee"
 }
