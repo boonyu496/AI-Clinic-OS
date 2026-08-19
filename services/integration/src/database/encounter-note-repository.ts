@@ -7,6 +7,7 @@ import type {
 import { AppError } from "../errors.js";
 import type {
   EncounterNoteRepository,
+  FindEncounterDraftSummariesInput,
   FindEncounterNoteDraftInput,
   SaveEncounterNoteDraftInput,
 } from "../ports/encounter-note-repository.js";
@@ -194,6 +195,44 @@ export class PostgresEncounterNoteRepository implements EncounterNoteRepository 
 
       return toDraft(row);
     });
+  }
+
+  async findDraftSummaries(input: FindEncounterDraftSummariesInput): Promise<
+    Array<{
+      encounterId: string;
+      status: "draft";
+      updatedAt: string;
+      version: number;
+    }>
+  > {
+    if (input.encounterIds.length === 0) return [];
+
+    const result = await this.database.query<
+      Pick<
+        EncounterNoteRow,
+        "encounter_id" | "status" | "updated_at" | "version"
+      >
+    >(
+      `SELECT encounter_id, status, updated_at, version
+       FROM encounter_note_draft
+       WHERE tenant_id = $1
+         AND clinic_id = $2
+         AND patient_id = $3
+         AND encounter_id = ANY($4::varchar[])`,
+      [
+        input.context.tenantId,
+        input.context.clinicId,
+        input.patientId,
+        input.encounterIds,
+      ],
+    );
+
+    return result.rows.map((row) => ({
+      encounterId: row.encounter_id,
+      status: "draft",
+      updatedAt: row.updated_at.toISOString(),
+      version: row.version,
+    }));
   }
 
   async saveDraft(

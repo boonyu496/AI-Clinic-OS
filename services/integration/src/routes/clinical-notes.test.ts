@@ -27,6 +27,21 @@ function gateway(): ClinicalGateway {
       status: "in-progress",
       startedAt: "2026-08-13T00:00:00.000Z",
     }),
+    getDoctorWorkspace: vi.fn().mockResolvedValue({
+      patient: {
+        id: "patient-7",
+        displayName: "张三",
+        identityConfirmation: "not-recorded",
+      },
+      currentEncounter: {
+        id: "encounter-7",
+        patientId: "patient-7",
+        status: "in-progress",
+        startedAt: "2026-08-13T00:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    }),
   };
 }
 
@@ -42,6 +57,7 @@ function repository(): EncounterNoteRepository {
       subjective: "咳嗽两天",
       updatedAt: "2026-08-13T00:01:00.000Z",
     }),
+    findDraftSummaries: vi.fn().mockResolvedValue([]),
     saveDraft: vi.fn().mockResolvedValue({
       id: "note-1",
       encounterId: "encounter-7",
@@ -56,9 +72,12 @@ function repository(): EncounterNoteRepository {
 }
 
 const clinician: PrincipalResolver = {
-  resolve: vi
-    .fn()
-    .mockResolvedValue({ id: "clinician-1", roles: ["CLINICIAN"] }),
+  resolve: vi.fn().mockResolvedValue({
+    id: "clinician-1",
+    roles: ["CLINICIAN"],
+    tenantId: "tenant-a",
+    clinicIds: ["clinic-a"],
+  }),
 };
 
 describe("clinical note draft API", () => {
@@ -164,9 +183,12 @@ describe("clinical note draft API", () => {
       clinicalGateway: gateway(),
       encounterNoteRepository: repository(),
       principalResolver: {
-        resolve: vi
-          .fn()
-          .mockResolvedValue({ id: "reception-1", roles: ["RECEPTION"] }),
+        resolve: vi.fn().mockResolvedValue({
+          id: "reception-1",
+          roles: ["RECEPTION"],
+          tenantId: "tenant-a",
+          clinicIds: ["clinic-a"],
+        }),
       },
     });
     apps.push(app);

@@ -16,6 +16,32 @@ export interface EncounterSummary {
   startedAt: string;
 }
 
+export interface PatientSafetyProfile {
+  id: string;
+  displayName: string;
+  gender?: "male" | "female" | "other" | "unknown";
+  birthDate?: string;
+  ageYears?: number;
+  patientNumber?: string;
+  identityConfirmation: "not-recorded";
+}
+
+export interface WorkspaceHistoryItem {
+  id: string;
+  status: string;
+  startedAt?: string;
+  encounterType?: string;
+  clinicianDisplay?: string;
+  draftStatus: "draft-present" | "no-working-draft";
+}
+
+export interface DoctorWorkspace {
+  patient: PatientSafetyProfile;
+  currentEncounter: EncounterSummary;
+  clinicId: string;
+  history: WorkspaceHistoryItem[];
+}
+
 export interface NoteDraftInput {
   subjective?: string;
   objective?: string;
@@ -121,6 +147,15 @@ export async function registerPatient(
     body: JSON.stringify(input),
   });
   return response.data.patient;
+}
+
+export async function getDoctorWorkspace(
+  encounterId: string,
+): Promise<DoctorWorkspace> {
+  const response = await apiRequest<{ data: { workspace: DoctorWorkspace } }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/workspace`,
+  );
+  return response.data.workspace;
 }
 
 export async function getEncounterNoteDraft(

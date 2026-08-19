@@ -2,6 +2,11 @@ import { createHash } from "node:crypto";
 import { MedplumClient } from "@medplum/core";
 import type { Encounter, Patient } from "@medplum/fhirtypes";
 import type {
+  DoctorWorkspace,
+  EncounterHistoryItem,
+  PatientSafetyProfile,
+} from "../../domain/doctor-workspace.js";
+import type {
   EncounterSummary,
   MinimalPatientInput,
   PatientCandidate,
@@ -25,6 +30,9 @@ export interface MedplumTransport {
   searchPatients(
     query: Record<string, string | number>,
   ): Promise<IdentifiedPatient[]>;
+  searchEncounters(
+    query: Record<string, string | number>,
+  ): Promise<IdentifiedEncounter[]>;
   readPatient(id: string): Promise<IdentifiedPatient>;
   readEncounter(id: string): Promise<IdentifiedEncounter>;
   conditionalCreatePatient(
@@ -85,6 +93,13 @@ class AuthenticatedMedplumTransport implements MedplumTransport {
   ): Promise<IdentifiedPatient[]> {
     await this.authenticate();
     return [...(await this.client.searchResources("Patient", query))];
+  }
+
+  async searchEncounters(
+    query: Record<string, string | number>,
+  ): Promise<IdentifiedEncounter[]> {
+    await this.authenticate();
+    return [...(await this.client.searchResources("Encounter", query))];
   }
 
   async readPatient(id: string): Promise<IdentifiedPatient> {
@@ -171,6 +186,66 @@ function hasScope(
         tag.system === SCOPE_TAG_SYSTEM && tag.code === scopeCode(context),
     ),
   );
+}
+
+function encounterPatientId(encounter: Encounter): string | undefined {
+  const reference = encounter.subject?.reference;
+  return reference?.startsWith("Patient/")
+    ? reference.slice("Patient/".length)
+    : undefined;
+}
+
+function toEncounterSummary(encounter: IdentifiedEncounter): EncounterSummary {
+  const patientId = encounterPatientId(encounter);
+  if (!patientId || encounter.status !== "in-progress") {
+    throw new AppError(
+      409,
+      "ENCOUNTER_NOT_ACTIVE",
+      "当前 Encounter 不处于可用接诊状态。",
+      false,
+    );
+  }
+
+  return {
+    id: encounter.id,
+    patientId,
+    status: "in-progress",
+    startedAt: encounter.period?.start ?? new Date().toISOString(),
+  };
+}
+
+function toPatientSafetyProfile(
+  patient: IdentifiedPatient,
+  patientNumberSystem: string,
+): PatientSafetyProfile {
+  const patientNumber = patient.identifier?.find(
+    (identifier) => identifier.system === patientNumberSystem,
+  )?.value;
+
+  return {
+    id: patient.id,
+    displayName: patientDisplayName(patient),
+    identityConfirmation: "not-recorded",
+    ...(patient.gender ? { gender: patient.gender } : {}),
+    ...(patient.birthDate ? { birthDate: patient.birthDate } : {}),
+    ...(patientNumber ? { patientNumber } : {}),
+  };
+}
+
+function toEncounterHistoryItem(
+  encounter: IdentifiedEncounter,
+): EncounterHistoryItem {
+  const encounterType = encounter.class?.display ?? encounter.class?.code;
+  return {
+    id: encounter.id,
+    status: encounter.status,
+    ...(encounter.period?.start ? { startedAt: encounter.period.start } : {}),
+    ...(encounterType ? { encounterType } : {}),
+  };
+}
+
+function historyTimestamp(encounter: EncounterHistoryItem): number {
+  return encounter.startedAt ? Date.parse(encounter.startedAt) || 0 : 0;
 }
 
 export class MedplumClinicalGateway implements ClinicalGateway {
@@ -345,30 +420,68 @@ export class MedplumClinicalGateway implements ClinicalGateway {
     const encounter = await this.fromMedplum(() =>
       this.transport.readEncounter(encounterId),
     );
-    const patientReference = encounter.subject?.reference;
-    if (
-      !hasScope(encounter, context) ||
-      !patientReference?.startsWith("Patient/")
-    ) {
+    if (!hasScope(encounter, context) || !encounterPatientId(encounter)) {
       throw new AppError(
         404,
         "ENCOUNTER_NOT_FOUND",
         "未找到当前诊所范围内的接诊记录。",
       );
     }
-    if (encounter.status !== "in-progress") {
+
+    return toEncounterSummary(encounter);
+  }
+
+  async getDoctorWorkspace(
+    context: RequestContext,
+    encounterId: string,
+  ): Promise<DoctorWorkspace> {
+    const encounter = await this.fromMedplum(() =>
+      this.transport.readEncounter(encounterId),
+    );
+    const patientId = encounterPatientId(encounter);
+    if (!hasScope(encounter, context) || !patientId) {
       throw new AppError(
-        409,
-        "ENCOUNTER_NOT_ACTIVE",
-        "仅可为接诊中的 Encounter 保存病历草稿。",
+        404,
+        "ENCOUNTER_NOT_FOUND",
+        "未找到当前诊所范围内的接诊记录。",
       );
     }
 
+    const currentEncounter = toEncounterSummary(encounter);
+    const patient = await this.fromMedplum(() =>
+      this.transport.readPatient(patientId),
+    );
+    if (!hasScope(patient, context)) {
+      throw new AppError(
+        404,
+        "PATIENT_NOT_FOUND",
+        "未找到当前诊所范围内的患者。",
+      );
+    }
+
+    const encounters = await this.fromMedplum(() =>
+      this.transport.searchEncounters({
+        subject: `Patient/${patient.id}`,
+        _tag: `${SCOPE_TAG_SYSTEM}|${scopeCode(context)}`,
+        _sort: "-date",
+        _count: 50,
+      }),
+    );
+    const history = encounters
+      .filter(
+        (item) =>
+          item.id !== currentEncounter.id &&
+          hasScope(item, context) &&
+          encounterPatientId(item) === patient.id,
+      )
+      .map(toEncounterHistoryItem)
+      .sort((left, right) => historyTimestamp(right) - historyTimestamp(left));
+
     return {
-      id: encounter.id,
-      patientId: patientReference.slice("Patient/".length),
-      status: "in-progress",
-      startedAt: encounter.period?.start ?? new Date().toISOString(),
+      patient: toPatientSafetyProfile(patient, this.patientNumberSystem),
+      currentEncounter,
+      clinicId: context.clinicId,
+      history,
     };
   }
 

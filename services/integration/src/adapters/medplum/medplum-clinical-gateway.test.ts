@@ -12,7 +12,9 @@ type IdentifiedEncounter = Encounter & { id: string };
 
 class FakeTransport implements MedplumTransport {
   patients: IdentifiedPatient[] = [];
+  encounters: IdentifiedEncounter[] = [];
   lastSearch: Record<string, string | number> | undefined;
+  lastEncounterSearch: Record<string, string | number> | undefined;
   createdPatient: Patient | undefined;
   patientCreateQuery: string | undefined;
   createdEncounter: Encounter | undefined;
@@ -35,6 +37,13 @@ class FakeTransport implements MedplumTransport {
   ): Promise<IdentifiedPatient[]> {
     this.lastSearch = query;
     return this.patients;
+  }
+
+  async searchEncounters(
+    query: Record<string, string | number>,
+  ): Promise<IdentifiedEncounter[]> {
+    this.lastEncounterSearch = query;
+    return this.encounters;
   }
 
   async readPatient(): Promise<IdentifiedPatient> {
@@ -206,6 +215,172 @@ describe("Medplum clinical gateway", () => {
       patientId: "patient-7",
       status: "in-progress",
     });
+  });
+
+  it("builds a minimum-necessary workspace from the scoped patient and newest-first encounter history", async () => {
+    const transport = new FakeTransport();
+    transport.patientToRead = {
+      resourceType: "Patient",
+      id: "patient-7",
+      name: [{ text: "张三" }],
+      gender: "male",
+      birthDate: "1980-02-03",
+      identifier: [{ system: patientNumberSystem, value: "MRN-7" }],
+      meta: {
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+    };
+    transport.encounterToRead = {
+      resourceType: "Encounter",
+      id: "encounter-current",
+      status: "in-progress",
+      subject: { reference: "Patient/patient-7" },
+      period: { start: "2026-08-19T01:00:00.000Z" },
+      meta: {
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+    };
+    transport.encounters = [
+      {
+        resourceType: "Encounter",
+        id: "encounter-older",
+        status: "finished",
+        class: { code: "AMB", display: "ambulatory" },
+        subject: { reference: "Patient/patient-7" },
+        period: { start: "2026-08-10T01:00:00.000Z" },
+        meta: {
+          tag: [
+            {
+              system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+              code: "tenant-a:clinic-a",
+            },
+          ],
+        },
+      },
+      {
+        resourceType: "Encounter",
+        id: "encounter-newer",
+        status: "finished",
+        class: { code: "AMB", display: "ambulatory" },
+        subject: { reference: "Patient/patient-7" },
+        period: { start: "2026-08-18T01:00:00.000Z" },
+        meta: {
+          tag: [
+            {
+              system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+              code: "tenant-a:clinic-a",
+            },
+          ],
+        },
+      },
+      {
+        resourceType: "Encounter",
+        id: "encounter-other-patient",
+        status: "finished",
+        subject: { reference: "Patient/patient-other" },
+        period: { start: "2026-08-20T01:00:00.000Z" },
+        meta: {
+          tag: [
+            {
+              system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+              code: "tenant-a:clinic-a",
+            },
+          ],
+        },
+      },
+    ];
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+
+    const workspace = await gateway.getDoctorWorkspace(
+      context,
+      "encounter-current",
+    );
+
+    expect(workspace).toMatchObject({
+      patient: {
+        id: "patient-7",
+        displayName: "张三",
+        patientNumber: "MRN-7",
+        identityConfirmation: "not-recorded",
+      },
+      currentEncounter: { id: "encounter-current", patientId: "patient-7" },
+      clinicId: "clinic-a",
+    });
+    expect(workspace.history.map((item) => item.id)).toEqual([
+      "encounter-newer",
+      "encounter-older",
+    ]);
+    expect(transport.lastEncounterSearch).toEqual(
+      expect.objectContaining({
+        subject: "Patient/patient-7",
+        _tag: "https://ai-clinic.local/fhir/tag/clinic-scope|tenant-a:clinic-a",
+        _sort: "-date",
+      }),
+    );
+  });
+
+  it("rejects workspace access when the active encounter belongs to another clinic", async () => {
+    const transport = new FakeTransport();
+    transport.encounterToRead = {
+      resourceType: "Encounter",
+      id: "encounter-foreign",
+      status: "in-progress",
+      subject: { reference: "Patient/patient-7" },
+      meta: {
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-b",
+          },
+        ],
+      },
+    };
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+
+    await expect(
+      gateway.getDoctorWorkspace(context, "encounter-foreign"),
+    ).rejects.toMatchObject<AppError>({
+      code: "ENCOUNTER_NOT_FOUND",
+      statusCode: 404,
+    });
+    expect(transport.lastEncounterSearch).toBeUndefined();
+  });
+
+  it("rejects workspace access when the current encounter patient is outside the scope", async () => {
+    const transport = new FakeTransport();
+    transport.encounterToRead = {
+      resourceType: "Encounter",
+      id: "encounter-7",
+      status: "in-progress",
+      subject: { reference: "Patient/patient-7" },
+      meta: {
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+    };
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+
+    await expect(
+      gateway.getDoctorWorkspace(context, "encounter-7"),
+    ).rejects.toMatchObject<AppError>({
+      code: "PATIENT_NOT_FOUND",
+      statusCode: 404,
+    });
+    expect(transport.lastEncounterSearch).toBeUndefined();
   });
 
   it("masks short or formatted phone values without returning raw input", () => {

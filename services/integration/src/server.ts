@@ -7,6 +7,7 @@ import {
   PostgresEncounterNoteRepository,
   PostgresSqlDatabase,
 } from "./database/encounter-note-repository.js";
+import { PostgresWorkspaceAccessAuditRepository } from "./database/workspace-access-audit-repository.js";
 
 const environment = parseEnvironment(process.env);
 const clinicalGateway =
@@ -24,17 +25,24 @@ const clinicalGateway =
 const constructionNoteDependencies =
   environment.DEVELOPMENT_CLINICAL_WRITES &&
   environment.DATABASE_URL &&
-  environment.DEVELOPMENT_CLINICIAN_ID
+  environment.DEVELOPMENT_CLINICIAN_ID &&
+  environment.DEVELOPMENT_TENANT_ID &&
+  environment.DEVELOPMENT_CLINIC_ID
     ? (() => {
         const pool = new Pool({ connectionString: environment.DATABASE_URL });
+        const database = new PostgresSqlDatabase(pool);
         return {
           pool,
           encounterNoteRepository: new PostgresEncounterNoteRepository(
-            new PostgresSqlDatabase(pool),
+            database,
           ),
           principalResolver: new FixedDevelopmentPrincipalResolver(
             environment.DEVELOPMENT_CLINICIAN_ID,
+            environment.DEVELOPMENT_TENANT_ID,
+            environment.DEVELOPMENT_CLINIC_ID,
           ),
+          workspaceAccessAuditRepository:
+            new PostgresWorkspaceAccessAuditRepository(database),
         };
       })()
     : undefined;
@@ -47,6 +55,8 @@ const app = buildApp({
         encounterNoteRepository:
           constructionNoteDependencies.encounterNoteRepository,
         principalResolver: constructionNoteDependencies.principalResolver,
+        workspaceAccessAuditRepository:
+          constructionNoteDependencies.workspaceAccessAuditRepository,
       }
     : {}),
 });

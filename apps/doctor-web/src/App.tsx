@@ -2,17 +2,21 @@ import { useEffect, useRef, useState } from "react";
 import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import {
   ClinicApiError,
+  getDoctorWorkspace,
   getEncounterNoteDraft,
   registerPatient,
   saveEncounterNoteDraft,
   searchPatients,
   startEncounter,
+  type DoctorWorkspace,
   type EncounterSummary,
   type PatientCandidate,
   type PatientRegistrationInput,
 } from "./api/clinic-api";
 
 type ClinicalReadiness = "checking" | "ready" | "unconfigured" | "unavailable";
+type DraftWorkflowState =
+  "loading" | "loaded" | "unsaved" | "saved" | "version-conflict" | "error";
 
 interface ReadinessPayload {
   status?: "ok" | "not_ready";
@@ -114,7 +118,13 @@ function getStableKey(
   return key;
 }
 
-function ManualNoteDraft({ encounter }: { encounter: EncounterSummary }) {
+function ManualNoteDraft({
+  encounter,
+  onWorkflowState,
+}: {
+  encounter: EncounterSummary;
+  onWorkflowState: (state: DraftWorkflowState) => void;
+}) {
   const [subjective, setSubjective] = useState("");
   const [objective, setObjective] = useState("");
   const [assessment, setAssessment] = useState("");
@@ -132,6 +142,7 @@ function ManualNoteDraft({ encounter }: { encounter: EncounterSummary }) {
     setDraftLoadState("loading");
     setError(undefined);
     setSavedVersion(undefined);
+    onWorkflowState("loading");
 
     void getEncounterNoteDraft(encounter.id)
       .then((draft) => {
@@ -142,17 +153,19 @@ function ManualNoteDraft({ encounter }: { encounter: EncounterSummary }) {
         setPlan(draft?.plan ?? "");
         setSavedVersion(draft?.version);
         setDraftLoadState("ready");
+        onWorkflowState(draft ? "saved" : "loaded");
       })
       .catch((requestError) => {
         if (!active) return;
         setError(`未能恢复当前接诊草稿：${errorMessage(requestError)}`);
         setDraftLoadState("failed");
+        onWorkflowState("error");
       });
 
     return () => {
       active = false;
     };
-  }, [encounter.id]);
+  }, [encounter.id, onWorkflowState]);
 
   const hasContent = Boolean(
     subjective.trim() || objective.trim() || assessment.trim() || plan.trim(),
@@ -191,8 +204,15 @@ function ManualNoteDraft({ encounter }: { encounter: EncounterSummary }) {
         ),
       );
       setSavedVersion(note.version);
+      onWorkflowState("saved");
     } catch (requestError) {
       setError(errorMessage(requestError));
+      onWorkflowState(
+        requestError instanceof ClinicApiError &&
+          requestError.code === "NOTE_VERSION_CONFLICT"
+          ? "version-conflict"
+          : "error",
+      );
     } finally {
       setWorking(false);
     }
@@ -217,7 +237,10 @@ function ManualNoteDraft({ encounter }: { encounter: EncounterSummary }) {
           <textarea
             disabled={draftLoadState !== "ready"}
             name="subjective"
-            onChange={(event) => setSubjective(event.target.value)}
+            onChange={(event) => {
+              setSubjective(event.target.value);
+              onWorkflowState("unsaved");
+            }}
             placeholder="由医护人员手工记录"
             rows={4}
             value={subjective}
@@ -228,7 +251,10 @@ function ManualNoteDraft({ encounter }: { encounter: EncounterSummary }) {
           <textarea
             disabled={draftLoadState !== "ready"}
             name="objective"
-            onChange={(event) => setObjective(event.target.value)}
+            onChange={(event) => {
+              setObjective(event.target.value);
+              onWorkflowState("unsaved");
+            }}
             rows={3}
             value={objective}
           />
@@ -238,7 +264,10 @@ function ManualNoteDraft({ encounter }: { encounter: EncounterSummary }) {
           <textarea
             disabled={draftLoadState !== "ready"}
             name="assessment"
-            onChange={(event) => setAssessment(event.target.value)}
+            onChange={(event) => {
+              setAssessment(event.target.value);
+              onWorkflowState("unsaved");
+            }}
             rows={3}
             value={assessment}
           />
@@ -248,7 +277,10 @@ function ManualNoteDraft({ encounter }: { encounter: EncounterSummary }) {
           <textarea
             disabled={draftLoadState !== "ready"}
             name="plan"
-            onChange={(event) => setPlan(event.target.value)}
+            onChange={(event) => {
+              setPlan(event.target.value);
+              onWorkflowState("unsaved");
+            }}
             rows={3}
             value={plan}
           />
@@ -280,6 +312,286 @@ function ManualNoteDraft({ encounter }: { encounter: EncounterSummary }) {
           <span>签署、补正、作废和 AI 辅助均不在当前切片范围内。</span>
         </div>
       </form>
+    </section>
+  );
+}
+
+function formatDateTime(value: string | undefined): string {
+  if (!value) return "未记录";
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.getTime())
+    ? "未记录"
+    : new Intl.DateTimeFormat("zh-CN", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      }).format(parsed);
+}
+
+function patientAge(birthDate: string | undefined): string {
+  if (!birthDate) return "未记录";
+  const birth = new Date(`${birthDate}T00:00:00`);
+  if (Number.isNaN(birth.getTime())) return "未记录";
+  const today = new Date();
+  let age = today.getFullYear() - birth.getFullYear();
+  const birthdayPending =
+    today.getMonth() < birth.getMonth() ||
+    (today.getMonth() === birth.getMonth() &&
+      today.getDate() < birth.getDate());
+  if (birthdayPending) age -= 1;
+  return `${age} 岁`;
+}
+
+function encounterStatusLabel(status: string): string {
+  return (
+    (
+      {
+        "in-progress": "接诊中",
+        finished: "已结束",
+        cancelled: "已取消",
+        "entered-in-error": "录入错误",
+      } as Record<string, string>
+    )[status] ?? "未记录"
+  );
+}
+
+function draftWorkflowLabel(state: DraftWorkflowState): string {
+  return (
+    {
+      loading: "草稿加载中",
+      loaded: "草稿已加载（尚未保存内容）",
+      unsaved: "草稿有未保存修改",
+      saved: "草稿已保存",
+      "version-conflict": "草稿版本冲突",
+      error: "草稿读取或保存失败",
+    } as Record<DraftWorkflowState, string>
+  )[state];
+}
+
+export function DoctorWorkspacePanel({
+  encounter,
+}: {
+  encounter: EncounterSummary;
+}) {
+  const [workspace, setWorkspace] = useState<DoctorWorkspace>();
+  const [workspaceState, setWorkspaceState] = useState<
+    "loading" | "ready" | "error"
+  >("loading");
+  const [workspaceError, setWorkspaceError] = useState<string>();
+  const [draftWorkflowState, setDraftWorkflowState] =
+    useState<DraftWorkflowState>("loading");
+
+  useEffect(() => {
+    let active = true;
+    setWorkspace(undefined);
+    setWorkspaceState("loading");
+    setWorkspaceError(undefined);
+
+    void getDoctorWorkspace(encounter.id)
+      .then((result) => {
+        if (!active) return;
+        setWorkspace(result);
+        setWorkspaceState("ready");
+      })
+      .catch((requestError) => {
+        if (!active) return;
+        setWorkspace(undefined);
+        setWorkspaceError(errorMessage(requestError));
+        setWorkspaceState("error");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [encounter.id]);
+
+  const taskRows = [
+    {
+      label: "患者身份确认",
+      detail: "未记录；请按接诊流程完成必要核验",
+      tone: "warning" as const,
+    },
+    {
+      label: "接诊已开始",
+      detail: "已开始（当前 Encounter）",
+      tone: "success" as const,
+    },
+    {
+      label: "病历草稿",
+      detail: draftWorkflowLabel(draftWorkflowState),
+      tone:
+        draftWorkflowState === "saved"
+          ? ("success" as const)
+          : draftWorkflowState === "version-conflict" ||
+              draftWorkflowState === "error"
+            ? ("danger" as const)
+            : ("neutral" as const),
+    },
+    {
+      label: "诊断确认",
+      detail: "Not available / Pending implementation",
+      tone: "neutral" as const,
+    },
+    {
+      label: "正式病历签署",
+      detail: "Blocked：尚未满足 FHIR、身份与不可变审计门槛",
+      tone: "warning" as const,
+    },
+    {
+      label: "处方、收费、发药与接诊完成",
+      detail: "Not available / Pending implementation",
+      tone: "neutral" as const,
+    },
+  ];
+
+  return (
+    <section aria-label="医生工作台" className="doctor-workspace">
+      {workspaceState === "loading" && (
+        <section className="workspace-loading" role="status">
+          正在加载当前患者、接诊信息与历史记录…
+        </section>
+      )}
+
+      {workspaceState === "error" && (
+        <section className="workspace-error" role="alert">
+          <strong>无法读取当前患者工作台</strong>
+          <span>{workspaceError}</span>
+          <span>为避免显示上一位患者的数据，患者安全头和历史记录已清空。</span>
+        </section>
+      )}
+
+      {workspaceState === "ready" && workspace && (
+        <>
+          <section
+            aria-labelledby="patient-safety-header-title"
+            className="patient-safety-header"
+          >
+            <div className="patient-safety-header__title">
+              <div>
+                <p className="eyebrow">Patient Safety Header</p>
+                <h2 id="patient-safety-header-title">
+                  {workspace.patient.displayName}
+                </h2>
+              </div>
+              <StatusBadge tone="warning">身份确认记录：未记录</StatusBadge>
+            </div>
+            <dl className="patient-safety-header__details">
+              <div>
+                <dt>患者标识</dt>
+                <dd>{workspace.patient.patientNumber ?? "未记录"}</dd>
+              </div>
+              <div>
+                <dt>性别</dt>
+                <dd>{genderLabel(workspace.patient.gender)}</dd>
+              </div>
+              <div>
+                <dt>出生日期 / 年龄</dt>
+                <dd>
+                  {workspace.patient.birthDate ?? "未记录"} ·{" "}
+                  {patientAge(workspace.patient.birthDate)}
+                </dd>
+              </div>
+              <div>
+                <dt>当前诊所</dt>
+                <dd>{workspace.clinicId}</dd>
+              </div>
+              <div>
+                <dt>当前 Encounter</dt>
+                <dd>Encounter/{workspace.currentEncounter.id}</dd>
+              </div>
+            </dl>
+            <p className="patient-safety-header__notice">
+              当前数据来自受范围保护的临床来源；身份人工确认目前没有可展示的持久化记录。
+            </p>
+          </section>
+
+          <section className="workspace-grid">
+            <Card title="当前接诊">
+              <dl className="workspace-summary">
+                <div>
+                  <dt>状态</dt>
+                  <dd>
+                    {encounterStatusLabel(workspace.currentEncounter.status)}
+                  </dd>
+                </div>
+                <div>
+                  <dt>开始时间</dt>
+                  <dd>
+                    {formatDateTime(workspace.currentEncounter.startedAt)}
+                  </dd>
+                </div>
+                <div>
+                  <dt>接诊类型</dt>
+                  <dd>门诊 Direct Encounter</dd>
+                </div>
+                <div>
+                  <dt>当前操作身份</dt>
+                  <dd>未记录</dd>
+                </div>
+                <div>
+                  <dt>病历草稿</dt>
+                  <dd>{draftWorkflowLabel(draftWorkflowState)}</dd>
+                </div>
+              </dl>
+            </Card>
+
+            <Card title="诊疗流程状态">
+              <ul className="workflow-list">
+                {taskRows.map((task) => (
+                  <li key={task.label}>
+                    <span>{task.label}</span>
+                    <StatusBadge tone={task.tone}>{task.detail}</StatusBadge>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          </section>
+
+          <Card className="encounter-history-card" title="历史就诊记录">
+            {workspace.history.length === 0 ? (
+              <div className="empty-state empty-state--compact">
+                <span aria-hidden="true" className="empty-check">
+                  ·
+                </span>
+                <strong>暂无既往就诊记录</strong>
+                <p>当前患者范围内未返回其他 Encounter。</p>
+              </div>
+            ) : (
+              <ol className="encounter-history-list">
+                {workspace.history.map((item) => (
+                  <li key={item.id}>
+                    <div>
+                      <strong>{formatDateTime(item.startedAt)}</strong>
+                      <span>
+                        {encounterStatusLabel(item.status)} ·{" "}
+                        {item.encounterType ?? "类型未记录"}
+                      </span>
+                    </div>
+                    <div className="encounter-history-list__meta">
+                      <span>Encounter/{item.id}</span>
+                      <span>
+                        工作层草稿：
+                        {item.draftStatus === "draft-present"
+                          ? "存在（非正式病历）"
+                          : "未发现"}
+                      </span>
+                      {item.clinicianDisplay && (
+                        <span>{item.clinicianDisplay}</span>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </Card>
+        </>
+      )}
+
+      <Card className="manual-note-card" title="当前接诊病历">
+        <ManualNoteDraft
+          encounter={encounter}
+          onWorkflowState={setDraftWorkflowState}
+        />
+      </Card>
     </section>
   );
 }
@@ -628,15 +940,9 @@ export function App() {
           ))}
         </section>
 
-        <section className="dashboard-grid">
-          <Card title="正在 / 最近患者">
-            {activeVisit ? (
-              <div className="active-visit">
-                <span>接诊中</span>
-                <strong>{activeVisit.patient.displayName}</strong>
-                <p>Encounter/{activeVisit.encounter.id}</p>
-              </div>
-            ) : (
+        {!activeVisit ? (
+          <section className="dashboard-grid">
+            <Card title="开始接诊">
               <div className="empty-state">
                 <span aria-hidden="true" className="empty-icon">
                   ＋
@@ -644,39 +950,24 @@ export function App() {
                 <strong>今天还没有接诊记录</strong>
                 <p>从“直接接诊”搜索并人工确认患者，或完成最小建档。</p>
               </div>
-            )}
-          </Card>
+            </Card>
 
-          <Card title="需要处理">
-            <div className="empty-state empty-state--compact">
-              <span aria-hidden="true" className="empty-check">
-                ✓
-              </span>
-              <strong>暂无待处理事项</strong>
-              <p>库存预警、待收款和随访任务将在对应数据源接入后显示。</p>
-            </div>
-          </Card>
-        </section>
-
-        {activeVisit && (
-          <Card className="manual-note-card" title="当前接诊病历">
-            <ManualNoteDraft encounter={activeVisit.encounter} />
-          </Card>
+            <Card title="需要处理">
+              <div className="empty-state empty-state--compact">
+                <span aria-hidden="true" className="empty-check">
+                  ·
+                </span>
+                <strong>暂无可安全聚合的待处理事项</strong>
+                <p>库存、收费和随访将在各自权威数据源接入后显示。</p>
+              </div>
+            </Card>
+          </section>
+        ) : (
+          <DoctorWorkspacePanel
+            encounter={activeVisit.encounter}
+            key={activeVisit.encounter.id}
+          />
         )}
-
-        <Card className="next-slice" title="当前开发切片">
-          <ol>
-            <li className="done">Patient Search / Minimal Registration</li>
-            <li className="done">Quick Visit / Direct Encounter</li>
-            <li className="done">
-              Manual Note Draft / Server-side safety gates
-            </li>
-            <li>
-              Doctor Signature / amendment / void / audit persistence
-              待后续受控工单
-            </li>
-          </ol>
-        </Card>
       </main>
 
       {quickVisitOpen && (

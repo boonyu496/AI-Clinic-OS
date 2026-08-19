@@ -1,3 +1,4 @@
+import type { DoctorWorkspace } from "../domain/doctor-workspace.js";
 import type {
   EncounterSummary,
   MinimalPatientInput,
@@ -26,4 +27,8 @@ export interface ClinicalGateway {
     context: RequestContext,
     encounterId: string,
   ): Promise<EncounterSummary>;
+  getDoctorWorkspace(
+    context: RequestContext,
+    encounterId: string,
+  ): Promise<DoctorWorkspace>;
 }

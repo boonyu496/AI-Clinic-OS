@@ -59,7 +59,8 @@ PENDING -> PROCESSING -> SUCCEEDED
 - `GET /v1/patients/search`：按姓名、手机号或患者号搜索当前 tenant/clinic，返回脱敏候选；
 - `POST /v1/patients`：最小 Patient conditional create；
 - `POST /v1/encounters`：验证 Patient scope 后直接创建 `in-progress` Encounter，不要求 Appointment。
+- `GET /v1/encounters/:encounterId/workspace`：仅向具备可信临床身份、tenant/clinic 成员范围和 `CLINICIAN` 角色的请求返回当前患者最小安全头、当前 Encounter、当前患者范围内的历史 Encounter 与工作层草稿状态；读取先写入最小化访问审计。
 
 Patient 路由要求 `x-tenant-id`、`x-clinic-id`；两个写入路由还要求 `Idempotency-Key`。这些 scope header 目前只服务本地开发路由，**不是身份认证**；接入真实用户前必须由认证网关从受信任会话派生，不能信任浏览器自报值。
 
-当前端点仍是开发契约，Medplum 运行时验证和认证网关完成前不得公开到生产网络。
+当前端点仍是开发契约，Medplum 运行时验证和认证网关完成前不得公开到生产网络。`GET /v1/encounters/:encounterId/workspace` 不将浏览器传入的 tenant/clinic 作为授权依据：请求范围必须与服务端可信 principal 的 tenant 和 clinic 成员关系一致。

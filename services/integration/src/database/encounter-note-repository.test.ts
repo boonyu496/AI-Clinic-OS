@@ -95,6 +95,63 @@ describe("PostgresEncounterNoteRepository", () => {
     expect(auditValues).toContain(contentHash(baseInput));
   });
 
+  it("returns only scoped historical draft status without selecting clinical text", async () => {
+    const db = database([
+      {
+        rows: [
+          {
+            encounter_id: "encounter-older",
+            status: "draft",
+            version: 3,
+            updated_at: new Date("2026-08-18T00:00:00.000Z"),
+          },
+        ],
+      },
+    ]);
+    const repository = new PostgresEncounterNoteRepository(db);
+
+    await expect(
+      repository.findDraftSummaries({
+        context: baseInput.context,
+        patientId: baseInput.patientId,
+        encounterIds: ["encounter-older", "encounter-newer"],
+      }),
+    ).resolves.toEqual([
+      {
+        encounterId: "encounter-older",
+        status: "draft",
+        version: 3,
+        updatedAt: "2026-08-18T00:00:00.000Z",
+      },
+    ]);
+    const sql = db.query.mock.calls[0]?.[0] as string;
+    const values = db.query.mock.calls[0]?.[1] as unknown[];
+    expect(sql).toContain("tenant_id = $1");
+    expect(sql).toContain("clinic_id = $2");
+    expect(sql).toContain("patient_id = $3");
+    expect(sql).not.toContain("subjective");
+    expect(values).toEqual([
+      "tenant-a",
+      "clinic-a",
+      "patient-1",
+      ["encounter-older", "encounter-newer"],
+    ]);
+  });
+
+  it("does not query draft data for an empty history", async () => {
+    const db = database([]);
+    const repository = new PostgresEncounterNoteRepository(db);
+
+    await expect(
+      repository.findDraftSummaries({
+        context: baseInput.context,
+        patientId: baseInput.patientId,
+        encounterIds: [],
+      }),
+    ).resolves.toEqual([]);
+    expect(db.query).not.toHaveBeenCalled();
+  });
+
   it("creates a draft and records an audit event that contains no clinical text", async () => {
     const db = database([
       { rows: [] },

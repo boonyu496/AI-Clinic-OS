@@ -1,0 +1,51 @@
+import { createHash, randomUUID } from "node:crypto";
+import type { DoctorWorkspaceReadInput } from "../domain/doctor-workspace.js";
+import type { WorkspaceAccessAuditRepository } from "../ports/workspace-access-audit-repository.js";
+import type { SqlExecutor } from "./encounter-note-repository.js";
+
+function historyReferenceHash(input: DoctorWorkspaceReadInput): string {
+  return createHash("sha256")
+    .update(
+      [
+        "doctor-workspace-history-read",
+        input.tenantId,
+        input.clinicId,
+        input.patientId,
+        input.encounterId,
+        input.actorId,
+        input.correlationId,
+        ...[...input.historyEncounterIds].sort(),
+      ].join(":"),
+    )
+    .digest("hex");
+}
+
+/**
+ * 仅记录受限历史读取的范围和引用哈希；不记录患者姓名、FHIR 原文或病历正文。
+ */
+export class PostgresWorkspaceAccessAuditRepository implements WorkspaceAccessAuditRepository {
+  constructor(private readonly database: SqlExecutor) {}
+
+  async recordPatientHistoryRead(
+    input: DoctorWorkspaceReadInput,
+  ): Promise<void> {
+    await this.database.query(
+      `INSERT INTO workspace_access_audit_event (
+        id, tenant_id, clinic_id, event_type, actor_id, actor_role, patient_id,
+        encounter_id, correlation_id, resource_hash
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+      [
+        randomUUID(),
+        input.tenantId,
+        input.clinicId,
+        "DOCTOR_WORKSPACE_HISTORY_VIEWED",
+        input.actorId,
+        input.actorRole,
+        input.patientId,
+        input.encounterId,
+        input.correlationId,
+        historyReferenceHash(input),
+      ],
+    );
+  }
+}

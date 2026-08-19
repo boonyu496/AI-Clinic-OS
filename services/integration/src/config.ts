@@ -23,6 +23,8 @@ const environmentSchema = z
     DATABASE_URL: optionalUrl,
     DEVELOPMENT_CLINICAL_WRITES: developmentWriteFlag,
     DEVELOPMENT_CLINICIAN_ID: optionalString,
+    DEVELOPMENT_TENANT_ID: optionalString,
+    DEVELOPMENT_CLINIC_ID: optionalString,
     MEDPLUM_BASE_URL: optionalUrl,
     MEDPLUM_CLIENT_ID: optionalString,
     MEDPLUM_CLIENT_SECRET: optionalString,
@@ -52,11 +54,16 @@ const environmentSchema = z
             "DEVELOPMENT_CLINICAL_WRITES may only be enabled when NODE_ENV=development.",
         });
       }
-      if (!value.DATABASE_URL || !value.DEVELOPMENT_CLINICIAN_ID) {
+      if (
+        !value.DATABASE_URL ||
+        !value.DEVELOPMENT_CLINICIAN_ID ||
+        !value.DEVELOPMENT_TENANT_ID ||
+        !value.DEVELOPMENT_CLINIC_ID
+      ) {
         context.addIssue({
           code: "custom",
           message:
-            "DEVELOPMENT_CLINICAL_WRITES requires DATABASE_URL and DEVELOPMENT_CLINICIAN_ID.",
+            "DEVELOPMENT_CLINICAL_WRITES requires DATABASE_URL, DEVELOPMENT_CLINICIAN_ID, DEVELOPMENT_TENANT_ID and DEVELOPMENT_CLINIC_ID.",
         });
       }
     }

@@ -84,3 +84,15 @@
 - 阻塞与风险：正式病历签署/补正/作废仍未实现；该高风险 P0 需要在完成可验证的 FHIR `Composition`/`DocumentReference` profile、生产身份授权、不可变审计与跨系统失败恢复设计后受控推进。当前未验证真实运行时，也不能用于真实患者或真实诊疗。
 - 下一步：优先设计并经人工审查正式病历签署的 FHIR 事实写入、权限与审计一致性；随后推进处方的安全门禁、医生确认与签署链路。保留工作区中既有未跟踪 ACI-0106 相关文件，未修改或删除。
 - 建议技能：`project-setup-info-local`、`pylance-fact-grounded-coding`、`handoff`。
+
+## 2026-08-19 +08:00｜P0 Doctor Workspace — Patient Safety Header + Encounter Summary + Visit History + Minimal Task Aggregation
+
+- 状态：`TESTED`（本地单元/路由/组件、类型、Lint 与构建验证；未进行真实 Medplum/PostgreSQL 运行时或浏览器 E2E 验证）。
+- 任务目标：实现受安全边界保护的 Doctor Workspace，使 Direct Encounter 后可以查看最小患者安全头、当前接诊、当前患者范围内的历史 Encounter、工作层草稿状态与可解释的流程状态。
+- 完成结果：新增受临床角色、可信 tenant/clinic 成员范围、当前 Encounter 和 Patient 范围验证保护的 `GET /v1/encounters/:encounterId/workspace`。Medplum/FHIR 仍是 Patient/Encounter 事实来源；工作层仅查询草稿是否存在且不返回正文。新增 `DOCTOR_WORKSPACE_HISTORY_VIEWED` 最小访问审计，记录范围标识与引用哈希而不记录姓名、FHIR 原文或草稿正文。Doctor Web 新增稳定患者安全头、当前接诊摘要、历史空态/失败态、流程状态和草稿实时状态；上下文切换会清空旧患者视图。
+- 变更文件：Doctor Web 的 `App.tsx`、`App.test.tsx`、`styles.css`、`api/clinic-api.ts`；Integration 的 Doctor Workspace 领域/端口/路由/测试、Medplum 网关、审计仓储/测试、草稿摘要查询、开发身份范围、配置、服务装配和迁移 `0003_create_workspace_access_audit_event.sql`；`docs/05-INTEGRATION-CONTRACT.md`、`docs/10-AUDIT-SPEC.md`、`.env.example`。
+- 检查与结果：Integration `43` 项测试通过；Doctor Web `8` 项测试通过；Integration 与 Doctor Web TypeScript 检查通过；全仓库 ESLint 通过；全仓库构建通过；受支持改动文件 Prettier 检查通过。`pnpm verify` 在仓库既有的 23 个 Prettier 基线问题处失败，失败发生在进入 Lint/Type/Test/Build 前；未修改或批量格式化这些无关文件。
+- 影响评估：Patient 和 Encounter 继续由 Medplum/FHIR 负责；新增 PostgreSQL 表仅存患者历史读取的最小审计证据，不形成第二套临床事实。Doctor Workspace 使用服务端 principal 的 tenant/clinic 成员范围校验，不信任浏览器范围头；历史读取审计写入未配置时 fail closed。正式病历签署仍保持 `BLOCKED`，未新增诊断/处方/收费/发药写入。
+- 阻塞与风险：未验证真实 Medplum、PostgreSQL 迁移/运行时、生产 IAM principal 或浏览器 E2E；仓库完整 `pnpm verify` 受本轮外的 23 个格式基线问题阻断。当前迁移为非破坏性，但未在实际数据库执行。
+- 下一步：提交本轮受控变更并安全推送 `delivery/p0-doctor-workspace`，等待 ChatGPT 审查；在专门环境验证迁移、真实 Medplum/FHIR 范围查询和生产身份绑定。
+- 建议技能：`handoff`、`pylance-fact-grounded-coding`。

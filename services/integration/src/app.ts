@@ -5,8 +5,10 @@ import { AppError } from "./errors.js";
 import type { ClinicalGateway } from "./ports/clinical-gateway.js";
 import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
 import type { PrincipalResolver } from "./ports/principal-resolver.js";
-import { registerPatientRoutes } from "./routes/patients.js";
+import type { WorkspaceAccessAuditRepository } from "./ports/workspace-access-audit-repository.js";
 import { registerClinicalNoteRoutes } from "./routes/clinical-notes.js";
+import { registerDoctorWorkspaceRoutes } from "./routes/doctor-workspace.js";
+import { registerPatientRoutes } from "./routes/patients.js";
 
 const SERVICE_NAME = "clinic-integration";
 const SERVICE_VERSION = "0.2.0";
@@ -17,6 +19,7 @@ export interface BuildAppOptions {
   clinicalGateway?: ClinicalGateway;
   encounterNoteRepository?: EncounterNoteRepository;
   principalResolver?: PrincipalResolver;
+  workspaceAccessAuditRepository?: WorkspaceAccessAuditRepository;
 }
 
 function requestIdFromHeader(header: string | string[] | undefined): string {
@@ -145,6 +148,23 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
+      : {}),
+  });
+  registerDoctorWorkspaceRoutes(app, {
+    ...(options.clinicalGateway
+      ? { clinicalGateway: options.clinicalGateway }
+      : {}),
+    ...(options.encounterNoteRepository
+      ? { encounterNoteRepository: options.encounterNoteRepository }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    ...(options.workspaceAccessAuditRepository
+      ? {
+          workspaceAccessAuditRepository:
+            options.workspaceAccessAuditRepository,
+        }
       : {}),
   });
 

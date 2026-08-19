@@ -1,3 +1,4 @@
+import type { EncounterDraftSummary } from "../domain/doctor-workspace.js";
 import type {
   EncounterNoteDraft,
   NoteDraftInput,
@@ -22,6 +23,12 @@ export interface FindEncounterNoteDraftInput {
   correlationId: string;
 }
 
+export interface FindEncounterDraftSummariesInput {
+  context: RequestContext;
+  patientId: string;
+  encounterIds: readonly string[];
+}
+
 /**
  * 病历草稿属于工作层数据。生产实现必须在同一事务内记录不可变审计事件、
  * 限制 (tenant_id, clinic_id, encounter_id) 范围，并实施乐观并发控制。
@@ -31,5 +38,8 @@ export interface EncounterNoteRepository {
   findDraft(
     input: FindEncounterNoteDraftInput,
   ): Promise<EncounterNoteDraft | undefined>;
+  findDraftSummaries(
+    input: FindEncounterDraftSummariesInput,
+  ): Promise<EncounterDraftSummary[]>;
   saveDraft(input: SaveEncounterNoteDraftInput): Promise<EncounterNoteDraft>;
 }
