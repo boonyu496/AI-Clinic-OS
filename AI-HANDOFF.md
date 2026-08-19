@@ -84,3 +84,13 @@
 - 阻塞与风险：正式病历签署/补正/作废仍未实现；该高风险 P0 需要在完成可验证的 FHIR `Composition`/`DocumentReference` profile、生产身份授权、不可变审计与跨系统失败恢复设计后受控推进。当前未验证真实运行时，也不能用于真实患者或真实诊疗。
 - 下一步：优先设计并经人工审查正式病历签署的 FHIR 事实写入、权限与审计一致性；随后推进处方的安全门禁、医生确认与签署链路。保留工作区中既有未跟踪 ACI-0106 相关文件，未修改或删除。
 - 建议技能：`project-setup-info-local`、`pylance-fact-grounded-coding`、`handoff`。
+
+## 2026-08-19 19:30:38 +08:00｜P0 草稿恢复分支已提交并同步
+
+- 状态：`TESTED`；详见上一条“P0 手工病历草稿恢复与并发保护”。
+- 完成结果：实现已提交为 `8a84107e87c66666b95500350f568c9bd887b162`（`feat(note): restore scoped encounter drafts`），并已安全推送至 `origin/delivery/p0-note-draft-recovery`；未推送或改写 `main`。
+- 检查与结果：提交前已通过定向/服务端完整测试、Doctor Web 组件测试、Prettier、TypeScript、ESLint 与递归构建；推送成功，分支已建立 upstream 跟踪。
+- 影响评估：与上一条一致；不改变正式临床事实归属、权限边界、迁移或高风险临床动作。
+- 阻塞与风险：正式病历签署、补正、作废、处方、收费与发药等 P0 后续链路仍未实现；真实运行时与 E2E 验证未完成。工作区保留既有未跟踪的 ACI-0106 相关文件及 `NB-003.json`，未纳入本次提交。
+- 下一步：在该分支或后续受控分支上完成正式病历签署的架构与人工审查后再开发，不得将草稿恢复表述为正式签署。
+- 建议技能：`project-setup-info-local`、`pylance-fact-grounded-coding`、`handoff`。
