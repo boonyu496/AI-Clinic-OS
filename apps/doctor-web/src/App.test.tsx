@@ -15,12 +15,27 @@ function jsonResponse(body: unknown, ok = true): Response {
   } as Response;
 }
 
+function diagnosisResponse(diagnosis: unknown = null) {
+  return jsonResponse({
+    data: {
+      diagnosis,
+      formalConfirmation: {
+        state: "FORMAL_DIAGNOSIS_CONFIRMATION_BLOCKED",
+        message:
+          "Formal diagnosis confirmation is not available in the current environment.",
+      },
+    },
+  });
+}
+
 function workspaceAndNoteFetch(workspace: unknown) {
   return vi.fn((url: string) =>
     Promise.resolve(
       url.includes("/workspace")
         ? jsonResponse({ data: { workspace } })
-        : jsonResponse({ data: { note: null } }),
+        : url.includes("/diagnosis-draft")
+          ? diagnosisResponse()
+          : jsonResponse({ data: { note: null } }),
     ),
   );
 }
@@ -133,7 +148,8 @@ describe("Doctor Web patient slice", () => {
           },
         }),
       )
-      .mockResolvedValueOnce(jsonResponse({ data: { note: null } }));
+      .mockResolvedValueOnce(jsonResponse({ data: { note: null } }))
+      .mockResolvedValueOnce(diagnosisResponse());
     vi.stubGlobal("fetch", fetchMock);
 
     render(<App />);
@@ -152,7 +168,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "确认并接诊" }));
 
     expect(await screen.findByText("已进入接诊")).toBeInTheDocument();
-    expect(fetchMock).toHaveBeenCalledTimes(5);
+    expect(fetchMock).toHaveBeenCalledTimes(6);
     const encounterRequest = fetchMock.mock.calls[2];
     expect(encounterRequest?.[0]).toBe("/api/v1/encounters");
     expect(encounterRequest?.[1]).toMatchObject({
@@ -219,7 +235,8 @@ describe("Doctor Web patient slice", () => {
           },
         }),
       )
-      .mockResolvedValueOnce(jsonResponse({ data: { note: null } }));
+      .mockResolvedValueOnce(jsonResponse({ data: { note: null } }))
+      .mockResolvedValueOnce(diagnosisResponse());
     vi.stubGlobal("fetch", fetchMock);
 
     render(<App />);
@@ -237,7 +254,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "创建新患者并接诊" }));
 
     expect(await screen.findByText("已进入接诊")).toBeInTheDocument();
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(6));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(7));
     const patientRequest = fetchMock.mock.calls[2];
     expect(patientRequest?.[0]).toBe("/api/v1/patients");
     expect(patientRequest?.[1]).toMatchObject({
@@ -514,6 +531,7 @@ describe("Doctor Web patient slice", () => {
         }),
       )
       .mockResolvedValueOnce(jsonResponse({ data: { note: null } }))
+      .mockResolvedValueOnce(diagnosisResponse())
       .mockResolvedValueOnce(
         jsonResponse({
           data: {
@@ -566,7 +584,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "保存病历草稿" }));
 
     expect(await screen.findByText(/当前草稿版本：1/)).toBeInTheDocument();
-    const noteRequest = fetchMock.mock.calls[5];
+    const noteRequest = fetchMock.mock.calls[6];
     expect(noteRequest?.[0]).toBe("/api/v1/encounters/encounter-1/note-draft");
     expect(noteRequest?.[1]).toMatchObject({
       method: "PUT",
@@ -581,9 +599,216 @@ describe("Doctor Web patient slice", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "保存病历草稿" }));
     expect(await screen.findByText(/当前草稿版本：2/)).toBeInTheDocument();
-    const updateRequest = fetchMock.mock.calls[6];
+    const updateRequest = fetchMock.mock.calls[7];
     expect(updateRequest?.[1]).toMatchObject({
       body: JSON.stringify({ subjective: "咳嗽明显好转", expectedVersion: 1 }),
     });
+  });
+
+  it("renders a recovered diagnosis as a saved draft, not a confirmed diagnosis, and exposes the blocked confirmation gate", async () => {
+    const workspace = {
+      patient: {
+        id: "patient-diagnosis",
+        displayName: "王五",
+        identityConfirmation: "not-recorded",
+      },
+      currentEncounter: {
+        id: "encounter-diagnosis",
+        patientId: "patient-diagnosis",
+        status: "in-progress" as const,
+        startedAt: "2026-08-19T00:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    };
+    const fetchMock = vi.fn((url: string) =>
+      Promise.resolve(
+        url.includes("/workspace")
+          ? jsonResponse({ data: { workspace } })
+          : url.includes("/diagnosis-draft")
+            ? diagnosisResponse({
+                id: "diagnosis-1",
+                encounterId: "encounter-diagnosis",
+                patientId: "patient-diagnosis",
+                status: "draft",
+                version: 1,
+                display: "急性上呼吸道感染",
+                updatedAt: "2026-08-19T00:01:00.000Z",
+              })
+            : jsonResponse({ data: { note: null } }),
+      ),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
+
+    expect(
+      await screen.findByDisplayValue("急性上呼吸道感染"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Diagnosis — Draft saved")).toBeInTheDocument();
+    expect(screen.getByText(/编码状态：未编码/)).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "Formal diagnosis confirmation is not available in the current environment.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Confirm Diagnosis" }),
+    ).toBeDisabled();
+    expect(screen.queryByText("Diagnosis confirmed")).not.toBeInTheDocument();
+  });
+
+  it("saves a diagnosis draft with version protection and presents a conflict instead of silently overwriting", async () => {
+    const workspace = {
+      patient: {
+        id: "patient-diagnosis",
+        displayName: "王五",
+        identityConfirmation: "not-recorded",
+      },
+      currentEncounter: {
+        id: "encounter-diagnosis",
+        patientId: "patient-diagnosis",
+        status: "in-progress" as const,
+        startedAt: "2026-08-19T00:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    };
+    let saveAttempts = 0;
+    const fetchMock = vi.fn((url: string, options?: RequestInit) => {
+      if (url.includes("/workspace"))
+        return Promise.resolve(jsonResponse({ data: { workspace } }));
+      if (url.includes("/diagnosis-draft")) {
+        if (options?.method === "PUT") {
+          saveAttempts += 1;
+          if (saveAttempts === 2) {
+            return Promise.resolve(
+              jsonResponse(
+                {
+                  error: {
+                    code: "DIAGNOSIS_DRAFT_VERSION_CONFLICT",
+                    message: "诊断草稿已被更新，请恢复最新版本后再保存。",
+                  },
+                },
+                false,
+              ),
+            );
+          }
+          return Promise.resolve(
+            diagnosisResponse({
+              id: "diagnosis-1",
+              encounterId: "encounter-diagnosis",
+              patientId: "patient-diagnosis",
+              status: "draft",
+              version: 1,
+              display: "急性上呼吸道感染",
+              updatedAt: "2026-08-19T00:01:00.000Z",
+            }),
+          );
+        }
+        return Promise.resolve(diagnosisResponse());
+      }
+      return Promise.resolve(jsonResponse({ data: { note: null } }));
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
+    const diagnosisInput = await screen.findByLabelText("诊断");
+    fireEvent.change(diagnosisInput, { target: { value: "急性上呼吸道感染" } });
+    fireEvent.click(screen.getByRole("button", { name: "保存诊断草稿" }));
+
+    expect(await screen.findByText(/当前诊断草稿版本：1/)).toBeInTheDocument();
+    const firstSave = fetchMock.mock.calls.find(
+      ([url, options]) =>
+        String(url).includes("/diagnosis-draft") &&
+        (options as RequestInit | undefined)?.method === "PUT",
+    );
+    expect(firstSave?.[1]).toMatchObject({
+      body: JSON.stringify({ display: "急性上呼吸道感染" }),
+    });
+
+    fireEvent.change(diagnosisInput, { target: { value: "急性支气管炎" } });
+    fireEvent.click(screen.getByRole("button", { name: "保存诊断草稿" }));
+
+    expect(
+      await screen.findByText("诊断草稿已被更新，请恢复最新版本后再保存。"),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText("草稿版本冲突").length).toBeGreaterThan(0);
+  });
+
+  it("clears a recovered diagnosis draft when the active Encounter changes", async () => {
+    const fetchMock = vi.fn((url: string) => {
+      const isFirst = url.includes("encounter-first");
+      if (url.includes("/workspace")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              workspace: {
+                patient: {
+                  id: isFirst ? "patient-first" : "patient-second",
+                  displayName: isFirst ? "张三" : "李四",
+                  identityConfirmation: "not-recorded",
+                },
+                currentEncounter: {
+                  id: isFirst ? "encounter-first" : "encounter-second",
+                  patientId: isFirst ? "patient-first" : "patient-second",
+                  status: "in-progress",
+                  startedAt: "2026-08-19T00:00:00.000Z",
+                },
+                clinicId: "clinic-a",
+                history: [],
+              },
+            },
+          }),
+        );
+      }
+      if (url.includes("/diagnosis-draft")) {
+        return Promise.resolve(
+          diagnosisResponse(
+            isFirst
+              ? {
+                  id: "diagnosis-old",
+                  encounterId: "encounter-first",
+                  patientId: "patient-first",
+                  status: "draft",
+                  version: 1,
+                  display: "旧患者诊断",
+                  updatedAt: "2026-08-19T00:01:00.000Z",
+                }
+              : null,
+          ),
+        );
+      }
+      return Promise.resolve(jsonResponse({ data: { note: null } }));
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const { rerender } = render(
+      <DoctorWorkspacePanel
+        encounter={{
+          id: "encounter-first",
+          patientId: "patient-first",
+          status: "in-progress",
+          startedAt: "2026-08-19T00:00:00.000Z",
+        }}
+      />,
+    );
+
+    expect(await screen.findByDisplayValue("旧患者诊断")).toBeInTheDocument();
+    rerender(
+      <DoctorWorkspacePanel
+        encounter={{
+          id: "encounter-second",
+          patientId: "patient-second",
+          status: "in-progress",
+          startedAt: "2026-08-19T00:02:00.000Z",
+        }}
+      />,
+    );
+
+    await screen.findByRole("heading", { name: "李四" });
+    await waitFor(() =>
+      expect(screen.queryByDisplayValue("旧患者诊断")).not.toBeInTheDocument(),
+    );
+    expect(screen.getByLabelText("诊断")).toHaveValue("");
   });
 });

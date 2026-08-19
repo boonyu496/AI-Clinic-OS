@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import {
   ClinicApiError,
+  getDiagnosisDraft,
   getDoctorWorkspace,
   getEncounterNoteDraft,
   registerPatient,
+  saveDiagnosisDraft,
   saveEncounterNoteDraft,
   searchPatients,
   startEncounter,
@@ -316,6 +318,260 @@ function ManualNoteDraft({
   );
 }
 
+function DiagnosisDraft({
+  encounter,
+  onWorkflowState,
+}: {
+  encounter: EncounterSummary;
+  onWorkflowState: (state: DraftWorkflowState) => void;
+}) {
+  const [display, setDisplay] = useState("");
+  const [code, setCode] = useState("");
+  const [codingSystem, setCodingSystem] = useState("");
+  const [comment, setComment] = useState("");
+  const [working, setWorking] = useState(false);
+  const [error, setError] = useState<string>();
+  const [savedVersion, setSavedVersion] = useState<number>();
+  const [draftLoadState, setDraftLoadState] = useState<
+    "loading" | "ready" | "failed"
+  >("loading");
+  const [confirmationMessage, setConfirmationMessage] = useState(
+    "Formal diagnosis confirmation is not available in the current environment.",
+  );
+  const idempotencyKeys = useRef(new Map<string, string>());
+
+  useEffect(() => {
+    let active = true;
+    setDisplay("");
+    setCode("");
+    setCodingSystem("");
+    setComment("");
+    setSavedVersion(undefined);
+    setError(undefined);
+    setDraftLoadState("loading");
+    onWorkflowState("loading");
+
+    void getDiagnosisDraft(encounter.id)
+      .then((result) => {
+        if (!active) return;
+        setDisplay(result.diagnosis?.display ?? "");
+        setCode(result.diagnosis?.code ?? "");
+        setCodingSystem(result.diagnosis?.codingSystem ?? "");
+        setComment(result.diagnosis?.comment ?? "");
+        setSavedVersion(result.diagnosis?.version);
+        setConfirmationMessage(result.formalConfirmation.message);
+        setDraftLoadState("ready");
+        onWorkflowState(result.diagnosis ? "saved" : "loaded");
+      })
+      .catch((requestError) => {
+        if (!active) return;
+        setError(`未能恢复当前接诊诊断草稿：${errorMessage(requestError)}`);
+        setDraftLoadState("failed");
+        onWorkflowState("error");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [encounter.id, onWorkflowState]);
+
+  const hasDisplay = Boolean(display.trim());
+  const codePairInvalid = Boolean(code.trim()) !== Boolean(codingSystem.trim());
+  const codingLabel = code.trim() ? `已编码：${codingSystem.trim()}` : "未编码";
+
+  function markUnsaved() {
+    setError(undefined);
+    onWorkflowState("unsaved");
+  }
+
+  async function saveDraft(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (draftLoadState !== "ready") {
+      setError("请先成功恢复当前接诊诊断草稿，再进行保存以避免覆盖既有版本。");
+      return;
+    }
+    if (!hasDisplay) {
+      setError("填写诊断后才能保存草稿。");
+      return;
+    }
+    if (codePairInvalid) {
+      setError("诊断编码和编码系统必须同时填写；未编码诊断请两者均留空。");
+      return;
+    }
+
+    setWorking(true);
+    setError(undefined);
+    try {
+      const payload = {
+        display: display.trim(),
+        ...(code.trim() ? { code: code.trim() } : {}),
+        ...(codingSystem.trim() ? { codingSystem: codingSystem.trim() } : {}),
+        ...(comment.trim() ? { comment: comment.trim() } : {}),
+        ...(savedVersion !== undefined
+          ? { expectedVersion: savedVersion }
+          : {}),
+      };
+      const result = await saveDiagnosisDraft(
+        encounter.id,
+        payload,
+        getStableKey(
+          idempotencyKeys.current,
+          "diagnosis-draft",
+          `diagnosis-draft:${encounter.id}:${JSON.stringify(payload)}`,
+        ),
+      );
+      setSavedVersion(result.diagnosis.version);
+      setConfirmationMessage(result.formalConfirmation.message);
+      onWorkflowState("saved");
+    } catch (requestError) {
+      setError(errorMessage(requestError));
+      onWorkflowState(
+        requestError instanceof ClinicApiError &&
+          requestError.code === "DIAGNOSIS_DRAFT_VERSION_CONFLICT"
+          ? "version-conflict"
+          : "error",
+      );
+    } finally {
+      setWorking(false);
+    }
+  }
+
+  return (
+    <section
+      className="manual-note diagnosis-draft"
+      aria-labelledby="diagnosis-draft-title"
+    >
+      <div className="manual-note__header">
+        <div>
+          <p className="eyebrow">Diagnosis working draft</p>
+          <h2 id="diagnosis-draft-title">诊断（草稿）</h2>
+        </div>
+        <StatusBadge tone="warning">仅草稿 · 正式确认已阻断</StatusBadge>
+      </div>
+      <p className="manual-note__guidance">
+        当前内容仅保存为当前 Encounter
+        的受范围保护工作草稿，不会创建或修改正式诊断事实。未填写可靠编码时，系统明确显示“未编码”，不会虚构
+        ICD 或其他术语代码。
+      </p>
+      <form className="manual-note__form" onSubmit={saveDraft}>
+        <label>
+          诊断
+          <textarea
+            disabled={draftLoadState !== "ready"}
+            name="diagnosis-display"
+            onChange={(event) => {
+              setDisplay(event.target.value);
+              markUnsaved();
+            }}
+            placeholder="由医生手工录入诊断草稿"
+            rows={3}
+            value={display}
+          />
+        </label>
+        <div className="diagnosis-draft__coding-grid">
+          <label>
+            诊断编码（可选）
+            <input
+              disabled={draftLoadState !== "ready"}
+              name="diagnosis-code"
+              onChange={(event) => {
+                setCode(event.target.value);
+                markUnsaved();
+              }}
+              value={code}
+            />
+          </label>
+          <label>
+            编码系统 URI（可选）
+            <input
+              disabled={draftLoadState !== "ready"}
+              name="diagnosis-coding-system"
+              onChange={(event) => {
+                setCodingSystem(event.target.value);
+                markUnsaved();
+              }}
+              placeholder="https://example.org/terminology"
+              value={codingSystem}
+            />
+          </label>
+        </div>
+        <p className="diagnosis-draft__coding-status" role="status">
+          编码状态：{codingLabel}
+        </p>
+        <label>
+          诊断备注（可选）
+          <textarea
+            disabled={draftLoadState !== "ready"}
+            name="diagnosis-comment"
+            onChange={(event) => {
+              setComment(event.target.value);
+              markUnsaved();
+            }}
+            rows={2}
+            value={comment}
+          />
+        </label>
+        {error && (
+          <div className="form-error" role="alert">
+            {error}
+          </div>
+        )}
+        {draftLoadState === "loading" && (
+          <div className="note-saved" role="status">
+            正在恢复当前接诊的诊断草稿…
+          </div>
+        )}
+        {savedVersion && draftLoadState === "ready" && (
+          <div className="note-saved" role="status">
+            当前诊断草稿版本：{savedVersion}
+            。保存时将执行版本校验，避免静默覆盖更新。
+          </div>
+        )}
+        <div className="manual-note__actions">
+          <Button
+            disabled={
+              working ||
+              draftLoadState !== "ready" ||
+              !hasDisplay ||
+              codePairInvalid
+            }
+            type="submit"
+            variant="primary"
+          >
+            {working ? "正在保存诊断草稿…" : "保存诊断草稿"}
+          </Button>
+          <span>保存结果仅为 Draft，绝不代表已确认诊断。</span>
+        </div>
+      </form>
+      <section
+        className="diagnosis-draft__confirmation-gate"
+        aria-labelledby="diagnosis-confirmation-title"
+      >
+        <div>
+          <p className="eyebrow">Formal confirmation gate</p>
+          <h3 id="diagnosis-confirmation-title">正式诊断确认</h3>
+          <p id="diagnosis-confirmation-blocked-message">
+            {confirmationMessage}
+          </p>
+          <p>
+            当前缺少已验证 production identity、权威 FHIR Condition
+            profile、不可变临床审计与失败/重试语义；不得将 Draft 写成 confirmed
+            clinical fact。
+          </p>
+        </div>
+        <Button
+          aria-describedby="diagnosis-confirmation-blocked-message"
+          disabled
+          type="button"
+          variant="secondary"
+        >
+          Confirm Diagnosis
+        </Button>
+      </section>
+    </section>
+  );
+}
+
 function formatDateTime(value: string | undefined): string {
   if (!value) return "未记录";
   const parsed = new Date(value);
@@ -379,6 +635,8 @@ export function DoctorWorkspacePanel({
   const [workspaceError, setWorkspaceError] = useState<string>();
   const [draftWorkflowState, setDraftWorkflowState] =
     useState<DraftWorkflowState>("loading");
+  const [diagnosisWorkflowState, setDiagnosisWorkflowState] =
+    useState<DraftWorkflowState>("loading");
 
   useEffect(() => {
     let active = true;
@@ -427,9 +685,25 @@ export function DoctorWorkspacePanel({
             : ("neutral" as const),
     },
     {
+      label: "诊断草稿",
+      detail:
+        diagnosisWorkflowState === "saved"
+          ? "Diagnosis — Draft saved"
+          : diagnosisWorkflowState === "loaded"
+            ? "Diagnosis — Pending"
+            : draftWorkflowLabel(diagnosisWorkflowState),
+      tone:
+        diagnosisWorkflowState === "saved"
+          ? ("success" as const)
+          : diagnosisWorkflowState === "version-conflict" ||
+              diagnosisWorkflowState === "error"
+            ? ("danger" as const)
+            : ("neutral" as const),
+    },
+    {
       label: "诊断确认",
-      detail: "Not available / Pending implementation",
-      tone: "neutral" as const,
+      detail: "Diagnosis confirmation — Blocked",
+      tone: "warning" as const,
     },
     {
       label: "正式病历签署",
@@ -531,6 +805,10 @@ export function DoctorWorkspacePanel({
                   <dt>病历草稿</dt>
                   <dd>{draftWorkflowLabel(draftWorkflowState)}</dd>
                 </div>
+                <div>
+                  <dt>诊断草稿</dt>
+                  <dd>{draftWorkflowLabel(diagnosisWorkflowState)}</dd>
+                </div>
               </dl>
             </Card>
 
@@ -590,6 +868,12 @@ export function DoctorWorkspacePanel({
         <ManualNoteDraft
           encounter={encounter}
           onWorkflowState={setDraftWorkflowState}
+        />
+      </Card>
+      <Card className="manual-note-card" title="当前接诊诊断草稿">
+        <DiagnosisDraft
+          encounter={encounter}
+          onWorkflowState={setDiagnosisWorkflowState}
         />
       </Card>
     </section>

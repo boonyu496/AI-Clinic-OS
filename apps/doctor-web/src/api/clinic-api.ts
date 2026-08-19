@@ -62,6 +62,31 @@ export interface EncounterNoteDraft extends Omit<
   updatedAt: string;
 }
 
+export interface DiagnosisDraftInput {
+  display: string;
+  code?: string;
+  codingSystem?: string;
+  comment?: string;
+  expectedVersion?: number;
+}
+
+export interface DiagnosisDraft extends Omit<
+  DiagnosisDraftInput,
+  "expectedVersion"
+> {
+  id: string;
+  encounterId: string;
+  patientId: string;
+  status: "draft";
+  version: number;
+  updatedAt: string;
+}
+
+export interface FormalDiagnosisConfirmationGate {
+  state: "FORMAL_DIAGNOSIS_CONFIRMATION_BLOCKED";
+  message: string;
+}
+
 export interface PatientSearchInput {
   name?: string;
   phone?: string;
@@ -184,6 +209,46 @@ export async function saveEncounterNoteDraft(
     },
   );
   return response.data.note;
+}
+
+export async function getDiagnosisDraft(encounterId: string): Promise<{
+  diagnosis: DiagnosisDraft | undefined;
+  formalConfirmation: FormalDiagnosisConfirmationGate;
+}> {
+  const response = await apiRequest<{
+    data: {
+      diagnosis: DiagnosisDraft | null;
+      formalConfirmation: FormalDiagnosisConfirmationGate;
+    };
+  }>(`/v1/encounters/${encodeURIComponent(encounterId)}/diagnosis-draft`);
+  return {
+    diagnosis: response.data.diagnosis ?? undefined,
+    formalConfirmation: response.data.formalConfirmation,
+  };
+}
+
+export async function saveDiagnosisDraft(
+  encounterId: string,
+  input: DiagnosisDraftInput,
+  idempotencyKey: string,
+): Promise<{
+  diagnosis: DiagnosisDraft;
+  formalConfirmation: FormalDiagnosisConfirmationGate;
+}> {
+  const response = await apiRequest<{
+    data: {
+      diagnosis: DiagnosisDraft;
+      formalConfirmation: FormalDiagnosisConfirmationGate;
+    };
+  }>(`/v1/encounters/${encodeURIComponent(encounterId)}/diagnosis-draft`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": idempotencyKey,
+    },
+    body: JSON.stringify(input),
+  });
+  return response.data;
 }
 
 export async function startEncounter(

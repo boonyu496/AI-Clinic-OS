@@ -701,3 +701,54 @@ h2 {
     grid-template-columns: 1fr;
   }
 }
+
+.diagnosis-draft__coding-grid {
+  display: grid;
+  gap: var(--clinic-space-3);
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+
+.diagnosis-draft__coding-grid input {
+  background: var(--clinic-color-background);
+  border: 1px solid var(--clinic-color-border);
+  border-radius: var(--clinic-radius-control);
+  color: var(--clinic-color-text-primary);
+  min-height: 40px;
+  padding: 0 var(--clinic-space-3);
+}
+
+.diagnosis-draft__coding-status {
+  color: var(--clinic-color-text-muted);
+  font-size: var(--clinic-font-size-caption);
+  margin: 0;
+}
+
+.diagnosis-draft__confirmation-gate {
+  align-items: center;
+  background: var(--clinic-color-surface-subtle);
+  border: 1px solid var(--clinic-color-border);
+  border-radius: var(--clinic-radius-card);
+  display: flex;
+  gap: var(--clinic-space-4);
+  justify-content: space-between;
+  margin-top: var(--clinic-space-5);
+  padding: var(--clinic-space-4);
+}
+
+.diagnosis-draft__confirmation-gate h3,
+.diagnosis-draft__confirmation-gate p {
+  margin: 0;
+}
+
+.diagnosis-draft__confirmation-gate p + p {
+  color: var(--clinic-color-text-secondary);
+  font-size: var(--clinic-font-size-caption);
+  margin-top: var(--clinic-space-2);
+}
+
+@media (max-width: 42rem) {
+  .diagnosis-draft__confirmation-gate {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
