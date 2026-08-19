@@ -12,10 +12,10 @@
 
 Two active `Agent Governance` workflows were automatically triggered by the bootstrap push, both for `815bdd956df981125c8b22f942e6be9eb1168262`, and both completed with `failure`.
 
-| Workflow file | Run ID | Job | Failing step | Actual evidence |
-|---|---:|---|---|---|
-| `.github/workflows/agent-governance.v1.yml` | `32145791197` | `agent-governance` | `Setup Node` | `actions/setup-node@v4` with `cache: pnpm` reported `Unable to locate executable file: pnpm`. |
-| `.github/workflows/agent-governance.yml` | `32145791185` | `agent-governance` | `Run repository verification` | Governance, work-item, handoff, and production dependency audit completed; `prettier --check .` reported code-style issues in 17 files and exited `1`. |
+| Workflow file                               |        Run ID | Job                | Failing step                  | Actual evidence                                                                                                                                        |
+| ------------------------------------------- | ------------: | ------------------ | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `.github/workflows/agent-governance.v1.yml` | `32145791197` | `agent-governance` | `Setup Node`                  | `actions/setup-node@v4` with `cache: pnpm` reported `Unable to locate executable file: pnpm`.                                                          |
+| `.github/workflows/agent-governance.yml`    | `32145791185` | `agent-governance` | `Run repository verification` | Governance, work-item, handoff, and production dependency audit completed; `prettier --check .` reported code-style issues in 17 files and exited `1`. |
 
 - This evidence records failures as failures. It does not claim first remote CI passed.
 - No rerun, cancel, dispatch, workflow change, code fix, second push, or GitHub settings write occurred while capturing this evidence.
