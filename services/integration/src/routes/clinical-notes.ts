@@ -58,6 +58,52 @@ export function registerClinicalNoteRoutes(
   app: FastifyInstance,
   options: ClinicalNoteRouteOptions,
 ): void {
+  app.get("/v1/encounters/:encounterId/note-draft", async (request) => {
+    const context = requestContext(request);
+    const encounterId = (request.params as { encounterId?: unknown })
+      .encounterId;
+    if (
+      typeof encounterId !== "string" ||
+      !/^[A-Za-z0-9.-]{1,64}$/.test(encounterId)
+    ) {
+      throw new AppError(
+        400,
+        "VALIDATION_ERROR",
+        "Encounter 标识不正确。",
+        false,
+      );
+    }
+
+    const gateway = requireConfigured(
+      options.clinicalGateway,
+      "CLINICAL_PLATFORM_UNCONFIGURED",
+      "临床数据平台尚未配置。",
+    );
+    const repository = requireConfigured(
+      options.encounterNoteRepository,
+      "CLINICAL_NOTE_WORKFLOW_UNCONFIGURED",
+      "病历草稿工作流尚未配置，系统不会读取草稿。",
+    );
+    const resolver = requireConfigured(
+      options.principalResolver,
+      "CLINICAL_IDENTITY_UNCONFIGURED",
+      "临床身份校验尚未配置，系统不会读取草稿。",
+    );
+    const principal = await resolver.resolve(request);
+    requireClinician(principal.roles);
+
+    const encounter = await gateway.getEncounter(context, encounterId);
+    const note = await repository.findDraft({
+      context,
+      encounterId: encounter.id,
+      patientId: encounter.patientId,
+      actorId: principal.id,
+      correlationId: request.id,
+    });
+
+    return { data: { note: note ?? null }, correlationId: request.id };
+  });
+
   app.put("/v1/encounters/:encounterId/note-draft", async (request) => {
     const context = requestContext(request);
     const encounterId = (request.params as { encounterId?: unknown })

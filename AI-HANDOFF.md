@@ -72,3 +72,15 @@
 - 完成结果：新增 Task 交接一致性检查并接入 `pnpm verify`；新增生产依赖高危漏洞检查；补充发布就绪清单与 ADR 模板；清理备份目录对格式和 Lint 的干扰；修复 Windows 下递归脚本的 pnpm 解析问题。
 - 验证结果：`corepack pnpm verify` 全量通过，包含治理、工作项、交接、生产依赖审计、格式、Lint、类型检查、30 项测试和构建。
 - 仍需人工推进：Git 仓库当前没有首个提交，也没有远程仓库；在完成首个受控提交、关联远程仓库并配置受保护 main 分支/强制 PR Review 前，GitHub CI 与 Review 门禁无法真正阻止不合格变更。
+
+## 2026-08-19 19:27:58 +08:00｜P0 手工病历草稿恢复与并发保护
+
+- 状态：`TESTED`（本地单元、路由、组件、类型、Lint 与构建验证；未进行真实 Medplum/数据库运行时或 E2E 验证）。
+- 任务目标：在 `DELIVERY_FAST_TRACK` 下完成阻塞当前手工诊疗记录连续性的首个安全 P0 工作项，使医护返回同一接诊时先恢复既有草稿，再以版本控制保存。
+- 完成结果：新增 `GET /v1/encounters/:encounterId/note-draft`；读取同时要求临床平台、草稿仓储、可信身份、`CLINICIAN` 角色和 tenant/clinic/Encounter 归属校验。仓储按 tenant、clinic、Encounter、Patient 精确查询并写入最小化 `ENCOUNTER_NOTE_DRAFT_VIEWED` 审计事件；Doctor Web 进入当前接诊后自动恢复草稿、恢复失败时禁用编辑/保存以避免盲写覆盖，并继续将 `expectedVersion` 传入既有乐观并发控制。
+- 变更文件：`README.md`、`apps/doctor-web/src/App.tsx`、`apps/doctor-web/src/App.test.tsx`、`apps/doctor-web/src/api/clinic-api.ts`、`services/integration/src/ports/encounter-note-repository.ts`、`services/integration/src/database/encounter-note-repository.ts`、`services/integration/src/database/encounter-note-repository.test.ts`、`services/integration/src/routes/clinical-notes.ts`、`services/integration/src/routes/clinical-notes.test.ts`。
+- 检查与结果：定向及服务端完整测试 `32` 项通过；Doctor Web 组件测试 `5` 项通过；改动文件 Prettier 检查通过；前后端 TypeScript 检查通过；仓库 ESLint 与递归构建通过。未运行真实 Medplum、PostgreSQL、浏览器 E2E 或完整 `pnpm verify`。
+- 影响评估：草稿继续属于 Integration 工作层，不改变 Medplum/FHIR 的正式临床事实归属；新增敏感草稿读取为临床角色、tenant/clinic、活跃 Encounter 和患者关联多重校验，并产生仅含标识、版本、哈希和关联标识的审计记录，不写入原始病历文本。未新增迁移、依赖、跨系统写入、处方、签署或自动临床决定。
+- 阻塞与风险：正式病历签署/补正/作废仍未实现；该高风险 P0 需要在完成可验证的 FHIR `Composition`/`DocumentReference` profile、生产身份授权、不可变审计与跨系统失败恢复设计后受控推进。当前未验证真实运行时，也不能用于真实患者或真实诊疗。
+- 下一步：优先设计并经人工审查正式病历签署的 FHIR 事实写入、权限与审计一致性；随后推进处方的安全门禁、医生确认与签署链路。保留工作区中既有未跟踪 ACI-0106 相关文件，未修改或删除。
+- 建议技能：`project-setup-info-local`、`pylance-fact-grounded-coding`、`handoff`。

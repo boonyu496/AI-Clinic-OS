@@ -32,6 +32,16 @@ function gateway(): ClinicalGateway {
 
 function repository(): EncounterNoteRepository {
   return {
+    findDraft: vi.fn().mockResolvedValue({
+      id: "note-1",
+      encounterId: "encounter-7",
+      patientId: "patient-7",
+      status: "draft",
+      version: 1,
+      authorId: "clinician-1",
+      subjective: "咳嗽两天",
+      updatedAt: "2026-08-13T00:01:00.000Z",
+    }),
     saveDraft: vi.fn().mockResolvedValue({
       id: "note-1",
       encounterId: "encounter-7",
@@ -52,9 +62,20 @@ const clinician: PrincipalResolver = {
 };
 
 describe("clinical note draft API", () => {
-  it("keeps note writes closed unless repository and identity controls are configured", async () => {
+  it("keeps note reads and writes closed unless repository and identity controls are configured", async () => {
     const app = buildApp({ clinicalGateway: gateway() });
     apps.push(app);
+
+    const readResponse = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/note-draft",
+      headers,
+    });
+
+    expect(readResponse.statusCode).toBe(503);
+    expect(readResponse.json()).toMatchObject({
+      error: { code: "CLINICAL_NOTE_WORKFLOW_UNCONFIGURED" },
+    });
 
     const response = await app.inject({
       method: "PUT",
@@ -67,6 +88,40 @@ describe("clinical note draft API", () => {
     expect(response.json()).toMatchObject({
       error: { code: "CLINICAL_NOTE_WORKFLOW_UNCONFIGURED" },
     });
+  });
+
+  it("restores a scoped clinician draft only after encounter and role checks", async () => {
+    const clinicalGateway = gateway();
+    const encounterNoteRepository = repository();
+    const app = buildApp({
+      clinicalGateway,
+      encounterNoteRepository,
+      principalResolver: clinician,
+    });
+    apps.push(app);
+
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/note-draft",
+      headers,
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toMatchObject({
+      data: { note: { status: "draft", authorId: "clinician-1" } },
+    });
+    expect(clinicalGateway.getEncounter).toHaveBeenCalledWith(
+      { tenantId: "tenant-a", clinicId: "clinic-a" },
+      "encounter-7",
+    );
+    expect(encounterNoteRepository.findDraft).toHaveBeenCalledWith(
+      expect.objectContaining({
+        encounterId: "encounter-7",
+        patientId: "patient-7",
+        actorId: "clinician-1",
+        correlationId: expect.any(String),
+      }),
+    );
   });
 
   it("saves an attributed clinician draft only after scoped encounter and role checks", async () => {
@@ -115,6 +170,17 @@ describe("clinical note draft API", () => {
       },
     });
     apps.push(app);
+
+    const readResponse = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/note-draft",
+      headers,
+    });
+
+    expect(readResponse.statusCode).toBe(403);
+    expect(readResponse.json()).toMatchObject({
+      error: { code: "CLINICIAN_ROLE_REQUIRED" },
+    });
 
     const response = await app.inject({
       method: "PUT",

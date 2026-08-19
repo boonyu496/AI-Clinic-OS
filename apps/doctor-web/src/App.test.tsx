@@ -120,7 +120,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "确认并接诊" }));
 
     expect(await screen.findByText("已进入接诊")).toBeInTheDocument();
-    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(fetchMock).toHaveBeenCalledTimes(4);
     const encounterRequest = fetchMock.mock.calls[2];
     expect(encounterRequest?.[0]).toBe("/api/v1/encounters");
     expect(encounterRequest?.[1]).toMatchObject({
@@ -183,7 +183,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "创建新患者并接诊" }));
 
     expect(await screen.findByText("已进入接诊")).toBeInTheDocument();
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(4));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(5));
     const patientRequest = fetchMock.mock.calls[2];
     expect(patientRequest?.[0]).toBe("/api/v1/patients");
     expect(patientRequest?.[1]).toMatchObject({
@@ -227,6 +227,7 @@ describe("Doctor Web patient slice", () => {
           },
         }),
       )
+      .mockResolvedValueOnce(jsonResponse({ data: { note: null } }))
       .mockResolvedValueOnce(
         jsonResponse({
           data: {
@@ -270,13 +271,16 @@ describe("Doctor Web patient slice", () => {
     expect(
       await screen.findByRole("heading", { name: "手工病历（草稿）" }),
     ).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.getByLabelText("主诉与现病史")).not.toBeDisabled(),
+    );
     fireEvent.change(screen.getByLabelText("主诉与现病史"), {
       target: { value: "咳嗽两天" },
     });
     fireEvent.click(screen.getByRole("button", { name: "保存病历草稿" }));
 
-    expect(await screen.findByText("草稿已保存（版本 1）")).toBeInTheDocument();
-    const noteRequest = fetchMock.mock.calls[3];
+    expect(await screen.findByText(/当前草稿版本：1/)).toBeInTheDocument();
+    const noteRequest = fetchMock.mock.calls[4];
     expect(noteRequest?.[0]).toBe("/api/v1/encounters/encounter-1/note-draft");
     expect(noteRequest?.[1]).toMatchObject({
       method: "PUT",
@@ -290,8 +294,8 @@ describe("Doctor Web patient slice", () => {
       target: { value: "咳嗽明显好转" },
     });
     fireEvent.click(screen.getByRole("button", { name: "保存病历草稿" }));
-    expect(await screen.findByText("草稿已保存（版本 2）")).toBeInTheDocument();
-    const updateRequest = fetchMock.mock.calls[4];
+    expect(await screen.findByText(/当前草稿版本：2/)).toBeInTheDocument();
+    const updateRequest = fetchMock.mock.calls[5];
     expect(updateRequest?.[1]).toMatchObject({
       body: JSON.stringify({ subjective: "咳嗽明显好转", expectedVersion: 1 }),
     });

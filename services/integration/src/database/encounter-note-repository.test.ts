@@ -61,6 +61,40 @@ function database(
 }
 
 describe("PostgresEncounterNoteRepository", () => {
+  it("restores only the scoped encounter draft and records a minimized view audit event", async () => {
+    const db = database([{ rows: [row()] }, { rows: [] }]);
+    const repository = new PostgresEncounterNoteRepository(db);
+
+    await expect(
+      repository.findDraft({
+        context: baseInput.context,
+        encounterId: baseInput.encounterId,
+        patientId: baseInput.patientId,
+        actorId: baseInput.authorId,
+        correlationId: baseInput.correlationId,
+      }),
+    ).resolves.toMatchObject({
+      id: row().id,
+      subjective: "咳嗽两天",
+      version: 1,
+    });
+
+    expect(db.query).toHaveBeenCalledTimes(2);
+    const selectValues = db.query.mock.calls[0]?.[1] as unknown[];
+    expect(selectValues).toEqual([
+      "tenant-a",
+      "clinic-a",
+      "encounter-1",
+      "patient-1",
+    ]);
+    const auditSql = db.query.mock.calls[1]?.[0] as string;
+    const auditValues = db.query.mock.calls[1]?.[1] as unknown[];
+    expect(auditSql).toContain("clinical_audit_event");
+    expect(auditValues).toContain("ENCOUNTER_NOTE_DRAFT_VIEWED");
+    expect(auditValues).not.toContain("咳嗽两天");
+    expect(auditValues).toContain(contentHash(baseInput));
+  });
+
   it("creates a draft and records an audit event that contains no clinical text", async () => {
     const db = database([
       { rows: [] },

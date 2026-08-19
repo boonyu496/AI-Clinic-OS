@@ -1,6 +1,6 @@
 # AI Clinic OS
 
-AI Clinic OS 面向 1 名医生，或 1 名医生 + 1 名护士的小诊所。本仓库当前完成了工程基础与第一条 Patient 垂直切片：Doctor Web 可执行患者搜索、人工确认、最小建档和直接 Encounter；Integration 通过独立 Medplum 适配层执行带诊所范围与幂等保护的 FHIR 操作。
+AI Clinic OS 面向 1 名医生，或 1 名医生 + 1 名护士的小诊所。本仓库当前完成了工程基础与第一条 Patient 垂直切片：Doctor Web 可执行患者搜索、人工确认、最小建档、直接 Encounter 与当前接诊病历草稿恢复；Integration 通过独立 Medplum 适配层执行带诊所范围与幂等保护的 FHIR 操作。
 
 > 当前状态：工程骨架，不可用于真实诊疗，也不要录入真实患者数据。
 
@@ -37,6 +37,7 @@ pnpm verify
 - Patient Search：tenant/clinic scope、脱敏候选、禁止自动确认；
 - Minimal Patient Registration：FHIR conditional create + 幂等标签；
 - Quick Visit：无需 Appointment 的直接 Encounter；
+- Manual Note Draft Recovery：仅临床角色可在当前 Encounter、tenant/clinic 范围内恢复草稿；读取留存最小化审计事件，保存继续使用版本并发控制；
 - PostgreSQL `integration_id_mapping` 迁移和仓储；
 - Medplum 未配置或不可用时，readiness 与 Doctor Web 写入门禁保持关闭。
 

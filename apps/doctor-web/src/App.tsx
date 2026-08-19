@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import {
   ClinicApiError,
+  getEncounterNoteDraft,
   registerPatient,
   saveEncounterNoteDraft,
   searchPatients,
@@ -121,7 +122,37 @@ function ManualNoteDraft({ encounter }: { encounter: EncounterSummary }) {
   const [working, setWorking] = useState(false);
   const [error, setError] = useState<string>();
   const [savedVersion, setSavedVersion] = useState<number>();
+  const [draftLoadState, setDraftLoadState] = useState<
+    "loading" | "ready" | "failed"
+  >("loading");
   const idempotencyKeys = useRef(new Map<string, string>());
+
+  useEffect(() => {
+    let active = true;
+    setDraftLoadState("loading");
+    setError(undefined);
+    setSavedVersion(undefined);
+
+    void getEncounterNoteDraft(encounter.id)
+      .then((draft) => {
+        if (!active) return;
+        setSubjective(draft?.subjective ?? "");
+        setObjective(draft?.objective ?? "");
+        setAssessment(draft?.assessment ?? "");
+        setPlan(draft?.plan ?? "");
+        setSavedVersion(draft?.version);
+        setDraftLoadState("ready");
+      })
+      .catch((requestError) => {
+        if (!active) return;
+        setError(`未能恢复当前接诊草稿：${errorMessage(requestError)}`);
+        setDraftLoadState("failed");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [encounter.id]);
 
   const hasContent = Boolean(
     subjective.trim() || objective.trim() || assessment.trim() || plan.trim(),
@@ -129,6 +160,10 @@ function ManualNoteDraft({ encounter }: { encounter: EncounterSummary }) {
 
   async function saveDraft(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (draftLoadState !== "ready") {
+      setError("请先成功恢复当前接诊草稿，再进行保存以避免覆盖既有版本。");
+      return;
+    }
     if (!hasContent) {
       setError("至少填写一个病历段落后才能保存草稿。 ");
       return;
@@ -180,6 +215,7 @@ function ManualNoteDraft({ encounter }: { encounter: EncounterSummary }) {
         <label>
           主诉与现病史
           <textarea
+            disabled={draftLoadState !== "ready"}
             name="subjective"
             onChange={(event) => setSubjective(event.target.value)}
             placeholder="由医护人员手工记录"
@@ -190,6 +226,7 @@ function ManualNoteDraft({ encounter }: { encounter: EncounterSummary }) {
         <label>
           客观检查
           <textarea
+            disabled={draftLoadState !== "ready"}
             name="objective"
             onChange={(event) => setObjective(event.target.value)}
             rows={3}
@@ -199,6 +236,7 @@ function ManualNoteDraft({ encounter }: { encounter: EncounterSummary }) {
         <label>
           临床评估
           <textarea
+            disabled={draftLoadState !== "ready"}
             name="assessment"
             onChange={(event) => setAssessment(event.target.value)}
             rows={3}
@@ -208,6 +246,7 @@ function ManualNoteDraft({ encounter }: { encounter: EncounterSummary }) {
         <label>
           处置计划
           <textarea
+            disabled={draftLoadState !== "ready"}
             name="plan"
             onChange={(event) => setPlan(event.target.value)}
             rows={3}
@@ -219,14 +258,20 @@ function ManualNoteDraft({ encounter }: { encounter: EncounterSummary }) {
             {error}
           </div>
         )}
-        {savedVersion && (
+        {draftLoadState === "loading" && (
           <div className="note-saved" role="status">
-            草稿已保存（版本 {savedVersion}）
+            正在恢复当前接诊的病历草稿…
+          </div>
+        )}
+        {savedVersion && draftLoadState === "ready" && (
+          <div className="note-saved" role="status">
+            当前草稿版本：{savedVersion}
+            。保存时将执行版本校验，避免覆盖他人更新。
           </div>
         )}
         <div className="manual-note__actions">
           <Button
-            disabled={working || !hasContent}
+            disabled={working || draftLoadState !== "ready" || !hasContent}
             type="submit"
             variant="primary"
           >

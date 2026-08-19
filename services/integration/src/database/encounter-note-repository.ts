@@ -7,6 +7,7 @@ import type {
 import { AppError } from "../errors.js";
 import type {
   EncounterNoteRepository,
+  FindEncounterNoteDraftInput,
   SaveEncounterNoteDraftInput,
 } from "../ports/encounter-note-repository.js";
 
@@ -83,6 +84,19 @@ function idempotencyHash(input: SaveEncounterNoteDraftInput): string {
   );
 }
 
+function readAuditHash(input: FindEncounterNoteDraftInput): string {
+  return hash(
+    [
+      "encounter-note-draft-view",
+      input.context.tenantId,
+      input.context.clinicId,
+      input.encounterId,
+      input.actorId,
+      input.correlationId,
+    ].join(":"),
+  );
+}
+
 function toDraft(row: EncounterNoteRow): EncounterNoteDraft {
   return {
     id: row.id,
@@ -136,6 +150,51 @@ export class PostgresSqlDatabase implements TransactionalSqlExecutor {
 
 export class PostgresEncounterNoteRepository implements EncounterNoteRepository {
   constructor(private readonly database: TransactionalSqlExecutor) {}
+
+  async findDraft(
+    input: FindEncounterNoteDraftInput,
+  ): Promise<EncounterNoteDraft | undefined> {
+    return this.database.transaction(async (transaction) => {
+      const result = await transaction.query<EncounterNoteRow>(
+        `SELECT ${RETURNING_COLUMNS}
+         FROM encounter_note_draft
+         WHERE tenant_id = $1
+           AND clinic_id = $2
+           AND encounter_id = $3
+           AND patient_id = $4`,
+        [
+          input.context.tenantId,
+          input.context.clinicId,
+          input.encounterId,
+          input.patientId,
+        ],
+      );
+      const row = result.rows[0];
+      if (!row) return undefined;
+
+      await transaction.query(
+        `INSERT INTO clinical_audit_event (
+          id, tenant_id, clinic_id, event_type, actor_id, encounter_id, note_id,
+          note_version, correlation_id, idempotency_key_hash, content_hash
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
+        [
+          randomUUID(),
+          input.context.tenantId,
+          input.context.clinicId,
+          "ENCOUNTER_NOTE_DRAFT_VIEWED",
+          input.actorId,
+          input.encounterId,
+          row.id,
+          row.version,
+          input.correlationId,
+          readAuditHash(input),
+          row.content_hash,
+        ],
+      );
+
+      return toDraft(row);
+    });
+  }
 
   async saveDraft(
     input: SaveEncounterNoteDraftInput,

@@ -123,6 +123,15 @@ export async function registerPatient(
   return response.data.patient;
 }
 
+export async function getEncounterNoteDraft(
+  encounterId: string,
+): Promise<EncounterNoteDraft | undefined> {
+  const response = await apiRequest<{
+    data: { note: EncounterNoteDraft | null };
+  }>(`/v1/encounters/${encodeURIComponent(encounterId)}/note-draft`);
+  return response.data.note ?? undefined;
+}
+
 export async function saveEncounterNoteDraft(
   encounterId: string,
   input: NoteDraftInput,
