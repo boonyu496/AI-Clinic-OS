@@ -1,19 +1,25 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+
 import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import {
   ClinicApiError,
   getDiagnosisDraft,
   getDoctorWorkspace,
   getEncounterNoteDraft,
+  getPrescriptionDraft,
   registerPatient,
   saveDiagnosisDraft,
   saveEncounterNoteDraft,
+  savePrescriptionDraft,
   searchPatients,
   startEncounter,
   type DoctorWorkspace,
   type EncounterSummary,
+  type MedicationFrequency,
   type PatientCandidate,
   type PatientRegistrationInput,
+  type PrescriptionMedicationItemInput,
+  type PrescriptionSafetyResult,
 } from "./api/clinic-api";
 
 type ClinicalReadiness = "checking" | "ready" | "unconfigured" | "unavailable";
@@ -572,6 +578,539 @@ function DiagnosisDraft({
   );
 }
 
+const medicationFrequencyOptions: Array<{
+  value: MedicationFrequency;
+  label: string;
+}> = [
+  { value: "ONCE_DAILY", label: "每日一次" },
+  { value: "TWICE_DAILY", label: "每日两次" },
+  { value: "THREE_TIMES_DAILY", label: "每日三次" },
+  { value: "EVERY_6_HOURS", label: "每 6 小时一次" },
+  { value: "EVERY_8_HOURS", label: "每 8 小时一次" },
+  { value: "EVERY_12_HOURS", label: "每 12 小时一次" },
+  { value: "AS_NEEDED", label: "按需使用" },
+];
+
+const medicationDoseUnits = [
+  "mg",
+  "mcg",
+  "g",
+  "mL",
+  "tablet",
+  "capsule",
+  "drop",
+  "puff",
+  "unit",
+  "UNKNOWN_UNIT",
+] as const;
+
+function newPrescriptionItem(): PrescriptionMedicationItemInput {
+  return { id: `item-${crypto.randomUUID()}` };
+}
+
+function prescriptionWorkflowLabel(state: DraftWorkflowState): string {
+  return state === "saved"
+    ? "Prescription — Draft saved"
+    : state === "loaded"
+      ? "Prescription — Pending"
+      : draftWorkflowLabel(state);
+}
+
+function PrescriptionDraft({
+  encounter,
+  onWorkflowState,
+  onSafetyState,
+}: {
+  encounter: EncounterSummary;
+  onWorkflowState: (state: DraftWorkflowState) => void;
+  onSafetyState: (safety: PrescriptionSafetyResult | undefined) => void;
+}) {
+  const [items, setItems] = useState<PrescriptionMedicationItemInput[]>([
+    newPrescriptionItem(),
+  ]);
+  const [working, setWorking] = useState(false);
+  const [error, setError] = useState<string>();
+  const [savedVersion, setSavedVersion] = useState<number>();
+  const [draftLoadState, setDraftLoadState] = useState<
+    "loading" | "ready" | "failed"
+  >("loading");
+  const [safety, setSafety] = useState<PrescriptionSafetyResult>();
+  const [signingMessage, setSigningMessage] = useState(
+    "Formal prescription signing is not available in the current environment.",
+  );
+  const [signingReasons, setSigningReasons] = useState<readonly string[]>([]);
+  const idempotencyKeys = useRef(new Map<string, string>());
+
+  const restoreDraft = useCallback(async () => {
+    setDraftLoadState("loading");
+    setError(undefined);
+    onWorkflowState("loading");
+    try {
+      const result = await getPrescriptionDraft(encounter.id);
+      setItems(result.prescription?.items ?? [newPrescriptionItem()]);
+      setSavedVersion(result.prescription?.version);
+      setSafety(result.safety);
+      onSafetyState(result.safety);
+      setSigningMessage(result.formalSigning.message);
+      setSigningReasons(result.formalSigning.reasons);
+      setDraftLoadState("ready");
+      onWorkflowState(result.prescription ? "saved" : "loaded");
+    } catch (requestError) {
+      setError(`未能恢复当前接诊处方草稿：${errorMessage(requestError)}`);
+      setDraftLoadState("failed");
+      onWorkflowState("error");
+      onSafetyState(undefined);
+    }
+  }, [encounter.id, onSafetyState, onWorkflowState]);
+
+  useEffect(() => {
+    void restoreDraft();
+  }, [restoreDraft]);
+
+  function markUnsaved() {
+    setError(undefined);
+    onWorkflowState("unsaved");
+  }
+
+  function updateItem(
+    id: string,
+    patch: Partial<PrescriptionMedicationItemInput>,
+  ) {
+    setItems((current) =>
+      current.map((item) => (item.id === id ? { ...item, ...patch } : item)),
+    );
+    markUnsaved();
+  }
+
+  function updateOptionalItemValue<
+    Key extends Exclude<keyof PrescriptionMedicationItemInput, "id">,
+  >(
+    id: string,
+    key: Key,
+    value: PrescriptionMedicationItemInput[Key] | undefined,
+  ) {
+    if (value === undefined) {
+      setItems((current) =>
+        current.map((item) => {
+          if (item.id !== id) return item;
+          const next = { ...item };
+          delete next[key];
+          return next;
+        }),
+      );
+      markUnsaved();
+      return;
+    }
+    updateItem(id, { [key]: value } as Pick<
+      PrescriptionMedicationItemInput,
+      Key
+    >);
+  }
+
+  async function saveDraft(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (draftLoadState !== "ready") {
+      setError("请先成功恢复当前接诊处方草稿，再进行保存以避免覆盖既有版本。");
+      return;
+    }
+    setWorking(true);
+    setError(undefined);
+    try {
+      const payload = {
+        items,
+        ...(savedVersion !== undefined
+          ? { expectedVersion: savedVersion }
+          : {}),
+      };
+      const result = await savePrescriptionDraft(
+        encounter.id,
+        payload,
+        getStableKey(
+          idempotencyKeys.current,
+          "prescription-draft",
+          `prescription-draft:${encounter.id}:${JSON.stringify(payload)}`,
+        ),
+      );
+      setItems(result.prescription.items);
+      setSavedVersion(result.prescription.version);
+      setSafety(result.safety);
+      onSafetyState(result.safety);
+      setSigningMessage(result.formalSigning.message);
+      setSigningReasons(result.formalSigning.reasons);
+      onWorkflowState("saved");
+    } catch (requestError) {
+      setError(errorMessage(requestError));
+      onWorkflowState(
+        requestError instanceof ClinicApiError &&
+          requestError.code === "PRESCRIPTION_DRAFT_VERSION_CONFLICT"
+          ? "version-conflict"
+          : "error",
+      );
+    } finally {
+      setWorking(false);
+    }
+  }
+
+  return (
+    <section
+      className="manual-note prescription-draft"
+      aria-labelledby="prescription-draft-title"
+    >
+      <div className="manual-note__header">
+        <div>
+          <p className="eyebrow">Prescription working draft</p>
+          <h2 id="prescription-draft-title">处方（草稿）</h2>
+        </div>
+        <StatusBadge tone="warning">仅草稿 · 正式签署已阻断</StatusBadge>
+      </div>
+      <p className="manual-note__guidance">
+        当前内容只保存为当前 Encounter 的受范围保护工作草稿。系统不会创建 FHIR
+        MedicationRequest、发药授权、库存扣减或收费记录。结构检查仅显示已执行的确定性规则，未运行的临床检查会明确标记为“不可用”。
+      </p>
+      <form className="manual-note__form" onSubmit={saveDraft}>
+        {items.map((item, index) => (
+          <fieldset className="prescription-draft__item" key={item.id}>
+            <legend>药品项目 {index + 1}</legend>
+            <div className="prescription-draft__item-actions">
+              <span role="status">
+                编码状态：
+                {item.medicationCode && item.codingSystem ? "已编码" : "未编码"}
+              </span>
+              <Button
+                disabled={draftLoadState !== "ready" || items.length === 1}
+                onClick={() => {
+                  setItems((current) =>
+                    current.filter((entry) => entry.id !== item.id),
+                  );
+                  markUnsaved();
+                }}
+                type="button"
+                variant="secondary"
+              >
+                移除项目
+              </Button>
+            </div>
+            <div className="diagnosis-draft__coding-grid">
+              <label>
+                药品名称
+                <input
+                  disabled={draftLoadState !== "ready"}
+                  name={`medication-name-${index}`}
+                  onChange={(event) =>
+                    updateItem(item.id, { medicationName: event.target.value })
+                  }
+                  value={item.medicationName ?? ""}
+                />
+              </label>
+              <label>
+                规格（可选）
+                <input
+                  disabled={draftLoadState !== "ready"}
+                  name={`medication-strength-${index}`}
+                  onChange={(event) =>
+                    updateItem(item.id, { strength: event.target.value })
+                  }
+                  value={item.strength ?? ""}
+                />
+              </label>
+            </div>
+            <div className="diagnosis-draft__coding-grid">
+              <label>
+                药品编码（可选）
+                <input
+                  disabled={draftLoadState !== "ready"}
+                  name={`medication-code-${index}`}
+                  onChange={(event) =>
+                    updateItem(item.id, { medicationCode: event.target.value })
+                  }
+                  value={item.medicationCode ?? ""}
+                />
+              </label>
+              <label>
+                编码系统 URI（可选）
+                <input
+                  disabled={draftLoadState !== "ready"}
+                  name={`medication-coding-system-${index}`}
+                  onChange={(event) =>
+                    updateItem(item.id, { codingSystem: event.target.value })
+                  }
+                  placeholder="https://example.org/terminology"
+                  value={item.codingSystem ?? ""}
+                />
+              </label>
+            </div>
+            <div className="prescription-draft__four-grid">
+              <label>
+                剂量
+                <input
+                  disabled={draftLoadState !== "ready"}
+                  name={`medication-dose-${index}`}
+                  onChange={(event) =>
+                    updateOptionalItemValue(
+                      item.id,
+                      "dose",
+                      event.target.value === ""
+                        ? undefined
+                        : Number(event.target.value),
+                    )
+                  }
+                  step="any"
+                  type="number"
+                  value={item.dose ?? ""}
+                />
+              </label>
+              <label>
+                单位
+                <select
+                  disabled={draftLoadState !== "ready"}
+                  name={`medication-dose-unit-${index}`}
+                  onChange={(event) =>
+                    updateOptionalItemValue(
+                      item.id,
+                      "doseUnit",
+                      event.target.value
+                        ? (event.target
+                            .value as PrescriptionMedicationItemInput["doseUnit"])
+                        : undefined,
+                    )
+                  }
+                  value={item.doseUnit ?? ""}
+                >
+                  <option value="">请选择单位</option>
+                  {medicationDoseUnits.map((unit) => (
+                    <option key={unit} value={unit}>
+                      {unit}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                给药途径（可选）
+                <input
+                  disabled={draftLoadState !== "ready"}
+                  name={`medication-route-${index}`}
+                  onChange={(event) =>
+                    updateItem(item.id, { route: event.target.value })
+                  }
+                  value={item.route ?? ""}
+                />
+              </label>
+              <label>
+                给药频次
+                <select
+                  disabled={draftLoadState !== "ready"}
+                  name={`medication-frequency-${index}`}
+                  onChange={(event) =>
+                    updateOptionalItemValue(
+                      item.id,
+                      "frequency",
+                      event.target.value
+                        ? (event.target.value as MedicationFrequency)
+                        : undefined,
+                    )
+                  }
+                  value={item.frequency ?? ""}
+                >
+                  <option value="">请选择频次</option>
+                  {medicationFrequencyOptions.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <div className="diagnosis-draft__coding-grid">
+              <label>
+                疗程（天，可选）
+                <input
+                  disabled={draftLoadState !== "ready"}
+                  min="1"
+                  name={`medication-duration-${index}`}
+                  onChange={(event) =>
+                    updateOptionalItemValue(
+                      item.id,
+                      "durationDays",
+                      event.target.value === ""
+                        ? undefined
+                        : Number(event.target.value),
+                    )
+                  }
+                  type="number"
+                  value={item.durationDays ?? ""}
+                />
+              </label>
+              <label>
+                数量（可选）
+                <input
+                  disabled={draftLoadState !== "ready"}
+                  name={`medication-quantity-${index}`}
+                  onChange={(event) =>
+                    updateOptionalItemValue(
+                      item.id,
+                      "quantity",
+                      event.target.value === ""
+                        ? undefined
+                        : Number(event.target.value),
+                    )
+                  }
+                  step="any"
+                  type="number"
+                  value={item.quantity ?? ""}
+                />
+              </label>
+            </div>
+            <label>
+              用药说明（可选）
+              <textarea
+                disabled={draftLoadState !== "ready"}
+                name={`medication-instructions-${index}`}
+                onChange={(event) =>
+                  updateItem(item.id, { instructions: event.target.value })
+                }
+                rows={2}
+                value={item.instructions ?? ""}
+              />
+            </label>
+          </fieldset>
+        ))}
+        <div className="manual-note__actions">
+          <Button
+            disabled={
+              working || draftLoadState !== "ready" || items.length >= 20
+            }
+            onClick={() => {
+              setItems((current) => [...current, newPrescriptionItem()]);
+              markUnsaved();
+            }}
+            type="button"
+            variant="secondary"
+          >
+            添加药品
+          </Button>
+          <Button
+            disabled={working || draftLoadState !== "ready"}
+            type="submit"
+            variant="primary"
+          >
+            {working ? "正在保存处方草稿…" : "保存处方草稿并运行结构检查"}
+          </Button>
+        </div>
+        {error && (
+          <div className="form-error" role="alert">
+            {error}
+          </div>
+        )}
+        {draftLoadState === "loading" && (
+          <div className="note-saved" role="status">
+            正在恢复当前接诊的处方草稿…
+          </div>
+        )}
+        {savedVersion && draftLoadState === "ready" && (
+          <div className="note-saved" role="status">
+            当前处方草稿版本：{savedVersion}
+            。保存时将执行版本校验，避免静默覆盖更新。
+          </div>
+        )}
+        {error && (
+          <Button
+            onClick={() => void restoreDraft()}
+            type="button"
+            variant="secondary"
+          >
+            重新加载最新草稿
+          </Button>
+        )}
+      </form>
+      <section
+        className="prescription-draft__safety"
+        aria-labelledby="prescription-safety-title"
+      >
+        <div className="manual-note__header">
+          <div>
+            <p className="eyebrow">Deterministic safety check</p>
+            <h3 id="prescription-safety-title">Safety Check</h3>
+          </div>
+          <StatusBadge
+            tone={safety?.blockingFindings.length ? "danger" : "neutral"}
+          >
+            {safety?.blockingFindings.length
+              ? `${safety.blockingFindings.length} 个阻断项`
+              : "未发现已保存草稿的结构阻断项"}
+          </StatusBadge>
+        </div>
+        {!safety && <p>草稿保存或恢复后将显示服务端确定性结构检查结果。</p>}
+        {safety && (
+          <div className="prescription-draft__safety-groups">
+            <section>
+              <h4>Blocking issues</h4>
+              {safety.blockingFindings.length === 0 ? (
+                <p>
+                  当前已保存草稿未发现结构阻断项；这不表示处方安全或已签署。
+                </p>
+              ) : (
+                <ul>
+                  {safety.blockingFindings.map((finding) => (
+                    <li key={`${finding.itemId}-${finding.code}`}>
+                      <strong>{finding.title}</strong>：{finding.message}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+            <section>
+              <h4>Warnings</h4>
+              {safety.warnings.length === 0 ? (
+                <p>当前没有结构警告。</p>
+              ) : (
+                <ul>
+                  {safety.warnings.map((finding) => (
+                    <li key={`${finding.itemId}-${finding.code}`}>
+                      <strong>{finding.title}</strong>：{finding.message}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+            <section>
+              <h4>Not available checks</h4>
+              <ul>
+                {safety.notAvailableChecks.map((check) => (
+                  <li key={check.code}>
+                    <strong>{check.title}</strong>：{check.message}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        )}
+      </section>
+      <section
+        className="diagnosis-draft__confirmation-gate"
+        aria-labelledby="prescription-signing-title"
+      >
+        <div>
+          <p className="eyebrow">Formal signing gate</p>
+          <h3 id="prescription-signing-title">正式处方签署</h3>
+          <p id="prescription-signing-blocked-message">{signingMessage}</p>
+          <p>阻断原因：{signingReasons.join("、") || "正式签署环境未配置"}。</p>
+          <p>
+            当前的草稿检查不能替代相互作用、过敏、禁忌、个体化剂量或专业签署控制。
+          </p>
+        </div>
+        <Button
+          aria-describedby="prescription-signing-blocked-message"
+          disabled
+          type="button"
+          variant="secondary"
+        >
+          Sign Prescription
+        </Button>
+      </section>
+    </section>
+  );
+}
+
 function formatDateTime(value: string | undefined): string {
   if (!value) return "未记录";
   const parsed = new Date(value);
@@ -637,6 +1176,10 @@ export function DoctorWorkspacePanel({
     useState<DraftWorkflowState>("loading");
   const [diagnosisWorkflowState, setDiagnosisWorkflowState] =
     useState<DraftWorkflowState>("loading");
+  const [prescriptionWorkflowState, setPrescriptionWorkflowState] =
+    useState<DraftWorkflowState>("loading");
+  const [prescriptionSafety, setPrescriptionSafety] =
+    useState<PrescriptionSafetyResult>();
 
   useEffect(() => {
     let active = true;
@@ -705,6 +1248,36 @@ export function DoctorWorkspacePanel({
       detail: "Diagnosis confirmation — Blocked",
       tone: "warning" as const,
     },
+    {
+      label: "处方草稿",
+      detail: prescriptionWorkflowLabel(prescriptionWorkflowState),
+      tone:
+        prescriptionWorkflowState === "saved"
+          ? ("success" as const)
+          : prescriptionWorkflowState === "version-conflict" ||
+              prescriptionWorkflowState === "error"
+            ? ("danger" as const)
+            : ("neutral" as const),
+    },
+    {
+      label: "处方安全",
+      detail: prescriptionSafety?.blockingFindings.length
+        ? "Prescription safety — Action required"
+        : prescriptionWorkflowState === "saved"
+          ? "Prescription safety — Draft checks passed (not prescription safe)"
+          : "Prescription safety — Pending",
+      tone: prescriptionSafety?.blockingFindings.length
+        ? ("danger" as const)
+        : prescriptionWorkflowState === "saved"
+          ? ("warning" as const)
+          : ("neutral" as const),
+    },
+    {
+      label: "处方签署",
+      detail: "Prescription signing — Blocked",
+      tone: "warning" as const,
+    },
+
     {
       label: "正式病历签署",
       detail: "Blocked：尚未满足 FHIR、身份与不可变审计门槛",
@@ -809,6 +1382,12 @@ export function DoctorWorkspacePanel({
                   <dt>诊断草稿</dt>
                   <dd>{draftWorkflowLabel(diagnosisWorkflowState)}</dd>
                 </div>
+                <div>
+                  <dt>处方草稿</dt>
+                  <dd>
+                    {prescriptionWorkflowLabel(prescriptionWorkflowState)}
+                  </dd>
+                </div>
               </dl>
             </Card>
 
@@ -874,6 +1453,13 @@ export function DoctorWorkspacePanel({
         <DiagnosisDraft
           encounter={encounter}
           onWorkflowState={setDiagnosisWorkflowState}
+        />
+      </Card>
+      <Card className="manual-note-card" title="当前接诊处方草稿">
+        <PrescriptionDraft
+          encounter={encounter}
+          onSafetyState={setPrescriptionSafety}
+          onWorkflowState={setPrescriptionWorkflowState}
         />
       </Card>
     </section>

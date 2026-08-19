@@ -28,6 +28,34 @@ function diagnosisResponse(diagnosis: unknown = null) {
   });
 }
 
+function prescriptionResponse(prescription: unknown = null) {
+  return jsonResponse({
+    data: {
+      prescription,
+      safety: {
+        ruleSetVersion: "prescription-structural-v1",
+        findings: [],
+        blockingFindings: [],
+        warnings: [],
+        notAvailableChecks: [
+          {
+            code: "ALLERGY_CHECK_NOT_AVAILABLE",
+            title: "过敏检查",
+            message:
+              "当前没有可用于本草稿的可靠患者过敏数据入口；系统未执行该检查。",
+          },
+        ],
+      },
+      formalSigning: {
+        state: "FORMAL_PRESCRIPTION_SIGNING_BLOCKED",
+        message:
+          "Formal prescription signing is not available in the current environment.",
+        reasons: ["PRODUCTION_IDENTITY_UNAVAILABLE"],
+      },
+    },
+  });
+}
+
 function workspaceAndNoteFetch(workspace: unknown) {
   return vi.fn((url: string) =>
     Promise.resolve(
@@ -35,7 +63,9 @@ function workspaceAndNoteFetch(workspace: unknown) {
         ? jsonResponse({ data: { workspace } })
         : url.includes("/diagnosis-draft")
           ? diagnosisResponse()
-          : jsonResponse({ data: { note: null } }),
+          : url.includes("/prescription-draft")
+            ? prescriptionResponse()
+            : jsonResponse({ data: { note: null } }),
     ),
   );
 }
@@ -149,7 +179,8 @@ describe("Doctor Web patient slice", () => {
         }),
       )
       .mockResolvedValueOnce(jsonResponse({ data: { note: null } }))
-      .mockResolvedValueOnce(diagnosisResponse());
+      .mockResolvedValueOnce(diagnosisResponse())
+      .mockResolvedValueOnce(prescriptionResponse());
     vi.stubGlobal("fetch", fetchMock);
 
     render(<App />);
@@ -168,7 +199,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "确认并接诊" }));
 
     expect(await screen.findByText("已进入接诊")).toBeInTheDocument();
-    expect(fetchMock).toHaveBeenCalledTimes(6);
+    expect(fetchMock).toHaveBeenCalledTimes(7);
     const encounterRequest = fetchMock.mock.calls[2];
     expect(encounterRequest?.[0]).toBe("/api/v1/encounters");
     expect(encounterRequest?.[1]).toMatchObject({
@@ -236,7 +267,8 @@ describe("Doctor Web patient slice", () => {
         }),
       )
       .mockResolvedValueOnce(jsonResponse({ data: { note: null } }))
-      .mockResolvedValueOnce(diagnosisResponse());
+      .mockResolvedValueOnce(diagnosisResponse())
+      .mockResolvedValueOnce(prescriptionResponse());
     vi.stubGlobal("fetch", fetchMock);
 
     render(<App />);
@@ -254,7 +286,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "创建新患者并接诊" }));
 
     expect(await screen.findByText("已进入接诊")).toBeInTheDocument();
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(7));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(8));
     const patientRequest = fetchMock.mock.calls[2];
     expect(patientRequest?.[0]).toBe("/api/v1/patients");
     expect(patientRequest?.[1]).toMatchObject({
@@ -532,6 +564,7 @@ describe("Doctor Web patient slice", () => {
       )
       .mockResolvedValueOnce(jsonResponse({ data: { note: null } }))
       .mockResolvedValueOnce(diagnosisResponse())
+      .mockResolvedValueOnce(prescriptionResponse())
       .mockResolvedValueOnce(
         jsonResponse({
           data: {
@@ -584,7 +617,8 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "保存病历草稿" }));
 
     expect(await screen.findByText(/当前草稿版本：1/)).toBeInTheDocument();
-    const noteRequest = fetchMock.mock.calls[6];
+    const noteRequest = fetchMock.mock.calls[7];
+
     expect(noteRequest?.[0]).toBe("/api/v1/encounters/encounter-1/note-draft");
     expect(noteRequest?.[1]).toMatchObject({
       method: "PUT",
@@ -599,7 +633,8 @@ describe("Doctor Web patient slice", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "保存病历草稿" }));
     expect(await screen.findByText(/当前草稿版本：2/)).toBeInTheDocument();
-    const updateRequest = fetchMock.mock.calls[7];
+    const updateRequest = fetchMock.mock.calls[8];
+
     expect(updateRequest?.[1]).toMatchObject({
       body: JSON.stringify({ subjective: "咳嗽明显好转", expectedVersion: 1 }),
     });
@@ -635,7 +670,9 @@ describe("Doctor Web patient slice", () => {
                 display: "急性上呼吸道感染",
                 updatedAt: "2026-08-19T00:01:00.000Z",
               })
-            : jsonResponse({ data: { note: null } }),
+            : url.includes("/prescription-draft")
+              ? prescriptionResponse()
+              : jsonResponse({ data: { note: null } }),
       ),
     );
     vi.stubGlobal("fetch", fetchMock);
@@ -646,7 +683,10 @@ describe("Doctor Web patient slice", () => {
       await screen.findByDisplayValue("急性上呼吸道感染"),
     ).toBeInTheDocument();
     expect(screen.getByText("Diagnosis — Draft saved")).toBeInTheDocument();
-    expect(screen.getByText(/编码状态：未编码/)).toBeInTheDocument();
+    expect(
+      screen.getAllByText(/编码状态：未编码/).length,
+    ).toBeGreaterThanOrEqual(2);
+
     expect(
       screen.getByText(
         "Formal diagnosis confirmation is not available in the current environment.",
@@ -678,6 +718,9 @@ describe("Doctor Web patient slice", () => {
     const fetchMock = vi.fn((url: string, options?: RequestInit) => {
       if (url.includes("/workspace"))
         return Promise.resolve(jsonResponse({ data: { workspace } }));
+      if (url.includes("/prescription-draft")) {
+        return Promise.resolve(prescriptionResponse());
+      }
       if (url.includes("/diagnosis-draft")) {
         if (options?.method === "PUT") {
           saveAttempts += 1;
@@ -761,6 +804,9 @@ describe("Doctor Web patient slice", () => {
             },
           }),
         );
+      }
+      if (url.includes("/prescription-draft")) {
+        return Promise.resolve(prescriptionResponse());
       }
       if (url.includes("/diagnosis-draft")) {
         return Promise.resolve(

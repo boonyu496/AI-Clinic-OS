@@ -87,6 +87,89 @@ export interface FormalDiagnosisConfirmationGate {
   message: string;
 }
 
+export type MedicationDoseUnit =
+  | "mg"
+  | "mcg"
+  | "g"
+  | "mL"
+  | "tablet"
+  | "capsule"
+  | "drop"
+  | "puff"
+  | "unit"
+  | "UNKNOWN_UNIT";
+
+export type MedicationFrequency =
+  | "ONCE_DAILY"
+  | "TWICE_DAILY"
+  | "THREE_TIMES_DAILY"
+  | "EVERY_6_HOURS"
+  | "EVERY_8_HOURS"
+  | "EVERY_12_HOURS"
+  | "AS_NEEDED";
+
+export interface PrescriptionMedicationItemInput {
+  id: string;
+  medicationName?: string;
+  medicationCode?: string;
+  codingSystem?: string;
+  strength?: string;
+  dose?: number;
+  doseUnit?: MedicationDoseUnit;
+  route?: string;
+  frequency?: MedicationFrequency;
+  durationDays?: number;
+  quantity?: number;
+  instructions?: string;
+}
+
+export interface PrescriptionDraftInput {
+  items: PrescriptionMedicationItemInput[];
+  expectedVersion?: number;
+}
+
+export interface PrescriptionDraft extends Omit<
+  PrescriptionDraftInput,
+  "expectedVersion"
+> {
+  id: string;
+  encounterId: string;
+  patientId: string;
+  status: "draft";
+  version: number;
+  updatedAt: string;
+}
+
+export interface PrescriptionSafetyFinding {
+  code: string;
+  severity: "INFO" | "WARNING" | "BLOCKER";
+  title: string;
+  message: string;
+  itemId: string;
+  blocking: boolean;
+  source: "DETERMINISTIC_STRUCTURE_RULE";
+}
+
+export interface NotAvailableSafetyCheck {
+  code: string;
+  title: string;
+  message: string;
+}
+
+export interface PrescriptionSafetyResult {
+  ruleSetVersion: "prescription-structural-v1";
+  findings: PrescriptionSafetyFinding[];
+  blockingFindings: PrescriptionSafetyFinding[];
+  warnings: PrescriptionSafetyFinding[];
+  notAvailableChecks: NotAvailableSafetyCheck[];
+}
+
+export interface FormalPrescriptionSigningGate {
+  state: "FORMAL_PRESCRIPTION_SIGNING_BLOCKED";
+  message: string;
+  reasons: string[];
+}
+
 export interface PatientSearchInput {
   name?: string;
   phone?: string;
@@ -241,6 +324,51 @@ export async function saveDiagnosisDraft(
       formalConfirmation: FormalDiagnosisConfirmationGate;
     };
   }>(`/v1/encounters/${encodeURIComponent(encounterId)}/diagnosis-draft`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": idempotencyKey,
+    },
+    body: JSON.stringify(input),
+  });
+  return response.data;
+}
+
+export async function getPrescriptionDraft(encounterId: string): Promise<{
+  prescription: PrescriptionDraft | undefined;
+  safety: PrescriptionSafetyResult;
+  formalSigning: FormalPrescriptionSigningGate;
+}> {
+  const response = await apiRequest<{
+    data: {
+      prescription: PrescriptionDraft | null;
+      safety: PrescriptionSafetyResult;
+      formalSigning: FormalPrescriptionSigningGate;
+    };
+  }>(`/v1/encounters/${encodeURIComponent(encounterId)}/prescription-draft`);
+  return {
+    prescription: response.data.prescription ?? undefined,
+    safety: response.data.safety,
+    formalSigning: response.data.formalSigning,
+  };
+}
+
+export async function savePrescriptionDraft(
+  encounterId: string,
+  input: PrescriptionDraftInput,
+  idempotencyKey: string,
+): Promise<{
+  prescription: PrescriptionDraft;
+  safety: PrescriptionSafetyResult;
+  formalSigning: FormalPrescriptionSigningGate;
+}> {
+  const response = await apiRequest<{
+    data: {
+      prescription: PrescriptionDraft;
+      safety: PrescriptionSafetyResult;
+      formalSigning: FormalPrescriptionSigningGate;
+    };
+  }>(`/v1/encounters/${encodeURIComponent(encounterId)}/prescription-draft`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",

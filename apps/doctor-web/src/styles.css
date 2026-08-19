@@ -752,3 +752,104 @@ h2 {
     flex-direction: column;
   }
 }
+
+.prescription-draft__item {
+  border: 1px solid var(--clinic-color-border);
+  border-radius: var(--clinic-radius-card);
+  display: grid;
+  gap: var(--clinic-space-3);
+  margin: 0;
+  padding: var(--clinic-space-4);
+}
+
+.prescription-draft__item legend {
+  color: var(--clinic-color-text-primary);
+  font-size: var(--clinic-font-size-body);
+  font-weight: 600;
+  padding: 0 var(--clinic-space-2);
+}
+
+.prescription-draft__item-actions {
+  align-items: center;
+  display: flex;
+  gap: var(--clinic-space-3);
+  justify-content: space-between;
+}
+
+.prescription-draft__item-actions span {
+  color: var(--clinic-color-text-muted);
+  font-size: var(--clinic-font-size-caption);
+}
+
+.prescription-draft__four-grid {
+  display: grid;
+  gap: var(--clinic-space-3);
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}
+
+.prescription-draft__four-grid input,
+.prescription-draft__four-grid select {
+  background: var(--clinic-color-background);
+  border: 1px solid var(--clinic-color-border);
+  border-radius: var(--clinic-radius-control);
+  color: var(--clinic-color-text-primary);
+  min-height: 40px;
+  padding: 0 var(--clinic-space-3);
+}
+
+.prescription-draft__safety {
+  background: var(--clinic-color-surface-subtle);
+  border: 1px solid var(--clinic-color-border);
+  border-radius: var(--clinic-radius-card);
+  display: grid;
+  gap: var(--clinic-space-4);
+  padding: var(--clinic-space-4);
+}
+
+.prescription-draft__safety h3,
+.prescription-draft__safety h4,
+.prescription-draft__safety p {
+  margin: 0;
+}
+
+.prescription-draft__safety-groups {
+  display: grid;
+  gap: var(--clinic-space-3);
+}
+
+.prescription-draft__safety-groups section {
+  border-left: 3px solid var(--clinic-color-border);
+  display: grid;
+  gap: var(--clinic-space-2);
+  padding-left: var(--clinic-space-3);
+}
+
+.prescription-draft__safety-groups section:first-child {
+  border-left-color: var(--clinic-color-danger);
+}
+
+.prescription-draft__safety-groups section:nth-child(2) {
+  border-left-color: var(--clinic-color-warning);
+}
+
+.prescription-draft__safety-groups ul {
+  display: grid;
+  gap: var(--clinic-space-2);
+  margin: 0;
+  padding-left: var(--clinic-space-5);
+}
+
+.prescription-draft__safety-groups li,
+.prescription-draft__safety-groups p {
+  color: var(--clinic-color-text-secondary);
+  font-size: var(--clinic-font-size-caption);
+  line-height: 1.5;
+}
+
+@media (max-width: 42rem) {
+  .prescription-draft__item-actions,
+  .manual-note__actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

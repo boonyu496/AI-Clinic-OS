@@ -8,6 +8,8 @@ import {
   PostgresSqlDatabase,
 } from "./database/encounter-note-repository.js";
 import { PostgresDiagnosisDraftRepository } from "./database/diagnosis-draft-repository.js";
+import { PostgresPrescriptionDraftRepository } from "./database/prescription-draft-repository.js";
+
 import { PostgresWorkspaceAccessAuditRepository } from "./database/workspace-access-audit-repository.js";
 
 const environment = parseEnvironment(process.env);
@@ -40,6 +42,10 @@ const constructionNoteDependencies =
           diagnosisDraftRepository: new PostgresDiagnosisDraftRepository(
             database,
           ),
+          prescriptionDraftRepository: new PostgresPrescriptionDraftRepository(
+            database,
+          ),
+
           principalResolver: new FixedDevelopmentPrincipalResolver(
             environment.DEVELOPMENT_CLINICIAN_ID,
             environment.DEVELOPMENT_TENANT_ID,
@@ -60,6 +66,9 @@ const app = buildApp({
           constructionNoteDependencies.encounterNoteRepository,
         diagnosisDraftRepository:
           constructionNoteDependencies.diagnosisDraftRepository,
+        prescriptionDraftRepository:
+          constructionNoteDependencies.prescriptionDraftRepository,
+
         principalResolver: constructionNoteDependencies.principalResolver,
         workspaceAccessAuditRepository:
           constructionNoteDependencies.workspaceAccessAuditRepository,
