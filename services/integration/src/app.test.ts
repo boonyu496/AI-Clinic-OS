@@ -28,6 +28,21 @@ function createGateway(
       status: "in-progress",
       startedAt: "2026-08-13T00:00:00.000Z",
     }),
+    getDoctorWorkspace: vi.fn().mockResolvedValue({
+      patient: {
+        id: "patient-1",
+        displayName: "张三",
+        identityConfirmation: "not-recorded",
+      },
+      currentEncounter: {
+        id: "encounter-1",
+        patientId: "patient-1",
+        status: "in-progress",
+        startedAt: "2026-08-13T00:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    }),
     ...overrides,
   };
 }
