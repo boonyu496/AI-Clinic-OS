@@ -138,3 +138,13 @@
 - 影响评估：正式诊断确认、签署、draft→confirmed、FHIR Condition 写入、AI/ASR/知识/Consent/运营与平台能力均未实现或改变。
 - 阻塞与风险：关联 ID 一致、HTTP 与 UX 正确、无敏感信息泄露；DB failure 生命周期存在已知可能重复日志，记录为 `FOLLOW_UP_REQUIRED`，不在本 P0 修复范围。
 - 下一步：仅提交本交接记录的 docs-only governance commit；不得因该文档提交重跑浏览器闭环，随后交由 ChatGPT 独立审查。
+
+## 2026-08-20 GMT+8｜P0 Integrated Clinic Visit End-to-End Demo Closure
+
+- 状态：`ASSESSMENT`。在同一 synthetic patient、Encounter、连续浏览器会话、fresh PostgreSQL 与功能提交 `5657727df8a78cc4074f592974ddecd5b2cf0f2d` 上完成 Patient → Manual Note Draft → Diagnosis Draft → Prescription Draft 集成演示闭环。
+- 完成结果：Patient Search/人工确认/`encounter-test`、三类 Draft 依次保存、同一范围独立持久化、刷新后全部恢复、错误 tenant 最小范围负向检查、三类正式动作 blocked 和处方不可用安全检查均通过。第二次进入同一 Encounter 的稳定性验证通过；未安全重置已有 synthetic Draft。
+- 变更文件：未修改业务源码、数据库模式、运行时行为或创建业务功能 commit；外部证据目录为 `/home/ubuntu/ai-clinic-e2e-demo/p0-integrated-demo-final-5657727/`。
+- 检查与结果：Integration tests、Doctor Web tests、两端 typecheck、lint、build 均通过；功能源码、测试、运行时和浏览器均绑定同一提交。
+- 影响评估：所有写入仍为 Draft。未启动 Billing、Dispensing、Inventory、AI、Consent、管理端、门户、连续病历、正式 FHIR 写入或任何其他业务 Work Item。
+- 阻塞与风险：无阻塞。演示第二次运行使用已保存 Encounter 的稳定性检查，原因是本 P0 不提供安全的 synthetic Draft 清除/重置操作。
+- 下一步：仅提交本交接记录的 docs-only governance commit；不得因文档提交重跑集成浏览器流程，随后交由 ChatGPT 独立验收。
