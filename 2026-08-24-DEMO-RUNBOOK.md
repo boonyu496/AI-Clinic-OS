@@ -31,6 +31,21 @@ Use Node.js 22.12+ (or 24+), pnpm 11, Docker Desktop, and the repository depende
 
 For this development-only draft demo, the environment must provide `DEVELOPMENT_TENANT_ID`, `DEVELOPMENT_CLINIC_ID`, and `DEVELOPMENT_CLINICIAN_ID`. The application uses the development principal resolver; no browser login is expected. Draft-write enablement is development-only and must remain separate from any formal clinical action.
 
+### 2.1 P0 synthetic clinical gateway prerequisites
+
+The P0 synthetic Demo uses the local test clinical gateway path, not the Medplum production path. Before starting either Demo Run, set the following development-only values in `.demo-run.env`:
+
+```dotenv
+DEVELOPMENT_TEST_CLINICAL_GATEWAY=true
+DEVELOPMENT_CLINICAL_WRITES=true
+DATABASE_URL=postgresql://clinic_dev:change-me-local-only@127.0.0.1:5432/clinic_integration
+DEVELOPMENT_TENANT_ID=tenant-local
+DEVELOPMENT_CLINIC_ID=clinic-local
+DEVELOPMENT_CLINICIAN_ID=clinician-test
+```
+
+`DEVELOPMENT_TEST_CLINICAL_GATEWAY=true` selects `LocalTestClinicalGateway`. This is a synthetic development dependency and MUST NOT be treated as, or used as, the Medplum production path. `DEVELOPMENT_CLINICAL_WRITES=true` enables development-only draft persistence and requires `DATABASE_URL`, `DEVELOPMENT_TENANT_ID`, `DEVELOPMENT_CLINIC_ID`, and `DEVELOPMENT_CLINICIAN_ID`. Do not set these flags in production; formal clinical actions remain blocked.
+
 The synthetic clinical identifiers are fixed by the local test clinical gateway:
 
 | Entity | Identifier |
