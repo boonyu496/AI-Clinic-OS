@@ -20,6 +20,8 @@ const environmentSchema = z
       .default("development"),
     INTEGRATION_HOST: z.string().min(1).default("127.0.0.1"),
     INTEGRATION_PORT: z.coerce.number().int().min(1).max(65_535).default(3001),
+    DATABASE_CONNECTION_TIMEOUT_MS: z.coerce.number().int().min(100).max(120_000).default(5_000),
+    DATABASE_QUERY_TIMEOUT_MS: z.coerce.number().int().min(100).max(120_000).default(10_000),
     DATABASE_URL: optionalUrl,
     DEVELOPMENT_CLINICAL_WRITES: developmentWriteFlag,
     DEVELOPMENT_TEST_CLINICAL_GATEWAY: developmentWriteFlag,
@@ -88,4 +90,5 @@ export type Environment = z.infer<typeof environmentSchema>;
 export function parseEnvironment(input: NodeJS.ProcessEnv): Environment {
   return environmentSchema.parse(input);
 }
+
 

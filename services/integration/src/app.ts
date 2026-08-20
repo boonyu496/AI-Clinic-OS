@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+﻿import { randomUUID } from "node:crypto";
 import Fastify, {
   LogController,
   type FastifyRequest,
@@ -176,7 +176,7 @@ export function buildApp(options: BuildAppOptions = {}) {
       emitOperationalLog(
         request.log,
         error.statusCode >= 500 ? "error" : "warn",
-        "http.request.handled_error",
+        error.statusCode >= 500 ? "http.request.failed" : "http.request.handled_error",
         requestLogFields(request, {
           status_code: error.statusCode,
           error_code: error.code,
@@ -318,3 +318,4 @@ export function buildApp(options: BuildAppOptions = {}) {
 
   return app;
 }
+

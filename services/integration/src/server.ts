@@ -38,7 +38,12 @@ const constructionNoteDependencies =
   environment.DEVELOPMENT_TENANT_ID &&
   environment.DEVELOPMENT_CLINIC_ID
     ? (() => {
-        const pool = new Pool({ connectionString: environment.DATABASE_URL });
+        const pool = new Pool({
+          connectionString: environment.DATABASE_URL,
+          connectionTimeoutMillis: environment.DATABASE_CONNECTION_TIMEOUT_MS,
+          query_timeout: environment.DATABASE_QUERY_TIMEOUT_MS,
+          statement_timeout: environment.DATABASE_QUERY_TIMEOUT_MS,
+        });
         const database = new PostgresSqlDatabase(pool);
         return {
           pool,
@@ -98,4 +103,5 @@ try {
   app.log.error(error, "Integration service failed to start");
   process.exitCode = 1;
 }
+
 

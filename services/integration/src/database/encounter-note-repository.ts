@@ -1,4 +1,4 @@
-import { createHash, randomUUID } from "node:crypto";
+﻿import { createHash, randomUUID } from "node:crypto";
 import type { Pool, PoolClient } from "pg";
 
 import type {
@@ -123,6 +123,7 @@ function toDraft(row: EncounterNoteRow): EncounterNoteDraft {
 
 export class PostgresSqlDatabase implements TransactionalSqlExecutor {
   private logger: OperationalLogger | undefined;
+  private readonly failureCorrelationIds = new Set<string>();
 
   constructor(
     private readonly pool: Pool,
@@ -137,14 +138,21 @@ export class PostgresSqlDatabase implements TransactionalSqlExecutor {
 
   private databaseFailure(
     operation: "connect" | "query" | "transaction",
+    errorCode = "DATABASE_OPERATION_FAILED",
   ): void {
-    if (!this.logger) return;
     const trace = currentRequestTrace();
+    const correlationId = trace?.correlationId;
+    if (correlationId && this.failureCorrelationIds.has(correlationId)) return;
+    if (correlationId) {
+      this.failureCorrelationIds.add(correlationId);
+      queueMicrotask(() => this.failureCorrelationIds.delete(correlationId));
+    }
+    if (!this.logger) return;
     emitOperationalLog(this.logger, "error", "database.operation.failed", {
       service: "clinic-integration",
       environment: process.env.NODE_ENV ?? "development",
       operation,
-      error_code: "DATABASE_OPERATION_FAILED",
+      error_code: errorCode,
       ...(trace
         ? {
             correlation_id: trace.correlationId,
@@ -166,8 +174,8 @@ export class PostgresSqlDatabase implements TransactionalSqlExecutor {
       const result = await this.pool.query(text, [...values]);
       return result as unknown as { rows: Row[] };
     } catch (error) {
-      this.databaseFailure("query");
-      throw error;
+      this.databaseFailure("query", "DATABASE_UNAVAILABLE");
+      throw new AppError(503, "DATABASE_UNAVAILABLE", "数据库暂时不可用。", true, { cause: error });
     }
   }
 
@@ -178,16 +186,16 @@ export class PostgresSqlDatabase implements TransactionalSqlExecutor {
     try {
       client = await this.pool.connect();
     } catch (error) {
-      this.databaseFailure("connect");
-      throw error;
+      this.databaseFailure("connect", "DATABASE_UNAVAILABLE");
+      throw new AppError(503, "DATABASE_UNAVAILABLE", "数据库暂时不可用。", true, { cause: error });
     }
 
     try {
       try {
         await client.query("BEGIN");
       } catch (error) {
-        this.databaseFailure("transaction");
-        throw error;
+        this.databaseFailure("transaction", "DATABASE_UNAVAILABLE");
+        throw new AppError(503, "DATABASE_UNAVAILABLE", "数据库暂时不可用。", true, { cause: error });
       }
       const transaction: SqlExecutor = {
         query: async <Row>(text: string, values: readonly unknown[]) => {
@@ -195,8 +203,8 @@ export class PostgresSqlDatabase implements TransactionalSqlExecutor {
             const result = await client.query(text, [...values]);
             return result as unknown as { rows: Row[] };
           } catch (error) {
-            this.databaseFailure("query");
-            throw error;
+            this.databaseFailure("query", "DATABASE_UNAVAILABLE");
+            throw new AppError(503, "DATABASE_UNAVAILABLE", "数据库暂时不可用。", true, { cause: error });
           }
         },
       };
@@ -204,8 +212,8 @@ export class PostgresSqlDatabase implements TransactionalSqlExecutor {
       try {
         await client.query("COMMIT");
       } catch (error) {
-        this.databaseFailure("transaction");
-        throw error;
+        this.databaseFailure("transaction", "DATABASE_UNAVAILABLE");
+        throw new AppError(503, "DATABASE_UNAVAILABLE", "数据库暂时不可用。", true, { cause: error });
       }
       return result;
     } catch (error) {
@@ -479,3 +487,5 @@ export class PostgresEncounterNoteRepository implements EncounterNoteRepository 
     return toDraft(row);
   }
 }
+
+
