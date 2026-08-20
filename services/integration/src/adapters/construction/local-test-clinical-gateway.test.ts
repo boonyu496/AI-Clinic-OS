@@ -11,7 +11,7 @@ describe("LocalTestClinicalGateway", () => {
     await expect(gateway.checkReady()).resolves.toBeUndefined();
     await expect(
       gateway.searchPatientCandidates(context, {
-        patientNumber: "patient-number-test",
+        patientNumber: "patient-test",
       }),
     ).resolves.toMatchObject([{ id: "patient-test", requiresHumanConfirmation: true }]);
     await expect(gateway.getEncounter(context, "encounter-test")).resolves.toMatchObject({

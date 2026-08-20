@@ -29,7 +29,7 @@ export class LocalTestClinicalGateway implements ClinicalGateway {
       id: this.patientId,
       displayName: "测试患者（合成数据）",
       gender: "unknown",
-      patientNumber: "patient-number-test",
+      patientNumber: "patient-test",
       matchedBy: ["patientNumber"],
       requiresHumanConfirmation: true,
     };
@@ -52,7 +52,7 @@ export class LocalTestClinicalGateway implements ClinicalGateway {
   ): Promise<PatientCandidate[]> {
     this.assertScope(context);
     const matches =
-      criteria.patientNumber === "patient-number-test" ||
+      criteria.patientNumber === "patient-test" ||
       criteria.name?.includes("测试患者") ||
       criteria.phone === "00000000000";
     return matches ? [this.patient()] : [];
@@ -103,7 +103,7 @@ export class LocalTestClinicalGateway implements ClinicalGateway {
         id: this.patientId,
         displayName: "测试患者（合成数据）",
         gender: "unknown",
-        patientNumber: "patient-number-test",
+        patientNumber: "patient-test",
         identityConfirmation: "not-recorded",
       },
       currentEncounter,
