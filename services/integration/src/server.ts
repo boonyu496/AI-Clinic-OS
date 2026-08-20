@@ -1,6 +1,7 @@
-import { Pool } from "pg";
+﻿import { Pool } from "pg";
 import { createMedplumClinicalGateway } from "./adapters/medplum/medplum-clinical-gateway.js";
 import { FixedDevelopmentPrincipalResolver } from "./adapters/construction/fixed-principal-resolver.js";
+import { LocalTestClinicalGateway } from "./adapters/construction/local-test-clinical-gateway.js";
 import { buildApp } from "./app.js";
 import { parseEnvironment } from "./config.js";
 import {
@@ -14,7 +15,12 @@ import { PostgresWorkspaceAccessAuditRepository } from "./database/workspace-acc
 
 const environment = parseEnvironment(process.env);
 const clinicalGateway =
-  environment.MEDPLUM_BASE_URL &&
+  environment.DEVELOPMENT_TEST_CLINICAL_GATEWAY
+    ? new LocalTestClinicalGateway(
+        environment.DEVELOPMENT_TENANT_ID ?? "tenant-test",
+        environment.DEVELOPMENT_CLINIC_ID ?? "clinic-test",
+      )
+    : environment.MEDPLUM_BASE_URL &&
   environment.MEDPLUM_CLIENT_ID &&
   environment.MEDPLUM_CLIENT_SECRET
     ? createMedplumClinicalGateway({
@@ -92,3 +98,4 @@ try {
   app.log.error(error, "Integration service failed to start");
   process.exitCode = 1;
 }
+

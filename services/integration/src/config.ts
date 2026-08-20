@@ -1,4 +1,4 @@
-import { z } from "zod";
+﻿import { z } from "zod";
 
 const emptyToUndefined = (value: unknown): unknown =>
   typeof value === "string" && value.trim() === "" ? undefined : value;
@@ -22,6 +22,7 @@ const environmentSchema = z
     INTEGRATION_PORT: z.coerce.number().int().min(1).max(65_535).default(3001),
     DATABASE_URL: optionalUrl,
     DEVELOPMENT_CLINICAL_WRITES: developmentWriteFlag,
+    DEVELOPMENT_TEST_CLINICAL_GATEWAY: developmentWriteFlag,
     DEVELOPMENT_CLINICIAN_ID: optionalString,
     DEVELOPMENT_TENANT_ID: optionalString,
     DEVELOPMENT_CLINIC_ID: optionalString,
@@ -45,6 +46,20 @@ const environmentSchema = z
         message:
           "MEDPLUM_BASE_URL, MEDPLUM_CLIENT_ID and MEDPLUM_CLIENT_SECRET must be configured together.",
       });
+    }
+    if (value.DEVELOPMENT_TEST_CLINICAL_GATEWAY) {
+      if (value.NODE_ENV === "production") {
+        context.addIssue({
+          code: "custom",
+          message: "DEVELOPMENT_TEST_CLINICAL_GATEWAY is forbidden in production.",
+        });
+      }
+      if (!value.DEVELOPMENT_CLINICAL_WRITES) {
+        context.addIssue({
+          code: "custom",
+          message: "DEVELOPMENT_TEST_CLINICAL_GATEWAY requires DEVELOPMENT_CLINICAL_WRITES.",
+        });
+      }
     }
     if (value.DEVELOPMENT_CLINICAL_WRITES) {
       if (value.NODE_ENV !== "development") {
@@ -73,3 +88,4 @@ export type Environment = z.infer<typeof environmentSchema>;
 export function parseEnvironment(input: NodeJS.ProcessEnv): Environment {
   return environmentSchema.parse(input);
 }
+
