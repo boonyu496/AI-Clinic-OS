@@ -88,7 +88,17 @@ Proceed only when PostgreSQL reports healthy. The compose file also starts Redis
 
 ### 4.2 Migrations
 
+Migration environment and Integration runtime environment are separate process environments. Loading `.demo-run.env` for the migration command does not automatically propagate those variables to a later, separately opened Integration terminal.
+
+In the migration terminal, explicitly load or set the following development-only variables before running the migration:
+
 ```powershell
+$env:DATABASE_URL = 'postgresql://clinic_dev:change-me-local-only@127.0.0.1:5432/clinic_integration'
+$env:DEVELOPMENT_TEST_CLINICAL_GATEWAY = 'true'
+$env:DEVELOPMENT_CLINICAL_WRITES = 'true'
+$env:DEVELOPMENT_TENANT_ID = 'tenant-local'
+$env:DEVELOPMENT_CLINIC_ID = 'clinic-local'
+$env:DEVELOPMENT_CLINICIAN_ID = 'clinician-test'
 corepack pnpm --filter @ai-clinic/integration run db:migrate
 ```
 
@@ -96,9 +106,15 @@ The expected migration set is `0001` through `0005`. Stop on any migration failu
 
 ### 4.3 Integration
 
-In a dedicated terminal:
+In the dedicated Integration terminal, explicitly load the same runtime environment before starting the process. Do not rely on variables set in the migration terminal, because a new terminal does not inherit them:
 
 ```powershell
+$env:DATABASE_URL = 'postgresql://clinic_dev:change-me-local-only@127.0.0.1:5432/clinic_integration'
+$env:DEVELOPMENT_TEST_CLINICAL_GATEWAY = 'true'
+$env:DEVELOPMENT_CLINICAL_WRITES = 'true'
+$env:DEVELOPMENT_TENANT_ID = 'tenant-local'
+$env:DEVELOPMENT_CLINIC_ID = 'clinic-local'
+$env:DEVELOPMENT_CLINICIAN_ID = 'clinician-test'
 corepack pnpm --filter @ai-clinic/integration run dev
 ```
 
