@@ -108,3 +108,23 @@
 - 阻塞与风险：未使用真实 Medplum/FHIR、生产 IAM 或真实患者数据；本地 runtime proof 不构成 E2E/生产验证。完整 `pnpm verify` 未重跑，且历史记录中的全仓库 Prettier 基线问题仍需在独立维护任务解决；本轮受控文件已定向格式化。
 - 下一步：仅在网络可用时进行普通非强制推送并接受人工审查；后续若推进正式处方，须先通过独立 ADR/人工审查设计 FHIR 写入、临床确认、不可变审计和失败恢复，当前阻断状态不得降低。
 - 建议技能：`handoff`、`pylance-fact-grounded-coding`。
+
+## 2026-08-20 GMT+8｜2026-08-24 Delivery Board 更新与 Architecture Gap Review
+
+- 状态：`ASSESSMENT`。上一轮 P0 Final Closure 已由 ChatGPT 独立验收为 `PASS`。
+- 任务目标：冻结已验收 P0 Browser Closure，更新 Delivery Board，完成只读架构缺口审查，并只推荐一个下一 P0。
+- 完成结果：FINAL HEAD `11af98c51af14353b06301ea893e1f709512aca4` 的审查结论为：DeploymentProfile、TenantBoundary、Audit abstraction 与 Global Patient Identity extension point 为 `PARTIAL`；AIModelGateway、MedicalKnowledgeGateway、PrivacyGateway 与 platform-admin 为 `MISSING`；InsuranceGateway、SupplierGateway、Consent、patient-portal 与 continuity-health-record 为 `DEFER`。不存在阻塞下一 P0 的 thin-contract gap；唯一推荐为 `P0 Manual Clinical Note Draft Browser Closure`。
+- 变更文件：仅本交接记录；完整审查交付物在仓库外 `/home/ubuntu/ai-clinic-browser-closure/review-11af98c/`。
+- 检查与结果：读取 FINAL HEAD、架构/部署/数据所有权/审计/知识/权限基线、Integration ports/adapters/repositories 及 Doctor Web 手工病历草稿实现；未修改业务源码、数据库、运行时或业务提交。
+- 影响评估：不改变数据所有权、tenant/clinic scope、权限、审计或临床安全。正式签署与未实现安全检查继续保持 blocked/unavailable。
+- 下一步：仅在独立批准后启动 `P0 Manual Clinical Note Draft Browser Closure`；禁止借该工单实现正式签署、FHIR 正式写入、AI/ASR、知识、运营集成、管理后台、患者端或连续病历。
+
+## 2026-08-20 GMT+8｜P0 Manual Clinical Note Draft Browser Closure
+
+- 状态：`ASSESSMENT`；运行、浏览器和质量证据通过，但最终结论为 `NEEDS_FIX`，原因是权威工作树保留既有未提交 `AI-HANDOFF.md` 文档差异。
+- 完成结果：在 FINAL HEAD `11af98c51af14353b06301ea893e1f709512aca4` 的隔离干净克隆上，以 synthetic `tenant-test/clinic-test/patient-test/encounter-test/clinician-test`、fresh `postgres:17-alpine`、Integration `4310` 和 Doctor Web `5173` 验证 Patient/Encounter entry、Manual Note Workspace、保存、刷新恢复、真实两上下文 `409 NOTE_VERSION_CONFLICT`、真实 `503 DATABASE_UNAVAILABLE` 故障 UX/关联 ID/不重启恢复、浏览器脱敏及正式病历签署 blocked。
+- 变更文件：未修改业务源码、数据库模式、运行时行为或创建业务 commit；外部证据目录为 `/home/ubuntu/ai-clinic-note-closure/p0-note-browser-final-11af98c/`。
+- 检查与结果：targeted note tests、Integration tests、Doctor Web tests、两端 typecheck、lint、build 均通过；源码、测试、运行时和浏览器均绑定同一 HEAD。
+- 影响评估：正式病历签署、补正、作废、FHIR Composition/DocumentReference、正式诊断/处方、AI/ASR/知识/Consent/运营与平台功能均未实现或改变。
+- 阻塞与风险：仅有历史未提交 `AI-HANDOFF.md` 差异导致工作树不满足本任务明确 PASS 前提；该差异已保留，未覆盖、删除、amend、rebase 或提交。
+- 下一步：由仓库所有者或 ChatGPT 独立决定如何处置既有交接文档差异；若 HEAD 不变且工作树恢复洁净，现有证据无需重跑即可复审。
