@@ -96,3 +96,15 @@
 - 阻塞与风险：未验证真实 Medplum、PostgreSQL 迁移/运行时、生产 IAM principal 或浏览器 E2E；仓库完整 `pnpm verify` 受本轮外的 23 个格式基线问题阻断。当前迁移为非破坏性，但未在实际数据库执行。
 - 下一步：提交本轮受控变更并安全推送 `delivery/p0-doctor-workspace`，等待 ChatGPT 审查；在专门环境验证迁移、真实 Medplum/FHIR 范围查询和生产身份绑定。
 - 建议技能：`handoff`、`pylance-fact-grounded-coding`。
+
+## 2026-08-20 00:10 +08:00｜P0 处方草稿安全交付后的可观测性基线
+
+- 状态：`TESTED`；`LOCAL_RUNTIME_VERIFIED`（仅合成数据、临时 PostgreSQL 与本地 HTTP，不是生产或真实 FHIR/IAM 验证）。
+- 任务目标：在已提交的处方草稿安全基线 `d2a225114a0b0041e7afbde96dc2cceea35dbbda` 上，增加最小可审计的结构化运行可观测性、关联追踪、错误可追溯性和机器可复核证据。
+- 完成结果：提交 `35209f6a6e3eeaf274c7c574dc4253a2ef33270b`（`delivery/p0-observability-baseline`）。Integration 以 AsyncLocalStorage 贯穿 correlation trace，产生请求、数据库、迁移、FHIR 元数据和处方草稿结构化事件；日志仅输出哈希、计数和最小范围字段。Fastify 采用统一日志控制器、稳定 404 信封；Doctor Web 保留并展示错误代码与 correlation ID。`docs/10-AUDIT-SPEC.md` 明确运行日志与临床审计分离。
+- 变更文件：参见提交 `35209f6`；运行时证据在被忽略的 `artifacts/runtime-verification/01-git-evidence.txt` 至 `10-sanitization.txt`。
+- 检查与结果：Integration Vitest `17` 个文件、`73` 个测试通过；Doctor Web Vitest `3` 个文件、`15` 个测试通过；两端 TypeScript `--noEmit`、仓库 ESLint 与生产构建通过。临时 PostgreSQL 执行官方迁移 `0001` 至 `0005`，直接仓储证明覆盖创建、读取、幂等、更新、冲突、tenant/clinic/patient 隔离与审计；真实 Fastify HTTP 证明覆盖 `200/409/401/403/404/503`。脱敏扫描对最终测试与 HTTP 日志证据返回 `MATCHES: none`。
+- 影响评估：处方内容继续只属于 Integration working layer；未写入 FHIR `MedicationRequest`，未触发签署、发药、库存或收费。患者 ID 仍由服务端 Encounter 派生；正式处方签署仍为 `FORMAL_PRESCRIPTION_SIGNING_BLOCKED`。运行日志不替代临床审计，未记录处方正文、患者姓名、Cookie、令牌或原始 FHIR；结构化临床审计仍独立承担受控事实操作的留痕。
+- 阻塞与风险：未使用真实 Medplum/FHIR、生产 IAM 或真实患者数据；本地 runtime proof 不构成 E2E/生产验证。完整 `pnpm verify` 未重跑，且历史记录中的全仓库 Prettier 基线问题仍需在独立维护任务解决；本轮受控文件已定向格式化。
+- 下一步：仅在网络可用时进行普通非强制推送并接受人工审查；后续若推进正式处方，须先通过独立 ADR/人工审查设计 FHIR 写入、临床确认、不可变审计和失败恢复，当前阻断状态不得降低。
+- 建议技能：`handoff`、`pylance-fact-grounded-coding`。
