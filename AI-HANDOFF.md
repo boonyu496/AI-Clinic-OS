@@ -128,3 +128,13 @@
 - 影响评估：正式病历签署、补正、作废、FHIR Composition/DocumentReference、正式诊断/处方、AI/ASR/知识/Consent/运营与平台功能均未实现或改变。
 - 阻塞与风险：仅有历史未提交 `AI-HANDOFF.md` 差异导致工作树不满足本任务明确 PASS 前提；该差异已保留，未覆盖、删除、amend、rebase 或提交。
 - 下一步：由仓库所有者或 ChatGPT 独立决定如何处置既有交接文档差异；若 HEAD 不变且工作树恢复洁净，现有证据无需重跑即可复审。
+
+## 2026-08-20 GMT+8｜P0 Diagnosis Draft Browser Closure
+
+- 状态：`ASSESSMENT`。既有 Diagnosis Draft 垂直切片已在 synthetic development-only 环境完成真实浏览器闭环，功能证据绑定 `dfb356ec6ab6cc5455f1aed25224b5398bebee01`。
+- 完成结果：以 `tenant-test`、`clinic-test`、`patient-test`、`encounter-test`、`clinician-test`、fresh `postgres:17-alpine`、Integration `4310` 与 Doctor Web `5173` 验证患者/接诊入口、诊断草稿保存与刷新恢复、两个浏览器上下文的 `409 DIAGNOSIS_DRAFT_VERSION_CONFLICT`、`503 DATABASE_UNAVAILABLE` 故障 UX/关联 ID、同容器恢复、浏览器脱敏及正式诊断确认 blocked。
+- 变更文件：未修改业务源码、数据库模式、运行时行为或创建业务功能 commit；功能证据目录为 `/home/ubuntu/ai-clinic-diagnosis-closure/p0-diagnosis-browser-final-dfb356e/`。
+- 检查与结果：targeted diagnosis tests、Integration tests、Doctor Web tests、Integration 与 Doctor Web typecheck、lint、build 均通过；功能源码、测试、运行时和浏览器均绑定同一提交。
+- 影响评估：正式诊断确认、签署、draft→confirmed、FHIR Condition 写入、AI/ASR/知识/Consent/运营与平台能力均未实现或改变。
+- 阻塞与风险：关联 ID 一致、HTTP 与 UX 正确、无敏感信息泄露；DB failure 生命周期存在已知可能重复日志，记录为 `FOLLOW_UP_REQUIRED`，不在本 P0 修复范围。
+- 下一步：仅提交本交接记录的 docs-only governance commit；不得因该文档提交重跑浏览器闭环，随后交由 ChatGPT 独立审查。
