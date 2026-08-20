@@ -30,6 +30,28 @@ const SERVICE_NAME = "clinic-integration";
 const SERVICE_VERSION = "0.2.0";
 const CORRELATION_ID_PATTERN = /^[A-Za-z0-9._:-]{1,128}$/;
 
+export const OPERATIONAL_LOG_REDACTION_PATHS = [
+  "req.headers.authorization",
+  "req.headers.cookie",
+  "req.headers['x-api-key']",
+  "req.headers['idempotency-key']",
+  "req.headers.access_token",
+  "req.headers.refresh_token",
+  "req.headers.client_secret",
+  "req.headers.password",
+  "req.headers.DATABASE_URL",
+  "res.headers.set-cookie",
+  "headers.authorization",
+  "headers.cookie",
+  "authorization",
+  "cookie",
+  "access_token",
+  "refresh_token",
+  "client_secret",
+  "password",
+  "DATABASE_URL",
+] as const;
+
 export interface BuildAppOptions {
   logger?: FastifyServerOptions["logger"];
   environment?: string;
@@ -61,13 +83,7 @@ export function buildApp(options: BuildAppOptions = {}) {
       level: "info",
 
       redact: {
-        paths: [
-          "req.headers.authorization",
-          "req.headers.cookie",
-          "req.headers['x-api-key']",
-          "req.headers['idempotency-key']",
-          "res.headers.set-cookie",
-        ],
+        paths: [...OPERATIONAL_LOG_REDACTION_PATHS],
         remove: true,
       },
     },

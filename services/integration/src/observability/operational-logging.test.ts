@@ -1,7 +1,9 @@
 import { PassThrough } from "node:stream";
 import { describe, expect, it } from "vitest";
 import type { FastifyServerOptions } from "fastify";
-import { buildApp } from "../app.js";
+import { OPERATIONAL_LOG_REDACTION_PATHS, buildApp } from "../app.js";
+import { PostgresSqlDatabase } from "../database/encounter-note-repository.js";
+import { PostgresPrescriptionDraftRepository } from "../database/prescription-draft-repository.js";
 import { emitOperationalLog } from "./operational-logger.js";
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
 import type { PrescriptionDraftRepository } from "../ports/prescription-draft-repository.js";
@@ -105,6 +107,24 @@ describe("operational logging", () => {
     ).not.toThrow();
   });
 
+  it("declares explicit Pino redaction paths for direct and request-scoped secrets", () => {
+    expect(OPERATIONAL_LOG_REDACTION_PATHS).toEqual(
+      expect.arrayContaining([
+        "req.headers.authorization",
+        "req.headers.cookie",
+        "headers.authorization",
+        "headers.cookie",
+        "authorization",
+        "cookie",
+        "access_token",
+        "refresh_token",
+        "client_secret",
+        "password",
+        "DATABASE_URL",
+      ]),
+    );
+  });
+
   it("emits correlated lifecycle events and does not log authorization or cookies", async () => {
     const capture = createLogCapture();
     const app = buildApp({ logger: capture.logger, environment: "test" });
@@ -201,6 +221,64 @@ describe("operational logging", () => {
       "SYNTHETIC_MEDICATION_TEXT_MUST_NOT_LOG",
     );
     expect(capture.raw()).not.toContain("SYNTHETIC_INSTRUCTIONS_MUST_NOT_LOG");
+  });
+
+  it("emits database and HTTP failure events with one correlation id when PostgreSQL is unavailable", async () => {
+    const capture = createLogCapture();
+    const unavailableDatabase = new PostgresSqlDatabase({
+      connect: async () => {
+        throw new Error(
+          "postgres://clinic_proof:DO_NOT_LOG_DATABASE_PASSWORD@127.0.0.1:55432/clinic_proof",
+        );
+      },
+    } as never);
+    const app = buildApp({
+      logger: capture.logger,
+      environment: "test",
+      clinicalGateway: createClinicalGateway(),
+      prescriptionDraftRepository: new PostgresPrescriptionDraftRepository(
+        unavailableDatabase,
+      ),
+      principalResolver: clinician,
+    });
+    unavailableDatabase.setOperationalLogger(app.log);
+
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-synthetic/prescription-draft",
+      headers: {
+        "x-correlation-id": "trace-postgres-unavailable",
+        "x-tenant-id": "tenant-synthetic",
+        "x-clinic-id": "clinic-synthetic",
+      },
+    });
+    await app.close();
+
+    expect(response.statusCode).toBe(500);
+    expect(response.json()).toMatchObject({
+      error: {
+        code: "INTERNAL_ERROR",
+        correlationId: "trace-postgres-unavailable",
+      },
+    });
+    expect(capture.records()).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          event: "database.operation.failed",
+          correlation_id: "trace-postgres-unavailable",
+          request_id: "trace-postgres-unavailable",
+          operation: "connect",
+          error_code: "DATABASE_OPERATION_FAILED",
+        }),
+        expect.objectContaining({
+          event: "http.request.failed",
+          correlation_id: "trace-postgres-unavailable",
+          request_id: "trace-postgres-unavailable",
+          error_code: "INTERNAL_ERROR",
+        }),
+      ]),
+    );
+    expect(capture.raw()).not.toContain("DO_NOT_LOG_DATABASE_PASSWORD");
   });
 
   it("returns a correlation id in the error envelope and emits an ERROR lifecycle event", async () => {
