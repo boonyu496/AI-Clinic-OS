@@ -253,7 +253,9 @@ describe("PrescriptionDraft", () => {
     );
 
     expect(
-      await screen.findByText("处方草稿已被更新，请恢复最新版本后再保存。"),
+      await screen.findByText(
+        /处方草稿已被更新，请恢复最新版本后再保存。.*错误代码：PRESCRIPTION_DRAFT_VERSION_CONFLICT.*追踪编号：未获取/,
+      ),
     ).toBeInTheDocument();
     expect(screen.getAllByText("草稿版本冲突").length).toBeGreaterThan(0);
     expect(

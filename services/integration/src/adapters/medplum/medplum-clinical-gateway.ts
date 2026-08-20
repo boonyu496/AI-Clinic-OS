@@ -15,6 +15,12 @@ import type {
   RequestContext,
 } from "../../domain/patient.js";
 import { AppError } from "../../errors.js";
+import {
+  currentRequestTrace,
+  emitOperationalLog,
+  type OperationalLogger,
+} from "../../observability/operational-logger.js";
+
 import type { ClinicalGateway } from "../../ports/clinical-gateway.js";
 
 const SCOPE_TAG_SYSTEM = "https://ai-clinic.local/fhir/tag/clinic-scope";
@@ -249,15 +255,66 @@ function historyTimestamp(encounter: EncounterHistoryItem): number {
 }
 
 export class MedplumClinicalGateway implements ClinicalGateway {
+  private logger: OperationalLogger | undefined;
+
   constructor(
     private readonly transport: MedplumTransport,
     private readonly patientNumberSystem: string,
   ) {}
 
-  private async fromMedplum<T>(operation: () => Promise<T>): Promise<T> {
+  setOperationalLogger(logger: OperationalLogger): void {
+    this.logger = logger;
+  }
+
+  private async fromMedplum<T>(
+    metadata: {
+      resourceType: "Patient" | "Encounter";
+      operation: "readiness" | "search" | "read" | "conditional_create";
+      context?: RequestContext;
+    },
+    operation: () => Promise<T>,
+  ): Promise<T> {
+    const startedAt = performance.now();
+    const trace = currentRequestTrace();
+    const fields = {
+      service: "clinic-integration",
+      environment: process.env.NODE_ENV ?? "development",
+      resource_type: metadata.resourceType,
+      operation: metadata.operation,
+      ...(trace
+        ? {
+            correlation_id: trace.correlationId,
+            request_id: trace.correlationId,
+            method: trace.method,
+            route: trace.route,
+          }
+        : {}),
+      ...(metadata.context
+        ? {
+            tenant_id: metadata.context.tenantId,
+            clinic_id: metadata.context.clinicId,
+          }
+        : {}),
+    };
     try {
-      return await operation();
+      const result = await operation();
+      if (this.logger) {
+        emitOperationalLog(this.logger, "info", "fhir.request.completed", {
+          ...fields,
+          http_status: 200,
+          duration_ms: Math.round((performance.now() - startedAt) * 100) / 100,
+        });
+      }
+      return result;
     } catch (error) {
+      if (this.logger) {
+        emitOperationalLog(this.logger, "warn", "fhir.request.failed", {
+          ...fields,
+          error_code:
+            error instanceof AppError ? error.code : "FHIR_REQUEST_FAILED",
+          duration_ms: Math.round((performance.now() - startedAt) * 100) / 100,
+        });
+      }
       if (error instanceof AppError) {
         throw error;
       }
@@ -274,7 +331,10 @@ export class MedplumClinicalGateway implements ClinicalGateway {
 
   async checkReady(): Promise<void> {
     try {
-      await this.transport.checkReady();
+      await this.fromMedplum(
+        { resourceType: "Patient", operation: "readiness" },
+        () => this.transport.checkReady(),
+      );
     } catch (error) {
       throw new AppError(
         503,
@@ -301,8 +361,9 @@ export class MedplumClinicalGateway implements ClinicalGateway {
       query.identifier = `${this.patientNumberSystem}|${criteria.patientNumber}`;
     }
 
-    const patients = await this.fromMedplum(() =>
-      this.transport.searchPatients(query),
+    const patients = await this.fromMedplum(
+      { resourceType: "Patient", operation: "search", context },
+      () => this.transport.searchPatients(query),
     );
     return patients.map((patient) =>
       this.toCandidate(patient, matchFields(criteria)),
@@ -350,11 +411,13 @@ export class MedplumClinicalGateway implements ClinicalGateway {
         : {}),
     };
 
-    const created = await this.fromMedplum(() =>
-      this.transport.conditionalCreatePatient(
-        patient,
-        conditionalTagQuery(REQUEST_TAG_SYSTEM, idempotencyCode),
-      ),
+    const created = await this.fromMedplum(
+      { resourceType: "Patient", operation: "conditional_create", context },
+      () =>
+        this.transport.conditionalCreatePatient(
+          patient,
+          conditionalTagQuery(REQUEST_TAG_SYSTEM, idempotencyCode),
+        ),
     );
     return this.toCandidate(created, []);
   }
@@ -364,8 +427,9 @@ export class MedplumClinicalGateway implements ClinicalGateway {
     patientId: string,
     idempotencyKey: string,
   ): Promise<EncounterSummary> {
-    const patient = await this.fromMedplum(() =>
-      this.transport.readPatient(patientId),
+    const patient = await this.fromMedplum(
+      { resourceType: "Patient", operation: "read", context },
+      () => this.transport.readPatient(patientId),
     );
     if (!hasScope(patient, context)) {
       throw new AppError(
@@ -399,11 +463,13 @@ export class MedplumClinicalGateway implements ClinicalGateway {
       },
     };
 
-    const created = await this.fromMedplum(() =>
-      this.transport.conditionalCreateEncounter(
-        encounter,
-        conditionalTagQuery(REQUEST_TAG_SYSTEM, idempotencyCode),
-      ),
+    const created = await this.fromMedplum(
+      { resourceType: "Encounter", operation: "conditional_create", context },
+      () =>
+        this.transport.conditionalCreateEncounter(
+          encounter,
+          conditionalTagQuery(REQUEST_TAG_SYSTEM, idempotencyCode),
+        ),
     );
     return {
       id: created.id,
@@ -417,8 +483,9 @@ export class MedplumClinicalGateway implements ClinicalGateway {
     context: RequestContext,
     encounterId: string,
   ): Promise<EncounterSummary> {
-    const encounter = await this.fromMedplum(() =>
-      this.transport.readEncounter(encounterId),
+    const encounter = await this.fromMedplum(
+      { resourceType: "Encounter", operation: "read", context },
+      () => this.transport.readEncounter(encounterId),
     );
     if (!hasScope(encounter, context) || !encounterPatientId(encounter)) {
       throw new AppError(
@@ -435,8 +502,9 @@ export class MedplumClinicalGateway implements ClinicalGateway {
     context: RequestContext,
     encounterId: string,
   ): Promise<DoctorWorkspace> {
-    const encounter = await this.fromMedplum(() =>
-      this.transport.readEncounter(encounterId),
+    const encounter = await this.fromMedplum(
+      { resourceType: "Encounter", operation: "read", context },
+      () => this.transport.readEncounter(encounterId),
     );
     const patientId = encounterPatientId(encounter);
     if (!hasScope(encounter, context) || !patientId) {
@@ -448,8 +516,9 @@ export class MedplumClinicalGateway implements ClinicalGateway {
     }
 
     const currentEncounter = toEncounterSummary(encounter);
-    const patient = await this.fromMedplum(() =>
-      this.transport.readPatient(patientId),
+    const patient = await this.fromMedplum(
+      { resourceType: "Patient", operation: "read", context },
+      () => this.transport.readPatient(patientId),
     );
     if (!hasScope(patient, context)) {
       throw new AppError(
@@ -459,13 +528,15 @@ export class MedplumClinicalGateway implements ClinicalGateway {
       );
     }
 
-    const encounters = await this.fromMedplum(() =>
-      this.transport.searchEncounters({
-        subject: `Patient/${patient.id}`,
-        _tag: `${SCOPE_TAG_SYSTEM}|${scopeCode(context)}`,
-        _sort: "-date",
-        _count: 50,
-      }),
+    const encounters = await this.fromMedplum(
+      { resourceType: "Encounter", operation: "search", context },
+      () =>
+        this.transport.searchEncounters({
+          subject: `Patient/${patient.id}`,
+          _tag: `${SCOPE_TAG_SYSTEM}|${scopeCode(context)}`,
+          _sort: "-date",
+          _count: 50,
+        }),
     );
     const history = encounters
       .filter(

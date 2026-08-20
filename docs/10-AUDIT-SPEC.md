@@ -40,6 +40,14 @@ Doctor Workspace 的历史读取使用 `DOCTOR_WORKSPACE_HISTORY_VIEWED`。该�
 - 审计写入失败时，高风险正式动作必须失败并向用户明确提示；
 - 查询和导出审计本身也产生审计事件。
 
+## 应用运行日志与可观测性
+
+应用运行日志不替代临床或安全审计，且不得写入审计表。Integration Service 使用 Fastify 的结构化日志能力记录请求生命周期、受控失败、数据库失败、迁移生命周期和 FHIR 适配器结果。核心字段为 `timestamp`、`level`、`service`、`environment`、`event`、`correlation_id`、`request_id`、`method`、`route`、`status_code` 与 `duration_ms`；范围需要时仅记录 tenant/clinic、actor/role 及 patient/Encounter 的不可逆引用哈希。
+
+普通运行日志禁止记录患者姓名、电话、地址、证件号、诊断/病历/处方正文、用药说明、原始 FHIR 资源、授权头、Cookie、访问令牌、客户端密钥、数据库连接串或 SQL 参数值。处方安全事件仅记录阻断、警告与不可用检查的计数；FHIR 事件仅记录资源类型、操作、结果状态和耗时。运行日志失败属于 best-effort，不能替代或绕过高风险动作所需的审计 fail-closed 行为。
+
+每个服务端错误响应必须返回稳定错误码和 `correlationId`；Doctor Web 展示错误代码与追踪编号，但不展示堆栈。开发与生产运行必须保留默认 `INFO` 级别，`DEBUG` 只可由运行环境显式开启。
+
 ## AI 专项
 
 保存 `ai_run_id`、model/provider/version、prompt version、knowledge snapshot、evidence IDs、rule version、input/output hash 和医生最终操作。不得仅保存最终文本而丢失生成条件。

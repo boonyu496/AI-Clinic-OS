@@ -108,7 +108,13 @@ function genderLabel(gender: PatientCandidate["gender"]): string {
 }
 
 function errorMessage(error: unknown): string {
-  if (error instanceof ClinicApiError || error instanceof Error) {
+  if (error instanceof ClinicApiError) {
+    const trace = error.correlationId
+      ? `；追踪编号：${error.correlationId}`
+      : "；追踪编号：未获取";
+    return `${error.message}（错误代码：${error.code}${trace}）`;
+  }
+  if (error instanceof Error) {
     return error.message;
   }
   return "操作未完成，请稍后重试。";

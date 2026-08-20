@@ -14,6 +14,27 @@ const migrationsDirectory = fileURLToPath(
 );
 const pool = new Pool({ connectionString: environment.DATABASE_URL });
 
+function emitMigrationLog(
+  level: "info" | "error",
+  event: "migration.started" | "migration.completed" | "migration.failed",
+  fields: { migration_id?: string; error_code?: string } = {},
+): void {
+  try {
+    process.stdout.write(
+      `${JSON.stringify({
+        timestamp: new Date().toISOString(),
+        level,
+        service: "clinic-integration",
+        environment: process.env.NODE_ENV ?? "development",
+        event,
+        ...fields,
+      })}\n`,
+    );
+  } catch {
+    // Operational output must not alter migration behavior.
+  }
+}
+
 try {
   const client = await pool.connect();
   try {
@@ -37,11 +58,16 @@ try {
 
       if (existing.rows[0]) {
         if (existing.rows[0].checksum !== checksum) {
+          emitMigrationLog("error", "migration.failed", {
+            migration_id: name,
+            error_code: "MIGRATION_CHECKSUM_MISMATCH",
+          });
           throw new Error(`Applied migration checksum mismatch: ${name}`);
         }
         continue;
       }
 
+      emitMigrationLog("info", "migration.started", { migration_id: name });
       await client.query("BEGIN");
       try {
         await client.query(sql);
@@ -50,14 +76,26 @@ try {
           [name, checksum],
         );
         await client.query("COMMIT");
+        emitMigrationLog("info", "migration.completed", {
+          migration_id: name,
+        });
       } catch (error) {
         await client.query("ROLLBACK");
+        emitMigrationLog("error", "migration.failed", {
+          migration_id: name,
+          error_code: "MIGRATION_EXECUTION_FAILED",
+        });
         throw error;
       }
     }
   } finally {
     client.release();
   }
+} catch (error) {
+  emitMigrationLog("error", "migration.failed", {
+    error_code: "MIGRATION_RUNNER_FAILED",
+  });
+  throw error;
 } finally {
   await pool.end();
 }

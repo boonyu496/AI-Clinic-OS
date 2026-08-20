@@ -417,7 +417,11 @@ describe("Doctor Web patient slice", () => {
     expect(
       screen.queryByRole("heading", { name: "张三" }),
     ).not.toBeInTheDocument();
-    expect(screen.getByText("无权读取该患者。")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /无权读取该患者。.*错误代码：FORBIDDEN.*追踪编号：未获取/,
+      ),
+    ).toBeInTheDocument();
   });
 
   it("clears stale workspace data when the active encounter changes before an earlier read resolves", async () => {
@@ -774,7 +778,9 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "保存诊断草稿" }));
 
     expect(
-      await screen.findByText("诊断草稿已被更新，请恢复最新版本后再保存。"),
+      await screen.findByText(
+        /诊断草稿已被更新，请恢复最新版本后再保存。.*错误代码：DIAGNOSIS_DRAFT_VERSION_CONFLICT.*追踪编号：未获取/,
+      ),
     ).toBeInTheDocument();
     expect(screen.getAllByText("草稿版本冲突").length).toBeGreaterThan(0);
   });

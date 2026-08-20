@@ -1,7 +1,18 @@
 import { randomUUID } from "node:crypto";
-import Fastify from "fastify";
+import Fastify, {
+  LogController,
+  type FastifyRequest,
+  type FastifyServerOptions,
+} from "fastify";
+
 import { ZodError } from "zod";
 import { AppError } from "./errors.js";
+import {
+  emitOperationalLog,
+  enterRequestTrace,
+  type OperationalLogFields,
+} from "./observability/operational-logger.js";
+
 import type { ClinicalGateway } from "./ports/clinical-gateway.js";
 import type { DiagnosisDraftRepository } from "./ports/diagnosis-draft-repository.js";
 import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
@@ -20,7 +31,9 @@ const SERVICE_VERSION = "0.2.0";
 const CORRELATION_ID_PATTERN = /^[A-Za-z0-9._:-]{1,128}$/;
 
 export interface BuildAppOptions {
-  logger?: boolean;
+  logger?: FastifyServerOptions["logger"];
+  environment?: string;
+
   clinicalGateway?: ClinicalGateway;
   encounterNoteRepository?: EncounterNoteRepository;
   diagnosisDraftRepository?: DiagnosisDraftRepository;
@@ -39,10 +52,92 @@ function requestIdFromHeader(header: string | string[] | undefined): string {
 }
 
 export function buildApp(options: BuildAppOptions = {}) {
+  const environment =
+    options.environment ?? process.env.NODE_ENV ?? "development";
+  const requestStartedAt = new WeakMap<object, number>();
+  const responseErrorCodes = new WeakMap<object, string>();
   const app = Fastify({
-    logger: options.logger ?? false,
+    logger: options.logger ?? {
+      level: "info",
+
+      redact: {
+        paths: [
+          "req.headers.authorization",
+          "req.headers.cookie",
+          "req.headers['x-api-key']",
+          "req.headers['idempotency-key']",
+          "res.headers.set-cookie",
+        ],
+        remove: true,
+      },
+    },
+    logController: new LogController({ disableRequestLogging: true }),
     genReqId: (request) =>
       requestIdFromHeader(request.headers["x-correlation-id"]),
+  });
+
+  const loggerAwareGateway = options.clinicalGateway as
+    | (ClinicalGateway & {
+        setOperationalLogger?: (logger: typeof app.log) => void;
+      })
+    | undefined;
+  loggerAwareGateway?.setOperationalLogger?.(app.log);
+
+  function routeFor(request: FastifyRequest): string {
+    return request.routeOptions?.url ?? "unmatched";
+  }
+
+  function requestLogFields(
+    request: FastifyRequest,
+    fields: OperationalLogFields = {},
+  ): OperationalLogFields {
+    return {
+      service: SERVICE_NAME,
+      environment,
+      correlation_id: request.id,
+      request_id: request.id,
+      method: request.method,
+      route: routeFor(request),
+      ...fields,
+    };
+  }
+
+  app.addHook("onRequest", async (request) => {
+    const route = routeFor(request);
+    requestStartedAt.set(request, performance.now());
+    enterRequestTrace({
+      correlationId: request.id,
+      environment,
+      method: request.method,
+      route,
+    });
+    emitOperationalLog(
+      request.log,
+      "info",
+      "http.request.started",
+      requestLogFields(request),
+    );
+  });
+
+  app.addHook("onResponse", async (request, reply) => {
+    const startedAt = requestStartedAt.get(request) ?? performance.now();
+    const durationMs = Math.round((performance.now() - startedAt) * 100) / 100;
+    const errorCode = responseErrorCodes.get(request);
+    const level = reply.statusCode >= 500 ? "error" : "info";
+    const event =
+      reply.statusCode >= 500
+        ? "http.request.failed"
+        : "http.request.completed";
+    emitOperationalLog(
+      request.log,
+      level,
+      event,
+      requestLogFields(request, {
+        status_code: reply.statusCode,
+        duration_ms: durationMs,
+        ...(errorCode ? { error_code: errorCode } : {}),
+      }),
+    );
   });
 
   app.addHook("onSend", async (request, reply, payload) => {
@@ -50,8 +145,21 @@ export function buildApp(options: BuildAppOptions = {}) {
     return payload;
   });
 
+  app.setNotFoundHandler(async (request, reply) => {
+    responseErrorCodes.set(request, "ROUTE_NOT_FOUND");
+    await reply.status(404).send({
+      error: {
+        code: "ROUTE_NOT_FOUND",
+        message: "未找到请求的服务路径。",
+        correlationId: request.id,
+        retryable: false,
+      },
+    });
+  });
+
   app.setErrorHandler(async (error, request, reply) => {
     if (error instanceof ZodError) {
+      responseErrorCodes.set(request, "VALIDATION_ERROR");
       await reply.status(400).send({
         error: {
           code: "VALIDATION_ERROR",
@@ -64,10 +172,17 @@ export function buildApp(options: BuildAppOptions = {}) {
     }
 
     if (error instanceof AppError) {
-      request.log.warn(
-        { correlationId: request.id, errorCode: error.code },
-        "Handled application error",
+      responseErrorCodes.set(request, error.code);
+      emitOperationalLog(
+        request.log,
+        error.statusCode >= 500 ? "error" : "warn",
+        "http.request.handled_error",
+        requestLogFields(request, {
+          status_code: error.statusCode,
+          error_code: error.code,
+        }),
       );
+
       await reply.status(error.statusCode).send({
         error: {
           code: error.code,
@@ -81,15 +196,18 @@ export function buildApp(options: BuildAppOptions = {}) {
 
     const unexpectedError =
       error instanceof Error ? error : new Error("Unknown request error");
-    request.log.error(
-      {
-        correlationId: request.id,
-        errorName: unexpectedError.name,
-        errorMessage: unexpectedError.message,
-        stack: unexpectedError.stack,
-      },
-      "Unhandled request error",
+    responseErrorCodes.set(request, "INTERNAL_ERROR");
+    emitOperationalLog(
+      request.log,
+      "error",
+      "http.request.unexpected_error",
+      requestLogFields(request, {
+        status_code: 500,
+        error_code: "INTERNAL_ERROR",
+        operation: unexpectedError.name,
+      }),
     );
+
     await reply.status(500).send({
       error: {
         code: "INTERNAL_ERROR",

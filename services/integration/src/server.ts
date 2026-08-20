@@ -36,6 +36,7 @@ const constructionNoteDependencies =
         const database = new PostgresSqlDatabase(pool);
         return {
           pool,
+          database,
           encounterNoteRepository: new PostgresEncounterNoteRepository(
             database,
           ),
@@ -58,7 +59,6 @@ const constructionNoteDependencies =
     : undefined;
 
 const app = buildApp({
-  logger: true,
   ...(clinicalGateway ? { clinicalGateway } : {}),
   ...(constructionNoteDependencies
     ? {
@@ -77,6 +77,7 @@ const app = buildApp({
 });
 
 if (constructionNoteDependencies) {
+  constructionNoteDependencies.database.setOperationalLogger(app.log);
   app.addHook("onClose", async () => {
     await constructionNoteDependencies.pool.end();
   });

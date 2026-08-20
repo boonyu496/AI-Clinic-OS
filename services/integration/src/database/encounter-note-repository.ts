@@ -1,10 +1,17 @@
 import { createHash, randomUUID } from "node:crypto";
-import type { Pool } from "pg";
+import type { Pool, PoolClient } from "pg";
+
 import type {
   EncounterNoteDraft,
   NoteDraftInput,
 } from "../domain/clinical-note.js";
 import { AppError } from "../errors.js";
+import {
+  currentRequestTrace,
+  emitOperationalLog,
+  type OperationalLogger,
+} from "../observability/operational-logger.js";
+
 import type {
   EncounterNoteRepository,
   FindEncounterDraftSummariesInput,
@@ -115,33 +122,98 @@ function toDraft(row: EncounterNoteRow): EncounterNoteDraft {
 }
 
 export class PostgresSqlDatabase implements TransactionalSqlExecutor {
-  constructor(private readonly pool: Pool) {}
+  private logger: OperationalLogger | undefined;
+
+  constructor(
+    private readonly pool: Pool,
+    logger?: OperationalLogger,
+  ) {
+    this.logger = logger;
+  }
+
+  setOperationalLogger(logger: OperationalLogger): void {
+    this.logger = logger;
+  }
+
+  private databaseFailure(
+    operation: "connect" | "query" | "transaction",
+  ): void {
+    if (!this.logger) return;
+    const trace = currentRequestTrace();
+    emitOperationalLog(this.logger, "error", "database.operation.failed", {
+      service: "clinic-integration",
+      environment: process.env.NODE_ENV ?? "development",
+      operation,
+      error_code: "DATABASE_OPERATION_FAILED",
+      ...(trace
+        ? {
+            correlation_id: trace.correlationId,
+            request_id: trace.correlationId,
+            method: trace.method,
+            route: trace.route,
+            ...(trace.tenantId ? { tenant_id: trace.tenantId } : {}),
+            ...(trace.clinicId ? { clinic_id: trace.clinicId } : {}),
+          }
+        : {}),
+    });
+  }
 
   async query<Row>(
     text: string,
     values: readonly unknown[],
   ): Promise<{ rows: Row[] }> {
-    const result = await this.pool.query(text, [...values]);
-    return result as unknown as { rows: Row[] };
+    try {
+      const result = await this.pool.query(text, [...values]);
+      return result as unknown as { rows: Row[] };
+    } catch (error) {
+      this.databaseFailure("query");
+      throw error;
+    }
   }
 
   async transaction<T>(
     work: (transaction: SqlExecutor) => Promise<T>,
   ): Promise<T> {
-    const client = await this.pool.connect();
+    let client: PoolClient;
     try {
-      await client.query("BEGIN");
+      client = await this.pool.connect();
+    } catch (error) {
+      this.databaseFailure("connect");
+      throw error;
+    }
+
+    try {
+      try {
+        await client.query("BEGIN");
+      } catch (error) {
+        this.databaseFailure("transaction");
+        throw error;
+      }
       const transaction: SqlExecutor = {
         query: async <Row>(text: string, values: readonly unknown[]) => {
-          const result = await client.query(text, [...values]);
-          return result as unknown as { rows: Row[] };
+          try {
+            const result = await client.query(text, [...values]);
+            return result as unknown as { rows: Row[] };
+          } catch (error) {
+            this.databaseFailure("query");
+            throw error;
+          }
         },
       };
       const result = await work(transaction);
-      await client.query("COMMIT");
+      try {
+        await client.query("COMMIT");
+      } catch (error) {
+        this.databaseFailure("transaction");
+        throw error;
+      }
       return result;
     } catch (error) {
-      await client.query("ROLLBACK");
+      try {
+        await client.query("ROLLBACK");
+      } catch {
+        this.databaseFailure("transaction");
+      }
       throw error;
     } finally {
       client.release();

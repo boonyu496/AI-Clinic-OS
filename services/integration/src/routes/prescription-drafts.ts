@@ -14,6 +14,13 @@ import {
   requestContextSchema,
 } from "../domain/patient.js";
 import { AppError } from "../errors.js";
+import {
+  currentRequestTrace,
+  emitOperationalLog,
+  enterRequestTrace,
+  referenceHash,
+} from "../observability/operational-logger.js";
+
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
 import type { PrescriptionDraftRepository } from "../ports/prescription-draft-repository.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
@@ -29,10 +36,24 @@ function firstHeader(value: string | string[] | undefined): string | undefined {
 }
 
 function requestContext(request: FastifyRequest) {
-  return requestContextSchema.parse({
+  const context = requestContextSchema.parse({
     tenantId: firstHeader(request.headers["x-tenant-id"]),
     clinicId: firstHeader(request.headers["x-clinic-id"]),
   });
+  const existingTrace = currentRequestTrace();
+  enterRequestTrace({
+    correlationId: request.id,
+    ...(existingTrace?.environment
+      ? { environment: existingTrace.environment }
+      : {}),
+    method: request.method,
+    route:
+      request.routeOptions?.url ??
+      "/v1/encounters/:encounterId/prescription-draft",
+    tenantId: context.tenantId,
+    clinicId: context.clinicId,
+  });
+  return context;
 }
 
 function encounterId(request: FastifyRequest): string {
@@ -124,6 +145,66 @@ function responseFor(draft: PrescriptionDraft | undefined) {
   };
 }
 
+function emitSafetyEvaluation(
+  request: FastifyRequest,
+  input: {
+    context: { tenantId: string; clinicId: string };
+    actorId: string;
+    role: string;
+    encounterId: string;
+    patientId: string;
+    safety: PrescriptionSafetyResult;
+  },
+): void {
+  emitOperationalLog(request.log, "info", "prescription_safety.evaluated", {
+    service: "clinic-integration",
+    environment: process.env.NODE_ENV ?? "development",
+    correlation_id: request.id,
+    request_id: request.id,
+    method: request.method,
+    route:
+      request.routeOptions?.url ??
+      "/v1/encounters/:encounterId/prescription-draft",
+    tenant_id: input.context.tenantId,
+    clinic_id: input.context.clinicId,
+    actor_id: input.actorId,
+    role: input.role,
+    encounter_ref_hash: referenceHash(input.encounterId),
+    patient_ref_hash: referenceHash(input.patientId),
+    blocking_count: input.safety.blockingFindings.length,
+    warning_count: input.safety.warnings.length,
+    not_available_count: input.safety.notAvailableChecks.length,
+  });
+}
+
+function prescriptionLogFields(
+  request: FastifyRequest,
+  input: {
+    context: { tenantId: string; clinicId: string };
+    actorId: string;
+    role: string;
+    encounterId: string;
+    patientId: string;
+  },
+) {
+  return {
+    service: "clinic-integration",
+    environment: process.env.NODE_ENV ?? "development",
+    correlation_id: request.id,
+    request_id: request.id,
+    method: request.method,
+    route:
+      request.routeOptions?.url ??
+      "/v1/encounters/:encounterId/prescription-draft",
+    tenant_id: input.context.tenantId,
+    clinic_id: input.context.clinicId,
+    actor_id: input.actorId,
+    role: input.role,
+    encounter_ref_hash: referenceHash(input.encounterId),
+    patient_ref_hash: referenceHash(input.patientId),
+  };
+}
+
 /**
  * This route family manages working-layer drafts only. No endpoint in this module
  * signs or writes a FHIR MedicationRequest, authorizes dispensing, or touches inventory.
@@ -165,8 +246,23 @@ export function registerPrescriptionDraftRoutes(
       actorId: principal.id,
       correlationId: request.id,
     });
+    const response = responseFor(prescription);
+    const logInput = {
+      context,
+      actorId: principal.id,
+      role: "CLINICIAN",
+      encounterId: currentEncounter.id,
+      patientId: currentEncounter.patientId,
+    };
+    emitOperationalLog(
+      request.log,
+      "info",
+      "prescription_draft.load.completed",
+      prescriptionLogFields(request, logInput),
+    );
+    emitSafetyEvaluation(request, { ...logInput, safety: response.safety });
 
-    return { data: responseFor(prescription), correlationId: request.id };
+    return { data: response, correlationId: request.id };
   });
 
   app.put("/v1/encounters/:encounterId/prescription-draft", async (request) => {
@@ -196,16 +292,48 @@ export function registerPrescriptionDraftRoutes(
       currentEncounterId,
     );
     const draft = prescriptionDraftInputSchema.parse(request.body);
-    const prescription = await repository.saveDraft({
+    const logInput = {
       context,
+      actorId: principal.id,
+      role: "CLINICIAN",
       encounterId: currentEncounter.id,
       patientId: currentEncounter.patientId,
-      authorId: principal.id,
-      idempotencyKey: idempotencyKey(request),
-      draft,
-      correlationId: request.id,
-    });
+    };
+    let prescription: PrescriptionDraft;
+    try {
+      prescription = await repository.saveDraft({
+        context,
+        encounterId: currentEncounter.id,
+        patientId: currentEncounter.patientId,
+        authorId: principal.id,
+        idempotencyKey: idempotencyKey(request),
+        draft,
+        correlationId: request.id,
+      });
+    } catch (error) {
+      const code =
+        error instanceof AppError
+          ? error.code
+          : "PRESCRIPTION_DRAFT_SAVE_FAILED";
+      emitOperationalLog(
+        request.log,
+        "warn",
+        code === "PRESCRIPTION_DRAFT_VERSION_CONFLICT"
+          ? "prescription_draft.save.conflict"
+          : "prescription_draft.save.failed",
+        { ...prescriptionLogFields(request, logInput), error_code: code },
+      );
+      throw error;
+    }
+    const response = responseFor(prescription);
+    emitOperationalLog(
+      request.log,
+      "info",
+      "prescription_draft.save.completed",
+      prescriptionLogFields(request, logInput),
+    );
+    emitSafetyEvaluation(request, { ...logInput, safety: response.safety });
 
-    return { data: responseFor(prescription), correlationId: request.id };
+    return { data: response, correlationId: request.id };
   });
 }

@@ -186,6 +186,7 @@ interface ApiErrorPayload {
   error?: {
     code?: string;
     message?: string;
+    correlationId?: string;
   };
 }
 
@@ -196,6 +197,7 @@ export class ClinicApiError extends Error {
   constructor(
     readonly code: string,
     message: string,
+    readonly correlationId?: string,
   ) {
     super(message);
     this.name = "ClinicApiError";
@@ -220,6 +222,9 @@ async function apiRequest<T>(
     throw new ClinicApiError(
       payload.error?.code ?? "REQUEST_FAILED",
       payload.error?.message ?? "请求未完成，请稍后重试。",
+      payload.error?.correlationId ??
+        response.headers?.get?.("x-correlation-id") ??
+        undefined,
     );
   }
 
