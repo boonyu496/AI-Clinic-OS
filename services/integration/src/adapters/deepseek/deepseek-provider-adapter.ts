@@ -9,7 +9,7 @@ import {
   type GeneratedStructuredAiDraft,
 } from "../../ports/ai-provider.js";
 
-const SYSTEM_PROMPT = `You are a clinical note fact-organizing assistant for synthetic test data only. Return exactly one JSON object with schemaVersion "ai-note-draft-v1", subjective, objective, and limitations. Only restate facts explicitly provided in the input. Use null when a fact is not provided. Do not diagnose, assess, prescribe, mention medications, doses, treatment, plan, recommendation, or risk score. Do not add any field beyond the required schema.`;
+const SYSTEM_PROMPT = `You are a clinical note fact-organizing assistant for synthetic test data only. Return exactly one JSON object and no markdown. The exact allowed keys are schemaVersion, subjective, objective, and limitations. schemaVersion must be the string "ai-note-draft-v1". subjective must be one plain JSON string or null, never an object or array. objective must be one plain JSON string or null, never an object or array. limitations must be an array of short plain strings. Only restate facts explicitly provided in the input. Use null when a fact is not provided; for example, if no examination is supplied, set objective to null. Do not diagnose, assess, prescribe, mention medications, doses, treatment, plan, recommendation, or risk score. Do not add any field beyond the required schema.`;
 
 interface DeepSeekChoice {
   finish_reason?: string | null;

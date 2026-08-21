@@ -1,0 +1,177 @@
+Output format is unaligned.
+Field separator is "|".
+[tables]
+tablename
+ai_audit_event
+ai_draft
+ai_review_event
+ai_run
+clinical_audit_event
+drug_catalog_item
+encounter_note_draft
+integration_id_mapping
+inventory_status_snapshot
+workspace_access_audit_event
+[ai_columns]
+?column?
+ai_audit_event.id|character varying|NO
+ai_audit_event.tenant_id|character varying|NO
+ai_audit_event.clinic_id|character varying|NO
+ai_audit_event.patient_id|character varying|NO
+ai_audit_event.encounter_id|character varying|NO
+ai_audit_event.actor_id|character varying|YES
+ai_audit_event.actor_role|character varying|YES
+ai_audit_event.action|character varying|NO
+ai_audit_event.result|character varying|NO
+ai_audit_event.ai_run_id|character varying|YES
+ai_audit_event.ai_draft_id|character varying|YES
+ai_audit_event.correlation_id|character varying|NO
+ai_audit_event.metadata_hash|character varying|YES
+ai_audit_event.occurred_at|timestamp with time zone|NO
+ai_draft.id|character varying|NO
+ai_draft.ai_run_id|character varying|NO
+ai_draft.tenant_id|character varying|NO
+ai_draft.clinic_id|character varying|NO
+ai_draft.patient_id|character varying|NO
+ai_draft.encounter_id|character varying|NO
+ai_draft.doctor_id|character varying|NO
+ai_draft.version|integer|NO
+ai_draft.schema_version|character varying|NO
+ai_draft.candidate_json|jsonb|NO
+ai_draft.candidate_hash|character varying|NO
+ai_draft.source|character varying|NO
+ai_draft.created_at|timestamp with time zone|NO
+ai_review_event.id|character varying|NO
+ai_review_event.ai_draft_id|character varying|NO
+ai_review_event.tenant_id|character varying|NO
+ai_review_event.clinic_id|character varying|NO
+ai_review_event.patient_id|character varying|NO
+ai_review_event.encounter_id|character varying|NO
+ai_review_event.actor_id|character varying|NO
+ai_review_event.actor_role|character varying|NO
+ai_review_event.action|character varying|NO
+ai_review_event.reason_code|character varying|YES
+ai_review_event.before_hash|character varying|NO
+ai_review_event.after_hash|character varying|YES
+ai_review_event.resulting_note_id|character varying|YES
+ai_review_event.resulting_note_version|integer|YES
+ai_review_event.resulting_note_hash|character varying|YES
+ai_review_event.correlation_id|character varying|NO
+ai_review_event.idempotency_key_hash|character varying|NO
+ai_review_event.created_at|timestamp with time zone|NO
+ai_run.id|character varying|NO
+ai_run.tenant_id|character varying|NO
+ai_run.clinic_id|character varying|NO
+ai_run.patient_id|character varying|NO
+ai_run.encounter_id|character varying|NO
+ai_run.doctor_id|character varying|NO
+ai_run.provider|character varying|NO
+ai_run.model|character varying|NO
+ai_run.prompt_version|character varying|NO
+ai_run.request_hash|character varying|NO
+ai_run.response_hash|character varying|YES
+ai_run.status|character varying|NO
+ai_run.error_code|character varying|YES
+ai_run.correlation_id|character varying|NO
+ai_run.idempotency_key_hash|character varying|NO
+ai_run.latency_ms|integer|YES
+ai_run.created_at|timestamp with time zone|NO
+ai_run.completed_at|timestamp with time zone|YES
+[constraints]
+?column?
+ai_audit_event|ai_audit_event_ai_draft_id_fkey|f|FOREIGN KEY (ai_draft_id) REFERENCES ai_draft(id)
+ai_audit_event|ai_audit_event_ai_run_id_fkey|f|FOREIGN KEY (ai_run_id) REFERENCES ai_run(id)
+ai_audit_event|ai_audit_event_pkey|p|PRIMARY KEY (id)
+ai_draft|ai_draft_ai_run_id_fkey|f|FOREIGN KEY (ai_run_id) REFERENCES ai_run(id)
+ai_draft|ai_draft_ai_run_id_key|u|UNIQUE (ai_run_id)
+ai_draft|ai_draft_pkey|p|PRIMARY KEY (id)
+ai_draft|ai_draft_source_check|c|CHECK (((source)::text = 'DEEPSEEK'::text))
+ai_draft|ai_draft_version_check|c|CHECK ((version = 1))
+ai_review_event|ai_review_event_action_check|c|CHECK (((action)::text = ANY ((ARRAY['ACCEPTED'::character varying, 'MODIFIED'::character varying, 'REJECTED'::character varying, 'APPLIED_TO_NOTE_DRAFT'::character varying])::text[])))
+ai_review_event|ai_review_event_actor_role_check|c|CHECK (((actor_role)::text = 'DOCTOR'::text))
+ai_review_event|ai_review_event_ai_draft_id_fkey|f|FOREIGN KEY (ai_draft_id) REFERENCES ai_draft(id)
+ai_review_event|ai_review_event_pkey|p|PRIMARY KEY (id)
+ai_run|ai_run_pkey|p|PRIMARY KEY (id)
+ai_run|ai_run_provider_check|c|CHECK (((provider)::text = 'deepseek'::text))
+ai_run|ai_run_status_check|c|CHECK (((status)::text = ANY ((ARRAY['PENDING'::character varying, 'SUCCEEDED'::character varying, 'FAILED'::character varying, 'TIMEOUT'::character varying, 'RATE_LIMITED'::character varying, 'INVALID_OUTPUT'::character varying])::text[])))
+clinical_audit_event|clinical_audit_event_note_id_fkey|f|FOREIGN KEY (note_id) REFERENCES encounter_note_draft(id)
+clinical_audit_event|clinical_audit_event_pkey|p|PRIMARY KEY (id)
+drug_catalog_item|drug_catalog_item_pkey|p|PRIMARY KEY (id)
+drug_catalog_item|drug_catalog_item_source_system_check|c|CHECK (((source_system)::text = 'LOCAL_MVP'::text))
+drug_catalog_item|drug_catalog_item_status_check|c|CHECK (((status)::text = ANY ((ARRAY['ACTIVE'::character varying, 'INACTIVE'::character varying, 'ARCHIVED'::character varying])::text[])))
+encounter_note_draft|encounter_note_draft_has_content|c|CHECK (((subjective IS NOT NULL) OR (objective IS NOT NULL) OR (assessment IS NOT NULL) OR (plan IS NOT NULL)))
+encounter_note_draft|encounter_note_draft_pkey|p|PRIMARY KEY (id)
+encounter_note_draft|encounter_note_draft_scope_encounter_unique|u|UNIQUE (tenant_id, clinic_id, encounter_id)
+encounter_note_draft|encounter_note_draft_scope_idempotency_unique|u|UNIQUE (tenant_id, clinic_id, idempotency_key_hash)
+encounter_note_draft|encounter_note_draft_status_check|c|CHECK (((status)::text = 'draft'::text))
+encounter_note_draft|encounter_note_draft_version_check|c|CHECK ((version >= 1))
+integration_id_mapping|integration_id_mapping_pkey|p|PRIMARY KEY (id)
+integration_id_mapping|integration_id_mapping_source_unique|u|UNIQUE (tenant_id, clinic_id, resource_type, source_system, source_id, target_system)
+integration_id_mapping|integration_id_mapping_sync_status_check|c|CHECK (((sync_status)::text = ANY ((ARRAY['PENDING'::character varying, 'PROCESSING'::character varying, 'SUCCEEDED'::character varying, 'RETRY_SCHEDULED'::character varying, 'DEAD_LETTER'::character varying, 'MANUAL_REVIEW'::character varying])::text[])))
+integration_id_mapping|integration_id_mapping_target_unique|u|UNIQUE (tenant_id, clinic_id, resource_type, target_system, target_id, source_system)
+integration_id_mapping|integration_id_mapping_version_check|c|CHECK ((version > 0))
+inventory_status_snapshot|inventory_status_snapshot_drug_catalog_item_id_fkey|f|FOREIGN KEY (drug_catalog_item_id) REFERENCES drug_catalog_item(id)
+inventory_status_snapshot|inventory_status_snapshot_pkey|p|PRIMARY KEY (id)
+inventory_status_snapshot|inventory_status_snapshot_reported_status_check|c|CHECK (((reported_status)::text = ANY ((ARRAY['IN_STOCK'::character varying, 'OUT_OF_STOCK'::character varying])::text[])))
+inventory_status_snapshot|inventory_status_snapshot_scope_drug_source_unique|u|UNIQUE (tenant_id, clinic_id, drug_catalog_item_id, source_system)
+inventory_status_snapshot|inventory_status_snapshot_source_system_check|c|CHECK (((source_system)::text = 'LOCAL_MVP_STATUS'::text))
+inventory_status_snapshot|inventory_status_snapshot_validity_check|c|CHECK ((valid_until > source_updated_at))
+workspace_access_audit_event|workspace_access_audit_event_pkey|p|PRIMARY KEY (id)
+[indexes]
+?column?
+ai_audit_event|ai_audit_event_pkey|CREATE UNIQUE INDEX ai_audit_event_pkey ON public.ai_audit_event USING btree (id)
+ai_audit_event|ai_audit_event_scope_idx|CREATE INDEX ai_audit_event_scope_idx ON public.ai_audit_event USING btree (tenant_id, clinic_id, patient_id, encounter_id, occurred_at DESC)
+ai_draft|ai_draft_ai_run_id_key|CREATE UNIQUE INDEX ai_draft_ai_run_id_key ON public.ai_draft USING btree (ai_run_id)
+ai_draft|ai_draft_encounter_scope_idx|CREATE INDEX ai_draft_encounter_scope_idx ON public.ai_draft USING btree (tenant_id, clinic_id, patient_id, encounter_id, created_at DESC)
+ai_draft|ai_draft_pkey|CREATE UNIQUE INDEX ai_draft_pkey ON public.ai_draft USING btree (id)
+ai_review_event|ai_review_application_uniq|CREATE UNIQUE INDEX ai_review_application_uniq ON public.ai_review_event USING btree (ai_draft_id) WHERE ((action)::text = 'APPLIED_TO_NOTE_DRAFT'::text)
+ai_review_event|ai_review_event_pkey|CREATE UNIQUE INDEX ai_review_event_pkey ON public.ai_review_event USING btree (id)
+ai_review_event|ai_review_idempotency_scope_uniq|CREATE UNIQUE INDEX ai_review_idempotency_scope_uniq ON public.ai_review_event USING btree (tenant_id, clinic_id, ai_draft_id, idempotency_key_hash)
+ai_review_event|ai_review_terminal_uniq|CREATE UNIQUE INDEX ai_review_terminal_uniq ON public.ai_review_event USING btree (ai_draft_id) WHERE ((action)::text = ANY ((ARRAY['ACCEPTED'::character varying, 'MODIFIED'::character varying, 'REJECTED'::character varying])::text[]))
+ai_run|ai_run_encounter_scope_idx|CREATE INDEX ai_run_encounter_scope_idx ON public.ai_run USING btree (tenant_id, clinic_id, patient_id, encounter_id, created_at DESC)
+ai_run|ai_run_idempotency_scope_uniq|CREATE UNIQUE INDEX ai_run_idempotency_scope_uniq ON public.ai_run USING btree (tenant_id, clinic_id, idempotency_key_hash)
+ai_run|ai_run_pkey|CREATE UNIQUE INDEX ai_run_pkey ON public.ai_run USING btree (id)
+clinical_audit_event|clinical_audit_event_pkey|CREATE UNIQUE INDEX clinical_audit_event_pkey ON public.clinical_audit_event USING btree (id)
+clinical_audit_event|clinical_audit_event_scope_encounter_idx|CREATE INDEX clinical_audit_event_scope_encounter_idx ON public.clinical_audit_event USING btree (tenant_id, clinic_id, encounter_id, created_at DESC)
+drug_catalog_item|drug_catalog_item_pkey|CREATE UNIQUE INDEX drug_catalog_item_pkey ON public.drug_catalog_item USING btree (id)
+drug_catalog_item|drug_catalog_item_scope_status_name_idx|CREATE INDEX drug_catalog_item_scope_status_name_idx ON public.drug_catalog_item USING btree (tenant_id, clinic_id, status, name, id)
+encounter_note_draft|encounter_note_draft_pkey|CREATE UNIQUE INDEX encounter_note_draft_pkey ON public.encounter_note_draft USING btree (id)
+encounter_note_draft|encounter_note_draft_scope_encounter_unique|CREATE UNIQUE INDEX encounter_note_draft_scope_encounter_unique ON public.encounter_note_draft USING btree (tenant_id, clinic_id, encounter_id)
+encounter_note_draft|encounter_note_draft_scope_idempotency_unique|CREATE UNIQUE INDEX encounter_note_draft_scope_idempotency_unique ON public.encounter_note_draft USING btree (tenant_id, clinic_id, idempotency_key_hash)
+encounter_note_draft|encounter_note_draft_scope_patient_idx|CREATE INDEX encounter_note_draft_scope_patient_idx ON public.encounter_note_draft USING btree (tenant_id, clinic_id, patient_id)
+integration_id_mapping|integration_id_mapping_pkey|CREATE UNIQUE INDEX integration_id_mapping_pkey ON public.integration_id_mapping USING btree (id)
+integration_id_mapping|integration_id_mapping_source_unique|CREATE UNIQUE INDEX integration_id_mapping_source_unique ON public.integration_id_mapping USING btree (tenant_id, clinic_id, resource_type, source_system, source_id, target_system)
+integration_id_mapping|integration_id_mapping_sync_status_idx|CREATE INDEX integration_id_mapping_sync_status_idx ON public.integration_id_mapping USING btree (sync_status, updated_at)
+integration_id_mapping|integration_id_mapping_target_lookup_idx|CREATE INDEX integration_id_mapping_target_lookup_idx ON public.integration_id_mapping USING btree (tenant_id, clinic_id, resource_type, target_system, target_id)
+integration_id_mapping|integration_id_mapping_target_unique|CREATE UNIQUE INDEX integration_id_mapping_target_unique ON public.integration_id_mapping USING btree (tenant_id, clinic_id, resource_type, target_system, target_id, source_system)
+inventory_status_snapshot|inventory_status_snapshot_pkey|CREATE UNIQUE INDEX inventory_status_snapshot_pkey ON public.inventory_status_snapshot USING btree (id)
+inventory_status_snapshot|inventory_status_snapshot_scope_drug_idx|CREATE INDEX inventory_status_snapshot_scope_drug_idx ON public.inventory_status_snapshot USING btree (tenant_id, clinic_id, drug_catalog_item_id)
+inventory_status_snapshot|inventory_status_snapshot_scope_drug_source_unique|CREATE UNIQUE INDEX inventory_status_snapshot_scope_drug_source_unique ON public.inventory_status_snapshot USING btree (tenant_id, clinic_id, drug_catalog_item_id, source_system)
+workspace_access_audit_event|workspace_access_audit_event_pkey|CREATE UNIQUE INDEX workspace_access_audit_event_pkey ON public.workspace_access_audit_event USING btree (id)
+workspace_access_audit_event|workspace_access_audit_scope_patient_idx|CREATE INDEX workspace_access_audit_scope_patient_idx ON public.workspace_access_audit_event USING btree (tenant_id, clinic_id, patient_id, created_at DESC)
+[foreign_keys]
+?column?
+ai_audit_event|ai_audit_event_ai_draft_id_fkey|FOREIGN KEY (ai_draft_id) REFERENCES ai_draft(id)
+ai_audit_event|ai_audit_event_ai_run_id_fkey|FOREIGN KEY (ai_run_id) REFERENCES ai_run(id)
+ai_draft|ai_draft_ai_run_id_fkey|FOREIGN KEY (ai_run_id) REFERENCES ai_run(id)
+ai_review_event|ai_review_event_ai_draft_id_fkey|FOREIGN KEY (ai_draft_id) REFERENCES ai_draft(id)
+clinical_audit_event|clinical_audit_event_note_id_fkey|FOREIGN KEY (note_id) REFERENCES encounter_note_draft(id)
+inventory_status_snapshot|inventory_status_snapshot_drug_catalog_item_id_fkey|FOREIGN KEY (drug_catalog_item_id) REFERENCES drug_catalog_item(id)
+[tenant_clinic_scope]
+?column?
+ai_audit_event|tenant_id=NOT_NULL|clinic_id=NOT_NULL
+ai_draft|tenant_id=NOT_NULL|clinic_id=NOT_NULL
+ai_review_event|tenant_id=NOT_NULL|clinic_id=NOT_NULL
+ai_run|tenant_id=NOT_NULL|clinic_id=NOT_NULL
+clinical_audit_event|tenant_id=NOT_NULL|clinic_id=NOT_NULL
+drug_catalog_item|tenant_id=NOT_NULL|clinic_id=NOT_NULL
+encounter_note_draft|tenant_id=NOT_NULL|clinic_id=NOT_NULL
+integration_id_mapping|tenant_id=NOT_NULL|clinic_id=NOT_NULL
+inventory_status_snapshot|tenant_id=NOT_NULL|clinic_id=NOT_NULL
+workspace_access_audit_event|tenant_id=NOT_NULL|clinic_id=NOT_NULL
+psql:/tmp/wp_mvp_04a_migration_behavior_validation.sql:94: NOTICE:  PASS ai_run insert under scoped identifiers
+psql:/tmp/wp_mvp_04a_migration_behavior_validation.sql:94: NOTICE:  PASS ai_run scoped idempotency unique constraint
+psql:/tmp/wp_mvp_04a_migration_behavior_validation.sql:94: NOTICE:  PASS ai_run tenant scope non-null constraint
+psql:/tmp/wp_mvp_04a_migration_behavior_validation.sql:94: NOTICE:  PASS ai_draft foreign key constraint
+psql:/tmp/wp_mvp_04a_migration_behavior_validation.sql:94: NOTICE:  PASS ai_review_event single terminal review constraint
+DO

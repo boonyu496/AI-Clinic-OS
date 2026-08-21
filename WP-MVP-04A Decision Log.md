@@ -25,3 +25,10 @@ Doctor Workspace 展示独立的“AI 病历整理候选”区域和明确的“
 ## 后果
 
 该设计有意限制产品价值：它不是生产临床 AI，也没有患者真实数据、知识检索、多模型、Prompt 管理、完整审批或生产 IAM。其价值在于提供一个可审查的真实 Provider 技术闭环，并将安全边界、失败降级、权限和审计留在首要位置。未来任何扩大数据类别、模型能力、患者外发或正式记录写入的变更都必须通过新的 ADR 和独立批准。
+
+
+## Runtime Validation Closure Decision（2026-08-21）
+
+在一次真实 DeepSeek 合成调用中，模型返回了嵌套的 `subjective` 对象。现有严格 Schema 正确拒绝了该响应，未创建可用候选或触发任何临床写入。决策是不接受对象/数组兼容映射，也不放宽白名单，而是将服务端提示细化为：`subjective` 与 `objective` 只能为单个平面 JSON string 或 `null`，`limitations` 只能为短字符串数组；同时仅将缺失的允许字段规范化为 `null`。这一决定保持审计可读性、临床候选的最小结构与禁止字段防线，并已经通过真实 Provider 复验和新增回归测试。
+
+事务审查确认，当前显式 Apply 端点不具备跨 Note Draft 和 AI working layer 的全有或全无语义。现有实现保持“医生提交确认字段、AI 不能自动写病历”的临床安全边界，因此本次不借运行验证名义重构路由或仓储。决策是将其作为独立、经批准的最小 follow-up：引入单一共享事务的 Apply Port，并以真实 PostgreSQL 失败恢复测试验证。此前不得把工作包标记为 `E2E-VERIFIED` 或 `PRODUCTION-READY`。

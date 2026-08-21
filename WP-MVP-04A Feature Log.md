@@ -28,4 +28,16 @@
 
 ## 已验证证据
 
-新增 Adapter、应用服务与路由的 13 个定向自动化测试均已通过；UI 的 AI 候选审核与显式应用测试已单独通过。Integration 与 Doctor Web 的 TypeScript `--noEmit` 类型检查也已通过。真实 DeepSeek 运行时验证仍取决于受控 `DEEPSEEK_API_KEY` 的实际注入，不能在缺少密钥时宣称已完成。
+新增 Adapter、应用服务与路由的 13 个定向自动化测试均已通过；UI 的 AI 候选审核与显式应用测试已单独通过。Integration 与 Doctor Web 的 TypeScript `--noEmit` 类型检查也已通过。
+
+### Runtime Validation Closure（2026-08-21）
+
+| 运行验证 | 结果 | 说明 |
+|---|---|---|
+| 真实 DeepSeek 合成调用 | **通过** | 临时服务端子进程注入 Key 后，`DeepSeekProviderAdapter` 对 `deepseek-chat` 的真实调用通过 JSON、禁止字段和候选 Schema 检验；未使用真实患者数据。 |
+| Provider 兼容性修复 | **已实施并回归通过** | 真实模型曾省略 null 字段并输出嵌套候选；系统先安全拒绝，随后强化平面 JSON 提示并将省略的 null 字段规范化为 `null`，未扩大允许字段。 |
+| 空 PostgreSQL 迁移 | **通过** | PostgreSQL 16 空库依次执行 0001–0006，AI 表、scope、唯一索引、外键与单一终态审核约束均有归档证据。 |
+| 完整 Integration 回归 | **通过** | 清理临时真实调用用例后，完整 Vitest 为 27 个文件 / 138 项测试通过。 |
+| 单事务 Apply | **未通过；已确认为架构缺口** | Note Draft 保存与 AI application event/audit 仍为两个独立事务；详见 Runtime Validation Report 与 TD-04A-04。 |
+
+完整证据见 [`WP-MVP-04A Runtime Validation Report.md`](./WP-MVP-04A%20Runtime%20Validation%20Report.md) 和 [`WP-MVP-04A Fresh PostgreSQL Migration Evidence.txt`](./WP-MVP-04A%20Fresh%20PostgreSQL%20Migration%20Evidence.txt)。

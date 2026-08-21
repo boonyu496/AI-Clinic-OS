@@ -6,8 +6,11 @@ const clinicalText = (name: string) =>
 export const aiDraftCandidateSchema = z
   .strictObject({
     schemaVersion: z.literal("ai-note-draft-v1"),
-    subjective: clinicalText("主诉与现病史").nullable(),
-    objective: clinicalText("客观检查").nullable(),
+    // Some compliant JSON-object model responses omit fields whose value is
+    // null. Normalize those omissions server-side while preserving strict
+    // rejection of any unapproved field names.
+    subjective: clinicalText("主诉与现病史").nullable().optional().default(null),
+    objective: clinicalText("客观检查").nullable().optional().default(null),
     limitations: z.array(z.string().trim().min(1).max(500)).max(20),
   })
   .refine(

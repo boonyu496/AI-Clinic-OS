@@ -58,6 +58,35 @@ describe("DeepSeekProviderAdapter", () => {
     expect(String(init?.body)).toContain('"response_format":{"type":"json_object"}');
   });
 
+  it("normalizes an omitted null objective field without accepting additional fields", async () => {
+    const adapter = createAdapter(
+      vi.fn<typeof fetch>().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            choices: [
+              {
+                finish_reason: "stop",
+                message: {
+                  content: JSON.stringify({
+                    schemaVersion: "ai-note-draft-v1",
+                    subjective: "Reports dry cough for two days.",
+                    limitations: ["No examination information was provided."],
+                  }),
+                },
+              },
+            ],
+          }),
+          { status: 200 },
+        ),
+      ),
+    );
+
+    const result = await adapter.generateStructuredDraft(request);
+
+    expect(result.candidate.objective).toBeNull();
+    expect(result.candidate.subjective).toBe("Reports dry cough for two days.");
+  });
+
   it("maps provider rate limiting to a retryable provider failure", async () => {
     const adapter = createAdapter(
       vi.fn<typeof fetch>().mockResolvedValue(new Response("", { status: 429 })),

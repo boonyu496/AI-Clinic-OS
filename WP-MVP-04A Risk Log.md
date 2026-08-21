@@ -22,3 +22,15 @@
 ## 停止条件
 
 若发现真实患者内容、任何生产诊所路由、诊疗建议输出、未授权数据访问、AI 自动写入正式记录或 Key 泄露，必须立刻停用 `AI_SYNTHETIC_PROVIDER_ENABLED`、移除 AI 路由运行时依赖、保留审计证据，并通过 forward corrective migration 或独立安全 ADR 处理；不得删除历史记录以掩盖问题。
+
+
+## Runtime Validation Closure Update（2026-08-21）
+
+| 风险变化 | 证据 | 当前状态 |
+|---|---|---|
+| 真实 Provider 未经验证 | 合成、非患者数据下的真实 `deepseek-chat` Adapter 调用已通过 HTTP、完成状态、JSON 解析、禁止字段及候选 Schema 验证。 | **已降低；仅对 synthetic-only Adapter 验证关闭。** 不构成生产或真实患者数据授权。 |
+| 模型输出与严格 Schema 不兼容 | 第一次真实响应返回嵌套主诉对象，系统按 `INVALID_OUTPUT` 安全拒绝；随后强化 prompt 为平面 string/null 契约，并新增省略 null 字段规范化与回归测试。 | **已受控。** 不接受嵌套对象、数组或额外字段；后续模型/Prompt 改动仍必须复测。 |
+| 迁移 SQL 仅在静态审阅中验证 | 在新建 PostgreSQL 16 空库实际执行 0001–0006；验证 AI 表、索引、外键、tenant 非空、scoped idempotency 与终态审核唯一性。 | **已降低。** 生产容量、升级和回滚演练仍不在本次范围。 |
+| AI Apply 与 Note Draft 非原子 | 路由先提交 Note Draft，随后才在独立 AI repository transaction 中写 application review/audit。若第二步失败，会产生无 AI 应用证据的草稿。 | **仍为高优先级开放风险。** 不得声称 E2E/production ready；必须在独立已批准修复中引入共享事务并补失败恢复测试。 |
+
+真实调用使用的临时服务端密钥未写入仓库、报告、数据库或普通日志；验证结束后不再驻留在会话环境中。
