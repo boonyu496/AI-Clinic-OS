@@ -8,6 +8,7 @@ import {
   PostgresSqlDatabase,
 } from "./database/encounter-note-repository.js";
 import { PostgresWorkspaceAccessAuditRepository } from "./database/workspace-access-audit-repository.js";
+import { selectRuntimeResolver } from "./runtime-resolver-selection.js";
 
 const environment = parseEnvironment(process.env);
 const clinicalGateway =
@@ -47,14 +48,28 @@ const constructionNoteDependencies =
       })()
     : undefined;
 
+const runtimeSelection = selectRuntimeResolver({
+  environment,
+  developmentResolverFactory: () => {
+    if (!constructionNoteDependencies) {
+      throw new Error("Development resolver dependencies are unavailable.");
+    }
+    return constructionNoteDependencies.principalResolver;
+  },
+});
+
 const app = buildApp({
   logger: true,
   ...(clinicalGateway ? { clinicalGateway } : {}),
+  runtimeResolverMode: runtimeSelection.mode,
+  protectedTrafficReady: runtimeSelection.protectedTrafficReady,
+  ...(runtimeSelection.principalResolver
+    ? { principalResolver: runtimeSelection.principalResolver }
+    : {}),
   ...(constructionNoteDependencies
     ? {
         encounterNoteRepository:
           constructionNoteDependencies.encounterNoteRepository,
-        principalResolver: constructionNoteDependencies.principalResolver,
         workspaceAccessAuditRepository:
           constructionNoteDependencies.workspaceAccessAuditRepository,
       }

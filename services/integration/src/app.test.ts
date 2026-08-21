@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import type { AuthenticatedPrincipal } from "./domain/authorization.js";
 import type { ClinicalGateway } from "./ports/clinical-gateway.js";
+import type { PrincipalResolver } from "./ports/principal-resolver.js";
 import { buildApp } from "./app.js";
 
 const apps: ReturnType<typeof buildApp>[] = [];
@@ -47,6 +49,24 @@ function createGateway(
   };
 }
 
+function doctorPrincipal(
+  overrides: Partial<AuthenticatedPrincipal> = {},
+): AuthenticatedPrincipal {
+  const scope = { tenantId: "tenant-a", clinicId: "clinic-a" };
+
+  return {
+    id: "doctor-1",
+    roleAssignments: [{ role: "DOCTOR", ...scope, active: true }],
+    clinicMemberships: [{ ...scope, active: true }],
+    clinicalQualifications: [{ type: "PHYSICIAN", ...scope, active: true }],
+    ...overrides,
+  };
+}
+
+const doctor: PrincipalResolver = {
+  resolve: vi.fn().mockResolvedValue(doctorPrincipal()),
+};
+
 afterEach(async () => {
   await Promise.all(apps.splice(0).map(async (app) => app.close()));
 });
@@ -87,8 +107,33 @@ describe("integration health", () => {
     });
   });
 
+  it("fails closed when the clinical gateway exists but identity runtime is unsafe", async () => {
+    const app = buildApp({
+      clinicalGateway: createGateway(),
+      runtimeResolverMode: "production_verified",
+      protectedTrafficReady: false,
+    });
+    apps.push(app);
+
+    const response = await app.inject({ method: "GET", url: "/health/ready" });
+
+    expect(response.statusCode).toBe(503);
+    expect(response.json()).toMatchObject({
+      status: "not_ready",
+      checks: {
+        clinicalPlatform: "configured",
+        identityRuntime: "production_verified",
+      },
+    });
+  });
+
   it("reports ready after the clinical gateway probe succeeds", async () => {
-    const app = buildApp({ clinicalGateway: createGateway() });
+    const app = buildApp({
+      clinicalGateway: createGateway(),
+      principalResolver: doctor,
+      runtimeResolverMode: "test_injected",
+      protectedTrafficReady: true,
+    });
     apps.push(app);
 
     const response = await app.inject({ method: "GET", url: "/health/ready" });
@@ -96,7 +141,10 @@ describe("integration health", () => {
     expect(response.statusCode).toBe(200);
     expect(response.json()).toMatchObject({
       status: "ok",
-      checks: { clinicalPlatform: "ok" },
+      checks: {
+        clinicalPlatform: "ok",
+        identityRuntime: "test_injected",
+      },
     });
   });
 
@@ -135,6 +183,7 @@ describe("patient and direct encounter API", () => {
     ]);
     const app = buildApp({
       clinicalGateway: createGateway({ searchPatientCandidates }),
+      principalResolver: doctor,
     });
     apps.push(app);
 
@@ -164,7 +213,10 @@ describe("patient and direct encounter API", () => {
   });
 
   it("rejects an empty patient search", async () => {
-    const app = buildApp({ clinicalGateway: createGateway() });
+    const app = buildApp({
+      clinicalGateway: createGateway(),
+      principalResolver: doctor,
+    });
     apps.push(app);
 
     const response = await app.inject({
@@ -180,7 +232,10 @@ describe("patient and direct encounter API", () => {
   });
 
   it("requires an idempotency key for patient creation", async () => {
-    const app = buildApp({ clinicalGateway: createGateway() });
+    const app = buildApp({
+      clinicalGateway: createGateway(),
+      principalResolver: doctor,
+    });
     apps.push(app);
 
     const response = await app.inject({
@@ -196,6 +251,37 @@ describe("patient and direct encounter API", () => {
     });
   });
 
+  it("creates a patient only after server-side authorization", async () => {
+    const registerPatient = vi.fn().mockResolvedValue({
+      id: "patient-7",
+      displayName: "李四",
+      matchedBy: [],
+      requiresHumanConfirmation: true,
+    });
+    const app = buildApp({
+      clinicalGateway: createGateway({ registerPatient }),
+      principalResolver: doctor,
+    });
+    apps.push(app);
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/patients",
+      headers: {
+        ...contextHeaders,
+        "idempotency-key": "patient-request-7",
+      },
+      payload: { name: "李四" },
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(registerPatient).toHaveBeenCalledWith(
+      { tenantId: "tenant-a", clinicId: "clinic-a" },
+      { name: "李四" },
+      "patient-request-7",
+    );
+  });
+
   it("creates a direct encounter without requiring an appointment", async () => {
     const startEncounter = vi.fn().mockResolvedValue({
       id: "encounter-8",
@@ -205,6 +291,7 @@ describe("patient and direct encounter API", () => {
     });
     const app = buildApp({
       clinicalGateway: createGateway({ startEncounter }),
+      principalResolver: doctor,
     });
     apps.push(app);
 
@@ -233,6 +320,145 @@ describe("patient and direct encounter API", () => {
       "patient-7",
       "encounter-request-8",
     );
+  });
+
+  it("denies every patient workflow action before the clinical gateway is called", async () => {
+    const clinicalGateway = createGateway();
+    const authorizationService = {
+      authorize: vi.fn().mockReturnValue({
+        outcome: "DENY" as const,
+        reason: "CLINIC_MEMBERSHIP_REQUIRED" as const,
+      }),
+    };
+    const app = buildApp({
+      clinicalGateway,
+      principalResolver: doctor,
+      authorizationService,
+    });
+    apps.push(app);
+
+    for (const request of [
+      {
+        method: "GET" as const,
+        url: "/v1/patients/search?name=张三",
+        headers: contextHeaders,
+      },
+      {
+        method: "POST" as const,
+        url: "/v1/patients",
+        headers: { ...contextHeaders, "idempotency-key": "patient-deny-1" },
+        payload: { name: "张三" },
+      },
+      {
+        method: "POST" as const,
+        url: "/v1/encounters",
+        headers: { ...contextHeaders, "idempotency-key": "encounter-deny-1" },
+        payload: { patientId: "patient-1" },
+      },
+    ]) {
+      const response = await app.inject(request);
+      expect(response.statusCode).toBe(403);
+      expect(response.json()).toMatchObject({
+        error: { code: "CLINICAL_ACCESS_FORBIDDEN" },
+      });
+    }
+
+    expect(authorizationService.authorize).toHaveBeenNthCalledWith(1, {
+      principal: doctorPrincipal(),
+      action: "PATIENT_SEARCH",
+      resourceScope: { tenantId: "tenant-a", clinicId: "clinic-a" },
+    });
+    expect(authorizationService.authorize).toHaveBeenNthCalledWith(2, {
+      principal: doctorPrincipal(),
+      action: "PATIENT_CREATE",
+      resourceScope: { tenantId: "tenant-a", clinicId: "clinic-a" },
+    });
+    expect(authorizationService.authorize).toHaveBeenNthCalledWith(3, {
+      principal: doctorPrincipal(),
+      action: "ENCOUNTER_CREATE",
+      resourceScope: { tenantId: "tenant-a", clinicId: "clinic-a" },
+    });
+    expect(clinicalGateway.searchPatientCandidates).not.toHaveBeenCalled();
+    expect(clinicalGateway.registerPatient).not.toHaveBeenCalled();
+    expect(clinicalGateway.startEncounter).not.toHaveBeenCalled();
+  });
+
+  it("denies every patient workflow action when trusted clinic membership is absent", async () => {
+    const clinicalGateway = createGateway();
+    const app = buildApp({
+      clinicalGateway,
+      principalResolver: {
+        resolve: vi
+          .fn()
+          .mockResolvedValue(doctorPrincipal({ clinicMemberships: [] })),
+      },
+    });
+    apps.push(app);
+
+    for (const request of [
+      {
+        method: "GET" as const,
+        url: "/v1/patients/search?name=张三",
+        headers: contextHeaders,
+      },
+      {
+        method: "POST" as const,
+        url: "/v1/patients",
+        headers: { ...contextHeaders, "idempotency-key": "patient-member-1" },
+        payload: { name: "张三" },
+      },
+      {
+        method: "POST" as const,
+        url: "/v1/encounters",
+        headers: {
+          ...contextHeaders,
+          "idempotency-key": "encounter-member-1",
+        },
+        payload: { patientId: "patient-1" },
+      },
+    ]) {
+      const response = await app.inject(request);
+      expect(response.statusCode).toBe(403);
+      expect(response.json()).toMatchObject({
+        error: { code: "CLINICAL_ACCESS_FORBIDDEN" },
+      });
+    }
+
+    expect(clinicalGateway.searchPatientCandidates).not.toHaveBeenCalled();
+    expect(clinicalGateway.registerPatient).not.toHaveBeenCalled();
+    expect(clinicalGateway.startEncounter).not.toHaveBeenCalled();
+  });
+
+  it("denies a browser-requested scope outside the trusted principal membership", async () => {
+    const clinicalGateway = createGateway();
+    const trustedScope = { tenantId: "tenant-b", clinicId: "clinic-a" };
+    const app = buildApp({
+      clinicalGateway,
+      principalResolver: {
+        resolve: vi.fn().mockResolvedValue({
+          id: "doctor-1",
+          roleAssignments: [{ role: "DOCTOR", ...trustedScope, active: true }],
+          clinicMemberships: [{ ...trustedScope, active: true }],
+          clinicalQualifications: [
+            { type: "PHYSICIAN", ...trustedScope, active: true },
+          ],
+        }),
+      },
+    });
+    apps.push(app);
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters",
+      headers: { ...contextHeaders, "idempotency-key": "encounter-scope-1" },
+      payload: { patientId: "patient-1" },
+    });
+
+    expect(response.statusCode).toBe(403);
+    expect(response.json()).toMatchObject({
+      error: { code: "CLINICAL_ACCESS_FORBIDDEN" },
+    });
+    expect(clinicalGateway.startEncounter).not.toHaveBeenCalled();
   });
 
   it("keeps patient APIs closed when Medplum is unconfigured", async () => {

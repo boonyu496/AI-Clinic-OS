@@ -1,7 +1,9 @@
 import { randomUUID } from "node:crypto";
 import Fastify from "fastify";
 import { ZodError } from "zod";
+import { DefaultAuthorizationService } from "./domain/default-authorization-service.js";
 import { AppError } from "./errors.js";
+import type { AuthorizationService } from "./ports/authorization-service.js";
 import type { ClinicalGateway } from "./ports/clinical-gateway.js";
 import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
 import type { PrincipalResolver } from "./ports/principal-resolver.js";
@@ -19,7 +21,10 @@ export interface BuildAppOptions {
   clinicalGateway?: ClinicalGateway;
   encounterNoteRepository?: EncounterNoteRepository;
   principalResolver?: PrincipalResolver;
+  authorizationService?: AuthorizationService;
   workspaceAccessAuditRepository?: WorkspaceAccessAuditRepository;
+  runtimeResolverMode?: string;
+  protectedTrafficReady?: boolean;
 }
 
 function requestIdFromHeader(header: string | string[] | undefined): string {
@@ -36,6 +41,10 @@ export function buildApp(options: BuildAppOptions = {}) {
     genReqId: (request) =>
       requestIdFromHeader(request.headers["x-correlation-id"]),
   });
+  const authorizationService =
+    options.authorizationService ?? new DefaultAuthorizationService();
+  const protectedTrafficReady =
+    options.protectedTrafficReady ?? Boolean(options.principalResolver);
 
   app.addHook("onSend", async (request, reply, payload) => {
     reply.header("x-correlation-id", request.id);
@@ -101,14 +110,21 @@ export function buildApp(options: BuildAppOptions = {}) {
   }));
 
   app.get("/health/ready", async (request, reply) => {
-    if (!options.clinicalGateway) {
+    if (!options.clinicalGateway || !protectedTrafficReady) {
       return reply.status(503).send({
         service: SERVICE_NAME,
         status: "not_ready",
         version: SERVICE_VERSION,
         timestamp: new Date().toISOString(),
         correlationId: request.id,
-        checks: { clinicalPlatform: "unconfigured" },
+        checks: {
+          clinicalPlatform: options.clinicalGateway
+            ? "configured"
+            : "unconfigured",
+          identityRuntime: protectedTrafficReady
+            ? "ok"
+            : (options.runtimeResolverMode ?? "disabled"),
+        },
       });
     }
 
@@ -120,7 +136,10 @@ export function buildApp(options: BuildAppOptions = {}) {
         version: SERVICE_VERSION,
         timestamp: new Date().toISOString(),
         correlationId: request.id,
-        checks: { clinicalPlatform: "ok" as const },
+        checks: {
+          clinicalPlatform: "ok" as const,
+          identityRuntime: options.runtimeResolverMode ?? "test_injected",
+        },
       };
     } catch {
       return reply.status(503).send({
@@ -129,7 +148,10 @@ export function buildApp(options: BuildAppOptions = {}) {
         version: SERVICE_VERSION,
         timestamp: new Date().toISOString(),
         correlationId: request.id,
-        checks: { clinicalPlatform: "unavailable" },
+        checks: {
+          clinicalPlatform: "unavailable",
+          identityRuntime: options.runtimeResolverMode ?? "unknown",
+        },
       });
     }
   });
@@ -138,6 +160,10 @@ export function buildApp(options: BuildAppOptions = {}) {
     ...(options.clinicalGateway
       ? { clinicalGateway: options.clinicalGateway }
       : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    authorizationService,
   });
   registerClinicalNoteRoutes(app, {
     ...(options.clinicalGateway
@@ -149,6 +175,7 @@ export function buildApp(options: BuildAppOptions = {}) {
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
       : {}),
+    authorizationService,
   });
   registerDoctorWorkspaceRoutes(app, {
     ...(options.clinicalGateway
@@ -160,6 +187,7 @@ export function buildApp(options: BuildAppOptions = {}) {
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
       : {}),
+    authorizationService,
     ...(options.workspaceAccessAuditRepository
       ? {
           workspaceAccessAuditRepository:

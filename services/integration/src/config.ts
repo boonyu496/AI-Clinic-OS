@@ -12,6 +12,9 @@ const developmentWriteFlag = z
   .optional()
   .default("false")
   .transform((value) => value === "true");
+const runtimeMode = z
+  .enum(["development_fixed", "production_verified", "disabled"])
+  .optional();
 
 const environmentSchema = z
   .object({
@@ -22,6 +25,7 @@ const environmentSchema = z
     INTEGRATION_PORT: z.coerce.number().int().min(1).max(65_535).default(3001),
     DATABASE_URL: optionalUrl,
     DEVELOPMENT_CLINICAL_WRITES: developmentWriteFlag,
+    IAM_RUNTIME_MODE: runtimeMode,
     DEVELOPMENT_CLINICIAN_ID: optionalString,
     DEVELOPMENT_TENANT_ID: optionalString,
     DEVELOPMENT_CLINIC_ID: optionalString,
@@ -44,6 +48,29 @@ const environmentSchema = z
         code: "custom",
         message:
           "MEDPLUM_BASE_URL, MEDPLUM_CLIENT_ID and MEDPLUM_CLIENT_SECRET must be configured together.",
+      });
+    }
+    if (
+      value.IAM_RUNTIME_MODE === "production_verified" &&
+      (value.DEVELOPMENT_CLINICAL_WRITES ||
+        value.DEVELOPMENT_CLINICIAN_ID ||
+        value.DEVELOPMENT_TENANT_ID ||
+        value.DEVELOPMENT_CLINIC_ID)
+    ) {
+      context.addIssue({
+        code: "custom",
+        message:
+          "production_verified cannot be combined with development runtime settings.",
+      });
+    }
+    if (
+      value.IAM_RUNTIME_MODE === "development_fixed" &&
+      value.NODE_ENV !== "development"
+    ) {
+      context.addIssue({
+        code: "custom",
+        message:
+          "development_fixed may only be selected when NODE_ENV=development.",
       });
     }
     if (value.DEVELOPMENT_CLINICAL_WRITES) {
