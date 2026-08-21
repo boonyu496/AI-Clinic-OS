@@ -8,6 +8,9 @@ import type {
 import { AppError } from "../errors.js";
 import type {
   AiDraftRepository,
+  AtomicApplyReviewedAiDraftInput,
+  AtomicApplyReviewedAiDraftPort,
+  AtomicApplyReviewedAiDraftResult,
   CompleteAiRunInput,
   CreateAiRunInput,
   FailAiRunInput,
@@ -16,6 +19,7 @@ import type {
   ReviewAiDraftInput,
 } from "../ports/ai-draft-repository.js";
 import type {
+  PostgresEncounterNoteRepository,
   SqlExecutor,
   TransactionalSqlExecutor,
 } from "./encounter-note-repository.js";
@@ -217,8 +221,12 @@ async function insertAudit(
   );
 }
 
-export class PostgresAiDraftRepository implements AiDraftRepository {
-  constructor(private readonly database: TransactionalSqlExecutor) {}
+export class PostgresAiDraftRepository
+  implements AiDraftRepository, AtomicApplyReviewedAiDraftPort {
+  constructor(
+    private readonly database: TransactionalSqlExecutor,
+    private readonly noteRepository?: PostgresEncounterNoteRepository,
+  ) {}
 
   async createRun(input: CreateAiRunInput): Promise<AiRun> {
     const idempotencyKeyHash = scopedIdempotencyHash(
@@ -549,6 +557,82 @@ export class PostgresAiDraftRepository implements AiDraftRepository {
         metadataHash: input.resultingNoteHash,
       });
       return toReviewEvent(row);
+    });
+  }
+
+  async applyReviewedAiDraftToNoteDraft(
+    input: AtomicApplyReviewedAiDraftInput,
+  ): Promise<AtomicApplyReviewedAiDraftResult> {
+    const noteRepository = this.noteRepository;
+    if (!noteRepository) {
+      throw new AppError(
+        503,
+        "AI_ATOMIC_APPLY_UNCONFIGURED",
+        "AI 候选原子应用未配置，系统不会写入病历草稿。",
+        false,
+      );
+    }
+
+    const applicationIdempotencyHash = scopedIdempotencyHash(
+      "ai-apply",
+      input.context.tenantId,
+      input.context.clinicId,
+      input.aiDraftId,
+      input.idempotencyKey,
+    );
+    return this.database.transaction(async (transaction) => {
+      const draft = await this.findDraftForUpdate(transaction, input);
+      if (draft.version !== input.expectedDraftVersion) {
+        throw new AppError(409, "AI_DRAFT_VERSION_CONFLICT", "AI 候选版本已变化，请刷新后重试。", false);
+      }
+      if (!(draft.reviewState === "ACCEPTED" || draft.reviewState === "MODIFIED")) {
+        throw new AppError(409, "AI_DRAFT_NOT_APPROVED_FOR_APPLICATION", "只有医生接受后的 AI 候选可以应用到病历草稿。", false);
+      }
+
+      const existingApplication = await transaction.query<{ id: string }>(
+        `SELECT id FROM ai_review_event
+         WHERE tenant_id = $1 AND clinic_id = $2 AND ai_draft_id = $3
+           AND action = 'APPLIED_TO_NOTE_DRAFT'
+         FOR UPDATE`,
+        [input.context.tenantId, input.context.clinicId, input.aiDraftId],
+      );
+      if (existingApplication.rows[0]) {
+        throw new AppError(409, "AI_DRAFT_ALREADY_APPLIED", "该 AI 候选已应用到病历草稿，重复应用已拒绝。", false);
+      }
+
+      const note = await noteRepository.saveDraftInTransaction(transaction, {
+        context: input.context,
+        encounterId: input.encounterId,
+        patientId: input.patientId,
+        authorId: input.actorId,
+        idempotencyKey: input.idempotencyKey,
+        draft: input.note,
+        correlationId: input.correlationId,
+      });
+      const result = await transaction.query<AiReviewEventRow>(
+        `INSERT INTO ai_review_event (
+          id, ai_draft_id, tenant_id, clinic_id, patient_id, encounter_id, actor_id,
+          actor_role, action, before_hash, resulting_note_id, resulting_note_version,
+          resulting_note_hash, correlation_id, idempotency_key_hash
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, 'DOCTOR', 'APPLIED_TO_NOTE_DRAFT', $8, $9, $10, $11, $12, $13)
+        RETURNING ${REVIEW_COLUMNS}`,
+        [
+          randomUUID(), input.aiDraftId, input.context.tenantId, input.context.clinicId,
+          input.patientId, input.encounterId, input.actorId, draft.candidateHash,
+          note.id, note.version, note.provenance.contentHash,
+          input.correlationId, applicationIdempotencyHash,
+        ],
+      );
+      const row = result.rows[0];
+      if (!row) throw new Error("AI application event insert returned no row");
+      await insertAudit(transaction, {
+        tenantId: input.context.tenantId, clinicId: input.context.clinicId,
+        patientId: input.patientId, encounterId: input.encounterId, actorId: input.actorId,
+        action: "AI_DRAFT_APPLIED_TO_NOTE_DRAFT", result: "SUCCESS", aiRunId: draft.aiRunId,
+        aiDraftId: draft.id, correlationId: input.correlationId,
+        metadataHash: note.provenance.contentHash,
+      });
+      return { note, application: toReviewEvent(row) };
     });
   }
 

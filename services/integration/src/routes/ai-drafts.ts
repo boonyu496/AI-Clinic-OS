@@ -21,12 +21,10 @@ import { AppError } from "../errors.js";
 import type { AiDraftRepository } from "../ports/ai-draft-repository.js";
 import type { AuthorizationService } from "../ports/authorization-service.js";
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
-import type { EncounterNoteRepository } from "../ports/encounter-note-repository.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
 
 export interface AiDraftRouteOptions {
   clinicalGateway?: ClinicalGateway;
-  encounterNoteRepository?: EncounterNoteRepository;
   aiDraftRepository?: AiDraftRepository;
   aiDraftApplicationService?: AiDraftApplicationService;
   principalResolver?: PrincipalResolver;
@@ -180,46 +178,27 @@ export function registerAiDraftRoutes(app: FastifyInstance, options: AiDraftRout
     const { context, encounter, principal } = await resolveAuthorizedEncounter(
       request, options, authorizationActionIds.AI_DRAFT_APPLY_TO_NOTE,
     );
-    const repository = requireConfigured(options.aiDraftRepository, "AI_DRAFT_WORKFLOW_UNCONFIGURED", "AI 候选工作流尚未配置。");
-    const noteRepository = requireConfigured(options.encounterNoteRepository, "CLINICAL_NOTE_WORKFLOW_UNCONFIGURED", "病历草稿工作流尚未配置，系统不会保存草稿。");
+    const applicationService = requireConfigured(
+      options.aiDraftApplicationService,
+      "AI_ATOMIC_APPLY_UNCONFIGURED",
+      "AI 候选原子应用未配置，系统不会写入病历草稿。",
+    );
     const input = applyInputSchema.parse(request.body);
-    const currentDraft = await repository.findDraft({
-      context,
-      encounterId: encounter.id,
-      patientId: encounter.patientId,
-      aiDraftId: aiDraftId(request),
-      actorId: principal.id,
-      correlationId: request.id,
-    });
-    if (!currentDraft) throw new AppError(404, "AI_DRAFT_NOT_FOUND", "当前接诊范围内不存在 AI 候选。", false);
-    if (!(currentDraft.reviewState === "ACCEPTED" || currentDraft.reviewState === "MODIFIED")) {
-      throw new AppError(409, "AI_DRAFT_NOT_APPROVED_FOR_APPLICATION", "请先由医生明确接受或修改后接受 AI 候选。", false);
-    }
 
-    // The browser submits the physician-confirmed Note Draft fields. The server
-    // never maps AI candidate fields into a Note Draft on its own.
-    const note = await noteRepository.saveDraft({
+    // The browser submits physician-confirmed Note Draft fields. The service
+    // performs this save, the application event and AI audit in one database
+    // transaction; it never maps AI candidate fields automatically.
+    const result = await applicationService.applyReviewedAiDraftToNoteDraft({
       context,
       encounterId: encounter.id,
       patientId: encounter.patientId,
-      authorId: principal.id,
-      idempotencyKey: idempotencyKey(request),
-      draft: input.note,
-      correlationId: request.id,
-    });
-    const application = await repository.recordApplication({
-      context,
-      encounterId: encounter.id,
-      patientId: encounter.patientId,
-      aiDraftId: currentDraft.id,
-      actorId: principal.id,
+      doctorId: principal.id,
+      aiDraftId: aiDraftId(request),
       expectedDraftVersion: input.expectedDraftVersion,
-      resultingNoteId: note.id,
-      resultingNoteVersion: note.version,
-      resultingNoteHash: note.provenance.contentHash,
       idempotencyKey: idempotencyKey(request),
       correlationId: request.id,
+      note: input.note,
     });
-    return { data: { note, application }, correlationId: request.id };
+    return { data: result, correlationId: request.id };
   });
 }

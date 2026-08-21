@@ -45,9 +45,10 @@ contract validation (when applicable)
 - Doctor Web：临床平台 readiness、未配置门禁、既有 Patient 人工确认、无匹配时最小建档 + Direct Encounter；
 - Integration API：liveness/readiness、correlation ID、scope/header 验证、幂等键和未配置 fail-closed；
 - WP-MVP-04A AI Draft：synthetic-only 请求门禁、DeepSeek JSON 契约、Provider unavailable/429/timeout、无效 JSON、禁止诊断/处方/治疗/剂量字段、AI Draft 生成零 Note Draft 写入、医生拒绝、修改后审核与显式应用；
+- WP-MVP-04A Atomic Apply：同一 transaction 的 Note Draft + Application Event + AI Audit 成功提交、Note Draft 保存失败 rollback、AI Audit 写入失败 rollback、已应用 Draft 的 `AI_DRAFT_ALREADY_APPLIED` 拒绝；
 - Medplum adapter：诊所 scope、手机号脱敏、幂等标签散列、跨诊所 Encounter 拒绝；
 - ID mapping：稳定来源 upsert 与未命中查询。
 
-尚未完成的是连接真实 Medplum/ERPNext 的 contract/integration 测试；现有 Medplum 测试使用端口级 fake，不得标注为第三方运行时通过。WP-MVP-04A 同样尚未在受控 server secret 环境执行真实 DeepSeek synthetic-only runtime call，也尚未在独立 PostgreSQL 环境验证 0006 migration/repository；fake/contract 测试不得标注为真实 Provider 或生产验证通过。
+尚未完成的是连接真实 Medplum/ERPNext 的 contract/integration 测试；现有 Medplum 测试使用端口级 fake，不得标注为第三方运行时通过。WP-MVP-04A 已在临时 server secret 进程完成一次真实 DeepSeek synthetic-only Adapter 调用，也已在空 PostgreSQL 16 实例执行 0001–0006 migration 与结构验证；但 Atomic Apply 的 failure-recovery 当前为受控 transactional executor 测试，尚未达到真实 PostgreSQL failure-injection `E2E-VERIFIED`。无论何种 fake/contract 测试都不得标注为生产验证通过。
 
 后续功能不得删除门禁来“让测试通过”；应补齐依赖或显式更新契约。

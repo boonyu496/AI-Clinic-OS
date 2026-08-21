@@ -99,6 +99,27 @@ function createApp(overrides: Record<string, unknown> = {}) {
   };
   const applicationService = {
     generate: vi.fn().mockResolvedValue(draft()),
+    applyReviewedAiDraftToNoteDraft: vi.fn().mockResolvedValue({
+      note: {
+        id: "note-synthetic",
+        encounterId: "encounter-synthetic",
+        patientId: "patient-synthetic",
+        status: "draft",
+        reviewState: "not_submitted",
+        formalState: "blocked",
+        version: 1,
+        authorId: "doctor-synthetic",
+        provenance: {
+          sourceType: "manual",
+          authorId: "doctor-synthetic",
+          contentHash: "note-hash",
+          updatedAt: "2026-08-21T00:00:01.000Z",
+        },
+        subjective: "Doctor-confirmed synthetic cough narrative.",
+        updatedAt: "2026-08-21T00:00:01.000Z",
+      },
+      application: { id: "application-synthetic", action: "APPLIED_TO_NOTE_DRAFT" },
+    }),
   };
   const app = buildApp({
     clinicalGateway: clinicalGateway as never,
@@ -160,8 +181,8 @@ describe("AI Draft routes", () => {
     }
   });
 
-  it("applies only an already accepted candidate through the existing Note Draft repository", async () => {
-    const { app, aiDraftRepository, noteRepository } = createApp();
+  it("applies only through the configured atomic application service", async () => {
+    const { app, aiDraftRepository, noteRepository, applicationService } = createApp();
     aiDraftRepository.findDraft.mockResolvedValue(draft("MODIFIED"));
     try {
       const response = await app.inject({
@@ -175,12 +196,14 @@ describe("AI Draft routes", () => {
       });
 
       expect(response.statusCode).toBe(200);
-      expect(noteRepository.saveDraft).toHaveBeenCalledWith(
+      expect(applicationService.applyReviewedAiDraftToNoteDraft).toHaveBeenCalledWith(
         expect.objectContaining({
-          draft: { subjective: "Doctor-confirmed synthetic cough narrative." },
+          note: { subjective: "Doctor-confirmed synthetic cough narrative." },
+          expectedDraftVersion: 1,
         }),
       );
-      expect(aiDraftRepository.recordApplication).toHaveBeenCalledOnce();
+      expect(noteRepository.saveDraft).not.toHaveBeenCalled();
+      expect(aiDraftRepository.recordApplication).not.toHaveBeenCalled();
     } finally {
       await app.close();
     }

@@ -6,6 +6,7 @@ import type {
   AiRun,
   AiRunStatus,
 } from "../domain/ai-draft.js";
+import type { EncounterNoteDraft, NoteDraftInput } from "../domain/clinical-note.js";
 import type { RequestContext } from "../domain/patient.js";
 
 export interface CreateAiRunInput {
@@ -83,6 +84,34 @@ export interface RecordAiDraftApplicationInput {
  * scoped. It must not write FHIR/ERP records and must write its audit evidence
  * transactionally with every high-risk state mutation.
  */
+export interface AtomicApplyReviewedAiDraftInput {
+  context: RequestContext;
+  encounterId: string;
+  patientId: string;
+  aiDraftId: string;
+  actorId: string;
+  expectedDraftVersion: number;
+  idempotencyKey: string;
+  correlationId: string;
+  note: NoteDraftInput;
+}
+
+export interface AtomicApplyReviewedAiDraftResult {
+  note: EncounterNoteDraft;
+  application: AiReviewEvent;
+}
+
+/**
+ * This port owns the explicit physician application boundary. A production
+ * implementation must save the working-layer Note Draft, application review
+ * event and AI audit evidence using exactly one database transaction.
+ */
+export interface AtomicApplyReviewedAiDraftPort {
+  applyReviewedAiDraftToNoteDraft(
+    input: AtomicApplyReviewedAiDraftInput,
+  ): Promise<AtomicApplyReviewedAiDraftResult>;
+}
+
 export interface AiDraftRepository {
   createRun(input: CreateAiRunInput): Promise<AiRun>;
   completeRunAndCreateDraft(input: CompleteAiRunInput): Promise<AiDraft>;

@@ -34,3 +34,15 @@
 | AI Apply 与 Note Draft 非原子 | 路由先提交 Note Draft，随后才在独立 AI repository transaction 中写 application review/audit。若第二步失败，会产生无 AI 应用证据的草稿。 | **仍为高优先级开放风险。** 不得声称 E2E/production ready；必须在独立已批准修复中引入共享事务并补失败恢复测试。 |
 
 真实调用使用的临时服务端密钥未写入仓库、报告、数据库或普通日志；验证结束后不再驻留在会话环境中。
+
+
+## Atomicity Closure Update（2026-08-21）
+
+| 风险 | Closure 后状态 | 控制与剩余事项 |
+|---|---|---|
+| Note Draft 已保存但 AI application audit 缺失 | **已关闭为代码设计风险。** | 旧路由双提交已移除；Note Draft、Application Event 与 AI Audit 在同一 `PostgresSqlDatabase.transaction` 中写入，失败触发 rollback。 |
+| AI Event 成功但 Note Draft 失败 | **已关闭为代码设计风险。** | Note Draft 在 Application Event 前执行；任一失败都使外层 transaction 不能 commit。 |
+| 重复 Apply 造成重复草稿或审计 | **已受控。** | 先锁定并查询 `APPLIED_TO_NOTE_DRAFT`；命中时返回稳定 `409 AI_DRAFT_ALREADY_APPLIED`，不触发 Note/Audit 写入。 |
+| 事务测试仅为受控 executor 恢复测试 | **仍需保留。** | 已验证单一事务编排与 rollback 路径；在可用受控 PostgreSQL CI 环境补充 failure-injection E2E 后，方可将原子性验证提升为 `E2E-VERIFIED`。 |
+
+本修复没有引入分布式事务或 Event Sourcing，也没有改变 AI Draft-only、医生显式确认、tenant scope、审计或正式记录边界。

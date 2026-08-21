@@ -246,74 +246,86 @@ export class PostgresEncounterNoteRepository implements EncounterNoteRepository 
   async saveDraft(
     input: SaveEncounterNoteDraftInput,
   ): Promise<EncounterNoteDraft> {
+    return this.database.transaction((transaction) =>
+      this.saveDraftInTransaction(transaction, input),
+    );
+  }
+
+  /**
+   * Reuses the exact Note Draft validation, optimistic concurrency and audit
+   * behavior inside a caller-owned transaction. It never starts or commits a
+   * transaction itself, so the atomic AI Apply use case can roll all writes
+   * back together.
+   */
+  async saveDraftInTransaction(
+    transaction: SqlExecutor,
+    input: SaveEncounterNoteDraftInput,
+  ): Promise<EncounterNoteDraft> {
     const idempotencyKeyHash = idempotencyHash(input);
     const requestedContentHash = contentHash(input.draft);
-
-    return this.database.transaction(async (transaction) => {
-      const replay = await transaction.query<EncounterNoteRow>(
-        `SELECT ${RETURNING_COLUMNS}
-         FROM encounter_note_draft
-         WHERE tenant_id = $1 AND clinic_id = $2 AND idempotency_key_hash = $3
-         FOR UPDATE`,
-        [input.context.tenantId, input.context.clinicId, idempotencyKeyHash],
-      );
-      const replayRow = replay.rows[0];
-      if (replayRow) {
-        if (replayRow.content_hash !== requestedContentHash) {
-          throw new AppError(
-            409,
-            "IDEMPOTENCY_KEY_REUSED",
-            "同一幂等键不能用于不同病历内容。",
-            false,
-          );
-        }
-        return toDraft(replayRow);
+    const replay = await transaction.query<EncounterNoteRow>(
+      `SELECT ${RETURNING_COLUMNS}
+       FROM encounter_note_draft
+       WHERE tenant_id = $1 AND clinic_id = $2 AND idempotency_key_hash = $3
+       FOR UPDATE`,
+      [input.context.tenantId, input.context.clinicId, idempotencyKeyHash],
+    );
+    const replayRow = replay.rows[0];
+    if (replayRow) {
+      if (replayRow.content_hash !== requestedContentHash) {
+        throw new AppError(
+          409,
+          "IDEMPOTENCY_KEY_REUSED",
+          "同一幂等键不能用于不同病历内容。",
+          false,
+        );
       }
+      return toDraft(replayRow);
+    }
 
-      const existing = await transaction.query<EncounterNoteRow>(
-        `SELECT ${RETURNING_COLUMNS}
-         FROM encounter_note_draft
-         WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3
-         FOR UPDATE`,
-        [input.context.tenantId, input.context.clinicId, input.encounterId],
-      );
-      const existingRow = existing.rows[0];
-      const saved = existingRow
-        ? await this.updateDraft(
-            transaction,
-            input,
-            existingRow,
-            requestedContentHash,
-            idempotencyKeyHash,
-          )
-        : await this.createDraft(
-            transaction,
-            input,
-            requestedContentHash,
-            idempotencyKeyHash,
-          );
-
-      await transaction.query(
-        `INSERT INTO clinical_audit_event (
-          id, tenant_id, clinic_id, event_type, actor_id, encounter_id, note_id,
-          note_version, correlation_id, idempotency_key_hash, content_hash
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
-        [
-          randomUUID(),
-          input.context.tenantId,
-          input.context.clinicId,
-          "ENCOUNTER_NOTE_DRAFT_SAVED",
-          input.authorId,
-          input.encounterId,
-          saved.id,
-          saved.version,
-          input.correlationId,
-          idempotencyKeyHash,
+    const existing = await transaction.query<EncounterNoteRow>(
+      `SELECT ${RETURNING_COLUMNS}
+       FROM encounter_note_draft
+       WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3
+       FOR UPDATE`,
+      [input.context.tenantId, input.context.clinicId, input.encounterId],
+    );
+    const existingRow = existing.rows[0];
+    const saved = existingRow
+      ? await this.updateDraft(
+          transaction,
+          input,
+          existingRow,
           requestedContentHash,
-        ],
-      );
-      return saved;
-    });
+          idempotencyKeyHash,
+        )
+      : await this.createDraft(
+          transaction,
+          input,
+          requestedContentHash,
+          idempotencyKeyHash,
+        );
+
+    await transaction.query(
+      `INSERT INTO clinical_audit_event (
+        id, tenant_id, clinic_id, event_type, actor_id, encounter_id, note_id,
+        note_version, correlation_id, idempotency_key_hash, content_hash
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
+      [
+        randomUUID(),
+        input.context.tenantId,
+        input.context.clinicId,
+        "ENCOUNTER_NOTE_DRAFT_SAVED",
+        input.authorId,
+        input.encounterId,
+        saved.id,
+        saved.version,
+        input.correlationId,
+        idempotencyKeyHash,
+        requestedContentHash,
+      ],
+    );
+    return saved;
   }
 
   private async createDraft(

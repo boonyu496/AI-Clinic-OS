@@ -41,3 +41,17 @@
 | 单事务 Apply | **未通过；已确认为架构缺口** | Note Draft 保存与 AI application event/audit 仍为两个独立事务；详见 Runtime Validation Report 与 TD-04A-04。 |
 
 完整证据见 [`WP-MVP-04A Runtime Validation Report.md`](./WP-MVP-04A%20Runtime%20Validation%20Report.md) 和 [`WP-MVP-04A Fresh PostgreSQL Migration Evidence.txt`](./WP-MVP-04A%20Fresh%20PostgreSQL%20Migration%20Evidence.txt)。
+
+
+## Atomicity Closure Update（2026-08-21）
+
+| 能力 | 当前状态 | 证据 |
+|---|---|---|
+| 原子 Apply Command | **已实现** | Apply 路由只调用 `AiDraftApplicationService.applyReviewedAiDraftToNoteDraft`；应用服务委托 `AtomicApplyReviewedAiDraftPort`。 |
+| 单一事务边界 | **已实现** | 同一 `PostgresSqlDatabase.transaction` 覆盖已审核 Draft 锁定、医生确认的 Note Draft 保存、Application Review Event 与 AI Audit。 |
+| 成功路径 | **已测试** | 四项原子 Apply 测试证明单次 commit 包含 Note Draft、Event 与 Audit。 |
+| Note 保存失败 | **已测试** | 抛错后无 Event/Audit 写入且 transaction rollback。 |
+| AI Audit 写入失败 | **已测试** | Note Draft 与 Application Event 均不提交，transaction rollback。 |
+| 重复 Apply | **已测试** | 已存在 `APPLIED_TO_NOTE_DRAFT` 时返回 `409 AI_DRAFT_ALREADY_APPLIED`，不写 Note/Audit。 |
+
+这项修复没有增加 AI 能力、改变 Schema、放宽临床安全边界或修改正式病历；完整说明见 [`WP-MVP-04A Atomicity Fix Report.md`](./WP-MVP-04A%20Atomicity%20Fix%20Report.md)。

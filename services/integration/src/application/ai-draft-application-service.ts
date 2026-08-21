@@ -1,7 +1,12 @@
 import { createHash } from "node:crypto";
 import type { AiDraft, AiDraftGenerateInput } from "../domain/ai-draft.js";
 import { AppError } from "../errors.js";
-import type { AiDraftRepository } from "../ports/ai-draft-repository.js";
+import type {
+  AiDraftRepository,
+  AtomicApplyReviewedAiDraftPort,
+  AtomicApplyReviewedAiDraftResult,
+} from "../ports/ai-draft-repository.js";
+import type { NoteDraftInput } from "../domain/clinical-note.js";
 import {
   AiProviderFailure,
   type AiProvider,
@@ -21,7 +26,20 @@ export interface GenerateAiDraftCommand {
 export interface AiDraftApplicationServiceOptions {
   provider: AiProvider;
   repository: AiDraftRepository;
+  atomicApplyPort?: AtomicApplyReviewedAiDraftPort;
   model: string;
+}
+
+export interface ApplyReviewedAiDraftCommand {
+  context: RequestContext;
+  encounterId: string;
+  patientId: string;
+  doctorId: string;
+  aiDraftId: string;
+  expectedDraftVersion: number;
+  idempotencyKey: string;
+  correlationId: string;
+  note: NoteDraftInput;
 }
 
 function hash(value: string): string {
@@ -65,6 +83,31 @@ function toApplicationError(error: AiProviderFailure): AppError {
  */
 export class AiDraftApplicationService {
   constructor(private readonly options: AiDraftApplicationServiceOptions) {}
+
+  async applyReviewedAiDraftToNoteDraft(
+    command: ApplyReviewedAiDraftCommand,
+  ): Promise<AtomicApplyReviewedAiDraftResult> {
+    const atomicApplyPort = this.options.atomicApplyPort;
+    if (!atomicApplyPort) {
+      throw new AppError(
+        503,
+        "AI_ATOMIC_APPLY_UNCONFIGURED",
+        "AI 候选原子应用未配置，系统不会写入病历草稿。",
+        false,
+      );
+    }
+    return atomicApplyPort.applyReviewedAiDraftToNoteDraft({
+      context: command.context,
+      encounterId: command.encounterId,
+      patientId: command.patientId,
+      aiDraftId: command.aiDraftId,
+      actorId: command.doctorId,
+      expectedDraftVersion: command.expectedDraftVersion,
+      idempotencyKey: command.idempotencyKey,
+      correlationId: command.correlationId,
+      note: command.note,
+    });
+  }
 
   async generate(command: GenerateAiDraftCommand): Promise<AiDraft> {
     const requestHash = hash(

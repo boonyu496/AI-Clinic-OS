@@ -63,7 +63,7 @@ PENDING -> PROCESSING -> SUCCEEDED
 - `POST /v1/encounters/:encounterId/ai-drafts`：仅在 `AI_DRAFT_GENERATE`、有效 Doctor + Physician、精确 tenant/clinic/Encounter scope 及 development/test 的 `AI_SYNTHETIC_PROVIDER_ENABLED=true` 同时满足时，接受以 `Synthetic test only:` 开头的合成叙述并通过服务端 DeepSeek Adapter 生成事实整理候选。Provider 不可用、限流、超时或输出不安全时返回稳定错误，不创建候选且不影响手工草稿。
 - `GET /v1/encounters/:encounterId/ai-drafts/:aiDraftId`：仅在 `AI_DRAFT_READ` 通过后，按 tenant/clinic/patient/Encounter 四元范围返回工作层 AI Draft；DTO 始终声明 `draftOnly: true` 和 `formalState: "blocked"`，不返回原始 provider request/response、prompt 或密钥。
 - `POST /v1/encounters/:encounterId/ai-drafts/:aiDraftId/review`：仅在 `AI_DRAFT_REVIEW`、版本与幂等键校验通过后，追加医生 `ACCEPTED`、`MODIFIED` 或 `REJECTED` 审核事件。审核不会写 Note Draft、FHIR 或正式病历。
-- `POST /v1/encounters/:encounterId/ai-drafts/:aiDraftId/apply-to-note-draft`：仅在 `AI_DRAFT_APPLY_TO_NOTE`、Draft 已接受、版本与幂等键校验通过后，由医生显式提交既有 Note Draft 字段并调用工作层草稿保存用例。该端点不是正式记录写入，也不存在生成时自动应用路径。
+- `POST /v1/encounters/:encounterId/ai-drafts/:aiDraftId/apply-to-note-draft`：仅在 `AI_DRAFT_APPLY_TO_NOTE`、Draft 已接受、版本与幂等键校验通过后，由医生显式提交既有 Note Draft 字段。工作层 Note Draft、`APPLIED_TO_NOTE_DRAFT` Review Event 与 AI Audit 必须在同一 PostgreSQL transaction 内提交；任一写入失败则全部 rollback。若 Draft 已存在 application event，返回 `409 AI_DRAFT_ALREADY_APPLIED`，且不写 Note/Audit。该端点不是正式记录写入，也不存在生成时自动应用路径。
 - `GET /v1/encounters/:encounterId/workspace`：仅在服务端授权允许后返回当前患者最小安全头、当前 Encounter、当前患者范围内的历史 Encounter 与工作层草稿状态；读取先写入最小化访问审计。
 - `GET /v1/drugs`：仅在服务端授权允许后，在当前 tenant/clinic 的 `LOCAL_MVP` 药品目录读模型中搜索药品；返回来源和更新时间，不返回库存、处方、发药或临床建议。
 - `GET /v1/drugs/:drugId`：仅在服务端授权允许后返回当前 tenant/clinic 范围内的药品目录详情；未找到时返回稳定的 `DRUG_NOT_FOUND` 错误。

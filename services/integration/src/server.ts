@@ -66,6 +66,7 @@ const aiDraftDependencies =
     ? (() => {
         const repository = new PostgresAiDraftRepository(
           constructionNoteDependencies.database,
+          constructionNoteDependencies.encounterNoteRepository,
         );
         const provider = new DeepSeekProviderAdapter({
           apiKey: environment.DEEPSEEK_API_KEY,
@@ -77,6 +78,7 @@ const aiDraftDependencies =
           applicationService: new AiDraftApplicationService({
             provider,
             repository,
+            atomicApplyPort: repository,
             model: environment.DEEPSEEK_MODEL,
           }),
         };
