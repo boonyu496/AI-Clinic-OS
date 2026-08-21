@@ -77,6 +77,13 @@ describe("PostgresEncounterNoteRepository", () => {
       id: row().id,
       subjective: "咳嗽两天",
       version: 1,
+      reviewState: "not_submitted",
+      formalState: "blocked",
+      provenance: {
+        sourceType: "manual",
+        authorId: "dev-clinician-1",
+        contentHash: contentHash(baseInput),
+      },
     });
 
     expect(db.query).toHaveBeenCalledTimes(2);
