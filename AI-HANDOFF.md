@@ -439,3 +439,14 @@
 - 变更与提交：`cc1623a test(ai): close synthetic runtime validation` 已推送至 `origin/delivery/p0-doctor-workspace`。修改为 DeepSeek 平面输出提示、可选 null 字段服务端规范化、Adapter 回归测试、Runtime Validation Report、Fresh PostgreSQL evidence，以及 Feature/Risk/Technical Debt/Decision Log 更新。
 - 实测：DeepSeek Adapter 定向 6/6 通过；完整 Integration Vitest 27 files / 138 tests 通过；Integration TypeScript `--noEmit` 通过。详见 `WP-MVP-04A Runtime Validation Report.md`。
 - 当前工作区注意：仍有其他既存未纳入本次的工作区改动；后续任务不得 reset 或混入。下一步仅在架构批准后处理 TD-04A-04 的共享事务修复与真实 PostgreSQL failure-recovery E2E。
+
+
+## 2026-08-21 GMT+8｜WP-MVP-04A Atomicity Closure 已完成，等待架构审查
+
+状态为 `IMPLEMENTED_AND_TESTED_PENDING_POSTGRES_FAILURE_INJECTION_E2E`。本次以最小变更移除了 AI Apply 路由中先保存 Note Draft、再写 AI Review/Audit 的双事务串联，未新增 AI 功能、Schema、迁移、CQRS、Event Sourcing、消息队列、分布式事务或临床能力，也未改变 Draft-only、医生显式确认、tenant/clinic/patient/encounter scope、权限、审计或正式病历边界。
+
+实现新增窄的 `AtomicApplyReviewedAiDraftPort`；`AiDraftApplicationService` 成为 Apply 路由的唯一用例入口；生产 `PostgresAiDraftRepository` 复用既有 `PostgresEncounterNoteRepository.saveDraftInTransaction`，在同一 `PostgresSqlDatabase.transaction` 内依次锁定已审核 Draft、拒绝既有 Application Event、保存医生确认的 Note Draft、写 `APPLIED_TO_NOTE_DRAFT` Review Event 和 AI Audit。Note 保存或 Audit/Event 写入失败时外层 transaction rollback；已应用 Draft 返回 `409 AI_DRAFT_ALREADY_APPLIED`，不写 Note/Audit。
+
+验证已完成：新增原子 Apply 测试覆盖成功 commit、Note Draft 保存失败 rollback、AI Audit 写入失败 rollback、重复 Apply 拒绝；路由测试确认不再直接串联两个仓储；Integration TypeScript `--noEmit` 通过；完整 Integration Vitest 为 `28 files / 142 tests` 通过。该恢复验证使用受控 transactional executor，故准确等级为 `IMPLEMENTED + TESTED`，尚不是 Atomicity `E2E-VERIFIED`。TD-04A-10 保留：应在受控 PostgreSQL CI 做真实 SQL failure-injection，断言无 Note/Event/Audit 残留。
+
+变更提交 `081fca1 fix(ai): make draft application atomic` 已推送到 `origin/delivery/p0-doctor-workspace`。审查材料为 `WP-MVP-04A Atomicity Fix Report.md`，以及更新后的 Feature/Risk/Technical Debt/Decision Log、`docs/05-INTEGRATION-CONTRACT.md` 和 `docs/16-TEST-STRATEGY.md`。当前工作区仍可能含其他既存未纳入变更；后续不得 reset 或混入。下一步是架构审查；只有新的明确授权后再处理 TD-04A-10。
