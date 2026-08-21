@@ -416,3 +416,15 @@
 - 阻塞或剩余风险：缺少（1）对真实 DeepSeek Adapter、Synthetic-only 验证范围与外部数据外发边界的书面架构批准/替代旧 DRAFT 限制；（2）用于服务端 synthetic-only integration verification 的受控 DeepSeek API Key 或现有可用 connector；（3）当前工作区精确 Git 状态/独立实现分支确认。没有这些条件，不得伪造“真实 API 调用”测试结果、不得使用 Mock 代替最终验证、不得将 Key 放入仓库或浏览器。
 - 下一步明确动作：项目负责人须确认以本次 WP-MVP-04A 取代/补充 WP-03-A 中“禁止真实 Provider”的范围，并批准仅使用 synthetic data 的真实 DeepSeek 测试；随后通过安全方式提供或启用服务器端 `DEEPSEEK_API_KEY`（不写入聊天、代码、`.env` 或前端）。获准后，先从干净的隔离分支编写最小实施计划与验收矩阵，再实现、测试、提交并等待架构审查。
 - 建议技能：数据库迁移、临床安全、审计、安全测试与前端可访问性；若配置真实 Provider，先按受控连接器/密钥管理流程处理。
+
+
+## 2026-08-21 GMT+8｜WP-MVP-04A Core MVP 已实现并推送，等待架构审查
+
+- 状态：`IMPLEMENTED_SYNTHETIC_ONLY_PENDING_ARCHITECTURE_REVIEW`。项目负责人已书面放行真实 DeepSeek Provider Adapter，但仅限 development/test 合成、非患者数据；生产诊所、真实患者数据外发、自动诊断、处方、治疗/剂量建议、正式病历写入均未实现且仍被禁止。
+- 提交：`57240b1 feat(ai): add synthetic DeepSeek draft workflow`，已推送至 `origin/delivery/p0-doctor-workspace`（GitHub `boonyu496/AI-Clinic-OS`）。提交仅包含本工作包明确文件，未纳入工作区中仍存在的其他未跟踪改动。
+- 实现：新增 `AIProvider` 和 `DeepSeekProviderAdapter`（原生 fetch、JSON-only、timeout、429、无效 JSON、禁止字段处理）；新增 `AiDraftApplicationService`，它结构上没有 Note Draft/FHIR/ERP 写依赖；新增 `ai_run`、`ai_draft`、`ai_review_event`、`ai_audit_event` 加性迁移与 Postgres repository；新增生成、详情、审核、显式应用 API；新增 `AI_DRAFT_GENERATE/READ/REVIEW/APPLY_TO_NOTE` 的 Doctor+Physician Encounter scope action；Doctor Workspace 新增 Draft-only 面板。生成不能写 Note Draft，只有医生审核接受后明确调用 apply endpoint、并提交医生确认的 Note Draft 内容才会进入既有工作层草稿。
+- 安全：`DEEPSEEK_API_KEY` 仅在 `server.ts` 读取；`.env.example` 只有无值变量名；`AI_SYNTHETIC_PROVIDER_ENABLED` 只能在 development/test 启用，production 配置被 schema 拒绝；输入要求 `Synthetic test only:` sentinel；输出 schema 限于 subjective/objective/limitations 并禁止 assessment/diagnosis/medication/dose/treatment/plan/prescription/recommendation。Run/Draft/Review/Audit 保持 tenant/clinic/patient/encounter/doctor/provider/model/prompt version/correlation/hash 证据，普通日志不存原文或 Key。
+- 验证：Integration TypeScript 与 Doctor Web TypeScript `--noEmit` 均通过；完整 Integration Vitest `27 files / 137 tests` 通过；完整 Doctor Web Vitest `14 tests` 通过；Doctor Web production Vite build 通过。DeepSeek Adapter、application service、route 共新增/验证 13 个后端定向测试；UI 显式审核/应用测试通过。
+- 未完成/风险：本机环境检查显示 `DEEPSEEK_API_KEY=ABSENT`，故未执行也未宣称真实 DeepSeek runtime call；`0006` 尚未在独立受控 PostgreSQL 环境执行真实 migration/repository integration；AI application audit 与 Note Draft save 不在跨仓储单一事务，极端故障可造成草稿已写、application event 未写，已登记 TD-04A-04。详见根目录 `WP-MVP-04A Feature Log.md`、`Risk Log.md`、`Technical Debt Log.md`、`Decision Log.md`、`Implementation Report.md` 与实施计划。
+- 当前工作区注意：提交后仍有其他既存修改（例如 `services/integration/src/domain/doctor-workspace.ts`、`ports/principal-resolver.ts`、若干 doctor-workspace/patients/clinical-notes 文件）；它们不属于本工作包且没有被此提交吸收。后续 agent 不得重置、暂存或修改这些文件，除非获得单独授权。
+- 架构审查重点：确认 AI application→Note Draft 的原子性/outbox 方案、0006 的真实 Postgres 验证、受控 server secret 后的 synthetic-only DeepSeek runtime evidence，以及任何未来患者数据/生产启用需经独立 Data Egress 与安全/隐私/临床 ADR。
