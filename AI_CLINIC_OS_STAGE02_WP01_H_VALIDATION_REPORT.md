@@ -5,7 +5,7 @@
 - **Status:** `BLOCKED`
 - **Execution posture:** `APPROVED_WITHOUT_CODE_EXECUTION`
 - **Validation commit baseline:** `4fc7c942364829433de4dc182708ad68ece16c4b`
-- **Validation report commit:** To be recorded after this report is committed
+- **Validation report commit:** `a0d99d2df23831febdc8d05e2cee5ae3da76a37a`（initial report commit; final amendment commit follows）
 - **Data policy:** Synthetic identities, synthetic scopes, synthetic IAM states and controlled failure injection only
 - **Production identity:** Not used
 
