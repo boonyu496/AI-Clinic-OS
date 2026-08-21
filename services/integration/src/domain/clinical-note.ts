@@ -8,7 +8,7 @@ const noteText = (field: string) =>
     .max(8_000, `${field}不能超过 8000 个字符。`);
 
 export const noteDraftInputSchema = z
-  .object({
+  .strictObject({
     subjective: noteText("主诉与现病史").optional(),
     objective: noteText("客观检查").optional(),
     assessment: noteText("临床评估").optional(),
@@ -23,13 +23,26 @@ export const noteDraftInputSchema = z
 
 export type NoteDraftInput = z.infer<typeof noteDraftInputSchema>;
 
+export type NoteDraftStatus = "draft";
+export type NoteReviewState = "not_submitted";
+
+export interface NoteDraftProvenance {
+  sourceType: "manual";
+  authorId: string;
+  contentHash: string;
+  updatedAt: string;
+}
+
 export interface EncounterNoteDraft {
   id: string;
   encounterId: string;
   patientId: string;
-  status: "draft";
+  status: NoteDraftStatus;
+  reviewState: NoteReviewState;
+  formalState: "blocked";
   version: number;
   authorId: string;
+  provenance: NoteDraftProvenance;
   subjective?: string;
   objective?: string;
   assessment?: string;
