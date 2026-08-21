@@ -1,0 +1,248 @@
+import { describe, expect, it } from "vitest";
+import {
+  authorizationActionCatalog,
+  authorizationActions,
+} from "./authorization-actions.js";
+import {
+  evaluateAuthorization,
+  type AuthenticatedPrincipal,
+  type ResourceScope,
+} from "./authorization.js";
+
+const scope: ResourceScope = { tenantId: "tenant-a", clinicId: "clinic-a" };
+
+function doctorPrincipal(
+  overrides: Partial<AuthenticatedPrincipal> = {},
+): AuthenticatedPrincipal {
+  return {
+    id: "doctor-1",
+    roleAssignments: [{ role: "DOCTOR", ...scope, active: true }],
+    clinicMemberships: [{ ...scope, active: true }],
+    clinicalQualifications: [{ type: "PHYSICIAN", ...scope, active: true }],
+    ...overrides,
+  };
+}
+
+describe("authorization action catalog", () => {
+  it("is the single complete registration source for all currently protected actions", () => {
+    expect(authorizationActions).toEqual([
+      "DOCTOR_WORKSPACE_READ",
+      "CLINICAL_NOTE_DRAFT_READ",
+      "CLINICAL_NOTE_DRAFT_WRITE",
+      "AI_DRAFT_GENERATE",
+      "AI_DRAFT_READ",
+      "AI_DRAFT_REVIEW",
+      "AI_DRAFT_APPLY_TO_NOTE",
+      "PATIENT_SEARCH",
+      "PATIENT_CREATE",
+      "ENCOUNTER_CREATE",
+      "DRUG_CATALOG_READ",
+      "INVENTORY_STATUS_READ",
+      "BILLING_SERVICE_ITEM_READ",
+      "BILLING_CHARGE_CREATE",
+      "BILLING_CHARGE_READ",
+      "BILLING_CHARGE_POST",
+      "BILLING_CHARGE_VOID",
+      "BILLING_DAILY_SUMMARY_READ",
+      "CLINIC_PROFILE_READ",
+      "CLINIC_STAFF_ROSTER_READ",
+      "CLINIC_WORKSPACE_CAPABILITY_SCOPE_READ",
+    ]);
+    expect(Object.keys(authorizationActionCatalog)).toEqual(
+      authorizationActions,
+    );
+  });
+
+  it("declares doctor qualification only for physician-only actions", () => {
+    expect(
+      authorizationActionCatalog.DOCTOR_WORKSPACE_READ.requiredQualification,
+    ).toBe("PHYSICIAN");
+    expect(
+      authorizationActionCatalog.CLINICAL_NOTE_DRAFT_WRITE
+        .requiredQualification,
+    ).toBe("PHYSICIAN");
+    for (const action of [
+      "AI_DRAFT_GENERATE",
+      "AI_DRAFT_READ",
+      "AI_DRAFT_REVIEW",
+      "AI_DRAFT_APPLY_TO_NOTE",
+    ] as const) {
+      expect(authorizationActionCatalog[action]).toEqual({
+        resourceKind: "ENCOUNTER",
+        allowedRoles: ["DOCTOR"],
+        requiredQualification: "PHYSICIAN",
+      });
+    }
+    expect(
+      authorizationActionCatalog.PATIENT_CREATE.requiredQualification,
+    ).toBeNull();
+    expect(authorizationActionCatalog.ENCOUNTER_CREATE.allowedRoles).toEqual([
+      "DOCTOR",
+      "NURSE",
+      "CLINIC_ADMIN",
+    ]);
+    expect(authorizationActionCatalog.DRUG_CATALOG_READ).toEqual({
+      resourceKind: "DRUG_CATALOG",
+      allowedRoles: ["DOCTOR"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.INVENTORY_STATUS_READ).toEqual({
+      resourceKind: "INVENTORY_STATUS",
+      allowedRoles: ["DOCTOR"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.BILLING_SERVICE_ITEM_READ).toEqual({
+      resourceKind: "BILLING",
+      allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.BILLING_CHARGE_POST).toEqual({
+      resourceKind: "BILLING",
+      allowedRoles: ["DOCTOR", "CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.CLINIC_PROFILE_READ).toEqual({
+      resourceKind: "CLINIC_PROFILE",
+      allowedRoles: ["CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.CLINIC_STAFF_ROSTER_READ).toEqual({
+      resourceKind: "CLINIC_STAFF_ROSTER",
+      allowedRoles: ["CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
+    expect(
+      authorizationActionCatalog.CLINIC_WORKSPACE_CAPABILITY_SCOPE_READ,
+    ).toEqual({
+      resourceKind: "CLINIC_WORKSPACE_CAPABILITY_SCOPE",
+      allowedRoles: ["CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
+  });
+});
+
+describe("evaluateAuthorization", () => {
+  it("allows a qualified active doctor only in the matching clinic scope for physician-only actions", () => {
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal(),
+        action: "DOCTOR_WORKSPACE_READ",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+  });
+
+  it("denies an action without an explicit catalog entry", () => {
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal(),
+        action: "FORMAL_PRESCRIPTION_SIGN",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "ACTION_NOT_SUPPORTED" });
+  });
+
+  it("keeps doctor role and physician qualification independent", () => {
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({ clinicalQualifications: [] }),
+        action: "CLINICAL_NOTE_DRAFT_WRITE",
+        resourceScope: scope,
+      }),
+    ).toEqual({
+      outcome: "DENY",
+      reason: "CLINICAL_QUALIFICATION_REQUIRED",
+    });
+
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({
+          roleAssignments: [{ role: "NURSE", ...scope, active: true }],
+        }),
+        action: "CLINICAL_NOTE_DRAFT_WRITE",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({
+          roleAssignments: [{ role: "CLINIC_ADMIN", ...scope, active: true }],
+        }),
+        action: "DOCTOR_WORKSPACE_READ",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+  });
+
+  it("allows patient workflow roles without falsely requiring physician qualification", () => {
+    for (const role of ["DOCTOR", "NURSE", "CLINIC_ADMIN"] as const) {
+      for (const action of [
+        "PATIENT_SEARCH",
+        "PATIENT_CREATE",
+        "ENCOUNTER_CREATE",
+      ] as const) {
+        expect(
+          evaluateAuthorization({
+            principal: doctorPrincipal({
+              roleAssignments: [{ role, ...scope, active: true }],
+              clinicalQualifications: [],
+            }),
+            action,
+            resourceScope: scope,
+          }),
+        ).toEqual({ outcome: "ALLOW" });
+      }
+    }
+  });
+
+  it("denies missing or inactive role, membership, and physician qualification attributes", () => {
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({ roleAssignments: [] }),
+        action: "PATIENT_SEARCH",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({
+          clinicMemberships: [{ ...scope, active: false }],
+        }),
+        action: "PATIENT_CREATE",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "CLINIC_MEMBERSHIP_REQUIRED" });
+
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({
+          clinicalQualifications: [
+            { type: "PHYSICIAN", ...scope, active: false },
+          ],
+        }),
+        action: "DOCTOR_WORKSPACE_READ",
+        resourceScope: scope,
+      }),
+    ).toEqual({
+      outcome: "DENY",
+      reason: "CLINICAL_QUALIFICATION_REQUIRED",
+    });
+  });
+
+  it("denies mismatched tenant or clinic attributes even when all trusted attributes are active", () => {
+    for (const resourceScope of [
+      { tenantId: "tenant-b", clinicId: "clinic-a" },
+      { tenantId: "tenant-a", clinicId: "clinic-b" },
+    ]) {
+      expect(
+        evaluateAuthorization({
+          principal: doctorPrincipal(),
+          action: "PATIENT_SEARCH",
+          resourceScope,
+        }),
+      ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+    }
+  });
+});

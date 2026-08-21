@@ -586,4 +586,448 @@ describe("Doctor Web patient slice", () => {
       body: JSON.stringify({ subjective: "咳嗽明显好转", expectedVersion: 1 }),
     });
   });
+
+  it("keeps the AI candidate separate until a doctor reviews and explicitly applies it", async () => {
+    const aiDraft = {
+      id: "draft-synthetic",
+      aiRunId: "run-synthetic",
+      encounterId: "encounter-current",
+      patientId: "patient-7",
+      version: 1,
+      candidate: {
+        schemaVersion: "ai-note-draft-v1",
+        subjective: "Synthetic cough narrative.",
+        objective: null,
+        limitations: ["Synthetic-only validation."],
+      },
+      reviewState: "PENDING_REVIEW",
+      draftOnly: true,
+      formalState: "blocked",
+      createdAt: "2026-08-21T00:00:00.000Z",
+    };
+    const workspace = {
+      patient: {
+        id: "patient-7",
+        displayName: "张三",
+        identityConfirmation: "not-recorded",
+      },
+      currentEncounter: {
+        id: "encounter-current",
+        patientId: "patient-7",
+        status: "in-progress",
+        startedAt: "2026-08-21T00:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    };
+    const fetchMock = vi.fn((url: string, options?: RequestInit) => {
+      if (url.includes("/workspace")) {
+        return Promise.resolve(jsonResponse({ data: { workspace } }));
+      }
+      if (url.endsWith("/note-draft")) {
+        return Promise.resolve(jsonResponse({ data: { note: null } }));
+      }
+      if (url.endsWith("/ai-drafts") && options?.method === "POST") {
+        return Promise.resolve(jsonResponse({ data: { draft: aiDraft } }));
+      }
+      if (url.includes("/review")) {
+        return Promise.resolve(
+          jsonResponse({ data: { draft: { ...aiDraft, reviewState: "MODIFIED" } } }),
+        );
+      }
+      if (url.includes("/apply-to-note-draft")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              note: {
+                id: "note-synthetic",
+                encounterId: "encounter-current",
+                patientId: "patient-7",
+                status: "draft",
+                version: 1,
+                updatedAt: "2026-08-21T00:00:01.000Z",
+                subjective: "Synthetic cough narrative.",
+              },
+            },
+          }),
+        );
+      }
+      return Promise.resolve(jsonResponse({ data: { note: null } }));
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(
+      <DoctorWorkspacePanel
+        encounter={{
+          id: "encounter-current",
+          patientId: "patient-7",
+          status: "in-progress",
+          startedAt: "2026-08-21T00:00:00.000Z",
+        }}
+      />,
+    );
+
+    expect(await screen.findByRole("heading", { name: "AI 病历整理候选" })).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("合成测试叙述"), {
+      target: { value: "Synthetic test only: patient reports cough for two days." },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "生成 AI 候选" }));
+    expect(await screen.findByDisplayValue("Synthetic cough narrative.")).toBeInTheDocument();
+    expect(screen.getByText("仅候选 · 不会自动写入病历")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "修改后接受" }));
+    expect(await screen.findByText(/当前状态：MODIFIED/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "显式应用到病历草稿" }));
+
+    await waitFor(() =>
+      expect(fetchMock).toHaveBeenCalledWith(
+        "/api/v1/encounters/encounter-current/ai-drafts/draft-synthetic/apply-to-note-draft",
+        expect.objectContaining({ method: "POST" }),
+      ),
+    );
+    const generatedRequest = fetchMock.mock.calls.find(
+      ([url]) => url === "/api/v1/encounters/encounter-current/ai-drafts",
+    );
+    expect(generatedRequest?.[1]).toMatchObject({ method: "POST" });
+    expect(
+      fetchMock.mock.calls.some(
+        ([url, options]) =>
+          url === "/api/v1/encounters/encounter-current/note-draft" &&
+          (options as RequestInit | undefined)?.method === "PUT",
+      ),
+    ).toBe(false);
+  });
+});
+
+describe("Drug Catalog page", () => {
+  it("lets a doctor search the local catalog and inspect read-only details", async () => {
+    const catalogItem = {
+      id: "8faa5868-e2ad-4e1a-95b9-85c6f4e0c101",
+      name: "阿莫西林胶囊",
+      genericName: "阿莫西林",
+      specification: "0.25 g × 24 粒",
+      dosageForm: "胶囊剂",
+      category: "抗感染药",
+      baseStockUnit: "盒",
+      status: "ACTIVE",
+      sourceSystem: "LOCAL_MVP",
+      createdAt: "2026-08-21T00:00:00.000Z",
+      updatedAt: "2026-08-21T01:00:00.000Z",
+    };
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        jsonResponse({ status: "ok", checks: { clinicalPlatform: "ok" } }),
+      )
+      .mockResolvedValueOnce(jsonResponse({ data: { drugs: [catalogItem] } }))
+      .mockResolvedValueOnce(jsonResponse({ data: { drugs: [catalogItem] } }))
+      .mockResolvedValueOnce(jsonResponse({ data: { drug: catalogItem } }))
+      .mockResolvedValueOnce(
+        jsonResponse({
+          data: {
+            inventoryStatus: {
+              drugId: catalogItem.id,
+              status: "IN_STOCK",
+              source: {
+                system: "LOCAL_MVP_STATUS",
+                label: "本地 MVP 库存状态快照",
+              },
+              sourceUpdatedAt: "2026-08-24T02:00:00.000Z",
+              validUntil: "2026-08-24T06:00:00.000Z",
+              evaluatedAt: "2026-08-24T03:00:00.000Z",
+            },
+          },
+        }),
+      );
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<App />);
+    await screen.findByText("● 临床平台就绪");
+    fireEvent.click(screen.getByRole("button", { name: "药品" }));
+
+    expect(
+      await screen.findByRole("heading", { name: "药品目录" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("阿莫西林胶囊")).toBeInTheDocument();
+    expect(screen.getByText(/0.25 g × 24 粒/)).toBeInTheDocument();
+    expect(screen.getByText(/来源：本地 MVP 目录/)).toBeInTheDocument();
+    expect(screen.getByText(/更新于：/)).toBeInTheDocument();
+    expect(screen.getByText("在用")).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("药品名称、通用名或别名"), {
+      target: { value: "阿莫西林" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "搜索药品" }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3));
+    expect(fetchMock.mock.calls[2]?.[0]).toBe(
+      "/api/v1/drugs?q=%E9%98%BF%E8%8E%AB%E8%A5%BF%E6%9E%97",
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "查看详情" }));
+    expect(
+      await screen.findByRole("region", { name: "阿莫西林胶囊详情" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("状态：在用")).toBeInTheDocument();
+    expect(screen.getByText("胶囊剂")).toBeInTheDocument();
+    expect(screen.getByText("本地 MVP 目录")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "目录状态仅供药品识别，不构成患者适用性、处方、发药或库存可用性判断。",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      await screen.findByRole("region", { name: "库存状态（信息参考）" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("有库存（仅状态参考）")).toBeInTheDocument();
+    expect(screen.getByText("本地 MVP 库存状态快照")).toBeInTheDocument();
+    expect(screen.getByText("源数据更新时间")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "库存状态仅说明是否存在可读的运营状态信息，不构成临床建议、患者适用性判断、处方依据、发药确认、库存预留或实时库存承诺。请按独立的临床与发药流程完成确认。",
+      ),
+    ).toBeInTheDocument();
+    expect(fetchMock.mock.calls[4]?.[0]).toBe(
+      `/api/v1/drugs/${catalogItem.id}/inventory-status`,
+    );
+    expect(
+      screen.queryByRole("button", { name: /发药|预留|入库|出库|调整库存/ }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("shows an explicit catalog read failure without suggesting inventory or a prescription", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        jsonResponse({ status: "ok", checks: { clinicalPlatform: "ok" } }),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse(
+          {
+            error: {
+              code: "DRUG_CATALOG_UNCONFIGURED",
+              message: "药品目录读取服务尚未配置。",
+            },
+          },
+          false,
+        ),
+      );
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<App />);
+    await screen.findByText("● 临床平台就绪");
+    fireEvent.click(screen.getByRole("button", { name: "药品" }));
+
+    expect(await screen.findByText("药品目录暂不可用")).toBeInTheDocument();
+    expect(screen.getByText("药品目录读取服务尚未配置。")).toBeInTheDocument();
+    expect(screen.queryByText("库存可用")).not.toBeInTheDocument();
+    expect(screen.queryByText("生成处方")).not.toBeInTheDocument();
+  });
+});
+
+describe("Billing Contract Shell page", () => {
+  it("shows the explicit unconfigured source state without billing data or actions", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        jsonResponse({ status: "ok", checks: { clinicalPlatform: "ok" } }),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse(
+          {
+            error: {
+              code: "BILLING_PROVIDER_UNCONFIGURED",
+              message: "经营收费来源尚未配置。",
+            },
+          },
+          false,
+        ),
+      );
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<App />);
+    await screen.findByText("● 临床平台就绪");
+    fireEvent.click(screen.getByRole("button", { name: "收支" }));
+
+    expect(
+      await screen.findByRole("region", { name: "经营收费" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "经营收费" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("经营收费来源尚未配置")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "当前不显示服务项目、收费记录或日报数据。临床接诊、病历和处方流程不受影响。",
+      ),
+    ).toBeInTheDocument();
+    expect(fetchMock.mock.calls[1]?.[0]).toBe(
+      "/api/v1/billing/service-items?active=true",
+    );
+    expect(screen.queryByText("今日收入")).not.toBeInTheDocument();
+    expect(screen.queryByText(/现金/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/利润/)).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", {
+        name: /记入收费|确认收费|作废|支付|退款/,
+      }),
+    ).not.toBeInTheDocument();
+  });
+});
+
+describe("Clinic Admin read-only page", () => {
+  it("shows configured clinic data, existing staff projections, and UI-only capability scope", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        jsonResponse({ status: "ok", checks: { clinicalPlatform: "ok" } }),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse({
+          data: {
+            profile: {
+              state: "configured",
+              profile: {
+                displayName: "春和诊所",
+                timezone: "Asia/Shanghai",
+                phone: "010-12345678",
+                addressText: "北京市朝阳区示例路 1 号",
+              },
+            },
+          },
+        }),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse({
+          data: {
+            staff: {
+              state: "available",
+              staff: [
+                {
+                  membershipId: "membership-doctor-1",
+                  displayName: "张医生",
+                  roles: ["DOCTOR"],
+                  qualificationSummary: "physician-confirmed",
+                  status: "active",
+                },
+                {
+                  membershipId: "membership-nurse-1",
+                  displayName: "李护士",
+                  roles: ["NURSE"],
+                  qualificationSummary: "not-confirmed",
+                  status: "active",
+                },
+              ],
+              asOf: "2026-08-24T00:00:00.000Z",
+            },
+          },
+        }),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse({
+          data: {
+            capabilityScope: {
+              state: "configured",
+              scope: {
+                drugCatalogVisible: true,
+                inventoryStatusVisible: false,
+                billingShellVisible: true,
+              },
+            },
+          },
+        }),
+      );
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<App />);
+    await screen.findByText("● 临床平台就绪");
+    fireEvent.click(screen.getByRole("button", { name: "诊所管理" }));
+
+    expect(
+      await screen.findByRole("heading", { name: "诊所管理" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("春和诊所")).toBeInTheDocument();
+    expect(screen.getByText("Asia/Shanghai")).toBeInTheDocument();
+    expect(screen.getByText("张医生")).toBeInTheDocument();
+    expect(screen.getByText("李护士")).toBeInTheDocument();
+    expect(screen.getByText("资格：医师资格已确认")).toBeInTheDocument();
+    expect(screen.getByText("资格：未确认医师资格")).toBeInTheDocument();
+    expect(screen.getByText("configured")).toBeInTheDocument();
+    expect(screen.getByText("药品目录")).toBeInTheDocument();
+    expect(screen.getAllByText("可见")).toHaveLength(2);
+    expect(screen.getByText("隐藏")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "此范围只决定 UI 模块是否显示；不会授予权限、改变临床资格，或影响 AI 安全、审计和人工确认。",
+      ),
+    ).toBeInTheDocument();
+    expect(fetchMock.mock.calls[1]?.[0]).toBe("/api/v1/clinic-admin/profile");
+    expect(fetchMock.mock.calls[2]?.[0]).toBe("/api/v1/clinic-admin/staff");
+    expect(fetchMock.mock.calls[3]?.[0]).toBe(
+      "/api/v1/clinic-admin/capability-scope",
+    );
+    expect(
+      screen.queryByRole("button", {
+        name: /编辑诊所|保存资料|新增人员|邀请用户|角色管理|修改资格|保存范围/,
+      }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("shows not-configured and unavailable states without inventing staff or write actions", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        jsonResponse({ status: "ok", checks: { clinicalPlatform: "ok" } }),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse({
+          data: { profile: { state: "not-configured", profile: null } },
+        }),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse(
+          {
+            error: {
+              code: "STAFF_ROSTER_READER_UNCONFIGURED",
+              message: "工作人员名单读取来源尚未配置。",
+            },
+          },
+          false,
+        ),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse({
+          data: {
+            capabilityScope: {
+              state: "implicit-default",
+              scope: {
+                drugCatalogVisible: false,
+                inventoryStatusVisible: false,
+                billingShellVisible: false,
+              },
+            },
+          },
+        }),
+      );
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<App />);
+    await screen.findByText("● 临床平台就绪");
+    fireEvent.click(screen.getByRole("button", { name: "诊所管理" }));
+
+    expect(await screen.findByText("诊所资料尚未配置")).toBeInTheDocument();
+    expect(screen.getByText("工作人员名单暂不可用")).toBeInTheDocument();
+    expect(
+      screen.getByText("工作人员名单读取来源尚未配置。"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("不会以空名单替代未知的人员来源状态。"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("implicit-default")).toBeInTheDocument();
+    expect(screen.getAllByText("隐藏")).toHaveLength(3);
+    expect(screen.queryByText("张医生")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", {
+        name: /编辑诊所|保存资料|新增人员|邀请用户|角色管理|修改资格|保存范围/,
+      }),
+    ).not.toBeInTheDocument();
+  });
 });

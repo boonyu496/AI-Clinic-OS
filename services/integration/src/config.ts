@@ -25,6 +25,11 @@ const environmentSchema = z
     INTEGRATION_PORT: z.coerce.number().int().min(1).max(65_535).default(3001),
     DATABASE_URL: optionalUrl,
     DEVELOPMENT_CLINICAL_WRITES: developmentWriteFlag,
+    AI_SYNTHETIC_PROVIDER_ENABLED: developmentWriteFlag,
+    DEEPSEEK_API_KEY: optionalString,
+    DEEPSEEK_BASE_URL: z.string().url().default("https://api.deepseek.com"),
+    DEEPSEEK_MODEL: z.string().trim().min(1).default("deepseek-chat"),
+    AI_PROVIDER_TIMEOUT_MS: z.coerce.number().int().min(1_000).max(60_000).default(15_000),
     IAM_RUNTIME_MODE: runtimeMode,
     DEVELOPMENT_CLINICIAN_ID: optionalString,
     DEVELOPMENT_TENANT_ID: optionalString,
@@ -72,6 +77,20 @@ const environmentSchema = z
         message:
           "development_fixed may only be selected when NODE_ENV=development.",
       });
+    }
+    if (value.AI_SYNTHETIC_PROVIDER_ENABLED) {
+      if (!(value.NODE_ENV === "development" || value.NODE_ENV === "test")) {
+        context.addIssue({
+          code: "custom",
+          message: "AI_SYNTHETIC_PROVIDER_ENABLED may only be enabled in development or test.",
+        });
+      }
+      if (!value.DEEPSEEK_API_KEY) {
+        context.addIssue({
+          code: "custom",
+          message: "AI_SYNTHETIC_PROVIDER_ENABLED requires DEEPSEEK_API_KEY.",
+        });
+      }
     }
     if (value.DEVELOPMENT_CLINICAL_WRITES) {
       if (value.NODE_ENV !== "development") {

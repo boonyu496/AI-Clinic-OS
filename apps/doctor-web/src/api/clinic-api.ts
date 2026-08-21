@@ -62,6 +62,104 @@ export interface EncounterNoteDraft extends Omit<
   updatedAt: string;
 }
 
+export interface AiDraftCandidate {
+  schemaVersion: "ai-note-draft-v1";
+  subjective: string | null;
+  objective: string | null;
+  limitations: string[];
+}
+
+export type AiDraftReviewAction = "ACCEPTED" | "MODIFIED" | "REJECTED";
+
+export interface AiDraft {
+  id: string;
+  aiRunId: string;
+  encounterId: string;
+  patientId: string;
+  version: 1;
+  candidate: AiDraftCandidate;
+  reviewState: "PENDING_REVIEW" | AiDraftReviewAction;
+  draftOnly: true;
+  formalState: "blocked";
+  createdAt: string;
+  reviewedAt?: string;
+}
+
+export interface DrugCatalogItem {
+  id: string;
+  name: string;
+  genericName?: string;
+  brandName?: string;
+  specification?: string;
+  dosageForm?: string;
+  category?: string;
+  baseStockUnit: string;
+  status: "ACTIVE" | "INACTIVE" | "ARCHIVED";
+  sourceSystem: "LOCAL_MVP";
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface InventoryStatusSnapshot {
+  drugId: string;
+  status: "IN_STOCK" | "OUT_OF_STOCK" | "NOT_TRACKED" | "UNAVAILABLE";
+  source: {
+    system: "LOCAL_MVP_STATUS";
+    label: string;
+  } | null;
+  sourceUpdatedAt: string | null;
+  validUntil: string | null;
+  evaluatedAt: string;
+}
+
+export interface BillableServiceItem {
+  id: string;
+  code: string;
+  displayName: string;
+  active: boolean;
+  currency: string;
+  defaultUnitAmountMinor: number;
+  providerReference: string;
+}
+
+export interface ClinicProfile {
+  displayName: string;
+  shortName?: string;
+  timezone?: string;
+  phone?: string;
+  addressText?: string;
+}
+
+export interface ClinicProfileReadResult {
+  state: "configured" | "not-configured";
+  profile: ClinicProfile | null;
+}
+
+export interface StaffRosterEntry {
+  membershipId: string;
+  displayName?: string;
+  roles: Array<"DOCTOR" | "NURSE" | "CLINIC_ADMIN">;
+  qualificationSummary: "physician-confirmed" | "not-confirmed";
+  status: "active";
+}
+
+export interface StaffRosterView {
+  state: "available" | "empty";
+  staff: StaffRosterEntry[];
+  asOf: string;
+}
+
+export interface WorkspaceCapabilityScope {
+  drugCatalogVisible: boolean;
+  inventoryStatusVisible: boolean;
+  billingShellVisible: boolean;
+}
+
+export interface WorkspaceCapabilityScopeReadResult {
+  state: "configured" | "implicit-default";
+  scope: WorkspaceCapabilityScope;
+}
+
 export interface PatientSearchInput {
   name?: string;
   phone?: string;
@@ -132,6 +230,62 @@ export async function searchPatients(
   return response.data.candidates;
 }
 
+export async function searchDrugs(query?: string): Promise<DrugCatalogItem[]> {
+  const search = new URLSearchParams();
+  if (query) search.set("q", query);
+  const suffix = search.size > 0 ? `?${search.toString()}` : "";
+  const response = await apiRequest<{ data: { drugs: DrugCatalogItem[] } }>(
+    `/v1/drugs${suffix}`,
+  );
+  return response.data.drugs;
+}
+
+export async function getDrug(drugId: string): Promise<DrugCatalogItem> {
+  const response = await apiRequest<{ data: { drug: DrugCatalogItem } }>(
+    `/v1/drugs/${encodeURIComponent(drugId)}`,
+  );
+  return response.data.drug;
+}
+
+export async function getInventoryStatus(
+  drugId: string,
+): Promise<InventoryStatusSnapshot> {
+  const response = await apiRequest<{
+    data: { inventoryStatus: InventoryStatusSnapshot };
+  }>(`/v1/drugs/${encodeURIComponent(drugId)}/inventory-status`);
+  return response.data.inventoryStatus;
+}
+
+export async function getBillableServiceItems(): Promise<
+  BillableServiceItem[]
+> {
+  const response = await apiRequest<{
+    data: { serviceItems: BillableServiceItem[] };
+  }>("/v1/billing/service-items?active=true");
+  return response.data.serviceItems;
+}
+
+export async function getClinicProfile(): Promise<ClinicProfileReadResult> {
+  const response = await apiRequest<{
+    data: { profile: ClinicProfileReadResult };
+  }>("/v1/clinic-admin/profile");
+  return response.data.profile;
+}
+
+export async function getStaffRoster(): Promise<StaffRosterView> {
+  const response = await apiRequest<{ data: { staff: StaffRosterView } }>(
+    "/v1/clinic-admin/staff",
+  );
+  return response.data.staff;
+}
+
+export async function getWorkspaceCapabilityScope(): Promise<WorkspaceCapabilityScopeReadResult> {
+  const response = await apiRequest<{
+    data: { capabilityScope: WorkspaceCapabilityScopeReadResult };
+  }>("/v1/clinic-admin/capability-scope");
+  return response.data.capabilityScope;
+}
+
 export async function registerPatient(
   input: PatientRegistrationInput,
   idempotencyKey: string,
@@ -181,6 +335,81 @@ export async function saveEncounterNoteDraft(
         "Idempotency-Key": idempotencyKey,
       },
       body: JSON.stringify(input),
+    },
+  );
+  return response.data.note;
+}
+
+export async function generateAiDraft(
+  encounterId: string,
+  syntheticNarrative: string,
+  idempotencyKey: string,
+): Promise<AiDraft> {
+  const response = await apiRequest<{ data: { draft: AiDraft } }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/ai-drafts`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify({ syntheticNarrative }),
+    },
+  );
+  return response.data.draft;
+}
+
+export async function getAiDraft(
+  encounterId: string,
+  aiDraftId: string,
+): Promise<AiDraft> {
+  const response = await apiRequest<{ data: { draft: AiDraft } }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/ai-drafts/${encodeURIComponent(aiDraftId)}`,
+  );
+  return response.data.draft;
+}
+
+export async function reviewAiDraft(
+  encounterId: string,
+  aiDraftId: string,
+  input: {
+    action: AiDraftReviewAction;
+    expectedDraftVersion: number;
+    reasonCode?: string;
+    modifiedCandidate?: AiDraftCandidate;
+  },
+  idempotencyKey: string,
+): Promise<AiDraft> {
+  const response = await apiRequest<{ data: { draft: AiDraft } }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/ai-drafts/${encodeURIComponent(aiDraftId)}/review`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify(input),
+    },
+  );
+  return response.data.draft;
+}
+
+export async function applyAiDraftToNoteDraft(
+  encounterId: string,
+  aiDraftId: string,
+  expectedDraftVersion: number,
+  note: NoteDraftInput,
+  idempotencyKey: string,
+): Promise<EncounterNoteDraft> {
+  const response = await apiRequest<{ data: { note: EncounterNoteDraft } }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/ai-drafts/${encodeURIComponent(aiDraftId)}/apply-to-note-draft`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify({ expectedDraftVersion, note }),
     },
   );
   return response.data.note;

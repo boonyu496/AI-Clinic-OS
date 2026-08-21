@@ -701,3 +701,405 @@ h2 {
     grid-template-columns: 1fr;
   }
 }
+
+.drug-catalog-page {
+  display: grid;
+  gap: var(--clinic-space-4);
+  margin-top: var(--clinic-space-4);
+}
+
+.drug-catalog-page__header {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--clinic-space-4);
+  justify-content: space-between;
+}
+
+.drug-catalog-page__header p:not(.eyebrow) {
+  color: var(--clinic-color-text-secondary);
+  margin: var(--clinic-space-2) 0 0;
+  max-width: 720px;
+}
+
+.drug-search {
+  align-items: end;
+  background: var(--clinic-color-surface);
+  border: 1px solid var(--clinic-color-border);
+  border-radius: var(--clinic-radius-card);
+  display: flex;
+  gap: var(--clinic-space-3);
+  padding: var(--clinic-space-4);
+}
+
+.drug-search label {
+  color: var(--clinic-color-text-secondary);
+  display: grid;
+  flex: 1;
+  font-size: var(--clinic-font-size-caption);
+  gap: var(--clinic-space-1);
+}
+
+.drug-search input {
+  background: var(--clinic-color-background);
+  border: 1px solid var(--clinic-color-border);
+  border-radius: var(--clinic-radius-control);
+  color: var(--clinic-color-text-primary);
+  min-height: 40px;
+  padding: 0 var(--clinic-space-3);
+}
+
+.drug-search input:focus {
+  border-color: var(--clinic-color-primary-600);
+  outline: 2px solid var(--clinic-color-primary-100);
+}
+
+.drug-catalog-layout {
+  align-items: start;
+  display: grid;
+  gap: var(--clinic-space-4);
+  grid-template-columns: minmax(0, 3fr) minmax(320px, 2fr);
+}
+
+.billing-shell-page {
+  display: grid;
+  gap: var(--clinic-space-5);
+}
+
+.billing-shell-page__notice {
+  background: var(--clinic-color-surface-subtle);
+  border-left: 3px solid var(--clinic-color-primary-600);
+  margin: 0;
+  padding: var(--clinic-space-3);
+}
+
+.drug-catalog-list-card,
+.drug-catalog-detail-card {
+  min-height: 360px;
+}
+
+.drug-catalog-loading {
+  color: var(--clinic-color-text-secondary);
+  padding: var(--clinic-space-5) 0;
+}
+
+.drug-catalog-error {
+  background: #fbeaea;
+  border: 1px solid #efcaca;
+  border-radius: var(--clinic-radius-control);
+  color: var(--clinic-color-danger);
+  display: grid;
+  gap: var(--clinic-space-1);
+  padding: var(--clinic-space-3);
+}
+
+.drug-catalog-error span {
+  color: var(--clinic-color-text-secondary);
+  font-size: var(--clinic-font-size-caption);
+}
+
+.drug-catalog-list {
+  display: grid;
+  gap: var(--clinic-space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.drug-catalog-list li {
+  align-items: flex-start;
+  border: 1px solid var(--clinic-color-border);
+  border-radius: var(--clinic-radius-control);
+  display: flex;
+  gap: var(--clinic-space-3);
+  justify-content: space-between;
+  padding: var(--clinic-space-4);
+}
+
+.drug-catalog-list li > div:first-child {
+  display: grid;
+  gap: var(--clinic-space-1);
+}
+
+.drug-catalog-list strong {
+  color: var(--clinic-color-text-primary);
+}
+
+.drug-catalog-list span,
+.drug-catalog-detail p {
+  color: var(--clinic-color-text-secondary);
+  font-size: var(--clinic-font-size-caption);
+}
+
+.drug-catalog-list__actions {
+  align-items: flex-end;
+  display: flex;
+  flex-direction: column;
+  gap: var(--clinic-space-2);
+}
+
+.drug-catalog-detail {
+  display: grid;
+  gap: var(--clinic-space-4);
+}
+
+.drug-catalog-detail__title {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--clinic-space-3);
+  justify-content: space-between;
+}
+
+.drug-catalog-detail__title h3 {
+  font-size: var(--clinic-font-size-body-large);
+  margin: 0;
+}
+
+.drug-catalog-detail__title p {
+  margin: var(--clinic-space-1) 0 0;
+}
+
+.drug-catalog-detail dl {
+  display: grid;
+  gap: var(--clinic-space-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+.drug-catalog-detail dl > div {
+  display: grid;
+  gap: var(--clinic-space-1);
+}
+
+.drug-catalog-detail dt {
+  color: var(--clinic-color-text-muted);
+  font-size: var(--clinic-font-size-caption);
+}
+
+.drug-catalog-detail dd {
+  color: var(--clinic-color-text-primary);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.drug-catalog-inventory-status {
+  border-top: 1px solid var(--clinic-color-border-subtle);
+  display: grid;
+  gap: var(--clinic-space-3);
+  padding-top: var(--clinic-space-4);
+}
+
+.drug-catalog-inventory-status h4 {
+  font-size: var(--clinic-font-size-body);
+  margin: 0;
+}
+
+.drug-catalog-detail__notice {
+  background: var(--clinic-color-surface-subtle);
+  border-left: 3px solid var(--clinic-color-primary-600);
+  margin: 0;
+  padding: var(--clinic-space-3);
+}
+
+@media (max-width: 1180px) {
+  .drug-catalog-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.clinic-admin-page {
+  display: grid;
+  gap: var(--clinic-space-4);
+  margin-top: var(--clinic-space-4);
+}
+
+.clinic-admin-page__header {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--clinic-space-4);
+  justify-content: space-between;
+}
+
+.clinic-admin-page__header p:not(.eyebrow) {
+  color: var(--clinic-color-text-secondary);
+  margin: var(--clinic-space-2) 0 0;
+}
+
+.clinic-admin-grid {
+  display: grid;
+  gap: var(--clinic-space-4);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.clinic-admin-grid > .clinic-card {
+  min-height: 252px;
+}
+
+.clinic-admin-loading {
+  color: var(--clinic-color-text-secondary);
+  padding: var(--clinic-space-4) 0;
+}
+
+.clinic-admin-unavailable {
+  background: #fbeaea;
+  border: 1px solid #efcaca;
+  border-radius: var(--clinic-radius-control);
+  color: var(--clinic-color-danger);
+  display: grid;
+  gap: var(--clinic-space-1);
+  padding: var(--clinic-space-3);
+}
+
+.clinic-admin-unavailable span {
+  color: var(--clinic-color-text-secondary);
+  font-size: var(--clinic-font-size-caption);
+}
+
+.clinic-admin-details {
+  display: grid;
+  gap: var(--clinic-space-3);
+  margin: 0;
+}
+
+.clinic-admin-details div {
+  display: grid;
+  gap: var(--clinic-space-1);
+}
+
+.clinic-admin-details dt {
+  color: var(--clinic-color-text-muted);
+  font-size: var(--clinic-font-size-caption);
+}
+
+.clinic-admin-details dd {
+  color: var(--clinic-color-text-primary);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.clinic-admin-staff-list,
+.clinic-admin-capability-list {
+  display: grid;
+  gap: var(--clinic-space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.clinic-admin-staff-list li,
+.clinic-admin-capability-list li {
+  align-items: flex-start;
+  border-bottom: 1px solid var(--clinic-color-border);
+  display: flex;
+  gap: var(--clinic-space-3);
+  justify-content: space-between;
+  padding-bottom: var(--clinic-space-3);
+}
+
+.clinic-admin-staff-list li:last-child,
+.clinic-admin-capability-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.clinic-admin-staff-list li > div {
+  display: grid;
+  gap: var(--clinic-space-1);
+}
+
+.clinic-admin-staff-list li > div > span {
+  color: var(--clinic-color-text-secondary);
+  font-size: var(--clinic-font-size-caption);
+}
+
+.clinic-admin-capability-list {
+  margin-top: var(--clinic-space-4);
+}
+
+.clinic-admin-capability-list li {
+  align-items: center;
+}
+
+.clinic-admin-notice,
+.clinic-admin-page__notice {
+  background: var(--clinic-color-surface-subtle);
+  border-left: 3px solid var(--clinic-color-primary-600);
+  color: var(--clinic-color-text-secondary);
+  font-size: var(--clinic-font-size-caption);
+  line-height: 1.6;
+  margin: 0;
+  padding: var(--clinic-space-3);
+}
+
+@media (max-width: 1180px) {
+  .clinic-admin-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ai-assistant {
+  background: var(--clinic-color-surface-subtle);
+  border: 1px solid var(--clinic-color-border);
+  border-radius: var(--clinic-radius-card);
+  display: grid;
+  gap: var(--clinic-space-3);
+  margin: var(--clinic-space-4) 0;
+  padding: var(--clinic-space-4);
+}
+
+.ai-assistant__header,
+.ai-assistant__actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--clinic-space-3);
+  justify-content: space-between;
+}
+
+.ai-assistant__guidance,
+.ai-assistant__status {
+  color: var(--clinic-color-text-secondary);
+  font-size: var(--clinic-font-size-caption);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.ai-assistant > label,
+.ai-assistant__candidate > label {
+  color: var(--clinic-color-text-secondary);
+  display: grid;
+  font-size: var(--clinic-font-size-caption);
+  gap: var(--clinic-space-1);
+}
+
+.ai-assistant textarea {
+  background: var(--clinic-color-background);
+  border: 1px solid var(--clinic-color-border);
+  border-radius: var(--clinic-radius-control);
+  color: var(--clinic-color-text-primary);
+  font: inherit;
+  line-height: 1.5;
+  padding: var(--clinic-space-3);
+  resize: vertical;
+}
+
+.ai-assistant__candidate {
+  border-top: 1px solid var(--clinic-color-border);
+  display: grid;
+  gap: var(--clinic-space-3);
+  padding-top: var(--clinic-space-3);
+}
+
+.ai-assistant__limitations {
+  background: #fff5df;
+  border-left: 3px solid var(--clinic-color-warning);
+  color: var(--clinic-color-text-secondary);
+  font-size: var(--clinic-font-size-caption);
+  line-height: 1.55;
+  margin: 0;
+  padding: var(--clinic-space-3);
+}
+
+.ai-assistant__limitations ul {
+  margin: var(--clinic-space-2) 0 0;
+  padding-left: var(--clinic-space-5);
+}

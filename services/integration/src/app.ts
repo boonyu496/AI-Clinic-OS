@@ -1,15 +1,28 @@
 import { randomUUID } from "node:crypto";
 import Fastify from "fastify";
+import { AiDraftApplicationService } from "./application/ai-draft-application-service.js";
 import { ZodError } from "zod";
 import { DefaultAuthorizationService } from "./domain/default-authorization-service.js";
 import { AppError } from "./errors.js";
+import type { AiDraftRepository } from "./ports/ai-draft-repository.js";
 import type { AuthorizationService } from "./ports/authorization-service.js";
+import type { BillingProvider } from "./ports/billing-provider.js";
+import type { ClinicProfileReadPort } from "./ports/clinic-profile-read-port.js";
 import type { ClinicalGateway } from "./ports/clinical-gateway.js";
+import type { DrugCatalogReader } from "./ports/drug-catalog-reader.js";
 import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
+import type { InventoryStatusReader } from "./ports/inventory-status-reader.js";
 import type { PrincipalResolver } from "./ports/principal-resolver.js";
+import type { StaffRosterViewReader } from "./ports/staff-roster-view-reader.js";
 import type { WorkspaceAccessAuditRepository } from "./ports/workspace-access-audit-repository.js";
+import type { WorkspaceCapabilityScopeReader } from "./ports/workspace-capability-scope-reader.js";
+import { registerAiDraftRoutes } from "./routes/ai-drafts.js";
+import { registerBillingRoutes } from "./routes/billing.js";
+import { registerClinicAdminRoutes } from "./routes/clinic-admin.js";
 import { registerClinicalNoteRoutes } from "./routes/clinical-notes.js";
 import { registerDoctorWorkspaceRoutes } from "./routes/doctor-workspace.js";
+import { registerDrugCatalogRoutes } from "./routes/drug-catalog.js";
+import { registerInventoryStatusRoutes } from "./routes/inventory-status.js";
 import { registerPatientRoutes } from "./routes/patients.js";
 
 const SERVICE_NAME = "clinic-integration";
@@ -20,9 +33,17 @@ export interface BuildAppOptions {
   logger?: boolean;
   clinicalGateway?: ClinicalGateway;
   encounterNoteRepository?: EncounterNoteRepository;
+  aiDraftRepository?: AiDraftRepository;
+  aiDraftApplicationService?: AiDraftApplicationService;
   principalResolver?: PrincipalResolver;
   authorizationService?: AuthorizationService;
   workspaceAccessAuditRepository?: WorkspaceAccessAuditRepository;
+  drugCatalogReader?: DrugCatalogReader;
+  inventoryStatusReader?: InventoryStatusReader;
+  billingProvider?: BillingProvider;
+  clinicProfileReadPort?: ClinicProfileReadPort;
+  staffRosterViewReader?: StaffRosterViewReader;
+  workspaceCapabilityScopeReader?: WorkspaceCapabilityScopeReader;
   runtimeResolverMode?: string;
   protectedTrafficReady?: boolean;
 }
@@ -171,6 +192,72 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     ...(options.encounterNoteRepository
       ? { encounterNoteRepository: options.encounterNoteRepository }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    authorizationService,
+  });
+  registerAiDraftRoutes(app, {
+    ...(options.clinicalGateway
+      ? { clinicalGateway: options.clinicalGateway }
+      : {}),
+    ...(options.encounterNoteRepository
+      ? { encounterNoteRepository: options.encounterNoteRepository }
+      : {}),
+    ...(options.aiDraftRepository
+      ? { aiDraftRepository: options.aiDraftRepository }
+      : {}),
+    ...(options.aiDraftApplicationService
+      ? { aiDraftApplicationService: options.aiDraftApplicationService }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    authorizationService,
+  });
+  registerDrugCatalogRoutes(app, {
+    ...(options.drugCatalogReader
+      ? { drugCatalogReader: options.drugCatalogReader }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    authorizationService,
+  });
+  registerInventoryStatusRoutes(app, {
+    ...(options.drugCatalogReader
+      ? { drugCatalogReader: options.drugCatalogReader }
+      : {}),
+    ...(options.inventoryStatusReader
+      ? { inventoryStatusReader: options.inventoryStatusReader }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    authorizationService,
+  });
+  registerBillingRoutes(app, {
+    ...(options.billingProvider
+      ? { billingProvider: options.billingProvider }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    authorizationService,
+  });
+  registerClinicAdminRoutes(app, {
+    ...(options.clinicProfileReadPort
+      ? { clinicProfileReadPort: options.clinicProfileReadPort }
+      : {}),
+    ...(options.staffRosterViewReader
+      ? { staffRosterViewReader: options.staffRosterViewReader }
+      : {}),
+    ...(options.workspaceCapabilityScopeReader
+      ? {
+          workspaceCapabilityScopeReader:
+            options.workspaceCapabilityScopeReader,
+        }
       : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }

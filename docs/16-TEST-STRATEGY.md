@@ -44,9 +44,10 @@ contract validation (when applicable)
 
 - Doctor Web：临床平台 readiness、未配置门禁、既有 Patient 人工确认、无匹配时最小建档 + Direct Encounter；
 - Integration API：liveness/readiness、correlation ID、scope/header 验证、幂等键和未配置 fail-closed；
+- WP-MVP-04A AI Draft：synthetic-only 请求门禁、DeepSeek JSON 契约、Provider unavailable/429/timeout、无效 JSON、禁止诊断/处方/治疗/剂量字段、AI Draft 生成零 Note Draft 写入、医生拒绝、修改后审核与显式应用；
 - Medplum adapter：诊所 scope、手机号脱敏、幂等标签散列、跨诊所 Encounter 拒绝；
 - ID mapping：稳定来源 upsert 与未命中查询。
 
-尚未完成的是连接真实 Medplum/ERPNext 的 contract/integration 测试；现有 Medplum 测试使用端口级 fake，不得标注为第三方运行时通过。
+尚未完成的是连接真实 Medplum/ERPNext 的 contract/integration 测试；现有 Medplum 测试使用端口级 fake，不得标注为第三方运行时通过。WP-MVP-04A 同样尚未在受控 server secret 环境执行真实 DeepSeek synthetic-only runtime call，也尚未在独立 PostgreSQL 环境验证 0006 migration/repository；fake/contract 测试不得标注为真实 Provider 或生产验证通过。
 
 后续功能不得删除门禁来“让测试通过”；应补齐依赖或显式更新契约。

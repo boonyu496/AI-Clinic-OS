@@ -1,12 +1,20 @@
 import { Pool } from "pg";
+import { DeepSeekProviderAdapter } from "./adapters/deepseek/deepseek-provider-adapter.js";
 import { createMedplumClinicalGateway } from "./adapters/medplum/medplum-clinical-gateway.js";
+import { AiDraftApplicationService } from "./application/ai-draft-application-service.js";
 import { FixedDevelopmentPrincipalResolver } from "./adapters/construction/fixed-principal-resolver.js";
+import { ImplicitWorkspaceCapabilityScopeReader } from "./adapters/construction/implicit-workspace-capability-scope-reader.js";
+import { UnconfiguredBillingProvider } from "./adapters/construction/unconfigured-billing-provider.js";
+import { UnconfiguredClinicProfileReadPort } from "./adapters/construction/unconfigured-clinic-profile-read-port.js";
 import { buildApp } from "./app.js";
 import { parseEnvironment } from "./config.js";
+import { PostgresAiDraftRepository } from "./database/ai-draft-repository.js";
 import {
   PostgresEncounterNoteRepository,
   PostgresSqlDatabase,
 } from "./database/encounter-note-repository.js";
+import { LocalDrugCatalogProvider } from "./database/local-drug-catalog-provider.js";
+import { LocalInventoryStatusProvider } from "./database/local-inventory-status-provider.js";
 import { PostgresWorkspaceAccessAuditRepository } from "./database/workspace-access-audit-repository.js";
 import { selectRuntimeResolver } from "./runtime-resolver-selection.js";
 
@@ -34,6 +42,7 @@ const constructionNoteDependencies =
         const database = new PostgresSqlDatabase(pool);
         return {
           pool,
+          database,
           encounterNoteRepository: new PostgresEncounterNoteRepository(
             database,
           ),
@@ -44,9 +53,37 @@ const constructionNoteDependencies =
           ),
           workspaceAccessAuditRepository:
             new PostgresWorkspaceAccessAuditRepository(database),
+          drugCatalogReader: new LocalDrugCatalogProvider(database),
+          inventoryStatusReader: new LocalInventoryStatusProvider(database),
         };
       })()
     : undefined;
+
+const aiDraftDependencies =
+  constructionNoteDependencies &&
+  environment.AI_SYNTHETIC_PROVIDER_ENABLED &&
+  environment.DEEPSEEK_API_KEY
+    ? (() => {
+        const repository = new PostgresAiDraftRepository(
+          constructionNoteDependencies.database,
+        );
+        const provider = new DeepSeekProviderAdapter({
+          apiKey: environment.DEEPSEEK_API_KEY,
+          baseUrl: environment.DEEPSEEK_BASE_URL,
+          timeoutMs: environment.AI_PROVIDER_TIMEOUT_MS,
+        });
+        return {
+          repository,
+          applicationService: new AiDraftApplicationService({
+            provider,
+            repository,
+            model: environment.DEEPSEEK_MODEL,
+          }),
+        };
+      })()
+    : undefined;
+
+const billingProvider = new UnconfiguredBillingProvider();
 
 const runtimeSelection = selectRuntimeResolver({
   environment,
@@ -63,6 +100,9 @@ const app = buildApp({
   ...(clinicalGateway ? { clinicalGateway } : {}),
   runtimeResolverMode: runtimeSelection.mode,
   protectedTrafficReady: runtimeSelection.protectedTrafficReady,
+  billingProvider,
+  clinicProfileReadPort: new UnconfiguredClinicProfileReadPort(),
+  workspaceCapabilityScopeReader: new ImplicitWorkspaceCapabilityScopeReader(),
   ...(runtimeSelection.principalResolver
     ? { principalResolver: runtimeSelection.principalResolver }
     : {}),
@@ -72,6 +112,15 @@ const app = buildApp({
           constructionNoteDependencies.encounterNoteRepository,
         workspaceAccessAuditRepository:
           constructionNoteDependencies.workspaceAccessAuditRepository,
+        drugCatalogReader: constructionNoteDependencies.drugCatalogReader,
+        inventoryStatusReader:
+          constructionNoteDependencies.inventoryStatusReader,
+      }
+    : {}),
+  ...(aiDraftDependencies
+    ? {
+        aiDraftRepository: aiDraftDependencies.repository,
+        aiDraftApplicationService: aiDraftDependencies.applicationService,
       }
     : {}),
 });

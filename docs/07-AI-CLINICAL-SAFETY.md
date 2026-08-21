@@ -26,4 +26,10 @@
 
 每次临床 AI 运行记录模型、prompt、知识快照、证据 ID、规则版本、输入/输出哈希以及医生的 `ACCEPTED | MODIFIED | REJECTED | IGNORED` 操作。原始敏感输入不得进入普通应用日志。
 
+### WP-MVP-04A 实施边界
+
+当前仅实现 **L1 事实性病历整理候选** 的 synthetic-only 技术闭环。`AI_Run` 记录 provider/model/prompt version、hash、scope、correlation ID 与医生最终操作；由于本版本没有知识检索或 Safety Engine，知识快照与规则版本显式为 `not_applicable_l1`，不得伪称完成证据或规则校验。输出严格限制为 `subjective`、`objective` 与 `limitations`，不含 assessment、diagnosis、medication、dose、treatment、plan、prescription 或 recommendation。每份候选固定 `draftOnly=true`、`formalState=blocked`，且必须经医生审核并由医生显式应用到**工作层** Note Draft；生成过程没有正式病历/FHIR/处方写入路径。
+
+真实 DeepSeek 调用只被授权用于 development/test 的合成、非患者数据验证。真实患者数据外发、生产诊所启用、自动诊疗与任何 L3–L5 能力均需要独立批准，不能由本开关、Provider、Prompt 或 UI 绕过。
+
 正式生产前需要独立的临床安全、隐私、网络安全、医疗器械软件属性和法律合规评估；本政策不能替代专业意见。
