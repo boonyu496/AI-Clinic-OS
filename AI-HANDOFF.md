@@ -428,3 +428,14 @@
 - 未完成/风险：本机环境检查显示 `DEEPSEEK_API_KEY=ABSENT`，故未执行也未宣称真实 DeepSeek runtime call；`0006` 尚未在独立受控 PostgreSQL 环境执行真实 migration/repository integration；AI application audit 与 Note Draft save 不在跨仓储单一事务，极端故障可造成草稿已写、application event 未写，已登记 TD-04A-04。详见根目录 `WP-MVP-04A Feature Log.md`、`Risk Log.md`、`Technical Debt Log.md`、`Decision Log.md`、`Implementation Report.md` 与实施计划。
 - 当前工作区注意：提交后仍有其他既存修改（例如 `services/integration/src/domain/doctor-workspace.ts`、`ports/principal-resolver.ts`、若干 doctor-workspace/patients/clinical-notes 文件）；它们不属于本工作包且没有被此提交吸收。后续 agent 不得重置、暂存或修改这些文件，除非获得单独授权。
 - 架构审查重点：确认 AI application→Note Draft 的原子性/outbox 方案、0006 的真实 Postgres 验证、受控 server secret 后的 synthetic-only DeepSeek runtime evidence，以及任何未来患者数据/生产启用需经独立 Data Egress 与安全/隐私/临床 ADR。
+
+
+## 2026-08-21 GMT+8｜WP-MVP-04A Runtime Validation Closure 已完成，等待架构审查
+
+- 状态：`PROVIDER_INTEGRATION_VERIFIED_AND_MIGRATION_INTEGRATION_VERIFIED_PENDING_ATOMIC_APPLY_FIX`。本次仅处理 synthetic-only、非患者数据；未启用生产诊所、未发送真实患者数据、未新增诊断/处方/治疗/剂量/知识库/RAG 能力。
+- 完成结果：真实 `deepseek-chat` 通过服务端临时进程环境调用 `DeepSeekProviderAdapter`，HTTP 完成并通过 JSON、禁止字段和严格候选 Schema。真实模型初次返回嵌套主诉对象时被安全拒绝；随后将提示明确为平面 string/null 契约，并仅对缺失的允许 null 字段进行规范化，新增回归测试后复验通过。临时密钥从未写入 Git、`.env`、浏览器、数据库业务字段、普通日志或本交接。
+- 数据库：隔离 PostgreSQL 16 空库实际顺序执行 0001–0006；保存根目录 `WP-MVP-04A Fresh PostgreSQL Migration Evidence.txt`。验证了 AI 表、tenant/clinic 非空 scope、AI Run scoped idempotency、AI Draft 外键和单一终态审核约束。临时数据库、角色、harness 和数据库服务均已清理。
+- 事务审查：`apply-to-note-draft` 路由先调用 `noteRepository.saveDraft`，再调用 `aiDraftRepository.recordApplication`；两端各自开启独立 transaction。结论是 **Note Draft 与 AI application review/audit 不同一事务**。最小修复需由独立批准的 follow-up 提供共享 `applyReviewedAiDraftToNoteDraft` transaction Port，并新增真实 PostgreSQL 成功与失败回滚测试；在此之前不得标记 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 变更与提交：`cc1623a test(ai): close synthetic runtime validation` 已推送至 `origin/delivery/p0-doctor-workspace`。修改为 DeepSeek 平面输出提示、可选 null 字段服务端规范化、Adapter 回归测试、Runtime Validation Report、Fresh PostgreSQL evidence，以及 Feature/Risk/Technical Debt/Decision Log 更新。
+- 实测：DeepSeek Adapter 定向 6/6 通过；完整 Integration Vitest 27 files / 138 tests 通过；Integration TypeScript `--noEmit` 通过。详见 `WP-MVP-04A Runtime Validation Report.md`。
+- 当前工作区注意：仍有其他既存未纳入本次的工作区改动；后续任务不得 reset 或混入。下一步仅在架构批准后处理 TD-04A-04 的共享事务修复与真实 PostgreSQL failure-recovery E2E。
