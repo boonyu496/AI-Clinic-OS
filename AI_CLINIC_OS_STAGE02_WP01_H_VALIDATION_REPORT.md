@@ -5,7 +5,7 @@
 - **Status:** `BLOCKED`
 - **Execution posture:** `APPROVED_WITHOUT_CODE_EXECUTION`
 - **Validation commit baseline:** `4fc7c942364829433de4dc182708ad68ece16c4b`
-- **Validation report commit:** `ebd1a759aa5ec139e050d5a4ceef948fcdf9aa73`
+- **Validation report:** 本文件已提交至当前验证分支；最终 Git 提交 SHA 见交付消息。
 - **Data policy:** Synthetic identities, synthetic scopes, synthetic IAM states and controlled failure injection only
 - **Production identity:** Not used
 
