@@ -1,0 +1,33 @@
+{
+  "id": "NB-003",
+  "status": "OPEN",
+  "priority": "BLOCKING",
+  "title": "ACI-0102 Validation Closure",
+  "related_work_item": "ACI-0102",
+  "current_state": "BLOCKED: ACI-0102 remains AWAITING_VALIDATION",
+  "scope": "governance follow-up only",
+  "blockers": [
+    "ACI0102-BLK-001: 缺少 ACI-0102 独立 validation report",
+    "ACI0102-BLK-002: 运行时身份、权限、职责分离及持久化审计未验证",
+    "ACI0102-BLK-003: 缺少对应 human gate / approval 或正式豁免依据",
+    "ACI0102-BLK-004: 现有自动化测试不能证明真实 runtime 闭环",
+    "ACI0102-BLK-005: allowed paths 与实际 database repository / migration 存在范围治理不一致",
+    "ACI0102-BLK-006: 缺少可独立归因于 ACI-0102 的提交/差异/review 链",
+    "ACI0102-BLK-007: 缺少显式 dependencies 治理说明"
+  ],
+  "closure_criteria": [
+    "独立验证报告逐项覆盖 ACI-0102 acceptance criteria，并引用可复验证据",
+    "真实服务端 principal、角色、tenant/clinic scope、Encounter 归属/状态和不可变持久化审计完成验证",
+    "human gate / approval 或适用的正式豁免依据已记录",
+    "测试证据与 runtime 验证边界已明确，且不以 mock 通过替代真实闭环",
+    "allowed paths 与实际实现文件的治理关系已由受控记录确认",
+    "ACI-0102 的提交/差异/review 归因链可独立核对",
+    "dependencies、阻塞关系和验证责任已在受控记录中明确"
+  ],
+  "dependencies": [
+    "ACI-0102 独立验证主体与可复验证据",
+    "服务端可信身份/授权、tenant/clinic scope、资源归属和持久化审计运行时验证",
+    "ACI-0102 allowed paths 与实现范围的治理确认"
+  ],
+  "do_not_block": "ACI-0106 remains AUTHENTICATION_GATE_REQUIRED; do not alter its status, perform remote write, push, deploy, or implement new product functionality"
+}

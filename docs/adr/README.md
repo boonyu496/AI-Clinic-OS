@@ -6,6 +6,10 @@
 
 使用 `ADR-XXXX-简短标题.md`，并在受控 Task、交接文件和相关代码中相互链接。
 
+## 当前索引
+
+- [ADR-INDEX.md](./ADR-INDEX.md)：Stage 02 Gate 0 建立的决策组合与状态入口。索引中的 ADR 在项目所有者审查前均为 `Proposed`，不得表述为已接受或已实现。
+
 ## 模板
 
 ```md

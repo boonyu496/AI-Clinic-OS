@@ -1,0 +1,29 @@
+# AI Clinic OS Architecture Decision Record Index
+
+- **状态：** `PROPOSED_GOVERNANCE_INDEX`
+- **日期：** 2026-08-20（GMT+8）
+- **关联阶段：** Stage 02 Gate 0 — Release and Governance Lock
+- **目的：** 把现有架构 BASELINE 及其需要长期治理的决策，组织为可审查的 ADR 索引；本索引不改变数据所有权、接口、权限、运行时或生产配置。
+
+> 本索引和下列 ADR 均处于 `Proposed`，不应被表述为新近“已接受”或“已实现”的平台事实。其作用是让项目所有者能够在进入 WP-01 前明确接受、修订或拒绝每项架构决定。
+
+## Decision Portfolio
+
+| ADR                                                              | 决策主题                                 | 现有事实来源                                                                   | 状态                               | 要求的决策人                         |
+| ---------------------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------- | ------------------------------------ |
+| [ADR-001](./ADR-001-DATA-OWNERSHIP.md)                           | Data Ownership                           | `docs/01-*`、`docs/02-*`、`AGENTS.md`                                          | `Proposed`                         | 项目所有者 + 数据/临床治理责任人     |
+| [ADR-002](./ADR-002-TENANT-CLINIC-BOUNDARY.md)                   | Tenant / Clinic Boundary                 | `AGENTS.md`、`docs/02-*`、`docs/09-*`                                          | `Proposed`                         | 项目所有者 + 安全/权限责任人         |
+| [ADR-003](./ADR-003-MEDPLUM-FHIR-RESPONSIBILITY.md)              | Medplum/FHIR Responsibility              | `docs/01-*`、`docs/02-*`、`docs/03-*`                                          | `Proposed`                         | 项目所有者 + 临床数据责任人          |
+| [ADR-004](./ADR-004-ERPNEXT-MARLEY-RESPONSIBILITY.md)            | ERPNext / Marley Responsibility          | `docs/01-*`、`docs/02-*`、`docs/04-*`                                          | `Proposed`                         | 项目所有者 + 经营数据责任人          |
+| [ADR-005](./ADR-005-INTEGRATION-BOUNDARY.md)                     | Integration Boundary                     | `docs/01-*`、`docs/05-*`、`AGENTS.md`                                          | `Proposed`                         | 项目所有者 + 安全/集成责任人         |
+| [ADR-006](./ADR-006-WP-MVP-01A-LOCAL-DRUG-CATALOG-READ-MODEL.md) | WP-MVP-01A Local Drug Catalog Read Model | `WP-MVP-01-Drug-Management-Architecture-Decision.md`、`docs/02-*`、`AGENTS.md` | `Accepted — WP-MVP-01A scope only` | 项目所有者（已通过本工作包实施指令） |
+
+## Acceptance Protocol
+
+每份 ADR 必须由指定决策人审查，并将状态更新为 `Accepted`、`Rejected` 或 `Superseded`。接受一份 ADR 至少要求明确：适用范围、数据所有权影响、权限/安全影响、临床安全影响、运营成本、迁移步骤、回滚原则和验证证据。对来源于 `DRAFT` 文档的内容，不得将草案转述为已经验证的运行时行为。
+
+任何导致数据所有权、租户模型、平台直连方式、正式临床确认、患者匹配、审计不变量或知识隔离变化的后续提案，都必须以新的 ADR 或对已接受 ADR 的明确修订处理，不能作为业务实现中的附带修改。
+
+## Gate 0 Relationship
+
+建立 ADR 索引并不自动放行 WP-01。Gate 0 还需要关闭 Release Freeze、验证环境和不可变工件治理的未决项；详细状态见 [Gate 0 Closure Report](../../AI_CLINIC_OS_STAGE02_GATE0_CLOSURE_REPORT.md)。

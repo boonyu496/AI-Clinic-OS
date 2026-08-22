@@ -45,7 +45,8 @@ pnpm verify
 
 ## 文档
 
-- [总体开发计划](./AI-CLINIC-OS-MASTER-DEVELOPMENT-PLAN-v1.2-SMALL-CLINIC-2026-08-12.md)
+- [AI Clinic OS 诊所可交付计划（12–16 周）](./AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md)
+- [总体开发计划入口](./docs/00-MASTER-DEVELOPMENT-PLAN.md)
 - [工程文档索引](./docs/README.md)
 - [仓库协作规则](./AGENTS.md)
 - [长期任务交接记录](./AI-HANDOFF.md)

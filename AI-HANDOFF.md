@@ -452,29 +452,405 @@
 变更提交 `081fca1 fix(ai): make draft application atomic` 已推送到 `origin/delivery/p0-doctor-workspace`。审查材料为 `WP-MVP-04A Atomicity Fix Report.md`，以及更新后的 Feature/Risk/Technical Debt/Decision Log、`docs/05-INTEGRATION-CONTRACT.md` 和 `docs/16-TEST-STRATEGY.md`。当前工作区仍可能含其他既存未纳入变更；后续不得 reset 或混入。下一步是架构审查；只有新的明确授权后再处理 TD-04A-10。
 
 
-## 2026-08-22 GMT+8｜WP-MVP-04A Remote Release Verification
+## 2026-08-22 00:25:45 +08:00｜WP-MVP-04A Integrated AI Workflow Validation
 
-状态：`REMOTE_RELEASE_VERIFIED / IMPLEMENTED + TESTED / PENDING_ARCHITECTURE_REVIEW`。有效 GitHub 认证已恢复，候选提交 `0358d1b fix(release): restore integration module closure` 以普通 fast-forward 从远程 `95ea596` 推送至 `delivery/p0-doctor-workspace`；未使用 force push、force-with-lease、rebase、amend 或任何历史改写。
-
-发布后从更新远程创建 fresh clone，clone SHA 为 `0358d1bf284468e32afdc47b6184a0cb5ebb5bd5`。该新克隆独立通过 `pnpm install --frozen-lockfile`、全工作区 typecheck、Integration Vitest（27 文件 / 138 测试）和全工作区 build。Release Integrity Closure 的基础模块闭包现已在远程可复现；未修改 DeepSeek Provider、AI Draft、审核、显式原子应用、审计、临床安全或数据所有权。
-
-变更：新增 `WP-MVP-04A Remote Release Verification Report.md`，并更新 Feature、Risk、Technical Debt Log。TD-04A-12 已从候选可复现性升级为远程 fresh-clone 可复现性完成记录。未验证真实患者数据、生产 IAM、真实外部平台、真实 PostgreSQL failure-injection E2E 或生产启用；不得提升为 `E2E-VERIFIED` 或 `PRODUCTION-READY`。下一步：架构审查。
-
-
-## 2026-08-22 GMT+8｜WP-MVP-04A Final Closure Enhancement
-
-状态：`IMPLEMENTED + TESTED / PENDING_ARCHITECTURE_REVIEW`。本轮关闭 TD-04A-11：新增只读、已授权且 tenant/clinic/patient/encounter 四元 scope 限定的 pending AI Draft 恢复路径。Doctor Workspace 刷新、重挂载或重新进入同一 Encounter 时恢复最新待审核候选；空结果为 `draft: null`，不会伪造候选。
-
-边界：恢复不自动审核、应用或写入 Note Draft/FHIR/ERP/正式记录。成功恢复追加 `AI_DRAFT_RECOVERED_FOR_REVIEW` 审计，含 actor/scope/run/draft/correlation/hash。AI/Note Draft 仍隔离；医生必须显式审核，再使用既有原子 Apply 以医生确认字段写入 Note Draft。权限恢复失败或 Provider 生成失败只显示 AI 面板降级错误，手工 Note Draft 恢复和保存保持可用。
-
-验证：Doctor Web Vitest 16/16 通过，包含同 Encounter 重挂载恢复、审核、原子应用、无 Note 污染、权限失败与 Provider 失败降级；Integration Vitest 27 文件 / 141 测试通过；全工作区 typecheck、build 和 Prettier 通过。未新增 RAG、ASR、知识库、自动诊断、自动处方、实时架构、依赖或迁移。
-
-交付：`WP-MVP-04A Final Closure Enhancement Report.md`，Feature/Risk/Technical Debt/Decision Log 更新。TD-04A-11 完成记录保留；多个 pending 候选的列表/归档/过期策略与真实 PostgreSQL 读审计 E2E 未纳入范围。验证等级仍不高于 `IMPLEMENTED + TESTED`；等待架构审查。
+- 状态：`IMPLEMENTED + TESTED / DELIVERY_BLOCKED_PENDING_REMOTE_BASELINE_COMPLETION`；**不是** `E2E-VERIFIED` 或 `PRODUCTION-READY`，等待架构审查。
+- 任务目标：验证 AI Assistant 接入现有 Doctor Workspace 后的 AI Draft 与 Note Draft 隔离、医生显式应用、tenant/clinic/patient/encounter 范围、故障降级与重载行为；不得新增 AI 能力、RAG、知识库、ASR、自动诊断、自动处方或治疗建议。
+- 完成结果：新增前端集成测试 `App.integrated-workflow.test.tsx` 与后端 `ai-drafts.test.ts` 扩展。验证生成 AI 候选不写/不污染已恢复的手工 Note Draft；审核并显式应用时只提交医生确认的 Note Draft 字段，保留手工 `assessment`、`plan` 与版本；Provider 不可用和 AI 候选安全拒绝均不阻断手工保存；Note 保存失败时 UI 保持已审核候选与原 Note 内容。后端验证 generate/apply 使用同一 tenant/clinic/patient/encounter/doctor scope，Provider 未配置 fail-closed，未审核候选的原子应用被拒绝。
+- 范围结论：当前“诊断确认”及“处方、收费、发药与接诊完成”是 `Not available / Pending implementation` 占位状态，不是独立 Draft 契约；本轮仅确认 AI 未接入或改变它们。AI Draft 刷新恢复未实现：UI 没有持久 `aiDraftId` 或按 Encounter 恢复候选的 API；重挂载不会伪造旧候选已恢复，但不能恢复审核状态，已登记 `TD-04A-11`。
+- 变更文件：`apps/doctor-web/src/App.integrated-workflow.test.tsx`、`services/integration/src/routes/ai-drafts.test.ts`、`WP-MVP-04A Integrated AI Workflow Validation Report.md`、`WP-MVP-04A Feature Log.md`、`WP-MVP-04A Risk Log.md`、`WP-MVP-04A Technical Debt Log.md`、`WP-MVP-04A Decision Log.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 检查与结果：本地 Windows 工作区使用 `corepack.cmd pnpm` 复验通过：Doctor Web Vitest `2` 文件 / `19` 测试；Integration Vitest `28` 文件 / `145` 测试；Doctor Web 与 Integration `tsc --noEmit` 均通过；本轮七个测试/文档文件 Prettier 检查通过。
+- 发布阻塞：从 `origin/delivery/p0-doctor-workspace` 创建干净克隆后，Doctor Web `19` 测试通过，但 Integration 无法加载：远程 `services/integration/src/app.ts` 已导入 `./domain/default-authorization-service.js` 等模块，而远程树中不存在 `services/integration/src/domain/authorization.ts` 与 `default-authorization-service.ts`。本地通过依赖既有未跟踪基础文件；这些文件不属于本轮，绝不能混入 AI 验证提交。因而本轮**未创建提交、未推送**，已登记发布完整性风险和 `TD-04A-12`。
+- 影响评估：未改变 AI Draft-only、synthetic-only、医生审核/显式应用、原子事务、tenant/clinic/patient/encounter 范围或审计边界；未使用真实患者数据、真实 Provider、真实 Medplum、生产 IAM 或生产诊所。
+- 下一步：先由 authorization/billing/drug/inventory/clinic-admin 基础模块所属工作包将缺失文件以完整可审查提交发布到远程，并在新的干净克隆中恢复 Integration 回归；再重新应用本轮七项验证/文档改动、复验、提交并普通非强制推送。架构审查同时决定是否批准 AI Draft 恢复契约；在批准前不得用浏览器缓存或无范围“latest”查询替代。
+- 建议技能：与基础模块所属工作包相应的实现/测试技能；恢复本工作包时使用现有 Git/GitHub 受控交付流程。
 
 
-## 2026-08-22 GMT+8｜Doctor Trial Quality Gates Baseline Repair
+## 2026-08-22｜WP-MVP-04A Release Integrity Closure
 
-- 状态：LOCAL_QUALITY_GATES_PASS / NO_PUSH / RUN_1_NOT_STARTED。在 codex/doctor-trial-quality-gates 分支、LF 隔离工作树完成严格受限质量修复；未使用真实患者数据、生产凭据、真实 Medplum/ERP 或正式临床状态。
-- 变更范围：仅将三处 type-only import 改为 import type；将 AI-HANDOFF.md 加入 .prettierignore（append-only 历史保护）；仅格式化 Prettier 原始逐行清单中的16个非 handoff 基线文件。
-- 质量结果：frozen install、validate:agent-governance、validate:work-items、validate:handoffs、audit:dependencies、format:check、lint、typecheck、test、build 均通过。Integration Vitest 27 files / 141 tests passed；Doctor Web 测试也随全工作区命令通过。
-- 约束：未推送、未启动 Run 1，结果不构成 E2E、真实平台或生产就绪证明。下一步仅可按受控试用计划决定是否进入 synthetic draft-only Run 1。
+状态：`IMPLEMENTED + TESTED / CLEAN_CLONE_VERIFIED / REMOTE_PUSH_BLOCKED_BY_INVALID_GITHUB_TOKEN`。本轮没有修改 AI Assistant 业务逻辑、未使用 force push、未 rebase 已审查历史。
+
+已定位并恢复：远程 `delivery/p0-doctor-workspace` 的 `app.ts`/`server.ts` 已静态引用、但此前只存在于本地未跟踪工作区的模块闭包。授权核心明确属于 Stage 02 WP-01-B1；药品目录、库存状态、Billing Contract Shell、只读 Clinic Admin 分别属于 WP-MVP-01A、01B、02A、03A。候选干净克隆恢复这些既有实现、契约与同步回归测试后，锁定依赖安装、全工作区 typecheck、Integration Vitest（27 文件 / 138 测试）和全工作区 build 均通过。
+
+候选提交：`0358d1b fix(release): restore integration module closure`。它仅恢复远程组合根已有引用的基础模块和 Release Integrity Report / Feature / Risk / Technical Debt 日志；未添加依赖、迁移、生产 IAM、外部连接、自动诊疗能力或 AI 功能。
+
+发布阻塞：普通 `git push` 被 GitHub 拒绝，`gh auth status` 确认沙箱的 `GH_TOKEN` 与已保存 token 均无效。未重试认证或推送，未发生远程写入。因此 clean-clone 证据对候选提交有效，但远程分支尚未包含 `0358d1b`；待有效 GitHub 认证恢复后，应复核远程 head、普通非强制 push 该提交，并从更新后的远程重新 fresh clone 执行 install、typecheck、Integration test、build。
+
+交付材料：`WP-MVP-04A Release Integrity Report.md`（候选提交中）、WP-MVP-04A Feature/Risk/Technical Debt Log 更新。建议下一步使用 GitHub 认证/交付流程恢复有效凭据后继续；架构审查确认这是版本完整性修复而非 AI 功能扩张。
+
+
+## 2026-08-22｜WP-MVP-04A Remote Release Verification
+
+状态：`REMOTE_RELEASE_VERIFIED / IMPLEMENTED + TESTED / PENDING_ARCHITECTURE_REVIEW`。GitHub 认证恢复后，候选修复提交 `0358d1b` 以普通 fast-forward 从 `95ea596` 推送至 `delivery/p0-doctor-workspace`；未使用 force push、force-with-lease、rebase、amend 或历史改写。随后将 Remote Release Verification Report 和 Feature/Risk/Technical Debt/AI-HANDOFF 更新以文档提交 `5fddc98` 正常推送。
+
+最终远程 HEAD 与第二个 fresh clone SHA 均为 `5fddc98403d78f574d2497873e30487f643be030`。该新克隆独立通过 `pnpm install --frozen-lockfile`、全工作区 typecheck、Integration Vitest（27 文件 / 138 测试）与全工作区 build。此前 TD-04A-12 的远程分支可复现性阻塞已关闭。
+
+影响：未修改 DeepSeek Provider、AI Draft、医生审核、显式原子应用、审计、临床安全、数据所有权、迁移、生产 IAM 或外部平台配置。验证等级仍不高于 `IMPLEMENTED + TESTED`；真实患者数据、生产 IAM、真实 Medplum/ERPNext、真实 PostgreSQL failure-injection E2E 与生产启用均未验证。交付文件：`WP-MVP-04A Remote Release Verification Report.md` 及更新后的 Feature/Risk/Technical Debt Log。下一步：等待架构审查。
+# AI Clinic OS 最新交接快照
+
+## 2026-08-22｜WP-MVP-04A Final Closure Enhancement
+
+状态：`IMPLEMENTED + TESTED / REMOTE_FRESH_CLONE_VERIFIED / PENDING_ARCHITECTURE_REVIEW`。
+
+提交与远程：`38b20974fb2496179c7b4dfc5189724d1a0ad57a`（`feat(ai): restore pending drafts on refresh`）已普通 fast-forward 推送至 `delivery/p0-doctor-workspace`；未使用 force push、force-with-lease、rebase、amend 或历史改写。
+
+能力：新增 `GET /v1/encounters/:encounterId/ai-drafts/pending`，以 `AI_DRAFT_READ`、可信 principal、受信 Encounter 和 tenant/clinic/patient/encounter scope 读取最新 `PENDING_REVIEW` 候选；无候选返回 `draft: null`。成功恢复审计为 `AI_DRAFT_RECOVERED_FOR_REVIEW`。Doctor Workspace 重挂载可恢复候选，仍需医生显式审核及既有原子 Apply 才写 Note Draft。
+
+验证：最终远程 fresh clone 独立通过 `pnpm install --frozen-lockfile`、全工作区 typecheck、Doctor Web Vitest 16/16、Integration Vitest 27 文件 / 141 测试、全工作区 build。Provider 失败、权限失败、无候选、AI/Note Draft 隔离、恢复后审核与应用均有测试。
+
+边界：未新增 RAG、ASR、知识库、自动诊断、自动处方、自动应用、实时架构、依赖或迁移。仍不是 E2E-VERIFIED 或 PRODUCTION-READY；真实患者数据、生产 IAM、真实平台、真实 PostgreSQL 读审计/失败注入 E2E 和生产启用未验证。
+
+交付：`WP-MVP-04A Final Closure Enhancement Report.md`、Feature/Risk/Technical Debt/Decision Log、AI-HANDOFF 已推送。TD-04A-11 已关闭，等待架构审查。
+
+
+## 2026-08-22 GMT+8｜AI Clinic OS Master Delivery Board Reassessment
+
+- 状态：`DRAFT_FOR_ARCHITECTURE_REVIEW / NO_CODE_CHANGE`；已完成下一商业价值工作项的只读重新评估，未授权或实施任何代码、迁移、依赖、运行配置、密钥、外部连接或真实数据处理。
+- 任务目标：核验 WP-MVP-04A AI Assistant Alpha 的交付边界与上下游衔接，并基于基层诊所真实场景输出 Master Delivery Board Update、Priority Decision Log、Risk Log、Decision Log，等待架构审查。
+- 完成结果：新增 `AI-CLINIC-OS-MASTER-DELIVERY-BOARD-REASSESSMENT-2026-08-22.md`。结论为任务方向合理，但“已完成”仅可表述为 `IMPLEMENTED + TESTED / REMOTE_FRESH_CLONE_VERIFIED / PENDING_ARCHITECTURE_REVIEW`，不是 E2E 或生产完成。推荐下一工作项为 `PROPOSED-WP-MVP-05A Clinical History Foundation`：受范围保护、只读、来源可追溯的已确认临床事实面；明确不把 AI/Note Draft、库存、收费或浏览器缓存当作历史事实，也不立即编码。
+- 变更文件：`AI-CLINIC-OS-MASTER-DELIVERY-BOARD-REASSESSMENT-2026-08-22.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。未修改应用代码、迁移、依赖、配置、真实数据或远程 Git 引用。
+- 检查与结果：读取 `AGENTS.md`、`docs/README.md`、主规格、长期交接、WP-MVP-01B/02A/03A/04A 相关材料；在独立 `/home/ubuntu/ai-clinic-os-board-audit` fresh clone 中 detached 核验 `origin/delivery/p0-doctor-workspace` 的 `38b20974fb2496179c7b4dfc5189724d1a0ad57a`、干净状态、AI pending draft/atomic apply、Inventory Status 与 Billing unconfigured 边界；检索国家基本公共卫生服务与基层慢病连续照护依据；新文档 `corepack.cmd pnpm exec prettier --check` 通过，必需四个决策章节存在。未运行应用测试，因为未修改应用代码。
+- 数据归属/权限/审计/临床安全影响：仅审查与文档。Medplum/FHIR 临床事实、ERPNext/Marley 经营事实、现有 tenant/clinic/Encounter 范围、服务端授权、审计和 AI Draft-only 边界均未改变。拟议 Clinical History 要求未来仅读取已确认 FHIR 事实并写最小读取审计，未获得架构批准前不得实施。
+- 阻塞或剩余风险：等待 CH-G1 至 CH-G6 架构门禁（FHIR 事实白名单、授权范围、审计/隐私、未知/冲突、真实 FHIR 合成验证、回滚）书面结论；AI Alpha 仍缺真实 PostgreSQL failure-injection、生产 IAM/平台及真实数据外发治理验证。本地 Windows 的 `origin/delivery/p0-doctor-workspace` 跟踪引用落后于独立远程 clone，且部分本地候选文档未跟踪，禁止将其误报为远程发布证据。
+- 下一步明确动作：架构负责人仅审查并接受/修订 `PROPOSED-WP-MVP-05A` 范围和 CH-G1 至 CH-G6；批准后先创建独立的 Architecture + Implementation Plan 工作包，仍不得直接进入 Clinical History 代码、迁移、AI 扩张、处方、发药、收费或真实外部连接。
+- 建议技能：后续仅在获批实现阶段使用数据库迁移、FHIR/临床安全、审计、权限与安全测试相关技能；如涉及真实外部连接或自动化，再先读取对应专项技能。
+
+
+## 2026-08-22 GMT+8｜WP-MVP-05A Clinical History Foundation Architecture Decision Record
+
+- 状态：`APPROVED_FOR_ADR_ONLY / PROPOSED_PENDING_ARCHITECTURE_APPROVAL / NO_IMPLEMENTATION`；强制任务审查门禁结论为 `REVIEW_RESULT: APPROVED`，本轮只形成 ADR，未获得任何实现授权。
+- 任务目标：审查 Clinical History 是否改善一医或一医一护诊所真实复诊工作流、是否为产品能力、范围是否受控及其 SaaS 风险；通过后仅输出 `WP-MVP-05A-Architecture-Decision-Record.md`。
+- 完成结果：新增 `WP-MVP-05A-Architecture-Decision-Record.md`。ADR 决定为只读、确认事实受限、当前受信 Encounter 绑定、来源与版本可追溯的 Clinical History Foundation。初始候选资源仅为 `AllergyIntolerance`、`Condition` 与受代码白名单约束的终态 `Observation`；正式文档与 `MedicationRequest` 仅保留未来兼容、当前不返回。AI Summary、诊疗/处方建议、患者端、跨诊所共享、草稿/AI 数据、写入与本地病历副本均明确排除。
+- 变更文件：`WP-MVP-05A-Architecture-Decision-Record.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。未修改应用代码、迁移、API、UI、依赖、运行配置、密钥、外部连接或真实患者数据。
+- 检查与结果：读取最新交接、FHIR 数据模型草案、数据所有权、RBAC、Audit、Integration Contract、AI Safety、现有 Medplum Clinical Gateway 和 Doctor Workspace route；确认当前工作台只有 Encounter 时间线与基础身份安全头，现有临床历史读取路径由服务端授权、范围核验和审计保护。ADR 的 Prettier 检查通过，Task Review Result 和九个要求章节均存在。未运行应用测试，因为无代码改动。
+- 数据归属/权限/审计/临床安全影响：仅文档设计；Medplum/FHIR 继续拥有临床事实，Integration 不得建立第二套患者记录，Doctor Web 不得直连 FHIR。拟议独立动作 `CLINICAL_HISTORY_READ` 初始仅允许同范围 `DOCTOR + PHYSICIAN`；护士和管理员默认拒绝。拟议 `CLINICAL_HISTORY_VIEWED` 审计须最小化、append-only；审计/身份/授权不可用时历史读取 fail closed。上述均为 Proposed，尚未实际实现。
+- 阻塞或剩余风险：CH-G1 至 CH-G6 仍等待架构、临床安全、数据/隐私和权限责任人书面接受，特别是 FHIR profile/状态/版本真实验证、Observation 代码白名单、审计契约与回滚。当前生产 IAM、真实 Medplum/FHIR、正式病历签署/处方及真实患者数据均未获验证或授权。
+- 下一步明确动作：等待架构审查并接受/修订 ADR。仅在书面批准后，才可创建独立的最小 Architecture + Implementation Plan 工作包；不得直接编码、建 migration、冻结 API/DTO、接入真实数据、扩大 AI 或开放护士/管理员病史权限。
+- 建议技能：获批实现时使用 FHIR/临床安全、数据库迁移、审计、授权与安全测试相关技能；在连接真实平台、真实身份或外部服务前先读取相应专项技能。
+
+
+## 2026-08-22 GMT+8｜WP-MVP-05A Clinical History Foundation Implementation Plan
+
+- 状态：`APPROVED_FOR_PLAN_ONLY / DRAFT_PENDING_ARCHITECTURE_APPROVAL / NO_IMPLEMENTATION`；强制任务审查为 `REVIEW_RESULT: APPROVED`。本轮仅生成实施计划；上游 ADR 仍是 `PROPOSED`，本计划不构成架构、实现、迁移、真实 FHIR 或上线批准。
+- 任务目标：基于 `WP-MVP-05A-Architecture-Decision-Record.md` 编写无代码的最小实施计划，覆盖工作分解、API/前端/FHIR Adapter、授权、审计、测试、合成 FHIR、故障、回滚、worktree/提交与实施顺序。
+- 完成结果：新增 `WP-MVP-05A-Implementation-Plan.md`。计划维持 Medplum/FHIR 作为唯一临床事实源；Clinical History 仅从当前受信 Encounter 推导 Patient，初始候选资源仅为 `AllergyIntolerance`、`Condition` 与经批准 Observation 代码白名单的终态 `Observation`。计划提出独立 `CLINICAL_HISTORY_READ`（仅同范围 `DOCTOR + PHYSICIAN`）、`CLINICAL_HISTORY_VIEWED` 最小审计、受保护的 Encounter 绑定只读 API operation，以及 `DoctorWorkspacePanel` 中不带写入/AI 的 History card；全部为待批准设计。
+- 明确排除：clinical history database、FHIR mirror、AI summary、RAG、embedding、新 AI Provider、患者门户、Medication Operations、处方/发药、库存、Billing、跨诊所共享、批量导出、后台同步、真实患者数据和本地长期敏感缓存。
+- 变更文件：`WP-MVP-05A-Implementation-Plan.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。未修改应用代码、迁移、API、UI、依赖、配置、密钥、外部连接或真实数据。
+- 检查与结果：重新读取 `AGENTS.md`、最新 `AI-HANDOFF.md` 和 `C:\Temp\ai-clinic-os-handoff.md`；读取 WP-MVP-05A ADR、当前 Domain/Authorization/Medplum transport/Adapter/Workspace audit/前端 client/panel、审计 migration 与测试策略。实施计划 Prettier 检查通过，Task Review 与 12 项所需计划章节均存在。未运行应用测试，因为无代码改动。
+- 数据归属/权限/审计/临床安全影响：仅文档计划。规划中 FHIR 保持唯一临床事实源，Integration 不建第二患者记录，Doctor Web 不直连 FHIR；授权拒绝必须早于任何 FHIR History read，审计失败必须 fail closed，历史不可用不得阻断 Quick Visit/手工 Note Draft。均未实现。
+- 阻塞或剩余风险：CH-G1 至 CH-G6、Observation code/unit 白名单、FHIR profile/state/version、最小审计字段与 migration 必要性、synthetic FHIR contract、真实 sandbox 使用、回滚演练均须书面批准。不能将合成/fake 测试称为真实 Medplum、E2E 或生产验证。
+- 下一步明确动作：等待架构、临床安全、数据/隐私、权限与 FHIR 责任人接受 ADR 和实施计划。批准后只能先在独立 worktree/fresh clone 以 exact remote SHA 开始最小实现；不得修改当前用户工作区或跳过任何门禁。
+- 建议技能：获批后使用 FHIR/临床安全、数据库迁移、审计、授权、前端可访问性与安全测试相关技能；在真实平台、真实身份或外部连接之前先读取相应专项技能。
+
+
+## 2026-08-22 GMT+8｜WP-MVP-05A Clinical History Foundation Implementation Pre-Coding Review
+
+- 状态：`REVIEW_RESULT: REJECTED / BLOCKED_PENDING_ARCHITECTURE_APPROVAL / NO_CODE_CHANGE`。
+- 任务目标：在创建隔离 worktree、核对基线或开始 WP-MVP-05A 代码实现前，审查该实现是否与 ADR/实施计划、基层诊所定位、FHIR 单一事实源、非 AI 边界和无第二患者记录要求一致。
+- 审查结果：技术方向本身符合一医或一医一护诊所的真实复诊流程，且拟议范围可保留 FHIR 单一事实源、排除 AI 扩张和第二患者记录；但实现前置批准未满足。`WP-MVP-05A-Architecture-Decision-Record.md` 状态仍为 `PROPOSED — DRAFT FOR ARCHITECTURE APPROVAL`，`WP-MVP-05A-Implementation-Plan.md` 状态仍为 `DRAFT — IMPLEMENTATION PLAN PENDING ARCHITECTURE APPROVAL`。CH-G1 至 CH-G6、Observation code/unit 白名单、FHIR profile/state/version、审计字段/migration 判断、synthetic FHIR contract、sandbox 与回滚证据均未获书面接受。
+- 变更文件：仅追加 `AI-HANDOFF.md` 并覆盖 `C:\Temp\ai-clinic-os-handoff.md`。未创建隔离 worktree、未确认/使用 baseline SHA、未执行 Git 写操作、未修改应用代码、迁移、API、UI、依赖、配置、密钥、外部连接或真实数据。
+- 检查与结果：读取 `AGENTS.md` 的 DRAFT/安全边界规则以及长期交接的最新 WP-MVP-05A ADR/实施计划状态；确认仓库规则禁止将 DRAFT 当作已验证事实，并要求安全边界变化获得显式人工审查。
+- 数据归属/权限/审计/临床安全影响：无实现影响。FHIR/Medplum 临床事实所有权、现有授权和审计不变；未创建任何历史读取、AI、患者记录或审计写入路径。
+- 阻塞或剩余风险：没有架构、临床安全、数据/隐私、权限与 FHIR 责任人的书面批准时，开始代码会绕过既定 CH-G1 至 CH-G6 门禁，并可能在事实确认、范围授权、敏感读取审计、Observation 语义和回滚方面引入不可接受的 SaaS/临床安全风险。
+- 下一步明确动作：等待人类架构审批明确接受 ADR、实施计划与 CH-G1 至 CH-G6。收到书面批准后，重新运行实现前审查；仅在通过后从 exact remote baseline SHA 创建隔离 worktree，再开始 W1。
+- 建议技能：获批准实现时使用 FHIR/临床安全、数据库迁移、审计、授权、前端可访问性与安全测试相关技能；在真实平台、真实身份或外部连接之前先读取相应专项技能。
+
+
+## 2026-08-22 GMT+8｜WP-MVP-05A Clinical History Foundation Architecture Approval Record
+
+- 状态：`APPROVED_FOR_CONTROLLED_IMPLEMENTATION / NO_IMPLEMENTATION_IN_THIS_TASK`；强制任务审查为 `REVIEW_RESULT: APPROVED`。已创建正式架构批准记录，允许后续按 W1–W8 顺序进行隔离、受控开发；本记录不授权生产、临床部署、真实患者数据、真实生产 FHIR、生产 IAM 或真实外部平台。
+- 任务目标：补齐 WP-MVP-05A 从 ADR、实施计划到受控工程实施之间的缺失批准链条；仅创建 `WP-MVP-05A-Architecture-Approval-Record.md`，不实施任何代码或配置。
+- 完成结果：新增 `WP-MVP-05A-Architecture-Approval-Record.md`。记录审查并接受 ADR 的只读/当前 Encounter/FHIR 单一事实源边界及实施计划的 W1–W8 顺序，明确授权受控实现。`CH-G1` 至 `CH-G6` 被保留为硬性执行门禁：它们必须按各 W 工作包前置条件书面满足，未满足时必须停止当前及后续工作；本批准不取消或绕过任何安全门禁。
+- 已批准边界：仅同范围 `DOCTOR + PHYSICIAN + membership` 可通过独立 `CLINICAL_HISTORY_READ` 读取；初始候选资源仅为 `AllergyIntolerance`、`Condition` 和经批准 vital-sign code/unit 白名单的终态 `Observation`；最小 `CLINICAL_HISTORY_VIEWED` 审计必须 fail closed。明确禁止 clinical history database、FHIR mirror、AI summary、RAG、embedding、新 AI Provider、Patient Portal、Medication Operations、Billing、跨诊所共享、患者端、真实数据或任何生产发布。
+- 变更文件：`WP-MVP-05A-Architecture-Approval-Record.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。未创建 worktree、未确认/使用 baseline SHA、未执行 Git 写操作、未修改代码、迁移、API、UI、依赖、配置、密钥、外部连接或真实数据。
+- 检查与结果：读取 `AGENTS.md`、最新 Handoff、ADR 状态/CH-G1 至 CH-G6/Decision Log 以及实施计划授权范围；批准记录 Prettier 检查通过，Task Review、全部八项要求章节、CH-G1 至 CH-G6 和 production exclusion 均存在。未运行应用测试，因为无代码改动。
+- 数据归属/权限/审计/临床安全影响：仅治理文档。Medplum/FHIR 临床事实所有权、现有 tenant/clinic scope、服务端授权和审计不变；后续实现仍不得创建第二患者记录或前端 FHIR 直连，并须在审计/身份/授权失败时对 History fail closed。
+- 阻塞或剩余风险：批准的是受控工程，不是执行完成。W1 前仍需 CH-G1/G4 具体书面结论；W2 前 CH-G1/G5；W3 前 CH-G2；W4 前 CH-G3；W5/W6 前相关 gate 复核；W8/发布决策前 CH-G6。真实 Medplum sandbox 仍需要单独的非生产、最小权限、无真实数据与清理审批。
+- 下一步明确动作：新任务可重新运行 WP-MVP-05A 实现前审查；在确认 exact remote baseline SHA 后创建隔离 worktree，并仅从 W1 开始，逐项记录 gate 证据、测试、风险与真实验证等级。不得修改当前用户工作区，不得 force push 或重写历史。
+- 建议技能：进入实现前先按实际范围使用 FHIR/临床安全、数据库迁移、审计、授权、前端可访问性与安全测试相关技能；连接真实平台、身份或外部服务前先读取对应专项技能。
+
+
+## 2026-08-22 GMT+8｜WP-MVP-05A CH-G1 / CH-G5 Acceptance Record
+
+- 状态：`DOCUMENTED / GOVERNANCE_ACCEPTED / NO_W2_IMPLEMENTATION`；强制任务审查为 `REVIEW_RESULT: APPROVED`。本轮只创建 CH-G1/CH-G5 正式接受记录，不实施 W2，不修改代码、API、UI、依赖、迁移、配置、密钥、外部连接或真实数据。
+- 任务目标：为 W2 的前置门禁形成正式、可审查的 `FHIR Clinical Fact Boundary` 与 `Synthetic FHIR Validation Contract`，并在用户进一步批准前停止在文档阶段。
+- 完成结果：新增 `WP-MVP-05A CH-G1 CH-G5 Acceptance Record.md`。CH-G1 固定初始白名单为 `AllergyIntolerance`、`Condition` 与闭集 vital-sign `Observation`；定义状态、Patient/scope、来源、版本、临床/记录时间与 `CONFIRMED_FACT` / `NO_CONFIRMED_RECORD` / `NOT_AVAILABLE` / `PARTIAL_DATA` / `UNKNOWN` 语义。CH-G5 固定 synthetic-only fixture、FHIR R4 最小形状、scope/status/version/error 验证矩阵、十项负向测试和无真实患者数据边界。`UNKNOWN` 尚无已接受 profile 表达，禁止实现自行产生。
+- 变更文件：`WP-MVP-05A CH-G1 CH-G5 Acceptance Record.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。未修改任何应用代码、迁移、API、UI、依赖、配置、密钥、外部连接或真实患者数据。
+- 检查与结果：读取 `AGENTS.md`、最新 `AI-HANDOFF.md`、最新 `C:\Temp\ai-clinic-os-handoff.md`、05A ADR/实施计划/架构批准记录、FHIR 数据模型、测试策略和既有 Medplum gateway；引用 HL7 FHIR R4 Vital Signs Profile。接受记录经 `corepack.cmd pnpm exec prettier --check "WP-MVP-05A CH-G1 CH-G5 Acceptance Record.md"` 通过；`git diff --check` 无空白错误。未运行应用测试，因为未修改应用代码。
+- 数据归属/权限/审计/临床安全影响：仅治理文档；Medplum/FHIR 保持唯一临床事实源；禁止 FHIR mirror、缓存、第二患者档案、前端 FHIR 直连及自由 resource/query。没有新增授权、审计、读取或临床行为，也没有处理真实患者数据。
+- 阻塞或剩余风险：本记录不验证 W1 已完成，W1 仍须独立、可核验的完成证据，且 CH-G4 仍需独立接受。禁止将 synthetic/fake 测试表述为真实 Medplum、E2E 或生产验证；真实 sandbox/生产/患者数据仍未获授权。用户明确要求等待进一步批准，不得启动 W2。
+- 下一步明确动作：等待用户对 W2 的明确批准；若获批准，先核验 W1 完成与 CH-G4 状态、确认本接受记录未失效，再在隔离 worktree 内按最小范围实施只读 Adapter。
+- 建议技能：若进入真实平台或自动化，先读取相应专项技能；在 W2 实现阶段使用 FHIR/临床安全、授权、审计和安全测试相关技能。
+
+
+## 2026-08-22 GMT+8｜WP-MVP-05A W2 Preflight Evidence Reconciliation
+
+- 状态：`REVIEW_RESULT: APPROVED / W2_READINESS: BLOCKED / NO_IMPLEMENTATION`。本轮仅复核既有证据，未创建架构文档、未重复 ADR/CH-G1/CH-G5、未修改代码、未创建 worktree、未运行实现。
+- 任务目标：核验 Architecture Approval Record、CH-G1、CH-G5 与 W1 Domain Foundation 实施证据，判断 W2 的开始条件是否已经满足。
+- 已核验的证据：`WP-MVP-05A-Architecture-Approval-Record.md` 存在并显示 `APPROVED FOR CONTROLLED IMPLEMENTATION`；`WP-MVP-05A CH-G1 CH-G5 Acceptance Record.md` 存在，明确接受 CH-G1/CH-G5 的受控边界。二者满足 W2 的治理文档前提。
+- 缺失/不可核验证据：W1 完成证据未能在当前可达 Git 对象或 W1 worktree 中核实。先前临时交接引用的 W1 SHA `58c77decf2f27d0acd6a87bf603749f6a821d2d7` 对当前 Git 数据库为不可达对象；现有 `D:\chengxu\Clinic Management System-wp-mvp-05a-w1` worktree 干净，HEAD 为 `8a84107e87c66666b95500350f568c9bd887b162`，且未发现可识别的 Clinical History W1 领域契约/测试文件或 W1 完成记录。不得把旧临时快照的未证实声明升级为可审计实施证据。
+- 检查与结果：只读检查两个治理文件、长期/临时交接、`git cat-file`、现有 worktree 元数据、W1 worktree 的状态/日志/文件痕迹。未运行应用测试，因为未改动代码；未创建新 worktree。
+- 数据归属/权限/审计/临床安全影响：无实现影响；FHIR 单一临床事实源、现有授权/审计边界和无真实患者数据限制不变。
+- 下一步明确动作：补充一个可达、可复现的 W1 完成证据（提交 SHA 或可审查的干净 worktree、变更文件及实际测试结果），随后重新执行此只读核对。证据补齐前不得开始 W2。
+
+
+## 2026-08-22 GMT+8｜WP-MVP-05A W1 Evidence Recovery
+
+- 状态：`REVIEW_RESULT: APPROVED / RECOVERY_REQUIRED / CHECK_ONLY`。本轮仅检索先前报告的 W1 证据；未重写 Git 历史、未创建实现、未修改代码、未启动 W2。
+- 任务目标：核验 W1 报告提交 `58c77decf2f27d0acd6a87bf603749f6a821d2d7`、交接 SHA `ab17eb0668258d36a6f26c7f4107d303c4df893d`、本地/远程引用、对象数据库、现有 worktree 和三个指定 W1 文件。
+- 核验结果：两个报告 SHA 均不在当前 Git 对象库（`git cat-file` 缺失）；`git fsck --full --no-reflogs --unreachable` 未找到任一目标对象；本地只存在 `delivery/wp-mvp-05a-w1`，HEAD 为 `8a84107e87c66666b95500350f568c9bd887b162`；`git ls-remote --heads origin` 未返回 `wp-mvp-05a` 远程分支。现有 W1 worktree 位于 `D:\chengxu\Clinic Management System-wp-mvp-05a-w1`，干净但不包含指定 W1 证据文件。
+- 指定文件：`services/integration/src/domain/clinical-history.ts`、`services/integration/src/testing/clinical-history-fixtures.ts`、`services/integration/src/domain/clinical-history.test.ts` 在该 W1 worktree 均不存在；可达 Git 历史中也未找到对应文件记录。
+- 数据归属/权限/审计/临床安全影响：无。没有改变 FHIR 单一事实源、临床范围、授权、审计、真实数据或运行时行为。
+- 恢复建议：从先前执行环境、开发者本地 reflog/备份、CI artifact 或曾持有 `58c77dec…` 的克隆恢复该提交及其父链；恢复后验证提交对象、三个指定文件、测试输出与基线关联，再重新执行 W2 preflight。证据恢复前保持 `W2_READINESS: BLOCKED`。
+
+
+## 2026-08-22 GMT+8｜WP-MVP-05A W1 Recovery Decision
+
+- 状态：`REVIEW_RESULT: APPROVED / DECISION: REIMPLEMENT_W1 / NO_IMPLEMENTATION`。本轮仅进行恢复决策，不修改代码、不提交、不创建 worktree、不启动 W2。
+- 结论：选择 **REIMPLEMENT_W1**。原始 W1 的可审计恢复路径不可用，继续寻找的边际收益低于从当前批准的 CH-G1/CH-G5 契约重新实现最小 W1 的成本与可验证性收益。
+- 证据可用性：沙箱工作区未发现 WP-MVP-05A 或 clinical-history 工件；已注册的 41 个 worktree 均不含三个指定 W1 文件；常见本机临时/备份位置没有保存 W1 提交或报告。报告的 `58c77decf2f27d0acd6a87bf603749f6a821d2d7` 与 `ab17eb0668258d36a6f26c7f4107d303c4df893d` 在本地对象、引用、`git fsck`、远程 branch refs 与 GitHub Git objects API 均不可得。
+- 成本与风险：若发现一个明确的原始 clone/CI artifact，额外恢复检索预计 1–3 工时；在当前证据条件下没有有界完成时间，且存在恢复错误/不可复现及把旧证据误报为当前实现的风险。重新实现最小 W1 的拆分估算为约 6 工时（契约/fixture 1.5、纯映射 1.5、测试 2、质量复核 1），并仍须在独立、经批准的实现任务中执行。
+- 下一步明确动作：只有在用户明确批准新的 W1 reimplementation 任务后，才从干净基线隔离工作树重做 W1；采用已接受的 CH-G1/CH-G5，补齐最小 DTO、纯映射、合成 fixture、测试与可达提交证据。此前 W2 继续 `BLOCKED`。
+
+
+## 2026-08-22 GMT+8｜24 日受控医生试用恢复方案
+
+- 状态：`PLAN_READY / NO_IMPLEMENTATION / PRODUCTION_MEDICAL_GO_LIVE_BLOCKED`。本轮因用户指出交接和交付链路失真，停止围绕不可达 W1 SHA 的循环审查，改为建立截至 8 月 24 日的单一可信交付方案；未修改应用代码、迁移、API、UI、依赖、配置、密钥、外部连接或真实患者数据。
+- 任务目标：从实际代码/运行/交接事实出发，定义一个可由医生完成工作流演练的受控试用版本，并明确真实患者生产医疗上线当前不可承诺的原因。
+- 完成结果：新增 `2026-08-24-Controlled-Doctor-Trial-Recovery-Plan.md`。方案采用“远程可达 SHA → 干净独立验证目录 → 质量门禁 → 两次独立冷启动 → 医生受控试用 → TRIAL_GO/NO_GO”的唯一证据链。W1/W2 移出 24 日 release train；唯一试用闭环为 Patient Search/人工确认/Direct Encounter/Doctor Workspace/三类 Draft/刷新恢复，使用合成数据与 draft-only 边界。
+- 关键事实：原 24 日运行手册指定 baseline `23cd6f21074da2866df4eada2eef73ea7d77f385` 已不可达，所指 worktree 当前在 `366b97badf2d821acd5caf4550b2743cbaf1b965`，因此旧手册不能直接执行。当前脏主工作区及不可达 handoff SHA 不再作为发布事实。
+- 计划与检查：方案约 16 工时（22 日候选冻结/质量/首次 runtime 4，23 日两次独立 cold start 与医生走查 8，24 日受控试用与决策 4）；Markdown 已通过 `corepack.cmd pnpm exec prettier --check` 与 `git diff --check`。未运行应用测试，因为本轮没有代码改动。
+- 数据归属/权限/审计/临床安全影响：仅交付计划。Medplum/FHIR 临床事实所有权、租户范围、服务端授权与审计不变。24 日只允许 synthetic data 与 development principal，AI/Note/Diagnosis/Prescription 均为 Draft-only；真实 Medplum、真实患者、正式签署/确认/处方、生产 IAM/网络均明确禁止。
+- 阻塞/下一步：用户需确认 24 日目标为 A（推荐：受控医生试用）或 B（真实患者生产医疗上线）。选择 A 后立即在干净独立目录冻结一个远程可达 release candidate 并按方案执行；选择 B 后停止 24 日上线承诺，先建立生产平台、隐私、安全、身份、审计、备份恢复和临床责任门禁项目。
+
+
+## 2026-08-22 GMT+8｜受控医生试用第一阶段：候选冻结与环境就绪
+
+- 状态：`PHASE_1_COMPLETE / CANDIDATE_FROZEN / NO_CLINICAL_PRODUCTION_USE`。用户选择方案 A（受控医生试用）；本阶段没有使用真实患者数据、没有启动 W1/W2、没有修改候选代码或创建提交。
+- 候选事实源：远程 `origin/delivery/p0-doctor-workspace` 可达，已冻结 SHA `38b20974fb2496179c7b4dfc5189724d1a0ad57a`（`feat(ai): restore pending drafts on refresh`）。
+- 唯一验证工作树：`D:\chengxu\_worktrees\doctor-trial-2026-08-24`，以 detached HEAD 精确指向上述 SHA。`git status --porcelain` 无输出，`git diff --check` 通过，故当前候选工作树干净。
+- 运行前置：Node `v22.14.0`、pnpm `11.16.0`、Docker Server `29.5.3`。初检发现 Docker daemon 未启动；已启动本机 Docker Desktop 并复核守护进程可用。`pnpm-lock.yaml`、`.env.example` 与 `infra/docker/compose.dev.yml` 均存在。
+- 下一步明确动作：在该唯一工作树从 lockfile 安装依赖，然后运行 typecheck、核心 tests、build 与 dependency audit；仅在全部通过后创建 development-only `.demo-run.env` 并开始 Run 1。不得运行旧手册中不可达 baseline，且不得使用真实患者数据、生产凭据、真实 Medplum 或正式临床状态。
+
+
+## 2026-08-22 14:13 GMT+8｜本地 Manus 桌面编排与质量门禁独立复验
+
+- 状态：`MANUS_DESKTOP_CONTROL_VERIFIED / LOCAL_QUALITY_GATES_TESTED / NO_PUSH / RUN_1_NOT_STARTED`。已通过 Windows UI Automation 实际控制本地 Manus 桌面端，下发候选冻结、质量诊断和受限修复任务，并以 Git 状态和仓库命令独立复核其产物；没有声称完成整个项目或达到生产就绪。
+- 完成结果：Manus 在隔离工作树 `D:\chengxu\_worktrees\doctor-trial-2026-08-24-quality-fix`、本地分支 `codex/doctor-trial-quality-gates` 创建提交 `ef6e0e7e11be70075d61e455808e8cfe0dcb519e`，父提交为远程可达候选 `38b20974fb2496179c7b4dfc5189724d1a0ad57a`。提交仅包含三处 type-only import 修正、append-only 交接文件的 Prettier 排除和既有基线格式修复；工作树干净，远端无同名分支。
+- 实际检查：独立执行 `corepack.cmd pnpm run verify` 通过：agent governance、work items、handoffs、生产依赖审计、Prettier、ESLint、typecheck、tests 和 build 全绿；Integration Vitest 27 文件/141 项、Doctor Web 1 文件/16 项通过。`git diff --check` 通过，`AI-HANDOFF.md` 仅末尾追加。Manus 意外写入的共享仓库 `core.autocrlf=false`/`core.eol=lf` 已撤销，恢复原全局 `core.autocrlf=true` 且 `core.eol` 未设置。
+- 数据归属/权限/审计/临床安全影响：本轮只验证本地候选与开发编排链路；未连接真实 Medplum/ERP、未使用真实患者数据或生产凭据、未执行正式临床确认/处方/库存/财务操作。FHIR 与 ERPNext 的事实所有权、租户/诊所范围、服务端授权、审计和 Draft-only 临床边界均未改变。
+- 阻塞与风险：这只证明本地静态门禁、单元测试和构建，不是 E2E、真实平台集成或生产医疗上线证明。根工作区仍含大量既有未提交/未跟踪内容，本轮未整理或覆盖；Run 1 尚未开始。
+- 下一步明确动作：如继续方案 A，只能从提交 `ef6e0e7e…` 在隔离环境执行 synthetic data、development principal、draft-only 的 Run 1 冷启动与浏览器证据采集；任何真实患者或生产上线仍需独立的人审、隐私、安全、IAM、审计、备份恢复与临床责任门禁。
+- 建议技能：`browser:control-in-app-browser`（Run 1 浏览器证据）与 `diagnosing-bugs`（运行时失败定位）。
+
+## 2026-08-22 14:49 GMT+8｜Stage 00-A 基线与交付门禁只读核验
+
+状态：`HOLD / OBSERVED / NO_LOCAL_MUTATION / DOCUMENT_BASELINE_CONFLICT`。
+
+任务目标：按用户要求建立“ChatGPT 主决策 + 独立工程复核”的新会话阶段协作，并在不影响桌面脏工作树的前提下完成 Stage 00-A 基线状态地图。
+
+完成结果：已建立独立 ChatGPT 阶段 0 会话并取得主决策包；独立核验后形成沙箱报告 `AI_CLINIC_OS_STAGE00_BASELINE_STATUS_REPORT.md`。桌面工作树 `delivery/p0-doctor-workspace` 仍在 `95ea596`，远程交付头为 `38b20974`，中间缺少 `0358d1b`、`5fddc98`、`38b20974` 三个提交；桌面存在 17 个已跟踪修改和大量未跟踪文件。未执行 pull、merge、rebase、reset、restore、checkout、clean、stash、写入、删除或远程推送。
+
+文档基线：远程交付头与本地均有 `docs/00-MASTER-DEVELOPMENT-PLAN.md` 指向的 v1.2 主计划缺失，而 v2.0 总体规范存在。已证实 v2.0 可追溯到受控基线历史，但未找到其正式取代 v1.2 的批准证据；保持 `DOCUMENT_BASELINE_CONFLICT`，不得把 v2.0 擅自标为唯一正式主规范。`docs/README.md` 中 FHIR/ERP 数据模型和部署仍为 DRAFT，不得提升为已验证平台事实。
+
+实际检查：读取 `AGENTS.md`、最新交接、docs 索引和 v2.0 规范；通过 GitHub API 与隔离远程克隆核实交付分支、提交链和文档路径；仅读取本地状态清单。未重跑构建/测试，因此不新增测试证据。
+
+数据归属/权限/审计/临床安全影响：未改动患者、Encounter、临床笔记、处方、库存、账单、迁移、权限、审计、外部凭据或真实平台；保护措施用于避免未核验 AI/权限/临床记录逻辑被错误同步或覆盖。
+
+阻塞与剩余风险：缺失 v1.2 与 v2.0 的正式替代裁决；本地未提交/未跟踪变更的来源、依赖和与远程三提交的重叠尚未分类；Git 输出提示 `.runtime-diagnosis-worktree-link/` 无法打开，未修复。
+
+下一步明确动作：用户确认后，新建 ChatGPT“Stage 00-B：文档主源、变更归属与安全接续”会话；只读取比较 v1.2/v2.0 批准链、BASELINE 冲突矩阵、本地变更逻辑分组及其与远程三提交的重叠/依赖图，并输出待人类批准的裁决包。建议技能：`manus-config`（仅协作接入检查已完成），无需新增外部连接。
+
+## 2026-08-22 15:36 GMT+8｜Stage 00-B 文档主源、变更归属与安全接续裁决复核
+
+状态：`HOLD / HUMAN_GOVERNANCE_DECISION_REQUIRED / NO_LOCAL_MUTATION`。
+
+任务目标：在新的 ChatGPT 会话内获取文档主源、脏工作树归属、隔离验证和 P0 节点的主裁决，并以仓库宪章和实际证据独立复核。
+
+完成结果：已建立独立 ChatGPT Stage 00-B 会话并取得主裁决。已在沙箱形成 `AI_CLINIC_OS_STAGE00B_GOVERNANCE_DECISION_REVIEW.md`。采纳“继续 HOLD、禁止破坏性 Git、未分类代码/迁移不默认采纳、验证按证据级别推进、日期未分配”的方向。拒绝 ChatGPT 将 v2.0 原有 Phase 1–7 重解释为七个子业务步骤的建议，因其与 v2.0 原文定义冲突；后续只能沿用原 Phase 1–7 或经正式治理批准另建映射。v1.2 缺失，不能表述为可用历史参考。
+
+数据归属/权限/审计/临床安全影响：未改动任何患者、Encounter、临床、处方、库存、账单、迁移、权限、审计、外部凭据或真实平台。继续保护本地未提交变更，避免未核验的临床/权限/审计逻辑被覆盖或并入。
+
+实际检查：已阅读完整 Stage 00-B ChatGPT 决策包，并对其中的文档采用条件、P0 阶段映射、验证分级和停止条件完成独立核验；未运行安装、构建或测试。
+
+阻塞与风险：v2.0 是否正式采用、v1.2 缺失记录方式、脏工作树变更责任归属、隔离副本验证是否获准，均需产品/架构/项目/发布责任人明示批准。P0 日期保持 `UNASSIGNED`。本地 `.runtime-diagnosis-worktree-link/` 读取告警未处理。
+
+下一步明确动作：经用户确认后，新建 ChatGPT `Stage 00-C：隔离证据包与变更归属确认` 会话，仅生成只读文档/本地-远程重叠/依赖证据包；在收到“允许隔离验证”批准前，不运行 L2/L3 安装、类型检查、测试或构建。建议技能：无需新增技能；继续遵循 `AGENTS.md` 和现有交接。
+
+## 2026-08-22 15:50 GMT+8｜Stage 00-C 隔离证据包与变更归属确认
+
+状态：`FACT_BASELINE_COMPLETED / HOLD_CONTINUES / GOVERNANCE_DECISION_REQUIRED / NO_LOCAL_MUTATION`。
+
+任务目标：按用户批准的“隔离副本与桌面工作树只读查询”范围，建立远程交付、文档血缘和本地变更归属的脱敏证据包；不得运行安装、测试、构建或代码。
+
+完成结果：已建立独立 ChatGPT Stage 00-C 会话并独立复核其主证据方案。沙箱输出：`AI_CLINIC_OS_STAGE00C_EVIDENCE_REVIEW.md` 与 `/home/ubuntu/stage00c-evidence/`。远程 `95ea596..38b20974` 三提交共有 64 个唯一路径；本地 17 个已跟踪修改中 14 个与远程出现路径级重叠，3 个为本地独立文档候选。未跟踪资产中，授权、账单、库存、身份、临床、AI 草稿、迁移、ADR、诊断/归档工件均被标为需隔离/人工复核。路径重叠不等于内容相同、来源合法、可合并、已批准或已验证。
+
+文档裁决：再次证实 v1.2 路径在远程树与可用历史中缺失；v2.0 可追溯但未批准采用。`DOCUMENT_BASELINE_CONFLICT` 保持。P0 日期为 `UNASSIGNED`；未声称功能完成、E2E、生产就绪或获得 L2/L3 验证授权。
+
+数据归属/权限/审计/临床安全影响：未读取或导出真实患者、FHIR、数据库、库存、账单、审计、凭据或生产配置内容；未修改桌面工作树、远程分支、文档基线、迁移、权限或临床/运营逻辑。高风险路径仅以路径/领域标签登记。
+
+实际检查：只读 Git 分支、对象、树、路径和历史；形成文档存在性/历史、远程路径索引和本地-远程路径级归属矩阵。未安装依赖、未运行 typecheck/test/build、未执行脚本、未解包归档、未修复 `.runtime-diagnosis-worktree-link/`。
+
+阻塞与剩余风险：仍需项目治理责任人决定 v2.0 是否通过 Version Adoption Decision 成为唯一后续主规范，及 v1.2 缺失登记方式；桌面与远程重叠文件尚无内容级比较，未跟踪清单受链接告警影响而未完成可靠性盘点；任何恢复、合并或 L2/L3 验证仍未授权。
+
+下一步明确动作：仅在用户明确批准“起草并审批 Version Adoption Decision”后，新建 ChatGPT `Stage 00-D：Version Adoption Decision 与 P0 规范映射` 会话，产出决策草案、缺失登记、基线影响矩阵和不改变 v2.0 原义的 P0 Phase 1–7 映射；不触碰桌面工作树或运行代码。建议技能：无需新增技能；继续遵循 `AGENTS.md`。
+
+## 2026-08-22 15:53 GMT+8｜Stage 00 进度展示与下一会话决策路径澄清
+
+状态：`STAGE_00_CLOSED_FOR_NEW_MANUS_SESSION / HOLD / NO_LOCAL_MUTATION`。
+
+用户要求：展示实际项目进度与完整 ChatGPT 回复，且 Manus 端也按阶段切换新聊天。已在沙箱提供 `AI_CLINIC_OS_ACTUAL_PROGRESS_DASHBOARD.md`、`AI_CLINIC_OS_CHATGPT_STAGE00_FULL_RESPONSES.md`、`AI_CLINIC_OS_STAGE00D_NEW_MANUS_CHAT_HANDOFF.md`。完整 ChatGPT 会话链接和原文已交付，不再仅以截屏局部作为证据。
+
+决策路径澄清：这不是“执行两个现有文件”。路径 A 仅起草/审阅一份尚不存在的 Version Adoption Decision，候选规范为根目录 `AI-CLINIC-OS-MASTER-DEVELOPMENT-SPEC-v2.0-SMALL-CLINIC-2026-08-17.md`；若未来获得批准，才另行受控修改文档入口。路径 B 不执行 v1.2，而是寻找/恢复并校验 `docs/00-MASTER-DEVELOPMENT-PLAN.md` 当前引用但缺失的 `AI-CLINIC-OS-MASTER-DEVELOPMENT-PLAN-v1.2-SMALL-CLINIC-2026-08-12.md`。依据见 `docs/00-MASTER-DEVELOPMENT-PLAN.md:3-11`、v2.0 规范 `:3-12` 及 Stage00-C 复核 `:54-66`。
+
+当前状态保持：没有修改桌面工作树、远程分支、文档基线、临床/运营数据、权限、审计、迁移或凭据；未运行安装、typecheck、测试、构建、脚本或真实平台。新 Manus 会话应使用 `AI_CLINIC_OS_STAGE00D_NEW_MANUS_CHAT_HANDOFF.md` 启动，并且必须由用户明确选择路径后才进入 Stage 00-D。
+
+## 2026-08-22 22:08 GMT+8｜小诊所角色入口、语音问诊与 SOLO 自助发药计划复审
+
+状态：`REVIEW_COMPLETED / REVISED_DELIVERY_PLAN_READY / NO_APPLICATION_IMPLEMENTATION / PRODUCTION_MEDICAL_GO_LIVE_BLOCKED`。
+
+任务目标：核对问诊语音转写、用户注册登录、系统管理员/医生/护士入口与医生自助发药是否已实现或已纳入交付计划，并补充真正减少小诊所重复工作的 P0 能力；同时审查计划是否足够成熟，可由后续 AI 按有界工作包安全接续。
+
+完成结果：确认当前源码只有统一 Doctor Web、开发固定 principal、角色/权限骨架、只读诊所管理页和库存状态读取；没有生产用户注册登录、独立护士工作台、管理员写侧、录音/Streaming ASR/说话人区分/转写链路，也没有发药确认或 `SELF_DISPENSE_VERIFIED` 实现。v2.0 规范已描述语音病历、SOLO/MICRO 权限矩阵与医生自核验发药，但尚未形成可运行证据。修订计划新增统一登录与三类角色工作台、Scribe 深模块、SOLO Dispense 深模块、今日任务板、打印扫码、随访、日结、断网降级和逐工作包 AI 交接门禁；不把三个角色拆成三套重复后端。
+
+变更文件：仅追加 `AI-HANDOFF.md` 并覆盖 `C:\Temp\ai-clinic-os-handoff.md` 最新快照；未改应用代码、迁移、API、配置或依赖。
+
+实际检查：完整读取 `codebase-design` 技能及其 Deepening 规则；检索 Doctor Web 页面路由、Integration 路由、身份构造、授权动作、语音/录音/转写实现、发药实现、开发网络端口及 v2.0 SOLO/MICRO、语音病历、自助发药条款。未运行 typecheck/test/build，因为本轮只做计划复审且未改应用代码。
+
+数据归属/权限/审计/临床安全影响：无运行时影响。修订方案继续要求 Medplum/FHIR 为临床事实源、ERPNext/Marley 为库存/收费事实源；护士不能签署病历/诊断/处方；SOLO 医生必须在签方后重新核对患者、药品、规格、批次、效期和数量并产生 `SELF_DISPENSE_VERIFIED` 审计，不能把“医生自己拿药”降级为绕过调剂与库存门禁。录音默认关闭，患者拒绝不影响手工接诊，ASR/AI 失败不阻断人工流程。
+
+阻塞与剩余风险：当前文档基线冲突、脏工作树、生产 IAM、真实 Medplum/ERP、ASR 供应商/数据处理协议、管理员资格核验、正式签署、发药/库存原子性、打印设备、备份恢复和真实诊所 E2E 均未关闭；任何 AI 都不能替代诊所负责人、持证医生、隐私/安全/合规责任人的人类批准。
+
+下一步明确动作：先执行 `DLV-00` 唯一基线和干净交付分支，再依次实施 `IAM-01` 统一登录与角色工作台、`SCRIBE-01` 语音转写、`CLIN-01` 正式病历、`RX-01` 处方安全、`DISP-01` SOLO/MICRO 发药、`OPS-01` 收费库存日结和 `REL-01` 真实平台/诊所验收；每项必须包含固定接口、迁移、权限动作、审计事件、测试、验证命令、回滚和人类门禁。建议技能：`codebase-design`；出现运行故障时使用 `diagnosing-bugs`。
+
+## 2026-08-22 22:25 GMT+8｜12–16 周诊所可交付计划正式入库与大号字体补充
+
+状态：`DELIVERY_PLAN_BASELINED / DOCUMENTATION_VERIFIED / NO_APPLICATION_IMPLEMENTATION / PRODUCTION_GO_LIVE_BLOCKED`。
+
+任务目标：把此前复审的统一登录、系统/诊所管理员、医生/护士工作台、问诊语音转写、SOLO 医生自助发药、小诊所运营闭环和 AI 可执行协议整合为仓库内唯一的 12–16 周交付执行计划，并补充医生可切换大号字体的 P0 能力。
+
+完成结果：新增 `AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md`，以 15 节固定当前真实缺口、P0/P1 边界、四类角色入口、邀请制身份生命周期、语音病历、正式病历/处方/Safety Engine、SOLO/MICRO 发药、收费库存日结、12–16 周工作包、测试矩阵、试点/生产门禁和 2–5 日 AI 子工作项协议。`A11Y-01` 明确标准 16px、大号 19px、特大号 22px，登录页/工作台即时切换、服务器端用户偏好、320px/200% 缩放、键盘/触控和打印大字版验收。已把 `docs/00-MASTER-DEVELOPMENT-PLAN.md`、`docs/README.md` 和根 README 指向新计划；旧 v1.2 文件缺失与 v2.0 未整体采纳的历史事实被保留说明。
+
+变更文件：新增 `AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md`；修改 `docs/00-MASTER-DEVELOPMENT-PLAN.md`、`docs/README.md`、`README.md`；追加 `AI-HANDOFF.md`；覆盖 `C:\Temp\ai-clinic-os-handoff.md` 最新快照。未修改应用代码、API、迁移、依赖、运行配置或真实数据。
+
+实际检查：完整读取 `codebase-design` 与 Deepening 规则；核对主计划入口、架构、数据所有权、Integration、AI 安全、RBAC、审计、部署、测试策略及现有 Stage 02/交付板材料；执行目标文档 `git diff --check`、Prettier check、必需章节断言和计划 SHA-256/入口一致性检查，计划哈希为 `c908f5049dc4c26943d6d22d649d23004d6ac29a43fa0cdd3c196d89dc996050`。未运行 typecheck/test/build，因为本轮只有文档和导航变更。
+
+数据归属/权限/审计/临床安全影响：无运行时影响。计划继续固定 Medplum/FHIR 临床事实、ERPNext/Marley 经营事实、Integration 唯一跨系统边界；AI/ASR 只生成草稿，护士/管理员不能签署，医生自助发药必须在签方后执行第二次核验和 `SELF_DISPENSE_VERIFIED` 审计。字体偏好只保存非敏感 UI 设置，不得混入患者数据。
+
+阻塞与剩余风险：脏工作树仍未分类并冻结到干净交付 SHA；生产 IAM、真实 Medplum/ERP、ASR/LLM 数据处理批准、药品/安全规则许可、正式病历签署、库存/发药原子性、打印扫码设备、备份恢复、真实诊所 E2E 和人员/机构许可均未完成。12–16 周只能以对应门禁证据推进，不能由 AI 单独批准真实医疗上线。
+
+下一步明确动作：从计划的 `DLV-00` 开始，在不破坏当前脏工作树的前提下建立可复现交付基线、工作包/责任矩阵和干净分支；完成后才进入 `IAM-01 + A11Y-01`。建议技能：`codebase-design`；功能实现时结合 `karpathy-guidelines`，集成测试明确要求 test-first 时使用 `tdd`。
+
+## 2026-08-22 22:30 GMT+8｜患者用户端排除与 Clinic-only 范围锁定
+
+状态：`SCOPE_CLARIFIED / CLINIC_STAFF_ONLY / DOCUMENTATION_VERIFIED / NO_APPLICATION_IMPLEMENTATION`。
+
+任务目标：确认 12–16 周计划是否包含患者用户端；如未包含，则明确本轮只建设诊所内部系统，避免后续 AI 把“用户注册登录”误解为患者账号和患者应用。
+
+完成结果：确认原计划已把患者公开注册和患者 App/小程序排除在 P0 外，并进一步在 `AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md` 锁定 Clinic-only 范围：直接系统用户仅为平台管理员、诊所管理员、医生和护士；不建设患者/家属账号、`/patient` 路由、患者门户、在线预约/缴费/查病历/续方/消息入口。患者建档仍是诊所员工维护的 Medplum/FHIR `Patient` 临床事实，不等于患者账户。未来患者端必须另建 P1 计划和独立安全/隐私评审，不得混入本轮 12–16 周。
+
+变更文件：修改交付计划和 `docs/00-MASTER-DEVELOPMENT-PLAN.md` 校验值；追加 `AI-HANDOFF.md`；覆盖 `C:\Temp\ai-clinic-os-handoff.md`。未修改应用代码、API、迁移、依赖、部署配置或真实数据。
+
+实际检查：检索计划中的目标用户、患者端排除、患者建档、身份和工作台表述；运行 Prettier、`git diff --check`、Clinic-only 必需语句断言、SHA-256/主入口一致性和交接连续性检查。更新后计划哈希为 `e299cfee576411ee17d80d8b6876bc8aebccd76dd0fc70241a91f7efde6cd6f8`。未运行应用 typecheck/test/build，因为本轮仅收紧文档范围。
+
+数据归属/权限/审计/临床安全影响：无运行时影响。Patient 仍归 Medplum/FHIR；患者同意、联系方式、随访和打印材料仍由诊所员工在授权范围内处理。排除患者身份与数据访问入口，减少本轮代理人/监护人关系、患者授权、在线支付和数据导出风险。
+
+阻塞与剩余风险：Clinic-only 范围已明确，不再需要患者端产品决策；此前记录的生产 IAM、真实平台、语音数据处理、药品规则许可、自助发药制度、设备、恢复和试点批准仍未关闭。
+
+下一步明确动作：继续从 `DLV-00` 建立可复现交付基线，并在所有子工作项模板中加入“不得新增患者端入口”的范围检查；随后实施诊所员工 `IAM-01 + A11Y-01`。
+
+## 2026-08-22 23:25 GMT+8｜12–16 周交付计划独立复审（只读评审）
+
+状态：`REVIEW_COMPLETED / DELIVERY_PLAN_ASSESSED / NO_CODE_CHANGE / PRODUCTION_GO_LIVE_BLOCKED`。
+
+任务目标：按用户要求复审根目录 `AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md` 是否合理及需修改之处；用户提供的 D 盘副本经 SHA256 比对与仓库 BASELINE 版本一致（`e299cfee…`）。
+
+完成结果：计划总体判定为合理、可作为执行基线，第 1 节现状表经代码抽查证实（字体偏好 `--font-scale`/`DisplayPreferences`、录音/转写、发药 FEFO、支付 Provider 均未实现；integration 现有路由仅 ai-drafts/billing/clinic-admin/clinical-notes/doctor-workspace/drug-catalog/inventory-status/patients）。提出的主要修改建议：(1) DLV-00 必须对账仓库中并行的 WP-MVP 轨道（WP-MVP-01A/01B/02/04A/05A、Stage 01/02、DELIVERY_FAST_TRACK 报告），把已实现部分映射进 IAM/CLIN/RX/DISP/OPS 并标注候选未合并项；(2) DLV-00 显式裁决 v1.2 缺失/v2.0 未正式采纳的文档基线冲突；(3) W2-3 IAM+A11Y 门禁过重，建议工作台路由与服务器端授权骨架先行、功能页面随业务包充实；(4) 为第 15 节人类决策项设置最迟决策周（ASR 最迟 W3、药品规则许可最迟 W6、发药制度最迟 W7），SCRIBE-01 允许批量转写作为 P0 可接受降级门禁，工期超支时优先把 SCRIBE 移到手工闭环验证之后；(5) W12-13 SEC+MIG 增加中期审计检查点，数据结构盘点提前到 CLIN-01/DISP-01 设计期；(6) 补充时区语义、feature-flag 红线、"无预约创建 Encounter"测试、观察周期量化（建议≥5 个连续工作日）、依赖漏洞扫描例行项、处方打印法定字段等宪法对齐项；(7) 12 周快线在单人顺序执行下不现实，默认按 16 周标准线。当前工作树实测 HEAD=95ea596、分支 delivery/p0-doctor-workspace、19 个已跟踪变更、150 个未跟踪文件，DLV-00 基线整理负担重于常规。
+
+变更文件：仅追加 `AI-HANDOFF.md` 并覆盖 `C:\Temp\ai-clinic-os-handoff.md`；未修改交付计划、应用代码、API、迁移、依赖或运行配置。
+
+实际检查：读取 `AI-HANDOFF.md` 末条交接、交付计划全文、`docs/README.md`；SHA256 比对 D 盘与仓库计划文件一致；grep 验证字体偏好/录音转写/dispense-FEFO/dev-principal 相关实现缺失；列出 `apps/doctor-web/src` 与 `services/integration/src/routes` 结构；`git status --porcelain` 统计脏工作树规模。未运行 typecheck/test/build（纯文档评审，未改代码）。
+
+数据归属/权限/审计/临床安全影响：无运行时影响。未读取或修改患者数据、凭据、迁移、权限或审计配置；复审结论不改变 Medplum/FHIR 与 ERPNext/Marley 事实所有权及 AI 草稿/签方/发药安全边界。
+
+阻塞与剩余风险：文档基线冲突（v1.2 缺失、v2.0 未正式采纳）仍未裁决；脏工作树未分类冻结且规模较大；并行 WP-MVP 轨道与 12–16 周计划范围冲突待 DLV-00 对账；`.runtime-diagnosis-worktree-link/` 告警仍未处理；计划第 15 节人类决策项均未关闭。
+
+下一步明确动作：如用户接受复审建议，先按上述 7 点修订交付计划并更新主入口校验值，再从 `DLV-00` 开始对账并行轨道、分类脏工作树、冻结干净交付基线；随后进入 `IAM-01 + A11Y-01`。建议技能：`codebase-design`。
+
+## 2026-08-22 23:37 GMT+8｜12–16 周交付计划治理、排期与宪法对齐优化
+
+状态：`PLAN_OPTIMIZED / REVIEW_ITEMS_RECONCILED / DOCUMENTATION_VERIFIED / NO_APPLICATION_IMPLEMENTATION / PRODUCTION_GO_LIVE_BLOCKED`。
+
+任务目标：逐条核验其他 AI 对交付计划提出的 P0/P1/P2 问题；正确项写回唯一执行计划，不准确项按当前 Git、代码和工作包证据校准后处理。
+
+完成结果：外部审查的实质方向全部成立并已纳入计划：新增 WP-MVP/Stage/DELIVERY_FAST_TRACK/处方候选分支临时对账；把 DLV-00 扩为 W1–2，并增加逐文件归属、未跟踪资产分组、平行轨道最终对账、v1.2/v2.0 文档基线签字、数据/设备初盘、worktree 告警和干净基线九项退出清单；IAM/A11Y 改为路由/授权/公共可访问性基础，业务全流程验收随各包关闭；SCRIBE P0 改为批量转写，流式/自动说话人区分不阻断核心；增加 W6/W10 权限/审计/日志/依赖中期门禁；提前患者/药品/库存/欠款结构盘点；增加人类决策最迟周、UTC/IANA 诊所时区、不可绕过 feature flag、无预约 Encounter、至少 5 个连续工作日且覆盖高峰、每周依赖漏洞扫描和 D-05 处方打印字段清单。
+
+事实校准：当前 branch/HEAD 为 `delivery/p0-doctor-workspace@95ea59619b28`，实时 `git status --porcelain=v1 -uall` 为 19 个已跟踪修改、164 个未跟踪文件条目，并有 `.runtime-diagnosis-worktree-link/` 告警；外部报告的 150 已漂移。Drug Catalog、Lite Inventory、Billing 和只读 Clinic Admin 的关键 route/provider 文件当前存在但未被 Git 跟踪，不能称为已合入主线；`ai-drafts` 有已跟踪基础；处方候选 `d2a2251` 不是当前 HEAD 祖先；WP-MVP-05A 主要是获批治理材料，不能当作当前实现。
+
+变更文件：修改 `AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md` 和 `docs/00-MASTER-DEVELOPMENT-PLAN.md` 校验值；追加 `AI-HANDOFF.md`；覆盖 `C:\Temp\ai-clinic-os-handoff.md`。未修改应用代码、API、迁移、依赖、部署配置或真实数据。
+
+实际检查：完整读取 `codebase-design` 及 Deepening 规则；读取最新交接和计划全文；只读盘点 Git 状态、branch/HEAD/refs/ancestry、WP-MVP/Stage/DELIVERY_FAST_TRACK 材料、关键 route 文件的存在性与跟踪状态；执行 Prettier、`git diff --check`、14 项优化内容断言、计划 SHA-256/主入口一致性和交接连续性检查。更新后计划哈希为 `7c4645e48c6310aea9c73794c02ac1066fad79549d40e9daf17cd2066d65214d`。未运行应用 typecheck/test/build，因为本轮仅修改计划和导航校验值。
+
+数据归属/权限/审计/临床安全影响：无运行时影响。优化继续固定 Medplum/FHIR 临床事实、ERPNext/Marley 经营事实和 Integration 唯一跨系统 seam；通过 DLV 对账防止复制第二套浅模块或把只读候选升级成处方/库存/收费事实；新增时区、feature flag、审计中期门禁和打印字段验收，收紧正式医疗动作。
+
+阻塞与剩余风险：DLV-00 尚未实际执行；平行资产的来源/owner/最终采用状态、文档基线签字、worktree 告警、生产 IAM、真实平台、数据结构、ASR/药品规则/发药制度、设备、恢复和试点批准均未关闭。16 周为当前默认，DLV 到 W2 仍未关闭则必须重新基线日期。
+
+下一步明确动作：执行计划第 9.1 节 `DLV-00`，先建立不修改用户资产的逐文件/逐提交/逐工作包对账表和文档基线裁决记录；在干净可复现分支关闭前，不开始 IAM/RX/DISP 等实现。建议技能：`codebase-design`；进入实现时使用 `karpathy-guidelines`，需要集成测试先行时使用 `tdd`。
+## 2026-08-23 00:50 GMT+8｜Cline 规则层补全（.clinerules 操作协议）
+
+状态：`RULES_COMPLETED / DOCUMENTATION_VERIFIED / NO_APPLICATION_IMPLEMENTATION / PRODUCTION_GO_LIVE_BLOCKED`。
+
+任务目标：评估并完善面向 Cline 的 Rules/Prompts，使后续任何会话都能按交付计划第 10 节的固定执行顺序工作，而不只依赖根 `AGENTS.md` 宪法。
+
+完成结果：确认仓库此前只有根 `AGENTS.md`（宪法）和 `.agents/` 治理体系，缺少 Cline 专属操作层规则。新增 `.clinerules/` 三个文件：`01-execution-protocol.md`（会话开始/结束强制顺序、DLV-00 门禁现状、子工作项纪律、必须停止情形）、`02-environment-and-commands.md`（本机 cmd→PowerShell 层的 `$`/`&&` 陷阱、corepack pnpm 约定、按变更风险相称的验证命令映射、禁止操作）、`03-safety-red-lines.md`（数据所有权、临床安全、Clinic-only 范围锁定、完整性与审计的高频红线速查，冲突时以 AGENTS.md 为准）。规则内容全部取自 AGENTS.md 与交付计划既有条款，未发明新政策。
+
+变更文件：新增 `.clinerules/01-execution-protocol.md`、`.clinerules/02-environment-and-commands.md`、`.clinerules/03-safety-red-lines.md`；追加 `AI-HANDOFF.md`；覆盖 `C:\Temp\ai-clinic-os-handoff.md`。未修改应用代码、API、迁移、依赖或运行配置。
+
+实际检查：读取 `AI-HANDOFF.md` 末条交接与临时快照；核对交付计划第 9–10 节与 `.agents/README.md`；对 `.clinerules/**` 运行 Prettier check（先失败后 `--write` 修复，现全部通过）；`git diff --check` 无空白错误。根级 `format:check` 失败为脏工作树中约 600 个既有文件的历史问题，与本次新增无关，未做修复以免扩大范围。未运行 typecheck/test/build（纯 Markdown 规则文件，无应用代码变更）。
+
+数据归属/权限/审计/临床安全影响：无运行时影响。规则文件不改变 Medplum/FHIR 与 ERPNext/Marley 所有权、AI 草稿/签方/发药边界或租户隔离要求；仅把既有约束固化为每次会话自动加载的操作指令，降低后续 AI 违反门禁的概率。
+
+阻塞与剩余风险：DLV-00 仍未关闭；脏工作树（19 个已跟踪修改 + 约 164 个未跟踪条目）仍未分类冻结；文档基线裁决未签字；生产 IAM、真实平台、ASR/药品规则许可等人类决策项均未关闭。`.clinerules` 只在 Cline 会话中生效，其他 Agent 工具仍需各自读取 AGENTS.md 与交接记录。
+
+下一步明确动作：执行计划第 9.1 节 `DLV-00`——建立逐文件归属表、未跟踪资产分组裁决和平行轨道对账表；在干净可复现基线关闭前不开始 IAM/RX/DISP 实现。建议技能：`codebase-design`。
+## 2026-08-23 00:58 GMT+8｜交付计划独立复审与 3 处增量修订
+
+状态：`PLAN_REVIEWED / PLAN_AMENDED / DOCUMENTATION_VERIFIED / NO_APPLICATION_IMPLEMENTATION / PRODUCTION_GO_LIVE_BLOCKED`。
+
+任务目标：按用户要求复审 `AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md` 是否合理、还需修改哪里，并落实修订。
+
+完成结果：总体判定为合理、可继续作为执行基线——前两轮复审的 7 项建议已全部在现行版本中（§1.1 平行轨道对账、DLV-00 九项退出清单、IAM/A11Y 分阶段验收、SCRIBE 批量转写降级、W6/W10 中期门禁、D-01~D-07 人类决策台账、16 周默认线）；代码抽查证实第 1 节状态表准确（integration 现有 routes/tests 与描述一致，身份仍为 dev fixed principal）。本轮新增并落实 3 处修订：(1) §9.1 新增第 10 项"平台联调环境初备"，解决 CLIN/RX/DISP 的 INTEGRATION-VERIFIED 门禁此前无人承接 Medplum/ERPNext/Marley 合成数据环境搭建的结构性缺口；(2) §10 固定子工作项登记位置为 `.agents/work-items/`（ACI 编号 + schema 校验）并补充分支命名与"不得直接推送交付分支"的评审策略，打通交付计划与现有治理体系；(3) §14 固定周报/门禁证据存放路径为 `.agents/work-items/evidence/`，并要求 DLV-00 归档根目录散落的历史报告。均为对齐性补强，未弱化任何安全边界或门禁。
+
+变更文件：修改 `AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md` 和 `docs/00-MASTER-DEVELOPMENT-PLAN.md` 校验值；追加 `AI-HANDOFF.md`；覆盖 `C:\Temp\ai-clinic-os-handoff.md`。未修改应用代码、API、迁移、依赖或运行配置。新计划 SHA-256 为 `ee228b216af97200bc5f5d5bb6c045feabdb9b6596100faed62356f05221bc1f`。
+
+实际检查：完整读取交付计划全文（362 行）与 `.agents/README.md`；列出 integration routes/tests 与 doctor-web src 结构核对现状断言；对两个变更文件运行 Prettier check（通过）；`git diff --check` 无空白错误；复核最终 SHA-256 与主入口记录一致。根级 `format:check` 失败为脏工作树约 600 个既有文件的历史问题，与本次无关。未运行 typecheck/test/build（纯文档变更）。
+
+数据归属/权限/审计/临床安全影响：无运行时影响。三项修订只收紧执行纪律（环境就绪前置、工单证据链统一、证据归档），不改变 Medplum/FHIR 与 ERPNext/Marley 所有权、AI 草稿/签方/发药边界、租户隔离或任何门禁强度。
+
+阻塞与剩余风险：DLV-00 仍未关闭且新增了第 10 项交付物；脏工作树（19 个已跟踪修改 + 约 164 个未跟踪条目）仍未分类冻结；文档基线裁决未签字；D-01~D-07 人类决策均未关闭。计划本身不再有已知结构性缺口；剩余风险集中在 DLV-00 执行负担和人类决策时效。
+
+下一步明确动作：执行 DLV-00（现含 10 项退出清单），优先产出逐文件归属表、未跟踪资产分组裁决和平行轨道最终对账表；同时推动 D-01（W1 末硬门禁）。在干净基线关闭前不开始 IAM/RX/DISP 实现。建议技能：`codebase-design`。
+## 2026-08-23 01:30 GMT+8｜DLV-00 三项对账草案（逐文件归属 / 未跟踪分组 / 平行轨道）
+
+- 状态：`DRAFT_FOR_HUMAN_ADJUDICATION / READ_ONLY_ANALYSIS_PLUS_ONE_NEW_EVIDENCE_FILE / NO_MUTATION_OF_EXISTING_ASSETS`。本轮只产出三项 DLV-00 对账草案，未删除、未移动、未覆盖任何既有文件，未提交、未建分支、未改代码/迁移/依赖/配置。
+- 任务目标：执行交付计划第 9.1 节 DLV-00 的前三项交付物草案，每项裁决给出三选一建议（A=采纳进干净基线 / B=隔离待审 / C=归档为证据）并标注推荐项与原因，等待用户确认。
+- 完成结果：新增 `.agents/work-items/evidence/DLV-00-reconciliation-draft-2026-08-23.md`（Prettier 通过），含：(1) 19 个已跟踪修改逐文件归属表；(2) 167 个未跟踪条目分 11 组裁决表；(3) 平行轨道最终对账表（12 行，含谱系图与五选一口径建议）。
+- 关键实测发现：8 个已跟踪代码修改与远程交付头 `38b20974` 字节一致（hash 级）；40 个未跟踪源码副本与远程字节一致；本地独有迁移 0004/0005 与处方候选链迁移编号冲突；`main@8a84107` 为两条 lineage 共同祖先；处方链 d2a2251 是 b0e67ca 与 366b97b 的祖先但不是交付头祖先；推荐干净基线起点为 `ef6e0e7`（codex/doctor-trial-quality-gates，verify 全绿）。
+- 变更文件：新增 `.agents/work-items/evidence/DLV-00-reconciliation-draft-2026-08-23.md`；追加 `AI-HANDOFF.md`；覆盖 `C:\Temp\ai-clinic-os-handoff.md` 快照。另在 `C:\Temp` 留有对比脚本残留（dlv/dlv00_compare.py，仓库外，不影响仓库）。
+- 实际检查：读取 AI-HANDOFF 末条与临时快照并核对一致；`git branch --show-current`/`rev-parse HEAD`/`git status --porcelain=v1 -uall`（19 M + 167 ?? = 186）；`git diff --stat`（19 文件 +1098/-268）；远程 95ea596..38b20974 路径清单（64）；merge-base 五组 ancestry 验证；Python 脚本对全部已跟踪修改与未跟踪 ts/tsx/sql/mjs/json 做 blob hash 三方比较；新证据文件 Prettier check 通过；`git diff --check` 无空白错误。未运行 typecheck/test/build（无应用代码变更）。
+- 数据归属/权限/审计/临床安全影响：无运行时影响。本草案不改变 Medplum/FHIR 与 ERPNext/Marley 所有权、租户隔离、授权、审计或 AI 草稿/签方边界；所有裁决在用户确认前不产生任何文件移动或提交。
+- 阻塞或剩余风险：三项表格均为待人类裁决草案；DLV-00 其余七项退出清单（文档基线签字、数据/设备初盘、worktree 异常处置、干净分支、子工作项队列、平台联调环境初备、D-01 签署）未关闭；`.runtime-diagnosis-worktree-link/` 告警仍在；docs/09-RBAC 与 ai-drafts.test.ts 等 B 类资产的来源会话待考。
+- 下一步明确动作：用户按 T1–T4/U1–U11/轨道 1–12 逐组回复"接受推荐"或改选；确认后把草案升格为最终对账表，再在明确授权下执行归档移动、迁移编号重排方案与干净基线建立（建议 base ef6e0e7）。D-01 人类签署仍是 DLV-00 关闭硬门禁。
+- 建议技能：后续归档与基线建立阶段继续使用 `codebase-design`；进入实现时用 `karpathy-guidelines`，集成测试先行时用 `tdd`。
+
+## 2026-08-23 01:52 GMT+8｜DLV-00 对账裁决记录（人类确认）— 2026-08-23
+
+- 状态：`ADJUDICATED / HUMAN_CONFIRMED / FINAL`
+- 裁决人：项目所有者（本仓库唯一人类决策人），于 2026-08-23 约 01:45 GMT+8 在当前会话中对 `DLV-00-reconciliation-draft-2026-08-23.md` 的全部裁决组给出结论：**T1–T4、U1–U11、轨道 1–12 全部"接受推荐"**。
+- 完成结果：NEW .agents/work-items/evidence/DLV-00-adjudication-record-2026-08-23.md (prettier PASS); draft upgraded to FINAL; NO move/delete/overwrite/commit executed.
+- 变更文件：.agents/work-items/evidence/DLV-00-adjudication-record-2026-08-23.md ; AI-HANDOFF.md (append-only) ; C:/Temp/ai-clinic-os-handoff.md (snapshot)
+- 实际检查：Test-Path True ; prettier --write PASS ; git diff --check PASS ; typecheck/test/build NOT RUN (docs only)
+- 数据归属/权限/审计/临床安全影响：无运行时影响。本草案不改变 Medplum/FHIR 与 ERPNext/Marley 所有权、租户隔离、授权、审计或 AI 草稿/签方边界；所有裁决在用户确认前不产生任何文件移动或提交。
+- 阻塞或剩余风险：DLV-00 items 4-10 OPEN; **DLV-00 整体尚未关闭**。其余七项仍开放：④文档基线裁决（v1.2 缺失/v2.0 采用）签字、⑤数据/设备初盘、⑥worktree 告警处置、⑦干净可复现分支建立、⑧子工作项队列登记、⑨平台联调环境初备、⑩D-01 人类签署。
+- 下一步明确动作：干净基线建立（第⑦项）是下一个可执行步骤，建议按草案推荐从 `ef6e0e7` 出发；建立过程中必须先完成 U2 迁移编号冲突与远程只读模型缺迁移问题的验证。
+- 建议技能：[codebase-design]

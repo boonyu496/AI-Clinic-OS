@@ -1,0 +1,6 @@
+﻿Test=PASS
+Typecheck=PASS
+Build=PASS
+Lint=PASS
+Browser=BLOCKED
+Reason=My Browser extension HTTP 504
