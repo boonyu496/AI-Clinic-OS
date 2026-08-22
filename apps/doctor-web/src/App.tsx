@@ -1919,6 +1919,14 @@ export function App() {
           </div>
         </header>
 
+        <section
+          aria-label="合成开发环境安全边界"
+          className="environment-safety-banner"
+        >
+          <strong>合成开发环境（Synthetic Development Environment）</strong>
+          <span>仅限合成测试数据 · 非临床记录 · 禁止输入真实患者数据</span>
+        </section>
+
         {activeNavigation === "首页" && (
           <>
             <section className="primary-actions" aria-label="高频操作">

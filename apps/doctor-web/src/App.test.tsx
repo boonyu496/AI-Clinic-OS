@@ -44,10 +44,50 @@ describe("Doctor Web patient slice", () => {
 
     render(<App />);
 
+    const boundary = screen.getByRole("region", {
+      name: "合成开发环境安全边界",
+    });
+    expect(boundary).toHaveTextContent("Synthetic Development Environment");
     expect(await screen.findByText("● 临床平台就绪")).toBeInTheDocument();
+    expect(boundary).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: "早上好，陈医生" }),
     ).toBeInTheDocument();
+  });
+
+  it("keeps the synthetic environment boundary visible across unconfigured workflow states", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      jsonResponse(
+        {
+          status: "not_ready",
+          checks: { clinicalPlatform: "unconfigured" },
+        },
+        false,
+      ),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<App />);
+
+    const boundary = screen.getByRole("region", {
+      name: "合成开发环境安全边界",
+    });
+    expect(boundary).toHaveTextContent("Synthetic Development Environment");
+    expect(boundary).toHaveTextContent("仅限合成测试数据");
+    expect(boundary).toHaveTextContent("非临床记录");
+    expect(boundary).toHaveTextContent("禁止输入真实患者数据");
+
+    await screen.findByText("○ 临床平台未配置");
+    fireEvent.click(screen.getByRole("button", { name: "患者" }));
+    expect(boundary).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "首页" }));
+    fireEvent.click(screen.getByRole("button", { name: "＋ 直接接诊" }));
+    expect(
+      screen.getByRole("dialog", { name: "直接接诊" }),
+    ).toBeInTheDocument();
+    expect(boundary).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it("keeps Quick Visit closed to data entry when Medplum is unconfigured", async () => {

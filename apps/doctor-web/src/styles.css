@@ -167,6 +167,30 @@ h2 {
   gap: var(--clinic-space-3);
 }
 
+.environment-safety-banner {
+  align-items: center;
+  background: var(--clinic-color-surface-subtle);
+  border: 1px solid var(--clinic-color-warning);
+  border-radius: var(--clinic-radius-control);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--clinic-space-2) var(--clinic-space-3);
+  margin-top: var(--clinic-space-3);
+  padding: var(--clinic-space-3) var(--clinic-space-4);
+  position: sticky;
+  top: var(--clinic-space-2);
+  z-index: 11;
+}
+
+.environment-safety-banner strong {
+  color: var(--clinic-color-text-primary);
+}
+
+.environment-safety-banner span {
+  color: var(--clinic-color-text-secondary);
+  font-size: var(--clinic-font-size-caption);
+}
+
 .user-chip {
   background: var(--clinic-color-surface);
   border: 1px solid var(--clinic-color-border);
