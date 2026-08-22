@@ -53,3 +53,11 @@
 | 用空实现、optional import 或权限放宽修复构建 | **未采用。**                      | 恢复真实 default-deny 授权、未配置 Billing 降级、只读目录/库存/诊所管理实现；没有引入 permissive fallback。                                                      |
 | 基础模块误被表述为 AI 功能扩张               | **受控。**                        | 报告将其归属到既有 WP-01-B1、01A、01B、02A、03A；AI Provider、AI Draft、临床能力与数据边界未变。                                                                 |
 | 生产与 E2E 结论被过度提升                    | **仍为开放治理限制。**            | 本次只证明 fresh-clone 的安装、类型、Integration test 与 build；不证明真实患者数据、生产 IAM、真实外部系统、受控 PostgreSQL failure-injection E2E 或生产启用。   |
+
+## Remote Release Verification Update（2026-08-22）
+
+| 风险                       | 状态         | 控制与剩余事项                                                                                                                       |
+| -------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| 候选提交未实际进入远程分支 | **已关闭。** | 有效 GitHub 认证恢复后，`0358d1b` 以普通 fast-forward 进入 `delivery/p0-doctor-workspace`；GitHub API 回读远程 SHA 与候选 SHA 一致。 |
+| 推送后仍依赖候选工作树     | **已关闭。** | 从更新远程创建的新克隆在独立锁定安装后通过 typecheck、Integration 27/138 与 build。                                                  |
+| 推送通过被误读为生产批准   | **仍开放。** | 该证据仅覆盖版本完整性、构建和 Integration 自动化门禁；生产 IAM、真实平台、真实患者数据及 E2E 仍须独立批准与验证。                   |

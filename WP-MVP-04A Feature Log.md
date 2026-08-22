@@ -65,3 +65,14 @@
 | AI Assistant 边界    | **未改变** | DeepSeek Provider、AI Draft、医生审核、显式原子应用、审计、synthetic-only 与 Draft-only 限制未修改。                                        |
 
 详细原因、文件归属与 clean-clone 证据见 [`WP-MVP-04A Release Integrity Report.md`](./WP-MVP-04A%20Release%20Integrity%20Report.md)。
+
+## Remote Release Verification Update（2026-08-22）
+
+| 发布门禁                            | 状态       | 证据                                                                                                               |
+| ----------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------ |
+| 普通远程推送                        | **通过**   | `0358d1b` 以 fast-forward 从 `95ea596` 推送至 `delivery/p0-doctor-workspace`；无 force、rebase、amend 或历史改写。 |
+| 发布后 fresh clone                  | **通过**   | 新克隆的分支 head 为 `0358d1bf284468e32afdc47b6184a0cb5ebb5bd5`，不依赖候选工作树或本地未跟踪文件。                |
+| 可复现 install/typecheck/test/build | **通过**   | 锁定安装、全工作区类型检查、Integration 27 文件 / 138 测试、全工作区生产构建均通过。                               |
+| AI Assistant 行为                   | **未改变** | 远程发布验证仅确认基础模块闭包和构建完整性；不新增或放宽 AI 能力、临床行为或数据外发边界。                         |
+
+完整证据见 [`WP-MVP-04A Remote Release Verification Report.md`](./WP-MVP-04A%20Remote%20Release%20Verification%20Report.md)。

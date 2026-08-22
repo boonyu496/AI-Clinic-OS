@@ -450,3 +450,12 @@
 验证已完成：新增原子 Apply 测试覆盖成功 commit、Note Draft 保存失败 rollback、AI Audit 写入失败 rollback、重复 Apply 拒绝；路由测试确认不再直接串联两个仓储；Integration TypeScript `--noEmit` 通过；完整 Integration Vitest 为 `28 files / 142 tests` 通过。该恢复验证使用受控 transactional executor，故准确等级为 `IMPLEMENTED + TESTED`，尚不是 Atomicity `E2E-VERIFIED`。TD-04A-10 保留：应在受控 PostgreSQL CI 做真实 SQL failure-injection，断言无 Note/Event/Audit 残留。
 
 变更提交 `081fca1 fix(ai): make draft application atomic` 已推送到 `origin/delivery/p0-doctor-workspace`。审查材料为 `WP-MVP-04A Atomicity Fix Report.md`，以及更新后的 Feature/Risk/Technical Debt/Decision Log、`docs/05-INTEGRATION-CONTRACT.md` 和 `docs/16-TEST-STRATEGY.md`。当前工作区仍可能含其他既存未纳入变更；后续不得 reset 或混入。下一步是架构审查；只有新的明确授权后再处理 TD-04A-10。
+
+
+## 2026-08-22 GMT+8｜WP-MVP-04A Remote Release Verification
+
+状态：`REMOTE_RELEASE_VERIFIED / IMPLEMENTED + TESTED / PENDING_ARCHITECTURE_REVIEW`。有效 GitHub 认证已恢复，候选提交 `0358d1b fix(release): restore integration module closure` 以普通 fast-forward 从远程 `95ea596` 推送至 `delivery/p0-doctor-workspace`；未使用 force push、force-with-lease、rebase、amend 或任何历史改写。
+
+发布后从更新远程创建 fresh clone，clone SHA 为 `0358d1bf284468e32afdc47b6184a0cb5ebb5bd5`。该新克隆独立通过 `pnpm install --frozen-lockfile`、全工作区 typecheck、Integration Vitest（27 文件 / 138 测试）和全工作区 build。Release Integrity Closure 的基础模块闭包现已在远程可复现；未修改 DeepSeek Provider、AI Draft、审核、显式原子应用、审计、临床安全或数据所有权。
+
+变更：新增 `WP-MVP-04A Remote Release Verification Report.md`，并更新 Feature、Risk、Technical Debt Log。TD-04A-12 已从候选可复现性升级为远程 fresh-clone 可复现性完成记录。未验证真实患者数据、生产 IAM、真实外部平台、真实 PostgreSQL failure-injection E2E 或生产启用；不得提升为 `E2E-VERIFIED` 或 `PRODUCTION-READY`。下一步：架构审查。
