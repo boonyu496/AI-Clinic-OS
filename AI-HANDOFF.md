@@ -500,3 +500,11 @@ ChatGPT 已完成两轮独立审查，完整提取位于 `/home/ubuntu/dec01-evi
 已在所有者确认后向 ChatGPT 提供三处 UI01 实际源码/测试摘录和自报验证摘要（不含 PHI/凭据/生产配置）。其最终为 `PASS_WITH_SCOPE_LIMITATION`，未见阻止 UI01 标记 `IMPLEMENTED + TESTED` 的 blocker；最终 ready-state 测试补充未改变结论。其没有读取完整仓库/diff、没有独立执行测试或真实浏览器复现，因此只能称为关键源码与测试摘录静态复审 + self-reported evidence review，绝非完整审计、生产/临床/演练批准。证据与决定包：`/home/ubuntu/dec01-evidence/DEC01_UI01_COMPLETION_AND_DECISION_PACKAGE.md`、`chatgpt_ui01_review_full.txt`、`chatgpt_ui01_review_final_confirmation.txt`。
 
 未 commit、push、merge、tag、部署；未触碰 `D:\chengxu\Clinic Management System` 原始脏工作树，未删除 retained synthetic volumes。下步必须由所有者独立决定是否授权一次严格限定的无 PHI 演练；授权需说明时段、匿名角色、无 PHI 见证、合成数据集、停止条件、反馈/截图/日志规则和数据/volume 清理决定。没有该决定时继续保持 `NO_REHEARSAL_STARTED` 与 `PRODUCTION_MEDICAL_GO_LIVE = BLOCKED`。建议后续需要 UI/安全、测试与 automation-and-scheduling（仅在授权演练流程时）技能。
+
+## 2026-08-22 GMT+8｜DEC-01-UI-01 已固化至独立远程候选并完成 fresh-checkout 复验
+
+**状态：** `REMOTE_CANDIDATE_FRESH_CHECKOUT_VERIFIED / SYNTHETIC DEVELOPMENT ONLY / NO_REHEARSAL_STARTED / PRODUCTION_MEDICAL_GO_LIVE=BLOCKED`。经所有者明确授权，UI01 隔离分支 `candidate/dec01-ui01-rehearsal-label` 已普通非强制 push 至 `origin`。功能提交为 `5aed123a9c0f7c92999357b395f39096ae8a068f`（`feat(doctor-web): label synthetic development environment`）。它在 Doctor Web 根布局新增持续可见、不可关闭的“合成开发环境（Synthetic Development Environment）/仅限合成测试数据/非临床记录/禁止输入真实患者数据”文本 region，采用既有 tokens，并新增 ready、unconfigured、导航和 Quick Visit 断言；不改变 API、权限、患者确认、tenant/clinic、audit、临床/运营所有权、真实平台或生产配置。
+
+首次 fresh clone（HEAD=`5aed123...`）发现 Prettier 只报告 `AI-HANDOFF.md` 的一项格式差异。该失败未被忽略；仅格式化该刚添加的交接条目，`git diff --check`、format 与 handoff 校验通过，随后以普通非强制 push 追加纠正提交 `64c2a8fe460d00d762bda1fe58d84af924d3d856`（`chore(handoff): format UI01 candidate record`）。未 force、amend、rebase、reset、merge 或改写历史。新的 fresh clone `/home/ubuntu/ai-clinic-os-dec01-ui01-fresh-final` HEAD 与远程均为 `64c2a8f...`，锁定依赖安装后通过治理、work-items、handoffs、生产依赖审计、Prettier、ESLint、递归 typecheck、Integration `30 files / 160 tests`、Doctor Web `17 tests`、递归 build。完整证据为 `/home/ubuntu/dec01-evidence/DEC01_UI01_REMOTE_CANDIDATE_VERIFICATION.md`。
+
+未启动 Vite/Compose/数据库/云资源/医生演练，未输入 PHI/真实数据、未使用真实 Medplum/ERP 或凭据、未触碰原始 `D:\chengxu\Clinic Management System` 脏工作树、未删除 retained synthetic volumes。此候选不代表生产、临床、医生 workflow、真实集成或云部署批准。下步仍须单独人工决定是否允许严格限定的无 PHI 演练；没有该决定时保持 `NO_REHEARSAL_STARTED`。建议技能：UI/安全、测试；仅在获得演练流程授权后使用 automation-and-scheduling。
