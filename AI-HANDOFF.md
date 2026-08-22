@@ -484,3 +484,9 @@ ChatGPT 已完成两轮独立审查，完整提取位于 `/home/ubuntu/dec01-evi
 已形成无 PHI 演练准备材料：`/home/ubuntu/dec01-evidence/DEC01_PC01_NO_PHI_REHEARSAL_PREPARATION.md`。其明确未实际启动演练，并发现当前 Doctor Web 不含可见的 synthetic/not-clinical/not-real-patient-data 标识。因此实际演练前必须先有新的、独立批准的最小 UI 标识改动和复验；不得只依赖口头说明。演练数据删除也未获授权：合成 volumes 继续保留，未删除。
 
 候选仍只支持 `IMPLEMENTED + TESTED IN SYNTHETIC DEVELOPMENT ENVIRONMENT`，不构成生产、真实患者、真实 FHIR/ERP、真实 IAM、临床验证、云部署或医生试用 GO。下一步必须由所有者选择：仅接受并暂停，或在审阅演练标识最小变更方案后授权其实施；即使完成标识，也须另行批准才可实际进行一次限定的无 PHI 演练。
+
+## 2026-08-22 GMT+8｜DEC-01-PC-01 最终 remote fresh-checkout 复验
+
+状态为 `REMOTE_CANDIDATE_FRESH_CHECKOUT_VERIFIED / SYNTHETIC_DEVELOPMENT_ONLY / NO_REHEARSAL_STARTED`。远程候选 `origin/candidate/dec01-pc01-synthetic` 当前在提交 `1430b80a07d04083d4195ca4158d519eea1280a7`；新的第二个 fresh clone `/home/ubuntu/ai-clinic-os-dec01-pc01-fresh-final` 从该远程分支直接克隆，工作树干净，锁定依赖安装后再次通过治理、work-items、handoffs、生产依赖审计、Prettier、ESLint、递归 typecheck、Integration `30 files / 160 tests`、Doctor Web `16 tests` 和 build。这证明最终候选含交接提交后仍可从远程复现；未在该 fresh clone 重新运行 Windows Compose runtime，因应用代码相对于先前 Windows synthetic runtime 验证未发生变化。
+
+无 PHI 演练仍未启动。准备材料已经明确指出当前 Doctor Web 缺少可见的 synthetic/not-clinical/not-real-patient-data 标识，这不是可以口头绕过的条件。实际演练前需要独立批准最小 UI 标识变更、完成前端复验，并由所有者另行批准限定时段的演练；任何真实患者、真实平台、云资源、生产身份或生产部署仍禁止。候选三个 synthetic Docker volumes 继续保留、未删除。
