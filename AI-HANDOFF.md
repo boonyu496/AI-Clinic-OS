@@ -492,6 +492,7 @@ ChatGPT 已完成两轮独立审查，完整提取位于 `/home/ubuntu/dec01-evi
 无 PHI 演练仍未启动。准备材料已经明确指出当前 Doctor Web 缺少可见的 synthetic/not-clinical/not-real-patient-data 标识，这不是可以口头绕过的条件。实际演练前需要独立批准最小 UI 标识变更、完成前端复验，并由所有者另行批准限定时段的演练；任何真实患者、真实平台、云资源、生产身份或生产部署仍禁止。候选三个 synthetic Docker volumes 继续保留、未删除。
 
 ## 2026-08-22 GMT+8｜DEC-01-UI-01 环境标识已完成并停在独立演练决定前
+
 **状态：** `IMPLEMENTED + TESTED / SYNTHETIC DEVELOPMENT ONLY / NO_REHEARSAL_STARTED / NO_REMOTE_WRITE`。在干净隔离 branch `candidate/dec01-ui01-rehearsal-label`（基线 `5b269723fa7a26c8d2801c02cc8243e366e8565d`）仅修改 `apps/doctor-web/src/App.tsx`、`src/styles.css`、`src/App.test.tsx`：根工作区添加持续可见、命名为“合成开发环境安全边界”的文本 region，明确“合成开发环境（Synthetic Development Environment）/仅限合成测试数据/非临床记录/禁止输入真实患者数据”；使用既有 tokens，不能关闭、不发请求、不读写 browser storage、不影响 API、权限、患者确认、tenant/clinic、audit、临床/运营所有权或生产配置。样式使 banner sticky `z-index:11`，高于现有 Quick Visit fixed 遮罩 `z-index:10`。新增未配置、导航、Quick Visit 以及 ready-state 回归断言。未添加依赖、配置、迁移、后端或 runtime 写入。
 
 自验证：Doctor Web 定向和完整 Vitest 均为 `17 tests` 通过；最终变更后重新通过治理、work-items、handoff、生产依赖审计、Prettier、ESLint、递归 typecheck、Integration `30 files / 160 tests`、Doctor Web `17 tests`、递归 build。根 `pnpm verify` 仍受 sandbox Corepack key-signature 环境错误影响；已以锁定 `npx --yes pnpm@11.16.0` 逐项运行等价命令并全部通过。一次本地无数据 Chromium 1440×900 首页截图确认标识清晰可见；无医生演练、无数据输入、无真实 Medplum/ERP，Vite 进程已停止。该截图仅是有限视觉渲染证据，不是医生 workflow E2E。
