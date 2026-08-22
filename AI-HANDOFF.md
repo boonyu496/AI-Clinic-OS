@@ -470,3 +470,11 @@
 验证：Doctor Web Vitest 16/16 通过，包含同 Encounter 重挂载恢复、审核、原子应用、无 Note 污染、权限失败与 Provider 失败降级；Integration Vitest 27 文件 / 141 测试通过；全工作区 typecheck、build 和 Prettier 通过。未新增 RAG、ASR、知识库、自动诊断、自动处方、实时架构、依赖或迁移。
 
 交付：`WP-MVP-04A Final Closure Enhancement Report.md`，Feature/Risk/Technical Debt/Decision Log 更新。TD-04A-11 完成记录保留；多个 pending 候选的列表/归档/过期策略与真实 PostgreSQL 读审计 E2E 未纳入范围。验证等级仍不高于 `IMPLEMENTED + TESTED`；等待架构审查。
+
+
+## 2026-08-22 GMT+8｜Doctor Trial Quality Gates Baseline Repair
+
+- 状态：LOCAL_QUALITY_GATES_PASS / NO_PUSH / RUN_1_NOT_STARTED。在 codex/doctor-trial-quality-gates 分支、LF 隔离工作树完成严格受限质量修复；未使用真实患者数据、生产凭据、真实 Medplum/ERP 或正式临床状态。
+- 变更范围：仅将三处 type-only import 改为 import type；将 AI-HANDOFF.md 加入 .prettierignore（append-only 历史保护）；仅格式化 Prettier 原始逐行清单中的16个非 handoff 基线文件。
+- 质量结果：frozen install、validate:agent-governance、validate:work-items、validate:handoffs、audit:dependencies、format:check、lint、typecheck、test、build 均通过。Integration Vitest 27 files / 141 tests passed；Doctor Web 测试也随全工作区命令通过。
+- 约束：未推送、未启动 Run 1，结果不构成 E2E、真实平台或生产就绪证明。下一步仅可按受控试用计划决定是否进入 synthetic draft-only Run 1。

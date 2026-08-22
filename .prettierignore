@@ -10,3 +10,6 @@ AI-CLINIC-OS-MASTER-DEVELOPMENT-PLAN-v1.2-SMALL-CLINIC-2026-08-12.md
 .agents-v2-backup-20260817/
 .p0-note-draft-backup/
 .p0-note-draft-frontend-backup/
+
+# AI-HANDOFF.md is append-only governance history; exclude it from automatic formatting.
+AI-HANDOFF.md

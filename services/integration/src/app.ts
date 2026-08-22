@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import Fastify from "fastify";
-import { AiDraftApplicationService } from "./application/ai-draft-application-service.js";
+import type { AiDraftApplicationService } from "./application/ai-draft-application-service.js";
 import { ZodError } from "zod";
 import { DefaultAuthorizationService } from "./domain/default-authorization-service.js";
 import { AppError } from "./errors.js";

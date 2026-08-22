@@ -1,11 +1,11 @@
 # WP-MVP-04A Runtime Validation Report
 
-| 项目 | 结果 |
-|---|---|
-| 验证日期 | 2026-08-21（GMT+8） |
-| 验证数据 | **合成、非患者数据**；不含任何真实 Patient、Encounter、临床记录或身份信息。 |
+| 项目     | 结果                                                                                    |
+| -------- | --------------------------------------------------------------------------------------- |
+| 验证日期 | 2026-08-21（GMT+8）                                                                     |
+| 验证数据 | **合成、非患者数据**；不含任何真实 Patient、Encounter、临床记录或身份信息。             |
 | 总体状态 | **部分关闭：Provider 与迁移已集成验证；应用原子性确认不满足，须在独立修复工作包解决。** |
-| 生产资格 | **不具备。** 不允许真实患者数据外发或生产诊所启用。 |
+| 生产资格 | **不具备。** 不允许真实患者数据外发或生产诊所启用。                                     |
 
 ## 结论摘要
 
@@ -17,30 +17,30 @@
 
 ## 1. DeepSeek Synthetic Runtime Validation
 
-| 验证项目 | 结果 | 证据与边界 |
-|---|---|---|
-| 服务端密钥使用 | **通过** | `DEEPSEEK_API_KEY` 仅注入单次服务端测试子进程；未写入 `.env`、Git、浏览器、数据库业务字段或普通日志。 |
-| 真实 Provider 调用 | **通过** | HTTP 200、`finish_reason=stop`；真实 Adapter 定向验证 1/1 通过。 |
-| AIProvider → DeepSeek → Schema | **通过** | `DeepSeekProviderAdapter` 对真实模型结果执行 JSON 解析、禁止字段检查与 `aiDraftCandidateSchema` 验证。 |
-| Provider 证据字段 | **通过** | 验证请求固定为 `provider=deepseek`、`model=deepseek-chat`、`prompt_version=ai-note-structuring-v1`、`correlation_id=runtime-synthetic-validation-20260821`。 |
-| AI Draft-only 边界 | **通过** | Adapter 只返回候选；不存在 Note Draft、FHIR、ERP、处方或正式病历写入依赖。 |
-| 禁止诊疗字段 | **通过** | Schema 只允许 `schemaVersion`、`subjective`、`objective`、`limitations`；诊断、处方、治疗、剂量及计划字段仍被拒绝。 |
-| 真实患者数据 | **未使用** | 输入带 `Synthetic test only:` sentinel，仅包含合成咳嗽叙述。 |
+| 验证项目                       | 结果       | 证据与边界                                                                                                                                                   |
+| ------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 服务端密钥使用                 | **通过**   | `DEEPSEEK_API_KEY` 仅注入单次服务端测试子进程；未写入 `.env`、Git、浏览器、数据库业务字段或普通日志。                                                        |
+| 真实 Provider 调用             | **通过**   | HTTP 200、`finish_reason=stop`；真实 Adapter 定向验证 1/1 通过。                                                                                             |
+| AIProvider → DeepSeek → Schema | **通过**   | `DeepSeekProviderAdapter` 对真实模型结果执行 JSON 解析、禁止字段检查与 `aiDraftCandidateSchema` 验证。                                                       |
+| Provider 证据字段              | **通过**   | 验证请求固定为 `provider=deepseek`、`model=deepseek-chat`、`prompt_version=ai-note-structuring-v1`、`correlation_id=runtime-synthetic-validation-20260821`。 |
+| AI Draft-only 边界             | **通过**   | Adapter 只返回候选；不存在 Note Draft、FHIR、ERP、处方或正式病历写入依赖。                                                                                   |
+| 禁止诊疗字段                   | **通过**   | Schema 只允许 `schemaVersion`、`subjective`、`objective`、`limitations`；诊断、处方、治疗、剂量及计划字段仍被拒绝。                                          |
+| 真实患者数据                   | **未使用** | 输入带 `Synthetic test only:` sentinel，仅包含合成咳嗽叙述。                                                                                                 |
 
 > 初次真实模型调用被 Schema 拒绝是一个有效的安全结果：系统没有以宽松映射或自动降级把嵌套对象写入工作层。修复只强化提示并对省略的 null 字段作服务端规范化，未扩大可接受字段集合。
 
 ## 2. Fresh PostgreSQL Migration Validation
 
-| 检查项 | 结果 | 已验证内容 |
-|---|---|---|
-| 空数据库 | **通过** | 使用新建的隔离 PostgreSQL 16 数据库，无既有业务记录。 |
-| 迁移执行 | **通过** | 0001、0002、0003、0004、0005、0006 依次以 `ON_ERROR_STOP` 执行成功。 |
-| AI 工作层表 | **通过** | `ai_run`、`ai_draft`、`ai_review_event`、`ai_audit_event` 均已创建。 |
-| scope 约束 | **通过** | 所有 AI 表的 `tenant_id` 与 `clinic_id` 均为 `NOT NULL`。 |
-| 幂等性 | **通过** | `ai_run(tenant_id, clinic_id, idempotency_key_hash)` scoped unique index 实际拒绝重复插入。 |
-| 外键 | **通过** | `ai_draft.ai_run_id`、AI audit 与 review 关联外键已创建；缺失 Run 的 Draft 插入实际失败。 |
-| 审核终态 | **通过** | 同一 Draft 在已有 `ACCEPTED` 后再写 `MODIFIED` 被唯一约束拒绝。 |
-| 索引 | **通过** | AI Run scope/status、AI Draft scope/run、Review scope/draft、Audit scope/encounter 索引均已存在。 |
+| 检查项      | 结果     | 已验证内容                                                                                        |
+| ----------- | -------- | ------------------------------------------------------------------------------------------------- |
+| 空数据库    | **通过** | 使用新建的隔离 PostgreSQL 16 数据库，无既有业务记录。                                             |
+| 迁移执行    | **通过** | 0001、0002、0003、0004、0005、0006 依次以 `ON_ERROR_STOP` 执行成功。                              |
+| AI 工作层表 | **通过** | `ai_run`、`ai_draft`、`ai_review_event`、`ai_audit_event` 均已创建。                              |
+| scope 约束  | **通过** | 所有 AI 表的 `tenant_id` 与 `clinic_id` 均为 `NOT NULL`。                                         |
+| 幂等性      | **通过** | `ai_run(tenant_id, clinic_id, idempotency_key_hash)` scoped unique index 实际拒绝重复插入。       |
+| 外键        | **通过** | `ai_draft.ai_run_id`、AI audit 与 review 关联外键已创建；缺失 Run 的 Draft 插入实际失败。         |
+| 审核终态    | **通过** | 同一 Draft 在已有 `ACCEPTED` 后再写 `MODIFIED` 被唯一约束拒绝。                                   |
+| 索引        | **通过** | AI Run scope/status、AI Draft scope/run、Review scope/draft、Audit scope/encounter 索引均已存在。 |
 
 ## 3. AI Draft → Review → Apply 运行证据
 
@@ -48,11 +48,11 @@
 
 ## 4. 事务边界审查
 
-| 步骤 | 当前实现 | 事务归属 | 结论 |
-|---|---|---|---|
-| 医生审核 | `reviewDraft` 写 Review Event 与 AI Audit。 | AI repository 自身事务。 | AI 侧原子。 |
-| 保存 Note Draft | 路由调用 `noteRepository.saveDraft`。 | Note repository 自身事务。 | 与 AI 应用事件不同事务。 |
-| 记录应用 | 路由随后调用 `repository.recordApplication`。 | AI repository 的另一独立事务。 | AI Event + AI Audit 原子，但不含 Note Draft。 |
+| 步骤            | 当前实现                                      | 事务归属                       | 结论                                          |
+| --------------- | --------------------------------------------- | ------------------------------ | --------------------------------------------- |
+| 医生审核        | `reviewDraft` 写 Review Event 与 AI Audit。   | AI repository 自身事务。       | AI 侧原子。                                   |
+| 保存 Note Draft | 路由调用 `noteRepository.saveDraft`。         | Note repository 自身事务。     | 与 AI 应用事件不同事务。                      |
+| 记录应用        | 路由随后调用 `repository.recordApplication`。 | AI repository 的另一独立事务。 | AI Event + AI Audit 原子，但不含 Note Draft。 |
 
 当前风险窗口位于 Note Draft 已成功提交而 `recordApplication` 未执行或失败时。此时医生确认的工作层草稿存在，但对应的 `APPLIED_TO_NOTE_DRAFT` review event 与 `AI_DRAFT_APPLIED_TO_NOTE_DRAFT` audit event 可能缺失；请求将向调用方返回失败，重试需要依赖幂等性和人工对账，而不是全有或全无语义。
 

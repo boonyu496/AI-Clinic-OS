@@ -1,10 +1,7 @@
 import type { AiDraftCandidate } from "../domain/ai-draft.js";
 
 export type AiProviderFailureCode =
-  | "PROVIDER_UNAVAILABLE"
-  | "RATE_LIMITED"
-  | "TIMEOUT"
-  | "INVALID_OUTPUT";
+  "PROVIDER_UNAVAILABLE" | "RATE_LIMITED" | "TIMEOUT" | "INVALID_OUTPUT";
 
 export class AiProviderFailure extends Error {
   constructor(

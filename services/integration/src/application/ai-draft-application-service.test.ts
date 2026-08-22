@@ -19,7 +19,8 @@ function command() {
     idempotencyKey: "key-synthetic",
     correlationId: "corr-synthetic",
     input: {
-      syntheticNarrative: "Synthetic test only: patient reports cough for two days.",
+      syntheticNarrative:
+        "Synthetic test only: patient reports cough for two days.",
     },
   };
 }
@@ -93,27 +94,34 @@ describe("AiDraftApplicationService", () => {
     ["TIMEOUT", 504, "TIMEOUT"],
     ["RATE_LIMITED", 429, "RATE_LIMITED"],
     ["INVALID_OUTPUT", 422, "INVALID_OUTPUT"],
-  ] as const)("records %s without creating an AI Draft", async (code, statusCode, expectedRunStatus) => {
-    const repository = {
-      createRun: vi.fn().mockResolvedValue(pendingRun()),
-      completeRunAndCreateDraft: vi.fn(),
-      failRun: vi.fn().mockResolvedValue(undefined),
-      findDraftByRun: vi.fn(),
-    };
-    const service = new AiDraftApplicationService({
-      provider: {
-        generateStructuredDraft: vi.fn().mockRejectedValue(
-          new AiProviderFailure(code, code !== "INVALID_OUTPUT"),
-        ),
-      },
-      repository: repository as never,
-      model: "deepseek-chat",
-    });
+  ] as const)(
+    "records %s without creating an AI Draft",
+    async (code, statusCode, expectedRunStatus) => {
+      const repository = {
+        createRun: vi.fn().mockResolvedValue(pendingRun()),
+        completeRunAndCreateDraft: vi.fn(),
+        failRun: vi.fn().mockResolvedValue(undefined),
+        findDraftByRun: vi.fn(),
+      };
+      const service = new AiDraftApplicationService({
+        provider: {
+          generateStructuredDraft: vi
+            .fn()
+            .mockRejectedValue(
+              new AiProviderFailure(code, code !== "INVALID_OUTPUT"),
+            ),
+        },
+        repository: repository as never,
+        model: "deepseek-chat",
+      });
 
-    await expect(service.generate(command())).rejects.toMatchObject({ statusCode });
-    expect(repository.completeRunAndCreateDraft).not.toHaveBeenCalled();
-    expect(repository.failRun).toHaveBeenCalledWith(
-      expect.objectContaining({ status: expectedRunStatus, errorCode: code }),
-    );
-  });
+      await expect(service.generate(command())).rejects.toMatchObject({
+        statusCode,
+      });
+      expect(repository.completeRunAndCreateDraft).not.toHaveBeenCalled();
+      expect(repository.failRun).toHaveBeenCalledWith(
+        expect.objectContaining({ status: expectedRunStatus, errorCode: code }),
+      );
+    },
+  );
 });

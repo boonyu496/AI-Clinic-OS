@@ -29,7 +29,12 @@ const environmentSchema = z
     DEEPSEEK_API_KEY: optionalString,
     DEEPSEEK_BASE_URL: z.string().url().default("https://api.deepseek.com"),
     DEEPSEEK_MODEL: z.string().trim().min(1).default("deepseek-chat"),
-    AI_PROVIDER_TIMEOUT_MS: z.coerce.number().int().min(1_000).max(60_000).default(15_000),
+    AI_PROVIDER_TIMEOUT_MS: z.coerce
+      .number()
+      .int()
+      .min(1_000)
+      .max(60_000)
+      .default(15_000),
     IAM_RUNTIME_MODE: runtimeMode,
     DEVELOPMENT_CLINICIAN_ID: optionalString,
     DEVELOPMENT_TENANT_ID: optionalString,
@@ -82,7 +87,8 @@ const environmentSchema = z
       if (!(value.NODE_ENV === "development" || value.NODE_ENV === "test")) {
         context.addIssue({
           code: "custom",
-          message: "AI_SYNTHETIC_PROVIDER_ENABLED may only be enabled in development or test.",
+          message:
+            "AI_SYNTHETIC_PROVIDER_ENABLED may only be enabled in development or test.",
         });
       }
       if (!value.DEEPSEEK_API_KEY) {
