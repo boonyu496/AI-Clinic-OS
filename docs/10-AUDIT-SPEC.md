@@ -31,6 +31,8 @@ metadata
 
 Doctor Workspace 的历史读取使用 `DOCTOR_WORKSPACE_HISTORY_VIEWED`。该事件记录 actor、actor role、tenant、clinic、当前 patient/Encounter 标识、correlation ID、历史 Encounter 引用哈希与时间；不得写入患者姓名、FHIR 原文或病历草稿正文。
 
+患者候选的显式服务端确认使用 `PATIENT_CONFIRMATION_RECORDED`，并在接诊前使用 `PATIENT_CONFIRMATION_BOUND_TO_ENCOUNTER_REQUEST` 记录 confirmation receipt 与 encounter idempotency intent 的绑定。两类事件均记录 actor、actor role、tenant、clinic、patient identifier、confirmation identifier、correlation ID、引用哈希与 UTC 时间；不得记录患者姓名、手机号、搜索条件、FHIR JSON、病历正文或 confirmation receipt 之外的敏感内容。确认或绑定审计失败时，不得向调用方返回可用 confirmation receipt，且不得调用临床网关创建 Encounter。
+
 ## 约束
 
 - 审计与应用日志分离；普通日志不得记录完整病历、证件号、密钥或原始音频；

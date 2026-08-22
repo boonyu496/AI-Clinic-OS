@@ -3,6 +3,7 @@ import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import {
   applyAiDraftToNoteDraft,
   ClinicApiError,
+  confirmPatient,
   generateAiDraft,
   getPendingAiDraft,
   getBillableServiceItems,
@@ -1623,8 +1624,17 @@ function QuickVisit({
     setWorking(true);
     setError(undefined);
     try {
+      const confirmation = await confirmPatient(
+        patient.id,
+        getStableKey(
+          idempotencyKeys.current,
+          "patient-confirmation",
+          `patient-confirmation:${patient.id}`,
+        ),
+      );
       const encounter = await startEncounter(
         patient.id,
+        confirmation.id,
         getStableKey(
           idempotencyKeys.current,
           "encounter",
@@ -1661,8 +1671,17 @@ function QuickVisit({
         input,
         getStableKey(idempotencyKeys.current, "patient", `patient:${identity}`),
       );
+      const confirmation = await confirmPatient(
+        patient.id,
+        getStableKey(
+          idempotencyKeys.current,
+          "patient-confirmation",
+          `patient-confirmation:${patient.id}`,
+        ),
+      );
       const encounter = await startEncounter(
         patient.id,
+        confirmation.id,
         getStableKey(
           idempotencyKeys.current,
           "encounter",

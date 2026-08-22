@@ -14,7 +14,9 @@ pnpm dev
 
 `docker compose ... config` 必须在提交前通过。开发凭据不得复用于共享、试点或生产环境。
 
-`MEDPLUM_BASE_URL`、`MEDPLUM_CLIENT_ID`、`MEDPLUM_CLIENT_SECRET` 必须同时配置；留空时 Integration 仍提供 liveness，但 readiness 返回 `503`，Patient/Encounter 路由保持关闭。`DATABASE_URL` 仅用于 Integration 迁移/仓储，不承载 Patient 主数据。
+`MEDPLUM_BASE_URL`、`MEDPLUM_CLIENT_ID`、`MEDPLUM_CLIENT_SECRET` 必须同时配置；在默认 `CLINICAL_GATEWAY_MODE=medplum` 下留空时，Integration 仍提供 liveness，但 readiness 返回 `503`，Patient/Encounter 路由保持关闭。`DATABASE_URL` 仅用于 Integration 迁移/仓储，不承载 Patient 主数据。
+
+经单独批准的合成工作流验证才可设置 `CLINICAL_GATEWAY_MODE=synthetic`。该模式只允许 `development` 或 `test`，不得与任何 Medplum 凭据或 `production_verified` IAM 组合；它使用进程内、非持久、非 FHIR 的 SyntheticClinicalGateway 以验证人工确认后的草稿工作流。Synthetic Direct Encounter 还要求服务端短生命周期 confirmation receipt 与 PostgreSQL 最小审计；进程重启、receipt 过期或 audit/gate 依赖不可用时必须重新确认或拒绝接诊。该 receipt 不是云服务器部署所需的生产会话、真实身份或持久化授权方案。该模式不是临床事实来源，不得用于真实患者、正式临床状态、Billing、库存、发药、共享试点或生产。生产配置请求 synthetic mode 必须被拒绝。
 
 ## P0 试点边界
 

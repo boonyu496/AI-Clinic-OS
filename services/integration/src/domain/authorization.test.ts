@@ -35,6 +35,7 @@ describe("authorization action catalog", () => {
       "AI_DRAFT_APPLY_TO_NOTE",
       "PATIENT_SEARCH",
       "PATIENT_CREATE",
+      "PATIENT_CONFIRM_EXISTING",
       "ENCOUNTER_CREATE",
       "DRUG_CATALOG_READ",
       "INVENTORY_STATUS_READ",
@@ -76,6 +77,11 @@ describe("authorization action catalog", () => {
     expect(
       authorizationActionCatalog.PATIENT_CREATE.requiredQualification,
     ).toBeNull();
+    expect(authorizationActionCatalog.PATIENT_CONFIRM_EXISTING).toEqual({
+      resourceKind: "PATIENT",
+      allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
     expect(authorizationActionCatalog.ENCOUNTER_CREATE.allowedRoles).toEqual([
       "DOCTOR",
       "NURSE",

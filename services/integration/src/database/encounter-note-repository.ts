@@ -123,7 +123,18 @@ function toDraft(row: EncounterNoteRow): EncounterNoteDraft {
 }
 
 export class PostgresSqlDatabase implements TransactionalSqlExecutor {
-  constructor(private readonly pool: Pool) {}
+  constructor(private readonly pool: Pool) {
+    this.pool.on("error", () => {
+      console.error(
+        JSON.stringify({
+          service: "clinic-integration",
+          level: "error",
+          operation: "database_pool_idle_connection",
+          errorCode: "DATABASE_POOL_CONNECTION_LOST",
+        }),
+      );
+    });
+  }
 
   async query<Row>(
     text: string,

@@ -12,6 +12,12 @@ function createGateway(
   return {
     checkReady: vi.fn().mockResolvedValue(undefined),
     searchPatientCandidates: vi.fn().mockResolvedValue([]),
+    getPatientCandidate: vi.fn().mockResolvedValue({
+      id: "patient-1",
+      displayName: "张三",
+      matchedBy: [],
+      requiresHumanConfirmation: true,
+    }),
     registerPatient: vi.fn().mockResolvedValue({
       id: "patient-1",
       displayName: "张三",
@@ -66,6 +72,23 @@ function doctorPrincipal(
 const doctor: PrincipalResolver = {
   resolve: vi.fn().mockResolvedValue(doctorPrincipal()),
 };
+
+function confirmationDependencies() {
+  return {
+    patientConfirmationGate: {
+      issue: vi.fn().mockResolvedValue({
+        id: "123e4567-e89b-42d3-a456-426614174000",
+        patientId: "patient-1",
+        expiresAt: "2026-08-13T00:05:00.000Z",
+      }),
+      bindToEncounter: vi.fn().mockResolvedValue(undefined),
+    },
+    patientConfirmationAuditRepository: {
+      recordConfirmation: vi.fn().mockResolvedValue(undefined),
+      recordEncounterBinding: vi.fn().mockResolvedValue(undefined),
+    },
+  };
+}
 
 afterEach(async () => {
   await Promise.all(apps.splice(0).map(async (app) => app.close()));
@@ -292,6 +315,7 @@ describe("patient and direct encounter API", () => {
     const app = buildApp({
       clinicalGateway: createGateway({ startEncounter }),
       principalResolver: doctor,
+      ...confirmationDependencies(),
     });
     apps.push(app);
 
@@ -302,7 +326,10 @@ describe("patient and direct encounter API", () => {
         ...contextHeaders,
         "idempotency-key": "encounter-request-8",
       },
-      payload: { patientId: "patient-7" },
+      payload: {
+        patientId: "patient-7",
+        confirmationId: "123e4567-e89b-42d3-a456-426614174000",
+      },
     });
 
     expect(response.statusCode).toBe(200);
@@ -478,5 +505,173 @@ describe("patient and direct encounter API", () => {
         retryable: false,
       },
     });
+  });
+});
+
+describe("patient confirmation gate", () => {
+  const contextHeaders = {
+    "x-tenant-id": "tenant-a",
+    "x-clinic-id": "clinic-a",
+  };
+  const confirmationId = "123e4567-e89b-42d3-a456-426614174000";
+
+  it("fails closed before calling the clinical gateway when an encounter has no confirmation receipt", async () => {
+    const startEncounter = vi.fn();
+    const app = buildApp({
+      clinicalGateway: createGateway({ startEncounter }),
+      principalResolver: doctor,
+      ...confirmationDependencies(),
+    });
+    apps.push(app);
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters",
+      headers: {
+        ...contextHeaders,
+        "idempotency-key": "encounter-missing-confirmation",
+      },
+      payload: { patientId: "patient-1" },
+    });
+
+    expect(response.statusCode).toBe(400);
+    expect(response.json()).toMatchObject({
+      error: { code: "VALIDATION_ERROR", retryable: false },
+    });
+    expect(startEncounter).not.toHaveBeenCalled();
+  });
+
+  it("records and returns a confirmation only after patient scope validation and audit", async () => {
+    const clinicalGateway = createGateway();
+    const dependencies = confirmationDependencies();
+    const app = buildApp({
+      clinicalGateway,
+      principalResolver: doctor,
+      ...dependencies,
+    });
+    apps.push(app);
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/patients/patient-1/confirm",
+      headers: {
+        ...contextHeaders,
+        "idempotency-key": "confirmation-request-1",
+      },
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(clinicalGateway.getPatientCandidate).toHaveBeenCalledWith(
+      { tenantId: "tenant-a", clinicId: "clinic-a" },
+      "patient-1",
+    );
+    expect(
+      dependencies.patientConfirmationAuditRepository.recordConfirmation,
+    ).toHaveBeenCalledWith(
+      expect.objectContaining({
+        patientId: "patient-1",
+        actorId: "doctor-1",
+        actorRole: "DOCTOR",
+      }),
+    );
+  });
+
+  it("does not return a receipt when confirmation audit fails", async () => {
+    const clinicalGateway = createGateway();
+    const dependencies = confirmationDependencies();
+    dependencies.patientConfirmationAuditRepository.recordConfirmation.mockRejectedValue(
+      new Error("database unavailable"),
+    );
+    const app = buildApp({
+      clinicalGateway,
+      principalResolver: doctor,
+      ...dependencies,
+    });
+    apps.push(app);
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/patients/patient-1/confirm",
+      headers: {
+        ...contextHeaders,
+        "idempotency-key": "confirmation-audit-failure",
+      },
+    });
+
+    expect(response.statusCode).toBe(500);
+    expect(response.json()).toMatchObject({
+      error: { code: "INTERNAL_ERROR" },
+    });
+    expect(clinicalGateway.startEncounter).not.toHaveBeenCalled();
+  });
+
+  it("binds the receipt and writes audit evidence before starting an encounter", async () => {
+    const clinicalGateway = createGateway();
+    const dependencies = confirmationDependencies();
+    const app = buildApp({
+      clinicalGateway,
+      principalResolver: doctor,
+      ...dependencies,
+    });
+    apps.push(app);
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters",
+      headers: {
+        ...contextHeaders,
+        "idempotency-key": "encounter-confirmed-1",
+      },
+      payload: { patientId: "patient-1", confirmationId },
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(
+      dependencies.patientConfirmationGate.bindToEncounter,
+    ).toHaveBeenCalledWith({
+      context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+      patientId: "patient-1",
+      actorId: "doctor-1",
+      confirmationId,
+      encounterIdempotencyKey: "encounter-confirmed-1",
+    });
+    expect(
+      dependencies.patientConfirmationAuditRepository.recordEncounterBinding,
+    ).toHaveBeenCalledWith(
+      expect.objectContaining({
+        patientId: "patient-1",
+        confirmationId,
+        encounterIdempotencyKey: "encounter-confirmed-1",
+      }),
+    );
+    expect(clinicalGateway.startEncounter).toHaveBeenCalledOnce();
+  });
+
+  it("rejects confirmation before the clinical gateway is called when authorization denies", async () => {
+    const clinicalGateway = createGateway();
+    const app = buildApp({
+      clinicalGateway,
+      principalResolver: doctor,
+      authorizationService: {
+        authorize: vi.fn().mockReturnValue({
+          outcome: "DENY" as const,
+          reason: "CLINIC_MEMBERSHIP_REQUIRED" as const,
+        }),
+      },
+      ...confirmationDependencies(),
+    });
+    apps.push(app);
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/patients/patient-1/confirm",
+      headers: {
+        ...contextHeaders,
+        "idempotency-key": "confirmation-denied-1",
+      },
+    });
+
+    expect(response.statusCode).toBe(403);
+    expect(clinicalGateway.getPatientCandidate).not.toHaveBeenCalled();
   });
 });

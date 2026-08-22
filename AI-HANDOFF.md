@@ -404,7 +404,6 @@
 - 下一步：03B 仅可在单独批准后实现 ClinicProfile 最小持久化、并发、审计与写入；03C 仅可在单独批准后实现固定 Capability Scope 持久化/写入及“不改变授权/临床/AI 安全”的回归。先修复或隔离仓库级 ESLint parser 配置，再将其作为全量 Lint 质量门禁。
 - 建议技能：`webdev-readme-static`；如未来进入生产身份、资格或持久化，使用相应 IAM、数据库迁移、审计与安全测试技能。
 
-
 ## 2026-08-21 GMT+8｜WP-MVP-04A AI 病历整理助手任务审查与前置条件核验
 
 - 状态：`BLOCKED_AWAITING_ARCHITECTURE_AND_CREDENTIAL_APPROVAL`；本次只完成任务衔接、代码基线、开源复用与受控配置只读核验，未修改业务代码、迁移、依赖、配置或真实数据。
@@ -417,7 +416,6 @@
 - 下一步明确动作：项目负责人须确认以本次 WP-MVP-04A 取代/补充 WP-03-A 中“禁止真实 Provider”的范围，并批准仅使用 synthetic data 的真实 DeepSeek 测试；随后通过安全方式提供或启用服务器端 `DEEPSEEK_API_KEY`（不写入聊天、代码、`.env` 或前端）。获准后，先从干净的隔离分支编写最小实施计划与验收矩阵，再实现、测试、提交并等待架构审查。
 - 建议技能：数据库迁移、临床安全、审计、安全测试与前端可访问性；若配置真实 Provider，先按受控连接器/密钥管理流程处理。
 
-
 ## 2026-08-21 GMT+8｜WP-MVP-04A Core MVP 已实现并推送，等待架构审查
 
 - 状态：`IMPLEMENTED_SYNTHETIC_ONLY_PENDING_ARCHITECTURE_REVIEW`。项目负责人已书面放行真实 DeepSeek Provider Adapter，但仅限 development/test 合成、非患者数据；生产诊所、真实患者数据外发、自动诊断、处方、治疗/剂量建议、正式病历写入均未实现且仍被禁止。
@@ -429,7 +427,6 @@
 - 当前工作区注意：提交后仍有其他既存修改（例如 `services/integration/src/domain/doctor-workspace.ts`、`ports/principal-resolver.ts`、若干 doctor-workspace/patients/clinical-notes 文件）；它们不属于本工作包且没有被此提交吸收。后续 agent 不得重置、暂存或修改这些文件，除非获得单独授权。
 - 架构审查重点：确认 AI application→Note Draft 的原子性/outbox 方案、0006 的真实 Postgres 验证、受控 server secret 后的 synthetic-only DeepSeek runtime evidence，以及任何未来患者数据/生产启用需经独立 Data Egress 与安全/隐私/临床 ADR。
 
-
 ## 2026-08-21 GMT+8｜WP-MVP-04A Runtime Validation Closure 已完成，等待架构审查
 
 - 状态：`PROVIDER_INTEGRATION_VERIFIED_AND_MIGRATION_INTEGRATION_VERIFIED_PENDING_ATOMIC_APPLY_FIX`。本次仅处理 synthetic-only、非患者数据；未启用生产诊所、未发送真实患者数据、未新增诊断/处方/治疗/剂量/知识库/RAG 能力。
@@ -439,7 +436,6 @@
 - 变更与提交：`cc1623a test(ai): close synthetic runtime validation` 已推送至 `origin/delivery/p0-doctor-workspace`。修改为 DeepSeek 平面输出提示、可选 null 字段服务端规范化、Adapter 回归测试、Runtime Validation Report、Fresh PostgreSQL evidence，以及 Feature/Risk/Technical Debt/Decision Log 更新。
 - 实测：DeepSeek Adapter 定向 6/6 通过；完整 Integration Vitest 27 files / 138 tests 通过；Integration TypeScript `--noEmit` 通过。详见 `WP-MVP-04A Runtime Validation Report.md`。
 - 当前工作区注意：仍有其他既存未纳入本次的工作区改动；后续任务不得 reset 或混入。下一步仅在架构批准后处理 TD-04A-04 的共享事务修复与真实 PostgreSQL failure-recovery E2E。
-
 
 ## 2026-08-21 GMT+8｜WP-MVP-04A Atomicity Closure 已完成，等待架构审查
 
@@ -451,7 +447,6 @@
 
 变更提交 `081fca1 fix(ai): make draft application atomic` 已推送到 `origin/delivery/p0-doctor-workspace`。审查材料为 `WP-MVP-04A Atomicity Fix Report.md`，以及更新后的 Feature/Risk/Technical Debt/Decision Log、`docs/05-INTEGRATION-CONTRACT.md` 和 `docs/16-TEST-STRATEGY.md`。当前工作区仍可能含其他既存未纳入变更；后续不得 reset 或混入。下一步是架构审查；只有新的明确授权后再处理 TD-04A-10。
 
-
 ## 2026-08-22 GMT+8｜WP-MVP-04A Remote Release Verification
 
 状态：`REMOTE_RELEASE_VERIFIED / IMPLEMENTED + TESTED / PENDING_ARCHITECTURE_REVIEW`。有效 GitHub 认证已恢复，候选提交 `0358d1b fix(release): restore integration module closure` 以普通 fast-forward 从远程 `95ea596` 推送至 `delivery/p0-doctor-workspace`；未使用 force push、force-with-lease、rebase、amend 或任何历史改写。
@@ -459,7 +454,6 @@
 发布后从更新远程创建 fresh clone，clone SHA 为 `0358d1bf284468e32afdc47b6184a0cb5ebb5bd5`。该新克隆独立通过 `pnpm install --frozen-lockfile`、全工作区 typecheck、Integration Vitest（27 文件 / 138 测试）和全工作区 build。Release Integrity Closure 的基础模块闭包现已在远程可复现；未修改 DeepSeek Provider、AI Draft、审核、显式原子应用、审计、临床安全或数据所有权。
 
 变更：新增 `WP-MVP-04A Remote Release Verification Report.md`，并更新 Feature、Risk、Technical Debt Log。TD-04A-12 已从候选可复现性升级为远程 fresh-clone 可复现性完成记录。未验证真实患者数据、生产 IAM、真实外部平台、真实 PostgreSQL failure-injection E2E 或生产启用；不得提升为 `E2E-VERIFIED` 或 `PRODUCTION-READY`。下一步：架构审查。
-
 
 ## 2026-08-22 GMT+8｜WP-MVP-04A Final Closure Enhancement
 
@@ -470,3 +464,15 @@
 验证：Doctor Web Vitest 16/16 通过，包含同 Encounter 重挂载恢复、审核、原子应用、无 Note 污染、权限失败与 Provider 失败降级；Integration Vitest 27 文件 / 141 测试通过；全工作区 typecheck、build 和 Prettier 通过。未新增 RAG、ASR、知识库、自动诊断、自动处方、实时架构、依赖或迁移。
 
 交付：`WP-MVP-04A Final Closure Enhancement Report.md`，Feature/Risk/Technical Debt/Decision Log 更新。TD-04A-11 完成记录保留；多个 pending 候选的列表/归档/过期策略与真实 PostgreSQL 读审计 E2E 未纳入范围。验证等级仍不高于 `IMPLEMENTED + TESTED`；等待架构审查。
+
+## 2026-08-22 GMT+8｜DEC-01-PC-01 患者确认可追溯性与无 PHI 演练准备
+
+状态为 `IMPLEMENTED + TESTED IN SYNTHETIC DEVELOPMENT ENVIRONMENT / PENDING_OWNER_DECISION`。本条目仅适用于新的 detached 隔离候选：远程可达基线 `38b20974fb2496179c7b4dfc5189724d1a0ad57a`，工作树 `/home/ubuntu/ai-clinic-os-dec01-pc01-worktree` 与 Windows 对应的 `D:\chengxu\AI-Clinic-OS-DEC01-PC01`。原始 `D:\chengxu\Clinic Management System` 脏工作树未被读取为发布源、未被 reset/clean/merge/覆盖。
+
+在此前获批 DEC01-FIX-01 与 SyntheticClinicalGateway 范围上，本轮新增服务端患者确认 receipt：确认必须在可信 principal、授权和 tenant/clinic 范围内患者读取后签发；Encounter 必须先验证 receipt 对 actor、scope、patient 与 encounter idempotency key 的绑定，再写最小 confirmation/binding audit，最后才调用临床网关。receipt 为五分钟、仅进程内、进程重启即失效的 synthetic fail-closed 控制；它不是会话、身份或临床事实。新增 `0007_create_patient_confirmation_audit_event.sql` 只保存受控标识、hash、correlation ID 与时间，使用唯一约束与 `ON CONFLICT DO NOTHING` 处理重放。审计失败不返回 receipt，也不创建 Encounter。
+
+运行时数据库 fault 注入曾暴露 `pg` idle pool error 可使 Node 退出；本轮最小修复为 `PostgresSqlDatabase` 注册脱敏 `pool.on("error")`，日志仅含稳定码 `DATABASE_POOL_CONNECTION_LOST`。最终完整门禁通过：治理、work-items、handoffs、生产依赖审计、Prettier、ESLint、递归 typecheck、Integration `30 files / 160 tests`、Doctor Web `16 tests`、build。Windows synthetic-only HTTP 工作流 11 步通过，包括无 receipt 拒绝、receipt/Encounter replay、错误 key 绑定拒绝、草稿保存恢复、审计 DB 停止时脱敏 500、恢复后确认成功和 readiness 200；production + development/synthetic controls 启动前被 Zod 拒绝。所有证据为无 PHI、无真实 Medplum/ERP、无正式签署/诊断/处方/收费/库存/发药的 local development 证据。
+
+ChatGPT 已完成两轮独立审查，完整提取位于 `/home/ubuntu/dec01-evidence/chatgpt_pc01_independent_re_review_full.md`。其最终为 `APPROVED_WITH_BOUNDARY`，不发现阻止无 PHI synthetic 医生 UI 演练准备的 blocker；但它未能读取完整 patch/仓库，第二轮仅审阅关键源码和测试摘录。因此该结论是关键路径复审与 self-reported evidence 审阅，不是完整 diff 审计、独立复现、生产或临床批准。保留项：长期 DB outage/reconnect/multi-instance、全局配置与其他入口、完整部署/日志审查；任何真实数据、真实平台、真实 IAM、云数据库、持久 receipt、临床验证或云生产部署均需新的人类授权。
+
+最终完整候选补丁为 `/home/ubuntu/dec01-evidence/DEC01-PC01-CANDIDATE-FINAL.patch`，其当前 SHA-256 与 `git apply --check` 结果以外部 DEC-01 证据报告为准。候选仍未 commit、push、release 或部署；不得把隔离未提交差异当成远程发布身份。Windows `pc01-run2` 容器已停止/移除，PC01 Node 进程为零，三个 named synthetic volumes 已保留且未删除。下一步必须由所有者明确决定：仅接受本轮并暂停，或授权受控的无 PHI 医生反馈演练准备/执行；未获新批准不得启动演练或进行任何生产路径工作。
