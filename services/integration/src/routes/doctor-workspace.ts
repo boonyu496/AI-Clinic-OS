@@ -1,7 +1,13 @@
 import type { FastifyInstance, FastifyRequest } from "fastify";
+import { authorizationActionIds } from "../domain/authorization-actions.js";
+import type {
+  AuthenticatedPrincipal,
+  ResourceScope,
+} from "../domain/authorization.js";
 import type { DoctorWorkspaceView } from "../domain/doctor-workspace.js";
 import { requestContextSchema } from "../domain/patient.js";
 import { AppError } from "../errors.js";
+import type { AuthorizationService } from "../ports/authorization-service.js";
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
 import type { EncounterNoteRepository } from "../ports/encounter-note-repository.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
@@ -11,6 +17,7 @@ export interface DoctorWorkspaceRouteOptions {
   clinicalGateway?: ClinicalGateway;
   encounterNoteRepository?: EncounterNoteRepository;
   principalResolver?: PrincipalResolver;
+  authorizationService?: AuthorizationService;
   workspaceAccessAuditRepository?: WorkspaceAccessAuditRepository;
 }
 
@@ -48,28 +55,21 @@ function requireConfigured<T>(
   return value;
 }
 
-function requireClinician(roles: readonly string[]): void {
-  if (!roles.includes("CLINICIAN")) {
-    throw new AppError(
-      403,
-      "CLINICIAN_ROLE_REQUIRED",
-      "只有具备临床角色的用户可读取医生工作台。",
-      false,
-    );
-  }
-}
-
-function requireClinicalScope(
-  principal: { tenantId: string; clinicIds: readonly string[] },
-  context: { tenantId: string; clinicId: string },
+function requireAllowed(
+  authorizationService: AuthorizationService,
+  principal: AuthenticatedPrincipal,
+  resourceScope: ResourceScope,
 ): void {
-  if (
-    principal.tenantId !== context.tenantId ||
-    !principal.clinicIds.includes(context.clinicId)
-  ) {
+  const decision = authorizationService.authorize({
+    principal,
+    action: authorizationActionIds.DOCTOR_WORKSPACE_READ,
+    resourceScope,
+  });
+
+  if (decision.outcome === "DENY") {
     throw new AppError(
       403,
-      "CLINICAL_SCOPE_FORBIDDEN",
+      "CLINICAL_ACCESS_FORBIDDEN",
       "无权读取当前诊所范围内的患者工作台。",
       false,
     );
@@ -103,9 +103,13 @@ export function registerDoctorWorkspaceRoutes(
       "CLINICAL_IDENTITY_UNCONFIGURED",
       "临床身份校验尚未配置，系统不会读取患者历史。",
     );
+    const authorizationService = requireConfigured(
+      options.authorizationService,
+      "CLINICAL_AUTHORIZATION_UNCONFIGURED",
+      "临床授权服务尚未配置，系统不会读取患者历史。",
+    );
     const principal = await principalResolver.resolve(request);
-    requireClinician(principal.roles);
-    requireClinicalScope(principal, context);
+    requireAllowed(authorizationService, principal, context);
 
     const workspace = await gateway.getDoctorWorkspace(
       context,
@@ -136,7 +140,7 @@ export function registerDoctorWorkspaceRoutes(
       patientId: workspace.patient.id,
       encounterId: workspace.currentEncounter.id,
       actorId: principal.id,
-      actorRole: "CLINICIAN",
+      actorRole: "DOCTOR",
       correlationId: request.id,
       historyEncounterIds,
     });

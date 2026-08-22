@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { FixedDevelopmentPrincipalResolver } from "./fixed-principal-resolver.js";
 
 describe("FixedDevelopmentPrincipalResolver", () => {
-  it("uses only its explicit construction configuration, never request input", async () => {
+  it("uses only its explicit construction configuration, never request role, scope, or qualification input", async () => {
     const resolver = new FixedDevelopmentPrincipalResolver(
-      "dev-clinician-1",
+      "dev-doctor-1",
       "tenant-a",
       "clinic-a",
     );
@@ -13,16 +13,33 @@ describe("FixedDevelopmentPrincipalResolver", () => {
       resolver.resolve({
         headers: {
           "x-clinician-id": "attacker",
-          "x-role": "ADMIN",
+          "x-role": "CLINIC_ADMIN",
+          "x-clinical-qualification": "PHYSICIAN",
           "x-tenant-id": "tenant-other",
           "x-clinic-id": "clinic-other",
         },
       }),
     ).resolves.toEqual({
-      id: "dev-clinician-1",
-      roles: ["CLINICIAN"],
-      tenantId: "tenant-a",
-      clinicIds: ["clinic-a"],
+      id: "dev-doctor-1",
+      roleAssignments: [
+        {
+          role: "DOCTOR",
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          active: true,
+        },
+      ],
+      clinicMemberships: [
+        { tenantId: "tenant-a", clinicId: "clinic-a", active: true },
+      ],
+      clinicalQualifications: [
+        {
+          type: "PHYSICIAN",
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          active: true,
+        },
+      ],
     });
   });
 });

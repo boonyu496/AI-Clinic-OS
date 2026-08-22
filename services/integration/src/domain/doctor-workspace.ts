@@ -1,5 +1,7 @@
 import type { EncounterSummary } from "./patient.js";
 
+import type { ClinicRole } from "./authorization-actions.js";
+
 export interface PatientSafetyProfile {
   id: string;
   displayName: string;
@@ -46,7 +48,7 @@ export interface DoctorWorkspaceReadInput {
   patientId: string;
   encounterId: string;
   actorId: string;
-  actorRole: "CLINICIAN";
+  actorRole: ClinicRole;
   correlationId: string;
   historyEncounterIds: readonly string[];
 }

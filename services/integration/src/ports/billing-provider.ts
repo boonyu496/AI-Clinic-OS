@@ -1,0 +1,44 @@
+import type {
+  BillingCharge,
+  BillingChargeCreateInput,
+  BillingChargeVoidInput,
+  DailySummary,
+  DailySummaryQuery,
+  ServiceItemSearch,
+  BillableServiceItem,
+} from "../domain/billing.js";
+import type { RequestContext } from "../domain/patient.js";
+
+export interface BillingOperationContext extends RequestContext {
+  correlationId: string;
+  sourceOperationId: string;
+  idempotencyKey: string;
+}
+
+export interface BillingProvider {
+  searchServiceItems(
+    context: RequestContext,
+    search: ServiceItemSearch,
+  ): Promise<BillableServiceItem[]>;
+  createCharge(
+    context: BillingOperationContext,
+    input: BillingChargeCreateInput,
+  ): Promise<BillingCharge>;
+  getCharge(
+    context: RequestContext,
+    chargeId: string,
+  ): Promise<BillingCharge | undefined>;
+  postCharge(
+    context: BillingOperationContext,
+    chargeId: string,
+  ): Promise<BillingCharge>;
+  voidCharge(
+    context: BillingOperationContext,
+    chargeId: string,
+    input: BillingChargeVoidInput,
+  ): Promise<BillingCharge>;
+  getDailySummary(
+    context: RequestContext,
+    query: DailySummaryQuery,
+  ): Promise<DailySummary>;
+}

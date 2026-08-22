@@ -1,10 +1,17 @@
 import type { FastifyInstance, FastifyRequest } from "fastify";
+import { authorizationActionIds } from "../domain/authorization-actions.js";
+import type {
+  AuthenticatedPrincipal,
+  AuthorizationAction,
+  ResourceScope,
+} from "../domain/authorization.js";
 import { noteDraftInputSchema } from "../domain/clinical-note.js";
 import {
   idempotencyKeySchema,
   requestContextSchema,
 } from "../domain/patient.js";
 import { AppError } from "../errors.js";
+import type { AuthorizationService } from "../ports/authorization-service.js";
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
 import type { EncounterNoteRepository } from "../ports/encounter-note-repository.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
@@ -13,6 +20,7 @@ export interface ClinicalNoteRouteOptions {
   clinicalGateway?: ClinicalGateway;
   encounterNoteRepository?: EncounterNoteRepository;
   principalResolver?: PrincipalResolver;
+  authorizationService?: AuthorizationService;
 }
 
 function firstHeader(value: string | string[] | undefined): string | undefined {
@@ -43,15 +51,40 @@ function requireConfigured<T>(
   return value;
 }
 
-function requireClinician(roles: readonly string[]): void {
-  if (!roles.includes("CLINICIAN")) {
+function requireAllowed(
+  authorizationService: AuthorizationService,
+  principal: AuthenticatedPrincipal,
+  action: AuthorizationAction,
+  resourceScope: ResourceScope,
+): void {
+  const decision = authorizationService.authorize({
+    principal,
+    action,
+    resourceScope,
+  });
+
+  if (decision.outcome === "DENY") {
     throw new AppError(
       403,
-      "CLINICIAN_ROLE_REQUIRED",
-      "只有具备临床角色的用户可保存病历草稿。",
+      "CLINICAL_ACCESS_FORBIDDEN",
+      "无权执行当前临床操作。",
       false,
     );
   }
+}
+
+function encounterId(request: FastifyRequest): string {
+  const value = (request.params as { encounterId?: unknown }).encounterId;
+  if (typeof value !== "string" || !/^[A-Za-z0-9.-]{1,64}$/.test(value)) {
+    throw new AppError(
+      400,
+      "VALIDATION_ERROR",
+      "Encounter 标识不正确。",
+      false,
+    );
+  }
+
+  return value;
 }
 
 export function registerClinicalNoteRoutes(
@@ -60,20 +93,7 @@ export function registerClinicalNoteRoutes(
 ): void {
   app.get("/v1/encounters/:encounterId/note-draft", async (request) => {
     const context = requestContext(request);
-    const encounterId = (request.params as { encounterId?: unknown })
-      .encounterId;
-    if (
-      typeof encounterId !== "string" ||
-      !/^[A-Za-z0-9.-]{1,64}$/.test(encounterId)
-    ) {
-      throw new AppError(
-        400,
-        "VALIDATION_ERROR",
-        "Encounter 标识不正确。",
-        false,
-      );
-    }
-
+    const currentEncounterId = encounterId(request);
     const gateway = requireConfigured(
       options.clinicalGateway,
       "CLINICAL_PLATFORM_UNCONFIGURED",
@@ -89,10 +109,20 @@ export function registerClinicalNoteRoutes(
       "CLINICAL_IDENTITY_UNCONFIGURED",
       "临床身份校验尚未配置，系统不会读取草稿。",
     );
+    const authorizationService = requireConfigured(
+      options.authorizationService,
+      "CLINICAL_AUTHORIZATION_UNCONFIGURED",
+      "临床授权服务尚未配置，系统不会读取草稿。",
+    );
     const principal = await resolver.resolve(request);
-    requireClinician(principal.roles);
+    requireAllowed(
+      authorizationService,
+      principal,
+      authorizationActionIds.CLINICAL_NOTE_DRAFT_READ,
+      context,
+    );
 
-    const encounter = await gateway.getEncounter(context, encounterId);
+    const encounter = await gateway.getEncounter(context, currentEncounterId);
     const note = await repository.findDraft({
       context,
       encounterId: encounter.id,
@@ -106,20 +136,7 @@ export function registerClinicalNoteRoutes(
 
   app.put("/v1/encounters/:encounterId/note-draft", async (request) => {
     const context = requestContext(request);
-    const encounterId = (request.params as { encounterId?: unknown })
-      .encounterId;
-    if (
-      typeof encounterId !== "string" ||
-      !/^[A-Za-z0-9.-]{1,64}$/.test(encounterId)
-    ) {
-      throw new AppError(
-        400,
-        "VALIDATION_ERROR",
-        "Encounter 标识不正确。",
-        false,
-      );
-    }
-
+    const currentEncounterId = encounterId(request);
     const gateway = requireConfigured(
       options.clinicalGateway,
       "CLINICAL_PLATFORM_UNCONFIGURED",
@@ -135,10 +152,20 @@ export function registerClinicalNoteRoutes(
       "CLINICAL_IDENTITY_UNCONFIGURED",
       "临床身份校验尚未配置，系统不会保存草稿。",
     );
+    const authorizationService = requireConfigured(
+      options.authorizationService,
+      "CLINICAL_AUTHORIZATION_UNCONFIGURED",
+      "临床授权服务尚未配置，系统不会保存草稿。",
+    );
     const principal = await resolver.resolve(request);
-    requireClinician(principal.roles);
+    requireAllowed(
+      authorizationService,
+      principal,
+      authorizationActionIds.CLINICAL_NOTE_DRAFT_WRITE,
+      context,
+    );
 
-    const encounter = await gateway.getEncounter(context, encounterId);
+    const encounter = await gateway.getEncounter(context, currentEncounterId);
     const draft = noteDraftInputSchema.parse(request.body);
     const saved = await repository.saveDraft({
       context,
