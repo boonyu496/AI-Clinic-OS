@@ -76,3 +76,15 @@
 | AI Assistant 行为                   | **未改变** | 远程发布验证仅确认基础模块闭包和构建完整性；不新增或放宽 AI 能力、临床行为或数据外发边界。                         |
 
 完整证据见 [`WP-MVP-04A Remote Release Verification Report.md`](./WP-MVP-04A%20Remote%20Release%20Verification%20Report.md)。
+
+## Final Closure Enhancement Update（2026-08-22）
+
+| 能力                      | 状态               | 行为与边界                                                                                                            |
+| ------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| Pending AI Draft 刷新恢复 | **已实现并测试。** | Doctor Workspace 挂载或重新进入相同 Encounter 时，读取最新 `PENDING_REVIEW` AI Draft；空结果不展示候选。              |
+| 恢复范围与权限            | **已实现并测试。** | 端点先执行可信身份、`AI_DRAFT_READ` 与受信 Encounter 校验；仓储强制 tenant/clinic/patient/encounter scope。           |
+| 恢复审计                  | **已实现。**       | 成功恢复候选追加 `AI_DRAFT_RECOVERED_FOR_REVIEW`，记录 actor、scope、run/draft、correlation 与 hash，不保存候选正文。 |
+| AI / Note Draft 隔离      | **已验证。**       | 恢复不会修改手工 Note Draft；只有医生审核后调用既有原子 Apply 才会保存医生确认的 Note 字段。                          |
+| 降级                      | **已验证。**       | 无候选返回空值；权限或 Provider 失败仅显示 AI 面板错误，手工病历恢复与保存仍可用。                                    |
+
+完整设计与证据见 [`WP-MVP-04A Final Closure Enhancement Report.md`](./WP-MVP-04A%20Final%20Closure%20Enhancement%20Report.md)。

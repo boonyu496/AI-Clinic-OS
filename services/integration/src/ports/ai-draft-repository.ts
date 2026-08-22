@@ -6,7 +6,10 @@ import type {
   AiRun,
   AiRunStatus,
 } from "../domain/ai-draft.js";
-import type { EncounterNoteDraft, NoteDraftInput } from "../domain/clinical-note.js";
+import type {
+  EncounterNoteDraft,
+  NoteDraftInput,
+} from "../domain/clinical-note.js";
 import type { RequestContext } from "../domain/patient.js";
 
 export interface CreateAiRunInput {
@@ -47,6 +50,18 @@ export interface FindAiDraftInput {
   encounterId: string;
   patientId: string;
   aiDraftId: string;
+  actorId: string;
+  correlationId: string;
+}
+
+/**
+ * Read-only refresh-recovery query. It returns at most one candidate that has
+ * not received a terminal clinician review, scoped to the current encounter.
+ */
+export interface FindLatestPendingAiDraftInput {
+  context: RequestContext;
+  encounterId: string;
+  patientId: string;
   actorId: string;
   correlationId: string;
 }
@@ -117,10 +132,17 @@ export interface AiDraftRepository {
   completeRunAndCreateDraft(input: CompleteAiRunInput): Promise<AiDraft>;
   failRun(input: FailAiRunInput): Promise<void>;
   findDraft(input: FindAiDraftInput): Promise<AiDraft | undefined>;
-  findDraftByRun(input: Omit<FindAiDraftInput, "aiDraftId"> & { runId: string }): Promise<AiDraft | undefined>;
+  findLatestPendingDraft(
+    input: FindLatestPendingAiDraftInput,
+  ): Promise<AiDraft | undefined>;
+  findDraftByRun(
+    input: Omit<FindAiDraftInput, "aiDraftId"> & { runId: string },
+  ): Promise<AiDraft | undefined>;
   reviewDraft(input: ReviewAiDraftInput): Promise<{
     draft: AiDraft;
     event: AiReviewEvent;
   }>;
-  recordApplication(input: RecordAiDraftApplicationInput): Promise<AiReviewEvent>;
+  recordApplication(
+    input: RecordAiDraftApplicationInput,
+  ): Promise<AiReviewEvent>;
 }

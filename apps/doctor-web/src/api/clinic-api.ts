@@ -359,6 +359,15 @@ export async function generateAiDraft(
   return response.data.draft;
 }
 
+export async function getPendingAiDraft(
+  encounterId: string,
+): Promise<AiDraft | undefined> {
+  const response = await apiRequest<{ data: { draft: AiDraft | null } }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/ai-drafts/pending`,
+  );
+  return response.data.draft ?? undefined;
+}
+
 export async function getAiDraft(
   encounterId: string,
   aiDraftId: string,

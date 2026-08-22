@@ -459,3 +459,14 @@
 发布后从更新远程创建 fresh clone，clone SHA 为 `0358d1bf284468e32afdc47b6184a0cb5ebb5bd5`。该新克隆独立通过 `pnpm install --frozen-lockfile`、全工作区 typecheck、Integration Vitest（27 文件 / 138 测试）和全工作区 build。Release Integrity Closure 的基础模块闭包现已在远程可复现；未修改 DeepSeek Provider、AI Draft、审核、显式原子应用、审计、临床安全或数据所有权。
 
 变更：新增 `WP-MVP-04A Remote Release Verification Report.md`，并更新 Feature、Risk、Technical Debt Log。TD-04A-12 已从候选可复现性升级为远程 fresh-clone 可复现性完成记录。未验证真实患者数据、生产 IAM、真实外部平台、真实 PostgreSQL failure-injection E2E 或生产启用；不得提升为 `E2E-VERIFIED` 或 `PRODUCTION-READY`。下一步：架构审查。
+
+
+## 2026-08-22 GMT+8｜WP-MVP-04A Final Closure Enhancement
+
+状态：`IMPLEMENTED + TESTED / PENDING_ARCHITECTURE_REVIEW`。本轮关闭 TD-04A-11：新增只读、已授权且 tenant/clinic/patient/encounter 四元 scope 限定的 pending AI Draft 恢复路径。Doctor Workspace 刷新、重挂载或重新进入同一 Encounter 时恢复最新待审核候选；空结果为 `draft: null`，不会伪造候选。
+
+边界：恢复不自动审核、应用或写入 Note Draft/FHIR/ERP/正式记录。成功恢复追加 `AI_DRAFT_RECOVERED_FOR_REVIEW` 审计，含 actor/scope/run/draft/correlation/hash。AI/Note Draft 仍隔离；医生必须显式审核，再使用既有原子 Apply 以医生确认字段写入 Note Draft。权限恢复失败或 Provider 生成失败只显示 AI 面板降级错误，手工 Note Draft 恢复和保存保持可用。
+
+验证：Doctor Web Vitest 16/16 通过，包含同 Encounter 重挂载恢复、审核、原子应用、无 Note 污染、权限失败与 Provider 失败降级；Integration Vitest 27 文件 / 141 测试通过；全工作区 typecheck、build 和 Prettier 通过。未新增 RAG、ASR、知识库、自动诊断、自动处方、实时架构、依赖或迁移。
+
+交付：`WP-MVP-04A Final Closure Enhancement Report.md`，Feature/Risk/Technical Debt/Decision Log 更新。TD-04A-11 完成记录保留；多个 pending 候选的列表/归档/过期策略与真实 PostgreSQL 读审计 E2E 未纳入范围。验证等级仍不高于 `IMPLEMENTED + TESTED`；等待架构审查。

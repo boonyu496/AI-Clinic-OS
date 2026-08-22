@@ -17,7 +17,11 @@ const principal = {
     },
   ],
   clinicMemberships: [
-    { tenantId: "tenant-synthetic", clinicId: "clinic-synthetic", active: true },
+    {
+      tenantId: "tenant-synthetic",
+      clinicId: "clinic-synthetic",
+      active: true,
+    },
   ],
   clinicalQualifications: [
     {
@@ -36,7 +40,10 @@ const candidate = {
   limitations: ["Synthetic-only validation."],
 };
 
-function draft(reviewState: "PENDING_REVIEW" | "ACCEPTED" | "MODIFIED" | "REJECTED" = "PENDING_REVIEW") {
+function draft(
+  reviewState:
+    "PENDING_REVIEW" | "ACCEPTED" | "MODIFIED" | "REJECTED" = "PENDING_REVIEW",
+) {
   return {
     id: "draft-synthetic",
     aiRunId: "run-synthetic",
@@ -68,6 +75,7 @@ function createApp(overrides: Record<string, unknown> = {}) {
   };
   const aiDraftRepository = {
     findDraft: vi.fn().mockResolvedValue(draft()),
+    findLatestPendingDraft: vi.fn().mockResolvedValue(draft()),
     reviewDraft: vi.fn().mockResolvedValue({
       draft: draft("REJECTED"),
       event: { id: "review-synthetic", action: "REJECTED" },
@@ -118,18 +126,29 @@ function createApp(overrides: Record<string, unknown> = {}) {
         subjective: "Doctor-confirmed synthetic cough narrative.",
         updatedAt: "2026-08-21T00:00:01.000Z",
       },
-      application: { id: "application-synthetic", action: "APPLIED_TO_NOTE_DRAFT" },
+      application: {
+        id: "application-synthetic",
+        action: "APPLIED_TO_NOTE_DRAFT",
+      },
     }),
   };
   const app = buildApp({
     clinicalGateway: clinicalGateway as never,
-    principalResolver: { resolve: vi.fn().mockResolvedValue(principal) } as never,
+    principalResolver: {
+      resolve: vi.fn().mockResolvedValue(principal),
+    } as never,
     aiDraftRepository: aiDraftRepository as never,
     aiDraftApplicationService: applicationService as never,
     encounterNoteRepository: noteRepository as never,
     ...overrides,
   });
-  return { app, clinicalGateway, aiDraftRepository, noteRepository, applicationService };
+  return {
+    app,
+    clinicalGateway,
+    aiDraftRepository,
+    noteRepository,
+    applicationService,
+  };
 }
 
 afterEach(async () => {
@@ -145,7 +164,8 @@ describe("AI Draft routes", () => {
         url: "/v1/encounters/encounter-synthetic/ai-drafts",
         headers: { ...scopeHeaders, "idempotency-key": "generate-key" },
         payload: {
-          syntheticNarrative: "Synthetic test only: patient reports cough for two days.",
+          syntheticNarrative:
+            "Synthetic test only: patient reports cough for two days.",
         },
       });
 
@@ -181,8 +201,80 @@ describe("AI Draft routes", () => {
     }
   });
 
+  it("restores only the latest pending candidate in the authorized encounter scope", async () => {
+    const { app, aiDraftRepository, noteRepository } = createApp();
+    try {
+      const response = await app.inject({
+        method: "GET",
+        url: "/v1/encounters/encounter-synthetic/ai-drafts/pending",
+        headers: scopeHeaders,
+      });
+
+      expect(response.statusCode).toBe(200);
+      expect(response.json().data.draft).toMatchObject({
+        id: "draft-synthetic",
+        reviewState: "PENDING_REVIEW",
+        draftOnly: true,
+        formalState: "blocked",
+      });
+      expect(aiDraftRepository.findLatestPendingDraft).toHaveBeenCalledWith(
+        expect.objectContaining({
+          context: {
+            tenantId: "tenant-synthetic",
+            clinicId: "clinic-synthetic",
+          },
+          encounterId: "encounter-synthetic",
+          patientId: "patient-synthetic",
+          actorId: "doctor-synthetic",
+        }),
+      );
+      expect(noteRepository.saveDraft).not.toHaveBeenCalled();
+    } finally {
+      await app.close();
+    }
+  });
+
+  it("returns an empty pending recovery result when this encounter has no candidate", async () => {
+    const { app, aiDraftRepository, noteRepository } = createApp();
+    aiDraftRepository.findLatestPendingDraft.mockResolvedValue(undefined);
+    try {
+      const response = await app.inject({
+        method: "GET",
+        url: "/v1/encounters/encounter-synthetic/ai-drafts/pending",
+        headers: scopeHeaders,
+      });
+
+      expect(response.statusCode).toBe(200);
+      expect(response.json().data.draft).toBeNull();
+      expect(noteRepository.saveDraft).not.toHaveBeenCalled();
+    } finally {
+      await app.close();
+    }
+  });
+
+  it("fails closed before recovery lookup when AI Draft read is not authorized", async () => {
+    const authorizationService = {
+      authorize: vi.fn().mockReturnValue({ outcome: "DENY" }),
+    };
+    const { app, aiDraftRepository } = createApp({ authorizationService });
+    try {
+      const response = await app.inject({
+        method: "GET",
+        url: "/v1/encounters/encounter-synthetic/ai-drafts/pending",
+        headers: scopeHeaders,
+      });
+
+      expect(response.statusCode).toBe(403);
+      expect(response.json().error.code).toBe("CLINICAL_ACCESS_FORBIDDEN");
+      expect(aiDraftRepository.findLatestPendingDraft).not.toHaveBeenCalled();
+    } finally {
+      await app.close();
+    }
+  });
+
   it("applies only through the configured atomic application service", async () => {
-    const { app, aiDraftRepository, noteRepository, applicationService } = createApp();
+    const { app, aiDraftRepository, noteRepository, applicationService } =
+      createApp();
     aiDraftRepository.findDraft.mockResolvedValue(draft("MODIFIED"));
     try {
       const response = await app.inject({
@@ -196,7 +288,9 @@ describe("AI Draft routes", () => {
       });
 
       expect(response.statusCode).toBe(200);
-      expect(applicationService.applyReviewedAiDraftToNoteDraft).toHaveBeenCalledWith(
+      expect(
+        applicationService.applyReviewedAiDraftToNoteDraft,
+      ).toHaveBeenCalledWith(
         expect.objectContaining({
           note: { subjective: "Doctor-confirmed synthetic cough narrative." },
           expectedDraftVersion: 1,

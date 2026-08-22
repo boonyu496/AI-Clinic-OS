@@ -133,7 +133,8 @@ describe("Doctor Web patient slice", () => {
           },
         }),
       )
-      .mockResolvedValueOnce(jsonResponse({ data: { note: null } }));
+      .mockResolvedValueOnce(jsonResponse({ data: { note: null } }))
+      .mockResolvedValueOnce(jsonResponse({ data: { draft: null } }));
     vi.stubGlobal("fetch", fetchMock);
 
     render(<App />);
@@ -152,7 +153,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "确认并接诊" }));
 
     expect(await screen.findByText("已进入接诊")).toBeInTheDocument();
-    expect(fetchMock).toHaveBeenCalledTimes(5);
+    expect(fetchMock).toHaveBeenCalledTimes(6);
     const encounterRequest = fetchMock.mock.calls[2];
     expect(encounterRequest?.[0]).toBe("/api/v1/encounters");
     expect(encounterRequest?.[1]).toMatchObject({
@@ -219,7 +220,8 @@ describe("Doctor Web patient slice", () => {
           },
         }),
       )
-      .mockResolvedValueOnce(jsonResponse({ data: { note: null } }));
+      .mockResolvedValueOnce(jsonResponse({ data: { note: null } }))
+      .mockResolvedValueOnce(jsonResponse({ data: { draft: null } }));
     vi.stubGlobal("fetch", fetchMock);
 
     render(<App />);
@@ -237,7 +239,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "创建新患者并接诊" }));
 
     expect(await screen.findByText("已进入接诊")).toBeInTheDocument();
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(6));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(7));
     const patientRequest = fetchMock.mock.calls[2];
     expect(patientRequest?.[0]).toBe("/api/v1/patients");
     expect(patientRequest?.[1]).toMatchObject({
@@ -514,6 +516,7 @@ describe("Doctor Web patient slice", () => {
         }),
       )
       .mockResolvedValueOnce(jsonResponse({ data: { note: null } }))
+      .mockResolvedValueOnce(jsonResponse({ data: { draft: null } }))
       .mockResolvedValueOnce(
         jsonResponse({
           data: {
@@ -566,7 +569,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "保存病历草稿" }));
 
     expect(await screen.findByText(/当前草稿版本：1/)).toBeInTheDocument();
-    const noteRequest = fetchMock.mock.calls[5];
+    const noteRequest = fetchMock.mock.calls[6];
     expect(noteRequest?.[0]).toBe("/api/v1/encounters/encounter-1/note-draft");
     expect(noteRequest?.[1]).toMatchObject({
       method: "PUT",
@@ -581,7 +584,7 @@ describe("Doctor Web patient slice", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "保存病历草稿" }));
     expect(await screen.findByText(/当前草稿版本：2/)).toBeInTheDocument();
-    const updateRequest = fetchMock.mock.calls[6];
+    const updateRequest = fetchMock.mock.calls[7];
     expect(updateRequest?.[1]).toMatchObject({
       body: JSON.stringify({ subjective: "咳嗽明显好转", expectedVersion: 1 }),
     });
@@ -632,7 +635,9 @@ describe("Doctor Web patient slice", () => {
       }
       if (url.includes("/review")) {
         return Promise.resolve(
-          jsonResponse({ data: { draft: { ...aiDraft, reviewState: "MODIFIED" } } }),
+          jsonResponse({
+            data: { draft: { ...aiDraft, reviewState: "MODIFIED" } },
+          }),
         );
       }
       if (url.includes("/apply-to-note-draft")) {
@@ -667,12 +672,18 @@ describe("Doctor Web patient slice", () => {
       />,
     );
 
-    expect(await screen.findByRole("heading", { name: "AI 病历整理候选" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "AI 病历整理候选" }),
+    ).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("合成测试叙述"), {
-      target: { value: "Synthetic test only: patient reports cough for two days." },
+      target: {
+        value: "Synthetic test only: patient reports cough for two days.",
+      },
     });
     fireEvent.click(screen.getByRole("button", { name: "生成 AI 候选" }));
-    expect(await screen.findByDisplayValue("Synthetic cough narrative.")).toBeInTheDocument();
+    expect(
+      await screen.findByDisplayValue("Synthetic cough narrative."),
+    ).toBeInTheDocument();
     expect(screen.getByText("仅候选 · 不会自动写入病历")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "修改后接受" }));
     expect(await screen.findByText(/当前状态：MODIFIED/)).toBeInTheDocument();
@@ -695,6 +706,256 @@ describe("Doctor Web patient slice", () => {
           (options as RequestInit | undefined)?.method === "PUT",
       ),
     ).toBe(false);
+  });
+
+  it("restores a pending AI candidate after remount, then requires review before atomic application", async () => {
+    const aiDraft = {
+      id: "draft-refresh",
+      aiRunId: "run-refresh",
+      encounterId: "encounter-current",
+      patientId: "patient-7",
+      version: 1,
+      candidate: {
+        schemaVersion: "ai-note-draft-v1" as const,
+        subjective: "Recovered synthetic cough narrative.",
+        objective: null,
+        limitations: ["Synthetic-only validation."],
+      },
+      reviewState: "PENDING_REVIEW" as const,
+      draftOnly: true as const,
+      formalState: "blocked" as const,
+      createdAt: "2026-08-22T00:00:00.000Z",
+    };
+    const workspace = {
+      patient: {
+        id: "patient-7",
+        displayName: "张三",
+        identityConfirmation: "not-recorded" as const,
+      },
+      currentEncounter: {
+        id: "encounter-current",
+        patientId: "patient-7",
+        status: "in-progress" as const,
+        startedAt: "2026-08-22T00:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    };
+    let pendingDraft: typeof aiDraft | undefined;
+    const fetchMock = vi.fn((url: string, options?: RequestInit) => {
+      if (url.includes("/workspace"))
+        return Promise.resolve(jsonResponse({ data: { workspace } }));
+      if (url.endsWith("/note-draft")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              note: {
+                id: "note-existing",
+                encounterId: "encounter-current",
+                patientId: "patient-7",
+                status: "draft",
+                version: 3,
+                updatedAt: "2026-08-22T00:00:00.000Z",
+                subjective: "Existing manual note.",
+                assessment: "Manual assessment remains separate.",
+              },
+            },
+          }),
+        );
+      }
+      if (url.endsWith("/ai-drafts/pending")) {
+        return Promise.resolve(
+          jsonResponse({ data: { draft: pendingDraft ?? null } }),
+        );
+      }
+      if (url.endsWith("/ai-drafts") && options?.method === "POST") {
+        pendingDraft = aiDraft;
+        return Promise.resolve(jsonResponse({ data: { draft: aiDraft } }));
+      }
+      if (url.includes("/review")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: { draft: { ...aiDraft, reviewState: "ACCEPTED" } },
+          }),
+        );
+      }
+      if (url.includes("/apply-to-note-draft")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              note: {
+                id: "note-existing",
+                encounterId: "encounter-current",
+                patientId: "patient-7",
+                status: "draft",
+                version: 4,
+                updatedAt: "2026-08-22T00:01:00.000Z",
+                subjective: "Recovered synthetic cough narrative.",
+                assessment: "Manual assessment remains separate.",
+              },
+            },
+          }),
+        );
+      }
+      return Promise.resolve(jsonResponse({ data: { note: null } }));
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const encounter = {
+      id: "encounter-current",
+      patientId: "patient-7",
+      status: "in-progress" as const,
+      startedAt: "2026-08-22T00:00:00.000Z",
+    };
+    const firstMount = render(<DoctorWorkspacePanel encounter={encounter} />);
+    await screen.findByDisplayValue("Existing manual note.");
+    fireEvent.change(screen.getByLabelText("合成测试叙述"), {
+      target: {
+        value: "Synthetic test only: patient reports cough for two days.",
+      },
+    });
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "生成 AI 候选" }),
+      ).not.toBeDisabled(),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "生成 AI 候选" }));
+    expect(
+      await screen.findByDisplayValue("Recovered synthetic cough narrative."),
+    ).toBeInTheDocument();
+    firstMount.unmount();
+
+    render(<DoctorWorkspacePanel encounter={encounter} />);
+    expect(
+      await screen.findByDisplayValue("Recovered synthetic cough narrative."),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByDisplayValue("Existing manual note."),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByDisplayValue("Manual assessment remains separate."),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "接受候选" }));
+    expect(await screen.findByText(/当前状态：ACCEPTED/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "显式应用到病历草稿" }));
+    await waitFor(() =>
+      expect(fetchMock).toHaveBeenCalledWith(
+        "/api/v1/encounters/encounter-current/ai-drafts/draft-refresh/apply-to-note-draft",
+        expect.objectContaining({ method: "POST" }),
+      ),
+    );
+    expect(
+      screen.getAllByDisplayValue("Recovered synthetic cough narrative.")
+        .length,
+    ).toBeGreaterThanOrEqual(2);
+    expect(
+      screen.getByDisplayValue("Manual assessment remains separate."),
+    ).toBeInTheDocument();
+    expect(
+      fetchMock.mock.calls.some(
+        ([url, options]) =>
+          url === "/api/v1/encounters/encounter-current/note-draft" &&
+          (options as RequestInit | undefined)?.method === "PUT",
+      ),
+    ).toBe(false);
+  });
+
+  it("keeps manual note recovery and saving available when pending recovery is forbidden or generation provider fails", async () => {
+    const workspace = {
+      patient: {
+        id: "patient-7",
+        displayName: "张三",
+        identityConfirmation: "not-recorded" as const,
+      },
+      currentEncounter: {
+        id: "encounter-current",
+        patientId: "patient-7",
+        status: "in-progress" as const,
+        startedAt: "2026-08-22T00:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    };
+    const fetchMock = vi.fn((url: string, options?: RequestInit) => {
+      if (url.includes("/workspace"))
+        return Promise.resolve(jsonResponse({ data: { workspace } }));
+      if (url.endsWith("/note-draft") && options?.method !== "PUT") {
+        return Promise.resolve(jsonResponse({ data: { note: null } }));
+      }
+      if (url.endsWith("/ai-drafts/pending")) {
+        return Promise.resolve(
+          jsonResponse(
+            {
+              error: {
+                code: "CLINICAL_ACCESS_FORBIDDEN",
+                message: "无权执行当前临床操作。",
+              },
+            },
+            false,
+          ),
+        );
+      }
+      if (url.endsWith("/ai-drafts") && options?.method === "POST") {
+        return Promise.resolve(
+          jsonResponse(
+            {
+              error: {
+                code: "AI_PROVIDER_UNAVAILABLE",
+                message: "AI 助手暂时不可用，请继续使用手工病历草稿。",
+              },
+            },
+            false,
+          ),
+        );
+      }
+      if (url.endsWith("/note-draft") && options?.method === "PUT") {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              note: {
+                id: "note-saved",
+                encounterId: "encounter-current",
+                patientId: "patient-7",
+                status: "draft",
+                version: 1,
+                updatedAt: "2026-08-22T00:00:00.000Z",
+                subjective: "Manual note remains available.",
+              },
+            },
+          }),
+        );
+      }
+      return Promise.resolve(jsonResponse({ data: { note: null } }));
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "未能恢复当前接诊的 AI 候选",
+    );
+    await waitFor(() =>
+      expect(screen.getByLabelText("主诉与现病史")).not.toBeDisabled(),
+    );
+    fireEvent.change(screen.getByLabelText("合成测试叙述"), {
+      target: {
+        value:
+          "Synthetic test only: provider failure must not block manual notes.",
+      },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "生成 AI 候选" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "AI 助手暂时不可用",
+    );
+    fireEvent.change(screen.getByLabelText("主诉与现病史"), {
+      target: { value: "Manual note remains available." },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "保存病历草稿" }));
+    await waitFor(() =>
+      expect(fetchMock).toHaveBeenCalledWith(
+        "/api/v1/encounters/encounter-current/note-draft",
+        expect.objectContaining({ method: "PUT" }),
+      ),
+    );
   });
 });
 

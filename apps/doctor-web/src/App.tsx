@@ -4,6 +4,7 @@ import {
   applyAiDraftToNoteDraft,
   ClinicApiError,
   generateAiDraft,
+  getPendingAiDraft,
   getBillableServiceItems,
   getClinicProfile,
   getDoctorWorkspace,
@@ -807,8 +808,37 @@ function AiAssistant({
   const [draft, setDraft] = useState<AiDraft>();
   const [candidate, setCandidate] = useState<AiDraftCandidate>();
   const [working, setWorking] = useState(false);
+  const [restoring, setRestoring] = useState(true);
   const [error, setError] = useState<string>();
   const idempotencyKeys = useRef(new Map<string, string>());
+
+  useEffect(() => {
+    let active = true;
+    setDraft(undefined);
+    setCandidate(undefined);
+    setSyntheticNarrative("");
+    setError(undefined);
+    setRestoring(true);
+
+    void getPendingAiDraft(encounter.id)
+      .then((pendingDraft) => {
+        if (!active) return;
+        if (!pendingDraft) return;
+        setDraft(pendingDraft);
+        setCandidate(pendingDraft.candidate);
+      })
+      .catch((requestError) => {
+        if (!active) return;
+        setError(`未能恢复当前接诊的 AI 候选：${errorMessage(requestError)}`);
+      })
+      .finally(() => {
+        if (active) setRestoring(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [encounter.id]);
 
   async function generate() {
     if (!syntheticNarrative.trim().startsWith("Synthetic test only:")) {
@@ -871,9 +901,7 @@ function AiAssistant({
     try {
       await onApply(draft.id, draft.version, candidate);
       setDraft((current) =>
-        current
-          ? { ...current, reviewState: current.reviewState }
-          : current,
+        current ? { ...current, reviewState: current.reviewState } : current,
       );
     } catch (requestError) {
       setError(errorMessage(requestError));
@@ -896,7 +924,8 @@ function AiAssistant({
         <StatusBadge tone="warning">仅候选 · 不会自动写入病历</StatusBadge>
       </div>
       <p className="ai-assistant__guidance">
-        仅可提交合成测试数据。AI 只整理已提供的事实，不提供诊断、处方、治疗或剂量建议。请审核后再显式应用到手工病历草稿。
+        仅可提交合成测试数据。AI
+        只整理已提供的事实，不提供诊断、处方、治疗或剂量建议。请审核后再显式应用到手工病历草稿。
       </p>
       <label>
         合成测试叙述
@@ -909,21 +938,42 @@ function AiAssistant({
         />
       </label>
       <div className="ai-assistant__actions">
-        <Button disabled={working || !syntheticNarrative.trim()} onClick={generate} type="button" variant="secondary">
-          {working ? "正在生成候选…" : "生成 AI 候选"}
+        <Button
+          disabled={working || restoring || !syntheticNarrative.trim()}
+          onClick={generate}
+          type="button"
+          variant="secondary"
+        >
+          {working
+            ? "正在生成候选…"
+            : restoring
+              ? "正在恢复候选…"
+              : "生成 AI 候选"}
         </Button>
       </div>
+      {restoring && (
+        <p className="ai-assistant__status" role="status">
+          正在恢复当前接诊的 AI 候选…
+        </p>
+      )}
       {draft && candidate && (
         <div className="ai-assistant__candidate">
           <p className="ai-assistant__status" role="status">
-            当前状态：{draft.reviewState === "PENDING_REVIEW" ? "等待医生审核" : draft.reviewState}。正式病历状态：blocked。
+            当前状态：
+            {draft.reviewState === "PENDING_REVIEW"
+              ? "等待医生审核"
+              : draft.reviewState}
+            。正式病历状态：blocked。
           </p>
           <label>
             候选：主诉与现病史
             <textarea
               disabled={!reviewable || working}
               onChange={(event) =>
-                setCandidate({ ...candidate, subjective: event.target.value || null })
+                setCandidate({
+                  ...candidate,
+                  subjective: event.target.value || null,
+                })
               }
               rows={3}
               value={candidate.subjective ?? ""}
@@ -934,7 +984,10 @@ function AiAssistant({
             <textarea
               disabled={!reviewable || working}
               onChange={(event) =>
-                setCandidate({ ...candidate, objective: event.target.value || null })
+                setCandidate({
+                  ...candidate,
+                  objective: event.target.value || null,
+                })
               }
               rows={3}
               value={candidate.objective ?? ""}
@@ -943,18 +996,54 @@ function AiAssistant({
           {candidate.limitations.length > 0 && (
             <div className="ai-assistant__limitations">
               <strong>需要医生确认的限制：</strong>
-              <ul>{candidate.limitations.map((item) => <li key={item}>{item}</li>)}</ul>
+              <ul>
+                {candidate.limitations.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </div>
           )}
           <div className="ai-assistant__actions">
-            <Button disabled={!reviewable || working} onClick={() => void review("ACCEPTED")} type="button" variant="secondary">接受候选</Button>
-            <Button disabled={!reviewable || working} onClick={() => void review("MODIFIED")} type="button" variant="secondary">修改后接受</Button>
-            <Button disabled={!reviewable || working} onClick={() => void review("REJECTED")} type="button" variant="secondary">拒绝候选</Button>
-            <Button disabled={!applicable || working} onClick={() => void apply()} type="button" variant="primary">显式应用到病历草稿</Button>
+            <Button
+              disabled={!reviewable || working}
+              onClick={() => void review("ACCEPTED")}
+              type="button"
+              variant="secondary"
+            >
+              接受候选
+            </Button>
+            <Button
+              disabled={!reviewable || working}
+              onClick={() => void review("MODIFIED")}
+              type="button"
+              variant="secondary"
+            >
+              修改后接受
+            </Button>
+            <Button
+              disabled={!reviewable || working}
+              onClick={() => void review("REJECTED")}
+              type="button"
+              variant="secondary"
+            >
+              拒绝候选
+            </Button>
+            <Button
+              disabled={!applicable || working}
+              onClick={() => void apply()}
+              type="button"
+              variant="primary"
+            >
+              显式应用到病历草稿
+            </Button>
           </div>
         </div>
       )}
-      {error && <div className="form-error" role="alert">{error}</div>}
+      {error && (
+        <div className="form-error" role="alert">
+          {error}
+        </div>
+      )}
     </section>
   );
 }
