@@ -476,3 +476,11 @@
 ChatGPT 已完成两轮独立审查，完整提取位于 `/home/ubuntu/dec01-evidence/chatgpt_pc01_independent_re_review_full.md`。其最终为 `APPROVED_WITH_BOUNDARY`，不发现阻止无 PHI synthetic 医生 UI 演练准备的 blocker；但它未能读取完整 patch/仓库，第二轮仅审阅关键源码和测试摘录。因此该结论是关键路径复审与 self-reported evidence 审阅，不是完整 diff 审计、独立复现、生产或临床批准。保留项：长期 DB outage/reconnect/multi-instance、全局配置与其他入口、完整部署/日志审查；任何真实数据、真实平台、真实 IAM、云数据库、持久 receipt、临床验证或云生产部署均需新的人类授权。
 
 最终完整候选补丁为 `/home/ubuntu/dec01-evidence/DEC01-PC01-CANDIDATE-FINAL.patch`，其当前 SHA-256 与 `git apply --check` 结果以外部 DEC-01 证据报告为准。候选仍未 commit、push、release 或部署；不得把隔离未提交差异当成远程发布身份。Windows `pc01-run2` 容器已停止/移除，PC01 Node 进程为零，三个 named synthetic volumes 已保留且未删除。下一步必须由所有者明确决定：仅接受本轮并暂停，或授权受控的无 PHI 医生反馈演练准备/执行；未获新批准不得启动演练或进行任何生产路径工作。
+
+## 2026-08-22 GMT+8｜DEC-01-PC-01 远程候选已固化，演练仅准备未启动
+
+状态为 `REMOTE_CANDIDATE_VERIFIED / SYNTHETIC_DEVELOPMENT_ONLY / PENDING_OWNER_DECISION`。在所有者 B 授权下，隔离候选已创建受控提交 `3a38006ec99fc5a84eaf36369eda6009fded1b94`（`feat(synthetic): enforce server-side patient confirmation`），并以普通非强制 push 新建远程 `origin/candidate/dec01-pc01-synthetic`；未 merge 至交付分支或 main，未 force/rebase/amend/reset，未触碰原始 `D:\chengxu\Clinic Management System` 脏工作树。提交前和 fresh checkout 复验后，治理、work-items、handoffs、生产依赖审计、Prettier、ESLint、递归 typecheck、Integration `30 files / 160 tests`、Doctor Web `16 tests` 和 build 均通过。fresh clone 路径为 `/home/ubuntu/ai-clinic-os-dec01-pc01-fresh`，其 HEAD 与远程候选提交一致。
+
+已形成无 PHI 演练准备材料：`/home/ubuntu/dec01-evidence/DEC01_PC01_NO_PHI_REHEARSAL_PREPARATION.md`。其明确未实际启动演练，并发现当前 Doctor Web 不含可见的 synthetic/not-clinical/not-real-patient-data 标识。因此实际演练前必须先有新的、独立批准的最小 UI 标识改动和复验；不得只依赖口头说明。演练数据删除也未获授权：合成 volumes 继续保留，未删除。
+
+候选仍只支持 `IMPLEMENTED + TESTED IN SYNTHETIC DEVELOPMENT ENVIRONMENT`，不构成生产、真实患者、真实 FHIR/ERP、真实 IAM、临床验证、云部署或医生试用 GO。下一步必须由所有者选择：仅接受并暂停，或在审阅演练标识最小变更方案后授权其实施；即使完成标识，也须另行批准才可实际进行一次限定的无 PHI 演练。
