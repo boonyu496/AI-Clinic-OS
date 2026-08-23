@@ -967,3 +967,15 @@
 - **阻塞或剩余风险**：需所有者明确允许 Manus 通过现有项目的“Manus 桌面端”只读访问 `D:\chengxu\clinic-clean-base` 源码，并在项目上下文重新发送同一请求。未授权前不能提供本地代码；未取得有效审查前不能登记 `VALIDATED_CANDIDATE`。
 - **下一步明确动作**：所有者确认本地源码只读访问后，在 `ai诊所管理系统` Manus 项目中启动任务、选择 `Manus 桌面端`，重发固定 SHA 请求；继续禁止读取 `.env`/凭据、修改文件、提交、推送和合入。
 - **建议技能**：`computer-use`；取得有效 findings 后，如需修复使用 `tdd` 与 `karpathy-guidelines`。
+
+## 2026-08-23 17:13 GMT+8｜ACI-0108 首轮本地 Manus 审查整改完成，等待复审发送确认
+
+- **状态**：`AWAITING_VALIDATION / CORRECTED_CANDIDATE_READY_FOR_INDEPENDENT_REVIEW`；分支 `aci-0108-invite-mfa-session-revocation`，应用修复提交 `3980593`，治理证据提交 `8a97b35`，未推送、未合入 delivery。证据等级：代码 `IMPLEMENTED`、自动化行为 `TESTED`、仅 PostgreSQL 迁移/仓储/事务边界 `INTEGRATION-VERIFIED`；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- **任务目标**：在所有者确认的本地只读范围内取得 Manus 对 ACI-0108 的真实独立审查，严格修复其有效 findings，并保持所有者 MFA 方案 C、审计 fail-closed、tenant/clinic 隔离与临床权限红线。
+- **完成结果**：Manus 成功读取本地仓库并对旧候选应用树给出 `CHANGES_REQUIRED`。已按 TDD 修复三项授权范围内问题：(1) 所有受保护请求缺少已登记 server session 时返回 401 `SESSION_NOT_FOUND`，仅 session 登记路由使用经验证且写认证审计的 bootstrap resolver；(2) 新增递增迁移 `0009_enforce_identity_child_scope.sql`，以 membership+tenant+clinic 复合外键拒绝角色/资格跨 clinic 失配；(3) 补齐会话登记/撤销、TOTP 确认的真实 Postgres 审计失败事务回滚，以及对应路由 503 `AUDIT_WRITE_FAILED` 负向测试。Manus 建议的“每次登录 MFA 证明”未实现：所有者 Option C 明确本轮仅交付默认不强制的 TOTP/撤销基础设施，擅自扩张生产身份策略不获授权。
+- **变更文件**：应用提交 `3980593` 修改 `staff-identity-policy-principal-resolver.ts(+test)`、`routes/staff-identity.ts(+test)`、`app.ts`、`server.ts`、`staff-identity-lifecycle-repository.postgres.test.ts`，新增 migration 0009；治理提交 `8a97b35` 更新 `.agents/work-items/ACI-0108.json`、`agent-outputs/ACI-0108.json`、`handoffs/ACI-0108.md` 并重算相关 SHA-256。
+- **实际检查及结果**：新 session 策略测试先 RED 后 GREEN；bootstrap 路由测试先 RED 后 GREEN；复合作用域插入测试在 0008 基线先 RED、应用 0009 后 GREEN。隔离 `postgres:16-alpine` 空库从 0001—0009 迁移 EXIT 0，第二次迁移幂等 EXIT 0，账本 9 条且三个复合约束查询存在；真实 Postgres 仓储测试 11/11。`corepack pnpm verify` 在 `TEST_DATABASE_URL` 下整体 EXIT 0：治理三项 PASS、依赖审计无高危、format/lint/typecheck/build 全绿、integration 37 文件 223/223、doctor-web 1 文件 16/16；`git diff --check` EXIT 0。仅本轮精确命名测试容器已删除，旧测试匿名卷经核对后单独删除，最终 tmpfs 容器未创建数据卷且已删除；未触碰其他 Docker 资产。
+- **数据归属/权限/审计/临床安全影响**：身份与认证审计仍归 Integration PostgreSQL，Medplum/FHIR 与 ERPNext/Marley 所有权不变；无患者数据、真实员工数据、令牌或密钥进入代码/日志/提交。缺失会话及审计失败均 fail-closed，tenant/clinic 作用域由数据库复合外键加强；未赋予护士/AI 医师资格或任何临床签署/确认能力。
+- **阻塞或剩余风险**：修复候选尚未由 `manus.independent-review` 复审，项目所有者尚未验收，故不能生成 PASS validation report、合入或推送。MFA 强制默认关闭；已确认 enrollment 不等于本次 IdP 登录的 MFA 证明，真实生产 IdP/密钥管理、认证失败审计完整性、浏览器 E2E、Medplum/ERPNext 联调与部署均未验证。
+- **下一步明确动作**：项目所有者确认后，把应用提交 `3980593`（及治理 HEAD）发送给 Manus 做新一轮本地只读复审；只有复审 PASS 后才生成 validation report 并请求所有者验收。未确认前不代表所有者发送新消息，不推送或合入。
+- **建议技能**：`computer-use`（Manus 本地只读复审）、`tdd`、`karpathy-guidelines`。
