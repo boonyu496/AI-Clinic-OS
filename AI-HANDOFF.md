@@ -1098,3 +1098,15 @@
 - **阻塞或剩余风险**：远程推送未授权；ACI-0109 证据等级保持 `IMPLEMENTED + TESTED`，不是 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。真实 platform-admin identity、浏览器/真实 OIDC、生产身份/审计基础设施、外部服务/部署及 Medplum/ERPNext 端到端流程仍未验证。
 - **下一步明确动作**：从本地 delivery 开始交付计划第 11 节下一工作包 ACI-0110；远程推送继续保持禁止，除非项目所有者另行明确授权。
 - **建议技能**：`tdd`、`karpathy-guidelines`、`codebase-design`。
+
+## 2026-08-23 21:02 GMT+8｜后续 P0 批量实施与一次性 Manus 复审方案确认前暂停
+
+- **状态**：`ACI-0109 DONE / NEXT_BATCH_PLAN_PROPOSED`；当前本地 delivery HEAD `838d6bc3e04c4cc9ce3c6a5a32245f8ee7d52722`，远程未推送。正式下一编号确认是 `ACI-0110`，不是 `ACI-01010`。
+- **任务目标**：降低逐项发送 Manus、重复全量门禁和反复验收造成的时间与 token 成本，同时保持每个受控工项的独立追溯、安全边界与合入顺序。
+- **完成结果**：核对 `.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md`，确认 ACI-0110 为三档字体令牌与 DisplayPreferences 深模块，ACI-0111 为登录/患者搜索可访问性收口，ACI-0112 才进入高风险 Patient 建档/候选匹配。建议首批只组合 ACI-0110 + ACI-0111：两个独立 TaskRequest、分支/原子提交和验收材料，定向测试逐项运行，批次末仅跑一次完整 verify、发送一次 Manus，并要求分别给出每项结论和批次结论。ACI-0112 因患者身份匹配、FHIR 边界和人工确认门禁单独成下一批。
+- **变更文件**：仅追加 `AI-HANDOFF.md` 并覆盖 `C:\Temp\ai-clinic-os-handoff.md`；未创建 ACI-0110/0111 工项或修改应用代码。
+- **实际检查及结果**：读取队列公共不变量与 ACI-0110—0114 行；核对现有设计令牌为 caption 12、body 14、body-large 16、section 18 等。未运行应用测试，因为本轮只有只读分析与交付策略设计；文档完成后执行 format 和 `git diff --check`。
+- **数据归属/权限/审计/临床安全影响**：批量方案不改变数据归属或安全规则；每项仍独立授权、独立 diff 和证据。ACI-0110/0111 不涉及临床写入；ACI-0112 患者候选匹配坚持只返回证据并由人工确认，不与低风险 A11Y 批次混审。护士/AI 临床确认红线不变。
+- **阻塞或剩余风险**：ACI-0110 的字体档位数值属于人类门禁，ACI-0111 需要 A11Y 验收签字。建议一次确认标准/大/特大正文基准 `14/16/18px`，并授权两项批量实施与一次 Manus 复审；未确认前不创建或编码该批次。
+- **下一步明确动作**：项目所有者确认批次 A（ACI-0110 + ACI-0111）及 `14/16/18px` 字体档位后，按堆叠但原子化的两个工项连续实施；中途不发送 Manus，批次末一次性复审，复审通过后可用一次所有者消息分别验收两项，再按依赖顺序本地合入。
+- **建议技能**：`tdd`、`karpathy-guidelines`、`codebase-design`；批次末使用 `computer-use` 调用 Manus。
