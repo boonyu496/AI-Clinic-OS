@@ -1015,3 +1015,74 @@
 - **阻塞或剩余风险**：远程推送未授权；ACI-0108 仍非 E2E/生产就绪。临床 P0 主流程前尚有 ACI-0109 授权路由骨架、ACI-0110 字体偏好深模块和 ACI-0111 登录/患者搜索可访问性收口；随后进入 ACI-0112/0113。
 - **下一步明确动作**：从本地 delivery 新建 ACI-0109 独立分支，读取相关授权契约/测试后以负向测试先行实现四类内部路由骨架；不等待远程推送即可本地开始。
 - **建议技能**：`tdd`、`karpathy-guidelines`、`codebase-design`。
+
+## 2026-08-23 19:08 GMT+8｜ACI-0109 Manus 首轮发现已最小修复，等待第二轮发送确认
+
+- **状态**：`AWAITING_VALIDATION / CORRECTED_CANDIDATE_READY_FOR_SECOND_REVIEW`；分支 `aci-0109-internal-route-authorization`，固定修复提交 `6ea0f8a8478f23cffb0a6a17f9f74d1cf22abea7`，未推送、未合入 delivery。证据等级仍为 `IMPLEMENTED + TESTED`，不是 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- **任务目标**：按所有者确认把 ACI-0109 原应用提交 `226caaa` 与治理 HEAD `45057c1` 发送给 Manus 做严格本地只读复审，并对真实发现做最小、可回归修复。
+- **完成结果**：Manus 结论 `CHANGES_REQUIRED`，HIGH/MEDIUM 均无发现，仅 LOW `L-01`：普通对象直接索引会让 `__proto__`、`constructor`、`toString` 经原型链绕过未知 workspace 的稳定 404；Manus确认未产生越权或数据泄露。已先补测试复现三个 403 红灯，再以 `Object.hasOwn` 强化 own-key 白名单，四个未知值均稳定 404、无 data、resolver 未调用；修复提交为 `6ea0f8a`。第一轮证据摘录已登记，工项继续保持 `AWAITING_VALIDATION`，未自行签发 PASS。
+- **变更文件**：应用修复 `services/integration/src/routes/internal-workspaces.ts`、`services/integration/src/app.internal-workspaces.test.ts`；治理更新 `.agents/work-items/evidence/ACI-0109-manus-review1.md`、`.agents/work-items/ACI-0109.json`、`.agents/work-items/agent-outputs/ACI-0109.json`、`.agents/work-items/handoffs/ACI-0109.md`、`AI-HANDOFF.md`；相关文件哈希与自哈希已重算。
+- **实际检查及结果**：修复前定向执行为 3 failed（预期 404、实际 403）；修复后 integration 37 files passed + 1 skipped、227 passed + 11 skipped。全量门禁：`format:check`、lint、typecheck、build、doctor-web 16/16、三项治理校验、dependency audit 均 EXIT 0；`git diff --check` 通过。11 个 skip 仍是需 `TEST_DATABASE_URL` 的既有 PostgreSQL 条件测试，本项无数据库/迁移变更。
+- **数据归属/权限/审计/临床安全影响**：修复只收紧路由白名单，不新增数据、迁移、依赖或权限；Medplum/FHIR、ERPNext/Marley 与 Integration 身份数据归属不变。平台管理员继续 fail-closed，clinic 角色继续由可信 principal 与中央授权决定；未知原型键在任何 resolver/授权调用前拒绝。护士/AI 仍不能签署或确认临床记录；未读取 `.env`、凭据或真实员工/患者数据。
+- **阻塞或剩余风险**：固定修复提交尚未由 `manus.independent-review` 第二轮复审，项目所有者尚未验收，因此禁止合入或推送。真实 platform-admin identity、浏览器/真实 OIDC E2E、生产审计与部署未验证。
+- **下一步明确动作**：项目所有者确认后，把固定修复提交 `6ea0f8a8478f23cffb0a6a17f9f74d1cf22abea7` 与本轮治理 HEAD 发送给 Manus 做第二轮本地只读复审；仅在 PASS 后生成 validation report 并请求所有者验收。
+- **建议技能**：`computer-use`（Manus 第二轮复审）、`tdd`、`karpathy-guidelines`。
+
+## 2026-08-23 18:38 GMT+8｜ACI-0109 P0 内部工作台授权壳候选完成
+
+- **状态**：`AWAITING_VALIDATION`；分支 `aci-0109-internal-route-authorization`，固定实现候选 `226caaaf386e0c411802a4572a0c875c0d62dc24`，未推送、未合入 delivery。证据等级 `IMPLEMENTED + TESTED`，不是 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- **任务目标**：按所有者推荐方案立即编码 ACI-0109：四类内部工作台路由骨架与服务器端授权负向场景；平台管理员保持显式 fail-closed，不扩展 clinic principal 模型。
+- **完成结果**：新增单一深模块 HTTP seam `GET /v1/internal-workspaces/:workspace`，支持 `platform-admin`、`clinic-admin`、`doctor`、`nurse`。platform-admin 在解析 clinic principal 前稳定返回 `503 PLATFORM_ADMIN_IDENTITY_UNCONFIGURED`；其他三类复用现有 PrincipalResolver 与中央 AuthorizationService。新增三项 `INTERNAL_WORKSPACE` action；doctor 要求同 tenant/clinic 的有效 DOCTOR role、membership 与 PHYSICIAN qualification，clinic-admin/nurse 要求匹配 role 与 membership。成功只返回 `PROTECTED_SHELL` 的 id/route/state，不读取患者或业务事实。
+- **变更文件**：`services/integration/src/routes/internal-workspaces.ts`、`services/integration/src/app.internal-workspaces.test.ts`、`services/integration/src/app.ts`、`services/integration/src/domain/authorization-actions.ts`、`authorization.test.ts`、`docs/05-INTEGRATION-CONTRACT.md`；ACI-0109 TaskRequest、WorkItem、approval、AgentOutput、handoff 与索引。
+- **实际检查及结果**：TDD 记录为 doctor 404→200、platform-admin 404→503、clinic-admin/nurse 404→200；HTTP 负向测试覆盖伪造 role header、跨 tenant、跨 clinic、停用 role、停用 membership、缺失医师资格、身份未配置与未知工作台。最终两次 `corepack pnpm verify`（格式修正后）全部 EXIT 0：治理三项 PASS、dependency audit 无 high+、format/lint/typecheck/build 全绿、Integration 37 files passed/1 skipped、224 passed/11 skipped、doctor-web 16/16；`git diff --check` PASS。11 个 skip 是既有 PostgreSQL 条件测试，ACI-0109 无数据库/迁移变更。
+- **数据归属/权限/审计/临床安全影响**：无数据写入、迁移或新依赖；Medplum/FHIR、ERPNext/Marley 与 Integration 身份数据归属不变。caller role header 不参与授权；scope header 只选择目标范围，必须与可信 principal 的 role/membership/qualification 精确匹配。生产 resolver 继续统一写认证成功审计；壳本身无敏感读写审计事件。平台管理员不能借 clinic role 进入；护士/AI 仍不能签署或确认临床记录。
+- **阻塞或剩余风险**：`manus.independent-review` 尚未复审，项目所有者尚未验收；真实 platform-admin identity、前端四工作台页面、浏览器身份/范围 E2E 和生产部署均不在本候选证据内。远程推送未授权。
+- **下一步明确动作**：经所有者确认后，把固定候选 `226caaa` 发送给 Manus 做本地只读独立复审；PASS 后生成 validation report 并请求所有者验收。未验收前不合入、不推送。
+- **建议技能**：`computer-use`（Manus 复审）、`tdd`、`karpathy-guidelines`。
+
+## 2026-08-23 18:21 GMT+8｜ACI-0109 P0 授权路由工作包启动，平台管理员身份边界待裁决
+
+- **状态**：`ACI-0109 STARTED / PAUSED_FOR_PLATFORM_ADMIN_IDENTITY_DECISION`；分支 `aci-0109-internal-route-authorization @ 2220951` 从已验证的本地 delivery 收口提交创建，工作树在本记录前干净。远程未推送。
+- **任务目标**：实施四类内部路由骨架与服务器端授权负向场景，并明确何时进入面向医生的临床 P0 主流程。
+- **完成结果**：已进入真实 P0 代码队列并读取 BASELINE 交付计划、RBAC、授权目录/策略、现有 route 与测试。确认四类工作台为 `/platform-admin`、`/clinic-admin`、`/doctor`、`/nurse`；当前可信身份类型仅含 `DOCTOR`、`NURSE`、`CLINIC_ADMIN`，没有 `PLATFORM_ADMIN`，且平台管理员默认不得读取患者临床内容。未在身份/tenant 语义不明时擅自增加平台角色或授权。
+- **变更文件**：本轮暂停前仅追加 `AI-HANDOFF.md` 并覆盖临时快照；尚未创建 ACI-0109 TaskRequest、测试或应用代码。
+- **实际检查及结果**：核对 branch/HEAD/status；读取 `docs/README.md`、交付计划 §2/§3/§4/§9、`docs/09-RBAC-PERMISSIONS.md`、`authorization-actions.ts`、`authorization.ts`、现有 app/routes/tests；无需运行代码门禁，因为尚无代码改动。
+- **数据归属/权限/审计/临床安全影响**：无运行时变化。暂停避免把平台级身份错误混入 clinic-scoped role，从而防止平台管理员意外获得患者或临床权限；护士/AI 临床确认红线不变。
+- **阻塞或剩余风险**：所有者需裁决平台管理员骨架策略。推荐本轮只让 `/platform-admin` 保持显式 fail-closed 未配置壳，不新增平台角色；先完成诊所管理员、医生、护士三个受保护壳和四类路由的伪造 header/跨诊所/停用成员/资格缺失负向测试。另一方案是本轮扩展独立 `PLATFORM_ADMIN` principal/scope 模型，但会扩大身份与 tenant 安全范围。
+- **下一步明确动作**：所有者选择推荐的“平台管理员 fail-closed 壳”或批准扩展独立平台身份模型；确认后按 TDD 单个负向行为逐项 RED→GREEN。
+- **建议技能**：`tdd`、`karpathy-guidelines`、`codebase-design`。
+
+## 2026-08-23 19:09 GMT+8｜ACI-0109 最新快照纠正（末尾记录）
+
+- **状态**：`AWAITING_VALIDATION / CORRECTED_CANDIDATE_READY_FOR_SECOND_REVIEW`；固定应用修复 `6ea0f8a8478f23cffb0a6a17f9f74d1cf22abea7`，未合入、未推送；证据等级 `IMPLEMENTED + TESTED`。
+- **任务目标与完成结果**：Manus 首轮只读复审原候选 `226caaa`/治理 `45057c1` 后给出 `CHANGES_REQUIRED`，仅 LOW L-01 原型链白名单缺口；已用 `Object.hasOwn` 和 `__proto__`、`constructor`、`toString` HTTP 回归完成最小 TDD 修复。完整细节见上一条 19:08 记录及 `.agents/work-items/evidence/ACI-0109-manus-review1.md`。
+- **变更文件**：应用修复两文件；ACI-0109 WorkItem、AgentOutput、handoff、Manus 证据摘录及本长期交接；临时快照覆盖。
+- **实际检查及结果**：RED 为 3 failed（403≠404）；GREEN 后 Integration 227 passed + 11 skipped，doctor-web 16/16，format/lint/typecheck/build、治理三项、依赖审计与 `git diff --check` 均通过。
+- **数据归属/权限/审计/临床安全影响**：仅收紧路由 own-key 白名单；无数据库、迁移、患者/业务数据或权限扩张。platform-admin 继续 fail-closed，护士/AI 不能确认或签署临床记录。
+- **阻塞或剩余风险**：第二轮 Manus PASS 与所有者验收尚未完成；不得合入或推送，也不得声明 Integration/E2E/生产就绪。
+- **下一步明确动作**：所有者确认后发送固定修复提交与当前治理 HEAD 给 Manus 做第二轮本地只读复审。
+- **建议技能**：`computer-use`、`tdd`、`karpathy-guidelines`。
+
+## 2026-08-23 19:53 GMT+8｜ACI-0109 Manus 第二轮复审 PASS，候选进入所有者验收门
+
+- **状态**：`VALIDATED_CANDIDATE / OWNER_ACCEPTANCE_PENDING`；分支 `aci-0109-internal-route-authorization`，固定应用修复 `6ea0f8a8478f23cffb0a6a17f9f74d1cf22abea7`，复审输入治理 HEAD `5aec9caaf51c42f423e82ae366facefbc5c3c4b1`。未合入 delivery，未推送。证据等级为 `IMPLEMENTED + TESTED`，不是 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- **任务目标**：按所有者明确确认，将固定 ACI-0109 修复提交与治理 HEAD 发送给 `manus.independent-review` 做第二轮本地严格只读复审，并如实登记独立结论。
+- **完成结果**：Manus 最终结论 `PASS`，HIGH/MEDIUM/LOW 均无发现；确认第一轮 L-01 已由 `Object.hasOwn` 和四值 HTTP 回归关闭，platform-admin 503 fail-closed、clinic scope/角色/成员关系/医生资格边界、稳定错误 envelope 和最小 shell 响应未被削弱。新增第二轮证据摘录与 validation report，更新 ACI-0109 工项、AgentOutput、handoff 和索引为 `VALIDATED_CANDIDATE`；仍未代替项目所有者验收。
+- **变更文件**：`.agents/work-items/evidence/ACI-0109-manus-review2.md`、`.agents/work-items/validation-reports/ACI-0109-candidate-validation.json`、`.agents/work-items/ACI-0109.json`、`.agents/work-items/agent-outputs/ACI-0109.json`、`.agents/work-items/handoffs/ACI-0109.md`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`AI-HANDOFF.md`；临时快照覆盖。
+- **实际检查及结果**：Manus 只读复跑 `format:check`、lint、typecheck、build、治理三项、dependency audit、`git diff --check` 全部 EXIT 0；Integration 37 passed files + 1 skipped、227 passed + 11 skipped，内部 workspace 定向 15/15，doctor-web 16/16。审查前后分支与 HEAD 不变、工作树为空。本机登记后复跑 `format:check`、治理三项、`git diff --check` 全部 PASS/EXIT 0，WorkItem、AgentOutput、validation report 自哈希及文件引用 SHA-256 全部 PASS。
+- **数据归属/权限/审计/临床安全影响**：本轮登记不改应用运行时、数据库、迁移或依赖；Medplum/FHIR、ERPNext/Marley 与 Integration 身份数据归属不变。platform-admin 继续显式 fail-closed，未知原型键在身份解析前拒绝；护士和 AI 仍不能签署或确认临床记录。未读取或提交 `.env`、凭据、真实员工或患者数据。
+- **阻塞或剩余风险**：项目所有者验收尚未记录，因此禁止合入 delivery 或推送。11 个 PostgreSQL 条件测试因无 `TEST_DATABASE_URL` 跳过，本项无数据库/迁移变更，不能据此声明 `INTEGRATION-VERIFIED`。真实 platform-admin identity、浏览器/真实 OIDC E2E、生产身份/审计存储/外部服务/部署及 Medplum/ERPNext 端到端流程未验证。
+- **下一步明确动作**：请求项目所有者明确验收 ACI-0109 `VALIDATED_CANDIDATE`；验收落库后才可另行授权本地 `--no-ff` 合入 delivery，远程推送仍需单独确认。真实 platform-admin identity 继续保持未配置并另建工项。
+- **建议技能**：`computer-use`（如需回看 Manus）、`karpathy-guidelines`；后续应用工项按需使用 `tdd`。
+
+## 2026-08-23 20:00 GMT+8｜ACI-0109 项目所有者验收登记完成
+
+- **状态**：`ACCEPTED / DELIVERY_MERGE_AND_PUSH_NOT_AUTHORIZED`；当前分支 `aci-0109-internal-route-authorization`，验收前治理提交 `8575e10b0c93d7277870ce9922cfb3acfb7e2159`，固定应用修复 `6ea0f8a8478f23cffb0a6a17f9f74d1cf22abea7`。未合入 delivery，未推送远程。
+- **任务目标**：把项目所有者“确认验收 ACI-0109”的明确裁决登记为最终 owner acceptance，同时保持验收、delivery 合入和远程推送三个动作的权限边界。
+- **完成结果**：新增 `.agents/work-items/approvals/ACI-0109-owner-acceptance.json`，引用 Manus 第二轮 PASS validation report 和固定提交；ACI-0109 WorkItem 更新为 `ACCEPTED`，AgentOutput 的独立审查与所有者验收门更新为 `SATISFIED`，handoff 与索引同步。验收回执明确不包含 delivery 合入或远程推送授权。
+- **变更文件**：`.agents/work-items/approvals/ACI-0109-owner-acceptance.json`、`.agents/work-items/ACI-0109.json`、`.agents/work-items/agent-outputs/ACI-0109.json`、`.agents/work-items/handoffs/ACI-0109.md`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`AI-HANDOFF.md`；临时快照覆盖。
+- **实际检查及结果**：首次治理检查仅发现 AgentOutput JSON 的 Prettier 排版告警，其余治理三项 PASS；机械格式化并重算 AgentOutput/WorkItem 哈希后，`corepack pnpm format:check`、`validate:agent-governance`、`validate:work-items`、`validate:handoffs`、`git diff --check` 全部 PASS/EXIT 0。owner acceptance、AgentOutput、WorkItem 自哈希以及相互文件引用 SHA-256 全部 PASS。未重复运行应用测试，因为本轮仅登记验收治理材料，运行时代码仍是 Manus 已验证的固定应用提交。
+- **数据归属/权限/审计/临床安全影响**：纯治理登记，无运行时、数据模型、迁移或依赖变化；Medplum/FHIR、ERPNext/Marley 与 Integration 身份数据归属不变。platform-admin 继续显式 fail-closed，clinic tenant/clinic/角色/成员关系/医生资格边界不变；护士和 AI 仍不能签署或确认临床记录。未处理真实患者/员工数据、密钥或凭据。
+- **阻塞或剩余风险**：delivery 本地合入与远程推送均未获单独授权；证据等级保持 `IMPLEMENTED + TESTED`，不是 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。真实 platform-admin identity、浏览器/真实 OIDC、生产身份/审计基础设施、外部服务/部署及 Medplum/ERPNext 端到端流程仍未验证。
+- **下一步明确动作**：等待项目所有者另行明确授权本地 `--no-ff` 合入 `delivery/dlv00-clean-baseline`；如需推送远程，必须再次单独确认。未授权前保持当前特性分支。
+- **建议技能**：`karpathy-guidelines`；后续应用工项按需使用 `tdd`。

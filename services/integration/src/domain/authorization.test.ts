@@ -27,6 +27,9 @@ describe("authorization action catalog", () => {
   it("is the single complete registration source for all currently protected actions", () => {
     expect(authorizationActions).toEqual([
       "DOCTOR_WORKSPACE_READ",
+      "DOCTOR_WORKSPACE_SHELL_READ",
+      "CLINIC_ADMIN_WORKSPACE_SHELL_READ",
+      "NURSE_WORKSPACE_SHELL_READ",
       "CLINICAL_NOTE_DRAFT_READ",
       "CLINICAL_NOTE_DRAFT_WRITE",
       "AI_DRAFT_GENERATE",
@@ -61,6 +64,23 @@ describe("authorization action catalog", () => {
     expect(
       authorizationActionCatalog.DOCTOR_WORKSPACE_READ.requiredQualification,
     ).toBe("PHYSICIAN");
+    expect(authorizationActionCatalog.DOCTOR_WORKSPACE_SHELL_READ).toEqual({
+      resourceKind: "INTERNAL_WORKSPACE",
+      allowedRoles: ["DOCTOR"],
+      requiredQualification: "PHYSICIAN",
+    });
+    expect(
+      authorizationActionCatalog.CLINIC_ADMIN_WORKSPACE_SHELL_READ,
+    ).toEqual({
+      resourceKind: "INTERNAL_WORKSPACE",
+      allowedRoles: ["CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.NURSE_WORKSPACE_SHELL_READ).toEqual({
+      resourceKind: "INTERNAL_WORKSPACE",
+      allowedRoles: ["NURSE"],
+      requiredQualification: null,
+    });
     expect(
       authorizationActionCatalog.CLINICAL_NOTE_DRAFT_WRITE
         .requiredQualification,

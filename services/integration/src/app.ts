@@ -25,6 +25,7 @@ import { registerClinicalNoteRoutes } from "./routes/clinical-notes.js";
 import { registerDoctorWorkspaceRoutes } from "./routes/doctor-workspace.js";
 import { registerDrugCatalogRoutes } from "./routes/drug-catalog.js";
 import { registerInventoryStatusRoutes } from "./routes/inventory-status.js";
+import { registerInternalWorkspaceRoutes } from "./routes/internal-workspaces.js";
 import { registerPatientRoutes } from "./routes/patients.js";
 import { registerStaffIdentityRoutes } from "./routes/staff-identity.js";
 
@@ -294,6 +295,12 @@ export function buildApp(options: BuildAppOptions = {}) {
       ? { mfaEncryptionKeyHex: options.mfaEncryptionKeyHex }
       : {}),
     ...(options.now ? { now: options.now } : {}),
+  });
+  registerInternalWorkspaceRoutes(app, {
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    authorizationService,
   });
   registerDoctorWorkspaceRoutes(app, {
     ...(options.clinicalGateway

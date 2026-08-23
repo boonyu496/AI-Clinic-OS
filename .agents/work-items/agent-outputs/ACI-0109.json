@@ -1,0 +1,143 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "fb5782a8-0230-4ea2-a4b7-3635c55b1e58",
+  "work_item_id": "ACI-0109",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "iam-audit",
+  "consumer": ["orchestrator", "verification-release"],
+  "correlation_id": "6a906a0b-c82e-4577-8c24-86109ad71751",
+  "causation_id": "26ca7dbc-e860-4f01-bc22-61c0ce894ce9",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/approvals/ACI-0109-platform-admin-fail-closed.json",
+        "integrity_sha256": "d651929dd6ef7648f38794f018331ce2b39ce83c8d1dbdfa58c2bfeb611b2056",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "5786ace7f36f42bc954dd7e316fc0a044717472cba28cc9575cb9894e1bdc272"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0109.json",
+      "integrity_sha256": "22664f273d9c80510a7785d77bb03df0c499a04af163cbcffbca9700546cfe4e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/approvals/ACI-0109-platform-admin-fail-closed.json",
+      "integrity_sha256": "d651929dd6ef7648f38794f018331ce2b39ce83c8d1dbdfa58c2bfeb611b2056",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/app.internal-workspaces.test.ts",
+      "integrity_sha256": "0937c814e89b9b4d5a7c425fc0df33ac3c100c0286821a12d6e0b86fc966f243",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "review",
+      "uri": "repo://.agents/work-items/evidence/ACI-0109-manus-review1.md",
+      "integrity_sha256": "637b846e9f8ab52fb449d601b90ea583e05dd2e2c37a6eaa03bc131b83dc9b95",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "review",
+      "uri": "repo://.agents/work-items/evidence/ACI-0109-manus-review2.md",
+      "integrity_sha256": "eca7ad9e4835355d25b27e5f0bbbe9342d2240d7a8d77ae9590b383c13f36ba3",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0109-candidate-validation.json",
+      "integrity_sha256": "86c9b6e805c9a505d4d3beeb949af409be41b889ed7069259673d3a6ad0402f7",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0109-owner-acceptance.json",
+      "integrity_sha256": "306a82840a8035376693526019e0c1c9b106d03998fc3273af6d150756477732",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate": "INDEPENDENT_REVIEW_AND_OWNER_ACCEPTANCE",
+        "status": "SATISFIED"
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0109 accepted candidate 6ea0f8a: one internal-workspace route module exposes four minimal shells. Platform-admin returns a stable fail-closed 503 without consulting clinic roles. Clinic-admin, doctor and nurse use the existing server PrincipalResolver and central AuthorizationService; exact tenant/clinic, active role and membership are required, and doctor additionally requires active PHYSICIAN qualification. Manus second-round read-only review concluded PASS with no HIGH, MEDIUM or LOW findings, and the project owner accepted the candidate. Evidence remains TESTED; delivery merge and remote push are not authorized.",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/routes/internal-workspaces.ts",
+      "integrity_sha256": "0ac0b645765ea4c0996b0817ea99201979cdf0a732f484f4cefdeb9ae308c64b",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/authorization-actions.ts",
+      "integrity_sha256": "72bb4993b924d5a737bf10ed88dac5055911f56d98818bb80219eae73afaf066",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "9060f4d4f9eec301c1eabceb1c81526d777b9b6cbc98f321d6810cf662c6134e",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "GET /v1/internal-workspaces/:workspace protected shell contract",
+    "PLATFORM_ADMIN_IDENTITY_UNCONFIGURED fail-closed error contract",
+    "Central INTERNAL_WORKSPACE authorization actions for clinic-admin, doctor and nurse"
+  ],
+  "risk_and_fallback": "The route returns only static shell metadata and never reads patient or business facts. Platform-admin cannot use a clinic role and remains fail-closed. Clinic shells reuse the central authorization module rather than duplicating role logic. Missing identity, role, membership, scope or doctor qualification denies access. Own-key validation prevents prototype-chain workspace names from bypassing the stable not-found contract. Manus second-round review is PASS and owner acceptance is recorded, but real OIDC/browser E2E, production identity and audit infrastructure remain unverified. Do not merge or push without separate explicit authorization.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "Project owner separately authorizes the local delivery merge before merging",
+      "Project owner separately authorizes remote push before publishing"
+    ],
+    "blocked_by": [
+      "DELIVERY_MERGE_NOT_AUTHORIZED",
+      "REMOTE_PUSH_NOT_AUTHORIZED"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "uri": "repo://.agents/work-items/approvals/ACI-0109-platform-admin-fail-closed.json",
+        "integrity_sha256": "d651929dd6ef7648f38794f018331ce2b39ce83c8d1dbdfa58c2bfeb611b2056"
+      },
+      {
+        "uri": "repo://.agents/work-items/approvals/ACI-0109-owner-acceptance.json",
+        "integrity_sha256": "306a82840a8035376693526019e0c1c9b106d03998fc3273af6d150756477732"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": "construction://principals/codex.primary",
+    "validation_principal_ref": "construction://principals/manus.independent-review",
+    "approval_principal_ref": "construction://principals/project_owner@ai-clinic-os",
+    "separation_status": "RUNTIME_VERIFIED_SEPARATE"
+  },
+  "integrity_sha256": "60ebd05b0cea6e523642196d2ef94c09c96a067eb07ffb58914337cd00f19d9c"
+}

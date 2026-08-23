@@ -1,0 +1,173 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-0109",
+  "work_item_id": "ACI-0109",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex.primary",
+  "validation_principal": "manus.independent-review",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "app 6ea0f8a8478f23cffb0a6a17f9f74d1cf22abea7; governance 5aec9caaf51c42f423e82ae366facefbc5c3c4b1",
+  "commands": [
+    "corepack pnpm format:check",
+    "corepack pnpm lint",
+    "corepack pnpm typecheck",
+    "corepack pnpm build",
+    "corepack pnpm validate:agent-governance",
+    "corepack pnpm validate:work-items",
+    "corepack pnpm validate:handoffs",
+    "corepack pnpm audit:dependencies",
+    "git diff --check",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run --reporter=dot",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/app.internal-workspaces.test.ts --reporter=verbose",
+    "corepack pnpm --filter @ai-clinic/doctor-web test",
+    "verify final branch, HEAD and clean worktree"
+  ],
+  "results": [
+    {
+      "command": "corepack pnpm format:check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0109-manus-review2.md",
+        "integrity_sha256": "eca7ad9e4835355d25b27e5f0bbbe9342d2240d7a8d77ae9590b383c13f36ba3"
+      }
+    },
+    {
+      "command": "corepack pnpm lint",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0109-manus-review2.md",
+        "integrity_sha256": "eca7ad9e4835355d25b27e5f0bbbe9342d2240d7a8d77ae9590b383c13f36ba3"
+      }
+    },
+    {
+      "command": "corepack pnpm typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0109-manus-review2.md",
+        "integrity_sha256": "eca7ad9e4835355d25b27e5f0bbbe9342d2240d7a8d77ae9590b383c13f36ba3"
+      }
+    },
+    {
+      "command": "corepack pnpm build",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0109-manus-review2.md",
+        "integrity_sha256": "eca7ad9e4835355d25b27e5f0bbbe9342d2240d7a8d77ae9590b383c13f36ba3"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:agent-governance",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0109-manus-review2.md",
+        "integrity_sha256": "eca7ad9e4835355d25b27e5f0bbbe9342d2240d7a8d77ae9590b383c13f36ba3"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:work-items",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0109-manus-review2.md",
+        "integrity_sha256": "eca7ad9e4835355d25b27e5f0bbbe9342d2240d7a8d77ae9590b383c13f36ba3"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:handoffs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0109-manus-review2.md",
+        "integrity_sha256": "eca7ad9e4835355d25b27e5f0bbbe9342d2240d7a8d77ae9590b383c13f36ba3"
+      }
+    },
+    {
+      "command": "corepack pnpm audit:dependencies",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0109-manus-review2.md",
+        "integrity_sha256": "eca7ad9e4835355d25b27e5f0bbbe9342d2240d7a8d77ae9590b383c13f36ba3"
+      }
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0109-manus-review2.md",
+        "integrity_sha256": "eca7ad9e4835355d25b27e5f0bbbe9342d2240d7a8d77ae9590b383c13f36ba3"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run --reporter=dot",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0109-manus-review2.md",
+        "integrity_sha256": "eca7ad9e4835355d25b27e5f0bbbe9342d2240d7a8d77ae9590b383c13f36ba3"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run src/app.internal-workspaces.test.ts --reporter=verbose",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0109-manus-review2.md",
+        "integrity_sha256": "eca7ad9e4835355d25b27e5f0bbbe9342d2240d7a8d77ae9590b383c13f36ba3"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0109-manus-review2.md",
+        "integrity_sha256": "eca7ad9e4835355d25b27e5f0bbbe9342d2240d7a8d77ae9590b383c13f36ba3"
+      }
+    },
+    {
+      "command": "verify final branch, HEAD and clean worktree",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0109-manus-review2.md",
+        "integrity_sha256": "eca7ad9e4835355d25b27e5f0bbbe9342d2240d7a8d77ae9590b383c13f36ba3"
+      }
+    }
+  ],
+  "coverage": [
+    "Application fix commit and governance HEAD ancestry plus application-tree identity",
+    "Own-key workspace whitelist closure for ordinary unknown values and JavaScript prototype keys",
+    "Stable 404 error envelope, correlation identifier, no data and no principal resolver call for unknown workspaces",
+    "Platform-admin fail-closed 503 without clinic-role fallback",
+    "Exact tenant/clinic, active membership, exact role and doctor PHYSICIAN qualification checks",
+    "Forged role header, cross-scope, inactive identity projections and unconfigured resolver negatives",
+    "Repository formatting, lint, typecheck, build, governance, dependency and applicable test gates"
+  ],
+  "unverified_items": [
+    "Real PostgreSQL boundary tests were not run because ACI-0109 has no database or migration changes and TEST_DATABASE_URL was unset",
+    "Browser end-to-end flow with a real OIDC identity provider",
+    "Real platform-admin identity model remains intentionally unconfigured and out of scope",
+    "Production identity, audit storage, external services and deployment configuration",
+    "Medplum and ERPNext end-to-end clinic workflow integration"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0109-manus-review2.md",
+      "integrity_sha256": "eca7ad9e4835355d25b27e5f0bbbe9342d2240d7a8d77ae9590b383c13f36ba3"
+    },
+    {
+      "uri": "repo://services/integration/src/routes/internal-workspaces.ts",
+      "integrity_sha256": "0ac0b645765ea4c0996b0817ea99201979cdf0a732f484f4cefdeb9ae308c64b"
+    },
+    {
+      "uri": "repo://services/integration/src/app.internal-workspaces.test.ts",
+      "integrity_sha256": "0937c814e89b9b4d5a7c425fc0df33ac3c100c0286821a12d6e0b86fc966f243"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0109-platform-admin-fail-closed.json",
+      "integrity_sha256": "d651929dd6ef7648f38794f018331ce2b39ce83c8d1dbdfa58c2bfeb611b2056"
+    }
+  ],
+  "integrity_sha256": "5b7039582ebb41e5872e545dcdb55945653daff533a70e155596515cc1c343ea"
+}

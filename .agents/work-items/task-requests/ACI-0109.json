@@ -1,0 +1,122 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "26ca7dbc-e860-4f01-bc22-61c0ce894ce9",
+  "work_item_id": "ACI-0109",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "8edd09cf-5ad3-40ee-818b-52986d1f329c",
+  "causation_id": "bae88fed-aae1-4103-8f19-58a627840500",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/approvals/ACI-0109-platform-admin-fail-closed.json",
+        "integrity_sha256": "d651929dd6ef7648f38794f018331ce2b39ce83c8d1dbdfa58c2bfeb611b2056",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner approved the recommended fail-closed platform-admin shell without expanding the clinic principal model."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "5786ace7f36f42bc954dd7e316fc0a044717472cba28cc9575cb9894e1bdc272"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md#1",
+      "integrity_sha256": "f6aa751f9f11d42021dfd13c8f51eb0cb42c77879ec2f15e7a022867819b61eb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Queue entry ACI-0109: four internal route shells plus server-side authorization negative scenarios."
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/approvals/ACI-0109-platform-admin-fail-closed.json",
+      "integrity_sha256": "d651929dd6ef7648f38794f018331ce2b39ce83c8d1dbdfa58c2bfeb611b2056",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Platform-admin stays fail-closed and unconfigured; no PLATFORM_ADMIN clinic role is introduced."
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/ACI-0108.json",
+      "integrity_sha256": "1e866a866d7cbebff294b1dcca1c61c26167ec896a44d986ddf7b774a3fea297",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0108 provides the verified OIDC principal and server-session enforcement seam used by protected routes."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_IMPLEMENTATION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate": "PLATFORM_ADMIN_IDENTITY_BOUNDARY",
+        "status": "SATISFIED",
+        "record_ref": "repo://.agents/work-items/approvals/ACI-0109-platform-admin-fail-closed.json"
+      }
+    ]
+  },
+  "objective": "Deliver a single protected internal-workspace route module for platform-admin, clinic-admin, doctor and nurse shells. Platform-admin fails closed as unconfigured; the three clinic-scoped shells require a server-resolved principal, exact tenant/clinic scope, active role and membership, and the doctor shell additionally requires active PHYSICIAN qualification.",
+  "non_goals": [
+    "Do not add PLATFORM_ADMIN to the clinic role or identity model",
+    "Do not return patient, encounter, clinical note, prescription, inventory, billing or audit content",
+    "Do not add workspace business workflows or frontend pages",
+    "Do not add migrations, dependencies or provider adapters",
+    "Do not add patient-facing routes or accounts"
+  ],
+  "allowed_paths": [
+    "services/integration/src/routes/internal-workspaces.ts",
+    "services/integration/src/routes/internal-workspaces.test.ts",
+    "services/integration/src/domain/authorization-actions.ts",
+    "services/integration/src/domain/authorization.test.ts",
+    "services/integration/src/app.ts",
+    "services/integration/src/app.internal-workspaces.test.ts",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    ".agents/work-items/task-requests/ACI-0109.json",
+    ".agents/work-items/ACI-0109.json",
+    ".agents/work-items/agent-outputs/ACI-0109.json",
+    ".agents/work-items/approvals/ACI-0109-platform-admin-fail-closed.json",
+    ".agents/work-items/handoffs/ACI-0109.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Trust x-role, x-user-role or any caller-provided role header",
+    "Treat tenant or clinic headers as proof of membership",
+    "Allow platform-admin access through a clinic-scoped role",
+    "Allow a nurse or unqualified doctor into the doctor workspace shell",
+    "Return sensitive business or patient content from a shell route",
+    "Push or merge without independent review and owner acceptance"
+  ],
+  "inputs": [
+    {
+      "kind": "contract",
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "21b6060bfc83b9c21972a828779923589d883f70898f05bb370352de77221445",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Server-side RBAC/ABAC baseline; hash is recalculated before implementation commit."
+    }
+  ],
+  "expected_outputs": [
+    "One route module exposing four named internal workspace shells through a small HTTP interface",
+    "Three clinic-scoped authorization actions registered in the central catalog",
+    "Fail-closed platform-admin response without consulting clinic principal roles",
+    "Public HTTP negative tests for forged role headers, cross-scope requests, inactive membership and missing physician qualification",
+    "Application composition wiring with no new business or data-provider dependency"
+  ],
+  "acceptance_criteria": [
+    "Platform-admin shell returns a stable 503 unconfigured error and never falls back to a clinic role",
+    "Clinic-admin, doctor and nurse shells allow only the matching active role in the exact tenant/clinic membership scope",
+    "Doctor shell additionally requires active PHYSICIAN qualification in the exact scope",
+    "Caller-provided role headers do not alter authorization",
+    "Denied or unconfigured requests return stable typed error envelopes with correlationId and do not return workspace data",
+    "All new and existing tests, formatting, lint, typecheck, build and governance gates pass"
+  ],
+  "fallback": "If the shared shell module cannot be made safe without expanding the identity model, keep all four routes unregistered and return to the owner for a separate principal-model work item; do not create a permissive role fallback.",
+  "integrity_sha256": "ad96b1d7b447fe1959033a676aed78d1f33036c8311fb39ff28ae68a4b035220"
+}

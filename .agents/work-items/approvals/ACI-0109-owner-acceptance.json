@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0109",
+  "scope": "Final owner acceptance of the independently validated ACI-0109 internal workspace authorization-shell candidate",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-08-23",
+  "reviewed_commits": [
+    {
+      "kind": "application_fix",
+      "commit": "6ea0f8a8478f23cffb0a6a17f9f74d1cf22abea7",
+      "evidence_level": "TESTED"
+    },
+    {
+      "kind": "independent_review_governance",
+      "commit": "8575e10b0c93d7277870ce9922cfb3acfb7e2159",
+      "evidence_level": "VALIDATED_CANDIDATE"
+    }
+  ],
+  "validation": {
+    "validation_principal": "manus.independent-review",
+    "conclusion": "PASS",
+    "validation_report_ref": "repo://.agents/work-items/validation-reports/ACI-0109-candidate-validation.json",
+    "validation_report_sha256": "86c9b6e805c9a505d4d3beeb949af409be41b889ed7069259673d3a6ad0402f7"
+  },
+  "decision": "ACCEPTED_NO_MERGE_NO_PUSH",
+  "owner_ruling_quote": "确认验收 ACI-0109",
+  "boundaries": [
+    "Acceptance covers the ACI-0109 internal workspace authorization-shell slice reviewed by Manus at the fixed application and governance commits",
+    "Evidence remains IMPLEMENTED plus TESTED; this acceptance is not database integration verification, browser end-to-end verification or production readiness",
+    "The platform-admin route remains an explicit fail-closed unconfigured shell and does not add PLATFORM_ADMIN to the clinic-scoped role model",
+    "Real OIDC browser E2E, production identity and audit infrastructure, external services and deployment remain unverified",
+    "This owner message authorizes acceptance recording only; delivery merge and remote push require separate explicit authorization",
+    "Nurses and AI remain unable to sign or confirm clinical records"
+  ],
+  "integrity_sha256": "5a3a54d99e55bd66640c72bd113cd9b977915cc7080362526d2a3048eb16049d"
+}

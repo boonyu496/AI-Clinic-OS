@@ -9,6 +9,9 @@ export type ClinicalQualificationType =
 
 export const authorizationActionIds = {
   DOCTOR_WORKSPACE_READ: "DOCTOR_WORKSPACE_READ",
+  DOCTOR_WORKSPACE_SHELL_READ: "DOCTOR_WORKSPACE_SHELL_READ",
+  CLINIC_ADMIN_WORKSPACE_SHELL_READ: "CLINIC_ADMIN_WORKSPACE_SHELL_READ",
+  NURSE_WORKSPACE_SHELL_READ: "NURSE_WORKSPACE_SHELL_READ",
   CLINICAL_NOTE_DRAFT_READ: "CLINICAL_NOTE_DRAFT_READ",
   CLINICAL_NOTE_DRAFT_WRITE: "CLINICAL_NOTE_DRAFT_WRITE",
   AI_DRAFT_GENERATE: "AI_DRAFT_GENERATE",
@@ -51,6 +54,7 @@ export const authorizationActionCatalog: Record<
       | "CLINIC_PROFILE"
       | "CLINIC_STAFF_ROSTER"
       | "CLINIC_WORKSPACE_CAPABILITY_SCOPE"
+      | "INTERNAL_WORKSPACE"
       | "STAFF_IDENTITY";
     allowedRoles: readonly ClinicRole[];
     requiredQualification: ClinicalQualificationType | null;
@@ -60,6 +64,21 @@ export const authorizationActionCatalog: Record<
     resourceKind: "ENCOUNTER",
     allowedRoles: ["DOCTOR"],
     requiredQualification: "PHYSICIAN",
+  },
+  [authorizationActionIds.DOCTOR_WORKSPACE_SHELL_READ]: {
+    resourceKind: "INTERNAL_WORKSPACE",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
+  },
+  [authorizationActionIds.CLINIC_ADMIN_WORKSPACE_SHELL_READ]: {
+    resourceKind: "INTERNAL_WORKSPACE",
+    allowedRoles: ["CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.NURSE_WORKSPACE_SHELL_READ]: {
+    resourceKind: "INTERNAL_WORKSPACE",
+    allowedRoles: ["NURSE"],
+    requiredQualification: null,
   },
   [authorizationActionIds.CLINICAL_NOTE_DRAFT_READ]: {
     resourceKind: "ENCOUNTER",
