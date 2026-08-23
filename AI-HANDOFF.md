@@ -878,3 +878,15 @@
 - 阻塞或剩余风险：ACI-0107c 剩余人类门禁仍为独立安全审查签字；production_verified 受保护流量仍因持久身份域仓储缺失整体 fail-closed；认证失败事件审计留待 ACI-0108。
 - 下一步明确动作：所有者安排 ACI-0107c 独立安全审查，通过后合入 delivery 并推送分支；随后领取持久身份域仓储工项或 ACI-0108。
 - 建议技能：codebase-design。
+
+## 2026-08-23 14:30 GMT+8｜ACI-0107b+c 所有者验收签字、合入 delivery 并推送
+
+- 状态：ACCEPTED_AND_MERGED_AND_PUSHED / delivery/dlv00-clean-baseline @ 合并提交（见下）；证据等级 TESTED + 迁移层 INTEGRATION-VERIFIED。
+- 任务目标：应用户明确授权（方案A：视本次同意为 ACI-0107b+c 验收签字），把 aci-0107c-login-audit 合入 delivery 并推送远程。
+- 完成结果：(1) 新增审批记录 .agents/work-items/approvals/ACI-0107b-0107c-owner-acceptance.json（含所有者裁决原文引用、两个已审提交 SHA、验证摘要、integrity_sha256=619f66daa7cff63d738a14e5db48c3a783f5cf6046f212fa04bb335495f16b24，规则为对该字段置空后的文件内容做 SHA-256）；(2) 在 aci-0107c-login-audit 分支提交该记录（e86bc94）；(3) 以 --no-ff 合入 delivery/dlv00-clean-baseline，合并提交信息注明验收依据；(4) 合并树上复跑 format:check / lint / typecheck / test / validate:work-items / validate:handoffs 全部 EXIT 0；(5) 推送 origin/delivery/dlv00-clean-baseline 与 aci-0107c-login-audit 特性分支。
+- 变更文件：.agents/work-items/approvals/ACI-0107b-0107c-owner-acceptance.json（新）；AI-HANDOFF.md 追加本记录；C:\Temp 快照覆盖。代码内容与已验证的 965f2b8/6562d5d 一致，无新增代码变更。
+- 实际检查：git fetch/branch 核对（delivery=delivery/dlv00-clean-baseline @ 8bdfd31 为特性分支祖先）；merge --no-ff 成功；合并树六项门禁 EXIT 0；prettier 对审批 JSON 通过；validate 两项 PASS。
+- 数据归属/权限/审计/临床安全影响：无新增运行时变更；本次为治理与发布动作。ACI-0107b+c 随合并进入交付线；production_verified 受保护流量仍因持久身份域仓储缺失保持 fail-closed，不会因合并而意外启用。
+- 阻塞或剩余风险：IAM-01 关闭登记仍需所有者在治理层单独记录；持久身份域仓储工项未开始；认证失败事件审计留待 ACI-0108。
+- 下一步明确动作：所有者确认后登记 IAM-01 关闭或直接领取持久身份域仓储工项 / ACI-0108。
+- 建议技能：codebase-design。
