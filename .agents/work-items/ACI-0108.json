@@ -60,12 +60,12 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0108.json",
-    "integrity_sha256": "9051f6a9b3e46832703bfa9cc687e5bc2181cb5789a9f544ad87be1d1fe97155"
+    "integrity_sha256": "c0c3aa84efe5f6ba68ae28d4b82b8e5ed8095e991794b5a56c6d914fbf90098e"
   },
   "approval_principal": "project_owner@ai-clinic-os",
   "implementation_authorized": true,
   "independent_review_required": true,
   "completion_rule": "Full closure requires owner acceptance of the implemented slice; PARTIAL allowed only per TaskRequest fallback with explicit remaining-work handoff",
   "dependencies": ["ACI-0107"],
-  "integrity_sha256": "6682ce8b3f0b33f69dd94cb228848e11103cfde0185e5759c38faa4bf0be9926"
+  "integrity_sha256": "2442e1caaefebc96c46cb0482e8c8c97392630f42766e36b4b7b70c7c6b217d3"
 }

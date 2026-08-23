@@ -51,12 +51,18 @@
     ]
   },
   "claim_status": "IMPLEMENTED_CANDIDATE",
-  "summary": "ACI-0108 implemented candidate: verified OIDC invitation onboarding, persistent server-owned identity records, transactional identity lifecycle plus audit, OIDC sid/jti-bound session revocation on the PrincipalResolver seam, encrypted TOTP infrastructure, and server-only MFA enforcement configuration. Real isolated PostgreSQL migration and repository tests pass; independent review and owner acceptance remain pending.",
+  "summary": "ACI-0108 corrected implemented candidate: verified OIDC invitation onboarding, persistent server-owned identity records, transactional identity lifecycle plus audit, fail-closed OIDC sid/jti session registration and revocation on the PrincipalResolver seam, encrypted TOTP infrastructure, and server-only MFA enforcement configuration. The first independent review concluded CHANGES_REQUIRED; the corrected candidate at 3980593 has real isolated PostgreSQL migration and repository evidence and now awaits independent re-review and owner acceptance.",
   "artifacts": [
     {
       "kind": "migration",
       "uri": "repo://services/integration/migrations/0008_create_staff_identity_lifecycle.sql",
       "integrity_sha256": "0105b08c5c56a5ec9318fcbce3328a69a27ce1ced3e97dee1f701da3228e6788",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "migration",
+      "uri": "repo://services/integration/migrations/0009_enforce_identity_child_scope.sql",
+      "integrity_sha256": "7c2271abcd533951f11f01f0fa2b95dbf0a751e8cbfd908d87e744f8d9d89dc2",
       "classification": "NO_PATIENT_DATA"
     }
   ],
@@ -65,7 +71,7 @@
     "PostgresIdentityDomainRepository persistent identity adapter",
     "StaffIdentityPolicyPrincipalResolver session revocation and optional MFA policy"
   ],
-  "risk_and_fallback": "Audit failure rolls back identity mutations. Missing database, audit, verified OIDC identity, encryption key or required confirmed MFA fails closed. Until independent review and owner acceptance, do not merge to delivery or push the delivery branch.",
+  "risk_and_fallback": "Audit failure rolls back identity mutations. Missing database, audit, verified OIDC identity, registered server session, encryption key or required confirmed MFA fails closed. MFA enforcement remains off by default under owner Option C; confirmed enrollment is not a per-login IdP MFA proof and production policy expansion remains out of scope. Until independent re-review and owner acceptance, do not merge to delivery or push the delivery branch.",
   "handoff": {
     "next_agents": ["verification-release"],
     "acceptance_conditions": [
@@ -90,5 +96,5 @@
     "approval_principal_ref": "construction://principals/project_owner@ai-clinic-os",
     "separation_status": "AWAITING_INDEPENDENT_REVIEW"
   },
-  "integrity_sha256": "680c1bf1fdf9ac8c634400a53e04a99d93a43647e2ec5ead0c7026e278c266b4"
+  "integrity_sha256": "117b580f15a8cdeaf19aaf036e86e6bcdfb82d6861c5a300d8ee2288bc350603"
 }
