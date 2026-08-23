@@ -50,6 +50,12 @@
       "uri": "repo://.agents/work-items/approvals/ACI-0108-owner-acceptance.json",
       "integrity_sha256": "d53ba93c10681daed1f864ecd2fe7f86bc7765dcbb5d2dc311a28268d53433ba",
       "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0108-delivery-merge-authorization.json",
+      "integrity_sha256": "2cc1ed9a0c362e4e35651e88b6e8789f714add152fc3fb4806a84531425e970a",
+      "classification": "NO_PATIENT_DATA"
     }
   ],
   "approval_plan": {
@@ -63,7 +69,7 @@
     ]
   },
   "claim_status": "IMPLEMENTED_CANDIDATE",
-  "summary": "ACI-0108 accepted infrastructure slice: verified OIDC invitation onboarding, persistent server-owned identity records, transactional identity lifecycle plus audit, fail-closed OIDC sid/jti session registration and revocation on the PrincipalResolver seam, encrypted TOTP infrastructure, and server-only MFA enforcement configuration. Manus second-round local read-only review concluded PASS and the project owner explicitly accepted the validated candidate. Delivery merge and remote push remain separately unauthorized.",
+  "summary": "ACI-0108 completed on the local delivery branch: verified OIDC invitation onboarding, persistent server-owned identity records, transactional identity lifecycle plus audit, fail-closed OIDC sid/jti session registration and revocation on the PrincipalResolver seam, encrypted TOTP infrastructure, and server-only MFA enforcement configuration. Manus second-round review concluded PASS, the project owner accepted the candidate, and the branch was merged locally with --no-ff at ef8816a. Remote push remains unauthorized.",
   "artifacts": [
     {
       "kind": "migration",
@@ -83,13 +89,13 @@
     "PostgresIdentityDomainRepository persistent identity adapter",
     "StaffIdentityPolicyPrincipalResolver session revocation and optional MFA policy"
   ],
-  "risk_and_fallback": "Audit failure rolls back identity mutations. Missing database, audit, verified OIDC identity, registered server session, encryption key or required confirmed MFA fails closed. MFA enforcement remains off by default under owner Option C; confirmed enrollment is not a per-login IdP MFA proof and production policy expansion remains out of scope. Independent review and owner acceptance passed, but delivery merge and remote push remain separate actions requiring explicit authorization.",
+  "risk_and_fallback": "Audit failure rolls back identity mutations. Missing database, audit, verified OIDC identity, registered server session, encryption key or required confirmed MFA fails closed. MFA enforcement remains off by default under owner Option C; confirmed enrollment is not a per-login IdP MFA proof and production policy expansion remains out of scope. Local delivery merge is complete; remote push, production deployment and production-readiness claims remain unauthorized.",
   "handoff": {
     "next_agents": ["verification-release"],
     "acceptance_conditions": [
-      "Project owner separately authorizes delivery merge before mutating the delivery branch"
+      "Project owner separately authorizes remote push before publishing the local delivery branch"
     ],
-    "blocked_by": ["DELIVERY_MERGE_AND_PUSH_NOT_AUTHORIZED"]
+    "blocked_by": ["REMOTE_PUSH_NOT_AUTHORIZED"]
   },
   "approval_status": {
     "state": "GRANTED",
@@ -102,6 +108,10 @@
       {
         "uri": "repo://.agents/work-items/approvals/ACI-0108-owner-acceptance.json",
         "integrity_sha256": "d53ba93c10681daed1f864ecd2fe7f86bc7765dcbb5d2dc311a28268d53433ba"
+      },
+      {
+        "uri": "repo://.agents/work-items/approvals/ACI-0108-delivery-merge-authorization.json",
+        "integrity_sha256": "2cc1ed9a0c362e4e35651e88b6e8789f714add152fc3fb4806a84531425e970a"
       }
     ]
   },
@@ -111,5 +121,5 @@
     "approval_principal_ref": "construction://principals/project_owner@ai-clinic-os",
     "separation_status": "RUNTIME_VERIFIED_SEPARATE"
   },
-  "integrity_sha256": "73f70fc8cb29b69faba57d6286aa2a91e13f0e0d91e4c44cfb6d7c72ea958ee2"
+  "integrity_sha256": "5839530a1b9a64d2848f35b73f41ac2ed6d4eff91fa536c462ba7edb6b9debc6"
 }

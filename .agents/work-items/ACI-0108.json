@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0108",
   "title": "ACI-0108 Staff invite lifecycle, TOTP MFA infrastructure and session revocation",
   "construction_phase": "INTEGRATION",
-  "status": "ACCEPTED",
+  "status": "DONE",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -60,7 +60,7 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0108.json",
-    "integrity_sha256": "bad9dc34bdf4897e7282a851c9468eba1e2d2846edaf49833876c9b36ecec9de"
+    "integrity_sha256": "eaddc3e0e1e66daef7f786c4312a26d28c1e7af660fa6bfd6fe6d63b7dd7515d"
   },
   "validation_report_ref": {
     "uri": "repo://.agents/work-items/validation-reports/ACI-0108-candidate-validation.json",
@@ -69,7 +69,7 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "implementation_authorized": true,
   "independent_review_required": true,
-  "completion_rule": "OWNER ACCEPTED on 2026-08-23 after independent PASS; delivery merge and remote push remain separately unauthorized",
+  "completion_rule": "CLOSED LOCALLY: independent PASS and owner acceptance recorded; merged --no-ff into delivery/dlv00-clean-baseline at ef8816af2f525ea3dd4ad6588039dec8707846a0; remote push remains unauthorized",
   "dependencies": ["ACI-0107"],
-  "integrity_sha256": "387d2095cc341a0a980f73075102d9ec011cba44ec42e69e6dc0168c620e5fa7"
+  "integrity_sha256": "d35a43b21d05941fcb3aa16c16bea11a5f865106de136e855aeb1e5fb26df528"
 }

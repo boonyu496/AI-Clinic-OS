@@ -1003,3 +1003,15 @@
 - **阻塞或剩余风险**：delivery 本地合入与远程推送尚未获单独授权；真实 OIDC 浏览器 E2E、生产 IdP/密钥管理、生产审计网络/部署、每次登录 MFA 证明、认证失败审计完整性和 Medplum/ERPNext 端到端联调仍未验证。证据等级保持 `TESTED` + PostgreSQL 边界 `INTEGRATION-VERIFIED`，不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
 - **下一步明确动作**：等待所有者明确授权本地 `--no-ff` 合入 delivery；如需推送远程，另行明确授权。未授权前保持当前特性分支。
 - **建议技能**：`karpathy-guidelines`；发布动作继续遵循仓库治理与非破坏性 Git 纪律。
+
+## 2026-08-23 18:17 GMT+8｜ACI-0108 本地合入 delivery，准备进入下一 P0 工作包
+
+- **状态**：`DONE_LOCAL_DELIVERY / REMOTE_PUSH_NOT_AUTHORIZED`；delivery 本地合并提交 `ef8816af2f525ea3dd4ad6588039dec8707846a0`，父提交为原 delivery `3d3d42f` 与已验收候选 `d69a4c3`。远程未推送。
+- **任务目标**：按所有者“继续下一步”完成此前明确的本地 `--no-ff` delivery 合入，并确认下一 P0 代码入口。
+- **完成结果**：切换到 `delivery/dlv00-clean-baseline` 并以 `--no-ff` 合入 `aci-0108-invite-mfa-session-revocation`；新增本地合入授权记录 `.agents/work-items/approvals/ACI-0108-delivery-merge-authorization.json`，更新 ACI-0108 工项、AgentOutput、handoff 与索引为 `DONE`。下一队列项为 ACI-0109；面向医生的临床主流程从 ACI-0112 Patient 搜索/建档和 ACI-0113 Quick Visit 开始。
+- **变更文件**：本次合并包含已验收 ACI-0108 应用与治理树；合并后治理更新涉及 delivery merge 授权记录、ACI-0108 工项/AgentOutput/handoff/索引及 `AI-HANDOFF.md`；临时快照覆盖。
+- **实际检查及结果**：合并树运行 `corepack pnpm verify` 全部 EXIT 0：治理三项 PASS、production dependency audit 无 high+、format/lint/typecheck/build 全绿、Integration 212 passed/11 skipped、doctor-web 16/16。11 个 skip 为需要 `TEST_DATABASE_URL` 的真实 PostgreSQL 测试；其 Manus 独立复审 11/11 与迁移 0001—0009 实证已登记，不能把本次 skip 误报为复跑通过。
+- **数据归属/权限/审计/临床安全影响**：合入内容保持 Integration 身份数据作用域与审计 fail-closed；Medplum/FHIR 和 ERPNext/Marley 所有权不变；护士/AI 无临床签署或确认能力；无真实数据、密钥或凭据处理。
+- **阻塞或剩余风险**：远程推送未授权；ACI-0108 仍非 E2E/生产就绪。临床 P0 主流程前尚有 ACI-0109 授权路由骨架、ACI-0110 字体偏好深模块和 ACI-0111 登录/患者搜索可访问性收口；随后进入 ACI-0112/0113。
+- **下一步明确动作**：从本地 delivery 新建 ACI-0109 独立分支，读取相关授权契约/测试后以负向测试先行实现四类内部路由骨架；不等待远程推送即可本地开始。
+- **建议技能**：`tdd`、`karpathy-guidelines`、`codebase-design`。

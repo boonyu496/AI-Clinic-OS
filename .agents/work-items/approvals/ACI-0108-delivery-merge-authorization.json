@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0108",
+  "scope": "Local no-ff merge of the accepted ACI-0108 branch into delivery/dlv00-clean-baseline",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-08-23",
+  "decision": "AUTHORIZED_LOCAL_NO_FF_MERGE_NO_PUSH",
+  "owner_ruling_quote": "继续下一步，什么时候才开始执行P0代码任务？",
+  "accepted_candidate_commit": "d69a4c314763614aa3915fffc2dca6d40ee8efd8",
+  "delivery_base_before_merge": "3d3d42f286f5c9e06a8da5cd9cda16da525fb001",
+  "resulting_merge_commit": "ef8816af2f525ea3dd4ad6588039dec8707846a0",
+  "boundaries": [
+    "Authorization follows the immediately preceding stated next step: local --no-ff merge into delivery",
+    "Remote push was explicitly described as a separate action and remains unauthorized",
+    "No production deployment, real-data migration, E2E verification or production-readiness claim is authorized",
+    "Next P0 work item must start from the verified local delivery merge tree"
+  ],
+  "integrity_sha256": "35e03136a34f937259cfd61d2556d7fd4db96e6c78a25b958dff3ba28e95c447"
+}
