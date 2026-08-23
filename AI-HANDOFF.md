@@ -1016,6 +1016,18 @@
 - **下一步明确动作**：从本地 delivery 新建 ACI-0109 独立分支，读取相关授权契约/测试后以负向测试先行实现四类内部路由骨架；不等待远程推送即可本地开始。
 - **建议技能**：`tdd`、`karpathy-guidelines`、`codebase-design`。
 
+## 2026-08-23 19:08 GMT+8｜ACI-0109 Manus 首轮发现已最小修复，等待第二轮发送确认
+
+- **状态**：`AWAITING_VALIDATION / CORRECTED_CANDIDATE_READY_FOR_SECOND_REVIEW`；分支 `aci-0109-internal-route-authorization`，固定修复提交 `6ea0f8a8478f23cffb0a6a17f9f74d1cf22abea7`，未推送、未合入 delivery。证据等级仍为 `IMPLEMENTED + TESTED`，不是 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- **任务目标**：按所有者确认把 ACI-0109 原应用提交 `226caaa` 与治理 HEAD `45057c1` 发送给 Manus 做严格本地只读复审，并对真实发现做最小、可回归修复。
+- **完成结果**：Manus 结论 `CHANGES_REQUIRED`，HIGH/MEDIUM 均无发现，仅 LOW `L-01`：普通对象直接索引会让 `__proto__`、`constructor`、`toString` 经原型链绕过未知 workspace 的稳定 404；Manus确认未产生越权或数据泄露。已先补测试复现三个 403 红灯，再以 `Object.hasOwn` 强化 own-key 白名单，四个未知值均稳定 404、无 data、resolver 未调用；修复提交为 `6ea0f8a`。第一轮证据摘录已登记，工项继续保持 `AWAITING_VALIDATION`，未自行签发 PASS。
+- **变更文件**：应用修复 `services/integration/src/routes/internal-workspaces.ts`、`services/integration/src/app.internal-workspaces.test.ts`；治理更新 `.agents/work-items/evidence/ACI-0109-manus-review1.md`、`.agents/work-items/ACI-0109.json`、`.agents/work-items/agent-outputs/ACI-0109.json`、`.agents/work-items/handoffs/ACI-0109.md`、`AI-HANDOFF.md`；相关文件哈希与自哈希已重算。
+- **实际检查及结果**：修复前定向执行为 3 failed（预期 404、实际 403）；修复后 integration 37 files passed + 1 skipped、227 passed + 11 skipped。全量门禁：`format:check`、lint、typecheck、build、doctor-web 16/16、三项治理校验、dependency audit 均 EXIT 0；`git diff --check` 通过。11 个 skip 仍是需 `TEST_DATABASE_URL` 的既有 PostgreSQL 条件测试，本项无数据库/迁移变更。
+- **数据归属/权限/审计/临床安全影响**：修复只收紧路由白名单，不新增数据、迁移、依赖或权限；Medplum/FHIR、ERPNext/Marley 与 Integration 身份数据归属不变。平台管理员继续 fail-closed，clinic 角色继续由可信 principal 与中央授权决定；未知原型键在任何 resolver/授权调用前拒绝。护士/AI 仍不能签署或确认临床记录；未读取 `.env`、凭据或真实员工/患者数据。
+- **阻塞或剩余风险**：固定修复提交尚未由 `manus.independent-review` 第二轮复审，项目所有者尚未验收，因此禁止合入或推送。真实 platform-admin identity、浏览器/真实 OIDC E2E、生产审计与部署未验证。
+- **下一步明确动作**：项目所有者确认后，把固定修复提交 `6ea0f8a8478f23cffb0a6a17f9f74d1cf22abea7` 与本轮治理 HEAD 发送给 Manus 做第二轮本地只读复审；仅在 PASS 后生成 validation report 并请求所有者验收。
+- **建议技能**：`computer-use`（Manus 第二轮复审）、`tdd`、`karpathy-guidelines`。
+
 ## 2026-08-23 18:38 GMT+8｜ACI-0109 P0 内部工作台授权壳候选完成
 
 - **状态**：`AWAITING_VALIDATION`；分支 `aci-0109-internal-route-authorization`，固定实现候选 `226caaaf386e0c411802a4572a0c875c0d62dc24`，未推送、未合入 delivery。证据等级 `IMPLEMENTED + TESTED`，不是 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
@@ -1039,3 +1051,14 @@
 - **阻塞或剩余风险**：所有者需裁决平台管理员骨架策略。推荐本轮只让 `/platform-admin` 保持显式 fail-closed 未配置壳，不新增平台角色；先完成诊所管理员、医生、护士三个受保护壳和四类路由的伪造 header/跨诊所/停用成员/资格缺失负向测试。另一方案是本轮扩展独立 `PLATFORM_ADMIN` principal/scope 模型，但会扩大身份与 tenant 安全范围。
 - **下一步明确动作**：所有者选择推荐的“平台管理员 fail-closed 壳”或批准扩展独立平台身份模型；确认后按 TDD 单个负向行为逐项 RED→GREEN。
 - **建议技能**：`tdd`、`karpathy-guidelines`、`codebase-design`。
+
+## 2026-08-23 19:09 GMT+8｜ACI-0109 最新快照纠正（末尾记录）
+
+- **状态**：`AWAITING_VALIDATION / CORRECTED_CANDIDATE_READY_FOR_SECOND_REVIEW`；固定应用修复 `6ea0f8a8478f23cffb0a6a17f9f74d1cf22abea7`，未合入、未推送；证据等级 `IMPLEMENTED + TESTED`。
+- **任务目标与完成结果**：Manus 首轮只读复审原候选 `226caaa`/治理 `45057c1` 后给出 `CHANGES_REQUIRED`，仅 LOW L-01 原型链白名单缺口；已用 `Object.hasOwn` 和 `__proto__`、`constructor`、`toString` HTTP 回归完成最小 TDD 修复。完整细节见上一条 19:08 记录及 `.agents/work-items/evidence/ACI-0109-manus-review1.md`。
+- **变更文件**：应用修复两文件；ACI-0109 WorkItem、AgentOutput、handoff、Manus 证据摘录及本长期交接；临时快照覆盖。
+- **实际检查及结果**：RED 为 3 failed（403≠404）；GREEN 后 Integration 227 passed + 11 skipped，doctor-web 16/16，format/lint/typecheck/build、治理三项、依赖审计与 `git diff --check` 均通过。
+- **数据归属/权限/审计/临床安全影响**：仅收紧路由 own-key 白名单；无数据库、迁移、患者/业务数据或权限扩张。platform-admin 继续 fail-closed，护士/AI 不能确认或签署临床记录。
+- **阻塞或剩余风险**：第二轮 Manus PASS 与所有者验收尚未完成；不得合入或推送，也不得声明 Integration/E2E/生产就绪。
+- **下一步明确动作**：所有者确认后发送固定修复提交与当前治理 HEAD 给 Manus 做第二轮本地只读复审。
+- **建议技能**：`computer-use`、`tdd`、`karpathy-guidelines`。

@@ -43,6 +43,7 @@
     "clinic-admin、doctor、nurse 只允许同范围匹配的有效角色和成员关系",
     "doctor 额外要求同范围有效 PHYSICIAN 资格",
     "伪造 role header 不改变授权决定",
+    "普通未知值及 JavaScript 原型键均稳定返回 404 且不调用 principal resolver",
     "拒绝/未配置返回含 correlationId 的稳定结构化错误且无 workspace data",
     "新增与既有测试、格式、lint、typecheck、build 和治理门禁全绿"
   ],
@@ -59,12 +60,12 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0109.json",
-    "integrity_sha256": "598a7ce9375bc647de0352f99307e832ca560b553ffefabefe425069766c50c9"
+    "integrity_sha256": "f1edd5434549dff3e5bacdc94b452cbcb1ab9dec0915e01c52b1360509d211fb"
   },
   "approval_principal": "project_owner@ai-clinic-os",
   "implementation_authorized": true,
   "independent_review_required": true,
   "completion_rule": "Independent PASS and project-owner acceptance are required before delivery merge; remote push requires separate authorization",
   "dependencies": ["ACI-0108"],
-  "integrity_sha256": "784c6c71538f4ceb98eed507db422f310c40a75aca4e94f35b923e71edcd8172"
+  "integrity_sha256": "06cd7ca5bb4476e434d9ae2379cd8ac01a9576baef35fcc608af7a5d25e3a82e"
 }
