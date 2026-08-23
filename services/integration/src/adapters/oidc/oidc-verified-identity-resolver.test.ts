@@ -137,6 +137,28 @@ describe("OidcVerifiedIdentityResolver", () => {
     expect(result.authenticationStrength).toBe("oidc_jwt_bearer");
   });
 
+  it("uses the OIDC sid claim ahead of jti for the server session key", async () => {
+    const { publicJwk, privateKey } = rsaKeyPair();
+    const provider = stubFetch({ jwksKeys: [publicJwk] });
+    const resolver = new OidcVerifiedIdentityResolver(
+      resolverOptions({ fetchImpl: provider.fetchImpl as typeof fetch }),
+    );
+    const token = signToken(
+      { alg: "RS256", kid: "test-rsa-key" },
+      { ...validClaims, sid: "oidc-login-session" },
+      privateKey,
+    );
+
+    const result = await resolver.resolveVerifiedIdentity({
+      headers: { authorization: "Bearer " + token },
+    });
+
+    expect(result).toMatchObject({
+      authenticationState: "AUTHENTICATED",
+      sessionId: "oidc-login-session",
+    });
+  });
+
   it("verifies a valid ES256 bearer token with a raw signature", async () => {
     const { publicJwk, privateKey } = ecKeyPair();
     const provider = stubFetch({ jwksKeys: [publicJwk] });

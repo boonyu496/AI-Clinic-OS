@@ -42,4 +42,4 @@
 >
 > > | ACI-0107 | DONE | 受控工单状态：DONE（2026-08-23 收口）。 |
 >
-> > | ACI-0108 | READY_FOR_IMPLEMENTATION | 受控工单状态：READY_FOR_IMPLEMENTATION。 |
+> > | ACI-0108 | AWAITING_VALIDATION | 实现候选与本地证据已完成，等待独立审查和项目所有者验收。 |

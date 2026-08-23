@@ -17,6 +17,8 @@ export class FixedDevelopmentPrincipalResolver implements PrincipalResolver {
 
     return {
       id: this.clinicianId,
+      authenticationIssuer: "development-fixed",
+      authenticationSessionId: `development-fixed:${this.clinicianId}`,
       roleAssignments: [{ role: "DOCTOR", ...scope, active: true }],
       clinicMemberships: [{ ...scope, active: true }],
       clinicalQualifications: [{ type: "PHYSICIAN", ...scope, active: true }],

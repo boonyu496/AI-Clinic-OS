@@ -1,0 +1,94 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "a8a06262-d78a-4a10-b724-a77fd34cebbc",
+  "work_item_id": "ACI-0108",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "iam-audit",
+  "consumer": ["orchestrator", "verification-release"],
+  "correlation_id": "2b1a54a9-afe0-4b5a-92f4-da27bec9990b",
+  "causation_id": "300486b5-0439-4ad5-8e12-716e46415b8d",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/approvals/ACI-0108-identity-model-option-a.json",
+        "integrity_sha256": "4d0cfeecf3d1dc7782f19538e80bf48ebcd4239489c8b12f1cf7c97f314041d5",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "5786ace7f36f42bc954dd7e316fc0a044717472cba28cc9575cb9894e1bdc272"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0108.json",
+      "integrity_sha256": "8b2f935675c58ac0b9d0c2ccb0410588bfd11be7b84a52983974ba0cac47407a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_record",
+      "uri": "repo://.agents/work-items/approvals/ACI-0108-identity-model-option-a.json",
+      "integrity_sha256": "4d0cfeecf3d1dc7782f19538e80bf48ebcd4239489c8b12f1cf7c97f314041d5",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate": "INDEPENDENT_REVIEW_AND_OWNER_ACCEPTANCE",
+        "status": "PENDING"
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0108 implemented candidate: verified OIDC invitation onboarding, persistent server-owned identity records, transactional identity lifecycle plus audit, OIDC sid/jti-bound session revocation on the PrincipalResolver seam, encrypted TOTP infrastructure, and server-only MFA enforcement configuration. Real isolated PostgreSQL migration and repository tests pass; independent review and owner acceptance remain pending.",
+  "artifacts": [
+    {
+      "kind": "migration",
+      "uri": "repo://services/integration/migrations/0008_create_staff_identity_lifecycle.sql",
+      "integrity_sha256": "0105b08c5c56a5ec9318fcbce3328a69a27ce1ced3e97dee1f701da3228e6788",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "StaffIdentityLifecycleRepository atomic command interface",
+    "PostgresIdentityDomainRepository persistent identity adapter",
+    "StaffIdentityPolicyPrincipalResolver session revocation and optional MFA policy"
+  ],
+  "risk_and_fallback": "Audit failure rolls back identity mutations. Missing database, audit, verified OIDC identity, encryption key or required confirmed MFA fails closed. Until independent review and owner acceptance, do not merge to delivery or push the delivery branch.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "Independent review concludes PASS on the committed candidate SHA",
+      "Project owner accepts the reviewed candidate before delivery merge"
+    ],
+    "blocked_by": []
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": true,
+    "gate_receipts": [
+      {
+        "uri": "repo://.agents/work-items/approvals/ACI-0108-identity-model-option-a.json",
+        "integrity_sha256": "4d0cfeecf3d1dc7782f19538e80bf48ebcd4239489c8b12f1cf7c97f314041d5"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": "construction://principals/codex.primary",
+    "validation_principal_ref": "construction://principals/manus.independent-review",
+    "approval_principal_ref": "construction://principals/project_owner@ai-clinic-os",
+    "separation_status": "AWAITING_INDEPENDENT_REVIEW"
+  },
+  "integrity_sha256": "680c1bf1fdf9ac8c634400a53e04a99d93a43647e2ec5ead0c7026e278c266b4"
+}

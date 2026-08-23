@@ -16,8 +16,11 @@ import {
 import { LocalDrugCatalogProvider } from "./database/local-drug-catalog-provider.js";
 import { LocalInventoryStatusProvider } from "./database/local-inventory-status-provider.js";
 import { PostgresWorkspaceAccessAuditRepository } from "./database/workspace-access-audit-repository.js";
+import { PostgresIdentityDomainRepository } from "./database/identity-domain-repository.js";
+import { PostgresStaffIdentityLifecycleRepository } from "./database/staff-identity-lifecycle-repository.js";
 import { AuditedPrincipalResolver } from "./adapters/construction/audited-principal-resolver.js";
-import { createProductionPrincipalResolver } from "./adapters/construction/production-principal-resolver-construction.js";
+import { StaffIdentityPolicyPrincipalResolver } from "./adapters/construction/staff-identity-policy-principal-resolver.js";
+import { createProductionIdentityRuntime } from "./adapters/construction/production-principal-resolver-construction.js";
 import { selectRuntimeResolver } from "./runtime-resolver-selection.js";
 
 const environment = parseEnvironment(process.env);
@@ -44,6 +47,12 @@ const databaseDependencies = environment.DATABASE_URL
 // 只要数据库可用就装配，使认证事件始终可审计。
 const workspaceAccessAuditRepository = databaseDependencies
   ? new PostgresWorkspaceAccessAuditRepository(databaseDependencies.database)
+  : undefined;
+const staffIdentityRepository = databaseDependencies
+  ? new PostgresStaffIdentityLifecycleRepository(databaseDependencies.database)
+  : undefined;
+const productionIdentityDomainRepository = databaseDependencies
+  ? new PostgresIdentityDomainRepository(databaseDependencies.database)
   : undefined;
 
 const constructionNoteDependencies =
@@ -98,10 +107,18 @@ const aiDraftDependencies =
 
 const billingProvider = new UnconfiguredBillingProvider();
 
-// Persistent identity domain repository lands with the identity store work
-// item; until then production_verified stays fail-closed at the selection
-// layer even when OIDC configuration is present.
-const productionIdentityDomainRepository = undefined;
+const productionIdentityRuntime =
+  environment.OIDC_ISSUER &&
+  environment.OIDC_AUDIENCE &&
+  productionIdentityDomainRepository
+    ? createProductionIdentityRuntime({
+        oidc: {
+          issuer: environment.OIDC_ISSUER,
+          audience: environment.OIDC_AUDIENCE,
+        },
+        identityDomainRepository: productionIdentityDomainRepository,
+      })
+    : undefined;
 
 const runtimeSelection = selectRuntimeResolver({
   environment,
@@ -111,28 +128,31 @@ const runtimeSelection = selectRuntimeResolver({
     }
     return constructionNoteDependencies.principalResolver;
   },
-  ...(environment.OIDC_ISSUER &&
-  environment.OIDC_AUDIENCE &&
-  productionIdentityDomainRepository
+  ...(productionIdentityRuntime
     ? {
-        productionResolverFactory: ({ oidcIssuer, oidcAudience }) =>
-          createProductionPrincipalResolver({
-            oidc: { issuer: oidcIssuer, audience: oidcAudience },
-            identityDomainRepository: productionIdentityDomainRepository,
-          }),
+        productionResolverFactory: () =>
+          productionIdentityRuntime.principalResolver,
       }
     : {}),
 });
 
 // 认证成功必须写入审计：组合根用审计装饰器包装运行时解析器；
 // 审计仓储不可用时生产受保护流量保持 fail-closed（不就绪）。
-const principalResolver =
-  runtimeSelection.principalResolver && workspaceAccessAuditRepository
-    ? new AuditedPrincipalResolver(
+const staffPolicyPrincipalResolver =
+  runtimeSelection.principalResolver && staffIdentityRepository
+    ? new StaffIdentityPolicyPrincipalResolver(
         runtimeSelection.principalResolver,
-        workspaceAccessAuditRepository,
+        staffIdentityRepository,
+        { mfaEnforcementEnabled: environment.MFA_ENFORCEMENT_ENABLED },
       )
     : runtimeSelection.principalResolver;
+const principalResolver =
+  staffPolicyPrincipalResolver && workspaceAccessAuditRepository
+    ? new AuditedPrincipalResolver(
+        staffPolicyPrincipalResolver,
+        workspaceAccessAuditRepository,
+      )
+    : staffPolicyPrincipalResolver;
 
 const app = buildApp({
   logger: true,
@@ -140,11 +160,22 @@ const app = buildApp({
   runtimeResolverMode: runtimeSelection.mode,
   protectedTrafficReady:
     runtimeSelection.protectedTrafficReady &&
-    Boolean(workspaceAccessAuditRepository),
+    Boolean(workspaceAccessAuditRepository) &&
+    Boolean(staffIdentityRepository),
   billingProvider,
   clinicProfileReadPort: new UnconfiguredClinicProfileReadPort(),
   workspaceCapabilityScopeReader: new ImplicitWorkspaceCapabilityScopeReader(),
   ...(principalResolver ? { principalResolver } : {}),
+  ...(productionIdentityRuntime
+    ? {
+        verifiedIdentityResolver:
+          productionIdentityRuntime.verifiedIdentityResolver,
+      }
+    : {}),
+  ...(staffIdentityRepository ? { staffIdentityRepository } : {}),
+  ...(environment.MFA_ENCRYPTION_KEY_HEX
+    ? { mfaEncryptionKeyHex: environment.MFA_ENCRYPTION_KEY_HEX }
+    : {}),
   ...(workspaceAccessAuditRepository ? { workspaceAccessAuditRepository } : {}),
   ...(constructionNoteDependencies
     ? {

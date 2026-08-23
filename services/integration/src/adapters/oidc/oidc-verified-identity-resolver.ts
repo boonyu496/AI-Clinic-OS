@@ -42,6 +42,7 @@ interface JwtClaims {
   exp?: unknown;
   iat?: unknown;
   nbf?: unknown;
+  sid?: unknown;
   jti?: unknown;
 }
 
@@ -319,13 +320,15 @@ export class OidcVerifiedIdentityResolver implements VerifiedIdentityResolver {
       typeof claims.iat === "number"
         ? new Date(Math.min(claims.iat * 1000, now.getTime()))
         : now;
-    const sessionId =
-      typeof claims.jti === "string" && claims.jti.trim().length > 0
-        ? boundedText(claims.jti.trim(), MAX_SESSION_ID_LENGTH)
-        : boundedText(
-            createHash("sha256").update(token).digest("hex"),
-            MAX_SESSION_ID_LENGTH,
-          );
+    const oidcSessionClaim =
+      typeof claims.sid === "string" && claims.sid.trim().length > 0
+        ? claims.sid.trim()
+        : typeof claims.jti === "string" && claims.jti.trim().length > 0
+          ? claims.jti.trim()
+          : undefined;
+    const sessionId = oidcSessionClaim
+      ? boundedText(oidcSessionClaim, MAX_SESSION_ID_LENGTH)
+      : createHash("sha256").update(token).digest("hex");
 
     const identity: VerifiedIdentity = {
       authenticationState: "AUTHENTICATED",

@@ -34,6 +34,7 @@ function auditRepository(): WorkspaceAccessAuditRepository {
   return {
     recordPatientHistoryRead: vi.fn().mockResolvedValue(undefined),
     recordAuthenticationEvent: vi.fn().mockResolvedValue(undefined),
+    recordIdentityLifecycleEvent: vi.fn().mockResolvedValue(undefined),
   };
 }
 
@@ -97,6 +98,7 @@ describe("authentication audit on protected traffic", () => {
       recordAuthenticationEvent: vi
         .fn()
         .mockRejectedValue(new Error("audit storage unavailable")),
+      recordIdentityLifecycleEvent: vi.fn().mockResolvedValue(undefined),
     };
     const app = buildApp({
       clinicalGateway,

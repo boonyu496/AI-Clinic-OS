@@ -902,3 +902,32 @@
 - 阻塞或剩余风险：无新增；遗留边界同前（持久身份域仓储缺失、认证失败审计在 ACI-0108）。
 - 下一步明确动作：领取 ACI-0108（邀请/员工账户生命周期 + MFA + 会话撤销），实施前先获所有者 MFA 策略确认（其人类门禁）。
 - 建议技能：codebase-design。
+## 交接记录：ACI-0107c 登录审计与审计失败关闭（独立实现 + 自审）
+
+- **更新时间与状态**：2026-08-23 15:25（Asia/Shanghai），实现完成，自审门禁全绿，未提交（留待项目所有者审查/提交）。
+- **任务目标**：交付计划队列第 11 节 ACI-0107c——认证/登录事件写入审计并携带 correlation_id；审计写入失败时 fail-closed 拒绝认证/受保护访问且错误对用户可见；复用既有审计端口与 PostgresWorkspaceAccessAuditRepository 模式。
+- **完成结果**：
+  - 登录审计：`AuditedPrincipalResolver`（ACI-0107b 已有）在每次受保护请求解析主体后按生效角色写 `AUTHENTICATION_SUCCEEDED` 审计，携带请求 correlation_id；组合根接线已在 server.ts 生效。本轮新增身份生命周期审计事件类型（STAFF_INVITATION_ISSUED/ACCEPTED、MFA_TOTP_ENROLLMENT_STARTED/CONFIRMED、SESSION_ISSUED/REVOKED），复用同一 `authentication_audit_event` 表与端口方法 `recordIdentityLifecycleEvent`，不发明平行审计通道。
+  - Fail-closed：审计仓储未配置 → 503 `AUDIT_WRITE_UNAVAILABLE`；审计写入抛错 → 503 `AUDIT_WRITE_FAILED`（retryable=true），结构化错误含 correlationId，对用户可见，不降级为可忽略提示。既有登录审计 fail-closed 测试保持通过。
+  - 附带落地 ACI-0108 域层与路由（staff-identity-lifecycle 纯函数 + /v1/staff-identity/* 路由），因迁移 0008 与端口文件已存在于工作树，为使 ACI-0107c 的审计事件有真实调用面而完成最小垂直接线；授权动作目录新增 5 个 STAFF_IDENTITY 动作（邀请创建仅 CLINIC_ADMIN）。
+- **变更文件**（均在允许路径内）：
+  - 新增：`services/integration/src/domain/staff-identity-lifecycle.ts` 及其测试、`src/routes/staff-identity.ts` 及其测试、`src/database/staff-identity-lifecycle-repository.ts`、`src/ports/staff-identity-lifecycle-repository.ts`、迁移 `0008_create_staff_identity_lifecycle.sql`（本轮前已存在，本轮补齐代码侧）。
+  - 修改：`domain/authorization-actions.ts`（+5 动作）、`ports/workspace-access-audit-repository.ts`（+IdentityLifecycleAuditInput 与端口方法）、`database/workspace-access-audit-repository.ts`（+recordIdentityLifecycleEvent）、`app.ts`（注册 staff-identity 路由并转发 now/mfaEncryptionKeyHex）、3 个既有测试夹具补齐新端口方法、`domain/authorization.test.ts` 目录清单更新（新增动作登记，非弱化断言）。
+- **实际执行的检查及结果**（全部 EXIT 0）：`corepack pnpm format:check`、`lint`、`typecheck`、`--filter @ai-clinic/integration test`（35 文件 199 用例全绿）、`validate:work-items`（PASS）、`validate:handoffs`（PASS）、`git diff --check`。未运行 build/verify 全量（本轮无前端变更，理由：范围限于 integration 服务）。
+- **数据归属/权限/审计/临床安全影响**：临床事实仍唯一源 Medplum/FHIR；本变更只涉第一方身份数据（staff_invitation/staff_session/staff_mfa_totp），带 tenant_id+clinic_id 作用域；令牌/TOTP 仅存哈希或 AES-256-GCM 密封材料，明文不落库不入日志；审计走既有 PostgresWorkspaceAccessAuditRepository 同一表与端口；无临床签署/处方/发药行为变化；AI 不产生任何正式医疗动作。
+- **阻塞或剩余风险**：Postgres 仓储新方法仅有单元级 mock 测试，未跑真实数据库集成（证据等级受限）；server.ts 生产接线依赖 MFA_ENCRYPTION_KEY 环境变量注入（.env.example 未在本轮更新）；ACI-0107c 变更未提交，工作树含其他在途资产，提交需所有者裁定。
+- **下一步明确动作**：项目所有者审查后提交本轮变更；如需闭环 ACI-0107c 验收，建议补一次真实 Postgres 的仓储集成验证后再提升证据等级。
+- **证据等级**：**TESTED**（vitest 单元+应用级集成测试全绿；非 INTEGRATION-VERIFIED，因未连真实 Medplum/ERPNext/Postgres）。
+- **建议技能**：下一会话继续使用仓库宪法遵守、Windows PowerShell 无 `$` 命令写法、corepack pnpm 验证命令映射。
+
+## 2026-08-23 15:35 GMT+8｜ACI-0108 在途实现接续审查暂停（身份模型待所有者裁决）
+
+- **状态**：`REVIEWED / CHANGES_REQUIRED / PAUSED_FOR_HUMAN_IDENTITY_POLICY_DECISION`；当前分支 `aci-0108-invite-mfa-session-revocation @ 81b1cada`，工作树保持 9 个已跟踪修改 + 7 个未跟踪文件，未提交、未推送。现有自动化证据为 `TESTED`，但 ACI-0108 验收未通过，不能标为 `INTEGRATION-VERIFIED` 或完成。
+- **任务目标**：接续 Ox Alpha，先核对交接/Git 基线，再审查并安全收尾 ACI-0108，计划补迁移 0007+0008 与 Postgres 仓储真实集成验证。
+- **完成结果**：确认提示词中的 ACI-0107c 状态已过时——ACI-0107c 已提交、验收并合入 delivery；当前未提交资产实际属于 ACI-0108。审查发现三项阻断：(1) 身份状态写入后才写审计，审计失败时数据库变更不会回滚，不满足 fail-closed；(2) 会话撤销只由独立 `/sessions/current` 端点检查，未进入所有受保护请求的 PrincipalResolver 链；(3) 邀请接受要求调用者已具备员工 principal，未入库的新员工无法通过该路径完成入职，且工单未裁决邀请如何绑定已验证 OIDC subject。当前自定义会话 token 还与 OIDC Bearer 使用同一 Authorization 语义，模型不明确。
+- **变更文件**：本轮仅追加 `AI-HANDOFF.md` 并覆盖 `C:\Temp\ai-clinic-os-handoff.md`；未修改应用代码、迁移、测试、依赖或配置，未覆盖既有在途资产。
+- **实际检查**：读取仓库/临时交接、AGENTS/交付计划第 11 节、ACI-0108 TaskRequest/工单/人类 MFA 门禁、RBAC/审计/测试基线、实现与测试；核对 Git 分支/HEAD/status/历史/远程链。`origin` 在本工作区为本机 `D:/chengxu/Clinic Management System`，该源仓库的 origin 才是 GitHub；未推送。执行 `corepack pnpm --filter @ai-clinic/integration test`（35 文件/199 用例 PASS）、`corepack pnpm typecheck`、`corepack pnpm lint`、`git diff --check`，均 EXIT 0。
+- **数据归属/权限/审计/临床安全影响**：未产生运行时变化。审查阻止了“返回 503 但身份写入已成功”的假 fail-closed，也未允许护士/AI 获得任何临床确认能力。Medplum/FHIR 与 ERPNext/Marley 所有权不变；未接触真实患者/员工数据或密钥。
+- **阻塞或剩余风险**：需项目所有者选择身份模型。推荐方案 A：邀请接受先验证 OIDC 身份但不要求既有员工授权，接受时在单一 Postgres 事务内建立/绑定 server-owned identity、角色/诊所关系并写审计；会话绑定 OIDC `jti/sid`，撤销检查装饰 PrincipalResolver，MFA 强制仍默认关闭且仅服务端配置。保守方案 B：按 TaskRequest fallback 仅提交迁移+domain+Postgres repository+测试为 `PARTIAL`，保持所有新路由和运行时接线关闭，另立后续策略工项。
+- **下一步明确动作**：所有者回复选择 A 或 B；选择 A 后先写失败测试覆盖审计回滚与“撤销后下一受保护请求拒绝”，再实现最小事务/解析器接线并跑真实 Postgres；选择 B 后只做隔离库与仓储验证并选择性提交安全核心，不提交路由接线。
+- **建议技能**：`karpathy-guidelines`、`tdd`、`codebase-design`。

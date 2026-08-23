@@ -41,6 +41,13 @@
       "integrity_sha256": "4605573e17afbfa8d86d63a965cf16dc0585aa402fed2883c3f93e5d0fc1ec61",
       "classification": "NO_PATIENT_DATA",
       "note": "Owner Option-C ruling: TOTP enrollment/verification and session revocation infrastructure only, enforcement off by default behind server-side configuration."
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/approvals/ACI-0108-identity-model-option-a.json",
+      "integrity_sha256": "4d0cfeecf3d1dc7782f19538e80bf48ebcd4239489c8b12f1cf7c97f314041d5",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner selected Option A: verified OIDC subject onboarding, transactional identity plus audit, and OIDC sid/jti-bound revocable sessions."
     }
   ],
   "approval_plan": {
@@ -51,6 +58,11 @@
         "gate": "MFA_POLICY_CONFIRMATION",
         "status": "SATISFIED",
         "record_ref": "repo://.agents/work-items/approvals/ACI-0108-mfa-policy-confirmation.json"
+      },
+      {
+        "gate": "IDENTITY_MODEL_CONFIRMATION",
+        "status": "SATISFIED",
+        "record_ref": "repo://.agents/work-items/approvals/ACI-0108-identity-model-option-a.json"
       }
     ]
   },
@@ -68,7 +80,19 @@
     "services/integration/src/database/**",
     "services/integration/src/ports/**",
     "services/integration/migrations/**",
-    ".agents/work-items/task-requests/ACI-0108.json"
+    "services/integration/src/app.ts",
+    "services/integration/src/config.ts",
+    "services/integration/src/config.test.ts",
+    "services/integration/src/server.ts",
+    ".env.example",
+    ".agents/work-items/task-requests/ACI-0108.json",
+    ".agents/work-items/ACI-0108.json",
+    ".agents/work-items/handoffs/ACI-0108.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/agent-outputs/ACI-0108.json",
+    ".agents/work-items/approvals/ACI-0108-identity-model-option-a.json",
+    ".agents/work-items/validation-reports/ACI-0108-candidate-validation.json",
+    "AI-HANDOFF.md"
   ],
   "forbidden_actions": [
     "禁止在前端或请求参数中提供 MFA 强制开关",
@@ -94,7 +118,7 @@
     }
   ],
   "expected_outputs": [
-    "Migration creating staff_invitation, staff_session and staff_mfa_totp tables with tenant/clinic scoping",
+    "Migration creating persistent identity, staff_invitation, OIDC-bound staff_session and staff_mfa_totp tables with tenant/clinic scoping",
     "Domain module for invite tokens, session issue/revoke and RFC 6238 TOTP with constant-time verification",
     "Postgres repository adapter and admin-guarded routes for invite create/accept, TOTP setup/confirm and session revoke",
     "Audit records for invitation issued/accepted, TOTP confirmed and session revoked, each carrying correlation_id",
@@ -109,5 +133,5 @@
     "All new tests pass and existing suites remain green; no secrets committed"
   ],
   "fallback": "If the full vertical slice cannot be completed in this round, land the migration plus domain/repository core with tests as PARTIAL, keep all new routes gated off until wiring completes, and record remaining work explicitly in the handoff.",
-  "integrity_sha256": "10376a67529fe79caed6eee9d724325668ad80448631fb8838337f2b49b37db4"
+  "integrity_sha256": "b394a966d06f49172d93eb1a1f4dd02d77e31baffe2ea47665b2150899439a9d"
 }

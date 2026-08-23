@@ -21,6 +21,8 @@ describe("FixedDevelopmentPrincipalResolver", () => {
       }),
     ).resolves.toEqual({
       id: "dev-doctor-1",
+      authenticationIssuer: "development-fixed",
+      authenticationSessionId: "development-fixed:dev-doctor-1",
       roleAssignments: [
         {
           role: "DOCTOR",
