@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0108",
+  "scope": "MFA policy human gate for ACI-0108 (invite/staff account lifecycle + MFA + session revocation)",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-08-23",
+  "decision": "APPROVED_OPTION_C_INFRASTRUCTURE_ONLY",
+  "owner_ruling_quote": "C：本轮仅落地 TOTP 绑定/验证与会话撤销基础设施，默认不强制（由配置开关控制），后续再决定强制范围",
+  "boundaries": [
+    "TOTP enrollment and verification plus server-side session revocation are delivered as infrastructure",
+    "MFA enforcement is OFF by default and controllable only by explicit server-side configuration; it MUST NOT be toggleable per-request or from the frontend",
+    "When enforcement is later enabled, staff without a confirmed TOTP enrollment MUST fail authentication closed",
+    "Session revocation MUST take effect on subsequent protected requests regardless of token validity"
+  ],
+  "integrity_sha256": "0c90e8689b5ae42d38470442951cba222e38d15640fc7bac1685d1ee9334485c"
+}

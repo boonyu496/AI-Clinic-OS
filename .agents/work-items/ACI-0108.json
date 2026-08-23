@@ -1,0 +1,62 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0108",
+  "title": "ACI-0108 Staff invite lifecycle, TOTP MFA infrastructure and session revocation",
+  "construction_phase": "INTEGRATION",
+  "status": "READY_FOR_IMPLEMENTATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "iam-audit",
+  "objective": "按所有者方案C裁决，交付员工身份生命周期基础设施：管理员签发一次性邀请与接受、服务端会话即时撤销、TOTP 绑定/验证（密钥 AES-256-GCM 加密存储），全部带 tenant/clinic 作用域与 correlation_id 审计；MFA 强制默认关闭，仅可经显式服务端配置开启。",
+  "non_goals": [
+    "本轮不强制启用 MFA（仅基础设施 + 服务端配置开关）",
+    "不建设患者端或任何 /patient 路由",
+    "不引入新的顶层服务或数据库",
+    "生产 IdP 租户接入与密钥管理"
+  ],
+  "allowed_paths": [
+    "services/integration/src/adapters/**",
+    "services/integration/src/routes/**",
+    "services/integration/src/domain/**",
+    "services/integration/src/database/**",
+    "services/integration/src/ports/**",
+    "services/integration/migrations/**",
+    ".agents/work-items/task-requests/ACI-0108.json"
+  ],
+  "forbidden_actions": [
+    "在前端或请求参数中提供 MFA 强制开关",
+    "明文存储 TOTP 共享密钥或会话令牌",
+    "绕过既有 authorization service 直接放行",
+    "在审计写入不可用时放行高风险身份动作",
+    "未经所有者批准直接推送交付分支"
+  ],
+  "acceptance_criteria": [
+    "Admin can issue a single-use staff invitation; acceptance expires and cannot be replayed",
+    "Revoked sessions are rejected on the next protected request even with a valid bearer token",
+    "TOTP secrets are encrypted at rest and verified with constant-time comparison and bounded clock drift",
+    "MFA enforcement is off by default, server-side configuration only",
+    "Identity lifecycle actions write audit records with correlation_id; audit write failure fails closed",
+    "All new tests pass and existing suites remain green; no secrets committed"
+  ],
+  "safe_default": "MANUAL_WORKFLOW",
+  "implementation_principal": "cline.ox-alpha",
+  "validation_principal": "manus.independent-review",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0108.json",
+    "integrity_sha256": "3b975549ed38f21a2114e586421f48afd16aa7e139f76e07b3f82d1ca3854a7a"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0108-mfa-policy-confirmation.json",
+    "integrity_sha256": "4605573e17afbfa8d86d63a965cf16dc0585aa402fed2883c3f93e5d0fc1ec61"
+  },
+  "approval_principal": "project_owner@ai-clinic-os",
+  "implementation_authorized": true,
+  "independent_review_required": true,
+  "completion_rule": "Full closure requires owner acceptance of the implemented slice; PARTIAL allowed only per TaskRequest fallback with explicit remaining-work handoff",
+  "dependencies": ["ACI-0107"],
+  "integrity_sha256": "4f17059e66b3ff60591a80f49d420696fce90469626fb6d605236ccc947a511a"
+}
