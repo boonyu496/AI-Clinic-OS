@@ -1086,3 +1086,15 @@
 - **阻塞或剩余风险**：delivery 本地合入与远程推送均未获单独授权；证据等级保持 `IMPLEMENTED + TESTED`，不是 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。真实 platform-admin identity、浏览器/真实 OIDC、生产身份/审计基础设施、外部服务/部署及 Medplum/ERPNext 端到端流程仍未验证。
 - **下一步明确动作**：等待项目所有者另行明确授权本地 `--no-ff` 合入 `delivery/dlv00-clean-baseline`；如需推送远程，必须再次单独确认。未授权前保持当前特性分支。
 - **建议技能**：`karpathy-guidelines`；后续应用工项按需使用 `tdd`。
+
+## 2026-08-23 20:07 GMT+8｜ACI-0109 本地合入 delivery 完成
+
+- **状态**：`DONE_LOCAL_DELIVERY / REMOTE_PUSH_NOT_AUTHORIZED`；当前分支 `delivery/dlv00-clean-baseline`，本地 `--no-ff` merge `aa4e73497b206918ad3104df70cab3ac5ac22ee0`，父提交为原 delivery `2220951d48bebca88e91faf8dc4af93c7ea71110` 与已验收候选 `27eaa7e9aa1c6563b31175460008f139dc74ede6`。远程未推送。
+- **任务目标**：按项目所有者“授权本地合入 ACI-0109，不推送远程”的明确授权，将已验收候选本地合入 delivery，并验证合并树。
+- **完成结果**：切换到 `delivery/dlv00-clean-baseline`，以 `--no-ff` 完成 ACI-0109 合并；新增 `.agents/work-items/approvals/ACI-0109-delivery-merge-authorization.json`，记录授权文本、合并前基线和结果 merge；ACI-0109 WorkItem、AgentOutput、handoff 与索引更新为 `DONE`。未执行任何远程推送。
+- **变更文件**：merge 包含已验收 ACI-0109 应用、测试、契约和治理树；合并后治理更新涉及 delivery merge 授权记录、ACI-0109 WorkItem/AgentOutput/handoff/索引及 `AI-HANDOFF.md`；临时快照覆盖。
+- **实际检查及结果**：合并树执行 `corepack pnpm verify` 全部 EXIT 0：治理三项 PASS、production dependency audit 无已知漏洞、format/lint/typecheck/build 全绿；Integration 37 passed files + 1 skipped、227 passed + 11 skipped；doctor-web 16/16。11 个 skip 为需要 `TEST_DATABASE_URL` 的既有 PostgreSQL 条件测试，ACI-0109 无数据库/迁移变更。合并后治理登记再跑 format、治理三项和 `git diff --check` 全部 PASS；merge authorization、AgentOutput、WorkItem 自哈希与引用 SHA-256 全部 PASS。
+- **数据归属/权限/审计/临床安全影响**：合入保持 Medplum/FHIR、ERPNext/Marley 与 Integration 身份数据归属不变；platform-admin 继续显式 503 fail-closed，不新增 clinic `PLATFORM_ADMIN` role；clinic tenant/clinic、成员关系、角色和医生资格服务端授权不变；护士和 AI 仍不能签署或确认临床记录。未处理真实患者/员工数据、密钥或凭据。
+- **阻塞或剩余风险**：远程推送未授权；ACI-0109 证据等级保持 `IMPLEMENTED + TESTED`，不是 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。真实 platform-admin identity、浏览器/真实 OIDC、生产身份/审计基础设施、外部服务/部署及 Medplum/ERPNext 端到端流程仍未验证。
+- **下一步明确动作**：从本地 delivery 开始交付计划第 11 节下一工作包 ACI-0110；远程推送继续保持禁止，除非项目所有者另行明确授权。
+- **建议技能**：`tdd`、`karpathy-guidelines`、`codebase-design`。

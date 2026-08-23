@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0109",
   "title": "ACI-0109 Four internal workspace shells and server-side authorization negatives",
   "construction_phase": "INTEGRATION",
-  "status": "ACCEPTED",
+  "status": "DONE",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -60,7 +60,7 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0109.json",
-    "integrity_sha256": "19e04e5e713dc4ae062792cc87095af48bbaca844a69ef66e9f407f67d8c3177"
+    "integrity_sha256": "ce0dbb5045055a499090c44e2af2d08ebcae86980b0d48bc6a0473459f61e50b"
   },
   "validation_report_ref": {
     "uri": "repo://.agents/work-items/validation-reports/ACI-0109-candidate-validation.json",
@@ -69,7 +69,7 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "implementation_authorized": true,
   "independent_review_required": true,
-  "completion_rule": "Independent PASS and project-owner acceptance are recorded; delivery merge and remote push each require separate explicit authorization",
+  "completion_rule": "CLOSED LOCALLY: independent PASS and owner acceptance recorded; merged --no-ff into delivery/dlv00-clean-baseline at aa4e73497b206918ad3104df70cab3ac5ac22ee0; remote push remains unauthorized",
   "dependencies": ["ACI-0108"],
-  "integrity_sha256": "94b887536a42903529bc7e149315a22afd20f22ed6f08adec928907343f90811"
+  "integrity_sha256": "4eca26d903847e8f10965c8017fbbe053a773b2278a6341b5d7a58630d6f745e"
 }

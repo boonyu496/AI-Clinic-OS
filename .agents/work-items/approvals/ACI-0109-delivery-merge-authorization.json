@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0109",
+  "scope": "Local no-ff merge of the accepted ACI-0109 branch into delivery/dlv00-clean-baseline",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-08-23",
+  "decision": "AUTHORIZED_LOCAL_NO_FF_MERGE_NO_PUSH",
+  "owner_ruling_quote": "授权本地合入 ACI-0109，不推送远程",
+  "accepted_candidate_commit": "27eaa7e9aa1c6563b31175460008f139dc74ede6",
+  "delivery_base_before_merge": "2220951d48bebca88e91faf8dc4af93c7ea71110",
+  "resulting_merge_commit": "aa4e73497b206918ad3104df70cab3ac5ac22ee0",
+  "boundaries": [
+    "Authorization covers only the local --no-ff merge of the accepted ACI-0109 branch into delivery/dlv00-clean-baseline",
+    "Remote push is explicitly excluded and remains unauthorized",
+    "No production deployment, real-data migration, browser E2E verification or production-readiness claim is authorized",
+    "The platform-admin identity model remains intentionally unconfigured and requires a separate work item",
+    "Nurses and AI remain unable to sign or confirm clinical records"
+  ],
+  "integrity_sha256": "d57f550f3bf0fc9abc1710c45ea8b83a0456ce3f3ade94ee91a15630ef51210a"
+}
