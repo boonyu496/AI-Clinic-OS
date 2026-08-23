@@ -1110,3 +1110,15 @@
 - **阻塞或剩余风险**：ACI-0110 的字体档位数值属于人类门禁，ACI-0111 需要 A11Y 验收签字。建议一次确认标准/大/特大正文基准 `14/16/18px`，并授权两项批量实施与一次 Manus 复审；未确认前不创建或编码该批次。
 - **下一步明确动作**：项目所有者确认批次 A（ACI-0110 + ACI-0111）及 `14/16/18px` 字体档位后，按堆叠但原子化的两个工项连续实施；中途不发送 Manus，批次末一次性复审，复审通过后可用一次所有者消息分别验收两项，再按依赖顺序本地合入。
 - **建议技能**：`tdd`、`karpathy-guidelines`、`codebase-design`；批次末使用 `computer-use` 调用 Manus。
+
+## 2026-08-23 22:14 GMT+8｜ACI-0110+ACI-0111 批次候选固定，等待发送 Manus 前确认
+
+- **状态**：`BATCH_IMPLEMENTED / ACI-0110 INTEGRATION-VERIFIED / ACI-0111 TESTED / MANUS_SEND_READY`；当前分支 `aci-0111-login-patient-search-a11y`，候选栈为 ACI-0110 应用 `c8de64a`、PostgreSQL fixture 隔离修复 `49c7ab3`、ACI-0111 应用与治理 `1160494`。远程未推送，delivery 未合入。
+- **任务目标**：按所有者确认的 ACI-0110+ACI-0111 批次和 14/16/18px 字体档位连续实施，两项完成后只发送一次 Manus 本地只读复审，并要求分别输出两项及批次结论。
+- **完成结果**：ACI-0110 已交付按可信员工/tenant/clinic 作用域持久化的三档 DisplayPreferences、迁移 0010、版本冲突与持久幂等账本；ACI-0111 已交付受保护 doctor shell 登录边界、同源登录路径校验、服务端显示偏好接入、Quick Visit 键盘/焦点/播报、AA 对比度与 320px/200% 响应式修复。浏览器视觉复核发现并修复 `body min-width` 横向滚动；完整 PostgreSQL 门禁发现共享 fixture 文件并行竞争，新增仅在 `TEST_DATABASE_URL` 存在时串行文件的 Vitest 配置并完成 red/green 复验。
+- **变更文件**：ACI-0110 见 `c8de64a`；fixture 隔离见 `49c7ab3`；ACI-0111 见 `1160494`，主要入口为 `apps/doctor-web/src/App.tsx`、`api/clinic-api.ts`、`styles.css`、两类可访问性测试、合成浏览器 fixture、四张 Playwright 截图及 ACI-0110/0111 治理链。另追加本交接并覆盖临时快照。
+- **实际检查及结果**：固定树两次 `corepack pnpm verify` 均 EXIT 0：治理三项 PASS、production dependency audit 无已知漏洞、format/lint/typecheck/build 全绿；无数据库环境 integration 40 文件通过+2 文件跳过、239 passed+13 skipped，doctor-web 3 文件/27 passed。Docker PostgreSQL 16 从空库执行 0001–0010、二次幂等 ledger=10；修复前默认并行真实库套件因共享 TRUNCATE 竞争出现 2 fail，修复后未附加特殊 CLI 参数的 package `test` 为 42 文件/252 passed，容器已删除。Chromium 证据覆盖 320px、200% CSS zoom、焦点约束/Escape/焦点归还、同源登录边界、18px 偏好 PUT 幂等键与 localStorage 为空；`git diff --check` PASS。
+- **数据归属/权限/审计/临床安全影响**：显示偏好只保存受控枚举，不含患者/临床事实；可信 principal 和精确 tenant/clinic 成员关系服务端授权不变。浏览器不接收密码、token、自报角色或权威患者数据，身份不可用 fail-closed；患者搜索仍只返回候选并要求医护人员人工确认。未改变 Medplum/FHIR、ERPNext/Marley 数据归属、临床审计、医生资格或确认策略；护士和 AI 仍不能签署/确认临床记录。无真实人员/患者数据、密钥或凭据。
+- **阻塞或剩余风险**：Manus 独立复审与项目所有者 A11Y 验收尚未执行；真实 OIDC/生产 IdP、完整临床 E2E、delivery 合入和远程推送未授权或未验证。ACI-0110 仅为 `INTEGRATION-VERIFIED`，ACI-0111 仅为 `TESTED`，均不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- **下一步明确动作**：获得发送动作即时确认后，在唯一 Manus 窗口新建一个任务，发送固定提交栈与当前治理 HEAD 的本地只读复审指令；禁止 Manus 修改文件、提交、推送或合入。收到结果后保存证据和两个 ValidationReport，再请求所有者分别验收。
+- **建议技能**：`computer-use`；若复审提出代码问题，使用 `tdd`、`karpathy-guidelines` 做最小修复。
