@@ -955,3 +955,15 @@
 - **阻塞或剩余风险**：需要项目所有者确认发送新的 Manus 审查请求。没有该确认，不能通过 UI 代表用户向外部 AI 发消息；没有独立审查结果，不能把工项更新为 `VALIDATED_CANDIDATE`。
 - **下一步明确动作**：所有者确认后，向 Manus 发送只读审查请求：固定 `D:\chengxu\clinic-clean-base` 的实现提交 `6d649d5`，禁止修改主工作树/提交/推送，要求审查权限、tenant/clinic 隔离、审计事务回滚、OIDC sid/jti 会话撤销、TOTP 加密/MFA 默认关闭、migration 0008，并输出 PASS 或 CHANGES_REQUIRED 及可核验命令/发现。
 - **建议技能**：`computer-use`（真实调用 Manus）、`karpathy-guidelines`（限制审查范围）；如发现缺陷再用 `tdd` 修复。
+
+## 2026-08-23 16:26 GMT+8｜ACI-0108 首次 Manus 审查因目标不可见阻断
+
+- **状态**：`AWAITING_VALIDATION / MANUS_INPUT_UNVERIFIABLE / PAUSED_FOR_LOCAL_ACCESS_CONFIRMATION`；当前分支 `aci-0108-invite-mfa-session-revocation @ 76bf805d`，应用候选仍为本地未推送提交 `6d649d5eb96c1b00d347d57d009e789556c9550d`。
+- **任务目标**：取得 `manus.independent-review` 对固定 ACI-0108 候选的真实只读独立审查结论。
+- **完成结果**：所有者确认后已向 Manus 发送完整只读审查请求。Manus 明确输出 `CHANGES_REQUIRED`，但结论仅因“审查输入不可验证”：通用任务云端沙箱看不到 Windows 路径，只读克隆 GitHub 后也不存在未推送的 `6d649d5`；Manus 明确说明这不是实现代码缺陷判断。尚未获得有效独立代码审查。
+- **变更文件**：本轮仅追加 `AI-HANDOFF.md` 并覆盖 `C:\Temp\ai-clinic-os-handoff.md`；未修改应用、迁移、测试、工项状态或 Git 配置。
+- **实际检查及结果**：Manus 实际任务标题 `AI Clinic OS ACI-0108 Read-Only Security Review Guide`，审查主体显示 `manus.independent-review`，目标 SHA/分支正确；其沙箱候选路径不存在，GitHub 克隆执行 `git cat-file -t 6d649d5...` 返回目标对象不存在，因此未运行代码/迁移/Postgres 门禁。回到 Manus 项目页后确认存在已配置的“Manus 桌面端”本地连接入口。仓库工作树仍干净，无 ACI-0108 测试容器残留。
+- **数据归属/权限/审计/临床安全影响**：首次消息只包含仓库路径、提交 SHA 与审查要求，没有传输患者/员工数据、密钥或 `.env`。没有运行时变化，没有降低权限、审计或临床确认边界。
+- **阻塞或剩余风险**：需所有者明确允许 Manus 通过现有项目的“Manus 桌面端”只读访问 `D:\chengxu\clinic-clean-base` 源码，并在项目上下文重新发送同一请求。未授权前不能提供本地代码；未取得有效审查前不能登记 `VALIDATED_CANDIDATE`。
+- **下一步明确动作**：所有者确认本地源码只读访问后，在 `ai诊所管理系统` Manus 项目中启动任务、选择 `Manus 桌面端`，重发固定 SHA 请求；继续禁止读取 `.env`/凭据、修改文件、提交、推送和合入。
+- **建议技能**：`computer-use`；取得有效 findings 后，如需修复使用 `tdd` 与 `karpathy-guidelines`。
