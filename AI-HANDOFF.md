@@ -854,3 +854,15 @@
 - 阻塞或剩余风险：DLV-00 items 4-10 OPEN; **DLV-00 整体尚未关闭**。其余七项仍开放：④文档基线裁决（v1.2 缺失/v2.0 采用）签字、⑤数据/设备初盘、⑥worktree 告警处置、⑦干净可复现分支建立、⑧子工作项队列登记、⑨平台联调环境初备、⑩D-01 人类签署。
 - 下一步明确动作：干净基线建立（第⑦项）是下一个可执行步骤，建议按草案推荐从 `ef6e0e7` 出发；建立过程中必须先完成 U2 迁移编号冲突与远程只读模型缺迁移问题的验证。
 - 建议技能：[codebase-design]
+
+## 2026-08-23 14:05 GMT+8｜ACI-0107c 登录审计与审计失败关闭实现
+
+- 状态：IMPLEMENTED_AND_COMMITTED / branch aci-0107c-login-audit @ 965f2b8（基于 aci-0107b-runtime-wiring @ 0f904cd，未推送）；证据等级 TESTED（单元+应用级集成测试，无真实 Postgres 集成验证）。
+- 任务目标：交付计划队列第 11 节 ACI-0107c——认证/登录事件写入审计并携带 correlation_id；审计写入失败时 fail-closed 拒绝受保护访问并返回结构化错误；复用既有审计端口与 PostgresWorkspaceAccessAuditRepository 模式。
+- 完成结果：(1) 新增迁移 0007_create_authentication_audit_event.sql（authentication_audit_event 表：tenant_id/clinic_id/event_type/actor_id/actor_role/correlation_id/resource_hash + 作用域索引，含回滚注释）；(2) 扩展既有端口 WorkspaceAccessAuditRepository 增加 recordAuthenticationEvent，PostgresWorkspaceAccessAuditRepository 实现之（每生效角色指派一行 AUTHENTICATION_SUCCEEDED，仅记主体标识/角色/引用哈希，不记凭据令牌）；(3) 新增 AuditedPrincipalResolver 装饰器：认证成功先写审计（correlation_id 取自 request.id），审计写失败抛 AppError(503, AUDIT_WRITE_FAILED, retryable)，请求缺 correlation id 时抛 CORRELATION_ID_UNAVAILABLE；(4) server.ts 组合根接线：DATABASE_URL 存在即装配审计仓储并包装运行时解析器；protectedTrafficReady 增加审计仓储可用性守卫（生产模式无审计不就绪）；(5) app.ts 曾被改动后已恢复与 HEAD 字节一致（自审发现其不在允许修改路径内）。
+- 变更文件：services/integration/migrations/0007_create_authentication_audit_event.sql（新）；src/ports/workspace-access-audit-repository.ts、src/database/workspace-access-audit-repository.ts(+test)、src/adapters/construction/audited-principal-resolver.ts(+test 新)、src/app.authentication-audit.test.ts(新)、src/routes/doctor-workspace.test.ts（夹具补齐扩展端口方法）、src/server.ts。
+- 实际检查：corepack pnpm format:check / lint / typecheck / test 全 EXIT 0（integration 33 文件 175 测试 + doctor-web 16 测试全绿）；validate:work-items PASS、validate:handoffs PASS；git diff --check EXIT 0。新增测试：登录成功产生含 correlation_id 的 AUTHENTICATION_SUCCEEDED 审计记录（app 级 + 单元级）；审计写抛错时认证被拒、返回结构化 AUDIT_WRITE_FAILED 错误且业务网关未被调用；多角色指派逐行记录、非激活指派跳过；内部解析器失败原样传播不写审计；缺 correlation id fail-closed。未运行：真实 PostgreSQL 迁移实跑（0007 未在隔离库执行）、build、audit:dependencies（本轮无依赖变更）。
+- 数据归属/权限/审计/临床安全影响：审计事件属 Integration 协调数据，带 tenant_id+clinic_id 作用域；不改变 Medplum/FHIR 与 ERPNext 所有权；无患者数据入审计行；普通日志无新增敏感内容；AI/护士不能借本变更签署任何记录；feature flag 未触碰不可关闭项。
+- 阻塞或剩余风险：0007 迁移尚未在真实/隔离 PostgreSQL 上实跑验证；production_verified 受保护流量仍因持久身份仓储缺失而整体 fail-closed（ACI-0107b 遗留）；无生效角色指派的主体不产生作用域认证事件（由服务端授权拒绝，已在代码注释说明）；认证失败（resolve 抛错）事件未审计，留待 ACI-0108 身份生命周期统一处理；独立安全审查签字（ACI-0107c 人类门禁）未完成。
+- 下一步明确动作：项目所有者安排 ACI-0107c 独立安全审查并在通过后合入 delivery；在隔离 PostgreSQL 执行 db:migrate 验证 0007；随后领取持久身份域仓储工项或 ACI-0108。
+- 建议技能：codebase-design；后续集成验证用 tdd。
