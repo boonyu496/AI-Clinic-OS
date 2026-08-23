@@ -40,4 +40,6 @@
 > | ACI-0104 | DRAFT | 受控工单状态：DRAFT。 |
 > | ACI-0105 | DONE | 受控工单状态：DONE。 |
 >
-> > | ACI-0107 | AWAITING_VALIDATION | 受控工单状态：AWAITING_VALIDATION。 |
+> > | ACI-0107 | DONE | 受控工单状态：DONE（2026-08-23 收口）。 |
+>
+> > | ACI-0108 | ACCEPTED | Manus 第二轮复审 PASS 且项目所有者已验收；delivery 合入与远程推送未授权。 |

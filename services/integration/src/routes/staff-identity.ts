@@ -1,0 +1,561 @@
+import type { FastifyInstance, FastifyRequest } from "fastify";
+import { z } from "zod";
+import { authorizationActionIds } from "../domain/authorization-actions.js";
+import type {
+  AuthenticatedPrincipal,
+  AuthorizationAction,
+  ResourceScope,
+} from "../domain/authorization.js";
+import {
+  evaluateInvitationAcceptance,
+  evaluateSessionActivity,
+  generateOneTimeToken,
+  generateTotpSecret,
+  hashAuthenticationSession,
+  hashToken,
+  openTotpSecret,
+  otpauthUrl,
+  sealTotpSecret,
+  verifyTotpCode,
+} from "../domain/staff-identity-lifecycle.js";
+import { requestContextSchema } from "../domain/patient.js";
+import { AppError } from "../errors.js";
+import type { AuthorizationService } from "../ports/authorization-service.js";
+import type { PrincipalResolver } from "../ports/principal-resolver.js";
+import type { StaffIdentityLifecycleRepository } from "../ports/staff-identity-lifecycle-repository.js";
+import { StaffIdentityAuditWriteError } from "../ports/staff-identity-lifecycle-repository.js";
+import {
+  isAuthenticatedIdentity,
+  type VerifiedIdentityResolver,
+} from "../ports/verified-identity-resolver.js";
+
+const INVITATION_TTL_HOURS = 72;
+const SESSION_TTL_HOURS = 12;
+
+export interface StaffIdentityRouteOptions {
+  staffIdentityRepository?: StaffIdentityLifecycleRepository;
+  principalResolver?: PrincipalResolver;
+  staffSessionBootstrapPrincipalResolver?: PrincipalResolver;
+  verifiedIdentityResolver?: VerifiedIdentityResolver;
+  authorizationService?: AuthorizationService;
+  /** Server-side only; never provided by the frontend or request parameters. */
+  mfaEncryptionKeyHex?: string;
+  now?: () => Date;
+}
+
+const invitationCreateSchema = z.object({
+  email: z.string().email().max(320),
+  role: z.enum(["DOCTOR", "NURSE", "CLINIC_ADMIN"]),
+});
+
+const tokenAcceptSchema = z.object({
+  token: z.string().min(16).max(256),
+});
+
+const totpConfirmSchema = z.object({
+  code: z.string().regex(/^\d{6}$/u),
+});
+
+function firstHeader(value: string | string[] | undefined): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+function requestContext(request: FastifyRequest): ResourceScope {
+  return requestContextSchema.parse({
+    tenantId: firstHeader(request.headers["x-tenant-id"]),
+    clinicId: firstHeader(request.headers["x-clinic-id"]),
+  });
+}
+
+function principalSessionHash(principal: AuthenticatedPrincipal): string {
+  if (!principal.authenticationIssuer || !principal.authenticationSessionId) {
+    throw new AppError(
+      401,
+      "SESSION_CONTEXT_UNAVAILABLE",
+      "当前认证没有可用于服务器会话管理的 sid/jti。",
+      false,
+    );
+  }
+  return hashAuthenticationSession(
+    principal.authenticationIssuer,
+    principal.authenticationSessionId,
+  );
+}
+
+function requireConfigured<T>(
+  value: T | undefined,
+  code: string,
+  message: string,
+): T {
+  if (!value) {
+    throw new AppError(503, code, message, false);
+  }
+  return value;
+}
+
+function requireAllowed(
+  authorizationService: AuthorizationService,
+  principal: AuthenticatedPrincipal,
+  action: AuthorizationAction,
+  resourceScope: ResourceScope,
+): void {
+  const decision = authorizationService.authorize({
+    principal,
+    action,
+    resourceScope,
+  });
+  if (decision.outcome === "DENY") {
+    throw new AppError(
+      403,
+      "STAFF_IDENTITY_FORBIDDEN",
+      "无权执行该身份管理操作。",
+      false,
+    );
+  }
+}
+
+async function resolveAuthorizedContext(
+  request: FastifyRequest,
+  options: StaffIdentityRouteOptions,
+  action: AuthorizationAction,
+  resolverOverride?: PrincipalResolver,
+): Promise<{ context: ResourceScope; principal: AuthenticatedPrincipal }> {
+  const context = requestContext(request);
+  const principalResolver = requireConfigured(
+    resolverOverride ?? options.principalResolver,
+    "STAFF_IDENTITY_UNCONFIGURED",
+    "员工身份服务尚未配置，系统不会处理身份生命周期请求。",
+  );
+  const authorizationService = requireConfigured(
+    options.authorizationService,
+    "STAFF_IDENTITY_UNCONFIGURED",
+    "员工身份授权服务尚未配置，系统不会处理身份生命周期请求。",
+  );
+  const principal = await principalResolver.resolve(request);
+  requireAllowed(authorizationService, principal, action, context);
+  return { context, principal };
+}
+
+export function registerStaffIdentityRoutes(
+  app: FastifyInstance,
+  options: StaffIdentityRouteOptions,
+): void {
+  app.post("/v1/staff-identity/invitations", async (request) => {
+    const { context, principal } = await resolveAuthorizedContext(
+      request,
+      options,
+      authorizationActionIds.STAFF_INVITATION_CREATE,
+    );
+    const body = invitationCreateSchema.parse(request.body);
+    const repository = requireConfigured(
+      options.staffIdentityRepository,
+      "STAFF_IDENTITY_REPOSITORY_UNCONFIGURED",
+      "员工身份数据源尚未配置。",
+    );
+    const now = options.now ?? (() => new Date());
+    const { token, tokenHash } = generateOneTimeToken();
+    const expiresAt = new Date(
+      now().getTime() + INVITATION_TTL_HOURS * 60 * 60 * 1000,
+    );
+    let invitation;
+    try {
+      invitation = await repository.issueInvitation({
+        tenantId: context.tenantId,
+        clinicId: context.clinicId,
+        email: body.email,
+        role: body.role,
+        invitationTokenHash: tokenHash,
+        invitedBy: principal.id,
+        expiresAt,
+        correlationId: request.id,
+      });
+    } catch (error) {
+      if (error instanceof StaffIdentityAuditWriteError) {
+        throw new AppError(
+          503,
+          "AUDIT_WRITE_FAILED",
+          "审计记录写入失败，操作已回滚；请稍后重试或联系管理员。",
+          true,
+        );
+      }
+      throw error;
+    }
+    return {
+      data: {
+        invitationId: invitation.id,
+        inviteToken: token,
+        expiresAt: invitation.expiresAt.toISOString(),
+      },
+      correlationId: request.id,
+    };
+  });
+
+  app.post("/v1/staff-identity/invitations/accept", async (request) => {
+    // Bootstrap is authorized by possession of the one-time invitation plus a
+    // server-verified OIDC subject; requiring an existing staff principal here
+    // would make first-time provisioning impossible.
+    const context = requestContext(request);
+    const verifiedIdentityResolver = requireConfigured(
+      options.verifiedIdentityResolver,
+      "STAFF_INVITATION_IDENTITY_UNCONFIGURED",
+      "邀请接受的可信身份验证尚未配置。",
+    );
+    const verification =
+      await verifiedIdentityResolver.resolveVerifiedIdentity(request);
+    if (!isAuthenticatedIdentity(verification)) {
+      throw new AppError(
+        401,
+        "AUTHENTICATION_REQUIRED",
+        "接受员工邀请前需要有效身份认证。",
+        verification.retryable,
+      );
+    }
+    const body = tokenAcceptSchema.parse(request.body);
+    const repository = requireConfigured(
+      options.staffIdentityRepository,
+      "STAFF_IDENTITY_REPOSITORY_UNCONFIGURED",
+      "员工身份数据源尚未配置。",
+    );
+    const now = options.now ?? (() => new Date());
+    const invitation = await repository.findInvitationByTokenHash({
+      tenantId: context.tenantId,
+      clinicId: context.clinicId,
+      tokenHash: hashToken(body.token),
+    });
+    if (!invitation) {
+      throw new AppError(
+        404,
+        "INVITATION_NOT_FOUND",
+        "邀请不存在或不属于当前诊所。",
+        false,
+      );
+    }
+    const evaluation = evaluateInvitationAcceptance({
+      status: invitation.status,
+      expiresAt: invitation.expiresAt,
+      at: now(),
+    });
+    if (evaluation.outcome === "REJECTED") {
+      throw new AppError(
+        409,
+        `INVITATION_${evaluation.reason}`,
+        "邀请已失效：已使用、已过期或已撤销。",
+        false,
+      );
+    }
+    let accepted;
+    try {
+      accepted = await repository.acceptInvitation({
+        invitationId: invitation.id,
+        tenantId: context.tenantId,
+        clinicId: context.clinicId,
+        issuer: verification.issuer,
+        subject: verification.subject,
+        acceptedAt: now(),
+        correlationId: request.id,
+      });
+    } catch (error) {
+      if (error instanceof StaffIdentityAuditWriteError) {
+        throw new AppError(
+          503,
+          "AUDIT_WRITE_FAILED",
+          "审计记录写入失败，操作已回滚；请稍后重试或联系管理员。",
+          true,
+        );
+      }
+      throw error;
+    }
+    return {
+      data: {
+        invitationId: accepted.invitation.id,
+        status: accepted.invitation.status,
+      },
+      correlationId: request.id,
+    };
+  });
+
+  app.post("/v1/staff-identity/mfa/totp/setup", async (request) => {
+    const { context, principal } = await resolveAuthorizedContext(
+      request,
+      options,
+      authorizationActionIds.MFA_TOTP_MANAGE,
+    );
+    const encryptionKeyHex = requireConfigured(
+      options.mfaEncryptionKeyHex,
+      "MFA_ENCRYPTION_UNCONFIGURED",
+      "MFA 加密密钥未配置，系统不会以明文存储 TOTP 密钥。",
+    );
+    const repository = requireConfigured(
+      options.staffIdentityRepository,
+      "STAFF_IDENTITY_REPOSITORY_UNCONFIGURED",
+      "员工身份数据源尚未配置。",
+    );
+    const secretBase32 = generateTotpSecret();
+    const sealed = sealTotpSecret(secretBase32, encryptionKeyHex);
+    let enrollment;
+    try {
+      enrollment = await repository.startTotpEnrollment({
+        tenantId: context.tenantId,
+        clinicId: context.clinicId,
+        subjectId: principal.id,
+        sealedSecret: sealed,
+        correlationId: request.id,
+      });
+    } catch (error) {
+      if (error instanceof StaffIdentityAuditWriteError) {
+        throw new AppError(
+          503,
+          "AUDIT_WRITE_FAILED",
+          "审计记录写入失败，操作已回滚；请稍后重试或联系管理员。",
+          true,
+        );
+      }
+      throw error;
+    }
+    return {
+      data: {
+        enrollmentId: enrollment.id,
+        secretBase32,
+        otpauthUrl: otpauthUrl({
+          secretBase32,
+          issuer: "AI-Clinic-OS",
+          accountLabel: principal.id,
+        }),
+      },
+      correlationId: request.id,
+    };
+  });
+
+  app.post("/v1/staff-identity/mfa/totp/confirm", async (request) => {
+    const { context, principal } = await resolveAuthorizedContext(
+      request,
+      options,
+      authorizationActionIds.MFA_TOTP_MANAGE,
+    );
+    const body = totpConfirmSchema.parse(request.body);
+    const encryptionKeyHex = requireConfigured(
+      options.mfaEncryptionKeyHex,
+      "MFA_ENCRYPTION_UNCONFIGURED",
+      "MFA 加密密钥未配置。",
+    );
+    const repository = requireConfigured(
+      options.staffIdentityRepository,
+      "STAFF_IDENTITY_REPOSITORY_UNCONFIGURED",
+      "员工身份数据源尚未配置。",
+    );
+    const enrollment = await repository.findPendingTotpEnrollment({
+      tenantId: context.tenantId,
+      clinicId: context.clinicId,
+      subjectId: principal.id,
+    });
+    if (!enrollment || enrollment.status !== "PENDING_CONFIRMATION") {
+      throw new AppError(
+        404,
+        "TOTP_ENROLLMENT_NOT_FOUND",
+        "没有待确认的 MFA 绑定。",
+        false,
+      );
+    }
+    let secretBase32: string;
+    try {
+      secretBase32 = openTotpSecret(enrollment.sealedSecret, encryptionKeyHex);
+    } catch {
+      throw new AppError(
+        503,
+        "MFA_SECRET_DECRYPT_FAILED",
+        "MFA 密钥解密失败。",
+        false,
+      );
+    }
+    const valid = verifyTotpCode({
+      secretBase32,
+      code: body.code,
+      at: (options.now ?? (() => new Date()))(),
+    });
+    if (!valid) {
+      throw new AppError(
+        400,
+        "MFA_CODE_INVALID",
+        "验证码不正确或已过期。",
+        false,
+      );
+    }
+    let confirmed;
+    try {
+      confirmed = await repository.confirmTotpEnrollmentWithAudit({
+        enrollmentId: enrollment.id,
+        tenantId: context.tenantId,
+        clinicId: context.clinicId,
+        subjectId: principal.id,
+        confirmedAt: (options.now ?? (() => new Date()))(),
+        correlationId: request.id,
+      });
+    } catch (error) {
+      if (error instanceof StaffIdentityAuditWriteError) {
+        throw new AppError(
+          503,
+          "AUDIT_WRITE_FAILED",
+          "审计记录写入失败，操作已回滚；请稍后重试或联系管理员。",
+          true,
+        );
+      }
+      throw error;
+    }
+    return {
+      data: { enrollmentId: confirmed.id, status: confirmed.status },
+      correlationId: request.id,
+    };
+  });
+
+  app.post("/v1/staff-identity/sessions", async (request) => {
+    const { context, principal } = await resolveAuthorizedContext(
+      request,
+      options,
+      authorizationActionIds.STAFF_SESSION_CREATE,
+      options.staffSessionBootstrapPrincipalResolver,
+    );
+    const repository = requireConfigured(
+      options.staffIdentityRepository,
+      "STAFF_IDENTITY_REPOSITORY_UNCONFIGURED",
+      "员工身份数据源尚未配置。",
+    );
+    const now = options.now ?? (() => new Date());
+    const maximumExpiry = new Date(
+      now().getTime() + SESSION_TTL_HOURS * 60 * 60 * 1000,
+    );
+    const expiresAt =
+      principal.authenticationExpiresAt &&
+      principal.authenticationExpiresAt.getTime() < maximumExpiry.getTime()
+        ? principal.authenticationExpiresAt
+        : maximumExpiry;
+    let session;
+    try {
+      session = await repository.registerSession({
+        tenantId: context.tenantId,
+        clinicId: context.clinicId,
+        subjectId: principal.id,
+        identitySessionHash: principalSessionHash(principal),
+        expiresAt,
+        correlationId: request.id,
+      });
+    } catch (error) {
+      if (error instanceof StaffIdentityAuditWriteError) {
+        throw new AppError(
+          503,
+          "AUDIT_WRITE_FAILED",
+          "审计记录写入失败，操作已回滚；请稍后重试或联系管理员。",
+          true,
+        );
+      }
+      throw error;
+    }
+    return {
+      data: {
+        sessionId: session.id,
+        expiresAt: session.expiresAt.toISOString(),
+      },
+      correlationId: request.id,
+    };
+  });
+
+  app.get("/v1/staff-identity/sessions/current", async (request) => {
+    const { context, principal } = await resolveAuthorizedContext(
+      request,
+      options,
+      authorizationActionIds.STAFF_SESSION_CREATE,
+    );
+    const repository = requireConfigured(
+      options.staffIdentityRepository,
+      "STAFF_IDENTITY_REPOSITORY_UNCONFIGURED",
+      "员工身份数据源尚未配置。",
+    );
+    const session = await repository.findSessionByIdentitySessionHash({
+      tenantId: context.tenantId,
+      clinicId: context.clinicId,
+      identitySessionHash: principalSessionHash(principal),
+    });
+    if (!session || session.subjectId !== principal.id) {
+      throw new AppError(
+        401,
+        "SESSION_NOT_FOUND",
+        "会话不存在或不属于当前诊所。",
+        false,
+      );
+    }
+    const evaluation = evaluateSessionActivity({
+      expiresAt: session.expiresAt,
+      revokedAt: session.revokedAt,
+      at: (options.now ?? (() => new Date()))(),
+    });
+    if (evaluation.outcome === "REJECTED") {
+      throw new AppError(
+        401,
+        `SESSION_${evaluation.reason}`,
+        "会话已撤销或已过期。",
+        false,
+      );
+    }
+    return {
+      data: { sessionId: session.id, status: "ACTIVE" as const },
+      correlationId: request.id,
+    };
+  });
+
+  app.post("/v1/staff-identity/sessions/:id/revoke", async (request) => {
+    const { context, principal } = await resolveAuthorizedContext(
+      request,
+      options,
+      authorizationActionIds.STAFF_SESSION_REVOKE,
+    );
+    const sessionId = z
+      .string()
+      .min(1)
+      .max(64)
+      .regex(/^[A-Za-z0-9_-]+$/u)
+      .parse((request.params as Record<string, string>).id);
+    const repository = requireConfigured(
+      options.staffIdentityRepository,
+      "STAFF_IDENTITY_REPOSITORY_UNCONFIGURED",
+      "员工身份数据源尚未配置。",
+    );
+    const session = await repository.findSessionById({
+      id: sessionId,
+      tenantId: context.tenantId,
+      clinicId: context.clinicId,
+    });
+    if (!session) {
+      throw new AppError(
+        404,
+        "SESSION_NOT_FOUND",
+        "会话不存在或不属于当前诊所。",
+        false,
+      );
+    }
+    let revoked;
+    try {
+      revoked = await repository.revokeSessionWithAudit({
+        sessionId,
+        tenantId: context.tenantId,
+        clinicId: context.clinicId,
+        revokedAt: (options.now ?? (() => new Date()))(),
+        reason: "ADMIN_REVOKED",
+        revokedBy: principal.id,
+        correlationId: request.id,
+      });
+    } catch (error) {
+      if (error instanceof StaffIdentityAuditWriteError) {
+        throw new AppError(
+          503,
+          "AUDIT_WRITE_FAILED",
+          "审计记录写入失败，操作已回滚；请稍后重试或联系管理员。",
+          true,
+        );
+      }
+      throw error;
+    }
+    return {
+      data: { sessionId: revoked.id, status: "REVOKED" as const },
+      correlationId: request.id,
+    };
+  });
+}

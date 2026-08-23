@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0108",
+  "title": "ACI-0108 Staff invite lifecycle, TOTP MFA infrastructure and session revocation",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "iam-audit",
+  "objective": "按所有者身份模型方案 A 与既有 MFA 方案 C 裁决，交付员工身份生命周期基础设施：经验证 OIDC 主体接受管理员签发的一次性邀请，身份、成员关系、角色与审计在同一事务内落库；服务端以 OIDC issuer + sid/jti 绑定并即时撤销会话；TOTP 密钥 AES-256-GCM 加密存储；全部带 tenant/clinic 作用域与 correlation_id 审计；MFA 强制默认关闭，仅可经显式服务端配置开启。",
+  "non_goals": [
+    "本轮不强制启用 MFA（仅基础设施 + 服务端配置开关）",
+    "不建设患者端或任何 /patient 路由",
+    "不引入新的顶层服务或数据库",
+    "生产 IdP 租户接入与密钥管理"
+  ],
+  "allowed_paths": [
+    "services/integration/src/adapters/**",
+    "services/integration/src/routes/**",
+    "services/integration/src/domain/**",
+    "services/integration/src/database/**",
+    "services/integration/src/ports/**",
+    "services/integration/migrations/**",
+    "services/integration/src/app.ts",
+    "services/integration/src/config.ts",
+    "services/integration/src/config.test.ts",
+    "services/integration/src/server.ts",
+    ".env.example",
+    ".agents/work-items/**"
+  ],
+  "forbidden_actions": [
+    "在前端或请求参数中提供 MFA 强制开关",
+    "明文存储 TOTP 共享密钥或会话令牌",
+    "绕过既有 authorization service 直接放行",
+    "在审计写入不可用时放行高风险身份动作",
+    "未经所有者批准直接推送交付分支"
+  ],
+  "acceptance_criteria": [
+    "Admin can issue a single-use staff invitation; acceptance expires and cannot be replayed",
+    "Revoked sessions are rejected on the next protected request even with a valid bearer token",
+    "TOTP secrets are encrypted at rest and verified with constant-time comparison and bounded clock drift",
+    "MFA enforcement is off by default, server-side configuration only",
+    "Identity lifecycle actions write audit records with correlation_id; audit write failure fails closed",
+    "All new tests pass and existing suites remain green; no secrets committed"
+  ],
+  "safe_default": "MANUAL_WORKFLOW",
+  "implementation_principal": "codex.primary",
+  "validation_principal": "manus.independent-review",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0108.json",
+    "integrity_sha256": "8b2f935675c58ac0b9d0c2ccb0410588bfd11be7b84a52983974ba0cac47407a"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0108-owner-acceptance.json",
+    "integrity_sha256": "d53ba93c10681daed1f864ecd2fe7f86bc7765dcbb5d2dc311a28268d53433ba"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0108.json",
+    "integrity_sha256": "bad9dc34bdf4897e7282a851c9468eba1e2d2846edaf49833876c9b36ecec9de"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0108-candidate-validation.json",
+    "integrity_sha256": "dc857aa11e357fb0604853742473ffb47e5b645169b46396035227cdddcc826c"
+  },
+  "approval_principal": "project_owner@ai-clinic-os",
+  "implementation_authorized": true,
+  "independent_review_required": true,
+  "completion_rule": "OWNER ACCEPTED on 2026-08-23 after independent PASS; delivery merge and remote push remain separately unauthorized",
+  "dependencies": ["ACI-0107"],
+  "integrity_sha256": "387d2095cc341a0a980f73075102d9ec011cba44ec42e69e6dc0168c620e5fa7"
+}

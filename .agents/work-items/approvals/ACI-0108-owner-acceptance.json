@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0108",
+  "scope": "Final owner acceptance of the independently validated ACI-0108 staff identity lifecycle infrastructure candidate",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-08-23",
+  "reviewed_commits": [
+    {
+      "kind": "application_fix",
+      "commit": "39805937eeb2826dd03c5f92682c55fa6d27e930",
+      "evidence_level": "TESTED_PLUS_POSTGRES_INTEGRATION_VERIFIED"
+    },
+    {
+      "kind": "independent_review_governance",
+      "commit": "57111e80c7510a36e6a62fdab2287e25704d3c01",
+      "evidence_level": "VALIDATED_CANDIDATE"
+    }
+  ],
+  "validation": {
+    "validation_principal": "manus.independent-review",
+    "conclusion": "PASS",
+    "validation_report_ref": "repo://.agents/work-items/validation-reports/ACI-0108-candidate-validation.json",
+    "validation_report_sha256": "dc857aa11e357fb0604853742473ffb47e5b645169b46396035227cdddcc826c"
+  },
+  "decision": "ACCEPTED_NO_MERGE_NO_PUSH",
+  "owner_ruling_quote": "确认验收",
+  "boundaries": [
+    "Acceptance covers the ACI-0108 infrastructure slice reviewed by Manus at the fixed application and governance commits",
+    "Evidence remains TESTED plus PostgreSQL-boundary INTEGRATION-VERIFIED; this acceptance is not E2E verification or production readiness",
+    "Per-login MFA proof, real OIDC browser E2E, production IdP and key management, authentication-failure audit completeness, and production deployment remain unverified",
+    "This owner message authorizes acceptance recording only; delivery merge and remote push require separate explicit authorization",
+    "Nurses and AI remain unable to sign or confirm clinical records"
+  ],
+  "integrity_sha256": "4f35723de27b2498b2835df978e303ccd00de9d044c4fcfeb9e165ec60b3433b"
+}

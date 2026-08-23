@@ -24,10 +24,12 @@ function doctorPrincipal(
 
 function auditRepository(): WorkspaceAccessAuditRepository & {
   recordAuthenticationEvent: ReturnType<typeof vi.fn>;
+  recordIdentityLifecycleEvent: ReturnType<typeof vi.fn>;
 } {
   return {
     recordPatientHistoryRead: vi.fn().mockResolvedValue(undefined),
     recordAuthenticationEvent: vi.fn().mockResolvedValue(undefined),
+    recordIdentityLifecycleEvent: vi.fn().mockResolvedValue(undefined),
   };
 }
 

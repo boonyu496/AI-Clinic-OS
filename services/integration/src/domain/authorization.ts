@@ -38,6 +38,10 @@ export interface ClinicalQualification {
  */
 export interface AuthenticatedPrincipal {
   id: string;
+  /** Trusted OIDC sid/jti; never populated from a client role or scope header. */
+  authenticationIssuer?: string;
+  authenticationSessionId?: string;
+  authenticationExpiresAt?: Date;
   roleAssignments: readonly RoleAssignment[];
   clinicMemberships: readonly ClinicMembership[];
   clinicalQualifications: readonly ClinicalQualification[];

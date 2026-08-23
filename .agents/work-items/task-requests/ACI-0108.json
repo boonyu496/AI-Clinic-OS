@@ -1,0 +1,137 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "afc41bbb-497e-4735-87ae-3e49dc5641a3",
+  "work_item_id": "ACI-0108",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "d3f84f97-1321-49ed-9376-568efcc3d0a3",
+  "causation_id": "e7e0af74-02ac-4691-af76-d0dd26297339",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/approvals/IAM-01-closure-owner-confirmation.json",
+        "integrity_sha256": "504a9feb1d08b7b66325937c9b1dc3b7137ef33f6330219e58b1f14e7718f99e",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner confirmed IAM-01 closure and authorized proceeding to ACI-0108 on 2026-08-23."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "5786ace7f36f42bc954dd7e316fc0a044717472cba28cc9575cb9894e1bdc272"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md#1",
+      "integrity_sha256": "f6aa751f9f11d42021dfd13c8f51eb0cb42c77879ec2f15e7a022867819b61eb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Queue entry ACI-0108: invite/staff account lifecycle + MFA + session revocation with negative E2E; 4 days; one seam; human gate MFA policy confirmation."
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/approvals/ACI-0108-mfa-policy-confirmation.json",
+      "integrity_sha256": "4605573e17afbfa8d86d63a965cf16dc0585aa402fed2883c3f93e5d0fc1ec61",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner Option-C ruling: TOTP enrollment/verification and session revocation infrastructure only, enforcement off by default behind server-side configuration."
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/approvals/ACI-0108-identity-model-option-a.json",
+      "integrity_sha256": "4d0cfeecf3d1dc7782f19538e80bf48ebcd4239489c8b12f1cf7c97f314041d5",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner selected Option A: verified OIDC subject onboarding, transactional identity plus audit, and OIDC sid/jti-bound revocable sessions."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_IMPLEMENTATION",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate": "MFA_POLICY_CONFIRMATION",
+        "status": "SATISFIED",
+        "record_ref": "repo://.agents/work-items/approvals/ACI-0108-mfa-policy-confirmation.json"
+      },
+      {
+        "gate": "IDENTITY_MODEL_CONFIRMATION",
+        "status": "SATISFIED",
+        "record_ref": "repo://.agents/work-items/approvals/ACI-0108-identity-model-option-a.json"
+      }
+    ]
+  },
+  "objective": "Deliver staff identity lifecycle infrastructure in services/integration: admin-issued staff invitations with single-use acceptance, server-side sessions with immediate revocation, and TOTP MFA enrollment/verification (AES-256-GCM encrypted secrets), all tenant/clinic scoped and audited; enforcement of MFA stays off by default behind explicit server-side configuration per owner Option-C ruling.",
+  "non_goals": [
+    "不建设患者端或任何 /patient 路由",
+    "不在本轮强制启用 MFA（仅基础设施 + 服务端配置开关）",
+    "不引入新的顶层服务或数据库；持久化使用 Integration 现有 PostgreSQL",
+    "不提交任何真实凭据、密钥或真实员工身份信息"
+  ],
+  "allowed_paths": [
+    "services/integration/src/adapters/**",
+    "services/integration/src/routes/**",
+    "services/integration/src/domain/**",
+    "services/integration/src/database/**",
+    "services/integration/src/ports/**",
+    "services/integration/migrations/**",
+    "services/integration/src/app.ts",
+    "services/integration/src/config.ts",
+    "services/integration/src/config.test.ts",
+    "services/integration/src/server.ts",
+    ".env.example",
+    ".agents/work-items/task-requests/ACI-0108.json",
+    ".agents/work-items/ACI-0108.json",
+    ".agents/work-items/handoffs/ACI-0108.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/agent-outputs/ACI-0108.json",
+    ".agents/work-items/approvals/ACI-0108-identity-model-option-a.json",
+    ".agents/work-items/validation-reports/ACI-0108-candidate-validation.json",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止在前端或请求参数中提供 MFA 强制开关",
+    "禁止明文存储 TOTP 共享密钥或会话令牌（只存哈希/加密材料）",
+    "禁止绕过既有 authorization service 直接放行",
+    "禁止在审计写入不可用时放行高风险身份动作",
+    "禁止直接推送 delivery 分支（本子项走独立分支合入）"
+  ],
+  "inputs": [
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/identity-domain.ts",
+      "integrity_sha256": "fb63482dab13ddfc43f5d4e41dbdee9767d5b8cd03ccce0df2d3741afbbf91ea",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Existing identity-domain principal resolution to extend without rewriting."
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/10-AUDIT-SPEC.md",
+      "integrity_sha256": "e6ccde69c0665c49f51dc9e900ac76f77f2cf66ad4fce01a009872b1bcd559e2",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Audit spec for identity lifecycle events."
+    }
+  ],
+  "expected_outputs": [
+    "Migration creating persistent identity, staff_invitation, OIDC-bound staff_session and staff_mfa_totp tables with tenant/clinic scoping",
+    "Domain module for invite tokens, session issue/revoke and RFC 6238 TOTP with constant-time verification",
+    "Postgres repository adapter and admin-guarded routes for invite create/accept, TOTP setup/confirm and session revoke",
+    "Audit records for invitation issued/accepted, TOTP confirmed and session revoked, each carrying correlation_id",
+    "Unit/integration tests including negative paths: expired/revoked invitations, wrong TOTP codes, revoked session rejection, cross-tenant denial"
+  ],
+  "acceptance_criteria": [
+    "Admin can issue a single-use staff invitation; acceptance expires and cannot be replayed",
+    "Sessions are stored server-side and a revoked session is rejected on the next protected request even with a valid bearer token",
+    "TOTP secrets are encrypted at rest (AES-256-GCM) and verification uses constant-time comparison with bounded clock drift",
+    "MFA enforcement is off by default and controllable only via explicit server-side configuration",
+    "All identity lifecycle actions write audit records with correlation_id; audit write failure fails closed",
+    "All new tests pass and existing suites remain green; no secrets committed"
+  ],
+  "fallback": "If the full vertical slice cannot be completed in this round, land the migration plus domain/repository core with tests as PARTIAL, keep all new routes gated off until wiring completes, and record remaining work explicitly in the handoff.",
+  "integrity_sha256": "b394a966d06f49172d93eb1a1f4dd02d77e31baffe2ea47665b2150899439a9d"
+}

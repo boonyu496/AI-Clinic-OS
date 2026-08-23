@@ -902,3 +902,104 @@
 - 阻塞或剩余风险：无新增；遗留边界同前（持久身份域仓储缺失、认证失败审计在 ACI-0108）。
 - 下一步明确动作：领取 ACI-0108（邀请/员工账户生命周期 + MFA + 会话撤销），实施前先获所有者 MFA 策略确认（其人类门禁）。
 - 建议技能：codebase-design。
+## 交接记录：ACI-0107c 登录审计与审计失败关闭（独立实现 + 自审）
+
+- **更新时间与状态**：2026-08-23 15:25（Asia/Shanghai），实现完成，自审门禁全绿，未提交（留待项目所有者审查/提交）。
+- **任务目标**：交付计划队列第 11 节 ACI-0107c——认证/登录事件写入审计并携带 correlation_id；审计写入失败时 fail-closed 拒绝认证/受保护访问且错误对用户可见；复用既有审计端口与 PostgresWorkspaceAccessAuditRepository 模式。
+- **完成结果**：
+  - 登录审计：`AuditedPrincipalResolver`（ACI-0107b 已有）在每次受保护请求解析主体后按生效角色写 `AUTHENTICATION_SUCCEEDED` 审计，携带请求 correlation_id；组合根接线已在 server.ts 生效。本轮新增身份生命周期审计事件类型（STAFF_INVITATION_ISSUED/ACCEPTED、MFA_TOTP_ENROLLMENT_STARTED/CONFIRMED、SESSION_ISSUED/REVOKED），复用同一 `authentication_audit_event` 表与端口方法 `recordIdentityLifecycleEvent`，不发明平行审计通道。
+  - Fail-closed：审计仓储未配置 → 503 `AUDIT_WRITE_UNAVAILABLE`；审计写入抛错 → 503 `AUDIT_WRITE_FAILED`（retryable=true），结构化错误含 correlationId，对用户可见，不降级为可忽略提示。既有登录审计 fail-closed 测试保持通过。
+  - 附带落地 ACI-0108 域层与路由（staff-identity-lifecycle 纯函数 + /v1/staff-identity/* 路由），因迁移 0008 与端口文件已存在于工作树，为使 ACI-0107c 的审计事件有真实调用面而完成最小垂直接线；授权动作目录新增 5 个 STAFF_IDENTITY 动作（邀请创建仅 CLINIC_ADMIN）。
+- **变更文件**（均在允许路径内）：
+  - 新增：`services/integration/src/domain/staff-identity-lifecycle.ts` 及其测试、`src/routes/staff-identity.ts` 及其测试、`src/database/staff-identity-lifecycle-repository.ts`、`src/ports/staff-identity-lifecycle-repository.ts`、迁移 `0008_create_staff_identity_lifecycle.sql`（本轮前已存在，本轮补齐代码侧）。
+  - 修改：`domain/authorization-actions.ts`（+5 动作）、`ports/workspace-access-audit-repository.ts`（+IdentityLifecycleAuditInput 与端口方法）、`database/workspace-access-audit-repository.ts`（+recordIdentityLifecycleEvent）、`app.ts`（注册 staff-identity 路由并转发 now/mfaEncryptionKeyHex）、3 个既有测试夹具补齐新端口方法、`domain/authorization.test.ts` 目录清单更新（新增动作登记，非弱化断言）。
+- **实际执行的检查及结果**（全部 EXIT 0）：`corepack pnpm format:check`、`lint`、`typecheck`、`--filter @ai-clinic/integration test`（35 文件 199 用例全绿）、`validate:work-items`（PASS）、`validate:handoffs`（PASS）、`git diff --check`。未运行 build/verify 全量（本轮无前端变更，理由：范围限于 integration 服务）。
+- **数据归属/权限/审计/临床安全影响**：临床事实仍唯一源 Medplum/FHIR；本变更只涉第一方身份数据（staff_invitation/staff_session/staff_mfa_totp），带 tenant_id+clinic_id 作用域；令牌/TOTP 仅存哈希或 AES-256-GCM 密封材料，明文不落库不入日志；审计走既有 PostgresWorkspaceAccessAuditRepository 同一表与端口；无临床签署/处方/发药行为变化；AI 不产生任何正式医疗动作。
+- **阻塞或剩余风险**：Postgres 仓储新方法仅有单元级 mock 测试，未跑真实数据库集成（证据等级受限）；server.ts 生产接线依赖 MFA_ENCRYPTION_KEY 环境变量注入（.env.example 未在本轮更新）；ACI-0107c 变更未提交，工作树含其他在途资产，提交需所有者裁定。
+- **下一步明确动作**：项目所有者审查后提交本轮变更；如需闭环 ACI-0107c 验收，建议补一次真实 Postgres 的仓储集成验证后再提升证据等级。
+- **证据等级**：**TESTED**（vitest 单元+应用级集成测试全绿；非 INTEGRATION-VERIFIED，因未连真实 Medplum/ERPNext/Postgres）。
+- **建议技能**：下一会话继续使用仓库宪法遵守、Windows PowerShell 无 `$` 命令写法、corepack pnpm 验证命令映射。
+
+## 2026-08-23 15:35 GMT+8｜ACI-0108 在途实现接续审查暂停（身份模型待所有者裁决）
+
+- **状态**：`REVIEWED / CHANGES_REQUIRED / PAUSED_FOR_HUMAN_IDENTITY_POLICY_DECISION`；当前分支 `aci-0108-invite-mfa-session-revocation @ 81b1cada`，工作树保持 9 个已跟踪修改 + 7 个未跟踪文件，未提交、未推送。现有自动化证据为 `TESTED`，但 ACI-0108 验收未通过，不能标为 `INTEGRATION-VERIFIED` 或完成。
+- **任务目标**：接续 Ox Alpha，先核对交接/Git 基线，再审查并安全收尾 ACI-0108，计划补迁移 0007+0008 与 Postgres 仓储真实集成验证。
+- **完成结果**：确认提示词中的 ACI-0107c 状态已过时——ACI-0107c 已提交、验收并合入 delivery；当前未提交资产实际属于 ACI-0108。审查发现三项阻断：(1) 身份状态写入后才写审计，审计失败时数据库变更不会回滚，不满足 fail-closed；(2) 会话撤销只由独立 `/sessions/current` 端点检查，未进入所有受保护请求的 PrincipalResolver 链；(3) 邀请接受要求调用者已具备员工 principal，未入库的新员工无法通过该路径完成入职，且工单未裁决邀请如何绑定已验证 OIDC subject。当前自定义会话 token 还与 OIDC Bearer 使用同一 Authorization 语义，模型不明确。
+- **变更文件**：本轮仅追加 `AI-HANDOFF.md` 并覆盖 `C:\Temp\ai-clinic-os-handoff.md`；未修改应用代码、迁移、测试、依赖或配置，未覆盖既有在途资产。
+- **实际检查**：读取仓库/临时交接、AGENTS/交付计划第 11 节、ACI-0108 TaskRequest/工单/人类 MFA 门禁、RBAC/审计/测试基线、实现与测试；核对 Git 分支/HEAD/status/历史/远程链。`origin` 在本工作区为本机 `D:/chengxu/Clinic Management System`，该源仓库的 origin 才是 GitHub；未推送。执行 `corepack pnpm --filter @ai-clinic/integration test`（35 文件/199 用例 PASS）、`corepack pnpm typecheck`、`corepack pnpm lint`、`git diff --check`，均 EXIT 0。
+- **数据归属/权限/审计/临床安全影响**：未产生运行时变化。审查阻止了“返回 503 但身份写入已成功”的假 fail-closed，也未允许护士/AI 获得任何临床确认能力。Medplum/FHIR 与 ERPNext/Marley 所有权不变；未接触真实患者/员工数据或密钥。
+- **阻塞或剩余风险**：需项目所有者选择身份模型。推荐方案 A：邀请接受先验证 OIDC 身份但不要求既有员工授权，接受时在单一 Postgres 事务内建立/绑定 server-owned identity、角色/诊所关系并写审计；会话绑定 OIDC `jti/sid`，撤销检查装饰 PrincipalResolver，MFA 强制仍默认关闭且仅服务端配置。保守方案 B：按 TaskRequest fallback 仅提交迁移+domain+Postgres repository+测试为 `PARTIAL`，保持所有新路由和运行时接线关闭，另立后续策略工项。
+- **下一步明确动作**：所有者回复选择 A 或 B；选择 A 后先写失败测试覆盖审计回滚与“撤销后下一受保护请求拒绝”，再实现最小事务/解析器接线并跑真实 Postgres；选择 B 后只做隔离库与仓储验证并选择性提交安全核心，不提交路由接线。
+- **建议技能**：`karpathy-guidelines`、`tdd`、`codebase-design`。
+
+## 2026-08-23 16:11 GMT+8｜ACI-0108 身份生命周期实现候选已提交，等待独立审查
+
+- **状态**：`AWAITING_VALIDATION`；实现候选提交 `6d649d5eb96c1b00d347d57d009e789556c9550d` 位于 `aci-0108-invite-mfa-session-revocation`，未推送、未合入 delivery。证据分级：代码 `IMPLEMENTED`、自动化行为 `TESTED`、仅 PostgreSQL 迁移/仓储/事务边界 `INTEGRATION-VERIFIED`；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- **任务目标**：按所有者身份模型方案 A 与既有 MFA 方案 C 完成 ACI-0108：经验证 OIDC 邀请入职、持久身份/成员/角色、OIDC `sid/jti` 绑定会话与撤销、加密 TOTP 基础设施、事务内身份审计和服务端 MFA 配置。
+- **完成结果**：新增 migration 0008 与 Postgres 身份仓储；邀请接受不要求预存 staff principal，身份/成员/角色/审计原子落库且 DOCTOR 不自动获得医师资格；会话撤销在 PrincipalResolver 接缝于下一受保护请求生效并校验会话主体；OIDC 优先 `sid`、其次 `jti`；邀请/会话读取把 tenant/clinic 作用域下推 SQL；TOTP 待确认与已确认查询分离，避免重绑定遮蔽既有确认状态；审计失败回滚并返回结构化 503。
+- **变更文件**：实现与测试见提交 `6d649d5`；主要入口为 `services/integration/migrations/0008_create_staff_identity_lifecycle.sql`、`services/integration/src/routes/staff-identity.ts`、`services/integration/src/database/staff-identity-lifecycle-repository.ts`、`services/integration/src/database/identity-domain-repository.ts`、`services/integration/src/adapters/construction/staff-identity-policy-principal-resolver.ts`、`services/integration/src/server.ts`；治理材料位于 `.agents/work-items/ACI-0108.json` 及其 TaskRequest、AgentOutput、approval、handoff。
+- **实际检查及结果**：全部 EXIT 0：`corepack pnpm format:check`、`lint`、`typecheck`、`build`、带 `TEST_DATABASE_URL` 的 `corepack pnpm test`（integration 37 文件/212 用例，doctor-web 1 文件/16 用例）、`validate:agent-governance`、`validate:work-items`、`validate:handoffs`、`audit:dependencies`、`git diff --check`。隔离 PostgreSQL 16 从空库执行 0001—0008，第二次迁移无重复执行；账本 8 条、7 个新增身份表与会话作用域唯一索引已查询确认。验证结束后已删除临时容器 `aci0108-pg` 及其无引用匿名测试卷。
+- **数据归属/权限/审计/临床安全影响**：身份数据仅在 Integration 现有 PostgreSQL；Medplum/FHIR 与 ERPNext/Marley 所有权不变。新增身份动作均服务端授权、tenant/clinic 作用域、带 `correlation_id` 审计且审计失败 fail-closed；TOTP 仅存 AES-256-GCM 密文，会话仅存 issuer+sid/jti 哈希；未提交密钥、真实员工或患者数据。护士/AI 仍不能签署、确认临床记录或获得医师资格。
+- **阻塞或剩余风险**：`manus.independent-review` 尚未审查，项目所有者尚未验收；真实生产 IdP、密钥管理、浏览器临床 E2E、Medplum/ERPNext 联调和部署未验证。当前 MFA 开关检查“已确认 TOTP enrollment”，不等于 IdP 本次登录提供了 MFA 证明；认证失败审计完整覆盖仍需后续核对。
+- **下一步明确动作**：独立审查者在提交 `6d649d5` 上复跑关键门禁并审查权限/审计/迁移；PASS 后生成 validation report、更新为 `VALIDATED_CANDIDATE`，再请求项目所有者验收。验收前不得合入 delivery、推送交付分支或声明生产可用。
+- **建议技能**：`karpathy-guidelines`、`tdd`、`codebase-design`；独立审查建议使用仓库治理校验与真实 PostgreSQL 测试流程。
+
+## 2026-08-23 16:21 GMT+8｜ACI-0108 独立审查启动前暂停（等待发送确认）
+
+- **状态**：`AWAITING_VALIDATION / PAUSED_FOR_EXTERNAL_MESSAGE_CONFIRMATION`；当前分支 `aci-0108-invite-mfa-session-revocation @ 76a09cad`，应用候选仍为 `6d649d5eb96c1b00d347d57d009e789556c9550d`，未推送、未合入 delivery。
+- **任务目标**：严格继续 ACI-0108，通过真实不同主体 `manus.independent-review` 审查固定候选，而不是由实现者自行签发独立验证结论。
+- **完成结果**：重新读取长期/临时交接并核对 Git 干净基线；启动本机 Manus，读取既有“能否审查 ox-alpha”任务，确认其证据属于旧 ACI-0107（Integration 164 项、OIDC adapter-only），不能复用到 ACI-0108。尚未发送新的外部消息。
+- **变更文件**：本轮仅追加 `AI-HANDOFF.md` 并覆盖 `C:\Temp\ai-clinic-os-handoff.md`；没有修改应用、迁移、测试或治理状态。
+- **实际检查及结果**：`git branch --show-current`、`git rev-parse HEAD`、`git status --porcelain=v1 -uall` 与远程核对完成；工作树启动时干净。Manus 桌面端已真实启动并读取旧任务，旧任务不含提交 `6d649d5`。
+- **数据归属/权限/审计/临床安全影响**：未发送代码、患者数据、员工数据、密钥或凭据；未改变权限、审计或临床运行时。继续保持护士/AI 不可签署临床记录及审计 fail-closed 边界。
+- **阻塞或剩余风险**：需要项目所有者确认发送新的 Manus 审查请求。没有该确认，不能通过 UI 代表用户向外部 AI 发消息；没有独立审查结果，不能把工项更新为 `VALIDATED_CANDIDATE`。
+- **下一步明确动作**：所有者确认后，向 Manus 发送只读审查请求：固定 `D:\chengxu\clinic-clean-base` 的实现提交 `6d649d5`，禁止修改主工作树/提交/推送，要求审查权限、tenant/clinic 隔离、审计事务回滚、OIDC sid/jti 会话撤销、TOTP 加密/MFA 默认关闭、migration 0008，并输出 PASS 或 CHANGES_REQUIRED 及可核验命令/发现。
+- **建议技能**：`computer-use`（真实调用 Manus）、`karpathy-guidelines`（限制审查范围）；如发现缺陷再用 `tdd` 修复。
+
+## 2026-08-23 16:26 GMT+8｜ACI-0108 首次 Manus 审查因目标不可见阻断
+
+- **状态**：`AWAITING_VALIDATION / MANUS_INPUT_UNVERIFIABLE / PAUSED_FOR_LOCAL_ACCESS_CONFIRMATION`；当前分支 `aci-0108-invite-mfa-session-revocation @ 76bf805d`，应用候选仍为本地未推送提交 `6d649d5eb96c1b00d347d57d009e789556c9550d`。
+- **任务目标**：取得 `manus.independent-review` 对固定 ACI-0108 候选的真实只读独立审查结论。
+- **完成结果**：所有者确认后已向 Manus 发送完整只读审查请求。Manus 明确输出 `CHANGES_REQUIRED`，但结论仅因“审查输入不可验证”：通用任务云端沙箱看不到 Windows 路径，只读克隆 GitHub 后也不存在未推送的 `6d649d5`；Manus 明确说明这不是实现代码缺陷判断。尚未获得有效独立代码审查。
+- **变更文件**：本轮仅追加 `AI-HANDOFF.md` 并覆盖 `C:\Temp\ai-clinic-os-handoff.md`；未修改应用、迁移、测试、工项状态或 Git 配置。
+- **实际检查及结果**：Manus 实际任务标题 `AI Clinic OS ACI-0108 Read-Only Security Review Guide`，审查主体显示 `manus.independent-review`，目标 SHA/分支正确；其沙箱候选路径不存在，GitHub 克隆执行 `git cat-file -t 6d649d5...` 返回目标对象不存在，因此未运行代码/迁移/Postgres 门禁。回到 Manus 项目页后确认存在已配置的“Manus 桌面端”本地连接入口。仓库工作树仍干净，无 ACI-0108 测试容器残留。
+- **数据归属/权限/审计/临床安全影响**：首次消息只包含仓库路径、提交 SHA 与审查要求，没有传输患者/员工数据、密钥或 `.env`。没有运行时变化，没有降低权限、审计或临床确认边界。
+- **阻塞或剩余风险**：需所有者明确允许 Manus 通过现有项目的“Manus 桌面端”只读访问 `D:\chengxu\clinic-clean-base` 源码，并在项目上下文重新发送同一请求。未授权前不能提供本地代码；未取得有效审查前不能登记 `VALIDATED_CANDIDATE`。
+- **下一步明确动作**：所有者确认本地源码只读访问后，在 `ai诊所管理系统` Manus 项目中启动任务、选择 `Manus 桌面端`，重发固定 SHA 请求；继续禁止读取 `.env`/凭据、修改文件、提交、推送和合入。
+- **建议技能**：`computer-use`；取得有效 findings 后，如需修复使用 `tdd` 与 `karpathy-guidelines`。
+
+## 2026-08-23 17:13 GMT+8｜ACI-0108 首轮本地 Manus 审查整改完成，等待复审发送确认
+
+- **状态**：`AWAITING_VALIDATION / CORRECTED_CANDIDATE_READY_FOR_INDEPENDENT_REVIEW`；分支 `aci-0108-invite-mfa-session-revocation`，应用修复提交 `3980593`，治理证据提交 `8a97b35`，未推送、未合入 delivery。证据等级：代码 `IMPLEMENTED`、自动化行为 `TESTED`、仅 PostgreSQL 迁移/仓储/事务边界 `INTEGRATION-VERIFIED`；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- **任务目标**：在所有者确认的本地只读范围内取得 Manus 对 ACI-0108 的真实独立审查，严格修复其有效 findings，并保持所有者 MFA 方案 C、审计 fail-closed、tenant/clinic 隔离与临床权限红线。
+- **完成结果**：Manus 成功读取本地仓库并对旧候选应用树给出 `CHANGES_REQUIRED`。已按 TDD 修复三项授权范围内问题：(1) 所有受保护请求缺少已登记 server session 时返回 401 `SESSION_NOT_FOUND`，仅 session 登记路由使用经验证且写认证审计的 bootstrap resolver；(2) 新增递增迁移 `0009_enforce_identity_child_scope.sql`，以 membership+tenant+clinic 复合外键拒绝角色/资格跨 clinic 失配；(3) 补齐会话登记/撤销、TOTP 确认的真实 Postgres 审计失败事务回滚，以及对应路由 503 `AUDIT_WRITE_FAILED` 负向测试。Manus 建议的“每次登录 MFA 证明”未实现：所有者 Option C 明确本轮仅交付默认不强制的 TOTP/撤销基础设施，擅自扩张生产身份策略不获授权。
+- **变更文件**：应用提交 `3980593` 修改 `staff-identity-policy-principal-resolver.ts(+test)`、`routes/staff-identity.ts(+test)`、`app.ts`、`server.ts`、`staff-identity-lifecycle-repository.postgres.test.ts`，新增 migration 0009；治理提交 `8a97b35` 更新 `.agents/work-items/ACI-0108.json`、`agent-outputs/ACI-0108.json`、`handoffs/ACI-0108.md` 并重算相关 SHA-256。
+- **实际检查及结果**：新 session 策略测试先 RED 后 GREEN；bootstrap 路由测试先 RED 后 GREEN；复合作用域插入测试在 0008 基线先 RED、应用 0009 后 GREEN。隔离 `postgres:16-alpine` 空库从 0001—0009 迁移 EXIT 0，第二次迁移幂等 EXIT 0，账本 9 条且三个复合约束查询存在；真实 Postgres 仓储测试 11/11。`corepack pnpm verify` 在 `TEST_DATABASE_URL` 下整体 EXIT 0：治理三项 PASS、依赖审计无高危、format/lint/typecheck/build 全绿、integration 37 文件 223/223、doctor-web 1 文件 16/16；`git diff --check` EXIT 0。仅本轮精确命名测试容器已删除，旧测试匿名卷经核对后单独删除，最终 tmpfs 容器未创建数据卷且已删除；未触碰其他 Docker 资产。
+- **数据归属/权限/审计/临床安全影响**：身份与认证审计仍归 Integration PostgreSQL，Medplum/FHIR 与 ERPNext/Marley 所有权不变；无患者数据、真实员工数据、令牌或密钥进入代码/日志/提交。缺失会话及审计失败均 fail-closed，tenant/clinic 作用域由数据库复合外键加强；未赋予护士/AI 医师资格或任何临床签署/确认能力。
+- **阻塞或剩余风险**：修复候选尚未由 `manus.independent-review` 复审，项目所有者尚未验收，故不能生成 PASS validation report、合入或推送。MFA 强制默认关闭；已确认 enrollment 不等于本次 IdP 登录的 MFA 证明，真实生产 IdP/密钥管理、认证失败审计完整性、浏览器 E2E、Medplum/ERPNext 联调与部署均未验证。
+- **下一步明确动作**：项目所有者确认后，把应用提交 `3980593`（及治理 HEAD）发送给 Manus 做新一轮本地只读复审；只有复审 PASS 后才生成 validation report 并请求所有者验收。未确认前不代表所有者发送新消息，不推送或合入。
+- **建议技能**：`computer-use`（Manus 本地只读复审）、`tdd`、`karpathy-guidelines`。
+
+## 2026-08-23 18:05 GMT+8｜ACI-0108 Manus 第二轮本地只读复审 PASS，候选进入所有者验收门
+
+- **状态**：`VALIDATED_CANDIDATE / OWNER_ACCEPTANCE_PENDING`；分支 `aci-0108-invite-mfa-session-revocation`，应用修复提交 `39805937eeb2826dd03c5f92682c55fa6d27e930`，复审输入治理 HEAD `8a6a47e8d0cf08db81c5e078015daea25c10412a`，未推送、未合入 delivery。证据等级为 `TESTED`，仅 PostgreSQL 迁移、约束、仓储和事务边界为 `INTEGRATION-VERIFIED`；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- **任务目标**：按所有者明确授权，把固定应用提交和治理 HEAD 发送给 `manus.independent-review` 做第二轮本地只读复审，并如实登记结果，不代替所有者验收。
+- **完成结果**：Manus 结论 `PASS`，HIGH/MEDIUM/LOW 均无发现；确认 H-01 session fail-closed、M-01 复合作用域外键和 M-02 五类身份生命周期审计失败回滚均已关闭；H-02 按所有者 `APPROVED_OPTION_C_INFRASTRUCTURE_ONLY` 处理为后续生产身份策略风险。新增证据摘录和 validation report，更新 ACI-0108 工项、AgentOutput、handoff 和索引为 `VALIDATED_CANDIDATE`；另补 handoff 校验器遗漏该 schema 合法状态的单行白名单。
+- **变更文件**：`.agents/work-items/evidence/ACI-0108-manus-review2.md`、`.agents/work-items/validation-reports/ACI-0108-candidate-validation.json`、`.agents/work-items/ACI-0108.json`、`.agents/work-items/agent-outputs/ACI-0108.json`、`.agents/work-items/handoffs/ACI-0108.md`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`.agents/scripts/check-handoffs.mjs`、`AI-HANDOFF.md`；临时快照覆盖。
+- **实际检查及结果**：Manus 只读复审复跑 format/lint/typecheck/build、三项治理门禁、dependency audit、`git diff --check` 全部 EXIT 0；integration 37 文件 223/223、PostgreSQL 仓储 11/11、resolver+route 定向 18/18 通过；隔离 PostgreSQL 0001—0009、幂等复跑、9 条账本、三项约束和跨 clinic 拒绝通过。登记后本机复跑 `format:check`、`validate:agent-governance`、`validate:work-items`、`validate:handoffs`、`git diff --check` 全部 PASS/EXIT 0；Manus 临时容器和匿名卷均不存在。
+- **数据归属/权限/审计/临床安全影响**：无应用运行时变更；身份与认证审计仍归 Integration PostgreSQL，Medplum/FHIR 与 ERPNext/Marley 所有权不变。未读取或提交 `.env`、凭据、真实身份或患者数据；审计失败、缺失/撤销会话继续 fail-closed；护士和 AI 仍不能签署或确认临床记录。
+- **阻塞或剩余风险**：项目所有者最终验收未完成，因此禁止合入或推送交付分支。真实 OIDC 浏览器 E2E、生产 IdP/密钥管理、生产审计网络/部署、每次登录 MFA 证明、认证失败审计完整性和 Medplum/ERPNext 端到端联调未验证。
+- **下一步明确动作**：请求所有者明确验收 ACI-0108 `VALIDATED_CANDIDATE`；只有验收记录落库后才可按既定 `--no-ff` 合入 delivery，推送仍需单独明确授权。
+- **建议技能**：`computer-use`（如需回看 Manus）、`tdd`、`karpathy-guidelines`。
+
+## 2026-08-23 18:01 GMT+8｜ACI-0108 项目所有者验收登记完成
+
+- **状态**：`ACCEPTED / DELIVERY_MERGE_AND_PUSH_NOT_AUTHORIZED`；当前分支 `aci-0108-invite-mfa-session-revocation`，验收前治理提交 `57111e80c7510a36e6a62fdab2287e25704d3c01`，应用修复提交 `39805937eeb2826dd03c5f92682c55fa6d27e930`。未合入 delivery，未推送远程。
+- **任务目标**：把项目所有者“确认验收”的明确裁决登记为 ACI-0108 最终 owner acceptance，同时保持验收、合入和推送三个动作的权限边界。
+- **完成结果**：新增 `.agents/work-items/approvals/ACI-0108-owner-acceptance.json`，引用 Manus 第二轮 PASS validation report 与固定提交；ACI-0108 工项更新为 `ACCEPTED`，AgentOutput、handoff 与索引同步，handoff 校验器补齐 schema 已支持的 `ACCEPTED` 状态。验收记录明确不包含 delivery 合入或远程推送授权。
+- **变更文件**：`.agents/work-items/approvals/ACI-0108-owner-acceptance.json`、`.agents/work-items/ACI-0108.json`、`.agents/work-items/agent-outputs/ACI-0108.json`、`.agents/work-items/handoffs/ACI-0108.md`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`.agents/scripts/check-handoffs.mjs`、`AI-HANDOFF.md`；临时快照覆盖。
+- **实际检查及结果**：`corepack pnpm format:check`、`validate:agent-governance`、`validate:work-items`、`validate:handoffs`、`git diff --check` 全部 PASS/EXIT 0；审批、AgentOutput 与工项自哈希及文件引用 SHA-256 已重算核对。未重复运行应用测试，因为本轮仅新增验收治理材料，运行时代码仍是 Manus 已验证的固定应用提交。
+- **数据归属/权限/审计/临床安全影响**：纯治理登记，无运行时、数据模型或迁移变化；Medplum/FHIR、ERPNext/Marley 与 Integration 身份数据归属不变；审计/会话 fail-closed 和 tenant/clinic 隔离不变；护士和 AI 仍不能签署或确认临床记录；未处理真实患者/员工数据、密钥或凭据。
+- **阻塞或剩余风险**：delivery 本地合入与远程推送尚未获单独授权；真实 OIDC 浏览器 E2E、生产 IdP/密钥管理、生产审计网络/部署、每次登录 MFA 证明、认证失败审计完整性和 Medplum/ERPNext 端到端联调仍未验证。证据等级保持 `TESTED` + PostgreSQL 边界 `INTEGRATION-VERIFIED`，不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- **下一步明确动作**：等待所有者明确授权本地 `--no-ff` 合入 delivery；如需推送远程，另行明确授权。未授权前保持当前特性分支。
+- **建议技能**：`karpathy-guidelines`；发布动作继续遵循仓库治理与非破坏性 Git 纪律。

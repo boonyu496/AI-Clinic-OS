@@ -47,6 +47,10 @@ describe("authorization action catalog", () => {
       "CLINIC_PROFILE_READ",
       "CLINIC_STAFF_ROSTER_READ",
       "CLINIC_WORKSPACE_CAPABILITY_SCOPE_READ",
+      "STAFF_INVITATION_CREATE",
+      "MFA_TOTP_MANAGE",
+      "STAFF_SESSION_CREATE",
+      "STAFF_SESSION_REVOKE",
     ]);
     expect(Object.keys(authorizationActionCatalog)).toEqual(
       authorizationActions,

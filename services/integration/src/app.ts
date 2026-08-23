@@ -13,6 +13,8 @@ import type { DrugCatalogReader } from "./ports/drug-catalog-reader.js";
 import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
 import type { InventoryStatusReader } from "./ports/inventory-status-reader.js";
 import type { PrincipalResolver } from "./ports/principal-resolver.js";
+import type { StaffIdentityLifecycleRepository } from "./ports/staff-identity-lifecycle-repository.js";
+import type { VerifiedIdentityResolver } from "./ports/verified-identity-resolver.js";
 import type { StaffRosterViewReader } from "./ports/staff-roster-view-reader.js";
 import type { WorkspaceAccessAuditRepository } from "./ports/workspace-access-audit-repository.js";
 import type { WorkspaceCapabilityScopeReader } from "./ports/workspace-capability-scope-reader.js";
@@ -24,6 +26,7 @@ import { registerDoctorWorkspaceRoutes } from "./routes/doctor-workspace.js";
 import { registerDrugCatalogRoutes } from "./routes/drug-catalog.js";
 import { registerInventoryStatusRoutes } from "./routes/inventory-status.js";
 import { registerPatientRoutes } from "./routes/patients.js";
+import { registerStaffIdentityRoutes } from "./routes/staff-identity.js";
 
 const SERVICE_NAME = "clinic-integration";
 const SERVICE_VERSION = "0.2.0";
@@ -36,6 +39,8 @@ export interface BuildAppOptions {
   aiDraftRepository?: AiDraftRepository;
   aiDraftApplicationService?: AiDraftApplicationService;
   principalResolver?: PrincipalResolver;
+  staffSessionBootstrapPrincipalResolver?: PrincipalResolver;
+  verifiedIdentityResolver?: VerifiedIdentityResolver;
   authorizationService?: AuthorizationService;
   workspaceAccessAuditRepository?: WorkspaceAccessAuditRepository;
   drugCatalogReader?: DrugCatalogReader;
@@ -44,6 +49,10 @@ export interface BuildAppOptions {
   clinicProfileReadPort?: ClinicProfileReadPort;
   staffRosterViewReader?: StaffRosterViewReader;
   workspaceCapabilityScopeReader?: WorkspaceCapabilityScopeReader;
+  staffIdentityRepository?: StaffIdentityLifecycleRepository;
+  mfaEncryptionKeyHex?: string;
+  /** Trusted server clock override (tests); never derived from requests. */
+  now?: () => Date;
   runtimeResolverMode?: string;
   protectedTrafficReady?: boolean;
 }
@@ -263,6 +272,28 @@ export function buildApp(options: BuildAppOptions = {}) {
       ? { principalResolver: options.principalResolver }
       : {}),
     authorizationService,
+  });
+  registerStaffIdentityRoutes(app, {
+    ...(options.staffIdentityRepository
+      ? { staffIdentityRepository: options.staffIdentityRepository }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    ...(options.staffSessionBootstrapPrincipalResolver
+      ? {
+          staffSessionBootstrapPrincipalResolver:
+            options.staffSessionBootstrapPrincipalResolver,
+        }
+      : {}),
+    ...(options.verifiedIdentityResolver
+      ? { verifiedIdentityResolver: options.verifiedIdentityResolver }
+      : {}),
+    authorizationService,
+    ...(options.mfaEncryptionKeyHex
+      ? { mfaEncryptionKeyHex: options.mfaEncryptionKeyHex }
+      : {}),
+    ...(options.now ? { now: options.now } : {}),
   });
   registerDoctorWorkspaceRoutes(app, {
     ...(options.clinicalGateway

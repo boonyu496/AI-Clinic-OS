@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0108",
+  "scope": "Identity onboarding, audit atomicity and OIDC-bound session model for ACI-0108",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-08-23",
+  "decision": "APPROVED_OPTION_A_OIDC_SUBJECT_AND_SESSION_BINDING",
+  "owner_ruling_quote": "a",
+  "boundaries": [
+    "Invitation acceptance verifies OIDC identity before a staff principal exists and binds the invitation to the verified issuer and subject.",
+    "Invitation acceptance creates the server-owned identity, clinic membership and invited role with audit in one PostgreSQL transaction; a Doctor role does not create physician qualification.",
+    "Server sessions bind to a hash of the verified OIDC issuer plus sid/jti; no second bearer token is issued.",
+    "Session revocation is enforced by the PrincipalResolver on subsequent protected requests even while the OIDC token remains valid.",
+    "MFA enforcement remains off by default and is configurable only through validated server environment configuration.",
+    "The ACI-0108 allowed paths expand only as required for composition-root wiring, validated server configuration, safe environment placeholders and governance evidence."
+  ],
+  "expanded_allowed_paths": [
+    ".env.example",
+    "services/integration/src/app.ts",
+    "services/integration/src/config.ts",
+    "services/integration/src/config.test.ts",
+    "services/integration/src/server.ts",
+    ".agents/work-items/ACI-0108.json",
+    ".agents/work-items/task-requests/ACI-0108.json",
+    ".agents/work-items/handoffs/ACI-0108.md",
+    ".agents/work-items/approvals/ACI-0108-identity-model-option-a.json",
+    ".agents/work-items/validation-reports/ACI-0108-candidate-validation.json"
+  ],
+  "integrity_sha256": "723b5ad06aef7269eb30cd1d6e1a07a3c2b257e4e3eeb5be7fc5a17ed71a2e6d"
+}

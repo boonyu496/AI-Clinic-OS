@@ -15,6 +15,27 @@ export interface ProductionPrincipalResolverOptions {
   clock?: () => Date;
 }
 
+export interface ProductionIdentityRuntime {
+  verifiedIdentityResolver: OidcVerifiedIdentityResolver;
+  principalResolver: PrincipalResolver;
+}
+
+export function createProductionIdentityRuntime(
+  options: ProductionPrincipalResolverOptions,
+): ProductionIdentityRuntime {
+  const verifiedIdentityResolver = new OidcVerifiedIdentityResolver(
+    options.oidc,
+  );
+  return {
+    verifiedIdentityResolver,
+    principalResolver: new IdentityDomainPrincipalResolver(
+      verifiedIdentityResolver,
+      options.identityDomainRepository,
+      options.clock,
+    ),
+  };
+}
+
 /**
  * Composes the production authentication seam: OIDC bearer-token
  * verification followed by identity-domain principal resolution.
@@ -26,9 +47,5 @@ export interface ProductionPrincipalResolverOptions {
 export function createProductionPrincipalResolver(
   options: ProductionPrincipalResolverOptions,
 ): PrincipalResolver {
-  return new IdentityDomainPrincipalResolver(
-    new OidcVerifiedIdentityResolver(options.oidc),
-    options.identityDomainRepository,
-    options.clock,
-  );
+  return createProductionIdentityRuntime(options).principalResolver;
 }
