@@ -44,6 +44,12 @@
       "uri": "repo://.agents/work-items/validation-reports/ACI-0108-candidate-validation.json",
       "integrity_sha256": "dc857aa11e357fb0604853742473ffb47e5b645169b46396035227cdddcc826c",
       "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0108-owner-acceptance.json",
+      "integrity_sha256": "d53ba93c10681daed1f864ecd2fe7f86bc7765dcbb5d2dc311a28268d53433ba",
+      "classification": "NO_PATIENT_DATA"
     }
   ],
   "approval_plan": {
@@ -52,12 +58,12 @@
     "gates": [
       {
         "gate": "INDEPENDENT_REVIEW_AND_OWNER_ACCEPTANCE",
-        "status": "PENDING"
+        "status": "SATISFIED"
       }
     ]
   },
   "claim_status": "IMPLEMENTED_CANDIDATE",
-  "summary": "ACI-0108 corrected implemented candidate: verified OIDC invitation onboarding, persistent server-owned identity records, transactional identity lifecycle plus audit, fail-closed OIDC sid/jti session registration and revocation on the PrincipalResolver seam, encrypted TOTP infrastructure, and server-only MFA enforcement configuration. Manus second-round local read-only review concluded PASS on application commit 3980593 and governance HEAD 8a6a47e; the candidate is VALIDATED_CANDIDATE and awaits project-owner acceptance.",
+  "summary": "ACI-0108 accepted infrastructure slice: verified OIDC invitation onboarding, persistent server-owned identity records, transactional identity lifecycle plus audit, fail-closed OIDC sid/jti session registration and revocation on the PrincipalResolver seam, encrypted TOTP infrastructure, and server-only MFA enforcement configuration. Manus second-round local read-only review concluded PASS and the project owner explicitly accepted the validated candidate. Delivery merge and remote push remain separately unauthorized.",
   "artifacts": [
     {
       "kind": "migration",
@@ -77,21 +83,25 @@
     "PostgresIdentityDomainRepository persistent identity adapter",
     "StaffIdentityPolicyPrincipalResolver session revocation and optional MFA policy"
   ],
-  "risk_and_fallback": "Audit failure rolls back identity mutations. Missing database, audit, verified OIDC identity, registered server session, encryption key or required confirmed MFA fails closed. MFA enforcement remains off by default under owner Option C; confirmed enrollment is not a per-login IdP MFA proof and production policy expansion remains out of scope. Independent review passed, but owner acceptance is still required; do not merge to delivery or push the delivery branch before that gate.",
+  "risk_and_fallback": "Audit failure rolls back identity mutations. Missing database, audit, verified OIDC identity, registered server session, encryption key or required confirmed MFA fails closed. MFA enforcement remains off by default under owner Option C; confirmed enrollment is not a per-login IdP MFA proof and production policy expansion remains out of scope. Independent review and owner acceptance passed, but delivery merge and remote push remain separate actions requiring explicit authorization.",
   "handoff": {
     "next_agents": ["verification-release"],
     "acceptance_conditions": [
-      "Project owner accepts the reviewed candidate before delivery merge"
+      "Project owner separately authorizes delivery merge before mutating the delivery branch"
     ],
-    "blocked_by": []
+    "blocked_by": ["DELIVERY_MERGE_AND_PUSH_NOT_AUTHORIZED"]
   },
   "approval_status": {
     "state": "GRANTED",
-    "safe_default_active": true,
+    "safe_default_active": false,
     "gate_receipts": [
       {
         "uri": "repo://.agents/work-items/approvals/ACI-0108-identity-model-option-a.json",
         "integrity_sha256": "4d0cfeecf3d1dc7782f19538e80bf48ebcd4239489c8b12f1cf7c97f314041d5"
+      },
+      {
+        "uri": "repo://.agents/work-items/approvals/ACI-0108-owner-acceptance.json",
+        "integrity_sha256": "d53ba93c10681daed1f864ecd2fe7f86bc7765dcbb5d2dc311a28268d53433ba"
       }
     ]
   },
@@ -101,5 +111,5 @@
     "approval_principal_ref": "construction://principals/project_owner@ai-clinic-os",
     "separation_status": "RUNTIME_VERIFIED_SEPARATE"
   },
-  "integrity_sha256": "ec4dc239170fe2f01c542f7a3a0f8daf5c92a343950265493b11a00092240180"
+  "integrity_sha256": "73f70fc8cb29b69faba57d6286aa2a91e13f0e0d91e4c44cfb6d7c72ea958ee2"
 }

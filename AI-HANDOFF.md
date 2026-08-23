@@ -991,3 +991,15 @@
 - **阻塞或剩余风险**：项目所有者最终验收未完成，因此禁止合入或推送交付分支。真实 OIDC 浏览器 E2E、生产 IdP/密钥管理、生产审计网络/部署、每次登录 MFA 证明、认证失败审计完整性和 Medplum/ERPNext 端到端联调未验证。
 - **下一步明确动作**：请求所有者明确验收 ACI-0108 `VALIDATED_CANDIDATE`；只有验收记录落库后才可按既定 `--no-ff` 合入 delivery，推送仍需单独明确授权。
 - **建议技能**：`computer-use`（如需回看 Manus）、`tdd`、`karpathy-guidelines`。
+
+## 2026-08-23 18:01 GMT+8｜ACI-0108 项目所有者验收登记完成
+
+- **状态**：`ACCEPTED / DELIVERY_MERGE_AND_PUSH_NOT_AUTHORIZED`；当前分支 `aci-0108-invite-mfa-session-revocation`，验收前治理提交 `57111e80c7510a36e6a62fdab2287e25704d3c01`，应用修复提交 `39805937eeb2826dd03c5f92682c55fa6d27e930`。未合入 delivery，未推送远程。
+- **任务目标**：把项目所有者“确认验收”的明确裁决登记为 ACI-0108 最终 owner acceptance，同时保持验收、合入和推送三个动作的权限边界。
+- **完成结果**：新增 `.agents/work-items/approvals/ACI-0108-owner-acceptance.json`，引用 Manus 第二轮 PASS validation report 与固定提交；ACI-0108 工项更新为 `ACCEPTED`，AgentOutput、handoff 与索引同步，handoff 校验器补齐 schema 已支持的 `ACCEPTED` 状态。验收记录明确不包含 delivery 合入或远程推送授权。
+- **变更文件**：`.agents/work-items/approvals/ACI-0108-owner-acceptance.json`、`.agents/work-items/ACI-0108.json`、`.agents/work-items/agent-outputs/ACI-0108.json`、`.agents/work-items/handoffs/ACI-0108.md`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`.agents/scripts/check-handoffs.mjs`、`AI-HANDOFF.md`；临时快照覆盖。
+- **实际检查及结果**：`corepack pnpm format:check`、`validate:agent-governance`、`validate:work-items`、`validate:handoffs`、`git diff --check` 全部 PASS/EXIT 0；审批、AgentOutput 与工项自哈希及文件引用 SHA-256 已重算核对。未重复运行应用测试，因为本轮仅新增验收治理材料，运行时代码仍是 Manus 已验证的固定应用提交。
+- **数据归属/权限/审计/临床安全影响**：纯治理登记，无运行时、数据模型或迁移变化；Medplum/FHIR、ERPNext/Marley 与 Integration 身份数据归属不变；审计/会话 fail-closed 和 tenant/clinic 隔离不变；护士和 AI 仍不能签署或确认临床记录；未处理真实患者/员工数据、密钥或凭据。
+- **阻塞或剩余风险**：delivery 本地合入与远程推送尚未获单独授权；真实 OIDC 浏览器 E2E、生产 IdP/密钥管理、生产审计网络/部署、每次登录 MFA 证明、认证失败审计完整性和 Medplum/ERPNext 端到端联调仍未验证。证据等级保持 `TESTED` + PostgreSQL 边界 `INTEGRATION-VERIFIED`，不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- **下一步明确动作**：等待所有者明确授权本地 `--no-ff` 合入 delivery；如需推送远程，另行明确授权。未授权前保持当前特性分支。
+- **建议技能**：`karpathy-guidelines`；发布动作继续遵循仓库治理与非破坏性 Git 纪律。

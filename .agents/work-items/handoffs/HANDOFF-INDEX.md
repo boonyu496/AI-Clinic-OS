@@ -42,4 +42,4 @@
 >
 > > | ACI-0107 | DONE | 受控工单状态：DONE（2026-08-23 收口）。 |
 >
-> > | ACI-0108 | VALIDATED_CANDIDATE | Manus 第二轮本地只读复审 PASS，等待项目所有者最终验收。 |
+> > | ACI-0108 | ACCEPTED | Manus 第二轮复审 PASS 且项目所有者已验收；delivery 合入与远程推送未授权。 |
