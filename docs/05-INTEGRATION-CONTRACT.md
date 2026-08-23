@@ -73,6 +73,7 @@ PENDING -> PROCESSING -> SUCCEEDED
 - `GET /v1/clinic-admin/staff`：仅在 `CLINIC_STAFF_ROSTER_READ`、有效 `CLINIC_ADMIN` 岗位、有效成员关系和精确 tenant/clinic scope 同时满足后，返回 StaffRosterView；它只聚合既有 ClinicMembership、RoleAssignment 与 QualificationProjection。缺少可信 Reader 时返回 `503 STAFF_ROSTER_READER_UNCONFIGURED`，不以空名单掩盖来源不可用。
 - `GET /v1/clinic-admin/capability-scope`：仅在 `CLINIC_WORKSPACE_CAPABILITY_SCOPE_READ`、有效 `CLINIC_ADMIN` 岗位、有效成员关系和精确 tenant/clinic scope 同时满足后，返回固定 UI 范围；03A 默认返回 `implicit-default` 和全部隐藏。该范围不参与 AuthorizationService、临床资格、AI 安全、审计或人工确认决策，且没有写入端点。
 - `GET /v1/internal-workspaces/:workspace`：`workspace` 仅接受 `platform-admin`、`clinic-admin`、`doctor`、`nurse`。`clinic-admin`、`doctor`、`nurse` 只返回不含业务数据的 `PROTECTED_SHELL` 元数据，并要求服务端可信 principal、精确 tenant/clinic scope、同范围有效岗位与成员关系；`doctor` 另要求同范围有效 `PHYSICIAN` 资格。调用者提供的角色 header 不参与决策。`platform-admin` 在独立平台身份模型落地前固定返回 `503 PLATFORM_ADMIN_IDENTITY_UNCONFIGURED`，不得回退到任一 clinic role。
+- `GET /v1/display-preferences` 与 `PUT /v1/display-preferences`：为当前可信员工 principal 读取或更新精确 tenant/clinic 范围的显示偏好。只接受 `STANDARD`、`LARGE`、`EXTRA_LARGE` 三档，正文基线分别为 14px、16px、18px；无持久化行时读取 `STANDARD`、`version: 0`，且不隐式创建数据。写入要求 `Idempotency-Key` 与 `expectedVersion`，重复请求安全回放，版本过期或同键异参返回稳定 `409`。偏好仅影响呈现，不参与角色、临床资格、患者范围或正式医疗行为决策。
 
 Patient 路由要求 `x-tenant-id`、`x-clinic-id`；两个写入路由还要求 `Idempotency-Key`。这些 scope header 目前只服务本地开发路由，**不是身份认证**；接入真实用户前必须由认证网关从受信任会话派生，不能信任浏览器自报值。
 

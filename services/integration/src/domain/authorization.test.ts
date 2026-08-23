@@ -54,6 +54,8 @@ describe("authorization action catalog", () => {
       "MFA_TOTP_MANAGE",
       "STAFF_SESSION_CREATE",
       "STAFF_SESSION_REVOKE",
+      "DISPLAY_PREFERENCES_READ",
+      "DISPLAY_PREFERENCES_WRITE",
     ]);
     expect(Object.keys(authorizationActionCatalog)).toEqual(
       authorizationActions,
@@ -142,6 +144,16 @@ describe("authorization action catalog", () => {
       allowedRoles: ["CLINIC_ADMIN"],
       requiredQualification: null,
     });
+    for (const action of [
+      "DISPLAY_PREFERENCES_READ",
+      "DISPLAY_PREFERENCES_WRITE",
+    ] as const) {
+      expect(authorizationActionCatalog[action]).toEqual({
+        resourceKind: "DISPLAY_PREFERENCES",
+        allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+        requiredQualification: null,
+      });
+    }
   });
 });
 

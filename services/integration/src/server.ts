@@ -18,6 +18,7 @@ import { LocalInventoryStatusProvider } from "./database/local-inventory-status-
 import { PostgresWorkspaceAccessAuditRepository } from "./database/workspace-access-audit-repository.js";
 import { PostgresIdentityDomainRepository } from "./database/identity-domain-repository.js";
 import { PostgresStaffIdentityLifecycleRepository } from "./database/staff-identity-lifecycle-repository.js";
+import { PostgresDisplayPreferencesRepository } from "./database/display-preferences-repository.js";
 import { AuditedPrincipalResolver } from "./adapters/construction/audited-principal-resolver.js";
 import { StaffIdentityPolicyPrincipalResolver } from "./adapters/construction/staff-identity-policy-principal-resolver.js";
 import { createProductionIdentityRuntime } from "./adapters/construction/production-principal-resolver-construction.js";
@@ -50,6 +51,9 @@ const workspaceAccessAuditRepository = databaseDependencies
   : undefined;
 const staffIdentityRepository = databaseDependencies
   ? new PostgresStaffIdentityLifecycleRepository(databaseDependencies.database)
+  : undefined;
+const displayPreferencesRepository = databaseDependencies
+  ? new PostgresDisplayPreferencesRepository(databaseDependencies.database)
   : undefined;
 const productionIdentityDomainRepository = databaseDependencies
   ? new PostgresIdentityDomainRepository(databaseDependencies.database)
@@ -183,6 +187,7 @@ const app = buildApp({
       }
     : {}),
   ...(staffIdentityRepository ? { staffIdentityRepository } : {}),
+  ...(displayPreferencesRepository ? { displayPreferencesRepository } : {}),
   ...(environment.MFA_ENCRYPTION_KEY_HEX
     ? { mfaEncryptionKeyHex: environment.MFA_ENCRYPTION_KEY_HEX }
     : {}),

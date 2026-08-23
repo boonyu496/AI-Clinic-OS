@@ -56,3 +56,33 @@
   --clinic-shadow-overlay: 0 16px 48px rgb(23 33 38 / 16%);
   --clinic-focus-ring: 0 0 0 3px rgb(31 122 124 / 22%);
 }
+
+:root[data-clinic-font-size="LARGE"] {
+  --clinic-font-size-caption: 14px;
+  --clinic-line-height-caption: 20px;
+  --clinic-font-size-body: 16px;
+  --clinic-line-height-body: 24px;
+  --clinic-font-size-body-large: 18px;
+  --clinic-line-height-body-large: 26px;
+  --clinic-font-size-section: 20px;
+  --clinic-line-height-section: 28px;
+  --clinic-font-size-title: 26px;
+  --clinic-line-height-title: 34px;
+  --clinic-font-size-display: 30px;
+  --clinic-line-height-display: 38px;
+}
+
+:root[data-clinic-font-size="EXTRA_LARGE"] {
+  --clinic-font-size-caption: 16px;
+  --clinic-line-height-caption: 24px;
+  --clinic-font-size-body: 18px;
+  --clinic-line-height-body: 28px;
+  --clinic-font-size-body-large: 20px;
+  --clinic-line-height-body-large: 30px;
+  --clinic-font-size-section: 22px;
+  --clinic-line-height-section: 32px;
+  --clinic-font-size-title: 28px;
+  --clinic-line-height-title: 36px;
+  --clinic-font-size-display: 32px;
+  --clinic-line-height-display: 40px;
+}

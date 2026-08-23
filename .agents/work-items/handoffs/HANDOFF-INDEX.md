@@ -45,3 +45,5 @@
 > > | ACI-0108 | DONE | 独立复审与所有者验收完成；本地 delivery 合入 ef8816a，远程未推送。 |
 >
 > > | ACI-0109 | DONE | 独立复审与所有者验收完成；本地 delivery 合入 aa4e734，远程未推送。 |
+>
+> > | ACI-0110 | READY_FOR_IMPLEMENTATION | 三档字体与 DisplayPreferences 受控工项已领取；将与 ACI-0111 批次末统一复审。 |

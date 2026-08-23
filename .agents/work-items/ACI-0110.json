@@ -1,0 +1,80 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0110",
+  "title": "ACI-0110 Three font tiers and scoped staff DisplayPreferences",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "ux-accessibility",
+  "objective": "交付标准/大/特大三档字体令牌和员工 DisplayPreferences 深模块：默认 STANDARD=14px，LARGE=16px，EXTRA_LARGE=18px；服务端按可信 principal、tenant、clinic 持久化并以版本冲突拒绝静默覆盖。",
+  "non_goals": [
+    "不在本项完成登录/患者搜索页面级可访问性验收",
+    "不把 localStorage 作为权威偏好存储",
+    "不保存自由 CSS 或任意字体数值",
+    "不处理患者、临床、库存或收费数据",
+    "不建设患者端"
+  ],
+  "allowed_paths": [
+    "packages/design-tokens/tokens.css",
+    "services/integration/migrations/0010_create_staff_display_preference.sql",
+    "services/integration/src/application/display-preferences-service.ts",
+    "services/integration/src/application/display-preferences-service.test.ts",
+    "services/integration/src/domain/display-preferences.ts",
+    "services/integration/src/ports/display-preferences-repository.ts",
+    "services/integration/src/database/display-preferences-repository.ts",
+    "services/integration/src/database/display-preferences-repository.test.ts",
+    "services/integration/src/database/display-preferences-repository.postgres.test.ts",
+    "services/integration/src/routes/display-preferences.ts",
+    "services/integration/src/routes/display-preferences.test.ts",
+    "services/integration/src/domain/authorization-actions.ts",
+    "services/integration/src/domain/authorization.test.ts",
+    "services/integration/src/app.ts",
+    "services/integration/src/app.display-preferences.test.ts",
+    "services/integration/src/server.ts",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    ".agents/work-items/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "信任调用者自报的员工身份、角色或 scope",
+    "跨 tenant/clinic/员工读取或写入偏好",
+    "静默覆盖更新版本更高的偏好",
+    "改写或删除既有迁移",
+    "把 ACI-0111 或患者匹配行为混入本提交",
+    "在批次完成前推送、合入或发送中间候选给 Manus"
+  ],
+  "acceptance_criteria": [
+    "未保存偏好时返回 STANDARD 14px 且不创建数据库行",
+    "三档值只能映射为 14/16/18px",
+    "读写由可信 principal 和精确 tenant/clinic 服务端授权",
+    "陈旧 expectedVersion 返回稳定冲突且不覆盖",
+    "迁移递增并以成员关系复合外键强制作用域",
+    "定向测试和适用质量门禁全绿"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex.primary",
+  "validation_principal": "manus.independent-review",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0110.json",
+    "integrity_sha256": "a27f770fb98497c4986d1631d0994073363c24ef0706f6ff472d46df7b45de07"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0110-font-scale-values.json",
+    "integrity_sha256": "aad760c68510c4ceddb6f768a93145cd63fc6fcce8f1ad291ff25c780bc9e902"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0110.json",
+    "integrity_sha256": "128ac29332c60bde76bd4e09da3eb4244cc2a9f90426d07863906f66f26f1fa6"
+  },
+  "approval_principal": "project_owner@ai-clinic-os",
+  "implementation_authorized": true,
+  "independent_review_required": true,
+  "completion_rule": "ACI-0110 and ACI-0111 keep separate fixed commits and conclusions; one batched Manus review is required before owner acceptance or delivery merge",
+  "dependencies": ["ACI-0108"],
+  "integrity_sha256": "7e8d19429d3940f5b15b80afcb5012df2d0b41f9754a6fab13169bdaa608040b"
+}

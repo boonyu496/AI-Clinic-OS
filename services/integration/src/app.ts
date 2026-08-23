@@ -10,6 +10,7 @@ import type { BillingProvider } from "./ports/billing-provider.js";
 import type { ClinicProfileReadPort } from "./ports/clinic-profile-read-port.js";
 import type { ClinicalGateway } from "./ports/clinical-gateway.js";
 import type { DrugCatalogReader } from "./ports/drug-catalog-reader.js";
+import type { DisplayPreferencesRepository } from "./ports/display-preferences-repository.js";
 import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
 import type { InventoryStatusReader } from "./ports/inventory-status-reader.js";
 import type { PrincipalResolver } from "./ports/principal-resolver.js";
@@ -24,6 +25,7 @@ import { registerClinicAdminRoutes } from "./routes/clinic-admin.js";
 import { registerClinicalNoteRoutes } from "./routes/clinical-notes.js";
 import { registerDoctorWorkspaceRoutes } from "./routes/doctor-workspace.js";
 import { registerDrugCatalogRoutes } from "./routes/drug-catalog.js";
+import { registerDisplayPreferencesRoutes } from "./routes/display-preferences.js";
 import { registerInventoryStatusRoutes } from "./routes/inventory-status.js";
 import { registerInternalWorkspaceRoutes } from "./routes/internal-workspaces.js";
 import { registerPatientRoutes } from "./routes/patients.js";
@@ -51,6 +53,7 @@ export interface BuildAppOptions {
   staffRosterViewReader?: StaffRosterViewReader;
   workspaceCapabilityScopeReader?: WorkspaceCapabilityScopeReader;
   staffIdentityRepository?: StaffIdentityLifecycleRepository;
+  displayPreferencesRepository?: DisplayPreferencesRepository;
   mfaEncryptionKeyHex?: string;
   /** Trusted server clock override (tests); never derived from requests. */
   now?: () => Date;
@@ -295,6 +298,15 @@ export function buildApp(options: BuildAppOptions = {}) {
       ? { mfaEncryptionKeyHex: options.mfaEncryptionKeyHex }
       : {}),
     ...(options.now ? { now: options.now } : {}),
+  });
+  registerDisplayPreferencesRoutes(app, {
+    ...(options.displayPreferencesRepository
+      ? { displayPreferencesRepository: options.displayPreferencesRepository }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    authorizationService,
   });
   registerInternalWorkspaceRoutes(app, {
     ...(options.principalResolver

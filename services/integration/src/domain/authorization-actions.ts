@@ -37,6 +37,8 @@ export const authorizationActionIds = {
   MFA_TOTP_MANAGE: "MFA_TOTP_MANAGE",
   STAFF_SESSION_CREATE: "STAFF_SESSION_CREATE",
   STAFF_SESSION_REVOKE: "STAFF_SESSION_REVOKE",
+  DISPLAY_PREFERENCES_READ: "DISPLAY_PREFERENCES_READ",
+  DISPLAY_PREFERENCES_WRITE: "DISPLAY_PREFERENCES_WRITE",
 } as const;
 
 export type AuthorizationAction =
@@ -55,7 +57,8 @@ export const authorizationActionCatalog: Record<
       | "CLINIC_STAFF_ROSTER"
       | "CLINIC_WORKSPACE_CAPABILITY_SCOPE"
       | "INTERNAL_WORKSPACE"
-      | "STAFF_IDENTITY";
+      | "STAFF_IDENTITY"
+      | "DISPLAY_PREFERENCES";
     allowedRoles: readonly ClinicRole[];
     requiredQualification: ClinicalQualificationType | null;
   }
@@ -198,6 +201,16 @@ export const authorizationActionCatalog: Record<
   [authorizationActionIds.STAFF_SESSION_REVOKE]: {
     resourceKind: "STAFF_IDENTITY",
     allowedRoles: ["CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.DISPLAY_PREFERENCES_READ]: {
+    resourceKind: "DISPLAY_PREFERENCES",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.DISPLAY_PREFERENCES_WRITE]: {
+    resourceKind: "DISPLAY_PREFERENCES",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
     requiredQualification: null,
   },
 };

@@ -1,0 +1,134 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "8a9c176f-d659-43e9-b719-a8c307fb7518",
+  "work_item_id": "ACI-0110",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "9cd6b5fc-eb91-4d66-a5de-042b28f697d7",
+  "causation_id": "cc3a8cbb-b430-4ba0-8c4c-70c163cfba8c",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/approvals/ACI-0110-font-scale-values.json",
+        "integrity_sha256": "aad760c68510c4ceddb6f768a93145cd63fc6fcce8f1ad291ff25c780bc9e902",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner approved STANDARD/LARGE/EXTRA_LARGE body baselines at 14/16/18px and one batched Manus review after ACI-0110 and ACI-0111 are fixed."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "5786ace7f36f42bc954dd7e316fc0a044717472cba28cc9575cb9894e1bdc272"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md#1",
+      "integrity_sha256": "f6aa751f9f11d42021dfd13c8f51eb0cb42c77879ec2f15e7a022867819b61eb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Queue entry ACI-0110: three font tiers and a DisplayPreferences deep module with a preference-table migration."
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/approvals/ACI-0110-font-scale-values.json",
+      "integrity_sha256": "aad760c68510c4ceddb6f768a93145cd63fc6fcce8f1ad291ff25c780bc9e902",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Human gate fixes the body baselines at 14/16/18px."
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/02-DATA-OWNERSHIP.md",
+      "integrity_sha256": "28357c79fc1abe83c25ef979a72c92eeefa915e2b5327eaae0ac11965036ea95",
+      "classification": "NO_PATIENT_DATA",
+      "note": "All first-party preference records remain tenant and clinic scoped."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_IMPLEMENTATION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate": "FONT_SCALE_VALUES",
+        "status": "SATISFIED",
+        "record_ref": "repo://.agents/work-items/approvals/ACI-0110-font-scale-values.json"
+      }
+    ]
+  },
+  "objective": "Deliver three centrally defined display font-size tiers and a deep DisplayPreferences module that returns a backward-compatible STANDARD default and persists an authenticated staff member's selected tier under exact tenant and clinic scope with optimistic version control.",
+  "non_goals": [
+    "Do not implement ACI-0111 page-level keyboard, contrast or responsive acceptance work",
+    "Do not store privileged credentials or patient data in preferences",
+    "Do not use browser localStorage as the authoritative preference store",
+    "Do not add patient-facing routes or accounts",
+    "Do not change clinical confirmation, prescription, inventory or billing behavior"
+  ],
+  "allowed_paths": [
+    "packages/design-tokens/tokens.css",
+    "services/integration/migrations/0010_create_staff_display_preference.sql",
+    "services/integration/src/application/display-preferences-service.ts",
+    "services/integration/src/application/display-preferences-service.test.ts",
+    "services/integration/src/domain/display-preferences.ts",
+    "services/integration/src/ports/display-preferences-repository.ts",
+    "services/integration/src/database/display-preferences-repository.ts",
+    "services/integration/src/database/display-preferences-repository.test.ts",
+    "services/integration/src/database/display-preferences-repository.postgres.test.ts",
+    "services/integration/src/routes/display-preferences.ts",
+    "services/integration/src/routes/display-preferences.test.ts",
+    "services/integration/src/domain/authorization-actions.ts",
+    "services/integration/src/domain/authorization.test.ts",
+    "services/integration/src/app.ts",
+    "services/integration/src/app.display-preferences.test.ts",
+    "services/integration/src/server.ts",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    ".agents/work-items/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Trust caller-provided staff identity, role or scope as authorization proof",
+    "Read or write a preference outside the exact tenant, clinic and resolved principal scope",
+    "Persist arbitrary CSS, free-form font sizes or executable presentation values",
+    "Silently overwrite a newer preference version",
+    "Rewrite or delete an existing migration",
+    "Push, merge or send an intermediate candidate to Manus before the approved batch is complete"
+  ],
+  "inputs": [
+    {
+      "kind": "contract",
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "21b6060bfc83b9c21972a828779923589d883f70898f05bb370352de77221445",
+      "classification": "NO_PATIENT_DATA",
+      "note": "All preference routes use the existing server-resolved principal and central authorization catalog."
+    },
+    {
+      "kind": "test_plan",
+      "uri": "repo://docs/16-TEST-STRATEGY.md",
+      "integrity_sha256": "8a7c5260d147de5c19c6eb3dfb7f0fb81610bfc7354476feaee649f4e60af252",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Migration, domain, HTTP authorization and failure behavior require proportionate tests."
+    }
+  ],
+  "expected_outputs": [
+    "Three centrally defined STANDARD/LARGE/EXTRA_LARGE typography profiles with 14/16/18px body baselines",
+    "A small DisplayPreferences interface hiding defaults, validation, scope and optimistic concurrency",
+    "A numbered migration and PostgreSQL adapter constrained by staff membership tenant/clinic scope",
+    "Authenticated GET and PUT routes using the central authorization catalog and stable typed errors",
+    "Domain, adapter, HTTP and real PostgreSQL migration/repository tests with synthetic identities only"
+  ],
+  "acceptance_criteria": [
+    "Missing saved preferences resolve to STANDARD at 14px without creating a row",
+    "Only STANDARD, LARGE and EXTRA_LARGE values are accepted and map to 14, 16 and 18px",
+    "Reads and writes are scoped to the server-resolved principal plus exact tenant and clinic",
+    "Stale expectedVersion updates return a stable conflict and do not overwrite the stored value",
+    "The migration is additive, idempotently ledgered and enforces staff membership scope",
+    "All targeted tests and applicable format, lint, typecheck, build and governance gates pass"
+  ],
+  "fallback": "If the preference cannot be safely resolved or persisted, return the STANDARD profile for reads and a visible typed error for writes; never accept arbitrary CSS or use browser storage as the authoritative fallback.",
+  "integrity_sha256": "457edb510437219470748cdd8a1d7aeb0d3949d5ee6f379e8fc3cd1e6e7b78e1"
+}

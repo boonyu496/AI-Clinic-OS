@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0110",
+  "scope": "Three display font-size tiers and batched implementation/review boundary for ACI-0110 and ACI-0111",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-08-23",
+  "decision": "APPROVED_FONT_TIERS_AND_BATCH_REVIEW",
+  "owner_ruling_quote": "确认批次 ACI-0110+ACI-0111，字体 14/16/18px，完成后统一发送 Manus 复审",
+  "font_size_tiers": [
+    {
+      "id": "STANDARD",
+      "body_px": 14
+    },
+    {
+      "id": "LARGE",
+      "body_px": 16
+    },
+    {
+      "id": "EXTRA_LARGE",
+      "body_px": 18
+    }
+  ],
+  "boundaries": [
+    "STANDARD remains the backward-compatible default",
+    "Display preference persistence is tenant, clinic and authenticated staff scoped",
+    "ACI-0110 and ACI-0111 retain separate TaskRequests, atomic commits and validation conclusions",
+    "Only one batched Manus request is sent after both fixed candidates and the shared full gate are ready",
+    "ACI-0112 patient identity and matching behavior is excluded from this batch",
+    "Remote push and delivery merge are not authorized"
+  ],
+  "integrity_sha256": "929a823237e4e4060b291b108c73289a61e0fe8c4f0b9ea22066b152f027b03b"
+}

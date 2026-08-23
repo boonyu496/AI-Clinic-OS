@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "41c9a448-575e-4469-a02b-e28a09fad731",
+  "work_item_id": "ACI-0110",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "ux-accessibility",
+  "consumer": ["orchestrator", "verification-release"],
+  "correlation_id": "c2f86e67-38bb-42a5-9b69-e7f3f570a1b7",
+  "causation_id": "84791a45-8194-442c-bf37-79e4f359ff41",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/approvals/ACI-0110-font-scale-values.json",
+        "integrity_sha256": "aad760c68510c4ceddb6f768a93145cd63fc6fcce8f1ad291ff25c780bc9e902",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "5786ace7f36f42bc954dd7e316fc0a044717472cba28cc9575cb9894e1bdc272"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0110.json",
+      "integrity_sha256": "a27f770fb98497c4986d1631d0994073363c24ef0706f6ff472d46df7b45de07",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/app.display-preferences.test.ts",
+      "integrity_sha256": "d8bd08fab87ff069e2e566aebec4c656f35e7a04fa722239102c65b3f4b7f452",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/database/display-preferences-repository.postgres.test.ts",
+      "integrity_sha256": "794ec8e5e8ee8747039f964eb6d2b2c97785bdee88e2d9ccdd23f227aa62ee61",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Migration ledger 0001-0010 and two real PostgreSQL repository/constraint tests passed with synthetic identities."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate": "BATCHED_INDEPENDENT_REVIEW_AND_OWNER_ACCEPTANCE",
+        "status": "PENDING"
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0110 implements centrally controlled STANDARD/LARGE/EXTRA_LARGE typography tiers at 14/16/18px and a deep DisplayPreferences module. Reads default to STANDARD without creating a row. Authenticated GET/PUT routes enforce trusted principal plus exact tenant/clinic scope. PostgreSQL persistence uses membership composite foreign keys, optimistic concurrency, advisory locking and an idempotency operation ledger. Local application and real PostgreSQL evidence is INTEGRATION-VERIFIED; independent review and owner acceptance remain pending until the ACI-0110+ACI-0111 batch is fixed.",
+  "artifacts": [
+    {
+      "kind": "migration",
+      "uri": "repo://services/integration/migrations/0010_create_staff_display_preference.sql",
+      "integrity_sha256": "6b4a86b17517e9da13ca5b2f44e73b0b320158e25f598ffaf54b7d4d5436c6e8",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/routes/display-preferences.ts",
+      "integrity_sha256": "33bd83a25ddaba3b522a1c2e2f474bbb9e138634e88af510436d169bfd9ef57c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "design_tokens",
+      "uri": "repo://packages/design-tokens/tokens.css",
+      "integrity_sha256": "0ab25734170c8eec7cbdd247c4b9fa6f398390a9d56ed89814a994fe5d0411d3",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "STANDARD/LARGE/EXTRA_LARGE font tier contract with 14/16/18px body baselines",
+    "GET and PUT /v1/display-preferences exact staff-clinic scope contract",
+    "Versioned and idempotently replayable DisplayPreferences persistence contract"
+  ],
+  "risk_and_fallback": "The module stores only a controlled presentation enum and no patient or clinical facts. Arbitrary values, missing identity, mismatched scope, stale versions and idempotency-key misuse fail with typed errors. Missing rows safely read as STANDARD, while missing persistence fails writes closed. The feature does not alter role, qualification, record confirmation or medical workflows. Browser application and accessibility acceptance are deferred to ACI-0111; remote push and delivery merge remain unauthorized.",
+  "handoff": {
+    "next_agents": ["ux-accessibility", "verification-release"],
+    "acceptance_conditions": [
+      "Complete ACI-0111 on a separate stacked commit, run the shared full gate, then obtain one batched independent Manus review and owner acceptance."
+    ],
+    "blocked_by": ["ACI-0111", "INDEPENDENT_REVIEW", "OWNER_ACCEPTANCE"]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "uri": "repo://.agents/work-items/approvals/ACI-0110-font-scale-values.json",
+        "integrity_sha256": "aad760c68510c4ceddb6f768a93145cd63fc6fcce8f1ad291ff25c780bc9e902"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": "construction://principals/codex.primary",
+    "validation_principal_ref": "construction://principals/manus.independent-review",
+    "approval_principal_ref": "construction://principals/project_owner@ai-clinic-os",
+    "separation_status": "DESIGN_SEPARATED"
+  },
+  "integrity_sha256": "78c2090ebfd4bee15162c0facf082009020496d21fe55a30dc177e64e156ac2d"
+}
