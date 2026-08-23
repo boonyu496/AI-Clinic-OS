@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0108",
   "title": "ACI-0108 Staff invite lifecycle, TOTP MFA infrastructure and session revocation",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "VALIDATED_CANDIDATE",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -60,12 +60,16 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0108.json",
-    "integrity_sha256": "c0c3aa84efe5f6ba68ae28d4b82b8e5ed8095e991794b5a56c6d914fbf90098e"
+    "integrity_sha256": "ba9dbcc52b1d563db1560c19d475e4e71b1e1e4f313aba0e56233ceefded7ff6"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0108-candidate-validation.json",
+    "integrity_sha256": "dc857aa11e357fb0604853742473ffb47e5b645169b46396035227cdddcc826c"
   },
   "approval_principal": "project_owner@ai-clinic-os",
   "implementation_authorized": true,
   "independent_review_required": true,
   "completion_rule": "Full closure requires owner acceptance of the implemented slice; PARTIAL allowed only per TaskRequest fallback with explicit remaining-work handoff",
   "dependencies": ["ACI-0107"],
-  "integrity_sha256": "2442e1caaefebc96c46cb0482e8c8c97392630f42766e36b4b7b70c7c6b217d3"
+  "integrity_sha256": "99650312c4bbd31b3b338c51b17dfe30ebd0cff3c6757ed0fbe214f3091aba35"
 }

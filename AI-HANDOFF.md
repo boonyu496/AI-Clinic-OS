@@ -979,3 +979,15 @@
 - **阻塞或剩余风险**：修复候选尚未由 `manus.independent-review` 复审，项目所有者尚未验收，故不能生成 PASS validation report、合入或推送。MFA 强制默认关闭；已确认 enrollment 不等于本次 IdP 登录的 MFA 证明，真实生产 IdP/密钥管理、认证失败审计完整性、浏览器 E2E、Medplum/ERPNext 联调与部署均未验证。
 - **下一步明确动作**：项目所有者确认后，把应用提交 `3980593`（及治理 HEAD）发送给 Manus 做新一轮本地只读复审；只有复审 PASS 后才生成 validation report 并请求所有者验收。未确认前不代表所有者发送新消息，不推送或合入。
 - **建议技能**：`computer-use`（Manus 本地只读复审）、`tdd`、`karpathy-guidelines`。
+
+## 2026-08-23 18:05 GMT+8｜ACI-0108 Manus 第二轮本地只读复审 PASS，候选进入所有者验收门
+
+- **状态**：`VALIDATED_CANDIDATE / OWNER_ACCEPTANCE_PENDING`；分支 `aci-0108-invite-mfa-session-revocation`，应用修复提交 `39805937eeb2826dd03c5f92682c55fa6d27e930`，复审输入治理 HEAD `8a6a47e8d0cf08db81c5e078015daea25c10412a`，未推送、未合入 delivery。证据等级为 `TESTED`，仅 PostgreSQL 迁移、约束、仓储和事务边界为 `INTEGRATION-VERIFIED`；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- **任务目标**：按所有者明确授权，把固定应用提交和治理 HEAD 发送给 `manus.independent-review` 做第二轮本地只读复审，并如实登记结果，不代替所有者验收。
+- **完成结果**：Manus 结论 `PASS`，HIGH/MEDIUM/LOW 均无发现；确认 H-01 session fail-closed、M-01 复合作用域外键和 M-02 五类身份生命周期审计失败回滚均已关闭；H-02 按所有者 `APPROVED_OPTION_C_INFRASTRUCTURE_ONLY` 处理为后续生产身份策略风险。新增证据摘录和 validation report，更新 ACI-0108 工项、AgentOutput、handoff 和索引为 `VALIDATED_CANDIDATE`；另补 handoff 校验器遗漏该 schema 合法状态的单行白名单。
+- **变更文件**：`.agents/work-items/evidence/ACI-0108-manus-review2.md`、`.agents/work-items/validation-reports/ACI-0108-candidate-validation.json`、`.agents/work-items/ACI-0108.json`、`.agents/work-items/agent-outputs/ACI-0108.json`、`.agents/work-items/handoffs/ACI-0108.md`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`.agents/scripts/check-handoffs.mjs`、`AI-HANDOFF.md`；临时快照覆盖。
+- **实际检查及结果**：Manus 只读复审复跑 format/lint/typecheck/build、三项治理门禁、dependency audit、`git diff --check` 全部 EXIT 0；integration 37 文件 223/223、PostgreSQL 仓储 11/11、resolver+route 定向 18/18 通过；隔离 PostgreSQL 0001—0009、幂等复跑、9 条账本、三项约束和跨 clinic 拒绝通过。登记后本机复跑 `format:check`、`validate:agent-governance`、`validate:work-items`、`validate:handoffs`、`git diff --check` 全部 PASS/EXIT 0；Manus 临时容器和匿名卷均不存在。
+- **数据归属/权限/审计/临床安全影响**：无应用运行时变更；身份与认证审计仍归 Integration PostgreSQL，Medplum/FHIR 与 ERPNext/Marley 所有权不变。未读取或提交 `.env`、凭据、真实身份或患者数据；审计失败、缺失/撤销会话继续 fail-closed；护士和 AI 仍不能签署或确认临床记录。
+- **阻塞或剩余风险**：项目所有者最终验收未完成，因此禁止合入或推送交付分支。真实 OIDC 浏览器 E2E、生产 IdP/密钥管理、生产审计网络/部署、每次登录 MFA 证明、认证失败审计完整性和 Medplum/ERPNext 端到端联调未验证。
+- **下一步明确动作**：请求所有者明确验收 ACI-0108 `VALIDATED_CANDIDATE`；只有验收记录落库后才可按既定 `--no-ff` 合入 delivery，推送仍需单独明确授权。
+- **建议技能**：`computer-use`（如需回看 Manus）、`tdd`、`karpathy-guidelines`。

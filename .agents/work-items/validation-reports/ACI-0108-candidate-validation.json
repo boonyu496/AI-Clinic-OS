@@ -1,0 +1,168 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-0108",
+  "work_item_id": "ACI-0108",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex.primary",
+  "validation_principal": "manus.independent-review",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "app 39805937eeb2826dd03c5f92682c55fa6d27e930; governance 8a6a47e8d0cf08db81c5e078015daea25c10412a",
+  "commands": [
+    "corepack pnpm format:check",
+    "corepack pnpm lint",
+    "corepack pnpm typecheck",
+    "corepack pnpm build",
+    "corepack pnpm validate:agent-governance",
+    "corepack pnpm validate:work-items",
+    "corepack pnpm validate:handoffs",
+    "corepack pnpm audit:dependencies",
+    "git diff --check",
+    "apply migrations 0001-0009 twice on isolated postgres:16 and verify ledger/constraints/cross-clinic rejection",
+    "corepack pnpm --filter @ai-clinic/integration test",
+    "run isolated PostgreSQL repository tests",
+    "run targeted principal-resolver and staff-identity route tests"
+  ],
+  "results": [
+    {
+      "command": "corepack pnpm format:check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0108-manus-review2.md",
+        "integrity_sha256": "4f19b571d0e2313dfa19fa7b0e83f52783a4e1a3fef1cef8b78c5177ed8d6ae0"
+      }
+    },
+    {
+      "command": "corepack pnpm lint",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0108-manus-review2.md",
+        "integrity_sha256": "4f19b571d0e2313dfa19fa7b0e83f52783a4e1a3fef1cef8b78c5177ed8d6ae0"
+      }
+    },
+    {
+      "command": "corepack pnpm typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0108-manus-review2.md",
+        "integrity_sha256": "4f19b571d0e2313dfa19fa7b0e83f52783a4e1a3fef1cef8b78c5177ed8d6ae0"
+      }
+    },
+    {
+      "command": "corepack pnpm build",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0108-manus-review2.md",
+        "integrity_sha256": "4f19b571d0e2313dfa19fa7b0e83f52783a4e1a3fef1cef8b78c5177ed8d6ae0"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:agent-governance",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0108-manus-review2.md",
+        "integrity_sha256": "4f19b571d0e2313dfa19fa7b0e83f52783a4e1a3fef1cef8b78c5177ed8d6ae0"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:work-items",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0108-manus-review2.md",
+        "integrity_sha256": "4f19b571d0e2313dfa19fa7b0e83f52783a4e1a3fef1cef8b78c5177ed8d6ae0"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:handoffs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0108-manus-review2.md",
+        "integrity_sha256": "4f19b571d0e2313dfa19fa7b0e83f52783a4e1a3fef1cef8b78c5177ed8d6ae0"
+      }
+    },
+    {
+      "command": "corepack pnpm audit:dependencies",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0108-manus-review2.md",
+        "integrity_sha256": "4f19b571d0e2313dfa19fa7b0e83f52783a4e1a3fef1cef8b78c5177ed8d6ae0"
+      }
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0108-manus-review2.md",
+        "integrity_sha256": "4f19b571d0e2313dfa19fa7b0e83f52783a4e1a3fef1cef8b78c5177ed8d6ae0"
+      }
+    },
+    {
+      "command": "isolated postgres migrations 0001-0009 twice; ledger, constraints and cross-clinic rejection",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0108-manus-review2.md",
+        "integrity_sha256": "4f19b571d0e2313dfa19fa7b0e83f52783a4e1a3fef1cef8b78c5177ed8d6ae0"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0108-manus-review2.md",
+        "integrity_sha256": "4f19b571d0e2313dfa19fa7b0e83f52783a4e1a3fef1cef8b78c5177ed8d6ae0"
+      }
+    },
+    {
+      "command": "isolated PostgreSQL repository tests (11/11)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0108-manus-review2.md",
+        "integrity_sha256": "4f19b571d0e2313dfa19fa7b0e83f52783a4e1a3fef1cef8b78c5177ed8d6ae0"
+      }
+    },
+    {
+      "command": "targeted principal-resolver and staff-identity route tests (18/18)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0108-manus-review2.md",
+        "integrity_sha256": "4f19b571d0e2313dfa19fa7b0e83f52783a4e1a3fef1cef8b78c5177ed8d6ae0"
+      }
+    }
+  ],
+  "coverage": [
+    "Application commit and governance HEAD ancestry plus application-tree identity",
+    "Fail-closed server-session policy and audited OIDC bootstrap boundary",
+    "Tenant/clinic composite foreign keys and cross-clinic negative insertion",
+    "Transactional audit-failure rollback for five identity lifecycle write paths",
+    "Structured 401 and 503 route error envelopes with correlation identifiers",
+    "Repository-wide formatting, lint, typecheck, build, governance and dependency gates"
+  ],
+  "unverified_items": [
+    "Browser end-to-end flow with a real OIDC identity provider",
+    "Production IdP tenant onboarding, key management, audit network and deployment configuration",
+    "Per-login MFA proof remains deferred under the owner-approved infrastructure-only Option C policy",
+    "Authentication-failure audit completeness remains a later identity-governance risk",
+    "Medplum and ERPNext end-to-end clinic workflow integration"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0108-manus-review2.md",
+      "integrity_sha256": "4f19b571d0e2313dfa19fa7b0e83f52783a4e1a3fef1cef8b78c5177ed8d6ae0"
+    },
+    {
+      "uri": "repo://services/integration/migrations/0009_enforce_identity_child_scope.sql",
+      "integrity_sha256": "7c2271abcd533951f11f01f0fa2b95dbf0a751e8cbfd908d87e744f8d9d89dc2"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0108-mfa-policy-confirmation.json",
+      "integrity_sha256": "4605573e17afbfa8d86d63a965cf16dc0585aa402fed2883c3f93e5d0fc1ec61"
+    }
+  ],
+  "integrity_sha256": "9ad09ca8178b7192bded400ceb63132ac9530601f06124a159f03d9c472044e3"
+}
