@@ -866,3 +866,15 @@
 - 阻塞或剩余风险：0007 迁移尚未在真实/隔离 PostgreSQL 上实跑验证；production_verified 受保护流量仍因持久身份仓储缺失而整体 fail-closed（ACI-0107b 遗留）；无生效角色指派的主体不产生作用域认证事件（由服务端授权拒绝，已在代码注释说明）；认证失败（resolve 抛错）事件未审计，留待 ACI-0108 身份生命周期统一处理；独立安全审查签字（ACI-0107c 人类门禁）未完成。
 - 下一步明确动作：项目所有者安排 ACI-0107c 独立安全审查并在通过后合入 delivery；在隔离 PostgreSQL 执行 db:migrate 验证 0007；随后领取持久身份域仓储工项或 ACI-0108。
 - 建议技能：codebase-design；后续集成验证用 tdd。
+
+## 2026-08-23 14:15 GMT+8｜ACI-0107c 补充验证（隔离库迁移实跑 / build / 依赖审计）
+
+- 状态：INTEGRATION-VERIFIED（迁移层）/ 补充验证完成；分支 aci-0107c-login-audit @ db53891 不变，无代码变更。
+- 任务目标：应用户要求补跑三项此前未执行的检查：0007 迁移在隔离 PostgreSQL 实跑、全仓 build、依赖漏洞审计；有问题则自行修复。
+- 完成结果：三项全部通过，无需修复。(1) 启动一次性 postgres:16-alpine 容器（aci0107c-migrate-pg，127.0.0.1:55432，用后即删），`db:migrate` EXIT 0，integration_schema_migration 记录 7 个迁移含 0007_create_authentication_audit_event.sql；`\d authentication_audit_event` 确认列结构（uuid 主键、tenant_id/clinic_id/event_type/actor_id/actor_role/correlation_id/resource_hash、created_at TIMESTAMPTZ 默认 CURRENT_TIMESTAMP）与索引 authentication_audit_scope_actor_idx 正确；重复执行 db:migrate 幂等通过（EXIT 0）。(2) `corepack pnpm build` EXIT 0（integration/ui/doctor-web 全部构建成功）。(3) `corepack pnpm audit:dependencies` 输出 No known vulnerabilities found，EXIT 0。容器已停止删除，工作树保持干净。
+- 变更文件：仅 AI-HANDOFF.md 追加本记录与 C:\Temp 快照覆盖；无代码、迁移、依赖变更。
+- 实际检查：docker info（引擎 29.5.3）、pg_isready、两次 db:migrate、psql 表结构核对、build、audit --prod --audit-level=high、git status 干净。
+- 数据归属/权限/审计/临床安全影响：无运行时影响；迁移仅在一次性隔离容器执行，未触碰任何真实或开发数据库；无敏感数据写入。
+- 阻塞或剩余风险：ACI-0107c 剩余人类门禁仍为独立安全审查签字；production_verified 受保护流量仍因持久身份域仓储缺失整体 fail-closed；认证失败事件审计留待 ACI-0108。
+- 下一步明确动作：所有者安排 ACI-0107c 独立安全审查，通过后合入 delivery 并推送分支；随后领取持久身份域仓储工项或 ACI-0108。
+- 建议技能：codebase-design。
