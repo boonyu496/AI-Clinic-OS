@@ -943,3 +943,15 @@
 - **阻塞或剩余风险**：`manus.independent-review` 尚未审查，项目所有者尚未验收；真实生产 IdP、密钥管理、浏览器临床 E2E、Medplum/ERPNext 联调和部署未验证。当前 MFA 开关检查“已确认 TOTP enrollment”，不等于 IdP 本次登录提供了 MFA 证明；认证失败审计完整覆盖仍需后续核对。
 - **下一步明确动作**：独立审查者在提交 `6d649d5` 上复跑关键门禁并审查权限/审计/迁移；PASS 后生成 validation report、更新为 `VALIDATED_CANDIDATE`，再请求项目所有者验收。验收前不得合入 delivery、推送交付分支或声明生产可用。
 - **建议技能**：`karpathy-guidelines`、`tdd`、`codebase-design`；独立审查建议使用仓库治理校验与真实 PostgreSQL 测试流程。
+
+## 2026-08-23 16:21 GMT+8｜ACI-0108 独立审查启动前暂停（等待发送确认）
+
+- **状态**：`AWAITING_VALIDATION / PAUSED_FOR_EXTERNAL_MESSAGE_CONFIRMATION`；当前分支 `aci-0108-invite-mfa-session-revocation @ 76a09cad`，应用候选仍为 `6d649d5eb96c1b00d347d57d009e789556c9550d`，未推送、未合入 delivery。
+- **任务目标**：严格继续 ACI-0108，通过真实不同主体 `manus.independent-review` 审查固定候选，而不是由实现者自行签发独立验证结论。
+- **完成结果**：重新读取长期/临时交接并核对 Git 干净基线；启动本机 Manus，读取既有“能否审查 ox-alpha”任务，确认其证据属于旧 ACI-0107（Integration 164 项、OIDC adapter-only），不能复用到 ACI-0108。尚未发送新的外部消息。
+- **变更文件**：本轮仅追加 `AI-HANDOFF.md` 并覆盖 `C:\Temp\ai-clinic-os-handoff.md`；没有修改应用、迁移、测试或治理状态。
+- **实际检查及结果**：`git branch --show-current`、`git rev-parse HEAD`、`git status --porcelain=v1 -uall` 与远程核对完成；工作树启动时干净。Manus 桌面端已真实启动并读取旧任务，旧任务不含提交 `6d649d5`。
+- **数据归属/权限/审计/临床安全影响**：未发送代码、患者数据、员工数据、密钥或凭据；未改变权限、审计或临床运行时。继续保持护士/AI 不可签署临床记录及审计 fail-closed 边界。
+- **阻塞或剩余风险**：需要项目所有者确认发送新的 Manus 审查请求。没有该确认，不能通过 UI 代表用户向外部 AI 发消息；没有独立审查结果，不能把工项更新为 `VALIDATED_CANDIDATE`。
+- **下一步明确动作**：所有者确认后，向 Manus 发送只读审查请求：固定 `D:\chengxu\clinic-clean-base` 的实现提交 `6d649d5`，禁止修改主工作树/提交/推送，要求审查权限、tenant/clinic 隔离、审计事务回滚、OIDC sid/jti 会话撤销、TOTP 加密/MFA 默认关闭、migration 0008，并输出 PASS 或 CHANGES_REQUIRED 及可核验命令/发现。
+- **建议技能**：`computer-use`（真实调用 Manus）、`karpathy-guidelines`（限制审查范围）；如发现缺陷再用 `tdd` 修复。
