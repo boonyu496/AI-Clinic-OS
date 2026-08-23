@@ -890,3 +890,15 @@
 - 阻塞或剩余风险：IAM-01 关闭登记仍需所有者在治理层单独记录；持久身份域仓储工项未开始；认证失败事件审计留待 ACI-0108。
 - 下一步明确动作：所有者确认后登记 IAM-01 关闭或直接领取持久身份域仓储工项 / ACI-0108。
 - 建议技能：codebase-design。
+
+## 2026-08-23 14:50 GMT+8｜IAM-01 关闭登记（所有者确认）
+
+- 状态：GOVERNANCE_REGISTERED / delivery/dlv00-clean-baseline 新增治理提交；证据等级：登记类记录（引用已验证的 TESTED/INTEGRATION-VERIFIED 证据）。
+- 任务目标：应用户确认"确认IAM-01 关闭登记"，完成治理层关闭登记。
+- 完成结果：(1) 新增 approvals/IAM-01-closure-owner-confirmation.json（含所有者裁决原文、三个已审提交、边界说明）；(2) 新增 validation-reports/ACI-0107-closure-validation.json（结论 PASS，覆盖 0107/0107b/0107c 在合并树 c9d68ee 的全部自动化门禁与隔离库迁移验证）；(3) ACI-0107.json 状态改为 DONE 并补 validation_report_ref（自哈希重算）；(4) handoffs/ACI-0107.md 同步为 DONE；(5) DLV00-SUB-WORK-ITEM-QUEUE.md 追加第12节附注（IAM-01 关闭、ACI-0108 解除阻塞）。
+- 变更文件：上述四个治理文件 + AI-HANDOFF.md 追加。
+- 实际检查：prettier --check .agents/work-items EXIT 0；validate:work-items PASS；validate:handoffs PASS（tasks=7）。
+- 数据归属/权限/审计/临床安全影响：纯治理登记，无运行时变更；不改变任何 fail-closed 行为。
+- 阻塞或剩余风险：无新增；遗留边界同前（持久身份域仓储缺失、认证失败审计在 ACI-0108）。
+- 下一步明确动作：领取 ACI-0108（邀请/员工账户生命周期 + MFA + 会话撤销），实施前先获所有者 MFA 策略确认（其人类门禁）。
+- 建议技能：codebase-design。
