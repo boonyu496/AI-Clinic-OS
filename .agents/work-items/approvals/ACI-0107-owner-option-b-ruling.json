@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0107",
+  "scope": "ACI-0107 re-scope ruling only",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-08-23",
+  "reviewed_commit": "2f0c276a7e0a7644a49cb355d982fda1792e23b4",
+  "independent_reviewer": "manus.independent-review",
+  "independent_conclusion": "CHANGES_REQUIRED",
+  "validation_report_ref": {
+    "uri": "repo://review-artifacts/ACI-0107-independent.json",
+    "integrity_sha256": "742b8a97d65957284e7fbbbe422518a571b373a7bdd76990034704bfe4d9d056"
+  },
+  "blocking_findings": [
+    "R-0107-01 runtime wiring not implemented (HIGH)",
+    "R-0107-02 login audit with correlation_id and audit fail-closed missing (HIGH)"
+  ],
+  "decision": "APPROVED_OPTION_B_RESCOPE_AND_ADAPTER_ONLY_MERGE",
+  "boundaries": [
+    "ACI-0107 closes as adapter-only PARTIAL; runtime wiring moves to ACI-0107b",
+    "login audit with correlation_id and audit fail-closed moves to ACI-0107c",
+    "IAM-01 remains NOT closed until ACI-0107b and ACI-0107c are ACCEPTED",
+    "ACI-0108 stays blocked until ACI-0107b and ACI-0107c complete"
+  ],
+  "owner_ruling_quote": "方案B：降级拆分——ACI-0107 按 adapter-only PARTIAL 记录合入，另立 ACI-0107b（运行时接线）与 ACI-0107c（登录审计）两个子项分别走完整周期",
+  "integrity_sha256": "0a9448e64bd02e1d5adc82a6b2eb4f2f8f3dbbd74267526c52449b6b3ab8b471"
+}

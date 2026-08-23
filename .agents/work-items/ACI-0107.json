@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0107",
+  "title": "ACI-0107 OIDC Authentication Adapter (adapter-only scope per owner Option-B ruling)",
+  "construction_phase": "INTEGRATION",
+  "status": "IMPLEMENTED_CANDIDATE",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "iam-audit",
+  "objective": "按所有者 2026-08-23 方案B裁决，将 ACI-0107 收口为 adapter-only 垂直切片并合入交付分支：OIDC bearer JWT 验证 adapter 与生产 principal 组合工厂；运行时接线拆分至 ACI-0107b，登录审计拆分至 ACI-0107c。",
+  "non_goals": [
+    "修改 config.ts、runtime-resolver-selection* 或 server.ts（属 ACI-0107b）",
+    "登录审计事件、审计端口扩展或迁移（属 ACI-0107c）",
+    "生产 IdP 租户接入与密钥管理",
+    "宣称 IAM-01 整项关闭"
+  ],
+  "allowed_paths": [
+    "services/integration/src/adapters/**",
+    ".agents/work-items/task-requests/ACI-0107.json"
+  ],
+  "forbidden_actions": [
+    "未经所有者批准直接推送交付分支",
+    "信任客户端提供的角色/租户/诊所声明",
+    "在审计写入不可用时放行受保护动作",
+    "将本项标记为 IAM-01 已关闭"
+  ],
+  "acceptance_criteria": [
+    "Valid OIDC token resolves to correct staff principal via existing identity-domain resolver",
+    "Expired or tampered tokens rejected with stable typed error envelope and no stack or secret leakage",
+    "Server-side tenant_id and clinic_id scoping enforced on resolved principal",
+    "Login audit criterion DEFERRED to ACI-0107c by owner Option-B ruling",
+    "All new tests pass and existing suites remain green; no secrets committed"
+  ],
+  "safe_default": "MANUAL_WORKFLOW",
+  "implementation_principal": "cline.ox-alpha",
+  "validation_principal": "manus.independent-review",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0107.json",
+    "integrity_sha256": "797be8892318d8cd931f5effa9df043abc79556123854d8536f7adfe47945efd"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0107.json",
+    "integrity_sha256": "64d502dc09edae5ea9f20c2eb0ad89f13cb2bc60e571a6f37b136757a3c3f6eb"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0107-owner-option-b-ruling.json",
+    "integrity_sha256": "0a9448e64bd02e1d5adc82a6b2eb4f2f8f3dbbd74267526c52449b6b3ab8b471"
+  },
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approval_status": {
+    "state": "APPROVED",
+    "approval_record_ref": "repo://.agents/work-items/approvals/ACI-0107-owner-option-b-ruling.json",
+    "independent_reviewer": "manus.independent-review",
+    "conclusion": "CHANGES_REQUIRED_RESOLVED_BY_OWNER_RESCOPE",
+    "blocking_findings": [
+      "R-0107-01 moved to ACI-0107b",
+      "R-0107-02 moved to ACI-0107c"
+    ]
+  },
+  "implementation_authorized": true,
+  "independent_review_required": true,
+  "completion_rule": "PARTIAL closure: adapter-only merged; full item closure requires ACI-0107b and ACI-0107c ACCEPTED",
+  "dependencies": ["DLV-00"],
+  "integrity_sha256": "59dece2db1f2e1d964e288a3cbf0822c09ac3c0cdeb4d419fe0b02ca47f50ea4"
+}

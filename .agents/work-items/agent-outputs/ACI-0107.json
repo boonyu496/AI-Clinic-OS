@@ -1,0 +1,110 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "d0529e19-37a8-4716-93de-6788677a8f01",
+  "work_item_id": "ACI-0107",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "iam-audit",
+  "consumer": ["orchestrator", "verification-release"],
+  "correlation_id": "0eb96843-3888-4e97-8d15-e1fc4b3879e8",
+  "causation_id": "398c24a7-c241-4378-ab21-68542e7f8f28",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "contract",
+        "uri": "repo://.agents/CONTRACTS.md",
+        "integrity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "classification": "NO_PATIENT_DATA",
+        "note": "建设期范围证明；没有生产临床写入授权。"
+      },
+      "issuer": "ConstructionGovernance",
+      "policy_version": "2.1.0",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "scope_hash": "2222222222222222222222222222222222222222222222222222222222222222"
+    }
+  },
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0107.json",
+      "integrity_sha256": "797be8892318d8cd931f5effa9df043abc79556123854d8536f7adfe47945efd",
+      "kind": "contract",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0107-owner-option-b-ruling.json",
+      "integrity_sha256": "0a9448e64bd02e1d5adc82a6b2eb4f2f8f3dbbd74267526c52449b6b3ab8b471",
+      "kind": "approval_record",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "NOT_REQUIRED",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": []
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0107 按 2026-08-23 项目所有者方案B裁决以 adapter-only 范围收口并合入交付分支：OidcVerifiedIdentityResolver（node:crypto 实现 discovery+JWKS 验签，仅 RS256/ES256，拒绝 none/HMAC，iss/aud/exp/nbf/iat 校验，缓存 single-flight，未知 kid 强制刷新一次，全部拒绝路径结构化失败且失败关闭）与 createProductionPrincipalResolver 组合工厂；19 项单测与集成测试通过，format/lint/typecheck/test 全绿。Manus 独立审查结论 CHANGES_REQUIRED 的两项 HIGH 发现（运行时接线、登录审计）经所有者裁决拆分为 ACI-0107b 与 ACI-0107c，不在本项范围内。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0107.json",
+      "integrity_sha256": "797be8892318d8cd931f5effa9df043abc79556123854d8536f7adfe47945efd",
+      "kind": "contract",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0107-owner-option-b-ruling.json",
+      "integrity_sha256": "0a9448e64bd02e1d5adc82a6b2eb4f2f8f3dbbd74267526c52449b6b3ab8b471",
+      "kind": "approval_record",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "OidcVerifiedIdentityResolver 生产身份验证 adapter",
+    "createProductionPrincipalResolver 组合工厂"
+  ],
+  "risk_and_fallback": "adapter 在 provider 不可用、签名无效或声明不满足时一律返回结构化失败并由上层转为 401；运行时接线完成前 production_verified 模式保持 protectedTrafficReady=false 的禁用状态，不绕过认证。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "ACI-0107b 完成 production_verified 运行时装配并通过独立审查",
+      "ACI-0107c 完成登录审计与审计失败关闭并通过安全审查签字"
+    ],
+    "blocked_by": ["ACI-0107b 运行时接线未实现", "ACI-0107c 登录审计未实现"]
+  },
+  "approval_status": {
+    "state": "APPROVED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "uri": "repo://.agents/work-items/approvals/ACI-0107-owner-option-b-ruling.json",
+        "integrity_sha256": "0a9448e64bd02e1d5adc82a6b2eb4f2f8f3dbbd74267526c52449b6b3ab8b471"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/cline.ox-alpha",
+      "integrity_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/manus.independent-review",
+      "integrity_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/project_owner@construction",
+      "integrity_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "64d502dc09edae5ea9f20c2eb0ad89f13cb2bc60e571a6f37b136757a3c3f6eb"
+}
