@@ -44,4 +44,4 @@
 >
 > > | ACI-0108 | DONE | 独立复审与所有者验收完成；本地 delivery 合入 ef8816a，远程未推送。 |
 >
-> > | ACI-0109 | VALIDATED_CANDIDATE | 四类内部工作台授权壳已通过 Manus 第二轮只读复审，等待项目所有者验收。 |
+> > | ACI-0109 | ACCEPTED | Manus 第二轮 PASS 与项目所有者验收已完成；等待单独的 delivery 合入授权，远程未推送。 |

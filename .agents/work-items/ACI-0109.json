@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0109",
   "title": "ACI-0109 Four internal workspace shells and server-side authorization negatives",
   "construction_phase": "INTEGRATION",
-  "status": "VALIDATED_CANDIDATE",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -55,12 +55,12 @@
     "integrity_sha256": "22664f273d9c80510a7785d77bb03df0c499a04af163cbcffbca9700546cfe4e"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/approvals/ACI-0109-platform-admin-fail-closed.json",
-    "integrity_sha256": "d651929dd6ef7648f38794f018331ce2b39ce83c8d1dbdfa58c2bfeb611b2056"
+    "uri": "repo://.agents/work-items/approvals/ACI-0109-owner-acceptance.json",
+    "integrity_sha256": "306a82840a8035376693526019e0c1c9b106d03998fc3273af6d150756477732"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0109.json",
-    "integrity_sha256": "d2b4dad1c436af041b4843c8ddfddf70b6eb63948b6b488989d2a58adfa9a6fc"
+    "integrity_sha256": "19e04e5e713dc4ae062792cc87095af48bbaca844a69ef66e9f407f67d8c3177"
   },
   "validation_report_ref": {
     "uri": "repo://.agents/work-items/validation-reports/ACI-0109-candidate-validation.json",
@@ -69,7 +69,7 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "implementation_authorized": true,
   "independent_review_required": true,
-  "completion_rule": "Independent PASS is recorded; project-owner acceptance is required before delivery merge, and remote push requires separate authorization",
+  "completion_rule": "Independent PASS and project-owner acceptance are recorded; delivery merge and remote push each require separate explicit authorization",
   "dependencies": ["ACI-0108"],
-  "integrity_sha256": "4fe8580c1b20b253ae82178344f8a9f2900e829e52fc92521c2ee46edb68fa4a"
+  "integrity_sha256": "94b887536a42903529bc7e149315a22afd20f22ed6f08adec928907343f90811"
 }

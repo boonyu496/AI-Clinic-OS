@@ -1074,3 +1074,15 @@
 - **阻塞或剩余风险**：项目所有者验收尚未记录，因此禁止合入 delivery 或推送。11 个 PostgreSQL 条件测试因无 `TEST_DATABASE_URL` 跳过，本项无数据库/迁移变更，不能据此声明 `INTEGRATION-VERIFIED`。真实 platform-admin identity、浏览器/真实 OIDC E2E、生产身份/审计存储/外部服务/部署及 Medplum/ERPNext 端到端流程未验证。
 - **下一步明确动作**：请求项目所有者明确验收 ACI-0109 `VALIDATED_CANDIDATE`；验收落库后才可另行授权本地 `--no-ff` 合入 delivery，远程推送仍需单独确认。真实 platform-admin identity 继续保持未配置并另建工项。
 - **建议技能**：`computer-use`（如需回看 Manus）、`karpathy-guidelines`；后续应用工项按需使用 `tdd`。
+
+## 2026-08-23 20:00 GMT+8｜ACI-0109 项目所有者验收登记完成
+
+- **状态**：`ACCEPTED / DELIVERY_MERGE_AND_PUSH_NOT_AUTHORIZED`；当前分支 `aci-0109-internal-route-authorization`，验收前治理提交 `8575e10b0c93d7277870ce9922cfb3acfb7e2159`，固定应用修复 `6ea0f8a8478f23cffb0a6a17f9f74d1cf22abea7`。未合入 delivery，未推送远程。
+- **任务目标**：把项目所有者“确认验收 ACI-0109”的明确裁决登记为最终 owner acceptance，同时保持验收、delivery 合入和远程推送三个动作的权限边界。
+- **完成结果**：新增 `.agents/work-items/approvals/ACI-0109-owner-acceptance.json`，引用 Manus 第二轮 PASS validation report 和固定提交；ACI-0109 WorkItem 更新为 `ACCEPTED`，AgentOutput 的独立审查与所有者验收门更新为 `SATISFIED`，handoff 与索引同步。验收回执明确不包含 delivery 合入或远程推送授权。
+- **变更文件**：`.agents/work-items/approvals/ACI-0109-owner-acceptance.json`、`.agents/work-items/ACI-0109.json`、`.agents/work-items/agent-outputs/ACI-0109.json`、`.agents/work-items/handoffs/ACI-0109.md`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`AI-HANDOFF.md`；临时快照覆盖。
+- **实际检查及结果**：首次治理检查仅发现 AgentOutput JSON 的 Prettier 排版告警，其余治理三项 PASS；机械格式化并重算 AgentOutput/WorkItem 哈希后，`corepack pnpm format:check`、`validate:agent-governance`、`validate:work-items`、`validate:handoffs`、`git diff --check` 全部 PASS/EXIT 0。owner acceptance、AgentOutput、WorkItem 自哈希以及相互文件引用 SHA-256 全部 PASS。未重复运行应用测试，因为本轮仅登记验收治理材料，运行时代码仍是 Manus 已验证的固定应用提交。
+- **数据归属/权限/审计/临床安全影响**：纯治理登记，无运行时、数据模型、迁移或依赖变化；Medplum/FHIR、ERPNext/Marley 与 Integration 身份数据归属不变。platform-admin 继续显式 fail-closed，clinic tenant/clinic/角色/成员关系/医生资格边界不变；护士和 AI 仍不能签署或确认临床记录。未处理真实患者/员工数据、密钥或凭据。
+- **阻塞或剩余风险**：delivery 本地合入与远程推送均未获单独授权；证据等级保持 `IMPLEMENTED + TESTED`，不是 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。真实 platform-admin identity、浏览器/真实 OIDC、生产身份/审计基础设施、外部服务/部署及 Medplum/ERPNext 端到端流程仍未验证。
+- **下一步明确动作**：等待项目所有者另行明确授权本地 `--no-ff` 合入 `delivery/dlv00-clean-baseline`；如需推送远程，必须再次单独确认。未授权前保持当前特性分支。
+- **建议技能**：`karpathy-guidelines`；后续应用工项按需使用 `tdd`。
