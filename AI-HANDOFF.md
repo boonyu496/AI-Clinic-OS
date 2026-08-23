@@ -1016,6 +1016,18 @@
 - **下一步明确动作**：从本地 delivery 新建 ACI-0109 独立分支，读取相关授权契约/测试后以负向测试先行实现四类内部路由骨架；不等待远程推送即可本地开始。
 - **建议技能**：`tdd`、`karpathy-guidelines`、`codebase-design`。
 
+## 2026-08-23 18:38 GMT+8｜ACI-0109 P0 内部工作台授权壳候选完成
+
+- **状态**：`AWAITING_VALIDATION`；分支 `aci-0109-internal-route-authorization`，固定实现候选 `226caaaf386e0c411802a4572a0c875c0d62dc24`，未推送、未合入 delivery。证据等级 `IMPLEMENTED + TESTED`，不是 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- **任务目标**：按所有者推荐方案立即编码 ACI-0109：四类内部工作台路由骨架与服务器端授权负向场景；平台管理员保持显式 fail-closed，不扩展 clinic principal 模型。
+- **完成结果**：新增单一深模块 HTTP seam `GET /v1/internal-workspaces/:workspace`，支持 `platform-admin`、`clinic-admin`、`doctor`、`nurse`。platform-admin 在解析 clinic principal 前稳定返回 `503 PLATFORM_ADMIN_IDENTITY_UNCONFIGURED`；其他三类复用现有 PrincipalResolver 与中央 AuthorizationService。新增三项 `INTERNAL_WORKSPACE` action；doctor 要求同 tenant/clinic 的有效 DOCTOR role、membership 与 PHYSICIAN qualification，clinic-admin/nurse 要求匹配 role 与 membership。成功只返回 `PROTECTED_SHELL` 的 id/route/state，不读取患者或业务事实。
+- **变更文件**：`services/integration/src/routes/internal-workspaces.ts`、`services/integration/src/app.internal-workspaces.test.ts`、`services/integration/src/app.ts`、`services/integration/src/domain/authorization-actions.ts`、`authorization.test.ts`、`docs/05-INTEGRATION-CONTRACT.md`；ACI-0109 TaskRequest、WorkItem、approval、AgentOutput、handoff 与索引。
+- **实际检查及结果**：TDD 记录为 doctor 404→200、platform-admin 404→503、clinic-admin/nurse 404→200；HTTP 负向测试覆盖伪造 role header、跨 tenant、跨 clinic、停用 role、停用 membership、缺失医师资格、身份未配置与未知工作台。最终两次 `corepack pnpm verify`（格式修正后）全部 EXIT 0：治理三项 PASS、dependency audit 无 high+、format/lint/typecheck/build 全绿、Integration 37 files passed/1 skipped、224 passed/11 skipped、doctor-web 16/16；`git diff --check` PASS。11 个 skip 是既有 PostgreSQL 条件测试，ACI-0109 无数据库/迁移变更。
+- **数据归属/权限/审计/临床安全影响**：无数据写入、迁移或新依赖；Medplum/FHIR、ERPNext/Marley 与 Integration 身份数据归属不变。caller role header 不参与授权；scope header 只选择目标范围，必须与可信 principal 的 role/membership/qualification 精确匹配。生产 resolver 继续统一写认证成功审计；壳本身无敏感读写审计事件。平台管理员不能借 clinic role 进入；护士/AI 仍不能签署或确认临床记录。
+- **阻塞或剩余风险**：`manus.independent-review` 尚未复审，项目所有者尚未验收；真实 platform-admin identity、前端四工作台页面、浏览器身份/范围 E2E 和生产部署均不在本候选证据内。远程推送未授权。
+- **下一步明确动作**：经所有者确认后，把固定候选 `226caaa` 发送给 Manus 做本地只读独立复审；PASS 后生成 validation report 并请求所有者验收。未验收前不合入、不推送。
+- **建议技能**：`computer-use`（Manus 复审）、`tdd`、`karpathy-guidelines`。
+
 ## 2026-08-23 18:21 GMT+8｜ACI-0109 P0 授权路由工作包启动，平台管理员身份边界待裁决
 
 - **状态**：`ACI-0109 STARTED / PAUSED_FOR_PLATFORM_ADMIN_IDENTITY_DECISION`；分支 `aci-0109-internal-route-authorization @ 2220951` 从已验证的本地 delivery 收口提交创建，工作树在本记录前干净。远程未推送。
