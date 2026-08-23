@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0107",
   "title": "ACI-0107 OIDC Authentication Adapter (adapter-only scope per owner Option-B ruling)",
   "construction_phase": "INTEGRATION",
-  "status": "IMPLEMENTED_CANDIDATE",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -65,5 +65,5 @@
   "independent_review_required": true,
   "completion_rule": "PARTIAL closure: adapter-only merged; full item closure requires ACI-0107b and ACI-0107c ACCEPTED",
   "dependencies": ["DLV-00"],
-  "integrity_sha256": "59dece2db1f2e1d964e288a3cbf0822c09ac3c0cdeb4d419fe0b02ca47f50ea4"
+  "integrity_sha256": "d790fe409898b3bc6c73be92cafd82c37c0d01b2c3f50a976f02f5eb79b9a254"
 }
