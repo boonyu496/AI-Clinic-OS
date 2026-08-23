@@ -1015,3 +1015,15 @@
 - **阻塞或剩余风险**：远程推送未授权；ACI-0108 仍非 E2E/生产就绪。临床 P0 主流程前尚有 ACI-0109 授权路由骨架、ACI-0110 字体偏好深模块和 ACI-0111 登录/患者搜索可访问性收口；随后进入 ACI-0112/0113。
 - **下一步明确动作**：从本地 delivery 新建 ACI-0109 独立分支，读取相关授权契约/测试后以负向测试先行实现四类内部路由骨架；不等待远程推送即可本地开始。
 - **建议技能**：`tdd`、`karpathy-guidelines`、`codebase-design`。
+
+## 2026-08-23 18:21 GMT+8｜ACI-0109 P0 授权路由工作包启动，平台管理员身份边界待裁决
+
+- **状态**：`ACI-0109 STARTED / PAUSED_FOR_PLATFORM_ADMIN_IDENTITY_DECISION`；分支 `aci-0109-internal-route-authorization @ 2220951` 从已验证的本地 delivery 收口提交创建，工作树在本记录前干净。远程未推送。
+- **任务目标**：实施四类内部路由骨架与服务器端授权负向场景，并明确何时进入面向医生的临床 P0 主流程。
+- **完成结果**：已进入真实 P0 代码队列并读取 BASELINE 交付计划、RBAC、授权目录/策略、现有 route 与测试。确认四类工作台为 `/platform-admin`、`/clinic-admin`、`/doctor`、`/nurse`；当前可信身份类型仅含 `DOCTOR`、`NURSE`、`CLINIC_ADMIN`，没有 `PLATFORM_ADMIN`，且平台管理员默认不得读取患者临床内容。未在身份/tenant 语义不明时擅自增加平台角色或授权。
+- **变更文件**：本轮暂停前仅追加 `AI-HANDOFF.md` 并覆盖临时快照；尚未创建 ACI-0109 TaskRequest、测试或应用代码。
+- **实际检查及结果**：核对 branch/HEAD/status；读取 `docs/README.md`、交付计划 §2/§3/§4/§9、`docs/09-RBAC-PERMISSIONS.md`、`authorization-actions.ts`、`authorization.ts`、现有 app/routes/tests；无需运行代码门禁，因为尚无代码改动。
+- **数据归属/权限/审计/临床安全影响**：无运行时变化。暂停避免把平台级身份错误混入 clinic-scoped role，从而防止平台管理员意外获得患者或临床权限；护士/AI 临床确认红线不变。
+- **阻塞或剩余风险**：所有者需裁决平台管理员骨架策略。推荐本轮只让 `/platform-admin` 保持显式 fail-closed 未配置壳，不新增平台角色；先完成诊所管理员、医生、护士三个受保护壳和四类路由的伪造 header/跨诊所/停用成员/资格缺失负向测试。另一方案是本轮扩展独立 `PLATFORM_ADMIN` principal/scope 模型，但会扩大身份与 tenant 安全范围。
+- **下一步明确动作**：所有者选择推荐的“平台管理员 fail-closed 壳”或批准扩展独立平台身份模型；确认后按 TDD 单个负向行为逐项 RED→GREEN。
+- **建议技能**：`tdd`、`karpathy-guidelines`、`codebase-design`。
