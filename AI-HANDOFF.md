@@ -931,3 +931,15 @@
 - **阻塞或剩余风险**：需项目所有者选择身份模型。推荐方案 A：邀请接受先验证 OIDC 身份但不要求既有员工授权，接受时在单一 Postgres 事务内建立/绑定 server-owned identity、角色/诊所关系并写审计；会话绑定 OIDC `jti/sid`，撤销检查装饰 PrincipalResolver，MFA 强制仍默认关闭且仅服务端配置。保守方案 B：按 TaskRequest fallback 仅提交迁移+domain+Postgres repository+测试为 `PARTIAL`，保持所有新路由和运行时接线关闭，另立后续策略工项。
 - **下一步明确动作**：所有者回复选择 A 或 B；选择 A 后先写失败测试覆盖审计回滚与“撤销后下一受保护请求拒绝”，再实现最小事务/解析器接线并跑真实 Postgres；选择 B 后只做隔离库与仓储验证并选择性提交安全核心，不提交路由接线。
 - **建议技能**：`karpathy-guidelines`、`tdd`、`codebase-design`。
+
+## 2026-08-23 16:11 GMT+8｜ACI-0108 身份生命周期实现候选已提交，等待独立审查
+
+- **状态**：`AWAITING_VALIDATION`；实现候选提交 `6d649d5eb96c1b00d347d57d009e789556c9550d` 位于 `aci-0108-invite-mfa-session-revocation`，未推送、未合入 delivery。证据分级：代码 `IMPLEMENTED`、自动化行为 `TESTED`、仅 PostgreSQL 迁移/仓储/事务边界 `INTEGRATION-VERIFIED`；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- **任务目标**：按所有者身份模型方案 A 与既有 MFA 方案 C 完成 ACI-0108：经验证 OIDC 邀请入职、持久身份/成员/角色、OIDC `sid/jti` 绑定会话与撤销、加密 TOTP 基础设施、事务内身份审计和服务端 MFA 配置。
+- **完成结果**：新增 migration 0008 与 Postgres 身份仓储；邀请接受不要求预存 staff principal，身份/成员/角色/审计原子落库且 DOCTOR 不自动获得医师资格；会话撤销在 PrincipalResolver 接缝于下一受保护请求生效并校验会话主体；OIDC 优先 `sid`、其次 `jti`；邀请/会话读取把 tenant/clinic 作用域下推 SQL；TOTP 待确认与已确认查询分离，避免重绑定遮蔽既有确认状态；审计失败回滚并返回结构化 503。
+- **变更文件**：实现与测试见提交 `6d649d5`；主要入口为 `services/integration/migrations/0008_create_staff_identity_lifecycle.sql`、`services/integration/src/routes/staff-identity.ts`、`services/integration/src/database/staff-identity-lifecycle-repository.ts`、`services/integration/src/database/identity-domain-repository.ts`、`services/integration/src/adapters/construction/staff-identity-policy-principal-resolver.ts`、`services/integration/src/server.ts`；治理材料位于 `.agents/work-items/ACI-0108.json` 及其 TaskRequest、AgentOutput、approval、handoff。
+- **实际检查及结果**：全部 EXIT 0：`corepack pnpm format:check`、`lint`、`typecheck`、`build`、带 `TEST_DATABASE_URL` 的 `corepack pnpm test`（integration 37 文件/212 用例，doctor-web 1 文件/16 用例）、`validate:agent-governance`、`validate:work-items`、`validate:handoffs`、`audit:dependencies`、`git diff --check`。隔离 PostgreSQL 16 从空库执行 0001—0008，第二次迁移无重复执行；账本 8 条、7 个新增身份表与会话作用域唯一索引已查询确认。验证结束后已删除临时容器 `aci0108-pg` 及其无引用匿名测试卷。
+- **数据归属/权限/审计/临床安全影响**：身份数据仅在 Integration 现有 PostgreSQL；Medplum/FHIR 与 ERPNext/Marley 所有权不变。新增身份动作均服务端授权、tenant/clinic 作用域、带 `correlation_id` 审计且审计失败 fail-closed；TOTP 仅存 AES-256-GCM 密文，会话仅存 issuer+sid/jti 哈希；未提交密钥、真实员工或患者数据。护士/AI 仍不能签署、确认临床记录或获得医师资格。
+- **阻塞或剩余风险**：`manus.independent-review` 尚未审查，项目所有者尚未验收；真实生产 IdP、密钥管理、浏览器临床 E2E、Medplum/ERPNext 联调和部署未验证。当前 MFA 开关检查“已确认 TOTP enrollment”，不等于 IdP 本次登录提供了 MFA 证明；认证失败审计完整覆盖仍需后续核对。
+- **下一步明确动作**：独立审查者在提交 `6d649d5` 上复跑关键门禁并审查权限/审计/迁移；PASS 后生成 validation report、更新为 `VALIDATED_CANDIDATE`，再请求项目所有者验收。验收前不得合入 delivery、推送交付分支或声明生产可用。
+- **建议技能**：`karpathy-guidelines`、`tdd`、`codebase-design`；独立审查建议使用仓库治理校验与真实 PostgreSQL 测试流程。
