@@ -16,6 +16,8 @@ import {
 import { LocalDrugCatalogProvider } from "./database/local-drug-catalog-provider.js";
 import { LocalInventoryStatusProvider } from "./database/local-inventory-status-provider.js";
 import { PostgresWorkspaceAccessAuditRepository } from "./database/workspace-access-audit-repository.js";
+import { AuditedPrincipalResolver } from "./adapters/construction/audited-principal-resolver.js";
+import { createProductionPrincipalResolver } from "./adapters/construction/production-principal-resolver-construction.js";
 import { selectRuntimeResolver } from "./runtime-resolver-selection.js";
 
 const environment = parseEnvironment(process.env);
@@ -31,18 +33,28 @@ const clinicalGateway =
       })
     : undefined;
 
+const databaseDependencies = environment.DATABASE_URL
+  ? (() => {
+      const pool = new Pool({ connectionString: environment.DATABASE_URL });
+      return { pool, database: new PostgresSqlDatabase(pool) };
+    })()
+  : undefined;
+
+// 认证/登录审计仓储只依赖数据库连接；无论开发还是生产模式，
+// 只要数据库可用就装配，使认证事件始终可审计。
+const workspaceAccessAuditRepository = databaseDependencies
+  ? new PostgresWorkspaceAccessAuditRepository(databaseDependencies.database)
+  : undefined;
+
 const constructionNoteDependencies =
   environment.DEVELOPMENT_CLINICAL_WRITES &&
-  environment.DATABASE_URL &&
+  databaseDependencies &&
   environment.DEVELOPMENT_CLINICIAN_ID &&
   environment.DEVELOPMENT_TENANT_ID &&
   environment.DEVELOPMENT_CLINIC_ID
     ? (() => {
-        const pool = new Pool({ connectionString: environment.DATABASE_URL });
-        const database = new PostgresSqlDatabase(pool);
+        const { database } = databaseDependencies;
         return {
-          pool,
-          database,
           encounterNoteRepository: new PostgresEncounterNoteRepository(
             database,
           ),
@@ -51,8 +63,6 @@ const constructionNoteDependencies =
             environment.DEVELOPMENT_TENANT_ID,
             environment.DEVELOPMENT_CLINIC_ID,
           ),
-          workspaceAccessAuditRepository:
-            new PostgresWorkspaceAccessAuditRepository(database),
           drugCatalogReader: new LocalDrugCatalogProvider(database),
           inventoryStatusReader: new LocalInventoryStatusProvider(database),
         };
@@ -61,11 +71,12 @@ const constructionNoteDependencies =
 
 const aiDraftDependencies =
   constructionNoteDependencies &&
+  databaseDependencies &&
   environment.AI_SYNTHETIC_PROVIDER_ENABLED &&
   environment.DEEPSEEK_API_KEY
     ? (() => {
         const repository = new PostgresAiDraftRepository(
-          constructionNoteDependencies.database,
+          databaseDependencies.database,
           constructionNoteDependencies.encounterNoteRepository,
         );
         const provider = new DeepSeekProviderAdapter({
@@ -87,6 +98,11 @@ const aiDraftDependencies =
 
 const billingProvider = new UnconfiguredBillingProvider();
 
+// Persistent identity domain repository lands with the identity store work
+// item; until then production_verified stays fail-closed at the selection
+// layer even when OIDC configuration is present.
+const productionIdentityDomainRepository = undefined;
+
 const runtimeSelection = selectRuntimeResolver({
   environment,
   developmentResolverFactory: () => {
@@ -95,25 +111,45 @@ const runtimeSelection = selectRuntimeResolver({
     }
     return constructionNoteDependencies.principalResolver;
   },
+  ...(environment.OIDC_ISSUER &&
+  environment.OIDC_AUDIENCE &&
+  productionIdentityDomainRepository
+    ? {
+        productionResolverFactory: ({ oidcIssuer, oidcAudience }) =>
+          createProductionPrincipalResolver({
+            oidc: { issuer: oidcIssuer, audience: oidcAudience },
+            identityDomainRepository: productionIdentityDomainRepository,
+          }),
+      }
+    : {}),
 });
+
+// 认证成功必须写入审计：组合根用审计装饰器包装运行时解析器；
+// 审计仓储不可用时生产受保护流量保持 fail-closed（不就绪）。
+const principalResolver =
+  runtimeSelection.principalResolver && workspaceAccessAuditRepository
+    ? new AuditedPrincipalResolver(
+        runtimeSelection.principalResolver,
+        workspaceAccessAuditRepository,
+      )
+    : runtimeSelection.principalResolver;
 
 const app = buildApp({
   logger: true,
   ...(clinicalGateway ? { clinicalGateway } : {}),
   runtimeResolverMode: runtimeSelection.mode,
-  protectedTrafficReady: runtimeSelection.protectedTrafficReady,
+  protectedTrafficReady:
+    runtimeSelection.protectedTrafficReady &&
+    Boolean(workspaceAccessAuditRepository),
   billingProvider,
   clinicProfileReadPort: new UnconfiguredClinicProfileReadPort(),
   workspaceCapabilityScopeReader: new ImplicitWorkspaceCapabilityScopeReader(),
-  ...(runtimeSelection.principalResolver
-    ? { principalResolver: runtimeSelection.principalResolver }
-    : {}),
+  ...(principalResolver ? { principalResolver } : {}),
+  ...(workspaceAccessAuditRepository ? { workspaceAccessAuditRepository } : {}),
   ...(constructionNoteDependencies
     ? {
         encounterNoteRepository:
           constructionNoteDependencies.encounterNoteRepository,
-        workspaceAccessAuditRepository:
-          constructionNoteDependencies.workspaceAccessAuditRepository,
         drugCatalogReader: constructionNoteDependencies.drugCatalogReader,
         inventoryStatusReader:
           constructionNoteDependencies.inventoryStatusReader,
@@ -127,9 +163,9 @@ const app = buildApp({
     : {}),
 });
 
-if (constructionNoteDependencies) {
+if (databaseDependencies) {
   app.addHook("onClose", async () => {
-    await constructionNoteDependencies.pool.end();
+    await databaseDependencies.pool.end();
   });
 }
 

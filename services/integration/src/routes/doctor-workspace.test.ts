@@ -89,7 +89,10 @@ const doctor: PrincipalResolver = {
 };
 
 function auditRepository(): WorkspaceAccessAuditRepository {
-  return { recordPatientHistoryRead: vi.fn().mockResolvedValue(undefined) };
+  return {
+    recordPatientHistoryRead: vi.fn().mockResolvedValue(undefined),
+    recordAuthenticationEvent: vi.fn().mockResolvedValue(undefined),
+  };
 }
 
 afterEach(async () => {

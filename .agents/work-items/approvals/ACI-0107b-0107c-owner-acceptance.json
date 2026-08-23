@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0107b+ACI-0107c",
+  "scope": "ACI-0107b runtime wiring and ACI-0107c login audit with audit-write fail-closed acceptance and delivery merge authorization",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-08-23",
+  "reviewed_commits": [
+    {
+      "work_item_id": "ACI-0107b",
+      "commit": "0f904cd3a683cbf77fc4a9c63e133d92f67a373d",
+      "evidence_level": "TESTED"
+    },
+    {
+      "work_item_id": "ACI-0107c",
+      "commit": "965f2b8b6712592ece5c50869809342aed1bfb33",
+      "evidence_level": "TESTED_PLUS_MIGRATION_INTEGRATION_VERIFIED"
+    }
+  ],
+  "verification_summary": {
+    "gates_exit_zero": [
+      "corepack pnpm format:check",
+      "corepack pnpm lint",
+      "corepack pnpm typecheck",
+      "corepack pnpm test"
+    ],
+    "validators_pass": ["validate:work-items", "validate:handoffs"],
+    "migration_verification": "0007 applied on isolated postgres:16-alpine container; idempotent rerun passed; table and index verified via psql",
+    "dependency_audit": "No known vulnerabilities found (pnpm audit --prod --audit-level=high)"
+  },
+  "decision": "ACCEPTED_MERGE_TO_DELIVERY_AND_PUSH",
+  "owner_ruling_quote": "A：视本次同意为 ACI-0107b+c 验收签字——把 aci-0107c-login-audit 合入 delivery 并推送到远程",
+  "boundaries": [
+    "Merge brings both ACI-0107b runtime wiring and ACI-0107c login audit into delivery/dlv00-clean-baseline",
+    "IAM-01 closure remains a separate governance step to be recorded by the owner",
+    "production_verified protected traffic stays fail-closed until the persistent identity domain repository work item lands",
+    "Authentication-failure event auditing is deferred to ACI-0108 identity lifecycle scope"
+  ],
+  "integrity_sha256": "619f66daa7cff63d738a14e5db48c3a783f5cf6046f212fa04bb335495f16b24"
+}

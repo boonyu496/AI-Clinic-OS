@@ -16,7 +16,12 @@ export type RuntimeResolverSelection =
       protectedTrafficReady: boolean;
     }
   | {
-      mode: "production_verified" | "disabled";
+      mode: "production_verified";
+      principalResolver: PrincipalResolver;
+      protectedTrafficReady: true;
+    }
+  | {
+      mode: "disabled";
       principalResolver?: never;
       protectedTrafficReady: false;
       reason: string;
@@ -32,7 +37,18 @@ export interface RuntimeResolverDependencies {
     | "DEVELOPMENT_TENANT_ID"
     | "DEVELOPMENT_CLINIC_ID"
     | "IAM_RUNTIME_MODE"
+    | "OIDC_ISSUER"
+    | "OIDC_AUDIENCE"
   >;
+  /**
+   * Composition-root factory building the production principal resolver
+   * from verified OIDC configuration and a persistent identity domain
+   * repository. The runtime stays fail-closed when this is absent.
+   */
+  productionResolverFactory?: (inputs: {
+    oidcIssuer: string;
+    oidcAudience: string;
+  }) => PrincipalResolver;
   developmentResolverFactory: () => PrincipalResolver;
   injectedResolver?: PrincipalResolver;
 }
@@ -62,10 +78,24 @@ export function selectRuntimeResolver(
 
   const requestedMode = environment.IAM_RUNTIME_MODE;
   if (requestedMode === "production_verified") {
+    const oidcConfigured = Boolean(
+      environment.OIDC_ISSUER && environment.OIDC_AUDIENCE,
+    );
+    if (!dependencies.productionResolverFactory || !oidcConfigured) {
+      return {
+        mode: "disabled",
+        protectedTrafficReady: false,
+        reason:
+          "production_verified requires OIDC_ISSUER and OIDC_AUDIENCE plus a production principal resolver factory backed by a persistent identity domain repository.",
+      };
+    }
     return {
       mode: "production_verified",
-      protectedTrafficReady: false,
-      reason: "Production resolver integration is not implemented in WP-01-G.",
+      principalResolver: dependencies.productionResolverFactory({
+        oidcIssuer: environment.OIDC_ISSUER!,
+        oidcAudience: environment.OIDC_AUDIENCE!,
+      }),
+      protectedTrafficReady: true,
     };
   }
   if (requestedMode === "disabled") {

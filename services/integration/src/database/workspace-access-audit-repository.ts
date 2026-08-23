@@ -1,6 +1,9 @@
 import { createHash, randomUUID } from "node:crypto";
 import type { DoctorWorkspaceReadInput } from "../domain/doctor-workspace.js";
-import type { WorkspaceAccessAuditRepository } from "../ports/workspace-access-audit-repository.js";
+import type {
+  AuthenticationAuditInput,
+  WorkspaceAccessAuditRepository,
+} from "../ports/workspace-access-audit-repository.js";
 import type { SqlExecutor } from "./encounter-note-repository.js";
 
 function historyReferenceHash(input: DoctorWorkspaceReadInput): string {
@@ -15,6 +18,21 @@ function historyReferenceHash(input: DoctorWorkspaceReadInput): string {
         input.actorId,
         input.correlationId,
         ...[...input.historyEncounterIds].sort(),
+      ].join(":"),
+    )
+    .digest("hex");
+}
+
+function authenticationReferenceHash(input: AuthenticationAuditInput): string {
+  return createHash("sha256")
+    .update(
+      [
+        "authentication-succeeded",
+        input.tenantId,
+        input.clinicId,
+        input.actorId,
+        input.actorRole,
+        input.correlationId,
       ].join(":"),
     )
     .digest("hex");
@@ -45,6 +63,31 @@ export class PostgresWorkspaceAccessAuditRepository implements WorkspaceAccessAu
         input.encounterId,
         input.correlationId,
         historyReferenceHash(input),
+      ],
+    );
+  }
+
+  /**
+   * 认证成功事件按主体的每个生效角色指派各写一行，保持 tenant/clinic 作用域；
+   * 只记录主体标识、角色与引用哈希，不记录凭据、令牌或患者数据。
+   */
+  async recordAuthenticationEvent(
+    input: AuthenticationAuditInput,
+  ): Promise<void> {
+    await this.database.query(
+      `INSERT INTO authentication_audit_event (
+        id, tenant_id, clinic_id, event_type, actor_id, actor_role,
+        correlation_id, resource_hash
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+      [
+        randomUUID(),
+        input.tenantId,
+        input.clinicId,
+        "AUTHENTICATION_SUCCEEDED",
+        input.actorId,
+        input.actorRole,
+        input.correlationId,
+        authenticationReferenceHash(input),
       ],
     );
   }

@@ -50,7 +50,9 @@ describe("runtime resolver selection", () => {
       developmentResolverFactory: factory,
     });
 
-    expect(result.mode).toBe("production_verified");
+    // ACI-0107b: without OIDC configuration and a production resolver
+    // factory the runtime stays fail-closed instead of falling back.
+    expect(result.mode).toBe("disabled");
     expect(result.protectedTrafficReady).toBe(false);
     expect("principalResolver" in result).toBe(false);
     expect(factory).not.toHaveBeenCalled();

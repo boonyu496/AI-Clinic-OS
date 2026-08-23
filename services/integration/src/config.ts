@@ -36,6 +36,8 @@ const environmentSchema = z
       .max(60_000)
       .default(15_000),
     IAM_RUNTIME_MODE: runtimeMode,
+    OIDC_ISSUER: optionalUrl,
+    OIDC_AUDIENCE: optionalString,
     DEVELOPMENT_CLINICIAN_ID: optionalString,
     DEVELOPMENT_TENANT_ID: optionalString,
     DEVELOPMENT_CLINIC_ID: optionalString,
@@ -62,7 +64,9 @@ const environmentSchema = z
     }
     if (
       value.IAM_RUNTIME_MODE === "production_verified" &&
-      (value.DEVELOPMENT_CLINICAL_WRITES ||
+      (!value.OIDC_ISSUER ||
+        !value.OIDC_AUDIENCE ||
+        value.DEVELOPMENT_CLINICAL_WRITES ||
         value.DEVELOPMENT_CLINICIAN_ID ||
         value.DEVELOPMENT_TENANT_ID ||
         value.DEVELOPMENT_CLINIC_ID)
