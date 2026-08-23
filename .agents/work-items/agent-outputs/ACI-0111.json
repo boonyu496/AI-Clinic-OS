@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "ad76c19a-b504-42a8-8004-594f0c08510b",
+  "work_item_id": "ACI-0111",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "ux-accessibility",
+  "consumer": ["orchestrator", "verification-release"],
+  "correlation_id": "68eba7a3-d50e-4fc1-9dc5-17865ad441be",
+  "causation_id": "82cbf94f-fbfc-4464-b58e-bb0440f276b3",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/approvals/ACI-0111-batch-implementation.json",
+        "integrity_sha256": "bb83d74f4cba48f6e086da7b0e2243c41bf2fe4b946114a732cef1a4d2253aab",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "5786ace7f36f42bc954dd7e316fc0a044717472cba28cc9575cb9894e1bdc272"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0111.json",
+      "integrity_sha256": "79c4ade5fb95a05446df28d3b7e7edd22b523a35432521d9e71f0230ba6e84d2",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://apps/doctor-web/src/App.accessibility.test.tsx",
+      "integrity_sha256": "42179b37121e00037e46a0b6a4705ff5ed3ca4cbdf3df1ac7daa1b64bfb306dd",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Vitest browser-boundary, display-preference, keyboard focus and same-origin login-path tests passed."
+    },
+    {
+      "kind": "test",
+      "uri": "repo://apps/doctor-web/src/styles.accessibility.test.ts",
+      "integrity_sha256": "231b9afebe7b534825fa73a67b0f3292c4f276e8dea46a84d470e4ebbc20dba7",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Controlled normal-text and status contrast pairs meet WCAG AA 4.5:1."
+    },
+    {
+      "kind": "browser_evidence",
+      "uri": "repo://.agents/work-items/evidence/ACI-0111-browser-a11y.md",
+      "integrity_sha256": "a165e854cb6156c372d2123ba19af08c56b2e143857a637fdbfa074ae77dba4a",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Synthetic Chromium evidence covers 320px, 200 percent zoom, focus behavior, fail-closed staff access and controlled font persistence; it is not real OIDC E2E."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate": "A11Y_INDEPENDENT_REVIEW_AND_OWNER_SIGNOFF",
+        "status": "PENDING"
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0111 implements a fail-closed employee access boundary backed by the protected doctor workspace shell, validated same-origin sign-in configuration, server-backed 14/16/18px display preferences, and a keyboard-complete Quick Visit patient-search dialog. Vitest and synthetic Chromium evidence are TESTED. Real OIDC E2E, independent Manus review, owner A11Y acceptance, delivery merge and remote push remain pending.",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/App.tsx",
+      "integrity_sha256": "59bee1647506662773b925d020afe7576698aa153e312ed9c4c584f0c902332b",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "style",
+      "uri": "repo://apps/doctor-web/src/styles.css",
+      "integrity_sha256": "bca566db9ca4120208f4ae3af9294328fde3f95f3a95437f11fe6468c99ad1e6",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "Protected doctor-shell session verification with distinct unauthenticated, forbidden and unavailable UI states",
+    "Validated same-origin relative staff sign-in path with no local credential collection",
+    "STANDARD/LARGE/EXTRA_LARGE document font application using ACI-0110 GET and idempotent PUT",
+    "Keyboard-contained Quick Visit dialog with Escape close, trigger focus restoration, error focus and live result announcements"
+  ],
+  "risk_and_fallback": "The browser never accepts credentials, tokens, caller-provided roles or authoritative patient data. Missing identity verification closes the clinical workspace; missing sign-in configuration produces no guessed redirect; preference failures preserve the current controlled tier; patient search returns candidates that still require explicit human confirmation. No clinician-confirmation, prescribing, audit or patient-matching server policy is changed.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "Review fixed ACI-0110 and ACI-0111 commits in one local read-only Manus batch and issue separate plus batch conclusions.",
+      "Obtain explicit project-owner A11Y acceptance before delivery merge or remote push."
+    ],
+    "blocked_by": ["INDEPENDENT_REVIEW", "OWNER_A11Y_ACCEPTANCE"]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "uri": "repo://.agents/work-items/approvals/ACI-0111-batch-implementation.json",
+        "integrity_sha256": "bb83d74f4cba48f6e086da7b0e2243c41bf2fe4b946114a732cef1a4d2253aab"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": "construction://principals/codex.primary",
+    "validation_principal_ref": "construction://principals/manus.independent-review",
+    "approval_principal_ref": "construction://principals/project_owner@ai-clinic-os",
+    "separation_status": "DESIGN_SEPARATED"
+  },
+  "integrity_sha256": "0c8b55c57d159d1aa89ff1deca6b697998d4c6cbf3ca8669232fb076a07607dd"
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0111",
+  "scope": "Implementation of employee login-boundary and patient-search accessibility within the approved ACI-0110 plus ACI-0111 batch",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-08-23",
+  "decision": "APPROVED_BATCH_IMPLEMENTATION_PENDING_A11Y_ACCEPTANCE",
+  "owner_ruling_quote": "确认批次 ACI-0110+ACI-0111，字体 14/16/18px，完成后统一发送 Manus 复审",
+  "boundaries": [
+    "No local credential form or guessed OIDC redirect is permitted",
+    "The login boundary verifies the protected doctor workspace shell and fails closed when identity is unavailable",
+    "Patient search keeps mandatory human identity confirmation and does not add automatic matching",
+    "Keyboard, contrast and responsive evidence must be independently reviewed before final A11Y acceptance",
+    "ACI-0110 and ACI-0111 remain separate commits and conclusions inside one Manus review request",
+    "Remote push and delivery merge are not authorized"
+  ],
+  "integrity_sha256": "f58651213b91842a69767bc861867e7547601eb6ee442b32c0e003ca099accb7"
+}

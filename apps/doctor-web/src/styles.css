@@ -12,13 +12,28 @@ html {
 
 body {
   margin: 0;
-  min-width: 1024px;
+  min-width: 0;
 }
 
 button,
 input,
 select {
   font-family: inherit;
+}
+
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 3px solid var(--clinic-color-primary-600);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
 }
 
 .app-shell {
@@ -54,7 +69,7 @@ select {
 }
 
 .brand-mark small {
-  color: var(--clinic-color-text-muted);
+  color: var(--clinic-color-text-secondary);
   font-size: var(--clinic-font-size-caption);
 }
 
@@ -94,7 +109,8 @@ select {
 .nav-item:hover,
 .nav-item:focus-visible {
   background: var(--clinic-color-primary-50);
-  outline: none;
+  outline: 3px solid var(--clinic-color-primary-600);
+  outline-offset: 2px;
 }
 
 .nav-item--active {
@@ -116,7 +132,7 @@ select {
 }
 
 .foundation-label {
-  color: var(--clinic-color-text-muted);
+  color: var(--clinic-color-text-secondary);
   font-size: var(--clinic-font-size-caption);
   margin: auto var(--clinic-space-3) 0;
 }
@@ -167,6 +183,27 @@ h2 {
   gap: var(--clinic-space-3);
 }
 
+.app-shell .clinic-status--warning {
+  color: var(--clinic-color-text-primary);
+}
+
+.display-preference-control {
+  align-items: center;
+  color: var(--clinic-color-text-secondary);
+  display: flex;
+  font-size: var(--clinic-font-size-caption);
+  gap: var(--clinic-space-2);
+}
+
+.display-preference-control select {
+  background: var(--clinic-color-surface);
+  border: 1px solid var(--clinic-color-border);
+  border-radius: var(--clinic-radius-control);
+  color: var(--clinic-color-text-primary);
+  min-height: 40px;
+  padding: 0 var(--clinic-space-2);
+}
+
 .user-chip {
   background: var(--clinic-color-surface);
   border: 1px solid var(--clinic-color-border);
@@ -188,7 +225,7 @@ h2 {
 }
 
 .primary-actions > span {
-  color: var(--clinic-color-text-muted);
+  color: var(--clinic-color-text-secondary);
   font-size: var(--clinic-font-size-caption);
   margin-left: auto;
 }
@@ -323,7 +360,7 @@ h2 {
   background: #fff5df;
   border: 1px solid #ecd7a8;
   border-radius: var(--clinic-radius-control);
-  color: var(--clinic-color-warning);
+  color: var(--clinic-color-text-primary);
   display: flex;
   flex-direction: column;
   margin: var(--clinic-space-5) 0;
@@ -539,7 +576,7 @@ h2 {
 }
 
 .manual-note__actions > span {
-  color: var(--clinic-color-text-muted);
+  color: var(--clinic-color-text-secondary);
   font-size: var(--clinic-font-size-caption);
 }
 
@@ -618,7 +655,7 @@ h2 {
 
 .patient-safety-header__details dt,
 .workspace-summary dt {
-  color: var(--clinic-color-text-muted);
+  color: var(--clinic-color-text-secondary);
   font-size: var(--clinic-font-size-caption);
 }
 
@@ -871,7 +908,7 @@ h2 {
 }
 
 .drug-catalog-detail dt {
-  color: var(--clinic-color-text-muted);
+  color: var(--clinic-color-text-secondary);
   font-size: var(--clinic-font-size-caption);
 }
 
@@ -966,7 +1003,7 @@ h2 {
 }
 
 .clinic-admin-details dt {
-  color: var(--clinic-color-text-muted);
+  color: var(--clinic-color-text-secondary);
   font-size: var(--clinic-font-size-caption);
 }
 
@@ -1102,4 +1139,181 @@ h2 {
 .ai-assistant__limitations ul {
   margin: var(--clinic-space-2) 0 0;
   padding-left: var(--clinic-space-5);
+}
+
+.staff-access-page {
+  align-items: center;
+  background: var(--clinic-color-background);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--clinic-space-6);
+}
+
+.staff-access-card {
+  background: var(--clinic-color-surface);
+  border: 1px solid var(--clinic-color-border);
+  border-radius: var(--clinic-radius-overlay);
+  box-shadow: var(--clinic-shadow-overlay);
+  display: grid;
+  gap: var(--clinic-space-4);
+  max-width: 520px;
+  padding: var(--clinic-space-8);
+  width: 100%;
+}
+
+.staff-access-brand {
+  padding: 0 0 var(--clinic-space-4);
+}
+
+.staff-access-message {
+  background: var(--clinic-color-surface-subtle);
+  border-left: 4px solid var(--clinic-color-primary-600);
+  display: grid;
+  gap: var(--clinic-space-3);
+  padding: var(--clinic-space-4);
+}
+
+.staff-access-message p {
+  color: var(--clinic-color-text-secondary);
+  margin: 0;
+}
+
+.staff-access-link {
+  align-items: center;
+  align-self: start;
+  background: var(--clinic-color-primary-600);
+  border-radius: var(--clinic-radius-control);
+  color: var(--clinic-color-surface);
+  display: inline-flex;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 var(--clinic-space-4);
+  text-decoration: none;
+}
+
+.staff-access-unconfigured {
+  color: var(--clinic-color-danger);
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    display: block;
+  }
+
+  .side-nav {
+    border-bottom: 1px solid var(--clinic-color-border);
+    border-right: 0;
+    min-height: auto;
+    padding: var(--clinic-space-3);
+  }
+
+  .brand-mark {
+    padding-bottom: var(--clinic-space-3);
+  }
+
+  .side-nav nav {
+    display: flex;
+    gap: var(--clinic-space-2);
+    overflow-x: auto;
+    padding: 2px;
+  }
+
+  .nav-item {
+    flex: 0 0 auto;
+    min-height: 44px;
+  }
+
+  .foundation-label {
+    margin: var(--clinic-space-3) var(--clinic-space-2) 0;
+  }
+
+  .main-content {
+    padding: var(--clinic-space-4);
+  }
+
+  .top-bar,
+  .top-bar__status,
+  .primary-actions,
+  .patient-candidate,
+  .drug-catalog-page__header,
+  .clinic-admin-page__header,
+  .manual-note__header,
+  .patient-safety-header__title {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .top-bar {
+    gap: var(--clinic-space-4);
+  }
+
+  .top-bar__status {
+    align-items: flex-start;
+  }
+
+  .display-preference-control {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .display-preference-control select,
+  .primary-actions .clinic-button,
+  .patient-candidate .clinic-button {
+    min-height: 44px;
+    width: 100%;
+  }
+
+  .metric-grid,
+  .dashboard-grid,
+  .workspace-grid,
+  .drug-catalog-layout,
+  .clinic-admin-grid,
+  .drug-catalog-detail dl,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .dialog-backdrop {
+    align-items: stretch;
+    padding: 0;
+  }
+
+  .quick-visit-dialog {
+    border-radius: 0;
+    max-height: 100dvh;
+    max-width: none;
+    padding: var(--clinic-space-4);
+  }
+
+  .patient-candidate {
+    align-items: stretch;
+  }
+
+  .encounter-history-list li,
+  .workflow-list li {
+    flex-direction: column;
+  }
+
+  .encounter-history-list__meta {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+@media (max-width: 400px) {
+  .main-content,
+  .staff-access-page {
+    padding: var(--clinic-space-3);
+  }
+
+  .staff-access-card {
+    border-radius: var(--clinic-radius-card);
+    padding: var(--clinic-space-5);
+  }
+
+  .dialog-header {
+    gap: var(--clinic-space-3);
+  }
 }

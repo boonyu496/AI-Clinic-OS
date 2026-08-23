@@ -160,6 +160,15 @@ export interface WorkspaceCapabilityScopeReadResult {
   scope: WorkspaceCapabilityScope;
 }
 
+export type DisplayFontSize = "STANDARD" | "LARGE" | "EXTRA_LARGE";
+
+export interface DisplayPreferences {
+  fontSize: DisplayFontSize;
+  bodyFontSizePx: 14 | 16 | 18;
+  version: number;
+  source: "DEFAULT" | "PERSISTED";
+}
+
 export interface PatientSearchInput {
   name?: string;
   phone?: string;
@@ -228,6 +237,38 @@ export async function searchPatients(
     data: { candidates: PatientCandidate[] };
   }>(`/v1/patients/search?${query.toString()}`);
   return response.data.candidates;
+}
+
+export async function verifyDoctorWorkspaceAccess(): Promise<void> {
+  await apiRequest<{ data: { workspace: { id: "doctor" } } }>(
+    "/v1/internal-workspaces/doctor",
+  );
+}
+
+export async function getDisplayPreferences(): Promise<DisplayPreferences> {
+  const response = await apiRequest<{ data: DisplayPreferences }>(
+    "/v1/display-preferences",
+  );
+  return response.data;
+}
+
+export async function updateDisplayPreferences(
+  fontSize: DisplayFontSize,
+  expectedVersion: number,
+  idempotencyKey: string,
+): Promise<DisplayPreferences> {
+  const response = await apiRequest<{ data: DisplayPreferences }>(
+    "/v1/display-preferences",
+    {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify({ fontSize, expectedVersion }),
+    },
+  );
+  return response.data;
 }
 
 export async function searchDrugs(query?: string): Promise<DrugCatalogItem[]> {

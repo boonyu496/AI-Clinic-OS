@@ -58,7 +58,7 @@
     ]
   },
   "claim_status": "IMPLEMENTED_CANDIDATE",
-  "summary": "ACI-0110 implements centrally controlled STANDARD/LARGE/EXTRA_LARGE typography tiers at 14/16/18px and a deep DisplayPreferences module. Reads default to STANDARD without creating a row. Authenticated GET/PUT routes enforce trusted principal plus exact tenant/clinic scope. PostgreSQL persistence uses membership composite foreign keys, optimistic concurrency, advisory locking and an idempotency operation ledger. Local application and real PostgreSQL evidence is INTEGRATION-VERIFIED; independent review and owner acceptance remain pending until the ACI-0110+ACI-0111 batch is fixed.",
+  "summary": "ACI-0110 implements centrally controlled STANDARD/LARGE/EXTRA_LARGE typography tiers at 14/16/18px and a deep DisplayPreferences module. Reads default to STANDARD without creating a row. Authenticated GET/PUT routes enforce trusted principal plus exact tenant/clinic scope. PostgreSQL persistence uses membership composite foreign keys, optimistic concurrency, advisory locking and an idempotency operation ledger. A batch-gate follow-up serializes Vitest files only when TEST_DATABASE_URL is present because PostgreSQL fixtures reset shared identity tables; the resulting full database suite passes 252/252. Local application and real PostgreSQL evidence is INTEGRATION-VERIFIED; independent review and owner acceptance remain pending until the ACI-0110+ACI-0111 batch is fixed.",
   "artifacts": [
     {
       "kind": "migration",
@@ -77,6 +77,13 @@
       "uri": "repo://packages/design-tokens/tokens.css",
       "integrity_sha256": "0ab25734170c8eec7cbdd247c4b9fa6f398390a9d56ed89814a994fe5d0411d3",
       "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test_configuration",
+      "uri": "repo://services/integration/vitest.config.ts",
+      "integrity_sha256": "82c6d2897a347b83519651b38d076748f6bd64e1d0c3f4f86b214c024453be76",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Serializes files only for real PostgreSQL runs so shared destructive fixtures cannot race."
     }
   ],
   "contracts_produced": [
@@ -108,5 +115,5 @@
     "approval_principal_ref": "construction://principals/project_owner@ai-clinic-os",
     "separation_status": "DESIGN_SEPARATED"
   },
-  "integrity_sha256": "78c2090ebfd4bee15162c0facf082009020496d21fe55a30dc177e64e156ac2d"
+  "integrity_sha256": "ee92e5649e560ec7e15e0d4354f2bed55a896fa0610e25af7844edba461ad043"
 }

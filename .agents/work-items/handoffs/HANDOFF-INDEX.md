@@ -46,4 +46,6 @@
 >
 > > | ACI-0109 | DONE | 独立复审与所有者验收完成；本地 delivery 合入 aa4e734，远程未推送。 |
 >
-> > | ACI-0110 | READY_FOR_IMPLEMENTATION | 三档字体与 DisplayPreferences 受控工项已领取；将与 ACI-0111 批次末统一复审。 |
+> > | ACI-0110 | AWAITING_VALIDATION | 14/16/18px 与 DisplayPreferences 候选 c8de64a 已固定；等待批次 Manus 复审。 |
+>
+> > | ACI-0111 | AWAITING_VALIDATION | 登录边界与患者搜索可访问性候选已完成；等待与 ACI-0110 统一 Manus 复审。 |

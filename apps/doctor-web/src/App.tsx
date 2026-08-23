@@ -8,6 +8,7 @@ import {
   getBillableServiceItems,
   getClinicProfile,
   getDoctorWorkspace,
+  getDisplayPreferences,
   getDrug,
   getInventoryStatus,
   getEncounterNoteDraft,
@@ -19,10 +20,14 @@ import {
   searchPatients,
   startEncounter,
   searchDrugs,
+  updateDisplayPreferences,
+  verifyDoctorWorkspaceAccess,
   type AiDraft,
   type AiDraftCandidate,
   type ClinicProfileReadResult,
   type DoctorWorkspace,
+  type DisplayFontSize,
+  type DisplayPreferences,
   type DrugCatalogItem,
   type InventoryStatusSnapshot,
   type EncounterSummary,
@@ -33,6 +38,12 @@ import {
 } from "./api/clinic-api";
 
 type ClinicalReadiness = "checking" | "ready" | "unconfigured" | "unavailable";
+type StaffAccessState =
+  | "checking"
+  | "authenticated"
+  | "sign-in-required"
+  | "forbidden"
+  | "unavailable";
 type DraftWorkflowState =
   "loading" | "loaded" | "unsaved" | "saved" | "version-conflict" | "error";
 
@@ -88,6 +99,179 @@ function useClinicalReadiness(): ClinicalReadiness {
   }, []);
 
   return state;
+}
+
+function useStaffAccess(): {
+  state: StaffAccessState;
+  retry: () => void;
+} {
+  const [state, setState] = useState<StaffAccessState>("checking");
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    setState("checking");
+    void verifyDoctorWorkspaceAccess()
+      .then(() => {
+        if (active) setState("authenticated");
+      })
+      .catch((requestError) => {
+        if (!active) return;
+        if (
+          requestError instanceof ClinicApiError &&
+          requestError.code === "AUTHENTICATION_REQUIRED"
+        ) {
+          setState("sign-in-required");
+        } else if (
+          requestError instanceof ClinicApiError &&
+          requestError.code === "INTERNAL_WORKSPACE_ACCESS_FORBIDDEN"
+        ) {
+          setState("forbidden");
+        } else {
+          setState("unavailable");
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [attempt]);
+
+  return { state, retry: () => setAttempt((current) => current + 1) };
+}
+
+export function safeSignInPath(value: string | undefined): string | undefined {
+  if (!value?.startsWith("/") || value.startsWith("//")) return undefined;
+  const parsed = new URL(value, window.location.origin);
+  return parsed.origin === window.location.origin
+    ? `${parsed.pathname}${parsed.search}${parsed.hash}`
+    : undefined;
+}
+
+function StaffAccessPage({
+  state,
+  onRetry,
+}: {
+  state: Exclude<StaffAccessState, "authenticated">;
+  onRetry: () => void;
+}) {
+  const signInPath = safeSignInPath(import.meta.env.VITE_STAFF_SIGN_IN_URL);
+  return (
+    <main className="staff-access-page">
+      <section
+        aria-labelledby="staff-access-title"
+        className="staff-access-card"
+      >
+        <div
+          aria-label="AI Clinic OS"
+          className="brand-mark staff-access-brand"
+        >
+          <span className="brand-symbol">AI</span>
+          <span>
+            <strong>Clinic OS</strong>
+            <small>诊所员工工作台</small>
+          </span>
+        </div>
+        <p className="eyebrow">Protected staff access</p>
+        <h1 id="staff-access-title">员工登录</h1>
+        {state === "checking" && (
+          <p aria-live="polite" role="status">
+            正在验证当前员工会话…
+          </p>
+        )}
+        {state === "sign-in-required" && (
+          <div className="staff-access-message" role="status">
+            <strong>需要诊所员工身份认证</strong>
+            <p>
+              系统不会在本页收集密码或访问令牌，认证由诊所配置的身份服务完成。
+            </p>
+            {signInPath ? (
+              <a className="staff-access-link" href={signInPath}>
+                使用诊所账号登录
+              </a>
+            ) : (
+              <span className="staff-access-unconfigured">
+                登录入口尚未配置
+              </span>
+            )}
+          </div>
+        )}
+        {state === "forbidden" && (
+          <div className="staff-access-message" role="alert">
+            <strong>当前账号无权进入医生工作台</strong>
+            <p>请联系诊所管理员核对有效成员关系、医生岗位与医师资格。</p>
+          </div>
+        )}
+        {state === "unavailable" && (
+          <div className="staff-access-message" role="alert">
+            <strong>员工身份服务暂不可用</strong>
+            <p>
+              为保护诊所数据，工作台保持关闭。不会回退到本地身份或自报角色。
+            </p>
+            <Button onClick={onRetry}>重新验证</Button>
+          </div>
+        )}
+      </section>
+    </main>
+  );
+}
+
+function useDisplayPreferences(): {
+  preferences: DisplayPreferences;
+  state: "loading" | "ready" | "saving" | "error";
+  update: (fontSize: DisplayFontSize) => Promise<void>;
+} {
+  const [preferences, setPreferences] = useState<DisplayPreferences>({
+    fontSize: "STANDARD",
+    bodyFontSizePx: 14,
+    version: 0,
+    source: "DEFAULT",
+  });
+  const [state, setState] = useState<"loading" | "ready" | "saving" | "error">(
+    "loading",
+  );
+  const idempotencyKeys = useRef(new Map<string, string>());
+
+  useEffect(() => {
+    let active = true;
+    void getDisplayPreferences()
+      .then((result) => {
+        if (!active) return;
+        setPreferences(result);
+        setState("ready");
+      })
+      .catch(() => {
+        if (active) setState("error");
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.clinicFontSize = preferences.fontSize;
+  }, [preferences.fontSize]);
+
+  async function update(fontSize: DisplayFontSize) {
+    if (fontSize === preferences.fontSize) return;
+    setState("saving");
+    try {
+      const result = await updateDisplayPreferences(
+        fontSize,
+        preferences.version,
+        getStableKey(
+          idempotencyKeys.current,
+          "display-preference",
+          `${preferences.version}:${fontSize}`,
+        ),
+      );
+      setPreferences(result);
+      setState("ready");
+    } catch {
+      setState("error");
+    }
+  }
+
+  return { preferences, state, update };
 }
 
 function FoundationStatus({ state }: { state: ClinicalReadiness }) {
@@ -1592,11 +1776,53 @@ function QuickVisit({
     encounter: EncounterSummary;
   }>();
   const idempotencyKeys = useRef(new Map<string, string>());
+  const dialogRef = useRef<HTMLElement>(null);
+  const initialFocusRef = useRef<HTMLInputElement>(null);
+  const errorRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    queueMicrotask(() => {
+      const initial =
+        initialFocusRef.current ??
+        dialogRef.current?.querySelector<HTMLElement>(
+          "button:not([disabled]), input:not([disabled]), select:not([disabled])",
+        );
+      initial?.focus();
+    });
+  }, []);
+
+  useEffect(() => {
+    if (error) errorRef.current?.focus();
+  }, [error]);
+
+  function handleDialogKeyDown(event: React.KeyboardEvent<HTMLElement>) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      onClose();
+      return;
+    }
+    if (event.key !== "Tab" || !dialogRef.current) return;
+    const focusable = Array.from(
+      dialogRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    );
+    const first = focusable[0];
+    const last = focusable.at(-1);
+    if (!first || !last) return;
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
 
   async function findPatients(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!name.trim() && !phone.trim() && !patientNumber.trim()) {
-      setError("请至少输入姓名、手机号或患者号。 ");
+      setError("请至少输入姓名、手机号或患者号。");
       return;
     }
 
@@ -1642,7 +1868,7 @@ function QuickVisit({
 
   async function createAndBeginEncounter() {
     if (!name.trim()) {
-      setError("创建新患者时姓名为必填项。 ");
+      setError("创建新患者时姓名为必填项。");
       return;
     }
 
@@ -1683,9 +1909,10 @@ function QuickVisit({
       aria-labelledby="quick-visit-title"
       aria-modal="true"
       className="dialog-backdrop"
+      onKeyDown={handleDialogKeyDown}
       role="dialog"
     >
-      <section className="quick-visit-dialog">
+      <section className="quick-visit-dialog" ref={dialogRef}>
         <header className="dialog-header">
           <div>
             <p className="eyebrow">Quick Visit</p>
@@ -1727,6 +1954,7 @@ function QuickVisit({
                   autoComplete="off"
                   name="name"
                   onChange={(event) => setName(event.target.value)}
+                  ref={initialFocusRef}
                   type="text"
                   value={name}
                 />
@@ -1790,7 +2018,12 @@ function QuickVisit({
             </form>
 
             {error && (
-              <div className="form-error" role="alert">
+              <div
+                className="form-error"
+                ref={errorRef}
+                role="alert"
+                tabIndex={-1}
+              >
                 {error}
               </div>
             )}
@@ -1798,7 +2031,7 @@ function QuickVisit({
             {searched && (
               <section aria-label="患者搜索结果" className="candidate-results">
                 <div className="candidate-results__heading">
-                  <strong>
+                  <strong aria-live="polite" role="status">
                     {candidates.length > 0
                       ? `发现 ${candidates.length} 位候选患者`
                       : "未找到历史患者"}
@@ -1846,15 +2079,22 @@ function QuickVisit({
   );
 }
 
-export function App() {
+function AuthenticatedApp() {
   const readiness = useClinicalReadiness();
+  const displayPreferences = useDisplayPreferences();
   const [quickVisitOpen, setQuickVisitOpen] = useState(false);
+  const quickVisitTrigger = useRef<HTMLButtonElement>(null);
   const [activeNavigation, setActiveNavigation] =
     useState<(typeof navigation)[number]>("首页");
   const [activeVisit, setActiveVisit] = useState<{
     patient: PatientCandidate;
     encounter: EncounterSummary;
   }>();
+
+  function closeQuickVisit() {
+    setQuickVisitOpen(false);
+    queueMicrotask(() => quickVisitTrigger.current?.focus());
+  }
 
   return (
     <div className="app-shell">
@@ -1893,19 +2133,47 @@ export function App() {
             <h1>早上好，陈医生</h1>
           </div>
           <div className="top-bar__status" aria-live="polite">
+            <label className="display-preference-control">
+              字体大小
+              <select
+                aria-label="字体大小"
+                aria-describedby="display-preference-status"
+                disabled={displayPreferences.state === "saving"}
+                onChange={(event) =>
+                  void displayPreferences.update(
+                    event.target.value as DisplayFontSize,
+                  )
+                }
+                value={displayPreferences.preferences.fontSize}
+              >
+                <option value="STANDARD">标准 14px</option>
+                <option value="LARGE">大 16px</option>
+                <option value="EXTRA_LARGE">特大 18px</option>
+              </select>
+              <span className="visually-hidden" id="display-preference-status">
+                {displayPreferences.state === "error"
+                  ? "显示偏好暂无法同步，当前保留现有显示。"
+                  : displayPreferences.state === "saving"
+                    ? "正在保存显示偏好。"
+                    : "显示偏好已同步。"}
+              </span>
+            </label>
             <FoundationStatus state={readiness} />
-            <button className="user-chip" type="button">
-              陈医生
-            </button>
+            <span className="user-chip">陈医生</span>
           </div>
         </header>
 
         {activeNavigation === "首页" && (
           <>
             <section className="primary-actions" aria-label="高频操作">
-              <Button onClick={() => setQuickVisitOpen(true)} variant="primary">
+              <button
+                className="clinic-button clinic-button--primary"
+                onClick={() => setQuickVisitOpen(true)}
+                ref={quickVisitTrigger}
+                type="button"
+              >
                 ＋ 直接接诊
-              </Button>
+              </button>
               <Button disabled>搜索患者</Button>
               <Button disabled>经营功能规划中</Button>
               <span>
@@ -1963,7 +2231,7 @@ export function App() {
       {quickVisitOpen && (
         <QuickVisit
           available={readiness === "ready"}
-          onClose={() => setQuickVisitOpen(false)}
+          onClose={closeQuickVisit}
           onStarted={(patient, encounter) =>
             setActiveVisit({ patient, encounter })
           }
@@ -1971,4 +2239,14 @@ export function App() {
       )}
     </div>
   );
+}
+
+export function App() {
+  const staffAccess = useStaffAccess();
+  if (staffAccess.state !== "authenticated") {
+    return (
+      <StaffAccessPage state={staffAccess.state} onRetry={staffAccess.retry} />
+    );
+  }
+  return <AuthenticatedApp />;
 }

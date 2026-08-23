@@ -1,0 +1,117 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "82cbf94f-fbfc-4464-b58e-bb0440f276b3",
+  "work_item_id": "ACI-0111",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "ux-accessibility",
+  "correlation_id": "68eba7a3-d50e-4fc1-9dc5-17865ad441be",
+  "causation_id": "fe111b18-8830-4f69-921a-b026dfb1ef88",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/approvals/ACI-0111-batch-implementation.json",
+        "integrity_sha256": "bb83d74f4cba48f6e086da7b0e2243c41bf2fe4b946114a732cef1a4d2253aab",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized batched implementation and one final Manus review; independent A11Y acceptance remains pending."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "5786ace7f36f42bc954dd7e316fc0a044717472cba28cc9575cb9894e1bdc272"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md#1",
+      "integrity_sha256": "f6aa751f9f11d42021dfd13c8f51eb0cb42c77879ec2f15e7a022867819b61eb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Queue entry ACI-0111: login and patient-search keyboard, contrast and responsive accessibility acceptance."
+    },
+    {
+      "kind": "dependency",
+      "uri": "repo://.agents/work-items/ACI-0110.json",
+      "integrity_sha256": "e77bcefca772e8cfcff981a41ec3ce04fb17e44a8aad561f995bda6927c700cf",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0110 provides controlled 14/16/18px profiles and the scoped preferences API."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate": "A11Y_INDEPENDENT_REVIEW_AND_OWNER_SIGNOFF",
+        "status": "PENDING"
+      }
+    ]
+  },
+  "objective": "Deliver an accessible employee access boundary and Quick Visit patient-search workflow in doctor-web: protected-shell session verification without fake credentials, controlled display preferences, keyboard-complete modal behavior, explicit focus and announcements, WCAG AA text contrast, and usable 320px/200-percent responsive layouts.",
+  "non_goals": [
+    "Do not implement or imitate an identity provider, password form or token storage",
+    "Do not weaken server authorization, MFA, session revocation or audit behavior",
+    "Do not auto-confirm, auto-merge or infer a patient identity",
+    "Do not add patient accounts, portals, appointments, payments or exports",
+    "Do not claim real OIDC browser E2E or production readiness"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/App.tsx",
+    "apps/doctor-web/src/App.test.tsx",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/styles.css",
+    "apps/doctor-web/index.html",
+    "apps/doctor-web/src/**/*.test.ts",
+    "apps/doctor-web/src/**/*.test.tsx",
+    "apps/doctor-web/scripts/a11y-browser-fixture.mjs",
+    "output/playwright/ACI-0111-*.png",
+    ".agents/work-items/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Accept credentials or role/scope claims in the browser",
+    "Guess or hard-code an OIDC provider or login URL",
+    "Persist access tokens or patient data in browser storage",
+    "Remove mandatory human confirmation from patient search",
+    "Use color alone for status or remove visible focus",
+    "Push, merge or send an intermediate candidate to Manus before the batch is complete"
+  ],
+  "inputs": [
+    {
+      "kind": "contract",
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "21b6060bfc83b9c21972a828779923589d883f70898f05bb370352de77221445",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test_plan",
+      "uri": "repo://docs/16-TEST-STRATEGY.md",
+      "integrity_sha256": "8a7c5260d147de5c19c6eb3dfb7f0fb81610bfc7354476feaee649f4e60af252",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "Fail-closed staff access screen backed by the protected doctor workspace shell",
+    "Three-tier display preference control using the ACI-0110 API and document-level tokens",
+    "Keyboard-contained Quick Visit dialog with Escape close and trigger focus restoration",
+    "Programmatic error focus and live patient-result announcements",
+    "WCAG AA text contrast checks and responsive 320px/200-percent browser evidence"
+  ],
+  "acceptance_criteria": [
+    "The staff access screen never collects credentials and exposes only a validated same-origin configured sign-in URL",
+    "Unauthenticated, forbidden and unavailable identity states remain distinct, readable and keyboard operable",
+    "Quick Visit traps Tab, closes on Escape, restores trigger focus and focuses actionable errors",
+    "Patient candidates remain explicit buttons requiring human confirmation and results are announced",
+    "STANDARD/LARGE/EXTRA_LARGE apply 14/16/18px body baselines without localStorage authority",
+    "Normal text and controls meet WCAG AA contrast, and primary access/search flows are usable at 320 CSS px and 200 percent zoom",
+    "Targeted tests, browser checks and all batch quality/governance gates pass"
+  ],
+  "fallback": "If identity verification or preference persistence is unavailable, show an explicit non-sensitive access/degraded state, preserve STANDARD presentation and keep clinical data entry closed until the trusted server boundary succeeds.",
+  "integrity_sha256": "fe7eaf637362b34e8b4d7e003192b3290b49df29fb589801a48606f0fba0d953"
+}

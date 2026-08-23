@@ -25,6 +25,42 @@ function workspaceAndNoteFetch(workspace: unknown) {
   );
 }
 
+type FetchDelegate = (url: string, options?: RequestInit) => Promise<Response>;
+
+function withAppBootstrap(delegate: FetchDelegate) {
+  return vi.fn((url: string, options?: RequestInit) => {
+    if (url === "/api/v1/internal-workspaces/doctor") {
+      return Promise.resolve(
+        jsonResponse({
+          data: {
+            workspace: {
+              id: "doctor",
+              route: "/doctor",
+              state: "PROTECTED_SHELL",
+            },
+          },
+        }),
+      );
+    }
+    if (
+      url === "/api/v1/display-preferences" &&
+      (options?.method ?? "GET") === "GET"
+    ) {
+      return Promise.resolve(
+        jsonResponse({
+          data: {
+            fontSize: "STANDARD",
+            bodyFontSizePx: 14,
+            version: 0,
+            source: "DEFAULT",
+          },
+        }),
+      );
+    }
+    return delegate(url, options);
+  });
+}
+
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
@@ -34,11 +70,13 @@ describe("Doctor Web patient slice", () => {
   it("shows readiness only after the clinical platform probe succeeds", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn().mockResolvedValue(
-        jsonResponse({
-          status: "ok",
-          checks: { clinicalPlatform: "ok" },
-        }),
+      withAppBootstrap(
+        vi.fn().mockResolvedValue(
+          jsonResponse({
+            status: "ok",
+            checks: { clinicalPlatform: "ok" },
+          }),
+        ),
       ),
     );
 
@@ -53,13 +91,15 @@ describe("Doctor Web patient slice", () => {
   it("keeps Quick Visit closed to data entry when Medplum is unconfigured", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn().mockResolvedValue(
-        jsonResponse(
-          {
-            status: "not_ready",
-            checks: { clinicalPlatform: "unconfigured" },
-          },
-          false,
+      withAppBootstrap(
+        vi.fn().mockResolvedValue(
+          jsonResponse(
+            {
+              status: "not_ready",
+              checks: { clinicalPlatform: "unconfigured" },
+            },
+            false,
+          ),
         ),
       ),
     );
@@ -135,7 +175,7 @@ describe("Doctor Web patient slice", () => {
       )
       .mockResolvedValueOnce(jsonResponse({ data: { note: null } }))
       .mockResolvedValueOnce(jsonResponse({ data: { draft: null } }));
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", withAppBootstrap(fetchMock));
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
@@ -222,7 +262,7 @@ describe("Doctor Web patient slice", () => {
       )
       .mockResolvedValueOnce(jsonResponse({ data: { note: null } }))
       .mockResolvedValueOnce(jsonResponse({ data: { draft: null } }));
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", withAppBootstrap(fetchMock));
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
@@ -278,7 +318,7 @@ describe("Doctor Web patient slice", () => {
         },
       ],
     });
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", withAppBootstrap(fetchMock));
 
     render(
       <DoctorWorkspacePanel
@@ -327,7 +367,7 @@ describe("Doctor Web patient slice", () => {
       clinicId: "clinic-a",
       history: [],
     });
-    vi.stubGlobal("fetch", noHistoryFetch);
+    vi.stubGlobal("fetch", withAppBootstrap(noHistoryFetch));
     const { rerender } = render(
       <DoctorWorkspacePanel
         encounter={{
@@ -405,7 +445,7 @@ describe("Doctor Web patient slice", () => {
       }
       return Promise.resolve(jsonResponse({ data: { note: null } }));
     });
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", withAppBootstrap(fetchMock));
     const { rerender } = render(
       <DoctorWorkspacePanel
         key="encounter-first"
@@ -545,7 +585,7 @@ describe("Doctor Web patient slice", () => {
           },
         }),
       );
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", withAppBootstrap(fetchMock));
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
@@ -659,7 +699,7 @@ describe("Doctor Web patient slice", () => {
       }
       return Promise.resolve(jsonResponse({ data: { note: null } }));
     });
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", withAppBootstrap(fetchMock));
 
     render(
       <DoctorWorkspacePanel
@@ -799,7 +839,7 @@ describe("Doctor Web patient slice", () => {
       }
       return Promise.resolve(jsonResponse({ data: { note: null } }));
     });
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", withAppBootstrap(fetchMock));
 
     const encounter = {
       id: "encounter-current",
@@ -927,7 +967,7 @@ describe("Doctor Web patient slice", () => {
       }
       return Promise.resolve(jsonResponse({ data: { note: null } }));
     });
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", withAppBootstrap(fetchMock));
 
     render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
     expect(await screen.findByRole("alert")).toHaveTextContent(
@@ -999,7 +1039,7 @@ describe("Drug Catalog page", () => {
           },
         }),
       );
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", withAppBootstrap(fetchMock));
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
@@ -1071,7 +1111,7 @@ describe("Drug Catalog page", () => {
           false,
         ),
       );
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", withAppBootstrap(fetchMock));
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
@@ -1102,7 +1142,7 @@ describe("Billing Contract Shell page", () => {
           false,
         ),
       );
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", withAppBootstrap(fetchMock));
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
@@ -1196,7 +1236,7 @@ describe("Clinic Admin read-only page", () => {
           },
         }),
       );
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", withAppBootstrap(fetchMock));
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
@@ -1268,7 +1308,7 @@ describe("Clinic Admin read-only page", () => {
           },
         }),
       );
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", withAppBootstrap(fetchMock));
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");

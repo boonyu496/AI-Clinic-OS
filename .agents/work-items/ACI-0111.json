@@ -1,0 +1,72 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0111",
+  "title": "ACI-0111 Accessible staff access and patient search",
+  "construction_phase": "UI",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "ux-accessibility",
+  "objective": "交付 doctor-web 员工访问边界和直接接诊患者搜索的键盘、对比度与响应式可访问性，并接入 ACI-0110 三档服务端显示偏好；不得伪造登录、自动确认患者或在浏览器保存权威身份/患者数据。",
+  "non_goals": [
+    "不实现 IdP、密码表单、token 存储或生产 OIDC 浏览器 E2E",
+    "不改变服务端身份、权限、MFA、会话撤销或审计策略",
+    "不自动匹配、确认或合并患者",
+    "不新增患者端或预约、支付、导出功能"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/App.tsx",
+    "apps/doctor-web/src/App.test.tsx",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/styles.css",
+    "apps/doctor-web/index.html",
+    "apps/doctor-web/src/**/*.test.ts",
+    "apps/doctor-web/src/**/*.test.tsx",
+    "apps/doctor-web/scripts/a11y-browser-fixture.mjs",
+    "output/playwright/ACI-0111-*.png",
+    ".agents/work-items/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "在浏览器接收密码、token、自报角色或 scope",
+    "硬编码或猜测登录提供方地址",
+    "以颜色单独表达状态或移除可见焦点",
+    "移除患者人工确认步骤",
+    "未经独立复审和所有者签字声称 A11Y 验收完成",
+    "未经授权推送或合入"
+  ],
+  "acceptance_criteria": [
+    "员工访问页通过受保护 doctor shell 校验且无本地凭据表单",
+    "未认证、无权限和身份不可用状态语义独立且键盘可操作",
+    "Quick Visit 支持焦点约束、Escape 关闭、焦点归还、错误聚焦与结果播报",
+    "患者候选仍需人工按钮确认",
+    "三档字体通过服务端偏好 API 应用，不使用 localStorage 作为权威源",
+    "正文与控件对比度满足 WCAG AA，320px 和 200% 缩放下关键流可用",
+    "定向测试、浏览器证据和批次门禁全绿"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex.primary",
+  "validation_principal": "manus.independent-review",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0111.json",
+    "integrity_sha256": "79c4ade5fb95a05446df28d3b7e7edd22b523a35432521d9e71f0230ba6e84d2"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0111-batch-implementation.json",
+    "integrity_sha256": "bb83d74f4cba48f6e086da7b0e2243c41bf2fe4b946114a732cef1a4d2253aab"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0111.json",
+    "integrity_sha256": "3ce2fe3b572cf512606b2e31884bd723326bd0a2eab131d32fc3aec482f38bb6"
+  },
+  "approval_principal": "project_owner@ai-clinic-os",
+  "implementation_authorized": true,
+  "independent_review_required": true,
+  "completion_rule": "Fixed ACI-0110 and ACI-0111 commits receive one batched Manus review with separate conclusions; final A11Y acceptance and merge require project-owner signoff",
+  "dependencies": ["ACI-0108", "ACI-0110"],
+  "integrity_sha256": "ebf3c284c6a4f3cfc84463058dbc2b68973ffe07c63dcb93a7c6c52435f0aea1"
+}
