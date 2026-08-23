@@ -73,7 +73,9 @@ function requireConfigured<T>(
 function workspaceShell(request: FastifyRequest): WorkspaceShellDefinition {
   const workspace = (request.params as { workspace?: unknown }).workspace;
   const shell =
-    typeof workspace === "string" ? workspaceShells[workspace] : null;
+    typeof workspace === "string" && Object.hasOwn(workspaceShells, workspace)
+      ? workspaceShells[workspace]
+      : null;
   if (!shell) {
     throw new AppError(
       404,

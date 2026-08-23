@@ -211,24 +211,29 @@ describe("internal workspace route shells", () => {
     expect(response.json()).not.toHaveProperty("data");
   });
 
-  it("returns a stable not-found error for an unsupported workspace name", async () => {
-    const app = buildApp({ principalResolver: resolver(principal()) });
-    apps.push(app);
+  it.each(["patient", "__proto__", "constructor", "toString"])(
+    "returns a stable not-found error for unsupported workspace %s without resolving a principal",
+    async (workspace) => {
+      const resolve = vi.fn().mockResolvedValue(principal());
+      const app = buildApp({ principalResolver: { resolve } });
+      apps.push(app);
 
-    const response = await app.inject({
-      method: "GET",
-      url: "/v1/internal-workspaces/patient",
-      headers,
-    });
+      const response = await app.inject({
+        method: "GET",
+        url: `/v1/internal-workspaces/${workspace}`,
+        headers,
+      });
 
-    expect(response.statusCode).toBe(404);
-    expect(response.json()).toEqual({
-      error: {
-        code: "INTERNAL_WORKSPACE_NOT_FOUND",
-        message: "内部工作台不存在。",
-        correlationId: "workspace-shell-1",
-        retryable: false,
-      },
-    });
-  });
+      expect(response.statusCode).toBe(404);
+      expect(response.json()).toEqual({
+        error: {
+          code: "INTERNAL_WORKSPACE_NOT_FOUND",
+          message: "内部工作台不存在。",
+          correlationId: "workspace-shell-1",
+          retryable: false,
+        },
+      });
+      expect(resolve).not.toHaveBeenCalled();
+    },
+  );
 });
