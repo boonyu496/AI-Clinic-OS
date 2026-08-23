@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0107",
   "title": "ACI-0107 OIDC Authentication Adapter (adapter-only scope per owner Option-B ruling)",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "DONE",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -46,6 +46,10 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0107.json",
     "integrity_sha256": "64d502dc09edae5ea9f20c2eb0ad89f13cb2bc60e571a6f37b136757a3c3f6eb"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0107-closure-validation.json",
+    "integrity_sha256": "b97639114e420b7b908f2f3d2b0b813edca79299bd9bd82ceefd44286093d9bb"
+  },
   "human_gate_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0107-owner-option-b-ruling.json",
     "integrity_sha256": "0a9448e64bd02e1d5adc82a6b2eb4f2f8f3dbbd74267526c52449b6b3ab8b471"
@@ -63,7 +67,7 @@
   },
   "implementation_authorized": true,
   "independent_review_required": true,
-  "completion_rule": "PARTIAL closure: adapter-only merged; full item closure requires ACI-0107b and ACI-0107c ACCEPTED",
+  "completion_rule": "CLOSED: adapter, runtime wiring (ACI-0107b) and login audit (ACI-0107c) accepted by owner on 2026-08-23; IAM-01 closure registered via approvals/IAM-01-closure-owner-confirmation.json",
   "dependencies": ["DLV-00"],
-  "integrity_sha256": "d790fe409898b3bc6c73be92cafd82c37c0d01b2c3f50a976f02f5eb79b9a254"
+  "integrity_sha256": "43e0c5049974bfbfa4e908c66159cadcf4790c11ed1f12889ee5ac34f29e8283"
 }

@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "IAM-01",
+  "scope": "IAM-01 work package closure registration following ACI-0107b and ACI-0107c acceptance",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-08-23",
+  "reviewed_commits": [
+    {
+      "work_item_id": "ACI-0107",
+      "commit": "2f0c276a7e0a7644a49cb355d982fda1792e23b4",
+      "evidence_level": "TESTED"
+    },
+    {
+      "work_item_id": "ACI-0107b",
+      "commit": "0f904cd3a683cbf77fc4a9c63e133d92f67a373d",
+      "evidence_level": "TESTED"
+    },
+    {
+      "work_item_id": "ACI-0107c",
+      "commit": "965f2b8b6712592ece5c50869809342aed1bfb33",
+      "evidence_level": "TESTED_PLUS_MIGRATION_INTEGRATION_VERIFIED"
+    }
+  ],
+  "decision": "CONFIRMED_IAM01_CLOSURE_REGISTRATION",
+  "owner_ruling_quote": "确认IAM-01 关闭登记；下一步接着执行 ACI-0108",
+  "boundaries": [
+    "Closure covers the ACI-0107/0107b/0107c identity adapter, runtime wiring and login-audit scope delivered on delivery/dlv00-clean-baseline @ c9d68ee",
+    "Remaining identity lifecycle scope (invite/staff account lifecycle, MFA, session revocation) proceeds as ACI-0108 and does not reopen IAM-01",
+    "production_verified protected traffic stays fail-closed until the persistent identity domain repository work item lands",
+    "Authentication-failure event auditing is in ACI-0108 scope"
+  ],
+  "integrity_sha256": "504a9feb1d08b7b66325937c9b1dc3b7137ef33f6330219e58b1f14e7718f99e"
+}

@@ -112,3 +112,9 @@
 | ACI-0107c | 登录审计事件（correlation_id）+ 审计写入失败关闭           | 2    | ACI-0107b | 审计端口/仓储、迁移、routes/**、server.ts                   | 安全审查签字   |
 
 注：IAM-01 在 ACI-0107b 与 ACI-0107c 均 ACCEPTED 前保持未关闭；ACI-0108 依赖两者完成。
+
+## 12. 附注（2026-08-23）：IAM-01 关闭登记与 ACI-0108 解除阻塞
+
+- 所有者于 2026-08-23 验收 ACI-0107b（0f904cd）与 ACI-0107c（965f2b8），并确认 IAM-01 关闭登记：`.agents/work-items/approvals/IAM-01-closure-owner-confirmation.json`；ACI-0107 收口验证报告：`.agents/work-items/validation-reports/ACI-0107-closure-validation.json`。
+- 遗留边界：production_verified 受保护流量仍因持久身份域仓储缺失整体 fail-closed；认证失败事件审计划入 ACI-0108 范围。
+- ACI-0108 解除阻塞，进入可领取状态；其人类门禁为 MFA 策略确认，实施前须获所有者确认。

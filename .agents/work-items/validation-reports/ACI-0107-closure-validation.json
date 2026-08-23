@@ -1,0 +1,62 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "ACI-0107-closure-validation-2026-08-23",
+  "work_item_id": "ACI-0107",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cline.ox-alpha",
+  "validation_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "OWNER_ACCEPTANCE_WITH_AUTOMATED_GATES_AND_ISOLATED_MIGRATION_RUN",
+  "commit_or_tree_ref": "c9d68ee14ccf97686e6a115344dca093d86b2f6d",
+  "commands": [
+    "corepack pnpm format:check",
+    "corepack pnpm lint",
+    "corepack pnpm typecheck",
+    "corepack pnpm test",
+    "corepack pnpm validate:work-items",
+    "corepack pnpm validate:handoffs",
+    "corepack pnpm build",
+    "corepack pnpm audit:dependencies",
+    "db:migrate on isolated postgres:16-alpine (twice, idempotency verified)"
+  ],
+  "results": [
+    { "command": "corepack pnpm format:check", "status": "PASS" },
+    { "command": "corepack pnpm lint", "status": "PASS" },
+    { "command": "corepack pnpm typecheck", "status": "PASS" },
+    { "command": "corepack pnpm test", "status": "PASS" },
+    { "command": "corepack pnpm validate:work-items", "status": "PASS" },
+    { "command": "corepack pnpm validate:handoffs", "status": "PASS" },
+    { "command": "corepack pnpm build", "status": "PASS" },
+    { "command": "corepack pnpm audit:dependencies", "status": "PASS" },
+    {
+      "command": "db:migrate isolated postgres (0007 applied, idempotent, schema verified)",
+      "status": "PASS"
+    }
+  ],
+  "coverage": "ACI-0107 adapter (2f0c276), ACI-0107b runtime wiring (0f904cd) and ACI-0107c login audit with audit-write fail-closed (965f2b8) verified on merged delivery tree c9d68ee; 175 integration tests + 16 doctor-web tests green; migration 0007 applied and verified on isolated PostgreSQL.",
+  "unverified_items": [
+    "production IdP tenant onboarding and key management remain out of scope",
+    "production_verified protected traffic stays fail-closed until the persistent identity domain repository work item lands",
+    "authentication-failure event auditing deferred to ACI-0108"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0107b-0107c-owner-acceptance.json",
+      "integrity_sha256": "6ef1bcf587170cf3a86a7f15dd55e84f4080ea2b0dcd1390367ceb1d0fe42611"
+    },
+    {
+      "uri": "repo://services/integration/migrations/0007_create_authentication_audit_event.sql",
+      "integrity_sha256": "0d46026bf79146fd9f30d42c65d843c93b045a0ef597d16ea9b6363002e0b263"
+    },
+    {
+      "uri": "repo://services/integration/src/adapters/construction/audited-principal-resolver.ts",
+      "integrity_sha256": "740a3ef6fb4b94c52e3159f30cbca932090dd5d18ac0b73b28fa9edb1223b2ac"
+    }
+  ],
+  "integrity_sha256": "b97639114e420b7b908f2f3d2b0b813edca79299bd9bd82ceefd44286093d9bb"
+}
