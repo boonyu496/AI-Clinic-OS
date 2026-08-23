@@ -10,6 +10,8 @@ coverage/
 
 *.log
 pnpm-debug.log*
+# Evidence logs under .evidence/ are first-class traceability artifacts (DLV-00 L-01, owner-approved 2026-08-23)
+!.evidence/**/*.log
 
 .DS_Store
 Thumbs.db
@@ -25,7 +27,7 @@ infra/docker/data/
 .agents-v2-backup-20260817/
 .p0-note-draft-backup/
 .p0-note-draft-frontend-backup/
-`r`n# Local secrets, database artifacts and temporary files
+# Local secrets, database artifacts and temporary files
 *.db
 *.sqlite
 *.sqlite3
