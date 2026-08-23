@@ -35,6 +35,7 @@ const SESSION_TTL_HOURS = 12;
 export interface StaffIdentityRouteOptions {
   staffIdentityRepository?: StaffIdentityLifecycleRepository;
   principalResolver?: PrincipalResolver;
+  staffSessionBootstrapPrincipalResolver?: PrincipalResolver;
   verifiedIdentityResolver?: VerifiedIdentityResolver;
   authorizationService?: AuthorizationService;
   /** Server-side only; never provided by the frontend or request parameters. */
@@ -117,10 +118,11 @@ async function resolveAuthorizedContext(
   request: FastifyRequest,
   options: StaffIdentityRouteOptions,
   action: AuthorizationAction,
+  resolverOverride?: PrincipalResolver,
 ): Promise<{ context: ResourceScope; principal: AuthenticatedPrincipal }> {
   const context = requestContext(request);
   const principalResolver = requireConfigured(
-    options.principalResolver,
+    resolverOverride ?? options.principalResolver,
     "STAFF_IDENTITY_UNCONFIGURED",
     "员工身份服务尚未配置，系统不会处理身份生命周期请求。",
   );
@@ -410,6 +412,7 @@ export function registerStaffIdentityRoutes(
       request,
       options,
       authorizationActionIds.STAFF_SESSION_CREATE,
+      options.staffSessionBootstrapPrincipalResolver,
     );
     const repository = requireConfigured(
       options.staffIdentityRepository,

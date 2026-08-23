@@ -56,28 +56,34 @@ export class StaffIdentityPolicyPrincipalResolver implements PrincipalResolver {
         principal.authenticationSessionId,
       ),
     });
-    if (session) {
-      if (session.subjectId !== principal.id) {
-        throw new AppError(
-          401,
-          "SESSION_SUBJECT_MISMATCH",
-          "服务器会话与当前员工身份不匹配。",
-          false,
-        );
-      }
-      const evaluation = evaluateSessionActivity({
-        expiresAt: session.expiresAt,
-        revokedAt: session.revokedAt,
-        at: (this.options.clock ?? (() => new Date()))(),
-      });
-      if (evaluation.outcome === "REJECTED") {
-        throw new AppError(
-          401,
-          `SESSION_${evaluation.reason}`,
-          "会话已撤销或已过期。",
-          false,
-        );
-      }
+    if (!session) {
+      throw new AppError(
+        401,
+        "SESSION_NOT_FOUND",
+        "服务器会话尚未登记，系统已拒绝本次受保护访问。",
+        false,
+      );
+    }
+    if (session.subjectId !== principal.id) {
+      throw new AppError(
+        401,
+        "SESSION_SUBJECT_MISMATCH",
+        "服务器会话与当前员工身份不匹配。",
+        false,
+      );
+    }
+    const evaluation = evaluateSessionActivity({
+      expiresAt: session.expiresAt,
+      revokedAt: session.revokedAt,
+      at: (this.options.clock ?? (() => new Date()))(),
+    });
+    if (evaluation.outcome === "REJECTED") {
+      throw new AppError(
+        401,
+        `SESSION_${evaluation.reason}`,
+        "会话已撤销或已过期。",
+        false,
+      );
     }
 
     if (this.options.mfaEnforcementEnabled) {

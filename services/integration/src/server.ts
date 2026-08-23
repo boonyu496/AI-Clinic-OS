@@ -153,6 +153,13 @@ const principalResolver =
         workspaceAccessAuditRepository,
       )
     : staffPolicyPrincipalResolver;
+const staffSessionBootstrapPrincipalResolver =
+  runtimeSelection.principalResolver && workspaceAccessAuditRepository
+    ? new AuditedPrincipalResolver(
+        runtimeSelection.principalResolver,
+        workspaceAccessAuditRepository,
+      )
+    : runtimeSelection.principalResolver;
 
 const app = buildApp({
   logger: true,
@@ -166,6 +173,9 @@ const app = buildApp({
   clinicProfileReadPort: new UnconfiguredClinicProfileReadPort(),
   workspaceCapabilityScopeReader: new ImplicitWorkspaceCapabilityScopeReader(),
   ...(principalResolver ? { principalResolver } : {}),
+  ...(staffSessionBootstrapPrincipalResolver
+    ? { staffSessionBootstrapPrincipalResolver }
+    : {}),
   ...(productionIdentityRuntime
     ? {
         verifiedIdentityResolver:

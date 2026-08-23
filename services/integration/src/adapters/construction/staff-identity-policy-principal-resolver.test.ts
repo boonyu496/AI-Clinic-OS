@@ -28,7 +28,49 @@ function principal(): AuthenticatedPrincipal {
   };
 }
 
+function activeSession() {
+  return {
+    id: "session-record-1",
+    tenantId: "tenant-a",
+    clinicId: "clinic-a",
+    subjectId: "doctor-1",
+    identitySessionHash: hashAuthenticationSession(
+      "https://idp.example.test",
+      "oidc-session-1",
+    ),
+    issuedAt: new Date("2026-08-23T07:00:00.000Z"),
+    expiresAt: new Date("2026-08-23T09:00:00.000Z"),
+    revokedAt: null,
+    revokedReason: null,
+    revokedBy: null,
+  };
+}
+
 describe("StaffIdentityPolicyPrincipalResolver", () => {
+  it("rejects a valid OIDC identity whose server session is not registered", async () => {
+    const inner: PrincipalResolver = { resolve: async () => principal() };
+    const repository = {
+      findSessionByIdentitySessionHash: async () => undefined,
+    } as StaffIdentityLifecycleRepository;
+    const resolver = new StaffIdentityPolicyPrincipalResolver(
+      inner,
+      repository,
+      { mfaEnforcementEnabled: false, clock: () => NOW },
+    );
+
+    await expect(
+      resolver.resolve({
+        headers: {
+          "x-tenant-id": "tenant-a",
+          "x-clinic-id": "clinic-a",
+        },
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 401,
+      code: "SESSION_NOT_FOUND",
+    });
+  });
+
   it("rejects the next protected request for a revoked OIDC session", async () => {
     const inner: PrincipalResolver = { resolve: async () => principal() };
     const repository = {
@@ -109,7 +151,7 @@ describe("StaffIdentityPolicyPrincipalResolver", () => {
   it("fails authentication closed when server-side MFA enforcement is enabled without a confirmed enrollment", async () => {
     const inner: PrincipalResolver = { resolve: async () => principal() };
     const repository = {
-      findSessionByIdentitySessionHash: async () => undefined,
+      findSessionByIdentitySessionHash: async () => activeSession(),
       findConfirmedTotpEnrollment: async () => undefined,
     } as StaffIdentityLifecycleRepository;
     const resolver = new StaffIdentityPolicyPrincipalResolver(
@@ -131,7 +173,7 @@ describe("StaffIdentityPolicyPrincipalResolver", () => {
   it("allows a confirmed enrollment when server-side MFA enforcement is enabled", async () => {
     const inner: PrincipalResolver = { resolve: async () => principal() };
     const repository = {
-      findSessionByIdentitySessionHash: async () => undefined,
+      findSessionByIdentitySessionHash: async () => activeSession(),
       findConfirmedTotpEnrollment: async () => ({
         id: "totp-1",
         tenantId: "tenant-a",

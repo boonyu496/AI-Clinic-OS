@@ -39,6 +39,7 @@ export interface BuildAppOptions {
   aiDraftRepository?: AiDraftRepository;
   aiDraftApplicationService?: AiDraftApplicationService;
   principalResolver?: PrincipalResolver;
+  staffSessionBootstrapPrincipalResolver?: PrincipalResolver;
   verifiedIdentityResolver?: VerifiedIdentityResolver;
   authorizationService?: AuthorizationService;
   workspaceAccessAuditRepository?: WorkspaceAccessAuditRepository;
@@ -278,6 +279,12 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
+      : {}),
+    ...(options.staffSessionBootstrapPrincipalResolver
+      ? {
+          staffSessionBootstrapPrincipalResolver:
+            options.staffSessionBootstrapPrincipalResolver,
+        }
       : {}),
     ...(options.verifiedIdentityResolver
       ? { verifiedIdentityResolver: options.verifiedIdentityResolver }

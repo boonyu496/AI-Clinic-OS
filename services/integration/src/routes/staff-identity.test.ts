@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { buildApp } from "../app.js";
 import type { AuthenticatedPrincipal } from "../domain/authorization.js";
 import { AppError } from "../errors.js";
+import { StaffIdentityPolicyPrincipalResolver } from "../adapters/construction/staff-identity-policy-principal-resolver.js";
 import type {
   StaffIdentityLifecycleRepository,
   StaffInvitationRecord,
@@ -415,6 +416,36 @@ describe("staff identity lifecycle API", () => {
     });
   });
 
+  it("registers an unregistered OIDC session only through the dedicated bootstrap route", async () => {
+    const repository = inMemoryRepository();
+    const verifiedPrincipalResolver = resolverFor("CLINIC_ADMIN");
+    const policyResolver = new StaffIdentityPolicyPrincipalResolver(
+      verifiedPrincipalResolver,
+      repository,
+      { mfaEnforcementEnabled: false, clock: () => FIXED_NOW },
+    );
+    const app = buildStaffApp({
+      staffIdentityRepository: repository,
+      principalResolver: policyResolver,
+      staffSessionBootstrapPrincipalResolver: verifiedPrincipalResolver,
+    });
+
+    const issued = await app.inject({
+      method: "POST",
+      url: "/v1/staff-identity/sessions",
+      headers,
+    });
+    expect(issued.statusCode).toBe(200);
+
+    const current = await app.inject({
+      method: "GET",
+      url: "/v1/staff-identity/sessions/current",
+      headers,
+    });
+    expect(current.statusCode).toBe(200);
+    expect(current.json().data.status).toBe("ACTIVE");
+  });
+
   it("rejects a revoked session on the next protected check even with the original bearer token", async () => {
     const app = buildStaffApp();
     const issued = await app.inject({
@@ -465,6 +496,123 @@ describe("staff identity lifecycle API", () => {
       url: "/v1/staff-identity/invitations",
       headers,
       payload: { email: "nurse@example.test", role: "NURSE" },
+    });
+
+    expect(response.statusCode).toBe(503);
+    expect(response.json()).toMatchObject({
+      error: {
+        code: "AUDIT_WRITE_FAILED",
+        correlationId: "staff-id-7",
+        retryable: true,
+      },
+    });
+  });
+
+  it("fails closed when the session registration audit write rejects", async () => {
+    const repository = inMemoryRepository();
+    repository.registerSession = vi
+      .fn()
+      .mockRejectedValue(new StaffIdentityAuditWriteError());
+    const app = buildStaffApp({ staffIdentityRepository: repository });
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/staff-identity/sessions",
+      headers,
+    });
+
+    expect(response.statusCode).toBe(503);
+    expect(response.json()).toMatchObject({
+      error: {
+        code: "AUDIT_WRITE_FAILED",
+        correlationId: "staff-id-7",
+        retryable: true,
+      },
+    });
+  });
+
+  it("fails closed when the session revocation audit write rejects", async () => {
+    const repository = inMemoryRepository();
+    const app = buildStaffApp({ staffIdentityRepository: repository });
+    const issued = await app.inject({
+      method: "POST",
+      url: "/v1/staff-identity/sessions",
+      headers,
+    });
+    expect(issued.statusCode).toBe(200);
+    repository.revokeSessionWithAudit = vi
+      .fn()
+      .mockRejectedValue(new StaffIdentityAuditWriteError());
+
+    const response = await app.inject({
+      method: "POST",
+      url: `/v1/staff-identity/sessions/${issued.json().data.sessionId}/revoke`,
+      headers,
+    });
+
+    expect(response.statusCode).toBe(503);
+    expect(response.json()).toMatchObject({
+      error: {
+        code: "AUDIT_WRITE_FAILED",
+        correlationId: "staff-id-7",
+        retryable: true,
+      },
+    });
+  });
+
+  it("fails closed when the TOTP setup audit write rejects", async () => {
+    const repository = inMemoryRepository();
+    repository.startTotpEnrollment = vi
+      .fn()
+      .mockRejectedValue(new StaffIdentityAuditWriteError());
+    const app = buildStaffApp({
+      staffIdentityRepository: repository,
+      principalResolver: resolverFor("DOCTOR"),
+    });
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/staff-identity/mfa/totp/setup",
+      headers,
+    });
+
+    expect(response.statusCode).toBe(503);
+    expect(response.json()).toMatchObject({
+      error: {
+        code: "AUDIT_WRITE_FAILED",
+        correlationId: "staff-id-7",
+        retryable: true,
+      },
+    });
+  });
+
+  it("fails closed when the TOTP confirmation audit write rejects", async () => {
+    const repository = inMemoryRepository();
+    const app = buildStaffApp({
+      staffIdentityRepository: repository,
+      principalResolver: resolverFor("DOCTOR"),
+    });
+    const setup = await app.inject({
+      method: "POST",
+      url: "/v1/staff-identity/mfa/totp/setup",
+      headers,
+    });
+    expect(setup.statusCode).toBe(200);
+    const { totpCodeAt } =
+      await import("../domain/staff-identity-lifecycle.js");
+    const code = totpCodeAt(
+      setup.json().data.secretBase32 as string,
+      Math.floor(FIXED_NOW.getTime() / 30_000),
+    );
+    repository.confirmTotpEnrollmentWithAudit = vi
+      .fn()
+      .mockRejectedValue(new StaffIdentityAuditWriteError());
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/staff-identity/mfa/totp/confirm",
+      headers,
+      payload: { code },
     });
 
     expect(response.statusCode).toBe(503);

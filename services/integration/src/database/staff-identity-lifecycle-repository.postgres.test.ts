@@ -2,7 +2,6 @@ import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { Pool } from "pg";
 import {
   PostgresSqlDatabase,
-  type SqlExecutor,
   type TransactionalSqlExecutor,
 } from "./encounter-note-repository.js";
 import { PostgresStaffIdentityLifecycleRepository } from "./staff-identity-lifecycle-repository.js";
@@ -10,6 +9,25 @@ import { PostgresIdentityDomainRepository } from "./identity-domain-repository.j
 
 const testDatabaseUrl = process.env.TEST_DATABASE_URL;
 const describeWithPostgres = testDatabaseUrl ? describe : describe.skip;
+
+function failIdentityAuditWrites(
+  database: TransactionalSqlExecutor,
+): TransactionalSqlExecutor {
+  return {
+    query: (text, values) => database.query(text, values),
+    transaction: (work) =>
+      database.transaction((transaction) =>
+        work({
+          query: (text, values) => {
+            if (text.includes("INSERT INTO authentication_audit_event")) {
+              throw new Error("synthetic audit failure");
+            }
+            return transaction.query(text, values);
+          },
+        }),
+      ),
+  };
+}
 
 describeWithPostgres(
   "PostgresStaffIdentityLifecycleRepository integration",
@@ -29,23 +47,8 @@ describeWithPostgres(
     });
 
     it("rolls back an invitation when its audit event cannot be written", async () => {
-      const auditFailingDatabase: TransactionalSqlExecutor = {
-        query: (text, values) => database.query(text, values),
-        transaction: (work) =>
-          database.transaction((transaction) => {
-            const auditFailingTransaction: SqlExecutor = {
-              query: (text, values) => {
-                if (text.includes("INSERT INTO authentication_audit_event")) {
-                  throw new Error("synthetic audit failure");
-                }
-                return transaction.query(text, values);
-              },
-            };
-            return work(auditFailingTransaction);
-          }),
-      };
       const repository = new PostgresStaffIdentityLifecycleRepository(
-        auditFailingDatabase,
+        failIdentityAuditWrites(database),
       );
 
       await expect(
@@ -188,23 +191,77 @@ describeWithPostgres(
       ]);
     });
 
+    it("rejects a role assignment whose scope differs from its membership", async () => {
+      await database.query(
+        `INSERT INTO identity_user (id, issuer, subject)
+         VALUES ($1, $2, $3)`,
+        [
+          "00000000-0000-4000-8000-0000000000c1",
+          "https://idp.example.test",
+          "scope-constraint-user",
+        ],
+      );
+      await database.query(
+        `INSERT INTO identity_clinic_membership (
+           id, user_id, tenant_id, clinic_id
+         ) VALUES ($1, $2, 'tenant-a', 'clinic-a')`,
+        [
+          "00000000-0000-4000-8000-0000000000c2",
+          "00000000-0000-4000-8000-0000000000c1",
+        ],
+      );
+
+      await expect(
+        database.query(
+          `INSERT INTO identity_role_assignment (
+             id, membership_id, tenant_id, clinic_id, role
+           ) VALUES ($1, $2, 'tenant-a', 'clinic-b', 'NURSE')`,
+          [
+            "00000000-0000-4000-8000-0000000000c3",
+            "00000000-0000-4000-8000-0000000000c2",
+          ],
+        ),
+      ).rejects.toMatchObject({ code: "23503" });
+    });
+
+    it("rejects a qualification whose scope differs from its membership", async () => {
+      await database.query(
+        `INSERT INTO identity_user (id, issuer, subject)
+         VALUES ($1, $2, $3)`,
+        [
+          "00000000-0000-4000-8000-0000000000d1",
+          "https://idp.example.test",
+          "qualification-scope-constraint-user",
+        ],
+      );
+      await database.query(
+        `INSERT INTO identity_clinic_membership (
+           id, user_id, tenant_id, clinic_id
+         ) VALUES ($1, $2, 'tenant-a', 'clinic-a')`,
+        [
+          "00000000-0000-4000-8000-0000000000d2",
+          "00000000-0000-4000-8000-0000000000d1",
+        ],
+      );
+
+      await expect(
+        database.query(
+          `INSERT INTO identity_qualification_projection (
+             id, membership_id, tenant_id, clinic_id,
+             qualification_type, practitioner_reference
+           ) VALUES ($1, $2, 'tenant-a', 'clinic-b', 'PHYSICIAN', $3)`,
+          [
+            "00000000-0000-4000-8000-0000000000d3",
+            "00000000-0000-4000-8000-0000000000d2",
+            "Practitioner/synthetic-doctor",
+          ],
+        ),
+      ).rejects.toMatchObject({ code: "23503" });
+    });
+
     it("rolls back a pending TOTP enrollment when its audit event cannot be written", async () => {
-      const auditFailingDatabase: TransactionalSqlExecutor = {
-        query: (text, values) => database.query(text, values),
-        transaction: (work) =>
-          database.transaction((transaction) =>
-            work({
-              query: (text, values) => {
-                if (text.includes("INSERT INTO authentication_audit_event")) {
-                  throw new Error("synthetic audit failure");
-                }
-                return transaction.query(text, values);
-              },
-            }),
-          ),
-      };
       const repository = new PostgresStaffIdentityLifecycleRepository(
-        auditFailingDatabase,
+        failIdentityAuditWrites(database),
       );
 
       await expect(
@@ -228,6 +285,134 @@ describeWithPostgres(
           subjectId: "doctor-1",
         }),
       ).resolves.toBeUndefined();
+    });
+
+    it("rolls back session registration when its audit event cannot be written", async () => {
+      const repository = new PostgresStaffIdentityLifecycleRepository(
+        failIdentityAuditWrites(database),
+      );
+
+      await expect(
+        repository.registerSession({
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          subjectId: "doctor-1",
+          identitySessionHash: "e".repeat(64),
+          expiresAt: new Date("2026-08-23T12:00:00.000Z"),
+          correlationId: "session-register-rollback",
+        }),
+      ).rejects.toMatchObject({ name: "StaffIdentityAuditWriteError" });
+
+      await expect(
+        repository.findSessionByIdentitySessionHash({
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          identitySessionHash: "e".repeat(64),
+        }),
+      ).resolves.toBeUndefined();
+      const audits = await database.query<{ count: number }>(
+        `SELECT COUNT(*)::integer AS count
+         FROM authentication_audit_event WHERE correlation_id = $1`,
+        ["session-register-rollback"],
+      );
+      expect(audits.rows[0]?.count).toBe(0);
+    });
+
+    it("rolls back session revocation when its audit event cannot be written", async () => {
+      const repository = new PostgresStaffIdentityLifecycleRepository(database);
+      const session = await repository.registerSession({
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        subjectId: "doctor-1",
+        identitySessionHash: "f".repeat(64),
+        expiresAt: new Date("2026-08-23T12:00:00.000Z"),
+        correlationId: "session-register-before-revoke-rollback",
+      });
+      const auditFailingRepository =
+        new PostgresStaffIdentityLifecycleRepository(
+          failIdentityAuditWrites(database),
+        );
+
+      await expect(
+        auditFailingRepository.revokeSessionWithAudit({
+          sessionId: session.id,
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          revokedAt: new Date("2026-08-23T09:00:00.000Z"),
+          reason: "ADMIN_REVOKED",
+          revokedBy: "admin-1",
+          correlationId: "session-revoke-rollback",
+        }),
+      ).rejects.toMatchObject({ name: "StaffIdentityAuditWriteError" });
+
+      await expect(
+        repository.findSessionById({
+          id: session.id,
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+        }),
+      ).resolves.toMatchObject({ revokedAt: null, revokedReason: null });
+      const audits = await database.query<{ count: number }>(
+        `SELECT COUNT(*)::integer AS count
+         FROM authentication_audit_event WHERE correlation_id = $1`,
+        ["session-revoke-rollback"],
+      );
+      expect(audits.rows[0]?.count).toBe(0);
+    });
+
+    it("rolls back TOTP confirmation when its audit event cannot be written", async () => {
+      const repository = new PostgresStaffIdentityLifecycleRepository(database);
+      const enrollment = await repository.startTotpEnrollment({
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        subjectId: "doctor-1",
+        sealedSecret: {
+          ciphertext: Buffer.from("sealed-before-confirmation"),
+          iv: Buffer.alloc(12, 7),
+          authTag: Buffer.alloc(16, 8),
+        },
+        correlationId: "totp-start-before-confirm-rollback",
+      });
+      const auditFailingRepository =
+        new PostgresStaffIdentityLifecycleRepository(
+          failIdentityAuditWrites(database),
+        );
+
+      await expect(
+        auditFailingRepository.confirmTotpEnrollmentWithAudit({
+          enrollmentId: enrollment.id,
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          subjectId: "doctor-1",
+          confirmedAt: new Date("2026-08-23T09:00:00.000Z"),
+          correlationId: "totp-confirm-rollback",
+        }),
+      ).rejects.toMatchObject({ name: "StaffIdentityAuditWriteError" });
+
+      await expect(
+        repository.findPendingTotpEnrollment({
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          subjectId: "doctor-1",
+        }),
+      ).resolves.toMatchObject({
+        id: enrollment.id,
+        status: "PENDING_CONFIRMATION",
+        confirmedAt: null,
+      });
+      await expect(
+        repository.findConfirmedTotpEnrollment({
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          subjectId: "doctor-1",
+        }),
+      ).resolves.toBeUndefined();
+      const audits = await database.query<{ count: number }>(
+        `SELECT COUNT(*)::integer AS count
+         FROM authentication_audit_event WHERE correlation_id = $1`,
+        ["totp-confirm-rollback"],
+      );
+      expect(audits.rows[0]?.count).toBe(0);
     });
 
     it("registers and revokes an OIDC-bound session with append-only audit evidence", async () => {
