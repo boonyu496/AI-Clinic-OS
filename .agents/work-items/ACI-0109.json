@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0109",
   "title": "ACI-0109 Four internal workspace shells and server-side authorization negatives",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "VALIDATED_CANDIDATE",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -60,12 +60,16 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0109.json",
-    "integrity_sha256": "f1edd5434549dff3e5bacdc94b452cbcb1ab9dec0915e01c52b1360509d211fb"
+    "integrity_sha256": "d2b4dad1c436af041b4843c8ddfddf70b6eb63948b6b488989d2a58adfa9a6fc"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0109-candidate-validation.json",
+    "integrity_sha256": "86c9b6e805c9a505d4d3beeb949af409be41b889ed7069259673d3a6ad0402f7"
   },
   "approval_principal": "project_owner@ai-clinic-os",
   "implementation_authorized": true,
   "independent_review_required": true,
-  "completion_rule": "Independent PASS and project-owner acceptance are required before delivery merge; remote push requires separate authorization",
+  "completion_rule": "Independent PASS is recorded; project-owner acceptance is required before delivery merge, and remote push requires separate authorization",
   "dependencies": ["ACI-0108"],
-  "integrity_sha256": "06cd7ca5bb4476e434d9ae2379cd8ac01a9576baef35fcc608af7a5d25e3a82e"
+  "integrity_sha256": "4fe8580c1b20b253ae82178344f8a9f2900e829e52fc92521c2ee46edb68fa4a"
 }

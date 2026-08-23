@@ -50,6 +50,18 @@
       "uri": "repo://.agents/work-items/evidence/ACI-0109-manus-review1.md",
       "integrity_sha256": "637b846e9f8ab52fb449d601b90ea583e05dd2e2c37a6eaa03bc131b83dc9b95",
       "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "review",
+      "uri": "repo://.agents/work-items/evidence/ACI-0109-manus-review2.md",
+      "integrity_sha256": "eca7ad9e4835355d25b27e5f0bbbe9342d2240d7a8d77ae9590b383c13f36ba3",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0109-candidate-validation.json",
+      "integrity_sha256": "86c9b6e805c9a505d4d3beeb949af409be41b889ed7069259673d3a6ad0402f7",
+      "classification": "NO_PATIENT_DATA"
     }
   ],
   "approval_plan": {
@@ -63,7 +75,7 @@
     ]
   },
   "claim_status": "IMPLEMENTED_CANDIDATE",
-  "summary": "ACI-0109 fixed candidate 6ea0f8a: one internal-workspace route module exposes four minimal shells. Platform-admin returns a stable fail-closed 503 without consulting clinic roles. Clinic-admin, doctor and nurse use the existing server PrincipalResolver and central AuthorizationService; exact tenant/clinic, active role and membership are required, and doctor additionally requires active PHYSICIAN qualification. Manus first-round review found one LOW prototype-chain whitelist gap; Object.hasOwn plus __proto__/constructor/toString HTTP regressions now close it locally. Full local gates pass; the fix still awaits Manus second-round PASS and owner acceptance.",
+  "summary": "ACI-0109 validated candidate 6ea0f8a: one internal-workspace route module exposes four minimal shells. Platform-admin returns a stable fail-closed 503 without consulting clinic roles. Clinic-admin, doctor and nurse use the existing server PrincipalResolver and central AuthorizationService; exact tenant/clinic, active role and membership are required, and doctor additionally requires active PHYSICIAN qualification. Manus second-round read-only review concluded PASS with no HIGH, MEDIUM or LOW findings and confirmed the first-round prototype-chain whitelist issue closed. Applicable gates pass at TESTED evidence level; project-owner acceptance is still pending.",
   "artifacts": [
     {
       "kind": "code",
@@ -89,11 +101,10 @@
     "PLATFORM_ADMIN_IDENTITY_UNCONFIGURED fail-closed error contract",
     "Central INTERNAL_WORKSPACE authorization actions for clinic-admin, doctor and nurse"
   ],
-  "risk_and_fallback": "The route returns only static shell metadata and never reads patient or business facts. Platform-admin cannot use a clinic role and remains fail-closed. Clinic shells reuse the central authorization module rather than duplicating role logic. Missing identity, role, membership, scope or doctor qualification denies access. Own-key validation now prevents prototype-chain workspace names from bypassing the stable not-found contract. Manus first-round CHANGES_REQUIRED remains unresolved at the governance gate until the fixed commit receives a second-round PASS. Do not merge or push before independent review and owner acceptance.",
+  "risk_and_fallback": "The route returns only static shell metadata and never reads patient or business facts. Platform-admin cannot use a clinic role and remains fail-closed. Clinic shells reuse the central authorization module rather than duplicating role logic. Missing identity, role, membership, scope or doctor qualification denies access. Own-key validation prevents prototype-chain workspace names from bypassing the stable not-found contract. Manus second-round review is PASS, but real OIDC/browser E2E, production identity and audit infrastructure remain unverified. Do not merge or push before project-owner acceptance and separate delivery authorization.",
   "handoff": {
     "next_agents": ["verification-release"],
     "acceptance_conditions": [
-      "Independent reviewer confirms the fixed candidate commit PASS",
       "Project owner accepts the independently reviewed candidate before delivery merge"
     ],
     "blocked_by": []
@@ -112,7 +123,7 @@
     "implementation_principal_ref": "construction://principals/codex.primary",
     "validation_principal_ref": "construction://principals/manus.independent-review",
     "approval_principal_ref": "construction://principals/project_owner@ai-clinic-os",
-    "separation_status": "NOT_RUNTIME_VERIFIED"
+    "separation_status": "RUNTIME_VERIFIED_SEPARATE"
   },
-  "integrity_sha256": "713014ce9c49fc6c96006bb80c2c0241522d1607fcf9611506e4e8588b9648e5"
+  "integrity_sha256": "3b5a5b96a431efa8814d185aadaa1fdabc577971fefc14e89e500d1202075b79"
 }

@@ -1062,3 +1062,15 @@
 - **阻塞或剩余风险**：第二轮 Manus PASS 与所有者验收尚未完成；不得合入或推送，也不得声明 Integration/E2E/生产就绪。
 - **下一步明确动作**：所有者确认后发送固定修复提交与当前治理 HEAD 给 Manus 做第二轮本地只读复审。
 - **建议技能**：`computer-use`、`tdd`、`karpathy-guidelines`。
+
+## 2026-08-23 19:53 GMT+8｜ACI-0109 Manus 第二轮复审 PASS，候选进入所有者验收门
+
+- **状态**：`VALIDATED_CANDIDATE / OWNER_ACCEPTANCE_PENDING`；分支 `aci-0109-internal-route-authorization`，固定应用修复 `6ea0f8a8478f23cffb0a6a17f9f74d1cf22abea7`，复审输入治理 HEAD `5aec9caaf51c42f423e82ae366facefbc5c3c4b1`。未合入 delivery，未推送。证据等级为 `IMPLEMENTED + TESTED`，不是 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- **任务目标**：按所有者明确确认，将固定 ACI-0109 修复提交与治理 HEAD 发送给 `manus.independent-review` 做第二轮本地严格只读复审，并如实登记独立结论。
+- **完成结果**：Manus 最终结论 `PASS`，HIGH/MEDIUM/LOW 均无发现；确认第一轮 L-01 已由 `Object.hasOwn` 和四值 HTTP 回归关闭，platform-admin 503 fail-closed、clinic scope/角色/成员关系/医生资格边界、稳定错误 envelope 和最小 shell 响应未被削弱。新增第二轮证据摘录与 validation report，更新 ACI-0109 工项、AgentOutput、handoff 和索引为 `VALIDATED_CANDIDATE`；仍未代替项目所有者验收。
+- **变更文件**：`.agents/work-items/evidence/ACI-0109-manus-review2.md`、`.agents/work-items/validation-reports/ACI-0109-candidate-validation.json`、`.agents/work-items/ACI-0109.json`、`.agents/work-items/agent-outputs/ACI-0109.json`、`.agents/work-items/handoffs/ACI-0109.md`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`AI-HANDOFF.md`；临时快照覆盖。
+- **实际检查及结果**：Manus 只读复跑 `format:check`、lint、typecheck、build、治理三项、dependency audit、`git diff --check` 全部 EXIT 0；Integration 37 passed files + 1 skipped、227 passed + 11 skipped，内部 workspace 定向 15/15，doctor-web 16/16。审查前后分支与 HEAD 不变、工作树为空。本机登记后复跑 `format:check`、治理三项、`git diff --check` 全部 PASS/EXIT 0，WorkItem、AgentOutput、validation report 自哈希及文件引用 SHA-256 全部 PASS。
+- **数据归属/权限/审计/临床安全影响**：本轮登记不改应用运行时、数据库、迁移或依赖；Medplum/FHIR、ERPNext/Marley 与 Integration 身份数据归属不变。platform-admin 继续显式 fail-closed，未知原型键在身份解析前拒绝；护士和 AI 仍不能签署或确认临床记录。未读取或提交 `.env`、凭据、真实员工或患者数据。
+- **阻塞或剩余风险**：项目所有者验收尚未记录，因此禁止合入 delivery 或推送。11 个 PostgreSQL 条件测试因无 `TEST_DATABASE_URL` 跳过，本项无数据库/迁移变更，不能据此声明 `INTEGRATION-VERIFIED`。真实 platform-admin identity、浏览器/真实 OIDC E2E、生产身份/审计存储/外部服务/部署及 Medplum/ERPNext 端到端流程未验证。
+- **下一步明确动作**：请求项目所有者明确验收 ACI-0109 `VALIDATED_CANDIDATE`；验收落库后才可另行授权本地 `--no-ff` 合入 delivery，远程推送仍需单独确认。真实 platform-admin identity 继续保持未配置并另建工项。
+- **建议技能**：`computer-use`（如需回看 Manus）、`karpathy-guidelines`；后续应用工项按需使用 `tdd`。
