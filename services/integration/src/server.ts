@@ -16,6 +16,7 @@ import {
 import { LocalDrugCatalogProvider } from "./database/local-drug-catalog-provider.js";
 import { LocalInventoryStatusProvider } from "./database/local-inventory-status-provider.js";
 import { PostgresWorkspaceAccessAuditRepository } from "./database/workspace-access-audit-repository.js";
+import { createProductionPrincipalResolver } from "./adapters/construction/production-principal-resolver-construction.js";
 import { selectRuntimeResolver } from "./runtime-resolver-selection.js";
 
 const environment = parseEnvironment(process.env);
@@ -87,6 +88,11 @@ const aiDraftDependencies =
 
 const billingProvider = new UnconfiguredBillingProvider();
 
+// Persistent identity domain repository lands with the identity store work
+// item; until then production_verified stays fail-closed at the selection
+// layer even when OIDC configuration is present.
+const productionIdentityDomainRepository = undefined;
+
 const runtimeSelection = selectRuntimeResolver({
   environment,
   developmentResolverFactory: () => {
@@ -95,6 +101,17 @@ const runtimeSelection = selectRuntimeResolver({
     }
     return constructionNoteDependencies.principalResolver;
   },
+  ...(environment.OIDC_ISSUER &&
+  environment.OIDC_AUDIENCE &&
+  productionIdentityDomainRepository
+    ? {
+        productionResolverFactory: ({ oidcIssuer, oidcAudience }) =>
+          createProductionPrincipalResolver({
+            oidc: { issuer: oidcIssuer, audience: oidcAudience },
+            identityDomainRepository: productionIdentityDomainRepository,
+          }),
+      }
+    : {}),
 });
 
 const app = buildApp({
