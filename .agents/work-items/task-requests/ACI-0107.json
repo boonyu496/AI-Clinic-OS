@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "d8bce7b5-a37c-4348-85e5-180c07b3bc88",
+  "work_item_id": "ACI-0107",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "2292f174-04c6-42ba-9f5f-f17e77e4c2d3",
+  "causation_id": "7b068597-6c63-4a97-a576-2465f29a633f",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/evidence/DLV00-CLOSURE-D01-RECORD.md",
+        "integrity_sha256": "f646fad4799d0e0e824a2128bb55da7a125d6593fb5ddb61e665c0fd80dd7e67",
+        "classification": "NO_PATIENT_DATA",
+        "note": "DLV-00 closed with D-01 signed by project owner on 2026-08-23; implementation work unlocked."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "5786ace7f36f42bc954dd7e316fc0a044717472cba28cc9575cb9894e1bdc272"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md#9.1",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Delivery plan section 9.1 DLV-00 exit criteria and section 2 P0 scope."
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md#1",
+      "integrity_sha256": "176eec3dacbe89a97bcdacd165d7309e93fbdb4ff36bc2fe64003f61a63cb6e3",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Queue entry ACI-0107: OIDC/OAuth production adapter into existing identity-domain principal resolution; 3 days; one auth seam; no extra human gate."
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/identity-domain.ts",
+      "integrity_sha256": "fb63482dab13ddfc43f5d4e41dbdee9767d5b8cd03ccce0df2d3741afbbf91ea",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Existing identity-domain principal resolution to integrate with; must not be rewritten."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "NOT_REQUIRED",
+    "safe_default": "READ_ONLY",
+    "gates": []
+  },
+  "objective": "Implement a production OIDC/OAuth authentication adapter in services/integration that verifies provider tokens and resolves principals through the existing identity-domain resolver, replacing dev-only fixed-principal resolution for authenticated staff access; synthetic data only, no patient records touched.",
+  "non_goals": [
+    "不建设患者端或任何 /patient 路由",
+    "不引入新的顶层服务或数据库",
+    "不修改 Safety Engine 或医生确认状态机",
+    "不提交任何真实凭据或密钥"
+  ],
+  "allowed_paths": [
+    "services/integration/src/adapters/**",
+    "services/integration/src/routes/**",
+    "services/integration/src/domain/identity-domain.ts",
+    ".agents/work-items/task-requests/ACI-0107.json"
+  ],
+  "forbidden_actions": [
+    "禁止绕过既有 authorization service 直接放行",
+    "禁止在代码或日志中写入密钥/令牌/真实身份信息",
+    "禁止直接推送 delivery 分支（本子项走独立分支合入）",
+    "禁止将 AI 输出作为已签署临床动作"
+  ],
+  "inputs": [
+    {
+      "kind": "contract",
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "21b6060bfc83b9c21972a828779923589d883f70898f05bb370352de77221445",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Permission model contract for server-side authorization."
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/adapters/construction/fixed-principal-resolver.ts",
+      "integrity_sha256": "9a07bc692358d682664ccc26913ef526d80abe9fff75329634984b7c73614139",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Dev-only resolver to be superseded behind configuration."
+    }
+  ],
+  "expected_outputs": [
+    "OIDC/OAuth token verification adapter module",
+    "Route wiring enforcing authenticated principal resolution",
+    "Unit and contract tests covering valid/expired/tampered tokens and tenant-clinic scoping",
+    "Login audit event emission with correlation_id"
+  ],
+  "acceptance_criteria": [
+    "Valid OIDC token resolves to correct staff principal via existing identity-domain resolver",
+    "Expired or tampered tokens rejected with stable typed error envelope and no stack or secret leakage",
+    "Server-side tenant_id and clinic_id scoping enforced on resolved principal",
+    "Login produces audit record with correlation_id; audit write failure fails closed",
+    "All new tests pass and existing suites remain green; no secrets committed (.env.example placeholders only)"
+  ],
+  "fallback": "If the OIDC provider cannot be reached or verified in this slice, keep the existing fixed-principal dev resolver behind explicit non-production configuration, mark the item PARTIAL, and block merge until adapter verification completes.",
+  "integrity_sha256": "bdab992184adc743021a84580cab6591ae8fa5458c9a4e2638c749055b3b15ff"
+}
