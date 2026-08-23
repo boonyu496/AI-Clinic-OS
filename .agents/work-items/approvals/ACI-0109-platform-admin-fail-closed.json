@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0109",
+  "scope": "Platform-admin identity boundary for four internal workspace route shells",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-08-23",
+  "decision": "APPROVED_PLATFORM_ADMIN_FAIL_CLOSED_SHELL",
+  "owner_ruling_quote": "按推荐方案立即编码",
+  "boundaries": [
+    "The platform-admin workspace route exists only as an explicit fail-closed unconfigured shell in ACI-0109",
+    "ACI-0109 MUST NOT add PLATFORM_ADMIN to the clinic-scoped role or principal model",
+    "Clinic-admin, doctor and nurse shells require server-resolved identity, exact tenant/clinic scope, active role and active membership",
+    "Doctor shell additionally requires an active PHYSICIAN qualification in the same scope",
+    "Workspace shells return no patient, clinical, inventory, billing or audit record content",
+    "A future platform administrator identity model requires a separately authorized work item"
+  ],
+  "integrity_sha256": "0c87873060167382ba48da7aa2f20a827b41d15566683f7ac00af32bdc0e2e23"
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0109",
+  "title": "ACI-0109 Four internal workspace shells and server-side authorization negatives",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "iam-audit",
+  "objective": "交付四类内部工作台的最小受保护路由壳：platform-admin 显式 fail-closed 未配置；clinic-admin、doctor、nurse 仅在服务端可信 principal、精确 tenant/clinic、有有效岗位和成员关系时放行，doctor 额外要求同范围有效 PHYSICIAN 资格。",
+  "non_goals": [
+    "不新增 PLATFORM_ADMIN clinic role 或平台身份模型",
+    "不返回患者、临床、库存、收费或审计内容",
+    "不实现工作台业务功能或前端页面",
+    "不新增迁移、依赖或 Provider adapter",
+    "不建设患者端"
+  ],
+  "allowed_paths": [
+    "services/integration/src/routes/internal-workspaces.ts",
+    "services/integration/src/routes/internal-workspaces.test.ts",
+    "services/integration/src/domain/authorization-actions.ts",
+    "services/integration/src/domain/authorization.test.ts",
+    "services/integration/src/app.ts",
+    "services/integration/src/app.internal-workspaces.test.ts",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    ".agents/work-items/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "信任调用者提供的角色 header",
+    "把 tenant/clinic header 当作成员关系证明",
+    "通过 clinic role 放行 platform-admin",
+    "允许护士或无有效医师资格的医生进入 doctor 壳",
+    "从工作台壳返回敏感业务或患者内容",
+    "未经独立审查和所有者验收合入或推送"
+  ],
+  "acceptance_criteria": [
+    "platform-admin 稳定返回 503 未配置且不回退到 clinic role",
+    "clinic-admin、doctor、nurse 只允许同范围匹配的有效角色和成员关系",
+    "doctor 额外要求同范围有效 PHYSICIAN 资格",
+    "伪造 role header 不改变授权决定",
+    "拒绝/未配置返回含 correlationId 的稳定结构化错误且无 workspace data",
+    "新增与既有测试、格式、lint、typecheck、build 和治理门禁全绿"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex.primary",
+  "validation_principal": "manus.independent-review",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0109.json",
+    "integrity_sha256": "22664f273d9c80510a7785d77bb03df0c499a04af163cbcffbca9700546cfe4e"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0109-platform-admin-fail-closed.json",
+    "integrity_sha256": "d651929dd6ef7648f38794f018331ce2b39ce83c8d1dbdfa58c2bfeb611b2056"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0109.json",
+    "integrity_sha256": "598a7ce9375bc647de0352f99307e832ca560b553ffefabefe425069766c50c9"
+  },
+  "approval_principal": "project_owner@ai-clinic-os",
+  "implementation_authorized": true,
+  "independent_review_required": true,
+  "completion_rule": "Independent PASS and project-owner acceptance are required before delivery merge; remote push requires separate authorization",
+  "dependencies": ["ACI-0108"],
+  "integrity_sha256": "784c6c71538f4ceb98eed507db422f310c40a75aca4e94f35b923e71edcd8172"
+}

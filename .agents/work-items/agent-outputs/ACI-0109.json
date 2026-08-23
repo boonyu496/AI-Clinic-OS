@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "fb5782a8-0230-4ea2-a4b7-3635c55b1e58",
+  "work_item_id": "ACI-0109",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "iam-audit",
+  "consumer": ["orchestrator", "verification-release"],
+  "correlation_id": "6a906a0b-c82e-4577-8c24-86109ad71751",
+  "causation_id": "26ca7dbc-e860-4f01-bc22-61c0ce894ce9",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/approvals/ACI-0109-platform-admin-fail-closed.json",
+        "integrity_sha256": "d651929dd6ef7648f38794f018331ce2b39ce83c8d1dbdfa58c2bfeb611b2056",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "5786ace7f36f42bc954dd7e316fc0a044717472cba28cc9575cb9894e1bdc272"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0109.json",
+      "integrity_sha256": "22664f273d9c80510a7785d77bb03df0c499a04af163cbcffbca9700546cfe4e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/approvals/ACI-0109-platform-admin-fail-closed.json",
+      "integrity_sha256": "d651929dd6ef7648f38794f018331ce2b39ce83c8d1dbdfa58c2bfeb611b2056",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/app.internal-workspaces.test.ts",
+      "integrity_sha256": "9cad6705eb918cbf3654ffd46795f83c0ed176e98413d54ac1ebb93a6db6c261",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate": "INDEPENDENT_REVIEW_AND_OWNER_ACCEPTANCE",
+        "status": "PENDING"
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0109 implemented candidate: one internal-workspace route module exposes four minimal shells. Platform-admin returns a stable fail-closed 503 without consulting clinic roles. Clinic-admin, doctor and nurse use the existing server PrincipalResolver and central AuthorizationService; exact tenant/clinic, active role and membership are required, and doctor additionally requires active PHYSICIAN qualification. Shells contain no patient or business data. Full local verify passed and the candidate awaits independent review and owner acceptance.",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/routes/internal-workspaces.ts",
+      "integrity_sha256": "80dde3fe67ddf104e01a8b5a5324f9b2f9393da9420b110b43a03fdd60c39afc",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/authorization-actions.ts",
+      "integrity_sha256": "72bb4993b924d5a737bf10ed88dac5055911f56d98818bb80219eae73afaf066",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "9060f4d4f9eec301c1eabceb1c81526d777b9b6cbc98f321d6810cf662c6134e",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "GET /v1/internal-workspaces/:workspace protected shell contract",
+    "PLATFORM_ADMIN_IDENTITY_UNCONFIGURED fail-closed error contract",
+    "Central INTERNAL_WORKSPACE authorization actions for clinic-admin, doctor and nurse"
+  ],
+  "risk_and_fallback": "The route returns only static shell metadata and never reads patient or business facts. Platform-admin cannot use a clinic role and remains fail-closed. Clinic shells reuse the central authorization module rather than duplicating role logic. Missing identity, role, membership, scope or doctor qualification denies access. If a future platform identity model is not separately approved, platform-admin remains unavailable. Do not merge or push before independent review and owner acceptance.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "Independent reviewer confirms the fixed candidate commit PASS",
+      "Project owner accepts the independently reviewed candidate before delivery merge"
+    ],
+    "blocked_by": []
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "uri": "repo://.agents/work-items/approvals/ACI-0109-platform-admin-fail-closed.json",
+        "integrity_sha256": "d651929dd6ef7648f38794f018331ce2b39ce83c8d1dbdfa58c2bfeb611b2056"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": "construction://principals/codex.primary",
+    "validation_principal_ref": "construction://principals/manus.independent-review",
+    "approval_principal_ref": "construction://principals/project_owner@ai-clinic-os",
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "f3b15b971cff430bfff810c7da263ad4fa5d08046c4c7d6c7b9ceba4a06bf3dc"
+}
