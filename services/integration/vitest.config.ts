@@ -1,9 +1,11 @@
 import { defineConfig } from "vitest/config";
 
+import { integrationVitestProjects } from "./src/testing/vitest-projects.js";
+
 export default defineConfig({
   test: {
-    // PostgreSQL integration fixtures reset shared identity tables. Running test
-    // files in parallel can delete another file's membership rows mid-assertion.
-    fileParallelism: !process.env.TEST_DATABASE_URL,
+    // Only the shared PostgreSQL fixture files run serially (they TRUNCATE
+    // overlapping identity tables); every other file stays parallel.
+    projects: integrationVitestProjects,
   },
 });
