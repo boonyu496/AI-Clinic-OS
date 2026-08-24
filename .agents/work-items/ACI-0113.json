@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0113",
+  "title": "ACI-0113 Quick Visit one-click Encounter (no Appointment prerequisite)",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-core",
+  "objective": "Verify the Quick Visit one-click Encounter creation path without any Appointment prerequisite via route-level contract tests: fail-closed 503 on unconfigured platform/identity, appointment-free creation with idempotency-key forwarding, missing patientId/idempotency rejection without gateway calls, cross-tenant denial.",
+  "non_goals": [
+    "No Appointment requirement or scheduling UI",
+    "No automatic encounter creation without an explicit clinician action",
+    "No payments, exports or patient portals",
+    "No real patient identity data or secrets committed"
+  ],
+  "allowed_paths": [
+    "services/integration/src/routes/encounters.ts",
+    "services/integration/src/routes/encounters.test.ts",
+    "services/integration/src/ports/clinical-gateway.ts",
+    "services/integration/src/adapters/medplum/**",
+    "services/integration/src/server.ts",
+    ".agents/work-items/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Create Encounters without server-side principal resolution and tenant/clinic authorization",
+    "Bypass the human confirmation requirement carried by patient candidates",
+    "Persist tokens or patient data in browser storage",
+    "Push, merge or claim production readiness"
+  ],
+  "acceptance_criteria": [
+    "A qualified clinician can create a Quick Visit Encounter from a confirmed patient without any Appointment record",
+    "Unconfigured platform returns stable 503 fail-closed errors",
+    "Cross-tenant/clinic access is denied server-side",
+    "Missing or invalid patientId returns 400 without calling the gateway",
+    "Targeted tests, lint, typecheck and governance gates pass"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex.primary",
+  "validation_principal": "manus.independent-review",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0113.json",
+    "integrity_sha256": "ff845e6b086649a3baabefbbfeb5babe99ff760e8ec4a7582ae9c3abe12fdc05"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0113-owner-approval.json",
+    "integrity_sha256": "bb3665c952a9639ede4f7826fd32b179f41e545ed266b16a4db6885cf1d10831"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0113.json",
+    "integrity_sha256": "10bd6c4aec419b76096aa8fd115fca52be4bb1965ac5731a1f2bbeac7a07df01"
+  },
+  "approval_principal": "project_owner@ai-clinic-os",
+  "implementation_authorized": true,
+  "independent_review_required": true,
+  "completion_rule": "Fixed ACI-0113 commits receive independent Manus review; final acceptance and delivery merge require project-owner signoff",
+  "dependencies": ["ACI-0112"],
+  "integrity_sha256": "dc239406c4b01f78a158737cd8dff2c8e0f97d884f554545f9f4e719ab59ceed"
+}

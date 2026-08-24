@@ -1,0 +1,41 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "334cec58-6cc2-41c5-8dcb-ed4ac618c026",
+  "work_item_id": "ACI-0113",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-core",
+  "consumer": ["orchestrator", "verification-release"],
+  "correlation_id": "7785bc25-1e4d-4d1c-a6aa-0a7d948057a1",
+  "causation_id": "2cd0df73-ffa3-4a8e-b6ed-8dea88f61ece",
+  "risk_level": "HIGH",
+  "classification": "SYNTHETIC_DATA_ONLY",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/approvals/ACI-0113-owner-approval.json",
+        "integrity_sha256": "bb3665c952a9639ede4f7826fd32b179f41e545ed266b16a4db6885cf1d10831",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "445a74fc7cc6d666375bbc8781936d64e468c5368b82f2eec7b43f03b23ab576"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0113.json",
+      "integrity_sha256": "ff845e6b086649a3baabefbbfeb5babe99ff760e8ec4a7582ae9c3abe12fdc05",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "status": "AWAITING_VALIDATION",
+  "summary": "ACI-0113 fixed candidate 88dddcb: route-level contract tests for Quick Visit one-click Encounter creation (fail-closed 503 on unconfigured platform/identity, appointment-free creation with idempotency-key forwarding, missing patientId and missing idempotency key rejected 400 without gateway calls, cross-tenant denial). encounters.test.ts 6/6 PASS.",
+  "implementation_commits": ["b6460f38dcf4741ebb4df41312ca071163c95ac8"],
+  "integrity_sha256": "10bd6c4aec419b76096aa8fd115fca52be4bb1965ac5731a1f2bbeac7a07df01"
+}

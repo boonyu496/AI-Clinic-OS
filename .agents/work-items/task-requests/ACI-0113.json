@@ -102,5 +102,5 @@
     "Targeted tests, lint, typecheck and governance gates pass"
   ],
   "fallback": "If the Medplum environment is unavailable, keep encounter creation behind explicit degraded states; never fabricate clinical records.",
-  "integrity_sha256": "e18e12b287ab51e93268924e9351a9e177ea8cc3dc2fbfe5fffc791984d90866"
+  "integrity_sha256": "ff845e6b086649a3baabefbbfeb5babe99ff760e8ec4a7582ae9c3abe12fdc05"
 }
