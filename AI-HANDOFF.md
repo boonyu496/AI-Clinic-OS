@@ -1473,3 +1473,20 @@
 - **阻塞或剩余风险**：Manus 复审与所有者验收未完成；远程推送与 delivery 合入未授权；INTEGRATION-VERIFIED 及以上证据等级尚无支撑。
 - **下一步明确动作**：等待 Manus 复审结论 → 回填证据 → 所有者验收（approvals/ACI-0113-owner-acceptance.json）→ 由所有者决定是否授权推送/合入。
 - **建议技能**：ai-clinic-controlled-delivery（阶段 B/C：复审回填与验收闭环）。
+
+---
+
+# 交接记录 — ACI-0113 Manus 复审回填与门禁修复（2026-08-24 GMT+8）
+
+- **更新时间与状态**：2026-08-24 20:16 GMT+8；ACI-0113 状态 AWAITING_VALIDATION（Manus 复审完成，两项阻断项已修复，等待所有者验收）。
+- **任务目标**：读取 Manus 只读复审结论并继续——回填证据、修复阻断项、复跑门禁、更新交接。
+- **完成结果**：
+  - Manus 复审结论：测试覆盖充分锁定 fail-closed/免预约/幂等键转发/输入验证/跨租户拒绝，无安全红线违反；建议补幂等重放用例；阻断项=交接索引缺 ACI-0113 + 候选引用漂移（88dddcb vs b6460f3）；状态维持 AWAITING_VALIDATION；联调授权建议=先修门禁后授予限时隔离最小权限合成环境。
+  - 修复响应（7681df2）：新增 encounters.test.ts 第 7 用例（同幂等键重放返回同一 Encounter 标识），定向 vitest 7/7 PASS；HANDOFF-INDEX.md 补 ACI-0113 行；复审结论回填 evidence/ACI-0113-manus-review.md。
+  - 候选引用统一已于 32346db 完成，findstr 验证无 88dddcb 残留。
+- **变更文件**：services/integration/src/routes/encounters.test.ts（+第 7 用例）；.agents/work-items/handoffs/HANDOFF-INDEX.md（+ACI-0113 行）；.agents/work-items/evidence/ACI-0113-manus-review.md（新增）；handoffs/ACI-0113.md 与 AI-HANDOFF.md（本条）。
+- **实际执行的检查及结果**：定向 vitest encounters.test.ts 7/7 PASS；format:check PASS；validate:work-items PASS；validate:handoffs PASS（HANDOFF_CONTINUITY=PASS，tasks=13）。未运行：全量无库套件与 lint/typecheck（Manus 曾因超时未取得根工作区退出码，建议后续单独跑）、真实 Medplum 集成联调（需所有者授权）。
+- **数据归属/权限/审计/临床安全影响**：Medplum/FHIR 仍为临床事实唯一源；Encounter 创建链路不变；测试仅合成数据；无迁移与 API 契约变更。
+- **阻塞或剩余风险**：所有者验收未完成；远程推送与 delivery 合入未授权；INTEGRATION-VERIFIED 及以上证据等级尚无支撑；全量 lint/typecheck 未取得完整退出码。
+- **下一步明确动作**：所有者验收 ACI-0113（approvals/ACI-0113-owner-acceptance.json）→ 所有者决定是否授权真实合成 Medplum 联调与推送/合入。
+- **建议技能**：ai-clinic-controlled-delivery（阶段 C：验收闭环与授权决策）。
