@@ -67,9 +67,6 @@
   "implementation_authorized": true,
   "independent_review_required": true,
   "completion_rule": "Fixed ACI-0112 commits receive independent Manus review; final acceptance and delivery merge require project-owner signoff",
-  "dependencies": [
-    "ACI-0108",
-    "ACI-0111"
-  ],
-  "integrity_sha256": "6f1bf6194af3a3aa00a038f7bc05b173473d6620657be7ec7eba543e1840aa06"
+  "dependencies": ["ACI-0108", "ACI-0111"],
+  "integrity_sha256": "b53b07b9804ee660b8ef3ccc4b392c0e06dac0d1d32c4c3414aee9884ce52298"
 }

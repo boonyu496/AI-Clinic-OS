@@ -4,10 +4,7 @@
   "work_item_id": "ACI-0112",
   "message_type": "AGENT_OUTPUT",
   "producer": "clinical-core",
-  "consumer": [
-    "orchestrator",
-    "verification-release"
-  ],
+  "consumer": ["orchestrator", "verification-release"],
   "correlation_id": "477d7b1d-09f3-467c-be87-62ccabc0a0bf",
   "causation_id": "543ffd99-33b7-4c27-bb4f-5e274657dc82",
   "risk_level": "HIGH",
@@ -39,5 +36,5 @@
   ],
   "status": "IMPLEMENTATION_IN_PROGRESS",
   "summary": "Early Patient prototype vertical slice authorized and started; existing patients routes, Medplum gateway and doctor-web search UI are the baseline; implementation targets synthetic end-to-end search -> human confirm -> register -> encounter with fail-closed unconfigured behavior.",
-  "integrity_sha256": "5a4a06d61b43a8c18880a1abd74c66c5862d6c37821a536f7ad0bf4529b24b63"
+  "integrity_sha256": "8db148791afae89be584a3eba4b096546a5a93fc3fb504f676eb43c40443b84b"
 }
