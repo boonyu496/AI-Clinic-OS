@@ -1344,3 +1344,38 @@
 - **阻塞或剩余风险**：批次闭环被 AI-HANDOFF.md 未提交状态阻塞；ACI-0111 证据等级上限为 TESTED（合成），不得声称 E2E-VERIFIED。
 - **下一步明确动作**：由项目所有者授权将 .agents 治理工件与 AI-HANDOFF.md 交接记录提交（使工作树静止），随后在静态基线上复核 git status/diff --check 与治理校验，闭环批次裁决。
 - **建议技能**：governance-evidence（批次闭环与证据等级标注）、continuous-delivery（提交与门禁）。
+
+
+## 2026-08-24 17:35 — 批次闭环：静态基线复核全通过，ACI-0110/0111 批次 PASS
+
+- **更新时间与状态**：2026-08-24 17:35 (Asia/Shanghai)；状态 = BATCH_CLOSED_PASS（静态基线复核完成，批次裁决闭环为 PASS）。
+- **任务目标**：接 17:15 记录；项目所有者批准提交，执行静态基线复核并闭环批次。
+- **完成结果**：
+  - 提交：AI-HANDOFF.md 交接记录已提交，commit b73b9e7a84e618eeb7c78e3a5fe9c590d7684ea2（分支 aci-0111-login-patient-search-a11y，父 c8fc207）。提交后 git status --porcelain -uall 完全干净。
+  - 静态基线复核全通过：git diff --check 干净；corepack pnpm format:check 通过（All matched files use Prettier code style!）；validate:agent-governance CONSTRUCTION_WORK_ITEMS=PASS；validate:work-items PASS（CONTROLLED_WORK_ITEMS_AND_CI）；validate:handoffs HANDOFF_CONTINUITY=PASS（tasks=11）。
+  - 批次裁决：Manus 复审 CHANGES_REQUIRED 的唯一原因（审查期间 AI-HANDOFF.md 未提交修改持续变化）已通过提交消除；结合 ACI-0110 PASS 与 ACI-0111 PASS（非真实 E2E），批次闭环为 PASS。
+  - 证据等级：ACI-0110 = INTEGRATION-VERIFIED（含临时 PG 16 迁移与包级集成测试复验）；ACI-0111 = TESTED（合成边界，非真实 E2E）；批次整体不得声称 E2E-VERIFIED 或 PRODUCTION-READY。
+- **变更文件**：仓库仅 AI-HANDOFF.md（commit b73b9e7）；c:/Temp 新增 aci0110_manus_control_playbook.md（Manus UI 自动化控制手册，已验证可复用）与 aci0110e_handoff.js。
+- **实际执行的检查及结果**：git status/rev-parse（提交前后）；git diff --check（干净）；format:check（通过）；三项治理校验（全 PASS）。
+- **数据归属/权限/审计/临床安全影响**：无新增；Manus 复审已确认本批实现未弱化任何安全边界。
+- **阻塞或剩余风险**：无阻断。ACI-0111 真实 E2E 证据仍缺（后续工作项）；本分支未推送远程（未授权不做 push）。
+- **下一步明确动作**：由项目所有者决定是否授权 push 分支/合并；后续新工作项按交付计划继续（DLV-00 门禁已具备干净可复现基线）。
+- **建议技能**：continuous-delivery、governance-evidence、manus-independent-review（控制手册见 c:/Temp/aci0110_manus_control_playbook.md）。
+
+
+## 2026-08-24 18:12 — ACI-0110/0111 工单正式关闭 DONE + 所有者验收记录
+
+- **更新时间与状态**：2026-08-24 18:12 (Asia/Shanghai)；状态 = ACI_0110_0111_CLOSED_DONE_WITH_OWNER_ACCEPTANCE。
+- **任务目标**：接 17:35 记录；项目所有者指示"继续执行下一个"，执行批次收尾——所有者验收记录、工单状态置 DONE。
+- **完成结果**：
+  - 新建 approvals/ACI-0110-0111-owner-acceptance.json（decision=ACCEPTED_NO_MERGE_NO_PUSH，引用 Manus 复审 PASS、静态基线闭环 b73b9e7、所有者原话批准；self-hash a9b54d38...）。
+  - ACI-0110.json / ACI-0111.json status AWAITING_VALIDATION→DONE，self-hash 重算回填（9cb12f7e... / f71f9048...）。
+  - handoffs/ACI-0110.md、ACI-0111.md 状态同步 DONE 并追加更新日志。
+  - 治理校验全 PASS：validate:work-items、validate:agent-governance、validate:handoffs HANDOFF_CONTINUITY=PASS(tasks=11)、format:check、git diff --check 干净。
+  - 提交 6d5f5379a67fb7ddcb1e84968197bebeac8441b3（分支 aci-0111-login-patient-search-a11y）；工作树仅剩本交接记录待提交。
+- **变更文件**：.agents/work-items/{ACI-0110,ACI-0111}.json、approvals/ACI-0110-0111-owner-acceptance.json、handoffs/{ACI-0110,ACI-0111}.md、AI-HANDOFF.md；c:/Temp 脚本 aci0110f_close.js/aci0110g_handoffmd.js/aci0110h_final.js。
+- **实际执行的检查及结果**：三项治理校验 PASS；format:check 通过；diff --check 干净；status 确认。
+- **数据归属/权限/审计/临床安全影响**：无应用代码变更；验收边界明确记录护士/AI 不能签署临床记录、患者候选仍需人工确认、ACI-0111 证据上限 TESTED 合成边界。
+- **阻塞或剩余风险**：无阻断。真实浏览器 E2E（ACI-0111）、远程推送、delivery 合入均未授权。
+- **下一步明确动作**：交付计划 W4-6 CLIN-01 第一个子工作项（患者搜索/Quick Visit 垂直切片）需先起草 ACI-0112 TaskRequest 并获所有者批准门禁后方可实施；或由所有者另行授权 push/merge。
+- **建议技能**：continuous-delivery、governance-evidence、manus-independent-review（手册 c:/Temp/aci0110_manus_control_playbook.md）。
