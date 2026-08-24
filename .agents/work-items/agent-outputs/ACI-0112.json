@@ -1,0 +1,43 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "141e8341-9087-4b68-8084-8f2d624656a7",
+  "work_item_id": "ACI-0112",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-core",
+  "consumer": [
+    "orchestrator",
+    "verification-release"
+  ],
+  "correlation_id": "477d7b1d-09f3-467c-be87-62ccabc0a0bf",
+  "causation_id": "543ffd99-33b7-4c27-bb4f-5e274657dc82",
+  "risk_level": "HIGH",
+  "classification": "SYNTHETIC_DATA_ONLY",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/approvals/ACI-0112-owner-approval.json",
+        "integrity_sha256": "935826f5f5131193ca15a85e51275367ffba75f77e0e03534173e4dd551d6004",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "445a74fc7cc6d666375bbc8781936d64e468c5368b82f2eec7b43f03b23ab576"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0112.json",
+      "integrity_sha256": "6e8ebd71083c30da586288c6d2d30b56a14c56cfa489b13e20bc09068398dfad",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "status": "IMPLEMENTATION_IN_PROGRESS",
+  "summary": "Early Patient prototype vertical slice authorized and started; existing patients routes, Medplum gateway and doctor-web search UI are the baseline; implementation targets synthetic end-to-end search -> human confirm -> register -> encounter with fail-closed unconfigured behavior.",
+  "integrity_sha256": "5a4a06d61b43a8c18880a1abd74c66c5862d6c37821a536f7ad0bf4529b24b63"
+}

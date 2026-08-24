@@ -1,0 +1,123 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "543ffd99-33b7-4c27-bb4f-5e274657dc82",
+  "work_item_id": "ACI-0112",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-core",
+  "correlation_id": "477d7b1d-09f3-467c-be87-62ccabc0a0bf",
+  "causation_id": "ce6f1d0d-e24b-4aba-bf16-5add7c9286e9",
+  "risk_level": "HIGH",
+  "classification": "SYNTHETIC_DATA_ONLY",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/approvals/ACI-0112-owner-approval.json",
+        "integrity_sha256": "935826f5f5131193ca15a85e51275367ffba75f77e0e03534173e4dd551d6004",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized early Patient prototype implementation; merge and push remain unauthorized."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "445a74fc7cc6d666375bbc8781936d64e468c5368b82f2eec7b43f03b23ab576"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "dependency",
+      "uri": "repo://.agents/work-items/ACI-0111.json",
+      "integrity_sha256": "f71f9048e75a1ddd75225722e2e1c7b850189f5128089df539baa4f8c3349f53",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0111 provides the accessible Quick Visit patient-search UI shell and clinic-api client."
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md#W4-6-CLIN-01",
+      "integrity_sha256": "",
+      "classification": "NO_PATIENT_DATA",
+      "note": "CLIN-01 first vertical slice: patient matching, Quick Visit, Encounter without Appointment."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate": "INDEPENDENT_REVIEW_AND_OWNER_SIGNOFF",
+        "status": "PENDING"
+      }
+    ]
+  },
+  "objective": "Assemble and verify an early runnable Patient prototype vertical slice against a real synthetic Medplum environment: staff searches patient candidates in doctor-web, explicitly confirms one candidate, optionally registers a minimal new patient with idempotency, then creates a Quick Visit Encounter without any Appointment prerequisite; unconfigured platform remains fail-closed.",
+  "non_goals": [
+    "Do not auto-confirm, auto-match or auto-merge patients",
+    "Do not create a second patient record store outside Medplum/FHIR",
+    "Do not add patient accounts, portals, appointments, payments or exports",
+    "Do not weaken tenant/clinic scoping, server authorization or audit",
+    "Do not commit real patient identity data or secrets"
+  ],
+  "allowed_paths": [
+    "services/integration/src/routes/patients.ts",
+    "services/integration/src/routes/patients.test.ts",
+    "services/integration/src/domain/patient.ts",
+    "services/integration/src/domain/patient.test.ts",
+    "services/integration/src/adapters/medplum/**",
+    "services/integration/src/server.ts",
+    "apps/doctor-web/src/App.tsx",
+    "apps/doctor-web/src/App.test.tsx",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/**/*.test.ts",
+    "apps/doctor-web/src/**/*.test.tsx",
+    ".agents/work-items/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Remove mandatory human confirmation from patient candidate selection",
+    "Bypass or weaken server-side principal resolution, authorization or tenant/clinic scoping",
+    "Persist tokens or patient data in browser storage",
+    "Create negative or duplicate patient records without idempotency keys",
+    "Push, merge or claim production readiness"
+  ],
+  "inputs": [
+    {
+      "kind": "contract",
+      "uri": "repo://docs/03-FHIR-DATA-MODEL.md",
+      "integrity_sha256": "",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test_plan",
+      "uri": "repo://docs/16-TEST-STRATEGY.md",
+      "integrity_sha256": "",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "Configured Medplum gateway serving search/register/encounter through the existing patients routes",
+    "End-to-end synthetic-data evidence: search -> human confirm -> register -> encounter",
+    "Same-name and duplicate-phone candidate scenarios returning evidence-based candidates only",
+    "Fail-closed 503 behavior preserved when Medplum is unconfigured",
+    "Targeted tests and governance gates green"
+  ],
+  "acceptance_criteria": [
+    "With MEDPLUM_* configured, a synthetic patient can be searched, human-confirmed, registered idempotently and given a Quick Visit Encounter end to end",
+    "Candidate responses always carry requiresHumanConfirmation=true and matching evidence fields",
+    "Duplicate registration with the same idempotency key returns the original patient without creating a duplicate",
+    "Cross-tenant/clinic access is denied server-side",
+    "Unconfigured platform returns stable 503 fail-closed errors on all three routes",
+    "Targeted tests, lint, typecheck and governance gates pass"
+  ],
+  "fallback": "If the Medplum environment is unavailable, keep the manual workflow closed behind explicit degraded states; never fabricate patient results.",
+  "integrity_sha256": "f9abadd47d7df6f28d6eff9fbe39d3694516446d612dd932e49472b829eefda6"
+}

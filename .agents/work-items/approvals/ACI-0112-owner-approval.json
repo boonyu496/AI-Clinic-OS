@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0112",
+  "scope": "Owner authorization to implement the early Patient prototype vertical slice (patient search -> human confirmation -> minimal registration -> Quick Visit Encounter) per the controlled-delivery skill",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-08-24",
+  "owner_ruling_quote": "继续 ACI - 0112 有早期 Patient 原型 ,按照ai-clinic-controlled-delivery执行",
+  "decision": "AUTHORIZED_IMPLEMENTATION_NO_MERGE_NO_PUSH",
+  "boundaries": [
+    "Patient candidates always require explicit human confirmation; no automatic match, merge or confirmation",
+    "Medplum/FHIR remains the sole source of truth for clinical facts; no second patient record store",
+    "Unconfigured clinical platform stays fail-closed (503 CLINICAL_PLATFORM_UNCONFIGURED)",
+    "Synthetic data only; no real patient identity data may be created or committed",
+    "No patient accounts, portals, appointments, payments or exports",
+    "Delivery merge and remote push require separate explicit authorization"
+  ],
+  "integrity_sha256": "7f44e69028b37ae2e903fefdd31630b4473e09c6afa906e145dfef699d104239"
+}

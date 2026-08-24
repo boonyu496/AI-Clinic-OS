@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0112",
+  "title": "ACI-0112 Early Patient prototype vertical slice",
+  "construction_phase": "INTEGRATION",
+  "status": "APPROVED_NOT_STARTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-core",
+  "objective": "Assemble and verify the early runnable Patient prototype: doctor-web patient search -> explicit human confirmation -> minimal idempotent registration -> Quick Visit Encounter creation against a real synthetic Medplum environment, preserving fail-closed behavior when unconfigured.",
+  "non_goals": [
+    "No automatic patient match, confirmation or merge",
+    "No second patient record store outside Medplum/FHIR",
+    "No patient accounts, portals, appointments, payments or exports",
+    "No real patient identity data or secrets committed"
+  ],
+  "allowed_paths": [
+    "services/integration/src/routes/patients.ts",
+    "services/integration/src/routes/patients.test.ts",
+    "services/integration/src/domain/patient.ts",
+    "services/integration/src/domain/patient.test.ts",
+    "services/integration/src/adapters/medplum/**",
+    "services/integration/src/server.ts",
+    "apps/doctor-web/src/App.tsx",
+    "apps/doctor-web/src/App.test.tsx",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/**/*.test.ts",
+    "apps/doctor-web/src/**/*.test.tsx",
+    ".agents/work-items/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Remove mandatory human confirmation from patient selection",
+    "Weaken server-side authorization or tenant/clinic scoping",
+    "Persist tokens or patient data in browser storage",
+    "Create duplicates without idempotency keys",
+    "Push, merge or claim production readiness"
+  ],
+  "acceptance_criteria": [
+    "Synthetic end-to-end: search -> human confirm -> register -> encounter succeeds with MEDPLUM_* configured",
+    "Candidates always requireHumanConfirmation=true with matching evidence",
+    "Idempotent registration returns the original patient on repeated keys",
+    "Cross-scope access denied server-side",
+    "Unconfigured platform returns stable 503 on all three routes",
+    "Targeted tests, lint, typecheck and governance gates green"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex.primary",
+  "validation_principal": "manus.independent-review",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0112.json",
+    "integrity_sha256": "6e8ebd71083c30da586288c6d2d30b56a14c56cfa489b13e20bc09068398dfad"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0112-owner-approval.json",
+    "integrity_sha256": "935826f5f5131193ca15a85e51275367ffba75f77e0e03534173e4dd551d6004"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0112.json",
+    "integrity_sha256": "32c81005124e93ff792df7370e2ee46bed2201e0442f871fc772b2fcbc9eb848"
+  },
+  "approval_principal": "project_owner@ai-clinic-os",
+  "implementation_authorized": true,
+  "independent_review_required": true,
+  "completion_rule": "Fixed ACI-0112 commits receive independent Manus review; final acceptance and delivery merge require project-owner signoff",
+  "dependencies": [
+    "ACI-0108",
+    "ACI-0111"
+  ],
+  "integrity_sha256": "6f1bf6194af3a3aa00a038f7bc05b173473d6620657be7ec7eba543e1840aa06"
+}
