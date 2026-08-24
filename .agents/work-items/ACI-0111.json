@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0111",
   "title": "ACI-0111 Accessible staff access and patient search",
   "construction_phase": "UI",
-  "status": "AWAITING_VALIDATION",
+  "status": "DONE",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -68,5 +68,5 @@
   "independent_review_required": true,
   "completion_rule": "Fixed ACI-0110 and ACI-0111 commits receive one batched Manus review with separate conclusions; final A11Y acceptance and merge require project-owner signoff",
   "dependencies": ["ACI-0108", "ACI-0110"],
-  "integrity_sha256": "ebf3c284c6a4f3cfc84463058dbc2b68973ffe07c63dcb93a7c6c52435f0aea1"
+  "integrity_sha256": "f71f9048e75a1ddd75225722e2e1c7b850189f5128089df539baa4f8c3349f53"
 }

@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0110",
   "title": "ACI-0110 Three font tiers and scoped staff DisplayPreferences",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "DONE",
   "risk_level": "MODERATE",
   "scope": {
     "scope_type": "PROJECT",
@@ -79,5 +79,5 @@
   "independent_review_required": true,
   "completion_rule": "ACI-0110 and ACI-0111 keep separate fixed commits and conclusions; one batched Manus review is required before owner acceptance or delivery merge",
   "dependencies": ["ACI-0108"],
-  "integrity_sha256": "695672f6f3a8ea309fb2868a593aff8c42ccb69c281602129d21a163dcb6cb80"
+  "integrity_sha256": "9cb12f7ece403182c02f920648ba3e8e0ed7d93b72a23bf074097afbc5215ac1"
 }

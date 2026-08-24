@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0110-0111-BATCH",
+  "scope": "Final owner acceptance of the independently reviewed and batch-closed ACI-0110 display-preferences and ACI-0111 accessible staff access / patient search candidates",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-08-24",
+  "reviewed_commits": [
+    {
+      "kind": "aci_0110_application",
+      "commit": "c8de64a46ef13734481180529eb730f4fe271aab",
+      "evidence_level": "INTEGRATION_VERIFIED"
+    },
+    {
+      "kind": "aci_0111_application",
+      "commit": "116049422863cc9d65041835661e9eac40dd8d98",
+      "evidence_level": "TESTED_SYNTHETIC_ONLY"
+    },
+    {
+      "kind": "finding_remediation",
+      "commit": "37e0c0359eb924f7795aae0db5671c78132deba1",
+      "evidence_level": "TESTED"
+    },
+    {
+      "kind": "governance_head_at_review",
+      "commit": "c8fc20743e183e7c1c94c271ef5642b8175a8df6",
+      "evidence_level": "VALIDATED_CANDIDATE"
+    },
+    {
+      "kind": "static_baseline_closure",
+      "commit": "b73b9e7a84e618eeb7c78e3a5fe9c590d7684ea2",
+      "evidence_level": "VALIDATED_CANDIDATE"
+    }
+  ],
+  "validation": {
+    "validation_principal": "manus.independent-review",
+    "conclusion": "BATCH_PASS_AFTER_STATIC_BASELINE_CLOSURE",
+    "validation_report_ref": "external://c:/Temp/aci0110_manus_report_full.txt",
+    "findings_summary": "ACI-0110 PASS (41 files/242 tests/13 skipped without TEST_DATABASE_URL; 43 files/255 tests/0 skipped with temporary PostgreSQL 16); ACI-0111 PASS non-real-E2E; no CRITICAL/HIGH findings; no clinical signing privilege expansion; no automatic patient merge; tenant/clinic boundaries intact; temporary Docker container removed; read-only proven by unchanged branch/HEAD/staging.",
+    "batch_initial_conclusion": "CHANGES_REQUIRED due to uncommitted AI-HANDOFF.md changes during review",
+    "closure_evidence": "AI-HANDOFF.md committed as b73b9e7; git status clean; git diff --check clean; format:check pass; validate:agent-governance CONSTRUCTION_WORK_ITEMS=PASS; validate:work-items PASS; validate:handoffs HANDOFF_CONTINUITY=PASS"
+  },
+  "decision": "ACCEPTED_NO_MERGE_NO_PUSH",
+  "owner_ruling_quote": "批准，并且按照连续开发skill/ai-clinic-controlled-delivery，请继续执行，不要休息，控制manus和阅读你刚才已经跑通了请记录下来，后续接着用。",
+  "boundaries": [
+    "Acceptance covers the fixed application commits reviewed by Manus plus the static-baseline closure commit b73b9e7",
+    "ACI-0110 evidence is INTEGRATION-VERIFIED including temporary PostgreSQL migration and package integration tests",
+    "ACI-0111 evidence remains TESTED synthetic-only; real identity-provider, real clinical-platform and real-browser E2E remain unverified and must not be claimed",
+    "The batch must not be claimed E2E-VERIFIED or PRODUCTION-READY",
+    "This owner message authorizes acceptance recording and continuation per the controlled-delivery skill; delivery merge and remote push require separate explicit authorization",
+    "Nurses, administrators and AI remain unable to sign or confirm clinical records; patient candidates still require human confirmation"
+  ],
+  "integrity_sha256": "a9b54d3805dbfacfc997cd06bb4ef65cf61ed2a2c4893f6860b09907406e5caf"
+}
