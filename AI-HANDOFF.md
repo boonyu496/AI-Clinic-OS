@@ -1242,3 +1242,21 @@
 - **阻塞或剩余风险**：项目所有者尚未发出正式编码授权；阶段 B–E 尚未完成实际行为验收。ACI-0110 finding 仍阻断 ACI-0110/0111 批次验收；当前脏 Skill 资产必须从应用提交中排除。ACI-0112 的匹配阈值仍需另行人类裁决，不能由 blanket authorization 猜测。
 - **下一步明确动作**：项目所有者明确授权 Ox Alpha 对 ACI-0110 执行最小 TDD 修复、相称测试、真实 PostgreSQL 复验及一个排除 Skill/交接资产的本地原子提交；完成后停止在 Manus 发送门，等待即时确认。
 - **建议技能**：`ai-clinic-controlled-delivery`、`tdd`、`karpathy-guidelines`。
+
+
+---
+
+## 交接记录 — 2026-08-24 14:38 GMT+8（ox-alpha）
+
+- **更新时间与状态**：2026-08-24 14:38 GMT+8；分支 aci-0111-login-patient-search-a11y，HEAD 5538003d4b42405ec0e69b40dd72c978e8b2535b，工作树干净。
+- **任务目标**：按 /ai-clinic-controlled-delivery 执行 ACI-0110 Manus 第一轮 finding 整改（收窄 Vitest 串行范围）、真实边界验证、治理材料更新，并按 STANDING 授权发出批次第二轮复审请求。
+- **完成结果**：
+  - Skill 治理提交 8398778（ai-clinic-controlled-delivery 入库 + 阶段 A 交接）。
+  - 整改提交 37e0c03（TDD RED→GREEN）：新增 src/testing/vitest-projects.ts/.test.ts 与命名 vitest projects，仅 src/database/*.postgres.test.ts 两文件串行，其余并行；vitest.config.ts 移除全局 fileParallelism 开关。
+  - 治理提交 b25d16e（agent-output/工单哈希重算回填、handoff 更新、整改证据）与 5538003（批次复审请求文档）。
+- **变更文件**：services/integration/vitest.config.ts；services/integration/src/testing/vitest-projects.ts；services/integration/src/testing/vitest-projects.test.ts；.agents/work-items/ACI-0110.json；.agents/work-items/agent-outputs/ACI-0110.json；.agents/work-items/handoffs/ACI-0110.md；.agents/work-items/evidence/ACI-0110-manus-finding-fix.md；.agents/work-items/evidence/ACI-0110-0111-batch-review-request.md；.github/skills/ai-clinic-controlled-delivery/**；AI-HANDOFF.md。
+- **实际执行的检查及结果**：定向新测试 RED（实现前 FAIL）→GREEN 3/3；无库套件 41 files/242 tests PASS（13 skipped 预期）；docker postgres:16-alpine 迁移 0001–0010 幂等 ledger=10=10；真实数据库套件 43 files/255 tests PASS 0 跳过（5.4s）；corepack pnpm verify 全链 PASS；治理三项 validator PASS；format:check/lint/typecheck/build PASS；git diff --check 干净。quick_validate.py 本机不可用，以等价 frontmatter/清单校验替代。
+- **数据归属/权限/审计/临床安全影响**：仅测试基础设施与治理材料变更；不触及患者/临床/库存/收费数据路径，不改权限、审计或临床确认逻辑；无迁移新增或修改（0010 未动）；无密钥或敏感日志写入。
+- **阻塞或剩余风险**：ACI-0110/0111 均保持 AWAITING_VALIDATION；批次 Manus 第二轮复审结果未回；allowed_paths 微扩（src/testing 两文件）待所有者随批次验收确认；远程推送与 delivery 合入未授权。
+- **下一步明确动作**：等待 Manus 批次复审结论（请求见 .agents/work-items/evidence/ACI-0110-0111-batch-review-request.md）；PASS 后登记 ValidationReport 并请求所有者批次验收；FAIL 则按 finding 再整改。
+- **建议技能**：/ai-clinic-controlled-delivery（forward-testing + manus-independent-review 参考）。
