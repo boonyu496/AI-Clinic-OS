@@ -1294,3 +1294,53 @@
 - **阻塞或剩余风险**：批次 Manus 第二轮复审仍未真实发送（工具不可用）；ACI-0110/0111 保持 AWAITING_VALIDATION；allowed_paths 微扩待所有者随批次验收确认；远程推送与合入未授权。
 - **下一步明确动作**：由具备 computer-use 能力的代理或项目所有者使用 correction-record.md 第 5 节的去敏 Prompt 在唯一 Manus 项目中真实发送批次复审请求，取回完整报告后登记单项与批次结论。
 - **建议技能**：/ai-clinic-controlled-delivery（manus-independent-review + governance-evidence 参考）。
+
+
+## 2026-08-24 15:55 — ACI-0110/0111 批次复审 Manus 外发尝试：BLOCKED_READONLY（未发送）
+
+- **更新时间与状态**：2026-08-24 15:55 (Asia/Shanghai)；状态 = MANUS_SEND_BLOCKED_READONLY，批次复审请求保持 PREPARED_NOT_SENT。
+- **任务目标**：经项目所有者明确确认后，通过 Windows UI 自动化将去敏批次复审 Prompt 真实发送到本机 Manus 应用会话“项目进度审查请求”。
+- **完成结果**：
+  - 自动化链路本身已验证可行：窗口唯一（HWND 198376，PID 20740）、项目导航点击成功（session-item 坐标点击进入目标任务页）、Monaco inputarea 唯一可定位、Set-Clipboard 成功、UIA 枚举正常。
+  - 发送被应用侧状态阻断：编辑器名称为 “Editor content — Cannot edit in read-only editor”（只读）；发送按钮（class 含 Button-black）持续 enabled=False / cursor-not-allowed；输入区计数显示 “5 / 5”。EDIT_VALUE_LEN 始终为 0。
+  - 三种注入方式均失败：UIA SetFocus+Ctrl+V；真实鼠标点击编辑器+Ctrl+V（含二次重试）；inputarea 锚点坐标点击+Ctrl+V。
+- **变更文件**：仅系统临时目录新增 c:/Temp/aci0110_review_prompt.txt（去敏 Prompt 定稿）及 aci0110_uia_probe/uia_buttons/send_step1/nav/dump/verify/send2/send3/layout.ps1、aci0110b_handoff.js 探测脚本。仓库工作树零变更，受控工件零变更。
+- **实际执行的检查及结果**：Get-Process Manus（HWND 198376）；UIA ControlType.Edit/Button/Image 枚举；ValuePattern 读回长度=0；Button-black enabled=False 复核两次。所有探测均为只读 UIA 查询与受控坐标点击，未修改仓库。
+- **数据归属/权限/审计/临床安全影响**：无。未发生任何外部发送，无敏感数据离开本机；Prompt 已去敏（仅含固定 SHA、路径、命令预期与安全边界）。
+- **阻塞或剩余风险**：目标 Manus 会话被应用锁定（疑似该会话消息额度 5/5 用尽或有任务仍在运行）。风险：此前旧记录声称的“自动发出”与此处只读证据矛盾，进一步支持其不实性。
+- **下一步明确动作**：由项目所有者在 Manus UI 中解除该会话锁定（停止仍在运行的任务或确认/补充配额）；解锁后可重跑 c:/Temp/aci0110_send3.ps1 完成真实发送；或由所有者手动将 c:/Temp/aci0110_review_prompt.txt 内容粘贴发送。发送成功前，ACI-0110/0111 批次状态不得标记为 IN_REVIEW_BY_MANUS。
+- **建议技能**：manus-independent-review（发送门禁与监控协议）、governance-evidence（PREPARED_NOT_SENT 证据链）。
+
+
+## 2026-08-24 16:03 — ACI-0110/0111 批次复审 Prompt 已真实发送：SENT_AND_RUNNING
+
+- **更新时间与状态**：2026-08-24 16:03 (Asia/Shanghai)；状态 = SENT_AND_RUNNING（真实发送成功，Manus 任务运行中）。
+- **任务目标**：接上条 BLOCKED_READONLY 记录；项目所有者新建 Manus 会话后，经 UI 自动化完成真实发送。
+- **完成结果**：
+  - 新页面定位：占位符“在此项目中启动任务”Text at (959,402)；发送按钮（Button-black）空输入时 disabled。
+  - 点击输入区 (1000,415) → Set-Clipboard → Ctrl+V → 发送按钮变为 enabled=True（粘贴成功证据）→ 点击 (1695,714)。
+  - 发送后窗口标题变为“本地只读独立复审指南 - Manus”，新任务已创建并开始运行。
+- **变更文件**：仅 c:/Temp 新增 aci0110_newpage.ps1、aci0110_send4.ps1、aci0110c_handoff.js；仓库与受控工件零变更。
+- **实际执行的检查及结果**：SEND_ENABLED=True（粘贴后）；TITLE_AFTER=本地只读独立复审指南 - Manus（发送后 4 秒读取）。
+- **数据归属/权限/审计/临床安全影响**：无敏感数据外发；Prompt 为去敏定稿（c:/Temp/aci0110_review_prompt.txt），仅含固定 SHA、路径、命令预期与安全边界。
+- **阻塞或剩余风险**：Manus 审查结果未回；审查期间不得修改 D:/chengxu/clinic-clean-base 工作树（协议要求）。
+- **下一步明确动作**：按 manus-independent-review 协议监控任务状态（每 ≤60 秒读取窗口/页面状态），等待 Manus 输出 A–G 结构化复审报告；收到报告后与本地证据比对，再决定批次 PASS/CHANGES_REQUIRED 裁决。
+- **建议技能**：manus-independent-review（监控与结果审查协议）、governance-evidence。
+
+
+## 2026-08-24 17:15 — Manus 独立复审报告已回收：ACI-0110 PASS / ACI-0111 PASS(非真实E2E) / 批次 CHANGES_REQUIRED
+
+- **更新时间与状态**：2026-08-24 17:15 (Asia/Shanghai)；状态 = REVIEW_RECEIVED_BATCH_CHANGES_REQUIRED。
+- **任务目标**：回收 Manus 任务“本地只读独立复审指南”的 A–G 结构化复审报告并与本地证据比对。
+- **完成结果**（报告全文存档 c:/Temp/aci0110_manus_report_full.txt）：
+  - ACI-0110：PASS。祖先链 6006b5e→c8de64a→37e0c03→c8fc207 为真；显示偏好迁移以 (tenant_id, clinic_id, user_id) 为主键并连接 identity_clinic_membership；操作表含 idempotency_key_hash；服务端 principal resolver + DISPLAY_PREFERENCES_READ/WRITE 授权；无临床高风险动作。测试：无 TEST_DATABASE_URL 时 41 files/242 tests/13 skipped（符合预期）；有临时库时 43 files/255 tests/0 skipped。
+  - ACI-0111：PASS（非真实 E2E）。组件测试、构建、静态可访问性断言与已提交合成浏览器证据存在；无真实身份提供商/临床平台/真实用户浏览器 E2E 证据。
+  - 批次：CHANGES_REQUIRED。唯一原因：复审期间工作树中预先存在且持续变化的 AI-HANDOFF.md 未提交修改（即宪章强制的交接追加，含本会话 15:55/16:03 两条）。要求：在干净、静态的工作树重新生成/复核治理证据后再合并或发布。
+  - 安全核验：无 CRITICAL/HIGH 阻断发现；未发现护士/管理员/AI 获得临床签署权限；未发现患者候选自动确认/合并；未发现租户/诊所边界弱化。
+  - 只读证明：临时 Docker PostgreSQL 16 容器 aci0110-manus-review-pg 已删除；分支、HEAD 与暂存区保持不变。
+- **变更文件**：仅 c:/Temp 新增 aci0110_read_report.ps1、aci0110_read_report2.ps1、aci0110_manus_report_full.txt、aci0110d_handoff.js；仓库应用代码与受控工件零变更（AI-HANDOFF.md 追加为宪章义务）。
+- **实际执行的检查及结果**：UIA Document→Text 元素全文提取（177 个文本元素，4492 字符），与本地固定 SHA 及测试预期逐项比对一致。
+- **数据归属/权限/审计/临床安全影响**：Manus 复审确认本批实现未弱化任何安全边界；批次未闭环仅因交接文件静态性问题，非代码缺陷。
+- **阻塞或剩余风险**：批次闭环被 AI-HANDOFF.md 未提交状态阻塞；ACI-0111 证据等级上限为 TESTED（合成），不得声称 E2E-VERIFIED。
+- **下一步明确动作**：由项目所有者授权将 .agents 治理工件与 AI-HANDOFF.md 交接记录提交（使工作树静止），随后在静态基线上复核 git status/diff --check 与治理校验，闭环批次裁决。
+- **建议技能**：governance-evidence（批次闭环与证据等级标注）、continuous-delivery（提交与门禁）。
