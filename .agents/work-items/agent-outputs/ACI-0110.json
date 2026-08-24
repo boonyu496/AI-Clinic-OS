@@ -58,7 +58,7 @@
     ]
   },
   "claim_status": "IMPLEMENTED_CANDIDATE",
-  "summary": "ACI-0110 implements centrally controlled STANDARD/LARGE/EXTRA_LARGE typography tiers at 14/16/18px and a deep DisplayPreferences module. Reads default to STANDARD without creating a row. Authenticated GET/PUT routes enforce trusted principal plus exact tenant/clinic scope. PostgreSQL persistence uses membership composite foreign keys, optimistic concurrency, advisory locking and an idempotency operation ledger. A batch-gate follow-up serializes Vitest files only when TEST_DATABASE_URL is present because PostgreSQL fixtures reset shared identity tables; the resulting full database suite passes 252/252. Local application and real PostgreSQL evidence is INTEGRATION-VERIFIED; independent review and owner acceptance remain pending until the ACI-0110+ACI-0111 batch is fixed.",
+  "summary": "ACI-0110 implements centrally controlled STANDARD/LARGE/EXTRA_LARGE typography tiers at 14/16/18px and a deep DisplayPreferences module. Reads default to STANDARD without creating a row. Authenticated GET/PUT routes enforce trusted principal plus exact tenant/clinic scope. PostgreSQL persistence uses membership composite foreign keys, optimistic concurrency, advisory locking and an idempotency operation ledger. A batch-gate follow-up narrowed Vitest serialization to exactly the two shared PostgreSQL fixture files via named projects (shared-postgres serial, unit parallel) with a deterministic RED-first config unit test; the full real-PostgreSQL suite passes 255/255 with parallelism restored for all other files. Local application and real PostgreSQL evidence is INTEGRATION-VERIFIED; independent review and owner acceptance remain pending until the ACI-0110+ACI-0111 batch is fixed.",
   "artifacts": [
     {
       "kind": "migration",
@@ -81,9 +81,23 @@
     {
       "kind": "test_configuration",
       "uri": "repo://services/integration/vitest.config.ts",
-      "integrity_sha256": "82c6d2897a347b83519651b38d076748f6bd64e1d0c3f4f86b214c024453be76",
+      "integrity_sha256": "209e31d5d09fbbf96e1fa0f6b56a338f422152c4be6c3dee6210039223acefc7",
       "classification": "NO_PATIENT_DATA",
-      "note": "Serializes files only for real PostgreSQL runs so shared destructive fixtures cannot race."
+      "note": "Consumes the named vitest projects; no global fileParallelism flag remains."
+    },
+    {
+      "kind": "test_configuration",
+      "uri": "repo://services/integration/src/testing/vitest-projects.ts",
+      "integrity_sha256": "d4ae7e05ae373adfe032d138a518b5215ea15d123bc51f8d3001513e45d07e8b",
+      "classification": "NO_PATIENT_DATA",
+      "note": "shared-postgres project serializes only src/database/*.postgres.test.ts; unit project keeps everything else parallel."
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/testing/vitest-projects.test.ts",
+      "integrity_sha256": "cb41bb1c8727e16e76831c5164354617a470d235e0df2a4f2ebf9674262dab3b",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Deterministic RED-first config assertions captured before implementation."
     }
   ],
   "contracts_produced": [
@@ -115,5 +129,5 @@
     "approval_principal_ref": "construction://principals/project_owner@ai-clinic-os",
     "separation_status": "DESIGN_SEPARATED"
   },
-  "integrity_sha256": "ee92e5649e560ec7e15e0d4354f2bed55a896fa0610e25af7844edba461ad043"
+  "integrity_sha256": "78c85ba999abb40b80057ef88df57208900a42a087582fc77c14898f53a9fc35"
 }

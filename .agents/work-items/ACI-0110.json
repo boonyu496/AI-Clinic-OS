@@ -37,6 +37,8 @@
     "services/integration/src/app.display-preferences.test.ts",
     "services/integration/src/server.ts",
     "services/integration/vitest.config.ts",
+    "services/integration/src/testing/vitest-projects.ts",
+    "services/integration/src/testing/vitest-projects.test.ts",
     "docs/05-INTEGRATION-CONTRACT.md",
     ".agents/work-items/**",
     "AI-HANDOFF.md"
@@ -70,12 +72,12 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0110.json",
-    "integrity_sha256": "8ba49d2a138ed5eeb794aadf59a410760cbc825ebc079043a83e0c2fe678f52f"
+    "integrity_sha256": "fc5a873ed0faaf9b611a928ac87e91406fe1f6a4fdad4a8e59cb37bbc2778ef1"
   },
   "approval_principal": "project_owner@ai-clinic-os",
   "implementation_authorized": true,
   "independent_review_required": true,
   "completion_rule": "ACI-0110 and ACI-0111 keep separate fixed commits and conclusions; one batched Manus review is required before owner acceptance or delivery merge",
   "dependencies": ["ACI-0108"],
-  "integrity_sha256": "e5738dc25791bd66c4bd4535c96da584c56af8bd24d4b0246109ef6f502cc288"
+  "integrity_sha256": "33724a35fd63ccdf33984f0952c2934b312b9149d29e094923bde503c851c18b"
 }
