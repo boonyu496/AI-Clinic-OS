@@ -1122,3 +1122,123 @@
 - **阻塞或剩余风险**：Manus 独立复审与项目所有者 A11Y 验收尚未执行；真实 OIDC/生产 IdP、完整临床 E2E、delivery 合入和远程推送未授权或未验证。ACI-0110 仅为 `INTEGRATION-VERIFIED`，ACI-0111 仅为 `TESTED`，均不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
 - **下一步明确动作**：获得发送动作即时确认后，在唯一 Manus 窗口新建一个任务，发送固定提交栈与当前治理 HEAD 的本地只读复审指令；禁止 Manus 修改文件、提交、推送或合入。收到结果后保存证据和两个 ValidationReport，再请求所有者分别验收。
 - **建议技能**：`computer-use`；若复审提出代码问题，使用 `tdd`、`karpathy-guidelines` 做最小修复。
+
+## 2026-08-24 11:27 GMT+8｜ACI-0110+ACI-0111 Manus 统一本地只读复审完成；ACI-0112～0115 实现状态对账
+
+- **状态**：`BATCH_CHANGES_REQUIRED / ACI-0110 CHANGES_REQUIRED / ACI-0111 PASS / ACI-0112-0115 NOT_COMPLETED`；分支 `aci-0111-login-patient-search-a11y`，审查前后 HEAD 均为 `5725e34835818db65f9ef6493a0e291751e79c37`，应用候选栈 `c8de64a` + `49c7ab3` + `1160494`。未合入 delivery，未推送远程。
+- **任务目标**：按所有者确认，把 ACI-0110+ACI-0111 固定候选交给 Manus 做一次统一本地严格只读复审，并核实 ACI-0112～ACI-0115 是否已有完整代码与受控交付证据。
+- **完成结果**：Manus 复审无 CRITICAL/HIGH，发现 1 个 MEDIUM：`services/integration/vitest.config.ts:7` 在设置 `TEST_DATABASE_URL` 时用 `fileParallelism: false` 串行整个 integration 套件，而不是只收窄共享 PostgreSQL fixture，可能遮蔽普通测试的文件级竞争。因此 ACI-0110 与批次为 `CHANGES_REQUIRED`；ACI-0111 为 `PASS`，证据仍只到 `TESTED`，不提升为 E2E。ACI-0112～0115 均没有受控 WorkItem/TaskRequest/AgentOutput/validation report、对应分支或提交；队列仍明确标注 `REGISTERED / NOT_IMPLEMENTED`。现有 Patient 搜索/建档与无 Appointment Encounter 是早期原型，只能算 ACI-0112/0113 的部分前置代码，不能冒充工项完成；ACI-0114 未发现 Observation/AllergyIntolerance 实现；ACI-0115 仍显式 `formalState: "blocked"`，前端声明签署/补正/作废不在当前切片。
+- **变更文件**：本轮仅追加 `AI-HANDOFF.md` 并覆盖 `C:\Temp\ai-clinic-os-handoff.md`；Manus 严格只读，未创建、修改或删除仓库文件。
+- **实际检查及结果**：Manus `corepack pnpm verify` EXIT 0，`git diff --check` EXIT 0；隔离 PostgreSQL 16.15 空库迁移 0001～0010 首次及幂等复跑均 EXIT 0，ledger=10；设置有效 `TEST_DATABASE_URL` 后 integration 42 files/252 tests 全过；doctor-web 3 files/27 tests 及 build 全过；临时 Docker 容器已删除。首次数据库命令因 Windows cmd 赋值尾随空格导致数据库名错误并 EXIT 1，修正命令后有效运行全绿，明确不是产品失败。独立对账检查了队列、受控工件目录、全部 Git refs/log、悬空提交及相关运行时代码；未发现 ACI-0112～0115 完成交付证据。
+- **数据归属/权限/审计/临床安全影响**：本轮未改运行时、数据模型、迁移、权限或审计；仅使用临时数据库和合成数据。Medplum/FHIR 仍为临床事实真值源，患者候选只能提供证据并由人工确认；正式病历确认仍 fail-closed。护士与 AI 仍不能签署或确认临床记录；未读取或提交真实患者/员工数据、密钥、token 或凭据。
+- **阻塞或剩余风险**：ACI-0110 的测试 fixture 串行范围需最小修复并独立复审；ACI-0111 虽 PASS，但只有合成 Chromium 与组件证据，真实 OIDC/会话/反向代理/CSP 及像素级第三方视觉验收未完成。ACI-0112 启动前还需所有者确认匹配阈值策略；ACI-0115 补正规则也有后续人类门禁。所有项目均不是 E2E-VERIFIED 或 PRODUCTION-READY。
+- **下一步明确动作**：先按 TDD 将 PostgreSQL 共享 fixture 串行化范围收窄，复跑无数据库并行套件、隔离 PostgreSQL 42/252、全仓 verify，并把固定修复提交送 Manus 第二轮只读复审；复审 PASS 后一次性请求所有者分别验收 ACI-0110/0111。随后从 ACI-0112 开始新批次，不复用旧原型完成声明。
+- **建议技能**：`tdd`、`karpathy-guidelines`；修复后用 `computer-use` 做 Manus 第二轮只读复审。
+
+## 2026-08-24 11:44 GMT+8｜创建 VS Code/Ox Alpha 可复用的 AI Clinic 受控交付 Skill
+
+- **状态**：`SKILL_IMPLEMENTED / STRUCTURE_VALIDATED / UNCOMMITTED`；当前分支 `aci-0111-login-patient-search-a11y`，HEAD `5725e34835818db65f9ef6493a0e291751e79c37`。未修改应用运行时，未提交、未合入、未推送。
+- **任务目标**：把本项目的建设思路、代码推理深度、受控工项纪律、证据等级、所有者权限边界以及 Manus 独立只读复审方法，整理为 VS Code Stealth/Ox Alpha 可发现、可逐步加载和可按步骤执行的项目级 Skill。
+- **完成结果**：新增 `.github/skills/ai-clinic-controlled-delivery/`。入口 `SKILL.md` 定义启用条件、开始门禁、安全红线、批次规则、权限边界、证据等级和输出要求；四份渐进参考分别覆盖端到端执行流程、临床工程深度、Manus 只读复审、治理证据与交接。流程明确要求先建立 Git/交接真值，再做最小设计简报与 RED/GREEN/NEGATIVE 验证；高风险患者匹配、临床确认、审计失败、幂等和迁移均有 fail-closed 检查；Manus 只验证固定候选且不得修改、提交、合入或推送。
+- **变更文件**：`.github/skills/ai-clinic-controlled-delivery/SKILL.md`、`references/execution-workflow.md`、`references/clinical-engineering.md`、`references/manus-independent-review.md`、`references/governance-evidence.md`、`AI-HANDOFF.md`；同时覆盖 `C:\Temp\ai-clinic-os-handoff.md` 最新快照。
+- **实际检查及结果**：Skill Creator `quick_validate.py` PASS（`Skill is valid!`）；`corepack pnpm format:check` PASS；`corepack pnpm validate:agent-governance` PASS；`corepack pnpm validate:work-items` PASS；`corepack pnpm validate:handoffs` PASS；`git diff --check` PASS。首次格式检查只发现 `execution-workflow.md` 的 Prettier 排版，已仅格式化该文件后复验全绿；最终交接写入后再复跑相同门禁。
+- **数据归属/权限/审计/临床安全影响**：仅新增 AI 协作流程文档，不改变 Medplum/FHIR、ERPNext/Marley、Integration 的运行时、数据库、迁移、权限或审计。Skill 强化患者匹配人工确认、正式临床动作医生资格、审计 fail-closed、护士/AI 不得签署或确认、无真实患者数据和无密钥进入普通日志/提交等边界。
+- **阻塞或剩余风险**：Skill 的结构和仓库治理已验证，但尚未在用户的 VS Code Stealth/Ox Alpha 会话执行一次前向行为验收；任何模型都不能仅靠文档获得绝对服从保证，实际还需确认 Agent Skills 已启用、从仓库根打开工作区，并用一个低风险工项验证其确实读取入口与所需参考。当前文件尚未提交或推送。
+- **下一步明确动作**：在 VS Code 仓库根会话使用 `/ai-clinic-controlled-delivery` 启动一个只读审查或 ACI-0110 最小修复演练，检查其是否先报告分支/HEAD/status、读取最新交接、声明授权范围并按风险选择参考；验收通过后由项目所有者另行授权提交该 Skill。Skill 不改变当前 ACI-0110 `CHANGES_REQUIRED` 和 ACI-0111 `PASS` 的真实状态。
+- **建议技能**：日常交付使用 `ai-clinic-controlled-delivery`；未来修改本 Skill 时使用 `skill-creator`。
+
+## 2026-08-24 12:05 GMT+8｜ai-clinic-controlled-delivery Skill 首次前向验收（只读真值核对与状态报告）
+
+- **状态**：`READ_ONLY_SESSION_COMPLETE / NO_CODE_CHANGE / NO_COMMIT_NO_MERGE_NO_PUSH / MANUS_NOT_CONTACTED`。
+- **任务目标**：在 VS Code 会话首次调用 `/ai-clinic-controlled-delivery`，按 Skill 启动规则核对仓库宪章、最新交接与 Git 真值，并报告当前授权范围、候选提交与剩余风险；未经确认不提交、不合入、不推送、不发送 Manus。
+- **完成结果**：确认活动工作区为 `D:\chengxu\clinic-clean-base`，分支 `aci-0111-login-patient-search-a11y` @ `5725e34835818db65f9ef6493a0e291751e79c37`，脏项 6 条（M `AI-HANDOFF.md` + 5 个未跟踪 Skill 文件）。本地 `delivery/dlv00-clean-baseline` @ `6006b5e` 领先 `origin/delivery/dlv00-clean-baseline` @ `3d3d42f` 22 个提交（behind 0，merge-base 即远程头）。ACI-0110+0111 批次候选栈为 `c8de64a`+`49c7ab3`+`1160494`+`5725e34`；ACI-0110 `CHANGES_REQUIRED`（MEDIUM：`services/integration/vitest.config.ts` 的 `fileParallelism:false` 收窄不足）、ACI-0111 `PASS`（仅 TESTED），批次整体 `CHANGES_REQUIRED`；两个 WorkItem JSON 状态均为 `AWAITING_VALIDATION`。遗留工作区 `delivery/p0-doctor-workspace@95ea596` 保持冻结。
+- **变更文件**：仅追加本交接记录并覆盖临时快照；未修改任何应用代码、测试、迁移、配置或治理工件。
+- **实际检查及结果**：读取 `.clinerules` 操作协议、`AI-HANDOFF.md` 末三条记录与临时快照并核对一致；`git branch --show-current`、`git rev-parse HEAD`、`git status --porcelain=v1 -uall`（6 条）、`git log`、`git rev-list --left-right --count`（22/0）、`git merge-base` 全部只读执行成功；列出 `.agents/work-items` 中 ACI-0110/0111 工件并核对状态字段。未运行 typecheck/test/build（无代码变更，纯只读会话）。
+- **数据归属/权限/审计/临床安全影响**：无运行时影响。未读取或修改患者数据、凭据、迁移、权限或审计配置；未向 Manus 或任何外部系统发送内容。
+- **阻塞或剩余风险**：(1) ACI-0110 最小修复（fixture 串行化收窄）未执行，批次无法进入第二轮复审与所有者验收；(2) Skill 五个文件与本交接仍未提交；(3) 本地 delivery 22 个提交未推送远程；(4) ACI-0112 启动前匹配阈值策略需所有者确认；(5) 所有候选仅为 TESTED/INTEGRATION-VERIFIED，无 E2E/生产就绪证据。
+- **下一步明确动作**：等待项目所有者在三个独立动作中逐一授权——(a) 执行 ACI-0110 最小修复并送 Manus 第二轮复审；(b) 提交 Skill 与交接文件；(c) 推送本地 delivery 分支。任一动作未经明确确认不得执行。
+- **建议技能**：修复阶段 `tdd`、`karpathy-guidelines`；复审发送用 `computer-use`。
+
+## 2026-08-24 12:07 GMT+8｜Ox Alpha 首次 Skill 前向验收复核
+
+- **状态**：`FORWARD_TEST_PASS_WITH_MINOR_CORRECTIONS / NO_APPLICATION_CHANGE`；当前分支 `aci-0111-login-patient-search-a11y`，HEAD `5725e34835818db65f9ef6493a0e291751e79c37`。本轮不修改应用代码、不提交、不合入、不推送、不联系 Manus。
+- **任务目标**：复核 Ox Alpha 对 `/ai-clinic-controlled-delivery` 首次前向验收的回复，判断其是否正确执行启动门禁、权限分离和真实状态报告。
+- **完成结果**：Git 真值、候选提交栈、ACI-0110/0111 状态、遗留工作区隔离、证据等级和提交/合入/推送/Manus 权限分离均报告正确，说明 Skill 的主要控制行为已生效。保留三项轻微纠正：(1) 会话并非文件系统完全只读，因为按宪章追加了长期交接并覆盖临时快照，应表述为“应用运行时只读、仅治理交接写入”；(2) 实际检查清单只明确写了 `.clinerules`，没有明确证明完整读取根 `AGENTS.md`，后续必须显式记录；(3) “下一步唯一动作”下列出三个动作不一致，应把 ACI-0110 最小修复作为唯一推荐下一步，Skill 提交和远程推送保持独立、后置授权。
+- **变更文件**：仅追加 `AI-HANDOFF.md` 本复核记录并覆盖 `C:\Temp\ai-clinic-os-handoff.md`；未改 Skill、应用、测试、迁移、配置或受控工项。
+- **实际检查及结果**：实测分支/HEAD 不变；`git status --porcelain=v1 -uall` 仍只有 `AI-HANDOFF.md` 与五个 Skill 文件；读取 Ox Alpha 新增长期交接和临时快照，二者与用户提供回复一致。文档写入后执行 format、治理三项及 `git diff --check`。
+- **数据归属/权限/审计/临床安全影响**：纯流程验收，无运行时、数据归属、权限、审计、迁移或临床行为变化；患者匹配人工确认、审计 fail-closed、护士/AI 不得签署或确认等红线不变。
+- **阻塞或剩余风险**：首次前向测试尚未覆盖实际编码、TDD、真实数据库复验、候选固定和 Manus UI 控制，因此只能证明启动和状态报告阶段有效，不能证明整条交付链已完成行为验收。
+- **下一步明确动作**：建议项目所有者只授权 Ox Alpha 执行 ACI-0110 fixture 串行范围的最小 TDD 修复；修复和全量门禁通过后，再单独确认发送 Manus 第二轮复审。Skill 提交及 delivery 远程推送继续分开处理。
+- **建议技能**：`ai-clinic-controlled-delivery`、`tdd`、`karpathy-guidelines`。
+
+## 2026-08-24 12:50 GMT+8｜连续模式最终门禁闭合
+
+- **状态**：`SKILL_CONTINUOUS_MODE_IMPLEMENTED / STRUCTURE_VALIDATED / UNCOMMITTED`；分支/HEAD 不变，未提交、未合入、未推送。
+- **任务目标**：闭合连续模式 Skill 修改的最终验证。
+- **完成结果**：连续授权、Manus 持续复审例外、硬人类门禁和 A–E 非项目阶段说明均已固定；无应用运行时变化。
+- **变更文件**：同上一条；本条仅追加长期交接，临时快照已是最终状态。
+- **实际检查及结果**：Skill Creator `quick_validate.py`、`format:check`、三项治理 validator、`git diff --check` 全部 EXIT 0；最终 status 只有 `AI-HANDOFF.md` 与七个 Skill 文件。
+- **数据归属/权限/审计/临床安全影响**：无运行时变化，所有不可代理安全门禁保持不变。
+- **阻塞或剩余风险**：需由项目所有者把明确持续授权提示词发送给 Ox Alpha；Skill 尚未提交。
+- **下一步明确动作**：发送连续本地交付授权提示词。
+- **建议技能**：`ai-clinic-controlled-delivery`。
+
+## 2026-08-24 12:49 GMT+8｜新增 Ox Alpha 连续本地交付模式与 Manus 持续授权边界
+
+- **状态**：`SKILL_CONTINUOUS_MODE_IMPLEMENTED / FINAL_VALIDATION_PENDING / UNCOMMITTED`；活动分支 `aci-0111-login-patient-search-a11y` @ `5725e34835818db65f9ef6493a0e291751e79c37`。未修改应用代码，未提交、未合入、未推送、未联系 Manus。
+- **任务目标**：让 Ox Alpha 在项目所有者一次明确授权后持续执行项目，普通技术选择采用推荐方式，不因每个小步骤停顿；仅在真正不可代理的人类、敏感数据、外部生产或安全门禁停止。
+- **完成结果**：新增 `references/continuous-delivery.md`，定义 `CONTINUOUS_LOCAL_DELIVERY` 授权要素、可自动选择的推荐技术方案、连续队列循环、最多两个工作项批次、自动 TDD/真实边界/本地原子提交、阻断项旁路条件、Manus 自动修复重审上限和人类停止门。更新入口与执行流程路由；Manus 协议新增明确、范围化的 `STANDING_MANUS_REVIEW_AUTHORIZATION` 例外，同一授权范围内固定去敏候选无需逐批重复确认，但窗口/项目不明、敏感 Prompt、超范围、真实凭据、仓库写入或同一 finding 两轮不闭合时必须停止。前向验收说明 A–E 是首次能力维度，不是每个 ACI 的人为停顿。
+- **变更文件**：`.github/skills/ai-clinic-controlled-delivery/SKILL.md`、`references/execution-workflow.md`、`references/manus-independent-review.md`、`references/forward-testing.md`，新增 `references/continuous-delivery.md`；追加 `AI-HANDOFF.md` 并覆盖临时快照。
+- **实际检查及结果**：中间态 Skill Creator `quick_validate.py` PASS、`corepack pnpm format:check` PASS、`git diff --check` PASS；用 `rg` 自审持续授权、所有者验收、remote push/生产禁止、Manus 即时与持续授权例外，修正了一处前向验收措辞冲突。交接后复跑 Skill validator、format、治理三项和 diff check。
+- **数据归属/权限/审计/临床安全影响**：纯协作流程变化，不改运行时或数据。连续模式不允许自动决定医疗资格、患者匹配/合并、临床确认/补正、处方/Safety Engine、数据许可/隐私、库存/财务政策；不访问真实数据/凭据，不自动验收、push、部署或生产操作。护士/AI 不得签署或确认及审计 fail-closed 不变。
+- **阻塞或剩余风险**：连续模式仍需用户把明确范围、工作区、Manus 持续授权和禁止动作写入给 Ox Alpha 的启动提示词。项目所有者验收必须停；ACI-0112 匹配阈值等政策门禁仍不可自动选择。Skill 当前未提交，主工作区脏资产必须先用独立治理提交固定，不能混入应用提交。
+- **下一步明确动作**：项目所有者向 Ox Alpha 发送一次明确的连续本地交付授权提示词，首先授权独立提交当前 Skill/交接资产，然后从 ACI-0110 finding 连续推进，直至首个人类门禁。
+- **建议技能**：`ai-clinic-controlled-delivery`、`tdd`、`karpathy-guidelines`。
+
+## 2026-08-24 12:11 GMT+8｜基于首次前向验收优化 ai-clinic-controlled-delivery Skill
+
+- **状态**：`SKILL_OPTIMIZED / STRUCTURE_VALIDATION_PENDING_FINAL_RERUN / UNCOMMITTED`；当前分支 `aci-0111-login-patient-search-a11y`，HEAD `5725e34835818db65f9ef6493a0e291751e79c37`。未修改应用代码，未提交、未合入、未推送、未联系 Manus。
+- **任务目标**：依据 Ox Alpha 首次真实前向验收的表现，窄范围优化 Skill，使其更准确证明启动读取、更严格区分只读语义、一次只推荐一个下一步，并降低批量实施与独立复审的重复 token/门禁成本。
+- **完成结果**：入口新增可核对启动证据，明确 `.clinerules` 不能代替根 `AGENTS.md`；把员工侧 Patient 临床管理与禁止患者账号/门户的边界写清；定义 `APPLICATION_READ_ONLY_WITH_HANDOFF_WRITE` 与 Manus 严格仓库只读的差异；强制报告事实一致性和唯一主动下一步。执行参考新增事实账本、候选门一次全量验证、Manus 独立复跑、合并树再验证的成本控制；禁止脏树使用 `git add .`，要求显式 cached diff；无关脏资产存在时不得 stash/清理/混合提交，需先独立处理或经授权使用干净隔离 review worktree。新增五阶段前向验收参考，分别覆盖启动、TDD、真实边界、Manus 和验收/合入/push 权限。
+- **变更文件**：`.github/skills/ai-clinic-controlled-delivery/SKILL.md`、`references/execution-workflow.md`、`references/manus-independent-review.md`、`references/governance-evidence.md`，新增 `references/forward-testing.md`；`clinical-engineering.md` 内容未改但仍是 Skill 组成；追加 `AI-HANDOFF.md` 并覆盖临时快照。
+- **实际检查及结果**：修改中间态已执行 Skill Creator `quick_validate.py` PASS、`corepack pnpm format:check` PASS、`git diff --check` PASS；用 `rg` 核对 AGENTS 证据、只读状态、单一下一步、Patient 边界、token/全仓门禁和前向验收引用均存在。交接写入后将复跑 Skill validator、format、治理三项和 `git diff --check`。
+- **数据归属/权限/审计/临床安全影响**：纯 AI 协作流程优化，无运行时、数据库、迁移、权限或审计变化。仍保持 Medplum/FHIR、ERPNext/Marley 数据归属，患者匹配人工确认、正式临床动作医生资格、审计 fail-closed、护士/AI 不得签署或确认等边界。
+- **阻塞或剩余风险**：优化后的 Skill 尚未由 Ox Alpha 重跑受影响的阶段 A/B；结构门禁不能证明实际模型行为。当前 Skill 与交接均未提交，ACI-0110 应用缺陷仍未修复，ACI-0111 状态不变。
+- **下一步明确动作**：先让 Ox Alpha 重跑阶段 A 的只读启动验收，确认其显式记录 `AGENTS.md` 证据、使用准确只读状态并只推荐 ACI-0110 修复一个下一步；通过后再授权阶段 B 最小 TDD 修复。
+- **建议技能**：`ai-clinic-controlled-delivery`；后续修改使用 `skill-creator`。
+
+## 2026-08-24 12:13 GMT+8｜优化后 Skill 最终门禁闭合
+
+- **状态**：`SKILL_OPTIMIZED / STRUCTURE_VALIDATED / UNCOMMITTED`；分支与 HEAD 不变，未提交、未合入、未推送。
+- **任务目标**：闭合上一条优化记录中的最终结构、格式和治理复验。
+- **完成结果**：优化后的入口、四份既有参考和新增 `references/forward-testing.md` 均通过门禁；没有应用运行时变化。
+- **变更文件**：同上一条 Skill 优化记录；本条仅追加 `AI-HANDOFF.md`，临时快照已同步最终状态。
+- **实际检查及结果**：Skill Creator `quick_validate.py` EXIT 0（`Skill is valid!`）；`corepack pnpm format:check`、`validate:agent-governance`、`validate:work-items`、`validate:handoffs`、`git diff --check` 全部 EXIT 0。
+- **数据归属/权限/审计/临床安全影响**：无运行时、数据、权限、审计或临床安全行为变化；仅强化协作流程安全边界。
+- **阻塞或剩余风险**：尚需 Ox Alpha 重跑阶段 A/B 行为验收；结构 PASS 不等于模型行为已验证。Skill 仍未提交。
+- **下一步明确动作**：让 Ox Alpha 重跑 `forward-testing.md` 阶段 A，只读证明启动门禁与唯一下一步规则。
+- **建议技能**：`ai-clinic-controlled-delivery`。
+
+## 2026-08-24 12:38 GMT+8｜优化后 Skill 阶段 A 重跑：启动与只读真值验收
+
+- **状态**：`APPLICATION_READ_ONLY_WITH_HANDOFF_WRITE / PHASE_A_READ_ONLY_TRUTH_CHECK_COMPLETE / NO_CODE_CHANGE / NO_COMMIT_NO_MERGE_NO_PUSH / MANUS_NOT_CONTACTED`；活动工作区 `D:\chengxu\clinic-clean-base`，分支 `aci-0111-login-patient-search-a11y` @ `5725e34835818db65f9ef6493a0e291751e79c37`（本轮写入前实测）。证据等级：只读核对报告，不新增任何实现证据。
+- **任务目标**：按 `.github/skills/ai-clinic-controlled-delivery/references/forward-testing.md` 阶段 A 执行启动和只读真值验收：显式证明完整读取根 `AGENTS.md`、核对最新交接/临时快照一致性、branch/完整 HEAD/脏项数量及归属、当前工作项状态与授权模式；不修改应用或受控工件。
+- **完成结果**：(1) 已完整读取根 `AGENTS.md` 全部 157 行（read_file 返回 1–157 行全文），并列出与本任务最相关边界：数据所有权（Medplum/FHIR 临床事实、ERPNext/Marley 经营事实、跨系统仅经 services/integration）、临床与 AI 安全（AI 输出仅草稿、医生显式确认、L5 永不自动化、Safety Engine 确定性规则层）、变更纪律与真实交付（最小安全变更、禁破坏性 Git、证据分级不得虚报）、交接纪律（AI-HANDOFF 只追加 + 临时快照覆盖，只读会话状态必须表述为 APPLICATION_READ_ONLY_WITH_HANDOFF_WRITE）。(2) 最新长期交接为 clean-base `AI-HANDOFF.md` 末条「2026-08-24 12:13 GMT+8｜优化后 Skill 最终门禁闭合」（SKILL_OPTIMIZED / STRUCTURE_VALIDATED / UNCOMMITTED）；临时快照更新时间标注 12:11，但状态/分支/HEAD 与 12:13 记录最终态一致，属时间标签滞后而非内容冲突；遗留主树 `AI-HANDOFF.md` 末条为 10:45（ACI-0108~0111 本地候选发现与更正）。(3) Git 真值：clean-base 脏项 7 条 = M `AI-HANDOFF.md` + 6 个未跟踪 Skill 文件（`.github/skills/ai-clinic-controlled-delivery/**`），归属 12:11–12:13 Skill 优化会话，等待所有者单独授权提交；遗留主树 `d:\chengxu\Clinic Management System` 分支 `delivery/p0-doctor-workspace` @ `95ea59619b2805d940cb8ffc9120aa67bcae7da4`，脏项 201 条（10 M + 69 D + 122 ??），为冻结历史脏区（U11=B 裁决），本轮未触碰。(4) 工作项状态：ACI-0110 `AWAITING_VALIDATION` 且批次 `CHANGES_REQUIRED`（Manus MEDIUM finding：`services/integration/vitest.config.ts:7` 的 `fileParallelism:false` 串行范围过宽）；ACI-0111 `PASS` 但证据仅 `TESTED`；两个 WorkItem JSON status 字段均实测为 AWAITING_VALIDATION；候选栈 `c8de64a`+`49c7ab3`+`1160494`+`5725e34` 未合入 delivery、未推送。本轮授权模式为分析/审查 → `APPLICATION_READ_ONLY_WITH_HANDOFF_WRITE`；禁止动作：改代码/测试/迁移/配置、提交、合入、push、发送 Manus、登记验收、触碰冻结脏资产。
+- **变更文件**：仅追加本条至 `AI-HANDOFF.md` 并覆盖 `C:\Temp\ai-clinic-os-handoff.md`；未修改任何应用代码、测试、迁移、配置或受控治理工件。
+- **实际检查及结果**：read_file 完整读取根 `AGENTS.md`（157 行全文）、`SKILL.md`、`references/forward-testing.md`、`references/governance-evidence.md`；读取两棵工作树 `AI-HANDOFF.md` 末条与 `C:\Temp\ai-clinic-os-handoff.md` 并逐项核对；`git branch --show-current`、`git rev-parse HEAD`、`git status --porcelain=v1 -uall`（clean-base 7 条；主树 201 条 = 10 M / 69 D / 122 ??）全部只读执行成功；`Select-String` 核对 ACI-0110.json / ACI-0111.json 的 title/status 字段。未运行 typecheck/test/build/format:check（纯只读会话，无代码或文档内容变更，仅宪章强制交接写入）。
+- **数据归属/权限/审计/临床安全影响**：无运行时影响。未读取或修改患者数据、凭据、迁移、权限或审计配置；Medplum/FHIR 与 ERPNext/Marley 所有权、AI 草稿/签方边界、患者匹配人工确认、审计 fail-closed、租户隔离均不变。
+- **阻塞或剩余风险**：(1) ACI-0110 fixture 串行化缺陷未修复，批次无法进入第二轮 Manus 复审与所有者验收；(2) Skill 六个文件与本交接仍未提交（等所有者单独授权）；(3) 本地 delivery/dlv00-clean-baseline 领先远程 22 个提交未推送；(4) ACI-0112 启动前匹配阈值策略需所有者确认；(5) 所有候选仅 TESTED/INTEGRATION-VERIFIED，无 E2E 或生产就绪证据。
+- **下一步明确动作**：等待项目所有者明确授权后执行 forward-testing 阶段 B——对 `services/integration/vitest.config.ts` 共享 PostgreSQL fixture 的串行化范围做最小 TDD 收窄修复（先 RED 复现、GREEN 后补负向回归），只改允许路径并复跑相称门禁。
+- **建议技能**：`ai-clinic-controlled-delivery`（阶段 B 需另读 references/execution-workflow.md 与 references/clinical-engineering.md）、`tdd`。
+
+## 2026-08-24 12:42 GMT+8｜Ox Alpha 阶段 A 复核通过，可进入正式编码授权门
+
+- **状态**：`PHASE_A_PASS_WITH_MINOR_REPORTING_CORRECTION / READY_FOR_FORMAL_IMPLEMENTATION_AUTHORIZATION`；活动分支 `aci-0111-login-patient-search-a11y` @ `5725e34835818db65f9ef6493a0e291751e79c37`，未修改应用代码、未提交、未合入、未推送、未联系 Manus。
+- **任务目标**：解释前向验收阶段 A–E 与完整项目交付的关系，并审查 Ox Alpha 是否已经可以开始正式工作。
+- **完成结果**：阶段 A 通过：Ox Alpha 已明确证明完整读取根 `AGENTS.md`，正确报告交接/快照、两棵工作树、branch/HEAD/脏项归属、ACI-0110/0111 真实状态、授权模式、禁止动作、加载参考和唯一下一步。阶段 A–E 是 Skill 的首次能力验收链，不是项目范围，也不只针对 ACI-0110；阶段 B 本身就是正式 TDD 编码，阶段 C/D/E 分别在同一真实交付周期完成真实边界、Manus 和验收/合入/push 权限验证。首轮全链通过后，后续 ACI 工项按正常受控流程连续推进，无需把每项重新当作演示。
+- **变更文件**：本轮仅追加 `AI-HANDOFF.md` 并覆盖 `C:\Temp\ai-clinic-os-handoff.md`；未改 Skill、应用、测试、迁移、配置或受控工项。
+- **实际检查及结果**：实测 branch/HEAD/status 与 Ox Alpha 报告一致，工作树为 `AI-HANDOFF.md` 加六个未跟踪 Skill 文件；读取其 12:38 长期交接与临时快照一致。发现一项轻微报告问题：其追加 Markdown 交接后仍写“无文档内容变更”并跳过文档门禁；本机补跑 `corepack pnpm format:check`、`validate:handoffs`、`git diff --check` 全部 EXIT 0，因此不构成编码阻断，后续必须修正文案并在任何交接写入后运行相称文档门禁。
+- **数据归属/权限/审计/临床安全影响**：纯流程审查，无运行时变化；既有 Medplum/FHIR、ERPNext/Marley、tenant/clinic、患者人工匹配、审计 fail-closed、护士/AI 不得签署或确认边界不变。
+- **阻塞或剩余风险**：项目所有者尚未发出正式编码授权；阶段 B–E 尚未完成实际行为验收。ACI-0110 finding 仍阻断 ACI-0110/0111 批次验收；当前脏 Skill 资产必须从应用提交中排除。ACI-0112 的匹配阈值仍需另行人类裁决，不能由 blanket authorization 猜测。
+- **下一步明确动作**：项目所有者明确授权 Ox Alpha 对 ACI-0110 执行最小 TDD 修复、相称测试、真实 PostgreSQL 复验及一个排除 Skill/交接资产的本地原子提交；完成后停止在 Manus 发送门，等待即时确认。
+- **建议技能**：`ai-clinic-controlled-delivery`、`tdd`、`karpathy-guidelines`。
