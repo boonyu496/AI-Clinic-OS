@@ -51,3 +51,5 @@
 > > | ACI-0111 | DONE | 批次 Manus 复审 PASS（证据上限 TESTED）、所有者验收完成（2026-08-24）；真实浏览器 E2E 后置。 |
 >
 > > | ACI-0112 | AWAITING_VALIDATION | 早期患者原型垂直切片候选 b63fee2 已固定（route 层定向测试 9 用例全绿）；等待 Manus 复审与真实 Medplum 合成环境联调授权。 |
+>
+> > | ACI-0113 | AWAITING_VALIDATION | Quick Visit 一键建 Encounter 候选 b6460f3 已固定（route 层定向测试 7 用例全绿，含幂等重放）；Manus 只读复审完成（无安全红线违反；建议补幂等重放用例已补齐）；等待所有者验收与真实 Medplum 合成环境联调授权。 |

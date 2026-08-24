@@ -141,6 +141,44 @@ describe("encounter routes (Quick Visit one-click creation, ACI-0113)", () => {
     expect(gateway.startEncounter).not.toHaveBeenCalled();
   });
 
+  it("replays the same encounter for a repeated Quick Visit with the same idempotency key", async () => {
+    const gateway = gatewayStub();
+    const app = buildApp({
+      clinicalGateway: gateway,
+      principalResolver: resolverFor(),
+    });
+    const first = await app.inject({
+      method: "POST",
+      url: "/v1/encounters",
+      headers: { ...headers, "idempotency-key": "encounter-replay-1" },
+      payload: { patientId: "patient-1" },
+    });
+    const second = await app.inject({
+      method: "POST",
+      url: "/v1/encounters",
+      headers: { ...headers, "idempotency-key": "encounter-replay-1" },
+      payload: { patientId: "patient-1" },
+    });
+
+    expect(first.statusCode).toBe(200);
+    expect(second.statusCode).toBe(200);
+    expect(first.json().data.encounter.id).toBe("encounter-1");
+    expect(second.json().data.encounter.id).toBe("encounter-1");
+    expect(gateway.startEncounter).toHaveBeenCalledTimes(2);
+    expect(gateway.startEncounter).toHaveBeenNthCalledWith(
+      1,
+      { tenantId: "tenant-a", clinicId: "clinic-a" },
+      "patient-1",
+      "encounter-replay-1",
+    );
+    expect(gateway.startEncounter).toHaveBeenNthCalledWith(
+      2,
+      { tenantId: "tenant-a", clinicId: "clinic-a" },
+      "patient-1",
+      "encounter-replay-1",
+    );
+  });
+
   it("denies a cross-tenant clinician with 403 without calling the gateway", async () => {
     const gateway = gatewayStub();
     const app = buildApp({
