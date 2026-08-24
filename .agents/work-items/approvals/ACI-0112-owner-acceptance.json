@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0112",
+  "scope": "ACI-0112 early patient prototype vertical slice owner acceptance on local branch; push/merge NOT included",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-08-24",
+  "reviewed_commits": [
+    {
+      "work_item_id": "ACI-0112",
+      "commit": "b63fee2714d7a893888f2a3369dc61be1efdd03e",
+      "evidence_level": "TESTED"
+    }
+  ],
+  "verification_summary": {
+    "gates_exit_zero": [
+      "corepack pnpm format:check",
+      "corepack pnpm lint",
+      "corepack pnpm typecheck"
+    ],
+    "validators_pass": [
+      "validate:work-items",
+      "validate:agent-governance",
+      "validate:handoffs"
+    ],
+    "independent_review": "VR-0112 CONDITIONAL_PASS by manus.independent-review (validation-reports/ACI-0112-validation.json)",
+    "test_evidence": "patients.test.ts 9/9 PASS; integration no-database suite 42 files / 251 tests PASS (13 skipped = expected PostgreSQL)"
+  },
+  "decision": "ACCEPTED_LOCAL_BRANCH_ONLY",
+  "owner_ruling_quote": "以下几项都没有做是否可以签字验收？如果可以就进入下一步，验收。",
+  "accepted_deferred_items": [
+    "Synthetic Medplum search -> human confirm -> register -> encounter end-to-end integration run remains unverified (INTEGRATION-VERIFIED gap)",
+    "Same-idempotency-key repeat execution assertion not yet demonstrated end to end",
+    "POST register and Quick Visit fail-closed contract matrix not explicitly covered (shared dependency resolution/authorization functions only)",
+    "Root workspace full test/typecheck final exit code not captured by reviewer"
+  ],
+  "boundaries": [
+    "Remote push and delivery merge remain unauthorized and require a separate explicit owner authorization",
+    "Patient candidates always require human confirmation; no automatic matching/merge/confirmation is authorized",
+    "Evidence level stays TESTED until synthetic Medplum integration evidence lands"
+  ],
+  "integrity_sha256": "4ad744343b401f825a71e9462b254a48fc694f641e1dc2ec9096bd28d2116f95"
+}

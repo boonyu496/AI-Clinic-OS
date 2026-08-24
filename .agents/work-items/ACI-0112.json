@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0112",
   "title": "ACI-0112 Early Patient prototype vertical slice",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "DONE",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -68,5 +68,5 @@
   "independent_review_required": true,
   "completion_rule": "Fixed ACI-0112 commits receive independent Manus review; final acceptance and delivery merge require project-owner signoff",
   "dependencies": ["ACI-0108", "ACI-0111"],
-  "integrity_sha256": "297219184e7e800463016cb16f0d61e84869253fc2a1ba72d2cb77d1a8dcdd8d"
+  "integrity_sha256": "9ac91ca27bb36404c214f87331fd7045a477e0ebb1cfd858ee110bb83138efe5"
 }
