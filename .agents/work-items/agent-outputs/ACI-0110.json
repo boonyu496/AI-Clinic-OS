@@ -30,7 +30,7 @@
     {
       "kind": "contract",
       "uri": "repo://.agents/work-items/task-requests/ACI-0110.json",
-      "integrity_sha256": "a27f770fb98497c4986d1631d0994073363c24ef0706f6ff472d46df7b45de07",
+      "integrity_sha256": "31e7f665c5c321d320e797cdbb71f6f0dbb5ca34638ab2897d9d13d8ac304469",
       "classification": "NO_PATIENT_DATA"
     },
     {
@@ -129,5 +129,5 @@
     "approval_principal_ref": "construction://principals/project_owner@ai-clinic-os",
     "separation_status": "DESIGN_SEPARATED"
   },
-  "integrity_sha256": "78c85ba999abb40b80057ef88df57208900a42a087582fc77c14898f53a9fc35"
+  "integrity_sha256": "79cad30cb17ccc1e05f412edf072858a662ac1763cb8537ac3b72c624c4c3f21"
 }

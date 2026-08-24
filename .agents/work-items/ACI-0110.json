@@ -64,7 +64,7 @@
   "validation_principal": "manus.independent-review",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0110.json",
-    "integrity_sha256": "a27f770fb98497c4986d1631d0994073363c24ef0706f6ff472d46df7b45de07"
+    "integrity_sha256": "31e7f665c5c321d320e797cdbb71f6f0dbb5ca34638ab2897d9d13d8ac304469"
   },
   "human_gate_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0110-font-scale-values.json",
@@ -72,12 +72,12 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0110.json",
-    "integrity_sha256": "fc5a873ed0faaf9b611a928ac87e91406fe1f6a4fdad4a8e59cb37bbc2778ef1"
+    "integrity_sha256": "79cad30cb17ccc1e05f412edf072858a662ac1763cb8537ac3b72c624c4c3f21"
   },
   "approval_principal": "project_owner@ai-clinic-os",
   "implementation_authorized": true,
   "independent_review_required": true,
   "completion_rule": "ACI-0110 and ACI-0111 keep separate fixed commits and conclusions; one batched Manus review is required before owner acceptance or delivery merge",
   "dependencies": ["ACI-0108"],
-  "integrity_sha256": "33724a35fd63ccdf33984f0952c2934b312b9149d29e094923bde503c851c18b"
+  "integrity_sha256": "695672f6f3a8ea309fb2868a593aff8c42ccb69c281602129d21a163dcb6cb80"
 }

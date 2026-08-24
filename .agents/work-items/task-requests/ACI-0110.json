@@ -85,6 +85,9 @@
     "services/integration/src/domain/authorization.test.ts",
     "services/integration/src/app.ts",
     "services/integration/src/app.display-preferences.test.ts",
+    "services/integration/vitest.config.ts",
+    "services/integration/src/testing/vitest-projects.ts",
+    "services/integration/src/testing/vitest-projects.test.ts",
     "services/integration/src/server.ts",
     "docs/05-INTEGRATION-CONTRACT.md",
     ".agents/work-items/**",
@@ -130,5 +133,5 @@
     "All targeted tests and applicable format, lint, typecheck, build and governance gates pass"
   ],
   "fallback": "If the preference cannot be safely resolved or persisted, return the STANDARD profile for reads and a visible typed error for writes; never accept arbitrary CSS or use browser storage as the authoritative fallback.",
-  "integrity_sha256": "457edb510437219470748cdd8a1d7aeb0d3949d5ee6f379e8fc3cd1e6e7b78e1"
+  "integrity_sha256": "31e7f665c5c321d320e797cdbb71f6f0dbb5ca34638ab2897d9d13d8ac304469"
 }
