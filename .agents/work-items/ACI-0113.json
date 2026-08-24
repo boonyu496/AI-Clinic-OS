@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0113",
   "title": "ACI-0113 Quick Visit one-click Encounter (no Appointment prerequisite)",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "DONE",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -53,12 +53,12 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0113.json",
-    "integrity_sha256": "38e2540b2a6e199217b6ee7f76ba4a8b439f0e6a3912c52a2d9447bdeb2693ed"
+    "integrity_sha256": "0e51c1d8ecefc421adda16bc36c64a28b49ddf943212a81bb98a90bf4862f5ae"
   },
   "approval_principal": "project_owner@ai-clinic-os",
   "implementation_authorized": true,
   "independent_review_required": true,
   "completion_rule": "Fixed ACI-0113 commits receive independent Manus review; final acceptance and delivery merge require project-owner signoff",
   "dependencies": ["ACI-0112"],
-  "integrity_sha256": "60125c3838d6063f90447763787ab12b660734b7ea0170dafc2be632f9feb470"
+  "integrity_sha256": "3011655a61651cfca44c568696b432d7e534c495c46c4f5d8717cddab66c1704"
 }

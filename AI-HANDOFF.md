@@ -1504,3 +1504,17 @@
 - **阻塞或剩余风险**：所有者验收未完成；远程推送与 delivery 合入未授权；INTEGRATION-VERIFIED 及以上证据等级尚无支撑。
 - **下一步明确动作**：所有者验收 ACI-0113 → 决定是否授权真实合成 Medplum 联调与推送/合入。
 - **建议技能**：ai-clinic-controlled-delivery（阶段 C：验收闭环与授权决策）。
+
+---
+
+# 交接记录 — ACI-0113 所有者验收完成（2026-08-24 GMT+8）
+
+- **更新时间与状态**：2026-08-24 20:26 GMT+8；ACI-0113 状态 DONE（ACCEPTED_LOCAL_BRANCH_ONLY）。
+- **任务目标**：按所有者指示（「如果已经达到验收标准就开始验收」）执行验收闭环。
+- **完成结果**：5 条 acceptance_criteria 全部有证据满足（免预约 Quick Visit 创建、未配置平台 503 fail-closed、跨租户拒绝、缺 patientId 400 不调网关、定向测试/lint/typecheck/治理门禁全 PASS）；Manus 复审无红线违反且阻断项已修复。生成 approvals/ACI-0113-owner-acceptance.json（a1d117c39faa347dc755bbcff8e5f7a2f6485d04b9741213f2c6627d28338d0d）；ACI-0113.json 与 agent-outputs/ACI-0113.json 状态转 DONE 并重算哈希链（wi=3011655a61651cfca44c568696b432d7e534c495c46c4f5d8717cddab66c1704，ao=0e51c1d8ecefc421adda16bc36c64a28b49ddf943212a81bb98a90bf4862f5ae）；HANDOFF-INDEX 行转 DONE。
+- **变更文件**：approvals/ACI-0113-owner-acceptance.json（新增）；ACI-0113.json；agent-outputs/ACI-0113.json；handoffs/HANDOFF-INDEX.md；handoffs/ACI-0113.md；AI-HANDOFF.md（本条）。
+- **实际执行的检查及结果**：验收前证据——encounters.test.ts 7/7 PASS、unit 全量 43 文件/258 用例 PASS、lint PASS、typecheck PASS、format:check/validate:work-items/validate:handoffs PASS。验收后复跑门禁见下一条记录。
+- **数据归属/权限/审计/临床安全影响**：无应用代码变更；Encounter 创建仍须医生显式动作；Medplum/FHIR 唯一源不变；仅合成数据。
+- **阻塞或剩余风险**：真实 Medplum 合成环境联调未做（INTEGRATION-VERIFIED 缺口）；远程推送与 delivery 合入未授权；证据等级保持 TESTED。
+- **下一步明确动作**：所有者决定是否授权真实合成 Medplum 联调与推送/合入；发布前统一跑 corepack pnpm verify。
+- **建议技能**：ai-clinic-controlled-delivery（阶段 C 后续：联调授权决策或下一工作项登记）。
