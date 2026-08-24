@@ -1,0 +1,106 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "2cd0df73-ffa3-4a8e-b6ed-8dea88f61ece",
+  "work_item_id": "ACI-0113",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-core",
+  "correlation_id": "7785bc25-1e4d-4d1c-a6aa-0a7d948057a1",
+  "causation_id": "9c010497-814b-4bb3-9ce6-beba1f29ed72",
+  "risk_level": "HIGH",
+  "classification": "SYNTHETIC_DATA_ONLY",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "evidence": [
+    {
+      "kind": "dependency",
+      "uri": "repo://.agents/work-items/ACI-0112.json",
+      "integrity_sha256": "",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0112 DONE: patient search/confirm/register/encounter routes with fail-closed behavior and targeted tests."
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md#ACI-0113",
+      "integrity_sha256": "",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Queue row: Quick Visit one-click Encounter creation without Appointment prerequisite; allowed paths routes/encounters*, ports/clinical-gateway.ts."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_IMPLEMENTATION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate": "OWNER_IMPLEMENTATION_APPROVAL",
+        "status": "PENDING"
+      },
+      {
+        "gate": "INDEPENDENT_REVIEW_AND_OWNER_SIGNOFF",
+        "status": "PENDING"
+      }
+    ]
+  },
+  "objective": "Make Quick Visit one-click Encounter creation fully functional without any Appointment prerequisite: a qualified clinician selects or confirms a patient and creates an ambulatory Encounter in one interaction; unconfigured Medplum stays fail-closed; tenant/clinic scoping and server authorization enforced on every path.",
+  "non_goals": [
+    "Do not require or create Appointments for Quick Visit Encounters",
+    "Do not auto-confirm patients or auto-create Encounters without an explicit clinician action",
+    "Do not add appointment administration, scheduling UI, payments or exports",
+    "Do not weaken tenant/clinic scoping, server authorization or audit",
+    "Do not commit real patient identity data or secrets"
+  ],
+  "allowed_paths": [
+    "services/integration/src/routes/encounters.ts",
+    "services/integration/src/routes/encounters.test.ts",
+    "services/integration/src/ports/clinical-gateway.ts",
+    "services/integration/src/adapters/medplum/**",
+    "services/integration/src/server.ts",
+    ".agents/work-items/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Create Encounters without server-side principal resolution and tenant/clinic authorization",
+    "Bypass the human confirmation requirement carried by patient candidates",
+    "Persist tokens or patient data in browser storage",
+    "Push, merge or claim production readiness"
+  ],
+  "inputs": [
+    {
+      "kind": "contract",
+      "uri": "repo://docs/03-FHIR-DATA-MODEL.md",
+      "integrity_sha256": "",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test_plan",
+      "uri": "repo://docs/16-TEST-STRATEGY.md",
+      "integrity_sha256": "",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "Encounter creation route usable in one clinician interaction from confirmed patient context",
+    "No Appointment prerequisite anywhere on the Quick Visit path",
+    "Fail-closed 503 preserved when Medplum is unconfigured",
+    "Cross-tenant/clinic denial enforced server-side",
+    "Targeted tests and governance gates green"
+  ],
+  "acceptance_criteria": [
+    "A qualified clinician can create a Quick Visit Encounter from a confirmed patient without any Appointment record",
+    "Unconfigured platform returns stable 503 fail-closed errors",
+    "Cross-tenant/clinic access is denied server-side",
+    "Missing or invalid patientId returns 400 without calling the gateway",
+    "Targeted tests, lint, typecheck and governance gates pass"
+  ],
+  "fallback": "If the Medplum environment is unavailable, keep encounter creation behind explicit degraded states; never fabricate clinical records.",
+  "integrity_sha256": "e18e12b287ab51e93268924e9351a9e177ea8cc3dc2fbfe5fffc791984d90866"
+}
