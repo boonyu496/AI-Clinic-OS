@@ -1379,3 +1379,97 @@
 - **阻塞或剩余风险**：无阻断。真实浏览器 E2E（ACI-0111）、远程推送、delivery 合入均未授权。
 - **下一步明确动作**：交付计划 W4-6 CLIN-01 第一个子工作项（患者搜索/Quick Visit 垂直切片）需先起草 ACI-0112 TaskRequest 并获所有者批准门禁后方可实施；或由所有者另行授权 push/merge。
 - **建议技能**：continuous-delivery、governance-evidence、manus-independent-review（手册 c:/Temp/aci0110_manus_control_playbook.md）。
+
+
+---
+
+## 交接记录 — ACI-0112 早期患者原型垂直切片（AWAITING_VALIDATION）
+
+- **更新时间与状态**：2026-08-24 18:30 GMT+8；ACI-0112 状态 AWAITING_VALIDATION，固定候选 b63fee2，治理 HEAD 36f8a37，分支 aci-0111-login-patient-search-a11y。
+- **任务目标**：在所有者批准范围内实施早期患者原型垂直切片的缺口修复（route 层定向测试），不越权扩展。
+- **完成结果**：
+  - 治理工件四件套创建并过门禁（de52194/615f06c）；
+  - 盘点确认 patients 路由/Medplum gateway/doctor-web UI 已存在，唯一缺口为 route 层定向测试缺失；
+  - 新增 services/integration/src/routes/patients.test.ts（9 用例）：平台/身份未配置 503 fail-closed、候选必须人工确认且带匹配证据、跨租户服务端 403、建档强制幂等键并转发、非法载荷 400、Quick Visit Encounter 无需预约、Encounter 缺 patientId 400（b63fee2）；
+  - 工单转 AWAITING_VALIDATION，handoff md 与索引更新（36f8a37）。
+- **变更文件**：services/integration/src/routes/patients.test.ts（新增）；.agents/work-items/{ACI-0112.json, agent-outputs/ACI-0112.json, handoffs/ACI-0112.md, handoffs/HANDOFF-INDEX.md}。
+- **实际执行的检查及结果**：定向 vitest 9/9 绿；无库套件 42 文件/251 用例绿（13 跳过=预期 PostgreSQL）；lint/typecheck/format:check/validate:work-items/validate:agent-governance/validate:handoffs 全 PASS；git diff --check 干净。未运行：真实 Medplum 集成联调（无授权环境）、浏览器 E2E（后置）、PostgreSQL 库套件（需库环境）。
+- **数据归属/权限/审计/临床安全影响**：仅测试代码与治理工件，无生产行为变更；患者候选 requiresHumanConfirmation=true 契约被测试锁定；跨租户拒绝与 fail-closed 被测试锁定；无迁移、无密钥、无真实患者数据。
+- **阻塞或剩余风险**：Manus 独立复审与所有者验收未做；真实合成 Medplum 环境 INTEGRATION-VERIFIED 证据缺失；远程推送/delivery 合入未授权。
+- **下一步明确动作**：将候选 b63fee2 与治理 HEAD 提交 Manus 只读复审；复审通过后所有者验收；真实 Medplum 合成环境联调需所有者另行提供环境授权。
+- **建议技能**：ai-clinic-controlled-delivery（阶段 B 复审协调）。
+
+
+---
+
+## 交接记录 — ACI-0112 Manus 独立复审完成（CONDITIONAL_PASS）
+
+- **更新时间与状态**：2026-08-24 19:04 GMT+8；ACI-0112 保持 AWAITING_VALIDATION（待所有者验收）；治理 HEAD 8fe3aa2，分支 aci-0111-login-patient-search-a11y。
+- **任务目标**：将固定候选 b63fee2 与治理材料提交 manus.independent-review 只读复审并回填结果。
+- **完成结果**：
+  - 复审请求 evidence/ACI-0112-review-request.md 创建并提交（a9e705f）；
+  - 经 Manus UI 自动化发送复审任务，Manus 已产出 validation-reports/ACI-0112-validation.json（VR-0112）；
+  - 复审结论 CONDITIONAL_PASS：候选 diff 无越权扩展、patients.test.ts 9/9 与 Medplum gateway 单测 PASS、lint/typecheck/format/governance 全 PASS；
+  - 4 条 unverified items：合成 Medplum search→人工确认→建档→Encounter 端到端联调缺失；同幂等键重复执行断言缺失；POST 建档/Quick Visit 的 fail-closed 契约矩阵未显式覆盖；根工作区全量 test/typecheck 未获最终退出码；
+  - handoffs/ACI-0112.md 回填复审结论，报告与 handoff 提交为 8fe3aa2。
+- **变更文件**：.agents/work-items/{validation-reports/ACI-0112-validation.json, handoffs/ACI-0112.md, evidence/ACI-0112-review-request.md}。
+- **实际执行的检查及结果**：format:check PASS、validate:handoffs PASS（HANDOFF_CONTINUITY=PASS, tasks=12）。未运行：应用代码门禁（本轮无代码变更）。
+- **数据归属/权限/审计/临床安全影响**：仅治理工件；无生产行为变更、无迁移、无密钥、无真实患者数据。复审确认无越权范围扩展。
+- **阻塞或剩余风险**：所有者验收未做；4 条 unverified items 未闭合；远程推送/delivery 合入未授权。
+- **下一步明确动作**：project_owner 对 ACI-0112 做验收签字；如接受 CONDITIONAL_PASS 的条件，可授权真实合成 Medplum 环境联调以闭合 INTEGRATION-VERIFIED 缺口。
+- **建议技能**：ai-clinic-controlled-delivery（阶段 C 所有者验收协调）。
+
+
+---
+
+## 交接记录 — ACI-0112 所有者验收完成（DONE）
+
+- **更新时间与状态**：2026-08-24 19:16 GMT+8；ACI-0112 状态 DONE；治理 HEAD 9b4ed86，分支 aci-0111-login-patient-search-a11y。
+- **任务目标**：按所有者指示执行 ACI-0112 验收签字并闭环工单。
+- **完成结果**：
+  - 所有者裁决：确认 4 条 unverified items 不阻塞验收、转为后置项，授权进入验收（原话已记录于 owner_ruling_quote）；
+  - 创建 approvals/ACI-0112-owner-acceptance.json：decision=ACCEPTED_LOCAL_BRANCH_ONLY（push/merge 明确不在本次授权内）；
+  - ACI-0112.json status → DONE 并重算 integrity hash；
+  - handoffs/ACI-0112.md 回填验收记录；提交为 9b4ed86。
+- **变更文件**：.agents/work-items/{approvals/ACI-0112-owner-acceptance.json, ACI-0112.json, handoffs/ACI-0112.md}。
+- **实际执行的检查及结果**：format:check PASS、validate:work-items PASS、validate:handoffs PASS（HANDOFF_CONTINUITY=PASS, tasks=12）。未运行：应用代码门禁（本轮无代码变更）。
+- **数据归属/权限/审计/临床安全影响**：仅治理工件；无生产行为变更、无迁移、无密钥、无真实患者数据。
+- **阻塞或剩余风险**：证据等级止于 TESTED；合成 Medplum 端到端联调缺口被接受为后置项；远程推送/delivery 合入仍未授权。
+- **下一步明确动作**：如需合入 delivery 或推送远程，须所有者另行明确授权；如需闭合 INTEGRATION-VERIFIED 缺口，须所有者提供 MEDPLUM_* 合成环境授权。
+- **流程改进要求（所有者指示）**：后续操作 Manus UI 前必须先截图分析再行动，不得盲猜控件位置。
+- **建议技能**：ai-clinic-controlled-delivery（下一工单启动时使用）。
+
+
+---
+
+## 交接记录 — ACI-0113 TaskRequest 登记完成（待所有者批准实施）
+
+- **更新时间与状态**：2026-08-24 19:32 GMT+8；ACI-0113 状态 REGISTERED / AWAITING_OWNER_APPROVAL；治理 HEAD e89a0d9，分支 aci-0111-login-patient-search-a11y。
+- **任务目标**：按所有者"继续"指示推进队列下一项 ACI-0113（Quick Visit 一键建 Encounter，无 Appointment 强制）。
+- **完成结果**：
+  - 从 DLV00-SUB-WORK-ITEM-QUEUE.md 定位 ACI-0113 定义；依赖 ACI-0112 已 DONE 满足；
+  - 创建 task-requests/ACI-0113.json（schema 2.0.0、UUID/correlation_id 填充、integrity hash 计算），提交为 e89a0d9；
+  - 门禁：format:check PASS、validate:work-items PASS（CONSTRUCTION_WORK_ITEMS=PASS）。
+- **变更文件**：.agents/work-items/task-requests/ACI-0113.json。
+- **实际执行的检查及结果**：format:check PASS、validate:work-items PASS。未运行：应用代码门禁（本轮无代码变更）。
+- **数据归属/权限/审计/临床安全影响**：仅治理工件；TaskRequest 明确禁止自动确认患者/自动建 Encounter、禁止削弱租户隔离与授权；无生产行为变更。
+- **阻塞或剩余风险**：ACI-0113 实施需所有者批准（OWNER_IMPLEMENTATION_APPROVAL gate PENDING）；push/delivery 合入仍未授权。
+- **下一步明确动作**：project_owner 批准 ACI-0113 实施后，创建工单四件套并开始最小垂直切片实现。
+- **建议技能**：ai-clinic-controlled-delivery。
+
+---
+
+# 交接记录 — ACI-0113 实施完成并送审（2026-08-24 GMT+8）
+
+- **更新时间与状态**：2026-08-24 19:56 GMT+8；ACI-0113 状态 AWAITING_VALIDATION（已发送 Manus 只读复审，复审进行中）。
+- **任务目标**：Quick Visit 一键建 Encounter（无 Appointment 强制）——登记 TaskRequest、补齐独立定向契约测试、生成治理四件套、发送独立复审。
+- **完成结果**：
+  - TaskRequest 登记 e89a0d9；应用候选 b6460f3 新增 services/integration/src/routes/encounters.test.ts（6 用例：平台未配置 503 / 身份未配置 503 / 免预约一键建 Encounter 且幂等键转发 / 缺 patientId 400 不调网关 / 缺幂等键 400 不调网关 / 跨租户 403 不调网关）。
+  - 治理材料 approvals/ACI-0113-owner-approval.json、ACI-0113.json、agent-outputs/ACI-0113.json、handoffs/ACI-0113.md 提交 72747e3；复审请求 evidence/ACI-0113-review-request.md 提交 544820e。
+  - 已通过 UIA 将复审请求发送至 Manus 只读复审会话（窗口 198376），Manus 已确认接收并开始核验。
+- **变更文件**：services/integration/src/routes/encounters.test.ts（新增）；.agents/work-items/{task-requests,approvals,agent-outputs,handoffs,evidence}/ACI-0113*（新增）；AI-HANDOFF.md（本条）。
+- **实际执行的检查及结果**：定向 vitest encounters.test.ts 6/6 PASS；format:check PASS；validate:work-items PASS。未运行：全量无库套件与 lint/typecheck（本轮仅新增测试文件，建议复审侧补跑）、真实 Medplum 集成联调（无授权环境）、PostgreSQL 库套件（需库环境）。
+- **数据归属/权限/审计/临床安全影响**：Medplum/FHIR 仍为临床事实唯一源；Encounter 创建仅经服务端依赖解析→身份→授权→校验→gateway 链路，无预约直建不绕过授权；测试仅合成数据，无真实患者身份或密钥；无迁移与 API 契约变更。
+- **阻塞或剩余风险**：Manus 复审与所有者验收未完成；远程推送与 delivery 合入未授权；INTEGRATION-VERIFIED 及以上证据等级尚无支撑。
+- **下一步明确动作**：等待 Manus 复审结论 → 回填证据 → 所有者验收（approvals/ACI-0113-owner-acceptance.json）→ 由所有者决定是否授权推送/合入。
+- **建议技能**：ai-clinic-controlled-delivery（阶段 B/C：复审回填与验收闭环）。
