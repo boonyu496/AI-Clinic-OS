@@ -1,0 +1,107 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-0112",
+  "work_item_id": "ACI-0112",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex.primary",
+  "validation_principal": "manus.independent-review",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "app b63fee2714d7a893888f2a3369dc61be1efdd03e; governance de52194..a9e705f0f5c59bd9cae249cc5364b01c82795c05; HEAD a9e705f0f5c59bd9cae249cc5364b01c82795c05",
+  "commands": [
+    "git diff --check b63fee2^ b63fee2; git diff --check de52194 a9e705f",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/routes/patients.test.ts",
+    "corepack pnpm --filter @ai-clinic/integration test",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/adapters/medplum/medplum-clinical-gateway.test.ts --reporter=verbose",
+    "corepack pnpm lint; corepack pnpm --filter @ai-clinic/integration typecheck; corepack pnpm format:check",
+    "corepack pnpm validate:work-items && corepack pnpm validate:agent-governance && corepack pnpm validate:handoffs"
+  ],
+  "results": [
+    {
+      "command": "candidate diff checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0112-review-request.md",
+        "integrity_sha256": "22faac750a02058ab79f200684d86b31b75d34b406513661fc7150c79b4dd115"
+      }
+    },
+    {
+      "command": "patients.test.ts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/routes/patients.test.ts",
+        "integrity_sha256": "edb4c6486e0357476d17d7afb5a60f5674e0bd46229fa0b3ab27a888da456388"
+      }
+    },
+    {
+      "command": "integration no-database suite",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0112.json",
+        "integrity_sha256": "afd373e8d8c87cbd25e148aa6beac39c844096fd4c227105e6ae1b8f756b7cd5"
+      }
+    },
+    {
+      "command": "medplum gateway unit suite",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/routes/patients.test.ts",
+        "integrity_sha256": "edb4c6486e0357476d17d7afb5a60f5674e0bd46229fa0b3ab27a888da456388"
+      }
+    },
+    {
+      "command": "lint, integration typecheck, format check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0112-review-request.md",
+        "integrity_sha256": "22faac750a02058ab79f200684d86b31b75d34b406513661fc7150c79b4dd115"
+      }
+    },
+    {
+      "command": "work-item, governance, handoff validation",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/ACI-0112.json",
+        "integrity_sha256": "89738b844e9bdb9e4170636f3c1ef063d2b73ba53b7ae2371aaa20d9bb199a53"
+      }
+    }
+  ],
+  "coverage": [
+    "b63fee2 仅新增患者路由测试；de52194..a9e705f 仅更新工单、代理输出、复审请求和交接材料。未发现生产代码、依赖、权限策略或数据模型的越权扩展；两段 diff --check 均通过。",
+    "定吅路由测试 9/9 PASS：503 fail-closed、候选和响应均 requiresHumanConfirmation=true、matchedBy、跨租户 403、建档幂等键必填并转发、非法载荷和缺失 patientId 400 且不调用网关、Quick Visit 不依赖预约。",
+    "路由统一先解析 tenant/clinic、验证依赖和服务端授权；Medplum 网关以范f围标记的患者搜索、候选人工确认映射、条件患者创建的哈希幂等标签、跨诊所患者不能建 Encounter，以及经范围校验后的 ambulatory Encounter 创建。",
+    "MedplumClinicalGateway 单测 9/9 PASS，覆盖范围标记的患者搜索、候选人工确认映射、条件患者创建的哈希幂等标签、跨诊所患者不能建 Encounter，以及经范围校验后的 ambulatory Encounter 创建。",
+    "集成服务无数据库套件 42 files/251 tests PASS，2 files/13 tests skipped；lint、集成服务 typecheck、format:check、validate:work-items、validate:agent-governance、validate:handoffs 均 PASS。"
+  ],
+  "unverified_items": [
+    "尚无未授权玿堠颒莡飍的合成 Medplum 的 search -> human confirm -> register -> encounter 联認。",
+    "未以同一幂等键重复执行并断言返回相同 Patient/Encounter 标识；当前仅证阮覫键颂路由转发，送字送ij条件创建使用哈希标签。",
+    "两个未配置 503 测试都走 GET 搜索，跨租户 403 也仅覆盖搜索；POST 建档和 Quick Visit 虽共用依赖解析/授权函数，仍缺显式契约矩阵。",
+    "根 pnpm test、根 pnpm typecheck 在集成服务阶段通过后超过两分钟无进度，未获最终根工作区退出码；PostgreSQL 库套件和浏览器 E2E 未运行。"
+  ],
+  "conclusion": "CONDITIONAL_PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/ACI-0112.json",
+      "integrity_sha256": "89738b844e9bdb9e4170636f3c1ef063d2b73ba53b7ae2371aaa20d9bb199a53"
+    },
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0112.json",
+      "integrity_sha256": "afd373e8d8c87cbd25e148aa6beac39c844096fd4c227105e6ae1b8f756b7cd5"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0112-review-request.md",
+      "integrity_sha256": "22faac750a02058ab79f200684d86b31b75d34b406513661fc7150c79b4dd115"
+    },
+    {
+      "uri": "repo://services/integration/src/routes/patients.test.ts",
+      "integrity_sha256": "edb4c6486e0357476d17d7afb5a60f5674e0bd46229fa0b3ab27a888da456388"
+    }
+  ],
+  "integrity_sha256": "e9a76323490f1b6d0d70a2dd4799c9577bfd9b18492517a40b324485c585f0b5"
+}
