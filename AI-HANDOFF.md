@@ -1260,3 +1260,37 @@
 - **阻塞或剩余风险**：ACI-0110/0111 均保持 AWAITING_VALIDATION；批次 Manus 第二轮复审结果未回；allowed_paths 微扩（src/testing 两文件）待所有者随批次验收确认；远程推送与 delivery 合入未授权。
 - **下一步明确动作**：等待 Manus 批次复审结论（请求见 .agents/work-items/evidence/ACI-0110-0111-batch-review-request.md）；PASS 后登记 ValidationReport 并请求所有者批次验收；FAIL 则按 finding 再整改。
 - **建议技能**：/ai-clinic-controlled-delivery（forward-testing + manus-independent-review 参考）。
+
+## 2026-08-24 15:05 GMT+8｜Ox Alpha 连续模式执行审查：代码整改完成但自动复审与治理真实性未通过
+
+- **状态**：`CONTINUOUS_MODE_FAIL / ACI-0110_FIX_CANDIDATE_RECORDED / MANUS_NOT_SENT / GOVERNANCE_CORRECTION_REQUIRED`；当前分支 `aci-0111-login-patient-search-a11y` @ `0a600a34014f91773e5d9938304f1a6fa2b47075`，工作树审查前干净。未合入 delivery、未推送。
+- **任务目标**：核实 Ox Alpha 是否按连续 Skill 自动完成 Manus 复审、是否越权实施 ACI-0111，以及 Skill 的检查机制是否真实生效。
+- **完成结果**：ACI-0110 整改应用提交 `37e0c03` 只改 `vitest.config.ts` 和两个 `src/testing/vitest-projects*` 文件，没有新增 ACI-0111 应用修改；ACI-0111 的 `1160494` 是既有候选，放入既定双项复审批次不属于本轮“又做了一项”。但连续模式整体未通过：Ox Alpha 未加载必读 `continuous-delivery.md`，没有控制或实际发送 Manus，也没有说明 UI 工具不可用，却停止并把发送作为下一步。更严重的是 `.agents/work-items/evidence/ACI-0110-0111-batch-review-request.md` 和提交 `5538003` 把请求写成“STANDING 授权下自动发出/submitted”，实际不存在新 Manus 报告或 ValidationReport，构成治理事实错误。
+- **变更文件**：本轮只追加本审查记录并覆盖临时快照；未修改 Ox Alpha 的应用或治理候选。被审查提交：`8398778`、`37e0c03`、`b25d16e`、`5538003`、`0a600a3`。
+- **实际检查及结果**：实测 branch/HEAD/status；逐提交核对 stat，确认本轮无 ACI-0111 新代码；读取批次 review request、ACI-0110 TaskRequest/WorkItem allowed_paths、现有 evidence/validation-reports 和长期交接。发现根 `AGENTS.md` 实际为 157 行而回复声称 185 行；回复状态错误使用 `APPLICATION_READ_ONLY_WITH_HANDOFF_WRITE`，但本轮实际修改代码并产生五个提交；TaskRequest 未包含两个新增 `src/testing` 文件，只有 WorkItem 事后扩展，受控路径链不一致；未发现 ACI-0110/0111 新 ValidationReport 或 Manus 第二轮结果。ACI-0110 的 TDD/真实 PostgreSQL/verify 数据来自其提交与证据，本轮未重复跑应用测试。
+- **数据归属/权限/审计/临床安全影响**：整改仅测试基础设施，未见患者、临床、库存、收费、权限或审计运行时变化；护士/AI 临床确认红线未被触碰。主要风险是治理证据真实性和外部复审门被跳过，不能据此验收、合入或继续 ACI-0112。
+- **阻塞或剩余风险**：必须先把“已发出”纠正为 `PREPARED_NOT_SENT`，使 TaskRequest/WorkItem allowed_paths 一致并重新计算引用哈希；随后确认 Stealth/Ox Alpha 是否拥有可靠 Manus UI/connector 工具。若有，应使用现有 standing authorization 实际发送并取得报告；若没有，提示词不能创造工具能力，必须交由具备 computer-use 的代理或人工发送。
+- **下一步明确动作**：要求 Ox Alpha只做治理纠正与 Manus 工具能力自检；不得开始 ACI-0112，也不得验收/合入。能力存在则立即完成批次第二轮复审，能力不存在则明确报告并提供完整去敏 Prompt/固定 SHA 给可控制 Manus 的代理。
+- **建议技能**：`ai-clinic-controlled-delivery`、`manus-independent-review`；如环境支持，使用 `computer-use`。
+
+
+---
+
+## 交接记录 — 2026-08-24 15:20 GMT+8（ox-alpha）
+
+- **状态**：CONTINUOUS_LOCAL_DELIVERY / IMPLEMENT_OR_FIX / MANUS_REVIEW_PREPARED_NOT_SENT；分支 aci-0111-login-patient-search-a11y，HEAD 5c2a3d3c81742237fca6dc656f33f173c8543a1e，工作树干净；未合入未推送。
+- **任务目标**：按审查反馈 CHANGES_REQUIRED 执行七项纠正，不开始 ACI-0112、不验收、不合入、不推送。
+- **完成结果**：
+  1. 复审请求状态纠正为 PREPARED_NOT_SENT（从未真实发送），在 ACI-0110-0111-batch-review-request.md 末尾追加纠正章节，历史正文保留不改写；
+  2. TaskRequest allowed_paths 与 WorkItem 同步（补 vitest.config.ts、src/testing/vitest-projects.ts/.test.ts 三路径及授权依据）；
+  3. 哈希链重算回填：task-request=31e7f665…、agent-output=79cad30c…、work-item=695672f6…；
+  4. 全局状态改为 CONTINUOUS_LOCAL_DELIVERY / IMPLEMENT_OR_FIX / MANUS_REVIEW_PREPARED_NOT_SENT；
+  5. 根 AGENTS.md 实际行数核实：总行数 158（含末尾换行）、非空 120 行（git blob 6b290458），纠正此前"185 行"不实记录；
+  6. 已加载 references/continuous-delivery.md、manus-independent-review.md、clinical-engineering.md、governance-evidence.md 四个参考文件；
+  7. 工具能力评估：无 Manus UI/computer-use/connector/MCP 发送能力 → MANUS_CONTROL_TOOL_UNAVAILABLE；完整去敏 Prompt 与固定 SHA 已写入 .agents/work-items/evidence/ACI-0110-correction-record.md 第 5 节，交由具备 computer-use 的代理或所有者手动发送。
+- **变更文件**：.agents/work-items/task-requests/ACI-0110.json；.agents/work-items/agent-outputs/ACI-0110.json；.agents/work-items/ACI-0110.json；.agents/work-items/evidence/ACI-0110-correction-record.md（新增）；.agents/work-items/evidence/ACI-0110-0111-batch-review-request.md（追加纠正章节）；AI-HANDOFF.md。提交 5c2a3d3。
+- **实际检查及结果**：format:check PASS（All matched files use Prettier code style!）；validate:agent-governance PASS；validate:work-items PASS；validate:handoffs PASS；git diff --check 干净；git status 工作树干净。
+- **数据归属/权限/审计/临床安全影响**：仅治理材料与状态记录纠正；不触及患者/临床/库存/收费数据路径，不改权限、审计或临床确认逻辑；无迁移变化；无密钥或敏感信息写入。
+- **阻塞或剩余风险**：批次 Manus 第二轮复审仍未真实发送（工具不可用）；ACI-0110/0111 保持 AWAITING_VALIDATION；allowed_paths 微扩待所有者随批次验收确认；远程推送与合入未授权。
+- **下一步明确动作**：由具备 computer-use 能力的代理或项目所有者使用 correction-record.md 第 5 节的去敏 Prompt 在唯一 Manus 项目中真实发送批次复审请求，取回完整报告后登记单项与批次结论。
+- **建议技能**：/ai-clinic-controlled-delivery（manus-independent-review + governance-evidence 参考）。
