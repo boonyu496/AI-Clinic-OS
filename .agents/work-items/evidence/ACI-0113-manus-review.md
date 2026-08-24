@@ -20,4 +20,8 @@
 1. 幂等重放用例已补齐：encounters.test.ts 新增第 7 用例（同一幂等键重复请求返回同一 Encounter 标识），定向 vitest 7/7 PASS。
 2. 交接索引已补齐：HANDOFF-INDEX.md 增加 ACI-0113 行（AWAITING_VALIDATION）。
 3. 候选引用统一已在 32346db 完成：agent output、ACI-0113.json、handoff md 中 88dddcb 全部替换为 b6460f3 并重算哈希链；findstr 验证无残留。
-4. 剩余未完成项：全量无库套件与 lint/typecheck、真实 Medplum 合成环境联调（需所有者授权）——工单保持 AWAITING_VALIDATION。
+4. 补充验证（2026-08-24 20:21 GMT+8，治理 HEAD e5d932e）：
+   - 根工作区 lint（eslint .）：无错误输出，PASS；
+   - services/integration typecheck（tsc --noEmit）：无错误输出，PASS；
+   - 全量无库 unit 套件（vitest run --project unit）：43 个测试文件 / 258 用例全部 PASS。
+5. 剩余未完成项：真实 Medplum 合成环境联调（需所有者授权）——工单保持 AWAITING_VALIDATION。

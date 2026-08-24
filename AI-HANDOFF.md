@@ -1490,3 +1490,17 @@
 - **阻塞或剩余风险**：所有者验收未完成；远程推送与 delivery 合入未授权；INTEGRATION-VERIFIED 及以上证据等级尚无支撑；全量 lint/typecheck 未取得完整退出码。
 - **下一步明确动作**：所有者验收 ACI-0113（approvals/ACI-0113-owner-acceptance.json）→ 所有者决定是否授权真实合成 Medplum 联调与推送/合入。
 - **建议技能**：ai-clinic-controlled-delivery（阶段 C：验收闭环与授权决策）。
+
+---
+
+# 交接记录 — ACI-0113 静态与全量无库验证补齐（2026-08-24 GMT+8）
+
+- **更新时间与状态**：2026-08-24 20:22 GMT+8；ACI-0113 状态 AWAITING_VALIDATION（Manus 复审阻断项已全部修复并补齐验证，等待所有者验收）。
+- **任务目标**：按用户指示继续修复——补跑 Manus 复审中未取得退出码的 lint/typecheck 与全量无库测试套件。
+- **完成结果**：根工作区 lint（eslint .）无错误输出 PASS；services/integration typecheck（tsc --noEmit）无错误输出 PASS；全量无库 unit 套件 vitest run --project unit 43 测试文件/258 用例全部 PASS。结果已回填 evidence/ACI-0113-manus-review.md 与 handoffs/ACI-0113.md。
+- **变更文件**：.agents/work-items/evidence/ACI-0113-manus-review.md（+补充验证节）；handoffs/ACI-0113.md（+1 条）；AI-HANDOFF.md（本条）。
+- **实际执行的检查及结果**：lint PASS；typecheck PASS；unit 全量 258/258 PASS；此前已完成 format:check、validate:work-items、validate:handoffs、定向 vitest 7/7 PASS。未运行：db 项目套件（需 PostgreSQL）、build 与 audit:dependencies（本轮无依赖变更，发布前 verify 时统一执行）、真实 Medplum 联调（需授权）。
+- **数据归属/权限/审计/临床安全影响**：无应用代码变更（仅治理文档回填）；Medplum/FHIR 唯一源不变；无迁移/API 变更。
+- **阻塞或剩余风险**：所有者验收未完成；远程推送与 delivery 合入未授权；INTEGRATION-VERIFIED 及以上证据等级尚无支撑。
+- **下一步明确动作**：所有者验收 ACI-0113 → 决定是否授权真实合成 Medplum 联调与推送/合入。
+- **建议技能**：ai-clinic-controlled-delivery（阶段 C：验收闭环与授权决策）。
