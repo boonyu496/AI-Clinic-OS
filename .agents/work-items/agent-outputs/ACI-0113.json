@@ -35,7 +35,7 @@
     }
   ],
   "status": "AWAITING_VALIDATION",
-  "summary": "ACI-0113 fixed candidate 88dddcb: route-level contract tests for Quick Visit one-click Encounter creation (fail-closed 503 on unconfigured platform/identity, appointment-free creation with idempotency-key forwarding, missing patientId and missing idempotency key rejected 400 without gateway calls, cross-tenant denial). encounters.test.ts 6/6 PASS.",
+  "summary": "ACI-0113 fixed candidate b6460f3: route-level contract tests for Quick Visit one-click Encounter creation (fail-closed 503 on unconfigured platform/identity, appointment-free creation with idempotency-key forwarding, missing patientId and missing idempotency key rejected 400 without gateway calls, cross-tenant denial). encounters.test.ts 6/6 PASS.",
   "implementation_commits": ["b6460f38dcf4741ebb4df41312ca071163c95ac8"],
-  "integrity_sha256": "10bd6c4aec419b76096aa8fd115fca52be4bb1965ac5731a1f2bbeac7a07df01"
+  "integrity_sha256": "38e2540b2a6e199217b6ee7f76ba4a8b439f0e6a3912c52a2d9447bdeb2693ed"
 }

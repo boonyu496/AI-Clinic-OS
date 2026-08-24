@@ -53,12 +53,12 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0113.json",
-    "integrity_sha256": "10bd6c4aec419b76096aa8fd115fca52be4bb1965ac5731a1f2bbeac7a07df01"
+    "integrity_sha256": "38e2540b2a6e199217b6ee7f76ba4a8b439f0e6a3912c52a2d9447bdeb2693ed"
   },
   "approval_principal": "project_owner@ai-clinic-os",
   "implementation_authorized": true,
   "independent_review_required": true,
   "completion_rule": "Fixed ACI-0113 commits receive independent Manus review; final acceptance and delivery merge require project-owner signoff",
   "dependencies": ["ACI-0112"],
-  "integrity_sha256": "dc239406c4b01f78a158737cd8dff2c8e0f97d884f554545f9f4e719ab59ceed"
+  "integrity_sha256": "60125c3838d6063f90447763787ab12b660734b7ea0170dafc2be632f9feb470"
 }
