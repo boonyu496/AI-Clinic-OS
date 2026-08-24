@@ -34,7 +34,8 @@
       "classification": "NO_PATIENT_DATA"
     }
   ],
-  "status": "IMPLEMENTATION_IN_PROGRESS",
-  "summary": "Early Patient prototype vertical slice authorized and started; existing patients routes, Medplum gateway and doctor-web search UI are the baseline; implementation targets synthetic end-to-end search -> human confirm -> register -> encounter with fail-closed unconfigured behavior.",
-  "integrity_sha256": "8db148791afae89be584a3eba4b096546a5a93fc3fb504f676eb43c40443b84b"
+  "status": "AWAITING_VALIDATION",
+  "summary": "ACI-0112 fixed candidate b63fee2: route-level test coverage for the early Patient prototype vertical slice (fail-closed 503 on unconfigured platform/identity, evidence-based candidates always requiring human confirmation, cross-tenant denial, idempotency-key enforcement and forwarding, appointment-free Quick Visit encounter). No library suite: 42 files / 251 tests green (13 skipped = expected PostgreSQL); targeted patients.test.ts 9/9; lint, typecheck, format, governance gates green.",
+  "integrity_sha256": "b17c6bd17a88bbf91e3c94ee4bf3c928292e9f18f1577c5fd2655ecbc9df9fcb",
+  "implementation_commits": ["b63fee2714d7a893888f2a3369dc61be1efdd03e"]
 }

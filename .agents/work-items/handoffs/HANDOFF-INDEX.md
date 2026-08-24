@@ -46,6 +46,8 @@
 >
 > > | ACI-0109 | DONE | 独立复审与所有者验收完成；本地 delivery 合入 aa4e734，远程未推送。 |
 >
-> > | ACI-0110 | AWAITING_VALIDATION | 14/16/18px 与 DisplayPreferences 候选 c8de64a 已固定；等待批次 Manus 复审。 |
+> > | ACI-0110 | DONE | 批次 Manus 复审 PASS、静态基线闭环 b73b9e7、所有者验收完成（2026-08-24）。 |
 >
-> > | ACI-0111 | AWAITING_VALIDATION | 登录边界与患者搜索可访问性候选已完成；等待与 ACI-0110 统一 Manus 复审。 |
+> > | ACI-0111 | DONE | 批次 Manus 复审 PASS（证据上限 TESTED）、所有者验收完成（2026-08-24）；真实浏览器 E2E 后置。 |
+>
+> > | ACI-0112 | AWAITING_VALIDATION | 早期患者原型垂直切片候选 b63fee2 已固定（route 层定向测试 9 用例全绿）；等待 Manus 复审与真实 Medplum 合成环境联调授权。 |

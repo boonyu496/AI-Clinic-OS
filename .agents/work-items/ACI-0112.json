@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0112",
   "title": "ACI-0112 Early Patient prototype vertical slice",
   "construction_phase": "INTEGRATION",
-  "status": "APPROVED_NOT_STARTED",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -61,12 +61,12 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0112.json",
-    "integrity_sha256": "32c81005124e93ff792df7370e2ee46bed2201e0442f871fc772b2fcbc9eb848"
+    "integrity_sha256": "bc04c5648ded2c81a52f55fc7ac25af098794eaa8df3076e33d4cf8c585455a8"
   },
   "approval_principal": "project_owner@ai-clinic-os",
   "implementation_authorized": true,
   "independent_review_required": true,
   "completion_rule": "Fixed ACI-0112 commits receive independent Manus review; final acceptance and delivery merge require project-owner signoff",
   "dependencies": ["ACI-0108", "ACI-0111"],
-  "integrity_sha256": "b53b07b9804ee660b8ef3ccc4b392c0e06dac0d1d32c4c3414aee9884ce52298"
+  "integrity_sha256": "297219184e7e800463016cb16f0d61e84869253fc2a1ba72d2cb77d1a8dcdd8d"
 }
