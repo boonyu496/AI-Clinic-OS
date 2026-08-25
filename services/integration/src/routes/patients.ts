@@ -6,6 +6,10 @@ import type {
   ResourceScope,
 } from "../domain/authorization.js";
 import {
+  allergyIntoleranceSchema,
+  vitalSignSchema,
+} from "../domain/clinical-record.js";
+import {
   idempotencyKeySchema,
   minimalPatientSchema,
   patientSearchSchema,
@@ -179,6 +183,92 @@ export function registerPatientRoutes(
 
     return {
       data: { encounter },
+      correlationId: request.id,
+    };
+  });
+
+  app.post("/v1/vital-signs", async (request) => {
+    const dependencies = resolveAuthorizedDependencies(
+      request,
+      options,
+      authorizationActionIds.VITAL_SIGN_CREATE,
+    );
+    const principal = await dependencies.principalResolver.resolve(request);
+    requireAllowed(
+      dependencies.authorizationService,
+      principal,
+      dependencies.action,
+      dependencies.context,
+    );
+    const input = vitalSignSchema.parse(request.body);
+    const record = await dependencies.gateway.recordVitalSign(
+      dependencies.context,
+      input,
+      idempotencyKey(request),
+    );
+
+    return {
+      data: { vitalSign: record },
+      correlationId: request.id,
+    };
+  });
+
+  app.get("/v1/patients/:patientId/allergies", async (request) => {
+    const dependencies = resolveAuthorizedDependencies(
+      request,
+      options,
+      authorizationActionIds.ALLERGY_READ,
+    );
+    const principal = await dependencies.principalResolver.resolve(request);
+    requireAllowed(
+      dependencies.authorizationService,
+      principal,
+      dependencies.action,
+      dependencies.context,
+    );
+    const { patientId } = request.params as { patientId?: string };
+
+    if (!patientId || patientId.trim().length === 0) {
+      throw new AppError(
+        400,
+        "CLINICAL_RECORD_VALIDATION_FAILED",
+        "缺少患者标识，无法读取过敏史。",
+        false,
+      );
+    }
+    const allergies = await dependencies.gateway.listPatientAllergies(
+      dependencies.context,
+      patientId,
+    );
+
+    return {
+      data: { allergies },
+      correlationId: request.id,
+    };
+  });
+
+  app.post("/v1/allergies", async (request) => {
+    const dependencies = resolveAuthorizedDependencies(
+      request,
+      options,
+      authorizationActionIds.ALLERGY_CREATE,
+    );
+    const principal = await dependencies.principalResolver.resolve(request);
+    requireAllowed(
+      dependencies.authorizationService,
+      principal,
+      dependencies.action,
+      dependencies.context,
+    );
+    const input = allergyIntoleranceSchema.parse(request.body);
+    const record = await dependencies.gateway.recordAllergy(
+      dependencies.context,
+      input,
+      idempotencyKey(request),
+    );
+
+    return {
+      data: { allergy: record },
       correlationId: request.id,
     };
   });

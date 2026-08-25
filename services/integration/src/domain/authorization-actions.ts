@@ -21,6 +21,9 @@ export const authorizationActionIds = {
   PATIENT_SEARCH: "PATIENT_SEARCH",
   PATIENT_CREATE: "PATIENT_CREATE",
   ENCOUNTER_CREATE: "ENCOUNTER_CREATE",
+  VITAL_SIGN_CREATE: "VITAL_SIGN_CREATE",
+  ALLERGY_READ: "ALLERGY_READ",
+  ALLERGY_CREATE: "ALLERGY_CREATE",
   DRUG_CATALOG_READ: "DRUG_CATALOG_READ",
   INVENTORY_STATUS_READ: "INVENTORY_STATUS_READ",
   BILLING_SERVICE_ITEM_READ: "BILLING_SERVICE_ITEM_READ",
@@ -126,6 +129,21 @@ export const authorizationActionCatalog: Record<
   [authorizationActionIds.ENCOUNTER_CREATE]: {
     resourceKind: "ENCOUNTER",
     allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.VITAL_SIGN_CREATE]: {
+    resourceKind: "PATIENT",
+    allowedRoles: ["DOCTOR", "NURSE"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.ALLERGY_READ]: {
+    resourceKind: "PATIENT",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.ALLERGY_CREATE]: {
+    resourceKind: "PATIENT",
+    allowedRoles: ["DOCTOR", "NURSE"],
     requiredQualification: null,
   },
   [authorizationActionIds.DRUG_CATALOG_READ]: {

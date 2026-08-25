@@ -1,6 +1,17 @@
 import { createHash } from "node:crypto";
 import { MedplumClient } from "@medplum/core";
-import type { Encounter, Patient } from "@medplum/fhirtypes";
+import type {
+  AllergyIntolerance,
+  Encounter,
+  Observation,
+  Patient,
+} from "@medplum/fhirtypes";
+import type {
+  AllergyIntoleranceInput,
+  AllergyIntoleranceRecord,
+  VitalSignInput,
+  VitalSignRecord,
+} from "../../domain/clinical-record.js";
 import type {
   DoctorWorkspace,
   EncounterHistoryItem,
@@ -21,9 +32,24 @@ const SCOPE_TAG_SYSTEM = "https://ai-clinic.local/fhir/tag/clinic-scope";
 const REQUEST_TAG_SYSTEM = "https://ai-clinic.local/fhir/tag/idempotency";
 const AMBULATORY_CLASS_SYSTEM =
   "http://terminology.hl7.org/CodeSystem/v3-ActCode";
+const LOINC_SYSTEM = "http://loinc.org";
+
+const vitalSignLoinc: Record<
+  VitalSignInput["code"],
+  { code: string; display: string }
+> = {
+  "heart-rate": { code: "8867-4", display: "Heart rate" },
+  "systolic-bp": { code: "8480-6", display: "Systolic blood pressure" },
+  "diastolic-bp": { code: "8462-4", display: "Diastolic blood pressure" },
+  temperature: { code: "8310-5", display: "Body temperature" },
+  "respiratory-rate": { code: "9279-1", display: "Respiratory rate" },
+  "oxygen-saturation": { code: "2708-6", display: "Oxygen saturation" },
+};
 
 type IdentifiedPatient = Patient & { id: string };
 type IdentifiedEncounter = Encounter & { id: string };
+type IdentifiedObservation = Observation & { id: string };
+type IdentifiedAllergyIntolerance = AllergyIntolerance & { id: string };
 
 export interface MedplumTransport {
   checkReady(): Promise<void>;
@@ -43,6 +69,20 @@ export interface MedplumTransport {
     encounter: Encounter,
     query: string,
   ): Promise<IdentifiedEncounter>;
+  conditionalCreateObservation(
+    observation: Observation,
+    query: string,
+  ): Promise<IdentifiedObservation>;
+  searchObservations(
+    query: Record<string, string | number>,
+  ): Promise<IdentifiedObservation[]>;
+  conditionalCreateAllergyIntolerance(
+    allergy: AllergyIntolerance,
+    query: string,
+  ): Promise<IdentifiedAllergyIntolerance>;
+  searchAllergyIntolerances(
+    query: Record<string, string | number>,
+  ): Promise<IdentifiedAllergyIntolerance[]>;
 }
 
 export interface MedplumGatewayConfig {
@@ -127,6 +167,38 @@ class AuthenticatedMedplumTransport implements MedplumTransport {
     await this.authenticate();
     return this.client.createResourceIfNoneExist(encounter, query);
   }
+
+  async conditionalCreateObservation(
+    observation: Observation,
+    query: string,
+  ): Promise<IdentifiedObservation> {
+    await this.authenticate();
+    return this.client.createResourceIfNoneExist(observation, query);
+  }
+
+  async searchObservations(
+    query: Record<string, string | number>,
+  ): Promise<IdentifiedObservation[]> {
+    await this.authenticate();
+    return [...(await this.client.searchResources("Observation", query))];
+  }
+
+  async conditionalCreateAllergyIntolerance(
+    allergy: AllergyIntolerance,
+    query: string,
+  ): Promise<IdentifiedAllergyIntolerance> {
+    await this.authenticate();
+    return this.client.createResourceIfNoneExist(allergy, query);
+  }
+
+  async searchAllergyIntolerances(
+    query: Record<string, string | number>,
+  ): Promise<IdentifiedAllergyIntolerance[]> {
+    await this.authenticate();
+    return [
+      ...(await this.client.searchResources("AllergyIntolerance", query)),
+    ];
+  }
 }
 
 function scopeCode(context: RequestContext): string {
@@ -134,7 +206,11 @@ function scopeCode(context: RequestContext): string {
 }
 
 function requestCode(
-  operation: "patient-create" | "encounter-start",
+  operation:
+    | "patient-create"
+    | "encounter-start"
+    | "vital-sign-create"
+    | "allergy-create",
   context: RequestContext,
   idempotencyKey: string,
 ): string {
@@ -246,6 +322,26 @@ function toEncounterHistoryItem(
 
 function historyTimestamp(encounter: EncounterHistoryItem): number {
   return encounter.startedAt ? Date.parse(encounter.startedAt) || 0 : 0;
+}
+
+function allergyRecordPatientId(allergy: AllergyIntolerance): string {
+  const reference = allergy.patient?.reference;
+  return reference?.startsWith("Patient/")
+    ? reference.slice("Patient/".length)
+    : "";
+}
+
+function toAllergyRecord(
+  allergy: IdentifiedAllergyIntolerance,
+): AllergyIntoleranceRecord {
+  const reaction = allergy.reaction?.[0]?.manifestation?.[0]?.text;
+  return {
+    id: allergy.id,
+    patientId: allergyRecordPatientId(allergy),
+    substance: allergy.code?.text ?? "未命名致敏原",
+    ...(allergy.criticality ? { criticality: allergy.criticality } : {}),
+    ...(reaction ? { reaction } : {}),
+  };
 }
 
 export class MedplumClinicalGateway implements ClinicalGateway {
@@ -483,6 +579,165 @@ export class MedplumClinicalGateway implements ClinicalGateway {
       clinicId: context.clinicId,
       history,
     };
+  }
+
+  async recordVitalSign(
+    context: RequestContext,
+    input: VitalSignInput,
+    idempotencyKey: string,
+  ): Promise<VitalSignRecord> {
+    const patient = await this.fromMedplum(() =>
+      this.transport.readPatient(input.patientId),
+    );
+    if (!hasScope(patient, context)) {
+      throw new AppError(
+        404,
+        "PATIENT_NOT_FOUND",
+        "未找到当前诊所范围内的患者。",
+      );
+    }
+
+    const idempotencyCode = requestCode(
+      "vital-sign-create",
+      context,
+      idempotencyKey,
+    );
+    const coding = vitalSignLoinc[input.code];
+    const observation: Observation = {
+      resourceType: "Observation",
+      status: "final",
+      category: [
+        {
+          coding: [
+            {
+              system:
+                "http://terminology.hl7.org/CodeSystem/observation-category",
+              code: "vital-signs",
+              display: "Vital signs",
+            },
+          ],
+        },
+      ],
+      code: {
+        coding: [
+          { system: LOINC_SYSTEM, code: coding.code, display: coding.display },
+        ],
+      },
+      subject: { reference: `Patient/${patient.id}` },
+      ...(input.encounterId
+        ? { encounter: { reference: `Encounter/${input.encounterId}` } }
+        : {}),
+      effectiveDateTime: input.observedAt,
+      valueQuantity: { value: input.value, unit: input.unit },
+      meta: {
+        tag: [
+          { system: SCOPE_TAG_SYSTEM, code: scopeCode(context) },
+          { system: REQUEST_TAG_SYSTEM, code: idempotencyCode },
+        ],
+      },
+    };
+
+    const created = await this.fromMedplum(() =>
+      this.transport.conditionalCreateObservation(
+        observation,
+        conditionalTagQuery(REQUEST_TAG_SYSTEM, idempotencyCode),
+      ),
+    );
+    return {
+      id: created.id,
+      patientId: patient.id,
+      code: input.code,
+      value: input.value,
+      unit: input.unit,
+      observedAt: created.effectiveDateTime ?? input.observedAt,
+    };
+  }
+
+  async listPatientAllergies(
+    context: RequestContext,
+    patientId: string,
+  ): Promise<AllergyIntoleranceRecord[]> {
+    const patient = await this.fromMedplum(() =>
+      this.transport.readPatient(patientId),
+    );
+    if (!hasScope(patient, context)) {
+      throw new AppError(
+        404,
+        "PATIENT_NOT_FOUND",
+        "未找到当前诊所范围内的患者。",
+      );
+    }
+
+    const allergies = await this.fromMedplum(() =>
+      this.transport.searchAllergyIntolerances({
+        patient: `Patient/${patient.id}`,
+        _tag: `${SCOPE_TAG_SYSTEM}|${scopeCode(context)}`,
+        _sort: "-_lastUpdated",
+        _count: 100,
+      }),
+    );
+    return allergies
+      .filter((allergy) => hasScope(allergy, context))
+      .map(toAllergyRecord);
+  }
+
+  async recordAllergy(
+    context: RequestContext,
+    input: AllergyIntoleranceInput,
+    idempotencyKey: string,
+  ): Promise<AllergyIntoleranceRecord> {
+    const patient = await this.fromMedplum(() =>
+      this.transport.readPatient(input.patientId),
+    );
+    if (!hasScope(patient, context)) {
+      throw new AppError(
+        404,
+        "PATIENT_NOT_FOUND",
+        "未找到当前诊所范围内的患者。",
+      );
+    }
+
+    const idempotencyCode = requestCode(
+      "allergy-create",
+      context,
+      idempotencyKey,
+    );
+    const allergy: AllergyIntolerance = {
+      resourceType: "AllergyIntolerance",
+      clinicalStatus: {
+        coding: [
+          {
+            system:
+              "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+            code: "active",
+            display: "Active",
+          },
+        ],
+      },
+      ...(input.criticality ? { criticality: input.criticality } : {}),
+      code: { text: input.substance },
+      patient: { reference: `Patient/${patient.id}` },
+      ...(input.reaction
+        ? { reaction: [{ manifestation: [{ text: input.reaction }] }] }
+        : {}),
+      ...(input.recordedAt
+        ? { recordedDate: input.recordedAt.slice(0, 10) }
+        : {}),
+      meta: {
+        tag: [
+          { system: SCOPE_TAG_SYSTEM, code: scopeCode(context) },
+          { system: REQUEST_TAG_SYSTEM, code: idempotencyCode },
+        ],
+      },
+    };
+
+    const created = await this.fromMedplum(() =>
+      this.transport.conditionalCreateAllergyIntolerance(
+        allergy,
+        conditionalTagQuery(REQUEST_TAG_SYSTEM, idempotencyCode),
+      ),
+    );
+    return toAllergyRecord(created);
   }
 
   private toCandidate(

@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0114",
+  "scope": "ACI-0114 vitals/allergy/history write+read implementation on local branch; push/merge NOT included",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-08-24",
+  "decision": "APPROVED_IMPLEMENTATION_LOCAL_BRANCH_ONLY",
+  "owner_ruling_quote": "授权，并进入下一项",
+  "boundaries": [
+    "Remote push and delivery merge remain unauthorized and require a separate explicit owner authorization",
+    "Clinical records are written only by explicit clinician actions; no AI auto-signing",
+    "Evidence level stays TESTED until synthetic Medplum integration evidence lands"
+  ],
+  "integrity_sha256": "c7253c10d1530d42a8da28b475337384e56837772290edc9c3d50025c5d8ab80"
+}

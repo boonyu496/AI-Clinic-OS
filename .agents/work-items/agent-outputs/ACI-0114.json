@@ -1,0 +1,41 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "4ad9e056-582b-4b9a-a7d3-49667eee1d6a",
+  "work_item_id": "ACI-0114",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-core",
+  "consumer": ["orchestrator", "verification-release"],
+  "correlation_id": "d9226d57-29c8-44a0-9dfe-2b96a363125a",
+  "causation_id": "bc8e0d45-9454-463e-9efe-af4519dd91ed",
+  "risk_level": "HIGH",
+  "classification": "SYNTHETIC_DATA_ONLY",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/approvals/ACI-0114-owner-approval.json",
+        "integrity_sha256": "ab3285bd813dde09102e30e925f91923bcfaac7f4d5d12f18450798e1685019e",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "1134d192040299a33a2b1b1fc886f00440300d28f8991224446cc800146901c7"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0114.json",
+      "integrity_sha256": "05cde170a425e887948e5456f604a2158c118daa68464eff3cc5a5bce14dab59",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "status": "IN_PROGRESS",
+  "summary": "ACI-0114 in progress: route-level contract tests for vital-sign/allergy recording and allergy-list reading via the clinical gateway.",
+  "implementation_commits": [],
+  "integrity_sha256": "bea52e6790bcf9cfbb19b4affa6fc3f5996382e1bc9817aaa33a8366bb0af76b"
+}

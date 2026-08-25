@@ -52,6 +52,9 @@ function gateway(): ClinicalGateway {
         },
       ],
     }),
+    recordVitalSign: vi.fn(),
+    listPatientAllergies: vi.fn(),
+    recordAllergy: vi.fn(),
   };
 }
 
