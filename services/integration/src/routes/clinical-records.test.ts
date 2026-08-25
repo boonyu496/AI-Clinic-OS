@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { buildApp } from "../app.js";
+import { AppError } from "../errors.js";
 import type { AuthenticatedPrincipal } from "../domain/authorization.js";
 import type { ClinicalRecordAuditRepository } from "../ports/clinical-record-audit-repository.js";
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
@@ -9,6 +10,8 @@ const headers = {
   "x-tenant-id": "tenant-a",
   "x-clinic-id": "clinic-a",
 };
+
+const AUDIT_OPERATION_KEY = "test-managed-audit-operation-key-0123456789ab";
 
 function doctorPrincipal(
   scope = { tenantId: "tenant-a", clinicId: "clinic-a" },
@@ -159,6 +162,7 @@ describe("clinical record routes (vitals/allergies, ACI-0114 fix)", () => {
     });
     const app = buildApp({
       clinicalGateway: gateway,
+      clinicalAuditOperationKey: AUDIT_OPERATION_KEY,
       clinicalRecordAuditRepository: audit,
       principalResolver: resolverFor(),
     });
@@ -183,6 +187,7 @@ describe("clinical record routes (vitals/allergies, ACI-0114 fix)", () => {
         patientId: "patient-1",
         encounterId: "encounter-1",
         idempotencyKey: "vital-audit-1",
+        operationId: expect.stringMatching(/^[a-f0-9]{64}$/u),
       }),
     );
     expect(audit.append).toHaveBeenNthCalledWith(
@@ -208,6 +213,7 @@ describe("clinical record routes (vitals/allergies, ACI-0114 fix)", () => {
     audit.append.mockRejectedValue(new Error("audit storage unavailable"));
     const app = buildApp({
       clinicalGateway: gateway,
+      clinicalAuditOperationKey: AUDIT_OPERATION_KEY,
       clinicalRecordAuditRepository: audit,
       principalResolver: resolverFor(),
     });
@@ -233,6 +239,7 @@ describe("clinical record routes (vitals/allergies, ACI-0114 fix)", () => {
       .mockRejectedValueOnce(new Error("audit storage unavailable"));
     const app = buildApp({
       clinicalGateway: gateway,
+      clinicalAuditOperationKey: AUDIT_OPERATION_KEY,
       clinicalRecordAuditRepository: audit,
       principalResolver: resolverFor(),
     });
@@ -257,6 +264,7 @@ describe("clinical record routes (allergy audit, ACI-0114 fix)", () => {
     const audit = auditRepository();
     const app = buildApp({
       clinicalGateway: gateway,
+      clinicalAuditOperationKey: AUDIT_OPERATION_KEY,
       clinicalRecordAuditRepository: audit,
       principalResolver: resolverFor(),
     });
@@ -303,11 +311,12 @@ describe("clinical record routes (allergy audit, ACI-0114 fix)", () => {
     );
   });
 
-  it("audits a patient allergy-list read with ALLERGY_READ SUCCEEDED", async () => {
+  it("audits a patient allergy-list read with ATTEMPTED then SUCCEEDED", async () => {
     const gateway = gatewayStub();
     const audit = auditRepository();
     const app = buildApp({
       clinicalGateway: gateway,
+      clinicalAuditOperationKey: AUDIT_OPERATION_KEY,
       clinicalRecordAuditRepository: audit,
       principalResolver: resolverFor(),
     });
@@ -335,14 +344,26 @@ describe("clinical record routes (allergy audit, ACI-0114 fix)", () => {
       { tenantId: "tenant-a", clinicId: "clinic-a" },
       "patient-1",
     );
-    expect(audit.append).toHaveBeenCalledTimes(1);
-    expect(audit.append).toHaveBeenCalledWith(
+    expect(audit.append).toHaveBeenCalledTimes(2);
+    expect(audit.append).toHaveBeenNthCalledWith(
+      1,
+      expect.objectContaining({
+        action: "ALLERGY_READ",
+        outcome: "ATTEMPTED",
+        patientId: "patient-1",
+        actorId: "doctor-1",
+        actorRole: "DOCTOR",
+      }),
+    );
+    expect(audit.append).toHaveBeenNthCalledWith(
+      2,
       expect.objectContaining({
         action: "ALLERGY_READ",
         outcome: "SUCCEEDED",
         patientId: "patient-1",
         actorId: "doctor-1",
         actorRole: "DOCTOR",
+        operationId: expect.stringMatching(/^[a-f0-9]{64}$/u),
       }),
     );
   });
@@ -352,6 +373,7 @@ describe("clinical record routes (allergy audit, ACI-0114 fix)", () => {
     const audit = auditRepository();
     const app = buildApp({
       clinicalGateway: gateway,
+      clinicalAuditOperationKey: AUDIT_OPERATION_KEY,
       clinicalRecordAuditRepository: audit,
       principalResolver: resolverFor(),
     });
@@ -372,6 +394,7 @@ describe("clinical record routes (allergy audit, ACI-0114 fix)", () => {
     const audit = auditRepository();
     const app = buildApp({
       clinicalGateway: gateway,
+      clinicalAuditOperationKey: AUDIT_OPERATION_KEY,
       clinicalRecordAuditRepository: audit,
       principalResolver: resolverFor(),
     });
@@ -392,6 +415,7 @@ describe("clinical record routes (allergy audit, ACI-0114 fix)", () => {
     const audit = auditRepository();
     const app = buildApp({
       clinicalGateway: gateway,
+      clinicalAuditOperationKey: AUDIT_OPERATION_KEY,
       clinicalRecordAuditRepository: audit,
       principalResolver: resolverFor(
         doctorPrincipal({ tenantId: "tenant-b", clinicId: "clinic-b" }),
@@ -407,5 +431,137 @@ describe("clinical record routes (allergy audit, ACI-0114 fix)", () => {
     expect(response.statusCode).toBe(403);
     expect(gateway.recordVitalSign).not.toHaveBeenCalled();
     expect(audit.append).not.toHaveBeenCalled();
+  });
+});
+
+describe("clinical record audit state machine (VR-0114-R2)", () => {
+  it("records ATTEMPTED then FAILED with a stable failure code when the gateway deterministically rejects", async () => {
+    const gateway = gatewayStub();
+    gateway.recordVitalSign.mockRejectedValue(
+      new AppError(
+        404,
+        "ENCOUNTER_NOT_FOUND",
+        "未找到当前诊所范围内的接诊记录。",
+        false,
+      ),
+    );
+    const audit = auditRepository();
+    const callOrder: string[] = [];
+    audit.append.mockImplementation(async (input) => {
+      callOrder.push(`audit:${input.outcome}`);
+    });
+    const app = buildApp({
+      clinicalGateway: gateway,
+      clinicalAuditOperationKey: AUDIT_OPERATION_KEY,
+      clinicalRecordAuditRepository: audit,
+      principalResolver: resolverFor(),
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/vital-signs",
+      headers: { ...headers, "idempotency-key": "vital-fail-1" },
+      payload: vitalSignPayload,
+    });
+
+    expect(response.statusCode).toBe(404);
+    expect(callOrder).toEqual(["audit:ATTEMPTED", "audit:FAILED"]);
+    expect(audit.append).toHaveBeenNthCalledWith(
+      2,
+      expect.objectContaining({
+        action: "VITAL_SIGN_CREATE",
+        outcome: "FAILED",
+        failureCode: "ENCOUNTER_NOT_FOUND",
+        operationId: expect.stringMatching(/^[a-f0-9]{64}$/u),
+      }),
+    );
+  });
+
+  it("records OUTCOME_UNKNOWN instead of FAILED when the gateway failure is retryable", async () => {
+    const gateway = gatewayStub();
+    gateway.recordVitalSign.mockRejectedValue(
+      new AppError(
+        503,
+        "CLINICAL_PLATFORM_UNAVAILABLE",
+        "临床数据平台尚未就绪。",
+        true,
+      ),
+    );
+    const audit = auditRepository();
+    const app = buildApp({
+      clinicalGateway: gateway,
+      clinicalAuditOperationKey: AUDIT_OPERATION_KEY,
+      clinicalRecordAuditRepository: audit,
+      principalResolver: resolverFor(),
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/vital-signs",
+      headers: { ...headers, "idempotency-key": "vital-unknown-1" },
+      payload: vitalSignPayload,
+    });
+
+    expect(response.statusCode).toBe(503);
+    expect(audit.append).toHaveBeenCalledTimes(2);
+    expect(audit.append).toHaveBeenNthCalledWith(
+      2,
+      expect.objectContaining({
+        action: "VITAL_SIGN_CREATE",
+        outcome: "OUTCOME_UNKNOWN",
+        failureCode: "CLINICAL_PLATFORM_UNAVAILABLE",
+      }),
+    );
+  });
+
+  it("fails closed before the allergy read when the ATTEMPTED audit append rejects", async () => {
+    const gateway = gatewayStub();
+    const audit = auditRepository();
+    audit.append.mockRejectedValue(new Error("audit storage unavailable"));
+    const app = buildApp({
+      clinicalGateway: gateway,
+      clinicalAuditOperationKey: AUDIT_OPERATION_KEY,
+      clinicalRecordAuditRepository: audit,
+      principalResolver: resolverFor(),
+    });
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/patients/patient-1/allergies",
+      headers,
+    });
+
+    expect(response.statusCode).toBe(503);
+    expect(response.json()).toMatchObject({
+      error: { code: "CLINICAL_AUDIT_WRITE_FAILED", retryable: true },
+    });
+    expect(gateway.listPatientAllergies).not.toHaveBeenCalled();
+  });
+
+  it("derives distinct operationIds for distinct idempotency keys", async () => {
+    const gateway = gatewayStub();
+    const audit = auditRepository();
+    const app = buildApp({
+      clinicalGateway: gateway,
+      clinicalAuditOperationKey: AUDIT_OPERATION_KEY,
+      clinicalRecordAuditRepository: audit,
+      principalResolver: resolverFor(),
+    });
+    for (const suffix of ["a", "b"]) {
+      const response = await app.inject({
+        method: "POST",
+        url: "/v1/vital-signs",
+        headers: {
+          ...headers,
+          "idempotency-key": "stable-op-key-1" + suffix,
+        },
+        payload: vitalSignPayload,
+      });
+      expect(response.statusCode).toBe(200);
+    }
+    const attemptedCalls = audit.append.mock.calls.filter(
+      (call) => call[0].outcome === "ATTEMPTED",
+    );
+    expect(attemptedCalls).toHaveLength(2);
+    expect(attemptedCalls[0][0].operationId).not.toBe(
+      attemptedCalls[1][0].operationId,
+    );
   });
 });

@@ -1,7 +1,8 @@
 export type ClinicalRecordAuditAction =
   "VITAL_SIGN_CREATE" | "ALLERGY_CREATE" | "ALLERGY_READ";
 
-export type ClinicalRecordAuditOutcome = "ATTEMPTED" | "SUCCEEDED";
+export type ClinicalRecordAuditOutcome =
+  "ATTEMPTED" | "SUCCEEDED" | "FAILED" | "OUTCOME_UNKNOWN";
 
 export interface ClinicalRecordAuditInput {
   tenantId: string;
@@ -16,6 +17,10 @@ export interface ClinicalRecordAuditInput {
   resourceType?: "Observation" | "AllergyIntolerance";
   resourceId?: string;
   idempotencyKey?: string;
+  /** HMAC 派生的幂等业务操作标识；同一操作重试共享，终态去重依赖它。 */
+  operationId?: string;
+  /** 终态为 FAILED/OUTCOME_UNKNOWN 时的稳定错误码；不得记录自由文本。 */
+  failureCode?: string;
 }
 
 export interface ClinicalRecordAuditRepository {

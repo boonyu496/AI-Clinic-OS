@@ -168,7 +168,7 @@ describe("evaluateAuthorization", () => {
         action: "DOCTOR_WORKSPACE_READ",
         resourceScope: scope,
       }),
-    ).toEqual({ outcome: "ALLOW" });
+    ).toEqual({ outcome: "ALLOW", authorizedRole: "DOCTOR" });
   });
 
   it("denies an action without an explicit catalog entry", () => {
@@ -230,7 +230,7 @@ describe("evaluateAuthorization", () => {
             action,
             resourceScope: scope,
           }),
-        ).toEqual({ outcome: "ALLOW" });
+        ).toEqual({ outcome: "ALLOW", authorizedRole: role });
       }
     }
   });
@@ -282,6 +282,31 @@ describe("evaluateAuthorization", () => {
           resourceScope,
         }),
       ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+    }
+  });
+
+  it("attributes the scope-matched allowed role stably regardless of roleAssignments order", () => {
+    const reversed = doctorPrincipal({
+      roleAssignments: [
+        { role: "NURSE", ...scope, active: true },
+        { role: "DOCTOR", ...scope, active: true },
+      ],
+    });
+    const ordered = doctorPrincipal({
+      roleAssignments: [
+        { role: "DOCTOR", ...scope, active: true },
+        { role: "NURSE", ...scope, active: true },
+      ],
+    });
+
+    for (const principal of [reversed, ordered]) {
+      expect(
+        evaluateAuthorization({
+          principal,
+          action: "VITAL_SIGN_CREATE",
+          resourceScope: scope,
+        }),
+      ).toEqual({ outcome: "ALLOW", authorizedRole: "DOCTOR" });
     }
   });
 });

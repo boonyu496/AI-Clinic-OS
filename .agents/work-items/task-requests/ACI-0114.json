@@ -18,7 +18,7 @@
     {
       "kind": "dependency",
       "uri": "repo://.agents/work-items/ACI-0113.json",
-      "integrity_sha256": "300858c585c260a0a34f17048d8cf1b4ecadcabe3bb9ccad30f8a23f9476f119",
+      "integrity_sha256": "dde07b734b5b0ebe0fbfd1468a126bc5122190f73451e5d3dce3ae79ae280045",
       "classification": "NO_PATIENT_DATA",
       "note": "ACI-0113 DONE (ACCEPTED_LOCAL_BRANCH_ONLY): Quick Visit one-click Encounter with fail-closed behavior and targeted tests."
     },
@@ -57,6 +57,9 @@
     "services/integration/src/routes/clinical-records.test.ts",
     "services/integration/src/domain/clinical-record.ts",
     "services/integration/src/domain/authorization-actions.ts",
+    "services/integration/src/domain/authorization.ts",
+    "services/integration/src/domain/authorization.test.ts",
+    "services/integration/src/config.ts",
     "services/integration/src/ports/clinical-gateway.ts",
     "services/integration/src/ports/clinical-record-audit-repository.ts",
     "services/integration/src/database/clinical-record-audit-repository.ts",

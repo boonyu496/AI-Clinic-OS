@@ -57,6 +57,10 @@ const environmentSchema = z
     MEDPLUM_BASE_URL: optionalUrl,
     MEDPLUM_CLIENT_ID: optionalString,
     MEDPLUM_CLIENT_SECRET: optionalString,
+    CLINICAL_AUDIT_HASH_KEY: z.preprocess(
+      emptyToUndefined,
+      z.string().min(32).max(256).optional(),
+    ),
     MEDPLUM_PATIENT_NUMBER_SYSTEM: z
       .string()
       .url()

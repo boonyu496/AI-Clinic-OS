@@ -1,8 +1,10 @@
+import { createHmac } from "node:crypto";
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import { authorizationActionIds } from "../domain/authorization-actions.js";
 import type {
   AuthenticatedPrincipal,
   AuthorizationAction,
+  AuthorizationDecision,
   ResourceScope,
 } from "../domain/authorization.js";
 import {
@@ -30,6 +32,8 @@ export interface PatientRouteOptions {
   principalResolver?: PrincipalResolver;
   authorizationService?: AuthorizationService;
   clinicalRecordAuditRepository?: ClinicalRecordAuditRepository;
+  /** 托管审计密钥：operationId 用 HMAC-SHA-256 派生，原始幂等键不落库。 */
+  clinicalAuditOperationKey?: string;
 }
 
 function firstHeader(value: string | string[] | undefined): string | undefined {
@@ -66,7 +70,7 @@ function requireAllowed(
   principal: AuthenticatedPrincipal,
   action: AuthorizationAction,
   resourceScope: ResourceScope,
-): void {
+): Extract<AuthorizationDecision, { outcome: "ALLOW" }> {
   const decision = authorizationService.authorize({
     principal,
     action,
@@ -81,17 +85,21 @@ function requireAllowed(
       false,
     );
   }
+
+  return decision;
 }
 
-function auditActor(principal: AuthenticatedPrincipal): {
+function auditActor(
+  principal: AuthenticatedPrincipal,
+  authorization: Extract<AuthorizationDecision, { outcome: "ALLOW" }>,
+): {
   actorId: string;
   actorRole: string;
 } {
   return {
     actorId: principal.id,
-    actorRole:
-      principal.roleAssignments.find((assignment) => assignment.active)?.role ??
-      "UNKNOWN",
+    // 角色归因来自本次服务端授权决策中实际使用的角色，与授权结论同源。
+    actorRole: authorization.authorizedRole,
   };
 }
 
@@ -99,14 +107,66 @@ function auditActor(principal: AuthenticatedPrincipal): {
  * 仅三个临床记录端点要求专用审计存储；一般患者流程（搜索/建档/接诊）
  * 沿用既有基线，不因本切片扩大审计依赖面。
  */
-function requireClinicalAudit(
-  options: PatientRouteOptions,
-): ClinicalRecordAuditRepository {
-  return requireConfigured(
+function requireClinicalAudit(options: PatientRouteOptions): {
+  audit: ClinicalRecordAuditRepository;
+  operationKey: string;
+} {
+  const audit = requireConfigured(
     options.clinicalRecordAuditRepository,
     "CLINICAL_AUDIT_UNCONFIGURED",
     "临床审计存储尚未配置，系统不会执行患者临床记录读写。",
   );
+  const operationKey = requireConfigured(
+    options.clinicalAuditOperationKey,
+    "CLINICAL_AUDIT_UNCONFIGURED",
+    "临床审计操作密钥尚未配置，系统不会执行患者临床记录读写。",
+  );
+  return { audit, operationKey };
+}
+
+/**
+ * operationId = HMAC-SHA-256(托管密钥, action:tenant:clinic:patient:唯一部分)。
+ * 同一幂等业务操作的重试共享同一 operationId，支撑审计终态去重与对账；
+ * correlationId 表示单次 HTTP 调用，两者不可互相替代。读取侧以
+ * correlationId 作为唯一部分（每次读取是独立的披露事件）。
+ */
+function auditOperationId(
+  operationKey: string,
+  parts: {
+    action: string;
+    context: { tenantId: string; clinicId: string };
+    patientId: string;
+    uniquePart: string;
+  },
+): string {
+  return createHmac("sha256", operationKey)
+    .update(
+      [
+        parts.action,
+        parts.context.tenantId,
+        parts.context.clinicId,
+        parts.patientId,
+        parts.uniquePart,
+      ].join(":"),
+    )
+    .digest("hex");
+}
+
+/**
+ * 网关失败分类：可重试错误（超时/暂时不可用）意味着结果未知，
+ * 不得断言为 FAILED；确定性业务拒绝记录为 FAILED。
+ */
+function terminalOutcomeFor(error: unknown): {
+  outcome: "FAILED" | "OUTCOME_UNKNOWN";
+  failureCode: string;
+} {
+  if (error instanceof AppError) {
+    return {
+      outcome: error.retryable ? "OUTCOME_UNKNOWN" : "FAILED",
+      failureCode: error.code,
+    };
+  }
+  return { outcome: "OUTCOME_UNKNOWN", failureCode: "GATEWAY_ERROR" };
 }
 
 /**
@@ -251,17 +311,23 @@ export function registerPatientRoutes(
       authorizationActionIds.VITAL_SIGN_CREATE,
     );
     const principal = await dependencies.principalResolver.resolve(request);
-    requireAllowed(
+    const authorization = requireAllowed(
       dependencies.authorizationService,
       principal,
       dependencies.action,
       dependencies.context,
     );
-    const clinicalRecordAudit = requireClinicalAudit(options);
+    const { audit, operationKey } = requireClinicalAudit(options);
     const input = vitalSignSchema.parse(request.body);
     const key = idempotencyKey(request);
-    const actor = auditActor(principal);
-    await appendAuditOrThrow(clinicalRecordAudit, {
+    const actor = auditActor(principal, authorization);
+    const operationId = auditOperationId(operationKey, {
+      action: "VITAL_SIGN_CREATE",
+      context: dependencies.context,
+      patientId: input.patientId,
+      uniquePart: key,
+    });
+    await appendAuditOrThrow(audit, {
       ...dependencies.context,
       ...actor,
       correlationId: request.id,
@@ -270,13 +336,32 @@ export function registerPatientRoutes(
       patientId: input.patientId,
       ...(input.encounterId ? { encounterId: input.encounterId } : {}),
       idempotencyKey: key,
+      operationId,
     });
-    const record = await dependencies.gateway.recordVitalSign(
-      dependencies.context,
-      input,
-      key,
-    );
-    await appendAuditOrThrow(clinicalRecordAudit, {
+    let record;
+    try {
+      record = await dependencies.gateway.recordVitalSign(
+        dependencies.context,
+        input,
+        key,
+      );
+    } catch (error) {
+      const terminal = terminalOutcomeFor(error);
+      await appendAuditOrThrow(audit, {
+        ...dependencies.context,
+        ...actor,
+        correlationId: request.id,
+        action: "VITAL_SIGN_CREATE",
+        outcome: terminal.outcome,
+        failureCode: terminal.failureCode,
+        patientId: input.patientId,
+        ...(input.encounterId ? { encounterId: input.encounterId } : {}),
+        idempotencyKey: key,
+        operationId,
+      });
+      throw error;
+    }
+    await appendAuditOrThrow(audit, {
       ...dependencies.context,
       ...actor,
       correlationId: request.id,
@@ -287,6 +372,7 @@ export function registerPatientRoutes(
       resourceType: "Observation",
       resourceId: record.id,
       idempotencyKey: key,
+      operationId,
     });
 
     return {
@@ -302,7 +388,7 @@ export function registerPatientRoutes(
       authorizationActionIds.ALLERGY_READ,
     );
     const principal = await dependencies.principalResolver.resolve(request);
-    requireAllowed(
+    const authorization = requireAllowed(
       dependencies.authorizationService,
       principal,
       dependencies.action,
@@ -318,18 +404,51 @@ export function registerPatientRoutes(
         false,
       );
     }
-    const clinicalRecordAudit = requireClinicalAudit(options);
-    const allergies = await dependencies.gateway.listPatientAllergies(
-      dependencies.context,
+    const { audit, operationKey } = requireClinicalAudit(options);
+    const actor = auditActor(principal, authorization);
+    const operationId = auditOperationId(operationKey, {
+      action: "ALLERGY_READ",
+      context: dependencies.context,
       patientId,
-    );
-    await appendAuditOrThrow(clinicalRecordAudit, {
+      uniquePart: request.id,
+    });
+    await appendAuditOrThrow(audit, {
       ...dependencies.context,
-      ...auditActor(principal),
+      ...actor,
+      correlationId: request.id,
+      action: "ALLERGY_READ",
+      outcome: "ATTEMPTED",
+      patientId,
+      operationId,
+    });
+    let allergies;
+    try {
+      allergies = await dependencies.gateway.listPatientAllergies(
+        dependencies.context,
+        patientId,
+      );
+    } catch (error) {
+      const terminal = terminalOutcomeFor(error);
+      await appendAuditOrThrow(audit, {
+        ...dependencies.context,
+        ...actor,
+        correlationId: request.id,
+        action: "ALLERGY_READ",
+        outcome: terminal.outcome,
+        failureCode: terminal.failureCode,
+        patientId,
+        operationId,
+      });
+      throw error;
+    }
+    await appendAuditOrThrow(audit, {
+      ...dependencies.context,
+      ...actor,
       correlationId: request.id,
       action: "ALLERGY_READ",
       outcome: "SUCCEEDED",
       patientId,
+      operationId,
     });
 
     return {
@@ -345,17 +464,23 @@ export function registerPatientRoutes(
       authorizationActionIds.ALLERGY_CREATE,
     );
     const principal = await dependencies.principalResolver.resolve(request);
-    requireAllowed(
+    const authorization = requireAllowed(
       dependencies.authorizationService,
       principal,
       dependencies.action,
       dependencies.context,
     );
-    const clinicalRecordAudit = requireClinicalAudit(options);
+    const { audit, operationKey } = requireClinicalAudit(options);
     const input = allergyIntoleranceSchema.parse(request.body);
     const key = idempotencyKey(request);
-    const actor = auditActor(principal);
-    await appendAuditOrThrow(clinicalRecordAudit, {
+    const actor = auditActor(principal, authorization);
+    const operationId = auditOperationId(operationKey, {
+      action: "ALLERGY_CREATE",
+      context: dependencies.context,
+      patientId: input.patientId,
+      uniquePart: key,
+    });
+    await appendAuditOrThrow(audit, {
       ...dependencies.context,
       ...actor,
       correlationId: request.id,
@@ -363,13 +488,31 @@ export function registerPatientRoutes(
       outcome: "ATTEMPTED",
       patientId: input.patientId,
       idempotencyKey: key,
+      operationId,
     });
-    const record = await dependencies.gateway.recordAllergy(
-      dependencies.context,
-      input,
-      key,
-    );
-    await appendAuditOrThrow(clinicalRecordAudit, {
+    let record;
+    try {
+      record = await dependencies.gateway.recordAllergy(
+        dependencies.context,
+        input,
+        key,
+      );
+    } catch (error) {
+      const terminal = terminalOutcomeFor(error);
+      await appendAuditOrThrow(audit, {
+        ...dependencies.context,
+        ...actor,
+        correlationId: request.id,
+        action: "ALLERGY_CREATE",
+        outcome: terminal.outcome,
+        failureCode: terminal.failureCode,
+        patientId: input.patientId,
+        idempotencyKey: key,
+        operationId,
+      });
+      throw error;
+    }
+    await appendAuditOrThrow(audit, {
       ...dependencies.context,
       ...actor,
       correlationId: request.id,
@@ -379,6 +522,7 @@ export function registerPatientRoutes(
       resourceType: "AllergyIntolerance",
       resourceId: record.id,
       idempotencyKey: key,
+      operationId,
     });
 
     return {

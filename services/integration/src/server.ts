@@ -196,7 +196,12 @@ const app = buildApp({
     ? { mfaEncryptionKeyHex: environment.MFA_ENCRYPTION_KEY_HEX }
     : {}),
   ...(workspaceAccessAuditRepository ? { workspaceAccessAuditRepository } : {}),
-  ...(clinicalRecordAuditRepository ? { clinicalRecordAuditRepository } : {}),
+  ...(clinicalRecordAuditRepository && environment.CLINICAL_AUDIT_HASH_KEY
+    ? {
+        clinicalRecordAuditRepository,
+        clinicalAuditOperationKey: environment.CLINICAL_AUDIT_HASH_KEY,
+      }
+    : {}),
   ...(constructionNoteDependencies
     ? {
         encounterNoteRepository:

@@ -23,6 +23,9 @@
     "services/integration/src/routes/clinical-records.test.ts",
     "services/integration/src/domain/clinical-record.ts",
     "services/integration/src/domain/authorization-actions.ts",
+    "services/integration/src/domain/authorization.ts",
+    "services/integration/src/domain/authorization.test.ts",
+    "services/integration/src/config.ts",
     "services/integration/src/ports/clinical-gateway.ts",
     "services/integration/src/ports/clinical-record-audit-repository.ts",
     "services/integration/src/database/clinical-record-audit-repository.ts",
@@ -51,7 +54,7 @@
   "validation_principal": "manus.independent-review",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0114.json",
-    "integrity_sha256": "182306195baf33dc9698174282c17080736868a386bc18c8811394745b72d70a"
+    "integrity_sha256": "97062f6c7da7df3feedeffe2291515201e05814eedc2549908b037b84189b7d2"
   },
   "human_gate_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0114-owner-approval.json",
@@ -59,7 +62,7 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0114.json",
-    "integrity_sha256": "b5c733fa8146114188a81636d4bdcfcc4892c44e753561fcc8d279de14792738"
+    "integrity_sha256": "2bfa3690353fb4caa3107bf0c1423741e741add9a976e59ec76cc2c086916556"
   },
   "approval_principal": "project_owner@ai-clinic-os",
   "implementation_authorized": true,

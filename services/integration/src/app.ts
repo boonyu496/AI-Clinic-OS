@@ -40,6 +40,7 @@ export interface BuildAppOptions {
   logger?: boolean;
   clinicalGateway?: ClinicalGateway;
   clinicalRecordAuditRepository?: ClinicalRecordAuditRepository;
+  clinicalAuditOperationKey?: string;
   encounterNoteRepository?: EncounterNoteRepository;
   aiDraftRepository?: AiDraftRepository;
   aiDraftApplicationService?: AiDraftApplicationService;
@@ -198,6 +199,9 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     ...(options.clinicalRecordAuditRepository
       ? { clinicalRecordAuditRepository: options.clinicalRecordAuditRepository }
+      : {}),
+    ...(options.clinicalAuditOperationKey
+      ? { clinicalAuditOperationKey: options.clinicalAuditOperationKey }
       : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
