@@ -166,7 +166,10 @@ function terminalOutcomeFor(error: unknown): {
       failureCode: error.code,
     };
   }
-  return { outcome: "OUTCOME_UNKNOWN", failureCode: "GATEWAY_ERROR" };
+  return {
+    outcome: "OUTCOME_UNKNOWN",
+    failureCode: "CLINICAL_PLATFORM_OUTCOME_UNKNOWN",
+  };
 }
 
 /**

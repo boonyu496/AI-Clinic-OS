@@ -264,6 +264,63 @@ function hasScope(
   );
 }
 
+// 确定性 OperationOutcome：Medplum 在提交前明确拒绝，可证明未写入。
+const DETERMINISTIC_OPERATION_OUTCOME_CODES = new Set([
+  "invalid",
+  "structure",
+  "security",
+  "forbidden",
+  "not-found",
+  "conflict",
+  "business-rule",
+  "duplicate",
+  "code-invalid",
+  "extension",
+  "too-costly",
+  "not-supported",
+]);
+
+function isDeterministicMedplumOperationOutcome(error: unknown): boolean {
+  if (!(error instanceof OperationOutcomeError)) {
+    return false;
+  }
+  const code = error.outcome.issue?.[0]?.code;
+  return (
+    typeof code === "string" && DETERMINISTIC_OPERATION_OUTCOME_CODES.has(code)
+  );
+}
+
+/**
+ * transport/HTTP 错误分类：保留 AppError 作为跨层错误信封，
+ * 不把 provider SDK 类型泄漏到领域/路由层。
+ * - 确定性 OperationOutcome → CLINICAL_PLATFORM_REJECTED（不可重试，可记 FAILED）；
+ * - 其余（断开/响应未完成/5xx/429/客户端超时）→ CLINICAL_PLATFORM_OUTCOME_UNKNOWN
+ *   （可重试，必须记 OUTCOME_UNKNOWN，不得断言未写入）。
+ */
+function toClinicalPlatformError(error: unknown): AppError {
+  if (error instanceof AppError) {
+    return error;
+  }
+
+  if (isDeterministicMedplumOperationOutcome(error)) {
+    return new AppError(
+      502,
+      "CLINICAL_PLATFORM_REJECTED",
+      "临床数据平台拒绝了本次操作。",
+      false,
+      { cause: error },
+    );
+  }
+
+  return new AppError(
+    502,
+    "CLINICAL_PLATFORM_OUTCOME_UNKNOWN",
+    "临床数据平台响应不完整，操作结果未确认，请勿假设已写入或未写入。",
+    true,
+    { cause: error },
+  );
+}
+
 function encounterPatientId(encounter: Encounter): string | undefined {
   const reference = encounter.subject?.reference;
   return reference?.startsWith("Patient/")
@@ -354,17 +411,7 @@ export class MedplumClinicalGateway implements ClinicalGateway {
     try {
       return await operation();
     } catch (error) {
-      if (error instanceof AppError) {
-        throw error;
-      }
-
-      throw new AppError(
-        502,
-        "CLINICAL_PLATFORM_ERROR",
-        "临床数据平台暂时无法完成请求。",
-        false,
-        { cause: error },
-      );
+      throw toClinicalPlatformError(error);
     }
   }
 

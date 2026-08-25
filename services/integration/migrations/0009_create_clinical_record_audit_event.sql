@@ -48,6 +48,45 @@ CREATE INDEX clinical_record_audit_scope_actor_idx
 -- Append-only: the application role must never mutate audit history.
 REVOKE UPDATE, DELETE, TRUNCATE ON clinical_record_audit_event FROM PUBLIC;
 
+-- Database-level append-only enforcement: a BEFORE mutation trigger rejects
+-- UPDATE/DELETE/TRUNCATE even for the table owner; corrections must append a
+-- new linked audit event instead of rewriting history.
+CREATE FUNCTION prevent_clinical_audit_mutation()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $
+BEGIN
+    RAISE EXCEPTION 'clinical_record_audit_event is append-only';
+END;
+$;
+
+REVOKE EXECUTE ON FUNCTION prevent_clinical_audit_mutation() FROM PUBLIC;
+
+CREATE TRIGGER clinical_audit_no_mutation
+BEFORE UPDATE OR DELETE OR TRUNCATE ON clinical_record_audit_event
+FOR EACH STATEMENT EXECUTE FUNCTION prevent_clinical_audit_mutation();
+
+-- Dedicated runtime application role, separated from the migration owner:
+-- INSERT/SELECT only, so audit history cannot be mutated by the app connection.
+DO $
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'clinic_integration_app') THEN
+    CREATE ROLE clinic_integration_app LOGIN;
+  END IF;
+END
+$;
+
+GRANT INSERT, SELECT ON clinical_record_audit_event TO clinic_integration_app;
+REVOKE UPDATE, DELETE, TRUNCATE ON clinical_record_audit_event
+  FROM clinic_integration_app;
+
+-- Runtime composition note: server.ts must connect with the
+-- clinic_integration_app role for audit writes; permission verification
+-- (UPDATE/DELETE/TRUNCATE rejection with a real role connection) requires a
+-- PostgreSQL integration environment and is gated with the synthetic
+-- Medplum integration run.
+-- Rollback: DROP TRIGGER clinical_audit_no_mutation ON clinical_record_audit_event;
+-- Rollback: DROP FUNCTION prevent_clinical_audit_mutation();
 -- Rollback: DROP TABLE clinical_record_audit_event;
 -- Permissions: service account requires INSERT (and SELECT for audit review) on
 -- this table only; no privilege escalation beyond the existing audit tables.

@@ -537,3 +537,65 @@ describe("Medplum clinical gateway encounter ownership (ACI-0114 B-01)", () => {
     expect(transport.createdObservation).toBeUndefined();
   });
 });
+
+describe("Medplum transport failure classification (VR-0114-R3)", () => {
+  function vitalWriteTransport(): FakeTransport {
+    const transport = new FakeTransport();
+    transport.patientToRead = {
+      resourceType: "Patient",
+      id: "patient-1",
+      meta: {
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+    };
+    return transport;
+  }
+
+  const vitalInput = {
+    patientId: "patient-1",
+    code: "heart-rate" as const,
+    value: 72,
+    unit: "bpm",
+    observedAt: "2026-08-25T10:00:00.000Z",
+  };
+
+  it("classifies undeterminable transport failures as retryable OUTCOME_UNKNOWN, never FAILED", async () => {
+    const transport = vitalWriteTransport();
+    transport.conditionalCreateObservation = async () => {
+      throw new Error("socket reset");
+    };
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+
+    await expect(
+      gateway.recordVitalSign(context, vitalInput, "classify-key-1"),
+    ).rejects.toMatchObject({
+      code: "CLINICAL_PLATFORM_OUTCOME_UNKNOWN",
+      retryable: true,
+    });
+  });
+
+  it("keeps deterministic Medplum OperationOutcome rejections non-retryable with a controlled code", async () => {
+    const transport = vitalWriteTransport();
+    transport.conditionalCreateObservation = async () => {
+      throw new OperationOutcomeError({
+        resourceType: "OperationOutcome",
+        issue: [
+          { severity: "error", code: "invalid", diagnostics: "bad value" },
+        ],
+      });
+    };
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+
+    await expect(
+      gateway.recordVitalSign(context, vitalInput, "classify-key-2"),
+    ).rejects.toMatchObject({
+      code: "CLINICAL_PLATFORM_REJECTED",
+      retryable: false,
+    });
+  });
+});
