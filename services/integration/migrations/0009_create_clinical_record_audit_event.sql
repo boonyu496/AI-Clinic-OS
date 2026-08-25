@@ -54,11 +54,11 @@ REVOKE UPDATE, DELETE, TRUNCATE ON clinical_record_audit_event FROM PUBLIC;
 CREATE FUNCTION prevent_clinical_audit_mutation()
 RETURNS trigger
 LANGUAGE plpgsql
-AS $
+AS $$
 BEGIN
     RAISE EXCEPTION 'clinical_record_audit_event is append-only';
 END;
-$;
+$$;
 
 REVOKE EXECUTE ON FUNCTION prevent_clinical_audit_mutation() FROM PUBLIC;
 
@@ -68,13 +68,13 @@ FOR EACH STATEMENT EXECUTE FUNCTION prevent_clinical_audit_mutation();
 
 -- Dedicated runtime application role, separated from the migration owner:
 -- INSERT/SELECT only, so audit history cannot be mutated by the app connection.
-DO $
+DO $$
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'clinic_integration_app') THEN
     CREATE ROLE clinic_integration_app LOGIN;
   END IF;
 END
-$;
+$$;
 
 GRANT INSERT, SELECT ON clinical_record_audit_event TO clinic_integration_app;
 REVOKE UPDATE, DELETE, TRUNCATE ON clinical_record_audit_event
