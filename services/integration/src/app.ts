@@ -9,6 +9,7 @@ import type { AuthorizationService } from "./ports/authorization-service.js";
 import type { BillingProvider } from "./ports/billing-provider.js";
 import type { ClinicProfileReadPort } from "./ports/clinic-profile-read-port.js";
 import type { ClinicalGateway } from "./ports/clinical-gateway.js";
+import type { ClinicalRecordAuditRepository } from "./ports/clinical-record-audit-repository.js";
 import type { DrugCatalogReader } from "./ports/drug-catalog-reader.js";
 import type { DisplayPreferencesRepository } from "./ports/display-preferences-repository.js";
 import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
@@ -38,6 +39,7 @@ const CORRELATION_ID_PATTERN = /^[A-Za-z0-9._:-]{1,128}$/;
 export interface BuildAppOptions {
   logger?: boolean;
   clinicalGateway?: ClinicalGateway;
+  clinicalRecordAuditRepository?: ClinicalRecordAuditRepository;
   encounterNoteRepository?: EncounterNoteRepository;
   aiDraftRepository?: AiDraftRepository;
   aiDraftApplicationService?: AiDraftApplicationService;
@@ -193,6 +195,9 @@ export function buildApp(options: BuildAppOptions = {}) {
   registerPatientRoutes(app, {
     ...(options.clinicalGateway
       ? { clinicalGateway: options.clinicalGateway }
+      : {}),
+    ...(options.clinicalRecordAuditRepository
+      ? { clinicalRecordAuditRepository: options.clinicalRecordAuditRepository }
       : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }

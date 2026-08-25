@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_FIX_AUTHORIZATION",
+  "work_item_id": "ACI-0114",
+  "scope": "ACI-0114 remediation of VR-0114 BLOCK findings B-01/B-02 on local branch; push NOT included; delivery merge still requires fresh review PASS + owner acceptance",
+  "authorized_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-08-25",
+  "owner_ruling_quote": "授权修复",
+  "authorized_remediation": [
+    "B-01: server-side encounter scope-tag and patient-ownership verification before attaching the optional encounter reference on vital-sign write",
+    "B-02: dedicated clinical record audit chain (clinicalRecordAuditRepository port, Postgres implementation, migration 0009, ATTEMPTED/SUCCEEDED orchestration, 503 CLINICAL_AUDIT_UNCONFIGURED / CLINICAL_AUDIT_WRITE_FAILED fail-closed)"
+  ],
+  "authorized_path_additions": [
+    "services/integration/src/ports/clinical-record-audit-repository.ts",
+    "services/integration/src/database/clinical-record-audit-repository.ts",
+    "services/integration/src/migrations/0009_create_clinical_record_audit_event.sql",
+    "services/integration/src/app.ts",
+    "services/integration/src/server.ts",
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts"
+  ]
+}

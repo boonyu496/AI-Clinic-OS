@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { MedplumClient } from "@medplum/core";
+import { MedplumClient, OperationOutcomeError } from "@medplum/core";
 import type {
   AllergyIntolerance,
   Encounter,
@@ -595,6 +595,43 @@ export class MedplumClinicalGateway implements ClinicalGateway {
         "PATIENT_NOT_FOUND",
         "未找到当前诊所范围内的患者。",
       );
+    }
+
+    // B-01 修复：可选 encounter 引用必须在服务端验证诊所范围与患者归属，
+    // 防止跨诊所/跨患者的临床资源链接。
+    if (input.encounterId) {
+      let encounter: IdentifiedEncounter;
+      try {
+        encounter = await this.transport.readEncounter(input.encounterId);
+      } catch (error) {
+        if (
+          error instanceof OperationOutcomeError &&
+          error.outcome.issue?.[0]?.code === "not-found"
+        ) {
+          throw new AppError(
+            404,
+            "ENCOUNTER_NOT_FOUND",
+            "未找到当前诊所范围内的接诊记录。",
+          );
+        }
+        throw new AppError(
+          502,
+          "CLINICAL_PLATFORM_ERROR",
+          "临床数据平台暂时无法完成请求。",
+          false,
+          { cause: error },
+        );
+      }
+      if (
+        !hasScope(encounter, context) ||
+        encounterPatientId(encounter) !== patient.id
+      ) {
+        throw new AppError(
+          404,
+          "ENCOUNTER_NOT_FOUND",
+          "未找到当前诊所范围内的接诊记录。",
+        );
+      }
     }
 
     const idempotencyCode = requestCode(

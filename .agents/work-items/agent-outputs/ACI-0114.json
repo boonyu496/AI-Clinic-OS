@@ -17,7 +17,7 @@
       "proof_ref": {
         "kind": "decision",
         "uri": "repo://.agents/work-items/approvals/ACI-0114-owner-approval.json",
-        "integrity_sha256": "ab3285bd813dde09102e30e925f91923bcfaac7f4d5d12f18450798e1685019e",
+        "integrity_sha256": "b5c733fa8146114188a81636d4bdcfcc4892c44e753561fcc8d279de14792738",
         "classification": "NO_PATIENT_DATA"
       },
       "issuer": "project_owner@ai-clinic-os",
@@ -30,7 +30,7 @@
     {
       "kind": "contract",
       "uri": "repo://.agents/work-items/task-requests/ACI-0114.json",
-      "integrity_sha256": "05cde170a425e887948e5456f604a2158c118daa68464eff3cc5a5bce14dab59",
+      "integrity_sha256": "300858c585c260a0a34f17048d8cf1b4ecadcabe3bb9ccad30f8a23f9476f119",
       "classification": "NO_PATIENT_DATA"
     }
   ],
