@@ -1518,3 +1518,35 @@
 - **阻塞或剩余风险**：真实 Medplum 合成环境联调未做（INTEGRATION-VERIFIED 缺口）；远程推送与 delivery 合入未授权；证据等级保持 TESTED。
 - **下一步明确动作**：所有者决定是否授权真实合成 Medplum 联调与推送/合入；发布前统一跑 corepack pnpm verify。
 - **建议技能**：ai-clinic-controlled-delivery（阶段 C 后续：联调授权决策或下一工作项登记）。
+
+## 交接记录：ACI-0114 生命体征与过敏史临床记录路由（IMPLEMENTED/TESTED）
+
+- 更新时间与状态：2026-08-24（本地时间），任务完成，候选提交 b6dcdd0（分支 aci-0114-vitals-allergy-history，基于 delivery/p0-doctor-workspace @ 6ae0ef7）。
+- 任务目标：ACI-0114 —— 患者生命体征记录（Observation）与过敏史读写（AllergyIntolerance）最小垂直切片。
+- 完成结果：
+  - 新增 domain/clinical-record.ts（zod schema：vitalSignSchema、allergyIntoleranceSchema 及记录类型）。
+  - ClinicalGateway 端口扩展 recordVitalSign / listPatientAllergies / recordAllergy；MedplumClinicalGateway 以 FHIR Observation（LOINC 编码）+ AllergyIntolerance 实现，带诊所范围 tag 与幂等 request tag，读写前服务端复核 scope。
+  - patients.ts 新增 POST /v1/vital-signs、POST /v1/allergies、GET /v1/patients/:patientId/allergies；授权动作 VITAL_SIGN_CREATE（DOCTOR/NURSE）、ALLERGY_READ（+CLINIC_ADMIN）、ALLERGY_CREATE（DOCTOR/NURSE）；写侧强制 Idempotency-Key；网关/身份/授权未配置一律 503 fail-closed。
+  - 测试：新增 routes/clinical-records.test.ts（8 用例：fail-closed、幂等键透传、400 校验不触达网关、403 跨租户拒绝等）；authorization 目录注册测试同步扩展；全套件 266 passed / 13 skipped（2 个文件 skip 为既有配置）。
+- 变更文件（15 个，见提交 b6dcdd0）：services/integration/src/{domain/clinical-record.ts,domain/authorization-actions.ts,domain/authorization.test.ts,ports/clinical-gateway.ts,routes/patients.ts,routes/clinical-records.test.ts,routes/{patients,encounters,doctor-workspace}.test.ts,app.authentication-audit.test.ts,adapters/medplum/medplum-clinical-gateway.ts} + .agents/work-items 四件套（ACI-0114.json、task-requests、agent-outputs、approvals）。
+- 实际执行的检查及结果：corepack pnpm typecheck=PASS；lint=无错误；format:check=PASS；validate:work-items=PASS；validate:handoffs=PASS；integration vitest 全量=266 passed/13 skipped。证据等级：TESTED（单测级，未做真实 Medplum 集成验证）。
+- 数据归属/权限/审计/临床安全影响：临床事实仍唯一落 Medplum/FHIR；授权目录为唯一注册源且测试锁定；跨租户 403 且不触达网关；本切片不含处方/签署/发药，不改变 AI 草稿确认边界。审计：沿用现有 workspace-access-audit 模式，本切片路由未新增专用审计事件（与 ACI-0113 同基线）——剩余风险之一。
+- 治理链修复说明：会话中 prettier 与治理 JSON 序列化冲突导致 task-request integrity 曾短暂漂移；最终以 prettier 规范字节 + 占位符等长重封（tr=05cde170…，ao=ab3285bd…，wi 自身哈希随动），validate:work-items PASS。另：.agents/work-items/evidence/ACI-0110-0111-batch-review-request.md 存在前一会话遗留的未提交追加（8 行），本次仅做了 prettier 格式化，未纳入本提交，归属待所有者裁定。
+- 阻塞或剩余风险：Medplum 真实环境集成验证未做；OIDC tampered-signature 用例出现过一次偶发失败（ASSERTION_INVALID vs ASSERTION_MALFORMED），复跑通过，建议后续排查其时间依赖性。
+- 下一步明确动作：由所有者对 b6dcdd0 执行验收评审；通过后决定是否本地合入 delivery 并补真实平台集成验证。
+
+## 交接记录：ACI-0114 Manus 独立复审 BLOCK，验收与合入按门禁停止
+
+- 更新时间与状态：2026-08-24（本地时间），复审完成，结论 BLOCK；所有者验收与 delivery 合入已按门禁停止，未执行。
+- 任务目标：执行 ACI-0114 的 Manus 复审 → 所有者验收 → delivery 合入链；复审未通过，链条在第一环终止。
+- 完成结果：
+  - 复审请求 evidence/ACI-0114-review-request.md 已发出（经 Manus 桌面端，只读复审）。
+  - Manus 独立复验：全套件 266 passed/13 skipped、新路由测试 8/8、OIDC 篡改用例连续 10/10（实施侧偶发失败未复现）。
+  - 结论 BLOCK，两项 P0 阻断：B-01 生命体征可选 encounterId 未做服务端 Encounter 范围/归属验证；B-02 vitals/allergy 读写缺专用临床审计链（违反"审计是功能的一部分"红线）。
+  - 修复方案：Manus 交付文档《ACI-0114-BLOCK-technical-remediation》（含最小修复清单、测试矩阵、迁移注意事项、四项风险裁定、联调前置条件）。
+- 变更文件：evidence/ACI-0114-review-request.md、evidence/ACI-0114-manus-review.md、validation-reports/ACI-0114-validation.json（VR-0114 BLOCK）。治理提交 b6cb6a6（分支 aci-0114-vitals-allergy-history，位于候选 b6dcdd0 之上）。
+- 实际执行的检查及结果：format:check PASS；validate:work-items PASS；validate:handoffs PASS。未修改应用代码。
+- 数据归属/权限/审计/临床安全影响：B-01 属跨范围临床引用完整性缺口；B-02 属审计红线缺口。两项均未进入 delivery，生产路径未受影响。
+- 阻塞或剩余风险：ACI-0114 保持候选状态（b6dcdd0 + b6cb6a6），不得合入 delivery；修复须为新的受控提交（涉及新审计端口 + 迁移，超出当前 allowed_paths 中已实施范围，需所有者确认扩展授权）。
+- 下一步明确动作：所有者裁决——(a) 授权按 Manus 最小修复清单实施修复（B-01 服务端 Encounter 归属校验 + B-02 clinicalRecordAuditRepository 端口/迁移/路由编排），完成后重跑门禁并重新提交 Manus 复审；或 (b) 暂停 ACI-0114。
+- 建议使用的技能：ai-clinic-controlled-delivery（修复子工作项登记 → 实施 → 门禁 → 复审）。

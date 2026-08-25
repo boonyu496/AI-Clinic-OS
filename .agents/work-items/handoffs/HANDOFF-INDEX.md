@@ -52,4 +52,5 @@
 >
 > > | ACI-0112 | AWAITING_VALIDATION | 早期患者原型垂直切片候选 b63fee2 已固定（route 层定向测试 9 用例全绿）；等待 Manus 复审与真实 Medplum 合成环境联调授权。 |
 >
-> > | ACI-0113 | DONE | 所有者验收完成（2026-08-24）：候选 b6460f3（7 用例含幂等重放）、Manus 复审无红线违反且阻断项已修复、lint/typecheck/unit 全量 258 用例 PASS；真实 Medplum 联调与推送/合入仍需单独授权。 |
+> > | ACI-0113 | DONE | 所有者验收完成（2026-08-24）：候选 b6460f3（7 用例含幂等重放）、Manus 复审无红线违反且阻断项已修复、lint/typecheck/unit 全量 258 用例 PASS；本地 delivery 合入 6ae0ef7（fast-forward，未推送远程）。 |
+> > | ACI-0114 | REVIEW_BLOCKED | 实施候选 b6dcdd0（266 用例全绿）；Manus 复审 BLOCK（VR-0114：B-01 encounter 归属校验缺失、B-02 临床审计链缺失），验收/合入停止，待所有者裁决修复授权。 |
