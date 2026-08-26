@@ -1594,3 +1594,15 @@
 - 阻塞或剩余风险：真实 Medplum 平台验证仍未做（本记录只证明受控 stub 合成联调）；.agents/work-items/evidence/ACI-0110-0111-batch-review-request.md 仍有前会话遗留未提交追加（归属待裁定，本次提交不包含）。
 - 下一步明确动作：所有者对 aci-0114-vitals-allergy-history 分支执行验收评审（两项集成前置均已闭环）；批准后方可推送远程并合入 delivery；未经所有者签字不得合并或宣称 PRODUCTION-READY。
 - 建议使用的技能：ai-clinic-controlled-delivery（所有者验收 → 远程授权 → delivery 合入）。
+
+## 交接记录：ACI-0114 所有者验收材料包就绪，提请最终签字（push/merge 仍 NOT_AUTHORIZED）
+
+- 更新时间与状态：2026-08-26（本地时间）。两项集成前置闭环后，已按治理惯例准备所有者验收材料包并登记 PENDING 人工门禁；未推送远程、未合入 delivery，等待所有者显式签字授权。
+- 任务目标：推进 ACI-0114 验收前最后一步——整理全链验证证据、形成可签收的验收材料与门禁记录。
+- 完成结果：新增 (1) validation-reports/ACI-0114-integration-validation.json（VR-0114-INT：集成验证报告，verdict=INTEGRATION_VERIFIED_PENDING_OWNER_ACCEPTANCE）；(2) human-gates/ACI-0114-before-owner-acceptance.json（GATE-ACI-0114-OWNER-ACCEPTANCE-MERGE，state=PENDING，safe_default=STOP_NO_MERGE，push/merge=NOT_AUTHORIZED）；(3) evidence/ACI-0114-owner-acceptance-package.md（提交链 b6dcdd0→c0846a5、验证矩阵、边界与待裁决事项、所有者签字区）。
+- 变更文件：上述三个新治理文件 + 本条交接；无应用代码改动。
+- 实际执行的检查及结果：prettier 全部通过；JSON 解析有效；validate:work-items / validate:handoffs / validate:agent-governance 全 PASS；git diff --check 干净。
+- 数据归属/权限/审计/临床安全影响：无产品行为变更；材料包如实声明合成 stub 边界（非真实 Medplum 平台验证）、真实平台联调属后续独立门禁。
+- 阻塞或剩余风险：所有者签字是唯一阻塞项；ACI-0110-0111-batch-review-request.md 遗留追加仍待裁定（已在材料包中列为待裁决事项）。
+- 下一步明确动作：所有者审阅 evidence/ACI-0114-owner-acceptance-package.md 并在签字区裁决 ACCEPTED/REJECTED 与 push/merge 授权；获批后方可推送远程并合入 delivery。
+- 建议使用的技能：ai-clinic-controlled-delivery（所有者签字 → remote-write 授权 → delivery 合入 → 工作项状态收尾）。

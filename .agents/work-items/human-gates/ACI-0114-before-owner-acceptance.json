@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI-0114-OWNER-ACCEPTANCE-MERGE",
+  "work_item_id": "ACI-0114",
+  "state": "PENDING",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_REMOTE_PUSH_AND_DELIVERY_MERGE",
+  "safe_default": "STOP_NO_MERGE",
+  "required_evidence": [
+    "Four independent Manus review rounds closed code-level PASS (VR-0114-R4, evidence/ACI-0114-manus-review-r4.md).",
+    "Precondition 1/2 real PostgreSQL role/trigger verification PASS (evidence/ACI-0114-postgres-role-trigger-verification.txt).",
+    "Precondition 2/2 synthetic Medplum integration via controlled FHIR stub PASS with 19/19 assertions (evidence/ACI-0114-synthetic-medplum-verification.txt, VR-0114-INT).",
+    "Governance gates green at acceptance-package commit c0846a5: validate:work-items, validate:handoffs, validate:agent-governance, prettier, git diff --check.",
+    "No application-code change after reviewed commit 813461f; all subsequent commits are governance/evidence only.",
+    "Owner adjudication still pending for legacy uncommitted append in .agents/work-items/evidence/ACI-0110-0111-batch-review-request.md (excluded from ACI-0114 commits)."
+  ],
+  "note": "All owner-mandated acceptance preconditions are closed on branch aci-0114-vitals-allergy-history (head c0846a5 at package creation; code verified at 0dd8712). This record itself does not grant push or merge. Remote write and delivery merge remain NOT_AUTHORIZED until the project owner signs off explicitly. Known residual boundary: synthetic stub verification only; real Medplum platform validation is out of scope for this work item and remains a future gate.",
+  "push_authorization": "NOT_AUTHORIZED",
+  "merge_authorization": "NOT_AUTHORIZED",
+  "integrity_sha256": "PENDING_OWNER_SIGNOFF_SEAL"
+}

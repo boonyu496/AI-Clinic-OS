@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "INTEGRATION_VERIFICATION_REPORT",
+  "report_id": "VR-0114-INT",
+  "work_item_id": "ACI-0114",
+  "verified_commit": "0dd8712",
+  "code_unchanged_since_review": "813461f",
+  "executor": "codex.primary",
+  "owner_authorization": "Controlled PostgreSQL + synthetic Medplum integration environment authorized by project owner before execution",
+  "executed_at": "2026-08-26",
+  "verdict": "INTEGRATION_VERIFIED_PENDING_OWNER_ACCEPTANCE",
+  "preconditions": [
+    {
+      "id": "PG-ROLE-TRIGGER",
+      "title": "Real PostgreSQL role/trigger verification (precondition 1/2)",
+      "status": "PASS",
+      "evidence": "repo://.agents/work-items/evidence/ACI-0114-postgres-role-trigger-verification.txt"
+    },
+    {
+      "id": "SYNTHETIC-MEDPLUM",
+      "title": "Synthetic Medplum integration via controlled FHIR stub (precondition 2/2)",
+      "status": "PASS",
+      "evidence": "repo://.agents/work-items/evidence/ACI-0114-synthetic-medplum-verification.txt"
+    }
+  ],
+  "verification_matrix": [
+    "Client-credential token issuance and bearer-authenticated FHIR access against controlled stub: PASS",
+    "Patient/Encounter conditional create and read chain: PASS",
+    "Observation/AllergyIntolerance conditional create with clinic-scope and idempotency tags plus tag-search read-back: PASS (DOCTOR and NURSE roles)",
+    "Timeout-after-success: route deterministically returns 502 CLINICAL_PLATFORM_OUTCOME_UNKNOWN while the platform write persisted; SDK auto-retries could not silently recover: PASS",
+    "Same-idempotency-key replay after unknown outcome: If-None-Exist hit returns existing resource, zero duplicate writes: PASS",
+    "OUTCOME_UNKNOWN audit reconciliation: ATTEMPTED preserved per HTTP call with distinct correlation ids; OUTCOME_UNKNOWN and SUCCEEDED terminal states each exactly once (database dedup index enforced); SUCCEEDED.resource_id matches platform resource id: PASS",
+    "Cross-clinic read/write denied server-side (404 without existence disclosure); forged scope header denied at authorization layer (403); zero FHIR writes from denied calls: PASS",
+    "Multi-role attribution: actor_role derived from server authorization decision (doctor-a=DOCTOR, nurse-a=NURSE): PASS",
+    "Least-privilege runtime role: all audit writes performed as clinic_integration_app (INSERT/SELECT only) on a fresh database migrated with db:migrate 0001-0010: PASS"
+  ],
+  "boundaries": [
+    "Synthetic data only; no real Medplum platform connection was verified",
+    "No production readiness, clinical-safety compliance, or real-patient claims",
+    "No push to remote and no delivery merge performed"
+  ],
+  "next_gates": "Owner acceptance review -> explicit remote-write authorization -> delivery merge"
+}
