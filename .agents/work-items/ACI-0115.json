@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0115",
   "title": "ACI-0115 Formal note confirmation/correction state machine (explicit action + audit + original preservation)",
   "construction_phase": "CONSTRUCTION",
-  "status": "GATE_PENDING",
+  "status": "IN_PROGRESS",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -48,13 +48,13 @@
     "integrity_sha256": "ed581d6853373da7f8ab98b4d72e447946144fc8324e2f477e2774113cd5ec39"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/human-gates/ACI-0115-correction-rules-gate.json",
-    "integrity_sha256": "6b152cafdb043e7441a32a9389fb9845e2334c7b971166f2357b6f2d5f58447e"
+    "uri": "repo://.agents/work-items/approvals/ACI-0115-correction-rules-owner-approval.json",
+    "integrity_sha256": "9c7ff557568aa7f0a292a803eeecc104e5e4848648d36c942a7cb87a078c9c9e"
   },
   "approval_principal": "project_owner@ai-clinic-os",
-  "implementation_authorized": false,
+  "implementation_authorized": true,
   "independent_review_required": true,
   "completion_rule": "Implementation starts only after CORRECTION_RULES_CONFIRMATION gate APPROVED; fixed commits receive independent Manus review; final acceptance and delivery merge require project-owner signoff",
   "dependencies": ["ACI-0114"],
-  "integrity_sha256": "821934262732351d05be6e619d6b6350e24ae04cc05fb8f6a3de90c372d62c4a"
+  "integrity_sha256": "38cef0263d5758fbaaf4f57f09f41d32b9af81ad260de5d1405c882a2f5a2511"
 }

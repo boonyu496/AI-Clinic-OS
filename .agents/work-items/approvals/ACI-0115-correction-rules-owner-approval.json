@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APPROVAL-ACI-0115-CORRECTION-RULES",
+  "work_item_id": "ACI-0115",
+  "state": "APPROVED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "signed_at": "2026-08-26",
+  "decision": "APPROVED",
+  "confirmed_rules": [
+    "R1 确认动作：仅具备 DOCTOR 角色且服务端授权通过的医生可通过显式确认端点将 DRAFT / DRAFT_AI_GENERATED 病历转为 CLINICIAN_CONFIRMED；普通保存路径一律不得转正；AI 草稿确认时必须保留原稿、证据引用与模型/版本元数据。",
+    "R2 补正对象：仅 CLINICIAN_CONFIRMED 病历可被补正；草稿直接编辑不产生补正链；entered-in-error 类错误以补正修订标注而非删除。",
+    "R3 追加不改写：每次补正生成新修订版本并链接前驱版本（predecessor 链），原稿与全部历史修订永久保留、不可更新不可删除（数据库层 append-only 与权限层双重强制）。",
+    "R4 补正权限：仅参与该病历确认的医生或当前诊所具备 DOCTOR 角色的医生可发起补正；护士/管理员/AI 一律拒绝；跨租户/诊所拒绝沿用现有服务端范围核验。",
+    "R5 补正理由必填：每次补正必须携带结构化 reasonCode + 说明；审计记录 actor、角色、correlation_id、前后内容哈希与修订链位置，审计写入失败时 fail-closed 并可见报错。",
+    "R6 展示语义：读取端必须能区分原稿、各次修订与当前有效版本；不得将补正历史伪装成单一当前文本。"
+  ],
+  "proposal_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0115-correction-rules-gate.json",
+    "integrity_sha256": "f34b946caedad7e0c9d9534dd682bbc57f52a7c77cfe81ccb5c10e6435674fdc"
+  },
+  "note": "Owner reviewed the six proposed rules verbatim and approved them without amendment via controlled agent session on 2026-08-26 (GMT+8). This frozen rule set is the acceptance baseline for ACI-0115 implementation and independent review. integrity_sha256 = SHA-256 of this document's bytes with the integrity_sha256 value empty.",
+  "integrity_sha256": "eb48c89d05341b37d5ee01235560c319b5a76e1051abb096c0d19d361e1e8933"
+}
