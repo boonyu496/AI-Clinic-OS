@@ -1,0 +1,41 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "c5d21b78-8e40-4fa1-b672-3d94e7a5f1c2",
+  "work_item_id": "ACI-0115",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-core",
+  "consumer": ["orchestrator", "verification-release"],
+  "correlation_id": "e4a90c12-77b4-4f6d-8a33-9c1bd25e6f47",
+  "causation_id": "b1c7f2a4-6d31-4e8a-9c05-2f7a51d3e9b0",
+  "risk_level": "HIGH",
+  "classification": "SYNTHETIC_DATA_ONLY",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/approvals/ACI-0115-correction-rules-owner-approval.json",
+        "integrity_sha256": "eb48c89d05341b37d5ee01235560c319b5a76e1051abb096c0d19d361e1e8933",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "R1-R6-FROZEN-BASELINE"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0115.json",
+      "integrity_sha256": "ed581d6853373da7f8ab98b4d72e447946144fc8324e2f477e2774113cd5ec39",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0115 implemented on branch aci-0115-clinical-note-confirmation (candidate cb35333): doctor-only explicit confirmation endpoint, append-only correction revisions with predecessor chains and structured reason codes, fail-closed NOTE_CONFIRM/NOTE_CORRECTION audit orchestration, revision-chain read API; migration 0011 adds formal_state/current_revision_no plus append-only encounter_note_revision table with least-privilege grants.",
+  "implementation_commits": ["cb35333"],
+  "integrity_sha256": "bc7f17f4eb4d99e83031f95d01bfe66f5284383ba75531574290a45002826133"
+}

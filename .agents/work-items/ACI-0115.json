@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0115",
   "title": "ACI-0115 Formal note confirmation/correction state machine (explicit action + audit + original preservation)",
   "construction_phase": "CONSTRUCTION",
-  "status": "IN_PROGRESS",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -50,11 +50,15 @@
   "validation_principal": "manus.independent-review",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0115.json",
-    "integrity_sha256": "9107f4b52d032ff072485a56a064cb14b04dd2e89e3fb4effd790e65e05a0a1c"
+    "integrity_sha256": "d5506ab5d05aa74eaeee773556dc6d22df5dc42dac6b4fe595eff987e0cbec23"
   },
   "human_gate_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0115-correction-rules-owner-approval.json",
     "integrity_sha256": "9c7ff557568aa7f0a292a803eeecc104e5e4848648d36c942a7cb87a078c9c9e"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0115.json",
+    "integrity_sha256": "bc7f17f4eb4d99e83031f95d01bfe66f5284383ba75531574290a45002826133"
   },
   "approval_principal": "project_owner@ai-clinic-os",
   "implementation_authorized": true,
