@@ -32,6 +32,8 @@ describe("authorization action catalog", () => {
       "NURSE_WORKSPACE_SHELL_READ",
       "CLINICAL_NOTE_DRAFT_READ",
       "CLINICAL_NOTE_DRAFT_WRITE",
+      "CLINICAL_NOTE_CONFIRM",
+      "CLINICAL_NOTE_CORRECT",
       "AI_DRAFT_GENERATE",
       "AI_DRAFT_READ",
       "AI_DRAFT_REVIEW",

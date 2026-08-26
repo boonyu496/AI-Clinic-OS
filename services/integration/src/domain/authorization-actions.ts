@@ -14,6 +14,8 @@ export const authorizationActionIds = {
   NURSE_WORKSPACE_SHELL_READ: "NURSE_WORKSPACE_SHELL_READ",
   CLINICAL_NOTE_DRAFT_READ: "CLINICAL_NOTE_DRAFT_READ",
   CLINICAL_NOTE_DRAFT_WRITE: "CLINICAL_NOTE_DRAFT_WRITE",
+  CLINICAL_NOTE_CONFIRM: "CLINICAL_NOTE_CONFIRM",
+  CLINICAL_NOTE_CORRECT: "CLINICAL_NOTE_CORRECT",
   AI_DRAFT_GENERATE: "AI_DRAFT_GENERATE",
   AI_DRAFT_READ: "AI_DRAFT_READ",
   AI_DRAFT_REVIEW: "AI_DRAFT_REVIEW",
@@ -92,6 +94,17 @@ export const authorizationActionCatalog: Record<
     requiredQualification: "PHYSICIAN",
   },
   [authorizationActionIds.CLINICAL_NOTE_DRAFT_WRITE]: {
+    resourceKind: "ENCOUNTER",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
+  },
+  // ACI-0115 R1/R4：确认与补正为医生专属正式动作；护士/管理员/AI 一律拒绝。
+  [authorizationActionIds.CLINICAL_NOTE_CONFIRM]: {
+    resourceKind: "ENCOUNTER",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
+  },
+  [authorizationActionIds.CLINICAL_NOTE_CORRECT]: {
     resourceKind: "ENCOUNTER",
     allowedRoles: ["DOCTOR"],
     requiredQualification: "PHYSICIAN",

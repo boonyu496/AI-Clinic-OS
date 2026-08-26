@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { buildApp } from "../app.js";
+import { AppError } from "../errors.js";
 import type { AuthenticatedPrincipal } from "../domain/authorization.js";
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
 import type { EncounterNoteRepository } from "../ports/encounter-note-repository.js";
@@ -359,5 +360,353 @@ describe("clinical note draft API", () => {
       expect(clinicalGateway.getEncounter).not.toHaveBeenCalled();
       expect(encounterNoteRepository.findDraft).not.toHaveBeenCalled();
     }
+  });
+});
+
+// ===== ACI-0115: formal note confirmation/correction state machine =====
+
+import type { ClinicalRecordAuditInput } from "../ports/clinical-record-audit-repository.js";
+
+const AUDIT_OPERATION_KEY =
+  "test-managed-note-audit-operation-key-0123456789ab";
+
+function formalRepository(
+  overrides: {
+    confirmNote?: EncounterNoteRepository["confirmNote"];
+    correctNote?: EncounterNoteRepository["correctNote"];
+    listRevisions?: EncounterNoteRepository["listRevisions"];
+  } = {},
+): EncounterNoteRepository {
+  return {
+    ...repository(),
+    confirmNote:
+      overrides.confirmNote ??
+      vi.fn().mockResolvedValue({
+        revision: {
+          id: "revision-0",
+          noteId: "note-1",
+          encounterId: "encounter-7",
+          patientId: "patient-7",
+          revisionNo: 0,
+          subjective: "咳嗽两天",
+          contentHash: "a".repeat(64),
+          confirmedBy: "doctor-1",
+          createdAt: "2026-08-26T02:00:00.000Z",
+        },
+        note: {
+          id: "note-1",
+          encounterId: "encounter-7",
+          patientId: "patient-7",
+          status: "draft" as const,
+          reviewState: "not_submitted" as const,
+          formalState: "confirmed" as const,
+          confirmation: { currentRevisionNo: 0 },
+          version: 1,
+          authorId: "doctor-1",
+          provenance: {
+            sourceType: "manual" as const,
+            authorId: "doctor-1",
+            contentHash: "a".repeat(64),
+            updatedAt: "2026-08-26T02:00:00.000Z",
+          },
+          subjective: "咳嗽两天",
+          updatedAt: "2026-08-26T02:00:00.000Z",
+        },
+        replayed: false,
+      }),
+    correctNote:
+      overrides.correctNote ??
+      vi.fn().mockResolvedValue({
+        revision: {
+          id: "revision-1",
+          noteId: "note-1",
+          encounterId: "encounter-7",
+          patientId: "patient-7",
+          revisionNo: 1,
+          predecessorRevisionId: "revision-0",
+          subjective: "咳嗽两天，伴低热",
+          contentHash: "b".repeat(64),
+          reasonCode: "CLINICAL_CORRECTION" as const,
+          reasonDetail: "补充症状描述",
+          confirmedBy: "doctor-1",
+          createdAt: "2026-08-26T03:00:00.000Z",
+        },
+        note: {
+          id: "note-1",
+          encounterId: "encounter-7",
+          patientId: "patient-7",
+          status: "draft" as const,
+          reviewState: "not_submitted" as const,
+          formalState: "confirmed" as const,
+          confirmation: { currentRevisionNo: 1 },
+          version: 2,
+          authorId: "doctor-1",
+          provenance: {
+            sourceType: "manual" as const,
+            authorId: "doctor-1",
+            contentHash: "b".repeat(64),
+            updatedAt: "2026-08-26T03:00:00.000Z",
+          },
+          subjective: "咳嗽两天，伴低热",
+          updatedAt: "2026-08-26T03:00:00.000Z",
+        },
+        replayed: false,
+      }),
+    listRevisions:
+      overrides.listRevisions ??
+      vi.fn().mockResolvedValue([
+        {
+          id: "revision-0",
+          noteId: "note-1",
+          encounterId: "encounter-7",
+          patientId: "patient-7",
+          revisionNo: 0,
+          contentHash: "a".repeat(64),
+          confirmedBy: "doctor-1",
+          createdAt: "2026-08-26T02:00:00.000Z",
+        },
+        {
+          id: "revision-1",
+          noteId: "note-1",
+          encounterId: "encounter-7",
+          patientId: "patient-7",
+          revisionNo: 1,
+          predecessorRevisionId: "revision-0",
+          subjective: "咳嗽两天，伴低热",
+          contentHash: "b".repeat(64),
+          reasonCode: "CLINICAL_CORRECTION" as const,
+          reasonDetail: "补充症状描述",
+          confirmedBy: "doctor-1",
+          createdAt: "2026-08-26T03:00:00.000Z",
+        },
+      ]),
+  };
+}
+
+function auditRepository(): ClinicalRecordAuditRepository & {
+  append: ReturnType<typeof vi.fn>;
+} {
+  return { append: vi.fn().mockResolvedValue(undefined) };
+}
+
+function formalApp(
+  encounterNoteRepository: EncounterNoteRepository,
+  audit?: ClinicalRecordAuditRepository,
+  resolver: PrincipalResolver = doctor,
+) {
+  const clinicalGateway = gateway();
+  const app = buildApp({
+    clinicalGateway,
+    encounterNoteRepository,
+    ...(audit ? { clinicalRecordAuditRepository: audit } : {}),
+    ...(audit ? { clinicalAuditOperationKey: AUDIT_OPERATION_KEY } : {}),
+    principalResolver: resolver,
+  });
+  apps.push(app);
+  return { app, clinicalGateway };
+}
+
+const nurse: PrincipalResolver = {
+  resolve: vi.fn().mockResolvedValue({
+    id: "nurse-1",
+    roleAssignments: [
+      {
+        role: "NURSE",
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        active: true,
+      },
+    ],
+    clinicMemberships: [
+      { tenantId: "tenant-a", clinicId: "clinic-a", active: true },
+    ],
+    clinicalQualifications: [],
+  }),
+};
+
+describe("clinical note confirmation/correction API (ACI-0115)", () => {
+  it("confirms a draft via the explicit doctor-only action with full audit trail", async () => {
+    const encounterNoteRepository = formalRepository();
+    const audit = auditRepository();
+    const { app } = formalApp(encounterNoteRepository, audit);
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/note-confirm",
+      headers,
+      payload: {},
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data.note.formalState).toBe("confirmed");
+    expect(response.json().data.revision.revisionNo).toBe(0);
+    expect(encounterNoteRepository.confirmNote).toHaveBeenCalledTimes(1);
+
+    const events = audit.append.mock.calls.map(
+      (call) => call[0] as ClinicalRecordAuditInput,
+    );
+    expect(events.map((event) => event.outcome)).toEqual([
+      "ATTEMPTED",
+      "SUCCEEDED",
+    ]);
+    expect(events[0].action).toBe("NOTE_CONFIRM");
+    expect(events[0].actorRole).toBe("DOCTOR");
+    expect(events[0].operationId).toBe(events[1].operationId);
+    expect(events[1].resourceId).toBe("revision-0");
+  });
+
+  it("fails closed with 503 when the clinical audit store is unconfigured", async () => {
+    const encounterNoteRepository = formalRepository();
+    const { app } = formalApp(encounterNoteRepository);
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/note-confirm",
+      headers,
+      payload: {},
+    });
+
+    expect(response.statusCode).toBe(503);
+    expect(response.json()).toMatchObject({
+      error: { code: "CLINICAL_AUDIT_UNCONFIGURED" },
+    });
+    expect(encounterNoteRepository.confirmNote).not.toHaveBeenCalled();
+  });
+
+  it("denies nurse confirmation before any encounter read or state change", async () => {
+    const encounterNoteRepository = formalRepository();
+    const { app, clinicalGateway } = formalApp(
+      encounterNoteRepository,
+      auditRepository(),
+      nurse,
+    );
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/note-confirm",
+      headers,
+      payload: {},
+    });
+
+    expect(response.statusCode).toBe(403);
+    expect(response.json()).toMatchObject({
+      error: { code: "CLINICAL_ACCESS_FORBIDDEN" },
+    });
+    expect(clinicalGateway.getEncounter).not.toHaveBeenCalled();
+    expect(encounterNoteRepository.confirmNote).not.toHaveBeenCalled();
+  });
+
+  it("appends a correction revision with structured reason and records it in audit", async () => {
+    const encounterNoteRepository = formalRepository();
+    const audit = auditRepository();
+    const { app } = formalApp(encounterNoteRepository, audit);
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/note-corrections",
+      headers: { ...headers, "idempotency-key": "correction-request-1" },
+      payload: {
+        subjective: "咳嗽两天，伴低热",
+        reasonCode: "CLINICAL_CORRECTION",
+        reasonDetail: "补充症状描述",
+        expectedRevisionNo: 0,
+      },
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data.revision.revisionNo).toBe(1);
+    expect(response.json().data.revision.predecessorRevisionId).toBe(
+      "revision-0",
+    );
+    expect(encounterNoteRepository.correctNote).toHaveBeenCalledWith(
+      expect.objectContaining({
+        correction: expect.objectContaining({
+          reasonCode: "CLINICAL_CORRECTION",
+          expectedRevisionNo: 0,
+        }),
+      }),
+    );
+
+    const outcomes = audit.append.mock.calls.map(
+      (call) => call[0] as ClinicalRecordAuditInput,
+    );
+    expect(outcomes.map((event) => event.outcome)).toEqual([
+      "ATTEMPTED",
+      "SUCCEEDED",
+    ]);
+    expect(outcomes[1].action).toBe("NOTE_CORRECTION");
+  });
+
+  it("rejects corrections without a structured reason code before any write", async () => {
+    const encounterNoteRepository = formalRepository();
+    const { app, clinicalGateway } = formalApp(
+      encounterNoteRepository,
+      auditRepository(),
+    );
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/note-corrections",
+      headers,
+      payload: {
+        subjective: "咳嗽两天，伴低热",
+        expectedRevisionNo: 0,
+      },
+    });
+
+    expect(response.statusCode).toBe(400);
+    expect(response.json()).toMatchObject({
+      error: { code: "VALIDATION_ERROR" },
+    });
+    expect(clinicalGateway.getEncounter).not.toHaveBeenCalled();
+    expect(encounterNoteRepository.correctNote).not.toHaveBeenCalled();
+  });
+
+  it("records FAILED terminal audit for deterministic rejections such as double confirmation", async () => {
+    const encounterNoteRepository = formalRepository({
+      confirmNote: vi
+        .fn()
+        .mockRejectedValue(
+          new AppError(409, "NOTE_ALREADY_CONFIRMED", "已确认", false),
+        ),
+    });
+    const audit = auditRepository();
+    const { app } = formalApp(encounterNoteRepository, audit);
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/note-confirm",
+      headers,
+      payload: {},
+    });
+
+    expect(response.statusCode).toBe(409);
+    const events = audit.append.mock.calls.map(
+      (call) => call[0] as ClinicalRecordAuditInput,
+    );
+    expect(events.map((event) => event.outcome)).toEqual([
+      "ATTEMPTED",
+      "FAILED",
+    ]);
+    expect(events[1].failureCode).toBe("NOTE_ALREADY_CONFIRMED");
+  });
+
+  it("exposes the immutable revision chain for display semantics (R6)", async () => {
+    const encounterNoteRepository = formalRepository();
+    const { app } = formalApp(encounterNoteRepository, auditRepository());
+
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/note-revisions",
+      headers,
+    });
+
+    expect(response.statusCode).toBe(200);
+    const revisions = response.json().data.revisions;
+    expect(revisions.map((r: { revisionNo: number }) => r.revisionNo)).toEqual([
+      0, 1,
+    ]);
+    expect(revisions[0].reasonCode).toBeUndefined();
+    expect(revisions[1].predecessorRevisionId).toBe("revision-0");
   });
 });

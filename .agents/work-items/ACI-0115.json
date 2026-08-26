@@ -23,6 +23,11 @@
     "services/integration/src/database/encounter-note-repository.ts",
     "services/integration/src/routes/clinical-notes.ts",
     "services/integration/src/routes/clinical-notes.test.ts",
+    "services/integration/src/domain/authorization-actions.ts",
+    "services/integration/src/domain/authorization.test.ts",
+    "services/integration/src/ports/encounter-note-repository.ts",
+    "services/integration/src/ports/clinical-record-audit-repository.ts",
+    "services/integration/src/app.ts",
     "services/integration/src/migrations/**",
     ".agents/work-items/**",
     "AI-HANDOFF.md"
@@ -45,7 +50,7 @@
   "validation_principal": "manus.independent-review",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0115.json",
-    "integrity_sha256": "ed581d6853373da7f8ab98b4d72e447946144fc8324e2f477e2774113cd5ec39"
+    "integrity_sha256": "9107f4b52d032ff072485a56a064cb14b04dd2e89e3fb4effd790e65e05a0a1c"
   },
   "human_gate_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0115-correction-rules-owner-approval.json",

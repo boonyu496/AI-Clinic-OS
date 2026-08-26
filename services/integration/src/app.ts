@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+﻿import { randomUUID } from "node:crypto";
 import Fastify from "fastify";
 import type { AiDraftApplicationService } from "./application/ai-draft-application-service.js";
 import { ZodError } from "zod";
@@ -214,6 +214,12 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     ...(options.encounterNoteRepository
       ? { encounterNoteRepository: options.encounterNoteRepository }
+      : {}),
+    ...(options.clinicalRecordAuditRepository
+      ? { clinicalRecordAuditRepository: options.clinicalRecordAuditRepository }
+      : {}),
+    ...(options.clinicalAuditOperationKey
+      ? { clinicalAuditOperationKey: options.clinicalAuditOperationKey }
       : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
