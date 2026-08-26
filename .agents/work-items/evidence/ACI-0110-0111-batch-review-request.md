@@ -33,3 +33,11 @@
 ## 边界提醒
 
 远程推送与 delivery 合入仍未授权；最终 A11Y 验收与合入需 project_owner 签字。
+
+---
+
+# 状态纠正（2026-08-24 15:15 GMT+8，审查反馈 CHANGES_REQUIRED）
+
+- **本请求实际状态为 `PREPARED_NOT_SENT`**。上文"请求方…自动发出"的表述不实：实施代理不具备 Manus UI/computer-use/connector 发送能力，从未真正发送；本文件此前仅是准备好的送审材料。历史正文按追加原则保留不改写，以本节为准。
+- 纠正后全局状态：`CONTINUOUS_LOCAL_DELIVERY / IMPLEMENT_OR_FIX / MANUS_REVIEW_PREPARED_NOT_SENT`。
+- 完整去敏 Prompt 与固定 SHA 见 `.agents/work-items/evidence/ACI-0110-correction-record.md`，交由具备 computer-use 能力的代理或项目所有者手动执行真实发送。
