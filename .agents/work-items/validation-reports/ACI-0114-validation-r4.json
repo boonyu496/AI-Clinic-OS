@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "INDEPENDENT_VALIDATION_REPORT",
+  "report_id": "VR-0114-R4",
+  "work_item_id": "ACI-0114",
+  "reviewed_commit": "813461f",
+  "base_commit": "dff548d",
+  "reviewer": "manus.independent-review",
+  "reviewed_at": "2026-08-25",
+  "verdict": "CODE_LEVEL_PASS_INTEGRATION_GATED",
+  "findings": [
+    "Migration dollar-quote syntax error: FIXED",
+    "Migration 0009 static SQL structure: PASSED static review (trigger function, DO block, role/grants, rollback all consistent)",
+    "Prior fixes (transport classification, actorRole, state machine, operationId): HOLD PASS, untouched by this candidate",
+    "Regression and gates: PASS (280 passed / 13 skipped; typecheck/lint/format/governance all pass)",
+    "PostgreSQL instance actual parse/apply: NOT YET VERIFIED (no running controlled PostgreSQL integration environment; shared-Postgres tests skipped)",
+    "Owner final acceptance: NOT YET SATISFIED; requires real PostgreSQL role/trigger verification and synthetic Medplum integration run"
+  ],
+  "next_gates": "Owner-authorized controlled PostgreSQL integration environment + synthetic Medplum run -> owner acceptance -> delivery merge"
+}
