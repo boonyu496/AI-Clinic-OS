@@ -16,6 +16,9 @@ function createGateway(): ClinicalGateway {
     startEncounter: vi.fn(),
     getEncounter: vi.fn(),
     getDoctorWorkspace: vi.fn(),
+    recordVitalSign: vi.fn(),
+    listPatientAllergies: vi.fn(),
+    recordAllergy: vi.fn(),
   };
 }
 

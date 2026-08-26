@@ -59,7 +59,8 @@ export interface AuthorizationRequest {
 }
 
 export type AuthorizationDecision =
-  { outcome: "ALLOW" } | { outcome: "DENY"; reason: AuthorizationDenyReason };
+  | { outcome: "ALLOW"; authorizedRole: ClinicRole }
+  | { outcome: "DENY"; reason: AuthorizationDenyReason };
 
 export type AuthorizationDenyReason =
   | "ACTION_NOT_SUPPORTED"
@@ -77,17 +78,22 @@ function matchesScope(
   );
 }
 
-function hasAllowedRole(
+function findAllowedRole(
   principal: AuthenticatedPrincipal,
   resourceScope: ResourceScope,
   allowedRoles: readonly ClinicRole[],
-): boolean {
-  return principal.roleAssignments.some(
-    (assignment) =>
-      assignment.active &&
-      allowedRoles.includes(assignment.role) &&
-      matchesScope(assignment, resourceScope),
-  );
+): ClinicRole | undefined {
+  // 稳定多角色选择：与 roleAssignments 数组顺序无关，按角色名字典序取最小，
+  // 避免同一主体多角色时审计归因随输入顺序漂移。
+  return principal.roleAssignments
+    .filter(
+      (assignment) =>
+        assignment.active &&
+        allowedRoles.includes(assignment.role) &&
+        matchesScope(assignment, resourceScope),
+    )
+    .map((assignment) => assignment.role)
+    .sort((left, right) => left.localeCompare(right))[0];
 }
 
 function hasActiveClinicMembership(
@@ -125,13 +131,12 @@ export function evaluateAuthorization(
 
   const actionDefinition = authorizationActionDefinition(request.action);
 
-  if (
-    !hasAllowedRole(
-      request.principal,
-      request.resourceScope,
-      actionDefinition.allowedRoles,
-    )
-  ) {
+  const authorizedRole = findAllowedRole(
+    request.principal,
+    request.resourceScope,
+    actionDefinition.allowedRoles,
+  );
+  if (!authorizedRole) {
     return { outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" };
   }
 
@@ -150,5 +155,5 @@ export function evaluateAuthorization(
     return { outcome: "DENY", reason: "CLINICAL_QUALIFICATION_REQUIRED" };
   }
 
-  return { outcome: "ALLOW" };
+  return { outcome: "ALLOW", authorizedRole };
 }

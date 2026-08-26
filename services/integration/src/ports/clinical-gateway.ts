@@ -1,3 +1,9 @@
+import type {
+  AllergyIntoleranceInput,
+  AllergyIntoleranceRecord,
+  VitalSignInput,
+  VitalSignRecord,
+} from "../domain/clinical-record.js";
 import type { DoctorWorkspace } from "../domain/doctor-workspace.js";
 import type {
   EncounterSummary,
@@ -31,4 +37,18 @@ export interface ClinicalGateway {
     context: RequestContext,
     encounterId: string,
   ): Promise<DoctorWorkspace>;
+  recordVitalSign(
+    context: RequestContext,
+    input: VitalSignInput,
+    idempotencyKey: string,
+  ): Promise<VitalSignRecord>;
+  listPatientAllergies(
+    context: RequestContext,
+    patientId: string,
+  ): Promise<AllergyIntoleranceRecord[]>;
+  recordAllergy(
+    context: RequestContext,
+    input: AllergyIntoleranceInput,
+    idempotencyKey: string,
+  ): Promise<AllergyIntoleranceRecord>;
 }

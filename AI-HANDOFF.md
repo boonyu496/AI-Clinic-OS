@@ -1518,3 +1518,91 @@
 - **阻塞或剩余风险**：真实 Medplum 合成环境联调未做（INTEGRATION-VERIFIED 缺口）；远程推送与 delivery 合入未授权；证据等级保持 TESTED。
 - **下一步明确动作**：所有者决定是否授权真实合成 Medplum 联调与推送/合入；发布前统一跑 corepack pnpm verify。
 - **建议技能**：ai-clinic-controlled-delivery（阶段 C 后续：联调授权决策或下一工作项登记）。
+
+## 交接记录：ACI-0114 生命体征与过敏史临床记录路由（IMPLEMENTED/TESTED）
+
+- 更新时间与状态：2026-08-24（本地时间），任务完成，候选提交 b6dcdd0（分支 aci-0114-vitals-allergy-history，基于 delivery/p0-doctor-workspace @ 6ae0ef7）。
+- 任务目标：ACI-0114 —— 患者生命体征记录（Observation）与过敏史读写（AllergyIntolerance）最小垂直切片。
+- 完成结果：
+  - 新增 domain/clinical-record.ts（zod schema：vitalSignSchema、allergyIntoleranceSchema 及记录类型）。
+  - ClinicalGateway 端口扩展 recordVitalSign / listPatientAllergies / recordAllergy；MedplumClinicalGateway 以 FHIR Observation（LOINC 编码）+ AllergyIntolerance 实现，带诊所范围 tag 与幂等 request tag，读写前服务端复核 scope。
+  - patients.ts 新增 POST /v1/vital-signs、POST /v1/allergies、GET /v1/patients/:patientId/allergies；授权动作 VITAL_SIGN_CREATE（DOCTOR/NURSE）、ALLERGY_READ（+CLINIC_ADMIN）、ALLERGY_CREATE（DOCTOR/NURSE）；写侧强制 Idempotency-Key；网关/身份/授权未配置一律 503 fail-closed。
+  - 测试：新增 routes/clinical-records.test.ts（8 用例：fail-closed、幂等键透传、400 校验不触达网关、403 跨租户拒绝等）；authorization 目录注册测试同步扩展；全套件 266 passed / 13 skipped（2 个文件 skip 为既有配置）。
+- 变更文件（15 个，见提交 b6dcdd0）：services/integration/src/{domain/clinical-record.ts,domain/authorization-actions.ts,domain/authorization.test.ts,ports/clinical-gateway.ts,routes/patients.ts,routes/clinical-records.test.ts,routes/{patients,encounters,doctor-workspace}.test.ts,app.authentication-audit.test.ts,adapters/medplum/medplum-clinical-gateway.ts} + .agents/work-items 四件套（ACI-0114.json、task-requests、agent-outputs、approvals）。
+- 实际执行的检查及结果：corepack pnpm typecheck=PASS；lint=无错误；format:check=PASS；validate:work-items=PASS；validate:handoffs=PASS；integration vitest 全量=266 passed/13 skipped。证据等级：TESTED（单测级，未做真实 Medplum 集成验证）。
+- 数据归属/权限/审计/临床安全影响：临床事实仍唯一落 Medplum/FHIR；授权目录为唯一注册源且测试锁定；跨租户 403 且不触达网关；本切片不含处方/签署/发药，不改变 AI 草稿确认边界。审计：沿用现有 workspace-access-audit 模式，本切片路由未新增专用审计事件（与 ACI-0113 同基线）——剩余风险之一。
+- 治理链修复说明：会话中 prettier 与治理 JSON 序列化冲突导致 task-request integrity 曾短暂漂移；最终以 prettier 规范字节 + 占位符等长重封（tr=05cde170…，ao=ab3285bd…，wi 自身哈希随动），validate:work-items PASS。另：.agents/work-items/evidence/ACI-0110-0111-batch-review-request.md 存在前一会话遗留的未提交追加（8 行），本次仅做了 prettier 格式化，未纳入本提交，归属待所有者裁定。
+- 阻塞或剩余风险：Medplum 真实环境集成验证未做；OIDC tampered-signature 用例出现过一次偶发失败（ASSERTION_INVALID vs ASSERTION_MALFORMED），复跑通过，建议后续排查其时间依赖性。
+- 下一步明确动作：由所有者对 b6dcdd0 执行验收评审；通过后决定是否本地合入 delivery 并补真实平台集成验证。
+
+## 交接记录：ACI-0114 Manus 独立复审 BLOCK，验收与合入按门禁停止
+
+- 更新时间与状态：2026-08-24（本地时间），复审完成，结论 BLOCK；所有者验收与 delivery 合入已按门禁停止，未执行。
+- 任务目标：执行 ACI-0114 的 Manus 复审 → 所有者验收 → delivery 合入链；复审未通过，链条在第一环终止。
+- 完成结果：
+  - 复审请求 evidence/ACI-0114-review-request.md 已发出（经 Manus 桌面端，只读复审）。
+  - Manus 独立复验：全套件 266 passed/13 skipped、新路由测试 8/8、OIDC 篡改用例连续 10/10（实施侧偶发失败未复现）。
+  - 结论 BLOCK，两项 P0 阻断：B-01 生命体征可选 encounterId 未做服务端 Encounter 范围/归属验证；B-02 vitals/allergy 读写缺专用临床审计链（违反"审计是功能的一部分"红线）。
+  - 修复方案：Manus 交付文档《ACI-0114-BLOCK-technical-remediation》（含最小修复清单、测试矩阵、迁移注意事项、四项风险裁定、联调前置条件）。
+- 变更文件：evidence/ACI-0114-review-request.md、evidence/ACI-0114-manus-review.md、validation-reports/ACI-0114-validation.json（VR-0114 BLOCK）。治理提交 b6cb6a6（分支 aci-0114-vitals-allergy-history，位于候选 b6dcdd0 之上）。
+- 实际执行的检查及结果：format:check PASS；validate:work-items PASS；validate:handoffs PASS。未修改应用代码。
+- 数据归属/权限/审计/临床安全影响：B-01 属跨范围临床引用完整性缺口；B-02 属审计红线缺口。两项均未进入 delivery，生产路径未受影响。
+- 阻塞或剩余风险：ACI-0114 保持候选状态（b6dcdd0 + b6cb6a6），不得合入 delivery；修复须为新的受控提交（涉及新审计端口 + 迁移，超出当前 allowed_paths 中已实施范围，需所有者确认扩展授权）。
+- 下一步明确动作：所有者裁决——(a) 授权按 Manus 最小修复清单实施修复（B-01 服务端 Encounter 归属校验 + B-02 clinicalRecordAuditRepository 端口/迁移/路由编排），完成后重跑门禁并重新提交 Manus 复审；或 (b) 暂停 ACI-0114。
+- 建议使用的技能：ai-clinic-controlled-delivery（修复子工作项登记 → 实施 → 门禁 → 复审）。
+
+## 交接记录：ACI-0114 四轮复审闭环完成，代码级 PASS，验收受集成门槛约束
+
+- 更新时间与状态：2026-08-25（本地时间）。第四轮独立复审完成：代码级全部通过；所有者最终验收的两项强制前置（真实 PostgreSQL 角色/触发器验证、合成 Medplum 联调）需受控集成环境授权，验收与 delivery 合入按章程停止。
+- 任务目标：执行 Manus 复审 → 所有者验收 → delivery 合入；经三轮修复 + 一轮界定符修正后，代码级复审全部解除，验收卡在集成环境门槛。
+- 完成结果：
+  - R1（b6dcdd0）：BLOCK——B-01 encounter 归属校验缺失、B-02 临床审计链缺失。
+  - 修复 R1（de1ed55，所有者授权）：服务端 Encounter scope/归属校验 + ClinicalRecordAuditRepository 端口/Postgres 实现/迁移 0009/ATTEMPTED-SUCCEEDED 编排。
+  - R2（75f3e08）：actorRole 改为服务端授权决策派生（authorizedRole，多角色字典序稳定）；完整状态机 ATTEMPTED→SUCCEEDED/FAILED/OUTCOME_UNKNOWN；读侧前置 ATTEMPTED；operationId=HMAC(托管密钥)；终态去重索引。
+  - R3（dff548d）：toClinicalPlatformError 分类器——确定性 OperationOutcome→CLINICAL_PLATFORM_REJECTED（不可重试），其余 transport/HTTP 不确定→CLINICAL_PLATFORM_OUTCOME_UNKNOWN（可重试）；迁移 0009 增加 append-only 触发器 + clinic_integration_app 专用角色（仅 INSERT/SELECT）。
+  - R4（813461f）：修正 0009 的 PostgreSQL dollar quote（单 $→$$，此前迁移不可解析）。
+  - R4 复审结论（VR-0114-R4，evidence/ACI-0114-manus-review-r4.md + validation-reports/ACI-0114-validation-r4.json）：dollar quote 已修复；0009 静态 SQL 结构通过；前轮修复保持通过；280 passed/13 skipped、全部门禁通过；PostgreSQL 实例实际解析与所有者最终验收尚未满足——需真实 PostgreSQL 角色/触发器验证 + 合成 Medplum 联调（受控集成环境授权）。
+- 变更文件：见提交链 b6dcdd0→9786ed3（应用代码 8 文件 + 治理件）。
+- 实际执行的检查及结果：每轮 typecheck/lint/format:check/validate:work-items/validate:agent-governance/validate:handoffs 全 PASS；integration 全量 280 passed/13 skipped。证据等级：TESTED（代码级）；INTEGRATION-VERIFIED 未达成（环境未授权）。
+- 数据归属/权限/审计/临床安全影响：临床事实仍唯一落 Medplum/FHIR；审计链 append-only 由触发器+专用角色强制（真实角色验证待集成环境）；无 AI 签署/处方/发药路径。
+- 阻塞或剩余风险：验收与合入停止，等待所有者授权受控 PostgreSQL 集成环境与合成 Medplum 联调；.agents/work-items/evidence/ACI-0110-0111-batch-review-request.md 仍有前会话遗留未提交追加（归属待裁定）。
+- 下一步明确动作：所有者裁决——授权受控 PostgreSQL 集成环境与合成 Medplum 联调（完成 R4 报告所列两项强制前置）后进入所有者验收与 delivery 合入；或维持 ACI-0114 为 INTEGRATION-GATED 状态。
+- 建议使用的技能：ai-clinic-controlled-delivery（集成环境授权 → 联调 → 验收 → 合入）。
+
+## 交接记录：ACI-0114 集成前置 1/2 完成——真实 PostgreSQL 角色/触发器验证通过
+
+- 更新时间与状态：2026-08-25（本地时间）。所有者授权集成验证后，VR-0114-R4 前置 1/2（真实 PostgreSQL 角色/触发器验证）在受控 Docker postgres:16-alpine 实例上全部通过；前置 2/2（合成 Medplum 联调）仍待执行。
+- 验证结果（evidence/ACI-0114-postgres-role-trigger-verification.txt）：迁移 0009 ON_ERROR_STOP=1 应用成功；运行角色 clinic_integration_app INSERT/SELECT 成功、UPDATE/DELETE/TRUNCATE 权限拒绝；表 owner 的 UPDATE 被 append-only 触发器拒绝；同 operation_id+同终态第二次 INSERT 被去重索引拒绝；owner 分离确认（postgres ≠ clinic_integration_app）。
+- 变更文件：evidence/ACI-0114-postgres-role-trigger-verification.txt（提交 644404a + 161e533 内容补全）。
+- 实际执行的检查：迁移真实应用 + 9 项权限/触发器/去重/owner 分离验证，全部符合预期。
+- 数据归属/权限/审计影响：审计表 append-only 由权限层与触发器层双重强制已在真实 PostgreSQL 16 证实。
+- 阻塞或剩余风险：合成 Medplum 联调未做（需受控 FHIR stub 环境：token/Patient/Encounter 读取、Observation/AllergyIntolerance 条件创建与 tag 搜索，验证 timeout-after-success 重放、OUTCOME_UNKNOWN 对账、跨诊所多角色归因）；Docker Desktop 已由本会话启动（aci0114-pg 容器仍在运行，可复用或清理）。
+- 下一步明确动作：搭建受控 FHIR stub 并执行合成 Medplum 联调（最后一项验收前置）→ 所有者验收 → delivery 合入。
+- 建议使用的技能：ai-clinic-controlled-delivery。
+
+## 交接记录：ACI-0114 集成前置 2/2 完成——合成 Medplum 联调通过，两项验收前置全部闭环
+
+- 更新时间与状态：2026-08-26（本地时间）。VR-0114-R4 所有者验收前置 2/2（受控 FHIR stub 合成 Medplum 联调）在专用库 aci0114_medplum_it + 受控 stub 环境全部通过；至此前置 1/2、2/2 均闭环，等待所有者验收与 delivery 合入裁决。
+- 任务目标：搭建受控 FHIR stub 并执行合成联调，验证 timeout-after-success 同幂等键重放、OUTCOME_UNKNOWN 审计对账、跨诊所拒绝与多角色归因。
+- 完成结果（19/19 断言 PASS，证据 evidence/ACI-0114-synthetic-medplum-verification.txt）：
+  - 受控 stub（evidence/ACI-0114-medplum-fhir-stub.mjs，纯 node:http 无新依赖）实现 @medplum/core 5.1.29 实际使用的线上契约：Basic 头 client_credentials token（JWT cid/exp）、fhir/R4 读取/searchset Bundle、If-None-Exist 条件创建（命中 200 REPLAY/未命中 201 CREATED）、timeout-after-success 故障注入（先持久化再断开 socket）。
+  - 场景脚本（evidence/ACI-0114-synthetic-medplum-scenarios.mts）复用真实 buildApp+真实 MedplumClinicalGateway+真实 PostgresClinicalRecordAuditRepository 走完整路由栈；S1 token/Patient/Encounter 链路、S2 Observation/AllergyIntolerance 条件创建与 tag 搜索读回（DOCTOR/NURSE 双角色）、S3 故障注入后同幂等键安全重放（零重复写入）+ OUTCOME_UNKNOWN 对账（ATTEMPTED 按次保留、终态各一条、resource_id 与平台一致）、S4 跨诊所读写 404/scope 伪造 403 且零 FHIR 写入、actor_role 按服务端授权决策归因 DOCTOR/NURSE。
+  - 数据库侧：专用库由 db:migrate 全量应用 0001–0010 共 11 个迁移；审计连接使用最小权限角色 clinic_integration_app（INSERT/SELECT），UPDATE 在该库再次被拒；owner 分离复核一致。SDK 自动重试期间的多次 REPLAY 尝试均被故障拦截，未发生静默恢复，确定性走 OUTCOME_UNKNOWN 路径。
+- 变更文件（本轮为纯治理/证据提交，应用代码零改动，被验证代码仍为 9786ed3..813461f 链）：新增上述两个脚本与一份验证记录 + 本文件追加本条。
+- 实际执行的检查及结果：prettier --write 后复跑场景 19/19 PASS；validate:work-items=PASS、validate:handoffs=PASS、validate:agent-governance=PASS；git diff --check 干净。
+- 数据归属/权限/审计/临床安全影响：无产品行为变更；临床事实唯一源仍为 Medplum/FHIR（stub 仅本地合成）；审计 append-only 与最小权限角色在真实 PostgreSQL 再次证实；无 AI 签署/处方/发药路径，无真实患者数据或凭据入库（stub 凭据经环境变量注入）。
+- 阻塞或剩余风险：真实 Medplum 平台验证仍未做（本记录只证明受控 stub 合成联调）；.agents/work-items/evidence/ACI-0110-0111-batch-review-request.md 仍有前会话遗留未提交追加（归属待裁定，本次提交不包含）。
+- 下一步明确动作：所有者对 aci-0114-vitals-allergy-history 分支执行验收评审（两项集成前置均已闭环）；批准后方可推送远程并合入 delivery；未经所有者签字不得合并或宣称 PRODUCTION-READY。
+- 建议使用的技能：ai-clinic-controlled-delivery（所有者验收 → 远程授权 → delivery 合入）。
+
+## 交接记录：ACI-0114 所有者验收材料包就绪，提请最终签字（push/merge 仍 NOT_AUTHORIZED）
+
+- 更新时间与状态：2026-08-26（本地时间）。两项集成前置闭环后，已按治理惯例准备所有者验收材料包并登记 PENDING 人工门禁；未推送远程、未合入 delivery，等待所有者显式签字授权。
+- 任务目标：推进 ACI-0114 验收前最后一步——整理全链验证证据、形成可签收的验收材料与门禁记录。
+- 完成结果：新增 (1) validation-reports/ACI-0114-integration-validation.json（VR-0114-INT：集成验证报告，verdict=INTEGRATION_VERIFIED_PENDING_OWNER_ACCEPTANCE）；(2) human-gates/ACI-0114-before-owner-acceptance.json（GATE-ACI-0114-OWNER-ACCEPTANCE-MERGE，state=PENDING，safe_default=STOP_NO_MERGE，push/merge=NOT_AUTHORIZED）；(3) evidence/ACI-0114-owner-acceptance-package.md（提交链 b6dcdd0→c0846a5、验证矩阵、边界与待裁决事项、所有者签字区）。
+- 变更文件：上述三个新治理文件 + 本条交接；无应用代码改动。
+- 实际执行的检查及结果：prettier 全部通过；JSON 解析有效；validate:work-items / validate:handoffs / validate:agent-governance 全 PASS；git diff --check 干净。
+- 数据归属/权限/审计/临床安全影响：无产品行为变更；材料包如实声明合成 stub 边界（非真实 Medplum 平台验证）、真实平台联调属后续独立门禁。
+- 阻塞或剩余风险：所有者签字是唯一阻塞项；ACI-0110-0111-batch-review-request.md 遗留追加仍待裁定（已在材料包中列为待裁决事项）。
+- 下一步明确动作：所有者审阅 evidence/ACI-0114-owner-acceptance-package.md 并在签字区裁决 ACCEPTED/REJECTED 与 push/merge 授权；获批后方可推送远程并合入 delivery。
+- 建议使用的技能：ai-clinic-controlled-delivery（所有者签字 → remote-write 授权 → delivery 合入 → 工作项状态收尾）。

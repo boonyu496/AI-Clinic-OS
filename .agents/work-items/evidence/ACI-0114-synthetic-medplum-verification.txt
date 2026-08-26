@@ -1,0 +1,103 @@
+﻿# ACI-0114 合成 Medplum 联调验证记录（VR-0114-R4 所有者验收前置 2/2）
+
+- 验证时间：2026-08-26 GMT+8（UTC 2026-08-26T05:5x）
+- 分支：aci-0114-vitals-allergy-history；被验证提交：0dd8712（代码自 9786ed3 起未再改动，本轮为纯治理/证据提交）
+- 环境：受控 Docker 容器 aci0114-pg（postgres:16-alpine，端口 54329），专用数据库 aci0114_medplum_it（由 db:migrate 以 owner 全量应用 0001–0010 共 11 个迁移）；受控 FHIR stub（evidence/ACI-0114-medplum-fhir-stub.mjs，node:http 实现，监听 127.0.0.1:54330）
+- 运行角色：审计库连接使用最小权限角色 clinic_integration_app（仅 INSERT/SELECT）；stub 凭据经环境变量注入，未写入仓库
+- 场景脚本：evidence/ACI-0114-synthetic-medplum-scenarios.mts（复用真实 buildApp + 真实 createMedplumClinicalGateway + 真实 PostgresClinicalRecordAuditRepository，经 fastify inject 走完整路由栈：授权 -> 幂等 -> 审计 -> FHIR 网关）
+
+## 一、场景结果（场景脚本 stdout，最终正式运行）
+
+
+===== S1 平台握手：token/Patient/Encounter 链路 =====
+PASS S1 患者建档成功
+PASS S1 Quick Visit 接诊成功（in-progress）
+PASS S1 stub 已收到客户端凭据 token（stats.tokenIssued>=1）
+PASS S1 stub 存量 Patient=1 Encounter=1（条件创建各一次）
+
+===== S2 Observation/AllergyIntolerance 条件创建 + tag 搜索 =====
+PASS S2 生命体征写入成功（Observation 条件创建）
+PASS S2 stub Observation=1
+PASS S2 NURSE 过敏史写入成功（ALLERGY_CREATE 允许 DOCTOR/NURSE）
+PASS S2 过敏史列表读回（scope tag 搜索）含已写入致敏原
+
+===== S3 timeout-after-success：同幂等键重放 + OUTCOME_UNKNOWN 审计对账 =====
+PASS S3 首次写入在平台已落盘但响应丢失 -> 502 OUTCOME_UNKNOWN
+PASS S3 平台实际已写入该过敏史（AllergyIntolerance=2，不得假设未写入）
+PASS S3 审计对账（首次调用）：ATTEMPTED + OUTCOME_UNKNOWN 各一条
+PASS S3 同幂等键重放成功且返回既有资源
+PASS S3 重放未产生重复写入（AllergyIntolerance 仍为 2）
+PASS S3 审计对账（重放后）：两次调用各留 ATTEMPTED（不同 correlationId），OUTCOME_UNKNOWN×1 + SUCCEEDED×1 终态去重
+
+===== S4 跨诊所拒绝与多角色归因 =====
+PASS S4 跨诊所读取被服务端范围核验拒绝（404，不泄露存在性）
+PASS S4 跨诊所写入被服务端范围核验拒绝（404）
+PASS S4 伪造 scope 头与成员资格不一致 -> 403 授权拒绝
+PASS S4 被拒调用不产生任何新 FHIR 写入（stub 写入计数不变）
+PASS S4 多角色归因：doctor-a 记 DOCTOR、nurse-a 记 NURSE（角色来自服务端授权决策）
+
+===== 汇总：全部 19 项断言通过；证据等级 INTEGRATION-VERIFIED（合成 Medplum 联调，受控 stub） =====
+
+
+## 二、stub 侧请求日志（对应正式运行，节选关键行）
+
+[aci0114-stub] 2026-08-26T05:48:36.741Z 受控 FHIR stub 监听 http://127.0.0.1:54330（仅合成数据；条件创建走 If-None-Exist 头）
+[aci0114-stub] 2026-08-26T05:48:48.036Z token ISSUED（#1）-> 200
+[aci0114-stub] 2026-08-26T05:48:48.044Z conditional-create Patient CREATED id=8b021535-ffc8-452c-8341-251a287222f3
+[aci0114-stub] 2026-08-26T05:48:48.044Z POST Patient（If-None-Exist）-> 201
+[aci0114-stub] 2026-08-26T05:48:48.050Z GET Patient/8b021535-ffc8-452c-8341-251a287222f3 -> 200
+[aci0114-stub] 2026-08-26T05:48:48.051Z conditional-create Encounter CREATED id=a6869780-fcd0-4770-9278-919f6a559d82
+[aci0114-stub] 2026-08-26T05:48:48.052Z POST Encounter（If-None-Exist）-> 201
+[aci0114-stub] 2026-08-26T05:48:48.072Z GET Patient/8b021535-ffc8-452c-8341-251a287222f3 -> 200
+[aci0114-stub] 2026-08-26T05:48:48.074Z GET Encounter/a6869780-fcd0-4770-9278-919f6a559d82 -> 200
+[aci0114-stub] 2026-08-26T05:48:48.075Z conditional-create Observation CREATED id=bf544272-af8c-40ba-a26f-bdf1a988908d
+[aci0114-stub] 2026-08-26T05:48:48.075Z POST Observation（If-None-Exist）-> 201
+[aci0114-stub] 2026-08-26T05:48:48.086Z GET Patient/8b021535-ffc8-452c-8341-251a287222f3 -> 200
+[aci0114-stub] 2026-08-26T05:48:48.087Z conditional-create AllergyIntolerance CREATED id=c490369b-0b3f-4d95-bf47-4430ce54872b
+[aci0114-stub] 2026-08-26T05:48:48.088Z POST AllergyIntolerance（If-None-Exist）-> 201
+[aci0114-stub] 2026-08-26T05:48:48.094Z GET Patient/8b021535-ffc8-452c-8341-251a287222f3 -> 200
+[aci0114-stub] 2026-08-26T05:48:48.095Z SEARCH AllergyIntolerance??patient=Patient%2F8b021535-ffc8-452c-8341-251a287222f3&_tag=https%3A%2F%2Fai-clinic.local%2Ffhir%2Ftag%2Fclinic-scope%7Csynthetic-tenant-a%3Asynthetic-clinic-a&_sort=-_lastUpdated&_count=100 -> 200 hits=1
+[aci0114-stub] 2026-08-26T05:48:48.099Z control fault=timeout-after-success
+[aci0114-stub] 2026-08-26T05:48:48.102Z GET Patient/8b021535-ffc8-452c-8341-251a287222f3 -> 200
+[aci0114-stub] 2026-08-26T05:48:48.103Z conditional-create AllergyIntolerance CREATED id=59bafcb2-06e0-4aac-88cb-8621d6a17372
+[aci0114-stub] 2026-08-26T05:48:48.103Z FAULT timeout-after-success on AllergyIntolerance：已持久化(id=59bafcb2-06e0-4aac-88cb-8621d6a17372)，销毁 socket 不返回响应
+[aci0114-stub] 2026-08-26T05:48:48.106Z conditional-create AllergyIntolerance REPLAY existing=59bafcb2-06e0-4aac-88cb-8621d6a17372（If-None-Exist 命中，未重复写入）
+[aci0114-stub] 2026-08-26T05:48:48.106Z FAULT timeout-after-success on AllergyIntolerance：REPLAY 命中(id=59bafcb2-06e0-4aac-88cb-8621d6a17372)，销毁 socket 不返回响应
+[aci0114-stub] 2026-08-26T05:48:48.108Z conditional-create AllergyIntolerance REPLAY existing=59bafcb2-06e0-4aac-88cb-8621d6a17372（If-None-Exist 命中，未重复写入）
+[aci0114-stub] 2026-08-26T05:48:48.108Z FAULT timeout-after-success on AllergyIntolerance：REPLAY 命中(id=59bafcb2-06e0-4aac-88cb-8621d6a17372)，销毁 socket 不返回响应
+[aci0114-stub] 2026-08-26T05:48:48.114Z control fault=cleared
+[aci0114-stub] 2026-08-26T05:48:48.124Z GET Patient/8b021535-ffc8-452c-8341-251a287222f3 -> 200
+[aci0114-stub] 2026-08-26T05:48:48.125Z conditional-create AllergyIntolerance REPLAY existing=59bafcb2-06e0-4aac-88cb-8621d6a17372（If-None-Exist 命中，未重复写入）
+[aci0114-stub] 2026-08-26T05:48:48.125Z POST AllergyIntolerance（If-None-Exist）-> 200
+[aci0114-stub] 2026-08-26T05:48:48.135Z GET Patient/8b021535-ffc8-452c-8341-251a287222f3 -> 200
+[aci0114-stub] 2026-08-26T05:48:48.141Z GET Patient/8b021535-ffc8-452c-8341-251a287222f3 -> 200
+
+
+## 三、补充 SQL 验证（aci0114_medplum_it）
+
+- 迁移：integration_schema_migration 记录 0001–0010 共 11 个迁移（含 0009_create_clinical_record_audit_event 与 0009_enforce_identity_child_scope），db:migrate 全量应用成功。
+- 最小权限角色复核：SET ROLE clinic_integration_app 后 UPDATE clinical_record_audit_event -> ERROR: permission denied ✓（与前置 1/2 在 postgres 库的结论一致；本轮联调的全部审计 INSERT 均由该运行角色完成，即 INSERT/SELECT 路径在真实写入中再次得到证实）。
+- owner 分离：clinical_record_audit_event 表 owner = postgres ≠ clinic_integration_app ✓。
+- 三轮运行累计审计分布（event_type, count）：ALLERGY_CREATE:ATTEMPTED=11、OUTCOME_UNKNOWN=3、SUCCEEDED=6、FAILED=2；ALLERGY_READ:ATTEMPTED=5、FAILED=2、SUCCEEDED=3；VITAL_SIGN_CREATE:ATTEMPTED=3、SUCCEEDED=3。其中 FAILED 行为 S4 跨诊所拒绝在调用方自身 scope 下记录的终态（failure_code=PATIENT_NOT_FOUND），符合"确定性业务拒绝记 FAILED"的分类语义；未出现任何同 operation_id 终态重复。
+
+## 四、结论
+
+合成 Medplum 联调（VR-0114-R4 所有者验收强制前置 2/2）**通过**：
+
+1. 客户端凭据 token 签发与 Bearer 鉴权链路真实走通（@medplum/core 5.1.29 线上契约：Basic 头 client_credentials、JWT cid/exp 校验、fhir/R4 路径、If-None-Exist 条件创建头）。
+2. Observation/AllergyIntolerance 条件创建 + clinic-scope/idempotency 双 tag 搜索读回全部正确。
+3. timeout-after-success：平台已落盘但响应丢失时，路由确定性地返回 502 CLINICAL_PLATFORM_OUTCOME_UNKNOWN（SDK 自动重试期间的多次 REPLAY 尝试均被拦截，不产生静默恢复）；同一 Idempotency-Key 重放经 If-None-Exist 命中既有资源，零重复写入。
+4. OUTCOME_UNKNOWN 审计对账：同一 operationId 下 ATTEMPTED 按次保留（每次 HTTP 调用独立 correlation_id），OUTCOME_UNKNOWN/SUCCEEDED 终态各恰好一条（数据库层去重索引生效），SUCCEEDED.resource_id 与平台实际资源 id 一致。
+5. 跨诊所：读取/写入均被服务端范围核验拒绝（404 不泄露存在性）；scope 头伪造被授权层 403 拒绝；被拒调用零 FHIR 写入。
+6. 多角色归因：actor_role 来自服务端授权决策——doctor-a 记 DOCTOR、nurse-a 记 NURSE。
+
+## 五、复现要点（凭据以占位符表示，不入库）
+
+1. docker 容器 aci0114-pg（postgres:16-alpine，54329）内创建专用库并 ALTER ROLE clinic_integration_app 设置本地口令。
+2. DATABASE_URL=<owner 连接串> corepack pnpm -C services/integration db:migrate。
+3. ACI0114_STUB_CLIENT_ID=<synthetic> ACI0114_STUB_CLIENT_SECRET=<synthetic> node .agents/work-items/evidence/ACI-0114-medplum-fhir-stub.mjs。
+4. ACI0114_DATABASE_URL=<clinic_integration_app 连接串> ACI0114_MEDPLUM_BASE_URL=http://127.0.0.1:54330 ACI0114_MEDPLUM_CLIENT_ID=<synthetic> ACI0114_MEDPLUM_CLIENT_SECRET=<synthetic> corepack pnpm -C services/integration exec tsx ../../.agents/work-items/evidence/ACI-0114-synthetic-medplum-scenarios.mts
+
+## 六、边界声明
+
+本记录证明的是受控 stub 合成联调（INTEGRATION-VERIFIED，合成数据）。不构成真实 Medplum 平台验证、生产就绪或任何临床安全合规结论；正式签署、处方、发药路径不在本切片范围。stub 与场景脚本仅服务本地受控验证，不含真实患者数据、凭据或密钥。

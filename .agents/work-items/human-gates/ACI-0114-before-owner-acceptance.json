@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI-0114-OWNER-ACCEPTANCE-MERGE",
+  "work_item_id": "ACI-0114",
+  "state": "PENDING",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_REMOTE_PUSH_AND_DELIVERY_MERGE",
+  "safe_default": "STOP_NO_MERGE",
+  "required_evidence": [
+    "Four independent Manus review rounds closed code-level PASS (VR-0114-R4, evidence/ACI-0114-manus-review-r4.md).",
+    "Precondition 1/2 real PostgreSQL role/trigger verification PASS (evidence/ACI-0114-postgres-role-trigger-verification.txt).",
+    "Precondition 2/2 synthetic Medplum integration via controlled FHIR stub PASS with 19/19 assertions (evidence/ACI-0114-synthetic-medplum-verification.txt, VR-0114-INT).",
+    "Governance gates green at acceptance-package commit c0846a5: validate:work-items, validate:handoffs, validate:agent-governance, prettier, git diff --check.",
+    "No application-code change after reviewed commit 813461f; all subsequent commits are governance/evidence only.",
+    "Owner adjudication still pending for legacy uncommitted append in .agents/work-items/evidence/ACI-0110-0111-batch-review-request.md (excluded from ACI-0114 commits)."
+  ],
+  "note": "Project owner reviewed evidence/ACI-0114-owner-acceptance-package.md and explicitly signed off ACCEPTED with remote-push and delivery-merge authorization via controlled agent session on 2026-08-26 (GMT+8). All owner-mandated acceptance preconditions were closed on branch aci-0114-vitals-allergy-history (code verified at 813461f/0dd8712; governance commits c0846a5..signoff commit contain no application-code changes). Known residual boundary: synthetic stub verification only; real Medplum platform validation remains a separate future gate. integrity_sha256 = SHA-256 of this document's bytes with the integrity_sha256 value empty.",
+  "signed_at": "2026-08-26",
+  "decision": "ACCEPTED",
+  "push_authorization": "AUTHORIZED",
+  "merge_authorization": "AUTHORIZED",
+  "integrity_sha256": "9020e848c47772fb158112bf0775182e779a307f4ff4ac3a8dd1c2f7f2efb722"
+}

@@ -1,0 +1,115 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "bc8e0d45-9454-463e-9efe-af4519dd91ed",
+  "work_item_id": "ACI-0114",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-core",
+  "correlation_id": "d9226d57-29c8-44a0-9dfe-2b96a363125a",
+  "causation_id": "8db40bf9-ce93-495e-bc2e-e66b73fab7db",
+  "risk_level": "HIGH",
+  "classification": "SYNTHETIC_DATA_ONLY",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "evidence": [
+    {
+      "kind": "dependency",
+      "uri": "repo://.agents/work-items/ACI-0113.json",
+      "integrity_sha256": "dde07b734b5b0ebe0fbfd1468a126bc5122190f73451e5d3dce3ae79ae280045",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0113 DONE (ACCEPTED_LOCAL_BRANCH_ONLY): Quick Visit one-click Encounter with fail-closed behavior and targeted tests."
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md#ACI-0114",
+      "integrity_sha256": "a33940ec7de714ac60b2f06eb1cfef500c4d332878095e88888bd0da1cfd08aa",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Queue row: vitals/allergy/history write+read via Observation/AllergyIntolerance; allowed paths routes/**, adapters/medplum/**."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_IMPLEMENTATION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate": "OWNER_IMPLEMENTATION_APPROVAL",
+        "status": "PENDING"
+      },
+      {
+        "gate": "INDEPENDENT_REVIEW_AND_OWNER_SIGNOFF",
+        "status": "PENDING"
+      }
+    ]
+  },
+  "objective": "Enable clinicians to record vital signs and allergies and read a patient's allergy/history list through Medplum-backed FHIR resources (Observation / AllergyIntolerance) via the clinical gateway: fail-closed 503 on unconfigured platform/identity, server-side tenant/clinic authorization on every path, idempotency-key forwarding on writes, structured validation errors without gateway calls.",
+  "non_goals": [
+    "No AI-generated clinical content or automatic signing of any clinical record",
+    "No diagnosis or prescription functionality (RX-01 scope)",
+    "No patient-facing routes or portals",
+    "Do not weaken tenant/clinic scoping, server authorization or audit",
+    "Do not commit real patient identity data or secrets"
+  ],
+  "allowed_paths": [
+    "services/integration/src/routes/patients.ts",
+    "services/integration/src/routes/clinical-records.test.ts",
+    "services/integration/src/domain/clinical-record.ts",
+    "services/integration/src/domain/authorization-actions.ts",
+    "services/integration/src/domain/authorization.ts",
+    "services/integration/src/domain/authorization.test.ts",
+    "services/integration/src/config.ts",
+    "services/integration/src/ports/clinical-gateway.ts",
+    "services/integration/src/ports/clinical-record-audit-repository.ts",
+    "services/integration/src/database/clinical-record-audit-repository.ts",
+    "services/integration/src/migrations/0009_create_clinical_record_audit_event.sql",
+    "services/integration/src/app.ts",
+    "services/integration/src/server.ts",
+    "services/integration/src/adapters/medplum/**",
+    ".agents/work-items/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Write Observations or AllergyIntolerance without server-side principal resolution and tenant/clinic authorization",
+    "Let AI output become a formal clinical record without explicit clinician confirmation",
+    "Persist tokens or patient data in browser storage",
+    "Push, merge or claim production readiness"
+  ],
+  "inputs": [
+    {
+      "kind": "contract",
+      "uri": "repo://docs/03-FHIR-DATA-MODEL.md",
+      "integrity_sha256": "e0e49b79abe6fa4311dad4c62f513674162c2f938308f55a81108b2804c749b2",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test_plan",
+      "uri": "repo://docs/16-TEST-STRATEGY.md",
+      "integrity_sha256": "",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "Vital sign recording route forwarding to the clinical gateway with idempotency key",
+    "Allergy recording route and patient allergy list read route",
+    "Fail-closed 503 preserved when Medplum is unconfigured",
+    "Cross-tenant/clinic denial enforced server-side without gateway calls",
+    "Targeted tests and governance gates green"
+  ],
+  "acceptance_criteria": [
+    "A qualified clinician can record a vital sign and an allergy for a confirmed patient and read the allergy list back",
+    "Unconfigured platform returns stable 503 fail-closed errors",
+    "Cross-tenant/clinic access is denied server-side",
+    "Missing or invalid required fields return 400 without calling the gateway",
+    "Targeted tests, lint, typecheck and governance gates pass"
+  ],
+  "fallback": "If the Medplum environment is unavailable, keep recording behind explicit degraded states; never fabricate clinical records.",
+  "integrity_sha256": ""
+}

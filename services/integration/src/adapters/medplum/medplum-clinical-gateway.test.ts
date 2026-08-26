@@ -1,4 +1,11 @@
-import type { Encounter, Patient } from "@medplum/fhirtypes";
+import type {
+  AllergyIntolerance,
+  Encounter,
+  Observation,
+  Patient,
+} from "@medplum/fhirtypes";
+import { OperationOutcomeError } from "@medplum/core";
+import type { VitalSignInput } from "../../domain/clinical-record.js";
 import { describe, expect, it } from "vitest";
 import type { AppError } from "../../errors.js";
 import {
@@ -70,6 +77,45 @@ class FakeTransport implements MedplumTransport {
     this.createdEncounter = encounter;
     this.encounterCreateQuery = query;
     return { ...encounter, id: "encounter-created" };
+  }
+
+  createdObservation: Observation | undefined;
+  observationCreateQuery: string | undefined;
+  lastObservationSearch: Record<string, string | number> | undefined;
+  createdAllergy: AllergyIntolerance | undefined;
+  allergyCreateQuery: string | undefined;
+  lastAllergySearch: Record<string, string | number> | undefined;
+
+  async conditionalCreateObservation(
+    observation: Observation,
+    query: string,
+  ): Promise<Observation & { id: string }> {
+    this.createdObservation = observation;
+    this.observationCreateQuery = query;
+    return { ...observation, id: "observation-created" };
+  }
+
+  async searchObservations(
+    query: Record<string, string | number>,
+  ): Promise<Array<Observation & { id: string }>> {
+    this.lastObservationSearch = query;
+    return [];
+  }
+
+  async conditionalCreateAllergyIntolerance(
+    allergy: AllergyIntolerance,
+    query: string,
+  ): Promise<AllergyIntolerance & { id: string }> {
+    this.createdAllergy = allergy;
+    this.allergyCreateQuery = query;
+    return { ...allergy, id: "allergy-created" };
+  }
+
+  async searchAllergyIntolerances(
+    query: Record<string, string | number>,
+  ): Promise<Array<AllergyIntolerance & { id: string }>> {
+    this.lastAllergySearch = query;
+    return [];
   }
 }
 
@@ -386,5 +432,170 @@ describe("Medplum clinical gateway", () => {
   it("masks short or formatted phone values without returning raw input", () => {
     expect(maskPhone("+86 138-0000-8821")).toBe("861******8821");
     expect(maskPhone("12345")).toBe("****");
+  });
+});
+
+describe("Medplum clinical gateway encounter ownership (ACI-0114 B-01)", () => {
+  const scopeTag = {
+    system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+    code: "tenant-a:clinic-a",
+  };
+  const vitalInput: VitalSignInput = {
+    patientId: "patient-1",
+    encounterId: "encounter-1",
+    code: "heart-rate",
+    value: 72,
+    unit: "bpm",
+    observedAt: "2026-08-25T10:00:00.000Z",
+  };
+
+  function scopedPatientTransport(): FakeTransport {
+    const transport = new FakeTransport();
+    transport.patientToRead = {
+      resourceType: "Patient",
+      id: "patient-1",
+      meta: { tag: [scopeTag] },
+    };
+    return transport;
+  }
+
+  it("attaches the encounter reference only after server-side scope and ownership verification", async () => {
+    const transport = scopedPatientTransport();
+    transport.encounterToRead = {
+      resourceType: "Encounter",
+      id: "encounter-1",
+      status: "in-progress",
+      subject: { reference: "Patient/patient-1" },
+      meta: { tag: [scopeTag] },
+    };
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+
+    const record = await gateway.recordVitalSign(
+      context,
+      vitalInput,
+      "vital-key-b01-1",
+    );
+
+    expect(record.id).toBe("observation-created");
+    expect(transport.createdObservation?.encounter).toEqual({
+      reference: "Encounter/encounter-1",
+    });
+  });
+
+  it("rejects an encounter outside the clinic scope with 404 without creating the observation", async () => {
+    const transport = scopedPatientTransport();
+    transport.encounterToRead = {
+      resourceType: "Encounter",
+      id: "encounter-1",
+      status: "in-progress",
+      subject: { reference: "Patient/patient-1" },
+    };
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+
+    await expect(
+      gateway.recordVitalSign(context, vitalInput, "vital-key-b01-2"),
+    ).rejects.toMatchObject({ code: "ENCOUNTER_NOT_FOUND" });
+    expect(transport.createdObservation).toBeUndefined();
+  });
+
+  it("rejects an encounter belonging to a different patient with 404", async () => {
+    const transport = scopedPatientTransport();
+    transport.encounterToRead = {
+      resourceType: "Encounter",
+      id: "encounter-1",
+      status: "in-progress",
+      subject: { reference: "Patient/patient-other" },
+      meta: { tag: [scopeTag] },
+    };
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+
+    await expect(
+      gateway.recordVitalSign(context, vitalInput, "vital-key-b01-3"),
+    ).rejects.toMatchObject({ code: "ENCOUNTER_NOT_FOUND" });
+    expect(transport.createdObservation).toBeUndefined();
+  });
+
+  it("maps a not-found encounter to 404 ENCOUNTER_NOT_FOUND instead of a platform error", async () => {
+    const transport = scopedPatientTransport();
+    transport.readEncounter = async () => {
+      throw new OperationOutcomeError({
+        resourceType: "OperationOutcome",
+        issue: [
+          {
+            severity: "error",
+            code: "not-found",
+            diagnostics: "no such encounter",
+          },
+        ],
+      });
+    };
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+
+    await expect(
+      gateway.recordVitalSign(context, vitalInput, "vital-key-b01-4"),
+    ).rejects.toMatchObject({ code: "ENCOUNTER_NOT_FOUND" });
+    expect(transport.createdObservation).toBeUndefined();
+  });
+});
+
+describe("Medplum transport failure classification (VR-0114-R3)", () => {
+  function vitalWriteTransport(): FakeTransport {
+    const transport = new FakeTransport();
+    transport.patientToRead = {
+      resourceType: "Patient",
+      id: "patient-1",
+      meta: {
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+    };
+    return transport;
+  }
+
+  const vitalInput = {
+    patientId: "patient-1",
+    code: "heart-rate" as const,
+    value: 72,
+    unit: "bpm",
+    observedAt: "2026-08-25T10:00:00.000Z",
+  };
+
+  it("classifies undeterminable transport failures as retryable OUTCOME_UNKNOWN, never FAILED", async () => {
+    const transport = vitalWriteTransport();
+    transport.conditionalCreateObservation = async () => {
+      throw new Error("socket reset");
+    };
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+
+    await expect(
+      gateway.recordVitalSign(context, vitalInput, "classify-key-1"),
+    ).rejects.toMatchObject({
+      code: "CLINICAL_PLATFORM_OUTCOME_UNKNOWN",
+      retryable: true,
+    });
+  });
+
+  it("keeps deterministic Medplum OperationOutcome rejections non-retryable with a controlled code", async () => {
+    const transport = vitalWriteTransport();
+    transport.conditionalCreateObservation = async () => {
+      throw new OperationOutcomeError({
+        resourceType: "OperationOutcome",
+        issue: [
+          { severity: "error", code: "invalid", diagnostics: "bad value" },
+        ],
+      });
+    };
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+
+    await expect(
+      gateway.recordVitalSign(context, vitalInput, "classify-key-2"),
+    ).rejects.toMatchObject({
+      code: "CLINICAL_PLATFORM_REJECTED",
+      retryable: false,
+    });
   });
 });

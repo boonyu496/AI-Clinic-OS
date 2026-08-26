@@ -16,6 +16,7 @@ import {
 import { LocalDrugCatalogProvider } from "./database/local-drug-catalog-provider.js";
 import { LocalInventoryStatusProvider } from "./database/local-inventory-status-provider.js";
 import { PostgresWorkspaceAccessAuditRepository } from "./database/workspace-access-audit-repository.js";
+import { PostgresClinicalRecordAuditRepository } from "./database/clinical-record-audit-repository.js";
 import { PostgresIdentityDomainRepository } from "./database/identity-domain-repository.js";
 import { PostgresStaffIdentityLifecycleRepository } from "./database/staff-identity-lifecycle-repository.js";
 import { PostgresDisplayPreferencesRepository } from "./database/display-preferences-repository.js";
@@ -48,6 +49,9 @@ const databaseDependencies = environment.DATABASE_URL
 // 只要数据库可用就装配，使认证事件始终可审计。
 const workspaceAccessAuditRepository = databaseDependencies
   ? new PostgresWorkspaceAccessAuditRepository(databaseDependencies.database)
+  : undefined;
+const clinicalRecordAuditRepository = databaseDependencies
+  ? new PostgresClinicalRecordAuditRepository(databaseDependencies.database)
   : undefined;
 const staffIdentityRepository = databaseDependencies
   ? new PostgresStaffIdentityLifecycleRepository(databaseDependencies.database)
@@ -192,6 +196,12 @@ const app = buildApp({
     ? { mfaEncryptionKeyHex: environment.MFA_ENCRYPTION_KEY_HEX }
     : {}),
   ...(workspaceAccessAuditRepository ? { workspaceAccessAuditRepository } : {}),
+  ...(clinicalRecordAuditRepository && environment.CLINICAL_AUDIT_HASH_KEY
+    ? {
+        clinicalRecordAuditRepository,
+        clinicalAuditOperationKey: environment.CLINICAL_AUDIT_HASH_KEY,
+      }
+    : {}),
   ...(constructionNoteDependencies
     ? {
         encounterNoteRepository:

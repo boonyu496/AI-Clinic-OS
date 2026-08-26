@@ -59,6 +59,9 @@ function gatewayStub(): ClinicalGateway & {
     }),
     getEncounter: vi.fn(),
     getDoctorWorkspace: vi.fn(),
+    recordVitalSign: vi.fn(),
+    listPatientAllergies: vi.fn(),
+    recordAllergy: vi.fn(),
   };
 }
 

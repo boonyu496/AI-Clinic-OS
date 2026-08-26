@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "INDEPENDENT_VALIDATION_REPORT",
+  "report_id": "VR-0114",
+  "work_item_id": "ACI-0114",
+  "reviewed_commit": "b6dcdd0",
+  "base_commit": "6ae0ef7",
+  "reviewer": "manus.independent-review",
+  "reviewed_at": "2026-08-24",
+  "verdict": "BLOCK",
+  "independent_verification": {
+    "integration_suite": "44 files passed / 2 skipped; 266 passed / 13 skipped",
+    "new_route_tests": "clinical-records.test.ts 8/8 PASS",
+    "oidc_tamper_case": "10/10 consecutive PASS (implementation-side flake not reproduced)",
+    "governance_gates": "format/lint/typecheck/validate:work-items/validate:handoffs PASS"
+  },
+  "blockers": [
+    {
+      "id": "B-01",
+      "severity": "P0",
+      "summary": "Optional encounterId on vital-sign write is attached as Encounter/{id} without server-side encounter scope-tag and patient-ownership verification"
+    },
+    {
+      "id": "B-02",
+      "severity": "P0",
+      "summary": "Vital-sign write, allergy write and allergy read lack dedicated clinical audit events and audit-repository fail-closed wiring"
+    }
+  ],
+  "risk_adjudications": "Four known risks adjudicated in Manus deliverable ACI-0114-BLOCK-technical-remediation (2026-08-24 11:07); B-01/B-02 not eligible for controlled-risk waiver",
+  "remediation_reference": "Manus deliverable: minimal fix list + re-review verification plan (encounter scope validation; clinicalRecordAuditRepository port with ATTEMPTED/SUCCEEDED pattern, 503 CLINICAL_AUDIT_UNCONFIGURED / CLINICAL_AUDIT_WRITE_FAILED fail-closed, migration notes, no historical backfill)",
+  "next_gates": "Controlled fix commit -> full gates -> fresh Manus review -> owner acceptance -> delivery merge"
+}

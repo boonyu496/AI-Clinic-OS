@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0114",
+  "title": "ACI-0114 Vitals/allergy/history write+read (Observation/AllergyIntolerance)",
+  "construction_phase": "INTEGRATION",
+  "status": "IN_PROGRESS",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-core",
+  "objective": "Verify clinician recording of vital signs and allergies plus allergy-list reading through route-level contract tests: fail-closed 503 on unconfigured platform/identity, authorized writes forwarded to the clinical gateway with idempotency keys, missing-field rejection without gateway calls, cross-tenant denial.",
+  "non_goals": [
+    "No AI-generated or auto-signed clinical content",
+    "No diagnosis/prescription functionality",
+    "No patient portals or exports",
+    "No real patient identity data or secrets committed"
+  ],
+  "allowed_paths": [
+    "services/integration/src/routes/patients.ts",
+    "services/integration/src/routes/clinical-records.test.ts",
+    "services/integration/src/domain/clinical-record.ts",
+    "services/integration/src/domain/authorization-actions.ts",
+    "services/integration/src/domain/authorization.ts",
+    "services/integration/src/domain/authorization.test.ts",
+    "services/integration/src/config.ts",
+    "services/integration/src/ports/clinical-gateway.ts",
+    "services/integration/src/ports/clinical-record-audit-repository.ts",
+    "services/integration/src/database/clinical-record-audit-repository.ts",
+    "services/integration/src/migrations/0009_create_clinical_record_audit_event.sql",
+    "services/integration/src/app.ts",
+    "services/integration/src/server.ts",
+    "services/integration/src/adapters/medplum/**",
+    ".agents/work-items/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Create clinical records without server-side principal resolution and tenant/clinic authorization",
+    "Convert AI drafts into formal clinical records without explicit clinician confirmation",
+    "Persist tokens or patient data in browser storage",
+    "Push, merge or claim production readiness"
+  ],
+  "acceptance_criteria": [
+    "A qualified clinician can record a vital sign and an allergy for a confirmed patient and read the allergy list back",
+    "Unconfigured platform returns stable 503 fail-closed errors",
+    "Cross-tenant/clinic access is denied server-side",
+    "Missing or invalid required fields return 400 without calling the gateway",
+    "Targeted tests, lint, typecheck and governance gates pass"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex.primary",
+  "validation_principal": "manus.independent-review",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0114.json",
+    "integrity_sha256": "97062f6c7da7df3feedeffe2291515201e05814eedc2549908b037b84189b7d2"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0114-owner-approval.json",
+    "integrity_sha256": "c7253c10d1530d42a8da28b475337384e56837772290edc9c3d50025c5d8ab80"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0114.json",
+    "integrity_sha256": "2bfa3690353fb4caa3107bf0c1423741e741add9a976e59ec76cc2c086916556"
+  },
+  "approval_principal": "project_owner@ai-clinic-os",
+  "implementation_authorized": true,
+  "independent_review_required": true,
+  "completion_rule": "Fixed ACI-0114 commits receive independent Manus review; final acceptance and delivery merge require project-owner signoff",
+  "dependencies": ["ACI-0113"],
+  "integrity_sha256": "8d80645bfb81e222f52430c8f79c72a523872a92a58dc3e4d31c066d83c10967"
+}
