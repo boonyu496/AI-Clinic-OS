@@ -1606,3 +1606,18 @@
 - 阻塞或剩余风险：所有者签字是唯一阻塞项；ACI-0110-0111-batch-review-request.md 遗留追加仍待裁定（已在材料包中列为待裁决事项）。
 - 下一步明确动作：所有者审阅 evidence/ACI-0114-owner-acceptance-package.md 并在签字区裁决 ACCEPTED/REJECTED 与 push/merge 授权；获批后方可推送远程并合入 delivery。
 - 建议使用的技能：ai-clinic-controlled-delivery（所有者签字 → remote-write 授权 → delivery 合入 → 工作项状态收尾）。
+
+## 交接记录：ACI-0114 所有者验收通过（ACCEPTED），已合入 delivery 并推送 GitHub——工作项闭环
+
+- 更新时间与状态：2026-08-26（本地时间）。项目所有者经受控代理会话显式签字：验收 ACCEPTED、remote push 与 delivery 合入 AUTHORIZED。合并与推送已完成，ACI-0114 生命周期闭环。
+- 完成结果：
+  - 签字落档：human-gates/ACI-0114-before-owner-acceptance.json 更新为 state=APPROVED / decision=ACCEPTED / push=AUTHORIZED / merge=AUTHORIZED，integrity 封存（9020e848…，提交 87319da）；材料包签字区同步勾记。
+  - 分支推送：aci-0114-vitals-allergy-history（87319da）已推送到 origin（主工作区目录）与 github 远程。
+  - delivery 合入：在 clean-base 工作树将 aci-0114-vitals-allergy-history 以 --no-ff 合入 delivery/p0-doctor-workspace，合并提交 fe7af2b；合并后全量集成测试 280 passed / 13 skipped（与 VR-0114-R4 基线一致）。
+  - GitHub 发布：确认 GitHub delivery 线独有提交（0358d1b/5fddc98/38b2097）已在本地链内后，快进推送 delivery 38b2097..fe7af2b 至 boonyu496/AI-Clinic-OS；功能分支同步留档。
+- 变更文件：human-gates/ACI-0114-before-owner-acceptance.json、evidence/ACI-0114-owner-acceptance-package.md、本文件；无应用代码改动。
+- 实际执行的检查及结果：validate:work-items / validate:handoffs PASS；git diff --check 干净；合并后 vitest 全量 280/13；两次 push 成功（origin 本地路径 + GitHub HTTPS）。
+- 数据归属/权限/审计/临床安全影响：发布内容即此前受审代码（813461f 链）+ 治理证据；无新增产品行为。真实 Medplum 平台验证仍属后续独立门禁，不因本次合入视为完成。
+- 阻塞或剩余风险：evidence/ACI-0110-0111-batch-review-request.md 的前会话遗留追加仍未裁定（未随任何提交发布）；主工作区仍为历史脏工作树且其检出分支 delivery 落后远程（其工作树内容未被触碰）。
+- 下一步明确动作：如需在主工作区同步 delivery 引用，须由所有者单独裁决其脏工作树处置方式（严禁自动 pull/reset）；后续工作项按 DLV00 队列领取。
+- 建议使用的技能：ai-clinic-controlled-delivery（下一工作项领取与门禁执行）。
