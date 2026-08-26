@@ -1550,3 +1550,21 @@
 - 阻塞或剩余风险：ACI-0114 保持候选状态（b6dcdd0 + b6cb6a6），不得合入 delivery；修复须为新的受控提交（涉及新审计端口 + 迁移，超出当前 allowed_paths 中已实施范围，需所有者确认扩展授权）。
 - 下一步明确动作：所有者裁决——(a) 授权按 Manus 最小修复清单实施修复（B-01 服务端 Encounter 归属校验 + B-02 clinicalRecordAuditRepository 端口/迁移/路由编排），完成后重跑门禁并重新提交 Manus 复审；或 (b) 暂停 ACI-0114。
 - 建议使用的技能：ai-clinic-controlled-delivery（修复子工作项登记 → 实施 → 门禁 → 复审）。
+
+## 交接记录：ACI-0114 四轮复审闭环完成，代码级 PASS，验收受集成门槛约束
+
+- 更新时间与状态：2026-08-25（本地时间）。第四轮独立复审完成：代码级全部通过；所有者最终验收的两项强制前置（真实 PostgreSQL 角色/触发器验证、合成 Medplum 联调）需受控集成环境授权，验收与 delivery 合入按章程停止。
+- 任务目标：执行 Manus 复审 → 所有者验收 → delivery 合入；经三轮修复 + 一轮界定符修正后，代码级复审全部解除，验收卡在集成环境门槛。
+- 完成结果：
+  - R1（b6dcdd0）：BLOCK——B-01 encounter 归属校验缺失、B-02 临床审计链缺失。
+  - 修复 R1（de1ed55，所有者授权）：服务端 Encounter scope/归属校验 + ClinicalRecordAuditRepository 端口/Postgres 实现/迁移 0009/ATTEMPTED-SUCCEEDED 编排。
+  - R2（75f3e08）：actorRole 改为服务端授权决策派生（authorizedRole，多角色字典序稳定）；完整状态机 ATTEMPTED→SUCCEEDED/FAILED/OUTCOME_UNKNOWN；读侧前置 ATTEMPTED；operationId=HMAC(托管密钥)；终态去重索引。
+  - R3（dff548d）：toClinicalPlatformError 分类器——确定性 OperationOutcome→CLINICAL_PLATFORM_REJECTED（不可重试），其余 transport/HTTP 不确定→CLINICAL_PLATFORM_OUTCOME_UNKNOWN（可重试）；迁移 0009 增加 append-only 触发器 + clinic_integration_app 专用角色（仅 INSERT/SELECT）。
+  - R4（813461f）：修正 0009 的 PostgreSQL dollar quote（单 $→$$，此前迁移不可解析）。
+  - R4 复审结论（VR-0114-R4，evidence/ACI-0114-manus-review-r4.md + validation-reports/ACI-0114-validation-r4.json）：dollar quote 已修复；0009 静态 SQL 结构通过；前轮修复保持通过；280 passed/13 skipped、全部门禁通过；PostgreSQL 实例实际解析与所有者最终验收尚未满足——需真实 PostgreSQL 角色/触发器验证 + 合成 Medplum 联调（受控集成环境授权）。
+- 变更文件：见提交链 b6dcdd0→9786ed3（应用代码 8 文件 + 治理件）。
+- 实际执行的检查及结果：每轮 typecheck/lint/format:check/validate:work-items/validate:agent-governance/validate:handoffs 全 PASS；integration 全量 280 passed/13 skipped。证据等级：TESTED（代码级）；INTEGRATION-VERIFIED 未达成（环境未授权）。
+- 数据归属/权限/审计/临床安全影响：临床事实仍唯一落 Medplum/FHIR；审计链 append-only 由触发器+专用角色强制（真实角色验证待集成环境）；无 AI 签署/处方/发药路径。
+- 阻塞或剩余风险：验收与合入停止，等待所有者授权受控 PostgreSQL 集成环境与合成 Medplum 联调；.agents/work-items/evidence/ACI-0110-0111-batch-review-request.md 仍有前会话遗留未提交追加（归属待裁定）。
+- 下一步明确动作：所有者裁决——授权受控 PostgreSQL 集成环境与合成 Medplum 联调（完成 R4 报告所列两项强制前置）后进入所有者验收与 delivery 合入；或维持 ACI-0114 为 INTEGRATION-GATED 状态。
+- 建议使用的技能：ai-clinic-controlled-delivery（集成环境授权 → 联调 → 验收 → 合入）。
