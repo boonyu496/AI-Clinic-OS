@@ -1652,3 +1652,13 @@
 - 阻塞或剩余风险：未做独立 Manus 复审（completion_rule 要求）；未合入 delivery；真实 Medplum/ERP 集成验证仍属后续门禁。
 - 下一步明确动作：发出 ACI-0115 独立复审请求（固定候选 cb35333）→ 复审通过后所有者验收 → 授权后合入 delivery。
 - 建议使用的技能：ai-clinic-controlled-delivery（独立复审 → 验收 → 合入）。
+
+## 交接记录：ACI-0115 复审请求就绪（AWAITING_VALIDATION），待所有者经 Manus 通道发出
+
+- 更新时间与状态：2026-08-26（本地时间）。ACI-0115 候选状态 AWAITING_VALIDATION（工单已挂 agent_output_ref 并重封）；复审请求文档已备妥，等待所有者经 Manus 通道真实发送（实施代理无发送能力，沿用 ACI-0110 纠正后的口径）。
+- 完成结果：agent-outputs/ACI-0115.json（IMPLEMENTED_CANDIDATE，implementation_commits=[cb35333]，封存 bc7f17f4…）；工单 status=AWAITING_VALIDATION 重封 d5506ab5…；evidence/ACI-0115-review-request.md 含固定候选、R1–R6 对照摘要、实施侧验证矩阵、四项剩余风险与三项请求裁定项。
+- 变更文件：上述两个治理件 + 复审请求 + 本文件；无应用代码改动。
+- 实际执行的检查及结果：prettier 通过；validate:work-items PASS。
+- 阻塞或剩余风险：独立复审未开始（需所有者发送）；复审通过前不得验收/合入。
+- 下一步明确动作：所有者将 evidence/ACI-0115-review-request.md 经 Manus 发出（固定候选 cb35333+b2a992b）；复审 PASS 后提请验收与合入授权。
+- 建议使用的技能：ai-clinic-controlled-delivery。
