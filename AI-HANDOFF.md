@@ -1579,3 +1579,18 @@
 - 阻塞或剩余风险：合成 Medplum 联调未做（需受控 FHIR stub 环境：token/Patient/Encounter 读取、Observation/AllergyIntolerance 条件创建与 tag 搜索，验证 timeout-after-success 重放、OUTCOME_UNKNOWN 对账、跨诊所多角色归因）；Docker Desktop 已由本会话启动（aci0114-pg 容器仍在运行，可复用或清理）。
 - 下一步明确动作：搭建受控 FHIR stub 并执行合成 Medplum 联调（最后一项验收前置）→ 所有者验收 → delivery 合入。
 - 建议使用的技能：ai-clinic-controlled-delivery。
+
+## 交接记录：ACI-0114 集成前置 2/2 完成——合成 Medplum 联调通过，两项验收前置全部闭环
+
+- 更新时间与状态：2026-08-26（本地时间）。VR-0114-R4 所有者验收前置 2/2（受控 FHIR stub 合成 Medplum 联调）在专用库 aci0114_medplum_it + 受控 stub 环境全部通过；至此前置 1/2、2/2 均闭环，等待所有者验收与 delivery 合入裁决。
+- 任务目标：搭建受控 FHIR stub 并执行合成联调，验证 timeout-after-success 同幂等键重放、OUTCOME_UNKNOWN 审计对账、跨诊所拒绝与多角色归因。
+- 完成结果（19/19 断言 PASS，证据 evidence/ACI-0114-synthetic-medplum-verification.txt）：
+  - 受控 stub（evidence/ACI-0114-medplum-fhir-stub.mjs，纯 node:http 无新依赖）实现 @medplum/core 5.1.29 实际使用的线上契约：Basic 头 client_credentials token（JWT cid/exp）、fhir/R4 读取/searchset Bundle、If-None-Exist 条件创建（命中 200 REPLAY/未命中 201 CREATED）、timeout-after-success 故障注入（先持久化再断开 socket）。
+  - 场景脚本（evidence/ACI-0114-synthetic-medplum-scenarios.mts）复用真实 buildApp+真实 MedplumClinicalGateway+真实 PostgresClinicalRecordAuditRepository 走完整路由栈；S1 token/Patient/Encounter 链路、S2 Observation/AllergyIntolerance 条件创建与 tag 搜索读回（DOCTOR/NURSE 双角色）、S3 故障注入后同幂等键安全重放（零重复写入）+ OUTCOME_UNKNOWN 对账（ATTEMPTED 按次保留、终态各一条、resource_id 与平台一致）、S4 跨诊所读写 404/scope 伪造 403 且零 FHIR 写入、actor_role 按服务端授权决策归因 DOCTOR/NURSE。
+  - 数据库侧：专用库由 db:migrate 全量应用 0001–0010 共 11 个迁移；审计连接使用最小权限角色 clinic_integration_app（INSERT/SELECT），UPDATE 在该库再次被拒；owner 分离复核一致。SDK 自动重试期间的多次 REPLAY 尝试均被故障拦截，未发生静默恢复，确定性走 OUTCOME_UNKNOWN 路径。
+- 变更文件（本轮为纯治理/证据提交，应用代码零改动，被验证代码仍为 9786ed3..813461f 链）：新增上述两个脚本与一份验证记录 + 本文件追加本条。
+- 实际执行的检查及结果：prettier --write 后复跑场景 19/19 PASS；validate:work-items=PASS、validate:handoffs=PASS、validate:agent-governance=PASS；git diff --check 干净。
+- 数据归属/权限/审计/临床安全影响：无产品行为变更；临床事实唯一源仍为 Medplum/FHIR（stub 仅本地合成）；审计 append-only 与最小权限角色在真实 PostgreSQL 再次证实；无 AI 签署/处方/发药路径，无真实患者数据或凭据入库（stub 凭据经环境变量注入）。
+- 阻塞或剩余风险：真实 Medplum 平台验证仍未做（本记录只证明受控 stub 合成联调）；.agents/work-items/evidence/ACI-0110-0111-batch-review-request.md 仍有前会话遗留未提交追加（归属待裁定，本次提交不包含）。
+- 下一步明确动作：所有者对 aci-0114-vitals-allergy-history 分支执行验收评审（两项集成前置均已闭环）；批准后方可推送远程并合入 delivery；未经所有者签字不得合并或宣称 PRODUCTION-READY。
+- 建议使用的技能：ai-clinic-controlled-delivery（所有者验收 → 远程授权 → delivery 合入）。
