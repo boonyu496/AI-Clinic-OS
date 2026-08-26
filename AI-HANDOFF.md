@@ -1635,3 +1635,20 @@
 - 阻塞或剩余风险：唯一阻塞为补正规则确认门禁（PENDING）；所有者可修改 R1–R6 后再批。
 - 下一步明确动作：所有者对 R1–R6 裁决 APPROVED 或提出修正；APPROVED 后冻结规则集为实现基线，方可开始编码。
 - 建议使用的技能：ai-clinic-controlled-delivery、tdd（获批后）。
+
+## 交接记录：ACI-0115 实施完成（IMPLEMENTED_CANDIDATE/TESTED），待独立复审与所有者验收
+
+- 更新时间与状态：2026-08-26（本地时间）。补正规则门禁获所有者 APPROVED（R1–R6 冻结为实现基线）后，正式病历确认/补正状态机已在分支 aci-0115-clinical-note-confirmation 实施完成并通过全部门禁；尚未独立复审、未合入 delivery。
+- 提交链（分支基于 delivery@bce6f14）：82c37c3 受控登记（三件套+PENDING 门禁）→ 337255c 规则批准落档 → cb35333 实施（11 文件，+1322/-8）。
+- 实施内容（对应 R1–R6）：
+  - 迁移 0011_create_note_confirmation_correction.sql：encounter_note_draft 加 formal_state/current_revision_no 列；新表 encounter_note_revision（revision_no>=0、predecessor 链、reason_code 约束、幂等唯一索引）+ append-only 触发器 + clinic_integration_app 仅 INSERT/SELECT。
+  - 授权目录新增 CLINICAL_NOTE_CONFIRM / CLINICAL_NOTE_CORRECT（仅 DOCTOR+PHYSICIAN），目录锁定测试同步更新。
+  - 路由：POST note-confirm、POST note-corrections（reasonCode 必填）、GET note-revisions（R6 修订链）；审计编排 ATTEMPTED→SUCCEEDED/FAILED/OUTCOME_UNKNOWN，写入失败 fail-closed（503 可重试），operationId=HMAC(托管密钥,action:scope:patient:key) 支撑重试对账；actorRole 取自服务端授权决策。
+  - 仓储：confirmNote/correctNote/listRevisions 事务实现，幂等键重放安全（内容哈希校验），乐观并发 expectedRevisionNo；原稿快照 revision0 永不改写。
+  - 测试：clinical-notes.test.ts 新增 7 用例（确认链路+审计双事件+DOCTOR 归因、审计未配置 fail-closed 503、护士 403 且零触达、补正修订链与审计、缺 reasonCode 400 前置拒绝、重复确认 FAILED 终态、R6 修订链展示）。
+- 变更文件：迁移 1 新增；应用代码 9 文件修改；治理件 ACI-0115.json allowed_paths 扩展登记（授权目录/端口/app.ts 等实施必需关联文件）并重封（9107f4b5…）。
+- 实际执行的检查及结果：vitest 全量 287 passed / 13 skipped（基线 280+新增 7）；typecheck PASS；定向 ESLint PASS；prettier 通过；git diff --check 干净；validate:work-items PASS。
+- 数据归属/权限/审计/临床安全影响：临床病历正式化仍仅经医生显式动作；护士/管理员/AI 无确认/补正权（授权目录强制）；原稿与全部修订永久保留且数据库层 append-only；审计 fail-closed。无真实患者数据，无处方/发药路径变化。
+- 阻塞或剩余风险：未做独立 Manus 复审（completion_rule 要求）；未合入 delivery；真实 Medplum/ERP 集成验证仍属后续门禁。
+- 下一步明确动作：发出 ACI-0115 独立复审请求（固定候选 cb35333）→ 复审通过后所有者验收 → 授权后合入 delivery。
+- 建议使用的技能：ai-clinic-controlled-delivery（独立复审 → 验收 → 合入）。
