@@ -50,9 +50,7 @@ c0846a5 前置 2/2 证据 + 本验收材料包
 
 ## 5. 所有者签字区
 
-- [ ] 验收通过（ACCEPTED）/ 驳回（REJECTED，附理由）：__________
-- [ ] Remote push 授权：AUTHORIZED / NOT_AUTHORIZED
-- [ ] Delivery 合入授权：AUTHORIZED / NOT_AUTHORIZED
-- 签字主体与日期：__________
-
-> 未获显式签字前，push_authorization=NOT_AUTHORIZED、merge_authorization=NOT_AUTHORIZED（见 `human-gates/ACI-0114-before-owner-acceptance.json`，safe_default=STOP_NO_MERGE）。
+- [x] 验收通过（ACCEPTED）——项目所有者于 2026-08-26（GMT+8）经受控代理会话显式签字
+- [x] Remote push 授权：AUTHORIZED
+- [x] Delivery 合入授权：AUTHORIZED
+- 签字记录：`human-gates/ACI-0114-before-owner-acceptance.json`（state=APPROVED，decision=ACCEPTED）

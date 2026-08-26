@@ -15,8 +15,10 @@
     "No application-code change after reviewed commit 813461f; all subsequent commits are governance/evidence only.",
     "Owner adjudication still pending for legacy uncommitted append in .agents/work-items/evidence/ACI-0110-0111-batch-review-request.md (excluded from ACI-0114 commits)."
   ],
-  "note": "All owner-mandated acceptance preconditions are closed on branch aci-0114-vitals-allergy-history (head c0846a5 at package creation; code verified at 0dd8712). This record itself does not grant push or merge. Remote write and delivery merge remain NOT_AUTHORIZED until the project owner signs off explicitly. Known residual boundary: synthetic stub verification only; real Medplum platform validation is out of scope for this work item and remains a future gate.",
-  "push_authorization": "NOT_AUTHORIZED",
-  "merge_authorization": "NOT_AUTHORIZED",
-  "integrity_sha256": "PENDING_OWNER_SIGNOFF_SEAL"
+  "note": "Project owner reviewed evidence/ACI-0114-owner-acceptance-package.md and explicitly signed off ACCEPTED with remote-push and delivery-merge authorization via controlled agent session on 2026-08-26 (GMT+8). All owner-mandated acceptance preconditions were closed on branch aci-0114-vitals-allergy-history (code verified at 813461f/0dd8712; governance commits c0846a5..signoff commit contain no application-code changes). Known residual boundary: synthetic stub verification only; real Medplum platform validation remains a separate future gate. integrity_sha256 = SHA-256 of this document's bytes with the integrity_sha256 value empty.",
+  "signed_at": "2026-08-26",
+  "decision": "ACCEPTED",
+  "push_authorization": "AUTHORIZED",
+  "merge_authorization": "AUTHORIZED",
+  "integrity_sha256": "9020e848c47772fb158112bf0775182e779a307f4ff4ac3a8dd1c2f7f2efb722"
 }
