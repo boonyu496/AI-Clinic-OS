@@ -1621,3 +1621,17 @@
 - 阻塞或剩余风险：evidence/ACI-0110-0111-batch-review-request.md 的前会话遗留追加仍未裁定（未随任何提交发布）；主工作区仍为历史脏工作树且其检出分支 delivery 落后远程（其工作树内容未被触碰）。
 - 下一步明确动作：如需在主工作区同步 delivery 引用，须由所有者单独裁决其脏工作树处置方式（严禁自动 pull/reset）；后续工作项按 DLV00 队列领取。
 - 建议使用的技能：ai-clinic-controlled-delivery（下一工作项领取与门禁执行）。
+
+## 交接记录：ACI-0110 遗留裁定落档；ACI-0115 受控登记完成，等待补正规则确认门禁
+
+- 更新时间与状态：2026-08-26（本地时间）。所有者裁决：①ACI-0110 状态纠正追加提交留档（delivery 提交 bce6f14）；②领取 ACI-0115 并先过"补正规则确认"人类门禁——门禁 PENDING，实施未开始。
+- 完成结果：
+  - 遗留处置：evidence/ACI-0110-0111-batch-review-request.md 的 8 行状态纠正（PREPARED_NOT_SENT 更正）已按追加原则提交留档。
+  - ACI-0115 登记：新分支 aci-0115-clinical-note-confirmation 上创建受控三件套并封存完整性哈希——task-requests/ACI-0115.json（517b8ae6…）、human-gates/ACI-0115-correction-rules-gate.json（f34b946c…，state=PENDING，含 R1–R6 补正规则提案）、ACI-0115.json（82193426…，status=GATE_PENDING，implementation_authorized=false）。
+  - 规则提案要点：R1 仅医生显式确认动作可转正且保留原稿与证据元数据；R2 仅 CLINICIAN_CONFIRMED 可补正；R3 追加不改写（predecessor 修订链 + append-only 双重强制）；R4 补正仅限 DOCTOR 且服务端范围核验；R5 reasonCode 必填 + fail-closed 审计；R6 展示端区分原稿/修订/当前版本。
+- 变更文件：上述三个新治理文件 + 本文件；无应用代码改动。
+- 实际执行的检查及结果：validate:work-items=PASS；prettier 通过；JSON 解析有效；git diff --check 干净。
+- 数据归属/权限/审计/临床安全影响：无产品行为变更；登记明确禁止 AI 自动转正与护士/管理员确认权，实施前门禁未过即 STOP_NO_WRITE。
+- 阻塞或剩余风险：唯一阻塞为补正规则确认门禁（PENDING）；所有者可修改 R1–R6 后再批。
+- 下一步明确动作：所有者对 R1–R6 裁决 APPROVED 或提出修正；APPROVED 后冻结规则集为实现基线，方可开始编码。
+- 建议使用的技能：ai-clinic-controlled-delivery、tdd（获批后）。

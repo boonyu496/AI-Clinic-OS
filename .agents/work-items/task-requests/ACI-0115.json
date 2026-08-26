@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "b1c7f2a4-6d31-4e8a-9c05-2f7a51d3e9b0",
+  "work_item_id": "ACI-0115",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-core",
+  "correlation_id": "e4a90c12-77b4-4f6d-8a33-9c1bd25e6f47",
+  "causation_id": "8db40bf9-ce93e-495e-bc2e-e66b73fab7db",
+  "risk_level": "HIGH",
+  "classification": "SYNTHETIC_DATA_ONLY",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "evidence": [
+    {
+      "kind": "dependency",
+      "uri": "repo://.agents/work-items/ACI-0114.json",
+      "integrity_sha256": "8d80645bfb81e222f52430c8f79c72a523872a92a58dc3e4d31c066d83c10967",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0114 ACCEPTED and merged to delivery (fe7af2b); vitals/allergy slice closed."
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md#ACI-0115",
+      "integrity_sha256": "a33940ec7de714ac60b2f06eb1cfef500c4d332878095e88888bd0da1cfd08aa",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Queue row: formal note confirmation/correction state machine (explicit confirmation action + audit + original preservation); allowed paths domain/clinical-note.ts, database/encounter-note-repository.ts."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_IMPLEMENTATION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate": "CORRECTION_RULES_CONFIRMATION",
+        "status": "PENDING"
+      },
+      {
+        "gate": "INDEPENDENT_REVIEW_AND_OWNER_SIGNOFF",
+        "status": "PENDING"
+      }
+    ]
+  },
+  "objective": "Implement the formal clinical note confirmation/correction state machine: an explicit doctor-only confirmation action converts a draft note into a confirmed record; corrections are append-only revisions that preserve the original immutably with linked audit; nurses, administrators and AI can never confirm or correct; every transition writes a clinical audit event that fails closed.",
+  "non_goals": [
+    "No AI-generated content may be confirmed without an explicit doctor confirmation action",
+    "No diagnosis/prescription/dispensing functionality",
+    "No patient-facing routes or portals",
+    "No retroactive rewriting or deletion of existing notes or audit history",
+    "Do not weaken tenant/clinic scoping, server authorization or audit"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/clinical-note.ts",
+    "services/integration/src/database/encounter-note-repository.ts",
+    "services/integration/src/routes/clinical-notes.ts",
+    "services/integration/src/routes/clinical-notes.test.ts",
+    "services/integration/src/migrations/**",
+    ".agents/work-items/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Promote DRAFT_AI_GENERATED to CLINICIAN_CONFIRMED via a generic save path",
+    "Allow nurse/administrator/AI principals to confirm or correct formal notes",
+    "Overwrite or hard-delete a confirmed note or its audit trail",
+    "Push, merge or claim production readiness"
+  ],
+  "inputs": [
+    {
+      "kind": "contract",
+      "uri": "repo://docs/07-AI-SAFETY-BOUNDARIES.md",
+      "integrity_sha256": "517b8ae68c4358128e42a768640941f0b3f734768b8fccaa3951e0cdbb7c3327",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "Explicit confirmation action with state machine DRAFT/DRAFT_AI_GENERATED -> CLINICIAN_CONFIRMED (doctor-only, audited)",
+    "Append-only correction revisions preserving the original with predecessor links and reason codes",
+    "Dedicated audit events for confirm/correct transitions, fail-closed",
+    "Targeted tests and governance gates green"
+  ],
+  "acceptance_criteria": [
+    "A qualified doctor can explicitly confirm a draft note; generic page save cannot promote it",
+    "A doctor can issue a correction that appends a new revision while the original remains readable and immutable",
+    "Nurse/administrator/AI confirmation or correction attempts are denied server-side",
+    "Every confirm/correct transition writes an audit event; audit write failure fails closed with visible error",
+    "Targeted tests, lint, typecheck and governance gates pass"
+  ],
+  "fallback": "If the confirmation/correction state machine cannot be implemented safely, keep existing draft behavior unchanged; never fabricate confirmations.",
+  "integrity_sha256": ""
+}

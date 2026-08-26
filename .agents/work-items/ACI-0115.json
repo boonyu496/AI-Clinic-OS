@@ -1,0 +1,60 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0115",
+  "title": "ACI-0115 Formal note confirmation/correction state machine (explicit action + audit + original preservation)",
+  "construction_phase": "CONSTRUCTION",
+  "status": "GATE_PENDING",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-core",
+  "objective": "Implement the doctor-only explicit confirmation action and the append-only correction state machine for formal clinical notes, with original preservation, predecessor revision chains and fail-closed audit on every transition.",
+  "non_goals": [
+    "No AI auto-confirmation or generic-save promotion of drafts",
+    "No nurse/administrator/AI confirm or correct authority",
+    "No diagnosis/prescription/dispensing functionality",
+    "No rewriting or deletion of confirmed notes or audit history"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/clinical-note.ts",
+    "services/integration/src/database/encounter-note-repository.ts",
+    "services/integration/src/routes/clinical-notes.ts",
+    "services/integration/src/routes/clinical-notes.test.ts",
+    "services/integration/src/migrations/**",
+    ".agents/work-items/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Promote DRAFT_AI_GENERATED to CLINICIAN_CONFIRMED via a generic save path",
+    "Grant confirm/correct authority to nurse/administrator/AI principals",
+    "Overwrite or hard-delete confirmed notes or audit trails",
+    "Push, merge or claim production readiness"
+  ],
+  "acceptance_criteria": [
+    "Explicit doctor confirmation converts a draft to CLINICIAN_CONFIRMED; generic saves never promote",
+    "Corrections append linked revisions while originals remain immutable and readable",
+    "Nurse/admin/AI attempts denied server-side with audit evidence of denial path design",
+    "Confirm/correct transitions write dedicated audit events with fail-closed behavior",
+    "Targeted tests, lint, typecheck and governance gates pass"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex.primary",
+  "validation_principal": "manus.independent-review",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0115.json",
+    "integrity_sha256": "ed581d6853373da7f8ab98b4d72e447946144fc8324e2f477e2774113cd5ec39"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0115-correction-rules-gate.json",
+    "integrity_sha256": "6b152cafdb043e7441a32a9389fb9845e2334c7b971166f2357b6f2d5f58447e"
+  },
+  "approval_principal": "project_owner@ai-clinic-os",
+  "implementation_authorized": false,
+  "independent_review_required": true,
+  "completion_rule": "Implementation starts only after CORRECTION_RULES_CONFIRMATION gate APPROVED; fixed commits receive independent Manus review; final acceptance and delivery merge require project-owner signoff",
+  "dependencies": ["ACI-0114"],
+  "integrity_sha256": "821934262732351d05be6e619d6b6350e24ae04cc05fb8f6a3de90c372d62c4a"
+}
