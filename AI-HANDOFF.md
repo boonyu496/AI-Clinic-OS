@@ -1568,3 +1568,14 @@
 - 阻塞或剩余风险：验收与合入停止，等待所有者授权受控 PostgreSQL 集成环境与合成 Medplum 联调；.agents/work-items/evidence/ACI-0110-0111-batch-review-request.md 仍有前会话遗留未提交追加（归属待裁定）。
 - 下一步明确动作：所有者裁决——授权受控 PostgreSQL 集成环境与合成 Medplum 联调（完成 R4 报告所列两项强制前置）后进入所有者验收与 delivery 合入；或维持 ACI-0114 为 INTEGRATION-GATED 状态。
 - 建议使用的技能：ai-clinic-controlled-delivery（集成环境授权 → 联调 → 验收 → 合入）。
+
+## 交接记录：ACI-0114 集成前置 1/2 完成——真实 PostgreSQL 角色/触发器验证通过
+
+- 更新时间与状态：2026-08-25（本地时间）。所有者授权集成验证后，VR-0114-R4 前置 1/2（真实 PostgreSQL 角色/触发器验证）在受控 Docker postgres:16-alpine 实例上全部通过；前置 2/2（合成 Medplum 联调）仍待执行。
+- 验证结果（evidence/ACI-0114-postgres-role-trigger-verification.txt）：迁移 0009 ON_ERROR_STOP=1 应用成功；运行角色 clinic_integration_app INSERT/SELECT 成功、UPDATE/DELETE/TRUNCATE 权限拒绝；表 owner 的 UPDATE 被 append-only 触发器拒绝；同 operation_id+同终态第二次 INSERT 被去重索引拒绝；owner 分离确认（postgres ≠ clinic_integration_app）。
+- 变更文件：evidence/ACI-0114-postgres-role-trigger-verification.txt（提交 644404a + 161e533 内容补全）。
+- 实际执行的检查：迁移真实应用 + 9 项权限/触发器/去重/owner 分离验证，全部符合预期。
+- 数据归属/权限/审计影响：审计表 append-only 由权限层与触发器层双重强制已在真实 PostgreSQL 16 证实。
+- 阻塞或剩余风险：合成 Medplum 联调未做（需受控 FHIR stub 环境：token/Patient/Encounter 读取、Observation/AllergyIntolerance 条件创建与 tag 搜索，验证 timeout-after-success 重放、OUTCOME_UNKNOWN 对账、跨诊所多角色归因）；Docker Desktop 已由本会话启动（aci0114-pg 容器仍在运行，可复用或清理）。
+- 下一步明确动作：搭建受控 FHIR stub 并执行合成 Medplum 联调（最后一项验收前置）→ 所有者验收 → delivery 合入。
+- 建议使用的技能：ai-clinic-controlled-delivery。
