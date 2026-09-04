@@ -4,6 +4,17 @@ AI Clinic OS 面向 1 名医生，或 1 名医生 + 1 名护士的小诊所。�
 
 > 当前状态：工程骨架，不可用于真实诊疗，也不要录入真实患者数据。
 
+## 多 AI 协作（开工前必读）
+
+本项目由多个 AI 工具轮流开发（`copilot@host`、`codex@host`、`codex@vm`、`antigravity@host`），**共用同一份工作树，一次只有一个 AI 在岗**。任何 AI 开始工作前，按以下顺序读取并遵守：
+
+1. [`AGENTS.md`](./AGENTS.md) — 仓库宪法（NON-NEGOTIABLE 规则、数据归属、临床安全、审计）。
+2. [`docs/governance/MULTI-AI-COLLABORATION-PROTOCOL.md`](./docs/governance/MULTI-AI-COLLABORATION-PROTOCOL.md) — 多 AI 轮流开发总纲（在岗锁、防脱轨、开发/审查分级、交接规范、归档规范）。
+3. [`AI-ONDUTY.md`](./AI-ONDUTY.md) — 在岗锁：状态 `FREE` 才能开工，`ACTIVE` 且非本身份则只读或停止。
+4. [`AI-HANDOFF.md`](./AI-HANDOFF.md) 最后一条 — 承接上一个 AI 的进度。
+
+工具专属入口指针：VS Code Copilot 读 [`.github/copilot-instructions.md`](./.github/copilot-instructions.md)；Cline 读 [`.clinerules/`](./.clinerules/)；Codex/Antigravity 读 `AGENTS.md`。这些文件只指向上面的规范源，不重复定义规则。
+
 ## 快速开始
 
 要求：Node.js 22.12+（22 LTS）或 24+、pnpm 11、Docker Desktop（可选，用于基础依赖）。
@@ -49,4 +60,7 @@ pnpm verify
 - [总体开发计划入口](./docs/00-MASTER-DEVELOPMENT-PLAN.md)
 - [工程文档索引](./docs/README.md)
 - [仓库协作规则](./AGENTS.md)
+- [多 AI 轮流开发总纲](./docs/governance/MULTI-AI-COLLABORATION-PROTOCOL.md)
+- [在岗锁（当前在岗 AI）](./AI-ONDUTY.md)
+- [交接协议细则](./docs/governance/HANDOFF-PROTOCOL.md)
 - [长期任务交接记录](./AI-HANDOFF.md)

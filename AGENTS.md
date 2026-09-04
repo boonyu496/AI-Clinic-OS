@@ -143,9 +143,18 @@ These rules apply to the entire repository. They are enforcement rules, not opti
 - Report what changed, why it belongs there, data ownership and cross-system effects, permissions/audit/safety impact, migrations and API changes, tests actually run, tests not run with reasons, and remaining risks.
 - Distinguish `IMPLEMENTED`, `TESTED`, `INTEGRATION-VERIFIED`, `E2E-VERIFIED`, and `PRODUCTION-READY`. Never claim a level for which there is no evidence.
 
+## 多 AI 轮流开发（在岗锁与协作）
+
+- 本项目由多个 AI 工具轮流开发（`copilot@host`、`codex@host`、`codex@vm`、`antigravity@host`），共用同一份工作树。协作总纲为 `docs/governance/MULTI-AI-COLLABORATION-PROTOCOL.md`，所有工具专属指令文件只作入口指针，不重复定义规则。
+- **一次只有一个 AI 在岗。** 开工前 MUST 读取根目录 `AI-ONDUTY.md`：状态为 `FREE`（或已按总纲第 2.1 节接管过期锁）才能修改代码；状态为 `ACTIVE` 且非本身份时，只做只读分析或停止，不并行修改同一工作树。
+- 上岗后在 `AI-ONDUTY.md` 填写统一身份（`工具@主机`）、当前主线任务、允许修改路径、起始 SHA，并把状态改为 `ACTIVE`；离岗时改回 `FREE` 并写清下一步。
+- 当前该做什么只能来自唯一真相链（`AI-ONDUTY.md` → 受控工单与交接 → `NEXT-TASK-ROADMAP.md` → 交付计划），任务须映射到交付计划工作包，MUST NOT 自行发明范围。
+- 评审按风险分级：低风险自检 + CI；中/高风险由**其他 AI** 独立复审，且实施者 MUST NOT 对自己的候选做最终验收（详见总纲第 5 节，与本文件高风险主体分离要求一致）。
+
 ## 任务交接（长期执行）
 
 - 开始接续既有任务前，MUST 先阅读仓库根目录 `AI-HANDOFF.md` 的最后一条交接记录；若系统临时目录存在 `ai-clinic-os-handoff.md`，再用它核对最新会话快照。
+- 每条 `AI-HANDOFF.md` 记录 MUST 在开头标注执行 AI 的统一身份（`工具@主机`，如 `copilot@host`），以便识别改动来源。
 - 每次任务完成或暂停时，MUST 在 `AI-HANDOFF.md` 末尾追加一条中文交接记录，不得覆盖或删除已有记录。即使本次只做检查、分析或文档修改，也必须记录。
 - 同时 MUST 用中文覆盖系统临时目录的最新交接快照。本 Windows 工作区当前路径为 `C:\Temp\ai-clinic-os-handoff.md`；临时快照可以覆盖，但仓库长期日志只能追加。
 - 每条交接保持简洁，并包含：更新时间与状态、任务目标、完成结果、变更文件、实际执行的检查及结果、数据归属/权限/审计/临床安全影响、阻塞或剩余风险、下一步明确动作、建议使用的技能。

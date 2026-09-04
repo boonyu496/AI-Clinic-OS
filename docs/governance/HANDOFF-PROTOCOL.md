@@ -1,6 +1,10 @@
 # AI Clinic OS Handoff Protocol
 
-AI Clinic OS 使用双层交接：`AI-HANDOFF.md` 记录跨项目的简短时间线；`.agents/work-items/handoffs/ACI-XXXX.md` 保存单个 Task 的当前事实状态。后者是跨 Agent 接手该 Task 的主要入口。
+AI Clinic OS 使用三层交接：根目录 `AI-ONDUTY.md` 记录“当前唯一在岗 AI 与主线任务”（在岗锁，可覆盖）；`AI-HANDOFF.md` 记录跨项目的简短时间线（只追加）；`.agents/work-items/handoffs/ACI-XXXX.md` 保存单个 Task 的当前事实状态。三者分工与在岗锁规则见 [`MULTI-AI-COLLABORATION-PROTOCOL.md`](./MULTI-AI-COLLABORATION-PROTOCOL.md)。Task 交接文件是跨 Agent 接手该 Task 的主要入口。
+
+## 执行 AI 身份（MUST）
+
+由于多个 AI 工具轮流开发，每条交接记录（`AI-HANDOFF.md` 条目与 Task 交接更新）MUST 在开头标注执行者的统一身份 `工具@主机`（`copilot@host`、`codex@host`、`codex@vm`、`antigravity@host`），以便识别改动来源与责任主体。
 
 ## 更新时机
 

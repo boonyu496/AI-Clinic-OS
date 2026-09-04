@@ -4,6 +4,7 @@
 
 ## 会话开始（MUST，按顺序）
 
+0. **领取在岗锁**：读根目录 `AI-ONDUTY.md`。状态 `FREE`（或已按总纲第 2.1 节接管过期锁）才能修改代码；`ACTIVE` 且非本身份时只做只读分析或停止。上岗后在锁文件填写统一身份、当前主线任务、允许路径、起始 SHA，状态改 `ACTIVE`。协作总纲见 `docs/governance/MULTI-AI-COLLABORATION-PROTOCOL.md`。
 1. 读根目录 `AI-HANDOFF.md` 最后一条交接记录；若 `C:\Temp\ai-clinic-os-handoff.md` 存在，用它核对最新快照。
 2. 核对当前 Git 状态：`git branch --show-current`、`git rev-parse HEAD`、`git status --porcelain=v1 -uall` 的规模。当前已知基线：分支 `delivery/p0-doctor-workspace`，HEAD `95ea59619b28`，约 19 个已跟踪修改 + 约 164 个未跟踪条目。
 3. 确认用户任务对应交付计划 `AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md` 中的哪个工作包/子工作项；对不上时先向用户确认，不要自行发明范围。
@@ -36,6 +37,7 @@
 
 ## 会话结束（MUST）
 
-1. 追加中文交接记录到 `AI-HANDOFF.md` 末尾（不覆盖、不删除已有记录），包含：更新时间与状态、任务目标、完成结果、变更文件、实际执行的检查及结果、数据归属/权限/审计/临床安全影响、阻塞或剩余风险、下一步明确动作、建议技能。
+1. 追加中文交接记录到 `AI-HANDOFF.md` 末尾（不覆盖、不删除已有记录），**开头标注执行 AI 身份（`工具@主机`）**，包含：更新时间与状态、任务目标、完成结果、变更文件、实际执行的检查及结果、数据归属/权限/审计/临床安全影响、阻塞或剩余风险、下一步明确动作、建议技能。
 2. 用中文覆盖 `C:\Temp\ai-clinic-os-handoff.md` 最新快照。
 3. 如实标注证据等级（`IMPLEMENTED` / `TESTED` / `INTEGRATION-VERIFIED` / `E2E-VERIFIED` / `PRODUCTION-READY`），没有证据不得声称。
+4. **释放在岗锁**：把 `AI-ONDUTY.md` 状态改回 `FREE`，填写结果指针、剩余风险、下一步与下一个可领取任务；中/高风险改动置对应 Task 为 `AWAITING_REVIEW` 并指定由其他 AI 复审。
