@@ -971,3 +971,19 @@
 - 阻塞或剩余风险：评估尚未执行；`salvage/*`、`backup/gov-4d1a134`、`archive/*` 标签、origin 备份为回退依据，评估期间勿清理。
 - 下一步明确动作：① 下一在岗 AI 领取 ACI-0133，检出 salvage 分支到独立评估 worktree 做只读差异分析并产出 `agent-outputs/ACI-0133.json`；② 其他 AI 独立复审评估结论；③ 若建议并入，另立 HIGH 风险实现工单（ACI-0112 域）走所有者门禁。
 - 建议技能：`handoff`、`codebase-design`。
+
+## 2026-09-04｜copilot@host｜外层工作区清理 + 抢救 `clinic-clean-base` 未推送分支 aci-0115
+
+- 执行 AI 身份：`copilot@host`。
+- 状态：`TESTED`（抢救产物已校验；唯一未推送分支已远程备份并确认；主线工作树未受影响）。
+- 任务目标：清理 `D:\chengxu` 下诊所相关的冗余/临时文件夹（多为无 git 的工作副本与两个独立克隆），先抢救不可替代内容再删除；并处理独立克隆 `clinic-clean-base` 中从未推送到 GitHub 的本地分支。
+- 完成结果：
+  - 抢救目录 `D:\chengxu\_rescue-clinic-2026-09-04`（49.7MB，工作树外，长期备份）：① 两个独立克隆 `clinic-clean-base`、`clinic-aci-0114-execution` 的 `git bundle --all`（含完整历史与全部分支，已 `git bundle verify` 通过）；② `clinic-aci-0114-execution` 仅存于本地、dlv00 无副本的未提交治理文件（`AI-HANDOFF.md` + `.agents/work-items/{approvals,evidence,follow-ups}` 三个 ACI-0108 文件）；③ 18 个无 git 工作副本的源码归档（去 node_modules，46.7MB/9970 条目，zip 可读）；④ 移入两个既有治理 bundle（diagnosis/integrated-demo）。
+  - 删除约 946MB 已抢救/冗余内容：两个独立克隆 + 其 worktree、DEC01/NB001/ACI0106/ACI0105/ACI0102 系列评审副本、`_worktrees`/`_evidence`/`_aci0106_temp`/prettier 产物/日志/零散文件。与诊所无关项目（AegisQuant、expense-tracker、jizhang、Solo AI Agent Agency）未触碰。
+  - 分支处理：`clinic-clean-base` 的 9 个 `aci-0107~0115` 本地分支中，经与 origin 逐个比对，**8 个（aci-0107~0114）提交已在 origin**（未丢失）；**唯一真正未推送的是 `aci-0115-clinical-note-confirmation`（`ab0bb22`，含功能提交 `cb35333`：note confirmation/correction 状态机）**。已按既有 `salvage/*` 惯例推送为 `origin/salvage/aci-0115-clinical-note-confirmation`（仅备份分支，**未合并 dlv00/main，不绕过任何评审门禁**）；随后删除主仓库临时的 `recovered/*` 本地引用。
+- 变更文件：无产品/迁移/API 改动；主仓库仅本条 `AI-HANDOFF.md` 追加。抢救内容存于工作树外 `_rescue-clinic-2026-09-04` 与 `origin/salvage/aci-0115-*`。
+- 实际执行的检查及结果：`git bundle verify` 两个 bundle = complete/okay；抢救产物逐项存在性核对 = 全 OK；`git branch -r --contains` 逐分支判定 origin 覆盖；`git push` aci-0115 首次 SSL 握手瞬时失败、重试 exit 0；`git ls-remote` 确认 `salvage/aci-0115-clinical-note-confirmation = ab0bb221`。
+- 数据归属/权限/审计/临床安全影响：无；未触碰业务逻辑、患者/运营数据或安全边界；凭据由本机 git 凭据管理器缓存，未经模型传递密钥。aci-0115 为 `DRAFT`/AWAITING_VALIDATION 的临床功能候选，仅作备份分支存在，任何并入仍须走 HIGH 风险工单 + 所有者门禁 + 独立复审。
+- 阻塞或剩余风险：`origin/salvage/aci-0115-clinical-note-confirmation` 与 `_rescue-clinic-2026-09-04/`（含两个 all-bundle）为回退依据，勿随意清理；`_aci0106_temp` 内 `base-20949e.tar` 等大文件已随源码归档进 zip。
+- 下一步明确动作：① 主线可继续领取 ACI-0133（在岗锁保持 `FREE`）；② 如后续需评估/并入 aci-0115 note-confirmation，另立受控工单走门禁。
+- 建议技能：`handoff`。
