@@ -153,7 +153,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "确认并接诊" }));
 
     expect(await screen.findByText("已进入接诊")).toBeInTheDocument();
-    expect(fetchMock).toHaveBeenCalledTimes(6);
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(6));
     const encounterRequest = fetchMock.mock.calls[2];
     expect(encounterRequest?.[0]).toBe("/api/v1/encounters");
     expect(encounterRequest?.[1]).toMatchObject({

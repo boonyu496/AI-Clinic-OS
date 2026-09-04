@@ -55,7 +55,9 @@ describe("DeepSeekProviderAdapter", () => {
       Authorization: "Bearer synthetic-test-key-not-a-real-secret",
       "Content-Type": "application/json",
     });
-    expect(String(init?.body)).toContain('"response_format":{"type":"json_object"}');
+    expect(String(init?.body)).toContain(
+      '"response_format":{"type":"json_object"}',
+    );
   });
 
   it("normalizes an omitted null objective field without accepting additional fields", async () => {
@@ -89,10 +91,14 @@ describe("DeepSeekProviderAdapter", () => {
 
   it("maps provider rate limiting to a retryable provider failure", async () => {
     const adapter = createAdapter(
-      vi.fn<typeof fetch>().mockResolvedValue(new Response("", { status: 429 })),
+      vi
+        .fn<typeof fetch>()
+        .mockResolvedValue(new Response("", { status: 429 })),
     );
 
-    await expect(adapter.generateStructuredDraft(request)).rejects.toMatchObject({
+    await expect(
+      adapter.generateStructuredDraft(request),
+    ).rejects.toMatchObject({
       code: "RATE_LIMITED",
       retryable: true,
     });
@@ -100,10 +106,14 @@ describe("DeepSeekProviderAdapter", () => {
 
   it("maps timeout aborts to a retryable timeout failure", async () => {
     const adapter = createAdapter(
-      vi.fn<typeof fetch>().mockRejectedValue(new DOMException("", "TimeoutError")),
+      vi
+        .fn<typeof fetch>()
+        .mockRejectedValue(new DOMException("", "TimeoutError")),
     );
 
-    await expect(adapter.generateStructuredDraft(request)).rejects.toMatchObject({
+    await expect(
+      adapter.generateStructuredDraft(request),
+    ).rejects.toMatchObject({
       code: "TIMEOUT",
       retryable: true,
     });
@@ -114,14 +124,18 @@ describe("DeepSeekProviderAdapter", () => {
       vi.fn<typeof fetch>().mockResolvedValue(
         new Response(
           JSON.stringify({
-            choices: [{ finish_reason: "stop", message: { content: "not-json" } }],
+            choices: [
+              { finish_reason: "stop", message: { content: "not-json" } },
+            ],
           }),
           { status: 200 },
         ),
       ),
     );
 
-    await expect(adapter.generateStructuredDraft(request)).rejects.toMatchObject({
+    await expect(
+      adapter.generateStructuredDraft(request),
+    ).rejects.toMatchObject({
       code: "INVALID_OUTPUT",
       retryable: false,
     });
@@ -155,7 +169,9 @@ describe("DeepSeekProviderAdapter", () => {
       ),
     );
 
-    await expect(adapter.generateStructuredDraft(request)).rejects.toMatchObject({
+    await expect(
+      adapter.generateStructuredDraft(request),
+    ).rejects.toMatchObject({
       code: "INVALID_OUTPUT",
       retryable: false,
     });

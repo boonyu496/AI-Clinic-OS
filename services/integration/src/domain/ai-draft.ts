@@ -1,7 +1,11 @@
 import { z } from "zod";
 
 const clinicalText = (name: string) =>
-  z.string().trim().min(1, `${name}不能为空。`).max(8_000, `${name}不能超过 8000 个字符。`);
+  z
+    .string()
+    .trim()
+    .min(1, `${name}不能为空。`)
+    .max(8_000, `${name}不能超过 8000 个字符。`);
 
 export const aiDraftCandidateSchema = z
   .strictObject({
@@ -9,7 +13,10 @@ export const aiDraftCandidateSchema = z
     // Some compliant JSON-object model responses omit fields whose value is
     // null. Normalize those omissions server-side while preserving strict
     // rejection of any unapproved field names.
-    subjective: clinicalText("主诉与现病史").nullable().optional().default(null),
+    subjective: clinicalText("主诉与现病史")
+      .nullable()
+      .optional()
+      .default(null),
     objective: clinicalText("客观检查").nullable().optional().default(null),
     limitations: z.array(z.string().trim().min(1).max(500)).max(20),
   })

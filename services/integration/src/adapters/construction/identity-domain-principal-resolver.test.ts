@@ -186,14 +186,11 @@ describe("IdentityDomainPrincipalResolver", () => {
       "IDENTITY_PROVIDER_UNAVAILABLE",
     ] as const) {
       await expect(
-        resolverFor(
-          syntheticIdentityDomainSnapshot(),
-          {
-            authenticationState: "UNAUTHENTICATED",
-            failureCode,
-            retryable: failureCode === "IDENTITY_PROVIDER_UNAVAILABLE",
-          },
-        ).resolve({}),
+        resolverFor(syntheticIdentityDomainSnapshot(), {
+          authenticationState: "UNAUTHENTICATED",
+          failureCode,
+          retryable: failureCode === "IDENTITY_PROVIDER_UNAVAILABLE",
+        }).resolve({}),
       ).rejects.toMatchObject({
         statusCode: 401,
         code: "AUTHENTICATION_REQUIRED",

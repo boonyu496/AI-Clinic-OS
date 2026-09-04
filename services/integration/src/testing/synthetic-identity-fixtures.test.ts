@@ -7,7 +7,9 @@ import {
 describe("SyntheticVerifiedIdentityResolver", () => {
   it("emits only bounded authenticated identity data", async () => {
     const resolver = new SyntheticVerifiedIdentityResolver(
-      syntheticVerifiedIdentity({ authenticationStrength: "synthetic-strength" }),
+      syntheticVerifiedIdentity({
+        authenticationStrength: "synthetic-strength",
+      }),
     );
 
     const result = await resolver.verifyRequestIdentity({

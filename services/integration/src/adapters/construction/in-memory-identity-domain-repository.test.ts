@@ -64,31 +64,46 @@ describe("InMemoryIdentityDomainRepository", () => {
     await expect(
       repository.findClinicMemberships({
         userId: "synthetic-user-1",
-        scope: { tenantId: "synthetic-tenant-a", clinicId: "synthetic-clinic-a" },
+        scope: {
+          tenantId: "synthetic-tenant-a",
+          clinicId: "synthetic-clinic-a",
+        },
         at: syntheticIdentityClock,
       }),
     ).resolves.toHaveLength(1);
     await expect(
       repository.findClinicMemberships({
         userId: "synthetic-user-1",
-        scope: { tenantId: "synthetic-tenant-b", clinicId: "synthetic-clinic-b" },
+        scope: {
+          tenantId: "synthetic-tenant-b",
+          clinicId: "synthetic-clinic-b",
+        },
         at: syntheticIdentityClock,
       }),
     ).resolves.toMatchObject([
-      { membershipId: "synthetic-membership-2", tenantId: "synthetic-tenant-b" },
+      {
+        membershipId: "synthetic-membership-2",
+        tenantId: "synthetic-tenant-b",
+      },
     ]);
 
     await expect(
       repository.findRoleAssignments({
         membershipId: "synthetic-membership-1",
-        scope: { tenantId: "synthetic-tenant-a", clinicId: "synthetic-clinic-a" },
+        scope: {
+          tenantId: "synthetic-tenant-a",
+          clinicId: "synthetic-clinic-a",
+        },
         at: syntheticIdentityClock,
       }),
     ).resolves.toMatchObject([{ role: "DOCTOR" }]);
     await expect(
       repository.findRoleAssignments({
         membershipId: "synthetic-membership-1",
-        scope: { tenantId: "synthetic-tenant-b", clinicId: "synthetic-clinic-b" },
+        scope: {
+          tenantId: "synthetic-tenant-b",
+          clinicId: "synthetic-clinic-b",
+        },
         at: syntheticIdentityClock,
       }),
     ).resolves.toEqual([]);
@@ -140,20 +155,26 @@ describe("InMemoryIdentityDomainRepository", () => {
         membershipId: "synthetic-membership-1",
         at: syntheticIdentityClock,
       }),
-    ).resolves.toMatchObject([{ roleAssignmentId: "synthetic-role-assignment-1" }]);
+    ).resolves.toMatchObject([
+      { roleAssignmentId: "synthetic-role-assignment-1" },
+    ]);
     await expect(
       repository.findQualificationProjections({
         membershipId: "synthetic-membership-1",
         at: syntheticIdentityClock,
       }),
-    ).resolves.toMatchObject([{ qualificationId: "synthetic-qualification-1" }]);
+    ).resolves.toMatchObject([
+      { qualificationId: "synthetic-qualification-1" },
+    ]);
   });
 
   it("preserves independent versions without merging records", async () => {
     const repository = new InMemoryIdentityDomainRepository([
       syntheticIdentityDomainSnapshot({
         user: syntheticUser({ identityVersion: 7 }),
-        clinicMemberships: [syntheticClinicMembership({ membershipVersion: 11 })],
+        clinicMemberships: [
+          syntheticClinicMembership({ membershipVersion: 11 }),
+        ],
         roleAssignments: [syntheticRoleAssignment({ assignmentVersion: 13 })],
         qualificationProjections: [
           syntheticQualificationProjection({ qualificationVersion: 17 }),

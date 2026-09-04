@@ -7,10 +7,7 @@ import type {
   AtomicApplyReviewedAiDraftResult,
 } from "../ports/ai-draft-repository.js";
 import type { NoteDraftInput } from "../domain/clinical-note.js";
-import {
-  AiProviderFailure,
-  type AiProvider,
-} from "../ports/ai-provider.js";
+import { AiProviderFailure, type AiProvider } from "../ports/ai-provider.js";
 import type { RequestContext } from "../domain/patient.js";
 
 export interface GenerateAiDraftCommand {
@@ -46,11 +43,9 @@ function hash(value: string): string {
   return createHash("sha256").update(value).digest("hex");
 }
 
-function failureStatus(code: AiProviderFailure["code"]):
-  | "FAILED"
-  | "TIMEOUT"
-  | "RATE_LIMITED"
-  | "INVALID_OUTPUT" {
+function failureStatus(
+  code: AiProviderFailure["code"],
+): "FAILED" | "TIMEOUT" | "RATE_LIMITED" | "INVALID_OUTPUT" {
   switch (code) {
     case "TIMEOUT":
       return "TIMEOUT";
@@ -66,13 +61,33 @@ function failureStatus(code: AiProviderFailure["code"]):
 function toApplicationError(error: AiProviderFailure): AppError {
   switch (error.code) {
     case "TIMEOUT":
-      return new AppError(504, "AI_PROVIDER_TIMEOUT", "AI 助手请求超时，请继续使用手工病历草稿。", true);
+      return new AppError(
+        504,
+        "AI_PROVIDER_TIMEOUT",
+        "AI 助手请求超时，请继续使用手工病历草稿。",
+        true,
+      );
     case "RATE_LIMITED":
-      return new AppError(429, "AI_PROVIDER_RATE_LIMITED", "AI 助手当前限流，请稍后重试。", true);
+      return new AppError(
+        429,
+        "AI_PROVIDER_RATE_LIMITED",
+        "AI 助手当前限流，请稍后重试。",
+        true,
+      );
     case "INVALID_OUTPUT":
-      return new AppError(422, "AI_OUTPUT_BLOCKED", "AI 输出未通过安全结构校验，未保存为候选。", false);
+      return new AppError(
+        422,
+        "AI_OUTPUT_BLOCKED",
+        "AI 输出未通过安全结构校验，未保存为候选。",
+        false,
+      );
     default:
-      return new AppError(503, "AI_PROVIDER_UNAVAILABLE", "AI 助手暂时不可用，请继续使用手工病历草稿。", error.retryable);
+      return new AppError(
+        503,
+        "AI_PROVIDER_UNAVAILABLE",
+        "AI 助手暂时不可用，请继续使用手工病历草稿。",
+        error.retryable,
+      );
   }
 }
 
@@ -140,7 +155,12 @@ export class AiDraftApplicationService {
       if (replay) return replay;
     }
     if (run.status !== "PENDING") {
-      throw new AppError(409, "AI_REQUEST_ALREADY_PROCESSED", "相同 AI 请求已完成或失败，请使用新的幂等键重试。", false);
+      throw new AppError(
+        409,
+        "AI_REQUEST_ALREADY_PROCESSED",
+        "相同 AI 请求已完成或失败，请使用新的幂等键重试。",
+        false,
+      );
     }
 
     try {

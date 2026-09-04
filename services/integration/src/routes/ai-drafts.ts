@@ -1,6 +1,6 @@
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import { z } from "zod";
-import { AiDraftApplicationService } from "../application/ai-draft-application-service.js";
+import type { AiDraftApplicationService } from "../application/ai-draft-application-service.js";
 import {
   aiDraftGenerateInputSchema,
   aiDraftReviewInputSchema,

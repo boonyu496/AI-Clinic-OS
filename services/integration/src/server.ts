@@ -3,6 +3,7 @@ import { DeepSeekProviderAdapter } from "./adapters/deepseek/deepseek-provider-a
 import { createMedplumClinicalGateway } from "./adapters/medplum/medplum-clinical-gateway.js";
 import { AiDraftApplicationService } from "./application/ai-draft-application-service.js";
 import { FixedDevelopmentPrincipalResolver } from "./adapters/construction/fixed-principal-resolver.js";
+import { SyntheticClinicalGateway } from "./adapters/construction/synthetic-clinical-gateway.js";
 import { ImplicitWorkspaceCapabilityScopeReader } from "./adapters/construction/implicit-workspace-capability-scope-reader.js";
 import { UnconfiguredBillingProvider } from "./adapters/construction/unconfigured-billing-provider.js";
 import { UnconfiguredClinicProfileReadPort } from "./adapters/construction/unconfigured-clinic-profile-read-port.js";
@@ -20,16 +21,18 @@ import { selectRuntimeResolver } from "./runtime-resolver-selection.js";
 
 const environment = parseEnvironment(process.env);
 const clinicalGateway =
-  environment.MEDPLUM_BASE_URL &&
-  environment.MEDPLUM_CLIENT_ID &&
-  environment.MEDPLUM_CLIENT_SECRET
-    ? createMedplumClinicalGateway({
-        baseUrl: environment.MEDPLUM_BASE_URL,
-        clientId: environment.MEDPLUM_CLIENT_ID,
-        clientSecret: environment.MEDPLUM_CLIENT_SECRET,
-        patientNumberSystem: environment.MEDPLUM_PATIENT_NUMBER_SYSTEM,
-      })
-    : undefined;
+  environment.CLINICAL_GATEWAY_MODE === "synthetic"
+    ? new SyntheticClinicalGateway()
+    : environment.MEDPLUM_BASE_URL &&
+        environment.MEDPLUM_CLIENT_ID &&
+        environment.MEDPLUM_CLIENT_SECRET
+      ? createMedplumClinicalGateway({
+          baseUrl: environment.MEDPLUM_BASE_URL,
+          clientId: environment.MEDPLUM_CLIENT_ID,
+          clientSecret: environment.MEDPLUM_CLIENT_SECRET,
+          patientNumberSystem: environment.MEDPLUM_PATIENT_NUMBER_SYSTEM,
+        })
+      : undefined;
 
 const constructionNoteDependencies =
   environment.DEVELOPMENT_CLINICAL_WRITES &&
