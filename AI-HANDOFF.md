@@ -937,3 +937,20 @@
 - 阻塞或剩余风险：4 个保留的脏 worktree 含未提交工作，需人类判断是否抢救/提交后再清理；`stash@{0}`、`backup/gov-4d1a134`、`delivery/p0-doctor-workspace` 及各 `archive/*` 标签为回退依据，勿随意清理。远程 origin 仍有对应分支，如需同步远程收敛需另行授权。
 - 下一步明确动作：① 由用户/下一 AI 审阅 4 个脏 worktree 是否抢救其未提交改动；② 如需清理远程分支，单独授权后执行；③ 后续开发在 dlv00 主线进行。
 - 建议技能：`handoff`。
+
+## 2026-09-04｜copilot@host｜抢救脏 worktree 未提交工作并同步远程
+
+- 执行 AI 身份：`copilot@host`。
+- 状态：`TESTED`（抢救提交 + 远程推送/删除均成功；每步按唯一性判定抢救或丢弃）。
+- 任务目标：处理 4 个保留的脏 worktree（抢救有价值工作、丢弃噪声），并将收敛同步到远程 origin。
+- 完成结果：
+  - 逐 worktree 体检后判定：`DEC01-PC01`（patient-confirmation 功能：新增 domain/gate/audit-repo/migration 0007/ADR-0001，dlv00 无此功能）→ **抢救**；`DEC01-trial`（相关子集）→ 抢救；`stage02-wp01-authorization-core`（5 个 authz 未跟踪草稿，与 dlv00 成品不同）→ 留档抢救；`aci0105-review`（仅证据 json 的时间戳 1 行改动，文件已在 dlv00）→ **丢弃**。
+  - 抢救方式：在各 worktree `git switch -c salvage/* && add -A && commit`，得 `salvage/dec01-pc01-patient-confirmation`、`salvage/dec01-trial`、`salvage/wp01-authz-drafts`；随后移除全部 4 个非主 worktree（aci0105 用 `--force` 弃时间戳改动）。**worktree 全部收敛为 1 个主工作树。**
+  - 删除已并入 dlv00 且被 salvage 取代的本地分支 `work/wp01-authorization-core`。
+  - 远程同步（origin https://github.com/boonyu496/AI-Clinic-OS.git）：推送主线 `delivery/dlv00-clean-baseline`（`3d3d42f..b26190f` 快进）；推送 3 个 `salvage/*` 新分支；删除已并入 origin/dlv00 的冗余远程分支 `origin/aci-0107-oidc-auth-adapter`、`origin/aci-0107c-login-audit`（删前已 `merge-base --is-ancestor` 确认包含）。
+- 变更文件：无产品/文档改动（纯 Git 拓扑 + 本条交接 + `AI-ONDUTY.md`）。抢救内容存于 `salvage/*` 分支（本地 + 远程）。
+- 实际执行的检查及结果：逐文件核对 patient-confirmation 文件不在 dlv00（抢救依据）、authorization 文件已在 dlv00（可弃依据）；salvage 提交后各 worktree `dirty=0`；远程推送 exit 0、删除 exit 0；`fetch --prune` 后远程分支表已更新。
+- 数据归属/权限/审计/临床安全影响：无；未触碰业务逻辑。凭据由本机 git 凭据管理器缓存，未经模型传递任何密钥。
+- 阻塞或剩余风险：`salvage/*` 为未合并的抢救工作，需人类决定是否并入主线或删除；`salvage/dec01-pc01` 含 patient-confirmation 完整实现，值得评估并入。远程仍存 `candidate/dec01-*` 等分支未动（保守起见未删）。回退依据：`backup/gov-4d1a134`、`stash@{0}`、`delivery/p0-doctor-workspace`、`archive/*` 标签、origin 各分支。
+- 下一步明确动作：① 评估 `salvage/dec01-pc01-patient-confirmation` 是否作为受控工单并入 dlv00；② 如需进一步收敛远程 `candidate/*` 需确认后执行；③ 后续开发在 dlv00 主线进行。
+- 建议技能：`handoff`。
