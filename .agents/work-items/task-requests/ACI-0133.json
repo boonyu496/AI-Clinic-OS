@@ -1,0 +1,102 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "e85eddb0-8eef-4810-b364-d8bfb2b6da2d",
+  "work_item_id": "ACI-0133",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "requirements-governance",
+  "correlation_id": "9b3725cc-3e53-45fb-ad13-8bff8512cf96",
+  "causation_id": "69e2092a-7294-42d2-b978-48a90197c225",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/evidence/DLV00-CLOSURE-D01-RECORD.md",
+        "integrity_sha256": "f646fad4799d0e0e824a2128bb55da7a125d6593fb5ddb61e665c0fd80dd7e67",
+        "classification": "NO_PATIENT_DATA",
+        "note": "DLV-00 已由项目所有者签署关闭，实现类工作解锁；本项为只读评估，不改生产代码。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "45327fe538d1033e3812057873a702a099442c577d0e4b205fb6eca07da36334"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md#2",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA",
+      "note": "交付计划 P0 范围与患者匹配人工确认要求；ACI-0112 对应患者建档/候选匹配/人工确认。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://salvage/dec01-pc01-patient-confirmation@76aa092bdb85f0801d2887406565ca2edf977002",
+      "integrity_sha256": "76aa092bdb85f0801d2887406565ca2edf977002000000000000000000000000",
+      "classification": "NO_PATIENT_DATA",
+      "note": "被评估的抢救候选分支提交 76aa092（基于旧提交 38b2097）：patient-confirmation 服务端确认回执 + 审计实现。哈希后 40 位为提交 SHA 左对齐补零，仅作标识，不作内容校验。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "NOT_REQUIRED",
+    "safe_default": "READ_ONLY",
+    "gates": []
+  },
+  "objective": "对抢救分支 salvage/dec01-pc01-patient-confirmation（提交 76aa092）中的 patient-confirmation（服务端患者确认回执 + 审计）候选实现做只读评估，产出结构化结论：是否可作为受控工单 ACI-0112（员工维护 FHIR Patient 建档/搜索，候选匹配仅出证据、人工确认后使用）的实现基础；给出并入路径、必须解决的阻塞（尤其迁移 0007 编号与 dlv00 既有 0007 冲突）、安全与测试差距清单、以及是否重做的建议。本项为评估，不直接合入主线、不改生产代码。",
+  "non_goals": [
+    "不把候选合入 delivery/dlv00-clean-baseline（合入是后续独立高风险实现工单，须所有者人工门禁 + 其他 AI 独立复审）",
+    "不修改 Safety Engine、医生确认状态机或患者匹配人工确认门禁",
+    "不建设患者端或任何 /patient 路由；患者建档是员工维护的 FHIR Patient",
+    "不重排或提交任何迁移；不提交真实凭据、密钥或患者数据"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0133.json",
+    ".agents/work-items/task-requests/ACI-0133.json",
+    ".agents/work-items/handoffs/ACI-0133.md",
+    ".agents/work-items/agent-outputs/ACI-0133.json",
+    ".agents/work-items/validation-reports/ACI-0133*.json"
+  ],
+  "forbidden_actions": [
+    "禁止把评估结论提升为已实现/已测试/已发布",
+    "禁止在评估过程中直接合并、cherry-pick 或推送 salvage 候选到交付分支",
+    "禁止删除 salvage 分支或 backup/archive 回退依据",
+    "禁止将 AI 评估作为已签署临床动作或患者身份确认结果"
+  ],
+  "inputs": [
+    {
+      "kind": "contract",
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "6949a83bf6353a3add3b8b7e4fedf227dad0c423a3523c1a5ffe3e6cdd5ca875",
+      "classification": "NO_PATIENT_DATA",
+      "note": "服务端授权与患者相关操作的权限契约。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "f3282a1ff1cd1a5129ea526fc23da1b7e11b137bdeab4d5d9104b12e2a420e02",
+      "classification": "NO_PATIENT_DATA",
+      "note": "宪法：患者匹配返回候选+证据、必须人工确认、审计与租户隔离等不可协商规则。"
+    }
+  ],
+  "expected_outputs": [
+    "结构化评估报告：候选功能清单、与 dlv00 主线的重叠/冲突、迁移 0007 编号冲突裁定方案",
+    "安全与测试差距清单（患者匹配人工确认、审计 fail-closed、租户/诊所作用域、负向用例）",
+    "建议：作为 ACI-0112 基础并入 / 部分吸收 / 重做，及理由与后续受控工单拆分",
+    "若建议并入，明确后续实现工单的风险等级（HIGH）、人类门禁与实施者≠验证者要求"
+  ],
+  "acceptance_criteria": [
+    "评估覆盖候选分支全部新增/修改文件并逐项标注 与 dlv00 的关系（新增/重叠/冲突）",
+    "明确裁定迁移 0007 编号冲突（重命名/重排为 0008+ 的方案），不得留隐性冲突",
+    "给出对照 AGENTS.md 与 docs/09 的安全差距清单与必须的负向测试",
+    "产出明确的 并入/重做 建议与后续受控工单拆分；结论如实标注证据等级，不声称已实现",
+    "全过程只读：未改动 salvage 分支、未合并/推送候选、未改生产代码或迁移"
+  ],
+  "fallback": "若候选与主线差异过大或安全差距无法在一个评估周期内厘清，则结论标注为 PARTIAL 并建议以 ACI-0112 从头实现、仅参考 salvage 候选，同时保留 salvage 分支与远程备份不动。",
+  "integrity_sha256": "2d9c3cb4f4902f50a873fcb97a3845eb92ba2ebb5c83bafdc41656ea34c37ebe"
+}

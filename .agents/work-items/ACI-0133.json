@@ -1,0 +1,51 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0133",
+  "title": "ACI-0133 评估 salvage/dec01-pc01 patient-confirmation 候选并入主线的路径（只读评估）",
+  "construction_phase": "INTEGRATION",
+  "status": "READY_FOR_IMPLEMENTATION",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "只读评估抢救分支 salvage/dec01-pc01-patient-confirmation（提交 76aa092）的 patient-confirmation（服务端患者确认回执 + 审计）候选实现，判断其能否作为 ACI-0112（员工维护 FHIR Patient 建档/搜索，候选匹配仅出证据、人工确认后使用）的实现基础，产出并入/部分吸收/重做建议、迁移 0007 编号冲突裁定与安全测试差距清单。评估不合入主线、不改生产代码。",
+  "non_goals": [
+    "不把候选合入交付分支（合入是后续独立高风险实现工单，须所有者人工门禁）",
+    "不修改 Safety Engine、医生确认状态机或患者匹配人工确认门禁",
+    "不建设患者端或 /patient 路由",
+    "不重排或提交迁移；不提交凭据/密钥/患者数据"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0133.json",
+    ".agents/work-items/task-requests/ACI-0133.json",
+    ".agents/work-items/handoffs/ACI-0133.md",
+    ".agents/work-items/agent-outputs/ACI-0133.json",
+    ".agents/work-items/validation-reports/ACI-0133*.json"
+  ],
+  "forbidden_actions": [
+    "禁止把评估结论提升为已实现/已测试/已发布",
+    "禁止直接合并、cherry-pick 或推送 salvage 候选到交付分支",
+    "禁止删除 salvage 分支或 backup/archive 回退依据",
+    "禁止将 AI 评估作为已签署临床动作或患者身份确认结果"
+  ],
+  "acceptance_criteria": [
+    "评估覆盖候选分支全部新增/修改文件并逐项标注与 dlv00 的关系（新增/重叠/冲突）",
+    "明确裁定迁移 0007 编号冲突（与 dlv00 既有 0007 冲突，需重命名/重排为 0008+）的处理方案",
+    "对照 AGENTS.md 与 docs/09 给出安全差距清单与必须的负向测试",
+    "产出明确的并入/部分吸收/重做建议与后续受控工单拆分；如实标注证据等级",
+    "全过程只读：未改动 salvage 分支、未合并/推送候选、未改生产代码或迁移"
+  ],
+  "safe_default": "READ_ONLY",
+  "implementation_principal": "next-onduty-ai.assessment",
+  "validation_principal": "other-ai.independent-review",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0133.json",
+    "integrity_sha256": "d689dae0aefd4faa4d1afd9c0cf5134df6bc6e943ae77bfd135727beae08d30d"
+  },
+  "dependencies": ["ACI-0107"],
+  "notes": "语义上对应队列保留槽 ACI-0112；本项为独立评估工单，避免占用实现槽。合入实现将是后续 HIGH 风险工单，须所有者人工门禁 + 其他 AI 独立复审、实施者≠验证者。回退依据：salvage/* 分支、backup/gov-4d1a134、archive/* 标签、origin 远程。",
+  "integrity_sha256": "1b2f6193878001c7f75e671f09a5ffc9eed6280fa45c7d1271d9cff1f32df323"
+}

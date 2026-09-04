@@ -954,3 +954,20 @@
 - 阻塞或剩余风险：`salvage/*` 为未合并的抢救工作，需人类决定是否并入主线或删除；`salvage/dec01-pc01` 含 patient-confirmation 完整实现，值得评估并入。远程仍存 `candidate/dec01-*` 等分支未动（保守起见未删）。回退依据：`backup/gov-4d1a134`、`stash@{0}`、`delivery/p0-doctor-workspace`、`archive/*` 标签、origin 各分支。
 - 下一步明确动作：① 评估 `salvage/dec01-pc01-patient-confirmation` 是否作为受控工单并入 dlv00；② 如需进一步收敛远程 `candidate/*` 需确认后执行；③ 后续开发在 dlv00 主线进行。
 - 建议技能：`handoff`。
+
+## 2026-09-04｜copilot@host｜创建受控工单 ACI-0133（评估 patient-confirmation 候选并入）
+
+- 执行 AI 身份：`copilot@host`。
+- 状态：`READY_FOR_IMPLEMENTATION`（工单已创建并过治理门禁；评估本身尚未执行）。
+- 任务目标：为抢救分支 `salvage/dec01-pc01-patient-confirmation`（提交 `76aa092`）的 patient-confirmation 候选实现，建立一个受控评估工单，决定其并入主线的路径。
+- 完成结果：
+  - 新增受控工单三件套：`.agents/work-items/ACI-0133.json`（根工单，schema 2.1.0，MODERATE，READY_FOR_IMPLEMENTATION，实施者≠验证者）、`.agents/work-items/task-requests/ACI-0133.json`（TASK_REQUEST，含真实引用哈希与 node 计算的自哈希/scope_hash）、`.agents/work-items/handoffs/ACI-0133.md`（含全部必需章节，状态一致）。
+  - 登记：`HANDOFF-INDEX.md` 加 ACI-0133 行；`DLV00-SUB-WORK-ITEM-QUEUE.md` 新增“第 7 节 评估/发现类工单”登记 ACI-0133。
+  - 风险定级说明：本工单是**只读评估**（分析+差距清单+并入/重做建议，不改生产代码、不合并候选），定为 MODERATE，避免伪造高风险人工门禁；**真正合入将是后续 HIGH 风险实现工单，须所有者人工门禁 + 其他 AI 独立复审、实施者≠验证者**。语义对应队列保留槽 ACI-0112。
+  - 评估必须裁定的关键风险已在工单中写明：候选携带 `migrations/0007_create_patient_confirmation_audit_event.sql` 与 dlv00 既有 0007（ACI-0107c 登录审计迁移）**编号冲突**，并入前须重排为 0008+；候选基于旧基线 38b2097，与 dlv00 合并差异面大。
+- 变更文件：新增 3 个工单文件；修改 `HANDOFF-INDEX.md`、`DLV00-SUB-WORK-ITEM-QUEUE.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md`。未改产品代码/迁移。
+- 实际执行的检查及结果：`validate:work-items`=CONSTRUCTION_WORK_ITEMS=PASS；`validate:handoffs`=HANDOFF_CONTINUITY=PASS(tasks=8)；`validate:agent-governance`=AGENT_GOVERNANCE_CONSTRUCTION=PASS；`prettier --check` 全部新文件 PASS。
+- 数据归属/权限/审计/临床安全影响：无（治理登记，无运行时/患者数据）；工单明确要求评估对照 AGENTS.md 患者匹配人工确认与审计 fail-closed 等不可协商规则。
+- 阻塞或剩余风险：评估尚未执行；`salvage/*`、`backup/gov-4d1a134`、`archive/*` 标签、origin 备份为回退依据，评估期间勿清理。
+- 下一步明确动作：① 下一在岗 AI 领取 ACI-0133，检出 salvage 分支到独立评估 worktree 做只读差异分析并产出 `agent-outputs/ACI-0133.json`；② 其他 AI 独立复审评估结论；③ 若建议并入，另立 HIGH 风险实现工单（ACI-0112 域）走所有者门禁。
+- 建议技能：`handoff`、`codebase-design`。

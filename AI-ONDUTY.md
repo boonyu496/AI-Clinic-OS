@@ -21,13 +21,13 @@
 
 ## 上一次离岗小结
 
-| 字段             | 值                                                                                                                                                                                                                                                                    |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 上一在岗 AI      | `copilot@host`                                                                                                                                                                                                                                                        |
-| 结果指针         | 主线 `delivery/dlv00-clean-baseline`（编译全绿）已迁入治理与归档；worktree 42→**1**、本地分支已收敛；脏 worktree 未提交工作已抢救到 `salvage/*` 分支；远程已同步（推主线+salvage，删冗余远程分支）；详见 `AI-HANDOFF.md` 最新记录                                     |
-| 剩余风险         | `salvage/dec01-pc01-patient-confirmation`（含完整 patient-confirmation 实现，dlv00 尚无）等 salvage 分支为未合并抢救工作，待人类评估并入或删除；回退依据 `backup/gov-4d1a134`、`stash@{0}`、`delivery/p0-doctor-workspace`、`archive/*` 标签、origin 分支——勿随意清理 |
-| 下一步明确动作   | ① 评估 `salvage/dec01-pc01-patient-confirmation` 是否立受控工单并入主线；② 如需收敛远程 `candidate/*` 分支需确认后执行；③ 后续开发在 dlv00 主线进行                                                                                                                   |
-| 下一个可领取任务 | 见 `docs/governance/NEXT-TASK-ROADMAP.md` 与受控工单；切换 AI 前确认本文件为 `FREE`                                                                                                                                                                                   |
+| 字段             | 值                                                                                                                                                                                                                                                                        |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 上一在岗 AI      | `copilot@host`                                                                                                                                                                                                                                                            |
+| 结果指针         | 主线 `delivery/dlv00-clean-baseline`（编译全绿）已迁入治理与归档；worktree 42→**1**、分支已收敛；salvage/\* 已抢救+远程备份；已创建受控评估工单 **ACI-0133**（评估 patient-confirmation 候选并入，门禁全过）；详见 `AI-HANDOFF.md` 最新记录                               |
+| 剩余风险         | ACI-0133 评估尚未执行；`salvage/dec01-pc01-patient-confirmation`（含完整 patient-confirmation 实现，dlv00 尚无，且迁移 0007 与主线冲突）待评估裁定；回退依据 `backup/gov-4d1a134`、`stash@{0}`、`delivery/p0-doctor-workspace`、`archive/*` 标签、origin 分支——勿随意清理 |
+| 下一步明确动作   | ① 下一在岗 AI 领取 **ACI-0133**，检出 salvage 到独立评估 worktree 做只读评估并产出 `agent-outputs/ACI-0133.json`；② 其他 AI 独立复审；③ 若建议并入，另立 HIGH 风险实现工单走所有者门禁                                                                                    |
+| 下一个可领取任务 | **ACI-0133**（评估 patient-confirmation 候选并入）；其余见 `docs/governance/NEXT-TASK-ROADMAP.md` 与 `DLV00-SUB-WORK-ITEM-QUEUE.md`；切换 AI 前确认本文件为 `FREE`                                                                                                        |
 
 <!--
 上岗填写示例（把整段"当前在岗状态"表替换为实际值）：
