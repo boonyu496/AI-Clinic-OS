@@ -309,6 +309,24 @@ export class MedplumClinicalGateway implements ClinicalGateway {
     );
   }
 
+  async getPatientCandidate(
+    context: RequestContext,
+    patientId: string,
+  ): Promise<PatientCandidate> {
+    const patient = await this.fromMedplum(() =>
+      this.transport.readPatient(patientId),
+    );
+    if (!hasScope(patient, context)) {
+      throw new AppError(
+        404,
+        "PATIENT_NOT_FOUND",
+        "未找到当前诊所范围内的患者。",
+      );
+    }
+
+    return this.toCandidate(patient, []);
+  }
+
   async registerPatient(
     context: RequestContext,
     input: MinimalPatientInput,

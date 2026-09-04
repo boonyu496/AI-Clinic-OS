@@ -4,6 +4,7 @@ import type { AppError } from "../errors.js";
 import type { SaveEncounterNoteDraftInput } from "../ports/encounter-note-repository.js";
 import {
   PostgresEncounterNoteRepository,
+  PostgresSqlDatabase,
   type SqlExecutor,
   type TransactionalSqlExecutor,
 } from "./encounter-note-repository.js";
@@ -59,6 +60,23 @@ function database(
   for (const response of responses) query.mockResolvedValueOnce(response);
   return { query, transaction: async (work) => work({ query } as SqlExecutor) };
 }
+
+describe("PostgresSqlDatabase", () => {
+  it("consumes idle pool connection errors without exposing database details", () => {
+    const on = vi.fn();
+    const database = new PostgresSqlDatabase({ on } as never);
+    const diagnostic = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    expect(database).toBeDefined();
+    expect(on).toHaveBeenCalledWith("error", expect.any(Function));
+    const listener = on.mock.calls[0]?.[1] as () => void;
+    expect(() => listener()).not.toThrow();
+    expect(diagnostic).toHaveBeenCalledWith(
+      expect.stringContaining("DATABASE_POOL_CONNECTION_LOST"),
+    );
+    diagnostic.mockRestore();
+  });
+});
 
 describe("PostgresEncounterNoteRepository", () => {
   it("restores only the scoped encounter draft and records a minimized view audit event", async () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { AppError } from "../errors.js";
+import type { AppError } from "../errors.js";
 import { PostgresAiDraftRepository } from "./ai-draft-repository.js";
 
 const now = new Date("2026-08-21T00:00:00.000Z");
@@ -85,11 +85,13 @@ function noteDraft() {
   };
 }
 
-function createFixture(options: {
-  failNoteSave?: boolean;
-  failAuditWrite?: boolean;
-  alreadyApplied?: boolean;
-} = {}) {
+function createFixture(
+  options: {
+    failNoteSave?: boolean;
+    failAuditWrite?: boolean;
+    alreadyApplied?: boolean;
+  } = {},
+) {
   const trace: string[] = [];
   let commits = 0;
   let rollbacks = 0;
@@ -101,7 +103,9 @@ function createFixture(options: {
       }
       if (text.includes("action = 'APPLIED_TO_NOTE_DRAFT'")) {
         trace.push("check-duplicate");
-        return { rows: options.alreadyApplied ? [{ id: "existing-application" }] : [] };
+        return {
+          rows: options.alreadyApplied ? [{ id: "existing-application" }] : [],
+        };
       }
       if (text.includes("INSERT INTO ai_review_event")) {
         trace.push("insert-application-event");
@@ -109,7 +113,8 @@ function createFixture(options: {
       }
       if (text.includes("INSERT INTO ai_audit_event")) {
         trace.push("insert-ai-audit");
-        if (options.failAuditWrite) throw new Error("synthetic audit write failure");
+        if (options.failAuditWrite)
+          throw new Error("synthetic audit write failure");
         return { rows: [] };
       }
       throw new Error(`Unexpected SQL in atomic apply test: ${text}`);
@@ -117,16 +122,18 @@ function createFixture(options: {
   };
   const database = {
     query: vi.fn(),
-    transaction: vi.fn(async (work: (tx: typeof transaction) => Promise<unknown>) => {
-      try {
-        const result = await work(transaction);
-        commits += 1;
-        return result;
-      } catch (error) {
-        rollbacks += 1;
-        throw error;
-      }
-    }),
+    transaction: vi.fn(
+      async (work: (tx: typeof transaction) => Promise<unknown>) => {
+        try {
+          const result = await work(transaction);
+          commits += 1;
+          return result;
+        } catch (error) {
+          rollbacks += 1;
+          throw error;
+        }
+      },
+    ),
   };
   const noteRepository = {
     saveDraftInTransaction: vi.fn(async (receivedTransaction: unknown) => {
@@ -154,12 +161,15 @@ describe("PostgresAiDraftRepository atomic apply", () => {
   it("commits Note Draft, application event and AI audit together on the successful path", async () => {
     const fixture = createFixture();
 
-    const result = await fixture.repository.applyReviewedAiDraftToNoteDraft(input);
+    const result =
+      await fixture.repository.applyReviewedAiDraftToNoteDraft(input);
 
     expect(result.note.id).toBe("note-synthetic");
     expect(result.application.action).toBe("APPLIED_TO_NOTE_DRAFT");
     expect(fixture.database.transaction).toHaveBeenCalledOnce();
-    expect(fixture.noteRepository.saveDraftInTransaction).toHaveBeenCalledOnce();
+    expect(
+      fixture.noteRepository.saveDraftInTransaction,
+    ).toHaveBeenCalledOnce();
     expect(fixture.trace).toEqual([
       "lock-ai-draft",
       "check-duplicate",
@@ -174,9 +184,9 @@ describe("PostgresAiDraftRepository atomic apply", () => {
   it("rolls back the entire Apply when Note Draft persistence fails", async () => {
     const fixture = createFixture({ failNoteSave: true });
 
-    await expect(fixture.repository.applyReviewedAiDraftToNoteDraft(input)).rejects.toThrow(
-      "synthetic note save failure",
-    );
+    await expect(
+      fixture.repository.applyReviewedAiDraftToNoteDraft(input),
+    ).rejects.toThrow("synthetic note save failure");
 
     expect(fixture.database.transaction).toHaveBeenCalledOnce();
     expect(fixture.trace).toEqual([
@@ -191,9 +201,9 @@ describe("PostgresAiDraftRepository atomic apply", () => {
   it("rolls back Note Draft and application event when the AI audit write fails", async () => {
     const fixture = createFixture({ failAuditWrite: true });
 
-    await expect(fixture.repository.applyReviewedAiDraftToNoteDraft(input)).rejects.toThrow(
-      "synthetic audit write failure",
-    );
+    await expect(
+      fixture.repository.applyReviewedAiDraftToNoteDraft(input),
+    ).rejects.toThrow("synthetic audit write failure");
 
     expect(fixture.database.transaction).toHaveBeenCalledOnce();
     expect(fixture.trace).toEqual([
@@ -210,11 +220,15 @@ describe("PostgresAiDraftRepository atomic apply", () => {
   it("rejects a duplicate Apply before any Note Draft or audit write", async () => {
     const fixture = createFixture({ alreadyApplied: true });
 
-    await expect(fixture.repository.applyReviewedAiDraftToNoteDraft(input)).rejects.toMatchObject({
+    await expect(
+      fixture.repository.applyReviewedAiDraftToNoteDraft(input),
+    ).rejects.toMatchObject({
       code: "AI_DRAFT_ALREADY_APPLIED",
     } satisfies Partial<AppError>);
 
-    expect(fixture.noteRepository.saveDraftInTransaction).not.toHaveBeenCalled();
+    expect(
+      fixture.noteRepository.saveDraftInTransaction,
+    ).not.toHaveBeenCalled();
     expect(fixture.trace).toEqual(["lock-ai-draft", "check-duplicate"]);
     expect(fixture.commitCount()).toBe(0);
     expect(fixture.rollbackCount()).toBe(1);

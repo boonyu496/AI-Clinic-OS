@@ -26,3 +26,7 @@
 
 ## 迁移、回滚与验证证据
 ```
+
+## 已登记决策
+
+- [ADR-0001：服务端患者确认回执与接诊前置校验](./ADR-0001-server-side-patient-confirmation-receipt.md) — 仅限 DEC-01-PC-01 synthetic development/test 的患者确认可追溯性与 fail-closed receipt gate。

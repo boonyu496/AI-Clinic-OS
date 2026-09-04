@@ -27,8 +27,10 @@ contract validation (when applicable)
 - 同名不同人；
 - 手机号缺失或重复；
 - 模糊候选必须人工确认；
+- 确认必须由可信 actor 在服务端范围验证后记录最小审计；确认 audit 失败时不得返回可用 receipt；
+- Direct Encounter 必须携带同 actor、tenant/clinic、patient 和 encounter Idempotency-Key 绑定的有效 confirmation receipt；缺失、过期、跨范围或不同幂等键复用必须拒绝且不调用临床网关；
 - 无可靠候选时创建新患者；
-- 重复 Idempotency-Key 不重复建 Patient/Encounter；
+- 重复 Idempotency-Key 不重复建 Patient/Encounter/confirmation audit event；
 - Appointment 关闭时仍可创建 Encounter；
 - 跨 tenant/clinic 访问被拒绝并审计。
 
@@ -42,8 +44,8 @@ contract validation (when applicable)
 
 ## 当前自动化
 
-- Doctor Web：临床平台 readiness、未配置门禁、既有 Patient 人工确认、无匹配时最小建档 + Direct Encounter；
-- Integration API：liveness/readiness、correlation ID、scope/header 验证、幂等键和未配置 fail-closed；
+- Doctor Web：临床平台 readiness、未配置门禁、既有 Patient 的显式服务端确认回执后接诊、无匹配时最小建档 + 确认 + Direct Encounter；
+- Integration API：liveness/readiness、correlation ID、scope/header 验证、确认 receipt 的 actor/scope/patient/encounter 绑定、确认与绑定审计失败 fail-closed、幂等键和未配置 fail-closed；
 - WP-MVP-04A AI Draft：synthetic-only 请求门禁、DeepSeek JSON 契约、Provider unavailable/429/timeout、无效 JSON、禁止诊断/处方/治疗/剂量字段、AI Draft 生成零 Note Draft 写入、医生拒绝、修改后审核与显式应用；
 - WP-MVP-04A Atomic Apply：同一 transaction 的 Note Draft + Application Event + AI Audit 成功提交、Note Draft 保存失败 rollback、AI Audit 写入失败 rollback、已应用 Draft 的 `AI_DRAFT_ALREADY_APPLIED` 拒绝；
 - Medplum adapter：诊所 scope、手机号脱敏、幂等标签散列、跨诊所 Encounter 拒绝；

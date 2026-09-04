@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import Fastify from "fastify";
-import { AiDraftApplicationService } from "./application/ai-draft-application-service.js";
+import type { AiDraftApplicationService } from "./application/ai-draft-application-service.js";
 import { ZodError } from "zod";
 import { DefaultAuthorizationService } from "./domain/default-authorization-service.js";
 import { AppError } from "./errors.js";
@@ -12,6 +12,8 @@ import type { ClinicalGateway } from "./ports/clinical-gateway.js";
 import type { DrugCatalogReader } from "./ports/drug-catalog-reader.js";
 import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
 import type { InventoryStatusReader } from "./ports/inventory-status-reader.js";
+import type { PatientConfirmationAuditRepository } from "./ports/patient-confirmation-audit-repository.js";
+import type { PatientConfirmationGate } from "./ports/patient-confirmation-gate.js";
 import type { PrincipalResolver } from "./ports/principal-resolver.js";
 import type { StaffRosterViewReader } from "./ports/staff-roster-view-reader.js";
 import type { WorkspaceAccessAuditRepository } from "./ports/workspace-access-audit-repository.js";
@@ -37,6 +39,8 @@ export interface BuildAppOptions {
   aiDraftApplicationService?: AiDraftApplicationService;
   principalResolver?: PrincipalResolver;
   authorizationService?: AuthorizationService;
+  patientConfirmationGate?: PatientConfirmationGate;
+  patientConfirmationAuditRepository?: PatientConfirmationAuditRepository;
   workspaceAccessAuditRepository?: WorkspaceAccessAuditRepository;
   drugCatalogReader?: DrugCatalogReader;
   inventoryStatusReader?: InventoryStatusReader;
@@ -185,6 +189,15 @@ export function buildApp(options: BuildAppOptions = {}) {
       ? { principalResolver: options.principalResolver }
       : {}),
     authorizationService,
+    ...(options.patientConfirmationGate
+      ? { patientConfirmationGate: options.patientConfirmationGate }
+      : {}),
+    ...(options.patientConfirmationAuditRepository
+      ? {
+          patientConfirmationAuditRepository:
+            options.patientConfirmationAuditRepository,
+        }
+      : {}),
   });
   registerClinicalNoteRoutes(app, {
     ...(options.clinicalGateway

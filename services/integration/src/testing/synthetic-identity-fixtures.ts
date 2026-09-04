@@ -34,9 +34,7 @@ function copyVerificationResult(
  * Synthetic test-only implementation. It intentionally ignores every request
  * field so headers, browser state, and payload values cannot forge identity.
  */
-export class SyntheticVerifiedIdentityResolver
-  implements VerifiedIdentityResolver
-{
+export class SyntheticVerifiedIdentityResolver implements VerifiedIdentityResolver {
   constructor(private readonly result: IdentityVerificationResult) {}
 
   async verifyRequestIdentity(): Promise<IdentityVerificationResult> {

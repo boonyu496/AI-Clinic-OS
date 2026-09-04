@@ -106,4 +106,40 @@ describe("runtime configuration validation", () => {
       parseEnvironment({ IAM_RUNTIME_MODE: "unknown_mode" }),
     ).toThrow();
   });
+
+  it("allows the explicit synthetic gateway mode only in a non-production environment", () => {
+    expect(
+      parseEnvironment({
+        NODE_ENV: "development",
+        CLINICAL_GATEWAY_MODE: "synthetic",
+      }).CLINICAL_GATEWAY_MODE,
+    ).toBe("synthetic");
+
+    expect(() =>
+      parseEnvironment({
+        NODE_ENV: "production",
+        CLINICAL_GATEWAY_MODE: "synthetic",
+      }),
+    ).toThrow(/synthetic may only/);
+  });
+
+  it("rejects synthetic mode when Medplum or production IAM is configured", () => {
+    expect(() =>
+      parseEnvironment({
+        NODE_ENV: "development",
+        CLINICAL_GATEWAY_MODE: "synthetic",
+        MEDPLUM_BASE_URL: "https://medplum.example.test",
+        MEDPLUM_CLIENT_ID: "client-id",
+        MEDPLUM_CLIENT_SECRET: "client-secret",
+      }),
+    ).toThrow(/cannot be combined with Medplum/);
+
+    expect(() =>
+      parseEnvironment({
+        NODE_ENV: "development",
+        CLINICAL_GATEWAY_MODE: "synthetic",
+        IAM_RUNTIME_MODE: "production_verified",
+      }),
+    ).toThrow(/cannot be combined with production_verified/);
+  });
 });

@@ -34,8 +34,7 @@ export interface IdentityVerificationFailure {
 }
 
 export type IdentityVerificationResult =
-  | VerifiedIdentity
-  | IdentityVerificationFailure;
+  VerifiedIdentity | IdentityVerificationFailure;
 
 export function isAuthenticatedIdentity(
   result: IdentityVerificationResult,
@@ -56,7 +55,8 @@ export interface VerifiedIdentityProviderAdapter {
  * The route-facing identity seam. Implementations must not trust client input
  * and must fail closed when verification is absent or unavailable.
  */
-export interface VerifiedIdentityResolver
-  extends VerifiedIdentityProviderAdapter {
-  resolveVerifiedIdentity(request: unknown): Promise<IdentityVerificationResult>;
+export interface VerifiedIdentityResolver extends VerifiedIdentityProviderAdapter {
+  resolveVerifiedIdentity(
+    request: unknown,
+  ): Promise<IdentityVerificationResult>;
 }

@@ -15,6 +15,10 @@ const developmentWriteFlag = z
 const runtimeMode = z
   .enum(["development_fixed", "production_verified", "disabled"])
   .optional();
+const clinicalGatewayMode = z
+  .enum(["medplum", "synthetic"])
+  .optional()
+  .default("medplum");
 
 const environmentSchema = z
   .object({
@@ -29,8 +33,14 @@ const environmentSchema = z
     DEEPSEEK_API_KEY: optionalString,
     DEEPSEEK_BASE_URL: z.string().url().default("https://api.deepseek.com"),
     DEEPSEEK_MODEL: z.string().trim().min(1).default("deepseek-chat"),
-    AI_PROVIDER_TIMEOUT_MS: z.coerce.number().int().min(1_000).max(60_000).default(15_000),
+    AI_PROVIDER_TIMEOUT_MS: z.coerce
+      .number()
+      .int()
+      .min(1_000)
+      .max(60_000)
+      .default(15_000),
     IAM_RUNTIME_MODE: runtimeMode,
+    CLINICAL_GATEWAY_MODE: clinicalGatewayMode,
     DEVELOPMENT_CLINICIAN_ID: optionalString,
     DEVELOPMENT_TENANT_ID: optionalString,
     DEVELOPMENT_CLINIC_ID: optionalString,
@@ -78,11 +88,35 @@ const environmentSchema = z
           "development_fixed may only be selected when NODE_ENV=development.",
       });
     }
+    if (value.CLINICAL_GATEWAY_MODE === "synthetic") {
+      if (!(value.NODE_ENV === "development" || value.NODE_ENV === "test")) {
+        context.addIssue({
+          code: "custom",
+          message:
+            "CLINICAL_GATEWAY_MODE=synthetic may only be selected in development or test.",
+        });
+      }
+      if (medplumConfigured !== 0) {
+        context.addIssue({
+          code: "custom",
+          message:
+            "CLINICAL_GATEWAY_MODE=synthetic cannot be combined with Medplum configuration.",
+        });
+      }
+      if (value.IAM_RUNTIME_MODE === "production_verified") {
+        context.addIssue({
+          code: "custom",
+          message:
+            "CLINICAL_GATEWAY_MODE=synthetic cannot be combined with production_verified IAM.",
+        });
+      }
+    }
     if (value.AI_SYNTHETIC_PROVIDER_ENABLED) {
       if (!(value.NODE_ENV === "development" || value.NODE_ENV === "test")) {
         context.addIssue({
           code: "custom",
-          message: "AI_SYNTHETIC_PROVIDER_ENABLED may only be enabled in development or test.",
+          message:
+            "AI_SYNTHETIC_PROVIDER_ENABLED may only be enabled in development or test.",
         });
       }
       if (!value.DEEPSEEK_API_KEY) {
