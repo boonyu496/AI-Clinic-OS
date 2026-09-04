@@ -921,3 +921,19 @@
 - 阻塞或剩余风险：旧分支 `p0-doctor-workspace` 与约 40 个 worktree 仍待收敛（待出方案供用户审阅）；`stash@{0}` 与 `backup/gov-4d1a134` 为回退依据，收敛完成前勿清理。
 - 下一步明确动作：① 提交本次主线迁入；② 出 worktree/分支收敛方案供用户审阅；③ 后续开发基于本主线。
 - 建议技能：`agent-customization`、`handoff`。
+
+## 2026-09-04｜copilot@host｜worktree/分支收敛（42→5 worktree，~31→12 分支）
+
+- 执行 AI 身份：`copilot@host`。
+- 状态：`TESTED`（Git 拓扑收敛；每步按干净/脏与是否并入主线分类，未删除任何含未提交工作或未合并的分支）。
+- 任务目标：收敛"各自为政"遗留的约 40 个 worktree 与众多分支，保留/归档/删除，主线唯一化。
+- 完成结果：
+  - worktree：42 → 5。移除 36 个**干净且提交已被分支/标签保留**的冗余 worktree；保留主工作树 dlv00 及 4 个**含未提交工作**的 worktree（`aci0105-review`、`stage02-wp01-authorization-core`、`AI-Clinic-OS-DEC01-PC01`(脏50)、`AI-Clinic-OS-DEC01-trial`(脏26)），未删除以免丢失在途工作。
+  - 分支：删除 18 个**已并入 dlv00**的冗余分支（内容在主线且多有 origin 远程备份，`git branch -d` 安全）；归档并删除 2 个被取代的陈旧分支 `fix/aci0106-prettier-baseline{,-v2}`（先打 `archive/branch/*` 标签保留提交）。
+  - 保留分支（12）：`delivery/dlv00-clean-baseline`(主线)、`delivery/p0-doctor-workspace`(备份)、`main`、`work/wp01-authorization-core`(脏 worktree 占用)，以及 8 个**未合并的真实工作分支**（`aci-0114-vitals-allergy-history`、`delivery/p0-diagnosis-draft`、`delivery/p0-evidence-closure`、`delivery/p0-note-draft-recovery`、`delivery/p0-observability-baseline`、`delivery/p0-prescription-draft-safety`、`fix/NB-001-doctor-web-test-discovery`、`governance/dual-ai-alternating-protocol`）。
+- 变更文件：无产品/文档文件改动（纯 Git 拓扑操作 + 本条交接与 `AI-ONDUTY.md` 更新）。
+- 实际执行的检查及结果：逐 worktree `git status` 判定干净/脏；逐分支 `git merge-base --is-ancestor <b> dlv00` 判定是否并入；游离提交 `eed1a2c` 已确认由 `fix/NB-001-doctor-web-test-discovery` 保留并额外打标签；`git worktree remove` 不加 `--force`，由 git 自动保护脏 worktree（跳过 5 个）。
+- 数据归属/权限/审计/临床安全影响：无；未触碰业务代码、数据或安全边界。
+- 阻塞或剩余风险：4 个保留的脏 worktree 含未提交工作，需人类判断是否抢救/提交后再清理；`stash@{0}`、`backup/gov-4d1a134`、`delivery/p0-doctor-workspace` 及各 `archive/*` 标签为回退依据，勿随意清理。远程 origin 仍有对应分支，如需同步远程收敛需另行授权。
+- 下一步明确动作：① 由用户/下一 AI 审阅 4 个脏 worktree 是否抢救其未提交改动；② 如需清理远程分支，单独授权后执行；③ 后续开发在 dlv00 主线进行。
+- 建议技能：`handoff`。
