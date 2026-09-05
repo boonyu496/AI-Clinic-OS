@@ -17,6 +17,8 @@ import {
 import { LocalDrugCatalogProvider } from "./database/local-drug-catalog-provider.js";
 import { LocalInventoryStatusProvider } from "./database/local-inventory-status-provider.js";
 import { PostgresEncounterAccessAuditRepository } from "./database/encounter-access-audit-repository.js";
+import { PostgresClinicalAccessAuditRepository } from "./database/clinical-access-audit-repository.js";
+import { PostgresClinicalWriteIntentRepository } from "./database/clinical-write-intent-repository.js";
 import { PostgresPatientConfirmationAuditRepository } from "./database/patient-confirmation-audit-repository.js";
 import { PostgresWorkspaceAccessAuditRepository } from "./database/workspace-access-audit-repository.js";
 import { AuditedPrincipalResolver } from "./adapters/construction/audited-principal-resolver.js";
@@ -51,6 +53,14 @@ const workspaceAccessAuditRepository = databaseDependencies
 
 const encounterAccessAuditRepository = databaseDependencies
   ? new PostgresEncounterAccessAuditRepository(databaseDependencies.database)
+  : undefined;
+
+const clinicalAccessAuditRepository = databaseDependencies
+  ? new PostgresClinicalAccessAuditRepository(databaseDependencies.database)
+  : undefined;
+
+const clinicalWriteIntentRepository = databaseDependencies
+  ? new PostgresClinicalWriteIntentRepository(databaseDependencies.database)
   : undefined;
 
 const constructionNoteDependencies =
@@ -147,6 +157,7 @@ const principalResolver =
 const app = buildApp({
   logger: true,
   ...(clinicalGateway ? { clinicalGateway } : {}),
+  ...(clinicalGateway ? { clinicalRecordGateway: clinicalGateway } : {}),
   runtimeResolverMode: runtimeSelection.mode,
   protectedTrafficReady:
     runtimeSelection.protectedTrafficReady &&
@@ -157,6 +168,8 @@ const app = buildApp({
   ...(principalResolver ? { principalResolver } : {}),
   ...(workspaceAccessAuditRepository ? { workspaceAccessAuditRepository } : {}),
   ...(encounterAccessAuditRepository ? { encounterAccessAuditRepository } : {}),
+  ...(clinicalAccessAuditRepository ? { clinicalAccessAuditRepository } : {}),
+  ...(clinicalWriteIntentRepository ? { clinicalWriteIntentRepository } : {}),
   ...(constructionNoteDependencies
     ? {
         encounterNoteRepository:

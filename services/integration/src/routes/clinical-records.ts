@@ -1,0 +1,275 @@
+import type { FastifyInstance, FastifyRequest } from "fastify";
+import { z } from "zod";
+import { ClinicalRecordApplicationService } from "../application/clinical-record-application-service.js";
+import {
+  allergyRecordInputSchema,
+  allergyVerificationInputSchema,
+  type ClinicalActor,
+  vitalSignInputSchema,
+} from "../domain/clinical-records.js";
+import { authorizationActionIds } from "../domain/authorization-actions.js";
+import type {
+  AuthenticatedPrincipal,
+  AuthorizationAction,
+  ResourceScope,
+} from "../domain/authorization.js";
+import {
+  idempotencyKeySchema,
+  patientIdSchema,
+  requestContextSchema,
+} from "../domain/patient.js";
+import { AppError } from "../errors.js";
+import type { AuthorizationService } from "../ports/authorization-service.js";
+import type { ClinicalAccessAuditRepository } from "../ports/clinical-access-audit-repository.js";
+import type { ClinicalRecordGateway } from "../ports/clinical-record-gateway.js";
+import type { ClinicalWriteIntentRepository } from "../ports/clinical-write-intent-repository.js";
+import type { PrincipalResolver } from "../ports/principal-resolver.js";
+
+const encounterParamsSchema = z.object({
+  encounterId: patientIdSchema,
+});
+const patientParamsSchema = z.object({ patientId: patientIdSchema });
+const allergyParamsSchema = z.object({
+  patientId: patientIdSchema,
+  allergyId: patientIdSchema,
+});
+
+export interface ClinicalRecordRouteOptions {
+  clinicalRecordGateway?: ClinicalRecordGateway;
+  clinicalAccessAuditRepository?: ClinicalAccessAuditRepository;
+  clinicalWriteIntentRepository?: ClinicalWriteIntentRepository;
+  principalResolver?: PrincipalResolver;
+  authorizationService: AuthorizationService;
+}
+
+function firstHeader(value: string | string[] | undefined): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+function contextFrom(request: FastifyRequest) {
+  return requestContextSchema.parse({
+    tenantId: firstHeader(request.headers["x-tenant-id"]),
+    clinicId: firstHeader(request.headers["x-clinic-id"]),
+  });
+}
+
+function idempotencyKeyFrom(request: FastifyRequest): string {
+  return idempotencyKeySchema.parse(
+    firstHeader(request.headers["idempotency-key"]),
+  );
+}
+
+function requireConfigured<T>(
+  value: T | undefined,
+  code: string,
+  message: string,
+): T {
+  if (!value) throw new AppError(503, code, message, false);
+  return value;
+}
+
+function requireAllowed(
+  authorizationService: AuthorizationService,
+  principal: AuthenticatedPrincipal,
+  action: AuthorizationAction,
+  resourceScope: ResourceScope,
+): void {
+  if (
+    authorizationService.authorize({ principal, action, resourceScope })
+      .outcome !== "ALLOW"
+  ) {
+    throw new AppError(
+      403,
+      "PERMISSION_DENIED",
+      "无权执行当前临床记录操作。",
+      false,
+    );
+  }
+}
+
+function clinicalActor(
+  principal: AuthenticatedPrincipal,
+  context: ResourceScope,
+  physicianRequired: boolean,
+): ClinicalActor {
+  const assignment = principal.roleAssignments.find(
+    (item) =>
+      item.active &&
+      item.tenantId === context.tenantId &&
+      item.clinicId === context.clinicId &&
+      (item.role === "DOCTOR" || item.role === "NURSE"),
+  );
+  const qualification = principal.clinicalQualifications.find(
+    (item) =>
+      item.active &&
+      item.tenantId === context.tenantId &&
+      item.clinicId === context.clinicId &&
+      (!physicianRequired || item.type === "PHYSICIAN") &&
+      item.practitionerReference?.startsWith("PractitionerRole/"),
+  );
+  if (!assignment || !qualification?.practitionerReference) {
+    throw new AppError(
+      403,
+      "PERMISSION_DENIED",
+      "缺少当前诊所有效临床资格或 PractitionerRole 绑定。",
+      false,
+    );
+  }
+  if (physicianRequired && assignment.role !== "DOCTOR") {
+    throw new AppError(
+      403,
+      "PERMISSION_DENIED",
+      "该操作仅允许具备 PHYSICIAN 资格的医生执行。",
+      false,
+    );
+  }
+  return {
+    id: principal.id,
+    role: assignment.role,
+    practitionerRoleReference:
+      qualification.practitionerReference as `PractitionerRole/${string}`,
+  };
+}
+
+function buildService(options: ClinicalRecordRouteOptions) {
+  const gateway = requireConfigured(
+    options.clinicalRecordGateway,
+    "CLINICAL_PLATFORM_UNCONFIGURED",
+    "临床数据平台尚未配置。",
+  );
+  const accessAuditRepository = requireConfigured(
+    options.clinicalAccessAuditRepository,
+    "CLINICAL_AUDIT_UNCONFIGURED",
+    "临床读取审计尚未配置。",
+  );
+  const writeIntentRepository = requireConfigured(
+    options.clinicalWriteIntentRepository,
+    "CLINICAL_AUDIT_UNCONFIGURED",
+    "临床写入审计与对账仓储尚未配置。",
+  );
+  return new ClinicalRecordApplicationService({
+    gateway,
+    accessAuditRepository,
+    writeIntentRepository,
+  });
+}
+
+async function authorizedRequest(
+  request: FastifyRequest,
+  options: ClinicalRecordRouteOptions,
+  action: AuthorizationAction,
+  physicianRequired = false,
+) {
+  const context = contextFrom(request);
+  const resolver = requireConfigured(
+    options.principalResolver,
+    "CLINICAL_IDENTITY_UNCONFIGURED",
+    "临床身份校验尚未配置。",
+  );
+  const principal = await resolver.resolve(request);
+  requireAllowed(options.authorizationService, principal, action, context);
+  return {
+    context,
+    actor: clinicalActor(principal, context, physicianRequired),
+    service: buildService(options),
+  };
+}
+
+export function registerClinicalRecordRoutes(
+  app: FastifyInstance,
+  options: ClinicalRecordRouteOptions,
+): void {
+  app.get("/v1/patients/:patientId/vital-signs", async (request) => {
+    const params = patientParamsSchema.parse(request.params);
+    const authorized = await authorizedRequest(
+      request,
+      options,
+      authorizationActionIds.VITAL_SIGN_READ,
+    );
+    const items = await authorized.service.readVitalSigns({
+      context: authorized.context,
+      patientId: params.patientId,
+      actor: authorized.actor,
+      correlationId: request.id,
+    });
+    return { data: { items }, correlationId: request.id };
+  });
+
+  app.post("/v1/encounters/:encounterId/vital-signs", async (request) => {
+    const params = encounterParamsSchema.parse(request.params);
+    const vitalSign = vitalSignInputSchema.parse(request.body);
+    const authorized = await authorizedRequest(
+      request,
+      options,
+      authorizationActionIds.VITAL_SIGN_WRITE,
+    );
+    const item = await authorized.service.recordVitalSign({
+      context: authorized.context,
+      encounterId: params.encounterId,
+      actor: authorized.actor,
+      correlationId: request.id,
+      idempotencyKey: idempotencyKeyFrom(request),
+      vitalSign,
+    });
+    return { data: { item }, correlationId: request.id };
+  });
+
+  app.get("/v1/patients/:patientId/allergies", async (request) => {
+    const params = patientParamsSchema.parse(request.params);
+    const authorized = await authorizedRequest(
+      request,
+      options,
+      authorizationActionIds.ALLERGY_READ,
+    );
+    const history = await authorized.service.readAllergies({
+      context: authorized.context,
+      patientId: params.patientId,
+      actor: authorized.actor,
+      correlationId: request.id,
+    });
+    return { data: history, correlationId: request.id };
+  });
+
+  app.post("/v1/patients/:patientId/allergies", async (request) => {
+    const params = patientParamsSchema.parse(request.params);
+    const allergy = allergyRecordInputSchema.parse(request.body);
+    const authorized = await authorizedRequest(
+      request,
+      options,
+      authorizationActionIds.ALLERGY_RECORD_UNCONFIRMED,
+    );
+    const item = await authorized.service.recordAllergy({
+      context: authorized.context,
+      patientId: params.patientId,
+      actor: authorized.actor,
+      correlationId: request.id,
+      idempotencyKey: idempotencyKeyFrom(request),
+      allergy,
+    });
+    return { data: { item }, correlationId: request.id };
+  });
+
+  app.post(
+    "/v1/patients/:patientId/allergies/:allergyId/verify",
+    async (request) => {
+      const params = allergyParamsSchema.parse(request.params);
+      const verification = allergyVerificationInputSchema.parse(request.body);
+      const authorized = await authorizedRequest(
+        request,
+        options,
+        authorizationActionIds.ALLERGY_VERIFY,
+        true,
+      );
+      const item = await authorized.service.verifyAllergy({
+        context: authorized.context,
+        patientId: params.patientId,
+        allergyId: params.allergyId,
+        actor: authorized.actor,
+        correlationId: request.id,
+        idempotencyKey: idempotencyKeyFrom(request),
+        verification,
+      });
+      return { data: { item }, correlationId: request.id };
+    },
+  );
+}

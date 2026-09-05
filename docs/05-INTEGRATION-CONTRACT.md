@@ -79,9 +79,9 @@ Patient 路由要求 `x-tenant-id`、`x-clinic-id`；Patient 建档、人工确�
 
 当前端点仍是开发契约，Medplum 运行时验证和认证网关完成前不得公开到生产网络。受保护临床端点仅接受由服务端可信 principal 导出的决策：当前最小策略要求目标资源范围内的有效 `CLINICIAN` 角色分配、有效诊所成员关系和有效临床资格同时存在。`x-tenant-id`、`x-clinic-id`、浏览器状态或前端权限标记均不能作为授权依据；未知动作和任一属性缺失或不匹配均默认拒绝。
 
-## ACI-0114 候选端点（未实施）
+## ACI-0114 端点（部分实现候选）
 
-本节状态为 `PROPOSED / STOP_NO_WRITE`，仅用于临床安全审批。FHIR 细节见 [ADR-008](./adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md)。
+本节契约已获临床安全负责人批准。当前隔离分支已实现下列五个已冻结端点；业务代码候选仍须独立复核和真实 Medplum/OIDC/PostgreSQL 验证。更正端点的具体 URL 与读接口的 care-relationship 载体尚未在获批契约中冻结，因此保持 `STOP_NO_WRITE`，不得由实现者临时发明。
 
 - `GET /v1/patients/:patientId/vital-signs`：授权、Patient scope 与 `VITAL_SIGNS_VIEWED` 审计全部成功后，返回受控 registry 的最小生命体征 DTO；审计失败返回 503 且不返回数据。
 - `POST /v1/encounters/:encounterId/vital-signs`：要求 `Idempotency-Key`、当前 Encounter/Patient scope、临床资格、固定 LOINC/UCUM、有限十进制值、服务端 performer 与允许的 effective time。血压必须一次提交成对的收缩压/舒张压。

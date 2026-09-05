@@ -30,6 +30,7 @@ export interface ClinicalQualification {
   tenantId: string;
   clinicId: string;
   active: boolean;
+  practitionerReference?: string;
 }
 
 /**

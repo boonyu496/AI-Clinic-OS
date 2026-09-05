@@ -9,6 +9,9 @@ import type { AuthorizationService } from "./ports/authorization-service.js";
 import type { BillingProvider } from "./ports/billing-provider.js";
 import type { ClinicProfileReadPort } from "./ports/clinic-profile-read-port.js";
 import type { ClinicalGateway } from "./ports/clinical-gateway.js";
+import type { ClinicalRecordGateway } from "./ports/clinical-record-gateway.js";
+import type { ClinicalAccessAuditRepository } from "./ports/clinical-access-audit-repository.js";
+import type { ClinicalWriteIntentRepository } from "./ports/clinical-write-intent-repository.js";
 import type { DrugCatalogReader } from "./ports/drug-catalog-reader.js";
 import type { EncounterAccessAuditRepository } from "./ports/encounter-access-audit-repository.js";
 import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
@@ -23,6 +26,7 @@ import { registerAiDraftRoutes } from "./routes/ai-drafts.js";
 import { registerBillingRoutes } from "./routes/billing.js";
 import { registerClinicAdminRoutes } from "./routes/clinic-admin.js";
 import { registerClinicalNoteRoutes } from "./routes/clinical-notes.js";
+import { registerClinicalRecordRoutes } from "./routes/clinical-records.js";
 import { registerDoctorWorkspaceRoutes } from "./routes/doctor-workspace.js";
 import { registerDrugCatalogRoutes } from "./routes/drug-catalog.js";
 import { registerEncounterRoutes } from "./routes/encounters.js";
@@ -36,6 +40,9 @@ const CORRELATION_ID_PATTERN = /^[A-Za-z0-9._:-]{1,128}$/;
 export interface BuildAppOptions {
   logger?: boolean;
   clinicalGateway?: ClinicalGateway;
+  clinicalRecordGateway?: ClinicalRecordGateway;
+  clinicalAccessAuditRepository?: ClinicalAccessAuditRepository;
+  clinicalWriteIntentRepository?: ClinicalWriteIntentRepository;
   encounterNoteRepository?: EncounterNoteRepository;
   aiDraftRepository?: AiDraftRepository;
   aiDraftApplicationService?: AiDraftApplicationService;
@@ -232,6 +239,23 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     ...(options.encounterNoteRepository
       ? { encounterNoteRepository: options.encounterNoteRepository }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    authorizationService,
+  });
+  registerClinicalRecordRoutes(app, {
+    ...(options.clinicalRecordGateway
+      ? { clinicalRecordGateway: options.clinicalRecordGateway }
+      : {}),
+    ...(options.clinicalAccessAuditRepository
+      ? {
+          clinicalAccessAuditRepository: options.clinicalAccessAuditRepository,
+        }
+      : {}),
+    ...(options.clinicalWriteIntentRepository
+      ? { clinicalWriteIntentRepository: options.clinicalWriteIntentRepository }
       : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }

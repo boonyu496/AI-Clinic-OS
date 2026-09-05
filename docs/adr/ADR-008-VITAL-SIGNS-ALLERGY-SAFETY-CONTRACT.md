@@ -1,15 +1,15 @@
 # ADR-008：生命体征与过敏史临床安全契约
 
-- **状态：** Proposed — ACI-0114 clinical-safety approval required
+- **状态：** Accepted — `NOT_ESTABLISHED` 方案已获临床安全负责人批准；业务实现候选仍须独立复核
 - **日期：** 2026-09-05
 - **关联 Task：** ACI-0114
-- **决策人：** `CLINICAL_SAFETY_OWNER`；候选还须非 `codex@vm` 的独立复核
+- **决策人：** `CLINICAL_SAFETY_OWNER`；契约候选已由非 `codex@vm` 主体独立复核，业务代码候选仍须独立复核
 
 ## 背景与问题
 
 ACI-0114 需要在不建立第二套临床事实源的前提下，提供生命体征与过敏史的最小读写能力。过敏状态会进入后续处方安全上下文；错误地把空结果解释为“无过敏”、自动换算测量单位、信任调用方提供的记录者或在审计失败后继续写入，均可能造成临床伤害。
 
-本 ADR 固定候选契约供临床安全负责人逐项批准。它不是业务实现授权，也不代表真实 Medplum/OIDC/PostgreSQL 已联调。
+本 ADR 已由临床安全负责人批准并完成契约独立复核。它授权在受控 TaskRequest 范围内形成业务实现候选，但不代表业务代码已经独立验收，也不代表真实 Medplum/OIDC/PostgreSQL 已联调。
 
 ## 候选决策
 
@@ -53,10 +53,10 @@ P0 写入仅接受以下 FHIR R4 Vital Signs Profile 组合。调用方必须提
 
 FHIR R4 指定“尚未询问”由 `List.emptyReason=notasked` 表示；当前 ACI-0114 又明确只允许 `Observation` 与 `AllergyIntolerance`。`AllergyIntolerance` 空集合无法可靠区分“未知”和“未询问”，审计日志也不得变成第二套临床事实源。
 
-因此本候选保持失败关闭：ACI-0114 只持久化具体过敏/不耐受和经医生确认的 NKA；没有这些资源时只返回 `NOT_ESTABLISHED`，不得声称 NKA。临床安全负责人必须在实现前选择其一：
+因此采用失败关闭方案：ACI-0114 只持久化具体过敏/不耐受和经医生确认的 NKA；没有这些资源时只返回 `NOT_ESTABLISHED`，不得声称 NKA。临床安全负责人已选择下列方案 1：
 
-1. 接受 P0 仅返回 `NOT_ESTABLISHED`，把 `UNKNOWN` 与 `NOT_ASKED` 的持久化区分移至后续扩展；或
-2. 通过独立范围变更引入受控 FHIR `List` 契约并重新评审数据模型、API、权限和测试。
+1. P0 仅返回 `NOT_ESTABLISHED`，把 `UNKNOWN` 与 `NOT_ASKED` 的持久化区分移至后续扩展；
+2. 如后续需要持久化区分，通过独立范围变更引入受控 FHIR `List` 契约并重新评审数据模型、API、权限和测试。
 
 不得用自定义 AllergyIntolerance code 或普通审计字段绕过该决策。
 

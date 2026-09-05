@@ -34,7 +34,7 @@ SOLO 模式允许 DOCTOR 完成全部 P0 日常操作；这不意味着医生确
 
 患者端角色只访问本人的授权资源，不复用员工端权限。知识编辑与知识审核分离，不能由同一动作直接从上传进入发布。
 
-## ACI-0114 候选权限（待临床安全批准）
+## ACI-0114 权限（已批准，部分实现候选）
 
 - `VITAL_SIGN_READ`、`ALLERGY_READ`：需要有效 tenant/clinic membership、Patient scope、必要的 Encounter/care relationship 与当前临床资格；读取审计失败时不得返回数据。
 - `VITAL_SIGN_WRITE`：DOCTOR 或 NURSE；CLINIC_ADMIN 只有在同时具备有效 DOCTOR/NURSE 临床角色和资格时允许。角色名称本身不授权。
@@ -43,4 +43,4 @@ SOLO 模式允许 DOCTOR 完成全部 P0 日常操作；这不意味着医生确
 - `ALLERGY_CORRECT`、`VITAL_SIGN_CORRECT`：除相应写权限外，还须提交当前 FHIR version 和更正理由；禁止硬删除。
 - 所有权限由服务端 AuthorizationService 基于 actor、action、tenant、clinic、Patient、Encounter、resource state 与 qualification 判定。未知动作、属性缺失、跨范围或审计不可用均默认拒绝；前端隐藏、浏览器 storage 与 scope header 不能替代授权。
 
-本节与 [ADR-008](./adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md) 均为候选，不表示代码或真实身份系统已经实现。
+本节与 [ADR-008](./adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md) 已获临床安全批准。当前候选在服务端动作目录之外额外要求当前 scope 的有效临床资格和 `PractitionerRole` 绑定；verify 继续要求 `DOCTOR + PHYSICIAN`。真实身份系统和 care-relationship 仍未集成验证。

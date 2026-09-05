@@ -38,6 +38,7 @@ describe("FixedDevelopmentPrincipalResolver", () => {
           tenantId: "tenant-a",
           clinicId: "clinic-a",
           active: true,
+          practitionerReference: "PractitionerRole/dev-doctor-1",
         },
       ],
     });

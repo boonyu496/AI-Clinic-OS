@@ -1,0 +1,17 @@
+import type { RequestContext } from "../domain/patient.js";
+
+export type ClinicalReadEvent = "VITAL_SIGNS_VIEWED" | "ALLERGY_HISTORY_VIEWED";
+
+export interface ClinicalReadAuditInput {
+  context: RequestContext;
+  eventType: ClinicalReadEvent;
+  patientId: string;
+  actorId: string;
+  actorRole: string;
+  correlationId: string;
+  resourceIds: readonly string[];
+}
+
+export interface ClinicalAccessAuditRepository {
+  recordRead(input: ClinicalReadAuditInput): Promise<void>;
+}

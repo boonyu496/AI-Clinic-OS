@@ -115,7 +115,7 @@ export function syntheticQualificationProjection(
     status: "ACTIVE",
     effectiveFrom: new Date("2026-08-20T00:00:00.000Z"),
     qualificationVersion: 1,
-    practitionerReference: "Practitioner/synthetic-practitioner-1",
+    practitionerReference: "PractitionerRole/synthetic-practitioner-role-1",
     ...overrides,
   };
 }

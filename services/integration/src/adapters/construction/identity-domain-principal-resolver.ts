@@ -127,6 +127,7 @@ function toAuthorizedQualifications(
         tenantId: projection.tenantId,
         clinicId: projection.clinicId,
         active: true,
+        practitionerReference: projection.practitionerReference,
       },
     ];
   });

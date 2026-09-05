@@ -2,7 +2,10 @@ export const clinicRoles = ["DOCTOR", "NURSE", "CLINIC_ADMIN"] as const;
 
 export type ClinicRole = (typeof clinicRoles)[number];
 
-export const clinicalQualificationTypes = ["PHYSICIAN"] as const;
+export const clinicalQualificationTypes = [
+  "PHYSICIAN",
+  "REGISTERED_NURSE",
+] as const;
 
 export type ClinicalQualificationType =
   (typeof clinicalQualificationTypes)[number];
@@ -20,6 +23,11 @@ export const authorizationActionIds = {
   PATIENT_CONFIRM_EXISTING: "PATIENT_CONFIRM_EXISTING",
   ENCOUNTER_CREATE: "ENCOUNTER_CREATE",
   ENCOUNTER_READ: "ENCOUNTER_READ",
+  VITAL_SIGN_READ: "VITAL_SIGN_READ",
+  VITAL_SIGN_WRITE: "VITAL_SIGN_WRITE",
+  ALLERGY_READ: "ALLERGY_READ",
+  ALLERGY_RECORD_UNCONFIRMED: "ALLERGY_RECORD_UNCONFIRMED",
+  ALLERGY_VERIFY: "ALLERGY_VERIFY",
   DRUG_CATALOG_READ: "DRUG_CATALOG_READ",
   INVENTORY_STATUS_READ: "INVENTORY_STATUS_READ",
   BILLING_SERVICE_ITEM_READ: "BILLING_SERVICE_ITEM_READ",
@@ -43,6 +51,8 @@ export const authorizationActionCatalog: Record<
     resourceKind:
       | "PATIENT"
       | "ENCOUNTER"
+      | "OBSERVATION"
+      | "ALLERGY_INTOLERANCE"
       | "DRUG_CATALOG"
       | "INVENTORY_STATUS"
       | "BILLING"
@@ -112,6 +122,31 @@ export const authorizationActionCatalog: Record<
     resourceKind: "ENCOUNTER",
     allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
     requiredQualification: null,
+  },
+  [authorizationActionIds.VITAL_SIGN_READ]: {
+    resourceKind: "OBSERVATION",
+    allowedRoles: ["DOCTOR", "NURSE"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.VITAL_SIGN_WRITE]: {
+    resourceKind: "OBSERVATION",
+    allowedRoles: ["DOCTOR", "NURSE"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.ALLERGY_READ]: {
+    resourceKind: "ALLERGY_INTOLERANCE",
+    allowedRoles: ["DOCTOR", "NURSE"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.ALLERGY_RECORD_UNCONFIRMED]: {
+    resourceKind: "ALLERGY_INTOLERANCE",
+    allowedRoles: ["DOCTOR", "NURSE"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.ALLERGY_VERIFY]: {
+    resourceKind: "ALLERGY_INTOLERANCE",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
   },
   [authorizationActionIds.DRUG_CATALOG_READ]: {
     resourceKind: "DRUG_CATALOG",

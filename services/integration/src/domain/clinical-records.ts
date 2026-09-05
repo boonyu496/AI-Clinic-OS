@@ -1,0 +1,178 @@
+import { z } from "zod";
+
+const finiteNumber = z.number().finite();
+const effectiveDateTime = z.string().datetime({ offset: true });
+
+const scalarVitalDefinitions = {
+  "9279-1": "/min",
+  "8867-4": "/min",
+  "2708-6": "%",
+  "8310-5": "Cel",
+  "8302-2": "cm",
+  "29463-7": "kg",
+} as const;
+
+export type ScalarVitalCode = keyof typeof scalarVitalDefinitions;
+
+const scalarVitalSignSchema = z
+  .object({
+    code: z.enum(
+      Object.keys(scalarVitalDefinitions) as [
+        ScalarVitalCode,
+        ...ScalarVitalCode[],
+      ],
+    ),
+    unit: z.string(),
+    value: finiteNumber,
+    effectiveDateTime,
+  })
+  .strict()
+  .superRefine((value, context) => {
+    if (value.unit !== scalarVitalDefinitions[value.code]) {
+      context.addIssue({
+        code: "custom",
+        path: ["unit"],
+        message: `LOINC ${value.code} 只接受 canonical UCUM 单位 ${scalarVitalDefinitions[value.code]}。`,
+      });
+    }
+  });
+
+const bloodPressureComponentSchema = z
+  .object({
+    code: z.enum(["8480-6", "8462-4"]),
+    unit: z.literal("mm[Hg]"),
+    value: finiteNumber,
+  })
+  .strict();
+
+const bloodPressureSchema = z
+  .object({
+    code: z.literal("85354-9"),
+    effectiveDateTime,
+    components: z.array(bloodPressureComponentSchema).length(2),
+  })
+  .strict()
+  .superRefine((value, context) => {
+    const codes = value.components.map((component) => component.code);
+    if (
+      new Set(codes).size !== 2 ||
+      !codes.includes("8480-6") ||
+      !codes.includes("8462-4")
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["components"],
+        message: "血压必须同时且仅包含一项收缩压与一项舒张压。",
+      });
+    }
+  });
+
+export const vitalSignInputSchema = z.discriminatedUnion("code", [
+  scalarVitalSignSchema,
+  bloodPressureSchema,
+]);
+
+export function assertEffectiveTimeAllowed(value: string, now: Date): void {
+  const timestamp = Date.parse(value);
+  if (!Number.isFinite(timestamp) || timestamp > now.getTime() + 5 * 60_000) {
+    throw new Error("生命体征测量时间不得晚于服务端当前时间五分钟以上。");
+  }
+}
+
+const controlledCodingSchema = z
+  .object({
+    system: z.string().url().max(512),
+    code: z.string().trim().min(1).max(128),
+    display: z.string().trim().min(1).max(256).optional(),
+  })
+  .strict();
+
+const reactionSchema = z
+  .object({
+    manifestation: z.array(controlledCodingSchema).min(1).max(12),
+    description: z.string().trim().min(1).max(512).optional(),
+  })
+  .strict();
+
+export const allergyRecordInputSchema = z
+  .object({
+    coding: z.array(controlledCodingSchema).min(1).max(8),
+    type: z.enum(["allergy", "intolerance"]).optional(),
+    category: z
+      .enum(["food", "medication", "environment", "biologic"])
+      .optional(),
+    criticality: z.enum(["low", "high", "unable-to-assess"]).optional(),
+    reactions: z.array(reactionSchema).max(12).optional(),
+  })
+  .strict();
+
+export const allergyVerificationInputSchema = z
+  .object({
+    action: z.enum(["confirm", "refute", "confirm-nka"]),
+    version: z.string().trim().regex(/^\d+$/),
+    reason: z.string().trim().min(1).max(512),
+  })
+  .strict();
+
+export interface ClinicalActor {
+  id: string;
+  role: "DOCTOR" | "NURSE" | "CLINIC_ADMIN";
+  practitionerRoleReference: `PractitionerRole/${string}`;
+}
+
+export type VitalSignInput = z.infer<typeof vitalSignInputSchema>;
+export type AllergyRecordInput = z.infer<typeof allergyRecordInputSchema>;
+export type AllergyVerificationInput = z.infer<
+  typeof allergyVerificationInputSchema
+>;
+
+export interface VitalSignDto {
+  id: string;
+  version: string;
+  status: "final" | "amended" | "entered-in-error";
+  code: string;
+  effectiveDateTime: string;
+  performerReference: string;
+  value?: number;
+  unit?: string;
+  components?: Array<{
+    code: "8480-6" | "8462-4";
+    value: number;
+    unit: "mm[Hg]";
+  }>;
+}
+
+export type AllergyClinicalStatus = "active" | "inactive" | "resolved";
+export type AllergyVerificationStatus =
+  "unconfirmed" | "confirmed" | "refuted" | "entered-in-error";
+
+export interface AllergyDto {
+  id: string;
+  version: string;
+  clinicalStatus?: AllergyClinicalStatus;
+  verificationStatus: AllergyVerificationStatus;
+  code: { system: string; code: string; display?: string }[];
+  recordedDate: string;
+  recorderReference: string;
+  noKnownAllergy: boolean;
+}
+
+export interface AllergyHistoryDto {
+  establishment: "ESTABLISHED" | "NOT_ESTABLISHED";
+  items: AllergyDto[];
+}
+
+export const NO_KNOWN_ALLERGY = {
+  system: "http://snomed.info/sct",
+  code: "716186003",
+} as const;
+
+export function isNoKnownAllergyCoding(
+  coding: readonly { system?: string; code?: string }[],
+): boolean {
+  return coding.some(
+    (item) =>
+      item.system === NO_KNOWN_ALLERGY.system &&
+      item.code === NO_KNOWN_ALLERGY.code,
+  );
+}

@@ -38,6 +38,11 @@ describe("authorization action catalog", () => {
       "PATIENT_CONFIRM_EXISTING",
       "ENCOUNTER_CREATE",
       "ENCOUNTER_READ",
+      "VITAL_SIGN_READ",
+      "VITAL_SIGN_WRITE",
+      "ALLERGY_READ",
+      "ALLERGY_RECORD_UNCONFIRMED",
+      "ALLERGY_VERIFY",
       "DRUG_CATALOG_READ",
       "INVENTORY_STATUS_READ",
       "BILLING_SERVICE_ITEM_READ",
@@ -86,6 +91,16 @@ describe("authorization action catalog", () => {
     expect(authorizationActionCatalog.ENCOUNTER_READ).toEqual({
       resourceKind: "ENCOUNTER",
       allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.ALLERGY_VERIFY).toEqual({
+      resourceKind: "ALLERGY_INTOLERANCE",
+      allowedRoles: ["DOCTOR"],
+      requiredQualification: "PHYSICIAN",
+    });
+    expect(authorizationActionCatalog.VITAL_SIGN_WRITE).toEqual({
+      resourceKind: "OBSERVATION",
+      allowedRoles: ["DOCTOR", "NURSE"],
       requiredQualification: null,
     });
     expect(authorizationActionCatalog.DRUG_CATALOG_READ).toEqual({

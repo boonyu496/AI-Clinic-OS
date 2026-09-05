@@ -46,10 +46,10 @@ contract validation (when applicable)
 - Integration API：liveness/readiness、correlation ID、scope/header 验证、幂等键和未配置 fail-closed；
 - Patient confirmation：跨 tenant、跨 actor、跨 patient 回执冒用，五分钟超时、跨 Encounter 请求重放、缺失回执与绑定审计故障均在 Encounter 写入前失败关闭；
 - Encounter read access audit：GET /v1/encounters/:encounterId 读取时记录 `ENCOUNTER_SUMMARY_VIEWED`；审计仓储未配置或写入失败时返回 503 失败关闭且不向客户端泄露接诊数据；
-- ACI-0114 contract gate（尚未实施）：固定 LOINC/UCUM 全组合、非法/自由文本单位、NaN/Infinity、血压缺项、未经批准的自动换算、服务端 performer、未来时间、FHIR profile/provider 响应校验；
-- ACI-0114 permission/audit（尚未实施）：跨 tenant/clinic/patient/Encounter、无 care relationship、过期资格、CLINIC_ADMIN 无医护资格、NURSE 尝试 confirm/refute/NKA、读审计失败零泄露、write intent 失败零 Medplum 调用、outcome 失败进入 unknown/reconciliation；
-- ACI-0114 allergy safety（尚未实施）：空集合不等于 NKA、具体过敏只创建 unconfirmed、NKA 与 active 过敏冲突、NKA 被新过敏 refute、版本并发冲突、entered-in-error 约束、硬删除拒绝，以及当前范围下 `UNKNOWN/NOT_ASKED` 持久化决策未批准时保持 STOP_NO_WRITE；
-- ACI-0114 recovery（尚未实施）：相同幂等键重放、换 key 盲重试拒绝、timeout-after-success、重复/乱序 outcome、Medplum 404/409/5xx、对账收敛与手工降级；
+- ACI-0114 contract gate（部分实现候选）：固定 LOINC/UCUM 全组合、非法/自由文本单位、NaN/Infinity、血压缺项、服务端 performer、未来时间与 provider DTO 校验已有定向测试；真实 FHIR Profile 验证待 Medplum 集成环境；
+- ACI-0114 permission/audit（部分实现候选）：NURSE verify 拒绝、`PractitionerRole` 缺失拒绝、读审计失败零泄露、intent 失败零 Medplum 调用、outcome unknown 与对账已有测试；care-relationship 载体未冻结，跨 scope 的完整真实平台回归待补；
+- ACI-0114 allergy safety（部分实现候选）：空集合返回 `NOT_ESTABLISHED`、具体过敏只创建 unconfirmed、NKA 与 active 过敏冲突、version-aware verify 已覆盖；NKA 自动 refute 的原子调和、更正/entered-in-error 端点因契约 URL 和权限载体未冻结而保持 `STOP_NO_WRITE`；
+- ACI-0114 recovery（部分实现候选）：重复 key payload 冲突、timeout-after-success 标记与同一散列引用对账已有端口/仓储测试；重复/乱序 outcome 的真实 PostgreSQL 并发与 Medplum 5xx 注入待集成环境；
 - WP-MVP-04A AI Draft：synthetic-only 请求门禁、DeepSeek JSON 契约、Provider unavailable/429/timeout、无效 JSON、禁止诊断/处方/治疗/剂量字段、AI Draft 生成零 Note Draft 写入、医生拒绝、修改后审核与显式应用；
 - WP-MVP-04A Atomic Apply：同一 transaction 的 Note Draft + Application Event + AI Audit 成功提交、Note Draft 保存失败 rollback、AI Audit 写入失败 rollback、已应用 Draft 的 `AI_DRAFT_ALREADY_APPLIED` 拒绝；
 - Medplum adapter：诊所 scope、手机号脱敏、幂等标签散列、跨诊所 Encounter 拒绝；

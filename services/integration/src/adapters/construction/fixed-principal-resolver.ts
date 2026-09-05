@@ -19,7 +19,14 @@ export class FixedDevelopmentPrincipalResolver implements PrincipalResolver {
       id: this.clinicianId,
       roleAssignments: [{ role: "DOCTOR", ...scope, active: true }],
       clinicMemberships: [{ ...scope, active: true }],
-      clinicalQualifications: [{ type: "PHYSICIAN", ...scope, active: true }],
+      clinicalQualifications: [
+        {
+          type: "PHYSICIAN",
+          ...scope,
+          active: true,
+          practitionerReference: `PractitionerRole/${this.clinicianId}`,
+        },
+      ],
     };
   }
 }

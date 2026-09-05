@@ -48,6 +48,8 @@ describe("IdentityDomainPrincipalResolver", () => {
           tenantId: "synthetic-tenant-a",
           clinicId: "synthetic-clinic-a",
           active: true,
+          practitionerReference:
+            "PractitionerRole/synthetic-practitioner-role-1",
         },
       ],
     });

@@ -85,7 +85,7 @@ const snapshot: IdentityDomainSnapshot = {
       type: "PHYSICIAN",
       status: "ACTIVE",
       qualificationVersion: 1,
-      practitionerReference: "Practitioner/synthetic-1",
+      practitionerReference: "PractitionerRole/synthetic-role-1",
     },
   ],
 };
@@ -137,6 +137,7 @@ describe("createProductionPrincipalResolver", () => {
         tenantId: "tenant-a",
         clinicId: "clinic-a",
         active: true,
+        practitionerReference: "PractitionerRole/synthetic-role-1",
       },
     ]);
   });

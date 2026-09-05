@@ -35,7 +35,7 @@ Doctor Workspace 的历史读取使用 `DOCTOR_WORKSPACE_HISTORY_VIEWED`。该�
 
 患者人工确认使用两个 append-only 事件：`PATIENT_CONFIRMATION_RECORDED` 与 `PATIENT_CONFIRMATION_BOUND_TO_ENCOUNTER_REQUEST`。二者记录 actor、role、tenant、clinic、patient、confirmation、correlation ID 与引用哈希；不记录姓名、电话、搜索条件、FHIR JSON、病历正文或原始幂等键。绑定审计失败时必须在 Medplum Encounter 写入前失败关闭。
 
-ACI-0114 候选事件为 `VITAL_SIGNS_VIEWED`、`VITAL_SIGN_WRITE_INTENT`、`VITAL_SIGN_RECORDED`、`VITAL_SIGN_CORRECTED`、`ALLERGY_HISTORY_VIEWED`、`ALLERGY_WRITE_INTENT`、`ALLERGY_RECORDED_UNCONFIRMED`、`ALLERGY_VERIFIED`、`ALLERGY_REFUTED`、`ALLERGY_NKA_CONFIRMED`、`ALLERGY_CORRECTED` 与 `CLINICAL_WRITE_RECONCILED`。本段状态为 `PROPOSED / STOP_NO_WRITE`，须与 [ADR-008](./adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md) 一并批准。
+ACI-0114 事件为 `VITAL_SIGNS_VIEWED`、`VITAL_SIGN_WRITE_INTENT`、`VITAL_SIGN_RECORDED`、`VITAL_SIGN_CORRECTED`、`ALLERGY_HISTORY_VIEWED`、`ALLERGY_WRITE_INTENT`、`ALLERGY_RECORDED_UNCONFIRMED`、`ALLERGY_VERIFIED`、`ALLERGY_REFUTED`、`ALLERGY_NKA_CONFIRMED`、`ALLERGY_CORRECTED` 与 `CLINICAL_WRITE_RECONCILED`。本段与 [ADR-008](./adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md) 已获批准；当前部分实现候选使用迁移 `0009` 的 `clinical_access_audit_event`、`clinical_write_intent` 与 append-only `clinical_write_audit_event`，不保存临床正文。
 
 读取事件必须在返回患者数据前成功写入。写入必须先持久化 durable intent/outbox，再调用 Medplum，最后追加 outcome；intent 失败时不得调用 Medplum。timeout-after-success 或 outcome 失败时记录可恢复状态并返回 `CLINICAL_WRITE_OUTCOME_UNKNOWN`，由同一幂等引用对账，不能把不确定结果伪装成失败后重新创建。
 

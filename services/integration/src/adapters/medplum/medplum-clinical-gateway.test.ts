@@ -1,5 +1,10 @@
 import { OperationOutcomeError, notFound } from "@medplum/core";
-import type { Encounter, Patient } from "@medplum/fhirtypes";
+import type {
+  AllergyIntolerance,
+  Encounter,
+  Observation,
+  Patient,
+} from "@medplum/fhirtypes";
 import { describe, expect, it } from "vitest";
 import type { AppError } from "../../errors.js";
 import {
@@ -10,6 +15,8 @@ import {
 
 type IdentifiedPatient = Patient & { id: string };
 type IdentifiedEncounter = Encounter & { id: string };
+type IdentifiedObservation = Observation & { id: string };
+type IdentifiedAllergy = AllergyIntolerance & { id: string };
 
 class FakeTransport implements MedplumTransport {
   patients: IdentifiedPatient[] = [];
@@ -32,6 +39,23 @@ class FakeTransport implements MedplumTransport {
     status: "in-progress",
     subject: { reference: "Patient/patient-1" },
   };
+  observations: IdentifiedObservation[] = [];
+  allergies: IdentifiedAllergy[] = [];
+  observationToRead: IdentifiedObservation = {
+    resourceType: "Observation",
+    id: "observation-1",
+    status: "final",
+    code: {},
+  };
+  allergyToRead: IdentifiedAllergy = {
+    resourceType: "AllergyIntolerance",
+    id: "allergy-1",
+    patient: { reference: "Patient/patient-1" },
+  };
+  createdObservation: Observation | undefined;
+  createdAllergy: AllergyIntolerance | undefined;
+  updatedAllergy: IdentifiedAllergy | undefined;
+  updateVersion: string | undefined;
 
   async checkReady(): Promise<void> {}
 
@@ -79,6 +103,56 @@ class FakeTransport implements MedplumTransport {
     this.createdEncounter = encounter;
     this.encounterCreateQuery = query;
     return { ...encounter, id: "encounter-created" };
+  }
+
+  async searchObservations(): Promise<IdentifiedObservation[]> {
+    return this.observations;
+  }
+
+  async readObservation(): Promise<IdentifiedObservation> {
+    return this.observationToRead;
+  }
+
+  async conditionalCreateObservation(
+    observation: Observation,
+  ): Promise<IdentifiedObservation> {
+    this.createdObservation = observation;
+    return {
+      ...observation,
+      id: "observation-created",
+      meta: { ...observation.meta, versionId: "1" },
+    };
+  }
+
+  async searchAllergies(): Promise<IdentifiedAllergy[]> {
+    return this.allergies;
+  }
+
+  async readAllergy(): Promise<IdentifiedAllergy> {
+    return this.allergyToRead;
+  }
+
+  async conditionalCreateAllergy(
+    allergy: AllergyIntolerance,
+  ): Promise<IdentifiedAllergy> {
+    this.createdAllergy = allergy;
+    return {
+      ...allergy,
+      id: "allergy-created",
+      meta: { ...allergy.meta, versionId: "1" },
+    };
+  }
+
+  async updateAllergy(
+    allergy: IdentifiedAllergy,
+    version: string,
+  ): Promise<IdentifiedAllergy> {
+    this.updatedAllergy = allergy;
+    this.updateVersion = version;
+    return {
+      ...allergy,
+      meta: { ...allergy.meta, versionId: String(Number(version) + 1) },
+    };
   }
 }
 
@@ -498,6 +572,172 @@ describe("Medplum clinical gateway", () => {
     ).rejects.toMatchObject<AppError>({
       code: "CLINICAL_PLATFORM_ERROR",
       statusCode: 502,
+    });
+  });
+
+  it("maps a canonical vital sign with server-derived performer", async () => {
+    const transport = new FakeTransport();
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    const item = await gateway.createVitalSign({
+      context,
+      patientId: "patient-1",
+      encounterId: "encounter-1",
+      actor: {
+        id: "doctor-1",
+        role: "DOCTOR",
+        practitionerRoleReference: "PractitionerRole/role-1",
+      },
+      vitalSign: {
+        code: "8310-5",
+        unit: "Cel",
+        value: 37.2,
+        effectiveDateTime: new Date().toISOString(),
+      },
+      idempotencyReference: "a".repeat(64),
+    });
+    expect(item).toMatchObject({
+      id: "observation-created",
+      code: "8310-5",
+      unit: "Cel",
+      value: 37.2,
+      performerReference: "PractitionerRole/role-1",
+    });
+    expect(transport.createdObservation).toMatchObject({
+      status: "final",
+      subject: { reference: "Patient/patient-1" },
+      encounter: { reference: "Encounter/encounter-1" },
+      performer: [{ reference: "PractitionerRole/role-1" }],
+      valueQuantity: {
+        system: "http://unitsofmeasure.org",
+        code: "Cel",
+        unit: "Cel",
+        value: 37.2,
+      },
+    });
+  });
+
+  it("rejects a provider response that changes the patient binding", async () => {
+    const transport = new FakeTransport();
+    transport.conditionalCreateObservation = async (observation) => ({
+      ...observation,
+      id: "observation-wrong-patient",
+      meta: { ...observation.meta, versionId: "1" },
+      subject: { reference: "Patient/patient-other" },
+    });
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    await expect(
+      gateway.createVitalSign({
+        context,
+        patientId: "patient-1",
+        encounterId: "encounter-1",
+        actor: {
+          id: "doctor-1",
+          role: "DOCTOR",
+          practitionerRoleReference: "PractitionerRole/role-1",
+        },
+        vitalSign: {
+          code: "8867-4",
+          unit: "/min",
+          value: 72,
+          effectiveDateTime: new Date().toISOString(),
+        },
+        idempotencyReference: "f".repeat(64),
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 502,
+      code: "CLINICAL_PLATFORM_INVALID_RESPONSE",
+    });
+  });
+
+  it("always creates allergy facts as unconfirmed with a server recorder", async () => {
+    const transport = new FakeTransport();
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    const item = await gateway.createAllergy({
+      context,
+      patientId: "patient-1",
+      actor: {
+        id: "nurse-1",
+        role: "NURSE",
+        practitionerRoleReference: "PractitionerRole/nurse-role-1",
+      },
+      allergy: {
+        coding: [{ system: "http://snomed.info/sct", code: "227493005" }],
+      },
+      idempotencyReference: "b".repeat(64),
+    });
+    expect(item).toMatchObject({
+      verificationStatus: "unconfirmed",
+      recorderReference: "PractitionerRole/nurse-role-1",
+      noKnownAllergy: false,
+    });
+    expect(transport.createdAllergy).toMatchObject({
+      verificationStatus: {
+        coding: [expect.objectContaining({ code: "unconfirmed" })],
+      },
+      recorder: { reference: "PractitionerRole/nurse-role-1" },
+    });
+  });
+
+  it("performs allergy verification as a version-aware update", async () => {
+    const transport = new FakeTransport();
+    transport.allergyToRead = {
+      resourceType: "AllergyIntolerance",
+      id: "allergy-1",
+      meta: {
+        versionId: "4",
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+      patient: { reference: "Patient/patient-1" },
+      clinicalStatus: {
+        coding: [
+          {
+            system:
+              "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+            code: "active",
+          },
+        ],
+      },
+      verificationStatus: {
+        coding: [
+          {
+            system:
+              "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+            code: "unconfirmed",
+          },
+        ],
+      },
+      code: {
+        coding: [{ system: "http://snomed.info/sct", code: "227493005" }],
+      },
+      recordedDate: "2026-09-05T10:00:00.000Z",
+      recorder: { reference: "PractitionerRole/role-1" },
+    };
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    const item = await gateway.verifyAllergy({
+      context,
+      patientId: "patient-1",
+      allergyId: "allergy-1",
+      actor: {
+        id: "doctor-1",
+        role: "DOCTOR",
+        practitionerRoleReference: "PractitionerRole/role-1",
+      },
+      verification: {
+        action: "confirm",
+        version: "4",
+        reason: "医生核实",
+      },
+      idempotencyReference: "c".repeat(64),
+    });
+    expect(transport.updateVersion).toBe("4");
+    expect(item).toMatchObject({
+      version: "5",
+      verificationStatus: "confirmed",
     });
   });
 });
