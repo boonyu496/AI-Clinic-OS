@@ -165,7 +165,9 @@ describe("ACI-0114 clinical record contract", () => {
         effectiveDateTime: "2026-09-05T10:00:00.000Z",
       },
     };
-    expect(vitalSignCorrectionInputSchema.safeParse(validAmend).success).toBe(true);
+    expect(vitalSignCorrectionInputSchema.safeParse(validAmend).success).toBe(
+      true,
+    );
 
     const validEnteredInError = {
       action: "ENTERED_IN_ERROR",
@@ -193,7 +195,9 @@ describe("ACI-0114 clinical record contract", () => {
         coding: [{ system: "http://snomed.info/sct", code: "227493005" }],
       },
     };
-    expect(allergyCorrectionInputSchema.safeParse(validAmend).success).toBe(true);
+    expect(allergyCorrectionInputSchema.safeParse(validAmend).success).toBe(
+      true,
+    );
 
     const amendWithNka = {
       action: "AMEND",
@@ -202,14 +206,16 @@ describe("ACI-0114 clinical record contract", () => {
         coding: [{ system: "http://snomed.info/sct", code: "716186003" }],
       },
     };
-    expect(allergyCorrectionInputSchema.safeParse(amendWithNka).success).toBe(false);
+    expect(allergyCorrectionInputSchema.safeParse(amendWithNka).success).toBe(
+      false,
+    );
 
     const validEnteredInError = {
       action: "ENTERED_IN_ERROR",
       reasonCode: "DUPLICATE_RECORD",
     };
-    expect(allergyCorrectionInputSchema.safeParse(validEnteredInError).success).toBe(
-      true,
-    );
+    expect(
+      allergyCorrectionInputSchema.safeParse(validEnteredInError).success,
+    ).toBe(true);
   });
 });

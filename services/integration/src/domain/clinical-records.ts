@@ -221,11 +221,13 @@ export const allergyCorrectionInputSchema = z.discriminatedUnion("action", [
 
 export function parseIfMatchWeakEtag(etag: string | undefined): string {
   if (!etag) {
-    throw new Error("必须携带 If-Match: W/\"<versionId>\" 请求头。");
+    throw new Error('必须携带 If-Match: W/"<versionId>" 请求头。');
   }
   const match = /^W\/"([A-Za-z0-9.-]{1,64})"$/.exec(etag.trim());
   if (!match || !match[1]) {
-    throw new Error("If-Match 请求头必须是格式为 W/\"<versionId>\" 的单一弱 ETag。");
+    throw new Error(
+      'If-Match 请求头必须是格式为 W/"<versionId>" 的单一弱 ETag。',
+    );
   }
   return match[1];
 }

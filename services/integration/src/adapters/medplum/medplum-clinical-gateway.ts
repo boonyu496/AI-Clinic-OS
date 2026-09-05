@@ -1499,8 +1499,15 @@ export class MedplumClinicalGateway
       };
     } else {
       const replacement = input.correction.replacement;
+      const {
+        type: _currentType,
+        category: _currentCategory,
+        criticality: _currentCriticality,
+        reaction: _currentReaction,
+        ...restCurrent
+      } = current;
       updated = {
-        ...current,
+        ...restCurrent,
         meta: {
           ...current.meta,
           tag: [
@@ -1509,14 +1516,6 @@ export class MedplumClinicalGateway
               system: REQUEST_TAG_SYSTEM,
               code: input.idempotencyReference,
             },
-          ],
-        },
-        clinicalStatus: {
-          coding: [{ system: ALLERGY_CLINICAL_STATUS_SYSTEM, code: "active" }],
-        },
-        verificationStatus: {
-          coding: [
-            { system: ALLERGY_VERIFICATION_STATUS_SYSTEM, code: "unconfirmed" },
           ],
         },
         code: {
@@ -1528,7 +1527,9 @@ export class MedplumClinicalGateway
         },
         ...(replacement.type ? { type: replacement.type } : {}),
         ...(replacement.category ? { category: [replacement.category] } : {}),
-        ...(replacement.criticality ? { criticality: replacement.criticality } : {}),
+        ...(replacement.criticality
+          ? { criticality: replacement.criticality }
+          : {}),
         ...(replacement.reactions
           ? {
               reaction: replacement.reactions.map((reaction) => ({

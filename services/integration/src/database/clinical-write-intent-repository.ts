@@ -192,10 +192,13 @@ export class PostgresClinicalWriteIntentRepository implements ClinicalWriteInten
     await this.database.transaction(async (transaction) => {
       const scope = await this.lockIntent(transaction, input.intentId);
       if (scope.status === "SUCCEEDED") return;
-      const previousVersion = input.previousVersion ?? scope.previous_version ?? null;
-      const previousResourceHash = input.previousResourceHash ?? scope.previous_resource_hash ?? null;
+      const previousVersion =
+        input.previousVersion ?? scope.previous_version ?? null;
+      const previousResourceHash =
+        input.previousResourceHash ?? scope.previous_resource_hash ?? null;
       const reasonCode = input.reasonCode ?? scope.reason_code ?? null;
-      const reasonTextHash = input.reasonTextHash ?? scope.reason_text_hash ?? null;
+      const reasonTextHash =
+        input.reasonTextHash ?? scope.reason_text_hash ?? null;
 
       await transaction.query(
         `INSERT INTO clinical_write_audit_event (

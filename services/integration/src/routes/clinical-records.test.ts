@@ -59,7 +59,9 @@ function gateway(): ClinicalRecordGateway {
     }),
     createAllergy: vi.fn().mockResolvedValue({ id: "allergy-1", version: "1" }),
     verifyAllergy: vi.fn().mockResolvedValue({ id: "allergy-1", version: "2" }),
-    correctAllergy: vi.fn().mockResolvedValue({ id: "allergy-1", version: "2" }),
+    correctAllergy: vi
+      .fn()
+      .mockResolvedValue({ id: "allergy-1", version: "2" }),
     findVitalSignByIdempotencyReference: vi.fn(),
     findAllergyByIdempotencyReference: vi.fn(),
   } as ClinicalRecordGateway;
@@ -172,7 +174,8 @@ describe("ACI-0114 clinical record routes", () => {
 
   it("enforces X-Care-Encounter-Id header on GET vital-signs and allergies", async () => {
     const app = buildWith(principal("DOCTOR", "PHYSICIAN"));
-    const { "x-care-encounter-id": _, ...headersWithoutCareEncounter } = headers;
+    const { "x-care-encounter-id": _, ...headersWithoutCareEncounter } =
+      headers;
 
     const res1 = await app.inject({
       method: "GET",
@@ -247,7 +250,10 @@ describe("ACI-0114 clinical record routes", () => {
       },
     });
     expect(resValid.statusCode).toBe(200);
-    expect(resValid.json().data.item).toMatchObject({ id: "obs-1", version: "2" });
+    expect(resValid.json().data.item).toMatchObject({
+      id: "obs-1",
+      version: "2",
+    });
 
     await app.close();
   });
@@ -277,7 +283,9 @@ describe("ACI-0114 clinical record routes", () => {
       },
     });
     expect(resNurseDenied.statusCode).toBe(403);
-    expect(resNurseDenied.json().error.code).toBe("CLINICAL_INSUFFICIENT_QUALIFICATION");
+    expect(resNurseDenied.json().error.code).toBe(
+      "CLINICAL_INSUFFICIENT_QUALIFICATION",
+    );
     await nurseApp.close();
 
     // Doctor CAN correct confirmed allergy -> 200
@@ -303,7 +311,10 @@ describe("ACI-0114 clinical record routes", () => {
       },
     });
     expect(resDoctorAllowed.statusCode).toBe(200);
-    expect(resDoctorAllowed.json().data.item).toMatchObject({ id: "allergy-1", version: "2" });
+    expect(resDoctorAllowed.json().data.item).toMatchObject({
+      id: "allergy-1",
+      version: "2",
+    });
     await doctorApp.close();
   });
 });

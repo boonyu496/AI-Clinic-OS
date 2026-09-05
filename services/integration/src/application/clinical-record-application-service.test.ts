@@ -26,7 +26,9 @@ function gateway(
     readAllergy: vi.fn(),
     createAllergy: vi.fn().mockResolvedValue({ id: "allergy-1", version: "1" }),
     verifyAllergy: vi.fn().mockResolvedValue({ id: "allergy-1", version: "2" }),
-    correctAllergy: vi.fn().mockResolvedValue({ id: "allergy-1", version: "2" }),
+    correctAllergy: vi
+      .fn()
+      .mockResolvedValue({ id: "allergy-1", version: "2" }),
     findVitalSignByIdempotencyReference: vi.fn(),
     findAllergyByIdempotencyReference: vi.fn(),
     ...overrides,
@@ -428,7 +430,14 @@ describe("ClinicalRecordApplicationService", () => {
         }),
         correctVitalSign: vi
           .fn()
-          .mockRejectedValue(new AppError(504, "CLINICAL_PLATFORM_ERROR", "Gateway timeout", true)),
+          .mockRejectedValue(
+            new AppError(
+              504,
+              "CLINICAL_PLATFORM_ERROR",
+              "Gateway timeout",
+              true,
+            ),
+          ),
       }),
       accessAuditRepository: { recordRead: vi.fn() },
       writeIntentRepository: intentRepository({ markOutcomeUnknown }),
@@ -536,7 +545,9 @@ describe("ClinicalRecordApplicationService", () => {
           recorderReference: "PractitionerRole/original-1",
           recordedDate: "2026-09-05T09:00:00.000Z",
         }),
-        correctAllergy: vi.fn().mockResolvedValue({ id: "allergy-2", version: "2" }),
+        correctAllergy: vi
+          .fn()
+          .mockResolvedValue({ id: "allergy-2", version: "2" }),
       }),
       accessAuditRepository: { recordRead: vi.fn() },
       writeIntentRepository: intentRepository(),

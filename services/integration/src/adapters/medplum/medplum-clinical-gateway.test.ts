@@ -1114,4 +1114,125 @@ describe("Medplum clinical gateway", () => {
       code: "CLINICAL_VERSION_CONFLICT",
     });
   });
+
+  it("corrects allergy preserving existing clinicalStatus and verificationStatus on AMEND (ADR-008 addendum 01 section 3.3)", async () => {
+    const transport = new FakeTransport();
+    transport.patientToRead = {
+      resourceType: "Patient",
+      id: "patient-1",
+      meta: {
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+    };
+    transport.encounterToRead = {
+      resourceType: "Encounter",
+      id: "encounter-1",
+      status: "in-progress",
+      subject: { reference: "Patient/patient-1" },
+      meta: {
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+    };
+    transport.allergyToRead = {
+      resourceType: "AllergyIntolerance",
+      id: "allergy-1",
+      meta: {
+        versionId: "1",
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+      patient: { reference: "Patient/patient-1" },
+      clinicalStatus: {
+        coding: [
+          {
+            system:
+              "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+            code: "active",
+          },
+        ],
+      },
+      verificationStatus: {
+        coding: [
+          {
+            system:
+              "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+            code: "confirmed",
+          },
+        ],
+      },
+      code: {
+        coding: [{ system: "http://snomed.info/sct", code: "227493005" }],
+      },
+      recorder: { reference: "PractitionerRole/original-doctor" },
+      recordedDate: "2026-09-05T09:00:00.000Z",
+      note: [{ text: "原始记录备注" }],
+    };
+
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+
+    const result = await gateway.correctAllergy({
+      context,
+      patientId: "patient-1",
+      allergyId: "allergy-1",
+      careEncounterId: "encounter-1",
+      actor: {
+        id: "doctor-1",
+        role: "DOCTOR",
+        practitionerRoleReference: "PractitionerRole/correcting-doctor",
+      },
+      expectedVersion: "1",
+      idempotencyReference: "e".repeat(64),
+      correction: {
+        action: "AMEND",
+        reasonCode: "PATIENT_CLARIFICATION",
+        reasonText: "患者澄清具体物质为花生",
+        replacement: {
+          coding: [
+            {
+              system: "http://snomed.info/sct",
+              code: "91935009",
+              display: "Peanut",
+            },
+          ],
+          category: "food",
+          criticality: "high",
+        },
+      },
+    });
+
+    expect(result.verificationStatus).toBe("confirmed");
+    expect(result.clinicalStatus).toBe("active");
+    expect(result.recorderReference).toBe("PractitionerRole/original-doctor");
+    expect(
+      transport.updatedAllergy?.verificationStatus?.coding?.[0]?.code,
+    ).toBe("confirmed");
+    expect(transport.updatedAllergy?.clinicalStatus?.coding?.[0]?.code).toBe(
+      "active",
+    );
+    expect(transport.updatedAllergy?.recorder?.reference).toBe(
+      "PractitionerRole/original-doctor",
+    );
+    expect(transport.updatedAllergy?.recordedDate).toBe(
+      "2026-09-05T09:00:00.000Z",
+    );
+    expect(transport.updatedAllergy?.code?.coding?.[0]?.code).toBe("91935009");
+    expect(transport.updatedAllergy?.note).toEqual([
+      { text: "原始记录备注" },
+      { text: "PATIENT_CLARIFICATION: 患者澄清具体物质为花生" },
+    ]);
+  });
 });
