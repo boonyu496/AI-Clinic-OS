@@ -9,14 +9,15 @@
 
 ## Decision Portfolio
 
-| ADR                                                              | 决策主题                                 | 现有事实来源                                                                   | 状态                               | 要求的决策人                         |
-| ---------------------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------- | ------------------------------------ |
-| [ADR-001](./ADR-001-DATA-OWNERSHIP.md)                           | Data Ownership                           | `docs/01-*`、`docs/02-*`、`AGENTS.md`                                          | `Proposed`                         | 项目所有者 + 数据/临床治理责任人     |
-| [ADR-002](./ADR-002-TENANT-CLINIC-BOUNDARY.md)                   | Tenant / Clinic Boundary                 | `AGENTS.md`、`docs/02-*`、`docs/09-*`                                          | `Proposed`                         | 项目所有者 + 安全/权限责任人         |
-| [ADR-003](./ADR-003-MEDPLUM-FHIR-RESPONSIBILITY.md)              | Medplum/FHIR Responsibility              | `docs/01-*`、`docs/02-*`、`docs/03-*`                                          | `Proposed`                         | 项目所有者 + 临床数据责任人          |
-| [ADR-004](./ADR-004-ERPNEXT-MARLEY-RESPONSIBILITY.md)            | ERPNext / Marley Responsibility          | `docs/01-*`、`docs/02-*`、`docs/04-*`                                          | `Proposed`                         | 项目所有者 + 经营数据责任人          |
-| [ADR-005](./ADR-005-INTEGRATION-BOUNDARY.md)                     | Integration Boundary                     | `docs/01-*`、`docs/05-*`、`AGENTS.md`                                          | `Proposed`                         | 项目所有者 + 安全/集成责任人         |
-| [ADR-006](./ADR-006-WP-MVP-01A-LOCAL-DRUG-CATALOG-READ-MODEL.md) | WP-MVP-01A Local Drug Catalog Read Model | `WP-MVP-01-Drug-Management-Architecture-Decision.md`、`docs/02-*`、`AGENTS.md` | `Accepted — WP-MVP-01A scope only` | 项目所有者（已通过本工作包实施指令） |
+| ADR                                                              | 决策主题                                 | 现有事实来源                                                                   | 状态                                              | 要求的决策人                                                     |
+| ---------------------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------- | ---------------------------------------------------------------- |
+| [ADR-001](./ADR-001-DATA-OWNERSHIP.md)                           | Data Ownership                           | `docs/01-*`、`docs/02-*`、`AGENTS.md`                                          | `Proposed`                                        | 项目所有者 + 数据/临床治理责任人                                 |
+| [ADR-002](./ADR-002-TENANT-CLINIC-BOUNDARY.md)                   | Tenant / Clinic Boundary                 | `AGENTS.md`、`docs/02-*`、`docs/09-*`                                          | `Proposed`                                        | 项目所有者 + 安全/权限责任人                                     |
+| [ADR-003](./ADR-003-MEDPLUM-FHIR-RESPONSIBILITY.md)              | Medplum/FHIR Responsibility              | `docs/01-*`、`docs/02-*`、`docs/03-*`                                          | `Proposed`                                        | 项目所有者 + 临床数据责任人                                      |
+| [ADR-004](./ADR-004-ERPNEXT-MARLEY-RESPONSIBILITY.md)            | ERPNext / Marley Responsibility          | `docs/01-*`、`docs/02-*`、`docs/04-*`                                          | `Proposed`                                        | 项目所有者 + 经营数据责任人                                      |
+| [ADR-005](./ADR-005-INTEGRATION-BOUNDARY.md)                     | Integration Boundary                     | `docs/01-*`、`docs/05-*`、`AGENTS.md`                                          | `Proposed`                                        | 项目所有者 + 安全/集成责任人                                     |
+| [ADR-006](./ADR-006-WP-MVP-01A-LOCAL-DRUG-CATALOG-READ-MODEL.md) | WP-MVP-01A Local Drug Catalog Read Model | `WP-MVP-01-Drug-Management-Architecture-Decision.md`、`docs/02-*`、`AGENTS.md` | `Accepted — WP-MVP-01A scope only`                | 项目所有者（已通过本工作包实施指令）                             |
+| [ADR-007](./ADR-007-SERVER-SIDE-PATIENT-CONFIRMATION-RECEIPT.md) | Server-side Patient Confirmation Receipt | `AGENTS.md`、`docs/02-*`、`docs/09-*`、ACI-0133 独立复审                       | `Accepted — ACI-0112 development/test scope only` | 项目所有者（已通过 ACI-0112 实施指令）；候选仍需其他 AI 独立复审 |
 
 ## Acceptance Protocol
 

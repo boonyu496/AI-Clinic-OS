@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import { authorizationActionIds } from "../domain/authorization-actions.js";
 import type {
@@ -8,19 +9,23 @@ import type {
 import {
   idempotencyKeySchema,
   minimalPatientSchema,
+  patientConfirmationParamsSchema,
   patientSearchSchema,
   requestContextSchema,
-  startEncounterSchema,
 } from "../domain/patient.js";
 import { AppError } from "../errors.js";
 import type { AuthorizationService } from "../ports/authorization-service.js";
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
+import type { PatientConfirmationAuditRepository } from "../ports/patient-confirmation-audit-repository.js";
+import type { PatientConfirmationGate } from "../ports/patient-confirmation-gate.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
 
 export interface PatientRouteOptions {
   clinicalGateway?: ClinicalGateway;
   principalResolver?: PrincipalResolver;
   authorizationService?: AuthorizationService;
+  patientConfirmationGate?: PatientConfirmationGate;
+  patientConfirmationAuditRepository?: PatientConfirmationAuditRepository;
 }
 
 function firstHeader(value: string | string[] | undefined): string | undefined {
@@ -74,6 +79,27 @@ function requireAllowed(
   }
 }
 
+function auditActorRole(
+  principal: AuthenticatedPrincipal,
+  context: ResourceScope,
+) {
+  const assignment = principal.roleAssignments.find(
+    (item) =>
+      item.active &&
+      item.tenantId === context.tenantId &&
+      item.clinicId === context.clinicId,
+  );
+  if (!assignment) {
+    throw new AppError(
+      403,
+      "CLINICAL_ACCESS_FORBIDDEN",
+      "无权执行当前患者流程操作。",
+      false,
+    );
+  }
+  return assignment.role;
+}
+
 function resolveAuthorizedDependencies(
   request: FastifyRequest,
   options: PatientRouteOptions,
@@ -97,6 +123,33 @@ function resolveAuthorizedDependencies(
   );
 
   return { context, gateway, principalResolver, authorizationService, action };
+}
+
+function resolveConfirmationDependencies(options: PatientRouteOptions) {
+  return {
+    patientConfirmationGate: requireConfigured(
+      options.patientConfirmationGate,
+      "PATIENT_CONFIRMATION_GATE_UNCONFIGURED",
+      "患者确认门禁尚未配置，系统不会创建接诊。",
+    ),
+    patientConfirmationAuditRepository: requireConfigured(
+      options.patientConfirmationAuditRepository,
+      "PATIENT_CONFIRMATION_AUDIT_UNCONFIGURED",
+      "患者确认审计尚未配置，系统不会创建接诊。",
+    ),
+  };
+}
+
+async function requireAuditWrite(
+  operation: () => Promise<void>,
+  code: string,
+  message: string,
+): Promise<void> {
+  try {
+    await operation();
+  } catch (error) {
+    throw new AppError(503, code, message, true, { cause: error });
+  }
 }
 
 export function registerPatientRoutes(
@@ -131,6 +184,59 @@ export function registerPatientRoutes(
     };
   });
 
+  app.post("/v1/patients/:patientId/confirm", async (request) => {
+    const dependencies = resolveAuthorizedDependencies(
+      request,
+      options,
+      authorizationActionIds.PATIENT_CONFIRM_EXISTING,
+    );
+    const principal = await dependencies.principalResolver.resolve(request);
+    requireAllowed(
+      dependencies.authorizationService,
+      principal,
+      dependencies.action,
+      dependencies.context,
+    );
+    const confirmationDependencies = resolveConfirmationDependencies(options);
+    const { patientId } = patientConfirmationParamsSchema.parse(request.params);
+    const confirmationKey = idempotencyKey(request);
+    const confirmationId = randomUUID();
+
+    await dependencies.gateway.getPatientCandidate(
+      dependencies.context,
+      patientId,
+    );
+
+    const confirmation =
+      await confirmationDependencies.patientConfirmationGate.issue({
+        context: dependencies.context,
+        patientId,
+        actorId: principal.id,
+        idempotencyKey: confirmationKey,
+        confirmationId,
+      });
+    await requireAuditWrite(
+      () =>
+        confirmationDependencies.patientConfirmationAuditRepository.recordConfirmation(
+          {
+            context: dependencies.context,
+            patientId,
+            actorId: principal.id,
+            actorRole: auditActorRole(principal, dependencies.context),
+            confirmationId: confirmation.id,
+            correlationId: request.id,
+          },
+        ),
+      "PATIENT_CONFIRMATION_AUDIT_FAILED",
+      "患者确认审计暂时不可用，未返回确认回执。",
+    );
+
+    return {
+      data: { confirmation },
+      correlationId: request.id,
+    };
+  });
+
   app.post("/v1/patients", async (request) => {
     const dependencies = resolveAuthorizedDependencies(
       request,
@@ -153,32 +259,6 @@ export function registerPatientRoutes(
 
     return {
       data: { patient },
-      correlationId: request.id,
-    };
-  });
-
-  app.post("/v1/encounters", async (request) => {
-    const dependencies = resolveAuthorizedDependencies(
-      request,
-      options,
-      authorizationActionIds.ENCOUNTER_CREATE,
-    );
-    const principal = await dependencies.principalResolver.resolve(request);
-    requireAllowed(
-      dependencies.authorizationService,
-      principal,
-      dependencies.action,
-      dependencies.context,
-    );
-    const input = startEncounterSchema.parse(request.body);
-    const encounter = await dependencies.gateway.startEncounter(
-      dependencies.context,
-      input.patientId,
-      idempotencyKey(request),
-    );
-
-    return {
-      data: { encounter },
       correlationId: request.id,
     };
   });

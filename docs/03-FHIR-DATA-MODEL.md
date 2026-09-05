@@ -21,7 +21,9 @@
 
 最小 Patient 输入：姓名必填；手机号、性别、出生日期/年龄推荐。搜索结果返回脱敏候选和可解释的匹配字段，不返回“自动确认”。
 
-确认既有患者或创建新患者后，创建 `Encounter(status=in-progress)` 并进入 Doctor Workspace。Appointment reference 可选。
+确认既有患者或创建新患者后，员工必须通过服务端确认端点取得短生命周期 receipt；创建 `Encounter(status=in-progress)` 时必须提交该 receipt。服务端将 receipt 绑定到 tenant、clinic、可信 actor、Patient 与单一 Encounter 幂等请求，校验和绑定审计都在 Medplum 写 Encounter 前完成。Appointment reference 可选。
+
+receipt 是 Integration 的短期工作流门禁，不写入 FHIR Patient，也不构成新的患者身份或临床事实。当前进程内实现仅用于 development/test 建设验证；真实 Medplum 生产运行所需的持久化、撤销与恢复语义尚未验证。
 
 当前实现给 Patient 与 Encounter 写入两个 `meta.tag`：
 

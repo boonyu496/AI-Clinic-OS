@@ -35,7 +35,9 @@ describe("authorization action catalog", () => {
       "AI_DRAFT_APPLY_TO_NOTE",
       "PATIENT_SEARCH",
       "PATIENT_CREATE",
+      "PATIENT_CONFIRM_EXISTING",
       "ENCOUNTER_CREATE",
+      "ENCOUNTER_READ",
       "DRUG_CATALOG_READ",
       "INVENTORY_STATUS_READ",
       "BILLING_SERVICE_ITEM_READ",
@@ -81,6 +83,11 @@ describe("authorization action catalog", () => {
       "NURSE",
       "CLINIC_ADMIN",
     ]);
+    expect(authorizationActionCatalog.ENCOUNTER_READ).toEqual({
+      resourceKind: "ENCOUNTER",
+      allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
     expect(authorizationActionCatalog.DRUG_CATALOG_READ).toEqual({
       resourceKind: "DRUG_CATALOG",
       allowedRoles: ["DOCTOR"],
@@ -180,6 +187,7 @@ describe("evaluateAuthorization", () => {
       for (const action of [
         "PATIENT_SEARCH",
         "PATIENT_CREATE",
+        "PATIENT_CONFIRM_EXISTING",
         "ENCOUNTER_CREATE",
       ] as const) {
         expect(

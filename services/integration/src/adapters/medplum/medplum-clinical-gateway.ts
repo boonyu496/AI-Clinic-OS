@@ -1,6 +1,10 @@
 import { createHash } from "node:crypto";
-import { MedplumClient } from "@medplum/core";
-import type { Encounter, Patient } from "@medplum/fhirtypes";
+import {
+  isNotFound,
+  MedplumClient,
+  OperationOutcomeError,
+} from "@medplum/core";
+import type { Encounter, OperationOutcome, Patient } from "@medplum/fhirtypes";
 import type {
   DoctorWorkspace,
   EncounterHistoryItem,
@@ -248,6 +252,45 @@ function historyTimestamp(encounter: EncounterHistoryItem): number {
   return encounter.startedAt ? Date.parse(encounter.startedAt) || 0 : 0;
 }
 
+function isMedplumNotFound(error: unknown): boolean {
+  if (error instanceof OperationOutcomeError && error.outcome) {
+    return (
+      isNotFound(error.outcome) ||
+      error.outcome.id === "not-found" ||
+      Boolean(error.outcome.issue?.some((issue) => issue.code === "not-found"))
+    );
+  }
+
+  if (typeof error === "object" && error !== null) {
+    const candidate = error as {
+      status?: unknown;
+      statusCode?: unknown;
+      response?: { status?: unknown };
+      outcome?: OperationOutcome;
+    };
+    if (
+      candidate.status === 404 ||
+      candidate.statusCode === 404 ||
+      candidate.response?.status === 404
+    ) {
+      return true;
+    }
+    if (candidate.outcome) {
+      if (
+        isNotFound(candidate.outcome) ||
+        candidate.outcome.id === "not-found" ||
+        Boolean(
+          candidate.outcome.issue?.some((issue) => issue.code === "not-found"),
+        )
+      ) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
+
 export class MedplumClinicalGateway implements ClinicalGateway {
   constructor(
     private readonly transport: MedplumTransport,
@@ -309,6 +352,86 @@ export class MedplumClinicalGateway implements ClinicalGateway {
     );
   }
 
+  private async readEncounterWithScope(
+    context: RequestContext,
+    encounterId: string,
+  ): Promise<IdentifiedEncounter> {
+    let encounter: IdentifiedEncounter;
+    try {
+      encounter = await this.fromMedplum(() =>
+        this.transport.readEncounter(encounterId),
+      );
+    } catch (error) {
+      if (
+        isMedplumNotFound(error) ||
+        (error instanceof AppError && isMedplumNotFound(error.cause))
+      ) {
+        throw new AppError(
+          404,
+          "ENCOUNTER_NOT_FOUND",
+          "未找到当前诊所范围内的接诊记录。",
+          false,
+          { cause: error },
+        );
+      }
+      throw error;
+    }
+
+    if (!hasScope(encounter, context) || !encounterPatientId(encounter)) {
+      throw new AppError(
+        404,
+        "ENCOUNTER_NOT_FOUND",
+        "未找到当前诊所范围内的接诊记录。",
+      );
+    }
+
+    return encounter;
+  }
+
+  private async readPatientWithScope(
+    context: RequestContext,
+    patientId: string,
+  ): Promise<IdentifiedPatient> {
+    let patient: IdentifiedPatient;
+    try {
+      patient = await this.fromMedplum(() =>
+        this.transport.readPatient(patientId),
+      );
+    } catch (error) {
+      if (
+        isMedplumNotFound(error) ||
+        (error instanceof AppError && isMedplumNotFound(error.cause))
+      ) {
+        throw new AppError(
+          404,
+          "PATIENT_NOT_FOUND",
+          "未找到当前诊所范围内的患者。",
+          false,
+          { cause: error },
+        );
+      }
+      throw error;
+    }
+
+    if (!hasScope(patient, context)) {
+      throw new AppError(
+        404,
+        "PATIENT_NOT_FOUND",
+        "未找到当前诊所范围内的患者。",
+      );
+    }
+
+    return patient;
+  }
+
+  async getPatientCandidate(
+    context: RequestContext,
+    patientId: string,
+  ): Promise<PatientCandidate> {
+    const patient = await this.readPatientWithScope(context, patientId);
+    return this.toCandidate(patient, []);
+  }
+
   async registerPatient(
     context: RequestContext,
     input: MinimalPatientInput,
@@ -364,16 +487,7 @@ export class MedplumClinicalGateway implements ClinicalGateway {
     patientId: string,
     idempotencyKey: string,
   ): Promise<EncounterSummary> {
-    const patient = await this.fromMedplum(() =>
-      this.transport.readPatient(patientId),
-    );
-    if (!hasScope(patient, context)) {
-      throw new AppError(
-        404,
-        "PATIENT_NOT_FOUND",
-        "未找到当前诊所范围内的患者。",
-      );
-    }
+    const patient = await this.readPatientWithScope(context, patientId);
 
     const startedAt = new Date().toISOString();
     const idempotencyCode = requestCode(
@@ -417,17 +531,7 @@ export class MedplumClinicalGateway implements ClinicalGateway {
     context: RequestContext,
     encounterId: string,
   ): Promise<EncounterSummary> {
-    const encounter = await this.fromMedplum(() =>
-      this.transport.readEncounter(encounterId),
-    );
-    if (!hasScope(encounter, context) || !encounterPatientId(encounter)) {
-      throw new AppError(
-        404,
-        "ENCOUNTER_NOT_FOUND",
-        "未找到当前诊所范围内的接诊记录。",
-      );
-    }
-
+    const encounter = await this.readEncounterWithScope(context, encounterId);
     return toEncounterSummary(encounter);
   }
 
@@ -435,29 +539,10 @@ export class MedplumClinicalGateway implements ClinicalGateway {
     context: RequestContext,
     encounterId: string,
   ): Promise<DoctorWorkspace> {
-    const encounter = await this.fromMedplum(() =>
-      this.transport.readEncounter(encounterId),
-    );
-    const patientId = encounterPatientId(encounter);
-    if (!hasScope(encounter, context) || !patientId) {
-      throw new AppError(
-        404,
-        "ENCOUNTER_NOT_FOUND",
-        "未找到当前诊所范围内的接诊记录。",
-      );
-    }
-
+    const encounter = await this.readEncounterWithScope(context, encounterId);
+    const patientId = encounterPatientId(encounter)!;
     const currentEncounter = toEncounterSummary(encounter);
-    const patient = await this.fromMedplum(() =>
-      this.transport.readPatient(patientId),
-    );
-    if (!hasScope(patient, context)) {
-      throw new AppError(
-        404,
-        "PATIENT_NOT_FOUND",
-        "未找到当前诊所范围内的患者。",
-      );
-    }
+    const patient = await this.readPatientWithScope(context, patientId);
 
     const encounters = await this.fromMedplum(() =>
       this.transport.searchEncounters({

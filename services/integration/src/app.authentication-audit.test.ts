@@ -12,6 +12,7 @@ function createGateway(): ClinicalGateway {
   return {
     checkReady: vi.fn().mockResolvedValue(undefined),
     searchPatientCandidates: vi.fn().mockResolvedValue([]),
+    getPatientCandidate: vi.fn(),
     registerPatient: vi.fn(),
     startEncounter: vi.fn(),
     getEncounter: vi.fn(),

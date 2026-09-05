@@ -44,6 +44,8 @@ contract validation (when applicable)
 
 - Doctor Web：临床平台 readiness、未配置门禁、既有 Patient 人工确认、无匹配时最小建档 + Direct Encounter；
 - Integration API：liveness/readiness、correlation ID、scope/header 验证、幂等键和未配置 fail-closed；
+- Patient confirmation：跨 tenant、跨 actor、跨 patient 回执冒用，五分钟超时、跨 Encounter 请求重放、缺失回执与绑定审计故障均在 Encounter 写入前失败关闭；
+- Encounter read access audit：GET /v1/encounters/:encounterId 读取时记录 `ENCOUNTER_SUMMARY_VIEWED`；审计仓储未配置或写入失败时返回 503 失败关闭且不向客户端泄露接诊数据；
 - WP-MVP-04A AI Draft：synthetic-only 请求门禁、DeepSeek JSON 契约、Provider unavailable/429/timeout、无效 JSON、禁止诊断/处方/治疗/剂量字段、AI Draft 生成零 Note Draft 写入、医生拒绝、修改后审核与显式应用；
 - WP-MVP-04A Atomic Apply：同一 transaction 的 Note Draft + Application Event + AI Audit 成功提交、Note Draft 保存失败 rollback、AI Audit 写入失败 rollback、已应用 Draft 的 `AI_DRAFT_ALREADY_APPLIED` 拒绝；
 - Medplum adapter：诊所 scope、手机号脱敏、幂等标签散列、跨诊所 Encounter 拒绝；

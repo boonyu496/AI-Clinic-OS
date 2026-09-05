@@ -4,6 +4,7 @@ import { createMedplumClinicalGateway } from "./adapters/medplum/medplum-clinica
 import { AiDraftApplicationService } from "./application/ai-draft-application-service.js";
 import { FixedDevelopmentPrincipalResolver } from "./adapters/construction/fixed-principal-resolver.js";
 import { ImplicitWorkspaceCapabilityScopeReader } from "./adapters/construction/implicit-workspace-capability-scope-reader.js";
+import { InMemoryPatientConfirmationGate } from "./adapters/construction/in-memory-patient-confirmation-gate.js";
 import { UnconfiguredBillingProvider } from "./adapters/construction/unconfigured-billing-provider.js";
 import { UnconfiguredClinicProfileReadPort } from "./adapters/construction/unconfigured-clinic-profile-read-port.js";
 import { buildApp } from "./app.js";
@@ -15,6 +16,8 @@ import {
 } from "./database/encounter-note-repository.js";
 import { LocalDrugCatalogProvider } from "./database/local-drug-catalog-provider.js";
 import { LocalInventoryStatusProvider } from "./database/local-inventory-status-provider.js";
+import { PostgresEncounterAccessAuditRepository } from "./database/encounter-access-audit-repository.js";
+import { PostgresPatientConfirmationAuditRepository } from "./database/patient-confirmation-audit-repository.js";
 import { PostgresWorkspaceAccessAuditRepository } from "./database/workspace-access-audit-repository.js";
 import { AuditedPrincipalResolver } from "./adapters/construction/audited-principal-resolver.js";
 import { createProductionPrincipalResolver } from "./adapters/construction/production-principal-resolver-construction.js";
@@ -46,6 +49,10 @@ const workspaceAccessAuditRepository = databaseDependencies
   ? new PostgresWorkspaceAccessAuditRepository(databaseDependencies.database)
   : undefined;
 
+const encounterAccessAuditRepository = databaseDependencies
+  ? new PostgresEncounterAccessAuditRepository(databaseDependencies.database)
+  : undefined;
+
 const constructionNoteDependencies =
   environment.DEVELOPMENT_CLINICAL_WRITES &&
   databaseDependencies &&
@@ -65,6 +72,9 @@ const constructionNoteDependencies =
           ),
           drugCatalogReader: new LocalDrugCatalogProvider(database),
           inventoryStatusReader: new LocalInventoryStatusProvider(database),
+          patientConfirmationGate: new InMemoryPatientConfirmationGate(),
+          patientConfirmationAuditRepository:
+            new PostgresPatientConfirmationAuditRepository(database),
         };
       })()
     : undefined;
@@ -146,6 +156,7 @@ const app = buildApp({
   workspaceCapabilityScopeReader: new ImplicitWorkspaceCapabilityScopeReader(),
   ...(principalResolver ? { principalResolver } : {}),
   ...(workspaceAccessAuditRepository ? { workspaceAccessAuditRepository } : {}),
+  ...(encounterAccessAuditRepository ? { encounterAccessAuditRepository } : {}),
   ...(constructionNoteDependencies
     ? {
         encounterNoteRepository:
@@ -153,6 +164,10 @@ const app = buildApp({
         drugCatalogReader: constructionNoteDependencies.drugCatalogReader,
         inventoryStatusReader:
           constructionNoteDependencies.inventoryStatusReader,
+        patientConfirmationGate:
+          constructionNoteDependencies.patientConfirmationGate,
+        patientConfirmationAuditRepository:
+          constructionNoteDependencies.patientConfirmationAuditRepository,
       }
     : {}),
   ...(aiDraftDependencies
