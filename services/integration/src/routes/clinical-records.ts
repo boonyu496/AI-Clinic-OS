@@ -92,22 +92,29 @@ function clinicalActor(
   context: ResourceScope,
   physicianRequired: boolean,
 ): ClinicalActor {
-  const assignment = principal.roleAssignments.find(
-    (item) =>
-      item.active &&
-      item.tenantId === context.tenantId &&
-      item.clinicId === context.clinicId &&
-      (item.role === "DOCTOR" || item.role === "NURSE"),
-  );
-  const qualification = principal.clinicalQualifications.find(
-    (item) =>
-      item.active &&
-      item.tenantId === context.tenantId &&
-      item.clinicId === context.clinicId &&
-      (!physicianRequired || item.type === "PHYSICIAN") &&
-      item.practitionerReference?.startsWith("PractitionerRole/"),
-  );
-  if (!assignment || !qualification?.practitionerReference) {
+  const eligible = principal.roleAssignments
+    .filter(
+      (item) =>
+        item.active &&
+        item.tenantId === context.tenantId &&
+        item.clinicId === context.clinicId &&
+        (item.role === "DOCTOR" || item.role === "NURSE") &&
+        (!physicianRequired || item.role === "DOCTOR"),
+    )
+    .map((assignment) => ({
+      assignment,
+      qualification: principal.clinicalQualifications.find(
+        (item) =>
+          item.active &&
+          item.tenantId === context.tenantId &&
+          item.clinicId === context.clinicId &&
+          item.type ===
+            (assignment.role === "DOCTOR" ? "PHYSICIAN" : "REGISTERED_NURSE") &&
+          item.practitionerReference?.startsWith("PractitionerRole/"),
+      ),
+    }))
+    .find((item) => item.qualification?.practitionerReference);
+  if (!eligible?.qualification?.practitionerReference) {
     throw new AppError(
       403,
       "PERMISSION_DENIED",
@@ -115,19 +122,11 @@ function clinicalActor(
       false,
     );
   }
-  if (physicianRequired && assignment.role !== "DOCTOR") {
-    throw new AppError(
-      403,
-      "PERMISSION_DENIED",
-      "该操作仅允许具备 PHYSICIAN 资格的医生执行。",
-      false,
-    );
-  }
   return {
     id: principal.id,
-    role: assignment.role,
-    practitionerRoleReference:
-      qualification.practitionerReference as `PractitionerRole/${string}`,
+    role: eligible.assignment.role,
+    practitionerRoleReference: eligible.qualification
+      .practitionerReference as `PractitionerRole/${string}`,
   };
 }
 

@@ -715,7 +715,7 @@ describe("Medplum clinical gateway", () => {
         coding: [{ system: "http://snomed.info/sct", code: "227493005" }],
       },
       recordedDate: "2026-09-05T10:00:00.000Z",
-      recorder: { reference: "PractitionerRole/role-1" },
+      recorder: { reference: "PractitionerRole/nurse-role-1" },
     };
     const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
     const item = await gateway.verifyAllergy({
@@ -738,6 +738,49 @@ describe("Medplum clinical gateway", () => {
     expect(item).toMatchObject({
       version: "5",
       verificationStatus: "confirmed",
+      recorderReference: "PractitionerRole/nurse-role-1",
+    });
+    expect(transport.updatedAllergy?.recorder?.reference).toBe(
+      "PractitionerRole/nurse-role-1",
+    );
+  });
+
+  it("rejects a provider vital-sign response without category or Encounter", async () => {
+    const transport = new FakeTransport();
+    transport.observations = [
+      {
+        resourceType: "Observation",
+        id: "observation-invalid",
+        meta: {
+          versionId: "1",
+          tag: [
+            {
+              system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+              code: "tenant-a:clinic-a",
+            },
+          ],
+        },
+        status: "final",
+        code: {
+          coding: [{ system: "http://loinc.org", code: "8867-4" }],
+        },
+        subject: { reference: "Patient/patient-1" },
+        effectiveDateTime: "2026-09-05T10:00:00.000Z",
+        performer: [{ reference: "PractitionerRole/role-1" }],
+        valueQuantity: {
+          system: "http://unitsofmeasure.org",
+          code: "/min",
+          unit: "/min",
+          value: 72,
+        },
+      },
+    ];
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    await expect(
+      gateway.listVitalSigns(context, "patient-1"),
+    ).rejects.toMatchObject({
+      statusCode: 502,
+      code: "CLINICAL_PLATFORM_INVALID_RESPONSE",
     });
   });
 });

@@ -27,7 +27,7 @@ describe("ClinicalWriteReconciler", () => {
     );
     await expect(
       reconciler.reconcileOutstanding("reconcile-corr-1"),
-    ).resolves.toEqual({ examined: 1, reconciled: 1 });
+    ).resolves.toEqual({ examined: 1, reconciled: 1, failed: 0 });
     expect(findVitalSignByIdempotencyReference).toHaveBeenCalledWith(
       { tenantId: "tenant-a", clinicId: "clinic-a" },
       "patient-1",
@@ -64,7 +64,45 @@ describe("ClinicalWriteReconciler", () => {
     );
     await expect(
       reconciler.reconcileOutstanding("reconcile-corr-2"),
-    ).resolves.toEqual({ examined: 1, reconciled: 0 });
+    ).resolves.toEqual({ examined: 1, reconciled: 0, failed: 0 });
     expect(recordSuccess).not.toHaveBeenCalled();
+  });
+
+  it("continues reconciling later candidates when one provider lookup fails", async () => {
+    const findVitalSignByIdempotencyReference = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("provider unavailable"))
+      .mockResolvedValueOnce({ id: "observation-2", version: "4" });
+    const recordSuccess = vi.fn().mockResolvedValue(undefined);
+    const reconciler = new ClinicalWriteReconciler(
+      { findVitalSignByIdempotencyReference } as never,
+      {
+        listOutstanding: vi.fn().mockResolvedValue([
+          {
+            intentId: "intent-failed",
+            context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+            operation: "VITAL_SIGN_RECORD",
+            patientId: "patient-1",
+            idempotencyReference: "c".repeat(64),
+          },
+          {
+            intentId: "intent-succeeded",
+            context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+            operation: "VITAL_SIGN_RECORD",
+            patientId: "patient-2",
+            idempotencyReference: "d".repeat(64),
+          },
+        ]),
+        recordSuccess,
+      } as never,
+    );
+
+    await expect(
+      reconciler.reconcileOutstanding("reconcile-corr-3"),
+    ).resolves.toEqual({ examined: 2, reconciled: 1, failed: 1 });
+    expect(recordSuccess).toHaveBeenCalledTimes(1);
+    expect(recordSuccess).toHaveBeenCalledWith(
+      expect.objectContaining({ intentId: "intent-succeeded" }),
+    );
   });
 });

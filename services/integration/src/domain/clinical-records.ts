@@ -3,6 +3,11 @@ import { z } from "zod";
 const finiteNumber = z.number().finite();
 const effectiveDateTime = z.string().datetime({ offset: true });
 
+export const NO_KNOWN_ALLERGY = {
+  system: "http://snomed.info/sct",
+  code: "716186003",
+} as const;
+
 const scalarVitalDefinitions = {
   "9279-1": "/min",
   "8867-4": "/min",
@@ -104,7 +109,21 @@ export const allergyRecordInputSchema = z
     criticality: z.enum(["low", "high", "unable-to-assess"]).optional(),
     reactions: z.array(reactionSchema).max(12).optional(),
   })
-  .strict();
+  .strict()
+  .superRefine((value, context) => {
+    const containsNoKnownAllergy = value.coding.some(
+      (coding) =>
+        coding.system === NO_KNOWN_ALLERGY.system &&
+        coding.code === NO_KNOWN_ALLERGY.code,
+    );
+    if (containsNoKnownAllergy && value.coding.length !== 1) {
+      context.addIssue({
+        code: "custom",
+        path: ["coding"],
+        message: "无已知过敏必须使用唯一的 canonical SNOMED CT 编码。",
+      });
+    }
+  });
 
 export const allergyVerificationInputSchema = z
   .object({
@@ -161,11 +180,6 @@ export interface AllergyHistoryDto {
   establishment: "ESTABLISHED" | "NOT_ESTABLISHED";
   items: AllergyDto[];
 }
-
-export const NO_KNOWN_ALLERGY = {
-  system: "http://snomed.info/sct",
-  code: "716186003",
-} as const;
 
 export function isNoKnownAllergyCoding(
   coding: readonly { system?: string; code?: string }[],

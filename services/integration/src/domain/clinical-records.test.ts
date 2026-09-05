@@ -102,6 +102,22 @@ describe("ACI-0114 clinical record contract", () => {
     ).toBe(true);
   });
 
+  it("rejects a payload that mixes canonical NKA with a concrete allergy coding", () => {
+    expect(
+      allergyRecordInputSchema.safeParse({
+        coding: [
+          { system: "http://snomed.info/sct", code: "716186003" },
+          { system: "http://snomed.info/sct", code: "227493005" },
+        ],
+      }).success,
+    ).toBe(false);
+    expect(
+      allergyRecordInputSchema.safeParse({
+        coding: [{ system: "http://snomed.info/sct", code: "716186003" }],
+      }).success,
+    ).toBe(true);
+  });
+
   it("requires a version and correction reason for verification decisions", () => {
     expect(
       allergyVerificationInputSchema.safeParse({

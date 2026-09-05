@@ -1,7 +1,9 @@
+import { randomUUID } from "node:crypto";
 import { Pool } from "pg";
 import { DeepSeekProviderAdapter } from "./adapters/deepseek/deepseek-provider-adapter.js";
 import { createMedplumClinicalGateway } from "./adapters/medplum/medplum-clinical-gateway.js";
 import { AiDraftApplicationService } from "./application/ai-draft-application-service.js";
+import { ClinicalWriteReconciler } from "./application/clinical-write-reconciler.js";
 import { FixedDevelopmentPrincipalResolver } from "./adapters/construction/fixed-principal-resolver.js";
 import { ImplicitWorkspaceCapabilityScopeReader } from "./adapters/construction/implicit-workspace-capability-scope-reader.js";
 import { InMemoryPatientConfirmationGate } from "./adapters/construction/in-memory-patient-confirmation-gate.js";
@@ -191,8 +193,60 @@ const app = buildApp({
     : {}),
 });
 
+const clinicalWriteReconciler =
+  clinicalGateway && clinicalWriteIntentRepository
+    ? new ClinicalWriteReconciler(
+        clinicalGateway,
+        clinicalWriteIntentRepository,
+      )
+    : undefined;
+let reconciliationTimer: ReturnType<typeof setInterval> | undefined;
+let reconciliationRunning = false;
+
+async function reconcileClinicalWrites(): Promise<void> {
+  if (!clinicalWriteReconciler || reconciliationRunning) return;
+  reconciliationRunning = true;
+  const correlationId = randomUUID();
+  try {
+    const result =
+      await clinicalWriteReconciler.reconcileOutstanding(correlationId);
+    if (result.reconciled > 0 || result.failed > 0) {
+      app.log[result.failed > 0 ? "warn" : "info"](
+        {
+          correlationId,
+          examined: result.examined,
+          reconciled: result.reconciled,
+          failed: result.failed,
+        },
+        "Clinical write reconciliation completed",
+      );
+    }
+  } catch {
+    app.log.error(
+      {
+        correlationId,
+        errorCode: "CLINICAL_WRITE_RECONCILIATION_FAILED",
+      },
+      "Clinical write reconciliation failed",
+    );
+  } finally {
+    reconciliationRunning = false;
+  }
+}
+
+if (clinicalWriteReconciler) {
+  app.addHook("onReady", async () => {
+    void reconcileClinicalWrites();
+    reconciliationTimer = setInterval(() => {
+      void reconcileClinicalWrites();
+    }, 30_000);
+    reconciliationTimer.unref();
+  });
+}
+
 if (databaseDependencies) {
   app.addHook("onClose", async () => {
+    if (reconciliationTimer) clearInterval(reconciliationTimer);
     await databaseDependencies.pool.end();
   });
 }

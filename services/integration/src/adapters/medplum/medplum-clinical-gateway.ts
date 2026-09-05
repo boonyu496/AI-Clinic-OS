@@ -458,11 +458,22 @@ function toVitalSignDto(observation: IdentifiedObservation): VitalSignDto {
   const version = resourceVersion(observation);
   const code = codingCode(observation.code?.coding, LOINC_SYSTEM);
   const patientId = referenceId(observation.subject?.reference, "Patient");
+  const encounterId = referenceId(
+    observation.encounter?.reference,
+    "Encounter",
+  );
+  const hasVitalSignsCategory = observation.category?.some(
+    (category) =>
+      codingCode(category.coding, OBSERVATION_CATEGORY_SYSTEM) ===
+      "vital-signs",
+  );
   const performerReference = observation.performer?.[0]?.reference;
   const effective = observation.effectiveDateTime;
   if (
     !code ||
     !patientId ||
+    !encounterId ||
+    !hasVitalSignsCategory ||
     !performerReference?.startsWith("PractitionerRole/") ||
     !effective ||
     !["final", "amended", "entered-in-error"].includes(observation.status)
@@ -1201,7 +1212,6 @@ export class MedplumClinicalGateway
       verificationStatus: {
         coding: [{ system: ALLERGY_VERIFICATION_STATUS_SYSTEM, code }],
       },
-      recorder: { reference: input.actor.practitionerRoleReference },
       note: [...(current.note ?? []), { text: input.verification.reason }],
     };
     try {

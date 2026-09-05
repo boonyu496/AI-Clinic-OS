@@ -116,6 +116,18 @@ describe("ACI-0114 clinical record routes", () => {
     await app.close();
   });
 
+  it("denies a doctor role paired only with a registered-nurse qualification", async () => {
+    const app = buildWith(principal("DOCTOR", "REGISTERED_NURSE"));
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/patients/patient-1/vital-signs",
+      headers,
+    });
+    expect(response.statusCode).toBe(403);
+    expect(response.json().error.code).toBe("PERMISSION_DENIED");
+    await app.close();
+  });
+
   it("rejects caller-supplied recorder and verification state before any write", async () => {
     const app = buildWith(principal("DOCTOR", "PHYSICIAN"));
     const response = await app.inject({

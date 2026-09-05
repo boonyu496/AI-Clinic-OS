@@ -94,6 +94,31 @@ describe("ClinicalRecordApplicationService", () => {
     });
   });
 
+  it("fails closed without returning allergy data when read audit fails", async () => {
+    const service = new ClinicalRecordApplicationService({
+      gateway: gateway({
+        listAllergies: vi.fn().mockResolvedValue([{ id: "allergy-secret" }]),
+      }),
+      accessAuditRepository: {
+        recordRead: vi
+          .fn()
+          .mockRejectedValue(new Error("database unavailable")),
+      },
+      writeIntentRepository: intentRepository(),
+    });
+    await expect(
+      service.readAllergies({
+        context,
+        patientId: "patient-1",
+        actor,
+        correlationId: "corr-allergy-read",
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      code: "CLINICAL_AUDIT_UNAVAILABLE",
+    });
+  });
+
   it("does not call Medplum when durable intent persistence fails", async () => {
     const createVitalSign = vi.fn();
     const service = new ClinicalRecordApplicationService({
@@ -158,6 +183,121 @@ describe("ClinicalRecordApplicationService", () => {
     expect(markOutcomeUnknown).toHaveBeenCalledWith(
       expect.objectContaining({ intentId: "intent-1" }),
     );
+  });
+
+  it("returns outcome-unknown when the provider succeeds but outcome audit fails", async () => {
+    const markOutcomeUnknown = vi.fn().mockResolvedValue(undefined);
+    const service = new ClinicalRecordApplicationService({
+      gateway: gateway(),
+      accessAuditRepository: { recordRead: vi.fn() },
+      writeIntentRepository: intentRepository({
+        recordSuccess: vi.fn().mockRejectedValue(new Error("audit down")),
+        markOutcomeUnknown,
+      }),
+    });
+    await expect(
+      service.recordVitalSign({
+        context,
+        encounterId: "encounter-1",
+        actor,
+        correlationId: "corr-outcome-audit",
+        idempotencyKey: "idem-key-outcome-audit",
+        vitalSign: {
+          code: "8867-4",
+          unit: "/min",
+          value: 70,
+          effectiveDateTime: new Date().toISOString(),
+        },
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      code: "CLINICAL_WRITE_OUTCOME_UNKNOWN",
+    });
+    expect(markOutcomeUnknown).toHaveBeenCalledWith(
+      expect.objectContaining({
+        intentId: "intent-1",
+        errorCode: "CLINICAL_AUDIT_UNAVAILABLE",
+      }),
+    );
+  });
+
+  it("replays a succeeded write without a second Medplum create", async () => {
+    const createVitalSign = vi.fn();
+    const readVitalSign = vi.fn().mockResolvedValue({
+      id: "observation-existing",
+      version: "3",
+    });
+    const service = new ClinicalRecordApplicationService({
+      gateway: gateway({ createVitalSign, readVitalSign }),
+      accessAuditRepository: { recordRead: vi.fn() },
+      writeIntentRepository: intentRepository({
+        begin: vi.fn().mockResolvedValue({
+          id: "intent-existing",
+          idempotencyReference: "e".repeat(64),
+          isReplay: true,
+          status: "SUCCEEDED",
+          resourceType: "Observation",
+          resourceId: "observation-existing",
+          resourceVersion: "3",
+        }),
+      }),
+    });
+    await expect(
+      service.recordVitalSign({
+        context,
+        encounterId: "encounter-1",
+        actor,
+        correlationId: "corr-replay-success",
+        idempotencyKey: "idem-key-replay-success",
+        vitalSign: {
+          code: "2708-6",
+          unit: "%",
+          value: 98,
+          effectiveDateTime: new Date().toISOString(),
+        },
+      }),
+    ).resolves.toMatchObject({ id: "observation-existing", version: "3" });
+    expect(createVitalSign).not.toHaveBeenCalled();
+    expect(readVitalSign).toHaveBeenCalledWith(
+      context,
+      "patient-1",
+      "observation-existing",
+    );
+  });
+
+  it("does not repeat a pending write for the same idempotency key", async () => {
+    const createVitalSign = vi.fn();
+    const service = new ClinicalRecordApplicationService({
+      gateway: gateway({ createVitalSign }),
+      accessAuditRepository: { recordRead: vi.fn() },
+      writeIntentRepository: intentRepository({
+        begin: vi.fn().mockResolvedValue({
+          id: "intent-pending",
+          idempotencyReference: "f".repeat(64),
+          isReplay: true,
+          status: "PENDING",
+        }),
+      }),
+    });
+    await expect(
+      service.recordVitalSign({
+        context,
+        encounterId: "encounter-1",
+        actor,
+        correlationId: "corr-replay-pending",
+        idempotencyKey: "idem-key-replay-pending",
+        vitalSign: {
+          code: "2708-6",
+          unit: "%",
+          value: 98,
+          effectiveDateTime: new Date().toISOString(),
+        },
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      code: "CLINICAL_WRITE_OUTCOME_UNKNOWN",
+    });
+    expect(createVitalSign).not.toHaveBeenCalled();
   });
 
   it("rejects NKA confirmation while an active concrete allergy exists", async () => {
