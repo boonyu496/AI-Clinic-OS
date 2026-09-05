@@ -78,3 +78,16 @@ PENDING -> PROCESSING -> SUCCEEDED
 Patient 路由要求 `x-tenant-id`、`x-clinic-id`；Patient 建档、人工确认与 Encounter 创建三个写入路由还要求 `Idempotency-Key`。这些 scope header 目前只服务本地开发路由，**不是身份认证**；接入真实用户前必须由认证网关从受信任会话派生，不能信任浏览器自报值。
 
 当前端点仍是开发契约，Medplum 运行时验证和认证网关完成前不得公开到生产网络。受保护临床端点仅接受由服务端可信 principal 导出的决策：当前最小策略要求目标资源范围内的有效 `CLINICIAN` 角色分配、有效诊所成员关系和有效临床资格同时存在。`x-tenant-id`、`x-clinic-id`、浏览器状态或前端权限标记均不能作为授权依据；未知动作和任一属性缺失或不匹配均默认拒绝。
+
+## ACI-0114 候选端点（未实施）
+
+本节状态为 `PROPOSED / STOP_NO_WRITE`，仅用于临床安全审批。FHIR 细节见 [ADR-008](./adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md)。
+
+- `GET /v1/patients/:patientId/vital-signs`：授权、Patient scope 与 `VITAL_SIGNS_VIEWED` 审计全部成功后，返回受控 registry 的最小生命体征 DTO；审计失败返回 503 且不返回数据。
+- `POST /v1/encounters/:encounterId/vital-signs`：要求 `Idempotency-Key`、当前 Encounter/Patient scope、临床资格、固定 LOINC/UCUM、有限十进制值、服务端 performer 与允许的 effective time。血压必须一次提交成对的收缩压/舒张压。
+- `GET /v1/patients/:patientId/allergies`：审计成功后返回当前、refuted 与 entered-in-error 状态的最小可辨识 DTO；空集合只返回 `NOT_ESTABLISHED`，不得解释为 NKA。
+- `POST /v1/patients/:patientId/allergies`：DOCTOR 或 NURSE 仅创建 `unconfirmed` 记录；调用方不得自报 recorder。要求 `Idempotency-Key`。
+- `POST /v1/patients/:patientId/allergies/:allergyId/verify`：仅具备 PHYSICIAN 资格的 DOCTOR 可确认、refute 或确认 NKA；必须提交目标 FHIR version，冲突返回 409。
+- 更正端点必须 version-aware，禁止硬删除和 last-write-wins；具体路径在临床安全审批时冻结，不在实现中临时发明。
+
+高风险写入统一执行：授权与 scope → 输入/FHIR 校验 → durable audit intent/outbox → Medplum conditional/versioned write → append-only outcome。intent 失败时不调用 Medplum；timeout-after-success 或 outcome 写入失败返回 `503 CLINICAL_WRITE_OUTCOME_UNKNOWN`，客户端必须使用原幂等键等待对账，不得换 key 盲重试。稳定错误至少区分 `VALIDATION_ERROR`、`PERMISSION_DENIED`、`CLINICAL_RESOURCE_NOT_FOUND`、`CLINICAL_VERSION_CONFLICT`、`CLINICAL_PLATFORM_UNAVAILABLE`、`CLINICAL_AUDIT_UNAVAILABLE` 与 `CLINICAL_WRITE_OUTCOME_UNKNOWN`。

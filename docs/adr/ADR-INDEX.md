@@ -18,6 +18,7 @@
 | [ADR-005](./ADR-005-INTEGRATION-BOUNDARY.md)                     | Integration Boundary                     | `docs/01-*`、`docs/05-*`、`AGENTS.md`                                          | `Proposed`                                        | 项目所有者 + 安全/集成责任人                                     |
 | [ADR-006](./ADR-006-WP-MVP-01A-LOCAL-DRUG-CATALOG-READ-MODEL.md) | WP-MVP-01A Local Drug Catalog Read Model | `WP-MVP-01-Drug-Management-Architecture-Decision.md`、`docs/02-*`、`AGENTS.md` | `Accepted — WP-MVP-01A scope only`                | 项目所有者（已通过本工作包实施指令）                             |
 | [ADR-007](./ADR-007-SERVER-SIDE-PATIENT-CONFIRMATION-RECEIPT.md) | Server-side Patient Confirmation Receipt | `AGENTS.md`、`docs/02-*`、`docs/09-*`、ACI-0133 独立复审                       | `Accepted — ACI-0112 development/test scope only` | 项目所有者（已通过 ACI-0112 实施指令）；候选仍需其他 AI 独立复审 |
+| [ADR-008](./ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md)      | Vital Signs / Allergy Safety Contract    | FHIR R4、`AGENTS.md`、`docs/03-*`、`docs/09-*`、ACI-0114                       | `Proposed — STOP_NO_WRITE`                        | 临床安全负责人 + 非 codex@vm 独立复核                            |
 
 ## Acceptance Protocol
 
