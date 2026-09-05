@@ -12,10 +12,12 @@ import type {
   Patient,
 } from "@medplum/fhirtypes";
 import type {
+  AllergyCorrectionInput,
   AllergyDto,
   AllergyRecordInput,
   AllergyVerificationInput,
   ClinicalActor,
+  VitalSignCorrectionInput,
   VitalSignDto,
   VitalSignInput,
 } from "../../domain/clinical-records.js";
@@ -83,6 +85,10 @@ export interface MedplumTransport {
   conditionalCreateObservation(
     observation: Observation,
     query: string,
+  ): Promise<IdentifiedObservation>;
+  updateObservation(
+    observation: IdentifiedObservation,
+    version: string,
   ): Promise<IdentifiedObservation>;
   searchAllergies(
     query: Record<string, string | number>,
@@ -199,6 +205,16 @@ class AuthenticatedMedplumTransport implements MedplumTransport {
   ): Promise<IdentifiedObservation> {
     await this.authenticate();
     return this.client.createResourceIfNoneExist(observation, query);
+  }
+
+  async updateObservation(
+    observation: IdentifiedObservation,
+    version: string,
+  ): Promise<IdentifiedObservation> {
+    await this.authenticate();
+    return this.client.updateResource(observation, {
+      headers: { "If-Match": `W/"${version}"` },
+    });
   }
 
   async searchAllergies(
@@ -929,6 +945,22 @@ export class MedplumClinicalGateway
     return { patientId };
   }
 
+  async assertCareRelationship(
+    context: RequestContext,
+    careEncounterId: string,
+    patientId: string,
+  ): Promise<void> {
+    const scope = await this.assertEncounterScope(context, careEncounterId);
+    if (scope.patientId !== patientId) {
+      throw new AppError(
+        404,
+        "CLINICAL_RESOURCE_NOT_FOUND",
+        "未找到当前诊所范围内的活动接诊记录。",
+        false,
+      );
+    }
+  }
+
   async listVitalSigns(
     context: RequestContext,
     patientId: string,
@@ -956,6 +988,19 @@ export class MedplumClinicalGateway
     patientId: string,
     resourceId: string,
   ): Promise<VitalSignDto> {
+    const observation = await this.readObservationWithScope(
+      context,
+      patientId,
+      resourceId,
+    );
+    return toVitalSignDto(observation);
+  }
+
+  private async readObservationWithScope(
+    context: RequestContext,
+    patientId: string,
+    resourceId: string,
+  ): Promise<IdentifiedObservation> {
     let observation: IdentifiedObservation;
     try {
       observation = await this.fromMedplum(() =>
@@ -986,7 +1031,7 @@ export class MedplumClinicalGateway
         false,
       );
     }
-    return toVitalSignDto(observation);
+    return observation;
   }
 
   async createVitalSign(input: {
@@ -1059,6 +1104,147 @@ export class MedplumClinicalGateway
       return invalidClinicalResponse();
     }
     return toVitalSignDto(created);
+  }
+
+  async correctVitalSign(input: {
+    context: RequestContext;
+    patientId: string;
+    observationId: string;
+    careEncounterId: string;
+    actor: ClinicalActor;
+    correction: VitalSignCorrectionInput;
+    idempotencyReference: string;
+    expectedVersion: string;
+  }): Promise<VitalSignDto> {
+    await this.assertCareRelationship(
+      input.context,
+      input.careEncounterId,
+      input.patientId,
+    );
+    const current = await this.readObservationWithScope(
+      input.context,
+      input.patientId,
+      input.observationId,
+    );
+    if (current.status === "entered-in-error") {
+      throw new AppError(
+        409,
+        "CLINICAL_STATE_CONFLICT",
+        "该生命体征记录已作废，不能再次更正。",
+        false,
+      );
+    }
+    if (
+      referenceId(current.encounter?.reference, "Encounter") !==
+      input.careEncounterId
+    ) {
+      throw new AppError(
+        404,
+        "CLINICAL_RESOURCE_NOT_FOUND",
+        "未找到当前诊所范围内的生命体征记录。",
+        false,
+      );
+    }
+    if (resourceVersion(current) !== input.expectedVersion) {
+      throw new AppError(
+        409,
+        "CLINICAL_VERSION_CONFLICT",
+        "生命体征记录已被更新，请刷新后再处理。",
+        false,
+      );
+    }
+
+    const reasonNoteText = input.correction.reasonText
+      ? `${input.correction.reasonCode}: ${input.correction.reasonText}`
+      : input.correction.reasonCode;
+
+    const baseUpdated: IdentifiedObservation = {
+      ...current,
+      meta: {
+        ...current.meta,
+        tag: [
+          ...(current.meta?.tag ?? []),
+          {
+            system: REQUEST_TAG_SYSTEM,
+            code: input.idempotencyReference,
+          },
+        ],
+      },
+      note: [...(current.note ?? []), { text: reasonNoteText }],
+    };
+
+    let updated: IdentifiedObservation;
+    if (input.correction.action === "ENTERED_IN_ERROR") {
+      updated = {
+        ...baseUpdated,
+        status: "entered-in-error",
+      };
+    } else {
+      const replacement = input.correction.replacement;
+      assertEffectiveTimeAllowed(replacement.effectiveDateTime, new Date());
+      if (replacement.code === "85354-9") {
+        const { valueQuantity: _, ...withoutValueQuantity } = baseUpdated;
+        updated = {
+          ...withoutValueQuantity,
+          status: "amended",
+          code: { coding: [{ system: LOINC_SYSTEM, code: "85354-9" }] },
+          effectiveDateTime: replacement.effectiveDateTime,
+          component: replacement.components.map((component) => ({
+            code: {
+              coding: [{ system: LOINC_SYSTEM, code: component.code }],
+            },
+            valueQuantity: {
+              value: component.value,
+              system: UCUM_SYSTEM,
+              code: component.unit,
+              unit: component.unit,
+            },
+          })),
+        };
+      } else {
+        const { component: _, ...withoutComponent } = baseUpdated;
+        updated = {
+          ...withoutComponent,
+          status: "amended",
+          code: { coding: [{ system: LOINC_SYSTEM, code: replacement.code }] },
+          effectiveDateTime: replacement.effectiveDateTime,
+          valueQuantity: {
+            value: replacement.value,
+            system: UCUM_SYSTEM,
+            code: replacement.unit,
+            unit: replacement.unit,
+          },
+        };
+      }
+    }
+
+    try {
+      const result = await this.fromMedplum(() =>
+        this.transport.updateObservation(updated, input.expectedVersion),
+      );
+      if (
+        !hasScope(result, input.context) ||
+        referenceId(result.subject?.reference, "Patient") !== input.patientId ||
+        referenceId(result.encounter?.reference, "Encounter") !==
+          input.careEncounterId
+      ) {
+        return invalidClinicalResponse();
+      }
+      return toVitalSignDto(result);
+    } catch (error) {
+      if (
+        isMedplumVersionConflict(error) ||
+        (error instanceof AppError && isMedplumVersionConflict(error.cause))
+      ) {
+        throw new AppError(
+          409,
+          "CLINICAL_VERSION_CONFLICT",
+          "生命体征记录已被更新，请刷新后再处理。",
+          false,
+        );
+      }
+      throw error;
+    }
   }
 
   async listAllergies(
@@ -1217,6 +1403,157 @@ export class MedplumClinicalGateway
     try {
       const result = await this.fromMedplum(() =>
         this.transport.updateAllergy(updated, input.verification.version),
+      );
+      if (
+        !hasScope(result, input.context) ||
+        referenceId(result.patient?.reference, "Patient") !== input.patientId
+      ) {
+        return invalidClinicalResponse();
+      }
+      return toAllergyDto(result);
+    } catch (error) {
+      if (
+        isMedplumVersionConflict(error) ||
+        (error instanceof AppError && isMedplumVersionConflict(error.cause))
+      ) {
+        throw new AppError(
+          409,
+          "CLINICAL_VERSION_CONFLICT",
+          "过敏记录已被更新，请刷新后再处理。",
+          false,
+        );
+      }
+      throw error;
+    }
+  }
+
+  async correctAllergy(input: {
+    context: RequestContext;
+    patientId: string;
+    allergyId: string;
+    careEncounterId: string;
+    actor: ClinicalActor;
+    correction: AllergyCorrectionInput;
+    idempotencyReference: string;
+    expectedVersion: string;
+  }): Promise<AllergyDto> {
+    await this.assertCareRelationship(
+      input.context,
+      input.careEncounterId,
+      input.patientId,
+    );
+    const current = await this.readAllergyWithScope(
+      input.context,
+      input.patientId,
+      input.allergyId,
+    );
+    const currentVerification = codingCode(
+      current.verificationStatus?.coding,
+      ALLERGY_VERIFICATION_STATUS_SYSTEM,
+    );
+    if (currentVerification === "entered-in-error") {
+      throw new AppError(
+        409,
+        "CLINICAL_STATE_CONFLICT",
+        "该过敏记录已作废，不能再次更正。",
+        false,
+      );
+    }
+    if (resourceVersion(current) !== input.expectedVersion) {
+      throw new AppError(
+        409,
+        "CLINICAL_VERSION_CONFLICT",
+        "过敏记录已被更新，请刷新后再处理。",
+        false,
+      );
+    }
+
+    const reasonNoteText = input.correction.reasonText
+      ? `${input.correction.reasonCode}: ${input.correction.reasonText}`
+      : input.correction.reasonCode;
+
+    let updated: IdentifiedAllergy;
+    if (input.correction.action === "ENTERED_IN_ERROR") {
+      const { clinicalStatus: _, ...withoutClinicalStatus } = current;
+      updated = {
+        ...withoutClinicalStatus,
+        meta: {
+          ...current.meta,
+          tag: [
+            ...(current.meta?.tag ?? []),
+            {
+              system: REQUEST_TAG_SYSTEM,
+              code: input.idempotencyReference,
+            },
+          ],
+        },
+        verificationStatus: {
+          coding: [
+            {
+              system: ALLERGY_VERIFICATION_STATUS_SYSTEM,
+              code: "entered-in-error",
+            },
+          ],
+        },
+        note: [...(current.note ?? []), { text: reasonNoteText }],
+      };
+    } else {
+      const replacement = input.correction.replacement;
+      updated = {
+        ...current,
+        meta: {
+          ...current.meta,
+          tag: [
+            ...(current.meta?.tag ?? []),
+            {
+              system: REQUEST_TAG_SYSTEM,
+              code: input.idempotencyReference,
+            },
+          ],
+        },
+        clinicalStatus: {
+          coding: [{ system: ALLERGY_CLINICAL_STATUS_SYSTEM, code: "active" }],
+        },
+        verificationStatus: {
+          coding: [
+            { system: ALLERGY_VERIFICATION_STATUS_SYSTEM, code: "unconfirmed" },
+          ],
+        },
+        code: {
+          coding: replacement.coding.map((item) => ({
+            system: item.system,
+            code: item.code,
+            ...(item.display ? { display: item.display } : {}),
+          })),
+        },
+        ...(replacement.type ? { type: replacement.type } : {}),
+        ...(replacement.category ? { category: [replacement.category] } : {}),
+        ...(replacement.criticality ? { criticality: replacement.criticality } : {}),
+        ...(replacement.reactions
+          ? {
+              reaction: replacement.reactions.map((reaction) => ({
+                manifestation: reaction.manifestation.map((m) => ({
+                  coding: [
+                    {
+                      system: m.system,
+                      code: m.code,
+                      ...(m.display ? { display: m.display } : {}),
+                    },
+                  ],
+                })),
+                ...(reaction.description
+                  ? { description: reaction.description }
+                  : {}),
+              })),
+            }
+          : {}),
+        note: [...(current.note ?? []), { text: reasonNoteText }],
+      };
+    }
+
+    try {
+      const result = await this.fromMedplum(() =>
+        this.transport.updateAllergy(updated, input.expectedVersion),
       );
       if (
         !hasScope(result, input.context) ||

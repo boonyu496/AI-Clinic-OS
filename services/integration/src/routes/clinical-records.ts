@@ -2,9 +2,13 @@ import type { FastifyInstance, FastifyRequest } from "fastify";
 import { z } from "zod";
 import { ClinicalRecordApplicationService } from "../application/clinical-record-application-service.js";
 import {
+  allergyCorrectionInputSchema,
   allergyRecordInputSchema,
   allergyVerificationInputSchema,
+  careEncounterIdSchema,
   type ClinicalActor,
+  parseIfMatchWeakEtag,
+  vitalSignCorrectionInputSchema,
   vitalSignInputSchema,
 } from "../domain/clinical-records.js";
 import { authorizationActionIds } from "../domain/authorization-actions.js";
@@ -33,6 +37,14 @@ const allergyParamsSchema = z.object({
   patientId: patientIdSchema,
   allergyId: patientIdSchema,
 });
+const vitalSignCorrectionParamsSchema = z.object({
+  patientId: patientIdSchema,
+  observationId: patientIdSchema,
+});
+const allergyCorrectionParamsSchema = z.object({
+  patientId: patientIdSchema,
+  allergyId: patientIdSchema,
+});
 
 export interface ClinicalRecordRouteOptions {
   clinicalRecordGateway?: ClinicalRecordGateway;
@@ -57,6 +69,42 @@ function idempotencyKeyFrom(request: FastifyRequest): string {
   return idempotencyKeySchema.parse(
     firstHeader(request.headers["idempotency-key"]),
   );
+}
+
+function careEncounterIdFrom(request: FastifyRequest): string {
+  const header = firstHeader(request.headers["x-care-encounter-id"]);
+  if (!header) {
+    throw new AppError(
+      400,
+      "VALIDATION_ERROR",
+      "缺少必要的 X-Care-Encounter-Id 请求头。",
+      false,
+    );
+  }
+  const parsed = careEncounterIdSchema.safeParse(header);
+  if (!parsed.success) {
+    throw new AppError(
+      400,
+      "VALIDATION_ERROR",
+      "X-Care-Encounter-Id 格式非法。",
+      false,
+    );
+  }
+  return parsed.data;
+}
+
+function ifMatchFrom(request: FastifyRequest): string {
+  const header = firstHeader(request.headers["if-match"]);
+  try {
+    return parseIfMatchWeakEtag(header);
+  } catch (error) {
+    throw new AppError(
+      400,
+      "VALIDATION_ERROR",
+      error instanceof Error ? error.message : "If-Match 请求头非法。",
+      false,
+    );
+  }
 }
 
 function requireConfigured<T>(
@@ -185,9 +233,11 @@ export function registerClinicalRecordRoutes(
       options,
       authorizationActionIds.VITAL_SIGN_READ,
     );
+    const careEncounterId = careEncounterIdFrom(request);
     const items = await authorized.service.readVitalSigns({
       context: authorized.context,
       patientId: params.patientId,
+      careEncounterId,
       actor: authorized.actor,
       correlationId: request.id,
     });
@@ -213,6 +263,34 @@ export function registerClinicalRecordRoutes(
     return { data: { item }, correlationId: request.id };
   });
 
+  app.post(
+    "/v1/patients/:patientId/vital-signs/:observationId/corrections",
+    async (request) => {
+      const params = vitalSignCorrectionParamsSchema.parse(request.params);
+      const authorized = await authorizedRequest(
+        request,
+        options,
+        authorizationActionIds.VITAL_SIGN_CORRECT,
+      );
+      const careEncounterId = careEncounterIdFrom(request);
+      const expectedVersion = ifMatchFrom(request);
+      const idempotencyKey = idempotencyKeyFrom(request);
+      const correction = vitalSignCorrectionInputSchema.parse(request.body);
+      const item = await authorized.service.correctVitalSign({
+        context: authorized.context,
+        patientId: params.patientId,
+        observationId: params.observationId,
+        careEncounterId,
+        expectedVersion,
+        actor: authorized.actor,
+        correlationId: request.id,
+        idempotencyKey,
+        correction,
+      });
+      return { data: { item }, correlationId: request.id };
+    },
+  );
+
   app.get("/v1/patients/:patientId/allergies", async (request) => {
     const params = patientParamsSchema.parse(request.params);
     const authorized = await authorizedRequest(
@@ -220,9 +298,11 @@ export function registerClinicalRecordRoutes(
       options,
       authorizationActionIds.ALLERGY_READ,
     );
+    const careEncounterId = careEncounterIdFrom(request);
     const history = await authorized.service.readAllergies({
       context: authorized.context,
       patientId: params.patientId,
+      careEncounterId,
       actor: authorized.actor,
       correlationId: request.id,
     });
@@ -267,6 +347,34 @@ export function registerClinicalRecordRoutes(
         correlationId: request.id,
         idempotencyKey: idempotencyKeyFrom(request),
         verification,
+      });
+      return { data: { item }, correlationId: request.id };
+    },
+  );
+
+  app.post(
+    "/v1/patients/:patientId/allergies/:allergyId/corrections",
+    async (request) => {
+      const params = allergyCorrectionParamsSchema.parse(request.params);
+      const authorized = await authorizedRequest(
+        request,
+        options,
+        authorizationActionIds.ALLERGY_CORRECT,
+      );
+      const careEncounterId = careEncounterIdFrom(request);
+      const expectedVersion = ifMatchFrom(request);
+      const idempotencyKey = idempotencyKeyFrom(request);
+      const correction = allergyCorrectionInputSchema.parse(request.body);
+      const item = await authorized.service.correctAllergy({
+        context: authorized.context,
+        patientId: params.patientId,
+        allergyId: params.allergyId,
+        careEncounterId,
+        expectedVersion,
+        actor: authorized.actor,
+        correlationId: request.id,
+        idempotencyKey,
+        correction,
       });
       return { data: { item }, correlationId: request.id };
     },

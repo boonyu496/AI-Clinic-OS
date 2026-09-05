@@ -54,8 +54,12 @@ class FakeTransport implements MedplumTransport {
   };
   createdObservation: Observation | undefined;
   createdAllergy: AllergyIntolerance | undefined;
+  updatedObservation: IdentifiedObservation | undefined;
+  updateObservationVersion: string | undefined;
   updatedAllergy: IdentifiedAllergy | undefined;
   updateVersion: string | undefined;
+  updateObservationError: unknown = undefined;
+  updateAllergyError: unknown = undefined;
 
   async checkReady(): Promise<void> {}
 
@@ -124,6 +128,21 @@ class FakeTransport implements MedplumTransport {
     };
   }
 
+  async updateObservation(
+    observation: IdentifiedObservation,
+    version: string,
+  ): Promise<IdentifiedObservation> {
+    if (this.updateObservationError) {
+      throw this.updateObservationError;
+    }
+    this.updatedObservation = observation;
+    this.updateObservationVersion = version;
+    return {
+      ...observation,
+      meta: { ...observation.meta, versionId: String(Number(version) + 1) },
+    };
+  }
+
   async searchAllergies(): Promise<IdentifiedAllergy[]> {
     return this.allergies;
   }
@@ -147,6 +166,9 @@ class FakeTransport implements MedplumTransport {
     allergy: IdentifiedAllergy,
     version: string,
   ): Promise<IdentifiedAllergy> {
+    if (this.updateAllergyError) {
+      throw this.updateAllergyError;
+    }
     this.updatedAllergy = allergy;
     this.updateVersion = version;
     return {
@@ -781,6 +803,315 @@ describe("Medplum clinical gateway", () => {
     ).rejects.toMatchObject({
       statusCode: 502,
       code: "CLINICAL_PLATFORM_INVALID_RESPONSE",
+    });
+  });
+
+  it("asserts care relationship only for matching in-progress encounters", async () => {
+    const transport = new FakeTransport();
+    transport.encounterToRead = {
+      resourceType: "Encounter",
+      id: "encounter-1",
+      status: "in-progress",
+      subject: { reference: "Patient/patient-1" },
+      meta: {
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+    };
+    transport.patientToRead = {
+      resourceType: "Patient",
+      id: "patient-1",
+      meta: {
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+    };
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    await expect(
+      gateway.assertCareRelationship(context, "encounter-1", "patient-1"),
+    ).resolves.toBeUndefined();
+
+    // Mismatched patient returns 404
+    await expect(
+      gateway.assertCareRelationship(context, "encounter-1", "patient-2"),
+    ).rejects.toMatchObject({
+      statusCode: 404,
+      code: "CLINICAL_RESOURCE_NOT_FOUND",
+    });
+
+    // Finished encounter returns 404
+    transport.encounterToRead.status = "finished";
+    await expect(
+      gateway.assertCareRelationship(context, "encounter-1", "patient-1"),
+    ).rejects.toMatchObject({
+      statusCode: 404,
+      code: "CLINICAL_RESOURCE_NOT_FOUND",
+    });
+  });
+
+  it("corrects vital sign preserving original performer, appending note, and rejecting entered-in-error re-correction", async () => {
+    const transport = new FakeTransport();
+    transport.patientToRead = {
+      resourceType: "Patient",
+      id: "patient-1",
+      meta: {
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+    };
+    transport.encounterToRead = {
+      resourceType: "Encounter",
+      id: "encounter-1",
+      status: "in-progress",
+      subject: { reference: "Patient/patient-1" },
+      meta: {
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+    };
+    transport.observationToRead = {
+      resourceType: "Observation",
+      id: "obs-1",
+      meta: {
+        versionId: "1",
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+      category: [
+        {
+          coding: [
+            {
+              system:
+                "http://terminology.hl7.org/CodeSystem/observation-category",
+              code: "vital-signs",
+            },
+          ],
+        },
+      ],
+      status: "final",
+      code: {
+        coding: [{ system: "http://loinc.org", code: "8310-5" }],
+      },
+      subject: { reference: "Patient/patient-1" },
+      encounter: { reference: "Encounter/encounter-1" },
+      effectiveDateTime: "2026-09-05T10:00:00.000Z",
+      performer: [{ reference: "PractitionerRole/original-nurse" }],
+      valueQuantity: {
+        system: "http://unitsofmeasure.org",
+        code: "Cel",
+        unit: "Cel",
+        value: 36.5,
+      },
+      note: [{ text: "首次测量" }],
+    };
+
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+
+    const result = await gateway.correctVitalSign({
+      context,
+      patientId: "patient-1",
+      observationId: "obs-1",
+      careEncounterId: "encounter-1",
+      actor: {
+        id: "doctor-1",
+        role: "DOCTOR",
+        practitionerRoleReference: "PractitionerRole/correcting-doctor",
+      },
+      expectedVersion: "1",
+      idempotencyReference: "a".repeat(64),
+      correction: {
+        action: "AMEND",
+        reasonCode: "DEVICE_ERROR",
+        reasonText: "体温计校准后重新测量",
+        replacement: {
+          code: "8310-5",
+          unit: "Cel",
+          value: 37.2,
+          effectiveDateTime: "2026-09-05T10:02:00.000Z",
+        },
+      },
+    });
+
+    expect(result.status).toBe("amended");
+    expect(result.value).toBe(37.2);
+    expect(result.performerReference).toBe("PractitionerRole/original-nurse");
+    expect(transport.updatedObservation?.note).toEqual([
+      { text: "首次测量" },
+      { text: "DEVICE_ERROR: 体温计校准后重新测量" },
+    ]);
+
+    // Re-correcting an entered-in-error record rejected with 409 CLINICAL_STATE_CONFLICT
+    transport.observationToRead.status = "entered-in-error";
+    await expect(
+      gateway.correctVitalSign({
+        context,
+        patientId: "patient-1",
+        observationId: "obs-1",
+        careEncounterId: "encounter-1",
+        actor: {
+          id: "doctor-1",
+          role: "DOCTOR",
+          practitionerRoleReference: "PractitionerRole/correcting-doctor",
+        },
+        expectedVersion: "1",
+        idempotencyReference: "b".repeat(64),
+        correction: {
+          action: "ENTERED_IN_ERROR",
+          reasonCode: "DUPLICATE_RECORD",
+        },
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 409,
+      code: "CLINICAL_STATE_CONFLICT",
+    });
+  });
+
+  it("corrects allergy removing clinicalStatus on entered-in-error and mapping conflict to 409", async () => {
+    const transport = new FakeTransport();
+    transport.patientToRead = {
+      resourceType: "Patient",
+      id: "patient-1",
+      meta: {
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+    };
+    transport.encounterToRead = {
+      resourceType: "Encounter",
+      id: "encounter-1",
+      status: "in-progress",
+      subject: { reference: "Patient/patient-1" },
+      meta: {
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+    };
+    transport.allergyToRead = {
+      resourceType: "AllergyIntolerance",
+      id: "allergy-1",
+      meta: {
+        versionId: "1",
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+      patient: { reference: "Patient/patient-1" },
+      clinicalStatus: {
+        coding: [
+          {
+            system:
+              "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+            code: "active",
+          },
+        ],
+      },
+      verificationStatus: {
+        coding: [
+          {
+            system:
+              "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+            code: "unconfirmed",
+          },
+        ],
+      },
+      code: {
+        coding: [{ system: "http://snomed.info/sct", code: "227493005" }],
+      },
+      recorder: { reference: "PractitionerRole/original-nurse" },
+      recordedDate: "2026-09-05T09:00:00.000Z",
+    };
+
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+
+    const result = await gateway.correctAllergy({
+      context,
+      patientId: "patient-1",
+      allergyId: "allergy-1",
+      careEncounterId: "encounter-1",
+      actor: {
+        id: "doctor-1",
+        role: "DOCTOR",
+        practitionerRoleReference: "PractitionerRole/correcting-doctor",
+      },
+      expectedVersion: "1",
+      idempotencyReference: "c".repeat(64),
+      correction: {
+        action: "ENTERED_IN_ERROR",
+        reasonCode: "DATA_ENTRY_ERROR",
+        reasonText: "误录入同名患者",
+      },
+    });
+
+    expect(result.verificationStatus).toBe("entered-in-error");
+    expect(result.recorderReference).toBe("PractitionerRole/original-nurse");
+    expect(transport.updatedAllergy?.clinicalStatus).toBeUndefined();
+    expect(transport.updatedAllergy?.note).toEqual([
+      { text: "DATA_ENTRY_ERROR: 误录入同名患者" },
+    ]);
+
+    // Version conflict mapped to 409 CLINICAL_VERSION_CONFLICT
+    transport.allergyToRead.verificationStatus = {
+      coding: [
+        {
+          system:
+            "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          code: "unconfirmed",
+        },
+      ],
+    };
+    transport.updateAllergyError = { status: 412 };
+    await expect(
+      gateway.correctAllergy({
+        context,
+        patientId: "patient-1",
+        allergyId: "allergy-1",
+        careEncounterId: "encounter-1",
+        actor: {
+          id: "doctor-1",
+          role: "DOCTOR",
+          practitionerRoleReference: "PractitionerRole/correcting-doctor",
+        },
+        expectedVersion: "1",
+        idempotencyReference: "d".repeat(64),
+        correction: {
+          action: "ENTERED_IN_ERROR",
+          reasonCode: "DUPLICATE_RECORD",
+        },
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 409,
+      code: "CLINICAL_VERSION_CONFLICT",
     });
   });
 });

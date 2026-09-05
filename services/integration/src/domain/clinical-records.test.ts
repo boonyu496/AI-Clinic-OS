@@ -1,8 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
+  allergyCorrectionInputSchema,
   allergyRecordInputSchema,
   allergyVerificationInputSchema,
   assertEffectiveTimeAllowed,
+  careEncounterIdSchema,
+  parseIfMatchWeakEtag,
+  vitalSignCorrectionInputSchema,
   vitalSignInputSchema,
 } from "./clinical-records.js";
 
@@ -132,5 +136,80 @@ describe("ACI-0114 clinical record contract", () => {
         version: "4",
       }).success,
     ).toBe(false);
+  });
+
+  it("validates care encounter identifiers strictly", () => {
+    expect(careEncounterIdSchema.safeParse("enc-101").success).toBe(true);
+    expect(careEncounterIdSchema.safeParse("enc.123").success).toBe(true);
+    expect(careEncounterIdSchema.safeParse("").success).toBe(false);
+    expect(careEncounterIdSchema.safeParse("enc/101").success).toBe(false);
+    expect(careEncounterIdSchema.safeParse("a".repeat(65)).success).toBe(false);
+  });
+
+  it("parses and validates weak ETag strictly", () => {
+    expect(parseIfMatchWeakEtag('W/"1"')).toBe("1");
+    expect(parseIfMatchWeakEtag('W/"version-42"')).toBe("version-42");
+    expect(() => parseIfMatchWeakEtag(undefined)).toThrow(/必须携带 If-Match/);
+    expect(() => parseIfMatchWeakEtag('"1"')).toThrow(/单一弱 ETag/);
+    expect(() => parseIfMatchWeakEtag('W/""')).toThrow(/单一弱 ETag/);
+  });
+
+  it("validates vital sign correction payloads for AMEND and ENTERED_IN_ERROR", () => {
+    const validAmend = {
+      action: "AMEND",
+      reasonCode: "DATA_ENTRY_ERROR",
+      replacement: {
+        code: "8310-5",
+        unit: "Cel",
+        value: 36.8,
+        effectiveDateTime: "2026-09-05T10:00:00.000Z",
+      },
+    };
+    expect(vitalSignCorrectionInputSchema.safeParse(validAmend).success).toBe(true);
+
+    const validEnteredInError = {
+      action: "ENTERED_IN_ERROR",
+      reasonCode: "DEVICE_ERROR",
+      reasonText: "体温计未校准",
+    };
+    expect(
+      vitalSignCorrectionInputSchema.safeParse(validEnteredInError).success,
+    ).toBe(true);
+
+    const otherWithoutReason = {
+      action: "ENTERED_IN_ERROR",
+      reasonCode: "OTHER",
+    };
+    expect(
+      vitalSignCorrectionInputSchema.safeParse(otherWithoutReason).success,
+    ).toBe(false);
+  });
+
+  it("validates allergy correction payloads and rejects NKA in correction replacement", () => {
+    const validAmend = {
+      action: "AMEND",
+      reasonCode: "PATIENT_CLARIFICATION",
+      replacement: {
+        coding: [{ system: "http://snomed.info/sct", code: "227493005" }],
+      },
+    };
+    expect(allergyCorrectionInputSchema.safeParse(validAmend).success).toBe(true);
+
+    const amendWithNka = {
+      action: "AMEND",
+      reasonCode: "PATIENT_CLARIFICATION",
+      replacement: {
+        coding: [{ system: "http://snomed.info/sct", code: "716186003" }],
+      },
+    };
+    expect(allergyCorrectionInputSchema.safeParse(amendWithNka).success).toBe(false);
+
+    const validEnteredInError = {
+      action: "ENTERED_IN_ERROR",
+      reasonCode: "DUPLICATE_RECORD",
+    };
+    expect(allergyCorrectionInputSchema.safeParse(validEnteredInError).success).toBe(
+      true,
+    );
   });
 });

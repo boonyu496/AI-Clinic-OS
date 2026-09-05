@@ -133,6 +133,103 @@ export const allergyVerificationInputSchema = z
   })
   .strict();
 
+export const careEncounterIdSchema = z
+  .string()
+  .trim()
+  .regex(/^[A-Za-z0-9.-]{1,64}$/, "X-Care-Encounter-Id 格式非法。");
+
+export const correctionReasonCodes = [
+  "DATA_ENTRY_ERROR",
+  "DEVICE_ERROR",
+  "PATIENT_CLARIFICATION",
+  "DUPLICATE_RECORD",
+  "OTHER",
+] as const;
+
+export type CorrectionReasonCode = (typeof correctionReasonCodes)[number];
+
+export const correctionReasonCodeSchema = z.enum(correctionReasonCodes);
+
+const baseCorrectionFields = {
+  reasonCode: correctionReasonCodeSchema,
+  reasonText: z.string().trim().min(1).max(512).optional(),
+};
+
+function assertReasonTextConsistent(
+  value: { reasonCode: CorrectionReasonCode; reasonText?: string | undefined },
+  context: z.RefinementCtx,
+): void {
+  if (value.reasonCode === "OTHER" && !value.reasonText) {
+    context.addIssue({
+      code: "custom",
+      path: ["reasonText"],
+      message: "更正理由为 OTHER 时，必须填写详细说明（reasonText）。",
+    });
+  }
+}
+
+export const vitalSignCorrectionInputSchema = z.discriminatedUnion("action", [
+  z
+    .object({
+      action: z.literal("AMEND"),
+      ...baseCorrectionFields,
+      replacement: vitalSignInputSchema,
+    })
+    .strict()
+    .superRefine(assertReasonTextConsistent),
+  z
+    .object({
+      action: z.literal("ENTERED_IN_ERROR"),
+      ...baseCorrectionFields,
+    })
+    .strict()
+    .superRefine(assertReasonTextConsistent),
+]);
+
+export const allergyCorrectionInputSchema = z.discriminatedUnion("action", [
+  z
+    .object({
+      action: z.literal("AMEND"),
+      ...baseCorrectionFields,
+      replacement: allergyRecordInputSchema,
+    })
+    .strict()
+    .superRefine((value, context) => {
+      assertReasonTextConsistent(value, context);
+      if (
+        value.replacement.coding.some(
+          (coding) =>
+            coding.system === NO_KNOWN_ALLERGY.system &&
+            coding.code === NO_KNOWN_ALLERGY.code,
+        )
+      ) {
+        context.addIssue({
+          code: "custom",
+          path: ["replacement", "coding"],
+          message: "更正载荷不得包含无已知过敏(NKA)编码。",
+        });
+      }
+    }),
+  z
+    .object({
+      action: z.literal("ENTERED_IN_ERROR"),
+      ...baseCorrectionFields,
+    })
+    .strict()
+    .superRefine(assertReasonTextConsistent),
+]);
+
+export function parseIfMatchWeakEtag(etag: string | undefined): string {
+  if (!etag) {
+    throw new Error("必须携带 If-Match: W/\"<versionId>\" 请求头。");
+  }
+  const match = /^W\/"([A-Za-z0-9.-]{1,64})"$/.exec(etag.trim());
+  if (!match || !match[1]) {
+    throw new Error("If-Match 请求头必须是格式为 W/\"<versionId>\" 的单一弱 ETag。");
+  }
+  return match[1];
+}
+
 export interface ClinicalActor {
   id: string;
   role: "DOCTOR" | "NURSE" | "CLINIC_ADMIN";
@@ -140,9 +237,15 @@ export interface ClinicalActor {
 }
 
 export type VitalSignInput = z.infer<typeof vitalSignInputSchema>;
+export type VitalSignCorrectionInput = z.infer<
+  typeof vitalSignCorrectionInputSchema
+>;
 export type AllergyRecordInput = z.infer<typeof allergyRecordInputSchema>;
 export type AllergyVerificationInput = z.infer<
   typeof allergyVerificationInputSchema
+>;
+export type AllergyCorrectionInput = z.infer<
+  typeof allergyCorrectionInputSchema
 >;
 
 export interface VitalSignDto {

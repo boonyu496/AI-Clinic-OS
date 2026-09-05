@@ -2,29 +2,37 @@ import type { RequestContext } from "../domain/patient.js";
 
 export type ClinicalWriteOperation =
   | "VITAL_SIGN_RECORD"
+  | "VITAL_SIGN_CORRECT"
   | "ALLERGY_RECORD_UNCONFIRMED"
   | "ALLERGY_VERIFY"
   | "ALLERGY_REFUTE"
-  | "ALLERGY_CONFIRM_NKA";
+  | "ALLERGY_CONFIRM_NKA"
+  | "ALLERGY_CORRECT";
 
 export type ClinicalWriteEvent =
   | "VITAL_SIGN_RECORDED"
+  | "VITAL_SIGN_CORRECTED"
   | "ALLERGY_RECORDED_UNCONFIRMED"
   | "ALLERGY_VERIFIED"
   | "ALLERGY_REFUTED"
   | "ALLERGY_NKA_CONFIRMED"
+  | "ALLERGY_CORRECTED"
   | "CLINICAL_WRITE_RECONCILED";
 
 export interface BeginClinicalWriteInput {
   context: RequestContext;
   operation: ClinicalWriteOperation;
   patientId: string;
-  encounterId?: string;
+  encounterId?: string | undefined;
   actorId: string;
   actorRole: string;
   correlationId: string;
   idempotencyKey: string;
   payloadHash: string;
+  previousVersion?: string | undefined;
+  previousResourceHash?: string | undefined;
+  reasonCode?: string | undefined;
+  reasonTextHash?: string | undefined;
 }
 
 export interface ClinicalWriteIntent {
@@ -32,10 +40,10 @@ export interface ClinicalWriteIntent {
   idempotencyReference: string;
   isReplay: boolean;
   status: "PENDING" | "SUCCEEDED" | "FAILED" | "OUTCOME_UNKNOWN";
-  resourceType?: "Observation" | "AllergyIntolerance";
-  resourceId?: string;
-  resourceVersion?: string;
-  errorCode?: string;
+  resourceType?: "Observation" | "AllergyIntolerance" | undefined;
+  resourceId?: string | undefined;
+  resourceVersion?: string | undefined;
+  errorCode?: string | undefined;
 }
 
 export interface ClinicalWriteRecoveryCandidate {
@@ -53,6 +61,10 @@ export interface ClinicalWriteSuccessInput {
   resourceId: string;
   resourceVersion: string;
   correlationId: string;
+  previousVersion?: string | undefined;
+  previousResourceHash?: string | undefined;
+  reasonCode?: string | undefined;
+  reasonTextHash?: string | undefined;
 }
 
 export interface ClinicalWriteFailureInput {

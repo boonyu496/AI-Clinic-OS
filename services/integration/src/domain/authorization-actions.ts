@@ -25,9 +25,11 @@ export const authorizationActionIds = {
   ENCOUNTER_READ: "ENCOUNTER_READ",
   VITAL_SIGN_READ: "VITAL_SIGN_READ",
   VITAL_SIGN_WRITE: "VITAL_SIGN_WRITE",
+  VITAL_SIGN_CORRECT: "VITAL_SIGN_CORRECT",
   ALLERGY_READ: "ALLERGY_READ",
   ALLERGY_RECORD_UNCONFIRMED: "ALLERGY_RECORD_UNCONFIRMED",
   ALLERGY_VERIFY: "ALLERGY_VERIFY",
+  ALLERGY_CORRECT: "ALLERGY_CORRECT",
   DRUG_CATALOG_READ: "DRUG_CATALOG_READ",
   INVENTORY_STATUS_READ: "INVENTORY_STATUS_READ",
   BILLING_SERVICE_ITEM_READ: "BILLING_SERVICE_ITEM_READ",
@@ -133,6 +135,11 @@ export const authorizationActionCatalog: Record<
     allowedRoles: ["DOCTOR", "NURSE"],
     requiredQualification: null,
   },
+  [authorizationActionIds.VITAL_SIGN_CORRECT]: {
+    resourceKind: "OBSERVATION",
+    allowedRoles: ["DOCTOR", "NURSE"],
+    requiredQualification: null,
+  },
   [authorizationActionIds.ALLERGY_READ]: {
     resourceKind: "ALLERGY_INTOLERANCE",
     allowedRoles: ["DOCTOR", "NURSE"],
@@ -147,6 +154,11 @@ export const authorizationActionCatalog: Record<
     resourceKind: "ALLERGY_INTOLERANCE",
     allowedRoles: ["DOCTOR"],
     requiredQualification: "PHYSICIAN",
+  },
+  [authorizationActionIds.ALLERGY_CORRECT]: {
+    resourceKind: "ALLERGY_INTOLERANCE",
+    allowedRoles: ["DOCTOR", "NURSE"],
+    requiredQualification: null,
   },
   [authorizationActionIds.DRUG_CATALOG_READ]: {
     resourceKind: "DRUG_CATALOG",

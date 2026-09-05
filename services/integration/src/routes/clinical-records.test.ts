@@ -32,21 +32,45 @@ function gateway(): ClinicalRecordGateway {
   return {
     assertPatientScope: vi.fn().mockResolvedValue(undefined),
     assertEncounterScope: vi.fn().mockResolvedValue({ patientId: "patient-1" }),
+    assertCareRelationship: vi.fn().mockResolvedValue(undefined),
     listVitalSigns: vi.fn().mockResolvedValue([]),
-    readVitalSign: vi.fn(),
+    readVitalSign: vi.fn().mockResolvedValue({
+      id: "obs-1",
+      version: "1",
+      status: "final",
+      code: "8310-5",
+      value: 36.5,
+      unit: "Cel",
+      effectiveDateTime: "2026-09-05T10:00:00.000Z",
+      performerReference: "PractitionerRole/role-1",
+    }),
     createVitalSign: vi.fn(),
+    correctVitalSign: vi.fn().mockResolvedValue({ id: "obs-1", version: "2" }),
     listAllergies: vi.fn().mockResolvedValue([]),
-    readAllergy: vi.fn(),
+    readAllergy: vi.fn().mockResolvedValue({
+      id: "allergy-1",
+      version: "1",
+      clinicalStatus: "active",
+      verificationStatus: "unconfirmed",
+      noKnownAllergy: false,
+      code: [{ system: "http://snomed.info/sct", code: "227493005" }],
+      recorderReference: "PractitionerRole/role-1",
+      recordedDate: "2026-09-05T09:00:00.000Z",
+    }),
     createAllergy: vi.fn().mockResolvedValue({ id: "allergy-1", version: "1" }),
     verifyAllergy: vi.fn().mockResolvedValue({ id: "allergy-1", version: "2" }),
+    correctAllergy: vi.fn().mockResolvedValue({ id: "allergy-1", version: "2" }),
     findVitalSignByIdempotencyReference: vi.fn(),
     findAllergyByIdempotencyReference: vi.fn(),
   } as ClinicalRecordGateway;
 }
 
-function buildWith(principalValue: AuthenticatedPrincipal) {
+function buildWith(
+  principalValue: AuthenticatedPrincipal,
+  gatewayOverrides: Partial<ClinicalRecordGateway> = {},
+) {
   return buildApp({
-    clinicalRecordGateway: gateway(),
+    clinicalRecordGateway: { ...gateway(), ...gatewayOverrides },
     principalResolver: { resolve: vi.fn().mockResolvedValue(principalValue) },
     clinicalAccessAuditRepository: {
       recordRead: vi.fn().mockResolvedValue(undefined),
@@ -70,6 +94,7 @@ const headers = {
   "x-tenant-id": "tenant-a",
   "x-clinic-id": "clinic-a",
   "idempotency-key": "idempotency-123",
+  "x-care-encounter-id": "encounter-1",
 };
 
 describe("ACI-0114 clinical record routes", () => {
@@ -143,5 +168,142 @@ describe("ACI-0114 clinical record routes", () => {
     expect(response.statusCode).toBe(400);
     expect(response.json().error.code).toBe("VALIDATION_ERROR");
     await app.close();
+  });
+
+  it("enforces X-Care-Encounter-Id header on GET vital-signs and allergies", async () => {
+    const app = buildWith(principal("DOCTOR", "PHYSICIAN"));
+    const { "x-care-encounter-id": _, ...headersWithoutCareEncounter } = headers;
+
+    const res1 = await app.inject({
+      method: "GET",
+      url: "/v1/patients/patient-1/vital-signs",
+      headers: headersWithoutCareEncounter,
+    });
+    expect(res1.statusCode).toBe(400);
+    expect(res1.json().error.code).toBe("VALIDATION_ERROR");
+
+    const res2 = await app.inject({
+      method: "GET",
+      url: "/v1/patients/patient-1/allergies",
+      headers: headersWithoutCareEncounter,
+    });
+    expect(res2.statusCode).toBe(400);
+    expect(res2.json().error.code).toBe("VALIDATION_ERROR");
+
+    // With header succeeds
+    const res3 = await app.inject({
+      method: "GET",
+      url: "/v1/patients/patient-1/vital-signs",
+      headers,
+    });
+    expect(res3.statusCode).toBe(200);
+
+    await app.close();
+  });
+
+  it("handles vital sign correction with weak ETag and Idempotency-Key", async () => {
+    const app = buildWith(principal("DOCTOR", "PHYSICIAN"));
+
+    // Missing If-Match returns 400
+    const resNoEtag = await app.inject({
+      method: "POST",
+      url: "/v1/patients/patient-1/vital-signs/obs-1/corrections",
+      headers,
+      payload: {
+        action: "ENTERED_IN_ERROR",
+        reasonCode: "DEVICE_ERROR",
+      },
+    });
+    expect(resNoEtag.statusCode).toBe(400);
+    expect(resNoEtag.json().error.code).toBe("VALIDATION_ERROR");
+
+    // Strong ETag returns 400
+    const resStrongEtag = await app.inject({
+      method: "POST",
+      url: "/v1/patients/patient-1/vital-signs/obs-1/corrections",
+      headers: { ...headers, "if-match": '"1"' },
+      payload: {
+        action: "ENTERED_IN_ERROR",
+        reasonCode: "DEVICE_ERROR",
+      },
+    });
+    expect(resStrongEtag.statusCode).toBe(400);
+    expect(resStrongEtag.json().error.code).toBe("VALIDATION_ERROR");
+
+    // Valid weak ETag succeeds
+    const resValid = await app.inject({
+      method: "POST",
+      url: "/v1/patients/patient-1/vital-signs/obs-1/corrections",
+      headers: { ...headers, "if-match": 'W/"1"' },
+      payload: {
+        action: "AMEND",
+        reasonCode: "DEVICE_ERROR",
+        replacement: {
+          code: "8310-5",
+          value: 36.9,
+          unit: "Cel",
+          effectiveDateTime: "2026-09-05T10:01:00.000Z",
+        },
+      },
+    });
+    expect(resValid.statusCode).toBe(200);
+    expect(resValid.json().data.item).toMatchObject({ id: "obs-1", version: "2" });
+
+    await app.close();
+  });
+
+  it("handles allergy correction: allows nurse on unconfirmed but denies on confirmed", async () => {
+    const nurseApp = buildWith(principal("NURSE", "REGISTERED_NURSE"), {
+      readAllergy: vi.fn().mockResolvedValue({
+        id: "allergy-1",
+        version: "1",
+        clinicalStatus: "active",
+        verificationStatus: "confirmed",
+        noKnownAllergy: false,
+        code: [{ system: "http://snomed.info/sct", code: "227493005" }],
+        recorderReference: "PractitionerRole/role-1",
+        recordedDate: "2026-09-05T09:00:00.000Z",
+      }),
+    });
+
+    // Nurse cannot correct confirmed allergy -> 403
+    const resNurseDenied = await nurseApp.inject({
+      method: "POST",
+      url: "/v1/patients/patient-1/allergies/allergy-1/corrections",
+      headers: { ...headers, "if-match": 'W/"1"' },
+      payload: {
+        action: "ENTERED_IN_ERROR",
+        reasonCode: "DUPLICATE_RECORD",
+      },
+    });
+    expect(resNurseDenied.statusCode).toBe(403);
+    expect(resNurseDenied.json().error.code).toBe("CLINICAL_INSUFFICIENT_QUALIFICATION");
+    await nurseApp.close();
+
+    // Doctor CAN correct confirmed allergy -> 200
+    const doctorApp = buildWith(principal("DOCTOR", "PHYSICIAN"), {
+      readAllergy: vi.fn().mockResolvedValue({
+        id: "allergy-1",
+        version: "1",
+        clinicalStatus: "active",
+        verificationStatus: "confirmed",
+        noKnownAllergy: false,
+        code: [{ system: "http://snomed.info/sct", code: "227493005" }],
+        recorderReference: "PractitionerRole/role-1",
+        recordedDate: "2026-09-05T09:00:00.000Z",
+      }),
+    });
+    const resDoctorAllowed = await doctorApp.inject({
+      method: "POST",
+      url: "/v1/patients/patient-1/allergies/allergy-1/corrections",
+      headers: { ...headers, "if-match": 'W/"1"' },
+      payload: {
+        action: "ENTERED_IN_ERROR",
+        reasonCode: "DUPLICATE_RECORD",
+      },
+    });
+    expect(resDoctorAllowed.statusCode).toBe(200);
+    expect(resDoctorAllowed.json().data.item).toMatchObject({ id: "allergy-1", version: "2" });
+    await doctorApp.close();
   });
 });

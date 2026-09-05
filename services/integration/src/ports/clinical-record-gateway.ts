@@ -1,8 +1,10 @@
 import type {
+  AllergyCorrectionInput,
   AllergyDto,
   AllergyRecordInput,
   AllergyVerificationInput,
   ClinicalActor,
+  VitalSignCorrectionInput,
   VitalSignDto,
   VitalSignInput,
 } from "../domain/clinical-records.js";
@@ -14,6 +16,11 @@ export interface ClinicalRecordGateway {
     context: RequestContext,
     encounterId: string,
   ): Promise<{ patientId: string }>;
+  assertCareRelationship(
+    context: RequestContext,
+    careEncounterId: string,
+    patientId: string,
+  ): Promise<void>;
   listVitalSigns(
     context: RequestContext,
     patientId: string,
@@ -30,6 +37,16 @@ export interface ClinicalRecordGateway {
     actor: ClinicalActor;
     vitalSign: VitalSignInput;
     idempotencyReference: string;
+  }): Promise<VitalSignDto>;
+  correctVitalSign(input: {
+    context: RequestContext;
+    patientId: string;
+    observationId: string;
+    careEncounterId: string;
+    actor: ClinicalActor;
+    correction: VitalSignCorrectionInput;
+    idempotencyReference: string;
+    expectedVersion: string;
   }): Promise<VitalSignDto>;
   listAllergies(
     context: RequestContext,
@@ -54,6 +71,16 @@ export interface ClinicalRecordGateway {
     actor: ClinicalActor;
     verification: AllergyVerificationInput;
     idempotencyReference: string;
+  }): Promise<AllergyDto>;
+  correctAllergy(input: {
+    context: RequestContext;
+    patientId: string;
+    allergyId: string;
+    careEncounterId: string;
+    actor: ClinicalActor;
+    correction: AllergyCorrectionInput;
+    idempotencyReference: string;
+    expectedVersion: string;
   }): Promise<AllergyDto>;
   findVitalSignByIdempotencyReference(
     context: RequestContext,

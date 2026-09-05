@@ -17,13 +17,16 @@ function gateway(
   return {
     assertPatientScope: vi.fn().mockResolvedValue(undefined),
     assertEncounterScope: vi.fn().mockResolvedValue({ patientId: "patient-1" }),
+    assertCareRelationship: vi.fn().mockResolvedValue(undefined),
     listVitalSigns: vi.fn().mockResolvedValue([]),
     readVitalSign: vi.fn(),
     createVitalSign: vi.fn().mockResolvedValue({ id: "obs-1", version: "1" }),
+    correctVitalSign: vi.fn().mockResolvedValue({ id: "obs-1", version: "2" }),
     listAllergies: vi.fn().mockResolvedValue([]),
     readAllergy: vi.fn(),
     createAllergy: vi.fn().mockResolvedValue({ id: "allergy-1", version: "1" }),
     verifyAllergy: vi.fn().mockResolvedValue({ id: "allergy-1", version: "2" }),
+    correctAllergy: vi.fn().mockResolvedValue({ id: "allergy-1", version: "2" }),
     findVitalSignByIdempotencyReference: vi.fn(),
     findAllergyByIdempotencyReference: vi.fn(),
     ...overrides,
@@ -60,12 +63,16 @@ describe("ClinicalRecordApplicationService", () => {
       service.readAllergies({
         context,
         patientId: "patient-1",
+        careEncounterId: "encounter-1",
         actor,
         correlationId: "corr-1",
       }),
     ).resolves.toEqual({ establishment: "NOT_ESTABLISHED", items: [] });
     expect(recordRead).toHaveBeenCalledWith(
-      expect.objectContaining({ eventType: "ALLERGY_HISTORY_VIEWED" }),
+      expect.objectContaining({
+        eventType: "ALLERGY_HISTORY_VIEWED",
+        encounterId: "encounter-1",
+      }),
     );
   });
 
@@ -85,6 +92,7 @@ describe("ClinicalRecordApplicationService", () => {
       service.readVitalSigns({
         context,
         patientId: "patient-1",
+        careEncounterId: "encounter-1",
         actor,
         correlationId: "corr-2",
       }),
@@ -110,6 +118,7 @@ describe("ClinicalRecordApplicationService", () => {
       service.readAllergies({
         context,
         patientId: "patient-1",
+        careEncounterId: "encounter-1",
         actor,
         correlationId: "corr-allergy-read",
       }),
@@ -333,5 +342,221 @@ describe("ClinicalRecordApplicationService", () => {
       }),
     ).rejects.toMatchObject({ statusCode: 409, code: "ALLERGY_NKA_CONFLICT" });
     expect(verifyAllergy).not.toHaveBeenCalled();
+  });
+
+  it("orchestrates vital sign correction through durable intent, gateway, and success audit", async () => {
+    const begin = vi.fn().mockResolvedValue({
+      id: "intent-vital-correct",
+      idempotencyReference: "a".repeat(64),
+      isReplay: false,
+      status: "PENDING",
+    });
+    const recordSuccess = vi.fn().mockResolvedValue(undefined);
+    const correctVitalSign = vi
+      .fn()
+      .mockResolvedValue({ id: "obs-1", version: "2" });
+    const service = new ClinicalRecordApplicationService({
+      gateway: gateway({
+        readVitalSign: vi.fn().mockResolvedValue({
+          id: "obs-1",
+          version: "1",
+          status: "final",
+          code: "8310-5",
+          value: 36.5,
+          unit: "Cel",
+          effectiveDateTime: "2026-09-05T10:00:00.000Z",
+          performerReference: "PractitionerRole/role-1",
+        }),
+        correctVitalSign,
+      }),
+      accessAuditRepository: { recordRead: vi.fn() },
+      writeIntentRepository: intentRepository({ begin, recordSuccess }),
+    });
+
+    const result = await service.correctVitalSign({
+      context,
+      patientId: "patient-1",
+      observationId: "obs-1",
+      careEncounterId: "encounter-1",
+      expectedVersion: "1",
+      actor,
+      correlationId: "corr-vital-correct",
+      idempotencyKey: "idem-correct-1",
+      correction: {
+        action: "AMEND",
+        reasonCode: "DEVICE_ERROR",
+        replacement: {
+          code: "8310-5",
+          value: 37.0,
+          unit: "Cel",
+          effectiveDateTime: "2026-09-05T10:01:00.000Z",
+        },
+      },
+    });
+
+    expect(result).toEqual({ id: "obs-1", version: "2" });
+    expect(begin).toHaveBeenCalledWith(
+      expect.objectContaining({
+        operation: "VITAL_SIGN_CORRECT",
+        previousVersion: "1",
+        reasonCode: "DEVICE_ERROR",
+      }),
+    );
+    expect(recordSuccess).toHaveBeenCalledWith(
+      expect.objectContaining({
+        eventType: "VITAL_SIGN_CORRECTED",
+        resourceType: "Observation",
+        resourceId: "obs-1",
+        resourceVersion: "2",
+      }),
+    );
+  });
+
+  it("marks outcome unknown and throws 503 when provider times out during vital sign correction", async () => {
+    const markOutcomeUnknown = vi.fn().mockResolvedValue(undefined);
+    const service = new ClinicalRecordApplicationService({
+      gateway: gateway({
+        readVitalSign: vi.fn().mockResolvedValue({
+          id: "obs-1",
+          version: "1",
+          status: "final",
+          code: "8310-5",
+          value: 36.5,
+          unit: "Cel",
+          effectiveDateTime: "2026-09-05T10:00:00.000Z",
+          performerReference: "PractitionerRole/role-1",
+        }),
+        correctVitalSign: vi
+          .fn()
+          .mockRejectedValue(new AppError(504, "CLINICAL_PLATFORM_ERROR", "Gateway timeout", true)),
+      }),
+      accessAuditRepository: { recordRead: vi.fn() },
+      writeIntentRepository: intentRepository({ markOutcomeUnknown }),
+    });
+
+    await expect(
+      service.correctVitalSign({
+        context,
+        patientId: "patient-1",
+        observationId: "obs-1",
+        careEncounterId: "encounter-1",
+        expectedVersion: "1",
+        actor,
+        correlationId: "corr-timeout",
+        idempotencyKey: "idem-timeout-1",
+        correction: {
+          action: "ENTERED_IN_ERROR",
+          reasonCode: "DATA_ENTRY_ERROR",
+        },
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      code: "CLINICAL_WRITE_OUTCOME_UNKNOWN",
+    });
+    expect(markOutcomeUnknown).toHaveBeenCalled();
+  });
+
+  it("enforces state-aware qualification: denies nurse correcting confirmed allergy but allows unconfirmed", async () => {
+    const nurseActor = {
+      id: "nurse-1",
+      role: "NURSE" as const,
+      practitionerRoleReference: "PractitionerRole/nurse-role-1" as const,
+    };
+    const correctAllergy = vi
+      .fn()
+      .mockResolvedValue({ id: "allergy-1", version: "2" });
+    const service = new ClinicalRecordApplicationService({
+      gateway: gateway({
+        readAllergy: vi.fn().mockResolvedValue({
+          id: "allergy-1",
+          version: "1",
+          clinicalStatus: "active",
+          verificationStatus: "confirmed",
+          noKnownAllergy: false,
+          code: [{ system: "http://snomed.info/sct", code: "227493005" }],
+          recorderReference: "PractitionerRole/original-1",
+          recordedDate: "2026-09-05T09:00:00.000Z",
+        }),
+        correctAllergy,
+      }),
+      accessAuditRepository: { recordRead: vi.fn() },
+      writeIntentRepository: intentRepository(),
+    });
+
+    // Nurse cannot correct confirmed allergy
+    await expect(
+      service.correctAllergy({
+        context,
+        patientId: "patient-1",
+        allergyId: "allergy-1",
+        careEncounterId: "encounter-1",
+        expectedVersion: "1",
+        actor: nurseActor,
+        correlationId: "corr-nurse-denied",
+        idempotencyKey: "idem-nurse-1",
+        correction: {
+          action: "ENTERED_IN_ERROR",
+          reasonCode: "DUPLICATE_RECORD",
+        },
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 403,
+      code: "CLINICAL_INSUFFICIENT_QUALIFICATION",
+    });
+    expect(correctAllergy).not.toHaveBeenCalled();
+
+    // Doctor CAN correct confirmed allergy
+    await expect(
+      service.correctAllergy({
+        context,
+        patientId: "patient-1",
+        allergyId: "allergy-1",
+        careEncounterId: "encounter-1",
+        expectedVersion: "1",
+        actor,
+        correlationId: "corr-doctor-allowed",
+        idempotencyKey: "idem-doctor-1",
+        correction: {
+          action: "ENTERED_IN_ERROR",
+          reasonCode: "DUPLICATE_RECORD",
+        },
+      }),
+    ).resolves.toEqual({ id: "allergy-1", version: "2" });
+
+    // Nurse CAN correct unconfirmed allergy
+    const unconfirmedService = new ClinicalRecordApplicationService({
+      gateway: gateway({
+        readAllergy: vi.fn().mockResolvedValue({
+          id: "allergy-2",
+          version: "1",
+          clinicalStatus: "active",
+          verificationStatus: "unconfirmed",
+          noKnownAllergy: false,
+          code: [{ system: "http://snomed.info/sct", code: "227493005" }],
+          recorderReference: "PractitionerRole/original-1",
+          recordedDate: "2026-09-05T09:00:00.000Z",
+        }),
+        correctAllergy: vi.fn().mockResolvedValue({ id: "allergy-2", version: "2" }),
+      }),
+      accessAuditRepository: { recordRead: vi.fn() },
+      writeIntentRepository: intentRepository(),
+    });
+
+    await expect(
+      unconfirmedService.correctAllergy({
+        context,
+        patientId: "patient-1",
+        allergyId: "allergy-2",
+        careEncounterId: "encounter-1",
+        expectedVersion: "1",
+        actor: nurseActor,
+        correlationId: "corr-nurse-allowed",
+        idempotencyKey: "idem-nurse-2",
+        correction: {
+          action: "ENTERED_IN_ERROR",
+          reasonCode: "DATA_ENTRY_ERROR",
+        },
+      }),
+    ).resolves.toEqual({ id: "allergy-2", version: "2" });
   });
 });

@@ -6,6 +6,7 @@ export interface ClinicalReadAuditInput {
   context: RequestContext;
   eventType: ClinicalReadEvent;
   patientId: string;
+  encounterId?: string;
   actorId: string;
   actorRole: string;
   correlationId: string;

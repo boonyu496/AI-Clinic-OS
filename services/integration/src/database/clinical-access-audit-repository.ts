@@ -15,6 +15,7 @@ export function clinicalReadReferenceHash(
         input.context.tenantId,
         input.context.clinicId,
         input.patientId,
+        input.encounterId ?? "",
         input.actorId,
         input.actorRole,
         input.correlationId,
@@ -31,8 +32,8 @@ export class PostgresClinicalAccessAuditRepository implements ClinicalAccessAudi
     await this.database.query(
       `INSERT INTO clinical_access_audit_event (
         id, tenant_id, clinic_id, event_type, actor_id, actor_role,
-        patient_id, correlation_id, resource_hash
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+        patient_id, encounter_id, correlation_id, resource_hash
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
       [
         randomUUID(),
         input.context.tenantId,
@@ -41,6 +42,7 @@ export class PostgresClinicalAccessAuditRepository implements ClinicalAccessAudi
         input.actorId,
         input.actorRole,
         input.patientId,
+        input.encounterId ?? null,
         input.correlationId,
         clinicalReadReferenceHash(input),
       ],

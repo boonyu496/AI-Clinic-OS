@@ -1,9 +1,11 @@
 import { createHash } from "node:crypto";
 import type {
+  AllergyCorrectionInput,
   AllergyHistoryDto,
   AllergyRecordInput,
   AllergyVerificationInput,
   ClinicalActor,
+  VitalSignCorrectionInput,
   VitalSignInput,
 } from "../domain/clinical-records.js";
 import { isNoKnownAllergyCoding } from "../domain/clinical-records.js";
@@ -81,11 +83,13 @@ export class ClinicalRecordApplicationService {
   async readVitalSigns(input: {
     context: RequestContext;
     patientId: string;
+    careEncounterId: string;
     actor: ClinicalActor;
     correlationId: string;
   }) {
-    await this.dependencies.gateway.assertPatientScope(
+    await this.dependencies.gateway.assertCareRelationship(
       input.context,
+      input.careEncounterId,
       input.patientId,
     );
     const items = await this.dependencies.gateway.listVitalSigns(
@@ -97,6 +101,7 @@ export class ClinicalRecordApplicationService {
         context: input.context,
         eventType: "VITAL_SIGNS_VIEWED",
         patientId: input.patientId,
+        encounterId: input.careEncounterId,
         actorId: input.actor.id,
         actorRole: input.actor.role,
         correlationId: input.correlationId,
@@ -111,11 +116,13 @@ export class ClinicalRecordApplicationService {
   async readAllergies(input: {
     context: RequestContext;
     patientId: string;
+    careEncounterId: string;
     actor: ClinicalActor;
     correlationId: string;
   }): Promise<AllergyHistoryDto> {
-    await this.dependencies.gateway.assertPatientScope(
+    await this.dependencies.gateway.assertCareRelationship(
       input.context,
+      input.careEncounterId,
       input.patientId,
     );
     const items = await this.dependencies.gateway.listAllergies(
@@ -127,6 +134,7 @@ export class ClinicalRecordApplicationService {
         context: input.context,
         eventType: "ALLERGY_HISTORY_VIEWED",
         patientId: input.patientId,
+        encounterId: input.careEncounterId,
         actorId: input.actor.id,
         actorRole: input.actor.role,
         correlationId: input.correlationId,
@@ -329,15 +337,226 @@ export class ClinicalRecordApplicationService {
     );
   }
 
+  async correctVitalSign(input: {
+    context: RequestContext;
+    patientId: string;
+    observationId: string;
+    careEncounterId: string;
+    expectedVersion: string;
+    actor: ClinicalActor;
+    correlationId: string;
+    idempotencyKey: string;
+    correction: VitalSignCorrectionInput;
+  }) {
+    await this.dependencies.gateway.assertCareRelationship(
+      input.context,
+      input.careEncounterId,
+      input.patientId,
+    );
+    const current = await this.dependencies.gateway.readVitalSign(
+      input.context,
+      input.patientId,
+      input.observationId,
+    );
+    if (current.status === "entered-in-error") {
+      throw new AppError(
+        409,
+        "CLINICAL_STATE_CONFLICT",
+        "该生命体征记录已作废，不能再次更正。",
+        false,
+      );
+    }
+    if (current.version !== input.expectedVersion) {
+      throw new AppError(
+        409,
+        "CLINICAL_VERSION_CONFLICT",
+        "生命体征记录已被更新，请刷新后再处理。",
+        false,
+      );
+    }
+
+    const previousVersion = current.version;
+    const previousResourceHash = sha256(JSON.stringify(current));
+    const reasonCode = input.correction.reasonCode;
+    const reasonTextHash = input.correction.reasonText
+      ? sha256(input.correction.reasonText)
+      : undefined;
+
+    const intent = await this.beginWrite({
+      context: input.context,
+      operation: "VITAL_SIGN_CORRECT",
+      patientId: input.patientId,
+      encounterId: input.careEncounterId,
+      actor: input.actor,
+      correlationId: input.correlationId,
+      idempotencyKey: input.idempotencyKey,
+      previousVersion,
+      previousResourceHash,
+      reasonCode,
+      ...(reasonTextHash ? { reasonTextHash } : {}),
+      payload: {
+        observationId: input.observationId,
+        careEncounterId: input.careEncounterId,
+        expectedVersion: input.expectedVersion,
+        correction: input.correction,
+      },
+    });
+    if (intent.status === "SUCCEEDED") {
+      return this.readSuccessfulVitalReplay(
+        input.context,
+        input.patientId,
+        intent,
+      );
+    }
+    ensureFreshIntent(intent);
+    return this.executeWrite(
+      intent,
+      input.correlationId,
+      "VITAL_SIGN_CORRECTED",
+      () =>
+        this.dependencies.gateway.correctVitalSign({
+          context: input.context,
+          patientId: input.patientId,
+          observationId: input.observationId,
+          careEncounterId: input.careEncounterId,
+          actor: input.actor,
+          correction: input.correction,
+          idempotencyReference: intent.idempotencyReference,
+          expectedVersion: input.expectedVersion,
+        }),
+      {
+        previousVersion,
+        previousResourceHash,
+        reasonCode,
+        ...(reasonTextHash ? { reasonTextHash } : {}),
+      },
+    );
+  }
+
+  async correctAllergy(input: {
+    context: RequestContext;
+    patientId: string;
+    allergyId: string;
+    careEncounterId: string;
+    expectedVersion: string;
+    actor: ClinicalActor;
+    correlationId: string;
+    idempotencyKey: string;
+    correction: AllergyCorrectionInput;
+  }) {
+    await this.dependencies.gateway.assertCareRelationship(
+      input.context,
+      input.careEncounterId,
+      input.patientId,
+    );
+    const current = await this.dependencies.gateway.readAllergy(
+      input.context,
+      input.patientId,
+      input.allergyId,
+    );
+    if (current.verificationStatus === "entered-in-error") {
+      throw new AppError(
+        409,
+        "CLINICAL_STATE_CONFLICT",
+        "该过敏记录已作废，不能再次更正。",
+        false,
+      );
+    }
+    if (current.version !== input.expectedVersion) {
+      throw new AppError(
+        409,
+        "CLINICAL_VERSION_CONFLICT",
+        "过敏记录已被更新，请刷新后再处理。",
+        false,
+      );
+    }
+    const isDoctor = input.actor.role === "DOCTOR";
+    if (!isDoctor) {
+      const isConfirmedOrRefuted =
+        current.verificationStatus === "confirmed" ||
+        current.verificationStatus === "refuted";
+      const isNka = current.noKnownAllergy;
+      if (isConfirmedOrRefuted || isNka) {
+        throw new AppError(
+          403,
+          "CLINICAL_INSUFFICIENT_QUALIFICATION",
+          "护士仅允许更正待确认(unconfirmed)过敏史，已确认、已否定或无已知过敏记录须由具备医师资格的操作者更正。",
+          false,
+        );
+      }
+    }
+
+    const previousVersion = current.version;
+    const previousResourceHash = sha256(JSON.stringify(current));
+    const reasonCode = input.correction.reasonCode;
+    const reasonTextHash = input.correction.reasonText
+      ? sha256(input.correction.reasonText)
+      : undefined;
+
+    const intent = await this.beginWrite({
+      context: input.context,
+      operation: "ALLERGY_CORRECT",
+      patientId: input.patientId,
+      encounterId: input.careEncounterId,
+      actor: input.actor,
+      correlationId: input.correlationId,
+      idempotencyKey: input.idempotencyKey,
+      previousVersion,
+      previousResourceHash,
+      reasonCode,
+      ...(reasonTextHash ? { reasonTextHash } : {}),
+      payload: {
+        allergyId: input.allergyId,
+        careEncounterId: input.careEncounterId,
+        expectedVersion: input.expectedVersion,
+        correction: input.correction,
+      },
+    });
+    if (intent.status === "SUCCEEDED") {
+      return this.readSuccessfulAllergyReplay(
+        input.context,
+        input.patientId,
+        intent,
+      );
+    }
+    ensureFreshIntent(intent);
+    return this.executeWrite(
+      intent,
+      input.correlationId,
+      "ALLERGY_CORRECTED",
+      () =>
+        this.dependencies.gateway.correctAllergy({
+          context: input.context,
+          patientId: input.patientId,
+          allergyId: input.allergyId,
+          careEncounterId: input.careEncounterId,
+          actor: input.actor,
+          correction: input.correction,
+          idempotencyReference: intent.idempotencyReference,
+          expectedVersion: input.expectedVersion,
+        }),
+      {
+        previousVersion,
+        previousResourceHash,
+        reasonCode,
+        ...(reasonTextHash ? { reasonTextHash } : {}),
+      },
+    );
+  }
+
   private async beginWrite(input: {
     context: RequestContext;
     operation: ClinicalWriteOperation;
     patientId: string;
-    encounterId?: string;
+    encounterId?: string | undefined;
     actor: ClinicalActor;
     correlationId: string;
     idempotencyKey: string;
     payload: unknown;
+    previousVersion?: string | undefined;
+    previousResourceHash?: string | undefined;
+    reasonCode?: string | undefined;
+    reasonTextHash?: string | undefined;
   }) {
     try {
       return await this.dependencies.writeIntentRepository.begin({
@@ -349,6 +568,18 @@ export class ClinicalRecordApplicationService {
         actorRole: input.actor.role,
         correlationId: input.correlationId,
         idempotencyKey: input.idempotencyKey,
+        ...(input.previousVersion !== undefined
+          ? { previousVersion: input.previousVersion }
+          : {}),
+        ...(input.previousResourceHash !== undefined
+          ? { previousResourceHash: input.previousResourceHash }
+          : {}),
+        ...(input.reasonCode !== undefined
+          ? { reasonCode: input.reasonCode }
+          : {}),
+        ...(input.reasonTextHash !== undefined
+          ? { reasonTextHash: input.reasonTextHash }
+          : {}),
         payloadHash: stablePayloadHash({
           operation: input.operation,
           context: input.context,
@@ -369,6 +600,12 @@ export class ClinicalRecordApplicationService {
     correlationId: string,
     eventType: ClinicalWriteEvent,
     operation: () => Promise<T>,
+    metadata?: {
+      previousVersion?: string | undefined;
+      previousResourceHash?: string | undefined;
+      reasonCode?: string | undefined;
+      reasonTextHash?: string | undefined;
+    },
   ): Promise<T> {
     let result: T;
     try {
@@ -407,12 +644,23 @@ export class ClinicalRecordApplicationService {
         intentId: intent.id,
         eventType,
         resourceType:
-          eventType === "VITAL_SIGN_RECORDED"
+          eventType === "VITAL_SIGN_RECORDED" ||
+          eventType === "VITAL_SIGN_CORRECTED"
             ? "Observation"
             : "AllergyIntolerance",
         resourceId: result.id,
         resourceVersion: result.version,
         correlationId,
+        ...(metadata?.previousVersion
+          ? { previousVersion: metadata.previousVersion }
+          : {}),
+        ...(metadata?.previousResourceHash
+          ? { previousResourceHash: metadata.previousResourceHash }
+          : {}),
+        ...(metadata?.reasonCode ? { reasonCode: metadata.reasonCode } : {}),
+        ...(metadata?.reasonTextHash
+          ? { reasonTextHash: metadata.reasonTextHash }
+          : {}),
       });
     } catch {
       try {
