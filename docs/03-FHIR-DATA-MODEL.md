@@ -34,13 +34,13 @@ receipt 是 Integration 的短期工作流门禁，不写入 FHIR Patient，也�
 
 ## ACI-0114 生命体征与过敏史候选契约
 
-状态：`APPROVED CONTRACT / PARTIAL IMPLEMENTATION CANDIDATE`。完整决策、权限、审计与未决项见 [ADR-008](./adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md)。`NOT_ESTABLISHED` 方案和契约已获批准；当前业务代码候选仍须独立复核，且不等于真实 Medplum 集成验证。
+状态：`APPROVED CORE CONTRACT / PROPOSED ADDENDUM / PARTIAL IMPLEMENTATION CANDIDATE`。核心决策见 [ADR-008](./adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md)，更正与 care relationship 候选见 [ADR-008 补充 01](./adr/ADR-008-ADDENDUM-01-CORRECTION-AND-CARE-RELATIONSHIP.md)。`NOT_ESTABLISHED` 方案和核心契约已获批准；补充契约、当前业务代码候选仍须各自独立复核，且不等于真实 Medplum 集成验证。
 
 生命体征按 FHIR R4 Vital Signs Profile 使用固定 LOINC/UCUM registry。P0 仅接受呼吸频率 `9279-1 /min`、心率 `8867-4 /min`、血氧 `2708-6 %`、体温 `8310-5 Cel`、身高 `8302-2 cm`、体重 `29463-7 kg`，以及血压 panel `85354-9` 下的收缩压 `8480-6 mm[Hg]` 与舒张压 `8462-4 mm[Hg]`。不接受自由文本单位或隐式换算；performer 必须由服务端可信 `PractitionerRole` 派生。
 
 具体过敏/不耐受与医生确认的“无已知过敏”使用 `AllergyIntolerance`。NKA 使用 SNOMED CT `716186003`，空集合不得解释为 NKA。临床安全负责人已批准 P0 `NOT_ESTABLISHED` 方案：缺少过敏资源只返回 `NOT_ESTABLISHED`，不得伪造 `UNKNOWN`、`NOT_ASKED` 或 NKA 临床事实；持久化区分留待后续受控 `List` 范围扩展。
 
-两类资源均禁止硬删除；更正采用 FHIR version-aware update、并发冲突检查与 append-only 审计。该契约尚未连接真实 Medplum/OIDC/PostgreSQL，不具备 `INTEGRATION-VERIFIED` 或更高声明。
+两类资源均禁止硬删除；更正采用 FHIR version-aware update、`If-Match` 并发检查与 append-only 审计。Observation 更正保留原 subject/encounter/performer；AllergyIntolerance 更正保留原 patient/recorder/recordedDate，且不得借 correction 改变 verification 状态。`entered-in-error` AllergyIntolerance 必须移除 `clinicalStatus`；可选更正说明作为新 Annotation 追加到 FHIR `note`，不覆盖既有 note。该补充尚待临床安全批准，且未连接真实 Medplum/OIDC/PostgreSQL，不具备 `INTEGRATION-VERIFIED` 或更高声明。
 
 ## AI 草稿
 

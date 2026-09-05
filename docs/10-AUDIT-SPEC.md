@@ -41,6 +41,8 @@ ACI-0114 事件为 `VITAL_SIGNS_VIEWED`、`VITAL_SIGN_WRITE_INTENT`、`VITAL_SIG
 
 上述事件可保存 actor、role、tenant、clinic、patient/encounter/FHIR resource 标识、操作类型、FHIR version、correlation ID、幂等引用哈希、before/after hash、结果和关联旧事件 ID；不得保存生命体征数值、过敏物质或反应文本、FHIR 原文、患者姓名或原始幂等键。审计/对账表是操作证据，不是第二套临床事实源。
 
+ADR-008 补充 01 要求 patient-level 读取事件保存经服务端验证的 care `encounter_id`；不得保存原始 `X-Care-Encounter-Id` header。既有迁移 `0009` 不改写，后续以新迁移补齐字段与索引。`VITAL_SIGN_CORRECTED` / `ALLERGY_CORRECTED` 还保存 expected/before/after version、before/after hash、`reasonCode` 与 `reasonText` SHA-256；原始 `reasonText` 和 replacement 临床正文只进入 Medplum/FHIR，不进入 Integration 审计、幂等表或普通日志。该补充在临床安全批准与独立复核前保持 `STOP_NO_WRITE`。
+
 ## 约束
 
 - 审计与应用日志分离；普通日志不得记录完整病历、证件号、密钥或原始音频；

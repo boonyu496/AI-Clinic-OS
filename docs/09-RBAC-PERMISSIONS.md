@@ -36,11 +36,12 @@ SOLO 模式允许 DOCTOR 完成全部 P0 日常操作；这不意味着医生确
 
 ## ACI-0114 权限（已批准，部分实现候选）
 
-- `VITAL_SIGN_READ`、`ALLERGY_READ`：需要有效 tenant/clinic membership、Patient scope、必要的 Encounter/care relationship 与当前临床资格；读取审计失败时不得返回数据。
+- `VITAL_SIGN_READ`、`ALLERGY_READ`：需要有效 tenant/clinic membership、Patient scope、当前临床资格，并由服务端核验 `X-Care-Encounter-Id` 指向同 scope、同 Patient、`in-progress` 的 Encounter；该 header 本身不授予权限。读取审计失败时不得返回数据。
 - `VITAL_SIGN_WRITE`：DOCTOR 或 NURSE；CLINIC_ADMIN 只有在同时具备有效 DOCTOR/NURSE 临床角色和资格时允许。角色名称本身不授权。
 - `ALLERGY_RECORD_UNCONFIRMED`：DOCTOR 或 NURSE 可记录 `unconfirmed`；不得确认或自动提升状态。
 - `ALLERGY_VERIFY`、`ALLERGY_REFUTE`、`ALLERGY_CONFIRM_NKA`：仅具备 PHYSICIAN 资格的 DOCTOR。SOLO 模式不改变此专业边界。
-- `ALLERGY_CORRECT`、`VITAL_SIGN_CORRECT`：除相应写权限外，还须提交当前 FHIR version 和更正理由；禁止硬删除。
+- `VITAL_SIGN_CORRECT`：仅 `DOCTOR + PHYSICIAN` 或 `NURSE + REGISTERED_NURSE`，并须满足 encounter-bound care relationship、`If-Match`、幂等键与更正理由；不得覆盖原 performer。
+- `ALLERGY_CORRECT`：unconfirmed 非 NKA 允许上述医师或护士组合；confirmed、refuted 或 NKA 仅允许 `DOCTOR + PHYSICIAN`；entered-in-error 禁止再次更正。更正不得承担 verification transition，也不得覆盖原 recorder/recordedDate。
 - 所有权限由服务端 AuthorizationService 基于 actor、action、tenant、clinic、Patient、Encounter、resource state 与 qualification 判定。未知动作、属性缺失、跨范围或审计不可用均默认拒绝；前端隐藏、浏览器 storage 与 scope header 不能替代授权。
 
-本节与 [ADR-008](./adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md) 已获临床安全批准。当前候选在服务端动作目录之外额外要求当前 scope 的有效临床资格和 `PractitionerRole` 绑定；verify 继续要求 `DOCTOR + PHYSICIAN`。真实身份系统和 care-relationship 仍未集成验证。
+本节核心权限与 [ADR-008](./adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md) 已获临床安全批准；新增的 care relationship 与 correction 权限细节来自 [ADR-008 补充 01](./adr/ADR-008-ADDENDUM-01-CORRECTION-AND-CARE-RELATIONSHIP.md)，当前仍待临床安全批准和独立复核。真实身份系统和 care relationship 仍未集成验证。

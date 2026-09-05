@@ -81,13 +81,14 @@ Patient 路由要求 `x-tenant-id`、`x-clinic-id`；Patient 建档、人工确�
 
 ## ACI-0114 端点（部分实现候选）
 
-本节契约已获临床安全负责人批准。当前隔离分支已实现下列五个已冻结端点；业务代码候选仍须独立复核和真实 Medplum/OIDC/PostgreSQL 验证。更正端点的具体 URL 与读接口的 care-relationship 载体尚未在获批契约中冻结，因此保持 `STOP_NO_WRITE`，不得由实现者临时发明。
+本节核心契约已获临床安全负责人批准。当前隔离分支已实现下列五个既有端点；业务代码候选仍须独立复核和真实 Medplum/OIDC/PostgreSQL 验证。更正与 care relationship 的精确补充已形成候选，见 [ADR-008 补充 01](./adr/ADR-008-ADDENDUM-01-CORRECTION-AND-CARE-RELATIONSHIP.md)，但在临床安全批准与独立复核前仍为 `STOP_NO_WRITE`。
 
 - `GET /v1/patients/:patientId/vital-signs`：授权、Patient scope 与 `VITAL_SIGNS_VIEWED` 审计全部成功后，返回受控 registry 的最小生命体征 DTO；审计失败返回 503 且不返回数据。
 - `POST /v1/encounters/:encounterId/vital-signs`：要求 `Idempotency-Key`、当前 Encounter/Patient scope、临床资格、固定 LOINC/UCUM、有限十进制值、服务端 performer 与允许的 effective time。血压必须一次提交成对的收缩压/舒张压。
 - `GET /v1/patients/:patientId/allergies`：审计成功后返回当前、refuted 与 entered-in-error 状态的最小可辨识 DTO；空集合只返回 `NOT_ESTABLISHED`，不得解释为 NKA。
 - `POST /v1/patients/:patientId/allergies`：DOCTOR 或 NURSE 仅创建 `unconfirmed` 记录；调用方不得自报 recorder。要求 `Idempotency-Key`。
 - `POST /v1/patients/:patientId/allergies/:allergyId/verify`：仅具备 PHYSICIAN 资格的 DOCTOR 可确认、refute 或确认 NKA；必须提交目标 FHIR version，冲突返回 409。
-- 更正端点必须 version-aware，禁止硬删除和 last-write-wins；具体路径在临床安全审批时冻结，不在实现中临时发明。
+- patient-level 读取与更正必须携带 `X-Care-Encounter-Id`，但该值只是不可信定位符；服务端须核验可信 principal、当前 tenant/clinic、`in-progress` Encounter、路由 Patient 与资源引用后才建立 encounter-bound care relationship。
+- 更正使用 `POST /v1/patients/:patientId/vital-signs/:observationId/corrections` 与 `POST /v1/patients/:patientId/allergies/:allergyId/corrections`；必须同时提供 `Idempotency-Key`、`If-Match: W/"<versionId>"` 与 `X-Care-Encounter-Id`。严格载荷、权限矩阵、状态冲突、审计字段与迁移约束以 ADR-008 补充 01 为准。
 
-高风险写入统一执行：授权与 scope → 输入/FHIR 校验 → durable audit intent/outbox → Medplum conditional/versioned write → append-only outcome。intent 失败时不调用 Medplum；timeout-after-success 或 outcome 写入失败返回 `503 CLINICAL_WRITE_OUTCOME_UNKNOWN`，客户端必须使用原幂等键等待对账，不得换 key 盲重试。Integration 运行时按同一散列幂等引用周期查询 Medplum 并追加 `CLINICAL_WRITE_RECONCILED`；单个候选失败不得阻塞同批其他候选，日志只记录计数、correlation ID 与稳定错误码。稳定错误至少区分 `VALIDATION_ERROR`、`PERMISSION_DENIED`、`CLINICAL_RESOURCE_NOT_FOUND`、`CLINICAL_VERSION_CONFLICT`、`CLINICAL_PLATFORM_UNAVAILABLE`、`CLINICAL_AUDIT_UNAVAILABLE` 与 `CLINICAL_WRITE_OUTCOME_UNKNOWN`。
+高风险写入统一执行：授权与 scope → 输入/FHIR 校验 → durable audit intent/outbox → Medplum conditional/versioned write → append-only outcome。intent 失败时不调用 Medplum；timeout-after-success 或 outcome 写入失败返回 `503 CLINICAL_WRITE_OUTCOME_UNKNOWN`，客户端必须使用原幂等键等待对账，不得换 key 盲重试。Integration 运行时按同一散列幂等引用周期查询 Medplum 并追加 `CLINICAL_WRITE_RECONCILED`；单个候选失败不得阻塞同批其他候选，日志只记录计数、correlation ID 与稳定错误码。稳定错误至少区分 `VALIDATION_ERROR`、`PERMISSION_DENIED`、`CLINICAL_RESOURCE_NOT_FOUND`、`CLINICAL_VERSION_CONFLICT`、`CLINICAL_STATE_CONFLICT`、`IDEMPOTENCY_CONFLICT`、`CLINICAL_PLATFORM_UNAVAILABLE`、`CLINICAL_AUDIT_UNAVAILABLE` 与 `CLINICAL_WRITE_OUTCOME_UNKNOWN`。

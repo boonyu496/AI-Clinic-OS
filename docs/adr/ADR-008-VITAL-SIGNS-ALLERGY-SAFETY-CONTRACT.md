@@ -11,6 +11,8 @@ ACI-0114 需要在不建立第二套临床事实源的前提下，提供生命�
 
 本 ADR 已由临床安全负责人批准并完成契约独立复核。它授权在受控 TaskRequest 范围内形成业务实现候选，但不代表业务代码已经独立验收，也不代表真实 Medplum/OIDC/PostgreSQL 已联调。
 
+版本感知更正与 patient-level 读取 care relationship 的精确契约见 [ADR-008 补充 01](./ADR-008-ADDENDUM-01-CORRECTION-AND-CARE-RELATIONSHIP.md)。该补充当前是已落盘的候选，尚未获得临床安全批准与独立复核，因此其中新增端点继续 `STOP_NO_WRITE`。
+
 ## 候选决策
 
 ### 1. 数据所有权与范围
