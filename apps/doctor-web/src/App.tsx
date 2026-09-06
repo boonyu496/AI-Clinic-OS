@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Button, Card, StatusBadge } from "@ai-clinic/ui";
+import { ClinicalScribePanel } from "./AppClinicalScribePanel";
 import {
   applyAiDraftToNoteDraft,
   ClinicApiError,
@@ -1645,6 +1646,8 @@ export function DoctorWorkspacePanel({
               </ol>
             )}
           </Card>
+
+          <ClinicalScribePanel encounterId={workspace.currentEncounter.id} />
 
           <Card className="clinical-history-card" title="确认临床事实">
             {clinicalHistoryState === "loading" && (

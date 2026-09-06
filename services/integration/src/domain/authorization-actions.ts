@@ -33,6 +33,8 @@ export const authorizationActionIds = {
   ALLERGY_VERIFY: "ALLERGY_VERIFY",
   ALLERGY_CORRECT: "ALLERGY_CORRECT",
   CLINICAL_HISTORY_READ: "CLINICAL_HISTORY_READ",
+  CLINICAL_SCRIBE_READ: "CLINICAL_SCRIBE_READ",
+  CLINICAL_SCRIBE_CONTROL: "CLINICAL_SCRIBE_CONTROL",
   DRUG_CATALOG_READ: "DRUG_CATALOG_READ",
   INVENTORY_STATUS_READ: "INVENTORY_STATUS_READ",
   BILLING_SERVICE_ITEM_READ: "BILLING_SERVICE_ITEM_READ",
@@ -174,6 +176,16 @@ export const authorizationActionCatalog: Record<
     requiredQualification: null,
   },
   [authorizationActionIds.CLINICAL_HISTORY_READ]: {
+    resourceKind: "ENCOUNTER",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
+  },
+  [authorizationActionIds.CLINICAL_SCRIBE_READ]: {
+    resourceKind: "ENCOUNTER",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
+  },
+  [authorizationActionIds.CLINICAL_SCRIBE_CONTROL]: {
     resourceKind: "ENCOUNTER",
     allowedRoles: ["DOCTOR"],
     requiredQualification: "PHYSICIAN",

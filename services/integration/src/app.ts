@@ -13,6 +13,9 @@ import type { ClinicalRecordGateway } from "./ports/clinical-record-gateway.js";
 import type { ClinicalRecordAuditRepository } from "./ports/clinical-record-audit-repository.js";
 import type { ClinicalAccessAuditRepository } from "./ports/clinical-access-audit-repository.js";
 import type { ClinicalWriteIntentRepository } from "./ports/clinical-write-intent-repository.js";
+import type { ClinicalScribeAudioStorage } from "./ports/clinical-scribe-audio-storage.js";
+import type { ClinicalScribeConsentMaterialProvider } from "./ports/clinical-scribe-consent-material.js";
+import type { ClinicalScribeRepository } from "./ports/clinical-scribe-repository.js";
 import type { DrugCatalogReader } from "./ports/drug-catalog-reader.js";
 import type { EncounterAccessAuditRepository } from "./ports/encounter-access-audit-repository.js";
 import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
@@ -28,6 +31,7 @@ import { registerBillingRoutes } from "./routes/billing.js";
 import { registerClinicAdminRoutes } from "./routes/clinic-admin.js";
 import { registerClinicalNoteRoutes } from "./routes/clinical-notes.js";
 import { registerClinicalRecordRoutes } from "./routes/clinical-records.js";
+import { registerClinicalScribeRoutes } from "./routes/clinical-scribe.js";
 import { registerDoctorWorkspaceRoutes } from "./routes/doctor-workspace.js";
 import { registerDrugCatalogRoutes } from "./routes/drug-catalog.js";
 import { registerEncounterRoutes } from "./routes/encounters.js";
@@ -46,6 +50,9 @@ export interface BuildAppOptions {
   clinicalRecordAuditRepository?: ClinicalRecordAuditRepository;
   clinicalAuditOperationKey?: string;
   clinicalWriteIntentRepository?: ClinicalWriteIntentRepository;
+  clinicalScribeRepository?: ClinicalScribeRepository;
+  clinicalScribeConsentMaterialProvider?: ClinicalScribeConsentMaterialProvider;
+  clinicalScribeAudioStorage?: ClinicalScribeAudioStorage;
   encounterNoteRepository?: EncounterNoteRepository;
   aiDraftRepository?: AiDraftRepository;
   aiDraftApplicationService?: AiDraftApplicationService;
@@ -265,6 +272,27 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     ...(options.clinicalWriteIntentRepository
       ? { clinicalWriteIntentRepository: options.clinicalWriteIntentRepository }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    authorizationService,
+  });
+  registerClinicalScribeRoutes(app, {
+    ...(options.clinicalGateway
+      ? { clinicalGateway: options.clinicalGateway }
+      : {}),
+    ...(options.clinicalScribeRepository
+      ? { clinicalScribeRepository: options.clinicalScribeRepository }
+      : {}),
+    ...(options.clinicalScribeConsentMaterialProvider
+      ? {
+          clinicalScribeConsentMaterialProvider:
+            options.clinicalScribeConsentMaterialProvider,
+        }
+      : {}),
+    ...(options.clinicalScribeAudioStorage
+      ? { clinicalScribeAudioStorage: options.clinicalScribeAudioStorage }
       : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }

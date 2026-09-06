@@ -674,6 +674,101 @@ h2 {
   margin: 0 0 var(--clinic-space-3);
 }
 
+.scribe-card {
+  background: var(--clinic-color-surface);
+  border: 1px solid var(--clinic-color-border);
+  border-left: 4px solid var(--clinic-color-primary-600);
+  border-radius: var(--clinic-radius-card);
+  display: grid;
+  gap: var(--clinic-space-4);
+  padding: var(--clinic-space-5);
+}
+
+.scribe-card__header,
+.scribe-session__actions,
+.scribe-consent__fields {
+  align-items: center;
+  display: flex;
+  gap: var(--clinic-space-3);
+  justify-content: space-between;
+}
+
+.scribe-card__state {
+  color: var(--clinic-color-text-secondary);
+  font-size: var(--clinic-font-size-body);
+}
+
+.scribe-card__alert,
+.scribe-card__test-flag {
+  color: var(--clinic-color-danger);
+  margin: 0;
+}
+
+.scribe-consent,
+.scribe-session {
+  display: grid;
+  gap: var(--clinic-space-4);
+}
+
+.scribe-consent__text {
+  background: var(--clinic-color-background);
+  border: 1px solid var(--clinic-color-border);
+  border-radius: var(--clinic-radius-control);
+  margin: 0;
+  padding: var(--clinic-space-4);
+  white-space: pre-wrap;
+}
+
+.scribe-consent__fields > label,
+.scribe-consent__confirmation {
+  display: flex;
+  gap: var(--clinic-space-2);
+}
+
+.scribe-consent__fields > label {
+  align-items: flex-start;
+  flex: 1;
+  flex-direction: column;
+}
+
+.scribe-consent__fields select {
+  border: 1px solid var(--clinic-color-border);
+  border-radius: var(--clinic-radius-control);
+  min-height: 40px;
+  padding: 0 var(--clinic-space-3);
+  width: 100%;
+}
+
+.scribe-consent__confirmation {
+  align-items: flex-start;
+}
+
+.scribe-consent__confirmation input {
+  height: 18px;
+  margin: 2px 0 0;
+  width: 18px;
+}
+
+.scribe-session dl {
+  display: grid;
+  gap: var(--clinic-space-4);
+  grid-template-columns: repeat(2, 1fr);
+  margin: 0;
+}
+
+.scribe-session dt {
+  color: var(--clinic-color-text-muted);
+  font-size: var(--clinic-font-size-caption);
+}
+
+.scribe-session dd {
+  margin: var(--clinic-space-1) 0 0;
+}
+
+.scribe-session__actions {
+  justify-content: flex-start;
+}
+
 .clinical-history-section {
   display: grid;
   gap: var(--clinic-space-2);

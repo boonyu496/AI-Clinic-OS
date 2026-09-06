@@ -42,6 +42,15 @@
 
 事件表中的 `eventId` 全局唯一。消费者在本地保存处理结果，同一事件重复投递不得重复创建业务事实。
 
+## ACI-0117 问诊录音控制 API
+
+- `GET /v1/encounters/:encounterId/clinical-scribe/capability`：返回 `READY`、`UNAVAILABLE_CONSENT_MATERIAL` 或 `UNAVAILABLE_STORAGE`；只有 `READY` 携带版本化展示全文和 SHA-256。
+- `GET /v1/encounters/:encounterId/clinical-scribe/session`：返回当前会话最小 DTO 或 `null`，不返回 Patient、对象存储引用、音频、密钥或同意全文。
+- `POST /v1/encounters/:encounterId/clinical-scribe/sessions`：要求 `Idempotency-Key` 和与当前材料完全匹配的显式 consent attestation。
+- `POST /v1/encounters/:encounterId/clinical-scribe/sessions/:sessionId/actions`：只接受 `PAUSE`、`RESUME`、`STOP`、`WITHDRAW_CONSENT` 与正整数 `expectedVersion`。
+
+上述端点只建立 session/control 契约，不接收真实音频。缺少准确批准材料、可信身份、Encounter、仓储、审计或加密存储时失败关闭；`WITHDRAW_CONSENT` 删除失败返回 `CLINICAL_SCRIBE_DELETION_PENDING` 并保留人工对账状态。手工问诊和病历编辑不得依赖这些端点成功。
+
 ## 同步状态
 
 ```text

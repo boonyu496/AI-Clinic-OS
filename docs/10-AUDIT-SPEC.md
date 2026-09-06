@@ -39,6 +39,8 @@ ACI-0114 事件为 `VITAL_SIGNS_VIEWED`、`VITAL_SIGN_WRITE_INTENT`、`VITAL_SIG
 
 ACI-0116 读取事件为 `CLINICAL_HISTORY_VIEWED`。该事件复用 `clinical_access_audit_event`，记录 actor、role、tenant、clinic、patient、encounter、correlation ID 与已返回资源 ID 的引用哈希；不得写入过敏物质、生命体征数值、病史正文、FHIR 原文或患者姓名。审计失败时历史读取必须 503 失败关闭。
 
+ACI-0117 使用独立 append-only `clinical_scribe_audit_event`，事件为 `SESSION_STARTED`、`SESSION_VIEWED`、`SESSION_PAUSED`、`SESSION_RESUMED`、`SESSION_STOPPED`、`CONSENT_WITHDRAWN`、`SESSION_EXPIRED`、`STORAGE_DELETED`、`STORAGE_DELETE_FAILED`。事件只保存 actor/role、tenant、clinic、Encounter、session、correlation ID、幂等键哈希、引用哈希、结果与稳定 failure code；不得保存患者姓名、同意全文、原始音频、转写、对象存储密钥或原始幂等键。启动审计失败时 session 与已分配容器必须补偿清理；撤回或到期删除失败必须记录 `DELETION_PENDING` 并进入人工对账。
+
 读取事件必须在返回患者数据前成功写入。写入必须先持久化 durable intent/outbox，再调用 Medplum，最后追加 outcome；intent 失败时不得调用 Medplum。timeout-after-success 或 outcome 失败时记录可恢复状态并返回 `CLINICAL_WRITE_OUTCOME_UNKNOWN`，由同一幂等引用对账，不能把不确定结果伪装成失败后重新创建。
 
 上述事件可保存 actor、role、tenant、clinic、patient/encounter/FHIR resource 标识、操作类型、FHIR version、correlation ID、幂等引用哈希、before/after hash、结果和关联旧事件 ID；不得保存生命体征数值、过敏物质或反应文本、FHIR 原文、患者姓名或原始幂等键。审计/对账表是操作证据，不是第二套临床事实源。

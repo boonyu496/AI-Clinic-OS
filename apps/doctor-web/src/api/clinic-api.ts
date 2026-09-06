@@ -72,6 +72,44 @@ export interface ClinicalHistoryView {
   vitalSigns: ClinicalHistorySection;
 }
 
+export type ClinicalScribeCapability =
+  | {
+      state: "READY";
+      material: {
+        version: string;
+        displayText: string;
+        contentSha256: string;
+        expiresAt?: string;
+        syntheticTestOnly: boolean;
+      };
+    }
+  | {
+      state: "UNAVAILABLE_CONSENT_MATERIAL" | "UNAVAILABLE_STORAGE";
+      material: null;
+    };
+
+export interface ClinicalScribeSession {
+  id: string;
+  encounterId: string;
+  status: "RECORDING" | "PAUSED" | "STOPPED" | "CONSENT_WITHDRAWN";
+  storageState: "READY" | "DELETION_PENDING" | "DELETED";
+  version: number;
+  startedAt: string;
+  updatedAt: string;
+  stoppedAt?: string;
+  consentWithdrawnAt?: string;
+  expiresAt: string;
+  consent: {
+    materialVersion: string;
+    subject: "PATIENT" | "LEGAL_REPRESENTATIVE";
+    method: "VERBAL" | "WRITTEN";
+    confirmedAt: string;
+  };
+}
+
+export type ClinicalScribeAction =
+  "PAUSE" | "RESUME" | "STOP" | "WITHDRAW_CONSENT";
+
 export interface NoteDraftInput {
   subjective?: string;
   objective?: string;
@@ -371,6 +409,82 @@ export async function getClinicalHistory(
     `/v1/encounters/${encodeURIComponent(encounterId)}/clinical-history`,
   );
   return toClinicalHistoryView(response.data.history);
+}
+
+export async function getClinicalScribeCapability(
+  encounterId: string,
+): Promise<ClinicalScribeCapability> {
+  const response = await apiRequest<{
+    data: { capability: ClinicalScribeCapability };
+  }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/clinical-scribe/capability`,
+  );
+  return response.data.capability;
+}
+
+export async function getClinicalScribeSession(
+  encounterId: string,
+): Promise<ClinicalScribeSession | null> {
+  const response = await apiRequest<{
+    data: { session: ClinicalScribeSession | null };
+  }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/clinical-scribe/session`,
+  );
+  return response.data.session;
+}
+
+export async function startClinicalScribeSession(input: {
+  encounterId: string;
+  idempotencyKey: string;
+  consent: {
+    materialVersion: string;
+    materialContentSha256: string;
+    subject: "PATIENT" | "LEGAL_REPRESENTATIVE";
+    method: "VERBAL" | "WRITTEN";
+    confirmedAt: string;
+    explicitlyConfirmed: true;
+  };
+}): Promise<ClinicalScribeSession> {
+  const response = await apiRequest<{
+    data: { session: ClinicalScribeSession; replayed: boolean };
+  }>(
+    `/v1/encounters/${encodeURIComponent(input.encounterId)}/clinical-scribe/sessions`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": input.idempotencyKey,
+      },
+      body: JSON.stringify({ consent: input.consent }),
+    },
+  );
+  return response.data.session;
+}
+
+export async function transitionClinicalScribeSession(input: {
+  encounterId: string;
+  sessionId: string;
+  action: ClinicalScribeAction;
+  expectedVersion: number;
+  idempotencyKey: string;
+}): Promise<ClinicalScribeSession> {
+  const response = await apiRequest<{
+    data: { session: ClinicalScribeSession; replayed: boolean };
+  }>(
+    `/v1/encounters/${encodeURIComponent(input.encounterId)}/clinical-scribe/sessions/${encodeURIComponent(input.sessionId)}/actions`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": input.idempotencyKey,
+      },
+      body: JSON.stringify({
+        action: input.action,
+        expectedVersion: input.expectedVersion,
+      }),
+    },
+  );
+  return response.data.session;
 }
 
 interface RawCoded {

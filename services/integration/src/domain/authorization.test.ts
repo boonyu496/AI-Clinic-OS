@@ -48,6 +48,8 @@ describe("authorization action catalog", () => {
       "ALLERGY_VERIFY",
       "ALLERGY_CORRECT",
       "CLINICAL_HISTORY_READ",
+      "CLINICAL_SCRIBE_READ",
+      "CLINICAL_SCRIBE_CONTROL",
       "DRUG_CATALOG_READ",
       "INVENTORY_STATUS_READ",
       "BILLING_SERVICE_ITEM_READ",
@@ -114,6 +116,16 @@ describe("authorization action catalog", () => {
       allowedRoles: ["DOCTOR"],
       requiredQualification: "PHYSICIAN",
     });
+    for (const action of [
+      "CLINICAL_SCRIBE_READ",
+      "CLINICAL_SCRIBE_CONTROL",
+    ] as const) {
+      expect(authorizationActionCatalog[action]).toEqual({
+        resourceKind: "ENCOUNTER",
+        allowedRoles: ["DOCTOR"],
+        requiredQualification: "PHYSICIAN",
+      });
+    }
     expect(authorizationActionCatalog.VITAL_SIGN_WRITE).toEqual({
       resourceKind: "OBSERVATION",
       allowedRoles: ["DOCTOR", "NURSE"],
