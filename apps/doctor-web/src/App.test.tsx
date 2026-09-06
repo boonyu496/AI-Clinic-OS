@@ -15,12 +15,37 @@ function jsonResponse(body: unknown, ok = true): Response {
   } as Response;
 }
 
+function emptyClinicalHistory(
+  encounterId = "encounter-current",
+  patientId = "patient-7",
+) {
+  return {
+    patientId,
+    encounterId,
+    overallAvailability: "NO_CONFIRMED_RECORD" as const,
+    allergies: { availability: "NO_CONFIRMED_RECORD" as const, items: [] },
+    conditions: { availability: "NO_CONFIRMED_RECORD" as const, items: [] },
+    vitalSigns: { availability: "NO_CONFIRMED_RECORD" as const, items: [] },
+  };
+}
+
 function workspaceAndNoteFetch(workspace: unknown) {
+  const current = (
+    workspace as {
+      currentEncounter?: { id: string; patientId: string };
+    }
+  ).currentEncounter;
   return vi.fn((url: string) =>
     Promise.resolve(
       url.includes("/workspace")
         ? jsonResponse({ data: { workspace } })
-        : jsonResponse({ data: { note: null } }),
+        : url.includes("/clinical-history")
+          ? jsonResponse({
+              data: {
+                history: emptyClinicalHistory(current?.id, current?.patientId),
+              },
+            })
+          : jsonResponse({ data: { note: null } }),
     ),
   );
 }
@@ -144,6 +169,11 @@ describe("Doctor Web patient slice", () => {
           },
         }),
       )
+      .mockResolvedValueOnce(
+        jsonResponse({
+          data: { history: emptyClinicalHistory("encounter-1", "patient-1") },
+        }),
+      )
       .mockResolvedValueOnce(jsonResponse({ data: { note: null } }))
       .mockResolvedValueOnce(jsonResponse({ data: { draft: null } }));
     vi.stubGlobal("fetch", fetchMock);
@@ -164,7 +194,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "确认并接诊" }));
 
     expect(await screen.findByText("已进入接诊")).toBeInTheDocument();
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(7));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(8));
     const confirmationRequest = fetchMock.mock.calls[2];
     expect(confirmationRequest?.[0]).toBe("/api/v1/patients/patient-1/confirm");
     const encounterRequest = fetchMock.mock.calls[3];
@@ -248,6 +278,13 @@ describe("Doctor Web patient slice", () => {
           },
         }),
       )
+      .mockResolvedValueOnce(
+        jsonResponse({
+          data: {
+            history: emptyClinicalHistory("encounter-new", "patient-new"),
+          },
+        }),
+      )
       .mockResolvedValueOnce(jsonResponse({ data: { note: null } }))
       .mockResolvedValueOnce(jsonResponse({ data: { draft: null } }));
     vi.stubGlobal("fetch", fetchMock);
@@ -267,7 +304,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "创建新患者并接诊" }));
 
     expect(await screen.findByText("已进入接诊")).toBeInTheDocument();
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(8));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(9));
     const patientRequest = fetchMock.mock.calls[2];
     expect(patientRequest?.[0]).toBe("/api/v1/patients");
     expect(patientRequest?.[1]).toMatchObject({
@@ -340,6 +377,13 @@ describe("Doctor Web patient slice", () => {
     expect(
       screen.getAllByText("Not available / Pending implementation").length,
     ).toBeGreaterThan(0);
+    expect(screen.getByText("确认临床事实")).toBeInTheDocument();
+    expect(
+      screen.getByText("未建立已确认过敏记录。这不是无已知过敏。"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("未建立已确认病史。这不是无疾病。"),
+    ).toBeInTheDocument();
   });
 
   it("shows no-history and workspace error states without retaining patient details", async () => {
@@ -432,6 +476,11 @@ describe("Doctor Web patient slice", () => {
               },
             },
           }),
+        );
+      }
+      if (url.includes("/clinical-history")) {
+        return Promise.resolve(
+          jsonResponse({ data: { history: emptyClinicalHistory() } }),
         );
       }
       return Promise.resolve(jsonResponse({ data: { note: null } }));
@@ -557,6 +606,11 @@ describe("Doctor Web patient slice", () => {
           },
         }),
       )
+      .mockResolvedValueOnce(
+        jsonResponse({
+          data: { history: emptyClinicalHistory("encounter-1", "patient-1") },
+        }),
+      )
       .mockResolvedValueOnce(jsonResponse({ data: { note: null } }))
       .mockResolvedValueOnce(jsonResponse({ data: { draft: null } }))
       .mockResolvedValueOnce(
@@ -611,7 +665,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "保存病历草稿" }));
 
     expect(await screen.findByText(/当前草稿版本：1/)).toBeInTheDocument();
-    const noteRequest = fetchMock.mock.calls[7];
+    const noteRequest = fetchMock.mock.calls[8];
     expect(noteRequest?.[0]).toBe("/api/v1/encounters/encounter-1/note-draft");
     expect(noteRequest?.[1]).toMatchObject({
       method: "PUT",
@@ -626,7 +680,7 @@ describe("Doctor Web patient slice", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "保存病历草稿" }));
     expect(await screen.findByText(/当前草稿版本：2/)).toBeInTheDocument();
-    const updateRequest = fetchMock.mock.calls[8];
+    const updateRequest = fetchMock.mock.calls[9];
     expect(updateRequest?.[1]).toMatchObject({
       body: JSON.stringify({ subjective: "咳嗽明显好转", expectedVersion: 1 }),
     });
@@ -668,6 +722,11 @@ describe("Doctor Web patient slice", () => {
     const fetchMock = vi.fn((url: string, options?: RequestInit) => {
       if (url.includes("/workspace")) {
         return Promise.resolve(jsonResponse({ data: { workspace } }));
+      }
+      if (url.includes("/clinical-history")) {
+        return Promise.resolve(
+          jsonResponse({ data: { history: emptyClinicalHistory() } }),
+        );
       }
       if (url.endsWith("/note-draft")) {
         return Promise.resolve(jsonResponse({ data: { note: null } }));
@@ -787,6 +846,11 @@ describe("Doctor Web patient slice", () => {
     const fetchMock = vi.fn((url: string, options?: RequestInit) => {
       if (url.includes("/workspace"))
         return Promise.resolve(jsonResponse({ data: { workspace } }));
+      if (url.includes("/clinical-history")) {
+        return Promise.resolve(
+          jsonResponse({ data: { history: emptyClinicalHistory() } }),
+        );
+      }
       if (url.endsWith("/note-draft")) {
         return Promise.resolve(
           jsonResponse({
@@ -921,6 +985,11 @@ describe("Doctor Web patient slice", () => {
     const fetchMock = vi.fn((url: string, options?: RequestInit) => {
       if (url.includes("/workspace"))
         return Promise.resolve(jsonResponse({ data: { workspace } }));
+      if (url.includes("/clinical-history")) {
+        return Promise.resolve(
+          jsonResponse({ data: { history: emptyClinicalHistory() } }),
+        );
+      }
       if (url.endsWith("/note-draft") && options?.method !== "PUT") {
         return Promise.resolve(jsonResponse({ data: { note: null } }));
       }

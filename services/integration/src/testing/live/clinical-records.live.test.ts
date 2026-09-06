@@ -254,6 +254,40 @@ describe.skipIf(!liveIntegrationEnabled())(
       expect(verified.json().data.item.version).not.toBe(
         createdAllergy.version,
       );
+
+      const nurseHistory = await nurseApp.inject({
+        method: "GET",
+        url: `/v1/encounters/${encounterId}/clinical-history`,
+        headers: {
+          "x-tenant-id": env.tenantId,
+          "x-clinic-id": env.clinicId,
+        },
+      });
+      expect(nurseHistory.statusCode).toBe(403);
+      expect(nurseHistory.json().error.code).toBe("PERMISSION_DENIED");
+
+      const history = await app.inject({
+        method: "GET",
+        url: `/v1/encounters/${encounterId}/clinical-history`,
+        headers: {
+          "x-tenant-id": env.tenantId,
+          "x-clinic-id": env.clinicId,
+        },
+      });
+      expect(history.statusCode).toBe(200);
+      expect(history.json().data.history.allergies.availability).toBe(
+        "CONFIRMED_FACT",
+      );
+      expect(
+        history
+          .json()
+          .data.history.allergies.items.some(
+            (item: { id: string }) => item.id === createdAllergy.id,
+          ),
+      ).toBe(true);
+      expect(history.json().data.history.conditions.availability).toBe(
+        "NO_CONFIRMED_RECORD",
+      );
       await app.close();
       await nurseApp.close();
     });
@@ -273,6 +307,17 @@ describe.skipIf(!liveIntegrationEnabled())(
       });
       expect(response.statusCode).toBe(404);
       expect(JSON.stringify(response.json())).not.toContain(patientId);
+
+      const history = await app.inject({
+        method: "GET",
+        url: `/v1/encounters/${encounterId}/clinical-history`,
+        headers: {
+          "x-tenant-id": "tenant-other",
+          "x-clinic-id": "clinic-other",
+        },
+      });
+      expect(history.statusCode).toBe(404);
+      expect(JSON.stringify(history.json())).not.toContain(patientId);
       await app.close();
     });
 

@@ -44,4 +44,9 @@ SOLO 模式允许 DOCTOR 完成全部 P0 日常操作；这不意味着医生确
 - `ALLERGY_CORRECT`：unconfirmed 非 NKA 允许上述医师或护士组合；confirmed、refuted 或 NKA 仅允许 `DOCTOR + PHYSICIAN`；entered-in-error 禁止再次更正。更正不得承担 verification transition，也不得覆盖原 recorder/recordedDate。
 - 所有权限由服务端 AuthorizationService 基于 actor、action、tenant、clinic、Patient、Encounter、resource state 与 qualification 判定。未知动作、属性缺失、跨范围或审计不可用均默认拒绝；前端隐藏、浏览器 storage 与 scope header 不能替代授权。
 
+## ACI-0116 临床历史权限
+
+- `CLINICAL_HISTORY_READ`：仅同范围 `DOCTOR + PHYSICIAN + membership`。护士、管理员与 AI 默认拒绝。Patient 必须由当前 Encounter 服务端推导，调用方不得自报患者身份来读取历史。
+- 读取审计失败时不得返回任何临床历史数据。空结果不得授权前端显示“无过敏”或“无疾病”。
+
 本节核心权限与 [ADR-008](./adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md) 已获临床安全批准；新增的 care relationship 与 correction 权限细节来自 [ADR-008 补充 01](./adr/ADR-008-ADDENDUM-01-CORRECTION-AND-CARE-RELATIONSHIP.md)，当前仍待临床安全批准和独立复核。真实身份系统和 care relationship 仍未集成验证。

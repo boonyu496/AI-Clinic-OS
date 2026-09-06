@@ -669,6 +669,46 @@ h2 {
   font-weight: 600;
 }
 
+.clinical-history-card p {
+  color: var(--clinic-color-text-secondary);
+  margin: 0 0 var(--clinic-space-3);
+}
+
+.clinical-history-section {
+  display: grid;
+  gap: var(--clinic-space-2);
+  margin-top: var(--clinic-space-3);
+}
+
+.clinical-history-section__header {
+  align-items: center;
+  display: flex;
+  gap: var(--clinic-space-3);
+  justify-content: space-between;
+}
+
+.clinical-history-section h3 {
+  font-size: var(--clinic-font-size-body);
+  margin: 0;
+}
+
+.clinical-history-section ul {
+  display: grid;
+  gap: var(--clinic-space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.clinical-history-section li {
+  display: grid;
+  gap: var(--clinic-space-1);
+}
+
+.clinical-history-section span {
+  color: var(--clinic-color-text-secondary);
+}
+
 .encounter-history-list li {
   align-items: flex-start;
   border: 1px solid var(--clinic-color-border);

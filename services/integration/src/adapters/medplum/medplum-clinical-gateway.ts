@@ -6,12 +6,14 @@ import {
 } from "@medplum/core";
 import type {
   AllergyIntolerance,
+  Condition,
   DocumentReference,
   Encounter,
   Observation,
   OperationOutcome,
   Patient,
 } from "@medplum/fhirtypes";
+import type { ConditionDto } from "../../domain/clinical-history.js";
 import type {
   AllergyCorrectionInput,
   AllergyDto,
@@ -57,6 +59,10 @@ const ALLERGY_CLINICAL_STATUS_SYSTEM =
   "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical";
 const ALLERGY_VERIFICATION_STATUS_SYSTEM =
   "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification";
+const CONDITION_CLINICAL_STATUS_SYSTEM =
+  "http://terminology.hl7.org/CodeSystem/condition-clinical";
+const CONDITION_VERIFICATION_STATUS_SYSTEM =
+  "http://terminology.hl7.org/CodeSystem/condition-ver-status";
 const AMBULATORY_CLASS_SYSTEM =
   "http://terminology.hl7.org/CodeSystem/v3-ActCode";
 
@@ -64,6 +70,7 @@ type IdentifiedPatient = Patient & { id: string };
 type IdentifiedEncounter = Encounter & { id: string };
 type IdentifiedObservation = Observation & { id: string };
 type IdentifiedAllergy = AllergyIntolerance & { id: string };
+type IdentifiedCondition = Condition & { id: string };
 type IdentifiedDocumentReference = DocumentReference & { id: string };
 
 export interface MedplumTransport {
@@ -99,6 +106,9 @@ export interface MedplumTransport {
   searchAllergies(
     query: Record<string, string | number>,
   ): Promise<IdentifiedAllergy[]>;
+  searchConditions(
+    query: Record<string, string | number>,
+  ): Promise<IdentifiedCondition[]>;
   readAllergy(id: string): Promise<IdentifiedAllergy>;
   conditionalCreateAllergy(
     allergy: AllergyIntolerance,
@@ -239,6 +249,13 @@ class AuthenticatedMedplumTransport implements MedplumTransport {
     return [
       ...(await this.client.searchResources("AllergyIntolerance", query)),
     ];
+  }
+
+  async searchConditions(
+    query: Record<string, string | number>,
+  ): Promise<IdentifiedCondition[]> {
+    await this.authenticate();
+    return [...(await this.client.searchResources("Condition", query))];
   }
 
   async readAllergy(id: string): Promise<IdentifiedAllergy> {
@@ -671,6 +688,69 @@ function toAllergyDto(allergy: IdentifiedAllergy): AllergyDto {
     recordedDate: allergy.recordedDate,
     recorderReference,
     noKnownAllergy: isNoKnownAllergyCoding(coding),
+  };
+}
+
+function toConditionDto(condition: IdentifiedCondition): ConditionDto {
+  const version = resourceVersion(condition);
+  const patientId = referenceId(condition.subject?.reference, "Patient");
+  const verificationStatus = allergyStatusCode(
+    condition.verificationStatus,
+    CONDITION_VERIFICATION_STATUS_SYSTEM,
+  );
+  const clinicalStatus = allergyStatusCode(
+    condition.clinicalStatus,
+    CONDITION_CLINICAL_STATUS_SYSTEM,
+  );
+  const coding = condition.code?.coding
+    ?.filter(
+      (item): item is { system: string; code: string; display?: string } =>
+        Boolean(item.system && item.code),
+    )
+    .map((item) => ({
+      system: item.system,
+      code: item.code,
+      ...(item.display ? { display: item.display } : {}),
+    }));
+  if (
+    !patientId ||
+    !coding?.length ||
+    !verificationStatus ||
+    ![
+      "unconfirmed",
+      "provisional",
+      "differential",
+      "confirmed",
+      "refuted",
+      "entered-in-error",
+    ].includes(verificationStatus) ||
+    (clinicalStatus &&
+      ![
+        "active",
+        "recurrence",
+        "relapse",
+        "inactive",
+        "remission",
+        "resolved",
+      ].includes(clinicalStatus))
+  ) {
+    return invalidClinicalResponse();
+  }
+  return {
+    id: condition.id,
+    version,
+    ...(clinicalStatus
+      ? {
+          clinicalStatus: clinicalStatus as Exclude<
+            ConditionDto["clinicalStatus"],
+            undefined
+          >,
+        }
+      : {}),
+    verificationStatus:
+      verificationStatus as ConditionDto["verificationStatus"],
+    code: coding,
+    ...(condition.recordedDate ? { recordedDate: condition.recordedDate } : {}),
   };
 }
 
@@ -1445,6 +1525,27 @@ export class MedplumClinicalGateway
           referenceId(item.patient?.reference, "Patient") === patientId,
       )
       .map(toAllergyDto);
+  }
+
+  async listConditions(
+    context: RequestContext,
+    patientId: string,
+  ): Promise<ConditionDto[]> {
+    const conditions = await this.fromMedplum(() =>
+      this.transport.searchConditions({
+        patient: `Patient/${patientId}`,
+        _tag: `${SCOPE_TAG_SYSTEM}|${scopeCode(context)}`,
+        _sort: "-_lastUpdated",
+        _count: 100,
+      }),
+    );
+    return conditions
+      .filter(
+        (item) =>
+          hasScope(item, context) &&
+          referenceId(item.subject?.reference, "Patient") === patientId,
+      )
+      .map(toConditionDto);
   }
 
   async readAllergy(

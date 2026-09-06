@@ -1,6 +1,7 @@
 import { OperationOutcomeError, notFound } from "@medplum/core";
 import type {
   AllergyIntolerance,
+  Condition,
   DocumentReference,
   Encounter,
   Observation,
@@ -18,6 +19,7 @@ type IdentifiedPatient = Patient & { id: string };
 type IdentifiedEncounter = Encounter & { id: string };
 type IdentifiedObservation = Observation & { id: string };
 type IdentifiedAllergy = AllergyIntolerance & { id: string };
+type IdentifiedCondition = Condition & { id: string };
 type IdentifiedDocumentReference = DocumentReference & { id: string };
 
 class FakeTransport implements MedplumTransport {
@@ -45,6 +47,7 @@ class FakeTransport implements MedplumTransport {
   };
   observations: IdentifiedObservation[] = [];
   allergies: IdentifiedAllergy[] = [];
+  conditions: IdentifiedCondition[] = [];
   observationToRead: IdentifiedObservation = {
     resourceType: "Observation",
     id: "observation-1",
@@ -149,6 +152,10 @@ class FakeTransport implements MedplumTransport {
 
   async searchAllergies(): Promise<IdentifiedAllergy[]> {
     return this.allergies;
+  }
+
+  async searchConditions(): Promise<IdentifiedCondition[]> {
+    return this.conditions;
   }
 
   async readAllergy(): Promise<IdentifiedAllergy> {
@@ -1266,6 +1273,73 @@ describe("Medplum clinical gateway", () => {
       { text: "原始记录备注" },
       { text: "PATIENT_CLARIFICATION: 患者澄清具体物质为花生" },
     ]);
+  });
+
+  it("lists in-scope Condition resources without copying clinical text into identifiers", async () => {
+    const transport = new FakeTransport();
+    transport.conditions = [
+      {
+        resourceType: "Condition",
+        id: "condition-1",
+        meta: {
+          versionId: "3",
+          tag: [
+            {
+              system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+              code: "tenant-a:clinic-a",
+            },
+          ],
+        },
+        subject: { reference: "Patient/patient-1" },
+        clinicalStatus: {
+          coding: [
+            {
+              system:
+                "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              code: "active",
+            },
+          ],
+        },
+        verificationStatus: {
+          coding: [
+            {
+              system:
+                "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              code: "confirmed",
+            },
+          ],
+        },
+        code: {
+          coding: [
+            {
+              system: "http://snomed.info/sct",
+              code: "38341003",
+              display: "Hypertensive disorder",
+            },
+          ],
+        },
+        recordedDate: "2026-01-02T00:00:00.000Z",
+      },
+    ];
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    await expect(gateway.listConditions(context, "patient-1")).resolves.toEqual(
+      [
+        {
+          id: "condition-1",
+          version: "3",
+          clinicalStatus: "active",
+          verificationStatus: "confirmed",
+          code: [
+            {
+              system: "http://snomed.info/sct",
+              code: "38341003",
+              display: "Hypertensive disorder",
+            },
+          ],
+          recordedDate: "2026-01-02T00:00:00.000Z",
+        },
+      ],
+    );
   });
 
   describe("syncFormalNote", () => {

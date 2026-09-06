@@ -51,6 +51,7 @@ contract validation (when applicable)
 - ACI-0114 allergy safety：空集合返回 `NOT_ESTABLISHED`、具体过敏只创建 unconfirmed、NKA 与 active 过敏冲突、version-aware verify 已覆盖；ACI-0140 进一步要求真实 Medplum 风格的 opaque `meta.versionId` 经公开 route 原样传递，并拒绝空白、控制字符、引号、反斜杠及超长 token；更正继续要求严格 action payload、`If-Match`、状态感知权限、保留原 recorder、禁止 correction 承担 verification transition；
 - ACI-0114 correction/care relationship（待实现）：覆盖缺失/伪造/mismatch/cross-scope/closed Encounter、岗位资格错配、读审计失败零数据、AMEND/ENTERED_IN_ERROR strict schema、原 performer/recorder 保留、NKA 与 verification-transition 旁路、If-Match 缺失/非法/陈旧、幂等冲突、intent/outcome 故障和对账；单元 fake 不替代真实 PostgreSQL/Medplum/OIDC 验证；
 - ACI-0114 recovery（部分实现候选）：重复 key payload 冲突、成功/PENDING 重放、timeout-after-success、outcome 审计失败与同一散列引用周期对账已有端口/仓储测试；单个失败候选不会阻塞同批后续候选。重复/乱序 outcome 的真实 PostgreSQL 并发与 Medplum 5xx 注入待集成环境；
+- ACI-0116 clinical history：空集合不得解释为 NKA/无疾病、护士拒绝 `CLINICAL_HISTORY_READ`、审计失败零泄露、Encounter 绑定 Patient 推导、未确认记录不得提升为已确认事实；默认测试使用 fake/contract。合成 Medplum live 套件在 `ACI0139_LIVE_INTEGRATION=true` 时覆盖确认后历史投影与跨范围 404；不得把 fake 标为第三方运行时通过。
 - WP-MVP-04A AI Draft：synthetic-only 请求门禁、DeepSeek JSON 契约、Provider unavailable/429/timeout、无效 JSON、禁止诊断/处方/治疗/剂量字段、AI Draft 生成零 Note Draft 写入、医生拒绝、修改后审核与显式应用；
 - WP-MVP-04A Atomic Apply：同一 transaction 的 Note Draft + Application Event + AI Audit 成功提交、Note Draft 保存失败 rollback、AI Audit 写入失败 rollback、已应用 Draft 的 `AI_DRAFT_ALREADY_APPLIED` 拒绝；
 - Medplum adapter：诊所 scope、手机号脱敏、幂等标签散列、跨诊所 Encounter 拒绝；

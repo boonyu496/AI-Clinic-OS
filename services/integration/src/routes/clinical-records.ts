@@ -379,4 +379,21 @@ export function registerClinicalRecordRoutes(
       return { data: { item }, correlationId: request.id };
     },
   );
+
+  app.get("/v1/encounters/:encounterId/clinical-history", async (request) => {
+    const params = encounterParamsSchema.parse(request.params);
+    const authorized = await authorizedRequest(
+      request,
+      options,
+      authorizationActionIds.CLINICAL_HISTORY_READ,
+      true,
+    );
+    const history = await authorized.service.readClinicalHistory({
+      context: authorized.context,
+      encounterId: params.encounterId,
+      actor: authorized.actor,
+      correlationId: request.id,
+    });
+    return { data: { history }, correlationId: request.id };
+  });
 }

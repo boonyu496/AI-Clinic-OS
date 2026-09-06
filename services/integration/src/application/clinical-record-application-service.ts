@@ -1,4 +1,9 @@
 import { createHash } from "node:crypto";
+import {
+  clinicalHistoryResourceIds,
+  projectClinicalHistory,
+  type ClinicalHistoryView,
+} from "../domain/clinical-history.js";
 import type {
   AllergyCorrectionInput,
   AllergyHistoryDto,
@@ -147,6 +152,81 @@ export class ClinicalRecordApplicationService {
       establishment: items.length === 0 ? "NOT_ESTABLISHED" : "ESTABLISHED",
       items,
     };
+  }
+
+  async readClinicalHistory(input: {
+    context: RequestContext;
+    encounterId: string;
+    actor: ClinicalActor;
+    correlationId: string;
+  }): Promise<ClinicalHistoryView> {
+    const encounter = await this.dependencies.gateway.assertEncounterScope(
+      input.context,
+      input.encounterId,
+    );
+    const [vitalSigns, allergies, conditions] = await Promise.all([
+      this.loadHistorySection(() =>
+        this.dependencies.gateway.listVitalSigns(
+          input.context,
+          encounter.patientId,
+        ),
+      ),
+      this.loadHistorySection(() =>
+        this.dependencies.gateway.listAllergies(
+          input.context,
+          encounter.patientId,
+        ),
+      ),
+      this.loadHistorySection(() =>
+        this.dependencies.gateway.listConditions(
+          input.context,
+          encounter.patientId,
+        ),
+      ),
+    ]);
+    const view = projectClinicalHistory({
+      patientId: encounter.patientId,
+      encounterId: input.encounterId,
+      allergies,
+      conditions,
+      vitalSigns,
+    });
+    if (view.overallAvailability === "NOT_AVAILABLE") {
+      throw new AppError(
+        503,
+        "CLINICAL_PLATFORM_UNAVAILABLE",
+        "临床历史来源暂时不可用，未返回患者数据。",
+        true,
+      );
+    }
+    try {
+      await this.dependencies.accessAuditRepository.recordRead({
+        context: input.context,
+        eventType: "CLINICAL_HISTORY_VIEWED",
+        patientId: encounter.patientId,
+        encounterId: input.encounterId,
+        actorId: input.actor.id,
+        actorRole: input.actor.role,
+        correlationId: input.correlationId,
+        resourceIds: clinicalHistoryResourceIds(view),
+      });
+    } catch {
+      throw auditUnavailable("临床历史读取审计暂时不可用，未返回患者数据。");
+    }
+    return view;
+  }
+
+  private async loadHistorySection<T>(
+    load: () => Promise<T[]>,
+  ): Promise<{ items: T[]; unavailable?: boolean | undefined }> {
+    try {
+      return { items: await load() };
+    } catch (error) {
+      if (error instanceof AppError && error.statusCode < 500) {
+        throw error;
+      }
+      return { items: [], unavailable: true };
+    }
   }
 
   async recordVitalSign(input: {

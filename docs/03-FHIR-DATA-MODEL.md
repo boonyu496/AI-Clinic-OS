@@ -42,6 +42,8 @@ receipt 是 Integration 的短期工作流门禁，不写入 FHIR Patient，也�
 
 两类资源均禁止硬删除；更正采用 FHIR version-aware update、`If-Match` 并发检查与 append-only 审计。FHIR `meta.versionId` 是不透明字符串而非整数：API 只接受 `[A-Za-z0-9.-]{1,64}` 的受控 token，必须逐字比较和传递，禁止数值运算、规范化或 last-write-wins。Observation 更正保留原 subject/encounter/performer；AllergyIntolerance 更正保留原 patient/recorder/recordedDate，且不得借 correction 改变 verification 状态。`entered-in-error` AllergyIntolerance 必须移除 `clinicalStatus`；可选更正说明作为新 Annotation 追加到 FHIR `note`，不覆盖既有 note。
 
+临床历史只读视图从 Medplum 聚合当前患者的 `AllergyIntolerance`、`Condition` 与闭集终态 `Observation`。Integration 不保存这些临床正文；空 Condition 集合是“未建立已确认病史”，不是“无疾病”。本切片不提供 Condition 写入。
+
 ## AI 草稿
 
 ScribeSession、TranscriptSegment、ClinicalFact 和 DraftClinicalNote 属于辅助工作数据，不取代 FHIR 临床资源。草稿状态必须区分：

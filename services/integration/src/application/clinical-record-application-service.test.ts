@@ -23,6 +23,7 @@ function gateway(
     createVitalSign: vi.fn().mockResolvedValue({ id: "obs-1", version: "1" }),
     correctVitalSign: vi.fn().mockResolvedValue({ id: "obs-1", version: "2" }),
     listAllergies: vi.fn().mockResolvedValue([]),
+    listConditions: vi.fn().mockResolvedValue([]),
     readAllergy: vi.fn(),
     createAllergy: vi.fn().mockResolvedValue({ id: "allergy-1", version: "1" }),
     verifyAllergy: vi.fn().mockResolvedValue({ id: "allergy-1", version: "2" }),
@@ -76,6 +77,113 @@ describe("ClinicalRecordApplicationService", () => {
         encounterId: "encounter-1",
       }),
     );
+  });
+
+  it("projects empty clinical history as NO_CONFIRMED_RECORD after audit succeeds", async () => {
+    const recordRead = vi.fn().mockResolvedValue(undefined);
+    const assertEncounterScope = vi
+      .fn()
+      .mockResolvedValue({ patientId: "patient-1" });
+    const service = new ClinicalRecordApplicationService({
+      gateway: gateway({ assertEncounterScope }),
+      accessAuditRepository: { recordRead },
+      writeIntentRepository: intentRepository(),
+    });
+    await expect(
+      service.readClinicalHistory({
+        context,
+        encounterId: "encounter-1",
+        actor,
+        correlationId: "corr-history",
+      }),
+    ).resolves.toMatchObject({
+      patientId: "patient-1",
+      encounterId: "encounter-1",
+      overallAvailability: "NO_CONFIRMED_RECORD",
+      allergies: { availability: "NO_CONFIRMED_RECORD", items: [] },
+    });
+    expect(assertEncounterScope).toHaveBeenCalledWith(context, "encounter-1");
+    expect(recordRead).toHaveBeenCalledWith(
+      expect.objectContaining({
+        eventType: "CLINICAL_HISTORY_VIEWED",
+        patientId: "patient-1",
+        encounterId: "encounter-1",
+        resourceIds: [],
+      }),
+    );
+  });
+
+  it("fails closed with CLINICAL_PLATFORM_UNAVAILABLE when every history section is unavailable", async () => {
+    const recordRead = vi.fn().mockResolvedValue(undefined);
+    const service = new ClinicalRecordApplicationService({
+      gateway: gateway({
+        listVitalSigns: vi
+          .fn()
+          .mockRejectedValue(
+            new AppError(502, "CLINICAL_PLATFORM_ERROR", "timeout", true),
+          ),
+        listAllergies: vi
+          .fn()
+          .mockRejectedValue(
+            new AppError(502, "CLINICAL_PLATFORM_ERROR", "timeout", true),
+          ),
+        listConditions: vi
+          .fn()
+          .mockRejectedValue(
+            new AppError(502, "CLINICAL_PLATFORM_ERROR", "timeout", true),
+          ),
+      }),
+      accessAuditRepository: { recordRead },
+      writeIntentRepository: intentRepository(),
+    });
+    await expect(
+      service.readClinicalHistory({
+        context,
+        encounterId: "encounter-1",
+        actor,
+        correlationId: "corr-history-platform",
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      code: "CLINICAL_PLATFORM_UNAVAILABLE",
+    });
+    expect(recordRead).not.toHaveBeenCalled();
+  });
+
+  it("fails closed without returning clinical history when read audit fails", async () => {
+    const service = new ClinicalRecordApplicationService({
+      gateway: gateway({
+        listAllergies: vi.fn().mockResolvedValue([
+          {
+            id: "allergy-secret",
+            version: "1",
+            verificationStatus: "confirmed",
+            clinicalStatus: "active",
+            code: [{ system: "http://snomed.info/sct", code: "227493005" }],
+            recordedDate: "2026-09-05T09:00:00.000Z",
+            recorderReference: "PractitionerRole/role-1",
+            noKnownAllergy: false,
+          },
+        ]),
+      }),
+      accessAuditRepository: {
+        recordRead: vi
+          .fn()
+          .mockRejectedValue(new Error("database unavailable")),
+      },
+      writeIntentRepository: intentRepository(),
+    });
+    await expect(
+      service.readClinicalHistory({
+        context,
+        encounterId: "encounter-1",
+        actor,
+        correlationId: "corr-history-audit",
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      code: "CLINICAL_AUDIT_UNAVAILABLE",
+    });
   });
 
   it("fails closed without returning fetched data when read audit fails", async () => {

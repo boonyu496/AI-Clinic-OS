@@ -98,3 +98,10 @@ Patient 路由要求 `x-tenant-id`、`x-clinic-id`；Patient 建档、人工确�
 - 更正使用 `POST /v1/patients/:patientId/vital-signs/:observationId/corrections` 与 `POST /v1/patients/:patientId/allergies/:allergyId/corrections`；必须同时提供 `Idempotency-Key`、`If-Match: W/"<versionId>"` 与 `X-Care-Encounter-Id`。严格载荷、权限矩阵、状态冲突、审计字段与迁移约束以 ADR-008 补充 01 为准。
 
 高风险写入统一执行：授权与 scope → 输入/FHIR 校验 → durable audit intent/outbox → Medplum conditional/versioned write → append-only outcome。intent 失败时不调用 Medplum；timeout-after-success 或 outcome 写入失败返回 `503 CLINICAL_WRITE_OUTCOME_UNKNOWN`，客户端必须使用原幂等键等待对账，不得换 key 盲重试。Integration 运行时按同一散列幂等引用周期查询 Medplum 并追加 `CLINICAL_WRITE_RECONCILED`；单个候选失败不得阻塞同批其他候选，日志只记录计数、correlation ID 与稳定错误码。稳定错误至少区分 `VALIDATION_ERROR`、`PERMISSION_DENIED`、`CLINICAL_RESOURCE_NOT_FOUND`、`CLINICAL_VERSION_CONFLICT`、`CLINICAL_STATE_CONFLICT`、`IDEMPOTENCY_CONFLICT`、`CLINICAL_PLATFORM_UNAVAILABLE`、`CLINICAL_AUDIT_UNAVAILABLE` 与 `CLINICAL_WRITE_OUTCOME_UNKNOWN`。
+
+## ACI-0116 临床历史（只读聚合）
+
+- `GET /v1/encounters/:encounterId/clinical-history`：Patient 由当前受信 Encounter 推导。仅 `CLINICAL_HISTORY_READ`（同范围 `DOCTOR + PHYSICIAN`）允许。返回 AllergyIntolerance、Condition 与 ADR-008 闭集终态 Observation 的已确认事实投影，以及每段可用性 `CONFIRMED_FACT` / `NO_CONFIRMED_RECORD` / `NOT_AVAILABLE` / `PARTIAL_DATA`。
+- 空集合是 `NO_CONFIRMED_RECORD`，不得解释为无已知过敏或无疾病。未确认记录不得提升为已确认事实。
+- 成功返回前必须写入 `CLINICAL_HISTORY_VIEWED`；审计失败返回 `503 CLINICAL_AUDIT_UNAVAILABLE` 且不返回数据。跨范围 Encounter 按 404 隐藏存在性。
+- 本端点不写入 FHIR，不建立第二套临床库，不返回 AI 摘要、MedicationRequest 或正式文书。

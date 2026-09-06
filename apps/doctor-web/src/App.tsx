@@ -8,6 +8,7 @@ import {
   getPendingAiDraft,
   getBillableServiceItems,
   getClinicProfile,
+  getClinicalHistory,
   getDoctorWorkspace,
   getDrug,
   getInventoryStatus,
@@ -23,6 +24,9 @@ import {
   type AiDraft,
   type AiDraftCandidate,
   type ClinicProfileReadResult,
+  type ClinicalHistoryAvailability,
+  type ClinicalHistorySection,
+  type ClinicalHistoryView,
   type DoctorWorkspace,
   type DrugCatalogItem,
   type InventoryStatusSnapshot,
@@ -1341,6 +1345,69 @@ function draftWorkflowLabel(state: DraftWorkflowState): string {
   )[state];
 }
 
+function clinicalHistoryAvailabilityLabel(
+  availability: ClinicalHistoryAvailability,
+): string {
+  return (
+    {
+      CONFIRMED_FACT: "已确认事实",
+      NO_CONFIRMED_RECORD: "未建立已确认记录",
+      NOT_AVAILABLE: "来源不可用",
+      PARTIAL_DATA: "部分数据可用",
+    } as Record<ClinicalHistoryAvailability, string>
+  )[availability];
+}
+
+function clinicalHistoryAvailabilityTone(
+  availability: ClinicalHistoryAvailability,
+): "success" | "warning" | "neutral" {
+  if (availability === "CONFIRMED_FACT") return "success";
+  if (availability === "NO_CONFIRMED_RECORD") return "neutral";
+  return "warning";
+}
+
+function ClinicalHistorySectionView({
+  title,
+  emptyMeaning,
+  section,
+}: {
+  title: string;
+  emptyMeaning: string;
+  section: ClinicalHistorySection;
+}) {
+  return (
+    <section className="clinical-history-section" aria-label={title}>
+      <header className="clinical-history-section__header">
+        <h3>{title}</h3>
+        <StatusBadge
+          tone={clinicalHistoryAvailabilityTone(section.availability)}
+        >
+          {clinicalHistoryAvailabilityLabel(section.availability)}
+        </StatusBadge>
+      </header>
+      {section.availability === "NO_CONFIRMED_RECORD" ? (
+        <p>{emptyMeaning}</p>
+      ) : section.availability === "NOT_AVAILABLE" ? (
+        <p>该段临床事实暂时无法读取，未当作无记录。</p>
+      ) : section.items.length === 0 ? (
+        <p>存在未确认记录，当前不展示为已确认事实。</p>
+      ) : (
+        <ul>
+          {section.items.map((item) => (
+            <li key={item.id}>
+              <strong>{item.summary}</strong>
+              <span>
+                {item.statusLabel}
+                {item.recordedAt ? ` · ${formatDateTime(item.recordedAt)}` : ""}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
 export function DoctorWorkspacePanel({
   encounter,
 }: {
@@ -1353,12 +1420,20 @@ export function DoctorWorkspacePanel({
   const [workspaceError, setWorkspaceError] = useState<string>();
   const [draftWorkflowState, setDraftWorkflowState] =
     useState<DraftWorkflowState>("loading");
+  const [clinicalHistory, setClinicalHistory] = useState<ClinicalHistoryView>();
+  const [clinicalHistoryState, setClinicalHistoryState] = useState<
+    "loading" | "ready" | "error"
+  >("loading");
+  const [clinicalHistoryError, setClinicalHistoryError] = useState<string>();
 
   useEffect(() => {
     let active = true;
     setWorkspace(undefined);
     setWorkspaceState("loading");
     setWorkspaceError(undefined);
+    setClinicalHistory(undefined);
+    setClinicalHistoryState("loading");
+    setClinicalHistoryError(undefined);
 
     void getDoctorWorkspace(encounter.id)
       .then((result) => {
@@ -1371,6 +1446,19 @@ export function DoctorWorkspacePanel({
         setWorkspace(undefined);
         setWorkspaceError(errorMessage(requestError));
         setWorkspaceState("error");
+      });
+
+    void getClinicalHistory(encounter.id)
+      .then((result) => {
+        if (!active) return;
+        setClinicalHistory(result);
+        setClinicalHistoryState("ready");
+      })
+      .catch((requestError) => {
+        if (!active) return;
+        setClinicalHistory(undefined);
+        setClinicalHistoryError(errorMessage(requestError));
+        setClinicalHistoryState("error");
       });
 
     return () => {
@@ -1555,6 +1643,50 @@ export function DoctorWorkspacePanel({
                   </li>
                 ))}
               </ol>
+            )}
+          </Card>
+
+          <Card className="clinical-history-card" title="确认临床事实">
+            {clinicalHistoryState === "loading" && (
+              <p role="status">正在读取已确认过敏、病史与生命体征…</p>
+            )}
+            {clinicalHistoryState === "error" && (
+              <p role="alert">
+                临床历史不可用：{clinicalHistoryError}
+                。未将其解释为无过敏或无疾病。
+              </p>
+            )}
+            {clinicalHistoryState === "ready" && clinicalHistory && (
+              <>
+                <p>
+                  状态：
+                  <StatusBadge
+                    tone={clinicalHistoryAvailabilityTone(
+                      clinicalHistory.overallAvailability,
+                    )}
+                  >
+                    {clinicalHistoryAvailabilityLabel(
+                      clinicalHistory.overallAvailability,
+                    )}
+                  </StatusBadge>
+                  空结果不是无已知过敏，也不是无疾病。
+                </p>
+                <ClinicalHistorySectionView
+                  title="过敏与不耐受"
+                  emptyMeaning="未建立已确认过敏记录。这不是无已知过敏。"
+                  section={clinicalHistory.allergies}
+                />
+                <ClinicalHistorySectionView
+                  title="已确认病史"
+                  emptyMeaning="未建立已确认病史。这不是无疾病。"
+                  section={clinicalHistory.conditions}
+                />
+                <ClinicalHistorySectionView
+                  title="生命体征"
+                  emptyMeaning="未建立已确认生命体征记录。"
+                  section={clinicalHistory.vitalSigns}
+                />
+              </>
             )}
           </Card>
         </>

@@ -1,3 +1,4 @@
+import type { ConditionDto } from "../domain/clinical-history.js";
 import type {
   AllergyCorrectionInput,
   AllergyDto,
@@ -52,6 +53,10 @@ export interface ClinicalRecordGateway {
     context: RequestContext,
     patientId: string,
   ): Promise<AllergyDto[]>;
+  listConditions(
+    context: RequestContext,
+    patientId: string,
+  ): Promise<ConditionDto[]>;
   readAllergy(
     context: RequestContext,
     patientId: string,

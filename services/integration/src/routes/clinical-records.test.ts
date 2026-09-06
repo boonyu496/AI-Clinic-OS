@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { buildApp } from "../app.js";
 import type { AuthenticatedPrincipal } from "../domain/authorization.js";
+import { AppError } from "../errors.js";
 import type { ClinicalRecordGateway } from "../ports/clinical-record-gateway.js";
 
 function principal(
@@ -47,6 +48,7 @@ function gateway(): ClinicalRecordGateway {
     createVitalSign: vi.fn(),
     correctVitalSign: vi.fn().mockResolvedValue({ id: "obs-1", version: "2" }),
     listAllergies: vi.fn().mockResolvedValue([]),
+    listConditions: vi.fn().mockResolvedValue([]),
     readAllergy: vi.fn().mockResolvedValue({
       id: "allergy-1",
       version: "1",
@@ -345,5 +347,143 @@ describe("ACI-0114 clinical record routes", () => {
       version: "2",
     });
     await doctorApp.close();
+  });
+
+  it("allows a physician to read encounter-bound clinical history", async () => {
+    const app = buildWith(principal("DOCTOR", "PHYSICIAN"));
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-1/clinical-history",
+      headers: {
+        "x-tenant-id": "tenant-a",
+        "x-clinic-id": "clinic-a",
+      },
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data.history).toMatchObject({
+      patientId: "patient-1",
+      encounterId: "encounter-1",
+      overallAvailability: "NO_CONFIRMED_RECORD",
+      allergies: { availability: "NO_CONFIRMED_RECORD", items: [] },
+    });
+    await app.close();
+  });
+
+  it("denies clinical history reads to a qualified nurse", async () => {
+    const app = buildWith(principal("NURSE", "REGISTERED_NURSE"));
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-1/clinical-history",
+      headers: {
+        "x-tenant-id": "tenant-a",
+        "x-clinic-id": "clinic-a",
+      },
+    });
+    expect(response.statusCode).toBe(403);
+    expect(response.json().error.code).toBe("PERMISSION_DENIED");
+    await app.close();
+  });
+
+  it("denies clinical history reads to a clinic administrator", async () => {
+    const admin: AuthenticatedPrincipal = {
+      id: "admin-1",
+      roleAssignments: [
+        {
+          role: "CLINIC_ADMIN",
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          active: true,
+        },
+      ],
+      clinicMemberships: [
+        { tenantId: "tenant-a", clinicId: "clinic-a", active: true },
+      ],
+      clinicalQualifications: [],
+    };
+    const app = buildWith(admin);
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-1/clinical-history",
+      headers: {
+        "x-tenant-id": "tenant-a",
+        "x-clinic-id": "clinic-a",
+      },
+    });
+    expect(response.statusCode).toBe(403);
+    expect(response.json().error.code).toBe("PERMISSION_DENIED");
+    await app.close();
+  });
+
+  it("denies clinical history reads to a doctor without physician qualification", async () => {
+    const app = buildWith(principal("DOCTOR", "REGISTERED_NURSE"));
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-1/clinical-history",
+      headers: {
+        "x-tenant-id": "tenant-a",
+        "x-clinic-id": "clinic-a",
+      },
+    });
+    expect(response.statusCode).toBe(403);
+    expect(response.json().error.code).toBe("PERMISSION_DENIED");
+    await app.close();
+  });
+
+  it("hides clinical history encounter existence across scope with 404", async () => {
+    const app = buildWith(principal("DOCTOR", "PHYSICIAN"), {
+      assertEncounterScope: vi
+        .fn()
+        .mockRejectedValue(
+          new AppError(
+            404,
+            "CLINICAL_RESOURCE_NOT_FOUND",
+            "未找到当前诊所范围内的活动接诊记录。",
+            false,
+          ),
+        ),
+    });
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-1/clinical-history",
+      headers: {
+        "x-tenant-id": "tenant-a",
+        "x-clinic-id": "clinic-a",
+      },
+    });
+    expect(response.statusCode).toBe(404);
+    expect(response.json().error.code).toBe("CLINICAL_RESOURCE_NOT_FOUND");
+    expect(response.json().data).toBeUndefined();
+    await app.close();
+  });
+
+  it("does not return clinical history when the read audit fails", async () => {
+    const app = buildApp({
+      clinicalRecordGateway: gateway(),
+      principalResolver: {
+        resolve: vi.fn().mockResolvedValue(principal("DOCTOR", "PHYSICIAN")),
+      },
+      clinicalAccessAuditRepository: {
+        recordRead: vi.fn().mockRejectedValue(new Error("audit down")),
+      },
+      clinicalWriteIntentRepository: {
+        begin: vi.fn(),
+        recordSuccess: vi.fn(),
+        recordFailure: vi.fn(),
+        markOutcomeUnknown: vi.fn(),
+        listOutstanding: vi.fn().mockResolvedValue([]),
+      },
+    });
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-1/clinical-history",
+      headers: {
+        "x-tenant-id": "tenant-a",
+        "x-clinic-id": "clinic-a",
+      },
+    });
+    expect(response.statusCode).toBe(503);
+    expect(response.json().error.code).toBe("CLINICAL_AUDIT_UNAVAILABLE");
+    expect(response.json().data).toBeUndefined();
+    await app.close();
   });
 });

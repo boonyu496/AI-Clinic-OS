@@ -48,6 +48,30 @@ export interface DoctorWorkspace {
   history: WorkspaceHistoryItem[];
 }
 
+export type ClinicalHistoryAvailability =
+  "CONFIRMED_FACT" | "NO_CONFIRMED_RECORD" | "NOT_AVAILABLE" | "PARTIAL_DATA";
+
+export interface ClinicalHistoryFact {
+  id: string;
+  summary: string;
+  recordedAt?: string;
+  statusLabel: string;
+}
+
+export interface ClinicalHistorySection {
+  availability: ClinicalHistoryAvailability;
+  items: ClinicalHistoryFact[];
+}
+
+export interface ClinicalHistoryView {
+  patientId: string;
+  encounterId: string;
+  overallAvailability: ClinicalHistoryAvailability;
+  allergies: ClinicalHistorySection;
+  conditions: ClinicalHistorySection;
+  vitalSigns: ClinicalHistorySection;
+}
+
 export interface NoteDraftInput {
   subjective?: string;
   objective?: string;
@@ -329,6 +353,122 @@ export async function getDoctorWorkspace(
     `/v1/encounters/${encodeURIComponent(encounterId)}/workspace`,
   );
   return response.data.workspace;
+}
+
+function historyFact(
+  id: string,
+  summary: string,
+  recordedAt: string | undefined,
+  statusLabel: string,
+): ClinicalHistoryFact {
+  return { id, summary, ...(recordedAt ? { recordedAt } : {}), statusLabel };
+}
+
+export async function getClinicalHistory(
+  encounterId: string,
+): Promise<ClinicalHistoryView> {
+  const response = await apiRequest<{ data: { history: RawClinicalHistory } }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/clinical-history`,
+  );
+  return toClinicalHistoryView(response.data.history);
+}
+
+interface RawCoded {
+  system: string;
+  code: string;
+  display?: string;
+}
+
+interface RawClinicalHistory {
+  patientId: string;
+  encounterId: string;
+  overallAvailability: ClinicalHistoryAvailability;
+  allergies: {
+    availability: ClinicalHistoryAvailability;
+    items: Array<{
+      id: string;
+      recordedDate?: string;
+      verificationStatus: string;
+      noKnownAllergy?: boolean;
+      code: RawCoded[];
+    }>;
+  };
+  conditions: {
+    availability: ClinicalHistoryAvailability;
+    items: Array<{
+      id: string;
+      recordedDate?: string;
+      verificationStatus: string;
+      clinicalStatus?: string;
+      code: RawCoded[];
+    }>;
+  };
+  vitalSigns: {
+    availability: ClinicalHistoryAvailability;
+    items: Array<{
+      id: string;
+      effectiveDateTime?: string;
+      status: string;
+      code: string;
+      value?: number;
+      unit?: string;
+      components?: Array<{ code: string; value: number; unit: string }>;
+    }>;
+  };
+}
+
+function codedSummary(
+  coding: RawCoded[] | undefined,
+  fallback: string,
+): string {
+  const first = coding?.[0];
+  if (!first) return fallback;
+  return first.display ?? `${first.system}|${first.code}`;
+}
+
+function toClinicalHistoryView(raw: RawClinicalHistory): ClinicalHistoryView {
+  return {
+    patientId: raw.patientId,
+    encounterId: raw.encounterId,
+    overallAvailability: raw.overallAvailability,
+    allergies: {
+      availability: raw.allergies.availability,
+      items: raw.allergies.items.map((item) =>
+        historyFact(
+          item.id,
+          item.noKnownAllergy
+            ? "已确认无已知过敏"
+            : codedSummary(item.code, "过敏记录"),
+          item.recordedDate,
+          item.verificationStatus,
+        ),
+      ),
+    },
+    conditions: {
+      availability: raw.conditions.availability,
+      items: raw.conditions.items.map((item) =>
+        historyFact(
+          item.id,
+          codedSummary(item.code, "已确认病史"),
+          item.recordedDate,
+          item.clinicalStatus ?? item.verificationStatus,
+        ),
+      ),
+    },
+    vitalSigns: {
+      availability: raw.vitalSigns.availability,
+      items: raw.vitalSigns.items.map((item) =>
+        historyFact(
+          item.id,
+          item.components?.length
+            ? `血压 ${item.components.map((component) => `${component.value}${component.unit}`).join(" / ")}`
+            : `${item.code}${item.value !== undefined ? ` ${item.value}${item.unit ?? ""}` : ""}`,
+          item.effectiveDateTime,
+          item.status,
+        ),
+      ),
+    },
+  };
 }
 
 export async function getEncounterNoteDraft(

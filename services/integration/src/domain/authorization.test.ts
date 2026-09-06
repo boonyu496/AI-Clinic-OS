@@ -47,6 +47,7 @@ describe("authorization action catalog", () => {
       "ALLERGY_RECORD_UNCONFIRMED",
       "ALLERGY_VERIFY",
       "ALLERGY_CORRECT",
+      "CLINICAL_HISTORY_READ",
       "DRUG_CATALOG_READ",
       "INVENTORY_STATUS_READ",
       "BILLING_SERVICE_ITEM_READ",
@@ -105,6 +106,11 @@ describe("authorization action catalog", () => {
     });
     expect(authorizationActionCatalog.ALLERGY_VERIFY).toEqual({
       resourceKind: "ALLERGY_INTOLERANCE",
+      allowedRoles: ["DOCTOR"],
+      requiredQualification: "PHYSICIAN",
+    });
+    expect(authorizationActionCatalog.CLINICAL_HISTORY_READ).toEqual({
+      resourceKind: "ENCOUNTER",
       allowedRoles: ["DOCTOR"],
       requiredQualification: "PHYSICIAN",
     });
@@ -205,6 +211,41 @@ describe("evaluateAuthorization", () => {
         resourceScope: scope,
       }),
     ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({
+          roleAssignments: [{ role: "NURSE", ...scope, active: true }],
+          clinicalQualifications: [
+            { type: "REGISTERED_NURSE", ...scope, active: true },
+          ],
+        }),
+        action: "CLINICAL_HISTORY_READ",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({
+          roleAssignments: [{ role: "CLINIC_ADMIN", ...scope, active: true }],
+          clinicalQualifications: [],
+        }),
+        action: "CLINICAL_HISTORY_READ",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({ clinicalQualifications: [] }),
+        action: "CLINICAL_HISTORY_READ",
+        resourceScope: scope,
+      }),
+    ).toEqual({
+      outcome: "DENY",
+      reason: "CLINICAL_QUALIFICATION_REQUIRED",
+    });
   });
 
   it("allows patient workflow roles without falsely requiring physician qualification", () => {
