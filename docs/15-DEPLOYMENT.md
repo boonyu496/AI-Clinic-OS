@@ -16,6 +16,19 @@ pnpm dev
 
 `MEDPLUM_BASE_URL`、`MEDPLUM_CLIENT_ID`、`MEDPLUM_CLIENT_SECRET` 必须同时配置；留空时 Integration 仍提供 liveness，但 readiness 返回 `503`，Patient/Encounter 路由保持关闭。`DATABASE_URL` 仅用于 Integration 迁移/仓储，不承载 Patient 主数据。
 
+## 本机合成联调实验室（ACI-0139）
+
+仅用于合成数据。与日常 `compose.dev.yml` 隔离，主机端口偏移，避免抢占 5432/6379。
+
+```powershell
+copy infra\docker\integration-lab.env.example .env.integration-lab
+docker compose --env-file .env.integration-lab -f infra/docker/compose.integration-lab.yml up -d
+node infra/docker/bootstrap-integration-lab.mjs
+corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/live
+```
+
+`.env.integration-lab` 与 Medplum ClientApplication 密钥不得入库。本实验室不是生产 Medplum、不是真实 OIDC 身份域，也不是浏览器 E2E。`IAM_RUNTIME_MODE=production_verified` 在持久身份域仓储落地前保持 fail-closed。
+
 ## P0 试点边界
 
 计划采用 Docker Compose + reverse proxy；Medplum、ERPNext/Marley、数据库、对象存储和自研服务保持独立容器/服务。P0 不引入 Kubernetes、Service Mesh、Kafka、OpenSearch 或 Neo4j。

@@ -1,0 +1,128 @@
+name: ai-clinic-os-integration-lab
+
+# Synthetic-only ACI-0139 lab. Not a production or shared-environment template.
+# Host ports are offset so this stack can run beside compose.dev.yml.
+
+services:
+  integration-postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${INTEGRATION_LAB_POSTGRES_DB}
+      POSTGRES_USER: ${INTEGRATION_LAB_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${INTEGRATION_LAB_POSTGRES_PASSWORD}
+    ports:
+      - "${INTEGRATION_LAB_POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - integration-lab-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    networks:
+      - clinic-integration-lab
+
+  medplum-postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${MEDPLUM_LAB_POSTGRES_DB}
+      POSTGRES_USER: ${MEDPLUM_LAB_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${MEDPLUM_LAB_POSTGRES_PASSWORD}
+    ports:
+      - "${MEDPLUM_LAB_POSTGRES_PORT:-55433}:5432"
+    command:
+      - postgres
+      - -c
+      - listen_addresses=*
+      - -c
+      - default_transaction_isolation=REPEATABLE READ
+    volumes:
+      - integration-lab-medplum-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    networks:
+      - clinic-integration-lab
+
+  medplum-redis:
+    image: redis:7-alpine
+    command:
+      - redis-server
+      - --requirepass
+      - ${MEDPLUM_LAB_REDIS_PASSWORD}
+    ports:
+      - "${MEDPLUM_LAB_REDIS_PORT:-56379}:6379"
+    volumes:
+      - integration-lab-medplum-redis-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - -a
+        - ${MEDPLUM_LAB_REDIS_PASSWORD}
+        - ping
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    networks:
+      - clinic-integration-lab
+
+  medplum-server:
+    image: medplum/medplum-server:5.1.29
+    depends_on:
+      medplum-postgres:
+        condition: service_healthy
+      medplum-redis:
+        condition: service_healthy
+    ports:
+      - "${MEDPLUM_LAB_HTTP_PORT:-8103}:8103"
+    command:
+      - env
+    environment:
+      MEDPLUM_PORT: 8103
+      MEDPLUM_BASE_URL: ${MEDPLUM_LAB_BASE_URL}
+      MEDPLUM_APP_BASE_URL: ${MEDPLUM_LAB_APP_BASE_URL}
+      MEDPLUM_STORAGE_BASE_URL: ${MEDPLUM_LAB_STORAGE_BASE_URL}
+      MEDPLUM_DATABASE_HOST: medplum-postgres
+      MEDPLUM_DATABASE_PORT: 5432
+      MEDPLUM_DATABASE_DBNAME: ${MEDPLUM_LAB_POSTGRES_DB}
+      MEDPLUM_DATABASE_USERNAME: ${MEDPLUM_LAB_POSTGRES_USER}
+      MEDPLUM_DATABASE_PASSWORD: ${MEDPLUM_LAB_POSTGRES_PASSWORD}
+      MEDPLUM_REDIS_HOST: medplum-redis
+      MEDPLUM_REDIS_PORT: 6379
+      MEDPLUM_REDIS_PASSWORD: ${MEDPLUM_LAB_REDIS_PASSWORD}
+      MEDPLUM_BINARY_STORAGE: file:./binary/
+      MEDPLUM_ALLOWED_ORIGINS: "*"
+      MEDPLUM_INTROSPECTION_ENABLED: "true"
+      MEDPLUM_VM_CONTEXT_BOTS_ENABLED: "false"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch("http://127.0.0.1:8103/healthcheck").then((r)=>r.ok?r.json():Promise.reject(r.status)).then(console.log).catch(()=>process.exit(1))
+      interval: 15s
+      timeout: 10s
+      retries: 30
+      start_period: 90s
+    restart: unless-stopped
+    networks:
+      - clinic-integration-lab
+
+networks:
+  clinic-integration-lab:
+    driver: bridge
+
+volumes:
+  integration-lab-postgres-data:
+  integration-lab-medplum-postgres-data:
+  integration-lab-medplum-redis-data:

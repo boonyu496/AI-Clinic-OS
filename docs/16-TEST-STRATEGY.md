@@ -56,6 +56,8 @@ contract validation (when applicable)
 - Medplum adapter：诊所 scope、手机号脱敏、幂等标签散列、跨诊所 Encounter 拒绝；
 - ID mapping：稳定来源 upsert 与未命中查询。
 
-尚未完成的是连接真实 Medplum/ERPNext 的 contract/integration 测试；现有 Medplum 测试使用端口级 fake，不得标注为第三方运行时通过。WP-MVP-04A 已在临时 server secret 进程完成一次真实 DeepSeek synthetic-only Adapter 调用，也已在空 PostgreSQL 16 实例执行 0001–0006 migration 与结构验证；但 Atomic Apply 的 failure-recovery 当前为受控 transactional executor 测试，尚未达到真实 PostgreSQL failure-injection `E2E-VERIFIED`。无论何种 fake/contract 测试都不得标注为生产验证通过。
+ACI-0139 本机合成联调（`infra/docker/compose.integration-lab.yml`，环境变量 `ACI0139_LIVE_INTEGRATION=true`）：在隔离 PostgreSQL 实跑迁移 0008/0009/0010 前滚/回滚与幂等重入；对合成 Medplum 跑生命体征/过敏史读写、care relationship、跨范围 404、护士 verify 拒绝、以及 outcome 审计失败的 `503 CLINICAL_WRITE_OUTCOME_UNKNOWN`。默认 `pnpm test` 不启动该实验室。未配置身份域仓储时，`production_verified` OIDC principal 解析必须继续 fail-closed，不得把 Medplum discovery 或开发期注入 principal 标注为真实 OIDC 通过。浏览器 Doctor Web E2E 与 ERPNext 不在本切片。
+
+尚未完成的是连接真实 Medplum/ERPNext 的 contract/integration 测试；现有默认 Medplum 测试使用端口级 fake，不得标注为第三方运行时通过。WP-MVP-04A 已在临时 server secret 进程完成一次真实 DeepSeek synthetic-only Adapter 调用，也已在空 PostgreSQL 16 实例执行 0001–0006 migration 与结构验证；但 Atomic Apply 的 failure-recovery 当前为受控 transactional executor 测试，尚未达到真实 PostgreSQL failure-injection `E2E-VERIFIED`。无论何种 fake/contract 测试都不得标注为生产验证通过。
 
 后续功能不得删除门禁来“让测试通过”；应补齐依赖或显式更新契约。
