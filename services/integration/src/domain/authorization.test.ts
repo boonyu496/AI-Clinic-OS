@@ -29,6 +29,8 @@ describe("authorization action catalog", () => {
       "DOCTOR_WORKSPACE_READ",
       "CLINICAL_NOTE_DRAFT_READ",
       "CLINICAL_NOTE_DRAFT_WRITE",
+      "CLINICAL_NOTE_CONFIRM",
+      "CLINICAL_NOTE_CORRECT",
       "AI_DRAFT_GENERATE",
       "AI_DRAFT_READ",
       "AI_DRAFT_REVIEW",
@@ -69,6 +71,12 @@ describe("authorization action catalog", () => {
     expect(
       authorizationActionCatalog.CLINICAL_NOTE_DRAFT_WRITE
         .requiredQualification,
+    ).toBe("PHYSICIAN");
+    expect(
+      authorizationActionCatalog.CLINICAL_NOTE_CONFIRM.requiredQualification,
+    ).toBe("PHYSICIAN");
+    expect(
+      authorizationActionCatalog.CLINICAL_NOTE_CORRECT.requiredQualification,
     ).toBe("PHYSICIAN");
     for (const action of [
       "AI_DRAFT_GENERATE",

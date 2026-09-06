@@ -10,6 +10,7 @@ import type { BillingProvider } from "./ports/billing-provider.js";
 import type { ClinicProfileReadPort } from "./ports/clinic-profile-read-port.js";
 import type { ClinicalGateway } from "./ports/clinical-gateway.js";
 import type { ClinicalRecordGateway } from "./ports/clinical-record-gateway.js";
+import type { ClinicalRecordAuditRepository } from "./ports/clinical-record-audit-repository.js";
 import type { ClinicalAccessAuditRepository } from "./ports/clinical-access-audit-repository.js";
 import type { ClinicalWriteIntentRepository } from "./ports/clinical-write-intent-repository.js";
 import type { DrugCatalogReader } from "./ports/drug-catalog-reader.js";
@@ -42,6 +43,8 @@ export interface BuildAppOptions {
   clinicalGateway?: ClinicalGateway;
   clinicalRecordGateway?: ClinicalRecordGateway;
   clinicalAccessAuditRepository?: ClinicalAccessAuditRepository;
+  clinicalRecordAuditRepository?: ClinicalRecordAuditRepository;
+  clinicalAuditOperationKey?: string;
   clinicalWriteIntentRepository?: ClinicalWriteIntentRepository;
   encounterNoteRepository?: EncounterNoteRepository;
   aiDraftRepository?: AiDraftRepository;
@@ -239,6 +242,12 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     ...(options.encounterNoteRepository
       ? { encounterNoteRepository: options.encounterNoteRepository }
+      : {}),
+    ...(options.clinicalRecordAuditRepository
+      ? { clinicalRecordAuditRepository: options.clinicalRecordAuditRepository }
+      : {}),
+    ...(options.clinicalAuditOperationKey
+      ? { clinicalAuditOperationKey: options.clinicalAuditOperationKey }
       : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }

@@ -15,6 +15,7 @@ const integrationRoot = fileURLToPath(new URL("../../../", import.meta.url));
 describe.skipIf(!liveIntegrationEnabled())(
   "ACI-0139 isolated PostgreSQL migrations",
   () => {
+    if (!liveIntegrationEnabled()) return;
     const env = requireLiveLabEnv();
     const pool = new Pool({ connectionString: env.databaseUrl });
 

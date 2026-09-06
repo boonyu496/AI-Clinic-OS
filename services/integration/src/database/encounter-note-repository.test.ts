@@ -231,4 +231,236 @@ describe("PostgresEncounterNoteRepository", () => {
       statusCode: 409,
     });
   });
+
+  it("confirms a draft via confirmNote, creates revision 0, and records audit", async () => {
+    const draft = row();
+    const rev0 = {
+      id: "9caa5868-e2ad-4e1a-95b9-85c6f4e0c102",
+      note_id: draft.id,
+      encounter_id: "encounter-1",
+      patient_id: "patient-1",
+      revision_no: 0,
+      predecessor_revision_id: null,
+      subjective: "咳嗽两天",
+      objective: null,
+      assessment: null,
+      plan: null,
+      content_hash: contentHash(baseInput),
+      reason_code: null,
+      reason_detail: null,
+      confirmed_by: "dev-clinician-1",
+      created_at: new Date("2026-08-17T00:05:00.000Z"),
+    };
+    const confirmedDraft = row({
+      formal_state: "CLINICIAN_CONFIRMED",
+      current_revision_no: 0,
+    });
+    const db = database([
+      { rows: [] }, // replay check
+      { rows: [draft] }, // lock draft
+      { rows: [rev0] }, // insert revision 0
+      { rows: [confirmedDraft] }, // update draft
+      { rows: [] }, // insert audit
+    ]);
+    const repository = new PostgresEncounterNoteRepository(db);
+
+    const result = await repository.confirmNote({
+      context: baseInput.context,
+      encounterId: "encounter-1",
+      patientId: "patient-1",
+      actorId: "dev-clinician-1",
+      idempotencyKey: "confirm-key-1",
+      correlationId: "correlation-1",
+    });
+
+    expect(result.replayed).toBe(false);
+    expect(result.note.formalState).toBe("confirmed");
+    expect(result.note.confirmation).toEqual({ currentRevisionNo: 0 });
+    expect(result.revision.revisionNo).toBe(0);
+    expect(result.revision.reasonCode).toBeUndefined();
+    expect(db.query).toHaveBeenCalledTimes(5);
+  });
+
+  it("rejects confirming an already confirmed note with 409 NOTE_ALREADY_CONFIRMED", async () => {
+    const confirmedDraft = row({
+      formal_state: "CLINICIAN_CONFIRMED",
+      current_revision_no: 0,
+    });
+    const db = database([
+      { rows: [] }, // replay check
+      { rows: [confirmedDraft] }, // lock draft
+    ]);
+    const repository = new PostgresEncounterNoteRepository(db);
+
+    await expect(
+      repository.confirmNote({
+        context: baseInput.context,
+        encounterId: "encounter-1",
+        patientId: "patient-1",
+        actorId: "dev-clinician-1",
+        idempotencyKey: "confirm-key-new",
+        correlationId: "correlation-1",
+      }),
+    ).rejects.toMatchObject<AppError>({
+      code: "NOTE_ALREADY_CONFIRMED",
+      statusCode: 409,
+    });
+  });
+
+  it("appends a correction revision with predecessor link and updates draft version and revision", async () => {
+    const confirmedDraft = row({
+      formal_state: "CLINICIAN_CONFIRMED",
+      current_revision_no: 0,
+    });
+    const rev0 = {
+      id: "9caa5868-e2ad-4e1a-95b9-85c6f4e0c102",
+      note_id: confirmedDraft.id,
+      encounter_id: "encounter-1",
+      patient_id: "patient-1",
+      revision_no: 0,
+      predecessor_revision_id: null,
+      subjective: "咳嗽两天",
+      objective: null,
+      assessment: null,
+      plan: null,
+      content_hash: contentHash(baseInput),
+      reason_code: null,
+      reason_detail: null,
+      confirmed_by: "dev-clinician-1",
+      created_at: new Date("2026-08-17T00:05:00.000Z"),
+    };
+    const rev1 = {
+      id: "acaa5868-e2ad-4e1a-95b9-85c6f4e0c103",
+      note_id: confirmedDraft.id,
+      encounter_id: "encounter-1",
+      patient_id: "patient-1",
+      revision_no: 1,
+      predecessor_revision_id: rev0.id,
+      subjective: "咳嗽三天伴发热",
+      objective: null,
+      assessment: null,
+      plan: null,
+      content_hash: "b".repeat(64),
+      reason_code: "CLINICAL_CORRECTION",
+      reason_detail: "补充发热病史",
+      confirmed_by: "dev-clinician-1",
+      created_at: new Date("2026-08-17T00:10:00.000Z"),
+    };
+    const updatedDraft = row({
+      formal_state: "CLINICIAN_CONFIRMED",
+      current_revision_no: 1,
+      version: 2,
+      subjective: "咳嗽三天伴发热",
+    });
+    const db = database([
+      { rows: [] }, // replay check
+      { rows: [confirmedDraft] }, // lock draft
+      { rows: [rev0] }, // select predecessor revision
+      { rows: [rev1] }, // insert revision 1
+      { rows: [updatedDraft] }, // update draft
+      { rows: [] }, // insert audit
+    ]);
+    const repository = new PostgresEncounterNoteRepository(db);
+
+    const result = await repository.correctNote({
+      context: baseInput.context,
+      encounterId: "encounter-1",
+      patientId: "patient-1",
+      actorId: "dev-clinician-1",
+      idempotencyKey: "correct-key-1",
+      correction: {
+        subjective: "咳嗽三天伴发热",
+        reasonCode: "CLINICAL_CORRECTION",
+        reasonDetail: "补充发热病史",
+        expectedRevisionNo: 0,
+      },
+      correlationId: "correlation-1",
+    });
+
+    expect(result.replayed).toBe(false);
+    expect(result.revision.revisionNo).toBe(1);
+    expect(result.revision.predecessorRevisionId).toBe(rev0.id);
+    expect(result.revision.reasonCode).toBe("CLINICAL_CORRECTION");
+    expect(result.note.version).toBe(2);
+    expect(result.note.confirmation).toEqual({ currentRevisionNo: 1 });
+  });
+
+  it("rejects correcting an unconfirmed note with 409 NOTE_NOT_CONFIRMED", async () => {
+    const unconfirmedDraft = row();
+    const db = database([
+      { rows: [] }, // replay check
+      { rows: [unconfirmedDraft] }, // lock draft
+    ]);
+    const repository = new PostgresEncounterNoteRepository(db);
+
+    await expect(
+      repository.correctNote({
+        context: baseInput.context,
+        encounterId: "encounter-1",
+        patientId: "patient-1",
+        actorId: "dev-clinician-1",
+        idempotencyKey: "correct-key-new",
+        correction: {
+          subjective: "咳嗽三天",
+          reasonCode: "CLINICAL_CORRECTION",
+          reasonDetail: "修正",
+          expectedRevisionNo: 0,
+        },
+        correlationId: "correlation-1",
+      }),
+    ).rejects.toMatchObject<AppError>({
+      code: "NOTE_NOT_CONFIRMED",
+      statusCode: 409,
+    });
+  });
+
+  it("lists all revisions in ascending revision_no order", async () => {
+    const rev0 = {
+      id: "rev-0",
+      note_id: "note-1",
+      encounter_id: "encounter-1",
+      patient_id: "patient-1",
+      revision_no: 0,
+      predecessor_revision_id: null,
+      subjective: "原病历",
+      objective: null,
+      assessment: null,
+      plan: null,
+      content_hash: "a".repeat(64),
+      reason_code: null,
+      reason_detail: null,
+      confirmed_by: "doctor-1",
+      created_at: new Date("2026-08-17T00:00:00.000Z"),
+    };
+    const rev1 = {
+      id: "rev-1",
+      note_id: "note-1",
+      encounter_id: "encounter-1",
+      patient_id: "patient-1",
+      revision_no: 1,
+      predecessor_revision_id: "rev-0",
+      subjective: "补正病历",
+      objective: null,
+      assessment: null,
+      plan: null,
+      content_hash: "b".repeat(64),
+      reason_code: "TYPO_FIX",
+      reason_detail: "错别字",
+      confirmed_by: "doctor-1",
+      created_at: new Date("2026-08-17T00:10:00.000Z"),
+    };
+    const db = database([{ rows: [rev0, rev1] }]);
+    const repository = new PostgresEncounterNoteRepository(db);
+
+    const revisions = await repository.listRevisions({
+      context: baseInput.context,
+      encounterId: "encounter-1",
+      patientId: "patient-1",
+    });
+
+    expect(revisions).toHaveLength(2);
+    expect(revisions[0].revisionNo).toBe(0);
+    expect(revisions[1].revisionNo).toBe(1);
+    expect(revisions[1].predecessorRevisionId).toBe("rev-0");
+  });
 });

@@ -2,13 +2,22 @@ import { createHash, randomUUID } from "node:crypto";
 import type { Pool } from "pg";
 import type {
   EncounterNoteDraft,
+  EncounterNoteRevision,
+  NoteCorrectionInput,
+  NoteCorrectionReasonCode,
   NoteDraftInput,
 } from "../domain/clinical-note.js";
+import type { EncounterDraftSummary } from "../domain/doctor-workspace.js";
 import { AppError } from "../errors.js";
 import type {
+  ConfirmEncounterNoteInput,
+  ConfirmEncounterNoteResult,
+  CorrectEncounterNoteInput,
+  CorrectEncounterNoteResult,
   EncounterNoteRepository,
   FindEncounterDraftSummariesInput,
   FindEncounterNoteDraftInput,
+  FindEncounterNoteRevisionsInput,
   SaveEncounterNoteDraftInput,
 } from "../ports/encounter-note-repository.js";
 
@@ -28,6 +37,8 @@ interface EncounterNoteRow {
   encounter_id: string;
   patient_id: string;
   status: "draft";
+  formal_state?: "DRAFT" | "CLINICIAN_CONFIRMED";
+  current_revision_no?: number | null;
   version: number;
   author_id: string;
   subjective: string | null;
@@ -46,6 +57,8 @@ const RETURNING_COLUMNS = `
   encounter_id,
   patient_id,
   status,
+  formal_state,
+  current_revision_no,
   version,
   author_id,
   subjective,
@@ -99,13 +112,19 @@ function readAuditHash(input: FindEncounterNoteDraftInput): string {
 }
 
 function toDraft(row: EncounterNoteRow): EncounterNoteDraft {
+  const isConfirmed = row.formal_state === "CLINICIAN_CONFIRMED";
   return {
     id: row.id,
     encounterId: row.encounter_id,
     patientId: row.patient_id,
     status: "draft",
     reviewState: "not_submitted",
-    formalState: "blocked",
+    formalState: isConfirmed ? "confirmed" : "blocked",
+    ...(isConfirmed &&
+    row.current_revision_no !== null &&
+    row.current_revision_no !== undefined
+      ? { confirmation: { currentRevisionNo: row.current_revision_no } }
+      : {}),
     version: row.version,
     authorId: row.author_id,
     provenance: {
@@ -205,14 +224,9 @@ export class PostgresEncounterNoteRepository implements EncounterNoteRepository 
     });
   }
 
-  async findDraftSummaries(input: FindEncounterDraftSummariesInput): Promise<
-    Array<{
-      encounterId: string;
-      status: "draft";
-      updatedAt: string;
-      version: number;
-    }>
-  > {
+  async findDraftSummaries(
+    input: FindEncounterDraftSummariesInput,
+  ): Promise<EncounterDraftSummary[]> {
     if (input.encounterIds.length === 0) return [];
 
     const result = await this.database.query<
@@ -325,7 +339,338 @@ export class PostgresEncounterNoteRepository implements EncounterNoteRepository 
         requestedContentHash,
       ],
     );
+
     return saved;
+  }
+
+  /**
+   * ACI-0115 R1：医生显式确认动作。草稿校验 -> 锁定草稿 ->
+   * 状态校验 -> 生成 revision 0 快照行 -> 更新草稿为已确认状态。
+   * 幂等重试安全；非医生/无医师资质由前置授权拦截。
+   */
+  async confirmNote(
+    input: ConfirmEncounterNoteInput,
+  ): Promise<ConfirmEncounterNoteResult> {
+    return this.database.transaction(async (transaction) => {
+      const idempotencyKeyHash = hash(
+        [
+          "encounter-note-confirm",
+          input.context.tenantId,
+          input.context.clinicId,
+          input.encounterId,
+          input.idempotencyKey,
+        ].join(":"),
+      );
+
+      const replay = await transaction.query<NoteRevisionRow>(
+        `SELECT ${REVISION_COLUMNS}
+         FROM encounter_note_revision
+         WHERE tenant_id = $1 AND clinic_id = $2 AND idempotency_key_hash = $3
+         FOR UPDATE`,
+        [input.context.tenantId, input.context.clinicId, idempotencyKeyHash],
+      );
+      const replayRow = replay.rows[0];
+      if (replayRow) {
+        const note = await this.lockDraftRow(transaction, input);
+        return {
+          revision: toRevision(replayRow),
+          note: toDraft(note),
+          replayed: true,
+        };
+      }
+
+      const note = await this.lockDraftRow(transaction, input);
+      if (note.formal_state === "CLINICIAN_CONFIRMED") {
+        throw new AppError(
+          409,
+          "NOTE_ALREADY_CONFIRMED",
+          "病历已处于确认状态，不能重复确认；修改请使用补正端点。",
+          false,
+        );
+      }
+
+      const revisionRow = await transaction.query<NoteRevisionRow>(
+        `INSERT INTO encounter_note_revision (
+          id, tenant_id, clinic_id, encounter_id, patient_id, note_id,
+          revision_no, predecessor_revision_id, subjective, objective,
+          assessment, plan, content_hash, reason_code, reason_detail,
+          confirmed_by, idempotency_key_hash, correlation_id
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13,
+          $14, $15, $16, $17, $18)
+        RETURNING ${REVISION_COLUMNS}`,
+        [
+          randomUUID(),
+          input.context.tenantId,
+          input.context.clinicId,
+          input.encounterId,
+          input.patientId,
+          note.id,
+          0,
+          null,
+          note.subjective,
+          note.objective,
+          note.assessment,
+          note.plan,
+          note.content_hash,
+          null,
+          null,
+          input.actorId,
+          idempotencyKeyHash,
+          input.correlationId,
+        ],
+      );
+      const revision = revisionRow.rows[0];
+      if (!revision)
+        throw new Error("Note confirmation insert returned no row");
+
+      const updated = await transaction.query<EncounterNoteRow>(
+        `UPDATE encounter_note_draft
+         SET formal_state = 'CLINICIAN_CONFIRMED', current_revision_no = 0,
+             updated_at = CURRENT_TIMESTAMP
+         WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3
+         RETURNING ${RETURNING_COLUMNS}`,
+        [input.context.tenantId, input.context.clinicId, input.encounterId],
+      );
+      const updatedRow = updated.rows[0];
+      if (!updatedRow)
+        throw new Error("Note confirmation update returned no row");
+
+      await transaction.query(
+        `INSERT INTO clinical_audit_event (
+          id, tenant_id, clinic_id, event_type, actor_id, encounter_id, note_id,
+          note_version, correlation_id, idempotency_key_hash, content_hash
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
+        [
+          randomUUID(),
+          input.context.tenantId,
+          input.context.clinicId,
+          "ENCOUNTER_NOTE_CONFIRMED",
+          input.actorId,
+          input.encounterId,
+          note.id,
+          note.version,
+          input.correlationId,
+          idempotencyKeyHash,
+          note.content_hash,
+        ],
+      );
+
+      return {
+        revision: toRevision(revision),
+        note: toDraft(updatedRow),
+        replayed: false,
+      };
+    });
+  }
+
+  /**
+   * ACI-0115 R2-R5：对已确认病历追加补正修订。原稿与历史修订不可变，
+   * 仅追加新修订并前移 current_revision_no；expectedRevisionNo 提供乐观并发控制。
+   */
+  async correctNote(
+    input: CorrectEncounterNoteInput,
+  ): Promise<CorrectEncounterNoteResult> {
+    return this.database.transaction(async (transaction) => {
+      const idempotencyKeyHash = hash(
+        [
+          "encounter-note-correct",
+          input.context.tenantId,
+          input.context.clinicId,
+          input.encounterId,
+          input.idempotencyKey,
+        ].join(":"),
+      );
+
+      const replay = await transaction.query<NoteRevisionRow>(
+        `SELECT ${REVISION_COLUMNS}
+         FROM encounter_note_revision
+         WHERE tenant_id = $1 AND clinic_id = $2 AND idempotency_key_hash = $3
+         FOR UPDATE`,
+        [input.context.tenantId, input.context.clinicId, idempotencyKeyHash],
+      );
+      const replayRow = replay.rows[0];
+      if (replayRow) {
+        if (
+          replayRow.content_hash !== correctionContentHash(input.correction)
+        ) {
+          throw new AppError(
+            409,
+            "IDEMPOTENCY_KEY_REUSED",
+            "同一幂等键不能用于不同病历内容。",
+            false,
+          );
+        }
+        const note = await this.lockDraftRow(transaction, input);
+        return {
+          revision: toRevision(replayRow),
+          note: toDraft(note),
+          replayed: true,
+        };
+      }
+
+      const note = await this.lockDraftRow(transaction, input);
+      if (
+        note.formal_state !== "CLINICIAN_CONFIRMED" ||
+        note.current_revision_no === null ||
+        note.current_revision_no === undefined
+      ) {
+        throw new AppError(
+          409,
+          "NOTE_NOT_CONFIRMED",
+          "仅已确认病历可以补正；请先完成医生确认动作。",
+          false,
+        );
+      }
+      if (input.correction.expectedRevisionNo !== note.current_revision_no) {
+        throw new AppError(
+          409,
+          "NOTE_REVISION_CONFLICT",
+          "病历已被他人补正，请刷新修订链后重试。",
+          false,
+        );
+      }
+
+      const predecessor = await transaction.query<NoteRevisionRow>(
+        `SELECT ${REVISION_COLUMNS}
+         FROM encounter_note_revision
+         WHERE tenant_id = $1 AND clinic_id = $2 AND note_id = $3
+           AND revision_no = $4
+         FOR UPDATE`,
+        [
+          input.context.tenantId,
+          input.context.clinicId,
+          note.id,
+          note.current_revision_no,
+        ],
+      );
+      const predecessorRow = predecessor.rows[0];
+      if (!predecessorRow)
+        throw new Error("Current note revision not found for correction");
+
+      const requestedContentHash = correctionContentHash(input.correction);
+      const nextRevisionNo = note.current_revision_no + 1;
+      const revisionRow = await transaction.query<NoteRevisionRow>(
+        `INSERT INTO encounter_note_revision (
+          id, tenant_id, clinic_id, encounter_id, patient_id, note_id,
+          revision_no, predecessor_revision_id, subjective, objective,
+          assessment, plan, content_hash, reason_code, reason_detail,
+          confirmed_by, idempotency_key_hash, correlation_id
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13,
+          $14, $15, $16, $17, $18)
+        RETURNING ${REVISION_COLUMNS}`,
+        [
+          randomUUID(),
+          input.context.tenantId,
+          input.context.clinicId,
+          input.encounterId,
+          input.patientId,
+          note.id,
+          nextRevisionNo,
+          predecessorRow.id,
+          input.correction.subjective ?? null,
+          input.correction.objective ?? null,
+          input.correction.assessment ?? null,
+          input.correction.plan ?? null,
+          requestedContentHash,
+          input.correction.reasonCode,
+          input.correction.reasonDetail ?? null,
+          input.actorId,
+          idempotencyKeyHash,
+          input.correlationId,
+        ],
+      );
+      const revision = revisionRow.rows[0];
+      if (!revision) throw new Error("Note correction insert returned no row");
+
+      // 草稿行承载当前有效内容（R6 当前版本语义）；修订链保留全部历史。
+      const updated = await transaction.query<EncounterNoteRow>(
+        `UPDATE encounter_note_draft
+         SET formal_state = 'CLINICIAN_CONFIRMED', current_revision_no = $1,
+             version = version + 1,
+             subjective = $2, objective = $3, assessment = $4, plan = $5,
+             content_hash = $6, updated_at = CURRENT_TIMESTAMP
+         WHERE tenant_id = $7 AND clinic_id = $8 AND encounter_id = $9
+         RETURNING ${RETURNING_COLUMNS}`,
+        [
+          nextRevisionNo,
+          input.correction.subjective ?? null,
+          input.correction.objective ?? null,
+          input.correction.assessment ?? null,
+          input.correction.plan ?? null,
+          requestedContentHash,
+          input.context.tenantId,
+          input.context.clinicId,
+          input.encounterId,
+        ],
+      );
+      const updatedRow = updated.rows[0];
+      if (!updatedRow)
+        throw new Error("Note correction update returned no row");
+
+      await transaction.query(
+        `INSERT INTO clinical_audit_event (
+          id, tenant_id, clinic_id, event_type, actor_id, encounter_id, note_id,
+          note_version, correlation_id, idempotency_key_hash, content_hash
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
+        [
+          randomUUID(),
+          input.context.tenantId,
+          input.context.clinicId,
+          "ENCOUNTER_NOTE_CORRECTED",
+          input.actorId,
+          input.encounterId,
+          note.id,
+          updatedRow.version,
+          input.correlationId,
+          idempotencyKeyHash,
+          requestedContentHash,
+        ],
+      );
+
+      return {
+        revision: toRevision(revision),
+        note: toDraft(updatedRow),
+        replayed: false,
+      };
+    });
+  }
+
+  /** ACI-0115 R6：按修订号升序返回原稿与全部补正修订。 */
+  async listRevisions(
+    input: FindEncounterNoteRevisionsInput,
+  ): Promise<EncounterNoteRevision[]> {
+    const result = await this.database.query<NoteRevisionRow>(
+      `SELECT ${REVISION_COLUMNS}
+       FROM encounter_note_revision
+       WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3
+         AND patient_id = $4
+       ORDER BY revision_no ASC`,
+      [
+        input.context.tenantId,
+        input.context.clinicId,
+        input.encounterId,
+        input.patientId,
+      ],
+    );
+    return result.rows.map(toRevision);
+  }
+
+  private async lockDraftRow(
+    transaction: SqlExecutor,
+    input: ConfirmEncounterNoteInput | CorrectEncounterNoteInput,
+  ): Promise<EncounterNoteRow> {
+    const result = await transaction.query<EncounterNoteRow>(
+      `SELECT ${RETURNING_COLUMNS}
+       FROM encounter_note_draft
+       WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3
+       FOR UPDATE`,
+      [input.context.tenantId, input.context.clinicId, input.encounterId],
+    );
+    const row = result.rows[0];
+    if (!row) {
+      throw new AppError(404, "NOTE_NOT_FOUND", "未找到当前病历。", false);
+    }
+    return row;
   }
 
   private async createDraft(
@@ -334,14 +679,6 @@ export class PostgresEncounterNoteRepository implements EncounterNoteRepository 
     requestedContentHash: string,
     idempotencyKeyHash: string,
   ): Promise<EncounterNoteDraft> {
-    if (input.draft.expectedVersion !== undefined) {
-      throw new AppError(
-        409,
-        "NOTE_VERSION_CONFLICT",
-        "首次保存草稿时不得携带既有版本号。",
-        false,
-      );
-    }
     const result = await transaction.query<EncounterNoteRow>(
       `INSERT INTO encounter_note_draft (
         id, tenant_id, clinic_id, encounter_id, patient_id, status, version,
@@ -366,7 +703,7 @@ export class PostgresEncounterNoteRepository implements EncounterNoteRepository 
       ],
     );
     const row = result.rows[0];
-    if (!row) throw new Error("Encounter note draft insert returned no row");
+    if (!row) throw new Error("Draft insert returned no row");
     return toDraft(row);
   }
 
@@ -426,4 +763,72 @@ export class PostgresEncounterNoteRepository implements EncounterNoteRepository 
     }
     return toDraft(row);
   }
+}
+
+interface NoteRevisionRow {
+  id: string;
+  note_id: string;
+  encounter_id: string;
+  patient_id: string;
+  revision_no: number;
+  predecessor_revision_id: string | null;
+  subjective: string | null;
+  objective: string | null;
+  assessment: string | null;
+  plan: string | null;
+  content_hash: string;
+  reason_code: NoteCorrectionReasonCode | null;
+  reason_detail: string | null;
+  confirmed_by: string;
+  created_at: Date;
+}
+
+const REVISION_COLUMNS = `
+  id,
+  note_id,
+  encounter_id,
+  patient_id,
+  revision_no,
+  predecessor_revision_id,
+  subjective,
+  objective,
+  assessment,
+  plan,
+  content_hash,
+  reason_code,
+  reason_detail,
+  confirmed_by,
+  created_at`;
+
+function toRevision(row: NoteRevisionRow): EncounterNoteRevision {
+  return {
+    id: row.id,
+    noteId: row.note_id,
+    encounterId: row.encounter_id,
+    patientId: row.patient_id,
+    revisionNo: row.revision_no,
+    ...(row.predecessor_revision_id
+      ? { predecessorRevisionId: row.predecessor_revision_id }
+      : {}),
+    ...(row.subjective ? { subjective: row.subjective } : {}),
+    ...(row.objective ? { objective: row.objective } : {}),
+    ...(row.assessment ? { assessment: row.assessment } : {}),
+    ...(row.plan ? { plan: row.plan } : {}),
+    contentHash: row.content_hash,
+    ...(row.reason_code ? { reasonCode: row.reason_code } : {}),
+    ...(row.reason_detail ? { reasonDetail: row.reason_detail } : {}),
+    confirmedBy: row.confirmed_by,
+    createdAt: row.created_at.toISOString(),
+  };
+}
+
+function correctionContentHash(correction: NoteCorrectionInput): string {
+  return hash(
+    JSON.stringify({
+      subjective: correction.subjective ?? null,
+      objective: correction.objective ?? null,
+      assessment: correction.assessment ?? null,
+      plan: correction.plan ?? null,
+    }),
+  );
 }

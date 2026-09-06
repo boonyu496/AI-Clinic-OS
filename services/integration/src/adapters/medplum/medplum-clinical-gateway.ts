@@ -1183,7 +1183,9 @@ export class MedplumClinicalGateway
       const replacement = input.correction.replacement;
       assertEffectiveTimeAllowed(replacement.effectiveDateTime, new Date());
       if (replacement.code === "85354-9") {
-        const { valueQuantity: _, ...withoutValueQuantity } = baseUpdated;
+        const { valueQuantity: _valueQuantity, ...withoutValueQuantity } =
+          baseUpdated;
+        void _valueQuantity;
         updated = {
           ...withoutValueQuantity,
           status: "amended",
@@ -1202,7 +1204,8 @@ export class MedplumClinicalGateway
           })),
         };
       } else {
-        const { component: _, ...withoutComponent } = baseUpdated;
+        const { component: _component, ...withoutComponent } = baseUpdated;
+        void _component;
         updated = {
           ...withoutComponent,
           status: "amended",
@@ -1474,7 +1477,9 @@ export class MedplumClinicalGateway
 
     let updated: IdentifiedAllergy;
     if (input.correction.action === "ENTERED_IN_ERROR") {
-      const { clinicalStatus: _, ...withoutClinicalStatus } = current;
+      const { clinicalStatus: _clinicalStatus, ...withoutClinicalStatus } =
+        current;
+      void _clinicalStatus;
       updated = {
         ...withoutClinicalStatus,
         meta: {
@@ -1506,6 +1511,10 @@ export class MedplumClinicalGateway
         reaction: _currentReaction,
         ...restCurrent
       } = current;
+      void _currentType;
+      void _currentCategory;
+      void _currentCriticality;
+      void _currentReaction;
       updated = {
         ...restCurrent,
         meta: {

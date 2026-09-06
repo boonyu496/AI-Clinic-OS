@@ -14,6 +14,8 @@ export const authorizationActionIds = {
   DOCTOR_WORKSPACE_READ: "DOCTOR_WORKSPACE_READ",
   CLINICAL_NOTE_DRAFT_READ: "CLINICAL_NOTE_DRAFT_READ",
   CLINICAL_NOTE_DRAFT_WRITE: "CLINICAL_NOTE_DRAFT_WRITE",
+  CLINICAL_NOTE_CONFIRM: "CLINICAL_NOTE_CONFIRM",
+  CLINICAL_NOTE_CORRECT: "CLINICAL_NOTE_CORRECT",
   AI_DRAFT_GENERATE: "AI_DRAFT_GENERATE",
   AI_DRAFT_READ: "AI_DRAFT_READ",
   AI_DRAFT_REVIEW: "AI_DRAFT_REVIEW",
@@ -76,6 +78,16 @@ export const authorizationActionCatalog: Record<
     requiredQualification: "PHYSICIAN",
   },
   [authorizationActionIds.CLINICAL_NOTE_DRAFT_WRITE]: {
+    resourceKind: "ENCOUNTER",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
+  },
+  [authorizationActionIds.CLINICAL_NOTE_CONFIRM]: {
+    resourceKind: "ENCOUNTER",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
+  },
+  [authorizationActionIds.CLINICAL_NOTE_CORRECT]: {
     resourceKind: "ENCOUNTER",
     allowedRoles: ["DOCTOR"],
     requiredQualification: "PHYSICIAN",

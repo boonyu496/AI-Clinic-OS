@@ -200,8 +200,11 @@ describe("ACI-0114 clinical record routes", () => {
 
   it("enforces X-Care-Encounter-Id header on GET vital-signs and allergies", async () => {
     const app = buildWith(principal("DOCTOR", "PHYSICIAN"));
-    const { "x-care-encounter-id": _, ...headersWithoutCareEncounter } =
-      headers;
+    const {
+      "x-care-encounter-id": _careEncounterId,
+      ...headersWithoutCareEncounter
+    } = headers;
+    void _careEncounterId;
 
     const res1 = await app.inject({
       method: "GET",

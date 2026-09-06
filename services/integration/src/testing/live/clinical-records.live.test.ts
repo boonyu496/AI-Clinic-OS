@@ -58,6 +58,7 @@ function nurse(
 describe.skipIf(!liveIntegrationEnabled())(
   "ACI-0139 live Medplum + PostgreSQL clinical-records slice",
   () => {
+    if (!liveIntegrationEnabled()) return;
     const env = requireLiveLabEnv();
     const pool = new Pool({ connectionString: env.databaseUrl });
     const database = new PostgresSqlDatabase(pool);

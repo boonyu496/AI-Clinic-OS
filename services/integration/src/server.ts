@@ -20,6 +20,7 @@ import { LocalDrugCatalogProvider } from "./database/local-drug-catalog-provider
 import { LocalInventoryStatusProvider } from "./database/local-inventory-status-provider.js";
 import { PostgresEncounterAccessAuditRepository } from "./database/encounter-access-audit-repository.js";
 import { PostgresClinicalAccessAuditRepository } from "./database/clinical-access-audit-repository.js";
+import { PostgresClinicalRecordAuditRepository } from "./database/clinical-record-audit-repository.js";
 import { PostgresClinicalWriteIntentRepository } from "./database/clinical-write-intent-repository.js";
 import { PostgresPatientConfirmationAuditRepository } from "./database/patient-confirmation-audit-repository.js";
 import { PostgresWorkspaceAccessAuditRepository } from "./database/workspace-access-audit-repository.js";
@@ -63,6 +64,10 @@ const clinicalAccessAuditRepository = databaseDependencies
 
 const clinicalWriteIntentRepository = databaseDependencies
   ? new PostgresClinicalWriteIntentRepository(databaseDependencies.database)
+  : undefined;
+
+const clinicalRecordAuditRepository = databaseDependencies
+  ? new PostgresClinicalRecordAuditRepository(databaseDependencies.database)
   : undefined;
 
 const constructionNoteDependencies =
@@ -171,6 +176,10 @@ const app = buildApp({
   ...(workspaceAccessAuditRepository ? { workspaceAccessAuditRepository } : {}),
   ...(encounterAccessAuditRepository ? { encounterAccessAuditRepository } : {}),
   ...(clinicalAccessAuditRepository ? { clinicalAccessAuditRepository } : {}),
+  ...(clinicalRecordAuditRepository ? { clinicalRecordAuditRepository } : {}),
+  clinicalAuditOperationKey:
+    process.env.CLINICAL_AUDIT_OPERATION_KEY ||
+    "managed-clinical-audit-operation-key",
   ...(clinicalWriteIntentRepository ? { clinicalWriteIntentRepository } : {}),
   ...(constructionNoteDependencies
     ? {
