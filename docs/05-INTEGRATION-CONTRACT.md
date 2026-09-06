@@ -51,6 +51,14 @@
 
 上述端点只建立 session/control 契约，不接收真实音频。缺少准确批准材料、可信身份、Encounter、仓储、审计或加密存储时失败关闭；`WITHDRAW_CONSENT` 删除失败返回 `CLINICAL_SCRIBE_DELETION_PENDING` 并保留人工对账状态。手工问诊和病历编辑不得依赖这些端点成功。
 
+## ACI-0118 批量转写 Provider seam
+
+- `AsrBatchTranscriptionProvider` 是单方法内部 port；输入只含 tenant/clinic/Encounter scope、受控临时音频对象引用、时长、音频 MIME、可选语言提示和 `correlation_id`，不接收原始音频字节、患者对象或临床正文。
+- Provider 无关结果固定为 provider/model/version、语言及有序片段；每段保留毫秒时间戳、原文、`0..1` 置信度和显式 uncertainty（`NONE`、`LOW_CONFIDENCE`、`UNRECOGNIZED`、`AMBIGUOUS`）。供应商特有字段不得越过 seam。
+- 验证 adapter 将输入和 Provider 结果视为不可信数据；空白文本、非法/越界置信度、负数/反向/重叠/乱序/超出音频时长的时间戳或非法 uncertainty 均返回 `ASR_INVALID_RESPONSE`，不得自动补全。
+- 稳定失败只暴露 `ASR_UNAVAILABLE`、`ASR_TIMEOUT`、`ASR_INVALID_RESPONSE` 或 `ASR_REJECTED`，统一要求调用方继续 `MANUAL_WORKFLOW`，不得回显 Provider 原始错误或敏感内容。
+- 当前生产默认仅有 `RuntimeLockedAsrBatchTranscriptionProvider`，始终 fail-closed 且不发起网络调用；`SyntheticFakeAsrBatchTranscriptionProvider` 仅用于合成契约测试。D-03 Provider/本地方案、处理地点/协议和隐私删除审查通过前，不存在真实 Provider adapter、运行时 ASR、公开路由或生产能力。
+
 ## 同步状态
 
 ```text
