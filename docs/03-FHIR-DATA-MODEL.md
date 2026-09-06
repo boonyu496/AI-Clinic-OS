@@ -40,7 +40,7 @@ receipt 是 Integration 的短期工作流门禁，不写入 FHIR Patient，也�
 
 具体过敏/不耐受与医生确认的“无已知过敏”使用 `AllergyIntolerance`。NKA 使用 SNOMED CT `716186003`，空集合不得解释为 NKA。临床安全负责人已批准 P0 `NOT_ESTABLISHED` 方案：缺少过敏资源只返回 `NOT_ESTABLISHED`，不得伪造 `UNKNOWN`、`NOT_ASKED` 或 NKA 临床事实；持久化区分留待后续受控 `List` 范围扩展。
 
-两类资源均禁止硬删除；更正采用 FHIR version-aware update、`If-Match` 并发检查与 append-only 审计。Observation 更正保留原 subject/encounter/performer；AllergyIntolerance 更正保留原 patient/recorder/recordedDate，且不得借 correction 改变 verification 状态。`entered-in-error` AllergyIntolerance 必须移除 `clinicalStatus`；可选更正说明作为新 Annotation 追加到 FHIR `note`，不覆盖既有 note。该补充尚待临床安全批准，且未连接真实 Medplum/OIDC/PostgreSQL，不具备 `INTEGRATION-VERIFIED` 或更高声明。
+两类资源均禁止硬删除；更正采用 FHIR version-aware update、`If-Match` 并发检查与 append-only 审计。FHIR `meta.versionId` 是不透明字符串而非整数：API 只接受 `[A-Za-z0-9.-]{1,64}` 的受控 token，必须逐字比较和传递，禁止数值运算、规范化或 last-write-wins。Observation 更正保留原 subject/encounter/performer；AllergyIntolerance 更正保留原 patient/recorder/recordedDate，且不得借 correction 改变 verification 状态。`entered-in-error` AllergyIntolerance 必须移除 `clinicalStatus`；可选更正说明作为新 Annotation 追加到 FHIR `note`，不覆盖既有 note。
 
 ## AI 草稿
 

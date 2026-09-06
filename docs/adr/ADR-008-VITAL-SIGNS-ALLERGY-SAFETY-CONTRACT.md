@@ -66,6 +66,7 @@ FHIR R4 指定“尚未询问”由 `List.emptyReason=notasked` 表示；当前 
 
 - 读端点：`GET /v1/patients/:patientId/vital-signs`、`GET /v1/patients/:patientId/allergies`。只有在服务端授权、Patient scope 校验及 `*_VIEWED` 审计成功后才返回最小 DTO；任何审计失败返回 `503` 且不泄露数据。
 - 写端点：`POST /v1/encounters/:encounterId/vital-signs`、`POST /v1/patients/:patientId/allergies`、`POST /v1/patients/:patientId/allergies/:allergyId/verify` 与 version-aware correction endpoint。全部要求 `Idempotency-Key`，并将 Encounter/Patient、actor 与 scope 绑定到服务器端 SHA-256 引用。
+- FHIR `meta.versionId` 按不透明并发令牌处理，不假设为纯数字。入口与 `If-Match` 统一只接受 `[A-Za-z0-9.-]{1,64}`，逐字比较并原样传递；禁止数值化、大小比较、静默规范化或 last-write-wins。
 - 高风险写入顺序为：授权与 scope → schema/FHIR contract → durable audit intent/outbox → Medplum conditional/versioned write → append-only outcome event。intent 不可持久化时不得调用 Medplum。
 - timeout-after-success 或 outcome 审计失败时返回 `503 CLINICAL_WRITE_OUTCOME_UNKNOWN`，保留同一幂等键并由对账器按 Medplum identifier/version 查询；客户端不得换新 key 盲重试。重复、乱序和部分成功必须收敛到同一 FHIR 事实与完整审计链。
 - 普通日志只记录 operation、稳定 error code、correlation ID 及必要的安全 scope；不得记录生命体征数值、过敏物质/反应、FHIR 原文、患者身份或原始幂等键。

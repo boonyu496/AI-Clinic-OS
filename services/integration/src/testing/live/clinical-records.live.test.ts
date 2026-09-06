@@ -210,14 +210,16 @@ describe.skipIf(!liveIntegrationEnabled())(
         },
       });
       expect(created.statusCode).toBe(200);
-      expect(created.json().data.item.verificationStatus).toBe("unconfirmed");
+      const createdAllergy = created.json().data.item;
+      expect(createdAllergy.verificationStatus).toBe("unconfirmed");
+      expect(createdAllergy.version).not.toMatch(/^\d+$/);
 
       const nurseApp = appFor(
         nurse(env.tenantId, env.clinicId, env.practitionerRoleId),
       );
       const denied = await nurseApp.inject({
         method: "POST",
-        url: `/v1/patients/${patientId}/allergies/${created.json().data.item.id}/verify`,
+        url: `/v1/patients/${patientId}/allergies/${createdAllergy.id}/verify`,
         headers: {
           "x-tenant-id": env.tenantId,
           "x-clinic-id": env.clinicId,
@@ -225,12 +227,32 @@ describe.skipIf(!liveIntegrationEnabled())(
         },
         payload: {
           action: "confirm",
-          version: "1",
+          version: createdAllergy.version,
           reason: "复核",
         },
       });
       expect(denied.statusCode).toBe(403);
       expect(denied.json().error.code).toBe("PERMISSION_DENIED");
+
+      const verified = await app.inject({
+        method: "POST",
+        url: `/v1/patients/${patientId}/allergies/${createdAllergy.id}/verify`,
+        headers: {
+          "x-tenant-id": env.tenantId,
+          "x-clinic-id": env.clinicId,
+          "idempotency-key": `verify-${randomUUID()}`,
+        },
+        payload: {
+          action: "confirm",
+          version: createdAllergy.version,
+          reason: "医生复核确认",
+        },
+      });
+      expect(verified.statusCode).toBe(200);
+      expect(verified.json().data.item.verificationStatus).toBe("confirmed");
+      expect(verified.json().data.item.version).not.toBe(
+        createdAllergy.version,
+      );
       await app.close();
       await nurseApp.close();
     });

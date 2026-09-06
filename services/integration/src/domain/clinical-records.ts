@@ -128,7 +128,10 @@ export const allergyRecordInputSchema = z
 export const allergyVerificationInputSchema = z
   .object({
     action: z.enum(["confirm", "refute", "confirm-nka"]),
-    version: z.string().trim().regex(/^\d+$/),
+    version: z
+      .string()
+      .trim()
+      .regex(/^[A-Za-z0-9.-]{1,64}$/),
     reason: z.string().trim().min(1).max(512),
   })
   .strict();

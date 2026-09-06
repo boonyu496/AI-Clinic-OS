@@ -131,6 +131,32 @@ describe("ACI-0114 clinical record routes", () => {
     await app.close();
   });
 
+  it("passes an opaque Medplum versionId through allergy verification unchanged", async () => {
+    const version = "f7c9a1d2-4b6e-4a8f-9c1d-2e3f4a5b6c7d";
+    const verifyAllergy = vi
+      .fn()
+      .mockResolvedValue({ id: "allergy-1", version: "next-version" });
+    const app = buildWith(principal("DOCTOR", "PHYSICIAN"), {
+      verifyAllergy,
+    });
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/patients/patient-1/allergies/allergy-1/verify",
+      headers,
+      payload: { action: "confirm", version, reason: "医生复核确认" },
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(verifyAllergy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        allergyId: "allergy-1",
+        verification: { action: "confirm", version, reason: "医生复核确认" },
+      }),
+    );
+    await app.close();
+  });
+
   it("fails closed when the principal has no PractitionerRole binding", async () => {
     const app = buildWith(principal("DOCTOR", "PHYSICIAN", "Practitioner/p-1"));
     const response = await app.inject({

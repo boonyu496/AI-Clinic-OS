@@ -87,7 +87,7 @@ Patient 路由要求 `x-tenant-id`、`x-clinic-id`；Patient 建档、人工确�
 - `POST /v1/encounters/:encounterId/vital-signs`：要求 `Idempotency-Key`、当前 Encounter/Patient scope、临床资格、固定 LOINC/UCUM、有限十进制值、服务端 performer 与允许的 effective time。血压必须一次提交成对的收缩压/舒张压。
 - `GET /v1/patients/:patientId/allergies`：审计成功后返回当前、refuted 与 entered-in-error 状态的最小可辨识 DTO；空集合只返回 `NOT_ESTABLISHED`，不得解释为 NKA。
 - `POST /v1/patients/:patientId/allergies`：DOCTOR 或 NURSE 仅创建 `unconfirmed` 记录；调用方不得自报 recorder。要求 `Idempotency-Key`。
-- `POST /v1/patients/:patientId/allergies/:allergyId/verify`：仅具备 PHYSICIAN 资格的 DOCTOR 可确认、refute 或确认 NKA；必须提交目标 FHIR version，冲突返回 409。
+- `POST /v1/patients/:patientId/allergies/:allergyId/verify`：仅具备 PHYSICIAN 资格的 DOCTOR 可确认、refute 或确认 NKA；必须提交目标 FHIR `meta.versionId`。version 是 `[A-Za-z0-9.-]{1,64}` 的不透明并发令牌，服务端逐字比较并原样用于 `If-Match`，不得做数值转换或规范化；冲突返回 409。
 - patient-level 读取与更正必须携带 `X-Care-Encounter-Id`，但该值只是不可信定位符；服务端须核验可信 principal、当前 tenant/clinic、`in-progress` Encounter、路由 Patient 与资源引用后才建立 encounter-bound care relationship。
 - 更正使用 `POST /v1/patients/:patientId/vital-signs/:observationId/corrections` 与 `POST /v1/patients/:patientId/allergies/:allergyId/corrections`；必须同时提供 `Idempotency-Key`、`If-Match: W/"<versionId>"` 与 `X-Care-Encounter-Id`。严格载荷、权限矩阵、状态冲突、审计字段与迁移约束以 ADR-008 补充 01 为准。
 

@@ -138,6 +138,24 @@ describe("ACI-0114 clinical record contract", () => {
     ).toBe(false);
   });
 
+  it.each([
+    "",
+    " ",
+    "version_4",
+    'version"4',
+    "version\\4",
+    "version\n4",
+    "a".repeat(65),
+  ])("rejects an unsafe allergy verification version token %j", (version) => {
+    expect(
+      allergyVerificationInputSchema.safeParse({
+        action: "confirm",
+        version,
+        reason: "医生复核确认",
+      }).success,
+    ).toBe(false);
+  });
+
   it("validates care encounter identifiers strictly", () => {
     expect(careEncounterIdSchema.safeParse("enc-101").success).toBe(true);
     expect(careEncounterIdSchema.safeParse("enc.123").success).toBe(true);
