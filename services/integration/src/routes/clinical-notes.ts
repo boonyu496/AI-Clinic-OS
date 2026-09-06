@@ -75,6 +75,22 @@ function requireAllowed(
   });
 
   if (decision.outcome === "DENY") {
+    if (
+      action === authorizationActionIds.CLINICAL_NOTE_CONFIRM ||
+      action === authorizationActionIds.CLINICAL_NOTE_CORRECT
+    ) {
+      if (
+        decision.reason === "CLINICAL_QUALIFICATION_REQUIRED" ||
+        decision.reason === "ROLE_ASSIGNMENT_REQUIRED"
+      ) {
+        throw new AppError(
+          403,
+          "CLINICAL_INSUFFICIENT_QUALIFICATION",
+          "仅具备 DOCTOR 角色且具备有效 PHYSICIAN 资格的执业医生有权确认或补正病历。",
+          false,
+        );
+      }
+    }
     throw new AppError(
       403,
       "CLINICAL_ACCESS_FORBIDDEN",
@@ -347,6 +363,24 @@ export function registerClinicalNoteRoutes(
         idempotencyKey: key,
         correlationId: request.id,
       });
+
+      if (gateway.syncFormalNote && !result.replayed) {
+        await gateway.syncFormalNote({
+          context,
+          encounterId: encounter.id,
+          patientId: encounter.patientId,
+          authorId: principal.id,
+          revisionNo: result.revision.revisionNo,
+          action: "CONFIRM",
+          note: {
+            subjective: result.note.subjective,
+            objective: result.note.objective,
+            assessment: result.note.assessment,
+            plan: result.note.plan,
+          },
+          idempotencyReference: key,
+        });
+      }
     } catch (error) {
       const terminal = terminalOutcomeFor(error);
       await appendAuditOrThrow(audit, {
@@ -458,6 +492,29 @@ export function registerClinicalNoteRoutes(
         correction,
         correlationId: request.id,
       });
+
+      if (gateway.syncFormalNote && !result.replayed) {
+        await gateway.syncFormalNote({
+          context,
+          encounterId: encounter.id,
+          patientId: encounter.patientId,
+          authorId: principal.id,
+          revisionNo: result.revision.revisionNo,
+          action:
+            correction.reasonCode === "ENTERED_IN_ERROR"
+              ? "ENTERED_IN_ERROR"
+              : "AMEND",
+          note: {
+            subjective: result.note.subjective,
+            objective: result.note.objective,
+            assessment: result.note.assessment,
+            plan: result.note.plan,
+          },
+          reasonCode: correction.reasonCode,
+          reasonDetail: correction.reasonDetail,
+          idempotencyReference: key,
+        });
+      }
     } catch (error) {
       const terminal = terminalOutcomeFor(error);
       await appendAuditOrThrow(audit, {

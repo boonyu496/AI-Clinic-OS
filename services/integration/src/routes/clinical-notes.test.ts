@@ -49,6 +49,11 @@ function gateway(): ClinicalGateway {
       clinicId: "clinic-a",
       history: [],
     }),
+    syncFormalNote: vi.fn().mockResolvedValue({
+      documentReferenceId: "doc-ref-1",
+      status: "current",
+      docStatus: "final",
+    }),
   };
 }
 
@@ -385,11 +390,7 @@ const AUDIT_OPERATION_KEY =
   "test-managed-note-audit-operation-key-0123456789ab";
 
 function formalRepository(
-  overrides: {
-    confirmNote?: EncounterNoteRepository["confirmNote"];
-    correctNote?: EncounterNoteRepository["correctNote"];
-    listRevisions?: EncounterNoteRepository["listRevisions"];
-  } = {},
+  overrides: Partial<EncounterNoteRepository> = {},
 ): EncounterNoteRepository {
   return {
     ...repository(),
@@ -494,6 +495,7 @@ function formalRepository(
           createdAt: "2026-08-26T03:00:00.000Z",
         },
       ]),
+    ...overrides,
   };
 }
 
@@ -587,7 +589,7 @@ describe("clinical note confirmation/correction API (ACI-0115)", () => {
     expect(encounterNoteRepository.confirmNote).not.toHaveBeenCalled();
   });
 
-  it("denies nurse confirmation before any encounter read or state change", async () => {
+  it("denies nurse confirmation with 403 CLINICAL_INSUFFICIENT_QUALIFICATION before any encounter read or state change", async () => {
     const encounterNoteRepository = formalRepository();
     const { app, clinicalGateway } = formalApp(
       encounterNoteRepository,
@@ -604,10 +606,38 @@ describe("clinical note confirmation/correction API (ACI-0115)", () => {
 
     expect(response.statusCode).toBe(403);
     expect(response.json()).toMatchObject({
-      error: { code: "CLINICAL_ACCESS_FORBIDDEN" },
+      error: { code: "CLINICAL_INSUFFICIENT_QUALIFICATION" },
     });
     expect(clinicalGateway.getEncounter).not.toHaveBeenCalled();
     expect(encounterNoteRepository.confirmNote).not.toHaveBeenCalled();
+  });
+
+  it("denies nurse correction with 403 CLINICAL_INSUFFICIENT_QUALIFICATION before any encounter read or state change", async () => {
+    const encounterNoteRepository = formalRepository();
+    const { app, clinicalGateway } = formalApp(
+      encounterNoteRepository,
+      auditRepository(),
+      nurse,
+    );
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/note-corrections",
+      headers,
+      payload: {
+        subjective: "试图以护士身份修改",
+        reasonCode: "CLINICAL_CORRECTION",
+        reasonDetail: "测试",
+        expectedRevisionNo: 0,
+      },
+    });
+
+    expect(response.statusCode).toBe(403);
+    expect(response.json()).toMatchObject({
+      error: { code: "CLINICAL_INSUFFICIENT_QUALIFICATION" },
+    });
+    expect(clinicalGateway.getEncounter).not.toHaveBeenCalled();
+    expect(encounterNoteRepository.correctNote).not.toHaveBeenCalled();
   });
 
   it("appends a correction revision with structured reason and records it in audit", async () => {
@@ -708,6 +738,194 @@ describe("clinical note confirmation/correction API (ACI-0115)", () => {
       "FAILED",
     ]);
     expect(events[1].failureCode).toBe("NOTE_ALREADY_CONFIRMED");
+  });
+
+  it("rejects PUT /note-draft with 409 NOTE_ALREADY_CONFIRMED when note is already confirmed or voided", async () => {
+    const encounterNoteRepository = formalRepository({
+      saveDraft: vi
+        .fn()
+        .mockRejectedValue(
+          new AppError(
+            409,
+            "NOTE_ALREADY_CONFIRMED",
+            "病历已处于正式确认或作废状态，禁止通过草稿保存路径修改。",
+            false,
+          ),
+        ),
+    });
+    const { app } = formalApp(encounterNoteRepository);
+
+    const response = await app.inject({
+      method: "PUT",
+      url: "/v1/encounters/encounter-7/note-draft",
+      headers,
+      payload: { subjective: "改写已确认病历" },
+    });
+
+    expect(response.statusCode).toBe(409);
+    expect(response.json()).toMatchObject({
+      error: { code: "NOTE_ALREADY_CONFIRMED" },
+    });
+  });
+
+  it("rejects correction with 409 NOTE_VERSION_CONFLICT on optimistic concurrency mismatch", async () => {
+    const encounterNoteRepository = formalRepository({
+      correctNote: vi
+        .fn()
+        .mockRejectedValue(
+          new AppError(
+            409,
+            "NOTE_VERSION_CONFLICT",
+            "病历已被他人补正，请刷新修订链后重试。",
+            false,
+          ),
+        ),
+    });
+    const audit = auditRepository();
+    const { app } = formalApp(encounterNoteRepository, audit);
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/note-corrections",
+      headers,
+      payload: {
+        subjective: "并发冲突补正",
+        reasonCode: "CLINICAL_CORRECTION",
+        reasonDetail: "测试并发冲突",
+        expectedRevisionNo: 0,
+      },
+    });
+
+    expect(response.statusCode).toBe(409);
+    expect(response.json()).toMatchObject({
+      error: { code: "NOTE_VERSION_CONFLICT" },
+    });
+  });
+
+  it("syncs ENTERED_IN_ERROR to clinical gateway upon voiding correction", async () => {
+    const encounterNoteRepository = formalRepository({
+      correctNote: vi.fn().mockResolvedValue({
+        revision: {
+          id: "revision-void-1",
+          noteId: "note-1",
+          encounterId: "encounter-7",
+          patientId: "patient-7",
+          revisionNo: 1,
+          predecessorRevisionId: "revision-0",
+          reasonCode: "ENTERED_IN_ERROR" as const,
+          reasonDetail: "误录作废",
+          confirmedBy: "doctor-1",
+          createdAt: "2026-08-26T04:00:00.000Z",
+        },
+        note: {
+          id: "note-1",
+          encounterId: "encounter-7",
+          patientId: "patient-7",
+          status: "draft" as const,
+          reviewState: "not_submitted" as const,
+          formalState: "entered_in_error" as const,
+          confirmation: { currentRevisionNo: 1 },
+          version: 2,
+          authorId: "doctor-1",
+          provenance: {
+            sourceType: "manual" as const,
+            authorId: "doctor-1",
+            contentHash: "a".repeat(64),
+            updatedAt: "2026-08-26T04:00:00.000Z",
+          },
+          updatedAt: "2026-08-26T04:00:00.000Z",
+        },
+        replayed: false,
+      }),
+    });
+    const audit = auditRepository();
+    const { app, clinicalGateway } = formalApp(encounterNoteRepository, audit);
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/note-corrections",
+      headers,
+      payload: {
+        reasonCode: "ENTERED_IN_ERROR",
+        reasonDetail: "误录作废整单",
+        expectedRevisionNo: 0,
+      },
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data.note.formalState).toBe("entered_in_error");
+    expect(clinicalGateway.syncFormalNote).toHaveBeenCalledWith(
+      expect.objectContaining({
+        action: "ENTERED_IN_ERROR",
+        revisionNo: 1,
+        encounterId: "encounter-7",
+        patientId: "patient-7",
+        reasonCode: "ENTERED_IN_ERROR",
+      }),
+    );
+  });
+
+  it("rejects confirmNote on voided note with 409 NOTE_ALREADY_VOIDED", async () => {
+    const encounterNoteRepository = formalRepository({
+      confirmNote: vi
+        .fn()
+        .mockRejectedValue(
+          new AppError(
+            409,
+            "NOTE_ALREADY_VOIDED",
+            "病历已被标记为误录作废（ENTERED_IN_ERROR），严禁确认。",
+            false,
+          ),
+        ),
+    });
+    const audit = auditRepository();
+    const { app } = formalApp(encounterNoteRepository, audit);
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/note-confirm",
+      headers,
+      payload: {},
+    });
+
+    expect(response.statusCode).toBe(409);
+    expect(response.json()).toMatchObject({
+      error: { code: "NOTE_ALREADY_VOIDED" },
+    });
+  });
+
+  it("rejects correctNote on voided note with 409 NOTE_ALREADY_VOIDED", async () => {
+    const encounterNoteRepository = formalRepository({
+      correctNote: vi
+        .fn()
+        .mockRejectedValue(
+          new AppError(
+            409,
+            "NOTE_ALREADY_VOIDED",
+            "病历已被标记为误录作废（ENTERED_IN_ERROR），严禁再次修改或补正。",
+            false,
+          ),
+        ),
+    });
+    const audit = auditRepository();
+    const { app } = formalApp(encounterNoteRepository, audit);
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/note-corrections",
+      headers,
+      payload: {
+        subjective: "试图二次修改",
+        reasonCode: "CLINICAL_CORRECTION",
+        reasonDetail: "测试",
+        expectedRevisionNo: 1,
+      },
+    });
+
+    expect(response.statusCode).toBe(409);
+    expect(response.json()).toMatchObject({
+      error: { code: "NOTE_ALREADY_VOIDED" },
+    });
   });
 
   it("exposes the immutable revision chain for display semantics (R6)", async () => {

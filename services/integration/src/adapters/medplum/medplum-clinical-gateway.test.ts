@@ -1,6 +1,7 @@
 import { OperationOutcomeError, notFound } from "@medplum/core";
 import type {
   AllergyIntolerance,
+  DocumentReference,
   Encounter,
   Observation,
   Patient,
@@ -17,10 +18,12 @@ type IdentifiedPatient = Patient & { id: string };
 type IdentifiedEncounter = Encounter & { id: string };
 type IdentifiedObservation = Observation & { id: string };
 type IdentifiedAllergy = AllergyIntolerance & { id: string };
+type IdentifiedDocumentReference = DocumentReference & { id: string };
 
 class FakeTransport implements MedplumTransport {
   patients: IdentifiedPatient[] = [];
   encounters: IdentifiedEncounter[] = [];
+  documentReferences: IdentifiedDocumentReference[] = [];
   lastSearch: Record<string, string | number> | undefined;
   lastEncounterSearch: Record<string, string | number> | undefined;
   createdPatient: Patient | undefined;
@@ -175,6 +178,33 @@ class FakeTransport implements MedplumTransport {
       ...allergy,
       meta: { ...allergy.meta, versionId: String(Number(version) + 1) },
     };
+  }
+
+  async searchDocumentReferences(): Promise<IdentifiedDocumentReference[]> {
+    return this.documentReferences;
+  }
+
+  async createDocumentReference(
+    docRef: DocumentReference,
+  ): Promise<IdentifiedDocumentReference> {
+    const created: IdentifiedDocumentReference = {
+      ...docRef,
+      id: docRef.id ?? "docref-created-1",
+    };
+    this.documentReferences.push(created);
+    return created;
+  }
+
+  async updateDocumentReference(
+    docRef: IdentifiedDocumentReference,
+  ): Promise<IdentifiedDocumentReference> {
+    const index = this.documentReferences.findIndex((d) => d.id === docRef.id);
+    if (index >= 0) {
+      this.documentReferences[index] = docRef;
+    } else {
+      this.documentReferences.push(docRef);
+    }
+    return docRef;
   }
 }
 
@@ -1234,5 +1264,136 @@ describe("Medplum clinical gateway", () => {
       { text: "原始记录备注" },
       { text: "PATIENT_CLARIFICATION: 患者澄清具体物质为花生" },
     ]);
+  });
+
+  describe("syncFormalNote", () => {
+    it("creates a FHIR DocumentReference on note confirmation", async () => {
+      const transport = new FakeTransport();
+      const gateway = new MedplumClinicalGateway(
+        transport,
+        patientNumberSystem,
+      );
+
+      const result = await gateway.syncFormalNote({
+        context,
+        encounterId: "encounter-1",
+        patientId: "patient-1",
+        authorId: "doctor-1",
+        revisionNo: 0,
+        action: "CONFIRM",
+        note: {
+          subjective: "发热两天",
+          objective: "T 38.5C",
+          assessment: "上呼吸道感染",
+          plan: "口服退热药",
+        },
+        idempotencyReference: "confirm-key-1",
+      });
+
+      expect(result.status).toBe("current");
+      expect(result.docStatus).toBe("final");
+      expect(result.documentReferenceId).toBe("docref-created-1");
+      expect(transport.documentReferences).toHaveLength(1);
+      const doc = transport.documentReferences[0];
+      expect(doc.status).toBe("current");
+      expect(doc.docStatus).toBe("final");
+      expect(doc.subject).toEqual({ reference: "Patient/patient-1" });
+      expect(doc.context?.encounter?.[0]).toEqual({
+        reference: "Encounter/encounter-1",
+      });
+      expect(doc.type?.coding?.[0]?.code).toBe("11488-4");
+      expect(doc.category?.[0]?.coding?.[0]?.code).toBe("clinical-note");
+      expect(doc.content?.[0]?.attachment?.data).toBeDefined();
+      const decoded = Buffer.from(
+        doc.content![0].attachment!.data!,
+        "base64",
+      ).toString("utf8");
+      expect(decoded).toContain("[主诉与现病史]\n发热两天");
+      expect(decoded).toContain("[处置计划]\n口服退热药");
+    });
+
+    it("updates existing DocumentReference to amended status on note correction", async () => {
+      const transport = new FakeTransport();
+      const gateway = new MedplumClinicalGateway(
+        transport,
+        patientNumberSystem,
+      );
+
+      // Pre-populate existing DocumentReference from confirmation
+      await gateway.syncFormalNote({
+        context,
+        encounterId: "encounter-1",
+        patientId: "patient-1",
+        authorId: "doctor-1",
+        revisionNo: 0,
+        action: "CONFIRM",
+        note: { subjective: "发热两天" },
+        idempotencyReference: "confirm-key-1",
+      });
+
+      // Now amend with revision 1
+      const result = await gateway.syncFormalNote({
+        context,
+        encounterId: "encounter-1",
+        patientId: "patient-1",
+        authorId: "doctor-1",
+        revisionNo: 1,
+        action: "AMEND",
+        note: { subjective: "发热三天伴咽痛" },
+        reasonCode: "CLINICAL_CORRECTION",
+        reasonDetail: "补充病程与症状",
+        idempotencyReference: "correct-key-1",
+      });
+
+      expect(result.status).toBe("current");
+      expect(result.docStatus).toBe("amended");
+      const doc = transport.documentReferences[0];
+      expect(doc.docStatus).toBe("amended");
+      const decoded = Buffer.from(
+        doc.content![0].attachment!.data!,
+        "base64",
+      ).toString("utf8");
+      expect(decoded).toContain("发热三天伴咽痛");
+    });
+
+    it("updates existing DocumentReference to entered-in-error on voiding correction", async () => {
+      const transport = new FakeTransport();
+      const gateway = new MedplumClinicalGateway(
+        transport,
+        patientNumberSystem,
+      );
+
+      // Pre-populate existing DocumentReference
+      await gateway.syncFormalNote({
+        context,
+        encounterId: "encounter-1",
+        patientId: "patient-1",
+        authorId: "doctor-1",
+        revisionNo: 0,
+        action: "CONFIRM",
+        note: { subjective: "误录病历内容" },
+        idempotencyReference: "confirm-key-1",
+      });
+
+      // Now void with ENTERED_IN_ERROR
+      const result = await gateway.syncFormalNote({
+        context,
+        encounterId: "encounter-1",
+        patientId: "patient-1",
+        authorId: "doctor-1",
+        revisionNo: 1,
+        action: "ENTERED_IN_ERROR",
+        note: {},
+        reasonCode: "ENTERED_IN_ERROR",
+        reasonDetail: "患者挂错号，该病历整单作废",
+        idempotencyReference: "void-key-1",
+      });
+
+      expect(result.status).toBe("entered-in-error");
+      expect(result.docStatus).toBe("entered-in-error");
+      const doc = transport.documentReferences[0];
+      expect(doc.status).toBe("entered-in-error");
+      expect(doc.docStatus).toBe("entered-in-error");
+    });
   });
 });

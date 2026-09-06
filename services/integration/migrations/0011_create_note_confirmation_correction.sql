@@ -5,7 +5,7 @@
 
 ALTER TABLE encounter_note_draft
   ADD COLUMN formal_state VARCHAR(32) NOT NULL DEFAULT 'DRAFT'
-    CHECK (formal_state IN ('DRAFT', 'CLINICIAN_CONFIRMED')),
+    CHECK (formal_state IN ('DRAFT', 'CLINICIAN_CONFIRMED', 'ENTERED_IN_ERROR')),
   ADD COLUMN current_revision_no INTEGER
     CHECK (current_revision_no IS NULL OR current_revision_no >= 0);
 

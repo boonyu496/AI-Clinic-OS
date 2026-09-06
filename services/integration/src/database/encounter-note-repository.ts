@@ -37,7 +37,7 @@ interface EncounterNoteRow {
   encounter_id: string;
   patient_id: string;
   status: "draft";
-  formal_state?: "DRAFT" | "CLINICIAN_CONFIRMED";
+  formal_state?: "DRAFT" | "CLINICIAN_CONFIRMED" | "ENTERED_IN_ERROR";
   current_revision_no?: number | null;
   version: number;
   author_id: string;
@@ -113,14 +113,19 @@ function readAuditHash(input: FindEncounterNoteDraftInput): string {
 
 function toDraft(row: EncounterNoteRow): EncounterNoteDraft {
   const isConfirmed = row.formal_state === "CLINICIAN_CONFIRMED";
+  const isEnteredInError = row.formal_state === "ENTERED_IN_ERROR";
   return {
     id: row.id,
     encounterId: row.encounter_id,
     patientId: row.patient_id,
     status: "draft",
     reviewState: "not_submitted",
-    formalState: isConfirmed ? "confirmed" : "blocked",
-    ...(isConfirmed &&
+    formalState: isEnteredInError
+      ? "entered_in_error"
+      : isConfirmed
+        ? "confirmed"
+        : "blocked",
+    ...((isConfirmed || isEnteredInError) &&
     row.current_revision_no !== null &&
     row.current_revision_no !== undefined
       ? { confirmation: { currentRevisionNo: row.current_revision_no } }
@@ -305,6 +310,14 @@ export class PostgresEncounterNoteRepository implements EncounterNoteRepository 
       [input.context.tenantId, input.context.clinicId, input.encounterId],
     );
     const existingRow = existing.rows[0];
+    if (existingRow && existingRow.formal_state !== "DRAFT") {
+      throw new AppError(
+        409,
+        "NOTE_ALREADY_CONFIRMED",
+        "病历已处于正式确认或作废状态，禁止通过草稿保存路径修改。请通过 /note-corrections 提交修订。",
+        false,
+      );
+    }
     const saved = existingRow
       ? await this.updateDraft(
           transaction,
@@ -380,6 +393,14 @@ export class PostgresEncounterNoteRepository implements EncounterNoteRepository 
       }
 
       const note = await this.lockDraftRow(transaction, input);
+      if (note.formal_state === "ENTERED_IN_ERROR") {
+        throw new AppError(
+          409,
+          "NOTE_ALREADY_VOIDED",
+          "病历已被标记为误录作废（ENTERED_IN_ERROR），严禁确认。",
+          false,
+        );
+      }
       if (note.formal_state === "CLINICIAN_CONFIRMED") {
         throw new AppError(
           409,
@@ -509,6 +530,14 @@ export class PostgresEncounterNoteRepository implements EncounterNoteRepository 
       }
 
       const note = await this.lockDraftRow(transaction, input);
+      if (note.formal_state === "ENTERED_IN_ERROR") {
+        throw new AppError(
+          409,
+          "NOTE_ALREADY_VOIDED",
+          "病历已被标记为误录作废（ENTERED_IN_ERROR），严禁再次修改或补正。",
+          false,
+        );
+      }
       if (
         note.formal_state !== "CLINICIAN_CONFIRMED" ||
         note.current_revision_no === null ||
@@ -524,7 +553,7 @@ export class PostgresEncounterNoteRepository implements EncounterNoteRepository 
       if (input.correction.expectedRevisionNo !== note.current_revision_no) {
         throw new AppError(
           409,
-          "NOTE_REVISION_CONFLICT",
+          "NOTE_VERSION_CONFLICT",
           "病历已被他人补正，请刷新修订链后重试。",
           false,
         );
@@ -582,16 +611,22 @@ export class PostgresEncounterNoteRepository implements EncounterNoteRepository 
       const revision = revisionRow.rows[0];
       if (!revision) throw new Error("Note correction insert returned no row");
 
+      const nextFormalState =
+        input.correction.reasonCode === "ENTERED_IN_ERROR"
+          ? "ENTERED_IN_ERROR"
+          : "CLINICIAN_CONFIRMED";
+
       // 草稿行承载当前有效内容（R6 当前版本语义）；修订链保留全部历史。
       const updated = await transaction.query<EncounterNoteRow>(
         `UPDATE encounter_note_draft
-         SET formal_state = 'CLINICIAN_CONFIRMED', current_revision_no = $1,
+         SET formal_state = $1, current_revision_no = $2,
              version = version + 1,
-             subjective = $2, objective = $3, assessment = $4, plan = $5,
-             content_hash = $6, updated_at = CURRENT_TIMESTAMP
-         WHERE tenant_id = $7 AND clinic_id = $8 AND encounter_id = $9
+             subjective = $3, objective = $4, assessment = $5, plan = $6,
+             content_hash = $7, updated_at = CURRENT_TIMESTAMP
+         WHERE tenant_id = $8 AND clinic_id = $9 AND encounter_id = $10
          RETURNING ${RETURNING_COLUMNS}`,
         [
+          nextFormalState,
           nextRevisionNo,
           input.correction.subjective ?? null,
           input.correction.objective ?? null,

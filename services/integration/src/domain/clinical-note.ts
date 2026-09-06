@@ -27,11 +27,12 @@ export type NoteDraftStatus = "draft";
 export type NoteReviewState = "not_submitted";
 
 /**
- * ACI-0115 R1/R6：确认与补正状态。
+ * ACI-0115 R1/R2/R6：确认与补正状态。
  * - "blocked"：尚未确认的草稿（既有语义，保持兼容）。
  * - "confirmed"：已经医生显式确认动作转为 CLINICIAN_CONFIRMED。
+ * - "entered_in_error"：误录作废状态，原稿及前驱链保留，严禁二次修改或补正。
  */
-export type NoteFormalState = "blocked" | "confirmed";
+export type NoteFormalState = "blocked" | "confirmed" | "entered_in_error";
 
 export const noteCorrectionReasonCodeSchema = z.enum([
   "CLINICAL_CORRECTION",
@@ -59,9 +60,12 @@ export const noteCorrectionInputSchema = z
     expectedRevisionNo: z.number().int().min(0),
   })
   .refine(
-    ({ subjective, objective, assessment, plan }) =>
-      Boolean(subjective || objective || assessment || plan),
-    "至少填写一个病历段落。",
+    (input) =>
+      input.reasonCode === "ENTERED_IN_ERROR" ||
+      Boolean(
+        input.subjective || input.objective || input.assessment || input.plan,
+      ),
+    "除 ENTERED_IN_ERROR 误录作废外，至少填写一个病历段落。",
   );
 
 export type NoteCorrectionInput = z.infer<typeof noteCorrectionInputSchema>;

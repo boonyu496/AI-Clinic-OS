@@ -6,6 +6,7 @@ import {
 } from "@medplum/core";
 import type {
   AllergyIntolerance,
+  DocumentReference,
   Encounter,
   Observation,
   OperationOutcome,
@@ -39,7 +40,11 @@ import type {
   RequestContext,
 } from "../../domain/patient.js";
 import { AppError } from "../../errors.js";
-import type { ClinicalGateway } from "../../ports/clinical-gateway.js";
+import type {
+  ClinicalGateway,
+  FormalNoteSyncInput,
+  FormalNoteSyncResult,
+} from "../../ports/clinical-gateway.js";
 import type { ClinicalRecordGateway } from "../../ports/clinical-record-gateway.js";
 
 const SCOPE_TAG_SYSTEM = "https://ai-clinic.local/fhir/tag/clinic-scope";
@@ -59,6 +64,7 @@ type IdentifiedPatient = Patient & { id: string };
 type IdentifiedEncounter = Encounter & { id: string };
 type IdentifiedObservation = Observation & { id: string };
 type IdentifiedAllergy = AllergyIntolerance & { id: string };
+type IdentifiedDocumentReference = DocumentReference & { id: string };
 
 export interface MedplumTransport {
   checkReady(): Promise<void>;
@@ -102,6 +108,15 @@ export interface MedplumTransport {
     allergy: IdentifiedAllergy,
     version: string,
   ): Promise<IdentifiedAllergy>;
+  searchDocumentReferences(
+    query: Record<string, string | number>,
+  ): Promise<IdentifiedDocumentReference[]>;
+  createDocumentReference(
+    docRef: DocumentReference,
+  ): Promise<IdentifiedDocumentReference>;
+  updateDocumentReference(
+    docRef: IdentifiedDocumentReference,
+  ): Promise<IdentifiedDocumentReference>;
 }
 
 export interface MedplumGatewayConfig {
@@ -247,6 +262,33 @@ class AuthenticatedMedplumTransport implements MedplumTransport {
     return this.client.updateResource(allergy, {
       headers: { "If-Match": `W/\"${version}\"` },
     });
+  }
+
+  async searchDocumentReferences(
+    query: Record<string, string | number>,
+  ): Promise<IdentifiedDocumentReference[]> {
+    await this.authenticate();
+    return [
+      ...(await this.client.searchResources("DocumentReference", query)),
+    ] as IdentifiedDocumentReference[];
+  }
+
+  async createDocumentReference(
+    docRef: DocumentReference,
+  ): Promise<IdentifiedDocumentReference> {
+    await this.authenticate();
+    const created = await this.client.createResource(docRef);
+    if (!created.id) throw new Error("Created DocumentReference missing id");
+    return created as IdentifiedDocumentReference;
+  }
+
+  async updateDocumentReference(
+    docRef: IdentifiedDocumentReference,
+  ): Promise<IdentifiedDocumentReference> {
+    await this.authenticate();
+    const updated = await this.client.updateResource(docRef);
+    if (!updated.id) throw new Error("Updated DocumentReference missing id");
+    return updated as IdentifiedDocumentReference;
   }
 }
 
@@ -918,6 +960,126 @@ export class MedplumClinicalGateway
       clinicId: context.clinicId,
       history,
     };
+  }
+
+  async syncFormalNote(
+    input: FormalNoteSyncInput,
+  ): Promise<FormalNoteSyncResult> {
+    return this.fromMedplum(async () => {
+      const scope = scopeCode(input.context);
+      const textParts: string[] = [];
+      if (input.note.subjective) {
+        textParts.push(`[主诉与现病史]\n${input.note.subjective}`);
+      }
+      if (input.note.objective) {
+        textParts.push(`[客观检查]\n${input.note.objective}`);
+      }
+      if (input.note.assessment) {
+        textParts.push(`[临床评估]\n${input.note.assessment}`);
+      }
+      if (input.note.plan) {
+        textParts.push(`[处置计划]\n${input.note.plan}`);
+      }
+      const plainText = textParts.join("\n\n");
+      const base64Data = Buffer.from(plainText, "utf8").toString("base64");
+
+      const existingDocs = await this.transport.searchDocumentReferences({
+        encounter: `Encounter/${input.encounterId}`,
+        subject: `Patient/${input.patientId}`,
+        _tag: `${SCOPE_TAG_SYSTEM}|${scope}`,
+        _count: 1,
+      });
+
+      const existing = existingDocs[0];
+      const isVoid = input.action === "ENTERED_IN_ERROR";
+      const isAmend = input.action === "AMEND";
+
+      if (!existing) {
+        const created = await this.transport.createDocumentReference({
+          resourceType: "DocumentReference",
+          status: isVoid ? "entered-in-error" : "current",
+          docStatus: isVoid ? "entered-in-error" : "final",
+          type: {
+            coding: [
+              {
+                system: LOINC_SYSTEM,
+                code: "11488-4",
+                display: "Consultation note",
+              },
+            ],
+          },
+          category: [
+            {
+              coding: [
+                {
+                  system:
+                    "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+                  code: "clinical-note",
+                  display: "Clinical Note",
+                },
+              ],
+            },
+          ],
+          subject: { reference: `Patient/${input.patientId}` },
+          context: {
+            encounter: [{ reference: `Encounter/${input.encounterId}` }],
+          },
+          date: new Date().toISOString(),
+          description: `SOAP Consultation Note (Revision ${input.revisionNo})`,
+          content: [
+            {
+              attachment: {
+                contentType: "text/plain",
+                data: base64Data,
+                title: `SOAP Note rev ${input.revisionNo}`,
+              },
+            },
+          ],
+          meta: {
+            tag: [
+              { system: SCOPE_TAG_SYSTEM, code: scope },
+              { system: REQUEST_TAG_SYSTEM, code: input.idempotencyReference },
+            ],
+          },
+        });
+        return {
+          documentReferenceId: created.id,
+          status: created.status as "current" | "entered-in-error",
+          docStatus: (created.docStatus ?? "final") as
+            "final" | "amended" | "entered-in-error",
+        };
+      }
+
+      const updated = await this.transport.updateDocumentReference({
+        ...existing,
+        status: isVoid ? "entered-in-error" : "current",
+        docStatus: isVoid ? "entered-in-error" : isAmend ? "amended" : "final",
+        description: `SOAP Consultation Note (Revision ${input.revisionNo})`,
+        content: [
+          {
+            attachment: {
+              contentType: "text/plain",
+              data: base64Data,
+              title: `SOAP Note rev ${input.revisionNo}`,
+            },
+          },
+        ],
+        meta: {
+          ...existing.meta,
+          tag: [
+            ...(existing.meta?.tag ?? []),
+            { system: REQUEST_TAG_SYSTEM, code: input.idempotencyReference },
+          ],
+        },
+      });
+
+      return {
+        documentReferenceId: updated.id,
+        status: updated.status as "current" | "entered-in-error",
+        docStatus: (updated.docStatus ?? "amended") as
+          "final" | "amended" | "entered-in-error",
+      };
+    });
   }
 
   async assertPatientScope(

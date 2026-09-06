@@ -45,6 +45,8 @@ function row(overrides: Record<string, unknown> = {}) {
     plan: null,
     content_hash: contentHash(baseInput),
     idempotency_key_hash: "a".repeat(64),
+    formal_state: "DRAFT",
+    current_revision_no: null,
     last_correlation_id: "correlation-1",
     created_at: new Date("2026-08-17T00:00:00.000Z"),
     updated_at: new Date("2026-08-17T00:00:00.000Z"),
@@ -232,6 +234,48 @@ describe("PostgresEncounterNoteRepository", () => {
     });
   });
 
+  it("rejects saving draft when note is already confirmed with 409 NOTE_ALREADY_CONFIRMED", async () => {
+    const existing = row({
+      version: 1,
+      formal_state: "CLINICIAN_CONFIRMED",
+      current_revision_no: 0,
+    });
+    const repository = new PostgresEncounterNoteRepository(
+      database([{ rows: [] }, { rows: [existing] }]),
+    );
+
+    await expect(
+      repository.saveDraft({
+        ...baseInput,
+        draft: { subjective: "改写已确认病历", expectedVersion: 1 },
+      }),
+    ).rejects.toMatchObject<AppError>({
+      code: "NOTE_ALREADY_CONFIRMED",
+      statusCode: 409,
+    });
+  });
+
+  it("rejects saving draft when note is entered in error with 409 NOTE_ALREADY_CONFIRMED", async () => {
+    const existing = row({
+      version: 2,
+      formal_state: "ENTERED_IN_ERROR",
+      current_revision_no: 1,
+    });
+    const repository = new PostgresEncounterNoteRepository(
+      database([{ rows: [] }, { rows: [existing] }]),
+    );
+
+    await expect(
+      repository.saveDraft({
+        ...baseInput,
+        draft: { subjective: "改写作废病历", expectedVersion: 2 },
+      }),
+    ).rejects.toMatchObject<AppError>({
+      code: "NOTE_ALREADY_CONFIRMED",
+      statusCode: 409,
+    });
+  });
+
   it("confirms a draft via confirmNote, creates revision 0, and records audit", async () => {
     const draft = row();
     const rev0 = {
@@ -303,6 +347,32 @@ describe("PostgresEncounterNoteRepository", () => {
       }),
     ).rejects.toMatchObject<AppError>({
       code: "NOTE_ALREADY_CONFIRMED",
+      statusCode: 409,
+    });
+  });
+
+  it("rejects confirming a voided note with 409 NOTE_ALREADY_VOIDED", async () => {
+    const voidedDraft = row({
+      formal_state: "ENTERED_IN_ERROR",
+      current_revision_no: 1,
+    });
+    const db = database([
+      { rows: [] }, // replay check
+      { rows: [voidedDraft] }, // lock draft
+    ]);
+    const repository = new PostgresEncounterNoteRepository(db);
+
+    await expect(
+      repository.confirmNote({
+        context: baseInput.context,
+        encounterId: "encounter-1",
+        patientId: "patient-1",
+        actorId: "dev-clinician-1",
+        idempotencyKey: "confirm-key-voided",
+        correlationId: "correlation-1",
+      }),
+    ).rejects.toMatchObject<AppError>({
+      code: "NOTE_ALREADY_VOIDED",
       statusCode: 409,
     });
   });
@@ -410,6 +480,142 @@ describe("PostgresEncounterNoteRepository", () => {
       }),
     ).rejects.toMatchObject<AppError>({
       code: "NOTE_NOT_CONFIRMED",
+      statusCode: 409,
+    });
+  });
+
+  it("rejects correcting with revision mismatch with 409 NOTE_VERSION_CONFLICT", async () => {
+    const confirmedDraft = row({
+      formal_state: "CLINICIAN_CONFIRMED",
+      current_revision_no: 1,
+    });
+    const db = database([
+      { rows: [] }, // replay check
+      { rows: [confirmedDraft] }, // lock draft
+    ]);
+    const repository = new PostgresEncounterNoteRepository(db);
+
+    await expect(
+      repository.correctNote({
+        context: baseInput.context,
+        encounterId: "encounter-1",
+        patientId: "patient-1",
+        actorId: "dev-clinician-1",
+        idempotencyKey: "correct-key-mismatch",
+        correction: {
+          subjective: "咳嗽三天",
+          reasonCode: "CLINICAL_CORRECTION",
+          reasonDetail: "修正",
+          expectedRevisionNo: 0,
+        },
+        correlationId: "correlation-1",
+      }),
+    ).rejects.toMatchObject<AppError>({
+      code: "NOTE_VERSION_CONFLICT",
+      statusCode: 409,
+    });
+  });
+
+  it("sets formal_state to ENTERED_IN_ERROR when reasonCode is ENTERED_IN_ERROR", async () => {
+    const confirmedDraft = row({
+      formal_state: "CLINICIAN_CONFIRMED",
+      current_revision_no: 0,
+    });
+    const rev0 = {
+      id: "rev-0",
+      note_id: confirmedDraft.id,
+      encounter_id: "encounter-1",
+      patient_id: "patient-1",
+      revision_no: 0,
+      predecessor_revision_id: null,
+      subjective: "咳嗽两天",
+      objective: null,
+      assessment: null,
+      plan: null,
+      content_hash: contentHash(baseInput),
+      reason_code: null,
+      reason_detail: null,
+      confirmed_by: "dev-clinician-1",
+      created_at: new Date("2026-08-17T00:05:00.000Z"),
+    };
+    const rev1 = {
+      id: "rev-1",
+      note_id: confirmedDraft.id,
+      encounter_id: "encounter-1",
+      patient_id: "patient-1",
+      revision_no: 1,
+      predecessor_revision_id: rev0.id,
+      subjective: null,
+      objective: null,
+      assessment: null,
+      plan: null,
+      content_hash: "0".repeat(64),
+      reason_code: "ENTERED_IN_ERROR",
+      reason_detail: "患者挂错科室，该病历整单作废",
+      confirmed_by: "dev-clinician-1",
+      created_at: new Date("2026-08-17T00:10:00.000Z"),
+    };
+    const voidedDraft = row({
+      formal_state: "ENTERED_IN_ERROR",
+      current_revision_no: 1,
+      version: 2,
+    });
+    const db = database([
+      { rows: [] }, // replay check
+      { rows: [confirmedDraft] }, // lock draft
+      { rows: [rev0] }, // select predecessor revision
+      { rows: [rev1] }, // insert revision 1
+      { rows: [voidedDraft] }, // update draft
+      { rows: [] }, // insert audit
+    ]);
+    const repository = new PostgresEncounterNoteRepository(db);
+
+    const result = await repository.correctNote({
+      context: baseInput.context,
+      encounterId: "encounter-1",
+      patientId: "patient-1",
+      actorId: "dev-clinician-1",
+      idempotencyKey: "correct-void-1",
+      correction: {
+        reasonCode: "ENTERED_IN_ERROR",
+        reasonDetail: "患者挂错科室，该病历整单作废",
+        expectedRevisionNo: 0,
+      },
+      correlationId: "correlation-1",
+    });
+
+    expect(result.note.formalState).toBe("entered_in_error");
+    expect(result.revision.reasonCode).toBe("ENTERED_IN_ERROR");
+  });
+
+  it("rejects correcting an already voided note with 409 NOTE_ALREADY_VOIDED", async () => {
+    const voidedDraft = row({
+      formal_state: "ENTERED_IN_ERROR",
+      current_revision_no: 1,
+    });
+    const db = database([
+      { rows: [] }, // replay check
+      { rows: [voidedDraft] }, // lock draft
+    ]);
+    const repository = new PostgresEncounterNoteRepository(db);
+
+    await expect(
+      repository.correctNote({
+        context: baseInput.context,
+        encounterId: "encounter-1",
+        patientId: "patient-1",
+        actorId: "dev-clinician-1",
+        idempotencyKey: "correct-key-voided",
+        correction: {
+          subjective: "试图修改已作废病历",
+          reasonCode: "CLINICAL_CORRECTION",
+          reasonDetail: "测试",
+          expectedRevisionNo: 1,
+        },
+        correlationId: "correlation-1",
+      }),
+    ).rejects.toMatchObject<AppError>({
+      code: "NOTE_ALREADY_VOIDED",
       statusCode: 409,
     });
   });
