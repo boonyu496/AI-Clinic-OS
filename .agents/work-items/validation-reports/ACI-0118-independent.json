@@ -1,0 +1,89 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-0118",
+  "work_item_id": "ACI-0118",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "unassigned.aci0118.executor",
+  "validation_principal": "cursor.cloud.independent-reviewer",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "ddba97197a8b4e0bd994be866b05cc79148c62eb",
+  "commands": [
+    "git rev-parse HEAD && find services/integration/src/adapters -maxdepth 2 -type d && git grep -n -E finishAndTranscribe|getTranscript|correctSpan|generateNoteDraft|TranscriptSegment|adapters/asr -- services/integration/src apps/doctor-web/src packages",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-governance.mjs"
+  ],
+  "results": [
+    {
+      "command": "git rev-parse HEAD && find services/integration/src/adapters -maxdepth 2 -type d && git grep -n -E finishAndTranscribe|getTranscript|correctSpan|generateNoteDraft|TranscriptSegment|adapters/asr -- services/integration/src apps/doctor-web/src packages",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0118-review-inventory.md",
+        "integrity_sha256": "fa0f7008e99fb642b5de7ce921afc1ec9146e5c683761c6704ea0de0cdc7cff7"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0118-governance-validators.md",
+        "integrity_sha256": "593eb3d2ef8939041688cf87c93624a5458f04220c80caff03833cbbc9745017"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0118-governance-validators.md",
+        "integrity_sha256": "593eb3d2ef8939041688cf87c93624a5458f04220c80caff03833cbbc9745017"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0118-governance-validators.md",
+        "integrity_sha256": "593eb3d2ef8939041688cf87c93624a5458f04220c80caff03833cbbc9745017"
+      }
+    }
+  ],
+  "coverage": [
+    "Exact delivery SHA ddba97197a8b4e0bd994be866b05cc79148c62eb inspected.",
+    "No adapters/asr directory, ASR port, or planned transcript APIs in first-party source.",
+    "No pre-existing ACI-0118 work item, TaskRequest, or ValidationReport.",
+    "No D-03 decision record.",
+    "ACI-0117 candidate exists without independent ValidationReport or Task handoff.",
+    "ACI-0117 audio storage has no read/decrypt or accept-transcript deletion hook required by ADR-009."
+  ],
+  "unverified_items": [
+    "Product unit/typecheck/build of the ACI-0117 baseline were not re-run as ACI-0118 evidence because no ACI-0118 code exists.",
+    "Real PostgreSQL, object storage/KMS, microphone, and ASR provider paths remain unverified.",
+    "ACI-0117 independent code review is a separate task and was not completed by this report."
+  ],
+  "conclusion": "BLOCKED",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0118-independent-review.md",
+      "integrity_sha256": "40a92d9dfe133beb7ea4752810e8f1e485fa0b2ed8059277e8ba0b396be3c726"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0118-review-inventory.md",
+      "integrity_sha256": "fa0f7008e99fb642b5de7ce921afc1ec9146e5c683761c6704ea0de0cdc7cff7"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0118-d03-asr-provider.json",
+      "integrity_sha256": "030e36d04ccc679fca15376040e614fb3416d119ffc030433fdcdb104ae7eba5"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0118-governance-validators.md",
+      "integrity_sha256": "593eb3d2ef8939041688cf87c93624a5458f04220c80caff03833cbbc9745017"
+    }
+  ],
+  "integrity_sha256": "abd0da35e93d4fdb5cdfba42f515f3583c20b0cfe9ed7b84b978bc0847a7b797"
+}

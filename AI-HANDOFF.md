@@ -987,3 +987,16 @@
 - 阻塞或剩余风险：`origin/salvage/aci-0115-clinical-note-confirmation` 与 `_rescue-clinic-2026-09-04/`（含两个 all-bundle）为回退依据，勿随意清理；`_aci0106_temp` 内 `base-20949e.tar` 等大文件已随源码归档进 zip。
 - 下一步明确动作：① 主线可继续领取 ACI-0133（在岗锁保持 `FREE`）；② 如后续需评估/并入 aci-0115 note-confirmation，另立受控工单走门禁。
 - 建议技能：`handoff`。
+
+## 2026-09-06 16:05 GMT+8｜cursor.cloud.independent-reviewer｜执行复审 ACI-0118
+
+- 执行 AI 身份：`cursor.cloud.independent-reviewer`。
+- 状态：`BLOCKED`（独立复审；无实现候选，不得升格为 IMPLEMENTED/TESTED）。
+- 任务目标：按双 AI 交叉审查协议独立复审 ACI-0118（批量转写 adapter：ASR provider seam + fake，时间戳/置信度）。
+- 完成结果：对照交付主线 `delivery/dlv00-clean-baseline` @ `ddba97197a8b4e0bd994be866b05cc79148c62eb` 审查。结论 **VR-0118 BLOCKED / T2 REJECTED**：不存在 `adapters/asr`、ASR 端口、`finishAndTranscribe`/`getTranscript`/`TranscriptSegment`、ACI-0118 工单或 D-03 决策记录。依赖 ACI-0117 录音候选已在交付分支，但无独立 ValidationReport、工单或同提交交接，且存储端口无读/解密与“接受转写即删除”钩子。已登记 BLOCKED 工单、PENDING D-03 门禁与复审证据；未改产品代码。
+- 变更文件：`.agents/work-items/ACI-0118.json`、`task-requests/ACI-0118.json`、`handoffs/ACI-0118.md`、`handoffs/HANDOFF-INDEX.md`、`human-gates/ACI-0118-d03-asr-provider.json`、`evidence/ACI-0118-*`、`validation-reports/ACI-0118-independent.json`、`AI-HANDOFF.md`、`AI-ONDUTY.md`。
+- 实际执行的检查及结果：源码/目录盘点见 `ACI-0118-review-inventory.md`（无 ASR 实现）；`check-work-items` / `check-handoffs` / `check-governance` 均为 PASS。未将 ACI-0117 基线全量 `pnpm verify` 记为 ACI-0118 证据，因为没有 ACI-0118 代码可测。未跑真实对象存储、KMS、麦克风或 ASR Provider。
+- 数据归属/权限/审计/临床安全影响：无运行时变更。Medplum 仍为临床事实源；录音会话仍为 Integration 临时工作流。真实 ASR、音频出域与运行时录音保持关闭。转写不得被当作正式病历。
+- 阻塞或剩余风险：D-03 未决策；ACI-0117 未经独立复审且直接写入交付分支；ADR-009 要求的“接受转写提前删除音频”尚无接缝。忽略本结论直接接真实 Provider 会违反数据出域与人工门禁。
+- 下一步明确动作：① 非实现主体独立复审 ACI-0117 @ `ddba971`；② 所有者处理 D-03，或书面限定后续仅为 fake-only 且真实 Provider fail-closed；③ 门禁满足后再开实现 TaskRequest，独立分支实现，禁止直接推送交付分支。
+- 建议技能：`handoff`；进入实现时用与风险相称的测试，不得跳过 Safety/隐私门禁。

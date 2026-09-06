@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI-0118-D03-ASR-PROVIDER",
+  "work_item_id": "ACI-0118",
+  "state": "PENDING",
+  "approver_role": "CLINICAL_PRIVACY_AND_SECURITY_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_REAL_ASR_PROVIDER_OR_AUDIO_EGRESS",
+  "safe_default": "STOP_NO_WRITE",
+  "required_evidence": [
+    "D-03 written decision covering ASR or local processing, data location/protocol, model purpose, deletion/retention, cost, and degradation.",
+    "Independent ValidationReport for ACI-0117 at an exact candidate SHA, or an owner ruling that ACI-0117 remains test-only and ACI-0118 stays fake-only.",
+    "Fake ASR adapter remains the only runnable provider until this gate is GRANTED.",
+    "Real provider credentials, production audio egress, and vendor INTEGRATION-VERIFIED claims remain forbidden."
+  ],
+  "note": "Independent review VR-0118 found no ACI-0118 candidate and no D-03 record. This gate does not authorize implementation, merge, real ASR, or runtime recording. Fake-only construction may be considered only after ACI-0117 independent review and a new TaskRequest; it still must fail closed on any real provider.",
+  "integrity_sha256": "030e36d04ccc679fca15376040e614fb3416d119ffc030433fdcdb104ae7eba5"
+}

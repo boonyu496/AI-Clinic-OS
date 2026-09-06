@@ -1,0 +1,61 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0118",
+  "title": "ACI-0118 batch transcription adapter independent review (no candidate)",
+  "construction_phase": "INTEGRATION",
+  "status": "BLOCKED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "Independently review ACI-0118 (batch ASR provider seam + fake timestamps/confidence) against the DLV-00 queue, delivery plan SCRIBE-01, and ADR-009. Record that no candidate exists, D-03 is pending, and ACI-0117 is not independently validated. Do not implement ASR.",
+  "non_goals": [
+    "Do not implement adapters/asr, transcript storage, speaker labeling, or AI note drafts.",
+    "Do not connect a real ASR provider or send audio/transcript off-box.",
+    "Do not close ACI-0117 or enable runtime recording."
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0118.json",
+    ".agents/work-items/task-requests/ACI-0118.json",
+    ".agents/work-items/handoffs/ACI-0118.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/human-gates/ACI-0118-d03-asr-provider.json",
+    ".agents/work-items/evidence/ACI-0118-*",
+    ".agents/work-items/validation-reports/ACI-0118*.json",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "forbidden_actions": [
+    "Modify product, migration, adapter, route, or Doctor Web source.",
+    "Approve D-03 or write real ASR credentials.",
+    "Push directly to delivery/dlv00-clean-baseline or main.",
+    "Claim ACI-0118 is IMPLEMENTED, TESTED, or production-ready."
+  ],
+  "acceptance_criteria": [
+    "Independent review names delivery SHA ddba97197a8b4e0bd994be866b05cc79148c62eb.",
+    "Queue/plan criteria are scored PASS, FAIL, or NOT_EVIDENCED without upgrading missing code to implemented.",
+    "D-03 human gate remains PENDING with STOP_NO_WRITE for real ASR.",
+    "No product/migration/adapter files change in this review.",
+    "Next safe step is ACI-0117 independent review, then a new implementation TaskRequest only if gates allow."
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "unassigned.aci0118.executor",
+  "validation_principal": "cursor.cloud.independent-reviewer",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0118-d03-asr-provider.json",
+    "integrity_sha256": "030e36d04ccc679fca15376040e614fb3416d119ffc030433fdcdb104ae7eba5"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0118.json",
+    "integrity_sha256": "2587890bb48d3961e357d392c4544b4d15edbf574afcc46e7fa3c0aa50746c54"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0118-independent.json",
+    "integrity_sha256": "abd0da35e93d4fdb5cdfba42f515f3583c20b0cfe9ed7b84b978bc0847a7b797"
+  },
+  "integrity_sha256": "4c39fda41726c0aeda60d239c90d0db8ed65c61cba2eabba826c97da37193fac"
+}

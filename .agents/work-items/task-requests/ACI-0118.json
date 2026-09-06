@@ -1,0 +1,121 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "5b59c515-722e-4269-9819-341afb34857e",
+  "work_item_id": "ACI-0118",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "correlation_id": "dd97674d-ef9b-4dd6-883d-eeff6fd3b41e",
+  "causation_id": "f38d655a-014b-48fd-be08-255e6f0bc4d3",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/evidence/DLV00-CLOSURE-D01-RECORD.md",
+        "integrity_sha256": "f646fad4799d0e0e824a2128bb55da7a125d6593fb5ddb61e665c0fd80dd7e67",
+        "classification": "NO_PATIENT_DATA",
+        "note": "DLV-00 owner closure unlocks construction work items; it does not authorize real ASR, audio egress, or ACI-0118 implementation."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "3bdd8149428bf780b6833f9b8919ffffdc9da124231bdf081087c6e585c6b37a"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md",
+      "integrity_sha256": "d4e35f37c0d266059f9f55516d4168f440ef250170a5cceffbdbcea9b885ed4f",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Queue definition of ACI-0118 batch transcription adapter and D-03 class human gate."
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/adr/ADR-009-CLINICAL-SCRIBE-CONSENT-AND-AUDIO-LIFECYCLE.md",
+      "integrity_sha256": "0494118c4b6a627c0809d65ef7da510a5ed5d9abcb38c0a3f363d3b9fa6d0110",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0117 audio lifecycle; accept-transcript must delete audio earlier than 24h."
+    },
+    {
+      "kind": "code",
+      "uri": "git://delivery/dlv00-clean-baseline@ddba97197a8b4e0bd994be866b05cc79148c62eb",
+      "integrity_sha256": "ddba97197a8b4e0bd994be866b05cc79148c62eb000000000000000000000000",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Exact delivery SHA inspected. Trailing zeros pad the 40-char commit SHA; not a content checksum of the whole tree."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI-0118-D03-ASR-PROVIDER",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "CLINICAL_PRIVACY_AND_SECURITY_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["decision", "contract", "validation_report"]
+      }
+    ]
+  },
+  "objective": "Independently review whether an ACI-0118 batch-transcription candidate exists on delivery/dlv00-clean-baseline, score it against the queue contract and ADR-009 deletion hook, and keep real ASR fail-closed until D-03. This request authorizes review artifacts only; it does not authorize ASR implementation.",
+  "non_goals": [
+    "Do not implement adapters/asr, transcript persistence, speaker labeling, or AI note drafts.",
+    "Do not connect a real ASR/LLM provider or send audio off-box.",
+    "Do not treat ACI-0117 as independently validated or runtime-recording-ready.",
+    "Do not claim IMPLEMENTED, TESTED, INTEGRATION-VERIFIED, E2E-VERIFIED, or PRODUCTION-READY for ACI-0118."
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0118.json",
+    ".agents/work-items/task-requests/ACI-0118.json",
+    ".agents/work-items/handoffs/ACI-0118.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/human-gates/ACI-0118-d03-asr-provider.json",
+    ".agents/work-items/evidence/ACI-0118-*",
+    ".agents/work-items/validation-reports/ACI-0118*.json",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "forbidden_actions": [
+    "Modify product, migration, adapter, route, or Doctor Web source for ASR or transcription.",
+    "Create or use real ASR credentials, or mark D-03 as approved.",
+    "Push directly to delivery/dlv00-clean-baseline or main.",
+    "Promote a missing candidate to IMPLEMENTED or TESTED."
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA",
+      "note": "SCRIBE-01 P0 batch transcription and D-03 gate."
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/application/clinical-scribe-application-service.ts",
+      "integrity_sha256": "af0ddff665a26247dcd34cbaadea7d06d61694ba783db442699fc055ad7673be",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0117 application service inspected for missing transcription hooks."
+    }
+  ],
+  "expected_outputs": [
+    "Independent review evidence stating whether an ACI-0118 candidate exists.",
+    "ValidationReport conclusion PASS, CONDITIONAL_PASS, FAIL, or BLOCKED with exact SHA.",
+    "Pending D-03 human-gate record if authorization is missing.",
+    "Task handoff with the next safe step; no product code changes."
+  ],
+  "acceptance_criteria": [
+    "Review names the exact delivery SHA inspected.",
+    "Each queue/plan acceptance criterion is PASS, FAIL, or NOT_EVIDENCED.",
+    "Missing candidate, missing D-03, and unvalidated ACI-0117 dependency are recorded without upgrading evidence grade.",
+    "No product/migration/adapter files are changed in this review.",
+    "Real ASR remains STOP_NO_WRITE."
+  ],
+  "fallback": "If no candidate exists, conclude BLOCKED, keep STOP_NO_WRITE, and require ACI-0117 independent review plus D-03 or an explicit fake-only owner ruling before any implementation TaskRequest.",
+  "integrity_sha256": "2587890bb48d3961e357d392c4544b4d15edbf574afcc46e7fa3c0aa50746c54"
+}
