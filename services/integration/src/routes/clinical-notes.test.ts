@@ -509,8 +509,8 @@ function formalApp(
   encounterNoteRepository: EncounterNoteRepository,
   audit?: ClinicalRecordAuditRepository,
   resolver: PrincipalResolver = doctor,
+  clinicalGateway: ClinicalGateway = gateway(),
 ) {
-  const clinicalGateway = gateway();
   const app = buildApp({
     clinicalGateway,
     encounterNoteRepository,
@@ -541,6 +541,31 @@ const nurse: PrincipalResolver = {
 };
 
 describe("clinical note confirmation/correction API (ACI-0115)", () => {
+  it("fails before the local commit when formal-note synchronization is unavailable", async () => {
+    const encounterNoteRepository = formalRepository();
+    const clinicalGateway = gateway();
+    delete clinicalGateway.syncFormalNote;
+    const { app } = formalApp(
+      encounterNoteRepository,
+      auditRepository(),
+      doctor,
+      clinicalGateway,
+    );
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/note-confirm",
+      headers,
+      payload: {},
+    });
+
+    expect(response.statusCode).toBe(503);
+    expect(response.json()).toMatchObject({
+      error: { code: "CLINICAL_FORMAL_NOTE_SYNC_UNCONFIGURED" },
+    });
+    expect(encounterNoteRepository.confirmNote).not.toHaveBeenCalled();
+  });
+
   it("confirms a draft via the explicit doctor-only action with full audit trail", async () => {
     const encounterNoteRepository = formalRepository();
     const audit = auditRepository();
@@ -865,6 +890,36 @@ describe("clinical note confirmation/correction API (ACI-0115)", () => {
     );
   });
 
+  it("retries formal-note sync when a correction replays the local commit", async () => {
+    const encounterNoteRepository = formalRepository();
+    const correctNote = vi.mocked(encounterNoteRepository.correctNote);
+    const committedResult = await correctNote({} as never);
+    correctNote.mockReset().mockResolvedValue({
+      ...committedResult,
+      replayed: true,
+    });
+    const { app, clinicalGateway } = formalApp(
+      encounterNoteRepository,
+      auditRepository(),
+    );
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/note-corrections",
+      headers,
+      payload: {
+        reasonCode: "CLINICAL_CORRECTION",
+        reasonDetail: "补充病情进展",
+        expectedRevisionNo: 0,
+        subjective: "咳嗽两天加重",
+      },
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data.replayed).toBe(true);
+    expect(clinicalGateway.syncFormalNote).toHaveBeenCalledTimes(1);
+  });
+
   it("rejects confirmNote on voided note with 409 NOTE_ALREADY_VOIDED", async () => {
     const encounterNoteRepository = formalRepository({
       confirmNote: vi
@@ -947,54 +1002,79 @@ describe("clinical note confirmation/correction API (ACI-0115)", () => {
     expect(revisions[1].predecessorRevisionId).toBe("revision-0");
   });
 
-  it("returns replayed: true for duplicate confirm request with same idempotency key", async () => {
-    const encounterNoteRepository = formalRepository({
-      confirmNote: vi.fn().mockResolvedValue({
-        revision: {
-          id: "revision-0",
-          noteId: "note-1",
-          encounterId: "encounter-7",
-          patientId: "patient-7",
-          revisionNo: 0,
-          subjective: "咳嗽两天",
-          contentHash: "a".repeat(64),
-          confirmedBy: "doctor-1",
-          createdAt: "2026-08-26T02:00:00.000Z",
-        },
-        note: {
-          id: "note-1",
-          encounterId: "encounter-7",
-          patientId: "patient-7",
-          status: "draft" as const,
-          reviewState: "not_submitted" as const,
-          formalState: "confirmed" as const,
-          confirmation: { currentRevisionNo: 0 },
-          version: 1,
+  it("retries formal-note sync after the local confirm committed but the first sync failed", async () => {
+    const committedResult = {
+      revision: {
+        id: "revision-0",
+        noteId: "note-1",
+        encounterId: "encounter-7",
+        patientId: "patient-7",
+        revisionNo: 0,
+        subjective: "咳嗽两天",
+        contentHash: "a".repeat(64),
+        confirmedBy: "doctor-1",
+        createdAt: "2026-08-26T02:00:00.000Z",
+      },
+      note: {
+        id: "note-1",
+        encounterId: "encounter-7",
+        patientId: "patient-7",
+        status: "draft" as const,
+        reviewState: "not_submitted" as const,
+        formalState: "confirmed" as const,
+        confirmation: { currentRevisionNo: 0 },
+        version: 1,
+        authorId: "doctor-1",
+        provenance: {
+          sourceType: "manual" as const,
           authorId: "doctor-1",
-          provenance: {
-            sourceType: "manual" as const,
-            authorId: "doctor-1",
-            contentHash: "a".repeat(64),
-            updatedAt: "2026-08-26T02:00:00.000Z",
-          },
-          subjective: "咳嗽两天",
+          contentHash: "a".repeat(64),
           updatedAt: "2026-08-26T02:00:00.000Z",
         },
-        replayed: true,
-      }),
+        subjective: "咳嗽两天",
+        updatedAt: "2026-08-26T02:00:00.000Z",
+      },
+    };
+    const encounterNoteRepository = formalRepository({
+      confirmNote: vi
+        .fn()
+        .mockResolvedValueOnce({ ...committedResult, replayed: false })
+        .mockResolvedValueOnce({ ...committedResult, replayed: true }),
     });
     const audit = auditRepository();
-    const { app } = formalApp(encounterNoteRepository, audit);
+    const { app, clinicalGateway } = formalApp(encounterNoteRepository, audit);
+    vi.mocked(clinicalGateway.syncFormalNote!)
+      .mockRejectedValueOnce(
+        new AppError(
+          503,
+          "CLINICAL_PLATFORM_UNAVAILABLE",
+          "临床数据平台暂时不可用。",
+          true,
+        ),
+      )
+      .mockResolvedValueOnce({
+        documentReferenceId: "doc-ref-1",
+        status: "current",
+        docStatus: "final",
+      });
 
-    const response = await app.inject({
+    const firstResponse = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/note-confirm",
+      headers,
+      payload: {},
+    });
+    const retryResponse = await app.inject({
       method: "POST",
       url: "/v1/encounters/encounter-7/note-confirm",
       headers,
       payload: {},
     });
 
-    expect(response.statusCode).toBe(200);
-    expect(response.json().data.replayed).toBe(true);
+    expect(firstResponse.statusCode).toBe(503);
+    expect(retryResponse.statusCode).toBe(200);
+    expect(retryResponse.json().data.replayed).toBe(true);
+    expect(clinicalGateway.syncFormalNote).toHaveBeenCalledTimes(2);
   });
 
   it("fails closed with 503 CLINICAL_AUDIT_WRITE_FAILED when audit write throws", async () => {

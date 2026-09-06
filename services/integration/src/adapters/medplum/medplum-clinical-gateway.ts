@@ -991,6 +991,20 @@ export class MedplumClinicalGateway
       });
 
       const existing = existingDocs[0];
+      if (
+        existing?.meta?.tag?.some(
+          (tag) =>
+            tag.system === REQUEST_TAG_SYSTEM &&
+            tag.code === input.idempotencyReference,
+        )
+      ) {
+        return {
+          documentReferenceId: existing.id,
+          status: existing.status as "current" | "entered-in-error",
+          docStatus: (existing.docStatus ?? "final") as
+            "final" | "amended" | "entered-in-error",
+        };
+      }
       const isVoid = input.action === "ENTERED_IN_ERROR";
       const isAmend = input.action === "AMEND";
 

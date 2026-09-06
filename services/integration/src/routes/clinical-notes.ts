@@ -329,6 +329,11 @@ export function registerClinicalNoteRoutes(
       authorizationActionIds.CLINICAL_NOTE_CONFIRM,
       context,
     );
+    const syncFormalNote = requireConfigured(
+      gateway.syncFormalNote?.bind(gateway),
+      "CLINICAL_FORMAL_NOTE_SYNC_UNCONFIGURED",
+      "正式病历同步尚未配置，系统不会确认病历。",
+    );
     const { audit, operationKey } = requireClinicalAudit(options);
     const actor = auditActor(principal, context);
     const key = idempotencyKey(request);
@@ -364,23 +369,21 @@ export function registerClinicalNoteRoutes(
         correlationId: request.id,
       });
 
-      if (gateway.syncFormalNote && !result.replayed) {
-        await gateway.syncFormalNote({
-          context,
-          encounterId: encounter.id,
-          patientId: encounter.patientId,
-          authorId: principal.id,
-          revisionNo: result.revision.revisionNo,
-          action: "CONFIRM",
-          note: {
-            subjective: result.note.subjective,
-            objective: result.note.objective,
-            assessment: result.note.assessment,
-            plan: result.note.plan,
-          },
-          idempotencyReference: key,
-        });
-      }
+      await syncFormalNote({
+        context,
+        encounterId: encounter.id,
+        patientId: encounter.patientId,
+        authorId: principal.id,
+        revisionNo: result.revision.revisionNo,
+        action: "CONFIRM",
+        note: {
+          subjective: result.note.subjective,
+          objective: result.note.objective,
+          assessment: result.note.assessment,
+          plan: result.note.plan,
+        },
+        idempotencyReference: key,
+      });
     } catch (error) {
       const terminal = terminalOutcomeFor(error);
       await appendAuditOrThrow(audit, {
@@ -456,6 +459,11 @@ export function registerClinicalNoteRoutes(
       authorizationActionIds.CLINICAL_NOTE_CORRECT,
       context,
     );
+    const syncFormalNote = requireConfigured(
+      gateway.syncFormalNote?.bind(gateway),
+      "CLINICAL_FORMAL_NOTE_SYNC_UNCONFIGURED",
+      "正式病历同步尚未配置，系统不会补正病历。",
+    );
     const { audit, operationKey } = requireClinicalAudit(options);
     const actor = auditActor(principal, context);
     const key = idempotencyKey(request);
@@ -493,28 +501,26 @@ export function registerClinicalNoteRoutes(
         correlationId: request.id,
       });
 
-      if (gateway.syncFormalNote && !result.replayed) {
-        await gateway.syncFormalNote({
-          context,
-          encounterId: encounter.id,
-          patientId: encounter.patientId,
-          authorId: principal.id,
-          revisionNo: result.revision.revisionNo,
-          action:
-            correction.reasonCode === "ENTERED_IN_ERROR"
-              ? "ENTERED_IN_ERROR"
-              : "AMEND",
-          note: {
-            subjective: result.note.subjective,
-            objective: result.note.objective,
-            assessment: result.note.assessment,
-            plan: result.note.plan,
-          },
-          reasonCode: correction.reasonCode,
-          reasonDetail: correction.reasonDetail,
-          idempotencyReference: key,
-        });
-      }
+      await syncFormalNote({
+        context,
+        encounterId: encounter.id,
+        patientId: encounter.patientId,
+        authorId: principal.id,
+        revisionNo: result.revision.revisionNo,
+        action:
+          correction.reasonCode === "ENTERED_IN_ERROR"
+            ? "ENTERED_IN_ERROR"
+            : "AMEND",
+        note: {
+          subjective: result.note.subjective,
+          objective: result.note.objective,
+          assessment: result.note.assessment,
+          plan: result.note.plan,
+        },
+        reasonCode: correction.reasonCode,
+        reasonDetail: correction.reasonDetail,
+        idempotencyReference: key,
+      });
     } catch (error) {
       const terminal = terminalOutcomeFor(error);
       await appendAuditOrThrow(audit, {

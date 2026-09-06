@@ -24,6 +24,7 @@ class FakeTransport implements MedplumTransport {
   patients: IdentifiedPatient[] = [];
   encounters: IdentifiedEncounter[] = [];
   documentReferences: IdentifiedDocumentReference[] = [];
+  documentReferenceUpdateCount = 0;
   lastSearch: Record<string, string | number> | undefined;
   lastEncounterSearch: Record<string, string | number> | undefined;
   createdPatient: Patient | undefined;
@@ -198,6 +199,7 @@ class FakeTransport implements MedplumTransport {
   async updateDocumentReference(
     docRef: IdentifiedDocumentReference,
   ): Promise<IdentifiedDocumentReference> {
+    this.documentReferenceUpdateCount += 1;
     const index = this.documentReferences.findIndex((d) => d.id === docRef.id);
     if (index >= 0) {
       this.documentReferences[index] = docRef;
@@ -1310,6 +1312,31 @@ describe("Medplum clinical gateway", () => {
       ).toString("utf8");
       expect(decoded).toContain("[主诉与现病史]\n发热两天");
       expect(decoded).toContain("[处置计划]\n口服退热药");
+    });
+
+    it("does not create a new FHIR version when the same formal-note sync is replayed", async () => {
+      const transport = new FakeTransport();
+      const gateway = new MedplumClinicalGateway(
+        transport,
+        patientNumberSystem,
+      );
+      const input = {
+        context,
+        encounterId: "encounter-1",
+        patientId: "patient-1",
+        authorId: "doctor-1",
+        revisionNo: 0,
+        action: "CONFIRM" as const,
+        note: { subjective: "发热两天" },
+        idempotencyReference: "confirm-key-1",
+      };
+
+      const first = await gateway.syncFormalNote(input);
+      const replay = await gateway.syncFormalNote(input);
+
+      expect(replay).toEqual(first);
+      expect(transport.documentReferences).toHaveLength(1);
+      expect(transport.documentReferenceUpdateCount).toBe(0);
     });
 
     it("updates existing DocumentReference to amended status on note correction", async () => {
