@@ -117,6 +117,8 @@ describe("ACI-0117 clinical scribe routes", () => {
     expect(response.statusCode).toBe(200);
     expect(response.json().data.capability).toEqual({
       state: "UNAVAILABLE_CONSENT_MATERIAL",
+      mode: "MANUAL_WORKFLOW_ONLY",
+      manualDraftAllowed: true,
       material: null,
     });
     await app.close();
@@ -133,6 +135,8 @@ describe("ACI-0117 clinical scribe routes", () => {
     expect(response.statusCode).toBe(200);
     expect(response.json().data.capability).toEqual({
       state: "UNAVAILABLE_CONSENT_MATERIAL",
+      mode: "MANUAL_WORKFLOW_ONLY",
+      manualDraftAllowed: true,
       material: null,
     });
     await app.close();
@@ -149,6 +153,8 @@ describe("ACI-0117 clinical scribe routes", () => {
     expect(response.statusCode).toBe(200);
     expect(response.json().data.capability).toEqual({
       state: "READY",
+      mode: "NORMAL",
+      manualDraftAllowed: true,
       material: {
         version: material.version,
         displayText: material.displayText,
@@ -402,6 +408,71 @@ describe("ACI-0119 transcript and working-layer draft routes", () => {
     });
     expect(JSON.stringify(draft.json())).not.toContain("CLINICIAN_CONFIRMED");
     expect(JSON.stringify(ingested.json())).not.toContain("patient-1");
+    await app.close();
+  });
+
+  it("returns degraded manual workflow status when storage or material is unavailable", async () => {
+    const app = appWith();
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-1/clinical-scribe/capability",
+      headers,
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data.capability).toMatchObject({
+      state: "UNAVAILABLE_CONSENT_MATERIAL",
+      mode: "MANUAL_WORKFLOW_ONLY",
+      manualDraftAllowed: true,
+      material: null,
+    });
+    await app.close();
+  });
+
+  it("enforces DOCTOR permission and allows audio deletion once stopped", async () => {
+    const storage = new InMemoryEncryptedClinicalScribeStorage();
+    const repository = new InMemoryClinicalScribeRepository();
+    const app = appWith({
+      consentMaterial: material,
+      storage,
+      repository,
+    });
+
+    const sessionId = await startAndStop(app);
+    expect(storage.containerCount()).toBe(1);
+
+    // Non-doctor (nurse) is forbidden
+    const nurseApp = appWith({
+      actor: principal("NURSE"),
+      consentMaterial: material,
+      storage,
+      repository,
+    });
+    const forbidden = await nurseApp.inject({
+      method: "POST",
+      url: `/v1/encounters/encounter-1/clinical-scribe/sessions/${sessionId}/delete-audio`,
+      headers,
+    });
+    expect(forbidden.statusCode).toBe(403);
+    await nurseApp.close();
+
+    // Doctor can delete stopped audio
+    const deleted = await app.inject({
+      method: "POST",
+      url: `/v1/encounters/encounter-1/clinical-scribe/sessions/${sessionId}/delete-audio`,
+      headers,
+    });
+    expect(deleted.statusCode).toBe(200);
+    expect(deleted.json().data.session).toMatchObject({
+      id: sessionId,
+      storageState: "DELETED",
+    });
+    expect(storage.containerCount()).toBe(0);
+
+    // Zero audio content or private key leakage in response
+    const jsonText = JSON.stringify(deleted.json());
+    expect(jsonText).not.toContain("ciphertext");
+    expect(jsonText).not.toContain("patient-1");
+
     await app.close();
   });
 });

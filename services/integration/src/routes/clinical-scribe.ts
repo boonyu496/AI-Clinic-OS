@@ -377,6 +377,29 @@ export function registerClinicalScribeRoutes(
     },
   );
 
+  app.post(
+    "/v1/encounters/:encounterId/clinical-scribe/sessions/:sessionId/delete-audio",
+    async (request) => {
+      const params = sessionParamsSchema.parse(request.params);
+      const authorized = await authorizedRequest(
+        request,
+        options,
+        authorizationActionIds.CLINICAL_SCRIBE_CONTROL,
+      );
+      const session = await authorized.service.deleteSessionAudio({
+        context: authorized.context,
+        encounterId: params.encounterId,
+        sessionId: params.sessionId,
+        actor: authorized.actor,
+        correlationId: request.id,
+      });
+      return {
+        data: { session: publicSession(session) },
+        correlationId: request.id,
+      };
+    },
+  );
+
   app.get(
     "/v1/encounters/:encounterId/clinical-scribe/sessions/:sessionId/transcript",
     async (request) => {

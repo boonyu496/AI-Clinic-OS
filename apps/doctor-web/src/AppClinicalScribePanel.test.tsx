@@ -14,6 +14,7 @@ const api = vi.hoisted(() => ({
   getClinicalScribeTranscript: vi.fn(),
   startClinicalScribeSession: vi.fn(),
   transitionClinicalScribeSession: vi.fn(),
+  deleteClinicalScribeAudio: vi.fn(),
   transcribeClinicalScribeSession: vi.fn(),
   labelClinicalScribeSpeaker: vi.fn(),
   generateClinicalScribeNoteDraft: vi.fn(),
@@ -162,5 +163,63 @@ describe("ClinicalScribePanel", () => {
         /批量转写不可用，请继续手工记录。 请继续手工病历。/,
       ),
     ).toBeInTheDocument();
+  });
+
+  it("shows offline degradation alert when service is in manual workflow mode", async () => {
+    api.getClinicalScribeCapability.mockResolvedValue({
+      state: "UNAVAILABLE_STORAGE",
+      mode: "MANUAL_WORKFLOW_ONLY",
+      manualDraftAllowed: true,
+      material: null,
+    });
+    render(<ClinicalScribePanel encounterId="encounter-1" />);
+
+    expect(
+      await screen.findByText(
+        "网络或录音服务暂时不可用，已自动降级为手工模式。医生可手工录入病历，流程不受阻。",
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("allows the clinician to actively destroy audio once recording is stopped", async () => {
+    api.getClinicalScribeCapability.mockResolvedValue({
+      state: "READY",
+      material,
+    });
+    api.getClinicalScribeSession.mockResolvedValue({
+      ...session,
+      status: "STOPPED",
+      storageState: "READY",
+    });
+    api.deleteClinicalScribeAudio.mockResolvedValue({
+      ...session,
+      status: "STOPPED",
+      storageState: "DELETED",
+    });
+    render(<ClinicalScribePanel encounterId="encounter-1" />);
+
+    const destroyBtn = await screen.findByRole("button", {
+      name: "销毁音频",
+    });
+    expect(destroyBtn).toBeInTheDocument();
+
+    fireEvent.click(destroyBtn);
+
+    await waitFor(() =>
+      expect(api.deleteClinicalScribeAudio).toHaveBeenCalledWith({
+        encounterId: "encounter-1",
+        sessionId: "session-1",
+      }),
+    );
+
+    expect(
+      await screen.findByText("● 录音已停止，音频已彻底销毁"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("录音容器已彻底销毁，不可恢复。"),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "销毁音频" }),
+    ).not.toBeInTheDocument();
   });
 });

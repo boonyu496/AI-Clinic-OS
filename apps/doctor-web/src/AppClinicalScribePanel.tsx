@@ -1,6 +1,7 @@
 import { Button } from "@ai-clinic/ui";
 import { useEffect, useRef, useState } from "react";
 import {
+  deleteClinicalScribeAudio,
   generateClinicalScribeNoteDraft,
   getClinicalScribeCapability,
   getClinicalScribeSession,
@@ -23,7 +24,12 @@ function requestKey(prefix: string): string {
 
 function statusLabel(session: ClinicalScribeSession): string {
   if (session.storageState === "DELETION_PENDING") {
-    return "需处置：同意已撤回，存储删除待人工核对";
+    return "需处置：同意已撤回或删除请求待人工核对";
+  }
+  if (session.storageState === "DELETED") {
+    return session.status === "CONSENT_WITHDRAWN"
+      ? "同意已撤回，录音已删除"
+      : "录音已停止，音频已彻底销毁";
   }
   return {
     RECORDING: "录音中",
@@ -226,6 +232,23 @@ export function ClinicalScribePanel({ encounterId }: { encounterId: string }) {
     }
   }
 
+  async function deleteAudio(): Promise<void> {
+    if (!session) return;
+    setBusy(true);
+    setError(undefined);
+    try {
+      const next = await deleteClinicalScribeAudio({
+        encounterId,
+        sessionId: session.id,
+      });
+      setSession(next);
+    } catch (requestError) {
+      setError(errorText(requestError));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <section aria-labelledby="clinical-scribe-title" className="scribe-card">
       <header className="scribe-card__header">
@@ -243,7 +266,13 @@ export function ClinicalScribePanel({ encounterId }: { encounterId: string }) {
 
       {state === "error" && (
         <p className="scribe-card__alert" role="status">
-          {error} 未开始录音，也未创建音频容器。
+          {error} 网络或服务异常，已自动降级为手工模式，病历填写不受影响。
+        </p>
+      )}
+
+      {state === "ready" && capability?.mode === "MANUAL_WORKFLOW_ONLY" && (
+        <p className="scribe-card__alert" role="status">
+          网络或录音服务暂时不可用，已自动降级为手工模式。医生可手工录入病历，流程不受阻。
         </p>
       )}
 
@@ -325,10 +354,21 @@ export function ClinicalScribePanel({ encounterId }: { encounterId: string }) {
               <dd>{session.consent.materialVersion}</dd>
             </div>
             <div>
-              <dt>自动到期</dt>
-              <dd>{new Date(session.expiresAt).toLocaleString("zh-CN")}</dd>
+              <dt>音频保留</dt>
+              <dd>
+                {session.storageState === "DELETED"
+                  ? "已彻底销毁"
+                  : session.storageState === "DELETION_PENDING"
+                    ? "待人工核对删除"
+                    : `至 ${new Date(session.expiresAt).toLocaleString("zh-CN")}（默认24小时后物理删除）`}
+              </dd>
             </div>
           </dl>
+          {session.storageState === "DELETED" && (
+            <p className="scribe-card__notice" role="status">
+              录音容器已彻底销毁，不可恢复。
+            </p>
+          )}
           {error && (
             <p className="scribe-card__alert" role="alert">
               {error}
@@ -366,6 +406,17 @@ export function ClinicalScribePanel({ encounterId }: { encounterId: string }) {
                 停止
               </Button>
             )}
+            {session.status === "STOPPED" &&
+              session.storageState !== "DELETED" && (
+                <Button
+                  disabled={busy}
+                  onClick={() => void deleteAudio()}
+                  type="button"
+                  variant="secondary"
+                >
+                  销毁音频
+                </Button>
+              )}
             {session.status !== "CONSENT_WITHDRAWN" && (
               <Button
                 disabled={busy}

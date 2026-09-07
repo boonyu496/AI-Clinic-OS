@@ -76,12 +76,27 @@ export class ClinicalScribeDomainError extends Error {
       | "CONSENT_MATERIAL_EXPIRED"
       | "CONSENT_ATTESTATION_MISMATCH"
       | "CONSENT_ATTESTATION_TIME_INVALID"
-      | "RECORDING_TRANSITION_NOT_ALLOWED",
+      | "RECORDING_TRANSITION_NOT_ALLOWED"
+      | "AUDIO_DELETION_NOT_ALLOWED"
+      | "AUDIO_ALREADY_DELETED",
     message: string,
   ) {
     super(message);
     this.name = "ClinicalScribeDomainError";
   }
+}
+
+export const DEFAULT_AUDIO_RETENTION_MS = 24 * 60 * 60 * 1_000;
+export const MIN_AUDIO_RETENTION_MS = 60 * 60 * 1_000;
+export const MAX_AUDIO_RETENTION_MS = 7 * 24 * 60 * 60 * 1_000;
+
+export type ClinicalScribeDegradationMode = "NORMAL" | "MANUAL_WORKFLOW_ONLY";
+
+export interface ClinicalScribeCapabilityStatus {
+  available: boolean;
+  mode: ClinicalScribeDegradationMode;
+  reason?: string;
+  manualDraftAllowed: true;
 }
 
 export function consentMaterialContentHash(displayText: string): string {
@@ -175,6 +190,43 @@ export function nextRecordingStatus(
   return next;
 }
 
+export function calculateRecordingExpiry(
+  startedAt: Date,
+  retentionMs: number = DEFAULT_AUDIO_RETENTION_MS,
+): string {
+  const validRetention = Math.max(
+    MIN_AUDIO_RETENTION_MS,
+    Math.min(retentionMs, MAX_AUDIO_RETENTION_MS),
+  );
+  return new Date(startedAt.getTime() + validRetention).toISOString();
+}
+
 export function recordingExpiry(startedAt: Date): string {
-  return new Date(startedAt.getTime() + 24 * 60 * 60 * 1_000).toISOString();
+  return calculateRecordingExpiry(startedAt, DEFAULT_AUDIO_RETENTION_MS);
+}
+
+export function isAudioRetentionExpired(
+  session: Pick<ClinicalScribeSession, "expiresAt">,
+  now: Date,
+): boolean {
+  return new Date(session.expiresAt) <= now;
+}
+
+export function canDeleteSessionAudio(
+  session: Pick<ClinicalScribeSession, "status" | "storageState">,
+): {
+  allowed: boolean;
+  reason?: string;
+} {
+  if (session.storageState === "DELETED") {
+    return { allowed: false, reason: "音频已处于已删除状态。" };
+  }
+  if (session.status === "RECORDING" || session.status === "PAUSED") {
+    return {
+      allowed: false,
+      reason:
+        "正在录音或暂停的会话不允许直接删除音频，必须先停止录音或撤回同意。",
+    };
+  }
+  return { allowed: true };
 }

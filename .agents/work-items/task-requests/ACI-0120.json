@@ -1,0 +1,133 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "5b4d9a12-8f3e-4c7b-b9a1-0e4d7a8b9c01",
+  "work_item_id": "ACI-0120",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "integration",
+  "correlation_id": "9a8b7c6d-5e4f-4a3b-8c1d-0e9f8a7b6c5d",
+  "causation_id": "1b2c3d4e-5f6a-4b7c-8d9e-0f1a2b3c4d5e",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0120-owner-retention-policy-authorization.json",
+        "integrity_sha256": "f12180914a16882e11fddbdc6b465d8fa5b52c40cae53fc358115b32b4545215",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者批准 ACI-0120 实施方案与音频保留/删除策略。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0120-owner-retention-policy-authorization.json",
+      "integrity_sha256": "f12180914a16882e11fddbdc6b465d8fa5b52c40cae53fc358115b32b4545215",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0119.json",
+      "integrity_sha256": "b3e1c3388af80c1e63a4b45588d9d171ce93b173b0be57a4e2e2b60ed9c3447c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md",
+      "integrity_sha256": "8b28c563bd3c02b14af4dfd3fa281b36270f31edbf3ed4c9bde1b242164903a8",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0120-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "audio_retention_and_deletion_tests",
+          "offline_network_degradation_tests",
+          "privacy_and_audit_sanitization_tests",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "在隔离干净基线 c2a38f8506a3a3822289277f0ddbd472c3d920e4 上实现 SCRIBE-01 的 ACI-0120：音频删除与保留策略、断网离线降级与隐私审查。关闭 SCRIBE-01 问诊录音阶段。",
+  "non_goals": [
+    "不连接真实 ASR/LLM Provider，不处理真实音频或患者数据",
+    "不改变 ACI-0115 正式病历确认流程",
+    "不建设患者端或 /patient 路由",
+    "不直接推送交付分支、不部署生产"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/clinical-scribe*.ts",
+    "services/integration/src/application/clinical-scribe*.ts",
+    "services/integration/src/ports/clinical-scribe*.ts",
+    "services/integration/src/database/clinical-scribe*.ts",
+    "services/integration/src/adapters/scribe/**",
+    "services/integration/src/routes/clinical-scribe*.ts",
+    "services/integration/src/app*.ts",
+    "apps/doctor-web/src/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/10-AUDIT-SPEC.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止连接真实外部 Provider，禁止引入外部 SDK 或网络调用",
+    "禁止在普通日志中输出音频字节、转写正文或真实患者标识",
+    "禁止在服务异常时阻断医生手工录入病历",
+    "禁止实施者自我验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0120-owner-retention-policy-authorization.json",
+      "integrity_sha256": "f12180914a16882e11fddbdc6b465d8fa5b52c40cae53fc358115b32b4545215",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "音频物理删除与临时保留策略领域规则及测试",
+    "医生显式主动删除音频与撤回同意级联销毁实现",
+    "断网与服务异常时显式降级 MANUAL_WORKFLOW 处理",
+    "Doctor Web 即时删除与降级告警横幅 UI",
+    "相关操作审计事件与普通日志脱敏复核证据"
+  ],
+  "acceptance_criteria": [
+    "前置 ACI-0119 已 ACCEPTED 并已合入交付基线 c2a38f8",
+    "录音音频会话默认保留 24 小时并支持医生显式主动删除；撤回同意时强制级联删除",
+    "转写服务异常或断网时系统显式展示降级并保留手工录入内容，完全不阻断接诊",
+    "音频删除、保留过期与降级事件在审计规范中有明确登记并产生审计记录",
+    "普通日志通过零敏感泄露扫描；全量类型检查、代码规范、测试套件与构建通过"
+  ],
+  "fallback": "服务不可用或网络异常时一律降级为 MANUAL_WORKFLOW，手工就诊流程继续可用，不丢失已保存工作。",
+  "integrity_sha256": "c9eb004b5f9bdd916bbd001285dfe14344f0b9febcf8e652bdaa532694fa0918"
+}

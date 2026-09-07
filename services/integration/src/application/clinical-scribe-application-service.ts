@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import {
+  canDeleteSessionAudio,
   ClinicalScribeDomainError,
   recordingExpiry,
   validateApprovedConsentMaterial,
@@ -21,6 +22,8 @@ import type { ClinicalGateway } from "../ports/clinical-gateway.js";
 export type ClinicalScribeCapability =
   | {
       state: "READY";
+      mode: "NORMAL";
+      manualDraftAllowed: true;
       material: {
         version: string;
         displayText: string;
@@ -31,6 +34,8 @@ export type ClinicalScribeCapability =
     }
   | {
       state: "UNAVAILABLE_CONSENT_MATERIAL" | "UNAVAILABLE_STORAGE";
+      mode: "MANUAL_WORKFLOW_ONLY";
+      manualDraftAllowed: true;
       material: null;
     };
 
@@ -62,6 +67,10 @@ export interface TransitionClinicalScribeInput extends ClinicalScribeRequestIden
   idempotencyKey: string;
 }
 
+export interface DeleteSessionAudioInput extends ClinicalScribeRequestIdentity {
+  sessionId: string;
+}
+
 export interface DeleteExpiredClinicalScribeSessionsInput {
   correlationId: string;
   limit?: number;
@@ -80,7 +89,12 @@ function domainError(error: unknown): AppError {
         );
   }
   const statusCode =
-    error.code === "RECORDING_TRANSITION_NOT_ALLOWED" ? 409 : 422;
+    error.code === "RECORDING_TRANSITION_NOT_ALLOWED" ||
+    error.code === "AUDIO_DELETION_NOT_ALLOWED"
+      ? 409
+      : error.code === "AUDIO_ALREADY_DELETED"
+        ? 410
+        : 422;
   return new AppError(statusCode, error.code, error.message, false, {
     cause: error,
   });
@@ -131,24 +145,46 @@ export class ClinicalScribeApplicationService {
       ?.getApprovedMaterial(input.context)
       .catch(() => undefined);
     if (!material) {
-      return { state: "UNAVAILABLE_CONSENT_MATERIAL", material: null };
+      return {
+        state: "UNAVAILABLE_CONSENT_MATERIAL",
+        mode: "MANUAL_WORKFLOW_ONLY",
+        manualDraftAllowed: true,
+        material: null,
+      };
     }
     let validated;
     try {
       validated = validateApprovedConsentMaterial(material, this.now());
     } catch {
-      return { state: "UNAVAILABLE_CONSENT_MATERIAL", material: null };
+      return {
+        state: "UNAVAILABLE_CONSENT_MATERIAL",
+        mode: "MANUAL_WORKFLOW_ONLY",
+        manualDraftAllowed: true,
+        material: null,
+      };
     }
     try {
       if (!this.dependencies.audioStorage) {
-        return { state: "UNAVAILABLE_STORAGE", material: null };
+        return {
+          state: "UNAVAILABLE_STORAGE",
+          mode: "MANUAL_WORKFLOW_ONLY",
+          manualDraftAllowed: true,
+          material: null,
+        };
       }
       await this.dependencies.audioStorage.checkReady();
     } catch {
-      return { state: "UNAVAILABLE_STORAGE", material: null };
+      return {
+        state: "UNAVAILABLE_STORAGE",
+        mode: "MANUAL_WORKFLOW_ONLY",
+        manualDraftAllowed: true,
+        material: null,
+      };
     }
     return {
       state: "READY",
+      mode: "NORMAL",
+      manualDraftAllowed: true,
       material: {
         version: validated.version,
         displayText: validated.displayText,
@@ -369,6 +405,66 @@ export class ClinicalScribeApplicationService {
       }
     }
     return { claimed: claimed.length, deleted, pending };
+  }
+
+  async deleteSessionAudio(
+    input: DeleteSessionAudioInput,
+  ): Promise<ClinicalScribeSession> {
+    await this.dependencies.clinicalGateway.getEncounter(
+      input.context,
+      input.encounterId,
+    );
+    const session = await this.readCurrentSession(input);
+    if (!session || session.id !== input.sessionId) {
+      throw new AppError(
+        404,
+        "CLINICAL_SCRIBE_SESSION_NOT_FOUND",
+        "未找到指定的录音会话。",
+        false,
+      );
+    }
+    if (session.storageState === "DELETED") {
+      return session;
+    }
+    const check = canDeleteSessionAudio(session);
+    if (!check.allowed) {
+      throw new AppError(
+        409,
+        "AUDIO_DELETION_NOT_ALLOWED",
+        check.reason ?? "当前录音会话状态不允许删除音频。",
+        false,
+      );
+    }
+    try {
+      await this.deleteContainer(input, session);
+      return await this.repository().updateStorageState({
+        context: input.context,
+        encounterId: input.encounterId,
+        sessionId: input.sessionId,
+        actor: input.actor,
+        correlationId: input.correlationId,
+        state: "DELETED",
+        occurredAt: this.now().toISOString(),
+      });
+    } catch (error) {
+      await this.repository().updateStorageState({
+        context: input.context,
+        encounterId: input.encounterId,
+        sessionId: input.sessionId,
+        actor: input.actor,
+        correlationId: input.correlationId,
+        state: "DELETION_PENDING",
+        failureCode: "CLINICAL_SCRIBE_STORAGE_DELETE_FAILED",
+        occurredAt: this.now().toISOString(),
+      });
+      throw new AppError(
+        503,
+        "CLINICAL_SCRIBE_STORAGE_DELETE_FAILED",
+        "录音存储删除失败，已进入人工处置。",
+        true,
+        { cause: error },
+      );
+    }
   }
 
   private async deleteContainer(

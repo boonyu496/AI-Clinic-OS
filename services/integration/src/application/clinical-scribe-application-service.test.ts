@@ -96,6 +96,8 @@ describe("ClinicalScribeApplicationService", () => {
       }),
     ).resolves.toEqual({
       state: "UNAVAILABLE_CONSENT_MATERIAL",
+      mode: "MANUAL_WORKFLOW_ONLY",
+      manualDraftAllowed: true,
       material: null,
     });
     await expect(
@@ -308,6 +310,104 @@ describe("ClinicalScribeApplicationService", () => {
       expect.objectContaining({
         action: "STORAGE_DELETE_FAILED",
         failureCode: "CLINICAL_SCRIBE_RETENTION_DELETE_FAILED",
+      }),
+    );
+  });
+
+  it("rejects active audio deletion while recording is active", async () => {
+    const { storage, service } = fixture();
+    const started = await service.startSession({
+      ...identity,
+      idempotencyKey: "start-key-0001",
+      consent,
+    });
+    await expect(
+      service.deleteSessionAudio({
+        ...identity,
+        sessionId: started.session.id,
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 409,
+      code: "AUDIO_DELETION_NOT_ALLOWED",
+    });
+    expect(storage.hasContainer(started.session.storageObjectRef)).toBe(true);
+  });
+
+  it("allows a clinician to actively delete audio once stopped and records audit", async () => {
+    const { repository, storage, service } = fixture();
+    const started = await service.startSession({
+      ...identity,
+      idempotencyKey: "start-key-0001",
+      consent,
+    });
+    await service.transitionSession({
+      ...identity,
+      sessionId: started.session.id,
+      action: "STOP",
+      expectedVersion: 1,
+      idempotencyKey: "stop-key-0001",
+    });
+
+    const deleted = await service.deleteSessionAudio({
+      ...identity,
+      sessionId: started.session.id,
+    });
+    expect(deleted.storageState).toBe("DELETED");
+    expect(storage.hasContainer(started.session.storageObjectRef)).toBe(false);
+    expect(repository.auditEvents).toContainEqual(
+      expect.objectContaining({
+        action: "STORAGE_DELETED",
+        outcome: "SUCCEEDED",
+        sessionId: started.session.id,
+      }),
+    );
+
+    // Idempotent: repeated call succeeds immediately without trying to double-delete
+    const secondCall = await service.deleteSessionAudio({
+      ...identity,
+      sessionId: started.session.id,
+    });
+    expect(secondCall.storageState).toBe("DELETED");
+  });
+
+  it("marks session as DELETION_PENDING when active deletion fails", async () => {
+    const { repository, storage, service } = fixture();
+    const started = await service.startSession({
+      ...identity,
+      idempotencyKey: "start-key-0001",
+      consent,
+    });
+    await service.transitionSession({
+      ...identity,
+      sessionId: started.session.id,
+      action: "STOP",
+      expectedVersion: 1,
+      idempotencyKey: "stop-key-0001",
+    });
+
+    storage.failDelete = true;
+    await expect(
+      service.deleteSessionAudio({
+        ...identity,
+        sessionId: started.session.id,
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      code: "CLINICAL_SCRIBE_STORAGE_DELETE_FAILED",
+    });
+
+    const pending = await repository.readCurrentSession({
+      ...identity,
+      correlationId: "corr-check-pending",
+    });
+    expect(pending).toMatchObject({
+      storageState: "DELETION_PENDING",
+    });
+    expect(repository.auditEvents).toContainEqual(
+      expect.objectContaining({
+        action: "STORAGE_DELETE_FAILED",
+        outcome: "FAILED",
+        failureCode: "CLINICAL_SCRIBE_STORAGE_DELETE_FAILED",
       }),
     );
   });

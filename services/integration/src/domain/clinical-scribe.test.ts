@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  calculateRecordingExpiry,
+  canDeleteSessionAudio,
   ClinicalScribeDomainError,
   consentMaterialContentHash,
+  isAudioRetentionExpired,
   nextRecordingStatus,
   recordingExpiry,
   validateApprovedConsentMaterial,
@@ -112,5 +115,62 @@ describe("clinical scribe recording state", () => {
 
   it("sets the default encrypted-container expiry to 24 hours", () => {
     expect(recordingExpiry(now)).toBe("2026-09-07T10:00:00.000Z");
+  });
+
+  it("calculates retention expiry bounded between 1 hour and 7 days", () => {
+    // Underflow clamped to 1 hour
+    expect(calculateRecordingExpiry(now, 10 * 60 * 1_000)).toBe(
+      "2026-09-06T11:00:00.000Z",
+    );
+    // Overflow clamped to 7 days
+    expect(calculateRecordingExpiry(now, 30 * 24 * 60 * 60 * 1_000)).toBe(
+      "2026-09-13T10:00:00.000Z",
+    );
+    // Custom valid duration (48 hours)
+    expect(calculateRecordingExpiry(now, 48 * 60 * 60 * 1_000)).toBe(
+      "2026-09-08T10:00:00.000Z",
+    );
+  });
+
+  it("evaluates audio retention expiry accurately", () => {
+    const session = { expiresAt: "2026-09-07T10:00:00.000Z" };
+    expect(
+      isAudioRetentionExpired(session, new Date("2026-09-07T09:59:59.000Z")),
+    ).toBe(false);
+    expect(
+      isAudioRetentionExpired(session, new Date("2026-09-07T10:00:00.000Z")),
+    ).toBe(true);
+    expect(
+      isAudioRetentionExpired(session, new Date("2026-09-07T10:00:01.000Z")),
+    ).toBe(true);
+  });
+
+  it("permits audio deletion only when recording is stopped or consent withdrawn", () => {
+    expect(
+      canDeleteSessionAudio({ status: "RECORDING", storageState: "READY" }),
+    ).toEqual({
+      allowed: false,
+      reason:
+        "正在录音或暂停的会话不允许直接删除音频，必须先停止录音或撤回同意。",
+    });
+    expect(
+      canDeleteSessionAudio({ status: "PAUSED", storageState: "READY" }),
+    ).toEqual({
+      allowed: false,
+      reason:
+        "正在录音或暂停的会话不允许直接删除音频，必须先停止录音或撤回同意。",
+    });
+    expect(
+      canDeleteSessionAudio({ status: "STOPPED", storageState: "READY" }),
+    ).toEqual({ allowed: true });
+    expect(
+      canDeleteSessionAudio({
+        status: "CONSENT_WITHDRAWN",
+        storageState: "READY",
+      }),
+    ).toEqual({ allowed: true });
+    expect(
+      canDeleteSessionAudio({ status: "STOPPED", storageState: "DELETED" }),
+    ).toEqual({ allowed: false, reason: "音频已处于已删除状态。" });
   });
 });

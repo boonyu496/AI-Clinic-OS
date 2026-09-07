@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "ACI-0120-OWNER-RETENTION-POLICY-AUTHORIZATION",
+  "work_item_id": "ACI-0120",
+  "decision": "AUTHORIZE_AUDIO_RETENTION_DELETION_AND_OFFLINE_DEGRADATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-07T15:16:16+08:00",
+  "authorization_source": "direct project-owner instruction in current conversation: '批准'",
+  "owner_instruction": "批准 ACI-0120 实施方案与音频保留/删除策略",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 仅忠实记录项目所有者的书面授权，不是审批主体。",
+  "implementation_authorized": true,
+  "runtime_asr_authorized": false,
+  "runtime_llm_authorized": false,
+  "provider_selection_status": "NOT_SUPPLIED",
+  "approved_retention_policy": {
+    "default_retention_seconds": 86400,
+    "max_retention_seconds": 604800,
+    "immediate_deletion_on_doctor_request": true,
+    "immediate_deletion_on_consent_withdrawal": true,
+    "offline_degradation_behavior": "FALLBACK_TO_MANUAL_WORKFLOW_KEEP_DRAFTS"
+  },
+  "approved_implementation_boundary": [
+    "允许在 delivery/dlv00-clean-baseline@c2a38f8 的干净隔离工作树实现音频删除与保留策略、离线断网降级与隐私脱敏审查。",
+    "默认音频会话保留 24 小时（86,400 秒），到期标记过期并安全物理删除；支持医生显式主动删除音频容器；撤回同意时强制级联删除。",
+    "转写服务/网络异常时显式降级为 MANUAL_WORKFLOW，UI 显著告警，确保医生手工病历草稿不丢失且可正常保存。",
+    "实现音频删除与降级相关审计事件（CLINICAL_SCRIBE_AUDIO_DELETED 等），严格审查普通日志确保不泄露任何音频字节或患者敏感信息。"
+  ],
+  "forbidden_actions": [
+    "禁止连接或选择真实 ASR/LLM Provider，禁止添加网络外呼、真实 SDK 或真实账号。",
+    "禁止采集、上传或持久化真实患者音频数据。",
+    "禁止静默将 AI 草稿转为正式病历，禁止护士/AI 签署病历或处方。",
+    "禁止实施者自做独立验证或最终验收；禁止未经另行授权 merge、push 或 deploy。"
+  ],
+  "note": "人类门禁已签署通过。本批准授权受控实现音频删除策略、离线降级与隐私审查，不放行真实 Provider 或真实音频处理。",
+  "integrity_sha256": "31a6f1f8f16dba073a41c5be48944d8d615218259ed4c71143f633c443be77b1"
+}

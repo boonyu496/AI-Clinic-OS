@@ -75,6 +75,8 @@ export interface ClinicalHistoryView {
 export type ClinicalScribeCapability =
   | {
       state: "READY";
+      mode?: "NORMAL";
+      manualDraftAllowed?: boolean;
       material: {
         version: string;
         displayText: string;
@@ -85,6 +87,8 @@ export type ClinicalScribeCapability =
     }
   | {
       state: "UNAVAILABLE_CONSENT_MATERIAL" | "UNAVAILABLE_STORAGE";
+      mode?: "MANUAL_WORKFLOW_ONLY";
+      manualDraftAllowed?: boolean;
       material: null;
     };
 
@@ -522,6 +526,21 @@ export async function transitionClinicalScribeSession(input: {
         action: input.action,
         expectedVersion: input.expectedVersion,
       }),
+    },
+  );
+  return response.data.session;
+}
+
+export async function deleteClinicalScribeAudio(input: {
+  encounterId: string;
+  sessionId: string;
+}): Promise<ClinicalScribeSession> {
+  const response = await apiRequest<{
+    data: { session: ClinicalScribeSession };
+  }>(
+    `/v1/encounters/${encodeURIComponent(input.encounterId)}/clinical-scribe/sessions/${encodeURIComponent(input.sessionId)}/delete-audio`,
+    {
+      method: "POST",
     },
   );
   return response.data.session;

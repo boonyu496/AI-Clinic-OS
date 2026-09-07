@@ -68,6 +68,17 @@
 - `POST/GET .../note-draft`：生成或读取 AI working layer 草稿，`formalState` 固定为 `DRAFT_AI_GENERATED`；通用保存不得转为正式病历。运行时默认生成器 locked，失败保持 `MANUAL_WORKFLOW`。
 - 公开 DTO 不返回 Patient、对象存储引用、音频、密钥或审计正文。`SyntheticFakeScribeNoteDraftGenerator` 仅用于合成测试。
 
+## ACI-0120 录音保留策略、主动销毁与断网离线降级
+
+- `GET /v1/encounters/:encounterId/clinical-scribe/capability`：显式返回 `mode`（`NORMAL` 或 `MANUAL_WORKFLOW_ONLY`）与 `manualDraftAllowed: true`。无论知情同意或底层存储处于何种未就绪/离线状态，均显式降级为手工模式，绝不阻断接诊及病历填写。
+- 音频默认保留期为 24 小时（上限 7 天）；过期自动由定时回收任务物理删除底层容器，并记录 `SESSION_EXPIRED` 审计。
+- `POST /v1/encounters/:encounterId/clinical-scribe/sessions/:sessionId/delete-audio`：
+  - 动作绑定 `CLINICAL_SCRIBE_CONTROL`，要求调用方具备当前诊所激活的医生角色与医师资格。
+  - 仅允许对已结束的录音（`STOPPED` 或 `CONSENT_WITHDRAWN`）执行主动物理删除；录音进行中（`RECORDING` / `PAUSED`）调用将被拒绝（409 `AUDIO_DELETION_NOT_ALLOWED`）。
+  - 执行物理删除存储容器，将 `storageState` 更新为 `DELETED` 并记录 `STORAGE_DELETED` 审计事件；调用具有幂等性（对已删除音频再次请求直接返回 200）。
+  - 若底层物理删除失败，状态更新为 `DELETION_PENDING`，返回 503 `CLINICAL_SCRIBE_STORAGE_DELETE_FAILED` 并记录 `STORAGE_DELETE_FAILED` 审计事件，保留人工介入对账路径。
+- 隐私与脱敏规则：响应体、普通运行日志与审计日志中严格禁止包含原始音频二进制、转写全文或患者明文标识。
+
 ## 同步状态
 
 ```text
