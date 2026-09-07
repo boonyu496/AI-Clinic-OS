@@ -77,10 +77,10 @@
   "dependencies": [
     "ACI-0122"
   ],
-  "notes": "实施完成（cursor@host）。隔离工作树 C:/Temp/aci0123-prescription-sign 已通过 typecheck/lint/prettier/test/build。交由 antigravity@host 独立复核。未 merge/push/deploy。",
+  "notes": "实施完成（cursor@host）。隔离工作树 C:/Temp/aci0123-prescription-sign exact commit 86dd62c2a4df57f91e69a34e4efcd7b301e2adc5 已通过 typecheck/lint/prettier/test/build。交由 antigravity@host 独立复核。未 merge/push/deploy。",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0123.json",
     "integrity_sha256": "c0ae1830f276528d1696aba2c58eb83ce0d74572464511b13c3019afb22da51d"
   },
-  "integrity_sha256": "47089cafd0f70b9509f3d1b59130327b89c3825d43fe7628914b64c3573a69c3"
+  "integrity_sha256": "4818309de84f0a3feed396a5bf63741d7b88071ebc9dcf18c49e864d787a7ad1"
 }
