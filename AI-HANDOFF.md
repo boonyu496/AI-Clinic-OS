@@ -3180,3 +3180,16 @@
 - 阻塞或剩余风险：122 个当前交付提交中不存在的治理/证据路径仍需逐文件归档裁定；在此之前严禁 `reset --hard`、`clean`、强制 checkout 或整树覆盖。现行“隔离开发但继续向停车树写治理记录”的机制会持续制造新脏文件。
 - 下一步明确动作：建立独立 HIGH 风险治理维修工单：先对当前共享树做不可变 salvage 快照与哈希清单，再从当前交付 SHA 创建干净治理维修 worktree，逐项吸收权威治理/证据资产并由非实施者复核；同时把共享根标记为只读隔离区，业务与治理写入均只允许在 clean exact-SHA worktree 完成，离岗前必须 clean 或产生明确 salvage commit。未经项目所有者授权不执行实际清理。
 - 建议技能：`handoff`；维修实施建议使用 `codebase-design`，出现工具/脚本故障时使用 `diagnosing-bugs`。
+
+## 2026-09-07 13:35:00 +08:00｜codex@host｜ACI-0141 共享根治理维修候选完成，共享根恢复 clean
+
+- 执行 AI 身份：`codex@host`。项目所有者以“共享树治理维修”授权本地可逆维修；本记录员是实施者，不是独立复核或最终验收主体。
+- 状态：共享根 `CLEAN`；ACI-0141 为 `AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE / TESTED`。未切换至维修控制分支、未 merge delivery、未 push、未 deploy。
+- 任务目标：建立原污染双重回退点，选择性吸收权威治理/证据资产，并用 fail-closed 守卫和协作制度防止共享根再次积累任务文件。
+- 完成结果：原 172 路径冻结为 local salvage commit `6d4fad43d6647967ecccc3abdbf2c8326387ee9c` 与 tag `archive/shared-root-pre-aci0141-20260907`；原始字节 ZIP `C:\Temp\ai-clinic-shared-root-snapshot-20260907-1100.zip` SHA-256 为 `994a62f5fc652fe6ac3ad9b51bf03ad28eeb5ce95d24c948c061c8cb930a3d42`。在 `C:\Temp\aci0141-shared-root-repair` 从 exact `65f707a` 选择性吸收治理与已裁定证据；核心实施提交 `7886b8942a3403f13f52c64ef05ac4e1881dc088`，证据闭环 tip `c8c82befc91292c48e5e8b5fbe7ff470574bc02f`、tree `93349b830239f99654eec6a96e39e5cdead399d0`。最终 143 个差异路径全部在白名单，业务/迁移路径为 0。
+- 变更文件：维修候选选择性恢复 `.agents/**`、`.evidence/**`、根治理账本和 `docs/governance/**`，新增共享根守卫与四测，并更新 `package.json`；共享根本身只提交本条 `AI-HANDOFF.md` 与释放后的 `AI-ONDUTY.md` 控制账本。未修改业务代码、迁移、API 或运行配置。
+- 实际执行的检查及结果：salvage tag 回读 MATCH；ZIP 哈希 MATCH；候选祖先、白名单 143/143、越界 0、业务路径 0；守卫 4/4 PASS；治理三检 PASS；定向 Prettier 与 `git diff --check` PASS；大文件 0；敏感模式仅命中历史省略占位符，无真实凭据。3 个恢复的历史完整性受控 JSON 有既有 Prettier 差异，已单列且未无授权重排。
+- 数据归属/权限/审计/临床安全影响：纯治理维修，`NO_PATIENT_DATA`；无 Medplum/FHIR、ERPNext、权限、审计、临床安全、API、迁移或运行时变化。
+- 阻塞或剩余风险：尚缺非 `codex@host` 对 exact tip `c8c82be` 的独立复核与 ValidationReport；尚缺所有者最终验收和控制分支切换授权。当前共享根保留在 local salvage/control-ledger 分支，未采用未验证候选。
+- 下一步明确动作：由 `cursor@host` 或其他非 `codex@host` 主体在 `C:\Temp\aci0141-shared-root-repair` 独立复核 exact tip `c8c82be`；PASS 后由项目所有者决定是否建立/切换 `governance/shared-root-control`。未经授权不得整体合入 salvage、merge delivery、push 或 deploy。
+- 建议技能：`handoff`；若守卫或校验失败，使用 `diagnosing-bugs` 且保持快照不动。
