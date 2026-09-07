@@ -37,7 +37,7 @@
     {
       "kind": "audit",
       "uri": "repo://AI-HANDOFF.md",
-      "integrity_sha256": "d9f0734f8bcbad88cb6a5fd9f63240413f37caf4237ec9c037e6c5005c21ed06",
+      "integrity_sha256": "bb5d15bb30fd7caa87fd466fd20d7591b89acbf57ccec91401248e40e705ab05",
       "classification": "NO_PATIENT_DATA",
       "note": "2026-09-07 10:54 共享工作树污染只读审计。"
     },
@@ -121,5 +121,5 @@
     "共享根最终切换控制分支前必须由非实施者独立复核 exact commit"
   ],
   "fallback": "任一哈希、治理检查或独立复核失败时保留共享根在 local salvage commit 6d4fad4，不切换控制分支，不影响 delivery@65f707a。",
-  "integrity_sha256": "e7eee830178b440806f0ce4ece5ef8c0cc305efa2ce1f34936cdb89e8631acca"
+  "integrity_sha256": "f5874771259d2453c7563db727673f691ccad7f9a0cbbb086eb6b8b7f312c319"
 }

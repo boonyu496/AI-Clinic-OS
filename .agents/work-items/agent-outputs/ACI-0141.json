@@ -1,0 +1,145 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "dc893dab-40e1-4e71-a137-c01b9518dbd1",
+  "work_item_id": "ACI-0141",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": ["orchestrator", "verification-release"],
+  "correlation_id": "ca1856ff-803f-48ed-9e70-826f142e9087",
+  "causation_id": "2dc86eb4-dc1a-4062-bb6e-1bef8c9c4b7d",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0141-owner-shared-root-repair-authorization.json",
+        "integrity_sha256": "616441f1d860736f801bfb202e4016bbc04340bc0a99e6f0c031125fc05ad5ce",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者授权本地可逆共享树治理维修；不含最终验收、merge、push 或 deploy。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0141014101410141014101410141014101410141014101410141014101410141"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0141-self-validation.md",
+      "integrity_sha256": "7e206419f7460a6187c028a5526d13e4aff78e42d851cde12b1310afe0d39d83",
+      "classification": "NO_PATIENT_DATA",
+      "note": "双重快照、白名单 diff、守卫测试、治理校验和敏感模式扫描；仅为实施者自证。"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0141-owner-shared-root-repair-authorization.json",
+      "integrity_sha256": "616441f1d860736f801bfb202e4016bbc04340bc0a99e6f0c031125fc05ad5ce",
+      "classification": "NO_PATIENT_DATA",
+      "note": "共享树治理维修的本地实施授权。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE_AND_PRESERVE_SNAPSHOT",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0141-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_REVIEWER",
+        "decision": "PASS_FAIL_OR_CHANGES_REQUESTED",
+        "evidence_kinds": [
+          "salvage_snapshot_integrity",
+          "selective_absorption_diff",
+          "shared_root_guard_tests",
+          "governance_validation",
+          "validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "已将 172 路径原污染冻结为 local salvage commit/tag 与原始字节 ZIP，在 delivery@65f707a 的 clean worktree 选择性吸收治理/证据资产，并增加 fail-closed 共享根守卫及防复发制度；业务代码与迁移变更为 0。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://.agents/scripts/check-shared-root.mjs",
+      "integrity_sha256": "1f591ede1a50cee273441fb2a766780e320927fe607dbb540ff4ee7e63defff1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "共享根 clean-state 守卫。"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/scripts/check-shared-root.test.mjs",
+      "integrity_sha256": "c7ce5014d2419094317144c154d5dbe8fb2abc51777f99b4cd9f35ecca09b116",
+      "classification": "NO_PATIENT_DATA",
+      "note": "四种共享根状态确定性回归。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/governance/MULTI-AI-COLLABORATION-PROTOCOL.md",
+      "integrity_sha256": "21ea80996f7e3e32d3f1b87f21a06d572e1e624eabbde21e748301b9cddb495c",
+      "classification": "NO_PATIENT_DATA",
+      "note": "共享根控制树与隔离 worktree 强制制度。"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0141-self-validation.md",
+      "integrity_sha256": "7e206419f7460a6187c028a5526d13e4aff78e42d851cde12b1310afe0d39d83",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者自验证记录。"
+    }
+  ],
+  "contracts_produced": ["SharedRootControlTreeGuard@ACI-0141"],
+  "risk_and_fallback": "任一快照哈希、白名单、守卫或独立复核失败时，共享根继续停留在 local salvage commit 6d4fad4；不得采用维修候选，delivery@65f707a 不受影响。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "非 codex@host 主体在 exact candidate 上核验 salvage commit/tag、ZIP 哈希、141 路径白名单和 0 业务路径",
+      "独立重跑共享根守卫四测、治理三检和敏感模式检查并签发 ValidationReport",
+      "项目所有者最终验收前不得切换共享根控制分支、merge、push 或 deploy"
+    ],
+    "blocked_by": ["非 codex@host 的独立复核尚未执行"]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0141-owner-shared-root-repair-authorization.json",
+        "integrity_sha256": "616441f1d860736f801bfb202e4016bbc04340bc0a99e6f0c031125fc05ad5ce",
+        "classification": "NO_PATIENT_DATA",
+        "note": "实施门已开；独立复核、最终验收和分支切换门仍未完成。"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/codex-host",
+      "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "classification": "NO_PATIENT_DATA",
+      "note": "codex@host 实施 ACI-0141。"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/cursor-host",
+      "integrity_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "计划由 cursor@host 或其他非实施主体执行独立复核；当前尚未签发报告。"
+    },
+    "approval_principal_ref": {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0141-owner-shared-root-repair-authorization.json",
+      "integrity_sha256": "616441f1d860736f801bfb202e4016bbc04340bc0a99e6f0c031125fc05ad5ce",
+      "classification": "NO_PATIENT_DATA",
+      "note": "项目所有者仅签发实施授权。"
+    }
+  },
+  "integrity_sha256": "e0aec6f82abb4e3881a2adb6a4d1562d487aadad7cefc1c89249209df3e6aed2"
+}

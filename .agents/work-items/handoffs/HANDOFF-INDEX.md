@@ -1,4 +1,4 @@
-| ACI-0141 | IN_PROGRESS | 共享根原 172 个脏路径已双重快照；基于 `65f707a` 制作治理/证据选择性吸收与 clean-state 守卫候选。不得整体合入 salvage；等待候选提交与独立复核。 |
+| ACI-0141 | AWAITING_VALIDATION | 共享根原 172 个脏路径已双重快照；实施提交 `7886b89` 在 `65f707a` 上完成治理/证据选择性吸收与 clean-state 守卫。不得整体合入 salvage；等待非 `codex@host` 独立复核。 |
 | ACI-0119 | AWAITING_VALIDATION | 隔离候选 exact commit `c2a38f8`（tree `f96a5aa2`）已自验；等待非实施者 `codex@host` 独立复核。真实 Provider/运行时 ASR/LLM 锁闭。未 merge/push/deploy。 |
 | ACI-0118 | ACCEPTED | VR-011801 PASS 后由项目所有者最终验收；exact commit `65f707a` 已本地 ff-only 合入并普通非强制同步至 origin；过时的旧 Draft PR #1 已关闭且未合并，head 分支保留。未部署；真实 Provider/运行时 ASR 锁闭。 |
 

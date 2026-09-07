@@ -3180,3 +3180,16 @@
 - 阻塞或剩余风险：122 个当前交付提交中不存在的治理/证据路径仍需逐文件归档裁定；在此之前严禁 `reset --hard`、`clean`、强制 checkout 或整树覆盖。现行“隔离开发但继续向停车树写治理记录”的机制会持续制造新脏文件。
 - 下一步明确动作：建立独立 HIGH 风险治理维修工单：先对当前共享树做不可变 salvage 快照与哈希清单，再从当前交付 SHA 创建干净治理维修 worktree，逐项吸收权威治理/证据资产并由非实施者复核；同时把共享根标记为只读隔离区，业务与治理写入均只允许在 clean exact-SHA worktree 完成，离岗前必须 clean 或产生明确 salvage commit。未经项目所有者授权不执行实际清理。
 - 建议技能：`handoff`；维修实施建议使用 `codebase-design`，出现工具/脚本故障时使用 `diagnosing-bugs`。
+
+## 2026-09-07 13:27:00 +08:00｜codex@host｜ACI-0141 共享根治理维修候选完成，等待独立复核
+
+- 执行 AI 身份：`codex@host`。项目所有者以“共享树治理维修”授权本地可逆维修；本记录员是实施者，不是独立复核或最终验收主体。
+- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE / TESTED`。原共享根 172 个脏路径已安全冻结，基于 `delivery@65f707a` 的维修候选已形成；未切换共享根控制分支、未 merge、未 push、未 deploy。
+- 任务目标：建立原污染双重回退点，选择性吸收权威治理/证据资产，并用 fail-closed 守卫和协作制度防止共享根再次积累任务文件。
+- 完成结果：原状态冻结为 local salvage commit `6d4fad43d6647967ecccc3abdbf2c8326387ee9c` 与 tag `archive/shared-root-pre-aci0141-20260907`；原始字节 ZIP `C:\Temp\ai-clinic-shared-root-snapshot-20260907-1100.zip` SHA-256 为 `994a62f5fc652fe6ac3ad9b51bf03ad28eeb5ce95d24c948c061c8cb930a3d42`。在 `C:\Temp\aci0141-shared-root-repair` 从 exact `65f707a` 选择性吸收治理与已裁定证据，实施提交为 `7886b8942a3403f13f52c64ef05ac4e1881dc088`、tree `bf4d9b7b0df7b8a8d18cbe0792e18b69ad5fcf80`；141 个差异路径全部在白名单，业务/迁移路径为 0。
+- 变更文件：选择性恢复 `.agents/**`、`.evidence/**`、根治理账本和 `docs/governance/**`；新增 `.agents/scripts/check-shared-root.mjs`、对应四测、ACI-0141 WorkItem/TaskRequest/审批/AgentOutput/自验证/交接；更新 `package.json` 将共享根守卫置于 `verify` 首门。未修改 `apps/**`、`services/**`、`packages/**` 或 migrations。
+- 实际执行的检查及结果：守卫语法 PASS；单元测试 4/4 PASS；live shared-root guard 为 `ACTIVE_LOCK_ONLY`；`validate:agent-governance`、`validate:work-items`、`validate:handoffs` 全部 PASS；白名单 141/141、越界 0、业务路径 0；定向 Prettier 与 `git diff --check` PASS；大文件 0；敏感模式仅命中历史省略占位符，无真实凭据。3 个恢复的历史完整性受控 JSON 有既有 Prettier 差异，已如实列入自验证且未无授权重排。
+- 数据归属/权限/审计/临床安全影响：纯治理维修，不读取或改变患者数据、Medplum/FHIR、ERPNext、权限、审计、临床规则、API、迁移或运行时；数据分类 `NO_PATIENT_DATA`。
+- 阻塞或剩余风险：尚缺非 `codex@host` 对 exact final candidate、salvage/tag/ZIP 哈希、选择性吸收范围和守卫的独立复核与 ValidationReport；尚缺所有者最终验收和控制分支切换授权。共享根暂留 local salvage/control-ledger 分支，不采用未验证候选。
+- 下一步明确动作：由 `cursor@host` 或其他非 `codex@host` 主体在 `C:\Temp\aci0141-shared-root-repair` 对最终 candidate 独立复核；PASS 后交项目所有者决定是否建立/切换 `governance/shared-root-control`。未经明确授权不得整体合入 salvage、merge delivery、push 或 deploy。
+- 建议技能：`handoff`；若守卫或校验失败，使用 `diagnosing-bugs` 且保持快照不动。
