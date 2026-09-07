@@ -35,6 +35,7 @@ export const authorizationActionIds = {
   CLINICAL_HISTORY_READ: "CLINICAL_HISTORY_READ",
   CLINICAL_SCRIBE_READ: "CLINICAL_SCRIBE_READ",
   CLINICAL_SCRIBE_CONTROL: "CLINICAL_SCRIBE_CONTROL",
+  PRESCRIPTION_SAFETY_EVALUATE: "PRESCRIPTION_SAFETY_EVALUATE",
   DRUG_CATALOG_READ: "DRUG_CATALOG_READ",
   INVENTORY_STATUS_READ: "INVENTORY_STATUS_READ",
   BILLING_SERVICE_ITEM_READ: "BILLING_SERVICE_ITEM_READ",
@@ -65,7 +66,8 @@ export const authorizationActionCatalog: Record<
       | "BILLING"
       | "CLINIC_PROFILE"
       | "CLINIC_STAFF_ROSTER"
-      | "CLINIC_WORKSPACE_CAPABILITY_SCOPE";
+      | "CLINIC_WORKSPACE_CAPABILITY_SCOPE"
+      | "PRESCRIPTION_SAFETY";
     allowedRoles: readonly ClinicRole[];
     requiredQualification: ClinicalQualificationType | null;
   }
@@ -187,6 +189,11 @@ export const authorizationActionCatalog: Record<
   },
   [authorizationActionIds.CLINICAL_SCRIBE_CONTROL]: {
     resourceKind: "ENCOUNTER",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
+  },
+  [authorizationActionIds.PRESCRIPTION_SAFETY_EVALUATE]: {
+    resourceKind: "PRESCRIPTION_SAFETY",
     allowedRoles: ["DOCTOR"],
     requiredQualification: "PHYSICIAN",
   },

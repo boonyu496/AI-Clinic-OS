@@ -30,5 +30,8 @@ describe("integration migration numbering", () => {
       ),
     ).toBe(false);
     expect(names).toContain("0014_create_drug_dose_profile.sql");
+    expect(names).toContain(
+      "0015_create_prescription_safety_evaluation_audit.sql",
+    );
   });
 });

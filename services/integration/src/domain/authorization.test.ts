@@ -50,6 +50,7 @@ describe("authorization action catalog", () => {
       "CLINICAL_HISTORY_READ",
       "CLINICAL_SCRIBE_READ",
       "CLINICAL_SCRIBE_CONTROL",
+      "PRESCRIPTION_SAFETY_EVALUATE",
       "DRUG_CATALOG_READ",
       "INVENTORY_STATUS_READ",
       "BILLING_SERVICE_ITEM_READ",
@@ -126,6 +127,11 @@ describe("authorization action catalog", () => {
         requiredQualification: "PHYSICIAN",
       });
     }
+    expect(authorizationActionCatalog.PRESCRIPTION_SAFETY_EVALUATE).toEqual({
+      resourceKind: "PRESCRIPTION_SAFETY",
+      allowedRoles: ["DOCTOR"],
+      requiredQualification: "PHYSICIAN",
+    });
     expect(authorizationActionCatalog.VITAL_SIGN_WRITE).toEqual({
       resourceKind: "OBSERVATION",
       allowedRoles: ["DOCTOR", "NURSE"],

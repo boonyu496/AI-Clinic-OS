@@ -26,6 +26,8 @@ import type { InventoryStatusReader } from "./ports/inventory-status-reader.js";
 import type { PatientConfirmationAuditRepository } from "./ports/patient-confirmation-audit-repository.js";
 import type { PatientConfirmationGate } from "./ports/patient-confirmation-gate.js";
 import type { PrincipalResolver } from "./ports/principal-resolver.js";
+import type { PrescriptionSafetyAuditRepository } from "./ports/prescription-safety-audit-repository.js";
+import type { SafetyRulePackProvider } from "./ports/safety-rule-pack-provider.js";
 import type { StaffRosterViewReader } from "./ports/staff-roster-view-reader.js";
 import type { WorkspaceAccessAuditRepository } from "./ports/workspace-access-audit-repository.js";
 import type { WorkspaceCapabilityScopeReader } from "./ports/workspace-capability-scope-reader.js";
@@ -40,6 +42,7 @@ import { registerDrugCatalogRoutes } from "./routes/drug-catalog.js";
 import { registerEncounterRoutes } from "./routes/encounters.js";
 import { registerInventoryStatusRoutes } from "./routes/inventory-status.js";
 import { registerPatientRoutes } from "./routes/patients.js";
+import { registerPrescriptionSafetyRoutes } from "./routes/prescription-safety.js";
 
 const SERVICE_NAME = "clinic-integration";
 const SERVICE_VERSION = "0.2.0";
@@ -64,6 +67,8 @@ export interface BuildAppOptions {
   aiDraftApplicationService?: AiDraftApplicationService;
   principalResolver?: PrincipalResolver;
   authorizationService?: AuthorizationService;
+  safetyRulePackProvider?: SafetyRulePackProvider;
+  prescriptionSafetyAuditRepository?: PrescriptionSafetyAuditRepository;
   patientConfirmationGate?: PatientConfirmationGate;
   patientConfirmationAuditRepository?: PatientConfirmationAuditRepository;
   encounterAccessAuditRepository?: EncounterAccessAuditRepository;
@@ -340,6 +345,21 @@ export function buildApp(options: BuildAppOptions = {}) {
   registerDrugCatalogRoutes(app, {
     ...(options.drugCatalogReader
       ? { drugCatalogReader: options.drugCatalogReader }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    authorizationService,
+  });
+  registerPrescriptionSafetyRoutes(app, {
+    ...(options.safetyRulePackProvider
+      ? { safetyRulePackProvider: options.safetyRulePackProvider }
+      : {}),
+    ...(options.prescriptionSafetyAuditRepository
+      ? {
+          prescriptionSafetyAuditRepository:
+            options.prescriptionSafetyAuditRepository,
+        }
       : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }

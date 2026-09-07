@@ -22,6 +22,7 @@
 | [ADR-008 补充 01](./ADR-008-ADDENDUM-01-CORRECTION-AND-CARE-RELATIONSHIP.md) | Correction / Care Relationship            | ADR-008、`docs/05-*`、`docs/09-*`、`docs/10-*`、ACI-0114                       | `Proposed — STOP_NO_WRITE`                         | 临床安全负责人 + 非 codex@vm/codex@host 独立复核                 |
 | [ADR-009](./ADR-009-CLINICAL-SCRIBE-CONSENT-AND-AUDIO-LIFECYCLE.md)          | Clinical Scribe Consent / Audio Lifecycle | `AGENTS.md`、`docs/05-*`、`docs/09-*`、`docs/10-*`、ACI-0117                   | `Accepted — development/test only; runtime locked` | 项目所有者；生产放行另需临床隐私负责人 + 非实施者独立复核        |
 | [ADR-010](./ADR-010-DRUG-DOSE-MODEL-AND-MIGRATION-REMAP.md)                  | Drug Dose Model / 0004–0005 Remap         | `AGENTS.md`、ADR-006、`docs/05-*`、ACI-0121                                    | `Accepted — ACI-0121 development/test scope only`  | 项目所有者（已通过 ACI-0121 实施指令）；候选仍需其他 AI 独立复审 |
+| [ADR-011](./ADR-011-DETERMINISTIC-SAFETY-ENGINE-AND-D04-RULE-LICENSE.md)     | Deterministic Safety Engine / D-04 Pack   | `AGENTS.md`、D-04、ADR-006、ADR-010、ACI-0122                                  | `Accepted — ACI-0122 development/test scope only`  | 项目所有者（已通过 ACI-0122 实施指令）；候选仍需其他 AI 独立复审 |
 
 ## Acceptance Protocol
 

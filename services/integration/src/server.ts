@@ -16,6 +16,8 @@ import {
   PostgresEncounterNoteRepository,
   PostgresSqlDatabase,
 } from "./database/encounter-note-repository.js";
+import { LocalSafetyRulePackProvider } from "./adapters/safety/local-safety-rule-pack-provider.js";
+import { PostgresPrescriptionSafetyAuditRepository } from "./database/prescription-safety-audit-repository.js";
 import { LocalDrugCatalogProvider } from "./database/local-drug-catalog-provider.js";
 import { LocalInventoryStatusProvider } from "./database/local-inventory-status-provider.js";
 import { PostgresEncounterAccessAuditRepository } from "./database/encounter-access-audit-repository.js";
@@ -69,6 +71,12 @@ const clinicalWriteIntentRepository = databaseDependencies
 const clinicalRecordAuditRepository = databaseDependencies
   ? new PostgresClinicalRecordAuditRepository(databaseDependencies.database)
   : undefined;
+
+const prescriptionSafetyAuditRepository = databaseDependencies
+  ? new PostgresPrescriptionSafetyAuditRepository(databaseDependencies.database)
+  : undefined;
+
+const safetyRulePackProvider = new LocalSafetyRulePackProvider();
 
 const constructionNoteDependencies =
   environment.DEVELOPMENT_CLINICAL_WRITES &&
@@ -177,6 +185,10 @@ const app = buildApp({
   ...(encounterAccessAuditRepository ? { encounterAccessAuditRepository } : {}),
   ...(clinicalAccessAuditRepository ? { clinicalAccessAuditRepository } : {}),
   ...(clinicalRecordAuditRepository ? { clinicalRecordAuditRepository } : {}),
+  ...(prescriptionSafetyAuditRepository
+    ? { prescriptionSafetyAuditRepository }
+    : {}),
+  safetyRulePackProvider,
   clinicalAuditOperationKey:
     process.env.CLINICAL_AUDIT_OPERATION_KEY ||
     "managed-clinical-audit-operation-key",
