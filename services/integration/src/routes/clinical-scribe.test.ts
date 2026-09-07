@@ -1,7 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 import { InMemoryClinicalScribeRepository } from "../adapters/construction/in-memory-clinical-scribe-repository.js";
+import { InMemoryClinicalScribeTranscriptRepository } from "../adapters/construction/in-memory-clinical-scribe-transcript-repository.js";
 import { InMemoryEncryptedClinicalScribeStorage } from "../adapters/construction/in-memory-encrypted-clinical-scribe-storage.js";
 import { FixedClinicalScribeConsentMaterialProvider } from "../adapters/construction/fixed-clinical-scribe-consent-material.js";
+import { SyntheticFakeAsrBatchTranscriptionProvider } from "../adapters/asr/synthetic-fake-asr-batch-transcription-provider.js";
+import { SyntheticFakeScribeNoteDraftGenerator } from "../adapters/scribe/synthetic-fake-scribe-note-draft-generator.js";
 import { buildApp } from "../app.js";
 import {
   consentMaterialContentHash,
@@ -67,6 +70,11 @@ function appWith(options?: {
   consentMaterial?: ApprovedConsentMaterial;
   repository?: InMemoryClinicalScribeRepository;
   storage?: InMemoryEncryptedClinicalScribeStorage;
+  transcripts?: InMemoryClinicalScribeTranscriptRepository;
+  asr?: ConstructorParameters<
+    typeof SyntheticFakeAsrBatchTranscriptionProvider
+  >[0];
+  generator?: SyntheticFakeScribeNoteDraftGenerator;
 }) {
   return buildApp({
     clinicalGateway: gateway(),
@@ -79,6 +87,18 @@ function appWith(options?: {
       new FixedClinicalScribeConsentMaterialProvider(options?.consentMaterial),
     clinicalScribeAudioStorage:
       options?.storage ?? new InMemoryEncryptedClinicalScribeStorage(),
+    ...(options?.transcripts
+      ? { clinicalScribeTranscriptRepository: options.transcripts }
+      : {}),
+    ...(options?.asr
+      ? {
+          asrBatchTranscriptionProvider:
+            new SyntheticFakeAsrBatchTranscriptionProvider(options.asr),
+        }
+      : {}),
+    ...(options?.generator
+      ? { scribeNoteDraftGenerator: options.generator }
+      : {}),
   });
 }
 
@@ -270,6 +290,118 @@ describe("ACI-0117 clinical scribe routes", () => {
 
     expect(response.statusCode).toBe(503);
     expect(storage.containerCount()).toBe(0);
+    await app.close();
+  });
+});
+
+const asrResult = {
+  provider: "SYNTHETIC_TEST_ONLY",
+  model: "synthetic-contract-fixture",
+  modelVersion: "1",
+  language: "zh-CN",
+  segments: [
+    {
+      startMs: 0,
+      endMs: 1_500,
+      text: "患者陈述合成测试内容。",
+      confidence: 0.96,
+      uncertainty: "NONE" as const,
+    },
+    {
+      startMs: 1_500,
+      endMs: 4_000,
+      text: "药名听辨不确定，需人工核对。",
+      confidence: 0.42,
+      uncertainty: "LOW_CONFIDENCE" as const,
+    },
+  ],
+};
+
+async function startAndStop(app: ReturnType<typeof buildApp>) {
+  const started = await app.inject({
+    method: "POST",
+    url: "/v1/encounters/encounter-1/clinical-scribe/sessions",
+    headers,
+    payload: {
+      consent: {
+        materialVersion: material.version,
+        materialContentSha256: material.contentSha256,
+        subject: "PATIENT",
+        method: "VERBAL",
+        confirmedAt: new Date().toISOString(),
+        explicitlyConfirmed: true,
+      },
+    },
+  });
+  const session = started.json().data.session;
+  await app.inject({
+    method: "POST",
+    url: `/v1/encounters/encounter-1/clinical-scribe/sessions/${session.id}/actions`,
+    headers: { ...headers, "idempotency-key": "scribe-stop-1" },
+    payload: { action: "STOP", expectedVersion: session.version },
+  });
+  return session.id as string;
+}
+
+describe("ACI-0119 transcript and working-layer draft routes", () => {
+  it("fails closed to MANUAL_WORKFLOW when runtime ASR is locked", async () => {
+    const transcripts = new InMemoryClinicalScribeTranscriptRepository();
+    const app = appWith({ consentMaterial: material, transcripts });
+    const sessionId = await startAndStop(app);
+    const response = await app.inject({
+      method: "POST",
+      url: `/v1/encounters/encounter-1/clinical-scribe/sessions/${sessionId}/transcript`,
+      headers: { ...headers, "idempotency-key": "transcribe-1" },
+      payload: { durationMs: 4_000, contentType: "audio/wav" },
+    });
+
+    expect(response.statusCode).toBe(503);
+    expect(response.json()).toMatchObject({
+      error: { code: "ASR_UNAVAILABLE" },
+    });
+    expect(JSON.stringify(response.json())).not.toContain("患者陈述");
+    await app.close();
+  });
+
+  it("labels a speaker and generates a DRAFT_AI_GENERATED note without confirming it", async () => {
+    const transcripts = new InMemoryClinicalScribeTranscriptRepository();
+    const app = appWith({
+      consentMaterial: material,
+      transcripts,
+      asr: asrResult,
+      generator: new SyntheticFakeScribeNoteDraftGenerator(),
+    });
+    const sessionId = await startAndStop(app);
+    const ingested = await app.inject({
+      method: "POST",
+      url: `/v1/encounters/encounter-1/clinical-scribe/sessions/${sessionId}/transcript`,
+      headers: { ...headers, "idempotency-key": "transcribe-1" },
+      payload: { durationMs: 4_000, contentType: "audio/wav" },
+    });
+    const spanId = ingested.json().data.transcript.spans[0].id;
+    const labeled = await app.inject({
+      method: "POST",
+      url: `/v1/encounters/encounter-1/clinical-scribe/sessions/${sessionId}/transcript/spans/${spanId}/speaker`,
+      headers,
+      payload: { speaker: "PATIENT", expectedVersion: 1 },
+    });
+    const draft = await app.inject({
+      method: "POST",
+      url: `/v1/encounters/encounter-1/clinical-scribe/sessions/${sessionId}/note-draft`,
+      headers: { ...headers, "idempotency-key": "scribe-draft-1" },
+      payload: {},
+    });
+
+    expect(ingested.statusCode).toBe(200);
+    expect(ingested.json().data.transcript.spans[0].speaker).toBe("UNKNOWN");
+    expect(labeled.json().data.transcript.spans[0].speaker).toBe("PATIENT");
+    expect(draft.statusCode).toBe(200);
+    expect(draft.json().data.noteDraft).toMatchObject({
+      formalState: "DRAFT_AI_GENERATED",
+      draftOnly: true,
+    });
+    expect(JSON.stringify(draft.json())).not.toContain("CLINICIAN_CONFIRMED");
+    expect(JSON.stringify(ingested.json())).not.toContain("patient-1");
     await app.close();
   });
 });

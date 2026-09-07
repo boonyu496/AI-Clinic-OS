@@ -11,8 +11,12 @@ import { ClinicalScribePanel } from "./AppClinicalScribePanel";
 const api = vi.hoisted(() => ({
   getClinicalScribeCapability: vi.fn(),
   getClinicalScribeSession: vi.fn(),
+  getClinicalScribeTranscript: vi.fn(),
   startClinicalScribeSession: vi.fn(),
   transitionClinicalScribeSession: vi.fn(),
+  transcribeClinicalScribeSession: vi.fn(),
+  labelClinicalScribeSpeaker: vi.fn(),
+  generateClinicalScribeNoteDraft: vi.fn(),
 }));
 
 vi.mock("./api/clinic-api", () => api);
@@ -44,6 +48,7 @@ const session = {
 
 beforeEach(() => {
   api.getClinicalScribeSession.mockResolvedValue(null);
+  api.getClinicalScribeTranscript.mockResolvedValue(null);
 });
 
 afterEach(() => {
@@ -134,5 +139,28 @@ describe("ClinicalScribePanel", () => {
       ),
     );
     expect(await screen.findByText("● 已暂停")).toBeInTheDocument();
+  });
+
+  it("keeps manual charting available when transcription is locked", async () => {
+    api.getClinicalScribeCapability.mockResolvedValue({
+      state: "READY",
+      material,
+    });
+    api.getClinicalScribeSession.mockResolvedValue({
+      ...session,
+      status: "STOPPED",
+    });
+    api.transcribeClinicalScribeSession.mockRejectedValue(
+      new Error("批量转写不可用，请继续手工记录。"),
+    );
+    render(<ClinicalScribePanel encounterId="encounter-1" />);
+
+    fireEvent.click(await screen.findByRole("button", { name: "生成转写" }));
+
+    expect(
+      await screen.findByText(
+        /批量转写不可用，请继续手工记录。 请继续手工病历。/,
+      ),
+    ).toBeInTheDocument();
   });
 });

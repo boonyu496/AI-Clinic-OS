@@ -16,6 +16,9 @@ import type { ClinicalWriteIntentRepository } from "./ports/clinical-write-inten
 import type { ClinicalScribeAudioStorage } from "./ports/clinical-scribe-audio-storage.js";
 import type { ClinicalScribeConsentMaterialProvider } from "./ports/clinical-scribe-consent-material.js";
 import type { ClinicalScribeRepository } from "./ports/clinical-scribe-repository.js";
+import type { ClinicalScribeTranscriptRepository } from "./ports/clinical-scribe-transcript-repository.js";
+import type { AsrBatchTranscriptionProvider } from "./ports/asr-batch-transcription-provider.js";
+import type { ScribeNoteDraftGenerator } from "./ports/scribe-note-draft-generator.js";
 import type { DrugCatalogReader } from "./ports/drug-catalog-reader.js";
 import type { EncounterAccessAuditRepository } from "./ports/encounter-access-audit-repository.js";
 import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
@@ -53,6 +56,9 @@ export interface BuildAppOptions {
   clinicalScribeRepository?: ClinicalScribeRepository;
   clinicalScribeConsentMaterialProvider?: ClinicalScribeConsentMaterialProvider;
   clinicalScribeAudioStorage?: ClinicalScribeAudioStorage;
+  clinicalScribeTranscriptRepository?: ClinicalScribeTranscriptRepository;
+  asrBatchTranscriptionProvider?: AsrBatchTranscriptionProvider;
+  scribeNoteDraftGenerator?: ScribeNoteDraftGenerator;
   encounterNoteRepository?: EncounterNoteRepository;
   aiDraftRepository?: AiDraftRepository;
   aiDraftApplicationService?: AiDraftApplicationService;
@@ -293,6 +299,20 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     ...(options.clinicalScribeAudioStorage
       ? { clinicalScribeAudioStorage: options.clinicalScribeAudioStorage }
+      : {}),
+    ...(options.clinicalScribeTranscriptRepository
+      ? {
+          clinicalScribeTranscriptRepository:
+            options.clinicalScribeTranscriptRepository,
+        }
+      : {}),
+    ...(options.asrBatchTranscriptionProvider
+      ? {
+          asrBatchTranscriptionProvider: options.asrBatchTranscriptionProvider,
+        }
+      : {}),
+    ...(options.scribeNoteDraftGenerator
+      ? { scribeNoteDraftGenerator: options.scribeNoteDraftGenerator }
       : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }

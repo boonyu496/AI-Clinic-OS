@@ -107,6 +107,46 @@ export interface ClinicalScribeSession {
   };
 }
 
+export type ClinicalScribeSpeaker = "DOCTOR" | "PATIENT" | "UNKNOWN";
+
+export interface ClinicalScribeTranscriptSpan {
+  id: string;
+  startMs: number;
+  endMs: number;
+  originalText: string;
+  revisedText: string;
+  speaker: ClinicalScribeSpeaker;
+  speakerLabeledByClinician: boolean;
+  asrConfidence: number;
+  uncertainty: "NONE" | "LOW_CONFIDENCE" | "UNRECOGNIZED" | "AMBIGUOUS";
+  reviewStatus: "UNREVIEWED" | "LABELED" | "REVISED";
+}
+
+export interface ClinicalScribeTranscript {
+  id: string;
+  sessionId: string;
+  encounterId: string;
+  version: number;
+  language: string;
+  spans: ClinicalScribeTranscriptSpan[];
+}
+
+export interface ClinicalScribeNoteDraft {
+  id: string;
+  sessionId: string;
+  encounterId: string;
+  formalState: "DRAFT_AI_GENERATED";
+  draftOnly: true;
+  fields: Array<{
+    field: string;
+    text: string;
+    sourceSpanIds: string[];
+    uncertaintyPreserved: boolean;
+  }>;
+  version: number;
+  createdAt: string;
+}
+
 export type ClinicalScribeAction =
   "PAUSE" | "RESUME" | "STOP" | "WITHDRAW_CONSENT";
 
@@ -485,6 +525,84 @@ export async function transitionClinicalScribeSession(input: {
     },
   );
   return response.data.session;
+}
+
+export async function getClinicalScribeTranscript(
+  encounterId: string,
+  sessionId: string,
+): Promise<ClinicalScribeTranscript | null> {
+  const response = await apiRequest<{
+    data: { transcript: ClinicalScribeTranscript | null };
+  }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/clinical-scribe/sessions/${encodeURIComponent(sessionId)}/transcript`,
+  );
+  return response.data.transcript;
+}
+
+export async function transcribeClinicalScribeSession(input: {
+  encounterId: string;
+  sessionId: string;
+  idempotencyKey: string;
+  durationMs: number;
+  contentType: string;
+}): Promise<ClinicalScribeTranscript> {
+  const response = await apiRequest<{
+    data: { transcript: ClinicalScribeTranscript; replayed: boolean };
+  }>(
+    `/v1/encounters/${encodeURIComponent(input.encounterId)}/clinical-scribe/sessions/${encodeURIComponent(input.sessionId)}/transcript`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": input.idempotencyKey,
+      },
+      body: JSON.stringify({
+        durationMs: input.durationMs,
+        contentType: input.contentType,
+      }),
+    },
+  );
+  return response.data.transcript;
+}
+
+export async function labelClinicalScribeSpeaker(input: {
+  encounterId: string;
+  sessionId: string;
+  spanId: string;
+  speaker: ClinicalScribeSpeaker;
+  expectedVersion: number;
+}): Promise<ClinicalScribeTranscript> {
+  const response = await apiRequest<{
+    data: { transcript: ClinicalScribeTranscript };
+  }>(
+    `/v1/encounters/${encodeURIComponent(input.encounterId)}/clinical-scribe/sessions/${encodeURIComponent(input.sessionId)}/transcript/spans/${encodeURIComponent(input.spanId)}/speaker`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        speaker: input.speaker,
+        expectedVersion: input.expectedVersion,
+      }),
+    },
+  );
+  return response.data.transcript;
+}
+
+export async function generateClinicalScribeNoteDraft(input: {
+  encounterId: string;
+  sessionId: string;
+  idempotencyKey: string;
+}): Promise<ClinicalScribeNoteDraft> {
+  const response = await apiRequest<{
+    data: { noteDraft: ClinicalScribeNoteDraft; replayed: boolean };
+  }>(
+    `/v1/encounters/${encodeURIComponent(input.encounterId)}/clinical-scribe/sessions/${encodeURIComponent(input.sessionId)}/note-draft`,
+    {
+      method: "POST",
+      headers: { "Idempotency-Key": input.idempotencyKey },
+    },
+  );
+  return response.data.noteDraft;
 }
 
 interface RawCoded {

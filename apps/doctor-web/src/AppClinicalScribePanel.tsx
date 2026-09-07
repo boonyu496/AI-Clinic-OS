@@ -1,13 +1,20 @@
 import { Button } from "@ai-clinic/ui";
 import { useEffect, useRef, useState } from "react";
 import {
+  generateClinicalScribeNoteDraft,
   getClinicalScribeCapability,
   getClinicalScribeSession,
+  getClinicalScribeTranscript,
+  labelClinicalScribeSpeaker,
   startClinicalScribeSession,
+  transcribeClinicalScribeSession,
   transitionClinicalScribeSession,
   type ClinicalScribeAction,
   type ClinicalScribeCapability,
+  type ClinicalScribeNoteDraft,
   type ClinicalScribeSession,
+  type ClinicalScribeSpeaker,
+  type ClinicalScribeTranscript,
 } from "./api/clinic-api";
 
 function requestKey(prefix: string): string {
@@ -33,6 +40,12 @@ function errorText(error: unknown): string {
 export function ClinicalScribePanel({ encounterId }: { encounterId: string }) {
   const [capability, setCapability] = useState<ClinicalScribeCapability>();
   const [session, setSession] = useState<ClinicalScribeSession | null>(null);
+  const [transcript, setTranscript] = useState<ClinicalScribeTranscript | null>(
+    null,
+  );
+  const [noteDraft, setNoteDraft] = useState<ClinicalScribeNoteDraft | null>(
+    null,
+  );
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
   const [error, setError] = useState<string>();
   const [confirmed, setConfirmed] = useState(false);
@@ -48,6 +61,8 @@ export function ClinicalScribePanel({ encounterId }: { encounterId: string }) {
     let active = true;
     setCapability(undefined);
     setSession(null);
+    setTranscript(null);
+    setNoteDraft(null);
     setState("loading");
     setError(undefined);
     setConfirmed(false);
@@ -60,9 +75,21 @@ export function ClinicalScribePanel({ encounterId }: { encounterId: string }) {
           nextCapability.state === "READY"
             ? await getClinicalScribeSession(encounterId)
             : null;
+        let nextTranscript: ClinicalScribeTranscript | null = null;
+        if (nextSession?.status === "STOPPED") {
+          try {
+            nextTranscript = await getClinicalScribeTranscript(
+              encounterId,
+              nextSession.id,
+            );
+          } catch {
+            nextTranscript = null;
+          }
+        }
         if (!active) return;
         setCapability(nextCapability);
         setSession(nextSession);
+        setTranscript(nextTranscript);
         setState("ready");
       })
       .catch((requestError) => {
@@ -122,8 +149,78 @@ export function ClinicalScribePanel({ encounterId }: { encounterId: string }) {
       });
       actionRequestKeys.current.delete(logicalAction);
       setSession(next);
+      if (next.status === "STOPPED") {
+        try {
+          setTranscript(
+            await getClinicalScribeTranscript(encounterId, next.id),
+          );
+        } catch {
+          setTranscript(null);
+        }
+      }
     } catch (requestError) {
       setError(errorText(requestError));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function transcribe(): Promise<void> {
+    if (!session || session.status !== "STOPPED") return;
+    setBusy(true);
+    setError(undefined);
+    try {
+      const next = await transcribeClinicalScribeSession({
+        encounterId,
+        sessionId: session.id,
+        idempotencyKey: requestKey("clinical-scribe-transcribe"),
+        durationMs: 1_000,
+        contentType: "audio/wav",
+      });
+      setTranscript(next);
+    } catch (requestError) {
+      setError(`${errorText(requestError)} 请继续手工病历。`);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function labelSpeaker(
+    spanId: string,
+    speaker: ClinicalScribeSpeaker,
+  ): Promise<void> {
+    if (!session || !transcript) return;
+    setBusy(true);
+    setError(undefined);
+    try {
+      const next = await labelClinicalScribeSpeaker({
+        encounterId,
+        sessionId: session.id,
+        spanId,
+        speaker,
+        expectedVersion: transcript.version,
+      });
+      setTranscript(next);
+    } catch (requestError) {
+      setError(errorText(requestError));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function generateDraft(): Promise<void> {
+    if (!session) return;
+    setBusy(true);
+    setError(undefined);
+    try {
+      const next = await generateClinicalScribeNoteDraft({
+        encounterId,
+        sessionId: session.id,
+        idempotencyKey: requestKey("clinical-scribe-note-draft"),
+      });
+      setNoteDraft(next);
+    } catch (requestError) {
+      setError(`${errorText(requestError)} 请继续手工病历。`);
     } finally {
       setBusy(false);
     }
@@ -280,6 +377,68 @@ export function ClinicalScribePanel({ encounterId }: { encounterId: string }) {
               </Button>
             )}
           </div>
+          {session.status === "STOPPED" && !transcript && (
+            <Button
+              disabled={busy}
+              onClick={() => void transcribe()}
+              type="button"
+              variant="secondary"
+            >
+              生成转写
+            </Button>
+          )}
+          {transcript && (
+            <div className="scribe-transcript">
+              <h3>转写原文</h3>
+              <p>说话人需医生手工标注。不确定时保持未知，不猜测。</p>
+              <ul>
+                {transcript.spans.map((span) => (
+                  <li key={span.id}>
+                    <p>{span.revisedText}</p>
+                    {span.uncertainty !== "NONE" && (
+                      <p>低置信度或不确定，需人工核对。</p>
+                    )}
+                    <label>
+                      说话人
+                      <select
+                        aria-label={`说话人 ${span.id}`}
+                        disabled={busy}
+                        onChange={(event) =>
+                          void labelSpeaker(
+                            span.id,
+                            event.target.value as ClinicalScribeSpeaker,
+                          )
+                        }
+                        value={span.speaker}
+                      >
+                        <option value="UNKNOWN">未知</option>
+                        <option value="DOCTOR">医生</option>
+                        <option value="PATIENT">患者</option>
+                      </select>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+              <Button
+                disabled={busy}
+                onClick={() => void generateDraft()}
+                type="button"
+                variant="secondary"
+              >
+                生成病历草稿
+              </Button>
+            </div>
+          )}
+          {noteDraft && (
+            <div className="scribe-note-draft">
+              <p role="status">AI 工作层草稿：DRAFT_AI_GENERATED，尚未确认。</p>
+              {noteDraft.fields.map((field) => (
+                <p key={field.field}>
+                  {field.field}：{field.text}
+                </p>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </section>

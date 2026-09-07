@@ -52,7 +52,7 @@ SOLO 模式允许 DOCTOR 完成全部 P0 日常操作；这不意味着医生确
 
 ## ACI-0117 问诊录音权限
 
-- `CLINICAL_SCRIBE_READ` 与 `CLINICAL_SCRIBE_CONTROL` 均要求同范围 `DOCTOR + PHYSICIAN + active membership`。当前不向 NURSE、单独 CLINIC_ADMIN、AI 或患者端开放。
+- `CLINICAL_SCRIBE_READ` 与 `CLINICAL_SCRIBE_CONTROL` 均要求同范围 `DOCTOR + PHYSICIAN + active membership`。转写读取走 READ；说话人标注、修订、转写生成与 working-layer 草稿生成走 CONTROL。当前不向 NURSE、单独 CLINIC_ADMIN、AI 或患者端开放。
 - Encounter 必须由服务端临床 gateway 在 tenant/clinic scope 内读取，Patient 由 Encounter 派生。跨范围、无资格、无 membership 或调用方自报身份均不能授权。
 - 获得权限不等于获得同意：每次启动还必须验证当前 `APPROVED` consent material 的 version/hash 与主动确认。暂停、停止、撤回和手工病历能力不得被 feature flag 绕过。
 

@@ -57,7 +57,16 @@
 - Provider 无关结果固定为 provider/model/version、语言及有序片段；每段保留毫秒时间戳、原文、`0..1` 置信度和显式 uncertainty（`NONE`、`LOW_CONFIDENCE`、`UNRECOGNIZED`、`AMBIGUOUS`）。供应商特有字段不得越过 seam。
 - 验证 adapter 将输入和 Provider 结果视为不可信数据；空白文本、非法/越界置信度、负数/反向/重叠/乱序/超出音频时长的时间戳或非法 uncertainty 均返回 `ASR_INVALID_RESPONSE`，不得自动补全。
 - 稳定失败只暴露 `ASR_UNAVAILABLE`、`ASR_TIMEOUT`、`ASR_INVALID_RESPONSE` 或 `ASR_REJECTED`，统一要求调用方继续 `MANUAL_WORKFLOW`，不得回显 Provider 原始错误或敏感内容。
-- 当前生产默认仅有 `RuntimeLockedAsrBatchTranscriptionProvider`，始终 fail-closed 且不发起网络调用；`SyntheticFakeAsrBatchTranscriptionProvider` 仅用于合成契约测试。D-03 Provider/本地方案、处理地点/协议和隐私删除审查通过前，不存在真实 Provider adapter、运行时 ASR、公开路由或生产能力。
+- 当前生产默认仅有 `RuntimeLockedAsrBatchTranscriptionProvider`，始终 fail-closed 且不发起网络调用；`SyntheticFakeAsrBatchTranscriptionProvider` 仅用于合成契约测试。D-03 Provider/本地方案、处理地点/协议和隐私删除审查通过前，不存在真实 Provider adapter 或生产能力。
+
+## ACI-0119 手工说话人标注、修订与 working-layer 病历草稿
+
+- `POST /v1/encounters/:encounterId/clinical-scribe/sessions/:sessionId/transcript`：仅已停止会话可调用批量转写 seam。运行时默认 ASR 仍为 locked，失败返回 `ASR_UNAVAILABLE` 并要求继续手工病历。
+- `GET .../transcript`：返回当前转写最小 DTO；默认 speaker 为 `UNKNOWN`，不猜测医生或患者。
+- `POST .../transcript/spans/:spanId/speaker`：仅授权医生手工标注 `DOCTOR`、`PATIENT` 或 `UNKNOWN`。
+- `POST .../transcript/spans/:spanId/revision`：修订 `revisedText`，保留 `originalText`、时间戳、ASR 置信度和 uncertainty。
+- `POST/GET .../note-draft`：生成或读取 AI working layer 草稿，`formalState` 固定为 `DRAFT_AI_GENERATED`；通用保存不得转为正式病历。运行时默认生成器 locked，失败保持 `MANUAL_WORKFLOW`。
+- 公开 DTO 不返回 Patient、对象存储引用、音频、密钥或审计正文。`SyntheticFakeScribeNoteDraftGenerator` 仅用于合成测试。
 
 ## 同步状态
 
