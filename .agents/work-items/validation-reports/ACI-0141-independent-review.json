@@ -1,0 +1,165 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-014101",
+  "work_item_id": "ACI-0141",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "codex/aci-0141-shared-root-governance@c8c82befc91292c48e5e8b5fbe7ff470574bc02f reviewed in C:/Temp/aci0141-shared-root-repair (tree 93349b830239f99654eec6a96e39e5cdead399d0, core implementation 7886b8942a3403f13f52c64ef05ac4e1881dc088 tree bf4d9b7b0df7b8a8d18cbe0792e18b69ad5fcf80, parent 65f707a89388a2a7befee52eb69dc8322e484236)",
+  "commands": [
+    "git log -1 --stat 65f707a89388a2a7befee52eb69dc8322e484236 c8c82befc91292c48e5e8b5fbe7ff470574bc02f (143 files, +14061/-78, 0 apps/services/packages, 0 migrations)",
+    "git merge-base --is-ancestor 65f707a89388a2a7befee52eb69dc8322e484236 c8c82befc91292c48e5e8b5fbe7ff470574bc02f",
+    "git diff --check 65f707a89388a2a7befee52eb69dc8322e484236 c8c82befc91292c48e5e8b5fbe7ff470574bc02f",
+    "git rev-parse archive/shared-root-pre-aci0141-20260907 (points to 6d4fad43d6647967ecccc3abdbf2c8326387ee9c, MATCH)",
+    "SHA256 readback of C:/Temp/ai-clinic-shared-root-snapshot-20260907-1100.zip (994a62f5fc652fe6ac3ad9b51bf03ad28eeb5ce95d24c948c061c8cb930a3d42, MATCH)",
+    "SHA256 readback of AgentOutput artifacts and evidence items (6/6 MATCH)",
+    "node .agents/scripts/check-shared-root.test.mjs (4/4 tests passed)",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "corepack pnpm -r --if-present run typecheck",
+    "corepack pnpm exec eslint .",
+    "corepack pnpm exec prettier --check (ACI-0141 candidate files all PASS)",
+    "corepack pnpm -r --if-present run test (integration 361 passed / 2 skipped; doctor-web 19 passed, PASS)",
+    "corepack pnpm -r --if-present run build",
+    "sensitive pattern scan on c8c82be diff (0 violations)"
+  ],
+  "results": [
+    {
+      "command": "git rev-parse archive/shared-root-pre-aci0141-20260907 (6d4fad43d6647967ecccc3abdbf2c8326387ee9c, MATCH)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0141-self-validation.md",
+        "integrity_sha256": "7e206419f7460a6187c028a5526d13e4aff78e42d851cde12b1310afe0d39d83"
+      }
+    },
+    {
+      "command": "SHA256 readback of ZIP snapshot C:/Temp/ai-clinic-shared-root-snapshot-20260907-1100.zip (994a62f5fc652fe6ac3ad9b51bf03ad28eeb5ce95d24c948c061c8cb930a3d42, MATCH)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0141-self-validation.md",
+        "integrity_sha256": "7e206419f7460a6187c028a5526d13e4aff78e42d851cde12b1310afe0d39d83"
+      }
+    },
+    {
+      "command": "SHA256 readback of AgentOutput artifacts and evidence items (6/6 MATCH)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0141.json",
+        "integrity_sha256": "d1f2cba8f2202975b938ebd15b22db1dd0e9eaf237a22fcf1e33bf641198cff5"
+      }
+    },
+    {
+      "command": "Selective absorption whitelist verification (143/143 files within .agents/**, .evidence/**, governance docs, control ledgers; 0 in apps/services/packages, 0 in migrations)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://docs/governance/MULTI-AI-COLLABORATION-PROTOCOL.md",
+        "integrity_sha256": "21ea80996f7e3e32d3f1b87f21a06d572e1e624eabbde21e748301b9cddb495c"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-shared-root.test.mjs (4 tests passed, 0 fail)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/scripts/check-shared-root.test.mjs",
+        "integrity_sha256": "c7ce5014d2419094317144c154d5dbe8fb2abc51777f99b4cd9f35ecca09b116"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-shared-root.mjs (fail-closed guard accurately detects uncommitted root work)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/scripts/check-shared-root.mjs",
+        "integrity_sha256": "1f591ede1a50cee273441fb2a766780e320927fe607dbb540ff4ee7e63defff1"
+      }
+    },
+    {
+      "command": "Governance suite: check-governance.mjs, check-work-items.mjs, check-handoffs.mjs (all PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0141.json",
+        "integrity_sha256": "ca04da11358d1ee1321408ee036abb7bb786554d7afbe98346fce92446a43424"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (packages/ui, services/integration, apps/doctor-web all Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0141-self-validation.md",
+        "integrity_sha256": "7e206419f7460a6187c028a5526d13e4aff78e42d851cde12b1310afe0d39d83"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint . (exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0141-self-validation.md",
+        "integrity_sha256": "7e206419f7460a6187c028a5526d13e4aff78e42d851cde12b1310afe0d39d83"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run test (integration 51 passed / 3 skipped files, 361 passed / 2 skipped tests; doctor-web 2 passed files / 19 passed tests, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0141-self-validation.md",
+        "integrity_sha256": "7e206419f7460a6187c028a5526d13e4aff78e42d851cde12b1310afe0d39d83"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0141-self-validation.md",
+        "integrity_sha256": "7e206419f7460a6187c028a5526d13e4aff78e42d851cde12b1310afe0d39d83"
+      }
+    },
+    {
+      "command": "git diff --check 65f707a c8c82be (no whitespace or conflict-marker errors, exit 0); sensitive pattern scan (0 violations)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0141.json",
+        "integrity_sha256": "ca04da11358d1ee1321408ee036abb7bb786554d7afbe98346fce92446a43424"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 codex@host；本轮独立复核主体为 antigravity@host（未参与实施）；审批主体为 project_owner@ai-clinic-os。实施者与复核者均严禁自做最终验收。",
+    "双重回退保护：原 172 路径已完整归档至 local salvage commit 6d4fad43d6647967ecccc3abdbf2c8326387ee9c 与只读 tag archive/shared-root-pre-aci0141-20260907，以及独立字节 ZIP C:/Temp/ai-clinic-shared-root-snapshot-20260907-1100.zip（SHA256 994a62f5fc652fe6ac3ad9b51bf03ad28eeb5ce95d24c948c061c8cb930a3d42），具备确定性可逆性。",
+    "白名单吸收：维修候选基于 delivery@65f707a，仅选择性吸收 .agents/**、.evidence/**、文档与治理账本，143 个差异路径全部在治理白名单内；应用代码（apps/、services/、packages/）和数据库迁移（migrations/）变更均为 0。",
+    "自动守卫机制：新增 .agents/scripts/check-shared-root.mjs 守卫脚本与单元测试 check-shared-root.test.mjs（4/4 PASS），严格阻断非 ACTIVE 状态或越界文件的共享根写入，倒逼隔离 worktree 开发模式。",
+    "多 AI 协作规范：docs/governance/MULTI-AI-COLLABORATION-PROTOCOL.md 与 AGENTS.md 已同步更新共享根控制树与离岗 clean 要求。",
+    "质量门禁：全仓 typecheck、ESLint、Prettier（候选文件）、全量测试（361 integration + 19 doctor-web）、生产构建与治理三检全部 PASS。"
+  ],
+  "unverified_items": [
+    "本报告仅作为独立验证证据，不构成切换共享根至控制分支、合入 delivery/dlv00-clean-baseline、远程 push、部署或生产使用的授权。最终验收须由项目所有者批准。",
+    "3 个恢复的历史完整性受控 JSON（work-item.example.json 等）仍保留历史格式；按规则未对其执行无授权格式化重排。",
+    "本报告 integrity_sha256 由复核主体按排除 integrity_sha256 后 JSON.stringify(obj, null, 2) 的 SHA256 计算。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0141.json",
+      "integrity_sha256": "d1f2cba8f2202975b938ebd15b22db1dd0e9eaf237a22fcf1e33bf641198cff5"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0141.json",
+      "integrity_sha256": "ca04da11358d1ee1321408ee036abb7bb786554d7afbe98346fce92446a43424"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0141-owner-shared-root-repair-authorization.json",
+      "integrity_sha256": "616441f1d860736f801bfb202e4016bbc04340bc0a99e6f0c031125fc05ad5ce"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0141-self-validation.md",
+      "integrity_sha256": "7e206419f7460a6187c028a5526d13e4aff78e42d851cde12b1310afe0d39d83"
+    }
+  ],
+  "integrity_sha256": "64bdac78cbcda68c8fa2cf7c02b285f29ae18b3a5582afe3d8b7749f16d7e706"
+}
