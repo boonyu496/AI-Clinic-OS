@@ -55,6 +55,7 @@ describe("authorization action catalog", () => {
       "PRESCRIPTION_DRAFT_WRITE",
       "PRESCRIPTION_DRAFT_DECLINE",
       "FORMAL_PRESCRIPTION_SIGN",
+      "FORMAL_PRESCRIPTION_PRINT",
       "DRUG_CATALOG_READ",
       "INVENTORY_STATUS_READ",
       "BILLING_SERVICE_ITEM_READ",
@@ -145,6 +146,11 @@ describe("authorization action catalog", () => {
       resourceKind: "PRESCRIPTION",
       allowedRoles: ["DOCTOR"],
       requiredQualification: "PHYSICIAN",
+    });
+    expect(authorizationActionCatalog.FORMAL_PRESCRIPTION_PRINT).toEqual({
+      resourceKind: "PRESCRIPTION",
+      allowedRoles: ["DOCTOR", "NURSE"],
+      requiredQualification: null,
     });
     expect(authorizationActionCatalog.VITAL_SIGN_WRITE).toEqual({
       resourceKind: "OBSERVATION",
@@ -242,6 +248,38 @@ describe("evaluateAuthorization", () => {
       outcome: "DENY",
       reason: "CLINICAL_QUALIFICATION_REQUIRED",
     });
+  });
+
+  it("allows a doctor or nurse to print a signed prescription and denies clinic admin", () => {
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal(),
+        action: "FORMAL_PRESCRIPTION_PRINT",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({
+          roleAssignments: [{ role: "NURSE", ...scope, active: true }],
+          clinicalQualifications: [
+            { type: "REGISTERED_NURSE", ...scope, active: true },
+          ],
+        }),
+        action: "FORMAL_PRESCRIPTION_PRINT",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({
+          roleAssignments: [{ role: "CLINIC_ADMIN", ...scope, active: true }],
+          clinicalQualifications: [],
+        }),
+        action: "FORMAL_PRESCRIPTION_PRINT",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
   });
 
   it("keeps doctor role and physician qualification independent", () => {

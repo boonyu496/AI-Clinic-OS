@@ -40,6 +40,7 @@ export const authorizationActionIds = {
   PRESCRIPTION_DRAFT_WRITE: "PRESCRIPTION_DRAFT_WRITE",
   PRESCRIPTION_DRAFT_DECLINE: "PRESCRIPTION_DRAFT_DECLINE",
   FORMAL_PRESCRIPTION_SIGN: "FORMAL_PRESCRIPTION_SIGN",
+  FORMAL_PRESCRIPTION_PRINT: "FORMAL_PRESCRIPTION_PRINT",
   DRUG_CATALOG_READ: "DRUG_CATALOG_READ",
   INVENTORY_STATUS_READ: "INVENTORY_STATUS_READ",
   BILLING_SERVICE_ITEM_READ: "BILLING_SERVICE_ITEM_READ",
@@ -221,6 +222,11 @@ export const authorizationActionCatalog: Record<
     resourceKind: "PRESCRIPTION",
     allowedRoles: ["DOCTOR"],
     requiredQualification: "PHYSICIAN",
+  },
+  [authorizationActionIds.FORMAL_PRESCRIPTION_PRINT]: {
+    resourceKind: "PRESCRIPTION",
+    allowedRoles: ["DOCTOR", "NURSE"],
+    requiredQualification: null,
   },
   [authorizationActionIds.DRUG_CATALOG_READ]: {
     resourceKind: "DRUG_CATALOG",

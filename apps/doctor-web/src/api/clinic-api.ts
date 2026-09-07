@@ -888,6 +888,8 @@ export interface PrescriptionUiCopy {
   adminCannotSign: string;
   aiCannotSign: string;
   qualificationRequired: string;
+  printAction: string;
+  previewAction: string;
 }
 
 export interface PrescriptionDraft {
@@ -1008,4 +1010,21 @@ export async function declinePrescription(
     },
   );
   return response.data.prescription;
+}
+
+export async function printPrescription(
+  encounterId: string,
+  idempotencyKey: string,
+): Promise<{ html: string; document: { documentTitle: string } }> {
+  const response = await apiRequest<{
+    data: { html: string; document: { documentTitle: string } };
+  }>(`/v1/encounters/${encodeURIComponent(encounterId)}/prescription-print`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": idempotencyKey,
+    },
+    body: JSON.stringify({}),
+  });
+  return response.data;
 }

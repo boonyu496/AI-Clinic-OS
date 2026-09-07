@@ -1,0 +1,333 @@
+import { describe, expect, it } from "vitest";
+import {
+  createEmptyClinicRulePack,
+  createSyntheticTestRulePack,
+} from "../adapters/safety/safety-rule-packs.js";
+import {
+  assembleFormalPrescriptionPrintOrThrow,
+  evaluatePrescriptionPrintGate,
+  prescriptionPrintCopy,
+} from "./prescription-print.js";
+import {
+  prescriptionContentHash,
+  prescriptionUiCopy,
+  type PrescriptionDraft,
+  type PrescriptionLineInput,
+} from "./prescription.js";
+import {
+  evaluatePrescriptionSafety,
+  type PrescriptionSafetyInput,
+} from "./prescription-safety.js";
+
+const pack = createSyntheticTestRulePack();
+
+function amoxLine(overrides: Record<string, unknown> = {}) {
+  return {
+    lineId: "line-1",
+    drugCode: "SYN.AMOX",
+    allergenCodes: ["SYN.PENICILLIN"],
+    doseAmount: "500",
+    doseUnit: "mg",
+    route: "oral" as const,
+    frequency: "tid" as const,
+    durationDays: "7",
+    ...overrides,
+  };
+}
+
+function baselineInput(
+  overrides: Partial<PrescriptionSafetyInput> = {},
+): PrescriptionSafetyInput {
+  return {
+    patientId: "11111111-1111-4111-8111-111111111111",
+    encounterId: "22222222-2222-4222-8222-222222222222",
+    actorQualification: "PHYSICIAN",
+    patientContext: {
+      allergyEstablishment: "NO_KNOWN_ALLERGY",
+      allergies: [],
+      ageYears: 30,
+      pregnancyLactation: "NOT_PREGNANT_OR_LACTATING",
+      hepaticFunction: "NORMAL",
+      renalFunction: "NORMAL",
+      conditionEstablishment: "ESTABLISHED",
+      conditionCodes: [],
+      currentMedicationCodes: [],
+      redFlagEstablishment: "ESTABLISHED",
+      redFlagCodes: [],
+    },
+    lines: [amoxLine()],
+    ...overrides,
+  };
+}
+
+const printLine: PrescriptionLineInput = {
+  lineId: "line-1",
+  drugCode: "AMOX",
+  drugDisplayName: "阿莫西林",
+  allergenCodes: [],
+  doseAmount: "500",
+  doseUnit: "mg",
+  route: "oral",
+  frequency: "tid",
+  durationDays: "5",
+};
+
+function signedDraft(): PrescriptionDraft {
+  const contentHash = prescriptionContentHash([printLine]);
+  return {
+    id: "rx-1",
+    encounterId: "encounter-7",
+    patientId: "patient-7",
+    status: "SIGNED",
+    version: 2,
+    authorId: "doctor-1",
+    lines: [printLine],
+    provenance: {
+      sourceType: "manual",
+      authorId: "doctor-1",
+      contentHash,
+      updatedAt: "2026-09-07T04:00:00.000Z",
+    },
+    boundSafety: {
+      overallOutcome: "PASS",
+      contentHash,
+      resultHash: "a".repeat(64),
+      rulePackId: "pack",
+      rulePackVersion: "1",
+      rulePackContentHash: "b".repeat(64),
+      evaluatedAt: "2026-09-07T03:50:00.000Z",
+    },
+    signedAt: "2026-09-07T04:00:00.000Z",
+    signedBy: "doctor-1",
+    medicationRequestIds: ["mr-1"],
+    uiCopy: prescriptionUiCopy,
+    signGate: {
+      allowed: false,
+      code: "ALREADY_SIGNED",
+      message: "该处方已签署。",
+    },
+    updatedAt: "2026-09-07T04:00:00.000Z",
+  };
+}
+
+describe("fixed clinical-safety regression suite", () => {
+  it("blocks allergy, contraindication, interaction, duplicate therapy and dose anomalies", () => {
+    const allergy = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          allergyEstablishment: "HAS_ALLERGIES",
+          allergies: [
+            {
+              substanceCode: "SYN.PENICILLIN",
+              clinicalStatus: "active",
+            },
+          ],
+        },
+      }),
+      pack,
+    );
+    expect(allergy.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ checkKind: "ALLERGY", outcome: "BLOCK" }),
+      ]),
+    );
+
+    const contraindication = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          conditionCodes: ["SYN.LACTIC_ACIDOSIS_RISK"],
+        },
+        lines: [amoxLine({ drugCode: "SYN.METF", allergenCodes: [] })],
+      }),
+      pack,
+    );
+    expect(contraindication.overallOutcome).toBe("BLOCKED");
+
+    const interaction = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          currentMedicationCodes: ["SYN.WARF"],
+        },
+        lines: [amoxLine({ drugCode: "SYN.ASPIRIN", allergenCodes: [] })],
+      }),
+      pack,
+    );
+    expect(interaction.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ checkKind: "INTERACTION" }),
+      ]),
+    );
+
+    const duplicate = evaluatePrescriptionSafety(
+      baselineInput({
+        lines: [
+          amoxLine({
+            lineId: "a",
+            drugCode: "SYN.ASPIRIN",
+            allergenCodes: [],
+          }),
+          amoxLine({
+            lineId: "b",
+            drugCode: "SYN.IBU",
+            allergenCodes: [],
+          }),
+        ],
+      }),
+      pack,
+    );
+    expect(duplicate.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ checkKind: "DUPLICATE_THERAPY" }),
+      ]),
+    );
+
+    const dose = evaluatePrescriptionSafety(
+      baselineInput({
+        lines: [amoxLine({ doseAmount: "2000" })],
+      }),
+      pack,
+    );
+    expect(dose.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ checkKind: "DOSE", outcome: "BLOCK" }),
+      ]),
+    );
+  });
+
+  it("covers children, older adults, pregnancy, hepatic and renal impairment, and red flags", () => {
+    const child = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: { ...baselineInput().patientContext, ageYears: 5 },
+        lines: [amoxLine({ drugCode: "SYN.TETR", allergenCodes: [] })],
+      }),
+      pack,
+    );
+    expect(child.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ checkKind: "AGE", code: "AGE_OUT_OF_RANGE" }),
+      ]),
+    );
+
+    const olderAdult = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: { ...baselineInput().patientContext, ageYears: 82 },
+        lines: [amoxLine({ drugCode: "SYN.DIGOX", allergenCodes: [] })],
+      }),
+      pack,
+    );
+    expect(olderAdult.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ checkKind: "AGE", code: "AGE_OUT_OF_RANGE" }),
+      ]),
+    );
+
+    const pregnancy = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          pregnancyLactation: "PREGNANT",
+        },
+        lines: [amoxLine({ drugCode: "SYN.ACEI", allergenCodes: [] })],
+      }),
+      pack,
+    );
+    expect(pregnancy.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ checkKind: "PREGNANCY_LACTATION" }),
+      ]),
+    );
+
+    const hepatic = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          hepaticFunction: "IMPAIRED",
+        },
+        lines: [amoxLine({ drugCode: "SYN.WARF", allergenCodes: [] })],
+      }),
+      pack,
+    );
+    const renal = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          renalFunction: "IMPAIRED",
+        },
+        lines: [amoxLine({ drugCode: "SYN.METF", allergenCodes: [] })],
+      }),
+      pack,
+    );
+    expect(hepatic.overallOutcome).toBe("BLOCKED");
+    expect(renal.overallOutcome).toBe("BLOCKED");
+
+    const redFlag = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          redFlagCodes: ["SYN.SEVERE_BRADYCARDIA"],
+        },
+        lines: [amoxLine({ drugCode: "SYN.DIGOX", allergenCodes: [] })],
+      }),
+      pack,
+    );
+    expect(redFlag.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ checkKind: "RED_FLAG" }),
+      ]),
+    );
+  });
+
+  it("abstains when evidence is missing and never treats an empty clinic pack as a pass", () => {
+    const empty = evaluatePrescriptionSafety(
+      baselineInput(),
+      createEmptyClinicRulePack(),
+    );
+    expect(empty.overallOutcome).toBe("ABSTAINED");
+    const unknownAllergy = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          allergyEstablishment: "NOT_ESTABLISHED",
+        },
+      }),
+      pack,
+    );
+    expect(unknownAllergy.overallOutcome).toBe("ABSTAINED");
+  });
+
+  it("does not create a sign, print, or dispense path for AI or unsigned drafts", () => {
+    expect(
+      evaluatePrescriptionPrintGate({
+        draft: {
+          ...signedDraft(),
+          status: "DRAFT_AI_GENERATED",
+          signedAt: undefined,
+          medicationRequestIds: undefined,
+        },
+        clinic: { displayName: "示例诊所" },
+        patient: { displayName: "张三" },
+      }),
+    ).toMatchObject({
+      allowed: false,
+      code: "AI_DRAFT_NOT_SIGNED",
+      message: prescriptionPrintCopy.aiDraftCannotPrint,
+    });
+    expect(
+      evaluatePrescriptionPrintGate({
+        draft: { ...signedDraft(), status: "DRAFT", signedAt: undefined },
+        clinic: { displayName: "示例诊所" },
+        patient: { displayName: "张三" },
+      }).allowed,
+    ).toBe(false);
+    expect(() =>
+      assembleFormalPrescriptionPrintOrThrow({
+        draft: { ...signedDraft(), status: "DRAFT" },
+        clinic: { displayName: "示例诊所" },
+        patient: { displayName: "张三" },
+      }),
+    ).toThrow(prescriptionPrintCopy.unsignedCannotPrint);
+  });
+});

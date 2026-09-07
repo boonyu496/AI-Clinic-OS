@@ -1,0 +1,80 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0124",
+  "title": "ACI-0124 正式处方打印与固定临床安全回归套件",
+  "construction_phase": "SAFETY",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "在隔离干净基线 2524b70 上实现 RX-01 ACI-0124：固定临床安全回归套件 + 经 D-05 批准的正式门诊处方打印。",
+  "non_goals": [
+    "不实现发药、SOLO 自助发药或 ERP 库存扣减",
+    "不实现收费/退款权限、病历打印、标签或收据打印",
+    "不绑定专用打印机 SDK",
+    "不直接推送交付分支、不部署生产"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/prescription*.ts",
+    "services/integration/src/domain/authorization*.ts",
+    "services/integration/src/domain/clinical-safety-regression*.ts",
+    "services/integration/src/adapters/safety/safety-rule-packs.ts",
+    "services/integration/src/routes/prescription*.ts",
+    "services/integration/src/ports/clinical-record-audit-repository.ts",
+    "services/integration/src/app.ts",
+    "apps/doctor-web/src/**",
+    "docs/adr/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止把未签署处方、AI 草稿或已拒绝草稿打印成正式处方",
+    "禁止在缺字段时编造诊所名、患者名、性别、年龄、诊断或医师姓名",
+    "禁止把 ABSTAINED 签署打印为安全通过",
+    "禁止实施者自我验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "未签署、AI 草稿、已拒绝或缺必填字段不得打印成正式处方",
+    "护士可打印已签署处方；管理员/AI 403；打印不是签方",
+    "ABSTAINED 打印必须标明签署不代表安全通过",
+    "打印审计失败 503 且不返回打印件；打印失败不回滚 MedicationRequest",
+    "固定临床安全回归套件覆盖过敏/妊娠/儿童/老人/肝肾/相互作用/重复/剂量/禁忌/红旗/弃答",
+    "由非 cursor@host 的独立主体出具 ValidationReport；实施者不得最终验收"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0124-owner-d05-print-field-authorization.json",
+    "integrity_sha256": "2a0a98c692275281e6bb53d59711be75d77a3fbc19f7da76c753267624659328"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0124.json",
+    "integrity_sha256": "ec9cd777f221e3137c2fc9267f8955896ad4ac202f2712d0ae7924aa6244b524"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0124-owner-d05-print-field-authorization.json",
+    "integrity_sha256": "2a0a98c692275281e6bb53d59711be75d77a3fbc19f7da76c753267624659328"
+  },
+  "dependencies": [
+    "ACI-0123"
+  ],
+  "notes": "项目所有者书面指令「领取ACI-0124开始执行」已落盘 D-05 打印字段清单。候选待 antigravity@host 独立复核。未经明确授权不得 merge、push 或 deploy。",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0124.json",
+    "integrity_sha256": "9c6b3e16ae86d792776bce79e3d511f223847fdf4b0b6af5969de6f95b1620c5"
+  },
+  "integrity_sha256": "30a376b883f7a1daecaa7219f35d56336eeeeaba5d76994141c064c70bf0a7ce"
+}

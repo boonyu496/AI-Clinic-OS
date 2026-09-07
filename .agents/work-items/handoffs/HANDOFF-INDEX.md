@@ -1,3 +1,4 @@
+| ACI-0124 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成正式门诊处方打印与固定临床安全回归套件候选；待 `antigravity@host` 独立复核。未签署/AI 草稿不能打印成正式处方。未 merge/push/deploy。 |
 | ACI-0123 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成处方草稿状态机与医生显式签方候选；待 `antigravity@host` 独立复核。保存永不签方；护士/AI 不能签方。未 merge/push/deploy。 |
 | ACI-0122 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成确定性 Safety Engine 规则层候选；待 `antigravity@host` 独立复核。D-04 仅授权第一方规则快照。未 merge/push/deploy。 |
 | ACI-0121 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成剂量模型与 0004/0005 重排候选；待 `antigravity@host` 独立复核。未 merge/push/deploy。 |

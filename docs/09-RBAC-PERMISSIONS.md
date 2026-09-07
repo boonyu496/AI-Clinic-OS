@@ -54,6 +54,7 @@ SOLO 模式允许 DOCTOR 完成全部 P0 日常操作；这不意味着医生确
 
 - `PRESCRIPTION_DRAFT_READ` / `PRESCRIPTION_DRAFT_WRITE`：同范围 `DOCTOR` 或 `NURSE`。护士可维护草稿，不能签方。
 - `PRESCRIPTION_SAFETY_EVALUATE`、`FORMAL_PRESCRIPTION_SIGN`、`PRESCRIPTION_DRAFT_DECLINE`：仅同范围 `DOCTOR + PHYSICIAN`。护士、单独管理员、无医师资格或 AI 默认拒绝。
+- `FORMAL_PRESCRIPTION_PRINT`：同范围 `DOCTOR` 或 `NURSE` 可打印已签署正式处方；单独 `CLINIC_ADMIN` 与 AI 默认拒绝。打印不是签方。
 - 前端隐藏「签署正式处方」不能替代服务端拒绝。Feature flag 不得关闭签方资格或 Safety Engine 阻断。
 
 ## ACI-0117 问诊录音权限

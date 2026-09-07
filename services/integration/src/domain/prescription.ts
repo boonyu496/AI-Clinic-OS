@@ -59,6 +59,8 @@ export const prescriptionUiCopy = {
   adminCannotSign: "诊所管理员不能签署处方。",
   aiCannotSign: "AI 不能签署处方。",
   qualificationRequired: "签署处方需要有效医师资格。",
+  printAction: "打印正式处方",
+  previewAction: "预览正式处方",
 } as const;
 
 export const prescriptionLineInputSchema = z.object({

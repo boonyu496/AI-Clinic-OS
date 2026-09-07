@@ -67,7 +67,10 @@ export function createSyntheticTestRulePack(): SafetyRulePack {
         unit: "mg",
       },
     ],
-    ageRules: [{ drugCode: "SYN.TETR", minAgeYears: 8 }],
+    ageRules: [
+      { drugCode: "SYN.TETR", minAgeYears: 8 },
+      { drugCode: "SYN.DIGOX", maxAgeYears: 75 },
+    ],
     pregnancyRules: [
       {
         drugCode: "SYN.ACEI",

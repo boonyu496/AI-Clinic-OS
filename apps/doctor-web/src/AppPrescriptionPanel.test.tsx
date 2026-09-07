@@ -32,6 +32,8 @@ describe("PrescriptionPanel", () => {
               adminCannotSign: "诊所管理员不能签署处方。",
               aiCannotSign: "AI 不能签署处方。",
               qualificationRequired: "签署处方需要有效医师资格。",
+              printAction: "打印正式处方",
+              previewAction: "预览正式处方",
             },
           },
         }),
@@ -48,6 +50,7 @@ describe("PrescriptionPanel", () => {
     expect(
       screen.getByRole("button", { name: "签署正式处方" }),
     ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "打印正式处方" })).toBeDisabled();
     expect(screen.getByText(/护士或 AI 不能签署/)).toBeInTheDocument();
   });
 });

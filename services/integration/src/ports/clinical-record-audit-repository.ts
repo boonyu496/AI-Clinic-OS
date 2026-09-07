@@ -5,7 +5,9 @@ export type ClinicalRecordAuditAction =
   | "NOTE_CONFIRM"
   | "NOTE_CORRECTION"
   | "PRESCRIPTION_SIGN"
-  | "PRESCRIPTION_DECLINE";
+  | "PRESCRIPTION_DECLINE"
+  | "PRESCRIPTION_PRINT_PREVIEW"
+  | "PRESCRIPTION_PRINT";
 
 export type ClinicalRecordAuditOutcome =
   "ATTEMPTED" | "SUCCEEDED" | "FAILED" | "OUTCOME_UNKNOWN";

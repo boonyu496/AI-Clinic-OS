@@ -397,6 +397,9 @@ export function buildApp(options: BuildAppOptions = {}) {
             options.prescriptionSafetyAuditRepository,
         }
       : {}),
+    ...(options.clinicProfileReadPort
+      ? { clinicProfileReadPort: options.clinicProfileReadPort }
+      : {}),
   });
   registerInventoryStatusRoutes(app, {
     ...(options.drugCatalogReader

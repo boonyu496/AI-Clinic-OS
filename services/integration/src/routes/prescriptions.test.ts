@@ -8,6 +8,8 @@ import {
   type PrescriptionDraft,
   type PrescriptionLineInput,
 } from "../domain/prescription.js";
+import { prescriptionPrintCopy } from "../domain/prescription-print.js";
+import type { ClinicProfileReadPort } from "../ports/clinic-profile-read-port.js";
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
 import type {
   ClinicalRecordAuditInput,
@@ -379,5 +381,183 @@ describe("prescription draft and sign API", () => {
       "PRESCRIPTION_FORMAL_SYNC_UNCONFIGURED",
     );
     expect(repo.signDraft).not.toHaveBeenCalled();
+  });
+
+  function printClinic(): ClinicProfileReadPort {
+    return {
+      read: vi.fn().mockResolvedValue({
+        state: "configured",
+        profile: {
+          displayName: "示例诊所",
+          timezone: "Asia/Shanghai",
+        },
+      }),
+    };
+  }
+
+  function printGateway() {
+    const created = gateway();
+    created.getDoctorWorkspace = vi.fn().mockResolvedValue({
+      patient: {
+        id: "patient-7",
+        displayName: "张三",
+        gender: "male",
+        birthDate: "1990-01-15",
+        patientNumber: "MRN-7",
+        identityConfirmation: "not-recorded",
+      },
+      currentEncounter: {
+        id: "encounter-7",
+        patientId: "patient-7",
+        status: "in-progress",
+        startedAt: "2026-08-13T00:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    });
+    return created;
+  }
+
+  function signedRepo() {
+    return repository({
+      findDraft: vi.fn().mockResolvedValue(
+        draft({
+          status: "SIGNED",
+          signedAt: "2026-09-07T04:00:00.000Z",
+          signedBy: "doctor-1",
+          medicationRequestIds: ["mr-1"],
+          boundSafety: passedSafety(),
+        }),
+      ),
+    });
+  }
+
+  it("prints only a signed prescription and records print audit", async () => {
+    const records: ClinicalRecordAuditInput[] = [];
+    const app = await appWith({
+      clinicalGateway: printGateway(),
+      prescriptionDraftRepository: signedRepo(),
+      clinicProfileReadPort: printClinic(),
+      clinicalRecordAuditRepository: auditRepo(records),
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/prescription-print",
+      headers,
+      payload: {},
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data.document.documentTitle).toBe("门诊正式处方");
+    expect(response.json().data.html).toContain("阿莫西林");
+    expect(records.map((item) => item.action)).toEqual([
+      "PRESCRIPTION_PRINT",
+      "PRESCRIPTION_PRINT",
+    ]);
+    expect(records.map((item) => item.outcome)).toEqual([
+      "ATTEMPTED",
+      "SUCCEEDED",
+    ]);
+  });
+
+  it("refuses to print an unsigned or AI draft as a formal prescription", async () => {
+    const unsigned = await appWith({
+      clinicalGateway: printGateway(),
+      prescriptionDraftRepository: repository(),
+      clinicProfileReadPort: printClinic(),
+    });
+    const unsignedResponse = await unsigned.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/prescription-print",
+      headers,
+    });
+    expect(unsignedResponse.statusCode).toBe(409);
+    expect(unsignedResponse.json().error.code).toBe("NOT_SIGNED");
+
+    const ai = await appWith({
+      clinicalGateway: printGateway(),
+      prescriptionDraftRepository: repository({
+        findDraft: vi
+          .fn()
+          .mockResolvedValue(draft({ status: "DRAFT_AI_GENERATED" })),
+      }),
+      clinicProfileReadPort: printClinic(),
+    });
+    const aiResponse = await ai.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/prescription-print",
+      headers,
+    });
+    expect(aiResponse.statusCode).toBe(409);
+    expect(aiResponse.json().error.message).toBe(
+      prescriptionPrintCopy.aiDraftCannotPrint,
+    );
+  });
+
+  it("lets a nurse print a signed prescription but rejects clinic admin", async () => {
+    const nurseApp = await appWith({
+      clinicalGateway: printGateway(),
+      prescriptionDraftRepository: signedRepo(),
+      clinicProfileReadPort: printClinic(),
+      principalResolver: {
+        resolve: vi.fn().mockResolvedValue(nursePrincipal()),
+      },
+    });
+    const nursePrint = await nurseApp.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/prescription-print",
+      headers,
+      payload: {},
+    });
+    expect(nursePrint.statusCode).toBe(200);
+
+    const adminApp = await appWith({
+      clinicalGateway: printGateway(),
+      prescriptionDraftRepository: signedRepo(),
+      clinicProfileReadPort: printClinic(),
+      principalResolver: {
+        resolve: vi.fn().mockResolvedValue(
+          doctorPrincipal({
+            roleAssignments: [
+              {
+                role: "CLINIC_ADMIN",
+                tenantId: "tenant-a",
+                clinicId: "clinic-a",
+                active: true,
+              },
+            ],
+            clinicalQualifications: [],
+          }),
+        ),
+      },
+    });
+    const adminPrint = await adminApp.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/prescription-print",
+      headers,
+      payload: {},
+    });
+    expect(adminPrint.statusCode).toBe(403);
+    expect(adminPrint.json().error.message).toBe(
+      prescriptionPrintCopy.adminCannotPrint,
+    );
+  });
+
+  it("does not return a print document when print audit fails", async () => {
+    const app = await appWith({
+      clinicalGateway: printGateway(),
+      prescriptionDraftRepository: signedRepo(),
+      clinicProfileReadPort: printClinic(),
+      clinicalRecordAuditRepository: {
+        append: vi.fn().mockRejectedValue(new Error("audit down")),
+      },
+    });
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/prescription-print",
+      headers,
+    });
+    expect(response.statusCode).toBe(503);
+    expect(response.json().error.code).toBe("PRESCRIPTION_AUDIT_FAILED");
+    expect(response.json().data).toBeUndefined();
   });
 });

@@ -21,11 +21,18 @@ import {
   toSafetyLines,
 } from "../domain/prescription.js";
 import {
+  assembleFormalPrescriptionPrintOrThrow,
+  prescriptionPrintCopy,
+  PrescriptionPrintDeniedError,
+  renderFormalPrescriptionPrintHtml,
+} from "../domain/prescription-print.js";
+import {
   evaluatePrescriptionSafety,
   patientSafetyContextSchema,
 } from "../domain/prescription-safety.js";
 import { AppError } from "../errors.js";
 import type { AuthorizationService } from "../ports/authorization-service.js";
+import type { ClinicProfileReadPort } from "../ports/clinic-profile-read-port.js";
 import type {
   ClinicalRecordAuditInput,
   ClinicalRecordAuditRepository,
@@ -45,6 +52,7 @@ export interface PrescriptionRouteOptions {
   clinicalAuditOperationKey?: string;
   safetyRulePackProvider?: SafetyRulePackProvider;
   prescriptionSafetyAuditRepository?: PrescriptionSafetyAuditRepository;
+  clinicProfileReadPort?: ClinicProfileReadPort;
 }
 
 const evaluateBodySchema = z.strictObject({
@@ -100,6 +108,19 @@ function requireAllowed(
     resourceScope,
   });
   if (decision.outcome === "DENY") {
+    if (action === authorizationActionIds.FORMAL_PRESCRIPTION_PRINT) {
+      const role = principal.roleAssignments.find(
+        (item) =>
+          item.active &&
+          item.tenantId === resourceScope.tenantId &&
+          item.clinicId === resourceScope.clinicId,
+      )?.role;
+      const message =
+        role === "CLINIC_ADMIN"
+          ? prescriptionPrintCopy.adminCannotPrint
+          : prescriptionPrintCopy.aiCannotPrint;
+      throw new AppError(403, "PRESCRIPTION_PRINT_FORBIDDEN", message, false);
+    }
     if (
       action === authorizationActionIds.FORMAL_PRESCRIPTION_SIGN ||
       action === authorizationActionIds.PRESCRIPTION_DRAFT_DECLINE
@@ -196,16 +217,12 @@ function auditOperationId(
 async function appendAuditOrThrow(
   audit: ClinicalRecordAuditRepository,
   input: ClinicalRecordAuditInput,
+  failedMessage = "处方审计写入失败，签方未执行。",
 ): Promise<void> {
   try {
     await audit.append(input);
   } catch {
-    throw new AppError(
-      503,
-      "PRESCRIPTION_AUDIT_FAILED",
-      "处方审计写入失败，签方未执行。",
-      true,
-    );
+    throw new AppError(503, "PRESCRIPTION_AUDIT_FAILED", failedMessage, true);
   }
 }
 
@@ -654,6 +671,200 @@ export function registerPrescriptionRoutes(
           idempotencyKey: key,
           operationId,
         });
+        throw error;
+      }
+    },
+  );
+
+  async function loadSignedPrintDocument(request: FastifyRequest) {
+    const context = requestContext(request);
+    const currentEncounterId = encounterId(request);
+    const gateway = requireConfigured(
+      options.clinicalGateway,
+      "CLINICAL_PLATFORM_UNCONFIGURED",
+      "临床数据平台尚未配置。",
+    );
+    const repository = requireConfigured(
+      options.prescriptionDraftRepository,
+      "PRESCRIPTION_WORKFLOW_UNCONFIGURED",
+      "处方草稿工作流尚未配置。",
+    );
+    const resolver = requireConfigured(
+      options.principalResolver,
+      "PRESCRIPTION_IDENTITY_UNCONFIGURED",
+      "处方身份校验尚未配置。",
+    );
+    const authorizationService = requireConfigured(
+      options.authorizationService,
+      "PRESCRIPTION_AUTHORIZATION_UNCONFIGURED",
+      "处方授权服务尚未配置。",
+    );
+    const clinicProfileReadPort = requireConfigured(
+      options.clinicProfileReadPort,
+      "PRESCRIPTION_PRINT_CLINIC_IDENTITY_UNCONFIGURED",
+      "诊所打印身份尚未配置，不能打印正式处方。",
+    );
+    const principal = await resolver.resolve(request);
+    requireAllowed(
+      authorizationService,
+      principal,
+      authorizationActionIds.FORMAL_PRESCRIPTION_PRINT,
+      context,
+    );
+    const { audit, operationKey } = requireClinicalAudit(options);
+    const actor = auditActor(principal, context);
+    const encounter = await gateway.getEncounter(context, currentEncounterId);
+    const workspace = await gateway.getDoctorWorkspace(context, encounter.id);
+    const clinicProfile = await clinicProfileReadPort.read(context);
+    const draft = await repository.findDraft({
+      context,
+      encounterId: encounter.id,
+      patientId: encounter.patientId,
+    });
+    if (!draft) {
+      throw new AppError(
+        404,
+        "PRESCRIPTION_DRAFT_NOT_FOUND",
+        "未找到当前接诊的处方草稿。",
+        false,
+      );
+    }
+    try {
+      const document = assembleFormalPrescriptionPrintOrThrow({
+        draft,
+        clinic: {
+          displayName: clinicProfile.profile?.displayName ?? "",
+          ...(clinicProfile.profile?.addressText
+            ? { addressText: clinicProfile.profile.addressText }
+            : {}),
+          ...(clinicProfile.profile?.phone
+            ? { phone: clinicProfile.profile.phone }
+            : {}),
+          ...(clinicProfile.profile?.timezone
+            ? { timezone: clinicProfile.profile.timezone }
+            : {}),
+        },
+        patient: workspace.patient,
+      });
+      return {
+        context,
+        actor,
+        audit,
+        operationKey,
+        encounter,
+        document,
+        html: renderFormalPrescriptionPrintHtml(document),
+      };
+    } catch (error) {
+      if (error instanceof PrescriptionPrintDeniedError) {
+        throw new AppError(409, error.code, error.message, false);
+      }
+      throw error;
+    }
+  }
+
+  app.get("/v1/encounters/:encounterId/prescription-print", async (request) => {
+    const loaded = await loadSignedPrintDocument(request);
+    await appendAuditOrThrow(
+      loaded.audit,
+      {
+        ...loaded.context,
+        ...loaded.actor,
+        correlationId: request.id,
+        action: "PRESCRIPTION_PRINT_PREVIEW",
+        outcome: "SUCCEEDED",
+        patientId: loaded.encounter.patientId,
+        encounterId: loaded.encounter.id,
+        resourceType: "MedicationRequest",
+        ...(loaded.document.medicationRequestIds[0]
+          ? { resourceId: loaded.document.medicationRequestIds[0] }
+          : {}),
+      },
+      "处方打印审计写入失败，未返回打印件。",
+    );
+    return {
+      data: {
+        document: loaded.document,
+        html: loaded.html,
+        uiCopy: prescriptionPrintCopy,
+      },
+      correlationId: request.id,
+    };
+  });
+
+  app.post(
+    "/v1/encounters/:encounterId/prescription-print",
+    async (request) => {
+      const loaded = await loadSignedPrintDocument(request);
+      const key = idempotencyKey(request);
+      const operationId = auditOperationId(loaded.operationKey, {
+        action: "PRESCRIPTION_PRINT",
+        context: loaded.context,
+        patientId: loaded.encounter.patientId,
+        uniquePart: key,
+      });
+      await appendAuditOrThrow(
+        loaded.audit,
+        {
+          ...loaded.context,
+          ...loaded.actor,
+          correlationId: request.id,
+          action: "PRESCRIPTION_PRINT",
+          outcome: "ATTEMPTED",
+          patientId: loaded.encounter.patientId,
+          encounterId: loaded.encounter.id,
+          resourceType: "MedicationRequest",
+          idempotencyKey: key,
+          operationId,
+        },
+        "处方打印审计写入失败，未返回打印件。",
+      );
+      try {
+        await appendAuditOrThrow(
+          loaded.audit,
+          {
+            ...loaded.context,
+            ...loaded.actor,
+            correlationId: request.id,
+            action: "PRESCRIPTION_PRINT",
+            outcome: "SUCCEEDED",
+            patientId: loaded.encounter.patientId,
+            encounterId: loaded.encounter.id,
+            resourceType: "MedicationRequest",
+            ...(loaded.document.medicationRequestIds[0]
+              ? { resourceId: loaded.document.medicationRequestIds[0] }
+              : {}),
+            idempotencyKey: key,
+            operationId,
+          },
+          "处方打印审计写入失败，未返回打印件。",
+        );
+        return {
+          data: {
+            document: loaded.document,
+            html: loaded.html,
+            uiCopy: prescriptionPrintCopy,
+          },
+          correlationId: request.id,
+        };
+      } catch (error) {
+        await appendAuditOrThrow(
+          loaded.audit,
+          {
+            ...loaded.context,
+            ...loaded.actor,
+            correlationId: request.id,
+            action: "PRESCRIPTION_PRINT",
+            outcome: "FAILED",
+            failureCode: failureCodeOf(error),
+            patientId: loaded.encounter.patientId,
+            encounterId: loaded.encounter.id,
+            resourceType: "MedicationRequest",
+            idempotencyKey: key,
+            operationId,
+          },
+          "处方打印审计写入失败，未返回打印件。",
+        );
         throw error;
       }
     },

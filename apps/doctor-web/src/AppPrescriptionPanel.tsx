@@ -7,6 +7,7 @@ import {
   getPrescriptionDraft,
   savePrescriptionDraft,
   signPrescription,
+  printPrescription,
   type PrescriptionDraft,
   type PrescriptionLineInput,
   type PrescriptionUiCopy,
@@ -30,6 +31,8 @@ const fallbackCopy: PrescriptionUiCopy = {
   adminCannotSign: "诊所管理员不能签署处方。",
   aiCannotSign: "AI 不能签署处方。",
   qualificationRequired: "签署处方需要有效医师资格。",
+  printAction: "打印正式处方",
+  previewAction: "预览正式处方",
 };
 
 function requestKey(prefix: string): string {
@@ -242,6 +245,30 @@ export function PrescriptionPanel({ encounterId }: { encounterId: string }) {
           }
         >
           {ui.declineAction}
+        </Button>
+        <Button
+          disabled={!signed || working}
+          onClick={() =>
+            void run(async () => {
+              const printed = await printPrescription(
+                encounterId,
+                requestKey("rx-print"),
+              );
+              const popup = window.open("", "_blank", "noopener,noreferrer");
+              if (!popup) {
+                throw new ClinicApiError(
+                  "PRESCRIPTION_PRINT_WINDOW_BLOCKED",
+                  "无法打开打印窗口。",
+                );
+              }
+              popup.document.write(printed.html);
+              popup.document.close();
+              popup.focus();
+              popup.print();
+            })
+          }
+        >
+          {ui.printAction}
         </Button>
       </div>
     </section>

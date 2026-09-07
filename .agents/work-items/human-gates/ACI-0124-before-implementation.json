@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0124-D05-PRINT-FIELDS",
+  "work_item_id": "ACI-0124",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Cursor task to claim and execute ACI-0124",
+  "owner_instruction_summary": "领取ACI-0124开始执行",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "required_evidence": [
+    "交付队列人类门禁：D-05 打印要求签署",
+    "前置 ACI-0123 已 ACCEPTED 并已合入交付基线 2524b70",
+    "干净隔离基线 2524b702239a88228812588038b31d25b3e6034f",
+    "三主体分离：implementation cursor@host，validation antigravity@host，approval project_owner@ai-clinic-os"
+  ],
+  "d05_bound": {
+    "documentKind": "FORMAL_OUTPATIENT_PRESCRIPTION",
+    "fieldListVersion": "d05-rx-print-v1",
+    "unsignedOrAiDraftFormalPrint": false,
+    "missingRequiredFieldsInvented": false,
+    "dispensingAndBillingDeferred": true
+  },
+  "note": "本门禁授权受控正式门诊处方打印与固定临床安全回归套件，不授权发药制度、收费权限、病历打印、专用打印 SDK、push 或生产部署。",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0124-owner-d05-print-field-authorization.json",
+    "integrity_sha256": "2a0a98c692275281e6bb53d59711be75d77a3fbc19f7da76c753267624659328"
+  },
+  "integrity_sha256": "319037ee3ff45bababf75adb2563a9705d123e8e5ff5e7e2fe886e51423118b2"
+}
