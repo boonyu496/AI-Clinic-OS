@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "CLINICAL_SAFETY_OWNER_APPROVAL",
+  "work_item_id": "ACI-0114",
+  "scope": "ACI-0114 Observation 生命体征与 AllergyIntolerance 过敏史临床安全契约（ADR-008）及缺失过敏事实 NOT_ESTABLISHED 方案裁定",
+  "approved_by": "AI Clinic OS clinical safety owner",
+  "approval_principal": "clinical_safety_owner@construction",
+  "approved_at": "2026-09-05T19:20:00+08:00",
+  "authorization_source": "direct clinical safety owner instruction approving the implementation plan (NOT_ESTABLISHED scheme)",
+  "owner_instruction_summary": "批准 NOT_ESTABLISHED 方案；复核 exact-SHA 683ca639…",
+  "contract_commit": "683ca6396f05a44c8ef89d653373e1e22d77b6da",
+  "contract_tree": "8c6a4c67fa08110edcc73608e73b8613827da1ea",
+  "decision": "APPROVED_NOT_ESTABLISHED_SCHEME",
+  "owner_ruling_quote": "1，批准 NOT_ESTABLISHED 方案，或批准独立扩展 FHIR List；2，复核 exact-SHA 683ca639…。（经用户审阅实施计划后点击 Approved 确认）",
+  "ruling_details": {
+    "allergy_absent_fact_policy": "NOT_ESTABLISHED",
+    "rationale": "P0 极简垂直切片下保持 Observation 与 AllergyIntolerance 核心边界。缺少过敏事实或未询问时明确返回 NOT_ESTABLISHED，绝不静默当作无过敏（NKA），强制接诊医生人工核对。UNKNOWN 与 NOT_ASKED 的持久化区分推迟至后续扩展。",
+    "vital_signs_policy": "固定 FHIR R4 LOINC/UCUM 字典，仅允许 canonical 规范单位，拒绝隐式换算与未来时间，强制成对录入血压，performer 服务端可信派生",
+    "allergy_policy": "DOCTOR/NURSE 仅可录入 unconfirmed，仅具备 PHYSICIAN 资格的 DOCTOR 可 confirm/refute/NKA，NKA 必须经过冲突调和，全生命周期禁止硬删除",
+    "audit_policy": "读取审计成功后返回数据，写入执行 Durable Intent -> Medplum Write -> Append-only Outcome，超时/结果未知返回 503 CLINICAL_WRITE_OUTCOME_UNKNOWN 并由同一幂等键等待对账"
+  },
+  "boundaries": [
+    "Medplum/FHIR 为 Observation 与 AllergyIntolerance 唯一事实源，Integration 数据库不保存临床事实正文",
+    "本批准限定于 ACI-0114 契约与实施路径开放，不代表真实 Medplum/PostgreSQL 运行时或浏览器 E2E 已验证",
+    "业务实现必须严格遵循 ADR-008 规定的 LOINC/UCUM、角色权限与审计对账流程",
+    "不得把本批准解释为代码已合并、已部署或生产上线"
+  ],
+  "integrity_sha256": "500d072f5e8c89d4e589895be411b13b674c0c4344b68c2057d2fec7d5867c4c"
+}

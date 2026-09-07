@@ -1,0 +1,186 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "8e2c4a91-6d3b-4f18-a7c2-15b90e4d6f28",
+  "work_item_id": "ACI-0119",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "integration",
+  "correlation_id": "3f71b2c8-9e45-4a16-8d3f-c2a18e5b7049",
+  "causation_id": "1a94c6d0-2b58-4e73-b9a1-7f0e3c8d5624",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0119-owner-controlled-implementation-authorization.json",
+        "integrity_sha256": "9a649c65d6bb3bb739be01022f5daf1b519dd39e6276b6a68af51e05739466e0",
+        "classification": "NO_PATIENT_DATA",
+        "note": "批准手工说话人标注、修订与 working-layer 草稿受控实现；真实 Provider/运行时 ASR/LLM 保持锁闭。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "3c1f8a2e9b7d0465c0a1f4e8b6d92570a3e1c84f7b2d9065e4a1c8b7f035d269"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0119-owner-controlled-implementation-authorization.json",
+      "integrity_sha256": "9a649c65d6bb3bb739be01022f5daf1b519dd39e6276b6a68af51e05739466e0",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0119-before-implementation.json",
+      "integrity_sha256": "ed081eb303839cbaee6953996e8446d5ecc59ef66e3b29641340f3edd5402418",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0118.json",
+      "integrity_sha256": "ca904c6a2ad6eebfe3b9c4d68f76d0ffbca9460605381963d519a1b841788887",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md",
+      "integrity_sha256": "8b28c563bd3c02b14af4dfd3fa281b36270f31edbf3ed4c9bde1b242164903a8",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0119-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "speaker_label_and_revision_tests",
+          "working_layer_draft_and_manual_workflow_tests",
+          "authorization_audit_and_privacy_tests",
+          "independent_validation_report"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0119-RUNTIME-PROVIDER",
+        "when": "BEFORE_RELEASE",
+        "approver_role": "CLINICAL_PRIVACY_SECURITY_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "approved_provider_or_local_processing_decision",
+          "data_processing_location_and_agreement",
+          "provider_adapter_integration_evidence",
+          "privacy_and_deletion_review"
+        ]
+      }
+    ]
+  },
+  "objective": "在隔离干净基线 65f707a89388a2a7befee52eb69dc8322e484236 上实现 SCRIBE-01 的 ACI-0119：手工说话人标注、转写 span 修订，以及仅属于 AI working layer 的 DRAFT_AI_GENERATED 病历草稿生成。真实 ASR/LLM Provider 与运行时录音保持锁闭。",
+  "non_goals": [
+    "不连接或选择真实 ASR/LLM Provider，不处理真实音频或患者数据",
+    "不实现自动说话人识别、流式转写或正式病历确认",
+    "不改变 ACI-0117 运行时录音锁闭或 ACI-0118 D-03 门禁",
+    "不把 fake/runtime-locked adapter 表述为真实集成、E2E 或生产就绪",
+    "不覆盖或清理共享脏工作树"
+  ],
+  "allowed_paths": [
+    "services/integration/migrations/0013_create_clinical_scribe_transcript.sql",
+    "services/integration/src/domain/clinical-scribe*.ts",
+    "services/integration/src/application/clinical-scribe*.ts",
+    "services/integration/src/ports/clinical-scribe-*.ts",
+    "services/integration/src/ports/scribe-note-draft-generator.ts",
+    "services/integration/src/adapters/scribe/**",
+    "services/integration/src/database/clinical-scribe*.ts",
+    "services/integration/src/adapters/construction/*clinical-scribe*.ts",
+    "services/integration/src/routes/clinical-scribe*.ts",
+    "services/integration/src/app*.ts",
+    "services/integration/src/server.ts",
+    "apps/doctor-web/src/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止实现或选择真实 Provider，禁止添加 SDK、URL、凭据、账号、网络调用或生产配置",
+    "禁止自动区分说话人或把 UNKNOWN/低置信度自动补全为临床事实",
+    "禁止把 AI 草稿静默转为 CLINICIAN_CONFIRMED，禁止写入 FHIR 正式病历",
+    "禁止把音频、长转写、患者身份、token、密钥或临床正文写入普通日志或浏览器长期存储",
+    "禁止让 ASR/LLM 故障阻断手工问诊与病历记录",
+    "禁止实施者对自己的高风险候选做最终验收"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0119-owner-controlled-implementation-authorization.json",
+      "integrity_sha256": "9a649c65d6bb3bb739be01022f5daf1b519dd39e6276b6a68af51e05739466e0",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0119-before-implementation.json",
+      "integrity_sha256": "ed081eb303839cbaee6953996e8446d5ecc59ef66e3b29641340f3edd5402418",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "485a0f7cceea1583da06a5f5482b1a6dd9e9e68e16415fda606018434229054c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "audit",
+      "uri": "repo://docs/10-AUDIT-SPEC.md",
+      "integrity_sha256": "ed46ca7da002421dffbff1477a4c6e41c326acdc3a7ec3bfe5608de3b2034b2c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://docs/16-TEST-STRATEGY.md",
+      "integrity_sha256": "27eb7bf3940a7fd1cd736a78d707e27f931e966d6d7c593541e2758c9fa90339",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "手工说话人标注与 span 修订领域规则：默认 UNKNOWN、保留 originalText、低置信度/uncertainty 不自动补全",
+    "runtime-locked 病历草稿生成 seam + SYNTHETIC_TEST_ONLY fake，输出仅 DRAFT_AI_GENERATED 并带 source span",
+    "tenant/clinic/Encounter scoped 转写与 working-layer 草稿持久化、最小化 append-only 审计",
+    "公开 API 与 Doctor Web 对照原文标注/修订/生成；ASR/LLM 不可用时继续手工病历",
+    "由非 cursor@host 主体独立复核 exact commit 并出具 ValidationReport"
+  ],
+  "acceptance_criteria": [
+    "前置 ACI-0118 为 ACCEPTED，实施基线为 delivery/dlv00-clean-baseline@65f707a89388a2a7befee52eb69dc8322e484236",
+    "说话人仅能由授权医生手工标注为 DOCTOR、PATIENT 或 UNKNOWN；不得自动 diarize",
+    "修订保留 originalText、时间戳、ASR 置信度和 uncertainty；未确定内容不得正规化为假事实",
+    "生成结果仅为 DRAFT_AI_GENERATED working layer，通用保存不得确认，不得写入 FHIR",
+    "runtime-locked 默认生成器与 ASR 调用 fail-closed 并要求 MANUAL_WORKFLOW",
+    "服务端强制 tenant/clinic/Encounter、DOCTOR+PHYSICIAN、correlation_id 与最小化审计",
+    "全量质量检查与高风险独立复核通过后才可验收"
+  ],
+  "fallback": "ASR、LLM、权限、审计或会话状态任一不满足时保持 MANUAL_WORKFLOW：不伪造转写或病历草稿，继续手工问诊和病历记录。",
+  "integrity_sha256": "cd390989554a3fea29debaab9a034d5e46e2cedcb363f3a7f7b5105739763800"
+}

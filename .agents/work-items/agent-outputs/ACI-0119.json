@@ -1,0 +1,222 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "7c4e9b12-8a3f-4d21-9c6e-1b5a8f0d2473",
+  "work_item_id": "ACI-0119",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "integration",
+  "consumer": ["verification-release", "clinical-safety"],
+  "correlation_id": "4b8d1e70-6c2a-4f15-a93d-0e7c5b184926",
+  "causation_id": "8e2c4a91-6d3b-4f18-a7c2-15b90e4d6f28",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0119-owner-controlled-implementation-authorization.json",
+        "integrity_sha256": "9a649c65d6bb3bb739be01022f5daf1b519dd39e6276b6a68af51e05739466e0",
+        "classification": "NO_PATIENT_DATA",
+        "note": "仅批准手工说话人标注、修订与 working-layer 草稿受控实现；真实 Provider/运行时 ASR/LLM 保持锁闭。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "3c1f8a2e9b7d0465c0a1f4e8b6d92570a3e1c84f7b2d9065e4a1c8b7f035d269"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0119.json",
+      "integrity_sha256": "d4457faec3c444b5a7c2c3b8f789e9a51f2a14fff7ef965b9d84341074271533",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0119-before-implementation.json",
+      "integrity_sha256": "ed081eb303839cbaee6953996e8446d5ecc59ef66e3b29641340f3edd5402418",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/cursor/aci-0119-speaker-label-note-draft@c2a38f8506a3a3822289277f0ddbd472c3d920e4",
+      "integrity_sha256": "38ec3e8a319be25d0e1f992517d1ec706a9d35f8866afa1456232bb09ff47baf",
+      "classification": "NO_PATIENT_DATA",
+      "note": "候选 exact commit；哈希为 commit ID 字符串的 SHA256。Cursor 自动 checkpoint 信息为同 tree 提交说明。"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0119-self-validation.md",
+      "integrity_sha256": "5ba4ed9b44a4f450d1b38d6f3839990947423c2896538e80a389adc909375a82",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者自验，不是独立复核。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0119-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "speaker_label_and_revision_tests",
+          "working_layer_draft_and_manual_workflow_tests",
+          "authorization_audit_and_privacy_tests",
+          "independent_validation_report"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0119-RUNTIME-PROVIDER",
+        "when": "BEFORE_RELEASE",
+        "approver_role": "CLINICAL_PRIVACY_SECURITY_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "approved_provider_or_local_processing_decision",
+          "data_processing_location_and_agreement",
+          "provider_adapter_integration_evidence",
+          "privacy_and_deletion_review"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0119 由 cursor@host 在隔离分支提交 exact commit c2a38f8。候选提供手工说话人标注、转写 span 修订、runtime-locked 草稿生成 seam 与 SYNTHETIC_TEST_ONLY fake；草稿仅为 DRAFT_AI_GENERATED。不含真实 Provider、网络调用、运行时 ASR/LLM 装配、音频字节或患者数据。实施者自验通过，依赖审计仍被既有 fast-uri 公告阻断，等待非 cursor@host 独立复核。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "git://local/cursor/aci-0119-speaker-label-note-draft@c2a38f8506a3a3822289277f0ddbd472c3d920e4/services/integration/src/domain/clinical-scribe-transcript.ts",
+      "integrity_sha256": "ee8e381bcf747ae897abcbc7f42451c29e371c9e476a2f3b5ed8ec386989993a",
+      "classification": "NO_PATIENT_DATA",
+      "note": "默认 UNKNOWN 说话人、手工标注与修订保留原文。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/cursor/aci-0119-speaker-label-note-draft@c2a38f8506a3a3822289277f0ddbd472c3d920e4/services/integration/src/ports/scribe-note-draft-generator.ts",
+      "integrity_sha256": "26d232be99e09f1939c12bb116ad007ed862027a211d288a33befc66c434c5eb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "working-layer 草稿生成 port 与稳定失败。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/cursor/aci-0119-speaker-label-note-draft@c2a38f8506a3a3822289277f0ddbd472c3d920e4/services/integration/src/adapters/scribe/runtime-locked-scribe-note-draft-generator.ts",
+      "integrity_sha256": "46ba7443a50c78914a9c392016b1bbbe4f82e5d63482873aa5a0509d5821ffc8",
+      "classification": "NO_PATIENT_DATA",
+      "note": "默认 fail-closed 草稿生成器，无网络调用。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/cursor/aci-0119-speaker-label-note-draft@c2a38f8506a3a3822289277f0ddbd472c3d920e4/services/integration/src/adapters/scribe/synthetic-fake-scribe-note-draft-generator.ts",
+      "integrity_sha256": "77ed49d2361df037df9cc29f508a68d70d873af16505470b1f20cf7150268f52",
+      "classification": "NO_PATIENT_DATA",
+      "note": "SYNTHETIC_TEST_ONLY 契约 adapter。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/cursor/aci-0119-speaker-label-note-draft@c2a38f8506a3a3822289277f0ddbd472c3d920e4/services/integration/src/application/clinical-scribe-transcript-application-service.ts",
+      "integrity_sha256": "b85d573fe964bee37b0e4941621b53496d297041435cc5ff663e37b9a2a7f5ef",
+      "classification": "NO_PATIENT_DATA",
+      "note": "转写/标注/修订/草稿应用服务，默认 locked ASR 与生成器。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/cursor/aci-0119-speaker-label-note-draft@c2a38f8506a3a3822289277f0ddbd472c3d920e4/services/integration/migrations/0013_create_clinical_scribe_transcript.sql",
+      "integrity_sha256": "59a3182bf40c36981df5b2f84a9a15aa34974fa813e18caacd97f42fb854834b",
+      "classification": "NO_PATIENT_DATA",
+      "note": "转写与 working-layer 草稿表；审计复用既有表。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/cursor/aci-0119-speaker-label-note-draft@c2a38f8506a3a3822289277f0ddbd472c3d920e4/services/integration/src/routes/clinical-scribe.ts",
+      "integrity_sha256": "bc2e132bc6bd8b932e63038b9baa781ef50cee9e491d810d7231cbb7f14b17b1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "转写与草稿公开路由；权限复用 READ/CONTROL。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/cursor/aci-0119-speaker-label-note-draft@c2a38f8506a3a3822289277f0ddbd472c3d920e4/apps/doctor-web/src/AppClinicalScribePanel.tsx",
+      "integrity_sha256": "df071f513db887f9f2d29fc01992943ccc916d3ca74c351615ec598a38dc58fb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "手工说话人标注与草稿生成；失败继续手工病历。"
+    },
+    {
+      "kind": "contract",
+      "uri": "git://local/cursor/aci-0119-speaker-label-note-draft@c2a38f8506a3a3822289277f0ddbd472c3d920e4/docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "2d84207c34b26d8a633ed0697d8bda80ec05a265821ef9f8ee44b2a2b3f5828c",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0119 转写/标注/修订/草稿契约。"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0119-self-validation.md",
+      "integrity_sha256": "5ba4ed9b44a4f450d1b38d6f3839990947423c2896538e80a389adc909375a82",
+      "classification": "NO_PATIENT_DATA",
+      "note": "自验命令、结果、未验证项与安全边界。"
+    }
+  ],
+  "contracts_produced": [
+    "Manual speaker label and span revision domain rules",
+    "Runtime-locked scribe note-draft generator seam and SYNTHETIC_TEST_ONLY fake",
+    "DRAFT_AI_GENERATED working-layer note draft with source spans",
+    "Transcript/note-draft HTTP contract with MANUAL_WORKFLOW degradation"
+  ],
+  "risk_and_fallback": "真实 ASR/LLM Provider、D-03、音频、IAM/OIDC、对象存储/KMS、E2E 与生产均未验证；fast-uri 公告仍开放。默认 ASR 与草稿生成器始终不可用且不网络调用，调用方保持 MANUAL_WORKFLOW。若独立复核失败，保留交付基线 65f707a，不合入候选。",
+  "handoff": {
+    "next_agents": ["verification-release", "clinical-safety"],
+    "acceptance_conditions": [
+      "由非 cursor@host 主体在 exact commit c2a38f8506a3a3822289277f0ddbd472c3d920e4 上逐文件复核",
+      "独立复跑定向测试、全仓 typecheck、lint、format、test、build、敏感扫描与 git diff check",
+      "核验默认 speaker=UNKNOWN、修订保留 originalText/uncertainty、草稿仅为 DRAFT_AI_GENERATED",
+      "核验 runtime-locked ASR/生成器无网络调用且稳定要求 MANUAL_WORKFLOW",
+      "核验 fake 未进入 server.ts，且审计不含转写/草稿正文",
+      "签发独立 ValidationReport 后方可提请项目所有者最终人工审批"
+    ],
+    "blocked_by": [
+      "等待非 cursor@host 独立复核 exact candidate SHA",
+      "运行时 ASR/LLM 等待 D-03 与真实 Provider 集成/隐私证据"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": true,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0119-owner-controlled-implementation-authorization.json",
+        "integrity_sha256": "9a649c65d6bb3bb739be01022f5daf1b519dd39e6276b6a68af51e05739466e0",
+        "classification": "NO_PATIENT_DATA",
+        "note": "受控实现获批；真实 Provider 与运行时 ASR/LLM 未获批。"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/cursor@host",
+      "integrity_sha256": "38ec3e8a319be25d0e1f992517d1ec706a9d35f8866afa1456232bb09ff47baf",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0119 实施者 cursor@host。"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/codex@host",
+      "integrity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "classification": "NO_PATIENT_DATA",
+      "note": "独立复核主体约定为 codex@host，必须不是 cursor@host。"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/project_owner@ai-clinic-os",
+      "integrity_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "classification": "NO_PATIENT_DATA",
+      "note": "项目所有者人工审批主体。"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "8a49158b7d271c40e1518eca2815acf15a7e5cbfee28c828cffe8c412f26f150"
+}

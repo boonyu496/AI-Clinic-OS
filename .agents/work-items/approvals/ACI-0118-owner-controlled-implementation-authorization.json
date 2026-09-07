@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "ACI-0118-OWNER-CONTROLLED-IMPLEMENTATION-AUTHORIZATION",
+  "work_item_id": "ACI-0118",
+  "decision": "AUTHORIZE_PROVIDER_NEUTRAL_IMPLEMENTATION_WITH_RUNTIME_ASR_LOCK",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-06T23:26:00+08:00",
+  "authorization_source": "direct project-owner instruction in the current Codex task",
+  "owner_instruction": "开始执行完成 ACI-0118",
+  "implementation_principal": "codex@host",
+  "validation_principal": "reviewer.independent",
+  "implementation_authorized": true,
+  "runtime_asr_authorized": false,
+  "provider_selection_status": "NOT_SUPPLIED",
+  "approved_implementation_boundary": [
+    "允许实现 Provider 无关的单方法批量转写 port、输入输出契约、时间戳、置信度、不确定片段与稳定失败分类。",
+    "允许实现 SYNTHETIC_TEST_ONLY fake adapter 与契约测试；fake 不得进入生产装配或被描述为真实 Provider 集成。",
+    "允许实现不可信 Provider 响应的确定性校验与映射模块，但不允许添加真实 Provider SDK、URL、凭据、账号或网络调用。",
+    "允许复用 ACI-0117 的 tenant/clinic/Encounter scoped 临时音频引用；不得读取或持久化真实音频、长转写或患者身份数据。",
+    "超时、不可用、非法响应、空结果和低置信度必须显式返回稳定结果或错误，调用方继续 MANUAL_WORKFLOW。",
+    "实现必须在 delivery/dlv00-clean-baseline@ddba971 的干净隔离工作树完成，候选由非 codex@host 主体独立复核。"
+  ],
+  "forbidden_actions": [
+    "禁止选择或连接真实 ASR/LLM Provider，禁止把 runtime_asr_authorized 改为 true。",
+    "禁止采集、上传或处理真实音频或患者数据，禁止新增真实 Provider 依赖、凭据、域名或网络配置。",
+    "禁止把 fake、mock、静态响应或本地测试描述为真实第三方集成、E2E 或生产就绪。",
+    "禁止自动补全不确定临床陈述，禁止让 ASR 故障阻断手工问诊或病历记录。",
+    "禁止实施者自做独立验证或最终验收；禁止未经另行授权 merge、push 或 deploy。"
+  ],
+  "note": "本批准把“开始执行完成”解释为受控实现授权，而不是 D-03 Provider/数据处理选择。允许完成 Provider 无关 seam 与 fake 候选；真实 Provider 与运行时 ASR 继续 fail-closed。",
+  "integrity_sha256": "7de33653a16b15a5ae2d11305c253bbe4b6816cd3d8e69a248ba8deea3eb37b7"
+}

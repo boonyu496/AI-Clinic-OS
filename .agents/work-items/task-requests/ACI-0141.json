@@ -1,0 +1,125 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "2dc86eb4-dc1a-4062-bb6e-1bef8c9c4b7d",
+  "work_item_id": "ACI-0141",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "verification-release",
+  "correlation_id": "ca1856ff-803f-48ed-9e70-826f142e9087",
+  "causation_id": "19633e58-49e0-4a65-b7b4-d1d481a81062",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0141-owner-shared-root-repair-authorization.json",
+        "integrity_sha256": "616441f1d860736f801bfb202e4016bbc04340bc0a99e6f0c031125fc05ad5ce",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者明确授权共享树治理维修；仅限本地可逆快照、选择性吸收、守卫和候选提交。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "91011e62e4009e06722affcf6e0a461a4869d778a2c4d968f69924aaa14b7f39"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0141-owner-shared-root-repair-authorization.json",
+      "integrity_sha256": "616441f1d860736f801bfb202e4016bbc04340bc0a99e6f0c031125fc05ad5ce",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "audit",
+      "uri": "repo://AI-HANDOFF.md",
+      "integrity_sha256": "d9f0734f8bcbad88cb6a5fd9f63240413f37caf4237ec9c037e6c5005c21ed06",
+      "classification": "NO_PATIENT_DATA",
+      "note": "2026-09-07 10:54 共享工作树污染只读审计。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "7fb88d1576d3e7b72ec75c2b198788370663c16104a10b9bf3fd6b1c8c702182",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/governance/MULTI-AI-COLLABORATION-PROTOCOL.md",
+      "integrity_sha256": "21ea80996f7e3e32d3f1b87f21a06d572e1e624eabbde21e748301b9cddb495c",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE_AND_PRESERVE_SNAPSHOT",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0141-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "salvage_snapshot_integrity",
+          "selective_absorption_diff",
+          "shared_root_guard_tests",
+          "governance_validation",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "把长期脏共享根收敛为有不可变回退点的 clean 控制树，并在交付基线 65f707a 上形成选择性吸收治理/证据资产、共享根守卫和防复发制度的独立可审候选。",
+  "non_goals": [
+    "不修改临床业务代码、数据库迁移、API、权限、审计或运行配置",
+    "不把 salvage 分支整体合入交付分支",
+    "不推送、部署、删除远程 refs 或清理其他 worktree",
+    "不由实施者完成独立复核、最终验收或交付合入"
+  ],
+  "allowed_paths": [
+    ".agents/**",
+    ".evidence/**",
+    "docs/governance/**",
+    "AGENTS.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "README.md",
+    "package.json",
+    "C:/Temp/ai-clinic-os-handoff.md",
+    "C:/Temp/ai-clinic-shared-root-snapshot-20260907-1100.zip"
+  ],
+  "forbidden_actions": [
+    "禁止 reset --hard、git clean、强制 checkout 或未快照覆盖",
+    "禁止修改业务代码、迁移或临床契约",
+    "禁止将 salvage commit 当成交付候选",
+    "禁止实施者自我验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0141-owner-shared-root-repair-authorization.json",
+      "integrity_sha256": "616441f1d860736f801bfb202e4016bbc04340bc0a99e6f0c031125fc05ad5ce",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "本地 salvage commit/tag 与原始字节 ZIP 哈希",
+    "基于 delivery@65f707a 的治理维修候选",
+    "共享根 clean-state 守卫及单元测试",
+    "共享根控制树与隔离 worktree 强制制度",
+    "由非 codex@host 主体签发的独立 ValidationReport"
+  ],
+  "acceptance_criteria": [
+    "共享根原 172 路径有 commit 与原始字节 ZIP 双重回退证据",
+    "业务文件不从 salvage 覆盖当前交付基线，仅选择性吸收治理和已裁定证据资产",
+    "共享根守卫对 CLEAN、ACTIVE_LOCK_ONLY 和违规 dirty 状态有确定性测试",
+    "治理三检、Prettier、diff check 与敏感模式扫描通过",
+    "共享根最终切换控制分支前必须由非实施者独立复核 exact commit"
+  ],
+  "fallback": "任一哈希、治理检查或独立复核失败时保留共享根在 local salvage commit 6d4fad4，不切换控制分支，不影响 delivery@65f707a。",
+  "integrity_sha256": "e7eee830178b440806f0ce4ece5ef8c0cc305efa2ce1f34936cdb89e8631acca"
+}

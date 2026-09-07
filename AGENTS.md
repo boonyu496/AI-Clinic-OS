@@ -145,9 +145,10 @@ These rules apply to the entire repository. They are enforcement rules, not opti
 
 ## 多 AI 轮流开发（在岗锁与协作）
 
-- 本项目由多个 AI 工具轮流开发（`copilot@host`、`codex@host`、`codex@vm`、`antigravity@host`），共用同一份工作树。协作总纲为 `docs/governance/MULTI-AI-COLLABORATION-PROTOCOL.md`，所有工具专属指令文件只作入口指针，不重复定义规则。
+- 本项目由多个 AI 工具轮流开发（`copilot@host`、`codex@host`、`codex@vm`、`antigravity@host`、`cline@host`、`cursor@host`），共用同一个 Git repository。共享根只作控制树；业务、治理、证据与 Task 交接必须在明确 SHA 的 clean worktree 中完成。协作总纲为 `docs/governance/MULTI-AI-COLLABORATION-PROTOCOL.md`。
 - **一次只有一个 AI 在岗。** 开工前 MUST 读取根目录 `AI-ONDUTY.md`：状态为 `FREE`（或已按总纲第 2.1 节接管过期锁）才能修改代码；状态为 `ACTIVE` 且非本身份时，只做只读分析或停止，不并行修改同一工作树。
-- 上岗后在 `AI-ONDUTY.md` 填写统一身份（`工具@主机`）、当前主线任务、允许修改路径、起始 SHA，并把状态改为 `ACTIVE`；离岗时改回 `FREE` 并写清下一步。
+- 上岗前和离岗后 MUST 运行 `corepack pnpm validate:shared-root`。`FREE` 时共享根 MUST clean；`ACTIVE` 时只允许 `AI-ONDUTY.md` 暂时 dirty。其他路径一旦出现在共享根状态中，立即 `STOP_NO_WRITE`。
+- 上岗后在 `AI-ONDUTY.md` 填写统一身份、当前主线任务、允许修改路径、任务 worktree 与起始 SHA，并改为 `ACTIVE`；离岗时先提交任务候选，再更新/提交共享根控制账本并恢复 `FREE + clean`。
 - 当前该做什么只能来自唯一真相链（`AI-ONDUTY.md` → 受控工单与交接 → `NEXT-TASK-ROADMAP.md` → 交付计划），任务须映射到交付计划工作包，MUST NOT 自行发明范围。
 - 评审按风险分级：低风险自检 + CI；中/高风险由**其他 AI** 独立复审，且实施者 MUST NOT 对自己的候选做最终验收（详见总纲第 5 节，与本文件高风险主体分离要求一致）。
 

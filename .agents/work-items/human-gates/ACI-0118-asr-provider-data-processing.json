@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0118-ASR-PROVIDER-DATA-PROCESSING",
+  "work_item_id": "ACI-0118",
+  "state": "IMPLEMENTATION_AUTHORIZED_RUNTIME_LOCKED",
+  "approver_role": "CLINICAL_PRIVACY_SECURITY_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "implementation_principal": "codex@host",
+  "validation_principal": "reviewer.independent",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "MANUAL_WORKFLOW",
+  "authorization_source": "direct project-owner instruction in the current Codex task to claim ACI-0118",
+  "owner_instruction_summary": "上岗领取：ACI-0118",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "runtime_asr_authorized": false,
+  "required_decisions": [
+    "选择经批准的 ASR Provider 或本地处理方案，并记录供应商、模型/版本、用途、费用与替代方案。",
+    "批准音频和转写的数据处理地点、数据处理协议、二次使用/训练禁令、保留与删除语义。",
+    "冻结 Provider 无关的批量转写契约：时间戳、置信度、不确定片段、语言与稳定失败语义。",
+    "指定非 codex@host 的独立验证主体，并绑定从 delivery/dlv00-clean-baseline@ddba971 出发的干净 exact-SHA 基线。"
+  ],
+  "approved_materials": [
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0118-owner-controlled-implementation-authorization.json",
+      "integrity_sha256": "664e3c58812372b49daa7fe5f2a75ac0376fcebd4b527c1854d568d26a96d238"
+    }
+  ],
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0118-owner-controlled-implementation-authorization.json",
+    "integrity_sha256": "664e3c58812372b49daa7fe5f2a75ac0376fcebd4b527c1854d568d26a96d238"
+  },
+  "decision": "CONTROLLED_PROVIDER_NEUTRAL_IMPLEMENTATION_APPROVED_RUNTIME_ASR_LOCKED",
+  "decided_at": "2026-09-06T23:26:00+08:00",
+  "note": "项目所有者指令“开始执行完成 ACI-0118”批准 Provider 无关 seam、确定性映射校验与 SYNTHETIC_TEST_ONLY fake adapter 的受控实现。未提供 D-03 Provider/数据处理选择，真实 Provider 与运行时 ASR 仍未授权。",
+  "integrity_sha256": "ae32c489b97770e5419b648d74ec637a73ec0c2086dc8dcfdf1f6a3973bfc02e"
+}

@@ -1,0 +1,168 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "4fe9cb52-545f-48a3-803f-3e5cd5b3b2df",
+  "work_item_id": "ACI-0114",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "1a533662-2bdc-4bff-875c-f21ea2caf6c6",
+  "causation_id": "7d7809df-2ae1-4d69-a914-8ed3cdcfcc89",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/approvals/ACI-0114-clinical-safety-contract-approval.json",
+        "integrity_sha256": "3f42986b15e23ee9a1b3c4195b9901e84dfa1f433f663bb4f023790eb97dd3c4",
+        "classification": "NO_PATIENT_DATA",
+        "note": "临床安全负责人已正式批准 NOT_ESTABLISHED 方案与 ADR-008 实施契约。"
+      },
+      "issuer": "clinical_safety_owner@construction",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "45327fe538d1033e3812057873a702a099442c577d0e4b205fb6eca07da36334"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/approvals/ACI-0114-clinical-safety-contract-approval.json",
+      "integrity_sha256": "3f42986b15e23ee9a1b3c4195b9901e84dfa1f433f663bb4f023790eb97dd3c4",
+      "classification": "NO_PATIENT_DATA",
+      "note": "临床安全负责人批准 NOT_ESTABLISHED 方案与 ADR-008 契约。"
+    },
+    {
+      "kind": "validation_report",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0114-contract-independent-review.json",
+      "integrity_sha256": "85069a766cfcd06d4b66c54eaf35e169a911c23087c40ec2177836e543239cee",
+      "classification": "NO_PATIENT_DATA",
+      "note": "antigravity@host 对 exact commit 683ca639 完成独立复核，结论 PASS。"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0114-clinical-safety-contract-review.json",
+      "integrity_sha256": "1c84fff2db8e9c313abfa758fb85ca344fd4f5aa39c8ca9184e78df1523dc9a4",
+      "classification": "NO_PATIENT_DATA",
+      "note": "临床安全契约审查门禁已置为 GRANTED。"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0114-before-implementation.json",
+      "integrity_sha256": "e2f81397d6b7054a95f8f23b700fb205afc7590d392aed9e457bb566ce40bd6d",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施前门禁全部前置证据闭环，已授权进入业务代码实施阶段。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md",
+      "integrity_sha256": "252478714aa7f00694f6001a3c2d6569b027a2a40fb6d1bb626feadcdf6254e5",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ADR-008 生命体征与过敏史临床安全契约已正式获批。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_AFTER_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0114-REVIEW",
+        "when": "AFTER_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "integration_tests",
+          "rbac_qualification_tests",
+          "allergy_safety_tests",
+          "durable_audit_tests",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "在 services/integration 中实施 Observation 生命体征与 AllergyIntolerance 过敏史的最小服务端读写切片，落实 ADR-008 契约与 NOT_ESTABLISHED 缺省方案。",
+  "non_goals": [
+    "不把病史扩展为 Condition 正式诊断、Composition 正式病历或 MedicationRequest 处方",
+    "不由 AI 自动推断、补全或确认过敏、生命体征或明确无过敏状态",
+    "不建立 Medplum 之外的 Observation、AllergyIntolerance 或患者病史事实源",
+    "不违反实施者与验证者分离原则，实施者严禁自我验收"
+  ],
+  "allowed_paths": [
+    "services/integration/src/**",
+    "services/integration/migrations/**",
+    "services/integration/package.json",
+    "apps/doctor-web/src/**",
+    "docs/**",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止把空集合或未询问解释为无已知过敏(NKA)；缺少事实时统一返回 NOT_ESTABLISHED",
+    "禁止客户端提供自由文本单位或未经批准的单位换算，必须使用 ADR-008 规定的 canonical UCUM 单位",
+    "禁止客户端自报 performer 或 recorder，必须由服务端 PractitionerRole 派生",
+    "禁止未具备 PHYSICIAN 资格的 DOCTOR 确认/否定过敏或确认 NKA",
+    "禁止硬删除 Observation 或 AllergyIntolerance 历史，更正必须使用 version-aware update 与追加审计",
+    "禁止在所需审计失败时完成 Medplum 写入；timeout-after-success 或 outcome 失败时返回 503 CLINICAL_WRITE_OUTCOME_UNKNOWN 并按同一幂等键等待对账",
+    "禁止在普通日志中记录数值、过敏物质、反应文本、FHIR 原文或患者身份",
+    "禁止实施者对自己的代码候选做最终验收"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA",
+      "note": "临床事实归属、tenant/clinic scope、权限、审计、失败关闭和测试强制规则。"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "485a0f7cceea1583da06a5f5482b1a6dd9e9e68e16415fda606018434229054c",
+      "classification": "NO_PATIENT_DATA",
+      "note": "同步 API、幂等、错误信封与外部依赖失败语义。"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "a8909f6ea986dbc3b755cfbc58cafb08e13753e95e8b3ec6b237b8f6f5efbd3a",
+      "classification": "NO_PATIENT_DATA",
+      "note": "服务端角色与专业资格边界：PHYSICIAN 专属确认过敏与 NKA。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/10-AUDIT-SPEC.md",
+      "integrity_sha256": "ed46ca7da002421dffbff1477a4c6e41c326acdc3a7ec3bfe5608de3b2034b2c",
+      "classification": "NO_PATIENT_DATA",
+      "note": "敏感读写的 append-only 审计、Durable Intent 与最小化日志边界。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/16-TEST-STRATEGY.md",
+      "integrity_sha256": "27eb7bf3940a7fd1cd736a78d707e27f931e966d6d7c593541e2758c9fa90339",
+      "classification": "NO_PATIENT_DATA",
+      "note": "单元、契约、集成、权限、审计失败和临床安全负向测试要求。"
+    }
+  ],
+  "expected_outputs": [
+    "生命体征与过敏史服务端读写端点与数据转换",
+    "Durable audit intent/outbox 与 outcome-unknown 对账机制及迁移 0009",
+    "Medplum gateway 读写适配与 version-aware 409 冲突处理",
+    "单元测试、契约测试、权限与审计失败负向测试全量通过",
+    "AgentOutput 交付工件及待独立复核记录"
+  ],
+  "acceptance_criteria": [
+    "Observation 只接受批准的固定 LOINC/UCUM 组合，保留服务端 performer 与 effective time，拒绝隐式换算与未来时间",
+    "AllergyIntolerance 区分 unconfirmed/confirmed/refuted/entered-in-error；缺少事实时只返回 NOT_ESTABLISHED",
+    "PHYSICIAN 资格专属权限校验，NKA 建立时调和已有 active 过敏",
+    "写入高风险操作实现 Durable Intent -> Medplum conditional/versioned write -> Append-only outcome，审计失败安全失败关闭",
+    "测试覆盖全组合验证、权限边界、审计不可用 503、重复幂等键重放与错误信封",
+    "实施后生成规范 AgentOutput 并由独立 AI 主体复审"
+  ],
+  "fallback": "审计不可用或外部服务故障时安全失败关闭返回 503，保留人工病历与手工操作流程。",
+  "integrity_sha256": "17cb4e9be79c385e6b48c68ae4916e9d3661218db21ed0ba36a43b10233b7454"
+}

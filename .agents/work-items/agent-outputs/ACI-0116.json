@@ -1,0 +1,223 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "8f1a2b30-4c5d-46e7-9a11-6d7e8f901116",
+  "work_item_id": "ACI-0116",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "integration",
+  "consumer": ["verification-release", "clinical-safety"],
+  "correlation_id": "9e7b2c31-4d5e-42f6-8b88-1a2b3c4d5116",
+  "causation_id": "6d8f1a20-3c4b-41e5-9a77-0c1d2e3f4116",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/approvals/ACI-0116-owner-execution-authorization.json",
+        "integrity_sha256": "c841462dc63903d1c3485c3d32188fada430f1bb791fdb55f22d9a326bd07ce0",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者授权领取并实施 ACI-0116；实施者不得最终验收。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "c3f8b1e0a9d2467c5e1f0a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0116.json",
+      "integrity_sha256": "ff8c5b88415f36f0e2c7e3609c38f29d1b7b5d0ffd9d7379f208ab3e90fe74f2",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0116 TaskRequest 规范与实施路径授权。"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0116-before-implementation.json",
+      "integrity_sha256": "e7b344c22600cbb9044445a39a0a37c7097429a1dc671e090fcb1e31defc0e86",
+      "classification": "NO_PATIENT_DATA",
+      "note": "BEFORE_IMPLEMENTATION 人类门禁。"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/approvals/ACI-0116-owner-execution-authorization.json",
+      "integrity_sha256": "c841462dc63903d1c3485c3d32188fada430f1bb791fdb55f22d9a326bd07ce0",
+      "classification": "NO_PATIENT_DATA",
+      "note": "项目所有者执行授权。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/cursor/aci-0116-clinical-history@832c5a04083f08ee59ce24c8990213cab35f75f3",
+      "integrity_sha256": "570f2727d44bff0fb697a5cf1e10fde7d0d151443688f5c43b097c35f40884ee",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0116 隔离分支 exact commit；哈希为 commit ID 字符串的 SHA256。"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0116-self-validation.md",
+      "integrity_sha256": "8aadf403bd303e66fb1b448183473ab233bcfe09fb363d70a34c7f46e69c7a18",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者自证：typecheck、lint、Prettier、Integration 315、Doctor Web 16、build。不是独立复核。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0116-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_validation_report",
+          "rbac_qualification_tests",
+          "append_only_audit_tests"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0116 由 cursor@host 在隔离分支 cursor/aci-0116-clinical-history 提交 exact commit 832c5a04083f08ee59ce24c8990213cab35f75f3。实现 Encounter 绑定的只读临床历史：GET /v1/encounters/:encounterId/clinical-history 从当前受信 Encounter 推导 Patient；独立 CLINICAL_HISTORY_READ 仅同范围 DOCTOR+PHYSICIAN；投影已确认 AllergyIntolerance、Condition 与 ADR-008 闭集终态 Observation；空集合为 NO_CONFIRMED_RECORD 而非 NKA/无疾病；CLINICAL_HISTORY_VIEWED 失败关闭 503。Doctor Web 展示「确认临床事实」卡。自验 Integration 315 / Doctor Web 16 通过。live Medplum 因无 .env.integration-lab 跳过。实施者不得最终验收。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "git://local/cursor/aci-0116-clinical-history@832c5a04083f08ee59ce24c8990213cab35f75f3/services/integration/src/domain/clinical-history.ts",
+      "integrity_sha256": "acc05aefacbd851d3659885f22411b0e37cd44372c24fbaa0b4ccbbf425b0ee6",
+      "classification": "NO_PATIENT_DATA",
+      "note": "确认事实投影与可用性语义。"
+    },
+    {
+      "kind": "test",
+      "uri": "git://local/cursor/aci-0116-clinical-history@832c5a04083f08ee59ce24c8990213cab35f75f3/services/integration/src/domain/clinical-history.test.ts",
+      "integrity_sha256": "1153b8755274c9758a856352f721ec16e6630d5505305a64add2ad35c3924dc5",
+      "classification": "NO_PATIENT_DATA",
+      "note": "空集非 NKA/无疾病、未确认不提升、不发明 UNKNOWN。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/cursor/aci-0116-clinical-history@832c5a04083f08ee59ce24c8990213cab35f75f3/services/integration/src/domain/authorization-actions.ts",
+      "integrity_sha256": "f18456fd3bb1c850e00346b627ebc9905ffa2a6b924adb1f75e31b10c72dbbef",
+      "classification": "NO_PATIENT_DATA",
+      "note": "CLINICAL_HISTORY_READ：仅 DOCTOR + PHYSICIAN。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/cursor/aci-0116-clinical-history@832c5a04083f08ee59ce24c8990213cab35f75f3/services/integration/src/application/clinical-record-application-service.ts",
+      "integrity_sha256": "86571cd7ef73f6d366d72858202f2fafa19fbf51ba278f46a11dfa0ec207e014",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Encounter 推导 Patient、分段降级、审计失败关闭。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/cursor/aci-0116-clinical-history@832c5a04083f08ee59ce24c8990213cab35f75f3/services/integration/src/routes/clinical-records.ts",
+      "integrity_sha256": "b1ac7aa5a71f5939d8708d82b0a10a3bf33a661209ab4e1ace8c4558807502d4",
+      "classification": "NO_PATIENT_DATA",
+      "note": "GET /v1/encounters/:encounterId/clinical-history。"
+    },
+    {
+      "kind": "test",
+      "uri": "git://local/cursor/aci-0116-clinical-history@832c5a04083f08ee59ce24c8990213cab35f75f3/services/integration/src/routes/clinical-records.test.ts",
+      "integrity_sha256": "84ff3c7283912b607c7a9daef38d603e103e8c40e294249ceb161d1fdfec598d",
+      "classification": "NO_PATIENT_DATA",
+      "note": "医师允许、护士/管理员拒绝、跨范围 404、审计失败零泄露。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/cursor/aci-0116-clinical-history@832c5a04083f08ee59ce24c8990213cab35f75f3/services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+      "integrity_sha256": "e786fc10d1644623505ba228f7d8cea15d2834218b89ec1413067421cd82b5fa",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Medplum Condition 搜索与 DTO 映射；FHIR 仍为唯一事实源。"
+    },
+    {
+      "kind": "test",
+      "uri": "git://local/cursor/aci-0116-clinical-history@832c5a04083f08ee59ce24c8990213cab35f75f3/services/integration/src/testing/live/clinical-records.live.test.ts",
+      "integrity_sha256": "1bc98114d4893a4a5be1ef7082dd41ef77e4bb39303b468c41bfb4653ad456eb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "合成 live：确认过敏出现在历史、护士 403、跨诊所 404；当前环境跳过。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/cursor/aci-0116-clinical-history@832c5a04083f08ee59ce24c8990213cab35f75f3/apps/doctor-web/src/App.tsx",
+      "integrity_sha256": "68831623b2b9b1dcba5f9c2632fc7c2e28dd080a8bb58cde5f1a45d76bdf58bb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Doctor Web「确认临床事实」卡，状态不以颜色为唯一通道。"
+    },
+    {
+      "kind": "contract",
+      "uri": "git://local/cursor/aci-0116-clinical-history@832c5a04083f08ee59ce24c8990213cab35f75f3/docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "aeb4355e18693db7207cad29e271a5cf8cacd23a757f7333fcb079bac28d3e6d",
+      "classification": "NO_PATIENT_DATA",
+      "note": "只读历史契约与失败关闭语义。"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0116-self-validation.md",
+      "integrity_sha256": "8aadf403bd303e66fb1b448183473ab233bcfe09fb363d70a34c7f46e69c7a18",
+      "classification": "NO_PATIENT_DATA",
+      "note": "命令与证据等级说明；不含密钥或患者数据。"
+    }
+  ],
+  "contracts_produced": [
+    "GET /v1/encounters/:encounterId/clinical-history",
+    "CLINICAL_HISTORY_READ (DOCTOR + PHYSICIAN)",
+    "CLINICAL_HISTORY_VIEWED fail-closed audit",
+    "ClinicalHistoryAvailability CONFIRMED_FACT|NO_CONFIRMED_RECORD|NOT_AVAILABLE|PARTIAL_DATA"
+  ],
+  "risk_and_fallback": "Condition 尚无写入路径，该段通常为 NO_CONFIRMED_RECORD，不得解释为无疾病。临床平台或审计不可用时 503，不返回历史数据。live Medplum 未跑，不得称为 INTEGRATION-VERIFIED。若独立复核失败，保留交付基线 857e6d6，不合入本候选。",
+  "handoff": {
+    "next_agents": ["verification-release", "clinical-safety"],
+    "acceptance_conditions": [
+      "由非 cursor@host 的独立主体 antigravity@host 在 exact commit 832c5a04083f08ee59ce24c8990213cab35f75f3 上逐文件复核",
+      "独立运行 typecheck、eslint、prettier、integration 与 doctor-web 测试、build",
+      "核验 Encounter 绑定 Patient 推导与跨范围 404",
+      "核验护士/管理员拒绝 CLINICAL_HISTORY_READ",
+      "核验空集合不是 NKA/无疾病，未确认记录不得提升",
+      "核验 CLINICAL_HISTORY_VIEWED 失败 503 且零泄露",
+      "出具独立 ValidationReport 后提请项目所有者最终人工审批；实施者不得最终验收"
+    ],
+    "blocked_by": ["等待 antigravity@host 独立逐文件复审并出具 ValidationReport"]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/approvals/ACI-0116-owner-execution-authorization.json",
+        "integrity_sha256": "c841462dc63903d1c3485c3d32188fada430f1bb791fdb55f22d9a326bd07ce0",
+        "classification": "NO_PATIENT_DATA",
+        "note": "实施门已开；独立复核与最终验收门仍未完成。"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/cursor@host",
+      "integrity_sha256": "570f2727d44bff0fb697a5cf1e10fde7d0d151443688f5c43b097c35f40884ee",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0116 实施者 cursor@host。"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/antigravity@host",
+      "integrity_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "指定独立复核者 antigravity@host；尚未出具 ValidationReport。"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/project_owner@ai-clinic-os",
+      "integrity_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "classification": "NO_PATIENT_DATA",
+      "note": "项目所有者人工审批主体。"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+}

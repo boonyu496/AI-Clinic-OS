@@ -1,0 +1,157 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-0112",
+  "work_item_id": "ACI-0112",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "delivery/dlv00-clean-baseline@36f439c7e37d36231c7bd655b1fae204b0bb551a",
+  "commands": [
+    "corepack pnpm --filter @ai-clinic/integration test",
+    "corepack pnpm --filter @ai-clinic/doctor-web test",
+    "corepack pnpm typecheck",
+    "corepack pnpm lint",
+    "corepack pnpm build",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "Get-FileHash SHA256 (task-requests, approvals, agent-outputs, evidence, ADR-007, migration 0008, routes, gate)"
+  ],
+  "results": [
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration test (36 test files / 189 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/routes/patients.test.ts",
+        "integrity_sha256": "42687a1e73c8bd52078aa5bb4ed05ae8a0433eb9edddcc36c5bfab0d7863aaba"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web test (1 test file / 16 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://apps/doctor-web/src/App.test.tsx",
+        "integrity_sha256": "264db2f5bab099cc8c9692560be582afdac038e80a15ce5d2c3afb00f5b5c7c5"
+      }
+    },
+    {
+      "command": "corepack pnpm typecheck (packages/ui, services/integration, apps/doctor-web PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/domain/patient-confirmation.ts",
+        "integrity_sha256": "264db2f5bab099cc8c9692560be582afdac038e80a15ce5d2c3afb00f5b5c7c5"
+      }
+    },
+    {
+      "command": "corepack pnpm lint (eslint . EXIT 0 across workspace)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/routes/patients.ts",
+        "integrity_sha256": "42687a1e73c8bd52078aa5bb4ed05ae8a0433eb9edddcc36c5bfab0d7863aaba"
+      }
+    },
+    {
+      "command": "corepack pnpm build (services/integration tsc build & doctor-web Vite bundle PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://apps/doctor-web/src/App.tsx",
+        "integrity_sha256": "264db2f5bab099cc8c9692560be582afdac038e80a15ce5d2c3afb00f5b5c7c5"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs (AGENT_GOVERNANCE_CONSTRUCTION=PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/scripts/check-governance.mjs",
+        "integrity_sha256": "526a9421f9d80a93fad17f007707988c749143b330f6519e4c1c5c5e175333c1"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs (CONSTRUCTION_WORK_ITEMS=PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/scripts/check-work-items.mjs",
+        "integrity_sha256": "cc72cc62faaf4ed82847b36a7631d4ab5ba8cf98a19dc5da04e0b406622e9185"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs (HANDOFF_CONTINUITY=PASS tasks=9)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/scripts/check-handoffs.mjs",
+        "integrity_sha256": "8f0f100362babbe62bfe5bf7889cf871462f0e5c40ec90ae07b6e053e2656ad8"
+      }
+    },
+    {
+      "command": "Get-FileHash SHA256: 读回核对受控引用哈希完整性",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0112.json",
+        "integrity_sha256": "264db2f5bab099cc8c9692560be582afdac038e80a15ce5d2c3afb00f5b5c7c5"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离合规：实施主体 codex@host ≠ 验证主体 antigravity@host ≠ 审批主体 project_owner@ai-clinic-os，满足总纲第 5 节与 AGENTS.md 高风险工作三权分立要求。",
+    "数据所有权与事实源边界：Medplum/FHIR 保持为 Patient 与 Encounter 唯一事实源；PatientConfirmationReceipt 仅为集成工作流门禁，不落入 FHIR Patient，不建立第二套患者事实源。",
+    "服务端人工确认回执机制：POST /v1/patients/:patientId/confirm 在可信 principal、服务端动作授权和 Medplum 标签 scope 校验均通过后，签发五分钟有效期回执，写最小 append-only 审计；未配置或审计失败时拒绝签发。",
+    "Encounter 创建前置门禁：POST /v1/encounters 必须提交 confirmationId，在调用 Medplum 前核验 tenant、clinic、actor、patient 与 Encounter 幂等键绑定并写绑定审计；绑定审计失败立即以 503 失败关闭，不调用下游 ClinicalGateway。",
+    "7 项关键安全负向场景全覆盖并通过：① 跨租户回执冒用拦截（403）；② 跨主体回执冒用拦截（403）；③ 跨患者回执冒用拦截（403）；④ 回执超过 5 分钟到期拦截（409）；⑤ 同一回执跨不同接诊请求重放拦截（409，允许同请求幂等重试）；⑥ 缺失确认回执直接建接诊拦截（400）；⑦ 绑定审计写入失败 fail-closed 拦截（503，阻断下游写）。补充验证确认审计失败 fail-closed 拦截（503，不签发回执）。",
+    "审计隐私与最小化：patient_confirmation_audit_event 表与仓储实现不记录患者姓名、手机号、搜索条件、FHIR JSON 原文、病历正文或 raw idempotency key；幂等键仅以 SHA-256 散列进入 resource_hash。",
+    "迁移与 ADR 裁定落地：新增 0008_create_patient_confirmation_audit_event.sql，未篡改 0001-0007 既有迁移；ADR-007 正式登记于 docs/adr/ADR-INDEX.md 并明确 construction-only 进程内门禁限制与生产持久化替代门禁。",
+    "前端 confirm-then-start 交互：Doctor Web 在已有候选与新患者建档两条路径均实现显式 confirmPatient 后再调用 startEncounter，不再信任前端本地点击状态作为凭据。"
+  ],
+  "unverified_items": [
+    "当前主机环境缺乏 docker/psql 运行时，0008 迁移未在真实 PostgreSQL 实例上执行 DDL 验证；已由 SQL 语法审查、字段/约束分析及 Mock SqlExecutor 单元测试覆盖，真实迁移仍待联调环境验证。",
+    "未连接真实 Medplum OAuth/FHIR 服务、生产 OIDC IdP、真实 PostgreSQL 审计数据库，未执行真实浏览器 E2E 或生产发布演练；本复审证明代码候选与静态/单元/集成测试有效，不得声明 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。",
+    "进程内 InMemoryPatientConfirmationGate 仅限 development/test 阶段使用，服务重启导致回执全部失效属设计预期的失败关闭行为；生产多实例部署所需的持久化/分布式回执或签名机制须经后续独立工作包/ADR 实施。",
+    "既有依赖树中存在 2 个 moderate 与 8 个 high 漏洞（fast-uri 经 Fastify/AJV 链路引入），属于既有基线遗留问题，本次未混入非关联依赖升级。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0112.json",
+      "integrity_sha256": "264db2f5bab099cc8c9692560be582afdac038e80a15ce5d2c3afb00f5b5c7c5"
+    },
+    {
+      "uri": "repo://.agents/work-items/ACI-0112.json",
+      "integrity_sha256": "8e8c44c0be35e4a12fe6fba323afb53fa1f5992228b3566fc73ce661d252362b"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0112.json",
+      "integrity_sha256": "9fdd591c387d61dcf6449fa3853d0910c87633dc39d2376b9367e12146178e9f"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0112-owner-implementation-authorization.json",
+      "integrity_sha256": "669182ec5072ba5b4f799268cd935ae76e0bdc08942f1dac41527b9c34de4065"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0112-self-validation.md",
+      "integrity_sha256": "002605e5fc9e27e4f6c766a4705df09784ea95d5c73a4e53d80c08f9dab44fdd"
+    },
+    {
+      "uri": "repo://docs/adr/ADR-007-SERVER-SIDE-PATIENT-CONFIRMATION-RECEIPT.md",
+      "integrity_sha256": "86705e5458839d7767004776f4a22676570cddaae32467569e8b0f71c30dc51c"
+    },
+    {
+      "uri": "repo://services/integration/migrations/0008_create_patient_confirmation_audit_event.sql",
+      "integrity_sha256": "1fab4882bc2aa85fb272c014d36ddf2551ab733b9d1a7f61c9fa7ca820333d0f"
+    },
+    {
+      "uri": "repo://services/integration/src/routes/patients.ts",
+      "integrity_sha256": "42687a1e73c8bd52078aa5bb4ed05ae8a0433eb9edddcc36c5bfab0d7863aaba"
+    },
+    {
+      "uri": "repo://services/integration/src/adapters/construction/in-memory-patient-confirmation-gate.ts",
+      "integrity_sha256": "f2fa77833ca8b02f775d811c67fd86690486945a886121f5fe21d2a0ce1e9f5e"
+    }
+  ],
+  "integrity_sha256": "7a35e6c1e95b340156d92db1f8876c241505c87decf01c70e9b46f5aa861ec31"
+}

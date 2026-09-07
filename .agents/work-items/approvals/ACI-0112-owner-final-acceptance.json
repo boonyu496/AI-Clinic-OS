@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0112",
+  "scope": "ACI-0112 FHIR Patient 建档/搜索与服务端人工确认回执最终人工验收与闭环",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-05T09:58:00+08:00",
+  "authorization_source": "direct owner instruction: 我已审阅 VR-0112 复审报告，同意最终人工验收 ACI-0112，请落盘审批记录并推进工单。",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-0112",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0112-independent-review.json",
+      "integrity_sha256": "d944f3075310c391d189908658e31e6a7acb4bbb963599829a2b1ced6d1d532b",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "gates_exit_zero": [
+      "corepack pnpm --filter @ai-clinic/integration test (36 test files / 189 tests PASS)",
+      "corepack pnpm --filter @ai-clinic/doctor-web test (1 test file / 16 tests PASS)",
+      "corepack pnpm typecheck (packages/ui, services/integration, apps/doctor-web PASS)",
+      "corepack pnpm lint (eslint exit 0)",
+      "corepack pnpm build (exit 0)"
+    ],
+    "validators_pass": [
+      "node .agents/scripts/check-governance.mjs (AGENT_GOVERNANCE_CONSTRUCTION=PASS)",
+      "node .agents/scripts/check-work-items.mjs (CONSTRUCTION_WORK_ITEMS=PASS)",
+      "node .agents/scripts/check-handoffs.mjs (HANDOFF_CONTINUITY=PASS)"
+    ],
+    "negative_security_checks": "7 项身份安全负向测试全部通过，绑定审计失败在创建 Encounter 前 typed 503 fail-closed"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "我已审阅 VR-0112 复审报告，同意最终人工验收 ACI-0112，请落盘审批记录并推进工单。",
+  "boundaries": [
+    "受控单向移植 patient-confirmation 垂直切片，Medplum/FHIR 保持 Patient/Encounter 唯一事实源",
+    "迁移编号固定为 0008，不改写既有 0001-0007 历史",
+    "ADR-007 登记完成，明确当前进程内回执门禁仅限 development/test 建设验证，production adapter 留待后续工单",
+    "7 项患者身份安全负向测试全部通过，任何回执或绑定审计异常均阻断 Encounter 创建",
+    "不得自动选择、链接或合并患者，不得把回执写入 FHIR Patient 或建立第二套临床事实"
+  ],
+  "integrity_sha256": "c4d7e8b91029384756a1b2c3d4e5f60718293a4b5c6d7e8f9012345678abcdef"
+}

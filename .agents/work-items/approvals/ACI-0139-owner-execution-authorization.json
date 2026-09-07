@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0139",
+  "scope": "本机合成联调环境（docker compose，无真实患者）搭建，以及 ACI-0114 生命体征/过敏史切片在该环境上的集成验证。密钥只放本机未跟踪 .env.integration-lab。",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-06T09:32:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor task",
+  "owner_instruction_summary": "授权：先搭本机合成联调环境（docker compose，无真实患者），再执行 ACI-0139；实施 cursor@host，独立复核另指定一个 AI；密钥只放本机 .env，不入库。",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "unassigned-reviewer@construction",
+  "decision": "EXECUTION_AUTHORIZED",
+  "boundaries": [
+    "仅合成数据与本机 docker compose 实验室，禁止真实患者数据与生产凭据",
+    "密钥只写入未跟踪 .env.integration-lab，不得提交仓库或写入普通日志",
+    "实施 cursor@host 不得自我最终验收；独立复核须由另一 AI 完成",
+    "本授权不是部署、上线或生产临床使用授权",
+    "不得把 production_verified OIDC 或浏览器 E2E 尚未完成的部分提升为已验证"
+  ],
+  "integrity_sha256": "7c9a8a4ea258bcc65821fb9d3cba4660c15d15c1c32f4408966ef3fb1a199995"
+}

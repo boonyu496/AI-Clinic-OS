@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0116",
+  "title": "ACI-0116 临床历史视图与合成 Medplum 集成测试",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "在 CLIN-01 内实现 Encounter 绑定的只读临床历史视图：从当前受信 Encounter 推导 Patient，经独立 CLINICAL_HISTORY_READ（同范围 DOCTOR + PHYSICIAN）读取 AllergyIntolerance、Condition 与 ADR-008 闭集终态 Observation 的已确认事实，写入最小 CLINICAL_HISTORY_VIEWED 审计且失败关闭；Doctor Web 展示确认事实卡；并在 ACI-0139 合成 Medplum 实验室补充 contract/integration 测试。",
+  "non_goals": [
+    "不修改共享工作树未提交资产，不覆盖停车分支脏文件",
+    "不建立 clinical history 数据库、FHIR 镜像或第二套患者记录",
+    "不返回 AI 摘要、RAG、embedding、MedicationRequest、正式文书或处方/发药/收费",
+    "不把空集合解释为无已知过敏或无疾病，不自行发明 UNKNOWN",
+    "不引入患者端、跨诊所共享、批量导出或生产连接",
+    "不绕过三主体分离与独立复审"
+  ],
+  "allowed_paths": [
+    "services/integration/src/**",
+    "services/integration/migrations/**",
+    "apps/doctor-web/src/**",
+    "docs/**",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止把空集合、未询问或读取失败解释为无已知过敏(NKA)或无疾病",
+    "禁止护士、管理员或 AI 通过 CLINICAL_HISTORY_READ 读取临床历史",
+    "禁止在所需审计写入失败后返回任何临床历史数据",
+    "禁止在 Integration 持久化临床正文、过敏物质、生命体征数值或 FHIR 原文",
+    "禁止新增临床写入、确认、补正、处方或发药路径",
+    "禁止实施者对自己的代码候选做最终验收",
+    "禁止直接在共享工作树进行破坏性覆盖操作"
+  ],
+  "acceptance_criteria": [
+    "读取必须绑定当前受信 Encounter 推导的 Patient；跨租户/跨诊所/跨患者统一 404，不泄露存在性",
+    "仅 DOCTOR + PHYSICIAN + membership 可通过 CLINICAL_HISTORY_READ；护士与管理员默认拒绝",
+    "空过敏史不得显示为无已知过敏；空 Condition 不得显示为无疾病；读取失败标记 NOT_AVAILABLE",
+    "审计失败必须 503 且不返回临床数据；普通日志不得含临床正文或患者身份",
+    "Medplum/FHIR 仍为唯一临床事实源；Integration 只保存最小化审计引用哈希",
+    "Doctor Web 展示确认事实卡，状态不以颜色为唯一通道",
+    "全量自动化测试、typecheck、lint、Prettier、build 与治理三检通过",
+    "由非 cursor@host 的独立主体出具 ValidationReport；实施者不得最终验收"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0116-owner-final-acceptance.json",
+    "integrity_sha256": "d85a47adb899a5ff98958411574b17d0c7ba50150eb1b60f7b8357b388e29343"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0116.json",
+    "integrity_sha256": "ff8c5b88415f36f0e2c7e3609c38f29d1b7b5d0ffd9d7379f208ab3e90fe74f2"
+  },
+  "dependencies": ["ACI-0115", "ACI-0139"],
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0116.json",
+    "integrity_sha256": "7e3034cfe8231f2ad69c80c4b26b4c795f860a1bf318ebf3ed2e96cc7de561b6"
+  },
+  "notes": "项目所有者于 2026-09-06 指令「授权通过」，书面完成最终人工验收（ACCEPTED），并授权本地 ff-only 合入 delivery/dlv00-clean-baseline。候选 exact commit 832c5a04083f08ee59ce24c8990213cab35f75f3 已在隔离 worktree C:/Temp/aci0139-delivery-merge 成功 fast-forward 合入交付分支（tree 09f50ae37da84297421061ed403fc41059a1c451）。未 push origin、未部署。实施 cursor@host、复核 antigravity@host、审批 project_owner@ai-clinic-os 三主体分离完整闭环。",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0116-independent-review.json",
+    "integrity_sha256": "3e1f942990ae1a20d099f5c4f3c5e9ad45b92ab049b5cfcd5e0f41e2beb14f0f"
+  },
+  "integrity_sha256": "8433b933c4e516b54d3e79d4ea5406cb2e54c9c088830b521c9a67f2a30fc269"
+}

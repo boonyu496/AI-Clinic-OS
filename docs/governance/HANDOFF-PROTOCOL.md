@@ -4,11 +4,11 @@ AI Clinic OS 使用三层交接：根目录 `AI-ONDUTY.md` 记录“当前唯一
 
 ## 执行 AI 身份（MUST）
 
-由于多个 AI 工具轮流开发，每条交接记录（`AI-HANDOFF.md` 条目与 Task 交接更新）MUST 在开头标注执行者的统一身份 `工具@主机`（`copilot@host`、`codex@host`、`codex@vm`、`antigravity@host`），以便识别改动来源与责任主体。
+由于多个 AI 工具轮流开发，每条交接记录（`AI-HANDOFF.md` 条目与 Task 交接更新）MUST 在开头标注执行者的统一身份 `工具@主机`（`copilot@host`、`codex@host`、`codex@vm`、`antigravity@host`、`cline@host`、`cursor@host`），以便识别改动来源与责任主体。
 
 ## 更新时机
 
-接手前必须先读取该 Task 交接文件。开始实施后、进入阻塞状态、完成重要验证、请求人工决策、暂停以及交付时，执行者必须更新对应的 Task 交接文件；任务结束或暂停时，还必须向根目录 `AI-HANDOFF.md` 追加一条简短中文记录。
+接手前必须先读取该 Task 交接文件。开始实施后、进入阻塞状态、完成重要验证、请求人工决策、暂停以及交付时，执行者必须在本任务的 clean worktree 更新对应 Task 交接；任务结束或暂停时，还必须追加 `AI-HANDOFF.md`。任务候选提交完成后，再将同一摘要写入共享根控制账本并提交，使共享根恢复 `FREE + clean`。禁止把 Task 治理资产作为未跟踪文件留在共享根。
 
 ## 真实性规则
 

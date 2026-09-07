@@ -1,0 +1,167 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "9f8740aa-a937-42f0-b7ff-8b1f56a696ca",
+  "work_item_id": "ACI-0112",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "97f116aa-07d1-4dcc-b635-cda4afa097b8",
+  "causation_id": "c256f2b3-a6c7-458d-8ed9-776329d95f7a",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0112-owner-implementation-authorization.json",
+        "integrity_sha256": "669182ec5072ba5b4f799268cd935ae76e0bdc08942f1dac41527b9c34de4065",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者在当前 Codex 任务中明确授权领取并完成 ACI-0112。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.1.0",
+      "expires_at": "2026-12-31T15:59:59Z",
+      "scope_hash": "669182ec5072ba5b4f799268cd935ae76e0bdc08942f1dac41527b9c34de4065"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md#9",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA",
+      "note": "CLIN-01 要求患者匹配、Quick Visit、无 Appointment Encounter、范围和并发负向验证。"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md#2",
+      "integrity_sha256": "d4e35f37c0d266059f9f55516d4168f440ef250170a5cceffbdbcea9b885ed4f",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0112 队列槽：FHIR Patient 建档/搜索，候选匹配仅出证据，人工确认后使用。"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0133-independent-review.json",
+      "integrity_sha256": "cc28685233397710eccf0506de4ad7091776e0929ce7b6f823f3717e2ae11bad",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0133 独立复审确认受控部分吸收、0008/ADR-007 裁定及 7 项负向测试清单。"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0112-owner-implementation-authorization.json",
+      "integrity_sha256": "669182ec5072ba5b4f799268cd935ae76e0bdc08942f1dac41527b9c34de4065",
+      "classification": "NO_PATIENT_DATA",
+      "note": "本次实施的人类门禁回执。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI-0112-IMPLEMENTATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "ACI-0133 independent review",
+          "controlled partial absorption boundaries",
+          "seven negative patient-identity tests"
+        ]
+      }
+    ]
+  },
+  "objective": "在当前 delivery/dlv00-clean-baseline 上受控单向移植 patient-confirmation 垂直切片：保留 Medplum/FHIR 为 Patient 与 Encounter 唯一事实源，为既有候选增加服务端显式人工确认回执、最小化 append-only 审计和创建 Encounter 前的强制绑定校验，并同步 Doctor Web 调用、0008 迁移、ADR-007、契约文档及安全负向测试。",
+  "non_goals": [
+    "不执行患者自动匹配、自动合并或身份纠错，不把姓名、电话或证件片段作为唯一链接",
+    "不把确认回执写入 FHIR Patient 或建立第二套 Patient 临床事实",
+    "不引入生产级分布式回执、会话撤销或新的顶层服务；进程内 gate 仅限 development/test 建设验证",
+    "不修改正式病历确认、处方、发药、库存或财务路径",
+    "不整分支 merge/cherry-pick salvage 候选，不覆盖当前 server.ts 或既有迁移"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/patient*.ts",
+    "services/integration/src/domain/authorization-actions.ts",
+    "services/integration/src/domain/authorization.test.ts",
+    "services/integration/src/ports/patient-confirmation*.ts",
+    "services/integration/src/ports/clinical-gateway.ts",
+    "services/integration/src/database/patient-confirmation*.ts",
+    "services/integration/src/adapters/construction/in-memory-patient-confirmation*.ts",
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway*.ts",
+    "services/integration/src/routes/patients*.ts",
+    "services/integration/src/app*.ts",
+    "services/integration/src/server.ts",
+    "services/integration/migrations/0008_create_patient_confirmation_audit_event.sql",
+    "apps/doctor-web/src/App.tsx",
+    "apps/doctor-web/src/App.test.tsx",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "docs/03-FHIR-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/adr/ADR-007-SERVER-SIDE-PATIENT-CONFIRMATION-RECEIPT.md",
+    "docs/adr/ADR-INDEX.md",
+    ".agents/work-items/ACI-0112.json",
+    ".agents/work-items/task-requests/ACI-0112.json",
+    ".agents/work-items/approvals/ACI-0112-owner-implementation-authorization.json",
+    ".agents/work-items/handoffs/ACI-0112.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/agent-outputs/ACI-0112.json",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止仅凭前端按钮或浏览器状态把候选视为已确认",
+    "禁止在回执或审计中保存患者姓名、手机号、FHIR 原文、病历正文、凭据或原始幂等键",
+    "禁止在确认、绑定审计或范围校验失败后调用 ClinicalGateway 创建 Encounter",
+    "禁止改写或删除 0001-0007 既有迁移",
+    "禁止由实施者把自验结论提升为独立验收、E2E 或生产验证"
+  ],
+  "inputs": [
+    {
+      "kind": "contract",
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "6949a83bf6353a3add3b8b7e4fedf227dad0c423a3523c1a5ffe3e6cdd5ca875",
+      "classification": "NO_PATIENT_DATA",
+      "note": "服务端角色、成员关系、tenant/clinic 和 Patient scope 权限边界。"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/10-AUDIT-SPEC.md",
+      "integrity_sha256": "e6ccde69c0665c49f51dc9e900ac76f77f2cf66ad4fce01a009872b1bcd559e2",
+      "classification": "NO_PATIENT_DATA",
+      "note": "患者匹配确认审计与高风险写入失败关闭基线。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://salvage/dec01-pc01-patient-confirmation@76aa092bdb85f0801d2887406565ca2edf977002",
+      "integrity_sha256": "76aa092bdb85f0801d2887406565ca2edf977002000000000000000000000000",
+      "classification": "NO_PATIENT_DATA",
+      "note": "仅作为逐文件参考源；禁止整分支合入。"
+    }
+  ],
+  "expected_outputs": [
+    "服务端 patient confirmation receipt domain/ports/gate/audit repository 与受保护路由",
+    "Medplum scoped candidate read、Doctor Web confirm-then-encounter API 流程",
+    "0008 append-only 审计迁移与 ADR-007 登记",
+    "7 项指定身份安全负向测试及确认/审计/幂等正向测试",
+    "同步的 FHIR、Integration、Audit 与测试文档和 ACI-0112 交接证据"
+  ],
+  "acceptance_criteria": [
+    "候选搜索继续只返回脱敏匹配证据和 requiresHumanConfirmation，不自动选择、链接或合并患者",
+    "确认端点在可信 principal、服务端 authorization 与 Medplum tenant/clinic scope 均通过后才签发短生命周期回执",
+    "回执严格绑定 tenant、clinic、actor、patient 与单一 encounter idempotency key；过期或跨范围、跨主体、跨患者、跨请求重放均失败关闭",
+    "POST /v1/encounters 缺失或无效 confirmationId 时在审计和 ClinicalGateway Encounter 写入前返回稳定错误",
+    "确认与接诊绑定分别写最小化 append-only 审计，携带 correlation_id；绑定审计失败时不调用 ClinicalGateway",
+    "Doctor Web 对既有候选和新建患者都执行显式 confirm-then-start，不把本地点击状态当作服务端证据",
+    "新增迁移编号为 0008 且不改写 0001-0007；ADR-007 明确数据归属、权限、回滚和 construction-only 限制",
+    "ACI-0133 指定的 7 项负向测试全部存在并通过，相关包测试、lint、typecheck、build 与治理检查通过",
+    "完成后只标记 IMPLEMENTED_CANDIDATE/AWAITING_REVIEW，等待不同 AI 独立复审，不声明生产就绪"
+  ],
+  "fallback": "任何确认 gate、审计仓储、可信身份、Medplum scope 或数据库依赖缺失时返回显式失败并保持人工线下核对；不得创建 Encounter、不得伪造候选或审计成功。",
+  "integrity_sha256": "2f6b7927a449ca0c31639b05a2fd74c2cc7ff7a3bff0b8b18b8da6d69f7c74e4"
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0117-CONSENT-CONTRACT",
+  "work_item_id": "ACI-0117",
+  "state": "IMPLEMENTATION_AUTHORIZED_RUNTIME_LOCKED",
+  "approver_role": "CLINICAL_PRIVACY_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "implementation_principal": "codex@vm",
+  "validation_principal": "reviewer.independent",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "MANUAL_WORKFLOW",
+  "authorization_source": "direct project-owner instruction in the current Codex task to claim the next governed work item",
+  "owner_instruction_summary": "请上岗领取下一步工作",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "runtime_recording_authorized": false,
+  "required_decisions": [
+    "批准适用于目标诊所和司法辖区的录音告知/同意准确文本、语言、版本、生效日期以及患者或合法代理人确认方式。",
+    "批准拒绝、撤回、暂停、恢复、停止和误启动时的可见 UI 与审计语义；拒绝或撤回不得阻断手工接诊。",
+    "批准录音会话的角色与专业资格边界；仅允许当前 Encounter 范围内获授权的临床人员显式启动，禁止默认、后台或自动启动。",
+    "批准音频临时加密存储、密钥托管、访问审计和删除失败处置契约；若偏离基线的医生接受后或 24 小时先到即删除规则，必须另有音频保留 ADR 与明确授权。",
+    "指定非 codex@vm 的独立验证主体，并在实现前绑定干净的 exact-SHA 隔离基线。"
+  ],
+  "approved_materials": [
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0117-owner-controlled-implementation-authorization.json",
+      "integrity_sha256": "702014fcca83f194a7d35cf83b5836e1f79049b0173014ab75b550ddf847276c"
+    }
+  ],
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0117-owner-controlled-implementation-authorization.json",
+    "integrity_sha256": "702014fcca83f194a7d35cf83b5836e1f79049b0173014ab75b550ddf847276c"
+  },
+  "decision": "CONTROLLED_IMPLEMENTATION_APPROVED_WITH_FAIL_CLOSED_CONSENT_MATERIAL",
+  "decided_at": "2026-09-06T18:16:00+08:00",
+  "exact_consent_text_status": "NOT_SUPPLIED",
+  "note": "项目所有者以“授权，继续执行”批准受控实现。允许实现 consent material 校验、录音状态机、权限、审计与临时加密存储测试 seam；未提供准确同意文本，因此生产/真实录音仍未授权，缺少经批准 version/hash 时必须 fail-closed 并保持 MANUAL_WORKFLOW。",
+  "integrity_sha256": "85a39aed1a51c14ff9709ae7fda0dd840425c2bc689541b8a6f96e9e10a94a94"
+}

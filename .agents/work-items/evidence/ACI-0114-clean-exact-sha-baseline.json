@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "evidence_id": "ACI-0114-CLEAN-EXACT-SHA-20260905",
+  "work_item_id": "ACI-0114",
+  "recorded_by": "codex@vm",
+  "recorded_at": "2026-09-05T18:30:00+08:00",
+  "classification": "NO_PATIENT_DATA",
+  "source_baseline": {
+    "ref": "delivery/dlv00-clean-baseline",
+    "commit": "36f439c7e37d36231c7bd655b1fae204b0bb551a"
+  },
+  "isolated_worktree": {
+    "path": "C:/Temp/ai-clinic-os-aci0114-gate-baseline-20260905",
+    "branch": "codex/aci-0114-gate-baseline",
+    "code_baseline_commit": "9d60d296c88c5b0ca708fc6dc0e4e5fd7e91beb0",
+    "code_baseline_tree": "c7e3810e61e0920390e206059a86ee6fbc22ae4a",
+    "contract_candidate_commit": "683ca6396f05a44c8ef89d653373e1e22d77b6da",
+    "contract_candidate_tree": "8c6a4c67fa08110edcc73608e73b8613827da1ea",
+    "status_after_each_commit": "CLEAN",
+    "ancestry_check": "PASS"
+  },
+  "runtime": {
+    "host_identity": "codex@vm",
+    "os": "Windows VM",
+    "node_path": "C:/Users/chenb/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe",
+    "node_version": "v24.19.0",
+    "pnpm_path": "C:/Users/chenb/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback/pnpm.cmd",
+    "pnpm_version": "11.19.0",
+    "required_path_rule": "prepend bundled Node bin to PATH before invoking pnpm so child processes do not fall back to system Node 18"
+  },
+  "validation": [
+    {
+      "command": "pnpm --filter @ai-clinic/integration test",
+      "status": "PASS",
+      "result": "38 test files, 207 tests passed"
+    },
+    {
+      "command": "pnpm --filter @ai-clinic/doctor-web test",
+      "status": "PASS",
+      "result": "1 test file, 16 tests passed"
+    },
+    {
+      "command": "pnpm -r --if-present run typecheck",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm exec eslint .",
+      "status": "PASS"
+    },
+    {
+      "command": "pnpm -r --if-present run build",
+      "status": "PASS"
+    },
+    {
+      "command": "prettier --check on 35 supported candidate files plus git diff --check on all 36",
+      "status": "PASS",
+      "note": "SQL migration is not supported by the repository Prettier parser and was covered by git diff --check"
+    },
+    {
+      "command": "prettier --check on 7 ACI-0114 contract documents plus git diff --check",
+      "status": "PASS"
+    }
+  ],
+  "boundaries": [
+    "The dirty VMware shared checkout was not used as the implementation baseline.",
+    "The isolated commits are local only; no merge, push, deployment, or production release occurred.",
+    "Tests used local dependencies and fake/contract boundaries; no live Medplum, OIDC, PostgreSQL, browser E2E, or production verification occurred.",
+    "The contract candidate is PROPOSED and does not grant GATE-ACI0114-IMPLEMENTATION."
+  ],
+  "conclusion": "CLEAN_BASELINE_PASS_AND_CONTRACT_CANDIDATE_FROZEN",
+  "integrity_sha256": "8f130e9927a49bafad46a849d6ea94cbcedf4eb28ed0d9781fff2336dca10bc6"
+}

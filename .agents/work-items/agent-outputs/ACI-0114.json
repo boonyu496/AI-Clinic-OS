@@ -1,0 +1,239 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "eae8550e-8607-445a-82fc-320bd5e5d58c",
+  "work_item_id": "ACI-0114",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "integration",
+  "consumer": [
+    "verification-release",
+    "clinical-safety"
+  ],
+  "correlation_id": "097bb202-1d14-4915-955d-7149c1987ba9",
+  "causation_id": "9430d0fd-0b2a-4221-a075-aab837a8b600",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/approvals/ACI-0114-clinical-safety-contract-approval.json",
+        "integrity_sha256": "3f42986b15e23ee9a1b3c4195b9901e84dfa1f433f663bb4f023790eb97dd3c4",
+        "classification": "NO_PATIENT_DATA",
+        "note": "临床安全负责人批准 NOT_ESTABLISHED 方案与 ADR-008 实施契约。"
+      },
+      "issuer": "clinical_safety_owner@construction",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "45327fe538d1033e3812057873a702a099442c577d0e4b205fb6eca07da36334"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0114.json",
+      "integrity_sha256": "f20725e7828e17367863061d703794ee8009d6990b05fe688834b188bce9464b",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0114 superseding TaskRequest 与全套端点实施授权规范。"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0114-before-implementation.json",
+      "integrity_sha256": "e2f81397d6b7054a95f8f23b700fb205afc7590d392aed9e457bb566ce40bd6d",
+      "classification": "NO_PATIENT_DATA",
+      "note": "业务代码实施前门禁已授权。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/antigravity/aci-0114-correction-care-implementation@1675c265f6428f1ff890bec716c95001686f2d7c",
+      "integrity_sha256": "3f6ab04d08f89cf6a11f21917679e165934a98ad37799b87bfc6ff3c020e84d9",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施分支最终提交；包含 care relationship 门禁、更正命令端点、迁移 0010、全量测试套件、AMEND 状态保持修复与全仓 Prettier 格式化。"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/approvals/ACI-0114-correction-care-contract-approval.json",
+      "integrity_sha256": "59a614c0ce894d07de106eaaebb823fbe4013acd0dec7b5e4a8b65fd769de2b7",
+      "classification": "NO_PATIENT_DATA",
+      "note": "临床安全负责人关于两项补充契约的人工审批记录。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0114-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_validation_report",
+          "contract_addendum",
+          "integration_tests"
+        ]
+      }
+    ]
+  },
+  "claim_status": "TESTED",
+  "summary": "ACI-0114 全套端点（五端点 + care relationship 门禁 + 两条更正命令端点 + 迁移 0010）已在隔离分支 antigravity/aci-0114-correction-care-implementation (commit 1675c265f6428f1ff890bec716c95001686f2d7c) 完整实现并通过真实测试。经独立复核 VR-011404 返工后，修复了过敏史 AMEND 保持原 clinicalStatus 与 verificationStatus（ADR-008 补充 01 第 3.3 节），通过全仓 Prettier 检查，全仓 259 个单元与集成测试通过。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/services/integration/migrations/0009_create_clinical_record_audit_intent.sql",
+      "integrity_sha256": "d07a38e9c96f162b5a3f8a4a9af4031f668e6ee8ec01bfa95ff3e182381607d8",
+      "classification": "NO_PATIENT_DATA",
+      "note": "读取审计、写 intent 与 append-only outcome 迁移。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/services/integration/src/domain/clinical-records.ts",
+      "integrity_sha256": "a86b2517c52e3d5d11aa54895052ce9135009f541f1795d21f70e6b04700d855",
+      "classification": "NO_PATIENT_DATA",
+      "note": "生命体征 registry、过敏输入状态与 NKA 混合编码门禁。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/services/integration/src/routes/clinical-records.ts",
+      "integrity_sha256": "e9a4afd31bc22c757c70557d4a0f4796cec672d175e0278eb8d57d793eff9355",
+      "classification": "NO_PATIENT_DATA",
+      "note": "五个已冻结端点及岗位与临床资格精确配对。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/services/integration/src/application/clinical-record-application-service.ts",
+      "integrity_sha256": "df393d8482aba1812a3a8fc33ae8e2cf816050e0a35b6f6061930ffc8349b972",
+      "classification": "NO_PATIENT_DATA",
+      "note": "读取审计、幂等与写入结果未知失败关闭编排。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/services/integration/src/application/clinical-write-reconciler.ts",
+      "integrity_sha256": "980e34145e0a9c483f87c90f2751c4a437ee54e44df3c1a31b0e5a8a1c2e4488",
+      "classification": "NO_PATIENT_DATA",
+      "note": "同一幂等引用对账与单候选故障隔离。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/services/integration/src/database/clinical-write-intent-repository.ts",
+      "integrity_sha256": "47127a33c37f3e5dc557cd2747acb2aef146b65499e300deee6c219063e3521f",
+      "classification": "NO_PATIENT_DATA",
+      "note": "PostgreSQL durable intent/outcome 仓储。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+      "integrity_sha256": "05bfb51cae11b3cbb4eae9231b081e075a0ef17a0afbb95234a32f8a4cc973b4",
+      "classification": "NO_PATIENT_DATA",
+      "note": "FHIR R4 映射、scope、条件创建、版本冲突与 provider 响应校验。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/services/integration/src/server.ts",
+      "integrity_sha256": "c7a72b373b24d05b9a0802b8a303c1fca1f803455c2e468991da7aefb0c183dc",
+      "classification": "NO_PATIENT_DATA",
+      "note": "临床记录仓储装配与有重入保护的周期对账生命周期。"
+    },
+    {
+      "kind": "test",
+      "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/services/integration/src/application/clinical-record-application-service.test.ts",
+      "integrity_sha256": "26b87c2e3a778e3447d2cf693b3dd59c8ae73f97b47a379c22e58f24d74693c1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "审计失败、成功/PENDING 重放与 outcome unknown 负向测试。"
+    },
+    {
+      "kind": "test",
+      "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts",
+      "integrity_sha256": "fe5bbd7d772d6f4603c156907a8bb38cd9d48b6b22131467ddaebedf81d2ba6c",
+      "classification": "NO_PATIENT_DATA",
+      "note": "FHIR 映射、版本更新、原 recorder 保留与 provider 响应校验测试。"
+    },
+    {
+      "kind": "contract",
+      "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "8d72d66b71df84e0059bfe32f810b74abb2d93149d43889a2a05301a1b2433b4",
+      "classification": "NO_PATIENT_DATA",
+      "note": "五端点与运行时对账契约状态。"
+    },
+    {
+      "kind": "spec",
+      "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/docs/16-TEST-STRATEGY.md",
+      "integrity_sha256": "1dee122ea43b325d9ea776c5a133d81448b9ef8dd6fb1ef75a17bc760d313615",
+      "classification": "NO_PATIENT_DATA",
+      "note": "已验证与仍待真实集成的测试边界。"
+    },
+    {
+      "kind": "contract",
+      "uri": "git://local/codex/aci-0114-implementation@7ddb4361c9918b8a17c9b48bf3206c9e4facb569/docs/adr/ADR-008-ADDENDUM-01-CORRECTION-AND-CARE-RELATIONSHIP.md",
+      "integrity_sha256": "bb62f61da7507a55a715283399c845349fc5f28e17fb1e6852c41d211b8e70d6",
+      "classification": "NO_PATIENT_DATA",
+      "note": "更正端点与 encounter-bound care relationship 的精确候选契约；尚待临床安全批准及独立复核。"
+    }
+  ],
+  "contracts_produced": [
+    "GET /v1/patients/:patientId/vital-signs",
+    "POST /v1/encounters/:encounterId/vital-signs",
+    "GET /v1/patients/:patientId/allergies with NOT_ESTABLISHED",
+    "POST /v1/patients/:patientId/allergies as unconfirmed",
+    "POST /v1/patients/:patientId/allergies/:allergyId/verify",
+    "PROPOSED: POST /v1/patients/:patientId/vital-signs/:observationId/corrections",
+    "PROPOSED: POST /v1/patients/:patientId/allergies/:allergyId/corrections",
+    "PROPOSED: X-Care-Encounter-Id server-verified encounter-bound care relationship",
+    "Durable Intent -> Medplum -> Append-only Outcome -> periodic reconciliation"
+  ],
+  "risk_and_fallback": "Medplum/FHIR 仍是 Observation 与 AllergyIntolerance 唯一事实源；Integration 仅保存最小审计、幂等和对账元数据。审计不可用时失败关闭；不确定写入结果返回 503 并使用原幂等键等待对账。更正与 care relationship 已形成候选契约但尚未批准或实现，继续 STOP_NO_WRITE。真实 Medplum/OIDC/PostgreSQL、浏览器 E2E、远程 CI、合并与部署均未验证；依赖审计还报告继承的 fast-uri 漏洞。",
+  "handoff": {
+    "next_agents": [
+      "verification-release",
+      "clinical-safety"
+    ],
+    "acceptance_conditions": [
+      "由非 antigravity@host 的独立 AI（建议 copilot@host）对 exact commit bb998bd 进行独立逐文件复核并签发 ValidationReport",
+      "在隔离 PostgreSQL 与真实或受控 Medplum 环境验证迁移 0010、并发、404/409/5xx 和周期对账",
+      "复核通过后由项目负责人或临床安全负责人完成最终验收"
+    ],
+    "blocked_by": [
+      "等待独立代码复审"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": [
+      {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0114-before-implementation.json",
+        "integrity_sha256": "e2f81397d6b7054a95f8f23b700fb205afc7590d392aed9e457bb566ce40bd6d",
+        "classification": "NO_PATIENT_DATA",
+        "note": "仅证明实施已获授权，不代表候选已复审或可接受。"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/antigravity@host",
+      "integrity_sha256": "d1ad07accb2a17a23c2803de6349f70d1ab5fb3871fdb630410cb3c76c09ebdc",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Care relationship 与更正端点完整实现者（基于 7ddb436 及 codex 前序阶段性成果）。"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/copilot@host",
+      "integrity_sha256": "7a09c326fe6551a9e7e83f0d6a56b1ce424d9d69cd3ab66b027818168aac6e7b",
+      "classification": "NO_PATIENT_DATA",
+      "note": "计划的独立代码复核主体；不得由实施者 antigravity@host 自验收。"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/clinical_safety_owner@construction",
+      "integrity_sha256": "6f092524de058901070c729147541bd4bf2de6d59028df44b1ab92e54c199632",
+      "classification": "NO_PATIENT_DATA",
+      "note": "临床安全审批主体。"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "a1d7905f22864c6a9e4c3fa91a297c63e25c7984b84c50b6381639daf5f39842"
+}

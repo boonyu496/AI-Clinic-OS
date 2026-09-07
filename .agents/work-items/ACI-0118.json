@@ -1,0 +1,78 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0118",
+  "title": "ACI-0118 批量转写 ASR Provider 适配与时间戳置信度契约",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "在 SCRIBE-01 内实现批量转写的 Provider 无关 seam、验证 adapter、runtime-locked adapter 与 SYNTHETIC_TEST_ONLY fake adapter，覆盖时间戳、置信度、不确定片段和稳定降级。真实 Provider 与运行时 ASR 保持锁闭。",
+  "non_goals": [
+    "不连接或选择真实 Provider，不处理真实音频或患者数据",
+    "不实现流式转写、自动说话人识别、病历草稿生成或临床确认",
+    "不改变 ACI-0117 运行时录音锁闭，不把 fake 误报为真实集成或 E2E",
+    "不覆盖或清理共享脏工作树"
+  ],
+  "allowed_paths": [
+    "services/integration/src/ports/asr-batch-transcription-provider.ts",
+    "services/integration/src/adapters/asr/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止实现或选择真实 Provider，禁止添加 SDK、URL、凭据、账号、网络调用或生产配置",
+    "禁止把音频、长转写、患者身份、token、密钥或临床正文写入普通日志或未批准系统",
+    "禁止自动补全低置信度临床事实或让 Provider 故障阻断手工流程",
+    "禁止把 fake/mock/局测表述为真实 Provider 集成、E2E 或生产就绪",
+    "禁止实施者对自己的高风险候选做最终验收"
+  ],
+  "acceptance_criteria": [
+    "前置 ACI-0117 为 ACCEPTED，交付分支与 origin 均为 ddba97197a8b4e0bd994be866b05cc79148c62eb",
+    "当前受控实现仅限 Provider 无关 seam 与 fake；真实 Provider/运行时 ASR 仍须另行完成 D-03 决策和发布前门禁",
+    "Provider 无关 port 冻结时间戳、置信度、不确定片段、语言与稳定错误契约",
+    "Provider 响应按不可信输入验证，失败显式降级为 MANUAL_WORKFLOW",
+    "范围、权限、审计、correlation_id 与敏感日志边界有负向测试",
+    "fake adapter 仅作为契约测试替身，不提升为真实第三方集成证据",
+    "全量质量检查与高风险独立复核通过后才可验收"
+  ],
+  "safe_default": "MANUAL_WORKFLOW",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0118-owner-final-acceptance.json",
+    "integrity_sha256": "70153756bec593c8750313dd270959ba497cbb69c7b842d7873d996acb0d949f"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0118.implementation-authorized.json",
+    "integrity_sha256": "f93433e324176e96c2ca4053299f1fe2b9bee2ceda6efbc820585ec94c2fe354"
+  },
+  "prior_task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0118.json",
+    "integrity_sha256": "1e8dfab2e7fcba29a318f833ae529ccd2c2495dd142196123907f229709c877b"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0118-owner-controlled-implementation-authorization.json",
+    "integrity_sha256": "664e3c58812372b49daa7fe5f2a75ac0376fcebd4b527c1854d568d26a96d238"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0118.json",
+    "integrity_sha256": "bd668ae3b86abecd906b4bec8f1720515c9cc81bff12b11f297b651fb35e4ddb"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0118-independent-review.json",
+    "integrity_sha256": "2a36210fb4c1feb102a667112e93ad7907e62157a9914d01437b49c3966d0064"
+  },
+  "dependencies": ["ACI-0117"],
+  "notes": "项目所有者于 2026-09-07 明确授权最终验收、本地 ff-only 合入、普通非强制远程同步及关闭过时的旧 Draft PR #1。候选 exact commit 65f707a89388a2a7befee52eb69dc8322e484236（tree 0470d72f554cb5360c11e8d412725a1151785096）已在干净隔离工作树成功合入 delivery/dlv00-clean-baseline，并同步至 origin；ls-remote 回读本地与远端均为 65f707a。旧 PR #1 已关闭且未合并，head 分支保留。实施 codex@host、复核 cursor@host、审批 project_owner@ai-clinic-os 三主体分离成立。未部署；真实 Provider/运行时 ASR 与 D-03 继续锁闭；既有 fast-uri 公告仍需独立工单处理。",
+  "integrity_sha256": "00461d5a8d0671cf549b4d7089f0c9ce33edfd461e3dd802928dc8ea7f4a08bd"
+}

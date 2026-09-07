@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0139",
+  "scope": "将 C:/Temp/aci0139-lab 中已通过 VR-013901 且已由所有者有限边界验收的实验室内容形成 exact commit，并本地 fast-forward 合入 delivery/dlv00-clean-baseline",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-06T10:40:45+08:00",
+  "authorization_source": "direct owner instruction in the current Codex task",
+  "owner_instruction_summary": "由你开始继续执行下一步",
+  "prior_owner_acceptance": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0139-owner-final-acceptance.json",
+    "integrity_sha256": "361d59090a8cb0a74b5f3330aeedf08cd9628ac09a5d15cb97a43f5a6abb42f6"
+  },
+  "reviewed_report": {
+    "report_id": "VR-013901",
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0139-independent-review.json",
+    "integrity_sha256": "99b7a8f96c6b35dbb735905b82f7bc1967674b5a5013c782ea9b9bde084a87ec",
+    "conclusion": "PASS"
+  },
+  "candidate_commit": "a24884316fd218ace06b6e5baf627617ca6dd9cf",
+  "candidate_tree": "78fb2a2deb758b6d27cf0ff86eca050aa8f4f956",
+  "delivery_branch": "delivery/dlv00-clean-baseline",
+  "pre_merge_delivery_commit": "1675c265f6428f1ff890bec716c95001686f2d7c",
+  "merge_method": "git merge --ff-only",
+  "verification_summary": {
+    "staged_scope": "10 个白名单文件；STAGED_WHITELIST=PASS，.env.integration-lab 未暂存，定向 secret pattern scan PASS",
+    "exact_tree": "验证前 staged tree、commit tree 与合入后 delivery tree 均为 78fb2a2deb758b6d27cf0ff86eca050aa8f4f956",
+    "tests": "live 3 files / 7 tests、Integration 47 files / 266 tests、Doctor Web 1 file / 16 tests、typecheck、lint、build 与可解析文件 Prettier 全部 PASS",
+    "ancestry": "a248843 的唯一父提交为 1675c26；delivery/dlv00-clean-baseline 从 1675c26 fast-forward 到 a248843",
+    "shared_worktree_protection": "提交在 C:/Temp/aci0139-lab 完成；合入在 C:/Temp/aci0139-delivery-merge 完成；未切换、覆盖或清理共享脏工作树",
+    "remote_state": "origin/delivery/dlv00-clean-baseline 仍为 1675c26；本授权和执行均未 push"
+  },
+  "decision": "ACCEPTED_MERGE_TO_DELIVERY_LOCAL_FF_ONLY",
+  "boundaries": [
+    "只提交 ACI-0139 隔离实验室已复核文件，不得提交 .env.integration-lab、凭据、令牌或患者数据",
+    "只允许 delivery/dlv00-clean-baseline 本地 fast-forward，禁止 rebase、amend、force 或覆盖共享脏工作树",
+    "不授权 push、PR、部署、上线或生产临床使用",
+    "不得夹带 allergy version、OIDC 身份域、浏览器 E2E、fast-uri 或其他独立工单改动",
+    "合入后仍只保持实验室级 INTEGRATION-VERIFIED 证据等级"
+  ],
+  "integrity_sha256": "f6f19c404db908a5ebe2086643e1ec166bd768bff924d873c62305248c40aeef"
+}

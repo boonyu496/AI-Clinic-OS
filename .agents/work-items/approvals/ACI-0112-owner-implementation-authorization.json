@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0112",
+  "scope": "ACI-0112 controlled partial absorption of the reviewed patient-confirmation candidate into CLIN-01",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-04T23:31:00+08:00",
+  "authorization_source": "direct owner instruction in the current Codex task",
+  "decision": "APPROVED_FOR_IMPLEMENTATION_AWAITING_INDEPENDENT_REVIEW",
+  "boundaries": [
+    "仅受控单向移植 ACI-0133 已复审建议中的 patient-confirmation 垂直切片，不整分支 merge 或 cherry-pick",
+    "迁移必须使用新的 0008 序号，不改写主线既有 0007 迁移",
+    "ADR 必须登记为 ADR-007，并明确进程内回执仅限 development/test 建设验证",
+    "补齐 ACI-0133 指定的 7 项患者身份安全负向测试；审计写入失败必须在 Encounter 写入前失败关闭",
+    "不得自动匹配或合并患者，不得把回执写成第二套 Patient 临床事实，不得触达真实患者数据",
+    "实施者 codex@host 可自检但不得最终验收；完成后状态必须为 AWAITING_REVIEW，由其他 AI 独立复审"
+  ],
+  "owner_instruction_summary": "上岗领取 ACI-0112，完成后自行验证，并报告下一个任务。",
+  "integrity_sha256": "8f97849de8241ef40988d5f3df6f66fb6d6af13402f94f73ca98e764743b4f52"
+}

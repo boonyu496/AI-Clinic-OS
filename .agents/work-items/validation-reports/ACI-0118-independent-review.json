@@ -1,0 +1,158 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-011801",
+  "work_item_id": "ACI-0118",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "codex/aci-0118-batch-transcription@65f707a89388a2a7befee52eb69dc8322e484236 reviewed in C:/Temp/aci0118-review-65f707a (tree 0470d72f554cb5360c11e8d412725a1151785096, parent ddba97197a8b4e0bd994be866b05cc79148c62eb)",
+  "commands": [
+    "git worktree add --detach C:/Temp/aci0118-review-65f707a 65f707a89388a2a7befee52eb69dc8322e484236",
+    "git log -1 / git diff --stat ddba97197a8b4e0bd994be866b05cc79148c62eb 65f707a89388a2a7befee52eb69dc8322e484236 (7 files, +404/-0)",
+    "git merge-base --is-ancestor ddba97197a8b4e0bd994be866b05cc79148c62eb 65f707a89388a2a7befee52eb69dc8322e484236",
+    "git diff --check ddba97197a8b4e0bd994be866b05cc79148c62eb 65f707a89388a2a7befee52eb69dc8322e484236",
+    "SHA256 readback of 7 AgentOutput code/contract artifacts, 4 repo evidence items, and commit-id string (12/12 MATCH)",
+    "line-by-line review of all 7 modified files; network/SDK/secret pattern scan; confirm no app.ts/server.ts runtime assembly",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/adapters/asr/asr-batch-transcription-provider.test.ts",
+    "corepack pnpm -r --if-present run typecheck",
+    "corepack pnpm exec eslint .",
+    "corepack pnpm exec prettier --check .",
+    "corepack pnpm -r --if-present run test",
+    "corepack pnpm -r --if-present run build",
+    "corepack pnpm audit --prod --audit-level=high (documented FAIL: existing fast-uri advisories, not introduced by candidate)",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs"
+  ],
+  "results": [
+    {
+      "command": "git worktree add --detach C:/Temp/aci0118-review-65f707a 65f707a89388a2a7befee52eb69dc8322e484236 (HEAD 65f707a, tree 0470d72, parent ddba971, 7 files +404/-0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0118-batch-transcription@65f707a89388a2a7befee52eb69dc8322e484236/services/integration/src/ports/asr-batch-transcription-provider.ts",
+        "integrity_sha256": "1ae3a20177e8e3949f8aa93b3e077747f11bd143e1a31431af9b7a8a345a67dc"
+      }
+    },
+    {
+      "command": "SHA256 readback of 7 AgentOutput artifacts + 4 repo evidence items + commit-id SHA256 vs isolated 65f707a bytes (12/12 MATCH)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0118.json",
+        "integrity_sha256": "bd668ae3b86abecd906b4bec8f1720515c9cc81bff12b11f297b651fb35e4ddb"
+      }
+    },
+    {
+      "command": "line-by-line review: single-method port, validated timestamps/confidence/uncertainty, runtime-locked no network, SYNTHETIC_TEST_ONLY fake, no app/server wiring",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0118-batch-transcription@65f707a89388a2a7befee52eb69dc8322e484236/services/integration/src/adapters/asr/validated-asr-batch-transcription-provider.ts",
+        "integrity_sha256": "dfa94bd6c8d447ab79c91425625b4686cb1f8b78d18b76f8e32e4e1a883f37b7"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run src/adapters/asr/asr-batch-transcription-provider.test.ts (1 file / 18 passed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0118-batch-transcription@65f707a89388a2a7befee52eb69dc8322e484236/services/integration/src/adapters/asr/asr-batch-transcription-provider.test.ts",
+        "integrity_sha256": "a3d2fbc0b66000f13f365be91e1cb28fd93761eeb338dbe89e41d1256eda1b94"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (packages/ui, services/integration, apps/doctor-web all Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0118-self-validation.md",
+        "integrity_sha256": "2133a4bb206cef4959e509496395df4cd6fea15349129e0e7ac3565802b408e1"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint . (exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0118-batch-transcription@65f707a89388a2a7befee52eb69dc8322e484236/services/integration/src/adapters/asr/runtime-locked-asr-batch-transcription-provider.ts",
+        "integrity_sha256": "841bdf05a6cff49adccf429c548920335c0c298e03a5200f5513f069d7d4df7d"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run test (integration 51 passed / 3 skipped files, 361 passed / 2 skipped tests; doctor-web 2 files / 19 passed, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0118.json",
+        "integrity_sha256": "bd668ae3b86abecd906b4bec8f1720515c9cc81bff12b11f297b651fb35e4ddb"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check . (All matched files use Prettier code style, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0118-batch-transcription@65f707a89388a2a7befee52eb69dc8322e484236/docs/05-INTEGRATION-CONTRACT.md",
+        "integrity_sha256": "df89a69ad19aa6de74e8267cdd20679f8328dc904ec84e220d31a64f71ca1a6d"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0118-batch-transcription@65f707a89388a2a7befee52eb69dc8322e484236/services/integration/src/adapters/asr/synthetic-fake-asr-batch-transcription-provider.ts",
+        "integrity_sha256": "b89cc8bf5c31dc858097b137d3b6e5d9c8e5da4bde1a99e47013e9452dbf5532"
+      }
+    },
+    {
+      "command": "git diff --check ddba971 65f707a (no whitespace or conflict-marker errors, exit 0); ancestor check PASS; no package.json/lockfile changes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0118.implementation-authorized.json",
+        "integrity_sha256": "f93433e324176e96c2ca4053299f1fe2b9bee2ceda6efbc820585ec94c2fe354"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 codex@host；本轮独立复核主体为 cursor@host（未参与实施）；审批主体为 project_owner@ai-clinic-os。实施者与复核者均严禁自做最终验收。",
+    "Provider 无关单方法 seam：AsrBatchTranscriptionProvider 仅暴露 transcribeBatch；输入限于 tenant/clinic/Encounter scope、受控 scribe/ 对象引用、时长、audio MIME、可选语言提示和 correlation_id UUID；结果仅含 provider/model/version、语言与有序片段，不含供应商特有字段。",
+    "确定性校验：ValidatedAsrBatchTranscriptionProvider 将 Provider 响应视为不可信输入；拒绝空白文本、非有限/越界置信度、负数/反向/重叠/乱序/超出音频时长的时间戳、空结果和非法 uncertainty；低置信度与 uncertainty 原样保留，不得自动补全为临床事实。",
+    "稳定失败与脱敏：错误仅映射为 ASR_UNAVAILABLE|ASR_TIMEOUT|ASR_INVALID_RESPONSE|ASR_REJECTED；AsrBatchTranscriptionError.manualWorkflowRequired 恒为 true；未知错误丢弃内部细节并改为可重试 ASR_UNAVAILABLE，消息固定为继续手工记录。",
+    "运行时锁闭：RuntimeLockedAsrBatchTranscriptionProvider 始终抛出不可重试 ASR_UNAVAILABLE，无 fetch/axios/URL/SDK/凭据；app.ts 与 server.ts 未装配该 seam。SyntheticFakeAsrBatchTranscriptionProvider 明示 SYNTHETIC_TEST_ONLY 并做防御性复制。",
+    "范围与路径：7 个变更文件均在允许路径内；无公开路由、迁移、依赖、音频字节或患者数据处理；非法 scope 与 traversal-like 对象引用在调用 delegate 前被拒绝。",
+    "文档对齐：docs/05-INTEGRATION-CONTRACT.md 与 docs/16-TEST-STRATEGY.md 已登记批量转写契约、稳定错误、运行时锁闭和 fake 不得升格为真实集成。"
+  ],
+  "unverified_items": [
+    "D-03 尚未提供经批准的 Provider/本地方案、数据处理地点与协议、模型用途、二次使用禁令、保留删除、费用与降级书面决定；GATE-ACI0118-RUNTIME-ASR 保持锁闭。",
+    "真实 ASR Provider adapter、真实音频、真实对象存储/KMS、真实 IAM/OIDC、浏览器麦克风 E2E、Provider integration 与生产运行均未验证。",
+    "本候选无公开 HTTP 路由，因此未在本 SHA 上复验 RBAC/审计写入；后续装配工单必须补齐权限、审计与 correlation_id 路由级负向测试。",
+    "corepack pnpm audit --prod --audit-level=high FAIL：10 vulnerabilities（2 moderate / 8 high），均为既有 Fastify 间接依赖 fast-uri 公告；本候选未修改依赖树。",
+    "ACI-0117 运行时录音仍锁闭（GATE-ACI0117-RUNTIME-RECORDING）。",
+    "本报告仅作为独立验证证据，不构成将 65f707a 合入 delivery/dlv00-clean-baseline、远程 push、部署或生产使用的授权。最终验收须由项目所有者批准。",
+    "本报告 integrity_sha256 由复核主体按排除 integrity_sha256 后 JSON.stringify(obj, null, 2) 的 SHA256 计算。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0118.json",
+      "integrity_sha256": "bd668ae3b86abecd906b4bec8f1720515c9cc81bff12b11f297b651fb35e4ddb"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0118.implementation-authorized.json",
+      "integrity_sha256": "f93433e324176e96c2ca4053299f1fe2b9bee2ceda6efbc820585ec94c2fe354"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0118-asr-provider-data-processing.json",
+      "integrity_sha256": "c8c8a1ceda28badf1c3d054f799b73525c0503a50f1405e3084cc021ec47fd1e"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0118-owner-controlled-implementation-authorization.json",
+      "integrity_sha256": "664e3c58812372b49daa7fe5f2a75ac0376fcebd4b527c1854d568d26a96d238"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0118-self-validation.md",
+      "integrity_sha256": "2133a4bb206cef4959e509496395df4cd6fea15349129e0e7ac3565802b408e1"
+    }
+  ],
+  "integrity_sha256": "199d9a009123cd3a036a25d225ea219f746e8ac9220c49b8861cb3169a34ec07"
+}

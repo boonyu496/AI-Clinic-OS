@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0117",
+  "scope": "将本地已验收交付分支 delivery/dlv00-clean-baseline@ddba971 普通非强制同步到 origin（不含 force、部署或生产使用）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-06T22:15:44+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "同意远程",
+  "recording_clerk": "antigravity@host",
+  "prior_owner_acceptance": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0117-owner-final-acceptance.json",
+    "integrity_sha256": "213f7e07683e67a03c77ce95047b2521c636f424101488b96de34d3ebbdb16df"
+  },
+  "prior_merge_authorization": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0117-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "39cc71cbb2e635da29feb408ff65ce7820c7aa1af58d449e796adedfd3d82b51"
+  },
+  "reviewed_report": {
+    "report_id": "VR-011701",
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0117-independent-review.json",
+    "integrity_sha256": "a29590d7afded054d676c49e7ebedaaff6460b42723e2ac9ac5804bc793302d2",
+    "conclusion": "PASS"
+  },
+  "candidate_commit": "ddba97197a8b4e0bd994be866b05cc79148c62eb",
+  "candidate_tree": "2c76337c90a7e09660848b10ee1ce0b97b46b922",
+  "delivery_branch": "delivery/dlv00-clean-baseline",
+  "pre_push_remote_commit": "832c5a04083f08ee59ce24c8990213cab35f75f3",
+  "push_method": "git push origin ddba971:refs/heads/delivery/dlv00-clean-baseline (no --force)",
+  "verification_summary": {
+    "ancestry": "origin/delivery/dlv00-clean-baseline 推送前为 832c5a0，是 ddba971 的父提交；常规非强制 push 显示 832c5a0..ddba971",
+    "push_result": "To https://github.com/boonyu496/AI-Clinic-OS.git  832c5a0..ddba971  ddba97197a8b4e0bd994be866b05cc79148c62eb -> delivery/dlv00-clean-baseline",
+    "post_push_ls_remote": "ddba97197a8b4e0bd994be866b05cc79148c62eb refs/heads/delivery/dlv00-clean-baseline",
+    "shared_worktree_protection": "共享工作树仍为 worktree-uncommitted-20260906-cursor@36f439c，未切换、未 force、未清理脏文件"
+  },
+  "decision": "ACCEPTED_REMOTE_PUSH_NON_FORCE",
+  "owner_ruling_quote": "同意远程",
+  "boundaries": [
+    "仅普通非强制更新 origin/delivery/dlv00-clean-baseline，禁止 force、rebase、amend",
+    "本授权不包含部署、上线或生产临床使用",
+    "不得把远程同步解释为 E2E-VERIFIED 或 PRODUCTION-READY",
+    "共享停车分支上的未提交治理文件不属于本次远程内容"
+  ],
+  "integrity_sha256": "1665f5822a09eef4f88e01c2281ea80247acdd368be1a2227bc4c483c5fd362c"
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0118",
+  "scope": "关闭已过时的 GitHub Draft PR #1（ACI-0118 independent review: BLOCKED, no transcription candidate），不删除 head 分支、不发表评论、不修改代码",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-07T09:34:42+08:00",
+  "authorization_source": "direct owner instruction and action-time confirmation in the current Codex conversation",
+  "owner_instruction_summary": "授权关闭 ACI-0118 旧 PR #1；随后即时确认",
+  "recording_clerk": "codex@host",
+  "pull_request": {
+    "repository": "boonyu496/AI-Clinic-OS",
+    "number": 1,
+    "url": "https://github.com/boonyu496/AI-Clinic-OS/pull/1",
+    "title": "ACI-0118 independent review: BLOCKED, no transcription candidate",
+    "pre_close_state": "OPEN_DRAFT",
+    "head_ref": "cursor/aci-0118-independent-review-721f",
+    "head_commit": "78acd70d576b1efc8e9432a31d56b4896aaf6d66",
+    "base_ref": "delivery/dlv00-clean-baseline",
+    "base_commit": "65f707a89388a2a7befee52eb69dc8322e484236"
+  },
+  "decision": "AUTHORIZED_CLOSE_OBSOLETE_PR",
+  "owner_ruling_quote": "确认",
+  "boundaries": [
+    "只关闭 PR #1，不删除 head 分支",
+    "不合并该旧 PR，不发表评论，不创建新 PR",
+    "不修改 delivery 分支、业务代码、权限或部署状态",
+    "关闭旧 PR 不改变 ACI-0118 的 ACCEPTED / REMOTE_SYNCED 状态，也不构成生产就绪证据"
+  ],
+  "result": {
+    "status": "CLOSED",
+    "closed_at": "2026-09-07T09:36:00+08:00",
+    "verification": "GitHub PR #1 page displayed Closed, a close event, Reopen pull request, and Closed with unmerged commits",
+    "head_branch_preserved": true,
+    "merged": false
+  },
+  "integrity_sha256": "21e2af5501ce100de0987ca4445d1e8e04f1f5f8b2a98a81b386478b350a889c"
+}

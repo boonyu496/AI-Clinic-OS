@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0119-IMPLEMENTATION",
+  "work_item_id": "ACI-0119",
+  "state": "IMPLEMENTATION_AUTHORIZED_RUNTIME_LOCKED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "codex@host",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "MANUAL_WORKFLOW",
+  "authorization_source": "direct project-owner instruction in the current Cursor task to claim and execute ACI-0119",
+  "owner_instruction_summary": "领取 ACI-0119开始执行",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "runtime_asr_authorized": false,
+  "runtime_llm_authorized": false,
+  "required_evidence": [
+    "ACI-0118 ACCEPTED at exact commit 65f707a89388a2a7befee52eb69dc8322e484236",
+    "DLV-00 queue human gate for ACI-0119 is none",
+    "clean exact-SHA implementation baseline isolated from the shared dirty checkout",
+    "three-principal segregation: implementation cursor@host, validation codex@host, approval project_owner@ai-clinic-os"
+  ],
+  "decision": "CONTROLLED_WORKING_LAYER_IMPLEMENTATION_APPROVED_RUNTIME_ASR_LLM_LOCKED",
+  "decided_at": "2026-09-07T09:56:00+08:00",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0119-owner-controlled-implementation-authorization.json",
+    "integrity_sha256": "9a649c65d6bb3bb739be01022f5daf1b519dd39e6276b6a68af51e05739466e0"
+  },
+  "note": "授权手工说话人标注、修订与 DRAFT_AI_GENERATED working-layer 草稿。真实 Provider、运行时 ASR/LLM、音频与患者数据处理继续锁闭。",
+  "integrity_sha256": "aa47755c282635918b64d24c8553e6f593657e848535349300db959fb96dc781"
+}

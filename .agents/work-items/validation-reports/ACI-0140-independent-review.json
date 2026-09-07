@@ -1,0 +1,176 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-014001",
+  "work_item_id": "ACI-0140",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "codex/aci-0140-allergy-version-contract@f6275f83cb799c4b1d1322872eeab733f6403426 in isolated worktree C:/Temp/aci0140-allergy-version (tree 5cc12ae290b78b0904cd4f88d044a44f7e27615e)",
+  "commands": [
+    "git log -1 --format=\"%H %T %P\" f6275f8 (verified exact commit, tree 5cc12ae, parent a248843, clean worktree)",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/clinical-records.test.ts src/routes/clinical-records.test.ts (2 files / 32 tests PASS: opaque versionId unchanged, unsafe tokens rejected)",
+    "docker ps (inspect 4 lab containers: medplum-server 5.1.29, postgres 17, postgres 16, redis 7, all healthy)",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/live (3 files / 7 tests PASS in 2.90s with live Medplum verification)",
+    "corepack pnpm --filter @ai-clinic/integration run test (47 files / 274 tests PASS including live tests)",
+    "corepack pnpm --filter @ai-clinic/doctor-web run test (1 file / 16 tests PASS in 3.11s)",
+    "corepack pnpm -r --if-present run typecheck (packages/ui, services/integration, apps/doctor-web all Done PASS)",
+    "corepack pnpm -r --if-present run lint (all packages exit 0 PASS)",
+    "corepack pnpm -r --if-present run build (integration tsc, doctor-web vite build all exit 0 PASS)",
+    "npx prettier --check docs/03 docs/05 docs/16 docs/adr/ADR-008 domain/** routes/** live/** (8 files all PASS)",
+    "git diff --check a248843 f6275f8 (no whitespace, newline, or conflict errors)",
+    "node .agents/scripts/check-governance.mjs, check-work-items.mjs, check-handoffs.mjs (all PASS)",
+    "manual review: regex consistency between allergyVerificationInputSchema and parseIfMatchWeakEtag, boundary conditions, PHYSICIAN authorization gate, and immutable audit"
+  ],
+  "results": [
+    {
+      "command": "git log -1 --format=\"%H %T %P\" f6275f8 (verified exact commit f6275f8, tree 5cc12ae, parent a248843, clean worktree)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0140-self-validation.md",
+        "integrity_sha256": "7080a0cc5cb2c74ceeb5c9a6884c355744769b4b99757a920c46c491c7e0c889"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/clinical-records.test.ts src/routes/clinical-records.test.ts (2 files / 32 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0140.json",
+        "integrity_sha256": "29ea4896b18d0d111ebd3cb2cfb54326bfbfbc0c2470d7c3948ccf1e3f1c644c"
+      }
+    },
+    {
+      "command": "docker ps (all 4 containers in ai-clinic-os-integration-lab healthy: ports 8103, 55432, 55433, 56379 listening)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0140-self-validation.md",
+        "integrity_sha256": "7080a0cc5cb2c74ceeb5c9a6884c355744769b4b99757a920c46c491c7e0c889"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/live (3 files / 7 tests PASS in 2.90s with live Medplum)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0140-self-validation.md",
+        "integrity_sha256": "7080a0cc5cb2c74ceeb5c9a6884c355744769b4b99757a920c46c491c7e0c889"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration run test (47 files / 274 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0140.json",
+        "integrity_sha256": "29ea4896b18d0d111ebd3cb2cfb54326bfbfbc0c2470d7c3948ccf1e3f1c644c"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web run test (1 file / 16 tests PASS in 3.11s)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0140.json",
+        "integrity_sha256": "29ea4896b18d0d111ebd3cb2cfb54326bfbfbc0c2470d7c3948ccf1e3f1c644c"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (packages/ui, services/integration, apps/doctor-web all Done PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0140-self-validation.md",
+        "integrity_sha256": "7080a0cc5cb2c74ceeb5c9a6884c355744769b4b99757a920c46c491c7e0c889"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run lint (all packages exit 0 PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0140-self-validation.md",
+        "integrity_sha256": "7080a0cc5cb2c74ceeb5c9a6884c355744769b4b99757a920c46c491c7e0c889"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run build (integration tsc, doctor-web vite build all exit 0 PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0140.json",
+        "integrity_sha256": "29ea4896b18d0d111ebd3cb2cfb54326bfbfbc0c2470d7c3948ccf1e3f1c644c"
+      }
+    },
+    {
+      "command": "npx prettier --check 8 modified files in f6275f8 (all PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0140-self-validation.md",
+        "integrity_sha256": "7080a0cc5cb2c74ceeb5c9a6884c355744769b4b99757a920c46c491c7e0c889"
+      }
+    },
+    {
+      "command": "git diff --check a248843 f6275f8 (no whitespace, newline, or conflict errors)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0140-self-validation.md",
+        "integrity_sha256": "7080a0cc5cb2c74ceeb5c9a6884c355744769b4b99757a920c46c491c7e0c889"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs, check-work-items.mjs, check-handoffs.mjs (all PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0140.json",
+        "integrity_sha256": "d3e06f5216b9024ea75f2ee41e579619b8c71388a82024f90e5720a949687d26"
+      }
+    },
+    {
+      "command": "manual review: regex consistency between allergyVerificationInputSchema and parseIfMatchWeakEtag, boundary conditions, PHYSICIAN authorization gate, and immutable audit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0140-owner-execution-authorization.json",
+        "integrity_sha256": "92e62baddec5680913d47e3cf190e505aac0d766164f70294a984cb78f32efbc"
+      }
+    }
+  ],
+  "coverage": [
+    "主体与职责分离：实施主体为 codex@host；本次独立复核主体为 antigravity@host；审批主体为 project_owner@ai-clinic-os。三主体完全独立分离，实施者未自签验收。",
+    "精确提交核对：候选分支 codex/aci-0140-allergy-version-contract commit 为 exact f6275f83cb799c4b1d1322872eeab733f6403426，commit tree 为 5cc12ae290b78b0904cd4f88d044a44f7e27615e，直接父提交为已合入实验室交付分支 tip a24884316fd218ace06b6e5baf627617ca6dd9cf。工作树状态 clean。",
+    "根因与契约对齐：修复了 allergyVerificationInputSchema.version 从只能接受纯数字 ^\\d+$ 改为接受 FHIR R4 opaque meta.versionId 格式 ^[A-Za-z0-9.-]{1,64}$，严格与 parseIfMatchWeakEtag 的弱 ETag 正则一致，消除了 ACI-0139 实验室暴露出的真实 Medplum versionId 契约缺口。",
+    "安全边界与拒绝非法 Token：通过 unit 负向测试证实空值、纯空格、下划线、双引号、反斜杠、换行符及超过 64 字符的 token 均被严格拦截拒绝，避免 HTTP 头部注入与 ETag 逃逸。",
+    "原样逐字传递与并发保护：公开 route 验证 opaque UUID 风格版本原样传递给网关；网关内部与 current 资源的 meta.versionId 进行严格字符串等值对比，并原样放入 If-Match: W/\"<versionId>\"，禁止数值运算、大小比较或静默规范化；冲突时保持 409 拒绝且不发生 last-write-wins。",
+    "权限与临床状态机不变：护士执行 verify 保持 403 PERMISSION_DENIED；具备 PHYSICIAN 资格的医生成功确认并生成新版本；NKA/confirm/refute 状态机、tenant/clinic/patient scope 与审计失败 503 失败关闭语义完全保持。",
+    "真实 Medplum 实验室验证：在 live 容器环境下（Medplum 5.1.29），实际证实新创建的 AllergyIntolerance 资源返回非纯数字版本；医生以其实际版本成功确认并将 verificationStatus 推进为 confirmed，且新版本与旧版本严格不一致。",
+    "文档与契约同步：docs/03-FHIR-DATA-MODEL.md、docs/05-INTEGRATION-CONTRACT.md、docs/16-TEST-STRATEGY.md 与 ADR-008 补充均完成 opaque meta.versionId 语义同步。",
+    "全量回归验证：Integration 47 文件 / 274 测试全部通过；Doctor Web 16 测试全部通过；类型检查、代码风格、生产构建均 100% 通过。"
+  ],
+  "unverified_items": [
+    "证据等级诚实限定为实验室级 INTEGRATION-VERIFIED，不得声称为生产环境验证通过。",
+    "候选提交 f6275f8 尚未合入本地交付分支 delivery/dlv00-clean-baseline，亦未 push origin。",
+    "生产 OIDC 身份解析与持久身份域仓储工厂未落地（保持安全 fail-closed 状态）。",
+    "浏览器 Doctor Web E2E 尚未执行。",
+    "继承依赖漏洞（fast-uri）与全历史严格引用漂移未在本工单越界处置。",
+    "本报告仅作为独立复核结论（PASS），不构成交付分支合并或部署授权；最终验收必须由项目所有者 project_owner@ai-clinic-os 签署。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0140.json",
+      "integrity_sha256": "29ea4896b18d0d111ebd3cb2cfb54326bfbfbc0c2470d7c3948ccf1e3f1c644c"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0140-self-validation.md",
+      "integrity_sha256": "7080a0cc5cb2c74ceeb5c9a6884c355744769b4b99757a920c46c491c7e0c889"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0140-owner-execution-authorization.json",
+      "integrity_sha256": "92e62baddec5680913d47e3cf190e505aac0d766164f70294a984cb78f32efbc"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0140.json",
+      "integrity_sha256": "d3e06f5216b9024ea75f2ee41e579619b8c71388a82024f90e5720a949687d26"
+    }
+  ],
+  "integrity_sha256": "28fc4222c62d7758ef1e6342d55cf750354dafb61d3e6fcb503d9459e9fdc815"
+}

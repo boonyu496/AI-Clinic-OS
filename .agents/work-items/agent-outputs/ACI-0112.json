@@ -1,0 +1,151 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "1b4a052c-56e9-4220-8515-3f593f129095",
+  "work_item_id": "ACI-0112",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "integration",
+  "consumer": ["verification-release", "clinical-safety"],
+  "correlation_id": "8069adc9-fa5c-411f-9d2e-3802461c89c6",
+  "causation_id": "fa9c5414-35ac-4430-b7a4-473260efe0a8",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0112-owner-implementation-authorization.json",
+        "integrity_sha256": "669182ec5072ba5b4f799268cd935ae76e0bdc08942f1dac41527b9c34de4065",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者在当前任务中明确授权领取并完成 ACI-0112。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.1.0",
+      "expires_at": "2026-09-12T15:31:00Z",
+      "scope_hash": "9fdd591c387d61dcf6449fa3853d0910c87633dc39d2376b9367e12146178e9f"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0112.json",
+      "integrity_sha256": "9fdd591c387d61dcf6449fa3853d0910c87633dc39d2376b9367e12146178e9f",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0112 受控任务请求。"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0112-self-validation.md",
+      "integrity_sha256": "002605e5fc9e27e4f6c766a4705df09784ea95d5c73a4e53d80c08f9dab44fdd",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者自验命令、结果、未验证边界与基线问题。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI-0112-OWNER-AUTHORIZATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "project_owner",
+        "decision": "APPROVE_OR_REJECT",
+        "evidence_kinds": ["approval_receipt"]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0112 已完成服务端 Patient 人工确认回执候选：候选读取保持 tenant/clinic 精确范围，确认回执绑定 tenant、clinic、actor、patient，五分钟到期；Encounter 创建前验证回执和请求绑定，并在审计失败时以 typed 503 失败关闭。同步完成 0008 迁移、ADR-007、Doctor Web confirm-then-start 以及安全负向测试。实施者自验通过，但 HIGH 风险工单仍等待其他 AI 独立复审，不声明最终验收或生产就绪。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/routes/patients.ts",
+      "integrity_sha256": "42687a1e73c8bd52078aa5bb4ed05ae8a0433eb9edddcc36c5bfab0d7863aaba",
+      "classification": "NO_PATIENT_DATA",
+      "note": "确认与 Encounter 绑定的授权、审计和失败关闭路由。"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/adapters/construction/in-memory-patient-confirmation-gate.ts",
+      "integrity_sha256": "f2fa77833ca8b02f775d811c67fd86690486945a886121f5fe21d2a0ce1e9f5e",
+      "classification": "NO_PATIENT_DATA",
+      "note": "construction-only 五分钟确认回执门禁。"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://services/integration/migrations/0008_create_patient_confirmation_audit_event.sql",
+      "integrity_sha256": "1fab4882bc2aa85fb272c014d36ddf2551ab733b9d1a7f61c9fa7ca820333d0f",
+      "classification": "NO_PATIENT_DATA",
+      "note": "append-only 最小患者确认审计迁移。"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://docs/adr/ADR-007-SERVER-SIDE-PATIENT-CONFIRMATION-RECEIPT.md",
+      "integrity_sha256": "86705e5458839d7767004776f4a22676570cddaae32467569e8b0f71c30dc51c",
+      "classification": "NO_PATIENT_DATA",
+      "note": "服务端确认回执、失败关闭与 production adapter 边界决策。"
+    }
+  ],
+  "contracts_produced": [
+    "POST /v1/patients/:patientId/confirm 服务端确认回执合同",
+    "POST /v1/encounters confirmationId 必填与失败关闭合同",
+    "PatientConfirmationGate 和 PatientConfirmationAuditRepository 端口",
+    "0008 patient_confirmation_audit_event append-only 审计迁移",
+    "Doctor Web confirm-then-start 交互合同"
+  ],
+  "risk_and_fallback": "production 默认未装配持久化确认门禁，缺少 adapter 时以 503 失败关闭；construction-only 内存门禁不得声明为生产实现。审计写失败时不返回确认回执或创建 Encounter。当前没有真实 PostgreSQL/Medplum/OIDC/E2E 证据，依赖审计还存在任务外基线漏洞，因此候选必须保持 AWAITING_REVIEW，不能发布。",
+  "handoff": {
+    "next_agents": ["verification-release", "clinical-safety"],
+    "acceptance_conditions": [
+      "由与 codex@host 不同的 AI 逐项独立复审 7 项负向边界与审计失败关闭",
+      "在可用 PostgreSQL 环境执行 0008 迁移并验证 append-only 与唯一性约束",
+      "确认生产确认回执 adapter 未被 construction-only 内存实现替代",
+      "独立 ValidationReport 为 PASS 后才允许 ACI-0112 进入验收"
+    ],
+    "blocked_by": [
+      "尚缺其他 AI 独立复审",
+      "尚未在真实 PostgreSQL 执行 0008 迁移",
+      "既有依赖树仍有 8 个 high 和 2 个 moderate 漏洞"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0112-owner-implementation-authorization.json",
+        "integrity_sha256": "669182ec5072ba5b4f799268cd935ae76e0bdc08942f1dac41527b9c34de4065",
+        "classification": "NO_PATIENT_DATA",
+        "note": "执行前项目所有者授权。"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/codex@host",
+      "integrity_sha256": "42687a1e73c8bd52078aa5bb4ed05ae8a0433eb9edddcc36c5bfab0d7863aaba",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0112 实施者。"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/other-ai.independent-review",
+      "integrity_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "classification": "NO_PATIENT_DATA",
+      "note": "待指派且必须与实施者不同。"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/project_owner@ai-clinic-os",
+      "integrity_sha256": "669182ec5072ba5b4f799268cd935ae76e0bdc08942f1dac41527b9c34de4065",
+      "classification": "NO_PATIENT_DATA",
+      "note": "执行前授权主体。"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "002605e5fc9e27e4f6c766a4705df09784ea95d5c73a4e53d80c08f9dab44fdd"
+}

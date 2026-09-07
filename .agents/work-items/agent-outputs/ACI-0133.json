@@ -1,0 +1,114 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "7b4c9e8d-1234-4567-89ab-cdef01234567",
+  "work_item_id": "ACI-0133",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "requirements-governance",
+  "consumer": ["orchestrator", "verification-release", "clinical-safety"],
+  "correlation_id": "9b3725cc-3e53-45fb-ad13-8bff8512cf96",
+  "causation_id": "69e2092a-7294-42d2-b978-48a90197c225",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "contract",
+        "uri": "repo://.agents/CONTRACTS.md",
+        "integrity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "classification": "NO_PATIENT_DATA",
+        "note": "建设期只读评估范围证明；无生产临床写入授权。"
+      },
+      "issuer": "ConstructionGovernance",
+      "policy_version": "2.1.0",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "scope_hash": "2222222222222222222222222222222222222222222222222222222222222222"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0133.json",
+      "integrity_sha256": "d689dae0aefd4faa4d1afd9c0cf5134df6bc6e943ae77bfd135727beae08d30d",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0133 TaskRequest 规范与验收标准。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://salvage/dec01-pc01-patient-confirmation@76aa092bdb85f0801d2887406565ca2edf977002",
+      "integrity_sha256": "76aa092bdb85f0801d2887406565ca2edf977002000000000000000000000000",
+      "classification": "NO_PATIENT_DATA",
+      "note": "被评估的抢救候选提交 76aa092。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "NOT_REQUIRED",
+    "safe_default": "READ_ONLY",
+    "gates": []
+  },
+  "claim_status": "BLOCKED",
+  "summary": "只读评估抢救分支 salvage/dec01-pc01-patient-confirmation（提交 76aa092）全部 50 个变更文件对照交付主线 delivery/dlv00-clean-baseline 的差异。结论建议采用【部分吸收】路径：核心 patient-confirmation 领域模型、端口、Postgres 审计仓储与内存回执门禁设计精良，契合宪法要求；但候选分支基于旧基线 38b2097，含严重迁移编号冲突（0007 与主线 0007 冲突，必须重排为 0008）、ADR 编号冲突（ADR-0001 须改为 ADR-007）、server.ts 装配冲突与已归档报告干扰，严禁直接 merge/cherry-pick。建议后续在 CLIN-01 域立 HIGH 风险实现工单 ACI-0112 进行受控单向移植，并补足跨租户/跨主体/超时/重放等 7 项安全负向测试，走所有者人工门禁与独立复审。",
+  "artifacts": [
+    {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0133.json",
+      "integrity_sha256": "d689dae0aefd4faa4d1afd9c0cf5134df6bc6e943ae77bfd135727beae08d30d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "git://salvage/dec01-pc01-patient-confirmation@76aa092bdb85f0801d2887406565ca2edf977002",
+      "integrity_sha256": "76aa092bdb85f0801d2887406565ca2edf977002000000000000000000000000",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ACI-0133 候选分支 50 文件与主线关系全量评估表",
+    "迁移 0007 编号冲突裁定方案（重命名为 0008）",
+    "ADR-0001 规范裁定方案（重命名为 ADR-007 并登记 ADR-INDEX）",
+    "安全差距与 7 项关键负向测试清单",
+    "ACI-0112 部分吸收受控实施路径建议"
+  ],
+  "risk_and_fallback": "本输出为只读评估结果，未修改生产代码，未合并/推送任何候选分支，未执行数据库迁移；salvage/* 分支及远程备份保持完好。若项目所有者不采纳部分吸收方案，安全回退策略为：维持 salvage 分支只读归档，由 ACI-0112 从零实现患者确认逻辑。",
+  "handoff": {
+    "next_agents": ["verification-release", "clinical-safety"],
+    "acceptance_conditions": [
+      "由其他 AI 对本评估报告进行独立复审，产出 ACI-0133 ValidationReport",
+      "复审确认迁移 0007 冲突裁定（重排 0008+）无遗留隐性冲突",
+      "若项目所有者批准部分吸收，立项 HIGH 风险工单 ACI-0112 实施核心移植"
+    ],
+    "blocked_by": [
+      "ACI-0133 评估结论需由其他 AI 独立复审",
+      "候选实现进入交付主线必须立项 HIGH 风险工单并获所有者门禁批准"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/antigravity.assessment",
+      "integrity_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/other-ai.independent-review",
+      "integrity_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/project_owner@construction",
+      "integrity_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "de9b843d28d6e942128038e5cc9f2c415666e36dcac7027e895c00bce4651333"
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0139",
+  "title": "ACI-0114 切片真实平台集成与 E2E 验证（Medplum/OIDC/PostgreSQL）",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "对已验收的 ACI-0114 生命体征与过敏史最小服务端读写切片（exact commit 1675c26），在受控合成数据的真实 Medplum/OIDC/PostgreSQL 环境执行集成与 E2E 验证，取得交付计划 CLIN-01 的 INTEGRATION-VERIFIED 证据；仅新增测试/夹具/运行文档，不修改已验收临床业务逻辑、契约或迁移语义。",
+  "non_goals": [
+    "不修改 ACI-0114 已验收的领域校验、权限、审计失败关闭、幂等/对账或 AMEND 状态保持逻辑",
+    "不导出或写入任何真实患者数据；仅使用受控合成数据",
+    "不扩展到 Condition 正式诊断、Composition 正式病历、处方或 ACI-0115 正式病历确认",
+    "不在本工单内处置继承的 fast-uri 依赖漏洞",
+    "不把验证结论解释为部署或生产临床使用授权"
+  ],
+  "allowed_paths": [
+    "services/integration/src/**/*.test.ts",
+    "services/integration/src/testing/**",
+    "services/integration/migrations/**",
+    "infra/docker/**",
+    ".env.example",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/15-*",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止在无项目所有者签发的环境/凭据门禁前连接任何真实平台或写入数据",
+    "禁止使用真实患者数据、生产凭据，或把凭据/令牌写入仓库或普通日志",
+    "禁止为使 E2E 通过而删除、跳过或弱化既有测试与安全负向用例",
+    "禁止修改 ACI-0114 已验收的临床业务代码来迁就环境差异；发现契约缺口须停止并另开受控修复工单",
+    "禁止实施主体对自己的验证候选做最终验收",
+    "禁止把 fast-uri 依赖修复混入本工单提交"
+  ],
+  "acceptance_criteria": [
+    "环境/凭据人工门禁 GATE-ACI0139-PLATFORM-INTEGRATION-ENVIRONMENT 已由项目所有者签发为 GRANTED，且使用受控合成数据而非真实患者数据",
+    "迁移 0008/0009/0010 在隔离 PostgreSQL 上前滚与回滚通过，历史数据处理与幂等重入有证据",
+    "真实 OIDC/Medplum/PostgreSQL 集成与 E2E 覆盖正向及全部关键负向场景，结论如实标注 INTEGRATION-VERIFIED / E2E-VERIFIED",
+    "既有 Integration 259 与 Doctor Web 16 测试在集成环境下继续全部通过，无为通过而弱化的测试",
+    "实施主体与验证主体分离，实施者不做自我最终验收；高风险结论经非实施主体独立复核",
+    "typecheck、lint、Prettier、build 与治理检查通过，凭据与患者数据零泄露"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0139.json",
+    "integrity_sha256": "c599aa469fa25042b201538d6de580ff38d82eaf1a2504ce893e38b2489505cf"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0139-owner-final-acceptance.json",
+    "integrity_sha256": "361d59090a8cb0a74b5f3330aeedf08cd9628ac09a5d15cb97a43f5a6abb42f6"
+  },
+  "platform_environment_gate": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0139-platform-integration-environment.json",
+    "integrity_sha256": "9dfc7c5669c7bbab23c910fdee12d132a76f6361c28c6f12d3185f00fc67876b"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0139.json",
+    "integrity_sha256": "2c48462fb987e40a8920cacd2c8d603f50bc9a3c42f041dd2aed117bdccccb91"
+  },
+  "dependencies": ["ACI-0114"],
+  "notes": "项目所有者于 2026-09-06 签发有限边界最终人工验收，随后以指令「由你开始继续执行下一步」授权已复核实验室内容形成 exact commit 并仅在本地合入交付分支。cursor@host 实施实验室，antigravity@host 签发 VR-013901 PASS；codex@host 对 10 个白名单文件重跑 live 7、Integration 266、Doctor Web 16、typecheck、lint、build 与格式检查后提交 a248843（tree 78fb2a2），并将 delivery/dlv00-clean-baseline 从 1675c26 fast-forward 至 a248843。工单 ACCEPTED 仍仅代表实验室级 INTEGRATION-VERIFIED；origin 未 push，production_verified OIDC、浏览器 E2E、allergy verify version、fast-uri、部署及生产使用均未关闭。",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0139-independent-review.json",
+    "integrity_sha256": "99b7a8f96c6b35dbb735905b82f7bc1967674b5a5013c782ea9b9bde084a87ec"
+  },
+  "accepted_candidate_commit": "a24884316fd218ace06b6e5baf627617ca6dd9cf",
+  "accepted_candidate_tree": "78fb2a2deb758b6d27cf0ff86eca050aa8f4f956",
+  "delivery_merge_authorization": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0139-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "143622a2ea7dc0ac80ed85737ebdd9d94f6b95694a4fedf47ec2f5ff4e282a5a"
+  },
+  "integrity_sha256": "7d8a0c36edf15f5d9f6bc59ca54fccc97af1ec8521b0cbbce6dca33a054e7daf"
+}

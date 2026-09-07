@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0141",
+  "title": "共享根控制树治理维修与 clean-state 守卫",
+  "construction_phase": "GOVERNANCE",
+  "status": "IN_PROGRESS",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "为共享根建立不可变回退点，从当前交付 SHA 选择性吸收权威治理/证据资产，并增加可重复的共享根 clean-state 守卫和防复发制度。",
+  "non_goals": [
+    "不修改临床业务代码、数据库迁移、API 或运行配置",
+    "不整体合入 salvage 分支",
+    "不推送、部署或删除远程 refs",
+    "不由实施者完成独立复核或最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/**",
+    ".evidence/**",
+    "docs/governance/**",
+    "AGENTS.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "README.md",
+    "package.json",
+    "C:/Temp/ai-clinic-os-handoff.md",
+    "C:/Temp/ai-clinic-shared-root-snapshot-20260907-1100.zip"
+  ],
+  "forbidden_actions": [
+    "禁止 reset --hard、git clean、强制 checkout 或无快照覆盖",
+    "禁止从 salvage 覆盖当前交付业务文件",
+    "禁止实施者自我验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "原 172 个脏路径有 local salvage commit/tag 与原始字节 ZIP 双回退点",
+    "维修候选基于 delivery@65f707a，只吸收治理和已裁定证据资产",
+    "共享根守卫单元测试覆盖 clean、active-lock-only 与违规 dirty",
+    "治理三检、Prettier、diff check 与敏感模式扫描通过",
+    "由非 codex@host 主体对 exact candidate 独立复核并签发 ValidationReport"
+  ],
+  "safe_default": "STOP_NO_WRITE_AND_PRESERVE_SNAPSHOT",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0141-owner-shared-root-repair-authorization.json",
+    "integrity_sha256": "616441f1d860736f801bfb202e4016bbc04340bc0a99e6f0c031125fc05ad5ce"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0141.json",
+    "integrity_sha256": "cb07aa10174ab578ba4e22375a2c954e992acd08324abd46aea0f6f619156ddf"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0141-owner-shared-root-repair-authorization.json",
+    "integrity_sha256": "616441f1d860736f801bfb202e4016bbc04340bc0a99e6f0c031125fc05ad5ce"
+  },
+  "dependencies": [],
+  "notes": "用户于 2026-09-07 明确指令“共享树治理维修”。共享根原始污染已冻结为 local salvage commit 6d4fad4、archive tag 与 ZIP；维修候选位于 C:/Temp/aci0141-shared-root-repair，未 push/deploy。",
+  "integrity_sha256": "8569bc328c9d20bd794dd22fbc3873fceda82c61198a8c9704be6857f20a4543"
+}

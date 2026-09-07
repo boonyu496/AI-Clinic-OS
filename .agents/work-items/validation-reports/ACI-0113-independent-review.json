@@ -1,0 +1,132 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-0113",
+  "work_item_id": "ACI-0113",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "delivery/dlv00-clean-baseline@36f439c7e37d36231c7bd655b1fae204b0bb551a plus dirty working tree snapshot copied at 2026-09-05T09:15:00+08:00",
+  "commands": [
+    "Get-FileHash SHA256 readback for ACI-0113 TaskRequest and AgentOutput references",
+    "static review of GET /v1/encounters/:encounterId against AGENTS.md and docs/10-AUDIT-SPEC.md",
+    "isolated copy plus pnpm install --frozen-lockfile --prefer-offline",
+    "pnpm --filter @ai-clinic/integration exec vitest run src/routes/encounters.test.ts src/domain/authorization.test.ts",
+    "pnpm --filter @ai-clinic/integration test",
+    "pnpm --filter @ai-clinic/doctor-web test",
+    "pnpm -r --if-present run typecheck",
+    "pnpm exec eslint .",
+    "pnpm -r --if-present run build",
+    "pnpm exec prettier --check on ACI-0113 changed files",
+    "node .agents/scripts/check-governance.mjs; check-work-items.mjs; check-handoffs.mjs"
+  ],
+  "results": [
+    {
+      "command": "ACI-0113 controlled-reference SHA256 readback (6 of 10 local references mismatch)",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0113.json",
+        "integrity_sha256": "d2f7012704fe59e05fc987567d8a4426d31130f8bc18a75da4dd67021bc9d760"
+      }
+    },
+    {
+      "command": "static audit-boundary review of GET /v1/encounters/:encounterId",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/routes/encounters.ts",
+        "integrity_sha256": "4e33f824cc43f3a32b9ab7349bf64b0da3f5ff43212295f34ccf337fecaed1f5"
+      }
+    },
+    {
+      "command": "baseline API documentation synchronization review",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+        "integrity_sha256": "9befd7d9741d852ae21d3853cdf11645bb5e4b8e3c618d85312d40f88e8f94cb"
+      }
+    },
+    {
+      "command": "isolated ACI-0113 targeted tests (2 files / 20 tests)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/routes/encounters.test.ts",
+        "integrity_sha256": "05cc3f459b8ef406a092b151d2e318808396e6c16bb00645be2b95bd13adb887"
+      }
+    },
+    {
+      "command": "isolated integration full suite (37 files / 198 tests)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/routes/encounters.test.ts",
+        "integrity_sha256": "05cc3f459b8ef406a092b151d2e318808396e6c16bb00645be2b95bd13adb887"
+      }
+    },
+    {
+      "command": "isolated Doctor Web suite (1 file / 16 tests)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://apps/doctor-web/src/App.test.tsx",
+        "integrity_sha256": "8b0943c41459b42d729b58880d325e156fb48f36b54b546a55cb2dc1f15b43b5"
+      }
+    },
+    {
+      "command": "isolated workspace typecheck, ESLint, build and scoped Prettier checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://package.json",
+        "integrity_sha256": "87c1a00630b740fc215d5684ff7a66df8305818f7d9657c5a892193fdcafb79a"
+      }
+    },
+    {
+      "command": "governance construction, work-item schema and handoff continuity checks before report publication",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/scripts/check-work-items.mjs",
+        "integrity_sha256": "cc72cc62faaf4ed82847b36a7631d4ab5ba8cf98a19dc5da04e0b406622e9185"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离成立：实施主体 antigravity@host 与验证主体 codex@host 不同。",
+    "Quick Visit 创建路径不要求 Appointment，服务端授权、确认回执绑定与绑定审计失败关闭的既有行为在隔离环境测试中通过。",
+    "Medplum 适配器在创建前验证 Patient scope，并以 in-progress、AMB、scope tag 和 conditional create 保持 Encounter 唯一事实源与幂等语义。",
+    "GET EncounterSummary 先执行服务端角色和 tenant/clinic membership 授权，Medplum adapter 再校验 Encounter scope，不存在或跨 scope 返回 404。",
+    "独立复跑覆盖 20 项定向测试、198 项 integration 测试、16 项 Doctor Web 测试以及 typecheck、lint、build、格式和治理结构检查。",
+    "发现三个阻断性缺陷：敏感 Encounter 读取无访问审计；新增 GET API 与 ENCOUNTER_READ 未同步 BASELINE 契约/审计文档；受控证据链 6 个本地 SHA256 引用与实际文件不一致。"
+  ],
+  "unverified_items": [
+    "未连接真实 Medplum OAuth/FHIR、OIDC、PostgreSQL 或浏览器 E2E；当前仅证明隔离代码快照的单元、进程内集成与构建结果。",
+    "共享 UNC 工作树的 node_modules 链接固化到当前不存在的 D:/chengxu 路径，无法原地复跑；测试在 C:/Temp/aci0113-review-20260905-0915 的只读快照中重新安装锁定依赖后执行。",
+    "ACI-0112 仍是 ACI-0113 的前置依赖且尚待项目所有者最终人工验收；ACI-0113 不得在该门禁关闭前提升为 ACCEPTED 或生产就绪。",
+    "当前工作树包含多批未提交改动，报告绑定 HEAD 加当前快照而非独立候选提交；后续返工必须避免覆盖其他 AI 的既有改动。"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0113.json",
+      "integrity_sha256": "5078f61c9c8dcbd9d7ad8b08157ad819a96bb095265168aaaf3a9d8b89468e16"
+    },
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0113.json",
+      "integrity_sha256": "d2f7012704fe59e05fc987567d8a4426d31130f8bc18a75da4dd67021bc9d760"
+    },
+    {
+      "uri": "repo://services/integration/src/routes/encounters.ts",
+      "integrity_sha256": "4e33f824cc43f3a32b9ab7349bf64b0da3f5ff43212295f34ccf337fecaed1f5"
+    },
+    {
+      "uri": "repo://services/integration/src/routes/encounters.test.ts",
+      "integrity_sha256": "05cc3f459b8ef406a092b151d2e318808396e6c16bb00645be2b95bd13adb887"
+    },
+    {
+      "uri": "repo://docs/10-AUDIT-SPEC.md",
+      "integrity_sha256": "6895674e349ab79208281af771c7896e4975bc6dae12eed476a5cb7c8867c9be"
+    }
+  ],
+  "integrity_sha256": "43284c945820008abc89ce7d08618757b14d9b81fb32013a7086d9b89aba6e0b"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0141-OWNER-20260907",
+  "work_item_id": "ACI-0141",
+  "approver_principal": "project_owner@ai-clinic-os",
+  "decision": "APPROVED_CONTROLLED_SHARED_ROOT_REPAIR",
+  "user_instruction": "共享树治理维修",
+  "granted_at": "2026-09-07T11:00:00+08:00",
+  "classification": "NO_PATIENT_DATA",
+  "authorized_actions": [
+    "在本地创建共享根原始字节归档、salvage commit 与只读 tag",
+    "从 delivery/dlv00-clean-baseline@65f707a89388a2a7befee52eb69dc8322e484236 创建 clean repair worktree",
+    "选择性吸收权威 .agents、.evidence、协作规则、长期交接与在岗锁资产",
+    "新增共享根 clean-state 守卫、单元测试和协作制度候选",
+    "创建本地候选提交并停在独立复核门禁"
+  ],
+  "prohibited_actions": [
+    "不得把 salvage 分支整体 merge 或 cherry-pick 到交付分支",
+    "不得 push、deploy、删除远程分支或修改生产环境",
+    "不得由实施者自做独立复核、最终验收或交付分支合入",
+    "不得删除 salvage commit、archive tag 或原始字节 ZIP"
+  ],
+  "safe_default": "STOP_NO_WRITE_AND_PRESERVE_SNAPSHOT"
+}

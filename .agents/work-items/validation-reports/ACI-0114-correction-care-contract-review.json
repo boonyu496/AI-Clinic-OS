@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-011402",
+  "work_item_id": "ACI-0114",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "clinical_safety_owner@construction",
+  "validation_mode": "CONTRACT",
+  "commit_or_tree_ref": "codex/aci-0114-implementation@7ddb4361c9918b8a17c9b48bf3206c9e4facb569",
+  "commands": [
+    "git merge-base --is-ancestor 3ddbc00f89c258b2193f14417b25fabb1fff02f5 7ddb4361c9918b8a17c9b48bf3206c9e4facb569",
+    "git rev-parse 7ddb436^{tree}",
+    "git diff --check 7ddb436~1 7ddb436",
+    "npx prettier --check on 8 contract documents in 7ddb436",
+    "sha256 readback on 6 contract docs in 7ddb436 matching human gate",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs"
+  ],
+  "results": [
+    {
+      "command": "git merge-base --is-ancestor 3ddbc00 7ddb436 and git rev-parse 7ddb436^{tree} (ANCESTRY_AND_TREE_OK)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0114-clean-exact-sha-baseline.json",
+        "integrity_sha256": "e8db2ffed617665815cb35317859f107b2302733fc489b081d584f798d86177d"
+      }
+    },
+    {
+      "command": "git diff --check 7ddb436~1 7ddb436 (DIFF_CHECK_CLEAN)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://docs/adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md",
+        "integrity_sha256": "252478714aa7f00694f6001a3c2d6569b027a2a40fb6d1bb626feadcdf6254e5"
+      }
+    },
+    {
+      "command": "npx prettier --check on 8 contract documents in 7ddb436 (PRETTIER_PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://docs/adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md",
+        "integrity_sha256": "252478714aa7f00694f6001a3c2d6569b027a2a40fb6d1bb626feadcdf6254e5"
+      }
+    },
+    {
+      "command": "sha256 readback on 6 contract docs in 7ddb436 matching human gate (SHA256_MATCH)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://docs/adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md",
+        "integrity_sha256": "252478714aa7f00694f6001a3c2d6569b027a2a40fb6d1bb626feadcdf6254e5"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs (AGENT_GOVERNANCE_CONSTRUCTION=PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/scripts/check-governance.mjs",
+        "integrity_sha256": "526a9421f9d80a93fad17f007707988c749143b330f6519e4c1c5c5e175333c1"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs (CONSTRUCTION_WORK_ITEMS=PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/scripts/check-work-items.mjs",
+        "integrity_sha256": "fc1bbf21112b03fbbcac56bd4bdda1922522e964ba1cb8d4334c8e7732a1576c"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs (HANDOFF_CONTINUITY=PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/scripts/check-handoffs.mjs",
+        "integrity_sha256": "8f0f100362babbe62bfe5bf7889cf871462f0e5c40ec90ae07b6e053e2656ad8"
+      }
+    }
+  ],
+  "coverage": [
+    "Ancestry and git tree integrity from 3ddbc00 to 7ddb436 (tree 6acf7e1d231810a7bce305bfe453b66475f213f1)",
+    "Zero code and test modifications under candidate commit 7ddb436 (STOP_NO_WRITE preserved)",
+    "X-Care-Encounter-Id untrusted locator with server-side active in-progress Encounter and patient scope verification",
+    "Version-aware correction with If-Match weak ETag, strict AMEND/ENTERED_IN_ERROR payload, reasonCode/reasonText hashing",
+    "State-aware VITAL_SIGN_CORRECT and ALLERGY_CORRECT RBAC preventing nurse verification-transition bypass",
+    "Preservation of original performer, recorder, and recordedDate across corrections",
+    "Append-only audit minimization, migration-after-0009, and 503 outcome-unknown reconciliation contract",
+    "Prettier code formatting and diff check across all 8 candidate contract documents"
+  ],
+  "unverified_items": [
+    "Live Medplum, OIDC, and PostgreSQL runtime integration not verified",
+    "Browser E2E workflow for vital signs and allergies corrections not verified",
+    "Business implementation code paths in services/integration not implemented under 7ddb436 (remains STOP_NO_WRITE until superseding TaskRequest)",
+    "Remote CI execution and branch protection not observed"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://docs/adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md",
+      "integrity_sha256": "252478714aa7f00694f6001a3c2d6569b027a2a40fb6d1bb626feadcdf6254e5"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0114-clean-exact-sha-baseline.json",
+      "integrity_sha256": "e8db2ffed617665815cb35317859f107b2302733fc489b081d584f798d86177d"
+    }
+  ],
+  "integrity_sha256": "38abacf7602d12e813055b4c8af7c774593e48284daa26346495caf45e8a9d0a"
+}

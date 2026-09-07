@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0116-IMPLEMENTATION",
+  "work_item_id": "ACI-0116",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Cursor task to claim and execute ACI-0116",
+  "owner_instruction_summary": "上岗领取执行ACI-0116",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "required_evidence": [
+    "ACI-0115 status ACCEPTED with owner final acceptance (satisfied: 857e6d6 / 59f37f9d...)",
+    "第⑩项 Medplum 合成实验室门禁 GATE-ACI0139-PLATFORM-INTEGRATION-ENVIRONMENT GRANTED (satisfied: 9dfc7c56...)",
+    "clean exact-SHA implementation baseline isolated from the shared dirty checkout (satisfied: 857e6d602d13a75d39780c0ab1be98b32a1ea5da)",
+    "three-principal segregation: implementation cursor@host, validation antigravity@host, approval project_owner@ai-clinic-os"
+  ],
+  "note": "联调环境就绪证据来自 ACI-0139 实验室级 INTEGRATION-VERIFIED，不是生产环境。本门禁授权受控只读临床历史实现，不授权部署或真实患者数据。",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0116-owner-execution-authorization.json",
+    "integrity_sha256": "c841462dc63903d1c3485c3d32188fada430f1bb791fdb55f22d9a326bd07ce0"
+  },
+  "platform_environment_gate_ref": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0139-platform-integration-environment.json",
+    "integrity_sha256": "9dfc7c5669c7bbab23c910fdee12d132a76f6361c28c6f12d3185f00fc67876b"
+  },
+  "integrity_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+}

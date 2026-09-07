@@ -1,0 +1,151 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-011701",
+  "work_item_id": "ACI-0117",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@vm",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "codex/aci-0117-recording-consent@ddba97197a8b4e0bd994be866b05cc79148c62eb reviewed in C:/Temp/aci0117-review-ddba971 (parent 832c5a0)",
+  "commands": [
+    "git worktree add --detach C:/Temp/aci0117-review-ddba971 ddba97197a8b4e0bd994be866b05cc79148c62eb",
+    "git log -1 / git diff --stat 832c5a04083f08ee59ce24c8990213cab35f75f3 ddba97197a8b4e0bd994be866b05cc79148c62eb (30 files, +3667/-26)",
+    "git diff --check 832c5a04083f08ee59ce24c8990213cab35f75f3 ddba97197a8b4e0bd994be866b05cc79148c62eb",
+    "SHA256 readback of 8 AgentOutput artifacts and 4 evidence items against isolated ddba971 bytes and repo (100% MATCH)",
+    "line-by-line review of all 30 modified files across domain, application, ports, database, routes, UI and documentation",
+    "corepack pnpm -r --if-present run typecheck",
+    "npx eslint .",
+    "corepack pnpm -r --if-present run test",
+    "npx prettier --check .",
+    "corepack pnpm -r --if-present run build",
+    "corepack pnpm audit --prod --audit-level=high (documented as failing with 10 vulnerabilities due to existing fast-uri upstream advisory, not introduced by candidate)",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs"
+  ],
+  "results": [
+    {
+      "command": "git worktree add --detach C:/Temp/aci0117-review-ddba971 ddba97197a8b4e0bd994be866b05cc79148c62eb",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0117-recording-consent@ddba97197a8b4e0bd994be866b05cc79148c62eb/services/integration/src/domain/clinical-scribe.ts",
+        "integrity_sha256": "2b32e0400afb7a2920268e69ea0ea1f902abfa7dbe040565fefb283f72b82bdc"
+      }
+    },
+    {
+      "command": "SHA256 readback of 8 AgentOutput artifacts and 4 evidence items vs isolated ddba971 bytes (100% MATCH)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0117.json",
+        "integrity_sha256": "aafb4ebe9587d739ef35add5ea79dcd39ccd5f69195546574b7459cbd6e3b4c2"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (packages/ui, services/integration, apps/doctor-web all Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0117-recording-consent@ddba97197a8b4e0bd994be866b05cc79148c62eb/services/integration/src/application/clinical-scribe-application-service.ts",
+        "integrity_sha256": "af0ddff665a26247dcd34cbaadea7d06d61694ba783db442699fc055ad7673be"
+      }
+    },
+    {
+      "command": "npx eslint . (exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0117-recording-consent@ddba97197a8b4e0bd994be866b05cc79148c62eb/services/integration/src/routes/clinical-scribe.ts",
+        "integrity_sha256": "c08a27875dbccc984f0ed8bb57232c496f83a07c43b19f7dc4e34da1fd88ace9"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run test (integration 50 passed / 3 skipped, 343 passed / 2 skipped; doctor-web 2 passed, 19 passed, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0117-recording-consent@ddba97197a8b4e0bd994be866b05cc79148c62eb/services/integration/src/routes/clinical-scribe.test.ts",
+        "integrity_sha256": "0032f3eafe7ca23c4a240bc3bfce29eb6aa26bf4d39eef7eb3ebc290119e7cfd"
+      }
+    },
+    {
+      "command": "npx prettier --check . (All matched files use Prettier code style, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0117-recording-consent@ddba97197a8b4e0bd994be866b05cc79148c62eb/docs/adr/ADR-009-CLINICAL-SCRIBE-CONSENT-AND-AUDIO-LIFECYCLE.md",
+        "integrity_sha256": "0494118c4b6a627c0809d65ef7da510a5ed5d9abcb38c0a3f363d3b9fa6d0110"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0117-recording-consent@ddba97197a8b4e0bd994be866b05cc79148c62eb/apps/doctor-web/src/AppClinicalScribePanel.tsx",
+        "integrity_sha256": "5275a99bebbafc9b34655d95231690d4eebb373d659758c484cbf71d07520183"
+      }
+    },
+    {
+      "command": "git diff --check 832c5a0 832c5a04083f08ee59ce24c8990213cab35f75f3 (no whitespace or conflict-marker errors, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0117-recording-consent@ddba97197a8b4e0bd994be866b05cc79148c62eb/services/integration/src/database/clinical-scribe-repository.ts",
+        "integrity_sha256": "3b5b3e647942e85825872eabf2168e5493d10d14915a684b20c1a34c128a361a"
+      }
+    },
+    {
+      "command": "Governance scripts (check-governance.mjs, check-work-items.mjs, check-handoffs.mjs) all PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0117.implementation-authorized.json",
+        "integrity_sha256": "44f52f75309d9951bfde91d12d61ac690f3717986792646307aad55e873c7f18"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：本工作项实施主体为 codex@vm；本轮独立复核主体为 antigravity@host（未参与实施）；审批主体为 project_owner@ai-clinic-os。实施者与复核者均严禁自做最终验收。",
+    "默认关闭与版本化知情同意：服务端严格校验经批准的 ApprovedConsentMaterial（version、displayText、SHA256、status、expiresAt），未配置准确同意文本或哈希不符时 capability 明示不可用且 start 立即失败关闭（503/422）。",
+    "权限与执业资质：CLINICAL_SCRIBE_READ 与 CLINICAL_SCRIBE_CONTROL 严格限定为同租户、同诊所、当前活动 Encounter 范围的 DOCTOR + PHYSICIAN；护士（NURSE）、诊所管理员（CLINIC_ADMIN）及无医师执业资质人员全部 403 PERMISSION_DENIED。",
+    "Encounter 作用域推导与防遍历：GET 与 POST 路由强制从当前活动 Encounter 由服务端推导 Patient；跨租户、跨诊所或非活动接诊严格返回 404 CLINICAL_SCRIBE_SESSION_NOT_FOUND，绝不泄露录音记录存在性。",
+    "状态机转移与幂等重放：严格限定 RECORDING、PAUSED、STOPPED、CONSENT_WITHDRAWN 四态及单向合法转移；使用 idempotency-key 防重复提交，乐观锁 expectedVersion 杜绝并发竞态与 last-write-wins。",
+    "数据归属与最小化：Medplum/FHIR 保持为唯一正式临床事实源；Integration 仅持久化会话元数据与审计事件，原始音频绝不写入数据库、普通日志、公开知识库或浏览器长期存储。",
+    "临时加密存储与撤回/到期删除：存储适配器采用 AES-256-GCM；撤回同意立即令会话失效并请求删除加密容器，存储删除失败显式标记 DELETION_PENDING 并记录审计（503），绝不静默成功；24 小时到期提供原子 claim 批量删除清理机制。",
+    "前端明示安全条与无障碍：Doctor Web 录音面板持续展示多通道非单颜色状态标记（文字+图形符号），显式提示测试材料与不可用原因，必须主动勾选确认后方可启动，未引入真实麦克风 API，手工 Quick Visit 与病历流程不受影响。",
+    "文档与 ADR 对齐：ADR-009、docs/05、docs/09、docs/10、docs/16 均已完整登记录音同意生命周期契约、权限动作、审计规范与测试策略。"
+  ],
+  "unverified_items": [
+    "运行时真实录音处于锁闭状态，必须等待临床/隐私负责人批准目标诊所准确同意材料、适用范围、KMS 凭据与删除实测证据（GATE-ACI0117-RUNTIME-RECORDING）。",
+    "真实 PostgreSQL 迁移未在外部生产数据库执行。",
+    "真实 OIDC/IAM 提供方及外部生产环境未验证。",
+    "真实对象存储与 KMS 加密服务未挂载。",
+    "真实浏览器麦克风流式采集与 E2E 尚未验证。",
+    "corepack pnpm audit 存在既有 fast-uri 高危依赖公告阻断，不属于本候选变更。",
+    "本报告仅作为独立验证证据，不构成将 ddba971 合入 delivery/dlv00-clean-baseline、远程 push、部署或生产使用的授权。最终验收须由项目所有者批准。",
+    "本报告 integrity_sha256 由复核主体按排除 integrity_sha256 后 JSON.stringify(obj, null, 2) 的 SHA256 计算。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0117.json",
+      "integrity_sha256": "aafb4ebe9587d739ef35add5ea79dcd39ccd5f69195546574b7459cbd6e3b4c2"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0117.implementation-authorized.json",
+      "integrity_sha256": "44f52f75309d9951bfde91d12d61ac690f3717986792646307aad55e873c7f18"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0117-consent-contract.json",
+      "integrity_sha256": "b210ea798af53a1f16eff6edfb1a8fa8544a3caed12673e8c8e3ed95e0191de7"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0117-owner-controlled-implementation-authorization.json",
+      "integrity_sha256": "702014fcca83f194a7d35cf83b5836e1f79049b0173014ab75b550ddf847276c"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0117-self-validation.md",
+      "integrity_sha256": "7dce76e65e577b099354c393ed0dcbf46a25346e86956a64cd653762f1ec2414"
+    }
+  ],
+  "integrity_sha256": "e0ce3743edec5bf093077480109ba0a4b8e939961f2d76ad8e06db753d5f6706"
+}

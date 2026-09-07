@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -41,6 +42,29 @@ function checkScope(s, label) {
 function checkRef(ref, label) {
   if (!ref?.uri || !hash.test(ref?.integrity_sha256 || ""))
     errors.push(`${label}: 受控引用或哈希非法`);
+}
+function verifyFileHash(ref, label) {
+  if (!ref?.uri?.startsWith("repo://")) return;
+  const rel = ref.uri.replace(/^repo:\/\//, "").split("#")[0];
+  const abs = path.resolve(process.cwd(), rel);
+  if (!fs.existsSync(abs)) {
+    errors.push(`${label}: 引用文件不存在 (${rel})`);
+    return;
+  }
+  const buf = fs.readFileSync(abs);
+  const actual = crypto.createHash("sha256").update(buf).digest("hex");
+  if (actual !== ref.integrity_sha256) {
+    errors.push(
+      `${label}: 引用哈希不匹配 (${rel})，预期 ${ref.integrity_sha256}，实际 ${actual}`,
+    );
+  }
+}
+const onDutyFile = path.resolve(process.cwd(), "AI-ONDUTY.md");
+let activeWorkItemId = null;
+if (fs.existsSync(onDutyFile)) {
+  const onDutyContent = fs.readFileSync(onDutyFile, "utf8");
+  const m = onDutyContent.match(/ACI-[0-9]{4}/);
+  if (m) activeWorkItemId = m[0];
 }
 function checkWork(w, label) {
   if (!w) return;
@@ -101,13 +125,77 @@ function checkWork(w, label) {
     )
       errors.push(`${label}: 高风险审批主体不得与实施/验证主体相同`);
   }
+  const shouldVerifyContent =
+    process.argv.includes("--strict-refs") ||
+    Boolean(activeWorkItemId && w.work_item_id === activeWorkItemId);
+
   for (const k of [
     "task_request_ref",
     "agent_output_ref",
     "validation_report_ref",
     "human_gate_record",
-  ])
-    if (w[k]) checkRef(w[k], `${label}.${k}`);
+  ]) {
+    if (w[k]) {
+      checkRef(w[k], `${label}.${k}`);
+      if (shouldVerifyContent && w[k].uri?.startsWith("repo://")) {
+        verifyFileHash(w[k], `${label}.${k}`);
+      }
+    }
+  }
+
+  if (shouldVerifyContent) {
+    if (w.task_request_ref?.uri?.startsWith("repo://")) {
+      const trFile = path.resolve(
+        process.cwd(),
+        w.task_request_ref.uri.replace(/^repo:\/\//, ""),
+      );
+      if (fs.existsSync(trFile)) {
+        const tr = load(trFile);
+        if (tr?.scope?.authorization_proof?.proof_ref) {
+          verifyFileHash(
+            tr.scope.authorization_proof.proof_ref,
+            `${label}.task_request.proof_ref`,
+          );
+        }
+        if (Array.isArray(tr?.evidence)) {
+          tr.evidence.forEach((e, i) =>
+            verifyFileHash(e, `${label}.task_request.evidence[${i}]`),
+          );
+        }
+        if (Array.isArray(tr?.inputs)) {
+          tr.inputs.forEach((inp, i) =>
+            verifyFileHash(inp, `${label}.task_request.inputs[${i}]`),
+          );
+        }
+      }
+    }
+    if (w.agent_output_ref?.uri?.startsWith("repo://")) {
+      const aoFile = path.resolve(
+        process.cwd(),
+        w.agent_output_ref.uri.replace(/^repo:\/\//, ""),
+      );
+      if (fs.existsSync(aoFile)) {
+        const ao = load(aoFile);
+        if (ao?.scope?.authorization_proof?.proof_ref) {
+          verifyFileHash(
+            ao.scope.authorization_proof.proof_ref,
+            `${label}.agent_output.proof_ref`,
+          );
+        }
+        if (Array.isArray(ao?.evidence)) {
+          ao.evidence.forEach((e, i) =>
+            verifyFileHash(e, `${label}.agent_output.evidence[${i}]`),
+          );
+        }
+        if (Array.isArray(ao?.artifacts)) {
+          ao.artifacts.forEach((a, i) =>
+            verifyFileHash(a, `${label}.agent_output.artifacts[${i}]`),
+          );
+        }
+      }
+    }
+  }
+
   if (!hash.test(w.integrity_sha256 || ""))
     errors.push(`${label}: integrity_sha256 非法`);
 }

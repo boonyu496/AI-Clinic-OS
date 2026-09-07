@@ -1,0 +1,173 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "c0c0cab1-1ca0-479a-aa3b-64cf14003cf4",
+  "work_item_id": "ACI-0114",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "263501e4-277e-4047-ab87-ea05e1a24715",
+  "causation_id": "3b15e095-ac77-4832-b6c3-9f15ae63f966",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/evidence/DLV00-CLOSURE-D01-RECORD.md",
+        "integrity_sha256": "f646fad4799d0e0e824a2128bb55da7a125d6593fb5ddb61e665c0fd80dd7e67",
+        "classification": "NO_PATIENT_DATA",
+        "note": "DLV-00 建设门已关闭；本次仅建立 ACI-0114 受控工单，临床写入实现仍受独立门禁约束。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "45327fe538d1033e3812057873a702a099442c577d0e4b205fb6eca07da36334"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md#9",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA",
+      "note": "CLIN-01 交付范围包含生命体征、过敏/病史与临床历史。"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md#2",
+      "integrity_sha256": "d4e35f37c0d266059f9f55516d4168f440ef250170a5cceffbdbcea9b885ed4f",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0114 队列槽：Observation/AllergyIntolerance 生命体征、过敏/病史写入读取，依赖 ACI-0113。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/03-FHIR-DATA-MODEL.md",
+      "integrity_sha256": "96aa3474728ee26afe71613055bf3c20b915e4bfd2c119eced8d5ef957340f7c",
+      "classification": "NO_PATIENT_DATA",
+      "note": "DRAFT FHIR 约束：Observation 使用标准 code/unit 并保留记录者和时间；AllergyIntolerance 不得混淆未知与明确无过敏。"
+    },
+    {
+      "kind": "validation_report",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0113-independent-review-r3.json",
+      "integrity_sha256": "4309b423aa0ccc78d37e178bf59202789dfe27e283d00e97dc93d24a19b7d67e",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0113 第四次独立复验 PASS，但工单仍为 VALIDATED_CANDIDATE，尚未达到 ACCEPTED。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0114-IMPLEMENTATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "CLINICAL_SAFETY_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "predecessor_acceptance",
+          "clean_exact_sha",
+          "fhir_contract",
+          "authorization_policy",
+          "audit_and_reconciliation_design"
+        ]
+      }
+    ]
+  },
+  "objective": "建立并领取 CLIN-01 的 ACI-0114 受控任务，冻结 Observation 生命体征与 AllergyIntolerance 过敏史的最小读写边界；当前仅完成治理建单与依赖登记。待 ACI-0113 达到 ACCEPTED、获得干净 exact-SHA 基线并由临床安全负责人批准 FHIR 语义、权限、审计和失败处理后，再签发 superseding TaskRequest 开放业务代码路径并实施。",
+  "non_goals": [
+    "当前批次不修改任何临床业务代码、数据库、依赖或运行环境",
+    "不把病史扩展为 Condition 正式诊断、Composition 正式病历或 MedicationRequest 处方；这些需要独立契约与后续受控工单",
+    "不由 AI 自动推断、补全或确认过敏、生命体征或明确无过敏状态",
+    "不建立 Medplum 之外的 Observation、AllergyIntolerance 或患者病史事实源",
+    "不绕过 ACI-0113 ACCEPTED、干净候选 SHA、临床安全审批或独立复审"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0114.json",
+    ".agents/work-items/task-requests/ACI-0114.json",
+    ".agents/work-items/human-gates/ACI-0114-before-implementation.json",
+    ".agents/work-items/handoffs/ACI-0114.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止在 GATE-ACI0114-IMPLEMENTATION 获批前修改 routes、domain、ports、Medplum adapter、migration、app/server 或测试代码",
+    "禁止在 ACI-0113 未 ACCEPTED 或候选基线不干净时开始临床读写实现",
+    "禁止用自由文本或自定义单位替代受控 Observation code/unit，禁止猜测单位换算",
+    "禁止把未知过敏、未询问、明确无已知过敏和已确认过敏合并为同一状态",
+    "禁止未经服务端 tenant/clinic、patient/encounter scope 与专业权限判定读取或写入临床资源",
+    "禁止在所需审计失败时继续高风险写入，禁止普通日志记录 FHIR 原文、患者身份信息或临床内容",
+    "禁止实施者对自己的临床候选做最终验收"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA",
+      "note": "临床事实归属、tenant/clinic scope、权限、审计、失败关闭和测试强制规则。"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "e7b81bdeadb0808087018ddf328a6fcc90166b08071cf041c0aee9210cafae5a",
+      "classification": "NO_PATIENT_DATA",
+      "note": "同步 API、幂等、错误信封与外部依赖失败语义。"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "6949a83bf6353a3add3b8b7e4fedf227dad0c423a3523c1a5ffe3e6cdd5ca875",
+      "classification": "NO_PATIENT_DATA",
+      "note": "服务端角色与专业资格边界；过敏写入角色语义尚需明确批准。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/10-AUDIT-SPEC.md",
+      "integrity_sha256": "2338aa4159b58e77c7710931495b7cc6ad33264013caeda33ab318fb8315735a",
+      "classification": "NO_PATIENT_DATA",
+      "note": "敏感临床读写的 append-only 审计与最小化日志边界。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/16-TEST-STRATEGY.md",
+      "integrity_sha256": "f8e40d8494a50767beb222e477809e2e35c938ea251f839553569d2b29ac8f78",
+      "classification": "NO_PATIENT_DATA",
+      "note": "单元、契约、集成、权限、审计失败和临床安全负向测试要求。"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0114-before-implementation.json",
+      "integrity_sha256": "d7f10f15b3f3afeebfbda8e97df5155c95c0d77a4acf475780aa1986bbb3d444",
+      "classification": "NO_PATIENT_DATA",
+      "note": "任务建立获授权，但业务实现门禁尚未满足。"
+    }
+  ],
+  "expected_outputs": [
+    "当前批次：ACI-0114 WorkItem、TaskRequest、实施前门禁、Task Handoff 与长期交接记录",
+    "门禁解除后的 superseding TaskRequest：冻结 Observation/AllergyIntolerance typed API、FHIR mapping、权限和审计契约",
+    "门禁解除后的实现：独立 routes/domain/port/Medplum adapter 小切片及 app/server 装配",
+    "生命体征标准 code/unit、值范围和 performer/effective time 校验，过敏未知/无已知/已确认状态区分及更正语义",
+    "tenant/clinic/patient/encounter 服务端作用域、幂等写入、404/409/422/502/503 稳定错误与降级路径",
+    "敏感读写 append-only 审计、写后不确定结果的幂等/对账处理及审计失败关闭测试",
+    "定向、全量 Integration、Doctor Web 回归、typecheck、lint、Prettier、build、治理检查及其他 AI 独立复审"
+  ],
+  "acceptance_criteria": [
+    "ACI-0113 先达到 ACCEPTED，实施基线为隔离的干净 exact SHA，且 GATE-ACI0114-IMPLEMENTATION 获临床安全负责人批准；否则保持 STOP_NO_WRITE",
+    "仅实现 Observation 生命体征与 AllergyIntolerance 过敏史；Condition 正式诊断和 Composition 正式病历不进入本工单",
+    "所有读写由服务端验证 tenant、clinic、patient、Encounter、actor、action、resource state 与所需专业资格，跨范围统一失败且不泄露资源存在性",
+    "Observation 只接受批准的标准 code/unit/value 组合，保留 performer 与 effective time；未知值或单位不自动补全、换算或归一化",
+    "AllergyIntolerance 明确区分未知、未询问、明确无已知过敏与已确认过敏；不得用覆盖或硬删除抹去历史，更正必须可追溯",
+    "Medplum 是唯一临床事实源；重复请求使用不含原始敏感数据的幂等标识，显式覆盖 timeout-after-success、重复、乱序、部分成功与对账",
+    "敏感读取与临床写入均产生最小化 append-only 审计；高风险写入所需审计不可用时失败关闭，普通日志不得包含 FHIR 原文或临床正文",
+    "Provider 响应按不可信输入校验，not-found、validation、conflict、permission、external dependency 和审计失败返回稳定 typed error envelope",
+    "测试至少覆盖跨租户/诊所/患者/Encounter、护士与医生权限差异、非法 code/unit/value、未来时间、未知与无过敏区分、重复幂等、审计失败、Medplum 404/409/5xx 与手工降级",
+    "实施完成后由非 codex@vm 的独立主体逐文件复审并运行相称验证；不得由实施者自行最终验收"
+  ],
+  "fallback": "门禁未满足或 Medplum、身份、授权、审计不可用时保持 STOP_NO_WRITE，并保留现有人工记录流程；不得伪造生命体征、过敏状态、FHIR 成功响应或临床历史。",
+  "integrity_sha256": "e577f16e93357e6f32d40d8a2290b452e6c6cb981ce3b6e8febe80dd21a9bec1"
+}

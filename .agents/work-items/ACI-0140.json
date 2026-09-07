@@ -1,0 +1,81 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0140",
+  "title": "Allergy verify opaque Medplum versionId 契约修复",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "修复 allergy verify 输入 schema 仅接受纯数字版本而无法使用真实 Medplum/FHIR R4 opaque meta.versionId 的缺口；逐字保持版本令牌并继续执行当前版本比较与 If-Match。",
+  "non_goals": [
+    "不改变 PHYSICIAN-only verify、NKA/confirm/refute 状态机或 care relationship",
+    "不改变 tenant/clinic/patient scope、幂等、审计失败关闭、错误映射或事实归属",
+    "不处理 OIDC、浏览器 E2E、fast-uri、迁移、push、部署或生产使用"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/clinical-records.ts",
+    "services/integration/src/domain/clinical-records.test.ts",
+    "services/integration/src/routes/clinical-records.test.ts",
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts",
+    "services/integration/src/testing/live/clinical-records.live.test.ts",
+    "docs/03-FHIR-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止接受空值、控制字符、引号、反斜杠或超过 64 字符的 version token",
+    "禁止对 versionId 做数值运算、last-write-wins、自动重试或静默规范化",
+    "禁止跳过当前资源 version 等值比较或下游 If-Match",
+    "禁止弱化权限、scope、幂等、审计或冲突测试",
+    "禁止实施者 codex@host 对自己的候选做最终验收"
+  ],
+  "acceptance_criteria": [
+    "公开 schema/route 接受真实 Medplum 风格的非数字 opaque versionId 并原样传递到网关 If-Match",
+    "version token 使用与 If-Match 弱 ETag 相同的受控字符集 [A-Za-z0-9.-] 和 1–64 长度边界",
+    "空值、空白、控制字符、引号、反斜杠和超长 token 被拒绝",
+    "陈旧版本仍返回 409 CLINICAL_VERSION_CONFLICT；权限、scope、幂等与审计失败关闭保持通过",
+    "按 TDD 留存红绿证据；全量 Integration/Doctor Web、typecheck、lint、build、Prettier 与治理检查通过",
+    "提交 exact commit 后由其他 AI 独立复核，实施者不自签 PASS/ACCEPTED"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0140-owner-final-acceptance.json",
+    "integrity_sha256": "f010ce8c30bcebf0413f59c7f52b5860b9a2710217795a12bb93f5eea192849e"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0140.json",
+    "integrity_sha256": "d3e06f5216b9024ea75f2ee41e579619b8c71388a82024f90e5720a949687d26"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0140.json",
+    "integrity_sha256": "29ea4896b18d0d111ebd3cb2cfb54326bfbfbc0c2470d7c3948ccf1e3f1c644c"
+  },
+  "dependencies": ["ACI-0114", "ACI-0139"],
+  "notes": "ACI-0140 候选 f6275f8（tree 5cc12ae）由 codex@host 实施，antigravity@host 完成独立复核（VR-014001 PASS），项目所有者于 2026-09-06 签发最终人工验收并授权本地 ff-only 合入交付分支。工单状态 ACCEPTED；证据等级保持实验室级 INTEGRATION-VERIFIED；origin 未 push，production_verified OIDC、浏览器 E2E、fast-uri 依赖漏洞、部署及生产使用均未关闭。",
+  "candidate_commit": "f6275f83cb799c4b1d1322872eeab733f6403426",
+  "candidate_tree": "5cc12ae290b78b0904cd4f88d044a44f7e27615e",
+  "integrity_sha256": "7206682aeab28274db2af52d74b681eab1c6471393bfcc7c444f27ee497a8c40",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0140-independent-review.json",
+    "integrity_sha256": "f3315de11467e4b3764ebba334a17f6354a600bfd334bbcb30e42a81d392fc90"
+  },
+  "delivery_merge_authorization": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0140-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "aecdfa3e766d551c8d546b99c625e1904eb4591f7ab4cc156f9ef56455afc014"
+  },
+  "accepted_candidate_commit": "f6275f83cb799c4b1d1322872eeab733f6403426",
+  "accepted_candidate_tree": "5cc12ae290b78b0904cd4f88d044a44f7e27615e"
+}

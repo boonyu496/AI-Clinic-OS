@@ -1,0 +1,166 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-011503",
+  "work_item_id": "ACI-0115",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "codex/aci-0115-sync-retry-rework@857e6d602d13a75d39780c0ab1be98b32a1ea5da reviewed in C:/Temp/aci0115-review-857e6d6 (parent 474bf54); retested in C:/Temp/aci0115-sync-retry-rework",
+  "commands": [
+    "git worktree add --detach C:/Temp/aci0115-review-857e6d6 857e6d602d13a75d39780c0ab1be98b32a1ea5da",
+    "git log -1 / git diff --stat 474bf54bd9e7ce57f90fc7dae0c5c107aa5f8cef 857e6d602d13a75d39780c0ab1be98b32a1ea5da (5 files, +208/-78)",
+    "SHA256 readback of 13 AgentOutput artifacts against isolated 857e6d6 bytes",
+    "line-by-line re-review of VR-011501 blockers (inherited 474bf54 files) and VR-011502 replay-skip condition (857e6d6 diff)",
+    "corepack pnpm -r --if-present run typecheck",
+    "npx eslint .",
+    "corepack pnpm -r --if-present run test",
+    "npx prettier --check .",
+    "corepack pnpm -r --if-present run build",
+    "git diff --check 474bf54bd9e7ce57f90fc7dae0c5c107aa5f8cef 857e6d602d13a75d39780c0ab1be98b32a1ea5da",
+    "governance file-byte SHA256 readback of ACI-0115 WorkItem/TaskRequest/AgentOutput/approval/human-gate refs"
+  ],
+  "results": [
+    {
+      "command": "git worktree add --detach C:/Temp/aci0115-review-857e6d6 857e6d6 (HEAD 857e6d602d13a75d39780c0ab1be98b32a1ea5da, parent 474bf54bd9e7ce57f90fc7dae0c5c107aa5f8cef)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0115-sync-retry-rework@857e6d602d13a75d39780c0ab1be98b32a1ea5da/services/integration/src/routes/clinical-notes.ts",
+        "integrity_sha256": "fac5a01e02e6b14e88b51773023a430d56c0a67fb5fd5a302f62a426cbbee8af"
+      }
+    },
+    {
+      "command": "SHA256 readback of 13 AgentOutput artifacts vs isolated 857e6d6 bytes (13 of 13 MATCH)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0115.json",
+        "integrity_sha256": "ac22772d2bf93030ec0c855cc6ceffa7f1394a1a8a1ebc83dd8431eac83c822a"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (packages/ui, services/integration, apps/doctor-web all Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0115-sync-retry-rework@857e6d602d13a75d39780c0ab1be98b32a1ea5da/services/integration/src/domain/clinical-note.ts",
+        "integrity_sha256": "38fb0390af8079b2f5df2baf43e0a5a65ae34333a473b6a8e4f20fea9b788e32"
+      }
+    },
+    {
+      "command": "npx eslint . (exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0115-sync-retry-rework@857e6d602d13a75d39780c0ab1be98b32a1ea5da/services/integration/src/routes/clinical-notes.ts",
+        "integrity_sha256": "fac5a01e02e6b14e88b51773023a430d56c0a67fb5fd5a302f62a426cbbee8af"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run test (integration 44 files / 299 tests PASS, 3 files / 2 tests skipped live; doctor-web 1 file / 16 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0115-sync-retry-rework@857e6d602d13a75d39780c0ab1be98b32a1ea5da/services/integration/src/routes/clinical-notes.test.ts",
+        "integrity_sha256": "793d4f29bb1d10ee866c79151e68e11004124df6628d3cd9c9842190708291c6"
+      }
+    },
+    {
+      "command": "npx prettier --check . (All matched files use Prettier code style, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0115-sync-retry-rework@857e6d602d13a75d39780c0ab1be98b32a1ea5da/docs/05-INTEGRATION-CONTRACT.md",
+        "integrity_sha256": "34aeafdebbd89ea67606c409b2905d0b4daa800f7a4df6774e26a170fb13be2c"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0115-sync-retry-rework@857e6d602d13a75d39780c0ab1be98b32a1ea5da/services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+        "integrity_sha256": "dd649369996f90ff18f8db2abf89dfddabf2550cc4f0caae8caec096020cb7a4"
+      }
+    },
+    {
+      "command": "git diff --check 474bf54 857e6d6 (no whitespace or conflict-marker errors, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0115-sync-retry-rework@857e6d602d13a75d39780c0ab1be98b32a1ea5da/services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts",
+        "integrity_sha256": "ea417f294e604439a380cbdd30311a2039b8fff8440ca77893f337b1a4c148a8"
+      }
+    },
+    {
+      "command": "VR-011501 blocker still closed on 857e6d6: saveDraft rejects non-DRAFT (409 NOTE_ALREADY_CONFIRMED); R4 403 CLINICAL_INSUFFICIENT_QUALIFICATION; ENTERED_IN_ERROR + 409 NOTE_ALREADY_VOIDED; 409 NOTE_VERSION_CONFLICT; 13/13 artifact hashes MATCH",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0115-clinical-note-confirmation@474bf54bd9e7ce57f90fc7dae0c5c107aa5f8cef/services/integration/src/database/encounter-note-repository.test.ts",
+        "integrity_sha256": "6e2da554d307cdf7a2004941abaa0b5c70ff417815f66d2aa2fde44280c2d0dd"
+      }
+    },
+    {
+      "command": "VR-011502 condition closed: missing syncFormalNote returns 503 before confirmNote; replayed still calls syncFormalNote; same FHIR idempotency tag returns existing DocumentReference without create/update; first-sync-fail then same Idempotency-Key retry calls sync twice",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0115-sync-retry-rework@857e6d602d13a75d39780c0ab1be98b32a1ea5da/services/integration/src/routes/clinical-notes.test.ts",
+        "integrity_sha256": "793d4f29bb1d10ee866c79151e68e11004124df6628d3cd9c9842190708291c6"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：本 SHA 实施主体为 codex@host（同步可靠性续返工）；474bf54 基础状态机实施主体为 antigravity@host；本轮独立复核主体为 cursor@host（未参与 857e6d6 或 474bf54 实施）；审批主体为 project_owner@ai-clinic-os。",
+    "VR-011501-1 仍关闭：857e6d6 未改 encounter-note-repository；saveDraftInTransaction 在 formal_state!==DRAFT 时仍返回 409 NOTE_ALREADY_CONFIRMED。AI apply 仍走同一路径。",
+    "VR-011501-2 仍关闭：CLINICAL_NOTE_CONFIRM/CORRECT 资格不足仍映射 403 CLINICAL_INSUFFICIENT_QUALIFICATION。",
+    "VR-011501-3 仍关闭：ENTERED_IN_ERROR 为正式态；后续 confirm/correct 返回 409 NOTE_ALREADY_VOIDED。",
+    "VR-011501-4 仍关闭：修订号不匹配仍返回 409 NOTE_VERSION_CONFLICT。",
+    "VR-011501-5 仍关闭：AgentOutput 13 个 artifact 与隔离 857e6d6 字节 13/13 MATCH；批准 proposal_record 仍指向 human-gate 文件字节 28f43a51。",
+    "VR-011502 漏同步条件已关闭：gateway.syncFormalNote 经 requireConfigured 在本地 confirmNote/correctNote 之前强制存在，缺失则 503 CLINICAL_FORMAL_NOTE_SYNC_UNCONFIGURED 且测试断言 confirmNote 未被调用；本地提交后无论 replayed 均 await syncFormalNote；首次同步失败后同 Idempotency-Key 重试会再次同步；Medplum 适配器在既有 DocumentReference 已带相同幂等标签时直接返回既有 id，不 create/update。",
+    "SUCCEEDED 临床审计仍仅在 syncFormalNote 成功之后追加；同步抛错走 catch 记 FAILED 且不返回 200。",
+    "R1：PUT /note-draft 仍不能把已确认病历当草稿改写。R6：GET /note-revisions 仍按 revision_no 升序。docs/05 已登记同步未配置前置失败、原幂等键重试与 FHIR 标签重放语义。"
+  ],
+  "unverified_items": [
+    "PostgreSQL 本地确认与 Medplum DocumentReference 仍非同一原子事务，也无 durable outbox；关闭的是幂等重放跳过同步，不是跨系统原子提交。超时后成功与部分失败仍依赖原 Idempotency-Key 人工/客户端重试。",
+    "clinical_record_audit_terminal_dedup_idx 对同一 operation_id 的非 ATTEMPTED 事件唯一；路由测试使用内存审计，未证明首次已成功写入 SUCCEEDED 后再用同一幂等键重放时 Postgres 不会因第二条 SUCCEEDED 返回 503。",
+    "syncFormalNote 按 Encounter 范围 _count:1 取既有 DocumentReference；多份文档并存时的选择顺序未在真实 Medplum 上验证。",
+    "未将迁移 0011 应用到 ACI-0139 实验室 Postgres。",
+    "未执行浏览器 Doctor Web E2E；本候选不含确认/补正前端。",
+    "未执行真实 Medplum 上的 DocumentReference 联调。",
+    "server.ts 仍对 CLINICAL_AUDIT_OPERATION_KEY 提供源码默认 HMAC 密钥 managed-clinical-audit-operation-key。",
+    "human-gate 文件自身 integrity_sha256 仍与自哈希/文件字节不一致；批准记录对它的引用哈希已按文件字节对齐。",
+    "AgentOutput 对 git:// 提交本身的 integrity_sha256 仍为 commit SHA 拼接或 commit 字符串 SHA256，不是工作树文件 SHA256；不影响 13 个 artifact 读回。",
+    "docs/09、docs/10、docs/16 未同步新动作与端点。",
+    "R1 关于 AI 草稿确认须保留证据引用与模型版本：provenance.sourceType 仍固定为 manual。",
+    "pnpm audit --prod --audit-level=high 仍被既有 fast-uri 高危公告阻断，不属于 857e6d6 改动。",
+    "本报告不构成合入 delivery/dlv00-clean-baseline、远程推送、部署或生产使用授权。",
+    "本报告 integrity_sha256 由复核主体按排除 integrity_sha256 后 JSON.stringify(obj, null, 2) 的 SHA256 计算。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0115-independent-review.json",
+      "integrity_sha256": "0f3806481e3798d71794a11d7af34c98950ca267067df76597ae3d26fef1d324"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0115-independent-review-r2.json",
+      "integrity_sha256": "afdd19a462bff82aa32fdfed6000bd709fcbb506aa468358a73ff14b446b58b6"
+    },
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0115.json",
+      "integrity_sha256": "ac22772d2bf93030ec0c855cc6ceffa7f1394a1a8a1ebc83dd8431eac83c822a"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0115.json",
+      "integrity_sha256": "5779f84536fcf4bcfef8adcb113153323a573510516f97bc8a6b00cf980cccad"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0115-correction-rules-owner-approval.json",
+      "integrity_sha256": "5a15ba079282f5ba3b83e4dd12afdab39207101bdcb205ea00f658826b59880a"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0115-correction-rules-gate.json",
+      "integrity_sha256": "28f43a51f55c4d692181c9c079645c8d5fb69b9909a071b0a387b7bd56508076"
+    }
+  ],
+  "integrity_sha256": "c18ad9e6046473e88121f85d3c8175c37b7f6dfc3a0322cbe100d169b6b7fd0a"
+}

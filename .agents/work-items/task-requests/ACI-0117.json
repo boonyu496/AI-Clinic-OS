@@ -1,0 +1,171 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "f8d45429-f50c-4403-8b15-86d1865bc0df",
+  "work_item_id": "ACI-0117",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "integration",
+  "correlation_id": "e416cdc6-edd7-49cc-a1ae-e6b19b1c3385",
+  "causation_id": "c91932a8-8a0f-4561-b336-b0199b38997b",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0117-consent-contract.json",
+        "integrity_sha256": "b210ea798af53a1f16eff6edfb1a8fa8544a3caed12673e8c8e3ed95e0191de7",
+        "classification": "NO_PATIENT_DATA",
+        "note": "仅证明项目所有者已授权建立并领取 ACI-0117；录音同意契约仍为 AWAITING_OWNER_DECISION，不授权业务实现。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "e3fd1d45c0e4ea95b72cbfa574f1b0aca0df7a4a85ee7815063f7c9090a58219"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA",
+      "note": "环境录音默认关闭、明确同意、可暂停停止、数据生命周期与隐私审计的 NON-NEGOTIABLE 边界。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA",
+      "note": "SCRIBE-01 深模块边界、P0 最小形态与 24 小时/医生接受后先到即删除基线。"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md",
+      "integrity_sha256": "ec792d5849854b70e65e1827d77186063c8823899ebe0c41432494d64b2e350d",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0117 队列槽：问诊录音同意流程、录音状态机与加密存储生命周期；人类门禁为录音同意文本批准。"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0117-consent-contract.json",
+      "integrity_sha256": "b210ea798af53a1f16eff6edfb1a8fa8544a3caed12673e8c8e3ed95e0191de7",
+      "classification": "NO_PATIENT_DATA",
+      "note": "任务建立已授权；录音同意、角色、加密存储和音频生命周期契约尚待批准。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0117-CONSENT-CONTRACT",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "CLINICAL_PRIVACY_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "approved_consent_text",
+          "recording_role_policy",
+          "audio_encryption_and_retention_contract",
+          "clean_exact_sha"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0117-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "consent_state_machine_tests",
+          "authorization_and_audit_tests",
+          "lifecycle_and_deletion_tests",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "建立并领取 SCRIBE-01 的 ACI-0117 受控任务，冻结问诊录音同意、录音状态机与临时加密存储生命周期的最小边界。当前只完成治理建单与人工门禁登记；待目标诊所适用的录音同意文本、角色/撤回语义、加密存储和删除契约获临床隐私负责人批准，并绑定隔离的干净 exact-SHA 基线后，才签发 superseding TaskRequest 开放业务代码路径。",
+  "non_goals": [
+    "当前批次不修改录音、音频、数据库、Doctor Web 或 Integration 业务代码",
+    "不接入真实 ASR/LLM Provider；Provider 选择、数据处理地点与协议属于 ACI-0118 和 D-03 门禁",
+    "不生成病历草稿、不做自动说话人识别、不把转写写成正式临床记录",
+    "不采集真实音频或患者数据，不建立患者端或后台自动录音",
+    "不自行起草并视为已批准的法律/隐私同意文本，不批准音频长期保留",
+    "不在共享脏工作树覆盖或清理既有业务资产"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0117.json",
+    ".agents/work-items/task-requests/ACI-0117.json",
+    ".agents/work-items/human-gates/ACI-0117-consent-contract.json",
+    ".agents/work-items/handoffs/ACI-0117.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止在 GATE-ACI0117-CONSENT-CONTRACT 获批前修改 ClinicalScribe、routes、domain、ports、storage adapter、migration、Doctor Web 或测试代码",
+    "禁止默认、后台、自动或未显示状态地启动录音；禁止把页面打开、普通保存或 Encounter 创建视为同意",
+    "禁止在患者或合法代理人拒绝、撤回或同意状态不明确时采集、上传、保留或转写音频",
+    "禁止让录音、音频存储、ASR 或 AI 故障阻断手工问诊与病历记录",
+    "禁止把原始音频、长转写、患者身份、token、密钥或临床正文写入普通日志",
+    "禁止超出批准期限保留音频；删除失败必须显式可见、可审计并进入受控重试/人工处置",
+    "禁止实施者对自己的高风险候选做最终验收"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0117-consent-contract.json",
+      "integrity_sha256": "b210ea798af53a1f16eff6edfb1a8fa8544a3caed12673e8c8e3ed95e0191de7",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "audit",
+      "uri": "repo://docs/10-AUDIT-SPEC.md",
+      "integrity_sha256": "ed46ca7da002421dffbff1477a4c6e41c326acdc3a7ec3bfe5608de3b2034b2c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://docs/16-TEST-STRATEGY.md",
+      "integrity_sha256": "27eb7bf3940a7fd1cd736a78d707e27f931e966d6d7c593541e2758c9fa90339",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "当前批次：ACI-0117 WorkItem、TaskRequest、录音同意契约门禁、Task Handoff 与长期交接记录",
+    "门禁解除后的 superseding TaskRequest：冻结 consent/version、角色、状态机、审计、加密存储与删除语义",
+    "如需实现或偏离音频保留基线，先形成并批准相应 ADR；不得在代码中隐式决定保留政策",
+    "门禁解除后的受控实现：ClinicalScribe domain/application 模块、typed API、持久化迁移、加密对象存储 port/测试 adapter 与 Doctor Web 明示状态 UI",
+    "覆盖拒绝、撤回、暂停/恢复、误启动、重复请求、并发、删除到期、删除失败、越权和审计失败的自动化测试",
+    "由非 codex@vm 的独立主体逐文件复核并出具 ValidationReport"
+  ],
+  "acceptance_criteria": [
+    "实施前必须有版本化的录音告知/同意准确文本、适用范围和确认方式批准记录；本次通用领取指令不满足该门禁",
+    "录音默认关闭，只能由当前 Encounter 范围内获授权临床人员在明确同意后显式启动；状态始终以文字/图标可见并支持暂停和停止",
+    "拒绝、撤回、同意不明、录音或存储不可用时保持 MANUAL_WORKFLOW，不丢失手工病历，不伪造录音或转写结果",
+    "音频只进入 tenant/clinic/encounter scoped 的加密临时存储；密钥、原始音频和长转写不得出现在普通日志或浏览器长期存储",
+    "默认在医生接受转写或 24 小时到期时按先到者删除；任何更长保留必须有单独政策、ADR、授权、加密与审计",
+    "同意、启动、暂停、恢复、停止、撤回、访问、删除和删除失败产生最小化 append-only 审计并携带 correlation_id",
+    "服务端强制 tenant/clinic/Encounter、actor、action 和专业资格；跨范围不泄露存在性，重复请求幂等",
+    "全量自动化、typecheck、lint、Prettier、build 与治理三检通过，并由非实施主体完成独立复核"
+  ],
+  "fallback": "录音同意契约、人类批准、加密存储、审计或授权任一不满足时保持 MANUAL_WORKFLOW：不创建录音会话、不采集或上传音频，继续现有手工问诊和病历记录。",
+  "integrity_sha256": "85ec60c10077f44c1ce30fd4646d2265d236cb2f5ac9e4e615c755e851091e4e"
+}

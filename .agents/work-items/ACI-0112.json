@@ -1,0 +1,81 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0112",
+  "title": "ACI-0112 FHIR Patient 建档/搜索与服务端人工确认回执",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "在 CLIN-01 内受控部分吸收 patient-confirmation：候选仅提供脱敏匹配证据，显式人工确认生成短生命周期服务端回执，创建 Encounter 前校验 scope、actor、patient、请求绑定并完成最小审计。",
+  "non_goals": [
+    "不自动匹配或合并 Patient",
+    "不建立第二套 Patient 或 Encounter 事实源",
+    "不把 construction-only 内存回执声明为生产实现",
+    "不触碰正式病历、处方、发药、库存或财务路径"
+  ],
+  "allowed_paths": [
+    "services/integration/src/**/patient*.ts",
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway*.ts",
+    "services/integration/src/domain/authorization-actions.ts",
+    "services/integration/src/domain/authorization.test.ts",
+    "services/integration/src/app*.ts",
+    "services/integration/src/server.ts",
+    "services/integration/migrations/0008_create_patient_confirmation_audit_event.sql",
+    "apps/doctor-web/src/App.tsx",
+    "apps/doctor-web/src/App.test.tsx",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "docs/03-FHIR-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/adr/ADR-007-SERVER-SIDE-PATIENT-CONFIRMATION-RECEIPT.md",
+    "docs/adr/ADR-INDEX.md",
+    ".agents/work-items/**/ACI-0112*",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止整分支 merge 或 cherry-pick salvage 候选",
+    "禁止仅信任前端点击、scope header 或浏览器状态",
+    "禁止审计失败后继续创建 Encounter",
+    "禁止改写既有 0001-0007 迁移",
+    "禁止实施者自行最终验收"
+  ],
+  "acceptance_criteria": [
+    "搜索候选仍为脱敏证据且不自动确认或合并",
+    "确认回执绑定 tenant/clinic/actor/patient 并在五分钟后失败关闭",
+    "缺回执、跨租户、跨主体、跨患者、超时和跨请求重放均阻断 Encounter",
+    "确认与绑定审计最小化且携带 correlation_id，绑定审计失败时不写 Encounter",
+    "0008 迁移、ADR-007、Doctor Web confirm-then-start 与文档同步完成",
+    "7 项指定负向测试及相关 lint/typecheck/test/build/治理检查通过",
+    "状态停在 AWAITING_REVIEW，等待其他 AI 独立复审"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0112.json",
+    "integrity_sha256": "9fdd591c387d61dcf6449fa3853d0910c87633dc39d2376b9367e12146178e9f"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0112-owner-final-acceptance.json",
+    "integrity_sha256": "c21e6f668f940fd6877d35f340877ca925d6252c0ecd9574756c29d594953c3a"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0112.json",
+    "integrity_sha256": "264db2f5bab099cc8c9692560be582afdac038e80a15ce5d2c3afb00f5b5c7c5"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0112-independent-review.json",
+    "integrity_sha256": "d944f3075310c391d189908658e31e6a7acb4bbb963599829a2b1ced6d1d532b"
+  },
+  "integrity_sha256": "4b68e71822839b25191cf385b20649dbb0ffb307cf7c48f88924b1790ae6819a"
+}
