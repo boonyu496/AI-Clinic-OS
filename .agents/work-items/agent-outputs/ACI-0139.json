@@ -1,0 +1,122 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "b2c3d4e5-0139-4111-8111-000000000010",
+  "work_item_id": "ACI-0139",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "a1b2c3d4-0139-4222-8222-000000000002",
+  "causation_id": "a1b2c3d4-0139-4111-8111-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0139-platform-integration-environment.json",
+        "integrity_sha256": "9dfc7c5669c7bbab23c910fdee12d132a76f6361c28c6f12d3185f00fc67876b",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者已授权本机合成实验室执行。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "b8301d6257986568eee62784d8ec2e0bfb54fa7e9fec639d0afd2ec27b5dce36"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0139-self-validation.md",
+      "integrity_sha256": "9fe53f52ef1cc845686398debd57d4cc6b2c6750eed097df48e8d38a31837868",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者自证：实验室 compose 启动、bootstrap、7 个 live 测试与 typecheck。不是独立复核。"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/approvals/ACI-0139-owner-execution-authorization.json",
+      "integrity_sha256": "d5fb3ac679e395f23a1b61b5cfa12a689826f96d052cad5b1ea406640eb01581",
+      "classification": "NO_PATIENT_DATA",
+      "note": "项目所有者执行授权（合成 docker compose，cursor@host 实施）。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0139-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_validation_report", "integration_tests"]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "已在隔离 worktree cursor/aci-0139-synthetic-integration-lab 搭建本机合成 Medplum 5.1.29 + PostgreSQL 实验室，并完成 7 个 live 测试。实验室级 INTEGRATION-VERIFIED 仅覆盖迁移与 ACI-0114 切片读写/负向/审计失败关闭。production_verified OIDC 与浏览器 E2E 未完成。实施者不做最终验收。",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0139-self-validation.md",
+      "integrity_sha256": "9fe53f52ef1cc845686398debd57d4cc6b2c6750eed097df48e8d38a31837868",
+      "classification": "NO_PATIENT_DATA",
+      "note": "命令与证据等级说明；不含密钥或患者数据。"
+    }
+  ],
+  "contracts_produced": ["SyntheticIntegrationLab@ACI-0139"],
+  "risk_and_fallback": "实验室凭据仅存在于未跟踪 .env.integration-lab。过敏 verify 的 version 数字契约与真实 Medplum versionId 不匹配，须另开修复工单。无身份域仓储时 production_verified 继续 fail-closed。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "由非 cursor@host 的独立 AI 复核实验室 compose、live 测试与证据等级",
+      "不得把本输出提升为 ACCEPTED、E2E-VERIFIED 或 PRODUCTION-READY"
+    ],
+    "blocked_by": [
+      "独立复核主体尚未指定",
+      "allergy verify version 数字契约与 Medplum versionId 缺口",
+      "持久身份域仓储缺失导致 production_verified 不可组装"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0139-owner-execution-authorization.json",
+        "integrity_sha256": "d5fb3ac679e395f23a1b61b5cfa12a689826f96d052cad5b1ea406640eb01581",
+        "classification": "NO_PATIENT_DATA",
+        "note": "执行授权已签发；最终验收门禁仍待独立复核后由项目所有者决定。"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "classification": "NO_PATIENT_DATA",
+      "note": "cursor@host 实施本机合成实验室与 live 测试。"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/unassigned-reviewer",
+      "integrity_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "独立复核尚未指派，实施者不得验收。"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "classification": "NO_PATIENT_DATA",
+      "note": "project_owner@ai-clinic-os 仅授权执行，未做最终验收。"
+    },
+    "separation_status": "DECLARED_SEPARATE"
+  },
+  "integrity_sha256": "0103a2940e5abc64970bfefcbee1332345e71020c5d1951a588c66ee00a8142f"
+}

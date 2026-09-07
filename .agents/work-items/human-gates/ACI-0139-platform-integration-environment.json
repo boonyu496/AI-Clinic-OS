@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0139-PLATFORM-INTEGRATION-ENVIRONMENT",
+  "work_item_id": "ACI-0139",
+  "state": "GRANTED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_EXECUTION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Cursor task",
+  "owner_instruction_summary": "授权：先搭本机合成联调环境（docker compose，无真实患者），再执行 ACI-0139；实施 cursor@host，独立复核另指定一个 AI；密钥只放本机 .env，不入库。",
+  "task_establishment_authorized": true,
+  "execution_authorized": true,
+  "required_evidence": [
+    "本机合成联调环境：infra/docker/compose.integration-lab.yml + 未跟踪 .env.integration-lab",
+    "密钥不入库；仅合成数据",
+    "实施 cursor@host；独立验证主体仍为 unassigned-reviewer@construction，须另一 AI"
+  ],
+  "note": "项目所有者已授权本机 docker compose 合成实验室执行。本门禁不是生产使用授权，也不指定具体复核 AI。",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0139-owner-execution-authorization.json",
+    "integrity_sha256": "d5fb3ac679e395f23a1b61b5cfa12a689826f96d052cad5b1ea406640eb01581"
+  },
+  "integrity_sha256": "5023bc0e20abe7c065c10d870effe530f60f31623a3e4dfed0ba0b51138e7911"
+}

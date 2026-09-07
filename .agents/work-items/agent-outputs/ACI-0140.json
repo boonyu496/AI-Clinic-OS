@@ -1,0 +1,117 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "01400000-0000-4000-8000-000000000010",
+  "work_item_id": "ACI-0140",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "integration",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "01400000-0000-4000-8000-000000000002",
+  "causation_id": "01400000-0000-4000-8000-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/approvals/ACI-0140-owner-execution-authorization.json",
+        "integrity_sha256": "92e62baddec5680913d47e3cf190e505aac0d766164f70294a984cb78f32efbc",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者已授权 ACI-0140 最小契约修复；实施者不得自验收。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0140000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0140-self-validation.md",
+      "integrity_sha256": "7080a0cc5cb2c74ceeb5c9a6884c355744769b4b99757a920c46c491c7e0c889",
+      "classification": "NO_PATIENT_DATA",
+      "note": "TDD 红绿、真实 Medplum live、全量回归和 exact tree 证据；实施者自证，不是独立复核。"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/approvals/ACI-0140-owner-execution-authorization.json",
+      "integrity_sha256": "92e62baddec5680913d47e3cf190e505aac0d766164f70294a984cb78f32efbc",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施授权与临床安全边界。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0140-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_REVIEWER",
+        "decision": "PASS_FAIL_OR_CHANGES_REQUESTED",
+        "evidence_kinds": ["test", "contract", "validation_report"]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "在 exact commit f6275f8 上把 allergy verify version 从纯数字限制改为受控 opaque FHIR versionId，并以公开 route、非法 token 和真实 Medplum 医生确认回归锁定；权限、scope、审计、幂等与冲突语义不变。",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0140-self-validation.md",
+      "integrity_sha256": "7080a0cc5cb2c74ceeb5c9a6884c355744769b4b99757a920c46c491c7e0c889",
+      "classification": "NO_PATIENT_DATA",
+      "note": "自验证证据。"
+    }
+  ],
+  "contracts_produced": ["AllergyVerificationOpaqueVersionId@ACI-0140"],
+  "risk_and_fallback": "非法或陈旧 token 继续 STOP_NO_WRITE；schema 拒绝非法字符/长度，当前版本不匹配返回 409，provider 412 映射 409。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "其他 AI 在 exact commit f6275f8 上复核 schema、route、真实 Medplum live 与安全负向",
+      "签发独立 ValidationReport 前不得合入 delivery 或推进 VALIDATED_CANDIDATE/ACCEPTED"
+    ],
+    "blocked_by": ["非 codex@host 的独立复核尚未执行"]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0140-owner-execution-authorization.json",
+        "integrity_sha256": "92e62baddec5680913d47e3cf190e505aac0d766164f70294a984cb78f32efbc",
+        "classification": "NO_PATIENT_DATA",
+        "note": "实施门已开；独立复核与最终验收门仍未完成。"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/codex-host",
+      "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "classification": "NO_PATIENT_DATA",
+      "note": "codex@host 实施 ACI-0140。"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/unassigned-independent-reviewer",
+      "integrity_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "独立复核尚未指派，实施者不得验收。"
+    },
+    "approval_principal_ref": {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0140-owner-execution-authorization.json",
+      "integrity_sha256": "92e62baddec5680913d47e3cf190e505aac0d766164f70294a984cb78f32efbc",
+      "classification": "NO_PATIENT_DATA",
+      "note": "项目所有者实施授权。"
+    }
+  },
+  "integrity_sha256": "952be00899028d53ec1132f2577253fdcd0cd9264c651cda0ca2b4fe9aeabc0d"
+}

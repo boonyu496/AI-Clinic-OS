@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0114-CLINICAL-SAFETY-CONTRACT",
+  "work_item_id": "ACI-0114",
+  "state": "GRANTED",
+  "approver_role": "CLINICAL_SAFETY_OWNER",
+  "approval_principal": "clinical_safety_owner@construction",
+  "validation_principal": "antigravity@host",
+  "implementation_principal": "codex@vm",
+  "safe_default": "STOP_NO_WRITE",
+  "contract_commit": "683ca6396f05a44c8ef89d653373e1e22d77b6da",
+  "contract_tree": "8c6a4c67fa08110edcc73608e73b8613827da1ea",
+  "contract_documents": [
+    {
+      "uri": "repo://docs/adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md",
+      "integrity_sha256": "252478714aa7f00694f6001a3c2d6569b027a2a40fb6d1bb626feadcdf6254e5"
+    },
+    {
+      "uri": "repo://docs/03-FHIR-DATA-MODEL.md",
+      "integrity_sha256": "68001d1c2ae9c5138945b3c58960d4534b8f7b3f2525020cba067b46e16e466d"
+    },
+    {
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "485a0f7cceea1583da06a5f5482b1a6dd9e9e68e16415fda606018434229054c"
+    },
+    {
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "a8909f6ea986dbc3b755cfbc58cafb08e13753e95e8b3ec6b237b8f6f5efbd3a"
+    },
+    {
+      "uri": "repo://docs/10-AUDIT-SPEC.md",
+      "integrity_sha256": "ed46ca7da002421dffbff1477a4c6e41c326acdc3a7ec3bfe5608de3b2034b2c"
+    },
+    {
+      "uri": "repo://docs/16-TEST-STRATEGY.md",
+      "integrity_sha256": "27eb7bf3940a7fd1cd736a78d707e27f931e966d6d7c593541e2758c9fa90339"
+    }
+  ],
+  "required_decisions": [
+    "Approve or revise the fixed FHIR R4 LOINC/UCUM vital-sign registry and canonical-unit-only input policy.",
+    "Approve or revise DOCTOR/NURSE/PHYSICIAN authority for recording, confirming, refuting, NKA, and corrections.",
+    "Choose whether ACI-0114 returns only NOT_ESTABLISHED for absent allergy facts or expands scope through a separately reviewed FHIR List contract for persistent UNKNOWN versus NOT_ASKED distinction.",
+    "Approve or revise the durable audit intent/outbox, outcome-unknown, same-idempotency-key, and reconciliation contract.",
+    "Assign a non-codex@vm reviewer and record PASS or requested changes against the exact contract commit."
+  ],
+  "approval_effect": "Only a GRANTED human decision plus independent PASS may authorize a new superseding TaskRequest that opens clinical business-code paths.",
+  "decision": "APPROVED_NOT_ESTABLISHED_SCHEME",
+  "decided_by": "clinical_safety_owner@construction",
+  "decided_at": "2026-09-05T19:20:00+08:00",
+  "note": "CLINICAL_SAFETY_OWNER approved NOT_ESTABLISHED scheme; antigravity@host completed independent review of exact-SHA 683ca639 with conclusion PASS.",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0114-clinical-safety-contract-approval.json",
+    "integrity_sha256": "3f42986b15e23ee9a1b3c4195b9901e84dfa1f433f663bb4f023790eb97dd3c4"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0114-contract-independent-review.json",
+    "integrity_sha256": "85069a766cfcd06d4b66c54eaf35e169a911c23087c40ec2177836e543239cee"
+  },
+  "integrity_sha256": "39f0577ab1dc5b946d7dcb122b7f168ecfb8710237e8a26441a22e3337f0cf98"
+}

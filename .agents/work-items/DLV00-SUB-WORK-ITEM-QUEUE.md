@@ -43,6 +43,14 @@
 | ACI-0115 | 正式病历确认/补正状态机（显式确认动作 + 审计 + 原稿保留）           | 5    | ACI-0114 | domain/clinical-note.ts、database/encounter-note-repository.ts | 1 个高风险状态机 | 补正规则确认          |
 | ACI-0116 | 临床历史视图 + 真实 Medplum 合成数据 contract/integration 测试      | 4    | ACI-0115 | adapters/medplum/**、testing/**                                | 1                | 联调环境就绪（第⑩项） |
 
+> 验证工单（不占实现槽）：`ACI-0139` — `ACCEPTED`。对 ACI-0114 生命体征/过敏史切片取得合成 Medplum/PostgreSQL 实验室级 `INTEGRATION-VERIFIED` 证据；VR-013901 PASS，实验室代码已提交并本地 ff-only 合入 `delivery/dlv00-clean-baseline@a248843`（tree `78fb2a2`）。
+>
+> 缺口修复工单（不占实现槽）：`ACI-0140` — `ACCEPTED`。候选 `f6275f8`（tree `5cc12ae`）将 allergy verify version 从纯数字改为与 FHIR `If-Match` 一致的受控 opaque token；VR-014001 PASS，项目所有者最终人工验收 ACCEPTED，已本地 ff-only 合入交付分支并以普通非强制 push 同步至 `origin/delivery/dlv00-clean-baseline@f6275f8`。
+>
+> 业务工单：`ACI-0115` — `ACCEPTED`。VR-011503 PASS 后项目所有者验收 exact commit `857e6d6`，本地 ff-only 合入并以普通非强制 push 同步至 `origin/delivery/dlv00-clean-baseline@857e6d602d13a75d39780c0ab1be98b32a1ea5da`（tree `fd2ef2e`）。未部署；证据等级为独立复核 PASS / TESTED，不构成 E2E 或生产使用授权。
+>
+> 业务工单：`ACI-0116` — `ACCEPTED`。VR-011601 PASS 后项目所有者验收 exact commit `832c5a0`，本地 ff-only 合入并以普通非强制 push 同步至 `origin/delivery/dlv00-clean-baseline@832c5a04083f08ee59ce24c8990213cab35f75f3`（tree `09f50ae37da84297421061ed403fc41059a1c451`）。未部署；证据等级为独立复核 PASS / TESTED，不构成 E2E 或生产使用授权。
+
 ## 3. SCRIBE-01（W5–7）
 
 | ID       | 目标用户问题                                              | 天数 | 依赖     | 允许修改路径（概要）                    | 状态机/seam 上限 | 人类门禁                                 |
@@ -51,6 +59,12 @@
 | ACI-0118 | 批量转写 adapter（ASR provider seam + fake）时间戳/置信度 | 4    | ACI-0117 | adapters/asr/**、ports/**               | 1                | ASR Provider 与数据处理地授权（D-03 类） |
 | ACI-0119 | 手工说话人标注 + 修订 + 病历草稿生成（AI working layer）  | 5    | ACI-0118 | application/**、database/**             | 1                | 无                                       |
 | ACI-0120 | 音频删除/保留策略 + 断网降级 + 隐私审查                   | 3    | ACI-0119 | 同上                                    | 0                | 保留期限批准                             |
+
+> 业务工单：`ACI-0117` — `ACCEPTED`。VR-011701 PASS 后项目所有者验收 exact commit `ddba971`，本地 ff-only 合入交付分支并以普通非强制 push 同步至 `origin/delivery/dlv00-clean-baseline@ddba97197a8b4e0bd994be866b05cc79148c62eb`（tree `2c76337c90a7e09660848b10ee1ce0b97b46b922`）。未部署；证据等级为独立复核 PASS / TESTED，不构成 E2E 或生产使用授权；运行时录音保持锁闭。
+>
+> 业务工单：`ACI-0118` — `ACCEPTED`。VR-011801 PASS 后项目所有者最终验收 exact commit `65f707a89388a2a7befee52eb69dc8322e484236`（tree `0470d72f554cb5360c11e8d412725a1151785096`），已本地 ff-only 合入并普通非强制同步至 `origin/delivery/dlv00-clean-baseline`；过时的旧 Draft PR #1 已关闭且未合并，head 分支保留。未部署；真实 Provider/运行时 ASR 继续锁闭，证据等级不高于 `TESTED`。
+>
+> 业务工单：`ACI-0119` — `AWAITING_VALIDATION`。实施者 `cursor@host` 已在隔离工作树提交候选 exact commit `c2a38f8506a3a3822289277f0ddbd472c3d920e4`（tree `f96a5aa2cf29ffec5caebce31648eba39390a00b`），父提交为交付基线 `65f707a`。等待非实施者 `codex@host` 独立复核。未 merge/push/deploy；真实 Provider/运行时 ASR/LLM 继续锁闭。
 
 ## 4. RX-01（W7–9）
 

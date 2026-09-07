@@ -1,0 +1,166 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-011403",
+  "work_item_id": "ACI-0114",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "clinical_safety_owner@construction",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5 reviewed in isolated git worktree C:/Temp/aci0114-review-3ddbc00",
+  "commands": [
+    "git worktree add C:/Temp/aci0114-review-3ddbc00 3ddbc00 (isolated detached checkout, no shared working tree files modified)",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm -r --if-present run typecheck",
+    "corepack pnpm -r --if-present run lint",
+    "corepack pnpm -r --if-present run test",
+    "corepack pnpm -r --if-present run build",
+    "npx prettier --check .",
+    "git diff --check 9d60d29 3ddbc00",
+    "Get-FileHash SHA256 readback on the 12 AgentOutput-declared candidate artifact files at exact commit 3ddbc00",
+    "git diff 09ce85a 3ddbc00 -- services/integration/src/routes/clinical-records.ts services/integration/src/domain/clinical-records.ts (line-level review of codex@host's hardening over codex@vm's partial candidate)",
+    "manual line-by-line review of domain/application/adapter/database/reconciler/server business logic against ADR-008 and the current TaskRequest forbidden_actions",
+    "enumeration of routes/clinical-records.test.ts, clinical-record-application-service.test.ts, medplum-clinical-gateway.test.ts, clinical-records.test.ts and clinical-write-reconciler.test.ts test titles to confirm regression coverage of the identified fixes"
+  ],
+  "results": [
+    {
+      "command": "git worktree add C:/Temp/aci0114-review-3ddbc00 3ddbc00 (ISOLATED_CHECKOUT_OK)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/services/integration/src/domain/clinical-records.ts",
+        "integrity_sha256": "a86b2517c52e3d5d11aa54895052ce9135009f541f1795d21f70e6b04700d855"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (services/integration, packages/ui, apps/doctor-web all Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/services/integration/src/domain/clinical-records.ts",
+        "integrity_sha256": "a86b2517c52e3d5d11aa54895052ce9135009f541f1795d21f70e6b04700d855"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run lint (eslint . exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/services/integration/src/routes/clinical-records.ts",
+        "integrity_sha256": "e9a4afd31bc22c757c70557d4a0f4796cec672d175e0278eb8d57d793eff9355"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run test (services/integration: 44 files / 245 tests PASS; apps/doctor-web: 1 file / 16 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/services/integration/src/application/clinical-record-application-service.test.ts",
+        "integrity_sha256": "26b87c2e3a778e3447d2cf693b3dd59c8ae73f97b47a379c22e58f24d74693c1"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run build (tsc -p tsconfig.json; tsc --noEmit && vite build, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/services/integration/src/server.ts",
+        "integrity_sha256": "c7a72b373b24d05b9a0802b8a303c1fca1f803455c2e468991da7aefb0c183dc"
+      }
+    },
+    {
+      "command": "npx prettier --check . (All matched files use Prettier code style, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/docs/16-TEST-STRATEGY.md",
+        "integrity_sha256": "1dee122ea43b325d9ea776c5a133d81448b9ef8dd6fb1ef75a17bc760d313615"
+      }
+    },
+    {
+      "command": "git diff --check 9d60d29 3ddbc00 (no whitespace or conflict-marker errors, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/services/integration/migrations/0009_create_clinical_record_audit_intent.sql",
+        "integrity_sha256": "d07a38e9c96f162b5a3f8a4a9af4031f668e6ee8ec01bfa95ff3e182381607d8"
+      }
+    },
+    {
+      "command": "Get-FileHash SHA256 readback on 12 AgentOutput-declared candidate artifact files (12 of 12 MATCH exact commit 3ddbc00 bytes)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0114.json",
+        "integrity_sha256": "88e2ce91d7bfde6fac4a4ec640af995d16f12a225915850b2895e51e4115f647"
+      }
+    },
+    {
+      "command": "git diff 09ce85a 3ddbc00 -- routes/clinical-records.ts domain/clinical-records.ts (confirms role/qualification pairing and NKA singleton-coding fixes over codex@vm's 09ce85a)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/services/integration/src/routes/clinical-records.test.ts",
+        "integrity_sha256": "f78dc55de2ae21ca67e6aecce3f68be080469d612daa01a25f27b5b0e29fa305"
+      }
+    },
+    {
+      "command": "manual review of Medplum gateway server-derived performer/recorder, scope enforcement, 404/409/412 mapping and provider-response validation",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+        "integrity_sha256": "05bfb51cae11b3cbb4eae9231b081e075a0ef17a0afbb95234a32f8a4cc973b4"
+      }
+    },
+    {
+      "command": "manual review of durable write-intent repository and migration 0009 (append-only, hash-only audit rows, no clinical text, idempotency uniqueness constraint)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/services/integration/src/database/clinical-write-intent-repository.ts",
+        "integrity_sha256": "47127a33c37f3e5dc557cd2747acb2aef146b65499e300deee6c219063e3521f"
+      }
+    },
+    {
+      "command": "test-title enumeration confirms regression coverage: \"denies a doctor role paired only with a registered-nurse qualification\", \"rejects a payload that mixes canonical NKA with a concrete allergy coding\", \"performs allergy verification as a version-aware update\", \"continues reconciling later candidates when one provider lookup fails\"",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/services/integration/src/application/clinical-write-reconciler.test.ts",
+        "integrity_sha256": "e3aa50e43ea2cf9ddf2b7b518fcb8a05a345580d0f3d6469f76489e59e67c536"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离成立：exact commit 3ddbc00 的实施主体为 codex@host（在 codex@vm 09ce85a 之上收敛），本轮独立复核主体为 copilot@host，二者不同且此前均未参与本文件复核。",
+    "隔离复核环境：在独立 git worktree（C:/Temp/aci0114-review-3ddbc00）检出裸提交 3ddbc00 并独立执行 pnpm install/typecheck/lint/test/build/prettier，未修改共享工作树任何文件；结果与 codex@host 自验证一致（Integration 44 files/245 tests、Doctor Web 1 file/16 tests、typecheck/lint/build/Prettier 全部 PASS）。",
+    "文件级完整性：agent-outputs/ACI-0114.json 声明的全部 12 个候选工件文件（0009 迁移、clinical-records 领域/路由、application-service、write-reconciler、write-intent-repository、medplum-clinical-gateway 及其测试、server.ts、docs/05、docs/16）SHA256 读回 12/12 与声明一致。",
+    "领域层：canonical UCUM 单位与血压双分量强制校验、无已知过敏（NKA）唯一 SNOMED 编码互斥、测量时间不得超前服务端当前时间 5 分钟。",
+    "路由与权限层：clinicalActor 现按角色与专业资格类型精确配对（DOCTOR<->PHYSICIAN、NURSE<->REGISTERED_NURSE）后才提取 PractitionerRole；回归测试 \"denies a doctor role paired only with a registered-nurse qualification\" 证实此前 codex@vm 09ce85a 中岗位与资格可错配的缺陷已在 3ddbc00 修复；过敏核验专属 PHYSICIAN 资格门禁保留。",
+    "应用服务层：读取先行强制 append-only 审计且失败即失败关闭（不返回数据）；写入执行 Durable Intent -> Medplum -> Append-only Outcome，provider 结果不确定时返回 503 CLINICAL_WRITE_OUTCOME_UNKNOWN 并保留同一幂等键；同一幂等键载荷不同返回 409 IDEMPOTENCY_KEY_REUSED；NKA 与具体过敏记录互斥冲突返回 409 ALLERGY_NKA_CONFLICT。",
+    "Medplum 适配层：performer/recorder 始终由服务端 actor.practitionerRoleReference 派生，从不信任调用方传入值；每次读写均校验 tenant/clinic scope 标签与 patient/Encounter 引用匹配；404/409/412 映射为稳定 typed error；写入返回资源前逐字段校验 FHIR 契约（invalidClinicalResponse 兜底）；过敏核验为 version-aware 条件更新（If-Match），保留原 recorder/recordedDate，仅追加 note/tag/status。",
+    "数据层：审计表仅存哈希与标识符，不存生命体征数值、过敏物质或反应文本；迁移 0009 无生效的破坏性语句（回滚仅为注释）；幂等键在 (tenant, clinic, operation, idempotency_reference) 上唯一约束；对账器具备重入保护（reconciliationRunning）且单候选失败不阻塞批次。",
+    "确认 3ddbc00 有意未覆盖的范围（非缺陷）：患者级 GET 端点仅做 tenant/clinic 授权，未做逐 Encounter 的 care-relationship 校验；不存在版本感知的更正（AMEND/ENTERED_IN_ERROR）命令端点。二者正是 ADR-008 补充 01 冻结、尚待本轮 superseding TaskRequest 授权实施的范围，不构成对既有端点候选的回归。"
+  ],
+  "unverified_items": [
+    "未连接真实 Medplum、OIDC 或 PostgreSQL；本轮测试运行于隔离 worktree 的既有单元/契约测试替身，不构成 INTEGRATION-VERIFIED。",
+    "未执行浏览器 E2E、远程 CI 或分支保护观测。",
+    "care relationship（X-Care-Encounter-Id 服务端校验）与两条 correction command 端点在 3ddbc00 中未实现，属已批准契约待实施范围，非本报告复核对象。",
+    "依赖审计中继承的 fast-uri 高危/中危公告未处置，按既有决定与本次复核及后续临床业务实施分开处理。",
+    "本报告 integrity_sha256 由复核主体自行按既定规范（排除 integrity_sha256 字段的规范化 JSON 的 SHA256）计算，尚待下一位独立主体重算核对。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0114.json",
+      "integrity_sha256": "88e2ce91d7bfde6fac4a4ec640af995d16f12a225915850b2895e51e4115f647"
+    },
+    {
+      "uri": "repo://.agents/work-items/ACI-0114.json",
+      "integrity_sha256": "d11ba3310331865bee5ed1a5d06cfd9b126d2434d4b1035dd57256cdb2b5a7d7"
+    },
+    {
+      "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+      "integrity_sha256": "05bfb51cae11b3cbb4eae9231b081e075a0ef17a0afbb95234a32f8a4cc973b4"
+    },
+    {
+      "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/services/integration/src/routes/clinical-records.ts",
+      "integrity_sha256": "e9a4afd31bc22c757c70557d4a0f4796cec672d175e0278eb8d57d793eff9355"
+    }
+  ],
+  "integrity_sha256": "b7f3ff8586ce1a9bdf57efc96343fd03a5c79fd8c6d678eb68b41741db736719"
+}

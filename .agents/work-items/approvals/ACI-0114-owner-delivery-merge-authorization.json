@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0114",
+  "scope": "将 ACI-0114 已验收隔离候选 exact commit 1675c26 合入交付分支 delivery/dlv00-clean-baseline（仅本地 fast-forward，不含 push/部署/生产使用）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-06T08:07:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor task",
+  "owner_instruction_summary": "先执行：把隔离分支 antigravity/aci-0114-correction-care-implementation@1675c26 合入交付分支",
+  "candidate_commit": "1675c265f6428f1ff890bec716c95001686f2d7c",
+  "delivery_branch": "delivery/dlv00-clean-baseline",
+  "pre_merge_delivery_commit": "36f439c7e37d36231c7bd655b1fae204b0bb551a",
+  "merge_method": "git merge --ff-only",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-011405",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0114-implementation-candidate-independent-review-1675c26.json",
+      "integrity_sha256": "608cfb18fc7087db1866393c9501447d14fec12175550737790d59baf6d90656",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "ancestry": "1675c26 is a descendant of 36f439c; merge-base equals pre-merge delivery tip; zero unique commits on delivery not in candidate.",
+    "shared_worktree_protection": "Shared checkout had 22 overlapping dirty tracked files plus untracked ACI-0112/0113/0114 governance and implementation copies. Those assets were parked on worktree-uncommitted-20260906-cursor at 36f439c and were not discarded. Fast-forward ran in isolated worktree C:/Temp/aci0114-delivery-ff.",
+    "post_merge_ref": "delivery/dlv00-clean-baseline = 1675c265f6428f1ff890bec716c95001686f2d7c"
+  },
+  "decision": "ACCEPTED_MERGE_TO_DELIVERY_LOCAL_FF_ONLY",
+  "owner_ruling_quote": "先执行：把隔离分支 antigravity/aci-0114-correction-care-implementation@1675c26 合入交付分支",
+  "boundaries": [
+    "仅本地 fast-forward，不 push origin，不部署，不构成生产临床使用授权",
+    "不得把本合并解释为 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY",
+    "共享工作树停车分支上的未提交治理与脏文件不属于本次合入内容，不得覆盖或删除",
+    "真实 Medplum/OIDC/PostgreSQL、浏览器 E2E、远程 CI 与 fast-uri 处置仍须另开授权"
+  ],
+  "integrity_sha256": "68df1109fb00ad13256814271695591751eeac7d49bcadfe68d3f02844837ab4"
+}

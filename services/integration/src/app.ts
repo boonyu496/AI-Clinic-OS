@@ -10,8 +10,11 @@ import type { BillingProvider } from "./ports/billing-provider.js";
 import type { ClinicProfileReadPort } from "./ports/clinic-profile-read-port.js";
 import type { ClinicalGateway } from "./ports/clinical-gateway.js";
 import type { DrugCatalogReader } from "./ports/drug-catalog-reader.js";
+import type { EncounterAccessAuditRepository } from "./ports/encounter-access-audit-repository.js";
 import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
 import type { InventoryStatusReader } from "./ports/inventory-status-reader.js";
+import type { PatientConfirmationAuditRepository } from "./ports/patient-confirmation-audit-repository.js";
+import type { PatientConfirmationGate } from "./ports/patient-confirmation-gate.js";
 import type { PrincipalResolver } from "./ports/principal-resolver.js";
 import type { StaffRosterViewReader } from "./ports/staff-roster-view-reader.js";
 import type { WorkspaceAccessAuditRepository } from "./ports/workspace-access-audit-repository.js";
@@ -22,6 +25,7 @@ import { registerClinicAdminRoutes } from "./routes/clinic-admin.js";
 import { registerClinicalNoteRoutes } from "./routes/clinical-notes.js";
 import { registerDoctorWorkspaceRoutes } from "./routes/doctor-workspace.js";
 import { registerDrugCatalogRoutes } from "./routes/drug-catalog.js";
+import { registerEncounterRoutes } from "./routes/encounters.js";
 import { registerInventoryStatusRoutes } from "./routes/inventory-status.js";
 import { registerPatientRoutes } from "./routes/patients.js";
 
@@ -37,6 +41,9 @@ export interface BuildAppOptions {
   aiDraftApplicationService?: AiDraftApplicationService;
   principalResolver?: PrincipalResolver;
   authorizationService?: AuthorizationService;
+  patientConfirmationGate?: PatientConfirmationGate;
+  patientConfirmationAuditRepository?: PatientConfirmationAuditRepository;
+  encounterAccessAuditRepository?: EncounterAccessAuditRepository;
   workspaceAccessAuditRepository?: WorkspaceAccessAuditRepository;
   drugCatalogReader?: DrugCatalogReader;
   inventoryStatusReader?: InventoryStatusReader;
@@ -183,6 +190,39 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
+      : {}),
+    ...(options.patientConfirmationGate
+      ? { patientConfirmationGate: options.patientConfirmationGate }
+      : {}),
+    ...(options.patientConfirmationAuditRepository
+      ? {
+          patientConfirmationAuditRepository:
+            options.patientConfirmationAuditRepository,
+        }
+      : {}),
+    authorizationService,
+  });
+  registerEncounterRoutes(app, {
+    ...(options.clinicalGateway
+      ? { clinicalGateway: options.clinicalGateway }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    ...(options.patientConfirmationGate
+      ? { patientConfirmationGate: options.patientConfirmationGate }
+      : {}),
+    ...(options.patientConfirmationAuditRepository
+      ? {
+          patientConfirmationAuditRepository:
+            options.patientConfirmationAuditRepository,
+        }
+      : {}),
+    ...(options.encounterAccessAuditRepository
+      ? {
+          encounterAccessAuditRepository:
+            options.encounterAccessAuditRepository,
+        }
       : {}),
     authorizationService,
   });

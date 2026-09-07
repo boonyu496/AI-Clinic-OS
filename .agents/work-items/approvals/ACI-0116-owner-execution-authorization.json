@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0116",
+  "scope": "领取并执行 CLIN-01 ACI-0116：临床历史只读视图，以及在已就绪的本机合成 Medplum 实验室上做 contract/integration 测试。",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-06T16:02:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "上岗领取执行ACI-0116",
+  "recording_clerk": "cursor@host",
+  "recording_clerk_note": "cursor@host 仅按所有者书面指令落盘领取与实施授权，不是审批主体。",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "decision": "EXECUTION_AUTHORIZED",
+  "platform_environment_evidence": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0139-platform-integration-environment.json",
+    "integrity_sha256": "9dfc7c5669c7bbab23c910fdee12d132a76f6361c28c6f12d3185f00fc67876b",
+    "note": "第⑩项 Medplum 合成实验室门禁已由 ACI-0139 GRANTED；本工单复用该实验室，不连接生产、不使用真实患者数据。"
+  },
+  "dependency_evidence": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0115-owner-final-acceptance.json",
+    "integrity_sha256": "59f37f9daf78078ef7b5ba944a4ce6d3696fabf8291ea1c562bbe6a371c00329",
+    "note": "前置 ACI-0115 ACCEPTED，交付基线 origin/delivery/dlv00-clean-baseline@857e6d6。"
+  },
+  "boundaries": [
+    "仅只读聚合已确认临床事实；不建立第二套临床事实源或 FHIR 镜像库",
+    "初始资源白名单为 AllergyIntolerance、Condition 与 ADR-008 闭集 vital-sign Observation；不返回 MedicationRequest、正式文书或 AI 摘要",
+    "空集合不得解释为无已知过敏或无疾病；不得自行发明 UNKNOWN",
+    "仅合成数据与本机实验室；禁止真实患者数据与生产凭据入库或写入普通日志",
+    "实施 cursor@host 不得自我最终验收；独立复核须由 antigravity@host 完成",
+    "本授权不是部署、上线、浏览器 E2E 或生产临床使用授权"
+  ],
+  "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

@@ -58,7 +58,9 @@ PENDING -> PROCESSING -> SUCCEEDED
 - `GET /health/ready`：真实探测 Medplum OAuth/FHIR；未配置或不可达返回 `503`；
 - `GET /v1/patients/search`：仅在服务端授权允许后，按当前 tenant/clinic 的姓名、手机号或患者号搜索并返回脱敏候选；
 - `POST /v1/patients`：仅在服务端授权允许后执行最小 Patient conditional create；
-- `POST /v1/encounters`：仅在服务端授权允许且 Patient scope 已验证后直接创建 `in-progress` Encounter，不要求 Appointment。
+- `POST /v1/patients/:patientId/confirm`：仅在可信 principal、服务端授权和当前 tenant/clinic Patient scope 均通过后签发五分钟有效的人工确认 receipt，并写最小化确认审计；浏览器本地点击状态不是确认凭据；
+- `POST /v1/encounters`：请求体必须包含 `patientId` 与 `confirmationId`。服务端先校验 receipt 的 tenant/clinic/actor/patient 与单一 Encounter 幂等请求绑定并写绑定审计，再创建 `in-progress` Encounter；不要求 Appointment。缺失、过期、跨范围或重放 receipt 均失败关闭。
+- `GET /v1/encounters/:encounterId`：仅在服务端 `ENCOUNTER_READ` 授权允许后，在当前 tenant/clinic 范围内读取 EncounterSummary 接诊摘要；读取必须写入 `ENCOUNTER_SUMMARY_VIEWED` 最小化敏感访问审计，审计未配置或写入失败时返回 `503` fail-closed 且严禁向客户端返回接诊数据；接诊记录不存在或跨诊所范围返回 `404`。
 - `GET /v1/encounters/:encounterId/note-draft` 与 `PUT /v1/encounters/:encounterId/note-draft`：仅在服务端授权允许后读取或保存当前范围内的工作层病历草稿；不执行正式病历确认。
 - `POST /v1/encounters/:encounterId/ai-drafts`：仅在 `AI_DRAFT_GENERATE`、有效 Doctor + Physician、精确 tenant/clinic/Encounter scope 及 development/test 的 `AI_SYNTHETIC_PROVIDER_ENABLED=true` 同时满足时，接受以 `Synthetic test only:` 开头的合成叙述并通过服务端 DeepSeek Adapter 生成事实整理候选。Provider 不可用、限流、超时或输出不安全时返回稳定错误，不创建候选且不影响手工草稿。
 - `GET /v1/encounters/:encounterId/ai-drafts/:aiDraftId`：仅在 `AI_DRAFT_READ` 通过后，按 tenant/clinic/patient/Encounter 四元范围返回工作层 AI Draft；DTO 始终声明 `draftOnly: true` 和 `formalState: "blocked"`，不返回原始 provider request/response、prompt 或密钥。
@@ -73,6 +75,19 @@ PENDING -> PROCESSING -> SUCCEEDED
 - `GET /v1/clinic-admin/staff`：仅在 `CLINIC_STAFF_ROSTER_READ`、有效 `CLINIC_ADMIN` 岗位、有效成员关系和精确 tenant/clinic scope 同时满足后，返回 StaffRosterView；它只聚合既有 ClinicMembership、RoleAssignment 与 QualificationProjection。缺少可信 Reader 时返回 `503 STAFF_ROSTER_READER_UNCONFIGURED`，不以空名单掩盖来源不可用。
 - `GET /v1/clinic-admin/capability-scope`：仅在 `CLINIC_WORKSPACE_CAPABILITY_SCOPE_READ`、有效 `CLINIC_ADMIN` 岗位、有效成员关系和精确 tenant/clinic scope 同时满足后，返回固定 UI 范围；03A 默认返回 `implicit-default` 和全部隐藏。该范围不参与 AuthorizationService、临床资格、AI 安全、审计或人工确认决策，且没有写入端点。
 
-Patient 路由要求 `x-tenant-id`、`x-clinic-id`；两个写入路由还要求 `Idempotency-Key`。这些 scope header 目前只服务本地开发路由，**不是身份认证**；接入真实用户前必须由认证网关从受信任会话派生，不能信任浏览器自报值。
+Patient 路由要求 `x-tenant-id`、`x-clinic-id`；Patient 建档、人工确认与 Encounter 创建三个写入路由还要求 `Idempotency-Key`。这些 scope header 目前只服务本地开发路由，**不是身份认证**；接入真实用户前必须由认证网关从受信任会话派生，不能信任浏览器自报值。
 
 当前端点仍是开发契约，Medplum 运行时验证和认证网关完成前不得公开到生产网络。受保护临床端点仅接受由服务端可信 principal 导出的决策：当前最小策略要求目标资源范围内的有效 `CLINICIAN` 角色分配、有效诊所成员关系和有效临床资格同时存在。`x-tenant-id`、`x-clinic-id`、浏览器状态或前端权限标记均不能作为授权依据；未知动作和任一属性缺失或不匹配均默认拒绝。
+
+## ACI-0114 候选端点（未实施）
+
+本节状态为 `PROPOSED / STOP_NO_WRITE`，仅用于临床安全审批。FHIR 细节见 [ADR-008](./adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md)。
+
+- `GET /v1/patients/:patientId/vital-signs`：授权、Patient scope 与 `VITAL_SIGNS_VIEWED` 审计全部成功后，返回受控 registry 的最小生命体征 DTO；审计失败返回 503 且不返回数据。
+- `POST /v1/encounters/:encounterId/vital-signs`：要求 `Idempotency-Key`、当前 Encounter/Patient scope、临床资格、固定 LOINC/UCUM、有限十进制值、服务端 performer 与允许的 effective time。血压必须一次提交成对的收缩压/舒张压。
+- `GET /v1/patients/:patientId/allergies`：审计成功后返回当前、refuted 与 entered-in-error 状态的最小可辨识 DTO；空集合只返回 `NOT_ESTABLISHED`，不得解释为 NKA。
+- `POST /v1/patients/:patientId/allergies`：DOCTOR 或 NURSE 仅创建 `unconfirmed` 记录；调用方不得自报 recorder。要求 `Idempotency-Key`。
+- `POST /v1/patients/:patientId/allergies/:allergyId/verify`：仅具备 PHYSICIAN 资格的 DOCTOR 可确认、refute 或确认 NKA；必须提交目标 FHIR version，冲突返回 409。
+- 更正端点必须 version-aware，禁止硬删除和 last-write-wins；具体路径在临床安全审批时冻结，不在实现中临时发明。
+
+高风险写入统一执行：授权与 scope → 输入/FHIR 校验 → durable audit intent/outbox → Medplum conditional/versioned write → append-only outcome。intent 失败时不调用 Medplum；timeout-after-success 或 outcome 写入失败返回 `503 CLINICAL_WRITE_OUTCOME_UNKNOWN`，客户端必须使用原幂等键等待对账，不得换 key 盲重试。稳定错误至少区分 `VALIDATION_ERROR`、`PERMISSION_DENIED`、`CLINICAL_RESOURCE_NOT_FOUND`、`CLINICAL_VERSION_CONFLICT`、`CLINICAL_PLATFORM_UNAVAILABLE`、`CLINICAL_AUDIT_UNAVAILABLE` 与 `CLINICAL_WRITE_OUTCOME_UNKNOWN`。

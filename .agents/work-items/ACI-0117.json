@@ -1,0 +1,90 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0117",
+  "title": "ACI-0117 问诊录音同意流程、状态机与加密存储生命周期",
+  "construction_phase": "DOMAIN",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "在隔离干净基线 832c5a04083f08ee59ce24c8990213cab35f75f3 上实现版本化 consent material 的服务端 fail-closed 校验、Encounter 绑定的录音会话状态机、仅 DOCTOR + PHYSICIAN 的控制权限、append-only 审计、临时加密音频存储 seam 与 Doctor Web 明示状态。准确同意文本未配置时，真实/生产录音必须保持不可用。",
+  "non_goals": [
+    "不在共享脏工作树修改录音、音频、数据库、API、Doctor Web 或 Integration 业务代码",
+    "不接入真实 ASR/LLM Provider，不决定 Provider 或数据处理地点",
+    "不生成病历草稿、不自动区分说话人、不写入正式临床记录",
+    "不采集真实音频或患者数据，不建立患者端或后台自动录音",
+    "不把 AI 起草或 synthetic test fixture 当作已批准政策，不批准长期音频保留",
+    "不清理、覆盖或重排共享脏工作树中的既有资产"
+  ],
+  "allowed_paths": [
+    "services/integration/migrations/0012_create_clinical_scribe_session.sql",
+    "services/integration/src/domain/authorization-actions.ts",
+    "services/integration/src/domain/authorization.test.ts",
+    "services/integration/src/domain/clinical-scribe*.ts",
+    "services/integration/src/application/clinical-scribe*.ts",
+    "services/integration/src/ports/clinical-scribe-*.ts",
+    "services/integration/src/database/clinical-scribe*.ts",
+    "services/integration/src/adapters/construction/*clinical-scribe*.ts",
+    "services/integration/src/routes/clinical-scribe*.ts",
+    "services/integration/src/app*.ts",
+    "services/integration/src/server.ts",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/App*.tsx",
+    "apps/doctor-web/src/styles.css",
+    "docs/adr/ADR-009-CLINICAL-SCRIBE-CONSENT-AND-AUDIO-LIFECYCLE.md",
+    "docs/adr/ADR-INDEX.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止在缺少经批准 consent material version/hash 时创建真实录音会话或接收真实音频",
+    "禁止默认、后台、自动或无持续可见状态地启动录音；页面打开、普通保存或 Encounter 创建均不构成同意",
+    "禁止在患者或合法代理人拒绝、撤回或同意状态不明确时采集、上传、保留或转写音频",
+    "禁止让录音、音频存储、ASR 或 AI 故障阻断手工问诊与病历记录",
+    "禁止把原始音频、长转写、患者身份、token、密钥或临床正文写入普通日志或浏览器长期存储",
+    "禁止超出批准期限保留音频；删除失败不得静默忽略",
+    "禁止实施者对自己的高风险候选做最终验收"
+  ],
+  "acceptance_criteria": [
+    "允许实现 fail-closed consent material seam，但准确同意文本未提供时 capability 必须明示不可用且 start 不得成功",
+    "录音默认关闭，只能由当前 Encounter 范围内获授权临床人员在明确同意后显式启动；状态始终以文字和图标可见并支持暂停停止",
+    "拒绝、撤回、同意不明、录音或存储不可用时保持 MANUAL_WORKFLOW，不丢失手工病历，不伪造录音或转写结果",
+    "音频只进入 tenant/clinic/encounter scoped 的加密临时存储；密钥、原始音频和长转写不得出现在普通日志或浏览器长期存储",
+    "默认在医生接受转写或 24 小时到期时按先到者删除；任何更长保留必须有单独政策、ADR、授权、加密与审计",
+    "同意、启动、暂停、恢复、停止、撤回、访问、删除和删除失败产生最小化 append-only 审计并携带 correlation_id",
+    "服务端强制 tenant/clinic/Encounter、actor、action 和专业资格；跨范围不泄露存在性，重复请求幂等",
+    "全量自动化、typecheck、lint、Prettier、build 与治理三检通过，并由非 codex@vm 主体独立复核"
+  ],
+  "safe_default": "MANUAL_WORKFLOW",
+  "implementation_principal": "codex@vm",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0117-owner-final-acceptance.json",
+    "integrity_sha256": "213f7e07683e67a03c77ce95047b2521c636f424101488b96de34d3ebbdb16df"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0117.implementation-authorized.json",
+    "integrity_sha256": "44f52f75309d9951bfde91d12d61ac690f3717986792646307aad55e873c7f18"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0117.json",
+    "integrity_sha256": "aafb4ebe9587d739ef35add5ea79dcd39ccd5f69195546574b7459cbd6e3b4c2"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0117-independent-review.json",
+    "integrity_sha256": "a29590d7afded054d676c49e7ebedaaff6460b42723e2ac9ac5804bc793302d2"
+  },
+  "notes": "项目所有者于 2026-09-06 指令「授权通过」，完成最终人工验收（ACCEPTED），并授权本地 ff-only 合入 delivery/dlv00-clean-baseline。候选 exact commit ddba97197a8b4e0bd994be866b05cc79148c62eb 已在隔离 worktree C:/Temp/aci0139-delivery-merge 成功 fast-forward 合入交付分支（tree 2c76337c90a7e09660848b10ee1ce0b97b46b922）。未 push origin、未部署。实施 codex@vm、复核 antigravity@host、审批 project_owner@ai-clinic-os 三主体分离完整闭环。",
+  "integrity_sha256": "d08b7c01dad700602828a14f691bf2da764e9184c9f28a83ea4f044349aaf97a"
+}

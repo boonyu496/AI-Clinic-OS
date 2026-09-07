@@ -1,0 +1,190 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "96bee6f8-be22-426b-bec9-b6bbbb267b9c",
+  "work_item_id": "ACI-0117",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "integration",
+  "correlation_id": "3429641a-13eb-4cd8-a803-71046a2ed07f",
+  "causation_id": "7cf8a2aa-ad6d-43b5-bb9f-44ca258593b2",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0117-owner-controlled-implementation-authorization.json",
+        "integrity_sha256": "702014fcca83f194a7d35cf83b5836e1f79049b0173014ab75b550ddf847276c",
+        "classification": "NO_PATIENT_DATA",
+        "note": "批准受控实现；准确 consent material 未提供，真实/生产录音仍锁闭。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "37b5879e74efdef5d91d61748a649cf697e2190bfd636999f4261f26a1d94ffd"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0117-owner-controlled-implementation-authorization.json",
+      "integrity_sha256": "702014fcca83f194a7d35cf83b5836e1f79049b0173014ab75b550ddf847276c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0117-consent-contract.json",
+      "integrity_sha256": "b210ea798af53a1f16eff6edfb1a8fa8544a3caed12673e8c8e3ed95e0191de7",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "485a0f7cceea1583da06a5f5482b1a6dd9e9e68e16415fda606018434229054c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "a8909f6ea986dbc3b755cfbc58cafb08e13753e95e8b3ec6b237b8f6f5efbd3a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "audit",
+      "uri": "repo://docs/10-AUDIT-SPEC.md",
+      "integrity_sha256": "ed46ca7da002421dffbff1477a4c6e41c326acdc3a7ec3bfe5608de3b2034b2c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://docs/16-TEST-STRATEGY.md",
+      "integrity_sha256": "27eb7bf3940a7fd1cd736a78d707e27f931e966d6d7c593541e2758c9fa90339",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0117-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "state_machine_tests",
+          "authorization_and_audit_tests",
+          "encryption_and_lifecycle_tests",
+          "independent_validation_report"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0117-RUNTIME-RECORDING",
+        "when": "BEFORE_RELEASE",
+        "approver_role": "CLINICAL_PRIVACY_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "versioned_exact_consent_material",
+          "clinic_and_jurisdiction_scope",
+          "storage_key_management_and_deletion_evidence",
+          "privacy_review"
+        ]
+      }
+    ]
+  },
+  "objective": "在隔离干净基线 832c5a04083f08ee59ce24c8990213cab35f75f3 上实现 ACI-0117：版本化 consent material 的服务端 fail-closed 校验、Encounter 绑定的录音会话状态机、仅 DOCTOR + PHYSICIAN 的控制权限、append-only 审计、临时加密音频存储 seam 与生命周期、稳定错误/幂等语义，以及 Doctor Web 明示录音状态和手工降级。准确同意文本未配置时能力必须保持不可用。",
+  "non_goals": [
+    "不接真实 ASR/LLM Provider，不做转写、说话人识别或病历草稿生成",
+    "不接真实对象存储/KMS，不采集真实患者音频或患者数据",
+    "不内置或伪造已批准法律/隐私同意文本，不启用生产录音",
+    "不建立第二套正式临床记录，不修改 Medplum/FHIR 数据归属",
+    "不实现超过 24 小时或医生接受转写后继续保留音频的政策",
+    "不 merge、push、deploy，不由 codex@vm 自行独立验收"
+  ],
+  "allowed_paths": [
+    "services/integration/migrations/0012_create_clinical_scribe_session.sql",
+    "services/integration/src/domain/authorization-actions.ts",
+    "services/integration/src/domain/authorization.test.ts",
+    "services/integration/src/domain/clinical-scribe.ts",
+    "services/integration/src/domain/clinical-scribe.test.ts",
+    "services/integration/src/application/clinical-scribe-application-service.ts",
+    "services/integration/src/application/clinical-scribe-application-service.test.ts",
+    "services/integration/src/ports/clinical-scribe-*.ts",
+    "services/integration/src/database/clinical-scribe-repository.ts",
+    "services/integration/src/database/clinical-scribe-repository.test.ts",
+    "services/integration/src/adapters/construction/*clinical-scribe*.ts",
+    "services/integration/src/routes/clinical-scribe.ts",
+    "services/integration/src/routes/clinical-scribe.test.ts",
+    "services/integration/src/app.ts",
+    "services/integration/src/app.test.ts",
+    "services/integration/src/server.ts",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/App.tsx",
+    "apps/doctor-web/src/App.test.tsx",
+    "apps/doctor-web/src/styles.css",
+    "docs/adr/ADR-009-CLINICAL-SCRIBE-CONSENT-AND-AUDIO-LIFECYCLE.md",
+    "docs/adr/ADR-INDEX.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止在缺少经批准 consent material version/hash 时创建录音会话或接收音频",
+    "禁止非同范围 DOCTOR + PHYSICIAN 主体控制或读取录音会话",
+    "禁止默认、后台、自动或无持续可见状态地启动录音",
+    "禁止让录音、存储或审计故障阻断手工问诊与病历记录",
+    "禁止普通日志、浏览器长期存储或 Integration 数据库保存原始音频、长转写、密钥、token 或未脱敏患者对象",
+    "禁止静默忽略删除失败、跨系统部分成功或审计失败",
+    "禁止添加真实 Provider 依赖、修改既有迁移、直接写共享脏业务树或扩大到 ACI-0118/0119/0120"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0117-owner-controlled-implementation-authorization.json",
+      "integrity_sha256": "702014fcca83f194a7d35cf83b5836e1f79049b0173014ab75b550ddf847276c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "git://origin/delivery/dlv00-clean-baseline@832c5a04083f08ee59ce24c8990213cab35f75f3",
+      "integrity_sha256": "b57051a31b142b0e86106eb940012a5d83b336361b453ebf2f8e0c0e4b0c19e1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "SHA-256 of the literal binding exact commit 832c5a0 + tree 09f50ae; implementation worktree was created from that pair."
+    }
+  ],
+  "expected_outputs": [
+    "ADR-009：consent material、数据归属、临时加密存储、24 小时/医生接受后先到即删除、失败处置与回滚边界",
+    "0012 migration：tenant/clinic/Encounter scoped session、状态/版本、consent version/hash、音频对象最小引用与 append-only audit，不保存 raw audio",
+    "ClinicalScribe domain/application/ports：状态机、幂等、权限前置、同意材料校验、存储与删除补偿语义",
+    "PostgreSQL session repository 与事务内审计；内存测试 repository、固定测试 consent provider、AES-256-GCM 测试 storage adapter",
+    "typed API：capability、current session、start、pause、resume、stop、withdraw、synthetic-test-only audio chunk；稳定 400/403/404/409/422/503",
+    "Doctor Web 录音安全条：明确不可用/录音中/暂停/停止/撤回状态、批准文本展示与主动确认、键盘操作、手工流程不受阻",
+    "单元、路由、权限、审计失败、跨范围、幂等、加密/删除、UI 降级测试与文档同步"
+  ],
+  "acceptance_criteria": [
+    "无已批准 consent material 或 version/hash 不匹配时 capability 明示不可用，start fail-closed，且手工病历继续可用",
+    "只有同 tenant/clinic/Encounter 的 DOCTOR + PHYSICIAN 可启动和控制录音；护士、管理员、无资格及跨范围主体默认拒绝",
+    "状态机仅允许显式 start、pause、resume、stop、withdraw；非法或并发冲突返回稳定错误，重复 idempotency key 安全重放",
+    "session metadata 与审计由 Integration 持久化；原始音频只进入加密对象存储 port，数据库和普通日志不得保存 raw audio",
+    "AES-256-GCM 测试 adapter 证明明文不落存储；withdraw/到期删除和删除失败进入可见审计/对账路径，不静默成功",
+    "同意、启动、暂停、恢复、停止、撤回、音频写入、删除及失败均有最小 append-only 审计与 correlation_id",
+    "Doctor Web 状态不只靠颜色，准确文本未配置时不显示可启动控件，错误不销毁手工病历草稿",
+    "相关测试、全仓 typecheck/lint/test/build、Prettier、git diff 与治理三检通过；由非 codex@vm 主体独立复核 exact candidate SHA"
+  ],
+  "fallback": "consent material、身份、授权、Encounter、数据库、审计或加密存储任一不可用时，不创建或推进录音会话，不接收音频，返回稳定可见错误并保持 MANUAL_WORKFLOW。",
+  "integrity_sha256": "9c805dfce42f996953f7741c540e3825b546a2c00e6ebefbbf124505c2a9d664"
+}

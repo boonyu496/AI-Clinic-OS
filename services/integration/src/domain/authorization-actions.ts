@@ -17,7 +17,9 @@ export const authorizationActionIds = {
   AI_DRAFT_APPLY_TO_NOTE: "AI_DRAFT_APPLY_TO_NOTE",
   PATIENT_SEARCH: "PATIENT_SEARCH",
   PATIENT_CREATE: "PATIENT_CREATE",
+  PATIENT_CONFIRM_EXISTING: "PATIENT_CONFIRM_EXISTING",
   ENCOUNTER_CREATE: "ENCOUNTER_CREATE",
+  ENCOUNTER_READ: "ENCOUNTER_READ",
   DRUG_CATALOG_READ: "DRUG_CATALOG_READ",
   INVENTORY_STATUS_READ: "INVENTORY_STATUS_READ",
   BILLING_SERVICE_ITEM_READ: "BILLING_SERVICE_ITEM_READ",
@@ -96,7 +98,17 @@ export const authorizationActionCatalog: Record<
     allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
     requiredQualification: null,
   },
+  [authorizationActionIds.PATIENT_CONFIRM_EXISTING]: {
+    resourceKind: "PATIENT",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
   [authorizationActionIds.ENCOUNTER_CREATE]: {
+    resourceKind: "ENCOUNTER",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.ENCOUNTER_READ]: {
     resourceKind: "ENCOUNTER",
     allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
     requiredQualification: null,

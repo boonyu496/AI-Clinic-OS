@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "ACI-0117-OWNER-CONTROLLED-IMPLEMENTATION-AUTHORIZATION",
+  "work_item_id": "ACI-0117",
+  "decision": "AUTHORIZE_IMPLEMENTATION_WITH_RUNTIME_CONSENT_LOCK",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-06T18:16:00+08:00",
+  "authorization_source": "direct project-owner instruction in the current Codex task",
+  "owner_instruction": "授权，继续执行",
+  "implementation_principal": "codex@vm",
+  "validation_principal": "reviewer.independent",
+  "implementation_authorized": true,
+  "runtime_recording_authorized": false,
+  "exact_consent_text_status": "NOT_SUPPLIED",
+  "approved_implementation_boundary": [
+    "允许实现版本化 consent material 的端口、校验、哈希绑定和 fail-closed 运行时门禁；仓库不得内置或声称存在已批准的法律/隐私同意文本。",
+    "允许实现问诊录音会话状态机、tenant/clinic/Encounter 作用域、幂等、权限、append-only 审计与错误/降级语义。",
+    "允许实现临时加密音频存储 port 与内存测试 adapter；不接真实对象存储、KMS、ASR/LLM Provider 或真实患者数据。",
+    "仅同范围 DOCTOR 且具备 PHYSICIAN 资格的主体可启动、暂停、恢复、停止或撤回录音会话；其他角色默认拒绝。",
+    "患者或合法代理人的同意由获授权临床人员显式证明并绑定 consent material version/hash；同意缺失、过期、哈希不匹配或材料未批准时不得创建录音会话。",
+    "拒绝、撤回、录音或存储不可用时继续 MANUAL_WORKFLOW，不得阻断手工问诊和病历记录。",
+    "测试可使用明确标注 SYNTHETIC_TEST_ONLY 的 consent fixture；该 fixture 不构成诊所政策、法律文本或生产授权。"
+  ],
+  "retention_boundary": {
+    "default_rule": "DELETE_AT_EARLIER_OF_CLINICIAN_ACCEPTANCE_OR_24_HOURS",
+    "longer_retention_authorized": false,
+    "deletion_failure_policy": "VISIBLE_AUDITED_RETRY_AND_MANUAL_RECONCILIATION_NO_SILENT_SUCCESS"
+  },
+  "forbidden_actions": [
+    "禁止启用生产录音或把 runtime_recording_authorized 改为 true，直到临床/隐私负责人提供版本化准确同意文本及批准记录。",
+    "禁止接入真实 ASR/LLM Provider、真实对象存储/KMS、真实音频或患者数据。",
+    "禁止默认、后台、自动或无持续可见状态地启动录音。",
+    "禁止让录音链路阻断手工临床工作流，禁止普通日志包含原始音频、长转写、患者身份、密钥或 token。",
+    "禁止实施者对自己的候选做独立验证或最终验收，禁止未经另行授权 merge、push、deploy。"
+  ],
+  "note": "本批准把项目所有者的继续执行指令解释为受控实现授权，而不是不存在的准确同意文本批准。实现必须把准确 consent material 作为独立、版本化、可哈希验证的运行时前置条件；缺失时 fail-closed。",
+  "integrity_sha256": "e554243397dc6bf21df1cb980d0ddb776a99b431dc491bebee21d68ea08e236e"
+}

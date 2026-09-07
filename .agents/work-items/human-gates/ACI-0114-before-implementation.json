@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0114-IMPLEMENTATION",
+  "work_item_id": "ACI-0114",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "CLINICAL_SAFETY_OWNER",
+  "approval_principal": "clinical_safety_owner@construction",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Codex task to establish and claim ACI-0114",
+  "owner_instruction_summary": "建立并领取 ACI-0114：生命体征/过敏/病史写入读取。",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "required_evidence": [
+    "ACI-0113 status ACCEPTED with human review evidence (satisfied)",
+    "clean exact-SHA implementation baseline isolated from the shared dirty checkout (satisfied: 9d60d296c88c5b0ca708fc6dc0e4e5fd7e91beb0)",
+    "approved Observation code/unit/performer/time contract (satisfied: ADR-008 in 683ca639)",
+    "approved AllergyIntolerance unknown versus no-known-allergy semantics and correction workflow (satisfied: NOT_ESTABLISHED scheme approved)",
+    "server-side authorization and append-only audit design with fail-closed write behavior (satisfied: docs/09 & docs/10 in 683ca639)",
+    "independent clinical-safety validation assignment (satisfied: VR-011401 PASS by antigravity@host)"
+  ],
+  "note": "全部前置证据已闭环：ACI-0113 ACCEPTED、干净代码基线 9d60d296、ADR-008 契约 683ca639、临床安全负责人批准 NOT_ESTABLISHED 方案、antigravity@host 独立复核 PASS。实施前门禁已开放。",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0114-clinical-safety-contract-approval.json",
+    "integrity_sha256": "3f42986b15e23ee9a1b3c4195b9901e84dfa1f433f663bb4f023790eb97dd3c4"
+  },
+  "clinical_safety_gate_ref": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0114-clinical-safety-contract-review.json",
+    "integrity_sha256": "1c84fff2db8e9c313abfa758fb85ca344fd4f5aa39c8ca9184e78df1523dc9a4"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0114-contract-independent-review.json",
+    "integrity_sha256": "85069a766cfcd06d4b66c54eaf35e169a911c23087c40ec2177836e543239cee"
+  },
+  "integrity_sha256": "1635f6baf278e600e89c27a7797eb77e2c35f0987569062b170024ffc19c0e42"
+}

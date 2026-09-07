@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0139",
+  "scope": "ACI-0114 生命体征与过敏史切片的本机合成 Medplum/PostgreSQL 集成实验室、迁移回滚验证与受控合成数据验证证据",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-06T10:31:40+08:00",
+  "authorization_source": "direct owner instruction in the current Codex task",
+  "owner_instruction_summary": "ACI-0139 独立复核已做完；请根据项目开发目的为基准执行下一步。",
+  "candidate_base_commit": "1675c265f6428f1ff890bec716c95001686f2d7c",
+  "candidate_worktree": "C:/Temp/aci0139-lab",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-013901",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0139-independent-review.json",
+      "integrity_sha256": "99b7a8f96c6b35dbb735905b82f7bc1967674b5a5013c782ea9b9bde084a87ec",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 对 cursor@host 实施的隔离实验室与测试签发 VR-013901 PASS；实施、复核、审批三主体分离。",
+    "functional_evidence": "合成 Medplum/PostgreSQL 容器验证、迁移 0008/0009/0010 前滚/回滚/重入、ACI-0114 正向和关键负向场景、Integration 266 项、Doctor Web 16 项、typecheck、lint、build、Prettier 与 diff 检查均有通过证据。",
+    "evidence_level": "仅接受实验室级 INTEGRATION-VERIFIED；不提升为完整 E2E、生产身份域联调或生产就绪。",
+    "repository_state": "实验室代码仍位于未提交隔离 worktree；本批准不授权提交、合并、push 或部署。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "请根据项目开发目的为基准执行下一步。",
+  "boundaries": [
+    "Medplum/FHIR 继续作为 Observation 与 AllergyIntolerance 的唯一临床事实源；实验室只使用合成数据",
+    "production_verified OIDC 仍因持久身份域仓储工厂缺失而 fail-closed，本批准不声称真实身份解析已联调",
+    "Doctor Web 浏览器 E2E 尚未执行，本批准不声称 E2E-VERIFIED",
+    "allergyVerificationInputSchema.version 与真实 Medplum meta.versionId 的契约缺口必须另立受控修复工单",
+    "继承的 fast-uri 依赖漏洞不在本工单内处置，必须单独修复并验证",
+    "不得把本批准解释为提交、合并、push、部署、上线或生产临床使用授权"
+  ],
+  "integrity_sha256": "3868f60c6e79e158b0bbfe155063bdc23a3e15bd4f5ded91e152491f540ec87d"
+}

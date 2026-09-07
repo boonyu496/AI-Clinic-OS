@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0140",
+  "scope": "ACI-0140 allergy verify opaque Medplum versionId 契约修复、非法 token 拦截、原样透传与真实 Medplum 医生确认验证证据",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-06T12:07:13+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "请按照你的建议继续执行",
+  "candidate_base_commit": "a24884316fd218ace06b6e5baf627617ca6dd9cf",
+  "candidate_commit": "f6275f83cb799c4b1d1322872eeab733f6403426",
+  "candidate_worktree": "C:/Temp/aci0140-allergy-version",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-014001",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0140-independent-review.json",
+      "integrity_sha256": "f3315de11467e4b3764ebba334a17f6354a600bfd334bbcb30e42a81d392fc90",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 对 codex@host 实施的候选 f6275f8 签发 VR-014001 PASS；实施、复核、审批三主体严格分离。",
+    "functional_evidence": "8 文件 diff 审阅通过；allergyVerificationInputSchema.version 正则收敛为 [A-Za-z0-9.-]{1,64}，与弱 ETag 一致；空值/空格/控制符/超长 token 均被拦截；公开 route 原样透传；真实 Medplum live 证实创建资源返回非数字 version，医生以实际版本成功确认推进至 confirmed 并生成新版本；Integration 274 项、Doctor Web 16 项、typecheck、lint、build、Prettier 与 diff 检查全部通过。",
+    "evidence_level": "仅接受实验室级 INTEGRATION-VERIFIED；不提升为完整 E2E、生产身份域联调或生产就绪。",
+    "repository_state": "候选提交 f6275f8 已提交于 codex/aci-0140-allergy-version-contract；本验收批准结果由所有者正式确认。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "请按照你的建议继续执行",
+  "boundaries": [
+    "Medplum/FHIR 继续作为 AllergyIntolerance 唯一事实源；仅使用合成数据",
+    "本验收确认 ACI-0140 契约修复及独立复核 VR-014001，证据等级诚实限定为实验室级 INTEGRATION-VERIFIED",
+    "production_verified OIDC 仍因持久身份域仓储工厂缺失而 fail-closed，本批准不声称真实身份解析已联调",
+    "Doctor Web 浏览器 E2E 尚未执行，本批准不声称 E2E-VERIFIED",
+    "继承的 fast-uri 依赖漏洞与全历史 strict-ref 债务不在本工单内处置",
+    "不得把本验收解释为 push、部署、上线或生产临床使用授权"
+  ],
+  "integrity_sha256": "71801b8142ee2cf82de0d191e6f32f16be38ca85b11e76e800f00c508046c99c"
+}

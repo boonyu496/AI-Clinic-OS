@@ -1,0 +1,165 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "350a1963-f1d6-42e3-8bc8-d8e82fb69f82",
+  "work_item_id": "ACI-0118",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "integration",
+  "correlation_id": "1f9f8931-acc6-48e3-8282-716311b5aa38",
+  "causation_id": "aa0dc425-3a3b-4c6f-8250-acabd634dafc",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0118-owner-controlled-implementation-authorization.json",
+        "integrity_sha256": "664e3c58812372b49daa7fe5f2a75ac0376fcebd4b527c1854d568d26a96d238",
+        "classification": "NO_PATIENT_DATA",
+        "note": "批准 Provider 无关 seam 与 fake 的受控实现；真实 Provider 与运行时 ASR 保持锁闭。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "b6d6d446220a6a3d24448cd4ac7b4798b62662d53ec7ee3e65ee67466630e95b"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0118-owner-controlled-implementation-authorization.json",
+      "integrity_sha256": "664e3c58812372b49daa7fe5f2a75ac0376fcebd4b527c1854d568d26a96d238",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0118-asr-provider-data-processing.json",
+      "integrity_sha256": "c8c8a1ceda28badf1c3d054f799b73525c0503a50f1405e3084cc021ec47fd1e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "485a0f7cceea1583da06a5f5482b1a6dd9e9e68e16415fda606018434229054c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "a8909f6ea986dbc3b755cfbc58cafb08e13753e95e8b3ec6b237b8f6f5efbd3a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "audit",
+      "uri": "repo://docs/10-AUDIT-SPEC.md",
+      "integrity_sha256": "ed46ca7da002421dffbff1477a4c6e41c326acdc3a7ec3bfe5608de3b2034b2c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://docs/16-TEST-STRATEGY.md",
+      "integrity_sha256": "27eb7bf3940a7fd1cd736a78d707e27f931e966d6d7c593541e2758c9fa90339",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0118-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "batch_transcription_contract_tests",
+          "runtime_lock_and_failure_tests",
+          "timestamp_confidence_validation_tests",
+          "independent_validation_report"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0118-RUNTIME-ASR",
+        "when": "BEFORE_RELEASE",
+        "approver_role": "CLINICAL_PRIVACY_SECURITY_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "approved_provider_or_local_processing_decision",
+          "data_processing_location_and_agreement",
+          "provider_adapter_integration_evidence",
+          "privacy_and_deletion_review"
+        ]
+      }
+    ]
+  },
+  "objective": "在隔离干净基线 ddba97197a8b4e0bd994be866b05cc79148c62eb 上实现 ACI-0118 的 Provider 无关批量转写 seam：单方法 port、输入输出契约、时间戳/置信度/不确定片段校验、稳定错误、默认 runtime-locked adapter 与 SYNTHETIC_TEST_ONLY fake adapter。真实 Provider 未选择时不得发生网络调用。",
+  "non_goals": [
+    "不实现或选择真实 Provider，不添加 SDK、URL、凭据、网络调用或生产配置",
+    "不启用运行时 ASR，不采集、上传或处理真实音频或患者数据",
+    "不实现录音 UI、流式转写、自动说话人识别、转写修订、病历草稿或临床确认",
+    "不修改 ACI-0117 状态机、音频生命周期或数据归属",
+    "不 merge、push、deploy，不由 codex@host 自行独立验收"
+  ],
+  "allowed_paths": [
+    "services/integration/src/ports/asr-batch-transcription-provider.ts",
+    "services/integration/src/adapters/asr/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止引入真实 Provider SDK、URL、凭据、账号、网络调用或生产装配",
+    "禁止读取或持久化真实音频、长转写、患者身份、密钥或 token",
+    "禁止把不确定或低置信度内容自动补全为临床事实",
+    "禁止让 ASR 不可用、超时或非法响应阻断手工工作流",
+    "禁止把 fake 或 runtime-locked adapter 表述为第三方集成或 E2E",
+    "禁止修改范围外业务代码、既有迁移或共享脏业务树"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0118-owner-controlled-implementation-authorization.json",
+      "integrity_sha256": "664e3c58812372b49daa7fe5f2a75ac0376fcebd4b527c1854d568d26a96d238",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "git://origin/delivery/dlv00-clean-baseline@ddba97197a8b4e0bd994be866b05cc79148c62eb",
+      "integrity_sha256": "55b178cc42c94f781f4f1a61697de25617bca50e2c9c7643a5dfad1caa0df216",
+      "classification": "NO_PATIENT_DATA",
+      "note": "SHA-256 of the literal binding exact commit ddba971 + tree 2c76337."
+    }
+  ],
+  "expected_outputs": [
+    "单方法 AsrBatchTranscriptionProvider port 与最小输入输出/稳定错误契约",
+    "ValidatedAsrBatchTranscriptionProvider：校验 adapter 输出的时间范围、单调顺序、置信度、文本与不确定片段",
+    "RuntimeLockedAsrBatchTranscriptionProvider：默认 fail-closed，不发起网络调用",
+    "SyntheticFakeAsrBatchTranscriptionProvider：仅用于合成契约测试，可脚本化成功与失败",
+    "覆盖成功、低置信度、空白文本、越界/乱序时间戳、非法置信度、超时、不可用和敏感错误的测试",
+    "接口与测试策略文档同步，以及非 codex@host 的独立复核入口"
+  ],
+  "acceptance_criteria": [
+    "port 只有一个批量转写方法，调用者只需提供范围化音频对象引用、内容类型、语言提示和 correlation_id",
+    "结果保留 provider/model/version、语言、逐段时间戳、置信度和 uncertainty；不含供应商特有字段",
+    "验证 adapter 拒绝空白文本、非有限/越界置信度、负数/反向/乱序/超出音频时长的时间戳和非法 uncertainty",
+    "runtime-locked adapter 始终返回稳定 ASR_UNAVAILABLE 且不包含敏感数据；fake 明示 SYNTHETIC_TEST_ONLY",
+    "错误只分为 ASR_UNAVAILABLE、ASR_TIMEOUT、ASR_INVALID_RESPONSE 与 ASR_REJECTED，均要求 caller 继续 MANUAL_WORKFLOW",
+    "不新增依赖、迁移、网络调用、真实 Provider 配置、业务路由或运行时录音能力",
+    "定向测试、全仓 typecheck/lint/test/build、Prettier、敏感词扫描、依赖审计、git diff 与治理三检如实记录",
+    "候选 exact SHA 必须由非 codex@host 主体独立逐文件复核后才能进入最终验收"
+  ],
+  "fallback": "任何 Provider、运行时授权、输入输出契约或校验失败时返回稳定 ASR 错误，由调用者保持 MANUAL_WORKFLOW；不得网络调用、伪造转写或阻断手工病历。",
+  "integrity_sha256": "01158e8d13e9cd5978dd22c3e38358faf539759d1294a4f7b33be345a2f49574"
+}

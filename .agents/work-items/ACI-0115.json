@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0115",
+  "title": "ACI-0115 正式病历确认/补正状态机（显式确认动作 + 审计 + 原稿保留）",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "在 services/integration 中实施正式病历确认与补正状态机：提供显式医生确认端点将草稿推进为 CLINICIAN_CONFIRMED，提供版本感知追加补正（AMEND）与误录作废（ENTERED_IN_ERROR），保全原稿快照与修订链，实施严格 PHYSICIAN 资质门禁与 fail-closed 审计。",
+  "non_goals": [
+    "不修改共享工作树未提交资产",
+    "不引入 AI 自动代医生签名或直接确认病历",
+    "不建立 Medplum/FHIR 以外的平行正式临床事实源",
+    "不绕过三主体分离与独立复审"
+  ],
+  "allowed_paths": [
+    "services/integration/src/**",
+    "services/integration/migrations/**",
+    "services/integration/package.json",
+    "apps/doctor-web/src/**",
+    "docs/**",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止普通草稿保存端点直接转正病历；必须通过显式确认动作",
+    "禁止非 DOCTOR 或未具备 PHYSICIAN 资格的角色（如 NURSE、CLINIC_ADMIN 或 AI）签署或确认病历",
+    "禁止物理硬删除任何病历草稿、正式病历或修订历史；更正必须使用 append-only 修订链或 ENTERED_IN_ERROR 状态",
+    "禁止在所需审计写入失败时完成病历确认或补正；审计失败必须 fail-closed 返回 503",
+    "禁止在普通日志中记录病历正文、患者敏感信息或未脱敏数据",
+    "禁止实施者对自己的代码候选做最终验收",
+    "禁止直接在共享工作树进行破坏性覆盖操作"
+  ],
+  "acceptance_criteria": [
+    "显式确认动作必须验证调用者为 DOCTOR 且具备 PHYSICIAN 资格；普通草稿保存绝不自动转正",
+    "已确认病历再次修改必须提交 reasonCode 与 reasonText 生成新修订版本，原版本与历史永久不可篡改",
+    "误录作废（ENTERED_IN_ERROR）必须记录理由并保留原稿，禁止物理硬删除",
+    "审计事件在同一事务内或确认前持久化，审计失败立即回滚并返回 503",
+    "跨租户/跨诊所访问严格 404 隐藏记录存在性",
+    "并发版本冲突返回 409 NOTE_VERSION_CONFLICT",
+    "全量自动化测试通过，代码格式符合 Prettier，并通过治理三检",
+    "由非实施主体独立逐文件复审并出具 ValidationReport"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0115-owner-final-acceptance.json",
+    "integrity_sha256": "59f37f9daf78078ef7b5ba944a4ce6d3696fabf8291ea1c562bbe6a371c00329"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0115.json",
+    "integrity_sha256": "5779f84536fcf4bcfef8adcb113153323a573510516f97bc8a6b00cf980cccad"
+  },
+  "dependencies": [
+    "ACI-0114"
+  ],
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0115.json",
+    "integrity_sha256": "ac22772d2bf93030ec0c855cc6ceffa7f1394a1a8a1ebc83dd8431eac83c822a"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0115-independent-review-r3.json",
+    "integrity_sha256": "5f8012d78e30c46ea21e19efeaf97badc5aeefb9751780ed39fc09071799a6c4"
+  },
+  "integrity_sha256": "c41e8fdae995469cb32c9af40b9fc2306a17fff51361c19d14614c54ec6176cc"
+}

@@ -8,7 +8,10 @@
 | ---------------------------- | :----: | :--------------: | :------------------: |
 | 搜索/创建患者                |  允许  |       允许       |         允许         |
 | 创建 Quick Visit / Encounter |  允许  |       允许       |         允许         |
-| 录入生命体征                 |  允许  |       允许       |         允许         |
+| 读取生命体征/过敏史          |  允许  |       允许       | 仅本人具备临床资格时 |
+| 录入生命体征                 |  允许  |       允许       | 仅本人兼具医护资格时 |
+| 记录未确认过敏史             |  允许  |       允许       | 仅本人兼具医护资格时 |
+| 确认/否定过敏或确认 NKA      |  允许  |       禁止       | 仅本人具备医师资格时 |
 | 编辑病历草稿                 |  允许  |    限机构策略    | 仅本人具备医师资格时 |
 | 确认诊断/正式病历            |  允许  |       禁止       | 仅本人具备医师资格时 |
 | 确认正式处方                 |  允许  |       禁止       | 仅本人具备医师资格时 |
@@ -30,3 +33,14 @@ SOLO 模式允许 DOCTOR 完成全部 P0 日常操作；这不意味着医生确
 - 高风险导出、冲销或管理员操作是否需要加强认证。
 
 患者端角色只访问本人的授权资源，不复用员工端权限。知识编辑与知识审核分离，不能由同一动作直接从上传进入发布。
+
+## ACI-0114 候选权限（待临床安全批准）
+
+- `VITAL_SIGN_READ`、`ALLERGY_READ`：需要有效 tenant/clinic membership、Patient scope、必要的 Encounter/care relationship 与当前临床资格；读取审计失败时不得返回数据。
+- `VITAL_SIGN_WRITE`：DOCTOR 或 NURSE；CLINIC_ADMIN 只有在同时具备有效 DOCTOR/NURSE 临床角色和资格时允许。角色名称本身不授权。
+- `ALLERGY_RECORD_UNCONFIRMED`：DOCTOR 或 NURSE 可记录 `unconfirmed`；不得确认或自动提升状态。
+- `ALLERGY_VERIFY`、`ALLERGY_REFUTE`、`ALLERGY_CONFIRM_NKA`：仅具备 PHYSICIAN 资格的 DOCTOR。SOLO 模式不改变此专业边界。
+- `ALLERGY_CORRECT`、`VITAL_SIGN_CORRECT`：除相应写权限外，还须提交当前 FHIR version 和更正理由；禁止硬删除。
+- 所有权限由服务端 AuthorizationService 基于 actor、action、tenant、clinic、Patient、Encounter、resource state 与 qualification 判定。未知动作、属性缺失、跨范围或审计不可用均默认拒绝；前端隐藏、浏览器 storage 与 scope header 不能替代授权。
+
+本节与 [ADR-008](./adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md) 均为候选，不表示代码或真实身份系统已经实现。

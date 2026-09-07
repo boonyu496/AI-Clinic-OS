@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-011405",
+  "work_item_id": "ACI-0114",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "clinical_safety_owner@construction",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "antigravity/aci-0114-correction-care-implementation@1675c265f6428f1ff890bec716c95001686f2d7c reviewed in isolated git worktree C:/Temp/aci0114-review-1675c26",
+  "commands": [
+    "git worktree add --detach C:/Temp/aci0114-review-1675c26 1675c265f6428f1ff890bec716c95001686f2d7c",
+    "git diff bb998bd2f8ccfb8e633fb73690222c151f032960 1675c265f6428f1ff890bec716c95001686f2d7c -- services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm -r --if-present run typecheck",
+    "corepack pnpm -r --if-present run lint",
+    "corepack pnpm -r --if-present run test",
+    "corepack pnpm -r --if-present run build",
+    "npx prettier --check .",
+    "git diff --check bb998bd2f8ccfb8e633fb73690222c151f032960 1675c265f6428f1ff890bec716c95001686f2d7c",
+    "manual review of allergy AMEND against ADR-008 addendum 01 section 3.3 and VR-011404 FAIL findings"
+  ],
+  "results": [
+    {
+      "command": "git worktree add --detach C:/Temp/aci0114-review-1675c26 1675c26 (ISOLATED_CHECKOUT_OK, HEAD 1675c265f6428f1ff890bec716c95001686f2d7c)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0114-correction-care-implementation@1675c265f6428f1ff890bec716c95001686f2d7c/services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+        "integrity_sha256": "a28496606070f8e391d774aca4872cc096d116eb176c3580fc0d5b2e91e6a5b8"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (packages/ui, services/integration, apps/doctor-web all Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0114-correction-care-implementation@1675c265f6428f1ff890bec716c95001686f2d7c/services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+        "integrity_sha256": "a28496606070f8e391d774aca4872cc096d116eb176c3580fc0d5b2e91e6a5b8"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run lint (exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0114-correction-care-implementation@1675c265f6428f1ff890bec716c95001686f2d7c/services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts",
+        "integrity_sha256": "4fce3eb9ab20f244312b1905c4abe971d2f70b52ce2da4f186318d4ec3cc7d1d"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run test (services/integration: 44 files / 259 tests PASS; apps/doctor-web: 1 file / 16 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0114-correction-care-implementation@1675c265f6428f1ff890bec716c95001686f2d7c/services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts",
+        "integrity_sha256": "4fce3eb9ab20f244312b1905c4abe971d2f70b52ce2da4f186318d4ec3cc7d1d"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run build (integration tsc; doctor-web tsc --noEmit && vite build, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0114-correction-care-implementation@1675c265f6428f1ff890bec716c95001686f2d7c/services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+        "integrity_sha256": "a28496606070f8e391d774aca4872cc096d116eb176c3580fc0d5b2e91e6a5b8"
+      }
+    },
+    {
+      "command": "npx prettier --check . (All matched files use Prettier code style, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0114-correction-care-implementation@1675c265f6428f1ff890bec716c95001686f2d7c/services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+        "integrity_sha256": "a28496606070f8e391d774aca4872cc096d116eb176c3580fc0d5b2e91e6a5b8"
+      }
+    },
+    {
+      "command": "git diff --check bb998bd 1675c26 (no whitespace or conflict-marker errors, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0114-correction-care-implementation@1675c265f6428f1ff890bec716c95001686f2d7c/services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts",
+        "integrity_sha256": "4fce3eb9ab20f244312b1905c4abe971d2f70b52ce2da4f186318d4ec3cc7d1d"
+      }
+    },
+    {
+      "command": "manual review: allergy AMEND no longer overwrites clinicalStatus/verificationStatus; confirmed AMEND regression test asserts confirmed/active, original recorder/recordedDate, and appended note; ENTERED_IN_ERROR still removes clinicalStatus",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0114-correction-care-implementation@1675c265f6428f1ff890bec716c95001686f2d7c/docs/adr/ADR-008-ADDENDUM-01-CORRECTION-AND-CARE-RELATIONSHIP.md",
+        "integrity_sha256": "bb62f61da7507a55a715283399c845349fc5f28e17fb1e6852c41d211b8e70d6"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：1675c26 实施主体为 antigravity@host；本轮独立验收主体为 cursor@host（项目所有者指定验收 VR-011404 返工）。二者不同。cursor@host 是 VR-011404 FAIL 的原复核者，本轮只验证该 FAIL 项是否已关闭，未修改被审代码。",
+    "隔离环境：独立 git worktree C:/Temp/aci0114-review-1675c26 裸检出 1675c26。相对 bb998bd 的业务 diff 为 7 个文件（网关 AMEND 逻辑、专项测试、6 个 Prettier 文件）。",
+    "VR-011404 关闭：correctAllergy 的 AMEND 分支删除了硬编码 clinicalStatus=active 与 verificationStatus=unconfirmed；restCurrent 保留当前 clinicalStatus、verificationStatus、recorder、recordedDate、patient 与资源 ID。",
+    "回归测试：medplum-clinical-gateway.test.ts 新增 confirmed 过敏 AMEND 用例，断言 DTO 与写入载荷均为 confirmed/active，原 recorder/recordedDate 不变，reasonText 追加 note，编码更新为 replacement。",
+    "Prettier：隔离候选 npx prettier --check . 全仓通过，关闭 VR-011404 的 6 文件格式失败。",
+    "ENTERED_IN_ERROR 路径仍移除 clinicalStatus 并将 verificationStatus 设为 entered-in-error，符合补充契约 3.3。",
+    "重跑证据：typecheck/lint/259 tests/build/prettier/git diff --check 全部 PASS。"
+  ],
+  "unverified_items": [
+    "未连接真实 Medplum、OIDC 或 PostgreSQL；不构成 INTEGRATION-VERIFIED。",
+    "未执行浏览器 E2E、远程 CI、合并或部署；不得声明 E2E-VERIFIED 或 PRODUCTION-READY。",
+    "AMEND 将 current 的 type/category/criticality/reaction 解构后再按 replacement 可选字段写回：省略这些可选字段时会清除原 FHIR 值，而不是保持。补充契约要求 replacement 为完整受控字段而非 PATCH，本报告不将其升为 FAIL，但缺少显式清除/保持测试。",
+    "依赖审计中的 fast-uri 公告未处置。",
+    "本报告 integrity_sha256 由复核主体按排除 integrity_sha256 后 JSON.stringify(obj, null, 2) 的 SHA256 计算，尚待下一位独立主体重算核对。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "git://local/antigravity/aci-0114-correction-care-implementation@1675c265f6428f1ff890bec716c95001686f2d7c/services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+      "integrity_sha256": "a28496606070f8e391d774aca4872cc096d116eb176c3580fc0d5b2e91e6a5b8"
+    },
+    {
+      "uri": "git://local/antigravity/aci-0114-correction-care-implementation@1675c265f6428f1ff890bec716c95001686f2d7c/services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts",
+      "integrity_sha256": "4fce3eb9ab20f244312b1905c4abe971d2f70b52ce2da4f186318d4ec3cc7d1d"
+    },
+    {
+      "uri": "git://local/antigravity/aci-0114-correction-care-implementation@1675c265f6428f1ff890bec716c95001686f2d7c/docs/adr/ADR-008-ADDENDUM-01-CORRECTION-AND-CARE-RELATIONSHIP.md",
+      "integrity_sha256": "bb62f61da7507a55a715283399c845349fc5f28e17fb1e6852c41d211b8e70d6"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0114-implementation-candidate-independent-review-bb998bd.json",
+      "integrity_sha256": "4ad5f540feb01f365f39f97d43536ebec9b3c63efcce4d135715b88ef3df18d0"
+    }
+  ],
+  "integrity_sha256": "41199733302cb794f8774f873cda4daea3d5b9a88e5612ef4c8e3a4116a37fd3"
+}

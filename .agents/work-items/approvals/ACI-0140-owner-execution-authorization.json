@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0140",
+  "scope": "修复 allergy verify 请求 version 与真实 Medplum FHIR R4 meta.versionId 的契约不兼容；仅扩大为受控 opaque version token，不改变权限、审计、幂等、事实归属或临床状态机",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-06T10:53:46+08:00",
+  "authorization_source": "direct continuation instruction in the current Codex task",
+  "owner_instruction_summary": "在明确下一步为修复 allergy verify version 契约缺口后，项目所有者指令：请继续。",
+  "implementation_principal": "codex@host",
+  "validation_principal": "independent-reviewer@unassigned",
+  "decision": "EXECUTION_AUTHORIZED",
+  "boundaries": [
+    "Medplum/FHIR 继续作为 AllergyIntolerance 唯一临床事实源",
+    "version 仅作为不透明乐观并发令牌；禁止数值运算、last-write-wins 或跳过当前版本比较",
+    "保持 PHYSICIAN-only verify、tenant/clinic/patient scope、幂等与审计失败关闭不变",
+    "拒绝空值、控制字符、引号、反斜杠及超过 64 字符的令牌，避免构造非法 If-Match",
+    "只修改最小 schema、公开行为测试与同步文档，不夹带 OIDC、浏览器 E2E、fast-uri、push 或部署",
+    "实施者 codex@host 不得最终验收；候选必须由其他 AI 独立复核"
+  ],
+  "integrity_sha256": "430e28adad5ffcd22820c521fe4d86d91a61b616e838393e0dcd62c6bf85aba9"
+}

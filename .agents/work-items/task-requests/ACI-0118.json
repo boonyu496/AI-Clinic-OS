@@ -1,0 +1,164 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "90a5fdeb-c60d-494b-ad86-a25bd1fa32c3",
+  "work_item_id": "ACI-0118",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "integration",
+  "correlation_id": "04110629-2bf7-43b3-a632-bc63d0f18a16",
+  "causation_id": "0d3ca13d-389f-4401-88a1-26faa8db4880",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0118-asr-provider-data-processing.json",
+        "integrity_sha256": "c030a169c3216965e232789751af1fe00e4bb6c588cffeb395d9d139710b6202",
+        "classification": "NO_PATIENT_DATA",
+        "note": "仅证明已授权建立并领取 ACI-0118；不授权业务实现。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "fee765cff12831fec34abd3230d5bf4a88e0ef186b5d56353fea4b689089491c"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md",
+      "integrity_sha256": "6bcf7b43cdaca4f0653ace185dc2215081bfce286c97101fea3ab119dbdfd95d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0118-asr-provider-data-processing.json",
+      "integrity_sha256": "c030a169c3216965e232789751af1fe00e4bb6c588cffeb395d9d139710b6202",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0118-ASR-PROVIDER-DATA-PROCESSING",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "CLINICAL_PRIVACY_SECURITY_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "approved_provider_or_local_processing_decision",
+          "data_processing_location_and_agreement",
+          "model_use_retention_deletion_contract",
+          "clean_exact_sha"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0118-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "batch_transcription_contract_tests",
+          "provider_failure_and_privacy_tests",
+          "timestamp_confidence_regressions",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "建立并领取 SCRIBE-01 的 ACI-0118，冻结批量转写 ASR provider seam、fake adapter、时间戳、置信度、不确定片段与失败降级的最小边界。当前只完成治理建单与 D-03 门禁登记；获批后另发 superseding TaskRequest。",
+  "non_goals": [
+    "当前批次不修改 ASR、录音、数据库、Doctor Web 或 Integration 业务代码与测试",
+    "不选择、采购或连接真实 ASR/LLM Provider，不处理真实音频或患者数据",
+    "不实现流式转写、自动说话人识别、病历草稿生成或正式临床记录",
+    "不改变 ACI-0117 运行时录音锁闭，不把 fake 描述为真实集成或 E2E",
+    "不覆盖或清理共享脏工作树中的既有资产"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0118.json",
+    ".agents/work-items/task-requests/ACI-0118.json",
+    ".agents/work-items/human-gates/ACI-0118-asr-provider-data-processing.json",
+    ".agents/work-items/handoffs/ACI-0118.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "D-03 获批前禁止修改 ASR port、adapter、application、route、migration、Doctor Web 或测试代码",
+    "禁止自行决定 Provider、数据处理地点/协议、模型用途、保留删除或费用",
+    "禁止把音频、长转写、患者身份、token、密钥或临床正文写入普通日志或未批准系统",
+    "禁止自动补全低置信度临床事实，禁止让 Provider 故障阻断手工流程",
+    "禁止把 fake/mock/局测表述为真实 Provider 集成、E2E 或生产就绪",
+    "禁止实施者对自己的高风险候选做最终验收"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0118-asr-provider-data-processing.json",
+      "integrity_sha256": "c030a169c3216965e232789751af1fe00e4bb6c588cffeb395d9d139710b6202",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "audit",
+      "uri": "repo://docs/10-AUDIT-SPEC.md",
+      "integrity_sha256": "ed46ca7da002421dffbff1477a4c6e41c326acdc3a7ec3bfe5608de3b2034b2c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://docs/16-TEST-STRATEGY.md",
+      "integrity_sha256": "27eb7bf3940a7fd1cd736a78d707e27f931e966d6d7c593541e2758c9fa90339",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "当前批次建立 WorkItem、TaskRequest、D-03 gate、Task Handoff 与长期交接",
+    "门禁解除后另发 superseding TaskRequest，冻结 Provider 无关 port 与失败降级契约",
+    "受控实现 ASR port、批准的 Provider adapter、fake adapter 与不可信响应 schema 校验",
+    "覆盖低置信度、错药名/剂量、超时、断网、重复、非法响应和敏感日志的测试",
+    "由非 codex@host 主体独立复核 exact commit 并出具 ValidationReport"
+  ],
+  "acceptance_criteria": [
+    "ACI-0117 已 ACCEPTED，交付分支与 origin 均为 ddba97197a8b4e0bd994be866b05cc79148c62eb",
+    "实施前有 D-03 书面决定；本次领取指令不满足该门禁",
+    "Provider 无关 port 仅暴露时间戳、置信度、语言、不确定片段和稳定失败语义",
+    "Provider 响应按不可信输入校验，失败保持 MANUAL_WORKFLOW 且不伪造转写",
+    "原始音频与长转写不进入普通日志或浏览器长期存储，服务端强制范围、权限、审计与 correlation_id",
+    "低置信度或不确定内容不自动形成正式临床事实",
+    "fake adapter 仅证明内部契约，不提升为真实集成、E2E 或生产证据",
+    "全量质量检查、敏感日志检查、治理三检和高风险独立复核通过后才可验收"
+  ],
+  "fallback": "D-03、权限、审计、隐私或运行时录音授权任一不满足时保持 MANUAL_WORKFLOW：不调用 ASR、不上传音频、不生成转写，继续手工问诊和病历记录。",
+  "integrity_sha256": "9f23754660534d3a38898c62ddecc331950a0c009d3a19caeb283ab38a7c6983"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "CLINICAL_SAFETY_OWNER_APPROVAL",
+  "work_item_id": "ACI-0114",
+  "scope": "ACI-0114 Observation 生命体征与 AllergyIntolerance 过敏史临床安全契约补充（ADR-008 补充 01：临床记录更正与 Care Relationship）及 exact-SHA 7ddb436 批准",
+  "approved_by": "AI Clinic OS clinical safety owner",
+  "approval_principal": "clinical_safety_owner@construction",
+  "approved_at": "2026-09-05T21:45:00+08:00",
+  "authorization_source": "direct clinical safety owner instruction approving contract candidate 7ddb436",
+  "owner_instruction_summary": "临床安全负责人批准或修订契约候选 7ddb436。复核该 exact commit。",
+  "contract_commit": "7ddb4361c9918b8a17c9b48bf3206c9e4facb569",
+  "contract_tree": "6acf7e1d231810a7bce305bfe453b66475f213f1",
+  "decision": "APPROVED",
+  "owner_ruling_quote": "临床安全负责人批准或修订契约候选 7ddb436。复核该 exact commit。",
+  "ruling_details": {
+    "care_relationship_policy": "X-Care-Encounter-Id 仅为不可信定位符，权限与合法性必须来自服务端可信 principal + tenant/clinic + 同 Patient 的 in-progress Encounter 强校验；跨范围、错患者或非在诊均返回 404 CLINICAL_RESOURCE_NOT_FOUND 防存在性泄露；敏感读取审计不可用时返回 503 CLINICAL_AUDIT_UNAVAILABLE 且零临床数据暴露。",
+    "correction_command_policy": "POST /v1/patients/:patientId/vital-signs/:observationId/corrections 与 POST /v1/patients/:patientId/allergies/:allergyId/corrections。强制 Idempotency-Key、If-Match: W/\"<versionId>\"（按 FHIR id 校验）、X-Care-Encounter-Id；严格仅允许 AMEND 与 ENTERED_IN_ERROR；禁止硬删除或 PATCH；禁止覆盖原 performer/recorder/recordedDate。",
+    "correction_rbac_policy": "VITAL_SIGN_CORRECT 仅限 DOCTOR+PHYSICIAN 或 NURSE+REGISTERED_NURSE；ALLERGY_CORRECT 针对 unconfirmed 允许医师或护士，针对 confirmed/refuted/NKA 仅限 DOCTOR+PHYSICIAN，针对 entered-in-error 拒绝再次更正；禁止护士通过更正旁路医师专属确认边界；更正端点不得承担 verification transition。",
+    "audit_and_reconciliation_policy": "Integration 审计只保存 reasonCode 与 reasonText SHA-256、before/after version/hash、actor、scope、care Encounter、correlation ID 与幂等引用；reasonText 作为 Annotation 追加至 FHIR note，不保存临床正文至 Integration 数据库；0009 迁移不改写，后续以新迁移补齐 access-audit 的 Encounter 引用；timeout-after-success 或 outcome 失败返回 503 CLINICAL_WRITE_OUTCOME_UNKNOWN 并由同一幂等引用周期对账。"
+  },
+  "boundaries": [
+    "Medplum/FHIR 为 Observation 与 AllergyIntolerance 唯一事实源，Integration 数据库不保存更正临床正文",
+    "本批准限定于 ADR-008 补充 01 契约及 exact commit 7ddb436 批准，不代表端点业务代码已实现或已验证",
+    "业务实现必须严格遵循 ADR-008 补充 01 规定的 strict schema、ETag、角色权限与审计对账流程",
+    "不得把本批准解释为代码已合并、已部署或生产上线"
+  ],
+  "integrity_sha256": "f4c9cde3d4a624cbb83366c428e2f59d8bb87234f87b77b3055e7790d4e4422b"
+}

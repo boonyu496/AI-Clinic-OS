@@ -1,0 +1,179 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "e3113003-e204-4c8a-9877-1c13d80d29ad",
+  "work_item_id": "ACI-0113",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "integration",
+  "consumer": ["verification-release", "clinical-safety"],
+  "correlation_id": "40dc98ae-cf31-419b-a01c-6d80d29ab592",
+  "causation_id": "a2113002-e204-4c8a-9877-1c13d80d29ac",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/evidence/DLV00-CLOSURE-D01-RECORD.md",
+        "integrity_sha256": "f646fad4799d0e0e824a2128bb55da7a125d6593fb5ddb61e665c0fd80dd7e67",
+        "classification": "NO_PATIENT_DATA",
+        "note": "DLV-00 已由项目所有者签署关闭，实现类工作解锁；ACI-0113 无人类门禁，按 MODERATE 执行。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "45327fe538d1033e3812057873a702a099442c577d0e4b205fb6eca07da36334"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0113.json",
+      "integrity_sha256": "4595c39e27cc9fba604c53210086d71cdace13dc98c7c6c9be184cd005f92791",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0113 受控任务请求（superseding 批次 2）。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "NOT_REQUIRED",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": []
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0113 返工批次 2 已完成：在 MedplumClinicalGateway 中落地真实 404 契约映射与 readEncounterWithScope/readPatientWithScope 门禁，将底层 OperationOutcome not-found 与 404 状态稳定映射为 404 ENCOUNTER_NOT_FOUND / PATIENT_NOT_FOUND，同时保留非 404 异常的 502 语义；在 medplum-clinical-gateway.test.ts 补充 5 项 404/502 错误映射测试；全套 38 files / 207 tests 与 doctor-web 16 tests 全绿，typecheck/eslint/build 全绿，受控引用全部读回一致。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+      "integrity_sha256": "395310127c3ecf7b639896e2660dd9000a3bc6be566844d339c6f674685af365",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Medplum 临床数据网关适配器（实现 Medplum not-found 契约 404 映射）。"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts",
+      "integrity_sha256": "2a0049884d86fd03d8aebce6df8658057fbb6776c7e2310210748a03b310ea06",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Medplum 网关单元与 404/502 映射测试（15 项测试）。"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/ports/encounter-access-audit-repository.ts",
+      "integrity_sha256": "4d070ef88dfea50e61e2ab0cfb30ebe79cfe3d3cd80032927d4cc7ff24af1816",
+      "classification": "NO_PATIENT_DATA",
+      "note": "EncounterAccessAuditRepository 端口定义。"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/database/encounter-access-audit-repository.ts",
+      "integrity_sha256": "1498bff178fcad70d4663e540629a09585734a25c3919fbdcf69c8cb1c842bc8",
+      "classification": "NO_PATIENT_DATA",
+      "note": "PostgresEncounterAccessAuditRepository 数据库仓储实现。"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/database/encounter-access-audit-repository.test.ts",
+      "integrity_sha256": "c93d53f09b00926659616e44b70dcd5d0c79250a54f280ef206af3b76425e602",
+      "classification": "NO_PATIENT_DATA",
+      "note": "EncounterAccessAuditRepository 数据库单元测试。"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/routes/encounters.ts",
+      "integrity_sha256": "f82c4277d61d32f6e21b285870432e5ae843cf74d73bfab80e2f8b7cde8e620c",
+      "classification": "NO_PATIENT_DATA",
+      "note": "独立 Encounters 路由模块（POST Quick Visit 与带访问审计的 GET EncounterSummary）。"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/routes/encounters.test.ts",
+      "integrity_sha256": "2be227dfd5cff351a0886a6f840599a86b0aa0e888d5a92a27c53da45d3bbc9d",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Encounters 路由正负向及 fail-closed 完整测试套件（14 项测试）。"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/authorization-actions.ts",
+      "integrity_sha256": "1ec3f482891187412f5306373214102769fdaae4104dbabd81a3de59f5112115",
+      "classification": "NO_PATIENT_DATA",
+      "note": "注册 ENCOUNTER_READ 授权动作与目录。"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/app.ts",
+      "integrity_sha256": "389d9db35c2d37ed96a6fa48b1b6c6792e5e46d283662e0e0b08583f783e7b30",
+      "classification": "NO_PATIENT_DATA",
+      "note": "在集成服务中挂载 registerEncounterRoutes 与 encounterAccessAuditRepository。"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/server.ts",
+      "integrity_sha256": "931a62705506699d36dbfd6a18780e56e3be084d899b98d2b22b5a5ea8c52845",
+      "classification": "NO_PATIENT_DATA",
+      "note": "在生产 server 组装 PostgresEncounterAccessAuditRepository。"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "e7b81bdeadb0808087018ddf328a6fcc90166b08071cf041c0aee9210cafae5a",
+      "classification": "NO_PATIENT_DATA",
+      "note": "同步 POST /v1/encounters 与 GET /v1/encounters/:encounterId 契约。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/10-AUDIT-SPEC.md",
+      "integrity_sha256": "2338aa4159b58e77c7710931495b7cc6ad33264013caeda33ab318fb8315735a",
+      "classification": "NO_PATIENT_DATA",
+      "note": "登记 ENCOUNTER_SUMMARY_VIEWED 敏感访问审计事件规范。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/16-TEST-STRATEGY.md",
+      "integrity_sha256": "f8e40d8494a50767beb222e477809e2e35c938ea251f839553569d2b29ac8f78",
+      "classification": "NO_PATIENT_DATA",
+      "note": "登记接诊读取访问审计 fail-closed 测试策略。"
+    }
+  ],
+  "contracts_produced": [
+    "POST /v1/encounters (Quick Visit 无 Appointment 强制)",
+    "GET /v1/encounters/:encounterId (EncounterSummary 读取契约，含 404 映射)",
+    "ENCOUNTER_READ 领域授权动作",
+    "ENCOUNTER_SUMMARY_VIEWED 敏感访问审计"
+  ],
+  "risk_and_fallback": "Medplum 仍为 Encounter 唯一事实源；当平台未配置时返回 503 CLINICAL_PLATFORM_UNCONFIGURED；底层不存在记录映射为 404 ENCOUNTER_NOT_FOUND；当绑定审计或接诊读取审计失败时返回 503 fail-closed 且不向客户端泄露数据；当前依赖树存在既有漏洞，真实外部 Medplum 尚未联调，候选保持 AWAITING_VALIDATION，等待其他 AI 独立复审。",
+  "handoff": {
+    "next_agents": ["verification-release", "clinical-safety"],
+    "acceptance_conditions": [
+      "由与 antigravity@host 不同的 AI 独立复审 ACI-0113 返工批次 2 候选",
+      "复核 Quick Visit 无 Appointment 强制、回执校验与绑定审计失败关闭",
+      "复核 GET /v1/encounters/:encounterId 授权、Medplum 404 映射与 ENCOUNTER_SUMMARY_VIEWED 访问审计 fail-closed",
+      "复核 BASELINE 契约与受控引用哈希 100% 一致"
+    ],
+    "blocked_by": ["等待其他 AI 独立复审"]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/antigravity@host",
+      "integrity_sha256": "f82c4277d61d32f6e21b285870432e5ae843cf74d73bfab80e2f8b7cde8e620c",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0113 实施者。"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/codex@vm",
+      "integrity_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "classification": "NO_PATIENT_DATA",
+      "note": "待指派且必须与实施者不同。"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "15487a93c523b54e08fa9a807b92cec6a5d3ed1d2f25e2993f0190926031007f"
+}

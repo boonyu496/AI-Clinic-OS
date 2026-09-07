@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0114",
+  "scope": "ACI-0114 Observation 生命体征与 AllergyIntolerance 过敏史最小服务端读写切片（含 care relationship、version-aware 更正、迁移 0010）的最终人工验收闭环",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-06T00:50:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor task",
+  "owner_instruction_summary": "批准 ACI-0114 最终验收",
+  "candidate_commit": "1675c265f6428f1ff890bec716c95001686f2d7c",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-011405",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0114-implementation-candidate-independent-review-1675c26.json",
+      "integrity_sha256": "608cfb18fc7087db1866393c9501447d14fec12175550737790d59baf6d90656",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "cursor@host 在隔离 worktree 对 exact commit 1675c26 签发 VR-011405 PASS；职责分离成立（实施 antigravity@host ≠ 复核 cursor@host ≠ 审批 project_owner@ai-clinic-os）。VR-011404 FAIL 项（过敏 AMEND 状态覆盖与 Prettier）已在该候选关闭。",
+    "functional_evidence": "隔离候选重跑 Integration 44 files / 259 tests PASS、Doctor Web 16 tests PASS、typecheck、lint、build、npx prettier --check . 与 git diff --check 全部通过。本批准不虚构为重新执行上述命令。",
+    "repository_local_gates": "check-governance、check-work-items 与 check-handoffs 已通过。",
+    "remote_ci_and_branch_protection": "未观察到远程必需 CI 或分支保护执行证据；本批准不声明已合并、已部署或生产就绪。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "批准 ACI-0114 最终验收",
+  "boundaries": [
+    "Medplum/FHIR 继续作为 Observation 与 AllergyIntolerance 的唯一临床事实源；Integration 只保存最小审计、幂等与对账元数据",
+    "缺少过敏事实时返回 NOT_ESTABLISHED，空集合不得解释为 NKA",
+    "更正不得硬删除历史，AMEND 必须保持当前 clinicalStatus 与 verificationStatus，不得在更正端点做 verification transition",
+    "护士不得更正 confirmed/refuted/NKA 过敏记录；确认/否定/NKA 仍须 PHYSICIAN",
+    "真实 Medplum/OIDC/PostgreSQL 与浏览器 E2E 尚未验证，ACCEPTED 仅表示当前受控建设候选获项目所有者接受",
+    "不得把本批准解释为自动合并、部署、上线或生产临床使用授权"
+  ],
+  "integrity_sha256": "ab3f0f0a13ba9214d058893f30291286ebf162bdf1bd02ed3a6d6140377edda5"
+}

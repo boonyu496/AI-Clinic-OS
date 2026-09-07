@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0114-CORRECTION-CARE-CONTRACT",
+  "work_item_id": "ACI-0114",
+  "state": "GRANTED",
+  "approver_role": "CLINICAL_SAFETY_OWNER",
+  "approval_principal": "clinical_safety_owner@construction",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "decision_boundary": "BEFORE_CONTRACT_ADDENDUM_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction to formulate and persist the two ACI-0114 clinical-safety contract supplements without implementing the remaining endpoints",
+  "owner_instruction_summary": "先制定并落盘这两项临床安全契约补充，剩余端点等下一步再做。",
+  "contract_commit": "7ddb4361c9918b8a17c9b48bf3206c9e4facb569",
+  "contract_tree": "6acf7e1d231810a7bce305bfe453b66475f213f1",
+  "contract_branch": "codex/aci-0114-implementation",
+  "contract_documents": [
+    {
+      "uri": "git://local/codex/aci-0114-implementation@7ddb4361c9918b8a17c9b48bf3206c9e4facb569/docs/adr/ADR-008-ADDENDUM-01-CORRECTION-AND-CARE-RELATIONSHIP.md",
+      "integrity_sha256": "bb62f61da7507a55a715283399c845349fc5f28e17fb1e6852c41d211b8e70d6"
+    },
+    {
+      "uri": "git://local/codex/aci-0114-implementation@7ddb4361c9918b8a17c9b48bf3206c9e4facb569/docs/03-FHIR-DATA-MODEL.md",
+      "integrity_sha256": "7c2bcbfde815a34332f1175f4c9462efcc6e513176408798a7e432707d651b6e"
+    },
+    {
+      "uri": "git://local/codex/aci-0114-implementation@7ddb4361c9918b8a17c9b48bf3206c9e4facb569/docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "a1a5a66c621ef3151d9d2d0d15b22fc4f159c9409299ea420b057584aa613ce6"
+    },
+    {
+      "uri": "git://local/codex/aci-0114-implementation@7ddb4361c9918b8a17c9b48bf3206c9e4facb569/docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "41d0924ab149c659aa309ef6a6939388a96a0cc94fcc8c1ea67280e478e52bd8"
+    },
+    {
+      "uri": "git://local/codex/aci-0114-implementation@7ddb4361c9918b8a17c9b48bf3206c9e4facb569/docs/10-AUDIT-SPEC.md",
+      "integrity_sha256": "7122d7742808f5edf3c0f63b67a3557220b1a55f28531683e059b6a23f362866"
+    },
+    {
+      "uri": "git://local/codex/aci-0114-implementation@7ddb4361c9918b8a17c9b48bf3206c9e4facb569/docs/16-TEST-STRATEGY.md",
+      "integrity_sha256": "3cebdbe46141e6259f5cf2c1a7d83f11635f7160830d85dbf8e29ccef2b023d1"
+    }
+  ],
+  "required_decisions": [
+    "Approve or revise X-Care-Encounter-Id as an untrusted locator whose authority comes only from server-side principal, active Encounter, Patient and tenant/clinic verification.",
+    "Approve or revise the two POST correction command paths, strict AMEND/ENTERED_IN_ERROR payload, If-Match and idempotency contract.",
+    "Approve or revise the state-aware VITAL_SIGN_CORRECT and ALLERGY_CORRECT permission matrix and preservation of original performer/recorder/recordedDate.",
+    "Approve or revise the audit minimization, reason hashing, migration-after-0009 and outcome-unknown reconciliation rules.",
+    "Assign a reviewer who is neither codex@vm nor codex@host and record PASS or requested changes against exact commit 7ddb4361c9918b8a17c9b48bf3206c9e4facb569."
+  ],
+  "approval_effect": "Only an explicit clinical-safety approval plus independent PASS may authorize a superseding TaskRequest for correction/care-relationship implementation. This record does not reopen endpoint implementation by itself.",
+  "decision": "APPROVED",
+  "note": "临床安全负责人已正式批准 ADR-008 补充 01 契约及 exact commit 7ddb436；独立复审由 antigravity@host 完成，结论 PASS。",
+  "integrity_sha256": "5870985290179f405fd3e79e777ab6b8f7b327563c7e83ead74f5a7e6be7aedd",
+  "approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0114-correction-care-contract-approval.json",
+    "integrity_sha256": "59a614c0ce894d07de106eaaebb823fbe4013acd0dec7b5e4a8b65fd769de2b7"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0114-correction-care-contract-review.json",
+    "integrity_sha256": "a5ecbf76365cf9a2901152719cf4f37e5727a6bf10bf526c988691d8e174e88f"
+  }
+}

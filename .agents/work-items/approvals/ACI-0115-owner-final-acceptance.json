@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0115",
+  "scope": "ACI-0115 正式病历确认/补正状态机独立复核 VR-011503 PASS 后的项目所有者最终人工验收（exact commit 857e6d6）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-06T15:53:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "我验收 857e6d6，接受上述边界，授权落盘并 ff-only 合入",
+  "recording_clerk": "cursor@host",
+  "recording_clerk_note": "cursor@host 是 VR-011503 独立复核者，仅按所有者书面指令落盘，不是审批主体，也不替代 project_owner@ai-clinic-os。",
+  "candidate_base_commit": "f6275f83cb799c4b1d1322872eeab733f6403426",
+  "candidate_commit": "857e6d602d13a75d39780c0ab1be98b32a1ea5da",
+  "candidate_tree": "fd2ef2e9382edda6d29903d6fd73d31698f7afef",
+  "candidate_worktree": "C:/Temp/aci0115-sync-retry-rework",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-011501",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0115-independent-review.json",
+      "integrity_sha256": "0f3806481e3798d71794a11d7af34c98950ca267067df76597ae3d26fef1d324",
+      "conclusion": "FAIL"
+    },
+    {
+      "report_id": "VR-011502",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0115-independent-review-r2.json",
+      "integrity_sha256": "afdd19a462bff82aa32fdfed6000bd709fcbb506aa468358a73ff14b446b58b6",
+      "conclusion": "CONDITIONAL_PASS"
+    },
+    {
+      "report_id": "VR-011503",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0115-independent-review-r3.json",
+      "integrity_sha256": "5f8012d78e30c46ea21e19efeaf97badc5aeefb9751780ed39fc09071799a6c4",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "cursor@host 对 codex@host 在 474bf54 上提交的 857e6d6 签发 VR-011503 PASS；基础状态机实施者为 antigravity@host。实施、复核、审批三主体分离：审批主体为 project_owner@ai-clinic-os。",
+    "functional_evidence": "VR-011501 五项阻断在 857e6d6 仍关闭；VR-011502 幂等重放漏同步条件已关闭。独立复跑 typecheck、ESLint、Integration 299、Doctor Web 16、Prettier、build、git diff --check 均 PASS；13/13 AgentOutput artifact 哈希 MATCH。",
+    "evidence_level": "仅接受独立复核 PASS / TESTED；不提升为 E2E-VERIFIED 或 PRODUCTION-READY。跨系统写入仍非同一原子事务。",
+    "repository_state": "候选位于隔离分支 codex/aci-0115-sync-retry-rework@857e6d6；本验收同时授权本地 ff-only 合入 delivery/dlv00-clean-baseline，不授权 push、部署或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "我验收 857e6d6，接受上述边界，授权落盘并 ff-only 合入",
+  "boundaries": [
+    "PostgreSQL 本地确认与 Medplum DocumentReference 仍非同一原子事务，也无 durable outbox；对账依赖原 Idempotency-Key 重试",
+    "迁移 0011 尚未应用到 ACI-0139 实验室 Postgres",
+    "未执行真实 Medplum DocumentReference 联调；本候选不含确认/补正前端或浏览器 E2E",
+    "证据等级限定为独立复核 PASS / TESTED，不得写成 E2E-VERIFIED 或 PRODUCTION-READY",
+    "本验收不构成 git push origin、PR、部署、上线或生产临床使用授权",
+    "Medplum/FHIR 继续作为正式病历唯一事实源；不得把 Integration Postgres 当成平行正式临床事实源"
+  ],
+  "integrity_sha256": "bc119f581582a2ca0a6f2011c77fe5d6d982cc187bcfe719ea3e36a92eeccd2b"
+}

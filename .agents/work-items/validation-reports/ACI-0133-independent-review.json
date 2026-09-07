@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-0133",
+  "work_item_id": "ACI-0133",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity.assessment",
+  "validation_principal": "copilot@host",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "delivery/dlv00-clean-baseline@36f439c (tree aaf18ce) vs salvage/dec01-pc01-patient-confirmation@76aa092 (tree c7e2316)",
+  "commands": [
+    "git branch -a --list *salvage* *delivery*",
+    "git rev-parse --short salvage/dec01-pc01-patient-confirmation; git merge-base delivery/dlv00-clean-baseline salvage/dec01-pc01-patient-confirmation",
+    "git diff --name-status 38b2097 salvage/dec01-pc01-patient-confirmation",
+    "git ls-tree -r --name-only salvage|delivery services/integration/migrations docs/adr",
+    "Get-FileHash -Algorithm SHA256 (agent-output / work-item / task-request / handoff / migration 0007)",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs"
+  ],
+  "results": [
+    {
+      "command": "git merge-base + rev-parse: 确认 base=38b2097, salvage tip=76aa092",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://salvage/dec01-pc01-patient-confirmation@76aa092/tree/c7e2316a2d3b34b542a908471fbe4acb1d92a231",
+        "integrity_sha256": "59e3da8bace5cc35383854b36b3f8b46bd97e8596d2fa51586987d58d2bda548"
+      }
+    },
+    {
+      "command": "git diff --name-status 38b2097 salvage: 确认 50 个变更文件与新增/重叠/干扰分类一致",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0133.json",
+        "integrity_sha256": "59e3da8bace5cc35383854b36b3f8b46bd97e8596d2fa51586987d58d2bda548"
+      }
+    },
+    {
+      "command": "git ls-tree migrations: 确认候选 0007_create_patient_confirmation_audit_event.sql 与主线 0007_create_authentication_audit_event.sql 序号冲突 -> 重排 0008 裁定成立",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/migrations/0007_create_authentication_audit_event.sql",
+        "integrity_sha256": "0d46026bf79146fd9f30d42c65d843c93b045a0ef597d16ea9b6363002e0b263"
+      }
+    },
+    {
+      "command": "git ls-tree docs/adr: 确认候选 ADR-0001 与主线 ADR-001..006 命名冲突 -> ADR-007 裁定成立",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/handoffs/ACI-0133.md",
+        "integrity_sha256": "5cbd6e2c92b6db6090b4bbd7449c2c6a43135cf59c4638debed1b66d4fed3656"
+      }
+    },
+    {
+      "command": "Get-FileHash: 核对工单声明的 task_request_ref / agent_output_ref 哈希与实际文件一致（完整性链未断）",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0133.json",
+        "integrity_sha256": "d689dae0aefd4faa4d1afd9c0cf5134df6bc6e943ae77bfd135727beae08d30d"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs (AGENT_GOVERNANCE_CONSTRUCTION=PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/scripts/check-governance.mjs",
+        "integrity_sha256": "526a9421f9d80a93fad17f007707988c749143b330f6519e4c1c5c5e175333c1"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs (CONSTRUCTION_WORK_ITEMS=PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/scripts/check-work-items.mjs",
+        "integrity_sha256": "cc72cc62faaf4ed82847b36a7631d4ab5ba8cf98a19dc5da04e0b406622e9185"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs (HANDOFF_CONTINUITY=PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/scripts/check-handoffs.mjs",
+        "integrity_sha256": "9a60bd9f18d4b57fb70dc1e14d318e65e4293204930583512ee160d6079c0929"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体 antigravity.assessment 与本次验证主体 copilot@host 不同，符合总纲第 5 节高风险前置的独立复审要求（本评估工单为 MODERATE，评审要求已满足）。",
+    "范围合规：ACI-0133 为只读评估，未合并/cherry-pick/推送 salvage 候选、未改生产代码或迁移；salvage/* 与 origin 远程备份完好（git 只读核对）。",
+    "候选事实：独立复核 base=38b2097、salvage tip=76aa092、50 个变更文件；核心新增资产 domain/patient-confirmation.ts、ports/patient-confirmation-gate.ts、ports/patient-confirmation-audit-repository.ts、database/patient-confirmation-audit-repository.ts、adapters/construction/in-memory-patient-confirmation-gate.ts、synthetic-clinical-gateway.ts（及各测试）均存在。",
+    "迁移 0008 裁定：候选携带 migrations/0007_create_patient_confirmation_audit_event.sql，与主线既有 0007_create_authentication_audit_event.sql（ACI-0107c）序号冲突；按 AGENTS.md 不可改写共享迁移规则，重排为 0008 的裁定成立。注意 salvage 基于旧基线，缺主线 0004/0005，移植时须以主线迁移集为准递增到 0008。",
+    "ADR-007 裁定：候选携带 docs/adr/ADR-0001-server-side-patient-confirmation-receipt.md，与主线 ADR-001..006 冲突；重命名为 ADR-007 并登记 ADR-INDEX 的裁定成立。",
+    "完整性链：工单声明的 task_request_ref(d689dae0)、agent_output_ref(59e3da8b) 与实际文件 SHA256 逐一吻合，未见篡改或断链。",
+    "安全差距：认同 7 项关键负向测试清单（跨租户/跨主体/跨患者回执冒用、回执超时 409、跨接诊重放 409、缺回执直接接诊 400、接诊绑定审计写入失败 fail-closed）为合入前必须补齐项；内存门禁仅限建设演练。"
+  ],
+  "unverified_items": [
+    "本次为静态治理 + git 只读复核，未执行 pnpm test / 迁移隔离运行 / E2E；候选代码的运行时行为未验证（属后续 ACI-0112 实现工单范围）。",
+    "候选还夹带 patient-confirmation 之外的旧基线漂移改动（ai-draft、deepseek、identity-domain、encounter-note 等），进一步佐证'禁止整分支 merge、仅受控部分吸收'的裁定；这些漂移项的逐行差异未在本评估内展开。",
+    "部分吸收进入交付主线属 HIGH 风险，须另立实现工单 ACI-0112、经项目所有者人工门禁批准，并由与实现者不同的 AI 独立复审；本报告不构成合入授权。",
+    "报告 evidence_ref 中 git tree 引用的 integrity_sha256 复用 agent-output 文件摘要作为可核对锚点，非 git 对象哈希。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0133.json",
+      "integrity_sha256": "59e3da8bace5cc35383854b36b3f8b46bd97e8596d2fa51586987d58d2bda548"
+    },
+    {
+      "uri": "repo://.agents/work-items/ACI-0133.json",
+      "integrity_sha256": "ec2952ad88d6aea5834879d5e54c4fb9f81a95e91a8727a11d44344bbc26db18"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0133.json",
+      "integrity_sha256": "d689dae0aefd4faa4d1afd9c0cf5134df6bc6e943ae77bfd135727beae08d30d"
+    },
+    {
+      "uri": "repo://.agents/work-items/handoffs/ACI-0133.md",
+      "integrity_sha256": "5cbd6e2c92b6db6090b4bbd7449c2c6a43135cf59c4638debed1b66d4fed3656"
+    },
+    {
+      "uri": "repo://services/integration/migrations/0007_create_authentication_audit_event.sql",
+      "integrity_sha256": "0d46026bf79146fd9f30d42c65d843c93b045a0ef597d16ea9b6363002e0b263"
+    }
+  ],
+  "integrity_sha256": "5f8c7de328c040e66bbc1e6f310916535ea27a2c83e105ccdaaba6be02283a51"
+}

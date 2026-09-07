@@ -16,6 +16,12 @@ export interface EncounterSummary {
   startedAt: string;
 }
 
+export interface PatientConfirmationReceipt {
+  id: string;
+  patientId: string;
+  expiresAt: string;
+}
+
 export interface PatientSafetyProfile {
   id: string;
   displayName: string;
@@ -286,6 +292,19 @@ export async function getWorkspaceCapabilityScope(): Promise<WorkspaceCapability
   return response.data.capabilityScope;
 }
 
+export async function confirmPatient(
+  patientId: string,
+  idempotencyKey: string,
+): Promise<PatientConfirmationReceipt> {
+  const response = await apiRequest<{
+    data: { confirmation: PatientConfirmationReceipt };
+  }>(`/v1/patients/${encodeURIComponent(patientId)}/confirm`, {
+    method: "POST",
+    headers: { "Idempotency-Key": idempotencyKey },
+  });
+  return response.data.confirmation;
+}
+
 export async function registerPatient(
   input: PatientRegistrationInput,
   idempotencyKey: string,
@@ -426,6 +445,7 @@ export async function applyAiDraftToNoteDraft(
 
 export async function startEncounter(
   patientId: string,
+  confirmationId: string,
   idempotencyKey: string,
 ): Promise<EncounterSummary> {
   const response = await apiRequest<{
@@ -436,7 +456,7 @@ export async function startEncounter(
       "Content-Type": "application/json",
       "Idempotency-Key": idempotencyKey,
     },
-    body: JSON.stringify({ patientId }),
+    body: JSON.stringify({ patientId, confirmationId }),
   });
   return response.data.encounter;
 }

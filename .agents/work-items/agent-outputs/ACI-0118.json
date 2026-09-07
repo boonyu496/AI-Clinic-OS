@@ -1,0 +1,201 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "1247c0c0-f526-441f-92e4-566cc8d6681f",
+  "work_item_id": "ACI-0118",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "integration",
+  "consumer": ["verification-release", "clinical-safety"],
+  "correlation_id": "1f9f8931-acc6-48e3-8282-716311b5aa38",
+  "causation_id": "350a1963-f1d6-42e3-8bc8-d8e82fb69f82",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0118-owner-controlled-implementation-authorization.json",
+        "integrity_sha256": "664e3c58812372b49daa7fe5f2a75ac0376fcebd4b527c1854d568d26a96d238",
+        "classification": "NO_PATIENT_DATA",
+        "note": "仅批准 Provider 无关 seam 与 fake 的受控实现；真实 Provider 与运行时 ASR 保持锁闭。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "b6d6d446220a6a3d24448cd4ac7b4798b62662d53ec7ee3e65ee67466630e95b"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0118.implementation-authorized.json",
+      "integrity_sha256": "f93433e324176e96c2ca4053299f1fe2b9bee2ceda6efbc820585ec94c2fe354",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0118-asr-provider-data-processing.json",
+      "integrity_sha256": "c8c8a1ceda28badf1c3d054f799b73525c0503a50f1405e3084cc021ec47fd1e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/codex/aci-0118-batch-transcription@65f707a89388a2a7befee52eb69dc8322e484236",
+      "integrity_sha256": "26dc67934f455c78eaa451732a0d6c089f473a22c703b22f54157d59342805ec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "候选 exact commit；哈希为 commit ID 字符串的 SHA256。"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0118-self-validation.md",
+      "integrity_sha256": "2133a4bb206cef4959e509496395df4cd6fea15349129e0e7ac3565802b408e1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者自验，不是独立复核。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0118-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "batch_transcription_contract_tests",
+          "runtime_lock_and_failure_tests",
+          "timestamp_confidence_validation_tests",
+          "independent_validation_report"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0118-RUNTIME-ASR",
+        "when": "BEFORE_RELEASE",
+        "approver_role": "CLINICAL_PRIVACY_SECURITY_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "approved_provider_or_local_processing_decision",
+          "data_processing_location_and_agreement",
+          "provider_adapter_integration_evidence",
+          "privacy_and_deletion_review"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0118 由 codex@host 在隔离分支提交 exact commit 65f707a。候选提供单方法批量转写 port、集中输入/输出校验与稳定错误映射、默认 runtime-locked adapter 和 SYNTHETIC_TEST_ONLY fake；不含真实 Provider、网络调用、运行时装配、音频字节或患者数据。实施者自验通过，依赖审计仍被既有 fast-uri 公告阻断，等待非 codex@host 独立复核。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "git://local/codex/aci-0118-batch-transcription@65f707a89388a2a7befee52eb69dc8322e484236/services/integration/src/ports/asr-batch-transcription-provider.ts",
+      "integrity_sha256": "1ae3a20177e8e3949f8aa93b3e077747f11bd143e1a31431af9b7a8a345a67dc",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Provider 无关单方法 port、输入输出和稳定错误。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/codex/aci-0118-batch-transcription@65f707a89388a2a7befee52eb69dc8322e484236/services/integration/src/adapters/asr/validated-asr-batch-transcription-provider.ts",
+      "integrity_sha256": "dfa94bd6c8d447ab79c91425625b4686cb1f8b78d18b76f8e32e4e1a883f37b7",
+      "classification": "NO_PATIENT_DATA",
+      "note": "集中校验 scope、对象引用、时间戳、置信度、uncertainty 与错误脱敏。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/codex/aci-0118-batch-transcription@65f707a89388a2a7befee52eb69dc8322e484236/services/integration/src/adapters/asr/runtime-locked-asr-batch-transcription-provider.ts",
+      "integrity_sha256": "841bdf05a6cff49adccf429c548920335c0c298e03a5200f5513f069d7d4df7d",
+      "classification": "NO_PATIENT_DATA",
+      "note": "默认 fail-closed adapter，不发起网络调用。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/codex/aci-0118-batch-transcription@65f707a89388a2a7befee52eb69dc8322e484236/services/integration/src/adapters/asr/synthetic-fake-asr-batch-transcription-provider.ts",
+      "integrity_sha256": "b89cc8bf5c31dc858097b137d3b6e5d9c8e5da4bde1a99e47013e9452dbf5532",
+      "classification": "NO_PATIENT_DATA",
+      "note": "SYNTHETIC_TEST_ONLY 合成契约 adapter。"
+    },
+    {
+      "kind": "test",
+      "uri": "git://local/codex/aci-0118-batch-transcription@65f707a89388a2a7befee52eb69dc8322e484236/services/integration/src/adapters/asr/asr-batch-transcription-provider.test.ts",
+      "integrity_sha256": "a3d2fbc0b66000f13f365be91e1cb28fd93761eeb338dbe89e41d1256eda1b94",
+      "classification": "NO_PATIENT_DATA",
+      "note": "18 项 seam、校验、错误与 runtime lock 回归。"
+    },
+    {
+      "kind": "contract",
+      "uri": "git://local/codex/aci-0118-batch-transcription@65f707a89388a2a7befee52eb69dc8322e484236/docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "df89a69ad19aa6de74e8267cdd20679f8328dc904ec84e220d31a64f71ca1a6d",
+      "classification": "NO_PATIENT_DATA",
+      "note": "批量转写 seam、结果、错误与运行时锁闭契约。"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0118-self-validation.md",
+      "integrity_sha256": "2133a4bb206cef4959e509496395df4cd6fea15349129e0e7ac3565802b408e1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "自验命令、结果、未验证项与安全边界。"
+    }
+  ],
+  "contracts_produced": [
+    "Single-method AsrBatchTranscriptionProvider seam",
+    "Validated timestamps, confidence, uncertainty, scope and opaque storage reference",
+    "Stable ASR_UNAVAILABLE|ASR_TIMEOUT|ASR_INVALID_RESPONSE|ASR_REJECTED failures",
+    "Runtime-locked default and SYNTHETIC_TEST_ONLY fake adapters"
+  ],
+  "risk_and_fallback": "真实 Provider、本地方案、数据处理地点/协议、模型用途、保留删除、费用、真实音频、IAM/OIDC、对象存储/KMS、Provider integration、E2E 与生产均未验证；fast-uri 公告仍开放。默认 adapter 始终 ASR_UNAVAILABLE 且不网络调用，调用方保持 MANUAL_WORKFLOW。若独立复核失败，保留交付基线 ddba971，不合入候选。",
+  "handoff": {
+    "next_agents": ["verification-release", "clinical-safety"],
+    "acceptance_conditions": [
+      "由非 codex@host 主体在 exact commit 65f707a89388a2a7befee52eb69dc8322e484236 上逐文件复核",
+      "独立复跑定向测试、全仓 typecheck、lint、format、test、build、敏感扫描与 git diff check",
+      "核验 runtime-locked adapter 无网络调用且稳定要求 MANUAL_WORKFLOW",
+      "核验时间戳、置信度、uncertainty、scope、对象引用和未知错误脱敏负向场景",
+      "核验没有真实 Provider SDK、配置、路由、迁移、音频字节或患者数据处理",
+      "签发独立 ValidationReport 后方可提请项目所有者最终人工审批"
+    ],
+    "blocked_by": [
+      "等待非 codex@host 独立复核 exact candidate SHA",
+      "运行时 ASR 等待 D-03 与真实 Provider 集成/隐私证据"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": true,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0118-owner-controlled-implementation-authorization.json",
+        "integrity_sha256": "664e3c58812372b49daa7fe5f2a75ac0376fcebd4b527c1854d568d26a96d238",
+        "classification": "NO_PATIENT_DATA",
+        "note": "受控实现获批；真实 Provider 与运行时 ASR 未获批。"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/codex@host",
+      "integrity_sha256": "26dc67934f455c78eaa451732a0d6c089f473a22c703b22f54157d59342805ec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0118 实施者 codex@host。"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/reviewer.independent",
+      "integrity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "classification": "NO_PATIENT_DATA",
+      "note": "独立复核主体待指定，必须不是 codex@host。"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/project_owner@ai-clinic-os",
+      "integrity_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "classification": "NO_PATIENT_DATA",
+      "note": "项目所有者人工审批主体。"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "9aa57304bbd87f9f9f3e43e3230727f9a38b6ab1760c196d9ed1815c82c6aaaa"
+}

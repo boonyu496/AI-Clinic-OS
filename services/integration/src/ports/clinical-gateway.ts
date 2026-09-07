@@ -13,6 +13,10 @@ export interface ClinicalGateway {
     context: RequestContext,
     criteria: PatientSearchCriteria,
   ): Promise<PatientCandidate[]>;
+  getPatientCandidate(
+    context: RequestContext,
+    patientId: string,
+  ): Promise<PatientCandidate>;
   registerPatient(
     context: RequestContext,
     input: MinimalPatientInput,

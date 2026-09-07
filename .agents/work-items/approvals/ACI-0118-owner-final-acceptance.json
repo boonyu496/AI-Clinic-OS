@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0118",
+  "scope": "ACI-0118 Provider-neutral batch transcription seam independent review VR-011801 PASS 后的项目所有者最终人工验收（exact commit 65f707a89388a2a7befee52eb69dc8322e484236）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-07T08:29:07+08:00",
+  "authorization_source": "direct owner instruction in the current Codex conversation",
+  "owner_instruction_summary": "授权 ACI-0118 最终验收并本地 ff-only 合入",
+  "recording_clerk": "codex@host",
+  "recording_clerk_note": "codex@host 是候选实施主体，本文件仅忠实记录项目所有者的明确书面验收决定；验收权属于 project_owner@ai-clinic-os，实施者未对自己的候选作独立复核或自行批准。",
+  "candidate_base_commit": "ddba97197a8b4e0bd994be866b05cc79148c62eb",
+  "candidate_commit": "65f707a89388a2a7befee52eb69dc8322e484236",
+  "candidate_tree": "0470d72f554cb5360c11e8d412725a1151785096",
+  "candidate_worktree": "C:/Temp/aci0118-batch-transcription",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-011801",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0118-independent-review.json",
+      "integrity_sha256": "2a36210fb4c1feb102a667112e93ad7907e62157a9914d01437b49c3966d0064",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "cursor@host 对 codex@host 提交的 exact commit 65f707a 签发 VR-011801 PASS。实施 codex@host、复核 cursor@host、审批 project_owner@ai-clinic-os 三主体分离成立。",
+    "functional_evidence": "Provider-neutral transcribeBatch port、集中输入输出校验、稳定错误脱敏、runtime-locked adapter 与 SYNTHETIC_TEST_ONLY fake 已覆盖 18 项定向契约测试；独立复核报告记录 typecheck、ESLint、Prettier、Integration 361 passed / 2 skipped、Doctor Web 19 passed 与 build PASS。",
+    "evidence_level": "仅接受 TESTED / independent ValidationReport PASS；不提升为 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。",
+    "repository_state": "候选位于隔离分支 codex/aci-0118-batch-transcription@65f707a；本指令同时授权本地 ff-only 合入 delivery/dlv00-clean-baseline，不授权 push origin、关闭 PR、部署或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "授权 ACI-0118 最终验收并本地 ff-only 合入",
+  "boundaries": [
+    "Medplum/FHIR 继续作为正式临床事实唯一源；本候选不处理真实音频或患者数据，不形成第二套病历",
+    "D-03 尚未批准，真实 Provider、网络调用与运行时 ASR 保持 GATE-ACI0118-RUNTIME-ASR 锁闭",
+    "真实 IAM/OIDC、对象存储/KMS、浏览器麦克风 E2E、Provider integration 与部署未验证",
+    "既有 fast-uri 依赖公告仍须独立工单处理，不混入本验收",
+    "本验收不构成 git push origin、PR 关闭、部署、上线或生产临床使用授权"
+  ],
+  "integrity_sha256": "f2cb8311a41e47683f5327bdf824d31e012d45ab125a94991ffd7c876cbb72be"
+}

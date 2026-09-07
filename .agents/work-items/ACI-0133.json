@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0133",
   "title": "ACI-0133 评估 salvage/dec01-pc01 patient-confirmation 候选并入主线的路径（只读评估）",
   "construction_phase": "INTEGRATION",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "DONE",
   "risk_level": "MODERATE",
   "scope": {
     "scope_type": "PROJECT",
@@ -39,13 +39,21 @@
     "全过程只读：未改动 salvage 分支、未合并/推送候选、未改生产代码或迁移"
   ],
   "safe_default": "READ_ONLY",
-  "implementation_principal": "next-onduty-ai.assessment",
-  "validation_principal": "other-ai.independent-review",
+  "implementation_principal": "antigravity.assessment",
+  "validation_principal": "copilot@host",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0133.json",
     "integrity_sha256": "d689dae0aefd4faa4d1afd9c0cf5134df6bc6e943ae77bfd135727beae08d30d"
   },
   "dependencies": ["ACI-0107"],
   "notes": "语义上对应队列保留槽 ACI-0112；本项为独立评估工单，避免占用实现槽。合入实现将是后续 HIGH 风险工单，须所有者人工门禁 + 其他 AI 独立复审、实施者≠验证者。回退依据：salvage/* 分支、backup/gov-4d1a134、archive/* 标签、origin 远程。",
-  "integrity_sha256": "1b2f6193878001c7f75e671f09a5ffc9eed6280fa45c7d1271d9cff1f32df323"
+  "integrity_sha256": "06d6e9e91961f8534a889764274a2f2b9de4aac7e565949c2f3d7c84aaaba1a9",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0133.json",
+    "integrity_sha256": "59e3da8bace5cc35383854b36b3f8b46bd97e8596d2fa51586987d58d2bda548"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0133-independent-review.json",
+    "integrity_sha256": "cc28685233397710eccf0506de4ad7091776e0929ce7b6f823f3717e2ae11bad"
+  }
 }

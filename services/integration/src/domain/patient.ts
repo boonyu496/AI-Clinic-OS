@@ -39,11 +39,18 @@ export const minimalPatientSchema = z.object({
   patientNumber: optionalText(64),
 });
 
+export const patientIdSchema = z
+  .string()
+  .trim()
+  .regex(/^[A-Za-z0-9.-]{1,64}$/);
+
+export const patientConfirmationParamsSchema = z.object({
+  patientId: patientIdSchema,
+});
+
 export const startEncounterSchema = z.object({
-  patientId: z
-    .string()
-    .trim()
-    .regex(/^[A-Za-z0-9.-]{1,64}$/),
+  patientId: patientIdSchema,
+  confirmationId: z.string().uuid(),
 });
 
 export const idempotencyKeySchema = z

@@ -103,6 +103,17 @@ describe("Doctor Web patient slice", () => {
       .mockResolvedValueOnce(
         jsonResponse({
           data: {
+            confirmation: {
+              id: "123e4567-e89b-42d3-a456-426614174000",
+              patientId: "patient-1",
+              expiresAt: "2026-08-13T00:05:00.000Z",
+            },
+          },
+        }),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse({
+          data: {
             encounter: {
               id: "encounter-1",
               patientId: "patient-1",
@@ -153,13 +164,19 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "确认并接诊" }));
 
     expect(await screen.findByText("已进入接诊")).toBeInTheDocument();
-    expect(fetchMock).toHaveBeenCalledTimes(6);
-    const encounterRequest = fetchMock.mock.calls[2];
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(7));
+    const confirmationRequest = fetchMock.mock.calls[2];
+    expect(confirmationRequest?.[0]).toBe("/api/v1/patients/patient-1/confirm");
+    const encounterRequest = fetchMock.mock.calls[3];
     expect(encounterRequest?.[0]).toBe("/api/v1/encounters");
     expect(encounterRequest?.[1]).toMatchObject({
       method: "POST",
       headers: expect.objectContaining({
         "Idempotency-Key": expect.stringMatching(/^encounter-/),
+      }),
+      body: JSON.stringify({
+        patientId: "patient-1",
+        confirmationId: "123e4567-e89b-42d3-a456-426614174000",
       }),
     });
   });
@@ -183,6 +200,17 @@ describe("Doctor Web patient slice", () => {
               maskedPhone: "139****1234",
               matchedBy: [],
               requiresHumanConfirmation: true,
+            },
+          },
+        }),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse({
+          data: {
+            confirmation: {
+              id: "123e4567-e89b-42d3-a456-426614174001",
+              patientId: "patient-new",
+              expiresAt: "2026-08-13T00:05:00.000Z",
             },
           },
         }),
@@ -239,7 +267,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "创建新患者并接诊" }));
 
     expect(await screen.findByText("已进入接诊")).toBeInTheDocument();
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(7));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(8));
     const patientRequest = fetchMock.mock.calls[2];
     expect(patientRequest?.[0]).toBe("/api/v1/patients");
     expect(patientRequest?.[1]).toMatchObject({
@@ -249,6 +277,9 @@ describe("Doctor Web patient slice", () => {
       }),
       body: JSON.stringify({ name: "李四", phone: "13900001234" }),
     });
+    expect(fetchMock.mock.calls[3]?.[0]).toBe(
+      "/api/v1/patients/patient-new/confirm",
+    );
   });
 
   it("renders the confirmed workspace safety information, scoped history, and only supported task states", async () => {
@@ -485,6 +516,17 @@ describe("Doctor Web patient slice", () => {
       .mockResolvedValueOnce(
         jsonResponse({
           data: {
+            confirmation: {
+              id: "123e4567-e89b-42d3-a456-426614174002",
+              patientId: "patient-1",
+              expiresAt: "2026-08-13T00:05:00.000Z",
+            },
+          },
+        }),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse({
+          data: {
             encounter: {
               id: "encounter-1",
               patientId: "patient-1",
@@ -569,7 +611,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "保存病历草稿" }));
 
     expect(await screen.findByText(/当前草稿版本：1/)).toBeInTheDocument();
-    const noteRequest = fetchMock.mock.calls[6];
+    const noteRequest = fetchMock.mock.calls[7];
     expect(noteRequest?.[0]).toBe("/api/v1/encounters/encounter-1/note-draft");
     expect(noteRequest?.[1]).toMatchObject({
       method: "PUT",
@@ -584,7 +626,7 @@ describe("Doctor Web patient slice", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "保存病历草稿" }));
     expect(await screen.findByText(/当前草稿版本：2/)).toBeInTheDocument();
-    const updateRequest = fetchMock.mock.calls[7];
+    const updateRequest = fetchMock.mock.calls[8];
     expect(updateRequest?.[1]).toMatchObject({
       body: JSON.stringify({ subjective: "咳嗽明显好转", expectedVersion: 1 }),
     });

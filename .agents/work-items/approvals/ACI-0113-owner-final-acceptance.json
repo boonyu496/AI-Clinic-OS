@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0113",
+  "scope": "ACI-0113 Quick Visit 无 Appointment 强制创建 Encounter、患者确认绑定、读取授权与访问审计、Medplum not-found 映射的最终人工验收闭环",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-05T18:06:00+08:00",
+  "authorization_source": "direct owner instruction in the current Codex task",
+  "owner_instruction_summary": "完成 ACI-0113 的人工验收，已批准。",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-011303",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0113-independent-review-r3.json",
+      "integrity_sha256": "4309b423aa0ccc78d37e178bf59202789dfe27e283d00e97dc93d24a19b7d67e",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "第四次独立复验 VR-0113-R3 PASS，职责分离成立，AgentOutput/WorkItem Prettier、自哈希、25/25 受控引用、13/13 业务工件哈希与治理门禁通过。",
+    "functional_evidence": "相同业务工件字节已在隔离快照通过 39 项定向测试、含独立探针的 208 项 Integration、16 项 Doctor Web、typecheck、ESLint 与 build；第四次复验未虚构为重新执行。",
+    "repository_local_gates": "check-governance、check-work-items、check-handoffs 与 git diff --check 已通过。",
+    "remote_ci_and_branch_protection": "未观察到远程必需 CI 或分支保护执行证据；本批准不声明已合并、已部署或生产就绪。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "完成 ACI-0113 的人工验收  已批准",
+  "boundaries": [
+    "Medplum/FHIR 继续作为 Patient 与 Encounter 的唯一临床事实源",
+    "Quick Visit 不强制 Appointment，但必须先通过患者人工确认回执绑定与绑定审计失败关闭",
+    "GET EncounterSummary 必须通过服务端 ENCOUNTER_READ 授权并在返回数据前完成 ENCOUNTER_SUMMARY_VIEWED 审计；审计不可用时返回 503",
+    "底层 Medplum not-found 映射为 404 ENCOUNTER_NOT_FOUND，其他平台错误保留稳定 502/503 语义",
+    "真实 Medplum/OIDC/PostgreSQL 与浏览器 E2E 尚未验证，ACCEPTED 仅表示当前受控建设候选获项目所有者接受",
+    "不得把本批准解释为自动合并、部署、上线或生产临床使用授权"
+  ],
+  "integrity_sha256": "e73d41168b6336c676aef51e429241823d780b2b89892828b4978a0d3d98ad37"
+}

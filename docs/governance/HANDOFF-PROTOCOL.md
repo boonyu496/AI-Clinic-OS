@@ -4,7 +4,7 @@ AI Clinic OS 使用三层交接：根目录 `AI-ONDUTY.md` 记录“当前唯一
 
 ## 执行 AI 身份（MUST）
 
-由于多个 AI 工具轮流开发，每条交接记录（`AI-HANDOFF.md` 条目与 Task 交接更新）MUST 在开头标注执行者的统一身份 `工具@主机`（`copilot@host`、`codex@host`、`codex@vm`、`antigravity@host`），以便识别改动来源与责任主体。
+由于多个 AI 工具轮流开发，每条交接记录（`AI-HANDOFF.md` 条目与 Task 交接更新）MUST 在开头标注执行者的统一身份 `工具@主机`（`copilot@host`、`codex@host`、`codex@vm`、`antigravity@host`、`cline@host`、`cursor@host`），以便识别改动来源与责任主体。
 
 ## 更新时机
 

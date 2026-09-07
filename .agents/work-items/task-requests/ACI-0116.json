@@ -1,0 +1,148 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "6d8f1a20-3c4b-41e5-9a77-0c1d2e3f4116",
+  "work_item_id": "ACI-0116",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "integration",
+  "correlation_id": "9e7b2c31-4d5e-42f6-8b88-1a2b3c4d5116",
+  "causation_id": "1a2b3c4d-5e6f-43a7-9c99-2b3c4d5e6116",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0116-before-implementation.json",
+        "integrity_sha256": "e7b344c22600cbb9044445a39a0a37c7097429a1dc671e090fcb1e31defc0e86",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "c3f8b1e0a9d2467c5e1f0a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/approvals/ACI-0116-owner-execution-authorization.json",
+      "integrity_sha256": "c841462dc63903d1c3485c3d32188fada430f1bb791fdb55f22d9a326bd07ce0",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0116-before-implementation.json",
+      "integrity_sha256": "e7b344c22600cbb9044445a39a0a37c7097429a1dc671e090fcb1e31defc0e86",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/approvals/ACI-0115-owner-final-acceptance.json",
+      "integrity_sha256": "59f37f9daf78078ef7b5ba944a4ce6d3696fabf8291ea1c562bbe6a371c00329",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0139-platform-integration-environment.json",
+      "integrity_sha256": "9dfc7c5669c7bbab23c910fdee12d132a76f6361c28c6f12d3185f00fc67876b",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0116-IMPLEMENTATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_OR_REJECT",
+        "evidence_kinds": ["contract", "test", "audit"]
+      },
+      {
+        "gate_id": "GATE-ACI0116-INDEPENDENT-REVIEW",
+        "when": "AFTER_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "rbac_qualification_tests",
+          "append_only_audit_tests",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "在 CLIN-01 内实现 Encounter 绑定的只读临床历史视图：从当前受信 Encounter 推导 Patient，经独立 CLINICAL_HISTORY_READ（同范围 DOCTOR + PHYSICIAN）读取 AllergyIntolerance、Condition 与 ADR-008 闭集终态 Observation 的已确认事实，写入最小 CLINICAL_HISTORY_VIEWED 审计且失败关闭；Doctor Web 工作台展示可区分的确认事实卡；并在 ACI-0139 合成 Medplum 实验室补充 contract/integration 测试。",
+  "non_goals": [
+    "不修改共享工作树未提交资产，不覆盖停车分支脏文件",
+    "不建立 clinical history 数据库、FHIR 镜像或第二套患者记录",
+    "不返回 AI 摘要、RAG、embedding、MedicationRequest、正式文书或处方/发药/收费",
+    "不把空集合解释为无已知过敏或无疾病，不自行发明 UNKNOWN",
+    "不引入患者端、跨诊所共享、批量导出或生产连接",
+    "不绕过三主体分离与独立复审"
+  ],
+  "allowed_paths": [
+    "services/integration/src/**",
+    "services/integration/migrations/**",
+    "apps/doctor-web/src/**",
+    "docs/**",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止把空集合、未询问或读取失败解释为无已知过敏(NKA)或无疾病",
+    "禁止护士、管理员或 AI 通过 CLINICAL_HISTORY_READ 读取临床历史",
+    "禁止在所需审计写入失败后返回任何临床历史数据",
+    "禁止在 Integration 持久化临床正文、过敏物质、生命体征数值或 FHIR 原文",
+    "禁止新增临床写入、确认、补正、处方或发药路径",
+    "禁止实施者对自己的代码候选做最终验收",
+    "禁止直接在共享工作树进行破坏性覆盖操作"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/approvals/ACI-0116-owner-execution-authorization.json",
+      "integrity_sha256": "c841462dc63903d1c3485c3d32188fada430f1bb791fdb55f22d9a326bd07ce0",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/approvals/ACI-0115-owner-final-acceptance.json",
+      "integrity_sha256": "59f37f9daf78078ef7b5ba944a4ce6d3696fabf8291ea1c562bbe6a371c00329",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "独立授权动作 CLINICAL_HISTORY_READ（仅同范围 DOCTOR + PHYSICIAN）",
+    "GET /v1/encounters/:encounterId/clinical-history 只读聚合端点，Patient 由当前 Encounter 推导",
+    "Confirmed-fact 映射：AllergyIntolerance、Condition、ADR-008 白名单终态 Observation；可用性语义 CONFIRMED_FACT / NO_CONFIRMED_RECORD / NOT_AVAILABLE / PARTIAL_DATA",
+    "CLINICAL_HISTORY_VIEWED 最小 append-only 审计，失败关闭 503",
+    "Doctor Web 工作台确认临床事实卡，与就诊时间线区分，不含写入或 AI",
+    "合成 Medplum contract/integration 测试覆盖跨范围、资格不足、空集合非 NKA、审计失败关闭",
+    "文档同步 docs/05、docs/09、docs/10、docs/16"
+  ],
+  "acceptance_criteria": [
+    "读取必须绑定当前受信 Encounter 推导的 Patient；跨租户/跨诊所/跨患者统一 404，不泄露存在性",
+    "仅 DOCTOR + PHYSICIAN + membership 可通过 CLINICAL_HISTORY_READ；护士与管理员默认拒绝",
+    "空过敏史不得显示为无已知过敏；空 Condition 不得显示为无疾病；读取失败标记 NOT_AVAILABLE",
+    "审计失败必须 503 且不返回临床数据；普通日志不得含临床正文或患者身份",
+    "Medplum/FHIR 仍为唯一临床事实源；Integration 只保存最小化审计引用哈希",
+    "Doctor Web 展示确认事实卡，状态不以颜色为唯一通道",
+    "全量自动化测试、typecheck、lint、Prettier、build 与治理三检通过",
+    "由非 cursor@host 的独立主体出具 ValidationReport；实施者不得最终验收"
+  ],
+  "fallback": "临床平台、身份或审计不可用时失败关闭，不返回历史数据，保留手工病历与既有生命体征/过敏读写路径；不确定结果不得猜测为无过敏或无疾病。",
+  "integrity_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+}

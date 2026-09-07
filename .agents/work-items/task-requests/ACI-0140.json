@@ -1,0 +1,135 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "01400000-0000-4000-8000-000000000001",
+  "work_item_id": "ACI-0140",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "01400000-0000-4000-8000-000000000002",
+  "causation_id": "01400000-0000-4000-8000-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/approvals/ACI-0140-owner-execution-authorization.json",
+        "integrity_sha256": "92e62baddec5680913d47e3cf190e505aac0d766164f70294a984cb78f32efbc",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者已授权按既定下一步修复真实 Medplum versionId 契约缺口；实施者不得自验收。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0140000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "validation_report",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0139-independent-review.json",
+      "integrity_sha256": "99b7a8f96c6b35dbb735905b82f7bc1967674b5a5013c782ea9b9bde084a87ec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "VR-013901 记录真实 Medplum meta.versionId 与纯数字 verify version schema 不兼容。"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/approvals/ACI-0140-owner-execution-authorization.json",
+      "integrity_sha256": "92e62baddec5680913d47e3cf190e505aac0d766164f70294a984cb78f32efbc",
+      "classification": "NO_PATIENT_DATA",
+      "note": "本工单实施授权与边界。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0140-OWNER-EXECUTION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_OR_REJECT",
+        "evidence_kinds": ["contract", "test", "clinical_safety"]
+      },
+      {
+        "gate_id": "GATE-ACI0140-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_REVIEWER",
+        "decision": "PASS_FAIL_OR_CHANGES_REQUESTED",
+        "evidence_kinds": ["test", "contract", "validation_report"]
+      }
+    ]
+  },
+  "objective": "通过公开 allergy verify 请求契约接受真实 Medplum/FHIR R4 的不透明 meta.versionId，并把同一原值用于当前版本比较和 If-Match；保持权限、tenant/clinic/patient scope、幂等、审计失败关闭与临床状态机不变。",
+  "non_goals": [
+    "不修改 AllergyIntolerance 确认/refute/NKA 的 PHYSICIAN-only 权限或业务状态语义",
+    "不引入数值版本运算、last-write-wins、自动重试或版本规范化",
+    "不修改 OIDC、浏览器页面、fast-uri、迁移、部署或远程分支",
+    "不使用真实患者数据或生产凭据"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/clinical-records.ts",
+    "services/integration/src/domain/clinical-records.test.ts",
+    "services/integration/src/routes/clinical-records.test.ts",
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts",
+    "services/integration/src/testing/live/clinical-records.live.test.ts",
+    "docs/03-FHIR-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止接受空 version、控制字符、引号、反斜杠或超过 64 字符的 version token",
+    "禁止对 versionId 做 parseInt、Number 或大小比较",
+    "禁止跳过当前资源 version 等值比较或下游 If-Match",
+    "禁止弱化角色资格、scope、审计、幂等、冲突或错误映射测试",
+    "禁止实施者 codex@host 对自己的候选签发最终 PASS 或 ACCEPTED"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA",
+      "note": "临床事实归属、权限、审计失败关闭、测试和交付真实性规则。"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md",
+      "integrity_sha256": "252478714aa7f00694f6001a3c2d6569b027a2a40fb6d1bb626feadcdf6254e5",
+      "classification": "NO_PATIENT_DATA",
+      "note": "AllergyIntolerance version-aware write、权限和审计基线。"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "485a0f7cceea1583da06a5f5482b1a6dd9e9e68e16415fda606018434229054c",
+      "classification": "NO_PATIENT_DATA",
+      "note": "公开 verify API 与 409 冲突语义。"
+    }
+  ],
+  "expected_outputs": [
+    "一个能在修复前稳定失败、修复后通过的公开契约回归测试，覆盖非数字 opaque versionId",
+    "version token 与 If-Match 弱 ETag 使用同一受控字符集和长度边界",
+    "route/application/gateway 继续逐字传递 versionId，不做数值化或规范化",
+    "非法 token、陈旧 token、权限不足和审计失败关闭行为保持或补充回归证据",
+    "同步更新契约和测试文档，并形成待其他 AI 独立复核的 exact commit"
+  ],
+  "acceptance_criteria": [
+    "真实 Medplum 风格的字母数字/连字符 versionId 可通过 schema 并原样到达网关 If-Match",
+    "空值、空白、控制字符、引号、反斜杠及超过 64 字符的 token 被稳定拒绝",
+    "陈旧版本仍返回 409 CLINICAL_VERSION_CONFLICT，且不允许 last-write-wins",
+    "PHYSICIAN-only、tenant/clinic/patient scope、幂等与审计失败关闭测试保持通过",
+    "定向红绿证据、全量 Integration/Doctor Web、typecheck、lint、build、Prettier 与治理检查通过",
+    "候选 exact commit 由非 codex@host 的其他 AI 独立复核后才可进入 VALIDATED_CANDIDATE/ACCEPTED"
+  ],
+  "fallback": "任何 version token 不满足受控 opaque 格式、当前版本不匹配、权限或审计不可用时一律 STOP_NO_WRITE；返回稳定 validation/conflict/dependency 错误并要求刷新，不自动改写或重试。",
+  "integrity_sha256": "5e69a17a69217264be4ed102b00ccfd7e65576c4ffd2ffc0fb1c8093af3c8567"
+}

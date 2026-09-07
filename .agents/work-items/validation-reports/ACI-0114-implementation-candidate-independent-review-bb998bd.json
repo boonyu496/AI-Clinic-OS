@@ -1,0 +1,139 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-011404",
+  "work_item_id": "ACI-0114",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "clinical_safety_owner@construction",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "antigravity/aci-0114-correction-care-implementation@bb998bd2f8ccfb8e633fb73690222c151f032960 reviewed in isolated git worktree C:/Temp/aci0114-review-bb998bd",
+  "commands": [
+    "git worktree add --detach C:/Temp/aci0114-review-bb998bd bb998bd2f8ccfb8e633fb73690222c151f032960",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm -r --if-present run typecheck",
+    "corepack pnpm -r --if-present run lint",
+    "corepack pnpm -r --if-present run test",
+    "corepack pnpm -r --if-present run build",
+    "npx prettier --check .",
+    "git diff --check 3ddbc00f89c258b2193f14417b25fabb1fff02f5 bb998bd2f8ccfb8e633fb73690222c151f032960",
+    "SHA256 readback of the 16 source files changed in bb998bd",
+    "manual line-by-line review of routes/domain/application/adapter/database/migration against ADR-008 addendum 01"
+  ],
+  "results": [
+    {
+      "command": "git worktree add --detach C:/Temp/aci0114-review-bb998bd bb998bd (ISOLATED_CHECKOUT_OK, HEAD bb998bd2f8ccfb8e633fb73690222c151f032960)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0114-correction-care-implementation@bb998bd2f8ccfb8e633fb73690222c151f032960/services/integration/src/routes/clinical-records.ts",
+        "integrity_sha256": "59773c1a3ced1fa89c968746742e2a708764f496ab71e1fef5c9c64c043e0ecd"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (packages/ui, services/integration, apps/doctor-web all Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0114-correction-care-implementation@bb998bd2f8ccfb8e633fb73690222c151f032960/services/integration/src/application/clinical-record-application-service.ts",
+        "integrity_sha256": "18827c0402908e07614ea7fc670a92f46c9905a02daabd5120bd7aa5f5cd84e0"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run lint (exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0114-correction-care-implementation@bb998bd2f8ccfb8e633fb73690222c151f032960/services/integration/src/domain/clinical-records.ts",
+        "integrity_sha256": "6271dc0afe4733fbc198db06190477c8d651e7e7415cdbf39d2288f463becd8e"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run test (services/integration: 44 files / 258 tests PASS; apps/doctor-web: 1 file / 16 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0114-correction-care-implementation@bb998bd2f8ccfb8e633fb73690222c151f032960/services/integration/src/application/clinical-record-application-service.test.ts",
+        "integrity_sha256": "0177e376b348baf4c63b7bc3f0c548656bcd2a6b54cff959d25b3ca7ed994546"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run build (integration tsc; doctor-web tsc --noEmit && vite build, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0114-correction-care-implementation@bb998bd2f8ccfb8e633fb73690222c151f032960/services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+        "integrity_sha256": "597efd8d92b2eaf1ec79ac62ee9b742a9b2a1b9d8c76582410219632db2e4a81"
+      }
+    },
+    {
+      "command": "git diff --check 3ddbc00 bb998bd (no whitespace or conflict-marker errors, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0114-correction-care-implementation@bb998bd2f8ccfb8e633fb73690222c151f032960/services/integration/migrations/0010_add_care_relationship_and_correction_audit.sql",
+        "integrity_sha256": "5b82980288414ab55e1591ddbae88a6349f4a646f51de432491bdd45d4e0d402"
+      }
+    },
+    {
+      "command": "SHA256 readback of 16 bb998bd source files (16 of 16 MATCH isolated worktree bytes)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0114.json",
+        "integrity_sha256": "01a54097de79e5549edfc638a2904b723398c8e3483322512109e9c65f6e3441"
+      }
+    },
+    {
+      "command": "npx prettier --check . (6 files fail: medplum-clinical-gateway.ts, clinical-record-application-service.test.ts, clinical-write-intent-repository.ts, domain/clinical-records.ts, domain/clinical-records.test.ts, routes/clinical-records.test.ts)",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0114-correction-care-implementation@bb998bd2f8ccfb8e633fb73690222c151f032960/services/integration/src/domain/clinical-records.ts",
+        "integrity_sha256": "6271dc0afe4733fbc198db06190477c8d651e7e7415cdbf39d2288f463becd8e"
+      }
+    },
+    {
+      "command": "manual review: allergy AMEND in medplum-clinical-gateway.correctAllergy overwrites clinicalStatus=active and verificationStatus=unconfirmed, violating ADR-008 addendum 01 section 3.3 (must keep current clinicalStatus/verificationStatus; correction must not perform verification transitions)",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0114-correction-care-implementation@bb998bd2f8ccfb8e633fb73690222c151f032960/docs/adr/ADR-008-ADDENDUM-01-CORRECTION-AND-CARE-RELATIONSHIP.md",
+        "integrity_sha256": "bb62f61da7507a55a715283399c845349fc5f28e17fb1e6852c41d211b8e70d6"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离成立：exact commit bb998bd 实施主体为 antigravity@host；本轮独立复核主体为 cursor@host（项目所有者确认替代原推荐 copilot@host）。二者不同，复核者未参与该候选实施。",
+    "隔离复核环境：独立 git worktree C:/Temp/aci0114-review-bb998bd 裸检出 bb998bd，未修改共享工作树任何临床业务文件。",
+    "Care relationship：GET vital-signs/allergies 与两条更正端点强制 X-Care-Encounter-Id；缺失/格式非法返回 400 VALIDATION_ERROR；assertCareRelationship 要求 in-progress Encounter 且 subject 精确等于路由 Patient，跨患者或不存在返回 404 CLINICAL_RESOURCE_NOT_FOUND，不区分原因。",
+    "生命体征更正：Observation.encounter 必须等于 care Encounter；弱 ETag If-Match: W/\"<versionId>\" 解析；版本不匹配与 Medplum 412 映射 409 CLINICAL_VERSION_CONFLICT；已 entered-in-error 拒绝再次更正为 409 CLINICAL_STATE_CONFLICT；更新走 If-Match 条件写；...current 保留原 performer。",
+    "过敏更正权限：应用服务对护士拦截 confirmed/refuted/NKA，返回 403 CLINICAL_INSUFFICIENT_QUALIFICATION；路由层 ALLERGY_CORRECT 允许 DOCTOR/NURSE，状态感知门禁在应用服务。ENTERED_IN_ERROR 移除 clinicalStatus，符合补充契约 3.3。",
+    "记录者保全（生命体征与 ENTERED_IN_ERROR 过敏）：performer/recorder/recordedDate 由展开原资源保留，reasonText 追加 note。Integration 审计只存 reason_text_hash，不存临床正文。",
+    "Durable Intent -> Medplum -> Outcome：超时与 outcome 审计失败返回 503 CLINICAL_WRITE_OUTCOME_UNKNOWN；读取审计失败 503 且不返回已拉取数据。迁移 0010 仅 ADD COLUMN/INDEX，回滚为注释。",
+    "阻断结论：过敏 AMEND 将 verificationStatus 强制改为 unconfirmed、clinicalStatus 强制改为 active，违反已批准 ADR-008 补充 01 第 3.3 节“保持当前 clinicalStatus 与 verificationStatus 不变、更正端点不得做 verification transition”。缺少对应回归测试。另有 6 个文件未通过 Prettier。"
+  ],
+  "unverified_items": [
+    "未连接真实 Medplum、OIDC 或 PostgreSQL；本轮测试运行于隔离 worktree 的单元/契约替身，不构成 INTEGRATION-VERIFIED。",
+    "未执行浏览器 E2E、远程 CI 或分支保护观测。",
+    "依赖审计中继承的 fast-uri 高危/中危公告未处置，与本次复核分开处理。",
+    "本报告 integrity_sha256 由复核主体按排除 integrity_sha256 字段后 JSON.stringify(obj, null, 2) 的 SHA256 计算，尚待下一位独立主体重算核对。",
+    "共享工作树存在与本候选无关的大量未提交改动；本复核只在隔离 worktree 读取 bb998bd，不得把共享 checkout 当作候选字节。"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "git://local/antigravity/aci-0114-correction-care-implementation@bb998bd2f8ccfb8e633fb73690222c151f032960/services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+      "integrity_sha256": "597efd8d92b2eaf1ec79ac62ee9b742a9b2a1b9d8c76582410219632db2e4a81"
+    },
+    {
+      "uri": "git://local/antigravity/aci-0114-correction-care-implementation@bb998bd2f8ccfb8e633fb73690222c151f032960/docs/adr/ADR-008-ADDENDUM-01-CORRECTION-AND-CARE-RELATIONSHIP.md",
+      "integrity_sha256": "bb62f61da7507a55a715283399c845349fc5f28e17fb1e6852c41d211b8e70d6"
+    },
+    {
+      "uri": "git://local/antigravity/aci-0114-correction-care-implementation@bb998bd2f8ccfb8e633fb73690222c151f032960/services/integration/src/application/clinical-record-application-service.ts",
+      "integrity_sha256": "18827c0402908e07614ea7fc670a92f46c9905a02daabd5120bd7aa5f5cd84e0"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0114-implementation-candidate-independent-review.json",
+      "integrity_sha256": "67bb57b6da1935d9c156998346b41201ec63f844c12725cfb97bb89b59bfbf0f"
+    }
+  ],
+  "integrity_sha256": "039769c0ef56bdb5004b7c2e86f1ae822194ebc4475c8cfade9590e1e4ba2f4f"
+}

@@ -1,0 +1,147 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-011601",
+  "work_item_id": "ACI-0116",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0116-clinical-history@832c5a04083f08ee59ce24c8990213cab35f75f3 reviewed in C:/Temp/aci0116-review-832c5a0 (parent 857e6d6)",
+  "commands": [
+    "git worktree add --detach C:/Temp/aci0116-review-832c5a0 832c5a04083f08ee59ce24c8990213cab35f75f3",
+    "git log -1 / git diff --stat 857e6d602d13a75d39780c0ab1be98b32a1ea5da 832c5a04083f08ee59ce24c8990213cab35f75f3 (22 files, +1345/-6)",
+    "git diff --check 857e6d602d13a75d39780c0ab1be98b32a1ea5da 832c5a04083f08ee59ce24c8990213cab35f75f3",
+    "SHA256 readback of 11 AgentOutput artifacts against isolated 832c5a0 bytes (11 of 11 MATCH)",
+    "line-by-line review of all 22 modified files across domain, application, gateway, routes, UI and documentation",
+    "corepack pnpm -r --if-present run typecheck",
+    "npx eslint .",
+    "corepack pnpm -r --if-present run test",
+    "npx prettier --check .",
+    "corepack pnpm -r --if-present run build",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs"
+  ],
+  "results": [
+    {
+      "command": "git worktree add --detach C:/Temp/aci0116-review-832c5a0 832c5a04083f08ee59ce24c8990213cab35f75f3",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0116-clinical-history@832c5a04083f08ee59ce24c8990213cab35f75f3/services/integration/src/domain/clinical-history.ts",
+        "integrity_sha256": "acc05aefacbd851d3659885f22411b0e37cd44372c24fbaa0b4ccbbf425b0ee6"
+      }
+    },
+    {
+      "command": "SHA256 readback of 11 AgentOutput artifacts vs isolated 832c5a0 bytes (11 of 11 MATCH)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0116.json",
+        "integrity_sha256": "7e3034cfe8231f2ad69c80c4b26b4c795f860a1bf318ebf3ed2e96cc7de561b6"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (packages/ui, services/integration, apps/doctor-web all Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0116-clinical-history@832c5a04083f08ee59ce24c8990213cab35f75f3/services/integration/src/domain/clinical-history.ts",
+        "integrity_sha256": "acc05aefacbd851d3659885f22411b0e37cd44372c24fbaa0b4ccbbf425b0ee6"
+      }
+    },
+    {
+      "command": "npx eslint . (exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0116-clinical-history@832c5a04083f08ee59ce24c8990213cab35f75f3/services/integration/src/routes/clinical-records.ts",
+        "integrity_sha256": "b1ac7aa5a71f5939d8708d82b0a10a3bf33a661209ab4e1ace8c4558807502d4"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run test (integration 45 files / 315 tests PASS, 3 files / 2 tests skipped live; doctor-web 1 file / 16 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0116-clinical-history@832c5a04083f08ee59ce24c8990213cab35f75f3/services/integration/src/routes/clinical-records.test.ts",
+        "integrity_sha256": "84ff3c7283912b607c7a9daef38d603e103e8c40e294249ceb161d1fdfec598d"
+      }
+    },
+    {
+      "command": "npx prettier --check . (All matched files use Prettier code style, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0116-clinical-history@832c5a04083f08ee59ce24c8990213cab35f75f3/docs/05-INTEGRATION-CONTRACT.md",
+        "integrity_sha256": "aeb4355e18693db7207cad29e271a5cf8cacd23a757f7333fcb079bac28d3e6d"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0116-clinical-history@832c5a04083f08ee59ce24c8990213cab35f75f3/apps/doctor-web/src/App.tsx",
+        "integrity_sha256": "68831623b2b9b1dcba5f9c2632fc7c2e28dd080a8bb58cde5f1a45d76bdf58bb"
+      }
+    },
+    {
+      "command": "git diff --check 857e6d6 832c5a0 (no whitespace or conflict-marker errors, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0116-clinical-history@832c5a04083f08ee59ce24c8990213cab35f75f3/services/integration/src/application/clinical-record-application-service.ts",
+        "integrity_sha256": "86571cd7ef73f6d366d72858202f2fafa19fbf51ba278f46a11dfa0ec207e014"
+      }
+    },
+    {
+      "command": "Governance scripts (check-governance.mjs, check-work-items.mjs, check-handoffs.mjs) all PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0116.json",
+        "integrity_sha256": "ff8c5b88415f36f0e2c7e3609c38f29d1b7b5d0ffd9d7379f208ab3e90fe74f2"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：本工作项实施主体为 cursor@host；本轮独立复核主体为 antigravity@host（未参与实施）；审批主体为 project_owner@ai-clinic-os。实施者与复核者均不得自做最终验收。",
+    "事实源唯一性：Medplum/FHIR 为唯一临床事实源。未建立 clinical history 数据库、FHIR 镜像或第二套患者记录。",
+    "Encounter 作用域与推导：GET /v1/encounters/:encounterId/clinical-history 强制由当前活动 Encounter 服务端推导 Patient；跨租户、跨诊所或非活动接诊严格返回 404 CLINICAL_RESOURCE_NOT_FOUND，不泄露记录存在性。",
+    "权限与资质：CLINICAL_HISTORY_READ 严格限制为同范围 DOCTOR + PHYSICIAN；路由层显式校验 physicianRequired=true；护士（NURSE）、诊所管理员（CLINIC_ADMIN）与无医师资质人员全部 403 PERMISSION_DENIED。",
+    "临床安全与空集合语义：空集合返回 NO_CONFIRMED_RECORD，绝不解释为无已知过敏（NKA）或无疾病；仅在显式确认且 active 时才投影为 CONFIRMED_FACT；未确认记录仅标识为 PARTIAL_DATA 且不提升；绝不自行发明 UNKNOWN。",
+    "只读审计失败关闭：CLINICAL_HISTORY_VIEWED 记录 actor、role、tenant、clinic、patient、encounter 与 resourceIds；审计写入失败时立即抛出 503 CLINICAL_AUDIT_UNAVAILABLE，零临床数据泄露。",
+    "前端可访问性：Doctor Web「确认临床事实」卡展示已确认事实与可用性徽章，状态具有文本与语义标识（非仅靠颜色辨识），明确向医生提示空结果不代表无过敏或无疾病。",
+    "文档对齐：docs/03、docs/05、docs/09、docs/10、docs/16 均已完整登记 ACI-0116 只读临床历史契约、权限、审计及测试策略。"
+  ],
+  "unverified_items": [
+    "live Medplum 集成测试因本机环境未挂载 .env.integration-lab 而跳过（测试套件使用 skipIf(!liveIntegrationEnabled()) 保护）。",
+    "Condition 资源目前在 AI Clinic OS 内部尚无第一方写入路径，该段通常呈现为 NO_CONFIRMED_RECORD，不影响读取聚合逻辑。",
+    "未执行浏览器 Doctor Web 端到端（Playwright E2E）自动化。",
+    "corepack pnpm audit --prod --audit-level=high 仍受既有 fast-uri 高危依赖公告阻断，不属于本候选变更。",
+    "本复核报告仅作为独立验证证据，不构成将 832c5a0 合入 delivery/dlv00-clean-baseline、远程 push、部署或生产使用的授权。最终验收须由项目所有者批准。",
+    "本报告 integrity_sha256 由复核主体按排除 integrity_sha256 后 JSON.stringify(obj, null, 2) 的 SHA256 计算。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0116.json",
+      "integrity_sha256": "7e3034cfe8231f2ad69c80c4b26b4c795f860a1bf318ebf3ed2e96cc7de561b6"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0116.json",
+      "integrity_sha256": "ff8c5b88415f36f0e2c7e3609c38f29d1b7b5d0ffd9d7379f208ab3e90fe74f2"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0116-owner-execution-authorization.json",
+      "integrity_sha256": "c841462dc63903d1c3485c3d32188fada430f1bb791fdb55f22d9a326bd07ce0"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0116-before-implementation.json",
+      "integrity_sha256": "e7b344c22600cbb9044445a39a0a37c7097429a1dc671e090fcb1e31defc0e86"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0116-self-validation.md",
+      "integrity_sha256": "8aadf403bd303e66fb1b448183473ab233bcfe09fb363d70a34c7f46e69c7a18"
+    }
+  ],
+  "integrity_sha256": "1fd7505c4aa7520258fd3b9635e4a8e0bc5a39226ab55201c42643448d66b5ca"
+}

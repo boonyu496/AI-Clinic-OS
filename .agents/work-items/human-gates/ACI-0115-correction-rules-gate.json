@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0115-CORRECTION-RULES",
+  "work_item_id": "ACI-0115",
+  "state": "GRANTED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_principal": "copilot@host",
+  "implementation_principal": "antigravity@host",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction approving the implementation plan (ACI-0115 correction rules R1-R6)",
+  "owner_instruction_summary": "批准 ACI-0115 补正与确认规则 R1-R6；授权建立并领取 ACI-0115 工单。",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "confirmed_rules": [
+    "R1 显式确认动作：仅具备 DOCTOR 角色且具备有效 PHYSICIAN 资格的执业医生，可通过显式确认端点将 DRAFT 或 DRAFT_AI_GENERATED 病历转为 CLINICIAN_CONFIRMED；普通保存（PUT /v1/encounters/:id/note-draft）路径一律不得转正；AI 生成草稿确认时必须完整保留原稿快照、证据引用及模型版本元数据。",
+    "R2 补正对象与错误作废：仅 CLINICIAN_CONFIRMED 状态的病历可被补正；草稿阶段修改不产生补正链；对于误录或错配患者的病历，通过显式修订动作标注为 ENTERED_IN_ERROR，严禁物理硬删除。",
+    "R3 追加不改写与前驱版本链：每次补正生成新修订版本并链接前驱版本（predecessor_id / version 链）；原稿与全部历史修订版本在数据库及文件层永久保留、不可覆盖、不可物理删除。",
+    "R4 严格专业资格与范围隔离：仅原签署医生或本诊所内具备 DOCTOR + PHYSICIAN 资格的在岗医生有权发起确认或补正；护士、行政管理员及 AI 代理一律禁止（返回 403 CLINICAL_INSUFFICIENT_QUALIFICATION）；跨租户、跨诊所、跨患者统一返回 404 隐藏记录存在性。",
+    "R5 补正理由必填与审计 Fail-Closed：每次补正必须携带结构化 reasonCode 与具体文本说明；审计记录包含操作者、资格、correlation_id、前后内容哈希及版本位置；审计写入失败时立即 Fail-Closed 阻断流转，并返回 503 报错。",
+    "R6 读取语义与历史展示：病历读取接口必须清晰区分原稿、历史修订链与当前生效版本，禁止将补正历史抹平或伪造成单一当前文本。"
+  ],
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0115-correction-rules-owner-approval.json",
+    "integrity_sha256": "4e4a650555bb212731afef9957bb084d8e7e91c4786bbae16745f403da611594"
+  },
+  "integrity_sha256": "77f7414dd1645c6cbb4da5a25ddbcf50627e5967210c2c412a14abc462b45e6c"
+}

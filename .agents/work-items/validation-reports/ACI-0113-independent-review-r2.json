@@ -1,0 +1,143 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-011302",
+  "work_item_id": "ACI-0113",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@vm",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "delivery/dlv00-clean-baseline@36f439c7e37d36231c7bd655b1fae204b0bb551a plus dirty working tree snapshot copied to C:/Temp/aci0113-r2-review-20260905-1428 at 2026-09-05T14:28:00+08:00",
+  "commands": [
+    "static review of ACI-0113 superseding TaskRequest, AgentOutput, WorkItem, implementation, tests, contracts and prior VR-0113-R1 finding",
+    "Get-FileHash SHA256 readback for TaskRequest, AgentOutput, WorkItem top-level references and all local proof/input/evidence/artifact references",
+    "robocopy current candidate to C:/Temp/aci0113-r2-review-20260905-1428 excluding .git, node_modules, evidence, logs and backups",
+    "pnpm install --frozen-lockfile --prefer-offline with Codex bundled Node 24.19.0 and pnpm 11.19.0",
+    "pnpm --filter @ai-clinic/integration exec vitest run src/adapters/medplum/medplum-clinical-gateway.test.ts src/routes/encounters.test.ts src/database/encounter-access-audit-repository.test.ts src/domain/authorization.test.ts",
+    "temporary isolated acceptance probe replaying the prior statusCode=404 failure case",
+    "pnpm --filter @ai-clinic/integration test including the independent acceptance probe",
+    "pnpm --filter @ai-clinic/doctor-web test",
+    "pnpm -r --if-present run typecheck",
+    "pnpm exec eslint .",
+    "pnpm -r --if-present run build",
+    "pnpm exec prettier --check on ACI-0113 candidate and governance files",
+    "node .agents/scripts/check-governance.mjs; check-work-items.mjs; check-handoffs.mjs"
+  ],
+  "results": [
+    {
+      "command": "ACI-0113 controlled-reference SHA256 readback (22 of 22 local TaskRequest/AgentOutput references and 3 of 3 WorkItem references match)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0113.json",
+        "integrity_sha256": "f0ba958f8580981ed7fcd271a99d284e7be9abc74dbd2ae16ec162dc57bf1ece"
+      }
+    },
+    {
+      "command": "static review of Medplum OperationOutcome/HTTP 404 mapping, exact tenant/clinic scope checks and non-404 502 preservation",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+        "integrity_sha256": "395310127c3ecf7b639896e2660dd9000a3bc6be566844d339c6f674685af365"
+      }
+    },
+    {
+      "command": "isolated replay of prior failing not-found acceptance probe (1 test)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "temp://C:/Temp/aci0113-r2-review-20260905-1428/services/integration/src/adapters/medplum/aci0113-review-not-found.test.ts",
+        "integrity_sha256": "8bafad0f0b41f7f426ea8f5a070475978bcd0f38183f1ab9b00b65579609ab86"
+      }
+    },
+    {
+      "command": "isolated ACI-0113 targeted tests (4 files / 39 tests)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts",
+        "integrity_sha256": "2a0049884d86fd03d8aebce6df8658057fbb6776c7e2310210748a03b310ea06"
+      }
+    },
+    {
+      "command": "isolated integration full suite including independent probe (39 files / 208 tests)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/routes/encounters.test.ts",
+        "integrity_sha256": "2be227dfd5cff351a0886a6f840599a86b0aa0e888d5a92a27c53da45d3bbc9d"
+      }
+    },
+    {
+      "command": "isolated Doctor Web suite (1 file / 16 tests)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://apps/doctor-web/src/App.test.tsx",
+        "integrity_sha256": "8b0943c41459b42d729b58880d325e156fb48f36b54b546a55cb2dc1f15b43b5"
+      }
+    },
+    {
+      "command": "isolated workspace typecheck, ESLint and build",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://package.json",
+        "integrity_sha256": "87c1a00630b740fc215d5684ff7a66df8305818f7d9657c5a892193fdcafb79a"
+      }
+    },
+    {
+      "command": "scoped Prettier check for every ACI-0113 candidate file listed in the validation command",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0113.json",
+        "integrity_sha256": "f0ba958f8580981ed7fcd271a99d284e7be9abc74dbd2ae16ec162dc57bf1ece"
+      }
+    },
+    {
+      "command": "governance construction, work-item and handoff checks before report publication",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/scripts/check-work-items.mjs",
+        "integrity_sha256": "fc1bbf21112b03fbbcac56bd4bdda1922522e964ba1cb8d4334c8e7732a1576c"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离成立：返工批次 2 实施主体 antigravity@host 与第三次独立验证主体 codex@vm 不同。",
+    "第二次复审阻断已闭环：Medplum OperationOutcome not-found、status/statusCode/response.status 404 均能被识别并映射为 404 ENCOUNTER_NOT_FOUND 或 PATIENT_NOT_FOUND；非 404 仍映射为 502 CLINICAL_PLATFORM_ERROR。",
+    "上一轮失败的独立 statusCode=404 验收探针在新候选上通过；新增 5 项 adapter 回归测试及 39 项定向测试通过。",
+    "Quick Visit 不要求 Appointment；患者确认回执绑定、绑定审计先于 Encounter 写入、Encounter 读取授权、ENCOUNTER_SUMMARY_VIEWED 审计和 503 失败关闭未见回归。",
+    "Medplum 仍是 Encounter 唯一事实源，tenant/clinic scope 与最小化审计边界未被削弱。",
+    "22 个 TaskRequest/AgentOutput 本地引用和 3 个 WorkItem 顶层引用全部 SHA256 匹配。",
+    "新阻断为交付格式门禁：最新 AgentOutput JSON 未通过 Prettier，违反当前 TaskRequest 的明确验收条件；复审者未越权修改实施候选。"
+  ],
+  "unverified_items": [
+    "未连接真实 Medplum OAuth/FHIR、OIDC、PostgreSQL 或浏览器 E2E；当前只证明复制的脏树快照上的单元、进程内集成、类型、静态检查与构建结果。",
+    "主机无 docker、psql 且 localhost:5432 不可达，未执行真实 PostgreSQL DDL 或 audit INSERT。",
+    "共享 UNC checkout 的 node_modules 未作为验证环境；本次在独立 C:/Temp 快照安装锁定依赖。",
+    "当前候选绑定 HEAD 加脏工作树快照，不是独立候选提交；工作树仍包含多批未提交资产。"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0113.json",
+      "integrity_sha256": "4595c39e27cc9fba604c53210086d71cdace13dc98c7c6c9be184cd005f92791"
+    },
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0113.json",
+      "integrity_sha256": "f0ba958f8580981ed7fcd271a99d284e7be9abc74dbd2ae16ec162dc57bf1ece"
+    },
+    {
+      "uri": "repo://services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+      "integrity_sha256": "395310127c3ecf7b639896e2660dd9000a3bc6be566844d339c6f674685af365"
+    },
+    {
+      "uri": "repo://services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts",
+      "integrity_sha256": "2a0049884d86fd03d8aebce6df8658057fbb6776c7e2310210748a03b310ea06"
+    },
+    {
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "e7b81bdeadb0808087018ddf328a6fcc90166b08071cf041c0aee9210cafae5a"
+    }
+  ],
+  "integrity_sha256": "97312316f5c03770c5f0b6e95e4f49d4d6f3eab3b145569284cbd9c317461a37"
+}

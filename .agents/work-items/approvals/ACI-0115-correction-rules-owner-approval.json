@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APPROVAL-ACI-0115-CORRECTION-RULES",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0115",
+  "scope": "ACI-0115 正式病历确认/补正状态机（显式确认动作 + 审计 + 原稿保留）补正规则 R1-R6 确认与实施授权",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-06T12:31:00+08:00",
+  "authorization_source": "direct project owner instruction approving implementation plan (Approved via IDE modal on 2026-09-06)",
+  "owner_instruction_summary": "批准 ACI-0115 实施方案及补正规则 R1-R6；授权建立工单与领取任务。",
+  "decision": "APPROVED",
+  "confirmed_rules": [
+    "R1 显式确认动作：仅具备 DOCTOR 角色且具备有效 PHYSICIAN 资格的执业医生，可通过显式确认端点将 DRAFT 或 DRAFT_AI_GENERATED 病历转为 CLINICIAN_CONFIRMED；普通保存（PUT /v1/encounters/:id/note-draft）路径一律不得转正；AI 生成草稿确认时必须完整保留原稿快照、证据引用及模型版本元数据。",
+    "R2 补正对象与错误作废：仅 CLINICIAN_CONFIRMED 状态的病历可被补正；草稿阶段修改不产生补正链；对于误录或错配患者的病历，通过显式修订动作标注为 ENTERED_IN_ERROR，严禁物理硬删除。",
+    "R3 追加不改写与前驱版本链：每次补正生成新修订版本并链接前驱版本（predecessor_id / version 链）；原稿与全部历史修订版本在数据库及文件层永久保留、不可覆盖、不可物理删除。",
+    "R4 严格专业资格与范围隔离：仅原签署医生或本诊所内具备 DOCTOR + PHYSICIAN 资格的在岗医生有权发起确认或补正；护士、行政管理员及 AI 代理一律禁止（返回 403 CLINICAL_INSUFFICIENT_QUALIFICATION）；跨租户、跨诊所、跨患者统一返回 404 隐藏记录存在性。",
+    "R5 补正理由必填与审计 Fail-Closed：每次补正必须携带结构化 reasonCode 与具体文本说明；审计记录包含操作者、资格、correlation_id、前后内容哈希及版本位置；审计写入失败时立即 Fail-Closed 阻断流转，并返回 503 报错。",
+    "R6 读取语义与历史展示：病历读取接口必须清晰区分原稿、历史修订链与当前生效版本，禁止将补正历史抹平或伪造成单一当前文本。"
+  ],
+  "proposal_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0115-correction-rules-gate.json",
+    "integrity_sha256": "28f43a51f55c4d692181c9c079645c8d5fb69b9909a071b0a387b7bd56508076"
+  },
+  "boundaries": [
+    "Medplum/FHIR 为正式病历事实源，Integration 数据库不保存与 FHIR 冲突的平行临床事实",
+    "本批准限定于 ACI-0115 补正规则确认与实施路径开放，不代表代码已验收、已合并或生产上线",
+    "业务实现必须严格遵循规则 R1-R6 规定的显式确认、append-only 修订链、PHYSICIAN-only 资格门禁与 fail-closed 审计",
+    "实施完成后必须提交 exact commit 并由非实施 AI 独立逐文件复审，不得自签验收"
+  ],
+  "integrity_sha256": "c0ca158906bf76c62b4bc3eba9ed0eb3118ab7c27a1b68fc2a370037937a6e30"
+}

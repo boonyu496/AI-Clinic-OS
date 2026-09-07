@@ -1,0 +1,210 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "5cbbd8a1-83bc-4ce4-920f-b515664a0117",
+  "work_item_id": "ACI-0117",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "integration",
+  "consumer": ["verification-release", "clinical-safety"],
+  "correlation_id": "3429641a-13eb-4cd8-a803-71046a2ed07f",
+  "causation_id": "96bee6f8-be22-426b-bec9-b6bbbb267b9c",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0117-owner-controlled-implementation-authorization.json",
+        "integrity_sha256": "702014fcca83f194a7d35cf83b5836e1f79049b0173014ab75b550ddf847276c",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者批准受控实现；真实运行时录音仍锁闭。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "37b5879e74efdef5d91d61748a649cf697e2190bfd636999f4261f26a1d94ffd"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0117.implementation-authorized.json",
+      "integrity_sha256": "44f52f75309d9951bfde91d12d61ac690f3717986792646307aad55e873c7f18",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0117-consent-contract.json",
+      "integrity_sha256": "b210ea798af53a1f16eff6edfb1a8fa8544a3caed12673e8c8e3ed95e0191de7",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/codex/aci-0117-recording-consent@ddba97197a8b4e0bd994be866b05cc79148c62eb",
+      "integrity_sha256": "58503d05305c8a8aefc6f15382ab9077a5b7c16673f063c2671134fccadae4ac",
+      "classification": "NO_PATIENT_DATA",
+      "note": "候选 exact commit；哈希为 commit ID 字符串的 SHA256。"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0117-self-validation.md",
+      "integrity_sha256": "7dce76e65e577b099354c393ed0dcbf46a25346e86956a64cd653762f1ec2414",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者自验；不是独立复核。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0117-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "state_machine_tests",
+          "authorization_and_audit_tests",
+          "encryption_and_lifecycle_tests",
+          "independent_validation_report"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0117-RUNTIME-RECORDING",
+        "when": "BEFORE_RELEASE",
+        "approver_role": "CLINICAL_PRIVACY_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "versioned_exact_consent_material",
+          "clinic_and_jurisdiction_scope",
+          "storage_key_management_and_deletion_evidence",
+          "privacy_review"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0117 由 codex@vm 在隔离分支提交 exact commit ddba971。候选实现版本化 consent material 的服务端 fail-closed 门禁、Encounter 绑定录音状态机、DOCTOR+PHYSICIAN 权限、append-only 审计、PostgreSQL repository、AES-256-GCM 合成测试 storage seam、24 小时到期 claim/delete 逻辑及 Doctor Web 明示录音安全条。未提供批准的准确同意文本，默认 capability 不可用；不采集真实音频。实施者自验通过，但依赖审计仍被既有 fast-uri 公告阻断；等待非 codex@vm 独立复核。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "git://local/codex/aci-0117-recording-consent@ddba97197a8b4e0bd994be866b05cc79148c62eb/services/integration/src/domain/clinical-scribe.ts",
+      "integrity_sha256": "2b32e0400afb7a2920268e69ea0ea1f902abfa7dbe040565fefb283f72b82bdc",
+      "classification": "NO_PATIENT_DATA",
+      "note": "录音会话状态、同意证明与稳定错误域模型。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/codex/aci-0117-recording-consent@ddba97197a8b4e0bd994be866b05cc79148c62eb/services/integration/src/application/clinical-scribe-application-service.ts",
+      "integrity_sha256": "af0ddff665a26247dcd34cbaadea7d06d61694ba783db442699fc055ad7673be",
+      "classification": "NO_PATIENT_DATA",
+      "note": "权限、材料校验、状态机、补偿删除与到期处理。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/codex/aci-0117-recording-consent@ddba97197a8b4e0bd994be866b05cc79148c62eb/services/integration/src/routes/clinical-scribe.ts",
+      "integrity_sha256": "c08a27875dbccc984f0ed8bb57232c496f83a07c43b19f7dc4e34da1fd88ace9",
+      "classification": "NO_PATIENT_DATA",
+      "note": "typed capability、current、start、transition 与 synthetic-test-only 路由。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/codex/aci-0117-recording-consent@ddba97197a8b4e0bd994be866b05cc79148c62eb/services/integration/src/database/clinical-scribe-repository.ts",
+      "integrity_sha256": "3b5b3e647942e85825872eabf2168e5493d10d14915a684b20c1a34c128a361a",
+      "classification": "NO_PATIENT_DATA",
+      "note": "tenant/clinic/Encounter scoped PostgreSQL 持久化、事务内审计与到期 claim。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/codex/aci-0117-recording-consent@ddba97197a8b4e0bd994be866b05cc79148c62eb/services/integration/migrations/0012_create_clinical_scribe_session.sql",
+      "integrity_sha256": "3f3da7965174a63e5fd14870da8dbfa79213f3248d15bb69cbcb3f19f584f69e",
+      "classification": "NO_PATIENT_DATA",
+      "note": "会话元数据与 append-only 审计 schema；不保存 raw audio。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/codex/aci-0117-recording-consent@ddba97197a8b4e0bd994be866b05cc79148c62eb/apps/doctor-web/src/AppClinicalScribePanel.tsx",
+      "integrity_sha256": "5275a99bebbafc9b34655d95231690d4eebb373d659758c484cbf71d07520183",
+      "classification": "NO_PATIENT_DATA",
+      "note": "持续可见录音安全条、主动确认与手工降级。"
+    },
+    {
+      "kind": "decision",
+      "uri": "git://local/codex/aci-0117-recording-consent@ddba97197a8b4e0bd994be866b05cc79148c62eb/docs/adr/ADR-009-CLINICAL-SCRIBE-CONSENT-AND-AUDIO-LIFECYCLE.md",
+      "integrity_sha256": "0494118c4b6a627c0809d65ef7da510a5ed5d9abcb38c0a3f363d3b9fa6d0110",
+      "classification": "NO_PATIENT_DATA",
+      "note": "开发候选的同意、数据归属、加密存储、删除与运行时锁边界。"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0117-self-validation.md",
+      "integrity_sha256": "7dce76e65e577b099354c393ed0dcbf46a25346e86956a64cd653762f1ec2414",
+      "classification": "NO_PATIENT_DATA",
+      "note": "自验命令、结果、未验证项与安全边界。"
+    }
+  ],
+  "contracts_produced": [
+    "ClinicalScribe consent material fail-closed capability",
+    "Encounter-scoped START|PAUSE|RESUME|STOP|WITHDRAW_CONSENT state machine",
+    "CLINICAL_SCRIBE_READ and CLINICAL_SCRIBE_CONTROL for DOCTOR + PHYSICIAN",
+    "AES-256-GCM synthetic test storage seam and DELETION_PENDING reconciliation",
+    "Doctor Web persistent recording safety strip with MANUAL_WORKFLOW degradation"
+  ],
+  "risk_and_fallback": "准确 consent material、真实 IAM/OIDC、PostgreSQL 迁移、对象存储/KMS、生产调度器、浏览器麦克风、隐私政策和 E2E 均未验证；fast-uri 高危公告仍开放。默认不注入 consent material/storage/repository，capability 不可用，start fail-closed，继续 MANUAL_WORKFLOW。若独立复核失败，保留交付基线 832c5a0，不合入候选。",
+  "handoff": {
+    "next_agents": ["verification-release", "clinical-safety"],
+    "acceptance_conditions": [
+      "由非 codex@vm 的独立主体在 exact commit ddba97197a8b4e0bd994be866b05cc79148c62eb 上逐文件复核",
+      "独立复跑定向测试、全仓 typecheck、lint、format、test、build 与 git diff check",
+      "核验准确 consent material 缺失时 capability unavailable 且 start fail-closed",
+      "核验 DOCTOR+PHYSICIAN、Encounter 范围、跨范围 404、幂等及审计失败补偿",
+      "核验明文不落存储、撤回和到期删除、删除失败 DELETION_PENDING",
+      "核验 Doctor Web 不破坏既有 Quick Visit、病历草稿和临床历史流程",
+      "出具独立 ValidationReport 后方可提请项目所有者最终人工审批"
+    ],
+    "blocked_by": [
+      "等待非 codex@vm 独立复核 exact candidate SHA",
+      "运行时录音继续等待临床/隐私负责人批准准确同意材料与真实 KMS/删除证据"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0117-owner-controlled-implementation-authorization.json",
+        "integrity_sha256": "702014fcca83f194a7d35cf83b5836e1f79049b0173014ab75b550ddf847276c",
+        "classification": "NO_PATIENT_DATA",
+        "note": "仅受控实现获批；运行时录音仍未获批。"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/codex@vm",
+      "integrity_sha256": "58503d05305c8a8aefc6f15382ab9077a5b7c16673f063c2671134fccadae4ac",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0117 实施者 codex@vm。"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/reviewer.independent",
+      "integrity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "classification": "NO_PATIENT_DATA",
+      "note": "独立复核主体待外部指定，必须不是 codex@vm。"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/project_owner@ai-clinic-os",
+      "integrity_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "classification": "NO_PATIENT_DATA",
+      "note": "项目所有者人工审批主体。"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "c4948af7c18a740dfd1fd29ad8cdc45dc2fef0890ebf43de0e96c1f2f2a7f18f"
+}

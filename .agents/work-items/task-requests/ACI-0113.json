@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "a2113002-e204-4c8a-9877-1c13d80d29ac",
+  "work_item_id": "ACI-0113",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "40dc98ae-cf31-419b-a01c-6d80d29ab592",
+  "causation_id": "e6011301-b3b4-4e92-9104-58d348a58140",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/evidence/DLV00-CLOSURE-D01-RECORD.md",
+        "integrity_sha256": "f646fad4799d0e0e824a2128bb55da7a125d6593fb5ddb61e665c0fd80dd7e67",
+        "classification": "NO_PATIENT_DATA",
+        "note": "DLV-00 已由项目所有者签署关闭，实现类工作解锁；ACI-0113 无人类门禁，按 MODERATE 执行。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "45327fe538d1033e3812057873a702a099442c577d0e4b205fb6eca07da36334"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md#2",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA",
+      "note": "CLIN-01 域要求 Quick Visit 一键建 Encounter，无 Appointment 强制。"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md#2",
+      "integrity_sha256": "d4e35f37c0d266059f9f55516d4168f440ef250170a5cceffbdbcea9b885ed4f",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0113 队列槽：Quick Visit 一键建 Encounter，天数 3，依赖 ACI-0112，人类门禁：无。"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/03-FHIR-DATA-MODEL.md",
+      "integrity_sha256": "96aa3474728ee26afe71613055bf3c20b915e4bfd2c119eced8d5ef957340f7c",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Quick Visit 可直接创建 Encounter(status=in-progress, class=AMB)，不依赖 Appointment。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "NOT_REQUIRED",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": []
+  },
+  "objective": "在 CLIN-01 域实现 Quick Visit 一键创建门诊 Encounter（不强制要求 Appointment），建立独立的 services/integration/src/routes/encounters.ts 路由模块，增加 GET /v1/encounters/:encounterId 读取接口与 ENCOUNTER_READ 领域授权动作，落地 ENCOUNTER_SUMMARY_VIEWED 敏感访问审计及 fail-closed 门禁，Medplum 适配器准确将底层 not-found 映射为 404 ENCOUNTER_NOT_FOUND，同步 BASELINE 契约与审计规范，维持 ACI-0112 确立的人工确认回执绑定与审计写入失败 fail-closed 安全门禁，并补齐端到端测试与工单交接。",
+  "non_goals": [
+    "不引入 Appointment/挂号/排队作为创建 Encounter 的强制前置依赖",
+    "不弱化 ACI-0112 的患者人工确认回执校验与绑定审计 fail-closed 门禁",
+    "不把 Encounter 事实存储在 Medplum 以外的第二套持久化系统中",
+    "不修改正式病历、处方、发药或结算路径"
+  ],
+  "allowed_paths": [
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway*.ts",
+    "services/integration/src/ports/encounter-access-audit-repository.ts",
+    "services/integration/src/database/encounter-access-audit-repository*.ts",
+    "services/integration/src/routes/encounters*.ts",
+    "services/integration/src/routes/patients*.ts",
+    "services/integration/src/domain/authorization-actions.ts",
+    "services/integration/src/domain/authorization.test.ts",
+    "services/integration/src/app*.ts",
+    "services/integration/src/server.ts",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/**/ACI-0113*",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/scripts/check-work-items.mjs",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止强制要求 Appointment 才能创建 Encounter",
+    "禁止跳过患者人工确认回执或在绑定审计失败时继续创建 Encounter",
+    "禁止敏感读取绕过访问审计或在审计失败时向客户端返回患者/接诊数据",
+    "禁止仅凭前端标记或请求头信任权限，必须经服务端 AuthorizationService 判定",
+    "禁止将 Medplum not-found 掩盖为平台不可用 502，必须稳定返回 404",
+    "禁止改写既有 0001-0008 数据库迁移",
+    "禁止实施者自行对候选工单做最终验收"
+  ],
+  "inputs": [
+    {
+      "kind": "contract",
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "6949a83bf6353a3add3b8b7e4fedf227dad0c423a3523c1a5ffe3e6cdd5ca875",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ENCOUNTER_CREATE 与 ENCOUNTER_READ 在 DOCTOR、NURSE、CLINIC_ADMIN 角色中的权限边界。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA",
+      "note": "宪法：Quick Visit 是 P0，不依赖 Appointment；Medplum 为 Encounter 唯一事实源。"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/10-AUDIT-SPEC.md",
+      "integrity_sha256": "2338aa4159b58e77c7710931495b7cc6ad33264013caeda33ab318fb8315735a",
+      "classification": "NO_PATIENT_DATA",
+      "note": "审计规范：ENCOUNTER_SUMMARY_VIEWED 敏感访问审计事件与 fail-closed 要求。"
+    }
+  ],
+  "expected_outputs": [
+    "独立的 services/integration/src/routes/encounters.ts 路由模块及 app.ts 挂载",
+    "POST /v1/encounters 与 GET /v1/encounters/:encounterId 完整端点实现",
+    "domain/authorization-actions.ts 补充 ENCOUNTER_READ 授权动作",
+    "ports/encounter-access-audit-repository.ts 与 database/encounter-access-audit-repository.ts 审计实现及单测",
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway.ts 准确映射 Medplum not-found 错误为 404 ENCOUNTER_NOT_FOUND",
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts 增加 404 及非 404 错误映射测试",
+    "docs/05-INTEGRATION-CONTRACT.md 与 docs/10-AUDIT-SPEC.md 契约与规范同步",
+    "services/integration/src/routes/encounters.test.ts 全量正负向与 fail-closed 测试覆盖",
+    "ACI-0113 治理工单、交接日志与离岗小结"
+  ],
+  "acceptance_criteria": [
+    "POST /v1/encounters 允许在不提供 Appointment 的情况下直接创建 in-progress/AMB 接诊",
+    "POST /v1/encounters 必须提交合法且匹配当前 scope/actor/patient 的 confirmationId，并在绑定审计成功后写入 Medplum",
+    "缺少回执、回执超时、跨范围或绑定审计失败均阻断创建，且绑定审计失败返回 503 PATIENT_CONFIRMATION_BINDING_AUDIT_FAILED",
+    "GET /v1/encounters/:encounterId 在通过 ENCOUNTER_READ 授权后返回接诊摘要，并在 workspace_access_audit_event 写入 ENCOUNTER_SUMMARY_VIEWED 访问审计",
+    "当接诊读取审计未配置或写入失败时返回 503 fail-closed，严禁向客户端返回接诊数据",
+    "接诊不存在或跨范围返回 404，Medplum 适配器在读取 Encounter 时将底层 404/not-found 准确映射为 404 ENCOUNTER_NOT_FOUND，保留其他 platform 错误的 502 语义",
+    "BASELINE 契约与审计规范完成同步",
+    "medplum-clinical-gateway.test.ts、encounters.test.ts、encounter-access-audit-repository.test.ts、patients.test.ts、authorization.test.ts 及全部集成/前端测试通过",
+    "typecheck、eslint、prettier、build 与治理三检全部通过"
+  ],
+  "fallback": "当 confirmation gate 或 audit repository 不可用时返回 503 fail-closed；当 gateway 不可用时返回 503 CLINICAL_PLATFORM_UNCONFIGURED；严禁在降级状态下伪造接诊数据或泄露未审计数据。",
+  "integrity_sha256": "1d3a04f40fa671ea30f33aab58ec640dbf60024428b78a4c04f4e52bfc29f59b"
+}

@@ -1,0 +1,157 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-011501",
+  "work_item_id": "ACI-0115",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "antigravity/aci-0115-clinical-note-confirmation@8a937563101ff4f0f8ccb83e299f1b33645fb52e reviewed in detached worktree C:/Temp/aci0115-review-8a93756; independently retested in C:/Temp/aci0115-note-confirmation at the same SHA",
+  "commands": [
+    "git worktree add --detach C:/Temp/aci0115-review-8a93756 8a937563101ff4f0f8ccb83e299f1b33645fb52e",
+    "git log -1 / git diff --stat f6275f83cb799c4b1d1322872eeab733f6403426 8a937563101ff4f0f8ccb83e299f1b33645fb52e (17 files, +1865/-26, parent f6275f8)",
+    "SHA256 readback of the 17 files changed in 8a93756",
+    "line-by-line review of migration 0011, domain, authorization catalog, ports, repositories, routes and tests against owner-approved R1-R6",
+    "corepack pnpm -r --if-present run typecheck (in C:/Temp/aci0115-note-confirmation @ 8a93756)",
+    "npx eslint . (in C:/Temp/aci0115-note-confirmation @ 8a93756)",
+    "corepack pnpm -r --if-present run test (in C:/Temp/aci0115-note-confirmation @ 8a93756)",
+    "npx prettier --check . (in C:/Temp/aci0115-note-confirmation @ 8a93756)",
+    "git diff --check f6275f8 8a93756",
+    "PostgreSQL 17 lab probe: CREATE TRIGGER ... BEFORE UPDATE OR DELETE OR TRUNCATE (temporary table, rolled back)",
+    "governance file-byte SHA256 readback of ACI-0115 WorkItem/TaskRequest/AgentOutput/approval/human-gate refs"
+  ],
+  "results": [
+    {
+      "command": "git worktree add --detach C:/Temp/aci0115-review-8a93756 8a93756 (HEAD 8a937563101ff4f0f8ccb83e299f1b33645fb52e, parent f6275f8)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0115-clinical-note-confirmation@8a937563101ff4f0f8ccb83e299f1b33645fb52e/services/integration/migrations/0011_create_note_confirmation_correction.sql",
+        "integrity_sha256": "45a8400f5f3515f547420eb8a5983a8d556989a96375b579643716f64df0f00e"
+      }
+    },
+    {
+      "command": "SHA256 readback of 17 8a93756 source files (17 of 17 MATCH isolated review worktree bytes)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0115-clinical-note-confirmation@8a937563101ff4f0f8ccb83e299f1b33645fb52e/services/integration/src/routes/clinical-notes.ts",
+        "integrity_sha256": "cf05e6a2b884d013a838e4a762eb2da428a6e8d6b3602f824a19453b8c2c285a"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (packages/ui, services/integration, apps/doctor-web all Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0115-clinical-note-confirmation@8a937563101ff4f0f8ccb83e299f1b33645fb52e/services/integration/src/domain/clinical-note.ts",
+        "integrity_sha256": "9f37ab445794c1a47373552a559c537326e9d2767d029bf5e7b690d29185763a"
+      }
+    },
+    {
+      "command": "npx eslint . (exit 0, zero printed errors)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0115-clinical-note-confirmation@8a937563101ff4f0f8ccb83e299f1b33645fb52e/services/integration/src/app.ts",
+        "integrity_sha256": "a84a272e4e7e14cc854de9feea2ec70d045fdd787c33f4e9e55e93dbe1822125"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run test (integration 44 files / 281 tests PASS, 3 files / 2 tests skipped live; doctor-web 1 file / 16 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0115-clinical-note-confirmation@8a937563101ff4f0f8ccb83e299f1b33645fb52e/services/integration/src/routes/clinical-notes.test.ts",
+        "integrity_sha256": "c7d4d970efb7915d5048421f21f82716f030d44da40c83d9f52736fd9a000b6b"
+      }
+    },
+    {
+      "command": "npx prettier --check . (All matched files use Prettier code style, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0115-clinical-note-confirmation@8a937563101ff4f0f8ccb83e299f1b33645fb52e/services/integration/src/database/encounter-note-repository.ts",
+        "integrity_sha256": "ce002e6ccfe39e482d46c70aa763a3a31ebacb8f212cc5c30a98093f61d7d37a"
+      }
+    },
+    {
+      "command": "git diff --check f6275f8 8a93756 (no whitespace or conflict-marker errors, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0115-clinical-note-confirmation@8a937563101ff4f0f8ccb83e299f1b33645fb52e/services/integration/src/domain/authorization-actions.ts",
+        "integrity_sha256": "0e8db49f916d6ac65c193e68955f4feb8e7474c14a9e8225edfbb51dffac65d3"
+      }
+    },
+    {
+      "command": "PostgreSQL 17 lab probe: CREATE TRIGGER BEFORE UPDATE OR DELETE OR TRUNCATE on a temporary table succeeded and rolled back",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0115-clinical-note-confirmation@8a937563101ff4f0f8ccb83e299f1b33645fb52e/services/integration/migrations/0011_create_note_confirmation_correction.sql",
+        "integrity_sha256": "45a8400f5f3515f547420eb8a5983a8d556989a96375b579643716f64df0f00e"
+      }
+    },
+    {
+      "command": "R1-R6 line-by-line review: PUT /note-draft and saveDraftInTransaction can overwrite CLINICIAN_CONFIRMED current SOAP without a revision or reasonCode; ENTERED_IN_ERROR does not void current confirmed state; R4 error code is CLINICAL_ACCESS_FORBIDDEN not CLINICAL_INSUFFICIENT_QUALIFICATION; no Medplum write for formal notes",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0115-clinical-note-confirmation@8a937563101ff4f0f8ccb83e299f1b33645fb52e/services/integration/src/database/encounter-note-repository.ts",
+        "integrity_sha256": "ce002e6ccfe39e482d46c70aa763a3a31ebacb8f212cc5c30a98093f61d7d37a"
+      }
+    },
+    {
+      "command": "ACI-0115 AgentOutput artifact hashes are placeholder 11..88 sequences; approval proposal_record hash 7b205a2c does not match human-gate file bytes 28f43a51; implementer 100% self-hash claim is not reproducible",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0115.json",
+        "integrity_sha256": "4ef7e0a231842eb70a836a148398ae76aad93cbf15c600df195a1955871dc290"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体 antigravity@host；本轮独立复核主体 cursor@host（项目所有者于 2026-09-06 13:40 对话明确改派，替代工单原推荐 copilot@host）；审批主体 project_owner@ai-clinic-os。三者互不相同，复核者未参与 8a93756 实施。",
+    "隔离检视：detached worktree C:/Temp/aci0115-review-8a93756 @ 8a93756，父提交为已验收交付基线 f6275f8；共享脏工作树业务代码未被本轮修改。",
+    "R1 部分成立：存在显式 POST /v1/encounters/:id/note-confirm；PUT /note-draft 本身不会把 formal_state 设为 CLINICIAN_CONFIRMED；CLINICAL_NOTE_CONFIRM 目录强制 DOCTOR+PHYSICIAN。",
+    "R1/R3 阻断缺口：updateDraft/saveDraft 不拒绝 formal_state=CLINICIAN_CONFIRMED，可在不生成修订、不要求 reasonCode 的情况下改写当前 SOAP 并递增 version，且不移动 current_revision_no；AI apply-to-note 走同一 saveDraftInTransaction。correctNote 注释将草稿行定义为 R6 当前有效文本，因此该旁路会让当前文本与修订链失同步。",
+    "R2 部分成立：correctNote 拒绝未确认病历（409 NOTE_NOT_CONFIRMED）；修订表禁止 UPDATE/DELETE（触发器在 PG17 探针中可创建）；无物理硬删除路径。ENTERED_IN_ERROR 仅为 reasonCode，确认后 formal_state 仍为 CLINICIAN_CONFIRMED，可继续补正，且无对应测试。",
+    "R3 部分成立：补正插入 predecessor_revision_id 与递增 revision_no；原稿 revision 0 快照保留。乐观并发使用 409 NOTE_REVISION_CONFLICT，与验收标准字面 NOTE_VERSION_CONFLICT 不一致。",
+    "R4 资格门禁结果正确但契约码错误：护士确认在读 Encounter 前 403，测试断言 CLINICAL_ACCESS_FORBIDDEN；所有者批准的 R4 要求 CLINICAL_INSUFFICIENT_QUALIFICATION。跨租户请求头与成员资格不匹配时 403 且不读网关。",
+    "R5 部分成立：补正 schema 强制 reasonCode 与 reasonDetail；ATTEMPTED 审计失败可在 confirmNote 前 503 CLINICAL_AUDIT_WRITE_FAILED。SUCCEEDED clinical_record_audit_event 写在 confirm 事务提交之后，测试未覆盖该失败；事务内另写 clinical_audit_event。server.ts 对 CLINICAL_AUDIT_OPERATION_KEY 提供源码默认 HMAC 密钥。",
+    "R6 部分成立：GET /note-revisions 按 revision_no 升序返回链且不合并正文。GET /note-draft 在确认后仍返回 status=draft，并与被旁路改写的当前行共用。docs/05 仍写 note-draft 不执行正式确认，且未登记新确认/补正/修订端点。",
+    "数据归属：正式确认只写入 Integration Postgres（encounter_note_draft.formal_state 与 encounter_note_revision），候选未向 Medplum/FHIR 写入 Composition/DocumentReference。这与 TaskRequest 非目标「不建立平行正式临床事实源」及批准边界「Medplum/FHIR 为正式病历事实源」冲突。",
+    "自动化复验：typecheck、ESLint、Prettier、integration 281、doctor-web 16 均独立复跑通过。这些通过不覆盖上述状态机旁路，因为测试从未在确认后调用 saveDraft。"
+  ],
+  "unverified_items": [
+    "未将迁移 0011 应用到 ACI-0139 实验室 Postgres，避免污染已验收实验室模式；仅对触发器语法做了可回滚探针。",
+    "未执行浏览器 Doctor Web E2E；本候选不含确认/补正前端。",
+    "未执行真实 Medplum 上的正式病历写入或读取联调。",
+    "未验证生产 OIDC 身份域；确认路径仍依赖 DEVELOPMENT_CLINICAL_WRITES 组合根。",
+    "R1 关于 AI 草稿确认须保留原稿快照、证据引用与模型版本元数据：当前 provenance.sourceType 固定为 manual，本切片未见 DRAFT_AI_GENERATED 状态。",
+    "本报告不构成合入 delivery/dlv00-clean-baseline、远程推送、部署或生产使用授权。",
+    "本报告 integrity_sha256 由复核主体按排除 integrity_sha256 后 JSON.stringify(obj, null, 2) 的 SHA256 计算。"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0115.json",
+      "integrity_sha256": "4ef7e0a231842eb70a836a148398ae76aad93cbf15c600df195a1955871dc290"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0115.json",
+      "integrity_sha256": "b4741ea0f51bad5045d3865f9dee11d33116a00d835caeb1d34146d5c43e5e33"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0115-correction-rules-owner-approval.json",
+      "integrity_sha256": "4e4a650555bb212731afef9957bb084d8e7e91c4786bbae16745f403da611594"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0115-correction-rules-gate.json",
+      "integrity_sha256": "28f43a51f55c4d692181c9c079645c8d5fb69b9909a071b0a387b7bd56508076"
+    },
+    {
+      "uri": "repo://.agents/work-items/ACI-0115.json",
+      "integrity_sha256": "b8c022c7eb6718685f1e2ac97440929d08709cb0e4735defbf444a769b53cb17"
+    }
+  ],
+  "integrity_sha256": "87c8cd555189007319ef029cb58fbbe35972156eb93a648e6f12c4cb16ec3fde"
+}

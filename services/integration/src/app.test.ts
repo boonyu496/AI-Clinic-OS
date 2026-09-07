@@ -12,6 +12,12 @@ function createGateway(
   return {
     checkReady: vi.fn().mockResolvedValue(undefined),
     searchPatientCandidates: vi.fn().mockResolvedValue([]),
+    getPatientCandidate: vi.fn().mockResolvedValue({
+      id: "patient-1",
+      displayName: "张三",
+      matchedBy: [],
+      requiresHumanConfirmation: true,
+    }),
     registerPatient: vi.fn().mockResolvedValue({
       id: "patient-1",
       displayName: "张三",
@@ -292,6 +298,14 @@ describe("patient and direct encounter API", () => {
     const app = buildApp({
       clinicalGateway: createGateway({ startEncounter }),
       principalResolver: doctor,
+      patientConfirmationGate: {
+        issue: vi.fn(),
+        bindToEncounter: vi.fn().mockResolvedValue(undefined),
+      },
+      patientConfirmationAuditRepository: {
+        recordConfirmation: vi.fn(),
+        recordEncounterBinding: vi.fn().mockResolvedValue(undefined),
+      },
     });
     apps.push(app);
 
@@ -302,7 +316,10 @@ describe("patient and direct encounter API", () => {
         ...contextHeaders,
         "idempotency-key": "encounter-request-8",
       },
-      payload: { patientId: "patient-7" },
+      payload: {
+        patientId: "patient-7",
+        confirmationId: "123e4567-e89b-42d3-a456-426614174000",
+      },
     });
 
     expect(response.statusCode).toBe(200);
@@ -351,6 +368,14 @@ describe("patient and direct encounter API", () => {
       },
       {
         method: "POST" as const,
+        url: "/v1/patients/patient-1/confirm",
+        headers: {
+          ...contextHeaders,
+          "idempotency-key": "patient-confirm-deny-1",
+        },
+      },
+      {
+        method: "POST" as const,
         url: "/v1/encounters",
         headers: { ...contextHeaders, "idempotency-key": "encounter-deny-1" },
         payload: { patientId: "patient-1" },
@@ -375,11 +400,17 @@ describe("patient and direct encounter API", () => {
     });
     expect(authorizationService.authorize).toHaveBeenNthCalledWith(3, {
       principal: doctorPrincipal(),
+      action: "PATIENT_CONFIRM_EXISTING",
+      resourceScope: { tenantId: "tenant-a", clinicId: "clinic-a" },
+    });
+    expect(authorizationService.authorize).toHaveBeenNthCalledWith(4, {
+      principal: doctorPrincipal(),
       action: "ENCOUNTER_CREATE",
       resourceScope: { tenantId: "tenant-a", clinicId: "clinic-a" },
     });
     expect(clinicalGateway.searchPatientCandidates).not.toHaveBeenCalled();
     expect(clinicalGateway.registerPatient).not.toHaveBeenCalled();
+    expect(clinicalGateway.getPatientCandidate).not.toHaveBeenCalled();
     expect(clinicalGateway.startEncounter).not.toHaveBeenCalled();
   });
 

@@ -1,0 +1,163 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-013901",
+  "work_item_id": "ACI-0139",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0139-synthetic-integration-lab@1675c265f6428f1ff890bec716c95001686f2d7c in isolated worktree C:/Temp/aci0139-lab",
+  "commands": [
+    "docker ps (inspect 4 containers: medplum-server 5.1.29, postgres 17, postgres 16, redis 7, all healthy)",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/live (3 files / 7 tests PASS)",
+    "corepack pnpm -r --if-present run typecheck (ui, integration, doctor-web all Done, exit 0)",
+    "corepack pnpm -r --if-present run lint (all packages exit 0)",
+    "corepack pnpm --filter @ai-clinic/integration run test (47 files / 266 tests PASS including 259 baseline + 7 live)",
+    "corepack pnpm --filter @ai-clinic/doctor-web run test (1 file / 16 tests PASS in 32.41s)",
+    "corepack pnpm -r --if-present run build (integration tsc, doctor-web vite build all exit 0)",
+    "npx prettier --check compose.integration-lab.yml bootstrap-integration-lab.mjs live/** docs/15 docs/16 (all PASS)",
+    "git diff --check (no whitespace, newline or conflict errors in aci0139-lab)",
+    "git check-ignore -v .env.integration-lab (confirmed ignored by .gitignore:8:.env.*)",
+    "manual review: compose lab isolation, bootstrap script credential protection, non-goals, contract gap documentation, and truthful evidence rating"
+  ],
+  "results": [
+    {
+      "command": "docker ps (all 4 containers in ai-clinic-os-integration-lab healthy: ports 8103, 55432, 55433, 56379 listening)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0139-self-validation.md",
+        "integrity_sha256": "9fe53f52ef1cc845686398debd57d4cc6b2c6750eed097df48e8d38a31837868"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/live (3 files / 7 tests PASS in 3.07s)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0139.json",
+        "integrity_sha256": "c599aa469fa25042b201538d6de580ff38d82eaf1a2504ce893e38b2489505cf"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (packages/ui, services/integration, apps/doctor-web all Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0139-self-validation.md",
+        "integrity_sha256": "9fe53f52ef1cc845686398debd57d4cc6b2c6750eed097df48e8d38a31837868"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run lint (all packages exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0139-self-validation.md",
+        "integrity_sha256": "9fe53f52ef1cc845686398debd57d4cc6b2c6750eed097df48e8d38a31837868"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration run test (47 files / 266 tests PASS including 259 baseline + 7 live)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0139.json",
+        "integrity_sha256": "c599aa469fa25042b201538d6de580ff38d82eaf1a2504ce893e38b2489505cf"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web run test (1 file / 16 tests PASS in 32.41s)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0139.json",
+        "integrity_sha256": "c599aa469fa25042b201538d6de580ff38d82eaf1a2504ce893e38b2489505cf"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run build (integration tsc, doctor-web vite build all exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0139.json",
+        "integrity_sha256": "c599aa469fa25042b201538d6de580ff38d82eaf1a2504ce893e38b2489505cf"
+      }
+    },
+    {
+      "command": "npx prettier --check compose.integration-lab.yml bootstrap-integration-lab.mjs live/** docs/15 docs/16 (all PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0139-self-validation.md",
+        "integrity_sha256": "9fe53f52ef1cc845686398debd57d4cc6b2c6750eed097df48e8d38a31837868"
+      }
+    },
+    {
+      "command": "git diff --check (no whitespace, newline or conflict errors in aci0139-lab)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0139-self-validation.md",
+        "integrity_sha256": "9fe53f52ef1cc845686398debd57d4cc6b2c6750eed097df48e8d38a31837868"
+      }
+    },
+    {
+      "command": "git check-ignore -v .env.integration-lab (confirmed ignored by .gitignore:8:.env.*)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0139-self-validation.md",
+        "integrity_sha256": "9fe53f52ef1cc845686398debd57d4cc6b2c6750eed097df48e8d38a31837868"
+      }
+    },
+    {
+      "command": "manual review: compose lab isolation, bootstrap script credential protection, non-goals, contract gap documentation, and truthful evidence rating",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0139-self-validation.md",
+        "integrity_sha256": "9fe53f52ef1cc845686398debd57d4cc6b2c6750eed097df48e8d38a31837868"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 cursor@host；本次独立复核主体为 antigravity@host；审批主体为 project_owner@ai-clinic-os。三主体完全独立分离，实施者未自签验收。",
+    "隔离环境：独立 git worktree C:/Temp/aci0139-lab 分支 cursor/aci-0139-synthetic-integration-lab 基于交付分支已验收提交 1675c26，未污染主工作树。",
+    "Compose 隔离实验室：infra/docker/compose.integration-lab.yml 使用独立网络与数据卷，主机端口偏移（8103/55432/55433/56379），与日常开发栈互不冲突；Medplum 镜像 5.1.29 与 @medplum/core@5.1.29 精确对齐。",
+    "凭据安全：bootstrap-integration-lab.mjs 仅将本地生成的 ClientApplication 密钥写入未跟踪的 .env.integration-lab，由 .gitignore 的 .env.* 规则严格忽略，不打印、不入库；.env.example 与 integration-lab.env.example 仅含安全占位符。",
+    "隔离 Postgres 迁移验证：postgres-migrations.live.test.ts 实跑迁移 0008/0009/0010 前滚、幂等重入、文档化 SQL 回滚及再次前滚，验证了表结构与 encounter_id 等新字段，证实无破坏性模式变更。",
+    "合成 Medplum 读写切片验证：clinical-records.live.test.ts 实测真实 Medplum 客户端认证、合成 Patient/Encounter 注册、生命体征读写与 AMEND（If-Match 弱 ETag 乐观并发）、过敏史空状态 NOT_ESTABLISHED（不静默当成 NKA）、护士 verify 403 越权拦截、跨诊所 404 隐藏存在性防御，以及写入 outcome 审计故障注入时的 503 CLINICAL_WRITE_OUTCOME_UNKNOWN 失败关闭且零临床数据泄露。",
+    "生产身份域边界：oidc-production-verified.live.test.ts 证实未配置持久身份域仓储工厂时 production_verified 严格保持 fail-closed（mode: disabled），且如实记录 Medplum OIDC discovery 状态而不假冒身份解析。",
+    "全量回归：集成模块全量 47 文件 / 266 测试（含 259 既有测试 + 7 live 测试）、Doctor Web 全量 16 测试、全仓严格类型检查、构建及 Prettier 格式化均 100% 通过。",
+    "契约缺口留存：如实记录 allergyVerificationInputSchema.version 仅接受纯数字 ^\\d+$ 与真实 Medplum meta.versionId（字母数字/UUID形态）的契约缺口，测试通过字面量 \"1\" 验证 403 权限拦截，未擅自修改 ACI-0114 已验收代码。"
+  ],
+  "unverified_items": [
+    "证据等级诚实限定为实验室级 INTEGRATION-VERIFIED，不得声称为生产环境验证通过。",
+    "浏览器 Doctor Web E2E 尚未执行（本切片不含前端生命体征与过敏页面）。",
+    "production_verified OIDC 真实身份解析未落地（缺少持久身份域仓储工厂，目前为安全 fail-closed 态）。",
+    "契约缺口（allergyVerificationInputSchema.version）须另开受控工单修复，本报告不含契约变更。",
+    "继承依赖漏洞（fast-uri）未在本次工单中处置。",
+    "本报告不构成代码合并至交付分支或生产环境部署授权，须由项目所有者另行裁决。",
+    "本报告 integrity_sha256 由复核主体按排除 integrity_sha256 后 JSON.stringify(obj, null, 2) 的 SHA256 计算。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0139.json",
+      "integrity_sha256": "c599aa469fa25042b201538d6de580ff38d82eaf1a2504ce893e38b2489505cf"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0139-self-validation.md",
+      "integrity_sha256": "9fe53f52ef1cc845686398debd57d4cc6b2c6750eed097df48e8d38a31837868"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0139-owner-execution-authorization.json",
+      "integrity_sha256": "d5fb3ac679e395f23a1b61b5cfa12a689826f96d052cad5b1ea406640eb01581"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0139-platform-integration-environment.json",
+      "integrity_sha256": "9dfc7c5669c7bbab23c910fdee12d132a76f6361c28c6f12d3185f00fc67876b"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0139.json",
+      "integrity_sha256": "2c48462fb987e40a8920cacd2c8d603f50bc9a3c42f041dd2aed117bdccccb91"
+    }
+  ],
+  "integrity_sha256": "c27bd795c23f99490a46ce97da7e8bcf5e7fabf545a0389477d7243d05d894ad"
+}

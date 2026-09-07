@@ -1,0 +1,200 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "46112f30-db46-461a-9d84-23bd8d65cfb9",
+  "work_item_id": "ACI-0114",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "1a533662-2bdc-4bff-875c-f21ea2caf6c6",
+  "causation_id": "4fe9cb52-545f-48a3-803f-3e5cd5b3b2df",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/approvals/ACI-0114-correction-care-contract-approval.json",
+        "integrity_sha256": "59a614c0ce894d07de106eaaebb823fbe4013acd0dec7b5e4a8b65fd769de2b7",
+        "classification": "NO_PATIENT_DATA",
+        "note": "临床安全负责人已正式批准 ADR-008 补充 01（更正与 care relationship）契约及 exact commit 7ddb436。"
+      },
+      "issuer": "clinical_safety_owner@construction",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "45327fe538d1033e3812057873a702a099442c577d0e4b205fb6eca07da36334"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/approvals/ACI-0114-correction-care-contract-approval.json",
+      "integrity_sha256": "59a614c0ce894d07de106eaaebb823fbe4013acd0dec7b5e4a8b65fd769de2b7",
+      "classification": "NO_PATIENT_DATA",
+      "note": "临床安全负责人批准 ADR-008 补充 01 契约及 exact commit 7ddb436。"
+    },
+    {
+      "kind": "validation_report",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0114-correction-care-contract-review.json",
+      "integrity_sha256": "a5ecbf76365cf9a2901152719cf4f37e5727a6bf10bf526c988691d8e174e88f",
+      "classification": "NO_PATIENT_DATA",
+      "note": "antigravity@host 对 exact commit 7ddb436 完成独立契约复核，结论 PASS（VR-011402）。"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0114-correction-care-contract-review.json",
+      "integrity_sha256": "11912cd57cc3b08b5e612db594b9333ead592f7551df3cc69be3f0ed4db5e9d5",
+      "classification": "NO_PATIENT_DATA",
+      "note": "更正与 care relationship 补充契约门禁已置为 GRANTED。"
+    },
+    {
+      "kind": "validation_report",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0114-implementation-candidate-independent-review.json",
+      "integrity_sha256": "67bb57b6da1935d9c156998346b41201ec63f844c12725cfb97bb89b59bfbf0f",
+      "classification": "NO_PATIENT_DATA",
+      "note": "copilot@host（非 codex@vm 且非 codex@host）对既有五端点候选 exact commit 3ddbc00 完成独立逐文件代码复核，结论 PASS（VR-011403）；本 TaskRequest 授权在该已验证候选之上继续实施。"
+    },
+    {
+      "kind": "contract",
+      "uri": "git://local/codex/aci-0114-implementation@7ddb4361c9918b8a17c9b48bf3206c9e4facb569/docs/adr/ADR-008-ADDENDUM-01-CORRECTION-AND-CARE-RELATIONSHIP.md",
+      "integrity_sha256": "bb62f61da7507a55a715283399c845349fc5f28e17fb1e6852c41d211b8e70d6",
+      "classification": "NO_PATIENT_DATA",
+      "note": "已批准并独立复核通过的更正命令与 encounter-bound care relationship 精确契约；尚未合并至共享 docs，实施时须以此 exact commit 内容为准并在合并时同步共享文档。"
+    },
+    {
+      "kind": "code",
+      "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/services/integration/src/routes/clinical-records.ts",
+      "integrity_sha256": "e9a4afd31bc22c757c70557d4a0f4796cec672d175e0278eb8d57d793eff9355",
+      "classification": "NO_PATIENT_DATA",
+      "note": "已独立复核通过的既有五端点候选基线（exact commit 3ddbc00），本次实施必须在此基线之上原地扩展，不得重写或绕过既有权限/审计路径。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_AFTER_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0114-CORRECTION-CARE-IMPLEMENTATION-REVIEW",
+        "when": "AFTER_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "integration_tests",
+          "rbac_qualification_tests",
+          "allergy_safety_tests",
+          "durable_audit_tests",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "在既有已独立复核通过的五端点候选（exact commit 3ddbc00）基础上，实施 ADR-008 补充 01 冻结的两项剩余能力：① 服务端验证的 encounter-bound care relationship（以 X-Care-Encounter-Id 作为不可信定位符，由服务端校验其为患者当前 in-progress Encounter 后才允许患者级读取）；② 生命体征与过敏史的 version-aware 更正命令（POST corrections，If-Match、AMEND/ENTERED_IN_ERROR、reasonCode/reasonText、状态感知权限与追加审计），并新增 0009 之后的迁移。",
+  "non_goals": [
+    "不重写或推翻既有五端点候选（3ddbc00）已复核通过的领域校验、权限配对、审计失败关闭与幂等/对账逻辑",
+    "不把病史扩展为 Condition 正式诊断、Composition 正式病历或 MedicationRequest 处方",
+    "不由 AI 自动推断、补全或确认过敏、生命体征、更正原因或明确无过敏状态",
+    "不建立 Medplum 之外的 Observation、AllergyIntolerance 或患者病史事实源",
+    "不违反实施者与验证者分离原则，实施者严禁自我验收",
+    "不在本批次内处置继承的 fast-uri 依赖漏洞（另行单独评估与修复）"
+  ],
+  "allowed_paths": [
+    "services/integration/src/**",
+    "services/integration/migrations/**",
+    "services/integration/package.json",
+    "apps/doctor-web/src/**",
+    "docs/**",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止把空集合或未询问解释为无已知过敏(NKA)；缺少事实时统一返回 NOT_ESTABLISHED",
+    "禁止客户端提供自由文本单位或未经批准的单位换算，必须使用 ADR-008 规定的 canonical UCUM 单位",
+    "禁止客户端自报 performer 或 recorder，必须由服务端 PractitionerRole 派生；更正必须保留原 performer/recorder/recordedDate",
+    "禁止未具备 PHYSICIAN 资格的 DOCTOR 确认/否定过敏、确认 NKA 或执行状态转换类更正",
+    "禁止硬删除 Observation 或 AllergyIntolerance 历史，更正必须使用 version-aware update（If-Match）与追加审计，不得物理覆盖或移除既有版本",
+    "禁止在所需审计失败时完成 Medplum 写入；timeout-after-success 或 outcome 失败时返回 503 CLINICAL_WRITE_OUTCOME_UNKNOWN 并按同一幂等键等待对账",
+    "禁止信任客户端提供的 X-Care-Encounter-Id 而不做服务端 in-progress Encounter 与患者绑定校验；校验失败必须返回与其他不存在资源一致的错误语义，不得泄露患者是否存在",
+    "禁止在普通日志中记录数值、过敏物质、反应文本、更正原因文本、FHIR 原文或患者身份",
+    "禁止实施者对自己的代码候选做最终验收",
+    "禁止将本 TaskRequest 的实施与继承的 fast-uri 依赖漏洞修复混合提交"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA",
+      "note": "临床事实归属、tenant/clinic scope、权限、审计、失败关闭和测试强制规则。"
+    },
+    {
+      "kind": "contract",
+      "uri": "git://local/codex/aci-0114-implementation@7ddb4361c9918b8a17c9b48bf3206c9e4facb569/docs/adr/ADR-008-ADDENDUM-01-CORRECTION-AND-CARE-RELATIONSHIP.md",
+      "integrity_sha256": "bb62f61da7507a55a715283399c845349fc5f28e17fb1e6852c41d211b8e70d6",
+      "classification": "NO_PATIENT_DATA",
+      "note": "更正命令与 encounter-bound care relationship 的精确契约（已批准、已独立复核 PASS），实施必须逐条落实。"
+    },
+    {
+      "kind": "contract",
+      "uri": "git://local/codex/aci-0114-implementation@7ddb4361c9918b8a17c9b48bf3206c9e4facb569/docs/03-FHIR-DATA-MODEL.md",
+      "integrity_sha256": "7c2bcbfde815a34332f1175f4c9462efcc6e513176408798a7e432707d651b6e",
+      "classification": "NO_PATIENT_DATA",
+      "note": "冻结于 7ddb436 的 FHIR 数据模型补充，实施完成后须合并至共享 docs/03。"
+    },
+    {
+      "kind": "contract",
+      "uri": "git://local/codex/aci-0114-implementation@7ddb4361c9918b8a17c9b48bf3206c9e4facb569/docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "a1a5a66c621ef3151d9d2d0d15b22fc4f159c9409299ea420b057584aa613ce6",
+      "classification": "NO_PATIENT_DATA",
+      "note": "冻结于 7ddb436 的 API、幂等、错误信封与更正端点契约补充。"
+    },
+    {
+      "kind": "contract",
+      "uri": "git://local/codex/aci-0114-implementation@7ddb4361c9918b8a17c9b48bf3206c9e4facb569/docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "41d0924ab149c659aa309ef6a6939388a96a0cc94fcc8c1ea67280e478e52bd8",
+      "classification": "NO_PATIENT_DATA",
+      "note": "冻结于 7ddb436 的状态感知更正权限（VITAL_SIGN_CORRECT / ALLERGY_CORRECT）补充。"
+    },
+    {
+      "kind": "spec",
+      "uri": "git://local/codex/aci-0114-implementation@7ddb4361c9918b8a17c9b48bf3206c9e4facb569/docs/10-AUDIT-SPEC.md",
+      "integrity_sha256": "7122d7742808f5edf3c0f63b67a3557220b1a55f28531683e059b6a23f362866",
+      "classification": "NO_PATIENT_DATA",
+      "note": "冻结于 7ddb436 的更正追加审计与最小化日志边界补充。"
+    },
+    {
+      "kind": "spec",
+      "uri": "git://local/codex/aci-0114-implementation@7ddb4361c9918b8a17c9b48bf3206c9e4facb569/docs/16-TEST-STRATEGY.md",
+      "integrity_sha256": "3cebdbe46141e6259f5cf2c1a7d83f11635f7160830d85dbf8e29ccef2b023d1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "冻结于 7ddb436 的更正与 care relationship 测试边界补充。"
+    },
+    {
+      "kind": "test",
+      "uri": "git://local/codex/aci-0114-implementation@3ddbc00f89c258b2193f14417b25fabb1fff02f5/services/integration/src/routes/clinical-records.test.ts",
+      "integrity_sha256": "f78dc55de2ae21ca67e6aecce3f68be080469d612daa01a25f27b5b0e29fa305",
+      "classification": "NO_PATIENT_DATA",
+      "note": "已独立复核通过的既有路由测试基线，新增更正/care-relationship 测试须与既有用例共存并全部保持通过。"
+    }
+  ],
+  "expected_outputs": [
+    "GET 患者级生命体征/过敏史读取新增服务端 encounter-bound care relationship 校验（X-Care-Encounter-Id 不可信定位符 + 服务端 in-progress Encounter 与患者绑定校验）",
+    "POST /v1/patients/:patientId/vital-signs/:observationId/corrections 与 POST /v1/patients/:patientId/allergies/:allergyId/corrections 两条 version-aware 更正端点",
+    "0009 之后的新迁移（如需要），覆盖更正追加审计所需的最小字段",
+    "覆盖 care relationship 拒绝、AMEND/ENTERED_IN_ERROR、If-Match 冲突、状态感知权限与追加审计的单元/契约/负向测试",
+    "更新后的 AgentOutput 交付工件及待独立复核记录，明确标注与既有五端点候选（3ddbc00）的关系"
+  ],
+  "acceptance_criteria": [
+    "X-Care-Encounter-Id 仅作为不可信定位符使用；服务端必须校验该 Encounter 处于 in-progress、属于当前 tenant/clinic scope 且绑定到目标 patientId，校验失败返回与资源不存在一致的错误，不泄露患者存在性",
+    "两条更正端点均要求 If-Match 版本头，版本不一致返回 409；更正保留原 performer/recorder/recordedDate，仅追加新版本与追加审计，不物理覆盖历史",
+    "AMEND 更正需要新的合法数值/编码及 reasonCode/reasonText；ENTERED_IN_ERROR 更正需要 reasonCode/reasonText 且不得再被进一步 AMEND",
+    "VITAL_SIGN_CORRECT 与 ALLERGY_CORRECT 为状态感知权限：不得让 NURSE 借助更正路径绕过 PHYSICIAN 专属的验证状态转换",
+    "既有五端点候选（3ddbc00）已复核通过的定向与全量测试（Integration 44 files/245 tests、Doctor Web 1 file/16 tests、typecheck/lint/build/Prettier）在新增改动后必须继续全部通过",
+    "实施后生成规范 AgentOutput 并由非本次实施主体的独立 AI 主体复审"
+  ],
+  "fallback": "审计不可用、Encounter 绑定校验失败或外部服务故障时安全失败关闭返回相应错误，保留人工病历与手工操作流程；不确定的更正写入结果按原幂等键等待对账，不自动重试。",
+  "integrity_sha256": "d78f0ff726f388f3f446a13838c09b5ef5e5b1458fb1ebb1a64db5aed360322f"
+}

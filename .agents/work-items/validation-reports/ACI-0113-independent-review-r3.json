@@ -1,0 +1,107 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-011303",
+  "work_item_id": "ACI-0113",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "copilot@host",
+  "validation_principal": "codex@vm",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "delivery/dlv00-clean-baseline@36f439c7e37d36231c7bd655b1fae204b0bb551a plus dirty working tree reviewed at 2026-09-05T15:34:56+08:00",
+  "commands": [
+    "independent byte-level review of ACI-0113 AgentOutput, WorkItem, superseding TaskRequest and prior VR-0113-R2",
+    "Codex bundled Node script: SHA256(JSON.stringify(object without integrity_sha256, null, 2)) self-hash verification for AgentOutput and WorkItem",
+    "Codex bundled Node script: SHA256 readback for all repo:// references in TaskRequest, AgentOutput and WorkItem, stripping URI fragments",
+    "Codex bundled Node script: SHA256 readback for all 13 AgentOutput business artifacts",
+    "C:/Temp/aci0113-r2-review-20260905-1428/node_modules/.bin/prettier.cmd --check on current UNC AgentOutput and WorkItem using Codex bundled Node 24 runtime",
+    "node .agents/scripts/check-governance.mjs; node .agents/scripts/check-work-items.mjs; node .agents/scripts/check-handoffs.mjs",
+    "git -c safe.directory=%(prefix)///vmware-host/Shared Folders/Clinic Management System diff --check"
+  ],
+  "results": [
+    {
+      "command": "AgentOutput and WorkItem scoped Prettier check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0113.json",
+        "integrity_sha256": "0b733deca8feffe0c9038573e540c18d87e4acd0ad62b4d9721c0b887b8bb77f"
+      }
+    },
+    {
+      "command": "AgentOutput and WorkItem canonical self-hash verification",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0113.json",
+        "integrity_sha256": "0b733deca8feffe0c9038573e540c18d87e4acd0ad62b4d9721c0b887b8bb77f"
+      }
+    },
+    {
+      "command": "controlled-reference SHA256 readback (25 of 25 match)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0113.json",
+        "integrity_sha256": "4595c39e27cc9fba604c53210086d71cdace13dc98c7c6c9be184cd005f92791"
+      }
+    },
+    {
+      "command": "AgentOutput business artifact SHA256 readback (13 of 13 match and unchanged from batch 2)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0113.json",
+        "integrity_sha256": "0b733deca8feffe0c9038573e540c18d87e4acd0ad62b4d9721c0b887b8bb77f"
+      }
+    },
+    {
+      "command": "governance construction, work-item and handoff checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/scripts/check-work-items.mjs",
+        "integrity_sha256": "fc1bbf21112b03fbbcac56bd4bdda1922522e964ba1cb8d4334c8e7732a1576c"
+      }
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0113-independent-review-r2.json",
+        "integrity_sha256": "0d8200ba14d40eae89d237b3abf016e941091ea3790e99760559e4663f89252b"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离成立：返工批次 3 实施主体 copilot@host 与第四次独立验证主体 codex@vm 不同。",
+    "VR-0113-R2 的唯一阻断已闭环：当前 AgentOutput 与 WorkItem 均通过定向 Prettier，AgentOutput 完整文件哈希与 WorkItem agent_output_ref 一致。",
+    "AgentOutput 自哈希 15487a93c523b54e08fa9a807b92cec6a5d3ed1d2f25e2993f0190926031007f 与 WorkItem 自哈希 921a23738f8e75e1ef6df1d54aff8ceebb37f0bc1fafd3e21edb5e1e86fa67d1 均按规范算法独立重算一致。",
+    "TaskRequest、AgentOutput 与 WorkItem 中 25 个本地 repo 引用全部 SHA256 匹配；13 个业务候选工件哈希与返工批次 2 一致。",
+    "因返工批次 3 仅改变治理 JSON 的空白格式与引用哈希，第三次复审已通过的 39 项定向测试、208 项 Integration、16 项 Doctor Web、typecheck、ESLint 与 build 证据仍绑定相同业务工件字节；本轮未虚构为重新执行。",
+    "Medplum 仍为 Encounter 唯一事实源；本轮未改变 tenant/clinic scope、服务端授权、患者确认绑定、访问审计或 fail-closed 边界。"
+  ],
+  "unverified_items": [
+    "本轮未重新运行功能测试；依据 13/13 业务工件字节未变化，沿用 VR-0113-R2 的隔离功能验证证据。",
+    "未连接真实 Medplum OAuth/FHIR、OIDC、PostgreSQL 或浏览器 E2E，故结论不代表 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。",
+    "当前候选绑定 HEAD 加脏工作树而非独立候选提交；共享工作树仍包含多批未提交资产。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0113.json",
+      "integrity_sha256": "4595c39e27cc9fba604c53210086d71cdace13dc98c7c6c9be184cd005f92791"
+    },
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0113.json",
+      "integrity_sha256": "0b733deca8feffe0c9038573e540c18d87e4acd0ad62b4d9721c0b887b8bb77f"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0113-independent-review-r2.json",
+      "integrity_sha256": "0d8200ba14d40eae89d237b3abf016e941091ea3790e99760559e4663f89252b"
+    },
+    {
+      "uri": "repo://services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+      "integrity_sha256": "395310127c3ecf7b639896e2660dd9000a3bc6be566844d339c6f674685af365"
+    }
+  ],
+  "integrity_sha256": "b662dd0dc38a3f45d506234a3d637bacd643f311a213f8396fef2bc912f20f70"
+}

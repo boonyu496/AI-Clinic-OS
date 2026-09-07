@@ -1,0 +1,110 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0114",
+  "title": "ACI-0114 生命体征与过敏史读写（Observation/AllergyIntolerance）",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "在 services/integration 中实施 Observation 生命体征与 AllergyIntolerance 过敏史的最小服务端读写切片。前置基线、ADR-008 契约、临床安全人工审批（NOT_ESTABLISHED 方案）与独立复核（VR-011401 PASS）均已闭环，业务实现路径已开放。",
+  "non_goals": [
+    "当前批次不修改 shared checkout 的临床业务代码、迁移、依赖或运行配置",
+    "不实现 Condition 正式诊断、Composition 正式病历、MedicationRequest 处方或任何 AI 自动临床确认",
+    "不建立 Medplum 之外的第二套 Observation、AllergyIntolerance 或患者病史事实源",
+    "不绕过 ACI-0113 ACCEPTED、干净候选 SHA、临床安全门禁或其他 AI 独立复审"
+  ],
+  "allowed_paths": [
+    "services/integration/src/**",
+    "services/integration/migrations/**",
+    "services/integration/package.json",
+    "apps/doctor-web/src/**",
+    "docs/**",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止把空集合或未询问解释为无已知过敏(NKA)；缺少事实时统一返回 NOT_ESTABLISHED",
+    "禁止客户端提供自由文本单位或未经批准的单位换算，必须使用 ADR-008 规定的 canonical UCUM 单位",
+    "禁止客户端自报 performer 或 recorder，必须由服务端 PractitionerRole 派生",
+    "禁止未具备 PHYSICIAN 资格的 DOCTOR 确认/否定过敏或确认 NKA",
+    "禁止硬删除 Observation 或 AllergyIntolerance 历史，更正必须使用 version-aware update 与追加审计",
+    "禁止在所需审计失败时完成 Medplum 写入；timeout-after-success 或 outcome 失败时返回 503 CLINICAL_WRITE_OUTCOME_UNKNOWN 并按同一幂等键等待对账",
+    "禁止在普通日志中记录数值、过敏物质、反应文本、FHIR 原文或患者身份",
+    "禁止实施者对自己的代码候选做最终验收"
+  ],
+  "acceptance_criteria": [
+    "ACI-0113 已达到 ACCEPTED，代码基线 9d60d296c88c5b0ca708fc6dc0e4e5fd7e91beb0 与契约候选 683ca6396f05a44c8ef89d653373e1e22d77b6da 均来自隔离干净工作树",
+    "superseding TaskRequest 在实现前冻结 Observation code/unit/value/performer/effective time、AllergyIntolerance 状态/更正语义、缺少事实时 NOT_ESTABLISHED、API、权限、审计与对账契约；UNKNOWN/NOT_ASKED 持久化区分须另行批准 FHIR List 范围",
+    "仅实现 Observation 与 AllergyIntolerance，Medplum 保持唯一临床事实源，Condition/正式病历/处方不进入范围",
+    "服务端强制 tenant/clinic/patient/Encounter scope、actor/action/qualification；跨范围不泄露存在性",
+    "敏感读写 append-only 审计、幂等、timeout-after-success/重复/乱序/部分成功/对账与稳定 typed error 全部有实现和负向测试",
+    "更正与 care relationship 补充契约必须由临床安全负责人批准，并由非 codex@vm/codex@host 主体对 exact commit 独立复核后，才可签发剩余端点的 superseding TaskRequest",
+    "定向和全量测试、typecheck、lint、Prettier、build、治理检查通过，并由非 codex@vm 的独立主体复审"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0114-owner-final-acceptance.json",
+    "integrity_sha256": "911833225827ae3a4d6d58bec896c6a083b49fece6968aad1e84ce19b13a1ab3"
+  },
+  "clinical_safety_contract_gate": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0114-clinical-safety-contract-review.json",
+    "integrity_sha256": "1c84fff2db8e9c313abfa758fb85ca344fd4f5aa39c8ca9184e78df1523dc9a4"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0114.json",
+    "integrity_sha256": "f20725e7828e17367863061d703794ee8009d6990b05fe688834b188bce9464b"
+  },
+  "prior_task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0114.batch1.json",
+    "integrity_sha256": "6ee127af84200cbb8d6abc106b5ee029ea14ea5387ef4bc3e6e31191a9a99fd2"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0114.json",
+    "integrity_sha256": "5587d82a0b1ab89cb056f260489a118a513dfb1f2cbd575cf83da3d2eb761a21"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0114-implementation-candidate-independent-review-1675c26.json",
+    "integrity_sha256": "608cfb18fc7087db1866393c9501447d14fec12175550737790d59baf6d90656"
+  },
+  "dependencies": ["ACI-0113"],
+  "notes": "项目所有者于 2026-09-06 以指令「批准 ACI-0114 最终验收」签发最终人工验收。候选 exact commit 1675c265f6428f1ff890bec716c95001686f2d7c，独立复核 VR-011405 PASS。工单 ACCEPTED。同日所有者另行授权合入交付分支：本地 fast-forward delivery/dlv00-clean-baseline 36f439c -> 1675c26。未 push、未部署；真实 Medplum/OIDC/PostgreSQL、E2E、CI 与生产使用仍不在批准内。",
+  "candidate_independent_review_report": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0114-implementation-candidate-independent-review.json",
+    "integrity_sha256": "67bb57b6da1935d9c156998346b41201ec63f844c12725cfb97bb89b59bfbf0f"
+  },
+  "correction_care_implementation_review_report": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0114-implementation-candidate-independent-review-bb998bd.json",
+    "integrity_sha256": "4ad5f540feb01f365f39f97d43536ebec9b3c63efcce4d135715b88ef3df18d0"
+  },
+  "contract_addendum_gate": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0114-correction-care-contract-review.json",
+    "integrity_sha256": "11912cd57cc3b08b5e612db594b9333ead592f7551df3cc69be3f0ed4db5e9d5"
+  },
+  "contract_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0114-clinical-safety-contract-approval.json",
+    "integrity_sha256": "3f42986b15e23ee9a1b3c4195b9901e84dfa1f433f663bb4f023790eb97dd3c4"
+  },
+  "contract_validation_report": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0114-contract-independent-review.json",
+    "integrity_sha256": "85069a766cfcd06d4b66c54eaf35e169a911c23087c40ec2177836e543239cee"
+  },
+  "contract_addendum_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0114-correction-care-contract-approval.json",
+    "integrity_sha256": "59a614c0ce894d07de106eaaebb823fbe4013acd0dec7b5e4a8b65fd769de2b7"
+  },
+  "contract_addendum_validation_report": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0114-correction-care-contract-review.json",
+    "integrity_sha256": "a5ecbf76365cf9a2901152719cf4f37e5727a6bf10bf526c988691d8e174e88f"
+  },
+  "integrity_sha256": "7d2cb87e6f28b52f7e692f007ca15a524c6bce4d30a3b887f7d52802b86c5f7b"
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0140",
+  "scope": "将已通过 VR-014001 独立复核且经所有者最终验收的 exact commit f6275f8 本地 fast-forward 合入 delivery/dlv00-clean-baseline",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-06T12:07:13+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "请按照你的建议继续执行",
+  "prior_owner_acceptance": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0140-owner-final-acceptance.json",
+    "integrity_sha256": "f010ce8c30bcebf0413f59c7f52b5860b9a2710217795a12bb93f5eea192849e"
+  },
+  "reviewed_report": {
+    "report_id": "VR-014001",
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0140-independent-review.json",
+    "integrity_sha256": "f3315de11467e4b3764ebba334a17f6354a600bfd334bbcb30e42a81d392fc90",
+    "conclusion": "PASS"
+  },
+  "candidate_commit": "f6275f83cb799c4b1d1322872eeab733f6403426",
+  "candidate_tree": "5cc12ae290b78b0904cd4f88d044a44f7e27615e",
+  "delivery_branch": "delivery/dlv00-clean-baseline",
+  "pre_merge_delivery_commit": "a24884316fd218ace06b6e5baf627617ca6dd9cf",
+  "merge_method": "git merge --ff-only",
+  "verification_summary": {
+    "staged_scope": "8 个白名单文件，未引入未知文件，无凭据或患者数据",
+    "exact_tree": "提交 tree 与合入后 delivery tree 均为 5cc12ae290b78b0904cd4f88d044a44f7e27615e",
+    "tests": "domain/route 32 tests、live 3 files / 7 tests、Integration 47 files / 274 tests、Doctor Web 1 file / 16 tests、typecheck、lint、build 与 Prettier 全部 PASS",
+    "ancestry": "f6275f8 的直接父提交为 a248843；delivery/dlv00-clean-baseline 从 a248843 fast-forward 到 f6275f8",
+    "shared_worktree_protection": "合入在隔离 worktree 中完成；未切换、覆盖或清理共享脏工作树",
+    "remote_state": "origin/delivery/dlv00-clean-baseline 保持 1675c26；本授权和执行均未 push"
+  },
+  "decision": "ACCEPTED_MERGE_TO_DELIVERY_LOCAL_FF_ONLY",
+  "boundaries": [
+    "只允许 delivery/dlv00-clean-baseline 本地 fast-forward，禁止 rebase、amend、force 或覆盖共享脏工作树",
+    "本授权明确不包含 git push origin、PR、部署、上线或生产临床使用",
+    "不得夹带其他未经独立复核和审批的改动",
+    "合入后仍保持实验室级 INTEGRATION-VERIFIED 证据等级"
+  ],
+  "integrity_sha256": "1d0333d36cd21c546c6936658233005254509d6cd01f9e4937d3e06dc1d55c4d"
+}

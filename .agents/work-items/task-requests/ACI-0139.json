@@ -1,0 +1,122 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "a1b2c3d4-0139-4111-8111-000000000001",
+  "work_item_id": "ACI-0139",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "correlation_id": "a1b2c3d4-0139-4222-8222-000000000002",
+  "causation_id": "a1b2c3d4-0139-4333-8333-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0139-platform-integration-environment.json",
+        "integrity_sha256": "9dfc7c5669c7bbab23c910fdee12d132a76f6361c28c6f12d3185f00fc67876b",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者已授权本机 docker compose 合成实验室执行；独立复核仍待另一 AI。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "b8301d6257986568eee62784d8ec2e0bfb54fa7e9fec639d0afd2ec27b5dce36"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/approvals/ACI-0114-owner-final-acceptance.json",
+      "integrity_sha256": "911833225827ae3a4d6d58bec896c6a083b49fece6968aad1e84ce19b13a1ab3",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0114 已获项目所有者最终人工验收（ACCEPTED），候选 exact commit 1675c26。"
+    },
+    {
+      "kind": "validation_report",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0114-implementation-candidate-independent-review-1675c26.json",
+      "integrity_sha256": "608cfb18fc7087db1866393c9501447d14fec12175550737790d59baf6d90656",
+      "classification": "NO_PATIENT_DATA",
+      "note": "独立复核 VR-011405 PASS；本工单在该已验收候选之上做真实平台集成与 E2E 验证，不修改临床业务逻辑。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0139-PLATFORM-INTEGRATION-ENVIRONMENT",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_OR_REJECT",
+        "evidence_kinds": ["contract", "test", "audit"]
+      }
+    ]
+  },
+  "objective": "对已验收的 ACI-0114 生命体征（Observation）与过敏史（AllergyIntolerance）最小服务端读写切片（exact commit 1675c26），在受控合成数据的真实 Medplum、OIDC 与 PostgreSQL 环境执行集成与端到端验证，取得交付计划 CLIN-01 的 INTEGRATION-VERIFIED 证据。本工单不修改临床业务逻辑、契约或迁移语义，仅新增测试/夹具/运行文档并如实记录证据。",
+  "non_goals": [
+    "不修改 ACI-0114 已验收的领域校验、权限配对、审计失败关闭、幂等/对账或 AMEND 状态保持逻辑",
+    "不导出或写入任何真实患者数据；仅使用受控合成数据",
+    "不扩展到 Condition 正式诊断、Composition 正式病历、MedicationRequest 处方或 ACI-0115 正式病历确认",
+    "不在本工单内处置继承的 fast-uri 依赖漏洞（另行单独评估与修复）",
+    "不把本工单验证结论解释为部署或生产临床使用授权"
+  ],
+  "allowed_paths": [
+    "services/integration/src/**/*.test.ts",
+    "services/integration/src/testing/**",
+    "services/integration/migrations/**",
+    "infra/docker/**",
+    ".env.example",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/15-*",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止在无项目所有者签发的环境/凭据门禁前连接任何真实平台或写入数据",
+    "禁止使用真实患者数据、生产凭据或将凭据、令牌写入仓库或普通日志",
+    "禁止为使 E2E 通过而删除、跳过或弱化既有测试或安全负向用例",
+    "禁止修改 ACI-0114 已验收的临床业务代码来迁就环境差异；如发现契约缺口须停止并另开受控修复工单",
+    "禁止实施主体对自己的验证候选做最终验收",
+    "禁止把继承的 fast-uri 依赖漏洞修复混入本工单提交"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA",
+      "note": "临床事实归属、tenant/clinic scope、权限、审计、失败关闭与测试强制规则。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/ACI-0114.json",
+      "integrity_sha256": "135ec1a07e580d097b629011983ac04dd49cce5df38f0756698b54b5ee9da201",
+      "classification": "NO_PATIENT_DATA",
+      "note": "被验证切片的受控工单与验收边界。"
+    }
+  ],
+  "expected_outputs": [
+    "隔离 PostgreSQL 上实跑迁移 0008/0009/0010 的建表、索引、幂等重入与回滚证据",
+    "真实 OIDC principal 解析与服务端授权/资格校验的集成测试证据（含跨租户/跨范围/资格不足负向场景）",
+    "真实 Medplum 合成数据上的读写 contract/integration 证据：NOT_ESTABLISHED、canonical UCUM、performer 服务端派生、care relationship 校验、version-aware 更正与 AMEND 状态保持",
+    "写入可靠性 E2E：timeout-after-success、重复/乱序、部分成功与 503 CLINICAL_WRITE_OUTCOME_UNKNOWN 周期对账",
+    "读写审计失败 fail-closed 且零数据泄露的 E2E 证据",
+    "如实标注证据等级的 AgentOutput 与独立复核记录，明确区分 INTEGRATION-VERIFIED 与 E2E-VERIFIED"
+  ],
+  "acceptance_criteria": [
+    "环境/凭据人工门禁 GATE-ACI0139-PLATFORM-INTEGRATION-ENVIRONMENT 已由项目所有者签发为 GRANTED，且使用受控合成数据而非真实患者数据",
+    "迁移 0008/0009/0010 在隔离 PostgreSQL 上前滚与回滚均通过，历史数据处理与幂等重入有证据",
+    "真实 OIDC/Medplum/PostgreSQL 集成与 E2E 覆盖正向与全部关键负向场景，结论如实标注为 INTEGRATION-VERIFIED / E2E-VERIFIED",
+    "既有 Integration 259 与 Doctor Web 16 测试在集成环境下继续全部通过，无为通过而弱化的测试",
+    "实施主体与验证主体分离，且实施者不做自我最终验收；高风险结论经非实施主体独立复核",
+    "typecheck、lint、Prettier、build 与治理检查通过，凭据与患者数据零泄露"
+  ],
+  "fallback": "环境或凭据未就绪、门禁未签发、审计不可用或外部平台故障时一律 STOP_NO_WRITE：保留手工病历与手工操作流程，不连接真实平台，不猜测结果；不确定的写入结果按原幂等键等待对账，不自动重试。",
+  "integrity_sha256": "62e3e93773ce35c4d4c8bd383b9a12ba4a8a141bcf62969bd19991e7a6ca45ef"
+}
