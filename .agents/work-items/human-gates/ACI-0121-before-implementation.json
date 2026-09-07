@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0121-MIGRATION-REMAP",
+  "work_item_id": "ACI-0121",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Cursor task to continue executing ACI-0121",
+  "owner_instruction_summary": "请继续执行 ACI-0121",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "required_evidence": [
+    "交付队列人类门禁：迁移重排方案评审（本记录冻结 0004/0005，0014 承载剂量规格）",
+    "前置 ACI-0116 已 ACCEPTED 并已合入交付基线",
+    "干净隔离基线 3cb9c7debe8f3bbefc90248f6328fb4f5a55565f",
+    "三主体分离：implementation cursor@host，validation antigravity@host，approval project_owner@ai-clinic-os"
+  ],
+  "note": "本门禁授权受控剂量模型与迁移编号重排文档化，不授权处方签方、Safety Engine、ERP 换算、push 或生产部署。",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0121-owner-execution-authorization.json",
+    "integrity_sha256": "39aa6c9dca98b3c280e135cda6611a9f76816fe74ae2452a14ac6703a573e28a"
+  },
+  "integrity_sha256": "7ce98db6133d2f197277fc3e7ed850ba195dd520ece580e22284daa126fe55c0"
+}

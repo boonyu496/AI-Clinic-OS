@@ -1,0 +1,34 @@
+import { readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+
+const migrationsDirectory = join(
+  dirname(fileURLToPath(import.meta.url)),
+  "../../migrations",
+);
+
+describe("integration migration numbering", () => {
+  it("keeps shared 0004/0005 as catalog and inventory snapshots", () => {
+    const names = readdirSync(migrationsDirectory)
+      .filter((name) => name.endsWith(".sql"))
+      .sort();
+
+    expect(names).toContain("0004_create_drug_catalog_item.sql");
+    expect(names).toContain("0005_create_inventory_status_snapshot.sql");
+    expect(names.filter((name) => name.startsWith("0004_"))).toEqual([
+      "0004_create_drug_catalog_item.sql",
+    ]);
+    expect(names.filter((name) => name.startsWith("0005_"))).toEqual([
+      "0005_create_inventory_status_snapshot.sql",
+    ]);
+    expect(
+      names.some(
+        (name) =>
+          name.includes("diagnosis_draft") ||
+          name.includes("prescription_draft"),
+      ),
+    ).toBe(false);
+    expect(names).toContain("0014_create_drug_dose_profile.sql");
+  });
+});

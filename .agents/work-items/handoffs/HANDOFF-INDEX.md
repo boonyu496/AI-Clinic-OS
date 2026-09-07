@@ -1,3 +1,4 @@
+| ACI-0121 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成剂量模型与 0004/0005 重排候选；待 `antigravity@host` 独立复核。未 merge/push/deploy。 |
 | ACI-0120 | READY_FOR_IMPLEMENTATION | 项目所有者批准音频保留策略门禁；`antigravity@host` 领取并在隔离工作树 `C:/Temp/aci0120-audio-retention` 准备实施。真实 Provider 保持锁闭。未 merge/push/deploy。 |
 
 > | ACI-0105 | DONE | 独立复核 PASS，项目负责人已批准；不开始 ACI-0106。 |

@@ -1,0 +1,74 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0121",
+  "title": "ACI-0121 药品/剂量模型与 0004/0005 迁移重排",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "在隔离干净基线 3cb9c7d 上实现 RX-01 ACI-0121：冻结共享 0004/0005，以 0014 建立临床剂量规格读模型，并文档化 d2a2251 编号重排。",
+  "non_goals": [
+    "不改写已共享的 0004/0005 迁移",
+    "不吸收 diagnosis_draft，不实现处方草稿/签方",
+    "不实现 Safety Engine 或 ERP 单位换算",
+    "不直接推送交付分支、不部署生产"
+  ],
+  "allowed_paths": [
+    "services/integration/migrations/**",
+    "services/integration/src/domain/drug*.ts",
+    "services/integration/src/database/local-drug-catalog*.ts",
+    "services/integration/src/database/migration-numbering.test.ts",
+    "services/integration/src/ports/drug*.ts",
+    "services/integration/src/routes/drug-catalog*.ts",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "docs/adr/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止改写共享迁移 0004/0005",
+    "禁止实现处方签方、Safety Engine 或 ERP 换算",
+    "禁止把缺失剂量规格发明为 UNKNOWN 或浮点数量",
+    "禁止实施者对自己的高风险候选做最终验收"
+  ],
+  "acceptance_criteria": [
+    "共享 0004/0005 文件名与职责不变",
+    "0014 创建空的 tenant/clinic 剂量规格表",
+    "剂量强度为十进制字符串；禁止 UNKNOWN；缺失规格省略字段",
+    "目录只读 API 可返回 doseProfile，无新写接口",
+    "全量类型检查、代码规范、测试套件与构建通过",
+    "由 antigravity@host 独立复核；实施者不得最终验收"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0121-before-implementation.json",
+    "integrity_sha256": "5aae1f41d338d484bfdd7779d0f749a1ef1b41ce7765141ce999fdeaec614aea"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0121.json",
+    "integrity_sha256": "7bafcf279018b5e2ea2aff6df4abcc19f2bd5f887b07acf8af3d49c0be68e962"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0121-owner-execution-authorization.json",
+    "integrity_sha256": "39aa6c9dca98b3c280e135cda6611a9f76816fe74ae2452a14ac6703a573e28a"
+  },
+  "dependencies": ["ACI-0116"],
+  "notes": "实施完成（cursor@host）。隔离工作树 C:/Temp/aci0121-drug-dose-model 已通过 typecheck/lint/prettier/test/build 与治理三检。交由 antigravity@host 独立复核。未 merge/push/deploy。",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0121.json",
+    "integrity_sha256": "91a7376a40d89ad1862e26e4d85f729d33a126fc9e58910b5be7e5a0df2fe4e4"
+  },
+  "integrity_sha256": "998d0828ee8cf940261b917fe30d0459a2cf94c98ec9f0c99531d1e080bb013f"
+}

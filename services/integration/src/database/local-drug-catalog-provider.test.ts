@@ -18,6 +18,9 @@ function row(overrides: Record<string, unknown> = {}) {
     source_system: "LOCAL_MVP" as const,
     created_at: new Date("2026-08-21T00:00:00.000Z"),
     updated_at: new Date("2026-08-21T01:00:00.000Z"),
+    strength_amount: null,
+    strength_unit: null,
+    dispensing_unit: null,
     ...overrides,
   };
 }
@@ -58,9 +61,10 @@ describe("LocalDrugCatalogProvider", () => {
 
     const sql = db.query.mock.calls[0]?.[0] as string;
     const values = db.query.mock.calls[0]?.[1] as unknown[];
-    expect(sql).toContain("tenant_id = $1");
-    expect(sql).toContain("clinic_id = $2");
-    expect(sql).toContain("search_terms ILIKE");
+    expect(sql).toContain("LEFT JOIN drug_dose_profile");
+    expect(sql).toContain("drug_catalog_item.tenant_id = $1");
+    expect(sql).toContain("drug_catalog_item.clinic_id = $2");
+    expect(sql).toContain("drug_catalog_item.search_terms ILIKE");
     expect(values).toEqual(["tenant-a", "clinic-a", "阿莫西林"]);
   });
 
@@ -84,6 +88,70 @@ describe("LocalDrugCatalogProvider", () => {
       "clinic-a",
       "8faa5868-e2ad-4e1a-95b9-85c6f4e0c101",
     ]);
+    expect(db.query.mock.calls[0]?.[0]).toContain(
+      "LEFT JOIN drug_dose_profile",
+    );
+  });
+
+  it("attaches an explicit dose profile when the catalog row has one", async () => {
+    const db = database([
+      {
+        rows: [
+          row({
+            strength_amount: "250.000000",
+            strength_unit: "mg",
+            dispensing_unit: "capsule",
+          }),
+        ],
+      },
+    ]);
+    const provider = new LocalDrugCatalogProvider(db);
+
+    await expect(
+      provider.findById(
+        { tenantId: "tenant-a", clinicId: "clinic-a" },
+        "8faa5868-e2ad-4e1a-95b9-85c6f4e0c101",
+      ),
+    ).resolves.toMatchObject({
+      doseProfile: {
+        strengthAmount: "250",
+        strengthUnit: "mg",
+        dispensingUnit: "capsule",
+      },
+    });
+  });
+
+  it("omits doseProfile when no profile row exists instead of inventing units", async () => {
+    const db = database([{ rows: [row()] }]);
+    const provider = new LocalDrugCatalogProvider(db);
+    const item = await provider.findById(
+      { tenantId: "tenant-a", clinicId: "clinic-a" },
+      "8faa5868-e2ad-4e1a-95b9-85c6f4e0c101",
+    );
+
+    expect(item?.doseProfile).toBeUndefined();
+  });
+
+  it("fails closed when a stored dose profile is incomplete", async () => {
+    const db = database([
+      {
+        rows: [
+          row({
+            strength_amount: "250",
+            strength_unit: "mg",
+            dispensing_unit: null,
+          }),
+        ],
+      },
+    ]);
+    const provider = new LocalDrugCatalogProvider(db);
+
+    await expect(
+      provider.findById(
+        { tenantId: "tenant-a", clinicId: "clinic-a" },
+        "8faa5868-e2ad-4e1a-95b9-85c6f4e0c101",
+      ),
+    ).rejects.toThrowError("药品剂量规格不完整");
   });
 
   it("returns undefined for an item that is absent from the requested scope", async () => {

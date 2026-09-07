@@ -197,6 +197,13 @@ export interface AiDraft {
   reviewedAt?: string;
 }
 
+export interface DrugDoseProfile {
+  strengthAmount: string;
+  strengthUnit: "mg" | "mcg" | "g" | "mL" | "IU" | "unit";
+  dispensingUnit:
+    "tablet" | "capsule" | "drop" | "puff" | "mL" | "patch" | "unit";
+}
+
 export interface DrugCatalogItem {
   id: string;
   name: string;
@@ -210,6 +217,7 @@ export interface DrugCatalogItem {
   sourceSystem: "LOCAL_MVP";
   createdAt: string;
   updatedAt: string;
+  doseProfile?: DrugDoseProfile;
 }
 
 export interface InventoryStatusSnapshot {

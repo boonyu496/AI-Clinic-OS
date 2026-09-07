@@ -84,6 +84,41 @@ describe("drug catalog API", () => {
     });
   });
 
+  it("returns an optional clinical dose profile without treating it as a prescription", async () => {
+    const drugCatalogReader = reader();
+    drugCatalogReader.findById.mockResolvedValue(
+      item({
+        doseProfile: {
+          strengthAmount: "250",
+          strengthUnit: "mg",
+          dispensingUnit: "capsule",
+        },
+      }),
+    );
+    const app = buildApp({ drugCatalogReader, principalResolver: doctor });
+    apps.push(app);
+
+    const response = await app.inject({
+      method: "GET",
+      url: `/v1/drugs/${drugId}`,
+      headers,
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toMatchObject({
+      data: {
+        drug: {
+          id: drugId,
+          doseProfile: {
+            strengthAmount: "250",
+            strengthUnit: "mg",
+            dispensingUnit: "capsule",
+          },
+        },
+      },
+    });
+  });
+
   it("returns a scoped single catalog item without exposing tenant or clinic fields", async () => {
     const drugCatalogReader = reader();
     const app = buildApp({ drugCatalogReader, principalResolver: doctor });

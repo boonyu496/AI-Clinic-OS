@@ -2,6 +2,12 @@ import type {
   DrugCatalogItem,
   DrugCatalogStatus,
 } from "../domain/drug-catalog.js";
+import {
+  parseDrugDoseProfile,
+  type ClinicalDispensingUnit,
+  type ClinicalStrengthUnit,
+  type DrugDoseProfile,
+} from "../domain/drug-dose.js";
 import type { ResourceScope } from "../domain/authorization.js";
 import type {
   DrugCatalogReader,
@@ -28,23 +34,54 @@ interface DrugCatalogItemRow {
   source_system: "LOCAL_MVP";
   created_at: Date;
   updated_at: Date;
+  strength_amount: string | null;
+  strength_unit: ClinicalStrengthUnit | null;
+  dispensing_unit: ClinicalDispensingUnit | null;
 }
 
 const SELECT_COLUMNS = `
-  id,
-  name,
-  generic_name,
-  brand_name,
-  specification,
-  dosage_form,
-  category,
-  base_stock_unit,
-  status,
-  source_system,
-  created_at,
-  updated_at`;
+  drug_catalog_item.id,
+  drug_catalog_item.name,
+  drug_catalog_item.generic_name,
+  drug_catalog_item.brand_name,
+  drug_catalog_item.specification,
+  drug_catalog_item.dosage_form,
+  drug_catalog_item.category,
+  drug_catalog_item.base_stock_unit,
+  drug_catalog_item.status,
+  drug_catalog_item.source_system,
+  drug_catalog_item.created_at,
+  drug_catalog_item.updated_at,
+  drug_dose_profile.strength_amount,
+  drug_dose_profile.strength_unit,
+  drug_dose_profile.dispensing_unit`;
+
+function optionalDoseProfile(
+  row: DrugCatalogItemRow,
+): DrugDoseProfile | undefined {
+  const present = [
+    row.strength_amount,
+    row.strength_unit,
+    row.dispensing_unit,
+  ].filter((value) => value != null && value !== "");
+
+  if (present.length === 0) {
+    return undefined;
+  }
+
+  if (present.length !== 3) {
+    throw new Error("药品剂量规格不完整，已拒绝猜测缺失字段。");
+  }
+
+  return parseDrugDoseProfile({
+    strengthAmount: row.strength_amount,
+    strengthUnit: row.strength_unit,
+    dispensingUnit: row.dispensing_unit,
+  });
+}
 
 function toDrugCatalogItem(row: DrugCatalogItemRow): DrugCatalogItem {
+  const doseProfile = optionalDoseProfile(row);
   return {
     id: row.id,
     name: row.name,
@@ -58,6 +95,7 @@ function toDrugCatalogItem(row: DrugCatalogItemRow): DrugCatalogItem {
     sourceSystem: row.source_system,
     createdAt: row.created_at.toISOString(),
     updatedAt: row.updated_at.toISOString(),
+    ...(doseProfile ? { doseProfile } : {}),
   };
 }
 
@@ -68,19 +106,23 @@ export class LocalDrugCatalogProvider implements DrugCatalogReader {
     const result = await this.database.query<DrugCatalogItemRow>(
       `SELECT ${SELECT_COLUMNS}
        FROM drug_catalog_item
-       WHERE tenant_id = $1
-         AND clinic_id = $2
+       LEFT JOIN drug_dose_profile
+         ON drug_dose_profile.tenant_id = drug_catalog_item.tenant_id
+        AND drug_dose_profile.clinic_id = drug_catalog_item.clinic_id
+        AND drug_dose_profile.drug_catalog_item_id = drug_catalog_item.id
+       WHERE drug_catalog_item.tenant_id = $1
+         AND drug_catalog_item.clinic_id = $2
          AND (
            $3::text IS NULL
-           OR name ILIKE '%' || $3 || '%'
-           OR generic_name ILIKE '%' || $3 || '%'
-           OR brand_name ILIKE '%' || $3 || '%'
-           OR search_terms ILIKE '%' || $3 || '%'
+           OR drug_catalog_item.name ILIKE '%' || $3 || '%'
+           OR drug_catalog_item.generic_name ILIKE '%' || $3 || '%'
+           OR drug_catalog_item.brand_name ILIKE '%' || $3 || '%'
+           OR drug_catalog_item.search_terms ILIKE '%' || $3 || '%'
          )
        ORDER BY
-         CASE status WHEN 'ACTIVE' THEN 0 WHEN 'INACTIVE' THEN 1 ELSE 2 END,
-         name ASC,
-         id ASC
+         CASE drug_catalog_item.status WHEN 'ACTIVE' THEN 0 WHEN 'INACTIVE' THEN 1 ELSE 2 END,
+         drug_catalog_item.name ASC,
+         drug_catalog_item.id ASC
        LIMIT 50`,
       [input.scope.tenantId, input.scope.clinicId, input.query ?? null],
     );
@@ -95,9 +137,13 @@ export class LocalDrugCatalogProvider implements DrugCatalogReader {
     const result = await this.database.query<DrugCatalogItemRow>(
       `SELECT ${SELECT_COLUMNS}
        FROM drug_catalog_item
-       WHERE tenant_id = $1
-         AND clinic_id = $2
-         AND id = $3`,
+       LEFT JOIN drug_dose_profile
+         ON drug_dose_profile.tenant_id = drug_catalog_item.tenant_id
+        AND drug_dose_profile.clinic_id = drug_catalog_item.clinic_id
+        AND drug_dose_profile.drug_catalog_item_id = drug_catalog_item.id
+       WHERE drug_catalog_item.tenant_id = $1
+         AND drug_catalog_item.clinic_id = $2
+         AND drug_catalog_item.id = $3`,
       [scope.tenantId, scope.clinicId, drugId],
     );
 

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { drugDoseProfileSchema, type DrugDoseProfile } from "./drug-dose.js";
 
 export const drugCatalogStatuses = ["ACTIVE", "INACTIVE", "ARCHIVED"] as const;
 
@@ -27,6 +28,7 @@ export interface DrugCatalogItem {
   sourceSystem: DrugCatalogSourceSystem;
   createdAt: string;
   updatedAt: string;
+  doseProfile?: DrugDoseProfile;
 }
 
 export const drugCatalogItemSchema = z.object({
@@ -42,4 +44,5 @@ export const drugCatalogItemSchema = z.object({
   sourceSystem: z.literal(localDrugCatalogSourceSystem),
   createdAt: z.string().datetime({ offset: true }),
   updatedAt: z.string().datetime({ offset: true }),
+  doseProfile: drugDoseProfileSchema.optional(),
 });
