@@ -1,0 +1,59 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0118",
+  "title": "ACI-0118 locked batch ASR seam independent review (candidate 65f707a)",
+  "construction_phase": "INTEGRATION",
+  "status": "BLOCKED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "Independently review the locked batch ASR provider seam at 65f707a. Record CONDITIONAL_PASS for the seam only. Keep real ASR STOP_NO_WRITE until D-03. Do not treat delivery presence as acceptance.",
+  "non_goals": [
+    "Do not implement finishAndTranscribe, persistence, speaker labels, or note drafts.",
+    "Do not connect a real ASR provider.",
+    "Do not reopen GitHub PR #1."
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0118.json",
+    ".agents/work-items/task-requests/ACI-0118.json",
+    ".agents/work-items/handoffs/ACI-0118.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/human-gates/ACI-0118-d03-asr-provider.json",
+    ".agents/work-items/evidence/ACI-0118-r2-*",
+    ".agents/work-items/validation-reports/ACI-0118*.json",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "forbidden_actions": [
+    "Modify product, migration, adapter, route, or Doctor Web source in this review.",
+    "Grant D-03 or write real ASR credentials.",
+    "Claim ACI-0118 DONE, INTEGRATION-VERIFIED, or PRODUCTION-READY."
+  ],
+  "acceptance_criteria": [
+    "Review names SHA 65f707a89388a2a7befee52eb69dc8322e484236.",
+    "Seam unit tests are re-run by the reviewer.",
+    "Residuals are explicit: D-03, ADR-009 deletion, no HTTP wiring, missing implementer AgentOutput.",
+    "No product files change in this review."
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex.host",
+  "validation_principal": "cursor.cloud.independent-reviewer",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0118-d03-asr-provider.json",
+    "integrity_sha256": "2405fa938865d084a58c3514070dc951019be8178113f239e3a860d9ac52accd"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0118.json",
+    "integrity_sha256": "404a7c333ae32d9946f3ad342993bed512d1037396a20dcb261908cc3c6d7a0d"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0118-independent.json",
+    "integrity_sha256": "f6fd70b090d09cdbfb448e38a85baccdb74a44247ddd06b9bd4b95ebd92e35cf"
+  },
+  "integrity_sha256": "fc477bbc4ad3a40226f0cd9321cbc7f886ca18118101bc0f3e7a7a0650497b18"
+}

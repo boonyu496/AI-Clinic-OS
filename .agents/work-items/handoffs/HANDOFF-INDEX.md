@@ -33,6 +33,7 @@
 
 | Task ID  | 状态                     | 交接摘要                                                                                      |
 | -------- | ------------------------ | --------------------------------------------------------------------------------------------- |
+| ACI-0118 | BLOCKED                  | R2：65f707a locked ASR seam CONDITIONAL_PASS；D-03/接线/删音频仍阻断验收。                    |
 | ACI-0133 | READY_FOR_IMPLEMENTATION | 评估 salvage/dec01-pc01 patient-confirmation 候选并入主线（只读评估，含迁移 0007 冲突裁定）。 |
 
 > | ACI-0101 | DRAFT | 受控工单状态：DRAFT。 |

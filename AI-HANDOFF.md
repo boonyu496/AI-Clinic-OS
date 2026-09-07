@@ -987,3 +987,16 @@
 - 阻塞或剩余风险：`origin/salvage/aci-0115-clinical-note-confirmation` 与 `_rescue-clinic-2026-09-04/`（含两个 all-bundle）为回退依据，勿随意清理；`_aci0106_temp` 内 `base-20949e.tar` 等大文件已随源码归档进 zip。
 - 下一步明确动作：① 主线可继续领取 ACI-0133（在岗锁保持 `FREE`）；② 如后续需评估/并入 aci-0115 note-confirmation，另立受控工单走门禁。
 - 建议技能：`handoff`。
+
+## 2026-09-07 01:45 GMT｜cursor.cloud.independent-reviewer｜ACI-0118 R2 复审（PR #1 关闭后）
+
+- 执行 AI 身份：`cursor.cloud.independent-reviewer`。
+- 状态：seam `CONDITIONAL_PASS`；工单 `BLOCKED`（验收未放行）。不得升格为 INTEGRATION-VERIFIED 或 PRODUCTION-READY。
+- 任务目标：在所有者关闭未合并的 PR #1 后，对交付线新候选 `65f707a`（locked batch ASR seam）做独立复审。
+- 完成结果：PR #1 由 `boonyu496` 于 2026-09-07 01:35:51Z 关闭且 `mergedAt=null`。交付线现有 `codex@host` 的 ASR port/fake/runtime-locked/校验包装与 18 个单元测试。R2 重跑测试 PASS；无 app/路由/UI 接线；无真实 Provider；D-03 仍 PENDING；ADR-009 接受转写删音频未实现。VR-01182 `CONDITIONAL_PASS`。未改产品代码，未重开 PR #1。
+- 变更文件：`.agents/work-items` 下 ACI-0118 工单/TaskRequest/handoff/门禁/R2 证据/VR-01182；`AI-HANDOFF.md`；`AI-ONDUTY.md`。
+- 实际执行的检查及结果：`vitest` ASR seam 18 passed；`check-work-items`/`check-handoffs`/`check-governance` 在登记后运行。未跑全仓 `pnpm verify`、真实音频或供应商。
+- 数据归属/权限/审计/临床安全影响：无运行时接线。转写不得视为正式病历。真实 ASR 保持 STOP_NO_WRITE。
+- 阻塞或剩余风险：直推交付无 AgentOutput；D-03 未决策；接受转写删音频缺位；ACI-0117 仍无独立 VR。
+- 下一步明确动作：保持 runtime-locked；补治理工件或所有者书面例外；另立接线+ADR-009 删除工单；D-03 前不得接真实 Provider。
+- 建议技能：`handoff`。

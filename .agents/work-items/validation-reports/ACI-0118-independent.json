@@ -1,0 +1,96 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-01182",
+  "work_item_id": "ACI-0118",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex.host",
+  "validation_principal": "cursor.cloud.independent-reviewer",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "65f707a89388a2a7befee52eb69dc8322e484236",
+  "commands": [
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/adapters/asr/asr-batch-transcription-provider.test.ts",
+    "git grep -n AsrBatch -- services/integration/src/app.ts services/integration/src/routes services/integration/src/application apps/doctor-web/src",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-governance.mjs"
+  ],
+  "results": [
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run src/adapters/asr/asr-batch-transcription-provider.test.ts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0118-r2-vitest.md",
+        "integrity_sha256": "f8038d735f89c8fe6e266b5dc0fda8f605e8af549fe66d9892cbc64822f63549"
+      }
+    },
+    {
+      "command": "git grep -n AsrBatch -- services/integration/src/app.ts services/integration/src/routes services/integration/src/application apps/doctor-web/src",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0118-r2-inventory.md",
+        "integrity_sha256": "34115afa0255e6beb55f95b16ccc792f405eec2f2ed760b34ba525a3ec621bd0"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0118-r2-validators.md",
+        "integrity_sha256": "6f38265f9f3cdd7f40ee74c884d08cf75c0ad87d7a0d7703b17b6422ee36dce9"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0118-r2-validators.md",
+        "integrity_sha256": "6f38265f9f3cdd7f40ee74c884d08cf75c0ad87d7a0d7703b17b6422ee36dce9"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0118-r2-validators.md",
+        "integrity_sha256": "6f38265f9f3cdd7f40ee74c884d08cf75c0ad87d7a0d7703b17b6422ee36dce9"
+      }
+    }
+  ],
+  "coverage": [
+    "Locked ASR seam at 65f707a: port, fake, runtime-locked adapter, validated wrapper, 18 unit tests.",
+    "No app/route/UI wiring; no raw audio bytes; no real provider.",
+    "D-03 pending. ADR-009 accept-transcript deletion not present.",
+    "PR #1 closed unmerged; this report does not reopen it."
+  ],
+  "unverified_items": [
+    "Full pnpm verify of the delivery tree was not required to score this seam-only SHA.",
+    "No timeout is enforced inside ValidatedAsrBatchTranscriptionProvider.",
+    "ACI-0117 independent ValidationReport still missing."
+  ],
+  "conclusion": "CONDITIONAL_PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0118-r2-independent-review.md",
+      "integrity_sha256": "00da961a635f3195a64f94df98f36893b4c07eebcb955315f1301aa957f9df7f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0118-r2-clinical-safety.md",
+      "integrity_sha256": "1c65568f988a400f9d1917536a444a77fdc971e190de8d16a8544a32fdc3e018"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0118-r2-validators.md",
+      "integrity_sha256": "6f38265f9f3cdd7f40ee74c884d08cf75c0ad87d7a0d7703b17b6422ee36dce9"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0118-d03-asr-provider.json",
+      "integrity_sha256": "2405fa938865d084a58c3514070dc951019be8178113f239e3a860d9ac52accd"
+    }
+  ],
+  "integrity_sha256": "f6fd70b090d09cdbfb448e38a85baccdb74a44247ddd06b9bd4b95ebd92e35cf"
+}
