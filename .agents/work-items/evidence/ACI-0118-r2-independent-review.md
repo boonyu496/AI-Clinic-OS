@@ -52,6 +52,10 @@ No D-03 record. Correct behavior is to keep the lock. Connecting a vendor on thi
 - Wrapper does not enforce its own timeout.
 - No composition-root test that production wiring uses the locked adapter (because there is no composition root).
 
+### F-0118R2-09 INFO — GitHub `agent-governance` red on inherited `fast-uri` audit
+
+PR #2 job `34074152935` fails at `pnpm audit --prod --audit-level=high` (`fast-uri` via Fastify). Governance validators already PASS. Same audit stopped PR #1. This review does not pin dependencies.
+
 ## Acceptance vs queue
 
 | Criterion                              | Result                                |

@@ -18,7 +18,8 @@
     "git grep -n AsrBatch -- services/integration/src/app.ts services/integration/src/routes services/integration/src/application apps/doctor-web/src",
     "node .agents/scripts/check-work-items.mjs",
     "node .agents/scripts/check-handoffs.mjs",
-    "node .agents/scripts/check-governance.mjs"
+    "node .agents/scripts/check-governance.mjs",
+    "corepack pnpm audit --prod --audit-level=high"
   ],
   "results": [
     {
@@ -60,16 +61,25 @@
         "uri": "repo://.agents/work-items/evidence/ACI-0118-r2-validators.md",
         "integrity_sha256": "6f38265f9f3cdd7f40ee74c884d08cf75c0ad87d7a0d7703b17b6422ee36dce9"
       }
+    },
+    {
+      "command": "corepack pnpm audit --prod --audit-level=high",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0118-r2-ci.md",
+        "integrity_sha256": "50ce88bf9f1b2c48ae039fbaab1c82bed7d60e480c71a3b4e52ff66902462cda"
+      }
     }
   ],
   "coverage": [
     "Locked ASR seam at 65f707a: port, fake, runtime-locked adapter, validated wrapper, 18 unit tests.",
     "No app/route/UI wiring; no raw audio bytes; no real provider.",
     "D-03 pending. ADR-009 accept-transcript deletion not present.",
-    "PR #1 closed unmerged; this report does not reopen it."
+    "PR #1 closed unmerged; this report does not reopen it.",
+    "GitHub agent-governance fails on inherited fast-uri audit; not introduced by this review."
   ],
   "unverified_items": [
-    "Full pnpm verify of the delivery tree was not required to score this seam-only SHA.",
+    "Full pnpm verify of the delivery tree stops at inherited fast-uri audit (same as PR #1).",
     "No timeout is enforced inside ValidatedAsrBatchTranscriptionProvider.",
     "ACI-0117 independent ValidationReport still missing."
   ],
@@ -77,7 +87,7 @@
   "evidence": [
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0118-r2-independent-review.md",
-      "integrity_sha256": "00da961a635f3195a64f94df98f36893b4c07eebcb955315f1301aa957f9df7f"
+      "integrity_sha256": "4485de5618d8a0e3cad3b07337be109718eeb0321cfcbd13aa3cf5f7fc298e94"
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0118-r2-clinical-safety.md",
@@ -88,9 +98,13 @@
       "integrity_sha256": "6f38265f9f3cdd7f40ee74c884d08cf75c0ad87d7a0d7703b17b6422ee36dce9"
     },
     {
+      "uri": "repo://.agents/work-items/evidence/ACI-0118-r2-ci.md",
+      "integrity_sha256": "50ce88bf9f1b2c48ae039fbaab1c82bed7d60e480c71a3b4e52ff66902462cda"
+    },
+    {
       "uri": "repo://.agents/work-items/human-gates/ACI-0118-d03-asr-provider.json",
       "integrity_sha256": "2405fa938865d084a58c3514070dc951019be8178113f239e3a860d9ac52accd"
     }
   ],
-  "integrity_sha256": "f6fd70b090d09cdbfb448e38a85baccdb74a44247ddd06b9bd4b95ebd92e35cf"
+  "integrity_sha256": "4347e5a806fc9145edd51b22427f94f5792816d2debcdcdf77b73b49e3ba357b"
 }

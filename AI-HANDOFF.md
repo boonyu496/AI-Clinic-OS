@@ -1000,3 +1000,17 @@
 - 阻塞或剩余风险：直推交付无 AgentOutput；D-03 未决策；接受转写删音频缺位；ACI-0117 仍无独立 VR。
 - 下一步明确动作：保持 runtime-locked；补治理工件或所有者书面例外；另立接线+ADR-009 删除工单；D-03 前不得接真实 Provider。
 - 建议技能：`handoff`。
+
+## 2026-09-07 01:55 GMT｜cursor.cloud.independent-reviewer｜ACI-0118 R2 CI 残留（继承审计）
+
+- 执行 AI 身份：`cursor.cloud.independent-reviewer`。
+- 状态：seam `CONDITIONAL_PASS`；工单 `BLOCKED`。GitHub `agent-governance` 红灯不改变 seam 结论。
+- 任务目标：诊断 PR #2 CI 失败是否由本复审引入。
+- 完成结果：失败点为 `pnpm audit --prod --audit-level=high`（Fastify 传递依赖 `fast-uri`）。治理校验三项已 PASS。与已关闭的 PR #1 同一根因。本复审不改 lockfile/产品代码。
+- 变更文件：R2 CI 证据、复审说明、VR-01182、handoff、本条交接、`AI-ONDUTY.md`。
+- 实际执行的检查及结果：GitHub run `34074152935` FAIL at audit；本地复现 EXIT 1。`check-work-items`/`check-handoffs`/`check-governance` 仍 PASS。
+- 数据归属/权限/审计/临床安全影响：无运行时变更。未削弱审计门禁。
+- 阻塞或剩余风险：交付线 `pnpm verify` 目前会被该审计挡住；需另立依赖工单。
+- 下一步明确动作：保持 runtime-locked；`fast-uri` 升级不要并入本审查 PR。
+- 建议技能：`handoff`。
+

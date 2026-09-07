@@ -53,7 +53,7 @@
   },
   "validation_report_ref": {
     "uri": "repo://.agents/work-items/validation-reports/ACI-0118-independent.json",
-    "integrity_sha256": "f6fd70b090d09cdbfb448e38a85baccdb74a44247ddd06b9bd4b95ebd92e35cf"
+    "integrity_sha256": "4347e5a806fc9145edd51b22427f94f5792816d2debcdcdf77b73b49e3ba357b"
   },
-  "integrity_sha256": "fc477bbc4ad3a40226f0cd9321cbc7f886ca18118101bc0f3e7a7a0650497b18"
+  "integrity_sha256": "a77038cfce85f8efe1f30ca881a10b7b7c08be43f1e6ca76d9e359d7959e6996"
 }
