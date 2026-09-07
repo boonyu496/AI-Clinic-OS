@@ -22,6 +22,7 @@ import type { ScribeNoteDraftGenerator } from "./ports/scribe-note-draft-generat
 import type { DrugCatalogReader } from "./ports/drug-catalog-reader.js";
 import type { EncounterAccessAuditRepository } from "./ports/encounter-access-audit-repository.js";
 import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
+import type { ErpNextInventoryReader } from "./ports/erpnext-inventory-reader.js";
 import type { InventoryStatusReader } from "./ports/inventory-status-reader.js";
 import type { PatientConfirmationAuditRepository } from "./ports/patient-confirmation-audit-repository.js";
 import type { PatientConfirmationGate } from "./ports/patient-confirmation-gate.js";
@@ -41,6 +42,7 @@ import { registerClinicalScribeRoutes } from "./routes/clinical-scribe.js";
 import { registerDoctorWorkspaceRoutes } from "./routes/doctor-workspace.js";
 import { registerDrugCatalogRoutes } from "./routes/drug-catalog.js";
 import { registerEncounterRoutes } from "./routes/encounters.js";
+import { registerInventoryBatchRoutes } from "./routes/inventory-batches.js";
 import { registerInventoryStatusRoutes } from "./routes/inventory-status.js";
 import { registerPatientRoutes } from "./routes/patients.js";
 import { registerPrescriptionRoutes } from "./routes/prescriptions.js";
@@ -78,6 +80,8 @@ export interface BuildAppOptions {
   workspaceAccessAuditRepository?: WorkspaceAccessAuditRepository;
   drugCatalogReader?: DrugCatalogReader;
   inventoryStatusReader?: InventoryStatusReader;
+  erpNextInventoryReader?: ErpNextInventoryReader;
+  inventoryBatchNow?: () => Date;
   billingProvider?: BillingProvider;
   clinicProfileReadPort?: ClinicProfileReadPort;
   staffRosterViewReader?: StaffRosterViewReader;
@@ -411,6 +415,19 @@ export function buildApp(options: BuildAppOptions = {}) {
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
       : {}),
+    authorizationService,
+  });
+  registerInventoryBatchRoutes(app, {
+    ...(options.erpNextInventoryReader
+      ? { erpNextInventoryReader: options.erpNextInventoryReader }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    ...(options.clinicProfileReadPort
+      ? { clinicProfileReadPort: options.clinicProfileReadPort }
+      : {}),
+    ...(options.inventoryBatchNow ? { now: options.inventoryBatchNow } : {}),
     authorizationService,
   });
   registerBillingRoutes(app, {

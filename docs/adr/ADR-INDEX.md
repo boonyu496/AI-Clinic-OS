@@ -25,6 +25,7 @@
 | [ADR-011](./ADR-011-DETERMINISTIC-SAFETY-ENGINE-AND-D04-RULE-LICENSE.md)     | Deterministic Safety Engine / D-04 Pack   | `AGENTS.md`、D-04、ADR-006、ADR-010、ACI-0122                                  | `Accepted — ACI-0122 development/test scope only`  | 项目所有者（已通过 ACI-0122 实施指令）；候选仍需其他 AI 独立复审 |
 | [ADR-012](./ADR-012-PRESCRIPTION-DRAFT-AND-EXPLICIT-SIGN.md)                 | Prescription Draft / Explicit Sign        | `AGENTS.md`、ADR-011、ACI-0123、签方 UI 文案门禁                               | `Accepted — ACI-0123 development/test scope only`  | 项目所有者（已通过 ACI-0123 实施指令）；候选仍需其他 AI 独立复审 |
 | [ADR-013](./ADR-013-FORMAL-PRESCRIPTION-PRINT-AND-D05-FIELD-LIST.md)         | Formal Prescription Print / D-05 Fields   | `AGENTS.md`、D-05、ADR-012、ACI-0124                                           | `Accepted — ACI-0124 development/test scope only`  | 项目所有者（已通过 ACI-0124 实施指令）；候选仍需其他 AI 独立复审 |
+| [ADR-014](./ADR-014-ERP-BATCH-FEFO-AND-ITEM-SCOPED-UNIT-CONVERSION.md)       | ERP Batch FEFO / Item-scoped UOM          | `AGENTS.md`、`docs/04-*`、ADR-004、ADR-005、ACI-0125                           | `Accepted — ACI-0125 development/test scope only`  | 项目所有者（已批准单位换算门禁）；候选仍需其他 AI 独立复审       |
 
 ## Acceptance Protocol
 

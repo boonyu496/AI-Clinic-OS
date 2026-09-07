@@ -25,6 +25,14 @@
 - 负库存默认拦截；
 - 每次变更保存单据、原因、操作人、变更前后数量与 correlation ID。
 
+## ACI-0125 批次读模型与单位换算
+
+- `ERPNext/Marley` 提供 tenant/clinic/Item 范围内的批次、效期、库位、质量状态、基础库存单位和可用数量快照；Integration 不复制或维护权威库存余额。
+- 盒、板、片只作为 Item 级单位标签。每个 `erpItemCode` 分别维护版本化的 `PURCHASE` / `DISPENSE` 来源单位到 `baseStockUnit` 的直接 Decimal 比例；没有全局「标准盒」或「标准板」比例，也不做跨 Item 或链式推断。
+- 映射缺失、重复冲突、未生效、已过期或 Item 不匹配时返回 `UNIT_CONVERSION_NOT_ESTABLISHED`，不自动舍入且不生成批次分配。
+- FEFO 读预览按诊所本地日期排除已过期、隔离、召回、零可用量和基础单位不一致的批次，再按效期、库位、批号、批次 ID 稳定排序。该预览不执行库存预留或扣减。
+- 当前真实 ERP DocType 字段、单位换算行和 transport 均未验证；合成 fixture 不得写入生产。详细决定见 [ADR-014](./adr/ADR-014-ERP-BATCH-FEFO-AND-ITEM-SCOPED-UNIT-CONVERSION.md)。
+
 ## Patient 镜像
 
 ERP 侧仅保存完成结算所需的最小 Customer/Patient 镜像和 Medplum Patient ID。临床病史、过敏、主诉和诊断正文不复制到 ERP。
