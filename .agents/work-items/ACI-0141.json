@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0141",
   "title": "共享根控制树治理维修与 clean-state 守卫",
   "construction_phase": "GOVERNANCE",
-  "status": "VALIDATED_CANDIDATE",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -47,8 +47,8 @@
   "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/approvals/ACI-0141-owner-shared-root-repair-authorization.json",
-    "integrity_sha256": "616441f1d860736f801bfb202e4016bbc04340bc0a99e6f0c031125fc05ad5ce"
+    "uri": "repo://.agents/work-items/approvals/ACI-0141-owner-final-acceptance.json",
+    "integrity_sha256": "7d2ce0b7819dcff99cf756d6cc2b4ebae0ae757049848923e9a4085c6a3de53c"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0141.json",
@@ -63,12 +63,12 @@
     "integrity_sha256": "616441f1d860736f801bfb202e4016bbc04340bc0a99e6f0c031125fc05ad5ce"
   },
   "dependencies": [],
-  "notes": "用户于 2026-09-07 明确指令“共享树治理维修”。共享根原始污染已冻结为 local salvage commit 6d4fad4、archive tag 与 ZIP；实施提交 7886b89（tree bf4d9b7）已自验。非实施主体 antigravity@host 独立复核通过，签发 VR-014101（PASS）。等待项目所有者最终人工验收与控制分支采用决策；未切换控制分支、merge、push 或 deploy。",
+  "notes": "用户于 2026-09-07 依据 VR-014101（PASS）最终人工验收 ACI-0141 共享根治理维修。原始快照与回退证据完整，守护四测与治理三检全部通过。未推送到远程、未部署。",
   "candidate_commit": "7886b8942a3403f13f52c64ef05ac4e1881dc088",
   "candidate_tree": "bf4d9b7b0df7b8a8d18cbe0792e18b69ad5fcf80",
   "validation_report_ref": {
     "uri": "repo://.agents/work-items/validation-reports/ACI-0141-independent-review.json",
     "integrity_sha256": "8d519f5d39bbf4794a34af287c845dde542b293e3ff257e7ba562eff5dc50ca9"
   },
-  "integrity_sha256": "4b458b26138553b9a3a2508f5044ce3d23acc79a5acf407930a85c228a8e1a21"
+  "integrity_sha256": "4127d1be3cf7dee2a98a86851b2c94a95892a6b6663250add2334e2a163e30f1"
 }

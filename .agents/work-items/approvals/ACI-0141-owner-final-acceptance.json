@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0141",
+  "scope": "ACI-0141 共享根控制树治理维修与 clean-state 守卫 independent review VR-014101 PASS 后的项目所有者最终人工验收（candidate commit c8c82befc91292c48e5e8b5fbe7ff470574bc02f / review commit b44f2b8004f86f77259bbd0a7f1aeead04a29a03）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-07T14:45:34+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "授权批准执行",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 是独立复核主体，本文件仅忠实记录项目所有者的明确书面验收决定；验收权属于 project_owner@ai-clinic-os，非由实施者或复核者自行决定。",
+  "candidate_base_commit": "65f707a89388a2a7befee52eb69dc8322e484236",
+  "candidate_commit": "c8c82befc91292c48e5e8b5fbe7ff470574bc02f",
+  "review_commit": "b44f2b8004f86f77259bbd0a7f1aeead04a29a03",
+  "candidate_tree": "93349b830239f99654eec6a96e39e5cdead399d0",
+  "candidate_worktree": "C:/Temp/aci0141-shared-root-repair",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-014101",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0141-independent-review.json",
+      "integrity_sha256": "8d519f5d39bbf4794a34af287c845dde542b293e3ff257e7ba562eff5dc50ca9",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 对 codex@host 实施的候选 c8c82be 签发 VR-014101 PASS。实施 codex@host、复核 antigravity@host、审批 project_owner@ai-clinic-os 三主体严格分离成立。",
+    "functional_evidence": "salvage commit 6d4fad4 与只读 tag、原始 ZIP 快照（SHA-256 994a62f5）双重不可变回退点 100% 匹配；白名单 143/143 治理路径无越界，业务代码变更 0，数据库迁移变更 0；共享根 clean-state 守卫四测 4/4 PASS；全量业务测试、类型、代码规范、构建与治理三检全部 PASS。",
+    "evidence_level": "仅接受 TESTED / independent ValidationReport PASS；不提升为 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。",
+    "repository_state": "候选位于隔离分支 codex/aci-0141-shared-root-governance；本验收确认治理维修成果并授权作为控制树治理基准；未推送到远程、未部署。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "授权批准执行",
+  "boundaries": [
+    "纯治理维修，NO_PATIENT_DATA，不影响 Medplum/FHIR 或 ERPNext 数据归属",
+    "原共享根脏状态已有 salvage commit、tag 与 ZIP 快照完整保全",
+    "未获授权不得 git push origin、不得部署上线",
+    "共享根守护脚本 fail-closed，严禁未经在岗登记直接改动共享工作树"
+  ],
+  "integrity_sha256": "adc64cbb5e373de0e23c52add41b71e1f57d606169d2987397cd0940a3dc33b9"
+}
