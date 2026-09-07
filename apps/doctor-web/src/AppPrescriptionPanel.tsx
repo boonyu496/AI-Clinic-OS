@@ -2,12 +2,15 @@ import { Button, StatusBadge } from "@ai-clinic/ui";
 import { useEffect, useState } from "react";
 import {
   ClinicApiError,
+  confirmDispenseVerification,
   declinePrescription,
   evaluatePrescriptionDraft,
+  getDispenseVerification,
   getPrescriptionDraft,
   savePrescriptionDraft,
   signPrescription,
   printPrescription,
+  type DispenseVerification,
   type PrescriptionDraft,
   type PrescriptionLineInput,
   type PrescriptionUiCopy,
@@ -33,6 +36,9 @@ const fallbackCopy: PrescriptionUiCopy = {
   qualificationRequired: "签署处方需要有效医师资格。",
   printAction: "打印正式处方",
   previewAction: "预览正式处方",
+  verifyAction: "确认发药核验",
+  verifyConfirmPrompt:
+    "发药是独立于签方的第二次核验。请核对患者、药品、规格、剂型、数量、用法、批次、效期和实发数量。此操作不能由签署、保存、安全检查或 AI 完成。",
 };
 
 function requestKey(prefix: string): string {
@@ -65,8 +71,18 @@ function statusTone(
 export function PrescriptionPanel({ encounterId }: { encounterId: string }) {
   const [copy, setCopy] = useState<PrescriptionUiCopy>(fallbackCopy);
   const [draft, setDraft] = useState<PrescriptionDraft | null>(null);
+  const [verification, setVerification] = useState<DispenseVerification | null>(
+    null,
+  );
   const [line, setLine] = useState<PrescriptionLineInput>(emptyLine());
   const [ackText, setAckText] = useState("");
+  const [patientConfirmId, setPatientConfirmId] = useState("");
+  const [batchId, setBatchId] = useState("");
+  const [expiryDate, setExpiryDate] = useState("");
+  const [actualQuantity, setActualQuantity] = useState("");
+  const [requestedQuantity, setRequestedQuantity] = useState("");
+  const [erpItemCode, setErpItemCode] = useState("");
+  const [secondCheck, setSecondCheck] = useState(false);
   const [error, setError] = useState<string>();
   const [working, setWorking] = useState(false);
 
@@ -79,6 +95,21 @@ export function PrescriptionPanel({ encounterId }: { encounterId: string }) {
         setDraft(result.prescription);
         if (result.prescription?.lines[0]) {
           setLine(result.prescription.lines[0]);
+          setErpItemCode(result.prescription.lines[0].drugCode);
+          setPatientConfirmId(result.prescription.patientId);
+        }
+        if (result.prescription?.status === "SIGNED") {
+          void getDispenseVerification(encounterId)
+            .then((dispense) => {
+              if (!active) return;
+              setVerification(dispense.verification);
+              if (dispense.uiCopy.verifyAction) {
+                setCopy({ ...fallbackCopy, ...dispense.uiCopy });
+              }
+            })
+            .catch(() => {
+              /* 发药工作流未配置时仍可签方与手工发药。 */
+            });
         }
       })
       .catch((requestError) => {
@@ -270,7 +301,104 @@ export function PrescriptionPanel({ encounterId }: { encounterId: string }) {
         >
           {ui.printAction}
         </Button>
+        <Button
+          disabled={!signed || working || Boolean(verification) || !secondCheck}
+          onClick={() =>
+            void run(async () => {
+              const confirmed = await confirmDispenseVerification(
+                encounterId,
+                {
+                  confirmedPatientId: patientConfirmId,
+                  secondVerificationAcknowledged: true,
+                  lines: [
+                    {
+                      lineId: line.lineId,
+                      drugCode: line.drugCode,
+                      drugDisplayName: line.drugDisplayName,
+                      erpItemCode: erpItemCode || line.drugCode,
+                      requestedQuantity: requestedQuantity,
+                      requestedUnit: "片",
+                      selectedBatchId: batchId,
+                      selectedExpiryDate: expiryDate,
+                      actualBaseQuantity: actualQuantity,
+                    },
+                  ],
+                },
+                requestKey("rx-dispense"),
+              );
+              setVerification(confirmed);
+            })
+          }
+        >
+          {ui.verifyAction ?? "确认发药核验"}
+        </Button>
       </div>
+      <p>{ui.verifyConfirmPrompt ?? fallbackCopy.verifyConfirmPrompt}</p>
+      <p>签署不会发药。库存扣减尚未配置，本核验不改库存余额。</p>
+      <label>
+        核验患者标识
+        <input
+          value={patientConfirmId}
+          disabled={!signed || working || Boolean(verification)}
+          onChange={(event) => setPatientConfirmId(event.target.value)}
+        />
+      </label>
+      <label>
+        ERP 药品编码
+        <input
+          value={erpItemCode}
+          disabled={!signed || working || Boolean(verification)}
+          onChange={(event) => setErpItemCode(event.target.value)}
+        />
+      </label>
+      <label>
+        请发数量
+        <input
+          value={requestedQuantity}
+          disabled={!signed || working || Boolean(verification)}
+          onChange={(event) => setRequestedQuantity(event.target.value)}
+        />
+      </label>
+      <label>
+        核验批次
+        <input
+          value={batchId}
+          disabled={!signed || working || Boolean(verification)}
+          onChange={(event) => setBatchId(event.target.value)}
+        />
+      </label>
+      <label>
+        核验效期
+        <input
+          value={expiryDate}
+          disabled={!signed || working || Boolean(verification)}
+          onChange={(event) => setExpiryDate(event.target.value)}
+        />
+      </label>
+      <label>
+        实发基础数量
+        <input
+          value={actualQuantity}
+          disabled={!signed || working || Boolean(verification)}
+          onChange={(event) => setActualQuantity(event.target.value)}
+        />
+      </label>
+      <label>
+        <input
+          type="checkbox"
+          checked={secondCheck}
+          disabled={!signed || working || Boolean(verification)}
+          onChange={(event) => setSecondCheck(event.target.checked)}
+        />
+        我已二次核对患者、药品、批次、效期和实发数量
+      </label>
+      {verification ? (
+        <p role="status">
+          {verification.verificationKind === "NURSE_DISPENSE_VERIFIED"
+            ? "护士发药核验已完成，库存尚未扣减。"
+            : "医生自助发药核验已完成，库存尚未扣减。"}
+        </p>
+      ) : null}
     </section>
   );
 }

@@ -7,7 +7,8 @@ export type ClinicalRecordAuditAction =
   | "PRESCRIPTION_SIGN"
   | "PRESCRIPTION_DECLINE"
   | "PRESCRIPTION_PRINT_PREVIEW"
-  | "PRESCRIPTION_PRINT";
+  | "PRESCRIPTION_PRINT"
+  | "DISPENSE_VERIFY";
 
 export type ClinicalRecordAuditOutcome =
   "ATTEMPTED" | "SUCCEEDED" | "FAILED" | "OUTCOME_UNKNOWN";

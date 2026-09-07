@@ -8,6 +8,7 @@ import {
   evaluatePrescriptionPrintGate,
   prescriptionPrintCopy,
 } from "./prescription-print.js";
+import { evaluateDispenseReadiness, dispenseUiCopy } from "./dispensing.js";
 import {
   prescriptionContentHash,
   prescriptionUiCopy,
@@ -329,5 +330,19 @@ describe("fixed clinical-safety regression suite", () => {
         patient: { displayName: "张三" },
       }),
     ).toThrow(prescriptionPrintCopy.unsignedCannotPrint);
+    expect(
+      evaluateDispenseReadiness({
+        draft: { ...signedDraft(), status: "DRAFT_AI_GENERATED" },
+      }),
+    ).toMatchObject({
+      allowed: false,
+      code: "AI_DRAFT_NOT_SIGNED",
+      message: dispenseUiCopy.aiDraftCannotDispense,
+    });
+    expect(
+      evaluateDispenseReadiness({
+        draft: { ...signedDraft(), status: "DRAFT" },
+      }).allowed,
+    ).toBe(false);
   });
 });

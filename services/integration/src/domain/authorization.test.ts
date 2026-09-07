@@ -56,6 +56,7 @@ describe("authorization action catalog", () => {
       "PRESCRIPTION_DRAFT_DECLINE",
       "FORMAL_PRESCRIPTION_SIGN",
       "FORMAL_PRESCRIPTION_PRINT",
+      "DISPENSE_VERIFY",
       "DRUG_CATALOG_READ",
       "INVENTORY_STATUS_READ",
       "BILLING_SERVICE_ITEM_READ",
@@ -149,6 +150,11 @@ describe("authorization action catalog", () => {
     });
     expect(authorizationActionCatalog.FORMAL_PRESCRIPTION_PRINT).toEqual({
       resourceKind: "PRESCRIPTION",
+      allowedRoles: ["DOCTOR", "NURSE"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.DISPENSE_VERIFY).toEqual({
+      resourceKind: "DISPENSE",
       allowedRoles: ["DOCTOR", "NURSE"],
       requiredQualification: null,
     });
@@ -248,6 +254,50 @@ describe("evaluateAuthorization", () => {
       outcome: "DENY",
       reason: "CLINICAL_QUALIFICATION_REQUIRED",
     });
+  });
+
+  it("allows a doctor or nurse to verify dispense and denies clinic admin", () => {
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal(),
+        action: "DISPENSE_VERIFY",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({
+          roleAssignments: [{ role: "NURSE", ...scope, active: true }],
+          clinicalQualifications: [
+            { type: "REGISTERED_NURSE", ...scope, active: true },
+          ],
+        }),
+        action: "DISPENSE_VERIFY",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({
+          roleAssignments: [{ role: "CLINIC_ADMIN", ...scope, active: true }],
+          clinicalQualifications: [],
+        }),
+        action: "DISPENSE_VERIFY",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+    expect(
+      evaluateAuthorization({
+        principal: {
+          id: "ai-1",
+          roleAssignments: [],
+          clinicMemberships: [{ ...scope, active: true }],
+          clinicalQualifications: [],
+        },
+        action: "DISPENSE_VERIFY",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
   });
 
   it("allows a doctor or nurse to print a signed prescription and denies clinic admin", () => {

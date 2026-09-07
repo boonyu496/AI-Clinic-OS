@@ -47,6 +47,8 @@ ACI-0123 处方签方与拒绝签署复用 append-only `clinical_write_audit_eve
 
 ACI-0124 正式处方预览与打印追加 `PRESCRIPTION_PRINT_PREVIEW` 与 `PRESCRIPTION_PRINT`。记录 actor、role、tenant、clinic、patient、encounter、`MedicationRequest` 标识与结果；不得写入打印 HTML、药名、剂量或患者姓名。审计失败必须 503 失败关闭，且不得返回打印件。打印失败不回滚已签署处方。
 
+ACI-0126 发药核验追加 `DISPENSE_VERIFY`。记录 actor、role、tenant、clinic、patient、encounter、`MedicationRequest` 标识、幂等引用与结果；医生成功对应业务码 `SELF_DISPENSE_VERIFIED`，护士对应 `NURSE_DISPENSE_VERIFIED`。不得写入药名、剂量、批次号原文或库存余额。审计失败必须 503 失败关闭，且不得返回核验成功。本事件不是库存扣减或 `MedicationDispense` 事实。
+
 读取事件必须在返回患者数据前成功写入。写入必须先持久化 durable intent/outbox，再调用 Medplum，最后追加 outcome；intent 失败时不得调用 Medplum。timeout-after-success 或 outcome 失败时记录可恢复状态并返回 `CLINICAL_WRITE_OUTCOME_UNKNOWN`，由同一幂等引用对账，不能把不确定结果伪装成失败后重新创建。
 
 上述事件可保存 actor、role、tenant、clinic、patient/encounter/FHIR resource 标识、操作类型、FHIR version、correlation ID、幂等引用哈希、before/after hash、结果和关联旧事件 ID；不得保存生命体征数值、过敏物质或反应文本、FHIR 原文、患者姓名或原始幂等键。审计/对账表是操作证据，不是第二套临床事实源。

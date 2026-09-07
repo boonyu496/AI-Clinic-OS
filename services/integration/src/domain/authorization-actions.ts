@@ -41,6 +41,7 @@ export const authorizationActionIds = {
   PRESCRIPTION_DRAFT_DECLINE: "PRESCRIPTION_DRAFT_DECLINE",
   FORMAL_PRESCRIPTION_SIGN: "FORMAL_PRESCRIPTION_SIGN",
   FORMAL_PRESCRIPTION_PRINT: "FORMAL_PRESCRIPTION_PRINT",
+  DISPENSE_VERIFY: "DISPENSE_VERIFY",
   DRUG_CATALOG_READ: "DRUG_CATALOG_READ",
   INVENTORY_STATUS_READ: "INVENTORY_STATUS_READ",
   BILLING_SERVICE_ITEM_READ: "BILLING_SERVICE_ITEM_READ",
@@ -73,7 +74,8 @@ export const authorizationActionCatalog: Record<
       | "CLINIC_STAFF_ROSTER"
       | "CLINIC_WORKSPACE_CAPABILITY_SCOPE"
       | "PRESCRIPTION_SAFETY"
-      | "PRESCRIPTION";
+      | "PRESCRIPTION"
+      | "DISPENSE";
     allowedRoles: readonly ClinicRole[];
     requiredQualification: ClinicalQualificationType | null;
   }
@@ -225,6 +227,11 @@ export const authorizationActionCatalog: Record<
   },
   [authorizationActionIds.FORMAL_PRESCRIPTION_PRINT]: {
     resourceKind: "PRESCRIPTION",
+    allowedRoles: ["DOCTOR", "NURSE"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.DISPENSE_VERIFY]: {
+    resourceKind: "DISPENSE",
     allowedRoles: ["DOCTOR", "NURSE"],
     requiredQualification: null,
   },

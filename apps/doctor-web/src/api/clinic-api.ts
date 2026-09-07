@@ -890,6 +890,71 @@ export interface PrescriptionUiCopy {
   qualificationRequired: string;
   printAction: string;
   previewAction: string;
+  verifyAction?: string;
+  verifyConfirmPrompt?: string;
+}
+
+export interface DispenseLineConfirmation {
+  lineId: string;
+  drugCode: string;
+  drugDisplayName: string;
+  erpItemCode: string;
+  requestedQuantity: string;
+  requestedUnit: string;
+  selectedBatchId: string;
+  selectedExpiryDate: string;
+  actualBaseQuantity: string;
+}
+
+export interface DispenseVerification {
+  id: string;
+  encounterId: string;
+  patientId: string;
+  verificationKind: "SELF_DISPENSE_VERIFIED" | "NURSE_DISPENSE_VERIFIED";
+  actorRole: "DOCTOR" | "NURSE";
+  stockPostingStatus: "DEFERRED_TO_ACI0127";
+  stockMutated: false;
+  verifiedAt: string;
+}
+
+export async function getDispenseVerification(encounterId: string): Promise<{
+  verification: DispenseVerification | null;
+  uiCopy: PrescriptionUiCopy;
+  gate: { allowed: boolean; code: string; message: string };
+}> {
+  const response = await apiRequest<{
+    data: {
+      verification: DispenseVerification | null;
+      uiCopy: PrescriptionUiCopy;
+      gate: { allowed: boolean; code: string; message: string };
+    };
+  }>(`/v1/encounters/${encodeURIComponent(encounterId)}/dispense-verification`);
+  return response.data;
+}
+
+export async function confirmDispenseVerification(
+  encounterId: string,
+  input: {
+    confirmedPatientId: string;
+    lines: DispenseLineConfirmation[];
+    secondVerificationAcknowledged: true;
+  },
+  idempotencyKey: string,
+): Promise<DispenseVerification> {
+  const response = await apiRequest<{
+    data: { verification: DispenseVerification };
+  }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/dispense-verification`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify(input),
+    },
+  );
+  return response.data.verification;
 }
 
 export interface PrescriptionDraft {

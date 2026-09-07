@@ -20,6 +20,7 @@ import type { ClinicalScribeTranscriptRepository } from "./ports/clinical-scribe
 import type { AsrBatchTranscriptionProvider } from "./ports/asr-batch-transcription-provider.js";
 import type { ScribeNoteDraftGenerator } from "./ports/scribe-note-draft-generator.js";
 import type { DrugCatalogReader } from "./ports/drug-catalog-reader.js";
+import type { DispenseVerificationRepository } from "./ports/dispense-verification-repository.js";
 import type { EncounterAccessAuditRepository } from "./ports/encounter-access-audit-repository.js";
 import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
 import type { ErpNextInventoryReader } from "./ports/erpnext-inventory-reader.js";
@@ -47,6 +48,7 @@ import { registerInventoryStatusRoutes } from "./routes/inventory-status.js";
 import { registerPatientRoutes } from "./routes/patients.js";
 import { registerPrescriptionRoutes } from "./routes/prescriptions.js";
 import { registerPrescriptionSafetyRoutes } from "./routes/prescription-safety.js";
+import { registerDispenseRoutes } from "./routes/dispensing.js";
 
 const SERVICE_NAME = "clinic-integration";
 const SERVICE_VERSION = "0.2.0";
@@ -68,6 +70,7 @@ export interface BuildAppOptions {
   scribeNoteDraftGenerator?: ScribeNoteDraftGenerator;
   encounterNoteRepository?: EncounterNoteRepository;
   prescriptionDraftRepository?: PrescriptionDraftRepository;
+  dispenseVerificationRepository?: DispenseVerificationRepository;
   aiDraftRepository?: AiDraftRepository;
   aiDraftApplicationService?: AiDraftApplicationService;
   principalResolver?: PrincipalResolver;
@@ -429,6 +432,39 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     ...(options.inventoryBatchNow ? { now: options.inventoryBatchNow } : {}),
     authorizationService,
+  });
+  registerDispenseRoutes(app, {
+    ...(options.clinicalGateway
+      ? { clinicalGateway: options.clinicalGateway }
+      : {}),
+    ...(options.prescriptionDraftRepository
+      ? { prescriptionDraftRepository: options.prescriptionDraftRepository }
+      : {}),
+    ...(options.dispenseVerificationRepository
+      ? {
+          dispenseVerificationRepository:
+            options.dispenseVerificationRepository,
+        }
+      : {}),
+    ...(options.erpNextInventoryReader
+      ? { erpNextInventoryReader: options.erpNextInventoryReader }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    authorizationService,
+    ...(options.clinicalRecordAuditRepository
+      ? {
+          clinicalRecordAuditRepository: options.clinicalRecordAuditRepository,
+        }
+      : {}),
+    ...(options.clinicalAuditOperationKey
+      ? { clinicalAuditOperationKey: options.clinicalAuditOperationKey }
+      : {}),
+    ...(options.clinicProfileReadPort
+      ? { clinicProfileReadPort: options.clinicProfileReadPort }
+      : {}),
+    ...(options.inventoryBatchNow ? { now: options.inventoryBatchNow } : {}),
   });
   registerBillingRoutes(app, {
     ...(options.billingProvider

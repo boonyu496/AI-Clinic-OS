@@ -15,13 +15,14 @@
 | 编辑病历草稿                 |  允许  |    限机构策略    |      仅本人具备医师资格时      |
 | 确认诊断/正式病历            |  允许  |       禁止       |      仅本人具备医师资格时      |
 | 确认正式处方                 |  允许  |       禁止       |      仅本人具备医师资格时      |
+| 发药核验（不扣库存）         |  允许  |       允许       |              禁止              |
 | 发药/库存/采购入库/盘点      |  允许  |       允许       |              允许              |
 | 收费、退款、支出             |  允许  |       允许       |              允许              |
 | 临床 AI                      |  允许  | 仅非诊疗辅助范围 |         按本人专业角色         |
 | 问诊录音读取与控制           |  允许  |       禁止       | 仅本人兼具医生角色与医师资格时 |
 | 用户与机构设置               |  限定  |       禁止       |              允许              |
 
-SOLO 模式允许 DOCTOR 完成全部 P0 日常操作；这不意味着医生确认权限可以委托给非医师角色。
+SOLO 模式允许 DOCTOR 完成全部 P0 日常操作；这不意味着医生确认权限可以委托给非医师角色。上表「发药/库存/采购入库/盘点」草稿曾允许单独管理员发药；ACI-0126 发药核验对该动作取更严解释：单独 `CLINIC_ADMIN` 禁止。
 
 ## 访问条件
 
@@ -55,6 +56,7 @@ SOLO 模式允许 DOCTOR 完成全部 P0 日常操作；这不意味着医生确
 - `PRESCRIPTION_DRAFT_READ` / `PRESCRIPTION_DRAFT_WRITE`：同范围 `DOCTOR` 或 `NURSE`。护士可维护草稿，不能签方。
 - `PRESCRIPTION_SAFETY_EVALUATE`、`FORMAL_PRESCRIPTION_SIGN`、`PRESCRIPTION_DRAFT_DECLINE`：仅同范围 `DOCTOR + PHYSICIAN`。护士、单独管理员、无医师资格或 AI 默认拒绝。
 - `FORMAL_PRESCRIPTION_PRINT`：同范围 `DOCTOR` 或 `NURSE` 可打印已签署正式处方；单独 `CLINIC_ADMIN` 与 AI 默认拒绝。打印不是签方。
+- `DISPENSE_VERIFY`：同范围 `DOCTOR` 或 `NURSE` 可对已签署处方做发药二次核验。SOLO 医生成功写入 `SELF_DISPENSE_VERIFIED`；护士写入 `NURSE_DISPENSE_VERIFIED`。单独 `CLINIC_ADMIN` 与 AI 默认拒绝；普通管理员设置不得打开该能力。签方、保存或安全检查不能代替本动作。护士仍不得签方。
 - 前端隐藏「签署正式处方」不能替代服务端拒绝。Feature flag 不得关闭签方资格或 Safety Engine 阻断。
 
 ## ACI-0117 问诊录音权限

@@ -51,6 +51,8 @@ describe("PrescriptionPanel", () => {
       screen.getByRole("button", { name: "签署正式处方" }),
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "打印正式处方" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "确认发药核验" })).toBeDisabled();
     expect(screen.getByText(/护士或 AI 不能签署/)).toBeInTheDocument();
+    expect(screen.getByText(/签署不会发药/)).toBeInTheDocument();
   });
 });
