@@ -73,10 +73,10 @@
   "dependencies": [
     "ACI-0121"
   ],
-  "notes": "实施完成（cursor@host）。隔离工作树 C:/Temp/aci0122-safety-engine 已通过 typecheck/lint/prettier/test/build。交由 antigravity@host 独立复核。未 merge/push/deploy。",
+  "notes": "实施完成（cursor@host）。隔离工作树 C:/Temp/aci0122-safety-engine exact commit 4c5c56dc20dfb89c2dc2e7bdd33006365bdc43f5 已通过 typecheck/lint/prettier/test/build。交由 antigravity@host 独立复核。未 merge/push/deploy。",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0122.json",
     "integrity_sha256": "c8b0aeaed66f8e1b3ea008705773c177dace6c3021dfb11d1d915aca49c73737"
   },
-  "integrity_sha256": "db7f22677b290cc172c464a2f60e17c3bdcb9be82a275b23a68d21280cb7b16e"
+  "integrity_sha256": "b2179837a2f95e019e8ad045b448f2a110d804d9838a9f4facda2f9c30a96a48"
 }
