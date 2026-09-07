@@ -19,7 +19,17 @@ export const dispenseVerificationKinds = [
 export type DispenseVerificationKind =
   (typeof dispenseVerificationKinds)[number];
 
-export const dispenseStockPostingStatuses = ["DEFERRED_TO_ACI0127"] as const;
+export const dispenseStockPostingStatuses = [
+  "NOT_POSTED",
+  "POSTING",
+  "POSTED",
+  "PARTIALLY_DISPENSED",
+  "RETURNED",
+  "CANCELLED",
+  "FAILED",
+  "COMPENSATED",
+  "PENDING_RECONCILIATION",
+] as const;
 
 export type DispenseStockPostingStatus =
   (typeof dispenseStockPostingStatuses)[number];
@@ -56,7 +66,7 @@ export const dispenseUiCopy = {
   unsignedCannotDispense: "未签署处方不能发药。",
   aiDraftCannotDispense: "AI 处方候选尚未签署，不能发药。",
   declinedCannotDispense: "医生已拒绝签署，不能发药。",
-  alreadyVerified: "该处方已完成发药核验，库存扣减尚未执行。",
+  alreadyVerified: "该处方已完成发药核验。",
   secondVerificationRequired:
     "必须显式确认二次核验。签署、保存或安全检查不能代替发药。",
   patientMismatch: "核验患者与处方患者不一致。",
@@ -73,7 +83,7 @@ export const dispenseUiCopy = {
   adminCannotDispense: "诊所管理员不能发药。",
   aiCannotDispense: "AI 不能发药。",
   stockDeferred:
-    "库存扣减尚未配置。本次只完成发药核验，不扣减库存、不预留、不改余额。",
+    "核验已完成。确认库存扣减才会写入 ERP 库存事务；核验本身不改库存余额。",
 } as const;
 
 export const dispenseLineConfirmationSchema = z.strictObject({
@@ -149,7 +159,7 @@ export interface DispenseVerificationRecord {
   lines: DispenseLineConfirmation[];
   payloadHash: string;
   stockPostingStatus: DispenseStockPostingStatus;
-  stockMutated: false;
+  stockMutated: boolean;
   verifiedAt: string;
 }
 

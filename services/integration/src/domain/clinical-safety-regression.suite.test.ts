@@ -9,6 +9,7 @@ import {
   prescriptionPrintCopy,
 } from "./prescription-print.js";
 import { evaluateDispenseReadiness, dispenseUiCopy } from "./dispensing.js";
+import { evaluateStockPosting, stockPostingUiCopy } from "./stock-posting.js";
 import {
   prescriptionContentHash,
   prescriptionUiCopy,
@@ -344,5 +345,27 @@ describe("fixed clinical-safety regression suite", () => {
         draft: { ...signedDraft(), status: "DRAFT" },
       }).allowed,
     ).toBe(false);
+    expect(
+      evaluateStockPosting({
+        command: {
+          operation: "DEDUCT",
+          postingKind: "FULL",
+          acknowledged: true,
+          lines: [
+            {
+              lineId: "line-1",
+              erpItemCode: "SYNTH-DRUG-A",
+              selectedBatchId: "batch-safe",
+              selectedExpiryDate: "2026-12-01",
+              actualBaseQuantity: "10",
+            },
+          ],
+        },
+      }),
+    ).toMatchObject({
+      allowed: false,
+      code: "NOT_VERIFIED",
+      message: stockPostingUiCopy.notVerified,
+    });
   });
 });

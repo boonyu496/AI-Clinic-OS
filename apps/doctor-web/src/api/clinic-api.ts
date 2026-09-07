@@ -892,6 +892,8 @@ export interface PrescriptionUiCopy {
   previewAction: string;
   verifyAction?: string;
   verifyConfirmPrompt?: string;
+  postAction?: string;
+  postConfirmPrompt?: string;
 }
 
 export interface DispenseLineConfirmation {
@@ -912,8 +914,17 @@ export interface DispenseVerification {
   patientId: string;
   verificationKind: "SELF_DISPENSE_VERIFIED" | "NURSE_DISPENSE_VERIFIED";
   actorRole: "DOCTOR" | "NURSE";
-  stockPostingStatus: "DEFERRED_TO_ACI0127";
-  stockMutated: false;
+  stockPostingStatus:
+    | "NOT_POSTED"
+    | "POSTING"
+    | "POSTED"
+    | "PARTIALLY_DISPENSED"
+    | "RETURNED"
+    | "CANCELLED"
+    | "FAILED"
+    | "COMPENSATED"
+    | "PENDING_RECONCILIATION";
+  stockMutated: boolean;
   verifiedAt: string;
 }
 
@@ -955,6 +966,69 @@ export async function confirmDispenseVerification(
     },
   );
   return response.data.verification;
+}
+
+export interface StockPosting {
+  id: string;
+  operation: "DEDUCT" | "RETURN" | "CANCEL_REMAINDER";
+  status: DispenseVerification["stockPostingStatus"];
+  stockMutated: boolean;
+}
+
+export async function getStockPostings(encounterId: string): Promise<{
+  postings: StockPosting[];
+  stockPostingStatus: DispenseVerification["stockPostingStatus"];
+  stockMutated: boolean;
+  uiCopy: PrescriptionUiCopy;
+}> {
+  const response = await apiRequest<{
+    data: {
+      postings: StockPosting[];
+      stockPostingStatus: DispenseVerification["stockPostingStatus"];
+      stockMutated: boolean;
+      uiCopy: PrescriptionUiCopy;
+    };
+  }>(`/v1/encounters/${encodeURIComponent(encounterId)}/stock-postings`);
+  return response.data;
+}
+
+export async function postStockDeduction(
+  encounterId: string,
+  input: {
+    operation: "DEDUCT" | "RETURN" | "CANCEL_REMAINDER";
+    postingKind?: "FULL" | "PARTIAL";
+    relatedPostingId?: string;
+    reasonCode?: string;
+    acknowledged: true;
+    lines: Array<{
+      lineId: string;
+      erpItemCode: string;
+      selectedBatchId: string;
+      selectedExpiryDate: string;
+      actualBaseQuantity: string;
+    }>;
+  },
+  idempotencyKey: string,
+): Promise<{
+  posting: StockPosting;
+  stockPostingStatus: DispenseVerification["stockPostingStatus"];
+  stockMutated: boolean;
+}> {
+  const response = await apiRequest<{
+    data: {
+      posting: StockPosting;
+      stockPostingStatus: DispenseVerification["stockPostingStatus"];
+      stockMutated: boolean;
+    };
+  }>(`/v1/encounters/${encodeURIComponent(encounterId)}/stock-postings`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": idempotencyKey,
+    },
+    body: JSON.stringify(input),
+  });
+  return response.data;
 }
 
 export interface PrescriptionDraft {

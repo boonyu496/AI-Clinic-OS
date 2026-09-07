@@ -186,12 +186,17 @@ export function multiplyDecimalStrings(left: string, right: string): string {
   });
 }
 
-function compareDecimalStrings(left: string, right: string): number {
+export function compareDecimalStrings(left: string, right: string): number {
   const [a, b] = alignDecimal(parseDecimal(left), parseDecimal(right));
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
-function subtractDecimalStrings(left: string, right: string): string {
+export function addDecimalStrings(left: string, right: string): string {
+  const [a, b, scale] = alignDecimal(parseDecimal(left), parseDecimal(right));
+  return formatDecimal({ coefficient: a + b, scale });
+}
+
+export function subtractDecimalStrings(left: string, right: string): string {
   const [a, b, scale] = alignDecimal(parseDecimal(left), parseDecimal(right));
   if (a < b) throw new Error("NEGATIVE_DECIMAL_RESULT");
   return formatDecimal({ coefficient: a - b, scale });

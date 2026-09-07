@@ -40,6 +40,12 @@ export interface ClinicalGateway {
   syncFormalMedicationRequest?(
     input: FormalMedicationRequestSyncInput,
   ): Promise<FormalMedicationRequestSyncResult>;
+  syncMedicationDispense?(
+    input: MedicationDispenseSyncInput,
+  ): Promise<MedicationDispenseSyncResult>;
+  queryMedicationDispense?(
+    input: MedicationDispenseQueryInput,
+  ): Promise<MedicationDispenseSyncResult | undefined>;
 }
 
 export interface FormalNoteSyncInput {
@@ -77,4 +83,26 @@ export interface FormalMedicationRequestSyncInput {
 
 export interface FormalMedicationRequestSyncResult {
   medicationRequestIds: string[];
+}
+
+export interface MedicationDispenseSyncInput {
+  context: RequestContext;
+  encounterId: string;
+  patientId: string;
+  authorId: string;
+  operation: "DEDUCT" | "RETURN";
+  medicationRequestIds: readonly string[];
+  sourceEventId: string;
+  erpDocumentId: string;
+  idempotencyReference: string;
+}
+
+export interface MedicationDispenseQueryInput {
+  context: RequestContext;
+  sourceEventId: string;
+  idempotencyReference: string;
+}
+
+export interface MedicationDispenseSyncResult {
+  medicationDispenseId: string;
 }

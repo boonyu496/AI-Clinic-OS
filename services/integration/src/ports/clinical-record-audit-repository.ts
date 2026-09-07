@@ -8,7 +8,10 @@ export type ClinicalRecordAuditAction =
   | "PRESCRIPTION_DECLINE"
   | "PRESCRIPTION_PRINT_PREVIEW"
   | "PRESCRIPTION_PRINT"
-  | "DISPENSE_VERIFY";
+  | "DISPENSE_VERIFY"
+  | "DISPENSE_STOCK_POST"
+  | "DISPENSE_STOCK_RETURN"
+  | "DISPENSE_STOCK_CANCEL";
 
 export type ClinicalRecordAuditOutcome =
   "ATTEMPTED" | "SUCCEEDED" | "FAILED" | "OUTCOME_UNKNOWN";
@@ -27,7 +30,8 @@ export interface ClinicalRecordAuditInput {
     | "Observation"
     | "AllergyIntolerance"
     | "EncounterNote"
-    | "MedicationRequest";
+    | "MedicationRequest"
+    | "MedicationDispense";
   resourceId?: string;
   idempotencyKey?: string;
   /** HMAC 派生的幂等业务操作标识；同一操作重试共享，终态去重依赖它。 */

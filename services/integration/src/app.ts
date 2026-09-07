@@ -24,6 +24,7 @@ import type { DispenseVerificationRepository } from "./ports/dispense-verificati
 import type { EncounterAccessAuditRepository } from "./ports/encounter-access-audit-repository.js";
 import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
 import type { ErpNextInventoryReader } from "./ports/erpnext-inventory-reader.js";
+import type { ErpNextInventoryWriter } from "./ports/erpnext-inventory-writer.js";
 import type { InventoryStatusReader } from "./ports/inventory-status-reader.js";
 import type { PatientConfirmationAuditRepository } from "./ports/patient-confirmation-audit-repository.js";
 import type { PatientConfirmationGate } from "./ports/patient-confirmation-gate.js";
@@ -32,6 +33,7 @@ import type { PrescriptionDraftRepository } from "./ports/prescription-draft-rep
 import type { PrescriptionSafetyAuditRepository } from "./ports/prescription-safety-audit-repository.js";
 import type { SafetyRulePackProvider } from "./ports/safety-rule-pack-provider.js";
 import type { StaffRosterViewReader } from "./ports/staff-roster-view-reader.js";
+import type { StockPostingRepository } from "./ports/stock-posting.js";
 import type { WorkspaceAccessAuditRepository } from "./ports/workspace-access-audit-repository.js";
 import type { WorkspaceCapabilityScopeReader } from "./ports/workspace-capability-scope-reader.js";
 import { registerAiDraftRoutes } from "./routes/ai-drafts.js";
@@ -49,6 +51,7 @@ import { registerPatientRoutes } from "./routes/patients.js";
 import { registerPrescriptionRoutes } from "./routes/prescriptions.js";
 import { registerPrescriptionSafetyRoutes } from "./routes/prescription-safety.js";
 import { registerDispenseRoutes } from "./routes/dispensing.js";
+import { registerStockPostingRoutes } from "./routes/stock-posting.js";
 
 const SERVICE_NAME = "clinic-integration";
 const SERVICE_VERSION = "0.2.0";
@@ -71,6 +74,8 @@ export interface BuildAppOptions {
   encounterNoteRepository?: EncounterNoteRepository;
   prescriptionDraftRepository?: PrescriptionDraftRepository;
   dispenseVerificationRepository?: DispenseVerificationRepository;
+  stockPostingRepository?: StockPostingRepository;
+  erpNextInventoryWriter?: ErpNextInventoryWriter;
   aiDraftRepository?: AiDraftRepository;
   aiDraftApplicationService?: AiDraftApplicationService;
   principalResolver?: PrincipalResolver;
@@ -448,6 +453,45 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     ...(options.erpNextInventoryReader
       ? { erpNextInventoryReader: options.erpNextInventoryReader }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    authorizationService,
+    ...(options.clinicalRecordAuditRepository
+      ? {
+          clinicalRecordAuditRepository: options.clinicalRecordAuditRepository,
+        }
+      : {}),
+    ...(options.clinicalAuditOperationKey
+      ? { clinicalAuditOperationKey: options.clinicalAuditOperationKey }
+      : {}),
+    ...(options.clinicProfileReadPort
+      ? { clinicProfileReadPort: options.clinicProfileReadPort }
+      : {}),
+    ...(options.inventoryBatchNow ? { now: options.inventoryBatchNow } : {}),
+  });
+  registerStockPostingRoutes(app, {
+    ...(options.clinicalGateway
+      ? { clinicalGateway: options.clinicalGateway }
+      : {}),
+    ...(options.prescriptionDraftRepository
+      ? { prescriptionDraftRepository: options.prescriptionDraftRepository }
+      : {}),
+    ...(options.dispenseVerificationRepository
+      ? {
+          dispenseVerificationRepository:
+            options.dispenseVerificationRepository,
+        }
+      : {}),
+    ...(options.stockPostingRepository
+      ? { stockPostingRepository: options.stockPostingRepository }
+      : {}),
+    ...(options.erpNextInventoryReader
+      ? { erpNextInventoryReader: options.erpNextInventoryReader }
+      : {}),
+    ...(options.erpNextInventoryWriter
+      ? { erpNextInventoryWriter: options.erpNextInventoryWriter }
       : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }

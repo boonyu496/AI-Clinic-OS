@@ -5,6 +5,7 @@ import type {
   FindDispenseVerificationByIdempotencyInput,
   FindDispenseVerificationInput,
   SaveDispenseVerificationInput,
+  UpdateDispenseVerificationStockInput,
 } from "../../ports/dispense-verification-repository.js";
 
 function scopeKey(tenantId: string, clinicId: string, part: string): string {
@@ -70,5 +71,31 @@ export class InMemoryDispenseVerificationRepository implements DispenseVerificat
       record,
     );
     return record;
+  }
+
+  async updateStockFlags(
+    input: UpdateDispenseVerificationStockInput,
+  ): Promise<DispenseVerificationRecord> {
+    const current = await this.findByEncounter(input);
+    if (!current) {
+      throw new Error("DISPENSE_VERIFICATION_NOT_FOUND");
+    }
+    const updated: DispenseVerificationRecord = {
+      ...current,
+      stockPostingStatus: input.stockPostingStatus,
+      stockMutated: input.stockMutated,
+    };
+    this.byEncounter.set(
+      scopeKey(
+        input.context.tenantId,
+        input.context.clinicId,
+        input.encounterId,
+      ),
+      updated,
+    );
+    for (const [key, row] of this.byIdempotency) {
+      if (row.id === updated.id) this.byIdempotency.set(key, updated);
+    }
+    return updated;
   }
 }

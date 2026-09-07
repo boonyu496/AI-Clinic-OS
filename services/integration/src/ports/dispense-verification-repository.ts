@@ -20,6 +20,14 @@ export interface SaveDispenseVerificationInput {
   record: Omit<DispenseVerificationRecord, "id">;
 }
 
+export interface UpdateDispenseVerificationStockInput {
+  context: RequestContext;
+  encounterId: string;
+  patientId: string;
+  stockPostingStatus: DispenseVerificationRecord["stockPostingStatus"];
+  stockMutated: boolean;
+}
+
 export interface DispenseVerificationRepository {
   findByEncounter(
     input: FindDispenseVerificationInput,
@@ -29,5 +37,8 @@ export interface DispenseVerificationRepository {
   ): Promise<DispenseVerificationRecord | undefined>;
   save(
     input: SaveDispenseVerificationInput,
+  ): Promise<DispenseVerificationRecord>;
+  updateStockFlags?(
+    input: UpdateDispenseVerificationStockInput,
   ): Promise<DispenseVerificationRecord>;
 }

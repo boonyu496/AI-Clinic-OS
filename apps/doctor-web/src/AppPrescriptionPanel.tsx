@@ -7,6 +7,8 @@ import {
   evaluatePrescriptionDraft,
   getDispenseVerification,
   getPrescriptionDraft,
+  getStockPostings,
+  postStockDeduction,
   savePrescriptionDraft,
   signPrescription,
   printPrescription,
@@ -14,6 +16,7 @@ import {
   type PrescriptionDraft,
   type PrescriptionLineInput,
   type PrescriptionUiCopy,
+  type StockPosting,
 } from "./api/clinic-api";
 
 const fallbackCopy: PrescriptionUiCopy = {
@@ -39,6 +42,9 @@ const fallbackCopy: PrescriptionUiCopy = {
   verifyAction: "确认发药核验",
   verifyConfirmPrompt:
     "发药是独立于签方的第二次核验。请核对患者、药品、规格、剂型、数量、用法、批次、效期和实发数量。此操作不能由签署、保存、安全检查或 AI 完成。",
+  postAction: "确认库存扣减",
+  postConfirmPrompt:
+    "库存扣减会写入 ERP 库存事务。核验、签署或保存不能代替本操作。",
 };
 
 function requestKey(prefix: string): string {
@@ -83,6 +89,12 @@ export function PrescriptionPanel({ encounterId }: { encounterId: string }) {
   const [requestedQuantity, setRequestedQuantity] = useState("");
   const [erpItemCode, setErpItemCode] = useState("");
   const [secondCheck, setSecondCheck] = useState(false);
+  const [postingAck, setPostingAck] = useState(false);
+  const [postingQuantity, setPostingQuantity] = useState("");
+  const [latestPosting, setLatestPosting] = useState<StockPosting | null>(null);
+  const [stockStatus, setStockStatus] = useState<
+    DispenseVerification["stockPostingStatus"] | undefined
+  >();
   const [error, setError] = useState<string>();
   const [working, setWorking] = useState(false);
 
@@ -105,6 +117,20 @@ export function PrescriptionPanel({ encounterId }: { encounterId: string }) {
               setVerification(dispense.verification);
               if (dispense.uiCopy.verifyAction) {
                 setCopy({ ...fallbackCopy, ...dispense.uiCopy });
+              }
+              if (dispense.verification) {
+                void getStockPostings(encounterId)
+                  .then((stock) => {
+                    if (!active) return;
+                    setStockStatus(stock.stockPostingStatus);
+                    setLatestPosting(stock.postings.at(-1) ?? null);
+                    if (stock.uiCopy.postAction) {
+                      setCopy((current) => ({ ...current, ...stock.uiCopy }));
+                    }
+                  })
+                  .catch(() => {
+                    /* 库存过账未配置时仍可核验与手工扣库。 */
+                  });
               }
             })
             .catch(() => {
@@ -334,7 +360,10 @@ export function PrescriptionPanel({ encounterId }: { encounterId: string }) {
         </Button>
       </div>
       <p>{ui.verifyConfirmPrompt ?? fallbackCopy.verifyConfirmPrompt}</p>
-      <p>签署不会发药。库存扣减尚未配置，本核验不改库存余额。</p>
+      <p>
+        签署不会发药。核验不会扣库存。只有「{ui.postAction ?? "确认库存扣减"}
+        」才会写入 ERP 库存事务。
+      </p>
       <label>
         核验患者标识
         <input
@@ -395,10 +424,150 @@ export function PrescriptionPanel({ encounterId }: { encounterId: string }) {
       {verification ? (
         <p role="status">
           {verification.verificationKind === "NURSE_DISPENSE_VERIFIED"
-            ? "护士发药核验已完成，库存尚未扣减。"
-            : "医生自助发药核验已完成，库存尚未扣减。"}
+            ? "护士发药核验已完成。"
+            : "医生自助发药核验已完成。"}
+          {stockStatus ? ` 库存状态：${stockStatus}。` : " 尚未扣减库存。"}
         </p>
       ) : null}
+      <label>
+        本次扣减基础数量
+        <input
+          value={postingQuantity || actualQuantity}
+          disabled={!verification || working}
+          onChange={(event) => setPostingQuantity(event.target.value)}
+        />
+      </label>
+      <label>
+        <input
+          type="checkbox"
+          checked={postingAck}
+          disabled={!verification || working}
+          onChange={(event) => setPostingAck(event.target.checked)}
+        />
+        我确认写入 ERP 库存事务，而不是把核验当作扣库
+      </label>
+      <div>
+        <Button
+          disabled={!verification || working || !postingAck}
+          onClick={() =>
+            void run(async () => {
+              const result = await postStockDeduction(
+                encounterId,
+                {
+                  operation: "DEDUCT",
+                  postingKind: "FULL",
+                  acknowledged: true,
+                  lines: [
+                    {
+                      lineId: line.lineId,
+                      erpItemCode: erpItemCode || line.drugCode,
+                      selectedBatchId: batchId,
+                      selectedExpiryDate: expiryDate,
+                      actualBaseQuantity: actualQuantity,
+                    },
+                  ],
+                },
+                requestKey("rx-stock-full"),
+              );
+              setLatestPosting(result.posting);
+              setStockStatus(result.stockPostingStatus);
+            })
+          }
+        >
+          {ui.postAction ?? "确认库存扣减"}
+        </Button>
+        <Button
+          disabled={!verification || working || !postingAck}
+          onClick={() =>
+            void run(async () => {
+              const result = await postStockDeduction(
+                encounterId,
+                {
+                  operation: "DEDUCT",
+                  postingKind: "PARTIAL",
+                  reasonCode: "PARTIAL_SUPPLY",
+                  acknowledged: true,
+                  lines: [
+                    {
+                      lineId: line.lineId,
+                      erpItemCode: erpItemCode || line.drugCode,
+                      selectedBatchId: batchId,
+                      selectedExpiryDate: expiryDate,
+                      actualBaseQuantity: postingQuantity || actualQuantity,
+                    },
+                  ],
+                },
+                requestKey("rx-stock-partial"),
+              );
+              setLatestPosting(result.posting);
+              setStockStatus(result.stockPostingStatus);
+            })
+          }
+        >
+          部分发药扣减
+        </Button>
+        <Button
+          disabled={!verification || working || !postingAck || !latestPosting}
+          onClick={() =>
+            void run(async () => {
+              if (!latestPosting) return;
+              const result = await postStockDeduction(
+                encounterId,
+                {
+                  operation: "RETURN",
+                  relatedPostingId: latestPosting.id,
+                  reasonCode: "DISPENSE_ERROR",
+                  acknowledged: true,
+                  lines: [
+                    {
+                      lineId: line.lineId,
+                      erpItemCode: erpItemCode || line.drugCode,
+                      selectedBatchId: batchId,
+                      selectedExpiryDate: expiryDate,
+                      actualBaseQuantity: postingQuantity || actualQuantity,
+                    },
+                  ],
+                },
+                requestKey("rx-stock-return"),
+              );
+              setLatestPosting(result.posting);
+              setStockStatus(result.stockPostingStatus);
+            })
+          }
+        >
+          退药入库
+        </Button>
+        <Button
+          disabled={!verification || working || !postingAck}
+          onClick={() =>
+            void run(async () => {
+              const result = await postStockDeduction(
+                encounterId,
+                {
+                  operation: "CANCEL_REMAINDER",
+                  reasonCode: "PATIENT_UNAVAILABLE",
+                  acknowledged: true,
+                  lines: [
+                    {
+                      lineId: line.lineId,
+                      erpItemCode: erpItemCode || line.drugCode,
+                      selectedBatchId: batchId,
+                      selectedExpiryDate: expiryDate,
+                      actualBaseQuantity: actualQuantity,
+                    },
+                  ],
+                },
+                requestKey("rx-stock-cancel"),
+              );
+              setLatestPosting(result.posting);
+              setStockStatus(result.stockPostingStatus);
+            })
+          }
+        >
+          撤销未发剩余
+        </Button>
+      </div>
+      <p>{ui.postConfirmPrompt ?? fallbackCopy.postConfirmPrompt}</p>
     </section>
   );
 }

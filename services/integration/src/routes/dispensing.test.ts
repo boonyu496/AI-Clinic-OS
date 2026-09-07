@@ -284,7 +284,7 @@ describe("dispense verification API", () => {
         verification: {
           verificationKind: "SELF_DISPENSE_VERIFIED",
           actorRole: "DOCTOR",
-          stockPostingStatus: "DEFERRED_TO_ACI0127",
+          stockPostingStatus: "NOT_POSTED",
           stockMutated: false,
         },
         stockMutated: false,

@@ -27,6 +27,7 @@
 | [ADR-013](./ADR-013-FORMAL-PRESCRIPTION-PRINT-AND-D05-FIELD-LIST.md)         | Formal Prescription Print / D-05 Fields   | `AGENTS.md`、D-05、ADR-012、ACI-0124                                           | `Accepted — ACI-0124 development/test scope only`  | 项目所有者（已通过 ACI-0124 实施指令）；候选仍需其他 AI 独立复审 |
 | [ADR-014](./ADR-014-ERP-BATCH-FEFO-AND-ITEM-SCOPED-UNIT-CONVERSION.md)       | ERP Batch FEFO / Item-scoped UOM          | `AGENTS.md`、`docs/04-*`、ADR-004、ADR-005、ACI-0125                           | `Accepted — ACI-0125 development/test scope only`  | 项目所有者（已批准单位换算门禁）；候选仍需其他 AI 独立复审       |
 | [ADR-015](./ADR-015-DISPENSE-VERIFICATION-AND-SOLO-NURSE-SECOND-CHECK.md)    | Dispense Verification / SOLO+Nurse Check  | `AGENTS.md`、ADR-012、ADR-014、ACI-0126、aci0126-dispense-policy-v1            | `Accepted — ACI-0126 development/test scope only`  | 项目所有者（已批准发药制度并领取执行）；候选仍需其他 AI 独立复审 |
+| [ADR-016](./ADR-016-STOCK-POSTING-AND-ERP-FHIR-IDEMPOTENT-SEAM.md)           | Stock Posting / ERP+FHIR Idempotent Seam  | `AGENTS.md`、ADR-004、ADR-015、ACI-0127                                        | `Accepted — ACI-0127 development/test scope only`  | 项目所有者（已领取执行）；候选仍需其他 AI 独立复审               |
 
 ## Acceptance Protocol
 
