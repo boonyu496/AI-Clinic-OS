@@ -9,6 +9,7 @@ import type {
   Condition,
   DocumentReference,
   Encounter,
+  MedicationRequest,
   Observation,
   OperationOutcome,
   Patient,
@@ -44,6 +45,8 @@ import type {
 import { AppError } from "../../errors.js";
 import type {
   ClinicalGateway,
+  FormalMedicationRequestSyncInput,
+  FormalMedicationRequestSyncResult,
   FormalNoteSyncInput,
   FormalNoteSyncResult,
 } from "../../ports/clinical-gateway.js";
@@ -72,6 +75,7 @@ type IdentifiedObservation = Observation & { id: string };
 type IdentifiedAllergy = AllergyIntolerance & { id: string };
 type IdentifiedCondition = Condition & { id: string };
 type IdentifiedDocumentReference = DocumentReference & { id: string };
+type IdentifiedMedicationRequest = MedicationRequest & { id: string };
 
 export interface MedplumTransport {
   checkReady(): Promise<void>;
@@ -127,6 +131,12 @@ export interface MedplumTransport {
   updateDocumentReference(
     docRef: IdentifiedDocumentReference,
   ): Promise<IdentifiedDocumentReference>;
+  searchMedicationRequests(
+    query: Record<string, string | number>,
+  ): Promise<IdentifiedMedicationRequest[]>;
+  createMedicationRequest(
+    request: MedicationRequest,
+  ): Promise<IdentifiedMedicationRequest>;
 }
 
 export interface MedplumGatewayConfig {
@@ -306,6 +316,24 @@ class AuthenticatedMedplumTransport implements MedplumTransport {
     const updated = await this.client.updateResource(docRef);
     if (!updated.id) throw new Error("Updated DocumentReference missing id");
     return updated as IdentifiedDocumentReference;
+  }
+
+  async searchMedicationRequests(
+    query: Record<string, string | number>,
+  ): Promise<IdentifiedMedicationRequest[]> {
+    await this.authenticate();
+    return [
+      ...(await this.client.searchResources("MedicationRequest", query)),
+    ] as IdentifiedMedicationRequest[];
+  }
+
+  async createMedicationRequest(
+    request: MedicationRequest,
+  ): Promise<IdentifiedMedicationRequest> {
+    await this.authenticate();
+    const created = await this.client.createResource(request);
+    if (!created.id) throw new Error("Created MedicationRequest missing id");
+    return created as IdentifiedMedicationRequest;
   }
 }
 
@@ -1173,6 +1201,73 @@ export class MedplumClinicalGateway
         docStatus: (updated.docStatus ?? "amended") as
           "final" | "amended" | "entered-in-error",
       };
+    });
+  }
+
+  async syncFormalMedicationRequest(
+    input: FormalMedicationRequestSyncInput,
+  ): Promise<FormalMedicationRequestSyncResult> {
+    return this.fromMedplum(async () => {
+      const scope = scopeCode(input.context);
+      const existing = await this.transport.searchMedicationRequests({
+        encounter: `Encounter/${input.encounterId}`,
+        subject: `Patient/${input.patientId}`,
+        _tag: `${SCOPE_TAG_SYSTEM}|${scope}`,
+        _count: 50,
+      });
+      const replayed = existing.filter((item) =>
+        item.meta?.tag?.some(
+          (tag) =>
+            tag.system === REQUEST_TAG_SYSTEM &&
+            tag.code === input.idempotencyReference,
+        ),
+      );
+      if (replayed.length > 0) {
+        return {
+          medicationRequestIds: replayed.map((item) => item.id),
+        };
+      }
+
+      const createdIds: string[] = [];
+      for (const [index, line] of input.lines.entries()) {
+        const created = await this.transport.createMedicationRequest({
+          resourceType: "MedicationRequest",
+          status: "active",
+          intent: "order",
+          subject: { reference: `Patient/${input.patientId}` },
+          encounter: { reference: `Encounter/${input.encounterId}` },
+          requester: { reference: `Practitioner/${input.authorId}` },
+          authoredOn: new Date().toISOString(),
+          medicationCodeableConcept: {
+            coding: [{ code: line.drugCode, display: line.drugDisplayName }],
+            text: line.drugDisplayName,
+          },
+          dosageInstruction: [
+            {
+              text: `${line.doseAmount} ${line.doseUnit} ${line.route} ${line.frequency} ${line.durationDays}d`,
+              route: { text: line.route },
+              timing: { code: { text: line.frequency } },
+            },
+          ],
+          identifier: [
+            {
+              system: REQUEST_TAG_SYSTEM,
+              value: `${input.idempotencyReference}:${index}`,
+            },
+          ],
+          meta: {
+            tag: [
+              { system: SCOPE_TAG_SYSTEM, code: scope },
+              {
+                system: REQUEST_TAG_SYSTEM,
+                code: input.idempotencyReference,
+              },
+            ],
+          },
+        });
+        createdIds.push(created.id);
+      }
+      return { medicationRequestIds: createdIds };
     });
   }
 

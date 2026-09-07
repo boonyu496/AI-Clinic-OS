@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0123-SIGNING-COPY-AND-REFUSAL-REASONS",
+  "work_item_id": "ACI-0123",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Cursor task to claim and execute ACI-0123",
+  "owner_instruction_summary": "请继续领取执行ACIACI-0123",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "required_evidence": [
+    "交付队列人类门禁：签方 UI 文案与拒绝理由清单确认",
+    "前置 ACI-0122 已 ACCEPTED 并已合入交付基线 92cc74c",
+    "干净隔离基线 92cc74c8228d67fa5759be4c23743c4ce14b8195",
+    "三主体分离：implementation cursor@host，validation antigravity@host，approval project_owner@ai-clinic-os"
+  ],
+  "confirmed_copy_and_reasons": {
+    "sign_action_label": "签署正式处方",
+    "save_never_signs": true,
+    "blocked_override_forbidden": true,
+    "abstained_requires_safety_incomplete_acknowledgment": true
+  },
+  "note": "本门禁授权受控处方草稿状态机与医生显式签方，不授权打印、发药、ERP 换算、覆盖 BLOCKED、push 或生产部署。",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0123-owner-signing-copy-authorization.json",
+    "integrity_sha256": "244e1c9e690bb1cd59207a2d0e486ffee75e5e08f890cae1f5d6fa3f1926baf4"
+  },
+  "integrity_sha256": "a673fbe274aa4c7d84321f35ac47b0829d56bf1ef0e48b14ae4a26fedb26d9e8"
+}

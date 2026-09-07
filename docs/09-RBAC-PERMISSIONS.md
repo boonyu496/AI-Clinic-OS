@@ -50,6 +50,12 @@ SOLO 模式允许 DOCTOR 完成全部 P0 日常操作；这不意味着医生确
 - `CLINICAL_HISTORY_READ`：仅同范围 `DOCTOR + PHYSICIAN + membership`。护士、管理员与 AI 默认拒绝。Patient 必须由当前 Encounter 服务端推导，调用方不得自报患者身份来读取历史。
 - 读取审计失败时不得返回任何临床历史数据。空结果不得授权前端显示“无过敏”或“无疾病”。
 
+## ACI-0123 处方草稿与签方权限
+
+- `PRESCRIPTION_DRAFT_READ` / `PRESCRIPTION_DRAFT_WRITE`：同范围 `DOCTOR` 或 `NURSE`。护士可维护草稿，不能签方。
+- `PRESCRIPTION_SAFETY_EVALUATE`、`FORMAL_PRESCRIPTION_SIGN`、`PRESCRIPTION_DRAFT_DECLINE`：仅同范围 `DOCTOR + PHYSICIAN`。护士、单独管理员、无医师资格或 AI 默认拒绝。
+- 前端隐藏「签署正式处方」不能替代服务端拒绝。Feature flag 不得关闭签方资格或 Safety Engine 阻断。
+
 ## ACI-0117 问诊录音权限
 
 - `CLINICAL_SCRIBE_READ` 与 `CLINICAL_SCRIBE_CONTROL` 均要求同范围 `DOCTOR + PHYSICIAN + active membership`。转写读取走 READ；说话人标注、修订、转写生成与 working-layer 草稿生成走 CONTROL。当前不向 NURSE、单独 CLINIC_ADMIN、AI 或患者端开放。

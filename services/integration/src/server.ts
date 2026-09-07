@@ -17,6 +17,7 @@ import {
   PostgresSqlDatabase,
 } from "./database/encounter-note-repository.js";
 import { LocalSafetyRulePackProvider } from "./adapters/safety/local-safety-rule-pack-provider.js";
+import { PostgresPrescriptionDraftRepository } from "./database/prescription-draft-repository.js";
 import { PostgresPrescriptionSafetyAuditRepository } from "./database/prescription-safety-audit-repository.js";
 import { LocalDrugCatalogProvider } from "./database/local-drug-catalog-provider.js";
 import { LocalInventoryStatusProvider } from "./database/local-inventory-status-provider.js";
@@ -88,6 +89,9 @@ const constructionNoteDependencies =
         const { database } = databaseDependencies;
         return {
           encounterNoteRepository: new PostgresEncounterNoteRepository(
+            database,
+          ),
+          prescriptionDraftRepository: new PostgresPrescriptionDraftRepository(
             database,
           ),
           principalResolver: new FixedDevelopmentPrincipalResolver(
@@ -197,6 +201,8 @@ const app = buildApp({
     ? {
         encounterNoteRepository:
           constructionNoteDependencies.encounterNoteRepository,
+        prescriptionDraftRepository:
+          constructionNoteDependencies.prescriptionDraftRepository,
         drugCatalogReader: constructionNoteDependencies.drugCatalogReader,
         inventoryStatusReader:
           constructionNoteDependencies.inventoryStatusReader,

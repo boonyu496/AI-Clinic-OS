@@ -26,6 +26,7 @@ import type { InventoryStatusReader } from "./ports/inventory-status-reader.js";
 import type { PatientConfirmationAuditRepository } from "./ports/patient-confirmation-audit-repository.js";
 import type { PatientConfirmationGate } from "./ports/patient-confirmation-gate.js";
 import type { PrincipalResolver } from "./ports/principal-resolver.js";
+import type { PrescriptionDraftRepository } from "./ports/prescription-draft-repository.js";
 import type { PrescriptionSafetyAuditRepository } from "./ports/prescription-safety-audit-repository.js";
 import type { SafetyRulePackProvider } from "./ports/safety-rule-pack-provider.js";
 import type { StaffRosterViewReader } from "./ports/staff-roster-view-reader.js";
@@ -42,6 +43,7 @@ import { registerDrugCatalogRoutes } from "./routes/drug-catalog.js";
 import { registerEncounterRoutes } from "./routes/encounters.js";
 import { registerInventoryStatusRoutes } from "./routes/inventory-status.js";
 import { registerPatientRoutes } from "./routes/patients.js";
+import { registerPrescriptionRoutes } from "./routes/prescriptions.js";
 import { registerPrescriptionSafetyRoutes } from "./routes/prescription-safety.js";
 
 const SERVICE_NAME = "clinic-integration";
@@ -63,6 +65,7 @@ export interface BuildAppOptions {
   asrBatchTranscriptionProvider?: AsrBatchTranscriptionProvider;
   scribeNoteDraftGenerator?: ScribeNoteDraftGenerator;
   encounterNoteRepository?: EncounterNoteRepository;
+  prescriptionDraftRepository?: PrescriptionDraftRepository;
   aiDraftRepository?: AiDraftRepository;
   aiDraftApplicationService?: AiDraftApplicationService;
   principalResolver?: PrincipalResolver;
@@ -365,6 +368,35 @@ export function buildApp(options: BuildAppOptions = {}) {
       ? { principalResolver: options.principalResolver }
       : {}),
     authorizationService,
+  });
+  registerPrescriptionRoutes(app, {
+    ...(options.clinicalGateway
+      ? { clinicalGateway: options.clinicalGateway }
+      : {}),
+    ...(options.prescriptionDraftRepository
+      ? { prescriptionDraftRepository: options.prescriptionDraftRepository }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    authorizationService,
+    ...(options.clinicalRecordAuditRepository
+      ? {
+          clinicalRecordAuditRepository: options.clinicalRecordAuditRepository,
+        }
+      : {}),
+    ...(options.clinicalAuditOperationKey
+      ? { clinicalAuditOperationKey: options.clinicalAuditOperationKey }
+      : {}),
+    ...(options.safetyRulePackProvider
+      ? { safetyRulePackProvider: options.safetyRulePackProvider }
+      : {}),
+    ...(options.prescriptionSafetyAuditRepository
+      ? {
+          prescriptionSafetyAuditRepository:
+            options.prescriptionSafetyAuditRepository,
+        }
+      : {}),
   });
   registerInventoryStatusRoutes(app, {
     ...(options.drugCatalogReader

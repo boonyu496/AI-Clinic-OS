@@ -859,3 +859,153 @@ export async function startEncounter(
   });
   return response.data.encounter;
 }
+
+export interface PrescriptionLineInput {
+  lineId: string;
+  drugCode: string;
+  drugDisplayName: string;
+  allergenCodes: string[];
+  doseAmount: string;
+  doseUnit: "mg" | "mcg" | "g" | "mL" | "IU" | "unit";
+  route: "oral" | "iv" | "im" | "sc" | "topical" | "inhale" | "rectal";
+  frequency: "once" | "bid" | "tid" | "qid" | "qhs" | "prn" | "q8h";
+  durationDays: string;
+}
+
+export interface PrescriptionUiCopy {
+  draftStatus: string;
+  aiDraftStatus: string;
+  signedStatus: string;
+  declinedStatus: string;
+  saveAction: string;
+  evaluateAction: string;
+  signAction: string;
+  declineAction: string;
+  signConfirmPrompt: string;
+  blockedCannotSign: string;
+  abstainAckRequired: string;
+  nurseCannotSign: string;
+  adminCannotSign: string;
+  aiCannotSign: string;
+  qualificationRequired: string;
+}
+
+export interface PrescriptionDraft {
+  id: string;
+  encounterId: string;
+  patientId: string;
+  status: "DRAFT" | "DRAFT_AI_GENERATED" | "SIGNED" | "DECLINED";
+  version: number;
+  lines: PrescriptionLineInput[];
+  signGate: { allowed: boolean; code: string; message: string };
+  uiCopy: PrescriptionUiCopy;
+  updatedAt: string;
+}
+
+export async function getPrescriptionDraft(encounterId: string): Promise<{
+  prescription: PrescriptionDraft | null;
+  uiCopy: PrescriptionUiCopy;
+}> {
+  const response = await apiRequest<{
+    data: {
+      prescription: PrescriptionDraft | null;
+      uiCopy: PrescriptionUiCopy;
+    };
+  }>(`/v1/encounters/${encodeURIComponent(encounterId)}/prescription-draft`);
+  return response.data;
+}
+
+export async function savePrescriptionDraft(
+  encounterId: string,
+  lines: PrescriptionLineInput[],
+  idempotencyKey: string,
+  expectedVersion?: number,
+): Promise<PrescriptionDraft> {
+  const response = await apiRequest<{
+    data: { prescription: PrescriptionDraft };
+  }>(`/v1/encounters/${encodeURIComponent(encounterId)}/prescription-draft`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": idempotencyKey,
+    },
+    body: JSON.stringify({ lines, expectedVersion }),
+  });
+  return response.data.prescription;
+}
+
+export async function evaluatePrescriptionDraft(
+  encounterId: string,
+  idempotencyKey: string,
+): Promise<PrescriptionDraft> {
+  const response = await apiRequest<{
+    data: { prescription: PrescriptionDraft };
+  }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/prescription-draft/evaluate`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify({
+        patientContext: {
+          allergyEstablishment: "NOT_ESTABLISHED",
+          allergies: [],
+          pregnancyLactation: "NOT_ESTABLISHED",
+          hepaticFunction: "NOT_ESTABLISHED",
+          renalFunction: "NOT_ESTABLISHED",
+          conditionEstablishment: "NOT_ESTABLISHED",
+          conditionCodes: [],
+          currentMedicationCodes: [],
+          redFlagEstablishment: "NOT_ESTABLISHED",
+          redFlagCodes: [],
+        },
+      }),
+    },
+  );
+  return response.data.prescription;
+}
+
+export async function signPrescription(
+  encounterId: string,
+  idempotencyKey: string,
+  acknowledgment?: {
+    acknowledgmentCode: "SAFETY_INCOMPLETE_ACKNOWLEDGED";
+    acknowledgmentText: string;
+  },
+): Promise<PrescriptionDraft> {
+  const response = await apiRequest<{
+    data: { prescription: PrescriptionDraft };
+  }>(`/v1/encounters/${encodeURIComponent(encounterId)}/prescription-sign`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": idempotencyKey,
+    },
+    body: JSON.stringify(acknowledgment ?? {}),
+  });
+  return response.data.prescription;
+}
+
+export async function declinePrescription(
+  encounterId: string,
+  reasonCode: string,
+  reasonDetail: string | undefined,
+  idempotencyKey: string,
+): Promise<PrescriptionDraft> {
+  const response = await apiRequest<{
+    data: { prescription: PrescriptionDraft };
+  }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/prescription-draft/decline`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify({ reasonCode, reasonDetail }),
+    },
+  );
+  return response.data.prescription;
+}

@@ -28,7 +28,7 @@
 
 ### WP-MVP-04A 实施边界
 
-当前仅实现 **L1 事实性病历整理候选** 的 synthetic-only 技术闭环，以及 **RX-01 ACI-0122 确定性 Safety Engine 评估**（不是签方）。`AI_Run` 记录 provider/model/prompt version、hash、scope、correlation ID 与医生最终操作；L1 路径没有知识检索，知识快照与规则版本显式为 `not_applicable_l1`。处方安全评估使用独立规则包版本/哈希，不得与 L1 混称。L1 输出严格限制为 `subjective`、`objective` 与 `limitations`，不含 assessment、diagnosis、medication、dose、treatment、plan、prescription 或 recommendation。每份 AI 候选固定 `draftOnly=true`、`formalState=blocked`，且必须经医生审核并由医生显式应用到**工作层** Note Draft；生成过程没有正式病历/FHIR/处方写入路径。Safety Engine 评估同样固定 `draftOnly=true`、`formalState=blocked`。
+当前仅实现 **L1 事实性病历整理候选** 的 synthetic-only 技术闭环，**RX-01 ACI-0122 确定性 Safety Engine 评估**，以及 **ACI-0123 处方草稿与医生显式签方**。`AI_Run` 记录 provider/model/prompt version、hash、scope、correlation ID 与医生最终操作；L1 路径没有知识检索，知识快照与规则版本显式为 `not_applicable_l1`。处方安全评估使用独立规则包版本/哈希，不得与 L1 混称。L1 输出严格限制为 `subjective`、`objective` 与 `limitations`，不含 assessment、diagnosis、medication、dose、treatment、plan、prescription 或 recommendation。每份 AI 候选固定 `draftOnly=true`、`formalState=blocked`。Safety Engine 评估在独立评估接口上同样固定 `draftOnly=true`、`formalState=blocked`。正式签方只能由具备 PHYSICIAN 资格的医生通过显式 `prescription-sign` 完成；普通保存、安全检查、护士或 AI 都不能签方。`BLOCKED` 不可覆盖；`ABSTAINED` 签署必须知情确认且不得宣传为安全通过。
 
 真实 DeepSeek 调用只被授权用于 development/test 的合成、非患者数据验证。真实患者数据外发、生产诊所启用、自动诊疗与任何 L3–L5 能力均需要独立批准，不能由本开关、Provider、Prompt 或 UI 绕过。
 

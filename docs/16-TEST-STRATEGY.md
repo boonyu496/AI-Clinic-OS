@@ -57,6 +57,7 @@ contract validation (when applicable)
 - ACI-0116 clinical history：空集合不得解释为 NKA/无疾病、护士拒绝 `CLINICAL_HISTORY_READ`、审计失败零泄露、Encounter 绑定 Patient 推导、未确认记录不得提升为已确认事实；默认测试使用 fake/contract。合成 Medplum live 套件在 `ACI0139_LIVE_INTEGRATION=true` 时覆盖确认后历史投影与跨范围 404；不得把 fake 标为第三方运行时通过。
 - ACI-0121 drug dose profile：十进制强度字符串、禁止浮点/`UNKNOWN` 单位、缺失规格省略字段、不完整规格失败关闭、`0004`/`0005` 文件名保持目录与库存快照、`0014` 剂量规格表为空且不写入处方。
 - ACI-0122 Safety Engine：空规则包全族弃答且不得 PASS；过敏未建立不得视为 NKA；过敏/禁忌/相互作用/重复/剂量/年龄/妊娠/肝肾/途径/频次/疗程/专业权限/红旗固定场景；单位不一致弃答不做换算；护士拒绝评估；审计失败 503 且不返回结果。合成夹具 `SYNTHETIC_TEST_ONLY` 不构成商业药典或生产临床正确性。
+- ACI-0123 处方草稿与显式签方：`PUT` 保存永不签方；护士可写草稿但签方 403；无医师资格/管理员 403；`BLOCKED` 不可覆盖；`ABSTAINED` 须 `SAFETY_INCOMPLETE_ACKNOWLEDGED`；审计失败 503 不返回签方结果；正式 MedicationRequest 同步未配置 503。不覆盖打印或发药。
 - WP-MVP-04A AI Draft：synthetic-only 请求门禁、DeepSeek JSON 契约、Provider unavailable/429/timeout、无效 JSON、禁止诊断/处方/治疗/剂量字段、AI Draft 生成零 Note Draft 写入、医生拒绝、修改后审核与显式应用；
 - WP-MVP-04A Atomic Apply：同一 transaction 的 Note Draft + Application Event + AI Audit 成功提交、Note Draft 保存失败 rollback、AI Audit 写入失败 rollback、已应用 Draft 的 `AI_DRAFT_ALREADY_APPLIED` 拒绝；
 - Medplum adapter：诊所 scope、手机号脱敏、幂等标签散列、跨诊所 Encounter 拒绝；

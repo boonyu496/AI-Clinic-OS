@@ -6,6 +6,7 @@ import type {
   PatientSearchCriteria,
   RequestContext,
 } from "../domain/patient.js";
+import type { PrescriptionLineInput } from "../domain/prescription.js";
 
 export interface ClinicalGateway {
   checkReady(): Promise<void>;
@@ -36,6 +37,9 @@ export interface ClinicalGateway {
     encounterId: string,
   ): Promise<DoctorWorkspace>;
   syncFormalNote?(input: FormalNoteSyncInput): Promise<FormalNoteSyncResult>;
+  syncFormalMedicationRequest?(
+    input: FormalMedicationRequestSyncInput,
+  ): Promise<FormalMedicationRequestSyncResult>;
 }
 
 export interface FormalNoteSyncInput {
@@ -60,4 +64,17 @@ export interface FormalNoteSyncResult {
   documentReferenceId: string;
   status: "current" | "entered-in-error";
   docStatus: "final" | "amended" | "entered-in-error";
+}
+
+export interface FormalMedicationRequestSyncInput {
+  context: RequestContext;
+  encounterId: string;
+  patientId: string;
+  authorId: string;
+  lines: readonly PrescriptionLineInput[];
+  idempotencyReference: string;
+}
+
+export interface FormalMedicationRequestSyncResult {
+  medicationRequestIds: string[];
 }

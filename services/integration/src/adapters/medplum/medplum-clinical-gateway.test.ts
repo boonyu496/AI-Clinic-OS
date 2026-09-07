@@ -4,6 +4,7 @@ import type {
   Condition,
   DocumentReference,
   Encounter,
+  MedicationRequest,
   Observation,
   Patient,
 } from "@medplum/fhirtypes";
@@ -21,11 +22,13 @@ type IdentifiedObservation = Observation & { id: string };
 type IdentifiedAllergy = AllergyIntolerance & { id: string };
 type IdentifiedCondition = Condition & { id: string };
 type IdentifiedDocumentReference = DocumentReference & { id: string };
+type IdentifiedMedicationRequest = MedicationRequest & { id: string };
 
 class FakeTransport implements MedplumTransport {
   patients: IdentifiedPatient[] = [];
   encounters: IdentifiedEncounter[] = [];
   documentReferences: IdentifiedDocumentReference[] = [];
+  medicationRequests: IdentifiedMedicationRequest[] = [];
   documentReferenceUpdateCount = 0;
   lastSearch: Record<string, string | number> | undefined;
   lastEncounterSearch: Record<string, string | number> | undefined;
@@ -214,6 +217,21 @@ class FakeTransport implements MedplumTransport {
       this.documentReferences.push(docRef);
     }
     return docRef;
+  }
+
+  async searchMedicationRequests(): Promise<IdentifiedMedicationRequest[]> {
+    return this.medicationRequests;
+  }
+
+  async createMedicationRequest(
+    request: MedicationRequest,
+  ): Promise<IdentifiedMedicationRequest> {
+    const created: IdentifiedMedicationRequest = {
+      ...request,
+      id: request.id ?? `mr-created-${this.medicationRequests.length + 1}`,
+    };
+    this.medicationRequests.push(created);
+    return created;
   }
 }
 

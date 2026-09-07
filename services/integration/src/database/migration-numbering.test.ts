@@ -22,16 +22,13 @@ describe("integration migration numbering", () => {
     expect(names.filter((name) => name.startsWith("0005_"))).toEqual([
       "0005_create_inventory_status_snapshot.sql",
     ]);
-    expect(
-      names.some(
-        (name) =>
-          name.includes("diagnosis_draft") ||
-          name.includes("prescription_draft"),
-      ),
-    ).toBe(false);
+    expect(names.some((name) => name.includes("diagnosis_draft"))).toBe(false);
     expect(names).toContain("0014_create_drug_dose_profile.sql");
     expect(names).toContain(
       "0015_create_prescription_safety_evaluation_audit.sql",
+    );
+    expect(names.filter((name) => name.includes("prescription_draft"))).toEqual(
+      ["0016_create_prescription_draft.sql"],
     );
   });
 });

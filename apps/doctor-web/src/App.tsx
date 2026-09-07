@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import { ClinicalScribePanel } from "./AppClinicalScribePanel";
+import { PrescriptionPanel } from "./AppPrescriptionPanel";
 import {
   applyAiDraftToNoteDraft,
   ClinicApiError,
@@ -1500,7 +1501,12 @@ export function DoctorWorkspacePanel({
       tone: "warning" as const,
     },
     {
-      label: "处方、收费、发药与接诊完成",
+      label: "处方草稿与签方",
+      detail: "草稿可保存；正式签方须医生显式确认",
+      tone: "warning" as const,
+    },
+    {
+      label: "收费、发药与接诊完成",
       detail: "Not available / Pending implementation",
       tone: "neutral" as const,
     },
@@ -1700,6 +1706,9 @@ export function DoctorWorkspacePanel({
           encounter={encounter}
           onWorkflowState={setDraftWorkflowState}
         />
+      </Card>
+      <Card className="prescription-card" title="当前接诊处方">
+        <PrescriptionPanel encounterId={encounter.id} />
       </Card>
     </section>
   );

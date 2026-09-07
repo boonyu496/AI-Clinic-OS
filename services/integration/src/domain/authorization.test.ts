@@ -51,6 +51,10 @@ describe("authorization action catalog", () => {
       "CLINICAL_SCRIBE_READ",
       "CLINICAL_SCRIBE_CONTROL",
       "PRESCRIPTION_SAFETY_EVALUATE",
+      "PRESCRIPTION_DRAFT_READ",
+      "PRESCRIPTION_DRAFT_WRITE",
+      "PRESCRIPTION_DRAFT_DECLINE",
+      "FORMAL_PRESCRIPTION_SIGN",
       "DRUG_CATALOG_READ",
       "INVENTORY_STATUS_READ",
       "BILLING_SERVICE_ITEM_READ",
@@ -132,6 +136,16 @@ describe("authorization action catalog", () => {
       allowedRoles: ["DOCTOR"],
       requiredQualification: "PHYSICIAN",
     });
+    expect(authorizationActionCatalog.PRESCRIPTION_DRAFT_WRITE).toEqual({
+      resourceKind: "PRESCRIPTION",
+      allowedRoles: ["DOCTOR", "NURSE"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.FORMAL_PRESCRIPTION_SIGN).toEqual({
+      resourceKind: "PRESCRIPTION",
+      allowedRoles: ["DOCTOR"],
+      requiredQualification: "PHYSICIAN",
+    });
     expect(authorizationActionCatalog.VITAL_SIGN_WRITE).toEqual({
       resourceKind: "OBSERVATION",
       allowedRoles: ["DOCTOR", "NURSE"],
@@ -192,10 +206,42 @@ describe("evaluateAuthorization", () => {
     expect(
       evaluateAuthorization({
         principal: doctorPrincipal(),
-        action: "FORMAL_PRESCRIPTION_SIGN",
+        action: "NOT_A_REGISTERED_ACTION",
         resourceScope: scope,
       }),
     ).toEqual({ outcome: "DENY", reason: "ACTION_NOT_SUPPORTED" });
+  });
+
+  it("allows a qualified doctor to sign and denies nurse or unsigned doctor", () => {
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal(),
+        action: "FORMAL_PRESCRIPTION_SIGN",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({
+          roleAssignments: [{ role: "NURSE", ...scope, active: true }],
+          clinicalQualifications: [
+            { type: "REGISTERED_NURSE", ...scope, active: true },
+          ],
+        }),
+        action: "FORMAL_PRESCRIPTION_SIGN",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({ clinicalQualifications: [] }),
+        action: "FORMAL_PRESCRIPTION_SIGN",
+        resourceScope: scope,
+      }),
+    ).toEqual({
+      outcome: "DENY",
+      reason: "CLINICAL_QUALIFICATION_REQUIRED",
+    });
   });
 
   it("keeps doctor role and physician qualification independent", () => {
