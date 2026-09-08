@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-014301",
+  "work_item_id": "ACI-0143",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "codex/aci-0143-login-baseline-repair implementation d5bf0531ea64b29094ad9505397b9669d435aeb7 (tree 71b1f5d13c386df9ac5c6a40c1c1848efc13eebb) reviewed from clean detached worktree C:/Temp/aci0143-review-ba9e1cd at handoff tip ba9e1cde3c943e5b889ac7fb48358585fc38516d (tree 9364eb559843c1b3b3d4d82d63592fddb0e27241); parent/base delivery/dlv00-clean-baseline@482a75a4bd56760e2ee16351f727d69eb0640de7",
+  "commands": [
+    "git -C C:/Temp/aci0143-review-ba9e1cd rev-parse HEAD (ba9e1cde3c943e5b889ac7fb48358585fc38516d)",
+    "git -C C:/Temp/aci0143-review-ba9e1cd rev-parse d5bf0531ea64b29094ad9505397b9669d435aeb7^{tree} (71b1f5d13c386df9ac5c6a40c1c1848efc13eebb)",
+    "git merge-base --is-ancestor 482a75a4bd56760e2ee16351f727d69eb0640de7 ba9e1cd",
+    "git diff --name-only 482a75a d5bf053 -- services/integration/migrations/0001.sql..0018.sql (empty; frozen chain unchanged)",
+    "docker run postgres:17-alpine ephemeral aci0143-review-pg on 127.0.0.1:55432; tsx src/database/migrate.ts applied twice",
+    "psql: integration_schema_migration has 20 rows 0001-0020; identity tables and 0020 scope FKs present",
+    "TEST_DATABASE_URL vitest run src/database/staff-identity-lifecycle-repository.postgres.test.ts (11 passed)",
+    "vitest run (integration, TEST_DATABASE_URL set): 89 passed / 3 skipped files; 612 passed / 2 skipped tests",
+    "vitest run (doctor-web): 5 files / 35 passed",
+    "tsc --noEmit integration and doctor-web",
+    "eslint services/integration/src apps/doctor-web/src",
+    "prettier --check of identity/login TypeScript files",
+    "git diff --check 482a75a d5bf053",
+    "node .agents/scripts/check-governance.mjs, check-work-items.mjs, check-handoffs.mjs, check-sensitive-logs.mjs",
+    "line-by-line review of production identity assembly, 0019/0020 migrations, session/MFA/audit fail-closed paths, and Doctor Web PKCE memory-bearer login"
+  ],
+  "results": [
+    {
+      "command": "git ancestry and frozen 0001-0018: ba9e1cd ancestor of 482a75a; d5bf053 tree 71b1f5d; no rewrite of 0001-0018",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://codex/aci-0143-login-baseline-repair@d5bf0531ea64b29094ad9505397b9669d435aeb7/services/integration/migrations/0019_create_staff_identity_lifecycle.sql",
+        "integrity_sha256": "150eeec41c9da0c3c529b10f81dae4529e8e7e4e3bd849be0051d714e2768773"
+      }
+    },
+    {
+      "command": "ephemeral PostgreSQL 17: migrate.ts 0001-0020 applied twice (idempotent); ledger 20 rows; identity tables and 0020 membership-scope FKs present",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://codex/aci-0143-login-baseline-repair@d5bf0531ea64b29094ad9505397b9669d435aeb7/services/integration/migrations/0020_enforce_identity_child_scope.sql",
+        "integrity_sha256": "cc2cc3c2480fb801cd1c9bff0ad8af01fbc43af84abe0d033ba28aacecec1e39"
+      }
+    },
+    {
+      "command": "PostgresStaffIdentityLifecycleRepository integration: 11 passed (audit rollback, invitation provision, tenant/clinic snapshot isolation, child-scope FK reject, session revoke, sealed TOTP)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://codex/aci-0143-login-baseline-repair@d5bf0531ea64b29094ad9505397b9669d435aeb7/services/integration/src/database/staff-identity-lifecycle-repository.ts",
+        "integrity_sha256": "2c68d36eaf7b65c9627893852eb45c2f105d025979c3952df06213a5a72fe8aa"
+      }
+    },
+    {
+      "command": "line-by-line review: production_verified assembles Postgres identity domain + staff session policy; missing DB/OIDC/session/audit fails closed; roles/tenant/clinic come from server identity domain not caller headers; PKCE verifier is one-time sessionStorage; access token is module memory only",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://codex/aci-0143-login-baseline-repair@d5bf0531ea64b29094ad9505397b9669d435aeb7/services/integration/src/server.ts",
+        "integrity_sha256": "45a583431b12b3196d7d45d8b263abfe04f0ad631a35192eb60a42bd717c2430"
+      }
+    },
+    {
+      "command": "Doctor Web auth tests: 2 files / 9 passed (unconfigured fail-closed, CSRF state reject, in-memory bearer, MFA challenge, server revoke before logout); full doctor-web 5 files / 35 passed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://codex/aci-0143-login-baseline-repair@d5bf0531ea64b29094ad9505397b9669d435aeb7/apps/doctor-web/src/auth/oidc-client.ts",
+        "integrity_sha256": "b4a5b4b7055af19e74644bfd2eca6d5f550312e76c1a9202e2d5d60a554f1ac7"
+      }
+    },
+    {
+      "command": "workspace tests with TEST_DATABASE_URL: Integration 612 passed / 2 skipped (89 files passed / 3 skipped); previously skipped 11 Postgres identity tests now executed and passed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://codex/aci-0143-login-baseline-repair@d5bf0531ea64b29094ad9505397b9669d435aeb7/services/integration/src/routes/staff-identity.ts",
+        "integrity_sha256": "e7595d7dc7eac98a52b459a4a45e3f2b1929f82391e0dfae3dc8182fa890b52d"
+      }
+    },
+    {
+      "command": "tsc --noEmit integration and doctor-web: exit 0; eslint services/integration/src apps/doctor-web/src: 0 errors; prettier TypeScript login/identity files: PASS; git diff --check 482a75a d5bf053: PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://codex/aci-0143-login-baseline-repair@d5bf0531ea64b29094ad9505397b9669d435aeb7/apps/doctor-web/src/api/clinic-api.ts",
+        "integrity_sha256": "3745dcba9da859edffb960e3bd29713c403fa28d2eff9e8c7202463b0ef70f79"
+      }
+    },
+    {
+      "command": "SHA256 readback: agent-output and self-validation MATCH recorded bytes; governance three-check and sensitive-log scan PASS on clean ba9e1cd tree",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0143.json",
+        "integrity_sha256": "95417306e130ec65f893c822300ad2e50ddd407114faa469bcc2014fe39c1b19"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 codex@host；独立复核主体为 cursor@host；最终审批主体仍为 project_owner@ai-clinic-os。三方主体分离。实施者未做自我最终验收。工单原 validation_principal 写为 antigravity@host，本报告以实际复核主体 cursor@host 为准。",
+    "复核对象固定为 exact implementation d5bf0531ea64b29094ad9505397b9669d435aeb7 与交接 tip ba9e1cd。实施工作树 C:/Temp/aci0143-login-baseline-repair 在交接后出现未提交覆盖层（删除 StaffAuthShell、新增 AuthGate 等），本复核未将该脏工作区纳入结论。",
+    "路径与迁移边界：相对 482a75a 的实现提交新增 0019/0020，未改写 0001-0018；未改 package.json/lockfile。authorization*.ts 的增量为员工身份动作目录，落在 TaskRequest allowed_paths；WorkItem 的 src/**identity*.ts 简写未逐字覆盖 authorization 文件名，不构成范围膨胀。",
+    "生产装配：DATABASE_URL 存在时装配 PostgresIdentityDomainRepository 与 PostgresStaffIdentityLifecycleRepository；OIDC issuer/audience 存在时装配 OidcVerifiedIdentityResolver。protectedTrafficReady 还要求审计仓储与员工身份仓储。缺项失败关闭，无模拟身份入口。",
+    "授权与范围：角色/成员/资格仅来自服务器身份域；authorize() 要求当前 tenant/clinic 上的 active membership。邀请接受按 token hash 且 tenant/clinic 限定。角色/资格子行通过 0020 复合外键与 membership 范围绑定，跨诊所写入被 PostgreSQL 23503 拒绝。",
+    "会话与 MFA：受保护流量要求已登记且未撤销的服务器会话；MFA 默认关闭，启用后必须在本次会话完成服务端 TOTP，仅有已绑定状态不能冒充已验证。邀请 token 与 TOTP 明文只在响应中一次性出现；库中仅存 hash 或 AES-256-GCM 密封材料。生命周期写入与 authentication_audit_event 同事务，审计失败回滚。",
+    "Doctor Web：OIDC Authorization Code + PKCE；CSRF state 一次性；访问令牌只在模块内存，不写 localStorage/长期 sessionStorage。未配置 OIDC 时显示员工登录暂不可用。",
+    "一次性 PostgreSQL：本主机 Docker 29.5.3 可用。ephemeral postgres:17-alpine 上 migrate.ts 幂等应用 0001-0020，11 项 Postgres identity tests 由跳过变为通过。全仓 Integration 612 passed / 2 skipped，Doctor Web 35 passed。"
+  ],
+  "unverified_items": [
+    "真实 OIDC、Medplum、ERPNext/Marley 与真实员工/患者数据未连接，不构成真实 IdP E2E、INTEGRATION-VERIFIED（相对真实平台）或 PRODUCTION-READY。",
+    "剩余 2 项 skipped 为需 live lab 环境的测试，不是本次一次性 PostgreSQL identity 套件。",
+    "C:/Temp/aci0143-login-baseline-repair 交接后的未提交覆盖层不是候选的一部分，也未在本报告中验收。",
+    "WorkItem/TaskRequest/human-gate/approval 仍有 a0143e01 占位 integrity_sha256，与文件字节不一致；agent-output 与 self-validation 哈希匹配。未以 --strict-refs 作为通过条件。",
+    "pnpm audit --prod 既有 8 high / 2 moderate（含 fast-uri 链）仍为独立阻塞；本候选未增加依赖。",
+    "本报告不是所有者最终验收，也不授权 merge、push origin 或 deploy。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0143.json",
+      "integrity_sha256": "95417306e130ec65f893c822300ad2e50ddd407114faa469bcc2014fe39c1b19"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0143-self-validation.md",
+      "integrity_sha256": "31750481c4dee8bdacd81fde358a672cb768a113625a2e170db146da8830694a"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0143.json",
+      "integrity_sha256": "71106636c6e1b810a40a35c31baa46ff371ab4919715dcfb1c0e230209ba8d30"
+    },
+    {
+      "uri": "git://codex/aci-0143-login-baseline-repair@d5bf0531ea64b29094ad9505397b9669d435aeb7/services/integration/migrations/0019_create_staff_identity_lifecycle.sql",
+      "integrity_sha256": "150eeec41c9da0c3c529b10f81dae4529e8e7e4e3bd849be0051d714e2768773"
+    },
+    {
+      "uri": "git://codex/aci-0143-login-baseline-repair@d5bf0531ea64b29094ad9505397b9669d435aeb7/services/integration/src/server.ts",
+      "integrity_sha256": "45a583431b12b3196d7d45d8b263abfe04f0ad631a35192eb60a42bd717c2430"
+    }
+  ],
+  "integrity_sha256": "e7c38943a48caf59d49825933ccbb6710212459aaafdebbb9f290bd9a3e11025"
+}

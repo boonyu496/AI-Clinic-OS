@@ -1,4 +1,4 @@
-| ACI-0143 | AWAITING_VALIDATION | exact candidate `d5bf0531ea64b29094ad9505397b9669d435aeb7` 已通过本地自验证；真实 PostgreSQL/IdP/平台未验证且依赖 high findings 未关闭。下一步仅限非 `codex@host` 独立复核。未 merge/push/deploy。 |
+| ACI-0143 | AWAITING_VALIDATION | `cursor@host` 独立复核 `VR-014301` PASS；一次性 PostgreSQL `0001–0020` 与 11 项 identity tests 已补跑。待所有者接受与合入授权。未 merge/push/deploy。 |
 | ACI-0138 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成上线/回退决策包候选 exact commit `1d5c071`（tree `14f32e7`）；待非实施者独立复核。未签署正式上线。未 merge/push/deploy。 |
 | ACI-0137 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成纸质连续性流程与试点监控看板候选 exact commit `aa8b659`（tree `4173aea`）；待非实施者独立复核。未启动真实试点。未 merge/push/deploy。 |
 | ACI-0136 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成合成 P0 彩排与培训材料候选 exact commit `c55cab4`（tree `fc8439a`）；待非实施者独立复核。未 merge/push/deploy。 |

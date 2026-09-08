@@ -52,7 +52,7 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "codex@host",
-  "validation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
     "uri": "repo://.agents/work-items/human-gates/ACI-0143-before-implementation.json",
@@ -66,11 +66,18 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0143.json",
     "integrity_sha256": "95417306e130ec65f893c822300ad2e50ddd407114faa469bcc2014fe39c1b19"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0143-independent-review.json",
+    "integrity_sha256": "750c33d5040c46c5ca5f1a64313329847e5b4297711f65c1bed628bced37c071"
+  },
   "implementation_approval_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-execution-authorization.json",
     "integrity_sha256": "a0143e0100000000000000000000000000000000000000000000000000000001"
   },
-  "dependencies": ["ACI-0107", "ACI-0138"],
-  "notes": "实现候选 d5bf0531ea64b29094ad9505397b9669d435aeb7（tree 71b1f5d13c386df9ac5c6a40c1c1848efc13eebb）已完成本地自验证。真实 PostgreSQL/IdP/平台 E2E 未验证，依赖审计仍有既有 high findings；待非 codex@host 独立复核。未 merge、未 push、未部署。",
-  "integrity_sha256": "a0143e0100000000000000000000000000000000000000000000000000000004"
+  "dependencies": [
+    "ACI-0107",
+    "ACI-0138"
+  ],
+  "notes": "独立复核 VR-014301 PASS（cursor@host）。exact implementation d5bf0531ea64b29094ad9505397b9669d435aeb7。一次性 PostgreSQL 0001-0020 与 11 项 identity tests 已补跑通过。工单状态保持 AWAITING_VALIDATION 以兼容交接门禁。待项目所有者最终接受与合入授权。未 merge、未 push、未部署。",
+  "integrity_sha256": "1fe6beae70c1c7f4a547196ab57d0d1d810e95b3b2968afb358d9b734cdbbec2"
 }

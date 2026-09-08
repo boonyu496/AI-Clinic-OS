@@ -24,8 +24,8 @@
 
 | 顺序 | Task / Gate                         | 当前状态                    | 进入下一步的条件                                                                                                         |
 | ---: | ----------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-|    1 | `ACI-0143` 员工登录能力当前基线重整 | `AWAITING_VALIDATION`       | exact candidate `d5bf0531ea64b29094ad9505397b9669d435aeb7` 已通过本地自测；真实 PostgreSQL/IdP/平台与独立验收未完成      |
-|    2 | ACI-0143 独立复核与所有者接受       | `READY`                     | 非 `codex@host` 主体补跑一次性 PostgreSQL 与安全复核并签发 ValidationReport；所有者分别确认接受与合入，不自动 merge/push |
+|    1 | `ACI-0143` 员工登录能力当前基线重整 | `AWAITING_VALIDATION`       | 独立 ValidationReport `VR-014301` PASS；一次性 PostgreSQL `0001–0020` 已补跑。待项目所有者接受与单独合入授权 |
+|    2 | ACI-0143 所有者接受与合入          | `HUMAN_DECISION_REQUIRED`   | 所有者确认接受；合入源必须是干净 `d5bf053`/`ba9e1cd`，禁止带未提交覆盖层；不自动 merge/push |
 |    3 | 真实平台合成联调                    | `BLOCKED / NOT_PROVISIONED` | 真实 OIDC、Medplum、ERPNext/Marley 和隔离 PostgreSQL 以合成数据完成认证、权限、幂等、失败与对账验证                      |
 |    4 | D-06A / D-06B / D-07 与第 13.1 节   | `HUMAN_DECISION_REQUIRED`   | 数据迁移预案、受控硬件、试点人员/排期/停止阈值和三方试点签字完成                                                         |
 |    5 | 受控真实试点                        | `FORBIDDEN`                 | 第 13.1 节全部门禁通过后，至少 5 个连续工作日并覆盖一次代表性高峰；P0 事件后重新计时                                     |
