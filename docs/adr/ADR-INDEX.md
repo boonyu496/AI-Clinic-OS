@@ -39,6 +39,7 @@
 | [ADR-024](./ADR-024-MINIMAL-MIGRATION-RECONCILE-AND-ROLLBACK.md) | Minimal Migration / Reconcile / Rollback | `AGENTS.md`、ADR-010、ADR-014、MIG-01、ACI-0135 | `Accepted — ACI-0135 development/test scope only` | 项目所有者（已领取执行 ACI-0135）；迁移回滚评审仍需人类接受，候选需其他 AI 独立复审 |
 | [ADR-025](./ADR-025-SYNTHETIC-P0-REHEARSAL-AND-CLINIC-TRAINING.md) | Synthetic P0 Rehearsal / Clinic Training | `AGENTS.md`、交付计划 §11.1、REL-01、ACI-0136 | `Accepted — ACI-0136 development/test scope only` | 项目所有者（已领取执行 ACI-0136）；彩排通过判定仍需人类接受，候选需其他 AI 独立复审 |
 | [ADR-026](./ADR-026-PAPER-CONTINUITY-AND-PILOT-MONITOR.md) | Paper Continuity / Pilot Monitor | `AGENTS.md`、交付计划 §12/§13.1、REL-01、ACI-0137 | `Accepted — ACI-0137 development/test scope only` | 项目所有者（已领取执行 ACI-0137）；试点启动签字仍需人类接受，候选需其他 AI 独立复审 |
+| [ADR-027](./ADR-027-GO-LIVE-AND-ROLLBACK-DECISION-PACK.md) | Go-live / Rollback Decision Pack | `AGENTS.md`、交付计划 §13.2、REL-01、ACI-0138 | `Accepted — ACI-0138 development/test scope only` | 项目所有者（已领取执行 ACI-0138）；正式上线签字仍需人类接受，候选需其他 AI 独立复审 |
 
 ## Acceptance Protocol
 

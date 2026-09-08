@@ -91,3 +91,13 @@ corepack pnpm test:pilot-monitor
 ```
 
 该门禁证明纸质单据与监控信号存在、禁止在第 13.1 节签字前启动试点、禁止真实身份入看板、禁止纸质自动过账。它不是受控真实试点，也不是生产监控平台。
+
+## 上线与回退决策包（ACI-0138）
+
+从试点转正式生产看 `docs/20-GO-LIVE-ROLLBACK.md`。可机检配置在 `infra/operations/go-live-decision/`：
+
+```powershell
+corepack pnpm test:go-live-decision
+```
+
+该门禁证明第 13.2 节条件与回退动作存在，并在缺少三方「正式上线签字」时失败关闭。它不是生产启用，也不是 `PRODUCTION-READY`。

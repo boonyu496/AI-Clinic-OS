@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0138-EXEC-20260908",
+  "work_item_id": "ACI-0138",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-08T19:37:00+08:00",
+  "authorization_source": "direct project-owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "继续实施执行ACI-0138",
+  "scope": "实施 REL-01 切片 3：上线/回退决策包（第 13.2 节）。只限 development/test 与无患者数据。不授权正式上线签字、生产启用、push 或部署。",
+  "authorized_actions": [
+    "从 delivery/dlv00-clean-baseline@4d345db 建立干净隔离候选分支",
+    "新增上线/回退决策文档、ADR-027 与可机检门禁",
+    "用合成配置证明缺少第 13.2 节三方签字时禁止正式上线和 PRODUCTION_READY",
+    "提交本地隔离候选并生成自验证证据"
+  ],
+  "not_authorized": [
+    "不签署第 13.2 节正式上线，不启动生产",
+    "不关闭 D-06A、D-06B、D-07 或第 13.1 节",
+    "不把本切片称为 CONTROLLED_PILOT_READY、E2E-VERIFIED 或 PRODUCTION-READY",
+    "不做正式上线签字最终接受、merge、push origin 或 deploy",
+    "实施者不得对自己的高风险候选做最终验收"
+  ],
+  "final_acceptance_gate": "上线/回退决策包须由非实施者独立复核，并由诊所负责人、临床负责人、技术/安全负责人共同签署第 13.2 节后才能视为正式生产。本实施授权不等于该签字。",
+  "integrity_sha256": "a0138e0100000000000000000000000000000000000000000000000000000001"
+}

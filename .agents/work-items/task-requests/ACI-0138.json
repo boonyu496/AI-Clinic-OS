@@ -1,0 +1,137 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "7c3e91a0-4b28-4d55-8f16-2a9d0e8c4127",
+  "work_item_id": "ACI-0138",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "verification-release",
+  "correlation_id": "8d4f02b1-5c39-4e66-a027-3b0e1f9d5238",
+  "causation_id": "9e5a13c2-6d40-4f77-b138-4c1f2a0e6349",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0138-owner-execution-authorization.json",
+        "integrity_sha256": "a4e64402aebfe79d286f7565d1b4be59e1e6dbf6dd8fc5d0f48e437daa84383b",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者下达「继续实施执行ACI-0138」；授权 development/test 决策文档，不授权正式上线签字或生产启用。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0138a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec013801"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0138-owner-execution-authorization.json",
+      "integrity_sha256": "a4e64402aebfe79d286f7565d1b4be59e1e6dbf6dd8fc5d0f48e437daa84383b",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0138-before-implementation.json",
+      "integrity_sha256": "749d35d6dbb0ee2d23e26ca08e8f49f487492467c3fb535cea974f4c2de2ee31",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md",
+      "integrity_sha256": "a457d2f3d5a57136762f1e538df51027165c9d94b1354123234703d70cef26f4",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "f3282a1ff1cd1a5129ea526fc23da1b7e11b137bdeab4d5d9104b12e2a420e02",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0138-GO-LIVE-SIGNOFF",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "go_live_criteria_ids",
+          "rollback_action_ids",
+          "go_live_forbidden_without_section_13_2",
+          "production_ready_forbidden",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "从 delivery/dlv00-clean-baseline@4d345db06efbe69ea91456c66e4c6d3b948308a7 的干净隔离工作树实现 REL-01 ACI-0138：建立第 13.2 节上线/回退决策包，并证明在三方正式上线签字前不得标记 PRODUCTION-READY。",
+  "non_goals": [
+    "不签署第 13.2 节，不启动生产",
+    "不关闭 D-06A、D-06B、D-07 或第 13.1 节",
+    "不 merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    "docs/20-GO-LIVE-ROLLBACK.md",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "docs/adr/ADR-027-GO-LIVE-AND-ROLLBACK-DECISION-PACK.md",
+    "docs/adr/ADR-INDEX.md",
+    "infra/operations/go-live-decision/**",
+    "package.json",
+    ".github/workflows/agent-governance.yml",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止签署正式上线或自动部署",
+    "禁止把本切片标为 PRODUCTION-READY 或 CONTROLLED_PILOT_READY",
+    "禁止把凭据或真实身份写入源码、证据或普通日志",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0138-owner-execution-authorization.json",
+      "integrity_sha256": "a4e64402aebfe79d286f7565d1b4be59e1e6dbf6dd8fc5d0f48e437daa84383b",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "f3282a1ff1cd1a5129ea526fc23da1b7e11b137bdeab4d5d9104b12e2a420e02",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "ADR-027 与上线/回退决策包",
+    "docs/20-GO-LIVE-ROLLBACK.md",
+    "infra/operations/go-live-decision 自测门禁",
+    "禁止正式上线与 PRODUCTION-READY 的证据"
+  ],
+  "acceptance_criteria": [
+    "上线条件 ID 与回退动作 ID 可机检且出现在决策文档",
+    "缺少第 13.2 节三方签字时正式上线失败关闭",
+    "声称 PRODUCTION-READY 失败关闭；回退停写/纸质/只读/禁止静默覆盖",
+    "format/lint/typecheck/test/build/治理与新增门禁通过；不得声称 PRODUCTION-READY",
+    "由非 cursor@host 主体出具独立 ValidationReport，之后再由人类决定是否签署正式上线"
+  ],
+  "fallback": "任何正式上线、自动部署或 PRODUCTION-READY 声称均 STOP_NO_WRITE；诊所继续纸质/手工路径。",
+  "integrity_sha256": "a0138e0100000000000000000000000000000000000000000000000000000003"
+}
