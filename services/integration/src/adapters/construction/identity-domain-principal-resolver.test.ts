@@ -27,6 +27,9 @@ describe("IdentityDomainPrincipalResolver", () => {
   it("constructs a principal only from verified identity and active server-owned records", async () => {
     await expect(resolverFor().resolve({})).resolves.toEqual({
       id: "synthetic-user-1",
+      authenticationIssuer: "https://synthetic-idp.example.test",
+      authenticationSessionId: "synthetic-session-1",
+      authenticationExpiresAt: new Date("2026-08-21T01:00:00.000Z"),
       roleAssignments: [
         {
           role: "DOCTOR",
@@ -70,6 +73,7 @@ describe("IdentityDomainPrincipalResolver", () => {
       }),
     ).resolves.toMatchObject({
       id: "synthetic-user-1",
+      authenticationIssuer: "https://synthetic-idp.example.test",
       roleAssignments: [{ role: "DOCTOR", tenantId: "synthetic-tenant-a" }],
       clinicMemberships: [{ clinicId: "synthetic-clinic-a" }],
     });
@@ -136,6 +140,9 @@ describe("IdentityDomainPrincipalResolver", () => {
 
     expect(principal).toEqual({
       id: "synthetic-user-1",
+      authenticationIssuer: "https://synthetic-idp.example.test",
+      authenticationSessionId: "synthetic-session-1",
+      authenticationExpiresAt: new Date("2026-08-21T01:00:00.000Z"),
       roleAssignments: [],
       clinicMemberships: [
         {

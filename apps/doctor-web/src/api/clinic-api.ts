@@ -466,6 +466,30 @@ interface ApiErrorPayload {
 
 const tenantId = import.meta.env.VITE_CLINIC_TENANT_ID || "tenant-local";
 const clinicId = import.meta.env.VITE_CLINIC_ID || "clinic-local";
+let staffAccessToken: { value: string; expiresAt: number } | undefined;
+
+/**
+ * Keeps the staff bearer in module memory only. It is deliberately never
+ * written to localStorage or sessionStorage; a page reload requires login.
+ */
+export function setClinicApiAccessToken(
+  value: string | undefined,
+  expiresAt?: number,
+): void {
+  staffAccessToken =
+    value && expiresAt && expiresAt > Date.now()
+      ? { value, expiresAt }
+      : undefined;
+}
+
+function authorizationHeader(): Record<string, string> {
+  if (!staffAccessToken) return {};
+  if (staffAccessToken.expiresAt <= Date.now()) {
+    staffAccessToken = undefined;
+    return {};
+  }
+  return { Authorization: `Bearer ${staffAccessToken.value}` };
+}
 
 export class ClinicApiError extends Error {
   constructor(
@@ -488,6 +512,7 @@ async function apiRequest<T>(
       "x-tenant-id": tenantId,
       "x-clinic-id": clinicId,
       ...options.headers,
+      ...authorizationHeader(),
     },
   });
   const payload = (await response.json()) as T & ApiErrorPayload;
@@ -499,6 +524,27 @@ async function apiRequest<T>(
   }
 
   return payload;
+}
+
+export async function createStaffSession(mfaCode?: string): Promise<{
+  sessionId: string;
+  expiresAt: string;
+}> {
+  const response = await apiRequest<{
+    data: { sessionId: string; expiresAt: string };
+  }>("/v1/staff-identity/sessions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(mfaCode ? { mfaCode } : {}),
+  });
+  return response.data;
+}
+
+export async function revokeCurrentStaffSession(): Promise<void> {
+  await apiRequest<{ data: { status: "REVOKED" } }>(
+    "/v1/staff-identity/sessions/current/revoke",
+    { method: "POST" },
+  );
 }
 
 export async function searchPatients(

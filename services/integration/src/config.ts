@@ -12,6 +12,11 @@ const developmentWriteFlag = z
   .optional()
   .default("false")
   .transform((value) => value === "true");
+const serverBooleanFlag = z
+  .enum(["true", "false"])
+  .optional()
+  .default("false")
+  .transform((value) => value === "true");
 const runtimeMode = z
   .enum(["development_fixed", "production_verified", "disabled"])
   .optional();
@@ -38,6 +43,14 @@ const environmentSchema = z
     IAM_RUNTIME_MODE: runtimeMode,
     OIDC_ISSUER: optionalUrl,
     OIDC_AUDIENCE: optionalString,
+    MFA_ENFORCEMENT_ENABLED: serverBooleanFlag,
+    MFA_ENCRYPTION_KEY_HEX: z.preprocess(
+      emptyToUndefined,
+      z
+        .string()
+        .regex(/^[a-fA-F0-9]{64}$/u)
+        .optional(),
+    ),
     DEVELOPMENT_CLINICIAN_ID: optionalString,
     DEVELOPMENT_TENANT_ID: optionalString,
     DEVELOPMENT_CLINIC_ID: optionalString,

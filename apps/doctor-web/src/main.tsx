@@ -2,7 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "@ai-clinic/design-tokens/tokens.css";
 import "@ai-clinic/ui/styles.css";
-import { App } from "./App";
+import { StaffAuthShell } from "./auth/StaffAuthShell";
 import "./styles.css";
 
 const rootElement = document.getElementById("root");
@@ -13,6 +13,6 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <StaffAuthShell />
   </StrictMode>,
 );

@@ -1979,7 +1979,12 @@ function QuickVisit({
   );
 }
 
-export function App() {
+export interface AppProps {
+  onLogout?: () => void;
+  signingOut?: boolean;
+}
+
+export function App({ onLogout, signingOut = false }: AppProps = {}) {
   const readiness = useClinicalReadiness();
   const [quickVisitOpen, setQuickVisitOpen] = useState(false);
   const [activeNavigation, setActiveNavigation] =
@@ -2028,8 +2033,18 @@ export function App() {
           </div>
           <div className="top-bar__status" aria-live="polite">
             <FoundationStatus state={readiness} />
-            <button className="user-chip" type="button">
-              陈医生
+            <button
+              aria-label={onLogout ? "退出登录" : "当前用户"}
+              className="user-chip"
+              disabled={!onLogout || signingOut}
+              onClick={onLogout}
+              type="button"
+            >
+              {signingOut
+                ? "正在安全退出…"
+                : onLogout
+                  ? "陈医生 · 退出"
+                  : "陈医生"}
             </button>
           </div>
         </header>

@@ -5,12 +5,15 @@ import { createMedplumClinicalGateway } from "./adapters/medplum/medplum-clinica
 import { AiDraftApplicationService } from "./application/ai-draft-application-service.js";
 import { ClinicalWriteReconciler } from "./application/clinical-write-reconciler.js";
 import { FixedDevelopmentPrincipalResolver } from "./adapters/construction/fixed-principal-resolver.js";
+import { IdentityDomainPrincipalResolver } from "./adapters/construction/identity-domain-principal-resolver.js";
 import { ImplicitWorkspaceCapabilityScopeReader } from "./adapters/construction/implicit-workspace-capability-scope-reader.js";
 import { InMemoryPatientConfirmationGate } from "./adapters/construction/in-memory-patient-confirmation-gate.js";
+import { StaffIdentityPolicyPrincipalResolver } from "./adapters/construction/staff-identity-policy-principal-resolver.js";
 import { UnconfiguredBillingProvider } from "./adapters/construction/unconfigured-billing-provider.js";
 import { UnconfiguredClinicOpsDeviceProvider } from "./adapters/construction/unconfigured-clinic-ops-device-provider.js";
 import { UnconfiguredTodayTaskBoardProvider } from "./adapters/construction/unconfigured-today-task-board-provider.js";
 import { UnconfiguredClinicProfileReadPort } from "./adapters/construction/unconfigured-clinic-profile-read-port.js";
+import { OidcVerifiedIdentityResolver } from "./adapters/oidc/oidc-verified-identity-resolver.js";
 import { buildApp } from "./app.js";
 import { parseEnvironment } from "./config.js";
 import { PostgresAiDraftRepository } from "./database/ai-draft-repository.js";
@@ -29,8 +32,9 @@ import { PostgresClinicalRecordAuditRepository } from "./database/clinical-recor
 import { PostgresClinicalWriteIntentRepository } from "./database/clinical-write-intent-repository.js";
 import { PostgresPatientConfirmationAuditRepository } from "./database/patient-confirmation-audit-repository.js";
 import { PostgresWorkspaceAccessAuditRepository } from "./database/workspace-access-audit-repository.js";
+import { PostgresIdentityDomainRepository } from "./database/identity-domain-repository.js";
+import { PostgresStaffIdentityLifecycleRepository } from "./database/staff-identity-lifecycle-repository.js";
 import { AuditedPrincipalResolver } from "./adapters/construction/audited-principal-resolver.js";
-import { createProductionPrincipalResolver } from "./adapters/construction/production-principal-resolver-construction.js";
 import { selectRuntimeResolver } from "./runtime-resolver-selection.js";
 
 const environment = parseEnvironment(process.env);
@@ -57,6 +61,12 @@ const databaseDependencies = environment.DATABASE_URL
 // 只要数据库可用就装配，使认证事件始终可审计。
 const workspaceAccessAuditRepository = databaseDependencies
   ? new PostgresWorkspaceAccessAuditRepository(databaseDependencies.database)
+  : undefined;
+const staffIdentityRepository = databaseDependencies
+  ? new PostgresStaffIdentityLifecycleRepository(databaseDependencies.database)
+  : undefined;
+const productionIdentityDomainRepository = databaseDependencies
+  ? new PostgresIdentityDomainRepository(databaseDependencies.database)
   : undefined;
 
 const encounterAccessAuditRepository = databaseDependencies
@@ -141,10 +151,21 @@ const billingProvider = new UnconfiguredBillingProvider();
 const clinicOpsDeviceProvider = new UnconfiguredClinicOpsDeviceProvider();
 const todayTaskBoardProvider = new UnconfiguredTodayTaskBoardProvider();
 
-// Persistent identity domain repository lands with the identity store work
-// item; until then production_verified stays fail-closed at the selection
-// layer even when OIDC configuration is present.
-const productionIdentityDomainRepository = undefined;
+const productionVerifiedIdentityResolver =
+  environment.OIDC_ISSUER && environment.OIDC_AUDIENCE
+    ? new OidcVerifiedIdentityResolver({
+        issuer: environment.OIDC_ISSUER,
+        audience: environment.OIDC_AUDIENCE,
+      })
+    : undefined;
+
+const productionPrincipalResolver =
+  productionVerifiedIdentityResolver && productionIdentityDomainRepository
+    ? new IdentityDomainPrincipalResolver(
+        productionVerifiedIdentityResolver,
+        productionIdentityDomainRepository,
+      )
+    : undefined;
 
 const runtimeSelection = selectRuntimeResolver({
   environment,
@@ -154,22 +175,31 @@ const runtimeSelection = selectRuntimeResolver({
     }
     return constructionNoteDependencies.principalResolver;
   },
-  ...(environment.OIDC_ISSUER &&
-  environment.OIDC_AUDIENCE &&
-  productionIdentityDomainRepository
+  ...(productionPrincipalResolver
     ? {
-        productionResolverFactory: ({ oidcIssuer, oidcAudience }) =>
-          createProductionPrincipalResolver({
-            oidc: { issuer: oidcIssuer, audience: oidcAudience },
-            identityDomainRepository: productionIdentityDomainRepository,
-          }),
+        productionResolverFactory: () => productionPrincipalResolver,
       }
     : {}),
 });
 
 // 认证成功必须写入审计：组合根用审计装饰器包装运行时解析器；
 // 审计仓储不可用时生产受保护流量保持 fail-closed（不就绪）。
+const staffPolicyPrincipalResolver =
+  runtimeSelection.principalResolver && staffIdentityRepository
+    ? new StaffIdentityPolicyPrincipalResolver(
+        runtimeSelection.principalResolver,
+        staffIdentityRepository,
+        { mfaEnforcementEnabled: environment.MFA_ENFORCEMENT_ENABLED },
+      )
+    : runtimeSelection.principalResolver;
 const principalResolver =
+  staffPolicyPrincipalResolver && workspaceAccessAuditRepository
+    ? new AuditedPrincipalResolver(
+        staffPolicyPrincipalResolver,
+        workspaceAccessAuditRepository,
+      )
+    : staffPolicyPrincipalResolver;
+const staffSessionBootstrapPrincipalResolver =
   runtimeSelection.principalResolver && workspaceAccessAuditRepository
     ? new AuditedPrincipalResolver(
         runtimeSelection.principalResolver,
@@ -184,13 +214,25 @@ const app = buildApp({
   runtimeResolverMode: runtimeSelection.mode,
   protectedTrafficReady:
     runtimeSelection.protectedTrafficReady &&
-    Boolean(workspaceAccessAuditRepository),
+    Boolean(workspaceAccessAuditRepository) &&
+    Boolean(staffIdentityRepository),
   billingProvider,
   clinicOpsDeviceProvider,
   todayTaskBoardProvider,
   clinicProfileReadPort: new UnconfiguredClinicProfileReadPort(),
   workspaceCapabilityScopeReader: new ImplicitWorkspaceCapabilityScopeReader(),
   ...(principalResolver ? { principalResolver } : {}),
+  ...(staffSessionBootstrapPrincipalResolver
+    ? { staffSessionBootstrapPrincipalResolver }
+    : {}),
+  ...(productionVerifiedIdentityResolver
+    ? { verifiedIdentityResolver: productionVerifiedIdentityResolver }
+    : {}),
+  ...(staffIdentityRepository ? { staffIdentityRepository } : {}),
+  ...(environment.MFA_ENCRYPTION_KEY_HEX
+    ? { mfaEncryptionKeyHex: environment.MFA_ENCRYPTION_KEY_HEX }
+    : {}),
+  mfaEnforcementEnabled: environment.MFA_ENFORCEMENT_ENABLED,
   ...(workspaceAccessAuditRepository ? { workspaceAccessAuditRepository } : {}),
   ...(encounterAccessAuditRepository ? { encounterAccessAuditRepository } : {}),
   ...(clinicalAccessAuditRepository ? { clinicalAccessAuditRepository } : {}),

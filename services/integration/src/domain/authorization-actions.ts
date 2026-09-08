@@ -64,6 +64,11 @@ export const authorizationActionIds = {
   CLINIC_STAFF_ROSTER_READ: "CLINIC_STAFF_ROSTER_READ",
   CLINIC_WORKSPACE_CAPABILITY_SCOPE_READ:
     "CLINIC_WORKSPACE_CAPABILITY_SCOPE_READ",
+  STAFF_INVITATION_CREATE: "STAFF_INVITATION_CREATE",
+  MFA_TOTP_MANAGE: "MFA_TOTP_MANAGE",
+  STAFF_SESSION_CREATE: "STAFF_SESSION_CREATE",
+  STAFF_SESSION_SELF_REVOKE: "STAFF_SESSION_SELF_REVOKE",
+  STAFF_SESSION_REVOKE: "STAFF_SESSION_REVOKE",
 } as const;
 
 export type AuthorizationAction =
@@ -85,6 +90,7 @@ export const authorizationActionCatalog: Record<
       | "CLINIC_PROFILE"
       | "CLINIC_STAFF_ROSTER"
       | "CLINIC_WORKSPACE_CAPABILITY_SCOPE"
+      | "STAFF_IDENTITY"
       | "PRESCRIPTION_SAFETY"
       | "PRESCRIPTION"
       | "DISPENSE";
@@ -349,6 +355,31 @@ export const authorizationActionCatalog: Record<
   },
   [authorizationActionIds.CLINIC_WORKSPACE_CAPABILITY_SCOPE_READ]: {
     resourceKind: "CLINIC_WORKSPACE_CAPABILITY_SCOPE",
+    allowedRoles: ["CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.STAFF_INVITATION_CREATE]: {
+    resourceKind: "STAFF_IDENTITY",
+    allowedRoles: ["CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.MFA_TOTP_MANAGE]: {
+    resourceKind: "STAFF_IDENTITY",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.STAFF_SESSION_CREATE]: {
+    resourceKind: "STAFF_IDENTITY",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.STAFF_SESSION_SELF_REVOKE]: {
+    resourceKind: "STAFF_IDENTITY",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.STAFF_SESSION_REVOKE]: {
+    resourceKind: "STAFF_IDENTITY",
     allowedRoles: ["CLINIC_ADMIN"],
     requiredQualification: null,
   },

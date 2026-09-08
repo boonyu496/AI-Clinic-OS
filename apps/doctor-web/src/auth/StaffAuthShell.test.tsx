@@ -1,0 +1,223 @@
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { StaffAuthShell } from "./StaffAuthShell";
+import { createAuthorizationUrl, type StaffOidcConfig } from "./oidc-client";
+
+const config: StaffOidcConfig = {
+  issuer: "https://idp.example.test",
+  clientId: "doctor-web",
+  authorizationEndpoint: "https://idp.example.test/authorize",
+  tokenEndpoint: "https://idp.example.test/token",
+  redirectUri: "http://localhost/auth/callback",
+  scope: "openid profile email",
+};
+
+function jsonResponse(body: unknown, ok = true): Response {
+  return { ok, json: async () => body } as Response;
+}
+
+async function prepareCallback(): Promise<void> {
+  const authorizationUrl = await createAuthorizationUrl(config);
+  const state = new URL(authorizationUrl).searchParams.get("state");
+  window.history.pushState(
+    {},
+    "",
+    `/auth/callback?code=authorization-code&state=${state}`,
+  );
+}
+
+function appBackgroundResponse(url: string): Response {
+  if (url.includes("/health/ready")) {
+    return jsonResponse(
+      {
+        status: "not_ready",
+        checks: { clinicalPlatform: "unconfigured" },
+      },
+      false,
+    );
+  }
+  return jsonResponse(
+    { error: { code: "UNCONFIGURED", message: "未配置" } },
+    false,
+  );
+}
+
+afterEach(() => {
+  cleanup();
+  sessionStorage.clear();
+  window.history.replaceState({}, "", "/");
+  vi.unstubAllGlobals();
+});
+
+describe("StaffAuthShell", () => {
+  it("fails closed with an explicit unavailable screen when OIDC is not configured", () => {
+    render(<StaffAuthShell config={null} />);
+
+    expect(
+      screen.getByRole("heading", { name: "员工登录暂不可用" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("早上好，陈医生")).not.toBeInTheDocument();
+  });
+
+  it("shows an IdP callback failure without entering the clinical workspace", async () => {
+    window.history.pushState({}, "", "/auth/callback?error=access_denied");
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<StaffAuthShell config={config} />);
+
+    expect(
+      await screen.findByRole("heading", { name: "未进入诊疗工作台" }),
+    ).toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("exchanges the callback, injects the in-memory bearer, and enters the workspace", async () => {
+    await prepareCallback();
+    const fetchMock = vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url === config.tokenEndpoint) {
+        return Promise.resolve(
+          jsonResponse({
+            access_token: "synthetic-access-token",
+            token_type: "Bearer",
+            expires_in: 300,
+          }),
+        );
+      }
+      if (url.includes("/v1/staff-identity/sessions")) {
+        expect(new Headers(init?.headers).get("Authorization")).toBe(
+          "Bearer synthetic-access-token",
+        );
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              sessionId: "session-1",
+              expiresAt: "2026-09-08T13:00:00.000Z",
+            },
+          }),
+        );
+      }
+      return Promise.resolve(appBackgroundResponse(url));
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<StaffAuthShell config={config} />);
+
+    expect(
+      await screen.findByRole("heading", { name: "早上好，陈医生" }),
+    ).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/");
+  });
+
+  it("keeps the bearer in memory while completing a server-side TOTP challenge", async () => {
+    await prepareCallback();
+    let sessionAttempts = 0;
+    const fetchMock = vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url === config.tokenEndpoint) {
+        return Promise.resolve(
+          jsonResponse({
+            access_token: "synthetic-access-token",
+            token_type: "Bearer",
+            expires_in: 300,
+          }),
+        );
+      }
+      if (url.includes("/v1/staff-identity/sessions")) {
+        sessionAttempts += 1;
+        expect(new Headers(init?.headers).get("Authorization")).toBe(
+          "Bearer synthetic-access-token",
+        );
+        if (sessionAttempts === 1) {
+          return Promise.resolve(
+            jsonResponse(
+              {
+                error: {
+                  code: "MFA_CHALLENGE_REQUIRED",
+                  message: "请输入当前 TOTP 验证码后再建立会话。",
+                },
+              },
+              false,
+            ),
+          );
+        }
+        expect(init?.body).toBe(JSON.stringify({ mfaCode: "123456" }));
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              sessionId: "session-1",
+              expiresAt: "2026-09-08T13:00:00.000Z",
+            },
+          }),
+        );
+      }
+      return Promise.resolve(appBackgroundResponse(url));
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<StaffAuthShell config={config} />);
+    const input = await screen.findByLabelText("6 位验证码");
+    fireEvent.change(input, { target: { value: "123456" } });
+    fireEvent.click(screen.getByRole("button", { name: "验证并进入工作台" }));
+
+    await waitFor(() => expect(sessionAttempts).toBe(2));
+    expect(
+      await screen.findByRole("heading", { name: "早上好，陈医生" }),
+    ).toBeInTheDocument();
+    expect(sessionStorage.length).toBe(0);
+  });
+
+  it("revokes the current server session before clearing the local login", async () => {
+    await prepareCallback();
+    const fetchMock = vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url === config.tokenEndpoint) {
+        return Promise.resolve(
+          jsonResponse({
+            access_token: "synthetic-access-token",
+            token_type: "Bearer",
+            expires_in: 300,
+          }),
+        );
+      }
+      if (url.endsWith("/v1/staff-identity/sessions")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              sessionId: "session-1",
+              expiresAt: "2026-09-08T13:00:00.000Z",
+            },
+          }),
+        );
+      }
+      if (url.endsWith("/v1/staff-identity/sessions/current/revoke")) {
+        expect(new Headers(init?.headers).get("Authorization")).toBe(
+          "Bearer synthetic-access-token",
+        );
+        return Promise.resolve(
+          jsonResponse({ data: { sessionId: "session-1", status: "REVOKED" } }),
+        );
+      }
+      return Promise.resolve(appBackgroundResponse(url));
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<StaffAuthShell config={config} />);
+    fireEvent.click(await screen.findByRole("button", { name: "退出登录" }));
+
+    expect(
+      await screen.findByRole("heading", { name: "登录 Doctor Web" }),
+    ).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/v1/staff-identity/sessions/current/revoke",
+      expect.objectContaining({ method: "POST" }),
+    );
+  });
+});

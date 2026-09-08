@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import type { DoctorWorkspaceReadInput } from "../domain/doctor-workspace.js";
 import type {
   AuthenticationAuditInput,
+  IdentityLifecycleAuditInput,
   WorkspaceAccessAuditRepository,
 } from "../ports/workspace-access-audit-repository.js";
 import type { SqlExecutor } from "./encounter-note-repository.js";
@@ -88,6 +89,44 @@ export class PostgresWorkspaceAccessAuditRepository implements WorkspaceAccessAu
         input.actorRole,
         input.correlationId,
         authenticationReferenceHash(input),
+      ],
+    );
+  }
+
+  /**
+   * 身份生命周期事件复用 authentication_audit_event 表与同一审计通道；
+   * 只记录主体引用哈希，不记录邀请令牌、会话令牌或 TOTP 材料。
+   */
+  async recordIdentityLifecycleEvent(
+    input: IdentityLifecycleAuditInput,
+  ): Promise<void> {
+    const resourceHash = createHash("sha256")
+      .update(
+        [
+          input.eventType,
+          input.tenantId,
+          input.clinicId,
+          input.actorId,
+          input.actorRole,
+          input.subjectRef,
+          input.correlationId,
+        ].join(":"),
+      )
+      .digest("hex");
+    await this.database.query(
+      `INSERT INTO authentication_audit_event (
+        id, tenant_id, clinic_id, event_type, actor_id, actor_role,
+        correlation_id, resource_hash
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+      [
+        randomUUID(),
+        input.tenantId,
+        input.clinicId,
+        input.eventType,
+        input.actorId,
+        input.actorRole,
+        input.correlationId,
+        resourceHash,
       ],
     );
   }

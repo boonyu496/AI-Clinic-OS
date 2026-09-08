@@ -1252,3 +1252,79 @@ h2 {
   margin: var(--clinic-space-2) 0 0;
   padding-left: var(--clinic-space-5);
 }
+
+.auth-page {
+  align-items: center;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgb(29 122 112 / 12%),
+      transparent 34rem
+    ),
+    var(--clinic-color-background);
+  display: flex;
+  min-height: 100vh;
+  padding: var(--clinic-space-6);
+}
+
+.auth-card {
+  margin: 0 auto;
+  max-width: 34rem;
+  width: 100%;
+}
+
+.auth-card > div,
+.auth-card section,
+.auth-form {
+  display: grid;
+  gap: var(--clinic-space-4);
+}
+
+.auth-card h1,
+.auth-card p {
+  margin: 0;
+}
+
+.auth-card p {
+  color: var(--clinic-color-text-secondary);
+  line-height: 1.65;
+}
+
+.auth-brand {
+  align-items: center;
+  border-bottom: 1px solid var(--clinic-color-border);
+  display: flex;
+  gap: var(--clinic-space-3);
+  margin-bottom: var(--clinic-space-2);
+  padding-bottom: var(--clinic-space-4);
+}
+
+.auth-brand div,
+.auth-form label {
+  display: grid;
+  gap: var(--clinic-space-1);
+}
+
+.auth-brand span,
+.auth-hint {
+  color: var(--clinic-color-text-secondary);
+  font-size: var(--clinic-font-size-caption);
+}
+
+.auth-form input {
+  background: var(--clinic-color-surface);
+  border: 1px solid var(--clinic-color-border);
+  border-radius: var(--clinic-radius-control);
+  color: var(--clinic-color-text-primary);
+  font: inherit;
+  font-size: 1.4rem;
+  letter-spacing: 0.35em;
+  padding: var(--clinic-space-3);
+}
+
+.auth-session-error {
+  background: var(--clinic-color-danger-subtle, #fff0f0);
+  border-bottom: 1px solid var(--clinic-color-danger, #b42318);
+  color: var(--clinic-color-danger, #b42318);
+  padding: var(--clinic-space-3) var(--clinic-space-5);
+}

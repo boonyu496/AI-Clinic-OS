@@ -44,6 +44,8 @@ import type { PrincipalResolver } from "./ports/principal-resolver.js";
 import type { PrescriptionDraftRepository } from "./ports/prescription-draft-repository.js";
 import type { PrescriptionSafetyAuditRepository } from "./ports/prescription-safety-audit-repository.js";
 import type { SafetyRulePackProvider } from "./ports/safety-rule-pack-provider.js";
+import type { StaffIdentityLifecycleRepository } from "./ports/staff-identity-lifecycle-repository.js";
+import type { VerifiedIdentityResolver } from "./ports/verified-identity-resolver.js";
 import type { StaffRosterViewReader } from "./ports/staff-roster-view-reader.js";
 import type { StockPostingRepository } from "./ports/stock-posting.js";
 import type { WorkspaceAccessAuditRepository } from "./ports/workspace-access-audit-repository.js";
@@ -67,6 +69,7 @@ import { registerPrescriptionSafetyRoutes } from "./routes/prescription-safety.j
 import { registerDispenseRoutes } from "./routes/dispensing.js";
 import { registerDispenseLabelRoutes } from "./routes/dispense-labels.js";
 import { registerStockPostingRoutes } from "./routes/stock-posting.js";
+import { registerStaffIdentityRoutes } from "./routes/staff-identity.js";
 
 const SERVICE_NAME = "clinic-integration";
 const SERVICE_VERSION = "0.2.0";
@@ -94,6 +97,8 @@ export interface BuildAppOptions {
   aiDraftRepository?: AiDraftRepository;
   aiDraftApplicationService?: AiDraftApplicationService;
   principalResolver?: PrincipalResolver;
+  staffSessionBootstrapPrincipalResolver?: PrincipalResolver;
+  verifiedIdentityResolver?: VerifiedIdentityResolver;
   authorizationService?: AuthorizationService;
   safetyRulePackProvider?: SafetyRulePackProvider;
   prescriptionSafetyAuditRepository?: PrescriptionSafetyAuditRepository;
@@ -115,6 +120,11 @@ export interface BuildAppOptions {
   clinicProfileReadPort?: ClinicProfileReadPort;
   staffRosterViewReader?: StaffRosterViewReader;
   workspaceCapabilityScopeReader?: WorkspaceCapabilityScopeReader;
+  staffIdentityRepository?: StaffIdentityLifecycleRepository;
+  mfaEncryptionKeyHex?: string;
+  mfaEnforcementEnabled?: boolean;
+  /** Trusted server clock override (tests); never derived from requests. */
+  now?: () => Date;
   runtimeResolverMode?: string;
   protectedTrafficReady?: boolean;
 }
@@ -675,6 +685,29 @@ export function buildApp(options: BuildAppOptions = {}) {
             options.workspaceAccessAuditRepository,
         }
       : {}),
+  });
+  registerStaffIdentityRoutes(app, {
+    ...(options.staffIdentityRepository
+      ? { staffIdentityRepository: options.staffIdentityRepository }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    ...(options.staffSessionBootstrapPrincipalResolver
+      ? {
+          staffSessionBootstrapPrincipalResolver:
+            options.staffSessionBootstrapPrincipalResolver,
+        }
+      : {}),
+    ...(options.verifiedIdentityResolver
+      ? { verifiedIdentityResolver: options.verifiedIdentityResolver }
+      : {}),
+    authorizationService,
+    ...(options.mfaEncryptionKeyHex
+      ? { mfaEncryptionKeyHex: options.mfaEncryptionKeyHex }
+      : {}),
+    mfaEnforcementEnabled: options.mfaEnforcementEnabled ?? false,
+    ...(options.now ? { now: options.now } : {}),
   });
 
   return app;

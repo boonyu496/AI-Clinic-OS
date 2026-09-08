@@ -93,6 +93,7 @@ function auditRepository(): WorkspaceAccessAuditRepository {
   return {
     recordPatientHistoryRead: vi.fn().mockResolvedValue(undefined),
     recordAuthenticationEvent: vi.fn().mockResolvedValue(undefined),
+    recordIdentityLifecycleEvent: vi.fn().mockResolvedValue(undefined),
   };
 }
 

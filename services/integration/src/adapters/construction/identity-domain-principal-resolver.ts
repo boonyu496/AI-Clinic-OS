@@ -180,6 +180,9 @@ export class IdentityDomainPrincipalResolver implements PrincipalResolver {
 
     return {
       id: snapshot.user.userId,
+      authenticationIssuer: identity.issuer,
+      authenticationSessionId: identity.sessionId,
+      authenticationExpiresAt: identity.expiresAt,
       roleAssignments: toAuthorizedRoleAssignments(
         snapshot,
         activeMemberships,
