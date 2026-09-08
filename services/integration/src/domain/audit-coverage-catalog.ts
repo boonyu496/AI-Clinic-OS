@@ -1,0 +1,279 @@
+export type AuditCoverageStatus = "IMPLEMENTED" | "GAP_DOCUMENTED";
+
+export interface AuditCoverageEntry {
+  family: string;
+  event: string;
+  status: AuditCoverageStatus;
+  sourceFiles: readonly string[];
+  failClosedEvidence: string;
+  owner?: string;
+  stopCondition?: string;
+}
+
+export const AUDIT_COVERAGE_CATALOG: readonly AuditCoverageEntry[] = [
+  {
+    family: "IAM",
+    event: "AUTHENTICATION_SUCCEEDED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/database/workspace-access-audit-repository.ts",
+      "services/integration/src/app.authentication-audit.test.ts",
+    ],
+    failClosedEvidence:
+      "services/integration/src/app.authentication-audit.test.ts",
+  },
+  {
+    family: "WORKSPACE",
+    event: "DOCTOR_WORKSPACE_HISTORY_VIEWED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/database/workspace-access-audit-repository.ts",
+      "services/integration/src/routes/doctor-workspace.test.ts",
+    ],
+    failClosedEvidence:
+      "services/integration/src/routes/doctor-workspace.test.ts",
+  },
+  {
+    family: "ENCOUNTER",
+    event: "ENCOUNTER_SUMMARY_VIEWED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/database/encounter-access-audit-repository.ts",
+      "services/integration/src/routes/encounters.test.ts",
+    ],
+    failClosedEvidence: "services/integration/src/routes/encounters.test.ts",
+  },
+  {
+    family: "PATIENT_MATCH",
+    event: "PATIENT_CONFIRMATION_RECORDED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/database/patient-confirmation-audit-repository.ts",
+      "services/integration/src/routes/patients.test.ts",
+    ],
+    failClosedEvidence: "services/integration/src/routes/patients.test.ts",
+  },
+  {
+    family: "CLINICAL_READ",
+    event: "VITAL_SIGNS_VIEWED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/ports/clinical-access-audit-repository.ts",
+    ],
+    failClosedEvidence:
+      "services/integration/src/database/clinical-access-audit-repository.test.ts",
+  },
+  {
+    family: "CLINICAL_READ",
+    event: "CLINICAL_HISTORY_VIEWED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/ports/clinical-access-audit-repository.ts",
+    ],
+    failClosedEvidence:
+      "services/integration/src/application/clinical-record-application-service.test.ts",
+  },
+  {
+    family: "CLINICAL_WRITE",
+    event: "NOTE_CONFIRM",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/ports/clinical-record-audit-repository.ts",
+    ],
+    failClosedEvidence:
+      "services/integration/src/routes/clinical-notes.test.ts",
+  },
+  {
+    family: "CLINICAL_NOTE",
+    event: "ENCOUNTER_NOTE_DRAFT_SAVED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/database/encounter-note-repository.ts",
+    ],
+    failClosedEvidence:
+      "services/integration/src/database/encounter-note-repository.test.ts",
+  },
+  {
+    family: "SCRIBE",
+    event: "SESSION_STARTED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/database/clinical-scribe-repository.ts",
+      "services/integration/src/routes/clinical-scribe.test.ts",
+    ],
+    failClosedEvidence:
+      "services/integration/src/routes/clinical-scribe.test.ts",
+  },
+  {
+    family: "SCRIBE",
+    event: "TRANSCRIPT_INGESTED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/database/clinical-scribe-transcript-repository.ts",
+    ],
+    failClosedEvidence:
+      "services/integration/src/database/clinical-scribe-transcript-repository.test.ts",
+  },
+  {
+    family: "AI",
+    event: "AI_RUN_CREATED",
+    status: "IMPLEMENTED",
+    sourceFiles: ["services/integration/src/database/ai-draft-repository.ts"],
+    failClosedEvidence:
+      "services/integration/src/database/ai-draft-repository.atomic-apply.test.ts",
+  },
+  {
+    family: "RX",
+    event: "PRESCRIPTION_SIGN",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/ports/clinical-record-audit-repository.ts",
+      "services/integration/src/routes/prescriptions.ts",
+    ],
+    failClosedEvidence: "services/integration/src/routes/prescriptions.test.ts",
+  },
+  {
+    family: "RX",
+    event: "PRESCRIPTION_PRINT",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/ports/clinical-record-audit-repository.ts",
+    ],
+    failClosedEvidence: "services/integration/src/routes/prescriptions.test.ts",
+  },
+  {
+    family: "DISPENSE",
+    event: "DISPENSE_VERIFY",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/ports/clinical-record-audit-repository.ts",
+      "services/integration/src/routes/dispensing.ts",
+    ],
+    failClosedEvidence: "services/integration/src/routes/dispensing.test.ts",
+  },
+  {
+    family: "DISPENSE",
+    event: "DISPENSE_STOCK_POST",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/ports/clinical-record-audit-repository.ts",
+      "services/integration/src/routes/stock-posting.ts",
+    ],
+    failClosedEvidence: "services/integration/src/routes/stock-posting.test.ts",
+  },
+  {
+    family: "DISPENSE",
+    event: "DISPENSE_LABEL_PRINT",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/ports/clinical-record-audit-repository.ts",
+    ],
+    failClosedEvidence:
+      "services/integration/src/routes/dispense-labels.test.ts",
+  },
+  {
+    family: "BILLING",
+    event: "BILLING_CHARGE_POST",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/ports/billing-audit-repository.ts",
+      "services/integration/src/routes/billing.ts",
+    ],
+    failClosedEvidence: "services/integration/src/routes/billing.test.ts",
+  },
+  {
+    family: "BILLING",
+    event: "BILLING_DAILY_SUMMARY_READ",
+    status: "IMPLEMENTED",
+    sourceFiles: ["services/integration/src/ports/billing-audit-repository.ts"],
+    failClosedEvidence: "services/integration/src/routes/billing.test.ts",
+  },
+  {
+    family: "OPS",
+    event: "TODAY_BOARD_READ",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/ports/today-task-board-audit-repository.ts",
+    ],
+    failClosedEvidence: "services/integration/src/routes/today-board.test.ts",
+  },
+  {
+    family: "OPS",
+    event: "DEVICE_MAP_WRITE",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/ports/clinic-ops-audit-repository.ts",
+    ],
+    failClosedEvidence:
+      "services/integration/src/routes/clinic-ops-devices.test.ts",
+  },
+  {
+    family: "OPS",
+    event: "BARCODE_SCAN",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/ports/clinic-ops-audit-repository.ts",
+    ],
+    failClosedEvidence:
+      "services/integration/src/routes/clinic-ops-devices.test.ts",
+  },
+  {
+    family: "AUDIT_META",
+    event: "AUDIT_QUERY_OR_EXPORT",
+    status: "GAP_DOCUMENTED",
+    sourceFiles: ["docs/10-AUDIT-SPEC.md"],
+    failClosedEvidence: "documented-gap",
+    owner: "project_owner@ai-clinic-os",
+    stopCondition:
+      "不得提供审计查询/导出 API，直到存在对查询自身的 append-only 审计与权限门禁。",
+  },
+];
+
+export const CHK_LEFTOVERS = [
+  {
+    id: "CHK-06/10-AUDIT-COVERAGE",
+    status: "CLOSED_BY_ACI0142_CATALOG",
+    owner: "cursor@host",
+    note: "敏感读写已有审计事件与 fail-closed 测试；本切片只汇总，不新开状态机。",
+  },
+  {
+    id: "CHK-06/10-SENSITIVE-LOG-SCAN",
+    status: "CLOSED_BY_ACI0142_SCAN_GATE",
+    owner: "cursor@host",
+    note: "pnpm scan:sensitive-logs 接入 verify/CI；夹具含合成 PHI 必须失败。",
+  },
+  {
+    id: "CHK-SEC-TLS-BACKUP-PORTSCAN",
+    status: "OPEN",
+    owner: "project_owner@ai-clinic-os",
+    stopCondition: "留给 ACI-0134；本切片不得声称端口扫描或恢复演练通过。",
+  },
+  {
+    id: "CHK-MIG-ROLLBACK",
+    status: "OPEN",
+    owner: "project_owner@ai-clinic-os",
+    stopCondition: "留给 ACI-0135。",
+  },
+  {
+    id: "CHK-PLATFORM-NOT-PROVISIONED",
+    status: "OPEN",
+    owner: "project_owner@ai-clinic-os",
+    stopCondition:
+      "真实 Medplum/ERPNext/OIDC 仍 NOT_PROVISIONED；不得声称 INTEGRATION-VERIFIED。",
+  },
+] as const;
+
+export const REQUIRED_AUDIT_FAMILIES = [
+  "IAM",
+  "WORKSPACE",
+  "ENCOUNTER",
+  "PATIENT_MATCH",
+  "CLINICAL_READ",
+  "CLINICAL_WRITE",
+  "SCRIBE",
+  "AI",
+  "RX",
+  "DISPENSE",
+  "BILLING",
+  "OPS",
+] as const;

@@ -76,6 +76,15 @@ ADR-008 补充 01 要求 patient-level 读取事件保存经服务端验证的 c
 - 审计写入失败时，高风险正式动作必须失败并向用户明确提示；
 - 查询和导出审计本身也产生审计事件。
 
+## SEC-01 / ACI-0142 覆盖汇总
+
+状态：development/test 覆盖目录。可测试源见 `services/integration/src/domain/audit-coverage-catalog.ts`。本目录是覆盖证据，不是第二套审计存储。不得把本段解读为 `INTEGRATION-VERIFIED` 或生产安全签字。
+
+- 已实现家族：IAM、工作区/接诊读取、患者确认、生命体征/过敏/历史、病历草稿与确认、录音/转写、AI 草稿、签方/打印、发药核验/过账/标签、收费/日结、任务板、设备映射/扫码。
+- 缺口：`AUDIT_QUERY_OR_EXPORT` 尚未实现。在落地前不得提供审计查询/导出 API。
+- 普通日志：Pino redaction + `pnpm scan:sensitive-logs`。运营日志失败不得阻断诊疗，也不得替代审计 fail-closed。
+- CHK-06/CHK-10：本切片关闭审计覆盖汇总与敏感日志扫描遗留。TLS/备份/端口扫描仍为 ACI-0134；迁移回滚仍为 ACI-0135。
+
 ## AI 专项
 
 保存 `ai_run_id`、model/provider/version、prompt version、knowledge snapshot、evidence IDs、rule version、input/output hash 和医生最终操作。不得仅保存最终文本而丢失生成条件。

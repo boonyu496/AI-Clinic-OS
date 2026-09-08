@@ -1,6 +1,12 @@
 import { randomUUID } from "node:crypto";
 import Fastify from "fastify";
+import type { FastifyServerOptions } from "fastify";
 import type { AiDraftApplicationService } from "./application/ai-draft-application-service.js";
+import {
+  emitOperationalLog,
+  sanitizeUnexpectedError,
+} from "./observability/operational-logger.js";
+import { createRedactingLoggerOptions } from "./observability/redacting-logger-options.js";
 import { ZodError } from "zod";
 import { DefaultAuthorizationService } from "./domain/default-authorization-service.js";
 import { AppError } from "./errors.js";
@@ -67,7 +73,7 @@ const SERVICE_VERSION = "0.2.0";
 const CORRELATION_ID_PATTERN = /^[A-Za-z0-9._:-]{1,128}$/;
 
 export interface BuildAppOptions {
-  logger?: boolean;
+  logger?: FastifyServerOptions["logger"];
   clinicalGateway?: ClinicalGateway;
   clinicalRecordGateway?: ClinicalRecordGateway;
   clinicalAccessAuditRepository?: ClinicalAccessAuditRepository;
@@ -121,9 +127,19 @@ function requestIdFromHeader(header: string | string[] | undefined): string {
   return randomUUID();
 }
 
+function resolveLogger(
+  logger: FastifyServerOptions["logger"] | undefined,
+): Exclude<FastifyServerOptions["logger"], undefined> {
+  if (logger === true) {
+    return createRedactingLoggerOptions();
+  }
+  return logger ?? false;
+}
+
 export function buildApp(options: BuildAppOptions = {}) {
+  const logger = resolveLogger(options.logger);
   const app = Fastify({
-    logger: options.logger ?? false,
+    logger,
     genReqId: (request) =>
       requestIdFromHeader(request.headers["x-correlation-id"]),
   });
@@ -136,6 +152,28 @@ export function buildApp(options: BuildAppOptions = {}) {
     reply.header("x-correlation-id", request.id);
     return payload;
   });
+
+  if (logger) {
+    app.addHook("onRequest", async (request) => {
+      emitOperationalLog(request.log, "info", "http.request.started", {
+        service: SERVICE_NAME,
+        correlation_id: request.id,
+        request_id: request.id,
+        method: request.method,
+        route: request.routeOptions.url ?? request.url,
+      });
+    });
+    app.addHook("onResponse", async (request, reply) => {
+      emitOperationalLog(request.log, "info", "http.request.completed", {
+        service: SERVICE_NAME,
+        correlation_id: request.id,
+        request_id: request.id,
+        method: request.method,
+        route: request.routeOptions.url ?? request.url,
+        status_code: reply.statusCode,
+      });
+    });
+  }
 
   app.setErrorHandler(async (error, request, reply) => {
     if (error instanceof ZodError) {
@@ -166,14 +204,12 @@ export function buildApp(options: BuildAppOptions = {}) {
       return;
     }
 
-    const unexpectedError =
-      error instanceof Error ? error : new Error("Unknown request error");
+    const unexpectedError = sanitizeUnexpectedError(error);
     request.log.error(
       {
         correlationId: request.id,
-        errorName: unexpectedError.name,
-        errorMessage: unexpectedError.message,
-        stack: unexpectedError.stack,
+        errorName: unexpectedError.errorName,
+        errorMessage: unexpectedError.errorMessage,
       },
       "Unhandled request error",
     );
