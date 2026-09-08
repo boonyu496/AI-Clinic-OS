@@ -30,6 +30,10 @@ export class UnconfiguredBillingProvider implements BillingProvider {
     return unavailable();
   }
 
+  async recordPayment(): Promise<BillingCharge> {
+    return unavailable();
+  }
+
   async voidCharge(): Promise<BillingCharge> {
     return unavailable();
   }

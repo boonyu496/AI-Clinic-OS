@@ -1252,6 +1252,122 @@ describe("Billing Contract Shell page", () => {
       }),
     ).not.toBeInTheDocument();
   });
+
+  it("creates a charge from ERP prices and records a cash payment", async () => {
+    const charge = {
+      id: "chg-1",
+      status: "DRAFT",
+      settlementStatus: "DRAFT_UNPOSTED",
+      currency: "CNY",
+      chargeTotalMinor: 3000,
+      postedChargeTotalMinor: 0,
+      paidTotalMinor: 0,
+      outstandingMinor: 3000,
+      businessDate: "2026-09-08",
+      lines: [
+        {
+          lineId: "line-1",
+          serviceItemId: "consultation",
+          serviceCodeSnapshot: "CONSULT",
+          serviceNameSnapshot: "普通门诊",
+          erpItemCode: "ITEM-CONSULT",
+          priceListVersion: "aci0129-erpnext-item-price-v1",
+          priceSource: "ERPNEXT_ITEM_PRICE",
+          quantityDecimal: "1",
+          unitAmountMinor: 3000,
+          lineAmountMinor: 3000,
+        },
+      ],
+      payments: [],
+    };
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      if (String(url).includes("/health/")) {
+        return jsonResponse({
+          status: "ok",
+          checks: { clinicalPlatform: "ok" },
+        });
+      }
+      if (String(url).includes("/billing/service-items")) {
+        return jsonResponse({
+          data: {
+            serviceItems: [
+              {
+                id: "consultation",
+                code: "CONSULT",
+                displayName: "普通门诊",
+                active: true,
+                currency: "CNY",
+                defaultUnitAmountMinor: 3000,
+                providerReference: "erpnext:item-price:ITEM-CONSULT:v1",
+              },
+            ],
+          },
+        });
+      }
+      if (
+        String(url).endsWith("/v1/billing/charges") &&
+        init?.method === "POST"
+      ) {
+        return jsonResponse({ data: { charge } });
+      }
+      if (String(url).includes("/post")) {
+        return jsonResponse({
+          data: {
+            charge: {
+              ...charge,
+              status: "POSTED",
+              settlementStatus: "UNPAID",
+              postedChargeTotalMinor: 3000,
+            },
+          },
+        });
+      }
+      if (String(url).includes("/payments")) {
+        return jsonResponse({
+          data: {
+            charge: {
+              ...charge,
+              status: "POSTED",
+              settlementStatus: "PAID",
+              postedChargeTotalMinor: 3000,
+              paidTotalMinor: 3000,
+              outstandingMinor: 0,
+              payments: [
+                {
+                  paymentId: "pay-1",
+                  method: "CASH",
+                  amountMinor: 3000,
+                  receivedAt: "2026-09-08T02:00:00.000Z",
+                },
+              ],
+            },
+          },
+        });
+      }
+      return jsonResponse({ error: { code: "NOT_FOUND" } }, false);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<App />);
+    await screen.findByText("● 临床平台就绪");
+    fireEvent.click(screen.getByRole("button", { name: "收支" }));
+
+    expect(await screen.findByText("经营收费来源已就绪")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "创建收费单" }));
+    expect(await screen.findByText(/欠款 ¥30.00/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "过账收费单" }));
+    expect(
+      await screen.findByRole("button", { name: "登记付款" }),
+    ).toBeInTheDocument();
+    fireEvent.change(screen.getByRole("textbox", { name: "付款金额" }), {
+      target: { value: "3000" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "登记付款" }));
+    expect(await screen.findByText(/欠款 ¥0.00/)).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /作废|退款/ }),
+    ).not.toBeInTheDocument();
+  });
 });
 
 describe("Clinic Admin read-only page", () => {

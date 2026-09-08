@@ -59,6 +59,7 @@ SOLO 模式允许 DOCTOR 完成全部 P0 日常操作；这不意味着医生确
 - `DISPENSE_VERIFY`：同范围 `DOCTOR` 或 `NURSE` 可对已签署处方做发药二次核验，并在核验后执行库存扣减、部分发药、退药与撤销未发剩余。SOLO 医生成功核验写入 `SELF_DISPENSE_VERIFIED`；护士写入 `NURSE_DISPENSE_VERIFIED`。单独 `CLINIC_ADMIN` 与 AI 默认拒绝；普通管理员设置不得打开该能力。签方、保存、安全检查或核验不能代替库存过账。护士仍不得签方。
 - `DISPENSE_LABEL_PRINT`：同范围 `DOCTOR` 或 `NURSE` 可打印已核验且净发数量大于零的发药标签；单独管理员与 AI 默认拒绝。打印不是签方、核验或扣库。
 - `DISPENSE_LEAFLET_READ`：同范围 `DOCTOR` 或 `NURSE` 可查看许可说明书摘要；单独管理员与 AI 默认拒绝。说明书不是患者病历。
+- `BILLING_SERVICE_ITEM_READ` / `BILLING_CHARGE_CREATE` / `BILLING_CHARGE_READ` / `BILLING_CHARGE_POST` / `BILLING_PAYMENT_RECORD`：同范围 `DOCTOR`、`NURSE` 或 `CLINIC_ADMIN` 可读取价目、创建收费单、过账并登记现金或外部已确认付款。AI 默认拒绝。护士可收款，仍不得签方。作废与日结权限保持原壳，本切片不启用。
 - 前端隐藏「签署正式处方」不能替代服务端拒绝。Feature flag 不得关闭签方资格或 Safety Engine 阻断。
 
 ## ACI-0117 问诊录音权限

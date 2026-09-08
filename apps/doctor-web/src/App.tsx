@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import { ClinicalScribePanel } from "./AppClinicalScribePanel";
+import { BillingPanel } from "./AppBillingPanel";
 import { PrescriptionPanel } from "./AppPrescriptionPanel";
 import {
   applyAiDraftToNoteDraft,
@@ -8,7 +9,6 @@ import {
   confirmPatient,
   generateAiDraft,
   getPendingAiDraft,
-  getBillableServiceItems,
   getClinicProfile,
   getClinicalHistory,
   getDoctorWorkspace,
@@ -177,82 +177,6 @@ function inventoryStatusTone(
       UNAVAILABLE: "danger",
     } as const
   )[status];
-}
-
-function BillingShellPage() {
-  const [state, setState] = useState<
-    "loading" | "unconfigured" | "configured" | "error"
-  >("loading");
-  const [error, setError] = useState<string>();
-
-  useEffect(() => {
-    let active = true;
-    getBillableServiceItems()
-      .then(() => {
-        if (!active) return;
-        setState("configured");
-      })
-      .catch((requestError) => {
-        if (!active) return;
-        setError(errorMessage(requestError));
-        setState(
-          requestError instanceof ClinicApiError &&
-            requestError.code === "BILLING_PROVIDER_UNCONFIGURED"
-            ? "unconfigured"
-            : "error",
-        );
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  return (
-    <section aria-label="经营收费" className="billing-shell-page">
-      <header className="page-heading">
-        <div>
-          <p className="eyebrow">经营信息参考</p>
-          <h2>经营收费</h2>
-          <p>服务项目、收费记录和日报由独立经营来源提供。</p>
-        </div>
-        <StatusBadge tone="neutral">Billing Contract Shell</StatusBadge>
-      </header>
-
-      <Card title="经营收费来源状态">
-        <div className="empty-state empty-state--compact">
-          {state === "loading" && <strong>正在检查经营收费来源…</strong>}
-          {state === "unconfigured" && (
-            <>
-              <strong>经营收费来源尚未配置</strong>
-              <p>
-                当前不显示服务项目、收费记录或日报数据。临床接诊、病历和处方流程不受影响。
-              </p>
-            </>
-          )}
-          {state === "configured" && (
-            <>
-              <strong>经营收费来源已就绪</strong>
-              <p>
-                服务项目读取契约已就绪；收费记录、日报与支付能力仅在获批准的经营来源接入后显示。
-              </p>
-            </>
-          )}
-          {state === "error" && (
-            <>
-              <strong>经营收费来源暂不可用</strong>
-              <p>{error}</p>
-              <p>不会显示估算收费或经营金额；请继续使用独立的临床流程。</p>
-            </>
-          )}
-        </div>
-      </Card>
-
-      <p className="billing-shell-page__notice">
-        收费是经营记录，不是临床记录、处方、支付、发药确认或财务报表。此页面不提供收费、作废、支付、退款、发票、税务或库存操作。
-      </p>
-    </section>
-  );
 }
 
 function DrugCatalogPage() {
@@ -2088,7 +2012,7 @@ export function App() {
         )}
 
         {activeNavigation === "收支" ? (
-          <BillingShellPage />
+          <BillingPanel />
         ) : activeNavigation === "药品" ? (
           <DrugCatalogPage />
         ) : activeNavigation === "诊所管理" ? (

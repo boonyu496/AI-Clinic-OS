@@ -33,6 +33,12 @@ describe("UnconfiguredBillingProvider", () => {
     await expectUnconfigured(provider.getCharge(scope, "charge-1"));
     await expectUnconfigured(provider.postCharge(operation, "charge-1"));
     await expectUnconfigured(
+      provider.recordPayment(operation, "charge-1", {
+        method: "CASH",
+        amountMinor: 100,
+      }),
+    );
+    await expectUnconfigured(
       provider.voidCharge(operation, "charge-1", { reason: "测试作废" }),
     );
     await expectUnconfigured(

@@ -50,6 +50,7 @@ export const authorizationActionIds = {
   BILLING_CHARGE_CREATE: "BILLING_CHARGE_CREATE",
   BILLING_CHARGE_READ: "BILLING_CHARGE_READ",
   BILLING_CHARGE_POST: "BILLING_CHARGE_POST",
+  BILLING_PAYMENT_RECORD: "BILLING_PAYMENT_RECORD",
   BILLING_CHARGE_VOID: "BILLING_CHARGE_VOID",
   BILLING_DAILY_SUMMARY_READ: "BILLING_DAILY_SUMMARY_READ",
   CLINIC_PROFILE_READ: "CLINIC_PROFILE_READ",
@@ -269,12 +270,17 @@ export const authorizationActionCatalog: Record<
   },
   [authorizationActionIds.BILLING_CHARGE_READ]: {
     resourceKind: "BILLING",
-    allowedRoles: ["DOCTOR", "CLINIC_ADMIN"],
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
     requiredQualification: null,
   },
   [authorizationActionIds.BILLING_CHARGE_POST]: {
     resourceKind: "BILLING",
-    allowedRoles: ["DOCTOR", "CLINIC_ADMIN"],
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.BILLING_PAYMENT_RECORD]: {
+    resourceKind: "BILLING",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
     requiredQualification: null,
   },
   [authorizationActionIds.BILLING_CHARGE_VOID]: {

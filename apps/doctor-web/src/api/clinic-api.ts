@@ -240,6 +240,44 @@ export interface BillableServiceItem {
   currency: string;
   defaultUnitAmountMinor: number;
   providerReference: string;
+  priceListVersion?: string;
+  erpItemCode?: string;
+}
+
+export interface BillingChargeLine {
+  lineId: string;
+  serviceItemId: string;
+  serviceCodeSnapshot: string;
+  serviceNameSnapshot: string;
+  erpItemCode: string;
+  priceListVersion: string;
+  priceSource: "ERPNEXT_ITEM_PRICE";
+  quantityDecimal: string;
+  unitAmountMinor: number;
+  lineAmountMinor: number;
+}
+
+export interface BillingPayment {
+  paymentId: string;
+  method: "CASH" | "EXTERNAL_CONFIRMED";
+  amountMinor: number;
+  receivedAt: string;
+  externalChannel?: string;
+  externalReference?: string;
+}
+
+export interface BillingCharge {
+  id: string;
+  status: "DRAFT" | "POSTED" | "VOIDED";
+  settlementStatus: "DRAFT_UNPOSTED" | "UNPAID" | "PARTIALLY_PAID" | "PAID";
+  currency: string;
+  chargeTotalMinor: number;
+  postedChargeTotalMinor: number;
+  paidTotalMinor: number;
+  outstandingMinor: number;
+  businessDate: string;
+  lines: BillingChargeLine[];
+  payments: BillingPayment[];
 }
 
 export interface ClinicProfile {
@@ -383,6 +421,66 @@ export async function getBillableServiceItems(): Promise<
     data: { serviceItems: BillableServiceItem[] };
   }>("/v1/billing/service-items?active=true");
   return response.data.serviceItems;
+}
+
+export async function createBillingCharge(
+  input: {
+    businessDate: string;
+    currency: string;
+    lines: Array<{ serviceItemId: string; quantityDecimal: string }>;
+  },
+  idempotencyKey: string,
+): Promise<BillingCharge> {
+  const response = await apiRequest<{ data: { charge: BillingCharge } }>(
+    "/v1/billing/charges",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify(input),
+    },
+  );
+  return response.data.charge;
+}
+
+export async function postBillingCharge(
+  chargeId: string,
+  idempotencyKey: string,
+): Promise<BillingCharge> {
+  const response = await apiRequest<{ data: { charge: BillingCharge } }>(
+    `/v1/billing/charges/${encodeURIComponent(chargeId)}/post`,
+    {
+      method: "POST",
+      headers: { "Idempotency-Key": idempotencyKey },
+    },
+  );
+  return response.data.charge;
+}
+
+export async function recordBillingPayment(
+  chargeId: string,
+  input: {
+    method: "CASH" | "EXTERNAL_CONFIRMED";
+    amountMinor: number;
+    externalChannel?: string;
+    externalReference?: string;
+  },
+  idempotencyKey: string,
+): Promise<BillingCharge> {
+  const response = await apiRequest<{ data: { charge: BillingCharge } }>(
+    `/v1/billing/charges/${encodeURIComponent(chargeId)}/payments`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify(input),
+    },
+  );
+  return response.data.charge;
 }
 
 export async function getClinicProfile(): Promise<ClinicProfileReadResult> {

@@ -2,6 +2,7 @@ import type {
   BillingCharge,
   BillingChargeCreateInput,
   BillingChargeVoidInput,
+  BillingPaymentCreateInput,
   DailySummary,
   DailySummaryQuery,
   ServiceItemSearch,
@@ -31,6 +32,11 @@ export interface BillingProvider {
   postCharge(
     context: BillingOperationContext,
     chargeId: string,
+  ): Promise<BillingCharge>;
+  recordPayment(
+    context: BillingOperationContext,
+    chargeId: string,
+    input: BillingPaymentCreateInput,
   ): Promise<BillingCharge>;
   voidCharge(
     context: BillingOperationContext,

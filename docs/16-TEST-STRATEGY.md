@@ -63,6 +63,7 @@ contract validation (when applicable)
 - ACI-0126 发药核验状态机：仅 SIGNED 可核验；DRAFT/AI/DECLINED 拒绝；医生二次核验 `SELF_DISPENSE_VERIFIED`；护士 `NURSE_DISPENSE_VERIFIED` 且签方仍 403；单独管理员/AI 403；过期/隔离/召回/不足阻断；审计失败 503 不返回成功；幂等重放同一结果；核验本身 `stockMutated: false`。
 - ACI-0127 库存扣减与过账 seam：仅已核验处方可扣库；全额/部分扣减、退药、撤销剩余；同一幂等键不二次扣减；超时后查询 ERP；未知结果 `PENDING_RECONCILIATION`；FHIR 失败补偿 ERP；负库存/未核验/管理员/AI 拒绝；审计失败 503。内存 writer 与合成夹具不是真实 ERPNext/Medplum 集成验证。
 - ACI-0128 发药标签与说明书：未签署/AI 草稿/未核验/未扣库/零净发/待对账不得打印标签；过期/隔离/召回阻断；缺字段不编造；护士可打管理员/AI 不可打；说明书未许可则弃答且 `isPatientRecord: false`；审计失败 503 不返回 HTML/说明书。合成 ERP 快照与合成说明书包不是真实 ERP 或法定说明书集成验证。
+- ACI-0129 收费单据与付款：ERP Item Price 快照；调用方自报价拒绝；缺价/非精确最小货币单位 fail-closed；仅 POSTED 可付款；全额/部分/欠款；禁止超收；CASH/EXTERNAL_CONFIRMED；AI 403；审计失败 503；作废/日结不在范围。合成价目不是真实 ERP 集成验证。
 - WP-MVP-04A AI Draft：synthetic-only 请求门禁、DeepSeek JSON 契约、Provider unavailable/429/timeout、无效 JSON、禁止诊断/处方/治疗/剂量字段、AI Draft 生成零 Note Draft 写入、医生拒绝、修改后审核与显式应用；
 - WP-MVP-04A Atomic Apply：同一 transaction 的 Note Draft + Application Event + AI Audit 成功提交、Note Draft 保存失败 rollback、AI Audit 写入失败 rollback、已应用 Draft 的 `AI_DRAFT_ALREADY_APPLIED` 拒绝；
 - Medplum adapter：诊所 scope、手机号脱敏、幂等标签散列、跨诊所 Encounter 拒绝；

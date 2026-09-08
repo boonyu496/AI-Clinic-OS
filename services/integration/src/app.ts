@@ -7,6 +7,7 @@ import { AppError } from "./errors.js";
 import type { AiDraftRepository } from "./ports/ai-draft-repository.js";
 import type { AuthorizationService } from "./ports/authorization-service.js";
 import type { BillingProvider } from "./ports/billing-provider.js";
+import type { BillingAuditRepository } from "./ports/billing-audit-repository.js";
 import type { ClinicProfileReadPort } from "./ports/clinic-profile-read-port.js";
 import type { ClinicalGateway } from "./ports/clinical-gateway.js";
 import type { ClinicalRecordGateway } from "./ports/clinical-record-gateway.js";
@@ -94,6 +95,7 @@ export interface BuildAppOptions {
   licensedDrugLeafletProvider?: LicensedDrugLeafletProvider;
   inventoryBatchNow?: () => Date;
   billingProvider?: BillingProvider;
+  billingAuditRepository?: BillingAuditRepository;
   clinicProfileReadPort?: ClinicProfileReadPort;
   staffRosterViewReader?: StaffRosterViewReader;
   workspaceCapabilityScopeReader?: WorkspaceCapabilityScopeReader;
@@ -557,6 +559,9 @@ export function buildApp(options: BuildAppOptions = {}) {
   registerBillingRoutes(app, {
     ...(options.billingProvider
       ? { billingProvider: options.billingProvider }
+      : {}),
+    ...(options.billingAuditRepository
+      ? { billingAuditRepository: options.billingAuditRepository }
       : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }

@@ -33,6 +33,12 @@
 - FEFO 读预览按诊所本地日期排除已过期、隔离、召回、零可用量和基础单位不一致的批次，再按效期、库位、批号、批次 ID 稳定排序。该预览不执行库存预留或扣减。
 - 当前真实 ERP DocType 字段、单位换算行和 transport 均未验证；合成 fixture 不得写入生产。详细决定见 [ADR-014](./adr/ADR-014-ERP-BATCH-FEFO-AND-ITEM-SCOPED-UNIT-CONVERSION.md)。
 
+## ACI-0129 价目快照与收费
+
+- 收费行单价只允许来自 ERPNext/Marley Item Price 快照；Integration 不得维护第二套价目，调用方不得自报单价。
+- 金额使用整数最小货币单位，数量使用十进制字符串；无法精确表示时 `PRICE_SOURCE_NOT_ESTABLISHED` 或 `BILLING_LINE_AMOUNT_NOT_EXACT`，禁止自动舍入。
+- 合成价目行仅用于 development/test，不得伪称为诊所真实收费标准。详见 [ADR-018](./adr/ADR-018-BILLING-CHARGE-PAYMENT-AND-ITEM-PRICE.md)。
+
 ## Patient 镜像
 
 ERP 侧仅保存完成结算所需的最小 Customer/Patient 镜像和 Medplum Patient ID。临床病史、过敏、主诉和诊断正文不复制到 ERP。

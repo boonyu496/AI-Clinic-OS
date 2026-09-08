@@ -3,6 +3,9 @@ import { z } from "zod";
 import {
   billingChargeCreateSchema,
   billingChargeVoidSchema,
+  billingCopy,
+  billingPaymentCreateSchema,
+  BillingRuleError,
   dailySummaryQuerySchema,
   serviceItemSearchSchema,
 } from "../domain/billing.js";
@@ -19,6 +22,10 @@ import {
 import { AppError } from "../errors.js";
 import type { AuthorizationService } from "../ports/authorization-service.js";
 import type {
+  BillingAuditAction,
+  BillingAuditRepository,
+} from "../ports/billing-audit-repository.js";
+import type {
   BillingOperationContext,
   BillingProvider,
 } from "../ports/billing-provider.js";
@@ -28,6 +35,7 @@ export interface BillingRouteOptions {
   billingProvider?: BillingProvider;
   principalResolver?: PrincipalResolver;
   authorizationService?: AuthorizationService;
+  billingAuditRepository?: BillingAuditRepository;
 }
 
 const billingChargeIdSchema = z
@@ -57,6 +65,20 @@ function requireConfigured<T>(
   return value;
 }
 
+function actorRoleOf(
+  principal: AuthenticatedPrincipal,
+  context: ResourceScope,
+): string {
+  return (
+    principal.roleAssignments.find(
+      (item) =>
+        item.active &&
+        item.tenantId === context.tenantId &&
+        item.clinicId === context.clinicId,
+    )?.role ?? "UNKNOWN"
+  );
+}
+
 function requireAllowed(
   authorizationService: AuthorizationService,
   principal: AuthenticatedPrincipal,
@@ -73,7 +95,9 @@ function requireAllowed(
     throw new AppError(
       403,
       "BILLING_ACCESS_FORBIDDEN",
-      "无权访问当前诊所的经营收费信息。",
+      actorRoleOf(principal, resourceScope) === "UNKNOWN"
+        ? billingCopy.aiCannotBill
+        : "无权访问当前诊所的经营收费信息。",
       false,
     );
   }
@@ -100,11 +124,38 @@ function writeContext(
   };
 }
 
-async function resolveAuthorizedProvider(
+function mapBillingError(error: unknown): never {
+  if (error instanceof BillingRuleError) {
+    throw new AppError(error.httpStatus, error.code, error.message, false);
+  }
+  throw error;
+}
+
+async function appendAuditOrThrow(
+  audit: BillingAuditRepository,
+  input: Parameters<BillingAuditRepository["append"]>[0],
+): Promise<void> {
+  try {
+    await audit.append(input);
+  } catch {
+    throw new AppError(
+      503,
+      "BILLING_AUDIT_FAILED",
+      "收费审计写入失败，经营动作未完成。",
+      true,
+    );
+  }
+}
+
+async function resolveAuthorized(
   request: FastifyRequest,
   options: BillingRouteOptions,
   action: AuthorizationAction,
-): Promise<{ context: ResourceScope; provider: BillingProvider }> {
+): Promise<{
+  context: ResourceScope;
+  provider: BillingProvider;
+  principal: AuthenticatedPrincipal;
+}> {
   const context = requestContext(request);
   const principalResolver = requireConfigured(
     options.principalResolver,
@@ -123,7 +174,56 @@ async function resolveAuthorizedProvider(
     "BILLING_PROVIDER_UNCONFIGURED",
     "经营收费来源尚未配置。",
   );
-  return { context, provider };
+  return { context, provider, principal };
+}
+
+function requireAudit(options: BillingRouteOptions): BillingAuditRepository {
+  return requireConfigured(
+    options.billingAuditRepository,
+    "BILLING_AUDIT_UNCONFIGURED",
+    "收费审计尚未配置，系统不会完成收费或付款。",
+  );
+}
+
+async function withAuditedWrite<T>(
+  options: BillingRouteOptions,
+  request: FastifyRequest,
+  principal: AuthenticatedPrincipal,
+  context: ResourceScope,
+  action: BillingAuditAction,
+  chargeId: string | undefined,
+  work: () => Promise<T>,
+): Promise<T> {
+  const audit = requireAudit(options);
+  const base = {
+    tenantId: context.tenantId,
+    clinicId: context.clinicId,
+    actorId: principal.id,
+    actorRole: actorRoleOf(principal, context),
+    correlationId: request.id,
+    action,
+    ...(chargeId ? { chargeId } : {}),
+    operationId: `billing:${action}:${request.id}`,
+  };
+  await appendAuditOrThrow(audit, { ...base, outcome: "ATTEMPTED" });
+  try {
+    const result = await work();
+    await appendAuditOrThrow(audit, { ...base, outcome: "SUCCEEDED" });
+    return result;
+  } catch (error) {
+    const failureCode =
+      error instanceof BillingRuleError
+        ? error.code
+        : error instanceof AppError
+          ? error.code
+          : "INTERNAL_ERROR";
+    try {
+      await audit.append({ ...base, outcome: "FAILED", failureCode });
+    } catch {
+      /* 失败审计本身不可用时仍返回原始业务错误或审计失败 */
+    }
+    mapBillingError(error);
+  }
 }
 
 export function registerBillingRoutes(
@@ -131,7 +231,7 @@ export function registerBillingRoutes(
   options: BillingRouteOptions,
 ): void {
   app.get("/v1/billing/service-items", async (request) => {
-    const { context, provider } = await resolveAuthorizedProvider(
+    const { context, provider } = await resolveAuthorized(
       request,
       options,
       authorizationActionIds.BILLING_SERVICE_ITEM_READ,
@@ -142,73 +242,125 @@ export function registerBillingRoutes(
   });
 
   app.post("/v1/billing/charges", async (request) => {
-    const { context, provider } = await resolveAuthorizedProvider(
+    const { context, provider, principal } = await resolveAuthorized(
       request,
       options,
       authorizationActionIds.BILLING_CHARGE_CREATE,
     );
     const input = billingChargeCreateSchema.parse(request.body);
-    const charge = await provider.createCharge(
-      writeContext(request, context),
-      input,
+    const charge = await withAuditedWrite(
+      options,
+      request,
+      principal,
+      context,
+      "BILLING_CHARGE_CREATE",
+      undefined,
+      () => provider.createCharge(writeContext(request, context), input),
     );
     return { data: { charge }, correlationId: request.id };
   });
 
   app.get("/v1/billing/charges/:chargeId", async (request) => {
-    const { context, provider } = await resolveAuthorizedProvider(
+    const { context, provider, principal } = await resolveAuthorized(
       request,
       options,
       authorizationActionIds.BILLING_CHARGE_READ,
     );
-    const charge = await provider.getCharge(context, billingChargeId(request));
-    if (!charge) {
-      throw new AppError(
-        404,
-        "BILLING_CHARGE_NOT_FOUND",
-        "当前诊所未找到该收费记录。",
-        false,
-      );
-    }
+    const chargeId = billingChargeId(request);
+    const charge = await withAuditedWrite(
+      options,
+      request,
+      principal,
+      context,
+      "BILLING_CHARGE_READ",
+      chargeId,
+      async () => {
+        const found = await provider.getCharge(context, chargeId);
+        if (!found) {
+          throw new AppError(
+            404,
+            "BILLING_CHARGE_NOT_FOUND",
+            "当前诊所未找到该收费记录。",
+            false,
+          );
+        }
+        return found;
+      },
+    );
     return { data: { charge }, correlationId: request.id };
   });
 
   app.post("/v1/billing/charges/:chargeId/post", async (request) => {
-    const { context, provider } = await resolveAuthorizedProvider(
+    const { context, provider, principal } = await resolveAuthorized(
       request,
       options,
       authorizationActionIds.BILLING_CHARGE_POST,
     );
-    const charge = await provider.postCharge(
-      writeContext(request, context),
-      billingChargeId(request),
+    const chargeId = billingChargeId(request);
+    const charge = await withAuditedWrite(
+      options,
+      request,
+      principal,
+      context,
+      "BILLING_CHARGE_POST",
+      chargeId,
+      () => provider.postCharge(writeContext(request, context), chargeId),
+    );
+    return { data: { charge }, correlationId: request.id };
+  });
+
+  app.post("/v1/billing/charges/:chargeId/payments", async (request) => {
+    const { context, provider, principal } = await resolveAuthorized(
+      request,
+      options,
+      authorizationActionIds.BILLING_PAYMENT_RECORD,
+    );
+    const chargeId = billingChargeId(request);
+    const input = billingPaymentCreateSchema.parse(request.body);
+    const charge = await withAuditedWrite(
+      options,
+      request,
+      principal,
+      context,
+      "BILLING_PAYMENT_RECORD",
+      chargeId,
+      () =>
+        provider.recordPayment(writeContext(request, context), chargeId, input),
     );
     return { data: { charge }, correlationId: request.id };
   });
 
   app.post("/v1/billing/charges/:chargeId/void", async (request) => {
-    const { context, provider } = await resolveAuthorizedProvider(
+    const { context, provider } = await resolveAuthorized(
       request,
       options,
       authorizationActionIds.BILLING_CHARGE_VOID,
     );
     const input = billingChargeVoidSchema.parse(request.body);
-    const charge = await provider.voidCharge(
-      writeContext(request, context),
-      billingChargeId(request),
-      input,
-    );
-    return { data: { charge }, correlationId: request.id };
+    try {
+      const charge = await provider.voidCharge(
+        writeContext(request, context),
+        billingChargeId(request),
+        input,
+      );
+      return { data: { charge }, correlationId: request.id };
+    } catch (error) {
+      mapBillingError(error);
+    }
   });
 
   app.get("/v1/billing/daily-summary", async (request) => {
-    const { context, provider } = await resolveAuthorizedProvider(
+    const { context, provider } = await resolveAuthorized(
       request,
       options,
       authorizationActionIds.BILLING_DAILY_SUMMARY_READ,
     );
     const query = dailySummaryQuerySchema.parse(request.query);
-    const dailySummary = await provider.getDailySummary(context, query);
-    return { data: { dailySummary }, correlationId: request.id };
+    try {
+      const dailySummary = await provider.getDailySummary(context, query);
+      return { data: { dailySummary }, correlationId: request.id };
+    } catch (error) {
+      mapBillingError(error);
+    }
   });
 }
