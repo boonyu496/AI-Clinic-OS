@@ -128,3 +128,9 @@
 - 所有者于 2026-08-23 验收 ACI-0107b（0f904cd）与 ACI-0107c（965f2b8），并确认 IAM-01 关闭登记：`.agents/work-items/approvals/IAM-01-closure-owner-confirmation.json`；ACI-0107 收口验证报告：`.agents/work-items/validation-reports/ACI-0107-closure-validation.json`。
 - 遗留边界：production_verified 受保护流量仍因持久身份域仓储缺失整体 fail-closed；认证失败事件审计划入 ACI-0108 范围。
 - ACI-0108 解除阻塞，进入可领取状态；其人类门禁为 MFA 策略确认，实施前须获所有者确认。
+
+## 13. 当前基线身份能力纠偏（2026-09-08）
+
+- 历史 ACI-0108 的关闭提交 `2220951` 不在当前权威交付基线 `482a75a` 的祖先链；不得继续把旧关闭记录当作当前可运行登录能力。
+- `ACI-0143`：基于 `482a75a` 选择性重整 ACI-0108 的持久身份域、邀请、会话撤销、MFA 与审计事务；新迁移使用 `0019/0020`，并补齐 Doctor Web OIDC Authorization Code + PKCE 登录/callback/退出和 bearer 注入。
+- 状态：`IN_PROGRESS`；实施者 `codex@host`，最终独立验证必须由非 `codex@host` 主体执行。未授权真实 IdP、真实数据、merge、push 或 deploy。
