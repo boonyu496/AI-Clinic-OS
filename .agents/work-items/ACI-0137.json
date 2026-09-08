@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0137",
   "title": "ACI-0137 纸质连续性流程与限量真实试点监控看板",
   "construction_phase": "RELEASE_PREP",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -60,11 +60,15 @@
     "uri": "repo://.agents/work-items/task-requests/ACI-0137.json",
     "integrity_sha256": "ba1367cc528742d991518dd30e9b27eea4bef2c5b3af8b9d712773aa54896fc7"
   },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0137.json",
+    "integrity_sha256": "d0f4e1061f5d2c3c45c86a455eed99a9f708cfbda380fecd2675a0172f260ac5"
+  },
   "implementation_approval_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0137-owner-execution-authorization.json",
     "integrity_sha256": "84a97db51de64c1cc6bceb1eeaa3fa13d61d18d47b50e333c9cbfb73af1b6f37"
   },
   "dependencies": ["ACI-0136"],
-  "notes": "隔离工作树 C:/Temp/aci0137-pilot-continuity；分支 cursor/aci-0137-paper-continuity-pilot-monitor；基线 delivery/dlv00-clean-baseline@857408d。未 merge、未 push、未部署。",
+  "notes": "隔离候选 exact commit aa8b659515954aa2dd489a2985d2fe0c5302b2bf（tree 4173aea248d4eb3d636efc59c3b61e2fe9af321b）。自测 PASS。待非实施者独立复核。未 merge、未 push、未部署。",
   "integrity_sha256": "a0137e0100000000000000000000000000000000000000000000000000000004"
 }

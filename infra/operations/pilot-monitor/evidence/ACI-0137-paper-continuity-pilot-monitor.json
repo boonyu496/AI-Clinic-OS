@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "evidenceGrade": "TESTED",
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "correlationId": "d2c8f091-af89-4113-930e-03f8babc3faf",
+  "paperForms": 5,
+  "monitorSignals": 15,
+  "section131BlockedCount": 5,
+  "notClaimed": [
+    "CONTROLLED_PILOT_READY",
+    "INTEGRATION-VERIFIED",
+    "E2E-VERIFIED",
+    "PRODUCTION-READY"
+  ],
+  "writtenAt": "2026-09-08T11:24:08.778Z"
+}

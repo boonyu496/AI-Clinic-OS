@@ -1,0 +1,179 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "c8d14e3a-7b21-4f90-a365-1e9d0c7b8462",
+  "work_item_id": "ACI-0137",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": ["orchestrator", "verification-release"],
+  "correlation_id": "f6b04d81-5c49-4e66-a027-8d4b1f0e6239",
+  "causation_id": "e2a91c70-4b38-4d55-8f16-7c3a0e9d5128",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0137-owner-execution-authorization.json",
+        "integrity_sha256": "84a97db51de64c1cc6bceb1eeaa3fa13d61d18d47b50e333c9cbfb73af1b6f37",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者下达「授权继续实施 ACI-0137」；只授权 development/test 流程文档与监控配置，不授权试点启动签字或真实患者试点。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0137a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec013701"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0137-owner-execution-authorization.json",
+      "integrity_sha256": "84a97db51de64c1cc6bceb1eeaa3fa13d61d18d47b50e333c9cbfb73af1b6f37",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0137.json",
+      "integrity_sha256": "ba1367cc528742d991518dd30e9b27eea4bef2c5b3af8b9d712773aa54896fc7",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0137-self-validation.md",
+      "integrity_sha256": "42f0465c5f84a09350e10fc00408da3c5dedf6319482ca59ace2a9e8ee833460",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://infra/operations/pilot-monitor/evidence/ACI-0137-paper-continuity-pilot-monitor.json",
+      "integrity_sha256": "23172f77d2ebcd1817a02b047719f8a2119e938dcacf625b4308d5c764c64fe9",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0137-PILOT-START-SIGNOFF",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "paper_form_ids",
+          "monitor_signal_ids",
+          "pilot_start_forbidden_without_section_13_1",
+          "no_real_identity_on_board",
+          "paper_auto_post_forbidden",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "candidate": {
+    "branch": "cursor/aci-0137-paper-continuity-pilot-monitor",
+    "base_commit": "857408d645d7e8e9bd93f812212c92ba173d5b44",
+    "commit": "aa8b659515954aa2dd489a2985d2fe0c5302b2bf",
+    "tree": "4173aea248d4eb3d636efc59c3b61e2fe9af321b",
+    "worktree": "C:/Temp/aci0137-pilot-continuity"
+  },
+  "summary": "ACI-0137 在干净隔离基线实现了纸质连续性流程与限量真实试点监控看板配置。自测通过：5 张纸质单据、15 个监控信号、缺少第 13.1 节或 D-07 时 PILOT_START_FORBIDDEN、真实身份入看板失败关闭、纸质自动过账失败关闭、恢复后只读对账。候选待非实施者独立复核，不是真实试点启动或生产就绪。",
+  "artifacts": [
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0137.json",
+      "integrity_sha256": "ba1367cc528742d991518dd30e9b27eea4bef2c5b3af8b9d712773aa54896fc7",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0137-self-validation.md",
+      "integrity_sha256": "42f0465c5f84a09350e10fc00408da3c5dedf6319482ca59ace2a9e8ee833460",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "git://cursor/aci-0137-paper-continuity-pilot-monitor@aa8b659515954aa2dd489a2985d2fe0c5302b2bf/docs/adr/ADR-026-PAPER-CONTINUITY-AND-PILOT-MONITOR.md",
+      "integrity_sha256": "c920fde436339941b31013f5cba2e36dbf0c8672fcfba90618c713f6039d11ce",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "git://cursor/aci-0137-paper-continuity-pilot-monitor@aa8b659515954aa2dd489a2985d2fe0c5302b2bf/infra/operations/pilot-monitor/run-pilot-monitor.mjs",
+      "integrity_sha256": "59ac935d3b4d85334134ff0102be1e7a90cf65eeb6a2885635232268dd19de5d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://infra/operations/pilot-monitor/evidence/ACI-0137-paper-continuity-pilot-monitor.json",
+      "integrity_sha256": "23172f77d2ebcd1817a02b047719f8a2119e938dcacf625b4308d5c764c64fe9",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ADR-026 纸质连续性流程与限量试点监控看板",
+    "docs/18-PAPER-CONTINUITY.md 与 docs/19-PILOT-MONITOR.md",
+    "pnpm test:pilot-monitor self-test gate"
+  ],
+  "validation_summary": {
+    "pilot_monitor_self_test": "PASS",
+    "full_tests": "Integration 558 PASS / 2 skipped; Doctor Web 26 PASS",
+    "typecheck": "PASS",
+    "eslint": "PASS",
+    "touched_file_prettier": "PASS",
+    "build": "PASS"
+  },
+  "risk_and_fallback": "任何真实试点启动、真实身份入看板或纸质自动过账均 STOP_NO_WRITE。实施者未自我验收；未 merge、未 push、未部署。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "由非 cursor@host 独立复核 exact candidate aa8b659515954aa2dd489a2985d2fe0c5302b2bf",
+      "独立重跑 pnpm test:pilot-monitor",
+      "确认纸质单据 ID、监控信号、禁止启动试点、禁止真实身份、禁止纸质自动过账",
+      "最后由项目所有者决定是否签署人类门禁「试点启动签字」；本候选本身不等于该签字"
+    ],
+    "blocked_by": [
+      "GATE-ACI0137-INDEPENDENT-REVIEW",
+      "GATE-ACI0137-PILOT-START-SIGNOFF"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0137-owner-execution-authorization.json",
+        "integrity_sha256": "84a97db51de64c1cc6bceb1eeaa3fa13d61d18d47b50e333c9cbfb73af1b6f37",
+        "classification": "NO_PATIENT_DATA"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/cursor@host",
+      "integrity_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/antigravity@host",
+      "integrity_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/project_owner@ai-clinic-os",
+      "integrity_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED",
+    "attestation": "实施者 cursor@host 已完成纸质连续性与试点监控自测并只生成自验证证据；独立 ValidationReport 尚未完成，实施者未自我验收。"
+  },
+  "integrity_sha256": "a0137e0100000000000000000000000000000000000000000000000000000005"
+}

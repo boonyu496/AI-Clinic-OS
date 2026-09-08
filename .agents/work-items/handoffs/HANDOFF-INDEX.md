@@ -1,4 +1,4 @@
-| ACI-0137 | READY_FOR_IMPLEMENTATION | `cursor@host` 按项目所有者授权在隔离工作树实施纸质连续性与试点监控配置；基线 `857408d`。未启动真实试点。未 merge/push/deploy。 |
+| ACI-0137 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成纸质连续性流程与试点监控看板候选 exact commit `aa8b659`（tree `4173aea`）；待非实施者独立复核。未启动真实试点。未 merge/push/deploy。 |
 | ACI-0136 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成合成 P0 彩排与培训材料候选 exact commit `c55cab4`（tree `fc8439a`）；待非实施者独立复核。未 merge/push/deploy。 |
 | ACI-0135 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成 MIG-01 最小迁移/对账/回滚候选 exact commit `cb37abc`（tree `53d8eca`）；待非实施者独立复核。未改写 0001-0018。未 merge/push/deploy。 |
 | ACI-0124 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成正式门诊处方打印与固定临床安全回归套件候选 exact commit `8c988eb`（tree `a58b7b8`）；待 `antigravity@host` 独立复核。未签署/AI 草稿不能打印成正式处方。未 merge/push/deploy。 |
