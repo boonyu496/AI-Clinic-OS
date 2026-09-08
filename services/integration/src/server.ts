@@ -8,6 +8,7 @@ import { FixedDevelopmentPrincipalResolver } from "./adapters/construction/fixed
 import { ImplicitWorkspaceCapabilityScopeReader } from "./adapters/construction/implicit-workspace-capability-scope-reader.js";
 import { InMemoryPatientConfirmationGate } from "./adapters/construction/in-memory-patient-confirmation-gate.js";
 import { UnconfiguredBillingProvider } from "./adapters/construction/unconfigured-billing-provider.js";
+import { UnconfiguredTodayTaskBoardProvider } from "./adapters/construction/unconfigured-today-task-board-provider.js";
 import { UnconfiguredClinicProfileReadPort } from "./adapters/construction/unconfigured-clinic-profile-read-port.js";
 import { buildApp } from "./app.js";
 import { parseEnvironment } from "./config.js";
@@ -136,6 +137,7 @@ const aiDraftDependencies =
     : undefined;
 
 const billingProvider = new UnconfiguredBillingProvider();
+const todayTaskBoardProvider = new UnconfiguredTodayTaskBoardProvider();
 
 // Persistent identity domain repository lands with the identity store work
 // item; until then production_verified stays fail-closed at the selection
@@ -182,6 +184,7 @@ const app = buildApp({
     runtimeSelection.protectedTrafficReady &&
     Boolean(workspaceAccessAuditRepository),
   billingProvider,
+  todayTaskBoardProvider,
   clinicProfileReadPort: new UnconfiguredClinicProfileReadPort(),
   workspaceCapabilityScopeReader: new ImplicitWorkspaceCapabilityScopeReader(),
   ...(principalResolver ? { principalResolver } : {}),

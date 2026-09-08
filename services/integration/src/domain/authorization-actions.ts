@@ -54,6 +54,7 @@ export const authorizationActionIds = {
   BILLING_CHARGE_VOID: "BILLING_CHARGE_VOID",
   BILLING_REFUND_RECORD: "BILLING_REFUND_RECORD",
   BILLING_DAILY_SUMMARY_READ: "BILLING_DAILY_SUMMARY_READ",
+  TODAY_BOARD_READ: "TODAY_BOARD_READ",
   CLINIC_PROFILE_READ: "CLINIC_PROFILE_READ",
   CLINIC_STAFF_ROSTER_READ: "CLINIC_STAFF_ROSTER_READ",
   CLINIC_WORKSPACE_CAPABILITY_SCOPE_READ:
@@ -74,6 +75,7 @@ export const authorizationActionCatalog: Record<
       | "DRUG_CATALOG"
       | "INVENTORY_STATUS"
       | "BILLING"
+      | "TODAY_TASK_BOARD"
       | "CLINIC_PROFILE"
       | "CLINIC_STAFF_ROSTER"
       | "CLINIC_WORKSPACE_CAPABILITY_SCOPE"
@@ -297,6 +299,11 @@ export const authorizationActionCatalog: Record<
   [authorizationActionIds.BILLING_DAILY_SUMMARY_READ]: {
     resourceKind: "BILLING",
     allowedRoles: ["DOCTOR", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.TODAY_BOARD_READ]: {
+    resourceKind: "TODAY_TASK_BOARD",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
     requiredQualification: null,
   },
   [authorizationActionIds.CLINIC_PROFILE_READ]: {

@@ -15,6 +15,27 @@ function jsonResponse(body: unknown, ok = true): Response {
   } as Response;
 }
 
+function ignoreTodayBoard(
+  mock: (url: string, init?: RequestInit) => ReturnType<typeof fetch>,
+) {
+  return (url: string, init?: RequestInit) => {
+    if (String(url).includes("/v1/ops/today-board")) {
+      return Promise.resolve(
+        jsonResponse(
+          {
+            error: {
+              code: "TODAY_BOARD_UNCONFIGURED",
+              message: "今日任务板尚未配置。",
+            },
+          },
+          false,
+        ),
+      );
+    }
+    return mock(url, init);
+  };
+}
+
 function emptyClinicalHistory(
   encounterId = "encounter-current",
   patientId = "patient-7",
@@ -59,11 +80,13 @@ describe("Doctor Web patient slice", () => {
   it("shows readiness only after the clinical platform probe succeeds", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn().mockResolvedValue(
-        jsonResponse({
-          status: "ok",
-          checks: { clinicalPlatform: "ok" },
-        }),
+      ignoreTodayBoard(
+        vi.fn().mockResolvedValue(
+          jsonResponse({
+            status: "ok",
+            checks: { clinicalPlatform: "ok" },
+          }),
+        ),
       ),
     );
 
@@ -78,13 +101,15 @@ describe("Doctor Web patient slice", () => {
   it("keeps Quick Visit closed to data entry when Medplum is unconfigured", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn().mockResolvedValue(
-        jsonResponse(
-          {
-            status: "not_ready",
-            checks: { clinicalPlatform: "unconfigured" },
-          },
-          false,
+      ignoreTodayBoard(
+        vi.fn().mockResolvedValue(
+          jsonResponse(
+            {
+              status: "not_ready",
+              checks: { clinicalPlatform: "unconfigured" },
+            },
+            false,
+          ),
         ),
       ),
     );
@@ -179,7 +204,7 @@ describe("Doctor Web patient slice", () => {
       .mockResolvedValueOnce(
         jsonResponse({ data: { prescription: null, uiCopy: {} } }),
       );
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
@@ -293,7 +318,7 @@ describe("Doctor Web patient slice", () => {
       .mockResolvedValueOnce(
         jsonResponse({ data: { prescription: null, uiCopy: {} } }),
       );
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
@@ -352,7 +377,7 @@ describe("Doctor Web patient slice", () => {
         },
       ],
     });
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     render(
       <DoctorWorkspacePanel
@@ -408,7 +433,7 @@ describe("Doctor Web patient slice", () => {
       clinicId: "clinic-a",
       history: [],
     });
-    vi.stubGlobal("fetch", noHistoryFetch);
+    vi.stubGlobal("fetch", ignoreTodayBoard(noHistoryFetch));
     const { rerender } = render(
       <DoctorWorkspacePanel
         encounter={{
@@ -491,7 +516,7 @@ describe("Doctor Web patient slice", () => {
       }
       return Promise.resolve(jsonResponse({ data: { note: null } }));
     });
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
     const { rerender } = render(
       <DoctorWorkspacePanel
         key="encounter-first"
@@ -650,7 +675,7 @@ describe("Doctor Web patient slice", () => {
           },
         }),
       );
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
@@ -769,7 +794,7 @@ describe("Doctor Web patient slice", () => {
       }
       return Promise.resolve(jsonResponse({ data: { note: null } }));
     });
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     render(
       <DoctorWorkspacePanel
@@ -914,7 +939,7 @@ describe("Doctor Web patient slice", () => {
       }
       return Promise.resolve(jsonResponse({ data: { note: null } }));
     });
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     const encounter = {
       id: "encounter-current",
@@ -1047,7 +1072,7 @@ describe("Doctor Web patient slice", () => {
       }
       return Promise.resolve(jsonResponse({ data: { note: null } }));
     });
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
     expect(await screen.findByRole("alert")).toHaveTextContent(
@@ -1119,7 +1144,7 @@ describe("Drug Catalog page", () => {
           },
         }),
       );
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
@@ -1191,7 +1216,7 @@ describe("Drug Catalog page", () => {
           false,
         ),
       );
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
@@ -1222,7 +1247,7 @@ describe("Billing Contract Shell page", () => {
           false,
         ),
       );
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
@@ -1348,7 +1373,7 @@ describe("Billing Contract Shell page", () => {
       }
       return jsonResponse({ error: { code: "NOT_FOUND" } }, false);
     });
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
@@ -1437,7 +1462,7 @@ describe("Clinic Admin read-only page", () => {
           },
         }),
       );
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
@@ -1509,7 +1534,7 @@ describe("Clinic Admin read-only page", () => {
           },
         }),
       );
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
@@ -1531,5 +1556,137 @@ describe("Clinic Admin read-only page", () => {
         name: /编辑诊所|保存资料|新增人员|邀请用户|角色管理|修改资格|保存范围/,
       }),
     ).not.toBeInTheDocument();
+  });
+});
+
+describe("Today task board", () => {
+  it("shows unconfigured empty copy until a projection source is available", async () => {
+    vi.stubGlobal(
+      "fetch",
+      ignoreTodayBoard(
+        vi.fn().mockResolvedValue(
+          jsonResponse({
+            status: "ok",
+            checks: { clinicalPlatform: "ok" },
+          }),
+        ),
+      ),
+    );
+
+    render(<App />);
+    expect(await screen.findByText("待签病历")).toBeInTheDocument();
+    expect(screen.getAllByText("来源未配置").length).toBeGreaterThan(0);
+    expect(
+      await screen.findByText("暂无可安全聚合的待处理事项"),
+    ).toBeInTheDocument();
+  });
+
+  it("renders aggregated open work without clinical or financial bodies", async () => {
+    const fetchMock = vi.fn((url: string) => {
+      if (url.includes("/api/health/ready")) {
+        return Promise.resolve(
+          jsonResponse({
+            status: "ok",
+            checks: { clinicalPlatform: "ok" },
+          }),
+        );
+      }
+      if (url.includes("/v1/ops/today-board")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              board: {
+                contractVersion: "aci0131-today-board-v1",
+                clinicTimezone: "Asia/Shanghai",
+                sourceOfTruth: "PROJECTION_NOT_SYSTEM_OF_RECORD",
+                businessDate: "2026-09-08",
+                counts: {
+                  waitingIntake: 1,
+                  noteUnsigned: 1,
+                  rxUnsigned: 0,
+                  chargePending: 1,
+                  dispensePending: 1,
+                  exceptions: 1,
+                },
+                buckets: {
+                  waitingIntake: [
+                    {
+                      id: "t-in",
+                      kind: "WAITING_INTAKE",
+                      sourceKind: "ENCOUNTER",
+                      sourceId: "enc-open",
+                      encounterId: "enc-open",
+                      patientId: "pat-1",
+                      openedAt: "2026-09-08T01:00:00.000Z",
+                    },
+                  ],
+                  noteUnsigned: [
+                    {
+                      id: "t-note",
+                      kind: "NOTE_UNSIGNED",
+                      sourceKind: "NOTE",
+                      sourceId: "note-1",
+                      encounterId: "enc-1",
+                      patientId: "pat-1",
+                      openedAt: "2026-09-08T01:01:00.000Z",
+                    },
+                  ],
+                  rxUnsigned: [],
+                  chargePending: [
+                    {
+                      id: "t-ch",
+                      kind: "CHARGE_PENDING",
+                      sourceKind: "CHARGE",
+                      sourceId: "chg-1",
+                      encounterId: "enc-1",
+                      patientId: "pat-1",
+                      openedAt: "2026-09-08T01:02:00.000Z",
+                    },
+                  ],
+                  dispensePending: [
+                    {
+                      id: "t-d",
+                      kind: "DISPENSE_PENDING",
+                      sourceKind: "DISPENSE",
+                      sourceId: "disp-1",
+                      encounterId: "enc-1",
+                      patientId: "pat-1",
+                      openedAt: "2026-09-08T01:03:00.000Z",
+                    },
+                  ],
+                  exceptions: [
+                    {
+                      id: "t-ex",
+                      kind: "EXCEPTION",
+                      exceptionCode: "PRINT_FAILED",
+                      sourceKind: "PRINT",
+                      sourceId: "print-1",
+                      encounterId: "enc-1",
+                      patientId: "pat-1",
+                      openedAt: "2026-09-08T01:04:00.000Z",
+                    },
+                  ],
+                },
+              },
+            },
+          }),
+        );
+      }
+      return Promise.resolve(jsonResponse({ data: {} }));
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<App />);
+    expect(await screen.findAllByText("1 项")).toHaveLength(5);
+    expect(
+      await screen.findByText("打印失败 · 接诊 enc-1"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "今日任务板是工作视图，不是病历、收费或库存的权威记录。",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("主诉发热")).not.toBeInTheDocument();
+    expect(screen.queryByText("¥30.00")).not.toBeInTheDocument();
   });
 });

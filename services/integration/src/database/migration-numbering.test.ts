@@ -30,5 +30,6 @@ describe("integration migration numbering", () => {
     expect(names.filter((name) => name.includes("prescription_draft"))).toEqual(
       ["0016_create_prescription_draft.sql"],
     );
+    expect(names).toContain("0017_create_ops_today_task_projection.sql");
   });
 });

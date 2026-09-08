@@ -61,6 +61,7 @@ SOLO 模式允许 DOCTOR 完成全部 P0 日常操作；这不意味着医生确
 - `DISPENSE_LEAFLET_READ`：同范围 `DOCTOR` 或 `NURSE` 可查看许可说明书摘要；单独管理员与 AI 默认拒绝。说明书不是患者病历。
 - `BILLING_SERVICE_ITEM_READ` / `BILLING_CHARGE_CREATE` / `BILLING_CHARGE_READ` / `BILLING_CHARGE_POST` / `BILLING_PAYMENT_RECORD` / `BILLING_REFUND_RECORD`：同范围 `DOCTOR`、`NURSE` 或 `CLINIC_ADMIN` 可读取价目、创建收费单、过账、登记现金或外部已确认付款，以及在净已收范围内退款。AI 默认拒绝。护士可收款和退款，仍不得签方，也不得作废收费单或读取日结。
 - `BILLING_CHARGE_VOID` / `BILLING_DAILY_SUMMARY_READ`：同范围 `DOCTOR` 或 `CLINIC_ADMIN` 可对草稿或净已收为零的过账单作废，并读取日结聚合。护士与 AI 默认拒绝。日结差异只显示，不得作为改账授权。
+- `TODAY_BOARD_READ`：同范围 `DOCTOR`、`NURSE` 或 `CLINIC_ADMIN` 可读取今日任务板工作视图。AI 默认拒绝。读取授权不得把投影提升为病历、收费或库存事实；护士仍不得签方。
 - 前端隐藏「签署正式处方」不能替代服务端拒绝。Feature flag 不得关闭签方资格或 Safety Engine 阻断。
 
 ## ACI-0117 问诊录音权限

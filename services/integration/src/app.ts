@@ -8,6 +8,8 @@ import type { AiDraftRepository } from "./ports/ai-draft-repository.js";
 import type { AuthorizationService } from "./ports/authorization-service.js";
 import type { BillingProvider } from "./ports/billing-provider.js";
 import type { BillingAuditRepository } from "./ports/billing-audit-repository.js";
+import type { TodayTaskBoardAuditRepository } from "./ports/today-task-board-audit-repository.js";
+import type { TodayTaskBoardProvider } from "./ports/today-task-board-provider.js";
 import type { ClinicProfileReadPort } from "./ports/clinic-profile-read-port.js";
 import type { ClinicalGateway } from "./ports/clinical-gateway.js";
 import type { ClinicalRecordGateway } from "./ports/clinical-record-gateway.js";
@@ -40,6 +42,7 @@ import type { WorkspaceAccessAuditRepository } from "./ports/workspace-access-au
 import type { WorkspaceCapabilityScopeReader } from "./ports/workspace-capability-scope-reader.js";
 import { registerAiDraftRoutes } from "./routes/ai-drafts.js";
 import { registerBillingRoutes } from "./routes/billing.js";
+import { registerTodayBoardRoutes } from "./routes/today-board.js";
 import { registerClinicAdminRoutes } from "./routes/clinic-admin.js";
 import { registerClinicalNoteRoutes } from "./routes/clinical-notes.js";
 import { registerClinicalRecordRoutes } from "./routes/clinical-records.js";
@@ -96,6 +99,8 @@ export interface BuildAppOptions {
   inventoryBatchNow?: () => Date;
   billingProvider?: BillingProvider;
   billingAuditRepository?: BillingAuditRepository;
+  todayTaskBoardProvider?: TodayTaskBoardProvider;
+  todayTaskBoardAuditRepository?: TodayTaskBoardAuditRepository;
   clinicProfileReadPort?: ClinicProfileReadPort;
   staffRosterViewReader?: StaffRosterViewReader;
   workspaceCapabilityScopeReader?: WorkspaceCapabilityScopeReader;
@@ -562,6 +567,20 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     ...(options.billingAuditRepository
       ? { billingAuditRepository: options.billingAuditRepository }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    authorizationService,
+  });
+  registerTodayBoardRoutes(app, {
+    ...(options.todayTaskBoardProvider
+      ? { todayTaskBoardProvider: options.todayTaskBoardProvider }
+      : {}),
+    ...(options.todayTaskBoardAuditRepository
+      ? {
+          todayTaskBoardAuditRepository: options.todayTaskBoardAuditRepository,
+        }
       : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }

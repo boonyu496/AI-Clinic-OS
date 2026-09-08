@@ -32,6 +32,7 @@
 | [ADR-018](./ADR-018-BILLING-CHARGE-PAYMENT-AND-ITEM-PRICE.md)                | Billing Charge / Payment / Item Price     | `AGENTS.md`、ADR-004、OPS-01、ACI-0129                                         | `Accepted — ACI-0129 development/test scope only`  | 项目所有者（已领取执行并绑定价目来源）；候选仍需其他 AI 独立复审 |
 
 | [ADR-019](./ADR-019-VOID-REFUND-REVERSAL-AND-DAILY-CLOSE.md) | Void / Refund / Reversal / Daily Close | `AGENTS.md`、ADR-004、ADR-018、交付计划 §7.4、ACI-0130 | `Accepted — ACI-0130 development/test scope only` | 项目所有者（已领取执行并绑定日结口径）；候选仍需其他 AI 独立复审 |
+| [ADR-020](./ADR-020-TODAY-TASK-BOARD-PROJECTION.md) | Today Task Board Projection | `AGENTS.md`、交付计划 §7.4、ACI-0131 | `Accepted — ACI-0131 development/test scope only` | 项目所有者（已领取继续执行）；候选仍需其他 AI 独立复审 |
 
 ## Acceptance Protocol
 

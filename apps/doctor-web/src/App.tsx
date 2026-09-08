@@ -2,6 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import { ClinicalScribePanel } from "./AppClinicalScribePanel";
 import { BillingPanel } from "./AppBillingPanel";
+import {
+  TodayBoardMetrics,
+  TodayBoardQueue,
+  useTodayTaskBoard,
+} from "./AppTodayBoardPanel";
 import { PrescriptionPanel } from "./AppPrescriptionPanel";
 import {
   applyAiDraftToNoteDraft,
@@ -56,12 +61,6 @@ const navigation = [
   "收支",
   "诊所管理",
   "知识库",
-] as const;
-
-const metrics = [
-  { label: "今日患者", value: "0 人" },
-  { label: "经营收费", value: "来源未配置" },
-  { label: "经营数据", value: "暂不显示金额" },
 ] as const;
 
 function useClinicalReadiness(): ClinicalReadiness {
@@ -1942,6 +1941,7 @@ export function App() {
     patient: PatientCandidate;
     encounter: EncounterSummary;
   }>();
+  const todayBoard = useTodayTaskBoard(activeNavigation === "首页");
 
   return (
     <div className="app-shell">
@@ -2000,14 +2000,7 @@ export function App() {
               </span>
             </section>
 
-            <section aria-label="今日概览" className="metric-grid">
-              {metrics.map((metric) => (
-                <article className="metric-card" key={metric.label}>
-                  <span>{metric.label}</span>
-                  <strong>{metric.value}</strong>
-                </article>
-              ))}
-            </section>
+            <TodayBoardMetrics state={todayBoard} />
           </>
         )}
 
@@ -2029,15 +2022,7 @@ export function App() {
               </div>
             </Card>
 
-            <Card title="需要处理">
-              <div className="empty-state empty-state--compact">
-                <span aria-hidden="true" className="empty-check">
-                  ·
-                </span>
-                <strong>暂无可安全聚合的待处理事项</strong>
-                <p>库存、收费和随访将在各自权威数据源接入后显示。</p>
-              </div>
-            </Card>
+            <TodayBoardQueue state={todayBoard} />
           </section>
         ) : (
           <DoctorWorkspacePanel

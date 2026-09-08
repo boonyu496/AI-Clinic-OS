@@ -314,6 +314,51 @@ export interface BillingDailySummary {
   }>;
 }
 
+export type TodayTaskKind =
+  | "WAITING_INTAKE"
+  | "NOTE_UNSIGNED"
+  | "RX_UNSIGNED"
+  | "CHARGE_PENDING"
+  | "DISPENSE_PENDING"
+  | "EXCEPTION";
+
+export type TodayTaskExceptionCode =
+  "PRINT_FAILED" | "INVENTORY_EXCEPTION" | "RECONCILIATION_FAILED";
+
+export interface TodayTaskBoardItem {
+  id: string;
+  kind: TodayTaskKind;
+  exceptionCode?: TodayTaskExceptionCode;
+  sourceKind: string;
+  sourceId: string;
+  encounterId: string;
+  patientId: string;
+  openedAt: string;
+}
+
+export interface TodayTaskBoard {
+  contractVersion: "aci0131-today-board-v1";
+  clinicTimezone: "Asia/Shanghai";
+  sourceOfTruth: "PROJECTION_NOT_SYSTEM_OF_RECORD";
+  businessDate: string;
+  counts: {
+    waitingIntake: number;
+    noteUnsigned: number;
+    rxUnsigned: number;
+    chargePending: number;
+    dispensePending: number;
+    exceptions: number;
+  };
+  buckets: {
+    waitingIntake: TodayTaskBoardItem[];
+    noteUnsigned: TodayTaskBoardItem[];
+    rxUnsigned: TodayTaskBoardItem[];
+    chargePending: TodayTaskBoardItem[];
+    dispensePending: TodayTaskBoardItem[];
+    exceptions: TodayTaskBoardItem[];
+  };
+}
+
 export interface ClinicProfile {
   displayName: string;
   shortName?: string;
@@ -567,6 +612,16 @@ export async function getBillingDailySummary(
     data: { dailySummary: BillingDailySummary };
   }>(`/v1/billing/daily-summary?date=${encodeURIComponent(date)}`);
   return response.data.dailySummary;
+}
+
+export async function getTodayTaskBoard(
+  date?: string,
+): Promise<TodayTaskBoard> {
+  const suffix = date ? `?date=${encodeURIComponent(date)}` : "";
+  const response = await apiRequest<{ data: { board: TodayTaskBoard } }>(
+    `/v1/ops/today-board${suffix}`,
+  );
+  return response.data.board;
 }
 
 export async function getClinicProfile(): Promise<ClinicProfileReadResult> {
