@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "workItemId": "ACI-0134",
+  "classification": "SYNTHETIC_NO_PATIENT_DATA",
+  "evidenceLevel": "LOCAL_WORKSTATION_RESPONSE",
+  "productionReady": false,
+  "observedAt": "2026-09-08T07:48:33.742Z",
+  "finding": "PROHIBITED_PORT_EXPOSED",
+  "sourceComposeProject": "ai-clinic-os-integration-lab",
+  "sourceWorktree": "C:/Temp/aci0139-lab/infra/docker",
+  "cause": "Pre-existing ACI-0139 containers used the older compose definition and restarted when Docker Desktop started.",
+  "observedBindings": [
+    "0.0.0.0:8103 and [::]:8103",
+    "0.0.0.0:55432 and [::]:55432",
+    "0.0.0.0:55433 and [::]:55433",
+    "0.0.0.0:56379 and [::]:56379"
+  ],
+  "response": {
+    "safeDefault": "STOP_NO_WRITE",
+    "action": "Stopped the four identified synthetic integration-lab containers without deleting containers, volumes, or data.",
+    "stoppedContainers": 4,
+    "deletedContainers": 0,
+    "deletedVolumes": 0
+  },
+  "verification": {
+    "scannedAt": "2026-09-08T07:49:24.009Z",
+    "scannedPorts": [
+      80, 443, 3001, 5432, 6379, 8103, 9000, 9001, 55432, 55433, 56379
+    ],
+    "openPorts": [],
+    "prohibitedOpenPorts": [],
+    "passed": true
+  },
+  "requiredBeforeRestart": "Recreate the ACI-0139 lab from the candidate compose definition that binds every host port to 127.0.0.1; do not restart the old containers in their current configuration.",
+  "limitations": [
+    "The scan and response cover this workstation only.",
+    "No cloud firewall, internet perimeter, production host, or production data was involved."
+  ]
+}

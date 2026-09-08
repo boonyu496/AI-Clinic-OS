@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "workItemId": "ACI-0134",
+  "classification": "SYNTHETIC_NO_PATIENT_DATA",
+  "evidenceLevel": "ISOLATED_RECOVERY_LAB",
+  "productionReady": false,
+  "candidateBeforeEvidence": "2520f2cf090dd480a6701d793f32d5d4c9eb1fe0",
+  "command": "node infra/operations/recovery-lab/run-recovery-drill.mjs",
+  "executedAt": "2026-09-08T07:48:12.917Z",
+  "runtime": {
+    "dockerClientVersion": "29.5.3",
+    "dockerServerVersion": "29.5.3",
+    "operatingSystem": "Docker Desktop",
+    "osType": "linux"
+  },
+  "source": "ephemeral-postgres-17-alpine",
+  "backup": {
+    "format": "pg_dump-custom",
+    "protection": "AES-256-GCM_EPHEMERAL_TEST_KEY",
+    "encryptedSha256": "892fb056fd90ed6e57220451b0a21d2630a1d74cb9f70341cce03121bbb9e9a3",
+    "encryptedBytes": 1942,
+    "retained": false
+  },
+  "verification": {
+    "syntheticRowCount": 3,
+    "sourceRowsSha256": "7c117e689ff844ba04025721375cc01c8ef915c1d047f783bfe40a062fc20ce9",
+    "restoredRowsSha256": "7c117e689ff844ba04025721375cc01c8ef915c1d047f783bfe40a062fc20ce9",
+    "exactMatch": true
+  },
+  "objectives": {
+    "rpo": {
+      "targetSeconds": 900,
+      "measuredSeconds": 0.925,
+      "passed": true
+    },
+    "rto": {
+      "targetSeconds": 14400,
+      "measuredSeconds": 4.083,
+      "passed": true
+    }
+  },
+  "cleanup": {
+    "checkedAt": "2026-09-08T07:48:33.742Z",
+    "residualRecoveryContainers": 0,
+    "residualRecoveryVolumes": 0,
+    "residualRecoveryTempDirectories": 0,
+    "passed": true
+  },
+  "limitations": [
+    "No real patient, Medplum, ERPNext, MinIO, Redis, or production data was used.",
+    "The ephemeral encryption key does not prove a production KMS lifecycle.",
+    "Measured RPO/RTO apply only to this isolated synthetic PostgreSQL drill.",
+    "Human acceptance and a production-topology restore drill remain required."
+  ]
+}
