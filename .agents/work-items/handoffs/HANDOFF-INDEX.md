@@ -1,3 +1,4 @@
+| ACI-0135 | READY_FOR_IMPLEMENTATION | `cursor@host` 按所有者「授权实施」领取 MIG-01；隔离工作树 `C:/Temp/aci0135-migration-lab` 基于 `delivery/dlv00-clean-baseline@00b8de3`。未 merge/push/deploy。 |
 | ACI-0124 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成正式门诊处方打印与固定临床安全回归套件候选 exact commit `8c988eb`（tree `a58b7b8`）；待 `antigravity@host` 独立复核。未签署/AI 草稿不能打印成正式处方。未 merge/push/deploy。 |
 | ACI-0123 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成处方草稿状态机与医生显式签方候选；待 `antigravity@host` 独立复核。保存永不签方；护士/AI 不能签方。未 merge/push/deploy。 |
 | ACI-0122 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成确定性 Safety Engine 规则层候选；待 `antigravity@host` 独立复核。D-04 仅授权第一方规则快照。未 merge/push/deploy。 |

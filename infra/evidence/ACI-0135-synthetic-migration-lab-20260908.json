@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0.0",
+  "workItemId": "ACI-0135",
+  "classification": "SYNTHETIC_NO_PATIENT_DATA",
+  "evidenceLevel": "ISOLATED_MIGRATION_LAB",
+  "productionReady": false,
+  "executedAt": "2026-09-08T08:47:19.425Z",
+  "source": "ephemeral-postgres-17-alpine",
+  "verification": {
+    "migrationFileCount": 18,
+    "ledgerCount": 18,
+    "idempotentReplay": true,
+    "intentionalFailureRolledBack": true,
+    "checksumMismatchFailClosed": true,
+    "reconciliation": {
+      "autoRepair": false,
+      "realDataMigration": "STOP_UNTIL_D06A",
+      "schema": {
+        "status": "MATCH",
+        "pending": 0,
+        "mismatches": 0
+      },
+      "frozenMigrations": [
+        "0004_create_drug_catalog_item.sql",
+        "0005_create_inventory_status_snapshot.sql"
+      ],
+      "idMappings": {
+        "total": 1,
+        "openGaps": 1,
+        "status": "OPEN_GAP",
+        "note": "Gaps are reported only. The tool never auto-links, merges, or overwrites mappings."
+      },
+      "doseProfiles": {
+        "catalogCount": 1,
+        "doseProfileCount": 0,
+        "status": "GAP_OPTIONAL",
+        "note": "Missing dose profiles stay omitted per ADR-010; they are not invented."
+      },
+      "inventorySnapshots": {
+        "catalogCount": 1,
+        "inventorySnapshotCount": 0,
+        "status": "GAP_OPTIONAL",
+        "note": "LOCAL_MVP inventory snapshots are not ERP stock facts."
+      },
+      "unitConversion": {
+        "status": "NOT_PERSISTED",
+        "persistence": "RUNTIME_LICENSED_TABLE_NOT_SQL",
+        "note": "ACI-0125 conversion tables are licensed runtime inputs, not SQL migrations."
+      }
+    }
+  },
+  "limitations": [
+    "No real patient, Medplum, ERPNext, or production data was used.",
+    "This lab does not authorize D-06A real-data cutover.",
+    "Unit conversion remains a runtime licensed table, not a SQL migration.",
+    "Human migration-rollback review remains required."
+  ]
+}

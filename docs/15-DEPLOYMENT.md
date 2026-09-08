@@ -16,6 +16,15 @@ corepack pnpm dev
 
 `MEDPLUM_BASE_URL`、`MEDPLUM_CLIENT_ID`、`MEDPLUM_CLIENT_SECRET` 必须同时配置；留空时 Integration 仍提供 liveness，但 readiness 返回 `503`，Patient/Encounter 路由保持关闭。`DATABASE_URL` 仅用于 Integration 迁移/仓储，不承载 Patient 主数据。
 
+日常开发前滚仍使用 `corepack pnpm --filter @ai-clinic/integration run db:migrate`。ACI-0135 另提供最小迁移实验室（无宿主端口、合成数据）：
+
+```powershell
+corepack pnpm test:migration-lab
+node scripts/migration-lab/run-migration-lab.mjs
+```
+
+自测不需要 Docker。实际实验室会应用当前共享 SQL、证明幂等重放、故意失败事务回滚、校验和冲突失败关闭，并报告工作层对账缺口；它不改写已共享迁移，不自动修复映射，也不授权 D-06A 真实数据迁移。
+
 ## 本机合成联调实验室（ACI-0139）
 
 仅用于合成数据。与日常 `compose.dev.yml` 隔离，主机端口偏移，避免抢占 5432/6379。

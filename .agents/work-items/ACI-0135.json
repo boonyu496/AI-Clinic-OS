@@ -1,0 +1,67 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0135",
+  "title": "ACI-0135 最小迁移/对账工具与回滚验证",
+  "construction_phase": "RELEASE_PREP",
+  "status": "READY_FOR_IMPLEMENTATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "建立最小迁移/对账工具，并在无患者数据的隔离 PostgreSQL 上验证前滚、幂等、校验和失败关闭与事务回滚。",
+  "non_goals": [
+    "不改写已共享的 0001-0018 迁移，不回填 0004/0005",
+    "不连接真实 Medplum、ERPNext/Marley、OIDC 或患者数据",
+    "不把单位换算写入 SQL，不自动修复映射",
+    "不启动 D-06A 真实数据迁移",
+    "不 merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    "scripts/**",
+    "infra/evidence/**",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/adr/**",
+    "package.json",
+    ".github/workflows/agent-governance.yml",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "改写或删除已共享迁移",
+    "自动链接、合并或覆盖跨系统映射",
+    "把凭据或真实患者数据写入源码、证据或普通日志",
+    "在缺少实际实验室时填写回滚通过成绩",
+    "实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "共享 0004/0005 保持药品目录与库存快照，0014 仍为剂量规格",
+    "前滚、幂等跳过与校验和冲突 fail-closed 可机检",
+    "故意失败 SQL 回滚后不留表、不进账本",
+    "对账报告缺口且不自动修复；单位换算保持运行时许可表",
+    "非实施者独立复核后由项目所有者完成迁移回滚评审"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0135-before-implementation.json",
+    "integrity_sha256": "0076a1fe5148fd8faf0232cf895e2080f9eeca92ceee3ece60ca453e6bc5ad1e"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0135.json",
+    "integrity_sha256": "40fd55b12de975c8e0cac0d11651ac57c6535e5faca4bc14feacca98c8a51b11"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0135-owner-execution-authorization.json",
+    "integrity_sha256": "bd369c78280139d5201b547133bcfe7037bcbfd4816d636f3e5c33c016c0c2e4"
+  },
+  "dependencies": ["ACI-0121", "ACI-0125"],
+  "integrity_sha256": "a0135e0100000000000000000000000000000000000000000000000000000004"
+}

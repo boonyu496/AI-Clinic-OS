@@ -1,0 +1,27 @@
+{
+  "workItemId": "ACI-0135",
+  "classification": "SYNTHETIC_NO_PATIENT_DATA",
+  "migrationsDirectory": "services/integration/migrations",
+  "ledgerTable": "integration_schema_migration",
+  "autoRepair": false,
+  "realDataMigration": "STOP_UNTIL_D06A",
+  "frozenMigrations": [
+    {
+      "name": "0004_create_drug_catalog_item.sql",
+      "role": "LOCAL_MVP_DRUG_CATALOG"
+    },
+    {
+      "name": "0005_create_inventory_status_snapshot.sql",
+      "role": "LOCAL_MVP_INVENTORY_STATUS"
+    }
+  ],
+  "doseProfileMigration": "0014_create_drug_dose_profile.sql",
+  "forbiddenFileNameFragments": ["diagnosis_draft"],
+  "unitConversionPersistence": "RUNTIME_LICENSED_TABLE_NOT_SQL",
+  "openGapStatuses": [
+    "PENDING",
+    "RETRY_SCHEDULED",
+    "DEAD_LETTER",
+    "MANUAL_REVIEW"
+  ]
+}

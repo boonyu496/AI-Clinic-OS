@@ -1,0 +1,30 @@
+name: ai-clinic-os-migration-lab
+
+# ACI-0135 synthetic-only migration/rollback lab. No host ports. Credentials
+# are generated in memory by run-migration-lab.mjs.
+
+services:
+  migration-lab-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${MIGRATION_LAB_POSTGRES_DB:?required}
+      POSTGRES_USER: ${MIGRATION_LAB_POSTGRES_USER:?required}
+      POSTGRES_PASSWORD: ${MIGRATION_LAB_POSTGRES_PASSWORD:?required}
+    volumes:
+      - migration-lab-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    networks:
+      - migration-lab
+
+networks:
+  migration-lab:
+    internal: true
+
+volumes:
+  migration-lab-data:
