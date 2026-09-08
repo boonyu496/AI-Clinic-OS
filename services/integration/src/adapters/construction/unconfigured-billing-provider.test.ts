@@ -39,6 +39,13 @@ describe("UnconfiguredBillingProvider", () => {
       }),
     );
     await expectUnconfigured(
+      provider.recordRefund(operation, "charge-1", {
+        method: "CASH",
+        amountMinor: 100,
+        reason: "测试退款",
+      }),
+    );
+    await expectUnconfigured(
       provider.voidCharge(operation, "charge-1", { reason: "测试作废" }),
     );
     await expectUnconfigured(

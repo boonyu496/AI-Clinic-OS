@@ -39,6 +39,12 @@
 - 金额使用整数最小货币单位，数量使用十进制字符串；无法精确表示时 `PRICE_SOURCE_NOT_ESTABLISHED` 或 `BILLING_LINE_AMOUNT_NOT_EXACT`，禁止自动舍入。
 - 合成价目行仅用于 development/test，不得伪称为诊所真实收费标准。详见 [ADR-018](./adr/ADR-018-BILLING-CHARGE-PAYMENT-AND-ITEM-PRICE.md)。
 
+## ACI-0130 作废、退款与日结
+
+- 收费、付款、退款和日结仍以 ERPNext/Marley 为经营事实源；Integration 收费单是协调视图，禁止硬删。
+- 作废须原因；草稿或净已收为零的过账单可作废。仍有净收款时必须先退款。退款不得超过净已收，原付款记录保留。
+- 日结按营业日聚合已过账收费、实收、欠款、退款、按支付方式汇总和差异；差异只显示，禁止自动调账。详见 [ADR-019](./adr/ADR-019-VOID-REFUND-REVERSAL-AND-DAILY-CLOSE.md)。
+
 ## Patient 镜像
 
 ERP 侧仅保存完成结算所需的最小 Customer/Patient 镜像和 Medplum Patient ID。临床病史、过敏、主诉和诊断正文不复制到 ERP。

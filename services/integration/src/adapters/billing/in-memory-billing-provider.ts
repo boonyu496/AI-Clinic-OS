@@ -1,15 +1,21 @@
 import { randomUUID } from "node:crypto";
 import {
   applyPayment,
+  applyRefund,
   assembleDraftCharge,
-  rejectVoidAndDailyClose,
+  aggregateDailySummary,
+  billingClinicTimezone,
   toBillableServiceItem,
   postDraftCharge,
+  voidChargeRecord,
   type BillingCharge,
   type BillingChargeCreateInput,
+  type BillingChargeVoidInput,
   type BillingPaymentCreateInput,
+  type BillingRefundCreateInput,
   type BillableServiceItem,
   type DailySummary,
+  type DailySummaryQuery,
   type ServiceItemSearch,
 } from "../../domain/billing.js";
 import { AppError } from "../../errors.js";
@@ -115,12 +121,62 @@ export class InMemoryBillingProvider implements BillingProvider {
     return updated;
   }
 
-  async voidCharge(): Promise<BillingCharge> {
-    return rejectVoidAndDailyClose();
+  async recordRefund(
+    context: BillingOperationContext,
+    chargeId: string,
+    input: BillingRefundCreateInput,
+  ): Promise<BillingCharge> {
+    const replay = this.replay(context, `refund:${chargeId}`);
+    if (replay) return replay;
+    const existing = this.requireCharge(context, chargeId);
+    const updated = applyRefund(existing, {
+      refundId: `ref-${randomUUID().slice(0, 8)}`,
+      method: input.method,
+      amountMinor: input.amountMinor,
+      reason: input.reason,
+      reasonCode: input.reasonCode,
+      refundedAt: new Date().toISOString(),
+      ...(input.externalChannel
+        ? { externalChannel: input.externalChannel }
+        : {}),
+      ...(input.externalReference
+        ? { externalReference: input.externalReference }
+        : {}),
+      sourceOperationId: context.sourceOperationId,
+      correlationId: context.correlationId,
+    });
+    this.store(context, `refund:${chargeId}`, updated);
+    return updated;
   }
 
-  async getDailySummary(): Promise<DailySummary> {
-    return rejectVoidAndDailyClose();
+  async voidCharge(
+    context: BillingOperationContext,
+    chargeId: string,
+    input: BillingChargeVoidInput,
+  ): Promise<BillingCharge> {
+    const replay = this.replay(context, `void:${chargeId}`);
+    if (replay) return replay;
+    const existing = this.requireCharge(context, chargeId);
+    const updated = voidChargeRecord(existing, input, new Date().toISOString());
+    this.store(context, `void:${chargeId}`, updated);
+    return updated;
+  }
+
+  async getDailySummary(
+    context: RequestContext,
+    query: DailySummaryQuery,
+  ): Promise<DailySummary> {
+    const prefix = `${context.tenantId}:${context.clinicId}:`;
+    const charges = [...this.charges.entries()]
+      .filter(([key]) => key.startsWith(prefix))
+      .map(([, charge]) => charge);
+    const currency = charges[0]?.currency ?? "CNY";
+    return aggregateDailySummary({
+      businessDate: query.date,
+      clinicTimezone: billingClinicTimezone,
+      currency,
+      charges,
+    });
   }
 
   private requireCharge(

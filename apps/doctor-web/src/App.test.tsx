@@ -1264,6 +1264,7 @@ describe("Billing Contract Shell page", () => {
       paidTotalMinor: 0,
       outstandingMinor: 3000,
       businessDate: "2026-09-08",
+      refundedTotalMinor: 0,
       lines: [
         {
           lineId: "line-1",
@@ -1279,6 +1280,7 @@ describe("Billing Contract Shell page", () => {
         },
       ],
       payments: [],
+      refunds: [],
     };
     const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
       if (String(url).includes("/health/")) {
@@ -1365,8 +1367,11 @@ describe("Billing Contract Shell page", () => {
     fireEvent.click(screen.getByRole("button", { name: "登记付款" }));
     expect(await screen.findByText(/欠款 ¥0.00/)).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: /作废|退款/ }),
-    ).not.toBeInTheDocument();
+      screen.getByRole("button", { name: "登记退款" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "查看今日日结" }),
+    ).toBeInTheDocument();
   });
 });
 

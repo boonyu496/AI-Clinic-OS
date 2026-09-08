@@ -31,6 +31,8 @@
 | [ADR-017](./ADR-017-DISPENSE-LABEL-PRINT-AND-LICENSED-LEAFLET.md)            | Dispense Label Print / Licensed Leaflet   | `AGENTS.md`、D-05、ADR-013、ADR-016、ACI-0128                                  | `Accepted — ACI-0128 development/test scope only`  | 项目所有者（已领取执行）；候选仍需其他 AI 独立复审               |
 | [ADR-018](./ADR-018-BILLING-CHARGE-PAYMENT-AND-ITEM-PRICE.md)                | Billing Charge / Payment / Item Price     | `AGENTS.md`、ADR-004、OPS-01、ACI-0129                                         | `Accepted — ACI-0129 development/test scope only`  | 项目所有者（已领取执行并绑定价目来源）；候选仍需其他 AI 独立复审 |
 
+| [ADR-019](./ADR-019-VOID-REFUND-REVERSAL-AND-DAILY-CLOSE.md) | Void / Refund / Reversal / Daily Close | `AGENTS.md`、ADR-004、ADR-018、交付计划 §7.4、ACI-0130 | `Accepted — ACI-0130 development/test scope only` | 项目所有者（已领取执行并绑定日结口径）；候选仍需其他 AI 独立复审 |
+
 ## Acceptance Protocol
 
 每份 ADR 必须由指定决策人审查，并将状态更新为 `Accepted`、`Rejected` 或 `Superseded`。接受一份 ADR 至少要求明确：适用范围、数据所有权影响、权限/安全影响、临床安全影响、运营成本、迁移步骤、回滚原则和验证证据。对来源于 `DRAFT` 文档的内容，不得将草案转述为已经验证的运行时行为。

@@ -56,6 +56,7 @@ function providerSpy(): BillingProvider &
     getCharge: vi.fn(),
     postCharge: vi.fn(),
     recordPayment: vi.fn(),
+    recordRefund: vi.fn(),
     voidCharge: vi.fn(),
     getDailySummary: vi.fn(),
   };
@@ -92,6 +93,12 @@ const requests = [
     url: "/v1/billing/charges/charge-1/void",
     headers: writeHeaders,
     payload: { reason: "测试作废" },
+  },
+  {
+    method: "POST" as const,
+    url: "/v1/billing/charges/charge-1/refunds",
+    headers: writeHeaders,
+    payload: { method: "CASH", amountMinor: 100, reason: "测试退款" },
   },
   {
     method: "GET" as const,
@@ -333,17 +340,6 @@ describe("ACI-0129 billing charges and payments", () => {
     expect(overpay.statusCode).toBe(409);
     expect(overpay.json().error.code).toBe("BILLING_OVERPAY_FORBIDDEN");
 
-    const voided = await app.inject({
-      method: "POST",
-      url: `/v1/billing/charges/${chargeId}/void`,
-      headers: { ...writeHeaders, "idempotency-key": "void-charge-1" },
-      payload: { reason: "不应在本切片作废" },
-    });
-    expect(voided.statusCode).toBe(503);
-    expect(voided.json().error.code).toBe(
-      "BILLING_VOID_AND_CLOSE_NOT_IN_SCOPE",
-    );
-
     const aiApp = memoryApp(aiPrincipal()).app;
     const aiDenied = await aiApp.inject({
       method: "POST",
@@ -403,5 +399,204 @@ describe("ACI-0129 billing charges and payments", () => {
     expect(failed.statusCode).toBe(503);
     expect(failed.json().error.code).toBe("BILLING_AUDIT_FAILED");
     expect(failed.json().data).toBeUndefined();
+  });
+});
+
+describe("ACI-0130 void, refund, reversal and daily summary", () => {
+  function memoryApp(principal: AuthenticatedPrincipal = doctorPrincipal()) {
+    const audit = new InMemoryBillingAuditRepository();
+    const app = buildApp({
+      billingProvider: new InMemoryBillingProvider(
+        new InMemoryErpNextPriceReader(),
+      ),
+      billingAuditRepository: audit,
+      principalResolver: { resolve: vi.fn().mockResolvedValue(principal) },
+    });
+    apps.push(app);
+    return { app, audit };
+  }
+
+  async function postedCharge(
+    app: ReturnType<typeof buildApp>,
+    key: string,
+  ): Promise<string> {
+    const created = await app.inject({
+      method: "POST",
+      url: "/v1/billing/charges",
+      headers: { ...writeHeaders, "idempotency-key": `${key}-create` },
+      payload: {
+        businessDate: "2026-09-08",
+        currency: "CNY",
+        lines: [{ serviceItemId: "consultation", quantityDecimal: "1" }],
+      },
+    });
+    const chargeId = created.json().data.charge.id as string;
+    await app.inject({
+      method: "POST",
+      url: `/v1/billing/charges/${chargeId}/post`,
+      headers: { ...writeHeaders, "idempotency-key": `${key}-post` },
+    });
+    return chargeId;
+  }
+
+  it("voids an unpaid posted charge with reason and keeps the original record", async () => {
+    const { app, audit } = memoryApp();
+    const chargeId = await postedCharge(app, "void-unpaid");
+    const voided = await app.inject({
+      method: "POST",
+      url: `/v1/billing/charges/${chargeId}/void`,
+      headers: { ...writeHeaders, "idempotency-key": "void-unpaid-1" },
+      payload: { reason: "误开收费单", reasonCode: "VOID" },
+    });
+    expect(voided.statusCode).toBe(200);
+    expect(voided.json().data.charge).toMatchObject({
+      id: chargeId,
+      status: "VOIDED",
+      settlementStatus: "VOIDED",
+      voidReason: "误开收费单",
+      outstandingMinor: 0,
+    });
+    expect(
+      audit.records.some(
+        (item) =>
+          item.action === "BILLING_CHARGE_VOID" && item.outcome === "SUCCEEDED",
+      ),
+    ).toBe(true);
+  });
+
+  it("refuses to void a posted charge until net paid is refunded, then allows reversal", async () => {
+    const { app } = memoryApp();
+    const chargeId = await postedCharge(app, "refund-first");
+    await app.inject({
+      method: "POST",
+      url: `/v1/billing/charges/${chargeId}/payments`,
+      headers: { ...writeHeaders, "idempotency-key": "pay-before-void" },
+      payload: { method: "CASH", amountMinor: 3000 },
+    });
+    const blocked = await app.inject({
+      method: "POST",
+      url: `/v1/billing/charges/${chargeId}/void`,
+      headers: { ...writeHeaders, "idempotency-key": "void-blocked" },
+      payload: { reason: "想直接作废" },
+    });
+    expect(blocked.statusCode).toBe(409);
+    expect(blocked.json().error.code).toBe("BILLING_VOID_REQUIRES_FULL_REFUND");
+
+    const overRefund = await app.inject({
+      method: "POST",
+      url: `/v1/billing/charges/${chargeId}/refunds`,
+      headers: { ...writeHeaders, "idempotency-key": "refund-over" },
+      payload: { method: "CASH", amountMinor: 3001, reason: "超退" },
+    });
+    expect(overRefund.statusCode).toBe(409);
+    expect(overRefund.json().error.code).toBe("BILLING_REFUND_EXCEEDS_PAID");
+
+    const refunded = await app.inject({
+      method: "POST",
+      url: `/v1/billing/charges/${chargeId}/refunds`,
+      headers: { ...writeHeaders, "idempotency-key": "refund-full" },
+      payload: {
+        method: "CASH",
+        amountMinor: 3000,
+        reason: "跨日冲正退款",
+        reasonCode: "REVERSAL",
+      },
+    });
+    expect(refunded.statusCode).toBe(200);
+    expect(refunded.json().data.charge.paidTotalMinor).toBe(0);
+    expect(refunded.json().data.charge.refundedTotalMinor).toBe(3000);
+    expect(refunded.json().data.charge.payments).toHaveLength(1);
+    expect(refunded.json().data.charge.refunds[0]).toMatchObject({
+      reasonCode: "REVERSAL",
+      amountMinor: 3000,
+    });
+
+    const reversed = await app.inject({
+      method: "POST",
+      url: `/v1/billing/charges/${chargeId}/void`,
+      headers: { ...writeHeaders, "idempotency-key": "void-reversal" },
+      payload: { reason: "跨日冲正作废", reasonCode: "REVERSAL" },
+    });
+    expect(reversed.statusCode).toBe(200);
+    expect(reversed.json().data.charge.status).toBe("VOIDED");
+    expect(reversed.json().data.charge.payments).toHaveLength(1);
+  });
+
+  it("aggregates daily posted, received, outstanding, refunds and unadjusted variance", async () => {
+    const { app } = memoryApp();
+    const unpaidId = await postedCharge(app, "summary-unpaid");
+    const paidId = await postedCharge(app, "summary-paid");
+    await app.inject({
+      method: "POST",
+      url: `/v1/billing/charges/${paidId}/payments`,
+      headers: { ...writeHeaders, "idempotency-key": "summary-pay" },
+      payload: { method: "CASH", amountMinor: 1000 },
+    });
+    await app.inject({
+      method: "POST",
+      url: `/v1/billing/charges/${unpaidId}/void`,
+      headers: { ...writeHeaders, "idempotency-key": "summary-void" },
+      payload: { reason: "当日作废未收款" },
+    });
+    const summary = await app.inject({
+      method: "GET",
+      url: "/v1/billing/daily-summary?date=2026-09-08",
+      headers,
+    });
+    expect(summary.statusCode).toBe(200);
+    expect(summary.json().data.dailySummary).toMatchObject({
+      businessDate: "2026-09-08",
+      clinicTimezone: "Asia/Shanghai",
+      postedChargeCount: 1,
+      postedChargeTotalMinor: 3000,
+      receivedTotalMinor: 1000,
+      outstandingTotalMinor: 2000,
+      voidedChargeCount: 1,
+      refundTotalMinor: 0,
+      varianceMinor: 0,
+      varianceAdjusted: false,
+    });
+  });
+
+  it("lets a nurse refund but not void or read daily summary, and denies AI", async () => {
+    const nurseApp = memoryApp(nursePrincipal()).app;
+    const chargeId = await postedCharge(nurseApp, "nurse-refund");
+    await nurseApp.inject({
+      method: "POST",
+      url: `/v1/billing/charges/${chargeId}/payments`,
+      headers: { ...writeHeaders, "idempotency-key": "nurse-pay" },
+      payload: { method: "CASH", amountMinor: 500 },
+    });
+    const refunded = await nurseApp.inject({
+      method: "POST",
+      url: `/v1/billing/charges/${chargeId}/refunds`,
+      headers: { ...writeHeaders, "idempotency-key": "nurse-refund" },
+      payload: { method: "CASH", amountMinor: 500, reason: "护士退现金" },
+    });
+    expect(refunded.statusCode).toBe(200);
+
+    const nurseVoid = await nurseApp.inject({
+      method: "POST",
+      url: `/v1/billing/charges/${chargeId}/void`,
+      headers: { ...writeHeaders, "idempotency-key": "nurse-void" },
+      payload: { reason: "护士作废" },
+    });
+    expect(nurseVoid.statusCode).toBe(403);
+
+    const nurseSummary = await nurseApp.inject({
+      method: "GET",
+      url: "/v1/billing/daily-summary?date=2026-09-08",
+      headers,
+    });
+    expect(nurseSummary.statusCode).toBe(403);
+
+    const aiApp = memoryApp(aiPrincipal()).app;
+    const aiRefund = await aiApp.inject({
+      method: "POST",
+      url: "/v1/billing/charges/charge-1/refunds",
+      headers: writeHeaders,
+      payload: { method: "CASH", amountMinor: 100, reason: "AI退款" },
+    });
+    expect(aiRefund.statusCode).toBe(403);
   });
 });

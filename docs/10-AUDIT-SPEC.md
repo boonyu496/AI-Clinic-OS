@@ -59,7 +59,7 @@ ACI-0128 发药标签与说明书追加 `DISPENSE_LABEL_PREVIEW`、`DISPENSE_LAB
 
 ADR-008 补充 01 要求 patient-level 读取事件保存经服务端验证的 care `encounter_id`；不得保存原始 `X-Care-Encounter-Id` header。既有迁移 `0009` 不改写，后续以新迁移补齐字段与索引。`VITAL_SIGN_CORRECTED` / `ALLERGY_CORRECTED` 还保存 expected/before/after version、before/after hash、`reasonCode` 与 `reasonText` SHA-256；原始 `reasonText` 和 replacement 临床正文只进入 Medplum/FHIR，不进入 Integration 审计、幂等表或普通日志。该补充在临床安全批准与独立复核前保持 `STOP_NO_WRITE`。
 
-收费与付款写入使用 `BILLING_CHARGE_CREATE`、`BILLING_CHARGE_POST` 与 `BILLING_PAYMENT_RECORD`。事件记录 actor、role、tenant、clinic、charge/payment 标识、correlation ID、操作结果与失败码；不得记录金额原文、价目名称、患者姓名或原始幂等键。审计未配置或写入失败时，过账与付款必须 `503` fail-closed，严禁向客户端返回成功收费单。
+收费与付款写入使用 `BILLING_CHARGE_CREATE`、`BILLING_CHARGE_POST` 与 `BILLING_PAYMENT_RECORD`。作废、退款与日结读取使用 `BILLING_CHARGE_VOID`、`BILLING_REFUND_RECORD` 与 `BILLING_DAILY_SUMMARY_READ`。事件记录 actor、role、tenant、clinic、charge/payment/refund 标识、correlation ID、操作结果与失败码；不得记录金额原文、价目名称、患者姓名、退款原因原文或原始幂等键。审计未配置或写入失败时，过账、付款、作废、退款与日结读取必须 `503` fail-closed，严禁向客户端返回成功收费单或日结。
 
 ## 约束
 

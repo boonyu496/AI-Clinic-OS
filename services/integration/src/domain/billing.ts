@@ -22,6 +22,9 @@ const quantityDecimalSchema = z
 
 export const billingPriceSourceContractVersion =
   "aci0129-erpnext-item-price-v1" as const;
+export const billingDailyCloseContractVersion =
+  "aci0130-daily-close-v1" as const;
+export const billingClinicTimezone = "Asia/Shanghai" as const;
 
 export const billingChargeStatuses = ["DRAFT", "POSTED", "VOIDED"] as const;
 export const billingChargeStatusSchema = z.enum(billingChargeStatuses);
@@ -31,6 +34,7 @@ export const billingSettlementStatuses = [
   "UNPAID",
   "PARTIALLY_PAID",
   "PAID",
+  "VOIDED",
 ] as const;
 export const billingSettlementStatusSchema = z.enum(billingSettlementStatuses);
 
@@ -41,9 +45,14 @@ export const billingCopy = {
   createAction: "创建收费单",
   postAction: "过账收费单",
   payAction: "登记付款",
+  voidAction: "作废收费单",
+  refundAction: "登记退款",
+  dailySummaryLabel: "日结汇总",
   outstandingLabel: "欠款",
   paidLabel: "已收",
   totalLabel: "应收",
+  refundLabel: "退款",
+  varianceLabel: "差异",
   priceSource: "价目来自 ERPNext Item Price 快照，不能手填单价。",
   notALedger: "收费单是经营记录视图，不是第二套账、处方、发药或财务报表。",
   missingPrice: "未找到有效 ERP 价目，不能创建收费单。系统不会编造单价。",
@@ -60,8 +69,16 @@ export const billingCopy = {
   zeroPayment: "付款金额必须大于零。",
   externalReferenceRequired: "外部已确认付款必须提供渠道与回执标识。",
   unsupportedPaymentMethod: "P0 只登记现金或外部渠道已确认的支付结果。",
-  voidNotInScope: "作废、退款、冲正与日结不属于本切片，不能执行。",
-  aiCannotBill: "AI 不能创建收费单、过账或登记付款。",
+  voidReasonRequired: "作废必须填写原因，原单会保留，不会删除。",
+  alreadyVoided: "收费单已作废，不能再次作废、过账、收款或退款。",
+  voidRequiresFullRefund:
+    "仍有净收款的过账单不能直接作废，必须先退款至净收为零。",
+  draftCannotRefund: "草稿收费单不能退款。",
+  voidedCannotRefund: "已作废收费单不能退款。",
+  refundExceedsPaid: "退款金额超过净已收，不能超退。",
+  zeroRefund: "退款金额必须大于零。",
+  varianceNotAdjusted: "日结差异只显示，系统不会自动改账。",
+  aiCannotBill: "AI 不能创建收费单、过账、登记付款、作废、退款或读取日结。",
 } as const;
 
 export class BillingRuleError extends Error {
@@ -126,6 +143,19 @@ export const billingPaymentSchema = z.object({
   correlationId: z.string().trim().min(1).max(128),
 });
 
+export const billingRefundSchema = z.object({
+  refundId: entityIdSchema,
+  method: billingPaymentMethodSchema,
+  amountMinor: z.number().int().safe().min(1),
+  reason: z.string().trim().min(1).max(500),
+  reasonCode: z.enum(["REFUND", "REVERSAL"]),
+  refundedAt: z.string().datetime(),
+  externalChannel: z.string().trim().min(1).max(64).optional(),
+  externalReference: z.string().trim().min(1).max(128).optional(),
+  sourceOperationId: z.string().trim().min(1).max(128),
+  correlationId: z.string().trim().min(1).max(128),
+});
+
 export const billingChargeSchema = z.object({
   id: entityIdSchema,
   tenantId: entityIdSchema,
@@ -137,23 +167,44 @@ export const billingChargeSchema = z.object({
   chargeTotalMinor: minorAmountSchema,
   postedChargeTotalMinor: minorAmountSchema,
   paidTotalMinor: minorAmountSchema,
+  refundedTotalMinor: minorAmountSchema,
   outstandingMinor: minorAmountSchema,
   businessDate: z.string().date(),
   priceSourceContractVersion: z.literal(billingPriceSourceContractVersion),
+  dailyCloseContractVersion: z.literal(billingDailyCloseContractVersion),
   providerReference: z.string().trim().min(1).max(128),
   sourceOperationId: z.string().trim().min(1).max(128),
   correlationId: z.string().trim().min(1).max(128),
+  voidReason: z.string().trim().min(1).max(500).optional(),
+  voidReasonCode: z.enum(["VOID", "REVERSAL"]).optional(),
+  voidedAt: z.string().datetime().optional(),
   lines: z.array(billingChargeLineSchema).min(1),
   payments: z.array(billingPaymentSchema),
+  refunds: z.array(billingRefundSchema),
 });
 
 export const dailySummarySchema = z.object({
   businessDate: z.string().date(),
   clinicTimezone: z.string().trim().min(1).max(64),
   currency: currencySchema,
+  dailyCloseContractVersion: z.literal(billingDailyCloseContractVersion),
   postedChargeTotalMinor: minorAmountSchema,
   postedChargeCount: z.number().int().min(0),
   voidedChargeCount: z.number().int().min(0),
+  voidedChargeTotalMinor: minorAmountSchema,
+  receivedTotalMinor: minorAmountSchema,
+  outstandingTotalMinor: minorAmountSchema,
+  refundTotalMinor: minorAmountSchema,
+  varianceMinor: z.number().int().safe(),
+  varianceAdjusted: z.literal(false),
+  byPaymentMethod: z.array(
+    z.object({
+      method: billingPaymentMethodSchema,
+      receivedMinor: minorAmountSchema,
+      refundMinor: minorAmountSchema,
+      netMinor: z.number().int().safe(),
+    }),
+  ),
   byServiceItem: z.array(
     z.object({
       serviceItemId: entityIdSchema,
@@ -185,12 +236,33 @@ export const billingChargeCreateSchema = z.strictObject({
 
 export const billingChargeVoidSchema = z.object({
   reason: z.string().trim().min(1).max(500),
+  reasonCode: z.enum(["VOID", "REVERSAL"]).default("VOID"),
 });
 
 export const billingPaymentCreateSchema = z
   .object({
     method: billingPaymentMethodSchema,
     amountMinor: z.number().int().safe().min(1),
+    externalChannel: z.string().trim().min(1).max(64).optional(),
+    externalReference: z.string().trim().min(1).max(128).optional(),
+  })
+  .superRefine((value, context) => {
+    if (value.method === "EXTERNAL_CONFIRMED") {
+      if (!value.externalChannel || !value.externalReference) {
+        context.addIssue({
+          code: "custom",
+          message: billingCopy.externalReferenceRequired,
+        });
+      }
+    }
+  });
+
+export const billingRefundCreateSchema = z
+  .object({
+    method: billingPaymentMethodSchema,
+    amountMinor: z.number().int().safe().min(1),
+    reason: z.string().trim().min(1).max(500),
+    reasonCode: z.enum(["REFUND", "REVERSAL"]).default("REFUND"),
     externalChannel: z.string().trim().min(1).max(64).optional(),
     externalReference: z.string().trim().min(1).max(128).optional(),
   })
@@ -218,6 +290,7 @@ export type BillingSettlementStatus = z.infer<
   typeof billingSettlementStatusSchema
 >;
 export type BillingPayment = z.infer<typeof billingPaymentSchema>;
+export type BillingRefund = z.infer<typeof billingRefundSchema>;
 export type BillingPaymentMethod = z.infer<typeof billingPaymentMethodSchema>;
 export type DailySummary = z.infer<typeof dailySummarySchema>;
 export type ServiceItemSearch = z.infer<typeof serviceItemSearchSchema>;
@@ -227,6 +300,9 @@ export type BillingChargeCreateInput = z.infer<
 export type BillingChargeVoidInput = z.infer<typeof billingChargeVoidSchema>;
 export type BillingPaymentCreateInput = z.infer<
   typeof billingPaymentCreateSchema
+>;
+export type BillingRefundCreateInput = z.infer<
+  typeof billingRefundCreateSchema
 >;
 export type DailySummaryQuery = z.infer<typeof dailySummaryQuerySchema>;
 
@@ -341,6 +417,13 @@ function settlementOf(
   outstandingMinor: number;
   postedChargeTotalMinor: number;
 } {
+  if (status === "VOIDED") {
+    return {
+      settlementStatus: "VOIDED",
+      outstandingMinor: 0,
+      postedChargeTotalMinor: 0,
+    };
+  }
   if (status !== "POSTED") {
     return {
       settlementStatus: "DRAFT_UNPOSTED",
@@ -422,18 +505,27 @@ export function assembleDraftCharge(input: {
     currency: input.currency,
     chargeTotalMinor,
     paidTotalMinor: 0,
+    refundedTotalMinor: 0,
     businessDate: input.businessDate,
     priceSourceContractVersion: billingPriceSourceContractVersion,
+    dailyCloseContractVersion: billingDailyCloseContractVersion,
     providerReference: input.providerReference,
     sourceOperationId: input.sourceOperationId,
     correlationId: input.correlationId,
     lines,
     payments: [],
+    refunds: [],
     ...settlement,
   });
 }
 
 export function postDraftCharge(charge: BillingCharge): BillingCharge {
+  if (charge.status === "VOIDED") {
+    throw new BillingRuleError(
+      "BILLING_ALREADY_VOIDED",
+      billingCopy.alreadyVoided,
+    );
+  }
   if (charge.status === "POSTED") {
     throw new BillingRuleError(
       "BILLING_ALREADY_POSTED",
@@ -504,12 +596,188 @@ export function applyPayment(
   });
 }
 
-export function rejectVoidAndDailyClose(): never {
-  throw new BillingRuleError(
-    "BILLING_VOID_AND_CLOSE_NOT_IN_SCOPE",
-    billingCopy.voidNotInScope,
-    503,
+export function applyRefund(
+  charge: BillingCharge,
+  refund: Omit<BillingRefund, "refundId"> & { refundId: string },
+): BillingCharge {
+  if (charge.status === "DRAFT") {
+    throw new BillingRuleError(
+      "BILLING_DRAFT_CANNOT_REFUND",
+      billingCopy.draftCannotRefund,
+    );
+  }
+  if (charge.status !== "POSTED") {
+    throw new BillingRuleError(
+      "BILLING_VOIDED_CANNOT_REFUND",
+      billingCopy.voidedCannotRefund,
+    );
+  }
+  if (refund.amountMinor <= 0) {
+    throw new BillingRuleError(
+      "BILLING_ZERO_REFUND",
+      billingCopy.zeroRefund,
+      400,
+    );
+  }
+  if (refund.amountMinor > charge.paidTotalMinor) {
+    throw new BillingRuleError(
+      "BILLING_REFUND_EXCEEDS_PAID",
+      billingCopy.refundExceedsPaid,
+    );
+  }
+  if (
+    refund.method === "EXTERNAL_CONFIRMED" &&
+    (!refund.externalChannel || !refund.externalReference)
+  ) {
+    throw new BillingRuleError(
+      "BILLING_EXTERNAL_REFERENCE_REQUIRED",
+      billingCopy.externalReferenceRequired,
+      400,
+    );
+  }
+  const paidTotalMinor = charge.paidTotalMinor - refund.amountMinor;
+  const refundedTotalMinor = charge.refundedTotalMinor + refund.amountMinor;
+  const settlement = settlementOf(
+    "POSTED",
+    charge.chargeTotalMinor,
+    paidTotalMinor,
   );
+  return billingChargeSchema.parse({
+    ...charge,
+    paidTotalMinor,
+    refundedTotalMinor,
+    refunds: [...charge.refunds, billingRefundSchema.parse(refund)],
+    ...settlement,
+  });
+}
+
+export function voidChargeRecord(
+  charge: BillingCharge,
+  input: BillingChargeVoidInput,
+  voidedAt: string,
+): BillingCharge {
+  if (charge.status === "VOIDED") {
+    throw new BillingRuleError(
+      "BILLING_ALREADY_VOIDED",
+      billingCopy.alreadyVoided,
+    );
+  }
+  if (charge.status === "POSTED" && charge.paidTotalMinor > 0) {
+    throw new BillingRuleError(
+      "BILLING_VOID_REQUIRES_FULL_REFUND",
+      billingCopy.voidRequiresFullRefund,
+    );
+  }
+  if (charge.status !== "DRAFT" && charge.status !== "POSTED") {
+    throw new BillingRuleError(
+      "BILLING_ALREADY_VOIDED",
+      billingCopy.alreadyVoided,
+    );
+  }
+  const settlement = settlementOf("VOIDED", charge.chargeTotalMinor, 0);
+  return billingChargeSchema.parse({
+    ...charge,
+    status: "VOIDED",
+    voidReason: input.reason,
+    voidReasonCode: input.reasonCode,
+    voidedAt,
+    paidTotalMinor: 0,
+    ...settlement,
+  });
+}
+
+export function aggregateDailySummary(input: {
+  businessDate: string;
+  clinicTimezone: string;
+  currency: string;
+  charges: readonly BillingCharge[];
+}): DailySummary {
+  const scoped = input.charges.filter(
+    (charge) => charge.businessDate === input.businessDate,
+  );
+  const posted = scoped.filter((charge) => charge.status === "POSTED");
+  const voided = scoped.filter((charge) => charge.status === "VOIDED");
+  const postedChargeTotalMinor = sumMinor(
+    posted.map((charge) => charge.chargeTotalMinor),
+  );
+  const receivedTotalMinor = sumMinor(
+    posted.map((charge) => charge.paidTotalMinor),
+  );
+  const outstandingTotalMinor = sumMinor(
+    posted.map((charge) => charge.outstandingMinor),
+  );
+  const refundTotalMinor = sumMinor(
+    scoped.map((charge) => charge.refundedTotalMinor),
+  );
+  const varianceMinor =
+    postedChargeTotalMinor - receivedTotalMinor - outstandingTotalMinor;
+  const byServiceItem = posted.reduce<
+    Array<{
+      serviceItemId: string;
+      serviceName: string;
+      postedChargeTotalMinor: number;
+      postedChargeCount: number;
+    }>
+  >((rows, charge) => {
+    for (const line of charge.lines) {
+      const existing = rows.find(
+        (row) => row.serviceItemId === line.serviceItemId,
+      );
+      if (existing) {
+        existing.postedChargeTotalMinor += line.lineAmountMinor;
+        existing.postedChargeCount += 1;
+      } else {
+        rows.push({
+          serviceItemId: line.serviceItemId,
+          serviceName: line.serviceNameSnapshot,
+          postedChargeTotalMinor: line.lineAmountMinor,
+          postedChargeCount: 1,
+        });
+      }
+    }
+    return rows;
+  }, []);
+  const byPaymentMethod = billingPaymentMethods.map((method) => {
+    const receivedMinor = sumMinor(
+      posted.flatMap((charge) =>
+        charge.payments
+          .filter((payment) => payment.method === method)
+          .map((payment) => payment.amountMinor),
+      ),
+    );
+    const refundMinor = sumMinor(
+      scoped.flatMap((charge) =>
+        charge.refunds
+          .filter((refund) => refund.method === method)
+          .map((refund) => refund.amountMinor),
+      ),
+    );
+    return {
+      method,
+      receivedMinor,
+      refundMinor,
+      netMinor: receivedMinor - refundMinor,
+    };
+  });
+  return dailySummarySchema.parse({
+    businessDate: input.businessDate,
+    clinicTimezone: input.clinicTimezone,
+    currency: input.currency,
+    dailyCloseContractVersion: billingDailyCloseContractVersion,
+    postedChargeTotalMinor,
+    postedChargeCount: posted.length,
+    voidedChargeCount: voided.length,
+    voidedChargeTotalMinor: sumMinor(
+      voided.map((charge) => charge.chargeTotalMinor),
+    ),
+    receivedTotalMinor,
+    outstandingTotalMinor,
+    refundTotalMinor,
+    varianceMinor,
+    varianceAdjusted: false,
+    byPaymentMethod,
+    byServiceItem,
+  });
 }
 
 export function sumMinor(amounts: readonly number[]): number {

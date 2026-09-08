@@ -266,18 +266,52 @@ export interface BillingPayment {
   externalReference?: string;
 }
 
+export interface BillingRefund {
+  refundId: string;
+  method: "CASH" | "EXTERNAL_CONFIRMED";
+  amountMinor: number;
+  reason: string;
+  reasonCode: "REFUND" | "REVERSAL";
+  refundedAt: string;
+}
+
 export interface BillingCharge {
   id: string;
   status: "DRAFT" | "POSTED" | "VOIDED";
-  settlementStatus: "DRAFT_UNPOSTED" | "UNPAID" | "PARTIALLY_PAID" | "PAID";
+  settlementStatus:
+    "DRAFT_UNPOSTED" | "UNPAID" | "PARTIALLY_PAID" | "PAID" | "VOIDED";
   currency: string;
   chargeTotalMinor: number;
   postedChargeTotalMinor: number;
   paidTotalMinor: number;
+  refundedTotalMinor: number;
   outstandingMinor: number;
   businessDate: string;
+  voidReason?: string;
   lines: BillingChargeLine[];
   payments: BillingPayment[];
+  refunds: BillingRefund[];
+}
+
+export interface BillingDailySummary {
+  businessDate: string;
+  clinicTimezone: string;
+  currency: string;
+  postedChargeTotalMinor: number;
+  postedChargeCount: number;
+  voidedChargeCount: number;
+  voidedChargeTotalMinor: number;
+  receivedTotalMinor: number;
+  outstandingTotalMinor: number;
+  refundTotalMinor: number;
+  varianceMinor: number;
+  varianceAdjusted: false;
+  byPaymentMethod: Array<{
+    method: "CASH" | "EXTERNAL_CONFIRMED";
+    receivedMinor: number;
+    refundMinor: number;
+    netMinor: number;
+  }>;
 }
 
 export interface ClinicProfile {
@@ -481,6 +515,58 @@ export async function recordBillingPayment(
     },
   );
   return response.data.charge;
+}
+
+export async function recordBillingRefund(
+  chargeId: string,
+  input: {
+    method: "CASH" | "EXTERNAL_CONFIRMED";
+    amountMinor: number;
+    reason: string;
+    reasonCode?: "REFUND" | "REVERSAL";
+  },
+  idempotencyKey: string,
+): Promise<BillingCharge> {
+  const response = await apiRequest<{ data: { charge: BillingCharge } }>(
+    `/v1/billing/charges/${encodeURIComponent(chargeId)}/refunds`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify(input),
+    },
+  );
+  return response.data.charge;
+}
+
+export async function voidBillingCharge(
+  chargeId: string,
+  input: { reason: string; reasonCode?: "VOID" | "REVERSAL" },
+  idempotencyKey: string,
+): Promise<BillingCharge> {
+  const response = await apiRequest<{ data: { charge: BillingCharge } }>(
+    `/v1/billing/charges/${encodeURIComponent(chargeId)}/void`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify(input),
+    },
+  );
+  return response.data.charge;
+}
+
+export async function getBillingDailySummary(
+  date: string,
+): Promise<BillingDailySummary> {
+  const response = await apiRequest<{
+    data: { dailySummary: BillingDailySummary };
+  }>(`/v1/billing/daily-summary?date=${encodeURIComponent(date)}`);
+  return response.data.dailySummary;
 }
 
 export async function getClinicProfile(): Promise<ClinicProfileReadResult> {

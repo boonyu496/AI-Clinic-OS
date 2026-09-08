@@ -2,11 +2,13 @@ import { describe, expect, it } from "vitest";
 import {
   allocateLineAmountMinor,
   applyPayment,
+  applyRefund,
   assembleDraftCharge,
+  aggregateDailySummary,
   billingCopy,
   BillingRuleError,
   postDraftCharge,
-  rejectVoidAndDailyClose,
+  voidChargeRecord,
   toBillableServiceItem,
   type ErpItemPriceSnapshot,
 } from "./billing.js";
@@ -157,7 +159,7 @@ describe("billing money and price snapshot", () => {
     expect(paid.payments).toHaveLength(2);
   });
 
-  it("refuses payment on drafts, overpay, and void/daily-close", () => {
+  it("refuses payment on drafts and overpay, and voids or refunds without deleting history", () => {
     const charge = draft();
     expect(() =>
       applyPayment(charge, {
@@ -182,7 +184,66 @@ describe("billing money and price snapshot", () => {
       }),
     ).toThrow(billingCopy.overpay);
 
-    expect(() => rejectVoidAndDailyClose()).toThrow(billingCopy.voidNotInScope);
+    expect(() =>
+      voidChargeRecord(
+        applyPayment(posted, {
+          paymentId: "pay-1",
+          method: "CASH",
+          amountMinor: 3000,
+          receivedAt: "2026-09-08T02:00:00.000Z",
+          sourceOperationId: "billing:pay-1",
+          correlationId: "corr-pay-1",
+        }),
+        { reason: "仍有收款", reasonCode: "VOID" },
+        "2026-09-08T03:00:00.000Z",
+      ),
+    ).toThrow(billingCopy.voidRequiresFullRefund);
+
+    const paid = applyPayment(posted, {
+      paymentId: "pay-1",
+      method: "CASH",
+      amountMinor: 5000,
+      receivedAt: "2026-09-08T02:00:00.000Z",
+      sourceOperationId: "billing:pay-1",
+      correlationId: "corr-pay-1",
+    });
+    const refunded = applyRefund(paid, {
+      refundId: "ref-1",
+      method: "CASH",
+      amountMinor: 2000,
+      reason: "部分退款",
+      reasonCode: "REFUND",
+      refundedAt: "2026-09-08T03:00:00.000Z",
+      sourceOperationId: "billing:ref-1",
+      correlationId: "corr-ref-1",
+    });
+    expect(refunded.paidTotalMinor).toBe(3000);
+    expect(refunded.refundedTotalMinor).toBe(2000);
+    expect(refunded.outstandingMinor).toBe(10000);
+    expect(refunded.payments).toHaveLength(1);
+
+    const unpaid = postDraftCharge(draft());
+    const voided = voidChargeRecord(
+      unpaid,
+      { reason: "误开", reasonCode: "VOID" },
+      "2026-09-08T04:00:00.000Z",
+    );
+    expect(voided.status).toBe("VOIDED");
+    expect(voided.voidReason).toBe("误开");
+    expect(voided.lines).toHaveLength(2);
+
+    const summary = aggregateDailySummary({
+      businessDate: "2026-09-08",
+      clinicTimezone: "Asia/Shanghai",
+      currency: "CNY",
+      charges: [refunded, voided],
+    });
+    expect(summary.postedChargeCount).toBe(1);
+    expect(summary.receivedTotalMinor).toBe(3000);
+    expect(summary.refundTotalMinor).toBe(2000);
+    expect(summary.voidedChargeCount).toBe(1);
+    expect(summary.varianceMinor).toBe(0);
+    expect(summary.varianceAdjusted).toBe(false);
   });
 
   it("exposes catalog items from price snapshots without inventing amounts", () => {

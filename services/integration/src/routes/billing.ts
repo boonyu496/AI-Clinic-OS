@@ -5,6 +5,7 @@ import {
   billingChargeVoidSchema,
   billingCopy,
   billingPaymentCreateSchema,
+  billingRefundCreateSchema,
   BillingRuleError,
   dailySummaryQuerySchema,
   serviceItemSearchSchema,
@@ -181,7 +182,7 @@ function requireAudit(options: BillingRouteOptions): BillingAuditRepository {
   return requireConfigured(
     options.billingAuditRepository,
     "BILLING_AUDIT_UNCONFIGURED",
-    "收费审计尚未配置，系统不会完成收费或付款。",
+    "收费审计尚未配置，系统不会完成收费、付款、作废、退款或日结。",
   );
 }
 
@@ -330,37 +331,64 @@ export function registerBillingRoutes(
     return { data: { charge }, correlationId: request.id };
   });
 
+  app.post("/v1/billing/charges/:chargeId/refunds", async (request) => {
+    const { context, provider, principal } = await resolveAuthorized(
+      request,
+      options,
+      authorizationActionIds.BILLING_REFUND_RECORD,
+    );
+    const chargeId = billingChargeId(request);
+    const input = billingRefundCreateSchema.parse(request.body);
+    const charge = await withAuditedWrite(
+      options,
+      request,
+      principal,
+      context,
+      "BILLING_REFUND_RECORD",
+      chargeId,
+      () =>
+        provider.recordRefund(writeContext(request, context), chargeId, input),
+    );
+    return { data: { charge }, correlationId: request.id };
+  });
+
   app.post("/v1/billing/charges/:chargeId/void", async (request) => {
-    const { context, provider } = await resolveAuthorized(
+    const { context, provider, principal } = await resolveAuthorized(
       request,
       options,
       authorizationActionIds.BILLING_CHARGE_VOID,
     );
+    const chargeId = billingChargeId(request);
     const input = billingChargeVoidSchema.parse(request.body);
-    try {
-      const charge = await provider.voidCharge(
-        writeContext(request, context),
-        billingChargeId(request),
-        input,
-      );
-      return { data: { charge }, correlationId: request.id };
-    } catch (error) {
-      mapBillingError(error);
-    }
+    const charge = await withAuditedWrite(
+      options,
+      request,
+      principal,
+      context,
+      "BILLING_CHARGE_VOID",
+      chargeId,
+      () =>
+        provider.voidCharge(writeContext(request, context), chargeId, input),
+    );
+    return { data: { charge }, correlationId: request.id };
   });
 
   app.get("/v1/billing/daily-summary", async (request) => {
-    const { context, provider } = await resolveAuthorized(
+    const { context, provider, principal } = await resolveAuthorized(
       request,
       options,
       authorizationActionIds.BILLING_DAILY_SUMMARY_READ,
     );
     const query = dailySummaryQuerySchema.parse(request.query);
-    try {
-      const dailySummary = await provider.getDailySummary(context, query);
-      return { data: { dailySummary }, correlationId: request.id };
-    } catch (error) {
-      mapBillingError(error);
-    }
+    const dailySummary = await withAuditedWrite(
+      options,
+      request,
+      principal,
+      context,
+      "BILLING_DAILY_SUMMARY_READ",
+      undefined,
+      () => provider.getDailySummary(context, query),
+    );
+    return { data: { dailySummary }, correlationId: request.id };
   });
 }

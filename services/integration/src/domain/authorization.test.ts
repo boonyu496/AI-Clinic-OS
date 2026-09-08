@@ -67,6 +67,7 @@ describe("authorization action catalog", () => {
       "BILLING_CHARGE_POST",
       "BILLING_PAYMENT_RECORD",
       "BILLING_CHARGE_VOID",
+      "BILLING_REFUND_RECORD",
       "BILLING_DAILY_SUMMARY_READ",
       "CLINIC_PROFILE_READ",
       "CLINIC_STAFF_ROSTER_READ",
@@ -197,6 +198,11 @@ describe("authorization action catalog", () => {
       requiredQualification: null,
     });
     expect(authorizationActionCatalog.BILLING_PAYMENT_RECORD).toEqual({
+      resourceKind: "BILLING",
+      allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.BILLING_REFUND_RECORD).toEqual({
       resourceKind: "BILLING",
       allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
       requiredQualification: null,

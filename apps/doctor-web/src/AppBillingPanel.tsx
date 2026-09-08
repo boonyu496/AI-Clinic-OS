@@ -4,10 +4,14 @@ import {
   ClinicApiError,
   createBillingCharge,
   getBillableServiceItems,
+  getBillingDailySummary,
   postBillingCharge,
   recordBillingPayment,
+  recordBillingRefund,
+  voidBillingCharge,
   type BillableServiceItem,
   type BillingCharge,
+  type BillingDailySummary,
 } from "./api/clinic-api";
 
 function errorMessage(error: unknown): string {
@@ -39,6 +43,9 @@ export function BillingPanel() {
   const [quantity, setQuantity] = useState("1");
   const [charge, setCharge] = useState<BillingCharge>();
   const [paymentMinor, setPaymentMinor] = useState("");
+  const [refundMinor, setRefundMinor] = useState("");
+  const [voidReason, setVoidReason] = useState("");
+  const [dailySummary, setDailySummary] = useState<BillingDailySummary>();
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -77,6 +84,13 @@ export function BillingPanel() {
     }
   }
 
+  const canVoid =
+    charge &&
+    charge.status !== "VOIDED" &&
+    (charge.status === "DRAFT" || charge.paidTotalMinor === 0);
+  const canRefund =
+    charge && charge.status === "POSTED" && charge.paidTotalMinor > 0;
+
   return (
     <section aria-label="经营收费" className="billing-shell-page">
       <header className="page-heading">
@@ -85,7 +99,7 @@ export function BillingPanel() {
           <h2>经营收费</h2>
           <p>
             {state === "configured"
-              ? "服务项目价目来自 ERP 快照；付款只登记现金或外部已确认结果。"
+              ? "服务项目价目来自 ERP 快照；付款只登记现金或外部已确认结果。作废与退款保留原单，日结差异只显示不改账。"
               : "服务项目、收费记录和日报由独立经营来源提供。"}
           </p>
         </div>
@@ -110,7 +124,7 @@ export function BillingPanel() {
               <strong>经营收费来源已就绪</strong>
               <p>
                 单价由 ERP
-                价目快照写入收费单。此页面不是第二套账，也不提供作废、退款或日结。
+                价目快照写入收费单。此页面不是第二套账。作废/退款保留历史；日结差异不会被自动调整。
               </p>
             </>
           )}
@@ -181,11 +195,13 @@ export function BillingPanel() {
               <p>
                 应收 {formatMinor(charge.chargeTotalMinor, charge.currency)} ·
                 已收 {formatMinor(charge.paidTotalMinor, charge.currency)} ·
+                退款 {formatMinor(charge.refundedTotalMinor, charge.currency)} ·
                 欠款 {formatMinor(charge.outstandingMinor, charge.currency)}
               </p>
               <p>
                 状态 {charge.status} / {charge.settlementStatus}
               </p>
+              {charge.voidReason && <p>作废原因 {charge.voidReason}</p>}
               {charge.status === "DRAFT" && (
                 <Button
                   disabled={busy}
@@ -231,8 +247,114 @@ export function BillingPanel() {
                   </Button>
                 </>
               )}
+              {canRefund && (
+                <>
+                  <label>
+                    退款金额（分）
+                    <input
+                      aria-label="退款金额"
+                      inputMode="numeric"
+                      value={refundMinor}
+                      onChange={(event) => setRefundMinor(event.target.value)}
+                    />
+                  </label>
+                  <Button
+                    disabled={busy || !refundMinor}
+                    onClick={() =>
+                      run(async () => {
+                        setCharge(
+                          await recordBillingRefund(
+                            charge.id,
+                            {
+                              method: "CASH",
+                              amountMinor: Number(refundMinor),
+                              reason: "页面登记退款",
+                            },
+                            newKey(),
+                          ),
+                        );
+                        setRefundMinor("");
+                      })
+                    }
+                  >
+                    登记退款
+                  </Button>
+                </>
+              )}
+              {canVoid && (
+                <>
+                  <label>
+                    作废原因
+                    <input
+                      aria-label="作废原因"
+                      value={voidReason}
+                      onChange={(event) => setVoidReason(event.target.value)}
+                    />
+                  </label>
+                  <Button
+                    disabled={busy || !voidReason}
+                    onClick={() =>
+                      run(async () => {
+                        setCharge(
+                          await voidBillingCharge(
+                            charge.id,
+                            { reason: voidReason },
+                            newKey(),
+                          ),
+                        );
+                        setVoidReason("");
+                      })
+                    }
+                  >
+                    作废收费单
+                  </Button>
+                </>
+              )}
             </Card>
           )}
+
+          <Card title="日结汇总">
+            <Button
+              disabled={busy}
+              onClick={() =>
+                run(async () => {
+                  setDailySummary(await getBillingDailySummary(todayDate()));
+                })
+              }
+            >
+              查看今日日结
+            </Button>
+            {dailySummary && (
+              <>
+                <p>
+                  已过账 {dailySummary.postedChargeCount} 笔 · 实收{" "}
+                  {formatMinor(
+                    dailySummary.receivedTotalMinor,
+                    dailySummary.currency,
+                  )}{" "}
+                  · 欠款{" "}
+                  {formatMinor(
+                    dailySummary.outstandingTotalMinor,
+                    dailySummary.currency,
+                  )}{" "}
+                  · 退款{" "}
+                  {formatMinor(
+                    dailySummary.refundTotalMinor,
+                    dailySummary.currency,
+                  )}
+                </p>
+                <p>
+                  差异{" "}
+                  {formatMinor(
+                    Math.abs(dailySummary.varianceMinor),
+                    dailySummary.currency,
+                  )}
+                  {dailySummary.varianceMinor < 0 ? "（少）" : ""} ·
+                  系统不会自动改账
+                </p>
+              </>
+            )}
+          </Card>
         </>
       )}
 
@@ -240,7 +362,7 @@ export function BillingPanel() {
 
       <p className="billing-shell-page__notice">
         {state === "configured"
-          ? "收费是经营记录，不是临床记录、处方或发药确认。单价不得手填；作废、退款和日结不在本页。"
+          ? "收费是经营记录，不是临床记录、处方或发药确认。单价不得手填；作废与退款保留原单，日结差异只显示。"
           : "收费是经营记录，不是临床记录、处方、支付、发药确认或财务报表。此页面不提供收费、作废、支付、退款、发票、税务或库存操作。"}
       </p>
     </section>
