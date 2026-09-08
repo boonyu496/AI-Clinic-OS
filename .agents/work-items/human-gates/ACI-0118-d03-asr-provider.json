@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI-0118-D03-ASR-PROVIDER",
+  "work_item_id": "ACI-0118",
+  "state": "PENDING",
+  "approver_role": "CLINICAL_PRIVACY_AND_SECURITY_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_REAL_ASR_PROVIDER_OR_AUDIO_EGRESS",
+  "safe_default": "STOP_NO_WRITE",
+  "required_evidence": [
+    "D-03 written decision covering ASR or local processing, data location/protocol, model purpose, deletion/retention, cost, and degradation.",
+    "Runtime remains RuntimeLockedAsrBatchTranscriptionProvider until this gate is GRANTED.",
+    "No real provider adapter, credentials, audio egress, or public transcription route."
+  ],
+  "note": "R2 reviewed SHA 65f707a locked seam. Fake adapter is SYNTHETIC_TEST_ONLY. This gate is not granted. Direct delivery write does not constitute D-03 approval.",
+  "integrity_sha256": "2405fa938865d084a58c3514070dc951019be8178113f239e3a860d9ac52accd"
+}

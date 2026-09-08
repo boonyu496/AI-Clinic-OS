@@ -1,0 +1,111 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "68a60ce2-3dba-41e6-a2bb-622af52a89f1",
+  "work_item_id": "ACI-0118",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "correlation_id": "4156df6c-12fa-43a6-b826-1e20601f55b0",
+  "causation_id": "1cb53094-a649-437b-a55a-0943a32595bf",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/evidence/DLV00-CLOSURE-D01-RECORD.md",
+        "integrity_sha256": "f646fad4799d0e0e824a2128bb55da7a125d6593fb5ddb61e665c0fd80dd7e67",
+        "classification": "NO_PATIENT_DATA",
+        "note": "DLV-00 owner closure unlocks construction review; it does not authorize real ASR."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "f60ef9b63183fe05ac9be4f452d8aefeef770197ebaba6b0573a37f9f43805d7"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "code",
+      "uri": "git://delivery/dlv00-clean-baseline@65f707a89388a2a7befee52eb69dc8322e484236",
+      "integrity_sha256": "65f707a89388a2a7befee52eb69dc8322e484236000000000000000000000000",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Locked batch ASR seam candidate. Trailing zeros pad the 40-char commit SHA."
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/adr/ADR-009-CLINICAL-SCRIBE-CONSENT-AND-AUDIO-LIFECYCLE.md",
+      "integrity_sha256": "0494118c4b6a627c0809d65ef7da510a5ed5d9abcb38c0a3f363d3b9fa6d0110",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Accept-transcript must delete audio earlier than 24h."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI-0118-D03-ASR-PROVIDER",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "CLINICAL_PRIVACY_AND_SECURITY_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["decision", "contract", "test"]
+      }
+    ]
+  },
+  "objective": "Independently review ACI-0118 candidate 65f707a (locked batch ASR provider seam + synthetic fake). Re-run seam tests. Do not implement wiring, real ASR, or accept-transcript deletion in this review.",
+  "non_goals": [
+    "Do not add routes, persistence, speaker labels, or note drafts.",
+    "Do not connect a real ASR provider.",
+    "Do not reopen closed PR #1.",
+    "Do not claim INTEGRATION-VERIFIED or PRODUCTION-READY."
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0118.json",
+    ".agents/work-items/task-requests/ACI-0118.json",
+    ".agents/work-items/handoffs/ACI-0118.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/human-gates/ACI-0118-d03-asr-provider.json",
+    ".agents/work-items/evidence/ACI-0118-r2-*",
+    ".agents/work-items/validation-reports/ACI-0118*.json",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "forbidden_actions": [
+    "Modify adapters, ports, routes, or Doctor Web in this review.",
+    "Grant D-03 or add a real provider.",
+    "Push directly to delivery/dlv00-clean-baseline."
+  ],
+  "inputs": [
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/ports/asr-batch-transcription-provider.ts",
+      "integrity_sha256": "1ae3a20177e8e3949f8aa93b3e077747f11bd143e1a31431af9b7a8a345a67dc",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ASR batch transcription port."
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/adapters/asr/asr-batch-transcription-provider.test.ts",
+      "integrity_sha256": "a3d2fbc0b66000f13f365be91e1cb28fd93761eeb338dbe89e41d1256eda1b94",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Seam unit tests re-run by the reviewer."
+    }
+  ],
+  "expected_outputs": [
+    "Independent review scored against the queue and ADR-009.",
+    "ValidationReport with exact SHA and re-run test evidence.",
+    "Pending D-03 gate record."
+  ],
+  "acceptance_criteria": [
+    "Review names SHA 65f707a89388a2a7befee52eb69dc8322e484236.",
+    "Seam tests are re-run; result is recorded without upgrading missing wiring to implemented.",
+    "Real ASR remains STOP_NO_WRITE.",
+    "No product files change in this review."
+  ],
+  "fallback": "If the seam is unsafe or a real provider is present, conclude FAIL and keep STOP_NO_WRITE.",
+  "integrity_sha256": "404a7c333ae32d9946f3ad342993bed512d1037396a20dcb261908cc3c6d7a0d"
+}
