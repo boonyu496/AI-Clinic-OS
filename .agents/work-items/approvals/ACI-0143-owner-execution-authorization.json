@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0143-EXEC-20260908",
+  "work_item_id": "ACI-0143",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-08T20:13:38+08:00",
+  "authorization_source": "direct project-owner instruction in the current Codex conversation",
+  "owner_instruction_summary": "由你开始执行这三项。",
+  "scope": "修复过期 NEXT-TASK-ROADMAP，建立受控登录重整工单，并从 delivery/dlv00-clean-baseline@482a75a 的干净隔离工作树选择性重整员工登录代码包。仅限 development/test、合成身份和无患者数据。",
+  "authorized_actions": [
+    "更新 NEXT-TASK-ROADMAP 与必要治理索引，使其指向当前交付基线和 ACI-0143",
+    "建立 ACI-0143 受控 WorkItem、TaskRequest、人类门禁与交接记录",
+    "选择性移植历史 ACI-0108 的员工邀请、持久身份域、会话撤销和 MFA 基础设施",
+    "以新迁移编号适配当前 0001-0018 迁移历史",
+    "补齐 Doctor Web 员工 OIDC Authorization Code + PKCE 登录、callback 和退出代码包",
+    "执行本地/合成测试并提交隔离候选供独立复核"
+  ],
+  "not_authorized": [
+    "不连接真实 OIDC、Medplum、ERPNext/Marley 或真实员工/患者数据",
+    "不新增患者账户、患者自助注册或患者端路由",
+    "不签署第 13.1 或 13.2 节，不启动真实试点或生产",
+    "不关闭 D-06A、D-06B、D-07 或依赖漏洞阻塞",
+    "不做最终验收、merge、push origin 或 deploy"
+  ],
+  "final_acceptance_gate": "身份、权限、审计和迁移属于高风险范围；候选必须由非 codex@host 主体独立复核并签发 ValidationReport，之后由项目所有者另行接受和授权合入。",
+  "integrity_sha256": "a0143e0100000000000000000000000000000000000000000000000000000001"
+}

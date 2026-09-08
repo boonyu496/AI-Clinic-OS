@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0143-BEFORE-IMPLEMENTATION",
+  "work_item_id": "ACI-0143",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Codex conversation",
+  "owner_instruction_summary": "由你开始执行这三项。",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "implementation_authorization_scope": "SYNTHETIC_DEVELOPMENT_TEST_ONLY",
+  "required_evidence": [
+    "候选基于 delivery/dlv00-clean-baseline@482a75a 干净隔离工作树",
+    "历史 ACI-0108 仅作为选择性移植来源，不整分支合并",
+    "迁移 0001-0018 不改写，新身份迁移使用后续编号",
+    "生产身份装配不再因持久身份域仓储缺失而固定失败关闭",
+    "浏览器访问令牌只保存在内存，PKCE/CSRF 状态为一次性",
+    "implementation 为 codex@host；validation 必须由非 codex@host 主体执行"
+  ],
+  "note": "本门禁仅授权代码候选和合成测试，不授权真实 IdP、真实员工、merge、push、试点或部署。",
+  "execution_authorization_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-execution-authorization.json",
+    "integrity_sha256": "a0143e0100000000000000000000000000000000000000000000000000000001"
+  },
+  "integrity_sha256": "a0143e0100000000000000000000000000000000000000000000000000000002"
+}
