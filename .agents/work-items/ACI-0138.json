@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0138",
   "title": "ACI-0138 上线与回退决策包（第 13.2 节）",
   "construction_phase": "RELEASE_PREP",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -57,11 +57,15 @@
     "uri": "repo://.agents/work-items/task-requests/ACI-0138.json",
     "integrity_sha256": "771a84b87c0caf678de51786cf943f9ddd825429828f5759048ecad9ca75ce13"
   },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0138.json",
+    "integrity_sha256": "593a4d934ce789c04ba478b6feafb107bb7661d908526664c357f865eea32c84"
+  },
   "implementation_approval_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0138-owner-execution-authorization.json",
     "integrity_sha256": "a4e64402aebfe79d286f7565d1b4be59e1e6dbf6dd8fc5d0f48e437daa84383b"
   },
   "dependencies": ["ACI-0137"],
-  "notes": "隔离工作树 C:/Temp/aci0138-go-live-decision；分支 cursor/aci-0138-go-live-rollback-pack；基线 delivery/dlv00-clean-baseline@4d345db。未 merge、未 push、未部署。",
+  "notes": "隔离候选 exact commit 1d5c071a58040cc6843a2758b00f44f9a409a506（tree 14f32e756c52100fe258585acebb30a51be8ce88）。自测 PASS。待非实施者独立复核。未 merge、未 push、未部署。",
   "integrity_sha256": "a0138e0100000000000000000000000000000000000000000000000000000004"
 }

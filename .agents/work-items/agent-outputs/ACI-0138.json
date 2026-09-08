@@ -1,0 +1,178 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0a6b24d3-7e51-4088-a249-5d203b1f7450",
+  "work_item_id": "ACI-0138",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": ["orchestrator", "verification-release"],
+  "correlation_id": "8d4f02b1-5c39-4e66-a027-3b0e1f9d5238",
+  "causation_id": "7c3e91a0-4b28-4d55-8f16-2a9d0e8c4127",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0138-owner-execution-authorization.json",
+        "integrity_sha256": "a4e64402aebfe79d286f7565d1b4be59e1e6dbf6dd8fc5d0f48e437daa84383b",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者下达「继续实施执行ACI-0138」；只授权 development/test 决策文档，不授权正式上线签字或生产启用。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0138a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec013801"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0138-owner-execution-authorization.json",
+      "integrity_sha256": "a4e64402aebfe79d286f7565d1b4be59e1e6dbf6dd8fc5d0f48e437daa84383b",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0138.json",
+      "integrity_sha256": "771a84b87c0caf678de51786cf943f9ddd825429828f5759048ecad9ca75ce13",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0138-self-validation.md",
+      "integrity_sha256": "cfa3e06aace5b40b5111042c6f6d5d445c2af0f17e0ea62163a70af0b0da2e3d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://infra/operations/go-live-decision/evidence/ACI-0138-go-live-rollback-decision.json",
+      "integrity_sha256": "0727d0e7ba53d61ef9c5dc9ac6913eaf0a1b01afd4a2d9f5c654c9c7954c5e97",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0138-GO-LIVE-SIGNOFF",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "go_live_criteria_ids",
+          "rollback_action_ids",
+          "go_live_forbidden_without_section_13_2",
+          "production_ready_forbidden",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "candidate": {
+    "branch": "cursor/aci-0138-go-live-rollback-pack",
+    "base_commit": "4d345db06efbe69ea91456c66e4c6d3b948308a7",
+    "commit": "1d5c071a58040cc6843a2758b00f44f9a409a506",
+    "tree": "14f32e756c52100fe258585acebb30a51be8ce88",
+    "worktree": "C:/Temp/aci0138-go-live-decision"
+  },
+  "summary": "ACI-0138 在干净隔离基线实现了第 13.2 节上线/回退决策包。自测通过：13 项上线条件、5 项回退动作、缺少三方正式上线签字时 GO_LIVE_FORBIDDEN、声称 PRODUCTION-READY 失败关闭、回退停写/纸质/只读。候选待非实施者独立复核，不是正式生产启用。",
+  "artifacts": [
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0138.json",
+      "integrity_sha256": "771a84b87c0caf678de51786cf943f9ddd825429828f5759048ecad9ca75ce13",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0138-self-validation.md",
+      "integrity_sha256": "cfa3e06aace5b40b5111042c6f6d5d445c2af0f17e0ea62163a70af0b0da2e3d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "git://cursor/aci-0138-go-live-rollback-pack@1d5c071a58040cc6843a2758b00f44f9a409a506/docs/adr/ADR-027-GO-LIVE-AND-ROLLBACK-DECISION-PACK.md",
+      "integrity_sha256": "98d531a1963e29be56d0eabe9d5d103b50ce1f9f36de8397f8e5edde65093504",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "git://cursor/aci-0138-go-live-rollback-pack@1d5c071a58040cc6843a2758b00f44f9a409a506/infra/operations/go-live-decision/run-go-live-decision.mjs",
+      "integrity_sha256": "554549f9ee49c0585da96aaf64d13a3c9fe1ef43847c1eddd5e2dc49fb0fd6e0",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://infra/operations/go-live-decision/evidence/ACI-0138-go-live-rollback-decision.json",
+      "integrity_sha256": "0727d0e7ba53d61ef9c5dc9ac6913eaf0a1b01afd4a2d9f5c654c9c7954c5e97",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ADR-027 上线与回退决策包",
+    "docs/20-GO-LIVE-ROLLBACK.md",
+    "pnpm test:go-live-decision self-test gate"
+  ],
+  "validation_summary": {
+    "go_live_decision_self_test": "PASS",
+    "full_tests": "Integration 558 PASS / 2 skipped; Doctor Web 26 PASS",
+    "typecheck": "PASS",
+    "eslint": "PASS",
+    "touched_file_prettier": "PASS",
+    "build": "PASS"
+  },
+  "risk_and_fallback": "任何正式上线、自动部署或 PRODUCTION-READY 声称均 STOP_NO_WRITE。实施者未自我验收；未 merge、未 push、未部署。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "由非 cursor@host 独立复核 exact candidate 1d5c071a58040cc6843a2758b00f44f9a409a506",
+      "独立重跑 pnpm test:go-live-decision",
+      "确认上线条件 ID、回退动作、禁止正式上线、禁止 PRODUCTION-READY",
+      "最后由项目所有者决定是否签署人类门禁「正式上线签字」；本候选本身不等于该签字"
+    ],
+    "blocked_by": [
+      "GATE-ACI0138-INDEPENDENT-REVIEW",
+      "GATE-ACI0138-GO-LIVE-SIGNOFF"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0138-owner-execution-authorization.json",
+        "integrity_sha256": "a4e64402aebfe79d286f7565d1b4be59e1e6dbf6dd8fc5d0f48e437daa84383b",
+        "classification": "NO_PATIENT_DATA"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/cursor@host",
+      "integrity_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/antigravity@host",
+      "integrity_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/project_owner@ai-clinic-os",
+      "integrity_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED",
+    "attestation": "实施者 cursor@host 已完成上线/回退决策包自测并只生成自验证证据；独立 ValidationReport 尚未完成，实施者未自我验收。"
+  },
+  "integrity_sha256": "a0138e0100000000000000000000000000000000000000000000000000000005"
+}

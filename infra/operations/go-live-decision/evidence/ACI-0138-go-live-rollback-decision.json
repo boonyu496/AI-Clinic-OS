@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "evidenceGrade": "TESTED",
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "correlationId": "ba2e24c5-9ed6-4dbc-be80-92d1713173f5",
+  "goLiveCriteria": 13,
+  "rollbackActions": 5,
+  "blockedCount": 12,
+  "notClaimed": [
+    "CONTROLLED_PILOT_READY",
+    "INTEGRATION-VERIFIED",
+    "E2E-VERIFIED",
+    "PRODUCTION-READY"
+  ],
+  "writtenAt": "2026-09-08T11:44:59.764Z"
+}
