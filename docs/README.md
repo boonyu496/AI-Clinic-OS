@@ -19,6 +19,8 @@
 | [15-DEPLOYMENT.md](./15-DEPLOYMENT.md)                                                           | DRAFT    | 本地开发与未来部署边界                                   |
 | [16-TEST-STRATEGY.md](./16-TEST-STRATEGY.md)                                                     | BASELINE | 分层测试与安全回归                                       |
 | [17-CLINIC-TRAINING.md](./17-CLINIC-TRAINING.md)                                                 | DRAFT    | 合成彩排用诊所培训；不是生产启用                         |
+| [18-PAPER-CONTINUITY.md](./18-PAPER-CONTINUITY.md)                                               | DRAFT    | 系统不可写时的纸质/手工连续性；恢复后禁止静默覆盖        |
+| [19-PILOT-MONITOR.md](./19-PILOT-MONITOR.md)                                                     | DRAFT    | 限量试点监控信号表；不是试点已启动                       |
 | [governance/MULTI-AI-COLLABORATION-PROTOCOL.md](./governance/MULTI-AI-COLLABORATION-PROTOCOL.md) | BASELINE | 多 AI 轮流开发总纲（在岗锁、防脱轨、评审分级、归档规范） |
 | [governance/HANDOFF-PROTOCOL.md](./governance/HANDOFF-PROTOCOL.md)                               | BASELINE | 三层交接协议与执行 AI 身份                               |
 | [governance/NEXT-TASK-ROADMAP.md](./governance/NEXT-TASK-ROADMAP.md)                             | BASELINE | 下一步任务推荐顺序                                       |

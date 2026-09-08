@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0137",
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "evidenceGradeCeiling": "TESTED",
+  "safeDefault": "STOP_NO_WRITE",
+  "paperContinuityDocument": "docs/18-PAPER-CONTINUITY.md",
+  "pilotMonitorDocument": "docs/19-PILOT-MONITOR.md",
+  "realPlatforms": "NOT_PROVISIONED",
+  "d06a": "STOP_UNTIL_D06A",
+  "d06b": "NOT_CLOSED",
+  "d07": "NOT_SIGNED",
+  "section131SignOff": "NOT_SIGNED",
+  "pilotStarted": false,
+  "autoPostPaperToSystemsOfRecord": false,
+  "paperForms": [
+    "PAPER-VISIT",
+    "PAPER-RX",
+    "PAPER-CHARGE",
+    "PAPER-DISPENSE",
+    "PAPER-RECONCILE"
+  ],
+  "monitorSignals": [
+    "MON-LIVENESS",
+    "MON-READINESS",
+    "MON-AUDIT-FAIL-CLOSED",
+    "MON-SENSITIVE-LOGS",
+    "MON-TLS",
+    "MON-BACKUP-DRILL",
+    "MON-MIGRATION-LAB",
+    "MON-P0-REHEARSAL",
+    "MON-PAPER-DRILL",
+    "MON-D06A",
+    "MON-D06B",
+    "MON-D07",
+    "MON-GATE-131",
+    "MON-STOP-WRITE",
+    "MON-P0-INCIDENTS"
+  ],
+  "section131Checklist": [
+    "CLEAN_REPRODUCIBLE_SHA",
+    "PRODUCTION_IAM_MFA_E2E",
+    "REAL_MEDPLUM_ERP_SYNTHETIC_INTEGRATION",
+    "FIXED_CLINICAL_SAFETY_REGRESSION",
+    "VOICE_PROVIDER_WRITTEN_APPROVAL",
+    "SELF_DISPENSE_POLICY_WRITTEN_APPROVAL",
+    "DOCTOR_ONSITE_A11Y_E2E",
+    "OPS_SECURITY_PRINT_PAPER_DRILL",
+    "MIN_APPROVED_REAL_DATA_AND_PILOT_PACK"
+  ],
+  "blockedUntilSigned": [
+    "PRODUCTION_IAM_MFA_E2E",
+    "REAL_MEDPLUM_ERP_SYNTHETIC_INTEGRATION",
+    "VOICE_PROVIDER_WRITTEN_APPROVAL",
+    "DOCTOR_ONSITE_A11Y_E2E",
+    "MIN_APPROVED_REAL_DATA_AND_PILOT_PACK"
+  ],
+  "coverageFiles": [
+    "docs/17-CLINIC-TRAINING.md",
+    "testing/rehearsal/run-p0-rehearsal.mjs",
+    "infra/operations/recovery-lab/run-recovery-drill.mjs",
+    "scripts/migration-lab/run-migration-lab.mjs",
+    "infra/security/deployment-security-baseline.json"
+  ]
+}

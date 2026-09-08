@@ -42,7 +42,7 @@ jobs:
         run: pnpm scan:sensitive-logs
 
       - name: Validate TLS, secret, port and recovery controls
-        run: pnpm validate:deployment-security && pnpm test:recovery-drill && pnpm test:migration-lab && pnpm test:p0-rehearsal
+        run: pnpm validate:deployment-security && pnpm test:recovery-drill && pnpm test:migration-lab && pnpm test:p0-rehearsal && pnpm test:pilot-monitor
 
       - name: Run repository verification
         run: pnpm verify
