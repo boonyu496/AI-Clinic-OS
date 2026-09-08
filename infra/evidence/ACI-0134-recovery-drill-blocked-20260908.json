@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "workItemId": "ACI-0134",
+  "classification": "NO_PATIENT_DATA",
+  "evidenceLevel": "BLOCKER_RECORD",
+  "productionReady": false,
+  "candidateBase": "1fcf5138b4052f7afe09be7cc3a3ad9286570f44",
+  "attemptedAt": "2026-09-08T07:32:25Z",
+  "status": "NOT_RUN_DOCKER_ENGINE_UNAVAILABLE",
+  "clientVersionObserved": "29.5.3",
+  "composeVersionObserved": "5.1.4",
+  "engineStatus": "UNREACHABLE",
+  "rpoMeasuredSeconds": null,
+  "rtoMeasuredSeconds": null,
+  "humanAcceptance": "NOT_REQUESTED",
+  "note": "Docker Desktop was installed but its Linux engine was unavailable. Windows denied access to start the Docker Desktop service, so no database containers, backup, restore, or patient data operation occurred.",
+  "requiredNextAction": "Start an approved Docker Linux engine, run node infra/operations/recovery-lab/run-recovery-drill.mjs, review secret-free JSON output and cleanup, then replace this blocker with an executed drill evidence record before acceptance.",
+  "limitations": [
+    "The recovery mechanism passed its no-Docker encryption and threshold self-test only.",
+    "No RPO or RTO result exists until the isolated Docker recovery drill runs.",
+    "Production Medplum, ERPNext, MinIO, Redis, KMS, off-site backup, and reconciliation remain unverified."
+  ]
+}

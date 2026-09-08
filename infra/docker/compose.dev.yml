@@ -8,7 +8,7 @@ services:
       POSTGRES_PASSWORD: ${CLINIC_POSTGRES_PASSWORD}
       POSTGRES_USER: ${CLINIC_POSTGRES_USER}
     ports:
-      - "${CLINIC_POSTGRES_PORT:-5432}:5432"
+      - "127.0.0.1:${CLINIC_POSTGRES_PORT:-5432}:5432"
     volumes:
       - clinic-postgres-data:/var/lib/postgresql/data
     healthcheck:
@@ -29,7 +29,7 @@ services:
       - --appendonly
       - "yes"
     ports:
-      - "${CLINIC_REDIS_PORT:-6379}:6379"
+      - "127.0.0.1:${CLINIC_REDIS_PORT:-6379}:6379"
     volumes:
       - clinic-redis-data:/data
     healthcheck:
@@ -55,8 +55,8 @@ services:
       MINIO_ROOT_PASSWORD: ${CLINIC_MINIO_ROOT_PASSWORD}
       MINIO_ROOT_USER: ${CLINIC_MINIO_ROOT_USER}
     ports:
-      - "${CLINIC_MINIO_API_PORT:-9000}:9000"
-      - "${CLINIC_MINIO_CONSOLE_PORT:-9001}:9001"
+      - "127.0.0.1:${CLINIC_MINIO_API_PORT:-9000}:9000"
+      - "127.0.0.1:${CLINIC_MINIO_CONSOLE_PORT:-9001}:9001"
     volumes:
       - clinic-minio-data:/data
     healthcheck:

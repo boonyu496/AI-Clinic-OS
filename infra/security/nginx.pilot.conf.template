@@ -1,0 +1,32 @@
+# ACI-0134 reviewable reverse-proxy template. It is not activated by this task.
+# The certificate and key must be injected as managed secret files at runtime.
+
+server {
+    listen 80 default_server;
+    server_name _;
+    return 308 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2 default_server;
+    server_name _;
+
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_certificate /run/secrets/tls_certificate;
+    ssl_certificate_key /run/secrets/tls_private_key;
+    ssl_session_cache shared:TLS:10m;
+    ssl_session_timeout 10m;
+    ssl_session_tickets off;
+
+    server_tokens off;
+    client_max_body_size 10m;
+
+    location / {
+        proxy_pass http://integration:3001;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Request-Id $request_id;
+    }
+}

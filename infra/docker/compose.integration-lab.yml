@@ -11,7 +11,7 @@ services:
       POSTGRES_USER: ${INTEGRATION_LAB_POSTGRES_USER}
       POSTGRES_PASSWORD: ${INTEGRATION_LAB_POSTGRES_PASSWORD}
     ports:
-      - "${INTEGRATION_LAB_POSTGRES_PORT:-55432}:5432"
+      - "127.0.0.1:${INTEGRATION_LAB_POSTGRES_PORT:-55432}:5432"
     volumes:
       - integration-lab-postgres-data:/var/lib/postgresql/data
     healthcheck:
@@ -32,7 +32,7 @@ services:
       POSTGRES_USER: ${MEDPLUM_LAB_POSTGRES_USER}
       POSTGRES_PASSWORD: ${MEDPLUM_LAB_POSTGRES_PASSWORD}
     ports:
-      - "${MEDPLUM_LAB_POSTGRES_PORT:-55433}:5432"
+      - "127.0.0.1:${MEDPLUM_LAB_POSTGRES_PORT:-55433}:5432"
     command:
       - postgres
       - -c
@@ -59,7 +59,7 @@ services:
       - --requirepass
       - ${MEDPLUM_LAB_REDIS_PASSWORD}
     ports:
-      - "${MEDPLUM_LAB_REDIS_PORT:-56379}:6379"
+      - "127.0.0.1:${MEDPLUM_LAB_REDIS_PORT:-56379}:6379"
     volumes:
       - integration-lab-medplum-redis-data:/data
     healthcheck:
@@ -84,7 +84,7 @@ services:
       medplum-redis:
         condition: service_healthy
     ports:
-      - "${MEDPLUM_LAB_HTTP_PORT:-8103}:8103"
+      - "127.0.0.1:${MEDPLUM_LAB_HTTP_PORT:-8103}:8103"
     command:
       - env
     environment:

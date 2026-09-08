@@ -1,0 +1,49 @@
+name: ai-clinic-os-recovery-lab
+
+# ACI-0134 synthetic-only recovery drill. No host ports or durable production
+# data are used. Credentials are generated in memory by run-recovery-drill.mjs.
+
+services:
+  recovery-source:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${RECOVERY_LAB_POSTGRES_DB:?required}
+      POSTGRES_USER: ${RECOVERY_LAB_POSTGRES_USER:?required}
+      POSTGRES_PASSWORD: ${RECOVERY_LAB_POSTGRES_PASSWORD:?required}
+    volumes:
+      - recovery-source-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    networks:
+      - recovery-lab
+
+  recovery-target:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${RECOVERY_LAB_POSTGRES_DB:?required}
+      POSTGRES_USER: ${RECOVERY_LAB_POSTGRES_USER:?required}
+      POSTGRES_PASSWORD: ${RECOVERY_LAB_POSTGRES_PASSWORD:?required}
+    volumes:
+      - recovery-target-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    networks:
+      - recovery-lab
+
+networks:
+  recovery-lab:
+    internal: true
+
+volumes:
+  recovery-source-data:
+  recovery-target-data:

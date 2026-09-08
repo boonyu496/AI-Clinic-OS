@@ -8,8 +8,8 @@
 
 ```powershell
 docker compose --env-file .env -f infra/docker/compose.dev.yml up -d
-pnpm --filter @ai-clinic/integration run db:migrate
-pnpm dev
+corepack pnpm --filter @ai-clinic/integration run db:migrate
+corepack pnpm dev
 ```
 
 `docker compose ... config` 必须在提交前通过。开发凭据不得复用于共享、试点或生产环境。
@@ -43,3 +43,32 @@ corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/live
 - AI/ASR/知识服务降级演练。
 
 当前 compose 文件不是生产模板。
+
+## ACI-0134 安全与恢复基线
+
+`infra/security/deployment-security-baseline.json` 是可机检的 development/test 契约，不是生产配置或安全签字：
+
+- 外部入口只允许 TLS 1.2/1.3，明文 HTTP 只能重定向；证书和私钥必须由运行时托管 secret 文件注入，仓库、镜像层、浏览器存储和普通日志禁止承载 secret；
+- secret 必须具备 `CREATED → ACTIVE → ROTATING → REVOKED → DESTROYED` 生命周期，轮换需重叠验证，撤销/销毁需保留不含 secret 值的证据；
+- 当前开发与合成联调 Compose 的宿主端口全部显式绑定 `127.0.0.1`。数据库、Redis、Medplum 实验室端口、MinIO API/控制台不得直接成为公网入口；
+- `infra/security/nginx.pilot.conf.template` 仅冻结反向代理契约。没有已批准域名、托管证书、固定镜像 digest、私有网络和安全责任人验收时不得启用为生产入口。
+
+静态及负向门禁：
+
+```powershell
+corepack pnpm validate:deployment-security
+corepack pnpm scan:loopback-ports
+```
+
+端口扫描器强制限制在 loopback；其结果只证明执行时该工作站所扫端口，不能替代云防火墙、互联网边界或生产主机扫描。
+
+## 备份与恢复演练
+
+暂定目标保持关键数据 `RPO ≤ 15 分钟`、核心临床可用性 `RTO ≤ 4 小时`。`infra/operations/recovery-lab/` 提供不含患者数据的 PostgreSQL 隔离实验室：内存生成凭据和 AES-256-GCM 测试密钥，生成 `pg_dump`、加密、完整性校验、恢复到第二实例、逐行散列比对、测量 RPO/RTO，随后删除容器、卷、密钥和备份文件。
+
+```powershell
+corepack pnpm test:recovery-drill
+node infra/operations/recovery-lab/run-recovery-drill.mjs
+```
+
+第一条只运行无需 Docker 的负向/密码学自测。第二条需要本机 Docker，并输出不含凭据的 JSON。即使合成实验室通过，也不能证明 Medplum、ERPNext/Marley、MinIO、异地副本、生产 KMS、真实证书续期或生产拓扑恢复；恢复后必须由授权人员完成临床/库存/财务对账，再人工批准恢复写入。

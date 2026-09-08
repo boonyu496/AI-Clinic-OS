@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "SYNTHETIC_DEVELOPMENT_TEST_ONLY",
+  "productionReady": false,
+  "tls": {
+    "minimumProtocol": "TLSv1.2",
+    "preferredProtocol": "TLSv1.3",
+    "plaintextBehavior": "REDIRECT_ONLY",
+    "certificateSource": "EXTERNAL_MANAGED_SECRET",
+    "certificateFile": "/run/secrets/tls_certificate",
+    "privateKeyFile": "/run/secrets/tls_private_key",
+    "repositoryPrivateKeysAllowed": false,
+    "expiryWarningDays": 30,
+    "expiryStopDays": 14
+  },
+  "secretLifecycle": {
+    "allowedSources": [
+      "EXTERNAL_SECRET_MANAGER",
+      "DOCKER_SECRET_FILE_FOR_ISOLATED_LAB"
+    ],
+    "forbiddenSources": [
+      "SOURCE_CONTROL",
+      "BROWSER_STORAGE",
+      "IMAGE_LAYER",
+      "ORDINARY_LOG"
+    ],
+    "requiredStates": ["CREATED", "ACTIVE", "ROTATING", "REVOKED", "DESTROYED"],
+    "rotationRequiresOverlapValidation": true,
+    "revocationEvidenceRequired": true,
+    "ordinaryLogValuesAllowed": false,
+    "productionOwnerApprovalRequired": true,
+    "classes": [
+      {
+        "id": "database-credential",
+        "rotationReviewDays": 90,
+        "ownerRole": "SECURITY_OPERATIONS"
+      },
+      {
+        "id": "platform-client-credential",
+        "rotationReviewDays": 90,
+        "ownerRole": "INTEGRATION_OWNER"
+      },
+      {
+        "id": "tls-private-key",
+        "rotationReviewDays": 30,
+        "ownerRole": "SECURITY_OPERATIONS"
+      },
+      {
+        "id": "backup-encryption-key",
+        "rotationReviewDays": 90,
+        "ownerRole": "SECURITY_OPERATIONS"
+      }
+    ]
+  },
+  "recoveryObjectives": {
+    "criticalDataRpoSeconds": 900,
+    "coreClinicalRtoSeconds": 14400,
+    "requiresIsolatedRestore": true,
+    "requiresIntegrityVerification": true,
+    "requiresAuthorizedReconciliationBeforeWriteResume": true,
+    "productionAcceptanceRequired": true
+  },
+  "stopConditions": [
+    "CERTIFICATE_EXPIRES_WITHIN_STOP_WINDOW",
+    "PRIVATE_KEY_FOUND_IN_SOURCE_CONTROL",
+    "SECRET_SOURCE_NOT_ALLOWED",
+    "BACKUP_INTEGRITY_MISMATCH",
+    "RESTORED_DATA_MISMATCH",
+    "RPO_TARGET_EXCEEDED",
+    "RTO_TARGET_EXCEEDED",
+    "PROHIBITED_PORT_EXPOSED"
+  ]
+}

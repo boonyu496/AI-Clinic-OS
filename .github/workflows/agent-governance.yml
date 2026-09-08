@@ -41,5 +41,8 @@ jobs:
       - name: Scan first-party source for sensitive ordinary logs
         run: pnpm scan:sensitive-logs
 
+      - name: Validate TLS, secret, port and recovery controls
+        run: pnpm validate:deployment-security && pnpm test:recovery-drill
+
       - name: Run repository verification
         run: pnpm verify

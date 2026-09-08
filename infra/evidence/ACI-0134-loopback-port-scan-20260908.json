@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "workItemId": "ACI-0134",
+  "classification": "NO_PATIENT_DATA",
+  "evidenceLevel": "LOCAL_WORKSTATION_SNAPSHOT",
+  "productionReady": false,
+  "candidateBase": "1fcf5138b4052f7afe09be7cc3a3ad9286570f44",
+  "command": "corepack pnpm scan:loopback-ports",
+  "target": "127.0.0.1",
+  "scannedAt": "2026-09-08T07:16:44.919Z",
+  "scannedPorts": [
+    80, 443, 3001, 5432, 6379, 8103, 9000, 9001, 55432, 55433, 56379
+  ],
+  "openPorts": [],
+  "prohibitedOpenPorts": [],
+  "passed": true,
+  "limitations": [
+    "This is a loopback snapshot of the implementation workstation only.",
+    "It does not verify an internet perimeter, cloud firewall, production host, or active TLS endpoint.",
+    "No application or database service was started for this scan."
+  ]
+}

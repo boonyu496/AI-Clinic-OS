@@ -15,4 +15,8 @@ Stop the containers without deleting data:
 docker compose --env-file .env -f infra/docker/compose.dev.yml down
 ```
 
+All development and synthetic-lab host ports bind explicitly to `127.0.0.1`.
+They are not approved for LAN or internet exposure. Run
+`corepack pnpm validate:deployment-security` after changing any compose port.
+
 The `latest` MinIO tag is acceptable only for this initial local skeleton. Phase 1 must replace all moving tags with validated immutable versions/digests before any shared pilot.
