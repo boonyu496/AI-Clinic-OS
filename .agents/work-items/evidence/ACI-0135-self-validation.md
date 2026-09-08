@@ -1,6 +1,7 @@
 # ACI-0135 自验证证据
 
-- 候选分支：`cursor/aci-0135-migration-reconcile-rollback`
+- 候选：`cursor/aci-0135-migration-reconcile-rollback@cb37abc7250952cfb37baa66edb12fcae562e88d`
+- 树：`53d8eca623bdc8118e84f7318c483b6a6ae7cb30`
 - 基线：`delivery/dlv00-clean-baseline@00b8de3e108577eec0226e73233da7a41119bb82`
 - 工作树：`C:/Temp/aci0135-migration-lab`
 - 实施者：`cursor@host`（未自我最终验收）

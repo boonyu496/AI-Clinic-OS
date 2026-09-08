@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0135",
   "title": "ACI-0135 最小迁移/对账工具与回滚验证",
   "construction_phase": "RELEASE_PREP",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -62,6 +62,11 @@
     "uri": "repo://.agents/work-items/approvals/ACI-0135-owner-execution-authorization.json",
     "integrity_sha256": "bd369c78280139d5201b547133bcfe7037bcbfd4816d636f3e5c33c016c0c2e4"
   },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0135.json",
+    "integrity_sha256": "bee191a3104bfc3240e3d6c7bf88fbf6a3f5ef8ed1dcb7337e20504ea946f2f3"
+  },
   "dependencies": ["ACI-0121", "ACI-0125"],
-  "integrity_sha256": "a0135e0100000000000000000000000000000000000000000000000000000004"
+  "notes": "隔离候选 exact commit cb37abc7250952cfb37baa66edb12fcae562e88d（tree 53d8eca623bdc8118e84f7318c483b6a6ae7cb30）。实施者未自我最终验收。未 push origin，未部署。",
+  "integrity_sha256": "a0135e0100000000000000000000000000000000000000000000000000000006"
 }
