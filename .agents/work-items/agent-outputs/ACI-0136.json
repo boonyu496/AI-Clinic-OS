@@ -1,0 +1,179 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "d7e40b29-1c58-4a6f-9d13-8e2f5b7c0148",
+  "work_item_id": "ACI-0136",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": ["orchestrator", "verification-release"],
+  "correlation_id": "b1d47a82-0e53-4c6f-a918-3d7e5b2c90f1",
+  "causation_id": "a8c31e4f-6b92-4d17-9e50-2f8a1c7d4b36",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0136-owner-execution-authorization.json",
+        "integrity_sha256": "4c49968189c8310a4706a0d8070b89bb0f2b362e4d9671bc585cb0ad82cdf975",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者下达「开始实施 ACI-0136」；只授权 development/test 与无患者数据合成彩排。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0136a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec013601"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0136-owner-execution-authorization.json",
+      "integrity_sha256": "4c49968189c8310a4706a0d8070b89bb0f2b362e4d9671bc585cb0ad82cdf975",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0136.json",
+      "integrity_sha256": "d3992f0117484d65e3cff2c41124bd61fec4a7aee1a6123167f550eb8abc7975",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0136-self-validation.md",
+      "integrity_sha256": "d8bc3a97e0f386cd367105024fa84f4f19933c0c1ee2d86a01f8504826e1caed",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "git://cursor/aci-0136-synthetic-rehearsal-training@c55cab4587c8de28537838789b4767413060653c/testing/rehearsal/evidence/ACI-0136-synthetic-p0-rehearsal.json",
+      "integrity_sha256": "65c59e2494480d995ed724df50abd3478e9631dd24861672166e4be0c97514cb",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0136-REHEARSAL-PASS-JUDGMENT",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "synthetic_solo_micro_degraded_paths",
+          "human_patient_confirmation",
+          "ai_and_nurse_cannot_sign",
+          "negative_stock_and_expiry_fail_closed",
+          "training_document_step_ids",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "candidate": {
+    "branch": "cursor/aci-0136-synthetic-rehearsal-training",
+    "base_commit": "9f48cf6e6fd45b2b2ddcb40d70b180f991c0fbfa",
+    "commit": "c55cab4587c8de28537838789b4767413060653c",
+    "tree": "fc8439aa244e385379a73372478d8c091f12de2e",
+    "worktree": "C:/Temp/aci0136-rehearsal-lab"
+  },
+  "summary": "ACI-0136 在干净隔离基线实现了合成 P0 全流程彩排与诊所培训材料。自测通过：SOLO 16 步、MICRO、降级路径，以及 AI/护士签方、自动合并、负库存、过期批次等禁止动作失败关闭。培训文档与步骤 ID 对齐。候选待非实施者独立复核，不是真实平台联调或生产就绪。",
+  "artifacts": [
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0136.json",
+      "integrity_sha256": "d3992f0117484d65e3cff2c41124bd61fec4a7aee1a6123167f550eb8abc7975",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0136-self-validation.md",
+      "integrity_sha256": "d8bc3a97e0f386cd367105024fa84f4f19933c0c1ee2d86a01f8504826e1caed",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "git://cursor/aci-0136-synthetic-rehearsal-training@c55cab4587c8de28537838789b4767413060653c/docs/adr/ADR-025-SYNTHETIC-P0-REHEARSAL-AND-CLINIC-TRAINING.md",
+      "integrity_sha256": "df51426bf686b24b65c2a7beb8ea37257136884ba8f9da8e4d7073ac96a5e42e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "git://cursor/aci-0136-synthetic-rehearsal-training@c55cab4587c8de28537838789b4767413060653c/testing/rehearsal/run-p0-rehearsal.mjs",
+      "integrity_sha256": "b8191996f14212ae95c7a5702b1843d27ac795a13bfd310efced178739e95e5c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "git://cursor/aci-0136-synthetic-rehearsal-training@c55cab4587c8de28537838789b4767413060653c/testing/rehearsal/evidence/ACI-0136-synthetic-p0-rehearsal.json",
+      "integrity_sha256": "65c59e2494480d995ed724df50abd3478e9631dd24861672166e4be0c97514cb",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ADR-025 合成 P0 全流程彩排与诊所培训",
+    "testing/rehearsal SOLO/MICRO/degraded/forbidden runner",
+    "pnpm test:p0-rehearsal self-test gate"
+  ],
+  "validation_summary": {
+    "rehearsal_self_test": "PASS",
+    "full_tests": "Integration 558 PASS / 2 skipped; Doctor Web 26 PASS",
+    "typecheck": "PASS",
+    "eslint": "PASS",
+    "touched_file_prettier": "PASS",
+    "build": "PASS"
+  },
+  "risk_and_fallback": "任何真实身份夹具、自动签方/合并或真实平台写入均 STOP_NO_WRITE。实施者未自我验收；未 merge、未 push、未部署。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "由非 cursor@host 独立复核 exact candidate c55cab4587c8de28537838789b4767413060653c",
+      "独立重跑 pnpm test:p0-rehearsal",
+      "确认合成夹具、培训步骤 ID、禁止动作失败关闭",
+      "最后由项目所有者完成人类门禁「彩排通过判定」"
+    ],
+    "blocked_by": [
+      "GATE-ACI0136-INDEPENDENT-REVIEW",
+      "GATE-ACI0136-REHEARSAL-PASS-JUDGMENT"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0136-owner-execution-authorization.json",
+        "integrity_sha256": "4c49968189c8310a4706a0d8070b89bb0f2b362e4d9671bc585cb0ad82cdf975",
+        "classification": "NO_PATIENT_DATA"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/cursor@host",
+      "integrity_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/antigravity@host",
+      "integrity_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/project_owner@ai-clinic-os",
+      "integrity_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED",
+    "attestation": "实施者 cursor@host 已完成合成彩排自测并只生成自验证证据；独立 ValidationReport 尚未完成，实施者未自我验收。"
+  },
+  "integrity_sha256": "a0136e0100000000000000000000000000000000000000000000000000000005"
+}

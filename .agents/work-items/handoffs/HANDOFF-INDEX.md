@@ -1,4 +1,4 @@
-| ACI-0136 | READY_FOR_IMPLEMENTATION | REL-01 切片 1：合成全流程彩排 + 诊所培训材料。隔离分支 `cursor/aci-0136-synthetic-rehearsal-training` 基于 `delivery/dlv00-clean-baseline@9f48cf6`。实施中，尚未独立复核。 |
+| ACI-0136 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成合成 P0 彩排与培训材料候选 exact commit `c55cab4`（tree `fc8439a`）；待非实施者独立复核。未 merge/push/deploy。 |
 | ACI-0135 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成 MIG-01 最小迁移/对账/回滚候选 exact commit `cb37abc`（tree `53d8eca`）；待非实施者独立复核。未改写 0001-0018。未 merge/push/deploy。 |
 | ACI-0124 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成正式门诊处方打印与固定临床安全回归套件候选 exact commit `8c988eb`（tree `a58b7b8`）；待 `antigravity@host` 独立复核。未签署/AI 草稿不能打印成正式处方。未 merge/push/deploy。 |
 | ACI-0123 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成处方草稿状态机与医生显式签方候选；待 `antigravity@host` 独立复核。保存永不签方；护士/AI 不能签方。未 merge/push/deploy。 |
