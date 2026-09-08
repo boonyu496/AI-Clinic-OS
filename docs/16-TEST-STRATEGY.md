@@ -38,7 +38,7 @@ contract validation (when applicable)
 
 ## 临床安全固定场景
 
-覆盖过敏、妊娠、儿童、老人、肝肾功能、重复用药、相互作用、剂量异常、禁忌与红旗症状。必须额外验证 AI 能拒答、AI 草稿不能自动签署、AI 不能生成正式处方或触发发药。ACI-0124 固定套件位于 `services/integration/src/domain/clinical-safety-regression.suite.test.ts`，并覆盖未签署/AI 草稿不得打印成正式处方。ACI-0126 在同一套件证明未签署/AI 草稿不得进入发药核验。
+覆盖过敏、妊娠、儿童、老人、肝肾功能、重复用药、相互作用、剂量异常、禁忌与红旗症状。必须额外验证 AI 能拒答、AI 草稿不能自动签署、AI 不能生成正式处方或触发发药。ACI-0124 固定套件位于 `services/integration/src/domain/clinical-safety-regression.suite.test.ts`，并覆盖未签署/AI 草稿不得打印成正式处方。ACI-0126 在同一套件证明未签署/AI 草稿不得进入发药核验。ACI-0128 在同一套件证明未签署/AI 草稿不得打印发药标签。
 
 ## 当前自动化
 
@@ -62,6 +62,7 @@ contract validation (when applicable)
 - ACI-0125 ERP 批次/FEFO/单位换算：两个合成 Item 分别使用不同的盒→片、板→片比例，固定证明比例按 Item 隔离且不做全局或链式推断；覆盖精确 Decimal、缺失/冲突/跨 Item/未生效或过期换算表、诊所本地日期、FEFO 稳定排序、过期/隔离/召回/零库存/单位不一致排除、库存不足、陈旧快照、跨 tenant 拒绝、Provider schema/scope 校验和错误脱敏。当前无真实 ERPNext transport，不属于 Integration-verified 或 E2E-verified。
 - ACI-0126 发药核验状态机：仅 SIGNED 可核验；DRAFT/AI/DECLINED 拒绝；医生二次核验 `SELF_DISPENSE_VERIFIED`；护士 `NURSE_DISPENSE_VERIFIED` 且签方仍 403；单独管理员/AI 403；过期/隔离/召回/不足阻断；审计失败 503 不返回成功；幂等重放同一结果；核验本身 `stockMutated: false`。
 - ACI-0127 库存扣减与过账 seam：仅已核验处方可扣库；全额/部分扣减、退药、撤销剩余；同一幂等键不二次扣减；超时后查询 ERP；未知结果 `PENDING_RECONCILIATION`；FHIR 失败补偿 ERP；负库存/未核验/管理员/AI 拒绝；审计失败 503。内存 writer 与合成夹具不是真实 ERPNext/Medplum 集成验证。
+- ACI-0128 发药标签与说明书：未签署/AI 草稿/未核验/未扣库/零净发/待对账不得打印标签；过期/隔离/召回阻断；缺字段不编造；护士可打管理员/AI 不可打；说明书未许可则弃答且 `isPatientRecord: false`；审计失败 503 不返回 HTML/说明书。合成 ERP 快照与合成说明书包不是真实 ERP 或法定说明书集成验证。
 - WP-MVP-04A AI Draft：synthetic-only 请求门禁、DeepSeek JSON 契约、Provider unavailable/429/timeout、无效 JSON、禁止诊断/处方/治疗/剂量字段、AI Draft 生成零 Note Draft 写入、医生拒绝、修改后审核与显式应用；
 - WP-MVP-04A Atomic Apply：同一 transaction 的 Note Draft + Application Event + AI Audit 成功提交、Note Draft 保存失败 rollback、AI Audit 写入失败 rollback、已应用 Draft 的 `AI_DRAFT_ALREADY_APPLIED` 拒绝；
 - Medplum adapter：诊所 scope、手机号脱敏、幂等标签散列、跨诊所 Encounter 拒绝；

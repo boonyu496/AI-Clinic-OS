@@ -57,6 +57,8 @@ describe("authorization action catalog", () => {
       "FORMAL_PRESCRIPTION_SIGN",
       "FORMAL_PRESCRIPTION_PRINT",
       "DISPENSE_VERIFY",
+      "DISPENSE_LABEL_PRINT",
+      "DISPENSE_LEAFLET_READ",
       "DRUG_CATALOG_READ",
       "INVENTORY_STATUS_READ",
       "BILLING_SERVICE_ITEM_READ",
@@ -154,6 +156,16 @@ describe("authorization action catalog", () => {
       requiredQualification: null,
     });
     expect(authorizationActionCatalog.DISPENSE_VERIFY).toEqual({
+      resourceKind: "DISPENSE",
+      allowedRoles: ["DOCTOR", "NURSE"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.DISPENSE_LABEL_PRINT).toEqual({
+      resourceKind: "DISPENSE",
+      allowedRoles: ["DOCTOR", "NURSE"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.DISPENSE_LEAFLET_READ).toEqual({
       resourceKind: "DISPENSE",
       allowedRoles: ["DOCTOR", "NURSE"],
       requiredQualification: null,
@@ -295,6 +307,50 @@ describe("evaluateAuthorization", () => {
           clinicalQualifications: [],
         },
         action: "DISPENSE_VERIFY",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+  });
+
+  it("allows a doctor or nurse to print dispense labels and denies clinic admin", () => {
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal(),
+        action: "DISPENSE_LABEL_PRINT",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({
+          roleAssignments: [{ role: "NURSE", ...scope, active: true }],
+          clinicalQualifications: [
+            { type: "REGISTERED_NURSE", ...scope, active: true },
+          ],
+        }),
+        action: "DISPENSE_LEAFLET_READ",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({
+          roleAssignments: [{ role: "CLINIC_ADMIN", ...scope, active: true }],
+          clinicalQualifications: [],
+        }),
+        action: "DISPENSE_LABEL_PRINT",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+    expect(
+      evaluateAuthorization({
+        principal: {
+          id: "ai-1",
+          roleAssignments: [],
+          clinicMemberships: [{ ...scope, active: true }],
+          clinicalQualifications: [],
+        },
+        action: "DISPENSE_LEAFLET_READ",
         resourceScope: scope,
       }),
     ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });

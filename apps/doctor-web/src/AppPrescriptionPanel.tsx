@@ -12,6 +12,8 @@ import {
   savePrescriptionDraft,
   signPrescription,
   printPrescription,
+  printDispenseLabel,
+  getDispenseLeaflets,
   type DispenseVerification,
   type PrescriptionDraft,
   type PrescriptionLineInput,
@@ -45,6 +47,8 @@ const fallbackCopy: PrescriptionUiCopy = {
   postAction: "确认库存扣减",
   postConfirmPrompt:
     "库存扣减会写入 ERP 库存事务。核验、签署或保存不能代替本操作。",
+  labelPrintAction: "打印发药标签",
+  leafletAction: "查看合规说明书",
 };
 
 function requestKey(prefix: string): string {
@@ -95,6 +99,7 @@ export function PrescriptionPanel({ encounterId }: { encounterId: string }) {
   const [stockStatus, setStockStatus] = useState<
     DispenseVerification["stockPostingStatus"] | undefined
   >();
+  const [leafletSummary, setLeafletSummary] = useState<string>();
   const [error, setError] = useState<string>();
   const [working, setWorking] = useState(false);
 
@@ -568,6 +573,62 @@ export function PrescriptionPanel({ encounterId }: { encounterId: string }) {
         </Button>
       </div>
       <p>{ui.postConfirmPrompt ?? fallbackCopy.postConfirmPrompt}</p>
+      <p>
+        库存扣减不会打印标签。只有「
+        {ui.labelPrintAction ?? fallbackCopy.labelPrintAction}
+        」才会生成发药标签。打印失败不会回滚库存。
+      </p>
+      <div>
+        <Button
+          disabled={
+            !verification ||
+            working ||
+            (stockStatus !== "POSTED" && stockStatus !== "PARTIALLY_DISPENSED")
+          }
+          onClick={() =>
+            void run(async () => {
+              const printed = await printDispenseLabel(
+                encounterId,
+                requestKey("rx-label"),
+              );
+              const popup = window.open("", "_blank", "noopener,noreferrer");
+              if (!popup) {
+                throw new ClinicApiError(
+                  "DISPENSE_LABEL_WINDOW_BLOCKED",
+                  "无法打开标签打印窗口。",
+                );
+              }
+              popup.document.write(printed.html);
+              popup.document.close();
+              popup.focus();
+              popup.print();
+            })
+          }
+        >
+          {ui.labelPrintAction ?? "打印发药标签"}
+        </Button>
+        <Button
+          disabled={!signed || working}
+          onClick={() =>
+            void run(async () => {
+              const result = await getDispenseLeaflets(encounterId);
+              const first = result.leaflets[0];
+              if (!first?.available) {
+                setLeafletSummary(
+                  first?.message ?? "当前药品没有已授权的说明书摘要。",
+                );
+                return;
+              }
+              setLeafletSummary(
+                `${first.title}。${first.usageSummary ?? ""} ${first.contraindicationSummary ?? ""} 说明书摘要属于知识层，不是患者病历。`,
+              );
+            })
+          }
+        >
+          {ui.leafletAction ?? "查看合规说明书"}
+        </Button>
+      </div>
+      {leafletSummary ? <p role="status">{leafletSummary}</p> : null}
     </section>
   );
 }

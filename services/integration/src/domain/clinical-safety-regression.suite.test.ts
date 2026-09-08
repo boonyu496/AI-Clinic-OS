@@ -9,6 +9,11 @@ import {
   prescriptionPrintCopy,
 } from "./prescription-print.js";
 import { evaluateDispenseReadiness, dispenseUiCopy } from "./dispensing.js";
+import {
+  assembleDispenseLabelOrThrow,
+  evaluateDispenseLabelGate,
+  dispenseLabelCopy,
+} from "./dispense-label.js";
 import { evaluateStockPosting, stockPostingUiCopy } from "./stock-posting.js";
 import {
   prescriptionContentHash,
@@ -367,5 +372,32 @@ describe("fixed clinical-safety regression suite", () => {
       code: "NOT_VERIFIED",
       message: stockPostingUiCopy.notVerified,
     });
+    expect(
+      evaluateDispenseLabelGate({
+        draft: {
+          ...signedDraft(),
+          status: "DRAFT_AI_GENERATED",
+          signedAt: undefined,
+          medicationRequestIds: undefined,
+        },
+        snapshots: [],
+        clinic: { displayName: "示例诊所" },
+        patient: { displayName: "张三" },
+        asOfDate: "2026-09-06",
+      }),
+    ).toMatchObject({
+      allowed: false,
+      code: "AI_DRAFT_NOT_SIGNED",
+      message: dispenseLabelCopy.aiDraftCannotPrint,
+    });
+    expect(() =>
+      assembleDispenseLabelOrThrow({
+        draft: { ...signedDraft(), status: "DRAFT" },
+        snapshots: [],
+        clinic: { displayName: "示例诊所" },
+        patient: { displayName: "张三" },
+        asOfDate: "2026-09-06",
+      }),
+    ).toThrow(dispenseLabelCopy.unsignedCannotPrint);
   });
 });

@@ -42,6 +42,8 @@ export const authorizationActionIds = {
   FORMAL_PRESCRIPTION_SIGN: "FORMAL_PRESCRIPTION_SIGN",
   FORMAL_PRESCRIPTION_PRINT: "FORMAL_PRESCRIPTION_PRINT",
   DISPENSE_VERIFY: "DISPENSE_VERIFY",
+  DISPENSE_LABEL_PRINT: "DISPENSE_LABEL_PRINT",
+  DISPENSE_LEAFLET_READ: "DISPENSE_LEAFLET_READ",
   DRUG_CATALOG_READ: "DRUG_CATALOG_READ",
   INVENTORY_STATUS_READ: "INVENTORY_STATUS_READ",
   BILLING_SERVICE_ITEM_READ: "BILLING_SERVICE_ITEM_READ",
@@ -231,6 +233,16 @@ export const authorizationActionCatalog: Record<
     requiredQualification: null,
   },
   [authorizationActionIds.DISPENSE_VERIFY]: {
+    resourceKind: "DISPENSE",
+    allowedRoles: ["DOCTOR", "NURSE"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.DISPENSE_LABEL_PRINT]: {
+    resourceKind: "DISPENSE",
+    allowedRoles: ["DOCTOR", "NURSE"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.DISPENSE_LEAFLET_READ]: {
     resourceKind: "DISPENSE",
     allowedRoles: ["DOCTOR", "NURSE"],
     requiredQualification: null,

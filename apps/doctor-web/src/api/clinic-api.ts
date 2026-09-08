@@ -894,6 +894,8 @@ export interface PrescriptionUiCopy {
   verifyConfirmPrompt?: string;
   postAction?: string;
   postConfirmPrompt?: string;
+  labelPrintAction?: string;
+  leafletAction?: string;
 }
 
 export interface DispenseLineConfirmation {
@@ -1165,5 +1167,51 @@ export async function printPrescription(
     },
     body: JSON.stringify({}),
   });
+  return response.data;
+}
+
+export async function printDispenseLabel(
+  encounterId: string,
+  idempotencyKey: string,
+): Promise<{ html: string; document: { documentTitle: string } }> {
+  const response = await apiRequest<{
+    data: { html: string; document: { documentTitle: string } };
+  }>(`/v1/encounters/${encodeURIComponent(encounterId)}/dispense-labels`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": idempotencyKey,
+    },
+    body: JSON.stringify({}),
+  });
+  return response.data;
+}
+
+export async function getDispenseLeaflets(encounterId: string): Promise<{
+  leaflets: Array<{
+    available: boolean;
+    title?: string;
+    usageSummary?: string;
+    contraindicationSummary?: string;
+    cautionSummary?: string;
+    message?: string;
+    isPatientRecord: false;
+  }>;
+  isPatientRecord: false;
+}> {
+  const response = await apiRequest<{
+    data: {
+      leaflets: Array<{
+        available: boolean;
+        title?: string;
+        usageSummary?: string;
+        contraindicationSummary?: string;
+        cautionSummary?: string;
+        message?: string;
+        isPatientRecord: false;
+      }>;
+      isPatientRecord: false;
+    };
+  }>(`/v1/encounters/${encodeURIComponent(encounterId)}/dispense-leaflets`);
   return response.data;
 }

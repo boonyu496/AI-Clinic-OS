@@ -24,6 +24,7 @@ import type { DispenseVerificationRepository } from "./ports/dispense-verificati
 import type { EncounterAccessAuditRepository } from "./ports/encounter-access-audit-repository.js";
 import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
 import type { ErpNextInventoryReader } from "./ports/erpnext-inventory-reader.js";
+import type { LicensedDrugLeafletProvider } from "./ports/licensed-drug-leaflet-provider.js";
 import type { ErpNextInventoryWriter } from "./ports/erpnext-inventory-writer.js";
 import type { InventoryStatusReader } from "./ports/inventory-status-reader.js";
 import type { PatientConfirmationAuditRepository } from "./ports/patient-confirmation-audit-repository.js";
@@ -51,6 +52,7 @@ import { registerPatientRoutes } from "./routes/patients.js";
 import { registerPrescriptionRoutes } from "./routes/prescriptions.js";
 import { registerPrescriptionSafetyRoutes } from "./routes/prescription-safety.js";
 import { registerDispenseRoutes } from "./routes/dispensing.js";
+import { registerDispenseLabelRoutes } from "./routes/dispense-labels.js";
 import { registerStockPostingRoutes } from "./routes/stock-posting.js";
 
 const SERVICE_NAME = "clinic-integration";
@@ -89,6 +91,7 @@ export interface BuildAppOptions {
   drugCatalogReader?: DrugCatalogReader;
   inventoryStatusReader?: InventoryStatusReader;
   erpNextInventoryReader?: ErpNextInventoryReader;
+  licensedDrugLeafletProvider?: LicensedDrugLeafletProvider;
   inventoryBatchNow?: () => Date;
   billingProvider?: BillingProvider;
   clinicProfileReadPort?: ClinicProfileReadPort;
@@ -492,6 +495,47 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     ...(options.erpNextInventoryWriter
       ? { erpNextInventoryWriter: options.erpNextInventoryWriter }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    authorizationService,
+    ...(options.clinicalRecordAuditRepository
+      ? {
+          clinicalRecordAuditRepository: options.clinicalRecordAuditRepository,
+        }
+      : {}),
+    ...(options.clinicalAuditOperationKey
+      ? { clinicalAuditOperationKey: options.clinicalAuditOperationKey }
+      : {}),
+    ...(options.clinicProfileReadPort
+      ? { clinicProfileReadPort: options.clinicProfileReadPort }
+      : {}),
+    ...(options.inventoryBatchNow ? { now: options.inventoryBatchNow } : {}),
+  });
+  registerDispenseLabelRoutes(app, {
+    ...(options.clinicalGateway
+      ? { clinicalGateway: options.clinicalGateway }
+      : {}),
+    ...(options.prescriptionDraftRepository
+      ? { prescriptionDraftRepository: options.prescriptionDraftRepository }
+      : {}),
+    ...(options.dispenseVerificationRepository
+      ? {
+          dispenseVerificationRepository:
+            options.dispenseVerificationRepository,
+        }
+      : {}),
+    ...(options.stockPostingRepository
+      ? { stockPostingRepository: options.stockPostingRepository }
+      : {}),
+    ...(options.erpNextInventoryReader
+      ? { erpNextInventoryReader: options.erpNextInventoryReader }
+      : {}),
+    ...(options.licensedDrugLeafletProvider
+      ? {
+          licensedDrugLeafletProvider: options.licensedDrugLeafletProvider,
+        }
       : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
