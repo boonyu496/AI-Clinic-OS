@@ -2,14 +2,14 @@
 
 状态：`BASELINE / CURRENT`
 核对时间：2026-09-08
-权威交付基线：`delivery/dlv00-clean-baseline@482a75a4bd56760e2ee16351f727d69eb0640de7`，已与 `origin` 对齐。
+权威交付基线：`delivery/dlv00-clean-baseline@482a75a4bd56760e2ee16351f727d69eb0640de7`。本地 remote-tracking ref 与此前同步证据均指向该 SHA；本次在线 `git ls-remote` 因 TLS handshake 失败，远程当前状态标记为 `NOT_REVERIFIED`，不得把本地 ref 冒充实时远程证明。
 
 本路线图只给出推荐顺序。执行者仍须按 `AI-ONDUTY.md` → 受控工单/Task Handoff → 本文件 → 交付计划的唯一真相链重新核对；任何旧报告或孤立分支都不能替代当前基线证据。
 
 ## 当前裁决
 
 1. 暂停新增产品功能和正式上线动作。
-2. 先执行 `ACI-0143`：把已在历史分支验证、但未进入当前交付基线的员工身份生命周期能力选择性重整到当前基线，并补齐浏览器统一登录代码包。
+2. `ACI-0143` 实现候选已在隔离工作树完成；当前唯一主线是对 exact candidate 做非实施者独立复核，不新增业务功能。
 3. `ACI-0143` 达到独立 ValidationReport PASS、所有者接受并获单独合入授权后，才可进入真实 OIDC/Medplum/ERPNext 合成联调和第 13.1 节试点门禁。
 4. 未关闭 D-06A、D-06B、D-07、第 13.1 节和生产平台 provisioning 前，严禁部署或标记 `CONTROLLED_PILOT_READY` / `PRODUCTION_READY`。
 
@@ -22,14 +22,14 @@
 
 ## 推荐顺序
 
-| 顺序 | Task / Gate | 当前状态 | 进入下一步的条件 |
-| ---: | ----------- | -------- | ---------------- |
-| 1 | `ACI-0143` 员工登录能力当前基线重整 | `IN_PROGRESS` | 当前基线候选通过迁移、权限、审计、会话撤销、跨范围拒绝、浏览器登录和质量门禁自测；由非 `codex@host` 主体独立复核 |
-| 2 | ACI-0143 独立复核与所有者接受 | `NOT_STARTED` | 独立 ValidationReport PASS；所有者分别确认接受与合入，不自动 merge/push |
-| 3 | 真实平台合成联调 | `BLOCKED / NOT_PROVISIONED` | 真实 OIDC、Medplum、ERPNext/Marley 和隔离 PostgreSQL 以合成数据完成认证、权限、幂等、失败与对账验证 |
-| 4 | D-06A / D-06B / D-07 与第 13.1 节 | `HUMAN_DECISION_REQUIRED` | 数据迁移预案、受控硬件、试点人员/排期/停止阈值和三方试点签字完成 |
-| 5 | 受控真实试点 | `FORBIDDEN` | 第 13.1 节全部门禁通过后，至少 5 个连续工作日并覆盖一次代表性高峰；P0 事件后重新计时 |
-| 6 | 第 13.2 节正式上线签字 | `FORBIDDEN` | 观察周期、P0 缺陷、审计/库存/财务对账、恢复与培训证据齐全，由诊所、临床、技术/安全负责人共同签字 |
+| 顺序 | Task / Gate                         | 当前状态                    | 进入下一步的条件                                                                                                         |
+| ---: | ----------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+|    1 | `ACI-0143` 员工登录能力当前基线重整 | `AWAITING_VALIDATION`       | exact candidate `d5bf0531ea64b29094ad9505397b9669d435aeb7` 已通过本地自测；真实 PostgreSQL/IdP/平台与独立验收未完成      |
+|    2 | ACI-0143 独立复核与所有者接受       | `READY`                     | 非 `codex@host` 主体补跑一次性 PostgreSQL 与安全复核并签发 ValidationReport；所有者分别确认接受与合入，不自动 merge/push |
+|    3 | 真实平台合成联调                    | `BLOCKED / NOT_PROVISIONED` | 真实 OIDC、Medplum、ERPNext/Marley 和隔离 PostgreSQL 以合成数据完成认证、权限、幂等、失败与对账验证                      |
+|    4 | D-06A / D-06B / D-07 与第 13.1 节   | `HUMAN_DECISION_REQUIRED`   | 数据迁移预案、受控硬件、试点人员/排期/停止阈值和三方试点签字完成                                                         |
+|    5 | 受控真实试点                        | `FORBIDDEN`                 | 第 13.1 节全部门禁通过后，至少 5 个连续工作日并覆盖一次代表性高峰；P0 事件后重新计时                                     |
+|    6 | 第 13.2 节正式上线签字              | `FORBIDDEN`                 | 观察周期、P0 缺陷、审计/库存/财务对账、恢复与培训证据齐全，由诊所、临床、技术/安全负责人共同签字                         |
 
 ## ACI-0143 执行边界
 

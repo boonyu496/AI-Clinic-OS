@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0143",
   "title": "ACI-0143 员工登录能力当前基线重整",
   "construction_phase": "INTEGRATION",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -62,11 +62,15 @@
     "uri": "repo://.agents/work-items/task-requests/ACI-0143.json",
     "integrity_sha256": "a0143e0100000000000000000000000000000000000000000000000000000003"
   },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0143.json",
+    "integrity_sha256": "95417306e130ec65f893c822300ad2e50ddd407114faa469bcc2014fe39c1b19"
+  },
   "implementation_approval_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-execution-authorization.json",
     "integrity_sha256": "a0143e0100000000000000000000000000000000000000000000000000000001"
   },
   "dependencies": ["ACI-0107", "ACI-0138"],
-  "notes": "历史 ACI-0108 关闭提交 2220951 不在当前交付基线 482a75a 的祖先链；本工单必须选择性重整并使用 0019/0020 新迁移编号。",
+  "notes": "实现候选 d5bf0531ea64b29094ad9505397b9669d435aeb7（tree 71b1f5d13c386df9ac5c6a40c1c1848efc13eebb）已完成本地自验证。真实 PostgreSQL/IdP/平台 E2E 未验证，依赖审计仍有既有 high findings；待非 codex@host 独立复核。未 merge、未 push、未部署。",
   "integrity_sha256": "a0143e0100000000000000000000000000000000000000000000000000000004"
 }

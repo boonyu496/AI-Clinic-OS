@@ -133,4 +133,4 @@
 
 - 历史 ACI-0108 的关闭提交 `2220951` 不在当前权威交付基线 `482a75a` 的祖先链；不得继续把旧关闭记录当作当前可运行登录能力。
 - `ACI-0143`：基于 `482a75a` 选择性重整 ACI-0108 的持久身份域、邀请、会话撤销、MFA 与审计事务；新迁移使用 `0019/0020`，并补齐 Doctor Web OIDC Authorization Code + PKCE 登录/callback/退出和 bearer 注入。
-- 状态：`IN_PROGRESS`；实施者 `codex@host`，最终独立验证必须由非 `codex@host` 主体执行。未授权真实 IdP、真实数据、merge、push 或 deploy。
+- 状态：`AWAITING_VALIDATION`；实现候选 `d5bf0531ea64b29094ad9505397b9669d435aeb7` 已本地自验证。下一步仅限非 `codex@host` 独立复核并补真实 PostgreSQL；未授权真实 IdP、真实数据、merge、push 或 deploy。
