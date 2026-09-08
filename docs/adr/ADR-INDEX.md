@@ -33,6 +33,7 @@
 
 | [ADR-019](./ADR-019-VOID-REFUND-REVERSAL-AND-DAILY-CLOSE.md) | Void / Refund / Reversal / Daily Close | `AGENTS.md`、ADR-004、ADR-018、交付计划 §7.4、ACI-0130 | `Accepted — ACI-0130 development/test scope only` | 项目所有者（已领取执行并绑定日结口径）；候选仍需其他 AI 独立复审 |
 | [ADR-020](./ADR-020-TODAY-TASK-BOARD-PROJECTION.md) | Today Task Board Projection | `AGENTS.md`、交付计划 §7.4、ACI-0131 | `Accepted — ACI-0131 development/test scope only` | 项目所有者（已领取继续执行）；候选仍需其他 AI 独立复审 |
+| [ADR-021](./ADR-021-DEVICE-AGNOSTIC-PRINT-SCAN-AND-OPENING-AR.md) | Device-agnostic Print/Scan / Opening AR | `AGENTS.md`、D-06B、DLV00 设备初盘、ACI-0132 | `Accepted — ACI-0132 development/test scope only` | 项目所有者（已领取继续完成并绑定设备无关清单）；候选仍需其他 AI 独立复审 |
 
 ## Acceptance Protocol
 

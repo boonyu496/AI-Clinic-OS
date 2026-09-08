@@ -9,6 +9,7 @@ import {
   recordBillingPayment,
   recordBillingRefund,
   voidBillingCharge,
+  importOpeningReceivable,
   type BillableServiceItem,
   type BillingCharge,
   type BillingDailySummary,
@@ -46,6 +47,9 @@ export function BillingPanel() {
   const [refundMinor, setRefundMinor] = useState("");
   const [voidReason, setVoidReason] = useState("");
   const [dailySummary, setDailySummary] = useState<BillingDailySummary>();
+  const [openingSourceSystem, setOpeningSourceSystem] = useState("LEGACY_HIS");
+  const [openingSourceId, setOpeningSourceId] = useState("");
+  const [openingAmountMinor, setOpeningAmountMinor] = useState("");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -312,6 +316,61 @@ export function BillingPanel() {
               )}
             </Card>
           )}
+
+          <Card title="期初应收导入">
+            <p>
+              导入历史欠款，保留来源系统与来源标识。这不是普通就诊收费，不能手填单价绕过
+              Item Price。
+            </p>
+            <label>
+              来源系统
+              <input
+                aria-label="期初来源系统"
+                value={openingSourceSystem}
+                onChange={(event) => setOpeningSourceSystem(event.target.value)}
+              />
+            </label>
+            <label>
+              来源标识
+              <input
+                aria-label="期初来源标识"
+                value={openingSourceId}
+                onChange={(event) => setOpeningSourceId(event.target.value)}
+              />
+            </label>
+            <label>
+              金额（分）
+              <input
+                aria-label="期初应收金额"
+                inputMode="numeric"
+                value={openingAmountMinor}
+                onChange={(event) => setOpeningAmountMinor(event.target.value)}
+              />
+            </label>
+            <Button
+              disabled={busy || !openingSourceId || !openingAmountMinor}
+              onClick={() =>
+                run(async () => {
+                  setCharge(
+                    await importOpeningReceivable(
+                      {
+                        sourceSystem: openingSourceSystem,
+                        sourceId: openingSourceId,
+                        amountMinor: Number(openingAmountMinor),
+                        currency: "CNY",
+                        businessDate: todayDate(),
+                      },
+                      newKey(),
+                    ),
+                  );
+                  setOpeningSourceId("");
+                  setOpeningAmountMinor("");
+                })
+              }
+            >
+              导入期初应收
+            </Button>
+          </Card>
 
           <Card title="日结汇总">
             <Button

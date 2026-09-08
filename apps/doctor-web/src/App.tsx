@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import { ClinicalScribePanel } from "./AppClinicalScribePanel";
 import { BillingPanel } from "./AppBillingPanel";
+import { OpsDevicesPanel } from "./AppOpsDevicesPanel";
 import {
   TodayBoardMetrics,
   TodayBoardQueue,
@@ -28,6 +29,7 @@ import {
   searchPatients,
   startEncounter,
   searchDrugs,
+  scanBarcode,
   type AiDraft,
   type AiDraftCandidate,
   type ClinicProfileReadResult,
@@ -194,6 +196,8 @@ function DrugCatalogPage() {
     "idle" | "loading" | "ready" | "error"
   >("idle");
   const [inventoryError, setInventoryError] = useState<string>();
+  const [scanInput, setScanInput] = useState("");
+  const [scanMessage, setScanMessage] = useState<string>();
 
   async function loadDrugs(search?: string) {
     setState("loading");
@@ -283,6 +287,46 @@ function DrugCatalogPage() {
           {state === "loading" ? "正在查询…" : "搜索药品"}
         </Button>
       </form>
+
+      <form
+        aria-label="HID 扫码"
+        className="drug-search"
+        onSubmit={(event) => {
+          event.preventDefault();
+          setScanMessage(undefined);
+          void scanBarcode(scanInput, "DRUG_LOOKUP")
+            .then((scan) => {
+              if (scan.outcome === "MATCHED" && scan.candidates[0]) {
+                setScanMessage(
+                  `扫码命中候选 ${scan.candidates[0].displayName}。不会自动发药或收费。`,
+                );
+                void selectDrug(scan.candidates[0].drugId);
+                return;
+              }
+              if (scan.outcome === "AMBIGUOUS") {
+                setScanMessage("条码对应多条目录，请人工选择。不会自动发药。");
+                return;
+              }
+              setScanMessage("未识别该条码，可以重新扫描。");
+            })
+            .catch((requestError) => {
+              setScanMessage(errorMessage(requestError));
+            });
+        }}
+      >
+        <label>
+          HID 扫码枪输入
+          <input
+            autoComplete="off"
+            name="barcode-scan"
+            onChange={(event) => setScanInput(event.target.value)}
+            placeholder="将扫码枪对准后回车"
+            value={scanInput}
+          />
+        </label>
+        <Button type="submit">查找条码</Button>
+      </form>
+      {scanMessage && <p role="status">{scanMessage}</p>}
 
       {error && (
         <section className="drug-catalog-error" role="alert">
@@ -704,8 +748,11 @@ function ClinicAdminPage() {
         </Card>
       </section>
 
+      <OpsDevicesPanel allowWrite />
+
       <p className="clinic-admin-page__notice">
-        此页面不提供人员创建、邀请、角色管理、资格修改、诊所资料写入或能力范围写入。
+        除设备角色到通用打印/HID
+        通道的映射外，此页面不提供人员创建、邀请、角色管理、资格修改、诊所资料写入或能力范围写入。
       </p>
     </section>
   );
@@ -2001,6 +2048,7 @@ export function App() {
             </section>
 
             <TodayBoardMetrics state={todayBoard} />
+            <OpsDevicesPanel />
           </>
         )}
 

@@ -63,6 +63,10 @@ ADR-008 补充 01 要求 patient-level 读取事件保存经服务端验证的 c
 
 今日任务板读取使用 `TODAY_BOARD_READ`。事件记录 actor、role、tenant、clinic、营业日、correlation ID 与操作结果；不得记录患者姓名、病历正文、处方行、金额或库存数量。审计未配置或写入失败时必须 `503` fail-closed，严禁向客户端返回待办。
 
+设备映射、打印重试与扫码使用 `DEVICE_MAP_READ`、`DEVICE_MAP_WRITE`、`PRINT_RETRY` 与 `BARCODE_SCAN`。事件记录 actor、role、tenant、clinic、可选 job/scan 标识、correlation ID 与操作结果；不得记录条码原文、药品名、金额或打印 HTML。审计未配置或写入失败时必须 `503` fail-closed。
+
+期初应收导入使用 `BILLING_OPENING_RECEIVABLE_IMPORT`。事件记录 actor、role、tenant、clinic、charge 标识、correlation ID 与操作结果；不得记录金额原文、来源系统自由文本以外的患者姓名或欠款明细。审计失败必须 `503` fail-closed，严禁返回成功导入结果。
+
 ## 约束
 
 - 审计与应用日志分离；普通日志不得记录完整病历、证件号、密钥或原始音频；

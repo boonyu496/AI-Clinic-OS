@@ -8,6 +8,8 @@ import type { AiDraftRepository } from "./ports/ai-draft-repository.js";
 import type { AuthorizationService } from "./ports/authorization-service.js";
 import type { BillingProvider } from "./ports/billing-provider.js";
 import type { BillingAuditRepository } from "./ports/billing-audit-repository.js";
+import type { ClinicOpsAuditRepository } from "./ports/clinic-ops-audit-repository.js";
+import type { ClinicOpsDeviceProvider } from "./ports/clinic-ops-device-provider.js";
 import type { TodayTaskBoardAuditRepository } from "./ports/today-task-board-audit-repository.js";
 import type { TodayTaskBoardProvider } from "./ports/today-task-board-provider.js";
 import type { ClinicProfileReadPort } from "./ports/clinic-profile-read-port.js";
@@ -42,6 +44,7 @@ import type { WorkspaceAccessAuditRepository } from "./ports/workspace-access-au
 import type { WorkspaceCapabilityScopeReader } from "./ports/workspace-capability-scope-reader.js";
 import { registerAiDraftRoutes } from "./routes/ai-drafts.js";
 import { registerBillingRoutes } from "./routes/billing.js";
+import { registerClinicOpsDeviceRoutes } from "./routes/clinic-ops-devices.js";
 import { registerTodayBoardRoutes } from "./routes/today-board.js";
 import { registerClinicAdminRoutes } from "./routes/clinic-admin.js";
 import { registerClinicalNoteRoutes } from "./routes/clinical-notes.js";
@@ -99,6 +102,8 @@ export interface BuildAppOptions {
   inventoryBatchNow?: () => Date;
   billingProvider?: BillingProvider;
   billingAuditRepository?: BillingAuditRepository;
+  clinicOpsDeviceProvider?: ClinicOpsDeviceProvider;
+  clinicOpsAuditRepository?: ClinicOpsAuditRepository;
   todayTaskBoardProvider?: TodayTaskBoardProvider;
   todayTaskBoardAuditRepository?: TodayTaskBoardAuditRepository;
   clinicProfileReadPort?: ClinicProfileReadPort;
@@ -567,6 +572,18 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     ...(options.billingAuditRepository
       ? { billingAuditRepository: options.billingAuditRepository }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    authorizationService,
+  });
+  registerClinicOpsDeviceRoutes(app, {
+    ...(options.clinicOpsDeviceProvider
+      ? { clinicOpsDeviceProvider: options.clinicOpsDeviceProvider }
+      : {}),
+    ...(options.clinicOpsAuditRepository
+      ? { clinicOpsAuditRepository: options.clinicOpsAuditRepository }
       : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }

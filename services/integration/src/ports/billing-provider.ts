@@ -2,6 +2,7 @@ import type {
   BillingCharge,
   BillingChargeCreateInput,
   BillingChargeVoidInput,
+  BillingOpeningReceivableImportInput,
   BillingPaymentCreateInput,
   BillingRefundCreateInput,
   DailySummary,
@@ -25,6 +26,10 @@ export interface BillingProvider {
   createCharge(
     context: BillingOperationContext,
     input: BillingChargeCreateInput,
+  ): Promise<BillingCharge>;
+  importOpeningReceivable(
+    context: BillingOperationContext,
+    input: BillingOpeningReceivableImportInput,
   ): Promise<BillingCharge>;
   getCharge(
     context: RequestContext,

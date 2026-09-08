@@ -24,6 +24,9 @@ export const billingPriceSourceContractVersion =
   "aci0129-erpnext-item-price-v1" as const;
 export const billingDailyCloseContractVersion =
   "aci0130-daily-close-v1" as const;
+export const openingReceivableContractVersion =
+  "aci0132-opening-receivable-v1" as const;
+export const openingReceivableServiceItemId = "opening-receivable" as const;
 export const billingClinicTimezone = "Asia/Shanghai" as const;
 
 export const billingChargeStatuses = ["DRAFT", "POSTED", "VOIDED"] as const;
@@ -78,7 +81,12 @@ export const billingCopy = {
   refundExceedsPaid: "退款金额超过净已收，不能超退。",
   zeroRefund: "退款金额必须大于零。",
   varianceNotAdjusted: "日结差异只显示，系统不会自动改账。",
-  aiCannotBill: "AI 不能创建收费单、过账、登记付款、作废、退款或读取日结。",
+  aiCannotBill:
+    "AI 不能创建收费单、过账、登记付款、作废、退款、读取日结或导入期初应收。",
+  openingReceivableLabel: "期初应收",
+  openingReceivableNotItemPrice:
+    "期初应收是历史欠款导入，不是普通就诊收费，不能当作 ERP Item Price 旁路。",
+  openingReceivableZero: "期初应收金额必须大于零。",
 } as const;
 
 export class BillingRuleError extends Error {
@@ -126,7 +134,7 @@ export const billingChargeLineSchema = z.object({
   serviceNameSnapshot: z.string().trim().min(1).max(120),
   erpItemCode: z.string().trim().min(1).max(128),
   priceListVersion: z.string().trim().min(1).max(64),
-  priceSource: z.literal("ERPNEXT_ITEM_PRICE"),
+  priceSource: z.enum(["ERPNEXT_ITEM_PRICE", "OPENING_RECEIVABLE_IMPORT"]),
   quantityDecimal: quantityDecimalSchema,
   unitAmountMinor: minorAmountSchema,
   lineAmountMinor: minorAmountSchema,
@@ -161,6 +169,12 @@ export const billingChargeSchema = z.object({
   tenantId: entityIdSchema,
   clinicId: entityIdSchema,
   encounterId: entityIdSchema.optional(),
+  patientId: entityIdSchema.optional(),
+  origin: z
+    .enum(["VISIT_CHARGE", "OPENING_RECEIVABLE"])
+    .default("VISIT_CHARGE"),
+  sourceSystem: z.string().trim().min(1).max(64).optional(),
+  sourceRecordId: z.string().trim().min(1).max(128).optional(),
   status: billingChargeStatusSchema,
   settlementStatus: billingSettlementStatusSchema,
   currency: currencySchema,
@@ -170,7 +184,10 @@ export const billingChargeSchema = z.object({
   refundedTotalMinor: minorAmountSchema,
   outstandingMinor: minorAmountSchema,
   businessDate: z.string().date(),
-  priceSourceContractVersion: z.literal(billingPriceSourceContractVersion),
+  priceSourceContractVersion: z.enum([
+    billingPriceSourceContractVersion,
+    openingReceivableContractVersion,
+  ]),
   dailyCloseContractVersion: z.literal(billingDailyCloseContractVersion),
   providerReference: z.string().trim().min(1).max(128),
   sourceOperationId: z.string().trim().min(1).max(128),
@@ -232,6 +249,15 @@ export const billingChargeCreateSchema = z.strictObject({
       }),
     )
     .min(1),
+});
+
+export const billingOpeningReceivableImportSchema = z.strictObject({
+  sourceSystem: z.string().trim().min(1).max(64),
+  sourceId: z.string().trim().min(1).max(128),
+  amountMinor: z.number().int().safe().min(1),
+  currency: currencySchema,
+  businessDate: z.string().date(),
+  patientId: entityIdSchema.optional(),
 });
 
 export const billingChargeVoidSchema = z.object({
@@ -296,6 +322,9 @@ export type DailySummary = z.infer<typeof dailySummarySchema>;
 export type ServiceItemSearch = z.infer<typeof serviceItemSearchSchema>;
 export type BillingChargeCreateInput = z.infer<
   typeof billingChargeCreateSchema
+>;
+export type BillingOpeningReceivableImportInput = z.infer<
+  typeof billingOpeningReceivableImportSchema
 >;
 export type BillingChargeVoidInput = z.infer<typeof billingChargeVoidSchema>;
 export type BillingPaymentCreateInput = z.infer<
@@ -501,6 +530,7 @@ export function assembleDraftCharge(input: {
     tenantId: input.tenantId,
     clinicId: input.clinicId,
     ...(input.encounterId ? { encounterId: input.encounterId } : {}),
+    origin: "VISIT_CHARGE",
     status: "DRAFT",
     currency: input.currency,
     chargeTotalMinor,
@@ -513,6 +543,63 @@ export function assembleDraftCharge(input: {
     sourceOperationId: input.sourceOperationId,
     correlationId: input.correlationId,
     lines,
+    payments: [],
+    refunds: [],
+    ...settlement,
+  });
+}
+
+export function assembleOpeningReceivableCharge(input: {
+  chargeId: string;
+  tenantId: string;
+  clinicId: string;
+  importInput: BillingOpeningReceivableImportInput;
+  sourceOperationId: string;
+  correlationId: string;
+}): BillingCharge {
+  if (input.importInput.amountMinor <= 0) {
+    throw new BillingRuleError(
+      "OPENING_RECEIVABLE_ZERO",
+      billingCopy.openingReceivableZero,
+      400,
+    );
+  }
+  const settlement = settlementOf("POSTED", input.importInput.amountMinor, 0);
+  return billingChargeSchema.parse({
+    id: input.chargeId,
+    tenantId: input.tenantId,
+    clinicId: input.clinicId,
+    ...(input.importInput.patientId
+      ? { patientId: input.importInput.patientId }
+      : {}),
+    origin: "OPENING_RECEIVABLE",
+    sourceSystem: input.importInput.sourceSystem,
+    sourceRecordId: input.importInput.sourceId,
+    status: "POSTED",
+    currency: input.importInput.currency,
+    chargeTotalMinor: input.importInput.amountMinor,
+    paidTotalMinor: 0,
+    refundedTotalMinor: 0,
+    businessDate: input.importInput.businessDate,
+    priceSourceContractVersion: openingReceivableContractVersion,
+    dailyCloseContractVersion: billingDailyCloseContractVersion,
+    providerReference: `opening-receivable:${input.importInput.sourceSystem}:${input.importInput.sourceId}`,
+    sourceOperationId: input.sourceOperationId,
+    correlationId: input.correlationId,
+    lines: [
+      {
+        lineId: "line-opening-1",
+        serviceItemId: openingReceivableServiceItemId,
+        serviceCodeSnapshot: "OPENING_AR",
+        serviceNameSnapshot: billingCopy.openingReceivableLabel,
+        erpItemCode: "OPENING_RECEIVABLE",
+        priceListVersion: openingReceivableContractVersion,
+        priceSource: "OPENING_RECEIVABLE_IMPORT",
+        quantityDecimal: "1",
+        unitAmountMinor: input.importInput.amountMinor,
+        lineAmountMinor: input.importInput.amountMinor,
+      },
+    ],
     payments: [],
     refunds: [],
     ...settlement,

@@ -4,6 +4,7 @@ import {
   billingChargeCreateSchema,
   billingChargeVoidSchema,
   billingCopy,
+  billingOpeningReceivableImportSchema,
   billingPaymentCreateSchema,
   billingRefundCreateSchema,
   BillingRuleError,
@@ -390,5 +391,25 @@ export function registerBillingRoutes(
       () => provider.getDailySummary(context, query),
     );
     return { data: { dailySummary }, correlationId: request.id };
+  });
+
+  app.post("/v1/billing/opening-receivables", async (request) => {
+    const { context, provider, principal } = await resolveAuthorized(
+      request,
+      options,
+      authorizationActionIds.BILLING_OPENING_RECEIVABLE_IMPORT,
+    );
+    const input = billingOpeningReceivableImportSchema.parse(request.body);
+    const charge = await withAuditedWrite(
+      options,
+      request,
+      principal,
+      context,
+      "BILLING_OPENING_RECEIVABLE_IMPORT",
+      undefined,
+      () =>
+        provider.importOpeningReceivable(writeContext(request, context), input),
+    );
+    return { data: { charge }, correlationId: request.id };
   });
 }

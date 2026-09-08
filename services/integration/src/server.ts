@@ -8,6 +8,7 @@ import { FixedDevelopmentPrincipalResolver } from "./adapters/construction/fixed
 import { ImplicitWorkspaceCapabilityScopeReader } from "./adapters/construction/implicit-workspace-capability-scope-reader.js";
 import { InMemoryPatientConfirmationGate } from "./adapters/construction/in-memory-patient-confirmation-gate.js";
 import { UnconfiguredBillingProvider } from "./adapters/construction/unconfigured-billing-provider.js";
+import { UnconfiguredClinicOpsDeviceProvider } from "./adapters/construction/unconfigured-clinic-ops-device-provider.js";
 import { UnconfiguredTodayTaskBoardProvider } from "./adapters/construction/unconfigured-today-task-board-provider.js";
 import { UnconfiguredClinicProfileReadPort } from "./adapters/construction/unconfigured-clinic-profile-read-port.js";
 import { buildApp } from "./app.js";
@@ -137,6 +138,7 @@ const aiDraftDependencies =
     : undefined;
 
 const billingProvider = new UnconfiguredBillingProvider();
+const clinicOpsDeviceProvider = new UnconfiguredClinicOpsDeviceProvider();
 const todayTaskBoardProvider = new UnconfiguredTodayTaskBoardProvider();
 
 // Persistent identity domain repository lands with the identity store work
@@ -184,6 +186,7 @@ const app = buildApp({
     runtimeSelection.protectedTrafficReady &&
     Boolean(workspaceAccessAuditRepository),
   billingProvider,
+  clinicOpsDeviceProvider,
   todayTaskBoardProvider,
   clinicProfileReadPort: new UnconfiguredClinicProfileReadPort(),
   workspaceCapabilityScopeReader: new ImplicitWorkspaceCapabilityScopeReader(),

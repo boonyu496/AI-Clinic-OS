@@ -15,10 +15,34 @@ function jsonResponse(body: unknown, ok = true): Response {
   } as Response;
 }
 
-function ignoreTodayBoard(
+function ignoreDeviceMap(
   mock: (url: string, init?: RequestInit) => ReturnType<typeof fetch>,
 ) {
   return (url: string, init?: RequestInit) => {
+    if (
+      String(url).includes("/v1/ops/device-map") ||
+      String(url).includes("/v1/ops/print-jobs")
+    ) {
+      return Promise.resolve(
+        jsonResponse(
+          {
+            error: {
+              code: "DEVICE_MAP_UNCONFIGURED",
+              message: "诊所设备映射尚未配置。",
+            },
+          },
+          false,
+        ),
+      );
+    }
+    return mock(url, init);
+  };
+}
+
+function ignoreTodayBoard(
+  mock: (url: string, init?: RequestInit) => ReturnType<typeof fetch>,
+) {
+  return ignoreDeviceMap((url, init) => {
     if (String(url).includes("/v1/ops/today-board")) {
       return Promise.resolve(
         jsonResponse(
@@ -33,7 +57,7 @@ function ignoreTodayBoard(
       );
     }
     return mock(url, init);
-  };
+  });
 }
 
 function emptyClinicalHistory(
@@ -1674,7 +1698,7 @@ describe("Today task board", () => {
       }
       return Promise.resolve(jsonResponse({ data: {} }));
     });
-    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("fetch", ignoreDeviceMap(fetchMock));
 
     render(<App />);
     expect(await screen.findAllByText("1 项")).toHaveLength(5);

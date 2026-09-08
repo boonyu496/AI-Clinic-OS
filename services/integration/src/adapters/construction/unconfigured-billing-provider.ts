@@ -22,6 +22,10 @@ export class UnconfiguredBillingProvider implements BillingProvider {
     return unavailable();
   }
 
+  async importOpeningReceivable(): Promise<BillingCharge> {
+    return unavailable();
+  }
+
   async getCharge(): Promise<BillingCharge | undefined> {
     return unavailable();
   }

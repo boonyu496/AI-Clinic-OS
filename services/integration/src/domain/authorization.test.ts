@@ -69,7 +69,12 @@ describe("authorization action catalog", () => {
       "BILLING_CHARGE_VOID",
       "BILLING_REFUND_RECORD",
       "BILLING_DAILY_SUMMARY_READ",
+      "BILLING_OPENING_RECEIVABLE_IMPORT",
       "TODAY_BOARD_READ",
+      "DEVICE_MAP_READ",
+      "DEVICE_MAP_WRITE",
+      "PRINT_RETRY",
+      "BARCODE_SCAN",
       "CLINIC_PROFILE_READ",
       "CLINIC_STAFF_ROSTER_READ",
       "CLINIC_WORKSPACE_CAPABILITY_SCOPE_READ",
@@ -211,6 +216,28 @@ describe("authorization action catalog", () => {
     expect(authorizationActionCatalog.TODAY_BOARD_READ).toEqual({
       resourceKind: "TODAY_TASK_BOARD",
       allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.DEVICE_MAP_WRITE).toEqual({
+      resourceKind: "CLINIC_OPS_DEVICE",
+      allowedRoles: ["CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.PRINT_RETRY).toEqual({
+      resourceKind: "CLINIC_OPS_DEVICE",
+      allowedRoles: ["DOCTOR", "NURSE"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.BARCODE_SCAN).toEqual({
+      resourceKind: "CLINIC_OPS_DEVICE",
+      allowedRoles: ["DOCTOR", "NURSE"],
+      requiredQualification: null,
+    });
+    expect(
+      authorizationActionCatalog.BILLING_OPENING_RECEIVABLE_IMPORT,
+    ).toEqual({
+      resourceKind: "BILLING",
+      allowedRoles: ["DOCTOR", "CLINIC_ADMIN"],
       requiredQualification: null,
     });
     expect(authorizationActionCatalog.CLINIC_PROFILE_READ).toEqual({

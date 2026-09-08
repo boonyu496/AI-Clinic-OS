@@ -251,7 +251,7 @@ export interface BillingChargeLine {
   serviceNameSnapshot: string;
   erpItemCode: string;
   priceListVersion: string;
-  priceSource: "ERPNEXT_ITEM_PRICE";
+  priceSource: "ERPNEXT_ITEM_PRICE" | "OPENING_RECEIVABLE_IMPORT";
   quantityDecimal: string;
   unitAmountMinor: number;
   lineAmountMinor: number;
@@ -287,6 +287,10 @@ export interface BillingCharge {
   refundedTotalMinor: number;
   outstandingMinor: number;
   businessDate: string;
+  origin?: "VISIT_CHARGE" | "OPENING_RECEIVABLE";
+  sourceSystem?: string;
+  sourceRecordId?: string;
+  patientId?: string;
   voidReason?: string;
   lines: BillingChargeLine[];
   payments: BillingPayment[];
@@ -357,6 +361,50 @@ export interface TodayTaskBoard {
     dispensePending: TodayTaskBoardItem[];
     exceptions: TodayTaskBoardItem[];
   };
+}
+
+export type ClinicDeviceRole =
+  | "PRESCRIPTION_PRINTER"
+  | "RECEIPT_PRINTER"
+  | "LABEL_PRINTER"
+  | "BARCODE_SCANNER";
+
+export type LicensedDeviceChannel = "BROWSER_OS_PRINT" | "HID_KEYBOARD_WEDGE";
+
+export interface ClinicDeviceMapping {
+  deviceRole: ClinicDeviceRole;
+  channel: LicensedDeviceChannel;
+  displayLabel?: string;
+}
+
+export interface ClinicDeviceMap {
+  contractVersion: "aci0132-device-inventory-v1";
+  inventoryStrategy: "DEVICE_AGNOSTIC";
+  d06bClosed: false;
+  mappings: ClinicDeviceMapping[];
+  unmappedRoles: ClinicDeviceRole[];
+}
+
+export interface PrintJob {
+  id: string;
+  documentKind: "FORMAL_PRESCRIPTION" | "DISPENSE_LABEL" | "RECEIPT";
+  deviceRole: ClinicDeviceRole;
+  channel: LicensedDeviceChannel;
+  sourceId: string;
+  attemptNo: number;
+  outcome: "ATTEMPTED" | "SUCCEEDED" | "FAILED";
+  mutatesSource: false;
+  reprintAuthorized: boolean;
+}
+
+export interface BarcodeScanResult {
+  scanId: string;
+  purpose: "DRUG_LOOKUP" | "BATCH_LOOKUP";
+  outcome: "MATCHED" | "UNRECOGNIZED" | "AMBIGUOUS";
+  candidates: Array<{ drugId: string; displayName: string }>;
+  autoDispense: false;
+  autoCharge: false;
+  retryable: boolean;
 }
 
 export interface ClinicProfile {
@@ -622,6 +670,92 @@ export async function getTodayTaskBoard(
     `/v1/ops/today-board${suffix}`,
   );
   return response.data.board;
+}
+
+export async function getDeviceMap(): Promise<ClinicDeviceMap> {
+  const response = await apiRequest<{ data: { deviceMap: ClinicDeviceMap } }>(
+    "/v1/ops/device-map",
+  );
+  return response.data.deviceMap;
+}
+
+export async function putDeviceMap(
+  mappings: ClinicDeviceMapping[],
+  idempotencyKey: string,
+): Promise<ClinicDeviceMap> {
+  const response = await apiRequest<{ data: { deviceMap: ClinicDeviceMap } }>(
+    "/v1/ops/device-map",
+    {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify({ mappings }),
+    },
+  );
+  return response.data.deviceMap;
+}
+
+export async function getFailedPrintJobs(): Promise<PrintJob[]> {
+  const response = await apiRequest<{ data: { printJobs: PrintJob[] } }>(
+    "/v1/ops/print-jobs?outcome=FAILED",
+  );
+  return response.data.printJobs ?? [];
+}
+
+export async function retryPrintJob(
+  jobId: string,
+  idempotencyKey: string,
+): Promise<PrintJob> {
+  const response = await apiRequest<{ data: { printJob: PrintJob } }>(
+    `/v1/ops/print-jobs/${encodeURIComponent(jobId)}/retry`,
+    {
+      method: "POST",
+      headers: { "Idempotency-Key": idempotencyKey },
+    },
+  );
+  return response.data.printJob;
+}
+
+export async function scanBarcode(
+  rawInput: string,
+  purpose: "DRUG_LOOKUP" | "BATCH_LOOKUP",
+): Promise<BarcodeScanResult> {
+  const response = await apiRequest<{ data: { scan: BarcodeScanResult } }>(
+    "/v1/ops/barcode-scans",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ rawInput, purpose }),
+    },
+  );
+  return response.data.scan;
+}
+
+export async function importOpeningReceivable(
+  input: {
+    sourceSystem: string;
+    sourceId: string;
+    amountMinor: number;
+    currency: string;
+    businessDate: string;
+    patientId?: string;
+  },
+  idempotencyKey: string,
+): Promise<BillingCharge> {
+  const response = await apiRequest<{ data: { charge: BillingCharge } }>(
+    "/v1/billing/opening-receivables",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify(input),
+    },
+  );
+  return response.data.charge;
 }
 
 export async function getClinicProfile(): Promise<ClinicProfileReadResult> {

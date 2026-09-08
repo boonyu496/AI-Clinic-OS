@@ -4,6 +4,7 @@ import {
   applyPayment,
   applyRefund,
   assembleDraftCharge,
+  assembleOpeningReceivableCharge,
   aggregateDailySummary,
   billingCopy,
   BillingRuleError,
@@ -250,5 +251,29 @@ describe("billing money and price snapshot", () => {
     const item = toBillableServiceItem(consultation);
     expect(item.defaultUnitAmountMinor).toBe(3000);
     expect(item.providerReference).toContain("erpnext:item-price");
+  });
+
+  it("imports opening receivables as posted history without Item Price", () => {
+    const charge = assembleOpeningReceivableCharge({
+      chargeId: "oar-1",
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      importInput: {
+        sourceSystem: "LEGACY_HIS",
+        sourceId: "ar-9",
+        amountMinor: 1200,
+        currency: "CNY",
+        businessDate: "2026-09-01",
+      },
+      sourceOperationId: "op-1",
+      correlationId: "corr-1",
+    });
+    expect(charge.origin).toBe("OPENING_RECEIVABLE");
+    expect(charge.status).toBe("POSTED");
+    expect(charge.settlementStatus).toBe("UNPAID");
+    expect(charge.lines[0]?.priceSource).toBe("OPENING_RECEIVABLE_IMPORT");
+    expect(charge.priceSourceContractVersion).toBe(
+      "aci0132-opening-receivable-v1",
+    );
   });
 });

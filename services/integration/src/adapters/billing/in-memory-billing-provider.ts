@@ -3,6 +3,7 @@ import {
   applyPayment,
   applyRefund,
   assembleDraftCharge,
+  assembleOpeningReceivableCharge,
   aggregateDailySummary,
   billingClinicTimezone,
   toBillableServiceItem,
@@ -11,6 +12,7 @@ import {
   type BillingCharge,
   type BillingChargeCreateInput,
   type BillingChargeVoidInput,
+  type BillingOpeningReceivableImportInput,
   type BillingPaymentCreateInput,
   type BillingRefundCreateInput,
   type BillableServiceItem,
@@ -73,6 +75,32 @@ export class InMemoryBillingProvider implements BillingProvider {
       providerReference: "memory:erpnext-item-price",
     });
     this.store(context, "create", charge);
+    return charge;
+  }
+
+  async importOpeningReceivable(
+    context: BillingOperationContext,
+    input: BillingOpeningReceivableImportInput,
+  ): Promise<BillingCharge> {
+    const sourceKey = `${scopedKey(context, input.sourceSystem)}:${input.sourceId}`;
+    const existingId = this.idempotency.get(`opening:${sourceKey}`);
+    if (existingId) {
+      const existing = this.charges.get(scopedKey(context, existingId));
+      if (existing) return existing;
+    }
+    const replay = this.replay(context, "opening");
+    if (replay) return replay;
+    this.sequence += 1;
+    const charge = assembleOpeningReceivableCharge({
+      chargeId: `oar-${this.sequence}`,
+      tenantId: context.tenantId,
+      clinicId: context.clinicId,
+      importInput: input,
+      sourceOperationId: context.sourceOperationId,
+      correlationId: context.correlationId,
+    });
+    this.store(context, "opening", charge);
+    this.idempotency.set(`opening:${sourceKey}`, charge.id);
     return charge;
   }
 

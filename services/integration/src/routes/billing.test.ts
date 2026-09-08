@@ -53,6 +53,7 @@ function providerSpy(): BillingProvider &
   return {
     searchServiceItems: vi.fn(),
     createCharge: vi.fn(),
+    importOpeningReceivable: vi.fn(),
     getCharge: vi.fn(),
     postCharge: vi.fn(),
     recordPayment: vi.fn(),
@@ -104,6 +105,18 @@ const requests = [
     method: "GET" as const,
     url: "/v1/billing/daily-summary?date=2026-08-24",
     headers,
+  },
+  {
+    method: "POST" as const,
+    url: "/v1/billing/opening-receivables",
+    headers: writeHeaders,
+    payload: {
+      sourceSystem: "LEGACY_HIS",
+      sourceId: "ar-1001",
+      amountMinor: 1500,
+      currency: "CNY",
+      businessDate: "2026-08-24",
+    },
   },
 ];
 
@@ -590,6 +603,20 @@ describe("ACI-0130 void, refund, reversal and daily summary", () => {
     });
     expect(nurseSummary.statusCode).toBe(403);
 
+    const nurseOpening = await nurseApp.inject({
+      method: "POST",
+      url: "/v1/billing/opening-receivables",
+      headers: { ...writeHeaders, "idempotency-key": "nurse-opening" },
+      payload: {
+        sourceSystem: "LEGACY_HIS",
+        sourceId: "ar-nurse",
+        amountMinor: 800,
+        currency: "CNY",
+        businessDate: "2026-09-08",
+      },
+    });
+    expect(nurseOpening.statusCode).toBe(403);
+
     const aiApp = memoryApp(aiPrincipal()).app;
     const aiRefund = await aiApp.inject({
       method: "POST",
@@ -598,5 +625,54 @@ describe("ACI-0130 void, refund, reversal and daily summary", () => {
       payload: { method: "CASH", amountMinor: 100, reason: "AI退款" },
     });
     expect(aiRefund.statusCode).toBe(403);
+  });
+
+  it("imports opening receivables as posted unpaid history without using Item Price", async () => {
+    const { app, audit } = memoryApp();
+    const created = await app.inject({
+      method: "POST",
+      url: "/v1/billing/opening-receivables",
+      headers: { ...writeHeaders, "idempotency-key": "opening-1" },
+      payload: {
+        sourceSystem: "LEGACY_HIS",
+        sourceId: "ar-1001",
+        amountMinor: 8800,
+        currency: "CNY",
+        businessDate: "2026-09-01",
+        patientId: "pat-legacy-1",
+      },
+    });
+    expect(created.statusCode).toBe(200);
+    expect(created.json().data.charge).toMatchObject({
+      origin: "OPENING_RECEIVABLE",
+      status: "POSTED",
+      settlementStatus: "UNPAID",
+      chargeTotalMinor: 8800,
+      outstandingMinor: 8800,
+      sourceSystem: "LEGACY_HIS",
+      sourceRecordId: "ar-1001",
+    });
+    expect(created.json().data.charge.lines[0].priceSource).toBe(
+      "OPENING_RECEIVABLE_IMPORT",
+    );
+    const replay = await app.inject({
+      method: "POST",
+      url: "/v1/billing/opening-receivables",
+      headers: { ...writeHeaders, "idempotency-key": "opening-1-again" },
+      payload: {
+        sourceSystem: "LEGACY_HIS",
+        sourceId: "ar-1001",
+        amountMinor: 8800,
+        currency: "CNY",
+        businessDate: "2026-09-01",
+      },
+    });
+    expect(replay.statusCode).toBe(200);
+    expect(replay.json().data.charge.id).toBe(created.json().data.charge.id);
+    expect(
+      audit.records.some(
+        (item) => item.action === "BILLING_OPENING_RECEIVABLE_IMPORT",
+      ),
+    ).toBe(true);
   });
 });
