@@ -1,0 +1,65 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0136",
+  "title": "ACI-0136 合成全流程彩排与诊所培训材料",
+  "construction_phase": "TESTING",
+  "status": "READY_FOR_IMPLEMENTATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "建立合成 P0 全流程彩排脚本与诊所培训材料，覆盖 SOLO/MICRO/降级路径，并证明禁止动作失败关闭。",
+  "non_goals": [
+    "不连接真实 Medplum、ERPNext/Marley、OIDC 或患者数据",
+    "不关闭 D-06A、D-06B、D-07",
+    "不实施纸质连续性、试点看板或上线决策包",
+    "不 merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    "testing/**",
+    "docs/17-CLINIC-TRAINING.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "docs/adr/**",
+    "package.json",
+    ".github/workflows/agent-governance.yml",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "连接或写入真实患者与生产平台",
+    "AI/护士/管理员签方或自动合并患者",
+    "把凭据或真实身份写入源码、证据或普通日志",
+    "实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "夹具仅为 SYNTHETIC_TEST_ONLY，真实身份形态失败关闭",
+    "SOLO/MICRO/降级路径可机检；禁止动作失败关闭",
+    "培训文档包含全部步骤 ID",
+    "非实施者独立复核后由项目所有者完成彩排通过判定"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0136-before-implementation.json",
+    "integrity_sha256": "8e957f1e051397a9ffa295d623fe662b824bf9a2636f5b11ba1bb5b660234d1e"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0136.json",
+    "integrity_sha256": "d3992f0117484d65e3cff2c41124bd61fec4a7aee1a6123167f550eb8abc7975"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0136-owner-execution-authorization.json",
+    "integrity_sha256": "4c49968189c8310a4706a0d8070b89bb0f2b362e4d9671bc585cb0ad82cdf975"
+  },
+  "dependencies": ["ACI-0132", "ACI-0134"],
+  "notes": "隔离候选基线 delivery/dlv00-clean-baseline@9f48cf6。实施中。",
+  "integrity_sha256": "a0136e0100000000000000000000000000000000000000000000000000000004"
+}

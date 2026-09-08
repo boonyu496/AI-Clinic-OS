@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "evidenceGrade": "TESTED",
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "correlationId": "90f08789-cb02-44b2-a0f5-6cd4fa48650d",
+  "soloSteps": 16,
+  "microOk": true,
+  "degradedOk": true,
+  "forbiddenBlocked": 10,
+  "notClaimed": [
+    "INTEGRATION-VERIFIED",
+    "E2E-VERIFIED",
+    "PRODUCTION-READY",
+    "BROWSER_E2E",
+    "REAL_MEDPLUM",
+    "REAL_ERPNEXT"
+  ],
+  "writtenAt": "2026-09-08T10:59:47.834Z"
+}

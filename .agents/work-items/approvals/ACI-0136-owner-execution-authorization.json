@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0136-EXEC-20260908",
+  "work_item_id": "ACI-0136",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-08T18:45:00+08:00",
+  "authorization_source": "direct project-owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "开始实施 ACI-0136",
+  "scope": "实施 REL-01 切片 1：合成全流程彩排脚本与诊所培训材料。只限 development/test 与无患者数据。不授权真实平台联调、D-06A、最终彩排通过判定、push 或部署。",
+  "authorized_actions": [
+    "从 delivery/dlv00-clean-baseline@9f48cf6 建立干净隔离候选分支",
+    "新增 testing/rehearsal 合成彩排、docs/17-CLINIC-TRAINING.md、ADR-025 与质量门禁",
+    "用合成标识验证 SOLO/MICRO/降级路径与禁止动作失败关闭",
+    "提交本地隔离候选并生成自验证证据"
+  ],
+  "not_authorized": [
+    "不连接、导出或使用真实患者、Medplum、ERPNext/Marley、OIDC 或生产数据",
+    "不关闭 D-06A、D-06B、D-07",
+    "不把合成彩排称为 E2E-VERIFIED、INTEGRATION-VERIFIED 或 PRODUCTION-READY",
+    "不做彩排通过判定最终接受、merge、push origin 或 deploy",
+    "实施者不得对自己的高风险候选做最终验收"
+  ],
+  "final_acceptance_gate": "合成彩排证据须由非实施者独立复核，并由项目所有者完成人类门禁「彩排通过判定」。",
+  "integrity_sha256": "a0136e0100000000000000000000000000000000000000000000000000000001"
+}

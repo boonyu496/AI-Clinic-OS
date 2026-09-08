@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0136-BEFORE-IMPLEMENTATION",
+  "work_item_id": "ACI-0136",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "开始实施 ACI-0136",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "implementation_authorization_scope": "SYNTHETIC_DEVELOPMENT_TEST_ONLY",
+  "required_evidence": [
+    "ACI-0132 已 ACCEPTED：扫码/打印重试与设备无关映射存在",
+    "ACI-0134 已 ACCEPTED：TLS/secret 与隔离恢复演练存在",
+    "彩排只使用 SYNTHETIC_TEST_ONLY 标识",
+    "SOLO/MICRO/降级路径可机检；AI/护士不得签方；患者必须人工确认",
+    "培训文档包含全部步骤 ID",
+    "implementation cursor@host；validation 必须由非 cursor@host 主体执行"
+  ],
+  "rehearsal_pass_judgment_bound": {
+    "gateName": "彩排通过判定",
+    "thisSlice": "synthetic-p0-rehearsal-and-clinic-training",
+    "implementationAuthorized": true,
+    "humanAcceptanceGranted": false,
+    "realPlatformAuthorized": false
+  },
+  "note": "本门禁授权受控 development/test 实施与无患者数据合成彩排；不授权最终彩排通过判定、真实试点、merge、push 或部署。",
+  "execution_authorization_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0136-owner-execution-authorization.json",
+    "integrity_sha256": "4c49968189c8310a4706a0d8070b89bb0f2b362e4d9671bc585cb0ad82cdf975"
+  },
+  "integrity_sha256": "a0136e0100000000000000000000000000000000000000000000000000000002"
+}

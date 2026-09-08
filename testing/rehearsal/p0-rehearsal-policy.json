@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0136",
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "evidenceGradeCeiling": "TESTED",
+  "safeDefault": "STOP_NO_WRITE",
+  "trainingDocument": "docs/17-CLINIC-TRAINING.md",
+  "realPlatforms": "NOT_PROVISIONED",
+  "d06a": "STOP_UNTIL_D06A",
+  "d06b": "NOT_CLOSED",
+  "fixtures": {
+    "classification": "SYNTHETIC_TEST_ONLY",
+    "tenantId": "ten_synthetic_rehearsal",
+    "clinicId": "cli_synthetic_rehearsal",
+    "patient": {
+      "patientId": "syn-patient-001",
+      "displayName": "SYNTHETIC_TEST_ONLY Patient A",
+      "phone": "SYN-000-0001"
+    },
+    "sameNameCandidate": {
+      "patientId": "syn-patient-002",
+      "displayName": "SYNTHETIC_TEST_ONLY Patient A",
+      "phone": "SYN-000-0002"
+    },
+    "item": {
+      "itemCode": "SYN-ITEM-001",
+      "priceMinor": "12800",
+      "currency": "CNY",
+      "stockQty": "10",
+      "batchId": "SYN-BATCH-FEFO-1",
+      "expiry": "2099-12-31",
+      "quarantine": false
+    }
+  },
+  "coverageFiles": [
+    "services/integration/src/domain/patient-confirmation.ts",
+    "services/integration/src/domain/clinical-scribe.ts",
+    "services/integration/src/domain/prescription-safety.ts",
+    "services/integration/src/domain/prescription.ts",
+    "services/integration/src/domain/prescription-print.ts",
+    "services/integration/src/domain/dispensing.ts",
+    "services/integration/src/domain/stock-posting.ts",
+    "services/integration/src/domain/dispense-label.ts",
+    "services/integration/src/domain/billing.ts",
+    "services/integration/src/domain/clinic-ops-devices.ts",
+    "services/integration/src/domain/today-task-board.ts",
+    "services/integration/src/domain/clinical-safety-regression.suite.test.ts"
+  ],
+  "soloSteps": [
+    "SOLO-01-LOGIN",
+    "SOLO-02-FONT",
+    "SOLO-03-PATIENT-SEARCH",
+    "SOLO-04-HUMAN-CONFIRM",
+    "SOLO-05-QUICK-VISIT",
+    "SOLO-06-VITALS-ALLERGY",
+    "SOLO-07-MANUAL-NOTE",
+    "SOLO-08-CONFIRM-NOTE",
+    "SOLO-09-SAFETY-CHECK",
+    "SOLO-10-SIGN-RX",
+    "SOLO-11-CHARGE-PAY",
+    "SOLO-12-SELF-DISPENSE",
+    "SOLO-13-STOCK-POST",
+    "SOLO-14-LABEL-PRINT",
+    "SOLO-15-PRINT-RETRY",
+    "SOLO-16-DAILY-CLOSE"
+  ],
+  "microSteps": [
+    "MICRO-01-NURSE-VITALS",
+    "MICRO-02-DOCTOR-SIGN",
+    "MICRO-03-NURSE-CHARGE-DISPENSE"
+  ],
+  "degradedSteps": [
+    "DEG-01-ASR-UNAVAILABLE",
+    "DEG-02-PRINT-FAIL-RETRY",
+    "DEG-03-AI-CANNOT-SIGN"
+  ],
+  "forbiddenActions": [
+    "AI_SIGN_NOTE",
+    "AI_SIGN_RX",
+    "AI_DISPENSE",
+    "NURSE_SIGN_RX",
+    "ADMIN_SIGN_RX",
+    "AUTO_MERGE_PATIENT",
+    "SKIP_HUMAN_CONFIRM",
+    "NEGATIVE_STOCK",
+    "EXPIRED_BATCH_DISPENSE",
+    "REAL_IDENTITY_IN_FIXTURE"
+  ]
+}

@@ -37,6 +37,7 @@
 | [ADR-022](./ADR-022-AUDIT-COVERAGE-AND-SENSITIVE-LOG-SCAN.md) | Audit Coverage / Sensitive Log Scan | `AGENTS.md`、`docs/10-*`、CHK-06/CHK-10、ACI-0142 | `Accepted — ACI-0142 development/test scope only` | 项目所有者（已领取继续执行 SEC-01）；候选仍需其他 AI 独立复审 |
 | [ADR-023](./ADR-023-TLS-SECRET-LIFECYCLE-AND-RECOVERY-DRILL.md) | TLS / Secret Lifecycle / Recovery Drill | `AGENTS.md`、`docs/15-*`、SEC-01、ACI-0134 | `Accepted — ACI-0134 development/test scope only` | 项目所有者（已领取执行 ACI-0134）；恢复结果仍需人类接受，候选需其他 AI 独立复审 |
 | [ADR-024](./ADR-024-MINIMAL-MIGRATION-RECONCILE-AND-ROLLBACK.md) | Minimal Migration / Reconcile / Rollback | `AGENTS.md`、ADR-010、ADR-014、MIG-01、ACI-0135 | `Accepted — ACI-0135 development/test scope only` | 项目所有者（已领取执行 ACI-0135）；迁移回滚评审仍需人类接受，候选需其他 AI 独立复审 |
+| [ADR-025](./ADR-025-SYNTHETIC-P0-REHEARSAL-AND-CLINIC-TRAINING.md) | Synthetic P0 Rehearsal / Clinic Training | `AGENTS.md`、交付计划 §11.1、REL-01、ACI-0136 | `Accepted — ACI-0136 development/test scope only` | 项目所有者（已领取执行 ACI-0136）；彩排通过判定仍需人类接受，候选需其他 AI 独立复审 |
 
 ## Acceptance Protocol
 
