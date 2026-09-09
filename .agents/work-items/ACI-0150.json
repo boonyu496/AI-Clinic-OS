@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0150",
   "title": "ACI-0150 补入既有 ACI-0143 所有者验收合入与推送记录",
   "construction_phase": "GOVERNANCE",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -44,8 +44,8 @@
   "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/human-gates/ACI-0150-governance-fact-repair.json",
-    "integrity_sha256": "9f147c0b130bae1168b6c15c8e6facf8f4b74ec57302e60802b83a822ec88f26"
+    "uri": "repo://.agents/work-items/approvals/ACI-0150-owner-final-acceptance.json",
+    "integrity_sha256": "504f56d13e8927d6a16e21c661812ac5c162c94564e22bf9ba7791378238ca1c"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0150.json",
@@ -59,7 +59,15 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0150.json",
     "integrity_sha256": "eed675748301085132bb0517210f254e3ca67957eabc754b7049bfe8fb4e2920"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0150-independent-review.json",
+    "integrity_sha256": "236e80de2512e7fce4e526f9f4d9fcaaff30ab0831f83f1f551626e6e8248d80"
+  },
+  "delivery_merge_authorization_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0150-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "ea9f4ac46d19c12f3db770e3dee8b3c3fe2a8fca6d9c39ae5015a51fd86e222c"
+  },
   "dependencies": ["ACI-0143", "ACI-0149"],
-  "notes": "隔离候选由 cursor@host 实施；待 antigravity@host 独立复核。未 merge、未 push、未部署。",
+  "notes": "OWNER_ACCEPTED。VR-015001 PASS（antigravity@host）。实施 cursor@host、复核 antigravity@host、审批 project_owner@ai-clinic-os 三主体严格分离。ACI-0143 所有者记录逐字节原样入库，交付谱系状态与事实对齐，范围未越界。经所有者授权本地 ff-only 合入 delivery/dlv00-clean-baseline。未 push、未部署。",
   "integrity_sha256": "a0150e01c0de0000000000000000000000000000000000000000000000000003"
 }

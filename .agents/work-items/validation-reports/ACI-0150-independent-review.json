@@ -1,0 +1,114 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-015001",
+  "work_item_id": "ACI-0150",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0150-governance-facts candidate fd7ab0fccbac2addcfbd7f2af740e01c67bbfe82 reviewed in worktree C:/Temp/aci0150-governance-facts; implementation commit 72fd141a1ebfd906d571af9095c48dd9d3e1d0ba; parent delivery/dlv00-clean-baseline@76c63ce31ff2a1d84702448953d2f0a5f2162467",
+  "commands": [
+    "git -C C:/Temp/aci0150-governance-facts rev-parse HEAD (fd7ab0fccbac2addcfbd7f2af740e01c67bbfe82)",
+    "git -C C:/Temp/aci0150-governance-facts merge-base --is-ancestor 76c63ce31ff2a1d84702448953d2f0a5f2162467 fd7ab0fccbac2addcfbd7f2af740e01c67bbfe82: PASS",
+    "git hash-object verification of ACI-0143 owner approval files against shared workspace: 3/3 matched (final-acceptance 7ed06e8..., delivery-merge 60863b9..., remote-push 36ea92c...)",
+    "node verification of byte equality and SHA256 of ACI-0143 owner approval files: all equal bytes === true (final-acceptance 3d900c5f..., delivery-merge abb241bc..., remote-push 7abc4305...)",
+    "git diff --name-status 76c63ce..fd7ab0f: 15 governance files modified/added; 0 business code, 0 migrations, 0 runtime config",
+    "git diff --check 76c63ce..fd7ab0f: PASS (0 whitespace/diff errors)",
+    "node .agents/scripts/check-governance.mjs: AGENT_GOVERNANCE_CONSTRUCTION=PASS (agents=13, schemas=5)",
+    "node .agents/scripts/check-work-items.mjs: CONSTRUCTION_WORK_ITEMS=PASS",
+    "node .agents/scripts/check-handoffs.mjs: HANDOFF_CONTINUITY=PASS (tasks=25)",
+    "npx prettier --check on candidate files: PASS (All matched files use Prettier code style!)",
+    "verification of ancestry: 33714c2 (ACI-0143 tip) is ancestor of 76c63ce (delivery tip); origin/delivery/dlv00-clean-baseline matches 33714c2",
+    "line-by-line review of DLV00-SUB-WORK-ITEM-QUEUE.md, NEXT-TASK-ROADMAP.md, ACI-0143.json, ACI-0150.json, and handoffs"
+  ],
+  "results": [
+    {
+      "command": "git ancestry & path scope: 76c63ce ancestor of fd7ab0f; candidate files strictly within allowed_paths (NEXT-TASK-ROADMAP.md and .agents/work-items/**); zero out-of-scope files touched",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0150.json",
+        "integrity_sha256": "b899f828e14b2e06eb1baf637ac4e55e01a2109820d56a8a46b2f909fef0c66f"
+      }
+    },
+    {
+      "command": "ACI-0143 owner approval records unchanged byte verification: final-acceptance (3d900c5f...), delivery-merge (abb241bc...), remote-push (7abc4305...) are 100% byte-for-byte identical to shared-tree source records",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-final-acceptance.json",
+        "integrity_sha256": "3d900c5fea92ae957657171bfd4f174f97a0ee38fb3e1cd0603d0f35b2239f5b"
+      }
+    },
+    {
+      "command": "Delivery lineage and status alignment: ACI-0143 work item and handoff aligned from AWAITING_VALIDATION to ACCEPTED with proper approval references; DLV00 queue notes ACI-0108 was rebuilt as ACI-0143 and forbidden to redo; NEXT-TASK-ROADMAP authoritative baseline updated to 76c63ce",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/ACI-0143.json",
+        "integrity_sha256": "851ea152aa1449655914c6666f35c2dbc145938af13181484d448e57db83e5c3"
+      }
+    },
+    {
+      "command": "Zero scope creep: no business code (services/**, apps/**, packages/**), database migrations or dependencies touched; zero runtime risk",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://docs/governance/NEXT-TASK-ROADMAP.md",
+        "integrity_sha256": "71a8a7488b08356c55f9701dbbf288c4044559705df77ea9cb77452f01372175"
+      }
+    },
+    {
+      "command": "Governance validation gates: check-governance PASS; check-work-items PASS; check-handoffs PASS (tasks=25); prettier check PASS; git diff --check PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0150-self-validation.md",
+        "integrity_sha256": "4bb9e1a87410522312cb39ae997f0d7a67a7a081600715e4ffb77fcda14e83cf"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 cursor@host；独立复核主体为 antigravity@host；最终审批主体为 project_owner@ai-clinic-os。实施者未做自我最终验收，主体分离严格成立。",
+    "复核对象为 exact candidate fd7ab0fccbac2addcfbd7f2af740e01c67bbfe82（包含实现提交 72fd141a1ebfd906d571af9095c48dd9d3e1d0ba），父提交为 delivery/dlv00-clean-baseline@76c63ce31ff2a1d84702448953d2f0a5f2162467。",
+    "既有 ACI-0143 所有者记录原样入库核验：对比共享工作树与隔离候选工作树中的三份审批文件（ACI-0143-owner-final-acceptance.json、ACI-0143-owner-delivery-merge-authorization.json、ACI-0143-owner-remote-push-authorization.json），通过 git hash-object 与 SHA256 逐字节对比，证实 100% 原样入库，未篡改内容、签名、日期或哈希。",
+    "交付谱系事实对齐核验：ACI-0143 代码实现提交 d5bf053 与干净 tip 33714c2 确为当前交付基线 76c63ce 的历史祖先（已于 33714c2 普通非强制同步到 origin/delivery/dlv00-clean-baseline）；交付谱系中 ACI-0143.json 与 handoffs/ACI-0143.md 状态更新为 ACCEPTED 且挂接对应审批记录，真实反映历史事实；DLV00 队列标明 ACI-0108 已由 ACI-0143 重整并接受，防止重复认领；NEXT-TASK-ROADMAP 页首交付基线准确更新至 76c63ce。",
+    "范围未越界核验：15 个变动文件全部限定于 allowed_paths（NEXT-TASK-ROADMAP.md 与 .agents/work-items/**）；未修改任何业务代码、测试套件、数据库迁移、依赖或运行时配置。",
+    "自动化治理三检全绿：check-governance PASS、check-work-items PASS、check-handoffs PASS（tasks=25）、Prettier 格式化检查 PASS、git diff --check PASS。"
+  ],
+  "unverified_items": [
+    "实时远端 git ls-remote 因 GitHub Schannel TLS 握手故障仍未核实；未经授权严禁 push origin。",
+    "fast-uri 高危依赖漏洞未关闭（待后续单独工单修复）。",
+    "真实生产外部平台（Medplum、ERPNext/Marley、OIDC）未连接，production server 未装配。",
+    "D-06A/D-06B/D-07 与第 13.1/13.2 节门禁未关闭，未部署生产环境。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0150.json",
+      "integrity_sha256": "eed675748301085132bb0517210f254e3ca67957eabc754b7049bfe8fb4e2920"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0150-self-validation.md",
+      "integrity_sha256": "4bb9e1a87410522312cb39ae997f0d7a67a7a081600715e4ffb77fcda14e83cf"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0150.json",
+      "integrity_sha256": "b899f828e14b2e06eb1baf637ac4e55e01a2109820d56a8a46b2f909fef0c66f"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-final-acceptance.json",
+      "integrity_sha256": "3d900c5fea92ae957657171bfd4f174f97a0ee38fb3e1cd0603d0f35b2239f5b"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-delivery-merge-authorization.json",
+      "integrity_sha256": "abb241bc876c97cfca665e9fd85a322d4ff532fedc4fef4d123fa79d7257f6fa"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-remote-push-authorization.json",
+      "integrity_sha256": "7abc4305f251486958c45bf7afd4f97486b94707e53f46ea03c86ede58434f08"
+    }
+  ],
+  "integrity_sha256": "0150b001c0de0000000000000000000000000000000000000000000000000001"
+}

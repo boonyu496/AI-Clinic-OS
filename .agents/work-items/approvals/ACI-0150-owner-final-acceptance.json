@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0150",
+  "scope": "ACI-0150 补入既有 ACI-0143 所有者验收合入与推送记录 independent review VR-015001 PASS 后的项目所有者最终人工验收（candidate fd7ab0fccbac2addcfbd7f2af740e01c67bbfe82）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-09T21:36:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "请对既有 ACI-0143 所有者记录是否原样入库，交付谱系里的状态是否对齐事实，范围有没有越界进行审核并且授权合入",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 是独立复核主体，本文件忠实记录项目所有者的明确书面验收决定；验收权属于 project_owner@ai-clinic-os。实施主体为 cursor@host，三方主体分离成立。",
+  "candidate_base_commit": "76c63ce31ff2a1d84702448953d2f0a5f2162467",
+  "candidate_implementation_commit": "72fd141a1ebfd906d571af9095c48dd9d3e1d0ba",
+  "candidate_worktree": "C:/Temp/aci0150-governance-facts",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-015001",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0150-independent-review.json",
+      "integrity_sha256": "236e80de2512e7fce4e526f9f4d9fcaaff30ab0831f83f1f551626e6e8248d80",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 对 cursor@host 提交的 exact candidate fd7ab0f 签发 VR-015001 PASS。实施 cursor@host、复核 antigravity@host、审批 project_owner@ai-clinic-os 三主体严格分离成立。",
+    "functional_evidence": "经逐字节核验，ACI-0143 三项所有者审批记录（final-acceptance、delivery-merge、remote-push）与共享工作树完全一致原样入库；ACI-0143 在交付谱系中的工单与交接状态正确对齐为 ACCEPTED 并关联审批记录；DLV00 队列标明 ACI-0108 由 ACI-0143 重整并接受，禁止重做；NEXT-TASK-ROADMAP 交付基线准确更新至 76c63ce；全量变动严格限定于治理文件，未越界修改任何业务代码、测试或迁移；治理三检与 Prettier 全绿。",
+    "evidence_level": "仅接受 TESTED / independent ValidationReport PASS；不提升为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。",
+    "repository_state": "本指令同时授权将候选 fd7ab0f 经治理闭环后本地 ff-only 合入 delivery/dlv00-clean-baseline，不授权 push origin、部署、真实平台连接或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "请对既有 ACI-0143 所有者记录是否原样入库，交付谱系里的状态是否对齐事实，范围有没有越界进行审核并且授权合入",
+  "boundaries": [
+    "合入源仅限干净 fd7ab0f 及后续治理提交，严格保持 allowed_paths 范围",
+    "禁止重做 ACI-0108，禁止在共享脏树开发或吸收未提交业务覆盖层",
+    "未改任何业务代码、测试套件、迁移或运行时",
+    "本验收不构成 git push origin、部署、第 13.1 节试点或第 13.2 节正式上线授权"
+  ],
+  "integrity_sha256": "0150c001c0de0000000000000000000000000000000000000000000000000001"
+}

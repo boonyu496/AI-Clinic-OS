@@ -15,26 +15,26 @@
 5. `ACI-0147` 本机合成 ERPNext 门诊收费/收款/发票过账已独立复核 PASS（VR-014701），经所有者最终人工验收并授权本地合入 delivery/dlv00-clean-baseline。
 6. `ACI-0148` 本机合成 ERPNext 退款与发票作废已独立复核 PASS（VR-014801），经所有者最终人工验收并授权本地合入 delivery/dlv00-clean-baseline。
 7. `ACI-0149` 本机合成 ERPNext 日结只读聚合已独立复核 PASS（VR-014901），经所有者最终人工验收并授权本地合入 delivery/dlv00-clean-baseline。
-8. `ACI-0143` 员工登录当前基线重整已 `OWNER_ACCEPTED`；实现位于 `76c63ce` 祖先链。本候选只补入既有所有者验收/合入/push 记录并对齐队列与路线图，不重做 ACI-0108。
-9. `ACI-0150` 是治理事实修复候选，待非 `cursor@host` 独立复核；未 merge、未 push。
+8. `ACI-0143` 员工登录当前基线重整已 `OWNER_ACCEPTED`；实现位于 `76c63ce` 祖先链。本候选已补入既有所有者验收/合入/push 记录并对齐队列与路线图，不重做 ACI-0108。
+9. `ACI-0150` 治理事实修复已独立复核 PASS（VR-015001），经所有者最终人工验收并授权本地合入 delivery/dlv00-clean-baseline。
 10. 未经另发指令，严禁部署或标记 `PRODUCTION_READY`，严禁 push origin。
 11. D-06A/D-06B/D-07 在无真实数据/设备/真人试点时可暂缓。
 
 ## 推荐顺序
 
-| 顺序 | Task / Gate                          | 当前状态                     | 进入下一步的条件                                                               |
-| ---: | ------------------------------------ | ---------------------------- | ------------------------------------------------------------------------------ |
-|    1 | `ACI-0144` 本机 HTTPS OIDC + Medplum | `ACCEPTED`                   | 已本地合入 `7670b56`。不是真实平台 E2E                                         |
-|    2 | `ACI-0150` 治理事实修复              | `AWAITING_VALIDATION`        | 只吸收既有 ACI-0143 验收/合入/push 记录；须非 `cursor@host` 独立复核后才能合入 |
-|    3 | 代码基线远程同步                     | `NOT_AUTHORIZED`             | 须先恢复 GitHub TLS 并用 `ls-remote` 核实；再由所有者另发普通非强制 push 指令  |
-|    4 | `ACI-0145` ERPNext/Marley 合成实验室 | `ACCEPTED`                   | 已通过 VR-014501 独立复核、所有者最终人工验收并授权本地合入。不是真实生产平台  |
-|    5 | `ACI-0146` ERP 库存过账与对账 live   | `ACCEPTED`                   | 已通过 VR-014601 独立复核、所有者最终人工验收并授权本地合入。未 push origin    |
-|    6 | `ACI-0147` ERP 收费/收款/发票 live   | `ACCEPTED`                   | 已通过 VR-014701 独立复核、所有者最终人工验收并授权本地合入。未 push origin    |
-|    7 | `ACI-0148` ERP 退款/作废 live        | `ACCEPTED`                   | 已通过 VR-014801 独立复核、所有者最终人工验收并授权本地合入。未 push origin    |
-|    8 | `ACI-0149` ERP 日结只读聚合 live     | `ACCEPTED`                   | 已通过 VR-014901 独立复核、所有者最终人工验收并授权本地合入。未 push origin    |
-|    9 | D-06A / D-06B / D-07 与第 13.1 节    | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                               |
-|   10 | 受控真实试点                         | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                         |
-|   11 | 第 13.2 节正式上线签字               | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                         |
+| 顺序 | Task / Gate                          | 当前状态                     | 进入下一步的条件                                                              |
+| ---: | ------------------------------------ | ---------------------------- | ----------------------------------------------------------------------------- |
+|    1 | `ACI-0144` 本机 HTTPS OIDC + Medplum | `ACCEPTED`                   | 已本地合入 `7670b56`。不是真实平台 E2E                                        |
+|    2 | `ACI-0150` 治理事实修复              | `ACCEPTED`                   | 已通过 VR-015001 独立复核、所有者最终人工验收并授权本地合入。未 push origin   |
+|    3 | 代码基线远程同步                     | `NOT_AUTHORIZED`             | 须先恢复 GitHub TLS 并用 `ls-remote` 核实；再由所有者另发普通非强制 push 指令 |
+|    4 | `ACI-0145` ERPNext/Marley 合成实验室 | `ACCEPTED`                   | 已通过 VR-014501 独立复核、所有者最终人工验收并授权本地合入。不是真实生产平台 |
+|    5 | `ACI-0146` ERP 库存过账与对账 live   | `ACCEPTED`                   | 已通过 VR-014601 独立复核、所有者最终人工验收并授权本地合入。未 push origin   |
+|    6 | `ACI-0147` ERP 收费/收款/发票 live   | `ACCEPTED`                   | 已通过 VR-014701 独立复核、所有者最终人工验收并授权本地合入。未 push origin   |
+|    7 | `ACI-0148` ERP 退款/作废 live        | `ACCEPTED`                   | 已通过 VR-014801 独立复核、所有者最终人工验收并授权本地合入。未 push origin   |
+|    8 | `ACI-0149` ERP 日结只读聚合 live     | `ACCEPTED`                   | 已通过 VR-014901 独立复核、所有者最终人工验收并授权本地合入。未 push origin   |
+|    9 | D-06A / D-06B / D-07 与第 13.1 节    | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                              |
+|   10 | 受控真实试点                         | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                        |
+|   11 | 第 13.2 节正式上线签字               | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                        |
 
 ## ACI-0145 执行边界
 
