@@ -1,0 +1,125 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-014901",
+  "work_item_id": "ACI-0149",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0149-erpnext-daily-close candidate 6001fdde661d349a246748797ccc525776d2178c reviewed in worktree C:/Temp/aci0149-erpnext-daily-close; implementation commit 5e5af4a9a3e4e894547a0e8486e9830dbaa7adcc; parent delivery/dlv00-clean-baseline@90e4c80c31c91d2cf1998d793ad9dd9035c9b258",
+  "commands": [
+    "git -C C:/Temp/aci0149-erpnext-daily-close rev-parse HEAD (6001fdde661d349a246748797ccc525776d2178c)",
+    "git -C C:/Temp/aci0149-erpnext-daily-close merge-base --is-ancestor 90e4c80c31c91d2cf1998d793ad9dd9035c9b258 6001fdde661d349a246748797ccc525776d2178c: PASS",
+    "docker ps: 3 erpnext synthetic lab containers healthy (ai-clinic-os-erpnext-lab-erpnext-1, ai-clinic-os-erpnext-lab-mariadb-1, ai-clinic-os-erpnext-lab-erpnext-redis-1), HostIp=127.0.0.1",
+    "curl.exe -s -H \"Host: lab.localhost\" http://127.0.0.1:8104/api/method/frappe.ping: HTTP 200 {\"message\":\"pong\"}",
+    "docker exec ai-clinic-os-erpnext-lab-erpnext-1 bench --site lab.localhost execute \"exec(open('/tmp/bootstrap-aci0149-lab.py').read(), globals())\": ACI0149_ERP_FIXTURE_READY api_user=aci0147-integration@ai-clinic.local roles=Accounts Manager, Accounts User, All, Desk User, Guest, Sales User",
+    "ACI0149_LIVE_ERPNEXT=true vitest run src/testing/live/aci0149-erpnext-daily-close.live.test.ts: 1 passed (1589ms; empty day returns ready zeros, posted invoice 100.00 / payment 40.00 / refund 20.00 yields net received 20.00 and outstanding 80.00, variance 0, cross-scope excluded, voided count 1, read-only without second mutation)",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/adapters/erpnext/erpnext-rest-billing-writer.test.ts: 23 passed",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/adapters/erpnext/erpnext-rest-inventory-writer.test.ts: 9 passed (regression check)",
+    "corepack pnpm --filter @ai-clinic/doctor-web test: 5 files / 35 passed",
+    "corepack pnpm --filter @ai-clinic/integration test: 92 passed | 8 skipped (100 files), 636 passed",
+    "corepack pnpm -r --if-present run typecheck: 4 projects Done, exit 0",
+    "corepack pnpm exec eslint .: 0 errors, 0 warnings",
+    "corepack pnpm scan:sensitive-logs: PASS",
+    "validate:deployment-security, test:recovery-drill, test:migration-lab, test:p0-rehearsal, test:pilot-monitor, test:go-live-decision: all PASS",
+    "node .agents/scripts/check-governance.mjs, check-work-items.mjs, check-handoffs.mjs: all PASS",
+    "line-by-line review of erpnext-rest-billing-writer.ts, erpnext-billing-writer.ts, bootstrap-aci0149-lab.py, aci0149-erpnext-daily-close.live.test.ts"
+  ],
+  "results": [
+    {
+      "command": "git ancestry & path scope: 90e4c80 ancestor of 6001fdd; candidate files within allowed_paths",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0149-erpnext-daily-close@6001fdde661d349a246748797ccc525776d2178c/services/integration/src/adapters/erpnext/erpnext-rest-billing-writer.ts",
+        "integrity_sha256": "64d43bf21cee31c06344db80492cc9e2d9b9cd3359c0e490901218ba12e5f8a2"
+      }
+    },
+    {
+      "command": "Deterministic read-only daily close query: queryDailyClose uses GET only; varianceAdjusted is always false; no GL Journal Entry or lock written",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0149-erpnext-daily-close@6001fdde661d349a246748797ccc525776d2178c/services/integration/src/adapters/erpnext/erpnext-rest-billing-writer.ts",
+        "integrity_sha256": "64d43bf21cee31c06344db80492cc9e2d9b9cd3359c0e490901218ba12e5f8a2"
+      }
+    },
+    {
+      "command": "Multi-method aggregation & tenant scope isolation: posted charges, net received, outstanding and refund totals match scoped Sales Invoice and Payment Entry documents; foreign tenant/clinic excluded",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0149-erpnext-daily-close@6001fdde661d349a246748797ccc525776d2178c/services/integration/src/adapters/erpnext/erpnext-rest-billing-writer.ts",
+        "integrity_sha256": "64d43bf21cee31c06344db80492cc9e2d9b9cd3359c0e490901218ba12e5f8a2"
+      }
+    },
+    {
+      "command": "Live synthetic ERPNext daily close integration test: 1 passed (empty day returns zero; invoice 100.00, payment 40.00, refund 20.00 yields net received 20.00 and outstanding 80.00, variance 0, cross-scope excluded, voided count 1, read-only without second mutation)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0149-erpnext-daily-close@6001fdde661d349a246748797ccc525776d2178c/services/integration/src/testing/live/aci0149-erpnext-daily-close.live.test.ts",
+        "integrity_sha256": "d5d61aa0545e2dabe161b6042c55807173eb38b7b3dac7ebe940c3d60c5f33e8"
+      }
+    },
+    {
+      "command": "Quality gates: unit tests PASS (23 tests); regression inventory tests PASS (9 tests); doctor-web tests PASS (35 tests); integration tests PASS (636 tests); typecheck PASS; eslint PASS; build PASS; sensitive log scan PASS; drills PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0149-erpnext-daily-close@6001fdde661d349a246748797ccc525776d2178c/services/integration/src/adapters/erpnext/erpnext-rest-billing-writer.test.ts",
+        "integrity_sha256": "8f513a4dd4e2f0cfffe2d616ddad308fdc6a8f6336f2464caddfd424c67e1998"
+      }
+    },
+    {
+      "command": "Secret protection & error hygiene: API secret derived and untracked; credentials gitignored; ERP server exception traces never leak into ordinary logs; amounts use minor units and safe decimal string conversion; timeout returns UNKNOWN",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0149-erpnext-daily-close@6001fdde661d349a246748797ccc525776d2178c/infra/docker/erpnext-lab/bootstrap-aci0149-lab.py",
+        "integrity_sha256": "e1544ba0c27e583e39a869958a5d5f63f721ab2fabb2e58b1c58a82ed82f5a87"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 cursor@host；独立复核主体为 antigravity@host；最终审批主体为 project_owner@ai-clinic-os。实施者未做自我最终验收，主体分离严格成立。",
+    "复核对象为 exact candidate 6001fdde661d349a246748797ccc525776d2178c（包含实现提交 5e5af4a9a3e4e894547a0e8486e9830dbaa7adcc），父提交为 delivery/dlv00-clean-baseline@90e4c80c31c91d2cf1998d793ad9dd9035c9b258。",
+    "路径与范围：修改与新增文件严格落在 allowed_paths 范围内，未越界修改任何无关代码。",
+    "事实源与数据所有权：ERPNext 为收费、收款、退款、发票作废及日结对账唯一事实源，queryDailyClose 仅使用 GET 请求只读聚合，不创建/提交/作废单据，不写 GL，不自动调账，varianceAdjusted 恒为 false，未处理患者敏感信息（PHI）。",
+    "租户隔离与范围控制：在 ERP 查询参数与结果对象中双重校验 custom_ai_clinic_tenant_id 与 custom_ai_clinic_clinic_id，跨租户/跨诊所单据严格排除。",
+    "金额计算与安全转换：金额在 Integration 内严格使用整数最小货币单位（分, minor units）与安全加减算法，禁止浮点数；无法解析金额时严格失败关闭。",
+    "超时与异常：网络超时或未明确确认返回 UNKNOWN，不伪造日结对齐状态。"
+  ],
+  "unverified_items": [
+    "production server 未装配（当前未连接生产环境）。",
+    "真实生产凭据、真实 clinic/company/customer 映射未配置。",
+    "自动调账、锁账或第三方资金对账通道未实现。",
+    "并发网络压测与硬件断网等网络故障注入未执行。",
+    "真实生产环境 ERP migration 未执行（当前使用本机合成环境 fixture 模拟）。",
+    "浏览器 Doctor Web 真实登录与完整端到端业务流未执行。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0149.json",
+      "integrity_sha256": "0d277f5a9d066fe3f45eb3ab24a77e9c65eadf70b6245be012b38e3a3c2a6216"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0149-self-validation.md",
+      "integrity_sha256": "0f7921ded3e3f51c4ac9380de71ce6c273a5ba8eb22a8f5a0609d14bc88ea707"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0149.json",
+      "integrity_sha256": "7a12bd85335dbb34a4c67a238145e13a2c0ea8830381e20803230d81a1395ee0"
+    },
+    {
+      "uri": "git://cursor/aci-0149-erpnext-daily-close@6001fdde661d349a246748797ccc525776d2178c/services/integration/src/adapters/erpnext/erpnext-rest-billing-writer.ts",
+      "integrity_sha256": "64d43bf21cee31c06344db80492cc9e2d9b9cd3359c0e490901218ba12e5f8a2"
+    },
+    {
+      "uri": "git://cursor/aci-0149-erpnext-daily-close@6001fdde661d349a246748797ccc525776d2178c/services/integration/src/testing/live/aci0149-erpnext-daily-close.live.test.ts",
+      "integrity_sha256": "d5d61aa0545e2dabe161b6042c55807173eb38b7b3dac7ebe940c3d60c5f33e8"
+    }
+  ],
+  "integrity_sha256": "0149b001c0de0000000000000000000000000000000000000000000000000001"
+}

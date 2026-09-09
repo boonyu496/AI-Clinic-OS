@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0149",
   "title": "ACI-0149 本机合成 ERPNext 日结聚合只读对账 live 联调",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -57,8 +57,8 @@
   "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/human-gates/ACI-0149-erpnext-daily-close-live-local-only.json",
-    "integrity_sha256": "1f3e24b99c4f4594be989ebbaf70df232756c1c13a25e88b7d0ac1d206afe06e"
+    "uri": "repo://.agents/work-items/approvals/ACI-0149-owner-final-acceptance.json",
+    "integrity_sha256": "5cc76db031be37bc0aaec2a056717f26cd3a96b95d577b3819594fa12b6af8ed"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0149.json",
@@ -72,7 +72,15 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0149.json",
     "integrity_sha256": "0d277f5a9d066fe3f45eb3ab24a77e9c65eadf70b6245be012b38e3a3c2a6216"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0149-independent-review.json",
+    "integrity_sha256": "3240b6d90d1398399a42d0e302ef00bfedf247f41a58b6a053960e4c7a687ca6"
+  },
+  "delivery_merge_authorization_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0149-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "3fe784ff083ef93db4149fe3ca698db2f26ca7091541bea94a201d535d1a9e25"
+  },
   "dependencies": ["ACI-0130", "ACI-0148"],
-  "notes": "隔离候选由 cursor@host 实施完成；必须由非 cursor@host 主体独立复核 exact SHA。ERPNext 仍是收费/收款/退款/日结唯一事实源。未 push、未部署。",
-  "integrity_sha256": "a0149e01c0de0000000000000000000000000000000000000000000000000003"
+  "notes": "隔离候选由 cursor@host 实施完成；antigravity@host 独立复核签发 VR-014901 PASS；项目所有者最终人工验收并授权合入 delivery/dlv00-clean-baseline。ERPNext 仍是收费/收款/退款/日结唯一事实源。未 push、未部署。",
+  "integrity_sha256": "a0149e01c0de0000000000000000000000000000000000000000000000000004"
 }
