@@ -1,0 +1,126 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "7c0150a1-4c15-4a50-8f01-0150a1c15e10",
+  "work_item_id": "ACI-0150",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "requirements-governance",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "7c0150a1-4c15-4a50-8f01-0150a1c15e02",
+  "causation_id": "7c0150a1-4c15-4a50-8f01-0150a1c15e01",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0150-governance-fact-repair.json",
+        "integrity_sha256": "9f147c0b130bae1168b6c15c8e6facf8f4b74ec57302e60802b83a822ec88f26",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者确认执行 ACI-0150 治理事实修复。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0150a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec015001"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0150-self-validation.md",
+      "integrity_sha256": "4bb9e1a87410522312cb39ae997f0d7a67a7a081600715e4ffb77fcda14e83cf",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者自证：既有 ACI-0143 验收/合入/push 记录已原样吸收，队列与路线图已对齐。不是独立复核。"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0150-owner-execution-authorization.json",
+      "integrity_sha256": "398d26d38ead59213016149fbd0ea89499699fc69c7feba8ac520cdd381ffdea",
+      "classification": "NO_PATIENT_DATA",
+      "note": "项目所有者授权执行治理事实修复。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0150-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "audit"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "已在干净隔离工作树原样吸收 ACI-0143 所有者最终验收、本地合入授权和普通非强制 push 记录；工单状态对齐为 ACCEPTED；队列标明 ACI-0108 不得重做；路线图权威基线修正为 76c63ce。未改业务代码。未 merge、push 或 deploy。",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0150-self-validation.md",
+      "integrity_sha256": "4bb9e1a87410522312cb39ae997f0d7a67a7a081600715e4ffb77fcda14e83cf",
+      "classification": "NO_PATIENT_DATA",
+      "note": "命令、结果和证据等级；不含密钥或患者数据。"
+    }
+  ],
+  "contracts_produced": ["GovernanceFactRepair@ACI-0150"],
+  "risk_and_fallback": "若既有所有者记录无法原样拷贝则停止，不发明新的验收。实施者不得自我验收或合入交付分支。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "由非 cursor@host 的独立主体针对 exact candidate SHA 复核审批文件字节、ACI-0143 状态、队列与路线图",
+      "不得把治理对齐提升为 E2E-VERIFIED 或 PRODUCTION-READY"
+    ],
+    "blocked_by": [
+      "独立复核与项目所有者最终验收尚未执行",
+      "实时远端 ls-remote 仍受 GitHub TLS 阻断",
+      "fast-uri 高危依赖未关闭"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0150-owner-execution-authorization.json",
+        "integrity_sha256": "398d26d38ead59213016149fbd0ea89499699fc69c7feba8ac520cdd381ffdea",
+        "classification": "NO_PATIENT_DATA",
+        "note": "执行授权已签发；最终验收仍需独立复核与项目所有者决定。"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "classification": "NO_PATIENT_DATA",
+      "note": "cursor@host 实施 ACI-0150。"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "独立复核指派 antigravity@host；实施者不得验收。"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "classification": "NO_PATIENT_DATA",
+      "note": "project_owner@ai-clinic-os 已授权执行，尚未最终验收。"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "a0150e01c0de0000000000000000000000000000000000000000000000000005"
+}

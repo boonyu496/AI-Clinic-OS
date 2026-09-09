@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0143",
+  "scope": "将本地已验收交付分支 delivery/dlv00-clean-baseline@33714c2 普通非强制同步到 origin（不含 force、部署或生产使用）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-08T23:30:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "授权普通 push，那么接下来应该做什么呢？",
+  "recording_clerk": "cursor@host",
+  "recording_clerk_note": "cursor@host 仅忠实记录项目所有者的明确书面远程同步授权并执行普通非强制 push；验收权与 push 授权属于 project_owner@ai-clinic-os。",
+  "prior_owner_acceptance": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-final-acceptance.json",
+    "integrity_sha256": "3d900c5fea92ae957657171bfd4f174f97a0ee38fb3e1cd0603d0f35b2239f5b"
+  },
+  "prior_merge_authorization": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "abb241bc876c97cfca665e9fd85a322d4ff532fedc4fef4d123fa79d7257f6fa"
+  },
+  "reviewed_report": {
+    "report_id": "VR-014301",
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0143-independent-review.json",
+    "integrity_sha256": "750c33d5040c46c5ca5f1a64313329847e5b4297711f65c1bed628bced37c071",
+    "conclusion": "PASS"
+  },
+  "candidate_implementation_commit": "d5bf0531ea64b29094ad9505397b9669d435aeb7",
+  "candidate_commit": "33714c2d385fa5889041e749b82d3c87b243ffda",
+  "candidate_tree": "bbf48a651fba35f19e3b6dc5f4270950ade9a38c",
+  "delivery_branch": "delivery/dlv00-clean-baseline",
+  "pre_push_remote_commit": "482a75a4bd56760e2ee16351f727d69eb0640de7",
+  "push_method": "git push origin 33714c2d385fa5889041e749b82d3c87b243ffda:refs/heads/delivery/dlv00-clean-baseline (no --force)",
+  "push_worktree": "C:/Temp/aci0139-delivery-merge",
+  "verification_summary": {
+    "ancestry": "origin/delivery/dlv00-clean-baseline 推送前为 482a75a，是 33714c2 的祖先；远端到本地快进包含 adede8c、5045941、d5bf053、ba9e1cd、33714c2。",
+    "push_result": "To https://github.com/boonyu496/AI-Clinic-OS.git  482a75a..33714c2  33714c2d385fa5889041e749b82d3c87b243ffda -> delivery/dlv00-clean-baseline",
+    "post_push_ls_remote": "33714c2d385fa5889041e749b82d3c87b243ffda refs/heads/delivery/dlv00-clean-baseline",
+    "shared_worktree_protection": "共享工作树继续停留在 worktree-uncommitted-20260906-cursor。推送仅来自干净隔离交付工作树 C:/Temp/aci0139-delivery-merge。未合入 C:/Temp/aci0143-login-baseline-repair 未提交覆盖层。"
+  },
+  "decision": "ACCEPTED_REMOTE_PUSH_NON_FORCE",
+  "owner_ruling_quote": "授权普通 push，那么接下来应该做什么呢？",
+  "boundaries": [
+    "仅普通非强制更新 origin/delivery/dlv00-clean-baseline，禁止 force、rebase、amend",
+    "本授权不包含部署、上线、真实 IdP 连接或生产临床使用",
+    "不得把远程同步解释为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY",
+    "共享停车分支上的未提交治理与业务文件不属于本次远程内容",
+    "D-06A、D-06B、D-07、第 13.1 节和第 13.2 节仍未关闭"
+  ],
+  "integrity_sha256": "c4f8c981bb28fde9b223175a0b2c8510069b1a6d218817cd7bd82a7fd104b553"
+}

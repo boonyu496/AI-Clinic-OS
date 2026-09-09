@@ -2,7 +2,7 @@
 
 状态：`BASELINE / CURRENT`
 核对时间：2026-09-09
-权威交付基线：`delivery/dlv00-clean-baseline@90e4c80c31c91d2cf1998d793ad9dd9035c9b258`（ACI-0148 已独立复核 PASS、所有者接受并本地合入）。origin 仍为 `33714c2`，未经授权不得 push。
+权威交付基线：`delivery/dlv00-clean-baseline@76c63ce31ff2a1d84702448953d2f0a5f2162467`（ACI-0149 已独立复核 PASS、所有者接受并本地合入）。本地 tracking `origin/delivery/dlv00-clean-baseline` 仍为 `33714c2`（ACI-0143 已于该点普通非强制同步）；实时远端须另用 `ls-remote` 核实。未经授权不得再 push。
 
 本路线图只给出推荐顺序。执行者仍须按 `AI-ONDUTY.md` → 受控工单/Task Handoff → 本文件 → 交付计划的唯一真相链重新核对。
 
@@ -15,23 +15,26 @@
 5. `ACI-0147` 本机合成 ERPNext 门诊收费/收款/发票过账已独立复核 PASS（VR-014701），经所有者最终人工验收并授权本地合入 delivery/dlv00-clean-baseline。
 6. `ACI-0148` 本机合成 ERPNext 退款与发票作废已独立复核 PASS（VR-014801），经所有者最终人工验收并授权本地合入 delivery/dlv00-clean-baseline。
 7. `ACI-0149` 本机合成 ERPNext 日结只读聚合已独立复核 PASS（VR-014901），经所有者最终人工验收并授权本地合入 delivery/dlv00-clean-baseline。
-8. 未经另发指令，严禁部署或标记 `PRODUCTION_READY`，严禁 push origin。
-9. D-06A/D-06B/D-07 在无真实数据/设备/真人试点时可暂缓。
+8. `ACI-0143` 员工登录当前基线重整已 `OWNER_ACCEPTED`；实现位于 `76c63ce` 祖先链。本候选只补入既有所有者验收/合入/push 记录并对齐队列与路线图，不重做 ACI-0108。
+9. `ACI-0150` 是治理事实修复候选，待非 `cursor@host` 独立复核；未 merge、未 push。
+10. 未经另发指令，严禁部署或标记 `PRODUCTION_READY`，严禁 push origin。
+11. D-06A/D-06B/D-07 在无真实数据/设备/真人试点时可暂缓。
 
 ## 推荐顺序
 
-| 顺序 | Task / Gate                          | 当前状态                     | 进入下一步的条件                                                              |
-| ---: | ------------------------------------ | ---------------------------- | ----------------------------------------------------------------------------- |
-|    1 | `ACI-0144` 本机 HTTPS OIDC + Medplum | `ACCEPTED`                   | 已本地合入 `7670b56`。不是真实平台 E2E                                        |
-|    2 | 代码基线远程同步                     | `NOT_AUTHORIZED`             | 须所有者另发普通非强制 push 指令                                              |
-|    3 | `ACI-0145` ERPNext/Marley 合成实验室 | `ACCEPTED`                   | 已通过 VR-014501 独立复核、所有者最终人工验收并授权本地合入。不是真实生产平台 |
-|    4 | `ACI-0146` ERP 库存过账与对账 live   | `ACCEPTED`                   | 已通过 VR-014601 独立复核、所有者最终人工验收并授权本地合入。未 push origin   |
-|    5 | `ACI-0147` ERP 收费/收款/发票 live   | `ACCEPTED`                   | 已通过 VR-014701 独立复核、所有者最终人工验收并授权本地合入。未 push origin   |
-|    6 | `ACI-0148` ERP 退款/作废 live        | `ACCEPTED`                   | 已通过 VR-014801 独立复核、所有者最终人工验收并授权本地合入。未 push origin   |
-|    7 | `ACI-0149` ERP 日结只读聚合 live     | `ACCEPTED`                   | 已通过 VR-014901 独立复核、所有者最终人工验收并授权本地合入。未 push origin   |
-|    8 | D-06A / D-06B / D-07 与第 13.1 节    | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                              |
-|    9 | 受控真实试点                         | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                        |
-|   10 | 第 13.2 节正式上线签字               | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                        |
+| 顺序 | Task / Gate                          | 当前状态                     | 进入下一步的条件                                                               |
+| ---: | ------------------------------------ | ---------------------------- | ------------------------------------------------------------------------------ |
+|    1 | `ACI-0144` 本机 HTTPS OIDC + Medplum | `ACCEPTED`                   | 已本地合入 `7670b56`。不是真实平台 E2E                                         |
+|    2 | `ACI-0150` 治理事实修复              | `AWAITING_VALIDATION`        | 只吸收既有 ACI-0143 验收/合入/push 记录；须非 `cursor@host` 独立复核后才能合入 |
+|    3 | 代码基线远程同步                     | `NOT_AUTHORIZED`             | 须先恢复 GitHub TLS 并用 `ls-remote` 核实；再由所有者另发普通非强制 push 指令  |
+|    4 | `ACI-0145` ERPNext/Marley 合成实验室 | `ACCEPTED`                   | 已通过 VR-014501 独立复核、所有者最终人工验收并授权本地合入。不是真实生产平台  |
+|    5 | `ACI-0146` ERP 库存过账与对账 live   | `ACCEPTED`                   | 已通过 VR-014601 独立复核、所有者最终人工验收并授权本地合入。未 push origin    |
+|    6 | `ACI-0147` ERP 收费/收款/发票 live   | `ACCEPTED`                   | 已通过 VR-014701 独立复核、所有者最终人工验收并授权本地合入。未 push origin    |
+|    7 | `ACI-0148` ERP 退款/作废 live        | `ACCEPTED`                   | 已通过 VR-014801 独立复核、所有者最终人工验收并授权本地合入。未 push origin    |
+|    8 | `ACI-0149` ERP 日结只读聚合 live     | `ACCEPTED`                   | 已通过 VR-014901 独立复核、所有者最终人工验收并授权本地合入。未 push origin    |
+|    9 | D-06A / D-06B / D-07 与第 13.1 节    | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                               |
+|   10 | 受控真实试点                         | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                         |
+|   11 | 第 13.2 节正式上线签字               | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                         |
 
 ## ACI-0145 执行边界
 
@@ -72,6 +75,14 @@
 - 只允许合成 Customer 与服务 Item；禁止真实患者、真实财务数据与生产凭据。
 - server 运行时与 Billing Provider 保持锁闭，直到 durable 仓储、诊所到 ERP 公司/客户映射及最小权限凭据另行受控验收。
 - 实施者 `cursor@host` 不得自我最终验收、merge、push 或 deploy。
+
+## ACI-0150 执行边界
+
+- 只吸收既有 ACI-0143 所有者验收、本地合入和普通非强制 push 记录；禁止改写这些历史审批文件正文。
+- 只在 `delivery/dlv00-clean-baseline@76c63ce` 的干净隔离工作树修改治理文件与路线图。
+- 禁止重做 ACI-0108/ACI-0143 实现，禁止吸收共享脏树未提交业务覆盖层。
+- 实施者 `cursor@host` 不得自我最终验收、merge、push 或 deploy。
+- 本切片不修复 `fast-uri`，不连接真实平台。
 
 ## 已完成但不能误报为上线的工作
 

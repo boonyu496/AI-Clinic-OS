@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0143",
   "title": "ACI-0143 员工登录能力当前基线重整",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -55,8 +55,8 @@
   "validation_principal": "cursor@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/human-gates/ACI-0143-before-implementation.json",
-    "integrity_sha256": "a0143e0100000000000000000000000000000000000000000000000000000002"
+    "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-final-acceptance.json",
+    "integrity_sha256": "3d900c5fea92ae957657171bfd4f174f97a0ee38fb3e1cd0603d0f35b2239f5b"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0143.json",
@@ -74,10 +74,15 @@
     "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-execution-authorization.json",
     "integrity_sha256": "a0143e0100000000000000000000000000000000000000000000000000000001"
   },
-  "dependencies": [
-    "ACI-0107",
-    "ACI-0138"
-  ],
-  "notes": "独立复核 VR-014301 PASS（cursor@host）。exact implementation d5bf0531ea64b29094ad9505397b9669d435aeb7。一次性 PostgreSQL 0001-0020 与 11 项 identity tests 已补跑通过。工单状态保持 AWAITING_VALIDATION 以兼容交接门禁。待项目所有者最终接受与合入授权。未 merge、未 push、未部署。",
-  "integrity_sha256": "1fe6beae70c1c7f4a547196ab57d0d1d810e95b3b2968afb358d9b734cdbbec2"
+  "delivery_merge_authorization_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "abb241bc876c97cfca665e9fd85a322d4ff532fedc4fef4d123fa79d7257f6fa"
+  },
+  "remote_push_authorization_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-remote-push-authorization.json",
+    "integrity_sha256": "7abc4305f251486958c45bf7afd4f97486b94707e53f46ea03c86ede58434f08"
+  },
+  "dependencies": ["ACI-0107", "ACI-0138"],
+  "notes": "OWNER_ACCEPTED。VR-014301 PASS。干净 tip 33714c2（feat d5bf053，tree bbf48a65）已本地 ff-only 合入 delivery/dlv00-clean-baseline，并经所有者授权普通非强制同步至 origin@33714c2。本地交付基线其后快进至 76c63ce，33714c2 仍为其祖先。未部署。实施者未自我验收。ACI-0150 仅把既有验收/合入/push 记录补入交付谱系候选。",
+  "integrity_sha256": "dea6e77873ff97949c3af08865056949e68c91241c5ccf7f7d26e0d9923ed4f7"
 }

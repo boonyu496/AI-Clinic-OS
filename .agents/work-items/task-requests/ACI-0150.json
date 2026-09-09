@@ -1,0 +1,124 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "7c0150a1-4c15-4a50-8f01-0150a1c15e01",
+  "work_item_id": "ACI-0150",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "requirements-governance",
+  "correlation_id": "7c0150a1-4c15-4a50-8f01-0150a1c15e02",
+  "causation_id": "7c0150a1-4c15-4a50-8f01-0150a1c15e03",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0150-governance-fact-repair.json",
+        "integrity_sha256": "9f147c0b130bae1168b6c15c8e6facf8f4b74ec57302e60802b83a822ec88f26",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner confirmed the exact ACI-0150 governance-fact repair boundary."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0150a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec015001"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0150-owner-execution-authorization.json",
+      "integrity_sha256": "398d26d38ead59213016149fbd0ea89499699fc69c7feba8ac520cdd381ffdea",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0150-governance-fact-repair.json",
+      "integrity_sha256": "9f147c0b130bae1168b6c15c8e6facf8f4b74ec57302e60802b83a822ec88f26",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-final-acceptance.json",
+      "integrity_sha256": "3d900c5fea92ae957657171bfd4f174f97a0ee38fb3e1cd0603d0f35b2239f5b",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-delivery-merge-authorization.json",
+      "integrity_sha256": "abb241bc876c97cfca665e9fd85a322d4ff532fedc4fef4d123fa79d7257f6fa",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-remote-push-authorization.json",
+      "integrity_sha256": "7abc4305f251486958c45bf7afd4f97486b94707e53f46ea03c86ede58434f08",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0150-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "audit"
+        ]
+      }
+    ]
+  },
+  "objective": "在 delivery/dlv00-clean-baseline@76c63ce 的干净隔离工作树中，只吸收既有 ACI-0143 所有者最终验收、本地合入授权和普通非强制 push 记录，并统一 ACI-0143 状态、队列与路线图权威基线。",
+  "non_goals": [
+    "不重做 ACI-0108 或 ACI-0143 实现代码",
+    "不在共享脏树开发或吸收其未提交业务覆盖层",
+    "不修复 fast-uri 依赖漏洞",
+    "不 merge、push origin、deploy 或标记 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止改写既有 ACI-0143 所有者审批文件正文",
+    "禁止重做 ACI-0108 或把其标成可领取新实现",
+    "禁止在共享脏树开发",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0150-owner-execution-authorization.json",
+      "integrity_sha256": "398d26d38ead59213016149fbd0ea89499699fc69c7feba8ac520cdd381ffdea",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "unchanged copies of ACI-0143 owner final-acceptance, delivery-merge and remote-push records",
+    "ACI-0143 work item and handoff aligned to ACCEPTED",
+    "DLV00 queue note that ACI-0108 was rebuilt as ACI-0143 and must not be reclaimed",
+    "NEXT-TASK-ROADMAP authoritative baseline corrected to 76c63ce",
+    "self-validation evidence and exact candidate SHA awaiting independent review"
+  ],
+  "acceptance_criteria": [
+    "existing ACI-0143 owner records are present with the same bytes as the shared-tree source",
+    "ACI-0143 status is ACCEPTED and matches its task handoff",
+    "ACI-0108 is not presented as a claimable new implementation",
+    "roadmap header names delivery/dlv00-clean-baseline@76c63ce",
+    "no business, migration or runtime code is changed",
+    "implementation remains AWAITING_VALIDATION pending independent review"
+  ],
+  "fallback": "If any existing owner record cannot be copied unchanged, stop and keep ACI-0143 as recorded on the delivery branch; do not invent a new acceptance.",
+  "integrity_sha256": "a0150e01c0de0000000000000000000000000000000000000000000000000004"
+}

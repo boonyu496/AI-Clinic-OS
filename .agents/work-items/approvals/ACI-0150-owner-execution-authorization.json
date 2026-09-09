@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0150-EXEC-20260909",
+  "work_item_id": "ACI-0150",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-09T20:08:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation after codex@host read-only review",
+  "owner_instruction_summary": "请执行在干净隔离 worktree 中补入现有 ACI-0143 所有者验收、合入和推送记录。",
+  "recording_clerk": "cursor@host",
+  "scope": "在 delivery/dlv00-clean-baseline@76c63ce 的新建干净隔离工作树中，只吸收共享脏树已存在的 ACI-0143 所有者最终验收、本地合入授权和普通非强制 push 记录，并统一 ACI-0143 状态、队列与路线图权威基线。不重做 ACI-0108，不改业务代码，不 merge、push 或 deploy。",
+  "authorized_actions": [
+    "建立 ACI-0150 最小治理事实修复受控工单、执行门禁与交接记录",
+    "从共享脏树原样拷贝既有 ACI-0143 owner-final-acceptance、owner-delivery-merge-authorization、owner-remote-push-authorization",
+    "把交付谱系中的 ACI-0143 工单/交接从 AWAITING_VALIDATION 对齐为 ACCEPTED",
+    "标注 ACI-0108 已被 ACI-0143 选择性重整，禁止当作新实现领取",
+    "把 NEXT-TASK-ROADMAP 权威交付基线从过期 90e4c80 修正为当前 76c63ce",
+    "在隔离分支生成本地候选提交并交给非 cursor@host 主体独立复核"
+  ],
+  "not_authorized": [
+    "不重做 ACI-0108 或 ACI-0143 实现代码",
+    "不在共享脏树开发或吸收其未提交业务覆盖层",
+    "不 push origin、deploy、连接真实平台或标记 PRODUCTION-READY",
+    "不修复 fast-uri 依赖漏洞（须另开依赖工单）",
+    "实施者不得自我最终验收或合入交付分支"
+  ],
+  "final_acceptance_gate": "治理记录属于 HIGH 风险；候选 exact SHA 必须由非 cursor@host 主体独立复核并签发 ValidationReport，之后才可请求项目所有者最终验收与本地合入。",
+  "integrity_sha256": "a0150e01c0de0000000000000000000000000000000000000000000000000001"
+}

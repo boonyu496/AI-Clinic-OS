@@ -25,13 +25,13 @@
 
 ## 1. IAM-01 + A11Y-01（W3–4）
 
-| ID       | 目标用户问题（单一垂直结果）                                                          | 天数 | 依赖          | 允许修改路径（概要）                                                       | 状态机/seam 上限 | 人类门禁         |
-| -------- | ------------------------------------------------------------------------------------- | ---- | ------------- | -------------------------------------------------------------------------- | ---------------- | ---------------- |
-| ACI-0107 | 员工用真实身份登录（OIDC/OAuth 生产 adapter 接入既有 identity-domain principal 解析） | 3    | 干净基线      | services/integration/src/adapters/**、routes/**、domain/identity-domain.ts | 1 个认证 seam    | 无               |
-| ACI-0108 | 邀请/员工账户生命周期 + MFA + 会话撤销含负向 E2E                                      | 4    | ACI-0107      | 同上 + apps/doctor-web/src/**                                              | 1                | MFA 策略确认     |
-| ACI-0109 | 四类内部路由骨架 + 服务器端授权中间件负向场景                                         | 3    | ACI-0107      | services/integration/src/routes/**、domain/authorization*.ts               | 0                | 无               |
-| ACI-0110 | 三档字体设计令牌 + DisplayPreferences 深模块（偏好表迁移）                            | 3    | 干净基线      | packages/design-tokens/**、services/integration/migrations/、database/**   | 0                | 字体档位数值确认 |
-| ACI-0111 | 登录/患者搜索页键盘/对比度/响应式可访问性验收                                         | 2    | ACI-0108/0110 | apps/doctor-web/src/**                                                     | 0                | A11Y 验收签字    |
+| ID       | 目标用户问题（单一垂直结果）                                                          | 天数 | 依赖          | 允许修改路径（概要）                                                       | 状态机/seam 上限 | 人类门禁                                      |
+| -------- | ------------------------------------------------------------------------------------- | ---- | ------------- | -------------------------------------------------------------------------- | ---------------- | --------------------------------------------- |
+| ACI-0107 | 员工用真实身份登录（OIDC/OAuth 生产 adapter 接入既有 identity-domain principal 解析） | 3    | 干净基线      | services/integration/src/adapters/**、routes/**、domain/identity-domain.ts | 1 个认证 seam    | 无                                            |
+| ACI-0108 | 邀请/员工账户生命周期 + MFA + 会话撤销含负向 E2E                                      | 4    | ACI-0107      | 同上 + apps/doctor-web/src/**                                              | 1                | 已由 ACI-0143 选择性重整并 ACCEPTED；禁止重做 |
+| ACI-0109 | 四类内部路由骨架 + 服务器端授权中间件负向场景                                         | 3    | ACI-0107      | services/integration/src/routes/**、domain/authorization*.ts               | 0                | 无                                            |
+| ACI-0110 | 三档字体设计令牌 + DisplayPreferences 深模块（偏好表迁移）                            | 3    | 干净基线      | packages/design-tokens/**、services/integration/migrations/、database/**   | 0                | 字体档位数值确认                              |
+| ACI-0111 | 登录/患者搜索页键盘/对比度/响应式可访问性验收                                         | 2    | ACI-0108/0110 | apps/doctor-web/src/**                                                     | 0                | A11Y 验收签字                                 |
 
 ## 2. CLIN-01（W4–6）
 
@@ -131,7 +131,7 @@
 
 - 所有者于 2026-08-23 验收 ACI-0107b（0f904cd）与 ACI-0107c（965f2b8），并确认 IAM-01 关闭登记：`.agents/work-items/approvals/IAM-01-closure-owner-confirmation.json`；ACI-0107 收口验证报告：`.agents/work-items/validation-reports/ACI-0107-closure-validation.json`。
 - 遗留边界：production_verified 受保护流量仍因持久身份域仓储缺失整体 fail-closed；认证失败事件审计划入 ACI-0108 范围。
-- ACI-0108 解除阻塞，进入可领取状态；其人类门禁为 MFA 策略确认，实施前须获所有者确认。
+- ACI-0108 当时解除阻塞。2026-09-08 起该能力已由 ACI-0143 选择性重整到当前交付基线并 ACCEPTED；不得再把 ACI-0108 当作新实现工单领取。
 
 ## 13. 平台合成联调（本机实验室，不占上表实现槽的云部署）
 
@@ -143,3 +143,9 @@
 | ACI-0149 | 本机合成 ERPNext 日结只读聚合（已过账/实收/欠款/退款/差异，不调账）         | 3    | ACI-0130/0148 | adapters/erpnext/**、实验室 fixture、live 测试 | ACCEPTED；VR-014901 PASS / 所有者已验收 |
 
 注：ACI-0144 不是云部署，不是 `clinic-preview.boonai.cn` 改后端。ACI-0147/ACI-0148/ACI-0149 不是生产财务过账。
+
+## 14. ACI-0108 被 ACI-0143 选择性重整（2026-09-08/09 治理事实对齐）
+
+- 员工身份生命周期、邀请、会话撤销、MFA 与 Doctor Web OIDC PKCE 已由 ACI-0143 在当前交付基线重整；VR-014301 PASS。
+- 项目所有者已最终验收、授权本地 ff-only 合入，并授权普通非强制 push 至 `origin/delivery/dlv00-clean-baseline@33714c2`。实现已在 `76c63ce` 祖先链。
+- ACI-0150 只把既有验收/合入/push 记录补入交付谱系并统一队列/路线图，不重做 ACI-0108。

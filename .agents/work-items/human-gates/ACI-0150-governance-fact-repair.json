@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0150-GOVERNANCE-FACT-REPAIR",
+  "work_item_id": "ACI-0150",
+  "state": "GRANTED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_EXECUTION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "请执行在干净隔离 worktree 中补入现有 ACI-0143 所有者验收、合入和推送记录。",
+  "task_establishment_authorized": true,
+  "execution_authorized": true,
+  "required_evidence": [
+    "existing ACI-0143 owner-final-acceptance, delivery-merge and remote-push records are copied unchanged into the clean isolated worktree",
+    "ACI-0143 work item and handoff status on the candidate match OWNER_ACCEPTED facts already recorded on 2026-09-08",
+    "DLV00 queue no longer presents ACI-0108 as a claimable new implementation",
+    "NEXT-TASK-ROADMAP authoritative baseline is 76c63ce rather than the stale 90e4c80 header",
+    "implementation candidate receives independent review by a principal other than cursor@host"
+  ],
+  "note": "This gate authorizes only a governance-fact repair. It is not authorization to redo ACI-0108, merge to delivery, push origin, deploy, or repair fast-uri.",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0150-owner-execution-authorization.json",
+    "integrity_sha256": "398d26d38ead59213016149fbd0ea89499699fc69c7feba8ac520cdd381ffdea"
+  },
+  "integrity_sha256": "a0150e01c0de0000000000000000000000000000000000000000000000000002"
+}
