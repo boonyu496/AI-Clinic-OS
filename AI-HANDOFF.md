@@ -1003,3 +1003,18 @@
 - 阻塞或剩余风险：production server 未装配；真实凭据与 clinic/company/warehouse 映射、并发竞态、网络故障注入、真实 ERP migration 与独立复核均未完成。
 - 下一步明确动作：由非 `codex@host` 的 verification-release 主体复核候选 exact tip 及实现提交 `bbde704`，通过后再由项目所有者决定是否接受/本地合入；未经明确授权禁止 merge、push、deploy。
 - 建议技能：`karpathy-guidelines`、`code-reviewer`。
+
+---
+
+## 2026-09-09 14:46:00 +08:00｜cursor@host｜ACI-0147 本机合成 ERPNext 收费/收款/发票过账候选待独立复核
+
+- 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单指定 `antigravity@host`。
+- 状态：`AWAITING_VALIDATION / TESTED / SYNTHETIC ERPNext LAB`；实现提交 `f99c28fcfc503de7f98424a2464aa65150829467`。未 merge、未 push、未 deploy，不是 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 任务目标：复用 ACI-0129 既有收费/欠款语义，实现真实 ERPNext REST billing writer，并在 ACI-0145 本机 loopback 合成实验室证明 Sales Invoice 与 Payment Entry 的唯一幂等、部分收款、欠款对账和超收拒绝。
+- 完成结果：新增 `ErpNextRestBillingWriter` 与可重放 fixture；收费映射 submitted Sales Invoice，收款映射已分配 submitted Payment Entry；只有精确 tenant/clinic、payload hash 与 `docstatus=1` 确认后报告 `POSTED`；timeout 返回 `UNKNOWN` 并支持后续查询；同键异载荷和超收拒绝。
+- 变更文件：`services/integration/src/{adapters/erpnext,ports,testing/live}/**`、`infra/docker/erpnext-lab/**`、ERPNext/Integration/Deployment 文档与 `.agents/work-items/**`。
+- 实际检查：目标 10 unit tests PASS；真实合成 ERPNext live 1 test PASS（发票 100.00、收款 40.00 后欠款 60.00、重放单据数 1）；bootstrap 唯一索引 unique；全仓 test（Integration 624 + Doctor Web 35）、typecheck、build、lint、敏感日志与治理三检 PASS。
+- 数据归属/权限/审计/临床安全影响：ERPNext 仍是收费/收款唯一事实源；未处理患者数据；既有 billing route 授权、审计与 ACI-0129/0130 领域规则未绕过；未改处方签署、发药核验、FEFO 或 Safety Engine。
+- 阻塞或剩余风险：production Billing Provider 与 server 未装配；真实凭据与 clinic/company/customer 映射、退款/日结 adapter、并发竞态、网络故障注入、真实 ERP migration 与独立复核均未完成。
+- 下一步明确动作：由非 `cursor@host` 的 verification-release 主体复核候选 exact tip `f99c28fcfc503de7f98424a2464aa65150829467`，通过后再由项目所有者决定是否接受/本地合入；未经明确授权禁止 merge、push、deploy。
+- 建议技能：`karpathy-guidelines`、`code-reviewer`。
