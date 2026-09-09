@@ -987,3 +987,19 @@
 - 阻塞或剩余风险：`origin/salvage/aci-0115-clinical-note-confirmation` 与 `_rescue-clinic-2026-09-04/`（含两个 all-bundle）为回退依据，勿随意清理；`_aci0106_temp` 内 `base-20949e.tar` 等大文件已随源码归档进 zip。
 - 下一步明确动作：① 主线可继续领取 ACI-0133（在岗锁保持 `FREE`）；② 如后续需评估/并入 aci-0115 note-confirmation，另立受控工单走门禁。
 - 建议技能：`handoff`。
+
+---
+
+## 2026-09-09 13:55:17 +08:00｜codex@host｜ACI-0146 本机合成 ERPNext 库存过账候选待独立复核
+
+- 执行 AI 身份：`codex@host`（实施者）；独立验证主体待指定且必须非 `codex@host`。
+- 状态：`AWAITING_VALIDATION / TESTED / SYNTHETIC ERPNext LAB`；实现提交 `bbde70435d1530305e25d7ade6dd9b2ffa1e7065`。未 merge、未 push、未 deploy，不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 任务目标：复用 ACI-0127 既有库存过账/补偿编排，实现真实 ERPNext REST inventory writer，并在 ACI-0145 本机 loopback 合成实验室证明唯一幂等、扣减、退回、只读对账和失败关闭。
+- 完成结果：新增 `ErpNextRestInventoryWriter` 与可重放 fixture；`DEDUCT` 映射 submitted Material Issue，`RETURN` 映射 submitted Material Receipt；只有精确 tenant/clinic、payload hash 与 `docstatus=1` 确认后报告 `POSTED`；timeout 返回 `UNKNOWN` 并支持后续查询；同键异载荷和负库存拒绝。
+- 变更文件：`services/integration/src/{adapters/erpnext,ports,routes,testing/live}/**`、`infra/docker/erpnext-lab/**`、ERPNext/Integration/Deployment 文档与 `.agents/work-items/**`；共享脏根只更新在岗锁与本条交接。
+- 实际检查：目标 18 tests PASS；真实合成 ERPNext live 1 test PASS（库存 30→27→30、重放单据数 1）；MariaDB 唯一索引 `NON_UNIQUE=0`；全仓 test（Integration 612 + Doctor Web 35）、typecheck、build、lint、敏感日志、部署安全与治理三检 PASS。
+- 已知门禁：全仓 `format:check` 被 13 个本工单未修改的既有文件格式漂移阻断，本工单文件单独 Prettier PASS；`scan:loopback-ports` 因 ERPNext/Medplum/OIDC 合成实验室正在主动运行而报告开放 loopback 端口，未停止其它任务容器来制造通过。
+- 数据归属/权限/审计/临床安全影响：ERPNext/Stock Ledger 仍是库存唯一事实源；未直接修改余额，未处理患者数据；既有 route 授权、审计、MedicationDispense 与补偿编排未绕过；未改处方签署、发药核验、FEFO 或 Safety Engine。
+- 阻塞或剩余风险：production server 未装配；真实凭据与 clinic/company/warehouse 映射、并发竞态、网络故障注入、真实 ERP migration 与独立复核均未完成。
+- 下一步明确动作：由非 `codex@host` 的 verification-release 主体复核候选 exact tip 及实现提交 `bbde704`，通过后再由项目所有者决定是否接受/本地合入；未经明确授权禁止 merge、push、deploy。
+- 建议技能：`karpathy-guidelines`、`code-reviewer`。
