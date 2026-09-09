@@ -39,6 +39,13 @@
 - 金额使用整数最小货币单位，数量使用十进制字符串；无法精确表示时 `PRICE_SOURCE_NOT_ESTABLISHED` 或 `BILLING_LINE_AMOUNT_NOT_EXACT`，禁止自动舍入。
 - 合成价目行仅用于 development/test，不得伪称为诊所真实收费标准。详见 [ADR-018](./adr/ADR-018-BILLING-CHARGE-PAYMENT-AND-ITEM-PRICE.md)。
 
+## ACI-0146 库存过账映射
+
+- Integration 将已核验发药的 `DEDUCT` 映射为 ERPNext `Stock Entry / Material Issue`，将补偿或退回的 `RETURN` 映射为 `Stock Entry / Material Receipt`；只有 ERP 单据 `docstatus=1` 才可报告 `POSTED`。
+- `custom_ai_clinic_operation_hash` 是 tenant、clinic、source event 与 idempotency key 的 SHA-256；本机 fixture 将该字段设置为唯一索引。相同 identity 但 payload hash、方向或范围不一致时失败关闭，不得生成第二次库存变更。
+- 同步字段还包括 payload hash、tenant、clinic、mapping version 和 correlation ID。它们用于防重与对账，不复制患者病历或处方正文；库存余额仍只由 ERPNext Stock Ledger 产生。
+- 本机 fixture 只验证锁定版本与合成公司、库位、物料、批次。真实诊所仍需受控 migration、clinic/company/warehouse 映射、最小权限凭据、备份恢复和独立验收，不得直接复用实验室 fixture。
+
 ## ACI-0130 作废、退款与日结
 
 - 收费、付款、退款和日结仍以 ERPNext/Marley 为经营事实源；Integration 收费单是协调视图，禁止硬删。

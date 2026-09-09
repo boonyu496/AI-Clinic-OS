@@ -1,3 +1,4 @@
+| ACI-0146 | AWAITING_VALIDATION | 本机合成 ERPNext REST 库存扣减/退回、唯一幂等、只读对账和负库存拒绝已由 codex@host 自证；须非实施者独立复核 exact candidate；禁止 merge/push/deploy。 |
 | ACI-0145 | ACCEPTED | VR-014501 PASS 后经项目所有者最终人工验收并授权合入；本机合成联调（锁定版本 ERPNext/Marley 实验室）；已本地 ff-only 合入 delivery/dlv00-clean-baseline。未 push/deploy。 |
 | ACI-0144 | ACCEPTED | VR-014401 PASS 后经项目所有者最终人工验收并授权合入；本机合成联调（loopback HTTPS 员工 OIDC + Medplum 实验室）；已本地 ff-only 合入 delivery/dlv00-clean-baseline。ERPNext/Marley 保持 NOT_PROVISIONED；未 push/deploy。 |
 | ACI-0143 | ACCEPTED | VR-014301 PASS 后经项目所有者最终人工验收、授权合入，并授权普通非强制 push；干净 tip `33714c2`（feat `d5bf053`，tree `bbf48a65`）已本地 ff-only 合入并同步至 `origin/delivery/dlv00-clean-baseline`。员工登录当前基线重整；未 deploy。 |

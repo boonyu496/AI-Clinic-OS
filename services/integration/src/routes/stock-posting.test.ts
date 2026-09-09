@@ -339,6 +339,31 @@ describe("stock posting API", () => {
     expect(replay.json().data.posting.status).toBe("PENDING_RECONCILIATION");
   });
 
+  it("reports an ERP idempotency conflict without calling it negative stock", async () => {
+    const app = await verifiedApp({
+      erpNextInventoryWriter: {
+        postMovement: vi.fn().mockResolvedValue({
+          outcome: "REJECTED",
+          rejectionCode: "IDEMPOTENCY_CONFLICT",
+        }),
+        queryMovement: vi.fn(),
+      },
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers,
+      payload: fullDeduct,
+    });
+    expect(response.statusCode).toBe(409);
+    expect(response.json()).toMatchObject({
+      error: {
+        code: "IDEMPOTENCY_CONFLICT",
+        message: expect.stringContaining("幂等引用"),
+      },
+    });
+  });
+
   it("supports partial deduct, return, and cancel remainder", async () => {
     const writer = new InMemoryErpNextInventoryWriter();
     const app = await verifiedApp({ erpNextInventoryWriter: writer });

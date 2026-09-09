@@ -4,6 +4,7 @@ import type { StockPostingOperation } from "../domain/stock-posting.js";
 export type ErpStockMovementOutcome = "POSTED" | "REJECTED" | "UNKNOWN";
 
 export type ErpStockMovementRejectionCode =
+  | "IDEMPOTENCY_CONFLICT"
   | "NEGATIVE_STOCK_FORBIDDEN"
   | "BATCH_EXPIRED"
   | "BATCH_QUARANTINED"
@@ -46,4 +47,20 @@ export interface ErpNextInventoryWriter {
   queryMovement(
     input: ErpStockMovementQueryInput,
   ): Promise<ErpStockMovementReceipt | undefined>;
+}
+
+export type ErpNextInventoryWriteErrorCode =
+  | "ERPNEXT_INVENTORY_WRITE_INVALID_INPUT"
+  | "ERPNEXT_INVENTORY_WRITE_UNAVAILABLE"
+  | "ERPNEXT_INVENTORY_WRITE_INVALID_RESPONSE"
+  | "ERPNEXT_INVENTORY_WRITE_UNAUTHORIZED";
+
+export class ErpNextInventoryWriteError extends Error {
+  constructor(
+    readonly code: ErpNextInventoryWriteErrorCode,
+    readonly retryable: boolean,
+  ) {
+    super(code);
+    this.name = "ErpNextInventoryWriteError";
+  }
 }

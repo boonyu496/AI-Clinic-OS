@@ -51,6 +51,18 @@ docker compose --env-file .env.erpnext-lab -f infra/docker/compose.erpnext-lab.y
 
 `.env.erpnext-lab` 不得入库。首次站点创建可能需要数分钟。就绪探测必须带 `Host: lab.localhost`（`curl.exe -H "Host: lab.localhost" http://127.0.0.1:8104/api/method/frappe.ping`）。这不是生产经营系统。
 
+ACI-0146 在已就绪站点内创建可重放的合成公司、最小权限 API 用户、物料、批次、库存和 Stock Entry 防重字段，并运行真实 REST 库存过账测试：
+
+```powershell
+$erpContainer = docker compose --env-file .env.erpnext-lab -f infra/docker/compose.erpnext-lab.yml ps -q erpnext
+docker cp infra/docker/erpnext-lab/bootstrap-aci0146-lab.py "${erpContainer}:/tmp/bootstrap-aci0146-lab.py"
+docker exec $erpContainer bench --site lab.localhost execute "exec(open('/tmp/bootstrap-aci0146-lab.py').read(), globals())"
+$env:ACI0146_LIVE_ERPNEXT = "true"
+corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/live/aci0146-erpnext-stock-posting.live.test.ts
+```
+
+Live test 还需要从未跟踪的 `.env.erpnext-lab` 向当前进程注入实验室管理员密码，用于派生 fixture API secret；不得打印或提交该值。此证据只覆盖合成批次的扣减、幂等重放、只读对账、退回、payload 冲突和负库存拒绝。它不授权生产凭据、真实经营数据、server 装配、迁移或部署。
+
 ## P0 试点边界
 
 计划采用 Docker Compose + reverse proxy；Medplum、ERPNext/Marley、数据库、对象存储和自研服务保持独立容器/服务。P0 不引入 Kubernetes、Service Mesh、Kafka、OpenSearch 或 Neo4j。

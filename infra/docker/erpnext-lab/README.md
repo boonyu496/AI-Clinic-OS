@@ -28,4 +28,16 @@ curl.exe -H "Host: lab.localhost" http://127.0.0.1:8104/api/method/frappe.ping
 
 这不是生产 ERP，不是 `clinic-preview.boonai.cn`，也不是完整发药/收费过账。独立复核须非实施者。
 
+## ACI-0146 合成库存过账 fixture
+
+ACI-0146 在已启动的锁定版本容器内增加最小公司、库位、`Stock Entry` 唯一操作哈希字段和仅具 `Stock User` 角色的合成 API 身份。脚本可重放；API secret 由容器内未跟踪的实验室管理员口令派生，既不写入仓库也不打印。
+
+```powershell
+docker cp infra/docker/erpnext-lab/bootstrap-aci0146-lab.py ai-clinic-os-erpnext-lab-erpnext-1:/tmp/bootstrap-aci0146-lab.py
+docker exec ai-clinic-os-erpnext-lab-erpnext-1 bench --site lab.localhost execute "exec(open('/tmp/bootstrap-aci0146-lab.py').read(), globals())"
+corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/live/aci0146-erpnext-stock-posting.live.test.ts
+```
+
+唯一字段 `custom_ai_clinic_operation_hash` 防止同一 tenant/clinic/source event/idempotency identity 生成两张库存事务；`custom_ai_clinic_payload_hash` 用于拒绝同键异载荷。fixture 使用固定合成 Item/Batch，live 测试只创建带随机 operation identity 的可审计 Stock Entry，不删除或改写既有经营记录。此 fixture 不是生产迁移；真实环境必须由受控 ERPNext 自定义应用/fixture 交付并重新做权限与并发验收。
+
 回滚：`docker compose --env-file .env.erpnext-lab -f infra/docker/compose.erpnext-lab.yml down`。

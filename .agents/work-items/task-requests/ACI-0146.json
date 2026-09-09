@@ -1,0 +1,117 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "7e14a45a-0146-4116-8016-45a0146e0001",
+  "work_item_id": "ACI-0146",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "dispense-financial-reconciliation",
+  "correlation_id": "7e14a45a-0146-4116-8016-45a0146e0002",
+  "causation_id": "7e14a45a-0146-4116-8016-45a0146e0003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0146-erpnext-stock-live-local-only.json",
+        "integrity_sha256": "69bfb71e671c10ffb8e267c18f481f79f6592428e4f41a4f0a6dda3c97b61336",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner confirmed the exact local synthetic ACI-0146 execution boundary."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0146a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec014601"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0146-owner-execution-authorization.json",
+      "integrity_sha256": "da15284748c1fac4394ddcbb918af289f2417df734494a12074d01f968afcfc8",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0146-erpnext-stock-live-local-only.json",
+      "integrity_sha256": "69bfb71e671c10ffb8e267c18f481f79f6592428e4f41a4f0a6dda3c97b61336",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0146-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "复用 ACI-0127 既有库存过账领域编排，实现 ErpNextInventoryWriter 的锁定版本 REST adapter，并在本机 loopback 合成 ERPNext 证明唯一幂等写入、扣减、退回和查询对账。",
+  "non_goals": [
+    "不修改处方签署、发药核验或 FEFO 领域规则",
+    "不实现收费、付款、退款或日结 adapter",
+    "不连接真实或生产 ERPNext/Marley",
+    "不写入真实患者、库存或财务数据",
+    "不 merge、push origin、deploy 或标记 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "services/integration/src/adapters/erpnext/**",
+    "services/integration/src/ports/erpnext-inventory-writer.ts",
+    "services/integration/src/testing/live/**",
+    "services/integration/src/routes/stock-posting*.ts",
+    "infra/docker/erpnext-lab/**",
+    "infra/docker/erpnext-lab.env.example",
+    "docs/04-ERPNEXT-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/15-DEPLOYMENT.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止使用备注文本或进程内缓存冒充 ERP 唯一幂等约束",
+    "禁止返回 POSTED 而未核对 ERP Stock Entry docstatus=1",
+    "禁止记录 API secret、会话 cookie、ERP exc 栈或真实经营数据",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0146-owner-execution-authorization.json",
+      "integrity_sha256": "da15284748c1fac4394ddcbb918af289f2417df734494a12074d01f968afcfc8",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "ERPNext REST inventory writer adapter with bounded validation and timeout handling",
+    "versioned local synthetic ERPNext fixture with a unique operation hash",
+    "unit/contract tests for duplicate, conflict, unknown outcome and scoped query",
+    "live proof of batch balance deduct and return on locked-version ERPNext",
+    "self-validation evidence and exact candidate SHA awaiting independent review"
+  ],
+  "acceptance_criteria": [
+    "one scoped idempotency identity maps to at most one ERP Stock Entry",
+    "same identity with a changed payload is rejected without a second mutation",
+    "submitted Material Issue/Receipt return POSTED only after docstatus=1",
+    "queryMovement is read-only and scope exact",
+    "timeout or unverifiable ERP response returns UNKNOWN",
+    "local synthetic batch quantity decreases then returns to the original value",
+    "secrets remain untracked and implementation remains AWAITING_VALIDATION"
+  ],
+  "fallback": "If ERP fields, fixture, permission, submit or reconciliation cannot be proven on the locked lab version, keep the writer runtime unconfigured and return UNKNOWN/REJECTED; never enable production stock writes.",
+  "integrity_sha256": "a0146e01c0de0000000000000000000000000000000000000000000000000004"
+}

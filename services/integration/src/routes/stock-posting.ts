@@ -710,6 +710,8 @@ export function registerStockPostingRoutes(
           );
         }
         if (receipt.outcome === "REJECTED") {
+          const rejectionCode =
+            receipt.rejectionCode ?? "NEGATIVE_STOCK_FORBIDDEN";
           await stockRepository.update({
             context,
             postingId: saved.id,
@@ -731,12 +733,14 @@ export function registerStockPostingRoutes(
             resourceType: "MedicationDispense",
             idempotencyKey: key,
             operationId,
-            failureCode: receipt.rejectionCode ?? "NEGATIVE_STOCK_FORBIDDEN",
+            failureCode: rejectionCode,
           });
           throw new AppError(
             409,
-            receipt.rejectionCode ?? "NEGATIVE_STOCK_FORBIDDEN",
-            stockPostingUiCopy.negativeStockForbidden,
+            rejectionCode,
+            rejectionCode === "IDEMPOTENCY_CONFLICT"
+              ? "ERP 已存在同一幂等引用但内容不同的库存事务，已拒绝重复过账。"
+              : stockPostingUiCopy.negativeStockForbidden,
             false,
           );
         }

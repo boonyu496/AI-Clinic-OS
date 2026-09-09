@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0146-ERPNEXT-STOCK-LIVE-LOCAL-ONLY",
+  "work_item_id": "ACI-0146",
+  "state": "GRANTED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_EXECUTION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner confirmation in the current Codex conversation",
+  "owner_instruction_summary": "确认执行",
+  "task_establishment_authorized": true,
+  "execution_authorized": true,
+  "required_evidence": [
+    "ERPNext unique operation reference prevents duplicate Stock Entry creation for one idempotency identity",
+    "Material Issue and compensating/return Material Receipt mutate only synthetic batch stock and are queryable by exact tenant/clinic scope",
+    "timeout-after-success is resolved by query without a second stock mutation",
+    "negative stock, malformed/cross-scope response and missing fixture fail closed",
+    "implementation candidate receives independent review by a principal other than codex@host"
+  ],
+  "note": "This gate authorizes only the local loopback synthetic ERPNext inventory-writing slice. It is not production ERP authorization, clinic release, merge, push or deploy approval.",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0146-owner-execution-authorization.json",
+    "integrity_sha256": "da15284748c1fac4394ddcbb918af289f2417df734494a12074d01f968afcfc8"
+  },
+  "integrity_sha256": "a0146e01c0de0000000000000000000000000000000000000000000000000002"
+}

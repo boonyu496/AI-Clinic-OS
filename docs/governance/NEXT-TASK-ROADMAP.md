@@ -2,7 +2,7 @@
 
 状态：`BASELINE / CURRENT`
 核对时间：2026-09-09
-权威交付基线：`delivery/dlv00-clean-baseline@7670b569f6e7daf2d3bda052d8b731e0b7efc99f`（ACI-0144 已独立复核 PASS、所有者接受并本地合入）。origin 仍为 `33714c2`，未经授权不得 push。
+权威交付基线：`delivery/dlv00-clean-baseline@32939270fe30da40d15c997a730e0648cd672515`（ACI-0145 已独立复核 PASS、所有者接受并本地合入）。origin 仍为 `33714c2`，未经授权不得 push。
 
 本路线图只给出推荐顺序。执行者仍须按 `AI-ONDUTY.md` → 受控工单/Task Handoff → 本文件 → 交付计划的唯一真相链重新核对。
 
@@ -10,9 +10,10 @@
 
 1. 暂停新增产品功能和正式上线动作。
 2. `ACI-0144` 已 `ACCEPTED` 并本地合入 `7670b56`。
-3. 项目所有者选择路径 B：开通本机 ERPNext/Marley 合成实验室（`ACI-0145`）。这不是云部署，也不是 `clinic-preview.boonai.cn`。
-4. 未完成独立复核和第 13.1 节前，严禁部署或标记 `PRODUCTION_READY`。
-5. D-06A/D-06B/D-07 在无真实数据/设备/真人试点时可暂缓。
+3. `ACI-0145` 本机 ERPNext/Marley 合成实验室已 ACCEPTED。
+4. `ACI-0146` 已完成本机合成 ERPNext 库存过账自证，状态为 `AWAITING_VALIDATION`；不含收费、日结、真实平台或部署。
+5. 未完成独立复核和第 13.1 节前，严禁部署或标记 `PRODUCTION_READY`。
+6. D-06A/D-06B/D-07 在无真实数据/设备/真人试点时可暂缓。
 
 ## 推荐顺序
 
@@ -21,9 +22,10 @@
 |    1 | `ACI-0144` 本机 HTTPS OIDC + Medplum | `ACCEPTED`                   | 已本地合入 `7670b56`。不是真实平台 E2E                                        |
 |    2 | 代码基线远程同步                     | `NOT_AUTHORIZED`             | 须所有者另发普通非强制 push 指令                                              |
 |    3 | `ACI-0145` ERPNext/Marley 合成实验室 | `ACCEPTED`                   | 已通过 VR-014501 独立复核、所有者最终人工验收并授权本地合入。不是真实生产平台 |
-|    4 | D-06A / D-06B / D-07 与第 13.1 节    | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                              |
-|    5 | 受控真实试点                         | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                        |
-|    6 | 第 13.2 节正式上线签字               | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                        |
+|    4 | `ACI-0146` ERP 库存过账与对账 live   | `AWAITING_VALIDATION`        | exact candidate 须由非 codex@host 独立复核，再由所有者决定是否接受/合入       |
+|    5 | D-06A / D-06B / D-07 与第 13.1 节    | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                              |
+|    6 | 受控真实试点                         | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                        |
+|    7 | 第 13.2 节正式上线签字               | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                        |
 
 ## ACI-0145 执行边界
 
@@ -32,6 +34,14 @@
 - 密钥与站点管理员口令不入库。
 - 实施者 `cursor@host` 不得自我最终验收、merge、push 或 deploy。
 - 本切片不实现完整发药过账或日结，只开通合成运行时与 REST smoke。
+
+## ACI-0146 执行边界
+
+- 只复用 ACI-0127 既有库存过账/补偿契约，实现 `ErpNextInventoryWriter` 的 REST adapter 与本机合成 live 对账。
+- ERP 唯一幂等引用必须由 ERPNext 唯一字段强制，不能只依赖进程内查询或备注文本。
+- 只允许合成批次库存；禁止真实患者、真实库存、收费、付款、日结与生产凭据。
+- server 运行时保持锁闭，直到 durable `StockPostingRepository`、诊所到 ERP 公司/库位映射及最小权限凭据另行受控验收。
+- 实施者 `codex@host` 不得自我最终验收、merge、push 或 deploy。
 
 ## 已完成但不能误报为上线的工作
 
