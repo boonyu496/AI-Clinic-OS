@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0146",
+  "scope": "ACI-0146 本机合成联调（ERPNext 库存过账与对账）independent review VR-014601 PASS 后的项目所有者最终人工验收（candidate 4bf6765d1955ab87f75f1a1419abfdd402ae137a）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-09T14:14:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "ACI-0146独立复核，批准授权合入，并告诉我下一步做什么",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 是独立复核主体，本文件忠实记录项目所有者的明确书面验收决定；验收权属于 project_owner@ai-clinic-os。实施主体为 codex@host，三方主体分离成立。",
+  "candidate_base_commit": "32939270fe30da40d15c997a730e0648cd672515",
+  "candidate_implementation_commit": "bbde70435d1530305e25d7ade6dd9b2ffa1e7065",
+  "candidate_worktree": "C:/Temp/aci0146-erpnext-stock-posting",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-014601",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0146-independent-review.json",
+      "integrity_sha256": "ebdcf007fe008478de6c5f513c73a4f65b16cb4e265dd5d34cb28c70b3772fb4",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 对 codex@host 提交的 exact candidate 4bf6765 签发 VR-014601 PASS。实施 codex@host、复核 antigravity@host、审批 project_owner@ai-clinic-os 三主体严格分离成立。",
+    "functional_evidence": "实现 ErpNextRestInventoryWriter，Material Issue 扣减与 Material Receipt 退回；确认 docstatus=1 提交后才返回 POSTED；超时返回 UNKNOWN 支持幂等对账；同键异载荷抛出 IDEMPOTENCY_CONFLICT，超卖抛出 NEGATIVE_STOCK_FORBIDDEN；合成 ERPNext live 测试通过；质量与安全门禁全绿。",
+    "evidence_level": "仅接受 TESTED / ISOLATED_SYNTHETIC_LAB / independent ValidationReport PASS；不提升为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。",
+    "repository_state": "本指令同时授权将候选 4bf6765 经治理闭环后本地 ff-only 合入 delivery/dlv00-clean-baseline，不授权 push origin、部署、真实 ERP 连接或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "ACI-0146独立复核，批准授权合入，并告诉我下一步做什么",
+  "boundaries": [
+    "合入源仅限干净 4bf6765 及后续治理提交，严格保持 allowed_paths 范围",
+    "仅限本机 loopback 与合成经营数据实验室，严禁连接或部署生产环境",
+    "production server 保持未装配，没有真实凭据与真实 clinic/company/warehouse 映射",
+    "未改处方签署、发药核验、FEFO 或 Safety Engine 领域规则",
+    "真实生产 ERPNext/Marley 仍处于 NOT_PROVISIONED，不得声称真实平台 INTEGRATION-VERIFIED",
+    "本验收不构成 git push origin、部署、第 13.1 节试点或第 13.2 节正式上线授权"
+  ],
+  "integrity_sha256": "0146c001c0de0000000000000000000000000000000000000000000000000001"
+}

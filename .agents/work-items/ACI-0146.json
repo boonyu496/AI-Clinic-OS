@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0146",
   "title": "ACI-0146 本机合成 ERPNext 库存过账与对账 live 联调",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -52,11 +52,11 @@
   ],
   "safe_default": "PENDING_RECONCILIATION",
   "implementation_principal": "codex@host",
-  "validation_principal": "independent-reviewer@pending",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/human-gates/ACI-0146-erpnext-stock-live-local-only.json",
-    "integrity_sha256": "69bfb71e671c10ffb8e267c18f481f79f6592428e4f41a4f0a6dda3c97b61336"
+    "uri": "repo://.agents/work-items/approvals/ACI-0146-owner-final-acceptance.json",
+    "integrity_sha256": "5b12296e36e00e918fc391943a2512dffce1d8ec93e2b1d181794cf10912be39"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0146.json",
@@ -70,7 +70,15 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0146.json",
     "integrity_sha256": "3a63bf6ae3608c9c2cb369d19e2137b6e057fb93d8594db87d0af586cb8a085f"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0146-independent-review.json",
+    "integrity_sha256": "ebdcf007fe008478de6c5f513c73a4f65b16cb4e265dd5d34cb28c70b3772fb4"
+  },
+  "delivery_merge_authorization_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0146-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "6dec46ddb864d2f4b1553e2ae8e4c813aebc6839bebb7f69155f5165516d41f2"
+  },
   "dependencies": ["ACI-0127", "ACI-0145"],
-  "notes": "Project owner confirmed execution after the exact ACI-0146 boundary was proposed. Runtime server wiring remains closed because no durable production StockPostingRepository or real ERP credential/clinic mapping has been authorized.",
+  "notes": "隔离候选由 codex@host 实施完成；antigravity@host 独立复核签发 VR-014601 PASS；项目所有者最终人工验收并授权合入 delivery/dlv00-clean-baseline。ERPNext 仍是库存唯一事实源。未 push、未部署。",
   "integrity_sha256": "a0146e01c0de0000000000000000000000000000000000000000000000000003"
 }
