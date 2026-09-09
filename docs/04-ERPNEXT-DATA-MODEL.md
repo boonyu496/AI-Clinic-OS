@@ -54,6 +54,14 @@
 - 付款不得超过当前发票 `outstanding_amount`。超时或无法确认 submit 时返回 `UNKNOWN`，后续只读查询对账，不得盲写第二次收款。
 - 本机 fixture 只验证锁定版本与合成 Customer、非库存服务 Item、Item Price 和现金收款账户。不写入患者病历。生产路径仍未装配 Billing Provider。
 
+## ACI-0148 退款与作废过账映射
+
+- Integration 将现金退款映射为已分配到原 `Sales Invoice` 的 `Payment Entry`（`payment_type=Pay`，现金账户出、应收账户入）；只有 ERP 单据 `docstatus=1` 才可报告退款 `POSTED`。
+- 退款操作散列使用 `PAYMENT_REFUND` document kind，与收款 `PAYMENT_ENTRY` 区分；仍写入同一 Payment Entry 唯一字段 `custom_ai_clinic_operation_hash`。mapping version 保持 `aci0147-billing-posting-v1`。
+- 退款不得超过当前发票净已收（`grand_total - outstanding_amount`）。超时或无法确认 submit 时返回 `UNKNOWN`，后续只读 `queryRefund` 对账，不得盲写第二次退款。
+- 作废针对原发票 identity 调用 Sales Invoice `cancel`，不另写第二套操作散列。仅当净已收为零时允许 cancel；仍有净收款时 `VOID_REQUIRES_FULL_REFUND`。已 cancel（`docstatus=2`）的重放保持幂等，且只有确认 `docstatus=2` 后才报告作废 `POSTED`。
+- 本切片不实现日结自动调账，也不把 Credit Note 作为主退款路径。生产 Billing Provider 与 server 仍未装配。
+
 ## ACI-0130 作废、退款与日结
 
 - 收费、付款、退款和日结仍以 ERPNext/Marley 为经营事实源；Integration 收费单是协调视图，禁止硬删。

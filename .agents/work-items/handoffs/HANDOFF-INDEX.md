@@ -1,3 +1,4 @@
+| ACI-0148 | AWAITING_VALIDATION | 本机合成 ERPNext 退款/作废 live；隔离工作树 `C:/Temp/aci0148-erpnext-refund`。待非 cursor@host 独立复核。未 push/deploy。 |
 | ACI-0147 | ACCEPTED | VR-014701 PASS 后经项目所有者最终人工验收并授权合入；本机合成 ERPNext 门诊收费/收款/发票过账 live；已本地 ff-only 合入 delivery/dlv00-clean-baseline。未 push/deploy。 |
 | ACI-0146 | ACCEPTED | VR-014601 PASS 后经项目所有者最终人工验收并授权合入；本机合成 ERPNext 库存过账与对账 live；已本地 ff-only 合入 delivery/dlv00-clean-baseline。未 push/deploy。 |
 | ACI-0145 | ACCEPTED | VR-014501 PASS 后经项目所有者最终人工验收并授权合入；本机合成联调（锁定版本 ERPNext/Marley 实验室）；已本地 ff-only 合入 delivery/dlv00-clean-baseline。未 push/deploy。 |

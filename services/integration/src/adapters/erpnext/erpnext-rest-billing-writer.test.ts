@@ -5,6 +5,7 @@ import {
   erpNextBillingOperationHash,
   erpNextInvoicePayloadHash,
   erpNextPaymentPayloadHash,
+  erpNextRefundPayloadHash,
   minorUnitsToYuanString,
 } from "./erpnext-rest-billing-writer.js";
 
@@ -37,6 +38,14 @@ const paymentInput = {
   modeOfPayment: "Cash" as const,
   invoiceSourceEventId: invoiceInput.sourceEventId,
   invoiceIdempotencyKey: invoiceInput.idempotencyKey,
+};
+
+const refundInput = {
+  ...paymentInput,
+  correlationId: "correlation-3",
+  sourceEventId: "billing:tenant-a:clinic-a:refund-live-01",
+  idempotencyKey: "refund-live-01",
+  amountMinor: 2_000,
 };
 
 function response(status: number, body: unknown): Response {
@@ -85,6 +94,7 @@ function postedPayment(name: string) {
     docstatus: 1 as const,
     party: paymentInput.customerCode,
     paid_amount: 40,
+    payment_type: "Receive" as const,
     custom_ai_clinic_operation_hash: erpNextBillingOperationHash({
       ...paymentInput,
       documentKind: "PAYMENT_ENTRY",
@@ -93,6 +103,31 @@ function postedPayment(name: string) {
     custom_ai_clinic_tenant_id: "tenant-a",
     custom_ai_clinic_clinic_id: "clinic-a",
     custom_ai_clinic_mapping_version: "aci0147-billing-posting-v1",
+  };
+}
+
+function postedRefund(name: string) {
+  return {
+    name,
+    docstatus: 1 as const,
+    party: refundInput.customerCode,
+    paid_amount: 20,
+    payment_type: "Pay" as const,
+    custom_ai_clinic_operation_hash: erpNextBillingOperationHash({
+      ...refundInput,
+      documentKind: "PAYMENT_REFUND",
+    }),
+    custom_ai_clinic_payload_hash: erpNextRefundPayloadHash(refundInput),
+    custom_ai_clinic_tenant_id: "tenant-a",
+    custom_ai_clinic_clinic_id: "clinic-a",
+    custom_ai_clinic_mapping_version: "aci0147-billing-posting-v1",
+  };
+}
+
+function cancelledInvoice(name: string) {
+  return {
+    ...postedInvoice(name, 0),
+    docstatus: 2 as const,
   };
 }
 
@@ -341,6 +376,173 @@ describe("ErpNextRestBillingWriter", () => {
         paidMinor: 4_000,
       },
     );
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(fetchImpl.mock.calls[0]?.[1]?.method).toBe("GET");
+  });
+
+  it("creates and submits an allocated Pay Payment Entry refund", async () => {
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(response(200, { data: [] }))
+      .mockResolvedValueOnce(
+        response(200, { data: [postedInvoice("ACC-SINV-2026-00001", 60)] }),
+      )
+      .mockResolvedValueOnce(
+        response(200, { data: { name: "ACC-PAY-2026-00021" } }),
+      )
+      .mockResolvedValueOnce(response(200, { data: { docstatus: 1 } }))
+      .mockResolvedValueOnce(
+        response(200, { data: [postedRefund("ACC-PAY-2026-00021")] }),
+      );
+
+    await expect(writer(fetchImpl).postRefund(refundInput)).resolves.toEqual({
+      outcome: "POSTED",
+      kind: "PAYMENT_REFUND",
+      erpDocumentId: "ACC-PAY-2026-00021",
+      paidMinor: 2_000,
+    });
+
+    const createBody = JSON.parse(
+      String(fetchImpl.mock.calls[2]?.[1]?.body),
+    ) as {
+      payment_type: string;
+      paid_from: string;
+      paid_to: string;
+      paid_amount: number;
+      references: Array<Record<string, unknown>>;
+    };
+    expect(createBody).toMatchObject({
+      payment_type: "Pay",
+      paid_from: "Cash - ACS",
+      paid_to: "Debtors - ACS",
+      paid_amount: 20,
+    });
+    expect(createBody.references[0]).toMatchObject({
+      reference_doctype: "Sales Invoice",
+      reference_name: "ACC-SINV-2026-00001",
+      allocated_amount: 20,
+    });
+  });
+
+  it("rejects over-refund before creating a Payment Entry", async () => {
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(response(200, { data: [] }))
+      .mockResolvedValueOnce(
+        response(200, { data: [postedInvoice("ACC-SINV-2026-00001", 60)] }),
+      );
+
+    await expect(
+      writer(fetchImpl).postRefund({ ...refundInput, amountMinor: 4_001 }),
+    ).resolves.toEqual({
+      outcome: "REJECTED",
+      kind: "PAYMENT_REFUND",
+      rejectionCode: "OVER_REFUND_FORBIDDEN",
+    });
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+
+  it("returns an existing submitted refund without creating a duplicate", async () => {
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(
+        response(200, { data: [postedRefund("ACC-PAY-2026-00022")] }),
+      );
+
+    await expect(writer(fetchImpl).postRefund(refundInput)).resolves.toEqual({
+      outcome: "POSTED",
+      kind: "PAYMENT_REFUND",
+      erpDocumentId: "ACC-PAY-2026-00022",
+      paidMinor: 2_000,
+    });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it("returns UNKNOWN after a refund timeout without claiming a mutation", async () => {
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(response(200, { data: [] }))
+      .mockResolvedValueOnce(
+        response(200, { data: [postedInvoice("ACC-SINV-2026-00001", 60)] }),
+      )
+      .mockRejectedValueOnce(new DOMException("aborted", "AbortError"));
+
+    await expect(writer(fetchImpl).postRefund(refundInput)).resolves.toEqual({
+      outcome: "UNKNOWN",
+      kind: "PAYMENT_REFUND",
+    });
+  });
+
+  it("cancels an unpaid submitted invoice and confirms docstatus 2", async () => {
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(
+        response(200, { data: [postedInvoice("ACC-SINV-2026-00031")] }),
+      )
+      .mockResolvedValueOnce(response(200, { data: { docstatus: 2 } }))
+      .mockResolvedValueOnce(
+        response(200, { data: cancelledInvoice("ACC-SINV-2026-00031") }),
+      );
+
+    await expect(writer(fetchImpl).voidInvoice(invoiceInput)).resolves.toEqual({
+      outcome: "POSTED",
+      kind: "SALES_INVOICE",
+      erpDocumentId: "ACC-SINV-2026-00031",
+      grandTotalMinor: 10_000,
+      outstandingMinor: 0,
+      paidMinor: 0,
+    });
+    expect(String(fetchImpl.mock.calls[1]?.[0])).toContain("method/cancel");
+    expect(fetchImpl).toHaveBeenCalledTimes(3);
+  });
+
+  it("rejects void while net paid remains, without calling cancel", async () => {
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(
+        response(200, { data: [postedInvoice("ACC-SINV-2026-00032", 60)] }),
+      );
+
+    await expect(writer(fetchImpl).voidInvoice(invoiceInput)).resolves.toEqual({
+      outcome: "REJECTED",
+      kind: "SALES_INVOICE",
+      rejectionCode: "VOID_REQUIRES_FULL_REFUND",
+    });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it("replays an already-cancelled invoice without a second mutation", async () => {
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(
+        response(200, { data: [cancelledInvoice("ACC-SINV-2026-00033")] }),
+      );
+
+    await expect(writer(fetchImpl).voidInvoice(invoiceInput)).resolves.toEqual({
+      outcome: "POSTED",
+      kind: "SALES_INVOICE",
+      erpDocumentId: "ACC-SINV-2026-00033",
+      grandTotalMinor: 10_000,
+      outstandingMinor: 0,
+      paidMinor: 0,
+    });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(fetchImpl.mock.calls[0]?.[1]?.method).toBe("GET");
+  });
+
+  it("queries a submitted refund without creating or submitting a document", async () => {
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(
+        response(200, { data: [postedRefund("ACC-PAY-2026-00025")] }),
+      );
+
+    await expect(writer(fetchImpl).queryRefund(refundInput)).resolves.toEqual({
+      outcome: "POSTED",
+      kind: "PAYMENT_REFUND",
+      erpDocumentId: "ACC-PAY-2026-00025",
+      paidMinor: 2_000,
+    });
     expect(fetchImpl).toHaveBeenCalledTimes(1);
     expect(fetchImpl.mock.calls[0]?.[1]?.method).toBe("GET");
   });

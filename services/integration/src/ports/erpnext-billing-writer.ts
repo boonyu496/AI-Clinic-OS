@@ -3,11 +3,16 @@ import type { ResourceScope } from "../domain/authorization.js";
 export const erpNextBillingMappingVersion =
   "aci0147-billing-posting-v1" as const;
 
-export type ErpBillingDocumentKind = "SALES_INVOICE" | "PAYMENT_ENTRY";
+export type ErpBillingDocumentKind =
+  "SALES_INVOICE" | "PAYMENT_ENTRY" | "PAYMENT_REFUND";
 export type ErpBillingOutcome = "POSTED" | "REJECTED" | "UNKNOWN";
 
 export type ErpBillingRejectionCode =
-  "IDEMPOTENCY_CONFLICT" | "OVERPAY_FORBIDDEN" | "INVOICE_NOT_POSTED";
+  | "IDEMPOTENCY_CONFLICT"
+  | "OVERPAY_FORBIDDEN"
+  | "INVOICE_NOT_POSTED"
+  | "OVER_REFUND_FORBIDDEN"
+  | "VOID_REQUIRES_FULL_REFUND";
 
 export interface ErpSalesInvoiceLine {
   erpItemCode: string;
@@ -39,6 +44,8 @@ export interface ErpPaymentEntryInput extends ErpBillingIdentity {
   invoiceIdempotencyKey: string;
 }
 
+export type ErpRefundEntryInput = ErpPaymentEntryInput;
+
 export interface ErpBillingQueryInput extends ErpBillingIdentity {
   documentKind: ErpBillingDocumentKind;
 }
@@ -62,6 +69,11 @@ export interface ErpNextBillingWriter {
   queryPayment(
     input: ErpBillingIdentity,
   ): Promise<ErpBillingReceipt | undefined>;
+  postRefund(input: ErpRefundEntryInput): Promise<ErpBillingReceipt>;
+  queryRefund(
+    input: ErpBillingIdentity,
+  ): Promise<ErpBillingReceipt | undefined>;
+  voidInvoice(input: ErpBillingIdentity): Promise<ErpBillingReceipt>;
 }
 
 export type ErpNextBillingWriteErrorCode =

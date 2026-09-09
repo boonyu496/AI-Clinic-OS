@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0148-ERPNEXT-REFUND-LIVE-LOCAL-ONLY",
+  "work_item_id": "ACI-0148",
+  "state": "GRANTED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_EXECUTION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner confirmation in the current Cursor conversation",
+  "owner_instruction_summary": "那你继续执行ACIACI-0148",
+  "task_establishment_authorized": true,
+  "execution_authorized": true,
+  "required_evidence": [
+    "ERPNext unique operation reference prevents duplicate refund Payment Entry creation for one idempotency identity",
+    "submitted Pay Payment Entry reduces synthetic net paid and is queryable by exact tenant/clinic scope",
+    "refund greater than net paid is rejected without a second mutation",
+    "unpaid submitted Sales Invoice can be cancelled; invoice with net paid remaining cannot",
+    "timeout-after-success is resolved by query without a second financial mutation",
+    "implementation candidate receives independent review by a principal other than cursor@host"
+  ],
+  "note": "This gate authorizes only the local loopback synthetic ERPNext refund/void slice. It is not production ERP authorization, daily-close adjustment, clinic release, merge, push or deploy approval.",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0148-owner-execution-authorization.json",
+    "integrity_sha256": "c99b5694502e6397ebdd25c321a56d706204c5cb6ebf4b214fb4c9d15faa091a"
+  },
+  "integrity_sha256": "a0148e01c0de0000000000000000000000000000000000000000000000000002"
+}
