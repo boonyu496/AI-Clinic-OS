@@ -63,6 +63,18 @@ corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/live/a
 
 Live test 还需要从未跟踪的 `.env.erpnext-lab` 向当前进程注入实验室管理员密码，用于派生 fixture API secret；不得打印或提交该值。此证据只覆盖合成批次的扣减、幂等重放、只读对账、退回、payload 冲突和负库存拒绝。它不授权生产凭据、真实经营数据、server 装配、迁移或部署。
 
+ACI-0147 在同一站点内增加合成 Customer、非库存服务 Item、Item Price，以及 Sales Invoice / Payment Entry 防重字段，并运行真实 REST 收费与收款测试：
+
+```powershell
+$erpContainer = docker compose --env-file .env.erpnext-lab -f infra/docker/compose.erpnext-lab.yml ps -q erpnext
+docker cp infra/docker/erpnext-lab/bootstrap-aci0147-lab.py "${erpContainer}:/tmp/bootstrap-aci0147-lab.py"
+docker exec $erpContainer bench --site lab.localhost execute "exec(open('/tmp/bootstrap-aci0147-lab.py').read(), globals())"
+$env:ACI0147_LIVE_ERPNEXT = "true"
+corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/live/aci0147-erpnext-billing.live.test.ts
+```
+
+此证据只覆盖合成发票过账、部分收款、欠款对账、幂等重放、payload 冲突和超收拒绝。它不授权退款/日结、生产凭据、真实财务数据、server 装配、迁移或部署。
+
 ## P0 试点边界
 
 计划采用 Docker Compose + reverse proxy；Medplum、ERPNext/Marley、数据库、对象存储和自研服务保持独立容器/服务。P0 不引入 Kubernetes、Service Mesh、Kafka、OpenSearch 或 Neo4j。

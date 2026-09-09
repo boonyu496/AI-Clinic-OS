@@ -1,0 +1,117 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "7e14a45a-0147-4116-8016-45a0147e0001",
+  "work_item_id": "ACI-0147",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "dispense-financial-reconciliation",
+  "correlation_id": "7e14a45a-0147-4116-8016-45a0147e0002",
+  "causation_id": "7e14a45a-0147-4116-8016-45a0147e0003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0147-erpnext-billing-live-local-only.json",
+        "integrity_sha256": "bb2addcbafdcc307c759290a1a864fc383e763c3b34274d5f15a5d6ab573d9f7",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner confirmed the exact local synthetic ACI-0147 execution boundary."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0147a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec014701"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0147-owner-execution-authorization.json",
+      "integrity_sha256": "01c3b22e2c52be096d16396079dc85d5fc2190d339eaf60eab2224e7d84443d7",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0147-erpnext-billing-live-local-only.json",
+      "integrity_sha256": "bb2addcbafdcc307c759290a1a864fc383e763c3b34274d5f15a5d6ab573d9f7",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0147-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "复用 ACI-0129 既有收费/欠款语义，实现 ErpNextBillingWriter 的锁定版本 REST adapter，并在本机 loopback 合成 ERPNext 证明 Sales Invoice 与 Payment Entry 的唯一幂等写入、部分收款、欠款对账和超收拒绝。",
+  "non_goals": [
+    "不修改处方签署、发药核验、FEFO 或 ACI-0129/0130 领域规则",
+    "不实现退款、作废、冲正或日结 adapter",
+    "不连接真实或生产 ERPNext/Marley",
+    "不写入真实患者、库存或财务数据",
+    "不 merge、push origin、deploy 或标记 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "services/integration/src/adapters/erpnext/**",
+    "services/integration/src/ports/erpnext-billing-writer.ts",
+    "services/integration/src/testing/live/**",
+    "infra/docker/erpnext-lab/**",
+    "infra/docker/erpnext-lab.env.example",
+    "docs/04-ERPNEXT-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/15-DEPLOYMENT.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止使用备注文本或进程内缓存冒充 ERP 唯一幂等约束",
+    "禁止返回 POSTED 而未核对 ERP Sales Invoice 或 Payment Entry docstatus=1",
+    "禁止二进制浮点金额或自动舍入",
+    "禁止记录 API secret、会话 cookie、ERP exc 栈或真实经营数据",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0147-owner-execution-authorization.json",
+      "integrity_sha256": "01c3b22e2c52be096d16396079dc85d5fc2190d339eaf60eab2224e7d84443d7",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "ERPNext REST billing writer adapter with bounded validation and timeout handling",
+    "versioned local synthetic ERPNext fixture with unique Sales Invoice and Payment Entry operation hashes",
+    "unit/contract tests for duplicate, conflict, unknown outcome, overpay and scoped query",
+    "live proof of synthetic invoice posting, partial payment, outstanding reconciliation and overpay rejection",
+    "self-validation evidence and exact candidate SHA awaiting independent review"
+  ],
+  "acceptance_criteria": [
+    "one scoped idempotency identity maps to at most one ERP Sales Invoice or Payment Entry",
+    "same identity with a changed payload is rejected without a second mutation",
+    "submitted Sales Invoice and Payment Entry return POSTED only after docstatus=1",
+    "queryInvoice and queryPayment are read-only and scope exact",
+    "timeout or unverifiable ERP response returns UNKNOWN",
+    "local synthetic invoice outstanding decreases by the exact posted payment and overpay is rejected",
+    "secrets remain untracked and implementation remains AWAITING_VALIDATION"
+  ],
+  "fallback": "If ERP fields, fixture, permission, submit or reconciliation cannot be proven on the locked lab version, keep the writer runtime unconfigured and return UNKNOWN/REJECTED; never enable production billing writes.",
+  "integrity_sha256": "a0147e01c0de0000000000000000000000000000000000000000000000000004"
+}

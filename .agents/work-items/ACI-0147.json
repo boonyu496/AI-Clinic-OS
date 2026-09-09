@@ -1,0 +1,76 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0147",
+  "title": "ACI-0147 本机合成 ERPNext 门诊收费收款发票 live 联调",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "dispense-financial-reconciliation",
+  "objective": "复用 ACI-0129 既有收费/欠款语义，实现 ErpNextBillingWriter 的锁定版本 REST adapter，并在本机 loopback 合成 ERPNext 证明 Sales Invoice 与 Payment Entry 的唯一幂等写入、部分收款、欠款对账和超收拒绝。",
+  "non_goals": [
+    "不修改处方签署、发药核验、FEFO 或 ACI-0129/0130 领域规则",
+    "不实现退款、作废、冲正或日结 adapter",
+    "不连接真实或生产 ERPNext/Marley",
+    "不写入真实患者、库存或财务数据",
+    "不 merge、push origin、deploy 或标记 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "services/integration/src/adapters/erpnext/**",
+    "services/integration/src/ports/erpnext-billing-writer.ts",
+    "services/integration/src/testing/live/**",
+    "infra/docker/erpnext-lab/**",
+    "infra/docker/erpnext-lab.env.example",
+    "docs/04-ERPNEXT-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/15-DEPLOYMENT.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止使用备注文本或进程内缓存冒充 ERP 唯一幂等约束",
+    "禁止返回 POSTED 而未核对 ERP Sales Invoice 或 Payment Entry docstatus=1",
+    "禁止二进制浮点金额或自动舍入",
+    "禁止记录 API secret、会话 cookie、ERP exc 栈或真实经营数据",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "same scoped operation identity cannot create two ERP Sales Invoice or Payment Entry documents and payload mismatch is rejected",
+    "submitted Sales Invoice and allocated Payment Entry are returned as POSTED with an ERP document id",
+    "queryInvoice and queryPayment resolve an existing submitted document without mutating receivables",
+    "HTTP timeout or unconfirmed submit returns UNKNOWN and never reports POSTED without a submitted ERP document",
+    "local synthetic live test proves invoice outstanding decreases by the posted payment and overpay is rejected",
+    "all secrets remain untracked and ordinary errors/logs omit ERP stack traces and credentials",
+    "candidate remains AWAITING_VALIDATION pending independent review by a non-cursor@host principal"
+  ],
+  "safe_default": "PENDING_RECONCILIATION",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0147-erpnext-billing-live-local-only.json",
+    "integrity_sha256": "bb2addcbafdcc307c759290a1a864fc383e763c3b34274d5f15a5d6ab573d9f7"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0147.json",
+    "integrity_sha256": "300d1a700320f1f4e407cbfcceaa01a78ebdd70df146da96a39a5e9280f02b5b"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0147-owner-execution-authorization.json",
+    "integrity_sha256": "01c3b22e2c52be096d16396079dc85d5fc2190d339eaf60eab2224e7d84443d7"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0147.json",
+    "integrity_sha256": "41c977712bc2f3f2ab8b39192dfcb2b2129a0229a23d49cda22b625a13bce6b3"
+  },
+  "dependencies": ["ACI-0129", "ACI-0145", "ACI-0146"],
+  "notes": "隔离候选由 cursor@host 实施完成，等待非 cursor@host 主体独立复核。ERPNext 仍是收费/收款唯一事实源。未 push、未部署。",
+  "integrity_sha256": "a0147e01c0de0000000000000000000000000000000000000000000000000003"
+}

@@ -46,6 +46,14 @@
 - 同步字段还包括 payload hash、tenant、clinic、mapping version 和 correlation ID。它们用于防重与对账，不复制患者病历或处方正文；库存余额仍只由 ERPNext Stock Ledger 产生。
 - 本机 fixture 只验证锁定版本与合成公司、库位、物料、批次。真实诊所仍需受控 migration、clinic/company/warehouse 映射、最小权限凭据、备份恢复和独立验收，不得直接复用实验室 fixture。
 
+## ACI-0147 收费与收款过账映射
+
+- Integration 将已快照的门诊收费行映射为 ERPNext `Sales Invoice`，将现金收款映射为已分配到该发票的 `Payment Entry`；只有 ERP 单据 `docstatus=1` 才可报告 `POSTED`。
+- `custom_ai_clinic_operation_hash` 在 Sales Invoice 与 Payment Entry 上分别唯一，散列包含 document kind、tenant、clinic、source event 与 idempotency key。相同 identity 但 payload hash、客户或金额不一致时失败关闭，不得生成第二张财务单据。
+- 金额只使用整数最小货币单位与两位小数的十进制字符串；无法精确解析 ERP 金额时失败关闭，禁止二进制浮点运算或自动舍入。
+- 付款不得超过当前发票 `outstanding_amount`。超时或无法确认 submit 时返回 `UNKNOWN`，后续只读查询对账，不得盲写第二次收款。
+- 本机 fixture 只验证锁定版本与合成 Customer、非库存服务 Item、Item Price 和现金收款账户。不写入患者病历。生产路径仍未装配 Billing Provider。
+
 ## ACI-0130 作废、退款与日结
 
 - 收费、付款、退款和日结仍以 ERPNext/Marley 为经营事实源；Integration 收费单是协调视图，禁止硬删。

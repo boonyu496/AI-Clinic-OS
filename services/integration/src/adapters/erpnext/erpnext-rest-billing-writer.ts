@@ -1,0 +1,879 @@
+import { createHash } from "node:crypto";
+import { z } from "zod";
+import {
+  erpNextBillingMappingVersion,
+  ErpNextBillingWriteError,
+  type ErpBillingDocumentKind,
+  type ErpBillingIdentity,
+  type ErpBillingQueryInput,
+  type ErpBillingReceipt,
+  type ErpBillingRejectionCode,
+  type ErpNextBillingWriter,
+  type ErpPaymentEntryInput,
+  type ErpSalesInvoiceInput,
+} from "../../ports/erpnext-billing-writer.js";
+
+const SALES_INVOICE_PATH = "/api/resource/Sales%20Invoice";
+const PAYMENT_ENTRY_PATH = "/api/resource/Payment%20Entry";
+const MAPPING_VERSION = erpNextBillingMappingVersion;
+
+const nonEmpty = z.string().trim().min(1).max(140);
+const scopeSchema = z.strictObject({
+  tenantId: z
+    .string()
+    .trim()
+    .regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/),
+  clinicId: z
+    .string()
+    .trim()
+    .regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/),
+});
+const identitySchema = z.strictObject({
+  scope: scopeSchema,
+  correlationId: nonEmpty,
+  sourceEventId: z.string().trim().min(1).max(512),
+  idempotencyKey: z
+    .string()
+    .trim()
+    .regex(/^[A-Za-z0-9._:-]{8,128}$/),
+});
+const quantityDecimalSchema = z
+  .string()
+  .trim()
+  .regex(/^(?:0|[1-9]\d*)(?:\.\d+)?$/)
+  .refine((value) => !/^0(?:\.0+)?$/.test(value));
+const invoiceLineSchema = z.strictObject({
+  erpItemCode: nonEmpty,
+  quantityDecimal: quantityDecimalSchema,
+  unitAmountMinor: z.number().int().safe().min(0),
+});
+const invoiceInputSchema = identitySchema.extend({
+  customerCode: nonEmpty,
+  currency: z.literal("CNY"),
+  businessDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  lines: z.array(invoiceLineSchema).min(1).max(20),
+});
+const paymentInputSchema = identitySchema.extend({
+  customerCode: nonEmpty,
+  currency: z.literal("CNY"),
+  businessDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  amountMinor: z.number().int().safe().min(1),
+  modeOfPayment: z.literal("Cash"),
+  invoiceSourceEventId: z.string().trim().min(1).max(512),
+  invoiceIdempotencyKey: z
+    .string()
+    .trim()
+    .regex(/^[A-Za-z0-9._:-]{8,128}$/),
+});
+
+const hashSchema = z.string().regex(/^[a-f0-9]{64}$/);
+const invoiceRecordSchema = z.object({
+  name: nonEmpty,
+  docstatus: z.union([z.literal(0), z.literal(1), z.literal(2)]),
+  customer: nonEmpty,
+  currency: z.literal("CNY"),
+  grand_total: z.unknown(),
+  outstanding_amount: z.unknown(),
+  custom_ai_clinic_operation_hash: hashSchema,
+  custom_ai_clinic_payload_hash: hashSchema,
+  custom_ai_clinic_tenant_id: nonEmpty,
+  custom_ai_clinic_clinic_id: nonEmpty,
+  custom_ai_clinic_mapping_version: z.literal(MAPPING_VERSION),
+});
+const paymentRecordSchema = z.object({
+  name: nonEmpty,
+  docstatus: z.union([z.literal(0), z.literal(1), z.literal(2)]),
+  party: nonEmpty,
+  paid_amount: z.unknown(),
+  custom_ai_clinic_operation_hash: hashSchema,
+  custom_ai_clinic_payload_hash: hashSchema,
+  custom_ai_clinic_tenant_id: nonEmpty,
+  custom_ai_clinic_clinic_id: nonEmpty,
+  custom_ai_clinic_mapping_version: z.literal(MAPPING_VERSION),
+});
+type SalesInvoiceRecord = z.infer<typeof invoiceRecordSchema>;
+type PaymentEntryRecord = z.infer<typeof paymentRecordSchema>;
+
+const listResponseSchema = z.object({
+  data: z.array(z.unknown()).max(2),
+});
+const createResponseSchema = z.object({
+  data: z.object({ name: nonEmpty }),
+});
+
+export interface ErpNextRestBillingWriterOptions {
+  baseUrl: string;
+  siteHost: string;
+  apiKey: string;
+  apiSecret: string;
+  company: string;
+  receivableAccount: string;
+  incomeAccount: string;
+  cashAccount: string;
+  timeoutMs?: number;
+  fetchImpl?: typeof fetch;
+}
+
+interface HttpResult {
+  status: number;
+  ok: boolean;
+  body?: unknown;
+}
+
+type QueryResult<T> =
+  { state: "FOUND"; document: T } | { state: "MISSING" } | { state: "UNKNOWN" };
+
+function sha256(value: unknown): string {
+  return createHash("sha256").update(JSON.stringify(value)).digest("hex");
+}
+
+function invalidInput(): ErpNextBillingWriteError {
+  return new ErpNextBillingWriteError(
+    "ERPNEXT_BILLING_WRITE_INVALID_INPUT",
+    false,
+  );
+}
+
+function invalidResponse(): ErpNextBillingWriteError {
+  return new ErpNextBillingWriteError(
+    "ERPNEXT_BILLING_WRITE_INVALID_RESPONSE",
+    false,
+  );
+}
+
+export function minorUnitsToYuanString(minor: number): string {
+  if (!Number.isInteger(minor) || minor < 0 || !Number.isSafeInteger(minor)) {
+    throw invalidInput();
+  }
+  const yuan = Math.trunc(minor / 100);
+  const fen = minor % 100;
+  return `${yuan}.${fen.toString().padStart(2, "0")}`;
+}
+
+export function yuanJsonAmount(minor: number): number {
+  const text = minorUnitsToYuanString(minor);
+  const parsed = Number(text);
+  if (
+    !Number.isFinite(parsed) ||
+    minorUnitsToYuanString(Math.round(parsed * 100)) !== text
+  ) {
+    throw invalidInput();
+  }
+  return parsed;
+}
+
+export function erpAmountToMinorUnits(value: unknown): number | undefined {
+  let text: string;
+  if (typeof value === "string") {
+    text = value.trim();
+  } else if (typeof value === "number" && Number.isFinite(value)) {
+    text = value.toFixed(2);
+    if (Math.abs(Number(text) - value) > 1e-8) return undefined;
+  } else {
+    return undefined;
+  }
+  const match = /^([0-9]+)(?:\.([0-9]{1,2}))?$/.exec(text);
+  if (!match) return undefined;
+  const whole = Number(match[1]);
+  const frac = Number((match[2] ?? "0").padEnd(2, "0"));
+  if (!Number.isInteger(whole) || !Number.isInteger(frac) || frac > 99) {
+    return undefined;
+  }
+  const minor = whole * 100 + frac;
+  return Number.isSafeInteger(minor) ? minor : undefined;
+}
+
+export function erpNextBillingOperationHash(
+  input: Pick<
+    ErpBillingQueryInput,
+    "scope" | "sourceEventId" | "idempotencyKey"
+  > & { documentKind: ErpBillingDocumentKind },
+): string {
+  return sha256({
+    documentKind: input.documentKind,
+    tenantId: input.scope.tenantId,
+    clinicId: input.scope.clinicId,
+    sourceEventId: input.sourceEventId,
+    idempotencyKey: input.idempotencyKey,
+  });
+}
+
+export function erpNextInvoicePayloadHash(input: ErpSalesInvoiceInput): string {
+  const lines = [...input.lines]
+    .map((line) => ({ ...line }))
+    .sort((left, right) =>
+      JSON.stringify(left).localeCompare(JSON.stringify(right)),
+    );
+  return sha256({
+    documentKind: "SALES_INVOICE",
+    customerCode: input.customerCode,
+    currency: input.currency,
+    businessDate: input.businessDate,
+    lines,
+  });
+}
+
+export function erpNextPaymentPayloadHash(input: ErpPaymentEntryInput): string {
+  return sha256({
+    documentKind: "PAYMENT_ENTRY",
+    customerCode: input.customerCode,
+    currency: input.currency,
+    businessDate: input.businessDate,
+    amountMinor: input.amountMinor,
+    modeOfPayment: input.modeOfPayment,
+    invoiceSourceEventId: input.invoiceSourceEventId,
+    invoiceIdempotencyKey: input.invoiceIdempotencyKey,
+  });
+}
+
+function diagnosticStrings(value: unknown): string[] {
+  if (typeof value === "string") return [value];
+  if (Array.isArray(value)) return value.flatMap(diagnosticStrings);
+  if (!value || typeof value !== "object") return [];
+  return Object.values(value as Record<string, unknown>).flatMap(
+    diagnosticStrings,
+  );
+}
+
+function rejectionFrom(body: unknown): ErpBillingRejectionCode | undefined {
+  if (!valueIsRecord(body)) return undefined;
+  const source = body;
+  const diagnostic = [
+    source.exc_type,
+    source.exception,
+    source.message,
+    source._server_messages,
+    source.errors,
+  ]
+    .flatMap(diagnosticStrings)
+    .join(" ")
+    .toUpperCase();
+  if (
+    diagnostic.includes("ALLOCATED AMOUNT CANNOT BE GREATER") ||
+    diagnostic.includes("GREATER THAN OUTSTANDING") ||
+    diagnostic.includes("OVERPAYMENT") ||
+    diagnostic.includes("PAID AMOUNT CANNOT BE GREATER")
+  ) {
+    return "OVERPAY_FORBIDDEN";
+  }
+  return undefined;
+}
+
+function valueIsRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === "object";
+}
+
+function customFields(
+  operationHash: string,
+  payloadHash: string,
+  input: ErpBillingIdentity,
+) {
+  return {
+    custom_ai_clinic_operation_hash: operationHash,
+    custom_ai_clinic_payload_hash: payloadHash,
+    custom_ai_clinic_tenant_id: input.scope.tenantId,
+    custom_ai_clinic_clinic_id: input.scope.clinicId,
+    custom_ai_clinic_mapping_version: MAPPING_VERSION,
+    custom_ai_clinic_correlation_id: input.correlationId,
+  };
+}
+
+export class ErpNextRestBillingWriter implements ErpNextBillingWriter {
+  private readonly baseUrl: URL;
+  private readonly siteHost: string;
+  private readonly authorization: string;
+  private readonly company: string;
+  private readonly receivableAccount: string;
+  private readonly incomeAccount: string;
+  private readonly cashAccount: string;
+  private readonly timeoutMs: number;
+  private readonly fetchImpl: typeof fetch;
+
+  constructor(options: ErpNextRestBillingWriterOptions) {
+    const parsed = z
+      .strictObject({
+        baseUrl: z.string().url(),
+        siteHost: nonEmpty,
+        apiKey: nonEmpty,
+        apiSecret: nonEmpty,
+        company: nonEmpty,
+        receivableAccount: nonEmpty,
+        incomeAccount: nonEmpty,
+        cashAccount: nonEmpty,
+        timeoutMs: z.number().int().min(100).max(60_000).default(10_000),
+      })
+      .safeParse({
+        baseUrl: options.baseUrl,
+        siteHost: options.siteHost,
+        apiKey: options.apiKey,
+        apiSecret: options.apiSecret,
+        company: options.company,
+        receivableAccount: options.receivableAccount,
+        incomeAccount: options.incomeAccount,
+        cashAccount: options.cashAccount,
+        timeoutMs: options.timeoutMs ?? 10_000,
+      });
+    if (!parsed.success) throw invalidInput();
+    this.baseUrl = new URL(parsed.data.baseUrl);
+    this.siteHost = parsed.data.siteHost;
+    this.authorization = `token ${parsed.data.apiKey}:${parsed.data.apiSecret}`;
+    this.company = parsed.data.company;
+    this.receivableAccount = parsed.data.receivableAccount;
+    this.incomeAccount = parsed.data.incomeAccount;
+    this.cashAccount = parsed.data.cashAccount;
+    this.timeoutMs = parsed.data.timeoutMs;
+    this.fetchImpl = options.fetchImpl ?? fetch;
+  }
+
+  async postInvoice(
+    rawInput: ErpSalesInvoiceInput,
+  ): Promise<ErpBillingReceipt> {
+    const parsed = invoiceInputSchema.safeParse(rawInput);
+    if (!parsed.success) throw invalidInput();
+    const input = parsed.data;
+    const payloadHash = erpNextInvoicePayloadHash(input);
+    const existing = await this.findInvoice(input);
+    if (existing.state === "UNKNOWN") return this.unknown("SALES_INVOICE");
+    if (existing.state === "FOUND") {
+      return await this.finishInvoice(input, existing.document, payloadHash);
+    }
+
+    const created = await this.request(SALES_INVOICE_PATH, {
+      method: "POST",
+      body: JSON.stringify(this.invoiceBody(input, payloadHash)),
+    });
+    if (!created) return this.unknown("SALES_INVOICE");
+    if (!created.ok) {
+      return await this.handleWriteFailure(
+        "SALES_INVOICE",
+        created,
+        input,
+        payloadHash,
+      );
+    }
+    const createdDocument = createResponseSchema.safeParse(created.body);
+    if (!createdDocument.success) throw invalidResponse();
+    return await this.submitAndConfirmInvoice(
+      input,
+      createdDocument.data.data.name,
+      payloadHash,
+    );
+  }
+
+  async queryInvoice(
+    rawInput: ErpBillingIdentity,
+  ): Promise<ErpBillingReceipt | undefined> {
+    const parsed = identitySchema.safeParse(this.identityOf(rawInput));
+    if (!parsed.success) throw invalidInput();
+    const result = await this.findInvoice(parsed.data);
+    if (result.state === "MISSING") return undefined;
+    if (result.state === "UNKNOWN") return this.unknown("SALES_INVOICE");
+    return this.invoiceReceipt(result.document);
+  }
+
+  async postPayment(
+    rawInput: ErpPaymentEntryInput,
+  ): Promise<ErpBillingReceipt> {
+    const parsed = paymentInputSchema.safeParse(rawInput);
+    if (!parsed.success) throw invalidInput();
+    const input = parsed.data;
+    const payloadHash = erpNextPaymentPayloadHash(input);
+    const existing = await this.findPayment(input);
+    if (existing.state === "UNKNOWN") return this.unknown("PAYMENT_ENTRY");
+    if (existing.state === "FOUND") {
+      return await this.finishPayment(input, existing.document, payloadHash);
+    }
+
+    const invoice = await this.findInvoice({
+      scope: input.scope,
+      correlationId: input.correlationId,
+      sourceEventId: input.invoiceSourceEventId,
+      idempotencyKey: input.invoiceIdempotencyKey,
+    });
+    if (invoice.state === "UNKNOWN") return this.unknown("PAYMENT_ENTRY");
+    if (invoice.state === "MISSING" || invoice.document.docstatus !== 1) {
+      return {
+        outcome: "REJECTED",
+        kind: "PAYMENT_ENTRY",
+        rejectionCode: "INVOICE_NOT_POSTED",
+      };
+    }
+    const outstandingMinor = erpAmountToMinorUnits(
+      invoice.document.outstanding_amount,
+    );
+    if (outstandingMinor === undefined) throw invalidResponse();
+    if (input.amountMinor > outstandingMinor) {
+      return {
+        outcome: "REJECTED",
+        kind: "PAYMENT_ENTRY",
+        rejectionCode: "OVERPAY_FORBIDDEN",
+      };
+    }
+
+    const created = await this.request(PAYMENT_ENTRY_PATH, {
+      method: "POST",
+      body: JSON.stringify(
+        this.paymentBody(input, invoice.document, payloadHash),
+      ),
+    });
+    if (!created) return this.unknown("PAYMENT_ENTRY");
+    if (!created.ok) {
+      return await this.handleWriteFailure(
+        "PAYMENT_ENTRY",
+        created,
+        input,
+        payloadHash,
+      );
+    }
+    const createdDocument = createResponseSchema.safeParse(created.body);
+    if (!createdDocument.success) throw invalidResponse();
+    return await this.submitAndConfirmPayment(
+      input,
+      createdDocument.data.data.name,
+      payloadHash,
+    );
+  }
+
+  async queryPayment(
+    rawInput: ErpBillingIdentity,
+  ): Promise<ErpBillingReceipt | undefined> {
+    const parsed = identitySchema.safeParse(this.identityOf(rawInput));
+    if (!parsed.success) throw invalidInput();
+    const result = await this.findPayment(parsed.data);
+    if (result.state === "MISSING") return undefined;
+    if (result.state === "UNKNOWN") return this.unknown("PAYMENT_ENTRY");
+    return this.paymentReceipt(result.document);
+  }
+
+  private identityOf(input: ErpBillingIdentity): ErpBillingIdentity {
+    return {
+      scope: input.scope,
+      correlationId: input.correlationId,
+      sourceEventId: input.sourceEventId,
+      idempotencyKey: input.idempotencyKey,
+    };
+  }
+
+  private unknown(kind: ErpBillingDocumentKind): ErpBillingReceipt {
+    return { outcome: "UNKNOWN", kind };
+  }
+
+  private async finishInvoice(
+    input: ErpSalesInvoiceInput,
+    document: SalesInvoiceRecord,
+    payloadHash: string,
+  ): Promise<ErpBillingReceipt> {
+    if (document.custom_ai_clinic_payload_hash !== payloadHash) {
+      return {
+        outcome: "REJECTED",
+        kind: "SALES_INVOICE",
+        rejectionCode: "IDEMPOTENCY_CONFLICT",
+      };
+    }
+    if (document.customer !== input.customerCode) {
+      return {
+        outcome: "REJECTED",
+        kind: "SALES_INVOICE",
+        rejectionCode: "IDEMPOTENCY_CONFLICT",
+      };
+    }
+    if (document.docstatus === 0) {
+      return await this.submitAndConfirmInvoice(
+        input,
+        document.name,
+        payloadHash,
+      );
+    }
+    return this.invoiceReceipt(document);
+  }
+
+  private async finishPayment(
+    input: ErpPaymentEntryInput,
+    document: PaymentEntryRecord,
+    payloadHash: string,
+  ): Promise<ErpBillingReceipt> {
+    if (document.custom_ai_clinic_payload_hash !== payloadHash) {
+      return {
+        outcome: "REJECTED",
+        kind: "PAYMENT_ENTRY",
+        rejectionCode: "IDEMPOTENCY_CONFLICT",
+      };
+    }
+    if (document.party !== input.customerCode) {
+      return {
+        outcome: "REJECTED",
+        kind: "PAYMENT_ENTRY",
+        rejectionCode: "IDEMPOTENCY_CONFLICT",
+      };
+    }
+    if (document.docstatus === 0) {
+      return await this.submitAndConfirmPayment(
+        input,
+        document.name,
+        payloadHash,
+      );
+    }
+    return this.paymentReceipt(document);
+  }
+
+  private invoiceReceipt(document: SalesInvoiceRecord): ErpBillingReceipt {
+    if (document.docstatus === 1) {
+      const grandTotalMinor = erpAmountToMinorUnits(document.grand_total);
+      const outstandingMinor = erpAmountToMinorUnits(
+        document.outstanding_amount,
+      );
+      if (grandTotalMinor === undefined || outstandingMinor === undefined) {
+        throw invalidResponse();
+      }
+      return {
+        outcome: "POSTED",
+        kind: "SALES_INVOICE",
+        erpDocumentId: document.name,
+        grandTotalMinor,
+        outstandingMinor,
+        paidMinor: grandTotalMinor - outstandingMinor,
+      };
+    }
+    if (document.docstatus === 2) {
+      return { outcome: "REJECTED", kind: "SALES_INVOICE" };
+    }
+    return this.unknown("SALES_INVOICE");
+  }
+
+  private paymentReceipt(document: PaymentEntryRecord): ErpBillingReceipt {
+    if (document.docstatus === 1) {
+      const paidMinor = erpAmountToMinorUnits(document.paid_amount);
+      if (paidMinor === undefined) throw invalidResponse();
+      return {
+        outcome: "POSTED",
+        kind: "PAYMENT_ENTRY",
+        erpDocumentId: document.name,
+        paidMinor,
+      };
+    }
+    if (document.docstatus === 2) {
+      return { outcome: "REJECTED", kind: "PAYMENT_ENTRY" };
+    }
+    return this.unknown("PAYMENT_ENTRY");
+  }
+
+  private async submitAndConfirmInvoice(
+    input: ErpSalesInvoiceInput,
+    documentId: string,
+    payloadHash: string,
+  ): Promise<ErpBillingReceipt> {
+    return await this.submitAndConfirm(
+      "SALES_INVOICE",
+      "Sales Invoice",
+      documentId,
+      async () => this.findInvoice(input),
+      (document) => this.finishInvoice(input, document, payloadHash),
+    );
+  }
+
+  private async submitAndConfirmPayment(
+    input: ErpPaymentEntryInput,
+    documentId: string,
+    payloadHash: string,
+  ): Promise<ErpBillingReceipt> {
+    return await this.submitAndConfirm(
+      "PAYMENT_ENTRY",
+      "Payment Entry",
+      documentId,
+      async () => this.findPayment(input),
+      (document) => this.finishPayment(input, document, payloadHash),
+    );
+  }
+
+  private async submitAndConfirm<T extends { docstatus: 0 | 1 | 2 }>(
+    kind: ErpBillingDocumentKind,
+    doctype: "Sales Invoice" | "Payment Entry",
+    documentId: string,
+    find: () => Promise<QueryResult<T>>,
+    finish: (document: T) => Promise<ErpBillingReceipt>,
+  ): Promise<ErpBillingReceipt> {
+    const submitPath = `/api/v2/document/${encodeURIComponent(doctype)}/${encodeURIComponent(documentId)}/method/submit`;
+    const submitted = await this.request(submitPath, {
+      method: "POST",
+      body: "{}",
+    });
+    if (!submitted) return this.unknown(kind);
+    if (!submitted.ok) {
+      const reconciled = await find();
+      if (reconciled.state === "UNKNOWN") return this.unknown(kind);
+      if (reconciled.state === "FOUND" && reconciled.document.docstatus === 1) {
+        return await finish(reconciled.document);
+      }
+      const rejectionCode = rejectionFrom(submitted.body);
+      if (rejectionCode) {
+        return { outcome: "REJECTED", kind, rejectionCode };
+      }
+      if (submitted.status >= 500) return this.unknown(kind);
+      if (submitted.status === 401 || submitted.status === 403) {
+        throw new ErpNextBillingWriteError(
+          "ERPNEXT_BILLING_WRITE_UNAUTHORIZED",
+          false,
+        );
+      }
+      throw invalidResponse();
+    }
+    const confirmed = await find();
+    if (confirmed.state !== "FOUND") return this.unknown(kind);
+    return await finish(confirmed.document);
+  }
+
+  private async handleWriteFailure(
+    kind: ErpBillingDocumentKind,
+    created: HttpResult,
+    input: ErpBillingIdentity,
+    payloadHash: string,
+  ): Promise<ErpBillingReceipt> {
+    if (created.status >= 500) return this.unknown(kind);
+    const raced =
+      kind === "SALES_INVOICE"
+        ? await this.findInvoice(input)
+        : await this.findPayment(input);
+    if (raced.state === "UNKNOWN") return this.unknown(kind);
+    if (raced.state === "FOUND") {
+      return kind === "SALES_INVOICE"
+        ? await this.finishInvoice(
+            input as ErpSalesInvoiceInput,
+            raced.document as SalesInvoiceRecord,
+            payloadHash,
+          )
+        : await this.finishPayment(
+            input as ErpPaymentEntryInput,
+            raced.document as PaymentEntryRecord,
+            payloadHash,
+          );
+    }
+    const rejectionCode = rejectionFrom(created.body);
+    if (rejectionCode) return { outcome: "REJECTED", kind, rejectionCode };
+    if (created.status === 401 || created.status === 403) {
+      throw new ErpNextBillingWriteError(
+        "ERPNEXT_BILLING_WRITE_UNAUTHORIZED",
+        false,
+      );
+    }
+    throw invalidResponse();
+  }
+
+  private invoiceBody(input: ErpSalesInvoiceInput, payloadHash: string) {
+    const operationHash = erpNextBillingOperationHash({
+      ...input,
+      documentKind: "SALES_INVOICE",
+    });
+    return {
+      company: this.company,
+      customer: input.customerCode,
+      posting_date: input.businessDate,
+      due_date: input.businessDate,
+      currency: input.currency,
+      conversion_rate: 1,
+      debit_to: this.receivableAccount,
+      remarks: `[AI Clinic OS] operation_sha256=${operationHash} mapping=${MAPPING_VERSION}`,
+      ...customFields(operationHash, payloadHash, input),
+      items: [...input.lines]
+        .sort((left, right) =>
+          JSON.stringify(left).localeCompare(JSON.stringify(right)),
+        )
+        .map((line) => ({
+          item_code: line.erpItemCode,
+          qty: line.quantityDecimal,
+          rate: yuanJsonAmount(line.unitAmountMinor),
+          income_account: this.incomeAccount,
+        })),
+    };
+  }
+
+  private paymentBody(
+    input: ErpPaymentEntryInput,
+    invoice: SalesInvoiceRecord,
+    payloadHash: string,
+  ) {
+    const operationHash = erpNextBillingOperationHash({
+      ...input,
+      documentKind: "PAYMENT_ENTRY",
+    });
+    const outstandingMinor = erpAmountToMinorUnits(invoice.outstanding_amount);
+    const grandTotalMinor = erpAmountToMinorUnits(invoice.grand_total);
+    if (outstandingMinor === undefined || grandTotalMinor === undefined) {
+      throw invalidResponse();
+    }
+    const amount = yuanJsonAmount(input.amountMinor);
+    const outstanding = yuanJsonAmount(outstandingMinor);
+    const grandTotal = yuanJsonAmount(grandTotalMinor);
+    return {
+      company: this.company,
+      payment_type: "Receive",
+      party_type: "Customer",
+      party: input.customerCode,
+      posting_date: input.businessDate,
+      paid_from: this.receivableAccount,
+      paid_to: this.cashAccount,
+      paid_from_account_type: "Receivable",
+      paid_to_account_type: "Cash",
+      paid_from_account_currency: "CNY",
+      paid_to_account_currency: "CNY",
+      paid_amount: amount,
+      received_amount: amount,
+      source_exchange_rate: 1,
+      target_exchange_rate: 1,
+      mode_of_payment: input.modeOfPayment,
+      reference_no: operationHash.slice(0, 16),
+      reference_date: input.businessDate,
+      remarks: `[AI Clinic OS] operation_sha256=${operationHash} mapping=${MAPPING_VERSION}`,
+      ...customFields(operationHash, payloadHash, input),
+      references: [
+        {
+          reference_doctype: "Sales Invoice",
+          reference_name: invoice.name,
+          total_amount: grandTotal,
+          outstanding_amount: outstanding,
+          allocated_amount: amount,
+        },
+      ],
+    };
+  }
+
+  private async findInvoice(
+    input: ErpBillingIdentity,
+  ): Promise<QueryResult<SalesInvoiceRecord>> {
+    return await this.findDocument(
+      "SALES_INVOICE",
+      SALES_INVOICE_PATH,
+      [
+        "name",
+        "docstatus",
+        "customer",
+        "currency",
+        "grand_total",
+        "outstanding_amount",
+        "custom_ai_clinic_operation_hash",
+        "custom_ai_clinic_payload_hash",
+        "custom_ai_clinic_tenant_id",
+        "custom_ai_clinic_clinic_id",
+        "custom_ai_clinic_mapping_version",
+      ],
+      input,
+      invoiceRecordSchema,
+    );
+  }
+
+  private async findPayment(
+    input: ErpBillingIdentity,
+  ): Promise<QueryResult<PaymentEntryRecord>> {
+    return await this.findDocument(
+      "PAYMENT_ENTRY",
+      PAYMENT_ENTRY_PATH,
+      [
+        "name",
+        "docstatus",
+        "party",
+        "paid_amount",
+        "custom_ai_clinic_operation_hash",
+        "custom_ai_clinic_payload_hash",
+        "custom_ai_clinic_tenant_id",
+        "custom_ai_clinic_clinic_id",
+        "custom_ai_clinic_mapping_version",
+      ],
+      input,
+      paymentRecordSchema,
+    );
+  }
+
+  private async findDocument<T>(
+    kind: ErpBillingDocumentKind,
+    path: string,
+    fields: string[],
+    input: ErpBillingIdentity,
+    schema: z.ZodType<T>,
+  ): Promise<QueryResult<T>> {
+    const operationHash = erpNextBillingOperationHash({
+      ...input,
+      documentKind: kind,
+    });
+    const doctype =
+      kind === "SALES_INVOICE" ? "Sales Invoice" : "Payment Entry";
+    const params = new URLSearchParams({
+      fields: JSON.stringify(fields),
+      filters: JSON.stringify([
+        [doctype, "custom_ai_clinic_operation_hash", "=", operationHash],
+        [doctype, "custom_ai_clinic_tenant_id", "=", input.scope.tenantId],
+        [doctype, "custom_ai_clinic_clinic_id", "=", input.scope.clinicId],
+      ]),
+      limit_page_length: "2",
+    });
+    const response = await this.request(`${path}?${params}`, { method: "GET" });
+    if (!response) return { state: "UNKNOWN" };
+    if (!response.ok) {
+      if (response.status >= 500) return { state: "UNKNOWN" };
+      if (response.status === 401 || response.status === 403) {
+        throw new ErpNextBillingWriteError(
+          "ERPNEXT_BILLING_WRITE_UNAUTHORIZED",
+          false,
+        );
+      }
+      throw invalidResponse();
+    }
+    const list = listResponseSchema.safeParse(response.body);
+    if (!list.success) throw invalidResponse();
+    if (list.data.data.length === 0) return { state: "MISSING" };
+    if (list.data.data.length !== 1) throw invalidResponse();
+    const document = schema.safeParse(list.data.data[0]);
+    if (!document.success) throw invalidResponse();
+    const record = document.data as {
+      custom_ai_clinic_operation_hash: string;
+      custom_ai_clinic_tenant_id: string;
+      custom_ai_clinic_clinic_id: string;
+    };
+    if (
+      record.custom_ai_clinic_operation_hash !== operationHash ||
+      record.custom_ai_clinic_tenant_id !== input.scope.tenantId ||
+      record.custom_ai_clinic_clinic_id !== input.scope.clinicId
+    ) {
+      throw invalidResponse();
+    }
+    return { state: "FOUND", document: document.data };
+  }
+
+  private async request(
+    path: string,
+    init: Pick<RequestInit, "method" | "body"> = {},
+  ): Promise<HttpResult | undefined> {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), this.timeoutMs);
+    timer.unref();
+    try {
+      const response = await this.fetchImpl(new URL(path, this.baseUrl), {
+        ...init,
+        signal: controller.signal,
+        headers: {
+          Accept: "application/json",
+          Authorization: this.authorization,
+          Host: this.siteHost,
+          ...(init.body ? { "Content-Type": "application/json" } : {}),
+        },
+      });
+      const text = await response.text();
+      let body: unknown;
+      if (text) {
+        try {
+          body = JSON.parse(text);
+        } catch {
+          if (response.ok) throw invalidResponse();
+        }
+      }
+      return {
+        status: response.status,
+        ok: response.ok,
+        ...(body ? { body } : {}),
+      };
+    } catch (error) {
+      if (error instanceof ErpNextBillingWriteError) throw error;
+      return undefined;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+}

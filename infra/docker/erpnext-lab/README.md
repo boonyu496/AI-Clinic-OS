@@ -40,4 +40,16 @@ corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/live/a
 
 唯一字段 `custom_ai_clinic_operation_hash` 防止同一 tenant/clinic/source event/idempotency identity 生成两张库存事务；`custom_ai_clinic_payload_hash` 用于拒绝同键异载荷。fixture 使用固定合成 Item/Batch，live 测试只创建带随机 operation identity 的可审计 Stock Entry，不删除或改写既有经营记录。此 fixture 不是生产迁移；真实环境必须由受控 ERPNext 自定义应用/fixture 交付并重新做权限与并发验收。
 
+## ACI-0147 合成收费与收款 fixture
+
+ACI-0147 在同一锁定版本容器内增加合成 Customer、非库存服务 Item、Item Price，以及 `Sales Invoice` / `Payment Entry` 唯一操作哈希字段和仅具 `Sales User` + `Accounts User` 角色的合成 API 身份。脚本可重放；API secret 由容器内未跟踪的实验室管理员口令派生，既不写入仓库也不打印。
+
+```powershell
+docker cp infra/docker/erpnext-lab/bootstrap-aci0147-lab.py ai-clinic-os-erpnext-lab-erpnext-1:/tmp/bootstrap-aci0147-lab.py
+docker exec ai-clinic-os-erpnext-lab-erpnext-1 bench --site lab.localhost execute "exec(open('/tmp/bootstrap-aci0147-lab.py').read(), globals())"
+corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/live/aci0147-erpnext-billing.live.test.ts
+```
+
+唯一字段防止同一 identity 生成两张发票或两张收款单；payload hash 拒绝同键异载荷。live 测试只创建带随机 operation identity 的可审计财务单据，不删除既有经营记录，不处理真实患者。此 fixture 不是生产迁移。
+
 回滚：`docker compose --env-file .env.erpnext-lab -f infra/docker/compose.erpnext-lab.yml down`。
