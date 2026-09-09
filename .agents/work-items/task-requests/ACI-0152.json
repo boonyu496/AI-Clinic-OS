@@ -1,0 +1,93 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "c1520001-62bf-4a64-9c6f-015200000001",
+  "work_item_id": "ACI-0152",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration-platform",
+  "correlation_id": "c1520002-62bf-4a64-9c6f-015200000002",
+  "causation_id": "c1520003-62bf-4a64-9c6f-015200000003",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/approvals/ACI-0152-owner-execution-authorization.json",
+        "integrity_sha256": "8dab6502a7816fca4c6cbedd7368f9031685b38fdfe7491233d182af459a6e7b",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者明确要求解决 Fastify 核心依赖的 2 个中危漏洞。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0152015201520152015201520152015201520152015201520152015201520152"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "uri": "repo://services/integration/package.json",
+      "integrity_sha256": "a2e79834b6d5d6f6786bb5974551f82d1de048f94ae41481875997e12088fe30",
+      "classification": "NO_PATIENT_DATA",
+      "note": "升级后直接依赖 fastify@5.12.3；起始值为 5.11.3。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "NOT_REQUIRED",
+    "safe_default": "STOP_NO_MERGE",
+    "gates": []
+  },
+  "objective": "在 delivery/dlv00-clean-baseline@8ad2f95 的干净隔离工作树内，将 Integration 直接依赖 fastify 从 5.11.3 最小升级到已修复的 5.12.x 补丁版（不低于 5.12.1），关闭两个已披露中危公告，并用生产依赖审计与 Integration 回归证明。",
+  "non_goals": [
+    "不升级到 Fastify 6 或夹带无关依赖大版本升级",
+    "不处理 ACI-0151 合入（fast-uri 锁文件补丁仍是独立候选）",
+    "不修改业务路由、API、数据库迁移、临床安全或权限契约，除非 numeric trustProxy 破坏性变更强制最小调整",
+    "不 merge、push、deploy 或声称生产就绪"
+  ],
+  "allowed_paths": [
+    "services/integration/package.json",
+    "pnpm-lock.yaml",
+    ".agents/work-items/ACI-0152.json",
+    ".agents/work-items/task-requests/ACI-0152.json",
+    ".agents/work-items/approvals/ACI-0152-owner-execution-authorization.json",
+    ".agents/work-items/agent-outputs/ACI-0152.json",
+    ".agents/work-items/evidence/ACI-0152-self-validation.md",
+    ".agents/work-items/handoffs/ACI-0152.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md"
+  ],
+  "forbidden_actions": [
+    "禁止为了使审计通过而降低 audit-level、跳过审计或删除测试",
+    "禁止添加无必要的 pnpm override 或升级到 Fastify 6",
+    "禁止实施者自我签发独立 ValidationReport 或最终验收",
+    "禁止触碰共享脏工作树中的业务文件"
+  ],
+  "inputs": [
+    {
+      "kind": "contract",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "f3282a1ff1cd1a5129ea526fc23da1b7e11b137bdeab4d5d9104b12e2a420e02",
+      "classification": "NO_PATIENT_DATA",
+      "note": "依赖、安全、测试、变更纪律与如实交付边界。"
+    }
+  ],
+  "expected_outputs": [
+    "Integration package.json 将 fastify 钉到 >=5.12.1 的 5.12.x 补丁版",
+    "pnpm-lock.yaml 解析到该版本",
+    "生产依赖审计不再报告 GHSA-w2qp-rph6-63g4 与 GHSA-3m5p-2c4r-xxw2",
+    "Integration 测试、类型检查与构建回归证据",
+    "待非 cursor@host 主体独立复核的本地 exact candidate"
+  ],
+  "acceptance_criteria": [
+    "fastify 解析不低于 5.12.1",
+    "pnpm audit --prod 不再报告 GHSA-w2qp-rph6-63g4 与 GHSA-3m5p-2c4r-xxw2",
+    "仓库未使用 numeric trustProxy，或已做最小兼容调整",
+    "Integration 测试、类型检查和构建通过",
+    "候选保持 AWAITING_VALIDATION，未 merge、push 或 deploy"
+  ],
+  "fallback": "若 5.12.x 补丁无法安装或 Integration 回归失败，停止写入并保留 5.11.3；不得通过降低 audit-level 或删测掩盖问题。",
+  "integrity_sha256": "a0152e01c0de0000000000000000000000000000000000000000000000000002"
+}

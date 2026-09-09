@@ -1,0 +1,120 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "c1520011-62bf-4a64-9c6f-015200000011",
+  "work_item_id": "ACI-0152",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "integration-platform",
+  "consumer": ["orchestrator", "verification-release", "security-review"],
+  "correlation_id": "c1520002-62bf-4a64-9c6f-015200000002",
+  "causation_id": "c1520001-62bf-4a64-9c6f-015200000001",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/approvals/ACI-0152-owner-execution-authorization.json",
+        "integrity_sha256": "8dab6502a7816fca4c6cbedd7368f9031685b38fdfe7491233d182af459a6e7b",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者明确要求解决 Fastify 核心依赖的 2 个中危漏洞。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0152015201520152015201520152015201520152015201520152015201520152"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0152-self-validation.md",
+      "integrity_sha256": "b5e96790914778fcf6728cd55838083fd0e8318bc583f26823bc91eb81227bc7",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者自证：Fastify 解析、生产依赖审计、Integration 测试、类型检查与构建；不是独立复核。"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0152-owner-execution-authorization.json",
+      "integrity_sha256": "8dab6502a7816fca4c6cbedd7368f9031685b38fdfe7491233d182af459a6e7b",
+      "classification": "NO_PATIENT_DATA",
+      "note": "本次 Fastify 5.12.x 安全升级的项目所有者执行授权。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "NOT_REQUIRED",
+    "safe_default": "STOP_NO_MERGE",
+    "gates": []
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "已在干净隔离候选中将 Integration 直接依赖 fastify 从 5.11.3 升级到 5.12.3。生产依赖 moderate 审计不再报告 GHSA-w2qp-rph6-63g4 与 GHSA-3m5p-2c4r-xxw2。锁文件仅含 Fastify 树传递更新（fast-uri 3.1.7/4.1.4、fastq 1.20.3、find-my-way 9.9.0）。Integration 测试、类型检查和构建通过。候选未 merge、push 或 deploy。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/package.json",
+      "integrity_sha256": "a2e79834b6d5d6f6786bb5974551f82d1de048f94ae41481875997e12088fe30",
+      "classification": "NO_PATIENT_DATA",
+      "note": "fastify 钉版本 5.11.3→5.12.3。"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://pnpm-lock.yaml",
+      "integrity_sha256": "6ecb75518c62380752ee03c1b4e23f97e205ca4b3a4c780f798c3df590baef81",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Fastify 5.12.3 及其必要传递依赖解析。"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0152-self-validation.md",
+      "integrity_sha256": "b5e96790914778fcf6728cd55838083fd0e8318bc583f26823bc91eb81227bc7",
+      "classification": "NO_PATIENT_DATA",
+      "note": "可复验命令、结果、证据等级与残留风险。"
+    }
+  ],
+  "contracts_produced": ["DependencyResolution@fastify-5.12.3-security-patch"],
+  "risk_and_fallback": "若独立复核发现兼容回归，保持交付分支不动并拒绝合入候选；不得通过降低 audit-level、删测或强制 override 掩盖问题。",
+  "handoff": {
+    "next_agents": ["verification-release", "security-review"],
+    "acceptance_conditions": [
+      "由非 cursor@host 主体对最终 exact candidate 重跑 pnpm why fastify、生产依赖 moderate 审计和 Integration 回归",
+      "确认最终 diff 仅含 Fastify 钉版本、其必要传递依赖和 ACI-0152 治理证据",
+      "独立 ValidationReport 通过后仍由项目所有者另行决定接受与本地合入"
+    ],
+    "blocked_by": [
+      "独立复核尚未执行",
+      "项目所有者尚未对最终 exact candidate 作接受/合入决定"
+    ]
+  },
+  "approval_status": {
+    "state": "NOT_REQUIRED",
+    "safe_default_active": false,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "1521521521521521521521521521521521521521521521521521521521521521",
+      "classification": "NO_PATIENT_DATA",
+      "note": "cursor@host 实施 ACI-0152。"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/other-ai-independent-review",
+      "integrity_sha256": "2522522522522522522522522522522522522522522522522522522522522522",
+      "classification": "NO_PATIENT_DATA",
+      "note": "待非 cursor@host 独立主体复核；实施者不得验收。"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/not-required",
+      "integrity_sha256": "3523523523523523523523523523523523523523523523523523523523523523",
+      "classification": "NO_PATIENT_DATA",
+      "note": "MODERATE 工单无需额外实施审批；候选接受与合入仍需所有者另行决定。"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "a0152e01c0de0000000000000000000000000000000000000000000000000003"
+}
