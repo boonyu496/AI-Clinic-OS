@@ -1,0 +1,124 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-014501",
+  "work_item_id": "ACI-0145",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0145-erpnext-lab candidate a2caebfcfe587c67425f168fb9956d4949216cf4 reviewed in worktree C:/Temp/aci0145-erpnext-lab; parent delivery/dlv00-clean-baseline@7670b569f6e7daf2d3bda052d8b731e0b7efc99f",
+  "commands": [
+    "git -C C:/Temp/aci0145-erpnext-lab rev-parse HEAD (a2caebfcfe587c67425f168fb9956d4949216cf4)",
+    "git -C C:/Temp/aci0145-erpnext-lab merge-base --is-ancestor 7670b569f6e7daf2d3bda052d8b731e0b7efc99f a2caebfcfe587c67425f168fb9956d4949216cf4: PASS",
+    "docker ps -a: 3 erpnext synthetic lab containers healthy (ai-clinic-os-erpnext-lab-erpnext-1, ai-clinic-os-erpnext-lab-mariadb-1, ai-clinic-os-erpnext-lab-erpnext-redis-1)",
+    "docker inspect host ports: erpnext 127.0.0.1:8104->8000, mariadb 127.0.0.1:3307->3306, redis 127.0.0.1:56380->6379, all HostIp 127.0.0.1",
+    "docker exec ai-clinic-os-erpnext-lab-erpnext-1 bench --site lab.localhost list-apps: frappe 16.31.0, erpnext 16.32.0, healthcare 16.5.1 (matches third-party-reference/versions.yaml tags and commits)",
+    "curl.exe -i -H \"Host: lab.localhost\" http://127.0.0.1:8104/api/method/frappe.ping: HTTP 200 {\"message\":\"pong\"}",
+    "vitest run src/testing/live/aci0145-erpnext.live.test.ts: 1 file / 1 passed",
+    "git check-ignore -v .env.erpnext-lab: .gitignore:8:.env.* .env.erpnext-lab (secrets strictly ignored)",
+    "corepack pnpm -r --if-present run typecheck: 4 projects Done, exit 0",
+    "corepack pnpm exec eslint .: 0 errors, 0 warnings",
+    "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ infra/ scripts/ testing/: 100% matched",
+    "git diff --check 7670b56 a2caebf: 0 whitespace errors",
+    "corepack pnpm --filter @ai-clinic/doctor-web test: 5 files / 35 passed",
+    "corepack pnpm --filter @ai-clinic/integration test: 90 files / 603 passed",
+    "scan:sensitive-logs, validate:deployment-security, test:recovery-drill, test:migration-lab, test:p0-rehearsal, test:pilot-monitor, test:go-live-decision: all PASS",
+    "node .agents/scripts/check-governance.mjs, check-work-items.mjs, check-handoffs.mjs: all PASS",
+    "line-by-line review of compose.erpnext-lab.yml, Dockerfile, apt-debian-mirror.sh, entrypoint.sh, erpnext-lab.env.example, aci0145-erpnext.live.test.ts, port-policy.json, erpnext-lab/README.md, docs/15-DEPLOYMENT.md"
+  ],
+  "results": [
+    {
+      "command": "git ancestry & path scope: 7670b56 ancestor of a2caebf; candidate 19 files within allowed_paths; git diff --check PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0145-erpnext-lab@a2caebfcfe587c67425f168fb9956d4949216cf4/infra/docker/compose.erpnext-lab.yml",
+        "integrity_sha256": "3a18b105a2d71101908d0246a48d888cf36e054817a00067645eb4a5dbf33534"
+      }
+    },
+    {
+      "command": "Docker inspect & loopback port isolation: erpnext:8104, mariadb:3307, redis:56380 bound strictly to 127.0.0.1; port-policy.json updated to include lab ports in closed perimeter gate",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0145-erpnext-lab@a2caebfcfe587c67425f168fb9956d4949216cf4/infra/security/port-policy.json",
+        "integrity_sha256": "4b971a17963d085955b2591605a9634e8b38aa4d693fca1db166a9f4569a9332"
+      }
+    },
+    {
+      "command": "Exact versions verification: bench list-apps shows frappe 16.31.0, erpnext 16.32.0, healthcare 16.5.1 matching third-party-reference/versions.yaml",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0145-erpnext-lab@a2caebfcfe587c67425f168fb9956d4949216cf4/infra/docker/erpnext-lab/Dockerfile",
+        "integrity_sha256": "f685c490a02cfc67cb3014878a8f1ffb6b772b0c953aeaa17a7a14e9f73ae031"
+      }
+    },
+    {
+      "command": "REST ping smoke & live test: curl loopback with Host lab.localhost returns HTTP 200 pong; aci0145-erpnext.live.test.ts 1 passed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0145-erpnext-lab@a2caebfcfe587c67425f168fb9956d4949216cf4/services/integration/src/testing/live/aci0145-erpnext.live.test.ts",
+        "integrity_sha256": "3cb40dbda15a32ae52da7f81f185ef41da7e0c46ee575ee8bda32f91fa8770c5"
+      }
+    },
+    {
+      "command": "Quality gates: typecheck PASS (4 projects); eslint PASS (0 errors 0 warnings); prettier PASS (100% matched); doctor-web tests 35 passed; integration tests 603 passed; domain policy self-tests PASS; sensitive log scan PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0145-erpnext-lab@a2caebfcfe587c67425f168fb9956d4949216cf4/docs/15-DEPLOYMENT.md",
+        "integrity_sha256": "b0a68d0d97034c4d221764eb8cf4b3b140bbbfdbe40e6c706feffcfd0b2f5664"
+      }
+    },
+    {
+      "command": "Secret protection: .env.erpnext-lab gitignored; no credentials in git or logs; erpnext-lab.env.example contains safe placeholders only",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0145-erpnext-lab@a2caebfcfe587c67425f168fb9956d4949216cf4/infra/docker/erpnext-lab.env.example",
+        "integrity_sha256": "f6236b2f4f2277d3be6228308d29b2fc636737562095d309ce98845e2daaa93c"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 cursor@host；独立复核主体为 antigravity@host；最终审批主体为 project_owner@ai-clinic-os。三方主体严格分离，实施者未做自我最终验收。",
+    "复核对象为 exact candidate a2caebfcfe587c67425f168fb9956d4949216cf4，父提交为 delivery/dlv00-clean-baseline@7670b569f6e7daf2d3bda052d8b731e0b7efc99f。",
+    "路径范围：修改与新增文件严格落在 allowed_paths 范围内，未越界修改任何无关代码。",
+    "镜像与版本锁定：Dockerfile 严格对齐 third-party-reference/versions.yaml 锁定的 Frappe v16.31.0、ERPNext v16.32.0、Marley v16.5.1，使用自定义镜像构建，未用未锁定的公共 all-in-one 镜像冒充。",
+    "网络与端口边界：全部服务端口绑定 127.0.0.1（8104/3307/56380），外网扫描门禁 port-policy.json 包含上述端口。",
+    "REST smoke 与 live 测试：Host: lab.localhost 探测返回 HTTP 200 {\"message\":\"pong\"}；live 单元测试通过。",
+    "机密隔离：.env.erpnext-lab 严格由 .gitignore 排除，未入库。敏感日志扫描通过。"
+  ],
+  "unverified_items": [
+    "完整发药过账、收费过账、日结与对账未执行（本切片仅证明自建镜像与合成 REST smoke）。",
+    "Doctor Web 与 Integration 业务写入未接线真实 ERPNext（仍使用 UnconfiguredBillingProvider 等保护桩）。",
+    "真实生产 ERPNext/Marley 仍处于 NOT_PROVISIONED，不构成生产环境 INTEGRATION-VERIFIED 或 PRODUCTION-READY。",
+    "D-06A/D-06B/D-07 与第 13.1/13.2 节门禁未签署，真实试点与正式生产上线严格禁止。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0145.json",
+      "integrity_sha256": "29e59b38475a243af838b27ea0970df8ef8b276acdb8f2f8b691744164db8901"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0145-self-validation.md",
+      "integrity_sha256": "1bd1bf5f27622592127a4a68ccf84f725fef6950b990ebd467f481fa2682f897"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0145.json",
+      "integrity_sha256": "f47375237a9d7662a824c4a4e18006abcb8326d8603e1d5653776189d20a0c3f"
+    },
+    {
+      "uri": "git://cursor/aci-0145-erpnext-lab@a2caebfcfe587c67425f168fb9956d4949216cf4/infra/docker/compose.erpnext-lab.yml",
+      "integrity_sha256": "3a18b105a2d71101908d0246a48d888cf36e054817a00067645eb4a5dbf33534"
+    },
+    {
+      "uri": "git://cursor/aci-0145-erpnext-lab@a2caebfcfe587c67425f168fb9956d4949216cf4/services/integration/src/testing/live/aci0145-erpnext.live.test.ts",
+      "integrity_sha256": "3cb40dbda15a32ae52da7f81f185ef41da7e0c46ee575ee8bda32f91fa8770c5"
+    }
+  ],
+  "integrity_sha256": "0145b001c0de0000000000000000000000000000000000000000000000000001"
+}

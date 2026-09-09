@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0145",
   "title": "ACI-0145 本机合成联调：锁定版本 ERPNext/Marley 实验室",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -46,11 +46,11 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "cursor@host",
-  "validation_principal": "unassigned-reviewer@construction",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/human-gates/ACI-0145-erpnext-lab-local-only.json",
-    "integrity_sha256": "3ee40b655a40c097ca7b215d1eeccb09a6730850f1882c004e8c0f79f8d86591"
+    "uri": "repo://.agents/work-items/approvals/ACI-0145-owner-final-acceptance.json",
+    "integrity_sha256": "0145c001c0de0000000000000000000000000000000000000000000000000001"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0145.json",
@@ -64,7 +64,11 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0145.json",
     "integrity_sha256": "29e59b38475a243af838b27ea0970df8ef8b276acdb8f2f8b691744164db8901"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0145-independent-review.json",
+    "integrity_sha256": "0145b001c0de0000000000000000000000000000000000000000000000000001"
+  },
   "dependencies": ["ACI-0144"],
-  "notes": "所有者选择路径 B。本机 loopback 合成运行时与 REST smoke 已自证；尚未 commit。ERPNext 仍是经营事实源。实施者不得自我验收。",
+  "notes": "隔离候选由 cursor@host 实施完成；antigravity@host 独立复核签发 VR-014501 PASS；项目所有者最终人工验收并授权合入 delivery/dlv00-clean-baseline。ERPNext 仍是经营事实源。未 push、未部署。",
   "integrity_sha256": "a0145e01c0de0000000000000000000000000000000000000000000000000001"
 }

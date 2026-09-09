@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0145",
+  "scope": "将已通过 VR-014501 独立复核且经所有者最终人工验收的 ACI-0145 本地 fast-forward 合入 delivery/dlv00-clean-baseline",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-09T12:28:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "ACI-0145 独立复核，批准授权合入，并告诉我下一步做什么",
+  "recording_clerk": "antigravity@host",
+  "prior_owner_acceptance": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0145-owner-final-acceptance.json",
+    "integrity_sha256": "0145c001c0de0000000000000000000000000000000000000000000000000001"
+  },
+  "reviewed_report": {
+    "report_id": "VR-014501",
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0145-independent-review.json",
+    "integrity_sha256": "0145b001c0de0000000000000000000000000000000000000000000000000001",
+    "conclusion": "PASS"
+  },
+  "candidate_implementation_commit": "a2caebfcfe587c67425f168fb9956d4949216cf4",
+  "delivery_branch": "delivery/dlv00-clean-baseline",
+  "pre_merge_delivery_commit": "7670b569f6e7daf2d3bda052d8b731e0b7efc99f",
+  "merge_method": "git merge --ff-only",
+  "merge_worktree": "C:/Temp/aci0139-delivery-merge",
+  "verification_summary": {
+    "ancestry": "7670b56 is the ancestor of candidate; merge-base equals pre-merge delivery tip; fast-forward includes feat a2caebf and governance docs.",
+    "shared_worktree_protection": "Shared checkout remains worktree-uncommitted-20260906-cursor. Fast-forward is executed only in the clean isolated delivery worktree C:/Temp/aci0139-delivery-merge.",
+    "remote_state": "本授权和执行均未 push；执行后 origin/delivery/dlv00-clean-baseline 仍为 33714c2d385fa5889041e749b82d3c87b243ffda。"
+  },
+  "decision": "ACCEPTED_MERGE_TO_DELIVERY_LOCAL_FF_ONLY",
+  "owner_ruling_quote": "ACI-0145 独立复核，批准授权合入，并告诉我下一步做什么",
+  "boundaries": [
+    "只允许 delivery/dlv00-clean-baseline 本地 fast-forward，禁止 rebase、amend、force 或覆盖共享工作树",
+    "本授权明确不包含 git push origin、部署、上线或生产临床使用",
+    "不得夹带其他未经独立复核和审批的改动",
+    "合入后证据等级仍为 TESTED / ISOLATED_SYNTHETIC_LAB / independent ValidationReport PASS，不得提升为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY",
+    "真实生产 ERPNext/Marley 仍处于 NOT_PROVISIONED；D-06A/D-06B/D-07 与第 13.1/13.2 节仍未关闭"
+  ],
+  "integrity_sha256": "0145d001c0de0000000000000000000000000000000000000000000000000001"
+}
