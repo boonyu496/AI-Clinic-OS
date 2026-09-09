@@ -1018,3 +1018,18 @@
 - 阻塞或剩余风险：production Billing Provider 与 server 未装配；真实凭据与 clinic/company/customer 映射、退款/日结 adapter、并发竞态、网络故障注入、真实 ERP migration 与独立复核均未完成。
 - 下一步明确动作：由非 `cursor@host` 的 verification-release 主体复核候选 exact tip `f99c28fcfc503de7f98424a2464aa65150829467`，通过后再由项目所有者决定是否接受/本地合入；未经明确授权禁止 merge、push、deploy。
 - 建议技能：`karpathy-guidelines`、`code-reviewer`。
+
+---
+
+## 2026-09-09 16:45:00 +08:00｜cursor@host｜ACI-0148 本机合成 ERPNext 退款/作废过账候选待独立复核
+
+- 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单指定 `antigravity@host`。
+- 状态：`AWAITING_VALIDATION / TESTED / SYNTHETIC ERPNext LAB`；实现提交 `50859b88947f655ec750e0fec8813b4950b381a7`。未 merge、未 push、未 deploy，不是 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 任务目标：复用 ACI-0130 既有退款/作废语义，扩展 ERPNext REST billing writer，并在本机 loopback 合成实验室证明 Pay Payment Entry 退款、超退拒绝、未收款发票作废和只读对账。
+- 完成结果：扩展 `ErpNextRestBillingWriter` 增加 `postRefund` / `queryRefund` / `voidInvoice`；退款映射 submitted Pay Payment Entry（kind `PAYMENT_REFUND`），作废在净已收为零时 cancel 原发票；只有确认 `docstatus=1`（退款）或 `docstatus=2`（作废）后报告 `POSTED`；timeout 返回 `UNKNOWN`；同键异载荷、超退和仍有净收款时作废拒绝。
+- 变更文件：`services/integration/src/{adapters/erpnext,ports,testing/live}/**`、`infra/docker/erpnext-lab/**`、ERPNext/Integration/Deployment 文档与 `.agents/work-items/**`。
+- 实际检查：目标 18 unit tests PASS；真实合成 ERPNext live 1 test PASS（发票 100.00、收款 40.00、退款 20.00 后欠款 80.00、重放单据数 1、净已收清零后作废）；全仓 test（Integration 633 + Doctor Web 35）、typecheck、build、lint、敏感日志与治理三检 PASS。
+- 数据归属/权限/审计/临床安全影响：ERPNext 仍是收费/收款/退款/作废唯一事实源；未处理患者数据；既有 billing route 授权、审计与 ACI-0129/0130 领域规则未绕过；未改处方签署、发药核验、FEFO 或 Safety Engine。
+- 阻塞或剩余风险：production Billing Provider 与 server 未装配；真实凭据与 clinic/company/customer 映射、日结 adapter、并发竞态、网络故障注入、真实 ERP migration 与独立复核均未完成。
+- 下一步明确动作：由非 `cursor@host` 的 verification-release 主体复核候选 exact tip `50859b88947f655ec750e0fec8813b4950b381a7`，通过后再由项目所有者决定是否接受/本地合入；未经明确授权禁止 merge、push、deploy。
+- 建议技能：`karpathy-guidelines`、`code-reviewer`。
