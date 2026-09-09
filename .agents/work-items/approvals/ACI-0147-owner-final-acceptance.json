@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0147",
+  "scope": "ACI-0147 本机合成联调（ERPNext 门诊收费/收款/发票过账）independent review VR-014701 PASS 后的项目所有者最终人工验收（candidate 142d723a9549eac4124e1706ee8f99e34c6c7ba7）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-09T15:51:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "ACI-0147独立复核，批准授权合入，并告诉我下一步做什么",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 是独立复核主体，本文件忠实记录项目所有者的明确书面验收决定；验收权属于 project_owner@ai-clinic-os。实施主体为 cursor@host，三方主体分离成立。",
+  "candidate_base_commit": "5fee1038c9e1bba6720dd397f539b795fd03e630",
+  "candidate_implementation_commit": "f99c28fcfc503de7f98424a2464aa65150829467",
+  "candidate_worktree": "C:/Temp/aci0147-erpnext-billing",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-014701",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0147-independent-review.json",
+      "integrity_sha256": "5f38459d9bc9039601c95a7ec11f1f686d9b509cb6864f40ffb63592634c861f",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 对 cursor@host 提交的 exact candidate 142d723 签发 VR-014701 PASS。实施 cursor@host、复核 antigravity@host、审批 project_owner@ai-clinic-os 三主体严格分离成立。",
+    "functional_evidence": "实现 ErpNextRestBillingWriter，Sales Invoice 与 Payment Entry REST 过账；确认 docstatus=1 提交后才返回 POSTED；超时返回 UNKNOWN 支持幂等对账；同键异载荷抛出 IDEMPOTENCY_CONFLICT，超收抛出 OVERPAY_FORBIDDEN；合成 ERPNext live 测试通过；质量与安全门禁全绿。",
+    "evidence_level": "仅接受 TESTED / ISOLATED_SYNTHETIC_LAB / independent ValidationReport PASS；不提升为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。",
+    "repository_state": "本指令同时授权将候选 142d723 经治理闭环后本地 ff-only 合入 delivery/dlv00-clean-baseline，不授权 push origin、部署、真实 ERP 连接或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "ACI-0147独立复核，批准授权合入，并告诉我下一步做什么",
+  "boundaries": [
+    "合入源仅限干净 142d723 及后续治理提交，严格保持 allowed_paths 范围",
+    "仅限本机 loopback 与合成经营数据实验室，严禁连接或部署生产环境",
+    "production server 保持未装配，没有真实凭据与真实 clinic/company/customer 映射",
+    "未改处方签署、发药核验、FEFO 或 Safety Engine 领域规则",
+    "真实生产 ERPNext/Marley 仍处于 NOT_PROVISIONED，不得声称真实平台 INTEGRATION-VERIFIED",
+    "本验收不构成 git push origin、部署、第 13.1 节试点或第 13.2 节正式上线授权"
+  ],
+  "integrity_sha256": "0147c001c0de0000000000000000000000000000000000000000000000000001"
+}

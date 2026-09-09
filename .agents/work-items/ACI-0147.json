@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0147",
   "title": "ACI-0147 本机合成 ERPNext 门诊收费收款发票 live 联调",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -55,8 +55,8 @@
   "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/human-gates/ACI-0147-erpnext-billing-live-local-only.json",
-    "integrity_sha256": "bb2addcbafdcc307c759290a1a864fc383e763c3b34274d5f15a5d6ab573d9f7"
+    "uri": "repo://.agents/work-items/approvals/ACI-0147-owner-final-acceptance.json",
+    "integrity_sha256": "12c79228f68c767aa752e681b971235b822b2e94590639d0317ea4272186d152"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0147.json",
@@ -70,7 +70,15 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0147.json",
     "integrity_sha256": "41c977712bc2f3f2ab8b39192dfcb2b2129a0229a23d49cda22b625a13bce6b3"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0147-independent-review.json",
+    "integrity_sha256": "5f38459d9bc9039601c95a7ec11f1f686d9b509cb6864f40ffb63592634c861f"
+  },
+  "delivery_merge_authorization_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0147-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "b700bf3d8e5cb7a70b77ac1edf855a283d1d550ccba4eb983644c5f6f96e7ce5"
+  },
   "dependencies": ["ACI-0129", "ACI-0145", "ACI-0146"],
-  "notes": "隔离候选由 cursor@host 实施完成，等待非 cursor@host 主体独立复核。ERPNext 仍是收费/收款唯一事实源。未 push、未部署。",
+  "notes": "隔离候选由 cursor@host 实施完成；antigravity@host 独立复核签发 VR-014701 PASS；项目所有者最终人工验收并授权合入 delivery/dlv00-clean-baseline。ERPNext 仍是收费/收款唯一事实源。未 push、未部署。",
   "integrity_sha256": "a0147e01c0de0000000000000000000000000000000000000000000000000003"
 }

@@ -1,4 +1,4 @@
-| ACI-0147 | AWAITING_VALIDATION | 本机合成 ERPNext 门诊收费/收款/发票 live 已由 `cursor@host` 实施并自证；等待非实施者独立复核。未合入、未 push/deploy。 |
+| ACI-0147 | ACCEPTED | VR-014701 PASS 后经项目所有者最终人工验收并授权合入；本机合成 ERPNext 门诊收费/收款/发票过账 live；已本地 ff-only 合入 delivery/dlv00-clean-baseline。未 push/deploy。 |
 | ACI-0146 | ACCEPTED | VR-014601 PASS 后经项目所有者最终人工验收并授权合入；本机合成 ERPNext 库存过账与对账 live；已本地 ff-only 合入 delivery/dlv00-clean-baseline。未 push/deploy。 |
 | ACI-0145 | ACCEPTED | VR-014501 PASS 后经项目所有者最终人工验收并授权合入；本机合成联调（锁定版本 ERPNext/Marley 实验室）；已本地 ff-only 合入 delivery/dlv00-clean-baseline。未 push/deploy。 |
 | ACI-0144 | ACCEPTED | VR-014401 PASS 后经项目所有者最终人工验收并授权合入；本机合成联调（loopback HTTPS 员工 OIDC + Medplum 实验室）；已本地 ff-only 合入 delivery/dlv00-clean-baseline。ERPNext/Marley 保持 NOT_PROVISIONED；未 push/deploy。 |
