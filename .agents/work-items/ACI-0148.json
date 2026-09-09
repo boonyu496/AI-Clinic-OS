@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0148",
   "title": "ACI-0148 本机合成 ERPNext 门诊退款与发票作废 live 联调",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -57,8 +57,8 @@
   "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/human-gates/ACI-0148-erpnext-refund-live-local-only.json",
-    "integrity_sha256": "babe8b6666f798f032f2dbd632929f2542ef7ec60ab63111514656d958a296a5"
+    "uri": "repo://.agents/work-items/approvals/ACI-0148-owner-final-acceptance.json",
+    "integrity_sha256": "a5d073f7d3d5778df400f1901ec73765b709dcdd9b2c00434ea7f6187dfa2442"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0148.json",
@@ -72,7 +72,15 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0148.json",
     "integrity_sha256": "800521dc37dc4412aa23d13b4729944344b4639231a57ec1931aa28868ab9a43"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0148-independent-review.json",
+    "integrity_sha256": "d57f563ad264ee3f9d17445b951d2c174515fa9de6068f5e3e39c816bc7d8d66"
+  },
+  "delivery_merge_authorization_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0148-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "ed37a76bf3e9e231735636ac4659c12cf44792b82c9bdf3a4cd2bde9a3d3e063"
+  },
   "dependencies": ["ACI-0130", "ACI-0147"],
-  "notes": "隔离候选由 cursor@host 实施完成；必须由非 cursor@host 主体独立复核 exact SHA。ERPNext 仍是收费/收款/退款/作废唯一事实源。未 push、未部署。",
-  "integrity_sha256": "a0148e01c0de0000000000000000000000000000000000000000000000000003"
+  "notes": "隔离候选由 cursor@host 实施完成；antigravity@host 独立复核签发 VR-014801 PASS；项目所有者最终人工验收并授权合入 delivery/dlv00-clean-baseline。ERPNext 仍是收费/收款/退款/作废唯一事实源。未 push、未部署。",
+  "integrity_sha256": "a0148e01c0de0000000000000000000000000000000000000000000000000004"
 }

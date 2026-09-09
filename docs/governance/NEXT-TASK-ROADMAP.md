@@ -13,7 +13,7 @@
 3. `ACI-0145` 本机 ERPNext/Marley 合成实验室已 ACCEPTED。
 4. `ACI-0146` 本机合成 ERPNext 库存过账与对账已独立复核 PASS（VR-014601），经所有者最终人工验收并授权本地合入 delivery/dlv00-clean-baseline。
 5. `ACI-0147` 本机合成 ERPNext 门诊收费/收款/发票过账已独立复核 PASS（VR-014701），经所有者最终人工验收并授权本地合入 delivery/dlv00-clean-baseline。
-6. `ACI-0148` 本机合成 ERPNext 退款/作废 live 联调已由 `cursor@host` 实施完成，状态 `AWAITING_VALIDATION`，待非 `cursor@host` 独立复核。
+6. `ACI-0148` 本机合成 ERPNext 退款与发票作废已独立复核 PASS（VR-014801），经所有者最终人工验收并授权本地合入 delivery/dlv00-clean-baseline。
 7. 未经另发指令，严禁部署或标记 `PRODUCTION_READY`，严禁 push origin。
 8. D-06A/D-06B/D-07 在无真实数据/设备/真人试点时可暂缓。
 
@@ -26,7 +26,7 @@
 |    3 | `ACI-0145` ERPNext/Marley 合成实验室 | `ACCEPTED`                   | 已通过 VR-014501 独立复核、所有者最终人工验收并授权本地合入。不是真实生产平台 |
 |    4 | `ACI-0146` ERP 库存过账与对账 live   | `ACCEPTED`                   | 已通过 VR-014601 独立复核、所有者最终人工验收并授权本地合入。未 push origin   |
 |    5 | `ACI-0147` ERP 收费/收款/发票 live   | `ACCEPTED`                   | 已通过 VR-014701 独立复核、所有者最终人工验收并授权本地合入。未 push origin   |
-|    6 | `ACI-0148` ERP 退款/作废 live        | `AWAITING_VALIDATION`        | 实施者自证完成；须非 cursor@host 独立复核。未 push origin                         |
+|    6 | `ACI-0148` ERP 退款/作废 live        | `ACCEPTED`                   | 已通过 VR-014801 独立复核、所有者最终人工验收并授权本地合入。未 push origin   |
 |    7 | D-06A / D-06B / D-07 与第 13.1 节    | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                              |
 |    8 | 受控真实试点                         | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                        |
 |    9 | 第 13.2 节正式上线签字               | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                        |

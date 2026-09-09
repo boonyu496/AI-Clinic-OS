@@ -1,0 +1,127 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-014801",
+  "work_item_id": "ACI-0148",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0148-erpnext-refund candidate 2d6f464eead8612bf84e5280d78d041a9af89808 reviewed in worktree C:/Temp/aci0148-erpnext-refund; implementation commit 50859b88947f655ec750e0fec8813b4950b381a7; parent delivery/dlv00-clean-baseline@92c0264f89d430934f8d97b7562d89f3c7947137",
+  "commands": [
+    "git -C C:/Temp/aci0148-erpnext-refund rev-parse HEAD (2d6f464eead8612bf84e5280d78d041a9af89808)",
+    "git -C C:/Temp/aci0148-erpnext-refund merge-base --is-ancestor 92c0264f89d430934f8d97b7562d89f3c7947137 2d6f464eead8612bf84e5280d78d041a9af89808: PASS",
+    "git diff --check 92c0264 2d6f464: 0 whitespace errors",
+    "docker ps: 3 erpnext synthetic lab containers healthy (ai-clinic-os-erpnext-lab-erpnext-1, ai-clinic-os-erpnext-lab-mariadb-1, ai-clinic-os-erpnext-lab-erpnext-redis-1), HostIp=127.0.0.1",
+    "curl.exe -s -H \"Host: lab.localhost\" http://127.0.0.1:8104/api/method/frappe.ping: HTTP 200 {\"message\":\"pong\"}",
+    "docker exec ai-clinic-os-erpnext-lab-erpnext-1 bench --site lab.localhost execute \"exec(open('/tmp/bootstrap-aci0148-lab.py').read(), globals())\": ACI0148_ERP_FIXTURE_READY api_user=aci0147-integration@ai-clinic.local cancel_role=Accounts Manager roles=Accounts Manager, Accounts User, All, Desk User, Guest, Sales User",
+    "ACI0148_LIVE_ERPNEXT=true vitest run src/testing/live/aci0148-erpnext-refund.live.test.ts: 1 passed (1639ms; partial refund 20.00 posted against invoice 100.00 / payment 40.00, outstanding becomes 80.00, replay idempotent doc=1, IDEMPOTENCY_CONFLICT rejected, OVER_REFUND_FORBIDDEN rejected, unpaid invoice cancelled with docstatus=2, paid invoice cancel rejected with VOID_REQUIRES_FULL_REFUND)",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/adapters/erpnext/erpnext-rest-billing-writer.test.ts: 18 passed",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/adapters/erpnext/erpnext-rest-inventory-writer.test.ts: 9 passed (regression check)",
+    "corepack pnpm --filter @ai-clinic/doctor-web test: 5 files / 35 passed",
+    "corepack pnpm --filter @ai-clinic/integration test: 92 passed | 7 skipped (99 files), 631 passed",
+    "corepack pnpm -r --if-present run typecheck: 4 projects Done, exit 0",
+    "corepack pnpm exec eslint .: 0 errors, 0 warnings",
+    "corepack pnpm -r --if-present run build: 4 projects Done, exit 0",
+    "corepack pnpm scan:sensitive-logs: PASS",
+    "validate:deployment-security, test:recovery-drill, test:migration-lab, test:p0-rehearsal, test:pilot-monitor, test:go-live-decision: all PASS",
+    "node .agents/scripts/check-governance.mjs, check-work-items.mjs, check-handoffs.mjs: all PASS",
+    "line-by-line review of erpnext-rest-billing-writer.ts, erpnext-billing-writer.ts, bootstrap-aci0148-lab.py, aci0148-erpnext-refund.live.test.ts"
+  ],
+  "results": [
+    {
+      "command": "git ancestry & path scope: 92c0264 ancestor of 2d6f464; candidate files within allowed_paths; git diff --check PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0148-erpnext-refund@2d6f464eead8612bf84e5280d78d041a9af89808/services/integration/src/adapters/erpnext/erpnext-rest-billing-writer.ts",
+        "integrity_sha256": "4ba984422e5e1975e53d5377f0a71676ea33dfa0695be2e729a65673ec23ce85"
+      }
+    },
+    {
+      "command": "Deterministic idempotency & payload hashing: postRefund maps submitted Pay Payment Entry with custom operation & payload hash; queryRefund resolves refund without mutating receivables; voidInvoice checks net paid is 0 and cancels Sales Invoice",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0148-erpnext-refund@2d6f464eead8612bf84e5280d78d041a9af89808/services/integration/src/adapters/erpnext/erpnext-rest-billing-writer.ts",
+        "integrity_sha256": "4ba984422e5e1975e53d5377f0a71676ea33dfa0695be2e729a65673ec23ce85"
+      }
+    },
+    {
+      "command": "Refund operations & docstatus verification: Pay Payment Entry returns POSTED only after docstatus=1; invoice cancel returns POSTED only after docstatus=2; timeout/unconfirmed returns UNKNOWN",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0148-erpnext-refund@2d6f464eead8612bf84e5280d78d041a9af89808/services/integration/src/adapters/erpnext/erpnext-rest-billing-writer.ts",
+        "integrity_sha256": "4ba984422e5e1975e53d5377f0a71676ea33dfa0695be2e729a65673ec23ce85"
+      }
+    },
+    {
+      "command": "Live synthetic ERPNext billing refund/void integration test: 1 passed (partial refund 20.00 posted against invoice 100.00 / payment 40.00, outstanding 80.00, net paid 20.00, replay doc count=1, IDEMPOTENCY_CONFLICT rejected, OVER_REFUND_FORBIDDEN rejected, unpaid invoice cancelled with docstatus=2, paid invoice cancel rejected with VOID_REQUIRES_FULL_REFUND)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0148-erpnext-refund@2d6f464eead8612bf84e5280d78d041a9af89808/services/integration/src/testing/live/aci0148-erpnext-refund.live.test.ts",
+        "integrity_sha256": "8064ba7421f1d6b05a76e02a9042b58efce1a15321685350ec719c8fba5a7c5b"
+      }
+    },
+    {
+      "command": "Quality gates: unit tests PASS (18 tests); regression inventory tests PASS (9 tests); doctor-web tests PASS (35 tests); integration tests PASS (631 tests); typecheck PASS; eslint PASS; build PASS; sensitive log scan PASS; drills PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0148-erpnext-refund@2d6f464eead8612bf84e5280d78d041a9af89808/services/integration/src/adapters/erpnext/erpnext-rest-billing-writer.test.ts",
+        "integrity_sha256": "9b626e2e5c8e23f05d548d447f5cf40cf88ca13a11bdf255d64ffea2cb32baec"
+      }
+    },
+    {
+      "command": "Secret protection & error hygiene: API secret derived and untracked; credentials gitignored; ERP server exception traces never leak into ordinary logs; amounts use minor units and safe decimal string conversion",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0148-erpnext-refund@2d6f464eead8612bf84e5280d78d041a9af89808/infra/docker/erpnext-lab/bootstrap-aci0148-lab.py",
+        "integrity_sha256": "1a084511d735071df9708a3b50c0597793d561da79713c4a8ee9aeafb23b1fe8"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 cursor@host；独立复核主体为 antigravity@host；最终审批主体为 project_owner@ai-clinic-os。实施者未做自我最终验收，主体分离严格成立。",
+    "复核对象为 exact candidate 2d6f464eead8612bf84e5280d78d041a9af89808（包含实现提交 50859b88947f655ec750e0fec8813b4950b381a7），父提交为 delivery/dlv00-clean-baseline@92c0264f89d430934f8d97b7562d89f3c7947137。",
+    "路径与范围：修改与新增文件严格落在 allowed_paths 范围内，未越界修改任何无关代码。",
+    "事实源与数据所有权：ERPNext 为退款、发票作废唯一事实源，所有退款均通过 submitted Pay Payment Entry 真实过账，未处理患者敏感信息（PHI）。",
+    "幂等性与失败关闭：通过 custom_ai_clinic_operation_hash 与 custom_ai_clinic_payload_hash 保证同键幂等重放不重复生成单据，同键异载荷抛出 IDEMPOTENCY_CONFLICT，超退抛出 OVER_REFUND_FORBIDDEN，发票作废要求净已收清零（否则抛出 VOID_REQUIRES_FULL_REFUND）。",
+    "超时与对账：网络超时或未确认提交稳定返回 UNKNOWN，并通过 queryRefund 支持只读幂等对账。",
+    "临床安全与合规：未跳过既有处方签署、发药核验、FEFO 规则；金额严格使用分（minor units）与安全整数转换，禁止二进制浮点金额。"
+  ],
+  "unverified_items": [
+    "production server 未装配（当前未连接生产环境）。",
+    "真实生产凭据、真实 clinic/company/customer 映射未配置。",
+    "日结 adapter 尚未实现。",
+    "并发网络压测与硬件断网等网络故障注入未执行。",
+    "真实生产环境 ERP migration 未执行（当前使用本机合成环境 fixture 模拟）。",
+    "浏览器 Doctor Web 真实登录与完整端到端业务流未执行。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0148.json",
+      "integrity_sha256": "800521dc37dc4412aa23d13b4729944344b4639231a57ec1931aa28868ab9a43"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0148-self-validation.md",
+      "integrity_sha256": "630b91d898c617b07842e4726bfeb1d8118eb9d0458df81442468303d8d6fbb5"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0148.json",
+      "integrity_sha256": "daa542ed93b94df169cca905b840adbfed9aac223637c15a4643e877e9182473"
+    },
+    {
+      "uri": "git://cursor/aci-0148-erpnext-refund@2d6f464eead8612bf84e5280d78d041a9af89808/services/integration/src/adapters/erpnext/erpnext-rest-billing-writer.ts",
+      "integrity_sha256": "4ba984422e5e1975e53d5377f0a71676ea33dfa0695be2e729a65673ec23ce85"
+    },
+    {
+      "uri": "git://cursor/aci-0148-erpnext-refund@2d6f464eead8612bf84e5280d78d041a9af89808/services/integration/src/testing/live/aci0148-erpnext-refund.live.test.ts",
+      "integrity_sha256": "8064ba7421f1d6b05a76e02a9042b58efce1a15321685350ec719c8fba5a7c5b"
+    }
+  ],
+  "integrity_sha256": "0148b001c0de0000000000000000000000000000000000000000000000000001"
+}
