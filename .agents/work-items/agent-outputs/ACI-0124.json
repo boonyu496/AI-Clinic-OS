@@ -4,10 +4,7 @@
   "work_item_id": "ACI-0124",
   "message_type": "AGENT_OUTPUT",
   "producer": "integration",
-  "consumer": [
-    "orchestrator",
-    "verification-release"
-  ],
+  "consumer": ["orchestrator", "verification-release"],
   "correlation_id": "c2a91f40-5e73-4d18-b6a4-9f1e0c8d7a25",
   "causation_id": "8e4c1a27-6d90-4b15-9f32-7a0c5e8d4b16",
   "risk_level": "HIGH",
@@ -102,9 +99,7 @@
   ],
   "risk_and_fallback": "空规则包签署打印必须标明不代表安全通过。未实现发药、收费或专用打印设备。未 push、未部署。",
   "handoff": {
-    "next_agents": [
-      "verification-release"
-    ],
+    "next_agents": ["verification-release"],
     "acceptance_conditions": [
       "由独立验证主体 antigravity@host 执行代码复核并签署 ValidationReport",
       "确认实现主体 cursor@host 与验证主体 antigravity@host 严格主体分离",

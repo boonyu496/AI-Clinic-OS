@@ -4,10 +4,7 @@
   "work_item_id": "ACI-0123",
   "message_type": "AGENT_OUTPUT",
   "producer": "integration",
-  "consumer": [
-    "orchestrator",
-    "verification-release"
-  ],
+  "consumer": ["orchestrator", "verification-release"],
   "correlation_id": "a1f06d3c-5b84-4e27-9c10-8d2a7e6b4f51",
   "causation_id": "c4e81b2a-9d70-4f13-a6c5-1e8b0d4f7a92",
   "risk_level": "HIGH",
@@ -103,9 +100,7 @@
   ],
   "risk_and_fallback": "空规则包只能 ABSTAINED；知情签方不代表安全通过。BLOCKED 不可覆盖。未实现打印或发药。未 push、未部署。",
   "handoff": {
-    "next_agents": [
-      "verification-release"
-    ],
+    "next_agents": ["verification-release"],
     "acceptance_conditions": [
       "由独立验证主体 antigravity@host 执行代码复核并签署 ValidationReport",
       "确认实现主体 cursor@host 与验证主体 antigravity@host 严格主体分离",

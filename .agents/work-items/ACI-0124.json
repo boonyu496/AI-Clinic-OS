@@ -68,9 +68,7 @@
     "uri": "repo://.agents/work-items/approvals/ACI-0124-owner-d05-print-field-authorization.json",
     "integrity_sha256": "2a0a98c692275281e6bb53d59711be75d77a3fbc19f7da76c753267624659328"
   },
-  "dependencies": [
-    "ACI-0123"
-  ],
+  "dependencies": ["ACI-0123"],
   "notes": "项目所有者书面指令「领取ACI-0124开始执行」已落盘 D-05 打印字段清单。候选待 antigravity@host 独立复核。未经明确授权不得 merge、push 或 deploy。",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0124.json",

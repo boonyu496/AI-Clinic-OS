@@ -4,10 +4,7 @@
   "work_item_id": "ACI-0122",
   "message_type": "AGENT_OUTPUT",
   "producer": "integration",
-  "consumer": [
-    "orchestrator",
-    "verification-release"
-  ],
+  "consumer": ["orchestrator", "verification-release"],
   "correlation_id": "2f8d4c6a-1b9e-4d70-a3c5-8e1f2a4b6c90",
   "causation_id": "5a1c9e2b-6d4f-4b80-9c12-3e7a8f0d1b45",
   "risk_level": "HIGH",
@@ -102,9 +99,7 @@
   ],
   "risk_and_fallback": "空规则包或上下文不足时 ABSTAINED/BLOCKED，不得 PASS。不把合成夹具当作商业药典。未实现签方。未 push、未部署。",
   "handoff": {
-    "next_agents": [
-      "verification-release"
-    ],
+    "next_agents": ["verification-release"],
     "acceptance_conditions": [
       "由独立验证主体 antigravity@host 执行代码复核并签署 ValidationReport",
       "确认实现主体 cursor@host 与验证主体 antigravity@host 严格主体分离",

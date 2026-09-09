@@ -8,17 +8,17 @@
 
 ## 已执行命令与结果
 
-| 命令 | 结果 |
-| --- | --- |
-| 自建镜像 `ai-clinic-os/erpnext-marley-lab:v16.32.0-marley-16.5.1` | PASS；本机镜像 ID `sha256:bf4e23c8c2b1ca6a7cad3b149500de8a050cdd8fac469f75db6a0d311de486fb`（未推 registry，Docker 将其显示为 Digest） |
-| `docker compose --env-file .env.erpnext-lab -f infra/docker/compose.erpnext-lab.yml up -d` | PASS；ERP `127.0.0.1:8104`、MariaDB `127.0.0.1:3307`、Redis `127.0.0.1:56380` 均为 healthy |
-| `docker inspect` 主机端口 | PASS；三项均为 `HostIp=127.0.0.1` |
-| `bench --site lab.localhost install-app erpnext` | PASS（exit 0）；本 volume 首次引导曾因无效 `install-app --skip-assets` 只装了 Frappe，已用当前 entrypoint 手工补装 |
-| `bench --site lab.localhost install-app healthcare` | PASS（exit 0）；Marley 应用名 `healthcare` |
-| `bench --site lab.localhost list-apps` | PASS：`frappe 16.31.0`、`erpnext 16.32.0`、`healthcare 16.5.1` |
-| `curl.exe -H "Host: lab.localhost" http://127.0.0.1:8104/api/method/frappe.ping` | PASS：`{"message":"pong"}` |
-| `git check-ignore -v .env.erpnext-lab` | PASS；被 `.gitignore` 的 `.env.*` 忽略；`ls-files` 无该文件 |
-| `vitest run src/testing/live/aci0145-erpnext.live.test.ts` | PASS：1 file / 1 test |
+| 命令                                                                                       | 结果                                                                                                                                   |
+| ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| 自建镜像 `ai-clinic-os/erpnext-marley-lab:v16.32.0-marley-16.5.1`                          | PASS；本机镜像 ID `sha256:bf4e23c8c2b1ca6a7cad3b149500de8a050cdd8fac469f75db6a0d311de486fb`（未推 registry，Docker 将其显示为 Digest） |
+| `docker compose --env-file .env.erpnext-lab -f infra/docker/compose.erpnext-lab.yml up -d` | PASS；ERP `127.0.0.1:8104`、MariaDB `127.0.0.1:3307`、Redis `127.0.0.1:56380` 均为 healthy                                             |
+| `docker inspect` 主机端口                                                                  | PASS；三项均为 `HostIp=127.0.0.1`                                                                                                      |
+| `bench --site lab.localhost install-app erpnext`                                           | PASS（exit 0）；本 volume 首次引导曾因无效 `install-app --skip-assets` 只装了 Frappe，已用当前 entrypoint 手工补装                     |
+| `bench --site lab.localhost install-app healthcare`                                        | PASS（exit 0）；Marley 应用名 `healthcare`                                                                                             |
+| `bench --site lab.localhost list-apps`                                                     | PASS：`frappe 16.31.0`、`erpnext 16.32.0`、`healthcare 16.5.1`                                                                         |
+| `curl.exe -H "Host: lab.localhost" http://127.0.0.1:8104/api/method/frappe.ping`           | PASS：`{"message":"pong"}`                                                                                                             |
+| `git check-ignore -v .env.erpnext-lab`                                                     | PASS；被 `.gitignore` 的 `.env.*` 忽略；`ls-files` 无该文件                                                                            |
+| `vitest run src/testing/live/aci0145-erpnext.live.test.ts`                                 | PASS：1 file / 1 test                                                                                                                  |
 
 未打印管理员口令、数据库口令或其它密钥。
 

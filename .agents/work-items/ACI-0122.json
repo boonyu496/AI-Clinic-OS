@@ -70,9 +70,7 @@
     "uri": "repo://.agents/work-items/approvals/ACI-0122-owner-d04-rule-license-authorization.json",
     "integrity_sha256": "775bae83b3b35f603b3b565cc4c456c5d806dc430837de0c75a845869c80bc51"
   },
-  "dependencies": [
-    "ACI-0121"
-  ],
+  "dependencies": ["ACI-0121"],
   "notes": "实施完成（cursor@host）。隔离工作树 C:/Temp/aci0122-safety-engine exact commit 4c5c56dc20dfb89c2dc2e7bdd33006365bdc43f5 已通过 typecheck/lint/prettier/test/build。交由 antigravity@host 独立复核。未 merge/push/deploy。",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0122.json",

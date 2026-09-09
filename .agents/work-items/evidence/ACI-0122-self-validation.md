@@ -8,12 +8,12 @@
 
 ## 命令结果
 
-| 命令 | 结果 |
-| ---- | ---- |
-| `corepack pnpm -r --if-present run typecheck` | PASS |
-| `corepack pnpm exec eslint .` | PASS |
-| `corepack pnpm exec prettier --check .` | PASS |
-| `corepack pnpm -r --if-present run test` | PASS（integration 416 passed / 2 skipped；doctor-web 22 passed） |
-| `corepack pnpm -r --if-present run build` | PASS |
+| 命令                                          | 结果                                                             |
+| --------------------------------------------- | ---------------------------------------------------------------- |
+| `corepack pnpm -r --if-present run typecheck` | PASS                                                             |
+| `corepack pnpm exec eslint .`                 | PASS                                                             |
+| `corepack pnpm exec prettier --check .`       | PASS                                                             |
+| `corepack pnpm -r --if-present run test`      | PASS（integration 416 passed / 2 skipped；doctor-web 22 passed） |
+| `corepack pnpm -r --if-present run build`     | PASS                                                             |
 
 未跑真实 PostgreSQL 迁移应用、浏览器 E2E、商业药典或生产路径。

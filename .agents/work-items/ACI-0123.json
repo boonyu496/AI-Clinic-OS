@@ -74,9 +74,7 @@
     "uri": "repo://.agents/work-items/approvals/ACI-0123-owner-signing-copy-authorization.json",
     "integrity_sha256": "244e1c9e690bb1cd59207a2d0e486ffee75e5e08f890cae1f5d6fa3f1926baf4"
   },
-  "dependencies": [
-    "ACI-0122"
-  ],
+  "dependencies": ["ACI-0122"],
   "notes": "实施完成（cursor@host）。隔离工作树 C:/Temp/aci0123-prescription-sign exact commit 86dd62c2a4df57f91e69a34e4efcd7b301e2adc5 已通过 typecheck/lint/prettier/test/build。交由 antigravity@host 独立复核。未 merge/push/deploy。",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0123.json",

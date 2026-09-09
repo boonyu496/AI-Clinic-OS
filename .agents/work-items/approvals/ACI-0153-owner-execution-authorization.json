@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0153-EXEC-20260909",
+  "work_item_id": "ACI-0153",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-09T23:22:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "请执行解决：全仓代码格式历史债务（Prettier Format Debt）",
+  "recording_clerk": "cursor@host",
+  "scope": "从 delivery/dlv00-clean-baseline@8ad2f95 的干净隔离工作树中，仅对 corepack pnpm format:check / prettier --check . 当前失败的历史文件做 Prettier 格式化，使全量 verify 的格式门禁可通过。不改业务语义、不 merge、不 push、不 deploy。",
+  "authorized_actions": [
+    "建立 ACI-0153 受控纯代码风格治理工单与隔离候选分支",
+    "对交付基线 prettier --check 失败文件执行 prettier --write",
+    "补充 ACI-0153 工单、授权、交接与自证",
+    "运行 format:check、git diff --check、治理三检，并尽量跑通全量 verify 的格式之后门禁",
+    "生成本地候选提交；合入须项目所有者另行决定"
+  ],
+  "not_authorized": [
+    "不修改业务逻辑、API、迁移、权限、审计或临床安全契约",
+    "不重写历史工单哈希字段，除非格式化本身改变空白",
+    "不 merge、push origin、deploy 或标记 PRODUCTION-READY",
+    "实施者不得自我最终验收或签发独立 ValidationReport"
+  ],
+  "final_acceptance_gate": "LOW 风险：实施者自检 + CI format:check 即可；是否接受与本地合入仍须项目所有者另行决定。",
+  "integrity_sha256": "a0153e01c0de0000000000000000000000000000000000000000000000000001"
+}

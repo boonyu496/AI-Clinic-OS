@@ -1,0 +1,104 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "7c153001-9e4a-4b15-8c53-a01530000001",
+  "work_item_id": "ACI-0153",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "correlation_id": "7c153002-9e4a-4b15-8c53-a01530000002",
+  "causation_id": "7c153003-9e4a-4b15-8c53-a01530000003",
+  "risk_level": "LOW",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/approvals/ACI-0153-owner-execution-authorization.json",
+        "integrity_sha256": "1dfc6b9b4fdf324712410f06cd4414dbbcfe737ad3d606e5743b308964f2072a",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者明确要求执行全仓 Prettier 格式历史债务整理。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0153015301530153015301530153015301530153015301530153015301530153"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0153-owner-execution-authorization.json",
+      "integrity_sha256": "1dfc6b9b4fdf324712410f06cd4414dbbcfe737ad3d606e5743b308964f2072a",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "NOT_REQUIRED",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": []
+  },
+  "objective": "在 delivery/dlv00-clean-baseline@8ad2f95 的干净隔离工作树内，仅对 prettier --check . 当前失败的历史文件做 Prettier 格式化，使 corepack pnpm verify 的 format:check 门禁可通过，且不改变业务语义。",
+  "non_goals": [
+    "不修改业务逻辑、API、迁移、权限、审计或临床安全契约",
+    "不处理 ACI-0151/ACI-0152 未合入安全候选",
+    "不 merge、push origin、deploy 或声称生产就绪"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0122.json",
+    ".agents/work-items/ACI-0123.json",
+    ".agents/work-items/ACI-0124.json",
+    ".agents/work-items/agent-outputs/ACI-0122.json",
+    ".agents/work-items/agent-outputs/ACI-0123.json",
+    ".agents/work-items/agent-outputs/ACI-0124.json",
+    ".agents/work-items/evidence/ACI-0122-self-validation.md",
+    ".agents/work-items/evidence/ACI-0123-self-validation.md",
+    ".agents/work-items/evidence/ACI-0124-self-validation.md",
+    ".agents/work-items/evidence/ACI-0144-self-validation.md",
+    ".agents/work-items/evidence/ACI-0145-self-validation.md",
+    ".agents/work-items/evidence/ACI-0147-self-validation.md",
+    ".agents/work-items/evidence/ACI-0148-self-validation.md",
+    ".agents/work-items/evidence/ACI-0149-self-validation.md",
+    ".agents/work-items/task-requests/ACI-0145.json",
+    "AI-ONDUTY.md",
+    ".agents/work-items/ACI-0153.json",
+    ".agents/work-items/task-requests/ACI-0153.json",
+    ".agents/work-items/approvals/ACI-0153-owner-execution-authorization.json",
+    ".agents/work-items/agent-outputs/ACI-0153.json",
+    ".agents/work-items/evidence/ACI-0153-self-validation.md",
+    ".agents/work-items/handoffs/ACI-0153.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md"
+  ],
+  "forbidden_actions": [
+    "禁止夹带业务重构、重命名或无关格式化之外的语义修改",
+    "禁止实施者自我最终验收、merge、push 或 deploy",
+    "禁止触碰共享脏工作树中的未跟踪业务文件"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "f3282a1ff1cd1a5129ea526fc23da1b7e11b137bdeab4d5d9104b12e2a420e02",
+      "classification": "NO_PATIENT_DATA",
+      "note": "变更纪律、测试与如实交付边界。"
+    }
+  ],
+  "expected_outputs": [
+    "prettier --check . 在隔离候选上通过",
+    "git diff --check 通过",
+    "治理三检通过",
+    "待所有者决定是否本地合入的纯风格候选"
+  ],
+  "acceptance_criteria": [
+    "delivery baseline prettier --check failures are reduced to zero on the candidate",
+    "diff is whitespace/style only with no business-logic edits",
+    "governance validators pass for ACI-0153",
+    "candidate is not merged, pushed, or deployed"
+  ],
+  "fallback": "If formatting would change JSON meaning or break governance validators, stop and keep the unformatted files; do not weaken format:check.",
+  "integrity_sha256": "a0153e01c0de0000000000000000000000000000000000000000000000000002"
+}

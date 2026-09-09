@@ -8,18 +8,18 @@
 
 ## 已执行命令与结果
 
-| 命令 | 结果 |
-| --- | --- |
-| `node infra/docker/prepare-integration-lab.mjs` | PASS；未跟踪 30 天 SAN 证书写入 `infra/docker/.integration-lab-certs/`，私钥未打印 |
-| `docker compose --env-file .env.integration-lab -f infra/docker/compose.integration-lab.yml config --quiet` | PASS |
-| `docker compose ... up -d` | PASS；OIDC proxy `127.0.0.1:8443` healthy；Medplum `/healthcheck` `ok` version `5.1.29` |
-| `node infra/docker/bootstrap-integration-lab.mjs` | PASS；ClientApplication 与 OIDC 开关写入未跟踪 `.env.integration-lab`，密钥未打印 |
-| HTTPS discovery `https://127.0.0.1:8443/dex/.well-known/openid-configuration` | PASS；`issuer` / `token_endpoint` / `jwks_uri` 均为 `https://127.0.0.1:8443/dex...` |
-| password grant（用户为 Dex email） | PASS；返回 `id_token`，`aud=ai-clinic-integration` |
-| `vitest run src/testing/live/aci0144-oidc.live.test.ts src/adapters/oidc/oidc-verified-identity-resolver.test.ts` | PASS：2 files / 19 tests |
-| `vitest run src/testing/live/clinical-records.live.test.ts` | PASS：1 file / 4 tests（既有 Medplum 实验室仍可用） |
-| `pnpm --filter @ai-clinic/integration run typecheck` | PASS |
-| `vitest run src/testing/live/postgres-migrations.live.test.ts` | FAIL（既有实验室 volume 上 `0011` checksum mismatch；ACI-0144 未改迁移。不作为本切片回归） |
+| 命令                                                                                                              | 结果                                                                                       |
+| ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `node infra/docker/prepare-integration-lab.mjs`                                                                   | PASS；未跟踪 30 天 SAN 证书写入 `infra/docker/.integration-lab-certs/`，私钥未打印         |
+| `docker compose --env-file .env.integration-lab -f infra/docker/compose.integration-lab.yml config --quiet`       | PASS                                                                                       |
+| `docker compose ... up -d`                                                                                        | PASS；OIDC proxy `127.0.0.1:8443` healthy；Medplum `/healthcheck` `ok` version `5.1.29`    |
+| `node infra/docker/bootstrap-integration-lab.mjs`                                                                 | PASS；ClientApplication 与 OIDC 开关写入未跟踪 `.env.integration-lab`，密钥未打印          |
+| HTTPS discovery `https://127.0.0.1:8443/dex/.well-known/openid-configuration`                                     | PASS；`issuer` / `token_endpoint` / `jwks_uri` 均为 `https://127.0.0.1:8443/dex...`        |
+| password grant（用户为 Dex email）                                                                                | PASS；返回 `id_token`，`aud=ai-clinic-integration`                                         |
+| `vitest run src/testing/live/aci0144-oidc.live.test.ts src/adapters/oidc/oidc-verified-identity-resolver.test.ts` | PASS：2 files / 19 tests                                                                   |
+| `vitest run src/testing/live/clinical-records.live.test.ts`                                                       | PASS：1 file / 4 tests（既有 Medplum 实验室仍可用）                                        |
+| `pnpm --filter @ai-clinic/integration run typecheck`                                                              | PASS                                                                                       |
+| `vitest run src/testing/live/postgres-migrations.live.test.ts`                                                    | FAIL（既有实验室 volume 上 `0011` checksum mismatch；ACI-0144 未改迁移。不作为本切片回归） |
 
 ## 证据等级（诚实标注）
 

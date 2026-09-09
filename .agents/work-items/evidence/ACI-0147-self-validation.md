@@ -8,18 +8,18 @@
 
 ## 已执行检查与结果
 
-| 检查                                                                                          | 结果                                                                                          |
-| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `vitest run src/adapters/erpnext/erpnext-rest-billing-writer.test.ts`                         | PASS：1 file / 10 tests                                                                       |
-| `vitest run src/testing/live/aci0147-erpnext-billing.live.test.ts`                             | PASS：1 file / 1 live test；发票 100.00 过账，收款 40.00 后欠款 60.00，重放单据数为 1，超收拒绝 |
-| bootstrap `invoice_hash_index` / `payment_hash_index`                                         | PASS：`custom_ai_clinic_operation_hash` 均为 unique                                           |
-| `corepack pnpm --filter @ai-clinic/integration test`                                          | PASS：93 files passed、5 skipped；624 tests passed、15 skipped                                |
-| `corepack pnpm --filter @ai-clinic/doctor-web test`                                           | PASS：5 files / 35 tests                                                                      |
-| `corepack pnpm -r --if-present run typecheck`                                                 | PASS：4 projects                                                                              |
-| `corepack pnpm -r --if-present run build`                                                     | PASS                                                                                          |
-| `corepack pnpm exec eslint .`                                                                 | PASS：0 errors 0 warnings                                                                     |
-| `corepack pnpm exec prettier --check`（本工单 TypeScript 候选）                               | PASS                                                                                          |
-| `corepack pnpm scan:sensitive-logs`                                                           | PASS（含 self-test）                                                                          |
+| 检查                                                                  | 结果                                                                                            |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `vitest run src/adapters/erpnext/erpnext-rest-billing-writer.test.ts` | PASS：1 file / 10 tests                                                                         |
+| `vitest run src/testing/live/aci0147-erpnext-billing.live.test.ts`    | PASS：1 file / 1 live test；发票 100.00 过账，收款 40.00 后欠款 60.00，重放单据数为 1，超收拒绝 |
+| bootstrap `invoice_hash_index` / `payment_hash_index`                 | PASS：`custom_ai_clinic_operation_hash` 均为 unique                                             |
+| `corepack pnpm --filter @ai-clinic/integration test`                  | PASS：93 files passed、5 skipped；624 tests passed、15 skipped                                  |
+| `corepack pnpm --filter @ai-clinic/doctor-web test`                   | PASS：5 files / 35 tests                                                                        |
+| `corepack pnpm -r --if-present run typecheck`                         | PASS：4 projects                                                                                |
+| `corepack pnpm -r --if-present run build`                             | PASS                                                                                            |
+| `corepack pnpm exec eslint .`                                         | PASS：0 errors 0 warnings                                                                       |
+| `corepack pnpm exec prettier --check`（本工单 TypeScript 候选）       | PASS                                                                                            |
+| `corepack pnpm scan:sensitive-logs`                                   | PASS（含 self-test）                                                                            |
 
 ## 实验室证据边界
 

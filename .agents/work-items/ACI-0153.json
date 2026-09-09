@@ -1,0 +1,77 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0153",
+  "title": "ACI-0153 全仓 Prettier 格式历史债务受控整理",
+  "construction_phase": "GOVERNANCE",
+  "status": "IMPLEMENTED_CANDIDATE",
+  "risk_level": "LOW",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "在 delivery/dlv00-clean-baseline@8ad2f95 的干净隔离候选中，仅对 prettier --check . 当前失败的历史文件做 Prettier 格式化，使全量 verify 的 format:check 门禁可通过，且不改变业务语义。",
+  "non_goals": [
+    "不修改业务逻辑、API、迁移、权限、审计或临床安全契约",
+    "不处理 ACI-0151/ACI-0152 未合入安全候选",
+    "不 merge、push、deploy 或声称生产就绪"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0122.json",
+    ".agents/work-items/ACI-0123.json",
+    ".agents/work-items/ACI-0124.json",
+    ".agents/work-items/agent-outputs/ACI-0122.json",
+    ".agents/work-items/agent-outputs/ACI-0123.json",
+    ".agents/work-items/agent-outputs/ACI-0124.json",
+    ".agents/work-items/evidence/ACI-0122-self-validation.md",
+    ".agents/work-items/evidence/ACI-0123-self-validation.md",
+    ".agents/work-items/evidence/ACI-0124-self-validation.md",
+    ".agents/work-items/evidence/ACI-0144-self-validation.md",
+    ".agents/work-items/evidence/ACI-0145-self-validation.md",
+    ".agents/work-items/evidence/ACI-0147-self-validation.md",
+    ".agents/work-items/evidence/ACI-0148-self-validation.md",
+    ".agents/work-items/evidence/ACI-0149-self-validation.md",
+    ".agents/work-items/task-requests/ACI-0145.json",
+    "AI-ONDUTY.md",
+    ".agents/work-items/ACI-0153.json",
+    ".agents/work-items/task-requests/ACI-0153.json",
+    ".agents/work-items/approvals/ACI-0153-owner-execution-authorization.json",
+    ".agents/work-items/agent-outputs/ACI-0153.json",
+    ".agents/work-items/evidence/ACI-0153-self-validation.md",
+    ".agents/work-items/handoffs/ACI-0153.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md"
+  ],
+  "forbidden_actions": [
+    "禁止夹带业务重构或语义修改",
+    "禁止实施者自我最终验收、merge、push 或 deploy",
+    "禁止触碰共享脏工作树中的未跟踪业务文件"
+  ],
+  "acceptance_criteria": [
+    "candidate prettier --check . passes",
+    "diff is whitespace and markdown-table style only",
+    "governance validators pass",
+    "candidate remains unmerged and unpushed"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "ci-gate@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0153.json",
+    "integrity_sha256": "36578e71b6ffb152f4401007dfc454cfe76fabb380649134cd78468523645282"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0153-owner-execution-authorization.json",
+    "integrity_sha256": "1dfc6b9b4fdf324712410f06cd4414dbbcfe737ad3d606e5743b308964f2072a"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0153.json",
+    "integrity_sha256": "9b40c52ba60ee8e9b4bd225b214dd7b82e5074e49be2fc79bdb0b5c63004bd44"
+  },
+  "dependencies": [],
+  "notes": "IMPLEMENTED_CANDIDATE。隔离工作树 C:/Temp/aci0153-prettier-format。format:check 全绿。未 merge、push 或 deploy。",
+  "integrity_sha256": "a0153e01c0de0000000000000000000000000000000000000000000000000004"
+}

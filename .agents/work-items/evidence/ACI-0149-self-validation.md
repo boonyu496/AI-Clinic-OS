@@ -8,21 +8,21 @@
 
 ## 已执行检查与结果
 
-| 检查                                                                                          | 结果                                                                                          |
-| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `vitest run src/adapters/erpnext/erpnext-rest-billing-writer.test.ts`                         | PASS：1 file / 23 tests                                                                       |
-| `vitest run src/testing/live/aci0149-erpnext-daily-close.live.test.ts`                        | PASS：1 file / 1 live test；空日零值、发票 100.00 / 收款 40.00 / 退款 20.00 后净已收 20.00 欠款 80.00、差异 0 且不调账、跨 scope 隔离、作废计入 1 笔 |
-| bootstrap `ACI0149_ERP_FIXTURE_READY`                                                         | PASS：复用 `aci0147-integration@ai-clinic.local` 并恢复 API secret                             |
-| `vitest run src/adapters/erpnext/erpnext-rest-inventory-writer.test.ts`                        | PASS：1 file / 9 tests                                                                        |
-| `corepack pnpm --filter @ai-clinic/integration test`                                          | PASS：92 files passed、8 skipped；636 tests passed、18 skipped                                |
-| `corepack pnpm --filter @ai-clinic/doctor-web test`                                           | PASS：5 files / 35 tests                                                                      |
-| `corepack pnpm -r --if-present run typecheck`                                                 | PASS：4 projects                                                                              |
-| `corepack pnpm -r --if-present run build`                                                     | PASS                                                                                          |
-| `corepack pnpm exec eslint .`                                                                 | PASS：0 errors 0 warnings                                                                     |
-| `corepack pnpm exec prettier --check`（本工单 TypeScript 候选）                               | PASS                                                                                          |
-| `corepack pnpm scan:sensitive-logs`                                                           | PASS（含 self-test）                                                                          |
-| `python ast.parse bootstrap-aci0149-lab.py`                                                   | PASS                                                                                          |
-| 治理三检 / 部署安全 / 恢复 / 迁移 / 彩排 / 试点监控 / 上线决策 self-test                       | PASS                                                                                          |
+| 检查                                                                     | 结果                                                                                                                                                 |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `vitest run src/adapters/erpnext/erpnext-rest-billing-writer.test.ts`    | PASS：1 file / 23 tests                                                                                                                              |
+| `vitest run src/testing/live/aci0149-erpnext-daily-close.live.test.ts`   | PASS：1 file / 1 live test；空日零值、发票 100.00 / 收款 40.00 / 退款 20.00 后净已收 20.00 欠款 80.00、差异 0 且不调账、跨 scope 隔离、作废计入 1 笔 |
+| bootstrap `ACI0149_ERP_FIXTURE_READY`                                    | PASS：复用 `aci0147-integration@ai-clinic.local` 并恢复 API secret                                                                                   |
+| `vitest run src/adapters/erpnext/erpnext-rest-inventory-writer.test.ts`  | PASS：1 file / 9 tests                                                                                                                               |
+| `corepack pnpm --filter @ai-clinic/integration test`                     | PASS：92 files passed、8 skipped；636 tests passed、18 skipped                                                                                       |
+| `corepack pnpm --filter @ai-clinic/doctor-web test`                      | PASS：5 files / 35 tests                                                                                                                             |
+| `corepack pnpm -r --if-present run typecheck`                            | PASS：4 projects                                                                                                                                     |
+| `corepack pnpm -r --if-present run build`                                | PASS                                                                                                                                                 |
+| `corepack pnpm exec eslint .`                                            | PASS：0 errors 0 warnings                                                                                                                            |
+| `corepack pnpm exec prettier --check`（本工单 TypeScript 候选）          | PASS                                                                                                                                                 |
+| `corepack pnpm scan:sensitive-logs`                                      | PASS（含 self-test）                                                                                                                                 |
+| `python ast.parse bootstrap-aci0149-lab.py`                              | PASS                                                                                                                                                 |
+| 治理三检 / 部署安全 / 恢复 / 迁移 / 彩排 / 试点监控 / 上线决策 self-test | PASS                                                                                                                                                 |
 
 ## 实验室证据边界
 

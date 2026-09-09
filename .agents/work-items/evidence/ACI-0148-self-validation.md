@@ -8,19 +8,19 @@
 
 ## 已执行检查与结果
 
-| 检查                                                                                          | 结果                                                                                          |
-| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `vitest run src/adapters/erpnext/erpnext-rest-billing-writer.test.ts`                         | PASS：1 file / 18 tests                                                                       |
-| `vitest run src/testing/live/aci0148-erpnext-refund.live.test.ts`                             | PASS：1 file / 1 live test；发票 100.00 过账，收款 40.00，退款 20.00 后欠款 80.00 / 净已收 20.00，重放退款单据数为 1，超退拒绝，净已收清零后作废，未收款发票作废 |
-| bootstrap `ACI0148_ERP_FIXTURE_READY`                                                         | PASS：为既有 `aci0147-integration@ai-clinic.local` 增加 `Accounts Manager` 并恢复 API secret   |
-| `corepack pnpm --filter @ai-clinic/integration test`                                          | PASS：94 files passed、5 skipped；633 tests passed、15 skipped                                |
-| `corepack pnpm --filter @ai-clinic/doctor-web test`                                           | PASS：5 files / 35 tests                                                                      |
-| `corepack pnpm -r --if-present run typecheck`                                                 | PASS：4 projects                                                                              |
-| `corepack pnpm -r --if-present run build`                                                     | PASS                                                                                          |
-| `corepack pnpm exec eslint .`                                                                 | PASS：0 errors 0 warnings                                                                     |
-| `corepack pnpm exec prettier --check`（本工单 TypeScript 候选）                               | PASS                                                                                          |
-| `corepack pnpm scan:sensitive-logs`                                                           | PASS（含 self-test）                                                                          |
-| `python ast.parse bootstrap-aci0148-lab.py`                                                   | PASS                                                                                          |
+| 检查                                                                  | 结果                                                                                                                                                             |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `vitest run src/adapters/erpnext/erpnext-rest-billing-writer.test.ts` | PASS：1 file / 18 tests                                                                                                                                          |
+| `vitest run src/testing/live/aci0148-erpnext-refund.live.test.ts`     | PASS：1 file / 1 live test；发票 100.00 过账，收款 40.00，退款 20.00 后欠款 80.00 / 净已收 20.00，重放退款单据数为 1，超退拒绝，净已收清零后作废，未收款发票作废 |
+| bootstrap `ACI0148_ERP_FIXTURE_READY`                                 | PASS：为既有 `aci0147-integration@ai-clinic.local` 增加 `Accounts Manager` 并恢复 API secret                                                                     |
+| `corepack pnpm --filter @ai-clinic/integration test`                  | PASS：94 files passed、5 skipped；633 tests passed、15 skipped                                                                                                   |
+| `corepack pnpm --filter @ai-clinic/doctor-web test`                   | PASS：5 files / 35 tests                                                                                                                                         |
+| `corepack pnpm -r --if-present run typecheck`                         | PASS：4 projects                                                                                                                                                 |
+| `corepack pnpm -r --if-present run build`                             | PASS                                                                                                                                                             |
+| `corepack pnpm exec eslint .`                                         | PASS：0 errors 0 warnings                                                                                                                                        |
+| `corepack pnpm exec prettier --check`（本工单 TypeScript 候选）       | PASS                                                                                                                                                             |
+| `corepack pnpm scan:sensitive-logs`                                   | PASS（含 self-test）                                                                                                                                             |
+| `python ast.parse bootstrap-aci0148-lab.py`                           | PASS                                                                                                                                                             |
 
 ## 实验室证据边界
 
