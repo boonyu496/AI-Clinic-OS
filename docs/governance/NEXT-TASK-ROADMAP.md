@@ -2,7 +2,7 @@
 
 状态：`BASELINE / CURRENT`
 核对时间：2026-09-09
-权威交付基线：`delivery/dlv00-clean-baseline@76c63ce31ff2a1d84702448953d2f0a5f2162467`（ACI-0149 已独立复核 PASS、所有者接受并本地合入）。本地 tracking `origin/delivery/dlv00-clean-baseline` 仍为 `33714c2`（ACI-0143 已于该点普通非强制同步）；实时远端须另用 `ls-remote` 核实。未经授权不得再 push。
+权威交付基线：`delivery/dlv00-clean-baseline@12f63d94330cfef686d2491868c573220c401183`（ACI-0150 已独立复核 PASS、所有者接受并本地合入）。本地 tracking `origin/delivery/dlv00-clean-baseline` 仍为 `33714c2`（ACI-0143 已于该点普通非强制同步）；实时远端须另用 `ls-remote` 核实。未经授权不得再 push。
 
 本路线图只给出推荐顺序。执行者仍须按 `AI-ONDUTY.md` → 受控工单/Task Handoff → 本文件 → 交付计划的唯一真相链重新核对。
 
