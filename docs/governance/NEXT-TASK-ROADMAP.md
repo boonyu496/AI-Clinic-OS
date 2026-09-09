@@ -2,7 +2,7 @@
 
 状态：`BASELINE / CURRENT`
 核对时间：2026-09-09
-权威交付基线：`delivery/dlv00-clean-baseline@92c0264f89d430934f8d97b7562d89f3c7947137`（ACI-0147 已独立复核 PASS、所有者接受并本地合入）。origin 仍为 `33714c2`，未经授权不得 push。
+权威交付基线：`delivery/dlv00-clean-baseline@90e4c80c31c91d2cf1998d793ad9dd9035c9b258`（ACI-0148 已独立复核 PASS、所有者接受并本地合入）。origin 仍为 `33714c2`，未经授权不得 push。
 
 本路线图只给出推荐顺序。执行者仍须按 `AI-ONDUTY.md` → 受控工单/Task Handoff → 本文件 → 交付计划的唯一真相链重新核对。
 
@@ -14,8 +14,9 @@
 4. `ACI-0146` 本机合成 ERPNext 库存过账与对账已独立复核 PASS（VR-014601），经所有者最终人工验收并授权本地合入 delivery/dlv00-clean-baseline。
 5. `ACI-0147` 本机合成 ERPNext 门诊收费/收款/发票过账已独立复核 PASS（VR-014701），经所有者最终人工验收并授权本地合入 delivery/dlv00-clean-baseline。
 6. `ACI-0148` 本机合成 ERPNext 退款与发票作废已独立复核 PASS（VR-014801），经所有者最终人工验收并授权本地合入 delivery/dlv00-clean-baseline。
-7. 未经另发指令，严禁部署或标记 `PRODUCTION_READY`，严禁 push origin。
-8. D-06A/D-06B/D-07 在无真实数据/设备/真人试点时可暂缓。
+7. `ACI-0149` 本机合成 ERPNext 日结只读聚合 live 联调候选待独立复核；实施者 `cursor@host` 不得自我最终验收、merge、push 或 deploy。
+8. 未经另发指令，严禁部署或标记 `PRODUCTION_READY`，严禁 push origin。
+9. D-06A/D-06B/D-07 在无真实数据/设备/真人试点时可暂缓。
 
 ## 推荐顺序
 
@@ -27,9 +28,10 @@
 |    4 | `ACI-0146` ERP 库存过账与对账 live   | `ACCEPTED`                   | 已通过 VR-014601 独立复核、所有者最终人工验收并授权本地合入。未 push origin   |
 |    5 | `ACI-0147` ERP 收费/收款/发票 live   | `ACCEPTED`                   | 已通过 VR-014701 独立复核、所有者最终人工验收并授权本地合入。未 push origin   |
 |    6 | `ACI-0148` ERP 退款/作废 live        | `ACCEPTED`                   | 已通过 VR-014801 独立复核、所有者最终人工验收并授权本地合入。未 push origin   |
-|    7 | D-06A / D-06B / D-07 与第 13.1 节    | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                              |
-|    8 | 受控真实试点                         | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                        |
-|    9 | 第 13.2 节正式上线签字               | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                        |
+|    7 | `ACI-0149` ERP 日结只读聚合 live     | `AWAITING_VALIDATION`        | 本机合成实验室只读日结；须独立复核后才能验收合入。未 push origin              |
+|    8 | D-06A / D-06B / D-07 与第 13.1 节    | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                              |
+|    9 | 受控真实试点                         | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                        |
+|   10 | 第 13.2 节正式上线签字               | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                        |
 
 ## ACI-0145 执行边界
 
@@ -60,6 +62,14 @@
 - 只复用 ACI-0130 既有退款/作废语义，扩展 `ErpNextBillingWriter` 的 REST adapter 与本机合成 live 对账。
 - 退款 ERP 唯一幂等引用必须由 Payment Entry 的唯一字段强制，kind 为 `PAYMENT_REFUND`；作废针对原发票 identity 执行 cancel，不能只依赖进程内查询或备注文本。
 - 只允许合成 Customer 与服务 Item；禁止真实患者、真实财务数据、日结自动调账与生产凭据。
+- server 运行时与 Billing Provider 保持锁闭，直到 durable 仓储、诊所到 ERP 公司/客户映射及最小权限凭据另行受控验收。
+- 实施者 `cursor@host` 不得自我最终验收、merge、push 或 deploy。
+
+## ACI-0149 执行边界
+
+- 只复用 ACI-0130 既有日结聚合语义，扩展 `ErpNextBillingWriter.queryDailyClose` 的 REST 只读对账。
+- 日结按发票营业日与 tenant/clinic 过滤；`varianceAdjusted` 恒为 false；禁止 GL 调账、锁账或盘点录入。
+- 只允许合成 Customer 与服务 Item；禁止真实患者、真实财务数据与生产凭据。
 - server 运行时与 Billing Provider 保持锁闭，直到 durable 仓储、诊所到 ERP 公司/客户映射及最小权限凭据另行受控验收。
 - 实施者 `cursor@host` 不得自我最终验收、merge、push 或 deploy。
 

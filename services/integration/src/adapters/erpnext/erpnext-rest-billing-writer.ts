@@ -2,12 +2,16 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 import {
   erpNextBillingMappingVersion,
+  erpNextDailyCloseContractVersion,
   ErpNextBillingWriteError,
   type ErpBillingDocumentKind,
   type ErpBillingIdentity,
   type ErpBillingQueryInput,
   type ErpBillingReceipt,
   type ErpBillingRejectionCode,
+  type ErpDailyClosePaymentMethod,
+  type ErpDailyCloseQueryInput,
+  type ErpDailyCloseResult,
   type ErpNextBillingWriter,
   type ErpPaymentEntryInput,
   type ErpRefundEntryInput,
@@ -68,6 +72,11 @@ const paymentInputSchema = identitySchema.extend({
 });
 
 const hashSchema = z.string().regex(/^[a-f0-9]{64}$/);
+const invoiceItemSchema = z.object({
+  item_code: nonEmpty,
+  item_name: z.string().trim().min(1).max(140).optional(),
+  amount: z.unknown(),
+});
 const invoiceRecordSchema = z.object({
   name: nonEmpty,
   docstatus: z.union([z.literal(0), z.literal(1), z.literal(2)]),
@@ -75,11 +84,16 @@ const invoiceRecordSchema = z.object({
   currency: z.literal("CNY"),
   grand_total: z.unknown(),
   outstanding_amount: z.unknown(),
+  posting_date: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional(),
   custom_ai_clinic_operation_hash: hashSchema,
   custom_ai_clinic_payload_hash: hashSchema,
   custom_ai_clinic_tenant_id: nonEmpty,
   custom_ai_clinic_clinic_id: nonEmpty,
   custom_ai_clinic_mapping_version: z.literal(MAPPING_VERSION),
+  items: z.array(invoiceItemSchema).optional(),
 });
 const paymentRecordSchema = z.object({
   name: nonEmpty,
@@ -87,11 +101,23 @@ const paymentRecordSchema = z.object({
   party: nonEmpty,
   paid_amount: z.unknown(),
   payment_type: z.enum(["Receive", "Pay"]).optional(),
+  mode_of_payment: z.string().trim().min(1).max(140).optional(),
   custom_ai_clinic_operation_hash: hashSchema,
   custom_ai_clinic_payload_hash: hashSchema,
   custom_ai_clinic_tenant_id: nonEmpty,
   custom_ai_clinic_clinic_id: nonEmpty,
   custom_ai_clinic_mapping_version: z.literal(MAPPING_VERSION),
+});
+const dailyCloseQuerySchema = z.strictObject({
+  scope: scopeSchema,
+  correlationId: nonEmpty,
+  businessDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  clinicTimezone: z.string().trim().min(1).max(64),
+  currency: z.literal("CNY"),
+});
+const DAILY_CLOSE_PAGE_LIMIT = 500;
+const dailyCloseListResponseSchema = z.object({
+  data: z.array(z.unknown()).max(DAILY_CLOSE_PAGE_LIMIT),
 });
 type SalesInvoiceRecord = z.infer<typeof invoiceRecordSchema>;
 type PaymentEntryRecord = z.infer<typeof paymentRecordSchema>;
@@ -290,6 +316,19 @@ function rejectionFrom(
 
 function valueIsRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object";
+}
+
+function mapModeOfPayment(
+  value: string | undefined,
+): ErpDailyClosePaymentMethod | undefined {
+  if (value === "Cash") return "CASH";
+  return undefined;
+}
+
+function addMinor(left: number, right: number): number {
+  const next = left + right;
+  if (!Number.isSafeInteger(next) || next < 0) throw invalidResponse();
+  return next;
 }
 
 function customFields(
@@ -557,6 +596,146 @@ export class ErpNextRestBillingWriter implements ErpNextBillingWriter {
       };
     }
     return await this.finishVoid(existing.document);
+  }
+
+  async queryDailyClose(
+    rawInput: ErpDailyCloseQueryInput,
+  ): Promise<ErpDailyCloseResult> {
+    const parsed = dailyCloseQuerySchema.safeParse(rawInput);
+    if (!parsed.success) throw invalidInput();
+    const input = parsed.data;
+    const invoices = await this.listInvoicesForBusinessDate(input);
+    if (invoices.state === "UNKNOWN") return { outcome: "UNKNOWN" };
+    const posted = invoices.documents.filter((row) => row.docstatus === 1);
+    const voided = invoices.documents.filter((row) => row.docstatus === 2);
+    const scopedNames = [...posted, ...voided].map((row) => row.name);
+    const payments =
+      scopedNames.length === 0
+        ? { state: "FOUND" as const, documents: [] }
+        : await this.listPaymentsForInvoices(input, scopedNames);
+    if (payments.state === "UNKNOWN") return { outcome: "UNKNOWN" };
+
+    let postedChargeTotalMinor = 0;
+    let outstandingTotalMinor = 0;
+    let voidedChargeTotalMinor = 0;
+    const byServiceItem = new Map<
+      string,
+      {
+        erpItemCode: string;
+        serviceName: string;
+        postedChargeTotalMinor: number;
+        postedChargeCount: number;
+      }
+    >();
+
+    for (const invoice of posted) {
+      const grand = erpAmountToMinorUnits(invoice.grand_total);
+      const outstanding = erpAmountToMinorUnits(invoice.outstanding_amount);
+      if (grand === undefined || outstanding === undefined) {
+        throw invalidResponse();
+      }
+      if (outstanding > grand) throw invalidResponse();
+      postedChargeTotalMinor = addMinor(postedChargeTotalMinor, grand);
+      outstandingTotalMinor = addMinor(outstandingTotalMinor, outstanding);
+      const detailed = await this.findDocumentByName(invoice.name);
+      if (detailed.state === "UNKNOWN") return { outcome: "UNKNOWN" };
+      if (detailed.state !== "FOUND") throw invalidResponse();
+      const items = detailed.document.items ?? [];
+      if (items.length === 0) throw invalidResponse();
+      for (const item of items) {
+        const amount = erpAmountToMinorUnits(item.amount);
+        if (amount === undefined) throw invalidResponse();
+        const existing = byServiceItem.get(item.item_code);
+        const serviceName = item.item_name ?? item.item_code;
+        if (existing) {
+          existing.postedChargeTotalMinor = addMinor(
+            existing.postedChargeTotalMinor,
+            amount,
+          );
+          existing.postedChargeCount += 1;
+        } else {
+          byServiceItem.set(item.item_code, {
+            erpItemCode: item.item_code,
+            serviceName,
+            postedChargeTotalMinor: amount,
+            postedChargeCount: 1,
+          });
+        }
+      }
+    }
+
+    for (const invoice of voided) {
+      const grand = erpAmountToMinorUnits(invoice.grand_total);
+      if (grand === undefined) throw invalidResponse();
+      voidedChargeTotalMinor = addMinor(voidedChargeTotalMinor, grand);
+    }
+
+    const methodTotals: Record<
+      ErpDailyClosePaymentMethod,
+      { receivedMinor: number; refundMinor: number }
+    > = {
+      CASH: { receivedMinor: 0, refundMinor: 0 },
+      EXTERNAL_CONFIRMED: { receivedMinor: 0, refundMinor: 0 },
+    };
+
+    for (const payment of payments.documents) {
+      const method = mapModeOfPayment(payment.mode_of_payment);
+      if (!method) throw invalidResponse();
+      const amount = erpAmountToMinorUnits(payment.paid_amount);
+      if (amount === undefined) throw invalidResponse();
+      if (payment.payment_type === "Receive") {
+        methodTotals[method].receivedMinor = addMinor(
+          methodTotals[method].receivedMinor,
+          amount,
+        );
+      } else if (payment.payment_type === "Pay") {
+        methodTotals[method].refundMinor = addMinor(
+          methodTotals[method].refundMinor,
+          amount,
+        );
+      } else {
+        throw invalidResponse();
+      }
+    }
+
+    const refundTotalMinor = addMinor(
+      methodTotals.CASH.refundMinor,
+      methodTotals.EXTERNAL_CONFIRMED.refundMinor,
+    );
+    const receivedTotalMinor = postedChargeTotalMinor - outstandingTotalMinor;
+    if (!Number.isSafeInteger(receivedTotalMinor) || receivedTotalMinor < 0) {
+      throw invalidResponse();
+    }
+    const varianceMinor =
+      postedChargeTotalMinor - receivedTotalMinor - outstandingTotalMinor;
+
+    return {
+      outcome: "READY",
+      businessDate: input.businessDate,
+      clinicTimezone: input.clinicTimezone,
+      currency: "CNY",
+      dailyCloseContractVersion: erpNextDailyCloseContractVersion,
+      postedChargeTotalMinor,
+      postedChargeCount: posted.length,
+      voidedChargeCount: voided.length,
+      voidedChargeTotalMinor,
+      receivedTotalMinor,
+      outstandingTotalMinor,
+      refundTotalMinor,
+      varianceMinor,
+      varianceAdjusted: false,
+      byPaymentMethod: (["CASH", "EXTERNAL_CONFIRMED"] as const).map(
+        (method) => ({
+          method,
+          receivedMinor: methodTotals[method].receivedMinor,
+          refundMinor: methodTotals[method].refundMinor,
+          netMinor:
+            methodTotals[method].receivedMinor -
+            methodTotals[method].refundMinor,
+        }),
+      ),
+      byServiceItem: [...byServiceItem.values()],
+    };
   }
 
   private identityOf(input: ErpBillingIdentity): ErpBillingIdentity {
@@ -1057,6 +1236,153 @@ export class ErpNextRestBillingWriter implements ErpNextBillingWriter {
         },
       ],
     };
+  }
+
+  private async listInvoicesForBusinessDate(
+    input: ErpDailyCloseQueryInput,
+  ): Promise<
+    { state: "FOUND"; documents: SalesInvoiceRecord[] } | { state: "UNKNOWN" }
+  > {
+    return await this.listDailyCloseDocuments(
+      SALES_INVOICE_PATH,
+      "Sales Invoice",
+      [
+        "name",
+        "docstatus",
+        "customer",
+        "currency",
+        "grand_total",
+        "outstanding_amount",
+        "posting_date",
+        "custom_ai_clinic_operation_hash",
+        "custom_ai_clinic_payload_hash",
+        "custom_ai_clinic_tenant_id",
+        "custom_ai_clinic_clinic_id",
+        "custom_ai_clinic_mapping_version",
+      ],
+      [
+        [
+          "Sales Invoice",
+          "custom_ai_clinic_tenant_id",
+          "=",
+          input.scope.tenantId,
+        ],
+        [
+          "Sales Invoice",
+          "custom_ai_clinic_clinic_id",
+          "=",
+          input.scope.clinicId,
+        ],
+        [
+          "Sales Invoice",
+          "custom_ai_clinic_mapping_version",
+          "=",
+          MAPPING_VERSION,
+        ],
+        ["Sales Invoice", "posting_date", "=", input.businessDate],
+      ],
+      invoiceRecordSchema,
+      (document) =>
+        document.custom_ai_clinic_tenant_id === input.scope.tenantId &&
+        document.custom_ai_clinic_clinic_id === input.scope.clinicId &&
+        document.custom_ai_clinic_mapping_version === MAPPING_VERSION &&
+        (document.posting_date === undefined ||
+          document.posting_date === input.businessDate),
+    );
+  }
+
+  private async listPaymentsForInvoices(
+    input: ErpDailyCloseQueryInput,
+    invoiceNames: readonly string[],
+  ): Promise<
+    { state: "FOUND"; documents: PaymentEntryRecord[] } | { state: "UNKNOWN" }
+  > {
+    return await this.listDailyCloseDocuments(
+      PAYMENT_ENTRY_PATH,
+      "Payment Entry",
+      [
+        "name",
+        "docstatus",
+        "party",
+        "paid_amount",
+        "payment_type",
+        "mode_of_payment",
+        "custom_ai_clinic_operation_hash",
+        "custom_ai_clinic_payload_hash",
+        "custom_ai_clinic_tenant_id",
+        "custom_ai_clinic_clinic_id",
+        "custom_ai_clinic_mapping_version",
+      ],
+      [
+        [
+          "Payment Entry",
+          "custom_ai_clinic_tenant_id",
+          "=",
+          input.scope.tenantId,
+        ],
+        [
+          "Payment Entry",
+          "custom_ai_clinic_clinic_id",
+          "=",
+          input.scope.clinicId,
+        ],
+        [
+          "Payment Entry",
+          "custom_ai_clinic_mapping_version",
+          "=",
+          MAPPING_VERSION,
+        ],
+        ["Payment Entry", "docstatus", "=", 1],
+        ["Payment Entry Reference", "reference_doctype", "=", "Sales Invoice"],
+        ["Payment Entry Reference", "reference_name", "in", invoiceNames],
+      ],
+      paymentRecordSchema,
+      (document) =>
+        document.custom_ai_clinic_tenant_id === input.scope.tenantId &&
+        document.custom_ai_clinic_clinic_id === input.scope.clinicId &&
+        document.custom_ai_clinic_mapping_version === MAPPING_VERSION &&
+        document.docstatus === 1,
+    );
+  }
+
+  private async listDailyCloseDocuments<T>(
+    path: string,
+    _doctype: string,
+    fields: string[],
+    filters: unknown[],
+    schema: z.ZodType<T>,
+    assertScope: (document: T) => boolean,
+  ): Promise<{ state: "FOUND"; documents: T[] } | { state: "UNKNOWN" }> {
+    const params = new URLSearchParams({
+      fields: JSON.stringify(fields),
+      filters: JSON.stringify(filters),
+      limit_page_length: String(DAILY_CLOSE_PAGE_LIMIT),
+    });
+    const response = await this.request(`${path}?${params}`, { method: "GET" });
+    if (!response) return { state: "UNKNOWN" };
+    if (!response.ok) {
+      if (response.status >= 500) return { state: "UNKNOWN" };
+      if (response.status === 401 || response.status === 403) {
+        throw new ErpNextBillingWriteError(
+          "ERPNEXT_BILLING_WRITE_UNAUTHORIZED",
+          false,
+        );
+      }
+      throw invalidResponse();
+    }
+    const list = dailyCloseListResponseSchema.safeParse(response.body);
+    if (!list.success) throw invalidResponse();
+    if (list.data.data.length >= DAILY_CLOSE_PAGE_LIMIT) {
+      throw invalidResponse();
+    }
+    const documents: T[] = [];
+    for (const row of list.data.data) {
+      const document = schema.safeParse(row);
+      if (!document.success) throw invalidResponse();
+      if (!assertScope(document.data)) throw invalidResponse();
+      documents.push(document.data);
+    }
+    return { state: "FOUND", documents };
   }
 
   private async findInvoice(

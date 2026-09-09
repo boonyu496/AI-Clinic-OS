@@ -60,6 +60,58 @@ export interface ErpBillingReceipt {
   rejectionCode?: ErpBillingRejectionCode;
 }
 
+export const erpNextDailyCloseContractVersion =
+  "aci0130-daily-close-v1" as const;
+
+export type ErpDailyClosePaymentMethod = "CASH" | "EXTERNAL_CONFIRMED";
+
+export interface ErpDailyCloseQueryInput {
+  scope: ResourceScope;
+  correlationId: string;
+  businessDate: string;
+  clinicTimezone: string;
+  currency: "CNY";
+}
+
+export interface ErpDailyClosePaymentMethodRow {
+  method: ErpDailyClosePaymentMethod;
+  receivedMinor: number;
+  refundMinor: number;
+  netMinor: number;
+}
+
+export interface ErpDailyCloseServiceItemRow {
+  erpItemCode: string;
+  serviceName: string;
+  postedChargeTotalMinor: number;
+  postedChargeCount: number;
+}
+
+export interface ErpDailyCloseSummary {
+  outcome: "READY";
+  businessDate: string;
+  clinicTimezone: string;
+  currency: "CNY";
+  dailyCloseContractVersion: typeof erpNextDailyCloseContractVersion;
+  postedChargeTotalMinor: number;
+  postedChargeCount: number;
+  voidedChargeCount: number;
+  voidedChargeTotalMinor: number;
+  receivedTotalMinor: number;
+  outstandingTotalMinor: number;
+  refundTotalMinor: number;
+  varianceMinor: number;
+  varianceAdjusted: false;
+  byPaymentMethod: readonly ErpDailyClosePaymentMethodRow[];
+  byServiceItem: readonly ErpDailyCloseServiceItemRow[];
+}
+
+export interface ErpDailyCloseUnknown {
+  outcome: "UNKNOWN";
+}
+
+export type ErpDailyCloseResult = ErpDailyCloseSummary | ErpDailyCloseUnknown;
+
 export interface ErpNextBillingWriter {
   postInvoice(input: ErpSalesInvoiceInput): Promise<ErpBillingReceipt>;
   queryInvoice(
@@ -74,6 +126,7 @@ export interface ErpNextBillingWriter {
     input: ErpBillingIdentity,
   ): Promise<ErpBillingReceipt | undefined>;
   voidInvoice(input: ErpBillingIdentity): Promise<ErpBillingReceipt>;
+  queryDailyClose(input: ErpDailyCloseQueryInput): Promise<ErpDailyCloseResult>;
 }
 
 export type ErpNextBillingWriteErrorCode =

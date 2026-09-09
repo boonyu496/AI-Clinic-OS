@@ -8,38 +8,23 @@
 
 ## 当前在岗状态
 
-| 字段         | 值                                               |
-| ------------ | ------------------------------------------------ |
-| 状态         | `FREE`                                           |
-| 在岗 AI      | —                                                |
-| 上岗时间     | —                                                |
-| 最后活动时间 | —                                                |
-| 当前主线任务 | —（领取时填写，须映射到交付计划工作包/子工作项） |
-| 允许修改路径 | —                                                |
-| 起始 SHA     | —                                                |
-| 计划检查     | —                                                |
+| 字段         | 值                                                                                                                                                                                                 |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 状态         | `ACTIVE`                                                                                                                                                                                           |
+| 在岗 AI      | `cursor@host`                                                                                                                                                                                      |
+| 上岗时间     | `2026-09-09 17:30:00 +08:00`                                                                                                                                                                       |
+| 最后活动时间 | `2026-09-09 18:20:00 +08:00`                                                                                                                                                                       |
+| 当前主线任务 | `ACI-0149` 本机合成 ERPNext 日结聚合只读对账 live 联调（OPS-01 / 交付计划 §7.4；依赖 ACI-0130/0148）                                                                                               |
+| 允许修改路径 | `services/integration/src/adapters/erpnext/**`、`services/integration/src/ports/erpnext-billing-writer.ts`、`services/integration/src/testing/live/**`、`infra/docker/erpnext-lab/**`、`docs/04-ERPNEXT-DATA-MODEL.md`、`docs/05-INTEGRATION-CONTRACT.md`、`docs/15-DEPLOYMENT.md`、`docs/governance/NEXT-TASK-ROADMAP.md`、`.agents/work-items/**`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:/Temp/ai-clinic-os-handoff.md` |
+| 起始 SHA     | `90e4c80c31c91d2cf1998d793ad9dd9035c9b258`（`delivery/dlv00-clean-baseline`）                                                                                                                       |
+| 计划检查     | 单元测试、本机合成 ERPNext live、Integration/Doctor Web 回归、typecheck、lint、敏感日志扫描、治理三检                                                                                             |
 
 ## 上一次离岗小结
 
-| 字段             | 值                                                                                                                                                                                                                                                                        |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 上一在岗 AI      | `copilot@host`                                                                                                                                                                                                                                                            |
-| 结果指针         | 主线 `delivery/dlv00-clean-baseline`（编译全绿）已迁入治理与归档；worktree 42→**1**、分支已收敛；salvage/\* 已抢救+远程备份；已创建受控评估工单 **ACI-0133**（评估 patient-confirmation 候选并入，门禁全过）；详见 `AI-HANDOFF.md` 最新记录                               |
-| 剩余风险         | ACI-0133 评估尚未执行；`salvage/dec01-pc01-patient-confirmation`（含完整 patient-confirmation 实现，dlv00 尚无，且迁移 0007 与主线冲突）待评估裁定；回退依据 `backup/gov-4d1a134`、`stash@{0}`、`delivery/p0-doctor-workspace`、`archive/*` 标签、origin 分支——勿随意清理 |
-| 下一步明确动作   | ① 下一在岗 AI 领取 **ACI-0133**，检出 salvage 到独立评估 worktree 做只读评估并产出 `agent-outputs/ACI-0133.json`；② 其他 AI 独立复审；③ 若建议并入，另立 HIGH 风险实现工单走所有者门禁                                                                                    |
-| 下一个可领取任务 | **ACI-0133**（评估 patient-confirmation 候选并入）；其余见 `docs/governance/NEXT-TASK-ROADMAP.md` 与 `DLV00-SUB-WORK-ITEM-QUEUE.md`；切换 AI 前确认本文件为 `FREE`                                                                                                        |
-
-<!--
-上岗填写示例（把整段"当前在岗状态"表替换为实际值）：
-
-| 状态         | `ACTIVE`                                              |
-| 在岗 AI      | `copilot@host`                                        |
-| 上岗时间     | 2026-09-04 15:30 +08:00                               |
-| 最后活动时间 | 2026-09-04 15:30 +08:00                               |
-| 当前主线任务 | ACI-0112（映射交付计划 WP-xx 子工作项 y）             |
-| 允许修改路径 | services/integration/src/**, docs/governance/**       |
-| 起始 SHA     | 95ea59619b28                                          |
-| 计划检查     | pnpm lint + typecheck + integration test              |
-
-离岗时把状态改回 `FREE`，并填写"上一次离岗小结"。
--->
+| 字段             | 值                                                                                                                                                                                                 |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 上一在岗 AI      | `antigravity@host`                                                                                                                                                                                 |
+| 结果指针         | ACI-0148 独立复核 PASS（VR-014801），项目所有者最终人工验收并授权合入；交付基线 `delivery/dlv00-clean-baseline` 已快进至 `90e4c80`。                                                              |
+| 剩余风险         | 未 push origin；未 deploy；生产 server 与 Billing Provider 未装配；日结 adapter 未完成自证；真实 ERPNext 未开通。                                                                                  |
+| 下一步明确动作   | 完成 ACI-0149 单元/live 与门禁后交给非 cursor@host 独立复核。未经另发明确书面指令，严禁 push origin 或 deploy。                                                                                    |
+| 下一个可领取任务 | ACI-0149（实施中，`cursor@host`）                                                                                                                                                                  |

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0149-ERPNEXT-DAILY-CLOSE-LIVE-LOCAL-ONLY",
+  "work_item_id": "ACI-0149",
+  "state": "GRANTED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_EXECUTION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner confirmation in the current Cursor conversation",
+  "owner_instruction_summary": "继续执行ACI-0149",
+  "task_establishment_authorized": true,
+  "execution_authorized": true,
+  "required_evidence": [
+    "queryDailyClose is read-only and never posts, submits, cancels or adjusts ERP financial documents",
+    "same tenant/clinic/businessDate aggregation matches posted Sales Invoice totals, net received, outstanding and refund Payment Entries",
+    "varianceAdjusted is always false and no GL journal or lock is written",
+    "documents from another tenant or clinic are excluded",
+    "timeout or unparseable ERP amounts return UNKNOWN without fabricating a balanced close",
+    "implementation candidate receives independent review by a principal other than cursor@host"
+  ],
+  "note": "This gate authorizes only the local loopback synthetic ERPNext daily-close read slice. It is not production ERP authorization, daily-close adjustment, clinic release, merge, push or deploy approval.",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0149-owner-execution-authorization.json",
+    "integrity_sha256": "de2ed397b71cc8a8f36b0321a8d70fdcf563923f4ddd8af2ea6ba26d51188bd0"
+  },
+  "integrity_sha256": "a0149e01c0de0000000000000000000000000000000000000000000000000002"
+}

@@ -546,4 +546,207 @@ describe("ErpNextRestBillingWriter", () => {
     expect(fetchImpl).toHaveBeenCalledTimes(1);
     expect(fetchImpl.mock.calls[0]?.[1]?.method).toBe("GET");
   });
+
+  const dailyCloseQuery = {
+    scope: { tenantId: "tenant-a", clinicId: "clinic-a" },
+    correlationId: "correlation-daily-close",
+    businessDate: "2026-09-09",
+    clinicTimezone: "Asia/Shanghai",
+    currency: "CNY" as const,
+  };
+
+  it("returns READY zeros for an empty scoped business date without writing", async () => {
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(response(200, { data: [] }));
+
+    await expect(
+      writer(fetchImpl).queryDailyClose(dailyCloseQuery),
+    ).resolves.toMatchObject({
+      outcome: "READY",
+      businessDate: "2026-09-09",
+      clinicTimezone: "Asia/Shanghai",
+      currency: "CNY",
+      dailyCloseContractVersion: "aci0130-daily-close-v1",
+      postedChargeTotalMinor: 0,
+      postedChargeCount: 0,
+      voidedChargeCount: 0,
+      voidedChargeTotalMinor: 0,
+      receivedTotalMinor: 0,
+      outstandingTotalMinor: 0,
+      refundTotalMinor: 0,
+      varianceMinor: 0,
+      varianceAdjusted: false,
+      byPaymentMethod: [
+        {
+          method: "CASH",
+          receivedMinor: 0,
+          refundMinor: 0,
+          netMinor: 0,
+        },
+        {
+          method: "EXTERNAL_CONFIRMED",
+          receivedMinor: 0,
+          refundMinor: 0,
+          netMinor: 0,
+        },
+      ],
+      byServiceItem: [],
+    });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(fetchImpl.mock.calls[0]?.[1]?.method).toBe("GET");
+    expect(String(fetchImpl.mock.calls[0]?.[0])).toContain("Sales%20Invoice");
+  });
+
+  it("aggregates posted invoice, cash receive and refund without mutating ERP", async () => {
+    const listedInvoice = {
+      ...postedInvoice("ACC-SINV-2026-00041", 80),
+      posting_date: "2026-09-09",
+    };
+    const detailedInvoice = {
+      ...listedInvoice,
+      items: [
+        {
+          item_code: "ACI0147-SYNTH-CONSULT",
+          item_name: "Synthetic consult",
+          amount: 100,
+        },
+      ],
+    };
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(response(200, { data: [listedInvoice] }))
+      .mockResolvedValueOnce(
+        response(200, {
+          data: [
+            { ...postedPayment("ACC-PAY-2026-00041"), mode_of_payment: "Cash" },
+            { ...postedRefund("ACC-PAY-2026-00042"), mode_of_payment: "Cash" },
+          ],
+        }),
+      )
+      .mockResolvedValueOnce(response(200, { data: detailedInvoice }));
+
+    await expect(
+      writer(fetchImpl).queryDailyClose(dailyCloseQuery),
+    ).resolves.toEqual({
+      outcome: "READY",
+      businessDate: "2026-09-09",
+      clinicTimezone: "Asia/Shanghai",
+      currency: "CNY",
+      dailyCloseContractVersion: "aci0130-daily-close-v1",
+      postedChargeTotalMinor: 10_000,
+      postedChargeCount: 1,
+      voidedChargeCount: 0,
+      voidedChargeTotalMinor: 0,
+      receivedTotalMinor: 2_000,
+      outstandingTotalMinor: 8_000,
+      refundTotalMinor: 2_000,
+      varianceMinor: 0,
+      varianceAdjusted: false,
+      byPaymentMethod: [
+        {
+          method: "CASH",
+          receivedMinor: 4_000,
+          refundMinor: 2_000,
+          netMinor: 2_000,
+        },
+        {
+          method: "EXTERNAL_CONFIRMED",
+          receivedMinor: 0,
+          refundMinor: 0,
+          netMinor: 0,
+        },
+      ],
+      byServiceItem: [
+        {
+          erpItemCode: "ACI0147-SYNTH-CONSULT",
+          serviceName: "Synthetic consult",
+          postedChargeTotalMinor: 10_000,
+          postedChargeCount: 1,
+        },
+      ],
+    });
+    expect(fetchImpl).toHaveBeenCalledTimes(3);
+    expect(
+      fetchImpl.mock.calls.every((call) => call[1]?.method === "GET"),
+    ).toBe(true);
+  });
+
+  it("counts voided invoices separately from posted totals", async () => {
+    const listedPosted = {
+      ...postedInvoice("ACC-SINV-2026-00051"),
+      posting_date: "2026-09-09",
+    };
+    const listedVoided = {
+      ...cancelledInvoice("ACC-SINV-2026-00052"),
+      posting_date: "2026-09-09",
+    };
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(
+        response(200, { data: [listedPosted, listedVoided] }),
+      )
+      .mockResolvedValueOnce(response(200, { data: [] }))
+      .mockResolvedValueOnce(
+        response(200, {
+          data: {
+            ...listedPosted,
+            items: [
+              {
+                item_code: "ACI0147-SYNTH-CONSULT",
+                item_name: "Synthetic consult",
+                amount: 100,
+              },
+            ],
+          },
+        }),
+      );
+
+    await expect(
+      writer(fetchImpl).queryDailyClose(dailyCloseQuery),
+    ).resolves.toMatchObject({
+      outcome: "READY",
+      postedChargeTotalMinor: 10_000,
+      postedChargeCount: 1,
+      voidedChargeCount: 1,
+      voidedChargeTotalMinor: 10_000,
+      receivedTotalMinor: 0,
+      outstandingTotalMinor: 10_000,
+      refundTotalMinor: 0,
+      varianceAdjusted: false,
+    });
+  });
+
+  it("fails closed when a listed invoice belongs to another tenant", async () => {
+    const fetchImpl = vi.fn<typeof fetch>().mockResolvedValue(
+      response(200, {
+        data: [
+          {
+            ...postedInvoice("ACC-SINV-2026-00061"),
+            custom_ai_clinic_tenant_id: "tenant-b",
+            posting_date: "2026-09-09",
+          },
+        ],
+      }),
+    );
+
+    await expect(
+      writer(fetchImpl).queryDailyClose(dailyCloseQuery),
+    ).rejects.toEqual(
+      new ErpNextBillingWriteError(
+        "ERPNEXT_BILLING_WRITE_INVALID_RESPONSE",
+        false,
+      ),
+    );
+  });
+
+  it("returns UNKNOWN after a daily-close timeout without fabricating totals", async () => {
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockRejectedValue(new DOMException("aborted", "AbortError"));
+
+    await expect(
+      writer(fetchImpl).queryDailyClose(dailyCloseQuery),
+    ).resolves.toEqual({ outcome: "UNKNOWN" });
+  });
 });

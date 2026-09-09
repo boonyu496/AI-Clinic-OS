@@ -62,6 +62,14 @@
 - 作废针对原发票 identity 调用 Sales Invoice `cancel`，不另写第二套操作散列。仅当净已收为零时允许 cancel；仍有净收款时 `VOID_REQUIRES_FULL_REFUND`。已 cancel（`docstatus=2`）的重放保持幂等，且只有确认 `docstatus=2` 后才报告作废 `POSTED`。
 - 本切片不实现日结自动调账，也不把 Credit Note 作为主退款路径。生产 Billing Provider 与 server 仍未装配。
 
+## ACI-0149 日结只读聚合
+
+- Integration 按营业日、tenant 与 clinic 只读聚合 ERPNext `Sales Invoice` 与已提交 `Payment Entry`；`queryDailyClose` 只使用 GET，不得 POST、submit、cancel 或写入 GL/锁账。
+- 已过账收费来自 `docstatus=1` 的发票 `grand_total`；实收为净已收（`grand_total - outstanding_amount`）；欠款为 `outstanding_amount`；退款为分配到当日发票的 `payment_type=Pay` 单据。
+- 按支付方式汇总现金收款与退款；本机实验室无外部已确认通道，`EXTERNAL_CONFIRMED` 保持为 0。
+- `varianceAdjusted` 恒为 false。差异只显示，禁止自动调账、锁账或盘点录入。超时或金额无法精确解析时返回 `UNKNOWN`，不得伪造已平日结。
+- mapping version 保持 `aci0147-billing-posting-v1`；日结契约版本保持 `aci0130-daily-close-v1`。生产 Billing Provider 与 server 仍未装配。
+
 ## ACI-0130 作废、退款与日结
 
 - 收费、付款、退款和日结仍以 ERPNext/Marley 为经营事实源；Integration 收费单是协调视图，禁止硬删。

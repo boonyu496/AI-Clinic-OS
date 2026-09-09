@@ -78,6 +78,7 @@
 | ACI-0129 | 收费单据 + 全额/部分付款/欠款（Decimal 金额语义） | 4    | ACI-0125      | domain/billing.ts 扩展、routes/billing*            | 1                | 价目来源确认                            |
 | ACI-0147 | ERPNext 收费/收款 REST 过账 + 合成 live 对账      | 3    | ACI-0129/0145 | adapters/erpnext/**、本机实验室 fixture、live 测试 | 0                | ACCEPTED；VR-014701 PASS / 所有者已验收 |
 | ACI-0148 | ERPNext 退款/作废 REST 过账 + 合成 live 对账      | 3    | ACI-0130/0147 | adapters/erpnext/**、本机实验室 fixture、live 测试 | 0                | ACCEPTED；VR-014801 PASS / 所有者已验收 |
+| ACI-0149 | ERPNext 日结只读聚合 + 合成 live 对账             | 3    | ACI-0130/0148 | adapters/erpnext/**、本机实验室 fixture、live 测试 | 0                | AWAITING_VALIDATION                     |
 | ACI-0130 | 作废/退款/冲正 + 日结聚合（差异显示，不硬删）     | 4    | ACI-0129      | 同上                                               | 1                | 日结口径确认                            |
 | ACI-0131 | 今日任务板投影（待接诊/待签/待收/待发/异常聚合）  | 3    | ACI-0126/0129 | 任务投影表 + routes/**                             | 0                | 无                                      |
 | ACI-0132 | 扫码/打印重试 + 设备映射 + 期初应收导入           | 4    | ACI-0130      | 打印/扫码 adapter、设备初盘结果（第⑥项输出）       | 0                | 设备清单确认                            |
@@ -139,5 +140,6 @@
 | ACI-0144 | 本机 loopback HTTPS 员工 OIDC + 既有 Medplum 合成实验室（证明登录走 HTTPS） | 2    | ACI-0139/0143 | `infra/docker/**`、live 测试、部署文档         | 本机合成联调方向批准（已授予）          |
 | ACI-0147 | 本机合成 ERPNext Sales Invoice / Payment Entry REST 过账与欠款对账          | 3    | ACI-0129/0145 | adapters/erpnext/**、实验室 fixture、live 测试 | ACCEPTED；VR-014701 PASS / 所有者已验收 |
 | ACI-0148 | 本机合成 ERPNext 退款 Payment Entry Pay / 未收款发票 cancel 与超退拒绝      | 3    | ACI-0130/0147 | adapters/erpnext/**、实验室 fixture、live 测试 | ACCEPTED；VR-014801 PASS / 所有者已验收 |
+| ACI-0149 | 本机合成 ERPNext 日结只读聚合（已过账/实收/欠款/退款/差异，不调账）         | 3    | ACI-0130/0148 | adapters/erpnext/**、实验室 fixture、live 测试 | AWAITING_VALIDATION                     |
 
-注：ACI-0144 不是云部署，不是 `clinic-preview.boonai.cn` 改后端。ACI-0147/ACI-0148 不是生产财务过账。
+注：ACI-0144 不是云部署，不是 `clinic-preview.boonai.cn` 改后端。ACI-0147/ACI-0148/ACI-0149 不是生产财务过账。

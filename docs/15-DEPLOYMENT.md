@@ -87,6 +87,18 @@ corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/live/a
 
 此证据只覆盖合成部分退款、超退拒绝、未收款发票作废、仍有净收款时作废拒绝、幂等重放和只读对账。它不授权日结自动调账、生产凭据、真实财务数据、server 装配、迁移或部署。
 
+ACI-0149 复用同一合成 Customer/Item，只读聚合当日 Sales Invoice 与 Payment Entry：
+
+```powershell
+$erpContainer = docker compose --env-file .env.erpnext-lab -f infra/docker/compose.erpnext-lab.yml ps -q erpnext
+docker cp infra/docker/erpnext-lab/bootstrap-aci0149-lab.py "${erpContainer}:/tmp/bootstrap-aci0149-lab.py"
+docker exec $erpContainer bench --site lab.localhost execute "exec(open('/tmp/bootstrap-aci0149-lab.py').read(), globals())"
+$env:ACI0149_LIVE_ERPNEXT = "true"
+corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/live/aci0149-erpnext-daily-close.live.test.ts
+```
+
+此证据只覆盖合成空营业日零值、部分收款与退款后的日结对账、跨 scope 隔离和作废笔数。它不授权自动调账、锁账、生产凭据、真实财务数据、server 装配、迁移或部署。
+
 ## P0 试点边界
 
 计划采用 Docker Compose + reverse proxy；Medplum、ERPNext/Marley、数据库、对象存储和自研服务保持独立容器/服务。P0 不引入 Kubernetes、Service Mesh、Kafka、OpenSearch 或 Neo4j。
