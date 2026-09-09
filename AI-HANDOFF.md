@@ -1033,3 +1033,18 @@
 - 阻塞或剩余风险：production Billing Provider 与 server 未装配；真实凭据与 clinic/company/customer 映射、日结 adapter、并发竞态、网络故障注入、真实 ERP migration 与独立复核均未完成。
 - 下一步明确动作：由非 `cursor@host` 的 verification-release 主体复核候选 exact tip `50859b88947f655ec750e0fec8813b4950b381a7`，通过后再由项目所有者决定是否接受/本地合入；未经明确授权禁止 merge、push、deploy。
 - 建议技能：`karpathy-guidelines`、`code-reviewer`。
+
+---
+
+## 2026-09-09 18:32:00 +08:00｜cursor@host｜ACI-0149 本机合成 ERPNext 日结只读聚合候选待独立复核
+
+- 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单指定 `antigravity@host`。
+- 状态：`AWAITING_VALIDATION / TESTED / SYNTHETIC ERPNext LAB`；实现提交 `5e5af4a9a3e4e894547a0e8486e9830dbaa7adcc`。隔离工作树 `C:/Temp/aci0149-erpnext-daily-close` / `cursor/aci-0149-erpnext-daily-close`。未 merge、未 push、未 deploy，不是 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 任务目标：复用 ACI-0130 既有日结聚合语义，扩展 ERPNext REST billing writer 的只读 `queryDailyClose`，并在本机 loopback 合成实验室证明已过账收费、净已收、欠款、退款、按支付方式汇总和差异；差异只显示且永不自动调账。
+- 完成结果：扩展 `ErpNextRestBillingWriter` 增加 `queryDailyClose`；只使用 GET；`varianceAdjusted` 恒为 false；timeout 或无法精确解析金额返回 `UNKNOWN`；跨 tenant/clinic 失败关闭。
+- 实际检查：23 unit tests PASS；真实合成 ERPNext live 1 test PASS（空日零值、发票 100.00、收款 40.00、退款 20.00 后欠款 80.00 / 净已收 20.00、差异 0、跨 scope 隔离、作废 1 笔）；Integration 636 + Doctor Web 35、typecheck、build、lint、敏感日志与治理三检 PASS。
+- 数据归属/权限/审计/临床安全影响：ERPNext 仍是收费/收款/退款/日结唯一事实源；未处理患者数据；未改处方签署、发药核验、FEFO 或 Safety Engine。
+- 阻塞或剩余风险：production Billing Provider 与 server 未装配；自动调账、锁账、真实凭据映射、独立复核均未完成。未 push origin。
+- 下一步明确动作：由非 `cursor@host` 主体复核候选 `5e5af4a9a3e4e894547a0e8486e9830dbaa7adcc`。未经明确授权禁止 merge、push、deploy。
+- 建议技能：`karpathy-guidelines`、`code-reviewer`。
+
