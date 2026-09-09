@@ -11,12 +11,12 @@
   "recording_clerk": "antigravity@host",
   "prior_owner_acceptance": {
     "uri": "repo://.agents/work-items/approvals/ACI-0145-owner-final-acceptance.json",
-    "integrity_sha256": "0145c001c0de0000000000000000000000000000000000000000000000000001"
+    "integrity_sha256": "1cc20bdcec6bb9e74d934ef6a06a0cea408f9066a6827a9d27bbd1c2cffc7b9d"
   },
   "reviewed_report": {
     "report_id": "VR-014501",
     "uri": "repo://.agents/work-items/validation-reports/ACI-0145-independent-review.json",
-    "integrity_sha256": "0145b001c0de0000000000000000000000000000000000000000000000000001",
+    "integrity_sha256": "cef4341e695022898ad987b6fb132be915f751f56102f445d0e60bcd10d74914",
     "conclusion": "PASS"
   },
   "candidate_implementation_commit": "a2caebfcfe587c67425f168fb9956d4949216cf4",

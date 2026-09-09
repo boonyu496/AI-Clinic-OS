@@ -17,7 +17,7 @@
     {
       "report_id": "VR-014501",
       "uri": "repo://.agents/work-items/validation-reports/ACI-0145-independent-review.json",
-      "integrity_sha256": "0145b001c0de0000000000000000000000000000000000000000000000000001",
+      "integrity_sha256": "cef4341e695022898ad987b6fb132be915f751f56102f445d0e60bcd10d74914",
       "conclusion": "PASS"
     }
   ],

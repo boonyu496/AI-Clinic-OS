@@ -50,7 +50,7 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0145-owner-final-acceptance.json",
-    "integrity_sha256": "0145c001c0de0000000000000000000000000000000000000000000000000001"
+    "integrity_sha256": "1cc20bdcec6bb9e74d934ef6a06a0cea408f9066a6827a9d27bbd1c2cffc7b9d"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0145.json",
@@ -66,7 +66,7 @@
   },
   "validation_report_ref": {
     "uri": "repo://.agents/work-items/validation-reports/ACI-0145-independent-review.json",
-    "integrity_sha256": "0145b001c0de0000000000000000000000000000000000000000000000000001"
+    "integrity_sha256": "cef4341e695022898ad987b6fb132be915f751f56102f445d0e60bcd10d74914"
   },
   "dependencies": ["ACI-0144"],
   "notes": "隔离候选由 cursor@host 实施完成；antigravity@host 独立复核签发 VR-014501 PASS；项目所有者最终人工验收并授权合入 delivery/dlv00-clean-baseline。ERPNext 仍是经营事实源。未 push、未部署。",
