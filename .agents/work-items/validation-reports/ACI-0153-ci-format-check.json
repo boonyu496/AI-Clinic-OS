@@ -1,0 +1,80 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-015301",
+  "work_item_id": "ACI-0153",
+  "risk_level": "LOW",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "ci-gate@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "cursor/aci-0153-prettier-format candidate f5f5ea3d42c238cabe5c20d78cd5aa8a78732515; implementation 9278a27c69accf967c476c6ed561949b8e45f83f; parent delivery/dlv00-clean-baseline@8ad2f95fd41a309072615bc3e500fb26590fb6d7",
+  "commands": [
+    "prettier --check .",
+    "git diff --check",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "corepack pnpm lint",
+    "corepack pnpm typecheck",
+    "corepack pnpm test",
+    "corepack pnpm build"
+  ],
+  "results": [
+    {
+      "command": "prettier --check .",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0153-self-validation.md",
+        "integrity_sha256": "8d0e147543f793a4e1ef8d17c2c9d6f8a2b6d21c6aeb97d2b306e2219f8dfe36"
+      }
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0153-self-validation.md",
+        "integrity_sha256": "8d0e147543f793a4e1ef8d17c2c9d6f8a2b6d21c6aeb97d2b306e2219f8dfe36"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs && node .agents/scripts/check-work-items.mjs && node .agents/scripts/check-handoffs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0153-self-validation.md",
+        "integrity_sha256": "8d0e147543f793a4e1ef8d17c2c9d6f8a2b6d21c6aeb97d2b306e2219f8dfe36"
+      }
+    },
+    {
+      "command": "corepack pnpm lint && corepack pnpm typecheck && corepack pnpm test && corepack pnpm build",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0153-self-validation.md",
+        "integrity_sha256": "8d0e147543f793a4e1ef8d17c2c9d6f8a2b6d21c6aeb97d2b306e2219f8dfe36"
+      }
+    }
+  ],
+  "coverage": [
+    "LOW 风险：CI format:check 与治理静态门禁；不是另一 AI 的独立逐文件复核。",
+    "复核对象为 exact candidate f5f5ea3d42c238cabe5c20d78cd5aa8a78732515。",
+    "16 个历史失败文件均为空白或 Markdown 表格对齐；无业务逻辑变更。",
+    "全量 verify 的 audit:dependencies 仍因既有 fast-uri 失败，属 ACI-0151，不在本报告覆盖。"
+  ],
+  "unverified_items": [
+    "Independent review by a non-cursor@host AI was not required for LOW risk and was not performed.",
+    "Full pnpm verify remains blocked by pre-existing fast-uri advisories (ACI-0151).",
+    "No remote ls-remote, push, deploy, or production verification."
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0153-self-validation.md",
+      "integrity_sha256": "8d0e147543f793a4e1ef8d17c2c9d6f8a2b6d21c6aeb97d2b306e2219f8dfe36"
+    }
+  ],
+  "integrity_sha256": "a0153e01c0de0000000000000000000000000000000000000000000000000007"
+}

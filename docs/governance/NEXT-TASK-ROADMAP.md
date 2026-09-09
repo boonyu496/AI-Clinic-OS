@@ -19,7 +19,7 @@
 9. `ACI-0150` 治理事实修复已独立复核 PASS（VR-015001），经所有者最终人工验收并授权本地合入 delivery/dlv00-clean-baseline。
 10. 未经另发指令，严禁部署或标记 `PRODUCTION_READY`，严禁 push origin。
 11. D-06A/D-06B/D-07 在无真实数据/设备/真人试点时可暂缓。
-12. `ACI-0153` 全仓 Prettier 格式历史债务受控整理已形成隔离候选；`format:check` 在候选上全绿。未合入前，交付基线全量 `verify` 仍会在格式门禁失败。
+12. `ACI-0153` 全仓 Prettier 格式历史债务已 OWNER_ACCEPTED，并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。未授权 push origin。
 
 ## 推荐顺序
 
@@ -27,7 +27,7 @@
 | ---: | ------------------------------------ | ---------------------------- | ----------------------------------------------------------------------------- |
 |    1 | `ACI-0144` 本机 HTTPS OIDC + Medplum | `ACCEPTED`                   | 已本地合入 `7670b56`。不是真实平台 E2E                                        |
 |    2 | `ACI-0150` 治理事实修复              | `ACCEPTED`                   | 已通过 VR-015001 独立复核、所有者最终人工验收并授权本地合入。未 push origin   |
-|    3 | `ACI-0153` 全仓 Prettier 格式债务    | `IMPLEMENTED_CANDIDATE`      | format:check 已全绿；是否本地合入须所有者决定。未授权 merge/push              |
+|    3 | `ACI-0153` 全仓 Prettier 格式债务    | `ACCEPTED`                   | 已通过 VR-015301（CI format:check）与所有者验收，授权本地合入。未 push origin |
 |    4 | 代码基线远程同步                     | `NOT_AUTHORIZED`             | 须先恢复 GitHub TLS 并用 `ls-remote` 核实；再由所有者另发普通非强制 push 指令 |
 |    5 | `ACI-0145` ERPNext/Marley 合成实验室 | `ACCEPTED`                   | 已通过 VR-014501 独立复核、所有者最终人工验收并授权本地合入。不是真实生产平台 |
 |    6 | `ACI-0146` ERP 库存过账与对账 live   | `ACCEPTED`                   | 已通过 VR-014601 独立复核、所有者最终人工验收并授权本地合入。未 push origin   |

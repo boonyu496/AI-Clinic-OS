@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0153",
+  "scope": "ACI-0153 全仓 Prettier 格式历史债务受控整理的项目所有者最终人工验收（candidate f5f5ea3d42c238cabe5c20d78cd5aa8a78732515）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-10T00:43:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "授权并执行",
+  "recording_clerk": "cursor@host",
+  "recording_clerk_note": "本文件忠实记录项目所有者对 ACI-0153 候选的明确验收与合入授权。LOW 风险：自检 + CI format:check。验收权属于 project_owner@ai-clinic-os。本记录不把实施者写成独立复核主体。",
+  "candidate_base_commit": "8ad2f95fd41a309072615bc3e500fb26590fb6d7",
+  "candidate_implementation_commit": "9278a27c69accf967c476c6ed561949b8e45f83f",
+  "candidate_tip_commit": "f5f5ea3d42c238cabe5c20d78cd5aa8a78732515",
+  "candidate_worktree": "C:/Temp/aci0153-prettier-format",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-015301",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0153-ci-format-check.json",
+      "integrity_sha256": "aff55e01a23c7a19d6416fc8b2505d36b1cabe7c8f85b717a164db46e38862f8",
+      "conclusion": "PASS",
+      "note": "LOW 风险 CI format:check 记录；不是另一 AI 的独立复核。"
+    }
+  ],
+  "verification_summary": {
+    "ci_validation": "候选 prettier --check . 全绿；lint/typecheck/test/build 与治理三检已由实施者自证。LOW 风险不强制另一 AI 独立复核。",
+    "functional_evidence": "16 个失败文件均为空白/表格对齐；无业务代码、迁移、权限或临床安全契约变更。",
+    "evidence_level": "TESTED / CI format:check PASS；不得提升为 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。",
+    "repository_state": "本指令授权将候选经治理闭环后本地 ff-only 合入 delivery/dlv00-clean-baseline；不授权 push origin、部署或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "授权并执行",
+  "boundaries": [
+    "合入源仅限干净 ACI-0153 候选及其验收/合入记录提交",
+    "禁止夹带 ACI-0151/0152 或其他未授权改动",
+    "禁止在共享脏树合入或覆盖未跟踪业务文件",
+    "本验收不构成 git push origin、部署、第 13.1 节试点或第 13.2 节正式上线授权"
+  ],
+  "integrity_sha256": "a0153e01c0de0000000000000000000000000000000000000000000000000005"
+}

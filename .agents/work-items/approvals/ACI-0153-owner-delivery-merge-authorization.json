@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0153",
+  "scope": "将已通过 CI format:check 且经所有者最终人工验收的 ACI-0153 本地 fast-forward 合入 delivery/dlv00-clean-baseline",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-10T00:43:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "授权并执行",
+  "recording_clerk": "cursor@host",
+  "prior_owner_acceptance": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0153-owner-final-acceptance.json",
+    "integrity_sha256": "ab779c3aa240129ae5c05a290c7e8a73da43719dc1ee7a7d4dfd602fb19e32ae"
+  },
+  "reviewed_report": {
+    "report_id": "VR-015301",
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0153-ci-format-check.json",
+    "integrity_sha256": "aff55e01a23c7a19d6416fc8b2505d36b1cabe7c8f85b717a164db46e38862f8",
+    "conclusion": "PASS"
+  },
+  "candidate_implementation_commit": "9278a27c69accf967c476c6ed561949b8e45f83f",
+  "candidate_tip_commit": "f5f5ea3d42c238cabe5c20d78cd5aa8a78732515",
+  "delivery_branch": "delivery/dlv00-clean-baseline",
+  "pre_merge_delivery_commit": "8ad2f95fd41a309072615bc3e500fb26590fb6d7",
+  "merge_method": "git merge --ff-only",
+  "merge_worktree": "C:/Temp/aci0139-delivery-merge",
+  "verification_summary": {
+    "ancestry": "8ad2f95 is the ancestor of candidate f5f5ea3; fast-forward includes style 9278a27 and docs f5f5ea3 plus subsequent owner-acceptance records.",
+    "shared_worktree_protection": "Shared checkout remains worktree-uncommitted-20260906-cursor. Fast-forward is executed only in the clean isolated delivery worktree C:/Temp/aci0139-delivery-merge.",
+    "remote_state": "本授权和执行均未 push；执行后 origin/delivery/dlv00-clean-baseline 仍保持未授权同步。"
+  },
+  "decision": "ACCEPTED_MERGE_TO_DELIVERY_LOCAL_FF_ONLY",
+  "owner_ruling_quote": "授权并执行",
+  "boundaries": [
+    "只允许 delivery/dlv00-clean-baseline 本地 fast-forward，禁止 rebase、amend、force 或覆盖共享工作树",
+    "本授权明确不包含 git push origin、部署、上线或生产临床使用",
+    "不得夹带 ACI-0151/0152 或其他未经授权改动",
+    "合入后证据等级仍为 TESTED / CI format:check PASS，不得提升为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY"
+  ],
+  "integrity_sha256": "a0153e01c0de0000000000000000000000000000000000000000000000000006"
+}

@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0153",
   "title": "ACI-0153 全仓 Prettier 格式历史债务受控整理",
   "construction_phase": "GOVERNANCE",
-  "status": "IMPLEMENTED_CANDIDATE",
+  "status": "ACCEPTED",
   "risk_level": "LOW",
   "scope": {
     "scope_type": "PROJECT",
@@ -37,6 +37,9 @@
     ".agents/work-items/ACI-0153.json",
     ".agents/work-items/task-requests/ACI-0153.json",
     ".agents/work-items/approvals/ACI-0153-owner-execution-authorization.json",
+    ".agents/work-items/approvals/ACI-0153-owner-final-acceptance.json",
+    ".agents/work-items/approvals/ACI-0153-owner-delivery-merge-authorization.json",
+    ".agents/work-items/validation-reports/ACI-0153-ci-format-check.json",
     ".agents/work-items/agent-outputs/ACI-0153.json",
     ".agents/work-items/evidence/ACI-0153-self-validation.md",
     ".agents/work-items/handoffs/ACI-0153.md",
@@ -53,12 +56,16 @@
     "candidate prettier --check . passes",
     "diff is whitespace and markdown-table style only",
     "governance validators pass",
-    "candidate remains unmerged and unpushed"
+    "local ff-only merge is owner-authorized; push and deploy remain unauthorized"
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "cursor@host",
   "validation_principal": "ci-gate@host",
   "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0153-owner-final-acceptance.json",
+    "integrity_sha256": "ab779c3aa240129ae5c05a290c7e8a73da43719dc1ee7a7d4dfd602fb19e32ae"
+  },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0153.json",
     "integrity_sha256": "36578e71b6ffb152f4401007dfc454cfe76fabb380649134cd78468523645282"
@@ -71,7 +78,15 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0153.json",
     "integrity_sha256": "9b40c52ba60ee8e9b4bd225b214dd7b82e5074e49be2fc79bdb0b5c63004bd44"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0153-ci-format-check.json",
+    "integrity_sha256": "aff55e01a23c7a19d6416fc8b2505d36b1cabe7c8f85b717a164db46e38862f8"
+  },
+  "delivery_merge_authorization_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0153-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "b6a61b982236584de77ab99cac0402776c5739bd24760bae3f37e1285481791a"
+  },
   "dependencies": [],
-  "notes": "IMPLEMENTED_CANDIDATE。隔离工作树 C:/Temp/aci0153-prettier-format。format:check 全绿。未 merge、push 或 deploy。",
+  "notes": "OWNER_ACCEPTED。VR-015301 为 LOW 风险 CI format:check 记录，不是另一 AI 独立复核。所有者授权本地 ff-only 合入。未 push、未部署。",
   "integrity_sha256": "a0153e01c0de0000000000000000000000000000000000000000000000000004"
 }
