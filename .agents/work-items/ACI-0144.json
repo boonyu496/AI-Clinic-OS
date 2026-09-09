@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0144",
   "title": "ACI-0144 本机合成联调：loopback HTTPS 员工 OIDC + Medplum 实验室",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -46,11 +46,11 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "cursor@host",
-  "validation_principal": "unassigned-reviewer@construction",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/human-gates/ACI-0144-synthetic-lab-local-only.json",
-    "integrity_sha256": "e4c27d48e6c497a9384b677cbcceecd73ccf64ddd74174d9eba201b19261be49"
+    "uri": "repo://.agents/work-items/approvals/ACI-0144-owner-final-acceptance.json",
+    "integrity_sha256": "963e93e49079905a6af36b3c4819d4be366a3b176be4e43fb162079ce4d7a395"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0144.json",
@@ -64,7 +64,11 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0144.json",
     "integrity_sha256": "d9c4f8afbe4d264a936317e938eef92966e56f98e4874e335184f0d78a3a82df"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0144-independent-review.json",
+    "integrity_sha256": "d23c30e5c80b8f4ef8295949f8674f9d44c4f2e4719ffe427ff7b6fe017c8795"
+  },
   "dependencies": ["ACI-0139", "ACI-0143"],
-  "notes": "隔离候选在 C:/Temp/aci0144-synthetic-lab 分支 cursor/aci-0144-synthetic-lab。实验室 live 自证完成。实施者未自我验收。ERPNext/Marley NOT_PROVISIONED。",
+  "notes": "隔离候选由 cursor@host 实施完成；antigravity@host 独立复核签发 VR-014401 PASS；项目所有者最终人工验收并授权合入 delivery/dlv00-clean-baseline。ERPNext/Marley 保持 NOT_PROVISIONED。未 push、未部署。",
   "integrity_sha256": "a0144e01c0de0000000000000000000000000000000000000000000000000001"
 }

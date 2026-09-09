@@ -1,14 +1,26 @@
-| ACI-0144 | AWAITING_VALIDATION | 本机合成联调候选：loopback HTTPS OIDC（Dex + Caddy）+ 既有 Medplum。隔离工作树 `C:/Temp/aci0144-synthetic-lab` 分支 `cursor/aci-0144-synthetic-lab`。实施 `cursor@host`；待非 cursor@host 独立复核。未 merge/push/deploy。ERPNext/Marley `NOT_PROVISIONED`。 |
-| ACI-0143 | AWAITING_VALIDATION | `cursor@host` 独立复核 `VR-014301` PASS；一次性 PostgreSQL `0001–0020` 与 11 项 identity tests 已补跑。待所有者接受与合入授权。未 merge/push/deploy。 |
-| ACI-0138 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成上线/回退决策包候选 exact commit `1d5c071`（tree `14f32e7`）；待非实施者独立复核。未签署正式上线。未 merge/push/deploy。 |
-| ACI-0137 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成纸质连续性流程与试点监控看板候选 exact commit `aa8b659`（tree `4173aea`）；待非实施者独立复核。未启动真实试点。未 merge/push/deploy。 |
-| ACI-0136 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成合成 P0 彩排与培训材料候选 exact commit `c55cab4`（tree `fc8439a`）；待非实施者独立复核。未 merge/push/deploy。 |
-| ACI-0135 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成 MIG-01 最小迁移/对账/回滚候选 exact commit `cb37abc`（tree `53d8eca`）；待非实施者独立复核。未改写 0001-0018。未 merge/push/deploy。 |
-| ACI-0124 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成正式门诊处方打印与固定临床安全回归套件候选 exact commit `8c988eb`（tree `a58b7b8`）；待 `antigravity@host` 独立复核。未签署/AI 草稿不能打印成正式处方。未 merge/push/deploy。 |
-| ACI-0123 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成处方草稿状态机与医生显式签方候选；待 `antigravity@host` 独立复核。保存永不签方；护士/AI 不能签方。未 merge/push/deploy。 |
-| ACI-0122 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成确定性 Safety Engine 规则层候选；待 `antigravity@host` 独立复核。D-04 仅授权第一方规则快照。未 merge/push/deploy。 |
-| ACI-0121 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成剂量模型与 0004/0005 重排候选；待 `antigravity@host` 独立复核。未 merge/push/deploy。 |
-| ACI-0120 | READY_FOR_IMPLEMENTATION | 项目所有者批准音频保留策略门禁；`antigravity@host` 领取并在隔离工作树 `C:/Temp/aci0120-audio-retention` 准备实施。真实 Provider 保持锁闭。未 merge/push/deploy。 |
+| ACI-0144 | ACCEPTED | VR-014401 PASS 后经项目所有者最终人工验收并授权合入；本机合成联调（loopback HTTPS 员工 OIDC + Medplum 实验室）；已本地 ff-only 合入 delivery/dlv00-clean-baseline。ERPNext/Marley 保持 NOT_PROVISIONED；未 push/deploy。 |
+| ACI-0143 | ACCEPTED | VR-014301 PASS 后经项目所有者最终人工验收、授权合入，并授权普通非强制 push；干净 tip `33714c2`（feat `d5bf053`，tree `bbf48a65`）已本地 ff-only 合入并同步至 `origin/delivery/dlv00-clean-baseline`。员工登录当前基线重整；未 deploy。 |
+| ACI-0138 | ACCEPTED | VR-013801 PASS 后经项目所有者最终人工验收并接受决策包判定、授权合入；exact commit `482a75a`（feat `1d5c071`，tree `9a5fa2a`）已本地 ff-only 合入 `delivery/dlv00-clean-baseline`。REL-01 切片 3 上线与回退决策包；第 13.2 节正式上线未签署；未 push/deploy。 |
+| ACI-0137 | ACCEPTED | VR-013701 PASS 后经项目所有者最终人工验收并接受试点配置判定、授权合入；exact commit `4d345db`（feat `aa8b659`，tree `24e610e`）已本地 ff-only 合入 `delivery/dlv00-clean-baseline`。REL-01 切片 2 纸质连续性流程 + 限量真实试点监控看板；第 13.1 节真实试点启动未签署；未 push/deploy。 |
+| ACI-0136 | ACCEPTED | VR-013601 PASS 后经项目所有者最终人工验收并接受彩排通过判定、授权合入；exact commit `857408d`（feat `c55cab4`，tree `683ea1d`）已本地 ff-only 合入 `delivery/dlv00-clean-baseline`。REL-01 切片 1 合成全流程彩排脚本 + 诊所培训材料；未 push/deploy。 |
+| ACI-0135 | ACCEPTED | VR-013501 PASS 后经项目所有者最终人工验收并接受迁移回滚评审、授权合入；exact commit `9f48cf6`（feat `cb37abc`，tree `ec22237`）已本地 ff-only 合入 `delivery/dlv00-clean-baseline`。MIG-01 最小迁移/对账工具 + 回滚验证；真实数据保持 STOP_UNTIL_D06A；未 push/deploy。 |
+| ACI-0134 | ACCEPTED | VR-013401 PASS 后经项目所有者最终人工验收并接受恢复演练结果、授权合入；exact commit `00b8de3`（tree `68d7729`）已本地 ff-only 合入 `delivery/dlv00-clean-baseline`。SEC-01 切片 2（TLS/Secret 生命周期 + 隔离恢复演练与 RPO/RTO + 端口收敛）；未 push/deploy。 |
+| ACI-0142 | ACCEPTED | VR-014201 PASS 后经项目所有者最终人工验收并授权合入；exact commit `1fcf513`（tree `44414bc`）已本地 ff-only 合入 `delivery/dlv00-clean-baseline`。SEC-01 审计覆盖汇总 + 敏感日志扫描门禁；未关闭 TLS/备份/端口扫描（ACI-0134）；未 push/deploy。 |
+| ACI-0132 | ACCEPTED | VR-013201 PASS 后经项目所有者最终人工验收并授权合入；exact commit `ae15e79`（tree `168c4ba`）已本地 ff-only 合入 `delivery/dlv00-clean-baseline`。扫码/打印重试 + 设备映射 + 期初应收导入；设备无关，不关闭 D-06B；未 push/deploy。 |
+| ACI-0131 | ACCEPTED | VR-013101 PASS 后经项目所有者最终人工验收并授权合入；exact commit `8f29cdc`（tree `082fad8`）已本地 ff-only 合入 `delivery/dlv00-clean-baseline`。今日任务板投影只保存最小引用；未 push/deploy。 |
+| ACI-0130 | ACCEPTED | VR-013001 PASS 后经项目所有者最终人工验收并授权合入；exact commit `494a9ae`（tree `324c1d4`）已本地 ff-only 合入 `delivery/dlv00-clean-baseline`。作废/退款/冲正 + 日结聚合；差异只显示不调账；禁止硬删；未 push/deploy。 |
+| ACI-0129 | ACCEPTED | VR-012901 PASS 后经项目所有者最终人工验收并授权合入；exact commit `4605a68`（tree `6a4d62e`）已本地 ff-only 合入 `delivery/dlv00-clean-baseline`。收费单据 + ERP Item Price 快照 + 全额/部分付款/欠款；超收阻断；未 push/deploy。 |
+| ACI-0128 | ACCEPTED | VR-012801 PASS 后经项目所有者最终人工验收并授权合入；exact commit `8519fd6`（tree `80b8c5d`）已本地 ff-only 合入 `delivery/dlv00-clean-baseline`。发药标签打印与合规说明书只读展示；过期/隔离/召回/零净发阻断；未 push/deploy。 |
+| ACI-0127 | ACCEPTED | VR-012701 PASS 后经项目所有者最终人工验收并授权合入；exact commit `98e6699`（tree `0b8d46b`）已本地 ff-only 合入 `delivery/dlv00-clean-baseline`。ERP 超时查询防重扣、FHIR 失败 ERP 反向补偿；未 push/deploy。 |
+| ACI-0126 | ACCEPTED | VR-012601 PASS 后经项目所有者最终人工验收并授权合入；exact commit `c68b3bb`（tree `afced74`）已本地 ff-only 合入 `delivery/dlv00-clean-baseline`。不扣库存（stockMutated: false / DEFERRED_TO_ACI0127）；未 push/deploy。 |
+| ACI-0125 | ACCEPTED | VR-012501 PASS 后经项目所有者最终人工验收并授权合入；exact commit `6d55ac6`（tree `64874cd`）已本地 ff-only 合入 `delivery/dlv00-clean-baseline`。真实生产换算行/ERP 环境未配置；未 push/deploy。 |
+| ACI-0124 | ACCEPTED | VR-012401 PASS 后经项目所有者最终人工验收并授权合入；exact commit `01989bc`（tree `40574d9`）已本地 ff-only 合入 `delivery/dlv00-clean-baseline`。生产规则包仍为空；知情签方打印标明不代表安全通过；未 push/deploy。 |
+| ACI-0123 | ACCEPTED | VR-012301 PASS 后经项目所有者最终人工验收并授权合入；exact commit `2524b70`（tree `3491cf4`）已本地 ff-only 合入 `delivery/dlv00-clean-baseline`。生产规则包仍为空；无正式打印/发药/库存扣减。未 push/deploy。 |
+| ACI-0122 | ACCEPTED | VR-012201 PASS 后经项目所有者最终人工验收并授权合入；exact commit 92cc74c（tree c41ea1f）已本地 ff-only 合入 delivery/dlv00-clean-baseline。生产规则包仍为空；无处方签方/发药/ERP 换算。未 push/deploy。 |
+| ACI-0121 | ACCEPTED | VR-012101 PASS 后经项目所有者最终人工验收；exact commit `bcd3afe`（tree `1d4fe8f`）已本地 ff-only 合入 `delivery/dlv00-clean-baseline`。未改写 0004/0005；无处方签方/Safety Engine/ERP 换算。未 push/deploy。 |
+| ACI-0120 | ACCEPTED | VR-012001 PASS 后经项目所有者最终人工验收；exact commit `3cb9c7d`（tree `9e4bfc4`）已本地 ff-only 合入 `delivery/dlv00-clean-baseline`。真实 Provider/运行时 ASR/LLM 锁闭。未 push/deploy。 |
+| ACI-0119 | ACCEPTED | VR-011901 PASS 后经项目所有者最终人工验收；exact commit `c2a38f8`（tree `f96a5aa2`）已本地 ff-only 合入 `delivery/dlv00-clean-baseline`。真实 Provider/运行时 ASR/LLM 锁闭。未 push/deploy。 |
+| ACI-0118 | ACCEPTED | VR-011801 PASS 后由项目所有者最终验收；exact commit `65f707a` 已本地 ff-only 合入并普通非强制同步至 origin；过时的旧 Draft PR #1 已关闭且未合并，head 分支保留。未部署；真实 Provider/运行时 ASR 锁闭。 |
 
 > | ACI-0105 | DONE | 独立复核 PASS，项目负责人已批准；不开始 ACI-0106。 |
 > | ACI-0105 | DONE | 独立复核 PASS，项目负责人已批准；不开始 ACI-0106。 |
@@ -54,3 +66,12 @@
 > | ACI-0105 | DONE | 受控工单状态：DONE。 |
 >
 > > | ACI-0107 | AWAITING_VALIDATION | 受控工单状态：AWAITING_VALIDATION。 |
+
+| ACI-0112 | ACCEPTED | 独立复审 PASS (VR-0112)；项目所有者已完成最终人工验收。 |
+| ACI-0113 | ACCEPTED | 第四次独立复验 VR-0113-R3 PASS 后，项目所有者于 2026-09-05 明确批准最终人工验收并已落盘；真实平台联调、远程 CI/分支保护、合并、部署和生产就绪不在本批准声明内。 |
+| ACI-0114 | ACCEPTED | 已合入并 push delivery/dlv00-clean-baseline@1675c26 到 origin（VR-011405 PASS）。禁止重复复核。真实 Medplum/E2E/CI/部署/生产使用不在批准内。 |
+| ACI-0139 | ACCEPTED | VR-013901 PASS + owner 有限边界验收；实验室代码已提交并本地 ff-only 合入 delivery/dlv00-clean-baseline@a248843（tree 78fb2a2），origin 未 push。仅实验室级 INTEGRATION-VERIFIED；浏览器 E2E、production_verified OIDC、部署与生产使用不在批准内。 |
+| ACI-0140 | ACCEPTED | VR-014001 PASS + owner 最终人工验收；候选 exact commit f6275f8 已本地 ff-only 合入 delivery/dlv00-clean-baseline 并以普通非强制 push 同步至 origin@f6275f8，合入与远程验证全绿。仅实验室级 INTEGRATION-VERIFIED；OIDC/E2E、fast-uri、部署与生产使用未关闭。 |
+| ACI-0115 | ACCEPTED | VR-011503 PASS + owner 验收 857e6d6；本地 ff-only 并普通非强制 push 至 origin/delivery/dlv00-clean-baseline@857e6d6。不构成 E2E/生产授权。 |
+| ACI-0116 | ACCEPTED | VR-011601 PASS + 所有者最终验收 ACCEPTED；已本地 ff-only 并普通非强制 push 至 origin/delivery/dlv00-clean-baseline@832c5a0。不构成生产授权。 |
+| ACI-0117 | ACCEPTED | VR-011701 PASS + 所有者最终验收 ACCEPTED；已本地 ff-only 并普通非强制 push 至 origin/delivery/dlv00-clean-baseline@ddba971（tree 2c76337）。未部署；仅独立复核 PASS / TESTED，不构成 E2E/生产授权；运行时录音保持锁闭。 |
