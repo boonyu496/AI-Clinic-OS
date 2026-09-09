@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0151",
   "title": "ACI-0151 fast-uri 生产依赖漏洞最小补丁",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "VALIDATED_CANDIDATE",
   "risk_level": "MODERATE",
   "scope": {
     "scope_type": "PROJECT",
@@ -43,7 +43,8 @@
   ],
   "safe_default": "STOP_NO_MERGE",
   "implementation_principal": "codex@host",
-  "validation_principal": "other-ai.independent-review",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0151.json",
     "integrity_sha256": "1a392b0c67b50cba398a902ce295b0466c1419c25b709ceba99dda0b86556d10"
@@ -56,7 +57,11 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0151.json",
     "integrity_sha256": "d818f5b3a0c45483ba7c5795bd92f02d4ebb0984b7bd75823879e42de15f2e4c"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0151-independent-review.json",
+    "integrity_sha256": "412d2265a37c6f6489e4904ba692f4c2b0bb0f3e163c16afaaf11f0e7e9ca01b"
+  },
   "dependencies": ["ACI-0150"],
-  "notes": "IMPLEMENTED_CANDIDATE / AWAITING_VALIDATION。实现提交 0132ed4 仅修改 pnpm-lock.yaml：fast-uri 3.1.5→3.1.7、4.1.2→4.1.4。高危阈值审计与 Integration 回归通过；Fastify 2 个独立中危另列风险。未 merge、push 或 deploy。",
+  "notes": "VALIDATED_CANDIDATE。VR-015101 PASS（cursor@host）。exact candidate efaefaf / feat 0132ed4 仅更新 pnpm-lock.yaml：fast-uri 3.1.5→3.1.7、4.1.2→4.1.4。高危审计与 Integration 回归独立复跑通过。Fastify 2 个独立中危另列。未 merge、push 或 deploy。等待项目所有者接受与本地合入授权。",
   "integrity_sha256": "a0151e01c0de0000000000000000000000000000000000000000000000000004"
 }
