@@ -37,7 +37,19 @@ node infra/docker/bootstrap-integration-lab.mjs
 corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/live
 ```
 
-`.env.integration-lab`、Medplum ClientApplication 密钥和 `infra/docker/.integration-lab-certs/` 不得入库。本实验室不是生产 Medplum、不是公网身份提供方，也不是浏览器 E2E。ERPNext/Marley 仍见 `infra/docker/erpnext-lab/README.md`（`NOT_PROVISIONED`）。
+`.env.integration-lab`、Medplum ClientApplication 密钥和 `infra/docker/.integration-lab-certs/` 不得入库。本实验室不是生产 Medplum、不是公网身份提供方，也不是浏览器 E2E。
+
+## 本机 ERPNext/Marley 合成实验室（ACI-0145）
+
+按锁定 tag 自建镜像，仅 loopback。详见 `infra/docker/erpnext-lab/README.md`。
+
+```powershell
+Copy-Item infra\docker\erpnext-lab.env.example .env.erpnext-lab
+docker compose --env-file .env.erpnext-lab -f infra/docker/compose.erpnext-lab.yml build
+docker compose --env-file .env.erpnext-lab -f infra/docker/compose.erpnext-lab.yml up -d
+```
+
+`.env.erpnext-lab` 不得入库。首次站点创建可能需要数分钟。就绪探测必须带 `Host: lab.localhost`（`curl.exe -H "Host: lab.localhost" http://127.0.0.1:8104/api/method/frappe.ping`）。这不是生产经营系统。
 
 ## P0 试点边界
 

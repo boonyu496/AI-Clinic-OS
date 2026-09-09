@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0145",
+  "title": "ACI-0145 本机合成联调：锁定版本 ERPNext/Marley 实验室",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "dispense-financial-reconciliation",
+  "objective": "按 versions.yaml 锁定 tag 自建 Frappe/ERPNext/Marley 镜像，在本机 loopback 开通合成站点并做 REST smoke。不部署云服务器，不改公网预览站。",
+  "non_goals": [
+    "不连接或部署云服务器",
+    "不修改 clinic-preview.boonai.cn",
+    "不写入真实库存/收费/患者数据",
+    "不实现完整发药过账或日结",
+    "不 merge、push 或 production deploy"
+  ],
+  "allowed_paths": [
+    "infra/docker/**",
+    "infra/security/port-policy.json",
+    "services/integration/src/testing/**",
+    "docs/15-DEPLOYMENT.md",
+    ".gitignore",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止把实验室密钥写入仓库或普通日志",
+    "禁止非 loopback 端口暴露",
+    "禁止把内存假适配器称作 ERPNext 集成",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "自定义镜像使用锁定 tag/commit",
+    "ERP HTTP 仅绑定 127.0.0.1",
+    "合成 REST smoke 通过",
+    "密钥不入库",
+    "非 cursor@host 独立复核后才能接受"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "unassigned-reviewer@construction",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0145-erpnext-lab-local-only.json",
+    "integrity_sha256": "3ee40b655a40c097ca7b215d1eeccb09a6730850f1882c004e8c0f79f8d86591"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0145.json",
+    "integrity_sha256": "f47375237a9d7662a824c4a4e18006abcb8326d8603e1d5653776189d20a0c3f"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0145-owner-execution-authorization.json",
+    "integrity_sha256": "aee98e76e569c2e921e4f63f52243d9c9b63c5ce61e8b0e0a4b0a08425fa6238"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0145.json",
+    "integrity_sha256": "29e59b38475a243af838b27ea0970df8ef8b276acdb8f2f8b691744164db8901"
+  },
+  "dependencies": ["ACI-0144"],
+  "notes": "所有者选择路径 B。本机 loopback 合成运行时与 REST smoke 已自证；尚未 commit。ERPNext 仍是经营事实源。实施者不得自我验收。",
+  "integrity_sha256": "a0145e01c0de0000000000000000000000000000000000000000000000000001"
+}

@@ -3,7 +3,8 @@
   "scope": "LOOPBACK_ONLY_VALIDATION",
   "allowedOpenPorts": [80, 443],
   "mustBeClosedPorts": [
-    3001, 5432, 6379, 8103, 8443, 9000, 9001, 55432, 55433, 56379
+    3001, 5432, 6379, 8103, 8104, 8443, 9000, 9001, 3307, 55432, 55433, 56379,
+    56380
   ],
   "note": "This policy checks a selected host from the operator workstation. It is not evidence of an internet perimeter or cloud firewall configuration."
 }

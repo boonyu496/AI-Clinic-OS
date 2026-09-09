@@ -1,3 +1,4 @@
+| ACI-0145 | AWAITING_VALIDATION | 本机 loopback ERPNext/Marley 合成实验室已开通（Frappe 16.31.0 / ERPNext 16.32.0 / Marley 16.5.1）；`frappe.ping` 与 live 测试通过。隔离工作树 `C:/Temp/aci0145-erpnext-lab` 分支 `cursor/aci-0145-erpnext-lab`（尚未提交）。实施 `cursor@host`；独立复核须另一 AI。未 merge/push/deploy。 |
 | ACI-0144 | ACCEPTED | VR-014401 PASS 后经项目所有者最终人工验收并授权合入；本机合成联调（loopback HTTPS 员工 OIDC + Medplum 实验室）；已本地 ff-only 合入 delivery/dlv00-clean-baseline。ERPNext/Marley 保持 NOT_PROVISIONED；未 push/deploy。 |
 | ACI-0143 | ACCEPTED | VR-014301 PASS 后经项目所有者最终人工验收、授权合入，并授权普通非强制 push；干净 tip `33714c2`（feat `d5bf053`，tree `bbf48a65`）已本地 ff-only 合入并同步至 `origin/delivery/dlv00-clean-baseline`。员工登录当前基线重整；未 deploy。 |
 | ACI-0138 | ACCEPTED | VR-013801 PASS 后经项目所有者最终人工验收并接受决策包判定、授权合入；exact commit `482a75a`（feat `1d5c071`，tree `9a5fa2a`）已本地 ff-only 合入 `delivery/dlv00-clean-baseline`。REL-01 切片 3 上线与回退决策包；第 13.2 节正式上线未签署；未 push/deploy。 |

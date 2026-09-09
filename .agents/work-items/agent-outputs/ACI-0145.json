@@ -1,0 +1,127 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "7e14a45a-0145-4115-8015-45a0145e0010",
+  "work_item_id": "ACI-0145",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "dispense-financial-reconciliation",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "7e14a45a-0145-4115-8015-45a0145e0002",
+  "causation_id": "7e14a45a-0145-4115-8015-45a0145e0001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0145-erpnext-lab-local-only.json",
+        "integrity_sha256": "3ee40b655a40c097ca7b215d1eeccb09a6730850f1882c004e8c0f79f8d86591",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者选择路径 B：本机 ERPNext/Marley 合成实验室。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0145a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec014501"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0145-self-validation.md",
+      "integrity_sha256": "1bd1bf5f27622592127a4a68ccf84f725fef6950b990ebd467f481fa2682f897",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者自证：锁定 tag 自建镜像、loopback 端口、list-apps 版本、frappe.ping 与 live 1 项。不是独立复核。尚未 git commit。"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0145-owner-execution-authorization.json",
+      "integrity_sha256": "aee98e76e569c2e921e4f63f52243d9c9b63c5ce61e8b0e0a4b0a08425fa6238",
+      "classification": "NO_PATIENT_DATA",
+      "note": "项目所有者执行授权（本机合成实验室，cursor@host 实施）。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0145-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "已在隔离工作树 cursor/aci-0145-erpnext-lab 按锁定 tag 自建 Frappe/ERPNext/Marley 镜像，本机 loopback 开通合成站点 lab.localhost。frappe.ping 与 ACI-0145 live 测试通过。未提交、未部署、未改公网预览站。实施者不做最终验收。",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0145-self-validation.md",
+      "integrity_sha256": "1bd1bf5f27622592127a4a68ccf84f725fef6950b990ebd467f481fa2682f897",
+      "classification": "NO_PATIENT_DATA",
+      "note": "命令与证据等级说明；不含密钥或患者数据。"
+    }
+  ],
+  "contracts_produced": ["SyntheticLoopbackErpnextMarleyLab@ACI-0145"],
+  "risk_and_fallback": "实验室密钥仅存在于未跟踪 .env.erpnext-lab。本切片未接线经营写入。现有 MariaDB/sites volume 曾手工补装 erpnext/healthcare；全新 down -v 依赖当前 entrypoint。尚无 git commit。生产发药/收费/日结未做。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "由非 cursor@host 的独立 AI 复核 Dockerfile/compose、loopback 绑定、ping live 测试与证据等级",
+      "不得把本输出提升为 ACCEPTED、E2E-VERIFIED 或 PRODUCTION-READY"
+    ],
+    "blocked_by": [
+      "独立复核主体尚未指定",
+      "尚未 git commit，无 exact candidate SHA",
+      "完整发药过账/日结未做",
+      "Doctor Web 与 Integration 经营写入未接线"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0145-owner-execution-authorization.json",
+        "integrity_sha256": "aee98e76e569c2e921e4f63f52243d9c9b63c5ce61e8b0e0a4b0a08425fa6238",
+        "classification": "NO_PATIENT_DATA",
+        "note": "执行授权已签发；最终验收门禁仍待独立复核后由项目所有者决定。"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "classification": "NO_PATIENT_DATA",
+      "note": "cursor@host 实施本机 ERPNext/Marley 合成实验室与 REST smoke。"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/unassigned-reviewer",
+      "integrity_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "独立复核尚未指派，实施者不得验收。"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "classification": "NO_PATIENT_DATA",
+      "note": "project_owner@ai-clinic-os 仅授权执行，未做最终验收。"
+    },
+    "separation_status": "DECLARED_SEPARATE"
+  },
+  "integrity_sha256": "a0145e01c0de0000000000000000000000000000000000000000000000000002"
+}

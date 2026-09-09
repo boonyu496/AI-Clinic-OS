@@ -1,0 +1,106 @@
+name: ai-clinic-os-erpnext-lab
+
+# Synthetic-only ACI-0145 ERPNext/Marley lab. Not production.
+# Host ports bind to 127.0.0.1 only. Run beside compose.integration-lab.yml.
+
+services:
+  mariadb:
+    image: mariadb:11.8
+    environment:
+      MARIADB_ROOT_PASSWORD: ${ERPNEXT_LAB_MARIADB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${ERPNEXT_LAB_MARIADB_DATABASE:-_placeholder}
+    ports:
+      - "127.0.0.1:${ERPNEXT_LAB_MARIADB_PORT:-3307}:3306"
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+    volumes:
+      - erpnext-lab-mariadb-data:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD
+        - healthcheck.sh
+        - --connect
+        - --innodb_initialized
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+    networks:
+      - clinic-erpnext-lab
+
+  erpnext-redis:
+    image: redis:7-alpine
+    command:
+      - redis-server
+    ports:
+      - "127.0.0.1:${ERPNEXT_LAB_REDIS_PORT:-56380}:6379"
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - ping
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    networks:
+      - clinic-erpnext-lab
+
+  erpnext:
+    build:
+      context: ./erpnext-lab
+      dockerfile: Dockerfile
+      args:
+        FRAPPE_BRANCH: v16.31.0
+        FRAPPE_COMMIT: 6a329d068416768ec47ccd3326b9cc95a8d7bf99
+        ERPNEXT_BRANCH: v16.32.0
+        ERPNEXT_COMMIT: 81a6f97566b83609c3917404a560b673050e907d
+        MARLEY_BRANCH: v16.5.1
+        MARLEY_COMMIT: fe0af92825f3ad303dae4c6e241aa876ffd70841
+        APT_DEBIAN_MIRROR: ${APT_DEBIAN_MIRROR:-https://mirrors.cloud.tencent.com}
+        HTTP_PROXY: ${ERPNEXT_LAB_HTTP_PROXY:-}
+        HTTPS_PROXY: ${ERPNEXT_LAB_HTTPS_PROXY:-}
+        http_proxy: ${ERPNEXT_LAB_HTTP_PROXY:-}
+        https_proxy: ${ERPNEXT_LAB_HTTPS_PROXY:-}
+        NO_PROXY: localhost,127.0.0.1
+    image: ai-clinic-os/erpnext-marley-lab:v16.32.0-marley-16.5.1
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      erpnext-redis:
+        condition: service_healthy
+    environment:
+      ERPNEXT_LAB_SITE: ${ERPNEXT_LAB_SITE:-lab.localhost}
+      ERPNEXT_LAB_DB_HOST: mariadb
+      ERPNEXT_LAB_REDIS_URL: redis://erpnext-redis:6379
+      ERPNEXT_LAB_MARIADB_ROOT_PASSWORD: ${ERPNEXT_LAB_MARIADB_ROOT_PASSWORD}
+      ERPNEXT_LAB_ADMIN_PASSWORD: ${ERPNEXT_LAB_ADMIN_PASSWORD}
+    ports:
+      - "127.0.0.1:${ERPNEXT_LAB_HTTP_PORT:-8104}:8000"
+    volumes:
+      - erpnext-lab-sites:/home/frappe/frappe-bench/sites
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -fsS
+        - -H
+        - "Host: lab.localhost"
+        - http://127.0.0.1:8000/api/method/frappe.ping
+      interval: 15s
+      timeout: 10s
+      retries: 60
+      start_period: 900s
+    restart: unless-stopped
+    networks:
+      - clinic-erpnext-lab
+
+networks:
+  clinic-erpnext-lab:
+    driver: bridge
+
+volumes:
+  erpnext-lab-mariadb-data:
+  erpnext-lab-sites:
