@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
+import https from "node:https";
 import { resolve } from "node:path";
 
 function loadUntrackedLabEnv(): void {
@@ -10,7 +11,7 @@ function loadUntrackedLabEnv(): void {
     if (idx === -1) continue;
     const key = line.slice(0, idx);
     const value = line.slice(idx + 1);
-    if (process.env[key] === undefined) process.env[key] = value;
+    process.env[key] = value;
   }
 }
 
@@ -49,8 +50,122 @@ export function requireLiveLabEnv() {
     practitionerRoleId,
     tenantId,
     clinicId,
-    patientNumberSystem:
-      process.env.MEDPLUM_PATIENT_NUMBER_SYSTEM ??
-      "https://ai-clinic.local/fhir/identifier/patient-number",
   };
+}
+
+export function liveOidcEnabled(): boolean {
+  return process.env.ACI0144_LIVE_OIDC === "true";
+}
+
+export function requireLiveOidcEnv() {
+  const issuer = process.env.OIDC_ISSUER;
+  const audience = process.env.OIDC_AUDIENCE;
+  const caFile = process.env.OIDC_LAB_CA_FILE;
+  const username =
+    process.env.OIDC_LAB_USERNAME ?? "synthetic-doctor@ai-clinic.local";
+  const password = process.env.OIDC_LAB_PASSWORD ?? "password";
+  const subject = process.env.OIDC_LAB_SUBJECT ?? "synthetic-doctor-001";
+  if (!issuer || !audience || !caFile) {
+    throw new Error(
+      "ACI-0144 live OIDC tests require OIDC_ISSUER, OIDC_AUDIENCE and OIDC_LAB_CA_FILE from the untracked .env.integration-lab.",
+    );
+  }
+  const caPath = resolve(process.cwd(), "../../", caFile);
+  if (!existsSync(caPath)) {
+    throw new Error(
+      "ACI-0144 live OIDC tests require the untracked loopback lab CA at infra/docker/.integration-lab-certs/lab.crt.",
+    );
+  }
+  return { issuer, audience, caPath, username, password, subject };
+}
+
+export function createLabFetch(caPath: string): typeof fetch {
+  const ca = readFileSync(caPath);
+  return (async (input: Parameters<typeof fetch>[0], init?: RequestInit) => {
+    const url = new URL(
+      typeof input === "string"
+        ? input
+        : input instanceof URL
+          ? input.toString()
+          : String(input),
+    );
+    const method = init?.method ?? "GET";
+    const headers: Record<string, string> = {};
+    const headerInit = init?.headers;
+    if (headerInit instanceof Headers) {
+      headerInit.forEach((value, key) => {
+        headers[key] = value;
+      });
+    } else if (Array.isArray(headerInit)) {
+      for (const entry of headerInit) {
+        const name = entry[0];
+        const headerValue = entry[1];
+        if (typeof name === "string" && typeof headerValue === "string") {
+          headers[name] = headerValue;
+        }
+      }
+    } else if (headerInit) {
+      for (const [key, value] of Object.entries(headerInit)) {
+        if (typeof value === "string") headers[key] = value;
+      }
+    }
+    let body: string | undefined;
+    if (init?.body != null) {
+      if (typeof init.body === "string") {
+        body = init.body;
+      } else if (init.body instanceof URLSearchParams) {
+        body = init.body.toString();
+      } else {
+        body = String(init.body);
+      }
+    }
+    return await new Promise<Response>((resolvePromise, reject) => {
+      const req = https.request(
+        {
+          protocol: url.protocol,
+          hostname: url.hostname,
+          port: url.port || 443,
+          path: `${url.pathname}${url.search}`,
+          method,
+          headers,
+          ca,
+        },
+        (res) => {
+          const chunks: Buffer[] = [];
+          res.on("data", (chunk: Buffer) => {
+            chunks.push(chunk);
+          });
+          res.on("end", () => {
+            const responseHeaders = new Headers();
+            for (const [key, value] of Object.entries(res.headers)) {
+              if (typeof value === "string") {
+                responseHeaders.set(key, value);
+              } else if (Array.isArray(value)) {
+                responseHeaders.set(key, value.join(", "));
+              }
+            }
+            resolvePromise(
+              new Response(Buffer.concat(chunks), {
+                status: res.statusCode ?? 0,
+                headers: responseHeaders,
+              }),
+            );
+          });
+        },
+      );
+      req.on("error", reject);
+      if (init?.signal) {
+        if (init.signal.aborted) {
+          req.destroy();
+          reject(init.signal.reason ?? new Error("aborted"));
+          return;
+        }
+        init.signal.addEventListener("abort", () => {
+          req.destroy();
+        });
+      }
+      if (body) req.write(body);
+      req.end();
+    });
+  }) as typeof fetch;
 }

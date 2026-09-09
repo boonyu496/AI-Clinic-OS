@@ -1,0 +1,15 @@
+{
+	auto_https off
+	admin off
+	servers {
+		protocols h1 h2
+	}
+}
+
+:8443 {
+	tls /certs/lab.crt /certs/lab.key
+	reverse_proxy /dex* dex:5556 {
+		header_up X-Forwarded-Proto https
+		header_up X-Forwarded-Host 127.0.0.1:8443
+	}
+}

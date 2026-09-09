@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "7e14a44a-0144-4114-8014-44a0144e0001",
+  "work_item_id": "ACI-0144",
+  "message_type": "TASK_REQUEST",
+  "producer": "verification-release",
+  "consumer": "iam-audit",
+  "correlation_id": "7e14a44a-0144-4114-8014-44a0144e0002",
+  "causation_id": "7e14a44a-0144-4114-8014-44a0144e0003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0144-synthetic-lab-local-only.json",
+        "integrity_sha256": "e4c27d48e6c497a9384b677cbcceecd73ccf64ddd74174d9eba201b19261be49",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者批准本机合成联调方向；禁止云部署与改预览站。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0144a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec014401"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0144-owner-execution-authorization.json",
+      "integrity_sha256": "16c37310c69276fab80e24110750a1c9240e2620be6244d70b6804ffab0d131c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0144-synthetic-lab-local-only.json",
+      "integrity_sha256": "e4c27d48e6c497a9384b677cbcceecd73ccf64ddd74174d9eba201b19261be49",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0144-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "在 delivery/dlv00-clean-baseline@33714c2 的隔离工作树开通本机合成联调实验室：loopback HTTPS 员工 OIDC（Dex + Caddy）叠加已有 Medplum/PostgreSQL 实验室，用合成数据证明发现文档、JWKS 与令牌校验走 HTTPS。不部署云服务器，不修改 clinic-preview.boonai.cn。ERPNext/Marley 仅登记锁定版本自建镜像路径。",
+  "non_goals": [
+    "不连接或部署任何云服务器，不使用主机 SSH 钥匙",
+    "不修改 clinic-preview.boonai.cn、/opt/clinic-preview 或 www.boonai.cn",
+    "不写入真实员工或患者数据",
+    "不构建或启动 ERPNext/Marley 运行时",
+    "不 merge、push origin、deploy 或标记 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "infra/docker/**",
+    "infra/security/port-policy.json",
+    "services/integration/src/testing/**",
+    "docs/15-DEPLOYMENT.md",
+    ".gitignore",
+    ".env.example",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止把实验室证书私钥、OIDC 口令或 Medplum secret 写入仓库或普通日志",
+    "禁止将合成实验室端口绑定到非 loopback",
+    "禁止为通过测试而弱化 HTTPS issuer 校验",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0144-owner-execution-authorization.json",
+      "integrity_sha256": "16c37310c69276fab80e24110750a1c9240e2620be6244d70b6804ffab0d131c",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "loopback TLS 准备脚本与 Caddy/Dex 合成 OIDC 服务",
+    "ACI-0144 HTTPS OIDC live 测试",
+    "ERPNext/Marley 未开通说明",
+    "自验证证据与待独立复核候选"
+  ],
+  "acceptance_criteria": [
+    "OIDC issuer、token_endpoint 与 jwks_uri 均为 https://127.0.0.1 上的实验室地址",
+    "OidcVerifiedIdentityResolver 拒绝 http issuer",
+    "合成 password grant 的 id_token 能通过校验并得到 Dex subject",
+    "既有 Medplum 实验室路径保持可用",
+    "证书与 .env.integration-lab 不入库",
+    "非 cursor@host 独立复核后才能所有者接受"
+  ],
+  "fallback": "OIDC 或证书缺失时 live OIDC 测试跳过或失败关闭，不得回退为 HTTP 身份提供方，也不得改公网预览站。",
+  "integrity_sha256": "c8441417f89792003f47eb87f0cff2631914eb3a8df482d4e06643d703c1aaa9"
+}

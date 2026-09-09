@@ -1,0 +1,126 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "7e14a44a-0144-4114-8014-44a0144e0010",
+  "work_item_id": "ACI-0144",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "iam-audit",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "7e14a44a-0144-4114-8014-44a0144e0002",
+  "causation_id": "7e14a44a-0144-4114-8014-44a0144e0001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0144-synthetic-lab-local-only.json",
+        "integrity_sha256": "e4c27d48e6c497a9384b677cbcceecd73ccf64ddd74174d9eba201b19261be49",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者批准本机合成联调方向；禁止云部署与改预览站。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0144a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec014401"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0144-self-validation.md",
+      "integrity_sha256": "129e54868ef9908b001e4c99d77a85feff4b895e402c38aab757cb67aa82e04b",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者自证：compose 启动、HTTPS discovery、password-grant id_token、OIDC live 19 项与 Medplum clinical 4 项。不是独立复核。"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0144-owner-execution-authorization.json",
+      "integrity_sha256": "16c37310c69276fab80e24110750a1c9240e2620be6244d70b6804ffab0d131c",
+      "classification": "NO_PATIENT_DATA",
+      "note": "项目所有者执行授权（本机合成实验室，cursor@host 实施）。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0144-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "已在隔离工作树 cursor/aci-0144-synthetic-lab 开通本机 loopback HTTPS 员工 OIDC（Dex + Caddy）并叠加既有 Medplum 实验室。OIDC live 与 HTTP issuer 拒绝测试通过。ERPNext/Marley 仍 NOT_PROVISIONED。未部署、未改公网预览站。实施者不做最终验收。",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0144-self-validation.md",
+      "integrity_sha256": "129e54868ef9908b001e4c99d77a85feff4b895e402c38aab757cb67aa82e04b",
+      "classification": "NO_PATIENT_DATA",
+      "note": "命令与证据等级说明；不含密钥或患者数据。"
+    }
+  ],
+  "contracts_produced": ["SyntheticLoopbackHttpsOidcLab@ACI-0144"],
+  "risk_and_fallback": "实验室证书与凭据仅存在于未跟踪目录。OIDC 不可用时不得回退 HTTP issuer。production_verified 浏览器 E2E 与 ERPNext 未做。隔离 PostgreSQL volume 上既有 0011 checksum mismatch 与本切片无关。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "由非 cursor@host 的独立 AI 复核 compose、HTTPS OIDC live 测试与证据等级",
+      "不得把本输出提升为 ACCEPTED、E2E-VERIFIED 或 PRODUCTION-READY"
+    ],
+    "blocked_by": [
+      "独立复核主体尚未指定",
+      "ERPNext/Marley 未开通",
+      "浏览器登录 E2E 未跑"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0144-owner-execution-authorization.json",
+        "integrity_sha256": "16c37310c69276fab80e24110750a1c9240e2620be6244d70b6804ffab0d131c",
+        "classification": "NO_PATIENT_DATA",
+        "note": "执行授权已签发；最终验收门禁仍待独立复核后由项目所有者决定。"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "classification": "NO_PATIENT_DATA",
+      "note": "cursor@host 实施本机 HTTPS OIDC 实验室与 live 测试。"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/unassigned-reviewer",
+      "integrity_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "独立复核尚未指派，实施者不得验收。"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "classification": "NO_PATIENT_DATA",
+      "note": "project_owner@ai-clinic-os 仅授权执行，未做最终验收。"
+    },
+    "separation_status": "DECLARED_SEPARATE"
+  },
+  "integrity_sha256": "a0144e01c0de0000000000000000000000000000000000000000000000000002"
+}

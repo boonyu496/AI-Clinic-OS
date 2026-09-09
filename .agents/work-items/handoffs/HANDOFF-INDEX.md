@@ -1,3 +1,4 @@
+| ACI-0144 | AWAITING_VALIDATION | 本机合成联调候选：loopback HTTPS OIDC（Dex + Caddy）+ 既有 Medplum。隔离工作树 `C:/Temp/aci0144-synthetic-lab` 分支 `cursor/aci-0144-synthetic-lab`。实施 `cursor@host`；待非 cursor@host 独立复核。未 merge/push/deploy。ERPNext/Marley `NOT_PROVISIONED`。 |
 | ACI-0143 | AWAITING_VALIDATION | `cursor@host` 独立复核 `VR-014301` PASS；一次性 PostgreSQL `0001–0020` 与 11 项 identity tests 已补跑。待所有者接受与合入授权。未 merge/push/deploy。 |
 | ACI-0138 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成上线/回退决策包候选 exact commit `1d5c071`（tree `14f32e7`）；待非实施者独立复核。未签署正式上线。未 merge/push/deploy。 |
 | ACI-0137 | AWAITING_VALIDATION | `cursor@host` 已在隔离工作树完成纸质连续性流程与试点监控看板候选 exact commit `aa8b659`（tree `4173aea`）；待非实施者独立复核。未启动真实试点。未 merge/push/deploy。 |

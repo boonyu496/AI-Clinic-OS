@@ -1,0 +1,26 @@
+# Synthetic-only Dex config for ACI-0144. Issuer is the loopback HTTPS
+# reverse proxy, not the container HTTP port. Do not reuse in shared,
+# preview, or production environments.
+issuer: https://127.0.0.1:8443/dex
+storage:
+  type: memory
+web:
+  http: 0.0.0.0:5556
+oauth2:
+  skipApprovalScreen: true
+  passwordConnector: local
+enablePasswordDB: true
+staticPasswords:
+  - email: synthetic-doctor@ai-clinic.local
+    # bcrypt of lab password "password" (Dex/Laravel example hash). Synthetic only.
+    hash: "$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi"
+    username: synthetic-doctor
+    userID: synthetic-doctor-001
+staticClients:
+  - id: ai-clinic-integration
+    name: AI Clinic Integration Lab
+    public: true
+    redirectURIs:
+      - http://127.0.0.1:5173/auth/callback
+logger:
+  level: info

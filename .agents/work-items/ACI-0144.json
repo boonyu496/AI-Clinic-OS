@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0144",
+  "title": "ACI-0144 本机合成联调：loopback HTTPS 员工 OIDC + Medplum 实验室",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "iam-audit",
+  "objective": "在本机开通合成联调实验室：loopback HTTPS 员工 OIDC 叠加已有 Medplum/PostgreSQL，用合成数据证明员工登录身份提供方走 HTTPS。不部署云服务器，不改公网预览站。ERPNext/Marley 保持未开通并登记自建镜像路径。",
+  "non_goals": [
+    "不连接或部署云服务器",
+    "不修改 clinic-preview.boonai.cn 或其他服务器项目",
+    "不写入真实员工或患者数据",
+    "不启动 ERPNext/Marley 运行时",
+    "不 merge、push 或 production deploy"
+  ],
+  "allowed_paths": [
+    "infra/docker/**",
+    "infra/security/port-policy.json",
+    "services/integration/src/testing/**",
+    "docs/15-DEPLOYMENT.md",
+    ".gitignore",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止把实验室私钥或平台密钥写入仓库或普通日志",
+    "禁止非 loopback 端口暴露",
+    "禁止弱化 HTTPS issuer 校验",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "实验室 OIDC 发现文档与 JWKS 为 HTTPS",
+    "非 HTTPS issuer 在适配器构造时被拒绝",
+    "合成 id_token 能通过服务器校验",
+    "证书与 lab env 不入库",
+    "非 cursor@host 独立复核后才能接受"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "unassigned-reviewer@construction",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0144-synthetic-lab-local-only.json",
+    "integrity_sha256": "e4c27d48e6c497a9384b677cbcceecd73ccf64ddd74174d9eba201b19261be49"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0144.json",
+    "integrity_sha256": "cb697081839f2252382f8ba3358b44f1821a8abfb58732bd7ef757b48d4f43fa"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0144-owner-execution-authorization.json",
+    "integrity_sha256": "16c37310c69276fab80e24110750a1c9240e2620be6244d70b6804ffab0d131c"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0144.json",
+    "integrity_sha256": "d9c4f8afbe4d264a936317e938eef92966e56f98e4874e335184f0d78a3a82df"
+  },
+  "dependencies": ["ACI-0139", "ACI-0143"],
+  "notes": "隔离候选在 C:/Temp/aci0144-synthetic-lab 分支 cursor/aci-0144-synthetic-lab。实验室 live 自证完成。实施者未自我验收。ERPNext/Marley NOT_PROVISIONED。",
+  "integrity_sha256": "a0144e01c0de0000000000000000000000000000000000000000000000000001"
+}

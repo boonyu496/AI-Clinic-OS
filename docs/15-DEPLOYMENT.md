@@ -25,18 +25,19 @@ node scripts/migration-lab/run-migration-lab.mjs
 
 自测不需要 Docker。实际实验室会应用当前共享 SQL、证明幂等重放、故意失败事务回滚、校验和冲突失败关闭，并报告工作层对账缺口；它不改写已共享迁移，不自动修复映射，也不授权 D-06A 真实数据迁移。
 
-## 本机合成联调实验室（ACI-0139）
+## 本机合成联调实验室（ACI-0139 / ACI-0144）
 
-仅用于合成数据。与日常 `compose.dev.yml` 隔离，主机端口偏移，避免抢占 5432/6379。
+仅用于合成数据。与日常 `compose.dev.yml` 隔离，主机端口偏移，避免抢占 5432/6379。ACI-0144 增加 loopback HTTPS 员工 OIDC（Dex + Caddy），以满足 `OidcVerifiedIdentityResolver` 的 HTTPS issuer 要求。这不是云部署，也不是 `clinic-preview.boonai.cn`。
 
 ```powershell
 copy infra\docker\integration-lab.env.example .env.integration-lab
+node infra/docker/prepare-integration-lab.mjs
 docker compose --env-file .env.integration-lab -f infra/docker/compose.integration-lab.yml up -d
 node infra/docker/bootstrap-integration-lab.mjs
 corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/live
 ```
 
-`.env.integration-lab` 与 Medplum ClientApplication 密钥不得入库。本实验室不是生产 Medplum、不是真实 OIDC 身份域，也不是浏览器 E2E。`IAM_RUNTIME_MODE=production_verified` 在持久身份域仓储落地前保持 fail-closed。
+`.env.integration-lab`、Medplum ClientApplication 密钥和 `infra/docker/.integration-lab-certs/` 不得入库。本实验室不是生产 Medplum、不是公网身份提供方，也不是浏览器 E2E。ERPNext/Marley 仍见 `infra/docker/erpnext-lab/README.md`（`NOT_PROVISIONED`）。
 
 ## P0 试点边界
 

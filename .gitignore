@@ -19,6 +19,8 @@ Thumbs.db
 .vscode/
 
 infra/docker/data/
+infra/docker/.integration-lab-certs/
+
 
 # Local historical backups are reference-only and must not enter controlled source.
 .aci0103-backend-backup/

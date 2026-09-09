@@ -5,7 +5,9 @@
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import https from "node:https";
 import path from "node:path";
+import { URL } from "node:url";
 
 const ROOT = process.cwd();
 const envPath = path.join(ROOT, ".env.integration-lab");
@@ -21,6 +23,30 @@ function parseEnv(text) {
     out[line.slice(0, idx)] = line.slice(idx + 1);
   }
   return out;
+}
+
+function fetchLabHttps(urlString, ca) {
+  const url = new URL(urlString);
+  return new Promise((resolve, reject) => {
+    const req = https.request(
+      {
+        protocol: url.protocol,
+        hostname: url.hostname,
+        port: url.port || 443,
+        path: `${url.pathname}${url.search}`,
+        method: "GET",
+        headers: { accept: "application/json" },
+        ca,
+      },
+      (res) => {
+        res.resume();
+        const status = res.statusCode ?? 0;
+        resolve({ ok: status >= 200 && status < 300, status });
+      },
+    );
+    req.on("error", reject);
+    req.end();
+  });
 }
 
 function upsertEnv(filePath, updates) {
@@ -168,8 +194,41 @@ upsertEnv(envPath, {
   MEDPLUM_LAB_PRACTITIONER_ROLE_ID: practitionerRoleId,
   DATABASE_URL: env.DATABASE_URL,
   ACI0139_LIVE_INTEGRATION: "true",
+  OIDC_ISSUER: "https://127.0.0.1:8443/dex",
+  OIDC_AUDIENCE: "ai-clinic-integration",
+  OIDC_LAB_CA_FILE: "infra/docker/.integration-lab-certs/lab.crt",
+  ACI0144_LIVE_OIDC: "true",
 });
 
+const caPath = path.join(ROOT, "infra/docker/.integration-lab-certs/lab.crt");
+if (!existsSync(caPath)) {
+  throw new Error(
+    "Loopback lab certificate missing. Run node infra/docker/prepare-integration-lab.mjs first.",
+  );
+}
+const caPem = readFileSync(caPath);
+const oidcIssuer = "https://127.0.0.1:8443/dex";
+const oidcStarted = Date.now();
+let oidcReady = false;
+while (Date.now() - oidcStarted < 180_000) {
+  try {
+    const discovery = await fetchLabHttps(
+      `${oidcIssuer}/.well-known/openid-configuration`,
+      caPem,
+    );
+    if (discovery.ok) {
+      oidcReady = true;
+      break;
+    }
+  } catch {
+    // Proxy or Dex still starting.
+  }
+  await new Promise((resolve) => setTimeout(resolve, 2000));
+}
+if (!oidcReady) {
+  throw new Error("OIDC HTTPS discovery timed out.");
+}
+
 console.log(
-  "ACI-0139 lab bootstrap complete. Credentials written to untracked .env.integration-lab; secrets not printed.",
+  "ACI-0139/ACI-0144 lab bootstrap complete. Credentials written to untracked .env.integration-lab; secrets not printed.",
 );

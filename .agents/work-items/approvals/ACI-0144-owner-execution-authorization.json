@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0144-EXEC-20260909",
+  "work_item_id": "ACI-0144",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-09T00:01:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "那就按照你的方向来，我批准了",
+  "recording_clerk": "cursor@host",
+  "scope": "在本机隔离合成联调实验室为员工登录提供 loopback HTTPS OIDC，并复用已有 Medplum 实验室。不部署云服务器，不改 clinic-preview.boonai.cn，不触碰 www.boonai.cn 或其他服务器项目。ERPNext/Marley 仅登记锁定版本的自建镜像路径，本切片不声称已开通。",
+  "authorized_actions": [
+    "建立 ACI-0144 受控工单、人类门禁、执行授权与交接",
+    "在隔离工作树扩展 infra/docker 合成实验室：loopback TLS、Dex OIDC、既有 Medplum/PostgreSQL",
+    "新增合成数据 live 测试证明 HTTPS 发现、令牌校验与身份域映射",
+    "更新部署文档与 loopback 端口策略",
+    "登记 ERPNext/Marley 自定义镜像构建路径且默认不启动"
+  ],
+  "not_authorized": [
+    "不使用 manus.pem 或 ed25519 主机钥匙连接或部署任何云服务器",
+    "不修改 clinic-preview.boonai.cn、/opt/clinic-preview 或 www.boonai.cn",
+    "不写入真实员工/患者数据，不连接生产 IdP",
+    "不签署第 13.1/13.2 节，不启动真人试点，不标记 PRODUCTION-READY",
+    "不做最终验收、merge、push origin 或 production deploy"
+  ],
+  "final_acceptance_gate": "高风险身份与平台联调；候选须由非 cursor@host 主体独立复核并签发 ValidationReport，再由项目所有者另行接受与合入。",
+  "integrity_sha256": "e44ac0a53cb1e55845af4415cc6259db4d9ac87864f932e652401eb81b78016e"
+}

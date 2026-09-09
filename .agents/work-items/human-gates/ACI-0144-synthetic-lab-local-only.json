@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0144-SYNTHETIC-LAB-LOCAL-ONLY",
+  "work_item_id": "ACI-0144",
+  "state": "GRANTED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_EXECUTION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "那就按照你的方向来，我批准了",
+  "task_establishment_authorized": true,
+  "execution_authorized": true,
+  "required_evidence": [
+    "本机 loopback HTTPS OIDC（Dex + Caddy）+ 既有 Medplum 合成实验室",
+    "密钥与实验室证书不入库；仅合成数据",
+    "不连接云服务器、不改 clinic-preview.boonai.cn",
+    "实施 cursor@host；独立复核须另一 AI"
+  ],
+  "note": "本门禁授权本机合成联调实验室执行。不是云部署、不是静态预览改后端、不是生产临床使用。",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0144-owner-execution-authorization.json",
+    "integrity_sha256": "16c37310c69276fab80e24110750a1c9240e2620be6244d70b6804ffab0d131c"
+  },
+  "integrity_sha256": "1fdbcee57bfe0d0d6702c2bb1eb67b3e88e147e54e2d2b465d1d027e0cb855d7"
+}

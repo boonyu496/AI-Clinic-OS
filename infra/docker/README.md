@@ -1,6 +1,6 @@
 # Local development infrastructure
 
-This compose file starts only shared development dependencies: PostgreSQL, Redis, and MinIO. It is not a production deployment and it does not yet include Medplum or ERPNext/Marley.
+This compose file starts only shared development dependencies: PostgreSQL, Redis, and MinIO. It is not a production deployment. Medplum and loopback HTTPS staff OIDC live in `compose.integration-lab.yml`. ERPNext/Marley is not provisioned; see `erpnext-lab/README.md`.
 
 ```powershell
 Copy-Item .env.example .env
