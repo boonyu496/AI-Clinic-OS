@@ -33,7 +33,7 @@
 |    3 | `ACI-0153` 全仓 Prettier 格式债务    | `ACCEPTED`                   | 已本地合入并普通非强制同步至 origin。未授权 deploy                            |
 |    4 | `ACI-0151` fast-uri 安全补丁         | `ACCEPTED`                   | VR-015101 PASS 后非快进合入 `46c630a`。普通非强制 push 已授权；禁止 force     |
 |    5 | `ACI-0152` Fastify 5.12.3 安全补丁   | `ACCEPTED`                   | 所有者豁免独立 AI 复核后非快进合入 `9e162c3`。禁止 force/deploy               |
-|    6 | 代码基线远程同步                     | `IN_PROGRESS`                | 合入后普通非强制 push；禁止 force；deploy 仍禁止                              |
+|    6 | 代码基线远程同步                     | `DONE`                       | `origin/delivery/dlv00-clean-baseline` 已快进至 `4792bcf`。禁止 force；deploy 仍禁止 |
 |    7 | `ACI-0145` ERPNext/Marley 合成实验室 | `ACCEPTED`                   | 已通过 VR-014501 独立复核、所有者最终人工验收并授权本地合入。不是真实生产平台 |
 |    8 | `ACI-0146` ERP 库存过账与对账 live   | `ACCEPTED`                   | 已通过 VR-014601 独立复核、所有者最终人工验收并授权本地合入。未 push origin   |
 |    9 | `ACI-0147` ERP 收费/收款/发票 live   | `ACCEPTED`                   | 已通过 VR-014701 独立复核、所有者最终人工验收并授权本地合入。未 push origin   |

@@ -30,6 +30,10 @@
   "pre_push_remote_commit": "afcf5e4a3b57eef32e74cd5b97a3243bb70e868a",
   "push_method": "git push origin HEAD:refs/heads/delivery/dlv00-clean-baseline (no --force)",
   "push_worktree": "C:/Temp/aci0139-delivery-merge",
+  "verification_summary": {
+    "push_result": "To https://github.com/boonyu496/AI-Clinic-OS.git  afcf5e4..4792bcf  HEAD -> delivery/dlv00-clean-baseline",
+    "post_push_ls_remote": "4792bcf6eaa9ac58a5e62864c0b6f950d60167dd refs/heads/delivery/dlv00-clean-baseline"
+  },
   "decision": "ACCEPTED_REMOTE_PUSH_NON_FORCE",
   "owner_ruling_quote": "授权合入： deploy、force、推送未合入的 ACI-0151 / ACI-0152",
   "boundaries": [
