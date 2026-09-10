@@ -1,0 +1,150 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-011101",
+  "work_item_id": "ACI-0111",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0111-login-patient-a11y implementation 3fe9aad6e29ba0b4b86f70a687b9d036208ac294 (tree b95b4e7ebfd9ce41d127b511e588888d4ff858ff) reviewed from clean worktree C:/Temp/aci0111-review-97580eb on branch antigravity/aci-0111-independent-review at handoff tip 97580eb7c34b1ba9c00a94cf288d6174a819b1aa (tree 1d8b2a8e722f0863dd1e44671022e683528f2c2b); parent/base delivery/dlv00-clean-baseline@07d11b2c7a438f1d373d6d5bd961c20230e45144",
+  "commands": [
+    "git rev-parse HEAD == 97580eb7c34b1ba9c00a94cf288d6174a819b1aa",
+    "git merge-base --is-ancestor 07d11b2c7a438f1d373d6d5bd961c20230e45144 HEAD",
+    "git diff --name-only 07d11b2 97580eb -- services/integration/migrations/*.sql (empty; no new or altered migrations)",
+    "git diff --check 07d11b2 97580eb",
+    "corepack pnpm --filter @ai-clinic/doctor-web test (7 files / 42 passed)",
+    "corepack pnpm --filter @ai-clinic/design-tokens test (4 passed)",
+    "corepack pnpm --filter @ai-clinic/integration test (93 passed / 9 skipped files; 648 passed / 19 skipped tests)",
+    "corepack pnpm typecheck (ui, integration, doctor-web)",
+    "corepack pnpm lint (eslint .)",
+    "corepack pnpm exec prettier --check of doctor-web, ui, and integration docs",
+    "corepack pnpm validate:agent-governance",
+    "corepack pnpm validate:work-items",
+    "corepack pnpm validate:handoffs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "corepack pnpm audit --prod --audit-level=moderate",
+    "line-by-line review of FontScaleControl, font-scale-preference, StaffAuthShell, App, clinic-api, styles.css, and unit/layout tests"
+  ],
+  "results": [
+    {
+      "command": "git ancestry and migrations check: 07d11b2 is ancestor of 97580eb; diff on migrations is empty; no SQL migrations touched",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://apps/doctor-web/src/styles.css",
+        "integrity_sha256": "79e6e94cb0f033ecd4dd20ec34152aa30a12d31faf83996bbc2340d99e3edb35"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web test: 7 files / 42 passed (FontScaleControl 5, a11y-layout 1, StaffAuthShell 5, App 20, etc.)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://apps/doctor-web/src/display/FontScaleControl.test.tsx",
+        "integrity_sha256": "5e68e30466fc0a6ac77327a125e4d958871e785dd7b27fb4ee3e820516b81a84"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/design-tokens test: 4 passed; freezes three tiers and locks @media print --font-scale to 1",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://apps/doctor-web/src/display/font-scale-preference.ts",
+        "integrity_sha256": "17057533653816a91da737b93a5b7409cd2046e7a0149b2fa48dc74501f95e76"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration test: 93 files passed / 9 skipped; 648 passed / 19 skipped; platform regression free",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://apps/doctor-web/src/api/clinic-api.ts",
+        "integrity_sha256": "e5021d021c3bec6485c6fdc7b60261bf3cb00d428eae5ed7dd9e84a9bacc5b32"
+      }
+    },
+    {
+      "command": "corepack pnpm typecheck and corepack pnpm lint: 0 errors across workspace; git diff --check PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://apps/doctor-web/src/display/FontScaleControl.tsx",
+        "integrity_sha256": "f3358b988b38b192d72149e45fb8568bd13a57bf16b45961abc1bb9fd9f79232"
+      }
+    },
+    {
+      "command": "Governance gates: check-governance PASS (agents=13, schemas=5); check-work-items PASS; check-handoffs PASS (tasks=30); sensitive logs scan PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0111.json",
+        "integrity_sha256": "37369b4513ab454dff0099fb31754eeb6414c4a9d8e0212f347d21fc0827d27a"
+      }
+    },
+    {
+      "command": "corepack pnpm audit --prod --audit-level=moderate: No known vulnerabilities found",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://packages/ui/src/styles.css",
+        "integrity_sha256": "7667f7337506219ec3841ce5a9b8f21d4b8785eaf18ed2348cdb89d7e7f34b00"
+      }
+    }
+  ],
+  "coverage": [
+    "主体职责分离：实施主体 cursor@host；独立复核主体 antigravity@host；审批主体 project_owner@ai-clinic-os。实施者未做自我最终验收，三主体分离严格成立。",
+    "复核对象固定：exact candidate tip 97580eb7c34b1ba9c00a94cf288d6174a819b1aa，实现提交 3fe9aad6e29ba0b4b86f70a687b9d036208ac294，父提交 delivery/dlv00-clean-baseline@07d11b2c7a438f1d373d6d5bd961c20230e45144。",
+    "字体控件与可访问性语义：登录页与工作台顶栏均集成三档字体控件（标准 16px / 大号 19px / 特大号 22px），具备清晰文字标识，采用 role=radiogroup、role=radio、aria-label 与 aria-checked 语义，支持键盘直接切换。",
+    "非敏感本地持久化：未登录时仅将 fontScale 存入 localStorage（键 ai-clinic.display.font-scale），严格限制为 'standard' | 'large' | 'extra-large' 枚举，禁止写入令牌、会话数据、患者事实或特权凭据。",
+    "登录后服务端偏好同步与降级防护：工作台就绪且具备会话时，自动拉取 GET /v1/display-preferences 并与服务端同步（PUT 附带 expectedVersion 与 Idempotency-Key）；服务端不可用、未配置或冲突时保留本机档位并显式提供可访问文本状态（role=status, aria-live=polite），绝不阻断登录或患者搜索流程。",
+    "响应式重排与触控尺寸：body 移除硬编码 min-width: 1024px 改为 min-width: 0；引入 @media (max-width: 720px) 响应式规则，在 320 CSS px 视口与 200% 文本缩放时不依赖横向滚动即可完成登录与患者搜索；主要交互与触控目标使用 --clinic-touch-min（44px）。",
+    "跳过链接与焦点轮廓：登录页与工作台均提供可见聚焦跳过链接（跳到登录表单 / 跳到主内容），表单输入项与导航按钮均配置 focus-visible 焦点环，QuickVisit 支持 Escape 键键盘退出。"
+  ],
+  "unverified_items": [
+    "全流程（问诊、处方签发、收银、发药、日结）大字号端到端链路未在 ACI-0111 范围内覆盖，仅收敛于登录页与患者搜索页（A11Y-01）。",
+    "真实 Docker 环境下的平台级 live OIDC/ERPNext/Medplum E2E 未在本机执行（依赖未启动的外部引擎）；单元与合成测试已完全通过。",
+    "独立复核结论本身不直接构成上线部署授权；合入受控交付基线由项目所有者书面授权触发，禁止未经许可的 git push origin 或 deploy。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0111.json",
+      "integrity_sha256": "ab1f3345961581595a4c7beb87f957dfdc02046e452ce93fd00f3f802e64d756"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0111-self-validation.md",
+      "integrity_sha256": "1c9fa1344acd3a4475f6e75bdfc163e749fd4fd60ebc5d48d8d3a6d4cca6b0a2"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0111.json",
+      "integrity_sha256": "37369b4513ab454dff0099fb31754eeb6414c4a9d8e0212f347d21fc0827d27a"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0111-a11y-visual-signoff.json",
+      "integrity_sha256": "2135c93de7dc9a28a3b786c23bf468986683676391ea21f4b7f3dfbf360b2398"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0111-owner-execution-authorization.json",
+      "integrity_sha256": "6df0d06c3dbad6797c1ece83baf8e9c0b5251ddf580b3ee0f3f530e94b127a14"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/display/FontScaleControl.tsx",
+      "integrity_sha256": "f3358b988b38b192d72149e45fb8568bd13a57bf16b45961abc1bb9fd9f79232"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/display/font-scale-preference.ts",
+      "integrity_sha256": "17057533653816a91da737b93a5b7409cd2046e7a0149b2fa48dc74501f95e76"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/auth/StaffAuthShell.tsx",
+      "integrity_sha256": "6a3650ea6b457260fe8e1e38b68df1849f2684badc7cdade02b422845bdceedc"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/styles.css",
+      "integrity_sha256": "79e6e94cb0f033ecd4dd20ec34152aa30a12d31faf83996bbc2340d99e3edb35"
+    },
+    {
+      "uri": "repo://packages/ui/src/styles.css",
+      "integrity_sha256": "7667f7337506219ec3841ce5a9b8f21d4b8785eaf18ed2348cdb89d7e7f34b00"
+    }
+  ],
+  "integrity_sha256": "d0111e01c0de0000000000000000000000000000000000000000000000000201"
+}
