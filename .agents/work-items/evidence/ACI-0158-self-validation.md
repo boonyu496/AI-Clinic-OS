@@ -27,4 +27,4 @@
 - 10 个变更文件的定向 Prettier 检查：PASS；`git diff --check`：PASS。
 - 路径边界检查：PASS；所有候选改动仅位于 `docs/governance/NEXT-TASK-ROADMAP.md` 与 `.agents/work-items/**`。
 - 远端复核仍为 `71d99b2`，五个祖先检查均 PASS。
-- exact candidate 待提交后由非 `codex@host` 主体独立复核。
+- 治理实现提交：`050f01189b92c7aabaad3f82f8e9de28d30d5b6e`；最终候选为本证据更新后的分支 tip，复核主体必须用 `git rev-parse HEAD` 固定 exact SHA。
