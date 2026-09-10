@@ -4,7 +4,7 @@
 - 隔离工作树：`C:/Temp/aci0160-d02-backup`
 - 起始基线：`delivery/dlv00-clean-baseline@c1d6dd52f8be3a700edd47d3f4f210bc463e03fa`
 - 证据等级：`IMPLEMENTED_CANDIDATE / AWAITING_VALIDATION`，不是独立复核、验收、合入或发布。
-- 复核主体必须用 `git rev-parse HEAD` 固定 exact SHA。
+- 复核主体必须核验 exact SHA `9d76cafedbc9b66178c10e05bf7ea9c923466568`。
 
 ## 变更边界
 
