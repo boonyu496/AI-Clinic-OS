@@ -15,7 +15,7 @@
   "non_goals": [
     "不修改业务逻辑、API、迁移、权限、审计或临床安全契约",
     "不处理 ACI-0151/ACI-0152 未合入安全候选",
-    "不 merge、push、deploy 或声称生产就绪"
+    "不 deploy 或声称生产就绪"
   ],
   "allowed_paths": [
     ".agents/work-items/ACI-0122.json",
@@ -39,6 +39,7 @@
     ".agents/work-items/approvals/ACI-0153-owner-execution-authorization.json",
     ".agents/work-items/approvals/ACI-0153-owner-final-acceptance.json",
     ".agents/work-items/approvals/ACI-0153-owner-delivery-merge-authorization.json",
+    ".agents/work-items/approvals/ACI-0153-owner-remote-push-authorization.json",
     ".agents/work-items/validation-reports/ACI-0153-ci-format-check.json",
     ".agents/work-items/agent-outputs/ACI-0153.json",
     ".agents/work-items/evidence/ACI-0153-self-validation.md",
@@ -56,7 +57,8 @@
     "candidate prettier --check . passes",
     "diff is whitespace and markdown-table style only",
     "governance validators pass",
-    "local ff-only merge is owner-authorized; push and deploy remain unauthorized"
+    "local ff-only merge is owner-authorized",
+    "ordinary non-force push of delivery/dlv00-clean-baseline is owner-authorized; deploy remains unauthorized"
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "cursor@host",
@@ -86,7 +88,11 @@
     "uri": "repo://.agents/work-items/approvals/ACI-0153-owner-delivery-merge-authorization.json",
     "integrity_sha256": "b6a61b982236584de77ab99cac0402776c5739bd24760bae3f37e1285481791a"
   },
+  "remote_push_authorization_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0153-owner-remote-push-authorization.json",
+    "integrity_sha256": "8b3542ad03523f2517efc184503f9f569350b4ce5a4bf34d1cfedbc4ce29fb55"
+  },
   "dependencies": [],
-  "notes": "OWNER_ACCEPTED。VR-015301 为 LOW 风险 CI format:check 记录，不是另一 AI 独立复核。所有者授权本地 ff-only 合入。未 push、未部署。",
+  "notes": "OWNER_ACCEPTED。VR-015301 为 LOW 风险 CI format:check 记录。所有者已授权本地 ff-only 合入，并授权普通非强制 push origin/delivery/dlv00-clean-baseline。未部署。",
   "integrity_sha256": "a0153e01c0de0000000000000000000000000000000000000000000000000004"
 }
