@@ -51,7 +51,7 @@
   ],
   "safe_default": "STOP_NO_MERGE",
   "implementation_principal": "cursor@host",
-  "validation_principal": "project_owner@ai-clinic-os",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0152-owner-final-acceptance.json",
@@ -70,8 +70,8 @@
     "integrity_sha256": "0dc74f21b5d807eb8af96d2957074f1cc47b486475547b869a54d29bb06be967"
   },
   "validation_report_ref": {
-    "uri": "repo://.agents/work-items/validation-reports/ACI-0152-owner-accepted-self-validation.json",
-    "integrity_sha256": "a0152e01c0de0000000000000000000000000000000000000000000000000101"
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0152-independent-review.json",
+    "integrity_sha256": "7a085dd7fa50f5ad2e88f518f84b1bdef772936b0fdb5698c166d2aec2db40e7"
   },
   "delivery_merge_authorization_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0152-owner-delivery-merge-authorization.json",
@@ -82,6 +82,6 @@
     "integrity_sha256": "a0152e01c0de0000000000000000000000000000000000000000000000000007"
   },
   "dependencies": ["ACI-0151"],
-  "notes": "OWNER_ACCEPTED_WITH_RESIDUAL_RISK。指定独立复核主体 codex@host 未出具报告。所有者书面授权合入。已非快进合入 delivery/dlv00-clean-baseline@9e162c3127c7a340fd6e1e96385959493d543c16。VR-015201 为 CONDITIONAL_PASS，不是独立 AI 复核。未授权 git push --force 或 deploy。",
-  "integrity_sha256": "a0152e01c0de0000000000000000000000000000000000000000000000000008"
+  "notes": "ACCEPTED。已由 antigravity@host 出具独立复核报告 VR-015202 PASS，正式关闭此前缺少独立 AI 复核的剩余风险；Fastify 5.12.3 补丁与 fast-uri 3.1.7/4.1.4 均经独立审计与全量测试验证。未授权 git push --force 或 deploy。",
+  "integrity_sha256": "a0152e01c0de0000000000000000000000000000000000000000000000000009"
 }

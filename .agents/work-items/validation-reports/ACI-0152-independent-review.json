@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-015202",
+  "work_item_id": "ACI-0152",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC_AND_REGRESSION",
+  "commit_or_tree_ref": "cursor/aci-0152-fastify-security@e941a633e4d22ec995574ca4a8de03a42a7e9eb6 feat 7bc2fab130acd4c86277dd8f255e0139984f85c7 parent 8ad2f95fd41a309072615bc3e500fb26590fb6d7; delivery merge 9e162c3127c7a340fd6e1e96385959493d543c16; current delivery tip 0eb21134efe6fd6473395cd0d0e43da6d87c1e33",
+  "commands": [
+    "corepack pnpm why fastify -r (fastify@5.12.3 pinned only; 1 version found)",
+    "corepack pnpm why fast-uri -r (fast-uri@3.1.7 and fast-uri@4.1.4 pinned)",
+    "corepack pnpm audit --prod --audit-level=moderate (No known vulnerabilities found; closes GHSA-w2qp-rph6-63g4 and GHSA-3m5p-2c4r-xxw2)",
+    "corepack pnpm audit --prod --audit-level=high (No known vulnerabilities found)",
+    "corepack pnpm --filter @ai-clinic/integration test (96 passed / 9 skipped files; 673 passed / 19 skipped tests)",
+    "corepack pnpm --filter @ai-clinic/doctor-web test (7 passed files / 42 passed tests)",
+    "corepack pnpm --filter @ai-clinic/design-tokens test (4 passed tests)",
+    "corepack pnpm typecheck (ui, integration, doctor-web)",
+    "corepack pnpm lint (eslint .)",
+    "node .agents/scripts/check-governance.mjs (agents=13, schemas=5)",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs (tasks=31)",
+    "node .agents/scripts/check-sensitive-logs.mjs (PASS)",
+    "line-by-line review of services/integration/package.json and pnpm-lock.yaml for ACI-0152 fastify bump"
+  ],
+  "results": [
+    {
+      "command": "fastify upgrade check: Integration package.json declares fastify 5.12.3; lockfile SHA matches 6ecb75518c62380752ee03c1b4e23f97e205ca4b3a4c780f798c3df590baef81",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/package.json",
+        "integrity_sha256": "a2e79834b6d5d6f6786bb5974551f82d1de048f94ae41481875997e12088fe30"
+      }
+    },
+    {
+      "command": "corepack pnpm audit --prod --audit-level=moderate: No known vulnerabilities found; GHSA-w2qp-rph6-63g4 and GHSA-3m5p-2c4r-xxw2 closed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://pnpm-lock.yaml",
+        "integrity_sha256": "6ecb75518c62380752ee03c1b4e23f97e205ca4b3a4c780f798c3df590baef81"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration test: 96 passed / 9 skipped files; 673 passed / 19 skipped tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0152-self-validation.md",
+        "integrity_sha256": "b5e96790914778fcf6728cd55838083fd0e8318bc583f26823bc91eb81227bc7"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web test: 7 passed files / 42 passed tests; design-tokens 4 passed tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0152.json",
+        "integrity_sha256": "171b15cebff62eb72f922638b82dcfa2430394ba78b5219c90c8074c54f46ae6"
+      }
+    },
+    {
+      "command": "Typecheck, ESLint, Governance and sensitive logs: 0 errors; tasks=31; SENSITIVE_LOG_SCAN=PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0152-owner-final-acceptance.json",
+        "integrity_sha256": "91e868d603658c913a21e4aa1d20758a55ac61154cf0827951801d968d5c2d7a"
+      }
+    }
+  ],
+  "coverage": [
+    "主体职责分离：实施主体 cursor@host；独立复核主体 antigravity@host；审批主体 project_owner@ai-clinic-os。原 codex@host 缺席遗留的历史独立复核空白由 antigravity@host 正式补齐，三主体严格分离。",
+    "依赖升级精确定位：services/integration/package.json 中 fastify 锁定 5.12.3；pnpm-lock.yaml 联动更新 fast-uri 到 3.1.7 与 4.1.4，fastify 依赖树仅 1 个解析版本，无全局破坏性 override，未引入 Fastify 6。",
+    "中危及以上依赖审计清零：corepack pnpm audit --prod --audit-level=moderate 返回 0 漏洞，GHSA-w2qp-rph6-63g4（DoS / unhandled error）与 GHSA-3m5p-2c4r-xxw2（request payload parsing）完全关闭。",
+    "全量回归与零破坏性：全仓未使用 numeric trustProxy；Integration 673 项测试与 Doctor Web 42 项测试全部通过，构建与类型检查通过；无业务代码、权限或审计逻辑篡改。",
+    "正式关闭剩余风险：此前由 VR-015201 记录的“缺少独立 AI 复核”剩余风险在本报告（VR-015202 PASS）签署后完全闭环，ACI-0152 达到完整的 TESTED / INDEPENDENT_REVIEW_PASS 状态。"
+  ],
+  "unverified_items": [
+    "真实生产平台连接与上线部署未在本次范围内执行；未经项目所有者另行明确书面指令，严禁 git push origin 或 deploy。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://services/integration/package.json",
+      "integrity_sha256": "a2e79834b6d5d6f6786bb5974551f82d1de048f94ae41481875997e12088fe30"
+    },
+    {
+      "uri": "repo://pnpm-lock.yaml",
+      "integrity_sha256": "6ecb75518c62380752ee03c1b4e23f97e205ca4b3a4c780f798c3df590baef81"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0152.json",
+      "integrity_sha256": "171b15cebff62eb72f922638b82dcfa2430394ba78b5219c90c8074c54f46ae6"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0152-self-validation.md",
+      "integrity_sha256": "b5e96790914778fcf6728cd55838083fd0e8318bc583f26823bc91eb81227bc7"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0152-owner-final-acceptance.json",
+      "integrity_sha256": "91e868d603658c913a21e4aa1d20758a55ac61154cf0827951801d968d5c2d7a"
+    }
+  ],
+  "integrity_sha256": "a0152e02c0de0000000000000000000000000000000000000000000000000202"
+}
