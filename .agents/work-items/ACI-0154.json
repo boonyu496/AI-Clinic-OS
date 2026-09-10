@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0154",
+  "title": "ACI-0154 浏览器员工登录与医生工作台挂载自动化 E2E 验证",
+  "construction_phase": "TESTING",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "iam-audit",
+  "objective": "在隔离工作树立项并完成本机合成浏览器员工登录与医生工作台挂载自动化 E2E：环境拉起脚本、Playwright 用例与回归套件。实施主体 cursor@host，独立复核主体 antigravity@host。不部署、不改公网预览站。",
+  "non_goals": [
+    "不连接或部署云服务器",
+    "不修改 clinic-preview.boonai.cn",
+    "不写入真实员工或患者数据",
+    "不实现医生工作台业务页面或正式医疗动作",
+    "不 merge、push origin 或 production deploy"
+  ],
+  "allowed_paths": [
+    "testing/e2e/staff-login/**",
+    "apps/doctor-web/e2e/**",
+    "apps/doctor-web/playwright.config.ts",
+    "apps/doctor-web/package.json",
+    "pnpm-lock.yaml",
+    "package.json",
+    ".gitignore",
+    "infra/docker/integration-lab.env.example",
+    "docs/15-DEPLOYMENT.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止把实验室私钥、OIDC 口令或会话令牌写入仓库或普通日志",
+    "禁止为通过测试而使用模拟身份进入诊疗工作台",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "未配置 OIDC 时浏览器不得进入诊疗工作台",
+    "合成员工登录后挂载医生工作台",
+    "登录后医生工作台骨架为 PROTECTED_SHELL 且不含患者数据",
+    "证书与 lab env 不入库",
+    "须由 antigravity@host 独立复核后才能所有者接受"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0154-browser-e2e-local-only.json",
+    "integrity_sha256": "d59af8fec5ba0eb9dbb8903ee8c4ab741fb1b57b4a8a298e4a58c52b90cd0908"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0154.json",
+    "integrity_sha256": "bfd4a55a572ecd6d076f49da3b392047d2102ae3a5e1505859a6af94e3c99700"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0154-owner-execution-authorization.json",
+    "integrity_sha256": "fa47e473dea9327da5c5a6297c107d81210ada68dbe5055e806761705ab4b847"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0154.json",
+    "integrity_sha256": "f8f1d5b1fdb43b78e171427fb6f1a0df41cbd3bee08e0ca77fce663093ed8e79"
+  },
+  "dependencies": ["ACI-0109", "ACI-0143", "ACI-0144"],
+  "notes": "隔离候选由 cursor@host 实施完成，等待 antigravity@host 独立复核。未配置 Playwright PASS；live 因 Docker 未运行未执行。未 merge、未 push、未 deploy。",
+  "integrity_sha256": "a0154e01c0de0000000000000000000000000000000000000000000000000001"
+}

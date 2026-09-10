@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0154-EXEC-20260910",
+  "work_item_id": "ACI-0154",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-10T11:48:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "由你开始执行这个任务：立项受控工单（如 ACI-0154: 浏览器员工登录与医生工作台挂载自动化 E2E 验证）；明确实施主体与独立复核主体，cursor@host 实施，antigravity@host 独立复核；在隔离工作树中完成环境拉起脚本、Playwright 测试用例与自动化回归套件",
+  "recording_clerk": "cursor@host",
+  "scope": "在 delivery/dlv00-clean-baseline@6eb36ed 的隔离工作树立项 ACI-0154，并完成本机合成实验室环境拉起脚本、Playwright 员工登录与医生工作台挂载用例、以及可重复的自动化回归套件。不部署云服务器，不改 clinic-preview.boonai.cn，不写入真实员工或患者数据。",
+  "authorized_actions": [
+    "建立 ACI-0154 受控工单、人类门禁、执行授权与交接，并登记实施主体 cursor@host 与独立复核主体 antigravity@host",
+    "在隔离工作树新增本机环境拉起脚本，复用既有 loopback HTTPS OIDC 与 Integration 实验室",
+    "新增 Playwright 测试覆盖未配置登录 fail-closed、合成员工登录与医生工作台挂载",
+    "新增自动化回归入口，使未配置用例默认可跑、live 实验室用例按开关执行",
+    "更新部署文档、路线图与子工作项队列登记"
+  ],
+  "not_authorized": [
+    "不使用主机 SSH 钥匙连接或部署任何云服务器",
+    "不修改 clinic-preview.boonai.cn、/opt/clinic-preview 或 www.boonai.cn",
+    "不写入真实员工/患者数据，不连接生产 IdP",
+    "不实现 ACI-0109 业务页面，不签署第 13.1/13.2 节，不标记 PRODUCTION-READY 或 E2E-VERIFIED",
+    "不做最终验收、merge、push origin 或 production deploy"
+  ],
+  "final_acceptance_gate": "高风险身份与浏览器登录路径；候选须由 antigravity@host 独立复核并签发 ValidationReport，再由项目所有者另行接受与合入。实施者 cursor@host 不得自我最终验收。",
+  "integrity_sha256": "a0154e0a00000000000000000000000000000000000000000000000000000001"
+}

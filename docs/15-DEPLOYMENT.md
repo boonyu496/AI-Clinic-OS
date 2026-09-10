@@ -37,7 +37,23 @@ node infra/docker/bootstrap-integration-lab.mjs
 corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/live
 ```
 
-`.env.integration-lab`、Medplum ClientApplication 密钥和 `infra/docker/.integration-lab-certs/` 不得入库。本实验室不是生产 Medplum、不是公网身份提供方，也不是浏览器 E2E。
+`.env.integration-lab`、Medplum ClientApplication 密钥和 `infra/docker/.integration-lab-certs/` 不得入库。本实验室不是生产 Medplum、不是公网身份提供方。浏览器员工登录 E2E 见 ACI-0154，默认不在本实验室断言为已验证。
+
+## 本机浏览器员工登录 E2E（ACI-0154）
+
+仅合成数据。复用 ACI-0144 loopback HTTPS OIDC 与 Integration Postgres，不启动 Medplum/ERPNext，不改公网预览站。未配置 OIDC 的 fail-closed 用例不需要 Docker：
+
+```powershell
+corepack pnpm test:e2e:staff-login
+```
+
+合成员工登录与医生工作台挂载（需 Docker 与未跟踪 `.env.integration-lab`）：
+
+```powershell
+node testing/e2e/staff-login/run-regression.mjs --live
+```
+
+该套件证明浏览器登录壳与受保护工作台骨架挂载，不得据此声称 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
 
 ## 本机 ERPNext/Marley 合成实验室（ACI-0145）
 

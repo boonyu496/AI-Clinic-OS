@@ -20,6 +20,10 @@ Thumbs.db
 
 infra/docker/data/
 infra/docker/.integration-lab-certs/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
 
 
 # Local historical backups are reference-only and must not enter controlled source.

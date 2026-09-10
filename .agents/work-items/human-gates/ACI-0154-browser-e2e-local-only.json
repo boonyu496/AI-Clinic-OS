@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0154-BROWSER-E2E-LOCAL-ONLY",
+  "work_item_id": "ACI-0154",
+  "state": "GRANTED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_EXECUTION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "立项 ACI-0154 浏览器员工登录与医生工作台挂载自动化 E2E 验证；cursor@host 实施，antigravity@host 独立复核；在隔离工作树完成环境拉起脚本、Playwright 用例与自动化回归套件",
+  "task_establishment_authorized": true,
+  "execution_authorized": true,
+  "required_evidence": [
+    "本机 loopback 合成实验室环境拉起脚本（复用 ACI-0144 HTTPS OIDC，不启云）",
+    "Playwright：未配置 OIDC 不得进入诊疗工作台",
+    "Playwright：合成员工登录后挂载医生工作台；受保护骨架不含患者数据",
+    "实施 cursor@host；独立复核 antigravity@host"
+  ],
+  "note": "本门禁授权本机合成浏览器登录 E2E 实施。不是云部署、不是生产 IdP、不是真实患者路径、不是 E2E-VERIFIED 或 PRODUCTION-READY 声明。",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0154-owner-execution-authorization.json",
+    "integrity_sha256": "fa47e473dea9327da5c5a6297c107d81210ada68dbe5055e806761705ab4b847"
+  },
+  "integrity_sha256": "a0154e0b00000000000000000000000000000000000000000000000000000002"
+}

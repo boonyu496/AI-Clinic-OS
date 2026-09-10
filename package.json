@@ -29,6 +29,7 @@
     "test:p0-rehearsal": "node testing/rehearsal/run-p0-rehearsal.mjs --self-test",
     "test:pilot-monitor": "node infra/operations/pilot-monitor/run-pilot-monitor.mjs --self-test",
     "test:go-live-decision": "node infra/operations/go-live-decision/run-go-live-decision.mjs --self-test",
+    "test:e2e:staff-login": "node testing/e2e/staff-login/run-regression.mjs",
     "audit:dependencies": "corepack pnpm audit --prod --audit-level=high"
   },
   "devDependencies": {

@@ -8,6 +8,8 @@ export default tseslint.config(
       "**/coverage/**",
       "**/dist/**",
       "**/node_modules/**",
+      "**/playwright-report/**",
+      "**/test-results/**",
       "**/.aci0103-backend-backup/**",
       "**/.aci0103-frontend-backup/**",
       "**/.agents-v1-backup-20260817/**",
