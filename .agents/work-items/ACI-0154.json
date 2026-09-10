@@ -68,6 +68,6 @@
     "integrity_sha256": "f8f1d5b1fdb43b78e171427fb6f1a0df41cbd3bee08e0ca77fce663093ed8e79"
   },
   "dependencies": ["ACI-0109", "ACI-0143", "ACI-0144"],
-  "notes": "隔离候选由 cursor@host 实施完成，等待 antigravity@host 独立复核。未配置 Playwright PASS；live 因 Docker 未运行未执行。未 merge、未 push、未 deploy。",
+  "notes": "隔离候选由 cursor@host 实施完成，等待 antigravity@host 独立复核。实现提交 73b290e8f0d677959edb6ed1ded234d4d832022f。未配置 Playwright PASS；live 因 Docker 未运行未执行。未 merge、未 push、未 deploy。",
   "integrity_sha256": "a0154e01c0de0000000000000000000000000000000000000000000000000001"
 }
