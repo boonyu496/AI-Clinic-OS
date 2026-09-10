@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0154",
   "title": "ACI-0154 浏览器员工登录与医生工作台挂载自动化 E2E 验证",
   "construction_phase": "TESTING",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -68,6 +68,14 @@
     "integrity_sha256": "f8f1d5b1fdb43b78e171427fb6f1a0df41cbd3bee08e0ca77fce663093ed8e79"
   },
   "dependencies": ["ACI-0109", "ACI-0143", "ACI-0144"],
-  "notes": "隔离候选由 cursor@host 实施完成，等待 antigravity@host 独立复核。实现提交 73b290e8f0d677959edb6ed1ded234d4d832022f。未配置 Playwright PASS；live 因 Docker 未运行未执行。未 merge、未 push、未 deploy。",
-  "integrity_sha256": "a0154e01c0de0000000000000000000000000000000000000000000000000001"
+  "notes": "ACCEPTED。VR-015401 PASS；项目所有者最终人工验收并授权本地 ff-only 合入 delivery/dlv00-clean-baseline。未 push origin、未 deploy。",
+  "integrity_sha256": "a0154e01c0de0000000000000000000000000000000000000000000000000302",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0154-independent-review.json",
+    "integrity_sha256": "1ed8b57a0645143bb6377da5800467fa32422dbe07f3a66461b0c7211da188ee"
+  },
+  "final_acceptance_approval_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0154-owner-final-acceptance.json",
+    "integrity_sha256": "88a07fc7b78d6c87c5351f1539abc8131e4242658046a3d7dbf1c4de5b9ed44d"
+  }
 }

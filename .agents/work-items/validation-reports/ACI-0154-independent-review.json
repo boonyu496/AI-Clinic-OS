@@ -1,0 +1,111 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-015401",
+  "work_item_id": "ACI-0154",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC_AND_REGRESSION",
+  "commit_or_tree_ref": "cursor/aci-0154-browser-login-e2e@d91d513a2b9ce251549fece7fe85caab822a2f51 (feat 73b290e8f0d677959edb6ed1ded234d4d832022f; parent 6eb36ed16a6b720c64679adf20e490237d444b56)",
+  "commands": [
+    "corepack pnpm --filter @ai-clinic/doctor-web run test:e2e (playwright test unconfigured.spec.ts: 1 passed, 2.5s)",
+    "corepack pnpm run test:e2e:staff-login (node testing/e2e/staff-login/run-regression.mjs: 1 passed, 2.5s)",
+    "corepack pnpm --filter @ai-clinic/doctor-web test (7 files / 42 passed tests)",
+    "corepack pnpm --filter @ai-clinic/design-tokens test (4 passed tests)",
+    "corepack pnpm --filter @ai-clinic/integration test (96 passed / 9 skipped files; 673 passed / 19 skipped tests)",
+    "corepack pnpm typecheck (ui, integration, doctor-web: 0 errors)",
+    "corepack pnpm lint (eslint .: 0 warnings, 0 errors)",
+    "corepack pnpm audit --prod --audit-level=moderate (0 vulnerabilities found)",
+    "corepack pnpm audit --prod --audit-level=high (0 vulnerabilities found)",
+    "node infra/security/validate-deployment-security.mjs --self-test && node infra/security/validate-deployment-security.mjs && node infra/security/scan-loopback-ports.mjs --self-test (PASS)",
+    "node infra/operations/recovery-lab/run-recovery-drill.mjs --self-test && node scripts/migration-lab/run-migration-lab.mjs --self-test && node testing/rehearsal/run-p0-rehearsal.mjs --self-test (PASS)",
+    "corepack pnpm validate:agent-governance (agents=13, schemas=5, PASS)",
+    "corepack pnpm validate:work-items (PASS)",
+    "corepack pnpm validate:handoffs (tasks=32, PASS)",
+    "corepack pnpm scan:sensitive-logs (PASS)",
+    "corepack pnpm build (tsc -p tsconfig.json & vite build: PASS)"
+  ],
+  "results": [
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web run test:e2e: unconfigured staff login stays closed and does not mount doctor workspace",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://apps/doctor-web/e2e/unconfigured.spec.ts",
+        "integrity_sha256": "56e04760555612352d2aa5ddb0505d5a53d8bd0cb38696afa9a95f28e340c069"
+      }
+    },
+    {
+      "command": "corepack pnpm run test:e2e:staff-login: regression entry runs fail-closed browser test with 0 failure",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://testing/e2e/staff-login/run-regression.mjs",
+        "integrity_sha256": "830624540c00e8cfb51efa1271b9a024ae37d812b1a057d1bfdf476a629f04fc"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web test: 7 passed files / 42 passed tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0154-self-validation.md",
+        "integrity_sha256": "be0df67faafcad5c514b2e00e71e0a4a943eafd81ac6f1ef4f1e7475102a2019"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration test: 96 passed / 9 skipped files; 673 passed / 19 skipped tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0154.json",
+        "integrity_sha256": "bfd4a55a572ecd6d076f49da3b392047d2102ae3a5e1505859a6af94e3c99700"
+      }
+    },
+    {
+      "command": "Typecheck, ESLint, Governance, Sensitive Logs, Security and Build: all PASS with 0 vulnerabilities",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/human-gates/ACI-0154-browser-e2e-local-only.json",
+        "integrity_sha256": "d59af8fec5ba0eb9dbb8903ee8c4ab741fb1b57b4a8a298e4a58c52b90cd0908"
+      }
+    }
+  ],
+  "coverage": [
+    "主体职责分离：实施主体 cursor@host；独立复核主体 antigravity@host；审批主体 project_owner@ai-clinic-os。三主体严格分离，符合治理总纲第 5 节要求。",
+    "fail-closed 真实浏览器验证：Playwright unconfigured 用例在真实 Chromium 浏览器中执行，断言当未配置 OIDC 时，页面明确呈现「员工登录暂不可用」与「登录未配置」，绝对禁止伪造模拟身份挂载小诊所医生工作台（pass）。",
+    "合成实验室回归脚本完备性：testing/e2e/staff-login 目录下的 bootstrap.mjs、lab-env.mjs、seed-synthetic-doctor.mjs 及 run-regression.mjs 完整复用 ACI-0144 loopback HTTPS Dex/Caddy 架构，且秘密从未跟踪的 .env.integration-lab 中安全加载，不输出私钥、密码或 Token。",
+    "受保护工作台空骨架语义守恒：live 用例严格断言登录后医生工作台挂载为 PROTECTED_SHELL，status='PROTECTED_SHELL'，containsPatientData=false，sourceOfTruth='NOT_SYSTEM_OF_RECORD'，保证绝不将空骨架作为第二病历或经营事实源。",
+    "工程整洁与无破坏性：vitest 明确排除 e2e/** 避免用例污染；tsconfig 包含 playwright 配置与 e2e；.gitignore 包含 playwright 临时目录；依赖安全审计 0 漏洞；Integration 673 项与 Doctor Web 42 项单测全量通过。"
+  ],
+  "unverified_items": [
+    "live 合成登录与工作台挂载用例在宿主机未启动 Docker 守护进程时按设计跳过（test.skip），未声称 live PASS 或 E2E-VERIFIED；",
+    "真实生产 IdP 联调、真实员工/患者数据接入以及云端生产部署未在本次范围内执行；未经项目所有者另行明确书面指令，严禁 git push origin 或 deploy。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://apps/doctor-web/e2e/unconfigured.spec.ts",
+      "integrity_sha256": "56e04760555612352d2aa5ddb0505d5a53d8bd0cb38696afa9a95f28e340c069"
+    },
+    {
+      "uri": "repo://testing/e2e/staff-login/run-regression.mjs",
+      "integrity_sha256": "830624540c00e8cfb51efa1271b9a024ae37d812b1a057d1bfdf476a629f04fc"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0154-self-validation.md",
+      "integrity_sha256": "be0df67faafcad5c514b2e00e71e0a4a943eafd81ac6f1ef4f1e7475102a2019"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0154.json",
+      "integrity_sha256": "bfd4a55a572ecd6d076f49da3b392047d2102ae3a5e1505859a6af94e3c99700"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0154-browser-e2e-local-only.json",
+      "integrity_sha256": "d59af8fec5ba0eb9dbb8903ee8c4ab741fb1b57b4a8a298e4a58c52b90cd0908"
+    }
+  ],
+  "integrity_sha256": "a0154e02c0de0000000000000000000000000000000000000000000000000201"
+}

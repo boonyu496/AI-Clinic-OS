@@ -69,10 +69,10 @@
 
 > | ACI-0105 | DONE | 独立复核 PASS，项目负责人已批准；不开始 ACI-0106。 |
 
-| Task ID  | 状态                     | 交接摘要                                                                                      |
-| -------- | ------------------------ | --------------------------------------------------------------------------------------------- |
-| ACI-0154 | AWAITING_VALIDATION | 浏览器员工登录与医生工作台挂载自动化 E2E；实施 `cursor@host` 完成；待 `antigravity@host` 独立复核；隔离工作树 `C:/Temp/aci0154-browser-login-e2e`。未配置 Playwright PASS；live 因 Docker 未运行未执行。未 merge/push/deploy。 |
-| ACI-0133 | READY_FOR_IMPLEMENTATION | 评估 salvage/dec01-pc01 patient-confirmation 候选并入主线（只读评估，含迁移 0007 冲突裁定）。 |
+| Task ID  | 状态                     | 交接摘要                                                                                                                                                                                                                       |
+| -------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| ACI-0154 | AWAITING_VALIDATION      | 浏览器员工登录与医生工作台挂载自动化 E2E；实施 `cursor@host` 完成；待 `antigravity@host` 独立复核；隔离工作树 `C:/Temp/aci0154-browser-login-e2e`。未配置 Playwright PASS；live 因 Docker 未运行未执行。未 merge/push/deploy。 |
+| ACI-0133 | READY_FOR_IMPLEMENTATION | 评估 salvage/dec01-pc01 patient-confirmation 候选并入主线（只读评估，含迁移 0007 冲突裁定）。                                                                                                                                  |
 
 > | ACI-0101 | DRAFT | 受控工单状态：DRAFT。 |
 > | ACI-0102 | AWAITING_VALIDATION | 受控工单状态：AWAITING_VALIDATION。 |

@@ -135,13 +135,13 @@
 
 ## 13. 平台合成联调（本机实验室，不占上表实现槽的云部署）
 
-| ID       | 目标用户问题                                                                | 天数 | 依赖          | 允许修改路径（概要）                           | 人类门禁                                |
-| -------- | --------------------------------------------------------------------------- | ---- | ------------- | ---------------------------------------------- | --------------------------------------- |
-| ACI-0144 | 本机 loopback HTTPS 员工 OIDC + 既有 Medplum 合成实验室（证明登录走 HTTPS） | 2    | ACI-0139/0143 | `infra/docker/**`、live 测试、部署文档         | 本机合成联调方向批准（已授予）          |
-| ACI-0154 | 浏览器员工登录 + 医生工作台挂载自动化 E2E（环境拉起 + Playwright 回归）       | 2    | ACI-0109/0144 | `testing/e2e/staff-login/**`、`apps/doctor-web/e2e/**` | 本机合成浏览器 E2E 方向批准（已授予） |
-| ACI-0147 | 本机合成 ERPNext Sales Invoice / Payment Entry REST 过账与欠款对账          | 3    | ACI-0129/0145 | adapters/erpnext/**、实验室 fixture、live 测试 | ACCEPTED；VR-014701 PASS / 所有者已验收 |
-| ACI-0148 | 本机合成 ERPNext 退款 Payment Entry Pay / 未收款发票 cancel 与超退拒绝      | 3    | ACI-0130/0147 | adapters/erpnext/**、实验室 fixture、live 测试 | ACCEPTED；VR-014801 PASS / 所有者已验收 |
-| ACI-0149 | 本机合成 ERPNext 日结只读聚合（已过账/实收/欠款/退款/差异，不调账）         | 3    | ACI-0130/0148 | adapters/erpnext/**、实验室 fixture、live 测试 | ACCEPTED；VR-014901 PASS / 所有者已验收 |
+| ID       | 目标用户问题                                                                | 天数 | 依赖          | 允许修改路径（概要）                                   | 人类门禁                                |
+| -------- | --------------------------------------------------------------------------- | ---- | ------------- | ------------------------------------------------------ | --------------------------------------- |
+| ACI-0144 | 本机 loopback HTTPS 员工 OIDC + 既有 Medplum 合成实验室（证明登录走 HTTPS） | 2    | ACI-0139/0143 | `infra/docker/**`、live 测试、部署文档                 | 本机合成联调方向批准（已授予）          |
+| ACI-0154 | 浏览器员工登录 + 医生工作台挂载自动化 E2E（环境拉起 + Playwright 回归）     | 2    | ACI-0109/0144 | `testing/e2e/staff-login/**`、`apps/doctor-web/e2e/**` | 本机合成浏览器 E2E 方向批准（已授予）   |
+| ACI-0147 | 本机合成 ERPNext Sales Invoice / Payment Entry REST 过账与欠款对账          | 3    | ACI-0129/0145 | adapters/erpnext/**、实验室 fixture、live 测试         | ACCEPTED；VR-014701 PASS / 所有者已验收 |
+| ACI-0148 | 本机合成 ERPNext 退款 Payment Entry Pay / 未收款发票 cancel 与超退拒绝      | 3    | ACI-0130/0147 | adapters/erpnext/**、实验室 fixture、live 测试         | ACCEPTED；VR-014801 PASS / 所有者已验收 |
+| ACI-0149 | 本机合成 ERPNext 日结只读聚合（已过账/实收/欠款/退款/差异，不调账）         | 3    | ACI-0130/0148 | adapters/erpnext/**、实验室 fixture、live 测试         | ACCEPTED；VR-014901 PASS / 所有者已验收 |
 
 注：ACI-0144 不是云部署，不是 `clinic-preview.boonai.cn` 改后端。ACI-0147/ACI-0148/ACI-0149 不是生产财务过账。
 

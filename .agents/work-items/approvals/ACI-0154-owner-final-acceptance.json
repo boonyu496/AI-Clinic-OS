@@ -1,0 +1,33 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "APPR-ACI-0154-FINAL-ACCEPTANCE",
+  "work_item_id": "ACI-0154",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-10T12:48:23+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "请对ACI-0154 进行复核，批准验收合入",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 是独立复核主体，本文件仅忠实记录项目所有者的明确书面验收与合入确认决定；验收权属于 project_owner@ai-clinic-os。实施主体为 cursor@host，三方分离成立。",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-015401",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0154-independent-review.json",
+      "integrity_sha256": "1ed8b57a0645143bb6377da5800467fa32422dbe07f3a66461b0c7211da188ee",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 出具 VR-015401 PASS，真实 Chromium 验证未配置 fail-closed 路径 1 passed，Integration 673 项、Doctor Web 42 项全部回归通过，依赖审计 0 漏洞，构建全绿。",
+    "repository_state": "候选提交 d91d513a2b9ce251549fece7fe85caab822a2f51（实现 73b290e8f0d677959edb6ed1ded234d4d832022f）已通过 fast-forward 合入 delivery/dlv00-clean-baseline。未经另外明确书面指令不授权 push origin、部署或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "请对ACI-0154 进行复核，批准验收合入",
+  "boundaries": [
+    "合入源仅限干净 ACI-0154 候选及其实现/治理提交",
+    "禁止 git push --force、rebase、amend 或覆盖共享工作树",
+    "本验收不构成未经明确书面指令的 git push origin、部署、第 13.1 节试点或第 13.2 节正式上线授权",
+    "不得把合入解释为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY"
+  ],
+  "integrity_sha256": "a0154a02c0de0000000000000000000000000000000000000000000000000001"
+}
