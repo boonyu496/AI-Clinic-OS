@@ -1,0 +1,146 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-010901",
+  "work_item_id": "ACI-0109",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0109-internal-workspace-shells implementation 8b809313d5fc4d7457133bc39a245843b2dff7dc reviewed from clean worktree C:/Temp/aci0109-internal-workspace-shells on branch antigravity/aci-0109-independent-review at handoff tip 6a5e46ec0bba4b593475ad9e177920d108c4b641; parent/base delivery/dlv00-clean-baseline@f6a2b1065e5a7515ddbfc563a2aa0f81241f497b",
+  "commands": [
+    "git rev-parse HEAD == 6a5e46ec0bba4b593475ad9e177920d108c4b641",
+    "git merge-base --is-ancestor f6a2b1065e5a7515ddbfc563a2aa0f81241f497b HEAD",
+    "git diff --name-only f6a2b10 6a5e46e -- services/integration/migrations/*.sql (empty; no new or altered migrations)",
+    "git diff --check f6a2b10 6a5e46e",
+    "corepack pnpm --filter @ai-clinic/integration test (96 passed / 9 skipped files; 673 passed / 19 skipped tests)",
+    "corepack pnpm --filter @ai-clinic/doctor-web test (7 passed files; 42 passed tests)",
+    "corepack pnpm --filter @ai-clinic/design-tokens test (4 passed tests)",
+    "corepack pnpm typecheck (ui, integration, doctor-web)",
+    "npx eslint modified files (0 errors)",
+    "npx prettier --check modified files (All matched files use Prettier code style)",
+    "node .agents/scripts/check-governance.mjs (agents=13, schemas=5)",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs (tasks=31)",
+    "node .agents/scripts/check-sensitive-logs.mjs (PASS)",
+    "node infra/security/validate-deployment-security.mjs (PASS)",
+    "corepack pnpm audit --prod --audit-level=high (No known vulnerabilities found)",
+    "line-by-line review of internal-workspaces.ts, authorization-guard.ts, authorization-workspace-shell.ts, and authorization tests"
+  ],
+  "results": [
+    {
+      "command": "git ancestry and migrations check: f6a2b10 is ancestor of 6a5e46e; diff on migrations is empty; no SQL migrations touched",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/routes/internal-workspaces.ts",
+        "integrity_sha256": "47cb698d069f574c3641476ec1901fffce4399e756130c324536528f4d497645"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration test: 96 passed / 9 skipped files; 673 passed / 19 skipped tests; internal workspaces and guard tests PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/routes/internal-workspaces.test.ts",
+        "integrity_sha256": "ff6aec4bd499525837c2e55a83430c7d9a2690ee950960cf3146c8e79f726957"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web test: 7 passed files / 42 passed tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/domain/authorization-workspace-shell.ts",
+        "integrity_sha256": "702858d746a9147835d225bbb0c9489005b9ac93706bbdb06934268d0eaaf5a8"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/design-tokens test: 4 passed tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/domain/authorization-actions.ts",
+        "integrity_sha256": "94f796fb7aa2fc6e6b7a183aad2959833c57a3d65055c5eeb798747a1c883e49"
+      }
+    },
+    {
+      "command": "corepack pnpm typecheck and ESLint: 0 errors; git diff --check PASS; Prettier check PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/routes/authorization-guard.ts",
+        "integrity_sha256": "1fd38b608f227d07351278eabf1529eeafb2c3d58898646a79a6cc25bcfa0f4a"
+      }
+    },
+    {
+      "command": "Governance gates: check-governance PASS (agents=13, schemas=5); check-work-items PASS; check-handoffs PASS (tasks=31); sensitive logs scan PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0109.json",
+        "integrity_sha256": "c43c3b509a8b3045169b8a264d688e17a10b04b2a99bf4a94aabd480319c068d"
+      }
+    },
+    {
+      "command": "corepack pnpm audit --prod --audit-level=high: No known vulnerabilities found",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/human-gates/ACI-0109-before-implementation.json",
+        "integrity_sha256": "a8cbd2dc625642b44513d5376190e78e58da6c4a4024e64dbea93bb65e1dd84c"
+      }
+    }
+  ],
+  "coverage": [
+    "主体职责分离：实施主体 cursor@host；独立复核主体 antigravity@host；审批主体 project_owner@ai-clinic-os。实施者未做自我最终验收，三主体分离严格成立。",
+    "复核对象固定：exact candidate tip 6a5e46ec0bba4b593475ad9e177920d108c4b641，实现提交 8b809313d5fc4d7457133bc39a245843b2dff7dc，父提交 delivery/dlv00-clean-baseline@f6a2b1065e5a7515ddbfc563a2aa0f81241f497b。",
+    "四类内部工作台受保护空骨架：新增 GET /v1/workspaces/platform-admin|clinic-admin|doctor|nurse，返回结构声明 status=PROTECTED_SHELL、businessPagesReady=false、containsPatientData=false、sourceOfTruth=NOT_SYSTEM_OF_RECORD，不含任何患者临床数据或经营事实，明确声明各自 forbiddenActs。",
+    "服务器端鉴权守卫与失败关闭：新增 authorizeProtectedRequest，严格按请求头租户/诊所及服务端解析凭据鉴权；未配置身份或鉴权服务时返回 503 明确错误 fail closed；角色不匹配、未激活成员/角色、缺少医师资格、跨租户/诊所均返回 403 WORKSPACE_ACCESS_FORBIDDEN。",
+    "反提权与事实源边界：客户端自报 x-role 完全被忽略；PLATFORM_ADMIN 仅可进入平台管理员工作台，严禁进入医生工作台、查看患者病历或签发处方；员工邀请枚举 staffRoles 保持严格排除 PLATFORM_ADMIN，禁止通过诊所邀请创建平台管理员。",
+    "无破坏性变更与零前端入侵：未新增数据库迁移，未改写历史迁移；未在 apps/doctor-web 新增页面路由，保持范围最小化。"
+  ],
+  "unverified_items": [
+    "真实 OIDC PLATFORM_ADMIN 联调与线上登录流程未在真实云端环境验证（依赖外部引擎与真实平台环境开通）；本地合成单元与路由测试已全部覆盖通过。",
+    "apps/doctor-web 的工作台前端业务页面未在本次 ACI-0109 范围内开发，按工单规划保持 non-goal。",
+    "独立复核结论本身不直接构成上线部署授权；合入受控交付基线由项目所有者书面授权触发，禁止未经许可的 git push origin 或 deploy。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0109.json",
+      "integrity_sha256": "486fd8655bbe1b3bf75e1ffb630e36898d488538ee86a145f00718ed4660aeb1"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0109-self-validation.md",
+      "integrity_sha256": "892c79d3a832e9f4d4314b75187605b96257c37b20cd324d2119b7fe5b5e72df"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0109.json",
+      "integrity_sha256": "c43c3b509a8b3045169b8a264d688e17a10b04b2a99bf4a94aabd480319c068d"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0109-before-implementation.json",
+      "integrity_sha256": "a8cbd2dc625642b44513d5376190e78e58da6c4a4024e64dbea93bb65e1dd84c"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0109-owner-execution-authorization.json",
+      "integrity_sha256": "30ca00dbe5f656f417739ded12dc44a398b5344879f49e9c01b6613e6df496fc"
+    },
+    {
+      "uri": "repo://services/integration/src/routes/internal-workspaces.ts",
+      "integrity_sha256": "47cb698d069f574c3641476ec1901fffce4399e756130c324536528f4d497645"
+    },
+    {
+      "uri": "repo://services/integration/src/routes/authorization-guard.ts",
+      "integrity_sha256": "1fd38b608f227d07351278eabf1529eeafb2c3d58898646a79a6cc25bcfa0f4a"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/authorization-workspace-shell.ts",
+      "integrity_sha256": "702858d746a9147835d225bbb0c9489005b9ac93706bbdb06934268d0eaaf5a8"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/authorization-actions.ts",
+      "integrity_sha256": "94f796fb7aa2fc6e6b7a183aad2959833c57a3d65055c5eeb798747a1c883e49"
+    }
+  ],
+  "integrity_sha256": "a0109e01c0de0000000000000000000000000000000000000000000000000201"
+}
