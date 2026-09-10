@@ -97,6 +97,7 @@ function workspaceAndNoteFetch(workspace: unknown) {
 
 afterEach(() => {
   cleanup();
+  localStorage.clear();
   vi.unstubAllGlobals();
 });
 
@@ -1712,5 +1713,37 @@ describe("Today task board", () => {
     ).toBeInTheDocument();
     expect(screen.queryByText("主诉发热")).not.toBeInTheDocument();
     expect(screen.queryByText("¥30.00")).not.toBeInTheDocument();
+  });
+});
+
+describe("Doctor Web login and patient-search accessibility", () => {
+  it("shows a labeled font-size control and opens patient search from the workspace", async () => {
+    vi.stubGlobal(
+      "fetch",
+      ignoreTodayBoard(
+        vi.fn().mockResolvedValue(
+          jsonResponse({
+            status: "ok",
+            checks: { clinicalPlatform: "ok" },
+          }),
+        ),
+      ),
+    );
+
+    render(<App />);
+
+    expect(await screen.findByText("字体大小")).toBeInTheDocument();
+    expect(
+      screen.getByRole("radio", { name: "标准 16 像素" }),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "搜索患者" }));
+    expect(
+      screen.getByRole("dialog", { name: "直接接诊" }),
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText("姓名")).toBeInTheDocument();
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(
+      screen.queryByRole("dialog", { name: "直接接诊" }),
+    ).not.toBeInTheDocument();
   });
 });

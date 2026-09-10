@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "approval_id": "ACI-0111-OWNER-EXECUTION-AUTHORIZATION",
+  "work_item_id": "ACI-0111",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_by": "AI Clinic OS project owner",
+  "approved_at": "2026-09-10T10:24:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "请继续执行ACI-0111",
+  "recording_clerk": "cursor@host",
+  "recording_clerk_note": "cursor@host 只记录所有者继续执行 ACI-0111 的指令；记录者不是审批主体，也不得把本记录当作医生视觉回归签字。",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "decision": "EXECUTION_AUTHORIZED",
+  "scope": "在 delivery/dlv00-clean-baseline@07d11b2 的隔离工作树实现 A11Y-01 ACI-0111：登录页与患者搜索页的字体大小控件、未登录本机非敏感偏好、登录后 DisplayPreferences 同步、键盘/焦点/对比度与 320 CSS px 及 200% 缩放重排。队列人类门禁「A11Y 验收签字」仍属最终验收，不由实施者关闭。",
+  "authorized_actions": [
+    "建立 ACI-0111 受控工单、A11Y 签字门禁占位与交接记录",
+    "在登录页和工作台顶栏提供可见的三档字体大小控件（标准 16px / 大号 19px / 特大号 22px）",
+    "未登录仅把 font-scale 存浏览器；登录后走 GET/PUT /v1/display-preferences 并立即生效",
+    "登录页与患者搜索页键盘可达、焦点可见、触控最小 44px、窄视口可完成关键动作",
+    "在隔离分支生成本地候选并交给非 cursor@host 主体独立复核"
+  ],
+  "not_authorized": [
+    "不建设患者端或 /patient 路由",
+    "不把界面字号写入处方/标签/收据打印模板",
+    "不声称全流程 Quick Visit/签方/收费/发药/日结大字 E2E 已通过",
+    "不由实施者关闭医生视觉回归签字或最终验收",
+    "不 merge、push origin、deploy 或标记 PRODUCTION-READY",
+    "实施者不得对自己的候选做最终验收"
+  ],
+  "final_acceptance_gate": "登录/患者搜索可访问性候选须由非 cursor@host 主体独立复核；目标年龄段医生视觉回归签字与项目所有者最终验收仍未发生。",
+  "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

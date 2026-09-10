@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import { App } from "../App";
+import { FontScaleControl } from "../display/FontScaleControl";
 import {
   ClinicApiError,
   createStaffSession,
@@ -173,7 +174,11 @@ export function StaffAuthShell({ config }: StaffAuthShellProps) {
 
   return (
     <main className="auth-page">
-      <Card className="auth-card" title="员工安全登录">
+      <a className="skip-link" href="#staff-login-panel">
+        跳到登录内容
+      </a>
+      <FontScaleControl />
+      <Card className="auth-card" title="员工安全登录" id="staff-login-panel">
         <div className="auth-brand" aria-label="AI Clinic OS">
           <span className="brand-symbol">AI</span>
           <div>

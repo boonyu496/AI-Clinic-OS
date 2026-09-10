@@ -45,6 +45,7 @@ import {
   type StaffRosterView,
   type WorkspaceCapabilityScopeReadResult,
 } from "./api/clinic-api";
+import { FontScaleControl } from "./display/FontScaleControl";
 
 type ClinicalReadiness = "checking" | "ready" | "unconfigured" | "unavailable";
 type DraftWorkflowState =
@@ -1708,6 +1709,16 @@ function QuickVisit({
   }>();
   const idempotencyKeys = useRef(new Map<string, string>());
 
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
+
   async function findPatients(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!name.trim() && !phone.trim() && !patientNumber.trim()) {
@@ -1997,6 +2008,9 @@ export function App({ onLogout, signingOut = false }: AppProps = {}) {
 
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#workspace-main">
+        跳到主内容
+      </a>
       <aside className="side-nav">
         <div className="brand-mark" aria-label="AI Clinic OS">
           <span className="brand-symbol">AI</span>
@@ -2025,13 +2039,14 @@ export function App({ onLogout, signingOut = false }: AppProps = {}) {
         <p className="foundation-label">Patient Slice v0.2</p>
       </aside>
 
-      <main className="main-content">
+      <main className="main-content" id="workspace-main">
         <header className="top-bar">
           <div>
             <p className="eyebrow">Daily Command Center</p>
             <h1>早上好，陈医生</h1>
           </div>
           <div className="top-bar__status" aria-live="polite">
+            <FontScaleControl persistToServer={Boolean(onLogout)} />
             <FoundationStatus state={readiness} />
             <button
               aria-label={onLogout ? "退出登录" : "当前用户"}
@@ -2055,7 +2070,7 @@ export function App({ onLogout, signingOut = false }: AppProps = {}) {
               <Button onClick={() => setQuickVisitOpen(true)} variant="primary">
                 ＋ 直接接诊
               </Button>
-              <Button disabled>搜索患者</Button>
+              <Button onClick={() => setQuickVisitOpen(true)}>搜索患者</Button>
               <Button disabled>经营功能规划中</Button>
               <span>
                 Patient Search / Create / Direct Encounter 已接入安全适配层

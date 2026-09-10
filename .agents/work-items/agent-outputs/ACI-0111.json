@@ -1,0 +1,169 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "7c111111-1111-4111-8111-111111111010",
+  "work_item_id": "ACI-0111",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "doctor-workspace",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "7c111111-1111-4111-8111-111111111002",
+  "causation_id": "7c111111-1111-4111-8111-111111111001",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0111-a11y-visual-signoff.json",
+        "integrity_sha256": "2135c93de7dc9a28a3b786c23bf468986683676391ea21f4b7f3dfbf360b2398",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized ACI-0111 implementation; visual A11Y sign-off remains BEFORE_ACCEPTANCE."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "7c01117c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec0111a111"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0111-self-validation.md",
+      "integrity_sha256": "1c9fa1344acd3a4475f6e75bdfc163e749fd4fd60ebc5d48d8d3a6d4cca6b0a2",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer self-validation only; not independent review or clinician visual sign-off."
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0111-owner-execution-authorization.json",
+      "integrity_sha256": "6df0d06c3dbad6797c1ece83baf8e9c0b5251ddf580b3ee0f3f530e94b127a14",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0111-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0111-A11Y-VISUAL-SIGNOFF",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["test"]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "Implemented A11Y-01 ACI-0111 on an isolated clean baseline: labeled three-tier font-size controls on the login page and workspace top bar, guest-only localStorage font-scale, post-login DisplayPreferences sync with degraded fallback, and keyboard/focus/320px reflow for login and patient search. Not a full-flow A11Y E2E, visual doctor sign-off, merge, push or deploy.",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/display/FontScaleControl.tsx",
+      "integrity_sha256": "f3358b988b38b192d72149e45fb8568bd13a57bf16b45961abc1bb9fd9f79232",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/display/font-scale-preference.ts",
+      "integrity_sha256": "17057533653816a91da737b93a5b7409cd2046e7a0149b2fa48dc74501f95e76",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/auth/StaffAuthShell.tsx",
+      "integrity_sha256": "6a3650ea6b457260fe8e1e38b68df1849f2684badc7cdade02b422845bdceedc",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/styles.css",
+      "integrity_sha256": "79e6e94cb0f033ecd4dd20ec34152aa30a12d31faf83996bbc2340d99e3edb35",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://packages/ui/src/styles.css",
+      "integrity_sha256": "7667f7337506219ec3841ce5a9b8f21d4b8785eaf18ed2348cdb89d7e7f34b00",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "72a5f00fee4f88ee67642e334c67f1e67a1295de52e1cba1e7074f7462c333fa",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0111-self-validation.md",
+      "integrity_sha256": "1c9fa1344acd3a4475f6e75bdfc163e749fd4fd60ebc5d48d8d3a6d4cca6b0a2",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "DoctorWebFontScaleControl@aci0111-login-patient-a11y-v1"
+  ],
+  "risk_and_fallback": "Guest storage only persists a font-scale id. Server sync failure keeps the local scale and shows a text degraded status. DisplayPreferences API failure does not block login or patient search. Print templates remain locked to --font-scale: 1. Visual clinician sign-off is not claimed.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "Independent non-cursor@host review of exact candidate SHA, font control, local/server persistence and login/patient-search tests",
+      "Do not treat this as clinician visual sign-off, E2E-VERIFIED or PRODUCTION-READY"
+    ],
+    "blocked_by": [
+      "Independent review has not run",
+      "Clinician visual A11Y sign-off has not run",
+      "Real browser 320px/200% and real DisplayPreferences PostgreSQL were not run"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0111-owner-execution-authorization.json",
+        "integrity_sha256": "6df0d06c3dbad6797c1ece83baf8e9c0b5251ddf580b3ee0f3f530e94b127a14",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Execution authorized; visual sign-off and final acceptance still require independent review and owner decision."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "classification": "NO_PATIENT_DATA",
+      "note": "cursor@host implemented ACI-0111."
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Independent review assigned to antigravity@host; not yet executed."
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "classification": "NO_PATIENT_DATA",
+      "note": "project_owner@ai-clinic-os authorized execution, not final acceptance or visual sign-off."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "d0111e01c0de0000000000000000000000000000000000000000000000000112"
+}

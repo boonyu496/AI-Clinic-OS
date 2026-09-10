@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0111",
+  "title": "ACI-0111 登录/患者搜索页键盘/对比度/响应式可访问性验收",
+  "construction_phase": "UI",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "doctor-workspace",
+  "objective": "在隔离干净基线 07d11b2 上实现 A11Y-01 的 ACI-0111：登录页与患者搜索页的三档字体控件、未登录本机非敏感偏好、登录后 DisplayPreferences 同步，以及键盘/对比度/320px 与 200% 缩放重排。",
+  "non_goals": [
+    "不建设患者端或任何 /patient 路由",
+    "不把界面字号写入处方/标签/收据打印模板",
+    "不声称全流程 Quick Visit/签方/收费/发药/日结大字 E2E 或医生视觉回归已通过",
+    "不 merge、push origin、deploy 或标记 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/**",
+    "packages/ui/src/styles.css",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止把界面 --font-scale 应用到受控打印模板",
+    "禁止在浏览器存储令牌、患者数据或特权凭据",
+    "禁止实施者关闭医生视觉回归签字或最终验收",
+    "禁止在普通日志中写入患者标识、密钥或未脱敏对象",
+    "禁止实施者对自己的候选做最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "登录页和工作台顶栏有可见字体大小控件，三档均有文字标识",
+    "未登录只持久化 font-scale；登录后同步 DisplayPreferences，失败不阻断登录或搜患者",
+    "切换立即生效且不刷新、不丢患者搜索表单",
+    "320 CSS px 与 200% 缩放布局下登录与患者搜索可完成，不依赖横向滚动",
+    "键盘可完成交互，焦点可见，主要触控目标使用 --clinic-touch-min",
+    "候选保持 AWAITING_VALIDATION，等待非 cursor@host 独立复核；医生签字未关闭"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0111-a11y-visual-signoff.json",
+    "integrity_sha256": "2135c93de7dc9a28a3b786c23bf468986683676391ea21f4b7f3dfbf360b2398"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0111.json",
+    "integrity_sha256": "37369b4513ab454dff0099fb31754eeb6414c4a9d8e0212f347d21fc0827d27a"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0111-owner-execution-authorization.json",
+    "integrity_sha256": "6df0d06c3dbad6797c1ece83baf8e9c0b5251ddf580b3ee0f3f530e94b127a14"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0111.json",
+    "integrity_sha256": "ab1f3345961581595a4c7beb87f957dfdc02046e452ce93fd00f3f802e64d756"
+  },
+  "dependencies": ["ACI-0110", "ACI-0143"],
+  "notes": "ACI-0108 员工登录能力已由 ACI-0143 重整进当前基线，本切片不重做 MFA/账户生命周期。队列人类门禁 A11Y 验收签字仍属最终验收。候选等待非 cursor@host 独立复核。",
+  "integrity_sha256": "d0111e01c0de0000000000000000000000000000000000000000000000000111"
+}

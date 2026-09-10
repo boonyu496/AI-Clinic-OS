@@ -482,6 +482,15 @@ export function setClinicApiAccessToken(
       : undefined;
 }
 
+export function hasClinicApiAccessToken(): boolean {
+  if (!staffAccessToken) return false;
+  if (staffAccessToken.expiresAt <= Date.now()) {
+    staffAccessToken = undefined;
+    return false;
+  }
+  return true;
+}
+
 function authorizationHeader(): Record<string, string> {
   if (!staffAccessToken) return {};
   if (staffAccessToken.expiresAt <= Date.now()) {
@@ -1633,4 +1642,41 @@ export async function getDispenseLeaflets(encounterId: string): Promise<{
     };
   }>(`/v1/encounters/${encodeURIComponent(encounterId)}/dispense-leaflets`);
   return response.data;
+}
+
+export type DisplayFontScale = "standard" | "large" | "extra-large";
+
+export interface DisplayPreferences {
+  fontScale: DisplayFontScale;
+  label: string;
+  baseFontSizePx: number;
+  factor: string;
+  version: number;
+  updatedAt: string | null;
+  source: "default" | "stored";
+  contractVersion: string;
+}
+
+export async function getDisplayPreferences(): Promise<DisplayPreferences> {
+  const response = await apiRequest<{
+    data: { preferences: DisplayPreferences };
+  }>("/v1/display-preferences");
+  return response.data.preferences;
+}
+
+export async function updateDisplayPreferences(
+  input: { fontScale: DisplayFontScale; expectedVersion: number },
+  idempotencyKey: string,
+): Promise<DisplayPreferences> {
+  const response = await apiRequest<{
+    data: { preferences: DisplayPreferences };
+  }>("/v1/display-preferences", {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": idempotencyKey,
+    },
+    body: JSON.stringify(input),
+  });
+  return response.data.preferences;
 }

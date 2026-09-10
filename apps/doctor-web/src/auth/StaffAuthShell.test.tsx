@@ -51,6 +51,7 @@ function appBackgroundResponse(url: string): Response {
 afterEach(() => {
   cleanup();
   sessionStorage.clear();
+  localStorage.clear();
   window.history.replaceState({}, "", "/");
   vi.unstubAllGlobals();
 });
@@ -61,6 +62,16 @@ describe("StaffAuthShell", () => {
 
     expect(
       screen.getByRole("heading", { name: "员工登录暂不可用" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("字体大小")).toBeInTheDocument();
+    expect(
+      screen.getByRole("radio", { name: "标准 16 像素" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("radio", { name: "大号 19 像素" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("radio", { name: "特大号 22 像素" }),
     ).toBeInTheDocument();
     expect(screen.queryByText("早上好，陈医生")).not.toBeInTheDocument();
   });

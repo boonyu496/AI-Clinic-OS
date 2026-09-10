@@ -12,7 +12,7 @@ html {
 
 body {
   margin: 0;
-  min-width: 1024px;
+  min-width: 0;
 }
 
 button,
@@ -86,7 +86,7 @@ select {
   display: flex;
   font-size: var(--clinic-font-size-body);
   gap: var(--clinic-space-3);
-  min-height: 40px;
+  min-height: var(--clinic-touch-min);
   padding: 0 var(--clinic-space-3);
   text-align: left;
 }
@@ -94,6 +94,7 @@ select {
 .nav-item:hover,
 .nav-item:focus-visible {
   background: var(--clinic-color-primary-50);
+  box-shadow: var(--clinic-focus-ring);
   outline: none;
 }
 
@@ -131,6 +132,8 @@ select {
 .top-bar {
   align-items: center;
   display: flex;
+  flex-wrap: wrap;
+  gap: var(--clinic-space-3);
   justify-content: space-between;
   min-height: 64px;
 }
@@ -164,6 +167,7 @@ h2 {
 .top-bar__status {
   align-items: center;
   display: flex;
+  flex-wrap: wrap;
   gap: var(--clinic-space-3);
 }
 
@@ -172,8 +176,13 @@ h2 {
   border: 1px solid var(--clinic-color-border);
   border-radius: var(--clinic-radius-pill);
   color: var(--clinic-color-text-primary);
-  min-height: 36px;
+  min-height: var(--clinic-touch-min);
   padding: 0 var(--clinic-space-3);
+}
+
+.user-chip:focus-visible {
+  box-shadow: var(--clinic-focus-ring);
+  outline: none;
 }
 
 .primary-actions {
@@ -182,6 +191,7 @@ h2 {
   border: 1px solid var(--clinic-color-border);
   border-radius: var(--clinic-radius-card);
   display: flex;
+  flex-wrap: wrap;
   gap: var(--clinic-space-3);
   margin-top: var(--clinic-space-6);
   padding: var(--clinic-space-4);
@@ -358,8 +368,15 @@ h2 {
   border: 1px solid var(--clinic-color-border);
   border-radius: var(--clinic-radius-control);
   color: var(--clinic-color-text-primary);
-  min-height: 40px;
+  min-height: var(--clinic-touch-min);
   padding: 0 var(--clinic-space-3);
+}
+
+.quick-visit-form input:focus-visible,
+.quick-visit-form select:focus-visible,
+.auth-form input:focus-visible {
+  box-shadow: var(--clinic-focus-ring);
+  outline: none;
 }
 
 .form-row {
@@ -1319,6 +1336,7 @@ h2 {
   font: inherit;
   font-size: 1.4rem;
   letter-spacing: 0.35em;
+  min-height: var(--clinic-touch-min);
   padding: var(--clinic-space-3);
 }
 
@@ -1327,4 +1345,122 @@ h2 {
   border-bottom: 1px solid var(--clinic-color-danger, #b42318);
   color: var(--clinic-color-danger, #b42318);
   padding: var(--clinic-space-3) var(--clinic-space-5);
+}
+
+.skip-link {
+  background: var(--clinic-color-primary-600);
+  color: var(--clinic-color-surface);
+  left: var(--clinic-space-3);
+  padding: var(--clinic-space-2) var(--clinic-space-3);
+  position: absolute;
+  top: -100px;
+  z-index: 20;
+}
+
+.skip-link:focus-visible {
+  box-shadow: var(--clinic-focus-ring);
+  outline: none;
+  top: var(--clinic-space-3);
+}
+
+.font-scale-control {
+  display: grid;
+  gap: var(--clinic-space-1);
+}
+
+.font-scale-control__label {
+  color: var(--clinic-color-text-secondary);
+  font-size: var(--clinic-font-size-caption);
+  font-weight: 600;
+}
+
+.font-scale-control__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--clinic-space-2);
+}
+
+.font-scale-control__option {
+  background: var(--clinic-color-surface);
+  border: 1px solid var(--clinic-color-border);
+  border-radius: var(--clinic-radius-control);
+  color: var(--clinic-color-text-primary);
+  cursor: pointer;
+  font: inherit;
+  min-height: var(--clinic-touch-min);
+  min-width: var(--clinic-touch-min);
+  padding: 0 var(--clinic-space-3);
+}
+
+.font-scale-control__option:focus-visible {
+  box-shadow: var(--clinic-focus-ring);
+  outline: none;
+}
+
+.font-scale-control__option--selected {
+  background: var(--clinic-color-primary-100);
+  border-color: var(--clinic-color-primary-600);
+  color: var(--clinic-color-primary-600);
+  font-weight: 600;
+}
+
+.font-scale-control__current,
+.font-scale-control__status {
+  color: var(--clinic-color-text-secondary);
+  font-size: var(--clinic-font-size-caption);
+}
+
+.font-scale-control__status {
+  color: var(--clinic-color-warning);
+}
+
+.auth-page .font-scale-control {
+  margin: 0 auto var(--clinic-space-4);
+  max-width: 34rem;
+  width: 100%;
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .side-nav {
+    border-bottom: 1px solid var(--clinic-color-border);
+    border-right: 0;
+    min-height: 0;
+  }
+
+  .side-nav nav {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .main-content {
+    padding: var(--clinic-space-4);
+  }
+
+  .dialog-backdrop {
+    align-items: stretch;
+    padding: var(--clinic-space-2);
+  }
+
+  .quick-visit-dialog {
+    max-height: 100vh;
+  }
+
+  .form-row,
+  .metric-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-candidate {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .auth-page {
+    align-items: flex-start;
+    padding: var(--clinic-space-3);
+  }
 }

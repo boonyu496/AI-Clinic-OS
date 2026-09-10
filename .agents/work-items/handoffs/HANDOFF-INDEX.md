@@ -1,4 +1,6 @@
+| ACI-0111 | AWAITING_VALIDATION | 登录/患者搜索页键盘/对比度/响应式可访问性；隔离分支 cursor/aci-0111-login-patient-a11y；医生视觉回归签字未关闭；未 merge/push/deploy。 |
 | ACI-0110 | ACCEPTED | VR-011001 PASS 后经项目所有者最终人工验收并授权合入；三档字体令牌（16/19/22px）与 DisplayPreferences 偏好表迁移 0021；未 push origin、未 deploy。 |
+
 | ACI-0153 | ACCEPTED | VR-015301（CI format:check）PASS 后经项目所有者最终人工验收、授权本地合入，并授权普通非强制 push origin/delivery/dlv00-clean-baseline。未 deploy。 |
 | ACI-0152 | ACCEPTED | 实施者自证 + 所有者豁免独立 AI 复核（VR-015201 CONDITIONAL_PASS）后合入；fastify 5.11.3→5.12.3。已非快进合入 delivery/dlv00-clean-baseline@9e162c3。未授权 force/deploy。 |
 | ACI-0151 | ACCEPTED | VR-015101 PASS 后经项目所有者最终人工验收并授权合入；fast-uri 3.1.7/4.1.4。已非快进合入 delivery/dlv00-clean-baseline@46c630a。未授权 force/deploy。 |

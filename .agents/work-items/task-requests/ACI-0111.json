@@ -1,0 +1,123 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "7c111111-1111-4111-8111-111111111001",
+  "work_item_id": "ACI-0111",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "doctor-workspace",
+  "correlation_id": "7c111111-1111-4111-8111-111111111002",
+  "causation_id": "7c111111-1111-4111-8111-111111111003",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0111-a11y-visual-signoff.json",
+        "integrity_sha256": "2135c93de7dc9a28a3b786c23bf468986683676391ea21f4b7f3dfbf360b2398",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized ACI-0111 implementation; visual A11Y sign-off remains BEFORE_ACCEPTANCE."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "7c01117c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec0111a111"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0111-owner-execution-authorization.json",
+      "integrity_sha256": "6df0d06c3dbad6797c1ece83baf8e9c0b5251ddf580b3ee0f3f530e94b127a14",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0111-a11y-visual-signoff.json",
+      "integrity_sha256": "2135c93de7dc9a28a3b786c23bf468986683676391ea21f4b7f3dfbf360b2398",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md#5",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA",
+      "note": "A11Y-01 login and patient-search accessibility slice."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0111-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0111-A11Y-VISUAL-SIGNOFF",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["test"]
+      }
+    ]
+  },
+  "objective": "Implement A11Y-01 ACI-0111 on the isolated clean baseline: visible three-tier font-size controls on the login page and workspace top bar, guest non-sensitive local persistence, post-login DisplayPreferences sync, and keyboard/contrast/320px/200% reflow acceptance for login and patient search only.",
+  "non_goals": [
+    "不建设患者端或任何 /patient 路由",
+    "不把界面字号写入处方/标签/收据打印模板",
+    "不声称全流程 Quick Visit/签方/收费/发药/日结大字 E2E 或医生视觉回归已通过",
+    "不 merge、push origin、deploy 或标记 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/**",
+    "packages/ui/src/styles.css",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止把界面 --font-scale 应用到受控打印模板",
+    "禁止在浏览器存储令牌、患者数据或特权凭据",
+    "禁止实施者关闭医生视觉回归签字或最终验收",
+    "禁止在普通日志中写入患者标识、密钥或未脱敏对象",
+    "禁止实施者对自己的候选做最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0111-owner-execution-authorization.json",
+      "integrity_sha256": "6df0d06c3dbad6797c1ece83baf8e9c0b5251ddf580b3ee0f3f530e94b127a14",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "Login page and workspace top-bar font-size control with 标准 16px / 大号 19px / 特大号 22px text labels",
+    "Guest localStorage font-scale only; authenticated GET/PUT /v1/display-preferences with degraded fallback",
+    "Login and patient-search keyboard, focus, 44px touch, and 320px/200% reflow CSS",
+    "self-validation evidence and exact candidate SHA awaiting independent review"
+  ],
+  "acceptance_criteria": [
+    "登录页和工作台顶栏有可见字体大小控件，三档均有文字标识",
+    "未登录只持久化 font-scale；登录后同步 DisplayPreferences，失败不阻断登录或搜患者",
+    "切换立即生效且不刷新、不丢患者搜索表单",
+    "320 CSS px 与 200% 缩放布局下登录与患者搜索可完成，不依赖横向滚动",
+    "键盘可完成交互，焦点可见，主要触控目标使用 --clinic-touch-min",
+    "候选保持 AWAITING_VALIDATION，等待非 cursor@host 独立复核；医生签字未关闭"
+  ],
+  "fallback": "If font-scale tokens, DisplayPreferences, or keyboard/reflow evidence cannot be proven, keep the previous layout and do not invent a fourth font tier or store patient data in the browser.",
+  "integrity_sha256": "d0111e01c0de0000000000000000000000000000000000000000000000000111"
+}
