@@ -3,6 +3,7 @@
 - 工单：装配 ERP 批次 Reader 与 durable 发药核验仓储
 - 实施者：`cursor@host`
 - 隔离分支：`cursor/aci-0166-erp-batch-dispense`
+- 实施提交：`6792bce0ccba4a85180f823359d75b7398c47789`
 - 基线：`delivery/dlv00-clean-baseline@e95dd687dc013bfff72b647fff210e671e38278a`
 - 时间：2026-09-10 +08:00
 
