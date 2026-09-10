@@ -64,6 +64,6 @@
     "integrity_sha256": "a0157e0e00000000000000000000000000000000000000000000000000000157"
   },
   "dependencies": ["ACI-0110", "ACI-0111", "ACI-0156"],
-  "notes": "项目所有者以「建议工单 2」授权立项。复用既有 DisplayPreferences，不新开偏好表。打印隔离保持 ACI-0110 冻结值。隔离候选待 antigravity@host 独立复核。",
+  "notes": "项目所有者以「建议工单 2」授权立项。复用既有 DisplayPreferences，不新开偏好表。打印隔离保持 ACI-0110 冻结值。隔离候选 7d6ed1e 待 antigravity@host 独立复核。",
   "integrity_sha256": "a015701c0de00000000000000000000000000000000000000000000000000157"
 }
