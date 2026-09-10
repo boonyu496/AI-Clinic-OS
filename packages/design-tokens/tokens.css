@@ -1,5 +1,6 @@
 :root {
   color-scheme: light;
+  --font-scale: 1;
 
   --clinic-font-sans:
     "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
@@ -25,34 +26,56 @@
   --clinic-color-ai-background: #f4f1fa;
   --clinic-color-ai-border: #ded5f0;
 
-  --clinic-space-1: 4px;
-  --clinic-space-2: 8px;
-  --clinic-space-3: 12px;
-  --clinic-space-4: 16px;
-  --clinic-space-5: 20px;
-  --clinic-space-6: 24px;
-  --clinic-space-8: 32px;
-  --clinic-space-10: 40px;
-  --clinic-space-12: 48px;
+  --clinic-space-1: calc(4px * var(--font-scale));
+  --clinic-space-2: calc(8px * var(--font-scale));
+  --clinic-space-3: calc(12px * var(--font-scale));
+  --clinic-space-4: calc(16px * var(--font-scale));
+  --clinic-space-5: calc(20px * var(--font-scale));
+  --clinic-space-6: calc(24px * var(--font-scale));
+  --clinic-space-8: calc(32px * var(--font-scale));
+  --clinic-space-10: calc(40px * var(--font-scale));
+  --clinic-space-12: calc(48px * var(--font-scale));
+  --clinic-touch-min: calc(44px * var(--font-scale));
 
   --clinic-radius-control: 8px;
   --clinic-radius-card: 12px;
   --clinic-radius-overlay: 16px;
   --clinic-radius-pill: 999px;
 
-  --clinic-font-size-caption: 12px;
-  --clinic-line-height-caption: 18px;
-  --clinic-font-size-body: 14px;
-  --clinic-line-height-body: 22px;
-  --clinic-font-size-body-large: 16px;
-  --clinic-line-height-body-large: 24px;
-  --clinic-font-size-section: 18px;
-  --clinic-line-height-section: 26px;
-  --clinic-font-size-title: 24px;
-  --clinic-line-height-title: 32px;
-  --clinic-font-size-display: 28px;
-  --clinic-line-height-display: 36px;
+  --clinic-font-size-caption: calc(12px * var(--font-scale));
+  --clinic-line-height-caption: calc(18px * var(--font-scale));
+  --clinic-font-size-body: calc(14px * var(--font-scale));
+  --clinic-line-height-body: calc(22px * var(--font-scale));
+  --clinic-font-size-body-large: calc(16px * var(--font-scale));
+  --clinic-line-height-body-large: calc(24px * var(--font-scale));
+  --clinic-font-size-section: calc(18px * var(--font-scale));
+  --clinic-line-height-section: calc(26px * var(--font-scale));
+  --clinic-font-size-title: calc(24px * var(--font-scale));
+  --clinic-line-height-title: calc(32px * var(--font-scale));
+  --clinic-font-size-display: calc(28px * var(--font-scale));
+  --clinic-line-height-display: calc(36px * var(--font-scale));
 
   --clinic-shadow-overlay: 0 16px 48px rgb(23 33 38 / 16%);
   --clinic-focus-ring: 0 0 0 3px rgb(31 122 124 / 22%);
+}
+
+:root[data-font-scale="standard"] {
+  --font-scale: 1;
+}
+
+:root[data-font-scale="large"] {
+  --font-scale: 1.1875;
+}
+
+:root[data-font-scale="extra-large"] {
+  --font-scale: 1.375;
+}
+
+@media print {
+  :root,
+  :root[data-font-scale="standard"],
+  :root[data-font-scale="large"],
+  :root[data-font-scale="extra-large"] {
+    --font-scale: 1;
+  }
 }

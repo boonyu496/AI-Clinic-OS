@@ -21,6 +21,7 @@
 | 临床 AI                      |  允许  | 仅非诊疗辅助范围 |         按本人专业角色         |
 | 问诊录音读取与控制           |  允许  |       禁止       | 仅本人兼具医生角色与医师资格时 |
 | 用户与机构设置               |  限定  |       禁止       |              允许              |
+| 本人界面字体档位             |  允许  |       允许       |              允许              |
 
 SOLO 模式允许 DOCTOR 完成全部 P0 日常操作；这不意味着医生确认权限可以委托给非医师角色。上表「发药/库存/采购入库/盘点」草稿曾允许单独管理员发药；ACI-0126 发药核验对该动作取更严解释：单独 `CLINIC_ADMIN` 禁止。
 
@@ -66,6 +67,7 @@ SOLO 模式允许 DOCTOR 完成全部 P0 日常操作；这不意味着医生确
 - `DEVICE_MAP_WRITE`：仅同范围 `CLINIC_ADMIN` 可写入设备映射。医生、护士与 AI 默认拒绝。不得登记厂商 SDK 或具体型号。
 - `PRINT_RETRY` / `BARCODE_SCAN`：同范围 `DOCTOR` 或 `NURSE` 可记录/重试打印并提交 HID 扫码查找。单独管理员与 AI 默认拒绝。打印重试不是签方；扫码不是发药或收费。
 - `BILLING_OPENING_RECEIVABLE_IMPORT`：同范围 `DOCTOR` 或 `CLINIC_ADMIN` 可导入期初应收。护士与 AI 默认拒绝。该授权不得用于绕过普通就诊收费的 ERP Item Price。
+- `DISPLAY_PREFERENCES_READ` / `DISPLAY_PREFERENCES_WRITE`：同范围 `DOCTOR`、`NURSE` 或 `CLINIC_ADMIN` 可读取或更新本人界面字体档位。AI 默认拒绝。不得读写其他 principal，不得把该偏好提升为患者、病历或打印模板事实。
 - 前端隐藏「签署正式处方」不能替代服务端拒绝。Feature flag 不得关闭签方资格或 Safety Engine 阻断。
 
 ## ACI-0117 问诊录音权限

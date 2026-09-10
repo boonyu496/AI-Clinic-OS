@@ -218,6 +218,17 @@ export const AUDIT_COVERAGE_CATALOG: readonly AuditCoverageEntry[] = [
       "services/integration/src/routes/clinic-ops-devices.test.ts",
   },
   {
+    family: "DISPLAY",
+    event: "DISPLAY_PREFERENCE_UPDATED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/domain/display-preferences.ts",
+      "services/integration/src/routes/display-preferences.ts",
+    ],
+    failClosedEvidence:
+      "services/integration/src/routes/display-preferences.test.ts",
+  },
+  {
     family: "AUDIT_META",
     event: "AUDIT_QUERY_OR_EXPORT",
     status: "GAP_DOCUMENTED",

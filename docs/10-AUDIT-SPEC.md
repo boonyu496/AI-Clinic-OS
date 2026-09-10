@@ -67,6 +67,8 @@ ADR-008 补充 01 要求 patient-level 读取事件保存经服务端验证的 c
 
 期初应收导入使用 `BILLING_OPENING_RECEIVABLE_IMPORT`。事件记录 actor、role、tenant、clinic、charge 标识、correlation ID 与操作结果；不得记录金额原文、来源系统自由文本以外的患者姓名或欠款明细。审计失败必须 `503` fail-closed，严禁返回成功导入结果。
 
+ACI-0110 显示偏好更新使用 `DISPLAY_PREFERENCE_UPDATED`。事件记录 actor、role、tenant、clinic、principal 标识、字体档位、版本、correlation ID 与引用哈希；不得记录患者标识、病历、打印正文或原始幂等键。读取默认档位不审计。更新时偏好行与审计必须同事务写入；审计失败 `503` 且不得保存新档位。这不是临床或财务正式动作。
+
 ## 约束
 
 - 审计与应用日志分离；普通日志不得记录完整病历、证件号、密钥或原始音频；
@@ -80,7 +82,7 @@ ADR-008 补充 01 要求 patient-level 读取事件保存经服务端验证的 c
 
 状态：development/test 覆盖目录。可测试源见 `services/integration/src/domain/audit-coverage-catalog.ts`。本目录是覆盖证据，不是第二套审计存储。不得把本段解读为 `INTEGRATION-VERIFIED` 或生产安全签字。
 
-- 已实现家族：IAM、工作区/接诊读取、患者确认、生命体征/过敏/历史、病历草稿与确认、录音/转写、AI 草稿、签方/打印、发药核验/过账/标签、收费/日结、任务板、设备映射/扫码。
+- 已实现家族：IAM、工作区/接诊读取、患者确认、生命体征/过敏/历史、病历草稿与确认、录音/转写、AI 草稿、签方/打印、发药核验/过账/标签、收费/日结、任务板、设备映射/扫码、员工显示偏好。
 - 缺口：`AUDIT_QUERY_OR_EXPORT` 尚未实现。在落地前不得提供审计查询/导出 API。
 - 普通日志：Pino redaction + `pnpm scan:sensitive-logs`。运营日志失败不得阻断诊疗，也不得替代审计 fail-closed。
 - CHK-06/CHK-10：本切片关闭审计覆盖汇总与敏感日志扫描遗留。TLS/备份/端口扫描仍为 ACI-0134；迁移回滚仍为 ACI-0135。

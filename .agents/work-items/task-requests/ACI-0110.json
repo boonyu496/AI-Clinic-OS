@@ -1,0 +1,127 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0a110e10-0110-4110-8110-0a110e100001",
+  "work_item_id": "ACI-0110",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "doctor-workspace",
+  "correlation_id": "0a110e10-0110-4110-8110-0a110e100002",
+  "causation_id": "0a110e10-0110-4110-8110-0a110e100003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0110-font-scale-values.json",
+        "integrity_sha256": "a17d319abb03d595e8b6f0ed212a0db4f0ce87f6fd58546fb38c0443986ff8c0",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner confirmed the three font tiers: 16px/1, 19px/1.1875, 22px/1.375."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "7c01107c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec0110a110"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0110-owner-execution-authorization.json",
+      "integrity_sha256": "e2e07390f78fc7f753fd6e3d3a63a345013363d1d689e7ea99f347250d838a26",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0110-font-scale-values.json",
+      "integrity_sha256": "a17d319abb03d595e8b6f0ed212a0db4f0ce87f6fd58546fb38c0443986ff8c0",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md#5",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA",
+      "note": "A11Y-01 three-tier font sizes and DisplayPreferences deep module."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0110-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "Implement A11Y-01 ACI-0110 on the isolated clean baseline: three-tier font design tokens (--font-scale) and a DisplayPreferences deep module with tenant/clinic/principal scoped preference migration, get/update APIs, server-side authorization, and append-only update audit.",
+  "non_goals": [
+    "不实现登录页字体按钮或 320px/200% 全流程 A11Y 验收（ACI-0111）",
+    "不建设患者端或任何 /patient 路由",
+    "不把界面字号写入处方/标签/收据打印模板",
+    "不 merge、push origin、deploy 或标记 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "packages/design-tokens/**",
+    "packages/ui/src/styles.css",
+    "services/integration/migrations/**",
+    "services/integration/src/domain/display-preferences*",
+    "services/integration/src/domain/authorization*",
+    "services/integration/src/domain/audit-coverage-catalog.ts",
+    "services/integration/src/database/display-preferences*",
+    "services/integration/src/ports/display-preferences*",
+    "services/integration/src/routes/display-preferences*",
+    "services/integration/src/app.ts",
+    "services/integration/src/server.ts",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止把界面 --font-scale 应用到受控打印模板",
+    "禁止存储患者数据或把 DisplayPreferences 做成第二套病历",
+    "禁止信任调用方自报的 principal_id 或仅靠前端过滤租户",
+    "禁止在普通日志中写入患者标识、密钥或未脱敏对象",
+    "禁止实施者对自己的高风险候选做最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0110-owner-execution-authorization.json",
+      "integrity_sha256": "e2e07390f78fc7f753fd6e3d3a63a345013363d1d689e7ea99f347250d838a26",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "packages/design-tokens --font-scale with frozen 16/19/22px factors and print isolation",
+    "DisplayPreferences domain, PostgreSQL migration 0021, repository, GET/PUT routes and tests",
+    "server-side DISPLAY_PREFERENCES_READ/WRITE authorization for clinic staff only",
+    "self-validation evidence and exact candidate SHA awaiting independent review"
+  ],
+  "acceptance_criteria": [
+    "standard/large/extra-large match 16px/1, 19px/1.1875 and 22px/1.375",
+    "GET returns default standard when no row exists; PUT persists tenant/clinic/principal scoped rows",
+    "cross-clinic access is denied; principal_id is server-derived",
+    "idempotent replay of the same key/payload does not create a second row; payload mismatch conflicts",
+    "update audit is append-only and fail-closed; print CSS keeps --font-scale at 1",
+    "candidate remains AWAITING_VALIDATION pending independent review by a non-cursor@host principal"
+  ],
+  "fallback": "If font values, tenant scope, audit persistence or print isolation cannot be proven, keep the API unconfigured and do not store a preference row. Never guess a fourth font tier.",
+  "integrity_sha256": "d0110e01c0de0000000000000000000000000000000000000000000000000110"
+}

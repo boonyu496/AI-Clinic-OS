@@ -50,6 +50,7 @@ import type { StaffRosterViewReader } from "./ports/staff-roster-view-reader.js"
 import type { StockPostingRepository } from "./ports/stock-posting.js";
 import type { WorkspaceAccessAuditRepository } from "./ports/workspace-access-audit-repository.js";
 import type { WorkspaceCapabilityScopeReader } from "./ports/workspace-capability-scope-reader.js";
+import type { DisplayPreferencesRepository } from "./ports/display-preferences-repository.js";
 import { registerAiDraftRoutes } from "./routes/ai-drafts.js";
 import { registerBillingRoutes } from "./routes/billing.js";
 import { registerClinicOpsDeviceRoutes } from "./routes/clinic-ops-devices.js";
@@ -70,6 +71,7 @@ import { registerDispenseRoutes } from "./routes/dispensing.js";
 import { registerDispenseLabelRoutes } from "./routes/dispense-labels.js";
 import { registerStockPostingRoutes } from "./routes/stock-posting.js";
 import { registerStaffIdentityRoutes } from "./routes/staff-identity.js";
+import { registerDisplayPreferencesRoutes } from "./routes/display-preferences.js";
 
 const SERVICE_NAME = "clinic-integration";
 const SERVICE_VERSION = "0.2.0";
@@ -121,6 +123,7 @@ export interface BuildAppOptions {
   staffRosterViewReader?: StaffRosterViewReader;
   workspaceCapabilityScopeReader?: WorkspaceCapabilityScopeReader;
   staffIdentityRepository?: StaffIdentityLifecycleRepository;
+  displayPreferencesRepository?: DisplayPreferencesRepository;
   mfaEncryptionKeyHex?: string;
   mfaEnforcementEnabled?: boolean;
   /** Trusted server clock override (tests); never derived from requests. */
@@ -707,6 +710,16 @@ export function buildApp(options: BuildAppOptions = {}) {
       ? { mfaEncryptionKeyHex: options.mfaEncryptionKeyHex }
       : {}),
     mfaEnforcementEnabled: options.mfaEnforcementEnabled ?? false,
+    ...(options.now ? { now: options.now } : {}),
+  });
+  registerDisplayPreferencesRoutes(app, {
+    ...(options.displayPreferencesRepository
+      ? { displayPreferencesRepository: options.displayPreferencesRepository }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    authorizationService,
     ...(options.now ? { now: options.now } : {}),
   });
 

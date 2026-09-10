@@ -83,6 +83,8 @@ describe("authorization action catalog", () => {
       "STAFF_SESSION_CREATE",
       "STAFF_SESSION_SELF_REVOKE",
       "STAFF_SESSION_REVOKE",
+      "DISPLAY_PREFERENCES_READ",
+      "DISPLAY_PREFERENCES_WRITE",
     ]);
     expect(Object.keys(authorizationActionCatalog)).toEqual(
       authorizationActions,
@@ -262,6 +264,16 @@ describe("authorization action catalog", () => {
       allowedRoles: ["CLINIC_ADMIN"],
       requiredQualification: null,
     });
+    expect(authorizationActionCatalog.DISPLAY_PREFERENCES_READ).toEqual({
+      resourceKind: "DISPLAY_PREFERENCES",
+      allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.DISPLAY_PREFERENCES_WRITE).toEqual({
+      resourceKind: "DISPLAY_PREFERENCES",
+      allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
   });
 });
 
@@ -274,6 +286,37 @@ describe("evaluateAuthorization", () => {
         resourceScope: scope,
       }),
     ).toEqual({ outcome: "ALLOW" });
+  });
+
+  it("allows clinic staff to update their own display preferences without physician qualification", () => {
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({ clinicalQualifications: [] }),
+        action: "DISPLAY_PREFERENCES_WRITE",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({
+          roleAssignments: [{ role: "NURSE", ...scope, active: true }],
+          clinicalQualifications: [],
+        }),
+        action: "DISPLAY_PREFERENCES_READ",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({
+          clinicMemberships: [
+            { tenantId: "tenant-b", clinicId: "clinic-b", active: true },
+          ],
+        }),
+        action: "DISPLAY_PREFERENCES_READ",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "CLINIC_MEMBERSHIP_REQUIRED" });
   });
 
   it("denies an action without an explicit catalog entry", () => {

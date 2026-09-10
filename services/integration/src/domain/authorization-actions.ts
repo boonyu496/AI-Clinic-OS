@@ -69,6 +69,8 @@ export const authorizationActionIds = {
   STAFF_SESSION_CREATE: "STAFF_SESSION_CREATE",
   STAFF_SESSION_SELF_REVOKE: "STAFF_SESSION_SELF_REVOKE",
   STAFF_SESSION_REVOKE: "STAFF_SESSION_REVOKE",
+  DISPLAY_PREFERENCES_READ: "DISPLAY_PREFERENCES_READ",
+  DISPLAY_PREFERENCES_WRITE: "DISPLAY_PREFERENCES_WRITE",
 } as const;
 
 export type AuthorizationAction =
@@ -91,6 +93,7 @@ export const authorizationActionCatalog: Record<
       | "CLINIC_STAFF_ROSTER"
       | "CLINIC_WORKSPACE_CAPABILITY_SCOPE"
       | "STAFF_IDENTITY"
+      | "DISPLAY_PREFERENCES"
       | "PRESCRIPTION_SAFETY"
       | "PRESCRIPTION"
       | "DISPENSE";
@@ -381,6 +384,16 @@ export const authorizationActionCatalog: Record<
   [authorizationActionIds.STAFF_SESSION_REVOKE]: {
     resourceKind: "STAFF_IDENTITY",
     allowedRoles: ["CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.DISPLAY_PREFERENCES_READ]: {
+    resourceKind: "DISPLAY_PREFERENCES",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.DISPLAY_PREFERENCES_WRITE]: {
+    resourceKind: "DISPLAY_PREFERENCES",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
     requiredQualification: null,
   },
 };

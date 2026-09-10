@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0110-FONT-SCALE-VALUES",
+  "work_item_id": "ACI-0110",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Cursor task to claim and execute ACI-0110, accepting the delivery-plan font tiers",
+  "owner_instruction_summary": "请领取执行任务 ACI-0110",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "font_scale_values": {
+    "standard": { "label": "标准", "baseFontSizePx": 16, "factor": "1" },
+    "large": { "label": "大号", "baseFontSizePx": 19, "factor": "1.1875" },
+    "extra-large": {
+      "label": "特大号",
+      "baseFontSizePx": 22,
+      "factor": "1.375"
+    }
+  },
+  "required_evidence": [
+    "交付队列人类门禁：字体档位数值确认（本记录冻结 标准 16px / 大号 19px / 特大号 22px）",
+    "干净隔离基线 71d99b2b32ae448485033dbca60d245d3adc2d9f",
+    "三主体分离：implementation cursor@host，validation antigravity@host，approval project_owner@ai-clinic-os"
+  ],
+  "note": "本门禁授权设计令牌与非临床 DisplayPreferences 偏好表，不授权登录页全量 A11Y 验收、push 或生产部署。打印模板不得随界面字号变化。",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0110-owner-execution-authorization.json",
+    "integrity_sha256": "e2e07390f78fc7f753fd6e3d3a63a345013363d1d689e7ea99f347250d838a26"
+  },
+  "integrity_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+}

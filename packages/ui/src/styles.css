@@ -8,7 +8,7 @@
   font-weight: 500;
   gap: var(--clinic-space-2);
   justify-content: center;
-  min-height: 40px;
+  min-height: var(--clinic-touch-min);
   padding: 0 var(--clinic-space-4);
   transition:
     background-color 120ms ease,

@@ -1048,3 +1048,18 @@
 - 下一步明确动作：由非 `cursor@host` 主体复核候选 `5e5af4a9a3e4e894547a0e8486e9830dbaa7adcc`。未经明确授权禁止 merge、push、deploy。
 - 建议技能：`karpathy-guidelines`、`code-reviewer`。
 
+---
+
+## 2026-09-10 09:55:00 +08:00｜cursor@host｜ACI-0110 三档字体与 DisplayPreferences 候选待独立复核
+
+- 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单指定 `antigravity@host`。
+- 状态：`AWAITING_VALIDATION / TESTED`；隔离工作树 `C:/Temp/aci0110-display-preferences` / `cursor/aci-0110-display-preferences`。未 merge、未 push、未 deploy，不是 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 任务目标：实现 A11Y-01 ACI-0110：三档字体设计令牌与 tenant/clinic/principal 作用域 DisplayPreferences 深模块及偏好表迁移。
+- 完成结果：`--font-scale` 冻结为 标准 16px/1、大号 19px/1.1875、特大号 22px/1.375；打印媒体查询锁定标准档；新增迁移 `0021`、`GET/PUT /v1/display-preferences`、服务端授权与 `DISPLAY_PREFERENCE_UPDATED` 失败关闭审计。
+- 变更文件：`packages/design-tokens/**`、`packages/ui/src/styles.css`、`services/integration/migrations/0021_create_display_preference.sql`、DisplayPreferences 领域/仓储/路由、authorization catalog、审计覆盖目录、契约文档与 ACI-0110 工单证据。
+- 实际执行的检查及结果：design-tokens 4 PASS；Integration 93 files / 648 tests PASS；Doctor Web 5/35 PASS；typecheck PASS；本工单 ESLint/Prettier/`git diff --check` PASS；治理三检 PASS；敏感日志扫描 PASS。未跑全量 verify（已知依赖审计史）。未跑真实 PostgreSQL 迁移。
+- 数据归属/权限/审计/临床安全影响：DisplayPreferences 不是病历或经营事实源；无患者数据；打印模板不被界面字号改变；跨诊所拒绝；更新审计 fail-closed。
+- 阻塞或剩余风险：独立复核未执行；真实库迁移未跑；ACI-0111 登录页字体按钮与全页 A11Y 未做。
+- 下一步明确动作：由 `antigravity@host` 针对隔离分支 exact SHA 独立复核。未经所有者授权禁止 merge、push、deploy。
+- 建议技能：`karpathy-guidelines`、`code-reviewer`。
+
