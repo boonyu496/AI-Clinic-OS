@@ -36,6 +36,10 @@ describe("ACI-0110 font scale tokens", () => {
     );
     assert.match(
       tokensCss,
+      /--clinic-font-size-body:\s*calc\(16px \* var\(--font-scale\)\);/,
+    );
+    assert.match(
+      tokensCss,
       /--clinic-font-size-body-large:\s*calc\(16px \* var\(--font-scale\)\);/,
     );
     assert.match(

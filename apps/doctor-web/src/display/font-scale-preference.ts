@@ -14,6 +14,24 @@ export const FONT_SCALE_OPTIONS = [
   FONT_SCALE_TOKENS["extra-large"],
 ] as const;
 
+const FONT_SCALE_ORDER: readonly FontScaleId[] = [
+  "standard",
+  "large",
+  "extra-large",
+];
+
+export function stepFontScale(
+  current: FontScaleId,
+  direction: 1 | -1,
+): FontScaleId {
+  const index = FONT_SCALE_ORDER.indexOf(current);
+  const next = index + direction;
+  if (next < 0 || next >= FONT_SCALE_ORDER.length) {
+    return current;
+  }
+  return FONT_SCALE_ORDER[next] ?? current;
+}
+
 export function readGuestFontScale(
   storage: Pick<Storage, "getItem"> | null = defaultStorage(),
 ): FontScaleId {

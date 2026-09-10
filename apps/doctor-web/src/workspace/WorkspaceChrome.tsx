@@ -84,6 +84,7 @@ export function WorkspaceChrome({
             <h1>{workspaceGreeting(role)}</h1>
           </div>
           <div className="top-bar__status" aria-live="polite">
+            <FontScaleControl persistToServer={Boolean(onLogout)} />
             {showSoloSwitcher && (
               <div
                 aria-label="工作台视角"
@@ -108,7 +109,6 @@ export function WorkspaceChrome({
                 ))}
               </div>
             )}
-            <FontScaleControl persistToServer={Boolean(onLogout)} />
             <FoundationStatus state={readiness} />
             <button
               aria-label={onLogout ? "退出登录" : "当前用户"}

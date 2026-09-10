@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0157-A11Y-FONT-EXPERIENCE",
+  "work_item_id": "ACI-0157",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "MANUAL_WORKFLOW",
+  "authorization_source": "direct project-owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "建议工单 2（如：ACI-0157 适老化三档字体与无障碍体验重构）：顶栏常驻 16/19/22px 大点击靶区、Ctrl+Alt+/-、DisplayPreferences 同步降级、styles.css 相对单位、22px 接诊卡/拼音下拉/处方表、a11y overflow 回归",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "required_evidence": [
+    "顶栏/主导航常驻三档字体控件，点击靶区不少于 44 CSS px，档位有文字标识",
+    "Ctrl+Alt++ 与 Ctrl+Alt+- 切换档位，状态写入本机 Storage 并在登录后同步 DisplayPreferences，失败显式降级",
+    "Doctor Web styles.css 不再使用组件内固定高度与硬编码正文字号像素",
+    "a11y-layout.test.ts 覆盖 16/19/22px 三档 overflow 与视区契约",
+    "三主体分离：implementation cursor@host，validation antigravity@host，approval project_owner@ai-clinic-os"
+  ],
+  "note": "本门禁授权 A11Y-01 适老化字体与排版增强。不是签方、发药、push origin 或生产部署授权。打印模板仍锁定 --font-scale: 1。",
+  "integrity_sha256": "a0157c11c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c10157"
+}

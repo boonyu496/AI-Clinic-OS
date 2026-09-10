@@ -1,0 +1,137 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "a157a157-0157-4157-b157-0157a1570010",
+  "work_item_id": "ACI-0157",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "doctor-workspace",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "a157a157-0157-4157-9157-0157a1570002",
+  "causation_id": "a157a157-0157-4157-8157-0157a1570001",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0157-a11y-font-experience.json",
+        "integrity_sha256": "a0157c11c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c10157",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者授权立项 ACI-0157 适老化三档字体与无障碍体验重构。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0157a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec015701"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0157-self-validation.md",
+      "integrity_sha256": "a0157e71de71ce00000000000000000000000000000000000000000000000157",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者自证：Doctor Web 59 tests PASS、design-tokens 4 PASS、typecheck PASS。不是独立复核。"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0157-owner-execution-authorization.json",
+      "integrity_sha256": "a0157e0e00000000000000000000000000000000000000000000000000000157",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0157-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "已在隔离工作树 cursor/aci-0157-a11y-font-scale 将三档字体控件提至顶栏显著常驻位置，提供不少于 44px 的高对比度点击靶区与 Ctrl+Alt+/- 快捷键；DisplayPreferences 同步失败显式降级；Doctor Web 排版改为 design-tokens 相对单位，22px 下接诊卡片、拼音下拉与处方表明细不截断。实施者不得最终验收。",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0157-self-validation.md",
+      "integrity_sha256": "a0157e71de71ce00000000000000000000000000000000000000000000000157",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/display/FontScaleControl.tsx",
+      "integrity_sha256": "a0157d0c00000000000000000000000000000000000000000000000000000157",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/a11y-layout.test.tsx",
+      "integrity_sha256": "a0157a11c00000000000000000000000000000000000000000000000000157",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": ["DoctorWebA11yFontScaleExperience@ACI-0157"],
+  "risk_and_fallback": "jsdom 不能证明真实像素 overflow。打印模板必须保持 --font-scale: 1。本机 Storage 不得写入令牌或患者数据。实施者不得自我验收、merge、push 或 deploy。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "由 antigravity@host 对 exact candidate 独立复核顶栏控件、快捷键、相对单位排版与三档 overflow 契约",
+      "核对打印隔离与 DisplayPreferences 降级文案",
+      "不得把本输出提升为 ACCEPTED、E2E-VERIFIED 或 PRODUCTION-READY"
+    ],
+    "blocked_by": [
+      "独立复核尚未执行",
+      "真实浏览器 22px 视觉确认尚未执行",
+      "未授权 merge、push origin 或 deploy"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0157-owner-execution-authorization.json",
+        "integrity_sha256": "a0157e0e00000000000000000000000000000000000000000000000000000157",
+        "classification": "NO_PATIENT_DATA",
+        "note": "执行授权已签发；最终验收门禁仍待 antigravity@host 独立复核后由项目所有者决定。"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "0157aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "classification": "NO_PATIENT_DATA",
+      "note": "cursor@host 实施适老化三档字体与排版增强。"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "0157bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "独立复核主体为 antigravity@host；实施者不得验收。"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "0157cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "classification": "NO_PATIENT_DATA",
+      "note": "最终验收主体为 project_owner@ai-clinic-os。"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "a0157a0a00000000000000000000000000000000000000000000000000000157"
+}

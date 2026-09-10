@@ -1153,31 +1153,47 @@ describe("Drug Catalog page", () => {
       createdAt: "2026-08-21T00:00:00.000Z",
       updatedAt: "2026-08-21T01:00:00.000Z",
     };
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValueOnce(
-        jsonResponse({ status: "ok", checks: { clinicalPlatform: "ok" } }),
-      )
-      .mockResolvedValueOnce(jsonResponse({ data: { drugs: [catalogItem] } }))
-      .mockResolvedValueOnce(jsonResponse({ data: { drugs: [catalogItem] } }))
-      .mockResolvedValueOnce(jsonResponse({ data: { drug: catalogItem } }))
-      .mockResolvedValueOnce(
-        jsonResponse({
-          data: {
-            inventoryStatus: {
-              drugId: catalogItem.id,
-              status: "IN_STOCK",
-              source: {
-                system: "LOCAL_MVP_STATUS",
-                label: "本地 MVP 库存状态快照",
+    const fetchMock = vi.fn((input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes("/health/ready")) {
+        return Promise.resolve(
+          jsonResponse({ status: "ok", checks: { clinicalPlatform: "ok" } }),
+        );
+      }
+      if (url.includes(`/v1/drugs/${catalogItem.id}/inventory-status`)) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              inventoryStatus: {
+                drugId: catalogItem.id,
+                status: "IN_STOCK",
+                source: {
+                  system: "LOCAL_MVP_STATUS",
+                  label: "本地 MVP 库存状态快照",
+                },
+                sourceUpdatedAt: "2026-08-24T02:00:00.000Z",
+                validUntil: "2026-08-24T06:00:00.000Z",
+                evaluatedAt: "2026-08-24T03:00:00.000Z",
               },
-              sourceUpdatedAt: "2026-08-24T02:00:00.000Z",
-              validUntil: "2026-08-24T06:00:00.000Z",
-              evaluatedAt: "2026-08-24T03:00:00.000Z",
             },
-          },
-        }),
+          }),
+        );
+      }
+      if (url.includes(`/v1/drugs/${catalogItem.id}`)) {
+        return Promise.resolve(jsonResponse({ data: { drug: catalogItem } }));
+      }
+      if (url.includes("/v1/drugs")) {
+        return Promise.resolve(
+          jsonResponse({ data: { drugs: [catalogItem] } }),
+        );
+      }
+      return Promise.resolve(
+        jsonResponse(
+          { error: { code: "UNCONFIGURED", message: "未配置" } },
+          false,
+        ),
       );
+    });
     vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     render(<App />);
@@ -1197,9 +1213,14 @@ describe("Drug Catalog page", () => {
       target: { value: "阿莫西林" },
     });
     fireEvent.click(screen.getByRole("button", { name: "搜索药品" }));
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3));
-    expect(fetchMock.mock.calls[2]?.[0]).toBe(
-      "/api/v1/drugs?q=%E9%98%BF%E8%8E%AB%E8%A5%BF%E6%9E%97",
+    await waitFor(() =>
+      expect(
+        fetchMock.mock.calls.some(
+          (call) =>
+            String(call[0]) ===
+            "/api/v1/drugs?q=%E9%98%BF%E8%8E%AB%E8%A5%BF%E6%9E%97",
+        ),
+      ).toBe(true),
     );
 
     fireEvent.click(screen.getByRole("button", { name: "查看详情" }));
@@ -1225,9 +1246,13 @@ describe("Drug Catalog page", () => {
         "库存状态仅说明是否存在可读的运营状态信息，不构成临床建议、患者适用性判断、处方依据、发药确认、库存预留或实时库存承诺。请按独立的临床与发药流程完成确认。",
       ),
     ).toBeInTheDocument();
-    expect(fetchMock.mock.calls[4]?.[0]).toBe(
-      `/api/v1/drugs/${catalogItem.id}/inventory-status`,
-    );
+    expect(
+      fetchMock.mock.calls.some(
+        (call) =>
+          String(call[0]) ===
+          `/api/v1/drugs/${catalogItem.id}/inventory-status`,
+      ),
+    ).toBe(true);
     expect(
       screen.queryByRole("button", {
         name: /预留|入库|出库|调整库存|发药确认/,

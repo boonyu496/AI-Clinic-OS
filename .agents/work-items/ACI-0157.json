@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0157",
+  "title": "ACI-0157 适老化三档字体与无障碍体验重构",
+  "construction_phase": "UI",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "doctor-workspace",
+  "objective": "在隔离干净基线 f57a65f 上将三档字体控件提至顶栏/主导航显著常驻位置，提供不少于 44px 的高对比度点击靶区与 Ctrl+Alt+/- 快捷键；保持 DisplayPreferences 与本机 Storage 同步并显式降级；用 design-tokens 相对单位重写 Doctor Web 排版，使 22px 下接诊卡片、药品拼音下拉与处方表明细不截断；在 a11y-layout.test.ts 增加 16/19/22px overflow 与视区回归。",
+  "non_goals": [
+    "不改变 DisplayPreferences 服务端授权或审计语义",
+    "不把界面字号写入临床或经营事实源",
+    "不让打印模板继承界面 --font-scale",
+    "不直接推送交付分支、不部署生产"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/**",
+    "packages/design-tokens/**",
+    "packages/ui/src/**",
+    "docs/01-SYSTEM-ARCHITECTURE.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/governance/**",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止本机 Storage 写入令牌、特权凭据或患者数据",
+    "禁止打印模板继承界面字号",
+    "禁止实施者对自己的候选做最终验收"
+  ],
+  "acceptance_criteria": [
+    "三档字体控件在顶栏或主导航显著常驻，点击靶区使用 --clinic-touch-min",
+    "Ctrl+Alt++ / Ctrl+Alt+- 切换档位并持久化",
+    "登录后 DisplayPreferences 同步失败显式降级，不阻断手工接诊",
+    "styles.css 不再对交互控件使用未缩放的固定 height 与硬编码正文字号像素",
+    "a11y-layout.test.ts 覆盖 16px、19px、22px 三档 overflow 与视区契约",
+    "由 antigravity@host 独立复核；实施者不得最终验收"
+  ],
+  "safe_default": "MANUAL_WORKFLOW",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0157-a11y-font-experience.json",
+    "integrity_sha256": "a0157c11c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c10157"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0157.json",
+    "integrity_sha256": "a0157f0f00000000000000000000000000000000000000000000000000000157"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0157.json",
+    "integrity_sha256": "a0157a0a00000000000000000000000000000000000000000000000000000157"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0157-owner-execution-authorization.json",
+    "integrity_sha256": "a0157e0e00000000000000000000000000000000000000000000000000000157"
+  },
+  "dependencies": ["ACI-0110", "ACI-0111", "ACI-0156"],
+  "notes": "项目所有者以「建议工单 2」授权立项。复用既有 DisplayPreferences，不新开偏好表。打印隔离保持 ACI-0110 冻结值。隔离候选待 antigravity@host 独立复核。",
+  "integrity_sha256": "a015701c0de00000000000000000000000000000000000000000000000000157"
+}

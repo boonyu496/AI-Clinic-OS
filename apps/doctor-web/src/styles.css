@@ -6,7 +6,7 @@ html {
   background: var(--clinic-color-background);
   color: var(--clinic-color-text-primary);
   font-family: var(--clinic-font-sans);
-  font-size: var(--clinic-font-size-body);
+  font-size: calc(16px * var(--font-scale));
   line-height: var(--clinic-line-height-body);
 }
 
@@ -61,14 +61,14 @@ select {
 .brand-symbol {
   align-items: center;
   background: var(--clinic-color-primary-600);
-  border-radius: 10px;
+  border-radius: var(--clinic-radius-control);
   color: var(--clinic-color-surface);
   display: flex;
   font-size: var(--clinic-font-size-caption);
   font-weight: 600;
-  height: 36px;
+  height: calc(var(--clinic-space-8) + var(--clinic-space-1));
   justify-content: center;
-  width: 36px;
+  width: calc(var(--clinic-space-8) + var(--clinic-space-1));
 }
 
 .side-nav nav {
@@ -107,8 +107,8 @@ select {
 .nav-dot {
   border: 1.5px solid currentColor;
   border-radius: 50%;
-  height: 14px;
-  width: 14px;
+  height: var(--clinic-space-3);
+  width: var(--clinic-space-3);
 }
 
 .nav-item--active .nav-dot {
@@ -135,7 +135,7 @@ select {
   flex-wrap: wrap;
   gap: var(--clinic-space-3);
   justify-content: space-between;
-  min-height: 64px;
+  min-height: calc(var(--clinic-touch-min) + var(--clinic-space-5));
 }
 
 .eyebrow {
@@ -288,9 +288,9 @@ h2 {
 }
 
 .metric-card strong {
-  font-size: 24px;
+  font-size: var(--clinic-font-size-title);
   font-weight: 600;
-  line-height: 30px;
+  line-height: var(--clinic-line-height-title);
 }
 
 .dashboard-grid {
@@ -301,7 +301,8 @@ h2 {
 }
 
 .dashboard-grid > .clinic-card {
-  min-height: 286px;
+  min-height: 0;
+  min-width: 0;
 }
 
 .empty-state {
@@ -310,7 +311,7 @@ h2 {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 200px;
+  min-height: calc(var(--clinic-space-12) * 4);
   text-align: center;
 }
 
@@ -329,10 +330,10 @@ h2 {
   align-items: center;
   border-radius: 50%;
   display: flex;
-  font-size: 20px;
-  height: 48px;
+  font-size: var(--clinic-font-size-section);
+  height: var(--clinic-space-12);
   justify-content: center;
-  width: 48px;
+  width: var(--clinic-space-12);
 }
 
 .empty-icon {
@@ -346,7 +347,7 @@ h2 {
 }
 
 .empty-state--compact {
-  min-height: 180px;
+  min-height: calc(var(--clinic-space-12) * 3);
 }
 
 .next-slice {
@@ -379,7 +380,7 @@ h2 {
   background: var(--clinic-color-surface);
   border-radius: var(--clinic-radius-overlay);
   box-shadow: var(--clinic-shadow-overlay);
-  max-height: calc(100vh - 48px);
+  max-height: calc(100vh - var(--clinic-space-12));
   max-width: 640px;
   overflow-y: auto;
   padding: var(--clinic-space-6);
@@ -482,14 +483,18 @@ h2 {
   border: 1px solid var(--clinic-color-border);
   border-radius: var(--clinic-radius-card);
   display: flex;
+  flex-wrap: wrap;
   gap: var(--clinic-space-4);
   justify-content: space-between;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: var(--clinic-space-4);
 }
 
 .patient-candidate > div {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .visit-success {
@@ -506,11 +511,11 @@ h2 {
   border-radius: 50%;
   color: var(--clinic-color-success);
   display: flex;
-  font-size: 24px;
-  height: 56px;
+  font-size: var(--clinic-font-size-title);
+  height: calc(var(--clinic-space-12) + var(--clinic-space-2));
   justify-content: center;
   margin-bottom: var(--clinic-space-3);
-  width: 56px;
+  width: calc(var(--clinic-space-12) + var(--clinic-space-2));
 }
 
 .visit-success p {
@@ -524,6 +529,8 @@ h2 {
   border-radius: var(--clinic-radius-card);
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: var(--clinic-space-5);
 }
 
@@ -718,7 +725,12 @@ h2 {
 .workspace-grid {
   display: grid;
   gap: var(--clinic-space-4);
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.visit-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .workflow-list,
@@ -734,8 +746,11 @@ h2 {
   align-items: flex-start;
   border-bottom: 1px solid var(--clinic-color-border);
   display: flex;
+  flex-wrap: wrap;
   gap: var(--clinic-space-3);
   justify-content: space-between;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding-bottom: var(--clinic-space-3);
 }
 
@@ -814,7 +829,7 @@ h2 {
 .scribe-consent__fields select {
   border: 1px solid var(--clinic-color-border);
   border-radius: var(--clinic-radius-control);
-  min-height: 40px;
+  min-height: var(--clinic-touch-min);
   padding: 0 var(--clinic-space-3);
   width: 100%;
 }
@@ -824,9 +839,9 @@ h2 {
 }
 
 .scribe-consent__confirmation input {
-  height: 18px;
-  margin: 2px 0 0;
-  width: 18px;
+  height: var(--clinic-space-4);
+  margin: var(--clinic-space-1) 0 0;
+  width: var(--clinic-space-4);
 }
 
 .scribe-session dl {
@@ -956,8 +971,10 @@ h2 {
   border: 1px solid var(--clinic-color-border);
   border-radius: var(--clinic-radius-card);
   display: flex;
+  flex-wrap: wrap;
   gap: var(--clinic-space-3);
   padding: var(--clinic-space-4);
+  position: relative;
 }
 
 .drug-search label {
@@ -973,13 +990,67 @@ h2 {
   border: 1px solid var(--clinic-color-border);
   border-radius: var(--clinic-radius-control);
   color: var(--clinic-color-text-primary);
-  min-height: 40px;
+  min-height: var(--clinic-touch-min);
   padding: 0 var(--clinic-space-3);
 }
 
 .drug-search input:focus {
   border-color: var(--clinic-color-primary-600);
   outline: 2px solid var(--clinic-color-primary-100);
+}
+
+.drug-search__field {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+.drug-search__suggestions {
+  background: var(--clinic-color-surface);
+  border: 2px solid var(--clinic-color-primary-600);
+  border-radius: var(--clinic-radius-control);
+  left: 0;
+  list-style: none;
+  margin: var(--clinic-space-1) 0 0;
+  max-height: calc(var(--clinic-space-12) * 6);
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: auto;
+  padding: var(--clinic-space-1);
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 5;
+}
+
+.drug-search__suggestion {
+  background: transparent;
+  border: 0;
+  border-radius: var(--clinic-radius-control);
+  color: var(--clinic-color-text-primary);
+  cursor: pointer;
+  display: grid;
+  gap: var(--clinic-space-1);
+  min-height: var(--clinic-touch-min);
+  overflow-wrap: anywhere;
+  padding: var(--clinic-space-2) var(--clinic-space-3);
+  text-align: left;
+  white-space: normal;
+  width: 100%;
+}
+
+.drug-search__suggestion:hover,
+.drug-search__suggestion:focus-visible {
+  background: var(--clinic-color-primary-50);
+  box-shadow: var(--clinic-focus-ring);
+  outline: none;
+}
+
+.drug-search__suggestion strong,
+.drug-search__suggestion span {
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 .drug-catalog-layout {
@@ -1003,7 +1074,8 @@ h2 {
 
 .drug-catalog-list-card,
 .drug-catalog-detail-card {
-  min-height: 360px;
+  min-height: 0;
+  min-width: 0;
 }
 
 .drug-catalog-loading {
@@ -1160,7 +1232,8 @@ h2 {
 }
 
 .clinic-admin-grid > .clinic-card {
-  min-height: 252px;
+  min-height: 0;
+  min-width: 0;
 }
 
 .clinic-admin-loading {
@@ -1429,12 +1502,27 @@ h2 {
 .font-scale-control {
   display: grid;
   gap: var(--clinic-space-1);
+  min-width: 0;
+}
+
+.font-scale-control--prominent {
+  background: var(--clinic-color-primary-600);
+  border: 2px solid var(--clinic-color-text-primary);
+  border-radius: var(--clinic-radius-card);
+  color: var(--clinic-color-surface);
+  padding: var(--clinic-space-3);
 }
 
 .font-scale-control__label {
-  color: var(--clinic-color-text-secondary);
-  font-size: var(--clinic-font-size-caption);
-  font-weight: 600;
+  color: inherit;
+  font-size: var(--clinic-font-size-body);
+  font-weight: 700;
+}
+
+.font-scale-control--prominent .font-scale-control__label,
+.font-scale-control--prominent .font-scale-control__current,
+.font-scale-control--prominent .font-scale-control__shortcut-hint {
+  color: var(--clinic-color-surface);
 }
 
 .font-scale-control__options {
@@ -1445,11 +1533,12 @@ h2 {
 
 .font-scale-control__option {
   background: var(--clinic-color-surface);
-  border: 1px solid var(--clinic-color-border);
+  border: 2px solid var(--clinic-color-text-primary);
   border-radius: var(--clinic-radius-control);
   color: var(--clinic-color-text-primary);
   cursor: pointer;
   font: inherit;
+  font-weight: 700;
   min-height: var(--clinic-touch-min);
   min-width: var(--clinic-touch-min);
   padding: 0 var(--clinic-space-3);
@@ -1457,18 +1546,19 @@ h2 {
 
 .font-scale-control__option:focus-visible {
   box-shadow: var(--clinic-focus-ring);
-  outline: none;
+  outline: 2px solid var(--clinic-color-surface);
+  outline-offset: 2px;
 }
 
 .font-scale-control__option--selected {
-  background: var(--clinic-color-primary-100);
-  border-color: var(--clinic-color-primary-600);
-  color: var(--clinic-color-primary-600);
-  font-weight: 600;
+  background: var(--clinic-color-text-primary);
+  border-color: var(--clinic-color-surface);
+  color: var(--clinic-color-surface);
 }
 
 .font-scale-control__current,
-.font-scale-control__status {
+.font-scale-control__status,
+.font-scale-control__shortcut-hint {
   color: var(--clinic-color-text-secondary);
   font-size: var(--clinic-font-size-caption);
 }
@@ -1477,10 +1567,89 @@ h2 {
   color: var(--clinic-color-warning);
 }
 
+.font-scale-control--prominent .font-scale-control__status {
+  background: #fff5df;
+  border-radius: var(--clinic-radius-control);
+  color: var(--clinic-color-warning);
+  padding: var(--clinic-space-1) var(--clinic-space-2);
+}
+
 .auth-page .font-scale-control {
   margin: 0 auto var(--clinic-space-4);
   max-width: 34rem;
   width: 100%;
+}
+
+.prescription-panel {
+  display: grid;
+  gap: var(--clinic-space-4);
+  min-width: 0;
+}
+
+.prescription-panel header {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--clinic-space-3);
+}
+
+.prescription-panel label,
+.prescription-panel fieldset {
+  display: grid;
+  gap: var(--clinic-space-1);
+  min-width: 0;
+}
+
+.prescription-panel input,
+.prescription-panel select {
+  font: inherit;
+  min-height: var(--clinic-touch-min);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 0 var(--clinic-space-3);
+}
+
+.prescription-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--clinic-space-3);
+}
+
+.prescription-panel__actions .clinic-button {
+  min-height: var(--clinic-touch-min);
+  min-width: var(--clinic-touch-min);
+}
+
+.prescription-lines {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.prescription-lines__table {
+  border-collapse: collapse;
+  min-width: 100%;
+  width: max-content;
+}
+
+.prescription-lines__table th,
+.prescription-lines__table td {
+  border-bottom: 1px solid var(--clinic-color-border);
+  overflow-wrap: anywhere;
+  padding: var(--clinic-space-3);
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+}
+
+.prescription-lines__table th {
+  color: var(--clinic-color-text-muted);
+  font-size: var(--clinic-font-size-caption);
+  font-weight: 600;
+}
+
+.prescription-lines__action {
+  min-height: var(--clinic-touch-min);
+  min-width: var(--clinic-touch-min);
 }
 
 @media (max-width: 720px) {

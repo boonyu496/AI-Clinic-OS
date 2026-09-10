@@ -40,6 +40,9 @@ describe("FontScaleControl", () => {
     expect(localStorage.getItem(GUEST_FONT_SCALE_STORAGE_KEY)).toBe("large");
     expect(readGuestFontScale()).toBe("large");
     expect(screen.getByText("当前：大号 19px")).toBeInTheDocument();
+    expect(
+      screen.getByText("快捷键 Ctrl+Alt++ / Ctrl+Alt+-"),
+    ).toBeInTheDocument();
     expect(localStorage.getItem(GUEST_FONT_SCALE_STORAGE_KEY)).not.toMatch(
       /patient|token|Bearer/i,
     );
@@ -193,5 +196,50 @@ describe("FontScaleControl", () => {
       }),
     ).toBeInTheDocument();
     expect(document.documentElement.dataset.fontScale).toBe("large");
+  });
+
+  it("steps through the three tiers with Ctrl+Alt++ and Ctrl+Alt+-", () => {
+    render(<FontScaleControl />);
+    window.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "=",
+        ctrlKey: true,
+        altKey: true,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    expect(document.documentElement.dataset.fontScale).toBe("large");
+    window.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "+",
+        ctrlKey: true,
+        altKey: true,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    expect(document.documentElement.dataset.fontScale).toBe("extra-large");
+    window.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "+",
+        ctrlKey: true,
+        altKey: true,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    expect(document.documentElement.dataset.fontScale).toBe("extra-large");
+    window.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "-",
+        ctrlKey: true,
+        altKey: true,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    expect(document.documentElement.dataset.fontScale).toBe("large");
+    expect(localStorage.getItem(GUEST_FONT_SCALE_STORAGE_KEY)).toBe("large");
   });
 });

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import {
   getDrug,
@@ -76,6 +76,10 @@ export function DrugCatalogPage() {
   const [inventoryError, setInventoryError] = useState<string>();
   const [scanInput, setScanInput] = useState("");
   const [scanMessage, setScanMessage] = useState<string>();
+  const [suggestions, setSuggestions] = useState<DrugCatalogItem[]>([]);
+  const [suggestOpen, setSuggestOpen] = useState(false);
+  const suggestGen = useRef(0);
+  const listboxId = useId();
 
   async function loadDrugs(search?: string) {
     setState("loading");
@@ -95,8 +99,34 @@ export function DrugCatalogPage() {
     void loadDrugs();
   }, []);
 
+  useEffect(() => {
+    const q = query.trim();
+    if (q.length < 1) {
+      setSuggestions([]);
+      setSuggestOpen(false);
+      return;
+    }
+    const gen = ++suggestGen.current;
+    const timer = window.setTimeout(() => {
+      void searchDrugs(q)
+        .then((items) => {
+          if (gen !== suggestGen.current) return;
+          setSuggestions(items);
+          setSuggestOpen(items.length > 0);
+        })
+        .catch(() => {
+          if (gen !== suggestGen.current) return;
+          setSuggestions([]);
+          setSuggestOpen(false);
+        });
+    }, 280);
+    return () => window.clearTimeout(timer);
+  }, [query]);
+
   async function submitSearch(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    suggestGen.current += 1;
+    setSuggestOpen(false);
     setSelectedDrug(undefined);
     setDetailError(undefined);
     setDetailState("idle");
@@ -104,6 +134,13 @@ export function DrugCatalogPage() {
     setInventoryError(undefined);
     setInventoryState("idle");
     await loadDrugs(query.trim() || undefined);
+  }
+
+  function pickSuggestion(drug: DrugCatalogItem) {
+    suggestGen.current += 1;
+    setQuery(drug.name);
+    setSuggestOpen(false);
+    void selectDrug(drug.id);
   }
 
   async function selectDrug(drugId: string) {
@@ -150,16 +187,53 @@ export function DrugCatalogPage() {
         className="drug-search"
         onSubmit={(event) => void submitSearch(event)}
       >
-        <label>
+        <label className="drug-search__field">
           药品名称、通用名或别名
           <input
+            aria-autocomplete="list"
+            aria-controls={listboxId}
+            aria-expanded={suggestOpen}
             autoComplete="off"
             name="drug-search"
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="例如：阿莫西林"
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                setSuggestOpen(false);
+              }
+            }}
+            placeholder="例如：阿莫西林或拼音 amxl"
+            role="combobox"
             type="search"
             value={query}
           />
+          {suggestOpen && suggestions.length > 0 ? (
+            <ul
+              className="drug-search__suggestions"
+              id={listboxId}
+              role="listbox"
+            >
+              {suggestions.map((drug) => (
+                <li key={drug.id} role="presentation">
+                  <button
+                    className="drug-search__suggestion"
+                    onClick={() => pickSuggestion(drug)}
+                    role="option"
+                    type="button"
+                  >
+                    <strong>
+                      {drug.name}
+                      {drug.genericName ? ` / ${drug.genericName}` : ""}
+                    </strong>
+                    <span>
+                      {drug.specification ?? "规格未记录"} ·{" "}
+                      {drug.dosageForm ?? "剂型未记录"} ·{" "}
+                      {drug.brandName ?? "无商品名"}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </label>
         <Button disabled={state === "loading"} type="submit" variant="primary">
           {state === "loading" ? "正在查询…" : "搜索药品"}

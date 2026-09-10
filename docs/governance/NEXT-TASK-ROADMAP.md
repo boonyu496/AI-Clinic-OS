@@ -34,6 +34,7 @@
 
 | 顺序 | Task / Gate                                | 当前状态                     | 进入下一步的条件                                                                     |
 | ---: | ------------------------------------------ | ---------------------------- | ------------------------------------------------------------------------------------ |
+|    1 | `ACI-0157` 适老化三档字体与无障碍体验重构  | `AWAITING_VALIDATION`        | 隔离候选完成后由 antigravity@host 独立复核。未 merge/push/deploy                     |
 |    1 | `ACI-0156` 四角色工作台外壳重构            | `ACCEPTED`                   | VR-015601 PASS 后经项目所有者最终人工验收并授权合入。未 push origin、未 deploy       |
 |    1 | `ACI-0155` 第一方 P0 核心安全规则包 + D-04 | `ACCEPTED`                   | VR-015501 PASS 后经项目所有者最终人工验收并授权合入。未 push origin、未 deploy       |
 |    1 | `ACI-0109` 四类内部工作台空骨架 + 授权负向 | `ACCEPTED`                   | 已通过 VR-010901 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |
@@ -53,6 +54,14 @@
 |   12 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
 |   13 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
 |   14 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |
+
+## ACI-0157 执行边界
+
+- 只增强既有三档字体控件、Doctor Web 排版与 a11y 回归；不改 DisplayPreferences 服务端授权或审计语义。
+- 本机 Storage 只存 `font-scale` 档位，不得存令牌、特权凭据或患者数据。
+- 打印模板必须保持 `--font-scale: 1`，不得继承界面字号。
+- 实施者 `cursor@host` 不得自我最终验收、merge、push origin 或 deploy。
+- 独立复核主体为 `antigravity@host`。
 
 ## ACI-0156 执行边界
 

@@ -57,12 +57,16 @@
   background: var(--clinic-color-surface);
   border: 1px solid var(--clinic-color-border);
   border-radius: var(--clinic-radius-card);
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: var(--clinic-space-5);
 }
 
 .clinic-card__header {
-  align-items: center;
+  align-items: flex-start;
   display: flex;
+  flex-wrap: wrap;
+  gap: var(--clinic-space-3);
   justify-content: space-between;
   margin-bottom: var(--clinic-space-4);
 }

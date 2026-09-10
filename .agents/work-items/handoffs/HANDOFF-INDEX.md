@@ -1,3 +1,4 @@
+| ACI-0157 | AWAITING_VALIDATION | 适老化三档字体与无障碍体验重构；隔离分支 cursor/aci-0157-a11y-font-scale；Doctor Web 59 tests PASS；待 antigravity@host 独立复核。未 merge/push/deploy。 |
 | ACI-0156 | ACCEPTED | VR-015601 PASS 后经项目所有者最终人工验收并授权合入；前端四角色工作台外壳重构、SOLO 顶栏视角、员工会话服务端 workspaceRole 与护士生命体征读写 UI（ACI-0114 契约）；本地演示角色 PROD 恒定关闭且不签发令牌；未 push origin、未 deploy。 |
 | ACI-0155 | ACCEPTED | VR-015501 PASS 后经项目所有者最终人工验收并授权合入；第一方 P0 核心安全规则包 clinic.p0.core v1（contentHash fe32095a...）+ 签名 JSON 加载器 fail-closed 强校验 + 核心目录 PASS/BLOCKED/ABSTAINED 签方闭环；未 push origin、未 deploy。 |
 | ACI-0154 | ACCEPTED | VR-015401 PASS 后经项目所有者最终人工验收并授权合入；浏览器员工登录与医生工作台挂载自动化 E2E 未配置路径 1 passed，Integration 673 项与 Doctor Web 42 项全量通过；未 push origin、未 deploy。 |

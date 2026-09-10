@@ -790,7 +790,7 @@ export function DoctorWorkspacePanel({
           </section>
 
           <section className="workspace-grid">
-            <Card title="当前接诊">
+            <Card className="visit-card" title="当前接诊">
               <dl className="workspace-summary">
                 <div>
                   <dt>状态</dt>

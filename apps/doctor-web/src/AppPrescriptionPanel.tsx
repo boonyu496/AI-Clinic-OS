@@ -218,6 +218,48 @@ export function PrescriptionPanel({ encounterId }: { encounterId: string }) {
         保存不会签方。只有「{ui.signAction}」会生成正式处方。护士或 AI
         不能签署。
       </p>
+      {draft?.lines.length ? (
+        <div className="prescription-lines">
+          <table className="prescription-lines__table">
+            <caption>处方明细</caption>
+            <thead>
+              <tr>
+                <th scope="col">药品</th>
+                <th scope="col">编码</th>
+                <th scope="col">剂量</th>
+                <th scope="col">途径</th>
+                <th scope="col">频次</th>
+                <th scope="col">疗程</th>
+                <th scope="col">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              {draft.lines.map((item) => (
+                <tr key={item.lineId}>
+                  <td>{item.drugDisplayName || "未填写药品名称"}</td>
+                  <td>{item.drugCode || "未填写编码"}</td>
+                  <td>
+                    {item.doseAmount} {item.doseUnit}
+                  </td>
+                  <td>{item.route}</td>
+                  <td>{item.frequency}</td>
+                  <td>{item.durationDays} 日</td>
+                  <td>
+                    <Button
+                      className="prescription-lines__action"
+                      disabled={signed || working}
+                      onClick={() => setLine(item)}
+                      type="button"
+                    >
+                      编辑此行
+                    </Button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
       <label>
         药品编码
         <input
@@ -379,7 +421,7 @@ export function PrescriptionPanel({ encounterId }: { encounterId: string }) {
         />
       </label>
       {error ? <p role="alert">{error}</p> : null}
-      <div>
+      <div className="prescription-panel__actions">
         <Button
           disabled={signed || working}
           onClick={() =>
