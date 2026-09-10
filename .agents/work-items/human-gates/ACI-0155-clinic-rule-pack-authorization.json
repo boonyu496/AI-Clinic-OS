@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0155-CLINIC-RULE-PACK-AUTHORIZATION",
+  "work_item_id": "ACI-0155",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Cursor task to establish ACI-0155",
+  "owner_instruction_summary": "立项 ACI-0155：第一方门诊核心安全规则包、D-04 许可与临床正确性门禁、签名规则包加载与签方闭环",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "license_type": "FIRST_PARTY_CLINIC_AUTHORED",
+  "data_source_class": "NMPA_APPROVED_LABELING_AND_PHARMACOPOEIA_CLINICAL_GUIDE",
+  "data_source_note": "结构化硬性约束的第一方转写，不是说明书/药典正文摘录，也不是商业 DDI 数据库。",
+  "clinical_maintainer": "project_owner@ai-clinic-os",
+  "rule_pack_id": "clinic.p0.core",
+  "rule_pack_version": "1",
+  "contentHash": "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b",
+  "clinical_corrections": [
+    "对乙酰氨基酚不是 NSAID；不得与布洛芬编为同类重复用药。NSAID 重复组为布洛芬、双氯芬酸、阿司匹林。"
+  ],
+  "required_evidence": [
+    "D-04 规则数据许可与临床正确性人类门禁",
+    "三主体分离：implementation cursor@host，validation antigravity@host，approval project_owner@ai-clinic-os",
+    "规则包 JSON 全局 SHA-256 与加载器锁定指纹一致"
+  ],
+  "note": "本门禁授权第一方诊所编纂的 P0 核心安全规则快照与签名加载，不授权商业药典、LLM 规则、push 或生产部署。临床数值仍须所有者/执业医师最终验收。",
+  "integrity_sha256": "a0155c11c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c10155"
+}

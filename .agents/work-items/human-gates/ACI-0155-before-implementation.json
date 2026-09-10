@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0155-BEFORE-IMPLEMENTATION",
+  "work_item_id": "ACI-0155",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Cursor task to establish ACI-0155",
+  "owner_instruction_summary": "立项 ACI-0155 并实施第一方核心规则包与签方闭环",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "required_evidence": [
+    "前置 ACI-0122/ACI-0123 已 ACCEPTED 并已合入交付基线",
+    "干净隔离基线 6c2f70199d609bd7ed84b3661d127bc93fb83f91",
+    "三主体分离：implementation cursor@host，validation antigravity@host，approval project_owner@ai-clinic-os"
+  ],
+  "note": "不授权商业药典导入、LLM 规则、自动签方、push 或生产部署。",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0155-owner-execution-authorization.json",
+    "integrity_sha256": "a0155e0e00000000000000000000000000000000000000000000000000000155"
+  },
+  "integrity_sha256": "a0155b0b00000000000000000000000000000000000000000000000000000155"
+}

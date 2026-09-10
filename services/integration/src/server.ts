@@ -22,6 +22,8 @@ import {
   PostgresSqlDatabase,
 } from "./database/encounter-note-repository.js";
 import { LocalSafetyRulePackProvider } from "./adapters/safety/local-safety-rule-pack-provider.js";
+import { loadSignedClinicP0CoreRulePack } from "./adapters/safety/signed-clinic-rule-pack-loader.js";
+import { clinicP0CoreV1ContentHash } from "./adapters/safety/clinic-p0-core-rule-pack.js";
 import { PostgresPrescriptionDraftRepository } from "./database/prescription-draft-repository.js";
 import { PostgresPrescriptionSafetyAuditRepository } from "./database/prescription-safety-audit-repository.js";
 import { LocalDrugCatalogProvider } from "./database/local-drug-catalog-provider.js";
@@ -93,7 +95,11 @@ const prescriptionSafetyAuditRepository = databaseDependencies
   ? new PostgresPrescriptionSafetyAuditRepository(databaseDependencies.database)
   : undefined;
 
-const safetyRulePackProvider = new LocalSafetyRulePackProvider();
+const safetyRulePackProvider = new LocalSafetyRulePackProvider(
+  loadSignedClinicP0CoreRulePack({
+    expectedContentHash: clinicP0CoreV1ContentHash,
+  }),
+);
 
 const constructionNoteDependencies =
   environment.DEVELOPMENT_CLINICAL_WRITES &&

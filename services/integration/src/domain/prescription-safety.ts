@@ -7,6 +7,7 @@ import {
 export const safetyEngineVersion = "safety-engine-v1";
 
 export const safetyCheckKinds = [
+  "CATALOG",
   "ALLERGY",
   "CONTRAINDICATION",
   "INTERACTION",
@@ -62,6 +63,7 @@ export const prescriptionFrequencies = [
 
 const codeSchema = z.string().min(1).max(64);
 const coverageSchema = z.object({
+  CATALOG: z.enum(ruleCoverageStates),
   ALLERGY: z.enum(ruleCoverageStates),
   CONTRAINDICATION: z.enum(ruleCoverageStates),
   INTERACTION: z.enum(ruleCoverageStates),
@@ -84,6 +86,7 @@ export const safetyRulePackSchema = z.object({
   license: z.enum(ruleLicenses),
   contentHash: z.string().regex(/^[a-f0-9]{64}$/),
   coverage: coverageSchema,
+  coreDrugCodes: z.array(codeSchema),
   allergyRules: z.array(
     z.object({ drugCode: codeSchema, allergenCode: codeSchema }),
   ),
@@ -99,8 +102,12 @@ export const safetyRulePackSchema = z.object({
   doseRules: z.array(
     z.object({
       drugCode: codeSchema,
-      minAmount: z.string().transform(canonicalizeDecimalAmount),
+      minAmount: z.string().transform(canonicalizeDecimalAmount).optional(),
       maxAmount: z.string().transform(canonicalizeDecimalAmount),
+      maxDailyAmount: z
+        .string()
+        .transform(canonicalizeDecimalAmount)
+        .optional(),
       unit: z.enum(clinicalStrengthUnits),
     }),
   ),
@@ -325,12 +332,27 @@ export function evaluatePrescriptionSafety(
   };
 }
 
+const dailyDoseMultipliers: Record<
+  (typeof prescriptionFrequencies)[number],
+  number | undefined
+> = {
+  once: 1,
+  bid: 2,
+  tid: 3,
+  qid: 4,
+  qhs: 1,
+  prn: undefined,
+  q8h: 3,
+};
+
 function evaluateCoveredKind(
   kind: SafetyCheckKind,
   input: PrescriptionSafetyInput,
   pack: SafetyRulePack,
 ): SafetyFinding[] {
   switch (kind) {
+    case "CATALOG":
+      return evaluateCatalog(input, pack);
     case "ALLERGY":
       return evaluateAllergy(input, pack);
     case "CONTRAINDICATION":
@@ -360,6 +382,47 @@ function evaluateCoveredKind(
     case "RED_FLAG":
       return evaluateRedFlag(input, pack);
   }
+}
+
+function evaluateCatalog(
+  input: PrescriptionSafetyInput,
+  pack: SafetyRulePack,
+): SafetyFinding[] {
+  if (pack.coreDrugCodes.length === 0) {
+    return [
+      finding({
+        checkKind: "CATALOG",
+        outcome: "ABSTAIN",
+        code: "CORE_CATALOG_EMPTY",
+        message: "规则包声明覆盖目录，但核心药品目录为空，不能视为已通过。",
+      }),
+    ];
+  }
+
+  const allowed = new Set(pack.coreDrugCodes);
+  const uncovered = input.lines.filter((line) => !allowed.has(line.drugCode));
+  if (uncovered.length > 0) {
+    return uncovered.map((line) =>
+      finding({
+        checkKind: "CATALOG",
+        outcome: "ABSTAIN",
+        code: "DRUG_NOT_COVERED",
+        message:
+          "该药品暂未纳入基层核心安全规则库，请核对纸质说明书。签署不代表安全通过。",
+        drugCodes: [line.drugCode],
+        lineIds: [line.lineId],
+      }),
+    );
+  }
+
+  return [
+    finding({
+      checkKind: "CATALOG",
+      outcome: "PASS",
+      code: "CORE_CATALOG_COVERED",
+      message: "候选药品均在基层核心安全规则目录内。",
+    }),
+  ];
 }
 
 function evaluateAllergy(
@@ -628,16 +691,58 @@ function evaluateDose(
       );
       continue;
     }
-    if (
-      Number(amount) < Number(rule.minAmount) ||
-      Number(amount) > Number(rule.maxAmount)
-    ) {
+    const belowMin =
+      rule.minAmount !== undefined && Number(amount) < Number(rule.minAmount);
+    if (belowMin || Number(amount) > Number(rule.maxAmount)) {
       findings.push(
         finding({
           checkKind: "DOSE",
           outcome: "BLOCK",
           code: "DOSE_OUT_OF_RANGE",
-          message: "候选剂量超出规则包允许范围。",
+          message: "候选单次剂量超出规则包极量。",
+          drugCodes: [line.drugCode],
+          lineIds: [line.lineId],
+        }),
+      );
+      continue;
+    }
+    if (rule.maxDailyAmount === undefined) {
+      continue;
+    }
+    if (line.frequency === undefined) {
+      findings.push(
+        finding({
+          checkKind: "DOSE",
+          outcome: "ABSTAIN",
+          code: "DAILY_DOSE_FREQUENCY_MISSING",
+          message: "存在日极量规则但频次缺失，不能计算日剂量。",
+          drugCodes: [line.drugCode],
+          lineIds: [line.lineId],
+        }),
+      );
+      continue;
+    }
+    const multiplier = dailyDoseMultipliers[line.frequency];
+    if (multiplier === undefined) {
+      findings.push(
+        finding({
+          checkKind: "DOSE",
+          outcome: "ABSTAIN",
+          code: "DAILY_DOSE_FREQUENCY_INDETERMINATE",
+          message: "按需频次无法确定日剂量，不能通过日极量检查。",
+          drugCodes: [line.drugCode],
+          lineIds: [line.lineId],
+        }),
+      );
+      continue;
+    }
+    if (Number(amount) * multiplier > Number(rule.maxDailyAmount)) {
+      findings.push(
+        finding({
+          checkKind: "DOSE",
+          outcome: "BLOCK",
+          code: "DOSE_DAILY_EXCEEDED",
+          message: "候选日剂量超出规则包单日极量。",
           drugCodes: [line.drugCode],
           lineIds: [line.lineId],
         }),

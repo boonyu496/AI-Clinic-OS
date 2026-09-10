@@ -4,8 +4,8 @@ import type { SafetyRulePackProvider } from "../../ports/safety-rule-pack-provid
 import { createEmptyClinicRulePack } from "./safety-rule-packs.js";
 
 /**
- * P0 默认规则包为空快照：全部检查族 NOT_COVERED，评估只能弃答。
- * 合成夹具仅由测试注入，不得作为生产默认。
+ * P0 默认规则包由调用方注入。生产 server 加载已签名第一方快照并哈希强校验；
+ * 测试可注入空包或 SYNTHETIC_TEST_ONLY 夹具。空包不得作为生产默认。
  */
 export class LocalSafetyRulePackProvider implements SafetyRulePackProvider {
   constructor(

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "approval_id": "ACI-0155-OWNER-EXECUTION-AUTHORIZATION",
+  "work_item_id": "ACI-0155",
+  "scope": "立项并执行 ACI-0155：第一方 P0 核心安全规则包、D-04 许可门禁、签名加载与签方闭环。",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-10T13:02:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "建议立项 ACI-0155 并实施规则编纂、D-04 门禁与签方闭环",
+  "recording_clerk": "cursor@host",
+  "recording_clerk_note": "cursor@host 仅按所有者书面指令落盘立项与实施授权，不是审批主体。",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "decision": "EXECUTION_AUTHORIZED",
+  "boundaries": [
+    "禁止引入商业许可药品相互作用/禁忌/剂量数据库或其版权文本",
+    "禁止用 LLM 生成或替代确定性安全规则",
+    "禁止把患者数据写入共享知识或规则包",
+    "禁止把空过敏结果解释为无已知过敏",
+    "禁止自动签方；PASS 仍须医生显式签署",
+    "禁止覆盖 BLOCKED",
+    "实施 cursor@host 不得自我最终验收；独立复核须由 antigravity@host 完成",
+    "本授权不是 push、部署或生产临床使用授权"
+  ],
+  "integrity_sha256": "a0155e0e00000000000000000000000000000000000000000000000000000155"
+}

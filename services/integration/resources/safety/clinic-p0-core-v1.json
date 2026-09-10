@@ -1,0 +1,397 @@
+{
+  "rulePackId": "clinic.p0.core",
+  "rulePackVersion": "1",
+  "license": "FIRST_PARTY_CLINIC_AUTHORED",
+  "contentHash": "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b",
+  "coverage": {
+    "CATALOG": "COVERED",
+    "ALLERGY": "COVERED",
+    "CONTRAINDICATION": "COVERED",
+    "INTERACTION": "COVERED",
+    "DUPLICATE_THERAPY": "COVERED",
+    "DOSE": "COVERED",
+    "AGE": "COVERED",
+    "PREGNANCY_LACTATION": "COVERED",
+    "HEPATIC": "COVERED",
+    "RENAL": "COVERED",
+    "ROUTE": "COVERED",
+    "FREQUENCY": "COVERED",
+    "DURATION": "COVERED",
+    "PROFESSIONAL_AUTHORITY": "COVERED",
+    "RED_FLAG": "COVERED"
+  },
+  "coreDrugCodes": [
+    "AMOXICILLIN",
+    "AMOXICILLIN_CLAVULANATE",
+    "CEFIXIME",
+    "CEFUROXIME",
+    "CEFACLOR",
+    "CEFALEXIN",
+    "IBUPROFEN",
+    "DICLOFENAC",
+    "PARACETAMOL",
+    "METFORMIN",
+    "AMLODIPINE",
+    "ASPIRIN",
+    "LEVOFLOXACIN",
+    "NORFLOXACIN",
+    "CIPROFLOXACIN",
+    "LORATADINE",
+    "WARFARIN",
+    "ENALAPRIL",
+    "CAPTOPRIL",
+    "LOSARTAN",
+    "METOPROLOL",
+    "AZITHROMYCIN",
+    "METRONIDAZOLE",
+    "OMEPRAZOLE",
+    "GLICLAZIDE",
+    "DOXYCYCLINE"
+  ],
+  "allergyRules": [
+    {
+      "drugCode": "AMOXICILLIN",
+      "allergenCode": "PENICILLIN"
+    },
+    {
+      "drugCode": "AMOXICILLIN",
+      "allergenCode": "CEPHALOSPORIN"
+    },
+    {
+      "drugCode": "AMOXICILLIN_CLAVULANATE",
+      "allergenCode": "PENICILLIN"
+    },
+    {
+      "drugCode": "AMOXICILLIN_CLAVULANATE",
+      "allergenCode": "CEPHALOSPORIN"
+    },
+    {
+      "drugCode": "CEFIXIME",
+      "allergenCode": "CEPHALOSPORIN"
+    },
+    {
+      "drugCode": "CEFIXIME",
+      "allergenCode": "PENICILLIN"
+    },
+    {
+      "drugCode": "CEFUROXIME",
+      "allergenCode": "CEPHALOSPORIN"
+    },
+    {
+      "drugCode": "CEFUROXIME",
+      "allergenCode": "PENICILLIN"
+    },
+    {
+      "drugCode": "CEFACLOR",
+      "allergenCode": "CEPHALOSPORIN"
+    },
+    {
+      "drugCode": "CEFACLOR",
+      "allergenCode": "PENICILLIN"
+    },
+    {
+      "drugCode": "CEFALEXIN",
+      "allergenCode": "CEPHALOSPORIN"
+    },
+    {
+      "drugCode": "CEFALEXIN",
+      "allergenCode": "PENICILLIN"
+    }
+  ],
+  "contraindicationRules": [],
+  "interactionRules": [
+    {
+      "drugCodeA": "WARFARIN",
+      "drugCodeB": "ASPIRIN"
+    },
+    {
+      "drugCodeA": "WARFARIN",
+      "drugCodeB": "IBUPROFEN"
+    }
+  ],
+  "duplicateGroups": [
+    {
+      "drugCode": "IBUPROFEN",
+      "groupId": "NSAID"
+    },
+    {
+      "drugCode": "DICLOFENAC",
+      "groupId": "NSAID"
+    },
+    {
+      "drugCode": "ASPIRIN",
+      "groupId": "NSAID"
+    },
+    {
+      "drugCode": "LEVOFLOXACIN",
+      "groupId": "FLUOROQUINOLONE"
+    },
+    {
+      "drugCode": "NORFLOXACIN",
+      "groupId": "FLUOROQUINOLONE"
+    },
+    {
+      "drugCode": "CIPROFLOXACIN",
+      "groupId": "FLUOROQUINOLONE"
+    },
+    {
+      "drugCode": "AMOXICILLIN",
+      "groupId": "PENICILLIN"
+    },
+    {
+      "drugCode": "AMOXICILLIN_CLAVULANATE",
+      "groupId": "PENICILLIN"
+    },
+    {
+      "drugCode": "CEFIXIME",
+      "groupId": "CEPHALOSPORIN"
+    },
+    {
+      "drugCode": "CEFUROXIME",
+      "groupId": "CEPHALOSPORIN"
+    },
+    {
+      "drugCode": "CEFACLOR",
+      "groupId": "CEPHALOSPORIN"
+    },
+    {
+      "drugCode": "CEFALEXIN",
+      "groupId": "CEPHALOSPORIN"
+    },
+    {
+      "drugCode": "ENALAPRIL",
+      "groupId": "ACEI"
+    },
+    {
+      "drugCode": "CAPTOPRIL",
+      "groupId": "ACEI"
+    }
+  ],
+  "doseRules": [
+    {
+      "drugCode": "AMOXICILLIN",
+      "maxAmount": "1000",
+      "maxDailyAmount": "3000",
+      "unit": "mg"
+    },
+    {
+      "drugCode": "AMOXICILLIN_CLAVULANATE",
+      "maxAmount": "1000",
+      "maxDailyAmount": "3000",
+      "unit": "mg"
+    },
+    {
+      "drugCode": "CEFIXIME",
+      "maxAmount": "400",
+      "maxDailyAmount": "400",
+      "unit": "mg"
+    },
+    {
+      "drugCode": "CEFUROXIME",
+      "maxAmount": "500",
+      "maxDailyAmount": "1000",
+      "unit": "mg"
+    },
+    {
+      "drugCode": "CEFACLOR",
+      "maxAmount": "500",
+      "maxDailyAmount": "1500",
+      "unit": "mg"
+    },
+    {
+      "drugCode": "CEFALEXIN",
+      "maxAmount": "1000",
+      "maxDailyAmount": "4000",
+      "unit": "mg"
+    },
+    {
+      "drugCode": "IBUPROFEN",
+      "maxAmount": "800",
+      "maxDailyAmount": "2400",
+      "unit": "mg"
+    },
+    {
+      "drugCode": "DICLOFENAC",
+      "maxAmount": "50",
+      "maxDailyAmount": "150",
+      "unit": "mg"
+    },
+    {
+      "drugCode": "PARACETAMOL",
+      "maxAmount": "1000",
+      "maxDailyAmount": "4000",
+      "unit": "mg"
+    },
+    {
+      "drugCode": "METFORMIN",
+      "maxAmount": "1000",
+      "maxDailyAmount": "2550",
+      "unit": "mg"
+    },
+    {
+      "drugCode": "AMLODIPINE",
+      "maxAmount": "10",
+      "maxDailyAmount": "10",
+      "unit": "mg"
+    },
+    {
+      "drugCode": "ASPIRIN",
+      "maxAmount": "1000",
+      "maxDailyAmount": "3000",
+      "unit": "mg"
+    },
+    {
+      "drugCode": "LEVOFLOXACIN",
+      "maxAmount": "750",
+      "maxDailyAmount": "750",
+      "unit": "mg"
+    },
+    {
+      "drugCode": "NORFLOXACIN",
+      "maxAmount": "400",
+      "maxDailyAmount": "800",
+      "unit": "mg"
+    },
+    {
+      "drugCode": "CIPROFLOXACIN",
+      "maxAmount": "750",
+      "maxDailyAmount": "1500",
+      "unit": "mg"
+    },
+    {
+      "drugCode": "LORATADINE",
+      "maxAmount": "10",
+      "maxDailyAmount": "10",
+      "unit": "mg"
+    },
+    {
+      "drugCode": "ENALAPRIL",
+      "maxAmount": "40",
+      "maxDailyAmount": "40",
+      "unit": "mg"
+    },
+    {
+      "drugCode": "CAPTOPRIL",
+      "maxAmount": "50",
+      "maxDailyAmount": "150",
+      "unit": "mg"
+    },
+    {
+      "drugCode": "LOSARTAN",
+      "maxAmount": "100",
+      "maxDailyAmount": "100",
+      "unit": "mg"
+    },
+    {
+      "drugCode": "METOPROLOL",
+      "maxAmount": "200",
+      "maxDailyAmount": "400",
+      "unit": "mg"
+    },
+    {
+      "drugCode": "AZITHROMYCIN",
+      "maxAmount": "1000",
+      "maxDailyAmount": "1500",
+      "unit": "mg"
+    },
+    {
+      "drugCode": "METRONIDAZOLE",
+      "maxAmount": "1000",
+      "maxDailyAmount": "2000",
+      "unit": "mg"
+    },
+    {
+      "drugCode": "OMEPRAZOLE",
+      "maxAmount": "40",
+      "maxDailyAmount": "80",
+      "unit": "mg"
+    },
+    {
+      "drugCode": "GLICLAZIDE",
+      "maxAmount": "160",
+      "maxDailyAmount": "320",
+      "unit": "mg"
+    },
+    {
+      "drugCode": "DOXYCYCLINE",
+      "maxAmount": "200",
+      "maxDailyAmount": "200",
+      "unit": "mg"
+    }
+  ],
+  "ageRules": [
+    {
+      "drugCode": "LEVOFLOXACIN",
+      "minAgeYears": 18
+    },
+    {
+      "drugCode": "NORFLOXACIN",
+      "minAgeYears": 18
+    },
+    {
+      "drugCode": "CIPROFLOXACIN",
+      "minAgeYears": 18
+    },
+    {
+      "drugCode": "DOXYCYCLINE",
+      "minAgeYears": 8
+    }
+  ],
+  "pregnancyRules": [
+    {
+      "drugCode": "LEVOFLOXACIN",
+      "pregnancyBlocked": true,
+      "lactationBlocked": true
+    },
+    {
+      "drugCode": "NORFLOXACIN",
+      "pregnancyBlocked": true,
+      "lactationBlocked": true
+    },
+    {
+      "drugCode": "CIPROFLOXACIN",
+      "pregnancyBlocked": true,
+      "lactationBlocked": true
+    },
+    {
+      "drugCode": "DOXYCYCLINE",
+      "pregnancyBlocked": true,
+      "lactationBlocked": true
+    },
+    {
+      "drugCode": "ENALAPRIL",
+      "pregnancyBlocked": true,
+      "lactationBlocked": true
+    },
+    {
+      "drugCode": "CAPTOPRIL",
+      "pregnancyBlocked": true,
+      "lactationBlocked": true
+    },
+    {
+      "drugCode": "LOSARTAN",
+      "pregnancyBlocked": true,
+      "lactationBlocked": true
+    },
+    {
+      "drugCode": "WARFARIN",
+      "pregnancyBlocked": true,
+      "lactationBlocked": false
+    }
+  ],
+  "hepaticRules": [],
+  "renalRules": [],
+  "routeRules": [],
+  "frequencyRules": [],
+  "durationRules": [],
+  "redFlagRules": [
+    {
+      "drugCode": "METOPROLOL",
+      "redFlagCode": "SEVERE_BRADYCARDIA"
+    },
+    {
+      "drugCode": "METOPROLOL",
+      "redFlagCode": "SHOCK"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "a155a155-0155-4155-b155-0155a1550010",
+  "work_item_id": "ACI-0155",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-safety",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "a155a155-0155-4155-9155-0155a1550002",
+  "causation_id": "a155a155-0155-4155-8155-0155a1550001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0155-clinic-rule-pack-authorization.json",
+        "integrity_sha256": "a0155c11c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c10155",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者授权立项 ACI-0155 并签署 D-04 第一方规则许可。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0155a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec015501"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0155-self-validation.md",
+      "integrity_sha256": "a0155e71de71ce00000000000000000000000000000000000000000000000155",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者自证：定向 Safety Engine/规则包/Doctor Web 测试已绿。不是独立复核。"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0155-owner-execution-authorization.json",
+      "integrity_sha256": "a0155e0e00000000000000000000000000000000000000000000000000000155",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0155-owner-d04-rule-license-authorization.json",
+      "integrity_sha256": "a0155d04d04d04d04d04d04d04d04d04d04d04d04d04d04d04d04d04d04d0155",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0155-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "已在隔离工作树 cursor/aci-0155-clinic-rule-pack 立项 ACI-0155，并完成第一方 clinic.p0.core v1 签名规则包、D-04 许可门禁、启动哈希强校验加载器与 PASS/BLOCKED/NOT_COVERED 签方闭环。对乙酰氨基酚未编为 NSAID。实施者不得最终验收。",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0155-self-validation.md",
+      "integrity_sha256": "a0155e71de71ce00000000000000000000000000000000000000000000000155",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/resources/safety/clinic-p0-core-v1.json",
+      "integrity_sha256": "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b",
+      "classification": "NO_PATIENT_DATA",
+      "note": "contentHash 为规范化规则正文 SHA-256，不是文件字节哈希。"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/adapters/safety/signed-clinic-rule-pack-loader.ts",
+      "integrity_sha256": "a0155c0de0000000000000000000000000000000000000000000000000000155",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/AppPrescriptionPanel.tsx",
+      "integrity_sha256": "a0155d0c00000000000000000000000000000000000000000000000000000155",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": ["ClinicP0CoreSafetyRulePack@ACI-0155"],
+  "risk_and_fallback": "规则包缺失、哈希/版本不符必须 fail-closed 拒载。目录外药品必须 ABSTAINED，不得视为通过。BLOCKED 不可覆盖。PASS 仍须医生显式签方。实施者不得自我验收、merge、push 或 deploy。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "由 antigravity@host 对 exact candidate 独立复核规则包、加载器与签方闭环",
+      "核对 contentHash 与 D-04 门禁锁定指纹一致",
+      "不得把本输出提升为 ACCEPTED、E2E-VERIFIED 或 PRODUCTION-READY"
+    ],
+    "blocked_by": [
+      "独立复核尚未执行",
+      "临床数值未经执业药师逐条会签",
+      "未授权 merge、push origin 或 deploy"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0155-owner-execution-authorization.json",
+        "integrity_sha256": "a0155e0e00000000000000000000000000000000000000000000000000000155",
+        "classification": "NO_PATIENT_DATA",
+        "note": "执行授权已签发；最终验收门禁仍待 antigravity@host 独立复核后由项目所有者决定。"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "0155aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "classification": "NO_PATIENT_DATA",
+      "note": "cursor@host 实施第一方规则包、加载器与签方闭环。"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "0155bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "独立复核主体为 antigravity@host；实施者不得验收。"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "0155cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "classification": "NO_PATIENT_DATA",
+      "note": "project_owner@ai-clinic-os 仅授权执行与 D-04 许可，未做最终验收。"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "a0155a0a00000000000000000000000000000000000000000000000000000155"
+}

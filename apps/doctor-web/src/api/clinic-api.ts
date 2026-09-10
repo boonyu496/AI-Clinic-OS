@@ -1312,6 +1312,10 @@ export interface PrescriptionUiCopy {
   signConfirmPrompt: string;
   blockedCannotSign: string;
   abstainAckRequired: string;
+  drugNotCoveredAckRequired?: string;
+  evaluationPass?: string;
+  evaluationBlocked?: string;
+  evaluationAbstained?: string;
   nurseCannotSign: string;
   adminCannotSign: string;
   aiCannotSign: string;
@@ -1461,6 +1465,20 @@ export async function postStockDeduction(
   return response.data;
 }
 
+export interface PrescriptionSafetyFinding {
+  checkKind: string;
+  outcome: "PASS" | "BLOCK" | "ABSTAIN";
+  code: string;
+  message: string;
+  drugCodes: string[];
+  lineIds: string[];
+}
+
+export interface PrescriptionSafetyEvaluationSummary {
+  overallOutcome: "PASS" | "BLOCKED" | "ABSTAINED";
+  findings: PrescriptionSafetyFinding[];
+}
+
 export interface PrescriptionDraft {
   id: string;
   encounterId: string;
@@ -1469,6 +1487,7 @@ export interface PrescriptionDraft {
   version: number;
   lines: PrescriptionLineInput[];
   signGate: { allowed: boolean; code: string; message: string };
+  boundSafety?: { overallOutcome: "PASS" | "BLOCKED" | "ABSTAINED" };
   uiCopy: PrescriptionUiCopy;
   updatedAt: string;
 }
@@ -1508,9 +1527,36 @@ export async function savePrescriptionDraft(
 export async function evaluatePrescriptionDraft(
   encounterId: string,
   idempotencyKey: string,
-): Promise<PrescriptionDraft> {
+  patientContext?: {
+    allergyEstablishment:
+      "NOT_ESTABLISHED" | "NO_KNOWN_ALLERGY" | "HAS_ALLERGIES";
+    allergies: Array<{
+      substanceCode: string;
+      clinicalStatus: "active" | "inactive";
+    }>;
+    ageYears?: number;
+    pregnancyLactation:
+      | "NOT_ESTABLISHED"
+      | "NOT_PREGNANT_OR_LACTATING"
+      | "PREGNANT"
+      | "LACTATING";
+    hepaticFunction: "NOT_ESTABLISHED" | "NORMAL" | "IMPAIRED";
+    renalFunction: "NOT_ESTABLISHED" | "NORMAL" | "IMPAIRED";
+    conditionEstablishment: "NOT_ESTABLISHED" | "ESTABLISHED";
+    conditionCodes: string[];
+    currentMedicationCodes: string[];
+    redFlagEstablishment: "NOT_ESTABLISHED" | "ESTABLISHED";
+    redFlagCodes: string[];
+  },
+): Promise<{
+  prescription: PrescriptionDraft;
+  evaluation?: PrescriptionSafetyEvaluationSummary;
+}> {
   const response = await apiRequest<{
-    data: { prescription: PrescriptionDraft };
+    data: {
+      prescription: PrescriptionDraft;
+      evaluation?: PrescriptionSafetyEvaluationSummary;
+    };
   }>(
     `/v1/encounters/${encodeURIComponent(encounterId)}/prescription-draft/evaluate`,
     {
@@ -1520,7 +1566,7 @@ export async function evaluatePrescriptionDraft(
         "Idempotency-Key": idempotencyKey,
       },
       body: JSON.stringify({
-        patientContext: {
+        patientContext: patientContext ?? {
           allergyEstablishment: "NOT_ESTABLISHED",
           allergies: [],
           pregnancyLactation: "NOT_ESTABLISHED",
@@ -1535,7 +1581,7 @@ export async function evaluatePrescriptionDraft(
       }),
     },
   );
-  return response.data.prescription;
+  return response.data;
 }
 
 export async function signPrescription(

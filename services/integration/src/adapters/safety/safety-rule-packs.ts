@@ -6,13 +6,41 @@ import {
   type SafetyRulePack,
 } from "../../domain/prescription-safety.js";
 
-function withContentHash(
+function sortValue(value: unknown): unknown {
+  if (Array.isArray(value)) {
+    return value.map(sortValue);
+  }
+  if (value && typeof value === "object") {
+    return Object.fromEntries(
+      Object.entries(value as Record<string, unknown>)
+        .sort(([left], [right]) => left.localeCompare(right))
+        .map(([key, nested]) => [key, sortValue(nested)]),
+    );
+  }
+  return value;
+}
+
+export function canonicalRulePackPayload(
+  pack: Omit<SafetyRulePack, "contentHash">,
+): string {
+  return JSON.stringify(sortValue(pack));
+}
+
+export function hashRulePackPayload(
+  pack: Omit<SafetyRulePack, "contentHash">,
+): string {
+  return createHash("sha256")
+    .update(canonicalRulePackPayload(pack))
+    .digest("hex");
+}
+
+export function withContentHash(
   pack: Omit<SafetyRulePack, "contentHash">,
 ): SafetyRulePack {
-  const contentHash = createHash("sha256")
-    .update(JSON.stringify(pack))
-    .digest("hex");
-  return safetyRulePackSchema.parse({ ...pack, contentHash });
+  return safetyRulePackSchema.parse({
+    ...pack,
+    contentHash: hashRulePackPayload(pack),
+  });
 }
 
 function coverage(state: RuleCoverageState): SafetyRulePack["coverage"] {
@@ -27,6 +55,7 @@ export function createEmptyClinicRulePack(): SafetyRulePack {
     rulePackVersion: "0",
     license: "FIRST_PARTY_CLINIC_AUTHORED",
     coverage: coverage("NOT_COVERED"),
+    coreDrugCodes: [],
     allergyRules: [],
     contraindicationRules: [],
     interactionRules: [],
@@ -49,6 +78,16 @@ export function createSyntheticTestRulePack(): SafetyRulePack {
     rulePackVersion: "1",
     license: "SYNTHETIC_TEST_ONLY",
     coverage: coverage("COVERED"),
+    coreDrugCodes: [
+      "SYN.AMOX",
+      "SYN.METF",
+      "SYN.WARF",
+      "SYN.ASPIRIN",
+      "SYN.IBU",
+      "SYN.TETR",
+      "SYN.DIGOX",
+      "SYN.ACEI",
+    ],
     allergyRules: [{ drugCode: "SYN.AMOX", allergenCode: "SYN.PENICILLIN" }],
     contraindicationRules: [
       { drugCode: "SYN.METF", conditionCode: "SYN.LACTIC_ACIDOSIS_RISK" },

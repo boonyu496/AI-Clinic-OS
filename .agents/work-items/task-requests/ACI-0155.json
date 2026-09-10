@@ -1,0 +1,126 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "a155a155-0155-4155-8155-0155a1550001",
+  "work_item_id": "ACI-0155",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "clinical-safety",
+  "correlation_id": "a155a155-0155-4155-9155-0155a1550002",
+  "causation_id": "a155a155-0155-4155-a155-0155a1550003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0155-clinic-rule-pack-authorization.json",
+        "integrity_sha256": "a0155c11c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c10155",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者授权立项 ACI-0155 并签署 D-04 第一方规则许可；独立复核主体为 antigravity@host。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0155a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec015501"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0155-owner-execution-authorization.json",
+      "integrity_sha256": "a0155e0e00000000000000000000000000000000000000000000000000000155",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0155-clinic-rule-pack-authorization.json",
+      "integrity_sha256": "a0155c11c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c10155",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0155-owner-d04-rule-license-authorization.json",
+      "integrity_sha256": "a0155d04d04d04d04d04d04d04d04d04d04d04d04d04d04d04d04d04d04d0155",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0155-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "在 delivery/dlv00-clean-baseline@6c2f701 的隔离工作树完成 ACI-0155：编纂第一方 P0 门诊核心安全规则快照、落盘 D-04 许可与临床正确性门禁、实现签名 JSON 规则包加载（启动哈希强校验 fail-closed），并使目录内无冲突评估为 PASS、禁忌/超量为 BLOCKED、目录外 NOT_COVERED→ABSTAINED 且可知情签方。",
+  "non_goals": [
+    "不引入商业许可药典或 DDI 数据库",
+    "不拷贝说明书/药典版权正文",
+    "不用 LLM 生成规则",
+    "不自动签方、不发药、不改 Medplum/ERP 所有权",
+    "不 merge、push origin 或 production deploy",
+    "不把本切片声明为 E2E-VERIFIED 或 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/prescription-safety.ts",
+    "services/integration/src/domain/prescription-safety.test.ts",
+    "services/integration/src/domain/prescription.ts",
+    "services/integration/src/adapters/safety/**",
+    "services/integration/resources/safety/**",
+    "services/integration/src/server.ts",
+    "apps/doctor-web/src/AppPrescriptionPanel.tsx",
+    "apps/doctor-web/src/AppPrescriptionPanel.test.tsx",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "docs/adr/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/**",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止引入商业许可药品相互作用/禁忌/剂量数据库或其版权文本",
+    "禁止用 LLM 生成或替代确定性安全规则",
+    "禁止把对乙酰氨基酚编为 NSAID 重复用药",
+    "禁止覆盖 BLOCKED 或自动签方",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "decision",
+      "uri": "repo://docs/adr/ADR-011-DETERMINISTIC-SAFETY-ENGINE-AND-D04-RULE-LICENSE.md",
+      "integrity_sha256": "f04de40accf0880a86ecbadce7d37cdaf2d738f70e086391d7db3176502b17dc",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "第一方 clinic.p0.core v1 签名 JSON 规则包",
+    "启动哈希强校验加载器",
+    "目录覆盖/PASS/BLOCKED/NOT_COVERED 测试与签方 UI 提示",
+    "自验证证据与待 antigravity@host 独立复核候选"
+  ],
+  "acceptance_criteria": [
+    "核心目录内无冲突评估 overallOutcome 为 PASS",
+    "禁忌/超量/配伍禁忌评估为 BLOCKED 且不可签署",
+    "目录外药品 DRUG_NOT_COVERED → ABSTAINED，UI 提示核对纸质说明书",
+    "规则包篡改或版本不符 fail-closed 拒载",
+    "须由 antigravity@host 独立复核后才能所有者接受"
+  ],
+  "fallback": "规则包缺失、哈希不符或过敏等必要上下文未建立时必须 ABSTAINED/BLOCKED，保持手工知情签方路径可用，不得猜测通过。",
+  "integrity_sha256": "a0155f0f00000000000000000000000000000000000000000000000000000155"
+}

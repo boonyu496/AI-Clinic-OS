@@ -27,12 +27,13 @@
 17. `ACI-0111` 登录/患者搜索页键盘与对比度验收已通过 VR-011101 独立复核（antigravity@host），经所有者最终人工验收并授权本地 ff-only 合入 delivery/dlv00-clean-baseline。未授权 push origin、未 deploy。
 18. `ACI-0109` 四类内部工作台受保护空骨架与服务器端授权负向场景已通过 VR-010901 独立复核、所有者最终人工验收并授权本地合入。未 push origin、未 deploy。
 19. `ACI-0154` 浏览器员工登录与医生工作台挂载自动化 E2E 已通过 VR-015401 独立复核，项目所有者批准最终验收并授权合入 delivery/dlv00-clean-baseline。未 push origin、未 deploy。
+20. `ACI-0155` 第一方 P0 核心安全规则包已立项并在隔离分支实施，待 `antigravity@host` 独立复核。未 merge、未 push origin、未 deploy。
 
 ## 推荐顺序
 
 | 顺序 | Task / Gate                                | 当前状态                     | 进入下一步的条件                                                                     |
 | ---: | ------------------------------------------ | ---------------------------- | ------------------------------------------------------------------------------------ |
-|    1 | `ACI-0154` 浏览器员工登录 + 工作台挂载 E2E | `ACCEPTED`                   | VR-015401 PASS 后经项目所有者最终人工验收并授权合入。未 push origin、未 deploy       |
+|    1 | `ACI-0155` 第一方 P0 核心安全规则包 + D-04 | `AWAITING_VALIDATION`        | 待 `antigravity@host` 独立复核；实施者不得自我验收。未 merge/push/deploy             |
 |    1 | `ACI-0109` 四类内部工作台空骨架 + 授权负向 | `ACCEPTED`                   | 已通过 VR-010901 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |
 |    1 | `ACI-0111` 登录/患者搜索页 A11Y            | `ACCEPTED`                   | 已通过 VR-011101 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |
 |    1 | `ACI-0110` 三档字体 + DisplayPreferences   | `ACCEPTED`                   | 已本地合入 `07d11b2`。未 push origin                                                 |

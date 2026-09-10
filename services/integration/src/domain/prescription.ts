@@ -55,6 +55,12 @@ export const prescriptionUiCopy = {
   blockedCannotSign: "安全检查已阻断，不能签署。当前不允许覆盖阻断结果。",
   abstainAckRequired:
     "安全检查未完成或规则不足。签署不代表安全通过。若仍要签署，必须选择「已知晓检查未完成」并填写说明。",
+  drugNotCoveredAckRequired:
+    "该药品暂未纳入基层核心安全规则库，请核对纸质说明书。签署不代表安全通过。若仍要签署，必须填写人工知情理由。",
+  evaluationPass:
+    "核心安全规则已覆盖且未发现禁忌或超量。仍须医生本人显式签署，检查结果不能替代医师判断。",
+  evaluationBlocked: "安全检查已阻断，不能签署。",
+  evaluationAbstained: "安全检查未完成或规则不足。签署不代表安全通过。",
   nurseCannotSign: "护士不能签署处方。",
   adminCannotSign: "诊所管理员不能签署处方。",
   aiCannotSign: "AI 不能签署处方。",

@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0155",
+  "title": "ACI-0155 第一方 P0 核心安全规则包与签方闭环",
+  "construction_phase": "SAFETY",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-safety",
+  "objective": "在隔离干净基线 6c2f701 上实现第一方 P0 门诊核心安全规则快照、D-04 许可门禁、签名 JSON 加载与 PASS/BLOCKED/NOT_COVERED 签方闭环。",
+  "non_goals": [
+    "不引入商业许可药典或 LLM 规则",
+    "不拷贝说明书版权正文",
+    "不自动签方、不发药",
+    "不直接推送交付分支、不部署生产"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/prescription-safety*",
+    "services/integration/src/domain/prescription.ts",
+    "services/integration/src/adapters/safety/**",
+    "services/integration/resources/safety/**",
+    "services/integration/src/server.ts",
+    "apps/doctor-web/src/**",
+    "docs/adr/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/**",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止引入商业许可 DDI/禁忌/剂量数据库或其版权文本",
+    "禁止用 LLM 生成或替代确定性安全规则",
+    "禁止把对乙酰氨基酚编为 NSAID",
+    "禁止覆盖 BLOCKED 或自动签方",
+    "禁止实施者对自己的高风险候选做最终验收"
+  ],
+  "acceptance_criteria": [
+    "核心目录内无冲突评估为 PASS，医生显式签方无需弃答确认",
+    "禁忌/超量/配伍禁忌为 BLOCKED 且不可覆盖",
+    "目录外药品 NOT_COVERED → ABSTAINED，UI 提示核对纸质说明书",
+    "启动时哈希/版本不符 fail-closed 拒载",
+    "由 antigravity@host 独立复核；实施者不得最终验收"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0155-clinic-rule-pack-authorization.json",
+    "integrity_sha256": "a0155c11c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c10155"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0155.json",
+    "integrity_sha256": "a0155f0f00000000000000000000000000000000000000000000000000000155"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0155-owner-execution-authorization.json",
+    "integrity_sha256": "a0155e0e00000000000000000000000000000000000000000000000000000155"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0155.json",
+    "integrity_sha256": "a0155a0a00000000000000000000000000000000000000000000000000000155"
+  },
+  "dependencies": ["ACI-0122", "ACI-0123"],
+  "notes": "实施候选。规则包 clinic.p0.core v1 contentHash fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b。不是 PRODUCTION-READY。未经授权不得 merge/push/deploy。",
+  "integrity_sha256": "a015501c0de00000000000000000000000000000000000000000000000000155"
+}

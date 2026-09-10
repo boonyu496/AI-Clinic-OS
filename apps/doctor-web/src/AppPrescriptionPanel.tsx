@@ -17,6 +17,7 @@ import {
   type DispenseVerification,
   type PrescriptionDraft,
   type PrescriptionLineInput,
+  type PrescriptionSafetyEvaluationSummary,
   type PrescriptionUiCopy,
   type StockPosting,
 } from "./api/clinic-api";
@@ -35,6 +36,12 @@ const fallbackCopy: PrescriptionUiCopy = {
   blockedCannotSign: "安全检查已阻断，不能签署。当前不允许覆盖阻断结果。",
   abstainAckRequired:
     "安全检查未完成或规则不足。签署不代表安全通过。若仍要签署，必须选择「已知晓检查未完成」并填写说明。",
+  drugNotCoveredAckRequired:
+    "该药品暂未纳入基层核心安全规则库，请核对纸质说明书。签署不代表安全通过。若仍要签署，必须填写人工知情理由。",
+  evaluationPass:
+    "核心安全规则已覆盖且未发现禁忌或超量。仍须医生本人显式签署，检查结果不能替代医师判断。",
+  evaluationBlocked: "安全检查已阻断，不能签署。",
+  evaluationAbstained: "安全检查未完成或规则不足。签署不代表安全通过。",
   nurseCannotSign: "护士不能签署处方。",
   adminCannotSign: "诊所管理员不能签署处方。",
   aiCannotSign: "AI 不能签署处方。",
@@ -102,6 +109,20 @@ export function PrescriptionPanel({ encounterId }: { encounterId: string }) {
   const [leafletSummary, setLeafletSummary] = useState<string>();
   const [error, setError] = useState<string>();
   const [working, setWorking] = useState(false);
+  const [evaluation, setEvaluation] =
+    useState<PrescriptionSafetyEvaluationSummary>();
+  const [allergyEstablishment, setAllergyEstablishment] = useState<
+    "NOT_ESTABLISHED" | "NO_KNOWN_ALLERGY" | "HAS_ALLERGIES"
+  >("NOT_ESTABLISHED");
+  const [allergyCodes, setAllergyCodes] = useState("");
+  const [ageYears, setAgeYears] = useState("");
+  const [pregnancyLactation, setPregnancyLactation] = useState<
+    "NOT_ESTABLISHED" | "NOT_PREGNANT_OR_LACTATING" | "PREGNANT" | "LACTATING"
+  >("NOT_ESTABLISHED");
+  const [redFlagEstablishment, setRedFlagEstablishment] = useState<
+    "NOT_ESTABLISHED" | "ESTABLISHED"
+  >("NOT_ESTABLISHED");
+  const [redFlagCodes, setRedFlagCodes] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -227,6 +248,123 @@ export function PrescriptionPanel({ encounterId }: { encounterId: string }) {
           }
         />
       </label>
+      <fieldset>
+        <legend>安全检查上下文</legend>
+        <p>
+          要通过核心规则检查，须由医生确认过敏状态；不得把未建立当作无过敏。
+        </p>
+        <label>
+          过敏状态
+          <select
+            value={allergyEstablishment}
+            disabled={signed || working}
+            onChange={(event) =>
+              setAllergyEstablishment(
+                event.target.value as typeof allergyEstablishment,
+              )
+            }
+          >
+            <option value="NOT_ESTABLISHED">未建立</option>
+            <option value="NO_KNOWN_ALLERGY">无已知过敏</option>
+            <option value="HAS_ALLERGIES">有过敏</option>
+          </select>
+        </label>
+        <label>
+          过敏编码（逗号分隔）
+          <input
+            value={allergyCodes}
+            disabled={
+              signed || working || allergyEstablishment !== "HAS_ALLERGIES"
+            }
+            onChange={(event) => setAllergyCodes(event.target.value)}
+          />
+        </label>
+        <label>
+          年龄（岁）
+          <input
+            value={ageYears}
+            disabled={signed || working}
+            inputMode="numeric"
+            onChange={(event) => setAgeYears(event.target.value)}
+          />
+        </label>
+        <label>
+          妊娠/哺乳
+          <select
+            value={pregnancyLactation}
+            disabled={signed || working}
+            onChange={(event) =>
+              setPregnancyLactation(
+                event.target.value as typeof pregnancyLactation,
+              )
+            }
+          >
+            <option value="NOT_ESTABLISHED">未建立</option>
+            <option value="NOT_PREGNANT_OR_LACTATING">非妊娠非哺乳</option>
+            <option value="PREGNANT">妊娠</option>
+            <option value="LACTATING">哺乳</option>
+          </select>
+        </label>
+        <label>
+          红旗状态
+          <select
+            value={redFlagEstablishment}
+            disabled={signed || working}
+            onChange={(event) =>
+              setRedFlagEstablishment(
+                event.target.value as typeof redFlagEstablishment,
+              )
+            }
+          >
+            <option value="NOT_ESTABLISHED">未建立</option>
+            <option value="ESTABLISHED">已建立</option>
+          </select>
+        </label>
+        <label>
+          红旗编码（逗号分隔，如 SEVERE_BRADYCARDIA、SHOCK）
+          <input
+            value={redFlagCodes}
+            disabled={
+              signed || working || redFlagEstablishment !== "ESTABLISHED"
+            }
+            onChange={(event) => setRedFlagCodes(event.target.value)}
+          />
+        </label>
+      </fieldset>
+      {evaluation ? (
+        <div
+          role={
+            evaluation.findings.some((item) => item.code === "DRUG_NOT_COVERED")
+              ? "alertdialog"
+              : "status"
+          }
+        >
+          <p>
+            {evaluation.overallOutcome === "PASS"
+              ? (ui.evaluationPass ?? fallbackCopy.evaluationPass)
+              : evaluation.overallOutcome === "BLOCKED"
+                ? (ui.evaluationBlocked ?? fallbackCopy.evaluationBlocked)
+                : evaluation.findings.some(
+                      (item) => item.code === "DRUG_NOT_COVERED",
+                    )
+                  ? (ui.drugNotCoveredAckRequired ??
+                    fallbackCopy.drugNotCoveredAckRequired)
+                  : (ui.evaluationAbstained ??
+                    fallbackCopy.evaluationAbstained)}
+          </p>
+          <ul>
+            {evaluation.findings
+              .filter((item) => item.outcome !== "PASS")
+              .map((item) => (
+                <li
+                  key={`${item.checkKind}:${item.code}:${item.lineIds.join(",")}`}
+                >
+                  {item.message}
+                </li>
+              ))}
+          </ul>
+        </div>
+      ) : null}
       {draft?.signGate && !draft.signGate.allowed ? (
         <p role="status">{draft.signGate.message}</p>
       ) : (
@@ -265,8 +403,40 @@ export function PrescriptionPanel({ encounterId }: { encounterId: string }) {
               const evaluated = await evaluatePrescriptionDraft(
                 encounterId,
                 requestKey("rx-eval"),
+                {
+                  allergyEstablishment,
+                  allergies:
+                    allergyEstablishment === "HAS_ALLERGIES"
+                      ? allergyCodes
+                          .split(",")
+                          .map((code) => code.trim())
+                          .filter(Boolean)
+                          .map((substanceCode) => ({
+                            substanceCode,
+                            clinicalStatus: "active" as const,
+                          }))
+                      : [],
+                  ...(ageYears.trim()
+                    ? { ageYears: Number(ageYears.trim()) }
+                    : {}),
+                  pregnancyLactation,
+                  hepaticFunction: "NOT_ESTABLISHED",
+                  renalFunction: "NOT_ESTABLISHED",
+                  conditionEstablishment: "NOT_ESTABLISHED",
+                  conditionCodes: [],
+                  currentMedicationCodes: [],
+                  redFlagEstablishment,
+                  redFlagCodes:
+                    redFlagEstablishment === "ESTABLISHED"
+                      ? redFlagCodes
+                          .split(",")
+                          .map((code) => code.trim())
+                          .filter(Boolean)
+                      : [],
+                },
               );
-              setDraft(evaluated);
+              setDraft(evaluated.prescription);
+              setEvaluation(evaluated.evaluation);
             })
           }
         >

@@ -1093,3 +1093,22 @@
 - 下一步明确动作：由 `antigravity@host` 针对候选 `8b809313d5fc4d7457133bc39a245843b2dff7dc` 独立复核。未经所有者授权禁止 merge、push、deploy。
 - 建议技能：`karpathy-guidelines`、`code-reviewer`。
 
+---
+
+## 2026-09-10 13:42:00 +08:00｜cursor@host｜ACI-0155 第一方 P0 核心安全规则包候选待独立复核
+
+- 执行 AI 身份：`cursor@host`（实施者；独立复核主体为 `antigravity@host`；审批人为 `project_owner@ai-clinic-os`。三主体分离）。未 merge、未 push origin、未 deploy。未 git commit。
+- 状态：`AWAITING_VALIDATION / TESTED`；隔离工作树 `C:/Temp/aci0155-clinic-rule-pack` / `cursor/aci-0155-clinic-rule-pack`，基线 `6c2f70199d609bd7ed84b3661d127bc93fb83f91`。不是 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 任务目标：按项目所有者指令立项 ACI-0155：编纂第一方门诊核心安全规则快照、落盘 D-04 许可与临床正确性门禁、实现签名 JSON 规则包加载与 PASS/BLOCKED/NOT_COVERED 签方闭环。
+- 完成结果：
+  - `clinic.p0.core` v1 签名规则包（26 个 INN），`contentHash=fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b`；
+  - 启动哈希/版本/许可强校验，篡改 fail-closed 拒载；生产默认加载签名包；
+  - 目录内无冲突 `PASS`（仍须医生显式签方）；禁忌/超量/配伍 `BLOCKED` 不可覆盖；目录外 `DRUG_NOT_COVERED` → `ABSTAINED`，UI 提示核对纸质说明书后知情签署；
+  - 对乙酰氨基酚未编为 NSAID。
+- 变更文件：隔离工作树 `services/integration/src/domain/prescription-safety.ts`、`adapters/safety/**`、`resources/safety/clinic-p0-core-v1.json`、`apps/doctor-web/src/**`、ADR-028 与 ACI-0155 治理文件。共享脏树未改业务代码。
+- 实际执行的检查及结果：Integration 683 passed / 19 skipped；Doctor Web 43 passed；typecheck PASS；本工单 ESLint PASS；治理三检 PASS（tasks=33）；敏感日志扫描 PASS；定向 Prettier PASS；`git diff --check` PASS。NOT RUN：浏览器 E2E；真实 PostgreSQL；真实药典对照；全量 verify。
+- 数据归属/权限/审计/临床安全影响：第一方结构化硬性约束，不是说明书版权正文或商业 DDI；Medplum/ERP 所有权不变；评估不是签方；BLOCKED 不可覆盖；过敏未建立不得视为 NKA。
+- 阻塞或剩余风险：独立复核未执行；临床数值未经执业药师逐条会签；未授权 merge/push/deploy。
+- 下一步明确动作：由 `antigravity@host` 对隔离分支 `cursor/aci-0155-clinic-rule-pack` 未提交工作树独立复核。未经所有者授权禁止 merge、push、deploy。
+- 建议技能：`karpathy-guidelines`、`code-reviewer`。
+
