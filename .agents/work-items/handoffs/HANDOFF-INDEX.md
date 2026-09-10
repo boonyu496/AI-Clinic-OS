@@ -1,4 +1,5 @@
 | ACI-0153 | ACCEPTED | VR-015301（CI format:check）PASS 后经项目所有者最终人工验收、授权本地合入，并授权普通非强制 push origin/delivery/dlv00-clean-baseline。未 deploy。 |
+| ACI-0151 | VALIDATED_CANDIDATE | VR-015101 PASS（cursor@host）后等待所有者接受/合入；fast-uri 3.1.5/4.1.2 升至 3.1.7/4.1.4；高危审计与 Integration 回归独立复跑通过；未 merge/push/deploy。 |
 | ACI-0150 | AWAITING_VALIDATION | 治理事实修复：在干净隔离 worktree 吸收既有 ACI-0143 所有者验收/合入/push 记录，并对齐队列与路线图权威基线 `76c63ce`。未 merge/push/deploy。 |
 | ACI-0149 | ACCEPTED | VR-014901 PASS 后经项目所有者最终人工验收并授权合入；本机合成 ERPNext 日结只读聚合 live；已本地 ff-only 合入 delivery/dlv00-clean-baseline。未 push/deploy。 |
 | ACI-0148 | ACCEPTED | VR-014801 PASS 后经项目所有者最终人工验收并授权合入；本机合成 ERPNext 门诊退款与发票作废 live；已本地 ff-only 合入 delivery/dlv00-clean-baseline。未 push/deploy。 |

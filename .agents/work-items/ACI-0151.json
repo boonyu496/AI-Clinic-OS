@@ -1,0 +1,67 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0151",
+  "title": "ACI-0151 fast-uri 生产依赖漏洞最小补丁",
+  "construction_phase": "INTEGRATION",
+  "status": "VALIDATED_CANDIDATE",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration-platform",
+  "objective": "在 delivery/dlv00-clean-baseline@8ad2f95 的干净隔离候选中，只更新 pnpm-lock.yaml，把 Fastify/Ajv 生产依赖链中的 fast-uri 解析提升到已修复补丁版，并通过审计与 Integration 回归后交由非实施者独立复核。",
+  "non_goals": [
+    "不升级 Fastify、Ajv 或其他无关依赖",
+    "不修改业务代码、API、迁移、权限、审计或临床安全契约",
+    "不处理 Fastify 的两个独立中危公告",
+    "不 merge、push、deploy 或声称生产就绪"
+  ],
+  "allowed_paths": [
+    "pnpm-lock.yaml",
+    ".agents/work-items/ACI-0151.json",
+    ".agents/work-items/task-requests/ACI-0151.json",
+    ".agents/work-items/approvals/ACI-0151-owner-execution-authorization.json",
+    ".agents/work-items/agent-outputs/ACI-0151.json",
+    ".agents/work-items/evidence/ACI-0151-self-validation.md",
+    ".agents/work-items/handoffs/ACI-0151.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md"
+  ],
+  "forbidden_actions": [
+    "禁止降低 audit-level、跳过审计或删除测试来获得绿色结果",
+    "禁止使用无必要的全局 pnpm override 或父依赖升级",
+    "禁止把 Fastify 残留中危误报为 fast-uri 未修复或一并夹带",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "fast-uri 3.x 解析不低于 3.1.6，4.x 解析不低于 4.1.3",
+    "pnpm audit --prod --audit-level=high 退出码为 0，且不再报告 fast-uri",
+    "锁文件实现 diff 不包含 Fastify、Ajv 或其他无关包版本升级",
+    "Integration 测试、类型检查和构建通过",
+    "非 codex@host 主体针对最终 exact candidate 出具独立 ValidationReport"
+  ],
+  "safe_default": "STOP_NO_MERGE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0151.json",
+    "integrity_sha256": "1a392b0c67b50cba398a902ce295b0466c1419c25b709ceba99dda0b86556d10"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0151-owner-execution-authorization.json",
+    "integrity_sha256": "b4627b653f8074384e06783b85c974982b27be2642e5b3c0623a858da1d91e90"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0151.json",
+    "integrity_sha256": "d818f5b3a0c45483ba7c5795bd92f02d4ebb0984b7bd75823879e42de15f2e4c"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0151-independent-review.json",
+    "integrity_sha256": "412d2265a37c6f6489e4904ba692f4c2b0bb0f3e163c16afaaf11f0e7e9ca01b"
+  },
+  "dependencies": ["ACI-0150"],
+  "notes": "VALIDATED_CANDIDATE。VR-015101 PASS（cursor@host）。exact candidate efaefaf / feat 0132ed4 仅更新 pnpm-lock.yaml：fast-uri 3.1.5→3.1.7、4.1.2→4.1.4。高危审计与 Integration 回归独立复跑通过。Fastify 2 个独立中危另列。未 merge、push 或 deploy。等待项目所有者接受与本地合入授权。",
+  "integrity_sha256": "a0151e01c0de0000000000000000000000000000000000000000000000000004"
+}

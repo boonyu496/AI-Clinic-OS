@@ -1,0 +1,117 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-015101",
+  "work_item_id": "ACI-0151",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "codex/aci-0151-fast-uri-security@efaefaf4f03ade6806840947722b7c7e95602a1d feat 0132ed4b4041bb0e32cb503c8de86f64add62f40 parent 8ad2f95fd41a309072615bc3e500fb26590fb6d7",
+  "commands": [
+    "git rev-parse HEAD == efaefaf4f03ade6806840947722b7c7e95602a1d",
+    "git merge-base --is-ancestor 8ad2f95fd41a309072615bc3e500fb26590fb6d7 HEAD",
+    "git diff --name-status 8ad2f95..HEAD",
+    "git diff 8ad2f95..0132ed4 -- pnpm-lock.yaml",
+    "corepack pnpm why fast-uri -r",
+    "corepack pnpm audit:dependencies",
+    "corepack pnpm audit --prod --json",
+    "corepack pnpm --filter @ai-clinic/integration test",
+    "corepack pnpm --filter @ai-clinic/integration typecheck",
+    "corepack pnpm --filter @ai-clinic/integration build",
+    "corepack pnpm --filter @ai-clinic/doctor-web test",
+    "corepack pnpm lint",
+    "corepack pnpm typecheck",
+    "corepack pnpm validate:agent-governance",
+    "corepack pnpm validate:work-items",
+    "corepack pnpm validate:handoffs",
+    "corepack pnpm exec prettier --check ACI-0151 files",
+    "git diff --check"
+  ],
+  "results": [
+    {
+      "command": "git ancestry and path scope: 8ad2f95 ancestor of efaefaf; implementation diff is pnpm-lock.yaml only (9+/9-); remaining files are ACI-0151 governance evidence",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://pnpm-lock.yaml",
+        "integrity_sha256": "a7a54a5fdc75310bb5959a615e10b954856200e15de44fb71fec143051db8a36"
+      }
+    },
+    {
+      "command": "corepack pnpm why fast-uri -r: only fast-uri@3.1.7 and fast-uri@4.1.4; parents remain ajv@8.20.0 / @fastify/ajv-compiler@4.0.6 / fast-json-stringify@7.0.1 / fastify@5.11.3",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0151-self-validation.md",
+        "integrity_sha256": "6dbf776d9241885f2e9107a8546440cdcbcb3e0a98f2488bfbede0d403e0ce1d"
+      }
+    },
+    {
+      "command": "corepack pnpm audit --prod --audit-level=high: exit 0; no fast-uri findings; remaining 2 moderate are fastify@5.11.3 GHSA-w2qp-rph6-63g4 and GHSA-3m5p-2c4r-xxw2",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0151.json",
+        "integrity_sha256": "d818f5b3a0c45483ba7c5795bd92f02d4ebb0984b7bd75823879e42de15f2e4c"
+      }
+    },
+    {
+      "command": "Integration 91 files / 635 tests PASS (9 files / 19 skipped); Integration typecheck/build PASS; Doctor Web 5 files / 35 tests PASS; lint PASS; typecheck PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0151-self-validation.md",
+        "integrity_sha256": "6dbf776d9241885f2e9107a8546440cdcbcb3e0a98f2488bfbede0d403e0ce1d"
+      }
+    },
+    {
+      "command": "Governance gates: check-governance PASS; check-work-items PASS; check-handoffs PASS (tasks=26); prettier --check ACI-0151 files PASS; git diff --check PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0151.json",
+        "integrity_sha256": "1a392b0c67b50cba398a902ce295b0466c1419c25b709ceba99dda0b86556d10"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体 codex@host；独立复核主体 cursor@host；最终审批主体 project_owner@ai-clinic-os。实施者未做自我最终验收。",
+    "复核对象为 exact candidate efaefaf4f03ade6806840947722b7c7e95602a1d，实现提交 0132ed4b4041bb0e32cb503c8de86f64add62f40，父提交 delivery/dlv00-clean-baseline@8ad2f95fd41a309072615bc3e500fb26590fb6d7。",
+    "锁文件实现 diff 仅 fast-uri 3.1.5→3.1.7 与 4.1.2→4.1.4；fastify 仍为 5.11.3；无 override、无 Ajv/Fastify 升级、无业务代码/迁移/运行时改动。",
+    "3.1.7/4.1.4 覆盖 GHSA-5jgf-p345-68v8、GHSA-jqff-g426-hqxp 以及后续 GHSA-58mr-gqgx-xq4g / CVE-2026-84394（3.1.6/4.1.3 仍受影响）。",
+    "高危阈值生产审计不再报告 fast-uri；残留 2 个中危均属 fastify@5.11.3，不在本工单范围。",
+    "独立重跑 Integration 回归、Doctor Web 测试、lint、typecheck 与治理三检均通过。"
+  ],
+  "unverified_items": [
+    "全量 corepack pnpm verify 仍被基线既有 format:check 债务阻断；失败列表不含 ACI-0151 文件，不得声称全量 verify 通过。",
+    "fastify@5.11.3 的 GHSA-w2qp-rph6-63g4 与 GHSA-3m5p-2c4r-xxw2 仍为 moderate，须另开 Fastify >=5.12.1 升级任务。",
+    "task-requests/ACI-0151.json 对起始 pnpm-lock.yaml 使用占位哈希，未按 --strict-refs 校验历史锁文件字节。",
+    "实时远端 git ls-remote 未在本轮核实；未经授权严禁 push origin。",
+    "真实生产平台未连接；本结果不是 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://pnpm-lock.yaml",
+      "integrity_sha256": "a7a54a5fdc75310bb5959a615e10b954856200e15de44fb71fec143051db8a36"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0151-self-validation.md",
+      "integrity_sha256": "6dbf776d9241885f2e9107a8546440cdcbcb3e0a98f2488bfbede0d403e0ce1d"
+    },
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0151.json",
+      "integrity_sha256": "d818f5b3a0c45483ba7c5795bd92f02d4ebb0984b7bd75823879e42de15f2e4c"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0151.json",
+      "integrity_sha256": "1a392b0c67b50cba398a902ce295b0466c1419c25b709ceba99dda0b86556d10"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0151-owner-execution-authorization.json",
+      "integrity_sha256": "b4627b653f8074384e06783b85c974982b27be2642e5b3c0623a858da1d91e90"
+    }
+  ],
+  "integrity_sha256": "a0151e01c0de0000000000000000000000000000000000000000000000000101"
+}
