@@ -54,7 +54,7 @@
     ]
   },
   "claim_status": "IMPLEMENTED_CANDIDATE",
-  "summary": "已装配 HTTP DurableErpBillingProvider、Postgres 过账仓储/收费审计，以及精确 tenant/clinic 的诊所→ERP 映射。无映射或无数据库时保持失败关闭。未 push origin。不是 PRODUCTION-READY。",
+  "summary": "已装配 HTTP DurableErpBillingProvider、Postgres 过账仓储/收费审计，以及精确 tenant/clinic 的诊所→ERP 映射。候选 SHA 6f3871f5d018dc6c9ccf91665009c469461cb8c4。无映射或无数据库时保持失败关闭。未 push origin。不是 PRODUCTION-READY。",
   "artifacts": [
     {
       "kind": "test",

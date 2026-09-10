@@ -3,6 +3,7 @@
 - 工单：装配 HTTP BillingProvider、durable StockPostingRepository、诊所→ERP 映射
 - 实施者：`cursor@host`
 - 隔离分支：`cursor/aci-0165-billing-stock-runtime`
+- 实施提交：`6f3871f5d018dc6c9ccf91665009c469461cb8c4`
 - 基线：`delivery/dlv00-clean-baseline@cce050574b5484cfb960490a20849e8957f49285`
 - 时间：2026-09-10 +08:00
 

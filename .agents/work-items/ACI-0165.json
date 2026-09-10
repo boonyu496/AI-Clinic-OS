@@ -61,6 +61,6 @@
     "integrity_sha256": "0165aa0a00000000000000000000000000000000000000000000000000000165"
   },
   "dependencies": ["ACI-0164", "ACI-0146", "ACI-0147", "ACI-0148", "ACI-0149"],
-  "notes": "实施者自证 TESTED。候选待 antigravity@host 独立复核。未 push origin。不是 PRODUCTION-READY。",
+  "notes": "实施者自证 TESTED。候选 SHA 6f3871f5d018dc6c9ccf91665009c469461cb8c4 待 antigravity@host 独立复核。未 push origin。不是 PRODUCTION-READY。",
   "integrity_sha256": "0165aa0100000000000000000000000000000000000000000000000000000165"
 }

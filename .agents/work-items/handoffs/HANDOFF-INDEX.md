@@ -1,4 +1,4 @@
-| ACI-0165 | AWAITING_VALIDATION | cursor@host 实施者自证 TESTED；HTTP BillingProvider + durable 过账仓储 + 诊所→ERP 映射隔离候选待 antigravity@host 独立复核。未 merge、未 push origin、未 deploy。 |
+| ACI-0165 | AWAITING_VALIDATION | cursor@host 实施者自证 TESTED；候选 `6f3871f5d018dc6c9ccf91665009c469461cb8c4`（`cursor/aci-0165-billing-stock-runtime`）待 antigravity@host 独立复核。未 merge、未 push origin、未 deploy。 |
 | ACI-0164 | ACCEPTED | VR-016401 PASS 后经项目所有者最终人工验收并授权本地 ff-only 合入；ERP REST writers 写入 Integration 组成（loopback `127.0.0.1:8104` + `Host: lab.localhost`），/health/ready 呈现 erpPlatform，两机事实已收录 docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md；未 push origin、未 deploy。 |
 | ACI-0158 | ACCEPTED | VR-015801 PASS 后经项目所有者最终人工验收并授权本地 ff-only 合入；共享脏树/本地干净隔离交付树/origin 事实路由已分开陈述，origin@71d99b2 含 ACI-0151/0152/0153 祖先链，共享覆盖层不是业务/合入/push 来源；未 push origin、未 deploy。 |
 | ACI-0102 | ACCEPTED | VR-010201 PASS；NB-003 CLOSED（SUPERSEDED_BY_ACI-0115）。临床草稿/确认由已验收 ACI-0115@857e6d6 持有，所有者豁免历史 0102 候选复测并禁止再实现病历草稿；未 push origin、未 deploy。 |
