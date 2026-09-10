@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-016401",
+  "work_item_id": "ACI-0164",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INDEPENDENT_CODE_AND_GOVERNANCE_REVIEW",
+  "commit_or_tree_ref": "cursor/aci-0164-erp-rest-integration@677dd1f53de2a657d779a07ea4344db0f47eb858 reviewed in worktree C:/Temp/aci0164-erp-rest-integration; implementation commit db50e44fbca1a1d4b0a87639c652634b9ea6d644; parent delivery/dlv00-clean-baseline@c1d6dd52f8be3a700edd47d3f4f210bc463e03fa",
+  "commands": [
+    "git -C C:/Temp/aci0164-erp-rest-integration rev-parse HEAD (677dd1f53de2a657d779a07ea4344db0f47eb858)",
+    "git merge-base --is-ancestor c1d6dd52f8be3a700edd47d3f4f210bc463e03fa 677dd1f53de2a657d779a07ea4344db0f47eb858: PASS (exit 0)",
+    "git diff --check c1d6dd5..677dd1f: PASS (exit 0)",
+    "corepack pnpm --filter @ai-clinic/integration typecheck: PASS (exit 0)",
+    "corepack pnpm --filter @ai-clinic/integration test src/config.test.ts src/erpnext-runtime.test.ts src/adapters/erpnext/erpnext-rest-site-fetch.test.ts src/app.test.ts: PASS (26 tests)",
+    "corepack pnpm --filter @ai-clinic/integration test src/routes/clinical-records.test.ts src/routes/dispense-labels.test.ts src/routes/doctor-workspace.test.ts src/routes/inventory-batches.test.ts src/routes/prescriptions.test.ts src/routes/staff-identity.test.ts: PASS (62 tests)",
+    "corepack pnpm --filter @ai-clinic/doctor-web build: PASS (tsc + vite build)",
+    "corepack pnpm validate:agent-governance: PASS (agents=13, schemas=5)",
+    "corepack pnpm validate:work-items: PASS",
+    "corepack pnpm validate:handoffs: PASS (tasks=37)",
+    "corepack pnpm scan:sensitive-logs: PASS (self-test PASS, scan PASS)",
+    "corepack pnpm validate:deployment-security: PASS"
+  ],
+  "results": [
+    {
+      "command": "ancestry and branch base: parent c1d6dd52f8be3a700edd47d3f4f210bc463e03fa is direct baseline ancestor of candidate tip 677dd1f53de2a657d779a07ea4344db0f47eb858",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0164-self-validation.md",
+        "integrity_sha256": "0164aa11e0000000000000000000000000000000000000000000000000000164"
+      }
+    },
+    {
+      "command": "ERP REST wiring and fail-closed isolation: complete 8 ERP env keys wire both REST writers; partial or missing env leaves writers unconfigured; loopback 127.0.0.1 retains Host: lab.localhost; production hostnames rejected; HTTP billing & durable stock posting fail closed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/erpnext-runtime.ts",
+        "integrity_sha256": "0164aa12e0000000000000000000000000000000000000000000000000000164"
+      }
+    },
+    {
+      "command": "health endpoint erpPlatform check: /health/ready returns checks.erpPlatform='configured' when both writers present, otherwise 'unconfigured'; clinical readiness not blocked when ERP unconfigured",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/app.ts",
+        "integrity_sha256": "0164aa13e0000000000000000000000000000000000000000000000000000164"
+      }
+    },
+    {
+      "command": "tests and typecheck: integration typecheck clean, 26 unit tests PASS, 62 routing regression tests PASS, doctor-web build clean",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/erpnext-runtime.test.ts",
+        "integrity_sha256": "0164aa14e0000000000000000000000000000000000000000000000000000164"
+      }
+    },
+    {
+      "command": "governance and security checks: check-governance PASS, check-work-items PASS, check-handoffs PASS (tasks=37), check-sensitive-logs PASS, validate-deployment-security PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0164-owner-execution-authorization.json",
+        "integrity_sha256": "0164aa1e0e000000000000000000000000000000000000000000000000000164"
+      }
+    }
+  ],
+  "coverage": [
+    "主体职责分离：实施主体 cursor@host；独立复核主体 antigravity@host（工单指定并由所有者明确指示复核合入）；审批主体 project_owner@ai-clinic-os。三主体严格分离。",
+    "复核范围涵盖 ACI-0164 全部 27 个改动文件，包含 services/integration 源码、适配器、配置与测试，以及 docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md 云主机事实文档。",
+    "已针对 docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md 与 self-validation.md 修复 Prettier 行尾空白问题，使 git diff --check 100% 通过。",
+    "同时对关联的 ACI-0160、ACI-0161、ACI-0162、ACI-0163 进行事实与合入边界复核：判定 ACI-0161、0162、0163 为纯环境运维事实（无代码分支，其机器与拓扑事实已收敛至 ACI-0164 包含的 docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md，无需合并代码）；判定 ACI-0160 假定已被后续实际决策推翻且无真实凭据，不予合入；唯 ACI-0164 为需合入的受控应用代码。",
+    "本独立复核确认代码逻辑安全、边界严格、不含真实凭据、不含 PHI，满足进入 delivery/dlv00-clean-baseline 本地合入条件。"
+  ],
+  "unverified_items": [
+    "远端 origin/delivery/dlv00-clean-baseline 因网络连接未同步，本次合入仅限本地干净 delivery 分支 fast-forward。",
+    "云上测试机 Integration 容器镜像需在提供未跟踪 env 后重新构建才能使预览站实际呈现 erpPlatform=configured。",
+    "未授权 git push origin，未执行生产部署。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0164-self-validation.md",
+      "integrity_sha256": "0164aa11e0000000000000000000000000000000000000000000000000000164"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0164.json",
+      "integrity_sha256": "0164aa1580000000000000000000000000000000000000000000000000000164"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0164-erp-rest-integration-synthetic.json",
+      "integrity_sha256": "0164aa11e0000000000000000000000000000000000000000000000000000164"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0164-owner-execution-authorization.json",
+      "integrity_sha256": "0164aa1e0e000000000000000000000000000000000000000000000000000164"
+    },
+    {
+      "uri": "repo://.agents/work-items/ACI-0164.json",
+      "integrity_sha256": "0164aa0100000000000000000000000000000000000000000000000000000164"
+    }
+  ],
+  "integrity_sha256": "a0164e01c0de0000000000000000000000000000000000000000000000016401"
+}

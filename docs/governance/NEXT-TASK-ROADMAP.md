@@ -33,7 +33,9 @@
 21. `ACI-0156` 前端四角色工作台外壳重构已通过 VR-015601 独立复核（antigravity@host），经所有者最终人工验收并授权合入 delivery/dlv00-clean-baseline。未 push origin、未 deploy。
 22. `ACI-0157` 适老化三档字体与无障碍体验重构已通过 VR-015701 独立复核（antigravity@host），经所有者最终人工验收并授权合入 delivery/dlv00-clean-baseline。未 push origin、未 deploy。
 23. `ACI-0102` / `NB-003` 验证缺口已按所有者归档豁免关闭：临床草稿能力由已验收 `ACI-0115` 覆盖，禁止再实现病历草稿。未 push origin、未 deploy。
-24. `ACI-0164` 把 ERP REST writer 写入 Integration 组成（loopback `127.0.0.1:8104` + `Host: lab.localhost`）为实施候选，等待非 `cursor@host` 独立复核。HTTP BillingProvider 与 durable 过账仓储仍未装配。未 push origin。
+24. `ACI-0164` 把 ERP REST writer 写入 Integration 组成（loopback `127.0.0.1:8104` + `Host: lab.localhost`）已通过 VR-016401 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。两机事实收录于 `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`。未 push origin、未 deploy。
+25. `ACI-0160`（Cloudflare R2 合成备份决议）经复核：其“82.156 仅静态预览禁止混部”前提已被后续实际决议推翻，且无 R2 凭据，按所有者指令**不予合入**。
+26. `ACI-0161`、`ACI-0162`、`ACI-0163` 经复核：属于云主机环境部署运维事实（无业务代码差异分支），其机器与连接事实已完整收录至 `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`，按所有者指令**无需合入**代码。
 
 ## 推荐顺序
 
@@ -58,7 +60,7 @@
 |    9 | `ACI-0147` ERP 收费/收款/发票 live         | `ACCEPTED`                   | 已通过 VR-014701 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |
 |   10 | `ACI-0148` ERP 退款/作废 live              | `ACCEPTED`                   | 已通过 VR-014801 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |
 |   11 | `ACI-0149` ERP 日结只读聚合 live           | `ACCEPTED`                   | 已通过 VR-014901 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |
-|   12 | `ACI-0164` Integration ERP REST 组成      | `AWAITING_VALIDATION`        | REST writer 已写入 server 组成；待非 cursor@host 独立复核。未 push origin            |
+|   12 | `ACI-0164` Integration ERP REST 组成       | `ACCEPTED`                   | 已通过 VR-016401 独立复核并经所有者最终验收本地合入。未 push origin                  |
 |   13 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
 |   14 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
 |   15 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |

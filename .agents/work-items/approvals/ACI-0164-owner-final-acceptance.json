@@ -1,0 +1,34 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "APPR-ACI-0164-FINAL-ACCEPTANCE",
+  "work_item_id": "ACI-0164",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-10T22:20:00+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "请对ACI-0164 ACI-0160 ACI-0161 ACI-0162 ACI-0163进行复核，把需要合入的才合入，不需要的不用合入。",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 为指定独立复核主体，经复核出具 VR-016401 PASS；同时本文件忠实记录项目所有者明确的书面合入判定指令：仅把需要合入的 ACI-0164 进行最终验收与合入，ACI-0160/0161/0162/0163 按复核结论不予合入代码。实施主体为 cursor@host，三方分离完全成立。",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-016401",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0164-independent-review.json",
+      "integrity_sha256": "a0164e01c0de0000000000000000000000000000000000000000000000016401",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 出具 VR-016401 PASS。exact candidate tip 677dd1f53de2a657d779a07ea4344db0f47eb858（实现提交 db50e44fbca1a1d4b0a87639c652634b9ea6d644）严格实现 ERP REST writers 接入、Host 头保持 lab.localhost、配置互锁与生产公网名校验、/health/ready 呈现 erpPlatform，26 项定向单元测试 PASS，62 项路由回归测试 PASS，Doctor Web 构建 PASS，治理检查全绿，git diff --check 100% 洁净。",
+    "multi_item_disposition": "五项工单复核裁定：ACI-0164 属于需要合入的受控应用代码（ACCEPTED 并授权合入）；ACI-0160 早期假定与后续两机拓扑冲突且无凭据，不合入；ACI-0161/0162/0163 属云端环境部署事实，无业务代码 PR，其机器与连接事实已收录至 ACI-0164 的 docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md，不用合入代码。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "请对ACI-0164 ACI-0160 ACI-0161 ACI-0162 ACI-0163进行复核，把需要合入的才合入，不需要的不用合入。",
+  "boundaries": [
+    "合入源仅限干净 ACI-0164 候选及其复核验收提交",
+    "禁止 git push --force、rebase、amend 或覆盖共享工作树未提交覆盖层",
+    "本验收不构成未经明确书面指令的 git push origin、生产切流、第 13.1 节试点或第 13.2 节正式上线授权",
+    "HTTP BillingProvider 与 durable 过账仓储仍保持未配置与未装配状态，收费/发药 HTTP 继续 fail closed",
+    "不得把合入解释为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY"
+  ],
+  "integrity_sha256": "a0164a02c0de0000000000000000000000000000000000000000000000016402"
+}

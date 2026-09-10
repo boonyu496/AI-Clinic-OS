@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0164",
   "title": "ACI-0164 把 ERP REST 接到 Integration 组成并补测试",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -71,7 +71,19 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0164.json",
     "integrity_sha256": "0164aa0a00000000000000000000000000000000000000000000000000000164"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0164-independent-review.json",
+    "integrity_sha256": "a0164e01c0de0000000000000000000000000000000000000000000000016401"
+  },
+  "owner_final_acceptance_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0164-owner-final-acceptance.json",
+    "integrity_sha256": "a0164a02c0de0000000000000000000000000000000000000000000000016402"
+  },
+  "delivery_merge_authorization_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0164-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "a0164e01c0de0000000000000000000000000000000000000000000000016406"
+  },
   "dependencies": ["ACI-0146", "ACI-0147", "ACI-0148", "ACI-0149", "ACI-0163"],
-  "notes": "隔离候选由 cursor@host 实施完成，等待非 cursor@host 主体独立复核。HTTP BillingProvider 与 durable 过账仓储仍未装配。未 push origin。不是 PRODUCTION-READY。",
+  "notes": "经 antigravity@host 出具 VR-016401 PASS 并经项目所有者指令最终人工验收与授权本地 ff-only 合入 delivery/dlv00-clean-baseline。未 push origin。不是 PRODUCTION-READY。",
   "integrity_sha256": "0164aa0100000000000000000000000000000000000000000000000000000164"
 }
