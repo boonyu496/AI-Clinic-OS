@@ -2,7 +2,9 @@
 
 状态：`BASELINE / CURRENT`
 核对时间：2026-09-10
-权威交付分支：`delivery/dlv00-clean-baseline`。最近已验收安全合入：`ACI-0151@46c630aff1a1a7e39643567dca1e5dc9e4e32e6b`（VR-015101 PASS）与 `ACI-0152@9e162c3127c7a340fd6e1e96385959493d543c16`（所有者接受实施者自证，VR-015201 CONDITIONAL_PASS）。禁止 `git push --force` 与 deploy。
+权威交付分支：`delivery/dlv00-clean-baseline`。2026-09-10 15:58 +08:00 只读核对：本地干净隔离交付树为 `b3bab2b755ad57b173d43d405d2e1b940c33c025`；`git ls-remote origin refs/heads/delivery/dlv00-clean-baseline` 为 `71d99b2b32ae448485033dbca60d245d3adc2d9f`。远端 `71d99b2` 的祖先链已包含 `ACI-0153@afcf5e4`、`ACI-0151@46c630a` 与 `ACI-0152@9e162c3`。禁止 `git push --force` 与 deploy。
+
+共享工作树 `worktree-uncommitted-20260906-cursor@206d004` 在同次核对时有 273 条未提交路径，其中 255 条位于 `.agents/work-items/**`。它只用于协作锁与追加交接，不是业务实现、合入或 push 来源。共享树中的路线图/索引可能滞后；每次领取任务都必须重新核验 `AI-ONDUTY.md`、受控工单/最新交接、干净隔离交付树与 `origin`，不得仅按共享树副本执行。
 
 本路线图只给出推荐顺序。执行者仍须按 `AI-ONDUTY.md` → 受控工单/Task Handoff → 本文件 → 交付计划的唯一真相链重新核对。
 
@@ -21,7 +23,7 @@
 11. D-06A/D-06B/D-07 在无真实数据/设备/真人试点时可暂缓。
 12. `ACI-0153` 全仓 Prettier 格式历史债务已 OWNER_ACCEPTED，已本地 ff-only 合入，并已普通非强制同步至 origin。
 13. `ACI-0151` fast-uri 补丁已 OWNER_ACCEPTED 并非快进合入（VR-015101）。
-14. `ACI-0152` Fastify 5.12.3 已 OWNER_ACCEPTED 并非快进合入；指定独立复核未发生，VR-015201 为 CONDITIONAL_PASS。
+14. `ACI-0152` Fastify 5.12.3 已 OWNER_ACCEPTED 并非快进合入；随后由 `antigravity@host` 完成 VR-015202 PASS，关闭缺少独立复核的剩余风险。
 15. 所有者「授权合入」指令中的 `git push --force` 与 deploy 被拒绝：交付历史无需改写；第 13.1/13.2 节与 D-06 门禁未关闭。
 16. `ACI-0110` 三档字体设计令牌与 DisplayPreferences 已 `ACCEPTED` 并本地合入 `07d11b2`。未 push origin、未 deploy。
 17. `ACI-0111` 登录/患者搜索页键盘与对比度验收已通过 VR-011101 独立复核（antigravity@host），经所有者最终人工验收并授权本地 ff-only 合入 delivery/dlv00-clean-baseline。未授权 push origin、未 deploy。
@@ -30,31 +32,40 @@
 20. `ACI-0155` 第一方 P0 核心安全规则包已通过 VR-015501 独立复核（antigravity@host），经所有者最终人工验收并授权合入 delivery/dlv00-clean-baseline。未 push origin、未 deploy。
 21. `ACI-0156` 前端四角色工作台外壳重构已通过 VR-015601 独立复核（antigravity@host），经所有者最终人工验收并授权合入 delivery/dlv00-clean-baseline。未 push origin、未 deploy。
 22. `ACI-0157` 适老化三档字体与无障碍体验重构已通过 VR-015701 独立复核（antigravity@host），经所有者最终人工验收并授权合入 delivery/dlv00-clean-baseline。未 push origin、未 deploy。
+23. `ACI-0158` 只修复共享脏树、干净隔离交付树与 origin 的事实路由；候选必须由非 `codex@host` 主体独立复核，未经所有者最终验收不得合入或 push。
 
 ## 推荐顺序
 
-| 顺序 | Task / Gate                                | 当前状态                     | 进入下一步的条件                                                                     |
-| ---: | ------------------------------------------ | ---------------------------- | ------------------------------------------------------------------------------------ |
-|    1 | `ACI-0157` 适老化三档字体与无障碍体验重构  | `ACCEPTED`                   | VR-015701 PASS 后经项目所有者最终人工验收并授权合入。未 push origin、未 deploy       |
-|    1 | `ACI-0156` 四角色工作台外壳重构            | `ACCEPTED`                   | VR-015601 PASS 后经项目所有者最终人工验收并授权合入。未 push origin、未 deploy       |
-|    1 | `ACI-0155` 第一方 P0 核心安全规则包 + D-04 | `ACCEPTED`                   | VR-015501 PASS 后经项目所有者最终人工验收并授权合入。未 push origin、未 deploy       |
-|    1 | `ACI-0109` 四类内部工作台空骨架 + 授权负向 | `ACCEPTED`                   | 已通过 VR-010901 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |
-|    1 | `ACI-0111` 登录/患者搜索页 A11Y            | `ACCEPTED`                   | 已通过 VR-011101 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |
-|    1 | `ACI-0110` 三档字体 + DisplayPreferences   | `ACCEPTED`                   | 已本地合入 `07d11b2`。未 push origin                                                 |
-|    1 | `ACI-0144` 本机 HTTPS OIDC + Medplum       | `ACCEPTED`                   | 已本地合入 `7670b56`。不是真实平台 E2E                                               |
-|    2 | `ACI-0150` 治理事实修复                    | `ACCEPTED`                   | 已通过 VR-015001 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |
-|    3 | `ACI-0153` 全仓 Prettier 格式债务          | `ACCEPTED`                   | 已本地合入并普通非强制同步至 origin。未授权 deploy                                   |
-|    4 | `ACI-0151` fast-uri 安全补丁               | `ACCEPTED`                   | VR-015101 PASS 后非快进合入 `46c630a`。普通非强制 push 已授权；禁止 force            |
-|    5 | `ACI-0152` Fastify 5.12.3 安全补丁         | `ACCEPTED`                   | VR-015202 PASS 独立复核关闭剩余风险，已非快进合入 `9e162c3`。禁止 force/deploy       |
-|    6 | 代码基线远程同步                           | `DONE`                       | `origin/delivery/dlv00-clean-baseline` 已快进至 `4792bcf`。禁止 force；deploy 仍禁止 |
-|    7 | `ACI-0145` ERPNext/Marley 合成实验室       | `ACCEPTED`                   | 已通过 VR-014501 独立复核、所有者最终人工验收并授权本地合入。不是真实生产平台        |
-|    8 | `ACI-0146` ERP 库存过账与对账 live         | `ACCEPTED`                   | 已通过 VR-014601 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |
-|    9 | `ACI-0147` ERP 收费/收款/发票 live         | `ACCEPTED`                   | 已通过 VR-014701 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |
-|   10 | `ACI-0148` ERP 退款/作废 live              | `ACCEPTED`                   | 已通过 VR-014801 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |
-|   11 | `ACI-0149` ERP 日结只读聚合 live           | `ACCEPTED`                   | 已通过 VR-014901 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |
-|   12 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
-|   13 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
-|   14 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |
+| 顺序 | Task / Gate                                | 当前状态                     | 进入下一步的条件                                                                      |
+| ---: | ------------------------------------------ | ---------------------------- | ------------------------------------------------------------------------------------- |
+|    1 | `ACI-0158` 治理事实路由与共享树只读边界    | `AWAITING_VALIDATION`        | 非 `codex@host` 独立复核 exact candidate；所有者决定是否接受/合入；未授权 push/deploy |
+|    1 | `ACI-0157` 适老化三档字体与无障碍体验重构  | `ACCEPTED`                   | VR-015701 PASS 后经项目所有者最终人工验收并授权合入。未 push origin、未 deploy        |
+|    1 | `ACI-0156` 四角色工作台外壳重构            | `ACCEPTED`                   | VR-015601 PASS 后经项目所有者最终人工验收并授权合入。未 push origin、未 deploy        |
+|    1 | `ACI-0155` 第一方 P0 核心安全规则包 + D-04 | `ACCEPTED`                   | VR-015501 PASS 后经项目所有者最终人工验收并授权合入。未 push origin、未 deploy        |
+|    1 | `ACI-0109` 四类内部工作台空骨架 + 授权负向 | `ACCEPTED`                   | 已通过 VR-010901 独立复核、所有者最终人工验收并授权本地合入。未 push origin           |
+|    1 | `ACI-0111` 登录/患者搜索页 A11Y            | `ACCEPTED`                   | 已通过 VR-011101 独立复核、所有者最终人工验收并授权本地合入。未 push origin           |
+|    1 | `ACI-0110` 三档字体 + DisplayPreferences   | `ACCEPTED`                   | 已本地合入 `07d11b2`。未 push origin                                                  |
+|    1 | `ACI-0144` 本机 HTTPS OIDC + Medplum       | `ACCEPTED`                   | 已本地合入 `7670b56`。不是真实平台 E2E                                                |
+|    2 | `ACI-0150` 治理事实修复                    | `ACCEPTED`                   | 已通过 VR-015001 独立复核、所有者最终人工验收并授权本地合入。未 push origin           |
+|    3 | `ACI-0153` 全仓 Prettier 格式债务          | `ACCEPTED`                   | 已本地合入并普通非强制同步至 origin。未授权 deploy                                    |
+|    4 | `ACI-0151` fast-uri 安全补丁               | `ACCEPTED`                   | VR-015101 PASS 后非快进合入 `46c630a`。普通非强制 push 已授权；禁止 force             |
+|    5 | `ACI-0152` Fastify 5.12.3 安全补丁         | `ACCEPTED`                   | VR-015202 PASS 独立复核关闭剩余风险，已非快进合入 `9e162c3`。禁止 force/deploy        |
+|    6 | 代码基线远程同步                           | `DONE`                       | `origin/delivery/dlv00-clean-baseline` 已快进至 `71d99b2`。禁止 force；deploy 仍禁止  |
+|    7 | `ACI-0145` ERPNext/Marley 合成实验室       | `ACCEPTED`                   | 已通过 VR-014501 独立复核、所有者最终人工验收并授权本地合入。不是真实生产平台         |
+|    8 | `ACI-0146` ERP 库存过账与对账 live         | `ACCEPTED`                   | 已通过 VR-014601 独立复核、所有者最终人工验收并授权本地合入。未 push origin           |
+|    9 | `ACI-0147` ERP 收费/收款/发票 live         | `ACCEPTED`                   | 已通过 VR-014701 独立复核、所有者最终人工验收并授权本地合入。未 push origin           |
+|   10 | `ACI-0148` ERP 退款/作废 live              | `ACCEPTED`                   | 已通过 VR-014801 独立复核、所有者最终人工验收并授权本地合入。未 push origin           |
+|   11 | `ACI-0149` ERP 日结只读聚合 live           | `ACCEPTED`                   | 已通过 VR-014901 独立复核、所有者最终人工验收并授权本地合入。未 push origin           |
+|   12 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                      |
+|   13 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                                |
+|   14 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                                |
+
+## ACI-0158 执行边界
+
+- 只修正治理事实路由、远端 SHA 与共享树只读边界；不改业务、迁移、依赖或运行时代码。
+- 不清理、移动、覆盖或吸收共享工作树的未提交覆盖层；共享根只允许维护在岗锁与追加交接。
+- 所有 Git SHA 必须来自当前只读命令；本地交付 tip 与 origin tip 必须分开陈述，不能把本地未 push 内容写成远端事实。
+- 实施者 `codex@host` 不得自我最终验收、merge、push origin 或 deploy；独立复核主体须为非 `codex@host`。
 
 ## ACI-0157 执行边界
 

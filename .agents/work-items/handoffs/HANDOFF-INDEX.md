@@ -1,15 +1,16 @@
+| ACI-0158 | AWAITING_VALIDATION | 共享脏树/本地干净隔离交付树/origin 事实路由修复候选；只读确认 origin@71d99b2 已包含 ACI-0151/0152/0153，本地交付为 b3bab2b，共享树 273 条未提交路径且不作为业务/合入/push 来源；待非 codex@host 独立复核，未 merge/push/deploy。 |
 | ACI-0157 | ACCEPTED | VR-015701 PASS 后经项目所有者最终人工验收并授权合入；顶栏常驻三档字体控件（16/19/22px）、全局快捷键 Ctrl+Alt+/-、DisplayPreferences 同步降级、Doctor Web 排版相对单位重构，接诊卡片、药品拼音搜索下拉与处方明细表在 22px 下无截断自适应，三档 a11y layout 回归通过；未 push origin、未 deploy。 |
 | ACI-0156 | ACCEPTED | VR-015601 PASS 后经项目所有者最终人工验收并授权合入；前端四角色工作台外壳重构、SOLO 顶栏视角、员工会话服务端 workspaceRole 与护士生命体征读写 UI（ACI-0114 契约）；本地演示角色 PROD 恒定关闭且不签发令牌；未 push origin、未 deploy。 |
 | ACI-0155 | ACCEPTED | VR-015501 PASS 后经项目所有者最终人工验收并授权合入；第一方 P0 核心安全规则包 clinic.p0.core v1（contentHash fe32095a...）+ 签名 JSON 加载器 fail-closed 强校验 + 核心目录 PASS/BLOCKED/ABSTAINED 签方闭环；未 push origin、未 deploy。 |
 | ACI-0154 | ACCEPTED | VR-015401 PASS 后经项目所有者最终人工验收并授权合入；浏览器员工登录与医生工作台挂载自动化 E2E 未配置路径 1 passed，Integration 673 项与 Doctor Web 42 项全量通过；未 push origin、未 deploy。 |
 | ACI-0109 | ACCEPTED | VR-010901 PASS 后经项目所有者最终人工验收并授权合入；四类内部工作台受保护空骨架 + 共享服务器端授权守卫；未 push origin、未 deploy。 |
-| ACI-0111 | AWAITING_VALIDATION | 登录/患者搜索页键盘/对比度/响应式可访问性；隔离分支 cursor/aci-0111-login-patient-a11y；医生视觉回归签字未关闭；未 merge/push/deploy。 |
+| ACI-0111 | ACCEPTED | VR-011101 PASS 后经项目所有者最终人工验收并授权本地 ff-only 合入；登录/患者搜索页键盘、对比度与响应式可访问性验收已关闭；未 push origin、未 deploy。 |
 | ACI-0110 | ACCEPTED | VR-011001 PASS 后经项目所有者最终人工验收并授权合入；三档字体令牌（16/19/22px）与 DisplayPreferences 偏好表迁移 0021；未 push origin、未 deploy。 |
 
 | ACI-0153 | ACCEPTED | VR-015301（CI format:check）PASS 后经项目所有者最终人工验收、授权本地合入，并授权普通非强制 push origin/delivery/dlv00-clean-baseline。未 deploy。 |
 | ACI-0152 | ACCEPTED | VR-015202 PASS（antigravity@host 独立复核关闭剩余风险）；fastify 5.12.3 + fast-uri 3.1.7/4.1.4 补丁；未授权 force/deploy。 |
 | ACI-0151 | ACCEPTED | VR-015101 PASS 后经项目所有者最终人工验收并授权合入；fast-uri 3.1.7/4.1.4。已非快进合入 delivery/dlv00-clean-baseline@46c630a。未授权 force/deploy。 |
-| ACI-0150 | AWAITING_VALIDATION | 治理事实修复：在干净隔离 worktree 吸收既有 ACI-0143 所有者验收/合入/push 记录，并对齐队列与路线图权威基线 `76c63ce`。未 merge/push/deploy。 |
+| ACI-0150 | ACCEPTED | VR-015001 PASS 后经项目所有者最终人工验收并授权本地合入；已在干净隔离 worktree 补入 ACI-0143 既有验收/合入/push 记录并对齐队列与路线图。未 deploy。 |
 | ACI-0149 | ACCEPTED | VR-014901 PASS 后经项目所有者最终人工验收并授权合入；本机合成 ERPNext 日结只读聚合 live；已本地 ff-only 合入 delivery/dlv00-clean-baseline。未 push/deploy。 |
 | ACI-0148 | ACCEPTED | VR-014801 PASS 后经项目所有者最终人工验收并授权合入；本机合成 ERPNext 门诊退款与发票作废 live；已本地 ff-only 合入 delivery/dlv00-clean-baseline。未 push/deploy。 |
 | ACI-0147 | ACCEPTED | VR-014701 PASS 后经项目所有者最终人工验收并授权合入；本机合成 ERPNext 门诊收费/收款/发票过账 live；已本地 ff-only 合入 delivery/dlv00-clean-baseline。未 push/deploy。 |

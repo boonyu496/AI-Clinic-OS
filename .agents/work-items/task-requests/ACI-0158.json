@@ -1,0 +1,95 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "a158a158-0158-4158-8158-0158a1580001",
+  "work_item_id": "ACI-0158",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "requirements-governance",
+  "correlation_id": "a158a158-0158-4158-9158-0158a1580002",
+  "causation_id": "a158a158-0158-4158-a158-0158a1580003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0158-governance-currentness.json",
+        "integrity_sha256": "e2b007c0b9593299cae848f45cebd075c891c7e9cb0ffba0889e6d11bfc17d0a",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner directly authorized the ACI-0158 governance-fact routing scope."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "7c238009661f39afd3e1318c1056f1849f6457d1904c5696a78408f40d45d50f"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0158-owner-execution-authorization.json",
+      "integrity_sha256": "c68ce08f2cd5a86d866e870e7908d5628f59f2f986f30f24798c99e19275a164",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0158-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "audit"
+        ]
+      }
+    ]
+  },
+  "objective": "在本地干净隔离交付树修正共享脏树、本地交付树与 origin 的事实路由，防止后续 AI 使用共享覆盖层或过期 SHA 执行业务、合入或 push。",
+  "non_goals": [
+    "不清理或吸收共享树覆盖层",
+    "不改业务代码",
+    "不 merge、push origin、deploy 或标记 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止覆盖共享树未提交文件",
+    "禁止从共享树执行合入或推送",
+    "禁止实施者自我最终验收",
+    "禁止 force push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0158-owner-execution-authorization.json",
+      "integrity_sha256": "c68ce08f2cd5a86d866e870e7908d5628f59f2f986f30f24798c99e19275a164",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "roadmap with separate local-delivery and origin SHA facts",
+    "handoff index and DLV00 queue aligned to accepted and pushed facts",
+    "self-validation evidence and exact candidate awaiting independent review"
+  ],
+  "acceptance_criteria": [
+    "origin tip is verified as 71d99b2 and contains ACI-0151/0152/0153 ancestry",
+    "shared dirty tree is explicitly excluded from business implementation, merge and push",
+    "no business or runtime files change",
+    "candidate remains AWAITING_VALIDATION pending independent review"
+  ],
+  "fallback": "If origin or local delivery tips change during review, stop and refresh the facts; do not overwrite shared-tree overlays or guess the new state.",
+  "integrity_sha256": "7c238009661f39afd3e1318c1056f1849f6457d1904c5696a78408f40d45d50f"
+}

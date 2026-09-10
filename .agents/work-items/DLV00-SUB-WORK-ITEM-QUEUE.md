@@ -2,7 +2,7 @@
 
 状态：`REGISTERED / NOT_IMPLEMENTED`（本文件只登记队列；每个子项在领取时才创建受控 TaskRequest JSON 并按 `.agents/schemas/` 校验）
 
-- 登记基线：`delivery/dlv00-clean-baseline` @ `c360621a168fe1778ffc6f622ff56b158beb8756`
+- 交付事实核对（2026-09-10 15:58 +08:00）：本地干净隔离交付树 `delivery/dlv00-clean-baseline@b3bab2b755ad57b173d43d405d2e1b940c33c025`；origin 为 `71d99b2b32ae448485033dbca60d245d3adc2d9f`。共享脏树 `worktree-uncommitted-20260906-cursor@206d004` 不是交付来源。
 - 编号序列：沿用既有 ACI 序列，自 `ACI-0107` 起；分支命名 `<work_item_id>-<slug>`
 - Owner：全部子项的最终 owner 为项目所有者（人类）；执行 AI 在领取时由 owner 指派并记录于 TaskRequest
 - 状态口径：除特别注明外全部为 `NOT_IMPLEMENTED`；禁止从本表或旧报告推断任何实现状态
@@ -160,7 +160,7 @@
 | ACI-0152 | 将 Integration 直接依赖 fastify 升级到 5.12.3，关闭两个中危 GHSA               | 1    | ACI-0151 | `services/integration/package.json`、锁文件 | MODERATE | 所有者豁免独立复核后已验收合入     |
 | ACI-0153 | 消除交付基线 `prettier --check .` 失败，使全量 `verify` 不再被历史格式债务中断 | 1    | 干净基线 | Prettier 失败文件 + `.agents/work-items/**` | LOW      | 已合入并普通非强制 push；未 deploy |
 
-注：ACI-0153 不改业务语义。ACI-0151/0152 已合入交付分支；禁止 `git push --force` 与 deploy。
+注：ACI-0153 不改业务语义。ACI-0151/0152/0153 均已进入 `origin/delivery/dlv00-clean-baseline@71d99b2` 的祖先链；禁止 `git push --force` 与 deploy。
 
 ## 16. Doctor Web 四角色工作台外壳（不占上表临床实现槽）
 
@@ -177,3 +177,11 @@
 | ACI-0157 | 医生在顶栏一键切换 16/19/22px；22px 下接诊卡片、拼音下拉与处方表不截断，操作按钮可命中 | 2    | ACI-0110/0111 | `apps/doctor-web/src/**`、`packages/design-tokens/**` | MODERATE | 已通过 VR-015701 独立复核并经所有者最终验收 ACCEPTED；未 push origin、未 deploy |
 
 注：ACI-0157 不改 DisplayPreferences 服务端授权；打印模板仍锁定 `--font-scale: 1`。
+
+## 18. 治理事实路由与共享树只读边界（不占产品实现槽）
+
+| ID       | 目标（单一治理结果）                                                      | 天数 | 依赖 | 允许修改路径（概要）                                | 风险 | 人类门禁                                   |
+| -------- | ------------------------------------------------------------------------- | ---- | ---- | --------------------------------------------------- | ---- | ------------------------------------------ |
+| ACI-0158 | 区分共享脏树、本地干净交付树与 origin，修正路线图/索引中的过期 SHA 与状态 | 1    | —    | `docs/governance/**`、`.agents/work-items/**`、交接 | HIGH | 候选待非 `codex@host` 独立复核与所有者验收 |
+
+注：ACI-0158 不清理或吸收共享树覆盖层，不改业务代码，不授权 merge、push origin 或 deploy。

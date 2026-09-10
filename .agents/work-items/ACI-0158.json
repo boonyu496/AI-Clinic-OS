@@ -1,0 +1,65 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0158",
+  "title": "ACI-0158 共享脏树与权威交付源事实路由修复",
+  "construction_phase": "GOVERNANCE",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "在本地干净隔离交付基线 b3bab2b 上明确区分共享脏树、本地交付树与 origin，修正路线图/交接索引/队列中的过期 SHA、push 状态和已验收状态，阻止后续 AI 从共享树覆盖层实施或推送业务代码。",
+  "non_goals": [
+    "不清理、移动、覆盖或吸收共享树未提交内容",
+    "不改业务、迁移、依赖或运行时代码",
+    "不合入 delivery、不 push origin、不 deploy",
+    "不把本地 b3bab2b 冒充为已同步 origin"
+  ],
+  "allowed_paths": [
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止改写或删除共享树覆盖层",
+    "禁止从共享树执行 merge 或 push",
+    "禁止实施者自我最终验收",
+    "禁止 force push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "roadmap 同时陈述本地交付 b3bab2b 与 origin 71d99b2，且不混淆两者",
+    "roadmap 明确 origin 71d99b2 的祖先链包含 ACI-0151/0152/0153",
+    "roadmap 与队列明确共享树 206d004 的未提交覆盖层不是业务/合入/push 来源",
+    "handoff index 对齐 ACI-0111 与 ACI-0150 已验收事实",
+    "无业务、迁移、依赖或运行时代码变更",
+    "候选由非 codex@host 独立复核后才能请求最终验收"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0158-governance-currentness.json",
+    "integrity_sha256": "e2b007c0b9593299cae848f45cebd075c891c7e9cb0ffba0889e6d11bfc17d0a"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0158.json",
+    "integrity_sha256": "7c238009661f39afd3e1318c1056f1849f6457d1904c5696a78408f40d45d50f"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0158.json",
+    "integrity_sha256": "bd0e3f68e2a902f755b2b99fce97a7692e118214ac838bc0848d57340a19c650"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0158-owner-execution-authorization.json",
+    "integrity_sha256": "c68ce08f2cd5a86d866e870e7908d5628f59f2f986f30f24798c99e19275a164"
+  },
+  "dependencies": [],
+  "notes": "用户直接要求按共享树很脏、路线图/索引滞后两项约束执行。候选只完成治理事实修复与安全路由，状态停在 AWAITING_VALIDATION。",
+  "integrity_sha256": "2aa404efaf4a7da3d1fa63793b1f38bf4a0c8a175f787ee7343a226d29f2a982"
+}
