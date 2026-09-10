@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0157",
   "title": "ACI-0157 适老化三档字体与无障碍体验重构",
   "construction_phase": "UI",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "MODERATE",
   "scope": {
     "scope_type": "PROJECT",
@@ -48,12 +48,16 @@
   "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/human-gates/ACI-0157-a11y-font-experience.json",
-    "integrity_sha256": "a0157c11c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c10157"
+    "uri": "repo://.agents/work-items/approvals/ACI-0157-owner-final-acceptance.json",
+    "integrity_sha256": "49f3f2af4b3d4e635bf2d6265935f0d38da19ed014fd5772134de7efa58b998c"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0157-independent-review.json",
+    "integrity_sha256": "ed6b541c9abc7b199a1b2c88f851ab4bbd57cd3b16f46df72e6e98fced949044"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0157.json",
-    "integrity_sha256": "a0157f0f00000000000000000000000000000000000000000000000000000157"
+    "integrity_sha256": "cde4fc70eb49005e91141229069ccc85ee94b47f6bc9818cb19434ee950f0a69"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0157.json",
@@ -61,9 +65,9 @@
   },
   "implementation_approval_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0157-owner-execution-authorization.json",
-    "integrity_sha256": "a0157e0e00000000000000000000000000000000000000000000000000000157"
+    "integrity_sha256": "1296976ddc4fd3228af25b05b3aef4d50e292b0da89a27d30c1e0ea1f93a1cf9"
   },
   "dependencies": ["ACI-0110", "ACI-0111", "ACI-0156"],
-  "notes": "项目所有者以「建议工单 2」授权立项。复用既有 DisplayPreferences，不新开偏好表。打印隔离保持 ACI-0110 冻结值。隔离候选 7d6ed1e 待 antigravity@host 独立复核。",
+  "notes": "已通过 VR-015701 独立复核（antigravity@host），项目所有者批准最终人工验收并授权合入 delivery/dlv00-clean-baseline。实现提交 7d6ed1e。顶栏常驻三档字体控件、全局快捷键与排版相对单位重构，接诊卡片、药品拼音搜索下拉与处方明细表在 22px 下无截断包裹自适应。未 push origin、未 deploy。",
   "integrity_sha256": "a015701c0de00000000000000000000000000000000000000000000000000157"
 }

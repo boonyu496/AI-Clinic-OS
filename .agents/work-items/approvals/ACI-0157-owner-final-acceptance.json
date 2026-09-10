@@ -1,0 +1,33 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "APPR-ACI-0157-FINAL-ACCEPTANCE",
+  "work_item_id": "ACI-0157",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-10T15:41:05+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "请对ACI-0157 进行复核，批准验收合入",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 是独立复核主体，本文件仅忠实记录项目所有者的明确书面验收与合入确认决定；验收权属于 project_owner@ai-clinic-os。实施主体为 cursor@host，三方分离成立。",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-015701",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0157-independent-review.json",
+      "integrity_sha256": "ed6b541c9abc7b199a1b2c88f851ab4bbd57cd3b16f46df72e6e98fced949044",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 出具 VR-015701 PASS，顶栏常驻三档字体控件（16/19/22px），点击靶区满足不少于 44px（--clinic-touch-min），支持全局快捷键 Ctrl+Alt+/-，DisplayPreferences 同步失败显式降级，Doctor Web 排版采用 design-tokens 相对单位，消除组件固定高度与硬编码正文字号，接诊卡片、药品拼音搜索下拉与处方明细表在 22px 下完整包裹自适应无截断，a11y layout 三档 overflow 回归全通，Doctor Web 59 项与 Integration 687 项单测全通，类型检查 0 错误，ESLint 0 告警，依赖审计 0 漏洞，Vite 生产构建通过。",
+    "repository_state": "候选提交 6838724（实现提交 7d6ed1e）已通过 fast-forward 合入 delivery/dlv00-clean-baseline。未经另外明确书面指令不授权 push origin、部署或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "请对ACI-0157 进行复核，批准验收合入",
+  "boundaries": [
+    "合入源仅限干净 ACI-0157 候选及其实现/治理提交",
+    "禁止 git push --force、rebase、amend 或覆盖共享工作树",
+    "本验收不构成未经明确书面指令的 git push origin、部署、第 13.1 节试点或第 13.2 节正式上线授权",
+    "不得把合入解释为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY"
+  ],
+  "integrity_sha256": "a0157a02c0de0000000000000000000000000000000000000000000000000001"
+}
