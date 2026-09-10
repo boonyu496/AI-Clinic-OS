@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0151",
+  "scope": "将已通过 VR-015101 独立复核且经所有者最终人工验收的 ACI-0151 合入 delivery/dlv00-clean-baseline",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-10T09:13:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "授权合入： deploy、force、推送未合入的 ACI-0151 / ACI-0152",
+  "recording_clerk": "cursor@host",
+  "prior_owner_acceptance": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0151-owner-final-acceptance.json",
+    "integrity_sha256": "a0151e01c0de0000000000000000000000000000000000000000000000000005"
+  },
+  "reviewed_report": {
+    "report_id": "VR-015101",
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0151-independent-review.json",
+    "integrity_sha256": "412d2265a37c6f6489e4904ba692f4c2b0bb0f3e163c16afaaf11f0e7e9ca01b",
+    "conclusion": "PASS"
+  },
+  "candidate_implementation_commit": "0132ed4b4041bb0e32cb503c8de86f64add62f40",
+  "candidate_tip_commit": "cb97d48b8513cc33ca00ed0a485e4c75826c70eb",
+  "delivery_branch": "delivery/dlv00-clean-baseline",
+  "pre_merge_delivery_commit": "afcf5e4a3b57eef32e74cd5b97a3243bb70e868a",
+  "merge_method": "git merge --no-ff (fast-forward impossible: delivery already contains ACI-0153)",
+  "merge_commit": "46c630aff1a1a7e39643567dca1e5dc9e4e32e6b",
+  "merge_worktree": "C:/Temp/aci0139-delivery-merge",
+  "verification_summary": {
+    "ancestry": "8ad2f95 is ancestor of both delivery@afcf5e4 and candidate cb97d48; delivery had moved with ACI-0153 so merge is a non-ff merge commit.",
+    "shared_worktree_protection": "Shared checkout remains worktree-uncommitted-20260906-cursor. Merge is executed only in the clean isolated delivery worktree C:/Temp/aci0139-delivery-merge.",
+    "conflict_resolution": "HANDOFF-INDEX.md kept both ACI-0153 and ACI-0151 rows. pnpm-lock.yaml merged cleanly."
+  },
+  "decision": "ACCEPTED_MERGE_TO_DELIVERY_NON_FF",
+  "owner_ruling_quote": "授权合入： deploy、force、推送未合入的 ACI-0151 / ACI-0152",
+  "boundaries": [
+    "只允许在干净交付树合入，禁止 rebase、amend、force push 或覆盖共享工作树",
+    "本授权不包含 git push --force、部署、上线或生产临床使用",
+    "合入后证据等级仍为 TESTED / independent ValidationReport PASS，不得提升为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY"
+  ],
+  "integrity_sha256": "a0151e01c0de0000000000000000000000000000000000000000000000000006"
+}

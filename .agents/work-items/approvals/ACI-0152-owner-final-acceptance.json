@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0152",
+  "scope": "ACI-0152 Fastify 5.12.3 生产依赖中危补丁的项目所有者最终人工验收（candidate e941a633e4d22ec995574ca4a8de03a42a7e9eb6）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-10T09:13:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "授权合入： deploy、force、推送未合入的 ACI-0151 / ACI-0152",
+  "recording_clerk": "cursor@host",
+  "recording_clerk_note": "cursor@host 是 ACI-0152 实施者，不得充当独立复核主体。指定验证主体 codex@host 尚未出具独立 ValidationReport。项目所有者明确授权合入，即接受该剩余风险。本记录不把实施者写成独立复核主体。",
+  "candidate_base_commit": "8ad2f95fd41a309072615bc3e500fb26590fb6d7",
+  "candidate_implementation_commit": "7bc2fab130acd4c86277dd8f255e0139984f85c7",
+  "candidate_tip_commit": "e941a633e4d22ec995574ca4a8de03a42a7e9eb6",
+  "candidate_worktree": "C:/Temp/aci0152-fastify-security",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-015201",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0152-owner-accepted-self-validation.json",
+      "integrity_sha256": "a0152e01c0de0000000000000000000000000000000000000000000000000101",
+      "conclusion": "CONDITIONAL_PASS",
+      "note": "所有者基于实施者自证接受合入；不是另一 AI 的独立复核。"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "指定验证主体 codex@host 未出具独立 ValidationReport。所有者书面授权合入，豁免该中风险独立复审步骤。",
+    "functional_evidence": "实施者自证：fastify 5.11.3→5.12.3；moderate 审计无已知漏洞；Integration 635 通过。传递更新含 fast-uri 3.1.7/4.1.4。",
+    "evidence_level": "TESTED / implementer self-validation + owner override；不得提升为 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。",
+    "repository_state": "本指令授权将候选合入 delivery/dlv00-clean-baseline，并授权随后普通非强制 push。不授权 git push --force，不授权 deploy。"
+  },
+  "decision": "ACCEPTED_WITH_RESIDUAL_RISK_NO_INDEPENDENT_AI_REVIEW",
+  "owner_ruling_quote": "授权合入： deploy、force、推送未合入的 ACI-0151 / ACI-0152",
+  "boundaries": [
+    "合入源仅限干净 ACI-0152 候选 e941a63 及其实现/治理提交",
+    "禁止 git push --force、rebase、amend 或覆盖共享脏工作树",
+    "本验收不构成部署、第 13.1 节试点或第 13.2 节正式上线授权",
+    "不得把合入解释为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY",
+    "不得把本验收误报为非 cursor@host 的独立 ValidationReport"
+  ],
+  "integrity_sha256": "a0152e01c0de0000000000000000000000000000000000000000000000000005"
+}

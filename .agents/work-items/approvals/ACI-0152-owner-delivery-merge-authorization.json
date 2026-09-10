@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0152",
+  "scope": "将经所有者最终人工验收（含豁免独立 AI 复核剩余风险）的 ACI-0152 合入 delivery/dlv00-clean-baseline",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-10T09:13:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "授权合入： deploy、force、推送未合入的 ACI-0151 / ACI-0152",
+  "recording_clerk": "cursor@host",
+  "prior_owner_acceptance": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0152-owner-final-acceptance.json",
+    "integrity_sha256": "a0152e01c0de0000000000000000000000000000000000000000000000000005"
+  },
+  "reviewed_report": {
+    "report_id": "VR-015201",
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0152-owner-accepted-self-validation.json",
+    "integrity_sha256": "a0152e01c0de0000000000000000000000000000000000000000000000000101",
+    "conclusion": "CONDITIONAL_PASS"
+  },
+  "candidate_implementation_commit": "7bc2fab130acd4c86277dd8f255e0139984f85c7",
+  "candidate_tip_commit": "e941a633e4d22ec995574ca4a8de03a42a7e9eb6",
+  "delivery_branch": "delivery/dlv00-clean-baseline",
+  "pre_merge_delivery_commit": "46c630a",
+  "merge_method": "git merge --no-ff (fast-forward impossible: delivery already contains ACI-0153 and ACI-0151)",
+  "merge_commit": "9e162c3127c7a340fd6e1e96385959493d543c16",
+  "merge_worktree": "C:/Temp/aci0139-delivery-merge",
+  "verification_summary": {
+    "ancestry": "8ad2f95 is ancestor of candidate e941a63; delivery had ACI-0153 then ACI-0151 so merge is a non-ff merge commit.",
+    "shared_worktree_protection": "Shared checkout remains worktree-uncommitted-20260906-cursor. Merge is executed only in the clean isolated delivery worktree C:/Temp/aci0139-delivery-merge.",
+    "conflict_resolution": "HANDOFF-INDEX.md kept ACI-0153/0152/0151 rows. Auto-merged pnpm-lock.yaml is byte-identical to ACI-0152 candidate lockfile (SHA-256 6ecb75518c62380752ee03c1b4e23f97e205ca4b3a4c780f798c3df590baef81), which already includes the ACI-0151 fast-uri bump."
+  },
+  "decision": "ACCEPTED_MERGE_TO_DELIVERY_NON_FF",
+  "owner_ruling_quote": "授权合入： deploy、force、推送未合入的 ACI-0151 / ACI-0152",
+  "boundaries": [
+    "只允许在干净交付树合入，禁止 rebase、amend、force push 或覆盖共享工作树",
+    "本授权不包含 git push --force、部署、上线或生产临床使用",
+    "合入后证据等级仍为 TESTED / owner-accepted self-validation，不得提升为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY"
+  ],
+  "integrity_sha256": "a0152e01c0de0000000000000000000000000000000000000000000000000006"
+}

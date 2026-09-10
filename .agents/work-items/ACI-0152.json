@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0152",
   "title": "ACI-0152 Fastify 5.12.x 生产依赖中危补丁",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "MODERATE",
   "scope": {
     "scope_type": "PROJECT",
@@ -15,8 +15,7 @@
   "non_goals": [
     "不升级到 Fastify 6 或夹带无关依赖大版本升级",
     "不修改业务代码、API、迁移、权限、审计或临床安全契约，除非 numeric trustProxy 破坏性变更强制最小调整",
-    "不代替 ACI-0151 的独立验收与合入",
-    "不 merge、push、deploy 或声称生产就绪"
+    "不 deploy 或声称生产就绪"
   ],
   "allowed_paths": [
     "services/integration/package.json",
@@ -24,27 +23,40 @@
     ".agents/work-items/ACI-0152.json",
     ".agents/work-items/task-requests/ACI-0152.json",
     ".agents/work-items/approvals/ACI-0152-owner-execution-authorization.json",
+    ".agents/work-items/approvals/ACI-0152-owner-final-acceptance.json",
+    ".agents/work-items/approvals/ACI-0152-owner-delivery-merge-authorization.json",
+    ".agents/work-items/approvals/ACI-0152-owner-remote-push-authorization.json",
     ".agents/work-items/agent-outputs/ACI-0152.json",
     ".agents/work-items/evidence/ACI-0152-self-validation.md",
     ".agents/work-items/handoffs/ACI-0152.md",
-    ".agents/work-items/handoffs/HANDOFF-INDEX.md"
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/validation-reports/ACI-0152-owner-accepted-self-validation.json",
+    ".agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md"
   ],
   "forbidden_actions": [
     "禁止降低 audit-level、跳过审计或删除测试来获得绿色结果",
     "禁止使用无必要的全局 pnpm override 或升级到 Fastify 6",
-    "禁止实施者自我最终验收、merge、push 或 deploy"
+    "禁止实施者自我最终验收",
+    "禁止 git push --force 或 deploy",
+    "禁止把 VR-015201 误报为另一 AI 的独立复核"
   ],
   "acceptance_criteria": [
     "fastify 解析不低于 5.12.1",
     "pnpm audit --prod 不再报告 GHSA-w2qp-rph6-63g4 与 GHSA-3m5p-2c4r-xxw2",
     "仓库未使用 numeric trustProxy，或已做最小兼容调整",
     "Integration 测试、类型检查和构建通过",
-    "非 cursor@host 主体针对最终 exact candidate 出具独立 ValidationReport"
+    "owner-authorized merge onto delivery/dlv00-clean-baseline despite missing independent AI review",
+    "ordinary non-force push of delivery/dlv00-clean-baseline is owner-authorized; deploy remains unauthorized"
   ],
   "safe_default": "STOP_NO_MERGE",
   "implementation_principal": "cursor@host",
-  "validation_principal": "codex@host",
+  "validation_principal": "project_owner@ai-clinic-os",
   "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0152-owner-final-acceptance.json",
+    "integrity_sha256": "a0152e01c0de0000000000000000000000000000000000000000000000000005"
+  },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0152.json",
     "integrity_sha256": "171b15cebff62eb72f922638b82dcfa2430394ba78b5219c90c8074c54f46ae6"
@@ -57,7 +69,19 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0152.json",
     "integrity_sha256": "0dc74f21b5d807eb8af96d2957074f1cc47b486475547b869a54d29bb06be967"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0152-owner-accepted-self-validation.json",
+    "integrity_sha256": "a0152e01c0de0000000000000000000000000000000000000000000000000101"
+  },
+  "delivery_merge_authorization_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0152-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "a0152e01c0de0000000000000000000000000000000000000000000000000006"
+  },
+  "remote_push_authorization_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0152-owner-remote-push-authorization.json",
+    "integrity_sha256": "a0152e01c0de0000000000000000000000000000000000000000000000000007"
+  },
   "dependencies": ["ACI-0151"],
-  "notes": "AWAITING_VALIDATION。实施者 cursor@host。fastify 5.11.3→5.12.3。moderate 审计无已知漏洞。传递更新含 fast-uri 3.1.7/4.1.4。未 merge、push 或 deploy。",
-  "integrity_sha256": "a0152e01c0de0000000000000000000000000000000000000000000000000004"
+  "notes": "OWNER_ACCEPTED_WITH_RESIDUAL_RISK。指定独立复核主体 codex@host 未出具报告。所有者书面授权合入。已非快进合入 delivery/dlv00-clean-baseline@9e162c3127c7a340fd6e1e96385959493d543c16。VR-015201 为 CONDITIONAL_PASS，不是独立 AI 复核。未授权 git push --force 或 deploy。",
+  "integrity_sha256": "a0152e01c0de0000000000000000000000000000000000000000000000000008"
 }

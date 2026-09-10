@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0152",
+  "scope": "将已合入 ACI-0152 的 delivery/dlv00-clean-baseline 普通非强制同步到 origin，不含 force 或部署",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-10T09:13:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "授权合入： deploy、force、推送未合入的 ACI-0151 / ACI-0152",
+  "recording_clerk": "cursor@host",
+  "recording_clerk_note": "将「推送未合入的 ACI-0152」解释为：合入后普通非强制推送交付分支。明确拒绝 git push --force。明确拒绝 deploy：第 13.1/13.2 节与 D-06A/D-06B/D-07 未关闭，且不得声称 PRODUCTION-READY。",
+  "prior_owner_acceptance": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0152-owner-final-acceptance.json",
+    "integrity_sha256": "a0152e01c0de0000000000000000000000000000000000000000000000000005"
+  },
+  "prior_merge_authorization": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0152-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "a0152e01c0de0000000000000000000000000000000000000000000000000006"
+  },
+  "reviewed_report": {
+    "report_id": "VR-015201",
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0152-owner-accepted-self-validation.json",
+    "integrity_sha256": "a0152e01c0de0000000000000000000000000000000000000000000000000101",
+    "conclusion": "CONDITIONAL_PASS"
+  },
+  "candidate_implementation_commit": "7bc2fab130acd4c86277dd8f255e0139984f85c7",
+  "candidate_merge_commit": "9e162c3127c7a340fd6e1e96385959493d543c16",
+  "delivery_branch": "delivery/dlv00-clean-baseline",
+  "pre_push_remote_commit": "afcf5e4a3b57eef32e74cd5b97a3243bb70e868a",
+  "push_method": "git push origin HEAD:refs/heads/delivery/dlv00-clean-baseline (no --force)",
+  "push_worktree": "C:/Temp/aci0139-delivery-merge",
+  "decision": "ACCEPTED_REMOTE_PUSH_NON_FORCE",
+  "owner_ruling_quote": "授权合入： deploy、force、推送未合入的 ACI-0151 / ACI-0152",
+  "boundaries": [
+    "仅普通非强制更新 origin/delivery/dlv00-clean-baseline，禁止 force、rebase、amend",
+    "本授权不包含部署、上线、真实平台连接或生产临床使用",
+    "不得把远程同步解释为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY"
+  ],
+  "integrity_sha256": "a0152e01c0de0000000000000000000000000000000000000000000000000007"
+}

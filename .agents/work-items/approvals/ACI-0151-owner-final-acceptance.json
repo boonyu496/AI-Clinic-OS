@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0151",
+  "scope": "ACI-0151 fast-uri 生产依赖漏洞最小补丁的项目所有者最终人工验收（review tip cb97d48b8513cc33ca00ed0a485e4c75826c70eb）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-10T09:13:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "授权合入： deploy、force、推送未合入的 ACI-0151 / ACI-0152",
+  "recording_clerk": "cursor@host",
+  "recording_clerk_note": "cursor@host 是 ACI-0151 的独立复核主体，不是实施者。本文件忠实记录项目所有者对已通过 VR-015101 的候选的最终验收。验收权属于 project_owner@ai-clinic-os。",
+  "candidate_base_commit": "8ad2f95fd41a309072615bc3e500fb26590fb6d7",
+  "candidate_implementation_commit": "0132ed4b4041bb0e32cb503c8de86f64add62f40",
+  "candidate_tip_commit": "cb97d48b8513cc33ca00ed0a485e4c75826c70eb",
+  "candidate_worktree": "C:/Temp/aci0151-review-efaefaf",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-015101",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0151-independent-review.json",
+      "integrity_sha256": "412d2265a37c6f6489e4904ba692f4c2b0bb0f3e163c16afaaf11f0e7e9ca01b",
+      "conclusion": "PASS",
+      "note": "非实施者 cursor@host 对 exact candidate efaefaf 的独立复核。"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "VR-015101 PASS。fast-uri 3.1.5→3.1.7、4.1.2→4.1.4；高危生产审计不再报告 fast-uri。",
+    "functional_evidence": "实现 diff 仅为 pnpm-lock.yaml；无业务代码、迁移、权限或临床安全契约变更。",
+    "evidence_level": "TESTED / independent ValidationReport PASS；不得提升为 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。",
+    "repository_state": "本指令授权将候选合入 delivery/dlv00-clean-baseline，并授权随后普通非强制 push。不授权 git push --force，不授权 deploy。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "授权合入： deploy、force、推送未合入的 ACI-0151 / ACI-0152",
+  "boundaries": [
+    "合入源仅限干净 ACI-0151 复核 tip cb97d48 及其实现/治理提交",
+    "禁止 git push --force、rebase、amend 或覆盖共享脏工作树",
+    "本验收不构成部署、第 13.1 节试点或第 13.2 节正式上线授权",
+    "不得把合入解释为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY"
+  ],
+  "integrity_sha256": "a0151e01c0de0000000000000000000000000000000000000000000000000005"
+}
