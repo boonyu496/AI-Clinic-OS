@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0166",
   "title": "ACI-0166 装配 ERP 批次 Reader 与 durable 发药核验仓储",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -60,7 +60,19 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0166.json",
     "integrity_sha256": "0166aa0a00000000000000000000000000000000000000000000000000000166"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0166-independent-review.json",
+    "integrity_sha256": "a0166e01c0de0000000000000000000000000000000000000000000000016601"
+  },
+  "final_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0166-owner-final-acceptance.json",
+    "integrity_sha256": "a0166a02c0de0000000000000000000000000000000000000000000000016602"
+  },
+  "delivery_merge_authorization": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0166-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "a0166e01c0de0000000000000000000000000000000000000000000000016606"
+  },
   "dependencies": ["ACI-0165", "ACI-0125", "ACI-0126"],
-  "notes": "实施者自证 TESTED。候选 SHA 6792bce0ccba4a85180f823359d75b7398c47789。待 antigravity@host 独立复核。未 push origin。不是 PRODUCTION-READY。",
+  "notes": "已由 antigravity@host 独立复核出具 VR-016601 PASS，经所有者最终人工验收并授权本地 fast-forward 合入 delivery/dlv00-clean-baseline。未 push origin。不是 PRODUCTION-READY。",
   "integrity_sha256": "0166aa0100000000000000000000000000000000000000000000000000000166"
 }

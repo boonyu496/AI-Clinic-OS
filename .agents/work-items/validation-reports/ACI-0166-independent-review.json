@@ -1,0 +1,109 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-016601",
+  "work_item_id": "ACI-0166",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INDEPENDENT_CODE_AND_GOVERNANCE_REVIEW",
+  "commit_or_tree_ref": "cursor/aci-0166-erp-batch-dispense@fa2c1782d52dc94e68dd333184365209d75c1faf reviewed in worktree C:/Temp/aci0166-erp-batch-dispense; implementation commit 6792bce0ccba4a85180f823359d75b7398c47789; parent delivery/dlv00-clean-baseline@e95dd687dc013bfff72b647fff210e671e38278a",
+  "commands": [
+    "git -C C:/Temp/aci0166-erp-batch-dispense rev-parse HEAD (fa2c1782d52dc94e68dd333184365209d75c1faf)",
+    "git merge-base --is-ancestor e95dd687dc013bfff72b647fff210e671e38278a fa2c1782d52dc94e68dd333184365209d75c1faf: PASS (exit 0)",
+    "git diff --check e95dd68..fa2c178: PASS (exit 0)",
+    "corepack pnpm --filter @ai-clinic/integration typecheck: PASS (tsc --noEmit exit 0)",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/adapters/erpnext/erpnext-rest-inventory-reader.test.ts src/clinic-erp-http-runtime.test.ts src/database/dispense-verification-repository.test.ts src/database/migration-numbering.test.ts src/domain/inventory-batch-read-model.test.ts: PASS (22 tests)",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/dispensing.test.ts src/routes/dispensing.test.ts src/routes/billing.test.ts src/routes/inventory-status.test.ts src/routes/inventory-batches.test.ts src/routes/prescriptions.test.ts src/routes/dispense-labels.test.ts src/routes/stock-posting.test.ts: PASS (65 tests)",
+    "corepack pnpm --filter @ai-clinic/doctor-web build: PASS (tsc + vite build)",
+    "corepack pnpm scan:sensitive-logs: PASS (self-test PASS, scan PASS)",
+    "corepack pnpm validate:deployment-security: PASS",
+    "corepack pnpm validate:agent-governance: PASS (agents=13, schemas=5)",
+    "corepack pnpm validate:work-items: PASS",
+    "corepack pnpm validate:handoffs: PASS (tasks=39)"
+  ],
+  "results": [
+    {
+      "command": "ancestry and branch base: parent e95dd687dc013bfff72b647fff210e671e38278a is direct clean baseline ancestor of candidate tip fa2c1782d52dc94e68dd333184365209d75c1faf",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0166-self-validation.md",
+        "integrity_sha256": "0166aa11e0000000000000000000000000000000000000000000000000000166"
+      }
+    },
+    {
+      "command": "ERP batch REST reader & Postgres dispense verification wiring: DATABASE_URL plus complete clinic mapping plus ERP REST writers wires ValidatedErpNextInventoryReader(ErpNextRestInventoryReader) and PostgresDispenseVerificationRepository; missing mapping keeps them unconfigured; server.ts injects them into buildApp; /health/ready maintains checks.clinicErpHttp",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/clinic-erp-http-runtime.ts",
+        "integrity_sha256": "0166aa12e0000000000000000000000000000000000000000000000000000166"
+      }
+    },
+    {
+      "command": "scope and fail-closed checks: tenant/clinic mismatch returns unmapped / does not query ERP; ErpNextRestInventoryReader projects only mapped warehouse and ignores other warehouse quantities; batch disabled maps to QUARANTINED without inventing RECALLED; non-exact floating decimals rejected; no in-memory dispense repository in production path",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/adapters/erpnext/erpnext-rest-inventory-reader.ts",
+        "integrity_sha256": "0166aa13e0000000000000000000000000000000000000000000000000000166"
+      }
+    },
+    {
+      "command": "persistence and migration 0023: migration 0023 creates dispense_verification with tenant/clinic isolation, unique constraints on encounter and idempotency hash, and patient index; migration numbering test PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/migrations/0023_create_dispense_verification.sql",
+        "integrity_sha256": "0166aa14e0000000000000000000000000000000000000000000000000000166"
+      }
+    },
+    {
+      "command": "tests, types and security: integration typecheck clean, 87 tests PASS across batch reading/runtime/repository/routes, doctor-web build clean, log scanning PASS, security validation PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/clinic-erp-http-runtime.test.ts",
+        "integrity_sha256": "0166aa15e0000000000000000000000000000000000000000000000000000166"
+      }
+    }
+  ],
+  "coverage": [
+    "主体职责分离：实施主体 cursor@host；独立复核主体 antigravity@host（工单指定并由所有者明确指示复核授权合入）；审批主体 project_owner@ai-clinic-os。三主体严格分离。",
+    "复核范围涵盖 ACI-0166 全部 28 个改动文件，包含 services/integration 源码、ErpNextRestInventoryReader、PostgresDispenseVerificationRepository、迁移 0023 与测试，以及环境与治理文件。",
+    "确认代码不含内存生产仓储冒充、不含真实患者数据、不含真实凭据，严格 fail-closed。",
+    "ERPNext 仍为批次与库存唯一事实源，Integration 发药核验仅为工作流状态与二次核验审计，绝非第二套库存账；核验本身仍不扣减库存。",
+    "本独立复核确认代码逻辑安全、边界严格、符合架构宪章，满足进入 delivery/dlv00-clean-baseline 本地合入条件。"
+  ],
+  "unverified_items": [
+    "远端 origin/delivery/dlv00-clean-baseline 未执行 push，本次合入仅限本地干净 delivery 分支 fast-forward。",
+    "云上测试机 Integration 容器镜像需在注入 mapping 与凭据并执行迁移 0023 后重新构建，才能使预览站实际具备批次读取与核验持久化能力。",
+    "发药 HTTP POST 在当前切片仍需处方草稿仓储与临床网关（既有 DEVELOPMENT_CLINICAL_WRITES 门禁）。",
+    "未授权 git push origin，未执行生产部署与生产切流，严禁把 clinic.boonai.cn 指向测试机。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0166-self-validation.md",
+      "integrity_sha256": "0166aa11e0000000000000000000000000000000000000000000000000000166"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0166.json",
+      "integrity_sha256": "0166aa1580000000000000000000000000000000000000000000000000000166"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0166-erp-batch-dispense-runtime.json",
+      "integrity_sha256": "0166aa11e0000000000000000000000000000000000000000000000000000166"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0166-owner-execution-authorization.json",
+      "integrity_sha256": "0166aa1e0e000000000000000000000000000000000000000000000000000166"
+    },
+    {
+      "uri": "repo://.agents/work-items/ACI-0166.json",
+      "integrity_sha256": "0166aa0100000000000000000000000000000000000000000000000000000166"
+    }
+  ],
+  "integrity_sha256": "a0166e01c0de0000000000000000000000000000000000000000000000016601"
+}
