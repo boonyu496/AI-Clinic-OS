@@ -10,6 +10,7 @@ interface ImportMetaEnv {
   readonly VITE_STAFF_OIDC_REDIRECT_URI?: string;
   readonly VITE_STAFF_OIDC_SCOPE?: string;
   readonly VITE_STAFF_OIDC_END_SESSION_ENDPOINT?: string;
+  readonly VITE_ALLOW_LOCAL_ROLE_SWITCHER?: string;
 }
 
 interface ImportMeta {

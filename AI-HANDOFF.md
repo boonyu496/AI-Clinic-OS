@@ -1112,3 +1112,35 @@
 - 下一步明确动作：由 `antigravity@host` 对隔离分支 `cursor/aci-0155-clinic-rule-pack` 未提交工作树独立复核。未经所有者授权禁止 merge、push、deploy。
 - 建议技能：`karpathy-guidelines`、`code-reviewer`。
 
+
+---
+
+## 2026-09-10 14:38:00 +08:00｜cursor@host｜ACI-0156 前端四角色工作台外壳重构候选待独立复核
+
+- 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单指定 `antigravity@host`。
+- 状态：`AWAITING_VALIDATION / TESTED`；隔离工作树 `C:/Temp/aci0156-role-workspaces` / 分支 `cursor/aci-0156-role-workspaces`；基线 `delivery/dlv00-clean-baseline@8ec20052854262ac66e910bed557a2dfce7cf36b`。未 git commit；未 merge、未 push origin、未 deploy。不是 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 任务目标：解耦 Doctor Web 单体 App.tsx，拆医生/护士/诊所管理员/平台管理员四角色工作台外壳；SOLO 顶栏【临床接诊】/【发药与库存】/【诊所经营】；开发/非生产受控角色走查且不签发令牌。
+- 完成结果：`App.tsx` 收为组合层；四角色独立视图；PROD 恒关闭 Role Switcher；走查不调用员工会话接口；横幅声明非服务器身份。护士/管理员不能签方。
+- 变更文件：隔离工作树 `apps/doctor-web/src/**`、`.env.example`、`docs/01-SYSTEM-ARCHITECTURE.md`、`docs/09-RBAC-PERMISSIONS.md`、ACI-0156 治理文件。共享脏树未改业务代码。
+- 实际执行的检查及结果：Doctor Web 8 files / 49 tests PASS；typecheck PASS；本工单 ESLint 0 errors；Prettier PASS（不含 `.env.example`）；治理三检 PASS（tasks=34）；`git diff --check` PASS；敏感日志扫描 PASS；本机 Vite DEV 走查：未配置 OIDC 仍显示「员工登录暂不可用」，DEV 可进入四外壳，SOLO 顶栏仅医生可见。NOT RUN：Playwright E2E；全量 verify；真实 OIDC 角色探测。
+- 数据归属/权限/审计/临床安全影响：外壳不是第二套病历或经营事实源；本地角色不是服务器身份；未改签方、发药、库存过账或日结规则；生产构建不得跳过 OIDC。
+- 阻塞或剩余风险：独立复核未执行；OIDC 会话尚不返回前端角色，真实护士登录仍默认医生外壳直至后续切片（服务端仍 fail-closed）；生命体征写入未新增。未授权 merge/push/deploy。
+- 下一步明确动作：由 `antigravity@host` 对隔离分支 `cursor/aci-0156-role-workspaces` 未提交工作树独立复核。未经项目所有者另行明确书面指令，严禁 merge、push origin 或 deploy。
+- 建议技能：`karpathy-guidelines`、`code-reviewer`。
+
+
+---
+
+## 2026-09-10 14:50:00 +08:00｜cursor@host｜ACI-0156 四角色外壳+会话角色+护士体征候选待独立复核
+
+- 执行 AI 身份：cursor@host（实施者）；独立验证主体必须非 cursor@host，工单指定 `antigravity@host`。
+- 状态：AWAITING_VALIDATION / TESTED；隔离工作树 C:/Temp/aci0156-role-workspaces / 分支 cursor/aci-0156-role-workspaces；基线 delivery/dlv00-clean-baseline@8ec20052854262ac66e910bed557a2dfce7cf36b。尚未建立 git 提交；未 merge、未 push origin、未 deploy。不是 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。
+- 任务目标：按所有者指令补齐上一轮剩余项后统一复核：正式员工会话返回工作台角色；护士生命体征走既有 ACI-0114 写入契约。
+- 完成结果：POST/GET /v1/staff-identity/sessions* 增加服务器推导 workspaceRole（医生优先，缺失为 null）；Doctor Web 正式登录按该字段挂载外壳，缺失 fail-closed 不默认医生；护士体征 UI 调用 GET/POST vital-signs，不走 clinical-history，不能签方。
+- 变更文件：隔离工作树 pps/doctor-web/src/**、services/integration/src/domain/workspace-role.ts、services/integration/src/routes/staff-identity.ts、docs/01-*、docs/05-*、docs/09-*。共享脏树未改业务代码。
+- 实际执行的检查及结果：Doctor Web 9 files / 52 tests PASS；Integration workspace-role+staff-identity 21 PASS；typecheck PASS；本工单 ESLint 0；Prettier PASS；治理三检 PASS（tasks=34）；git diff --check PASS；敏感日志扫描 PASS；本机 Vite DEV 护士体征页要求先确认 Encounter。NOT RUN：Playwright E2E；全量 verify；真实 OIDC live。
+- 数据归属/权限/审计/临床安全影响：workspaceRole 不是权限证明；服务端授权仍 fail-closed；生命体征仍写入 Medplum；护士不能签病历/诊断/处方。本地走查仍不签发令牌。
+- 阻塞或剩余风险：独立复核未执行；真实 IdP 角色映射未 live 验证。未授权 merge/push/deploy。
+- 下一步明确动作：由 `antigravity@host` 对隔离分支 cursor/aci-0156-role-workspaces 未提交工作树独立复核。未经项目所有者另行明确书面指令，严禁 merge、push origin 或 deploy。
+- 建议技能：karpathy-guidelines、code-reviewer。
+

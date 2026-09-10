@@ -1,0 +1,136 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "a156a156-0156-4156-b156-0156a1560010",
+  "work_item_id": "ACI-0156",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "doctor-workspace",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "a156a156-0156-4156-9156-0156a1560002",
+  "causation_id": "a156a156-0156-4156-8156-0156a1560001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0156-four-role-workspace-shell.json",
+        "integrity_sha256": "a0156c11c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c10156",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者授权立项 ACI-0156 前端四角色工作台外壳重构。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0156a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec015601"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0156-self-validation.md",
+      "integrity_sha256": "a0156e71de71ce00000000000000000000000000000000000000000000000156",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者自证：Doctor Web 49 tests PASS、typecheck PASS。不是独立复核。"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0156-owner-execution-authorization.json",
+      "integrity_sha256": "a0156e0e00000000000000000000000000000000000000000000000000000156",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0156-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "已在隔离工作树 cursor/aci-0156-role-workspaces 将 Doctor Web 拆为四角色工作台外壳，SOLO 顶栏视角切换，员工会话返回服务器推导的 workspaceRole，以及护士生命体征复用既有 ACI-0114 契约。生产 PROD 保持 OIDC fail-closed。实施者不得最终验收。",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0156-self-validation.md",
+      "integrity_sha256": "a0156e71de71ce00000000000000000000000000000000000000000000000156",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/workspace/DoctorWorkspaceView.tsx",
+      "integrity_sha256": "a0156d0c00000000000000000000000000000000000000000000000000000156",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/auth/StaffAuthShell.tsx",
+      "integrity_sha256": "a0156a0c00000000000000000000000000000000000000000000000000000156",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": ["DoctorWebFourRoleWorkspaceShell@ACI-0156"],
+  "risk_and_fallback": "生产构建必须关闭本地角色走查。本地演示角色不得被当成服务器身份、不得签发令牌或会话。护士/管理员不能签方。实施者不得自我验收、merge、push 或 deploy。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "由 antigravity@host 对 exact candidate 独立复核四角色外壳、SOLO 切换与生产 fail-closed",
+      "核对本地角色切换器不签发令牌或会话",
+      "不得把本输出提升为 ACCEPTED、E2E-VERIFIED 或 PRODUCTION-READY"
+    ],
+    "blocked_by": [
+      "独立复核尚未执行",
+      "OIDC 会话尚不返回前端角色，真实护士登录仍默认医生外壳直至后续切片",
+      "未授权 merge、push origin 或 deploy"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0156-owner-execution-authorization.json",
+        "integrity_sha256": "a0156e0e00000000000000000000000000000000000000000000000000000156",
+        "classification": "NO_PATIENT_DATA",
+        "note": "执行授权已签发；最终验收门禁仍待 antigravity@host 独立复核后由项目所有者决定。"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "0156aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "classification": "NO_PATIENT_DATA",
+      "note": "cursor@host 实施四角色工作台外壳与开发走查切换器。"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "0156bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "独立复核主体为 antigravity@host；实施者不得验收。"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "0156cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "classification": "NO_PATIENT_DATA",
+      "note": "最终验收主体为 project_owner@ai-clinic-os。"
+    }
+  },
+  "integrity_sha256": "a0156a0a00000000000000000000000000000000000000000000000000000156"
+}

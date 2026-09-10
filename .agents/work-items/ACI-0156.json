@@ -1,0 +1,76 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0156",
+  "title": "ACI-0156 前端四角色工作台外壳重构",
+  "construction_phase": "UI",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "doctor-workspace",
+  "objective": "在隔离干净基线 8ec2005 上将 Doctor Web 单体 App.tsx 拆为医生/护士/诊所管理员/平台管理员四角色工作台外壳，提供 SOLO 顶栏视角切换，并在开发/非生产提供不签发令牌的受控角色走查。",
+  "non_goals": [
+    "不新增签方、发药、库存过账或日结领域规则",
+    "不在生产构建中跳过 OIDC 或签发模拟令牌",
+    "不把外壳做成第二套病历或经营事实源",
+    "不直接推送交付分支、不部署生产"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/**",
+    "apps/doctor-web/e2e/**",
+    ".env.example",
+    "docs/01-SYSTEM-ARCHITECTURE.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/governance/**",
+    "services/integration/src/domain/workspace-role.ts",
+    "services/integration/src/domain/workspace-role.test.ts",
+    "services/integration/src/routes/staff-identity.ts",
+    "services/integration/src/routes/staff-identity.test.ts",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止生产构建跳过 OIDC 或使用模拟员工身份进入工作台",
+    "禁止签发访问令牌或员工会话给本地角色切换器",
+    "禁止护士/管理员/AI 签署病历、诊断或处方",
+    "禁止实施者对自己的高风险候选做最终验收"
+  ],
+  "acceptance_criteria": [
+    "四角色工作台为独立视图组件，不再以 7 个混杂 Tab 作为医生主路径",
+    "SOLO 医生顶栏可切换临床接诊 / 发药与库存 / 诊所经营",
+    "import.meta.env.PROD 关闭本地角色走查，且不签发令牌或会话",
+    "Doctor Web 既有接诊/药品/收支/诊所管理单测通过",
+    "正式员工会话返回服务器推导的 workspaceRole，前端不得在角色缺失时默认医生外壳",
+    "护士生命体征走既有 ACI-0114 GET/POST vital-signs，不走医生专属 clinical-history，也不能签方",
+    "由 antigravity@host 独立复核；实施者不得最终验收"
+  ],
+  "safe_default": "MANUAL_WORKFLOW",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0156-four-role-workspace-shell.json",
+    "integrity_sha256": "a0156c11c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c10156"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0156.json",
+    "integrity_sha256": "a0156f0f00000000000000000000000000000000000000000000000000000156"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0156-owner-execution-authorization.json",
+    "integrity_sha256": "a0156e0e00000000000000000000000000000000000000000000000000000156"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0156.json",
+    "integrity_sha256": "a0156a0a00000000000000000000000000000000000000000000000000000156"
+  },
+  "dependencies": ["ACI-0109", "ACI-0143", "ACI-0154"],
+  "notes": "隔离候选由 cursor@host 实施完成，已补齐会话 workspaceRole 与护士 vital-signs UI；必须由非 cursor@host 主体独立复核。本地角色不是服务器身份。未 merge、未 push origin、未 deploy。",
+  "integrity_sha256": "a015601c0de00000000000000000000000000000000000000000000000000156"
+}

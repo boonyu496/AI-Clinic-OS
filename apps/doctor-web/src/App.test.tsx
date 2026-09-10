@@ -60,6 +60,15 @@ function ignoreTodayBoard(
   });
 }
 
+function openWorkspaceNav(name: "药品" | "收支" | "诊所管理") {
+  fireEvent.click(
+    screen.getByRole("button", {
+      name: name === "药品" ? "发药与库存" : "诊所经营",
+    }),
+  );
+  fireEvent.click(screen.getByRole("button", { name }));
+}
+
 function emptyClinicalHistory(
   encounterId = "encounter-current",
   patientId = "patient-7",
@@ -1173,7 +1182,7 @@ describe("Drug Catalog page", () => {
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
-    fireEvent.click(screen.getByRole("button", { name: "药品" }));
+    openWorkspaceNav("药品");
 
     expect(
       await screen.findByRole("heading", { name: "药品目录" }),
@@ -1220,7 +1229,9 @@ describe("Drug Catalog page", () => {
       `/api/v1/drugs/${catalogItem.id}/inventory-status`,
     );
     expect(
-      screen.queryByRole("button", { name: /发药|预留|入库|出库|调整库存/ }),
+      screen.queryByRole("button", {
+        name: /预留|入库|出库|调整库存|发药确认/,
+      }),
     ).not.toBeInTheDocument();
   });
 
@@ -1245,7 +1256,7 @@ describe("Drug Catalog page", () => {
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
-    fireEvent.click(screen.getByRole("button", { name: "药品" }));
+    openWorkspaceNav("药品");
 
     expect(await screen.findByText("药品目录暂不可用")).toBeInTheDocument();
     expect(screen.getByText("药品目录读取服务尚未配置。")).toBeInTheDocument();
@@ -1256,27 +1267,39 @@ describe("Drug Catalog page", () => {
 
 describe("Billing Contract Shell page", () => {
   it("shows the explicit unconfigured source state without billing data or actions", async () => {
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValueOnce(
-        jsonResponse({ status: "ok", checks: { clinicalPlatform: "ok" } }),
-      )
-      .mockResolvedValueOnce(
+    const fetchMock = vi.fn((url: string) => {
+      if (String(url).includes("/health/ready")) {
+        return Promise.resolve(
+          jsonResponse({ status: "ok", checks: { clinicalPlatform: "ok" } }),
+        );
+      }
+      if (String(url).includes("/v1/billing/service-items")) {
+        return Promise.resolve(
+          jsonResponse(
+            {
+              error: {
+                code: "BILLING_PROVIDER_UNCONFIGURED",
+                message: "经营收费来源尚未配置。",
+              },
+            },
+            false,
+          ),
+        );
+      }
+      return Promise.resolve(
         jsonResponse(
           {
-            error: {
-              code: "BILLING_PROVIDER_UNCONFIGURED",
-              message: "经营收费来源尚未配置。",
-            },
+            error: { code: "UNCONFIGURED", message: "未配置" },
           },
           false,
         ),
       );
+    });
     vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
-    fireEvent.click(screen.getByRole("button", { name: "收支" }));
+    openWorkspaceNav("收支");
 
     expect(
       await screen.findByRole("region", { name: "经营收费" }),
@@ -1290,9 +1313,11 @@ describe("Billing Contract Shell page", () => {
         "当前不显示服务项目、收费记录或日报数据。临床接诊、病历和处方流程不受影响。",
       ),
     ).toBeInTheDocument();
-    expect(fetchMock.mock.calls[1]?.[0]).toBe(
-      "/api/v1/billing/service-items?active=true",
-    );
+    expect(
+      fetchMock.mock.calls.some((call) =>
+        String(call[0]).includes("/v1/billing/service-items"),
+      ),
+    ).toBe(true);
     expect(screen.queryByText("今日收入")).not.toBeInTheDocument();
     expect(screen.queryByText(/现金/)).not.toBeInTheDocument();
     expect(screen.queryByText(/利润/)).not.toBeInTheDocument();
@@ -1402,7 +1427,7 @@ describe("Billing Contract Shell page", () => {
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
-    fireEvent.click(screen.getByRole("button", { name: "收支" }));
+    openWorkspaceNav("收支");
 
     expect(await screen.findByText("经营收费来源已就绪")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "创建收费单" }));
@@ -1491,7 +1516,7 @@ describe("Clinic Admin read-only page", () => {
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
-    fireEvent.click(screen.getByRole("button", { name: "诊所管理" }));
+    openWorkspaceNav("诊所管理");
 
     expect(
       await screen.findByRole("heading", { name: "诊所管理" }),
@@ -1563,7 +1588,7 @@ describe("Clinic Admin read-only page", () => {
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
-    fireEvent.click(screen.getByRole("button", { name: "诊所管理" }));
+    openWorkspaceNav("诊所管理");
 
     expect(await screen.findByText("诊所资料尚未配置")).toBeInTheDocument();
     expect(screen.getByText("工作人员名单暂不可用")).toBeInTheDocument();
@@ -1744,6 +1769,85 @@ describe("Doctor Web login and patient-search accessibility", () => {
     fireEvent.keyDown(document, { key: "Escape" });
     expect(
       screen.queryByRole("dialog", { name: "直接接诊" }),
+    ).not.toBeInTheDocument();
+  });
+});
+
+describe("four-role workspace shell", () => {
+  it("keeps SOLO doctors on clinical intake and switches perspectives without 7 mixed tabs", async () => {
+    vi.stubGlobal(
+      "fetch",
+      ignoreTodayBoard(
+        vi.fn().mockResolvedValue(
+          jsonResponse({
+            status: "ok",
+            checks: { clinicalPlatform: "ok" },
+          }),
+        ),
+      ),
+    );
+
+    render(<App />);
+    expect(await screen.findByText("● 临床平台就绪")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "临床接诊" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(
+      screen.getByRole("button", { name: "接诊看板" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "知识库" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "首页" }),
+    ).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "发药与库存" }));
+    expect(
+      await screen.findByRole("heading", { name: "药品目录" }),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "诊所经营" }));
+    expect(
+      await screen.findByRole("heading", { name: "诊所管理" }),
+    ).toBeInTheDocument();
+  });
+
+  it("renders nurse, clinic-admin and platform-admin shells without prescription signing copy as the home view", async () => {
+    vi.stubGlobal(
+      "fetch",
+      ignoreTodayBoard(
+        vi.fn().mockResolvedValue(
+          jsonResponse({
+            status: "ok",
+            checks: { clinicalPlatform: "ok" },
+          }),
+        ),
+      ),
+    );
+
+    const { rerender } = render(<App workspaceRole="NURSE" />);
+    expect(await screen.findByText("早上好，值班护士")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "候诊排队" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "临床接诊" }),
+    ).not.toBeInTheDocument();
+
+    rerender(<App workspaceRole="CLINIC_ADMIN" />);
+    expect(
+      await screen.findByRole("heading", { name: "诊所管理" }),
+    ).toBeInTheDocument();
+
+    rerender(<App workspaceRole="PLATFORM_ADMIN" />);
+    expect(
+      await screen.findByRole("heading", { name: "服务就绪探针" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("不包含")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "＋ 直接接诊" }),
     ).not.toBeInTheDocument();
   });
 });

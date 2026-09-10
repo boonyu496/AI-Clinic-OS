@@ -15,5 +15,6 @@ describe("Doctor Web accessibility layout contract", () => {
     expect(styles).toContain("min-height: var(--clinic-touch-min)");
     expect(styles).toContain(".font-scale-control");
     expect(styles).toContain(".skip-link");
+    expect(styles).toContain(".perspective-switcher");
   });
 });

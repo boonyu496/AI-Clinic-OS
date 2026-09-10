@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0156-FOUR-ROLE-WORKSPACE-SHELL",
+  "work_item_id": "ACI-0156",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "MANUAL_WORKFLOW",
+  "authorization_source": "direct project-owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "建议工单 1（如：ACI-0156 前端四角色工作台外壳重构）：解耦单体 App.tsx，拆四角色工作台，SOLO 视角切换，开发/非生产受控 Role Switcher",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "required_evidence": [
+    "四角色工作台视图组件与 SOLO 顶栏视角切换",
+    "生产构建不得跳过 OIDC 或签发模拟令牌",
+    "Doctor Web 单测覆盖既有接诊/药品/收支/诊所管理与新增外壳",
+    "三主体分离：implementation cursor@host，validation antigravity@host，approval project_owner@ai-clinic-os"
+  ],
+  "note": "本门禁授权 Doctor Web 外壳重构与开发/演练角色走查。不是签方、发药、push origin 或生产部署授权。本地角色不是服务器身份。",
+  "integrity_sha256": "a0156c11c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c10156"
+}

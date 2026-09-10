@@ -58,7 +58,7 @@ afterEach(() => {
 
 describe("StaffAuthShell", () => {
   it("fails closed with an explicit unavailable screen when OIDC is not configured", () => {
-    render(<StaffAuthShell config={null} />);
+    render(<StaffAuthShell allowLocalRoleSwitcher={false} config={null} />);
 
     expect(
       screen.getByRole("heading", { name: "员工登录暂不可用" }),
@@ -74,6 +74,31 @@ describe("StaffAuthShell", () => {
       screen.getByRole("radio", { name: "特大号 22 像素" }),
     ).toBeInTheDocument();
     expect(screen.queryByText("早上好，陈医生")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "以医生进入" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("lets a local walkthrough skip OIDC without minting a session token", async () => {
+    const fetchMock = vi.fn((url: string) =>
+      Promise.resolve(appBackgroundResponse(url)),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<StaffAuthShell allowLocalRoleSwitcher config={null} />);
+    fireEvent.click(screen.getByRole("button", { name: "以医生进入" }));
+
+    expect(
+      await screen.findByRole("heading", { name: "早上好，陈医生" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/本地演示视角（非服务器身份）/),
+    ).toBeInTheDocument();
+    expect(
+      fetchMock.mock.calls.some((call) =>
+        String(call[0]).includes("/v1/staff-identity/sessions"),
+      ),
+    ).toBe(false);
   });
 
   it("shows an IdP callback failure without entering the clinical workspace", async () => {
@@ -111,6 +136,7 @@ describe("StaffAuthShell", () => {
             data: {
               sessionId: "session-1",
               expiresAt: "2026-09-08T13:00:00.000Z",
+              workspaceRole: "DOCTOR",
             },
           }),
         );
@@ -165,6 +191,7 @@ describe("StaffAuthShell", () => {
             data: {
               sessionId: "session-1",
               expiresAt: "2026-09-08T13:00:00.000Z",
+              workspaceRole: "DOCTOR",
             },
           }),
         );
@@ -204,6 +231,7 @@ describe("StaffAuthShell", () => {
             data: {
               sessionId: "session-1",
               expiresAt: "2026-09-08T13:00:00.000Z",
+              workspaceRole: "DOCTOR",
             },
           }),
         );
@@ -230,5 +258,84 @@ describe("StaffAuthShell", () => {
       "/api/v1/staff-identity/sessions/current/revoke",
       expect.objectContaining({ method: "POST" }),
     );
+  });
+
+  it("mounts the nurse workspace from the server session role", async () => {
+    await prepareCallback();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url === config.tokenEndpoint) {
+          return Promise.resolve(
+            jsonResponse({
+              access_token: "synthetic-access-token",
+              token_type: "Bearer",
+              expires_in: 300,
+            }),
+          );
+        }
+        if (url.includes("/v1/staff-identity/sessions")) {
+          return Promise.resolve(
+            jsonResponse({
+              data: {
+                sessionId: "session-nurse",
+                expiresAt: "2026-09-08T13:00:00.000Z",
+                workspaceRole: "NURSE",
+              },
+            }),
+          );
+        }
+        return Promise.resolve(appBackgroundResponse(url));
+      }),
+    );
+
+    render(<StaffAuthShell config={config} />);
+
+    expect(
+      await screen.findByRole("heading", { name: "早上好，值班护士" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("护士工作台 · 外壳")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "临床接诊" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("fails closed when the session omits workspaceRole instead of defaulting to the doctor shell", async () => {
+    await prepareCallback();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url === config.tokenEndpoint) {
+          return Promise.resolve(
+            jsonResponse({
+              access_token: "synthetic-access-token",
+              token_type: "Bearer",
+              expires_in: 300,
+            }),
+          );
+        }
+        if (url.includes("/v1/staff-identity/sessions")) {
+          return Promise.resolve(
+            jsonResponse({
+              data: {
+                sessionId: "session-1",
+                expiresAt: "2026-09-08T13:00:00.000Z",
+              },
+            }),
+          );
+        }
+        return Promise.resolve(appBackgroundResponse(url));
+      }),
+    );
+
+    render(<StaffAuthShell config={config} />);
+
+    expect(
+      await screen.findByRole("heading", { name: "未进入诊疗工作台" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/不会默认进入医生工作台/)).toBeInTheDocument();
+    expect(screen.queryByText("早上好，陈医生")).not.toBeInTheDocument();
   });
 });

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "approval_id": "ACI-0156-OWNER-EXECUTION-AUTHORIZATION",
+  "work_item_id": "ACI-0156",
+  "scope": "立项并执行 ACI-0156：前端四角色工作台外壳重构、SOLO 视角切换与开发/非生产受控角色走查。",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-10T14:04:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "建议工单 1（如：ACI-0156 前端四角色工作台外壳重构）",
+  "recording_clerk": "cursor@host",
+  "recording_clerk_note": "cursor@host 仅按所有者书面指令落盘立项与实施授权，不是审批主体。",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "decision": "EXECUTION_AUTHORIZED",
+  "boundaries": [
+    "禁止在 import.meta.env.PROD 下跳过 OIDC 或签发模拟访问令牌/员工会话",
+    "禁止把本地演示角色当成服务器身份或权限来源",
+    "禁止护士或管理员签方、签署病历或诊断",
+    "禁止把工作台外壳做成第二套病历或经营事实源",
+    "实施 cursor@host 不得自我最终验收；独立复核须由 antigravity@host 完成",
+    "本授权不是 merge、push origin、deploy 或生产临床使用授权"
+  ],
+  "integrity_sha256": "a0156e0e00000000000000000000000000000000000000000000000000000156"
+}

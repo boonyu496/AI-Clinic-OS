@@ -473,6 +473,29 @@ describe("staff identity lifecycle API", () => {
     });
     expect(current.statusCode).toBe(200);
     expect(current.json().data.status).toBe("ACTIVE");
+    expect(current.json().data.workspaceRole).toBe("CLINIC_ADMIN");
+    expect(issued.json().data.workspaceRole).toBe("CLINIC_ADMIN");
+  });
+
+  it("returns NURSE workspaceRole for a nurse session and does not default to DOCTOR", async () => {
+    const app = buildStaffApp({ principalResolver: resolverFor("NURSE") });
+
+    const issued = await app.inject({
+      method: "POST",
+      url: "/v1/staff-identity/sessions",
+      headers,
+    });
+    expect(issued.statusCode).toBe(200);
+    expect(issued.json().data.workspaceRole).toBe("NURSE");
+    expect(issued.json().data).not.toHaveProperty("sessionToken");
+
+    const current = await app.inject({
+      method: "GET",
+      url: "/v1/staff-identity/sessions/current",
+      headers,
+    });
+    expect(current.statusCode).toBe(200);
+    expect(current.json().data.workspaceRole).toBe("NURSE");
   });
 
   it("fails session creation closed when MFA is enabled without a confirmed enrollment", async () => {

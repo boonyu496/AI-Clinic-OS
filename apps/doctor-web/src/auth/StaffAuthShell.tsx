@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import { App } from "../App";
+import { LocalRoleSwitcher } from "./LocalRoleSwitcher";
 import { FontScaleControl } from "../display/FontScaleControl";
+import { isLocalRoleSwitcherEnabled } from "../workspace/local-role-switcher";
+import {
+  isClinicWorkspaceRole,
+  type ClinicWorkspaceRole,
+} from "../workspace/workspace-model";
 import {
   ClinicApiError,
   createStaffSession,
@@ -30,6 +36,7 @@ type AuthState =
 
 export interface StaffAuthShellProps {
   config?: StaffOidcConfig | null;
+  allowLocalRoleSwitcher?: boolean;
 }
 
 function authErrorMessage(error: unknown): string {
@@ -44,7 +51,10 @@ function isCallbackLocation(): boolean {
   return window.location.pathname === "/auth/callback";
 }
 
-export function StaffAuthShell({ config }: StaffAuthShellProps) {
+export function StaffAuthShell({
+  config,
+  allowLocalRoleSwitcher,
+}: StaffAuthShellProps) {
   const [oidcConfig] = useState<StaffOidcConfig | undefined>(() =>
     config === undefined ? readStaffOidcConfig() : (config ?? undefined),
   );
@@ -54,7 +64,28 @@ export function StaffAuthShell({ config }: StaffAuthShellProps) {
   });
   const [message, setMessage] = useState<string>();
   const [mfaCode, setMfaCode] = useState("");
+  const [walkthroughRole, setWalkthroughRole] = useState<ClinicWorkspaceRole>();
+  const [sessionRole, setSessionRole] = useState<ClinicWorkspaceRole>();
   const callbackStarted = useRef(false);
+  const localSwitcherEnabled =
+    allowLocalRoleSwitcher ?? isLocalRoleSwitcherEnabled();
+
+  function enterResolvedWorkspace(
+    workspaceRole: ClinicWorkspaceRole | null,
+  ): boolean {
+    if (!isClinicWorkspaceRole(workspaceRole)) {
+      setSessionRole(undefined);
+      setMessage(
+        "当前身份没有可进入的工作台角色。系统不会默认进入医生工作台。",
+      );
+      setState("error");
+      return false;
+    }
+    setSessionRole(workspaceRole);
+    setMessage(undefined);
+    setState("authenticated");
+    return true;
+  }
 
   async function establishServerSession(
     token: StaffAccessToken,
@@ -62,9 +93,10 @@ export function StaffAuthShell({ config }: StaffAuthShellProps) {
   ): Promise<void> {
     setClinicApiAccessToken(token.accessToken, token.expiresAt);
     try {
-      await createStaffSession(challengeCode);
-      setMessage(undefined);
-      setState("authenticated");
+      const session = await createStaffSession(challengeCode);
+      if (!enterResolvedWorkspace(session.workspaceRole)) {
+        return;
+      }
       if (isCallbackLocation()) {
         window.history.replaceState({}, document.title, "/");
       }
@@ -116,9 +148,11 @@ export function StaffAuthShell({ config }: StaffAuthShellProps) {
     event.preventDefault();
     setMessage(undefined);
     try {
-      await createStaffSession(mfaCode);
+      const session = await createStaffSession(mfaCode);
+      if (!enterResolvedWorkspace(session.workspaceRole)) {
+        return;
+      }
       setMfaCode("");
-      setState("authenticated");
       window.history.replaceState({}, document.title, "/");
     } catch (error) {
       const retryableMfaFailure =
@@ -150,13 +184,24 @@ export function StaffAuthShell({ config }: StaffAuthShellProps) {
         return;
       }
       setState("signed_out");
+      setSessionRole(undefined);
     } catch (error) {
       setMessage(authErrorMessage(error));
       setState("authenticated");
     }
   }
 
-  if (state === "authenticated" || state === "signing_out") {
+  if (walkthroughRole) {
+    return (
+      <App
+        identitySource="LOCAL_WALKTHROUGH"
+        onLogout={() => setWalkthroughRole(undefined)}
+        workspaceRole={walkthroughRole}
+      />
+    );
+  }
+
+  if ((state === "authenticated" || state === "signing_out") && sessionRole) {
     return (
       <>
         {message && (
@@ -165,8 +210,10 @@ export function StaffAuthShell({ config }: StaffAuthShellProps) {
           </div>
         )}
         <App
+          identitySource="OIDC_SESSION"
           onLogout={() => void logout()}
           signingOut={state === "signing_out"}
+          workspaceRole={sessionRole}
         />
       </>
     );
@@ -193,11 +240,14 @@ export function StaffAuthShell({ config }: StaffAuthShellProps) {
             <h1 id="login-unavailable-title">员工登录暂不可用</h1>
             <p>
               当前浏览器没有完整的 OIDC Authorization Code + PKCE
-              配置。系统不会使用模拟身份进入诊疗工作台。
+              配置。系统不会使用模拟员工身份或访问令牌进入诊疗工作台。
             </p>
             <p className="auth-hint">
               请联系管理员完成身份提供方与回调地址配置。
             </p>
+            {localSwitcherEnabled && (
+              <LocalRoleSwitcher onSelect={setWalkthroughRole} />
+            )}
           </section>
         ) : state === "mfa_required" ? (
           <form
@@ -254,6 +304,9 @@ export function StaffAuthShell({ config }: StaffAuthShellProps) {
             <Button onClick={() => void startLogin()} variant="primary">
               使用员工账号登录
             </Button>
+            {localSwitcherEnabled && (
+              <LocalRoleSwitcher onSelect={setWalkthroughRole} />
+            )}
           </section>
         )}
       </Card>

@@ -27,7 +27,7 @@ Clinical Orchestrator ---> Evidence + Safety ---> Knowledge Engine
 
 首批仓库只实现：
 
-- `apps/doctor-web`：Daily Command Center 与后续 Doctor Workspace 的入口；
+- `apps/doctor-web`：四角色内部工作台外壳（医生/护士/诊所管理员/平台管理员）与 SOLO 视角切换；正式登录按员工会话返回的 `workspaceRole` 挂载对应外壳，Daily Command Center 仍是医生接诊入口；
 - `services/integration`：统一 API、平台适配、ID mapping、幂等、重试与审计的承载服务；
 - `packages/design-tokens` 与 `packages/ui`：统一体验层基础；
 - `infra/docker`：本地数据依赖。

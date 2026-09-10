@@ -19,6 +19,7 @@ import {
   verifyTotpCode,
 } from "../domain/staff-identity-lifecycle.js";
 import { requestContextSchema } from "../domain/patient.js";
+import { resolveClinicWorkspaceRole } from "../domain/workspace-role.js";
 import { AppError } from "../errors.js";
 import type { AuthorizationService } from "../ports/authorization-service.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
@@ -73,6 +74,13 @@ function requestContext(request: FastifyRequest): ResourceScope {
     tenantId: firstHeader(request.headers["x-tenant-id"]),
     clinicId: firstHeader(request.headers["x-clinic-id"]),
   });
+}
+
+function sessionWorkspacePayload(
+  principal: AuthenticatedPrincipal,
+  context: ResourceScope,
+): { workspaceRole: ReturnType<typeof resolveClinicWorkspaceRole> } {
+  return { workspaceRole: resolveClinicWorkspaceRole(principal, context) };
 }
 
 function principalSessionHash(principal: AuthenticatedPrincipal): string {
@@ -524,6 +532,7 @@ export function registerStaffIdentityRoutes(
       data: {
         sessionId: session.id,
         expiresAt: session.expiresAt.toISOString(),
+        ...sessionWorkspacePayload(principal, context),
       },
       correlationId: request.id,
     };
@@ -567,7 +576,11 @@ export function registerStaffIdentityRoutes(
       );
     }
     return {
-      data: { sessionId: session.id, status: "ACTIVE" as const },
+      data: {
+        sessionId: session.id,
+        status: "ACTIVE" as const,
+        ...sessionWorkspacePayload(principal, context),
+      },
       correlationId: request.id,
     };
   });

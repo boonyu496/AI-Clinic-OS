@@ -535,18 +535,50 @@ async function apiRequest<T>(
   return payload;
 }
 
+const staffWorkspaceRoles = [
+  "DOCTOR",
+  "NURSE",
+  "CLINIC_ADMIN",
+  "PLATFORM_ADMIN",
+] as const;
+
+export type StaffWorkspaceRole = (typeof staffWorkspaceRoles)[number];
+
+function parseWorkspaceRole(value: unknown): StaffWorkspaceRole | null {
+  if (value == null) return null;
+  if (
+    typeof value === "string" &&
+    (staffWorkspaceRoles as readonly string[]).includes(value)
+  ) {
+    return value as StaffWorkspaceRole;
+  }
+  throw new ClinicApiError(
+    "INVALID_WORKSPACE_ROLE",
+    "服务器返回的工作台角色无法识别，系统不会默认进入医生工作台。",
+  );
+}
+
 export async function createStaffSession(mfaCode?: string): Promise<{
   sessionId: string;
   expiresAt: string;
+  workspaceRole: StaffWorkspaceRole | null;
 }> {
   const response = await apiRequest<{
-    data: { sessionId: string; expiresAt: string };
+    data: {
+      sessionId: string;
+      expiresAt: string;
+      workspaceRole?: unknown;
+    };
   }>("/v1/staff-identity/sessions", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(mfaCode ? { mfaCode } : {}),
   });
-  return response.data;
+  return {
+    sessionId: response.data.sessionId,
+    expiresAt: response.data.expiresAt,
+    workspaceRole: parseWorkspaceRole(response.data.workspaceRole),
+  };
 }
 
 export async function revokeCurrentStaffSession(): Promise<void> {
@@ -554,6 +586,70 @@ export async function revokeCurrentStaffSession(): Promise<void> {
     "/v1/staff-identity/sessions/current/revoke",
     { method: "POST" },
   );
+}
+
+export interface EncounterVitalSign {
+  id: string;
+  version: string;
+  status: "final" | "amended" | "entered-in-error";
+  code: string;
+  effectiveDateTime: string;
+  value?: number;
+  unit?: string;
+  components?: Array<{
+    code: "8480-6" | "8462-4";
+    value: number;
+    unit: "mm[Hg]";
+  }>;
+}
+
+export type VitalSignWriteInput =
+  | {
+      code: "9279-1" | "8867-4" | "2708-6" | "8310-5" | "8302-2" | "29463-7";
+      unit: "/min" | "%" | "Cel" | "cm" | "kg";
+      value: number;
+      effectiveDateTime: string;
+    }
+  | {
+      code: "85354-9";
+      effectiveDateTime: string;
+      components: Array<{
+        code: "8480-6" | "8462-4";
+        unit: "mm[Hg]";
+        value: number;
+      }>;
+    };
+
+export async function getEncounterVitalSigns(
+  patientId: string,
+  encounterId: string,
+): Promise<EncounterVitalSign[]> {
+  const response = await apiRequest<{ data: { items: EncounterVitalSign[] } }>(
+    `/v1/patients/${encodeURIComponent(patientId)}/vital-signs`,
+    {
+      headers: { "X-Care-Encounter-Id": encounterId },
+    },
+  );
+  return response.data.items;
+}
+
+export async function recordEncounterVitalSign(
+  encounterId: string,
+  vitalSign: VitalSignWriteInput,
+  idempotencyKey: string,
+): Promise<EncounterVitalSign> {
+  const response = await apiRequest<{ data: { item: EncounterVitalSign } }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/vital-signs`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify(vitalSign),
+    },
+  );
+  return response.data.item;
 }
 
 export async function searchPatients(

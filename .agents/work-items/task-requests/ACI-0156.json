@@ -1,0 +1,110 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "a156a156-0156-4156-8156-0156a1560001",
+  "work_item_id": "ACI-0156",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "doctor-workspace",
+  "correlation_id": "a156a156-0156-4156-9156-0156a1560002",
+  "causation_id": "a156a156-0156-4156-a156-0156a1560003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0156-four-role-workspace-shell.json",
+        "integrity_sha256": "a0156c11c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c10156",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者授权立项 ACI-0156 前端四角色工作台外壳重构；独立复核主体为 antigravity@host。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0156a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec015601"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0156-owner-execution-authorization.json",
+      "integrity_sha256": "a0156e0e00000000000000000000000000000000000000000000000000000156",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0156-four-role-workspace-shell.json",
+      "integrity_sha256": "a0156c11c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c10156",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0156-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "在 delivery/dlv00-clean-baseline@8ec2005 的隔离工作树完成 ACI-0156：将 Doctor Web 单体 App.tsx 拆为医生/护士/诊所管理员/平台管理员四角色工作台外壳，SOLO 顶栏视角切换，以及仅开发/非生产的受控本地角色走查。",
+  "non_goals": [
+    "不新增签方、发药、库存过账或日结领域规则",
+    "不在生产构建中跳过 OIDC 或签发模拟令牌/会话",
+    "不把工作台外壳做成第二套病历或经营事实源",
+    "不 merge、push origin 或 production deploy",
+    "不把本切片声明为 E2E-VERIFIED 或 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/**",
+    "apps/doctor-web/e2e/**",
+    ".env.example",
+    "docs/01-SYSTEM-ARCHITECTURE.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/governance/**",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止生产构建跳过 OIDC 或使用模拟员工身份进入工作台",
+    "禁止签发访问令牌或员工会话给本地角色切换器",
+    "禁止护士/管理员/AI 签署病历、诊断或处方",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "contract",
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "classification": "NO_PATIENT_DATA",
+      "note": "SOLO 与四角色权限基线；前端隐藏不能替代服务端授权。"
+    }
+  ],
+  "expected_outputs": [
+    "四角色工作台视图与 SOLO 视角切换外壳",
+    "开发/非生产本地角色走查，生产 PROD 保持 fail-closed",
+    "Doctor Web 单测与自验证证据，待 antigravity@host 独立复核"
+  ],
+  "acceptance_criteria": [
+    "DoctorWorkspaceView / NurseWorkspaceView / ClinicAdminWorkspaceView / PlatformAdminWorkspaceView 作为独立视图存在",
+    "SOLO 医生顶栏可在临床接诊、发药与库存、诊所经营之间切换，不再使用 7 个混杂 Tab 作为主路径",
+    "import.meta.env.PROD 下本地角色切换器关闭，且不签发令牌或会话",
+    "既有接诊、药品、收支、诊所管理单测保持通过",
+    "须由 antigravity@host 独立复核后才能所有者接受"
+  ],
+  "fallback": "若无法证明生产构建关闭本地角色走查，则保持 OIDC 未配置 fail-closed，不得进入工作台。",
+  "integrity_sha256": "a0156f0f00000000000000000000000000000000000000000000000000000156"
+}
