@@ -1,0 +1,144 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-011001",
+  "work_item_id": "ACI-0110",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0110-display-preferences implementation b6287c55ee33ce3f8c99b4b5876571632b2b7ce8 (tree 7451b555d8bcb1797db70ea0fb254020efede510) reviewed from clean worktree C:/Temp/aci0110-review-d448344 on branch antigravity/aci-0110-independent-review at handoff tip d4483444d76e789ff795a686362ec77efbe0921e (tree e8e23a855ca61f0b72c780b10424b74a16218e32); parent/base delivery/dlv00-clean-baseline@71d99b2b32ae448485033dbca60d245d3adc2d9f",
+  "commands": [
+    "git rev-parse HEAD == d4483444d76e789ff795a686362ec77efbe0921e",
+    "git merge-base --is-ancestor 71d99b2b32ae448485033dbca60d245d3adc2d9f HEAD",
+    "git diff --name-only 71d99b2 d448344 -- services/integration/migrations/0001*.sql..0020*.sql (empty; frozen chain unchanged)",
+    "git diff --check 71d99b2 d448344",
+    "corepack pnpm --filter @ai-clinic/design-tokens test (4 passed)",
+    "corepack pnpm --filter @ai-clinic/integration test (93 passed / 9 skipped files; 648 passed / 19 skipped tests)",
+    "corepack pnpm --filter @ai-clinic/doctor-web test (5 files / 35 passed)",
+    "corepack pnpm typecheck (ui, integration, doctor-web)",
+    "corepack pnpm lint (eslint .)",
+    "corepack pnpm exec prettier --check of non-SQL touched files",
+    "corepack pnpm validate:agent-governance",
+    "corepack pnpm validate:work-items",
+    "corepack pnpm validate:handoffs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "corepack pnpm audit --prod --audit-level=moderate",
+    "line-by-line review of design tokens, migration 0021, DisplayPreferences domain/repository/routes, authorization actions, audit catalog, and docs"
+  ],
+  "results": [
+    {
+      "command": "git ancestry and frozen migrations: 71d99b2 is ancestor of d448344; diff on migrations 0001-0020 is empty; migration 0021 is additive only",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/migrations/0021_create_display_preference.sql",
+        "integrity_sha256": "c223e432db530d0794e7d91406088efd446daa78580a5d86c08742a13af85aa4"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/design-tokens test: 4 passed; freezes three tiers (16px/1, 19px/1.1875, 22px/1.375), locks @media print --font-scale to 1",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://packages/design-tokens/font-scale.mjs",
+        "integrity_sha256": "53f584eccd7cac003a8368157eb948d58be57b6b306708de89953798a9c5bcb3"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration test: 93 files passed / 9 skipped; 648 passed / 19 skipped; domain, routes, authorization and audit catalog tests pass",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/domain/display-preferences.ts",
+        "integrity_sha256": "935383fc1a0d4cd6ec0d926fb0e12cd35813d25c45c7b406df4da64f7d74a5a8"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web test: 5 files / 35 passed; UI tests remain green",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://apps/doctor-web/src/App.test.tsx",
+        "integrity_sha256": "619ed200fe7941d36bdbf2aaa98035feebd4cf98fe65dc717c413a474b4892ef"
+      }
+    },
+    {
+      "command": "corepack pnpm typecheck (ui, integration, doctor-web) and corepack pnpm lint (eslint .): 0 errors; prettier on touched files PASS; git diff --check PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/routes/display-preferences.ts",
+        "integrity_sha256": "bfa5f397dac7299316c4ca4005937ad4170b464523d046d6e78a561229bd39bf"
+      }
+    },
+    {
+      "command": "Governance gates: check-governance PASS (agents=13, schemas=5); check-work-items PASS; check-handoffs PASS (tasks=29); sensitive logs scan PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0110.json",
+        "integrity_sha256": "c16fb99bebb1d9c75ea33a958557c7a7e9b5a87975e1c56dbdf244c11bd59436"
+      }
+    },
+    {
+      "command": "corepack pnpm audit --prod --audit-level=moderate: No known vulnerabilities found",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://pnpm-lock.yaml",
+        "integrity_sha256": "6ecb75518c62380752ee03c1b4e23f97e205ca4b3a4c780f798c3df590baef81"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体 cursor@host；独立复核主体 antigravity@host；最终审批主体 project_owner@ai-clinic-os。实施者未做自我最终验收。三方主体严格分离。",
+    "复核对象固定为 exact candidate tip d4483444d76e789ff795a686362ec77efbe0921e，实现提交 b6287c55ee33ce3f8c99b4b5876571632b2b7ce8，父提交 delivery/dlv00-clean-baseline@71d99b2b32ae448485033dbca60d245d3adc2d9f。",
+    "设计令牌与打印隔离：冻结标准（16px / 1）、大号（19px / 1.1875）、特大号（22px / 1.375）；tokens.css 使用 calc(... * var(--font-scale)) 缩放间距与字号，并在 @media print 下将 --font-scale 锁为 1，确保受控打印模板不被界面字号污染。",
+    "偏好持久化与迁移：新增 0021_create_display_preference.sql，建立 display_preference 与 display_preference_audit_event 两张表，约束 tenant_id、clinic_id、principal_id 唯一及 font_scale 校验，未修改历史迁移 0001-0020。",
+    "深模块架构：PostgresDisplayPreferencesRepository 与 InMemoryDisplayPreferencesRepository 均严格按 (tenant_id, clinic_id, principal_id) 进行隔离与幂等 upsert；保存与审计在单一事务中执行，审计失败回滚并抛出 DISPLAY_PREFERENCE_AUDIT_FAILED。",
+    "路由与鉴权：GET/PUT /v1/display-preferences 通过 resolveAuthorizedPrincipal 从服务端身份解析 principal.id，不接受客户端自报；DISPLAY_PREFERENCES_READ 与 DISPLAY_PREFERENCES_WRITE 授权 DOCTOR、NURSE、CLINIC_ADMIN，不要求医师执业资格，但强制 tenant/clinic 成员关系；跨诊所拒绝 403；未配置身份/授权/仓储时明确 fail-closed 503。",
+    "幂等与并发控制：PUT 请求要求 Idempotency-Key 与 expectedVersion；未持久化时默认 version=0；同键同载荷重放保持幂等，同键不同载荷抛出 409 DISPLAY_PREFERENCE_IDEMPOTENCY_CONFLICT，版本不匹配抛出 409 DISPLAY_PREFERENCE_VERSION_CONFLICT。",
+    "审计完整性：AUDIT_COVERAGE_CATALOG 登记 DISPLAY_PREFERENCE_UPDATED 为 IMPLEMENTED，审计事件包含租户/诊所/用户、版本、档位、correlation_id 与 SHA-256 资源哈希，不含患者数据或敏感凭据。"
+  ],
+  "unverified_items": [
+    "真实 PostgreSQL 数据库迁移在本机未执行（Docker engine 不可用）；仓储逻辑与迁移已做静态语法分析与内存实现测试，需在实验室或具备数据库环境时验证实际执行。",
+    "登录页未登录时的本地偏好切换与 320px/200% 全流程 A11Y 验收属于 ACI-0111，未在 ACI-0110 范围覆盖。",
+    "集成测试中 9 项 skipped 测试为需 live lab 环境（Live ERPNext/OIDC 等）的测试，非 ACI-0110 范围。",
+    "本独立复核不构成所有者最终验收，严禁据此擅自执行 git push origin、merge 或 deploy。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0110.json",
+      "integrity_sha256": "b23c5038d36cd498cd82d8207579bb4a6ca121cde414727841abcf20edb8d537"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0110-self-validation.md",
+      "integrity_sha256": "4b290323aab61445ff0a1d7c836657e3b7cf00140222cf0fcddb65ea3152d578"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0110.json",
+      "integrity_sha256": "c16fb99bebb1d9c75ea33a958557c7a7e9b5a87975e1c56dbdf244c11bd59436"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0110-font-scale-values.json",
+      "integrity_sha256": "a17d319abb03d595e8b6f0ed212a0db4f0ce87f6fd58546fb38c0443986ff8c0"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0110-owner-execution-authorization.json",
+      "integrity_sha256": "e2e07390f78fc7f753fd6e3d3a63a345013363d1d689e7ea99f347250d838a26"
+    },
+    {
+      "uri": "repo://services/integration/migrations/0021_create_display_preference.sql",
+      "integrity_sha256": "c223e432db530d0794e7d91406088efd446daa78580a5d86c08742a13af85aa4"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/display-preferences.ts",
+      "integrity_sha256": "935383fc1a0d4cd6ec0d926fb0e12cd35813d25c45c7b406df4da64f7d74a5a8"
+    },
+    {
+      "uri": "repo://packages/design-tokens/font-scale.mjs",
+      "integrity_sha256": "53f584eccd7cac003a8368157eb948d58be57b6b306708de89953798a9c5bcb3"
+    }
+  ],
+  "integrity_sha256": "d0110e01c0de0000000000000000000000000000000000000000000000000201"
+}

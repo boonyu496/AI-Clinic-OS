@@ -1,4 +1,4 @@
-| ACI-0110 | AWAITING_VALIDATION | cursor@host 在隔离分支实施三档字体令牌与 DisplayPreferences；等待非 cursor@host 独立复核。未 merge/push/deploy。 |
+| ACI-0110 | VALIDATED_CANDIDATE | VR-011001 PASS（antigravity@host）。exact candidate d448344 / feat b6287c5 实施三档字体设计令牌（16/19/22px）与 DisplayPreferences 偏好表迁移 0021。单测/全量回归/治理三检独立复跑全绿。未 merge、未 push、未 deploy。等待项目所有者接受与合入授权。 |
 | ACI-0153 | ACCEPTED | VR-015301（CI format:check）PASS 后经项目所有者最终人工验收、授权本地合入，并授权普通非强制 push origin/delivery/dlv00-clean-baseline。未 deploy。 |
 | ACI-0152 | ACCEPTED | 实施者自证 + 所有者豁免独立 AI 复核（VR-015201 CONDITIONAL_PASS）后合入；fastify 5.11.3→5.12.3。已非快进合入 delivery/dlv00-clean-baseline@9e162c3。未授权 force/deploy。 |
 | ACI-0151 | ACCEPTED | VR-015101 PASS 后经项目所有者最终人工验收并授权合入；fast-uri 3.1.7/4.1.4。已非快进合入 delivery/dlv00-clean-baseline@46c630a。未授权 force/deploy。 |
