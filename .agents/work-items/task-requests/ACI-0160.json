@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0160a160-0160-4160-8160-0160a1600001",
+  "work_item_id": "ACI-0160",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "correlation_id": "0160a160-0160-4160-9160-0160a1600002",
+  "causation_id": "0160a160-0160-4160-a160-0160a1600003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0160-d02-test-phase.json",
+        "integrity_sha256": "0160aa11e0000000000000000000000000000000000000000000000000000160",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner authorized D-02 test-phase recording and synthetic R2 backup tooling."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0160aa1580000000000000000000000000000000000000000000000000000160"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0160-owner-execution-authorization.json",
+      "integrity_sha256": "0160aa1e0e000000000000000000000000000000000000000000000000000160",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0160-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "audit"
+        ]
+      }
+    ]
+  },
+  "objective": "Record the owner-confirmed D-02 test-phase decisions and implement a SYNTHETIC_TEST_ONLY AES-256-GCM backup packer with optional Cloudflare R2 upload that fail-closes without credentials or on non-synthetic payloads.",
+  "non_goals": [
+    "Do not point clinic.boonai.cn at the shared preview host",
+    "Do not install clinical backends on 82.156.85.60",
+    "Do not purchase SMS or upload PHI",
+    "Do not merge, push origin, deploy, or mark PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "docs/**",
+    "infra/operations/offsite-backup-r2/**",
+    "infra/operations/recovery-lab/run-recovery-drill.mjs",
+    "infra/operations/recovery-lab/README.md",
+    ".env.example",
+    "package.json",
+    "AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止上传真实患者或共享主机他站数据库",
+    "禁止把 clinic.boonai.cn 指向共享预览机",
+    "禁止实施者自我最终验收",
+    "禁止 force push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0160-owner-execution-authorization.json",
+      "integrity_sha256": "0160aa1e0e000000000000000000000000000000000000000000000000000160",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "written D-02 test-phase decision that does not close production D-02",
+    "synthetic encrypted backup tool with classification fail-closed",
+    "self-validation evidence and exact candidate awaiting independent review"
+  ],
+  "acceptance_criteria": [
+    "D-02 test-phase choices match the owner-confirmed method",
+    "self-test encrypt/decrypt passes without R2 credentials",
+    "non-synthetic and dump-like payloads are refused",
+    "no secrets are committed",
+    "candidate remains AWAITING_VALIDATION pending independent review"
+  ],
+  "fallback": "If R2 credentials are absent, skip upload and keep the local crypto evidence. Do not invent Cloudflare logins or dump host databases.",
+  "integrity_sha256": "0160aa1580000000000000000000000000000000000000000000000000000160"
+}

@@ -130,6 +130,17 @@ corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/live/a
 
 当前 compose 文件不是生产模板。
 
+## D-02 测试期（ACI-0160）
+
+测试期选择见 `docs/governance/D-02-TEST-PHASE-DECISION.md`。预览域名保持 `clinic-preview.boonai.cn`。计划生产域名 `clinic.boonai.cn` **不得**指向当前共享预览主机。测试备份只允许合成加密包上传 Cloudflare R2；正式上线改用境内异地腾讯云 COS。MFA 测试期仅 TOTP。
+
+```powershell
+corepack pnpm test:offsite-backup
+node infra/operations/offsite-backup-r2/run-offsite-backup.mjs --upload
+```
+
+`--upload` 在缺少未跟踪 R2 凭据时跳过网络并失败关闭（exit 2）。跳过不是异地副本。禁止打包真实患者或共享主机上其他站点的数据库。
+
 ## ACI-0134 安全与恢复基线
 
 `infra/security/deployment-security-baseline.json` 是可机检的 development/test 契约，不是生产配置或安全签字：

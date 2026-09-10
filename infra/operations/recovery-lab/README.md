@@ -27,4 +27,5 @@ output or environment dumps into repository evidence.
 Passing this lab does not cover Medplum, ERPNext/Marley, object storage,
 off-site copies, a production KMS, live certificate renewal, production network
 controls, or authorized reconciliation before writes resume. Those remain
-release gates.
+release gates. Test-phase synthetic offsite packing is a separate tool under
+`infra/operations/offsite-backup-r2/` and still does not authorize PHI in R2.

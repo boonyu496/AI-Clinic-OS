@@ -1144,3 +1144,18 @@
 - 下一步明确动作：由 `antigravity@host` 对隔离分支 cursor/aci-0156-role-workspaces 未提交工作树独立复核。未经项目所有者另行明确书面指令，严禁 merge、push origin 或 deploy。
 - 建议技能：karpathy-guidelines、code-reviewer。
 
+---
+
+## 2026-09-10 17:50:00 +08:00｜cursor@host｜ACI-0160 D-02 测试期决议与合成 R2 备份候选待独立复核
+
+- 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单指定 `antigravity@host`。
+- 状态：`AWAITING_VALIDATION / TESTED`；隔离工作树 `C:/Temp/aci0160-d02-backup` / 分支 `cursor/aci-0160-d02-r2-backup`；基线 `delivery/dlv00-clean-baseline@c1d6dd52f8be3a700edd47d3f4f210bc463e03fa`。未 merge、未 push origin、未 deploy。不是 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 任务目标：按所有者「同意按照你的方法做，请开始执行」落盘 D-02 测试期选择，并实现仅合成数据的加密备份工具。
+- 完成结果：书面决议已写入 `docs/governance/D-02-TEST-PHASE-DECISION.md`（生产 D-02 未关闭）。`infra/operations/offsite-backup-r2/` 仅打包 `SYNTHETIC_TEST_ONLY`，AES-256-GCM 往返通过；无 R2 凭据时 `--upload` 为 `UPLOAD_SKIPPED_NO_CREDENTIALS`（exit 2）。
+- 变更文件：隔离工作树文档、备份工具、`.env.example` 空占位、`package.json` 自测脚本、ACI-0160 治理文件。共享脏树只追加交接与在岗锁。
+- 实际执行的检查及结果：offsite self-test PASS；recovery-lab self-test PASS；治理三检 PASS（tasks=37）；敏感日志扫描 PASS；定向 Prettier PASS；`git diff --check` PASS。NOT RUN：live R2 PUT；从 R2 恢复；全量 verify；push origin；deploy。
+- 数据归属/权限/审计/临床安全影响：不读写 Medplum/ERPNext；禁止 PHI/他站 MySQL 转储；R2 仅测试期对象存储，不是境内生产备份。
+- 阻塞或剩余风险：独立复核未执行；无 R2 桶/令牌故无异地副本；`clinic.boonai.cn` 未启用；第 13.1/13.2 节未签。
+- 下一步明确动作：由 `antigravity@host` 独立复核隔离分支。未经所有者另行书面指令，严禁 merge、push origin、deploy，或把 `clinic.boonai.cn` 指向 `82.156.85.60`。若要 live 上传，请在仓库外提供 R2 凭据。
+- 建议技能：`karpathy-guidelines`、`code-reviewer`。
+

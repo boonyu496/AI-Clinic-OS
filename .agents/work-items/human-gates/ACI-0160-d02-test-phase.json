@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0160-D02-TEST-PHASE",
+  "work_item_id": "ACI-0160",
+  "state": "GRANTED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_EXECUTION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "同意按推荐方法开始执行 D-02 测试期记录与合成加密备份到 R2。",
+  "task_establishment_authorized": true,
+  "execution_authorized": true,
+  "required_evidence": [
+    "D-02 test-phase decision is written and does not close production D-02",
+    "backup payload classification is SYNTHETIC_TEST_ONLY and fail-closed against PHI dumps",
+    "AES-256-GCM round-trip self-test passes without network",
+    "missing R2 credentials skip upload without writing secrets to git",
+    "candidate receives independent review by a principal other than cursor@host"
+  ],
+  "note": "This gate authorizes test-phase recording and synthetic backup tooling only. It is not merge, push origin, force push, production DNS, SMS purchase, PHI upload, or section 13 sign-off.",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0160-owner-execution-authorization.json",
+    "integrity_sha256": "0160aa1e0e000000000000000000000000000000000000000000000000000160"
+  },
+  "integrity_sha256": "0160aa11e0000000000000000000000000000000000000000000000000000160"
+}

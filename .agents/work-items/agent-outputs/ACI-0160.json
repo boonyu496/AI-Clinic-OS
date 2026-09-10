@@ -1,0 +1,126 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0160a160-0160-4160-b160-0160a1600010",
+  "work_item_id": "ACI-0160",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0160a160-0160-4160-9160-0160a1600002",
+  "causation_id": "0160a160-0160-4160-8160-0160a1600001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0160-d02-test-phase.json",
+        "integrity_sha256": "0160aa11e0000000000000000000000000000000000000000000000000000160",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner authorized test-phase D-02 recording and synthetic backup tooling only."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0160aa1580000000000000000000000000000000000000000000000000000160"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/evidence/ACI-0160-self-validation.md",
+      "integrity_sha256": "0160aae71d000000000000000000000000000000000000000000000000000160",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Self-test evidence for synthetic encryption and skipped R2 upload."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0160-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "audit"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "已落盘 D-02 测试期决议，并实现仅合成数据的 AES-256-GCM 备份工具；无 R2 凭据时跳过上传。未关闭生产 D-02，未 push、未 deploy。",
+  "artifacts": [
+    {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/evidence/ACI-0160-self-validation.md",
+      "integrity_sha256": "0160aae71d000000000000000000000000000000000000000000000000000160",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/governance/D-02-TEST-PHASE-DECISION.md",
+      "integrity_sha256": "0160aad020000000000000000000000000000000000000000000000000000160",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "D02TestPhaseDecision@ACI-0160",
+    "SyntheticOffsiteBackupR2@ACI-0160"
+  ],
+  "risk_and_fallback": "R2 credentials were not supplied; upload remains skipped. Do not invent Cloudflare logins or dump host databases. Revalidate git tips before merge.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "non-cursor@host reviewer verifies exact candidate and synthetic-only guards",
+      "reviewer confirms no PHI dump path and no secrets committed",
+      "project owner decides acceptance and any later merge/push separately"
+    ],
+    "blocked_by": [
+      "independent review not yet performed",
+      "no merge or push authorization",
+      "no live R2 credentials supplied",
+      "production deploy remains forbidden"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0160-owner-execution-authorization.json",
+        "integrity_sha256": "0160aa1e0e000000000000000000000000000000000000000000000000000160",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Execution only; final acceptance still requires independent review."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "0160aa0100000000000000000000000000000000000000000000000000000160",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "0160aa11e0000000000000000000000000000000000000000000000000000160",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "0160aa1e0e000000000000000000000000000000000000000000000000000160",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0160aa0a00000000000000000000000000000000000000000000000000000160"
+}

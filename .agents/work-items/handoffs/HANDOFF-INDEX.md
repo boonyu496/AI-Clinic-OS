@@ -1,3 +1,4 @@
+| ACI-0160 | AWAITING_VALIDATION | D-02 测试期决议已落盘；合成 AES-256-GCM 备份工具可自测；无 R2 凭据则跳过上传。待 antigravity@host 独立复核。未 push origin、未 deploy。不是 PRODUCTION-READY。 |
 | ACI-0158 | ACCEPTED | VR-015801 PASS 后经项目所有者最终人工验收并授权本地 ff-only 合入；共享脏树/本地干净隔离交付树/origin 事实路由已分开陈述，origin@71d99b2 含 ACI-0151/0152/0153 祖先链，共享覆盖层不是业务/合入/push 来源；未 push origin、未 deploy。 |
 | ACI-0102 | ACCEPTED | VR-010201 PASS；NB-003 CLOSED（SUPERSEDED_BY_ACI-0115）。临床草稿/确认由已验收 ACI-0115@857e6d6 持有，所有者豁免历史 0102 候选复测并禁止再实现病历草稿；未 push origin、未 deploy。 |
 | ACI-0157 | ACCEPTED | VR-015701 PASS 后经项目所有者最终人工验收并授权合入；顶栏常驻三档字体控件（16/19/22px）、全局快捷键 Ctrl+Alt+/-、DisplayPreferences 同步降级、Doctor Web 排版相对单位重构，接诊卡片、药品拼音搜索下拉与处方明细表在 22px 下无截断自适应，三档 a11y layout 回归通过；未 push origin、未 deploy。 |

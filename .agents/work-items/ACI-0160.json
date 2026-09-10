@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0160",
+  "title": "ACI-0160 落盘 D-02 测试期决议并实现合成加密备份到 Cloudflare R2",
+  "construction_phase": "RELEASE_PREP",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "把所有者确认的 D-02 测试期选择写成书面决议，并实现仅 SYNTHETIC_TEST_ONLY 的 AES-256-GCM 加密包；有 R2 凭据才上传，否则跳过。",
+  "non_goals": [
+    "不关闭生产 D-02 或第 13.1/13.2 节",
+    "不把 clinic.boonai.cn 指向共享预览机",
+    "不在 82.156.85.60 安装临床后端",
+    "不采购短信、不上传 PHI",
+    "不合入 delivery、不 push origin、不 deploy"
+  ],
+  "allowed_paths": [
+    "docs/**",
+    "infra/operations/offsite-backup-r2/**",
+    "infra/operations/recovery-lab/run-recovery-drill.mjs",
+    "infra/operations/recovery-lab/README.md",
+    ".env.example",
+    "package.json",
+    "AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止打包真实患者或他站数据库",
+    "禁止把生产域名指到共享预览机",
+    "禁止实施者自我最终验收",
+    "禁止 force push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "D-02 测试期决议与所有者确认方法一致且标明非生产关闭",
+    "加密往返自测通过且无网络依赖",
+    "非合成/转储类载荷失败关闭",
+    "仓库不出现真实密钥或 R2 令牌",
+    "候选保持 AWAITING_VALIDATION，等待非 cursor@host 独立复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0160-d02-test-phase.json",
+    "integrity_sha256": "0160aa11e0000000000000000000000000000000000000000000000000000160"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0160.json",
+    "integrity_sha256": "0160aa1580000000000000000000000000000000000000000000000000000160"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0160.json",
+    "integrity_sha256": "0160aa0a00000000000000000000000000000000000000000000000000000160"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0160-owner-execution-authorization.json",
+    "integrity_sha256": "0160aa1e0e000000000000000000000000000000000000000000000000000160"
+  },
+  "notes": "实施候选待 antigravity@host 独立复核。无 R2 凭据，上传路径保持 SKIPPED。未 push origin、未 deploy、未标记 PRODUCTION-READY。",
+  "integrity_sha256": "0160aa0100000000000000000000000000000000000000000000000000000160"
+}

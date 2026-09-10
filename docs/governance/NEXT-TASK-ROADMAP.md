@@ -33,33 +33,46 @@
 21. `ACI-0156` 前端四角色工作台外壳重构已通过 VR-015601 独立复核（antigravity@host），经所有者最终人工验收并授权合入 delivery/dlv00-clean-baseline。未 push origin、未 deploy。
 22. `ACI-0157` 适老化三档字体与无障碍体验重构已通过 VR-015701 独立复核（antigravity@host），经所有者最终人工验收并授权合入 delivery/dlv00-clean-baseline。未 push origin、未 deploy。
 23. `ACI-0102` / `NB-003` 验证缺口已按所有者归档豁免关闭：临床草稿能力由已验收 `ACI-0115` 覆盖，禁止再实现病历草稿。未 push origin、未 deploy。
+24. 所有者已确认 D-02 **测试期**方案（腾讯云；预览域名 `clinic-preview.boonai.cn`；计划生产域名 `clinic.boonai.cn` 暂不解析到共享预览机；测试备份为合成加密包到 Cloudflare R2；MFA 仅 TOTP；所有者本人值守）。正式上线的独立临床机、境内 COS、短信采购仍未授权。见 `docs/governance/D-02-TEST-PHASE-DECISION.md`。
 
 ## 推荐顺序
 
-| 顺序 | Task / Gate                                | 当前状态                     | 进入下一步的条件                                                                     |
-| ---: | ------------------------------------------ | ---------------------------- | ------------------------------------------------------------------------------------ |
-|    1 | `ACI-0102` / `NB-003` 草稿验证归档豁免     | `ACCEPTED`                   | VR-010201 PASS；由 ACI-0115 覆盖，禁止再实现病历草稿。未 push origin、未 deploy      |
-|    1 | `ACI-0158` 治理事实路由与共享树只读边界    | `ACCEPTED`                   | VR-015801 PASS 后经项目所有者最终人工验收并授权本地合入。未 push origin、未 deploy   |
-|    1 | `ACI-0157` 适老化三档字体与无障碍体验重构  | `ACCEPTED`                   | VR-015701 PASS 后经项目所有者最终人工验收并授权合入。未 push origin、未 deploy       |
-|    1 | `ACI-0156` 四角色工作台外壳重构            | `ACCEPTED`                   | VR-015601 PASS 后经项目所有者最终人工验收并授权合入。未 push origin、未 deploy       |
-|    1 | `ACI-0155` 第一方 P0 核心安全规则包 + D-04 | `ACCEPTED`                   | VR-015501 PASS 后经项目所有者最终人工验收并授权合入。未 push origin、未 deploy       |
-|    1 | `ACI-0109` 四类内部工作台空骨架 + 授权负向 | `ACCEPTED`                   | 已通过 VR-010901 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |
-|    1 | `ACI-0111` 登录/患者搜索页 A11Y            | `ACCEPTED`                   | 已通过 VR-011101 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |
-|    1 | `ACI-0110` 三档字体 + DisplayPreferences   | `ACCEPTED`                   | 已本地合入 `07d11b2`。未 push origin                                                 |
-|    1 | `ACI-0144` 本机 HTTPS OIDC + Medplum       | `ACCEPTED`                   | 已本地合入 `7670b56`。不是真实平台 E2E                                               |
-|    2 | `ACI-0150` 治理事实修复                    | `ACCEPTED`                   | 已通过 VR-015001 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |
-|    3 | `ACI-0153` 全仓 Prettier 格式债务          | `ACCEPTED`                   | 已本地合入并普通非强制同步至 origin。未授权 deploy                                   |
-|    4 | `ACI-0151` fast-uri 安全补丁               | `ACCEPTED`                   | VR-015101 PASS 后非快进合入 `46c630a`。普通非强制 push 已授权；禁止 force            |
-|    5 | `ACI-0152` Fastify 5.12.3 安全补丁         | `ACCEPTED`                   | VR-015202 PASS 独立复核关闭剩余风险，已非快进合入 `9e162c3`。禁止 force/deploy       |
-|    6 | 代码基线远程同步                           | `DONE`                       | `origin/delivery/dlv00-clean-baseline` 已快进至 `71d99b2`。禁止 force；deploy 仍禁止 |
-|    7 | `ACI-0145` ERPNext/Marley 合成实验室       | `ACCEPTED`                   | 已通过 VR-014501 独立复核、所有者最终人工验收并授权本地合入。不是真实生产平台        |
-|    8 | `ACI-0146` ERP 库存过账与对账 live         | `ACCEPTED`                   | 已通过 VR-014601 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |
-|    9 | `ACI-0147` ERP 收费/收款/发票 live         | `ACCEPTED`                   | 已通过 VR-014701 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |
-|   10 | `ACI-0148` ERP 退款/作废 live              | `ACCEPTED`                   | 已通过 VR-014801 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |
-|   11 | `ACI-0149` ERP 日结只读聚合 live           | `ACCEPTED`                   | 已通过 VR-014901 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |
-|   12 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
-|   13 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
-|   14 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |
+| 顺序 | Task / Gate                                    | 当前状态                     | 进入下一步的条件                                                                                    |
+| ---: | ---------------------------------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------- |
+|    1 | `ACI-0160` D-02 测试期决议 + 合成加密备份到 R2 | `AWAITING_VALIDATION`        | 实验室 `TESTED` 候选待 `antigravity@host` 独立复核。无 R2 凭据则跳过上传。未 push origin、未 deploy |
+|    1 | `ACI-0102` / `NB-003` 草稿验证归档豁免         | `ACCEPTED`                   | VR-010201 PASS；由 ACI-0115 覆盖，禁止再实现病历草稿。未 push origin、未 deploy                     |
+|    1 | `ACI-0158` 治理事实路由与共享树只读边界        | `ACCEPTED`                   | VR-015801 PASS 后经项目所有者最终人工验收并授权本地合入。未 push origin、未 deploy                  |
+|    1 | `ACI-0157` 适老化三档字体与无障碍体验重构      | `ACCEPTED`                   | VR-015701 PASS 后经项目所有者最终人工验收并授权合入。未 push origin、未 deploy                      |
+|    1 | `ACI-0156` 四角色工作台外壳重构                | `ACCEPTED`                   | VR-015601 PASS 后经项目所有者最终人工验收并授权合入。未 push origin、未 deploy                      |
+|    1 | `ACI-0155` 第一方 P0 核心安全规则包 + D-04     | `ACCEPTED`                   | VR-015501 PASS 后经项目所有者最终人工验收并授权合入。未 push origin、未 deploy                      |
+|    1 | `ACI-0109` 四类内部工作台空骨架 + 授权负向     | `ACCEPTED`                   | 已通过 VR-010901 独立复核、所有者最终人工验收并授权本地合入。未 push origin                         |
+|    1 | `ACI-0111` 登录/患者搜索页 A11Y                | `ACCEPTED`                   | 已通过 VR-011101 独立复核、所有者最终人工验收并授权本地合入。未 push origin                         |
+|    1 | `ACI-0110` 三档字体 + DisplayPreferences       | `ACCEPTED`                   | 已本地合入 `07d11b2`。未 push origin                                                                |
+|    1 | `ACI-0144` 本机 HTTPS OIDC + Medplum           | `ACCEPTED`                   | 已本地合入 `7670b56`。不是真实平台 E2E                                                              |
+|    2 | `ACI-0150` 治理事实修复                        | `ACCEPTED`                   | 已通过 VR-015001 独立复核、所有者最终人工验收并授权本地合入。未 push origin                         |
+|    3 | `ACI-0153` 全仓 Prettier 格式债务              | `ACCEPTED`                   | 已本地合入并普通非强制同步至 origin。未授权 deploy                                                  |
+|    4 | `ACI-0151` fast-uri 安全补丁                   | `ACCEPTED`                   | VR-015101 PASS 后非快进合入 `46c630a`。普通非强制 push 已授权；禁止 force                           |
+|    5 | `ACI-0152` Fastify 5.12.3 安全补丁             | `ACCEPTED`                   | VR-015202 PASS 独立复核关闭剩余风险，已非快进合入 `9e162c3`。禁止 force/deploy                      |
+|    6 | 代码基线远程同步                               | `DONE`                       | `origin/delivery/dlv00-clean-baseline` 已快进至 `71d99b2`。禁止 force；deploy 仍禁止                |
+|    7 | `ACI-0145` ERPNext/Marley 合成实验室           | `ACCEPTED`                   | 已通过 VR-014501 独立复核、所有者最终人工验收并授权本地合入。不是真实生产平台                       |
+|    8 | `ACI-0146` ERP 库存过账与对账 live             | `ACCEPTED`                   | 已通过 VR-014601 独立复核、所有者最终人工验收并授权本地合入。未 push origin                         |
+|    9 | `ACI-0147` ERP 收费/收款/发票 live             | `ACCEPTED`                   | 已通过 VR-014701 独立复核、所有者最终人工验收并授权本地合入。未 push origin                         |
+|   10 | `ACI-0148` ERP 退款/作废 live                  | `ACCEPTED`                   | 已通过 VR-014801 独立复核、所有者最终人工验收并授权本地合入。未 push origin                         |
+|   11 | `ACI-0149` ERP 日结只读聚合 live               | `ACCEPTED`                   | 已通过 VR-014901 独立复核、所有者最终人工验收并授权本地合入。未 push origin                         |
+|   12 | D-06A / D-06B / D-07 与第 13.1 节              | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                                    |
+|   13 | 受控真实试点                                   | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                                              |
+|   14 | 第 13.2 节正式上线签字                         | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                                              |
+
+## ACI-0160 执行边界
+
+- 只记录 D-02 测试期选择，并实现合成数据 AES-256-GCM 加密包与可选 Cloudflare R2 上传。
+- 分类必须为 `SYNTHETIC_TEST_ONLY`；禁止打包真实患者、Medplum、ERPNext 或共享主机 MySQL。
+- R2 不是中国大陆存储，不得用于正式患者备份；上线备份改用境内异地腾讯云 COS。
+- 不得把 `clinic.boonai.cn` 指向 `82.156.85.60`，不得在共享预览机安装临床后端。
+- 无 R2 凭据时跳过上传并保持 fail-closed；跳过不是异地副本。
+- 实施者 `cursor@host` 不得自我最终验收、merge、push origin 或 deploy。
+- 独立复核主体为 `antigravity@host`。
+- 本切片不关闭第 13.1/13.2 节，不把证据提升为 `PRODUCTION-READY`。
 
 ## ACI-0158 执行边界
 

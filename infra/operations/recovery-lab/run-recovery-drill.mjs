@@ -9,6 +9,7 @@ import {
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const ROOT = process.cwd();
 const COMPOSE_FILE = path.join(
@@ -317,32 +318,46 @@ async function executeDrill() {
   return evidence;
 }
 
-if (process.argv.includes("--self-test")) {
-  selfTest();
-  console.log("ACI-0134 recovery drill self-test: PASS");
-} else {
+function invokedAsCli() {
+  if (!process.argv[1]) return false;
   try {
-    const evidence = await executeDrill();
-    console.log(JSON.stringify(evidence, null, 2));
-  } catch (error) {
-    const engineUnavailable = String(error).includes("docker version");
-    console.error(
-      JSON.stringify(
-        {
-          workItemId: "ACI-0134",
-          status: "FAILED",
-          errorCode: engineUnavailable
-            ? "DOCKER_ENGINE_UNAVAILABLE"
-            : "RECOVERY_DRILL_FAILED",
-          safeDefault: "STOP_NO_WRITE",
-          message: engineUnavailable
-            ? "Docker engine is unavailable; no recovery drill was executed."
-            : "Recovery drill failed; inspect the local operator console without committing raw output.",
-        },
-        null,
-        2,
-      ),
+    return (
+      path.resolve(fileURLToPath(import.meta.url)) ===
+      path.resolve(process.argv[1])
     );
-    process.exitCode = 1;
+  } catch {
+    return false;
+  }
+}
+
+if (invokedAsCli()) {
+  if (process.argv.includes("--self-test")) {
+    selfTest();
+    console.log("ACI-0134 recovery drill self-test: PASS");
+  } else {
+    try {
+      const evidence = await executeDrill();
+      console.log(JSON.stringify(evidence, null, 2));
+    } catch (error) {
+      const engineUnavailable = String(error).includes("docker version");
+      console.error(
+        JSON.stringify(
+          {
+            workItemId: "ACI-0134",
+            status: "FAILED",
+            errorCode: engineUnavailable
+              ? "DOCKER_ENGINE_UNAVAILABLE"
+              : "RECOVERY_DRILL_FAILED",
+            safeDefault: "STOP_NO_WRITE",
+            message: engineUnavailable
+              ? "Docker engine is unavailable; no recovery drill was executed."
+              : "Recovery drill failed; inspect the local operator console without committing raw output.",
+          },
+          null,
+          2,
+        ),
+      );
+      process.exitCode = 1;
+    }
   }
 }

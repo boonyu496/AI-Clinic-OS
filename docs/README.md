@@ -25,6 +25,7 @@
 | [governance/MULTI-AI-COLLABORATION-PROTOCOL.md](./governance/MULTI-AI-COLLABORATION-PROTOCOL.md) | BASELINE | 多 AI 轮流开发总纲（在岗锁、防脱轨、评审分级、归档规范） |
 | [governance/HANDOFF-PROTOCOL.md](./governance/HANDOFF-PROTOCOL.md)                               | BASELINE | 三层交接协议与执行 AI 身份                               |
 | [governance/NEXT-TASK-ROADMAP.md](./governance/NEXT-TASK-ROADMAP.md)                             | BASELINE | 下一步任务推荐顺序                                       |
+| [governance/D-02-TEST-PHASE-DECISION.md](./governance/D-02-TEST-PHASE-DECISION.md)               | DRAFT    | D-02 测试期选择；不是生产关闭或上线签字                  |
 | [ADR-INDEX.md](./adr/ADR-INDEX.md)                                                               | PROPOSED | Stage 02 决策治理索引                                    |
 
 Doctor Workspace、TCM、Pharmacy、Patient MiniApp 的详细产品规格会在对应 P0/P1 切片开始前创建，避免先写无实现约束的空文档。
