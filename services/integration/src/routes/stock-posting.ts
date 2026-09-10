@@ -114,7 +114,7 @@ function clinicDate(now: Date, timeZone: string): string | undefined {
 function actorRoleOf(
   principal: AuthenticatedPrincipal,
   context: ResourceScope,
-): "DOCTOR" | "NURSE" | "CLINIC_ADMIN" | "UNKNOWN" {
+): "DOCTOR" | "NURSE" | "CLINIC_ADMIN" | "PLATFORM_ADMIN" | "UNKNOWN" {
   const assignment = principal.roleAssignments.find(
     (item) =>
       item.active &&

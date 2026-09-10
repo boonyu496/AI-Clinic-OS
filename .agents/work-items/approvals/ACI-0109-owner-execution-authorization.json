@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "approval_id": "ACI-0109-OWNER-EXECUTION-AUTHORIZATION",
+  "work_item_id": "ACI-0109",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_by": "AI Clinic OS project owner",
+  "approved_at": "2026-09-10T10:59:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "继续执行ACI-0109",
+  "recording_clerk": "cursor@host",
+  "recording_clerk_note": "cursor@host 只记录所有者继续执行 ACI-0109 的指令；记录者不是审批主体，也不得把本记录当作独立复核或最终验收。",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "decision": "EXECUTION_AUTHORIZED",
+  "scope": "在 delivery/dlv00-clean-baseline@f6a2b10 的隔离工作树实现 IAM-01 ACI-0109：四类内部工作台受保护空骨架（platform-admin / clinic-admin / doctor / nurse）与服务器端授权中间件负向场景。队列人类门禁为无，但 HIGH 风险仍须独立复核后由项目所有者最终验收。",
+  "authorized_actions": [
+    "建立 ACI-0109 受控工单、执行授权记录、人类门禁占位与交接记录",
+    "新增 PLATFORM_ADMIN 角色与 PLATFORM_ADMIN_WORKSPACE_READ / CLINIC_ADMIN_WORKSPACE_READ / NURSE_WORKSPACE_READ 动作，医生骨架复用 DOCTOR_WORKSPACE_READ",
+    "注册 GET /v1/workspaces/{platform-admin,clinic-admin,doctor,nurse} 空骨架，共用 routes 层授权守卫",
+    "覆盖未认证/未配置、缺 scope、跨租户/跨诊所、角色互斥、无医师资格、非激活成员/岗位、AI 空角色与 x-role 提权负向场景",
+    "在隔离分支生成本地候选并交给非 cursor@host 主体独立复核"
+  ],
+  "not_authorized": [
+    "不建设患者端或任何 /patient 路由",
+    "不在本切片新增 apps/doctor-web 的 /doctor /nurse 业务页面",
+    "不把空骨架做成第二套病历或经营事实源",
+    "不通过员工邀请枚举创建 PLATFORM_ADMIN",
+    "不 merge、push origin、deploy 或标记 PRODUCTION-READY",
+    "实施者不得对自己的高风险候选做最终验收"
+  ],
+  "final_acceptance_gate": "授权属于 HIGH 风险；候选 exact SHA 必须由非 cursor@host 主体独立逐文件复核并签发 ValidationReport，之后才可请求项目所有者最终验收与本地合入。",
+  "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

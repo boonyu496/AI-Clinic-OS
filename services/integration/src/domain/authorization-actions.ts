@@ -1,4 +1,9 @@
-export const clinicRoles = ["DOCTOR", "NURSE", "CLINIC_ADMIN"] as const;
+export const clinicRoles = [
+  "DOCTOR",
+  "NURSE",
+  "CLINIC_ADMIN",
+  "PLATFORM_ADMIN",
+] as const;
 
 export type ClinicRole = (typeof clinicRoles)[number];
 
@@ -71,6 +76,9 @@ export const authorizationActionIds = {
   STAFF_SESSION_REVOKE: "STAFF_SESSION_REVOKE",
   DISPLAY_PREFERENCES_READ: "DISPLAY_PREFERENCES_READ",
   DISPLAY_PREFERENCES_WRITE: "DISPLAY_PREFERENCES_WRITE",
+  PLATFORM_ADMIN_WORKSPACE_READ: "PLATFORM_ADMIN_WORKSPACE_READ",
+  CLINIC_ADMIN_WORKSPACE_READ: "CLINIC_ADMIN_WORKSPACE_READ",
+  NURSE_WORKSPACE_READ: "NURSE_WORKSPACE_READ",
 } as const;
 
 export type AuthorizationAction =
@@ -96,7 +104,8 @@ export const authorizationActionCatalog: Record<
       | "DISPLAY_PREFERENCES"
       | "PRESCRIPTION_SAFETY"
       | "PRESCRIPTION"
-      | "DISPENSE";
+      | "DISPENSE"
+      | "INTERNAL_WORKSPACE";
     allowedRoles: readonly ClinicRole[];
     requiredQualification: ClinicalQualificationType | null;
   }
@@ -394,6 +403,21 @@ export const authorizationActionCatalog: Record<
   [authorizationActionIds.DISPLAY_PREFERENCES_WRITE]: {
     resourceKind: "DISPLAY_PREFERENCES",
     allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.PLATFORM_ADMIN_WORKSPACE_READ]: {
+    resourceKind: "INTERNAL_WORKSPACE",
+    allowedRoles: ["PLATFORM_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.CLINIC_ADMIN_WORKSPACE_READ]: {
+    resourceKind: "INTERNAL_WORKSPACE",
+    allowedRoles: ["CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.NURSE_WORKSPACE_READ]: {
+    resourceKind: "INTERNAL_WORKSPACE",
+    allowedRoles: ["NURSE"],
     requiredQualification: null,
   },
 };

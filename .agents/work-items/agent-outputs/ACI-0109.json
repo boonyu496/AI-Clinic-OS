@@ -1,0 +1,162 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "a0109109-0109-4109-8109-0109a0109010",
+  "work_item_id": "ACI-0109",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "iam-audit",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "a0109109-0109-4109-8109-0109a0109002",
+  "causation_id": "a0109109-0109-4109-8109-0109a0109001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0109-before-implementation.json",
+        "integrity_sha256": "a8cbd2dc625642b44513d5376190e78e58da6c4a4024e64dbea93bb65e1dd84c",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized ACI-0109 implementation; independent review remains BEFORE_ACCEPTANCE."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "a0109e01c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec0109a109"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0109-self-validation.md",
+      "integrity_sha256": "3051586a6e9e65c4b767cf6b62d3fd7bcce03a3d38140142385e31a4d8433301",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer self-validation only; not independent review or owner final acceptance."
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0109-owner-execution-authorization.json",
+      "integrity_sha256": "30ca00dbe5f656f417739ded12dc44a398b5344879f49e9c01b6613e6df496fc",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0109-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "Implemented IAM-01 ACI-0109 on an isolated clean baseline: four protected empty internal workspace shells, a shared Fastify-route authorization guard, PLATFORM_ADMIN in the authorization catalog, and negative tests for unconfigured identity/authorization, missing scope, cross-tenant/clinic, role mismatch, inactive membership, missing physician qualification, AI principals and x-role spoofing. Not independent review, merge, push or deploy.",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/authorization-actions.ts",
+      "integrity_sha256": "94f796fb7aa2fc6e6b7a183aad2959833c57a3d65055c5eeb798747a1c883e49",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/authorization-workspace-shell.ts",
+      "integrity_sha256": "702858d746a9147835d225bbb0c9489005b9ac93706bbdb06934268d0eaaf5a8",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/routes/authorization-guard.ts",
+      "integrity_sha256": "1fd38b608f227d07351278eabf1529eeafb2c3d58898646a79a6cc25bcfa0f4a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/routes/internal-workspaces.ts",
+      "integrity_sha256": "47cb698d069f574c3641476ec1901fffce4399e756130c324536528f4d497645",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "e0bbbdd8af8ec4ce4a60f70a75f8c5112ecc2f35fb01bed8f593677bfb6b5508",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "74a7c4d12003cb515fd0a8c68cee15df70eb93a2a5c3fa70ed73cf2cdbf28283",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0109-self-validation.md",
+      "integrity_sha256": "3051586a6e9e65c4b767cf6b62d3fd7bcce03a3d38140142385e31a4d8433301",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "InternalWorkspaceShell@aci0109-protected-empty-shell-v1"
+  ],
+  "risk_and_fallback": "Missing identity or authorization fails closed with 503. Unauthorized workspace access returns 403 without a shell DTO. Empty shells never contain patient data. Staff invitation enum is unchanged. Implementer must not self-accept.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "Independent non-cursor@host review of exact candidate SHA, workspace shell DTOs and authorization negative tests",
+      "Do not treat this as E2E-VERIFIED or PRODUCTION-READY"
+    ],
+    "blocked_by": [
+      "Independent review has not run",
+      "No apps/doctor-web /doctor or /nurse pages were added",
+      "Real OIDC/OIDC-mapped PLATFORM_ADMIN principals were not live-tested"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0109-owner-execution-authorization.json",
+        "integrity_sha256": "30ca00dbe5f656f417739ded12dc44a398b5344879f49e9c01b6613e6df496fc",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Execution authorized; independent review and final acceptance still required."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "classification": "NO_PATIENT_DATA",
+      "note": "cursor@host implemented ACI-0109."
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Independent review assigned to antigravity@host; not yet executed."
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "classification": "NO_PATIENT_DATA",
+      "note": "project_owner@ai-clinic-os authorized execution, not final acceptance."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "a0109e01c0de0000000000000000000000000000000000000000000000000110"
+}

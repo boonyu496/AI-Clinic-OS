@@ -23,6 +23,8 @@
 | 用户与机构设置               |  限定  |       禁止       |              允许              |
 | 本人界面字体档位             |  允许  |       允许       |              允许              |
 
+`PLATFORM_ADMIN` 不是上表日常临床角色。ACI-0109 仅允许其读取平台管理员空骨架；默认不得查看患者临床内容，不得自授医师资格，也不得通过员工邀请创建该角色。
+
 SOLO 模式允许 DOCTOR 完成全部 P0 日常操作；这不意味着医生确认权限可以委托给非医师角色。上表「发药/库存/采购入库/盘点」草稿曾允许单独管理员发药；ACI-0126 发药核验对该动作取更严解释：单独 `CLINIC_ADMIN` 禁止。
 
 ## 访问条件
@@ -68,6 +70,11 @@ SOLO 模式允许 DOCTOR 完成全部 P0 日常操作；这不意味着医生确
 - `PRINT_RETRY` / `BARCODE_SCAN`：同范围 `DOCTOR` 或 `NURSE` 可记录/重试打印并提交 HID 扫码查找。单独管理员与 AI 默认拒绝。打印重试不是签方；扫码不是发药或收费。
 - `BILLING_OPENING_RECEIVABLE_IMPORT`：同范围 `DOCTOR` 或 `CLINIC_ADMIN` 可导入期初应收。护士与 AI 默认拒绝。该授权不得用于绕过普通就诊收费的 ERP Item Price。
 - `DISPLAY_PREFERENCES_READ` / `DISPLAY_PREFERENCES_WRITE`：同范围 `DOCTOR`、`NURSE` 或 `CLINIC_ADMIN` 可读取或更新本人界面字体档位。AI 默认拒绝。不得读写其他 principal，不得把该偏好提升为患者、病历或打印模板事实。
+- `PLATFORM_ADMIN_WORKSPACE_READ`：仅同范围 `PLATFORM_ADMIN` 可读取平台管理员空骨架。不授予患者临床内容读取，不得自授医师资格。单独医生、护士、诊所管理员与 AI 默认拒绝。
+- `CLINIC_ADMIN_WORKSPACE_READ`：仅同范围 `CLINIC_ADMIN` 可读取诊所管理员空骨架。该授权不授予签病历、诊断或处方。
+- `NURSE_WORKSPACE_READ`：仅同范围 `NURSE` 可读取护士空骨架；进入空骨架不要求 `REGISTERED_NURSE`。护士仍不得签诊断、正式病历或处方。
+- 医生空骨架复用既有 `DOCTOR_WORKSPACE_READ`（同范围 `DOCTOR + PHYSICIAN`）。护士、诊所管理员、平台系统管理员与无医师资格医生默认拒绝。
+- 四类内部工作台互相排斥：前端隐藏路由或 `x-role` 不能替代服务端拒绝。员工邀请仍只允许 `DOCTOR`、`NURSE`、`CLINIC_ADMIN`。
 - 前端隐藏「签署正式处方」不能替代服务端拒绝。Feature flag 不得关闭签方资格或 Safety Engine 阻断。
 
 ## ACI-0117 问诊录音权限

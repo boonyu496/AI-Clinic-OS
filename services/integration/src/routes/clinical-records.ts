@@ -170,9 +170,18 @@ function clinicalActor(
       false,
     );
   }
+  const role = eligible.assignment.role;
+  if (role !== "DOCTOR" && role !== "NURSE") {
+    throw new AppError(
+      403,
+      "PERMISSION_DENIED",
+      "缺少当前诊所有效临床资格或 PractitionerRole 绑定。",
+      false,
+    );
+  }
   return {
     id: principal.id,
-    role: eligible.assignment.role,
+    role,
     practitionerRoleReference: eligible.qualification
       .practitionerReference as `PractitionerRole/${string}`,
   };

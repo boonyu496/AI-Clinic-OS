@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0109",
+  "title": "ACI-0109 四类内部路由骨架与服务器端授权中间件负向场景",
+  "construction_phase": "API",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "iam-audit",
+  "objective": "在隔离干净基线 f6a2b10 上实现 IAM-01 的 ACI-0109：四类内部工作台受保护空骨架与服务器端授权中间件负向场景，不建设患者端，不新增 doctor-web 业务页面。",
+  "non_goals": [
+    "不建设患者端或任何 /patient 路由",
+    "不在本切片新增 apps/doctor-web 的 /doctor /nurse 业务页面",
+    "不把空骨架做成第二套病历或经营事实源",
+    "不通过员工邀请枚举创建 PLATFORM_ADMIN",
+    "不 merge、push origin、deploy 或标记 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "services/integration/src/routes/**",
+    "services/integration/src/domain/authorization*",
+    "services/integration/src/app.ts",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止把空骨架做成第二套病历或经营事实源",
+    "禁止信任调用方自报的角色、租户或诊所",
+    "禁止通过员工邀请创建 PLATFORM_ADMIN",
+    "禁止在普通日志中写入患者标识、密钥或未脱敏对象",
+    "禁止实施者对自己的高风险候选做最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "四类内部工作台返回受保护空骨架且 containsPatientData=false",
+    "身份未配置或授权未配置时 503 失败关闭",
+    "跨租户/跨诊所、角色互斥、未激活岗位或成员、无医师资格进入医生骨架、AI 空角色与 x-role 提权均 403",
+    "员工邀请枚举仍不含 PLATFORM_ADMIN",
+    "候选保持 AWAITING_VALIDATION，等待非 cursor@host 独立复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0109-before-implementation.json",
+    "integrity_sha256": "a8cbd2dc625642b44513d5376190e78e58da6c4a4024e64dbea93bb65e1dd84c"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0109.json",
+    "integrity_sha256": "c43c3b509a8b3045169b8a264d688e17a10b04b2a99bf4a94aabd480319c068d"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0109-owner-execution-authorization.json",
+    "integrity_sha256": "30ca00dbe5f656f417739ded12dc44a398b5344879f49e9c01b6613e6df496fc"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0109.json",
+    "integrity_sha256": "af0550d09f376c4a7d4a2cb8fca9f9f2c4f17878f30f9cb15234491c85d84d45"
+  },
+  "dependencies": ["ACI-0107"],
+  "notes": "AWAITING_VALIDATION。实施者自证 TESTED；独立复核未执行。未 merge、未 push origin、未 deploy。",
+  "integrity_sha256": "a0109e01c0de0000000000000000000000000000000000000000000000000301"
+}

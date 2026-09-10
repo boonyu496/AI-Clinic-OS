@@ -1,0 +1,118 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "a0109109-0109-4109-8109-0109a0109001",
+  "work_item_id": "ACI-0109",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "iam-audit",
+  "correlation_id": "a0109109-0109-4109-8109-0109a0109002",
+  "causation_id": "a0109109-0109-4109-8109-0109a0109003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0109-before-implementation.json",
+        "integrity_sha256": "a8cbd2dc625642b44513d5376190e78e58da6c4a4024e64dbea93bb65e1dd84c",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized ACI-0109 implementation; independent review remains BEFORE_ACCEPTANCE."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "a0109e01c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec0109a109"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0109-owner-execution-authorization.json",
+      "integrity_sha256": "30ca00dbe5f656f417739ded12dc44a398b5344879f49e9c01b6613e6df496fc",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0109-before-implementation.json",
+      "integrity_sha256": "a8cbd2dc625642b44513d5376190e78e58da6c4a4024e64dbea93bb65e1dd84c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md#3",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Delivery plan four internal workbenches: platform-admin, clinic-admin, doctor, nurse."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0109-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "Implement IAM-01 ACI-0109 on the isolated clean baseline: four protected empty internal workspace shells with a shared server-side authorization guard and negative cases for unconfigured identity/authorization, missing scope, cross-tenant/clinic, role mismatch, inactive membership/role, missing physician qualification, AI principals, and caller-reported role headers.",
+  "non_goals": [
+    "不建设患者端或任何 /patient 路由",
+    "不在本切片新增 apps/doctor-web 的 /doctor /nurse 业务页面",
+    "不把空骨架做成第二套病历或经营事实源",
+    "不通过员工邀请枚举创建 PLATFORM_ADMIN",
+    "不 merge、push origin、deploy 或标记 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "services/integration/src/routes/**",
+    "services/integration/src/domain/authorization*",
+    "services/integration/src/app.ts",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止把空骨架做成第二套病历或经营事实源",
+    "禁止信任调用方自报的角色、租户或诊所",
+    "禁止通过员工邀请创建 PLATFORM_ADMIN",
+    "禁止在普通日志中写入患者标识、密钥或未脱敏对象",
+    "禁止实施者对自己的高风险候选做最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0109-owner-execution-authorization.json",
+      "integrity_sha256": "30ca00dbe5f656f417739ded12dc44a398b5344879f49e9c01b6613e6df496fc",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "GET /v1/workspaces/platform-admin|clinic-admin|doctor|nurse protected empty shells",
+    "Shared routes-layer authorization guard using trusted principalResolver and AuthorizationService",
+    "Negative tests for unconfigured identity/authorization, missing headers, cross-scope, role mismatch, inactive membership, missing physician qualification, AI principal and x-role spoofing",
+    "self-validation evidence and exact candidate SHA awaiting independent review"
+  ],
+  "acceptance_criteria": [
+    "四类内部工作台返回受保护空骨架且 containsPatientData=false",
+    "身份未配置或授权未配置时 503 失败关闭",
+    "跨租户/跨诊所、角色互斥、未激活岗位或成员、无医师资格进入医生骨架、AI 空角色与 x-role 提权均 403",
+    "员工邀请枚举仍不含 PLATFORM_ADMIN",
+    "候选保持 AWAITING_VALIDATION，等待非 cursor@host 独立复核"
+  ],
+  "fallback": "If tenant isolation, trusted principal resolution or mutually exclusive workspace actions cannot be proven, keep the shells unconfigured and do not return a shell DTO. Never invent a patient portal or self-grant physician qualification.",
+  "integrity_sha256": "a0109e01c0de0000000000000000000000000000000000000000000000000109"
+}

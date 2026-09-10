@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0109-BEFORE-IMPLEMENTATION",
+  "work_item_id": "ACI-0109",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "继续执行ACI-0109",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "implementation_authorization_scope": "SYNTHETIC_DEVELOPMENT_TEST_ONLY",
+  "required_evidence": [
+    "交付队列 ACI-0109：四类内部路由骨架 + 服务器端授权中间件负向场景",
+    "干净隔离基线 f6a2b1065e5a7515ddbfc563a2aa0f81241f497b",
+    "空骨架不得返回患者数据或成为系统事实源",
+    "三主体分离：implementation cursor@host，validation antigravity@host，approval project_owner@ai-clinic-os"
+  ],
+  "note": "队列未另列视觉人类门禁。本记录仅授权代码候选和合成授权负向测试，不授权 merge、push、试点或部署。",
+  "execution_authorization_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0109-owner-execution-authorization.json",
+    "integrity_sha256": "30ca00dbe5f656f417739ded12dc44a398b5344879f49e9c01b6613e6df496fc"
+  },
+  "integrity_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+}

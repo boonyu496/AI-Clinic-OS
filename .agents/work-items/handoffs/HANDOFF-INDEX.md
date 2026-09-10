@@ -1,3 +1,4 @@
+| ACI-0109 | AWAITING_VALIDATION | 四类内部工作台受保护空骨架 + 服务器端授权负向；隔离分支 cursor/aci-0109-internal-workspace-shells；未独立复核；未 merge/push/deploy。 |
 | ACI-0111 | AWAITING_VALIDATION | 登录/患者搜索页键盘/对比度/响应式可访问性；隔离分支 cursor/aci-0111-login-patient-a11y；医生视觉回归签字未关闭；未 merge/push/deploy。 |
 | ACI-0110 | ACCEPTED | VR-011001 PASS 后经项目所有者最终人工验收并授权合入；三档字体令牌（16/19/22px）与 DisplayPreferences 偏好表迁移 0021；未 push origin、未 deploy。 |
 

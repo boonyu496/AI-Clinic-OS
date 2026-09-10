@@ -72,6 +72,7 @@ import { registerDispenseLabelRoutes } from "./routes/dispense-labels.js";
 import { registerStockPostingRoutes } from "./routes/stock-posting.js";
 import { registerStaffIdentityRoutes } from "./routes/staff-identity.js";
 import { registerDisplayPreferencesRoutes } from "./routes/display-preferences.js";
+import { registerInternalWorkspaceRoutes } from "./routes/internal-workspaces.js";
 
 const SERVICE_NAME = "clinic-integration";
 const SERVICE_VERSION = "0.2.0";
@@ -721,6 +722,12 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     authorizationService,
     ...(options.now ? { now: options.now } : {}),
+  });
+  registerInternalWorkspaceRoutes(app, {
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    authorizationService,
   });
 
   return app;

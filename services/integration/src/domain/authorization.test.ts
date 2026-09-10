@@ -2,12 +2,14 @@ import { describe, expect, it } from "vitest";
 import {
   authorizationActionCatalog,
   authorizationActions,
+  clinicRoles,
 } from "./authorization-actions.js";
 import {
   evaluateAuthorization,
   type AuthenticatedPrincipal,
   type ResourceScope,
 } from "./authorization.js";
+import { staffRoles } from "./staff-identity-lifecycle.js";
 
 const scope: ResourceScope = { tenantId: "tenant-a", clinicId: "clinic-a" };
 
@@ -85,6 +87,9 @@ describe("authorization action catalog", () => {
       "STAFF_SESSION_REVOKE",
       "DISPLAY_PREFERENCES_READ",
       "DISPLAY_PREFERENCES_WRITE",
+      "PLATFORM_ADMIN_WORKSPACE_READ",
+      "CLINIC_ADMIN_WORKSPACE_READ",
+      "NURSE_WORKSPACE_READ",
     ]);
     expect(Object.keys(authorizationActionCatalog)).toEqual(
       authorizationActions,
@@ -272,6 +277,21 @@ describe("authorization action catalog", () => {
     expect(authorizationActionCatalog.DISPLAY_PREFERENCES_WRITE).toEqual({
       resourceKind: "DISPLAY_PREFERENCES",
       allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.PLATFORM_ADMIN_WORKSPACE_READ).toEqual({
+      resourceKind: "INTERNAL_WORKSPACE",
+      allowedRoles: ["PLATFORM_ADMIN"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.CLINIC_ADMIN_WORKSPACE_READ).toEqual({
+      resourceKind: "INTERNAL_WORKSPACE",
+      allowedRoles: ["CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.NURSE_WORKSPACE_READ).toEqual({
+      resourceKind: "INTERNAL_WORKSPACE",
+      allowedRoles: ["NURSE"],
       requiredQualification: null,
     });
   });
@@ -619,5 +639,90 @@ describe("evaluateAuthorization", () => {
         }),
       ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
     }
+  });
+
+  it("keeps the four internal workspace shells mutually exclusive", () => {
+    const platformAdmin = doctorPrincipal({
+      roleAssignments: [{ role: "PLATFORM_ADMIN", ...scope, active: true }],
+      clinicalQualifications: [],
+    });
+    const nurse = doctorPrincipal({
+      roleAssignments: [{ role: "NURSE", ...scope, active: true }],
+      clinicalQualifications: [],
+    });
+    const clinicAdmin = doctorPrincipal({
+      roleAssignments: [{ role: "CLINIC_ADMIN", ...scope, active: true }],
+      clinicalQualifications: [],
+    });
+
+    expect(
+      evaluateAuthorization({
+        principal: platformAdmin,
+        action: "PLATFORM_ADMIN_WORKSPACE_READ",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: clinicAdmin,
+        action: "CLINIC_ADMIN_WORKSPACE_READ",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: nurse,
+        action: "NURSE_WORKSPACE_READ",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+
+    expect(
+      evaluateAuthorization({
+        principal: platformAdmin,
+        action: "DOCTOR_WORKSPACE_READ",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+    expect(
+      evaluateAuthorization({
+        principal: platformAdmin,
+        action: "CLINICAL_HISTORY_READ",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+    expect(
+      evaluateAuthorization({
+        principal: nurse,
+        action: "DOCTOR_WORKSPACE_READ",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+    expect(
+      evaluateAuthorization({
+        principal: clinicAdmin,
+        action: "NURSE_WORKSPACE_READ",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({ clinicalQualifications: [] }),
+        action: "DOCTOR_WORKSPACE_READ",
+        resourceScope: scope,
+      }),
+    ).toEqual({
+      outcome: "DENY",
+      reason: "CLINICAL_QUALIFICATION_REQUIRED",
+    });
+    expect(
+      evaluateAuthorization({
+        principal: platformAdmin,
+        action: "FORMAL_PRESCRIPTION_SIGN",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+    expect(clinicRoles).toContain("PLATFORM_ADMIN");
+    expect(staffRoles).not.toContain("PLATFORM_ADMIN");
   });
 });
