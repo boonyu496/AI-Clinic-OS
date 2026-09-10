@@ -1063,3 +1063,18 @@
 - 下一步明确动作：由 `antigravity@host` 针对候选 `b6287c55ee33ce3f8c99b4b5876571632b2b7ce8` 独立复核。未经所有者授权禁止 merge、push、deploy。
 - 建议技能：`karpathy-guidelines`、`code-reviewer`。
 
+---
+
+## 2026-09-10 10:55:00 +08:00｜cursor@host｜ACI-0111 登录/患者搜索页可访问性候选待独立复核
+
+- 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单指定 `antigravity@host`。
+- 状态：`AWAITING_VALIDATION / TESTED`；实现提交 `3fe9aad6e29ba0b4b86f70a687b9d036208ac294`。隔离工作树 `C:/Temp/aci0111-login-patient-a11y` / `cursor/aci-0111-login-patient-a11y`。未 merge、未 push、未 deploy，不是 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 任务目标：实现 A11Y-01 ACI-0111：登录页与患者搜索页的三档字体控件、未登录本机非敏感偏好、登录后 DisplayPreferences 同步，以及键盘/对比度/320px 与 200% 缩放重排。
+- 完成结果：登录页与工作台顶栏提供「标准 16px / 大号 19px / 特大号 22px」文字控件；未登录只存 `ai-clinic.display.font-scale`；登录后 GET/PUT `/v1/display-preferences`，失败降级不阻断；去掉 1024px 最小宽度；患者搜索可键盘完成并由 Escape 关闭。
+- 变更文件：`apps/doctor-web/src/display/**`、`apps/doctor-web/src/auth/StaffAuthShell.tsx`、`apps/doctor-web/src/App.tsx`、`apps/doctor-web/src/styles.css`、`packages/ui/src/styles.css`、`docs/05-INTEGRATION-CONTRACT.md` 与 ACI-0111 工单证据。
+- 实际执行的检查及结果：Doctor Web 7 files / 42 tests PASS；typecheck PASS；本工单 ESLint/`git diff --check` PASS；治理三检 PASS（tasks=30）；敏感日志扫描 PASS。未跑全量 verify。未跑真实浏览器 320px/200% 或真实 DisplayPreferences 联调。
+- 数据归属/权限/审计/临床安全影响：本机只存字体档位；不存令牌或患者数据；不改临床/经营事实源；打印模板仍锁 `--font-scale: 1`；同步失败不阻断手工登录或搜患者。
+- 阻塞或剩余风险：独立复核未执行；医生视觉回归签字未发生；真实浏览器与 PostgreSQL 未跑。
+- 下一步明确动作：由 `antigravity@host` 针对候选 `3fe9aad6e29ba0b4b86f70a687b9d036208ac294` 独立复核。未经所有者授权禁止 merge、push、deploy。
+- 建议技能：`karpathy-guidelines`、`code-reviewer`。
+
