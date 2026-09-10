@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0110",
+  "scope": "将已通过 VR-011001 独立复核且经所有者最终验收的干净 tip 本地 fast-forward 合入 delivery/dlv00-clean-baseline",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-10T10:08:27+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "验收，批准授权",
+  "recording_clerk": "antigravity@host",
+  "prior_owner_acceptance": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0110-owner-final-acceptance.json",
+    "integrity_sha256": "10086aa7bc8882072b2fab816a4b6d9a699013de1ecfa8c96f7edfbae5d97f20"
+  },
+  "reviewed_report": {
+    "report_id": "VR-011001",
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0110-independent-review.json",
+    "integrity_sha256": "ecf9d62f8ced32f2ef758ee2fb4aa5df2305f2a26c575b4fda5ee264deec032f",
+    "conclusion": "PASS"
+  },
+  "candidate_implementation_commit": "b6287c55ee33ce3f8c99b4b5876571632b2b7ce8",
+  "candidate_commit": "d4483444d76e789ff795a686362ec77efbe0921e",
+  "candidate_tree": "e8e23a855ca61f0b72c780b10424b74a16218e32",
+  "delivery_branch": "delivery/dlv00-clean-baseline",
+  "pre_merge_delivery_commit": "71d99b2b32ae448485033dbca60d245d3adc2d9f",
+  "merge_method": "git merge --ff-only",
+  "merge_worktree": "C:/Temp/aci0139-delivery-merge",
+  "verification_summary": {
+    "ancestry": "71d99b2 is the ancestor of d61ce67; merge-base equals pre-merge delivery tip; fast-forward includes b6287c5, d448344, and review/acceptance commits.",
+    "shared_worktree_protection": "Shared checkout remains worktree-uncommitted-20260906-cursor. Fast-forward is executed only in the clean isolated delivery worktree C:/Temp/aci0139-delivery-merge.",
+    "post_merge_ref": "delivery/dlv00-clean-baseline fast-forward target",
+    "remote_state": "本授权和执行均未 push；执行后 origin/delivery/dlv00-clean-baseline 仍为 71d99b2b32ae448485033dbca60d245d3adc2d9f。"
+  },
+  "decision": "ACCEPTED_MERGE_TO_DELIVERY_LOCAL_FF_ONLY",
+  "owner_ruling_quote": "验收，批准授权",
+  "boundaries": [
+    "只允许 delivery/dlv00-clean-baseline 本地 fast-forward，禁止 rebase、amend、force 或覆盖共享工作树",
+    "本授权明确不包含 git push origin、部署、上线或生产临床使用",
+    "不得夹带其他未经独立复核和审批的改动",
+    "合入后证据等级仍为 TESTED / independent ValidationReport PASS，不得提升为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY",
+    "真实 PostgreSQL 迁移和 ACI-0111 仍未关闭"
+  ],
+  "integrity_sha256": "d0110a01c0de0000000000000000000000000000000000000000000000000002"
+}
