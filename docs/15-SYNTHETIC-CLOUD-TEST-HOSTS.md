@@ -7,10 +7,10 @@
 
 ## 分工（不要混装）
 
-| 角色 | 公网 IP | 跑什么 | 不要跑什么 |
-| --- | --- | --- | --- |
-| **临床机** | `82.156.85.60` | 预览站、Integration、Medplum、Dex、两套 Postgres、Redis | ERPNext / Marley / MariaDB（内存不够） |
-| **经营机** | `154.8.237.187` | 合成 ERPNext + Marley + MariaDB + Redis（ACI-0163） | 不要再装一套 Medplum；不要装宝塔 |
+| 角色       | 公网 IP         | 跑什么                                                  | 不要跑什么                             |
+| ---------- | --------------- | ------------------------------------------------------- | -------------------------------------- |
+| **临床机** | `82.156.85.60`  | 预览站、Integration、Medplum、Dex、两套 Postgres、Redis | ERPNext / Marley / MariaDB（内存不够） |
+| **经营机** | `154.8.237.187` | 合成 ERPNext + Marley + MariaDB + Redis（ACI-0163）     | 不要再装一套 Medplum；不要装宝塔       |
 
 公开入口只有：`https://clinic-preview.boonai.cn/`（TLS 在临床机 Nginx）。  
 **禁止**把 `clinic.boonai.cn` 解析到任一主机，除非所有者另行书面授权。
@@ -29,10 +29,10 @@ Integration **已**把 ERP REST writer 写入 `server.ts` 组成（ACI-0164）�
 
 密钥只在操作者本机，**禁止**复制进仓库、禁止提交、禁止写进证据、禁止贴进聊天/交接正文。
 
-| 主机 | 本机私钥路径（Windows 工作站） | 备注 |
-| --- | --- | --- |
+| 主机   | 本机私钥路径（Windows 工作站）      | 备注                         |
+| ------ | ----------------------------------- | ---------------------------- |
 | 临床机 | `C:\Users\陈雨\Downloads\manus.pem` | 历史密钥文件名，与「人」无关 |
-| 经营机 | `C:\Users\陈雨\Downloads\os.pem` | 轻量服务器密钥 |
+| 经营机 | `C:\Users\陈雨\Downloads\os.pem`    | 轻量服务器密钥               |
 
 Windows OpenSSH 若报 `UNPROTECTED PRIVATE KEY FILE`，先收紧 ACL（仍不要把密钥拷进仓库）：
 
@@ -57,18 +57,18 @@ ssh -i "C:\Users\陈雨\Downloads\manus.pem" -p 51400 -o IdentitiesOnly=yes root
 ssh -i "C:\Users\陈雨\Downloads\os.pem" -p 22 -o IdentitiesOnly=yes root@154.8.237.187
 ```
 
-| | 临床机 | 经营机 |
-| --- | --- | --- |
-| 产品 | 腾讯云 CVM | 腾讯云轻量应用服务器 |
-| 地域 | 北京（与 `82.156.*` 一致） | `ap-beijing`（元数据） |
-| 主机名 | `VM-0-10-debian` | `VM-0-5-debian` |
-| 系统 | Debian 12 | Debian 12 (bookworm) |
-| CPU / 内存 / 盘 | 2 vCPU / ~3.6GiB / 50G | 2 vCPU / ~3.6GiB / 59G |
-| SSH | `root@82.156.85.60:51400` | `root@154.8.237.187:22` |
-| 其它系统用户 | （宝塔环境） | `debian`（勿当主运维账号） |
-| 交换分区 | 已有 `/swapfile` 4G | 已有 `/swapfile` 4G |
-| Docker | 已装，项目 `clinic-os-cloud-test` | Debian `docker.io` 20.10.24 + `docker-compose` 1.29.2；项目目录 `/opt/clinic-erp` |
-| 宝塔 | 仍在（`:12472`），不要用它改诊所栈 | **不要安装** |
+|                 | 临床机                             | 经营机                                                                            |
+| --------------- | ---------------------------------- | --------------------------------------------------------------------------------- |
+| 产品            | 腾讯云 CVM                         | 腾讯云轻量应用服务器                                                              |
+| 地域            | 北京（与 `82.156.*` 一致）         | `ap-beijing`（元数据）                                                            |
+| 主机名          | `VM-0-10-debian`                   | `VM-0-5-debian`                                                                   |
+| 系统            | Debian 12                          | Debian 12 (bookworm)                                                              |
+| CPU / 内存 / 盘 | 2 vCPU / ~3.6GiB / 50G             | 2 vCPU / ~3.6GiB / 59G                                                            |
+| SSH             | `root@82.156.85.60:51400`          | `root@154.8.237.187:22`                                                           |
+| 其它系统用户    | （宝塔环境）                       | `debian`（勿当主运维账号）                                                        |
+| 交换分区        | 已有 `/swapfile` 4G                | 已有 `/swapfile` 4G                                                               |
+| Docker          | 已装，项目 `clinic-os-cloud-test`  | Debian `docker.io` 20.10.24 + `docker-compose` 1.29.2；项目目录 `/opt/clinic-erp` |
+| 宝塔            | 仍在（`:12472`），不要用它改诊所栈 | **不要安装**                                                                      |
 
 `scp` 端口大写 `-P`：临床机 `-P 51400`，经营机 `-P 22`。
 
@@ -167,11 +167,11 @@ docker-compose --env-file /opt/clinic-erp/.env.erpnext-lab \
 
 ## 后续 AI 怎么部署 / 维护
 
-1. 读 `AI-ONDUTY.md`；`FREE` 才改主机或仓库。  
-2. 改临床机只动 `/opt/clinic-os`、`/opt/clinic-preview`、诊所 Nginx。不要用宝塔覆盖这些路径。  
-3. 改经营机只动 `/opt/clinic-erp` 与其 compose / 未跟踪 env。不要装宝塔。  
-4. 跨机：Integration 在临床机，ERP 在经营机。凭据写各机未跟踪 env，**不要**把 ERP 管理员密码或 API secret 提交到 git。ACI-0164 已把 REST writer 写入组成；容器用 `host.docker.internal:8104` + `Host: lab.localhost`。  
-5. 不要 `push --force`，不要格式化磁盘，不要把真实患者数据放到任一主机。  
+1. 读 `AI-ONDUTY.md`；`FREE` 才改主机或仓库。
+2. 改临床机只动 `/opt/clinic-os`、`/opt/clinic-preview`、诊所 Nginx。不要用宝塔覆盖这些路径。
+3. 改经营机只动 `/opt/clinic-erp` 与其 compose / 未跟踪 env。不要装宝塔。
+4. 跨机：Integration 在临床机，ERP 在经营机。凭据写各机未跟踪 env，**不要**把 ERP 管理员密码或 API secret 提交到 git。ACI-0164 已把 REST writer 写入组成；容器用 `host.docker.internal:8104` + `Host: lab.localhost`。
+5. 不要 `push --force`，不要格式化磁盘，不要把真实患者数据放到任一主机。
 6. 升配到 4 核 8G：可关机升配或新买后 rsync/卷迁移。轻量套餐未必能直接改规格，以控制台为准。
 
 ## 证据与边界
