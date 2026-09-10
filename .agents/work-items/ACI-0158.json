@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0158",
   "title": "ACI-0158 共享脏树与权威交付源事实路由修复",
   "construction_phase": "GOVERNANCE",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -41,11 +41,15 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "codex@host",
-  "validation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/human-gates/ACI-0158-governance-currentness.json",
-    "integrity_sha256": "e2b007c0b9593299cae848f45cebd075c891c7e9cb0ffba0889e6d11bfc17d0a"
+    "uri": "repo://.agents/work-items/approvals/ACI-0158-owner-final-acceptance.json",
+    "integrity_sha256": "a53808e9f133b89308747580e72fc785bdada7e00c2fb68eea6159f7f7545647"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0158-independent-review.json",
+    "integrity_sha256": "ea57743c484720f123c00271abf3768315b153a846f12d34c01ddc812f4766be"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0158.json",
@@ -59,7 +63,11 @@
     "uri": "repo://.agents/work-items/approvals/ACI-0158-owner-execution-authorization.json",
     "integrity_sha256": "c68ce08f2cd5a86d866e870e7908d5628f59f2f986f30f24798c99e19275a164"
   },
+  "delivery_merge_authorization_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0158-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "d90b317a8f6dfe7772b105fc2adf8146610d3fc22869cc1983c8f73cc5985d86"
+  },
   "dependencies": [],
-  "notes": "用户直接要求按共享树很脏、路线图/索引滞后两项约束执行。候选只完成治理事实修复与安全路由，状态停在 AWAITING_VALIDATION。",
-  "integrity_sha256": "2aa404efaf4a7da3d1fa63793b1f38bf4a0c8a175f787ee7343a226d29f2a982"
+  "notes": "已通过 VR-015801 独立复核（cursor@host），项目所有者批准最终人工验收并授权本地 ff-only 合入 delivery/dlv00-clean-baseline。候选 0384256，治理实现 050f011。纯治理事实路由，未吸收共享覆盖层，未 push origin、未 deploy。",
+  "integrity_sha256": "a015801c0de00000000000000000000000000000000000000000000000000158"
 }

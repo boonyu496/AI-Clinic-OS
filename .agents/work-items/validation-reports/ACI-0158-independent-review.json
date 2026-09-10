@@ -1,0 +1,114 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-015801",
+  "work_item_id": "ACI-0158",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "codex/aci-0158-governance-currentness@0384256dcb1600f083d60e0f85aa49ab22af4778 reviewed in worktree C:/Temp/aci0158-governance-currentness; implementation commit 050f01189b92c7aabaad3f82f8e9de28d30d5b6e; parent delivery/dlv00-clean-baseline@b3bab2b755ad57b173d43d405d2e1b940c33c025",
+  "commands": [
+    "git -C C:/Temp/aci0158-governance-currentness rev-parse HEAD (0384256dcb1600f083d60e0f85aa49ab22af4778)",
+    "git ls-remote origin refs/heads/delivery/dlv00-clean-baseline -> 71d99b2b32ae448485033dbca60d245d3adc2d9f",
+    "git merge-base --is-ancestor afcf5e4/46c630a/9e162c3/4792bcf/71d99b2 of origin tip: all PASS (exit 0)",
+    "git merge-base --is-ancestor 71d99b2 b3bab2b: PASS; b3bab2b is NOT ancestor of origin (exit 1); 6eb36ed is NOT ancestor of origin (exit 1)",
+    "git diff --name-status b3bab2b...0384256: 10 governance files; 0 business/runtime/migration/dependency files",
+    "git diff --check b3bab2b...0384256: PASS",
+    "node .agents/scripts/check-governance.mjs: PASS (agents=13, schemas=5)",
+    "node .agents/scripts/check-work-items.mjs: PASS",
+    "node .agents/scripts/check-handoffs.mjs: PASS (tasks=36)",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test and scan: PASS",
+    "npx prettier --check on 10 candidate files: PASS",
+    "shared dirty-tree read-only recount at review time: 275 uncommitted paths (9 tracked, 266 untracked), 255 under .agents/work-items/**"
+  ],
+  "results": [
+    {
+      "command": "exact candidate, ancestry and origin ls-remote: HEAD 0384256; origin/delivery/dlv00-clean-baseline still 71d99b2; ACI-0153/0151/0152 ancestry PASS; local b3bab2b correctly not claimed as pushed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0158-self-validation.md",
+        "integrity_sha256": "aa9de309b93156e4ab1f059b504a8c8e2bc23dfbf8602b6dda887abb317889c9"
+      }
+    },
+    {
+      "command": "path scope: 10 files strictly within docs/governance/NEXT-TASK-ROADMAP.md and .agents/work-items/**; zero apps/, services/, packages/, migrations, lockfiles or runtime config",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0158.json",
+        "integrity_sha256": "d67051e7624a716d03b56640737be4dbfbb0029f5fa91408b1b6dffb71ef01d6"
+      }
+    },
+    {
+      "command": "fact routing: roadmap separates local delivery b3bab2b from origin 71d99b2; shared dirty tree 206d004 excluded from business/merge/push; HANDOFF-INDEX ACI-0111 and ACI-0150 aligned to ACCEPTED; ACI-0152 VR-015202 PASS recorded",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://docs/governance/NEXT-TASK-ROADMAP.md",
+        "integrity_sha256": "18ca561a7c9616ca52f853de331eaf2ce1fe2f9207d5bef14cfca2643d7a3b99"
+      }
+    },
+    {
+      "command": "delivery-tree cross-check: ACI-0111.json and ACI-0150.json are ACCEPTED; ACI-0152 independent review VR-015202 exists; shared overlay was not cleaned, moved, overwritten or absorbed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/human-gates/ACI-0158-governance-currentness.json",
+        "integrity_sha256": "cdb5191655b565d7d7ae530b234c49ad19f2720f3d091903ed939d27eee91806"
+      }
+    },
+    {
+      "command": "governance gates: check-governance PASS; check-work-items PASS; check-handoffs PASS (tasks=36); prettier PASS; sensitive-log self-test and scan PASS; git diff --check PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0158-owner-execution-authorization.json",
+        "integrity_sha256": "0f5b975d672e32d869fd0f4935c79453c120bd45c45e4a6368bed7a265de5268"
+      }
+    }
+  ],
+  "coverage": [
+    "主体职责分离：实施主体 codex@host；独立复核主体 cursor@host（项目所有者在本会话直接指令复核；工单原建议 antigravity@host，满足非实施者即可）；审批主体 project_owner@ai-clinic-os。三主体严格分离。",
+    "复核对象为 exact candidate 0384256dcb1600f083d60e0f85aa49ab22af4778（治理实现提交 050f01189b92c7aabaad3f82f8e9de28d30d5b6e），父提交为 delivery/dlv00-clean-baseline@b3bab2b755ad57b173d43d405d2e1b940c33c025。",
+    "远端事实重验：git ls-remote origin refs/heads/delivery/dlv00-clean-baseline 仍为 71d99b2b32ae448485033dbca60d245d3adc2d9f；ACI-0153@afcf5e4、ACI-0151@46c630a、ACI-0152@9e162c3 均为该 tip 祖先。本地 b3bab2b 与 6eb36ed 都不是远端祖先，候选未把未 push 内容写成远端事实。",
+    "共享脏树只读边界：复核时共享树 worktree-uncommitted-20260906-cursor@206d004 有 275 条未提交路径（实施快照为 273，属时点计数）；255 条位于 .agents/work-items/**。候选未清理、移动、覆盖或吸收这些覆盖层，并明确禁止以其为业务/合入/push 来源。",
+    "交接索引纠偏：ACI-0111 与 ACI-0150 在干净交付树工单中确为 ACCEPTED；ACI-0152 独立复核 VR-015202 PASS 有交付树证据。HANDOFF-INDEX 后部仍残留更早重复表，不在本工单声称范围内。",
+    "范围未越界：10 个变动文件全部位于 docs/governance/NEXT-TASK-ROADMAP.md 与 .agents/work-items/**；未修改业务代码、测试、迁移、依赖或运行时配置。",
+    "自动化治理门禁全绿：治理三检 PASS（tasks=36）、定向 Prettier PASS、敏感日志自检与实扫 PASS、git diff --check PASS。"
+  ],
+  "unverified_items": [
+    "共享树未提交路径计数会随协作覆盖层变化；本报告以复核时 275 条为准，实施快照 273 条视为时点记录。",
+    "git fetch --dry-run 曾因 github.com:443 瞬时连接失败，但随后 git ls-remote 成功返回 71d99b2。",
+    "未授权 git push origin，未执行 deploy。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0158-self-validation.md",
+      "integrity_sha256": "aa9de309b93156e4ab1f059b504a8c8e2bc23dfbf8602b6dda887abb317889c9"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0158.json",
+      "integrity_sha256": "d67051e7624a716d03b56640737be4dbfbb0029f5fa91408b1b6dffb71ef01d6"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0158-governance-currentness.json",
+      "integrity_sha256": "cdb5191655b565d7d7ae530b234c49ad19f2720f3d091903ed939d27eee91806"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0158-owner-execution-authorization.json",
+      "integrity_sha256": "0f5b975d672e32d869fd0f4935c79453c120bd45c45e4a6368bed7a265de5268"
+    },
+    {
+      "uri": "repo://docs/governance/NEXT-TASK-ROADMAP.md",
+      "integrity_sha256": "18ca561a7c9616ca52f853de331eaf2ce1fe2f9207d5bef14cfca2643d7a3b99"
+    },
+    {
+      "uri": "repo://.agents/work-items/ACI-0158.json",
+      "integrity_sha256": "623eb9ff24d9e8951cbc10f32bde8088a0799248e9b74fce88e193d82ddc6d38"
+    }
+  ],
+  "integrity_sha256": "a0158e01c0de0000000000000000000000000000000000000000000000015801"
+}

@@ -1,4 +1,4 @@
-| ACI-0158 | AWAITING_VALIDATION | 共享脏树/本地干净隔离交付树/origin 事实路由修复候选；只读确认 origin@71d99b2 已包含 ACI-0151/0152/0153，本地交付为 b3bab2b，共享树 273 条未提交路径且不作为业务/合入/push 来源；待非 codex@host 独立复核，未 merge/push/deploy。 |
+| ACI-0158 | ACCEPTED | VR-015801 PASS 后经项目所有者最终人工验收并授权本地 ff-only 合入；共享脏树/本地干净隔离交付树/origin 事实路由已分开陈述，origin@71d99b2 含 ACI-0151/0152/0153 祖先链，共享覆盖层不是业务/合入/push 来源；未 push origin、未 deploy。 |
 | ACI-0157 | ACCEPTED | VR-015701 PASS 后经项目所有者最终人工验收并授权合入；顶栏常驻三档字体控件（16/19/22px）、全局快捷键 Ctrl+Alt+/-、DisplayPreferences 同步降级、Doctor Web 排版相对单位重构，接诊卡片、药品拼音搜索下拉与处方明细表在 22px 下无截断自适应，三档 a11y layout 回归通过；未 push origin、未 deploy。 |
 | ACI-0156 | ACCEPTED | VR-015601 PASS 后经项目所有者最终人工验收并授权合入；前端四角色工作台外壳重构、SOLO 顶栏视角、员工会话服务端 workspaceRole 与护士生命体征读写 UI（ACI-0114 契约）；本地演示角色 PROD 恒定关闭且不签发令牌；未 push origin、未 deploy。 |
 | ACI-0155 | ACCEPTED | VR-015501 PASS 后经项目所有者最终人工验收并授权合入；第一方 P0 核心安全规则包 clinic.p0.core v1（contentHash fe32095a...）+ 签名 JSON 加载器 fail-closed 强校验 + 核心目录 PASS/BLOCKED/ABSTAINED 签方闭环；未 push origin、未 deploy。 |

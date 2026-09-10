@@ -1,0 +1,33 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "APPR-ACI-0158-FINAL-ACCEPTANCE",
+  "work_item_id": "ACI-0158",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-10T16:28:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "请对ACI-0158进行复核，批准授权合入",
+  "recording_clerk": "cursor@host",
+  "recording_clerk_note": "cursor@host 是独立复核主体，本文件仅忠实记录项目所有者的明确书面验收与合入确认决定；验收权属于 project_owner@ai-clinic-os。实施主体为 codex@host，三方分离成立。",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-015801",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0158-independent-review.json",
+      "integrity_sha256": "ea57743c484720f123c00271abf3768315b153a846f12d34c01ddc812f4766be",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "cursor@host 出具 VR-015801 PASS。exact candidate 0384256 仅修正共享脏树、本地干净交付树与 origin 的事实路由；git ls-remote 确认 origin/delivery/dlv00-clean-baseline 仍为 71d99b2，且含 ACI-0151/0152/0153 祖先链；本地 b3bab2b 未冒充已推送；共享覆盖层未清理或吸收；10 个文件均在治理路径内；治理三检 PASS（tasks=36），Prettier、敏感日志与 git diff --check PASS。",
+    "repository_state": "候选提交 0384256（治理实现提交 050f011）已通过 fast-forward 合入 delivery/dlv00-clean-baseline。未经另外明确书面指令不授权 push origin、部署或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "请对ACI-0158进行复核，批准授权合入",
+  "boundaries": [
+    "合入源仅限干净 ACI-0158 候选及其治理提交",
+    "禁止 git push --force、rebase、amend 或覆盖共享工作树未提交覆盖层",
+    "本验收不构成未经明确书面指令的 git push origin、部署、第 13.1 节试点或第 13.2 节正式上线授权",
+    "不得把合入解释为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY"
+  ],
+  "integrity_sha256": "a0158a02c0de0000000000000000000000000000000000000000000000015802"
+}
