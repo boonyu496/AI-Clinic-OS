@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0109",
+  "scope": "将已通过 VR-010901 独立复核且经所有者最终验收的干净 tip 本地 fast-forward 合入 delivery/dlv00-clean-baseline",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-10T11:21:11+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "请对ACI-0109进行复核，我批准验收合并",
+  "recording_clerk": "antigravity@host",
+  "prior_owner_acceptance": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0109-owner-final-acceptance.json",
+    "integrity_sha256": "f5440766253c33455c7f712b229ec4e94b8f0e38321f0993c55fecec31d67832"
+  },
+  "reviewed_report": {
+    "report_id": "VR-010901",
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0109-independent-review.json",
+    "integrity_sha256": "d27bc37d180cb83ea078e11d08dfd4e8ca37993955bb58b151cb328565397b5b",
+    "conclusion": "PASS"
+  },
+  "candidate_implementation_commit": "8b809313d5fc4d7457133bc39a245843b2dff7dc",
+  "candidate_commit": "6a5e46ec0bba4b593475ad9e177920d108c4b641",
+  "delivery_branch": "delivery/dlv00-clean-baseline",
+  "pre_merge_delivery_commit": "f6a2b1065e5a7515ddbfc563a2aa0f81241f497b",
+  "merge_method": "git merge --ff-only",
+  "merge_worktree": "C:/Temp/aci0139-delivery-merge",
+  "verification_summary": {
+    "ancestry": "f6a2b10 is the ancestor of 6a5e46e; merge-base equals pre-merge delivery tip; fast-forward includes 8b80931, 6a5e46e, and review/acceptance commits.",
+    "shared_worktree_protection": "Shared checkout remains worktree-uncommitted-20260906-cursor. Fast-forward is executed only in the clean isolated delivery worktree C:/Temp/aci0139-delivery-merge.",
+    "post_merge_ref": "delivery/dlv00-clean-baseline fast-forward target",
+    "remote_state": "本授权和执行均未 push；执行后 origin/delivery/dlv00-clean-baseline 仍保持远程原样。"
+  },
+  "decision": "ACCEPTED_MERGE_TO_DELIVERY_LOCAL_FF_ONLY",
+  "owner_ruling_quote": "请对ACI-0109进行复核，我批准验收合并",
+  "boundaries": [
+    "只允许 delivery/dlv00-clean-baseline 本地 fast-forward，禁止 rebase、amend、force 或覆盖共享工作树",
+    "本授权明确不包含 git push origin、部署、上线或生产临床使用",
+    "不得夹带其他未经独立复核和审批的改动",
+    "合入后证据等级仍为 TESTED / independent ValidationReport PASS，不得提升为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY"
+  ],
+  "integrity_sha256": "a0109a01c0de0000000000000000000000000000000000000000000000000002"
+}

@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0109",
   "title": "ACI-0109 四类内部路由骨架与服务器端授权中间件负向场景",
   "construction_phase": "API",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -65,7 +65,19 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0109.json",
     "integrity_sha256": "486fd8655bbe1b3bf75e1ffb630e36898d488538ee86a145f00718ed4660aeb1"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0109-independent-review.json",
+    "integrity_sha256": "d27bc37d180cb83ea078e11d08dfd4e8ca37993955bb58b151cb328565397b5b"
+  },
+  "final_acceptance_approval_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0109-owner-final-acceptance.json",
+    "integrity_sha256": "f5440766253c33455c7f712b229ec4e94b8f0e38321f0993c55fecec31d67832"
+  },
+  "delivery_merge_authorization_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0109-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "422b12f9feb8ce1d70a1ab7c7f95c9579617c130a39d56a67cdaa184c4d727ef"
+  },
   "dependencies": ["ACI-0107"],
-  "notes": "AWAITING_VALIDATION。实施者自证 TESTED；候选 exact SHA 8b809313d5fc4d7457133bc39a245843b2dff7dc。独立复核未执行。未 merge、未 push origin、未 deploy。",
-  "integrity_sha256": "a0109e01c0de0000000000000000000000000000000000000000000000000301"
+  "notes": "ACCEPTED。VR-010901 PASS；项目所有者最终人工验收并授权本地 ff-only 合入 delivery/dlv00-clean-baseline。未 push origin、未 deploy。",
+  "integrity_sha256": "a0109e01c0de0000000000000000000000000000000000000000000000000302"
 }
