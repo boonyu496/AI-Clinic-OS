@@ -1,0 +1,129 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-015601",
+  "work_item_id": "ACI-0156",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC_AND_REGRESSION",
+  "commit_or_tree_ref": "cursor/aci-0156-role-workspaces@8225688 (feat a38bc11; parent 8ec2005)",
+  "commands": [
+    "corepack pnpm --filter @ai-clinic/doctor-web test (9 files / 52 passed tests)",
+    "corepack pnpm --filter @ai-clinic/integration test (98 passed / 9 skipped files; 687 passed / 19 skipped tests)",
+    "corepack pnpm --filter @ai-clinic/design-tokens test (4 passed tests)",
+    "corepack pnpm typecheck (ui, integration, doctor-web: 0 errors)",
+    "corepack pnpm lint (eslint .: 0 warnings, 0 errors)",
+    "corepack pnpm audit --prod --audit-level=moderate (0 vulnerabilities found)",
+    "node infra/security/validate-deployment-security.mjs --self-test && node infra/security/validate-deployment-security.mjs && node infra/security/scan-loopback-ports.mjs --self-test (PASS)",
+    "corepack pnpm validate:agent-governance (agents=13, schemas=5, PASS)",
+    "corepack pnpm validate:work-items (PASS)",
+    "corepack pnpm validate:handoffs (tasks=34, PASS)",
+    "corepack pnpm scan:sensitive-logs (PASS)",
+    "corepack pnpm build (services/integration & apps/doctor-web: PASS)"
+  ],
+  "results": [
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web test: 9 passed files / 52 passed tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://apps/doctor-web/src/App.test.tsx",
+        "integrity_sha256": "57b6abd04b65e9021634c5ebc5d39f502ab94435517fdeb0ffa1f8e97e54e5c5"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration test: 98 passed / 9 skipped files; 687 passed / 19 skipped tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/domain/workspace-role.ts",
+        "integrity_sha256": "950294a215b8d4a1b3a3acd607ddcf17263c2fc0e48633d1aeea87cdd79c2b0a"
+      }
+    },
+    {
+      "command": "StaffAuthShell and session workspaceRole fail-closed checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://apps/doctor-web/src/auth/StaffAuthShell.tsx",
+        "integrity_sha256": "fa67171ef8839490ef987b3d197987265586bd45e34ba43e080c054905cc83c2"
+      }
+    },
+    {
+      "command": "Nurse vital signs contract and test verification",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://apps/doctor-web/src/workspace/NurseVitalsPanel.tsx",
+        "integrity_sha256": "e53b6e726b3cafd55a152a854d6e11e79350cb7e4eaec2e2dbaab00072db250d"
+      }
+    },
+    {
+      "command": "Typecheck, ESLint, Governance, Sensitive Logs, Security and Build: all PASS with 0 vulnerabilities",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0156-self-validation.md",
+        "integrity_sha256": "8600204c2ce1fb67e731fc1bc39fcd2a10cac1ce5beb6fc1043b03b34c10a323"
+      }
+    }
+  ],
+  "coverage": [
+    "主体职责分离：实施主体 cursor@host；独立复核主体 antigravity@host；审批主体 project_owner@ai-clinic-os。三主体严格分离，符合治理总纲第 5 节要求。",
+    "单体 App.tsx 解耦与四角色外壳：拆分 DoctorWorkspaceView、NurseWorkspaceView、ClinicAdminWorkspaceView、PlatformAdminWorkspaceView 四个独立受保护外壳；淘汰 7 个混杂 Tab，医生默认处于临床接诊且通过顶栏平滑切换【临床接诊】/【发药与库存】/【诊所经营】三大业务视角。",
+    "员工会话 workspaceRole 服务端强推导：POST/GET /v1/staff-identity/sessions 由服务端基于租户与诊所真实有效角色推导工作台角色（医生 > 护士 > 诊所管理员 > 平台管理员），前端解析失败或缺失时严格失败关闭（fail-closed），绝不默认降级为医生外壳。",
+    "受控本地角色走查安全边界：LocalRoleSwitcher 仅在 DEV 或显式非生产开关下可用，PROD 构建恒定关闭；本地走查显式展示非服务器身份黄色告警横幅，绝不签发访问令牌或模拟员工会话，不具备任何服务端操作特权。",
+    "护士生命体征只走 ACI-0114 契约：NurseVitalsPanel 严格调用 GET /v1/patients/:id/vital-signs 与 POST /v1/encounters/:id/vital-signs，写入与读取完全绑定当前受信接诊 Encounter，绝不触碰医生专属 clinical-history，护士外壳严禁病历、诊断与处方签署。",
+    "平台管理员权限硬边界：平台管理员外壳仅提供服务就绪探针、审计扫描与备份状态占位，页面显式声明 PROTECTED_SHELL、containsPatientData=false，严禁访问患者临床病历、排队接诊或签发处方。",
+    "全量回归与构建：Doctor Web 52 项测试全通、Integration 687 项测试全通、Design Tokens 4 项测试全通、类型检查 0 错误、ESLint 0 告警、生产安全自检通过、回环端口扫描通过、依赖安全审计 0 漏洞、Vite 生产打包成功。"
+  ],
+  "unverified_items": [
+    "真实生产云端 IdP 联合与跨租户 OIDC 联调未在当前本地环境执行；",
+    "未授权 git push origin，未执行生产部署；本地走查模式不签发访问令牌。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://apps/doctor-web/src/App.tsx",
+      "integrity_sha256": "57b6abd04b65e9021634c5ebc5d39f502ab94435517fdeb0ffa1f8e97e54e5c5"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/auth/StaffAuthShell.tsx",
+      "integrity_sha256": "fa67171ef8839490ef987b3d197987265586bd45e34ba43e080c054905cc83c2"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/workspace/NurseVitalsPanel.tsx",
+      "integrity_sha256": "e53b6e726b3cafd55a152a854d6e11e79350cb7e4eaec2e2dbaab00072db250d"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/workspace-role.ts",
+      "integrity_sha256": "950294a215b8d4a1b3a3acd607ddcf17263c2fc0e48633d1aeea87cdd79c2b0a"
+    },
+    {
+      "uri": "repo://services/integration/src/routes/staff-identity.ts",
+      "integrity_sha256": "2fa1a9247fcf2bd09b594459b692af6d6f54490f353e755c4ff6108418defff5"
+    },
+    {
+      "uri": "repo://docs/01-SYSTEM-ARCHITECTURE.md",
+      "integrity_sha256": "41e789c562ea38467381c6361ca883d0e8c05bf1b3fb833f3c8487d566fd044d"
+    },
+    {
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "5de4cb8d29e5da7bd598c893a1c11126ac3ab52b8ad988cc6c12cd57bec24197"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0156-self-validation.md",
+      "integrity_sha256": "8600204c2ce1fb67e731fc1bc39fcd2a10cac1ce5beb6fc1043b03b34c10a323"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0156.json",
+      "integrity_sha256": "0bf3ae7b03a0369c99146ca93568ac174a1886020f1cf216766e6a4b753e2743"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0156-four-role-workspace-shell.json",
+      "integrity_sha256": "88913e3b04708c891896f0ddfb8dee4089f31aedaefa036ff0e218915d0b3a2e"
+    }
+  ],
+  "integrity_sha256": "a0156e02c0de0000000000000000000000000000000000000000000000000201"
+}

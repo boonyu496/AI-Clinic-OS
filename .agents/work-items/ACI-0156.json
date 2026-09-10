@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0156",
   "title": "ACI-0156 前端四角色工作台外壳重构",
   "construction_phase": "UI",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -55,8 +55,12 @@
   "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/human-gates/ACI-0156-four-role-workspace-shell.json",
-    "integrity_sha256": "a0156c11c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c10156"
+    "uri": "repo://.agents/work-items/approvals/ACI-0156-owner-final-acceptance.json",
+    "integrity_sha256": "fa595a705f9a1b433f9f34b2fd003cdae9af5f1da630385f0dd023ef4d6851c3"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0156-independent-review.json",
+    "integrity_sha256": "6b055c2647ced5518f557190f15913149e963d9ee58cffd6c877144236b0bb67"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0156.json",
@@ -71,6 +75,6 @@
     "integrity_sha256": "a0156a0a00000000000000000000000000000000000000000000000000000156"
   },
   "dependencies": ["ACI-0109", "ACI-0143", "ACI-0154"],
-  "notes": "隔离候选由 cursor@host 实施完成，已补齐会话 workspaceRole 与护士 vital-signs UI；等待 antigravity@host 独立复核。实现提交 a38bc115cec952008503d00253c123fa971be34d。本地角色不是服务器身份。未 merge、未 push origin、未 deploy。",
+  "notes": "已通过 VR-015601 独立复核（antigravity@host），项目所有者批准最终人工验收并授权合入 delivery/dlv00-clean-baseline。实现提交 a38bc115cec952008503d00253c123fa971be34d。四角色外壳与会话 workspaceRole 挂载，护士生命体征复用 ACI-0114 契约且不能签方。本地角色不是服务器身份。未 push origin、未 deploy。",
   "integrity_sha256": "a015601c0de00000000000000000000000000000000000000000000000000156"
 }

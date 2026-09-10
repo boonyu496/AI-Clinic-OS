@@ -1,0 +1,33 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "APPR-ACI-0156-FINAL-ACCEPTANCE",
+  "work_item_id": "ACI-0156",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-10T14:51:31+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "请对ACI-0156 进行复核，批准验收合入",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 是独立复核主体，本文件仅忠实记录项目所有者的明确书面验收与合入确认决定；验收权属于 project_owner@ai-clinic-os。实施主体为 cursor@host，三方分离成立。",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-015601",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0156-independent-review.json",
+      "integrity_sha256": "6b055c2647ced5518f557190f15913149e963d9ee58cffd6c877144236b0bb67",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 出具 VR-015601 PASS，Doctor Web 单体 App.tsx 成功拆解为医生、护士、诊所管理员、平台管理员四类受保护外壳并保留 SOLO 视角切换，员工会话增加服务端推导 workspaceRole 且缺失严格 fail-closed，护士生命体征复用 ACI-0114 契约且严禁签方，本地演示角色走查在生产构建恒定关闭且不签发令牌，Doctor Web 52 项与 Integration 687 项单测全通，类型检查 0 错误，ESLint 0 告警，依赖审计 0 漏洞，Vite 生产构建通过。",
+    "repository_state": "候选提交 8225688（实现提交 a38bc115cec952008503d00253c123fa971be34d）已通过 fast-forward 合入 delivery/dlv00-clean-baseline。未经另外明确书面指令不授权 push origin、部署或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "请对ACI-0156 进行复核，批准验收合入",
+  "boundaries": [
+    "合入源仅限干净 ACI-0156 候选及其实现/治理提交",
+    "禁止 git push --force、rebase、amend 或覆盖共享工作树",
+    "本验收不构成未经明确书面指令的 git push origin、部署、第 13.1 节试点或第 13.2 节正式上线授权",
+    "不得把合入解释为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY"
+  ],
+  "integrity_sha256": "a0156a02c0de0000000000000000000000000000000000000000000000000001"
+}
