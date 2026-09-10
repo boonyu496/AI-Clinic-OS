@@ -70,6 +70,6 @@
     "integrity_sha256": "a0155a0a00000000000000000000000000000000000000000000000000000155"
   },
   "dependencies": ["ACI-0122", "ACI-0123"],
-  "notes": "实施候选。规则包 clinic.p0.core v1 contentHash fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b。不是 PRODUCTION-READY。未经授权不得 merge/push/deploy。",
+  "notes": "实施候选由 cursor@host 实施完成，等待 antigravity@host 独立复核。实现提交 72bf6418560c91f8d078b607e75a6c59417164ae。规则包 clinic.p0.core v1 contentHash fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b。不是 PRODUCTION-READY。未经授权不得 merge/push/deploy。",
   "integrity_sha256": "a015501c0de00000000000000000000000000000000000000000000000000155"
 }
