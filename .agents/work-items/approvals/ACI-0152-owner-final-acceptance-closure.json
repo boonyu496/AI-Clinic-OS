@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0152",
+  "scope": "ACI-0152 Fastify 5.12.3 生产依赖中危补丁在 antigravity@host 签署 VR-015202 PASS 后的项目所有者最终人工验收与合入确认",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-10T11:39:43+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "批准验收 授权合入",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 是独立复核主体，本文件仅忠实记录项目所有者的明确书面验收与合入确认决定；验收权属于 project_owner@ai-clinic-os。实施主体为 cursor@host，三方分离成立。",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-015202",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0152-independent-review.json",
+      "integrity_sha256": "7a085dd7fa50f5ad2e88f518f84b1bdef772936b0fdb5698c166d2aec2db40e7",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 出具 VR-015202 PASS，全量 moderate/high 依赖审计 0 漏洞，Integration 673 项与 Doctor Web 42 项全部回归通过，正式关闭此前缺少独立 AI 复核的剩余风险。",
+    "repository_state": "Fastify 5.12.3 补丁此前已非快进合入交付基线 9e162c3；本次独立复核 VR-015202 PASS 获所有者批准最终验收与合入确认，完成全流程闭环。未经另外明确书面指令不授权 push origin、部署或生产使用。"
+  },
+  "decision": "ACCEPTED_INDEPENDENT_REVIEW_CLOSED",
+  "owner_ruling_quote": "批准验收 授权合入",
+  "boundaries": [
+    "合入源仅限干净 ACI-0152 候选及其实现/治理提交",
+    "禁止 git push --force、rebase、amend 或覆盖共享工作树",
+    "本验收不构成未经明确书面指令的 git push origin、部署、第 13.1 节试点或第 13.2 节正式上线授权",
+    "不得把合入解释为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY"
+  ],
+  "integrity_sha256": "a0152a02c0de0000000000000000000000000000000000000000000000000001"
+}

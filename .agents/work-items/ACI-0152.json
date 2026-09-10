@@ -77,6 +77,10 @@
     "uri": "repo://.agents/work-items/approvals/ACI-0152-owner-delivery-merge-authorization.json",
     "integrity_sha256": "a0152e01c0de0000000000000000000000000000000000000000000000000006"
   },
+  "final_acceptance_closure_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0152-owner-final-acceptance-closure.json",
+    "integrity_sha256": "68861060b9d0064e98565c244656406e1fecbf0c47b7ad76f25fc39b345f0771"
+  },
   "remote_push_authorization_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0152-owner-remote-push-authorization.json",
     "integrity_sha256": "a0152e01c0de0000000000000000000000000000000000000000000000000007"
