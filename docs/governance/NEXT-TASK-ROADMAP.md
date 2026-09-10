@@ -32,12 +32,13 @@
 20. `ACI-0155` 第一方 P0 核心安全规则包已通过 VR-015501 独立复核（antigravity@host），经所有者最终人工验收并授权合入 delivery/dlv00-clean-baseline。未 push origin、未 deploy。
 21. `ACI-0156` 前端四角色工作台外壳重构已通过 VR-015601 独立复核（antigravity@host），经所有者最终人工验收并授权合入 delivery/dlv00-clean-baseline。未 push origin、未 deploy。
 22. `ACI-0157` 适老化三档字体与无障碍体验重构已通过 VR-015701 独立复核（antigravity@host），经所有者最终人工验收并授权合入 delivery/dlv00-clean-baseline。未 push origin、未 deploy。
-23. `ACI-0158` 共享脏树与权威交付源事实路由已通过 VR-015801 独立复核（cursor@host），经所有者最终人工验收并授权本地 ff-only 合入 delivery/dlv00-clean-baseline。未 push origin、未 deploy。
+23. `ACI-0102` / `NB-003` 验证缺口已按所有者归档豁免关闭：临床草稿能力由已验收 `ACI-0115` 覆盖，禁止再实现病历草稿。未 push origin、未 deploy。
 
 ## 推荐顺序
 
 | 顺序 | Task / Gate                                | 当前状态                     | 进入下一步的条件                                                                     |
 | ---: | ------------------------------------------ | ---------------------------- | ------------------------------------------------------------------------------------ |
+|    1 | `ACI-0102` / `NB-003` 草稿验证归档豁免     | `ACCEPTED`                   | VR-010201 PASS；由 ACI-0115 覆盖，禁止再实现病历草稿。未 push origin、未 deploy      |
 |    1 | `ACI-0158` 治理事实路由与共享树只读边界    | `ACCEPTED`                   | VR-015801 PASS 后经项目所有者最终人工验收并授权本地合入。未 push origin、未 deploy   |
 |    1 | `ACI-0157` 适老化三档字体与无障碍体验重构  | `ACCEPTED`                   | VR-015701 PASS 后经项目所有者最终人工验收并授权合入。未 push origin、未 deploy       |
 |    1 | `ACI-0156` 四角色工作台外壳重构            | `ACCEPTED`                   | VR-015601 PASS 后经项目所有者最终人工验收并授权合入。未 push origin、未 deploy       |

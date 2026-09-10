@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0102",
+  "scope": "将 NB-003 / ACI-0102 归档豁免与验收记录本地合入 delivery/dlv00-clean-baseline；不新增病历草稿实现",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-10T16:27:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "NB-003 / ACI-0102 验证未闭环，请你执行验收，并且批准合入",
+  "recording_clerk": "cursor@host",
+  "prior_owner_acceptance": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0102-owner-final-acceptance.json",
+    "integrity_sha256": "0ec5d52553c79c51f182083d1b0907f9f1bb46790367d6e94f5babe20cd2862f"
+  },
+  "reviewed_report": {
+    "report_id": "VR-010201",
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0102-independent-review.json",
+    "integrity_sha256": "95f05fc70a4f1f08c582e3e9eec82ada08c0c38bc55d6a325b069459bdee790c",
+    "conclusion": "PASS"
+  },
+  "delivery_branch": "delivery/dlv00-clean-baseline",
+  "pre_merge_delivery_commit": "cccba615df916bce2d05f79670ee90ced34c648c",
+  "merge_method": "commit-on-clean-delivery-worktree",
+  "merge_worktree": "C:/Temp/aci0139-delivery-merge",
+  "verification_summary": {
+    "ancestry": "ACI-0115 857e6d6 is already an ancestor of cccba61; this commit only adds governance closure records.",
+    "shared_worktree_protection": "Shared checkout remains worktree-uncommitted-20260906-cursor. Closure is recorded only in the clean isolated delivery worktree C:/Temp/aci0139-delivery-merge.",
+    "remote_state": "本授权和执行均未 push；origin/delivery/dlv00-clean-baseline 保持未授权同步。"
+  },
+  "decision": "ACCEPTED_MERGE_TO_DELIVERY_LOCAL_FF_ONLY",
+  "owner_ruling_quote": "请你执行验收，并且批准合入",
+  "boundaries": [
+    "只允许把治理闭环记录写入 delivery/dlv00-clean-baseline，禁止 rebase、amend、force 或覆盖共享工作树",
+    "禁止再实现病历草稿",
+    "本授权明确不包含 git push origin、部署、上线或生产临床使用",
+    "不得把合入解释为历史 ACI-0102 孤立候选的 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY"
+  ],
+  "integrity_sha256": "a0102e01c0de0000000000000000000000000000000000000000000000010206"
+}

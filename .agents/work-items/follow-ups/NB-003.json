@@ -1,11 +1,14 @@
 {
   "id": "NB-003",
-  "status": "OPEN",
+  "status": "CLOSED",
   "priority": "BLOCKING",
   "title": "ACI-0102 Validation Closure",
   "related_work_item": "ACI-0102",
-  "current_state": "BLOCKED: ACI-0102 remains AWAITING_VALIDATION",
+  "current_state": "CLOSED_SUPERSEDED_BY_ACI-0115",
   "scope": "governance follow-up only",
+  "disposition": "SUPERSEDED_BY_SUCCESSOR",
+  "successor_work_item": "ACI-0115",
+  "merge_decision": "GOVERNANCE_CLOSURE_ONLY",
   "blockers": [
     "ACI0102-BLK-001: 缺少 ACI-0102 独立 validation report",
     "ACI0102-BLK-002: 运行时身份、权限、职责分离及持久化审计未验证",
@@ -24,10 +27,22 @@
     "ACI-0102 的提交/差异/review 归因链可独立核对",
     "dependencies、阻塞关系和验证责任已在受控记录中明确"
   ],
-  "dependencies": [
-    "ACI-0102 独立验证主体与可复验证据",
-    "服务端可信身份/授权、tenant/clinic scope、资源归属和持久化审计运行时验证",
-    "ACI-0102 allowed paths 与实现范围的治理确认"
+  "closure_disposition": {
+    "ACI0102-BLK-001": "WAIVED: VR-010201 records owner waiver of re-validating the stale ACI-0102 candidate; successor evidence is ACI-0115 VR-011503 / 857e6d6",
+    "ACI0102-BLK-002": "SUPERSEDED: ACI-0115 note-confirm/correction holds server principal, authorization, tenant/clinic scope, encounter binding and fail-closed audit",
+    "ACI0102-BLK-003": "CLOSED: owner validation waiver and final acceptance recorded 2026-09-10",
+    "ACI0102-BLK-004": "WAIVED: original 0102 mocks are not used as production proof; current note workflow evidence is the accepted 0115 suite already in delivery",
+    "ACI0102-BLK-005": "SUPERSEDED: 0115 allowed paths include domain/clinical-note.ts and database/encounter-note-repository.ts; 0102 path mismatch is archived, not rewritten as a new implementation",
+    "ACI0102-BLK-006": "SUPERSEDED: attributable chain is 8a93756 / 474bf54 / 857e6d6 on delivery/dlv00-clean-baseline",
+    "ACI0102-BLK-007": "CLOSED: ACI-0102 now depends on ACI-0115; NB-003 must not block a second draft implementation"
+  },
+  "reason": "项目所有者 2026-09-10 明确裁定：NB-003 / ACI-0102 验证未闭环是归档/豁免问题，临床草稿能力已被 ACI-0115 覆盖，禁止再实现一遍病历草稿。VR-010201 PASS。",
+  "evidence": [
+    "repo://.agents/work-items/validation-reports/ACI-0102-independent-review.json",
+    "repo://.agents/work-items/approvals/ACI-0102-owner-validation-waiver.json",
+    "repo://.agents/work-items/approvals/ACI-0102-owner-final-acceptance.json"
   ],
-  "do_not_block": "ACI-0106 remains AUTHENTICATION_GATE_REQUIRED; do not alter its status, perform remote write, push, deploy, or implement new product functionality"
+  "do_not_block": "ACI-0106 remains AUTHENTICATION_GATE_REQUIRED; do not alter its status, perform remote write, push, deploy, or implement new product functionality. Do not reopen ACI-0102 as a claimable draft implementation.",
+  "closed_at": "2026-09-10T16:27:00+08:00",
+  "closed_by_recording_clerk": "cursor@host"
 }

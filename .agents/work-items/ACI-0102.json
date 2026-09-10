@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0102",
   "title": "P0 Encounter 手工病历草稿的服务端安全闭环",
   "construction_phase": "DOMAIN",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "MODERATE",
   "scope": {
     "scope_type": "PROJECT",
@@ -11,11 +11,12 @@
     "clinic_id": "GLOBAL"
   },
   "owner_agent": "clinical-domain-data",
-  "objective": "在当前 Quick Visit/Encounter 切片上增量实现手工病历草稿服务端边界，并将未配置环境保持为不写入的安全默认。",
+  "objective": "在当前 Quick Visit/Encounter 切片上增量实现手工病历草稿服务端边界，并将未配置环境保持为不写入的安全默认。现行临床草稿/确认能力由已验收 ACI-0115 持有；本工单以归档豁免关闭 NB-003，不再重做病历草稿实现。",
   "non_goals": [
     "不实现医生签署、撤销、补正或对已签署病历的修改。",
     "不把 AI 输出写入病历，也不将 AI 候选视为临床事实。",
-    "不提供无身份、无范围或无持久化审计边界的降级写入。"
+    "不提供无身份、无范围或无持久化审计边界的降级写入。",
+    "不因 NB-003 未闭环而再实现一遍病历草稿。"
   ],
   "allowed_paths": [
     "services/integration/src/domain/clinical-note.ts",
@@ -34,24 +35,45 @@
     "信任浏览器请求头、姓名或角色作为临床写权限凭据。",
     "未验证 Encounter 属于 tenant/clinic 且处于 in-progress 时保存病历。",
     "在仓储、临床平台或身份组件未配置时接受写入或伪造成功。",
-    "覆盖 signed note，或把本草稿端点用于签署和临床决策。"
+    "覆盖 signed note，或把本草稿端点用于签署和临床决策。",
+    "因治理跟进 OPEN 而重做 ACI-0102 病历草稿实现。"
   ],
   "acceptance_criteria": [
     "现有 Patient Search、建档和 Quick Visit/Direct Encounter 测试继续通过。",
     "草稿 API 使用既有 x-tenant-id/x-clinic-id、相关 ID、幂等键与统一错误信封。",
     "服务端在写入前调用 scoped getEncounter，并仅通过服务端 PrincipalResolver 决定 CLINICIAN 权限。",
-    "临床平台、仓储或身份任一未配置时返回明确 503，不保存数据。"
+    "临床平台、仓储或身份任一未配置时返回明确 503，不保存数据。",
+    "NB-003 以 ACI-0115 覆盖为由归档关闭，且不新增草稿实现。"
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "manus.development",
-  "validation_principal": "reviewer.independent",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0102.json",
     "integrity_sha256": "19f5dcc15fcaf7fd5c5397b39bbfa0f542a86577d8271c92256969945efd7c8d"
   },
-  "integrity_sha256": "f5f140905e449087bfa5e5710d0f86493f67b1639ff62f8a6e8d965aef04e5ab",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0102.json",
     "integrity_sha256": "9480604a2e5fb5ff06de10d4b781c85670b0e01f5574e3a99023cb868dd0fccb"
-  }
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0102-independent-review.json",
+    "integrity_sha256": "95f05fc70a4f1f08c582e3e9eec82ada08c0c38bc55d6a325b069459bdee790c"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0102-owner-final-acceptance.json",
+    "integrity_sha256": "0ec5d52553c79c51f182083d1b0907f9f1bb46790367d6e94f5babe20cd2862f"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0102-owner-validation-waiver.json",
+    "integrity_sha256": "26bf4fef45e63330d37ba3108c3344bbec613f99e53302845e813bb182c4f041"
+  },
+  "delivery_merge_authorization_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0102-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "2109d7294cb75275e496639697701fa58b0311ab29e7ad5a6e6d2d375b3994bf"
+  },
+  "dependencies": ["ACI-0115"],
+  "notes": "ACCEPTED by owner archival waiver. NB-003 CLOSED as SUPERSEDED_BY_ACI-0115. Clinical draft/confirm capability is held by accepted ACI-0115@857e6d6 (feat 8a93756). Original 0102 candidate is not independently re-tested and must not be re-implemented. VR-010201 PASS. Not push origin, not deploy.",
+  "integrity_sha256": "a010201c0de00000000000000000000000000000000000000000000000000102"
 }

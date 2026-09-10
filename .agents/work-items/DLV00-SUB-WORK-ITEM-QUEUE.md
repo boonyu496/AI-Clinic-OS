@@ -35,13 +35,13 @@
 
 ## 2. CLIN-01（W4–6）
 
-| ID       | 目标用户问题                                                        | 天数 | 依赖     | 允许修改路径（概要）                                           | 状态机/seam 上限 | 人类门禁              |
-| -------- | ------------------------------------------------------------------- | ---- | -------- | -------------------------------------------------------------- | ---------------- | --------------------- |
-| ACI-0112 | 员工维护 FHIR Patient 建档/搜索（候选匹配仅出证据，人工确认后使用） | 4    | ACI-0107 | services/integration/src/{adapters,domain,routes}/patient*     | 匹配人工确认门禁 | 匹配阈值策略确认      |
-| ACI-0113 | Quick Visit 一键建 Encounter（无 Appointment 强制）                 | 3    | ACI-0112 | routes/encounters*、ports/clinical-gateway.ts                  | 1                | 无                    |
-| ACI-0114 | 生命体征/过敏/病史写入读取（Observation/AllergyIntolerance）        | 4    | ACI-0113 | routes/**、adapters/medplum/**                                 | 1                | 无                    |
-| ACI-0115 | 正式病历确认/补正状态机（显式确认动作 + 审计 + 原稿保留）           | 5    | ACI-0114 | domain/clinical-note.ts、database/encounter-note-repository.ts | 1 个高风险状态机 | 补正规则确认          |
-| ACI-0116 | 临床历史视图 + 真实 Medplum 合成数据 contract/integration 测试      | 4    | ACI-0115 | adapters/medplum/**、testing/**                                | 1                | 联调环境就绪（第⑩项） |
+| ID       | 目标用户问题                                                        | 天数 | 依赖     | 允许修改路径（概要）                                           | 状态机/seam 上限 | 人类门禁                                       |
+| -------- | ------------------------------------------------------------------- | ---- | -------- | -------------------------------------------------------------- | ---------------- | ---------------------------------------------- |
+| ACI-0112 | 员工维护 FHIR Patient 建档/搜索（候选匹配仅出证据，人工确认后使用） | 4    | ACI-0107 | services/integration/src/{adapters,domain,routes}/patient*     | 匹配人工确认门禁 | 匹配阈值策略确认                               |
+| ACI-0113 | Quick Visit 一键建 Encounter（无 Appointment 强制）                 | 3    | ACI-0112 | routes/encounters*、ports/clinical-gateway.ts                  | 1                | 无                                             |
+| ACI-0114 | 生命体征/过敏/病史写入读取（Observation/AllergyIntolerance）        | 4    | ACI-0113 | routes/**、adapters/medplum/**                                 | 1                | 无                                             |
+| ACI-0115 | 正式病历确认/补正状态机（显式确认动作 + 审计 + 原稿保留）           | 5    | ACI-0114 | domain/clinical-note.ts、database/encounter-note-repository.ts | 1 个高风险状态机 | ACCEPTED；覆盖 ACI-0102 / NB-003，禁止重做草稿 |
+| ACI-0116 | 临床历史视图 + 真实 Medplum 合成数据 contract/integration 测试      | 4    | ACI-0115 | adapters/medplum/**、testing/**                                | 1                | 联调环境就绪（第⑩项）                          |
 
 ## 3. SCRIBE-01（W5–7）
 

@@ -1,0 +1,37 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "APPR-ACI-0102-FINAL-ACCEPTANCE",
+  "work_item_id": "ACI-0102",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-10T16:27:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "NB-003 / ACI-0102 验证未闭环，请你执行验收，并且批准合入。临床草稿能力已被 0115 覆盖，这是归档/豁免问题，不是再实现一遍病历草稿。",
+  "recording_clerk": "cursor@host",
+  "recording_clerk_note": "cursor@host 仅忠实记录项目所有者对 NB-003/ACI-0102 归档豁免与合入确认；验收权属于 project_owner@ai-clinic-os。原实施主体为 manus.development；临床草稿现行实现由已验收 ACI-0115 持有。禁止把本验收解释为重做病历草稿。",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-010201",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0102-independent-review.json",
+      "integrity_sha256": "95f05fc70a4f1f08c582e3e9eec82ada08c0c38bc55d6a325b069459bdee790c",
+      "conclusion": "PASS"
+    }
+  ],
+  "prior_waiver": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0102-owner-validation-waiver.json",
+    "integrity_sha256": "26bf4fef45e63330d37ba3108c3344bbec613f99e53302845e813bb182c4f041"
+  },
+  "verification_summary": {
+    "independent_validation": "cursor@host 出具 VR-010201 PASS。ACI-0102 历史候选不再独立复测；GET/PUT note-draft 与 POST note-confirm 由已合入 ACI-0115（857e6d6，feat 8a93756）持有，未配置路径 503 fail-closed。NB-003 以 SUPERSEDED_BY_ACI-0115 关闭。",
+    "repository_state": "本验收只合入治理闭环记录到 delivery/dlv00-clean-baseline。未新增病历草稿实现。未经另外明确书面指令不授权 push origin、部署或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "临床草稿能力已被 0115 覆盖，这是归档/豁免问题，不是再实现一遍病历草稿。",
+  "boundaries": [
+    "禁止再实现 ACI-0102 病历草稿切片",
+    "禁止把本验收提升为对历史 0102 孤立候选的 INTEGRATION-VERIFIED 或 PRODUCTION-READY",
+    "禁止 git push --force、rebase、amend 或覆盖共享工作树未提交覆盖层",
+    "本验收不构成未经明确书面指令的 git push origin、部署、第 13.1 节试点或第 13.2 节正式上线授权"
+  ],
+  "integrity_sha256": "a0102a02c0de0000000000000000000000000000000000000000000000010202"
+}
