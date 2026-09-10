@@ -1,6 +1,6 @@
 # 合成云测试主机清单（两台 2 核约 4G）
 
-状态：`DRAFT`。仅合成测试，**不是**生产、**不是** `PRODUCTION-READY`、**不是** `clinic.boonai.cn`。  
+状态：`DRAFT`。仅合成测试，**不是**生产、**不是** `PRODUCTION-READY`、**不是** `clinic.boonai.cn`。
 任何 AI 在云上登录、维护或部署前 MUST 先读本文，再读根目录 `AI-ONDUTY.md` 与 `AI-HANDOFF.md` 最后一条。
 
 所有者决定：前期用两台小机器拆开跑；效果好了再升到 4 核 8G 或合并。升配是搬家，不是改数据所有权。
@@ -12,7 +12,7 @@
 | **临床机** | `82.156.85.60`  | 预览站、Integration、Medplum、Dex、两套 Postgres、Redis | ERPNext / Marley / MariaDB（内存不够） |
 | **经营机** | `154.8.237.187` | 合成 ERPNext + Marley + MariaDB + Redis（ACI-0163）     | 不要再装一套 Medplum；不要装宝塔       |
 
-公开入口只有：`https://clinic-preview.boonai.cn/`（TLS 在临床机 Nginx）。  
+公开入口只有：`https://clinic-preview.boonai.cn/`（TLS 在临床机 Nginx）。
 **禁止**把 `clinic.boonai.cn` 解析到任一主机，除非所有者另行书面授权。
 
 ```
@@ -74,8 +74,8 @@ ssh -i "C:\Users\陈雨\Downloads\os.pem" -p 22 -o IdentitiesOnly=yes root@154.8
 
 ## 临床机上已部署（ACI-0162，`TESTED`）
 
-源码树：`/opt/clinic-os`（compose：`infra/docker/compose.cloud-test.yml`）。  
-前端：`/opt/clinic-preview/current` → `/opt/clinic-preview/releases/cloud-test-c1d6dd5`。  
+源码树：`/opt/clinic-os`（compose：`infra/docker/compose.cloud-test.yml`）。
+前端：`/opt/clinic-preview/current` → `/opt/clinic-preview/releases/cloud-test-c1d6dd5`。
 Nginx：`/www/server/panel/vhost/nginx/clinic-preview.boonai.cn.conf`（`/api/`、`/dex/` 反代到回环）。
 
 未跟踪密钥（mode 600，可读不可打印到 git）：
@@ -102,7 +102,7 @@ docker compose --env-file /opt/clinic-os/.env.cloud-test \
 - `https://clinic-preview.boonai.cn/api/health/ready`
 - `https://clinic-preview.boonai.cn/dex/.well-known/openid-configuration`
 
-宿主只回环发布：Integration `127.0.0.1:3001`，Dex `127.0.0.1:5556`。Postgres / Redis / Medplum 不映射到宿主公网口。  
+宿主只回环发布：Integration `127.0.0.1:3001`，Dex `127.0.0.1:5556`。Postgres / Redis / Medplum 不映射到宿主公网口。
 INPUT：非回环 DROP `3001`/`3306`/`21`；回环 ACCEPT `3001`/`5556`。规则文件 `/etc/iptables/rules.v4`。
 
 回退静态预览（不要轻易做）：
@@ -111,14 +111,14 @@ INPUT：非回环 DROP `3001`/`3306`/`21`；回环 ACCEPT `3001`/`5556`。规则
 ln -sfn /opt/clinic-preview/releases/dlv00-c1d6dd5 /opt/clinic-preview/current
 ```
 
-Nginx 回退：同目录 `clinic-preview.boonai.cn.conf.aci0162-*.bak`。  
+Nginx 回退：同目录 `clinic-preview.boonai.cn.conf.aci0162-*.bak`。
 其他旧站点隔离在 `/root/aci0161-quarantine-*`，不要 `rm -rf` 磁盘。
 
 ## 经营机上已部署（ACI-0163，实验室 `TESTED`）
 
-源码/compose：`/opt/clinic-erp`（`infra/docker/compose.erpnext-cloud-test.yml`，context `erpnext-lab/`）。  
-镜像：`ai-clinic-os/erpnext-marley-lab:v16.32.0-marley-16.5.1`（本机构建，不是生产镜像）。  
-容器（compose v1 项目名 `docker`）：`docker_erpnext_1`、`docker_mariadb_1`、`docker_erpnext-redis_1`。  
+源码/compose：`/opt/clinic-erp`（`infra/docker/compose.erpnext-cloud-test.yml`，context `erpnext-lab/`）。
+镜像：`ai-clinic-os/erpnext-marley-lab:v16.32.0-marley-16.5.1`（本机构建，不是生产镜像）。
+容器（compose v1 项目名 `docker`）：`docker_erpnext_1`、`docker_mariadb_1`、`docker_erpnext-redis_1`。
 站点：`lab.localhost`。HTTP **只绑** `127.0.0.1:8104`；MariaDB `127.0.0.1:3307`；Redis `127.0.0.1:56380`。
 
 未跟踪密钥（mode 600，可读不可打印到 git）：

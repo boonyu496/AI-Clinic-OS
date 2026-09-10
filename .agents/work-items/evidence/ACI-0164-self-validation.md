@@ -2,8 +2,8 @@
 
 状态：实施者自证。不是独立复核，不是 `E2E-VERIFIED`，不是 `PRODUCTION-READY`。
 
-隔离工作树：`C:/Temp/aci0164-erp-rest-integration`  
-分支：`cursor/aci-0164-erp-rest-integration`  
+隔离工作树：`C:/Temp/aci0164-erp-rest-integration`
+分支：`cursor/aci-0164-erp-rest-integration`
 基线：`delivery/dlv00-clean-baseline@c1d6dd52f8be3a700edd47d3f4f210bc463e03fa`
 
 ## 命令与结果
