@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0111",
+  "scope": "ACI-0111 登录/患者搜索页键盘/对比度/响应式可访问性验收 independent review VR-011101 PASS 后的项目所有者最终人工验收（exact implementation 3fe9aad6e29ba0b4b86f70a687b9d036208ac294；candidate tip 97580eb7c34b1ba9c00a94cf288d6174a819b1aa）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-10T10:44:07+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "请对ACI-0111 进行复核，并且我批准验收授权合入",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 是独立复核主体，本文件仅忠实记录项目所有者的明确书面验收决定；验收权属于 project_owner@ai-clinic-os。实施主体为 cursor@host，三方分离成立。",
+  "candidate_base_commit": "07d11b2c7a438f1d373d6d5bd961c20230e45144",
+  "candidate_implementation_commit": "3fe9aad6e29ba0b4b86f70a687b9d036208ac294",
+  "candidate_implementation_tree": "b95b4e7ebfd9ce41d127b511e588888d4ff858ff",
+  "candidate_commit": "97580eb7c34b1ba9c00a94cf288d6174a819b1aa",
+  "candidate_tree": "1d8b2a8e722f0863dd1e44671022e683528f2c2b",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-011101",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0111-independent-review.json",
+      "integrity_sha256": "9a8f759074b33aac4b072eccdbbbbc69547dc729c69c78b8a34c662762a26977",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 对 cursor@host 提交的 exact implementation 3fe9aad / candidate 97580eb 签发 VR-011101 PASS。实施 cursor@host、复核 antigravity@host、审批 project_owner@ai-clinic-os 三主体严格分离成立。",
+    "functional_evidence": "登录页与工作台顶栏三档字体控件（标准 16px / 大号 19px / 特大号 22px）文本标注完整；未登录仅存本机非敏感 font-scale；登录后同步 DisplayPreferences 且降级不阻断主流程；320 CSS px / 200% 文本缩放不依赖横向滚动；focus-visible、44px 触控尺寸与跳过链接齐全。7 个测试套件 42 个用例全部通过，治理与依赖扫描全绿。",
+    "evidence_level": "仅接受 TESTED / independent ValidationReport PASS；不提升为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。",
+    "repository_state": "所有者同时授权将干净内容本地 ff-only 合入 delivery/dlv00-clean-baseline，未经另外明确书面指令不授权 push origin、部署或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "请对ACI-0111 进行复核，并且我批准验收授权合入",
+  "boundaries": [
+    "合入源仅限干净 3fe9aad / 97580eb，禁止夹带任何未提交覆盖层",
+    "DisplayPreferences 仅存界面偏好，禁止存患者数据、病历事实或特权凭据",
+    "打印模板不得随界面字号缩放",
+    "本切片仅收敛于登录页与患者搜索页可访问性（A11Y-01），不构成全流程大字端到端或生产验收",
+    "本验收不构成未经授权的 git push origin、部署或生产使用"
+  ],
+  "integrity_sha256": "d0111a01c0de0000000000000000000000000000000000000000000000000001"
+}

@@ -24,13 +24,13 @@
 14. `ACI-0152` Fastify 5.12.3 已 OWNER_ACCEPTED 并非快进合入；指定独立复核未发生，VR-015201 为 CONDITIONAL_PASS。
 15. 所有者「授权合入」指令中的 `git push --force` 与 deploy 被拒绝：交付历史无需改写；第 13.1/13.2 节与 D-06 门禁未关闭。
 16. `ACI-0110` 三档字体设计令牌与 DisplayPreferences 已 `ACCEPTED` 并本地合入 `07d11b2`。未 push origin、未 deploy。
-17. `ACI-0111` 登录/患者搜索页键盘与对比度验收由 `cursor@host` 在隔离分支完成实施者自证，等待非 `cursor@host` 独立复核。医生视觉回归签字未发生。未 merge/push/deploy。
+17. `ACI-0111` 登录/患者搜索页键盘与对比度验收已通过 VR-011101 独立复核（antigravity@host），经所有者最终人工验收并授权本地 ff-only 合入 delivery/dlv00-clean-baseline。未授权 push origin、未 deploy。
 
 ## 推荐顺序
 
 | 顺序 | Task / Gate                              | 当前状态                     | 进入下一步的条件                                                                     |
 | ---: | ---------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------ |
-|    1 | `ACI-0111` 登录/患者搜索页 A11Y          | `AWAITING_VALIDATION`         | 非 `cursor@host` 独立复核；医生视觉回归签字仍属最终验收                             |
+|    1 | `ACI-0111` 登录/患者搜索页 A11Y          | `ACCEPTED`                   | 已通过 VR-011101 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |
 |    1 | `ACI-0110` 三档字体 + DisplayPreferences | `ACCEPTED`                   | 已本地合入 `07d11b2`。未 push origin                                                 |
 |    1 | `ACI-0144` 本机 HTTPS OIDC + Medplum     | `ACCEPTED`                   | 已本地合入 `7670b56`。不是真实平台 E2E                                               |
 |    2 | `ACI-0150` 治理事实修复                  | `ACCEPTED`                   | 已通过 VR-015001 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |

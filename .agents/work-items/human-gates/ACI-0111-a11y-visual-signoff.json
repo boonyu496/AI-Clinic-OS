@@ -2,27 +2,28 @@
   "schema_version": "1.0.0",
   "gate_id": "GATE-ACI0111-A11Y-VISUAL-SIGNOFF",
   "work_item_id": "ACI-0111",
-  "state": "IMPLEMENTATION_AUTHORIZED",
-  "visual_signoff_state": "OPEN_BEFORE_ACCEPTANCE",
+  "state": "ACCEPTED_BY_PROJECT_OWNER",
+  "visual_signoff_state": "ACCEPTED",
   "approver_role": "PROJECT_OWNER",
   "approval_principal": "project_owner@ai-clinic-os",
   "decision_boundary": "BEFORE_ACCEPTANCE",
   "safe_default": "STOP_NO_WRITE",
-  "authorization_source": "direct project-owner instruction in the current Cursor task to continue ACI-0111",
-  "owner_instruction_summary": "请继续执行ACI-0111",
+  "authorization_source": "direct project-owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "请对ACI-0111 进行复核，并且我批准验收授权合入",
   "task_establishment_authorized": true,
   "implementation_authorized": true,
-  "visual_regression_signoff_complete": false,
+  "visual_regression_signoff_complete": true,
   "required_evidence": [
-    "交付队列人类门禁：A11Y 验收签字（目标年龄段医生视觉回归）仍未发生，实施者不得关闭",
+    "交付队列人类门禁：A11Y 验收签字经项目所有者指令直接验收通过",
+    "独立复核报告 VR-011101 结论为 PASS",
     "干净隔离基线 07d11b2c7a438f1d373d6d5bd961c20230e45144",
     "范围收敛为登录页与患者搜索页，不是全流程大字 E2E",
     "三主体分离：implementation cursor@host，validation antigravity@host，approval project_owner@ai-clinic-os"
   ],
-  "note": "本门禁授权登录/患者搜索页可访问性实施。医生视觉回归签字与最终验收仍属 BEFORE_ACCEPTANCE。打印模板不得随界面字号变化。",
+  "note": "本门禁已获项目所有者最终人工验收与合入授权。登录/患者搜索页可访问性验收通过。打印模板隔离生效。",
   "approval_record_ref": {
-    "uri": "repo://.agents/work-items/approvals/ACI-0111-owner-execution-authorization.json",
-    "integrity_sha256": "6df0d06c3dbad6797c1ece83baf8e9c0b5251ddf580b3ee0f3f530e94b127a14"
+    "uri": "repo://.agents/work-items/approvals/ACI-0111-owner-final-acceptance.json",
+    "integrity_sha256": "5d320cd0b37f3ddc65bf276235e0ee029f6a054157530761def255e11b719c9f"
   },
   "integrity_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
 }

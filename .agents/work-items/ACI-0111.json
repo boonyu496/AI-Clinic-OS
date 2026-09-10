@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0111",
   "title": "ACI-0111 登录/患者搜索页键盘/对比度/响应式可访问性验收",
   "construction_phase": "UI",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "MODERATE",
   "scope": {
     "scope_type": "PROJECT",
@@ -49,7 +49,7 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
     "uri": "repo://.agents/work-items/human-gates/ACI-0111-a11y-visual-signoff.json",
-    "integrity_sha256": "2135c93de7dc9a28a3b786c23bf468986683676391ea21f4b7f3dfbf360b2398"
+    "integrity_sha256": "d204bf20a3eb52b5c9ca8dce1e1273f57704a32783508d9f184c44e4e917e4b5"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0111.json",
@@ -63,7 +63,19 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0111.json",
     "integrity_sha256": "ab1f3345961581595a4c7beb87f957dfdc02046e452ce93fd00f3f802e64d756"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0111-independent-review.json",
+    "integrity_sha256": "9a8f759074b33aac4b072eccdbbbbc69547dc729c69c78b8a34c662762a26977"
+  },
+  "owner_final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0111-owner-final-acceptance.json",
+    "integrity_sha256": "5d320cd0b37f3ddc65bf276235e0ee029f6a054157530761def255e11b719c9f"
+  },
+  "delivery_merge_authorization_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0111-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "031f34b26f547dc6456dc47e6b1614afc35e2806693c6759db62b2e57b2a9c46"
+  },
   "dependencies": ["ACI-0110", "ACI-0143"],
-  "notes": "ACI-0108 员工登录能力已由 ACI-0143 重整进当前基线，本切片不重做 MFA/账户生命周期。队列人类门禁 A11Y 验收签字仍属最终验收。候选等待非 cursor@host 独立复核。",
-  "integrity_sha256": "d0111e01c0de0000000000000000000000000000000000000000000000000111"
+  "notes": "ACCEPTED。VR-011101 PASS（antigravity@host）。经项目所有者最终人工验收并授权本地 ff-only 合入 delivery/dlv00-clean-baseline。未授权 push origin、未 deploy。",
+  "integrity_sha256": "d0111e01c0de0000000000000000000000000000000000000000000000000301"
 }
