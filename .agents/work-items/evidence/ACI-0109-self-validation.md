@@ -3,6 +3,7 @@
 - 时间：2026-09-10 11:15 +08:00
 - 实施主体：`cursor@host`
 - 起始基线：`delivery/dlv00-clean-baseline@f6a2b1065e5a7515ddbfc563a2aa0f81241f497b`
+- 候选 exact SHA：`8b809313d5fc4d7457133bc39a245843b2dff7dc`
 - 分支 / worktree：`cursor/aci-0109-internal-workspace-shells` @ `C:\Temp\aci0109-internal-workspace-shells`
 - 数据分类：内部工作台空骨架与授权负向；无患者数据
 

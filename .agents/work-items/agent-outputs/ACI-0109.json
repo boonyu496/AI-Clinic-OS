@@ -31,7 +31,7 @@
     {
       "kind": "test",
       "uri": "repo://.agents/work-items/evidence/ACI-0109-self-validation.md",
-      "integrity_sha256": "3051586a6e9e65c4b767cf6b62d3fd7bcce03a3d38140142385e31a4d8433301",
+      "integrity_sha256": "892c79d3a832e9f4d4314b75187605b96257c37b20cd324d2119b7fe5b5e72df",
       "classification": "NO_PATIENT_DATA",
       "note": "Implementer self-validation only; not independent review or owner final acceptance."
     },
@@ -101,7 +101,7 @@
     {
       "kind": "test",
       "uri": "repo://.agents/work-items/evidence/ACI-0109-self-validation.md",
-      "integrity_sha256": "3051586a6e9e65c4b767cf6b62d3fd7bcce03a3d38140142385e31a4d8433301",
+      "integrity_sha256": "892c79d3a832e9f4d4314b75187605b96257c37b20cd324d2119b7fe5b5e72df",
       "classification": "NO_PATIENT_DATA"
     }
   ],

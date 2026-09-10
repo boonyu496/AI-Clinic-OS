@@ -63,9 +63,9 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0109.json",
-    "integrity_sha256": "af0550d09f376c4a7d4a2cb8fca9f9f2c4f17878f30f9cb15234491c85d84d45"
+    "integrity_sha256": "486fd8655bbe1b3bf75e1ffb630e36898d488538ee86a145f00718ed4660aeb1"
   },
   "dependencies": ["ACI-0107"],
-  "notes": "AWAITING_VALIDATION。实施者自证 TESTED；独立复核未执行。未 merge、未 push origin、未 deploy。",
+  "notes": "AWAITING_VALIDATION。实施者自证 TESTED；候选 exact SHA 8b809313d5fc4d7457133bc39a245843b2dff7dc。独立复核未执行。未 merge、未 push origin、未 deploy。",
   "integrity_sha256": "a0109e01c0de0000000000000000000000000000000000000000000000000301"
 }

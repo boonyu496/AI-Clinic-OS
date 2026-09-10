@@ -1078,3 +1078,18 @@
 - 下一步明确动作：由 `antigravity@host` 针对候选 `3fe9aad6e29ba0b4b86f70a687b9d036208ac294` 独立复核。未经所有者授权禁止 merge、push、deploy。
 - 建议技能：`karpathy-guidelines`、`code-reviewer`。
 
+---
+
+## 2026-09-10 11:22:00 +08:00｜cursor@host｜ACI-0109 内部工作台空骨架候选待独立复核
+
+- 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单指定 `antigravity@host`。
+- 状态：`AWAITING_VALIDATION / TESTED`；实现提交 `8b809313d5fc4d7457133bc39a245843b2dff7dc`。隔离工作树 `C:/Temp/aci0109-internal-workspace-shells` / `cursor/aci-0109-internal-workspace-shells`。未 merge、未 push、未 deploy，不是 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 任务目标：实现 IAM-01 ACI-0109：四类内部工作台受保护空骨架与服务器端授权中间件负向场景。
+- 完成结果：新增 `GET /v1/workspaces/platform-admin|clinic-admin|doctor|nurse` 空骨架；共用 routes 层授权守卫；`PLATFORM_ADMIN` 进入授权目录但不进入员工邀请枚举；跨租户/角色互斥/`x-role` 提权失败关闭。
+- 变更文件：`services/integration/src/domain/authorization*`、`services/integration/src/routes/authorization-guard*`、`services/integration/src/routes/internal-workspaces*`、`services/integration/src/app.ts`、若干 actorRole 联合类型、契约文档与 ACI-0109 工单证据。
+- 实际执行的检查及结果：聚焦 4 files / 38 tests PASS；Integration 96 files passed / 9 skipped，673 tests passed / 19 skipped；typecheck PASS；本工单 ESLint 0 errors；`git diff --check` PASS；治理三检 PASS（tasks=31）；敏感日志扫描 PASS。未跑全量 verify。未跑真实 OIDC `PLATFORM_ADMIN` live。
+- 数据归属/权限/审计/临床安全影响：空骨架不是病历或经营事实源；无患者数据；平台管理员不得进入医生骨架、读取临床历史或签方；邀请枚举不含 `PLATFORM_ADMIN`。
+- 阻塞或剩余风险：独立复核未执行；doctor-web 工作台页面未做；真实身份映射未跑。
+- 下一步明确动作：由 `antigravity@host` 针对候选 `8b809313d5fc4d7457133bc39a245843b2dff7dc` 独立复核。未经所有者授权禁止 merge、push、deploy。
+- 建议技能：`karpathy-guidelines`、`code-reviewer`。
+
