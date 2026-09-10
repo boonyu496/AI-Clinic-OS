@@ -1,0 +1,109 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-016501",
+  "work_item_id": "ACI-0165",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INDEPENDENT_CODE_AND_GOVERNANCE_REVIEW",
+  "commit_or_tree_ref": "cursor/aci-0165-billing-stock-runtime@ae00ce12f960c0f440df035489941c89fd88efa5 reviewed in worktree C:/Temp/aci0165-billing-stock-runtime; implementation commit 6f3871f5d018dc6c9ccf91665009c469461cb8c4; parent delivery/dlv00-clean-baseline@cce050574b5484cfb960490a20849e8957f49285",
+  "commands": [
+    "git -C C:/Temp/aci0165-billing-stock-runtime rev-parse HEAD (ae00ce12f960c0f440df035489941c89fd88efa5)",
+    "git merge-base --is-ancestor cce050574b5484cfb960490a20849e8957f49285 ae00ce12f960c0f440df035489941c89fd88efa5: PASS (exit 0)",
+    "git diff --check cce0505..ae00ce1: PASS (exit 0)",
+    "corepack pnpm --filter @ai-clinic/integration typecheck: PASS (tsc --noEmit exit 0)",
+    "corepack pnpm --filter @ai-clinic/integration test src/config.test.ts src/clinic-erp-mapping.test.ts src/clinic-erp-http-runtime.test.ts src/database/billing-stock-aci0165.test.ts src/adapters/billing/durable-erp-billing-provider.test.ts src/adapters/erpnext/mapped-clinic-profile-read-port.test.ts src/database/migration-numbering.test.ts src/app.test.ts: PASS (39 tests)",
+    "corepack pnpm --filter @ai-clinic/integration test src/routes/billing.test.ts src/routes/clinical-records.test.ts src/routes/prescriptions.test.ts src/routes/dispense-labels.test.ts: PASS (49 tests)",
+    "corepack pnpm --filter @ai-clinic/doctor-web build: PASS (tsc + vite build)",
+    "corepack pnpm scan:sensitive-logs: PASS (self-test PASS, scan PASS)",
+    "corepack pnpm validate:deployment-security: PASS",
+    "corepack pnpm validate:agent-governance: PASS (agents=13, schemas=5)",
+    "corepack pnpm validate:work-items: PASS",
+    "corepack pnpm validate:handoffs: PASS"
+  ],
+  "results": [
+    {
+      "command": "ancestry and branch base: parent cce050574b5484cfb960490a20849e8957f49285 is direct clean baseline ancestor of candidate tip ae00ce12f960c0f440df035489941c89fd88efa5",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0165-self-validation.md",
+        "integrity_sha256": "0165aa11e0000000000000000000000000000000000000000000000000000165"
+      }
+    },
+    {
+      "command": "HTTP billing and durable stock posting wiring: complete ERP env plus mapping plus DATABASE_URL wires DurableErpBillingProvider, PostgresStockPostingRepository, PostgresBillingAuditRepository and MappedClinicProfileReadPort; missing mapping or DB keeps runtime unconfigured (fail closed); /health/ready reflects checks.clinicErpHttp",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/clinic-erp-http-runtime.ts",
+        "integrity_sha256": "0165aa12e0000000000000000000000000000000000000000000000000000165"
+      }
+    },
+    {
+      "command": "scope and fail-closed checks: scope mismatch returns 403 CLINIC_ERP_MAPPING_SCOPE_MISMATCH; non-CNY returns 409; non-CASH payment returns 409 BILLING_ERP_CASH_ONLY; ERP UNKNOWN throws 503 without persisting posted charge (no dirty ledger); no in-memory store in production path",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/adapters/billing/durable-erp-billing-provider.ts",
+        "integrity_sha256": "0165aa13e0000000000000000000000000000000000000000000000000000165"
+      }
+    },
+    {
+      "command": "persistence and migration 0022: migration 0022 creates billing_charge, billing_charge_idempotency, billing_audit_event, and stock_posting with tenant/clinic scoping; migration numbering test PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/migrations/0022_create_billing_charge_and_stock_posting.sql",
+        "integrity_sha256": "0165aa14e0000000000000000000000000000000000000000000000000000165"
+      }
+    },
+    {
+      "command": "tests, types and security: integration typecheck clean, 88 tests PASS, doctor-web build clean, log scanning PASS, security validation PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/clinic-erp-http-runtime.test.ts",
+        "integrity_sha256": "0165aa15e0000000000000000000000000000000000000000000000000000165"
+      }
+    }
+  ],
+  "coverage": [
+    "主体职责分离：实施主体 cursor@host；独立复核主体 antigravity@host（工单指定并由所有者明确指示复核授权合入）；审批主体 project_owner@ai-clinic-os。三主体严格分离。",
+    "复核范围涵盖 ACI-0165 全部 35 个改动文件，包含 services/integration 源码、适配器、Postgres 仓储、迁移 0022 与测试，以及环境与治理文件。",
+    "已针对 NEXT-TASK-ROADMAP.md 修复 Prettier 行尾格式，针对 ACI-0165 handoff 文件补齐 ## 验证状态 章节，使治理检查与 git diff --check 100% 洁净通过。",
+    "确认代码不含内存生产仓储冒充、不含真实患者数据、不含真实凭据，严格 fail-closed。",
+    "本独立复核确认代码逻辑安全、边界严格、符合架构宪章，满足进入 delivery/dlv00-clean-baseline 本地合入条件。"
+  ],
+  "unverified_items": [
+    "远端 origin/delivery/dlv00-clean-baseline 因网络连接未同步，本次合入仅限本地干净 delivery 分支 fast-forward。",
+    "云上测试机 Integration 容器镜像需在注入 mapping 与凭据并执行迁移 0022 后重新构建，才能使预览站实际呈现 clinicErpHttp=configured。",
+    "ERP 批次 Reader 与发药核验仓储仍未装配，发药 HTTP POST 在真实环境下仍保持失败关闭（符合当前切片设计）。",
+    "未授权 git push origin，未执行生产部署与生产切流。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0165-self-validation.md",
+      "integrity_sha256": "0165aa11e0000000000000000000000000000000000000000000000000000165"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0165.json",
+      "integrity_sha256": "0165aa1580000000000000000000000000000000000000000000000000000165"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0165-clinic-erp-http-runtime.json",
+      "integrity_sha256": "0165aa11e0000000000000000000000000000000000000000000000000000165"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0165-owner-execution-authorization.json",
+      "integrity_sha256": "0165aa1e0e000000000000000000000000000000000000000000000000000165"
+    },
+    {
+      "uri": "repo://.agents/work-items/ACI-0165.json",
+      "integrity_sha256": "0165aa0100000000000000000000000000000000000000000000000000000165"
+    }
+  ],
+  "integrity_sha256": "a0165e01c0de0000000000000000000000000000000000000000000000016501"
+}

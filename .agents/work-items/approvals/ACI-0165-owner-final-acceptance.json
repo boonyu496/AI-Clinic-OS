@@ -1,0 +1,34 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "APPR-ACI-0165-FINAL-ACCEPTANCE",
+  "work_item_id": "ACI-0165",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-10T23:20:00+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "请对ACI-0165复核，并且授权验收合入",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 为指定独立复核主体，经复核出具 VR-016501 PASS；同时本文件忠实记录项目所有者明确的书面合入判定指令：对 ACI-0165 进行最终人工验收并授权合入。实施主体为 cursor@host，三方职责严格分离。",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-016501",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0165-independent-review.json",
+      "integrity_sha256": "a0165e01c0de0000000000000000000000000000000000000000000000016501",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 出具 VR-016501 PASS。候选 ae00ce1（实施 6f3871f）严格实现 HTTP DurableErpBillingProvider、PostgresStockPostingRepository、PostgresBillingChargeStore、迁移 0022 与诊所→ERP 公司/库位/客户/时区精确映射；单测与路由回归 88 项通过，类型检查与构建通过，治理检查全绿，git diff --check 100% 洁净。",
+    "scope_and_fail_closed": "映射缺失或不匹配时严格 fail-closed 返回 403 CLINIC_ERP_MAPPING_SCOPE_MISMATCH；ERP UNKNOWN 时绝不虚假持久化 POSTED 收费单；无内存仓储冒充。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "请对ACI-0165复核，并且授权验收合入",
+  "boundaries": [
+    "合入源仅限干净 ACI-0165 候选及其复核验收提交",
+    "禁止 git push --force、rebase、amend 或覆盖共享工作树未提交覆盖层",
+    "本验收不构成未经明确书面指令的 git push origin、生产切流、第 13.1 节试点或第 13.2 节正式上线授权",
+    "ERP 批次 Reader 与发药核验仓储仍未装配，发药 HTTP POST 维持 fail-closed",
+    "不得把合入解释为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY"
+  ],
+  "integrity_sha256": "a0165a02c0de0000000000000000000000000000000000000000000000016502"
+}

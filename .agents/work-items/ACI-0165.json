@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0165",
   "title": "ACI-0165 装配 HTTP BillingProvider、durable 过账仓储与诊所 ERP 映射",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -60,7 +60,19 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0165.json",
     "integrity_sha256": "0165aa0a00000000000000000000000000000000000000000000000000000165"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0165-independent-review.json",
+    "integrity_sha256": "a0165e01c0de0000000000000000000000000000000000000000000000016501"
+  },
+  "owner_final_acceptance_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0165-owner-final-acceptance.json",
+    "integrity_sha256": "a0165a02c0de0000000000000000000000000000000000000000000000016502"
+  },
+  "delivery_merge_authorization_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0165-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "a0165e01c0de0000000000000000000000000000000000000000000000016506"
+  },
   "dependencies": ["ACI-0164", "ACI-0146", "ACI-0147", "ACI-0148", "ACI-0149"],
-  "notes": "实施者自证 TESTED。候选 SHA 6f3871f5d018dc6c9ccf91665009c469461cb8c4 待 antigravity@host 独立复核。未 push origin。不是 PRODUCTION-READY。",
+  "notes": "经 antigravity@host 出具 VR-016501 PASS 并经项目所有者指令最终人工验收与授权本地 ff-only 合入 delivery/dlv00-clean-baseline。未 push origin。不是 PRODUCTION-READY。",
   "integrity_sha256": "0165aa0100000000000000000000000000000000000000000000000000000165"
 }

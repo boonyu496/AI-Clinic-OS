@@ -62,7 +62,7 @@
 |   10 | `ACI-0148` ERP 退款/作废 live              | `ACCEPTED`                   | 已通过 VR-014801 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |
 |   11 | `ACI-0149` ERP 日结只读聚合 live           | `ACCEPTED`                   | 已通过 VR-014901 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |
 |   12 | `ACI-0164` Integration ERP REST 组成       | `ACCEPTED`                   | 已通过 VR-016401 独立复核并经所有者最终验收本地合入。未 push origin                  |
-|   13 | `ACI-0165` HTTP 收费/过账仓储/诊所映射     | `AWAITING_VALIDATION`        | 候选 `6f3871f` 待非 cursor@host 独立复核。未 merge、未 push origin                    |
+|   13 | `ACI-0165` HTTP 收费/过账仓储/诊所映射     | `ACCEPTED`                   | 已通过 VR-016501 独立复核并经所有者最终验收本地合入。未 push origin                  |
 |   14 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
 |   15 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
 |   16 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |
