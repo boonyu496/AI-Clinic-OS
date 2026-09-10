@@ -90,7 +90,7 @@
   },
   "remote_push_authorization_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0153-owner-remote-push-authorization.json",
-    "integrity_sha256": "8b3542ad03523f2517efc184503f9f569350b4ce5a4bf34d1cfedbc4ce29fb55"
+    "integrity_sha256": "f77555c08b6d6827ba6c2d7b141694155d44c63a61ca8bd2672398d55494e239"
   },
   "dependencies": [],
   "notes": "OWNER_ACCEPTED。VR-015301 为 LOW 风险 CI format:check 记录。所有者已授权本地 ff-only 合入，并授权普通非强制 push origin/delivery/dlv00-clean-baseline。未部署。",

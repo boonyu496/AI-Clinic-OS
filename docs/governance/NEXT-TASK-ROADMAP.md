@@ -2,7 +2,7 @@
 
 状态：`BASELINE / CURRENT`
 核对时间：2026-09-09
-权威交付分支：`delivery/dlv00-clean-baseline`。最近已验收治理基线：`ACI-0153@4797e98ec41f853b99ac3555709615964c3dd86b`（CI format:check PASS、所有者接受并本地合入）。`git ls-remote` 显示 `origin/delivery/dlv00-clean-baseline` 在 push 前为 `33714c2`。所有者已授权普通非强制 push。未经授权不得 force push 或 deploy。
+权威交付分支：`delivery/dlv00-clean-baseline`。最近已验收治理基线：`ACI-0153@4797e98ec41f853b99ac3555709615964c3dd86b`（CI format:check PASS、所有者接受并本地合入）。`origin/delivery/dlv00-clean-baseline` 已普通非强制同步至 `1ce195851e8e7835fb3405627ad6711758fd636f`。未经授权不得 force push 或 deploy。
 
 本路线图只给出推荐顺序。执行者仍须按 `AI-ONDUTY.md` → 受控工单/Task Handoff → 本文件 → 交付计划的唯一真相链重新核对。
 
@@ -19,7 +19,7 @@
 9. `ACI-0150` 治理事实修复已独立复核 PASS（VR-015001），经所有者最终人工验收并授权本地合入 delivery/dlv00-clean-baseline。
 10. 未经另发指令，严禁部署或标记 `PRODUCTION_READY`。
 11. D-06A/D-06B/D-07 在无真实数据/设备/真人试点时可暂缓。
-12. `ACI-0153` 全仓 Prettier 格式历史债务已 OWNER_ACCEPTED，已本地 ff-only 合入，并获普通非强制 push 授权。
+12. `ACI-0153` 全仓 Prettier 格式历史债务已 OWNER_ACCEPTED，已本地 ff-only 合入，并已普通非强制同步至 origin。
 
 ## 推荐顺序
 
@@ -27,8 +27,8 @@
 | ---: | ------------------------------------ | ---------------------------- | ----------------------------------------------------------------------------- |
 |    1 | `ACI-0144` 本机 HTTPS OIDC + Medplum | `ACCEPTED`                   | 已本地合入 `7670b56`。不是真实平台 E2E                                        |
 |    2 | `ACI-0150` 治理事实修复              | `ACCEPTED`                   | 已通过 VR-015001 独立复核、所有者最终人工验收并授权本地合入。未 push origin   |
-|    3 | `ACI-0153` 全仓 Prettier 格式债务    | `ACCEPTED`                   | 已本地合入；所有者已授权普通非强制 push origin。未授权 deploy                 |
-|    4 | 代码基线远程同步                     | `AUTHORIZED`                 | 所有者已授权将 `delivery/dlv00-clean-baseline` 普通非强制同步至 origin        |
+|    3 | `ACI-0153` 全仓 Prettier 格式债务    | `ACCEPTED`                   | 已本地合入并普通非强制同步至 origin。未授权 deploy                            |
+|    4 | 代码基线远程同步                     | `DONE`                       | `origin/delivery/dlv00-clean-baseline` 已快进。未经授权不得再 push 或 force   |
 |    5 | `ACI-0145` ERPNext/Marley 合成实验室 | `ACCEPTED`                   | 已通过 VR-014501 独立复核、所有者最终人工验收并授权本地合入。不是真实生产平台 |
 |    6 | `ACI-0146` ERP 库存过账与对账 live   | `ACCEPTED`                   | 已通过 VR-014601 独立复核、所有者最终人工验收并授权本地合入。未 push origin   |
 |    7 | `ACI-0147` ERP 收费/收款/发票 live   | `ACCEPTED`                   | 已通过 VR-014701 独立复核、所有者最终人工验收并授权本地合入。未 push origin   |

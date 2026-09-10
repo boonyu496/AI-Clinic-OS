@@ -34,8 +34,8 @@
   "verification_summary": {
     "ancestry": "git ls-remote origin refs/heads/delivery/dlv00-clean-baseline 为 33714c2，是本地 25e272b 的祖先；快进包含 ACI-0144 至 ACI-0153 已合入提交。",
     "shared_worktree_protection": "共享工作树继续停留在 worktree-uncommitted-20260906-cursor。推送仅来自干净隔离交付工作树 C:/Temp/aci0139-delivery-merge。",
-    "push_result": "PENDING_EXECUTION",
-    "post_push_ls_remote": "PENDING_EXECUTION"
+    "push_result": "To https://github.com/boonyu496/AI-Clinic-OS.git  33714c2..1ce1958  HEAD -> delivery/dlv00-clean-baseline",
+    "post_push_ls_remote": "1ce195851e8e7835fb3405627ad6711758fd636f refs/heads/delivery/dlv00-clean-baseline"
   },
   "decision": "ACCEPTED_REMOTE_PUSH_NON_FORCE",
   "owner_ruling_quote": "授权push",
