@@ -121,11 +121,21 @@ Integration `server.ts` 在八个 ERP 环境变量同时存在时装配 `ErpNext
 
 容器内要到达宿主隧道时，把 `ERPNEXT_BASE_URL` 设为 `http://host.docker.internal:8104`，并加 `extra_hosts: host.docker.internal:host-gateway`；Host 头仍是 `lab.localhost`。密钥只进未跟踪 env。`/health/ready` 增加 `erpPlatform=configured|unconfigured`，ERP 未配置不阻断临床就绪。
 
-durable 库存过账仓储与 HTTP `BillingProvider` 仍未装配，因此收费/发药 HTTP 继续失败关闭。禁止把 `clinic.boonai.cn` 配成 ERP 站点。合成云主机操作见 `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`。
+durable 库存过账仓储与 HTTP `BillingProvider` 在诊所→ERP 映射、数据库与 ERP REST 变量同时齐全时装配（ACI-0165）。缺任一项则收费/发药 HTTP 继续失败关闭。禁止把 `clinic.boonai.cn` 配成 ERP 站点。合成云主机操作见 `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`。
+
+## Integration 诊所 ERP HTTP 组成（ACI-0165）
+
+当 ERP REST 八项、诊所映射五项（`CLINIC_ERP_TENANT_ID`、`CLINIC_ERP_CLINIC_ID`、`ERPNEXT_WAREHOUSE`、`ERPNEXT_CUSTOMER`、`CLINIC_TIMEZONE`）与 `DATABASE_URL` 同时齐全时，Integration 装配：
+
+- HTTP `DurableErpBillingProvider`（Postgres 收费单视图 + ERP Item Price 读取 + Sales Invoice/Payment Entry 写入）
+- durable `PostgresStockPostingRepository`
+- Postgres 收费审计
+- 映射诊所时区资料（仅精确 tenant/clinic 命中）
+
+请求 tenant/clinic 必须与映射一致，否则 `403 CLINIC_ERP_MAPPING_SCOPE_MISMATCH`。映射或数据库缺一则保持 `UnconfiguredBillingProvider` 与未装配过账仓储。`/health/ready` 增加 `clinicErpHttp=configured|unconfigured`。现金收款才写 ERP Payment Entry；外部已确认付款返回 `409 BILLING_ERP_CASH_ONLY`。本切片不装配 ERP 批次读侧，因此发药 HTTP 过账在 Reader 未配置时仍可能 `ERPNEXT_INVENTORY_UNCONFIGURED`。不是 `PRODUCTION-READY`。
 
 ```powershell
-$env:ACI0164_LIVE_ERPNEXT = "true"
-corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/live/aci0164-erpnext-runtime.live.test.ts
+corepack pnpm --filter @ai-clinic/integration exec vitest run src/clinic-erp-mapping.test.ts src/clinic-erp-http-runtime.test.ts src/adapters/billing/durable-erp-billing-provider.test.ts src/database/billing-stock-aci0165.test.ts
 ```
 
 ## P0 试点边界

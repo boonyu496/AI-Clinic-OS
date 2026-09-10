@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0165a165-0165-4165-8165-0165a1650001",
+  "work_item_id": "ACI-0165",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "dispense-financial-reconciliation",
+  "correlation_id": "0165a165-0165-4165-9165-0165a1650002",
+  "causation_id": "0165a165-0165-4165-a165-0165a1650003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0165-clinic-erp-http-runtime.json",
+        "integrity_sha256": "0165aa11e0000000000000000000000000000000000000000000000000000165",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner authorized assembling HTTP BillingProvider, durable stock posting, and clinic-to-ERP mapping."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0165aa158c0de000000000000000000000000000000000000000000000000165"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0165-owner-execution-authorization.json",
+      "integrity_sha256": "0165aa1e0e000000000000000000000000000000000000000000000000000165",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "PENDING_RECONCILIATION",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0165-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "Assemble HTTP DurableErpBillingProvider, durable Postgres StockPostingRepository, billing audit, and exact tenant/clinic clinic-to-ERP company/warehouse/customer/timezone mapping. Keep writers fail-closed when mapping or database is missing.",
+  "non_goals": [
+    "Do not use in-memory stores as the production HTTP billing or stock posting path",
+    "Do not implement an ERP batch inventory reader",
+    "Do not point clinic.boonai.cn at any host",
+    "Do not write real patient, stock, or finance data",
+    "Do not merge, push origin, or mark PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "services/integration/src/**",
+    "services/integration/migrations/0022_create_billing_charge_and_stock_posting.sql",
+    ".env.example",
+    "infra/docker/erpnext-lab.env.example",
+    "docs/**",
+    ".agents/work-items/**"
+  ],
+  "forbidden_actions": [
+    "禁止把 clinic.boonai.cn 配成 ERP 站点",
+    "禁止用内存仓储冒充 durable 过账或 HTTP BillingProvider",
+    "禁止记录 API secret 或 ERP 管理员口令",
+    "禁止实施者自我最终验收、merge 或 push origin"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0165-owner-execution-authorization.json",
+      "integrity_sha256": "0165aa1e0e000000000000000000000000000000000000000000000000000165",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "HTTP billing provider and durable stock posting wired in Integration server.ts",
+    "clinic ERP mapping fail-closed tests",
+    "self-validation evidence and exact candidate awaiting independent review"
+  ],
+  "acceptance_criteria": [
+    "complete ERP plus mapping plus DATABASE_URL wires HTTP billing and durable stock posting",
+    "blank mapping keeps HTTP billing unconfigured even if writers exist",
+    "scope mismatch returns CLINIC_ERP_MAPPING_SCOPE_MISMATCH",
+    "ERP UNKNOWN does not persist a posted charge",
+    "candidate remains AWAITING_VALIDATION pending independent review"
+  ],
+  "fallback": "If mapping or DATABASE_URL is incomplete, keep UnconfiguredBillingProvider and omit StockPostingRepository. Do not guess credentials or target clinic.boonai.cn.",
+  "integrity_sha256": "0165aa1580000000000000000000000000000000000000000000000000000165"
+}

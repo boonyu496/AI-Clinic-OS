@@ -1,0 +1,409 @@
+import { randomUUID } from "node:crypto";
+import {
+  lookupClinicErpMapping,
+  type ClinicErpMapping,
+} from "../../clinic-erp-mapping.js";
+import {
+  applyPayment,
+  applyRefund,
+  assembleDraftCharge,
+  assembleOpeningReceivableCharge,
+  billingClinicTimezone,
+  toBillableServiceItem,
+  postDraftCharge,
+  voidChargeRecord,
+  type BillingCharge,
+  type BillingChargeCreateInput,
+  type BillingChargeVoidInput,
+  type BillingOpeningReceivableImportInput,
+  type BillingPaymentCreateInput,
+  type BillingRefundCreateInput,
+  type BillableServiceItem,
+  type DailySummary,
+  type DailySummaryQuery,
+  type ServiceItemSearch,
+} from "../../domain/billing.js";
+import { AppError } from "../../errors.js";
+import type { RequestContext } from "../../domain/patient.js";
+import type { BillingChargeStore } from "../../ports/billing-charge-store.js";
+import type {
+  BillingOperationContext,
+  BillingProvider,
+} from "../../ports/billing-provider.js";
+import type { ErpNextPriceReader } from "../../ports/erpnext-price-reader.js";
+import type {
+  ErpBillingReceipt,
+  ErpDailyCloseSummary,
+  ErpNextBillingWriter,
+} from "../../ports/erpnext-billing-writer.js";
+
+function scopedOperation(
+  context: BillingOperationContext,
+  operation: string,
+): string {
+  return `${context.tenantId}:${context.clinicId}:${context.idempotencyKey}:${operation}`;
+}
+
+function invoiceIdentity(charge: BillingCharge) {
+  return {
+    sourceEventId: `billing:invoice:${charge.tenantId}:${charge.clinicId}:${charge.id}`,
+    idempotencyKey: `chg-post-${charge.id}`,
+  };
+}
+
+export class DurableErpBillingProvider implements BillingProvider {
+  constructor(
+    private readonly store: BillingChargeStore,
+    private readonly priceReader: ErpNextPriceReader,
+    private readonly billingWriter: ErpNextBillingWriter,
+    private readonly mapping: ClinicErpMapping,
+  ) {}
+
+  async searchServiceItems(
+    context: RequestContext,
+    search: ServiceItemSearch,
+  ): Promise<BillableServiceItem[]> {
+    this.requireMapped(context);
+    const prices = await this.priceReader.searchPrices(context, search);
+    return prices.map(toBillableServiceItem);
+  }
+
+  async createCharge(
+    context: BillingOperationContext,
+    input: BillingChargeCreateInput,
+  ): Promise<BillingCharge> {
+    this.requireMapped(context);
+    const replay = await this.replay(context, "create");
+    if (replay) return replay;
+    const prices = await Promise.all(
+      input.lines.map((line) =>
+        this.priceReader.getPrice(context, line.serviceItemId),
+      ),
+    );
+    const charge = assembleDraftCharge({
+      chargeId: randomUUID(),
+      tenantId: context.tenantId,
+      clinicId: context.clinicId,
+      ...(input.encounterId ? { encounterId: input.encounterId } : {}),
+      businessDate: input.businessDate,
+      currency: input.currency,
+      createInput: input,
+      prices: prices.filter((item): item is NonNullable<typeof item> =>
+        Boolean(item),
+      ),
+      sourceOperationId: context.sourceOperationId,
+      correlationId: context.correlationId,
+      providerReference: `erpnext:item-price:${this.mapping.mappingVersion}`,
+    });
+    await this.persist(context, "create", charge);
+    return charge;
+  }
+
+  async importOpeningReceivable(
+    context: BillingOperationContext,
+    input: BillingOpeningReceivableImportInput,
+  ): Promise<BillingCharge> {
+    this.requireMapped(context);
+    const sourceKey = `opening:${input.sourceSystem}:${input.sourceId}`;
+    const existingId = await this.store.findIdempotency(context, sourceKey);
+    if (existingId) {
+      const existing = await this.store.get(context, existingId);
+      if (existing) return existing;
+    }
+    const replay = await this.replay(context, "opening");
+    if (replay) return replay;
+    const charge = assembleOpeningReceivableCharge({
+      chargeId: randomUUID(),
+      tenantId: context.tenantId,
+      clinicId: context.clinicId,
+      importInput: input,
+      sourceOperationId: context.sourceOperationId,
+      correlationId: context.correlationId,
+    });
+    await this.persist(context, "opening", charge);
+    await this.store.saveIdempotency(context, sourceKey, charge.id);
+    return charge;
+  }
+
+  async getCharge(
+    context: RequestContext,
+    chargeId: string,
+  ): Promise<BillingCharge | undefined> {
+    this.requireMapped(context);
+    return this.store.get(context, chargeId);
+  }
+
+  async postCharge(
+    context: BillingOperationContext,
+    chargeId: string,
+  ): Promise<BillingCharge> {
+    const mapping = this.requireMapped(context);
+    const replay = await this.replay(context, `post:${chargeId}`);
+    if (replay) return replay;
+    const existing = await this.requireCharge(context, chargeId);
+    const posted = postDraftCharge(existing);
+    if (posted.currency !== "CNY") {
+      throw new AppError(
+        409,
+        "BILLING_CURRENCY_UNSUPPORTED",
+        "当前 ERP 过账只接受 CNY。",
+        false,
+      );
+    }
+    const identity = invoiceIdentity(posted);
+    const receipt = await this.billingWriter.postInvoice({
+      scope: { tenantId: context.tenantId, clinicId: context.clinicId },
+      correlationId: context.correlationId,
+      ...identity,
+      customerCode: mapping.customerCode,
+      currency: "CNY",
+      businessDate: posted.businessDate,
+      lines: posted.lines.map((line) => ({
+        erpItemCode: line.erpItemCode,
+        quantityDecimal: line.quantityDecimal,
+        unitAmountMinor: line.unitAmountMinor,
+      })),
+    });
+    this.requirePosted(receipt, "收费单过账");
+    const withReference: BillingCharge = {
+      ...posted,
+      providerReference: receipt.erpDocumentId
+        ? `erpnext:sales-invoice:${receipt.erpDocumentId}`.slice(0, 128)
+        : posted.providerReference,
+    };
+    await this.persist(context, `post:${chargeId}`, withReference);
+    return withReference;
+  }
+
+  async recordPayment(
+    context: BillingOperationContext,
+    chargeId: string,
+    input: BillingPaymentCreateInput,
+  ): Promise<BillingCharge> {
+    const mapping = this.requireMapped(context);
+    const replay = await this.replay(context, `pay:${chargeId}`);
+    if (replay) return replay;
+    if (input.method !== "CASH") {
+      throw new AppError(
+        409,
+        "BILLING_ERP_CASH_ONLY",
+        "当前 ERP 收款只登记现金，外部已确认付款尚未映射到 Payment Entry。",
+        false,
+      );
+    }
+    const existing = await this.requireCharge(context, chargeId);
+    const paymentId = randomUUID();
+    const invoice = invoiceIdentity(existing);
+    const receipt = await this.billingWriter.postPayment({
+      scope: { tenantId: context.tenantId, clinicId: context.clinicId },
+      correlationId: context.correlationId,
+      sourceEventId: `billing:payment:${existing.id}:${paymentId}`,
+      idempotencyKey: `chg-pay-${existing.id}-${paymentId}`.slice(0, 128),
+      customerCode: mapping.customerCode,
+      currency: "CNY",
+      businessDate: existing.businessDate,
+      amountMinor: input.amountMinor,
+      modeOfPayment: "Cash",
+      invoiceSourceEventId: invoice.sourceEventId,
+      invoiceIdempotencyKey: invoice.idempotencyKey,
+    });
+    this.requirePosted(receipt, "收款");
+    const updated = applyPayment(existing, {
+      paymentId,
+      method: input.method,
+      amountMinor: input.amountMinor,
+      receivedAt: new Date().toISOString(),
+      sourceOperationId: context.sourceOperationId,
+      correlationId: context.correlationId,
+    });
+    await this.persist(context, `pay:${chargeId}`, updated);
+    return updated;
+  }
+
+  async recordRefund(
+    context: BillingOperationContext,
+    chargeId: string,
+    input: BillingRefundCreateInput,
+  ): Promise<BillingCharge> {
+    const mapping = this.requireMapped(context);
+    const replay = await this.replay(context, `refund:${chargeId}`);
+    if (replay) return replay;
+    if (input.method !== "CASH") {
+      throw new AppError(
+        409,
+        "BILLING_ERP_CASH_ONLY",
+        "当前 ERP 退款只登记现金。",
+        false,
+      );
+    }
+    const existing = await this.requireCharge(context, chargeId);
+    const refundId = randomUUID();
+    const invoice = invoiceIdentity(existing);
+    const receipt = await this.billingWriter.postRefund({
+      scope: { tenantId: context.tenantId, clinicId: context.clinicId },
+      correlationId: context.correlationId,
+      sourceEventId: `billing:refund:${existing.id}:${refundId}`,
+      idempotencyKey: `chg-ref-${existing.id}-${refundId}`.slice(0, 128),
+      customerCode: mapping.customerCode,
+      currency: "CNY",
+      businessDate: existing.businessDate,
+      amountMinor: input.amountMinor,
+      modeOfPayment: "Cash",
+      invoiceSourceEventId: invoice.sourceEventId,
+      invoiceIdempotencyKey: invoice.idempotencyKey,
+    });
+    this.requirePosted(receipt, "退款");
+    const updated = applyRefund(existing, {
+      refundId,
+      method: input.method,
+      amountMinor: input.amountMinor,
+      reason: input.reason,
+      reasonCode: input.reasonCode,
+      refundedAt: new Date().toISOString(),
+      sourceOperationId: context.sourceOperationId,
+      correlationId: context.correlationId,
+    });
+    await this.persist(context, `refund:${chargeId}`, updated);
+    return updated;
+  }
+
+  async voidCharge(
+    context: BillingOperationContext,
+    chargeId: string,
+    input: BillingChargeVoidInput,
+  ): Promise<BillingCharge> {
+    this.requireMapped(context);
+    const replay = await this.replay(context, `void:${chargeId}`);
+    if (replay) return replay;
+    const existing = await this.requireCharge(context, chargeId);
+    const locallyVoided = voidChargeRecord(
+      existing,
+      input,
+      new Date().toISOString(),
+    );
+    if (existing.origin !== "OPENING_RECEIVABLE") {
+      const invoice = invoiceIdentity(existing);
+      const receipt = await this.billingWriter.voidInvoice({
+        scope: { tenantId: context.tenantId, clinicId: context.clinicId },
+        correlationId: context.correlationId,
+        ...invoice,
+      });
+      this.requirePosted(receipt, "作废");
+    }
+    await this.persist(context, `void:${chargeId}`, locallyVoided);
+    return locallyVoided;
+  }
+
+  async getDailySummary(
+    context: RequestContext,
+    query: DailySummaryQuery,
+  ): Promise<DailySummary> {
+    this.requireMapped(context);
+    const result = await this.billingWriter.queryDailyClose({
+      scope: { tenantId: context.tenantId, clinicId: context.clinicId },
+      correlationId: randomUUID(),
+      businessDate: query.date,
+      clinicTimezone: this.mapping.timezone || billingClinicTimezone,
+      currency: "CNY",
+    });
+    if (result.outcome === "UNKNOWN") {
+      throw new AppError(
+        503,
+        "BILLING_DAILY_CLOSE_UNKNOWN",
+        "ERP 日结结果未知，系统不会编造汇总。",
+        true,
+      );
+    }
+    return this.toDailySummary(result);
+  }
+
+  private toDailySummary(result: ErpDailyCloseSummary): DailySummary {
+    return {
+      businessDate: result.businessDate,
+      clinicTimezone: result.clinicTimezone,
+      currency: result.currency,
+      dailyCloseContractVersion: result.dailyCloseContractVersion,
+      postedChargeTotalMinor: result.postedChargeTotalMinor,
+      postedChargeCount: result.postedChargeCount,
+      voidedChargeCount: result.voidedChargeCount,
+      voidedChargeTotalMinor: result.voidedChargeTotalMinor,
+      receivedTotalMinor: result.receivedTotalMinor,
+      outstandingTotalMinor: result.outstandingTotalMinor,
+      refundTotalMinor: result.refundTotalMinor,
+      varianceMinor: result.varianceMinor,
+      varianceAdjusted: false,
+      byPaymentMethod: result.byPaymentMethod.map((row) => ({ ...row })),
+      byServiceItem: result.byServiceItem.map((row) => ({
+        serviceItemId: row.erpItemCode.slice(0, 64),
+        serviceName: row.serviceName,
+        postedChargeTotalMinor: row.postedChargeTotalMinor,
+        postedChargeCount: row.postedChargeCount,
+      })),
+    };
+  }
+
+  private requireMapped(context: RequestContext): ClinicErpMapping {
+    const lookup = lookupClinicErpMapping(this.mapping, context);
+    if (lookup.status === "mapped") return lookup.mapping;
+    throw new AppError(
+      403,
+      "CLINIC_ERP_MAPPING_SCOPE_MISMATCH",
+      "当前诊所未授权使用该 ERP 公司、库位或客户映射。",
+      false,
+    );
+  }
+
+  private async requireCharge(
+    context: RequestContext,
+    chargeId: string,
+  ): Promise<BillingCharge> {
+    const charge = await this.store.get(context, chargeId);
+    if (!charge) {
+      throw new AppError(
+        404,
+        "BILLING_CHARGE_NOT_FOUND",
+        "当前诊所未找到该收费记录。",
+        false,
+      );
+    }
+    return charge;
+  }
+
+  private requirePosted(receipt: ErpBillingReceipt, action: string): void {
+    if (receipt.outcome === "POSTED") return;
+    if (receipt.outcome === "UNKNOWN") {
+      throw new AppError(
+        503,
+        "ERPNEXT_BILLING_OUTCOME_UNKNOWN",
+        `${action}结果未知，必须先对账，系统不会当作成功。`,
+        true,
+      );
+    }
+    const code = receipt.rejectionCode ?? "ERPNEXT_BILLING_REJECTED";
+    throw new AppError(409, code, `${action}被 ERP 拒绝。`, false);
+  }
+
+  private async replay(
+    context: BillingOperationContext,
+    operation: string,
+  ): Promise<BillingCharge | undefined> {
+    const chargeId = await this.store.findIdempotency(
+      context,
+      scopedOperation(context, operation),
+    );
+    return chargeId ? this.store.get(context, chargeId) : undefined;
+  }
+
+  private async persist(
+    context: BillingOperationContext,
+    operation: string,
+    charge: BillingCharge,
+  ): Promise<void> {
+    await this.store.save(context, charge);
+    await this.store.saveIdempotency(
+      context,
+      scopedOperation(context, operation),
+      charge.id,
+    );
+  }
+}

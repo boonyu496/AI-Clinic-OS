@@ -46,6 +46,30 @@ const ERP_REQUIRED_KEYS = [
   "ERPNEXT_INCOME_ACCOUNT",
   "ERPNEXT_CASH_ACCOUNT",
 ] as const;
+const CLINIC_ERP_MAPPING_KEYS = [
+  "CLINIC_ERP_TENANT_ID",
+  "CLINIC_ERP_CLINIC_ID",
+  "ERPNEXT_WAREHOUSE",
+  "ERPNEXT_CUSTOMER",
+  "CLINIC_TIMEZONE",
+] as const;
+const scopedClinicId = z
+  .string()
+  .trim()
+  .regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/);
+const ianaTimezone = z
+  .string()
+  .trim()
+  .min(1)
+  .max(64)
+  .refine((value) => {
+    try {
+      Intl.DateTimeFormat("en-US", { timeZone: value }).format(new Date());
+      return value.includes("/");
+    } catch {
+      return false;
+    }
+  }, "CLINIC_TIMEZONE must be a valid IANA timezone such as Asia/Shanghai.");
 
 function hostnameOf(url: string | undefined): string | undefined {
   if (!url) return undefined;
@@ -110,6 +134,17 @@ const environmentSchema = z
       .min(100)
       .max(60_000)
       .default(10_000),
+    CLINIC_ERP_TENANT_ID: z.preprocess(
+      emptyToUndefined,
+      scopedClinicId.optional(),
+    ),
+    CLINIC_ERP_CLINIC_ID: z.preprocess(
+      emptyToUndefined,
+      scopedClinicId.optional(),
+    ),
+    ERPNEXT_WAREHOUSE: optionalString,
+    ERPNEXT_CUSTOMER: optionalString,
+    CLINIC_TIMEZONE: z.preprocess(emptyToUndefined, ianaTimezone.optional()),
   })
   .superRefine((value, context) => {
     const medplumConfigured = [
@@ -130,6 +165,29 @@ const environmentSchema = z
         code: "custom",
         message:
           "ERPNEXT_BASE_URL, ERPNEXT_SITE_HOST, ERPNEXT_API_KEY, ERPNEXT_API_SECRET, ERPNEXT_COMPANY, ERPNEXT_RECEIVABLE_ACCOUNT, ERPNEXT_INCOME_ACCOUNT and ERPNEXT_CASH_ACCOUNT must be configured together.",
+      });
+    }
+    const mappingConfigured = CLINIC_ERP_MAPPING_KEYS.filter(
+      (key) => value[key],
+    ).length;
+    if (
+      mappingConfigured !== 0 &&
+      mappingConfigured !== CLINIC_ERP_MAPPING_KEYS.length
+    ) {
+      context.addIssue({
+        code: "custom",
+        message:
+          "CLINIC_ERP_TENANT_ID, CLINIC_ERP_CLINIC_ID, ERPNEXT_WAREHOUSE, ERPNEXT_CUSTOMER and CLINIC_TIMEZONE must be configured together.",
+      });
+    }
+    if (
+      mappingConfigured === CLINIC_ERP_MAPPING_KEYS.length &&
+      !value.ERPNEXT_COMPANY
+    ) {
+      context.addIssue({
+        code: "custom",
+        message:
+          "Clinic ERP mapping requires ERPNEXT_COMPANY and the remaining ERP REST variables.",
       });
     }
     const erpHostname = hostnameOf(value.ERPNEXT_BASE_URL);

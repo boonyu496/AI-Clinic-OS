@@ -108,4 +108,20 @@ describe("integration environment", () => {
     expect(environment.ERPNEXT_BASE_URL).toBe("http://127.0.0.1:8104");
     expect(environment.ERPNEXT_SITE_HOST).toBe("lab.localhost");
   });
+
+  it("rejects partial clinic ERP mapping variables", () => {
+    expect(() =>
+      parseEnvironment({
+        ERPNEXT_BASE_URL: "http://127.0.0.1:8104",
+        ERPNEXT_SITE_HOST: "lab.localhost",
+        ERPNEXT_API_KEY: "synthetic-key",
+        ERPNEXT_API_SECRET: "synthetic-secret",
+        ERPNEXT_COMPANY: "AI Clinic Synthetic",
+        ERPNEXT_RECEIVABLE_ACCOUNT: "Debtors - ACS",
+        ERPNEXT_INCOME_ACCOUNT: "Sales - ACS",
+        ERPNEXT_CASH_ACCOUNT: "Cash - ACS",
+        CLINIC_ERP_TENANT_ID: "tenant-lab",
+      }),
+    ).toThrow(/must be configured together/);
+  });
 });

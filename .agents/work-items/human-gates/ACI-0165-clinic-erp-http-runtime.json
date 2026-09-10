@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0165-CLINIC-ERP-HTTP",
+  "work_item_id": "ACI-0165",
+  "state": "GRANTED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_EXECUTION",
+  "safe_default": "PENDING_RECONCILIATION",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "请你开始执行这一项：装配 HTTP BillingProvider、durable StockPostingRepository，并把诊所→ERP 公司/库位/客户映射一并受控验收。",
+  "task_establishment_authorized": true,
+  "execution_authorized": true,
+  "required_evidence": [
+    "HTTP BillingProvider is assembled only when ERP REST, clinic mapping and DATABASE_URL are complete",
+    "durable StockPostingRepository is Postgres and tenant/clinic scoped",
+    "scope mismatch fails closed",
+    "in-memory stores are not used as the production HTTP path",
+    "no API secrets committed",
+    "candidate receives independent review by a principal other than cursor@host"
+  ],
+  "note": "This gate authorizes synthetic Integration HTTP billing and durable stock posting composition. It is not merge, push origin, force push, clinic.boonai.cn DNS, cloud container rebuild, or PRODUCTION-READY.",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0165-owner-execution-authorization.json",
+    "integrity_sha256": "0165aa1e0e000000000000000000000000000000000000000000000000000165"
+  },
+  "integrity_sha256": "0165aa11e0000000000000000000000000000000000000000000000000000165"
+}

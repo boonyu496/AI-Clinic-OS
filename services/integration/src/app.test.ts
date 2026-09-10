@@ -153,6 +153,7 @@ describe("integration health", () => {
         clinicalPlatform: "ok",
         identityRuntime: "test_injected",
         erpPlatform: "unconfigured",
+        clinicErpHttp: "unconfigured",
       },
     });
   });
@@ -185,8 +186,23 @@ describe("integration health", () => {
       checks: {
         clinicalPlatform: "ok",
         erpPlatform: "configured",
+        clinicErpHttp: "unconfigured",
       },
     });
+  });
+
+  it("reports clinic ERP HTTP runtime as configured when assembled", async () => {
+    const app = buildApp({
+      clinicalGateway: createGateway(),
+      principalResolver: doctor,
+      runtimeResolverMode: "test_injected",
+      protectedTrafficReady: true,
+      clinicErpHttpRuntime: "configured",
+    });
+    apps.push(app);
+    const response = await app.inject({ method: "GET", url: "/health/ready" });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().checks.clinicErpHttp).toBe("configured");
   });
 
   it("replaces an unsafe correlation id", async () => {

@@ -133,12 +133,21 @@ export interface BuildAppOptions {
   now?: () => Date;
   runtimeResolverMode?: string;
   protectedTrafficReady?: boolean;
+  clinicErpHttpRuntime?: "configured" | "unconfigured";
 }
 
 function erpPlatformCheck(
   options: BuildAppOptions,
 ): "configured" | "unconfigured" {
   return options.erpNextInventoryWriter && options.erpNextBillingWriter
+    ? "configured"
+    : "unconfigured";
+}
+
+function clinicErpHttpCheck(
+  options: BuildAppOptions,
+): "configured" | "unconfigured" {
+  return options.clinicErpHttpRuntime === "configured"
     ? "configured"
     : "unconfigured";
 }
@@ -271,6 +280,7 @@ export function buildApp(options: BuildAppOptions = {}) {
             ? "ok"
             : (options.runtimeResolverMode ?? "disabled"),
           erpPlatform: erpPlatformCheck(options),
+          clinicErpHttp: clinicErpHttpCheck(options),
         },
       });
     }
@@ -287,6 +297,7 @@ export function buildApp(options: BuildAppOptions = {}) {
           clinicalPlatform: "ok" as const,
           identityRuntime: options.runtimeResolverMode ?? "test_injected",
           erpPlatform: erpPlatformCheck(options),
+          clinicErpHttp: clinicErpHttpCheck(options),
         },
       };
     } catch {
@@ -300,6 +311,7 @@ export function buildApp(options: BuildAppOptions = {}) {
           clinicalPlatform: "unavailable",
           identityRuntime: options.runtimeResolverMode ?? "unknown",
           erpPlatform: erpPlatformCheck(options),
+          clinicErpHttp: clinicErpHttpCheck(options),
         },
       });
     }

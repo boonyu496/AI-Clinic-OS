@@ -17,6 +17,7 @@ import { OidcVerifiedIdentityResolver } from "./adapters/oidc/oidc-verified-iden
 import { buildApp } from "./app.js";
 import { parseEnvironment } from "./config.js";
 import { resolveErpNextRestRuntime } from "./erpnext-runtime.js";
+import { resolveClinicErpHttpRuntime } from "./clinic-erp-http-runtime.js";
 import { PostgresAiDraftRepository } from "./database/ai-draft-repository.js";
 import {
   PostgresEncounterNoteRepository,
@@ -162,6 +163,13 @@ const billingProvider = new UnconfiguredBillingProvider();
 const clinicOpsDeviceProvider = new UnconfiguredClinicOpsDeviceProvider();
 const todayTaskBoardProvider = new UnconfiguredTodayTaskBoardProvider();
 const erpNextRuntime = resolveErpNextRestRuntime(environment);
+const clinicErpHttpRuntime = resolveClinicErpHttpRuntime({
+  environment,
+  ...(databaseDependencies ? { database: databaseDependencies.database } : {}),
+});
+const clinicProfileReadPort =
+  clinicErpHttpRuntime?.clinicProfileReadPort ??
+  new UnconfiguredClinicProfileReadPort();
 
 const productionVerifiedIdentityResolver =
   environment.OIDC_ISSUER && environment.OIDC_AUDIENCE
@@ -228,15 +236,22 @@ const app = buildApp({
     runtimeSelection.protectedTrafficReady &&
     Boolean(workspaceAccessAuditRepository) &&
     Boolean(staffIdentityRepository),
-  billingProvider,
+  billingProvider: clinicErpHttpRuntime?.billingProvider ?? billingProvider,
   clinicOpsDeviceProvider,
   todayTaskBoardProvider,
-  clinicProfileReadPort: new UnconfiguredClinicProfileReadPort(),
+  clinicProfileReadPort,
   workspaceCapabilityScopeReader: new ImplicitWorkspaceCapabilityScopeReader(),
   ...(erpNextRuntime
     ? {
         erpNextInventoryWriter: erpNextRuntime.inventoryWriter,
         erpNextBillingWriter: erpNextRuntime.billingWriter,
+      }
+    : {}),
+  ...(clinicErpHttpRuntime
+    ? {
+        billingAuditRepository: clinicErpHttpRuntime.billingAuditRepository,
+        stockPostingRepository: clinicErpHttpRuntime.stockPostingRepository,
+        clinicErpHttpRuntime: "configured" as const,
       }
     : {}),
   ...(principalResolver ? { principalResolver } : {}),
