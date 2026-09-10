@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { InMemoryErpNextInventoryWriter } from "./adapters/erpnext/in-memory-erpnext-inventory-writer.js";
 import type { AuthenticatedPrincipal } from "./domain/authorization.js";
 import type { ClinicalGateway } from "./ports/clinical-gateway.js";
+import type { ErpNextBillingWriter } from "./ports/erpnext-billing-writer.js";
 import type { PrincipalResolver } from "./ports/principal-resolver.js";
 import { buildApp } from "./app.js";
 
@@ -150,6 +152,39 @@ describe("integration health", () => {
       checks: {
         clinicalPlatform: "ok",
         identityRuntime: "test_injected",
+        erpPlatform: "unconfigured",
+      },
+    });
+  });
+
+  it("reports ERP REST as configured without blocking clinical readiness", async () => {
+    const app = buildApp({
+      clinicalGateway: createGateway(),
+      principalResolver: doctor,
+      runtimeResolverMode: "test_injected",
+      protectedTrafficReady: true,
+      erpNextInventoryWriter: new InMemoryErpNextInventoryWriter(),
+      erpNextBillingWriter: {
+        postInvoice: vi.fn(),
+        queryInvoice: vi.fn(),
+        postPayment: vi.fn(),
+        queryPayment: vi.fn(),
+        postRefund: vi.fn(),
+        queryRefund: vi.fn(),
+        voidInvoice: vi.fn(),
+        queryDailyClose: vi.fn(),
+      } as unknown as ErpNextBillingWriter,
+    });
+    apps.push(app);
+
+    const response = await app.inject({ method: "GET", url: "/health/ready" });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toMatchObject({
+      status: "ok",
+      checks: {
+        clinicalPlatform: "ok",
+        erpPlatform: "configured",
       },
     });
   });

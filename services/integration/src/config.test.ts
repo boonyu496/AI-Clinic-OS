@@ -42,4 +42,70 @@ describe("integration environment", () => {
       parseEnvironment({ MFA_ENCRYPTION_KEY_HEX: "not-a-key" }),
     ).toThrow();
   });
+
+  it("treats blank ERPNext variables as unconfigured", () => {
+    const environment = parseEnvironment({
+      ERPNEXT_BASE_URL: "",
+      ERPNEXT_SITE_HOST: "",
+      ERPNEXT_API_KEY: "",
+      ERPNEXT_API_SECRET: "",
+      ERPNEXT_COMPANY: "",
+      ERPNEXT_RECEIVABLE_ACCOUNT: "",
+      ERPNEXT_INCOME_ACCOUNT: "",
+      ERPNEXT_CASH_ACCOUNT: "",
+    });
+    expect(environment.ERPNEXT_BASE_URL).toBeUndefined();
+    expect(environment.ERPNEXT_SITE_HOST).toBeUndefined();
+    expect(environment.ERPNEXT_TIMEOUT_MS).toBe(10_000);
+  });
+
+  it("rejects partial ERPNext credentials", () => {
+    expect(() =>
+      parseEnvironment({
+        ERPNEXT_BASE_URL: "http://127.0.0.1:8104",
+        ERPNEXT_SITE_HOST: "lab.localhost",
+        ERPNEXT_API_KEY: "synthetic-key",
+      }),
+    ).toThrow(/must be configured together/);
+  });
+
+  it("rejects production public hostnames for ERP REST", () => {
+    const complete = {
+      ERPNEXT_API_KEY: "synthetic-key",
+      ERPNEXT_API_SECRET: "synthetic-secret",
+      ERPNEXT_COMPANY: "AI Clinic Synthetic",
+      ERPNEXT_RECEIVABLE_ACCOUNT: "Debtors - ACS",
+      ERPNEXT_INCOME_ACCOUNT: "Sales - ACS",
+      ERPNEXT_CASH_ACCOUNT: "Cash - ACS",
+    };
+    expect(() =>
+      parseEnvironment({
+        ...complete,
+        ERPNEXT_BASE_URL: "https://clinic.boonai.cn/",
+        ERPNEXT_SITE_HOST: "lab.localhost",
+      }),
+    ).toThrow(/cannot target clinic.boonai.cn/);
+    expect(() =>
+      parseEnvironment({
+        ...complete,
+        ERPNEXT_BASE_URL: "http://127.0.0.1:8104",
+        ERPNEXT_SITE_HOST: "clinic.boonai.cn",
+      }),
+    ).toThrow(/cannot target clinic.boonai.cn/);
+  });
+
+  it("accepts loopback ERP REST with Host lab.localhost", () => {
+    const environment = parseEnvironment({
+      ERPNEXT_BASE_URL: "http://127.0.0.1:8104",
+      ERPNEXT_SITE_HOST: "lab.localhost",
+      ERPNEXT_API_KEY: "synthetic-key",
+      ERPNEXT_API_SECRET: "synthetic-secret",
+      ERPNEXT_COMPANY: "AI Clinic Synthetic",
+      ERPNEXT_RECEIVABLE_ACCOUNT: "Debtors - ACS",
+      ERPNEXT_INCOME_ACCOUNT: "Sales - ACS",
+      ERPNEXT_CASH_ACCOUNT: "Cash - ACS",
+    });
+    expect(environment.ERPNEXT_BASE_URL).toBe("http://127.0.0.1:8104");
+    expect(environment.ERPNEXT_SITE_HOST).toBe("lab.localhost");
+  });
 });

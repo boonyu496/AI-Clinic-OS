@@ -132,6 +132,7 @@ These rules apply to the entire repository. They are enforcement rules, not opti
 ## Documentation and ADRs
 
 - Keep documentation synchronized with material code changes: architecture and ownership in `docs/01-*`/`docs/02-*`; FHIR and ERP models in `docs/03-*`/`docs/04-*`; integration/API changes in `docs/05-*`; knowledge/evidence in `docs/06-*`/`docs/08-*`; safety in `docs/07-*`; permissions/audit in `docs/09-*`/`docs/10-*`; testing/deployment in `docs/16-*`/`docs/15-*`.
+- Cloud synthetic-test SSH, host split, and operator paths live in `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md` (`DRAFT`, not production). Any AI MUST read it before logging into or changing `82.156.85.60` or `154.8.237.187`. Private keys MUST NOT be committed.
 - An ADR is required for a new top-level service or database, a new message/search/graph/orchestration platform, a data-ownership change, a new direct platform connection, a tenant-model change, a breaking API, or a change to prescription confirmation, patient matching, audio retention, or knowledge isolation.
 - ADRs state context, decision, alternatives, data-ownership impact, security impact, clinical-safety impact, operational cost, migration, and rollback.
 

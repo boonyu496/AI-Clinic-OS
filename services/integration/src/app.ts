@@ -36,6 +36,7 @@ import type { EncounterAccessAuditRepository } from "./ports/encounter-access-au
 import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
 import type { ErpNextInventoryReader } from "./ports/erpnext-inventory-reader.js";
 import type { LicensedDrugLeafletProvider } from "./ports/licensed-drug-leaflet-provider.js";
+import type { ErpNextBillingWriter } from "./ports/erpnext-billing-writer.js";
 import type { ErpNextInventoryWriter } from "./ports/erpnext-inventory-writer.js";
 import type { InventoryStatusReader } from "./ports/inventory-status-reader.js";
 import type { PatientConfirmationAuditRepository } from "./ports/patient-confirmation-audit-repository.js";
@@ -97,6 +98,7 @@ export interface BuildAppOptions {
   dispenseVerificationRepository?: DispenseVerificationRepository;
   stockPostingRepository?: StockPostingRepository;
   erpNextInventoryWriter?: ErpNextInventoryWriter;
+  erpNextBillingWriter?: ErpNextBillingWriter;
   aiDraftRepository?: AiDraftRepository;
   aiDraftApplicationService?: AiDraftApplicationService;
   principalResolver?: PrincipalResolver;
@@ -131,6 +133,14 @@ export interface BuildAppOptions {
   now?: () => Date;
   runtimeResolverMode?: string;
   protectedTrafficReady?: boolean;
+}
+
+function erpPlatformCheck(
+  options: BuildAppOptions,
+): "configured" | "unconfigured" {
+  return options.erpNextInventoryWriter && options.erpNextBillingWriter
+    ? "configured"
+    : "unconfigured";
 }
 
 function requestIdFromHeader(header: string | string[] | undefined): string {
@@ -260,6 +270,7 @@ export function buildApp(options: BuildAppOptions = {}) {
           identityRuntime: protectedTrafficReady
             ? "ok"
             : (options.runtimeResolverMode ?? "disabled"),
+          erpPlatform: erpPlatformCheck(options),
         },
       });
     }
@@ -275,6 +286,7 @@ export function buildApp(options: BuildAppOptions = {}) {
         checks: {
           clinicalPlatform: "ok" as const,
           identityRuntime: options.runtimeResolverMode ?? "test_injected",
+          erpPlatform: erpPlatformCheck(options),
         },
       };
     } catch {
@@ -287,6 +299,7 @@ export function buildApp(options: BuildAppOptions = {}) {
         checks: {
           clinicalPlatform: "unavailable",
           identityRuntime: options.runtimeResolverMode ?? "unknown",
+          erpPlatform: erpPlatformCheck(options),
         },
       });
     }

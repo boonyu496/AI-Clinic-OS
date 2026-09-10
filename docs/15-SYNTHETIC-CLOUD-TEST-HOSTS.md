@@ -1,0 +1,183 @@
+# 合成云测试主机清单（两台 2 核约 4G）
+
+状态：`DRAFT`。仅合成测试，**不是**生产、**不是** `PRODUCTION-READY`、**不是** `clinic.boonai.cn`。  
+任何 AI 在云上登录、维护或部署前 MUST 先读本文，再读根目录 `AI-ONDUTY.md` 与 `AI-HANDOFF.md` 最后一条。
+
+所有者决定：前期用两台小机器拆开跑；效果好了再升到 4 核 8G 或合并。升配是搬家，不是改数据所有权。
+
+## 分工（不要混装）
+
+| 角色 | 公网 IP | 跑什么 | 不要跑什么 |
+| --- | --- | --- | --- |
+| **临床机** | `82.156.85.60` | 预览站、Integration、Medplum、Dex、两套 Postgres、Redis | ERPNext / Marley / MariaDB（内存不够） |
+| **经营机** | `154.8.237.187` | 合成 ERPNext + Marley + MariaDB + Redis（ACI-0163） | 不要再装一套 Medplum；不要装宝塔 |
+
+公开入口只有：`https://clinic-preview.boonai.cn/`（TLS 在临床机 Nginx）。  
+**禁止**把 `clinic.boonai.cn` 解析到任一主机，除非所有者另行书面授权。
+
+```
+浏览器 ──HTTPS──► 临床机 Nginx :443
+                    ├─ 静态 Doctor Web
+                    ├─ /api/  → 127.0.0.1:3001 Integration
+                    └─ /dex/  → 127.0.0.1:5556 Dex
+临床机 127.0.0.1:8104 ──SSH 隧道──► 经营机 127.0.0.1:8104 ERPNext（Host: lab.localhost）
+```
+
+Integration **已**把 ERP REST writer 写入 `server.ts` 组成（ACI-0164），环境变量齐全时 `erpPlatform=configured`。HTTP 收费 Provider 与 durable 库存过账仓储仍未装配，所以预览站收费/发药 HTTP 继续失败关闭。禁止把 ERP HTTP/MariaDB 对公网。
+
+## 密钥（禁止入库）
+
+密钥只在操作者本机，**禁止**复制进仓库、禁止提交、禁止写进证据、禁止贴进聊天/交接正文。
+
+| 主机 | 本机私钥路径（Windows 工作站） | 备注 |
+| --- | --- | --- |
+| 临床机 | `C:\Users\陈雨\Downloads\manus.pem` | 历史密钥文件名，与「人」无关 |
+| 经营机 | `C:\Users\陈雨\Downloads\os.pem` | 轻量服务器密钥 |
+
+Windows OpenSSH 若报 `UNPROTECTED PRIVATE KEY FILE`，先收紧 ACL（仍不要把密钥拷进仓库）：
+
+```powershell
+$p = "C:\Users\陈雨\Downloads\os.pem"   # 或 manus.pem
+$me = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
+icacls $p /inheritance:r
+icacls $p /grant:r "${me}:(R)"
+```
+
+Linux / macOS：`chmod 600` 该 pem。丢失密钥只能走云控制台重置，不要另造一份写进 git。
+
+## SSH
+
+两台都用 `root`。临床机 SSH **不是 22**。
+
+```powershell
+# 临床机（CVM，北京，SSH 51400）
+ssh -i "C:\Users\陈雨\Downloads\manus.pem" -p 51400 -o IdentitiesOnly=yes root@82.156.85.60
+
+# 经营机（轻量，北京 ap-beijing，SSH 22）
+ssh -i "C:\Users\陈雨\Downloads\os.pem" -p 22 -o IdentitiesOnly=yes root@154.8.237.187
+```
+
+| | 临床机 | 经营机 |
+| --- | --- | --- |
+| 产品 | 腾讯云 CVM | 腾讯云轻量应用服务器 |
+| 地域 | 北京（与 `82.156.*` 一致） | `ap-beijing`（元数据） |
+| 主机名 | `VM-0-10-debian` | `VM-0-5-debian` |
+| 系统 | Debian 12 | Debian 12 (bookworm) |
+| CPU / 内存 / 盘 | 2 vCPU / ~3.6GiB / 50G | 2 vCPU / ~3.6GiB / 59G |
+| SSH | `root@82.156.85.60:51400` | `root@154.8.237.187:22` |
+| 其它系统用户 | （宝塔环境） | `debian`（勿当主运维账号） |
+| 交换分区 | 已有 `/swapfile` 4G | 已有 `/swapfile` 4G |
+| Docker | 已装，项目 `clinic-os-cloud-test` | Debian `docker.io` 20.10.24 + `docker-compose` 1.29.2；项目目录 `/opt/clinic-erp` |
+| 宝塔 | 仍在（`:12472`），不要用它改诊所栈 | **不要安装** |
+
+`scp` 端口大写 `-P`：临床机 `-P 51400`，经营机 `-P 22`。
+
+## 临床机上已部署（ACI-0162，`TESTED`）
+
+源码树：`/opt/clinic-os`（compose：`infra/docker/compose.cloud-test.yml`）。  
+前端：`/opt/clinic-preview/current` → `/opt/clinic-preview/releases/cloud-test-c1d6dd5`。  
+Nginx：`/www/server/panel/vhost/nginx/clinic-preview.boonai.cn.conf`（`/api/`、`/dex/` 反代到回环）。
+
+未跟踪密钥（mode 600，可读不可打印到 git）：
+
+- `/opt/clinic-os/.env.cloud-test`
+- `/root/aci0162-cloud-test-login.txt`（合成医生邮箱与口令）
+- Dex 配置 `/opt/clinic-os/infra/docker/dex.cloud-test.yaml`（含 bcrypt，容器需能读，当前 0644）
+
+合成登录邮箱：`synthetic-doctor@ai-clinic.local`（口令只在上述 login 文件）。
+
+日常维护：
+
+```bash
+cd /opt/clinic-os
+docker compose --env-file /opt/clinic-os/.env.cloud-test \
+  -f /opt/clinic-os/infra/docker/compose.cloud-test.yml ps
+docker compose --env-file /opt/clinic-os/.env.cloud-test \
+  -f /opt/clinic-os/infra/docker/compose.cloud-test.yml logs --tail=80 <service>
+```
+
+健康检查（公网）：
+
+- `https://clinic-preview.boonai.cn/api/health/live`
+- `https://clinic-preview.boonai.cn/api/health/ready`
+- `https://clinic-preview.boonai.cn/dex/.well-known/openid-configuration`
+
+宿主只回环发布：Integration `127.0.0.1:3001`，Dex `127.0.0.1:5556`。Postgres / Redis / Medplum 不映射到宿主公网口。  
+INPUT：非回环 DROP `3001`/`3306`/`21`；回环 ACCEPT `3001`/`5556`。规则文件 `/etc/iptables/rules.v4`。
+
+回退静态预览（不要轻易做）：
+
+```bash
+ln -sfn /opt/clinic-preview/releases/dlv00-c1d6dd5 /opt/clinic-preview/current
+```
+
+Nginx 回退：同目录 `clinic-preview.boonai.cn.conf.aci0162-*.bak`。  
+其他旧站点隔离在 `/root/aci0161-quarantine-*`，不要 `rm -rf` 磁盘。
+
+## 经营机上已部署（ACI-0163，实验室 `TESTED`）
+
+源码/compose：`/opt/clinic-erp`（`infra/docker/compose.erpnext-cloud-test.yml`，context `erpnext-lab/`）。  
+镜像：`ai-clinic-os/erpnext-marley-lab:v16.32.0-marley-16.5.1`（本机构建，不是生产镜像）。  
+容器（compose v1 项目名 `docker`）：`docker_erpnext_1`、`docker_mariadb_1`、`docker_erpnext-redis_1`。  
+站点：`lab.localhost`。HTTP **只绑** `127.0.0.1:8104`；MariaDB `127.0.0.1:3307`；Redis `127.0.0.1:56380`。
+
+未跟踪密钥（mode 600，可读不可打印到 git）：
+
+- `/opt/clinic-erp/.env.erpnext-lab`
+- `/root/aci0163-erp-admin.txt`（合成 Administrator 口令）
+
+探测必须带 Host 头：
+
+```bash
+curl -H "Host: lab.localhost" http://127.0.0.1:8104/api/method/frappe.ping
+# 期望：{"message":"pong"}
+```
+
+日常维护：
+
+```bash
+cd /opt/clinic-erp/infra/docker
+docker-compose --env-file /opt/clinic-erp/.env.erpnext-lab \
+  -f compose.erpnext-cloud-test.yml ps
+docker-compose --env-file /opt/clinic-erp/.env.erpnext-lab \
+  -f compose.erpnext-cloud-test.yml logs --tail=80 erpnext
+```
+
+已跑可重放 fixture：`bootstrap-aci0146-lab.py` … `0149`（合成公司/库存/收费字段与 API 身份）。不要把 API secret 打印到日志或 git。
+
+INPUT：回环 ACCEPT `8104`/`3307`/`56380`，非回环 DROP 同端口。规则 `/etc/iptables/rules.v4`，开机 `aci0163-iptables.service`。
+
+临床机隧道（不要把 `os.pem` 拷到临床机）：
+
+- 密钥：临床机 `/root/.ssh/id_ed25519_erp`（公钥已进经营机 `authorized_keys`）
+- 单元：`clinic-erp-tunnel.service` → 临床机 `127.0.0.1:8104` 转到经营机回环 `8104`
+- 临床机探测：`curl -H "Host: lab.localhost" http://127.0.0.1:8104/api/method/frappe.ping`
+
+**ACI-0164：** Integration 组成在八个 `ERPNEXT_*` 同时配置时装配 REST writer。容器内 `ERPNEXT_BASE_URL=http://host.docker.internal:8104`，`ERPNEXT_SITE_HOST=lab.localhost`，并加 `extra_hosts: host.docker.internal:host-gateway`。凭据只写未跟踪 `/opt/clinic-os/.env.cloud-test`。`/health/ready` 的 `erpPlatform` 为 `configured` 或 `unconfigured`；未配置不阻断临床就绪。收费/发药 HTTP 仍因 BillingProvider 与 StockPostingRepository 未装配而失败关闭。
+
+回退（经营机，会停合成 ERP）：
+
+```bash
+cd /opt/clinic-erp/infra/docker
+docker-compose --env-file /opt/clinic-erp/.env.erpnext-lab \
+  -f compose.erpnext-cloud-test.yml down
+```
+
+不要 `docker compose down -v`，除非所有者明确授权丢掉实验室 MariaDB 卷。
+
+## 后续 AI 怎么部署 / 维护
+
+1. 读 `AI-ONDUTY.md`；`FREE` 才改主机或仓库。  
+2. 改临床机只动 `/opt/clinic-os`、`/opt/clinic-preview`、诊所 Nginx。不要用宝塔覆盖这些路径。  
+3. 改经营机只动 `/opt/clinic-erp` 与其 compose / 未跟踪 env。不要装宝塔。  
+4. 跨机：Integration 在临床机，ERP 在经营机。凭据写各机未跟踪 env，**不要**把 ERP 管理员密码或 API secret 提交到 git。ACI-0164 已把 REST writer 写入组成；容器用 `host.docker.internal:8104` + `Host: lab.localhost`。  
+5. 不要 `push --force`，不要格式化磁盘，不要把真实患者数据放到任一主机。  
+6. 升配到 4 核 8G：可关机升配或新买后 rsync/卷迁移。轻量套餐未必能直接改规格，以控制台为准。
+
+## 证据与边界
+
+- 临床机公开登录证据：`.agents/work-items/evidence/ACI-0162-cloud-test-deploy.md`
+- 经营机合成 ERP 证据：`.agents/work-items/evidence/ACI-0163-erp-cloud-test-deploy.md`
+- 本文件只登记主机与操作入口，不提升完成等级。
+- 证据上限：实验室 `TESTED` / 合成。**不是** `E2E-VERIFIED`、**不是** `CONTROLLED_PILOT_READY`、**不是** `PRODUCTION-READY`。
+- 预览站收费/发药 HTTP 在 BillingProvider 与过账仓储装配前仍显示不可用，是预期。

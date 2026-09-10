@@ -16,6 +16,7 @@ import { UnconfiguredClinicProfileReadPort } from "./adapters/construction/uncon
 import { OidcVerifiedIdentityResolver } from "./adapters/oidc/oidc-verified-identity-resolver.js";
 import { buildApp } from "./app.js";
 import { parseEnvironment } from "./config.js";
+import { resolveErpNextRestRuntime } from "./erpnext-runtime.js";
 import { PostgresAiDraftRepository } from "./database/ai-draft-repository.js";
 import {
   PostgresEncounterNoteRepository,
@@ -160,6 +161,7 @@ const aiDraftDependencies =
 const billingProvider = new UnconfiguredBillingProvider();
 const clinicOpsDeviceProvider = new UnconfiguredClinicOpsDeviceProvider();
 const todayTaskBoardProvider = new UnconfiguredTodayTaskBoardProvider();
+const erpNextRuntime = resolveErpNextRestRuntime(environment);
 
 const productionVerifiedIdentityResolver =
   environment.OIDC_ISSUER && environment.OIDC_AUDIENCE
@@ -231,6 +233,12 @@ const app = buildApp({
   todayTaskBoardProvider,
   clinicProfileReadPort: new UnconfiguredClinicProfileReadPort(),
   workspaceCapabilityScopeReader: new ImplicitWorkspaceCapabilityScopeReader(),
+  ...(erpNextRuntime
+    ? {
+        erpNextInventoryWriter: erpNextRuntime.inventoryWriter,
+        erpNextBillingWriter: erpNextRuntime.billingWriter,
+      }
+    : {}),
   ...(principalResolver ? { principalResolver } : {}),
   ...(staffSessionBootstrapPrincipalResolver
     ? { staffSessionBootstrapPrincipalResolver }

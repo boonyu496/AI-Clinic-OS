@@ -1,0 +1,110 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0164a164-0164-4164-8164-0164a1640001",
+  "work_item_id": "ACI-0164",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "dispense-financial-reconciliation",
+  "correlation_id": "0164a164-0164-4164-9164-0164a1640002",
+  "causation_id": "0164a164-0164-4164-a164-0164a1640003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0164-erp-rest-integration-synthetic.json",
+        "integrity_sha256": "0164aa11e0000000000000000000000000000000000000000000000000000164",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner authorized wiring ERP REST into Integration via clinic-host loopback 127.0.0.1:8104 and Host lab.localhost, plus tests."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0164aa158c0de000000000000000000000000000000000000000000000000164"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0164-owner-execution-authorization.json",
+      "integrity_sha256": "0164aa1e0e000000000000000000000000000000000000000000000000000164",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "PENDING_RECONCILIATION",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0164-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "Wire existing ErpNext REST inventory and billing writers into Integration composition for the clinic-host tunnel at http://127.0.0.1:8104 with Host lab.localhost, and add tests. Keep HTTP billing provider and durable stock posting repository unconfigured.",
+  "non_goals": [
+    "Do not implement durable StockPostingRepository or HTTP BillingProvider",
+    "Do not point clinic.boonai.cn at any host",
+    "Do not write real patient, stock, or finance data",
+    "Do not merge, push origin, or mark PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "services/integration/src/config.ts",
+    "services/integration/src/config.test.ts",
+    "services/integration/src/erpnext-runtime.ts",
+    "services/integration/src/erpnext-runtime.test.ts",
+    "services/integration/src/server.ts",
+    "services/integration/src/app.ts",
+    "services/integration/src/app.test.ts",
+    "services/integration/src/adapters/erpnext/**",
+    "services/integration/src/testing/live/aci0164-erpnext-runtime.live.test.ts",
+    ".env.example",
+    "infra/docker/erpnext-lab.env.example",
+    "AGENTS.md",
+    "docs/**",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止把 clinic.boonai.cn 配成 ERP 站点",
+    "禁止用内存仓储冒充 durable 过账或 HTTP BillingProvider",
+    "禁止记录 API secret 或 ERP 管理员口令",
+    "禁止实施者自我最终验收、merge 或 push origin"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0164-owner-execution-authorization.json",
+      "integrity_sha256": "0164aa1e0e000000000000000000000000000000000000000000000000000164",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "ERP REST composition in Integration server.ts",
+    "Host-preserving loopback fetch and tests",
+    "self-validation evidence and exact candidate awaiting independent review"
+  ],
+  "acceptance_criteria": [
+    "complete ERP env wires both REST writers",
+    "blank ERP env keeps writers unconfigured",
+    "partial ERP env is rejected",
+    "loopback 127.0.0.1 requests keep Host lab.localhost",
+    "production public hostnames are rejected",
+    "candidate remains AWAITING_VALIDATION pending independent review"
+  ],
+  "fallback": "If ERP env is incomplete, keep writers unconfigured. Do not guess credentials or target clinic.boonai.cn.",
+  "integrity_sha256": "0164aa1580000000000000000000000000000000000000000000000000000164"
+}

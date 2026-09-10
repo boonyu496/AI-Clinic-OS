@@ -20,6 +20,41 @@ const serverBooleanFlag = z
 const runtimeMode = z
   .enum(["development_fixed", "production_verified", "disabled"])
   .optional();
+const optionalHostname = z.preprocess(
+  emptyToUndefined,
+  z
+    .string()
+    .trim()
+    .regex(
+      /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*$/,
+    )
+    .optional(),
+);
+const FORBIDDEN_ERP_HOSTNAMES = new Set([
+  "clinic.boonai.cn",
+  "www.boonai.cn",
+  "boonai.cn",
+  "clinic-preview.boonai.cn",
+]);
+const ERP_REQUIRED_KEYS = [
+  "ERPNEXT_BASE_URL",
+  "ERPNEXT_SITE_HOST",
+  "ERPNEXT_API_KEY",
+  "ERPNEXT_API_SECRET",
+  "ERPNEXT_COMPANY",
+  "ERPNEXT_RECEIVABLE_ACCOUNT",
+  "ERPNEXT_INCOME_ACCOUNT",
+  "ERPNEXT_CASH_ACCOUNT",
+] as const;
+
+function hostnameOf(url: string | undefined): string | undefined {
+  if (!url) return undefined;
+  try {
+    return new URL(url).hostname.toLowerCase();
+  } catch {
+    return undefined;
+  }
+}
 
 const environmentSchema = z
   .object({
@@ -61,6 +96,20 @@ const environmentSchema = z
       .string()
       .url()
       .default("https://ai-clinic.local/fhir/identifier/patient-number"),
+    ERPNEXT_BASE_URL: optionalUrl,
+    ERPNEXT_SITE_HOST: optionalHostname,
+    ERPNEXT_API_KEY: optionalString,
+    ERPNEXT_API_SECRET: optionalString,
+    ERPNEXT_COMPANY: optionalString,
+    ERPNEXT_RECEIVABLE_ACCOUNT: optionalString,
+    ERPNEXT_INCOME_ACCOUNT: optionalString,
+    ERPNEXT_CASH_ACCOUNT: optionalString,
+    ERPNEXT_TIMEOUT_MS: z.coerce
+      .number()
+      .int()
+      .min(100)
+      .max(60_000)
+      .default(10_000),
   })
   .superRefine((value, context) => {
     const medplumConfigured = [
@@ -73,6 +122,26 @@ const environmentSchema = z
         code: "custom",
         message:
           "MEDPLUM_BASE_URL, MEDPLUM_CLIENT_ID and MEDPLUM_CLIENT_SECRET must be configured together.",
+      });
+    }
+    const erpConfigured = ERP_REQUIRED_KEYS.filter((key) => value[key]).length;
+    if (erpConfigured !== 0 && erpConfigured !== ERP_REQUIRED_KEYS.length) {
+      context.addIssue({
+        code: "custom",
+        message:
+          "ERPNEXT_BASE_URL, ERPNEXT_SITE_HOST, ERPNEXT_API_KEY, ERPNEXT_API_SECRET, ERPNEXT_COMPANY, ERPNEXT_RECEIVABLE_ACCOUNT, ERPNEXT_INCOME_ACCOUNT and ERPNEXT_CASH_ACCOUNT must be configured together.",
+      });
+    }
+    const erpHostname = hostnameOf(value.ERPNEXT_BASE_URL);
+    const erpSite = value.ERPNEXT_SITE_HOST?.toLowerCase();
+    if (
+      (erpHostname && FORBIDDEN_ERP_HOSTNAMES.has(erpHostname)) ||
+      (erpSite && FORBIDDEN_ERP_HOSTNAMES.has(erpSite))
+    ) {
+      context.addIssue({
+        code: "custom",
+        message:
+          "ERPNEXT_BASE_URL and ERPNEXT_SITE_HOST cannot target clinic.boonai.cn or other production public hostnames.",
       });
     }
     if (

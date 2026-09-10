@@ -17,6 +17,7 @@
 | [09-RBAC-PERMISSIONS.md](./09-RBAC-PERMISSIONS.md)                                               | BASELINE | Stage 02 服务端权限基线                                  |
 | [10-AUDIT-SPEC.md](./10-AUDIT-SPEC.md)                                                           | BASELINE | 审计事件最小字段                                         |
 | [15-DEPLOYMENT.md](./15-DEPLOYMENT.md)                                                           | DRAFT    | 本地开发与未来部署边界                                   |
+| [15-SYNTHETIC-CLOUD-TEST-HOSTS.md](./15-SYNTHETIC-CLOUD-TEST-HOSTS.md)                           | DRAFT    | 两台合成测试云主机登录/维护入口；不是生产                |
 | [16-TEST-STRATEGY.md](./16-TEST-STRATEGY.md)                                                     | BASELINE | 分层测试与安全回归                                       |
 | [17-CLINIC-TRAINING.md](./17-CLINIC-TRAINING.md)                                                 | DRAFT    | 合成彩排用诊所培训；不是生产启用                         |
 | [18-PAPER-CONTINUITY.md](./18-PAPER-CONTINUITY.md)                                               | DRAFT    | 系统不可写时的纸质/手工连续性；恢复后禁止静默覆盖        |

@@ -113,7 +113,20 @@ $env:ACI0149_LIVE_ERPNEXT = "true"
 corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/live/aci0149-erpnext-daily-close.live.test.ts
 ```
 
-此证据只覆盖合成空营业日零值、部分收款与退款后的日结对账、跨 scope 隔离和作废笔数。它不授权自动调账、锁账、生产凭据、真实财务数据、server 装配、迁移或部署。
+此证据只覆盖合成空营业日零值、部分收款与退款后的日结对账、跨 scope 隔离和作废笔数。它不授权自动调账、锁账、生产凭据、真实财务数据、迁移或部署。
+
+## Integration ERP REST 组成（ACI-0164）
+
+Integration `server.ts` 在八个 ERP 环境变量同时存在时装配 `ErpNextRestInventoryWriter` 与 `ErpNextRestBillingWriter`。默认 TCP 目标是临床机隧道 `http://127.0.0.1:8104`，Frappe 站点头是 `Host: lab.localhost`。Node 默认 `fetch` 可能改写 Host，因此组成层使用 `createErpNextSiteFetch()` 保留站点头。
+
+容器内要到达宿主隧道时，把 `ERPNEXT_BASE_URL` 设为 `http://host.docker.internal:8104`，并加 `extra_hosts: host.docker.internal:host-gateway`；Host 头仍是 `lab.localhost`。密钥只进未跟踪 env。`/health/ready` 增加 `erpPlatform=configured|unconfigured`，ERP 未配置不阻断临床就绪。
+
+durable 库存过账仓储与 HTTP `BillingProvider` 仍未装配，因此收费/发药 HTTP 继续失败关闭。禁止把 `clinic.boonai.cn` 配成 ERP 站点。合成云主机操作见 `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`。
+
+```powershell
+$env:ACI0164_LIVE_ERPNEXT = "true"
+corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/live/aci0164-erpnext-runtime.live.test.ts
+```
 
 ## P0 试点边界
 
