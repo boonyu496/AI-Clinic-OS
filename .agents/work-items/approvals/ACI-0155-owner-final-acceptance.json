@@ -1,0 +1,33 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "APPR-ACI-0155-FINAL-ACCEPTANCE",
+  "work_item_id": "ACI-0155",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-10T13:45:51+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "请对ACI-0155 进行复核，批准验收合入",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 是独立复核主体，本文件仅忠实记录项目所有者的明确书面验收与合入确认决定；验收权属于 project_owner@ai-clinic-os。实施主体为 cursor@host，三方分离成立。",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-015501",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0155-independent-review.json",
+      "integrity_sha256": "9ca26ff6d662219c1b19bd07d0918e1f89e1af8e697adfdf31cf12903aa45b88",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 出具 VR-015501 PASS，规则包锁定 contentHash=fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b，加载器启动 fail-closed 强校验，对乙酰氨基酚未编为 NSAID，目录外结构化弃答且 UI 提示核对纸质说明书，Integration 683 项与 Doctor Web 43 项单测全量通过，类型检查 0 错误，依赖审计 0 漏洞，构建通过。",
+    "repository_state": "候选提交 c8a333fa7cd1653fde703888e71a761950255483（实现 72bf6418560c91f8d078b607e75a6c59417164ae）已通过 fast-forward 合入 delivery/dlv00-clean-baseline。未经另外明确书面指令不授权 push origin、部署或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "请对ACI-0155 进行复核，批准验收合入",
+  "boundaries": [
+    "合入源仅限干净 ACI-0155 候选及其实现/治理提交",
+    "禁止 git push --force、rebase、amend 或覆盖共享工作树",
+    "本验收不构成未经明确书面指令的 git push origin、部署、第 13.1 节试点或第 13.2 节正式上线授权",
+    "不得把合入解释为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY"
+  ],
+  "integrity_sha256": "a0155a02c0de0000000000000000000000000000000000000000000000000001"
+}

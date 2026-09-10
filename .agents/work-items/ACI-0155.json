@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0155",
   "title": "ACI-0155 第一方 P0 核心安全规则包与签方闭环",
   "construction_phase": "SAFETY",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -54,8 +54,12 @@
   "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/human-gates/ACI-0155-clinic-rule-pack-authorization.json",
-    "integrity_sha256": "a0155c11c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c10155"
+    "uri": "repo://.agents/work-items/approvals/ACI-0155-owner-final-acceptance.json",
+    "integrity_sha256": "4304619b179e5799f2a08f47286fc33320c1058d8adce5a7a955f908bf651222"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0155-independent-review.json",
+    "integrity_sha256": "9ca26ff6d662219c1b19bd07d0918e1f89e1af8e697adfdf31cf12903aa45b88"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0155.json",
@@ -70,6 +74,6 @@
     "integrity_sha256": "a0155a0a00000000000000000000000000000000000000000000000000000155"
   },
   "dependencies": ["ACI-0122", "ACI-0123"],
-  "notes": "实施候选由 cursor@host 实施完成，等待 antigravity@host 独立复核。实现提交 72bf6418560c91f8d078b607e75a6c59417164ae。规则包 clinic.p0.core v1 contentHash fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b。不是 PRODUCTION-READY。未经授权不得 merge/push/deploy。",
+  "notes": "已通过 VR-015501 独立复核（antigravity@host），项目所有者批准最终人工验收并授权合入 delivery/dlv00-clean-baseline。实现提交 72bf6418560c91f8d078b607e75a6c59417164ae。规则包 clinic.p0.core v1 contentHash fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b。不是 PRODUCTION-READY。未经授权不得 push origin 或 deploy。",
   "integrity_sha256": "a015501c0de00000000000000000000000000000000000000000000000000155"
 }

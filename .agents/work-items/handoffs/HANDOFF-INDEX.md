@@ -1,5 +1,5 @@
-| ACI-0155 | AWAITING_VALIDATION | 第一方 P0 核心安全规则包 + D-04 + 签名加载与签方闭环；实施 `cursor@host` 完成；待 `antigravity@host` 独立复核；隔离工作树 `C:/Temp/aci0155-clinic-rule-pack`。clinic.p0.core v1 contentHash fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b。未 merge/push/deploy。 |
-| ACI-0154 | AWAITING_VALIDATION | 浏览器员工登录与医生工作台挂载自动化 E2E；实施 `cursor@host` 完成；待 `antigravity@host` 独立复核；隔离工作树 `C:/Temp/aci0154-browser-login-e2e`。未配置 Playwright PASS；live 因 Docker 未运行未执行。未 merge/push/deploy。 |
+| ACI-0155 | ACCEPTED | VR-015501 PASS 后经项目所有者最终人工验收并授权合入；第一方 P0 核心安全规则包 clinic.p0.core v1（contentHash fe32095a...）+ 签名 JSON 加载器 fail-closed 强校验 + 核心目录 PASS/BLOCKED/ABSTAINED 签方闭环；未 push origin、未 deploy。 |
+| ACI-0154 | ACCEPTED | VR-015401 PASS 后经项目所有者最终人工验收并授权合入；浏览器员工登录与医生工作台挂载自动化 E2E 未配置路径 1 passed，Integration 673 项与 Doctor Web 42 项全量通过；未 push origin、未 deploy。 |
 | ACI-0109 | ACCEPTED | VR-010901 PASS 后经项目所有者最终人工验收并授权合入；四类内部工作台受保护空骨架 + 共享服务器端授权守卫；未 push origin、未 deploy。 |
 | ACI-0111 | AWAITING_VALIDATION | 登录/患者搜索页键盘/对比度/响应式可访问性；隔离分支 cursor/aci-0111-login-patient-a11y；医生视觉回归签字未关闭；未 merge/push/deploy。 |
 | ACI-0110 | ACCEPTED | VR-011001 PASS 后经项目所有者最终人工验收并授权合入；三档字体令牌（16/19/22px）与 DisplayPreferences 偏好表迁移 0021；未 push origin、未 deploy。 |
@@ -70,11 +70,11 @@
 
 > | ACI-0105 | DONE | 独立复核 PASS，项目负责人已批准；不开始 ACI-0106。 |
 
-| Task ID  | 状态                     | 交接摘要                                                                                                                                                                                                                       |
-| -------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| ACI-0155 | AWAITING_VALIDATION      | 第一方 P0 核心安全规则包 + D-04 + 签名加载与签方闭环；实施 `cursor@host` 完成；待 `antigravity@host` 独立复核；隔离工作树 `C:/Temp/aci0155-clinic-rule-pack`。未 merge/push/deploy。                                           |
-| ACI-0154 | AWAITING_VALIDATION      | 浏览器员工登录与医生工作台挂载自动化 E2E；实施 `cursor@host` 完成；待 `antigravity@host` 独立复核；隔离工作树 `C:/Temp/aci0154-browser-login-e2e`。未配置 Playwright PASS；live 因 Docker 未运行未执行。未 merge/push/deploy。 |
-| ACI-0133 | READY_FOR_IMPLEMENTATION | 评估 salvage/dec01-pc01 patient-confirmation 候选并入主线（只读评估，含迁移 0007 冲突裁定）。                                                                                                                                  |
+| Task ID  | 状态                     | 交接摘要                                                                                                                                                                                                                                |
+| -------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ACI-0155 | ACCEPTED                 | VR-015501 PASS 后经项目所有者最终人工验收并授权合入；第一方 P0 核心安全规则包 clinic.p0.core v1（contentHash fe32095a...）+ 签名 JSON 加载器 fail-closed 强校验 + 核心目录 PASS/BLOCKED/ABSTAINED 签方闭环；未 push origin、未 deploy。 |
+| ACI-0154 | ACCEPTED                 | VR-015401 PASS 后经项目所有者最终人工验收并授权合入；浏览器员工登录与医生工作台挂载自动化 E2E 未配置路径 1 passed；未 push origin、未 deploy。                                                                                          |
+| ACI-0133 | READY_FOR_IMPLEMENTATION | 评估 salvage/dec01-pc01 patient-confirmation 候选并入主线（只读评估，含迁移 0007 冲突裁定）。                                                                                                                                           |
 
 > | ACI-0101 | DRAFT | 受控工单状态：DRAFT。 |
 > | ACI-0102 | AWAITING_VALIDATION | 受控工单状态：AWAITING_VALIDATION。 |

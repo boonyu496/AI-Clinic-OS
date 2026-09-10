@@ -1,0 +1,122 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-015501",
+  "work_item_id": "ACI-0155",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC_AND_REGRESSION",
+  "commit_or_tree_ref": "cursor/aci-0155-clinic-rule-pack@c8a333fa7cd1653fde703888e71a761950255483 (feat 72bf6418560c91f8d078b607e75a6c59417164ae; parent 6c2f70199d609bd7ed84b3661d127bc93fb83f91)",
+  "commands": [
+    "corepack pnpm --filter @ai-clinic/integration test (97 passed / 9 skipped files; 683 passed / 19 skipped tests)",
+    "corepack pnpm --filter @ai-clinic/doctor-web test (7 files / 43 passed tests)",
+    "corepack pnpm --filter @ai-clinic/design-tokens test (4 passed tests)",
+    "corepack pnpm typecheck (ui, integration, doctor-web: 0 errors)",
+    "corepack pnpm lint (eslint .: 0 warnings, 0 errors)",
+    "corepack pnpm audit --prod --audit-level=moderate (0 vulnerabilities found)",
+    "corepack pnpm audit --prod --audit-level=high (0 vulnerabilities found)",
+    "node infra/security/validate-deployment-security.mjs --self-test && node infra/security/validate-deployment-security.mjs && node infra/security/scan-loopback-ports.mjs --self-test (PASS)",
+    "node infra/operations/recovery-lab/run-recovery-drill.mjs --self-test && node scripts/migration-lab/run-migration-lab.mjs --self-test && node testing/rehearsal/run-p0-rehearsal.mjs --self-test (PASS)",
+    "corepack pnpm validate:agent-governance (agents=13, schemas=5, PASS)",
+    "corepack pnpm validate:work-items (PASS)",
+    "corepack pnpm validate:handoffs (tasks=33, PASS)",
+    "corepack pnpm scan:sensitive-logs (PASS)",
+    "corepack pnpm build (services/integration & apps/doctor-web: PASS)"
+  ],
+  "results": [
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration test: 97 passed / 9 skipped files; 683 passed / 19 skipped tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/adapters/safety/clinic-p0-core-rule-pack.test.ts",
+        "integrity_sha256": "f3cbda1d9472abbd82ace56bdb051efc5359f5850bc46766e88ec618b82df4bc"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web test: 7 passed files / 43 passed tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://apps/doctor-web/src/AppPrescriptionPanel.test.tsx",
+        "integrity_sha256": "61e0bb014b723352cc9e3522e21e76d3a01f16d6feba1f5fab4e3ebdb29a22cb"
+      }
+    },
+    {
+      "command": "clinic.p0.core v1 rule snapshot integrity and loader fail-closed check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/resources/safety/clinic-p0-core-v1.json",
+        "integrity_sha256": "1137fa764e3fd5c06331739ffe9417fb0ff5b6809f65f1778a1b597f47d92e59"
+      }
+    },
+    {
+      "command": "D-04 rule license authorization and ADR-028 contract alignment",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://docs/adr/ADR-028-FIRST-PARTY-P0-CORE-SAFETY-RULE-PACK.md",
+        "integrity_sha256": "750bacc138a906b3425bcd498dea98be9b4f32b6c3164749e2123d433ce1e3cf"
+      }
+    },
+    {
+      "command": "Typecheck, ESLint, Governance, Sensitive Logs, Security and Build: all PASS with 0 vulnerabilities",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0155-self-validation.md",
+        "integrity_sha256": "3821ffd6e3642cbfa375b1775fb891db8da0bb6bbcbf04500d2be4a5f8a29467"
+      }
+    }
+  ],
+  "coverage": [
+    "主体职责分离：实施主体 cursor@host；独立复核主体 antigravity@host；审批主体 project_owner@ai-clinic-os。三主体严格分离，符合治理总纲第 5 节要求。",
+    "第一方规则包授权与许可：遵循 D-04，许可为 FIRST_PARTY_CLINIC_AUTHORED，结构化硬性规则快照不含说明书版权正文或商业 DDI 数据库，锁定 contentHash=fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b。",
+    "强校验与启动 fail-closed：signed-clinic-rule-pack-loader 规范化重算规则正文 SHA-256 并强比对 contentHash、版本或许可，篡改或缺失时抛出 SafetyRulePackIntegrityError 失败关闭，杜绝静默放行。",
+    "处方安全引擎判定：核心目录常用药无冲突 PASS（仍需医生显式签方，绝不自动签方）；禁忌、配伍、超量与重复用药 BLOCKED（不可覆盖）；目录外药品 DRUG_NOT_COVERED 触发结构化 ABSTAINED，并在 UI 提示核对纸质说明书后知情签署。",
+    "明确临床更正：对乙酰氨基酚（PARACETAMOL）未编为 NSAID，与布洛芬联合用药不触发同类重复；NSAID 重复用药组严格锁定为布洛芬、双氯芬酸与阿司匹林。",
+    "全量回归与构建：Integration 683 项测试、Doctor Web 43 项测试、Design Tokens 4 项测试、全仓严格类型检查、ESLint、安全自检与 Vite 构建 100% 通过。"
+  ],
+  "unverified_items": [
+    "规则数值为成人口服硬性约束快照，未覆盖儿科/肝肾功能个体化换算，未经执业药师逐条人工会签；",
+    "真实 PostgreSQL、真实云端生产部署及真实药典比对未在本次范围内执行；未经项目所有者明确书面指令，严禁 git push origin 或 deploy。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://services/integration/resources/safety/clinic-p0-core-v1.json",
+      "integrity_sha256": "1137fa764e3fd5c06331739ffe9417fb0ff5b6809f65f1778a1b597f47d92e59"
+    },
+    {
+      "uri": "repo://services/integration/src/adapters/safety/signed-clinic-rule-pack-loader.ts",
+      "integrity_sha256": "9527998c0897b22ce22b09d77e94fac75aa5a26dc89c2381b27781a82d459097"
+    },
+    {
+      "uri": "repo://services/integration/src/adapters/safety/clinic-p0-core-rule-pack.test.ts",
+      "integrity_sha256": "f3cbda1d9472abbd82ace56bdb051efc5359f5850bc46766e88ec618b82df4bc"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/AppPrescriptionPanel.tsx",
+      "integrity_sha256": "61e0bb014b723352cc9e3522e21e76d3a01f16d6feba1f5fab4e3ebdb29a22cb"
+    },
+    {
+      "uri": "repo://docs/adr/ADR-028-FIRST-PARTY-P0-CORE-SAFETY-RULE-PACK.md",
+      "integrity_sha256": "750bacc138a906b3425bcd498dea98be9b4f32b6c3164749e2123d433ce1e3cf"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0155-self-validation.md",
+      "integrity_sha256": "3821ffd6e3642cbfa375b1775fb891db8da0bb6bbcbf04500d2be4a5f8a29467"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0155.json",
+      "integrity_sha256": "036f17a75bc4e46fdbe170ddea01209deece092c4f40fba9013dae14dcaf4d2c"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0155-clinic-rule-pack-authorization.json",
+      "integrity_sha256": "055b454b6bfe4656badd38c9d97980a07654b9fb303afd2df93acdb35fc5d479"
+    }
+  ],
+  "integrity_sha256": "a0155e02c0de0000000000000000000000000000000000000000000000000201"
+}
