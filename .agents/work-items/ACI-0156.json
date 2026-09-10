@@ -71,6 +71,6 @@
     "integrity_sha256": "a0156a0a00000000000000000000000000000000000000000000000000000156"
   },
   "dependencies": ["ACI-0109", "ACI-0143", "ACI-0154"],
-  "notes": "隔离候选由 cursor@host 实施完成，已补齐会话 workspaceRole 与护士 vital-signs UI；必须由非 cursor@host 主体独立复核。本地角色不是服务器身份。未 merge、未 push origin、未 deploy。",
+  "notes": "隔离候选由 cursor@host 实施完成，已补齐会话 workspaceRole 与护士 vital-signs UI；等待 antigravity@host 独立复核。实现提交 a38bc115cec952008503d00253c123fa971be34d。本地角色不是服务器身份。未 merge、未 push origin、未 deploy。",
   "integrity_sha256": "a015601c0de00000000000000000000000000000000000000000000000000156"
 }
