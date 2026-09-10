@@ -4,6 +4,12 @@ const scopedIdentifier = z
   .string()
   .trim()
   .regex(/^[A-Za-z0-9][A-Za-z0-9._/-]{0,127}$/);
+export const inventoryWarehouseCodeSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(140)
+  .regex(/^[A-Za-z0-9][A-Za-z0-9 ._/-]{0,139}$/);
 const unitCode = z.string().trim().min(1).max(64);
 const decimalString = z
   .string()
@@ -100,7 +106,7 @@ export const inventoryUnitConversionTableSchema = z
 const batchSchema = z.object({
   batchId: scopedIdentifier,
   batchNumber: z.string().trim().min(1).max(128),
-  warehouseCode: scopedIdentifier,
+  warehouseCode: inventoryWarehouseCodeSchema,
   locationCode: scopedIdentifier.nullable(),
   expiryDate: isoDate,
   qualityStatus: z.enum(inventoryBatchQualityStatuses),

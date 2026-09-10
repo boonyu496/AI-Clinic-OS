@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0166-ERP-BATCH-DISPENSE",
+  "work_item_id": "ACI-0166",
+  "state": "GRANTED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_EXECUTION",
+  "safe_default": "PENDING_RECONCILIATION",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "请继续开发：装配 ERP 批次 Reader 与发药核验仓储。收费已经出来了，细节还需要打磨，现在先做装配 ERP 批次 Reader 与发药核验仓储",
+  "task_establishment_authorized": true,
+  "execution_authorized": true,
+  "required_evidence": [
+    "ERP batch reader is assembled only when ERP REST, clinic mapping and DATABASE_URL are complete",
+    "durable DispenseVerificationRepository is Postgres and tenant/clinic scoped",
+    "scope mismatch fails closed before reading ERP",
+    "in-memory stores are not used as the production HTTP dispense path",
+    "no API secrets committed",
+    "candidate receives independent review by a principal other than cursor@host"
+  ],
+  "note": "This gate authorizes synthetic Integration ERP batch reader and durable dispense verification composition. It is not merge, push origin, force push, clinic.boonai.cn DNS, cloud container rebuild, or PRODUCTION-READY.",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0166-owner-execution-authorization.json",
+    "integrity_sha256": "0166aa1e0e000000000000000000000000000000000000000000000000000166"
+  },
+  "integrity_sha256": "0166aa11e0000000000000000000000000000000000000000000000000000166"
+}

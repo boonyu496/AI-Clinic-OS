@@ -157,6 +157,8 @@ INPUT：回环 ACCEPT `8104`/`3307`/`56380`，非回环 DROP 同端口。规则 
 
 **ACI-0165：** 另需 `DATABASE_URL` 与诊所映射 `CLINIC_ERP_TENANT_ID` / `CLINIC_ERP_CLINIC_ID` / `ERPNEXT_WAREHOUSE` / `ERPNEXT_CUSTOMER` / `CLINIC_TIMEZONE`（须与合成医生 tenant/clinic 一致，实验室默认 `tenant-lab` / `clinic-lab`，客户 `ACI0147-SYNTH-CUSTOMER`，库位 `Stores - ACS`，时区 `Asia/Shanghai`）。齐全时装配 HTTP BillingProvider、durable 过账仓储与收费审计。`clinicErpHttp=configured`。范围不一致失败关闭。未重建容器前预览站仍可能是旧镜像。
 
+**ACI-0166：** 同一组成门禁再装配 ERP 批次 Reader 与 durable 发药核验仓储，并执行迁移 0023。未重建容器前发药 HTTP 仍可能是旧镜像。
+
 回退（经营机，会停合成 ERP）：
 
 ```bash
@@ -182,4 +184,4 @@ docker-compose --env-file /opt/clinic-erp/.env.erpnext-lab \
 - 经营机合成 ERP 证据：`.agents/work-items/evidence/ACI-0163-erp-cloud-test-deploy.md`
 - 本文件只登记主机与操作入口，不提升完成等级。
 - 证据上限：实验室 `TESTED` / 合成。**不是** `E2E-VERIFIED`、**不是** `CONTROLLED_PILOT_READY`、**不是** `PRODUCTION-READY`。
-- 预览站收费/发药 HTTP 在 ACI-0165 映射、数据库与容器重建完成前仍可能显示不可用。发药过账另需 ERP 批次 Reader，本切片未装配。
+- 预览站收费/发药 HTTP 在 ACI-0165/0166 映射、数据库、迁移 0022/0023 与容器重建完成前仍可能显示不可用。

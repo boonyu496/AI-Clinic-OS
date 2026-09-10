@@ -31,7 +31,14 @@
 - 盒、板、片只作为 Item 级单位标签。每个 `erpItemCode` 分别维护版本化的 `PURCHASE` / `DISPENSE` 来源单位到 `baseStockUnit` 的直接 Decimal 比例；没有全局「标准盒」或「标准板」比例，也不做跨 Item 或链式推断。
 - 映射缺失、重复冲突、未生效、已过期或 Item 不匹配时返回 `UNIT_CONVERSION_NOT_ESTABLISHED`，不自动舍入且不生成批次分配。
 - FEFO 读预览按诊所本地日期排除已过期、隔离、召回、零可用量和基础单位不一致的批次，再按效期、库位、批号、批次 ID 稳定排序。该预览不执行库存预留或扣减。
-- 当前真实 ERP DocType 字段、单位换算行和 transport 均未验证；合成 fixture 不得写入生产。详细决定见 [ADR-014](./adr/ADR-014-ERP-BATCH-FEFO-AND-ITEM-SCOPED-UNIT-CONVERSION.md)。
+- 当前真实生产换算行仍未配置；合成 fixture 不得写入生产。ACI-0166 装配了 REST transport，但仍不是 `INTEGRATION-VERIFIED`。详细决定见 [ADR-014](./adr/ADR-014-ERP-BATCH-FEFO-AND-ITEM-SCOPED-UNIT-CONVERSION.md)。
+- ACI-0166 在诊所 ERP HTTP 组成齐全时用 REST 读取 `Item` / `Batch` / `get_batch_qty`，只投影映射库位内的批次。`stock_uom` 作为基础库存单位；`UOM Conversion Detail` 只提供该 Item 的直接 `factorToBase`，不链式推导、不按名称猜测盒/板/片。`Batch.disabled` 映射为 `QUARANTINED`；没有批准字段时不发明 `RECALLED`。数量只接受可精确表示的十进制字符串。Integration 不保存第二套库存余额。
+
+## ACI-0166 发药核验仓储
+
+- Integration 把已核验发药记录保存在 tenant/clinic 范围的 Postgres `dispense_verification` 表中，作为发药工作流视图，不是库存或临床事实源。
+- 同一就诊在同一诊所只能有一条核验；幂等键在 tenant/clinic 内唯一。库存扣减仍走 ERP Stock Entry。
+- 禁止用内存仓储作为生产 HTTP 发药路径。
 
 ## ACI-0129 价目快照与收费
 

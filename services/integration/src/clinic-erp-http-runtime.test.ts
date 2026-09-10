@@ -45,7 +45,7 @@ describe("resolveClinicErpHttpRuntime", () => {
     ).toBeUndefined();
   });
 
-  it("wires billing provider, audit, stock posting and mapped clinic profile together", () => {
+  it("wires billing, stock posting, batch reader, dispense store and mapped clinic profile together", () => {
     const runtime = resolveClinicErpHttpRuntime({
       environment: parseEnvironment(complete),
       database: { query: vi.fn() },
@@ -54,5 +54,7 @@ describe("resolveClinicErpHttpRuntime", () => {
     expect(runtime?.billingAuditRepository).toBeDefined();
     expect(runtime?.stockPostingRepository).toBeDefined();
     expect(runtime?.clinicProfileReadPort).toBeDefined();
+    expect(runtime?.erpNextInventoryReader).toBeDefined();
+    expect(runtime?.dispenseVerificationRepository).toBeDefined();
   });
 });

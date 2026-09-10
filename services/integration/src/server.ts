@@ -251,6 +251,9 @@ const app = buildApp({
     ? {
         billingAuditRepository: clinicErpHttpRuntime.billingAuditRepository,
         stockPostingRepository: clinicErpHttpRuntime.stockPostingRepository,
+        erpNextInventoryReader: clinicErpHttpRuntime.erpNextInventoryReader,
+        dispenseVerificationRepository:
+          clinicErpHttpRuntime.dispenseVerificationRepository,
         clinicErpHttpRuntime: "configured" as const,
       }
     : {}),

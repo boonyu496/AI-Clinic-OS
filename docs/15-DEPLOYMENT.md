@@ -132,10 +132,23 @@ durable 库存过账仓储与 HTTP `BillingProvider` 在诊所→ERP 映射、�
 - Postgres 收费审计
 - 映射诊所时区资料（仅精确 tenant/clinic 命中）
 
-请求 tenant/clinic 必须与映射一致，否则 `403 CLINIC_ERP_MAPPING_SCOPE_MISMATCH`。映射或数据库缺一则保持 `UnconfiguredBillingProvider` 与未装配过账仓储。`/health/ready` 增加 `clinicErpHttp=configured|unconfigured`。现金收款才写 ERP Payment Entry；外部已确认付款返回 `409 BILLING_ERP_CASH_ONLY`。本切片不装配 ERP 批次读侧，因此发药 HTTP 过账在 Reader 未配置时仍可能 `ERPNEXT_INVENTORY_UNCONFIGURED`。不是 `PRODUCTION-READY`。
+请求 tenant/clinic 必须与映射一致，否则 `403 CLINIC_ERP_MAPPING_SCOPE_MISMATCH`。映射或数据库缺一则保持 `UnconfiguredBillingProvider` 与未装配过账仓储。`/health/ready` 增加 `clinicErpHttp=configured|unconfigured`。现金收款才写 ERP Payment Entry；外部已确认付款返回 `409 BILLING_ERP_CASH_ONLY`。不是 `PRODUCTION-READY`。
 
 ```powershell
 corepack pnpm --filter @ai-clinic/integration exec vitest run src/clinic-erp-mapping.test.ts src/clinic-erp-http-runtime.test.ts src/adapters/billing/durable-erp-billing-provider.test.ts src/database/billing-stock-aci0165.test.ts
+```
+
+## Integration ERP 批次 Reader 与发药核验仓储（ACI-0166）
+
+当 ACI-0165 的同一组成门禁满足时，额外装配：
+
+- 经验证的 `ErpNextRestInventoryReader`（`Item` + `Batch` + `get_batch_qty`，只读映射库位）
+- durable `PostgresDispenseVerificationRepository`（迁移 0023）
+
+请求 scope 与映射不一致时不读取 ERP。`Batch.disabled` 视为隔离；不发明召回状态。禁止内存发药仓储作为生产 HTTP 路径。发药 POST 仍要求已签署处方、二次核验与审计；核验本身不扣库存。不是 `PRODUCTION-READY`。
+
+```powershell
+corepack pnpm --filter @ai-clinic/integration exec vitest run src/adapters/erpnext/erpnext-rest-inventory-reader.test.ts src/database/dispense-verification-repository.test.ts src/clinic-erp-http-runtime.test.ts src/database/migration-numbering.test.ts
 ```
 
 ## P0 试点边界

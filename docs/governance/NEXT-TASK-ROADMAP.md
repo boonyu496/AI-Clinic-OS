@@ -63,9 +63,10 @@
 |   11 | `ACI-0149` ERP 日结只读聚合 live           | `ACCEPTED`                   | 已通过 VR-014901 独立复核、所有者最终人工验收并授权本地合入。未 push origin          |
 |   12 | `ACI-0164` Integration ERP REST 组成       | `ACCEPTED`                   | 已通过 VR-016401 独立复核并经所有者最终验收本地合入。未 push origin                  |
 |   13 | `ACI-0165` HTTP 收费/过账仓储/诊所映射     | `ACCEPTED`                   | 已通过 VR-016501 独立复核并经所有者最终验收本地合入。未 push origin                  |
-|   14 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
-|   15 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
-|   16 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |
+|   14 | `ACI-0166` ERP 批次 Reader / 发药核验仓储  | `AWAITING_VALIDATION`        | 实施者自证后须非 cursor@host 独立复核。未 push origin                                |
+|   15 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
+|   16 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
+|   17 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |
 
 ## ACI-0158 执行边界
 
@@ -122,6 +123,15 @@
 - 禁止用内存仓储冒充生产 HTTP 收费或过账。
 - 请求 scope 与映射不一致必须失败关闭，不得借用其他诊所的 ERP 公司。
 - 不装配 ERP 批次 Reader、不重建云容器、不 push origin、不解析 `clinic.boonai.cn`、不标记 PRODUCTION-READY。
+- 实施者 `cursor@host` 不得自我最终验收、merge、push origin 或 deploy。
+- 独立复核主体为 `antigravity@host`。
+
+## ACI-0166 执行边界
+
+- 只装配经验证的 ERP 批次 REST Reader 与 durable `PostgresDispenseVerificationRepository`，复用 ACI-0165 诊所 ERP HTTP 组成门禁。
+- 禁止用内存仓储冒充生产 HTTP 发药核验路径。
+- 请求 scope 与映射不一致必须失败关闭，不得读取其他诊所库位。
+- 不发明召回状态、不链式单位换算、不重建云容器、不 push origin、不解析 `clinic.boonai.cn`、不标记 PRODUCTION-READY。
 - 实施者 `cursor@host` 不得自我最终验收、merge、push origin 或 deploy。
 - 独立复核主体为 `antigravity@host`。
 

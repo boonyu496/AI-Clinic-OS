@@ -366,4 +366,29 @@ describe("FEFO batch read model", () => {
       }),
     ).toThrow("INVALID_OR_STALE_ERP_INVENTORY_SNAPSHOT");
   });
+
+  it("accepts ERPNext warehouse names that include spaces", () => {
+    const result = buildFefoBatchReadModel({
+      snapshot: snapshot({
+        batches: [
+          {
+            batchId: "batch-safe",
+            batchNumber: "LOT-SAFE",
+            warehouseCode: "Stores - ACS",
+            locationCode: null,
+            expiryDate: "2026-10-31",
+            qualityStatus: "AVAILABLE",
+            availableBaseQuantity: "10",
+            baseStockUnit: "片",
+          },
+        ],
+      }),
+      role: "DISPENSE",
+      requestedQuantity: "1",
+      requestedUnit: "片",
+      evaluatedAt,
+      asOfDate: "2026-09-07",
+    });
+    expect(result.allocations[0]?.warehouseCode).toBe("Stores - ACS");
+  });
 });
