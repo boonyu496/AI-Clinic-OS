@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0177-EXEC-20260911",
+  "work_item_id": "ACI-0177",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-11T17:29:00+08:00",
+  "authorization_source": "direct owner instruction in the current Codex conversation",
+  "owner_instruction_summary": "继续下一个阶段的开发",
+  "recording_clerk": "codex@host",
+  "scope": "在 bd4c3d7 候选谱系上执行仅格式的 ACI-0177，修复 Prettier 报告的 11 个既有文件并恢复全仓格式门禁。",
+  "authorized_actions": [
+    "建立 ACI-0177 低风险受控工作项与隔离候选",
+    "对 Prettier 精确报告的 11 个文件运行机械格式化",
+    "执行本地全量验证并生成实施者证据"
+  ],
+  "not_authorized": [
+    "不改变业务、临床、权限、审计、迁移、依赖或运行时语义",
+    "不实施 Encounter 完成动作或发明其政策",
+    "不复核或验收 ACI-0175/0176",
+    "不 merge、push origin、deploy 或标记 PRODUCTION-READY"
+  ],
+  "final_acceptance_gate": "ACI-0177 may be self-validated as a LOW-risk formatting-only task, while ACI-0175 and ACI-0176 still require independent review before any owner acceptance or merge decision.",
+  "integrity_sha256": "96a2b0f34fa70e8155ba3c00e114ebf547d17152a00df5581191fd7defd55239"
+}

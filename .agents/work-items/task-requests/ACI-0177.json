@@ -1,0 +1,93 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0177a177-0177-4177-8177-0177a1770001",
+  "work_item_id": "ACI-0177",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "correlation_id": "0177a177-0177-4177-9177-0177a1770002",
+  "causation_id": "0177a177-0177-4177-a177-0177a1770003",
+  "risk_level": "LOW",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0177-format-gate-repair.json",
+        "integrity_sha256": "7931f20bd2fa16d4f93d738ba927e7b5036b82da2c44cd1e1c21490f04c947a7",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner authorized continued development; the bounded next step is the existing full-repository formatting gate."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "48599d92a61fe34eea13b284f610152c743e181b47d2ce67e9c2e796c2483781"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0177-owner-execution-authorization.json",
+      "integrity_sha256": "96a2b0f34fa70e8155ba3c00e114ebf547d17152a00df5581191fd7defd55239",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "NOT_REQUIRED",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": []
+  },
+  "objective": "Mechanically format only the 11 files reported by Prettier at bd4c3d7 and restore the repository-wide format gate without semantic changes.",
+  "non_goals": [
+    "Do not change application behavior or contracts",
+    "Do not review or accept ACI-0175 or ACI-0176",
+    "Do not implement Encounter completion",
+    "Do not merge, push, or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://package.json",
+      "integrity_sha256": "2b14df2a1393c82fc950ed84c5371ae99c565517d8f3fc2e37bb3d80e717cf89",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Repository-wide format check command."
+    }
+  ],
+  "expected_outputs": [
+    "prettier --check . passes on the isolated candidate",
+    "git diff --check passes",
+    "semantic and safety validation remains green",
+    "ACI-0175 and ACI-0176 remain awaiting independent review"
+  ],
+  "acceptance_criteria": [
+    "exactly the 11 reported files receive formatting-only changes",
+    "prettier --check . passes",
+    "lint, typecheck, tests, build, governance, and security checks pass"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/agent-outputs/ACI-0169.json",
+    ".agents/work-items/agent-outputs/ACI-0170.json",
+    ".agents/work-items/agent-outputs/ACI-0171.json",
+    ".agents/work-items/agent-outputs/ACI-0172.json",
+    ".agents/work-items/agent-outputs/ACI-0173.json",
+    ".agents/work-items/agent-outputs/ACI-0174.json",
+    ".agents/work-items/evidence/ACI-0109-self-validation.md",
+    ".agents/work-items/evidence/ACI-0111-self-validation.md",
+    ".agents/work-items/evidence/ACI-0156-self-validation.md",
+    ".agents/work-items/evidence/ACI-0169-self-validation.md",
+    "infra/docker/cloud-test/seed-cloud-test-practitioner.mjs",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**"
+  ],
+  "forbidden_actions": [
+    "no semantic edits",
+    "no unrelated formatting",
+    "no independent review claims for prior work",
+    "no merge, push, or deploy"
+  ],
+  "fallback": "If Prettier changes JSON meaning or any validation fails, stop and keep the prior exact candidate; do not weaken the format gate.",
+  "integrity_sha256": "8789585e2138c907d70e754e446025c359d9bc9b22e71073b374ba385677e281"
+}

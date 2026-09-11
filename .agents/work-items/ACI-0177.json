@@ -1,0 +1,67 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0177",
+  "title": "ACI-0177 统一候选全仓 Prettier 门禁修复",
+  "construction_phase": "INTEGRATION",
+  "status": "IN_PROGRESS",
+  "risk_level": "LOW",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "只对 bd4c3d7 基线中被 Prettier 明确报告的 11 个文件做机械格式化，使统一候选恢复全仓 format:check 通过。",
+  "non_goals": [
+    "不改变任何业务、临床、权限、审计、数据归属或运行时行为",
+    "不修改依赖、迁移、配置值、测试断言或结构化证据语义",
+    "不把本任务的格式验证冒充 ACI-0175/0176 独立复核",
+    "不 merge、push origin、deploy 或标记 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/agent-outputs/ACI-0169.json",
+    ".agents/work-items/agent-outputs/ACI-0170.json",
+    ".agents/work-items/agent-outputs/ACI-0171.json",
+    ".agents/work-items/agent-outputs/ACI-0172.json",
+    ".agents/work-items/agent-outputs/ACI-0173.json",
+    ".agents/work-items/agent-outputs/ACI-0174.json",
+    ".agents/work-items/evidence/ACI-0109-self-validation.md",
+    ".agents/work-items/evidence/ACI-0111-self-validation.md",
+    ".agents/work-items/evidence/ACI-0156-self-validation.md",
+    ".agents/work-items/evidence/ACI-0169-self-validation.md",
+    "infra/docker/cloud-test/seed-cloud-test-practitioner.mjs",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**"
+  ],
+  "forbidden_actions": [
+    "禁止手工重写、补充或删减受影响文件的语义内容",
+    "禁止格式化 Prettier 未报告的其他业务文件",
+    "禁止签发 ACI-0175/0176 ValidationReport",
+    "禁止 merge、push origin 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "prettier --check . passes from the exact ACI-0177 candidate",
+    "the 11 formatting-only files have zero semantic token changes after Prettier normalization",
+    "lint, typecheck, tests, build, governance validators, and security scans still pass",
+    "ACI-0175 and ACI-0176 remain AWAITING_VALIDATION for a non-codex@host unified review"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "ci-gate@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0177-format-gate-repair.json",
+    "integrity_sha256": "7931f20bd2fa16d4f93d738ba927e7b5036b82da2c44cd1e1c21490f04c947a7"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0177.json",
+    "integrity_sha256": "8789585e2138c907d70e754e446025c359d9bc9b22e71073b374ba385677e281"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0177-owner-execution-authorization.json",
+    "integrity_sha256": "96a2b0f34fa70e8155ba3c00e114ebf547d17152a00df5581191fd7defd55239"
+  },
+  "dependencies": ["ACI-0175", "ACI-0176"],
+  "notes": "所有者要求继续下一个阶段开发。因 Encounter 完成动作缺少已批准高风险合同，本切片先关闭统一候选中唯一明确可执行的全仓格式门禁；前序高风险候选仍待独立复核。",
+  "integrity_sha256": "ce784ae2955060a6263c7d52312f415f8c04fa47d67e3341318fa88c1b557291"
+}

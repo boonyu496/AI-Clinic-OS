@@ -63,9 +63,7 @@
       "classification": "NO_PATIENT_DATA"
     }
   ],
-  "contracts_produced": [
-    "DoctorWorkspaceNoteConfirm@ACI-0173"
-  ],
+  "contracts_produced": ["DoctorWorkspaceNoteConfirm@ACI-0173"],
   "risk_and_fallback": "If note-confirm fails, keep the draft editable and show the server error. Preview frontend can point current back to cloud-test-aci0172. Do not target clinic.boonai.cn. Unified independent review still required for ACI-0169 through ACI-0173.",
   "handoff": {
     "next_agents": ["verification-release"],

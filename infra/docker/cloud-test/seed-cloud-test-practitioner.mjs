@@ -5,10 +5,9 @@
  * Identity qualification MUST bind practitionerRoleId as PractitionerRole/{id}.
  * Binding Practitioner/{practitionerId} fails closed for clinical history.
  */
-const baseUrl = (process.env.MEDPLUM_BASE_URL || "http://medplum-server:8103/").replace(
-  /\/?$/,
-  "/",
-);
+const baseUrl = (
+  process.env.MEDPLUM_BASE_URL || "http://medplum-server:8103/"
+).replace(/\/?$/, "/");
 const clientId = process.env.MEDPLUM_CLIENT_ID;
 const clientSecret = process.env.MEDPLUM_CLIENT_SECRET;
 if (!clientId || !clientSecret || clientId === "pending") {
@@ -30,14 +29,17 @@ if (!tokenResponse.ok || !tokenJson.access_token) {
 }
 
 async function fhirCreate(resource) {
-  const response = await fetch(new URL(`fhir/R4/${resource.resourceType}`, baseUrl), {
-    method: "POST",
-    headers: {
-      "content-type": "application/fhir+json",
-      authorization: `Bearer ${tokenJson.access_token}`,
+  const response = await fetch(
+    new URL(`fhir/R4/${resource.resourceType}`, baseUrl),
+    {
+      method: "POST",
+      headers: {
+        "content-type": "application/fhir+json",
+        authorization: `Bearer ${tokenJson.access_token}`,
+      },
+      body: JSON.stringify(resource),
     },
-    body: JSON.stringify(resource),
-  });
+  );
   const body = await response.json();
   if (!response.ok) {
     throw new Error(`FHIR ${resource.resourceType} HTTP ${response.status}`);

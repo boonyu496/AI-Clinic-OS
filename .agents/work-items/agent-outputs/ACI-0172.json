@@ -63,9 +63,7 @@
       "classification": "NO_PATIENT_DATA"
     }
   ],
-  "contracts_produced": [
-    "IdentityConfirmationWorkspaceOverlay@ACI-0172"
-  ],
+  "contracts_produced": ["IdentityConfirmationWorkspaceOverlay@ACI-0172"],
   "risk_and_fallback": "Historical receipts with encounter_id NULL stay not-recorded. Attach/lookup failure keeps not-recorded and does not block Encounter or workspace. Preview frontend can point current back to cloud-test-c1d6dd5. Do not target clinic.boonai.cn. Unified independent review still required for ACI-0169 through ACI-0172.",
   "handoff": {
     "next_agents": ["verification-release"],

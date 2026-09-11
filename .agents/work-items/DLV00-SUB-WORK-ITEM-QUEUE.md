@@ -293,3 +293,11 @@
 | ACI-0176 | 用当前 Encounter 精确绑定的 confirmed + active FHIR Condition 只读事实替换诊断任务占位，不实施任何诊断写入 | 1    | ACI-0175/0116 | `apps/doctor-web/src/**`、`services/integration/src/domain/clinical-history*`、`services/integration/src/adapters/medplum/**`、`docs/**`、`.agents/**` | HIGH | `AWAITING_VALIDATION`：实施 `6fe2cf8`；与 ACI-0175 交由非 `codex@host` 主体统一独立复核 |
 
 注：历史或无 Encounter 绑定的 Condition 不得点亮当前任务；空集合不代表无疾病。本切片不授权 Condition 创建/确认、merge、push origin、deploy 或生产切流。
+
+## 32. 统一候选全仓 Prettier 门禁修复（ACI-0177）
+
+| ID       | 目标（单一垂直结果）                                                      | 天数 | 依赖          | 允许修改路径（概要）                 | 风险 | 人类门禁与合入裁定                                                   |
+| -------- | ------------------------------------------------------------------------- | ---- | ------------- | ------------------------------------ | ---- | -------------------------------------------------------------------- |
+| ACI-0177 | 仅格式化 `bd4c3d7` 中 Prettier 报告的 11 个既有文件，恢复全仓格式门禁全绿 | 1    | ACI-0175/0176 | 11 个失败文件、治理工单/交接与路线图 | LOW  | `IN_PROGRESS`：CI 格式门验证；不得借此复核、验收或合入 ACI-0175/0176 |
+
+注：本切片只允许机械格式化，不改变业务、临床、权限、审计、迁移、依赖或运行时语义；不授权 merge、push origin 或 deploy。

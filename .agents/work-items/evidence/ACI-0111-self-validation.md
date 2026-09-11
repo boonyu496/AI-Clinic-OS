@@ -18,16 +18,16 @@
 
 ## 实际执行的检查
 
-| 检查 | 结果 |
-| ---- | ---- |
-| `pnpm --filter @ai-clinic/doctor-web test` | PASS：7 files / 42 tests |
-| `pnpm --filter @ai-clinic/doctor-web typecheck` | PASS |
-| ESLint（改动的 Doctor Web TS/TSX） | PASS（0 errors） |
-| `git diff --check` | PASS |
-| `check-governance.mjs` | PASS（agents=13, schemas=5） |
-| `check-work-items.mjs` | PASS |
-| `check-handoffs.mjs` | PASS（tasks=30） |
-| `check-sensitive-logs.mjs` | PASS |
+| 检查                                            | 结果                         |
+| ----------------------------------------------- | ---------------------------- |
+| `pnpm --filter @ai-clinic/doctor-web test`      | PASS：7 files / 42 tests     |
+| `pnpm --filter @ai-clinic/doctor-web typecheck` | PASS                         |
+| ESLint（改动的 Doctor Web TS/TSX）              | PASS（0 errors）             |
+| `git diff --check`                              | PASS                         |
+| `check-governance.mjs`                          | PASS（agents=13, schemas=5） |
+| `check-work-items.mjs`                          | PASS                         |
+| `check-handoffs.mjs`                            | PASS（tasks=30）             |
+| `check-sensitive-logs.mjs`                      | PASS                         |
 
 ## 未跑的检查
 

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0177-FORMAT-REPAIR",
+  "work_item_id": "ACI-0177",
+  "state": "GRANTED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_EXECUTION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct owner instruction in the current Codex conversation",
+  "owner_instruction_summary": "继续下一个阶段的开发",
+  "task_establishment_authorized": true,
+  "execution_authorized": true,
+  "required_evidence": [
+    "the failing file set is captured before formatting",
+    "only those 11 files receive mechanical Prettier changes",
+    "full repository format check passes afterward",
+    "semantic and safety validation remains green"
+  ],
+  "note": "This gate authorizes formatting-only development. It does not authorize Encounter completion policy, independent review of prior high-risk work, merge, push, or deploy.",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0177-owner-execution-authorization.json",
+    "integrity_sha256": "96a2b0f34fa70e8155ba3c00e114ebf547d17152a00df5581191fd7defd55239"
+  },
+  "integrity_sha256": "7931f20bd2fa16d4f93d738ba927e7b5036b82da2c44cd1e1c21490f04c947a7"
+}

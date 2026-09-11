@@ -8,14 +8,14 @@
 
 ## 部署结果
 
-| 项 | 值 |
-| --- | --- |
-| 源 SHA | `78257c3ade11a0893d5f3ec6f9e315554b1bfa9d` |
-| 栈目录 | `/opt/clinic-os`（compose 项目 `clinic-os-cloud-test`） |
-| 前端 | 仍指向 `cloud-test-c1d6dd5`；本地 78257c3 Doctor Web 构建产物哈希相同（`index-BFH-UNFT.js`） |
-| Integration 镜像 | 2026-09-11 重建；Dex / Medplum / Postgres 容器未 recreate |
-| 迁移 | 0022、0023、0024 已应用；身份行 `tenant-local` / `clinic-local` 保留 |
-| 运行时密钥 | 未跟踪 `/opt/clinic-os/.env.cloud-test`（含合成 ERP 变量；值不入库） |
+| 项               | 值                                                                                           |
+| ---------------- | -------------------------------------------------------------------------------------------- |
+| 源 SHA           | `78257c3ade11a0893d5f3ec6f9e315554b1bfa9d`                                                   |
+| 栈目录           | `/opt/clinic-os`（compose 项目 `clinic-os-cloud-test`）                                      |
+| 前端             | 仍指向 `cloud-test-c1d6dd5`；本地 78257c3 Doctor Web 构建产物哈希相同（`index-BFH-UNFT.js`） |
+| Integration 镜像 | 2026-09-11 重建；Dex / Medplum / Postgres 容器未 recreate                                    |
+| 迁移             | 0022、0023、0024 已应用；身份行 `tenant-local` / `clinic-local` 保留                         |
+| 运行时密钥       | 未跟踪 `/opt/clinic-os/.env.cloud-test`（含合成 ERP 变量；值不入库）                         |
 
 ## 验证（2026-09-11）
 

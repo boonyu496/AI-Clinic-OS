@@ -9,13 +9,13 @@
 
 ## 已执行检查与结果
 
-| 检查 | 结果 |
-| ---- | ---- |
-| `vitest run src/domain/authorization.test.ts src/domain/authorization-workspace-shell.test.ts src/routes/authorization-guard.test.ts src/routes/internal-workspaces.test.ts` | PASS：4 files / 38 tests |
-| `vitest run`（`@ai-clinic/integration`） | PASS：96 files passed、9 skipped；673 tests passed、19 skipped |
-| `tsc --noEmit`（integration） | PASS |
-| `eslint`（本工单 TypeScript 候选） | PASS |
-| `git diff --check` | PASS |
+| 检查                                                                                                                                                                         | 结果                                                           |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `vitest run src/domain/authorization.test.ts src/domain/authorization-workspace-shell.test.ts src/routes/authorization-guard.test.ts src/routes/internal-workspaces.test.ts` | PASS：4 files / 38 tests                                       |
+| `vitest run`（`@ai-clinic/integration`）                                                                                                                                     | PASS：96 files passed、9 skipped；673 tests passed、19 skipped |
+| `tsc --noEmit`（integration）                                                                                                                                                | PASS                                                           |
+| `eslint`（本工单 TypeScript 候选）                                                                                                                                           | PASS                                                           |
+| `git diff --check`                                                                                                                                                           | PASS                                                           |
 
 ## 行为边界
 

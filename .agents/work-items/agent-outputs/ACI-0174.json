@@ -63,9 +63,7 @@
       "classification": "NO_PATIENT_DATA"
     }
   ],
-  "contracts_produced": [
-    "DoctorWorkspacePrescriptionSignDisplay@ACI-0174"
-  ],
+  "contracts_produced": ["DoctorWorkspacePrescriptionSignDisplay@ACI-0174"],
   "risk_and_fallback": "If prescription-sign fails, keep the draft unsigned and show the server error. Preview frontend can point current back to cloud-test-aci0173. Do not target clinic.boonai.cn. Unified independent review still required for ACI-0169 through ACI-0174.",
   "handoff": {
     "next_agents": ["verification-release"],

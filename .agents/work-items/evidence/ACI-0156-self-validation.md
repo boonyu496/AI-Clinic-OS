@@ -9,18 +9,18 @@
 
 ## 命令与结果
 
-| 命令                                                     | 结果                                                           |
-| -------------------------------------------------------- | -------------------------------------------------------------- |
-| `corepack pnpm --filter @ai-clinic/doctor-web test`      | PASS：9 files / 52 tests                                       |
-| `corepack pnpm --filter @ai-clinic/doctor-web typecheck` | PASS                                                           |
-| Integration `workspace-role` + `staff-identity` 单测    | PASS：2 files / 21 tests                                     |
-| 本工单 ESLint                                             | PASS：0 errors                                                 |
-| 本工单 Prettier                                           | PASS（不含 `.env.example`，该文件无 Prettier parser）          |
-| 治理三检                                                 | PASS（`tasks=34`）                                             |
-| `git diff --check`                                        | PASS                                                           |
-| 敏感日志扫描                                              | PASS（新工作台/页面文件无 `console.log`；未写入患者正文）      |
-| Playwright unconfigured / live                           | NOT RUN（本切片不改 E2E 脚本）                                |
-| 本机 Vite DEV 走查（http://127.0.0.1:5173/）            | 未配置 OIDC 仍显示「员工登录暂不可用」；DEV 角色切换可进入四外壳；护士生命体征页要求先确认 Encounter |
+| 命令                                                     | 结果                                                                                                 |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `corepack pnpm --filter @ai-clinic/doctor-web test`      | PASS：9 files / 52 tests                                                                             |
+| `corepack pnpm --filter @ai-clinic/doctor-web typecheck` | PASS                                                                                                 |
+| Integration `workspace-role` + `staff-identity` 单测     | PASS：2 files / 21 tests                                                                             |
+| 本工单 ESLint                                            | PASS：0 errors                                                                                       |
+| 本工单 Prettier                                          | PASS（不含 `.env.example`，该文件无 Prettier parser）                                                |
+| 治理三检                                                 | PASS（`tasks=34`）                                                                                   |
+| `git diff --check`                                       | PASS                                                                                                 |
+| 敏感日志扫描                                             | PASS（新工作台/页面文件无 `console.log`；未写入患者正文）                                            |
+| Playwright unconfigured / live                           | NOT RUN（本切片不改 E2E 脚本）                                                                       |
+| 本机 Vite DEV 走查（http://127.0.0.1:5173/）             | 未配置 OIDC 仍显示「员工登录暂不可用」；DEV 角色切换可进入四外壳；护士生命体征页要求先确认 Encounter |
 
 ## 证明点
 

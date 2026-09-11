@@ -43,6 +43,7 @@
 31. `ACI-0169` 至 `ACI-0174` 已由 `antigravity@host` 在统一门完成独立复核（VR-016901..VR-017401 PASS），经项目所有者最终人工验收并本地 ff-only 合入 `delivery/dlv00-clean-baseline@21ef835`。未授权 push origin 或生产切流，严禁把 `clinic.boonai.cn` 指向测试机。
 32. `ACI-0175` 医生工作台收费/发药任务行：实施候选 `eec362eeadc25b7760727a0f2f53aa1f9fcc47e2`，只读聚合当前 Encounter 收费状态并复用既有发药/库存事实；不自动执行正式动作，不结束 Encounter。状态 `AWAITING_VALIDATION`，须由非 `codex@host` 主体独立复核 exact SHA。未授权 merge、push origin 或 deploy。
 33. `ACI-0176` 医生工作台当前 Encounter 诊断确认状态：实施候选 `6fe2cf8ae7047567a3548417e5b9048366934ae1`，只复用 ACI-0116 已审计临床历史，并以精确 Encounter 引用识别既有 confirmed + active FHIR Condition。状态 `AWAITING_VALIDATION`；不提供诊断写入，与 ACI-0175 一并等待非 `codex@host` 主体统一独立复核。未授权 merge、push origin 或 deploy。
+34. `ACI-0177` 统一候选全仓 Prettier 门禁修复：所有者要求继续下一阶段开发；因 Encounter 完成缺少已批准合同，本低风险切片只处理 `bd4c3d7` 上 Prettier 精确报告的 11 个既有文件，不改变语义。状态 `IN_PROGRESS`；不替代 ACI-0175/0176 的独立复核。未授权 merge、push origin 或 deploy。
 
 ## 推荐顺序
 
@@ -80,9 +81,10 @@
 |   21 | `ACI-0174` 工作台处方签方状态              | `ACCEPTED`                   | VR-017401 PASS、所有者验收并本地合入 `21ef835`；未 push origin                       |
 |   22 | `ACI-0175` 工作台收费/发药任务行           | `AWAITING_VALIDATION`        | 实施 `eec362e`；非 `codex@host` 独立复核 exact SHA 后才可请求所有者验收              |
 |   23 | `ACI-0176` 工作台本接诊诊断确认状态        | `AWAITING_VALIDATION`        | 实施 `6fe2cf8`；与 ACI-0175 由非 `codex@host` 主体统一独立复核                       |
-|   24 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
-|   25 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
-|   26 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |
+|   24 | `ACI-0177` 统一候选全仓格式门禁            | `IN_PROGRESS`                | 仅 11 个 Prettier 失败文件；全仓 format/语义/安全门禁通过                            |
+|   25 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
+|   26 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
+|   27 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |
 
 ## ACI-0158 执行边界
 
@@ -223,6 +225,13 @@
 - 复用 ACI-0116 的服务器端授权、范围校验与读取审计；前端不得从病历正文、AI 草稿或本地状态推断诊断。
 - 不创建、确认、签署或更新 Condition。正式诊断写契约仍为 `STOP_NO_WRITE`，须另立高风险受控工作项。
 - 实施者 `codex@host` 不得自我最终验收、merge、push origin 或 deploy；与 ACI-0175 一并交由非 `codex@host` 主体统一独立复核。
+
+## ACI-0177 执行边界
+
+- 仅对 `corepack pnpm format:check` 在 `bd4c3d7` 精确报告的 11 个文件运行 Prettier；禁止扩大到其他业务文件。
+- JSON 结构、Markdown 内容与 JavaScript AST 必须在格式化前后保持等价；任一语义核对失败即停止。
+- 本任务是 LOW 风险格式门禁修复，不签发或替代 ACI-0175/0176 的独立 ValidationReport，也不改变它们的 `AWAITING_VALIDATION` 状态。
+- 不实施缺少已批准合同的 Encounter 完成动作；不授权 merge、push origin 或 deploy。
 
 ## ACI-0174 执行边界
 
