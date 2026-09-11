@@ -1,0 +1,104 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0177a177-0177-4177-b177-0177a1770010",
+  "work_item_id": "ACI-0177",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0177a177-0177-4177-9177-0177a1770002",
+  "causation_id": "0177a177-0177-4177-8177-0177a1770001",
+  "risk_level": "LOW",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0177-format-gate-repair.json",
+        "integrity_sha256": "7931f20bd2fa16d4f93d738ba927e7b5036b82da2c44cd1e1c21490f04c947a7",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner authorized continued development; the bounded next step restored the known formatting gate without semantic edits."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "48599d92a61fe34eea13b284f610152c743e181b47d2ce67e9c2e796c2483781"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0177-self-validation.md",
+      "integrity_sha256": "fcfcae6946a98a1b47c56c6f93635d2dbe01a73bf78c18833df089d610663f9d",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Formatting-only implementation evidence and full repository checks. Not an independent review of prior high-risk candidates."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "NOT_REQUIRED",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": []
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "The repository-wide Prettier gate now passes after formatting only the 11 files reported at bd4c3d7. JSON structures, Markdown content, and JavaScript AST remain equivalent. Implementation SHA bbec33d4dc71caf52549dbcbe172967715dcb3f5. No business change, merge, push, or deploy. ACI-0175 and ACI-0176 still await independent review.",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0177-self-validation.md",
+      "integrity_sha256": "fcfcae6946a98a1b47c56c6f93635d2dbe01a73bf78c18833df089d610663f9d",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": ["RepositoryFormatGate@ACI-0177"],
+  "risk_and_fallback": "The candidate contains formatting-only changes. If any downstream reviewer finds semantic drift, discard ACI-0177 and retain bd4c3d7; do not weaken format:check.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "reviewer confirms the exact ACI-0177 diff remains formatting-only",
+      "repository-wide format and semantic gates remain green",
+      "ACI-0175 and ACI-0176 receive their separate non-codex@host independent review",
+      "project owner decides acceptance and any later merge separately"
+    ],
+    "blocked_by": [
+      "no owner acceptance or merge authorization",
+      "ACI-0175 and ACI-0176 independent review remains outstanding"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0177-owner-execution-authorization.json",
+        "integrity_sha256": "96a2b0f34fa70e8155ba3c00e114ebf547d17152a00df5581191fd7defd55239",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Execution only; no merge, push, deployment, or prior-candidate acceptance."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/codex-host",
+      "integrity_sha256": "156e9fb009389a52cc59b833b0794bee1f948c6a795960d3d978ad48cd092819",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/ci-gate-host",
+      "integrity_sha256": "02efb47a0dc8844dd1dd8b9d8b93606672e52daf64b5e70d578fa8a7f49df432",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "3beb976a9c3496a41b9bdae5a6920a44092560bf0fed1eebf3b1b015c9cc8e67",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "46c381af76e998f0840bba9e0b0a9dd95fc4b4a014ca4401167802adf2b0ba79"
+}

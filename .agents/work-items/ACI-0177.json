@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0177",
   "title": "ACI-0177 统一候选全仓 Prettier 门禁修复",
   "construction_phase": "INTEGRATION",
-  "status": "IN_PROGRESS",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "LOW",
   "scope": {
     "scope_type": "PROJECT",
@@ -61,7 +61,11 @@
     "uri": "repo://.agents/work-items/approvals/ACI-0177-owner-execution-authorization.json",
     "integrity_sha256": "96a2b0f34fa70e8155ba3c00e114ebf547d17152a00df5581191fd7defd55239"
   },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0177.json",
+    "integrity_sha256": "46c381af76e998f0840bba9e0b0a9dd95fc4b4a014ca4401167802adf2b0ba79"
+  },
   "dependencies": ["ACI-0175", "ACI-0176"],
-  "notes": "所有者要求继续下一个阶段开发。因 Encounter 完成动作缺少已批准高风险合同，本切片先关闭统一候选中唯一明确可执行的全仓格式门禁；前序高风险候选仍待独立复核。",
+  "notes": "所有者要求继续下一个阶段开发。因 Encounter 完成动作缺少已批准高风险合同，本切片先关闭统一候选中唯一明确可执行的全仓格式门禁；前序高风险候选仍待独立复核。实施提交 bbec33d4dc71caf52549dbcbe172967715dcb3f5。",
   "integrity_sha256": "ce784ae2955060a6263c7d52312f415f8c04fa47d67e3341318fa88c1b557291"
 }
