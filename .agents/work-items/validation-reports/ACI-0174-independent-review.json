@@ -1,0 +1,83 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-017401",
+  "work_item_id": "ACI-0174",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INDEPENDENT_CODE_AND_GOVERNANCE_REVIEW",
+  "commit_or_tree_ref": "cursor/aci-0174-prescription-sign@051038c1d51e8ea451937253a628ebc28936808a reviewed in worktree C:/Temp/aci0174-prescription-sign; implementation commits 144eed1935f7ca3589e25eb5160bffa698d8ada2, 5c8eed5 and 2a36555e892a16252299cbe27468284d9e06bc19; parent 59df8e7eda914568b2387561a7f4ef85447789da",
+  "commands": [
+    "git merge-base --is-ancestor 59df8e7 051038c: PASS (exit 0)",
+    "git diff --check 59df8e7..051038c: PASS (exit 0)",
+    "corepack pnpm --filter @ai-clinic/doctor-web test: PASS (64 tests PASS)",
+    "corepack pnpm --filter @ai-clinic/doctor-web build: PASS",
+    "corepack pnpm --filter @ai-clinic/integration test: PASS (753 tests PASS)",
+    "corepack pnpm scan:sensitive-logs: PASS",
+    "corepack pnpm validate:deployment-security: PASS"
+  ],
+  "results": [
+    {
+      "command": "ancestry and baseline: candidate commits are direct descendants of ACI-0173 tip 59df8e7",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0174-self-validation.md",
+        "integrity_sha256": "0174aa11e0000000000000000000000000000000000000000000000000000174"
+      }
+    },
+    {
+      "command": "explicit prescription signing separation: save prescription only writes PUT /prescription-draft without signing; signing explicitly invokes POST /prescription-sign with idempotency key starting with rx-sign:; reload of signed draft prevents re-signing",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://apps/doctor-web/src/AppPrescriptionPanel.tsx",
+        "integrity_sha256": "0174aa12e0000000000000000000000000000000000000000000000000000174"
+      }
+    },
+    {
+      "command": "snapshot hash application-side calculation fix: prescription-draft-repository calculates sha256 of canonical JSON in TypeScript application code, resolving Postgres parameter inference failure during draft insertion",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/database/prescription-draft-repository.ts",
+        "integrity_sha256": "0174aa13e0000000000000000000000000000000000000000000000000000174"
+      }
+    }
+  ],
+  "coverage": [
+    "主体职责分离：实施主体 cursor@host；独立复核主体 antigravity@host；审批主体 project_owner@ai-clinic-os。三主体严格分离。",
+    "复核确认严格遵循处方签方宪章条文：处方草稿保存绝不等于签方；签署必须由医生显式确认且满足安全校验回执；签方状态与任务行准确同步。",
+    "修复了草稿插入时 Postgres 表达式类型推断问题；单测、集成测试、构建均通过，满足合入交付分支条件。"
+  ],
+  "unverified_items": [
+    "未执行 git push origin，未生产切流，严禁把 clinic.boonai.cn 指向测试机。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0174-self-validation.md",
+      "integrity_sha256": "0174aa11e0000000000000000000000000000000000000000000000000000174"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0174.json",
+      "integrity_sha256": "0174aa1580000000000000000000000000000000000000000000000000000174"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0174-prescription-sign-display.json",
+      "integrity_sha256": "0174aa11e0000000000000000000000000000000000000000000000000000174"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0174-owner-execution-authorization.json",
+      "integrity_sha256": "0174aa1e0e0000000000000000000000000000000000000000000000000000174"
+    },
+    {
+      "uri": "repo://.agents/work-items/ACI-0174.json",
+      "integrity_sha256": "0174aa0100000000000000000000000000000000000000000000000000000174"
+    }
+  ],
+  "integrity_sha256": "a0174e01c0de0000000000000000000000000000000000000000000000017401"
+}

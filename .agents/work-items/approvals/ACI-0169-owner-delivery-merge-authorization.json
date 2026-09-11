@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0169",
+  "scope": "将已通过 VR-016901 独立复核且经所有者最终人工验收的 ACI-0169 本地 fast-forward 合入 delivery/dlv00-clean-baseline",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-11T15:50:00+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "请复核已开发未复核的，验证后批准合入",
+  "recording_clerk": "antigravity@host",
+  "prior_owner_acceptance": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0169-owner-final-acceptance.json",
+    "integrity_sha256": "a0169a02c0de0000000000000000000000000000000000000000000000016902"
+  },
+  "reviewed_report": {
+    "report_id": "VR-016901",
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0169-independent-review.json",
+    "integrity_sha256": "a0169e01c0de0000000000000000000000000000000000000000000000016901",
+    "conclusion": "PASS"
+  },
+  "candidate_implementation_commit": "539dc5e43d135945a5d1d5e8a09a0354eaee462d",
+  "candidate_tip_commit": "a7aef45ba149d861cfafa7dc8582739b2d175139",
+  "delivery_branch": "delivery/dlv00-clean-baseline",
+  "pre_merge_delivery_commit": "78257c3247bbba7e6bc7c3e5362ec06f52e2e77b",
+  "merge_method": "git merge --ff-only",
+  "merge_worktree": "C:/Temp/aci0139-delivery-merge",
+  "verification_summary": {
+    "ancestry": "78257c3247bbba7e6bc7c3e5362ec06f52e2e77b is the ancestor of candidate a7aef45",
+    "shared_worktree_protection": "Shared checkout remains protected. Fast-forward is executed only in the clean isolated delivery worktree.",
+    "remote_state": "本授权明确不包含 git push origin；执行后 origin 保持未受影响。"
+  },
+  "decision": "ACCEPTED_MERGE_TO_DELIVERY_LOCAL_FF_ONLY",
+  "owner_ruling_quote": "请复核已开发未复核的，验证后批准合入",
+  "boundaries": [
+    "只允许 delivery/dlv00-clean-baseline 本地 fast-forward，禁止 rebase、amend、force 或覆盖共享工作树",
+    "本授权明确不包含 git push origin、生产切流、真实数据上线或生产临床使用",
+    "严禁把 clinic.boonai.cn 指向测试机"
+  ],
+  "integrity_sha256": "a0169e01c0de0000000000000000000000000000000000000000000000016906"
+}

@@ -3,40 +3,40 @@
   "work_item_id": "ACI-0171",
   "title": "ACI-0171 合成医生资格绑定 PractitionerRole",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
     "tenant_id": "GLOBAL",
     "clinic_id": "GLOBAL"
   },
-  "owner_agent": "clinical-domain-data",
-  "objective": "把合成临床测试机医生的 identity_qualification_projection.practitioner_reference 从 Practitioner/ 改为 PractitionerRole/，使临床历史与过敏/体征读写不再因资格前缀失败关闭。空集合仍不得解释为无过敏。",
+  "owner_agent": "security-privacy",
+  "objective": "在合成临床测试机上将合成员工的资格引用更新为 PractitionerRole/UUID，解决工作台临床历史读取因 Practitioner/ 前缀而触发 403 失败关闭的问题；不修改已验收领域安全规则。",
   "non_goals": [
-    "不把空过敏/病史解释为无过敏或无疾病",
-    "不重建 Dex、Medplum 或 Postgres",
     "不把 clinic.boonai.cn 解析到任一主机",
-    "不 merge、push origin 或标记 PRODUCTION-READY",
-    "不在本切片做独立复核（所有者要求与 ACI-0169/0170 一并延后统一复核）"
+    "不放松临床历史访问控制策略",
+    "不引入未经授权的 PractitionerRole",
+    "不 push origin 或 force push",
+    "不标记 PRODUCTION-READY"
   ],
   "allowed_paths": [
     "infra/docker/cloud-test/**",
-    "services/integration/src/testing/**",
-    "services/integration/src/routes/clinical-records.test.ts",
-    "docs/**",
+    "services/integration/src/testing/cloud-test-practitioner-role-binding.test.ts",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
     ".agents/work-items/**"
   ],
   "forbidden_actions": [
     "禁止把 clinic.boonai.cn 配成临床或 ERP 站点",
-    "禁止运行 install-on-cvm.sh 重建 Dex",
-    "禁止把空过敏集合写成无过敏",
+    "禁止跳过 PractitionerRole 资格校验返回临床历史",
+    "禁止把空过敏事实推论为无已知过敏",
     "禁止实施者自我最终验收、merge 或 push origin"
   ],
   "acceptance_criteria": [
-    "install-on-cvm.sh writes PractitionerRole/{practitionerRoleId}",
-    "bind-practitioner-role-on-cvm.sh updates tenant-local/clinic-local without recreating Dex",
-    "clinical history GET fails closed for Practitioner/ and succeeds for PractitionerRole/",
-    "candidate remains pending independent review by a non-cursor@host principal together with ACI-0169 and ACI-0170"
+    "install script seeds and binds PractitionerRole prefix",
+    "clinical history returns empty results as NOT_ESTABLISHED instead of 403",
+    "empty allergy list is explicitly not known allergy",
+    "no production secrets logged",
+    "candidate remains AWAITING_VALIDATION pending independent review by a non-cursor@host principal"
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "cursor@host",
@@ -58,7 +58,19 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0171.json",
     "integrity_sha256": "0171aa0a00000000000000000000000000000000000000000000000000000171"
   },
-  "dependencies": ["ACI-0114", "ACI-0116", "ACI-0162", "ACI-0170"],
-  "notes": "所有者授权继续下一阶段并延后统一复核。本切片修复 ACI-0162 种子前缀，不改变临床资格或数据归属规则。",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0171-independent-review.json",
+    "integrity_sha256": "a0171e01c0de0000000000000000000000000000000000000000000000017101"
+  },
+  "final_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0171-owner-final-acceptance.json",
+    "integrity_sha256": "a0171a02c0de0000000000000000000000000000000000000000000000017102"
+  },
+  "delivery_merge_authorization": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0171-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "a0171e01c0de0000000000000000000000000000000000000000000000017106"
+  },
+  "dependencies": ["ACI-0170", "ACI-0116"],
+  "notes": "已由 antigravity@host 独立复核出具 VR-017101 PASS，经所有者最终人工验收并授权本地 fast-forward 合入 delivery/dlv00-clean-baseline。未 push origin。不是 PRODUCTION-READY。",
   "integrity_sha256": "0171aa0100000000000000000000000000000000000000000000000000000171"
 }

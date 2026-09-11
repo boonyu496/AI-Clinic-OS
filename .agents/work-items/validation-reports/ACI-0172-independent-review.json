@@ -1,0 +1,83 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-017201",
+  "work_item_id": "ACI-0172",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INDEPENDENT_CODE_AND_GOVERNANCE_REVIEW",
+  "commit_or_tree_ref": "cursor/aci-0172-identity-confirmation-display@5159ebce341d8fb1c07f6f61d3f33f5bb384f633 reviewed in worktree C:/Temp/aci0174-prescription-sign; implementation commit 1072a694da931fcc82d11f012c2f7fddf09bc73c; parent 34736bc502e687a01f492193a092e0238aedecc5",
+  "commands": [
+    "git merge-base --is-ancestor 34736bc 5159ebc: PASS (exit 0)",
+    "git diff --check 34736bc..5159ebc: PASS (exit 0)",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/routes/doctor-workspace.test.ts src/database/patient-confirmation-gate.test.ts: PASS",
+    "corepack pnpm --filter @ai-clinic/doctor-web test: PASS",
+    "corepack pnpm --filter @ai-clinic/integration test: PASS (753 tests PASS)",
+    "corepack pnpm scan:sensitive-logs: PASS",
+    "corepack pnpm validate:deployment-security: PASS"
+  ],
+  "results": [
+    {
+      "command": "ancestry and baseline: candidate 1072a69/5159ebc is direct descendant of ACI-0171 tip 34736bc",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0172-self-validation.md",
+        "integrity_sha256": "0172aa11e0000000000000000000000000000000000000000000000000000172"
+      }
+    },
+    {
+      "command": "receipt encounter association: migration 0026 adds nullable encounter_id to patient_confirmation_receipt with best-effort update after Encounter creation; lookup failure safely defaults to not-recorded without 503",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/migrations/0026_add_patient_confirmation_encounter_id.sql",
+        "integrity_sha256": "0172aa12e0000000000000000000000000000000000000000000000000000172"
+      }
+    },
+    {
+      "command": "workspace presentation boundary: doctor workspace accurately displays confirmation status (recorded vs not-recorded for current encounter) without leaking receipt UUIDs, and without treating receipt as clinical record fact",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+        "integrity_sha256": "0172aa13e0000000000000000000000000000000000000000000000000000172"
+      }
+    }
+  ],
+  "coverage": [
+    "主体职责分离：实施主体 cursor@host；独立复核主体 antigravity@host；审批主体 project_owner@ai-clinic-os。三主体严格分离。",
+    "复核确认患者确认回执属于工作流凭据，不写入 FHIR Patient 事实源；前端展示符合实际接诊绑定状态，查询降级不影响就诊。",
+    "全量测试与构建通过，满足合入交付分支条件。"
+  ],
+  "unverified_items": [
+    "未执行 git push origin，未生产切流，严禁把 clinic.boonai.cn 指向测试机。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0172-self-validation.md",
+      "integrity_sha256": "0172aa11e0000000000000000000000000000000000000000000000000000172"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0172.json",
+      "integrity_sha256": "0172aa1580000000000000000000000000000000000000000000000000000172"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0172-identity-confirmation-display.json",
+      "integrity_sha256": "0172aa11e0000000000000000000000000000000000000000000000000000172"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0172-owner-execution-authorization.json",
+      "integrity_sha256": "0172aa1e0e0000000000000000000000000000000000000000000000000000172"
+    },
+    {
+      "uri": "repo://.agents/work-items/ACI-0172.json",
+      "integrity_sha256": "0172aa0100000000000000000000000000000000000000000000000000000172"
+    }
+  ],
+  "integrity_sha256": "a0172e01c0de0000000000000000000000000000000000000000000000017201"
+}

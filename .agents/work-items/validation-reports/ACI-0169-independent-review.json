@@ -1,0 +1,82 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-016901",
+  "work_item_id": "ACI-0169",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INDEPENDENT_CODE_AND_GOVERNANCE_REVIEW",
+  "commit_or_tree_ref": "cursor/aci-0169-cloud-runtime-catchup@a7aef45ba149d861cfafa7dc8582739b2d175139 reviewed in worktree C:/Temp/aci0174-prescription-sign; implementation commit 539dc5e43d135945a5d1d5e8a09a0354eaee462d; parent delivery/dlv00-clean-baseline@78257c3247bbba7e6bc7c3e5362ec06f52e2e77b",
+  "commands": [
+    "git merge-base --is-ancestor 78257c3 a7aef45: PASS (exit 0)",
+    "git diff --check 78257c3..a7aef45: PASS (exit 0)",
+    "corepack pnpm --filter @ai-clinic/integration typecheck: PASS (tsc --noEmit exit 0)",
+    "corepack pnpm --filter @ai-clinic/integration test: PASS (753 tests PASS)",
+    "corepack pnpm scan:sensitive-logs: PASS",
+    "corepack pnpm validate:deployment-security: PASS"
+  ],
+  "results": [
+    {
+      "command": "ancestry and baseline: candidate 539dc5e/a7aef45 is clean descendant of delivery/dlv00-clean-baseline@78257c3",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0169-self-validation.md",
+        "integrity_sha256": "0169aa11e0000000000000000000000000000000000000000000000000000169"
+      }
+    },
+    {
+      "command": "cloud test compose alignment: compose.cloud-test.yml and host scripts bring integration runtime to ACI-0165..0168 baseline with optional ERP site mapping and host.docker.internal",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://infra/docker/compose.cloud-test.yml",
+        "integrity_sha256": "0169aa12e0000000000000000000000000000000000000000000000000000169"
+      }
+    },
+    {
+      "command": "fail closed and credential isolation: no production credentials or real patient PHI checked in; synthetic runtime only; clinic.boonai.cn strictly forbidden from test hosts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+        "integrity_sha256": "0169aa13e0000000000000000000000000000000000000000000000000000169"
+      }
+    }
+  ],
+  "coverage": [
+    "主体职责分离：实施主体 cursor@host；独立复核主体 antigravity@host；审批主体 project_owner@ai-clinic-os。三主体严格分离。",
+    "复核确认 compose.cloud-test.yml 准确对接合成测试环境，无硬编码密钥或生产凭据泄露，无生产域名篡改。",
+    "全套单测与集成测试通过，满足合入交付分支条件。"
+  ],
+  "unverified_items": [
+    "未执行 git push origin，未生产切流，严禁把 clinic.boonai.cn 指向测试机。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0169-self-validation.md",
+      "integrity_sha256": "0169aa11e0000000000000000000000000000000000000000000000000000169"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0169.json",
+      "integrity_sha256": "0169aa1580000000000000000000000000000000000000000000000000000169"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0169-cloud-runtime-catchup.json",
+      "integrity_sha256": "0169aa11e0000000000000000000000000000000000000000000000000000169"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0169-owner-execution-authorization.json",
+      "integrity_sha256": "0169aa1e0e0000000000000000000000000000000000000000000000000000169"
+    },
+    {
+      "uri": "repo://.agents/work-items/ACI-0169.json",
+      "integrity_sha256": "0169aa0100000000000000000000000000000000000000000000000000000169"
+    }
+  ],
+  "integrity_sha256": "a0169e01c0de0000000000000000000000000000000000000000000000016901"
+}

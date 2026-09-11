@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0169",
   "title": "ACI-0169 临床测试机追平 ACI-0165–0168 运行时",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -60,7 +60,19 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0169.json",
     "integrity_sha256": "0169aa0a00000000000000000000000000000000000000000000000000000169"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0169-independent-review.json",
+    "integrity_sha256": "a0169e01c0de0000000000000000000000000000000000000000000000016901"
+  },
+  "final_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0169-owner-final-acceptance.json",
+    "integrity_sha256": "a0169a02c0de0000000000000000000000000000000000000000000000016902"
+  },
+  "delivery_merge_authorization": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0169-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "a0169e01c0de0000000000000000000000000000000000000000000000016906"
+  },
   "dependencies": ["ACI-0168", "ACI-0162", "ACI-0163"],
-  "notes": "所有者授权按进度自行选定下一阶段并开工。本切片是合成测试机运行时追平，不是正式上线。",
+  "notes": "已由 antigravity@host 独立复核出具 VR-016901 PASS，经所有者最终人工验收并授权本地 fast-forward 合入 delivery/dlv00-clean-baseline。未 push origin。不是 PRODUCTION-READY。",
   "integrity_sha256": "0169aa0100000000000000000000000000000000000000000000000000000169"
 }

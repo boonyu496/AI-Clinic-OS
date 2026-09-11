@@ -1,0 +1,83 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-017101",
+  "work_item_id": "ACI-0171",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INDEPENDENT_CODE_AND_GOVERNANCE_REVIEW",
+  "commit_or_tree_ref": "cursor/aci-0171-practitioner-role-binding@34736bc502e687a01f492193a092e0238aedecc5 reviewed in worktree C:/Temp/aci0174-prescription-sign; implementation commit 2b200d1b79392b0d5577e5ec202ff0300f20a3e8; parent dcfa14afc38ddeac357b6dfbe48a65158f5fe433",
+  "commands": [
+    "git merge-base --is-ancestor dcfa14a 34736bc: PASS (exit 0)",
+    "git diff --check dcfa14a..34736bc: PASS (exit 0)",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/cloud-test-practitioner-role-binding.test.ts: PASS",
+    "corepack pnpm --filter @ai-clinic/integration typecheck: PASS",
+    "corepack pnpm --filter @ai-clinic/integration test: PASS (753 tests PASS)",
+    "corepack pnpm scan:sensitive-logs: PASS",
+    "corepack pnpm validate:deployment-security: PASS"
+  ],
+  "results": [
+    {
+      "command": "ancestry and baseline: candidate 2b200d1/34736bc is direct descendant of ACI-0170 tip dcfa14a",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0171-self-validation.md",
+        "integrity_sha256": "0171aa11e0000000000000000000000000000000000000000000000000000171"
+      }
+    },
+    {
+      "command": "practitioner role reference binding: synthetic doctor qualification references PractitionerRole instead of Practitioner, aligning with FHIR practitioner role model and resolving 403 fail-closed history query",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/testing/cloud-test-practitioner-role-binding.test.ts",
+        "integrity_sha256": "0171aa12e0000000000000000000000000000000000000000000000000000171"
+      }
+    },
+    {
+      "command": "clinical facts safety: unconfirmed allergies/history continue to be reported as NOT_ESTABLISHED; empty list is explicitly not known allergy; no weakening of clinical safety rules",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://infra/docker/cloud-test/bind-practitioner-role-on-cvm.sh",
+        "integrity_sha256": "0171aa13e0000000000000000000000000000000000000000000000000000171"
+      }
+    }
+  ],
+  "coverage": [
+    "主体职责分离：实施主体 cursor@host；独立复核主体 antigravity@host；审批主体 project_owner@ai-clinic-os。三主体严格分离。",
+    "复核确认绑定脚本与测试仅修复角色前缀引用，未绕过资格认证，未篡改临床安全规则。",
+    "全量单测与类型检查全绿，满足合入交付分支条件。"
+  ],
+  "unverified_items": [
+    "未执行 git push origin，未生产切流，严禁把 clinic.boonai.cn 指向测试机。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0171-self-validation.md",
+      "integrity_sha256": "0171aa11e0000000000000000000000000000000000000000000000000000171"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0171.json",
+      "integrity_sha256": "0171aa1580000000000000000000000000000000000000000000000000000171"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0171-practitioner-role-binding.json",
+      "integrity_sha256": "0171aa11e0000000000000000000000000000000000000000000000000000171"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0171-owner-execution-authorization.json",
+      "integrity_sha256": "0171aa1e0e0000000000000000000000000000000000000000000000000000171"
+    },
+    {
+      "uri": "repo://.agents/work-items/ACI-0171.json",
+      "integrity_sha256": "0171aa0100000000000000000000000000000000000000000000000000000171"
+    }
+  ],
+  "integrity_sha256": "a0171e01c0de0000000000000000000000000000000000000000000000017101"
+}

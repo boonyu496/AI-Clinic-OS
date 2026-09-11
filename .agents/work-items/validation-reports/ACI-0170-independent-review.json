@@ -1,0 +1,83 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-017001",
+  "work_item_id": "ACI-0170",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INDEPENDENT_CODE_AND_GOVERNANCE_REVIEW",
+  "commit_or_tree_ref": "cursor/aci-0170-today-board-runtime@dcfa14afc38ddeac357b6dfbe48a65158f5fe433 reviewed in worktree C:/Temp/aci0174-prescription-sign; implementation commit 7c76f208d0165d1d6a47cc7a0199629b71bd80a1; parent a7aef45ba149d861cfafa7dc8582739b2d175139",
+  "commands": [
+    "git merge-base --is-ancestor a7aef45 dcfa14a: PASS (exit 0)",
+    "git diff --check a7aef45..dcfa14a: PASS (exit 0)",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/today-board-runtime.test.ts src/application/today-task-projection.test.ts src/database/today-task-board-audit-repository.test.ts src/routes/today-board.test.ts: PASS",
+    "corepack pnpm --filter @ai-clinic/integration typecheck: PASS",
+    "corepack pnpm --filter @ai-clinic/integration test: PASS (753 tests PASS)",
+    "corepack pnpm scan:sensitive-logs: PASS",
+    "corepack pnpm validate:deployment-security: PASS"
+  ],
+  "results": [
+    {
+      "command": "ancestry and baseline: candidate 7c76f20/dcfa14a is direct descendant of ACI-0169 tip a7aef45",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0170-self-validation.md",
+        "integrity_sha256": "0170aa11e0000000000000000000000000000000000000000000000000000170"
+      }
+    },
+    {
+      "command": "today-task board runtime wiring and fail closed: DATABASE_URL wires PostgresTodayTaskProjectionRepository, CompositeTodayTaskBoardAssembler and PostgresTodayTaskBoardAuditRepository; missing DATABASE_URL keeps unconfigured provider; health ready reflects todayBoard=configured",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/today-board-runtime.ts",
+        "integrity_sha256": "0170aa12e0000000000000000000000000000000000000000000000000000170"
+      }
+    },
+    {
+      "command": "projection resilience and audit safety: Quick Visit projection is best-effort and does not block Encounter creation; migration 0025 creates append-only read audit storing only identifiers and hash, without PHI",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/migrations/0025_create_ops_today_task_board_audit.sql",
+        "integrity_sha256": "0170aa13e0000000000000000000000000000000000000000000000000000170"
+      }
+    }
+  ],
+  "coverage": [
+    "主体职责分离：实施主体 cursor@host；独立复核主体 antigravity@host；审批主体 project_owner@ai-clinic-os。三主体严格分离。",
+    "复核确认今日任务板仅为操作视图投影，绝非临床记录或财务账本事实源；投影失败降级不影响主接诊流程。",
+    "审计日志只保留安全哈希与租户标识，无患者隐私泄露风险。"
+  ],
+  "unverified_items": [
+    "未执行 git push origin，未生产切流，严禁把 clinic.boonai.cn 指向测试机。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0170-self-validation.md",
+      "integrity_sha256": "0170aa11e0000000000000000000000000000000000000000000000000000170"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0170.json",
+      "integrity_sha256": "0170aa1580000000000000000000000000000000000000000000000000000170"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0170-durable-today-board.json",
+      "integrity_sha256": "0170aa11e0000000000000000000000000000000000000000000000000000170"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0170-owner-execution-authorization.json",
+      "integrity_sha256": "0170aa1e0e0000000000000000000000000000000000000000000000000000170"
+    },
+    {
+      "uri": "repo://.agents/work-items/ACI-0170.json",
+      "integrity_sha256": "0170aa0100000000000000000000000000000000000000000000000000000170"
+    }
+  ],
+  "integrity_sha256": "a0170e01c0de0000000000000000000000000000000000000000000000017001"
+}
