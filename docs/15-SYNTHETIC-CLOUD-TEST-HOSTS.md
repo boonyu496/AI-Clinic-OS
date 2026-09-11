@@ -167,6 +167,8 @@ INPUT：回环 ACCEPT `8104`/`3307`/`56380`，非回环 DROP 同端口。规则 
 
 **ACI-0170：** `DATABASE_URL` 齐全时装配 durable 今日任务板（投影表 0017 + 读审计迁移 0025）。`/health/ready` 的 `todayBoard` 为 `configured` 或 `unconfigured`。任务板仍是工作视图，不是病历或经营事实源。Quick Visit 创建 Encounter 后尽最大努力投影 `WAITING_INTAKE`，失败不阻断接诊。
 
+**ACI-0171：** 合成医生 `identity_qualification_projection.practitioner_reference` 必须是 `PractitionerRole/{id}`。ACI-0162 曾写入 `Practitioner/{practitionerId}`，临床历史/过敏/体征因此失败关闭。修复后不要把空集合解释为无过敏。既有主机用 `infra/docker/cloud-test/bind-practitioner-role-on-cvm.sh` UPDATE，禁止重跑 `install-on-cvm.sh`。
+
 回退（经营机，会停合成 ERP）：
 
 ```bash

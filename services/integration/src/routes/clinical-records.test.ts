@@ -369,6 +369,22 @@ describe("ACI-0114 clinical record routes", () => {
     await app.close();
   });
 
+  it("fails closed on clinical history when qualification is Practitioner not PractitionerRole", async () => {
+    const app = buildWith(principal("DOCTOR", "PHYSICIAN", "Practitioner/p-1"));
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-1/clinical-history",
+      headers: {
+        "x-tenant-id": "tenant-a",
+        "x-clinic-id": "clinic-a",
+      },
+    });
+    expect(response.statusCode).toBe(403);
+    expect(response.json().error.code).toBe("PERMISSION_DENIED");
+    expect(response.json().error.message).toContain("PractitionerRole");
+    await app.close();
+  });
+
   it("denies clinical history reads to a qualified nurse", async () => {
     const app = buildWith(principal("NURSE", "REGISTERED_NURSE"));
     const response = await app.inject({

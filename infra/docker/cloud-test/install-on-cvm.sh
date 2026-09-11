@@ -151,7 +151,8 @@ if [ ! -s "${PRACT_JSON}" ]; then
 fi
 
 INT_PG="$(compose ps -q integration-postgres)"
-PRACT_ID="$(python3 -c 'import json; print(json.load(open("/root/aci0162-practitioner.json"))["practitionerId"])')"
+# Clinical history/records require PractitionerRole/, not Practitioner/.
+PRACT_ROLE_ID="$(python3 -c 'import json,uuid; value=json.load(open("/root/aci0162-practitioner.json"))["practitionerRoleId"]; uuid.UUID(value); print(value)')"
 docker exec -i "${INT_PG}" psql -U clinic_int -d clinic_integration -v ON_ERROR_STOP=1 <<SQL
 INSERT INTO identity_user (id, issuer, subject, status, identity_version)
 VALUES ('01620000-0000-4000-8000-000000000001', 'https://clinic-preview.boonai.cn/dex', 'ChRzeW50aGV0aWMtZG9jdG9yLTAwMRIFbG9jYWw', 'ACTIVE', 1)
@@ -163,8 +164,11 @@ INSERT INTO identity_role_assignment (id, membership_id, tenant_id, clinic_id, r
 VALUES ('01620000-0000-4000-8000-000000000003', '01620000-0000-4000-8000-000000000002', 'tenant-local', 'clinic-local', 'DOCTOR', 'ACTIVE', 1)
 ON CONFLICT (membership_id, role) DO NOTHING;
 INSERT INTO identity_qualification_projection (id, membership_id, tenant_id, clinic_id, qualification_type, status, practitioner_reference, effective_from, qualification_version)
-VALUES ('01620000-0000-4000-8000-000000000004', '01620000-0000-4000-8000-000000000002', 'tenant-local', 'clinic-local', 'PHYSICIAN', 'ACTIVE', 'Practitioner/${PRACT_ID}', NOW(), 1)
-ON CONFLICT (membership_id, qualification_type) DO NOTHING;
+VALUES ('01620000-0000-4000-8000-000000000004', '01620000-0000-4000-8000-000000000002', 'tenant-local', 'clinic-local', 'PHYSICIAN', 'ACTIVE', 'PractitionerRole/${PRACT_ROLE_ID}', NOW(), 1)
+ON CONFLICT (membership_id, qualification_type) DO UPDATE
+SET practitioner_reference = EXCLUDED.practitioner_reference,
+    qualification_version = identity_qualification_projection.qualification_version + 1
+WHERE identity_qualification_projection.practitioner_reference IS DISTINCT FROM EXCLUDED.practitioner_reference;
 SQL
 
 python3 "${ROOT}/infra/docker/cloud-test/patch-preview-nginx.py"

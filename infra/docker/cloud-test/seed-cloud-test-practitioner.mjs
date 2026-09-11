@@ -1,7 +1,9 @@
 /**
- * Synthetic-only Medplum Practitioner seed for ACI-0162.
+ * Synthetic-only Medplum Practitioner seed for ACI-0162 / ACI-0171.
  * Reads client credentials from the Integration container environment.
  * Prints one JSON object with ids only. Does not print secrets or tokens.
+ * Identity qualification MUST bind practitionerRoleId as PractitionerRole/{id}.
+ * Binding Practitioner/{practitionerId} fails closed for clinical history.
  */
 const baseUrl = (process.env.MEDPLUM_BASE_URL || "http://medplum-server:8103/").replace(
   /\/?$/,

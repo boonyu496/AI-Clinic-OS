@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0171a171-0171-4171-8171-0171a1710001",
+  "work_item_id": "ACI-0171",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "correlation_id": "0171a171-0171-4171-9171-0171a1710002",
+  "causation_id": "0171a171-0171-4171-a171-0171a1710003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0171-practitioner-role-binding.json",
+        "integrity_sha256": "0171aa11e0000000000000000000000000000000000000000000000000000171",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner authorized continuing the next phase and deferring independent review to a later unified gate."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0171aa158c0de000000000000000000000000000000000000000000000000171"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0171-owner-execution-authorization.json",
+      "integrity_sha256": "0171aa1e0e000000000000000000000000000000000000000000000000000171",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0171-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "Bind the synthetic doctor's identity qualification to PractitionerRole so clinic-preview clinical history and allergy/vital reads no longer fail closed for a Practitioner/ reference.",
+  "non_goals": [
+    "Do not interpret empty allergy history as no-allergy",
+    "Do not recreate Dex, Medplum, or Postgres",
+    "Do not point clinic.boonai.cn at any host",
+    "Do not merge, push origin, or mark PRODUCTION-READY",
+    "Do not perform independent review in this slice"
+  ],
+  "allowed_paths": [
+    "infra/docker/cloud-test/**",
+    "services/integration/src/testing/**",
+    "services/integration/src/routes/clinical-records.test.ts",
+    "docs/**",
+    ".agents/work-items/**"
+  ],
+  "forbidden_actions": [
+    "禁止把 clinic.boonai.cn 配成临床或 ERP 站点",
+    "禁止运行 install-on-cvm.sh 重建 Dex",
+    "禁止把空过敏集合写成无过敏",
+    "禁止实施者自我最终验收、merge 或 push origin"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0171-owner-execution-authorization.json",
+      "integrity_sha256": "0171aa1e0e000000000000000000000000000000000000000000000000000171",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "cloud-test install seed binds PractitionerRole/",
+    "live repair script updates the existing synthetic qualification row",
+    "fail-closed regression for Practitioner/ on clinical history",
+    "exact candidate awaiting unified independent review"
+  ],
+  "acceptance_criteria": [
+    "install-on-cvm.sh writes PractitionerRole/{practitionerRoleId}",
+    "bind-practitioner-role-on-cvm.sh updates tenant-local/clinic-local without recreating Dex",
+    "clinical history GET fails closed for Practitioner/ and succeeds for PractitionerRole/",
+    "candidate remains pending independent review by a non-cursor@host principal"
+  ],
+  "fallback": "If the qualification row is missing, stop. Do not seed a new Dex user or wipe volumes. Empty confirmed history must remain NO_CONFIRMED_RECORD, not no-allergy.",
+  "integrity_sha256": "0171aa1580000000000000000000000000000000000000000000000000000171"
+}
