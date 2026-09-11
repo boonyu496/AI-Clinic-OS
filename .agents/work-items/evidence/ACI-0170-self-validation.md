@@ -3,6 +3,7 @@
 - 工单：装配 durable 今日任务板
 - 实施者：`cursor@host`
 - 隔离分支：`cursor/aci-0170-today-board-runtime`
+- 实施提交：`7c76f208d0165d1d6a47cc7a0199629b71bd80a1`
 - 基线：ACI-0169 HEAD `a7aef45ba149d861cfafa7dc8582739b2d175139`
 - 时间：2026-09-11 +08:00
 

@@ -72,7 +72,7 @@
 |   15 | `ACI-0167` durable 病历/处方草稿仓储组成   | `ACCEPTED`                   | 已通过 VR-016701 独立复核并经所有者最终验收本地合入。未 push origin                  |
 |   16 | `ACI-0168` durable 患者确认回执            | `ACCEPTED`                   | 已通过 VR-016801 独立复核并经所有者最终验收本地合入。未 push origin                  |
 |   16 | `ACI-0169` 临床测试机运行时追平            | `AWAITING_VALIDATION`        | 候选 HEAD `a7aef45`。独立复核按所有者指令延后到统一复核门。未 push origin            |
-|   17 | `ACI-0170` 装配 durable 今日任务板         | `AWAITING_VALIDATION`        | 所有者授权继续下一阶段。Postgres 投影 + 读审计 + Encounter 投影。独立复核延后。未 push origin |
+|   17 | `ACI-0170` 装配 durable 今日任务板         | `AWAITING_VALIDATION`        | 候选 `7c76f20`。独立复核按所有者指令与 ACI-0169 一并延后。未 push origin |
 |   18 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
 |   18 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
 |   19 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |

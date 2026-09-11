@@ -54,7 +54,7 @@
     ]
   },
   "claim_status": "IMPLEMENTED_CANDIDATE",
-  "summary": "DATABASE_URL 存在时 production_verified 装配 Postgres 今日任务板投影与读审计；Quick Visit 创建 Encounter 后尽最大努力投影 WAITING_INTAKE。合成临床测试机 todayBoard=configured。未 push origin。不是 PRODUCTION-READY。独立复核与 ACI-0169 一并延后。",
+  "summary": "DATABASE_URL 存在时 production_verified 装配 Postgres 今日任务板投影与读审计；Quick Visit 创建 Encounter 后尽最大努力投影 WAITING_INTAKE。合成临床测试机 todayBoard=configured。候选 SHA 7c76f208d0165d1d6a47cc7a0199629b71bd80a1。未 push origin。不是 PRODUCTION-READY。独立复核与 ACI-0169 一并延后。",
   "artifacts": [
     {
       "kind": "test",
