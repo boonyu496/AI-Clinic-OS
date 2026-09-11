@@ -54,7 +54,7 @@
     ]
   },
   "claim_status": "AWAITING_VALIDATION",
-  "summary": "ACI-0179 closes the direction 2/3/4 review blockers in a sanitized candidate: no E2E credential fallback, strict P0 browser assertions, active confirmed Condition contract and response validation, Condition audit/recovery, and standard coding into RX-01. Exact SHA pending final history construction; no independent review, merge, push, deploy or live E2E claim.",
+  "summary": "ACI-0179 closes the direction 2/3/4 review blockers in sanitized implementation commit afce44944d8594f95aa3f62c03a03efcf4ed89b2: no E2E credential fallback, strict P0 browser assertions, active confirmed Condition contract and response validation, Condition audit/recovery, and standard coding into RX-01. No independent review, merge, push, deploy or live E2E claim.",
   "artifacts": [
     {
       "kind": "test",

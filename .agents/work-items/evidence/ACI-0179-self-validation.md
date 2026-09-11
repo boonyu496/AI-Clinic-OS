@@ -2,7 +2,9 @@
 
 - 实施者：`codex@host`
 - 安全基线：`1f1fa1a3939d67b12306a2a249b0f8858b0be555`
-- 候选提交：待干净历史固化后填写
+- 实施提交：`afce44944d8594f95aa3f62c03a03efcf4ed89b2`
+- 实施 tree：`d7e088e6a40d8f74680056ac3e2519d3e95b9243`
+- 隔离分支：`codex/aci-0179-direction234-sanitized`
 - 时间：2026-09-11 +08:00
 
 ## 已证明
@@ -25,6 +27,7 @@
 - recovery、migration、P0 rehearsal、pilot monitor、go-live decision self-test PASS，均保持 `SYNTHETIC_TEST_ONLY` 证据边界。
 - 未提供 `CLOUD_DOCTOR_PASSWORD` 的 Playwright cloud project：未授权回调 1 passed；认证全链路与字体偏好 2 skipped。该结果只证明缺失凭据时失败关闭，不是认证 E2E。
 - `pnpm audit:dependencies` 调用 npm advisory API 两次 `ECONNRESET` 后仍等待重试，实施者终止本次挂起检查；依赖审计未完成，不能声明 PASS。
+- sanitized 实施 tree 与已完成上述验证的 staging tree 均为 `d7e088e6a40d8f74680056ac3e2519d3e95b9243`；`7ba0ad2` 不是 sanitized 实施提交祖先。
 
 ## 未证明或未授权
 

@@ -65,6 +65,6 @@
     "integrity_sha256": "e179e179e179e179e179e179e179e179e179e179e179e179e179e179e179e179"
   },
   "dependencies": ["ACI-0142", "ACI-0155", "ACI-0176", "ACI-0178"],
-  "notes": "Implementation candidate SHA will be fixed in the handoff after sanitized-history construction. Independent ValidationReport, owner final acceptance, merge, push, deploy and live E2E remain absent.",
+  "notes": "Sanitized implementation commit afce44944d8594f95aa3f62c03a03efcf4ed89b2 is based directly on accepted baseline 1f1fa1a and does not descend from rejected secret-bearing commit 7ba0ad2. Independent ValidationReport, owner final acceptance, merge, push, deploy and live E2E remain absent.",
   "integrity_sha256": "d179d179d179d179d179d179d179d179d179d179d179d179d179d179d179d179"
 }
