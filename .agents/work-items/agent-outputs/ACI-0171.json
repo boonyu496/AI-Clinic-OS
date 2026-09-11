@@ -1,0 +1,95 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0171a171-0171-4171-b171-0171a1710010",
+  "work_item_id": "ACI-0171",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0171a171-0171-4171-9171-0171a1710002",
+  "causation_id": "0171a171-0171-4171-8171-0171a1710001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0171-practitioner-role-binding.json",
+        "integrity_sha256": "0171aa11e0000000000000000000000000000000000000000000000000000171",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner authorized continuing the next phase and deferring independent review to a later unified gate."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0171aa158c0de000000000000000000000000000000000000000000000000171"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0171-self-validation.md",
+      "integrity_sha256": "0171aae71d000000000000000000000000000000000000000000000000000171",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer self-test for PractitionerRole identity binding, clinical-history fail-closed regression, and synthetic clinic-preview browser check. Not independent review."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0171-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "合成医生 identity_qualification_projection 绑定 PractitionerRole/。合成临床测试机资格前缀已从 Practitioner 改为 PractitionerRole。浏览器临床历史为空集合 NO_CONFIRMED_RECORD，不再因资格前缀 403。候选 SHA 2b200d1b79392b0d5577e5ec202ff0300f20a3e8。未 push origin。不是 PRODUCTION-READY。独立复核与 ACI-0169/0170 一并延后。",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0171-self-validation.md",
+      "integrity_sha256": "0171aae71d000000000000000000000000000000000000000000000000000171",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "CloudTestPractitionerRoleBinding@ACI-0171"
+  ],
+  "risk_and_fallback": "If the synthetic qualification row is missing, the bind script fails closed. Empty allergy/history remains NO_CONFIRMED_RECORD, not no-allergy. Do not target clinic.boonai.cn. Unified independent review still required for ACI-0169, ACI-0170 and ACI-0171.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "non-cursor@host reviewer verifies ACI-0169, ACI-0170 and ACI-0171 exact candidates together at the unified review gate",
+      "reviewer confirms no secrets committed and no production DNS change",
+      "project owner decides acceptance and any later merge/push separately"
+    ],
+    "blocked_by": [
+      "unified independent review not yet performed",
+      "no merge or push authorization"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0171-owner-execution-authorization.json",
+        "integrity_sha256": "0171aa1e0e000000000000000000000000000000000000000000000000000171",
+        "classification": "NO_PATIENT_DATA"
+      }
+    ]
+  },
+  "integrity_sha256": "0171aa0a00000000000000000000000000000000000000000000000000000171"
+}

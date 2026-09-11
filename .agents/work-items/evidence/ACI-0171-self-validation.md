@@ -3,6 +3,7 @@
 - 工单：合成医生资格绑定 PractitionerRole
 - 实施者：`cursor@host`
 - 隔离分支：`cursor/aci-0171-practitioner-role-binding`
+- 实施提交：`2b200d1b79392b0d5577e5ec202ff0300f20a3e8`
 - 基线：ACI-0170 HEAD `dcfa14afc38ddeac357b6dfbe48a65158f5fe433`
 - 时间：2026-09-11 +08:00
 

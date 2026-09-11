@@ -42,7 +42,7 @@
 30. `ACI-0168` durable 患者确认回执已通过 VR-016801 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。`DATABASE_URL` 存在时对 `production_verified` 装配 Postgres 五分钟确认回执（ADR-029），不接线内存门、不引入签名 JWT。未 push origin、未 deploy。
 31. `ACI-0169` 临床测试机运行时追平：候选 `AWAITING_VALIDATION`（HEAD `a7aef45`）。所有者改口继续下一阶段，独立复核延后到统一复核门。未授权 push origin。严禁把 `clinic.boonai.cn` 指向测试机。
 32. `ACI-0170` 装配 durable 今日任务板：所有者授权继续下一阶段。在 `DATABASE_URL` 存在时装配 Postgres 投影、读审计与 Encounter 后 `WAITING_INTAKE` 尽最大努力投影。独立复核与 ACI-0169 一并延后。未授权 push origin。
-33. `ACI-0171` 合成医生资格绑定 PractitionerRole：所有者授权继续下一阶段。修复 ACI-0162 把 `practitioner_reference` 写成 `Practitioner/` 导致临床历史失败关闭。独立复核与 ACI-0169/0170 一并延后。未授权 push origin。
+33. `ACI-0171` 合成医生资格绑定 PractitionerRole：候选 `AWAITING_VALIDATION`（实施 `2b200d1`）。修复 ACI-0162 把 `practitioner_reference` 写成 `Practitioner/` 导致临床历史失败关闭。独立复核与 ACI-0169/0170 一并延后。未授权 push origin。
 
 ## 推荐顺序
 
@@ -74,7 +74,7 @@
 |   16 | `ACI-0168` durable 患者确认回执            | `ACCEPTED`                   | 已通过 VR-016801 独立复核并经所有者最终验收本地合入。未 push origin                  |
 |   16 | `ACI-0169` 临床测试机运行时追平            | `AWAITING_VALIDATION`        | 候选 HEAD `a7aef45`。独立复核按所有者指令延后到统一复核门。未 push origin            |
 |   17 | `ACI-0170` 装配 durable 今日任务板         | `AWAITING_VALIDATION`        | 候选 `7c76f20`。独立复核按所有者指令与 ACI-0169 一并延后。未 push origin |
-|   18 | `ACI-0171` 合成医生 PractitionerRole 绑定  | `IN_PROGRESS`                | 修复 `Practitioner/` 资格前缀。独立复核与 ACI-0169/0170 一并延后。未 push origin |
+|   18 | `ACI-0171` 合成医生 PractitionerRole 绑定  | `AWAITING_VALIDATION`        | 候选 `2b200d1`。独立复核与 ACI-0169/0170 一并延后。未 push origin |
 |   19 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
 |   20 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
 |   21 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |

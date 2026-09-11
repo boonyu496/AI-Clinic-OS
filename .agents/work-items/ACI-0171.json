@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0171",
   "title": "ACI-0171 合成医生资格绑定 PractitionerRole",
   "construction_phase": "INTEGRATION",
-  "status": "IN_PROGRESS",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -53,6 +53,10 @@
   "implementation_approval_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0171-owner-execution-authorization.json",
     "integrity_sha256": "0171aa1e0e000000000000000000000000000000000000000000000000000171"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0171.json",
+    "integrity_sha256": "0171aa0a00000000000000000000000000000000000000000000000000000171"
   },
   "dependencies": ["ACI-0114", "ACI-0116", "ACI-0162", "ACI-0170"],
   "notes": "所有者授权继续下一阶段并延后统一复核。本切片修复 ACI-0162 种子前缀，不改变临床资格或数据归属规则。",
