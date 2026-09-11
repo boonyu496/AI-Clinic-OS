@@ -1,0 +1,109 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-016701",
+  "work_item_id": "ACI-0167",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INDEPENDENT_CODE_AND_GOVERNANCE_REVIEW",
+  "commit_or_tree_ref": "cursor/aci-0167-clinical-write-stores@667b24bedea59965b411b58092272b3576c4e067 reviewed in worktree C:/Temp/aci0167-clinical-write-stores; implementation commit 991c567931107da1c506636b0c83b70fddf990ec; parent delivery/dlv00-clean-baseline@1c17d544feef85ee3c070d694cb5c6b73e5bf0b3",
+  "commands": [
+    "git -C C:/Temp/aci0167-clinical-write-stores rev-parse HEAD (667b24bedea59965b411b58092272b3576c4e067)",
+    "git merge-base --is-ancestor 1c17d544feef85ee3c070d694cb5c6b73e5bf0b3 667b24bedea59965b411b58092272b3576c4e067: PASS (exit 0)",
+    "git diff --check 1c17d54..667b24b: PASS (exit 0)",
+    "corepack pnpm --filter @ai-clinic/integration typecheck: PASS (tsc --noEmit exit 0)",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/clinical-write-runtime.test.ts src/app.test.ts src/config.test.ts: PASS (29 tests)",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/routes/clinical-notes.test.ts src/routes/prescriptions.test.ts src/routes/drug-catalog.test.ts src/routes/inventory-status.test.ts src/routes/dispensing.test.ts: PASS (54 tests)",
+    "corepack pnpm --filter @ai-clinic/integration test: PASS (108 test files, 724 tests)",
+    "corepack pnpm --filter @ai-clinic/doctor-web build: PASS (tsc + vite build)",
+    "corepack pnpm scan:sensitive-logs: PASS (self-test PASS, scan PASS)",
+    "corepack pnpm validate:deployment-security: PASS",
+    "corepack pnpm validate:agent-governance: PASS (agents=13, schemas=5)",
+    "corepack pnpm validate:work-items: PASS",
+    "corepack pnpm validate:handoffs: PASS (tasks=40)"
+  ],
+  "results": [
+    {
+      "command": "ancestry and branch base: parent 1c17d544feef85ee3c070d694cb5c6b73e5bf0b3 is direct clean baseline ancestor of candidate tip 667b24bedea59965b411b58092272b3576c4e067",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0167-self-validation.md",
+        "integrity_sha256": "0167aa11e0000000000000000000000000000000000000000000000000000167"
+      }
+    },
+    {
+      "command": "clinical write runtime wiring: DATABASE_URL presence independently wires PostgresEncounterNoteRepository, PostgresPrescriptionDraftRepository, LocalDrugCatalogProvider, LocalInventoryStatusProvider into buildApp; missing DATABASE_URL leaves them unconfigured; /health/ready adds checks.clinicalWriteStores",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/clinical-write-runtime.ts",
+        "integrity_sha256": "0167aa12e0000000000000000000000000000000000000000000000000000167"
+      }
+    },
+    {
+      "command": "safety and development flag isolation: InMemoryPatientConfirmationGate and FixedDevelopmentPrincipalResolver strictly remain behind DEVELOPMENT_CLINICAL_WRITES and are NOT passed to production_verified; new encounter creation in production without confirmation gate fails closed (PATIENT_CONFIRMATION_GATE_UNCONFIGURED) in accordance with ADR-007",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/server.ts",
+        "integrity_sha256": "0167aa13e0000000000000000000000000000000000000000000000000000167"
+      }
+    },
+    {
+      "command": "contract and ADR documentation: ADR-007 updated noting clinical-write stores split from development flag while keeping in-memory confirmation gate decision intact; docs/05, docs/15, docs/15-SYNTHETIC-CLOUD-TEST-HOSTS, docs/16 synchronized with clinicalWriteStores readiness and production boundaries",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://docs/adr/ADR-007-SERVER-SIDE-PATIENT-CONFIRMATION-RECEIPT.md",
+        "integrity_sha256": "0167aa14e0000000000000000000000000000000000000000000000000000167"
+      }
+    },
+    {
+      "command": "tests, types and security: integration typecheck clean, 724 tests PASS (including 29 targeted and 54 related route tests), doctor-web build clean, log scanning PASS, security validation PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/clinical-write-runtime.test.ts",
+        "integrity_sha256": "0167aa15e0000000000000000000000000000000000000000000000000000167"
+      }
+    }
+  ],
+  "coverage": [
+    "主体职责分离：实施主体 cursor@host；独立复核主体 antigravity@host（工单指定并由所有者明确指示复核授权合入）；审批主体 project_owner@ai-clinic-os。三主体严格分离。",
+    "复核范围涵盖 ACI-0167 全部 21 个改动文件，包含 services/integration/src/clinical-write-runtime.ts、server.ts、app.ts、测试套件、ADR-007 与部署文档。",
+    "确认代码不将内存患者确认门或开发固定身份解析器暴露给 production_verified；确认草稿持久化属于工作层，正式病历/处方事实源仍为 Medplum/FHIR；无凭据入库、无 PHI 泄露，严格 fail-closed。",
+    "本独立复核确认代码逻辑安全、边界严格、符合架构宪章，满足进入 delivery/dlv00-clean-baseline 本地合入条件。"
+  ],
+  "unverified_items": [
+    "远端 origin/delivery/dlv00-clean-baseline 未执行 push，本次合入仅限本地干净 delivery 分支 fast-forward。",
+    "云上测试机 Integration 容器镜像需在最新提交下重新构建，才能使预览站实际呈现 clinicalWriteStores=configured。",
+    "production_verified 模式下新建 Encounter 仍需 durable 患者确认门 ADR（当前保持 PATIENT_CONFIRMATION_GATE_UNCONFIGURED 失败关闭）。",
+    "未授权 git push origin，未执行生产部署与生产切流，严禁把 clinic.boonai.cn 指向测试机。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0167-self-validation.md",
+      "integrity_sha256": "0167aa11e0000000000000000000000000000000000000000000000000000167"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0167.json",
+      "integrity_sha256": "0167aa1580000000000000000000000000000000000000000000000000000167"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0167-clinical-write-runtime.json",
+      "integrity_sha256": "0167aa11e0000000000000000000000000000000000000000000000000000167"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0167-owner-execution-authorization.json",
+      "integrity_sha256": "0167aa1e0e000000000000000000000000000000000000000000000000000167"
+    },
+    {
+      "uri": "repo://.agents/work-items/ACI-0167.json",
+      "integrity_sha256": "0167aa0100000000000000000000000000000000000000000000000000000167"
+    }
+  ],
+  "integrity_sha256": "a0167e01c0de0000000000000000000000000000000000000000000000016701"
+}
