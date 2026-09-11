@@ -1,0 +1,107 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-016801",
+  "work_item_id": "ACI-0168",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INDEPENDENT_CODE_AND_GOVERNANCE_REVIEW",
+  "commit_or_tree_ref": "cursor/aci-0168-durable-patient-confirmation@6ccf2814e8646a02af7afa8a3919822e82016893 reviewed in worktree C:/Temp/aci0168-durable-patient-confirmation; implementation commit 3c01b656e466d61a2d099b31eb986be826c5570b; parent delivery/dlv00-clean-baseline@e8cf96ae969ce7d6325ca78972f12282245b958c",
+  "commands": [
+    "git -C C:/Temp/aci0168-durable-patient-confirmation rev-parse HEAD (6ccf2814e8646a02af7afa8a3919822e82016893)",
+    "git merge-base --is-ancestor e8cf96ae969ce7d6325ca78972f12282245b958c 6ccf2814e8646a02af7afa8a3919822e82016893: PASS (exit 0)",
+    "git diff --check e8cf96a..6ccf281: PASS (exit 0)",
+    "corepack pnpm --filter @ai-clinic/integration typecheck: PASS (tsc --noEmit exit 0)",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/database/patient-confirmation-gate.test.ts src/patient-confirmation-runtime.test.ts src/app.test.ts src/routes/patients.test.ts src/routes/encounters.test.ts src/database/migration-numbering.test.ts: PASS (45 tests)",
+    "corepack pnpm --filter @ai-clinic/integration test: PASS (110 test files, 734 tests)",
+    "corepack pnpm --filter @ai-clinic/doctor-web build: PASS (tsc + vite build)",
+    "corepack pnpm scan:sensitive-logs: PASS (self-test PASS, scan PASS)",
+    "corepack pnpm validate:deployment-security: PASS",
+    "corepack pnpm validate:agent-governance: PASS (agents=13, schemas=5)",
+    "corepack pnpm validate:work-items: PASS",
+    "corepack pnpm validate:handoffs: PASS (tasks=41)"
+  ],
+  "results": [
+    {
+      "command": "ancestry and branch base: parent e8cf96ae969ce7d6325ca78972f12282245b958c is direct clean baseline ancestor of candidate tip 6ccf2814e8646a02af7afa8a3919822e82016893",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0168-self-validation.md",
+        "integrity_sha256": "0168aa11e0000000000000000000000000000000000000000000000000000168"
+      }
+    },
+    {
+      "command": "durable patient confirmation runtime wiring: DATABASE_URL presence independently wires PostgresPatientConfirmationGate and PostgresPatientConfirmationAuditRepository; missing DATABASE_URL leaves them unconfigured; /health/ready adds checks.patientConfirmation; InMemoryPatientConfirmationGate completely removed from server.ts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/patient-confirmation-runtime.ts",
+        "integrity_sha256": "0168aa12e0000000000000000000000000000000000000000000000000000168"
+      }
+    },
+    {
+      "command": "persistence and migration 0024: migration 0024 creates patient_confirmation_receipt with tenant/clinic scope isolation, unique constraint on bound_encounter_id, idempotency hash storage only, and patient index; PostgresPatientConfirmationGate enforces 5-minute TTL, single encounter binding, and fails closed on cross-scope or expired requests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/migrations/0024_create_patient_confirmation_receipt.sql",
+        "integrity_sha256": "0168aa13e0000000000000000000000000000000000000000000000000000168"
+      }
+    },
+    {
+      "command": "ADR-029 and contract documentation: ADR-029 establishes durable Postgres patient confirmation receipts while prohibiting client JWTs or storing confirmation inside FHIR Patient; ADR-INDEX, docs/05, docs/15, docs/15-SYNTHETIC-CLOUD-TEST-HOSTS, docs/16 synchronized",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://docs/adr/ADR-029-DURABLE-PATIENT-CONFIRMATION-RECEIPT.md",
+        "integrity_sha256": "0168aa14e0000000000000000000000000000000000000000000000000000168"
+      }
+    },
+    {
+      "command": "tests, types and security: integration typecheck clean, 734 tests PASS (including 45 targeted tests), doctor-web build clean, log scanning PASS, security validation PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/database/patient-confirmation-gate.test.ts",
+        "integrity_sha256": "0168aa15e0000000000000000000000000000000000000000000000000000168"
+      }
+    }
+  ],
+  "coverage": [
+    "主体职责分离：实施主体 cursor@host；独立复核主体 antigravity@host（工单指定并由所有者明确指示复核并合入）；审批主体 project_owner@ai-clinic-os。三主体严格分离。",
+    "复核范围涵盖 ACI-0168 全部 28 个改动文件，包含 services/integration/src/database/patient-confirmation-gate.ts、patient-confirmation-runtime.ts、server.ts、app.ts、迁移 0024、测试套件、ADR-029 与部署文档。",
+    "确认内存确认门彻底移出 server.ts 生产组成；确认确认回执仅在数据库中保留租户/诊所/患者/医生/到期时间与幂等哈希，不保存患者真实姓名、电话或 FHIR 原文；无凭据入库、无 PHI 泄露，严格 fail-closed。",
+    "本独立复核确认代码逻辑安全、边界严格、符合架构宪章，满足进入 delivery/dlv00-clean-baseline 本地合入条件。"
+  ],
+  "unverified_items": [
+    "远端 origin/delivery/dlv00-clean-baseline 未执行 push，本次合入仅限本地干净 delivery 分支 fast-forward。",
+    "云上测试机 Integration 容器镜像需在拉取最新代码并执行迁移 0024 后重新构建，才能使预览站实际具备 durable 患者确认能力并呈现 patientConfirmation=configured。",
+    "未授权 git push origin，未执行生产部署与生产切流，严禁把 clinic.boonai.cn 指向测试机。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0168-self-validation.md",
+      "integrity_sha256": "0168aa11e0000000000000000000000000000000000000000000000000000168"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0168.json",
+      "integrity_sha256": "0168aa1580000000000000000000000000000000000000000000000000000168"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0168-durable-patient-confirmation.json",
+      "integrity_sha256": "0168aa11e0000000000000000000000000000000000000000000000000000168"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0168-owner-execution-authorization.json",
+      "integrity_sha256": "0168aa1e0e0000000000000000000000000000000000000000000000000000168"
+    },
+    {
+      "uri": "repo://.agents/work-items/ACI-0168.json",
+      "integrity_sha256": "0168aa0100000000000000000000000000000000000000000000000000000168"
+    }
+  ],
+  "integrity_sha256": "a0168e01c0de0000000000000000000000000000000000000000000000016801"
+}

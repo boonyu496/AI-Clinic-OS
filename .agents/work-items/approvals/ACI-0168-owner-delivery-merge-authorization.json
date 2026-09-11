@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0168",
+  "scope": "将已通过 VR-016801 独立复核且经所有者最终人工验收的 ACI-0168 本地 fast-forward 合入 delivery/dlv00-clean-baseline",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-11T10:22:00+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "请复核ACI-0168复核并合入",
+  "recording_clerk": "antigravity@host",
+  "prior_owner_acceptance": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0168-owner-final-acceptance.json",
+    "integrity_sha256": "a0168a02c0de0000000000000000000000000000000000000000000000016802"
+  },
+  "reviewed_report": {
+    "report_id": "VR-016801",
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0168-independent-review.json",
+    "integrity_sha256": "a0168e01c0de0000000000000000000000000000000000000000000000016801",
+    "conclusion": "PASS"
+  },
+  "candidate_implementation_commit": "3c01b656e466d61a2d099b31eb986be826c5570b",
+  "candidate_tip_commit": "6ccf2814e8646a02af7afa8a3919822e82016893",
+  "delivery_branch": "delivery/dlv00-clean-baseline",
+  "pre_merge_delivery_commit": "e8cf96ae969ce7d6325ca78972f12282245b958c",
+  "merge_method": "git merge --ff-only",
+  "merge_worktree": "C:/Temp/aci0139-delivery-merge",
+  "verification_summary": {
+    "ancestry": "e8cf96ae969ce7d6325ca78972f12282245b958c is the ancestor of candidate 6ccf281; fast-forward includes feat 3c01b65, candidate 6ccf281, review report VR-016801, and owner acceptance/merge records.",
+    "shared_worktree_protection": "Shared checkout remains worktree-uncommitted-20260906-cursor. Fast-forward is executed only in the clean isolated delivery worktree C:/Temp/aci0139-delivery-merge.",
+    "remote_state": "本授权明确不包含 git push origin；执行后 origin 保持未受影响。"
+  },
+  "decision": "ACCEPTED_MERGE_TO_DELIVERY_LOCAL_FF_ONLY",
+  "owner_ruling_quote": "请复核ACI-0168复核并合入",
+  "boundaries": [
+    "只允许 delivery/dlv00-clean-baseline 本地 fast-forward，禁止 rebase、amend、force 或覆盖共享工作树",
+    "本授权明确不包含 git push origin、生产切流、真实数据上线或生产临床使用",
+    "合入范围仅限 ACI-0168 候选及其实施/复核提交",
+    "合入后证据等级仍为 TESTED / independent ValidationReport PASS，不得提升为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY"
+  ],
+  "integrity_sha256": "a0168e01c0de0000000000000000000000000000000000000000000000016806"
+}

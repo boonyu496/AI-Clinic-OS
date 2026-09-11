@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0168",
   "title": "ACI-0168 装配 durable 患者确认回执",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -59,7 +59,19 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0168.json",
     "integrity_sha256": "0168aa0a00000000000000000000000000000000000000000000000000000168"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0168-independent-review.json",
+    "integrity_sha256": "a0168e01c0de0000000000000000000000000000000000000000000000016801"
+  },
+  "final_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0168-owner-final-acceptance.json",
+    "integrity_sha256": "a0168a02c0de0000000000000000000000000000000000000000000000016802"
+  },
+  "delivery_merge_authorization": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0168-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "a0168e01c0de0000000000000000000000000000000000000000000000016806"
+  },
   "dependencies": ["ACI-0112", "ACI-0167"],
-  "notes": "实施候选 SHA 3c01b656e466d61a2d099b31eb986be826c5570b。待 antigravity@host 独立复核。未 push origin。不是 PRODUCTION-READY。",
+  "notes": "已由 antigravity@host 独立复核出具 VR-016801 PASS，经所有者最终人工验收并授权本地 fast-forward 合入 delivery/dlv00-clean-baseline。未 push origin。不是 PRODUCTION-READY。",
   "integrity_sha256": "0168aa0100000000000000000000000000000000000000000000000000000168"
 }

@@ -39,7 +39,7 @@
 27. `ACI-0165` HTTP BillingProvider + durable 过账仓储 + 诊所→ERP 映射已通过 VR-016501 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。未 push origin、未 deploy。
 28. `ACI-0166` ERP 批次 REST Reader 与 durable 发药核验仓储已通过 VR-016601 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。未 push origin、未 deploy。
 29. `ACI-0167` durable 病历草稿与处方草稿仓储组成拆分已通过 VR-016701 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。`DATABASE_URL` 存在时对 `production_verified` 装配 Postgres 病历/处方草稿，不接线内存患者确认门。未 push origin、未 deploy。
-30. `ACI-0168` durable 患者确认回执：实施候选 `3c01b656e466d61a2d099b31eb986be826c5570b` 待 `antigravity@host` 独立复核。`DATABASE_URL` 存在时对 `production_verified` 装配 Postgres 五分钟确认回执（ADR-029），不接线内存门、不引入签名 JWT。未 push origin、未 deploy。
+30. `ACI-0168` durable 患者确认回执已通过 VR-016801 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。`DATABASE_URL` 存在时对 `production_verified` 装配 Postgres 五分钟确认回执（ADR-029），不接线内存门、不引入签名 JWT。未 push origin、未 deploy。
 
 ## 推荐顺序
 
@@ -68,7 +68,7 @@
 |   13 | `ACI-0165` HTTP 收费/过账仓储/诊所映射     | `ACCEPTED`                   | 已通过 VR-016501 独立复核并经所有者最终验收本地合入。未 push origin                  |
 |   14 | `ACI-0166` ERP 批次 Reader / 发药核验仓储  | `ACCEPTED`                   | 已通过 VR-016601 独立复核并经所有者最终验收本地合入。未 push origin                  |
 |   15 | `ACI-0167` durable 病历/处方草稿仓储组成   | `ACCEPTED`                   | 已通过 VR-016701 独立复核并经所有者最终验收本地合入。未 push origin                  |
-|   16 | `ACI-0168` durable 患者确认回执            | `AWAITING_VALIDATION`        | 实施候选待独立复核；独立复核前不得验收。未 push origin                               |
+|   16 | `ACI-0168` durable 患者确认回执            | `ACCEPTED`                   | 已通过 VR-016801 独立复核并经所有者最终验收本地合入。未 push origin                  |
 |   17 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
 |   18 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
 |   19 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |
