@@ -17,7 +17,7 @@
       "proof_ref": {
         "kind": "decision",
         "uri": "repo://.agents/work-items/human-gates/ACI-0179-review-remediation.json",
-        "integrity_sha256": "a179a179a179a179a179a179a179a179a179a179a179a179a179a179a179a179",
+        "integrity_sha256": "1c000290d4e2d86afe6e4f29d109aab255ced4862e7125094032bf2c3bd98c6b",
         "classification": "NO_PATIENT_DATA",
         "note": "Project owner explicitly directed remediation before handing the candidate to another AI for review."
       },
@@ -31,7 +31,7 @@
     {
       "kind": "approval_receipt",
       "uri": "repo://.agents/work-items/approvals/ACI-0179-owner-execution-authorization.json",
-      "integrity_sha256": "c179c179c179c179c179c179c179c179c179c179c179c179c179c179c179c179",
+      "integrity_sha256": "75659ab05e104bf02fc666acf8dba2977fc7c91b845dad15e8b6a254f3c93549",
       "classification": "NO_PATIENT_DATA"
     }
   ],
@@ -82,7 +82,7 @@
     {
       "kind": "approval_receipt",
       "uri": "repo://.agents/work-items/approvals/ACI-0179-owner-execution-authorization.json",
-      "integrity_sha256": "c179c179c179c179c179c179c179c179c179c179c179c179c179c179c179c179",
+      "integrity_sha256": "75659ab05e104bf02fc666acf8dba2977fc7c91b845dad15e8b6a254f3c93549",
       "classification": "NO_PATIENT_DATA"
     }
   ],

@@ -17,7 +17,7 @@
       "proof_ref": {
         "kind": "decision",
         "uri": "repo://.agents/work-items/human-gates/ACI-0179-review-remediation.json",
-        "integrity_sha256": "a179a179a179a179a179a179a179a179a179a179a179a179a179a179a179a179",
+        "integrity_sha256": "1c000290d4e2d86afe6e4f29d109aab255ced4862e7125094032bf2c3bd98c6b",
         "classification": "NO_PATIENT_DATA",
         "note": "Project owner authorized remediation and explicitly reserved review for another AI."
       },
@@ -31,7 +31,7 @@
     {
       "kind": "test",
       "uri": "repo://.agents/work-items/evidence/ACI-0179-self-validation.md",
-      "integrity_sha256": "f179f179f179f179f179f179f179f179f179f179f179f179f179f179f179f179",
+      "integrity_sha256": "97db27df93265c847e4c1fec218d5c1c81dec19f4f6dadff8305a65149b7deb7",
       "classification": "NO_PATIENT_DATA",
       "note": "Implementation self-validation only; not an independent ValidationReport or live external-system evidence."
     }
@@ -59,7 +59,7 @@
     {
       "kind": "test",
       "uri": "repo://.agents/work-items/evidence/ACI-0179-self-validation.md",
-      "integrity_sha256": "f179f179f179f179f179f179f179f179f179f179f179f179f179f179f179f179",
+      "integrity_sha256": "97db27df93265c847e4c1fec218d5c1c81dec19f4f6dadff8305a65149b7deb7",
       "classification": "NO_PATIENT_DATA"
     }
   ],

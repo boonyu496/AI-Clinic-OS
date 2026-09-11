@@ -50,31 +50,31 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
     "uri": "repo://.agents/work-items/human-gates/ACI-0179-review-remediation.json",
-    "integrity_sha256": "a179a179a179a179a179a179a179a179a179a179a179a179a179a179a179a179"
+    "integrity_sha256": "1c000290d4e2d86afe6e4f29d109aab255ced4862e7125094032bf2c3bd98c6b"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0179.json",
-    "integrity_sha256": "b179b179b179b179b179b179b179b179b179b179b179b179b179b179b179b179"
+    "integrity_sha256": "40a94bf33439aef298b7b42528f1ea5bccbc3f10a1990f31c379141ca629d083"
   },
   "implementation_approval_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0179-owner-execution-authorization.json",
-    "integrity_sha256": "c179c179c179c179c179c179c179c179c179c179c179c179c179c179c179c179"
+    "integrity_sha256": "75659ab05e104bf02fc666acf8dba2977fc7c91b845dad15e8b6a254f3c93549"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0179.json",
-    "integrity_sha256": "e179e179e179e179e179e179e179e179e179e179e179e179e179e179e179e179"
+    "integrity_sha256": "a98a5174f735f3fd142a497c2ca64e1dc1d9dc25a883bec4d84a25585acef61e"
   },
   "validation_report_ref": {
     "uri": "repo://.agents/work-items/validation-reports/ACI-0179-independent-review.json",
-    "integrity_sha256": "a0179e01c0de0000000000000000000000000000000000000000000000017901"
+    "integrity_sha256": "20e01efa0782e1fa3a46810581936dfb43e065144a052c7d8bd624a546bfc34f"
   },
   "final_approval_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0179-owner-final-acceptance.json",
-    "integrity_sha256": "a0179a02c0de0000000000000000000000000000000000000000000000017902"
+    "integrity_sha256": "606d1f2feb56fc3c8007e7fe4808faa76e2eeb92a970cd60f260ed6b1b295dda"
   },
   "delivery_merge_authorization": {
     "uri": "repo://.agents/work-items/approvals/ACI-0179-owner-delivery-merge-authorization.json",
-    "integrity_sha256": "a0179e01c0de0000000000000000000000000000000000000000000000017906"
+    "integrity_sha256": "6bd7ae7567435220dd1f3f8f1d0030230069dd6af42f30e2aeec70dcb6243b3a"
   },
   "dependencies": ["ACI-0142", "ACI-0155", "ACI-0176", "ACI-0178"],
   "notes": "Implementation commit afce44944d8594f95aa3f62c03a03efcf4ed89b2 validated via VR-017901 PASS (antigravity@host) and accepted by project owner for delivery merge. No push origin, deploy, live platform evidence, or production claim.",
