@@ -1,9 +1,9 @@
-| ACI-0175 | IN_PROGRESS | codex@host 在隔离分支接线收费/发药任务行；复用既有经营与发药事实，不自动执行正式动作。正在完成回归与 exact candidate。 |
-| ACI-0174 | AWAITING_VALIDATION | cursor@host 实施者自证 TESTED；候选 `2a36555e892a16252299cbe27468284d9e06bc19`（`cursor/aci-0174-prescription-sign`）。独立复核与 ACI-0169 至 ACI-0173 一并延后。未 push origin。 |
-| ACI-0173 | AWAITING_VALIDATION | cursor@host 实施者自证 TESTED；候选 `0ec62be33f60c308475ebd6bec08ef77bece1302`（`cursor/aci-0173-note-confirm`）。独立复核与 ACI-0169 至 ACI-0172 一并延后。未 push origin。 |
-| ACI-0172 | AWAITING_VALIDATION | cursor@host 实施者自证 TESTED；候选 `1072a694da931fcc82d11f012c2f7fddf09bc73c`（`cursor/aci-0172-identity-confirmation-display`）。独立复核与 ACI-0169/0170/0171 一并延后。未 push origin。 |
-| ACI-0171 | AWAITING_VALIDATION | cursor@host 实施者自证 TESTED；候选 `2b200d1b79392b0d5577e5ec202ff0300f20a3e8`（`cursor/aci-0171-practitioner-role-binding`）。合成机资格前缀 `PractitionerRole`。独立复核与 ACI-0169/0170 一并延后。未 push origin。 |
-| ACI-0170 | AWAITING_VALIDATION | cursor@host 实施者自证 TESTED；候选 `7c76f208d0165d1d6a47cc7a0199629b71bd80a1`（`cursor/aci-0170-today-board-runtime`）。合成机 `todayBoard=configured`。独立复核按所有者指令与 ACI-0169 一并延后。未 push origin。 |
+| ACI-0175 | AWAITING_VALIDATION | codex@host 实施者自证 TESTED；实施 `eec362eeadc25b7760727a0f2f53aa1f9fcc47e2`。收费/发药任务行复用既有事实且不自动执行正式动作；待非 codex@host 独立复核。 |
+| ACI-0174 | ACCEPTED | VR-017401 PASS、所有者最终验收并本地合入 `delivery/dlv00-clean-baseline@21ef835`；未 push origin。 |
+| ACI-0173 | ACCEPTED | VR-017301 PASS、所有者最终验收并本地合入 `delivery/dlv00-clean-baseline@21ef835`；未 push origin。 |
+| ACI-0172 | ACCEPTED | VR-017201 PASS、所有者最终验收并本地合入 `delivery/dlv00-clean-baseline@21ef835`；未 push origin。 |
+| ACI-0171 | ACCEPTED | VR-017101 PASS、所有者最终验收并本地合入 `delivery/dlv00-clean-baseline@21ef835`；未 push origin。 |
+| ACI-0170 | ACCEPTED | VR-017001 PASS、所有者最终验收并本地合入 `delivery/dlv00-clean-baseline@21ef835`；未 push origin。 |
 | ACI-0169 | AWAITING_VALIDATION | cursor@host 实施者自证 TESTED；候选 `539dc5e43d135945a5d1d5e8a09a0354eaee462d`（`cursor/aci-0169-cloud-runtime-catchup`）待独立复核。临床测试机已重建 Integration、迁移 0022–0024。未 push origin。 |
 | ACI-0168 | ACCEPTED | VR-016801 PASS 后经项目所有者最终人工验收并授权本地 ff-only 合入；durable 患者确认回执；未 push origin、未 deploy。 |
 | ACI-0167 | ACCEPTED | VR-016701 PASS 后经项目所有者最终人工验收并授权本地 ff-only 合入；durable 病历/处方草稿仓储；未 push origin、未 deploy。 |

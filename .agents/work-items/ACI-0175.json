@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0175",
   "title": "ACI-0175 医生工作台收费与发药任务行接线",
   "construction_phase": "INTEGRATION",
-  "status": "IN_PROGRESS",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -56,7 +56,11 @@
     "uri": "repo://.agents/work-items/approvals/ACI-0175-owner-execution-authorization.json",
     "integrity_sha256": "6674b8b26b41621db26c6805bcd3dc08efd3c320efd078da85ab164a26b15c73"
   },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0175.json",
+    "integrity_sha256": "8fe7e778f88a07c6cb735cf12aa77563d10cb51916132ac23a33aec6107fd74e"
+  },
   "dependencies": ["ACI-0174", "ACI-0126", "ACI-0127", "ACI-0129"],
-  "notes": "所有者建议继续诊断确认或收费发药任务行；本切片选择复用已验收经营/发药状态，诊断确认继续失败关闭。只形成隔离候选。",
+  "notes": "所有者建议继续诊断确认或收费发药任务行；本切片选择复用已验收经营/发药状态，诊断确认继续失败关闭。实施提交 eec362eeadc25b7760727a0f2f53aa1f9fcc47e2，待独立复核。",
   "integrity_sha256": "09126655d6c996d34c310247e6f8a72f934683bdbb5d72ef39e2a423aff4af60"
 }
