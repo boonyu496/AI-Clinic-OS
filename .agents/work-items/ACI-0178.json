@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0178",
   "title": "ACI-0178 医生工作台接诊完成（Encounter Complete）",
   "construction_phase": "INTEGRATION",
-  "status": "IMPLEMENTED_CANDIDATE",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -59,12 +59,12 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0178.json",
-    "integrity_sha256": "e178e178e178e178e178e178e178e178e178e178e178e178e178e178e178e178"
+    "integrity_sha256": "2086572412483e650197c12de581ec91a1494aa1d06103957bd252552dc56afd"
   },
   "validation_report_ref": null,
   "final_approval_record": null,
   "delivery_merge_authorization": null,
   "dependencies": ["ACI-0172", "ACI-0173", "ACI-0174", "ACI-0175", "ACI-0176"],
-  "notes": "Owner-authorized development/test candidate. Targeted tests pass; full validation and independent review remain pending.",
+  "notes": "Implementation 1f077064789a644f788284069c48219cde546148 is locally TESTED and awaiting non-codex@vm exact-SHA validation. No merge, push, deploy, live platform evidence, or production claim.",
   "integrity_sha256": "d178d178d178d178d178d178d178d178d178d178d178d178d178d178d178d178"
 }

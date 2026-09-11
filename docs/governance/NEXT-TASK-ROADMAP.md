@@ -83,7 +83,7 @@
 |   22 | `ACI-0175` 工作台收费/发药任务行           | `ACCEPTED`                   | VR-017501 PASS、所有者最终人工验收并授权本地合入；未 push origin                     |
 |   23 | `ACI-0176` 工作台本接诊诊断确认状态        | `ACCEPTED`                   | VR-017601 PASS、所有者最终人工验收并授权本地合入；未 push origin                     |
 |   24 | `ACI-0177` 统一候选全仓格式门禁            | `ACCEPTED`                   | VR-017701 PASS、所有者最终人工验收并授权本地合入；未 push origin                     |
-|   25 | `ACI-0178` 工作台接诊完成                  | `IMPLEMENTED_CANDIDATE`      | 实施者自验后须非 `codex@vm` exact-SHA 独立复核；未授权 merge/push/deploy             |
+|   25 | `ACI-0178` 工作台接诊完成                  | `AWAITING_VALIDATION`        | 实施 `1f077064789a644f788284069c48219cde546148`；须非 `codex@vm` exact-SHA 独立复核  |
 |   26 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
 |   27 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
 |   28 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |

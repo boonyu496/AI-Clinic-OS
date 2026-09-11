@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0178a178-0178-4178-b178-0178a1780010",
+  "work_item_id": "ACI-0178",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0178a178-0178-4178-9178-0178a1780002",
+  "causation_id": "0178a178-0178-4178-8178-0178a1780001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0178-encounter-complete.json",
+        "integrity_sha256": "a178a178a178a178a178a178a178a178a178a178a178a178a178a178a178a178",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner explicitly authorized development and testing of the final Doctor Workspace Encounter Complete task row."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "1780178017801780178017801780178017801780178017801780178017801780"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0178-self-validation.md",
+      "integrity_sha256": "ac70b913f0e2bff926487319931fac2c4159e27364d67482ab9cf6c1c5cc1841",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementation self-validation only; not independent acceptance or live platform evidence."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "EXPLICIT_HUMAN_APPROVAL",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      "independent exact-SHA validation",
+      "project owner final acceptance"
+    ]
+  },
+  "claim_status": "AWAITING_VALIDATION",
+  "summary": "ACI-0178 implements doctor-only explicit Encounter completion with server-side fail-closed prerequisites, FHIR If-Match update, durable write intent, idempotent recovery, and Doctor Web confirmation. Implementation SHA 1f077064789a644f788284069c48219cde546148. Local tests and static gates pass; no independent review, merge, push, deploy, or production claim.",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0178-self-validation.md",
+      "integrity_sha256": "ac70b913f0e2bff926487319931fac2c4159e27364d67482ab9cf6c1c5cc1841",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "EncounterCompletionReadiness@ACI-0178",
+    "EncounterCompleteAPI@ACI-0178",
+    "EncounterCompleteWriteIntent@ACI-0178"
+  ],
+  "risk_and_fallback": "High-risk formal Encounter lifecycle write. Any unknown prerequisite, audit failure, version conflict, or unresolved provider outcome stops or remains reconciliation-only. Reviewer may discard the candidate and retain d2ae910 without migration or data rollback.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-codex@vm reviewer inspects the exact candidate diff and issues a ValidationReport",
+      "reviewer confirms tenant, clinic, patient, Encounter, role, qualification, PractitionerRole, audit, idempotency, and version boundaries",
+      "full Integration and Doctor Web regression plus governance gates remain green",
+      "project owner decides final acceptance and any later merge separately"
+    ],
+    "blocked_by": [
+      "independent exact-SHA validation not yet performed",
+      "no owner final acceptance or merge authorization",
+      "no live Medplum/OIDC/PostgreSQL/browser E2E evidence"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0178-owner-execution-authorization.json",
+        "integrity_sha256": "c178c178c178c178c178c178c178c178c178c178c178c178c178c178c178c178",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Development and testing only; no independent acceptance, merge, push, deploy, or live clinical action."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/codex-vm",
+      "integrity_sha256": "1781a1781a1781a1781a1781a1781a1781a1781a1781a1781a1781a1781a178",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "1782a1782a1782a1782a1782a1782a1782a1782a1782a1782a1782a1782a178",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "1783a1783a1783a1783a1783a1783a1783a1783a1783a1783a1783a1783a178",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "e178e178e178e178e178e178e178e178e178e178e178e178e178e178e178e178"
+}
