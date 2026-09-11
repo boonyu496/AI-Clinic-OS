@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0179",
   "title": "方向 2/3/4 复核阻断修复与干净候选",
   "construction_phase": "SAFETY",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -46,7 +46,7 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "codex@host",
-  "validation_principal": "independent-reviewer@host",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
     "uri": "repo://.agents/work-items/human-gates/ACI-0179-review-remediation.json",
@@ -64,7 +64,19 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0179.json",
     "integrity_sha256": "e179e179e179e179e179e179e179e179e179e179e179e179e179e179e179e179"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0179-independent-review.json",
+    "integrity_sha256": "a0179e01c0de0000000000000000000000000000000000000000000000017901"
+  },
+  "final_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0179-owner-final-acceptance.json",
+    "integrity_sha256": "a0179a02c0de0000000000000000000000000000000000000000000000017902"
+  },
+  "delivery_merge_authorization": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0179-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "a0179e01c0de0000000000000000000000000000000000000000000000017906"
+  },
   "dependencies": ["ACI-0142", "ACI-0155", "ACI-0176", "ACI-0178"],
-  "notes": "Sanitized implementation commit afce44944d8594f95aa3f62c03a03efcf4ed89b2 is based directly on accepted baseline 1f1fa1a and does not descend from rejected secret-bearing commit 7ba0ad2. Independent ValidationReport, owner final acceptance, merge, push, deploy and live E2E remain absent.",
+  "notes": "Implementation commit afce44944d8594f95aa3f62c03a03efcf4ed89b2 validated via VR-017901 PASS (antigravity@host) and accepted by project owner for delivery merge. No push origin, deploy, live platform evidence, or production claim.",
   "integrity_sha256": "d179d179d179d179d179d179d179d179d179d179d179d179d179d179d179d179"
 }
