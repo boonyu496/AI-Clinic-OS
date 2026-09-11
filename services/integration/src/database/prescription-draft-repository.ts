@@ -244,7 +244,10 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
            original_ai_snapshot_hash, idempotency_key_hash, last_correlation_id
          ) VALUES (
            $1, $2, $3, $4, $5, $6, 1, $7, $8::jsonb, $9, $10,
-           CASE WHEN $10 = 'AI_GENERATED' THEN $9 ELSE NULL END,
+           CASE
+             WHEN $10 = 'AI_GENERATED' THEN $9::character(64)
+             ELSE NULL::character(64)
+           END,
            $11, $12
          )
          RETURNING ${RETURNING_COLUMNS}`,
