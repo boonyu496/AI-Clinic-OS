@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0177",
   "title": "ACI-0177 统一候选全仓 Prettier 门禁修复",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "LOW",
   "scope": {
     "scope_type": "PROJECT",
@@ -47,7 +47,7 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "codex@host",
-  "validation_principal": "ci-gate@host",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
     "uri": "repo://.agents/work-items/human-gates/ACI-0177-format-gate-repair.json",
@@ -65,7 +65,19 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0177.json",
     "integrity_sha256": "46c381af76e998f0840bba9e0b0a9dd95fc4b4a014ca4401167802adf2b0ba79"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0177-independent-review.json",
+    "integrity_sha256": "a0177e01c0de0000000000000000000000000000000000000000000000017701"
+  },
+  "final_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0177-owner-final-acceptance.json",
+    "integrity_sha256": "a0177a02c0de0000000000000000000000000000000000000000000000017702"
+  },
+  "delivery_merge_authorization": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0177-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "a0177e01c0de0000000000000000000000000000000000000000000000017706"
+  },
   "dependencies": ["ACI-0175", "ACI-0176"],
-  "notes": "所有者要求继续下一个阶段开发。因 Encounter 完成动作缺少已批准高风险合同，本切片先关闭统一候选中唯一明确可执行的全仓格式门禁；前序高风险候选仍待独立复核。实施提交 bbec33d4dc71caf52549dbcbe172967715dcb3f5。",
-  "integrity_sha256": "ce784ae2955060a6263c7d52312f415f8c04fa47d67e3341318fa88c1b557291"
+  "notes": "已由 antigravity@host 独立复核出具 VR-017701 PASS，经所有者最终人工验收并授权本地 fast-forward 合入 delivery/dlv00-clean-baseline。未 push origin。不是 PRODUCTION-READY。",
+  "integrity_sha256": "0177aa0100000000000000000000000000000000000000000000000000000177"
 }

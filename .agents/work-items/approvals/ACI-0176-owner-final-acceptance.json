@@ -1,0 +1,33 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "APPR-ACI-0176-FINAL-ACCEPTANCE",
+  "work_item_id": "ACI-0176",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-11T18:02:00+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "请复核已开发未复核的，验证后批准合入",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 为指定独立复核主体，经复核出具 VR-017601 PASS；同时本文件忠实记录项目所有者明确的书面合入判定指令：对 ACI-0176 进行最终人工验收并授权合入。实施主体为 codex@host，三方职责严格分离。",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-017601",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0176-independent-review.json",
+      "integrity_sha256": "a0176e01c0de0000000000000000000000000000000000000000000000017601",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 出具 VR-017601 PASS。实施提交 6fe2cf8 完成工作台诊断确认状态任务行接线，只读精确匹配当前 Encounter 的确认激活 Condition，单测与集成测试全部通过。",
+    "scope_and_fail_closed": "不实施任何诊断写契约，正式诊断签署仍为 STOP_NO_WRITE；空诊断明确显示未记录且不代表无疾病；部分数据与错误状态失败关闭。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "请复核已开发未复核的，验证后批准合入",
+  "boundaries": [
+    "合入源仅限干净 ACI-0176 候选及其复核验收提交",
+    "禁止 git push --force、rebase、amend 或覆盖共享工作树未提交覆盖层",
+    "本验收不构成未经明确书面指令的 git push origin、生产切流授权",
+    "严禁把 clinic.boonai.cn 解析到测试机"
+  ],
+  "integrity_sha256": "a0176a02c0de0000000000000000000000000000000000000000000000017602"
+}

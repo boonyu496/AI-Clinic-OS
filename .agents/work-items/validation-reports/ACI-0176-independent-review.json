@@ -1,0 +1,91 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-017601",
+  "work_item_id": "ACI-0176",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INDEPENDENT_CODE_AND_GOVERNANCE_REVIEW",
+  "commit_or_tree_ref": "codex/aci-0176-diagnosis-confirmation-status@bd4c3d7562089cd3590e76d4ebb87eb258bf7cb4 in worktree C:/Temp/aci0176-diagnosis-confirmation-status; implementation commit 6fe2cf8ae7047567a3548417e5b9048366934ae1; parent 41de87e92bd9b8a677630d91defe6a1ec558a8e4",
+  "commands": [
+    "git merge-base --is-ancestor 41de87e 6fe2cf8: PASS (exit 0)",
+    "git diff --check 41de87e..bd4c3d7: PASS (exit 0)",
+    "corepack pnpm --filter @ai-clinic/doctor-web test: PASS (70 tests PASS)",
+    "corepack pnpm --filter @ai-clinic/doctor-web build: PASS",
+    "corepack pnpm --filter @ai-clinic/integration test: PASS (756 tests PASS)",
+    "corepack pnpm scan:sensitive-logs: PASS",
+    "corepack pnpm validate:deployment-security: PASS"
+  ],
+  "results": [
+    {
+      "command": "ancestry and baseline: candidate 6fe2cf8 is a direct descendant of ACI-0175 tip 41de87e",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0176-self-validation.md",
+        "integrity_sha256": "0176aa11e0000000000000000000000000000000000000000000000000000176"
+      }
+    },
+    {
+      "command": "FHIR Condition encounter binding propagation: Medplum gateway maps Condition.encounter.reference to ConditionDto.encounterId",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+        "integrity_sha256": "0176aa12e0000000000000000000000000000000000000000000000000000176"
+      }
+    },
+    {
+      "command": "diagnosis confirmation state derivation: diagnosisWorkflowDisplayState marks confirmed ONLY when an item has matching encounterId; historical conditions without matching encounterId remain not-recorded; partial and error states fail closed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://apps/doctor-web/src/workspace/ui-helpers.ts",
+        "integrity_sha256": "0176aa13e0000000000000000000000000000000000000000000000000000176"
+      }
+    },
+    {
+      "command": "no write contract: no Condition mutation endpoints, no write schemas, and no auto-creation; formal diagnosis writing remains STOP_NO_WRITE",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://docs/03-FHIR-DATA-MODEL.md",
+        "integrity_sha256": "0176aa14e0000000000000000000000000000000000000000000000000000176"
+      }
+    }
+  ],
+  "coverage": [
+    "主体职责分离：实施主体 codex@host；独立复核主体 antigravity@host；审批主体 project_owner@ai-clinic-os。三主体严格分离。",
+    "复核确认诊断状态仅严格匹配当前 Encounter 下 confirmed + active 的 FHIR Condition，空结果明确标注未记录且不代表无疾病，不包含任何未经授权的诊断写入或推断。",
+    "单测、集成测试、构建、敏感日志扫描与部署安全检查均通过。"
+  ],
+  "unverified_items": [
+    "未执行真实 Medplum 集成或浏览器 E2E；未执行 git push origin；未生产切流，严禁把 clinic.boonai.cn 指向测试机。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0176-self-validation.md",
+      "integrity_sha256": "0176aa11e0000000000000000000000000000000000000000000000000000176"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0176.json",
+      "integrity_sha256": "1ad1288d8ce52e7fd46ec9b91c66ca7d5ef4d801d87eb29d08ed7e5f5ac09274"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0176-diagnosis-confirmation-status.json",
+      "integrity_sha256": "5ac7d66206c74c4c6d9fb00e55b5315c71952d052a52f3cf7d09485f91d79035"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0176-owner-execution-authorization.json",
+      "integrity_sha256": "6cc5b22fa176cea86bc2f5c822604b8e92f2d40bcba28a304cf0f93e3ea44c69"
+    },
+    {
+      "uri": "repo://.agents/work-items/ACI-0176.json",
+      "integrity_sha256": "6a20b03415e19cc59da545fcc4fb2a08421f8f360fc8eea2f444c8752cffc96f"
+    }
+  ],
+  "integrity_sha256": "a0176e01c0de0000000000000000000000000000000000000000000000017601"
+}

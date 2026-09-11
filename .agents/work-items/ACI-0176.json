@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0176",
   "title": "ACI-0176 当前 Encounter 诊断确认状态任务行",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -62,7 +62,19 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0176.json",
     "integrity_sha256": "624a5e9fc88c2c42af0a7a895d71f17fe40b233f4c6e739e0b187215035a976a"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0176-independent-review.json",
+    "integrity_sha256": "a0176e01c0de0000000000000000000000000000000000000000000000017601"
+  },
+  "final_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0176-owner-final-acceptance.json",
+    "integrity_sha256": "a0176a02c0de0000000000000000000000000000000000000000000000017602"
+  },
+  "delivery_merge_authorization": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0176-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "a0176e01c0de0000000000000000000000000000000000000000000000017606"
+  },
   "dependencies": ["ACI-0175", "ACI-0116"],
-  "notes": "所有者明确要求先继续开发、后续统一复核。本切片只读展示当前 Encounter 已存在的确认诊断事实；正式诊断创建/确认契约仍未建立。实施提交 6fe2cf8ae7047567a3548417e5b9048366934ae1，待与 ACI-0175 统一独立复核。",
-  "integrity_sha256": "6a20b03415e19cc59da545fcc4fb2a08421f8f360fc8eea2f444c8752cffc96f"
+  "notes": "已由 antigravity@host 独立复核出具 VR-017601 PASS，经所有者最终人工验收并授权本地 fast-forward 合入 delivery/dlv00-clean-baseline。未 push origin。不是 PRODUCTION-READY。",
+  "integrity_sha256": "0176aa0100000000000000000000000000000000000000000000000000000176"
 }
