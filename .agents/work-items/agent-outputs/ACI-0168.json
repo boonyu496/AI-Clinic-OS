@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0168a168-0168-4168-b168-0168a1680010",
+  "work_item_id": "ACI-0168",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0168a168-0168-4168-9168-0168a1680002",
+  "causation_id": "0168a168-0168-4168-8168-0168a1680001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0168-durable-patient-confirmation.json",
+        "integrity_sha256": "0168aa11e0000000000000000000000000000000000000000000000000000168",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner authorized durable patient confirmation after ACI-0167 review."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0168aa158c0de000000000000000000000000000000000000000000000000168"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0168-self-validation.md",
+      "integrity_sha256": "0168aae71d000000000000000000000000000000000000000000000000000168",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer self-test for durable patient confirmation. Not independent review."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "PENDING_RECONCILIATION",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0168-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "已写入 ADR-029 并装配 Postgres 患者确认回执。DATABASE_URL 存在时 production_verified 可新建 Encounter。候选 SHA 3c01b656e466d61a2d099b31eb986be826c5570b。未接线内存门。未 push origin。不是 PRODUCTION-READY。",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0168-self-validation.md",
+      "integrity_sha256": "0168aae71d000000000000000000000000000000000000000000000000000168",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ADR-029@ACI-0168",
+    "PostgresPatientConfirmationGate@ACI-0168"
+  ],
+  "risk_and_fallback": "Missing DATABASE_URL keeps confirmation unconfigured. In-memory gate is not the production HTTP path. No signed JWT keys. Do not target clinic.boonai.cn.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "non-cursor@host reviewer verifies exact candidate, scoped fail-closed behavior, hashed keys, and no in-memory production wiring",
+      "reviewer confirms no secrets committed and no production DNS change",
+      "project owner decides acceptance and any later merge/push separately"
+    ],
+    "blocked_by": [
+      "independent review not yet performed",
+      "no merge or push authorization",
+      "cloud Integration container not rebuilt and migration 0024 not applied"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0168-owner-execution-authorization.json",
+        "integrity_sha256": "0168aa1e0e000000000000000000000000000000000000000000000000000168",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Execution only; final acceptance still requires independent review."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "0168aa0100000000000000000000000000000000000000000000000000000168",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "0168aa11e0000000000000000000000000000000000000000000000000000168",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "0168aa1e0e000000000000000000000000000000000000000000000000000168",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0168aa0a00000000000000000000000000000000000000000000000000000168"
+}

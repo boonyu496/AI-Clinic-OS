@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0168",
   "title": "ACI-0168 装配 durable 患者确认回执",
   "construction_phase": "INTEGRATION",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -55,7 +55,11 @@
     "uri": "repo://.agents/work-items/approvals/ACI-0168-owner-execution-authorization.json",
     "integrity_sha256": "0168aa1e0e000000000000000000000000000000000000000000000000000168"
   },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0168.json",
+    "integrity_sha256": "0168aa0a00000000000000000000000000000000000000000000000000000168"
+  },
   "dependencies": ["ACI-0112", "ACI-0167"],
-  "notes": "所有者指令「已复核，请进入下一项任务」授权开启本切片。实施者不得自我最终验收。",
+  "notes": "实施候选 SHA 3c01b656e466d61a2d099b31eb986be826c5570b。待 antigravity@host 独立复核。未 push origin。不是 PRODUCTION-READY。",
   "integrity_sha256": "0168aa0100000000000000000000000000000000000000000000000000000168"
 }
