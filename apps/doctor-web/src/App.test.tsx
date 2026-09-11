@@ -437,6 +437,7 @@ describe("Doctor Web patient slice", () => {
       screen.getByText("工作层草稿：存在（非正式病历）"),
     ).toBeInTheDocument();
     expect(screen.getByText("尚未保存可确认的草稿")).toBeInTheDocument();
+    expect(screen.getByText("尚未保存可签署的处方草稿")).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "确认正式病历" }),
     ).toBeInTheDocument();
@@ -1016,6 +1017,78 @@ describe("Doctor Web patient slice", () => {
     expect(
       fetchMock.mock.calls.some(([url]) =>
         String(url).includes("/note-confirm"),
+      ),
+    ).toBe(false);
+  });
+
+  it("loads a signed prescription without posting a new sign request", async () => {
+    const workspace = {
+      patient: {
+        id: "patient-7",
+        displayName: "张三",
+        identityConfirmation: "recorded" as const,
+      },
+      currentEncounter: {
+        id: "encounter-current",
+        patientId: "patient-7",
+        status: "in-progress" as const,
+        startedAt: "2026-08-22T00:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    };
+    const fetchMock = vi.fn((url: string, _init?: RequestInit) => {
+      if (url.includes("/workspace")) {
+        return Promise.resolve(jsonResponse({ data: { workspace } }));
+      }
+      if (url.includes("/clinical-history")) {
+        return Promise.resolve(
+          jsonResponse({ data: { history: emptyClinicalHistory() } }),
+        );
+      }
+      if (url.endsWith("/note-draft")) {
+        return Promise.resolve(jsonResponse({ data: { note: null } }));
+      }
+      if (url.endsWith("/prescription-draft")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              prescription: {
+                id: "rx-signed",
+                encounterId: "encounter-current",
+                patientId: "patient-7",
+                status: "SIGNED",
+                version: 2,
+                lines: [],
+                signGate: {
+                  allowed: false,
+                  code: "ALREADY_SIGNED",
+                  message: "处方已签署。",
+                },
+                updatedAt: "2026-08-22T00:03:00.000Z",
+              },
+              uiCopy: {
+                draftStatus: "处方草稿（非正式处方）",
+                signedStatus: "已签署正式处方",
+                saveAction: "保存处方草稿",
+                signAction: "签署正式处方",
+              },
+            },
+          }),
+        );
+      }
+      return Promise.resolve(jsonResponse({ data: { draft: null } }));
+    });
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
+
+    render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
+    expect(await screen.findByText("已签署正式处方")).toBeInTheDocument();
+    expect(screen.getByText("已医生签署（本接诊）")).toBeInTheDocument();
+    expect(
+      fetchMock.mock.calls.some(
+        ([url, init]) =>
+          String(url).includes("/prescription-sign") &&
+          (init as RequestInit | undefined)?.method === "POST",
       ),
     ).toBe(false);
   });

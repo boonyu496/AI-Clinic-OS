@@ -28,6 +28,30 @@ export function noteFormalDisplayTone(
   return "warning";
 }
 
+export type PrescriptionWorkflowDisplayState =
+  "none" | "draft" | "signed" | "declined";
+
+export function prescriptionWorkflowLabel(
+  state: PrescriptionWorkflowDisplayState,
+): string {
+  return (
+    {
+      none: "尚未保存可签署的处方草稿",
+      draft: "草稿未签署；保存不会签方",
+      signed: "已医生签署（本接诊）",
+      declined: "医生已拒绝签署",
+    } as const
+  )[state];
+}
+
+export function prescriptionWorkflowTone(
+  state: PrescriptionWorkflowDisplayState,
+): "success" | "warning" | "danger" {
+  if (state === "signed") return "success";
+  if (state === "declined") return "danger";
+  return "warning";
+}
+
 export function genderLabel(gender: PatientCandidate["gender"]): string {
   return (
     {

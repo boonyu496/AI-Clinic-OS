@@ -30,8 +30,11 @@ import {
   getStableKey,
   noteFormalDisplayLabel,
   noteFormalDisplayTone,
+  prescriptionWorkflowLabel,
+  prescriptionWorkflowTone,
   type DraftWorkflowState,
   type NoteFormalDisplayState,
+  type PrescriptionWorkflowDisplayState,
 } from "../workspace/ui-helpers";
 
 function AiAssistant({
@@ -808,6 +811,8 @@ export function DoctorWorkspacePanel({
     useState<DraftWorkflowState>("loading");
   const [noteFormalState, setNoteFormalState] =
     useState<NoteFormalDisplayState>("none");
+  const [prescriptionWorkflowState, setPrescriptionWorkflowState] =
+    useState<PrescriptionWorkflowDisplayState>("none");
   const [clinicalHistory, setClinicalHistory] = useState<ClinicalHistoryView>();
   const [clinicalHistoryState, setClinicalHistoryState] = useState<
     "loading" | "ready" | "error"
@@ -821,6 +826,7 @@ export function DoctorWorkspacePanel({
     setWorkspaceError(undefined);
     setDraftWorkflowState("loading");
     setNoteFormalState("none");
+    setPrescriptionWorkflowState("none");
     setClinicalHistory(undefined);
     setClinicalHistoryState("loading");
     setClinicalHistoryError(undefined);
@@ -898,8 +904,8 @@ export function DoctorWorkspacePanel({
     },
     {
       label: "处方草稿与签方",
-      detail: "草稿可保存；正式签方须医生显式确认",
-      tone: "warning" as const,
+      detail: prescriptionWorkflowLabel(prescriptionWorkflowState),
+      tone: prescriptionWorkflowTone(prescriptionWorkflowState),
     },
     {
       label: "收费、发药与接诊完成",
@@ -1115,7 +1121,10 @@ export function DoctorWorkspacePanel({
         />
       </Card>
       <Card className="prescription-card" title="当前接诊处方">
-        <PrescriptionPanel encounterId={encounter.id} />
+        <PrescriptionPanel
+          encounterId={encounter.id}
+          onWorkflowState={setPrescriptionWorkflowState}
+        />
       </Card>
     </section>
   );

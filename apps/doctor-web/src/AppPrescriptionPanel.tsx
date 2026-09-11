@@ -21,6 +21,7 @@ import {
   type PrescriptionUiCopy,
   type StockPosting,
 } from "./api/clinic-api";
+import { type PrescriptionWorkflowDisplayState } from "./workspace/ui-helpers";
 
 const fallbackCopy: PrescriptionUiCopy = {
   draftStatus: "处方草稿（非正式处方）",
@@ -85,7 +86,22 @@ function statusTone(
   return "neutral";
 }
 
-export function PrescriptionPanel({ encounterId }: { encounterId: string }) {
+function prescriptionDisplayState(
+  prescription: PrescriptionDraft | null | undefined,
+): PrescriptionWorkflowDisplayState {
+  if (!prescription) return "none";
+  if (prescription.status === "SIGNED") return "signed";
+  if (prescription.status === "DECLINED") return "declined";
+  return "draft";
+}
+
+export function PrescriptionPanel({
+  encounterId,
+  onWorkflowState,
+}: {
+  encounterId: string;
+  onWorkflowState?: (state: PrescriptionWorkflowDisplayState) => void;
+}) {
   const [copy, setCopy] = useState<PrescriptionUiCopy>(fallbackCopy);
   const [draft, setDraft] = useState<PrescriptionDraft | null>(null);
   const [verification, setVerification] = useState<DispenseVerification | null>(
@@ -126,11 +142,13 @@ export function PrescriptionPanel({ encounterId }: { encounterId: string }) {
 
   useEffect(() => {
     let active = true;
+    onWorkflowState?.("none");
     void getPrescriptionDraft(encounterId)
       .then((result) => {
         if (!active) return;
         setCopy(result.uiCopy ?? fallbackCopy);
         setDraft(result.prescription);
+        onWorkflowState?.(prescriptionDisplayState(result.prescription));
         if (result.prescription?.lines[0]) {
           setLine(result.prescription.lines[0]);
           setErpItemCode(result.prescription.lines[0].drugCode);
@@ -171,11 +189,12 @@ export function PrescriptionPanel({ encounterId }: { encounterId: string }) {
             ? requestError.message
             : "无法读取处方草稿。",
         );
+        onWorkflowState?.("none");
       });
     return () => {
       active = false;
     };
-  }, [encounterId]);
+  }, [encounterId, onWorkflowState]);
 
   const signed = draft?.status === "SIGNED";
   const ui = draft?.uiCopy ?? copy;
@@ -433,6 +452,7 @@ export function PrescriptionPanel({ encounterId }: { encounterId: string }) {
                 draft?.version,
               );
               setDraft(saved);
+              onWorkflowState?.(prescriptionDisplayState(saved));
             })
           }
         >
@@ -478,6 +498,9 @@ export function PrescriptionPanel({ encounterId }: { encounterId: string }) {
                 },
               );
               setDraft(evaluated.prescription);
+              onWorkflowState?.(
+                prescriptionDisplayState(evaluated.prescription),
+              );
               setEvaluation(evaluated.evaluation);
             })
           }
@@ -499,6 +522,7 @@ export function PrescriptionPanel({ encounterId }: { encounterId: string }) {
                   : undefined,
               );
               setDraft(signedDraft);
+              onWorkflowState?.(prescriptionDisplayState(signedDraft));
             })
           }
         >
@@ -515,6 +539,7 @@ export function PrescriptionPanel({ encounterId }: { encounterId: string }) {
                 requestKey("rx-decline"),
               );
               setDraft(declined);
+              onWorkflowState?.(prescriptionDisplayState(declined));
             })
           }
         >
