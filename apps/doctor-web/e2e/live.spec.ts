@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 const liveEnabled = process.env.ACI0154_BROWSER_E2E === "true";
 const username =
   process.env.ACI0154_OIDC_USERNAME ?? "synthetic-doctor@ai-clinic.local";
-const password = process.env.ACI0154_OIDC_PASSWORD ?? "password";
+const password = process.env.ACI0154_OIDC_PASSWORD;
 const tenantId = process.env.ACI0154_TENANT_ID ?? "tenant-lab";
 const clinicId = process.env.ACI0154_CLINIC_ID ?? "clinic-lab";
 
@@ -16,6 +16,10 @@ test.describe("synthetic staff login", () => {
   test("employee login mounts the doctor workspace without patient data", async ({
     page,
   }) => {
+    test.skip(
+      !password,
+      "Set ACI0154_OIDC_PASSWORD from the synthetic lab secret store.",
+    );
     let sessionAuthorization: string | undefined;
     page.on("request", (request) => {
       if (request.url().includes("/v1/staff-identity/sessions")) {
@@ -36,7 +40,7 @@ test.describe("synthetic staff login", () => {
     await page
       .locator('input[name="password"], input[type="password"]')
       .first()
-      .fill(password);
+      .fill(password!);
     await page.locator('button[type="submit"]').first().click();
 
     await expect(page.getByText("小诊所工作台")).toBeVisible();

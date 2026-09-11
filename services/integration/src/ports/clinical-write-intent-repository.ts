@@ -44,7 +44,12 @@ export interface ClinicalWriteIntent {
   idempotencyReference: string;
   isReplay: boolean;
   status: "PENDING" | "SUCCEEDED" | "FAILED" | "OUTCOME_UNKNOWN";
-  resourceType?: "Observation" | "AllergyIntolerance" | "Encounter" | undefined;
+  resourceType?:
+    | "Observation"
+    | "AllergyIntolerance"
+    | "Condition"
+    | "Encounter"
+    | undefined;
   resourceId?: string | undefined;
   resourceVersion?: string | undefined;
   errorCode?: string | undefined;
@@ -62,7 +67,8 @@ export interface ClinicalWriteRecoveryCandidate {
 export interface ClinicalWriteSuccessInput {
   intentId: string;
   eventType: ClinicalWriteEvent;
-  resourceType: "Observation" | "AllergyIntolerance" | "Encounter";
+  resourceType:
+    "Observation" | "AllergyIntolerance" | "Condition" | "Encounter";
   resourceId: string;
   resourceVersion: string;
   correlationId: string;

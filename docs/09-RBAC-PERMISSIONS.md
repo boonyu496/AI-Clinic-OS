@@ -91,3 +91,9 @@ Doctor Web（ACI-0156）把 P0 界面拆成四个工作台外壳：医生接诊�
 
 - `ENCOUNTER_COMPLETE` 仅允许精确 tenant/clinic 范围内具有有效 `DOCTOR` 岗位、`PHYSICIAN` 资格、active membership 与 `PractitionerRole/*` 绑定的本人执行。护士、诊所管理员、平台管理员、AI、跨范围或资格过期主体均默认拒绝。
 - 权限通过不代表前置项通过；服务端仍必须核验身份、正式临床事实、收费与发药/库存状态。前端按钮可见性或本地任务行状态不能授权或替代服务端判断。
+
+## ACI-0179 正式诊断确认权限
+
+- `CONDITION_CONFIRM` 仅允许精确 tenant/clinic、Patient、当前 Encounter 范围内具有有效 `DOCTOR` 岗位、`PHYSICIAN` 资格、active membership 与服务端可信 `PractitionerRole/*` 绑定的医生本人执行。
+- 护士、诊所管理员、平台管理员、AI、跨范围、资格过期或缺少 PractitionerRole 的主体默认拒绝。SOLO 模式不放宽此边界。
+- 客户端不能授权、代签或选择较低确认状态；服务端固定正式资源为 active + confirmed，并重新核验 Encounter/Patient scope。前端隐藏按钮、展示状态或调用方提交的 actor/scope 字段均不能代替服务端授权。

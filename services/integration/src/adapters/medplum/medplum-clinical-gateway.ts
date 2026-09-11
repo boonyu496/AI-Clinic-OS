@@ -1903,6 +1903,37 @@ export class MedplumClinicalGateway
         )}`,
       ),
     );
+    const returnedCoding = created.code?.coding;
+    if (
+      !hasScope(created, input.context) ||
+      referenceId(created.subject?.reference, "Patient") !== input.patientId ||
+      referenceId(created.encounter?.reference, "Encounter") !==
+        input.condition.encounterId ||
+      created.asserter?.reference !== input.actor.practitionerRoleReference ||
+      !created.meta?.tag?.some(
+        (tag) =>
+          tag.system === REQUEST_TAG_SYSTEM &&
+          tag.code === input.idempotencyReference,
+      ) ||
+      codingCode(
+        created.clinicalStatus?.coding,
+        CONDITION_CLINICAL_STATUS_SYSTEM,
+      ) !== "active" ||
+      codingCode(
+        created.verificationStatus?.coding,
+        CONDITION_VERIFICATION_STATUS_SYSTEM,
+      ) !== "confirmed" ||
+      returnedCoding?.length !== input.condition.code.length ||
+      !input.condition.code.every((requested) =>
+        returnedCoding?.some(
+          (returned) =>
+            returned.system === requested.system &&
+            returned.code === requested.code,
+        ),
+      )
+    ) {
+      return invalidClinicalResponse();
+    }
     return toConditionDto(created);
   }
 
@@ -2242,6 +2273,35 @@ export class MedplumClinicalGateway
     );
     if (scoped.length > 1) return invalidClinicalResponse();
     return scoped[0] ? toVitalSignDto(scoped[0]) : undefined;
+  }
+
+  async findConditionByIdempotencyReference(
+    context: RequestContext,
+    patientId: string,
+    encounterId: string,
+    idempotencyReference: string,
+  ): Promise<ConditionDto | undefined> {
+    const matches = await this.fromMedplum(() =>
+      this.transport.searchConditions({
+        patient: `Patient/${patientId}`,
+        encounter: `Encounter/${encounterId}`,
+        _tag: `${REQUEST_TAG_SYSTEM}|${idempotencyReference}`,
+        _count: 2,
+      }),
+    );
+    const scoped = matches.filter(
+      (item) =>
+        hasScope(item, context) &&
+        referenceId(item.subject?.reference, "Patient") === patientId &&
+        referenceId(item.encounter?.reference, "Encounter") === encounterId &&
+        item.meta?.tag?.some(
+          (tag) =>
+            tag.system === REQUEST_TAG_SYSTEM &&
+            tag.code === idempotencyReference,
+        ),
+    );
+    if (scoped.length > 1) return invalidClinicalResponse();
+    return scoped[0] ? toConditionDto(scoped[0]) : undefined;
   }
 
   async findAllergyByIdempotencyReference(

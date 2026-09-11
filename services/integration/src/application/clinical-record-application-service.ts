@@ -790,7 +790,9 @@ export class ClinicalRecordApplicationService {
           eventType === "VITAL_SIGN_RECORDED" ||
           eventType === "VITAL_SIGN_CORRECTED"
             ? "Observation"
-            : "AllergyIntolerance",
+            : eventType === "CONDITION_CONFIRMED"
+              ? "Condition"
+              : "AllergyIntolerance",
         resourceId: result.id,
         resourceVersion: result.version,
         correlationId,

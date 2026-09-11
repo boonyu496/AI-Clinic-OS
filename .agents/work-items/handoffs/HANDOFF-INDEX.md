@@ -91,6 +91,7 @@
 
 | Task ID  | 状态                     | 交接摘要                                                                                                                                                                                                                                |
 | -------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ACI-0179 | AWAITING_VALIDATION      | codex@host 修复方向 2/3/4 复核阻断：凭据回退、Condition 正式契约/恢复、RX-01 coding、严格 P0 cloud E2E；待其他 AI exact-SHA 独立复核。未 merge/push/deploy。                                                                            |
 | ACI-0156 | AWAITING_VALIDATION      | cursor@host 隔离候选：四角色工作台外壳 + SOLO 视角 + 开发走查；Doctor Web 49 tests PASS；待 antigravity@host 独立复核。未 merge/push/deploy。                                                                                           |
 | ACI-0155 | ACCEPTED                 | VR-015501 PASS 后经项目所有者最终人工验收并授权合入；第一方 P0 核心安全规则包 clinic.p0.core v1（contentHash fe32095a...）+ 签名 JSON 加载器 fail-closed 强校验 + 核心目录 PASS/BLOCKED/ABSTAINED 签方闭环；未 push origin、未 deploy。 |
 | ACI-0154 | ACCEPTED                 | VR-015401 PASS 后经项目所有者最终人工验收并授权合入；浏览器员工登录与医生工作台挂载自动化 E2E 未配置路径 1 passed；未 push origin、未 deploy。                                                                                          |

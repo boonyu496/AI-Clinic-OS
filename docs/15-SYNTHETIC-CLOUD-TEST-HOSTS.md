@@ -175,6 +175,8 @@ INPUT：回环 ACCEPT `8104`/`3307`/`56380`，非回环 DROP 同端口。规则 
 
 **ACI-0174：** 医生工作台把既有 `POST /v1/encounters/:id/prescription-sign` 状态接到任务行。保存只写草稿，不会成为 `SIGNED`。显式「签署正式处方」才签方。预览前端 `current` → `cloud-test-aci0174`（资源 `index-Dc4r_3UW.js`）。云上首次 `PUT /prescription-draft` 曾因 Postgres `CASE` 参数类型推断失败；仓储改为应用层计算 `original_ai_snapshot_hash` 后只重建 Integration。新 Quick Visit Encounter `68ca3439-e8ef-440a-8072-5dfe1cd8f3d4` 保存 PARACETAMOL 草稿后任务行为「草稿未签署；保存不会签方」；过敏未建立弃答并填写知情后显式签署，徽章「已签署正式处方」，任务行「已医生签署（本接诊）」。空过敏/病史仍是未建立已确认记录。未改 `clinic.boonai.cn`。
 
+**ACI-0179 候选 E2E 凭据边界：** 云端认证型 Playwright 套件只从操作者进程的 `CLOUD_DOCTOR_PASSWORD` 注入合成医生密码，仓库代码、配置、测试 fixture 与命令记录不得提供默认值或字符串回退；缺失时认证型用例显式 skip，未授权回调负向用例仍可运行。任何曾进入提交或日志的测试密码必须先轮换，再由独立复核者在隔离合成机运行全链路套件。全链路必须强断言正式诊断、Safety、签方、收费创建/过账/全额付款、发药核验/库存扣减与医生显式完成；可选探测不构成 E2E 通过。该套件不得使用真实患者或生产凭据。
+
 回退（经营机，会停合成 ERP）：
 
 ```bash

@@ -30,6 +30,7 @@ import {
 } from "../api/clinic-api";
 import {
   billingDisplayState,
+  confirmedConditionsForEncounter,
   billingWorkflowLabel,
   diagnosisWorkflowDisplayState,
   diagnosisWorkflowLabel,
@@ -877,8 +878,6 @@ function EncounterDiagnosisPanel({
             display,
           },
         ],
-        clinicalStatus: "active",
-        verificationStatus: "confirmed",
       });
       setStatus("success");
       onConditionConfirmed();
@@ -1198,18 +1197,18 @@ export function DoctorWorkspacePanel({
   }
 
   const currentConfirmedConditions = useMemo(() => {
-    if (!clinicalHistory?.conditions.items) return [];
-    return clinicalHistory.conditions.items.filter(
-      (item) => item.statusLabel === "已确认",
-    );
-  }, [clinicalHistory]);
+    return confirmedConditionsForEncounter(clinicalHistory, encounter.id);
+  }, [clinicalHistory, encounter.id]);
 
   const confirmedConditionCodes = useMemo(() => {
-    if (!clinicalHistory?.conditions.items) return [];
-    return clinicalHistory.conditions.items
-      .filter((item) => item.statusLabel === "已确认")
-      .map((item) => item.summary);
-  }, [clinicalHistory]);
+    return [
+      ...new Set(
+        currentConfirmedConditions.flatMap(
+          (item) => item.coding?.map((coding) => coding.code) ?? [],
+        ),
+      ),
+    ];
+  }, [currentConfirmedConditions]);
 
   async function finishEncounter() {
     if (

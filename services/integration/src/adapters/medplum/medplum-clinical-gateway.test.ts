@@ -32,6 +32,7 @@ class FakeTransport implements MedplumTransport {
   documentReferenceUpdateCount = 0;
   lastSearch: Record<string, string | number> | undefined;
   lastEncounterSearch: Record<string, string | number> | undefined;
+  lastConditionSearch: Record<string, string | number> | undefined;
   createdPatient: Patient | undefined;
   patientCreateQuery: string | undefined;
   createdEncounter: Encounter | undefined;
@@ -173,7 +174,10 @@ class FakeTransport implements MedplumTransport {
     return this.allergies;
   }
 
-  async searchConditions(): Promise<IdentifiedCondition[]> {
+  async searchConditions(
+    query: Record<string, string | number>,
+  ): Promise<IdentifiedCondition[]> {
+    this.lastConditionSearch = query;
     return this.conditions;
   }
 
@@ -1550,6 +1554,183 @@ describe("Medplum clinical gateway", () => {
     expect(transport.createdCondition?.encounter?.reference).toBe(
       "Encounter/encounter-1",
     );
+  });
+
+  it.each([
+    [
+      "patient",
+      (condition: IdentifiedCondition) => ({
+        ...condition,
+        subject: { reference: "Patient/patient-other" },
+      }),
+    ],
+    [
+      "encounter",
+      (condition: IdentifiedCondition) => ({
+        ...condition,
+        encounter: { reference: "Encounter/encounter-other" },
+      }),
+    ],
+    [
+      "asserter",
+      (condition: IdentifiedCondition) => ({
+        ...condition,
+        asserter: { reference: "PractitionerRole/role-other" },
+      }),
+    ],
+    [
+      "idempotency tag",
+      (condition: IdentifiedCondition) => ({
+        ...condition,
+        meta: { ...condition.meta, tag: condition.meta?.tag?.slice(0, 1) },
+      }),
+    ],
+    [
+      "clinical status",
+      (condition: IdentifiedCondition) => ({
+        ...condition,
+        clinicalStatus: {
+          coding: [
+            {
+              system:
+                "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              code: "inactive",
+            },
+          ],
+        },
+      }),
+    ],
+    [
+      "verification status",
+      (condition: IdentifiedCondition) => ({
+        ...condition,
+        verificationStatus: {
+          coding: [
+            {
+              system:
+                "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              code: "provisional",
+            },
+          ],
+        },
+      }),
+    ],
+    [
+      "coding",
+      (condition: IdentifiedCondition) => ({
+        ...condition,
+        code: {
+          coding: [
+            ...(condition.code?.coding ?? []),
+            { system: "http://hl7.org/fhir/sid/icd-10", code: "J06.9" },
+          ],
+        },
+      }),
+    ],
+  ])(
+    "rejects a created Condition with mismatched %s",
+    async (_field, mutate) => {
+      const transport = new FakeTransport();
+      transport.conditionalCreateCondition = async (condition) =>
+        mutate({
+          ...condition,
+          id: "condition-invalid",
+          meta: { ...condition.meta, versionId: "1" },
+        });
+      const gateway = new MedplumClinicalGateway(
+        transport,
+        patientNumberSystem,
+      );
+
+      await expect(
+        gateway.createCondition({
+          context,
+          patientId: "patient-1",
+          actor: {
+            id: "doc-1",
+            role: "DOCTOR",
+            practitionerRoleReference: "PractitionerRole/role-1",
+          },
+          condition: {
+            encounterId: "encounter-1",
+            code: [{ system: "http://hl7.org/fhir/sid/icd-10", code: "I10" }],
+            clinicalStatus: "active",
+            verificationStatus: "confirmed",
+          },
+          idempotencyReference: "idem-cond-1",
+        }),
+      ).rejects.toMatchObject({
+        statusCode: 502,
+        code: "CLINICAL_PLATFORM_INVALID_RESPONSE",
+      });
+    },
+  );
+
+  it("recovers a Condition by patient, exact encounter and idempotency tag", async () => {
+    const transport = new FakeTransport();
+    transport.conditions = [
+      {
+        resourceType: "Condition",
+        id: "condition-recovered",
+        subject: { reference: "Patient/patient-1" },
+        encounter: { reference: "Encounter/encounter-1" },
+        clinicalStatus: {
+          coding: [
+            {
+              system:
+                "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              code: "active",
+            },
+          ],
+        },
+        verificationStatus: {
+          coding: [
+            {
+              system:
+                "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              code: "confirmed",
+            },
+          ],
+        },
+        code: {
+          coding: [{ system: "http://hl7.org/fhir/sid/icd-10", code: "I10" }],
+        },
+        meta: {
+          versionId: "4",
+          tag: [
+            {
+              system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+              code: "tenant-a:clinic-a",
+            },
+            {
+              system: "https://ai-clinic.local/fhir/tag/idempotency",
+              code: "idem-cond-recovery",
+            },
+          ],
+        },
+      },
+    ];
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+
+    await expect(
+      gateway.findConditionByIdempotencyReference(
+        context,
+        "patient-1",
+        "encounter-1",
+        "idem-cond-recovery",
+      ),
+    ).resolves.toMatchObject({
+      id: "condition-recovered",
+      encounterId: "encounter-1",
+      verificationStatus: "confirmed",
+      clinicalStatus: "active",
+    });
+    expect(transport.lastConditionSearch).toEqual({
+      patient: "Patient/patient-1",
+      encounter: "Encounter/encounter-1",
+      _tag: "https://ai-clinic.local/fhir/tag/idempotency|idem-cond-recovery",
+      _count: 2,
+    });
   });
 
   describe("syncFormalNote", () => {

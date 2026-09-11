@@ -547,6 +547,34 @@ describe("ACI-0114 clinical record routes", () => {
     await app.close();
   });
 
+  it.each([
+    { clinicalStatus: "inactive", verificationStatus: "confirmed" },
+    { clinicalStatus: "active", verificationStatus: "provisional" },
+  ])("rejects non-final condition confirmation status %#", async (statuses) => {
+    const createMock = vi.fn();
+    const app = buildWith(principal("DOCTOR", "PHYSICIAN"), {
+      createCondition: createMock,
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-1/conditions",
+      headers,
+      payload: {
+        encounterId: "encounter-1",
+        code: [
+          {
+            system: "http://hl7.org/fhir/sid/icd-10",
+            code: "J06.9",
+          },
+        ],
+        ...statuses,
+      },
+    });
+    expect(response.statusCode).toBe(400);
+    expect(createMock).not.toHaveBeenCalled();
+    await app.close();
+  });
+
   it("denies a nurse from confirming encounter condition", async () => {
     const app = buildWith(principal("NURSE", "REGISTERED_NURSE"));
     const response = await app.inject({

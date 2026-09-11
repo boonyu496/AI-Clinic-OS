@@ -541,7 +541,7 @@ describe("Doctor Web patient slice", () => {
     expect(
       await screen.findByText("已记录本接诊确认诊断（FHIR Condition）"),
     ).toBeInTheDocument();
-    expect(screen.getByText("合成高血压诊断")).toBeInTheDocument();
+    expect(screen.getAllByText("合成高血压诊断")).toHaveLength(2);
   });
 
   it("allows a doctor to confirm an encounter condition and refreshes diagnosis state", async () => {

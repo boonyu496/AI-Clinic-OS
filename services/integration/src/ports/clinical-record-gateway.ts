@@ -102,6 +102,12 @@ export interface ClinicalRecordGateway {
     patientId: string,
     idempotencyReference: string,
   ): Promise<VitalSignDto | undefined>;
+  findConditionByIdempotencyReference(
+    context: RequestContext,
+    patientId: string,
+    encounterId: string,
+    idempotencyReference: string,
+  ): Promise<ConditionDto | undefined>;
   findAllergyByIdempotencyReference(
     context: RequestContext,
     patientId: string,

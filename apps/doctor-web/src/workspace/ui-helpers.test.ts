@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { ClinicalHistoryView } from "../api/clinic-api";
-import { diagnosisWorkflowDisplayState } from "./ui-helpers";
+import {
+  confirmedConditionsForEncounter,
+  diagnosisWorkflowDisplayState,
+} from "./ui-helpers";
 
 function history(input?: {
   availability?: ClinicalHistoryView["conditions"]["availability"];
@@ -20,7 +23,15 @@ function history(input?: {
               id: "condition-1",
               encounterId: input.factEncounterId,
               summary: "合成诊断",
-              statusLabel: "active",
+              statusLabel: "已确认",
+              verificationStatus: "confirmed",
+              clinicalStatus: "active",
+              coding: [
+                {
+                  system: "http://hl7.org/fhir/sid/icd-10",
+                  code: "I10",
+                },
+              ],
             },
           ]
         : [],
@@ -61,6 +72,28 @@ describe("diagnosis workflow display state", () => {
         loadState: "ready",
       }),
     ).toBe("not-recorded");
+  });
+
+  it("preserves standard codes only for confirmed active current-Encounter conditions", () => {
+    const current = history({
+      availability: "CONFIRMED_FACT",
+      factEncounterId: "encounter-current",
+    });
+    current.conditions.items.push({
+      id: "condition-provisional",
+      encounterId: "encounter-current",
+      summary: "待确认诊断",
+      statusLabel: "待确认",
+      verificationStatus: "provisional",
+      clinicalStatus: "active",
+      coding: [{ system: "http://hl7.org/fhir/sid/icd-10", code: "J06.9" }],
+    });
+
+    expect(
+      confirmedConditionsForEncounter(current, "encounter-current").flatMap(
+        (item) => item.coding?.map((coding) => coding.code) ?? [],
+      ),
+    ).toEqual(["I10"]);
   });
 
   it("keeps partial, unavailable, and mismatched responses fail-closed", () => {

@@ -44,6 +44,15 @@ const FORBIDDEN = [
     regex: /Bearer\s+eyJ[A-Za-z0-9_-]{8,}/,
     message: "must not embed bearer/JWT literals",
   },
+  {
+    id: "E2E_SECRET_FALLBACK",
+    regex:
+      /process\.env\.[A-Z0-9_]*(PASSWORD|SECRET|TOKEN|API_KEY)\s*(\?\?|\|\|)\s*["'][^"']{8,}["']/,
+    message:
+      "E2E credentials must be injected; literal secret fallbacks are forbidden",
+    includeTests: true,
+    pathRegex: /[\\/]e2e[\\/]/,
+  },
 ];
 
 function isTestFile(filePath) {
@@ -59,7 +68,6 @@ function walk(dir, files = []) {
       continue;
     }
     if (!SCAN_EXTENSIONS.has(path.extname(entry.name))) continue;
-    if (isTestFile(full)) continue;
     files.push(full);
   }
   return files;
@@ -79,6 +87,8 @@ function scanRoot(rootDir) {
       const lines = text.split(/\r?\n/);
       lines.forEach((line, index) => {
         for (const rule of FORBIDDEN) {
+          if (isTestFile(file) && !rule.includeTests) continue;
+          if (rule.pathRegex && !rule.pathRegex.test(file)) continue;
           if (rule.regex.test(line)) {
             findings.push({
               rule: rule.id,
@@ -113,6 +123,12 @@ function selfTest() {
     path.join(dirtyDir, "leaky.ts"),
     'console.log("patientName=SYNTHETIC_PHI_MUST_FAIL");\n',
   );
+  const dirtyE2eDir = path.join(temp, "apps", "doctor-web", "e2e");
+  mkdirSync(dirtyE2eDir, { recursive: true });
+  writeFileSync(
+    path.join(dirtyE2eDir, "leaky.spec.ts"),
+    'const password = process.env.CLOUD_DOCTOR_PASSWORD || "literal-password";\n',
+  );
   writeFileSync(path.join(cleanDir, "safe.ts"), "export const ready = true;\n");
   const dirty = spawnSync(
     process.execPath,
@@ -144,6 +160,12 @@ function selfTest() {
   }
   if (!`${dirty.stderr}${dirty.stdout}`.includes("CONSOLE_LOG")) {
     console.error("SENSITIVE_LOG_SCAN_SELFTEST=FAIL missing CONSOLE_LOG");
+    process.exit(1);
+  }
+  if (!`${dirty.stderr}${dirty.stdout}`.includes("E2E_SECRET_FALLBACK")) {
+    console.error(
+      "SENSITIVE_LOG_SCAN_SELFTEST=FAIL missing E2E_SECRET_FALLBACK",
+    );
     process.exit(1);
   }
   if (clean.status !== 0) {

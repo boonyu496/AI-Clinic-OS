@@ -46,7 +46,43 @@ export class ClinicalWriteReconciler {
           reconciled += 1;
           continue;
         }
-        const isVital = candidate.operation === "VITAL_SIGN_RECORD";
+        if (candidate.operation === "CONDITION_CONFIRM") {
+          if (
+            !candidate.encounterId ||
+            !this.gateway.findConditionByIdempotencyReference
+          ) {
+            failed += 1;
+            continue;
+          }
+          const condition =
+            await this.gateway.findConditionByIdempotencyReference(
+              candidate.context,
+              candidate.patientId,
+              candidate.encounterId,
+              candidate.idempotencyReference,
+            );
+          if (
+            !condition ||
+            condition.encounterId !== candidate.encounterId ||
+            condition.verificationStatus !== "confirmed" ||
+            condition.clinicalStatus !== "active"
+          ) {
+            continue;
+          }
+          await this.repository.recordSuccess({
+            intentId: candidate.intentId,
+            eventType: "CLINICAL_WRITE_RECONCILED",
+            resourceType: "Condition",
+            resourceId: condition.id,
+            resourceVersion: condition.version,
+            correlationId,
+          });
+          reconciled += 1;
+          continue;
+        }
+        const isVital =
+          candidate.operation === "VITAL_SIGN_RECORD" ||
+          candidate.operation === "VITAL_SIGN_CORRECT";
         const resource = isVital
           ? await this.gateway.findVitalSignByIdempotencyReference(
               candidate.context,

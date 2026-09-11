@@ -1,5 +1,6 @@
 import {
   ClinicApiError,
+  type ClinicalHistoryFact,
   type ClinicalHistoryView,
   type EncounterBillingStatus,
   type PatientCandidate,
@@ -60,6 +61,19 @@ export function prescriptionWorkflowTone(
 export type DiagnosisWorkflowDisplayState =
   "loading" | "confirmed" | "not-recorded" | "partial" | "unavailable";
 
+export function confirmedConditionsForEncounter(
+  history: ClinicalHistoryView | undefined,
+  encounterId: string,
+): ClinicalHistoryFact[] {
+  if (!history || history.encounterId !== encounterId) return [];
+  return history.conditions.items.filter(
+    (item) =>
+      item.encounterId === encounterId &&
+      item.verificationStatus === "confirmed" &&
+      item.clinicalStatus === "active",
+  );
+}
+
 export function diagnosisWorkflowDisplayState(input: {
   encounterId: string;
   history: ClinicalHistoryView | undefined;
@@ -74,9 +88,7 @@ export function diagnosisWorkflowDisplayState(input: {
     return "unavailable";
   }
   if (
-    input.history.conditions.items.some(
-      (item) => item.encounterId === input.encounterId,
-    )
+    confirmedConditionsForEncounter(input.history, input.encounterId).length > 0
   ) {
     return "confirmed";
   }

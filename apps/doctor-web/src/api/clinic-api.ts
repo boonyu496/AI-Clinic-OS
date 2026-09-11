@@ -66,6 +66,9 @@ export interface ClinicalHistoryFact {
   summary: string;
   recordedAt?: string;
   statusLabel: string;
+  verificationStatus?: string;
+  clinicalStatus?: string;
+  coding?: Array<{ system: string; code: string; display?: string }>;
 }
 
 export interface ClinicalHistorySection {
@@ -1021,10 +1024,6 @@ export async function getClinicalHistory(
 
 export interface ConfirmConditionInput {
   code: Array<{ system: string; code: string; display?: string }>;
-  clinicalStatus?:
-    "active" | "recurrence" | "relapse" | "inactive" | "remission" | "resolved";
-  verificationStatus?:
-    "confirmed" | "provisional" | "differential" | "unconfirmed";
   note?: string;
 }
 
@@ -1053,8 +1052,8 @@ export async function confirmEncounterCondition(
     body: JSON.stringify({
       encounterId,
       code: input.code,
-      clinicalStatus: input.clinicalStatus ?? "active",
-      verificationStatus: input.verificationStatus ?? "confirmed",
+      clinicalStatus: "active",
+      verificationStatus: "confirmed",
       ...(input.note ? { note: input.note } : {}),
     }),
   });
@@ -1316,9 +1315,15 @@ function toClinicalHistoryView(raw: RawClinicalHistory): ClinicalHistoryView {
           item.id,
           codedSummary(item.code, "已确认病史"),
           item.recordedDate,
-          item.clinicalStatus ?? item.verificationStatus,
+          item.verificationStatus === "confirmed" &&
+            item.clinicalStatus === "active"
+            ? "已确认"
+            : "待确认",
         ),
         ...(item.encounterId ? { encounterId: item.encounterId } : {}),
+        verificationStatus: item.verificationStatus,
+        ...(item.clinicalStatus ? { clinicalStatus: item.clinicalStatus } : {}),
+        coding: item.code,
       })),
     },
     vitalSigns: {

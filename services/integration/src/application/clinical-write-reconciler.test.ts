@@ -68,6 +68,91 @@ describe("ClinicalWriteReconciler", () => {
     expect(recordSuccess).not.toHaveBeenCalled();
   });
 
+  it("reconciles a confirmed Condition without querying AllergyIntolerance", async () => {
+    const findConditionByIdempotencyReference = vi.fn().mockResolvedValue({
+      id: "condition-1",
+      version: "2",
+      encounterId: "encounter-1",
+      clinicalStatus: "active",
+      verificationStatus: "confirmed",
+      code: [{ system: "http://hl7.org/fhir/sid/icd-10", code: "I10" }],
+    });
+    const findAllergyByIdempotencyReference = vi.fn();
+    const recordSuccess = vi.fn().mockResolvedValue(undefined);
+    const reconciler = new ClinicalWriteReconciler(
+      {
+        findConditionByIdempotencyReference,
+        findAllergyByIdempotencyReference,
+      } as never,
+      {
+        listOutstanding: vi.fn().mockResolvedValue([
+          {
+            intentId: "intent-condition",
+            context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+            operation: "CONDITION_CONFIRM",
+            patientId: "patient-1",
+            encounterId: "encounter-1",
+            idempotencyReference: "f".repeat(64),
+          },
+        ]),
+        recordSuccess,
+      } as never,
+    );
+
+    await expect(
+      reconciler.reconcileOutstanding("reconcile-condition"),
+    ).resolves.toEqual({ examined: 1, reconciled: 1, failed: 0 });
+    expect(findConditionByIdempotencyReference).toHaveBeenCalledWith(
+      { tenantId: "tenant-a", clinicId: "clinic-a" },
+      "patient-1",
+      "encounter-1",
+      "f".repeat(64),
+    );
+    expect(findAllergyByIdempotencyReference).not.toHaveBeenCalled();
+    expect(recordSuccess).toHaveBeenCalledWith(
+      expect.objectContaining({
+        intentId: "intent-condition",
+        resourceType: "Condition",
+        resourceId: "condition-1",
+        resourceVersion: "2",
+      }),
+    );
+  });
+
+  it("leaves a non-final Condition intent outstanding", async () => {
+    const recordSuccess = vi.fn();
+    const reconciler = new ClinicalWriteReconciler(
+      {
+        findConditionByIdempotencyReference: vi.fn().mockResolvedValue({
+          id: "condition-provisional",
+          version: "1",
+          encounterId: "encounter-1",
+          clinicalStatus: "active",
+          verificationStatus: "provisional",
+          code: [{ system: "http://hl7.org/fhir/sid/icd-10", code: "J06.9" }],
+        }),
+      } as never,
+      {
+        listOutstanding: vi.fn().mockResolvedValue([
+          {
+            intentId: "intent-condition-provisional",
+            context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+            operation: "CONDITION_CONFIRM",
+            patientId: "patient-1",
+            encounterId: "encounter-1",
+            idempotencyReference: "d".repeat(64),
+          },
+        ]),
+        recordSuccess,
+      } as never,
+    );
+
+    await expect(
+      reconciler.reconcileOutstanding("reconcile-condition-provisional"),
+    ).resolves.toEqual({ examined: 1, reconciled: 0, failed: 0 });
+    expect(recordSuccess).not.toHaveBeenCalled();
+  });
+
   it("reconciles an Encounter completion without issuing another update", async () => {
     const findCompletedEncounterByIdempotencyReference = vi
       .fn()

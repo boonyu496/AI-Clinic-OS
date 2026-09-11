@@ -31,19 +31,8 @@ export const conditionCodingSchema = z.object({
 export const conditionRecordInputSchema = z.object({
   encounterId: z.string().trim().min(1),
   code: z.array(conditionCodingSchema).min(1),
-  clinicalStatus: z
-    .enum([
-      "active",
-      "recurrence",
-      "relapse",
-      "inactive",
-      "remission",
-      "resolved",
-    ])
-    .default("active"),
-  verificationStatus: z
-    .enum(["confirmed", "provisional", "differential", "unconfirmed"])
-    .default("confirmed"),
+  clinicalStatus: z.literal("active").default("active"),
+  verificationStatus: z.literal("confirmed").default("confirmed"),
   note: z.string().trim().max(1000).optional(),
 });
 
