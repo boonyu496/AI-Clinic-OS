@@ -2,7 +2,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { InMemoryErpNextInventoryWriter } from "./adapters/erpnext/in-memory-erpnext-inventory-writer.js";
 import type { AuthenticatedPrincipal } from "./domain/authorization.js";
 import type { ClinicalGateway } from "./ports/clinical-gateway.js";
+import type { DrugCatalogReader } from "./ports/drug-catalog-reader.js";
+import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
 import type { ErpNextBillingWriter } from "./ports/erpnext-billing-writer.js";
+import type { InventoryStatusReader } from "./ports/inventory-status-reader.js";
+import type { PrescriptionDraftRepository } from "./ports/prescription-draft-repository.js";
 import type { PrincipalResolver } from "./ports/principal-resolver.js";
 import { buildApp } from "./app.js";
 
@@ -154,6 +158,7 @@ describe("integration health", () => {
         identityRuntime: "test_injected",
         erpPlatform: "unconfigured",
         clinicErpHttp: "unconfigured",
+        clinicalWriteStores: "unconfigured",
       },
     });
   });
@@ -187,6 +192,7 @@ describe("integration health", () => {
         clinicalPlatform: "ok",
         erpPlatform: "configured",
         clinicErpHttp: "unconfigured",
+        clinicalWriteStores: "unconfigured",
       },
     });
   });
@@ -203,6 +209,39 @@ describe("integration health", () => {
     const response = await app.inject({ method: "GET", url: "/health/ready" });
     expect(response.statusCode).toBe(200);
     expect(response.json().checks.clinicErpHttp).toBe("configured");
+  });
+
+  it("reports clinical write stores as configured when assembled", async () => {
+    const app = buildApp({
+      clinicalGateway: createGateway(),
+      principalResolver: doctor,
+      runtimeResolverMode: "test_injected",
+      protectedTrafficReady: true,
+      encounterNoteRepository: {} as EncounterNoteRepository,
+      prescriptionDraftRepository: {} as PrescriptionDraftRepository,
+      drugCatalogReader: {} as DrugCatalogReader,
+      inventoryStatusReader: {} as InventoryStatusReader,
+    });
+    apps.push(app);
+    const response = await app.inject({ method: "GET", url: "/health/ready" });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().checks.clinicalWriteStores).toBe("configured");
+  });
+
+  it("keeps clinical write stores unconfigured when any store is missing", async () => {
+    const app = buildApp({
+      clinicalGateway: createGateway(),
+      principalResolver: doctor,
+      runtimeResolverMode: "test_injected",
+      protectedTrafficReady: true,
+      encounterNoteRepository: {} as EncounterNoteRepository,
+      prescriptionDraftRepository: {} as PrescriptionDraftRepository,
+      drugCatalogReader: {} as DrugCatalogReader,
+    });
+    apps.push(app);
+    const response = await app.inject({ method: "GET", url: "/health/ready" });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().checks.clinicalWriteStores).toBe("unconfigured");
   });
 
   it("replaces an unsafe correlation id", async () => {

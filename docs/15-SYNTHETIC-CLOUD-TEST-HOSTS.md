@@ -159,6 +159,8 @@ INPUT：回环 ACCEPT `8104`/`3307`/`56380`，非回环 DROP 同端口。规则 
 
 **ACI-0166：** 同一组成门禁再装配 ERP 批次 Reader 与 durable 发药核验仓储，并执行迁移 0023。未重建容器前发药 HTTP 仍可能是旧镜像。
 
+**ACI-0167：** `DATABASE_URL` 齐全时装配 durable 病历草稿与处方草稿仓储、本地药品目录与 Lite 库存状态，不再要求 `DEVELOPMENT_CLINICAL_WRITES`。`/health/ready` 的 `clinicalWriteStores` 为 `configured` 或 `unconfigured`。内存患者确认门仍不接到 `production_verified`；新建 Encounter 仍可能 `PATIENT_CONFIRMATION_GATE_UNCONFIGURED`。未重建容器前预览站仍可能是旧镜像。
+
 回退（经营机，会停合成 ERP）：
 
 ```bash

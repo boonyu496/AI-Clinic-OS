@@ -18,18 +18,13 @@ import { buildApp } from "./app.js";
 import { parseEnvironment } from "./config.js";
 import { resolveErpNextRestRuntime } from "./erpnext-runtime.js";
 import { resolveClinicErpHttpRuntime } from "./clinic-erp-http-runtime.js";
+import { resolveClinicalWriteRuntime } from "./clinical-write-runtime.js";
 import { PostgresAiDraftRepository } from "./database/ai-draft-repository.js";
-import {
-  PostgresEncounterNoteRepository,
-  PostgresSqlDatabase,
-} from "./database/encounter-note-repository.js";
+import { PostgresSqlDatabase } from "./database/encounter-note-repository.js";
 import { LocalSafetyRulePackProvider } from "./adapters/safety/local-safety-rule-pack-provider.js";
 import { loadSignedClinicP0CoreRulePack } from "./adapters/safety/signed-clinic-rule-pack-loader.js";
 import { clinicP0CoreV1ContentHash } from "./adapters/safety/clinic-p0-core-rule-pack.js";
-import { PostgresPrescriptionDraftRepository } from "./database/prescription-draft-repository.js";
 import { PostgresPrescriptionSafetyAuditRepository } from "./database/prescription-safety-audit-repository.js";
-import { LocalDrugCatalogProvider } from "./database/local-drug-catalog-provider.js";
-import { LocalInventoryStatusProvider } from "./database/local-inventory-status-provider.js";
 import { PostgresEncounterAccessAuditRepository } from "./database/encounter-access-audit-repository.js";
 import { PostgresClinicalAccessAuditRepository } from "./database/clinical-access-audit-repository.js";
 import { PostgresClinicalRecordAuditRepository } from "./database/clinical-record-audit-repository.js";
@@ -103,44 +98,40 @@ const safetyRulePackProvider = new LocalSafetyRulePackProvider(
   }),
 );
 
+const clinicalWriteRuntime = resolveClinicalWriteRuntime({
+  ...(databaseDependencies ? { database: databaseDependencies.database } : {}),
+});
+
 const constructionNoteDependencies =
   environment.DEVELOPMENT_CLINICAL_WRITES &&
   databaseDependencies &&
   environment.DEVELOPMENT_CLINICIAN_ID &&
   environment.DEVELOPMENT_TENANT_ID &&
   environment.DEVELOPMENT_CLINIC_ID
-    ? (() => {
-        const { database } = databaseDependencies;
-        return {
-          encounterNoteRepository: new PostgresEncounterNoteRepository(
-            database,
+    ? {
+        principalResolver: new FixedDevelopmentPrincipalResolver(
+          environment.DEVELOPMENT_CLINICIAN_ID,
+          environment.DEVELOPMENT_TENANT_ID,
+          environment.DEVELOPMENT_CLINIC_ID,
+        ),
+        patientConfirmationGate: new InMemoryPatientConfirmationGate(),
+        patientConfirmationAuditRepository:
+          new PostgresPatientConfirmationAuditRepository(
+            databaseDependencies.database,
           ),
-          prescriptionDraftRepository: new PostgresPrescriptionDraftRepository(
-            database,
-          ),
-          principalResolver: new FixedDevelopmentPrincipalResolver(
-            environment.DEVELOPMENT_CLINICIAN_ID,
-            environment.DEVELOPMENT_TENANT_ID,
-            environment.DEVELOPMENT_CLINIC_ID,
-          ),
-          drugCatalogReader: new LocalDrugCatalogProvider(database),
-          inventoryStatusReader: new LocalInventoryStatusProvider(database),
-          patientConfirmationGate: new InMemoryPatientConfirmationGate(),
-          patientConfirmationAuditRepository:
-            new PostgresPatientConfirmationAuditRepository(database),
-        };
-      })()
+      }
     : undefined;
 
 const aiDraftDependencies =
-  constructionNoteDependencies &&
+  environment.DEVELOPMENT_CLINICAL_WRITES &&
+  clinicalWriteRuntime &&
   databaseDependencies &&
   environment.AI_SYNTHETIC_PROVIDER_ENABLED &&
   environment.DEEPSEEK_API_KEY
     ? (() => {
         const repository = new PostgresAiDraftRepository(
           databaseDependencies.database,
-          constructionNoteDependencies.encounterNoteRepository,
+          clinicalWriteRuntime.encounterNoteRepository,
         );
         const provider = new DeepSeekProviderAdapter({
           apiKey: environment.DEEPSEEK_API_KEY,
@@ -282,15 +273,17 @@ const app = buildApp({
     process.env.CLINICAL_AUDIT_OPERATION_KEY ||
     "managed-clinical-audit-operation-key",
   ...(clinicalWriteIntentRepository ? { clinicalWriteIntentRepository } : {}),
+  ...(clinicalWriteRuntime
+    ? {
+        encounterNoteRepository: clinicalWriteRuntime.encounterNoteRepository,
+        prescriptionDraftRepository:
+          clinicalWriteRuntime.prescriptionDraftRepository,
+        drugCatalogReader: clinicalWriteRuntime.drugCatalogReader,
+        inventoryStatusReader: clinicalWriteRuntime.inventoryStatusReader,
+      }
+    : {}),
   ...(constructionNoteDependencies
     ? {
-        encounterNoteRepository:
-          constructionNoteDependencies.encounterNoteRepository,
-        prescriptionDraftRepository:
-          constructionNoteDependencies.prescriptionDraftRepository,
-        drugCatalogReader: constructionNoteDependencies.drugCatalogReader,
-        inventoryStatusReader:
-          constructionNoteDependencies.inventoryStatusReader,
         patientConfirmationGate:
           constructionNoteDependencies.patientConfirmationGate,
         patientConfirmationAuditRepository:

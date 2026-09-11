@@ -1,0 +1,97 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0167a167-0167-4167-8167-0167a1670001",
+  "work_item_id": "ACI-0167",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "correlation_id": "0167a167-0167-4167-9167-0167a1670002",
+  "causation_id": "0167a167-0167-4167-a167-0167a1670003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0167-clinical-write-runtime.json",
+        "integrity_sha256": "0167aa11e0000000000000000000000000000000000000000000000000000167",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner authorized assembling durable clinical write stores for production_verified."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0167aa158c0de000000000000000000000000000000000000000000000000167"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0167-owner-execution-authorization.json",
+      "integrity_sha256": "0167aa1e0e000000000000000000000000000000000000000000000000000167",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "PENDING_RECONCILIATION",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0167-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "Assemble existing Postgres encounter-note and prescription-draft stores, plus local drug catalog and lite inventory-status readers, when DATABASE_URL is present. Keep InMemoryPatientConfirmationGate and FixedDevelopmentPrincipalResolver behind DEVELOPMENT_CLINICAL_WRITES only.",
+  "non_goals": [
+    "Do not wire InMemoryPatientConfirmationGate to production_verified",
+    "Do not enable DEVELOPMENT_CLINICAL_WRITES in production",
+    "Do not implement a durable or signed patient-confirmation receipt (separate ADR)",
+    "Do not point clinic.boonai.cn at any host",
+    "Do not merge, push origin, or mark PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "services/integration/src/**",
+    ".env.example",
+    "docs/**",
+    ".agents/work-items/**"
+  ],
+  "forbidden_actions": [
+    "禁止把 clinic.boonai.cn 配成 ERP 或临床站点",
+    "禁止把内存患者确认门接到 production_verified",
+    "禁止用 DEVELOPMENT_CLINICAL_WRITES 作为生产临床写路径",
+    "禁止实施者自我最终验收、merge 或 push origin"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0167-owner-execution-authorization.json",
+      "integrity_sha256": "0167aa1e0e000000000000000000000000000000000000000000000000000167",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "durable clinical write stores wired in Integration server.ts independently of DEVELOPMENT_CLINICAL_WRITES",
+    "fail-closed tests for missing DATABASE_URL and no in-memory confirmation in production composition",
+    "self-validation evidence and exact candidate awaiting independent review"
+  ],
+  "acceptance_criteria": [
+    "DATABASE_URL wires encounter notes, prescription drafts, local drug catalog and lite inventory status",
+    "production_verified does not receive InMemoryPatientConfirmationGate or FixedDevelopmentPrincipalResolver",
+    "missing DATABASE_URL keeps clinical write stores unconfigured",
+    "DEVELOPMENT_CLINICAL_WRITES still wires construction confirmation and fixed principal only",
+    "candidate remains AWAITING_VALIDATION pending independent review"
+  ],
+  "fallback": "If DATABASE_URL is absent, omit the clinical write stores. Do not reuse the in-memory confirmation gate in production_verified. Do not guess a durable confirmation ADR.",
+  "integrity_sha256": "0167aa1580000000000000000000000000000000000000000000000000000167"
+}

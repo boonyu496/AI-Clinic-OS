@@ -1,3 +1,4 @@
+| ACI-0167 | READY_FOR_IMPLEMENTATION | cursor@host 领取隔离候选：把 Postgres 病历草稿与处方草稿仓储从 DEVELOPMENT_CLINICAL_WRITES 拆出。未 merge、未 push origin、未 deploy。 |
 | ACI-0166 | AWAITING_VALIDATION | cursor@host 实施者自证 TESTED；候选 `6792bce0ccba4a85180f823359d75b7398c47789`（`cursor/aci-0166-erp-batch-dispense`）待 antigravity@host 独立复核。未 merge、未 push origin、未 deploy。 |
 | ACI-0165 | ACCEPTED | VR-016501 PASS 后经项目所有者最终人工验收并授权本地 ff-only 合入；HTTP BillingProvider、durable 过账仓储与诊所 ERP 映射已写入 Integration 组成；未 push origin、未 deploy。 |
 | ACI-0164 | ACCEPTED | VR-016401 PASS 后经项目所有者最终人工验收并授权本地 ff-only 合入；ERP REST writers 写入 Integration 组成（loopback `127.0.0.1:8104` + `Host: lab.localhost`），/health/ready 呈现 erpPlatform，两机事实已收录 docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md；未 push origin、未 deploy。 |

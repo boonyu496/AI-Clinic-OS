@@ -151,6 +151,23 @@ corepack pnpm --filter @ai-clinic/integration exec vitest run src/clinic-erp-map
 corepack pnpm --filter @ai-clinic/integration exec vitest run src/adapters/erpnext/erpnext-rest-inventory-reader.test.ts src/database/dispense-verification-repository.test.ts src/clinic-erp-http-runtime.test.ts src/database/migration-numbering.test.ts
 ```
 
+## Integration durable 临床写仓储（ACI-0167）
+
+当 `DATABASE_URL` 存在时，Integration 装配：
+
+- durable `PostgresEncounterNoteRepository`
+- durable `PostgresPrescriptionDraftRepository`
+- `LocalDrugCatalogProvider`
+- `LocalInventoryStatusProvider`
+
+该组成与 `DEVELOPMENT_CLINICAL_WRITES` 无关，因此 `IAM_RUNTIME_MODE=production_verified` 也可打开病历草稿、处方草稿、药品目录与 Lite 库存状态 HTTP。缺数据库时保持 `503 CLINICAL_NOTE_WORKFLOW_UNCONFIGURED` / `PRESCRIPTION_WORKFLOW_UNCONFIGURED` / `DRUG_CATALOG_UNCONFIGURED` / `INVENTORY_STATUS_UNCONFIGURED`。`/health/ready` 增加 `clinicalWriteStores=configured|unconfigured`。
+
+`InMemoryPatientConfirmationGate` 与 `FixedDevelopmentPrincipalResolver` 仍只在 `DEVELOPMENT_CLINICAL_WRITES=true` 且 `NODE_ENV=development` 时接线。生产不得复用内存确认门；新建 Encounter 在生产仍失败关闭，直到独立 ADR 决定持久化或签名回执。不是 `PRODUCTION-READY`。
+
+```powershell
+corepack pnpm --filter @ai-clinic/integration exec vitest run src/clinical-write-runtime.test.ts src/app.test.ts
+```
+
 ## P0 试点边界
 
 计划采用 Docker Compose + reverse proxy；Medplum、ERPNext/Marley、数据库、对象存储和自研服务保持独立容器/服务。P0 不引入 Kubernetes、Service Mesh、Kafka、OpenSearch 或 Neo4j。

@@ -152,6 +152,17 @@ function clinicErpHttpCheck(
     : "unconfigured";
 }
 
+function clinicalWriteStoresCheck(
+  options: BuildAppOptions,
+): "configured" | "unconfigured" {
+  return options.encounterNoteRepository &&
+    options.prescriptionDraftRepository &&
+    options.drugCatalogReader &&
+    options.inventoryStatusReader
+    ? "configured"
+    : "unconfigured";
+}
+
 function requestIdFromHeader(header: string | string[] | undefined): string {
   if (typeof header === "string" && CORRELATION_ID_PATTERN.test(header)) {
     return header;
@@ -281,6 +292,7 @@ export function buildApp(options: BuildAppOptions = {}) {
             : (options.runtimeResolverMode ?? "disabled"),
           erpPlatform: erpPlatformCheck(options),
           clinicErpHttp: clinicErpHttpCheck(options),
+          clinicalWriteStores: clinicalWriteStoresCheck(options),
         },
       });
     }
@@ -298,6 +310,7 @@ export function buildApp(options: BuildAppOptions = {}) {
           identityRuntime: options.runtimeResolverMode ?? "test_injected",
           erpPlatform: erpPlatformCheck(options),
           clinicErpHttp: clinicErpHttpCheck(options),
+          clinicalWriteStores: clinicalWriteStoresCheck(options),
         },
       };
     } catch {
@@ -312,6 +325,7 @@ export function buildApp(options: BuildAppOptions = {}) {
           identityRuntime: options.runtimeResolverMode ?? "unknown",
           erpPlatform: erpPlatformCheck(options),
           clinicErpHttp: clinicErpHttpCheck(options),
+          clinicalWriteStores: clinicalWriteStoresCheck(options),
         },
       });
     }

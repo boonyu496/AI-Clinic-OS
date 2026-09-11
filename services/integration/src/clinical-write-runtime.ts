@@ -1,0 +1,34 @@
+import { LocalDrugCatalogProvider } from "./database/local-drug-catalog-provider.js";
+import { LocalInventoryStatusProvider } from "./database/local-inventory-status-provider.js";
+import {
+  PostgresEncounterNoteRepository,
+  type TransactionalSqlExecutor,
+} from "./database/encounter-note-repository.js";
+import { PostgresPrescriptionDraftRepository } from "./database/prescription-draft-repository.js";
+import type { DrugCatalogReader } from "./ports/drug-catalog-reader.js";
+import type { InventoryStatusReader } from "./ports/inventory-status-reader.js";
+import type { PrescriptionDraftRepository } from "./ports/prescription-draft-repository.js";
+
+export interface ClinicalWriteRuntime {
+  encounterNoteRepository: PostgresEncounterNoteRepository;
+  prescriptionDraftRepository: PrescriptionDraftRepository;
+  drugCatalogReader: DrugCatalogReader;
+  inventoryStatusReader: InventoryStatusReader;
+}
+
+export function resolveClinicalWriteRuntime(input: {
+  database?: TransactionalSqlExecutor;
+}): ClinicalWriteRuntime | undefined {
+  if (!input.database) return undefined;
+
+  return {
+    encounterNoteRepository: new PostgresEncounterNoteRepository(
+      input.database,
+    ),
+    prescriptionDraftRepository: new PostgresPrescriptionDraftRepository(
+      input.database,
+    ),
+    drugCatalogReader: new LocalDrugCatalogProvider(input.database),
+    inventoryStatusReader: new LocalInventoryStatusProvider(input.database),
+  };
+}
