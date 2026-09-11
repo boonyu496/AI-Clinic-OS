@@ -44,6 +44,17 @@ export const AUDIT_COVERAGE_CATALOG: readonly AuditCoverageEntry[] = [
     failClosedEvidence: "services/integration/src/routes/encounters.test.ts",
   },
   {
+    family: "ENCOUNTER",
+    event: "ENCOUNTER_COMPLETED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/database/clinical-write-intent-repository.ts",
+      "services/integration/src/application/encounter-completion-application-service.ts",
+    ],
+    failClosedEvidence:
+      "services/integration/src/application/encounter-completion-application-service.test.ts",
+  },
+  {
     family: "PATIENT_MATCH",
     event: "PATIENT_CONFIRMATION_RECORDED",
     status: "IMPLEMENTED",

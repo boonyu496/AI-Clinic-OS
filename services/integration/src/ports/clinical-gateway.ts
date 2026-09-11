@@ -36,6 +36,18 @@ export interface ClinicalGateway {
     context: RequestContext,
     encounterId: string,
   ): Promise<DoctorWorkspace>;
+  getEncounterLifecycle?(
+    context: RequestContext,
+    encounterId: string,
+  ): Promise<EncounterLifecycle>;
+  completeEncounter?(
+    input: CompleteEncounterInput,
+  ): Promise<CompletedEncounter>;
+  findCompletedEncounterByIdempotencyReference?(
+    context: RequestContext,
+    patientId: string,
+    idempotencyReference: string,
+  ): Promise<CompletedEncounter | undefined>;
   syncFormalNote?(input: FormalNoteSyncInput): Promise<FormalNoteSyncResult>;
   syncFormalMedicationRequest?(
     input: FormalMedicationRequestSyncInput,
@@ -46,6 +58,32 @@ export interface ClinicalGateway {
   queryMedicationDispense?(
     input: MedicationDispenseQueryInput,
   ): Promise<MedicationDispenseSyncResult | undefined>;
+}
+
+export interface EncounterLifecycle {
+  id: string;
+  patientId: string;
+  status: "in-progress" | "finished";
+  startedAt: string;
+  endedAt?: string;
+  version: string;
+}
+
+export interface CompleteEncounterInput {
+  context: RequestContext;
+  encounterId: string;
+  patientId: string;
+  completedAt: string;
+  idempotencyReference: string;
+}
+
+export interface CompletedEncounter {
+  id: string;
+  patientId: string;
+  status: "finished";
+  startedAt: string;
+  endedAt: string;
+  version: string;
 }
 
 export interface FormalNoteSyncInput {

@@ -55,3 +55,9 @@ ScribeSession、TranscriptSegment、ClinicalFact 和 DraftClinicalNote 属于辅
 - `REJECTED`。
 
 只有医生确认的字段才能转换为正式 FHIR 内容；转换过程记录来源 segment、模型版本、确认人和确认时间。
+
+## ACI-0178 Encounter 完成
+
+- Medplum/FHIR `Encounter` 仍是接诊状态唯一事实源。医生显式完成时仅允许把同 tenant/clinic、当前 `in-progress` 的资源条件更新为 `finished`，并写入服务器 UTC `period.end`；不得由收费、发药或前端状态自动完成。
+- 更新使用当前 `meta.versionId` 的 `If-Match`，并附加散列幂等引用 tag。版本冲突返回 `ENCOUNTER_VERSION_CONFLICT`；已结束但不属于同一幂等结果的 Encounter 不得重放为成功。
+- 完成前必须重新核验患者确认、正式病历、当前 Encounter 的 confirmed + active `Condition`、处方决策、收费过账与发药/库存终态。Integration 仅保存最小审计/对账引用，不成为第二套 Encounter 状态源。

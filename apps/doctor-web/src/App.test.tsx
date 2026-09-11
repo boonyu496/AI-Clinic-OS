@@ -1209,7 +1209,7 @@ describe("Doctor Web patient slice", () => {
       clinicId: "clinic-a",
       history: [],
     };
-    const fetchMock = vi.fn((url: string) => {
+    const fetchMock = vi.fn((url: string, init?: RequestInit) => {
       if (url.includes("/workspace")) {
         return Promise.resolve(jsonResponse({ data: { workspace } }));
       }
@@ -1288,6 +1288,21 @@ describe("Doctor Web patient slice", () => {
           }),
         );
       }
+      if (url.endsWith("/complete") && init?.method === "POST") {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              encounter: {
+                ...workspace.currentEncounter,
+                status: "finished",
+                endedAt: "2026-08-22T01:00:00.000Z",
+                version: "8",
+              },
+              replayed: false,
+            },
+          }),
+        );
+      }
       return Promise.resolve(jsonResponse({ data: { draft: null } }));
     });
     vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
@@ -1299,8 +1314,24 @@ describe("Doctor Web patient slice", () => {
       await screen.findByText("发药已核验，ERP 库存已扣减"),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("尚未接线；不会根据收费或发药自动结束 Encounter"),
+      screen.getByText("未完成；仅医生显式操作且服务端全部前置核验通过后更新"),
     ).toBeInTheDocument();
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    fireEvent.click(screen.getByRole("button", { name: "完成接诊" }));
+    expect(await screen.findByText(/已由医生显式完成/)).toBeInTheDocument();
+    const completionCall = fetchMock.mock.calls.find(([url, init]) => {
+      const request = init as RequestInit | undefined;
+      return String(url).endsWith("/complete") && request?.method === "POST";
+    });
+    expect(completionCall).toBeDefined();
+    expect((completionCall?.[1] as RequestInit).body).toBe(
+      JSON.stringify({ acknowledged: true }),
+    );
+    expect(
+      ((completionCall?.[1] as RequestInit).headers as Record<string, string>)[
+        "Idempotency-Key"
+      ],
+    ).toMatch(/^encounter-complete-/);
   });
 
   it("keeps the AI candidate separate until a doctor reviews and explicitly applies it", async () => {

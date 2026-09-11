@@ -44,6 +44,7 @@
 32. `ACI-0175` 医生工作台收费/发药任务行已通过 VR-017501 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。只读聚合当前 Encounter 收费状态并复用既有发药/库存事实；不自动执行正式动作，不结束 Encounter。未 push origin、未 deploy。
 33. `ACI-0176` 医生工作台当前 Encounter 诊断确认状态已通过 VR-017601 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。只复用 ACI-0116 已审计临床历史，并以精确 Encounter 引用识别既有 confirmed + active FHIR Condition；不提供诊断写入。未 push origin、未 deploy。
 34. `ACI-0177` 统一候选全仓 Prettier 门禁修复已通过 VR-017701 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。机械格式化恢复全仓 format:check 全绿。未 push origin、未 deploy。
+35. 项目所有者已明确指令开始闭环医生工作台最后任务行“接诊完成”；`ACI-0178` 仅获开发/测试授权，必须形成非自动、失败关闭、可恢复审计的独立候选，仍需非 `codex@vm` 主体复核与所有者最终验收。
 
 ## 推荐顺序
 
@@ -82,9 +83,10 @@
 |   22 | `ACI-0175` 工作台收费/发药任务行           | `ACCEPTED`                   | VR-017501 PASS、所有者最终人工验收并授权本地合入；未 push origin                     |
 |   23 | `ACI-0176` 工作台本接诊诊断确认状态        | `ACCEPTED`                   | VR-017601 PASS、所有者最终人工验收并授权本地合入；未 push origin                     |
 |   24 | `ACI-0177` 统一候选全仓格式门禁            | `ACCEPTED`                   | VR-017701 PASS、所有者最终人工验收并授权本地合入；未 push origin                     |
-|   25 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
-|   26 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
-|   27 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |
+|   25 | `ACI-0178` 工作台接诊完成                  | `IMPLEMENTED_CANDIDATE`      | 实施者自验后须非 `codex@vm` exact-SHA 独立复核；未授权 merge/push/deploy             |
+|   26 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
+|   27 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
+|   28 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |
 
 ## ACI-0158 执行边界
 
@@ -232,6 +234,13 @@
 - JSON 结构、Markdown 内容与 JavaScript AST 必须在格式化前后保持等价；任一语义核对失败即停止。
 - 本任务是 LOW 风险格式门禁修复，不签发或替代 ACI-0175/0176 的独立 ValidationReport，也不改变它们的 `AWAITING_VALIDATION` 状态。
 - 不实施缺少已批准合同的 Encounter 完成动作；不授权 merge、push origin 或 deploy。
+
+## ACI-0178 执行边界
+
+- 只允许医生显式提交；收费、发药或前端任务行状态不得自动触发。FHIR Encounter 是唯一状态事实源，Integration 只保存最小幂等/审计/对账引用。
+- 服务端必须重新核验当前 tenant/clinic 的患者确认、正式病历、当前 Encounter confirmed + active 诊断、处方签署或明确拒绝、收费已过账/欠款/作废，以及签署处方对应发药/库存已完成、退回或明确取消剩余。任一未知、草稿、部分未决或待对账状态均失败关闭。
+- 仅同范围 `DOCTOR + PHYSICIAN + PractitionerRole` 可用 `Idempotency-Key` 和显式确认把 `in-progress` 条件更新为 `finished` + UTC `period.end`；版本冲突、审计失败和 timeout-after-success 必须保持可恢复且不得重复写。
+- 不创建/修改诊断、病历、处方、收费、发药或库存事实；不使用真实数据；实施者 `codex@vm` 不得自我最终验收、merge、push origin 或 deploy。
 
 ## ACI-0174 执行边界
 

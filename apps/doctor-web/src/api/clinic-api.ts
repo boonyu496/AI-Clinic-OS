@@ -16,6 +16,15 @@ export interface EncounterSummary {
   startedAt: string;
 }
 
+export interface CompletedEncounter {
+  id: string;
+  patientId: string;
+  status: "finished";
+  startedAt: string;
+  endedAt: string;
+  version: string;
+}
+
 export interface PatientConfirmationReceipt {
   id: string;
   patientId: string;
@@ -1428,6 +1437,23 @@ export async function startEncounter(
     body: JSON.stringify({ patientId, confirmationId }),
   });
   return response.data.encounter;
+}
+
+export async function completeEncounter(
+  encounterId: string,
+  idempotencyKey: string,
+): Promise<{ encounter: CompletedEncounter; replayed: boolean }> {
+  const response = await apiRequest<{
+    data: { encounter: CompletedEncounter; replayed: boolean };
+  }>(`/v1/encounters/${encodeURIComponent(encounterId)}/complete`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": idempotencyKey,
+    },
+    body: JSON.stringify({ acknowledged: true }),
+  });
+  return response.data;
 }
 
 export interface PrescriptionLineInput {

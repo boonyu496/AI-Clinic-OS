@@ -90,3 +90,4 @@ ACI-0110 显示偏好更新使用 `DISPLAY_PREFERENCE_UPDATED`。事件记录 ac
 ## AI 专项
 
 保存 `ai_run_id`、model/provider/version、prompt version、knowledge snapshot、evidence IDs、rule version、input/output hash 和医生最终操作。不得仅保存最终文本而丢失生成条件。
+ACI-0178 接诊完成复用 `clinical_write_intent` / `clinical_write_audit_event`，记录 `ENCOUNTER_COMPLETION_WRITE_INTENT`、`ENCOUNTER_COMPLETED` 与必要的 `CLINICAL_WRITE_RECONCILED`。只保存 actor/role、tenant/clinic、patient/encounter 标识、correlation ID、散列幂等引用、FHIR version、结果和稳定失败码；不得保存病历、诊断、处方行、金额、库存数量或原始幂等键。intent 不可写时不得读取其余前置事实或更新 FHIR；结果未知必须保留为可对账状态。

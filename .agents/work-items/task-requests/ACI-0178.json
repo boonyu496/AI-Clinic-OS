@@ -1,0 +1,101 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0178a178-0178-4178-8178-0178a1780001",
+  "work_item_id": "ACI-0178",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "correlation_id": "0178a178-0178-4178-9178-0178a1780002",
+  "causation_id": "0178a178-0178-4178-a178-0178a1780003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0178-encounter-complete.json",
+        "integrity_sha256": "a178a178a178a178a178a178a178a178a178a178a178a178a178a178a178a178",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner explicitly directed implementation of the Doctor Workspace Encounter Complete row."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "1178117811781178117811781178117811781178117811781178117811781178"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0178-owner-execution-authorization.json",
+      "integrity_sha256": "c178c178c178c178c178c178c178c178c178c178c178c178c178c178c178c178",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0178-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "Allow an authorized doctor to explicitly complete the current Encounter only after server-side verification of all formal clinical and operational prerequisites.",
+  "non_goals": [
+    "Do not automatically complete an Encounter from task-row state",
+    "Do not create diagnosis, note, prescription, billing, dispensing or inventory facts",
+    "Do not use real patient data, merge, push, deploy or mark PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/**",
+    "services/integration/src/**",
+    "docs/03-FHIR-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**"
+  ],
+  "forbidden_actions": [
+    "禁止客户端决定权威完成条件",
+    "禁止审计失败、读取未知或库存待对账时更新 FHIR",
+    "禁止实施者自我最终验收、merge、push origin 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0178-owner-execution-authorization.json",
+      "integrity_sha256": "c178c178c178c178c178c178c178c178c178c178c178c178c178c178c178c178",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "server-owned encounter completion policy",
+    "versioned and idempotent FHIR Encounter finished update",
+    "recoverable append-only completion audit",
+    "explicit Doctor Workspace completion control",
+    "exact candidate awaiting independent review"
+  ],
+  "acceptance_criteria": [
+    "only an authorized physician with PractitionerRole can explicitly complete",
+    "all clinical and operational prerequisites are re-read on the server and fail closed",
+    "FHIR update uses If-Match and hashed idempotency recovery",
+    "timeout-after-success never causes a second update",
+    "candidate remains pending independent review by a non-codex@vm principal"
+  ],
+  "fallback": "If any prerequisite, audit or platform dependency is unavailable, keep the Encounter in-progress and continue the existing manual clinic workflow.",
+  "integrity_sha256": "b178b178b178b178b178b178b178b178b178b178b178b178b178b178b178b178"
+}

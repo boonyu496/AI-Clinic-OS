@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0178",
+  "title": "ACI-0178 医生工作台接诊完成（Encounter Complete）",
+  "construction_phase": "INTEGRATION",
+  "status": "IMPLEMENTED_CANDIDATE",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "由医生显式完成当前 Encounter；服务端核验全部既有临床与经营前置事实，以可恢复审计条件更新 FHIR finished。",
+  "non_goals": [
+    "不自动结束 Encounter",
+    "不创建或修改诊断、病历、处方、收费、发药、库存事实",
+    "不使用真实数据",
+    "不自我验收、merge、push origin、deploy 或标记 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/**",
+    "services/integration/src/**",
+    "docs/03-FHIR-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**"
+  ],
+  "forbidden_actions": [
+    "禁止根据收费、发药或前端状态自动结束 Encounter",
+    "禁止读取未知、审计失败或待对账时写入 finished",
+    "禁止实施者自我最终验收、merge、push origin 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "doctor-only explicit completion with physician qualification and PractitionerRole",
+    "server-side fail-closed prerequisite verification",
+    "If-Match FHIR update with UTC period.end and hashed idempotency tag",
+    "durable intent and timeout-after-success reconciliation",
+    "independent exact-SHA review before acceptance"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@vm",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0178-encounter-complete.json",
+    "integrity_sha256": "a178a178a178a178a178a178a178a178a178a178a178a178a178a178a178a178"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0178.json",
+    "integrity_sha256": "b178b178b178b178b178b178b178b178b178b178b178b178b178b178b178b178"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0178-owner-execution-authorization.json",
+    "integrity_sha256": "c178c178c178c178c178c178c178c178c178c178c178c178c178c178c178c178"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0178.json",
+    "integrity_sha256": "e178e178e178e178e178e178e178e178e178e178e178e178e178e178e178e178"
+  },
+  "validation_report_ref": null,
+  "final_approval_record": null,
+  "delivery_merge_authorization": null,
+  "dependencies": ["ACI-0172", "ACI-0173", "ACI-0174", "ACI-0175", "ACI-0176"],
+  "notes": "Owner-authorized development/test candidate. Targeted tests pass; full validation and independent review remain pending.",
+  "integrity_sha256": "d178d178d178d178d178d178d178d178d178d178d178d178d178d178d178d178"
+}

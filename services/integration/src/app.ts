@@ -384,6 +384,30 @@ export function buildApp(options: BuildAppOptions = {}) {
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
       : {}),
+    ...(options.clinicalRecordGateway
+      ? { clinicalRecordGateway: options.clinicalRecordGateway }
+      : {}),
+    ...(options.clinicalWriteIntentRepository
+      ? { clinicalWriteIntentRepository: options.clinicalWriteIntentRepository }
+      : {}),
+    ...(options.encounterNoteRepository
+      ? { encounterNoteRepository: options.encounterNoteRepository }
+      : {}),
+    ...(options.prescriptionDraftRepository
+      ? { prescriptionDraftRepository: options.prescriptionDraftRepository }
+      : {}),
+    ...(options.billingProvider
+      ? { billingProvider: options.billingProvider }
+      : {}),
+    ...(options.dispenseVerificationRepository
+      ? {
+          dispenseVerificationRepository:
+            options.dispenseVerificationRepository,
+        }
+      : {}),
+    ...(options.stockPostingRepository
+      ? { stockPostingRepository: options.stockPostingRepository }
+      : {}),
     ...(options.patientConfirmationGate
       ? { patientConfirmationGate: options.patientConfirmationGate }
       : {}),

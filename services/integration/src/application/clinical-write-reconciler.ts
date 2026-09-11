@@ -1,9 +1,11 @@
 import type { ClinicalRecordGateway } from "../ports/clinical-record-gateway.js";
+import type { ClinicalGateway } from "../ports/clinical-gateway.js";
 import type { ClinicalWriteIntentRepository } from "../ports/clinical-write-intent-repository.js";
 
 export class ClinicalWriteReconciler {
   constructor(
-    private readonly gateway: ClinicalRecordGateway,
+    private readonly gateway: ClinicalRecordGateway &
+      Pick<ClinicalGateway, "findCompletedEncounterByIdempotencyReference">,
     private readonly repository: ClinicalWriteIntentRepository,
   ) {}
 
@@ -18,6 +20,32 @@ export class ClinicalWriteReconciler {
     let failed = 0;
     for (const candidate of candidates) {
       try {
+        if (candidate.operation === "ENCOUNTER_COMPLETE") {
+          if (
+            !candidate.encounterId ||
+            !this.gateway.findCompletedEncounterByIdempotencyReference
+          ) {
+            failed += 1;
+            continue;
+          }
+          const encounter =
+            await this.gateway.findCompletedEncounterByIdempotencyReference(
+              candidate.context,
+              candidate.patientId,
+              candidate.idempotencyReference,
+            );
+          if (!encounter || encounter.id !== candidate.encounterId) continue;
+          await this.repository.recordSuccess({
+            intentId: candidate.intentId,
+            eventType: "CLINICAL_WRITE_RECONCILED",
+            resourceType: "Encounter",
+            resourceId: encounter.id,
+            resourceVersion: encounter.version,
+            correlationId,
+          });
+          reconciled += 1;
+          continue;
+        }
         const isVital = candidate.operation === "VITAL_SIGN_RECORD";
         const resource = isVital
           ? await this.gateway.findVitalSignByIdempotencyReference(

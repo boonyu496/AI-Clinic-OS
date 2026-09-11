@@ -45,6 +45,9 @@ import type {
 import { AppError } from "../../errors.js";
 import type {
   ClinicalGateway,
+  CompleteEncounterInput,
+  CompletedEncounter,
+  EncounterLifecycle,
   FormalMedicationRequestSyncInput,
   FormalMedicationRequestSyncResult,
   FormalNoteSyncInput,
@@ -94,6 +97,10 @@ export interface MedplumTransport {
   conditionalCreateEncounter(
     encounter: Encounter,
     query: string,
+  ): Promise<IdentifiedEncounter>;
+  updateEncounter?(
+    encounter: IdentifiedEncounter,
+    version: string,
   ): Promise<IdentifiedEncounter>;
   searchObservations(
     query: Record<string, string | number>,
@@ -220,6 +227,15 @@ class AuthenticatedMedplumTransport implements MedplumTransport {
   ): Promise<IdentifiedEncounter> {
     await this.authenticate();
     return this.client.createResourceIfNoneExist(encounter, query);
+  }
+
+  async updateEncounter(
+    encounter: IdentifiedEncounter,
+    version: string,
+  ): Promise<IdentifiedEncounter> {
+    return this.client.updateResource(encounter, {
+      headers: { "If-Match": `W/\"${version}\"` },
+    });
   }
 
   async searchObservations(
@@ -420,6 +436,46 @@ function toEncounterSummary(encounter: IdentifiedEncounter): EncounterSummary {
     status: "in-progress",
     startedAt: encounter.period?.start ?? new Date().toISOString(),
   };
+}
+
+function toEncounterLifecycle(
+  encounter: IdentifiedEncounter,
+): EncounterLifecycle {
+  const patientId = encounterPatientId(encounter);
+  if (
+    !patientId ||
+    (encounter.status !== "in-progress" && encounter.status !== "finished")
+  ) {
+    throw new AppError(
+      409,
+      "ENCOUNTER_NOT_ACTIVE",
+      "当前 Encounter 不处于可完成的接诊状态。",
+      false,
+    );
+  }
+  return {
+    id: encounter.id,
+    patientId,
+    status: encounter.status,
+    startedAt: encounter.period?.start ?? new Date().toISOString(),
+    ...(encounter.period?.end ? { endedAt: encounter.period.end } : {}),
+    version: resourceVersion(encounter),
+  };
+}
+
+function toCompletedEncounter(
+  encounter: IdentifiedEncounter,
+): CompletedEncounter {
+  const lifecycle = toEncounterLifecycle(encounter);
+  if (lifecycle.status !== "finished" || !lifecycle.endedAt) {
+    throw new AppError(
+      502,
+      "CLINICAL_PLATFORM_INVALID_RESPONSE",
+      "临床数据平台未返回完整的接诊完成状态。",
+      false,
+    );
+  }
+  return { ...lifecycle, status: "finished", endedAt: lifecycle.endedAt };
 }
 
 function toPatientSafetyProfile(
@@ -1035,6 +1091,132 @@ export class MedplumClinicalGateway
   ): Promise<EncounterSummary> {
     const encounter = await this.readEncounterWithScope(context, encounterId);
     return toEncounterSummary(encounter);
+  }
+
+  async getEncounterLifecycle(
+    context: RequestContext,
+    encounterId: string,
+  ): Promise<EncounterLifecycle> {
+    return toEncounterLifecycle(
+      await this.readEncounterWithScope(context, encounterId),
+    );
+  }
+
+  async completeEncounter(
+    input: CompleteEncounterInput,
+  ): Promise<CompletedEncounter> {
+    const encounter = await this.readEncounterWithScope(
+      input.context,
+      input.encounterId,
+    );
+    const lifecycle = toEncounterLifecycle(encounter);
+    if (
+      lifecycle.patientId !== input.patientId ||
+      lifecycle.status !== "in-progress"
+    ) {
+      throw new AppError(
+        409,
+        "ENCOUNTER_NOT_ACTIVE",
+        "当前 Encounter 已不处于进行中状态，未重复完成。",
+        false,
+      );
+    }
+    if (!this.transport.updateEncounter) {
+      throw new AppError(
+        503,
+        "CLINICAL_PLATFORM_WRITE_UNCONFIGURED",
+        "临床数据平台未配置 Encounter 条件更新能力。",
+        false,
+      );
+    }
+    const tags = [
+      ...(encounter.meta?.tag ?? []).filter(
+        (tag) =>
+          !(
+            tag.system === REQUEST_TAG_SYSTEM &&
+            tag.code === input.idempotencyReference
+          ),
+      ),
+      { system: REQUEST_TAG_SYSTEM, code: input.idempotencyReference },
+    ];
+    let updated: IdentifiedEncounter;
+    try {
+      updated = await this.fromMedplum(() =>
+        this.transport.updateEncounter!(
+          {
+            ...encounter,
+            status: "finished",
+            period: {
+              ...(encounter.period ?? {}),
+              start: encounter.period?.start ?? lifecycle.startedAt,
+              end: input.completedAt,
+            },
+            meta: { ...(encounter.meta ?? {}), tag: tags },
+          },
+          lifecycle.version,
+        ),
+      );
+    } catch (error) {
+      if (
+        isMedplumVersionConflict(error) ||
+        (error instanceof AppError && isMedplumVersionConflict(error.cause))
+      ) {
+        throw new AppError(
+          409,
+          "ENCOUNTER_VERSION_CONFLICT",
+          "接诊状态已被其他操作更新，请刷新后重新核验。",
+          false,
+          { cause: error },
+        );
+      }
+      throw error;
+    }
+    if (
+      updated.id !== input.encounterId ||
+      !hasScope(updated, input.context) ||
+      encounterPatientId(updated) !== input.patientId ||
+      !updated.meta?.tag?.some(
+        (tag) =>
+          tag.system === REQUEST_TAG_SYSTEM &&
+          tag.code === input.idempotencyReference,
+      )
+    ) {
+      invalidClinicalResponse();
+    }
+    return toCompletedEncounter(updated);
+  }
+
+  async findCompletedEncounterByIdempotencyReference(
+    context: RequestContext,
+    patientId: string,
+    idempotencyReference: string,
+  ): Promise<CompletedEncounter | undefined> {
+    const matches = await this.fromMedplum(() =>
+      this.transport.searchEncounters({
+        subject: `Patient/${patientId}`,
+        _tag: `${REQUEST_TAG_SYSTEM}|${idempotencyReference}`,
+        _count: 2,
+      }),
+    );
+    const scoped = matches.filter(
+      (item) =>
+        hasScope(item, context) &&
+        encounterPatientId(item) === patientId &&
+        item.meta?.tag?.some(
+          (tag) =>
+            tag.system === REQUEST_TAG_SYSTEM &&
+            tag.code === idempotencyReference,
+        ),
+    );
+    if (scoped.length > 1) {
+      throw new AppError(
+        502,
+        "CLINICAL_PLATFORM_INVALID_RESPONSE",
+        "临床数据平台返回了重复的接诊完成结果。",
+        false,
+      );
+    }
+    return scoped[0] ? toCompletedEncounter(scoped[0]) : undefined;
   }
 
   async getDoctorWorkspace(

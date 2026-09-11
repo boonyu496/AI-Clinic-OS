@@ -1,3 +1,4 @@
+| ACI-0178 | IMPLEMENTED_CANDIDATE | codex@vm 隔离候选：医生显式接诊完成 + 服务端全前置核验 + FHIR 条件更新 + durable intent/幂等恢复；待最终提交后由其他 AI 独立复核。未 merge/push/deploy。 |
 | ACI-0177 | AWAITING_VALIDATION | codex@host 实施 `bbec33d4dc71caf52549dbcbe172967715dcb3f5`；全仓 format 与语义/安全门禁通过。仅机械格式化，不复核 ACI-0175/0176。 |
 | ACI-0176 | AWAITING_VALIDATION | codex@host 实施者自证 TESTED；实施 `6fe2cf8ae7047567a3548417e5b9048366934ae1`。仅精确绑定当前 Encounter 的 confirmed + active Condition 点亮任务行；与 ACI-0175 待统一独立复核。 |
 | ACI-0175 | AWAITING_VALIDATION | codex@host 实施者自证 TESTED；实施 `eec362eeadc25b7760727a0f2f53aa1f9fcc47e2`。收费/发药任务行复用既有事实且不自动执行正式动作；待非 codex@host 独立复核。 |

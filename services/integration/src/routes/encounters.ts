@@ -1,10 +1,12 @@
 import type { FastifyInstance, FastifyRequest } from "fastify";
+import { EncounterCompletionApplicationService } from "../application/encounter-completion-application-service.js";
 import { authorizationActionIds } from "../domain/authorization-actions.js";
 import type {
   AuthenticatedPrincipal,
   AuthorizationAction,
   ResourceScope,
 } from "../domain/authorization.js";
+import { encounterCompletionInputSchema } from "../domain/encounter-completion.js";
 import {
   idempotencyKeySchema,
   requestContextSchema,
@@ -12,16 +14,30 @@ import {
 } from "../domain/patient.js";
 import { AppError } from "../errors.js";
 import type { AuthorizationService } from "../ports/authorization-service.js";
+import type { BillingProvider } from "../ports/billing-provider.js";
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
+import type { ClinicalRecordGateway } from "../ports/clinical-record-gateway.js";
+import type { ClinicalWriteIntentRepository } from "../ports/clinical-write-intent-repository.js";
+import type { DispenseVerificationRepository } from "../ports/dispense-verification-repository.js";
 import type { EncounterAccessAuditRepository } from "../ports/encounter-access-audit-repository.js";
+import type { EncounterNoteRepository } from "../ports/encounter-note-repository.js";
 import type { PatientConfirmationAuditRepository } from "../ports/patient-confirmation-audit-repository.js";
 import type { PatientConfirmationGate } from "../ports/patient-confirmation-gate.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
+import type { PrescriptionDraftRepository } from "../ports/prescription-draft-repository.js";
+import type { StockPostingRepository } from "../ports/stock-posting.js";
 import type { TodayTaskProjectionRepository } from "../ports/today-task-board-provider.js";
 import { tryProjectWaitingIntake } from "../application/today-task-projection.js";
 
 export interface EncounterRouteOptions {
   clinicalGateway?: ClinicalGateway;
+  clinicalRecordGateway?: ClinicalRecordGateway;
+  clinicalWriteIntentRepository?: ClinicalWriteIntentRepository;
+  encounterNoteRepository?: EncounterNoteRepository;
+  prescriptionDraftRepository?: PrescriptionDraftRepository;
+  billingProvider?: BillingProvider;
+  dispenseVerificationRepository?: DispenseVerificationRepository;
+  stockPostingRepository?: StockPostingRepository;
   principalResolver?: PrincipalResolver;
   authorizationService?: AuthorizationService;
   patientConfirmationGate?: PatientConfirmationGate;
@@ -29,6 +45,86 @@ export interface EncounterRouteOptions {
   encounterAccessAuditRepository?: EncounterAccessAuditRepository;
   todayTaskProjectionRepository?: TodayTaskProjectionRepository;
   now?: () => Date;
+}
+
+function completionActor(
+  principal: AuthenticatedPrincipal,
+  context: ResourceScope,
+): { id: string; role: "DOCTOR" } {
+  const doctor = principal.roleAssignments.find(
+    (item) =>
+      item.active &&
+      item.role === "DOCTOR" &&
+      item.tenantId === context.tenantId &&
+      item.clinicId === context.clinicId,
+  );
+  const qualification = principal.clinicalQualifications.find(
+    (item) =>
+      item.active &&
+      item.type === "PHYSICIAN" &&
+      item.tenantId === context.tenantId &&
+      item.clinicId === context.clinicId &&
+      item.practitionerReference?.startsWith("PractitionerRole/"),
+  );
+  if (!doctor || !qualification) {
+    throw new AppError(
+      403,
+      "CLINICAL_ACCESS_FORBIDDEN",
+      "缺少当前诊所有效医生资格或 PractitionerRole 绑定。",
+      false,
+    );
+  }
+  return { id: principal.id, role: "DOCTOR" };
+}
+
+function completionService(options: EncounterRouteOptions) {
+  return new EncounterCompletionApplicationService({
+    clinicalGateway: requireConfigured(
+      options.clinicalGateway,
+      "CLINICAL_PLATFORM_UNCONFIGURED",
+      "临床数据平台尚未配置。",
+    ),
+    clinicalRecordGateway: requireConfigured(
+      options.clinicalRecordGateway,
+      "CLINICAL_PLATFORM_UNCONFIGURED",
+      "临床事实核验能力尚未配置。",
+    ),
+    encounterNoteRepository: requireConfigured(
+      options.encounterNoteRepository,
+      "ENCOUNTER_COMPLETION_WORKFLOW_UNCONFIGURED",
+      "正式病历状态仓储尚未配置。",
+    ),
+    prescriptionDraftRepository: requireConfigured(
+      options.prescriptionDraftRepository,
+      "ENCOUNTER_COMPLETION_WORKFLOW_UNCONFIGURED",
+      "处方决策状态仓储尚未配置。",
+    ),
+    billingProvider: requireConfigured(
+      options.billingProvider,
+      "BILLING_PROVIDER_UNCONFIGURED",
+      "经营收费来源尚未配置。",
+    ),
+    dispenseVerificationRepository: requireConfigured(
+      options.dispenseVerificationRepository,
+      "DISPENSE_WORKFLOW_UNCONFIGURED",
+      "发药核验仓储尚未配置。",
+    ),
+    stockPostingRepository: requireConfigured(
+      options.stockPostingRepository,
+      "STOCK_POSTING_UNCONFIGURED",
+      "库存过账仓储尚未配置。",
+    ),
+    patientConfirmationGate: requireConfigured(
+      options.patientConfirmationGate,
+      "PATIENT_CONFIRMATION_GATE_UNCONFIGURED",
+      "患者确认门禁尚未配置。",
+    ),
+    writeIntentRepository: requireConfigured(
+      options.clinicalWriteIntentRepository,
+      "CLINICAL_AUDIT_UNCONFIGURED",
+      "接诊完成审计与对账仓储尚未配置。",
+    ),
+  });
 }
 
 function firstHeader(value: string | string[] | undefined): string | undefined {
@@ -304,5 +400,32 @@ export function registerEncounterRoutes(
       data: { encounter },
       correlationId: request.id,
     };
+  });
+
+  app.post("/v1/encounters/:encounterId/complete", async (request) => {
+    const dependencies = resolveAuthorizedDependencies(
+      request,
+      options,
+      authorizationActionIds.ENCOUNTER_COMPLETE,
+    );
+    const principal = await dependencies.principalResolver.resolve(request);
+    requireAllowed(
+      dependencies.authorizationService,
+      principal,
+      dependencies.action,
+      dependencies.context,
+    );
+    encounterCompletionInputSchema.parse(request.body);
+    const actor = completionActor(principal, dependencies.context);
+    const result = await completionService(options).complete({
+      context: dependencies.context,
+      encounterId: encounterId(request),
+      actorId: actor.id,
+      actorRole: actor.role,
+      correlationId: request.id,
+      idempotencyKey: idempotencyKey(request),
+      completedAt: (options.now ?? (() => new Date()))().toISOString(),
+    });
+    return { data: result, correlationId: request.id };
   });
 }

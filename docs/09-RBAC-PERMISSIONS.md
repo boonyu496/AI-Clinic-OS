@@ -86,3 +86,8 @@ Doctor Web（ACI-0156）把 P0 界面拆成四个工作台外壳：医生接诊�
 - 获得权限不等于获得同意：每次启动还必须验证当前 `APPROVED` consent material 的 version/hash 与主动确认。暂停、停止、撤回和手工病历能力不得被 feature flag 绕过。
 
 本节核心权限与 [ADR-008](./adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md) 已获临床安全批准；新增的 care relationship 与 correction 权限细节来自 [ADR-008 补充 01](./adr/ADR-008-ADDENDUM-01-CORRECTION-AND-CARE-RELATIONSHIP.md)，当前仍待临床安全批准和独立复核。真实身份系统和 care relationship 仍未集成验证。
+
+## ACI-0178 接诊完成权限
+
+- `ENCOUNTER_COMPLETE` 仅允许精确 tenant/clinic 范围内具有有效 `DOCTOR` 岗位、`PHYSICIAN` 资格、active membership 与 `PractitionerRole/*` 绑定的本人执行。护士、诊所管理员、平台管理员、AI、跨范围或资格过期主体均默认拒绝。
+- 权限通过不代表前置项通过；服务端仍必须核验身份、正式临床事实、收费与发药/库存状态。前端按钮可见性或本地任务行状态不能授权或替代服务端判断。

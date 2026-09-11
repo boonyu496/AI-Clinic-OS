@@ -86,6 +86,29 @@ describe("PostgresClinicalWriteIntentRepository", () => {
     });
   });
 
+  it("records Encounter completion with its own intent event type", async () => {
+    const calls: Array<{ sql: string; values: readonly unknown[] }> = [];
+    const query: TransactionalSqlExecutor["query"] = vi.fn(
+      async (sql: string, values: readonly unknown[]) => {
+        calls.push({ sql, values });
+        return {
+          rows: sql.includes("INSERT INTO clinical_write_intent")
+            ? [{ id: "intent-encounter" }]
+            : [],
+        };
+      },
+    );
+    const repository = new PostgresClinicalWriteIntentRepository(
+      databaseWith(query),
+    );
+    await repository.begin({ ...input, operation: "ENCOUNTER_COMPLETE" });
+    expect(
+      calls.some((call) =>
+        call.values.includes("ENCOUNTER_COMPLETION_WRITE_INTENT"),
+      ),
+    ).toBe(true);
+  });
+
   it("lists only pending or unknown writes for bounded reconciliation", async () => {
     const query: TransactionalSqlExecutor["query"] = vi.fn(async () => ({
       rows: [

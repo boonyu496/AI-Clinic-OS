@@ -21,7 +21,14 @@ function principal(id = "doctor-1"): AuthenticatedPrincipal {
     id,
     roleAssignments: [{ role: "DOCTOR", ...scope, active: true }],
     clinicMemberships: [{ ...scope, active: true }],
-    clinicalQualifications: [{ type: "PHYSICIAN", ...scope, active: true }],
+    clinicalQualifications: [
+      {
+        type: "PHYSICIAN",
+        ...scope,
+        active: true,
+        practitionerReference: "PractitionerRole/doctor-1",
+      },
+    ],
   };
 }
 
@@ -490,6 +497,68 @@ describe("Encounter routes (Quick Visit & Encounter read)", () => {
         error: { code: "PATIENT_CONFIRMATION_REQUIRED" },
       });
       expect(clinicalGateway.startEncounter).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("POST /v1/encounters/:encounterId/complete", () => {
+    it("requires an explicit acknowledgement", async () => {
+      const app = buildApp({
+        clinicalGateway: gateway(),
+        principalResolver,
+        ...dependencies(),
+      });
+      apps.push(app);
+      const response = await app.inject({
+        method: "POST",
+        url: "/v1/encounters/encounter-1/complete",
+        headers: { ...headers, "idempotency-key": "complete-1" },
+        payload: { acknowledged: false },
+      });
+      expect(response.statusCode).toBe(400);
+      expect(response.json()).toMatchObject({
+        error: { code: "VALIDATION_ERROR" },
+      });
+    });
+
+    it("fails closed when the completion workflow dependencies are absent", async () => {
+      const app = buildApp({
+        clinicalGateway: gateway(),
+        principalResolver,
+        ...dependencies(),
+      });
+      apps.push(app);
+      const response = await app.inject({
+        method: "POST",
+        url: "/v1/encounters/encounter-1/complete",
+        headers: { ...headers, "idempotency-key": "complete-2" },
+        payload: { acknowledged: true },
+      });
+      expect(response.statusCode).toBe(503);
+      expect(response.json()).toMatchObject({
+        error: { code: "CLINICAL_PLATFORM_UNCONFIGURED" },
+      });
+    });
+
+    it("denies an out-of-scope principal before completion dependencies", async () => {
+      const clinicalGateway = gateway();
+      const app = buildApp({
+        clinicalGateway,
+        principalResolver,
+        ...dependencies(),
+      });
+      apps.push(app);
+      const response = await app.inject({
+        method: "POST",
+        url: "/v1/encounters/encounter-1/complete",
+        headers: {
+          ...headers,
+          "x-caller-id": "unauthorized",
+          "idempotency-key": "complete-3",
+        },
+        payload: { acknowledged: true },
+      });
+      expect(response.statusCode).toBe(403);
+      expect(clinicalGateway.getEncounter).not.toHaveBeenCalled();
     });
   });
 

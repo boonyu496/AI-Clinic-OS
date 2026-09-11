@@ -166,3 +166,9 @@ Patient 路由要求 `x-tenant-id`、`x-clinic-id`；Patient 建档、人工确�
 - 空集合是 `NO_CONFIRMED_RECORD`，不得解释为无已知过敏或无疾病。未确认记录不得提升为已确认事实。
 - 成功返回前必须写入 `CLINICAL_HISTORY_VIEWED`；审计失败返回 `503 CLINICAL_AUDIT_UNAVAILABLE` 且不返回数据。跨范围 Encounter 按 404 隐藏存在性。
 - 本端点不写入 FHIR，不建立第二套临床库，不返回 AI 摘要、MedicationRequest 或正式文书。
+
+## ACI-0178 接诊完成
+
+- `POST /v1/encounters/:encounterId/complete` 要求可信同范围 `DOCTOR + PHYSICIAN + PractitionerRole`、`Idempotency-Key` 与 `{ "acknowledged": true }`。该端点是唯一显式完成动作；任何任务行状态都不会自动调用它。
+- 服务端先写 `ENCOUNTER_COMPLETION_WRITE_INTENT`，再重新读取患者确认、正式病历、当前 Encounter 的 confirmed + active 诊断、处方签署/拒绝、收费状态和发药/库存账本。收费 `PAYMENT_DUE` 表示已形成应收，可完成；`NOT_STARTED`/`DRAFT` 阻断。签署处方必须已完整过账、全部退回或明确取消未发剩余；任何待对账状态阻断。
+- 前置项不全返回 `409 ENCOUNTER_COMPLETION_BLOCKED` 且不写 FHIR。成功以 `If-Match` 把 FHIR Encounter 更新为 `finished` + `period.end`。超时后成功或结果审计失败返回 `503 CLINICAL_WRITE_OUTCOME_UNKNOWN`，同一幂等引用由重试/后台对账查询 FHIR tag 后追加 `CLINICAL_WRITE_RECONCILED`，不得换 key 盲写。

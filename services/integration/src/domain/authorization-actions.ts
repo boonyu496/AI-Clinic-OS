@@ -30,6 +30,7 @@ export const authorizationActionIds = {
   PATIENT_CONFIRM_EXISTING: "PATIENT_CONFIRM_EXISTING",
   ENCOUNTER_CREATE: "ENCOUNTER_CREATE",
   ENCOUNTER_READ: "ENCOUNTER_READ",
+  ENCOUNTER_COMPLETE: "ENCOUNTER_COMPLETE",
   VITAL_SIGN_READ: "VITAL_SIGN_READ",
   VITAL_SIGN_WRITE: "VITAL_SIGN_WRITE",
   VITAL_SIGN_CORRECT: "VITAL_SIGN_CORRECT",
@@ -179,6 +180,11 @@ export const authorizationActionCatalog: Record<
     resourceKind: "ENCOUNTER",
     allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
     requiredQualification: null,
+  },
+  [authorizationActionIds.ENCOUNTER_COMPLETE]: {
+    resourceKind: "ENCOUNTER",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
   },
   [authorizationActionIds.VITAL_SIGN_READ]: {
     resourceKind: "OBSERVATION",

@@ -5,6 +5,7 @@ import type {
   ClinicalWriteFailureInput,
   ClinicalWriteIntent,
   ClinicalWriteIntentRepository,
+  ClinicalWriteOperation,
   ClinicalWriteRecoveryCandidate,
   ClinicalWriteSuccessInput,
 } from "../ports/clinical-write-intent-repository.js";
@@ -41,6 +42,14 @@ function idempotencyReference(input: BeginClinicalWriteInput): string {
 }
 
 const WriteAuditSchemaVersion = "aci-0114-v1";
+
+function writeIntentEventType(operation: ClinicalWriteOperation): string {
+  if (operation.startsWith("VITAL_SIGN")) return "VITAL_SIGN_WRITE_INTENT";
+  if (operation === "ENCOUNTER_COMPLETE") {
+    return "ENCOUNTER_COMPLETION_WRITE_INTENT";
+  }
+  return "ALLERGY_WRITE_INTENT";
+}
 
 function toIntent(row: IntentRow): ClinicalWriteIntent {
   return {
@@ -158,9 +167,7 @@ export class PostgresClinicalWriteIntentRepository implements ClinicalWriteInten
           id,
           input.context.tenantId,
           input.context.clinicId,
-          input.operation.startsWith("VITAL_SIGN")
-            ? "VITAL_SIGN_WRITE_INTENT"
-            : "ALLERGY_WRITE_INTENT",
+          writeIntentEventType(input.operation),
           input.actorId,
           input.actorRole,
           input.patientId,
@@ -273,9 +280,10 @@ export class PostgresClinicalWriteIntentRepository implements ClinicalWriteInten
       clinic_id: string;
       operation: ClinicalWriteRecoveryCandidate["operation"];
       patient_id: string;
+      encounter_id: string | null;
       idempotency_reference: string;
     }>(
-      `SELECT id, tenant_id, clinic_id, operation, patient_id,
+      `SELECT id, tenant_id, clinic_id, operation, patient_id, encounter_id,
         idempotency_reference
        FROM clinical_write_intent
        WHERE status IN ('PENDING', 'OUTCOME_UNKNOWN')
@@ -288,6 +296,7 @@ export class PostgresClinicalWriteIntentRepository implements ClinicalWriteInten
       context: { tenantId: row.tenant_id, clinicId: row.clinic_id },
       operation: row.operation,
       patientId: row.patient_id,
+      ...(row.encounter_id ? { encounterId: row.encounter_id } : {}),
       idempotencyReference: row.idempotency_reference,
     }));
   }
@@ -311,9 +320,7 @@ export class PostgresClinicalWriteIntentRepository implements ClinicalWriteInten
           input.intentId,
           scope.tenant_id,
           scope.clinic_id,
-          scope.operation.startsWith("VITAL_SIGN")
-            ? "VITAL_SIGN_WRITE_INTENT"
-            : "ALLERGY_WRITE_INTENT",
+          writeIntentEventType(scope.operation as ClinicalWriteOperation),
           scope.actor_id,
           scope.actor_role,
           scope.patient_id,

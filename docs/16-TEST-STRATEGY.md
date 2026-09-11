@@ -91,3 +91,5 @@ ACI-0139 本机合成联调（`infra/docker/compose.integration-lab.yml`，环�
 尚未完成的是连接真实 Medplum/ERPNext 的 contract/integration 测试；现有默认 Medplum 测试使用端口级 fake，不得标注为第三方运行时通过。WP-MVP-04A 已在临时 server secret 进程完成一次真实 DeepSeek synthetic-only Adapter 调用，也已在空 PostgreSQL 16 实例执行 0001–0006 migration 与结构验证；但 Atomic Apply 的 failure-recovery 当前为受控 transactional executor 测试，尚未达到真实 PostgreSQL failure-injection `E2E-VERIFIED`。无论何种 fake/contract 测试都不得标注为生产验证通过。
 
 后续功能不得删除门禁来“让测试通过”；应补齐依赖或显式更新契约。
+
+- ACI-0178 Encounter Complete：覆盖医生显式确认、同范围资格与 PractitionerRole、身份回执、正式病历、当前 Encounter confirmed + active 诊断、处方签署/拒绝、收费已过账/欠款/作废、发药完整过账/退回/取消剩余、部分未决与待对账阻断；覆盖 `If-Match` 冲突、幂等键重用、timeout-after-success、成功审计失败及后台对账。UI 测试只证明显式按钮与错误呈现；fake Medplum/仓储不是第三方集成或浏览器 E2E。

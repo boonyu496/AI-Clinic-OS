@@ -42,6 +42,7 @@ describe("authorization action catalog", () => {
       "PATIENT_CONFIRM_EXISTING",
       "ENCOUNTER_CREATE",
       "ENCOUNTER_READ",
+      "ENCOUNTER_COMPLETE",
       "VITAL_SIGN_READ",
       "VITAL_SIGN_WRITE",
       "VITAL_SIGN_CORRECT",

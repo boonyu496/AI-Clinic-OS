@@ -68,6 +68,53 @@ describe("ClinicalWriteReconciler", () => {
     expect(recordSuccess).not.toHaveBeenCalled();
   });
 
+  it("reconciles an Encounter completion without issuing another update", async () => {
+    const findCompletedEncounterByIdempotencyReference = vi
+      .fn()
+      .mockResolvedValue({
+        id: "encounter-1",
+        patientId: "patient-1",
+        status: "finished",
+        startedAt: "2026-09-11T01:00:00.000Z",
+        endedAt: "2026-09-11T02:00:00.000Z",
+        version: "8",
+      });
+    const recordSuccess = vi.fn().mockResolvedValue(undefined);
+    const reconciler = new ClinicalWriteReconciler(
+      { findCompletedEncounterByIdempotencyReference } as never,
+      {
+        listOutstanding: vi.fn().mockResolvedValue([
+          {
+            intentId: "intent-encounter",
+            context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+            operation: "ENCOUNTER_COMPLETE",
+            patientId: "patient-1",
+            encounterId: "encounter-1",
+            idempotencyReference: "e".repeat(64),
+          },
+        ]),
+        recordSuccess,
+      } as never,
+    );
+
+    await expect(
+      reconciler.reconcileOutstanding("reconcile-encounter"),
+    ).resolves.toEqual({ examined: 1, reconciled: 1, failed: 0 });
+    expect(findCompletedEncounterByIdempotencyReference).toHaveBeenCalledWith(
+      { tenantId: "tenant-a", clinicId: "clinic-a" },
+      "patient-1",
+      "e".repeat(64),
+    );
+    expect(recordSuccess).toHaveBeenCalledWith(
+      expect.objectContaining({
+        intentId: "intent-encounter",
+        resourceType: "Encounter",
+        resourceId: "encounter-1",
+        resourceVersion: "8",
+      }),
+    );
+  });
+
   it("continues reconciling later candidates when one provider lookup fails", async () => {
     const findVitalSignByIdempotencyReference = vi
       .fn()

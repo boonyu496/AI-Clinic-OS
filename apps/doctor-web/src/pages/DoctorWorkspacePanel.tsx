@@ -5,6 +5,7 @@ import { PrescriptionPanel } from "../AppPrescriptionPanel";
 import {
   applyAiDraftToNoteDraft,
   ClinicApiError,
+  completeEncounter,
   confirmEncounterNote,
   generateAiDraft,
   getEncounterBillingStatus,
@@ -19,6 +20,7 @@ import {
   type ClinicalHistoryAvailability,
   type ClinicalHistorySection,
   type ClinicalHistoryView,
+  type CompletedEncounter,
   type DoctorWorkspace,
   type EncounterNoteFormalState,
   type EncounterBillingStatus,
@@ -846,6 +848,13 @@ export function DoctorWorkspacePanel({
     "loading" | "ready" | "error"
   >("loading");
   const [clinicalHistoryError, setClinicalHistoryError] = useState<string>();
+  const [completedEncounter, setCompletedEncounter] =
+    useState<CompletedEncounter>();
+  const [completionState, setCompletionState] = useState<
+    "idle" | "working" | "completed" | "error"
+  >("idle");
+  const [completionError, setCompletionError] = useState<string>();
+  const completionKeys = useRef(new Map<string, string>());
 
   useEffect(() => {
     let active = true;
@@ -860,6 +869,10 @@ export function DoctorWorkspacePanel({
     setClinicalHistory(undefined);
     setClinicalHistoryState("loading");
     setClinicalHistoryError(undefined);
+    setCompletedEncounter(undefined);
+    setCompletionState("idle");
+    setCompletionError(undefined);
+    completionKeys.current.clear();
 
     void getDoctorWorkspace(encounter.id)
       .then((result) => {
@@ -900,6 +913,36 @@ export function DoctorWorkspacePanel({
       active = false;
     };
   }, [encounter.id]);
+
+  async function finishEncounter() {
+    if (
+      !window.confirm(
+        "完成接诊会把当前 FHIR Encounter 显式更新为 finished。系统将重新核验身份、正式病历、诊断、处方、收费、发药与库存状态；未满足时不会完成。是否继续？",
+      )
+    ) {
+      return;
+    }
+    const identity = `encounter-complete:${encounter.id}:${identityConfirmation}:${noteFormalState}:${diagnosisWorkflowState}:${prescriptionWorkflowState}:${billingWorkflowState}:${dispenseWorkflowState}`;
+    setCompletionState("working");
+    setCompletionError(undefined);
+    try {
+      const result = await completeEncounter(
+        encounter.id,
+        getStableKey(completionKeys.current, "encounter-complete", identity),
+      );
+      setCompletedEncounter(result.encounter);
+      setCompletionState("completed");
+    } catch (requestError) {
+      if (
+        !(requestError instanceof ClinicApiError) ||
+        requestError.code !== "CLINICAL_WRITE_OUTCOME_UNKNOWN"
+      ) {
+        completionKeys.current.delete(identity);
+      }
+      setCompletionError(errorMessage(requestError));
+      setCompletionState("error");
+    }
+  }
 
   const identityConfirmation =
     workspace?.patient.identityConfirmation ?? "not-recorded";
@@ -963,8 +1006,12 @@ export function DoctorWorkspacePanel({
     },
     {
       label: "接诊完成",
-      detail: "尚未接线；不会根据收费或发药自动结束 Encounter",
-      tone: "neutral" as const,
+      detail: completedEncounter
+        ? `已由医生显式完成 · ${formatDateTime(completedEncounter.endedAt)}`
+        : completionState === "working"
+          ? "正在由服务端核验全部前置项并完成"
+          : "未完成；仅医生显式操作且服务端全部前置核验通过后更新",
+      tone: completedEncounter ? ("success" as const) : ("neutral" as const),
     },
   ];
 
@@ -1078,6 +1125,29 @@ export function DoctorWorkspacePanel({
                   </li>
                 ))}
               </ul>
+              <div className="ai-assistant__actions">
+                <Button
+                  disabled={
+                    workspaceState !== "ready" ||
+                    completionState === "working" ||
+                    completionState === "completed"
+                  }
+                  onClick={() => void finishEncounter()}
+                  type="button"
+                  variant="primary"
+                >
+                  {completionState === "working"
+                    ? "正在完成接诊…"
+                    : completionState === "completed"
+                      ? "接诊已完成"
+                      : "完成接诊"}
+                </Button>
+              </div>
+              {completionError && (
+                <div className="form-error" role="alert">
+                  {completionError}
+                </div>
+              )}
             </Card>
           </section>
 

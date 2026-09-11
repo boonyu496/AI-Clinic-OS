@@ -36,6 +36,9 @@ class FakeTransport implements MedplumTransport {
   patientCreateQuery: string | undefined;
   createdEncounter: Encounter | undefined;
   encounterCreateQuery: string | undefined;
+  updatedEncounter: IdentifiedEncounter | undefined;
+  updateEncounterVersion: string | undefined;
+  updateEncounterError: unknown = undefined;
   readPatientError: unknown = undefined;
   readEncounterError: unknown = undefined;
   patientToRead: IdentifiedPatient = {
@@ -117,6 +120,19 @@ class FakeTransport implements MedplumTransport {
     this.createdEncounter = encounter;
     this.encounterCreateQuery = query;
     return { ...encounter, id: "encounter-created" };
+  }
+
+  async updateEncounter(
+    encounter: IdentifiedEncounter,
+    version: string,
+  ): Promise<IdentifiedEncounter> {
+    if (this.updateEncounterError) throw this.updateEncounterError;
+    this.updatedEncounter = encounter;
+    this.updateEncounterVersion = version;
+    return {
+      ...encounter,
+      meta: { ...encounter.meta, versionId: String(Number(version) + 1) },
+    };
   }
 
   async searchObservations(): Promise<IdentifiedObservation[]> {
@@ -415,6 +431,131 @@ describe("Medplum clinical gateway", () => {
       id: "encounter-7",
       patientId: "patient-7",
       status: "in-progress",
+    });
+  });
+
+  it("conditionally completes the scoped Encounter with an idempotency tag", async () => {
+    const transport = new FakeTransport();
+    transport.encounterToRead = {
+      resourceType: "Encounter",
+      id: "encounter-7",
+      status: "in-progress",
+      subject: { reference: "Patient/patient-7" },
+      period: { start: "2026-09-11T01:00:00.000Z" },
+      meta: {
+        versionId: "7",
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+    };
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    await expect(
+      gateway.completeEncounter({
+        context,
+        encounterId: "encounter-7",
+        patientId: "patient-7",
+        completedAt: "2026-09-11T02:00:00.000Z",
+        idempotencyReference: "b".repeat(64),
+      }),
+    ).resolves.toEqual({
+      id: "encounter-7",
+      patientId: "patient-7",
+      status: "finished",
+      startedAt: "2026-09-11T01:00:00.000Z",
+      endedAt: "2026-09-11T02:00:00.000Z",
+      version: "8",
+    });
+    expect(transport.updateEncounterVersion).toBe("7");
+    expect(transport.updatedEncounter).toMatchObject({
+      status: "finished",
+      period: { end: "2026-09-11T02:00:00.000Z" },
+      meta: {
+        tag: expect.arrayContaining([
+          {
+            system: "https://ai-clinic.local/fhir/tag/idempotency",
+            code: "b".repeat(64),
+          },
+        ]),
+      },
+    });
+  });
+
+  it("finds a completed Encounter by the hashed recovery reference", async () => {
+    const transport = new FakeTransport();
+    transport.encounters = [
+      {
+        resourceType: "Encounter",
+        id: "encounter-7",
+        status: "finished",
+        subject: { reference: "Patient/patient-7" },
+        period: {
+          start: "2026-09-11T01:00:00.000Z",
+          end: "2026-09-11T02:00:00.000Z",
+        },
+        meta: {
+          versionId: "8",
+          tag: [
+            {
+              system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+              code: "tenant-a:clinic-a",
+            },
+            {
+              system: "https://ai-clinic.local/fhir/tag/idempotency",
+              code: "b".repeat(64),
+            },
+          ],
+        },
+      },
+    ];
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    await expect(
+      gateway.findCompletedEncounterByIdempotencyReference(
+        context,
+        "patient-7",
+        "b".repeat(64),
+      ),
+    ).resolves.toMatchObject({ id: "encounter-7", status: "finished" });
+    expect(transport.lastEncounterSearch).toMatchObject({
+      subject: "Patient/patient-7",
+      _tag: `https://ai-clinic.local/fhir/tag/idempotency|${"b".repeat(64)}`,
+      _count: 2,
+    });
+  });
+
+  it("maps Encounter If-Match conflicts without claiming an unknown success", async () => {
+    const transport = new FakeTransport();
+    transport.encounterToRead = {
+      resourceType: "Encounter",
+      id: "encounter-7",
+      status: "in-progress",
+      subject: { reference: "Patient/patient-7" },
+      meta: {
+        versionId: "7",
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+    };
+    transport.updateEncounterError = { status: 412 };
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    await expect(
+      gateway.completeEncounter({
+        context,
+        encounterId: "encounter-7",
+        patientId: "patient-7",
+        completedAt: "2026-09-11T02:00:00.000Z",
+        idempotencyReference: "c".repeat(64),
+      }),
+    ).rejects.toMatchObject<AppError>({
+      statusCode: 409,
+      code: "ENCOUNTER_VERSION_CONFLICT",
     });
   });
 
