@@ -109,6 +109,51 @@ describe("integration environment", () => {
     expect(environment.ERPNEXT_SITE_HOST).toBe("lab.localhost");
   });
 
+  it("accepts separate least-privilege inventory and billing credentials", () => {
+    const environment = parseEnvironment({
+      ERPNEXT_BASE_URL: "http://127.0.0.1:8104",
+      ERPNEXT_SITE_HOST: "lab.localhost",
+      ERPNEXT_INVENTORY_API_KEY: "synthetic-stock-key",
+      ERPNEXT_INVENTORY_API_SECRET: "synthetic-stock-secret",
+      ERPNEXT_BILLING_API_KEY: "synthetic-billing-key",
+      ERPNEXT_BILLING_API_SECRET: "synthetic-billing-secret",
+      ERPNEXT_COMPANY: "AI Clinic Synthetic",
+      ERPNEXT_RECEIVABLE_ACCOUNT: "Debtors - ACS",
+      ERPNEXT_INCOME_ACCOUNT: "Sales - ACS",
+      ERPNEXT_CASH_ACCOUNT: "Cash - ACS",
+    });
+    expect(environment.ERPNEXT_INVENTORY_API_KEY).toBe("synthetic-stock-key");
+    expect(environment.ERPNEXT_BILLING_API_KEY).toBe("synthetic-billing-key");
+  });
+
+  it("rejects partial or mixed split ERP credentials", () => {
+    const connection = {
+      ERPNEXT_BASE_URL: "http://127.0.0.1:8104",
+      ERPNEXT_SITE_HOST: "lab.localhost",
+      ERPNEXT_COMPANY: "AI Clinic Synthetic",
+      ERPNEXT_RECEIVABLE_ACCOUNT: "Debtors - ACS",
+      ERPNEXT_INCOME_ACCOUNT: "Sales - ACS",
+      ERPNEXT_CASH_ACCOUNT: "Cash - ACS",
+    };
+    expect(() =>
+      parseEnvironment({
+        ...connection,
+        ERPNEXT_INVENTORY_API_KEY: "synthetic-stock-key",
+      }),
+    ).toThrow(/must be configured together/);
+    expect(() =>
+      parseEnvironment({
+        ...connection,
+        ERPNEXT_API_KEY: "legacy-key",
+        ERPNEXT_API_SECRET: "legacy-secret",
+        ERPNEXT_INVENTORY_API_KEY: "synthetic-stock-key",
+        ERPNEXT_INVENTORY_API_SECRET: "synthetic-stock-secret",
+        ERPNEXT_BILLING_API_KEY: "synthetic-billing-key",
+        ERPNEXT_BILLING_API_SECRET: "synthetic-billing-secret",
+      }),
+    ).toThrow(/cannot be configured together/);
+  });
+
   it("rejects partial clinic ERP mapping variables", () => {
     expect(() =>
       parseEnvironment({

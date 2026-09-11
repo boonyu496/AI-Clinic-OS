@@ -1,0 +1,110 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0180a180-0180-4180-8180-0180a1800001",
+  "work_item_id": "ACI-0180",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "correlation_id": "0180a180-0180-4180-9180-0180a1800002",
+  "causation_id": "0180a180-0180-4180-a180-0180a1800003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0180-cloud-p0-e2e.json",
+        "integrity_sha256": "0180aa11e0000000000000000000000000000000000000000000000000000180",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner authorized continuation of ACI-0180."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0180aa158c0de000000000000000000000000000000000000000000000000180"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0180-owner-execution-authorization.json",
+      "integrity_sha256": "0180aa1e0e000000000000000000000000000000000000000000000000000180",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0180-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "authenticated_headless_e2e",
+          "cross_system_reconciliation",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "Deploy the ACI-0179 accepted baseline to the synthetic cloud stack, enforce separate least-privilege ERP inventory and billing credentials, execute the authenticated strict P0 Headless E2E, and capture secret-free Medplum/PostgreSQL/ERPNext reconciliation evidence.",
+  "non_goals": [
+    "Do not use real patient, inventory or finance data",
+    "Do not point clinic.boonai.cn at a test host",
+    "Do not delete Docker volumes or rewrite posted ERP records",
+    "Do not merge, push origin, deploy production or mark PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "apps/doctor-web/e2e/**",
+    "services/integration/src/**",
+    "infra/docker/compose.cloud-test.yml",
+    "infra/docker/cloud-test.env.example",
+    "infra/docker/erpnext-lab/**",
+    "docs/04-ERPNEXT-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md"
+  ],
+  "forbidden_actions": [
+    "禁止共享一个高权限 ERP 身份同时承担库存与收费写入",
+    "禁止把 secret 写入仓库、日志、测试报告、聊天或交接",
+    "禁止把 skip、静态测试或单系统成功报告为 P0 云全链路通过",
+    "禁止 docker compose down -v、生产 DNS、真实数据、push 或生产切流",
+    "禁止实施者自我最终验收"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0180-owner-execution-authorization.json",
+      "integrity_sha256": "0180aa1e0e000000000000000000000000000000000000000000000000000180",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "separate ERP inventory and billing credential composition with regression tests",
+    "exact-SHA synthetic cloud deployment evidence",
+    "authenticated strict Headless P0 E2E result",
+    "secret-free cross-system reconciliation evidence",
+    "candidate awaiting independent review"
+  ],
+  "acceptance_criteria": [
+    "inventory and billing ERP calls use distinct least-privilege API identities",
+    "clinical host runtime is rebuilt from the exact ACI-0180 candidate without recreating Dex Medplum or persistent volumes",
+    "authenticated strict cloud-full-workflow passes without skip using synthetic data",
+    "Medplum PostgreSQL and ERPNext records reconcile to the same synthetic Encounter and operation identities",
+    "all repository tests and security/governance gates pass",
+    "exact-SHA candidate remains AWAITING_VALIDATION for a different principal"
+  ],
+  "fallback": "If credentials, runtime rebuild, E2E, audit or reconciliation cannot be established, stop with the current safe runtime intact and report BLOCKED; do not guess, broaden privileges or claim partial success as E2E.",
+  "integrity_sha256": "0180aa1580000000000000000000000000000000000000000000000000000180"
+}

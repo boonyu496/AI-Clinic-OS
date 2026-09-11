@@ -37,8 +37,8 @@ async function loginAsDoctor(page: Page): Promise<void> {
 test.describe("Cloud Live Clinic Full E2E Workflow", () => {
   test("complete synthetic clinical encounter lifecycle on cloud test station", async ({
     page,
-  }) => {
-    test.setTimeout(120_000);
+  }, testInfo) => {
+    test.setTimeout(180_000);
     test.skip(
       !doctorPassword,
       "Set CLOUD_DOCTOR_PASSWORD from the operator secret store before authenticated cloud E2E.",
@@ -63,7 +63,8 @@ test.describe("Cloud Live Clinic Full E2E Workflow", () => {
     const dialog = page.getByRole("dialog", { name: /直接接诊/ });
     await expect(dialog).toBeVisible();
 
-    const uniquePatientName = `测试患者-${Date.now().toString().slice(-4)}`;
+    const runMarker = `aci0180-${Date.now()}`;
+    const uniquePatientName = `合成患者-${runMarker}`;
     await dialog.locator('input[name="name"]').fill(uniquePatientName);
     await dialog.getByRole("button", { name: "搜索历史患者" }).click();
 
@@ -77,6 +78,11 @@ test.describe("Cloud Live Clinic Full E2E Workflow", () => {
         new URL(response.url()).pathname.endsWith("/v1/patients") &&
         response.request().method() === "POST",
     );
+    const encounterResponsePromise = page.waitForResponse(
+      (response) =>
+        new URL(response.url()).pathname.endsWith("/v1/encounters") &&
+        response.request().method() === "POST",
+    );
     await createPatientBtn.click();
     const patientResponse = await patientResponsePromise;
     expect(patientResponse.ok()).toBeTruthy();
@@ -86,6 +92,14 @@ test.describe("Cloud Live Clinic Full E2E Workflow", () => {
     const patientId = patientPayload.data?.patient?.id;
     if (!patientId)
       throw new Error("Cloud E2E patient creation returned no id.");
+    const encounterResponse = await encounterResponsePromise;
+    expect(encounterResponse.ok()).toBeTruthy();
+    const encounterPayload = (await encounterResponse.json()) as {
+      data?: { encounter?: { id?: string } };
+    };
+    const encounterId = encounterPayload.data?.encounter?.id;
+    if (!encounterId)
+      throw new Error("Cloud E2E encounter creation returned no id.");
 
     // 确认接诊成功并返回工作台
     const returnBtn = dialog.getByRole("button", { name: "返回工作台" });
@@ -198,7 +212,21 @@ test.describe("Cloud Live Clinic Full E2E Workflow", () => {
       .check();
     const postStockBtn = page.getByRole("button", { name: "确认库存扣减" });
     await expect(postStockBtn).toBeEnabled();
+    const stockResponsePromise = page.waitForResponse(
+      (response) =>
+        new URL(response.url()).pathname.endsWith(
+          `/v1/encounters/${encounterId}/stock-postings`,
+        ) && response.request().method() === "POST",
+    );
     await postStockBtn.click();
+    const stockResponse = await stockResponsePromise;
+    expect(stockResponse.ok()).toBeTruthy();
+    const stockPayload = (await stockResponse.json()) as {
+      data?: { posting?: { id?: string; erpDocumentId?: string } };
+    };
+    const stockPostingId = stockPayload.data?.posting?.id;
+    if (!stockPostingId)
+      throw new Error("Cloud E2E stock posting returned no durable id.");
     await expect(page.getByText(/库存状态：POSTED/)).toBeVisible({
       timeout: 15_000,
     });
@@ -206,7 +234,20 @@ test.describe("Cloud Live Clinic Full E2E Workflow", () => {
     // 7. 真实收费创建、过账与全额现金结清
     await page.getByRole("button", { name: "办理接诊收费 / 查看单据" }).click();
     await expect(page.getByText("经营收费来源已就绪")).toBeVisible();
+    const chargeResponsePromise = page.waitForResponse(
+      (response) =>
+        new URL(response.url()).pathname.endsWith("/v1/billing/charges") &&
+        response.request().method() === "POST",
+    );
     await page.getByRole("button", { name: "创建收费单" }).click();
+    const chargeResponse = await chargeResponsePromise;
+    expect(chargeResponse.ok()).toBeTruthy();
+    const chargePayload = (await chargeResponse.json()) as {
+      data?: { charge?: { id?: string } };
+    };
+    const chargeId = chargePayload.data?.charge?.id;
+    if (!chargeId)
+      throw new Error("Cloud E2E billing charge returned no durable id.");
     const postChargeBtn = page.getByRole("button", { name: "过账收费单" });
     await expect(postChargeBtn).toBeEnabled();
     await postChargeBtn.click();
@@ -227,6 +268,23 @@ test.describe("Cloud Live Clinic Full E2E Workflow", () => {
       timeout: 15_000,
     });
     await expect(page.getByText("接诊完成", { exact: true })).toBeVisible();
+
+    await testInfo.attach("aci0180-reconciliation-key.json", {
+      body: JSON.stringify(
+        {
+          runMarker,
+          patientId,
+          encounterId,
+          stockPostingId,
+          erpDocumentId: stockPayload.data?.posting?.erpDocumentId ?? null,
+          chargeId,
+          completedAt: new Date().toISOString(),
+        },
+        null,
+        2,
+      ),
+      contentType: "application/json",
+    });
 
     // 9. 截图存证
     await page.screenshot({

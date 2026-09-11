@@ -23,7 +23,7 @@
 临床机 127.0.0.1:8104 ──SSH 隧道──► 经营机 127.0.0.1:8104 ERPNext（Host: lab.localhost）
 ```
 
-Integration **已**把 ERP REST writer 写入 `server.ts` 组成（ACI-0164），环境变量齐全时 `erpPlatform=configured`。HTTP 收费 Provider 与 durable 库存过账仓储仍未装配，所以预览站收费/发药 HTTP 继续失败关闭。禁止把 ERP HTTP/MariaDB 对公网。
+Integration **已**把 ERP REST writer、HTTP Billing Provider、durable 库存过账/收费/发药仓储写入组成（ACI-0164–0166），环境变量与诊所映射齐全时 `erpPlatform=configured` 且 `clinicErpHttp=configured`。运行时是否已追平 exact SHA、最小权限凭据和全链路对账必须由当前验证证据确认；禁止把 ERP HTTP/MariaDB 对公网。
 
 ## 密钥（禁止入库）
 
@@ -153,7 +153,7 @@ INPUT：回环 ACCEPT `8104`/`3307`/`56380`，非回环 DROP 同端口。规则 
 - 单元：`clinic-erp-tunnel.service` → 临床机 `127.0.0.1:8104` 转到经营机回环 `8104`
 - 临床机探测：`curl -H "Host: lab.localhost" http://127.0.0.1:8104/api/method/frappe.ping`
 
-**ACI-0164：** Integration 组成在八个 `ERPNEXT_*` 同时配置时装配 REST writer。容器内 `ERPNEXT_BASE_URL=http://host.docker.internal:8104`，`ERPNEXT_SITE_HOST=lab.localhost`，并加 `extra_hosts: host.docker.internal:host-gateway`。凭据只写未跟踪 `/opt/clinic-os/.env.cloud-test`。`/health/ready` 的 `erpPlatform` 为 `configured` 或 `unconfigured`；未配置不阻断临床就绪。
+**ACI-0164 / ACI-0180：** Integration 在 ERP connection/account 字段与一套完整 credential mode 齐全时装配 REST writer。ACI-0180 云验收必须使用分离模式：`ERPNEXT_INVENTORY_API_KEY/SECRET` 对应 ACI-0146 Stock User，`ERPNEXT_BILLING_API_KEY/SECRET` 对应 ACI-0147 Sales User + Accounts User；不得再填 legacy 共享 `ERPNEXT_API_KEY/SECRET`。容器内 `ERPNEXT_BASE_URL=http://host.docker.internal:8104`，`ERPNEXT_SITE_HOST=lab.localhost`，并加 `extra_hosts: host.docker.internal:host-gateway`。secret 只写未跟踪 `/opt/clinic-os/.env.cloud-test`。`/health/ready` 的 `erpPlatform` 为 `configured` 或 `unconfigured`；未配置不阻断临床就绪。
 
 **ACI-0165：** 另需 `DATABASE_URL` 与诊所映射 `CLINIC_ERP_TENANT_ID` / `CLINIC_ERP_CLINIC_ID` / `ERPNEXT_WAREHOUSE` / `ERPNEXT_CUSTOMER` / `CLINIC_TIMEZONE`。云上合成医生身份行是 `tenant-local` / `clinic-local`（不是 `tenant-lab`）。客户 `ACI0147-SYNTH-CUSTOMER`，库位 `Stores - ACS`，时区 `Asia/Shanghai`。齐全时装配 HTTP BillingProvider、durable 过账仓储与收费审计。`clinicErpHttp=configured`。范围不一致失败关闭。
 
@@ -176,6 +176,8 @@ INPUT：回环 ACCEPT `8104`/`3307`/`56380`，非回环 DROP 同端口。规则 
 **ACI-0174：** 医生工作台把既有 `POST /v1/encounters/:id/prescription-sign` 状态接到任务行。保存只写草稿，不会成为 `SIGNED`。显式「签署正式处方」才签方。预览前端 `current` → `cloud-test-aci0174`（资源 `index-Dc4r_3UW.js`）。云上首次 `PUT /prescription-draft` 曾因 Postgres `CASE` 参数类型推断失败；仓储改为应用层计算 `original_ai_snapshot_hash` 后只重建 Integration。新 Quick Visit Encounter `68ca3439-e8ef-440a-8072-5dfe1cd8f3d4` 保存 PARACETAMOL 草稿后任务行为「草稿未签署；保存不会签方」；过敏未建立弃答并填写知情后显式签署，徽章「已签署正式处方」，任务行「已医生签署（本接诊）」。空过敏/病史仍是未建立已确认记录。未改 `clinic.boonai.cn`。
 
 **ACI-0179 候选 E2E 凭据边界：** 云端认证型 Playwright 套件只从操作者进程的 `CLOUD_DOCTOR_PASSWORD` 注入合成医生密码，仓库代码、配置、测试 fixture 与命令记录不得提供默认值或字符串回退；缺失时认证型用例显式 skip，未授权回调负向用例仍可运行。任何曾进入提交或日志的测试密码必须先轮换，再由独立复核者在隔离合成机运行全链路套件。全链路必须强断言正式诊断、Safety、签方、收费创建/过账/全额付款、发药核验/库存扣减与医生显式完成；可选探测不构成 E2E 通过。该套件不得使用真实患者或生产凭据。
+
+**ACI-0180 对账证据：** 云 E2E 为每次合成运行生成唯一 `runMarker`，并把 Patient、Encounter、durable stock posting、ERP document 与 billing charge 的最小 ID 作为 Playwright attachment 保存；附件不含登录口令、API secret、临床正文或真实身份信息。只有 exact candidate、认证用例无 skip、FHIR/Integration PostgreSQL/ERPNext 记录按相同 Encounter/operation identity 对齐时，才可报告合成云 `E2E-VERIFIED`；仍不等于生产就绪。
 
 回退（经营机，会停合成 ERP）：
 

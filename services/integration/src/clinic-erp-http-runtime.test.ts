@@ -5,8 +5,10 @@ import { resolveClinicErpHttpRuntime } from "./clinic-erp-http-runtime.js";
 const complete = {
   ERPNEXT_BASE_URL: "http://127.0.0.1:8104",
   ERPNEXT_SITE_HOST: "lab.localhost",
-  ERPNEXT_API_KEY: "synthetic-key",
-  ERPNEXT_API_SECRET: "synthetic-secret",
+  ERPNEXT_INVENTORY_API_KEY: "synthetic-stock-key",
+  ERPNEXT_INVENTORY_API_SECRET: "synthetic-stock-secret",
+  ERPNEXT_BILLING_API_KEY: "synthetic-billing-key",
+  ERPNEXT_BILLING_API_SECRET: "synthetic-billing-secret",
   ERPNEXT_COMPANY: "AI Clinic Synthetic",
   ERPNEXT_RECEIVABLE_ACCOUNT: "Debtors - ACS",
   ERPNEXT_INCOME_ACCOUNT: "Sales - ACS",

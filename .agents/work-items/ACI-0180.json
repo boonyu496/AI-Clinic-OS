@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0180",
+  "title": "合成云 P0 全链路认证 E2E 与跨系统对账",
+  "construction_phase": "INTEGRATION",
+  "status": "READY_FOR_IMPLEMENTATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "在 ACI-0179 已验收基线上补齐 ERP 库存/收费最小权限分离凭据，受控重建合成云候选，执行认证 Headless P0 全链路和跨系统对账。",
+  "non_goals": [
+    "不使用真实患者、库存或财务数据",
+    "不修改生产域名或生产系统",
+    "不删卷、不改写已过账经营记录",
+    "不 merge、push origin、生产切流或声明生产就绪"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "apps/doctor-web/e2e/**",
+    "services/integration/src/**",
+    "infra/docker/compose.cloud-test.yml",
+    "infra/docker/cloud-test.env.example",
+    "infra/docker/erpnext-lab/**",
+    "docs/04-ERPNEXT-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md"
+  ],
+  "forbidden_actions": [
+    "禁止共享一个高权限 ERP 身份同时承担库存与收费写入",
+    "禁止记录或输出任何新旧 secret",
+    "禁止把 skip 或局部 PASS 提升为云 P0 E2E",
+    "禁止真实数据、删卷、生产 DNS、push 或生产切流",
+    "禁止实施者自我最终验收"
+  ],
+  "acceptance_criteria": [
+    "ERP inventory and billing credentials are distinct and least privilege",
+    "exact candidate is deployed to the synthetic clinic host",
+    "authenticated strict cloud P0 Headless E2E passes without skip",
+    "clinical and ERP facts reconcile with secret-free evidence",
+    "repository and governance gates pass",
+    "candidate awaits independent review by a different principal"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0180-cloud-p0-e2e.json",
+    "integrity_sha256": "0180aa11e0000000000000000000000000000000000000000000000000000180"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0180.json",
+    "integrity_sha256": "0180aa1580000000000000000000000000000000000000000000000000000180"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0180-owner-execution-authorization.json",
+    "integrity_sha256": "0180aa1e0e000000000000000000000000000000000000000000000000000180"
+  },
+  "dependencies": ["ACI-0179", "ACI-0169", "ACI-0163"],
+  "notes": "Owner authorized continuation on 2026-09-11. Initial cloud SSH preflight is blocked because the documented workstation private-key paths are absent in the current Windows account; local candidate work may continue, but no cloud success claim is allowed until access is restored.",
+  "integrity_sha256": "0180aa0100000000000000000000000000000000000000000000000000000180"
+}

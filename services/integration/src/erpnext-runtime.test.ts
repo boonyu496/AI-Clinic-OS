@@ -14,6 +14,19 @@ const completeErpEnv = {
   ERPNEXT_CASH_ACCOUNT: "Cash - ACS",
 };
 
+const splitErpEnv = {
+  ERPNEXT_BASE_URL: "http://127.0.0.1:8104",
+  ERPNEXT_SITE_HOST: "lab.localhost",
+  ERPNEXT_INVENTORY_API_KEY: "synthetic-stock-key",
+  ERPNEXT_INVENTORY_API_SECRET: "synthetic-stock-secret",
+  ERPNEXT_BILLING_API_KEY: "synthetic-billing-key",
+  ERPNEXT_BILLING_API_SECRET: "synthetic-billing-secret",
+  ERPNEXT_COMPANY: "AI Clinic Synthetic",
+  ERPNEXT_RECEIVABLE_ACCOUNT: "Debtors - ACS",
+  ERPNEXT_INCOME_ACCOUNT: "Sales - ACS",
+  ERPNEXT_CASH_ACCOUNT: "Cash - ACS",
+};
+
 describe("resolveErpNextRestRuntime", () => {
   it("stays unconfigured when ERP variables are blank", () => {
     expect(
@@ -63,6 +76,53 @@ describe("resolveErpNextRestRuntime", () => {
       ).resolves.toBeUndefined();
       expect(seen.host).toBe("lab.localhost");
       expect(seen.authorization).toBe("token synthetic-key:synthetic-secret");
+    } finally {
+      await new Promise<void>((resolve, reject) =>
+        server.close((error) => (error ? reject(error) : resolve())),
+      );
+    }
+  });
+
+  it("uses distinct credentials for inventory and billing requests", async () => {
+    const seenAuthorization: string[] = [];
+    const server = createServer((request, response) => {
+      seenAuthorization.push(request.headers.authorization ?? "");
+      response.writeHead(200, { "content-type": "application/json" });
+      response.end(JSON.stringify({ data: [] }));
+    });
+    await new Promise<void>((resolve) =>
+      server.listen(0, "127.0.0.1", resolve),
+    );
+    const address = server.address();
+    if (!address || typeof address === "string") {
+      server.close();
+      throw new Error("test HTTP server did not bind a TCP port");
+    }
+
+    try {
+      const runtime = resolveErpNextRestRuntime(
+        parseEnvironment({
+          ...splitErpEnv,
+          ERPNEXT_BASE_URL: `http://127.0.0.1:${address.port}`,
+        }),
+      );
+      expect(runtime).toBeDefined();
+      const identity = {
+        scope: { tenantId: "tenant-a", clinicId: "clinic-a" },
+        correlationId: "correlation-aci0180",
+        sourceEventId: "aci0180:credential-separation",
+        idempotencyKey: "aci0180-credential-separation",
+      };
+      await expect(
+        runtime?.inventoryWriter.queryMovement(identity),
+      ).resolves.toBeUndefined();
+      await expect(
+        runtime?.billingWriter.queryInvoice(identity),
+      ).resolves.toBeUndefined();
+      expect(seenAuthorization).toEqual([
+        "token synthetic-stock-key:synthetic-stock-secret",
+        "token synthetic-billing-key:synthetic-billing-secret",
+      ]);
     } finally {
       await new Promise<void>((resolve, reject) =>
         server.close((error) => (error ? reject(error) : resolve())),

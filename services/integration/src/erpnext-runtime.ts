@@ -11,18 +11,47 @@ export interface ErpNextRestRuntime {
 type ConfiguredErpNextEnvironment = Environment & {
   ERPNEXT_BASE_URL: string;
   ERPNEXT_SITE_HOST: string;
-  ERPNEXT_API_KEY: string;
-  ERPNEXT_API_SECRET: string;
   ERPNEXT_COMPANY: string;
   ERPNEXT_RECEIVABLE_ACCOUNT: string;
   ERPNEXT_INCOME_ACCOUNT: string;
   ERPNEXT_CASH_ACCOUNT: string;
 };
 
+export interface ErpNextCredentialPair {
+  apiKey: string;
+  apiSecret: string;
+}
+
+export function resolveErpNextCredentialPair(
+  environment: Environment,
+  purpose: "inventory" | "billing",
+): ErpNextCredentialPair | undefined {
+  const apiKey =
+    purpose === "inventory"
+      ? environment.ERPNEXT_INVENTORY_API_KEY
+      : environment.ERPNEXT_BILLING_API_KEY;
+  const apiSecret =
+    purpose === "inventory"
+      ? environment.ERPNEXT_INVENTORY_API_SECRET
+      : environment.ERPNEXT_BILLING_API_SECRET;
+  if (apiKey && apiSecret) return { apiKey, apiSecret };
+  if (environment.ERPNEXT_API_KEY && environment.ERPNEXT_API_SECRET) {
+    return {
+      apiKey: environment.ERPNEXT_API_KEY,
+      apiSecret: environment.ERPNEXT_API_SECRET,
+    };
+  }
+  return undefined;
+}
+
 function isConfigured(
   environment: Environment,
 ): environment is ConfiguredErpNextEnvironment {
-  return Boolean(environment.ERPNEXT_BASE_URL);
+  return Boolean(
+    environment.ERPNEXT_BASE_URL &&
+    resolveErpNextCredentialPair(environment, "inventory") &&
+    resolveErpNextCredentialPair(environment, "billing"),
+  );
 }
 
 export function resolveErpNextRestRuntime(
@@ -31,19 +60,29 @@ export function resolveErpNextRestRuntime(
 ): ErpNextRestRuntime | undefined {
   if (!isConfigured(environment)) return undefined;
   const fetchImpl = options.fetchImpl ?? createErpNextSiteFetch();
+  const inventoryCredentials = resolveErpNextCredentialPair(
+    environment,
+    "inventory",
+  ) as ErpNextCredentialPair;
+  const billingCredentials = resolveErpNextCredentialPair(
+    environment,
+    "billing",
+  ) as ErpNextCredentialPair;
   const shared = {
     baseUrl: environment.ERPNEXT_BASE_URL,
     siteHost: environment.ERPNEXT_SITE_HOST,
-    apiKey: environment.ERPNEXT_API_KEY,
-    apiSecret: environment.ERPNEXT_API_SECRET,
     company: environment.ERPNEXT_COMPANY,
     timeoutMs: environment.ERPNEXT_TIMEOUT_MS,
     fetchImpl,
   };
   return {
-    inventoryWriter: new ErpNextRestInventoryWriter(shared),
+    inventoryWriter: new ErpNextRestInventoryWriter({
+      ...shared,
+      ...inventoryCredentials,
+    }),
     billingWriter: new ErpNextRestBillingWriter({
       ...shared,
+      ...billingCredentials,
       receivableAccount: environment.ERPNEXT_RECEIVABLE_ACCOUNT,
       incomeAccount: environment.ERPNEXT_INCOME_ACCOUNT,
       cashAccount: environment.ERPNEXT_CASH_ACCOUNT,

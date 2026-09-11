@@ -59,7 +59,7 @@
 - `custom_ai_clinic_operation_hash` 在 Sales Invoice 与 Payment Entry 上分别唯一，散列包含 document kind、tenant、clinic、source event 与 idempotency key。相同 identity 但 payload hash、客户或金额不一致时失败关闭，不得生成第二张财务单据。
 - 金额只使用整数最小货币单位与两位小数的十进制字符串；无法精确解析 ERP 金额时失败关闭，禁止二进制浮点运算或自动舍入。
 - 付款不得超过当前发票 `outstanding_amount`。超时或无法确认 submit 时返回 `UNKNOWN`，后续只读查询对账，不得盲写第二次收款。
-- 本机 fixture 只验证锁定版本与合成 Customer、非库存服务 Item、Item Price 和现金收款账户。不写入患者病历。ACI-0164 可装配 REST writer；HTTP Billing Provider 仍未装配。
+- 本机 fixture 只验证锁定版本与合成 Customer、非库存服务 Item、Item Price 和现金收款账户。不写入患者病历。ACI-0164 装配 REST writer，ACI-0165 装配 HTTP Billing Provider 与 durable 仓储；是否具备云端真实连通性必须另行验证。
 
 ## ACI-0148 退款与作废过账映射
 
@@ -67,7 +67,7 @@
 - 退款操作散列使用 `PAYMENT_REFUND` document kind，与收款 `PAYMENT_ENTRY` 区分；仍写入同一 Payment Entry 唯一字段 `custom_ai_clinic_operation_hash`。mapping version 保持 `aci0147-billing-posting-v1`。
 - 退款不得超过当前发票净已收（`grand_total - outstanding_amount`）。超时或无法确认 submit 时返回 `UNKNOWN`，后续只读 `queryRefund` 对账，不得盲写第二次退款。
 - 作废针对原发票 identity 调用 Sales Invoice `cancel`，不另写第二套操作散列。仅当净已收为零时允许 cancel；仍有净收款时 `VOID_REQUIRES_FULL_REFUND`。已 cancel（`docstatus=2`）的重放保持幂等，且只有确认 `docstatus=2` 后才报告作废 `POSTED`。
-- 本切片不实现日结自动调账，也不把 Credit Note 作为主退款路径。ACI-0164 可装配 REST writer；HTTP Billing Provider 仍未装配。
+- 本切片不实现日结自动调账，也不把 Credit Note 作为主退款路径。ACI-0164 装配 REST writer，ACI-0165 装配 HTTP Billing Provider；均不等于云端 ERPNext 验收。
 
 ## ACI-0149 日结只读聚合
 
@@ -75,7 +75,13 @@
 - 已过账收费来自 `docstatus=1` 的发票 `grand_total`；实收为净已收（`grand_total - outstanding_amount`）；欠款为 `outstanding_amount`；退款为分配到当日发票的 `payment_type=Pay` 单据。
 - 按支付方式汇总现金收款与退款；本机实验室无外部已确认通道，`EXTERNAL_CONFIRMED` 保持为 0。
 - `varianceAdjusted` 恒为 false。差异只显示，禁止自动调账、锁账或盘点录入。超时或金额无法精确解析时返回 `UNKNOWN`，不得伪造已平日结。
-- mapping version 保持 `aci0147-billing-posting-v1`；日结契约版本保持 `aci0130-daily-close-v1`。ACI-0164 可装配 REST writer；HTTP Billing Provider 仍未装配。
+- mapping version 保持 `aci0147-billing-posting-v1`；日结契约版本保持 `aci0130-daily-close-v1`。ACI-0164/0165 已组成 REST writer 与 HTTP Billing Provider；真实部署仍需凭据、权限与对账证据。
+
+## ACI-0180 ERP REST 最小权限凭据分离
+
+- 库存批次读取与库存事务写入使用独立 `ERPNEXT_INVENTORY_API_KEY/ERPNEXT_INVENTORY_API_SECRET`，对应仅具 `Stock User` 的合成 API identity。
+- Item Price、Sales Invoice、Payment Entry、退款与日结读取使用独立 `ERPNEXT_BILLING_API_KEY/ERPNEXT_BILLING_API_SECRET`，对应仅具 `Sales User` + `Accounts User` 的合成 API identity。
+- legacy `ERPNEXT_API_KEY/ERPNEXT_API_SECRET` 只保留兼容；共享模式与分离模式同时出现时配置必须失败，防止误用宽权限身份。所有 secret 只在未跟踪的操作者 secret store。
 
 ## ACI-0130 作废、退款与日结
 

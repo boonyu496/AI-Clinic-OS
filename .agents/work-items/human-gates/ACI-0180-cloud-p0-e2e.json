@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0180-CLOUD-P0-E2E",
+  "work_item_id": "ACI-0180",
+  "state": "GRANTED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_EXECUTION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct owner instruction in the current Codex conversation",
+  "owner_instruction_summary": "请继续完成ACI-0180",
+  "task_establishment_authorized": true,
+  "execution_authorized": true,
+  "required_evidence": [
+    "exact accepted baseline deployed to the synthetic clinic host",
+    "separate least-privilege ERP inventory and billing credentials",
+    "authenticated headless P0 workflow with strict assertions",
+    "Medplum PostgreSQL and ERPNext reconciliation evidence",
+    "secret scan and independent exact-SHA review"
+  ],
+  "note": "仅授权合成云测试闭环、必要最小代码和凭据轮换；不授权真实患者、生产域名、删卷、push origin、生产切流或实施者自我最终验收。",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0180-owner-execution-authorization.json",
+    "integrity_sha256": "0180aa1e0e000000000000000000000000000000000000000000000000000180"
+  },
+  "integrity_sha256": "0180aa11e0000000000000000000000000000000000000000000000000000180"
+}

@@ -45,6 +45,7 @@
 33. `ACI-0176` 医生工作台当前 Encounter 诊断确认状态已通过 VR-017601 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。只复用 ACI-0116 已审计临床历史，并以精确 Encounter 引用识别既有 confirmed + active FHIR Condition；不提供诊断写入。未 push origin、未 deploy。
 34. `ACI-0177` 统一候选全仓 Prettier 门禁修复已通过 VR-017701 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。机械格式化恢复全仓 format:check 全绿。未 push origin、未 deploy。
 35. `ACI-0178` 医生工作台接诊完成已通过 VR-017801 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。由医生显式确认发起，服务端六大前置条件核验失败关闭，乐观锁条件更新 FHIR finished，具备持久化写入意图与对账能力。未 push origin、未 deploy。
+36. `ACI-0180` 已由所有者授权继续：在 ACI-0179 验收基线 `cd39e14` 上分离 ERP 库存/收费最小权限凭据，部署合成云 exact candidate，运行认证 Headless P0 E2E 与跨系统对账。当前云 SSH 私钥在本机账户不可用，云端成功证据尚不存在。
 
 ## 推荐顺序
 
@@ -84,9 +85,17 @@
 |   23 | `ACI-0176` 工作台本接诊诊断确认状态        | `ACCEPTED`                   | VR-017601 PASS、所有者最终人工验收并授权本地合入；未 push origin                     |
 |   24 | `ACI-0177` 统一候选全仓格式门禁            | `ACCEPTED`                   | VR-017701 PASS、所有者最终人工验收并授权本地合入；未 push origin                     |
 |   25 | `ACI-0178` 工作台接诊完成                  | `ACCEPTED`                   | VR-017801 PASS、所有者最终人工验收并授权本地合入；未 push origin                     |
-|   26 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
-|   27 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
-|   28 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |
+|   26 | `ACI-0180` 合成云 P0 认证 E2E 与对账       | `READY_FOR_IMPLEMENTATION`   | 分离 ERP 最小权限凭据；exact candidate 云部署；认证 Headless E2E 无 skip；跨系统对账 |
+|   27 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
+|   28 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
+|   29 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |
+
+## ACI-0180 执行边界
+
+- 只允许合成云测试环境；Medplum/FHIR 仍是临床事实源，ERPNext 仍是库存/收费事实源，Integration 只持久化最小工作流、幂等、审计和对账引用。
+- 库存 Reader/Writer 必须使用仅具 `Stock User` 的独立 API identity；价目、收费、收款与退款使用仅具 `Sales User` + `Accounts User` 的独立 identity。分离模式不得与 legacy 共享凭据混用。
+- 认证 Headless E2E 必须实际注入轮换后的操作者 secret 并且用例无 skip；需核对 exact SHA、FHIR/Integration PostgreSQL/ERPNext 单据与 operation identity。局部测试、截图或单系统 PASS 不得提升为全链路通过。
+- 任一 SSH 凭据、外部响应、审计、库存、收费、签方、Encounter 完成或对账事实未知即停止；禁止真实数据、生产 DNS、删卷、push origin、生产切流或实施者自我最终验收。
 
 ## ACI-0158 执行边界
 

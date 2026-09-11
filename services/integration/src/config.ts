@@ -36,15 +36,23 @@ const FORBIDDEN_ERP_HOSTNAMES = new Set([
   "boonai.cn",
   "clinic-preview.boonai.cn",
 ]);
-const ERP_REQUIRED_KEYS = [
+const ERP_CONNECTION_KEYS = [
   "ERPNEXT_BASE_URL",
   "ERPNEXT_SITE_HOST",
-  "ERPNEXT_API_KEY",
-  "ERPNEXT_API_SECRET",
   "ERPNEXT_COMPANY",
   "ERPNEXT_RECEIVABLE_ACCOUNT",
   "ERPNEXT_INCOME_ACCOUNT",
   "ERPNEXT_CASH_ACCOUNT",
+] as const;
+const ERP_SHARED_CREDENTIAL_KEYS = [
+  "ERPNEXT_API_KEY",
+  "ERPNEXT_API_SECRET",
+] as const;
+const ERP_SPLIT_CREDENTIAL_KEYS = [
+  "ERPNEXT_INVENTORY_API_KEY",
+  "ERPNEXT_INVENTORY_API_SECRET",
+  "ERPNEXT_BILLING_API_KEY",
+  "ERPNEXT_BILLING_API_SECRET",
 ] as const;
 const CLINIC_ERP_MAPPING_KEYS = [
   "CLINIC_ERP_TENANT_ID",
@@ -124,6 +132,10 @@ const environmentSchema = z
     ERPNEXT_SITE_HOST: optionalHostname,
     ERPNEXT_API_KEY: optionalString,
     ERPNEXT_API_SECRET: optionalString,
+    ERPNEXT_INVENTORY_API_KEY: optionalString,
+    ERPNEXT_INVENTORY_API_SECRET: optionalString,
+    ERPNEXT_BILLING_API_KEY: optionalString,
+    ERPNEXT_BILLING_API_SECRET: optionalString,
     ERPNEXT_COMPANY: optionalString,
     ERPNEXT_RECEIVABLE_ACCOUNT: optionalString,
     ERPNEXT_INCOME_ACCOUNT: optionalString,
@@ -159,12 +171,74 @@ const environmentSchema = z
           "MEDPLUM_BASE_URL, MEDPLUM_CLIENT_ID and MEDPLUM_CLIENT_SECRET must be configured together.",
       });
     }
-    const erpConfigured = ERP_REQUIRED_KEYS.filter((key) => value[key]).length;
-    if (erpConfigured !== 0 && erpConfigured !== ERP_REQUIRED_KEYS.length) {
+    const erpConnectionConfigured = ERP_CONNECTION_KEYS.filter(
+      (key) => value[key],
+    ).length;
+    const sharedCredentialsConfigured = ERP_SHARED_CREDENTIAL_KEYS.filter(
+      (key) => value[key],
+    ).length;
+    const splitCredentialsConfigured = ERP_SPLIT_CREDENTIAL_KEYS.filter(
+      (key) => value[key],
+    ).length;
+    if (
+      erpConnectionConfigured !== 0 &&
+      erpConnectionConfigured !== ERP_CONNECTION_KEYS.length
+    ) {
       context.addIssue({
         code: "custom",
         message:
-          "ERPNEXT_BASE_URL, ERPNEXT_SITE_HOST, ERPNEXT_API_KEY, ERPNEXT_API_SECRET, ERPNEXT_COMPANY, ERPNEXT_RECEIVABLE_ACCOUNT, ERPNEXT_INCOME_ACCOUNT and ERPNEXT_CASH_ACCOUNT must be configured together.",
+          "ERPNEXT_BASE_URL, ERPNEXT_SITE_HOST, ERPNEXT_COMPANY, ERPNEXT_RECEIVABLE_ACCOUNT, ERPNEXT_INCOME_ACCOUNT and ERPNEXT_CASH_ACCOUNT must be configured together.",
+      });
+    }
+    if (
+      sharedCredentialsConfigured !== 0 &&
+      sharedCredentialsConfigured !== ERP_SHARED_CREDENTIAL_KEYS.length
+    ) {
+      context.addIssue({
+        code: "custom",
+        message:
+          "ERPNEXT_API_KEY and ERPNEXT_API_SECRET must be configured together.",
+      });
+    }
+    if (
+      splitCredentialsConfigured !== 0 &&
+      splitCredentialsConfigured !== ERP_SPLIT_CREDENTIAL_KEYS.length
+    ) {
+      context.addIssue({
+        code: "custom",
+        message:
+          "ERPNEXT_INVENTORY_API_KEY, ERPNEXT_INVENTORY_API_SECRET, ERPNEXT_BILLING_API_KEY and ERPNEXT_BILLING_API_SECRET must be configured together.",
+      });
+    }
+    if (
+      sharedCredentialsConfigured === ERP_SHARED_CREDENTIAL_KEYS.length &&
+      splitCredentialsConfigured === ERP_SPLIT_CREDENTIAL_KEYS.length
+    ) {
+      context.addIssue({
+        code: "custom",
+        message:
+          "ERP shared credentials and split inventory/billing credentials cannot be configured together.",
+      });
+    }
+    if (
+      erpConnectionConfigured === ERP_CONNECTION_KEYS.length &&
+      sharedCredentialsConfigured !== ERP_SHARED_CREDENTIAL_KEYS.length &&
+      splitCredentialsConfigured !== ERP_SPLIT_CREDENTIAL_KEYS.length
+    ) {
+      context.addIssue({
+        code: "custom",
+        message:
+          "ERP connection settings require either a complete shared credential pair or complete split inventory/billing credential pairs.",
+      });
+    }
+    if (
+      erpConnectionConfigured === 0 &&
+      (sharedCredentialsConfigured !== 0 || splitCredentialsConfigured !== 0)
+    ) {
+      context.addIssue({
+        code: "custom",
+        message:
+          "ERP credentials require ERPNEXT_BASE_URL, ERPNEXT_SITE_HOST, ERPNEXT_COMPANY and account settings.",
       });
     }
     const mappingConfigured = CLINIC_ERP_MAPPING_KEYS.filter(

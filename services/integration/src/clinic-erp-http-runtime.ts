@@ -11,7 +11,10 @@ import { PostgresDispenseVerificationRepository } from "./database/dispense-veri
 import { PostgresStockPostingRepository } from "./database/stock-posting-repository.js";
 import type { SqlExecutor } from "./database/encounter-note-repository.js";
 import { resolveClinicErpMapping } from "./clinic-erp-mapping.js";
-import { resolveErpNextRestRuntime } from "./erpnext-runtime.js";
+import {
+  resolveErpNextCredentialPair,
+  resolveErpNextRestRuntime,
+} from "./erpnext-runtime.js";
 import type { BillingProvider } from "./ports/billing-provider.js";
 import type { BillingAuditRepository } from "./ports/billing-audit-repository.js";
 import type { ClinicProfileReadPort } from "./ports/clinic-profile-read-port.js";
@@ -38,13 +41,21 @@ export function resolveClinicErpHttpRuntime(input: {
   const erpRuntime = resolveErpNextRestRuntime(input.environment, {
     ...(input.fetchImpl ? { fetchImpl: input.fetchImpl } : {}),
   });
-  if (!mapping || !erpRuntime) return undefined;
+  const inventoryCredentials = resolveErpNextCredentialPair(
+    input.environment,
+    "inventory",
+  );
+  const billingCredentials = resolveErpNextCredentialPair(
+    input.environment,
+    "billing",
+  );
+  if (!mapping || !erpRuntime || !inventoryCredentials || !billingCredentials)
+    return undefined;
   const fetchImpl = input.fetchImpl ?? createErpNextSiteFetch();
   const priceReader = new ErpNextRestPriceReader({
     baseUrl: input.environment.ERPNEXT_BASE_URL as string,
     siteHost: input.environment.ERPNEXT_SITE_HOST as string,
-    apiKey: input.environment.ERPNEXT_API_KEY as string,
-    apiSecret: input.environment.ERPNEXT_API_SECRET as string,
+    ...billingCredentials,
     timeoutMs: input.environment.ERPNEXT_TIMEOUT_MS,
     fetchImpl,
   });
@@ -62,8 +73,7 @@ export function resolveClinicErpHttpRuntime(input: {
       new ErpNextRestInventoryReader({
         baseUrl: input.environment.ERPNEXT_BASE_URL as string,
         siteHost: input.environment.ERPNEXT_SITE_HOST as string,
-        apiKey: input.environment.ERPNEXT_API_KEY as string,
-        apiSecret: input.environment.ERPNEXT_API_SECRET as string,
+        ...inventoryCredentials,
         timeoutMs: input.environment.ERPNEXT_TIMEOUT_MS,
         fetchImpl,
         mapping,
