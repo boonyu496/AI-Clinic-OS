@@ -1,0 +1,121 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0180a180-0180-4180-b180-0180a1800010",
+  "work_item_id": "ACI-0180",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0180a180-0180-4180-9180-0180a1800002",
+  "causation_id": "0180a180-0180-4180-8180-0180a1800001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0180-cloud-p0-e2e.json",
+        "integrity_sha256": "0180aa11e0000000000000000000000000000000000000000000000000000180",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner authorized continuation of ACI-0180."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0180aa158c0de000000000000000000000000000000000000000000000000180"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0180-self-validation.md",
+      "integrity_sha256": "0180aae71d000000000000000000000000000000000000000000000000000180",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer local validation and cloud-access blocker evidence."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0180-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "authenticated_headless_e2e",
+          "cross_system_reconciliation",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "BLOCKED",
+  "summary": "已实现 ERP 库存/收费最小权限 credential 分离和云 E2E 对账键，实施提交 c80e5ef5e7919faf375748aba49877e195747c22；本地全量测试、构建、安全与治理门禁通过。当前主机缺少两台合成云主机的既有私钥，无法轮换 secret、部署、运行认证 E2E 或对账，因此工单保持 BLOCKED。",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0180-self-validation.md",
+      "integrity_sha256": "0180aae71d000000000000000000000000000000000000000000000000000180",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ErpNextSplitCredentialMode@ACI-0180",
+    "CloudP0ReconciliationKey@ACI-0180"
+  ],
+  "risk_and_fallback": "Current cloud runtime was not modified. Keep it intact. Do not broaden ERP roles or reset hosts to work around missing keys.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "restore authorized SSH private-key access without committing or printing key material",
+      "deploy the exact candidate and run authenticated cloud-full-workflow without skips",
+      "reconcile Medplum Integration PostgreSQL and ERPNext by the attached identifiers",
+      "obtain independent review from a principal other than codex@host"
+    ],
+    "blocked_by": [
+      "documented clinic-host and ERP-host private keys are unavailable to the current Windows account",
+      "authenticated cloud E2E and cross-system reconciliation have not run",
+      "independent exact-SHA review has not run"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": true,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0180-owner-execution-authorization.json",
+        "integrity_sha256": "0180aa1e0e000000000000000000000000000000000000000000000000000180",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Execution only; cloud access, independent review and final acceptance remain outstanding."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/codex-host",
+      "integrity_sha256": "0180aa0100000000000000000000000000000000000000000000000000000180",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "0180aa1100000000000000000000000000000000000000000000000000000180",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "0180aa1e00000000000000000000000000000000000000000000000000000180",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0180aa0a00000000000000000000000000000000000000000000000000000180"
+}

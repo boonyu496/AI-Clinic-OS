@@ -45,7 +45,7 @@
 33. `ACI-0176` 医生工作台当前 Encounter 诊断确认状态已通过 VR-017601 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。只复用 ACI-0116 已审计临床历史，并以精确 Encounter 引用识别既有 confirmed + active FHIR Condition；不提供诊断写入。未 push origin、未 deploy。
 34. `ACI-0177` 统一候选全仓 Prettier 门禁修复已通过 VR-017701 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。机械格式化恢复全仓 format:check 全绿。未 push origin、未 deploy。
 35. `ACI-0178` 医生工作台接诊完成已通过 VR-017801 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。由医生显式确认发起，服务端六大前置条件核验失败关闭，乐观锁条件更新 FHIR finished，具备持久化写入意图与对账能力。未 push origin、未 deploy。
-36. `ACI-0180` 已由所有者授权继续：在 ACI-0179 验收基线 `cd39e14` 上分离 ERP 库存/收费最小权限凭据，部署合成云 exact candidate，运行认证 Headless P0 E2E 与跨系统对账。当前云 SSH 私钥在本机账户不可用，云端成功证据尚不存在。
+36. `ACI-0180` 本地实施提交 `c80e5ef` 已完成 ERP 库存/收费分离凭据与 Playwright 对账键，全量本地门禁 PASS；当前云 SSH 私钥在本机账户不可用，未轮换 secret、部署、认证 E2E、对账或独立复核，状态 `BLOCKED`。
 
 ## 推荐顺序
 
@@ -85,7 +85,7 @@
 |   23 | `ACI-0176` 工作台本接诊诊断确认状态        | `ACCEPTED`                   | VR-017601 PASS、所有者最终人工验收并授权本地合入；未 push origin                     |
 |   24 | `ACI-0177` 统一候选全仓格式门禁            | `ACCEPTED`                   | VR-017701 PASS、所有者最终人工验收并授权本地合入；未 push origin                     |
 |   25 | `ACI-0178` 工作台接诊完成                  | `ACCEPTED`                   | VR-017801 PASS、所有者最终人工验收并授权本地合入；未 push origin                     |
-|   26 | `ACI-0180` 合成云 P0 认证 E2E 与对账       | `READY_FOR_IMPLEMENTATION`   | 分离 ERP 最小权限凭据；exact candidate 云部署；认证 Headless E2E 无 skip；跨系统对账 |
+|   26 | `ACI-0180` 合成云 P0 认证 E2E 与对账       | `BLOCKED`                    | 恢复两台合成云主机私钥访问；exact candidate 部署；认证 E2E 无 skip；跨系统对账       |
 |   27 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
 |   28 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
 |   29 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |

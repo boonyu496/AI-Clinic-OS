@@ -1,4 +1,4 @@
-| ACI-0180 | READY_FOR_IMPLEMENTATION | codex@host 在 `cd39e14` 隔离候选领取合成云 P0 全链路；当前 SSH 私钥在本机不可用，先完成 ERP 库存/收费分离凭据候选与本地门禁，云 E2E 不得虚报。 |
+| ACI-0180 | BLOCKED | codex@host 实施 `c80e5ef`：ERP 库存/收费分离凭据与 E2E 对账键；本地全量门禁 PASS。当前 Windows 账户无两台合成云主机私钥，未部署、未跑认证 E2E/对账，远端未改。 |
 | ACI-0178 | AWAITING_VALIDATION | codex@vm 实施 `1f077064789a644f788284069c48219cde546148`：医生显式接诊完成 + 服务端全前置核验 + FHIR 条件更新 + durable intent/幂等恢复；待其他 AI 独立复核。未 merge/push/deploy。 |
 | ACI-0177 | AWAITING_VALIDATION | codex@host 实施 `bbec33d4dc71caf52549dbcbe172967715dcb3f5`；全仓 format 与语义/安全门禁通过。仅机械格式化，不复核 ACI-0175/0176。 |
 | ACI-0176 | AWAITING_VALIDATION | codex@host 实施者自证 TESTED；实施 `6fe2cf8ae7047567a3548417e5b9048366934ae1`。仅精确绑定当前 Encounter 的 confirmed + active Condition 点亮任务行；与 ACI-0175 待统一独立复核。 |

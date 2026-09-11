@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0180",
   "title": "合成云 P0 全链路认证 E2E 与跨系统对账",
   "construction_phase": "INTEGRATION",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "BLOCKED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -60,11 +60,15 @@
     "uri": "repo://.agents/work-items/task-requests/ACI-0180.json",
     "integrity_sha256": "0180aa1580000000000000000000000000000000000000000000000000000180"
   },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0180.json",
+    "integrity_sha256": "0180aa0a00000000000000000000000000000000000000000000000000000180"
+  },
   "implementation_approval_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0180-owner-execution-authorization.json",
     "integrity_sha256": "0180aa1e0e000000000000000000000000000000000000000000000000000180"
   },
   "dependencies": ["ACI-0179", "ACI-0169", "ACI-0163"],
-  "notes": "Owner authorized continuation on 2026-09-11. Initial cloud SSH preflight is blocked because the documented workstation private-key paths are absent in the current Windows account; local candidate work may continue, but no cloud success claim is allowed until access is restored.",
+  "notes": "ERP split-credential implementation c80e5ef and local full gates passed. Cloud SSH preflight is blocked because the documented workstation private-key paths are absent in the current Windows account; no secret rotation, cloud deploy, authenticated E2E or reconciliation ran.",
   "integrity_sha256": "0180aa0100000000000000000000000000000000000000000000000000000180"
 }
