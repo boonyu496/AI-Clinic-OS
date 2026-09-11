@@ -162,6 +162,7 @@ describe("integration health", () => {
         clinicErpHttp: "unconfigured",
         clinicalWriteStores: "unconfigured",
         patientConfirmation: "unconfigured",
+        todayBoard: "unconfigured",
       },
     });
   });
@@ -197,6 +198,7 @@ describe("integration health", () => {
         clinicErpHttp: "unconfigured",
         clinicalWriteStores: "unconfigured",
         patientConfirmation: "unconfigured",
+        todayBoard: "unconfigured",
       },
     });
   });
@@ -262,6 +264,33 @@ describe("integration health", () => {
     const response = await app.inject({ method: "GET", url: "/health/ready" });
     expect(response.statusCode).toBe(200);
     expect(response.json().checks.patientConfirmation).toBe("configured");
+  });
+
+  it("reports today board as configured when assembled", async () => {
+    const app = buildApp({
+      clinicalGateway: createGateway(),
+      principalResolver: doctor,
+      runtimeResolverMode: "test_injected",
+      protectedTrafficReady: true,
+      todayBoardRuntime: "configured",
+    });
+    apps.push(app);
+    const response = await app.inject({ method: "GET", url: "/health/ready" });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().checks.todayBoard).toBe("configured");
+  });
+
+  it("keeps today board unconfigured until the durable runtime is assembled", async () => {
+    const app = buildApp({
+      clinicalGateway: createGateway(),
+      principalResolver: doctor,
+      runtimeResolverMode: "test_injected",
+      protectedTrafficReady: true,
+    });
+    apps.push(app);
+    const response = await app.inject({ method: "GET", url: "/health/ready" });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().checks.todayBoard).toBe("unconfigured");
   });
 
   it("replaces an unsafe correlation id", async () => {

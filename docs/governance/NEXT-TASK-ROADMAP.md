@@ -40,7 +40,8 @@
 28. `ACI-0166` ERP 批次 REST Reader 与 durable 发药核验仓储已通过 VR-016601 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。未 push origin、未 deploy。
 29. `ACI-0167` durable 病历草稿与处方草稿仓储组成拆分已通过 VR-016701 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。`DATABASE_URL` 存在时对 `production_verified` 装配 Postgres 病历/处方草稿，不接线内存患者确认门。未 push origin、未 deploy。
 30. `ACI-0168` durable 患者确认回执已通过 VR-016801 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。`DATABASE_URL` 存在时对 `production_verified` 装配 Postgres 五分钟确认回执（ADR-029），不接线内存门、不引入签名 JWT。未 push origin、未 deploy。
-31. `ACI-0169` 临床测试机运行时追平：所有者授权按进度自行选定下一阶段并开工。实施中：把 `78257c3` 同步到 `82.156.85.60`，重建 Integration，执行迁移 0022–0024。未授权 push origin。严禁把 `clinic.boonai.cn` 指向测试机。
+31. `ACI-0169` 临床测试机运行时追平：候选 `AWAITING_VALIDATION`（HEAD `a7aef45`）。所有者改口继续下一阶段，独立复核延后到统一复核门。未授权 push origin。严禁把 `clinic.boonai.cn` 指向测试机。
+32. `ACI-0170` 装配 durable 今日任务板：所有者授权继续下一阶段。在 `DATABASE_URL` 存在时装配 Postgres 投影、读审计与 Encounter 后 `WAITING_INTAKE` 尽最大努力投影。独立复核与 ACI-0169 一并延后。未授权 push origin。
 
 ## 推荐顺序
 
@@ -70,8 +71,9 @@
 |   14 | `ACI-0166` ERP 批次 Reader / 发药核验仓储  | `ACCEPTED`                   | 已通过 VR-016601 独立复核并经所有者最终验收本地合入。未 push origin                  |
 |   15 | `ACI-0167` durable 病历/处方草稿仓储组成   | `ACCEPTED`                   | 已通过 VR-016701 独立复核并经所有者最终验收本地合入。未 push origin                  |
 |   16 | `ACI-0168` durable 患者确认回执            | `ACCEPTED`                   | 已通过 VR-016801 独立复核并经所有者最终验收本地合入。未 push origin                  |
-|   16 | `ACI-0169` 临床测试机运行时追平            | `IN_PROGRESS`                | 所有者授权按进度开工。同步 78257c3、重建 Integration、迁移 0022–0024。未 push origin |
-|   17 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
+|   16 | `ACI-0169` 临床测试机运行时追平            | `AWAITING_VALIDATION`        | 候选 HEAD `a7aef45`。独立复核按所有者指令延后到统一复核门。未 push origin            |
+|   17 | `ACI-0170` 装配 durable 今日任务板         | `AWAITING_VALIDATION`        | 所有者授权继续下一阶段。Postgres 投影 + 读审计 + Encounter 投影。独立复核延后。未 push origin |
+|   18 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
 |   18 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
 |   19 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |
 

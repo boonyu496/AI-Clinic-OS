@@ -68,7 +68,7 @@ contract validation (when applicable)
 - ACI-0128 发药标签与说明书：未签署/AI 草稿/未核验/未扣库/零净发/待对账不得打印标签；过期/隔离/召回阻断；缺字段不编造；护士可打管理员/AI 不可打；说明书未许可则弃答且 `isPatientRecord: false`；审计失败 503 不返回 HTML/说明书。合成 ERP 快照与合成说明书包不是真实 ERP 或法定说明书集成验证。
 - ACI-0129 收费单据与付款：ERP Item Price 快照；调用方自报价拒绝；缺价/非精确最小货币单位 fail-closed；仅 POSTED 可付款；全额/部分/欠款；禁止超收；CASH/EXTERNAL_CONFIRMED；AI 403；审计失败 503。合成价目不是真实 ERP 集成验证。
 - ACI-0130 作废/退款/冲正与日结：作废须原因且保留原单；有净收款须先退款；退款不得超过净已收；日结显示已过账/实收/欠款/退款/按支付方式/差异且不自动调账；护士可退款但不能作废或读日结；AI 403；审计失败 503。合成数据不是真实 ERP 集成验证。
-- ACI-0131 今日任务板投影：按营业日聚合待接诊/待签病历/待签方/待收费/待发药/异常的最小引用；关闭项与跨诊所行不进入今日板；严格 schema 拒绝病历正文/金额/药品名；医生/护士/管理员可读，AI 403；审计失败 503。内存投影与未配置 Provider 不是真实 Medplum/ERP 集成验证。
+- ACI-0131 今日任务板投影：按营业日聚合待接诊/待签病历/待签方/待收费/待发药/异常的最小引用；关闭项与跨诊所行不进入今日板；严格 schema 拒绝病历正文/金额/药品名；医生/护士/管理员可读，AI 403；审计失败 503。ACI-0170 在 `DATABASE_URL` 存在时装配 Postgres 投影与读审计；无数据库时仍未配置。内存投影与未配置 Provider 不是真实 Medplum/ERP 集成验证。
 - ACI-0132 扫码/打印重试、设备映射与期初应收：拒绝厂商 SDK；打印重试保持同一 sourceId 且 `mutatesSource=false`；扫码未识别可重试且 `autoDispense/autoCharge=false`；期初应收按来源标识幂等导入 POSTED+UNPAID，普通就诊收费仍要求 Item Price；医生/护士/管理员权限分立，AI 403；审计失败 503。内存 adapter 与未配置 Provider 不是打印机/扫码枪 E2E，也不是真实 ERP 集成验证，且不关闭 D-06B。
 - ACI-0142 审计覆盖与敏感日志扫描：覆盖目录核对既有事件源文件与 fail-closed 测试；运营日志脱敏且 best-effort；`pnpm scan:sensitive-logs` 对含合成 PHI 的夹具失败、对当前第一方生产源通过。本切片不是 TLS/备份/端口扫描，也不是 INTEGRATION-VERIFIED。
 - ACI-0134 TLS/secret/恢复：`validate:deployment-security` 证明 TLS 最低版本、运行时 secret 文件、私钥不得入库、secret 生命周期、Compose loopback 发布和负向夹具；`test:recovery-drill` 证明 AES-256-GCM 备份包可往返且 RPO/RTO 超限会失败；实际 Docker 演练须生成不含 secret 的独立恢复证据并完成清理。loopback 端口扫描和合成 PostgreSQL 恢复不能替代生产证书续期、互联网边界、Medplum/ERPNext/对象存储恢复或人类结果接受。

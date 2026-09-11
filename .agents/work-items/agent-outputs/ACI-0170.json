@@ -1,0 +1,95 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0170a170-0170-4170-b170-0170a1700010",
+  "work_item_id": "ACI-0170",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0170a170-0170-4170-9170-0170a1700002",
+  "causation_id": "0170a170-0170-4170-8170-0170a1700001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0170-durable-today-board.json",
+        "integrity_sha256": "0170aa11e0000000000000000000000000000000000000000000000000000170",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner authorized continuing the next phase and deferring independent review to a later unified gate."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0170aa158c0de000000000000000000000000000000000000000000000000170"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0170-self-validation.md",
+      "integrity_sha256": "0170aae71d000000000000000000000000000000000000000000000000000170",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer self-test for durable today-board assembly, migration 0025, health/ready, and synthetic Quick Visit projection. Not independent review."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0170-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "DATABASE_URL 存在时 production_verified 装配 Postgres 今日任务板投影与读审计；Quick Visit 创建 Encounter 后尽最大努力投影 WAITING_INTAKE。合成临床测试机 todayBoard=configured。未 push origin。不是 PRODUCTION-READY。独立复核与 ACI-0169 一并延后。",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0170-self-validation.md",
+      "integrity_sha256": "0170aae71d000000000000000000000000000000000000000000000000000170",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "DurableTodayBoardRuntime@ACI-0170"
+  ],
+  "risk_and_fallback": "Missing DATABASE_URL keeps todayBoard unconfigured. Projection failure does not block Encounter create. Do not target clinic.boonai.cn. Unified independent review still required for ACI-0169 and ACI-0170.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "non-cursor@host reviewer verifies ACI-0169 and ACI-0170 exact candidates together at the unified review gate",
+      "reviewer confirms no secrets committed and no production DNS change",
+      "project owner decides acceptance and any later merge/push separately"
+    ],
+    "blocked_by": [
+      "unified independent review not yet performed",
+      "no merge or push authorization"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0170-owner-execution-authorization.json",
+        "integrity_sha256": "0170aa1e0e000000000000000000000000000000000000000000000000000170",
+        "classification": "NO_PATIENT_DATA"
+      }
+    ]
+  },
+  "integrity_sha256": "0170aa0a00000000000000000000000000000000000000000000000000000170"
+}

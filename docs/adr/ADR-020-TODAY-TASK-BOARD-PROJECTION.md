@@ -1,7 +1,7 @@
 # ADR-020：今日任务板投影口径
 
-- **状态：** `Accepted — ACI-0131 development/test scope only`
-- **日期：** 2026-09-08
+- **状态：** `Accepted — ACI-0131 domain; ACI-0170 production_verified assembly candidate`
+- **日期：** 2026-09-08；修订 2026-09-11（ACI-0170）
 - **关联工作包：** OPS-01 ACI-0131
 - **决策依据：** 项目所有者书面指令「继续执行ACI-0131」。交付队列人类门禁为「无」。契约版本 `aci0131-today-board-v1`。候选仍须非实施者独立复核。真实 Medplum/ERPNext 合成联调环境仍 `NOT_PROVISIONED`，本切片不得声称 `INTEGRATION-VERIFIED`。
 
@@ -17,7 +17,8 @@
 4. **关闭项不进入今日板。** 只展示 `OPEN` 且属于当前 tenant/clinic/营业日的引用。营业日按 `Asia/Shanghai`。
 5. **权限。** 同范围医生、护士与诊所管理员可读取。AI 拒绝。护士仍不能签方。
 6. **审计 fail-closed。** `TODAY_BOARD_READ` 审计失败返回 `503`，不返回待办。审计不记录姓名、正文或金额。
-7. **未配置 fail-closed。** 生产路径保持 `UnconfiguredTodayTaskBoardProvider`。首页保留安全空态，不编造待办。
+7. **未配置 fail-closed。** 无 `DATABASE_URL` 时生产路径保持 `UnconfiguredTodayTaskBoardProvider`。首页保留安全空态，不编造待办。
+8. **ACI-0170 生产组成。** `DATABASE_URL` 存在时，`production_verified` 装配 Postgres 投影仓储、只读组装器与 append-only 读审计。任务板仍不是系统的记录源。Quick Visit 创建 Encounter 后尽最大努力投影 `WAITING_INTAKE`；投影失败不得阻断接诊。
 
 ## 备选方案与取舍
 
@@ -35,5 +36,7 @@ Patient/Encounter/病历/处方仍以 Medplum 与既有工作层为准。收费�
 ## 迁移、回滚与验证证据
 
 - 新增 `0017_create_ops_today_task_projection.sql`；回滚为 `DROP TABLE ops_today_task_projection`（仅共享环境接受前）。
-- development/test 使用内存投影仓储；生产路径保持未配置 fail-closed。
+- development/test 可使用内存投影仓储；无 `DATABASE_URL` 时生产路径保持未配置 fail-closed。
+- ACI-0170 新增 `0025_create_ops_today_task_board_audit.sql`；回滚为 `DROP TABLE ops_today_task_board_audit_event`（仅共享环境接受前）。
+- ACI-0170 在 `DATABASE_URL` 存在时装配 Postgres 投影与读审计；Encounter 创建后的 `WAITING_INTAKE` 投影失败不得阻断接诊。
 - 验证：六类聚合、关闭项排除、跨诊所隔离、严格 schema 拒绝临床/金额字段、医生/护士/管理员可读、AI 403、审计失败 503。不声明生产就绪或 INTEGRATION-VERIFIED。

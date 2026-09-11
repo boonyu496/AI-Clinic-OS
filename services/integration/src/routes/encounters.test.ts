@@ -162,6 +162,96 @@ describe("Encounter routes (Quick Visit & Encounter read)", () => {
       );
     });
 
+    it("projects WAITING_INTAKE after Encounter create without blocking care", async () => {
+      const clinicalGateway = gateway();
+      const confirmationDependencies = dependencies();
+      const todayTaskProjectionRepository = {
+        listOpen: vi.fn(),
+        upsert: vi.fn().mockResolvedValue({
+          id: "encounter-1",
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          businessDate: "2026-09-11",
+          kind: "WAITING_INTAKE",
+          sourceKind: "ENCOUNTER",
+          sourceId: "encounter-1",
+          encounterId: "encounter-1",
+          patientId: "patient-1",
+          status: "OPEN",
+          openedAt: "2026-09-11T03:00:00.000Z",
+        }),
+      };
+      const app = buildApp({
+        clinicalGateway,
+        principalResolver,
+        ...confirmationDependencies,
+        todayTaskProjectionRepository,
+        now: () => new Date("2026-09-11T03:00:00.000Z"),
+      });
+      apps.push(app);
+
+      const response = await app.inject({
+        method: "POST",
+        url: "/v1/encounters",
+        headers: {
+          ...headers,
+          "idempotency-key": "encounter-request-board-1",
+          "x-correlation-id": "correlation-board-1",
+        },
+        payload: { patientId: "patient-1", confirmationId },
+      });
+
+      expect(response.statusCode).toBe(200);
+      expect(todayTaskProjectionRepository.upsert).toHaveBeenCalledWith(
+        expect.objectContaining({
+          kind: "WAITING_INTAKE",
+          sourceKind: "ENCOUNTER",
+          sourceId: "encounter-1",
+          encounterId: "encounter-1",
+          patientId: "patient-1",
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          businessDate: "2026-09-11",
+          status: "OPEN",
+        }),
+      );
+      expect(
+        JSON.stringify(todayTaskProjectionRepository.upsert.mock.calls[0]),
+      ).not.toMatch(/SOAP|amountMinor|quantity/);
+    });
+
+    it("still creates the Encounter when today-board projection fails", async () => {
+      const clinicalGateway = gateway();
+      const confirmationDependencies = dependencies();
+      const app = buildApp({
+        clinicalGateway,
+        principalResolver,
+        ...confirmationDependencies,
+        todayTaskProjectionRepository: {
+          listOpen: vi.fn(),
+          upsert: vi
+            .fn()
+            .mockRejectedValue(new Error("projection unavailable")),
+        },
+      });
+      apps.push(app);
+
+      const response = await app.inject({
+        method: "POST",
+        url: "/v1/encounters",
+        headers: {
+          ...headers,
+          "idempotency-key": "encounter-request-board-fail-1",
+          "x-correlation-id": "correlation-board-fail-1",
+        },
+        payload: { patientId: "patient-1", confirmationId },
+      });
+
+      expect(response.statusCode).toBe(200);
+      expect(clinicalGateway.startEncounter).toHaveBeenCalledOnce();
+      expect(response.json().data.encounter.id).toBe("encounter-1");
+    });
+
     it("writes binding audit before creating the Encounter", async () => {
       const clinicalGateway = gateway();
       const confirmationDependencies = dependencies();

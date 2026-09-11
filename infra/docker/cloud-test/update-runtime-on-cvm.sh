@@ -36,4 +36,4 @@ done
 
 curl -sS http://127.0.0.1:3001/health/ready
 echo
-echo "ACI0169_INTEGRATION_REBUILT"
+echo "ACI0170_INTEGRATION_REBUILT"

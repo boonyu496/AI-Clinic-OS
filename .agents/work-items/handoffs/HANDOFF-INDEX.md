@@ -1,3 +1,4 @@
+| ACI-0170 | AWAITING_VALIDATION | cursor@host 实施者自证 TESTED；durable 今日任务板已装配，合成机 `todayBoard=configured`。独立复核按所有者指令与 ACI-0169 一并延后。未 push origin。 |
 | ACI-0169 | AWAITING_VALIDATION | cursor@host 实施者自证 TESTED；候选 `539dc5e43d135945a5d1d5e8a09a0354eaee462d`（`cursor/aci-0169-cloud-runtime-catchup`）待独立复核。临床测试机已重建 Integration、迁移 0022–0024。未 push origin。 |
 | ACI-0168 | ACCEPTED | VR-016801 PASS 后经项目所有者最终人工验收并授权本地 ff-only 合入；durable 患者确认回执；未 push origin、未 deploy。 |
 | ACI-0167 | ACCEPTED | VR-016701 PASS 后经项目所有者最终人工验收并授权本地 ff-only 合入；durable 病历/处方草稿仓储；未 push origin、未 deploy。 |

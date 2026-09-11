@@ -17,6 +17,8 @@ import type { EncounterAccessAuditRepository } from "../ports/encounter-access-a
 import type { PatientConfirmationAuditRepository } from "../ports/patient-confirmation-audit-repository.js";
 import type { PatientConfirmationGate } from "../ports/patient-confirmation-gate.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
+import type { TodayTaskProjectionRepository } from "../ports/today-task-board-provider.js";
+import { tryProjectWaitingIntake } from "../application/today-task-projection.js";
 
 export interface EncounterRouteOptions {
   clinicalGateway?: ClinicalGateway;
@@ -25,6 +27,8 @@ export interface EncounterRouteOptions {
   patientConfirmationGate?: PatientConfirmationGate;
   patientConfirmationAuditRepository?: PatientConfirmationAuditRepository;
   encounterAccessAuditRepository?: EncounterAccessAuditRepository;
+  todayTaskProjectionRepository?: TodayTaskProjectionRepository;
+  now?: () => Date;
 }
 
 function firstHeader(value: string | string[] | undefined): string | undefined {
@@ -214,6 +218,23 @@ export function registerEncounterRoutes(
       input.patientId,
       encounterIdempotencyKey,
     );
+    if (options.todayTaskProjectionRepository) {
+      const projection = await tryProjectWaitingIntake({
+        repository: options.todayTaskProjectionRepository,
+        context: dependencies.context,
+        encounter,
+        ...(options.now ? { now: options.now() } : {}),
+      });
+      if (projection === "skipped") {
+        request.log.warn(
+          {
+            correlationId: request.id,
+            errorCode: "TODAY_BOARD_PROJECTION_FAILED",
+          },
+          "Today board projection skipped after Encounter create",
+        );
+      }
+    }
 
     return {
       data: { encounter },

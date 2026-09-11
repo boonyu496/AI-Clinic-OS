@@ -19,6 +19,7 @@ import { resolveErpNextRestRuntime } from "./erpnext-runtime.js";
 import { resolveClinicErpHttpRuntime } from "./clinic-erp-http-runtime.js";
 import { resolveClinicalWriteRuntime } from "./clinical-write-runtime.js";
 import { resolvePatientConfirmationRuntime } from "./patient-confirmation-runtime.js";
+import { resolveTodayBoardRuntime } from "./today-board-runtime.js";
 import { PostgresAiDraftRepository } from "./database/ai-draft-repository.js";
 import { PostgresSqlDatabase } from "./database/encounter-note-repository.js";
 import { LocalSafetyRulePackProvider } from "./adapters/safety/local-safety-rule-pack-provider.js";
@@ -150,7 +151,11 @@ const aiDraftDependencies =
 
 const billingProvider = new UnconfiguredBillingProvider();
 const clinicOpsDeviceProvider = new UnconfiguredClinicOpsDeviceProvider();
-const todayTaskBoardProvider = new UnconfiguredTodayTaskBoardProvider();
+const unconfiguredTodayTaskBoardProvider =
+  new UnconfiguredTodayTaskBoardProvider();
+const todayBoardRuntime = resolveTodayBoardRuntime({
+  ...(databaseDependencies ? { database: databaseDependencies.database } : {}),
+});
 const erpNextRuntime = resolveErpNextRestRuntime(environment);
 const clinicErpHttpRuntime = resolveClinicErpHttpRuntime({
   environment,
@@ -227,7 +232,9 @@ const app = buildApp({
     Boolean(staffIdentityRepository),
   billingProvider: clinicErpHttpRuntime?.billingProvider ?? billingProvider,
   clinicOpsDeviceProvider,
-  todayTaskBoardProvider,
+  todayTaskBoardProvider:
+    todayBoardRuntime?.todayTaskBoardProvider ??
+    unconfiguredTodayTaskBoardProvider,
   clinicProfileReadPort,
   workspaceCapabilityScopeReader: new ImplicitWorkspaceCapabilityScopeReader(),
   ...(erpNextRuntime
@@ -244,6 +251,15 @@ const app = buildApp({
         dispenseVerificationRepository:
           clinicErpHttpRuntime.dispenseVerificationRepository,
         clinicErpHttpRuntime: "configured" as const,
+      }
+    : {}),
+  ...(todayBoardRuntime
+    ? {
+        todayTaskBoardAuditRepository:
+          todayBoardRuntime.todayTaskBoardAuditRepository,
+        todayTaskProjectionRepository:
+          todayBoardRuntime.todayTaskProjectionRepository,
+        todayBoardRuntime: "configured" as const,
       }
     : {}),
   ...(principalResolver ? { principalResolver } : {}),

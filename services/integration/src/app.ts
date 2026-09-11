@@ -17,7 +17,10 @@ import type { BillingAuditRepository } from "./ports/billing-audit-repository.js
 import type { ClinicOpsAuditRepository } from "./ports/clinic-ops-audit-repository.js";
 import type { ClinicOpsDeviceProvider } from "./ports/clinic-ops-device-provider.js";
 import type { TodayTaskBoardAuditRepository } from "./ports/today-task-board-audit-repository.js";
-import type { TodayTaskBoardProvider } from "./ports/today-task-board-provider.js";
+import type {
+  TodayTaskBoardProvider,
+  TodayTaskProjectionRepository,
+} from "./ports/today-task-board-provider.js";
 import type { ClinicProfileReadPort } from "./ports/clinic-profile-read-port.js";
 import type { ClinicalGateway } from "./ports/clinical-gateway.js";
 import type { ClinicalRecordGateway } from "./ports/clinical-record-gateway.js";
@@ -122,6 +125,8 @@ export interface BuildAppOptions {
   clinicOpsAuditRepository?: ClinicOpsAuditRepository;
   todayTaskBoardProvider?: TodayTaskBoardProvider;
   todayTaskBoardAuditRepository?: TodayTaskBoardAuditRepository;
+  todayTaskProjectionRepository?: TodayTaskProjectionRepository;
+  todayBoardRuntime?: "configured" | "unconfigured";
   clinicProfileReadPort?: ClinicProfileReadPort;
   staffRosterViewReader?: StaffRosterViewReader;
   workspaceCapabilityScopeReader?: WorkspaceCapabilityScopeReader;
@@ -168,6 +173,14 @@ function patientConfirmationCheck(
 ): "configured" | "unconfigured" {
   return options.patientConfirmationGate &&
     options.patientConfirmationAuditRepository
+    ? "configured"
+    : "unconfigured";
+}
+
+function todayBoardCheck(
+  options: BuildAppOptions,
+): "configured" | "unconfigured" {
+  return options.todayBoardRuntime === "configured"
     ? "configured"
     : "unconfigured";
 }
@@ -303,6 +316,7 @@ export function buildApp(options: BuildAppOptions = {}) {
           clinicErpHttp: clinicErpHttpCheck(options),
           clinicalWriteStores: clinicalWriteStoresCheck(options),
           patientConfirmation: patientConfirmationCheck(options),
+          todayBoard: todayBoardCheck(options),
         },
       });
     }
@@ -322,6 +336,7 @@ export function buildApp(options: BuildAppOptions = {}) {
           clinicErpHttp: clinicErpHttpCheck(options),
           clinicalWriteStores: clinicalWriteStoresCheck(options),
           patientConfirmation: patientConfirmationCheck(options),
+          todayBoard: todayBoardCheck(options),
         },
       };
     } catch {
@@ -338,6 +353,7 @@ export function buildApp(options: BuildAppOptions = {}) {
           clinicErpHttp: clinicErpHttpCheck(options),
           clinicalWriteStores: clinicalWriteStoresCheck(options),
           patientConfirmation: patientConfirmationCheck(options),
+          todayBoard: todayBoardCheck(options),
         },
       });
     }
@@ -383,6 +399,12 @@ export function buildApp(options: BuildAppOptions = {}) {
             options.encounterAccessAuditRepository,
         }
       : {}),
+    ...(options.todayTaskProjectionRepository
+      ? {
+          todayTaskProjectionRepository: options.todayTaskProjectionRepository,
+        }
+      : {}),
+    ...(options.now ? { now: options.now } : {}),
     authorizationService,
   });
   registerClinicalNoteRoutes(app, {

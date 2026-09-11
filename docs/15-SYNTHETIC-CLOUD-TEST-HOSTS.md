@@ -163,7 +163,9 @@ INPUT：回环 ACCEPT `8104`/`3307`/`56380`，非回环 DROP 同端口。规则 
 
 **ACI-0168：** 同一 `DATABASE_URL` 再装配 durable 患者确认回执（迁移 0024）。`/health/ready` 的 `patientConfirmation` 为 `configured` 或 `unconfigured`。内存确认门不得进入生产 HTTP。
 
-**ACI-0169：** 临床测试机已按 `delivery/dlv00-clean-baseline@78257c3` 重建 Integration，迁移 0022–0024 已应用。公网 `/api/health/ready` 现为 `clinicalPlatform=ok`、`identityRuntime=production_verified`、`erpPlatform=configured`、`clinicErpHttp=configured`、`clinicalWriteStores=configured`、`patientConfirmation=configured`。Dex/Medplum/身份行未重建。合成 Quick Visit 已创建 Encounter。前端静态资源哈希与 `cloud-test-c1d6dd5` 相同，未改 `clinic.boonai.cn`。今日任务板仍 `unconfigured`。
+**ACI-0169：** 临床测试机已按 `delivery/dlv00-clean-baseline@78257c3` 重建 Integration，迁移 0022–0024 已应用。公网 `/api/health/ready` 现为 `clinicalPlatform=ok`、`identityRuntime=production_verified`、`erpPlatform=configured`、`clinicErpHttp=configured`、`clinicalWriteStores=configured`、`patientConfirmation=configured`。Dex/Medplum/身份行未重建。合成 Quick Visit 已创建 Encounter。前端静态资源哈希与 `cloud-test-c1d6dd5` 相同，未改 `clinic.boonai.cn`。
+
+**ACI-0170：** `DATABASE_URL` 齐全时装配 durable 今日任务板（投影表 0017 + 读审计迁移 0025）。`/health/ready` 的 `todayBoard` 为 `configured` 或 `unconfigured`。任务板仍是工作视图，不是病历或经营事实源。Quick Visit 创建 Encounter 后尽最大努力投影 `WAITING_INTAKE`，失败不阻断接诊。
 
 回退（经营机，会停合成 ERP）：
 
@@ -190,4 +192,4 @@ docker-compose --env-file /opt/clinic-erp/.env.erpnext-lab \
 - 经营机合成 ERP 证据：`.agents/work-items/evidence/ACI-0163-erp-cloud-test-deploy.md`
 - 本文件只登记主机与操作入口，不提升完成等级。
 - 证据上限：实验室 `TESTED` / 合成。**不是** `E2E-VERIFIED`、**不是** `CONTROLLED_PILOT_READY`、**不是** `PRODUCTION-READY`。
-- 预览站收费/发药 HTTP 在 ACI-0165/0166 映射、数据库、迁移 0022/0023 与容器重建完成前仍可能显示不可用。ACI-0169 之后 `/health/ready` 已呈 `clinicErpHttp=configured`；今日任务板仍未装配，工作台卡片仍显示「暂不可用」。
+- 预览站收费/发药 HTTP 在 ACI-0165/0166 映射、数据库、迁移 0022/0023 与容器重建完成前仍可能显示不可用。ACI-0169 之后 `/health/ready` 已呈 `clinicErpHttp=configured`。ACI-0170 候选装配今日任务板后，`todayBoard` 应为 `configured`；浏览器核验仍属实施者自证，不是独立复核。

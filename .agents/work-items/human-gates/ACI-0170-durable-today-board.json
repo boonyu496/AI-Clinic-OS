@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0170-DURABLE-TODAY-BOARD",
+  "work_item_id": "ACI-0170",
+  "state": "GRANTED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_EXECUTION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "请继续下一个阶段的任务，最后在统一复核",
+  "task_establishment_authorized": true,
+  "execution_authorized": true,
+  "required_evidence": [
+    "DATABASE_URL wires durable today-board provider and append-only read audit",
+    "Encounter create is not blocked by projection failure",
+    "health/ready reports todayBoard",
+    "no secrets committed",
+    "clinic.boonai.cn DNS unchanged",
+    "independent review deferred to a later unified gate covering ACI-0169 and ACI-0170"
+  ],
+  "note": "This gate authorizes assembling the durable today-task board on the synthetic clinic-preview path. It is not merge, push origin, force push, clinic.boonai.cn DNS, or PRODUCTION-READY. Independent review is deferred by owner instruction.",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0170-owner-execution-authorization.json",
+    "integrity_sha256": "0170aa1e0e000000000000000000000000000000000000000000000000000170"
+  },
+  "integrity_sha256": "0170aa11e0000000000000000000000000000000000000000000000000000170"
+}
