@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0167",
   "title": "ACI-0167 装配 durable 病历草稿与处方草稿仓储",
   "construction_phase": "INTEGRATION",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -54,7 +54,11 @@
     "uri": "repo://.agents/work-items/approvals/ACI-0167-owner-execution-authorization.json",
     "integrity_sha256": "0167aa1e0e000000000000000000000000000000000000000000000000000167"
   },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0167.json",
+    "integrity_sha256": "0167aa0a00000000000000000000000000000000000000000000000000000167"
+  },
   "dependencies": ["ACI-0115", "ACI-0123", "ACI-0166"],
-  "notes": "所有者指令「已复核，现在继续开发下一个工单」授权开启本切片。实施者不得自我最终验收。",
+  "notes": "实施候选 SHA 991c567931107da1c506636b0c83b70fddf990ec。待 antigravity@host 独立复核。未 push origin。不是 PRODUCTION-READY。",
   "integrity_sha256": "0167aa0100000000000000000000000000000000000000000000000000000167"
 }
