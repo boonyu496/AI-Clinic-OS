@@ -1309,6 +1309,7 @@ describe("Medplum clinical gateway", () => {
           ],
         },
         subject: { reference: "Patient/patient-1" },
+        encounter: { reference: "Encounter/encounter-1" },
         clinicalStatus: {
           coding: [
             {
@@ -1345,6 +1346,7 @@ describe("Medplum clinical gateway", () => {
         {
           id: "condition-1",
           version: "3",
+          encounterId: "encounter-1",
           clinicalStatus: "active",
           verificationStatus: "confirmed",
           code: [

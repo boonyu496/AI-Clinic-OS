@@ -24,6 +24,7 @@ export type ConditionClinicalStatus =
 export interface ConditionDto {
   id: string;
   version: string;
+  encounterId?: string;
   clinicalStatus?: ConditionClinicalStatus;
   verificationStatus: ConditionVerificationStatus;
   code: Array<{ system: string; code: string; display?: string }>;

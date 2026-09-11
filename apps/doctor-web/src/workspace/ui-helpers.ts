@@ -1,4 +1,8 @@
-import { ClinicApiError, type PatientCandidate } from "../api/clinic-api";
+import {
+  ClinicApiError,
+  type ClinicalHistoryView,
+  type PatientCandidate,
+} from "../api/clinic-api";
 
 export type ClinicalReadiness =
   "checking" | "ready" | "unconfigured" | "unavailable";
@@ -49,6 +53,60 @@ export function prescriptionWorkflowTone(
 ): "success" | "warning" | "danger" {
   if (state === "signed") return "success";
   if (state === "declined") return "danger";
+  return "warning";
+}
+
+export type DiagnosisWorkflowDisplayState =
+  "loading" | "confirmed" | "not-recorded" | "partial" | "unavailable";
+
+export function diagnosisWorkflowDisplayState(input: {
+  encounterId: string;
+  history: ClinicalHistoryView | undefined;
+  loadState: "loading" | "ready" | "error";
+}): DiagnosisWorkflowDisplayState {
+  if (input.loadState === "loading") return "loading";
+  if (
+    input.loadState === "error" ||
+    !input.history ||
+    input.history.encounterId !== input.encounterId
+  ) {
+    return "unavailable";
+  }
+  if (
+    input.history.conditions.items.some(
+      (item) => item.encounterId === input.encounterId,
+    )
+  ) {
+    return "confirmed";
+  }
+  if (input.history.conditions.availability === "NOT_AVAILABLE") {
+    return "unavailable";
+  }
+  if (input.history.conditions.availability === "PARTIAL_DATA") {
+    return "partial";
+  }
+  return "not-recorded";
+}
+
+export function diagnosisWorkflowLabel(
+  state: DiagnosisWorkflowDisplayState,
+): string {
+  return (
+    {
+      loading: "正在读取本接诊诊断状态",
+      confirmed: "已记录本接诊确认诊断（FHIR Condition）",
+      "not-recorded": "本接诊未记录确认诊断；不代表无疾病",
+      partial: "诊断资料不完整；未视为本接诊已确认",
+      unavailable: "诊断状态暂不可用；未视为已确认",
+    } as const
+  )[state];
+}
+
+export function diagnosisWorkflowTone(
+  state: DiagnosisWorkflowDisplayState,
+): "neutral" | "success" | "warning" {
+  if (state === "confirmed") return "success";
+  if (state === "loading") return "neutral";
   return "warning";
 }
 

@@ -65,6 +65,7 @@ contract validation (when applicable)
 - ACI-0173 工作台正式病历确认：保存继续 `PUT /note-draft`，不得 `POST /note-confirm`；未保存草稿点确认只报错；显式「确认正式病历」带 `Idempotency-Key` 调用既有 ACI-0115 端点；确认后只读且与草稿可区分。不覆盖补正/作废。
 - ACI-0174 工作台处方签方状态：保存继续 `PUT /prescription-draft`，不得 `POST /prescription-sign`；加载已签署草稿不得再 POST 签方；显式「签署正式处方」带 `Idempotency-Key` 调用既有 ACI-0123 端点；任务行区分无草稿/草稿未签署/已签署。空过敏不得视为 NKA。不覆盖诊断确认或收费发药任务行。
 - ACI-0175 工作台收费/发药任务行：收费状态只按当前 Encounter 绑定的普通就诊收费单聚合，其他 Encounter 与期初应收不进入；接口不返回金额或收费行；未配置/失败不得显示已收费。Doctor Web 新建收费单必须携带当前 Encounter ID。发药状态只复用既有处方、二次核验与库存过账事实，区分待签方、待核验、已核验未扣库、已扣库、部分发药、退药、撤销、待对账与失败。两条任务行均不得自动收费、自动发药、自动扣库或自动结束 Encounter；诊断确认仍不在本切片。
+- ACI-0176 工作台诊断确认状态：仅 confirmed + active 且 `Condition.encounter` 精确等于当前 Encounter 的既有 FHIR 事实可点亮任务行；历史 Encounter 与无 Encounter 引用的 Condition 均不得提升当前状态。空集合必须显示“未记录且不代表无疾病”；部分数据、读取错误和响应 Encounter 不匹配必须显式失败关闭。测试同时证明该任务行复用只读 clinical-history，不新增 Condition 写入或前端临床事实源。
 - ACI-0124 正式打印与固定临床安全回归：未签署/AI 草稿/缺字段不得打印成正式处方；弃答横幅不得写成安全通过；护士可打印、管理员不可打印；打印审计失败 503 不返回 HTML；固定套件覆盖过敏/妊娠/儿童/老人/肝肾/相互作用/重复/剂量/禁忌/红旗/弃答。不覆盖发药、收费或专用打印设备。
 - ACI-0125 ERP 批次/FEFO/单位换算：两个合成 Item 分别使用不同的盒→片、板→片比例，固定证明比例按 Item 隔离且不做全局或链式推断；覆盖精确 Decimal、缺失/冲突/跨 Item/未生效或过期换算表、诊所本地日期、FEFO 稳定排序、过期/隔离/召回/零库存/单位不一致排除、库存不足、陈旧快照、跨 tenant 拒绝、Provider schema/scope 校验和错误脱敏。当前无真实 ERPNext transport，不属于 Integration-verified 或 E2E-verified。
 - ACI-0126 发药核验状态机：仅 SIGNED 可核验；DRAFT/AI/DECLINED 拒绝；医生二次核验 `SELF_DISPENSE_VERIFIED`；护士 `NURSE_DISPENSE_VERIFIED` 且签方仍 403；单独管理员/AI 403；过期/隔离/召回/不足阻断；审计失败 503 不返回成功；幂等重放同一结果；核验本身 `stockMutated: false`。

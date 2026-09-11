@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0176-DIAGNOSIS-CONFIRMATION-STATUS",
+  "work_item_id": "ACI-0176",
+  "state": "GRANTED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_EXECUTION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct owner instruction in the current Codex conversation",
+  "owner_instruction_summary": "先做开发，等后面统一复核",
+  "task_establishment_authorized": true,
+  "execution_authorized": true,
+  "required_evidence": [
+    "current Encounter exact reference is required for confirmed task status",
+    "historical and unbound Conditions are not promoted",
+    "partial and unavailable history fail closed",
+    "no Condition write or diagnosis draft is introduced",
+    "ACI-0175 and ACI-0176 remain pending a later unified independent review"
+  ],
+  "note": "This gate authorizes a read-only status overlay only. It is not authorization to define diagnosis terminology, create/confirm a diagnosis, merge, push, deploy, or mark PRODUCTION-READY.",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0176-owner-execution-authorization.json",
+    "integrity_sha256": "6cc5b22fa176cea86bc2f5c822604b8e92f2d40bcba28a304cf0f93e3ea44c69"
+  },
+  "integrity_sha256": "5ac7d66206c74c4c6d9fb00e55b5315c71952d052a52f3cf7d09485f91d79035"
+}

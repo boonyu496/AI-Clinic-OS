@@ -44,6 +44,8 @@ receipt 是 Integration 的短期工作流门禁，不写入 FHIR Patient，也�
 
 临床历史只读视图从 Medplum 聚合当前患者的 `AllergyIntolerance`、`Condition` 与闭集终态 `Observation`。Integration 不保存这些临床正文；空 Condition 集合是“未建立已确认病史”，不是“无疾病”。本切片不提供 Condition 写入。
 
+ACI-0176 在上述只读投影中保留可选的 `Condition.encounter` 引用，仅用于判断已有的 confirmed + active Condition 是否精确绑定当前 Encounter。历史 Encounter 或缺少 Encounter 引用的 Condition 不得把当前接诊标记为已确认；读取不完整、不可用或空集合均保持失败关闭。本切片不创建、确认、签署或更新 Condition，正式诊断写入仍须另立受控契约。
+
 ## AI 草稿
 
 ScribeSession、TranscriptSegment、ClinicalFact 和 DraftClinicalNote 属于辅助工作数据，不取代 FHIR 临床资源。草稿状态必须区分：

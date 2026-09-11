@@ -53,6 +53,7 @@ export type ClinicalHistoryAvailability =
 
 export interface ClinicalHistoryFact {
   id: string;
+  encounterId?: string;
   summary: string;
   recordedAt?: string;
   statusLabel: string;
@@ -1202,6 +1203,7 @@ interface RawClinicalHistory {
     availability: ClinicalHistoryAvailability;
     items: Array<{
       id: string;
+      encounterId?: string;
       recordedDate?: string;
       verificationStatus: string;
       clinicalStatus?: string;
@@ -1251,14 +1253,15 @@ function toClinicalHistoryView(raw: RawClinicalHistory): ClinicalHistoryView {
     },
     conditions: {
       availability: raw.conditions.availability,
-      items: raw.conditions.items.map((item) =>
-        historyFact(
+      items: raw.conditions.items.map((item) => ({
+        ...historyFact(
           item.id,
           codedSummary(item.code, "已确认病史"),
           item.recordedDate,
           item.clinicalStatus ?? item.verificationStatus,
         ),
-      ),
+        ...(item.encounterId ? { encounterId: item.encounterId } : {}),
+      })),
     },
     vitalSigns: {
       availability: raw.vitalSigns.availability,

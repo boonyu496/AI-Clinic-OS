@@ -468,8 +468,11 @@ describe("Doctor Web patient slice", () => {
       screen.getByText("仅草稿 · 保存不会成为正式病历"),
     ).toBeInTheDocument();
     expect(
-      screen.getAllByText("Not available / Pending implementation").length,
-    ).toBeGreaterThan(0);
+      screen.getByText("本接诊未记录确认诊断；不代表无疾病"),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText("Not available / Pending implementation"),
+    ).not.toBeInTheDocument();
     expect(screen.getByText("确认临床事实")).toBeInTheDocument();
     expect(
       screen.getByText("未建立已确认过敏记录。这不是无已知过敏。"),
@@ -477,6 +480,68 @@ describe("Doctor Web patient slice", () => {
     expect(
       screen.getByText("未建立已确认病史。这不是无疾病。"),
     ).toBeInTheDocument();
+  });
+
+  it("shows a confirmed diagnosis only for a Condition bound to the active encounter", async () => {
+    const workspace = {
+      patient: {
+        id: "patient-7",
+        displayName: "张三",
+        identityConfirmation: "recorded" as const,
+      },
+      currentEncounter: {
+        id: "encounter-current",
+        patientId: "patient-7",
+        status: "in-progress" as const,
+        startedAt: "2026-08-19T01:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    };
+    const fetchMock = vi.fn((url: string) => {
+      if (url.includes("/workspace")) {
+        return Promise.resolve(jsonResponse({ data: { workspace } }));
+      }
+      if (url.includes("/clinical-history")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              history: {
+                ...emptyClinicalHistory(),
+                overallAvailability: "PARTIAL_DATA",
+                conditions: {
+                  availability: "CONFIRMED_FACT",
+                  items: [
+                    {
+                      id: "condition-current",
+                      encounterId: "encounter-current",
+                      clinicalStatus: "active",
+                      verificationStatus: "confirmed",
+                      code: [
+                        {
+                          system: "http://snomed.info/sct",
+                          code: "38341003",
+                          display: "合成高血压诊断",
+                        },
+                      ],
+                    },
+                  ],
+                },
+              },
+            },
+          }),
+        );
+      }
+      return Promise.resolve(jsonResponse({ data: { note: null } }));
+    });
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
+
+    render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
+
+    expect(
+      await screen.findByText("已记录本接诊确认诊断（FHIR Condition）"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("合成高血压诊断")).toBeInTheDocument();
   });
 
   it("shows recorded identity confirmation for this encounter without exposing a receipt id", async () => {

@@ -722,6 +722,7 @@ function toAllergyDto(allergy: IdentifiedAllergy): AllergyDto {
 function toConditionDto(condition: IdentifiedCondition): ConditionDto {
   const version = resourceVersion(condition);
   const patientId = referenceId(condition.subject?.reference, "Patient");
+  const encounterId = referenceId(condition.encounter?.reference, "Encounter");
   const verificationStatus = allergyStatusCode(
     condition.verificationStatus,
     CONDITION_VERIFICATION_STATUS_SYSTEM,
@@ -767,6 +768,7 @@ function toConditionDto(condition: IdentifiedCondition): ConditionDto {
   return {
     id: condition.id,
     version,
+    ...(encounterId ? { encounterId } : {}),
     ...(clinicalStatus
       ? {
           clinicalStatus: clinicalStatus as Exclude<

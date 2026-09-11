@@ -42,6 +42,7 @@
 30. `ACI-0168` durable 患者确认回执已通过 VR-016801 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。`DATABASE_URL` 存在时对 `production_verified` 装配 Postgres 五分钟确认回执（ADR-029），不接线内存门、不引入签名 JWT。未 push origin、未 deploy。
 31. `ACI-0169` 至 `ACI-0174` 已由 `antigravity@host` 在统一门完成独立复核（VR-016901..VR-017401 PASS），经项目所有者最终人工验收并本地 ff-only 合入 `delivery/dlv00-clean-baseline@21ef835`。未授权 push origin 或生产切流，严禁把 `clinic.boonai.cn` 指向测试机。
 32. `ACI-0175` 医生工作台收费/发药任务行：实施候选 `eec362eeadc25b7760727a0f2f53aa1f9fcc47e2`，只读聚合当前 Encounter 收费状态并复用既有发药/库存事实；不自动执行正式动作，不结束 Encounter。状态 `AWAITING_VALIDATION`，须由非 `codex@host` 主体独立复核 exact SHA。未授权 merge、push origin 或 deploy。
+33. `ACI-0176` 医生工作台当前 Encounter 诊断确认状态：所有者明确要求先开发、后续统一复核；只复用 ACI-0116 已审计临床历史，并以精确 Encounter 引用识别既有 confirmed + active FHIR Condition。状态 `IN_PROGRESS`；不提供诊断写入，与 ACI-0175 一并等待非 `codex@host` 主体统一独立复核。未授权 merge、push origin 或 deploy。
 
 ## 推荐顺序
 
@@ -78,9 +79,10 @@
 |   20 | `ACI-0173` 工作台正式病历确认              | `ACCEPTED`                   | VR-017301 PASS、所有者验收并本地合入 `21ef835`；未 push origin                       |
 |   21 | `ACI-0174` 工作台处方签方状态              | `ACCEPTED`                   | VR-017401 PASS、所有者验收并本地合入 `21ef835`；未 push origin                       |
 |   22 | `ACI-0175` 工作台收费/发药任务行           | `AWAITING_VALIDATION`        | 实施 `eec362e`；非 `codex@host` 独立复核 exact SHA 后才可请求所有者验收              |
-|   23 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
-|   24 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
-|   25 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |
+|   23 | `ACI-0176` 工作台本接诊诊断确认状态        | `IN_PROGRESS`                | 完成实施自证后，与 ACI-0175 由非 `codex@host` 主体统一独立复核                       |
+|   24 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
+|   25 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
+|   26 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |
 
 ## ACI-0158 执行边界
 
@@ -211,8 +213,16 @@
 - 只把当前 Encounter 绑定的既有收费与发药事实显示为两条任务行；不新建第二套经营或临床状态机。
 - 收费摘要不得返回金额、收费行或患者/临床正文；其他 Encounter 与期初应收不得计入。
 - 发药显示只复用正式签方、二次核验与库存过账状态；读取失败不得解释为已发药。
-- 不自动收费、付款、核验发药、扣减库存或结束 Encounter；诊断确认继续未接线。
+- 不自动收费、付款、核验发药、扣减库存或结束 Encounter；ACI-0175 自身不实施诊断确认。
 - 实施者 `codex@host` 不得自我最终验收、merge、push origin 或 deploy；独立复核主体须为非 `codex@host`。
+
+## ACI-0176 执行边界
+
+- 只把已确认且 active、并通过 FHIR `Condition.encounter` 精确绑定当前 Encounter 的既有事实显示到诊断确认任务行；不创建第二临床事实源。
+- 历史或无 Encounter 绑定的 Condition 不得点亮当前任务；空集合不代表无疾病，部分或不可用读取保持失败关闭。
+- 复用 ACI-0116 的服务器端授权、范围校验与读取审计；前端不得从病历正文、AI 草稿或本地状态推断诊断。
+- 不创建、确认、签署或更新 Condition。正式诊断写契约仍为 `STOP_NO_WRITE`，须另立高风险受控工作项。
+- 实施者 `codex@host` 不得自我最终验收、merge、push origin 或 deploy；与 ACI-0175 一并交由非 `codex@host` 主体统一独立复核。
 
 ## ACI-0174 执行边界
 

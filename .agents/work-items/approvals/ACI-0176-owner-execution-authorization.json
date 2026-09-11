@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0176-EXEC-20260911",
+  "work_item_id": "ACI-0176",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-11T16:54:00+08:00",
+  "authorization_source": "direct owner instruction in the current Codex conversation",
+  "owner_instruction_summary": "先做开发，等后面统一复核",
+  "recording_clerk": "codex@host",
+  "scope": "在 ACI-0175 候选谱系上继续开发 ACI-0176，只读接线当前 Encounter 已存在的确认 FHIR Condition 状态；ACI-0175/0176 后续统一独立复核。",
+  "authorized_actions": [
+    "建立 ACI-0176 高风险受控工单与隔离候选",
+    "在临床历史投影中保留 Condition 的 Encounter 引用",
+    "医生工作台只读展示本接诊确认诊断状态",
+    "执行本地测试并生成待统一复核候选"
+  ],
+  "not_authorized": [
+    "不创建或修改诊断草稿与 FHIR Condition",
+    "不把历史或无绑定诊断视为本接诊确认",
+    "不把空结果解释为无疾病",
+    "不独立复核、最终验收、merge、push origin 或 deploy"
+  ],
+  "final_acceptance_gate": "ACI-0175 and ACI-0176 exact candidate lineage must receive independent review from a non-codex@host principal before owner acceptance or merge decisions.",
+  "integrity_sha256": "6cc5b22fa176cea86bc2f5c822604b8e92f2d40bcba28a304cf0f93e3ea44c69"
+}

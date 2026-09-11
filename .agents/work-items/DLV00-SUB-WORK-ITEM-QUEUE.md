@@ -285,3 +285,11 @@
 | ACI-0175 | 在医生工作台分行展示当前 Encounter 收费与发药事实，不自动执行付款、发药、扣库或结束 Encounter | 1    | ACI-0174/0126/0127/0129 | `apps/doctor-web/src/**`、`services/integration/src/**`、`docs/**`、`.agents/work-items/**` | HIGH | `AWAITING_VALIDATION`：实施 `eec362e`；须非 `codex@host` 独立 exact-SHA 复核后再请求验收 |
 
 注：本切片不实施诊断确认，不使用真实患者/财务/库存数据，不授权 merge、push origin、deploy 或生产切流。
+
+## 31. 工作台当前 Encounter 诊断确认状态（ACI-0176）
+
+| ID       | 目标（单一垂直结果）                                                                                       | 天数 | 依赖          | 允许修改路径（概要）                                                                                                                                   | 风险 | 人类门禁与合入裁定                                                              |
+| -------- | ---------------------------------------------------------------------------------------------------------- | ---- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---- | ------------------------------------------------------------------------------- |
+| ACI-0176 | 用当前 Encounter 精确绑定的 confirmed + active FHIR Condition 只读事实替换诊断任务占位，不实施任何诊断写入 | 1    | ACI-0175/0116 | `apps/doctor-web/src/**`、`services/integration/src/domain/clinical-history*`、`services/integration/src/adapters/medplum/**`、`docs/**`、`.agents/**` | HIGH | `IN_PROGRESS`：完成实施自证后，与 ACI-0175 交由非 `codex@host` 主体统一独立复核 |
+
+注：历史或无 Encounter 绑定的 Condition 不得点亮当前任务；空集合不代表无疾病。本切片不授权 Condition 创建/确认、merge、push origin、deploy 或生产切流。

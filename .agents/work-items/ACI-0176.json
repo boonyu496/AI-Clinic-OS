@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0176",
+  "title": "ACI-0176 当前 Encounter 诊断确认状态任务行",
+  "construction_phase": "INTEGRATION",
+  "status": "IN_PROGRESS",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "把当前 Encounter 精确绑定的已确认且 active 的 FHIR Condition 只读事实接到医生工作台诊断确认任务行，不创建或修改诊断。",
+  "non_goals": [
+    "不创建诊断草稿、Condition 或新的正式诊断写入端点",
+    "不把患者既往诊断或无 encounter 绑定的 Condition 视为本次诊断",
+    "不把空结果解释为无疾病",
+    "不允许护士、管理员、AI 或前端签署诊断",
+    "不独立复核、验收、merge、push origin、deploy 或标记 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/**",
+    "services/integration/src/domain/clinical-history*",
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway*",
+    "docs/03-FHIR-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**"
+  ],
+  "forbidden_actions": [
+    "禁止从病历正文、AI 草稿或前端本地状态推断正式诊断",
+    "禁止自动创建、确认、签署或更新 FHIR Condition",
+    "禁止把读取失败或空结果解释为已确认或无疾病",
+    "禁止实施者自我最终验收、merge、push origin 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "only a confirmed active Condition with encounter reference equal to the active Encounter marks the task row confirmed",
+    "historical and unbound Conditions never mark the current Encounter confirmed",
+    "partial and unavailable history remain explicit and fail closed",
+    "the task row performs no clinical write and exposes no new clinical text",
+    "ACI-0175 and ACI-0176 remain pending a later independent review by a non-codex@host principal"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0176-diagnosis-confirmation-status.json",
+    "integrity_sha256": "5ac7d66206c74c4c6d9fb00e55b5315c71952d052a52f3cf7d09485f91d79035"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0176.json",
+    "integrity_sha256": "1ad1288d8ce52e7fd46ec9b91c66ca7d5ef4d801d87eb29d08ed7e5f5ac09274"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0176-owner-execution-authorization.json",
+    "integrity_sha256": "6cc5b22fa176cea86bc2f5c822604b8e92f2d40bcba28a304cf0f93e3ea44c69"
+  },
+  "dependencies": ["ACI-0175", "ACI-0116"],
+  "notes": "所有者明确要求先继续开发、后续统一复核。本切片只读展示当前 Encounter 已存在的确认诊断事实；正式诊断创建/确认契约仍未建立。",
+  "integrity_sha256": "6a20b03415e19cc59da545fcc4fb2a08421f8f360fc8eea2f444c8752cffc96f"
+}

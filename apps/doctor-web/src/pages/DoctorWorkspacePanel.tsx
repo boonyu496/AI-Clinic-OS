@@ -27,6 +27,9 @@ import {
 } from "../api/clinic-api";
 import {
   billingWorkflowLabel,
+  diagnosisWorkflowDisplayState,
+  diagnosisWorkflowLabel,
+  diagnosisWorkflowTone,
   dispenseWorkflowLabel,
   errorMessage,
   formatDateTime,
@@ -900,6 +903,11 @@ export function DoctorWorkspacePanel({
 
   const identityConfirmation =
     workspace?.patient.identityConfirmation ?? "not-recorded";
+  const diagnosisWorkflowState = diagnosisWorkflowDisplayState({
+    encounterId: encounter.id,
+    history: clinicalHistory,
+    loadState: clinicalHistoryState,
+  });
   const taskRows = [
     {
       label: "患者身份确认",
@@ -930,8 +938,8 @@ export function DoctorWorkspacePanel({
     },
     {
       label: "诊断确认",
-      detail: "Not available / Pending implementation",
-      tone: "neutral" as const,
+      detail: diagnosisWorkflowLabel(diagnosisWorkflowState),
+      tone: diagnosisWorkflowTone(diagnosisWorkflowState),
     },
     {
       label: "正式病历确认",

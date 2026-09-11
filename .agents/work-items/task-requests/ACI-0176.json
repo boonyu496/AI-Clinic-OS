@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0176a176-0176-4176-8176-0176a1760001",
+  "work_item_id": "ACI-0176",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "correlation_id": "0176a176-0176-4176-9176-0176a1760002",
+  "causation_id": "0176a176-0176-4176-a176-0176a1760003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0176-diagnosis-confirmation-status.json",
+        "integrity_sha256": "5ac7d66206c74c4c6d9fb00e55b5315c71952d052a52f3cf7d09485f91d79035",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner explicitly authorized continued development and deferred independent review to a later unified gate."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "7df9837eb46df2dfe7a2f8601850307c37bc2eba5dede11ed33de258d8b55288"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0176-owner-execution-authorization.json",
+      "integrity_sha256": "6cc5b22fa176cea86bc2f5c822604b8e92f2d40bcba28a304cf0f93e3ea44c69",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0176-UNIFIED-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "Show whether the active Encounter already has a confirmed active FHIR Condition, without implementing diagnosis creation or confirmation writes.",
+  "non_goals": [
+    "Do not create diagnosis drafts or Condition resources",
+    "Do not promote historical or unbound Conditions to current-Encounter confirmation",
+    "Do not treat empty history as disease-free",
+    "Do not merge, push origin, deploy, or mark PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/**",
+    "services/integration/src/domain/clinical-history*",
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway*",
+    "docs/03-FHIR-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**"
+  ],
+  "forbidden_actions": [
+    "禁止创建或更新 FHIR Condition",
+    "禁止从自由文本或 AI 输出推断正式诊断",
+    "禁止把空结果解释为无疾病",
+    "禁止实施者自我最终验收、merge、push origin 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0176-owner-execution-authorization.json",
+      "integrity_sha256": "6cc5b22fa176cea86bc2f5c822604b8e92f2d40bcba28a304cf0f93e3ea44c69",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "Condition encounter reference preserved in the existing clinical-history projection",
+    "Doctor Workspace diagnosis task-row read-only status",
+    "tests for current, historical, partial, and unavailable history",
+    "exact candidate awaiting later unified independent review"
+  ],
+  "acceptance_criteria": [
+    "only current Encounter confirmed active Condition marks confirmed",
+    "historical or unbound Condition remains not recorded for the current Encounter",
+    "no Condition write is added",
+    "candidate remains pending independent review by a non-codex@host principal"
+  ],
+  "fallback": "If encounter binding is absent, partial, or unavailable, do not infer a current diagnosis. Keep manual care available and show a non-confirmed status.",
+  "integrity_sha256": "1ad1288d8ce52e7fd46ec9b91c66ca7d5ef4d801d87eb29d08ed7e5f5ac09274"
+}
