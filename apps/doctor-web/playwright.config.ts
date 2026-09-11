@@ -1,6 +1,11 @@
 import { defineConfig, type PlaywrightTestConfig } from "@playwright/test";
 
 const live = process.env.ACI0154_BROWSER_E2E === "true";
+const cloud =
+  process.env.CLOUD_E2E === "true" ||
+  process.env.npm_lifecycle_event === "test:e2e:cloud";
+const targetUrl =
+  process.env.E2E_TARGET_URL || "https://clinic-preview.boonai.cn";
 
 function inheritedEnv(): Record<string, string> {
   const env: Record<string, string> = {};
@@ -14,20 +19,22 @@ const config: PlaywrightTestConfig = {
   testDir: "./e2e",
   fullyParallel: false,
   retries: 0,
-  timeout: live ? 120_000 : 30_000,
-  expect: { timeout: live ? 20_000 : 8_000 },
+  timeout: cloud ? 90_000 : live ? 120_000 : 30_000,
+  expect: { timeout: cloud ? 15_000 : live ? 20_000 : 8_000 },
   reporter: "list",
   use: {
-    baseURL: "http://127.0.0.1:5173",
+    baseURL: cloud ? targetUrl : "http://127.0.0.1:5173",
     ignoreHTTPSErrors: true,
     trace: "retain-on-failure",
   },
-  projects: live
-    ? [{ name: "live", testMatch: "live.spec.ts" }]
-    : [{ name: "unconfigured", testMatch: "unconfigured.spec.ts" }],
+  projects: cloud
+    ? [{ name: "cloud", testMatch: "cloud-full-workflow.spec.ts" }]
+    : live
+      ? [{ name: "live", testMatch: "live.spec.ts" }]
+      : [{ name: "unconfigured", testMatch: "unconfigured.spec.ts" }],
 };
 
-if (!live) {
+if (!live && !cloud) {
   config.webServer = {
     command:
       "corepack pnpm exec vite --host 127.0.0.1 --port 5173 --strictPort",
