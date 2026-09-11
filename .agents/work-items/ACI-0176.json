@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0176",
   "title": "ACI-0176 当前 Encounter 诊断确认状态任务行",
   "construction_phase": "INTEGRATION",
-  "status": "IN_PROGRESS",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -58,7 +58,11 @@
     "uri": "repo://.agents/work-items/approvals/ACI-0176-owner-execution-authorization.json",
     "integrity_sha256": "6cc5b22fa176cea86bc2f5c822604b8e92f2d40bcba28a304cf0f93e3ea44c69"
   },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0176.json",
+    "integrity_sha256": "624a5e9fc88c2c42af0a7a895d71f17fe40b233f4c6e739e0b187215035a976a"
+  },
   "dependencies": ["ACI-0175", "ACI-0116"],
-  "notes": "所有者明确要求先继续开发、后续统一复核。本切片只读展示当前 Encounter 已存在的确认诊断事实；正式诊断创建/确认契约仍未建立。",
+  "notes": "所有者明确要求先继续开发、后续统一复核。本切片只读展示当前 Encounter 已存在的确认诊断事实；正式诊断创建/确认契约仍未建立。实施提交 6fe2cf8ae7047567a3548417e5b9048366934ae1，待与 ACI-0175 统一独立复核。",
   "integrity_sha256": "6a20b03415e19cc59da545fcc4fb2a08421f8f360fc8eea2f444c8752cffc96f"
 }

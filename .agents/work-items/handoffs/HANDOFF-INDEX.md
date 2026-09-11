@@ -1,4 +1,4 @@
-| ACI-0176 | IN_PROGRESS | codex@host 在 ACI-0175 候选谱系上开发当前 Encounter 诊断确认只读状态；不创建或修改 Condition，后续与 ACI-0175 统一复核。 |
+| ACI-0176 | AWAITING_VALIDATION | codex@host 实施者自证 TESTED；实施 `6fe2cf8ae7047567a3548417e5b9048366934ae1`。仅精确绑定当前 Encounter 的 confirmed + active Condition 点亮任务行；与 ACI-0175 待统一独立复核。 |
 | ACI-0175 | AWAITING_VALIDATION | codex@host 实施者自证 TESTED；实施 `eec362eeadc25b7760727a0f2f53aa1f9fcc47e2`。收费/发药任务行复用既有事实且不自动执行正式动作；待非 codex@host 独立复核。 |
 | ACI-0174 | ACCEPTED | VR-017401 PASS、所有者最终验收并本地合入 `delivery/dlv00-clean-baseline@21ef835`；未 push origin。 |
 | ACI-0173 | ACCEPTED | VR-017301 PASS、所有者最终验收并本地合入 `delivery/dlv00-clean-baseline@21ef835`；未 push origin。 |
