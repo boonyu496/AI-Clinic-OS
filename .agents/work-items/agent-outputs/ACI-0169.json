@@ -54,7 +54,7 @@
     ]
   },
   "claim_status": "IMPLEMENTED_CANDIDATE",
-  "summary": "已把 78257c3 同步到合成临床测试机并重建 Integration；迁移 0022–0024 已应用；health/ready 六项 checks 齐全；合成 Quick Visit 已创建 Encounter。未 push origin。不是 PRODUCTION-READY。",
+  "summary": "已把 78257c3 同步到合成临床测试机并重建 Integration；迁移 0022–0024 已应用；health/ready 六项 checks 齐全；合成 Quick Visit 已创建 Encounter。候选 SHA 539dc5e43d135945a5d1d5e8a09a0354eaee462d。未 push origin。不是 PRODUCTION-READY。",
   "artifacts": [
     {
       "kind": "test",
