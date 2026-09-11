@@ -5,6 +5,7 @@ import { PrescriptionPanel } from "../AppPrescriptionPanel";
 import {
   applyAiDraftToNoteDraft,
   ClinicApiError,
+  confirmEncounterNote,
   generateAiDraft,
   getPendingAiDraft,
   getClinicalHistory,
@@ -18,6 +19,7 @@ import {
   type ClinicalHistorySection,
   type ClinicalHistoryView,
   type DoctorWorkspace,
+  type EncounterNoteFormalState,
   type EncounterSummary,
   type PatientSafetyProfile,
 } from "../api/clinic-api";
@@ -26,7 +28,10 @@ import {
   formatDateTime,
   genderLabel,
   getStableKey,
+  noteFormalDisplayLabel,
+  noteFormalDisplayTone,
   type DraftWorkflowState,
+  type NoteFormalDisplayState,
 } from "../workspace/ui-helpers";
 
 function AiAssistant({
@@ -284,64 +289,102 @@ function AiAssistant({
   );
 }
 
+function displayStateFromNote(
+  formalState: EncounterNoteFormalState | undefined,
+  hasSavedDraft: boolean,
+): NoteFormalDisplayState {
+  if (!hasSavedDraft) return "none";
+  return formalState ?? "blocked";
+}
+
 function ManualNoteDraft({
   encounter,
   onWorkflowState,
+  onFormalState,
 }: {
   encounter: EncounterSummary;
   onWorkflowState: (state: DraftWorkflowState) => void;
+  onFormalState: (state: NoteFormalDisplayState) => void;
 }) {
   const [subjective, setSubjective] = useState("");
   const [objective, setObjective] = useState("");
   const [assessment, setAssessment] = useState("");
   const [plan, setPlan] = useState("");
-  const [working, setWorking] = useState(false);
+  const [workingKind, setWorkingKind] = useState<"save" | "confirm">();
   const [error, setError] = useState<string>();
   const [savedVersion, setSavedVersion] = useState<number>();
+  const [dirty, setDirty] = useState(false);
+  const [formalState, setFormalState] =
+    useState<NoteFormalDisplayState>("none");
   const [draftLoadState, setDraftLoadState] = useState<
     "loading" | "ready" | "failed"
   >("loading");
   const idempotencyKeys = useRef(new Map<string, string>());
+  const working = workingKind !== undefined;
+  const readOnly =
+    formalState === "confirmed" || formalState === "entered_in_error";
 
   useEffect(() => {
     let active = true;
     setDraftLoadState("loading");
     setError(undefined);
     setSavedVersion(undefined);
+    setDirty(false);
+    setFormalState("none");
     onWorkflowState("loading");
+    onFormalState("none");
 
     void getEncounterNoteDraft(encounter.id)
       .then((draft) => {
         if (!active) return;
+        const nextFormal = displayStateFromNote(
+          draft?.formalState,
+          Boolean(draft),
+        );
         setSubjective(draft?.subjective ?? "");
         setObjective(draft?.objective ?? "");
         setAssessment(draft?.assessment ?? "");
         setPlan(draft?.plan ?? "");
         setSavedVersion(draft?.version);
+        setDirty(false);
+        setFormalState(nextFormal);
         setDraftLoadState("ready");
         onWorkflowState(draft ? "saved" : "loaded");
+        onFormalState(nextFormal);
       })
       .catch((requestError) => {
         if (!active) return;
         setError(`未能恢复当前接诊草稿：${errorMessage(requestError)}`);
         setDraftLoadState("failed");
         onWorkflowState("error");
+        onFormalState("none");
       });
 
     return () => {
       active = false;
     };
-  }, [encounter.id, onWorkflowState]);
+  }, [encounter.id, onFormalState, onWorkflowState]);
 
   const hasContent = Boolean(
     subjective.trim() || objective.trim() || assessment.trim() || plan.trim(),
   );
+
+  const fieldsDisabled = draftLoadState !== "ready" || readOnly;
+
+  function markUnsaved() {
+    if (readOnly) return;
+    setDirty(true);
+    onWorkflowState("unsaved");
+  }
 
   async function applyAiCandidate(
     aiDraftId: string,
     expectedDraftVersion: number,
     candidate: AiDraftCandidate,
   ): Promise<void> {
+    if (readOnly) {
+      throw new Error("正式病历已确认，不能再把 AI 候选写入草稿。");
+    }
     if (draftLoadState !== "ready") {
       throw new Error("请先成功恢复当前接诊草稿，再应用 AI 候选。");
     }
@@ -354,7 +397,7 @@ function ManualNoteDraft({
       ...(plan.trim() ? { plan: plan.trim() } : {}),
       ...(savedVersion !== undefined ? { expectedVersion: savedVersion } : {}),
     };
-    setWorking(true);
+    setWorkingKind("save");
     setError(undefined);
     try {
       const note = await applyAiDraftToNoteDraft(
@@ -368,19 +411,27 @@ function ManualNoteDraft({
           `ai-apply:${encounter.id}:${aiDraftId}:${expectedDraftVersion}:${JSON.stringify(payload)}`,
         ),
       );
+      const nextFormal = displayStateFromNote(note.formalState, true);
       setSubjective(note.subjective ?? "");
       setObjective(note.objective ?? "");
       setAssessment(note.assessment ?? "");
       setPlan(note.plan ?? "");
       setSavedVersion(note.version);
+      setDirty(false);
+      setFormalState(nextFormal);
       onWorkflowState("saved");
+      onFormalState(nextFormal);
     } finally {
-      setWorking(false);
+      setWorkingKind(undefined);
     }
   }
 
   async function saveDraft(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (readOnly) {
+      setError("正式病历已确认。保存不会再次成为确认动作。");
+      return;
+    }
     if (draftLoadState !== "ready") {
       setError("请先成功恢复当前接诊草稿，再进行保存以避免覆盖既有版本。");
       return;
@@ -390,7 +441,7 @@ function ManualNoteDraft({
       return;
     }
 
-    setWorking(true);
+    setWorkingKind("save");
     setError(undefined);
     try {
       const payload = {
@@ -411,8 +462,12 @@ function ManualNoteDraft({
           `note-draft:${encounter.id}:${JSON.stringify(payload)}`,
         ),
       );
+      const nextFormal = displayStateFromNote(note.formalState, true);
       setSavedVersion(note.version);
+      setDirty(false);
+      setFormalState(nextFormal);
       onWorkflowState("saved");
+      onFormalState(nextFormal);
     } catch (requestError) {
       setError(errorMessage(requestError));
       onWorkflowState(
@@ -422,33 +477,106 @@ function ManualNoteDraft({
           : "error",
       );
     } finally {
-      setWorking(false);
+      setWorkingKind(undefined);
     }
   }
+
+  async function confirmFormalNote() {
+    if (readOnly) return;
+    if (draftLoadState !== "ready") {
+      setError("请先成功恢复当前接诊草稿，再确认正式病历。");
+      return;
+    }
+    if (savedVersion === undefined) {
+      setError("请先保存病历草稿，再确认正式病历。保存不会成为正式病历。");
+      return;
+    }
+    if (dirty) {
+      setError("请先保存当前修改，再确认正式病历。保存不会成为正式病历。");
+      return;
+    }
+
+    setWorkingKind("confirm");
+    setError(undefined);
+    try {
+      const note = await confirmEncounterNote(
+        encounter.id,
+        getStableKey(
+          idempotencyKeys.current,
+          "note-confirm",
+          `note-confirm:${encounter.id}:${savedVersion}`,
+        ),
+      );
+      const nextFormal = displayStateFromNote(
+        note.formalState ?? "confirmed",
+        true,
+      );
+      setSubjective(note.subjective ?? subjective);
+      setObjective(note.objective ?? objective);
+      setAssessment(note.assessment ?? assessment);
+      setPlan(note.plan ?? plan);
+      setSavedVersion(note.version);
+      setDirty(false);
+      setFormalState(nextFormal);
+      onWorkflowState("saved");
+      onFormalState(nextFormal);
+    } catch (requestError) {
+      setError(errorMessage(requestError));
+      onWorkflowState("error");
+    } finally {
+      setWorkingKind(undefined);
+    }
+  }
+
+  const noteTitle =
+    formalState === "confirmed"
+      ? "手工病历（已确认）"
+      : formalState === "entered_in_error"
+        ? "手工病历（已作废）"
+        : "手工病历（草稿）";
+  const noteBadge =
+    formalState === "confirmed"
+      ? "已医生确认（正式病历）"
+      : formalState === "entered_in_error"
+        ? "已作废"
+        : "仅草稿 · 保存不会成为正式病历";
 
   return (
     <section className="manual-note" aria-labelledby="manual-note-title">
       <div className="manual-note__header">
         <div>
           <p className="eyebrow">Manual documentation</p>
-          <h2 id="manual-note-title">手工病历（草稿）</h2>
+          <h2 id="manual-note-title">{noteTitle}</h2>
         </div>
-        <StatusBadge tone="neutral">仅草稿 · 医生签署未启用</StatusBadge>
+        <StatusBadge
+          tone={
+            formalState === "confirmed"
+              ? "success"
+              : formalState === "entered_in_error"
+                ? "danger"
+                : "warning"
+          }
+        >
+          {noteBadge}
+        </StatusBadge>
       </div>
       <p className="manual-note__guidance">
-        仅记录医护人员手工输入内容。保存前服务端会校验当前
-        Encounter、诊所范围、临床角色和审计存储；任一控制未配置时，系统会拒绝保存而不会降级落地。
+        {readOnly
+          ? "本接诊病历已完成医生显式确认，服务端会写入 FHIR DocumentReference。保存不会再次成为确认动作。补正与作废不在当前切片范围内。"
+          : "仅记录医护人员手工输入内容。保存病历草稿不会成为正式病历。确认正式病历是单独动作，由服务端写入 FHIR DocumentReference。补正与作废不在当前切片范围内。"}
       </p>
-      <AiAssistant encounter={encounter} onApply={applyAiCandidate} />
+      {!readOnly && (
+        <AiAssistant encounter={encounter} onApply={applyAiCandidate} />
+      )}
       <form className="manual-note__form" onSubmit={saveDraft}>
         <label>
           主诉与现病史
           <textarea
-            disabled={draftLoadState !== "ready"}
+            disabled={fieldsDisabled}
             name="subjective"
             onChange={(event) => {
               setSubjective(event.target.value);
-              onWorkflowState("unsaved");
+              markUnsaved();
             }}
             placeholder="由医护人员手工记录"
             rows={4}
@@ -458,11 +586,11 @@ function ManualNoteDraft({
         <label>
           客观检查
           <textarea
-            disabled={draftLoadState !== "ready"}
+            disabled={fieldsDisabled}
             name="objective"
             onChange={(event) => {
               setObjective(event.target.value);
-              onWorkflowState("unsaved");
+              markUnsaved();
             }}
             rows={3}
             value={objective}
@@ -471,11 +599,11 @@ function ManualNoteDraft({
         <label>
           临床评估
           <textarea
-            disabled={draftLoadState !== "ready"}
+            disabled={fieldsDisabled}
             name="assessment"
             onChange={(event) => {
               setAssessment(event.target.value);
-              onWorkflowState("unsaved");
+              markUnsaved();
             }}
             rows={3}
             value={assessment}
@@ -484,11 +612,11 @@ function ManualNoteDraft({
         <label>
           处置计划
           <textarea
-            disabled={draftLoadState !== "ready"}
+            disabled={fieldsDisabled}
             name="plan"
             onChange={(event) => {
               setPlan(event.target.value);
-              onWorkflowState("unsaved");
+              markUnsaved();
             }}
             rows={3}
             value={plan}
@@ -504,21 +632,46 @@ function ManualNoteDraft({
             正在恢复当前接诊的病历草稿…
           </div>
         )}
-        {savedVersion && draftLoadState === "ready" && (
+        {savedVersion && draftLoadState === "ready" && !readOnly && (
           <div className="note-saved" role="status">
             当前草稿版本：{savedVersion}
-            。保存时将执行版本校验，避免覆盖他人更新。
+            。保存时将执行版本校验，避免覆盖他人更新。保存不会成为正式病历。
+          </div>
+        )}
+        {readOnly && savedVersion && (
+          <div className="note-saved" role="status">
+            正式病历已确认
+            {formalState === "confirmed" && "（本接诊）"}
+            。当前版本：{savedVersion}。
           </div>
         )}
         <div className="manual-note__actions">
-          <Button
-            disabled={working || draftLoadState !== "ready" || !hasContent}
-            type="submit"
-            variant="primary"
-          >
-            {working ? "正在保存草稿…" : "保存病历草稿"}
-          </Button>
-          <span>签署、补正、作废和 AI 辅助均不在当前切片范围内。</span>
+          {!readOnly && (
+            <>
+              <Button
+                disabled={working || draftLoadState !== "ready" || !hasContent}
+                type="submit"
+                variant="primary"
+              >
+                {workingKind === "save" ? "正在保存草稿…" : "保存病历草稿"}
+              </Button>
+              <Button
+                disabled={working || draftLoadState !== "ready"}
+                onClick={confirmFormalNote}
+                type="button"
+                variant="secondary"
+              >
+                {workingKind === "confirm"
+                  ? "正在确认正式病历…"
+                  : "确认正式病历"}
+              </Button>
+            </>
+          )}
+          <span>
+            {readOnly
+              ? "补正与作废不在当前切片范围内。"
+              : "保存不会成为正式病历。补正与作废不在当前切片范围内。"}
+          </span>
         </div>
       </form>
     </section>
@@ -653,6 +806,8 @@ export function DoctorWorkspacePanel({
   const [workspaceError, setWorkspaceError] = useState<string>();
   const [draftWorkflowState, setDraftWorkflowState] =
     useState<DraftWorkflowState>("loading");
+  const [noteFormalState, setNoteFormalState] =
+    useState<NoteFormalDisplayState>("none");
   const [clinicalHistory, setClinicalHistory] = useState<ClinicalHistoryView>();
   const [clinicalHistoryState, setClinicalHistoryState] = useState<
     "loading" | "ready" | "error"
@@ -664,6 +819,8 @@ export function DoctorWorkspacePanel({
     setWorkspace(undefined);
     setWorkspaceState("loading");
     setWorkspaceError(undefined);
+    setDraftWorkflowState("loading");
+    setNoteFormalState("none");
     setClinicalHistory(undefined);
     setClinicalHistoryState("loading");
     setClinicalHistoryError(undefined);
@@ -735,9 +892,9 @@ export function DoctorWorkspacePanel({
       tone: "neutral" as const,
     },
     {
-      label: "正式病历签署",
-      detail: "Blocked：尚未满足 FHIR、身份与不可变审计门槛",
-      tone: "warning" as const,
+      label: "正式病历确认",
+      detail: noteFormalDisplayLabel(noteFormalState),
+      tone: noteFormalDisplayTone(noteFormalState),
     },
     {
       label: "处方草稿与签方",
@@ -953,6 +1110,7 @@ export function DoctorWorkspacePanel({
       <Card className="manual-note-card" title="当前接诊病历">
         <ManualNoteDraft
           encounter={encounter}
+          onFormalState={setNoteFormalState}
           onWorkflowState={setDraftWorkflowState}
         />
       </Card>

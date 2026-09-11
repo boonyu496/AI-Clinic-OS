@@ -162,6 +162,9 @@ export interface NoteDraftInput {
   expectedVersion?: number;
 }
 
+export type EncounterNoteFormalState =
+  "blocked" | "confirmed" | "entered_in_error";
+
 export interface EncounterNoteDraft extends Omit<
   NoteDraftInput,
   "expectedVersion"
@@ -170,6 +173,8 @@ export interface EncounterNoteDraft extends Omit<
   encounterId: string;
   patientId: string;
   status: "draft";
+  formalState?: EncounterNoteFormalState;
+  confirmation?: { currentRevisionNo: number };
   version: number;
   updatedAt: string;
 }
@@ -1279,6 +1284,27 @@ export async function saveEncounterNoteDraft(
       body: JSON.stringify(input),
     },
   );
+  return response.data.note;
+}
+
+export async function confirmEncounterNote(
+  encounterId: string,
+  idempotencyKey: string,
+): Promise<EncounterNoteDraft> {
+  const response = await apiRequest<{
+    data: {
+      note: EncounterNoteDraft;
+      revision: { revisionNo: number };
+      replayed: boolean;
+    };
+  }>(`/v1/encounters/${encodeURIComponent(encounterId)}/note-confirm`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": idempotencyKey,
+    },
+    body: JSON.stringify({}),
+  });
   return response.data.note;
 }
 

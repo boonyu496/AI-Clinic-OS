@@ -436,8 +436,12 @@ describe("Doctor Web patient slice", () => {
     expect(
       screen.getByText("工作层草稿：存在（非正式病历）"),
     ).toBeInTheDocument();
+    expect(screen.getByText("尚未保存可确认的草稿")).toBeInTheDocument();
     expect(
-      screen.getByText("Blocked：尚未满足 FHIR、身份与不可变审计门槛"),
+      screen.getByRole("button", { name: "确认正式病历" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("仅草稿 · 保存不会成为正式病历"),
     ).toBeInTheDocument();
     expect(
       screen.getAllByText("Not available / Pending implementation").length,
@@ -801,6 +805,219 @@ describe("Doctor Web patient slice", () => {
     expect(updateRequest?.[1]).toMatchObject({
       body: JSON.stringify({ subjective: "咳嗽明显好转", expectedVersion: 1 }),
     });
+    expect(
+      screen.getByRole("button", { name: "确认正式病历" }),
+    ).toBeInTheDocument();
+    expect(
+      fetchMock.mock.calls.some(([url]) =>
+        String(url).includes("/note-confirm"),
+      ),
+    ).toBe(false);
+  });
+
+  it("does not post note-confirm until the doctor explicitly confirms a saved draft", async () => {
+    const workspace = {
+      patient: {
+        id: "patient-7",
+        displayName: "张三",
+        identityConfirmation: "not-recorded" as const,
+      },
+      currentEncounter: {
+        id: "encounter-current",
+        patientId: "patient-7",
+        status: "in-progress" as const,
+        startedAt: "2026-08-22T00:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    };
+    const fetchMock = vi.fn((url: string, options?: RequestInit) => {
+      if (url.includes("/workspace")) {
+        return Promise.resolve(jsonResponse({ data: { workspace } }));
+      }
+      if (url.includes("/clinical-history")) {
+        return Promise.resolve(
+          jsonResponse({ data: { history: emptyClinicalHistory() } }),
+        );
+      }
+      if (url.endsWith("/note-draft") && options?.method !== "PUT") {
+        return Promise.resolve(jsonResponse({ data: { note: null } }));
+      }
+      if (url.endsWith("/ai-drafts/pending")) {
+        return Promise.resolve(jsonResponse({ data: { draft: null } }));
+      }
+      if (url.endsWith("/note-draft") && options?.method === "PUT") {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              note: {
+                id: "note-saved",
+                encounterId: "encounter-current",
+                patientId: "patient-7",
+                status: "draft",
+                formalState: "blocked",
+                version: 1,
+                updatedAt: "2026-08-22T00:01:00.000Z",
+                subjective: "咳嗽两天",
+              },
+            },
+          }),
+        );
+      }
+      if (url.endsWith("/note-confirm") && options?.method === "POST") {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              note: {
+                id: "note-saved",
+                encounterId: "encounter-current",
+                patientId: "patient-7",
+                status: "draft",
+                formalState: "confirmed",
+                confirmation: { currentRevisionNo: 0 },
+                version: 1,
+                updatedAt: "2026-08-22T00:02:00.000Z",
+                subjective: "咳嗽两天",
+              },
+              revision: { revisionNo: 0 },
+              replayed: false,
+            },
+          }),
+        );
+      }
+      return Promise.resolve(jsonResponse({ data: { note: null } }));
+    });
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
+
+    render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
+    await waitFor(() =>
+      expect(screen.getByLabelText("主诉与现病史")).not.toBeDisabled(),
+    );
+    expect(screen.getByText("尚未保存可确认的草稿")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "确认正式病历" }));
+    expect(
+      await screen.findByText(
+        "请先保存病历草稿，再确认正式病历。保存不会成为正式病历。",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      fetchMock.mock.calls.some(([url]) =>
+        String(url).includes("/note-confirm"),
+      ),
+    ).toBe(false);
+
+    fireEvent.change(screen.getByLabelText("主诉与现病史"), {
+      target: { value: "咳嗽两天" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "保存病历草稿" }));
+    expect(await screen.findByText(/当前草稿版本：1/)).toBeInTheDocument();
+    expect(
+      screen.getByText("草稿未确认；保存不会成为正式病历"),
+    ).toBeInTheDocument();
+    expect(
+      fetchMock.mock.calls.some(
+        ([url, init]) =>
+          String(url).includes("/note-confirm") &&
+          (init as RequestInit | undefined)?.method === "POST",
+      ),
+    ).toBe(false);
+
+    fireEvent.click(screen.getByRole("button", { name: "确认正式病历" }));
+    expect(
+      await screen.findByRole("heading", { name: "手工病历（已确认）" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("已医生确认（正式病历）")).toBeInTheDocument();
+    expect(screen.getByText("已医生确认（本接诊）")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "确认正式病历" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "保存病历草稿" }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByLabelText("主诉与现病史")).toBeDisabled();
+
+    const confirmCall = fetchMock.mock.calls.find(([url]) =>
+      String(url).includes("/note-confirm"),
+    );
+    expect(confirmCall?.[0]).toBe(
+      "/api/v1/encounters/encounter-current/note-confirm",
+    );
+    expect(confirmCall?.[1]).toMatchObject({
+      method: "POST",
+      headers: expect.objectContaining({
+        "Idempotency-Key": expect.stringMatching(/^note-confirm-/),
+      }),
+    });
+  });
+
+  it("loads a confirmed note as read-only formal documentation", async () => {
+    const workspace = {
+      patient: {
+        id: "patient-7",
+        displayName: "张三",
+        identityConfirmation: "recorded" as const,
+      },
+      currentEncounter: {
+        id: "encounter-current",
+        patientId: "patient-7",
+        status: "in-progress" as const,
+        startedAt: "2026-08-22T00:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    };
+    const fetchMock = vi.fn((url: string) => {
+      if (url.includes("/workspace")) {
+        return Promise.resolve(jsonResponse({ data: { workspace } }));
+      }
+      if (url.includes("/clinical-history")) {
+        return Promise.resolve(
+          jsonResponse({ data: { history: emptyClinicalHistory() } }),
+        );
+      }
+      if (url.endsWith("/note-draft")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              note: {
+                id: "note-confirmed",
+                encounterId: "encounter-current",
+                patientId: "patient-7",
+                status: "draft",
+                formalState: "confirmed",
+                confirmation: { currentRevisionNo: 0 },
+                version: 1,
+                updatedAt: "2026-08-22T00:02:00.000Z",
+                subjective: "咳嗽两天",
+              },
+            },
+          }),
+        );
+      }
+      return Promise.resolve(jsonResponse({ data: { draft: null } }));
+    });
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
+
+    render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
+    expect(
+      await screen.findByRole("heading", { name: "手工病历（已确认）" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("已医生确认（正式病历）")).toBeInTheDocument();
+    expect(screen.getByText("已医生确认（本接诊）")).toBeInTheDocument();
+    expect(screen.getByLabelText("主诉与现病史")).toBeDisabled();
+    expect(screen.getByLabelText("主诉与现病史")).toHaveValue("咳嗽两天");
+    expect(
+      screen.queryByRole("button", { name: "确认正式病历" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "保存病历草稿" }),
+    ).not.toBeInTheDocument();
+    expect(
+      fetchMock.mock.calls.some(([url]) =>
+        String(url).includes("/note-confirm"),
+      ),
+    ).toBe(false);
   });
 
   it("keeps the AI candidate separate until a doctor reviews and explicitly applies it", async () => {
@@ -1184,6 +1401,11 @@ describe("Doctor Web patient slice", () => {
         expect.objectContaining({ method: "PUT" }),
       ),
     );
+    expect(
+      fetchMock.mock.calls.some(([url]) =>
+        String(url).includes("/note-confirm"),
+      ),
+    ).toBe(false);
   });
 });
 

@@ -6,6 +6,28 @@ export type ClinicalReadiness =
 export type DraftWorkflowState =
   "loading" | "loaded" | "unsaved" | "saved" | "version-conflict" | "error";
 
+export type NoteFormalDisplayState =
+  "none" | "blocked" | "confirmed" | "entered_in_error";
+
+export function noteFormalDisplayLabel(state: NoteFormalDisplayState): string {
+  return (
+    {
+      none: "尚未保存可确认的草稿",
+      blocked: "草稿未确认；保存不会成为正式病历",
+      confirmed: "已医生确认（本接诊）",
+      entered_in_error: "已作废",
+    } as const
+  )[state];
+}
+
+export function noteFormalDisplayTone(
+  state: NoteFormalDisplayState,
+): "success" | "warning" | "danger" {
+  if (state === "confirmed") return "success";
+  if (state === "entered_in_error") return "danger";
+  return "warning";
+}
+
 export function genderLabel(gender: PatientCandidate["gender"]): string {
   return (
     {
