@@ -8,6 +8,7 @@ import {
   billingClinicTimezone,
   toBillableServiceItem,
   postDraftCharge,
+  summarizeEncounterBilling,
   voidChargeRecord,
   type BillingCharge,
   type BillingChargeCreateInput,
@@ -109,6 +110,14 @@ export class InMemoryBillingProvider implements BillingProvider {
     chargeId: string,
   ): Promise<BillingCharge | undefined> {
     return this.charges.get(scopedKey(context, chargeId));
+  }
+
+  async getEncounterStatus(context: RequestContext, encounterId: string) {
+    const prefix = `${context.tenantId}:${context.clinicId}:`;
+    const charges = [...this.charges.entries()]
+      .filter(([key]) => key.startsWith(prefix))
+      .map(([, charge]) => charge);
+    return summarizeEncounterBilling(encounterId, charges);
   }
 
   async postCharge(

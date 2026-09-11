@@ -9,6 +9,7 @@ import {
   billingCopy,
   BillingRuleError,
   postDraftCharge,
+  summarizeEncounterBilling,
   voidChargeRecord,
   toBillableServiceItem,
   type ErpItemPriceSnapshot,
@@ -63,6 +64,58 @@ function draft(overrides: Partial<ErpItemPriceSnapshot>[] = []) {
 }
 
 describe("billing money and price snapshot", () => {
+  it("summarizes only visit charges bound to the requested encounter", () => {
+    const encounterDraft = { ...draft(), encounterId: "encounter-1" };
+    const otherEncounter = {
+      ...draft(),
+      id: "charge-2",
+      encounterId: "encounter-2",
+    };
+
+    expect(summarizeEncounterBilling("encounter-1", [])).toEqual({
+      encounterId: "encounter-1",
+      status: "NOT_STARTED",
+      chargeCount: 0,
+    });
+    expect(
+      summarizeEncounterBilling("encounter-1", [
+        encounterDraft,
+        otherEncounter,
+      ]),
+    ).toEqual({
+      encounterId: "encounter-1",
+      status: "DRAFT",
+      chargeCount: 1,
+    });
+
+    const posted = postDraftCharge(encounterDraft);
+    expect(summarizeEncounterBilling("encounter-1", [posted]).status).toBe(
+      "PAYMENT_DUE",
+    );
+    const paid = applyPayment(posted, {
+      paymentId: "pay-status",
+      method: "CASH",
+      amountMinor: posted.outstandingMinor,
+      receivedAt: "2026-09-08T02:10:00.000Z",
+      sourceOperationId: "billing:pay-status",
+      correlationId: "corr-pay-status",
+    });
+    expect(summarizeEncounterBilling("encounter-1", [paid]).status).toBe(
+      "PAID",
+    );
+    const voided = voidChargeRecord(
+      encounterDraft,
+      {
+        reason: "synthetic void",
+        reasonCode: "VOID",
+      },
+      "2026-09-08T02:20:00.000Z",
+    );
+    expect(summarizeEncounterBilling("encounter-1", [voided]).status).toBe(
+      "VOIDED",
+    );
+  });
+
   it("computes exact minor-unit line amounts without floating point", () => {
     expect(allocateLineAmountMinor("1", 3000)).toBe(3000);
     expect(allocateLineAmountMinor("2", 3000)).toBe(6000);

@@ -55,6 +55,7 @@ function providerSpy(): BillingProvider &
     createCharge: vi.fn(),
     importOpeningReceivable: vi.fn(),
     getCharge: vi.fn(),
+    getEncounterStatus: vi.fn(),
     postCharge: vi.fn(),
     recordPayment: vi.fn(),
     recordRefund: vi.fn(),
@@ -84,6 +85,11 @@ const requests = [
     },
   },
   { method: "GET" as const, url: "/v1/billing/charges/charge-1", headers },
+  {
+    method: "GET" as const,
+    url: "/v1/encounters/encounter-1/billing-status",
+    headers,
+  },
   {
     method: "POST" as const,
     url: "/v1/billing/charges/charge-1/post",
@@ -229,6 +235,38 @@ describe("ACI-0129 billing charges and payments", () => {
     apps.push(app);
     return { app, audit };
   }
+
+  it("returns a scoped encounter billing summary without line items or amounts", async () => {
+    const { app } = memoryApp();
+
+    const created = await app.inject({
+      method: "POST",
+      url: "/v1/billing/charges",
+      headers: writeHeaders,
+      payload: {
+        encounterId: "encounter-1",
+        businessDate: "2026-08-24",
+        currency: "CNY",
+        lines: [{ serviceItemId: "consultation", quantityDecimal: "1" }],
+      },
+    });
+    expect(created.statusCode).toBe(200);
+
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-1/billing-status",
+      headers,
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data.status).toEqual({
+      encounterId: "encounter-1",
+      status: "DRAFT",
+      chargeCount: 1,
+    });
+    expect(response.body).not.toContain("chargeTotalMinor");
+    expect(response.body).not.toContain("serviceNameSnapshot");
+  });
 
   it("creates a posted charge from ERP prices and records partial then full payment", async () => {
     const { app, audit } = memoryApp();

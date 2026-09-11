@@ -11,6 +11,7 @@ import {
   billingClinicTimezone,
   toBillableServiceItem,
   postDraftCharge,
+  summarizeEncounterBilling,
   voidChargeRecord,
   type BillingCharge,
   type BillingChargeCreateInput,
@@ -131,6 +132,14 @@ export class DurableErpBillingProvider implements BillingProvider {
   ): Promise<BillingCharge | undefined> {
     this.requireMapped(context);
     return this.store.get(context, chargeId);
+  }
+
+  async getEncounterStatus(context: RequestContext, encounterId: string) {
+    this.requireMapped(context);
+    return summarizeEncounterBilling(
+      encounterId,
+      await this.store.listByClinic(context),
+    );
   }
 
   async postCharge(

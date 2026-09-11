@@ -111,6 +111,12 @@ function billingChargeId(request: FastifyRequest): string {
   );
 }
 
+function encounterId(request: FastifyRequest): string {
+  return billingChargeIdSchema.parse(
+    (request.params as { encounterId?: unknown }).encounterId,
+  );
+}
+
 function writeContext(
   request: FastifyRequest,
   context: ResourceScope,
@@ -290,6 +296,25 @@ export function registerBillingRoutes(
       },
     );
     return { data: { charge }, correlationId: request.id };
+  });
+
+  app.get("/v1/encounters/:encounterId/billing-status", async (request) => {
+    const { context, provider, principal } = await resolveAuthorized(
+      request,
+      options,
+      authorizationActionIds.BILLING_CHARGE_READ,
+    );
+    const currentEncounterId = encounterId(request);
+    const status = await withAuditedWrite(
+      options,
+      request,
+      principal,
+      context,
+      "BILLING_CHARGE_READ",
+      undefined,
+      () => provider.getEncounterStatus(context, currentEncounterId),
+    );
+    return { data: { status }, correlationId: request.id };
   });
 
   app.post("/v1/billing/charges/:chargeId/post", async (request) => {

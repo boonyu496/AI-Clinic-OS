@@ -282,6 +282,7 @@ export interface BillingRefund {
 
 export interface BillingCharge {
   id: string;
+  encounterId?: string;
   status: "DRAFT" | "POSTED" | "VOIDED";
   settlementStatus:
     "DRAFT_UNPOSTED" | "UNPAID" | "PARTIALLY_PAID" | "PAID" | "VOIDED";
@@ -300,6 +301,12 @@ export interface BillingCharge {
   lines: BillingChargeLine[];
   payments: BillingPayment[];
   refunds: BillingRefund[];
+}
+
+export interface EncounterBillingStatus {
+  encounterId: string;
+  status: "NOT_STARTED" | "DRAFT" | "PAYMENT_DUE" | "PAID" | "VOIDED";
+  chargeCount: number;
 }
 
 export interface BillingDailySummary {
@@ -708,6 +715,7 @@ export async function getBillableServiceItems(): Promise<
 
 export async function createBillingCharge(
   input: {
+    encounterId?: string;
     businessDate: string;
     currency: string;
     lines: Array<{ serviceItemId: string; quantityDecimal: string }>;
@@ -726,6 +734,15 @@ export async function createBillingCharge(
     },
   );
   return response.data.charge;
+}
+
+export async function getEncounterBillingStatus(
+  encounterId: string,
+): Promise<EncounterBillingStatus> {
+  const response = await apiRequest<{
+    data: { status: EncounterBillingStatus };
+  }>(`/v1/encounters/${encodeURIComponent(encounterId)}/billing-status`);
+  return response.data.status;
 }
 
 export async function postBillingCharge(

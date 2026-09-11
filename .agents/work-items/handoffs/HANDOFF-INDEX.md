@@ -1,3 +1,4 @@
+| ACI-0175 | IN_PROGRESS | codex@host 在隔离分支接线收费/发药任务行；复用既有经营与发药事实，不自动执行正式动作。正在完成回归与 exact candidate。 |
 | ACI-0174 | AWAITING_VALIDATION | cursor@host 实施者自证 TESTED；候选 `2a36555e892a16252299cbe27468284d9e06bc19`（`cursor/aci-0174-prescription-sign`）。独立复核与 ACI-0169 至 ACI-0173 一并延后。未 push origin。 |
 | ACI-0173 | AWAITING_VALIDATION | cursor@host 实施者自证 TESTED；候选 `0ec62be33f60c308475ebd6bec08ef77bece1302`（`cursor/aci-0173-note-confirm`）。独立复核与 ACI-0169 至 ACI-0172 一并延后。未 push origin。 |
 | ACI-0172 | AWAITING_VALIDATION | cursor@host 实施者自证 TESTED；候选 `1072a694da931fcc82d11f012c2f7fddf09bc73c`（`cursor/aci-0172-identity-confirmation-display`）。独立复核与 ACI-0169/0170/0171 一并延后。未 push origin。 |

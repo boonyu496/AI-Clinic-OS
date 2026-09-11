@@ -34,7 +34,11 @@ function todayDate(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-export function BillingPanel() {
+export function BillingPanel({
+  encounterId,
+}: {
+  encounterId?: string | undefined;
+}) {
   const [state, setState] = useState<
     "loading" | "unconfigured" | "configured" | "error"
   >("loading");
@@ -175,6 +179,7 @@ export function BillingPanel() {
                   if (!selectedItemId) return;
                   const created = await createBillingCharge(
                     {
+                      ...(encounterId ? { encounterId } : {}),
                       businessDate: todayDate(),
                       currency: "CNY",
                       lines: [
@@ -420,6 +425,9 @@ export function BillingPanel() {
       {error && state === "configured" && <p role="alert">{error}</p>}
 
       <p className="billing-shell-page__notice">
+        {encounterId
+          ? `当前收费单将绑定 Encounter/${encounterId}。切换工作台后可按本接诊恢复收费状态。 `
+          : ""}
         {state === "configured"
           ? "收费是经营记录，不是临床记录、处方或发药确认。单价不得手填；作废与退款保留原单，日结差异只显示。"
           : "收费是经营记录，不是临床记录、处方、支付、发药确认或财务报表。此页面不提供收费、作废、支付、退款、发票、税务或库存操作。"}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0175-EXEC-20260911",
+  "work_item_id": "ACI-0175",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-11T16:17:00+08:00",
+  "authorization_source": "direct owner instruction in the current Codex conversation",
+  "owner_instruction_summary": "继续下一阶段，建议接线诊断确认或收费发药任务行",
+  "recording_clerk": "codex@host",
+  "scope": "在已验收 ACI-0174 基线上选择收费/发药任务行：复用 ACI-0129 收费与 ACI-0126/0127 发药事实，形成隔离候选并验证。不实施诊断确认，不自动执行正式动作。",
+  "authorized_actions": [
+    "建立 ACI-0175 高风险工单与隔离候选",
+    "增加当前 Encounter 最小收费状态读取并保留审计与范围检查",
+    "把既有发药核验与库存过账状态显示到医生工作台任务行",
+    "执行本地测试并生成待独立复核候选"
+  ],
+  "not_authorized": [
+    "不实现诊断确认",
+    "不自动创建收费单、付款、核验发药、库存过账或结束 Encounter",
+    "不使用真实患者、收费或库存数据",
+    "不 merge、push origin、deploy 或标记 PRODUCTION-READY",
+    "实施者不得自我最终验收"
+  ],
+  "final_acceptance_gate": "ACI-0175 exact candidate must receive an independent ValidationReport from a non-codex@host principal before project-owner acceptance or any later merge decision.",
+  "integrity_sha256": "6674b8b26b41621db26c6805bcd3dc08efd3c320efd078da85ab164a26b15c73"
+}

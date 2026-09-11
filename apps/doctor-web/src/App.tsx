@@ -75,7 +75,12 @@ export function App({
       />
     ) : workspaceRole === "CLINIC_ADMIN" ||
       (workspaceRole === "DOCTOR" && perspective === "OPERATIONS") ? (
-      <ClinicAdminWorkspaceView activeNav={activeNav} />
+      <ClinicAdminWorkspaceView
+        activeNav={activeNav}
+        encounterId={
+          workspaceRole === "DOCTOR" ? activeVisit?.encounter.id : undefined
+        }
+      />
     ) : workspaceRole === "DOCTOR" && perspective === "DISPENSE" ? (
       <DispenseWorkspaceView
         activeNav={activeNav}

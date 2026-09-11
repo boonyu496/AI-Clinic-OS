@@ -7,6 +7,7 @@ import {
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { App, DoctorWorkspacePanel } from "./App";
+import { BillingPanel } from "./AppBillingPanel";
 
 function jsonResponse(body: unknown, ok = true): Response {
   return {
@@ -233,6 +234,17 @@ describe("Doctor Web patient slice", () => {
           data: { history: emptyClinicalHistory("encounter-1", "patient-1") },
         }),
       )
+      .mockResolvedValueOnce(
+        jsonResponse({
+          data: {
+            status: {
+              encounterId: "encounter-1",
+              status: "NOT_STARTED",
+              chargeCount: 0,
+            },
+          },
+        }),
+      )
       .mockResolvedValueOnce(jsonResponse({ data: { note: null } }))
       .mockResolvedValueOnce(jsonResponse({ data: { draft: null } }))
       .mockResolvedValueOnce(
@@ -256,7 +268,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "确认并接诊" }));
 
     expect(await screen.findByText("已进入接诊")).toBeInTheDocument();
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(9));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(10));
     const confirmationRequest = fetchMock.mock.calls[2];
     expect(confirmationRequest?.[0]).toBe("/api/v1/patients/patient-1/confirm");
     const encounterRequest = fetchMock.mock.calls[3];
@@ -347,6 +359,17 @@ describe("Doctor Web patient slice", () => {
           },
         }),
       )
+      .mockResolvedValueOnce(
+        jsonResponse({
+          data: {
+            status: {
+              encounterId: "encounter-new",
+              status: "NOT_STARTED",
+              chargeCount: 0,
+            },
+          },
+        }),
+      )
       .mockResolvedValueOnce(jsonResponse({ data: { note: null } }))
       .mockResolvedValueOnce(jsonResponse({ data: { draft: null } }))
       .mockResolvedValueOnce(
@@ -369,7 +392,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "创建新患者并接诊" }));
 
     expect(await screen.findByText("已进入接诊")).toBeInTheDocument();
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(10));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(11));
     const patientRequest = fetchMock.mock.calls[2];
     expect(patientRequest?.[0]).toBe("/api/v1/patients");
     expect(patientRequest?.[1]).toMatchObject({
@@ -730,6 +753,17 @@ describe("Doctor Web patient slice", () => {
           data: { history: emptyClinicalHistory("encounter-1", "patient-1") },
         }),
       )
+      .mockResolvedValueOnce(
+        jsonResponse({
+          data: {
+            status: {
+              encounterId: "encounter-1",
+              status: "NOT_STARTED",
+              chargeCount: 0,
+            },
+          },
+        }),
+      )
       .mockResolvedValueOnce(jsonResponse({ data: { note: null } }))
       .mockResolvedValueOnce(jsonResponse({ data: { draft: null } }))
       .mockResolvedValueOnce(
@@ -787,7 +821,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "保存病历草稿" }));
 
     expect(await screen.findByText(/当前草稿版本：1/)).toBeInTheDocument();
-    const noteRequest = fetchMock.mock.calls[9];
+    const noteRequest = fetchMock.mock.calls[10];
     expect(noteRequest?.[0]).toBe("/api/v1/encounters/encounter-1/note-draft");
     expect(noteRequest?.[1]).toMatchObject({
       method: "PUT",
@@ -802,7 +836,7 @@ describe("Doctor Web patient slice", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "保存病历草稿" }));
     expect(await screen.findByText(/当前草稿版本：2/)).toBeInTheDocument();
-    const updateRequest = fetchMock.mock.calls[10];
+    const updateRequest = fetchMock.mock.calls[11];
     expect(updateRequest?.[1]).toMatchObject({
       body: JSON.stringify({ subjective: "咳嗽明显好转", expectedVersion: 1 }),
     });
@@ -1037,7 +1071,8 @@ describe("Doctor Web patient slice", () => {
       clinicId: "clinic-a",
       history: [],
     };
-    const fetchMock = vi.fn((url: string, _init?: RequestInit) => {
+    const fetchMock = vi.fn((url: string, init?: RequestInit) => {
+      void init;
       if (url.includes("/workspace")) {
         return Promise.resolve(jsonResponse({ data: { workspace } }));
       }
@@ -1091,6 +1126,116 @@ describe("Doctor Web patient slice", () => {
           (init as RequestInit | undefined)?.method === "POST",
       ),
     ).toBe(false);
+  });
+
+  it("restores paid billing and posted dispense facts in separate encounter task rows", async () => {
+    const workspace = {
+      patient: {
+        id: "patient-7",
+        displayName: "张三",
+        identityConfirmation: "recorded" as const,
+      },
+      currentEncounter: {
+        id: "encounter-current",
+        patientId: "patient-7",
+        status: "in-progress" as const,
+        startedAt: "2026-08-22T00:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    };
+    const fetchMock = vi.fn((url: string) => {
+      if (url.includes("/workspace")) {
+        return Promise.resolve(jsonResponse({ data: { workspace } }));
+      }
+      if (url.includes("/clinical-history")) {
+        return Promise.resolve(
+          jsonResponse({ data: { history: emptyClinicalHistory() } }),
+        );
+      }
+      if (url.endsWith("/billing-status")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              status: {
+                encounterId: "encounter-current",
+                status: "PAID",
+                chargeCount: 1,
+              },
+            },
+          }),
+        );
+      }
+      if (url.endsWith("/note-draft")) {
+        return Promise.resolve(jsonResponse({ data: { note: null } }));
+      }
+      if (url.endsWith("/prescription-draft")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              prescription: {
+                id: "rx-signed",
+                encounterId: "encounter-current",
+                patientId: "patient-7",
+                status: "SIGNED",
+                version: 2,
+                lines: [],
+                updatedAt: "2026-08-22T00:03:00.000Z",
+              },
+              uiCopy: {},
+            },
+          }),
+        );
+      }
+      if (url.endsWith("/dispense-verification")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              verification: {
+                id: "dispense-1",
+                encounterId: "encounter-current",
+                patientId: "patient-7",
+                verificationKind: "SELF_DISPENSE_VERIFIED",
+                actorRole: "DOCTOR",
+                stockPostingStatus: "POSTED",
+                stockMutated: true,
+                verifiedAt: "2026-08-22T00:04:00.000Z",
+              },
+              uiCopy: {},
+              gate: {
+                allowed: false,
+                code: "ALREADY_VERIFIED",
+                message: "done",
+              },
+            },
+          }),
+        );
+      }
+      if (url.endsWith("/stock-postings")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              postings: [],
+              stockPostingStatus: "POSTED",
+              stockMutated: true,
+              uiCopy: {},
+            },
+          }),
+        );
+      }
+      return Promise.resolve(jsonResponse({ data: { draft: null } }));
+    });
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
+
+    render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
+
+    expect(await screen.findByText("本接诊收费已结清")).toBeInTheDocument();
+    expect(
+      await screen.findByText("发药已核验，ERP 库存已扣减"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("尚未接线；不会根据收费或发药自动结束 Encounter"),
+    ).toBeInTheDocument();
   });
 
   it("keeps the AI candidate separate until a doctor reviews and explicitly applies it", async () => {
@@ -1635,6 +1780,65 @@ describe("Drug Catalog page", () => {
 });
 
 describe("Billing Contract Shell page", () => {
+  it("binds a newly created charge to the active encounter", async () => {
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      if (url.includes("/billing/service-items")) {
+        return jsonResponse({
+          data: {
+            serviceItems: [
+              {
+                id: "consultation",
+                code: "CONSULT",
+                displayName: "普通门诊",
+                active: true,
+                currency: "CNY",
+                defaultUnitAmountMinor: 3000,
+                providerReference: "erpnext:item-price:synthetic",
+              },
+            ],
+          },
+        });
+      }
+      if (url.endsWith("/v1/billing/charges") && init?.method === "POST") {
+        return jsonResponse({
+          data: {
+            charge: {
+              id: "chg-encounter",
+              encounterId: "encounter-current",
+              status: "DRAFT",
+              settlementStatus: "DRAFT_UNPOSTED",
+              currency: "CNY",
+              chargeTotalMinor: 3000,
+              postedChargeTotalMinor: 0,
+              paidTotalMinor: 0,
+              refundedTotalMinor: 0,
+              outstandingMinor: 3000,
+              businessDate: "2026-09-11",
+              lines: [],
+              payments: [],
+              refunds: [],
+            },
+          },
+        });
+      }
+      return jsonResponse({ error: { code: "NOT_FOUND" } }, false);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<BillingPanel encounterId="encounter-current" />);
+    await screen.findByText("经营收费来源已就绪");
+    fireEvent.click(screen.getByRole("button", { name: "创建收费单" }));
+    await screen.findByText(/欠款 ¥30.00/);
+
+    const createCall = fetchMock.mock.calls.find(
+      ([url, init]) =>
+        String(url).endsWith("/v1/billing/charges") && init?.method === "POST",
+    );
+    expect(JSON.parse(String(createCall?.[1]?.body))).toMatchObject({
+      encounterId: "encounter-current",
+    });
+  });
+
   it("shows the explicit unconfigured source state without billing data or actions", async () => {
     const fetchMock = vi.fn((url: string) => {
       if (String(url).includes("/health/ready")) {

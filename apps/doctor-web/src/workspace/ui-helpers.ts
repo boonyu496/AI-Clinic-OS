@@ -52,6 +52,82 @@ export function prescriptionWorkflowTone(
   return "warning";
 }
 
+export type BillingWorkflowDisplayState =
+  | "loading"
+  | "not-started"
+  | "draft"
+  | "payment-due"
+  | "paid"
+  | "voided"
+  | "unavailable";
+
+export function billingWorkflowLabel(
+  state: BillingWorkflowDisplayState,
+): string {
+  return (
+    {
+      loading: "正在读取收费状态",
+      "not-started": "尚未建立本接诊收费单",
+      draft: "收费单草稿未过账",
+      "payment-due": "已过账，仍有待收款",
+      paid: "本接诊收费已结清",
+      voided: "本接诊收费单均已作废",
+      unavailable: "收费状态暂不可用；未视为已收费",
+    } as const
+  )[state];
+}
+
+export type DispenseWorkflowDisplayState =
+  | "loading"
+  | "not-ready"
+  | "ready-to-verify"
+  | "verified-not-posted"
+  | "posted"
+  | "partially-dispensed"
+  | "returned"
+  | "cancelled"
+  | "pending-reconciliation"
+  | "failed"
+  | "unavailable";
+
+export function dispenseWorkflowLabel(
+  state: DispenseWorkflowDisplayState,
+): string {
+  return (
+    {
+      loading: "正在读取发药状态",
+      "not-ready": "待正式签方后进入发药核验",
+      "ready-to-verify": "处方已签署，待独立发药核验",
+      "verified-not-posted": "发药已核验，尚未扣减 ERP 库存",
+      posted: "发药已核验，ERP 库存已扣减",
+      "partially-dispensed": "部分发药已扣减，仍有未发数量",
+      returned: "已办理退药入库",
+      cancelled: "未发剩余已撤销",
+      "pending-reconciliation": "库存结果未知，必须人工对账",
+      failed: "库存过账失败，未视为已发药",
+      unavailable: "发药状态暂不可用；未视为已发药",
+    } as const
+  )[state];
+}
+
+export function operationalWorkflowTone(
+  state: BillingWorkflowDisplayState | DispenseWorkflowDisplayState,
+): "neutral" | "success" | "warning" | "danger" {
+  if (state === "paid" || state === "posted") return "success";
+  if (state === "pending-reconciliation" || state === "failed") {
+    return "danger";
+  }
+  if (
+    state === "loading" ||
+    state === "voided" ||
+    state === "returned" ||
+    state === "cancelled"
+  ) {
+    return "neutral";
+  }
+  return "warning";
+}
+
 export function genderLabel(gender: PatientCandidate["gender"]): string {
   return (
     {

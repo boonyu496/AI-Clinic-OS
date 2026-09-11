@@ -1,0 +1,62 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0175",
+  "title": "ACI-0175 医生工作台收费与发药任务行接线",
+  "construction_phase": "INTEGRATION",
+  "status": "IN_PROGRESS",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "把既有 ACI-0129 收费事实与 ACI-0126/0127 发药核验和库存过账事实接到医生工作台独立任务行，不新增第二套收费或发药状态机。",
+  "non_goals": [
+    "不实现诊断确认",
+    "不自动创建收费单、付款、发药、扣减库存或结束 Encounter",
+    "不改变既有签方、发药核验、库存过账或 ERP 经营事实语义",
+    "不使用真实患者、收费或库存数据",
+    "不 merge、push origin、deploy 或标记 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/**",
+    "services/integration/src/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**"
+  ],
+  "forbidden_actions": [
+    "禁止根据收费或发药状态自动结束 Encounter",
+    "禁止在前端重做收费、发药核验或库存过账领域规则",
+    "禁止把读取失败解释为已收费或已发药",
+    "禁止实施者自我最终验收、merge、push origin 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "billing status is scoped to the active encounter and excludes amounts and line items",
+    "new visit charge carries the active encounter id",
+    "dispense task row derives only from existing signed prescription, verification, and stock posting facts",
+    "billing and dispense failures remain explicit and do not block manual clinic work",
+    "candidate remains AWAITING_VALIDATION pending independent exact-SHA review by a non-codex@host principal"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0175-billing-dispense-task-row.json",
+    "integrity_sha256": "20fd23fd4095a099ab6aee49df9891aae59a25b4ca23165104eb7eea65830bd5"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0175.json",
+    "integrity_sha256": "f88459c01bd283cf44b46ab0b999688a98871c4937caf19a3c0c493b9fb77975"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0175-owner-execution-authorization.json",
+    "integrity_sha256": "6674b8b26b41621db26c6805bcd3dc08efd3c320efd078da85ab164a26b15c73"
+  },
+  "dependencies": ["ACI-0174", "ACI-0126", "ACI-0127", "ACI-0129"],
+  "notes": "所有者建议继续诊断确认或收费发药任务行；本切片选择复用已验收经营/发药状态，诊断确认继续失败关闭。只形成隔离候选。",
+  "integrity_sha256": "09126655d6c996d34c310247e6f8a72f934683bdbb5d72ef39e2a423aff4af60"
+}

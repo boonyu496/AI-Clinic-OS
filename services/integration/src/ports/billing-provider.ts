@@ -7,6 +7,7 @@ import type {
   BillingRefundCreateInput,
   DailySummary,
   DailySummaryQuery,
+  EncounterBillingStatus,
   ServiceItemSearch,
   BillableServiceItem,
 } from "../domain/billing.js";
@@ -35,6 +36,10 @@ export interface BillingProvider {
     context: RequestContext,
     chargeId: string,
   ): Promise<BillingCharge | undefined>;
+  getEncounterStatus(
+    context: RequestContext,
+    encounterId: string,
+  ): Promise<EncounterBillingStatus>;
   postCharge(
     context: BillingOperationContext,
     chargeId: string,

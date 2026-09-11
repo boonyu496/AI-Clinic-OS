@@ -7,6 +7,7 @@ import {
   ClinicApiError,
   confirmEncounterNote,
   generateAiDraft,
+  getEncounterBillingStatus,
   getPendingAiDraft,
   getClinicalHistory,
   getDoctorWorkspace,
@@ -20,18 +21,24 @@ import {
   type ClinicalHistoryView,
   type DoctorWorkspace,
   type EncounterNoteFormalState,
+  type EncounterBillingStatus,
   type EncounterSummary,
   type PatientSafetyProfile,
 } from "../api/clinic-api";
 import {
+  billingWorkflowLabel,
+  dispenseWorkflowLabel,
   errorMessage,
   formatDateTime,
   genderLabel,
   getStableKey,
   noteFormalDisplayLabel,
   noteFormalDisplayTone,
+  operationalWorkflowTone,
   prescriptionWorkflowLabel,
   prescriptionWorkflowTone,
+  type BillingWorkflowDisplayState,
+  type DispenseWorkflowDisplayState,
   type DraftWorkflowState,
   type NoteFormalDisplayState,
   type PrescriptionWorkflowDisplayState,
@@ -734,6 +741,20 @@ function draftWorkflowLabel(state: DraftWorkflowState): string {
   )[state];
 }
 
+function billingDisplayState(
+  status: EncounterBillingStatus["status"],
+): BillingWorkflowDisplayState {
+  return (
+    {
+      NOT_STARTED: "not-started",
+      DRAFT: "draft",
+      PAYMENT_DUE: "payment-due",
+      PAID: "paid",
+      VOIDED: "voided",
+    } as const
+  )[status];
+}
+
 function clinicalHistoryAvailabilityLabel(
   availability: ClinicalHistoryAvailability,
 ): string {
@@ -813,6 +834,10 @@ export function DoctorWorkspacePanel({
     useState<NoteFormalDisplayState>("none");
   const [prescriptionWorkflowState, setPrescriptionWorkflowState] =
     useState<PrescriptionWorkflowDisplayState>("none");
+  const [billingWorkflowState, setBillingWorkflowState] =
+    useState<BillingWorkflowDisplayState>("loading");
+  const [dispenseWorkflowState, setDispenseWorkflowState] =
+    useState<DispenseWorkflowDisplayState>("loading");
   const [clinicalHistory, setClinicalHistory] = useState<ClinicalHistoryView>();
   const [clinicalHistoryState, setClinicalHistoryState] = useState<
     "loading" | "ready" | "error"
@@ -827,6 +852,8 @@ export function DoctorWorkspacePanel({
     setDraftWorkflowState("loading");
     setNoteFormalState("none");
     setPrescriptionWorkflowState("none");
+    setBillingWorkflowState("loading");
+    setDispenseWorkflowState("loading");
     setClinicalHistory(undefined);
     setClinicalHistoryState("loading");
     setClinicalHistoryError(undefined);
@@ -855,6 +882,15 @@ export function DoctorWorkspacePanel({
         setClinicalHistory(undefined);
         setClinicalHistoryError(errorMessage(requestError));
         setClinicalHistoryState("error");
+      });
+
+    void getEncounterBillingStatus(encounter.id)
+      .then((result) => {
+        if (!active) return;
+        setBillingWorkflowState(billingDisplayState(result.status));
+      })
+      .catch(() => {
+        if (active) setBillingWorkflowState("unavailable");
       });
 
     return () => {
@@ -908,8 +944,18 @@ export function DoctorWorkspacePanel({
       tone: prescriptionWorkflowTone(prescriptionWorkflowState),
     },
     {
-      label: "收费、发药与接诊完成",
-      detail: "Not available / Pending implementation",
+      label: "本接诊收费",
+      detail: billingWorkflowLabel(billingWorkflowState),
+      tone: operationalWorkflowTone(billingWorkflowState),
+    },
+    {
+      label: "发药与库存",
+      detail: dispenseWorkflowLabel(dispenseWorkflowState),
+      tone: operationalWorkflowTone(dispenseWorkflowState),
+    },
+    {
+      label: "接诊完成",
+      detail: "尚未接线；不会根据收费或发药自动结束 Encounter",
       tone: "neutral" as const,
     },
   ];
@@ -1123,6 +1169,7 @@ export function DoctorWorkspacePanel({
       <Card className="prescription-card" title="当前接诊处方">
         <PrescriptionPanel
           encounterId={encounter.id}
+          onDispenseState={setDispenseWorkflowState}
           onWorkflowState={setPrescriptionWorkflowState}
         />
       </Card>

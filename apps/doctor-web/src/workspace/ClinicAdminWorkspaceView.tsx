@@ -5,8 +5,10 @@ import type { WorkspaceNavItem } from "./workspace-model";
 
 export function ClinicAdminWorkspaceView({
   activeNav,
+  encounterId,
 }: {
   activeNav: WorkspaceNavItem;
+  encounterId?: string | undefined;
 }) {
   if (activeNav === "设备条码") {
     return (
@@ -35,7 +37,7 @@ export function ClinicAdminWorkspaceView({
             </p>
           </div>
         </header>
-        <BillingPanel />
+        <BillingPanel encounterId={encounterId} />
       </section>
     );
   }
@@ -52,7 +54,7 @@ export function ClinicAdminWorkspaceView({
             </p>
           </div>
         </header>
-        <BillingPanel />
+        <BillingPanel encounterId={encounterId} />
       </section>
     );
   }

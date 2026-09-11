@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0175a175-0175-4175-8175-0175a1750001",
+  "work_item_id": "ACI-0175",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "correlation_id": "0175a175-0175-4175-9175-0175a1750002",
+  "causation_id": "0175a175-0175-4175-a175-0175a1750003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0175-billing-dispense-task-row.json",
+        "integrity_sha256": "20fd23fd4095a099ab6aee49df9891aae59a25b4ca23165104eb7eea65830bd5",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner suggested wiring diagnosis confirmation or billing and dispensing task rows; this request selects the already-established billing and dispensing facts."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "b784a00d7001e8402c1b41ea42133357fbb12c8a8126974c90dca22deee6508c"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0175-owner-execution-authorization.json",
+      "integrity_sha256": "6674b8b26b41621db26c6805bcd3dc08efd3c320efd078da85ab164a26b15c73",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0175-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "Overlay existing encounter billing and dispensing facts on separate Doctor Workspace task rows without adding automatic formal actions.",
+  "non_goals": [
+    "Do not implement diagnosis confirmation",
+    "Do not automatically charge, pay, verify, dispense, post stock, or close an encounter",
+    "Do not expose billing amounts or line items in the task-row endpoint",
+    "Do not merge, push origin, deploy, or mark PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/**",
+    "services/integration/src/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**"
+  ],
+  "forbidden_actions": [
+    "禁止根据收费或发药状态自动结束 Encounter",
+    "禁止读取失败时显示已收费或已发药",
+    "禁止前端成为经营或临床事实源",
+    "禁止实施者自我最终验收、merge、push origin 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0175-owner-execution-authorization.json",
+      "integrity_sha256": "6674b8b26b41621db26c6805bcd3dc08efd3c320efd078da85ab164a26b15c73",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "encounter-scoped billing status endpoint without financial detail",
+    "separate billing and dispensing task rows on Doctor Workspace",
+    "new visit charges bound to the active encounter",
+    "exact candidate awaiting independent review"
+  ],
+  "acceptance_criteria": [
+    "billing summary ignores other encounters and opening receivables",
+    "billing summary and dispense overlay fail closed",
+    "task rows do not perform automatic formal actions",
+    "candidate remains pending independent review by a non-codex@host principal"
+  ],
+  "fallback": "If status retrieval fails, display unavailable and do not infer completion. Manual charting, billing, and dispensing remain available through their existing controls.",
+  "integrity_sha256": "f88459c01bd283cf44b46ab0b999688a98871c4937caf19a3c0c493b9fb77975"
+}

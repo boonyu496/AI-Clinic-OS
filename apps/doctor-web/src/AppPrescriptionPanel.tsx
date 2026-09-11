@@ -21,7 +21,10 @@ import {
   type PrescriptionUiCopy,
   type StockPosting,
 } from "./api/clinic-api";
-import { type PrescriptionWorkflowDisplayState } from "./workspace/ui-helpers";
+import {
+  type DispenseWorkflowDisplayState,
+  type PrescriptionWorkflowDisplayState,
+} from "./workspace/ui-helpers";
 
 const fallbackCopy: PrescriptionUiCopy = {
   draftStatus: "处方草稿（非正式处方）",
@@ -95,11 +98,31 @@ function prescriptionDisplayState(
   return "draft";
 }
 
+function dispenseDisplayState(
+  status: DispenseVerification["stockPostingStatus"],
+): DispenseWorkflowDisplayState {
+  return (
+    {
+      NOT_POSTED: "verified-not-posted",
+      POSTING: "pending-reconciliation",
+      POSTED: "posted",
+      PARTIALLY_DISPENSED: "partially-dispensed",
+      RETURNED: "returned",
+      CANCELLED: "cancelled",
+      FAILED: "failed",
+      COMPENSATED: "returned",
+      PENDING_RECONCILIATION: "pending-reconciliation",
+    } as const
+  )[status];
+}
+
 export function PrescriptionPanel({
   encounterId,
+  onDispenseState,
   onWorkflowState,
 }: {
   encounterId: string;
+  onDispenseState?: (state: DispenseWorkflowDisplayState) => void;
   onWorkflowState?: (state: PrescriptionWorkflowDisplayState) => void;
 }) {
   const [copy, setCopy] = useState<PrescriptionUiCopy>(fallbackCopy);
@@ -142,6 +165,7 @@ export function PrescriptionPanel({
 
   useEffect(() => {
     let active = true;
+    onDispenseState?.("loading");
     onWorkflowState?.("none");
     void getPrescriptionDraft(encounterId)
       .then((result) => {
@@ -159,6 +183,13 @@ export function PrescriptionPanel({
             .then((dispense) => {
               if (!active) return;
               setVerification(dispense.verification);
+              onDispenseState?.(
+                dispense.verification
+                  ? dispenseDisplayState(
+                      dispense.verification.stockPostingStatus,
+                    )
+                  : "ready-to-verify",
+              );
               if (dispense.uiCopy.verifyAction) {
                 setCopy({ ...fallbackCopy, ...dispense.uiCopy });
               }
@@ -167,6 +198,9 @@ export function PrescriptionPanel({
                   .then((stock) => {
                     if (!active) return;
                     setStockStatus(stock.stockPostingStatus);
+                    onDispenseState?.(
+                      dispenseDisplayState(stock.stockPostingStatus),
+                    );
                     setLatestPosting(stock.postings.at(-1) ?? null);
                     if (stock.uiCopy.postAction) {
                       setCopy((current) => ({ ...current, ...stock.uiCopy }));
@@ -178,8 +212,11 @@ export function PrescriptionPanel({
               }
             })
             .catch(() => {
+              if (active) onDispenseState?.("unavailable");
               /* 发药工作流未配置时仍可签方与手工发药。 */
             });
+        } else {
+          onDispenseState?.("not-ready");
         }
       })
       .catch((requestError) => {
@@ -190,11 +227,12 @@ export function PrescriptionPanel({
             : "无法读取处方草稿。",
         );
         onWorkflowState?.("none");
+        onDispenseState?.("unavailable");
       });
     return () => {
       active = false;
     };
-  }, [encounterId, onWorkflowState]);
+  }, [encounterId, onDispenseState, onWorkflowState]);
 
   const signed = draft?.status === "SIGNED";
   const ui = draft?.uiCopy ?? copy;
@@ -523,6 +561,7 @@ export function PrescriptionPanel({
               );
               setDraft(signedDraft);
               onWorkflowState?.(prescriptionDisplayState(signedDraft));
+              onDispenseState?.("ready-to-verify");
             })
           }
         >
@@ -540,6 +579,7 @@ export function PrescriptionPanel({
               );
               setDraft(declined);
               onWorkflowState?.(prescriptionDisplayState(declined));
+              onDispenseState?.("not-ready");
             })
           }
         >
@@ -595,6 +635,9 @@ export function PrescriptionPanel({
                 requestKey("rx-dispense"),
               );
               setVerification(confirmed);
+              onDispenseState?.(
+                dispenseDisplayState(confirmed.stockPostingStatus),
+              );
             })
           }
         >
@@ -713,6 +756,9 @@ export function PrescriptionPanel({
               );
               setLatestPosting(result.posting);
               setStockStatus(result.stockPostingStatus);
+              onDispenseState?.(
+                dispenseDisplayState(result.stockPostingStatus),
+              );
             })
           }
         >
@@ -743,6 +789,9 @@ export function PrescriptionPanel({
               );
               setLatestPosting(result.posting);
               setStockStatus(result.stockPostingStatus);
+              onDispenseState?.(
+                dispenseDisplayState(result.stockPostingStatus),
+              );
             })
           }
         >
@@ -774,6 +823,9 @@ export function PrescriptionPanel({
               );
               setLatestPosting(result.posting);
               setStockStatus(result.stockPostingStatus);
+              onDispenseState?.(
+                dispenseDisplayState(result.stockPostingStatus),
+              );
             })
           }
         >
@@ -803,6 +855,9 @@ export function PrescriptionPanel({
               );
               setLatestPosting(result.posting);
               setStockStatus(result.stockPostingStatus);
+              onDispenseState?.(
+                dispenseDisplayState(result.stockPostingStatus),
+              );
             })
           }
         >

@@ -44,6 +44,20 @@ export const billingSettlementStatusSchema = z.enum(billingSettlementStatuses);
 export const billingPaymentMethods = ["CASH", "EXTERNAL_CONFIRMED"] as const;
 export const billingPaymentMethodSchema = z.enum(billingPaymentMethods);
 
+export const encounterBillingStatuses = [
+  "NOT_STARTED",
+  "DRAFT",
+  "PAYMENT_DUE",
+  "PAID",
+  "VOIDED",
+] as const;
+
+export type EncounterBillingStatus = {
+  encounterId: string;
+  status: (typeof encounterBillingStatuses)[number];
+  chargeCount: number;
+};
+
 export const billingCopy = {
   createAction: "创建收费单",
   postAction: "过账收费单",
@@ -231,6 +245,49 @@ export const dailySummarySchema = z.object({
     }),
   ),
 });
+
+export function summarizeEncounterBilling(
+  encounterId: string,
+  charges: readonly BillingCharge[],
+): EncounterBillingStatus {
+  const encounterCharges = charges.filter(
+    (charge) =>
+      charge.origin === "VISIT_CHARGE" && charge.encounterId === encounterId,
+  );
+  if (encounterCharges.length === 0) {
+    return { encounterId, status: "NOT_STARTED", chargeCount: 0 };
+  }
+
+  const active = encounterCharges.filter(
+    (charge) => charge.status !== "VOIDED",
+  );
+  if (active.length === 0) {
+    return {
+      encounterId,
+      status: "VOIDED",
+      chargeCount: encounterCharges.length,
+    };
+  }
+  if (active.some((charge) => charge.status === "DRAFT")) {
+    return {
+      encounterId,
+      status: "DRAFT",
+      chargeCount: encounterCharges.length,
+    };
+  }
+  if (active.some((charge) => charge.outstandingMinor > 0)) {
+    return {
+      encounterId,
+      status: "PAYMENT_DUE",
+      chargeCount: encounterCharges.length,
+    };
+  }
+  return {
+    encounterId,
+    status: "PAID",
+    chargeCount: encounterCharges.length,
+  };
+}
 
 export const serviceItemSearchSchema = z.object({
   q: z.string().trim().min(1).max(100).optional(),

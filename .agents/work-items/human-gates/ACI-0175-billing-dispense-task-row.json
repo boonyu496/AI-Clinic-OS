@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0175-BILLING-DISPENSE-TASK-ROW",
+  "work_item_id": "ACI-0175",
+  "state": "GRANTED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_EXECUTION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct owner instruction in the current Codex conversation",
+  "owner_instruction_summary": "继续下一阶段，建议接线诊断确认或收费发药任务行",
+  "task_establishment_authorized": true,
+  "execution_authorized": true,
+  "required_evidence": [
+    "billing status is scoped to the active encounter and omits amounts and lines",
+    "new visit charge carries the active encounter id",
+    "dispense display comes from existing signed prescription, verification, and stock posting facts",
+    "unavailable states never imply completion",
+    "no automatic formal action and no encounter auto-close",
+    "independent exact-SHA review before acceptance"
+  ],
+  "note": "This gate selects billing and dispensing status wiring from the owner's suggested alternatives. It is not diagnosis confirmation, merge, push origin, deploy, or PRODUCTION-READY authorization.",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0175-owner-execution-authorization.json",
+    "integrity_sha256": "6674b8b26b41621db26c6805bcd3dc08efd3c320efd078da85ab164a26b15c73"
+  },
+  "integrity_sha256": "20fd23fd4095a099ab6aee49df9891aae59a25b4ca23165104eb7eea65830bd5"
+}

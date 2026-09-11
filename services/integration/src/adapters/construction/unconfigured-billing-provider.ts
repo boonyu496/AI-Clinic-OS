@@ -1,6 +1,7 @@
 import type {
   BillingCharge,
   DailySummary,
+  EncounterBillingStatus,
   BillableServiceItem,
 } from "../../domain/billing.js";
 import { AppError } from "../../errors.js";
@@ -27,6 +28,10 @@ export class UnconfiguredBillingProvider implements BillingProvider {
   }
 
   async getCharge(): Promise<BillingCharge | undefined> {
+    return unavailable();
+  }
+
+  async getEncounterStatus(): Promise<EncounterBillingStatus> {
     return unavailable();
   }
 
