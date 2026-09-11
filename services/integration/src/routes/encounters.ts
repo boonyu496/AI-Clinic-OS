@@ -218,6 +218,25 @@ export function registerEncounterRoutes(
       input.patientId,
       encounterIdempotencyKey,
     );
+    try {
+      await confirmationDependencies.patientConfirmationGate.attachBoundEncounter(
+        {
+          context: dependencies.context,
+          patientId: input.patientId,
+          actorId: principal.id,
+          confirmationId: input.confirmationId,
+          encounterId: encounter.id,
+        },
+      );
+    } catch {
+      request.log.warn(
+        {
+          correlationId: request.id,
+          errorCode: "PATIENT_CONFIRMATION_ENCOUNTER_ATTACH_FAILED",
+        },
+        "Patient confirmation encounter attach skipped after Encounter create",
+      );
+    }
     if (options.todayTaskProjectionRepository) {
       const projection = await tryProjectWaitingIntake({
         repository: options.todayTaskProjectionRepository,

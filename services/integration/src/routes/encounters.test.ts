@@ -78,6 +78,8 @@ function dependencies(overrides?: {
         expiresAt: "2026-09-04T00:05:00.000Z",
       }),
       bindToEncounter: vi.fn().mockResolvedValue(undefined),
+      attachBoundEncounter: vi.fn().mockResolvedValue(undefined),
+      findBoundEncounter: vi.fn().mockResolvedValue(false),
       ...overrides?.gate,
     } satisfies PatientConfirmationGate,
     patientConfirmationAuditRepository: {
@@ -160,6 +162,15 @@ describe("Encounter routes (Quick Visit & Encounter read)", () => {
         "patient-1",
         "encounter-request-quick-1",
       );
+      expect(
+        confirmationDependencies.patientConfirmationGate.attachBoundEncounter,
+      ).toHaveBeenCalledWith({
+        context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+        patientId: "patient-1",
+        actorId: "doctor-1",
+        confirmationId,
+        encounterId: "encounter-1",
+      });
     });
 
     it("projects WAITING_INTAKE after Encounter create without blocking care", async () => {
@@ -243,6 +254,38 @@ describe("Encounter routes (Quick Visit & Encounter read)", () => {
           ...headers,
           "idempotency-key": "encounter-request-board-fail-1",
           "x-correlation-id": "correlation-board-fail-1",
+        },
+        payload: { patientId: "patient-1", confirmationId },
+      });
+
+      expect(response.statusCode).toBe(200);
+      expect(clinicalGateway.startEncounter).toHaveBeenCalledOnce();
+      expect(response.json().data.encounter.id).toBe("encounter-1");
+    });
+
+    it("still creates the Encounter when confirmation encounter attach fails", async () => {
+      const clinicalGateway = gateway();
+      const confirmationDependencies = dependencies({
+        gate: {
+          attachBoundEncounter: vi
+            .fn()
+            .mockRejectedValue(new Error("attach unavailable")),
+        },
+      });
+      const app = buildApp({
+        clinicalGateway,
+        principalResolver,
+        ...confirmationDependencies,
+      });
+      apps.push(app);
+
+      const response = await app.inject({
+        method: "POST",
+        url: "/v1/encounters",
+        headers: {
+          ...headers,
+          "idempotency-key": "encounter-request-attach-fail-1",
+          "x-correlation-id": "correlation-attach-fail-1",
         },
         payload: { patientId: "patient-1", confirmationId },
       });

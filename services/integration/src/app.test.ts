@@ -440,6 +440,8 @@ describe("patient and direct encounter API", () => {
       patientConfirmationGate: {
         issue: vi.fn(),
         bindToEncounter: vi.fn().mockResolvedValue(undefined),
+        attachBoundEncounter: vi.fn().mockResolvedValue(undefined),
+        findBoundEncounter: vi.fn().mockResolvedValue(false),
       },
       patientConfirmationAuditRepository: {
         recordConfirmation: vi.fn(),

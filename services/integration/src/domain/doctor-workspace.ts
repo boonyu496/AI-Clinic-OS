@@ -2,6 +2,14 @@ import type { EncounterSummary } from "./patient.js";
 
 import type { ClinicRole } from "./authorization-actions.js";
 
+export const identityConfirmationStatuses = [
+  "not-recorded",
+  "recorded",
+] as const;
+
+export type IdentityConfirmationStatus =
+  (typeof identityConfirmationStatuses)[number];
+
 export interface PatientSafetyProfile {
   id: string;
   displayName: string;
@@ -9,7 +17,13 @@ export interface PatientSafetyProfile {
   birthDate?: string;
   ageYears?: number;
   patientNumber?: string;
-  identityConfirmation: "not-recorded";
+  identityConfirmation: IdentityConfirmationStatus;
+}
+
+export function overlayIdentityConfirmation(
+  bound: boolean,
+): IdentityConfirmationStatus {
+  return bound ? "recorded" : "not-recorded";
 }
 
 export interface EncounterHistoryItem {

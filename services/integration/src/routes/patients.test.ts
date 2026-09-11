@@ -58,6 +58,8 @@ function dependencies(overrides?: {
         expiresAt: "2026-09-04T00:05:00.000Z",
       }),
       bindToEncounter: vi.fn().mockResolvedValue(undefined),
+      attachBoundEncounter: vi.fn().mockResolvedValue(undefined),
+      findBoundEncounter: vi.fn().mockResolvedValue(false),
       ...overrides?.gate,
     } satisfies PatientConfirmationGate,
     patientConfirmationAuditRepository: {

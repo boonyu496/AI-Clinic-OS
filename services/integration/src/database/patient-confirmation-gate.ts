@@ -1,5 +1,7 @@
 import { createHash } from "node:crypto";
 import type {
+  PatientConfirmationBoundEncounterLookupInput,
+  PatientConfirmationEncounterAttachInput,
   PatientConfirmationEncounterBindingInput,
   PatientConfirmationIssueInput,
   PatientConfirmationReceipt,
@@ -17,6 +19,7 @@ interface ReceiptRow {
   actor_id: string;
   patient_id: string;
   encounter_idempotency_key_hash: string | null;
+  encounter_id: string | null;
   expires_at: Date | string;
 }
 
@@ -75,7 +78,7 @@ export class PostgresPatientConfirmationGate implements PatientConfirmationGate 
     return this.database.transaction(async (transaction) => {
       const existing = await transaction.query<ReceiptRow>(
         `SELECT id, tenant_id, clinic_id, actor_id, patient_id,
-                encounter_idempotency_key_hash, expires_at
+                encounter_idempotency_key_hash, encounter_id, expires_at
          FROM patient_confirmation_receipt
          WHERE tenant_id = $1 AND clinic_id = $2 AND issue_key_hash = $3
          FOR UPDATE`,
@@ -126,7 +129,7 @@ export class PostgresPatientConfirmationGate implements PatientConfirmationGate 
     await this.database.transaction(async (transaction) => {
       const found = await transaction.query<ReceiptRow>(
         `SELECT id, tenant_id, clinic_id, actor_id, patient_id,
-                encounter_idempotency_key_hash, expires_at
+                encounter_idempotency_key_hash, encounter_id, expires_at
          FROM patient_confirmation_receipt
          WHERE tenant_id = $1 AND clinic_id = $2 AND id = $3
          FOR UPDATE`,
@@ -181,5 +184,58 @@ export class PostgresPatientConfirmationGate implements PatientConfirmationGate 
         );
       }
     });
+  }
+
+  async attachBoundEncounter(
+    input: PatientConfirmationEncounterAttachInput,
+  ): Promise<void> {
+    const updated = await this.database.query<{ id: string }>(
+      `UPDATE patient_confirmation_receipt
+       SET encounter_id = $1
+       WHERE tenant_id = $2
+         AND clinic_id = $3
+         AND id = $4
+         AND actor_id = $5
+         AND patient_id = $6
+         AND encounter_idempotency_key_hash IS NOT NULL
+         AND (encounter_id IS NULL OR encounter_id = $1)
+       RETURNING id`,
+      [
+        input.encounterId,
+        input.context.tenantId,
+        input.context.clinicId,
+        input.confirmationId,
+        input.actorId,
+        input.patientId,
+      ],
+    );
+    if (updated.rows.length === 0) {
+      throw new AppError(
+        409,
+        "PATIENT_CONFIRMATION_REQUIRED",
+        "请先在当前患者候选上完成并保持有效的人工作确认。",
+        false,
+      );
+    }
+  }
+
+  async findBoundEncounter(
+    input: PatientConfirmationBoundEncounterLookupInput,
+  ): Promise<boolean> {
+    const found = await this.database.query<{ id: string }>(
+      `SELECT id
+       FROM patient_confirmation_receipt
+       WHERE tenant_id = $1
+         AND clinic_id = $2
+         AND patient_id = $3
+         AND encounter_id = $4`,
+      [
+        input.context.tenantId,
+        input.context.clinicId,
+        input.patientId,
+        input.encounterId,
+      ],
+    );
+    return found.rows.length > 0;
   }
 }

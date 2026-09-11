@@ -762,6 +762,9 @@ export function buildApp(options: BuildAppOptions = {}) {
             options.workspaceAccessAuditRepository,
         }
       : {}),
+    ...(options.patientConfirmationGate
+      ? { patientConfirmationGate: options.patientConfirmationGate }
+      : {}),
   });
   registerStaffIdentityRoutes(app, {
     ...(options.staffIdentityRepository

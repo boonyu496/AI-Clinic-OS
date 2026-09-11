@@ -23,6 +23,20 @@ export interface PatientConfirmationEncounterBindingInput {
   encounterIdempotencyKey: string;
 }
 
+export interface PatientConfirmationEncounterAttachInput {
+  context: RequestContext;
+  patientId: string;
+  actorId: string;
+  confirmationId: string;
+  encounterId: string;
+}
+
+export interface PatientConfirmationBoundEncounterLookupInput {
+  context: RequestContext;
+  patientId: string;
+  encounterId: string;
+}
+
 export interface PatientConfirmationAuditInput {
   context: RequestContext;
   patientId: string;

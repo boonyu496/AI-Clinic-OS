@@ -29,7 +29,7 @@ export interface PatientSafetyProfile {
   birthDate?: string;
   ageYears?: number;
   patientNumber?: string;
-  identityConfirmation: "not-recorded";
+  identityConfirmation: "not-recorded" | "recorded";
 }
 
 export interface WorkspaceHistoryItem {

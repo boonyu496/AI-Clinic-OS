@@ -171,6 +171,68 @@ describe("doctor workspace API", () => {
     );
   });
 
+  it("overlays recorded identity confirmation from a bound receipt without exposing the receipt id", async () => {
+    const patientConfirmationGate = {
+      issue: vi.fn(),
+      bindToEncounter: vi.fn(),
+      attachBoundEncounter: vi.fn(),
+      findBoundEncounter: vi.fn().mockResolvedValue(true),
+    };
+    const app = buildApp({
+      clinicalGateway: gateway(),
+      encounterNoteRepository: noteRepository(),
+      principalResolver: doctor,
+      workspaceAccessAuditRepository: auditRepository(),
+      patientConfirmationGate,
+    });
+    apps.push(app);
+
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-current/workspace",
+      headers,
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data.workspace.patient.identityConfirmation).toBe(
+      "recorded",
+    );
+    expect(patientConfirmationGate.findBoundEncounter).toHaveBeenCalledWith({
+      context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+      patientId: "patient-7",
+      encounterId: "encounter-current",
+    });
+    expect(JSON.stringify(response.json())).not.toContain("123e4567");
+  });
+
+  it("keeps not-recorded when confirmation lookup fails and still returns the workspace", async () => {
+    const app = buildApp({
+      clinicalGateway: gateway(),
+      encounterNoteRepository: noteRepository(),
+      principalResolver: doctor,
+      workspaceAccessAuditRepository: auditRepository(),
+      patientConfirmationGate: {
+        issue: vi.fn(),
+        bindToEncounter: vi.fn(),
+        attachBoundEncounter: vi.fn(),
+        findBoundEncounter: vi.fn().mockRejectedValue(new Error("lookup down")),
+      },
+    });
+    apps.push(app);
+
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-current/workspace",
+      headers,
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data.workspace.patient.identityConfirmation).toBe(
+      "not-recorded",
+    );
+    expect(response.json().data.workspace.patient.displayName).toBe("张三");
+  });
+
   it("fails closed when sensitive-history audit storage is absent", async () => {
     const app = buildApp({
       clinicalGateway: gateway(),

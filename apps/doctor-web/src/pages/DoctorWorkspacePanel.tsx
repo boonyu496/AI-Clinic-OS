@@ -19,6 +19,7 @@ import {
   type ClinicalHistoryView,
   type DoctorWorkspace,
   type EncounterSummary,
+  type PatientSafetyProfile,
 } from "../api/clinic-api";
 import {
   errorMessage,
@@ -537,6 +538,20 @@ function patientAge(birthDate: string | undefined): string {
   return `${age} 岁`;
 }
 
+function identityConfirmationLabel(
+  status: PatientSafetyProfile["identityConfirmation"],
+): string {
+  return status === "recorded" ? "已记录（本接诊）" : "未记录";
+}
+
+function identityConfirmationNotice(
+  status: PatientSafetyProfile["identityConfirmation"],
+): string {
+  return status === "recorded"
+    ? "当前数据来自受范围保护的临床来源；本接诊已通过服务端人工确认门禁。确认回执不是 Patient 临床事实。"
+    : "当前数据来自受范围保护的临床来源；身份人工确认目前没有可展示的持久化记录。";
+}
+
 function encounterStatusLabel(status: string): string {
   return (
     (
@@ -684,11 +699,19 @@ export function DoctorWorkspacePanel({
     };
   }, [encounter.id]);
 
+  const identityConfirmation =
+    workspace?.patient.identityConfirmation ?? "not-recorded";
   const taskRows = [
     {
       label: "患者身份确认",
-      detail: "未记录；请按接诊流程完成必要核验",
-      tone: "warning" as const,
+      detail:
+        identityConfirmation === "recorded"
+          ? "已记录（本接诊）；确认回执不是 Patient 临床事实"
+          : "未记录；请按接诊流程完成必要核验",
+      tone:
+        identityConfirmation === "recorded"
+          ? ("success" as const)
+          : ("warning" as const),
     },
     {
       label: "接诊已开始",
@@ -757,7 +780,15 @@ export function DoctorWorkspacePanel({
                   {workspace.patient.displayName}
                 </h2>
               </div>
-              <StatusBadge tone="warning">身份确认记录：未记录</StatusBadge>
+              <StatusBadge
+                tone={
+                  workspace.patient.identityConfirmation === "recorded"
+                    ? "success"
+                    : "warning"
+                }
+              >
+                {`身份确认记录：${identityConfirmationLabel(workspace.patient.identityConfirmation)}`}
+              </StatusBadge>
             </div>
             <dl className="patient-safety-header__details">
               <div>
@@ -785,7 +816,9 @@ export function DoctorWorkspacePanel({
               </div>
             </dl>
             <p className="patient-safety-header__notice">
-              当前数据来自受范围保护的临床来源；身份人工确认目前没有可展示的持久化记录。
+              {identityConfirmationNotice(
+                workspace.patient.identityConfirmation,
+              )}
             </p>
           </section>
 

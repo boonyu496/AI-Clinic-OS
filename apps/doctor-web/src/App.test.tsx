@@ -451,6 +451,55 @@ describe("Doctor Web patient slice", () => {
     ).toBeInTheDocument();
   });
 
+  it("shows recorded identity confirmation for this encounter without exposing a receipt id", async () => {
+    const fetchMock = workspaceAndNoteFetch({
+      patient: {
+        id: "patient-7",
+        displayName: "张三",
+        gender: "male",
+        birthDate: "1980-02-03",
+        patientNumber: "MRN-7",
+        identityConfirmation: "recorded",
+      },
+      currentEncounter: {
+        id: "encounter-current",
+        patientId: "patient-7",
+        status: "in-progress",
+        startedAt: "2026-08-19T01:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    });
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
+
+    render(
+      <DoctorWorkspacePanel
+        encounter={{
+          id: "encounter-current",
+          patientId: "patient-7",
+          status: "in-progress",
+          startedAt: "2026-08-19T01:00:00.000Z",
+        }}
+      />,
+    );
+
+    expect(
+      await screen.findByText("身份确认记录：已记录（本接诊）"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "当前数据来自受范围保护的临床来源；本接诊已通过服务端人工确认门禁。确认回执不是 Patient 临床事实。",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("已记录（本接诊）；确认回执不是 Patient 临床事实"),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("身份确认记录：未记录")).not.toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(
+      /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i,
+    );
+  });
+
   it("shows no-history and workspace error states without retaining patient details", async () => {
     const noHistoryFetch = workspaceAndNoteFetch({
       patient: {

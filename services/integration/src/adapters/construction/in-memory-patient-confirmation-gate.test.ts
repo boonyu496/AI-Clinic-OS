@@ -113,4 +113,38 @@ describe("InMemoryPatientConfirmationGate", () => {
       }),
     ).rejects.toMatchObject({ code: "PATIENT_CONFIRMATION_REQUIRED" });
   });
+
+  it("attaches an Encounter id so later workspace reads can show recorded confirmation", async () => {
+    const gate = new InMemoryPatientConfirmationGate();
+    const receipt = await gate.issue(issueInput());
+    await gate.bindToEncounter({
+      context,
+      patientId: "patient-1",
+      actorId: "doctor-1",
+      confirmationId: receipt.id,
+      encounterIdempotencyKey: "encounter-request-1",
+    });
+    await gate.attachBoundEncounter({
+      context,
+      patientId: "patient-1",
+      actorId: "doctor-1",
+      confirmationId: receipt.id,
+      encounterId: "encounter-1",
+    });
+
+    await expect(
+      gate.findBoundEncounter({
+        context,
+        patientId: "patient-1",
+        encounterId: "encounter-1",
+      }),
+    ).resolves.toBe(true);
+    await expect(
+      gate.findBoundEncounter({
+        context,
+        patientId: "patient-2",
+        encounterId: "encounter-1",
+      }),
+    ).resolves.toBe(false);
+  });
 });

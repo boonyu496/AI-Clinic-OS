@@ -5,6 +5,7 @@ import type {
   ResourceScope,
 } from "../domain/authorization.js";
 import type { DoctorWorkspaceView } from "../domain/doctor-workspace.js";
+import { overlayIdentityConfirmation } from "../domain/doctor-workspace.js";
 import { requestContextSchema } from "../domain/patient.js";
 import { AppError } from "../errors.js";
 import type { AuthorizationService } from "../ports/authorization-service.js";
@@ -12,6 +13,7 @@ import type { ClinicalGateway } from "../ports/clinical-gateway.js";
 import type { EncounterNoteRepository } from "../ports/encounter-note-repository.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
 import type { WorkspaceAccessAuditRepository } from "../ports/workspace-access-audit-repository.js";
+import type { PatientConfirmationGate } from "../ports/patient-confirmation-gate.js";
 
 export interface DoctorWorkspaceRouteOptions {
   clinicalGateway?: ClinicalGateway;
@@ -19,6 +21,7 @@ export interface DoctorWorkspaceRouteOptions {
   principalResolver?: PrincipalResolver;
   authorizationService?: AuthorizationService;
   workspaceAccessAuditRepository?: WorkspaceAccessAuditRepository;
+  patientConfirmationGate?: PatientConfirmationGate;
 }
 
 function firstHeader(value: string | string[] | undefined): string | undefined {
@@ -124,8 +127,33 @@ export function registerDoctorWorkspaceRoutes(
     const draftByEncounterId = new Map(
       summaries.map((summary) => [summary.encounterId, summary]),
     );
+    let identityConfirmation = overlayIdentityConfirmation(false);
+    if (options.patientConfirmationGate) {
+      try {
+        identityConfirmation = overlayIdentityConfirmation(
+          await options.patientConfirmationGate.findBoundEncounter({
+            context,
+            patientId: workspace.patient.id,
+            encounterId: currentEncounterId,
+          }),
+        );
+      } catch {
+        request.log.warn(
+          {
+            correlationId: request.id,
+            errorCode: "PATIENT_CONFIRMATION_WORKSPACE_LOOKUP_FAILED",
+          },
+          "Patient confirmation workspace lookup skipped",
+        );
+        identityConfirmation = overlayIdentityConfirmation(false);
+      }
+    }
     const view: DoctorWorkspaceView = {
       ...workspace,
+      patient: {
+        ...workspace.patient,
+        identityConfirmation,
+      },
       history: workspace.history.map((item) => ({
         ...item,
         draftStatus: draftByEncounterId.has(item.id)

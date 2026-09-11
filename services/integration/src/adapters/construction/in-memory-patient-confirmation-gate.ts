@@ -1,4 +1,6 @@
 import type {
+  PatientConfirmationBoundEncounterLookupInput,
+  PatientConfirmationEncounterAttachInput,
   PatientConfirmationEncounterBindingInput,
   PatientConfirmationIssueInput,
   PatientConfirmationReceipt,
@@ -17,6 +19,7 @@ interface StoredConfirmation {
   patientId: string;
   expiresAt: string;
   encounterIdempotencyKey?: string;
+  encounterId?: string;
 }
 
 function scopeOf(input: {
@@ -114,5 +117,58 @@ export class InMemoryPatientConfirmationGate implements PatientConfirmationGate 
     }
 
     record.encounterIdempotencyKey = input.encounterIdempotencyKey;
+  }
+
+  async attachBoundEncounter(
+    input: PatientConfirmationEncounterAttachInput,
+  ): Promise<void> {
+    const record = this.records.get(input.confirmationId);
+    if (!record || isExpired(record) || !record.encounterIdempotencyKey) {
+      throw new AppError(
+        409,
+        "PATIENT_CONFIRMATION_REQUIRED",
+        "请先在当前患者候选上完成并保持有效的人工作确认。",
+        false,
+      );
+    }
+
+    if (
+      record.scope !== scopeOf(input) ||
+      record.actorId !== input.actorId ||
+      record.patientId !== input.patientId
+    ) {
+      throw new AppError(
+        403,
+        "PATIENT_CONFIRMATION_FORBIDDEN",
+        "当前患者确认不属于此用户、诊所范围或患者。",
+        false,
+      );
+    }
+
+    if (record.encounterId && record.encounterId !== input.encounterId) {
+      throw new AppError(
+        409,
+        "PATIENT_CONFIRMATION_ALREADY_BOUND",
+        "该患者确认已绑定到另一项接诊请求。",
+        false,
+      );
+    }
+
+    record.encounterId = input.encounterId;
+  }
+
+  async findBoundEncounter(
+    input: PatientConfirmationBoundEncounterLookupInput,
+  ): Promise<boolean> {
+    for (const record of this.records.values()) {
+      if (
+        record.scope === scopeOf(input) &&
+        record.patientId === input.patientId &&
+        record.encounterId === input.encounterId
+      ) {
+        return true;
+      }
+    }
+    return false;
   }
 }
