@@ -61,6 +61,7 @@ contract validation (when applicable)
 - ACI-0123 处方草稿与显式签方：`PUT` 保存永不签方；护士可写草稿但签方 403；无医师资格/管理员 403；`BLOCKED` 不可覆盖；`ABSTAINED` 须 `SAFETY_INCOMPLETE_ACKNOWLEDGED`；审计失败 503 不返回签方结果；正式 MedicationRequest 同步未配置 503。不覆盖打印或发药。
 - ACI-0167 durable 临床写仓储组成：`DATABASE_URL` 齐全时装配 Postgres 病历草稿、处方草稿、本地药品目录与 Lite 库存状态；无数据库保持 unconfigured。不覆盖签方规则或云部署。
 - ACI-0168 durable 患者确认回执：`DATABASE_URL` 齐全时装配 Postgres 五分钟回执；跨范围/过期/已绑定失败关闭；幂等键只存哈希；健康检查 `patientConfirmation` 不把内存门算作生产路径。不覆盖签名 JWT 或云部署。
+- ACI-0172 工作台身份确认显示：Encounter 创建后尽最大努力写回 `encounter_id`；工作台按 Encounter 查找覆盖 `recorded`/`not-recorded`；查找失败保持 `not-recorded` 且不 503；Doctor Web 按字段展示，不硬编码未记录，不返回回执 UUID。历史 `encounter_id IS NULL` 保持未记录。不把确认写成 Patient 临床事实。
 - ACI-0124 正式打印与固定临床安全回归：未签署/AI 草稿/缺字段不得打印成正式处方；弃答横幅不得写成安全通过；护士可打印、管理员不可打印；打印审计失败 503 不返回 HTML；固定套件覆盖过敏/妊娠/儿童/老人/肝肾/相互作用/重复/剂量/禁忌/红旗/弃答。不覆盖发药、收费或专用打印设备。
 - ACI-0125 ERP 批次/FEFO/单位换算：两个合成 Item 分别使用不同的盒→片、板→片比例，固定证明比例按 Item 隔离且不做全局或链式推断；覆盖精确 Decimal、缺失/冲突/跨 Item/未生效或过期换算表、诊所本地日期、FEFO 稳定排序、过期/隔离/召回/零库存/单位不一致排除、库存不足、陈旧快照、跨 tenant 拒绝、Provider schema/scope 校验和错误脱敏。当前无真实 ERPNext transport，不属于 Integration-verified 或 E2E-verified。
 - ACI-0126 发药核验状态机：仅 SIGNED 可核验；DRAFT/AI/DECLINED 拒绝；医生二次核验 `SELF_DISPENSE_VERIFIED`；护士 `NURSE_DISPENSE_VERIFIED` 且签方仍 403；单独管理员/AI 403；过期/隔离/召回/不足阻断；审计失败 503 不返回成功；幂等重放同一结果；核验本身 `stockMutated: false`。

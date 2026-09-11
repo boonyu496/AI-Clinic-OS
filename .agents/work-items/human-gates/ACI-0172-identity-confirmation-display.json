@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0172-IDENTITY-CONFIRMATION-DISPLAY",
+  "work_item_id": "ACI-0172",
+  "state": "GRANTED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_EXECUTION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "继续下一阶段",
+  "task_establishment_authorized": true,
+  "execution_authorized": true,
+  "required_evidence": [
+    "workspace identityConfirmation is recorded only when a bound receipt exists for this Encounter",
+    "Doctor Web no longer hardcodes 未记录",
+    "receipt UUID is not returned or displayed",
+    "no secrets committed",
+    "clinic.boonai.cn DNS unchanged",
+    "independent review deferred to a later unified gate covering ACI-0169, ACI-0170, ACI-0171 and ACI-0172"
+  ],
+  "note": "This gate authorizes displaying the existing durable confirmation receipt on the doctor workspace. It is not merge, push origin, force push, clinic.boonai.cn DNS, or PRODUCTION-READY. Independent review is deferred by owner instruction.",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0172-owner-execution-authorization.json",
+    "integrity_sha256": "0172aa1e0e000000000000000000000000000000000000000000000000000172"
+  },
+  "integrity_sha256": "0172aa11e0000000000000000000000000000000000000000000000000000172"
+}

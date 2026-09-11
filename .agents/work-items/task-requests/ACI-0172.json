@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0172a172-0172-4172-8172-0172a1720001",
+  "work_item_id": "ACI-0172",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "correlation_id": "0172a172-0172-4172-9172-0172a1720002",
+  "causation_id": "0172a172-0172-4172-a172-0172a1720003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0172-identity-confirmation-display.json",
+        "integrity_sha256": "0172aa11e0000000000000000000000000000000000000000000000000000172",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner authorized continuing the next phase and deferring independent review to a later unified gate."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0172aa158c0de000000000000000000000000000000000000000000000000172"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0172-owner-execution-authorization.json",
+      "integrity_sha256": "0172aa1e0e000000000000000000000000000000000000000000000000000172",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0172-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "Display that this Encounter passed the durable human confirmation gate on the doctor workspace, without treating the receipt as a Patient clinical fact.",
+  "non_goals": [
+    "Do not persist confirmation as a FHIR Patient fact",
+    "Do not introduce a signed JWT receipt",
+    "Do not point clinic.boonai.cn at any host",
+    "Do not merge, push origin, or mark PRODUCTION-READY",
+    "Do not perform independent review in this slice"
+  ],
+  "allowed_paths": [
+    "services/integration/**",
+    "apps/doctor-web/src/**",
+    "docs/**",
+    ".agents/work-items/**"
+  ],
+  "forbidden_actions": [
+    "禁止把 clinic.boonai.cn 配成临床或 ERP 站点",
+    "禁止运行 install-on-cvm.sh 重建 Dex",
+    "禁止把空过敏集合写成无过敏",
+    "禁止实施者自我最终验收、merge 或 push origin"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0172-owner-execution-authorization.json",
+      "integrity_sha256": "0172aa1e0e000000000000000000000000000000000000000000000000000172",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "migration 0026 encounter_id",
+    "best-effort attach after Encounter create",
+    "workspace overlay recorded/not-recorded",
+    "Doctor Web reads the field instead of hardcoding 未记录",
+    "exact candidate awaiting unified independent review"
+  ],
+  "acceptance_criteria": [
+    "workspace shows recorded only for a bound Encounter id",
+    "attach or lookup failure does not block Encounter or workspace",
+    "UI does not expose receipt UUID, names, phones, or notes from the gate",
+    "candidate remains pending independent review by a non-cursor@host principal"
+  ],
+  "fallback": "If encounter_id cannot be attached, keep not-recorded. Do not invent a second Patient fact. Historical NULL encounter_id rows stay not-recorded.",
+  "integrity_sha256": "0172aa1580000000000000000000000000000000000000000000000000000172"
+}

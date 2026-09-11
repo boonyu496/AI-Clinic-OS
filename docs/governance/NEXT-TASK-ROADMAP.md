@@ -43,6 +43,7 @@
 31. `ACI-0169` 临床测试机运行时追平：候选 `AWAITING_VALIDATION`（HEAD `a7aef45`）。所有者改口继续下一阶段，独立复核延后到统一复核门。未授权 push origin。严禁把 `clinic.boonai.cn` 指向测试机。
 32. `ACI-0170` 装配 durable 今日任务板：所有者授权继续下一阶段。在 `DATABASE_URL` 存在时装配 Postgres 投影、读审计与 Encounter 后 `WAITING_INTAKE` 尽最大努力投影。独立复核与 ACI-0169 一并延后。未授权 push origin。
 33. `ACI-0171` 合成医生资格绑定 PractitionerRole：候选 `AWAITING_VALIDATION`（实施 `2b200d1`）。修复 ACI-0162 把 `practitioner_reference` 写成 `Practitioner/` 导致临床历史失败关闭。独立复核与 ACI-0169/0170 一并延后。未授权 push origin。
+34. `ACI-0172` 工作台展示本接诊已绑定的患者确认回执：候选 `AWAITING_VALIDATION`（实施 `1072a69`）。可选 `encounter_id` 只用于显示，仍不是 Patient 临床事实。独立复核与 ACI-0169/0170/0171 一并延后。未授权 push origin。
 
 ## 推荐顺序
 
@@ -75,9 +76,10 @@
 |   16 | `ACI-0169` 临床测试机运行时追平            | `AWAITING_VALIDATION`        | 候选 HEAD `a7aef45`。独立复核按所有者指令延后到统一复核门。未 push origin            |
 |   17 | `ACI-0170` 装配 durable 今日任务板         | `AWAITING_VALIDATION`        | 候选 `7c76f20`。独立复核按所有者指令与 ACI-0169 一并延后。未 push origin |
 |   18 | `ACI-0171` 合成医生 PractitionerRole 绑定  | `AWAITING_VALIDATION`        | 候选 `2b200d1`。独立复核与 ACI-0169/0170 一并延后。未 push origin |
-|   19 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
-|   20 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
-|   21 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |
+|   19 | `ACI-0172` 工作台身份确认显示             | `AWAITING_VALIDATION`        | 候选 `1072a69`。独立复核与 ACI-0169/0170/0171 一并延后。未 push origin |
+|   20 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
+|   21 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
+|   22 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |
 
 ## ACI-0158 执行边界
 
@@ -202,6 +204,15 @@
 - 骨架不得返回患者数据，不得成为第二临床/经营事实源。
 - 员工邀请枚举不得增加 `PLATFORM_ADMIN`。
 - 实施者 `cursor@host` 不得自我最终验收、merge、push origin 或 deploy。
+
+## ACI-0172 执行边界
+
+- 只把已绑定 Encounter 的确认回执状态展示到医生工作台；不把回执写成 Patient 临床事实，不引入签名 JWT。
+- 查找失败或门未配置时保持 `not-recorded`，不得 503 整个工作台；attach 失败不得阻断 Encounter。
+- 历史 `encounter_id IS NULL` 行保持未记录；浏览器核验必须走新 Quick Visit。
+- 必须重建并发布 Doctor Web 预览静态资源，否则界面仍硬编码「未记录」。
+- 实施者 `cursor@host` 不得自我最终验收、merge、push origin。
+- 独立复核主体为 `antigravity@host`，与 ACI-0169/0170/0171 一并延后到统一复核门。
 
 ## ACI-0171 执行边界
 

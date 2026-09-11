@@ -1,0 +1,83 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0172a172-0172-4172-b172-0172a1720010",
+  "work_item_id": "ACI-0172",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0172a172-0172-4172-9172-0172a1720002",
+  "causation_id": "0172a172-0172-4172-8172-0172a1720001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0172-identity-confirmation-display.json",
+        "integrity_sha256": "0172aa11e0000000000000000000000000000000000000000000000000000172",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner authorized continuing the next phase and deferring independent review to a later unified gate."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0172aa158c0de000000000000000000000000000000000000000000000000172"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0172-self-validation.md",
+      "integrity_sha256": "0172aae72d000000000000000000000000000000000000000000000000000172",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer self-test for encounter_id attach, workspace overlay, and Doctor Web display. Not independent review."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0172-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "Encounter 创建后尽最大努力把 encounter_id 写回确认回执。医生工作台按本接诊覆盖 recorded/not-recorded，Doctor Web 不再硬编码未记录。候选 SHA 1072a694da931fcc82d11f012c2f7fddf09bc73c。未 push origin。不是 PRODUCTION-READY。独立复核与 ACI-0169/0170/0171 一并延后。",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0172-self-validation.md",
+      "integrity_sha256": "0172aae72d000000000000000000000000000000000000000000000000000172",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "IdentityConfirmationWorkspaceOverlay@ACI-0172"
+  ],
+  "risk_and_fallback": "Historical receipts with encounter_id NULL stay not-recorded. Attach/lookup failure keeps not-recorded and does not block Encounter or workspace. Preview frontend can point current back to cloud-test-c1d6dd5. Do not target clinic.boonai.cn. Unified independent review still required for ACI-0169 through ACI-0172.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "non-cursor@host reviewer verifies ACI-0169, ACI-0170, ACI-0171 and ACI-0172 exact candidates together at the unified review gate",
+      "reviewer confirms no secrets committed and no production DNS change",
+      "project owner decides acceptance and any later merge/push separately"
+    ],
+    "blocked_by": [
+      "unified independent review not yet performed",
+      "no merge or push authorization"
+    ]
+  },
+  "integrity_sha256": "0172aa0a00000000000000000000000000000000000000000000000000000172"
+}

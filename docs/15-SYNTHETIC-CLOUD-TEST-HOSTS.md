@@ -75,7 +75,7 @@ ssh -i "C:\Users\陈雨\Downloads\os.pem" -p 22 -o IdentitiesOnly=yes root@154.8
 ## 临床机上已部署（ACI-0162，`TESTED`）
 
 源码树：`/opt/clinic-os`（compose：`infra/docker/compose.cloud-test.yml`）。
-前端：`/opt/clinic-preview/current` → `/opt/clinic-preview/releases/cloud-test-c1d6dd5`。
+前端：`/opt/clinic-preview/current` → `/opt/clinic-preview/releases/cloud-test-aci0172`（ACI-0172）。回滚可把 `current` 指回 `cloud-test-c1d6dd5`。
 Nginx：`/www/server/panel/vhost/nginx/clinic-preview.boonai.cn.conf`（`/api/`、`/dex/` 反代到回环）。
 
 未跟踪密钥（mode 600，可读不可打印到 git）：
@@ -168,6 +168,8 @@ INPUT：回环 ACCEPT `8104`/`3307`/`56380`，非回环 DROP 同端口。规则 
 **ACI-0170：** `DATABASE_URL` 齐全时装配 durable 今日任务板（投影表 0017 + 读审计迁移 0025）。`/health/ready` 的 `todayBoard` 为 `configured` 或 `unconfigured`。任务板仍是工作视图，不是病历或经营事实源。Quick Visit 创建 Encounter 后尽最大努力投影 `WAITING_INTAKE`，失败不阻断接诊。
 
 **ACI-0171：** 合成医生 `identity_qualification_projection.practitioner_reference` 必须是 `PractitionerRole/{id}`。ACI-0162 曾写入 `Practitioner/{practitionerId}`，临床历史/过敏/体征因此失败关闭。修复后不要把空集合解释为无过敏。既有主机用 `infra/docker/cloud-test/bind-practitioner-role-on-cvm.sh` UPDATE，禁止重跑 `install-on-cvm.sh`。
+
+**ACI-0172：** Encounter 创建后尽最大努力把 Encounter id 写回确认回执。医生工作台按本接诊查找后显示 `recorded` / `not-recorded`。查找失败保持未记录，不 503 工作台。确认回执不是 Patient 临床事实，工作台不得返回回执 UUID。历史 `encounter_id IS NULL` 保持未记录，须用新 Quick Visit 核验。合成机已应用迁移 0026，预览前端 `current` → `cloud-test-aci0172`。新 Quick Visit Encounter `411289ad-e9df-4476-82ee-d34b2df9de90` 显示「身份确认记录：已记录（本接诊）」。空过敏/病史仍是未建立已确认记录。保留 `cloud-test-c1d6dd5` 供回滚。未改 `clinic.boonai.cn`。
 
 回退（经营机，会停合成 ERP）：
 

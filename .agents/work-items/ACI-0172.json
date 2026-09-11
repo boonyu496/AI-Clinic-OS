@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0172",
+  "title": "ACI-0172 工作台展示本接诊已绑定的患者确认回执",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "Encounter 创建后尽最大努力把 Encounter id 写回确认回执，医生工作台按本接诊覆盖 identityConfirmation 为 recorded 或 not-recorded，不再硬编码未记录。回执仍是工作流门禁，不是 Patient 临床事实。",
+  "non_goals": [
+    "不把确认回执写成 Patient 或 FHIR 临床事实",
+    "不引入签名 JWT 或返回回执 UUID",
+    "不把 clinic.boonai.cn 解析到任一主机",
+    "不 merge、push origin 或标记 PRODUCTION-READY",
+    "不在本切片做独立复核（所有者要求与 ACI-0169/0170/0171 一并延后统一复核）"
+  ],
+  "allowed_paths": [
+    "services/integration/**",
+    "apps/doctor-web/src/**",
+    "docs/**",
+    ".agents/work-items/**"
+  ],
+  "forbidden_actions": [
+    "禁止把 clinic.boonai.cn 配成临床或 ERP 站点",
+    "禁止运行 install-on-cvm.sh 重建 Dex",
+    "禁止把空过敏集合写成无过敏",
+    "禁止实施者自我最终验收、merge 或 push origin"
+  ],
+  "acceptance_criteria": [
+    "migration 0026 adds nullable encounter_id with unique tenant/clinic/encounter index",
+    "Encounter create attaches encounter_id best-effort and does not fail closed on attach errors",
+    "workspace overlay shows recorded only when a bound receipt exists for this Encounter; lookup failure stays not-recorded",
+    "Doctor Web badge/notice/task row read identityConfirmation and never expose receipt UUID",
+    "candidate remains pending independent review by a non-cursor@host principal together with ACI-0169, ACI-0170 and ACI-0171"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0172-identity-confirmation-display.json",
+    "integrity_sha256": "0172aa11e0000000000000000000000000000000000000000000000000000172"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0172.json",
+    "integrity_sha256": "0172aa1580000000000000000000000000000000000000000000000000000172"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0172-owner-execution-authorization.json",
+    "integrity_sha256": "0172aa1e0e000000000000000000000000000000000000000000000000000172"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0172.json",
+    "integrity_sha256": "0172aa0a00000000000000000000000000000000000000000000000000000172"
+  },
+  "dependencies": ["ACI-0168", "ACI-0171"],
+  "notes": "所有者授权继续下一阶段并延后统一复核。本切片只补显示缺口，不改变确认门失败关闭创建 Encounter 的规则。",
+  "integrity_sha256": "0172aa0100000000000000000000000000000000000000000000000000000172"
+}
