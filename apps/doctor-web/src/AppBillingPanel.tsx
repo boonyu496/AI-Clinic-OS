@@ -5,6 +5,7 @@ import {
   createBillingCharge,
   getBillableServiceItems,
   getBillingDailySummary,
+  getEncounterBillingStatus,
   postBillingCharge,
   recordBillingPayment,
   recordBillingRefund,
@@ -14,6 +15,10 @@ import {
   type BillingCharge,
   type BillingDailySummary,
 } from "./api/clinic-api";
+import {
+  billingDisplayState,
+  type BillingWorkflowDisplayState,
+} from "./workspace/ui-helpers";
 
 function errorMessage(error: unknown): string {
   if (error instanceof ClinicApiError) return error.message;
@@ -36,8 +41,11 @@ function todayDate(): string {
 
 export function BillingPanel({
   encounterId,
+  onBillingStateChange,
 }: {
   encounterId?: string | undefined;
+  onBillingStateChange?:
+    ((state: BillingWorkflowDisplayState) => void) | undefined;
 }) {
   const [state, setState] = useState<
     "loading" | "unconfigured" | "configured" | "error"
@@ -55,6 +63,16 @@ export function BillingPanel({
   const [openingSourceId, setOpeningSourceId] = useState("");
   const [openingAmountMinor, setOpeningAmountMinor] = useState("");
   const [busy, setBusy] = useState(false);
+
+  async function refreshBillingStatus() {
+    if (!encounterId) return;
+    try {
+      const res = await getEncounterBillingStatus(encounterId);
+      onBillingStateChange?.(billingDisplayState(res.status));
+    } catch {
+      // 外部收费接口异常时不阻断UI
+    }
+  }
 
   useEffect(() => {
     let active = true;
@@ -75,10 +93,22 @@ export function BillingPanel({
             : "error",
         );
       });
+
+    if (encounterId) {
+      void getEncounterBillingStatus(encounterId)
+        .then((res) => {
+          if (!active) return;
+          onBillingStateChange?.(billingDisplayState(res.status));
+        })
+        .catch(() => {
+          // ignore
+        });
+    }
+
     return () => {
       active = false;
     };
-  }, []);
+  }, [encounterId, onBillingStateChange]);
 
   async function run(work: () => Promise<void>): Promise<void> {
     setBusy(true);
@@ -192,6 +222,7 @@ export function BillingPanel({
                     newKey(),
                   );
                   setCharge(created);
+                  await refreshBillingStatus();
                 })
               }
             >
@@ -216,7 +247,15 @@ export function BillingPanel({
                   disabled={busy}
                   onClick={() =>
                     run(async () => {
-                      setCharge(await postBillingCharge(charge.id, newKey()));
+                      const posted = await postBillingCharge(
+                        charge.id,
+                        newKey(),
+                      );
+                      setCharge(posted);
+                      if (posted.outstandingMinor > 0) {
+                        setPaymentMinor(String(posted.outstandingMinor));
+                      }
+                      await refreshBillingStatus();
                     })
                   }
                 >
@@ -224,9 +263,36 @@ export function BillingPanel({
                 </Button>
               )}
               {charge.status === "POSTED" && charge.outstandingMinor > 0 && (
-                <>
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "0.5rem",
+                  }}
+                >
+                  <Button
+                    disabled={busy}
+                    onClick={() =>
+                      run(async () => {
+                        const paid = await recordBillingPayment(
+                          charge.id,
+                          {
+                            method: "CASH",
+                            amountMinor: charge.outstandingMinor,
+                          },
+                          newKey(),
+                        );
+                        setCharge(paid);
+                        setPaymentMinor("");
+                        await refreshBillingStatus();
+                      })
+                    }
+                  >
+                    全额现金结清（
+                    {formatMinor(charge.outstandingMinor, charge.currency)}）
+                  </Button>
                   <label>
-                    付款金额（分）
+                    自定义付款金额（分）
                     <input
                       aria-label="付款金额"
                       inputMode="numeric"
@@ -238,23 +304,27 @@ export function BillingPanel({
                     disabled={busy || !paymentMinor}
                     onClick={() =>
                       run(async () => {
-                        setCharge(
-                          await recordBillingPayment(
-                            charge.id,
-                            {
-                              method: "CASH",
-                              amountMinor: Number(paymentMinor),
-                            },
-                            newKey(),
-                          ),
+                        const paid = await recordBillingPayment(
+                          charge.id,
+                          {
+                            method: "CASH",
+                            amountMinor: Number(paymentMinor),
+                          },
+                          newKey(),
                         );
-                        setPaymentMinor("");
+                        setCharge(paid);
+                        setPaymentMinor(
+                          paid.outstandingMinor > 0
+                            ? String(paid.outstandingMinor)
+                            : "",
+                        );
+                        await refreshBillingStatus();
                       })
                     }
                   >
                     登记付款
                   </Button>
-                </>
+                </div>
               )}
               {canRefund && (
                 <>
@@ -271,18 +341,18 @@ export function BillingPanel({
                     disabled={busy || !refundMinor}
                     onClick={() =>
                       run(async () => {
-                        setCharge(
-                          await recordBillingRefund(
-                            charge.id,
-                            {
-                              method: "CASH",
-                              amountMinor: Number(refundMinor),
-                              reason: "页面登记退款",
-                            },
-                            newKey(),
-                          ),
+                        const refunded = await recordBillingRefund(
+                          charge.id,
+                          {
+                            method: "CASH",
+                            amountMinor: Number(refundMinor),
+                            reason: "页面登记退款",
+                          },
+                          newKey(),
                         );
+                        setCharge(refunded);
                         setRefundMinor("");
+                        await refreshBillingStatus();
                       })
                     }
                   >
@@ -304,14 +374,14 @@ export function BillingPanel({
                     disabled={busy || !voidReason}
                     onClick={() =>
                       run(async () => {
-                        setCharge(
-                          await voidBillingCharge(
-                            charge.id,
-                            { reason: voidReason },
-                            newKey(),
-                          ),
+                        const voided = await voidBillingCharge(
+                          charge.id,
+                          { reason: voidReason },
+                          newKey(),
                         );
+                        setCharge(voided);
                         setVoidReason("");
+                        await refreshBillingStatus();
                       })
                     }
                   >
@@ -322,103 +392,113 @@ export function BillingPanel({
             </Card>
           )}
 
-          <Card title="期初应收导入">
-            <p>
-              导入历史欠款，保留来源系统与来源标识。这不是普通就诊收费，不能手填单价绕过
-              Item Price。
-            </p>
-            <label>
-              来源系统
-              <input
-                aria-label="期初来源系统"
-                value={openingSourceSystem}
-                onChange={(event) => setOpeningSourceSystem(event.target.value)}
-              />
-            </label>
-            <label>
-              来源标识
-              <input
-                aria-label="期初来源标识"
-                value={openingSourceId}
-                onChange={(event) => setOpeningSourceId(event.target.value)}
-              />
-            </label>
-            <label>
-              金额（分）
-              <input
-                aria-label="期初应收金额"
-                inputMode="numeric"
-                value={openingAmountMinor}
-                onChange={(event) => setOpeningAmountMinor(event.target.value)}
-              />
-            </label>
-            <Button
-              disabled={busy || !openingSourceId || !openingAmountMinor}
-              onClick={() =>
-                run(async () => {
-                  setCharge(
-                    await importOpeningReceivable(
-                      {
-                        sourceSystem: openingSourceSystem,
-                        sourceId: openingSourceId,
-                        amountMinor: Number(openingAmountMinor),
-                        currency: "CNY",
-                        businessDate: todayDate(),
-                      },
-                      newKey(),
-                    ),
-                  );
-                  setOpeningSourceId("");
-                  setOpeningAmountMinor("");
-                })
-              }
-            >
-              导入期初应收
-            </Button>
-          </Card>
+          {!encounterId && (
+            <>
+              <Card title="期初应收导入">
+                <p>
+                  导入历史欠款，保留来源系统与来源标识。这不是普通就诊收费，不能手填单价绕过
+                  Item Price。
+                </p>
+                <label>
+                  来源系统
+                  <input
+                    aria-label="期初来源系统"
+                    value={openingSourceSystem}
+                    onChange={(event) =>
+                      setOpeningSourceSystem(event.target.value)
+                    }
+                  />
+                </label>
+                <label>
+                  来源标识
+                  <input
+                    aria-label="期初来源标识"
+                    value={openingSourceId}
+                    onChange={(event) => setOpeningSourceId(event.target.value)}
+                  />
+                </label>
+                <label>
+                  金额（分）
+                  <input
+                    aria-label="期初应收金额"
+                    inputMode="numeric"
+                    value={openingAmountMinor}
+                    onChange={(event) =>
+                      setOpeningAmountMinor(event.target.value)
+                    }
+                  />
+                </label>
+                <Button
+                  disabled={busy || !openingSourceId || !openingAmountMinor}
+                  onClick={() =>
+                    run(async () => {
+                      setCharge(
+                        await importOpeningReceivable(
+                          {
+                            sourceSystem: openingSourceSystem,
+                            sourceId: openingSourceId,
+                            amountMinor: Number(openingAmountMinor),
+                            currency: "CNY",
+                            businessDate: todayDate(),
+                          },
+                          newKey(),
+                        ),
+                      );
+                      setOpeningSourceId("");
+                      setOpeningAmountMinor("");
+                    })
+                  }
+                >
+                  导入期初应收
+                </Button>
+              </Card>
 
-          <Card title="日结汇总">
-            <Button
-              disabled={busy}
-              onClick={() =>
-                run(async () => {
-                  setDailySummary(await getBillingDailySummary(todayDate()));
-                })
-              }
-            >
-              查看今日日结
-            </Button>
-            {dailySummary && (
-              <>
-                <p>
-                  已过账 {dailySummary.postedChargeCount} 笔 · 实收{" "}
-                  {formatMinor(
-                    dailySummary.receivedTotalMinor,
-                    dailySummary.currency,
-                  )}{" "}
-                  · 欠款{" "}
-                  {formatMinor(
-                    dailySummary.outstandingTotalMinor,
-                    dailySummary.currency,
-                  )}{" "}
-                  · 退款{" "}
-                  {formatMinor(
-                    dailySummary.refundTotalMinor,
-                    dailySummary.currency,
-                  )}
-                </p>
-                <p>
-                  差异{" "}
-                  {formatMinor(
-                    Math.abs(dailySummary.varianceMinor),
-                    dailySummary.currency,
-                  )}
-                  {dailySummary.varianceMinor < 0 ? "（少）" : ""} ·
-                  系统不会自动改账
-                </p>
-              </>
-            )}
-          </Card>
+              <Card title="日结汇总">
+                <Button
+                  disabled={busy}
+                  onClick={() =>
+                    run(async () => {
+                      setDailySummary(
+                        await getBillingDailySummary(todayDate()),
+                      );
+                    })
+                  }
+                >
+                  查看今日日结
+                </Button>
+                {dailySummary && (
+                  <>
+                    <p>
+                      已过账 {dailySummary.postedChargeCount} 笔 · 实收{" "}
+                      {formatMinor(
+                        dailySummary.receivedTotalMinor,
+                        dailySummary.currency,
+                      )}{" "}
+                      · 欠款{" "}
+                      {formatMinor(
+                        dailySummary.outstandingTotalMinor,
+                        dailySummary.currency,
+                      )}{" "}
+                      · 退款{" "}
+                      {formatMinor(
+                        dailySummary.refundTotalMinor,
+                        dailySummary.currency,
+                      )}
+                    </p>
+                    <p>
+                      差异{" "}
+                      {formatMinor(
+                        Math.abs(dailySummary.varianceMinor),
+                        dailySummary.currency,
+                      )}
+                      {dailySummary.varianceMinor < 0 ? "（少）" : ""} ·
+                      系统不会自动改账
+                    </p>
+                  </>
+                )}
+              </Card>
+            </>
+          )}
         </>
       )}
 

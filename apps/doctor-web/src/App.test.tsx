@@ -1438,6 +1438,268 @@ describe("Doctor Web patient slice", () => {
     ).toMatch(/^encounter-complete-/);
   });
 
+  it("allows a doctor to expand the billing panel, create a charge, post and record full cash payment, and complete the encounter", async () => {
+    let billingStatusState = "NOT_STARTED";
+    interface TestCharge {
+      id: string;
+      encounterId: string;
+      businessDate: string;
+      currency: string;
+      status: string;
+      settlementStatus: string;
+      chargeTotalMinor: number;
+      paidTotalMinor: number;
+      refundedTotalMinor: number;
+      outstandingMinor: number;
+      lines: Array<{
+        serviceItemId: string;
+        quantityDecimal: string;
+        unitAmountMinor: number;
+        totalAmountMinor: number;
+      }>;
+    }
+    let currentCharge: TestCharge | null = null;
+
+    const workspace = {
+      patient: {
+        id: "patient-7",
+        displayName: "张三",
+        gender: "male",
+        birthDate: "1980-02-03",
+        patientNumber: "MRN-7",
+        identityConfirmation: "recorded",
+      },
+      currentEncounter: {
+        id: "encounter-current",
+        patientId: "patient-7",
+        status: "in-progress" as const,
+        startedAt: "2026-08-19T01:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    };
+
+    const fetchMock = vi.fn((url: string, init?: RequestInit) => {
+      if (url.includes("/workspace")) {
+        return Promise.resolve(jsonResponse({ data: { workspace } }));
+      }
+      if (url.includes("/clinical-history")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              history: {
+                encounterId: "encounter-current",
+                patientId: "patient-7",
+                overallAvailability: "CONFIRMED_FACT",
+                allergies: { availability: "NO_CONFIRMED_RECORD", items: [] },
+                conditions: {
+                  availability: "CONFIRMED_FACT",
+                  items: [
+                    {
+                      id: "cond-1",
+                      encounterId: "encounter-current",
+                      statusLabel: "已确认",
+                      summary: "J06.9 急性上呼吸道感染",
+                    },
+                  ],
+                },
+                vitalSigns: { availability: "NO_CONFIRMED_RECORD", items: [] },
+              },
+            },
+          }),
+        );
+      }
+      if (url.endsWith("/billing-status")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              status: {
+                encounterId: "encounter-current",
+                status: billingStatusState,
+                chargeCount: currentCharge ? 1 : 0,
+              },
+            },
+          }),
+        );
+      }
+      if (url.includes("/v1/billing/service-items")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              serviceItems: [
+                {
+                  id: "item-consultation",
+                  code: "CONSULT-01",
+                  displayName: "普通门诊诊查费",
+                  defaultUnitAmountMinor: 3000,
+                  currency: "CNY",
+                },
+              ],
+            },
+          }),
+        );
+      }
+      if (url.endsWith("/billing/charges") && init?.method === "POST") {
+        currentCharge = {
+          id: "charge-1",
+          encounterId: "encounter-current",
+          businessDate: "2026-08-22",
+          currency: "CNY",
+          status: "DRAFT",
+          settlementStatus: "UNPAID",
+          chargeTotalMinor: 3000,
+          paidTotalMinor: 0,
+          refundedTotalMinor: 0,
+          outstandingMinor: 3000,
+          lines: [
+            {
+              serviceItemId: "item-consultation",
+              quantityDecimal: "1",
+              unitAmountMinor: 3000,
+              totalAmountMinor: 3000,
+            },
+          ],
+        };
+        billingStatusState = "DRAFT";
+        return Promise.resolve(
+          jsonResponse({ data: { charge: currentCharge } }),
+        );
+      }
+      if (url.includes("/post") && init?.method === "POST") {
+        currentCharge = {
+          ...currentCharge!,
+          status: "POSTED",
+          settlementStatus: "UNPAID",
+        };
+        billingStatusState = "PAYMENT_DUE";
+        return Promise.resolve(
+          jsonResponse({ data: { charge: currentCharge } }),
+        );
+      }
+      if (url.includes("/payments") && init?.method === "POST") {
+        currentCharge = {
+          ...currentCharge!,
+          status: "POSTED",
+          settlementStatus: "SETTLED",
+          paidTotalMinor: 3000,
+          outstandingMinor: 0,
+        };
+        billingStatusState = "PAID";
+        return Promise.resolve(
+          jsonResponse({ data: { charge: currentCharge } }),
+        );
+      }
+      if (url.endsWith("/note-draft")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              note: {
+                id: "note-1",
+                encounterId: "encounter-current",
+                formalState: "CLINICIAN_CONFIRMED",
+                version: 1,
+              },
+            },
+          }),
+        );
+      }
+      if (url.endsWith("/prescription-draft")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              prescription: {
+                id: "rx-signed",
+                encounterId: "encounter-current",
+                patientId: "patient-7",
+                status: "SIGNED",
+                version: 2,
+                lines: [],
+              },
+            },
+          }),
+        );
+      }
+      if (url.endsWith("/dispense-verification")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              verification: {
+                id: "dispense-1",
+                encounterId: "encounter-current",
+                patientId: "patient-7",
+                verificationKind: "SELF_DISPENSE_VERIFIED",
+                actorRole: "DOCTOR",
+                stockPostingStatus: "POSTED",
+                stockMutated: true,
+              },
+            },
+          }),
+        );
+      }
+      if (url.endsWith("/stock-postings")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              postings: [],
+              stockPostingStatus: "POSTED",
+              stockMutated: true,
+            },
+          }),
+        );
+      }
+      if (url.endsWith("/complete") && init?.method === "POST") {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              encounter: {
+                ...workspace.currentEncounter,
+                status: "finished",
+                endedAt: "2026-08-22T01:00:00.000Z",
+                version: "9",
+              },
+            },
+          }),
+        );
+      }
+      return Promise.resolve(jsonResponse({ data: { draft: null } }));
+    });
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
+
+    render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
+
+    expect(await screen.findByText("尚未建立本接诊收费单")).toBeInTheDocument();
+
+    // 展开收费面板
+    fireEvent.click(
+      screen.getByRole("button", { name: "办理接诊收费 / 查看单据" }),
+    );
+    expect(await screen.findByText("经营收费来源已就绪")).toBeInTheDocument();
+
+    // 创建收费单
+    fireEvent.click(screen.getByRole("button", { name: "创建收费单" }));
+    expect(await screen.findByText(/状态 DRAFT/)).toBeInTheDocument();
+
+    // 过账收费单
+    fireEvent.click(screen.getByRole("button", { name: "过账收费单" }));
+    expect(
+      await screen.findByRole("button", { name: /全额现金结清（¥30.00）/ }),
+    ).toBeInTheDocument();
+
+    // 全额现金收款结清
+    fireEvent.click(
+      screen.getByRole("button", { name: /全额现金结清（¥30.00）/ }),
+    );
+
+    // 任务状态自动变绿为已结清
+    expect(await screen.findByText("本接诊收费已结清")).toBeInTheDocument();
+
+    // 满足全部前置条件后完成接诊
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    fireEvent.click(screen.getByRole("button", { name: "完成接诊" }));
+
+    expect(await screen.findByText(/已由医生显式完成/)).toBeInTheDocument();
+  });
+
   it("keeps the AI candidate separate until a doctor reviews and explicitly applies it", async () => {
     const aiDraft = {
       id: "draft-synthetic",

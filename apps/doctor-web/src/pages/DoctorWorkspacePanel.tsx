@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button, Card, StatusBadge } from "@ai-clinic/ui";
+import { BillingPanel } from "../AppBillingPanel";
 import { ClinicalScribePanel } from "../AppClinicalScribePanel";
 import { PrescriptionPanel } from "../AppPrescriptionPanel";
 import {
@@ -24,11 +25,11 @@ import {
   type CompletedEncounter,
   type DoctorWorkspace,
   type EncounterNoteFormalState,
-  type EncounterBillingStatus,
   type EncounterSummary,
   type PatientSafetyProfile,
 } from "../api/clinic-api";
 import {
+  billingDisplayState,
   billingWorkflowLabel,
   diagnosisWorkflowDisplayState,
   diagnosisWorkflowLabel,
@@ -747,20 +748,6 @@ function draftWorkflowLabel(state: DraftWorkflowState): string {
   )[state];
 }
 
-function billingDisplayState(
-  status: EncounterBillingStatus["status"],
-): BillingWorkflowDisplayState {
-  return (
-    {
-      NOT_STARTED: "not-started",
-      DRAFT: "draft",
-      PAYMENT_DUE: "payment-due",
-      PAID: "paid",
-      VOIDED: "voided",
-    } as const
-  )[status];
-}
-
 function clinicalHistoryAvailabilityLabel(
   availability: ClinicalHistoryAvailability,
 ): string {
@@ -1136,6 +1123,7 @@ export function DoctorWorkspacePanel({
     "idle" | "working" | "completed" | "error"
   >("idle");
   const [completionError, setCompletionError] = useState<string>();
+  const [showBillingPanel, setShowBillingPanel] = useState(false);
   const completionKeys = useRef(new Map<string, string>());
 
   useEffect(() => {
@@ -1567,6 +1555,29 @@ export function DoctorWorkspacePanel({
           onDispenseState={setDispenseWorkflowState}
           onWorkflowState={setPrescriptionWorkflowState}
         />
+      </Card>
+      <Card className="encounter-billing-card" title="当前接诊收费">
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "0.75rem",
+          }}
+        >
+          <p style={{ margin: 0, color: "var(--color-text-muted, #666)" }}>
+            门诊服务项目与就诊结算。可录入服务项目、过账收费单并记录现金/外部支付结果。
+          </p>
+          <Button onClick={() => setShowBillingPanel((prev) => !prev)}>
+            {showBillingPanel ? "收起收费面板" : "办理接诊收费 / 查看单据"}
+          </Button>
+        </div>
+        {showBillingPanel && (
+          <BillingPanel
+            encounterId={encounter.id}
+            onBillingStateChange={setBillingWorkflowState}
+          />
+        )}
       </Card>
     </section>
   );

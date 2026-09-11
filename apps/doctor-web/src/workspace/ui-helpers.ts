@@ -1,6 +1,7 @@
 import {
   ClinicApiError,
   type ClinicalHistoryView,
+  type EncounterBillingStatus,
   type PatientCandidate,
 } from "../api/clinic-api";
 
@@ -133,6 +134,20 @@ export function billingWorkflowLabel(
       unavailable: "收费状态暂不可用；未视为已收费",
     } as const
   )[state];
+}
+
+export function billingDisplayState(
+  status: EncounterBillingStatus["status"],
+): BillingWorkflowDisplayState {
+  return (
+    {
+      NOT_STARTED: "not-started",
+      DRAFT: "draft",
+      PAYMENT_DUE: "payment-due",
+      PAID: "paid",
+      VOIDED: "voided",
+    } as const
+  )[status];
 }
 
 export type DispenseWorkflowDisplayState =
