@@ -1,0 +1,20 @@
+# Synthetic-only Dex for the public test hostname.
+# Filled on the server. Do not reuse as a production IdP.
+issuer: https://clinic-preview.boonai.cn/dex
+storage:
+  type: memory
+web:
+  http: 0.0.0.0:5556
+oauth2:
+  skipApprovalScreen: true
+  passwordConnector: local
+enablePasswordDB: true
+staticPasswords: []
+staticClients:
+  - id: ai-clinic-integration
+    name: AI Clinic Cloud Test
+    public: true
+    redirectURIs:
+      - https://clinic-preview.boonai.cn/auth/callback
+logger:
+  level: info

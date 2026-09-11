@@ -155,13 +155,15 @@ INPUT：回环 ACCEPT `8104`/`3307`/`56380`，非回环 DROP 同端口。规则 
 
 **ACI-0164：** Integration 组成在八个 `ERPNEXT_*` 同时配置时装配 REST writer。容器内 `ERPNEXT_BASE_URL=http://host.docker.internal:8104`，`ERPNEXT_SITE_HOST=lab.localhost`，并加 `extra_hosts: host.docker.internal:host-gateway`。凭据只写未跟踪 `/opt/clinic-os/.env.cloud-test`。`/health/ready` 的 `erpPlatform` 为 `configured` 或 `unconfigured`；未配置不阻断临床就绪。
 
-**ACI-0165：** 另需 `DATABASE_URL` 与诊所映射 `CLINIC_ERP_TENANT_ID` / `CLINIC_ERP_CLINIC_ID` / `ERPNEXT_WAREHOUSE` / `ERPNEXT_CUSTOMER` / `CLINIC_TIMEZONE`（须与合成医生 tenant/clinic 一致，实验室默认 `tenant-lab` / `clinic-lab`，客户 `ACI0147-SYNTH-CUSTOMER`，库位 `Stores - ACS`，时区 `Asia/Shanghai`）。齐全时装配 HTTP BillingProvider、durable 过账仓储与收费审计。`clinicErpHttp=configured`。范围不一致失败关闭。未重建容器前预览站仍可能是旧镜像。
+**ACI-0165：** 另需 `DATABASE_URL` 与诊所映射 `CLINIC_ERP_TENANT_ID` / `CLINIC_ERP_CLINIC_ID` / `ERPNEXT_WAREHOUSE` / `ERPNEXT_CUSTOMER` / `CLINIC_TIMEZONE`。云上合成医生身份行是 `tenant-local` / `clinic-local`（不是 `tenant-lab`）。客户 `ACI0147-SYNTH-CUSTOMER`，库位 `Stores - ACS`，时区 `Asia/Shanghai`。齐全时装配 HTTP BillingProvider、durable 过账仓储与收费审计。`clinicErpHttp=configured`。范围不一致失败关闭。
 
-**ACI-0166：** 同一组成门禁再装配 ERP 批次 Reader 与 durable 发药核验仓储，并执行迁移 0023。未重建容器前发药 HTTP 仍可能是旧镜像。
+**ACI-0166：** 同一组成门禁再装配 ERP 批次 Reader 与 durable 发药核验仓储，并执行迁移 0023。
 
-**ACI-0167：** `DATABASE_URL` 齐全时装配 durable 病历草稿与处方草稿仓储、本地药品目录与 Lite 库存状态，不再要求 `DEVELOPMENT_CLINICAL_WRITES`。`/health/ready` 的 `clinicalWriteStores` 为 `configured` 或 `unconfigured`。未重建容器前预览站仍可能是旧镜像。
+**ACI-0167：** `DATABASE_URL` 齐全时装配 durable 病历草稿与处方草稿仓储、本地药品目录与 Lite 库存状态，不再要求 `DEVELOPMENT_CLINICAL_WRITES`。`/health/ready` 的 `clinicalWriteStores` 为 `configured` 或 `unconfigured`。
 
-**ACI-0168：** 同一 `DATABASE_URL` 再装配 durable 患者确认回执（迁移 0024）。`/health/ready` 的 `patientConfirmation` 为 `configured` 或 `unconfigured`。内存确认门不得进入生产 HTTP。未重建容器并执行 0024 前，新建 Encounter 仍可能失败关闭。
+**ACI-0168：** 同一 `DATABASE_URL` 再装配 durable 患者确认回执（迁移 0024）。`/health/ready` 的 `patientConfirmation` 为 `configured` 或 `unconfigured`。内存确认门不得进入生产 HTTP。
+
+**ACI-0169：** 临床测试机已按 `delivery/dlv00-clean-baseline@78257c3` 重建 Integration，迁移 0022–0024 已应用。公网 `/api/health/ready` 现为 `clinicalPlatform=ok`、`identityRuntime=production_verified`、`erpPlatform=configured`、`clinicErpHttp=configured`、`clinicalWriteStores=configured`、`patientConfirmation=configured`。Dex/Medplum/身份行未重建。合成 Quick Visit 已创建 Encounter。前端静态资源哈希与 `cloud-test-c1d6dd5` 相同，未改 `clinic.boonai.cn`。今日任务板仍 `unconfigured`。
 
 回退（经营机，会停合成 ERP）：
 
@@ -188,4 +190,4 @@ docker-compose --env-file /opt/clinic-erp/.env.erpnext-lab \
 - 经营机合成 ERP 证据：`.agents/work-items/evidence/ACI-0163-erp-cloud-test-deploy.md`
 - 本文件只登记主机与操作入口，不提升完成等级。
 - 证据上限：实验室 `TESTED` / 合成。**不是** `E2E-VERIFIED`、**不是** `CONTROLLED_PILOT_READY`、**不是** `PRODUCTION-READY`。
-- 预览站收费/发药 HTTP 在 ACI-0165/0166 映射、数据库、迁移 0022/0023 与容器重建完成前仍可能显示不可用。
+- 预览站收费/发药 HTTP 在 ACI-0165/0166 映射、数据库、迁移 0022/0023 与容器重建完成前仍可能显示不可用。ACI-0169 之后 `/health/ready` 已呈 `clinicErpHttp=configured`；今日任务板仍未装配，工作台卡片仍显示「暂不可用」。

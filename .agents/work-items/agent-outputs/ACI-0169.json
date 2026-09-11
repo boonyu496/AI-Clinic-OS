@@ -1,0 +1,118 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0169a169-0169-4169-b169-0169a1690010",
+  "work_item_id": "ACI-0169",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0169a169-0169-4169-9169-0169a1690002",
+  "causation_id": "0169a169-0169-4169-8169-0169a1690001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0169-cloud-runtime-catchup.json",
+        "integrity_sha256": "0169aa11e0000000000000000000000000000000000000000000000000000169",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner authorized selecting the next delivery phase and starting clinic-preview runtime catch-up."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0169aa158c0de000000000000000000000000000000000000000000000000169"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0169-self-validation.md",
+      "integrity_sha256": "0169aae71d000000000000000000000000000000000000000000000000000169",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer self-test for cloud Integration rebuild, migrations 0022-0024, health/ready, and synthetic Quick Visit. Not independent review."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0169-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "已把 78257c3 同步到合成临床测试机并重建 Integration；迁移 0022–0024 已应用；health/ready 六项 checks 齐全；合成 Quick Visit 已创建 Encounter。未 push origin。不是 PRODUCTION-READY。",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0169-self-validation.md",
+      "integrity_sha256": "0169aae71d000000000000000000000000000000000000000000000000000169",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "CloudTestComposeErpMappingEnv@ACI-0169"
+  ],
+  "risk_and_fallback": "Dex/Medplum/identity were not recreated. Rollback frontend with ln -sfn cloud-test-c1d6dd5. Do not docker compose down -v. Do not target clinic.boonai.cn.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "non-cursor@host reviewer verifies exact candidate, health/ready checks, and that secrets were not committed",
+      "reviewer confirms clinic.boonai.cn DNS unchanged",
+      "project owner decides acceptance and any later merge/push separately"
+    ],
+    "blocked_by": [
+      "independent review not yet performed",
+      "no merge or push authorization",
+      "today task board remains unconfigured"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0169-owner-execution-authorization.json",
+        "integrity_sha256": "0169aa1e0e000000000000000000000000000000000000000000000000000169",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Execution only; final acceptance still requires independent review."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "0169aa0100000000000000000000000000000000000000000000000000000169",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "0169aa11e0000000000000000000000000000000000000000000000000000169",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "0169aa1e0e000000000000000000000000000000000000000000000000000169",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0169aa0a00000000000000000000000000000000000000000000000000000169"
+}

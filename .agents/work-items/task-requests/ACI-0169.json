@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0169a169-0169-4169-8169-0169a1690001",
+  "work_item_id": "ACI-0169",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "correlation_id": "0169a169-0169-4169-9169-0169a1690002",
+  "causation_id": "0169a169-0169-4169-a169-0169a1690003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0169-cloud-runtime-catchup.json",
+        "integrity_sha256": "0169aa11e0000000000000000000000000000000000000000000000000000169",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner authorized selecting the next delivery phase and starting clinic-preview runtime catch-up."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0169aa158c0de000000000000000000000000000000000000000000000000169"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0169-owner-execution-authorization.json",
+      "integrity_sha256": "0169aa1e0e000000000000000000000000000000000000000000000000000169",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0169-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "Sync accepted delivery/dlv00-clean-baseline@78257c3 onto the synthetic clinical test host, rebuild Integration, apply migrations 0022-0024, and report patientConfirmation plus clinicalWriteStores on /health/ready without changing production DNS.",
+  "non_goals": [
+    "Do not point clinic.boonai.cn at any host",
+    "Do not push origin or force push",
+    "Do not write real patient, stock, or finance data",
+    "Do not rebuild the ERP host or delete MariaDB volumes",
+    "Do not mark PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "infra/docker/compose.cloud-test.yml",
+    "infra/docker/cloud-test/**",
+    "infra/docker/cloud-test.env.example",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**"
+  ],
+  "forbidden_actions": [
+    "禁止把 clinic.boonai.cn 配成临床或 ERP 站点",
+    "禁止记录 API secret、Dex 口令或数据库口令",
+    "禁止 docker compose down -v",
+    "禁止实施者自我最终验收、merge 或 push origin"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0169-owner-execution-authorization.json",
+      "integrity_sha256": "0169aa1e0e000000000000000000000000000000000000000000000000000169",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "cloud-test compose with optional ERP mapping environment",
+    "clinical host Integration rebuild and migrations 0022-0024",
+    "self-validation evidence and exact candidate awaiting independent review"
+  ],
+  "acceptance_criteria": [
+    "clinical host Integration image is rebuilt from 78257c3 source",
+    "migrations 0022 0023 and 0024 are applied",
+    "health/ready reports patientConfirmation=configured and clinicalWriteStores=configured",
+    "Dex Medplum and identity rows are preserved",
+    "candidate remains AWAITING_VALIDATION pending independent review"
+  ],
+  "fallback": "If rebuild or migration fails, keep the previous Integration container running and do not wipe volumes. Do not guess credentials or target clinic.boonai.cn.",
+  "integrity_sha256": "0169aa1580000000000000000000000000000000000000000000000000000169"
+}

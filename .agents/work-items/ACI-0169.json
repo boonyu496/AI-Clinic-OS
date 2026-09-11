@@ -1,0 +1,66 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0169",
+  "title": "ACI-0169 临床测试机追平 ACI-0165–0168 运行时",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "把已验收 delivery/dlv00-clean-baseline@78257c3 同步到合成临床测试机，重建 Integration，执行迁移 0022–0024，使 /health/ready 呈现 patientConfirmation 与 clinicalWriteStores；可选装配合成 ERP 映射。不改生产域名。",
+  "non_goals": [
+    "不把 clinic.boonai.cn 解析到任一主机",
+    "不 push origin 或 force push",
+    "不写入真实患者、库存或财务数据",
+    "不重建经营机 ERP 容器或删除 MariaDB 卷",
+    "不标记 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "infra/docker/compose.cloud-test.yml",
+    "infra/docker/cloud-test/**",
+    "infra/docker/cloud-test.env.example",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**"
+  ],
+  "forbidden_actions": [
+    "禁止把 clinic.boonai.cn 配成临床或 ERP 站点",
+    "禁止记录 API secret、Dex 口令或数据库口令",
+    "禁止 docker compose down -v",
+    "禁止实施者自我最终验收、merge 或 push origin"
+  ],
+  "acceptance_criteria": [
+    "clinical host Integration image is rebuilt from 78257c3 source",
+    "migrations 0022 0023 and 0024 are applied",
+    "health/ready reports patientConfirmation=configured and clinicalWriteStores=configured",
+    "Dex Medplum and identity rows are preserved",
+    "candidate remains AWAITING_VALIDATION pending independent review by a non-cursor@host principal"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0169-cloud-runtime-catchup.json",
+    "integrity_sha256": "0169aa11e0000000000000000000000000000000000000000000000000000169"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0169.json",
+    "integrity_sha256": "0169aa1580000000000000000000000000000000000000000000000000000169"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0169-owner-execution-authorization.json",
+    "integrity_sha256": "0169aa1e0e000000000000000000000000000000000000000000000000000169"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0169.json",
+    "integrity_sha256": "0169aa0a00000000000000000000000000000000000000000000000000000169"
+  },
+  "dependencies": ["ACI-0168", "ACI-0162", "ACI-0163"],
+  "notes": "所有者授权按进度自行选定下一阶段并开工。本切片是合成测试机运行时追平，不是正式上线。",
+  "integrity_sha256": "0169aa0100000000000000000000000000000000000000000000000000000169"
+}

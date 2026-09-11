@@ -1,6 +1,7 @@
-| ACI-0168 | AWAITING_VALIDATION | cursor@host 实施者自证 TESTED；候选 `3c01b656e466d61a2d099b31eb986be826c5570b`（`cursor/aci-0168-durable-patient-confirmation`）待 antigravity@host 独立复核。未 merge、未 push origin、未 deploy。 |
-| ACI-0167 | AWAITING_VALIDATION | cursor@host 实施者自证 TESTED；候选 `991c567931107da1c506636b0c83b70fddf990ec`（`cursor/aci-0167-clinical-write-stores`）待 antigravity@host 独立复核。未 merge、未 push origin、未 deploy。 |
-| ACI-0166 | AWAITING_VALIDATION | cursor@host 实施者自证 TESTED；候选 `6792bce0ccba4a85180f823359d75b7398c47789`（`cursor/aci-0166-erp-batch-dispense`）待 antigravity@host 独立复核。未 merge、未 push origin、未 deploy。 |
+| ACI-0169 | AWAITING_VALIDATION | cursor@host 实施者自证 TESTED；临床测试机已重建 Integration、迁移 0022–0024、health/ready 六项齐全、合成 Quick Visit 已创建 Encounter。待独立复核。未 push origin。 |
+| ACI-0168 | ACCEPTED | VR-016801 PASS 后经项目所有者最终人工验收并授权本地 ff-only 合入；durable 患者确认回执；未 push origin、未 deploy。 |
+| ACI-0167 | ACCEPTED | VR-016701 PASS 后经项目所有者最终人工验收并授权本地 ff-only 合入；durable 病历/处方草稿仓储；未 push origin、未 deploy。 |
+| ACI-0166 | ACCEPTED | VR-016601 PASS 后经项目所有者最终人工验收并授权本地 ff-only 合入；ERP 批次 Reader 与发药核验仓储；未 push origin、未 deploy。 |
 | ACI-0165 | ACCEPTED | VR-016501 PASS 后经项目所有者最终人工验收并授权本地 ff-only 合入；HTTP BillingProvider、durable 过账仓储与诊所 ERP 映射已写入 Integration 组成；未 push origin、未 deploy。 |
 | ACI-0164 | ACCEPTED | VR-016401 PASS 后经项目所有者最终人工验收并授权本地 ff-only 合入；ERP REST writers 写入 Integration 组成（loopback `127.0.0.1:8104` + `Host: lab.localhost`），/health/ready 呈现 erpPlatform，两机事实已收录 docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md；未 push origin、未 deploy。 |
 | ACI-0158 | ACCEPTED | VR-015801 PASS 后经项目所有者最终人工验收并授权本地 ff-only 合入；共享脏树/本地干净隔离交付树/origin 事实路由已分开陈述，origin@71d99b2 含 ACI-0151/0152/0153 祖先链，共享覆盖层不是业务/合入/push 来源；未 push origin、未 deploy。 |

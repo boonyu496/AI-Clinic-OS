@@ -1,0 +1,192 @@
+name: clinic-os-cloud-test
+
+# Synthetic-only public test stack for the dedicated clinic CVM.
+# Host-published ports bind 127.0.0.1 only. Not PRODUCTION-READY.
+# ERPNext/Marley is omitted: 3.6GiB host RAM cannot run it with Medplum.
+
+services:
+  integration-postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${CLOUDTEST_INTEGRATION_DB}
+      POSTGRES_USER: ${CLOUDTEST_INTEGRATION_USER}
+      POSTGRES_PASSWORD: ${CLOUDTEST_INTEGRATION_PASSWORD}
+    volumes:
+      - cloudtest-integration-pg:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 256m
+    restart: unless-stopped
+    networks:
+      - clinic-cloud-test
+
+  medplum-postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${CLOUDTEST_MEDPLUM_DB}
+      POSTGRES_USER: ${CLOUDTEST_MEDPLUM_USER}
+      POSTGRES_PASSWORD: ${CLOUDTEST_MEDPLUM_PASSWORD}
+    command:
+      - postgres
+      - -c
+      - listen_addresses=*
+      - -c
+      - default_transaction_isolation=REPEATABLE READ
+    volumes:
+      - cloudtest-medplum-pg:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 256m
+    restart: unless-stopped
+    networks:
+      - clinic-cloud-test
+
+  medplum-redis:
+    image: redis:7-alpine
+    command:
+      - redis-server
+      - --requirepass
+      - ${CLOUDTEST_MEDPLUM_REDIS_PASSWORD}
+    volumes:
+      - cloudtest-medplum-redis:/data
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - -a
+        - ${CLOUDTEST_MEDPLUM_REDIS_PASSWORD}
+        - ping
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 64m
+    restart: unless-stopped
+    networks:
+      - clinic-cloud-test
+
+  medplum-server:
+    image: medplum/medplum-server:5.1.29
+    depends_on:
+      medplum-postgres:
+        condition: service_healthy
+      medplum-redis:
+        condition: service_healthy
+    command:
+      - env
+    environment:
+      MEDPLUM_PORT: 8103
+      MEDPLUM_BASE_URL: http://medplum-server:8103/
+      MEDPLUM_APP_BASE_URL: ${CLOUDTEST_PUBLIC_ORIGIN}/
+      MEDPLUM_STORAGE_BASE_URL: http://medplum-server:8103/storage/
+      MEDPLUM_DATABASE_HOST: medplum-postgres
+      MEDPLUM_DATABASE_PORT: 5432
+      MEDPLUM_DATABASE_DBNAME: ${CLOUDTEST_MEDPLUM_DB}
+      MEDPLUM_DATABASE_USERNAME: ${CLOUDTEST_MEDPLUM_USER}
+      MEDPLUM_DATABASE_PASSWORD: ${CLOUDTEST_MEDPLUM_PASSWORD}
+      MEDPLUM_REDIS_HOST: medplum-redis
+      MEDPLUM_REDIS_PORT: 6379
+      MEDPLUM_REDIS_PASSWORD: ${CLOUDTEST_MEDPLUM_REDIS_PASSWORD}
+      MEDPLUM_BINARY_STORAGE: file:./binary/
+      MEDPLUM_ALLOWED_ORIGINS: ${CLOUDTEST_PUBLIC_ORIGIN}
+      MEDPLUM_INTROSPECTION_ENABLED: "true"
+      MEDPLUM_VM_CONTEXT_BOTS_ENABLED: "false"
+      MEDPLUM_DEFAULT_SUPER_ADMIN_EMAIL: ${MEDPLUM_LAB_ADMIN_EMAIL}
+      MEDPLUM_DEFAULT_SUPER_ADMIN_PASSWORD: ${MEDPLUM_LAB_ADMIN_PASSWORD}
+      MEDPLUM_DEFAULT_SUPER_ADMIN_CLIENT_ID: ${MEDPLUM_CLIENT_ID}
+      MEDPLUM_DEFAULT_SUPER_ADMIN_CLIENT_SECRET: ${MEDPLUM_CLIENT_SECRET}
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch("http://127.0.0.1:8103/healthcheck").then((r)=>r.ok?process.exit(0):process.exit(1)).catch(()=>process.exit(1))
+      interval: 15s
+      timeout: 10s
+      retries: 40
+      start_period: 120s
+    mem_limit: 768m
+    restart: unless-stopped
+    networks:
+      - clinic-cloud-test
+
+  dex:
+    image: dexidp/dex:v2.41.1
+    command:
+      - dex
+      - serve
+      - /etc/dex/config.yaml
+    volumes:
+      - ./dex.cloud-test.yaml:/etc/dex/config.yaml:ro
+    ports:
+      - "127.0.0.1:5556:5556"
+    mem_limit: 64m
+    restart: unless-stopped
+    networks:
+      - clinic-cloud-test
+
+  integration:
+    build:
+      context: ../..
+      dockerfile: infra/docker/cloud-test/Dockerfile
+    depends_on:
+      integration-postgres:
+        condition: service_healthy
+      medplum-server:
+        condition: service_healthy
+      dex:
+        condition: service_started
+    environment:
+      NODE_ENV: production
+      INTEGRATION_HOST: 0.0.0.0
+      INTEGRATION_PORT: 3001
+      DATABASE_URL: postgresql://${CLOUDTEST_INTEGRATION_USER}:${CLOUDTEST_INTEGRATION_PASSWORD}@integration-postgres:5432/${CLOUDTEST_INTEGRATION_DB}
+      IAM_RUNTIME_MODE: production_verified
+      OIDC_ISSUER: ${CLOUDTEST_OIDC_ISSUER}
+      OIDC_AUDIENCE: ai-clinic-integration
+      MFA_ENFORCEMENT_ENABLED: "false"
+      MEDPLUM_BASE_URL: http://medplum-server:8103/
+      MEDPLUM_CLIENT_ID: ${MEDPLUM_CLIENT_ID}
+      MEDPLUM_CLIENT_SECRET: ${MEDPLUM_CLIENT_SECRET}
+      MEDPLUM_PATIENT_NUMBER_SYSTEM: https://ai-clinic.local/fhir/identifier/patient-number
+      ERPNEXT_BASE_URL: ${ERPNEXT_BASE_URL:-}
+      ERPNEXT_SITE_HOST: ${ERPNEXT_SITE_HOST:-}
+      ERPNEXT_API_KEY: ${ERPNEXT_API_KEY:-}
+      ERPNEXT_API_SECRET: ${ERPNEXT_API_SECRET:-}
+      ERPNEXT_COMPANY: ${ERPNEXT_COMPANY:-}
+      ERPNEXT_RECEIVABLE_ACCOUNT: ${ERPNEXT_RECEIVABLE_ACCOUNT:-}
+      ERPNEXT_INCOME_ACCOUNT: ${ERPNEXT_INCOME_ACCOUNT:-}
+      ERPNEXT_CASH_ACCOUNT: ${ERPNEXT_CASH_ACCOUNT:-}
+      ERPNEXT_TIMEOUT_MS: ${ERPNEXT_TIMEOUT_MS:-10000}
+      CLINIC_ERP_TENANT_ID: ${CLINIC_ERP_TENANT_ID:-}
+      CLINIC_ERP_CLINIC_ID: ${CLINIC_ERP_CLINIC_ID:-}
+      ERPNEXT_WAREHOUSE: ${ERPNEXT_WAREHOUSE:-}
+      ERPNEXT_CUSTOMER: ${ERPNEXT_CUSTOMER:-}
+      CLINIC_TIMEZONE: ${CLINIC_TIMEZONE:-}
+    ports:
+      - "127.0.0.1:3001:3001"
+    extra_hosts:
+      - "clinic-preview.boonai.cn:host-gateway"
+      - "host.docker.internal:host-gateway"
+    mem_limit: 512m
+    restart: unless-stopped
+    networks:
+      - clinic-cloud-test
+
+networks:
+  clinic-cloud-test:
+    driver: bridge
+
+volumes:
+  cloudtest-integration-pg:
+  cloudtest-medplum-pg:
+  cloudtest-medplum-redis:
