@@ -42,9 +42,9 @@ function isExpired(record: StoredConfirmation): boolean {
 }
 
 /**
- * Development/test-only workflow gate. It stores no clinical facts and is wired
- * only behind the explicit construction write guard. Restarting the process
- * invalidates every receipt, which is intentional fail-closed behavior.
+ * Development/test helper only. Production HTTP must use
+ * PostgresPatientConfirmationGate. Restarting the process invalidates every
+ * in-memory receipt, which is intentional fail-closed behavior for tests.
  */
 export class InMemoryPatientConfirmationGate implements PatientConfirmationGate {
   private readonly records = new Map<string, StoredConfirmation>();

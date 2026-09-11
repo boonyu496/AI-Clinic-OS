@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0168-EXEC-20260911",
+  "work_item_id": "ACI-0168",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-11T09:38:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "以复核，请进入下一项任务",
+  "recording_clerk": "cursor@host",
+  "scope": "在 delivery/dlv00-clean-baseline 的隔离工作树写入 ADR-029，并用 Postgres 持久化五分钟患者确认回执，使 production_verified 可以新建 Encounter。不接线内存确认门，不引入签名密钥。",
+  "authorized_actions": [
+    "建立 ACI-0168 高风险工单、ADR-029 与隔离候选",
+    "新增迁移与 Postgres 患者确认回执门",
+    "补失败关闭单测与合同/部署文档",
+    "生成候选提交并移交非 cursor@host 主体独立复核"
+  ],
+  "not_authorized": [
+    "不把 clinic.boonai.cn 解析到任一主机",
+    "不把本切片当作 PRODUCTION-READY",
+    "不把 InMemoryPatientConfirmationGate 接到 production_verified",
+    "不引入回执签名密钥或客户端确认凭据",
+    "不 merge、push origin、force push",
+    "实施者不得自我最终验收"
+  ],
+  "final_acceptance_gate": "ACI-0168 exact SHA 必须由非 cursor@host 主体独立复核并签发 ValidationReport，之后才可请求项目所有者最终验收。",
+  "integrity_sha256": "0168aa1e0e000000000000000000000000000000000000000000000000000168"
+}

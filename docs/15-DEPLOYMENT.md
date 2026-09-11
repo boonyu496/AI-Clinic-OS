@@ -162,10 +162,23 @@ corepack pnpm --filter @ai-clinic/integration exec vitest run src/adapters/erpne
 
 该组成与 `DEVELOPMENT_CLINICAL_WRITES` 无关，因此 `IAM_RUNTIME_MODE=production_verified` 也可打开病历草稿、处方草稿、药品目录与 Lite 库存状态 HTTP。缺数据库时保持 `503 CLINICAL_NOTE_WORKFLOW_UNCONFIGURED` / `PRESCRIPTION_WORKFLOW_UNCONFIGURED` / `DRUG_CATALOG_UNCONFIGURED` / `INVENTORY_STATUS_UNCONFIGURED`。`/health/ready` 增加 `clinicalWriteStores=configured|unconfigured`。
 
-`InMemoryPatientConfirmationGate` 与 `FixedDevelopmentPrincipalResolver` 仍只在 `DEVELOPMENT_CLINICAL_WRITES=true` 且 `NODE_ENV=development` 时接线。生产不得复用内存确认门；新建 Encounter 在生产仍失败关闭，直到独立 ADR 决定持久化或签名回执。不是 `PRODUCTION-READY`。
+`FixedDevelopmentPrincipalResolver` 仍只在 `DEVELOPMENT_CLINICAL_WRITES=true` 且 `NODE_ENV=development` 时接线。`InMemoryPatientConfirmationGate` 不得进入生产 HTTP。不是 `PRODUCTION-READY`。
 
 ```powershell
 corepack pnpm --filter @ai-clinic/integration exec vitest run src/clinical-write-runtime.test.ts src/app.test.ts
+```
+
+## Integration durable 患者确认回执（ACI-0168）
+
+当 `DATABASE_URL` 存在时，Integration 再装配：
+
+- durable `PostgresPatientConfirmationGate`（迁移 0024）
+- 既有 `PostgresPatientConfirmationAuditRepository`
+
+回执只存租户/诊所/主体/患者 id、签发与 Encounter 幂等键哈希、过期时间。五分钟 TTL；同一回执只能绑定一个 Encounter 幂等键。跨范围查找失败关闭且不泄露其他租户是否存在回执。缺数据库保持 `503 PATIENT_CONFIRMATION_GATE_UNCONFIGURED`。`/health/ready` 增加 `patientConfirmation=configured|unconfigured`。不引入签名 JWT 或客户端确认凭据。不是 `PRODUCTION-READY`。
+
+```powershell
+corepack pnpm --filter @ai-clinic/integration exec vitest run src/patient-confirmation-runtime.test.ts src/database/patient-confirmation-gate.test.ts src/database/migration-numbering.test.ts src/app.test.ts
 ```
 
 ## P0 试点边界

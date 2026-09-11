@@ -41,6 +41,7 @@
 | [ADR-026](./ADR-026-PAPER-CONTINUITY-AND-PILOT-MONITOR.md) | Paper Continuity / Pilot Monitor | `AGENTS.md`、交付计划 §12/§13.1、REL-01、ACI-0137 | `Accepted — ACI-0137 development/test scope only` | 项目所有者（已领取执行 ACI-0137）；试点启动签字仍需人类接受，候选需其他 AI 独立复审 |
 | [ADR-027](./ADR-027-GO-LIVE-AND-ROLLBACK-DECISION-PACK.md) | Go-live / Rollback Decision Pack | `AGENTS.md`、交付计划 §13.2、REL-01、ACI-0138 | `Accepted — ACI-0138 development/test scope only` | 项目所有者（已领取执行 ACI-0138）；正式上线签字仍需人类接受，候选需其他 AI 独立复审 |
 | [ADR-028](./ADR-028-FIRST-PARTY-P0-CORE-SAFETY-RULE-PACK.md) | First-party P0 Core Safety Rule Pack | `AGENTS.md`、ADR-011、D-04、ACI-0155 | `Accepted — ACI-0155 development/test scope only` | 项目所有者（已通过 ACI-0155 立项指令）；候选仍需其他 AI 独立复审 |
+| [ADR-029](./ADR-029-DURABLE-PATIENT-CONFIRMATION-RECEIPT.md) | Durable Patient Confirmation Receipt | ADR-007、`AGENTS.md`、ACI-0168 | `Accepted — ACI-0168 candidate; independent review still required` | 项目所有者（已通过进入下一项任务指令）；候选仍需其他 AI 独立复审 |
 
 ## Acceptance Protocol
 

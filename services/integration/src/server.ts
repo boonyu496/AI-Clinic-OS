@@ -7,7 +7,6 @@ import { ClinicalWriteReconciler } from "./application/clinical-write-reconciler
 import { FixedDevelopmentPrincipalResolver } from "./adapters/construction/fixed-principal-resolver.js";
 import { IdentityDomainPrincipalResolver } from "./adapters/construction/identity-domain-principal-resolver.js";
 import { ImplicitWorkspaceCapabilityScopeReader } from "./adapters/construction/implicit-workspace-capability-scope-reader.js";
-import { InMemoryPatientConfirmationGate } from "./adapters/construction/in-memory-patient-confirmation-gate.js";
 import { StaffIdentityPolicyPrincipalResolver } from "./adapters/construction/staff-identity-policy-principal-resolver.js";
 import { UnconfiguredBillingProvider } from "./adapters/construction/unconfigured-billing-provider.js";
 import { UnconfiguredClinicOpsDeviceProvider } from "./adapters/construction/unconfigured-clinic-ops-device-provider.js";
@@ -19,6 +18,7 @@ import { parseEnvironment } from "./config.js";
 import { resolveErpNextRestRuntime } from "./erpnext-runtime.js";
 import { resolveClinicErpHttpRuntime } from "./clinic-erp-http-runtime.js";
 import { resolveClinicalWriteRuntime } from "./clinical-write-runtime.js";
+import { resolvePatientConfirmationRuntime } from "./patient-confirmation-runtime.js";
 import { PostgresAiDraftRepository } from "./database/ai-draft-repository.js";
 import { PostgresSqlDatabase } from "./database/encounter-note-repository.js";
 import { LocalSafetyRulePackProvider } from "./adapters/safety/local-safety-rule-pack-provider.js";
@@ -29,7 +29,6 @@ import { PostgresEncounterAccessAuditRepository } from "./database/encounter-acc
 import { PostgresClinicalAccessAuditRepository } from "./database/clinical-access-audit-repository.js";
 import { PostgresClinicalRecordAuditRepository } from "./database/clinical-record-audit-repository.js";
 import { PostgresClinicalWriteIntentRepository } from "./database/clinical-write-intent-repository.js";
-import { PostgresPatientConfirmationAuditRepository } from "./database/patient-confirmation-audit-repository.js";
 import { PostgresWorkspaceAccessAuditRepository } from "./database/workspace-access-audit-repository.js";
 import { PostgresIdentityDomainRepository } from "./database/identity-domain-repository.js";
 import { PostgresStaffIdentityLifecycleRepository } from "./database/staff-identity-lifecycle-repository.js";
@@ -102,6 +101,10 @@ const clinicalWriteRuntime = resolveClinicalWriteRuntime({
   ...(databaseDependencies ? { database: databaseDependencies.database } : {}),
 });
 
+const patientConfirmationRuntime = resolvePatientConfirmationRuntime({
+  ...(databaseDependencies ? { database: databaseDependencies.database } : {}),
+});
+
 const constructionNoteDependencies =
   environment.DEVELOPMENT_CLINICAL_WRITES &&
   databaseDependencies &&
@@ -114,11 +117,6 @@ const constructionNoteDependencies =
           environment.DEVELOPMENT_TENANT_ID,
           environment.DEVELOPMENT_CLINIC_ID,
         ),
-        patientConfirmationGate: new InMemoryPatientConfirmationGate(),
-        patientConfirmationAuditRepository:
-          new PostgresPatientConfirmationAuditRepository(
-            databaseDependencies.database,
-          ),
       }
     : undefined;
 
@@ -282,12 +280,12 @@ const app = buildApp({
         inventoryStatusReader: clinicalWriteRuntime.inventoryStatusReader,
       }
     : {}),
-  ...(constructionNoteDependencies
+  ...(patientConfirmationRuntime
     ? {
         patientConfirmationGate:
-          constructionNoteDependencies.patientConfirmationGate,
+          patientConfirmationRuntime.patientConfirmationGate,
         patientConfirmationAuditRepository:
-          constructionNoteDependencies.patientConfirmationAuditRepository,
+          patientConfirmationRuntime.patientConfirmationAuditRepository,
       }
     : {}),
   ...(aiDraftDependencies

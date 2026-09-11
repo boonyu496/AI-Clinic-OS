@@ -59,7 +59,8 @@ contract validation (when applicable)
 - ACI-0122 Safety Engine：空规则包全族弃答且不得 PASS；过敏未建立不得视为 NKA；过敏/禁忌/相互作用/重复/剂量/年龄/妊娠/肝肾/途径/频次/疗程/专业权限/红旗固定场景；单位不一致弃答不做换算；护士拒绝评估；审计失败 503 且不返回结果。合成夹具 `SYNTHETIC_TEST_ONLY` 不构成商业药典或生产临床正确性。
 - ACI-0155 第一方 P0 核心规则包：签名 JSON 哈希强校验；目录内常用药无冲突 `PASS`；青霉素/头孢交叉过敏、华法林+阿司匹林、NSAID 重复、喹诺酮 <18 岁、ACEI 妊娠、单次/日极量 `BLOCKED`；目录外 `DRUG_NOT_COVERED` 弃答；对乙酰氨基酚不得编入 NSAID 重复组。不构成 PRODUCTION-READY 或法定说明书版权转载。
 - ACI-0123 处方草稿与显式签方：`PUT` 保存永不签方；护士可写草稿但签方 403；无医师资格/管理员 403；`BLOCKED` 不可覆盖；`ABSTAINED` 须 `SAFETY_INCOMPLETE_ACKNOWLEDGED`；审计失败 503 不返回签方结果；正式 MedicationRequest 同步未配置 503。不覆盖打印或发药。
-- ACI-0167 durable 临床写仓储组成：`DATABASE_URL` 齐全时装配 Postgres 病历草稿、处方草稿、本地药品目录与 Lite 库存状态；无数据库保持 unconfigured；健康检查 `clinicalWriteStores` 不把内存患者确认门算作已配置。不覆盖确认回执 ADR、签方规则或云部署。
+- ACI-0167 durable 临床写仓储组成：`DATABASE_URL` 齐全时装配 Postgres 病历草稿、处方草稿、本地药品目录与 Lite 库存状态；无数据库保持 unconfigured。不覆盖签方规则或云部署。
+- ACI-0168 durable 患者确认回执：`DATABASE_URL` 齐全时装配 Postgres 五分钟回执；跨范围/过期/已绑定失败关闭；幂等键只存哈希；健康检查 `patientConfirmation` 不把内存门算作生产路径。不覆盖签名 JWT 或云部署。
 - ACI-0124 正式打印与固定临床安全回归：未签署/AI 草稿/缺字段不得打印成正式处方；弃答横幅不得写成安全通过；护士可打印、管理员不可打印；打印审计失败 503 不返回 HTML；固定套件覆盖过敏/妊娠/儿童/老人/肝肾/相互作用/重复/剂量/禁忌/红旗/弃答。不覆盖发药、收费或专用打印设备。
 - ACI-0125 ERP 批次/FEFO/单位换算：两个合成 Item 分别使用不同的盒→片、板→片比例，固定证明比例按 Item 隔离且不做全局或链式推断；覆盖精确 Decimal、缺失/冲突/跨 Item/未生效或过期换算表、诊所本地日期、FEFO 稳定排序、过期/隔离/召回/零库存/单位不一致排除、库存不足、陈旧快照、跨 tenant 拒绝、Provider schema/scope 校验和错误脱敏。当前无真实 ERPNext transport，不属于 Integration-verified 或 E2E-verified。
 - ACI-0126 发药核验状态机：仅 SIGNED 可核验；DRAFT/AI/DECLINED 拒绝；医生二次核验 `SELF_DISPENSE_VERIFIED`；护士 `NURSE_DISPENSE_VERIFIED` 且签方仍 403；单独管理员/AI 403；过期/隔离/召回/不足阻断；审计失败 503 不返回成功；幂等重放同一结果；核验本身 `stockMutated: false`。

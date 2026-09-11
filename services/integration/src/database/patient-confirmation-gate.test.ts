@@ -1,0 +1,226 @@
+import { createHash } from "node:crypto";
+import { describe, expect, it } from "vitest";
+import type {
+  SqlExecutor,
+  TransactionalSqlExecutor,
+} from "./encounter-note-repository.js";
+import { PostgresPatientConfirmationGate } from "./patient-confirmation-gate.js";
+
+interface StoredReceipt {
+  id: string;
+  tenant_id: string;
+  clinic_id: string;
+  actor_id: string;
+  patient_id: string;
+  issue_key_hash: string;
+  encounter_idempotency_key_hash: string | null;
+  expires_at: Date;
+}
+
+function hashKey(value: string): string {
+  return createHash("sha256").update(value).digest("hex");
+}
+
+function createFakeDatabase(): TransactionalSqlExecutor {
+  const rows: StoredReceipt[] = [];
+
+  const executor: TransactionalSqlExecutor = {
+    async query<Row>(text: string, values: readonly unknown[]) {
+      const sql = text.replace(/\s+/g, " ");
+      if (sql.includes("AND issue_key_hash")) {
+        const [tenantId, clinicId, issueHash] = values as string[];
+        return {
+          rows: rows.filter(
+            (row) =>
+              row.tenant_id === tenantId &&
+              row.clinic_id === clinicId &&
+              row.issue_key_hash === issueHash,
+          ) as Row[],
+        };
+      }
+      if (sql.includes("AND id = $3") && sql.includes("SELECT")) {
+        const [tenantId, clinicId, id] = values as string[];
+        return {
+          rows: rows.filter(
+            (row) =>
+              row.tenant_id === tenantId &&
+              row.clinic_id === clinicId &&
+              row.id === id,
+          ) as Row[],
+        };
+      }
+      if (sql.includes("DELETE FROM patient_confirmation_receipt")) {
+        const [tenantId, clinicId, id] = values as string[];
+        const index = rows.findIndex(
+          (row) =>
+            row.tenant_id === tenantId &&
+            row.clinic_id === clinicId &&
+            row.id === id,
+        );
+        if (index >= 0) rows.splice(index, 1);
+        return { rows: [] };
+      }
+      if (sql.includes("INSERT INTO patient_confirmation_receipt")) {
+        rows.push({
+          id: values[0] as string,
+          tenant_id: values[1] as string,
+          clinic_id: values[2] as string,
+          actor_id: values[3] as string,
+          patient_id: values[4] as string,
+          issue_key_hash: values[5] as string,
+          encounter_idempotency_key_hash: null,
+          expires_at: values[6] as Date,
+        });
+        return { rows: [] };
+      }
+      if (sql.includes("SET encounter_idempotency_key_hash")) {
+        const [hash, tenantId, clinicId, id] = values as string[];
+        const row = rows.find(
+          (item) =>
+            item.tenant_id === tenantId &&
+            item.clinic_id === clinicId &&
+            item.id === id &&
+            item.encounter_idempotency_key_hash == null,
+        );
+        if (row) row.encounter_idempotency_key_hash = hash;
+        return { rows: [] };
+      }
+      throw new Error(`unsupported fake SQL: ${sql}`);
+    },
+    async transaction<T>(work: (transaction: SqlExecutor) => Promise<T>) {
+      return work(executor);
+    },
+  };
+
+  return executor;
+}
+
+const context = { tenantId: "tenant-a", clinicId: "clinic-a" };
+
+function issueInput(overrides: Record<string, unknown> = {}) {
+  return {
+    context,
+    patientId: "patient-1",
+    actorId: "doctor-1",
+    idempotencyKey: "confirm-request-1",
+    confirmationId: "123e4567-e89b-42d3-a456-426614174000",
+    ...overrides,
+  };
+}
+
+describe("PostgresPatientConfirmationGate", () => {
+  it("returns the same receipt for the same scoped confirmation request", async () => {
+    const gate = new PostgresPatientConfirmationGate(createFakeDatabase());
+    const first = await gate.issue(issueInput());
+    const replay = await gate.issue(
+      issueInput({ confirmationId: "123e4567-e89b-42d3-a456-426614174001" }),
+    );
+
+    expect(replay).toEqual(first);
+    expect(first.patientId).toBe("patient-1");
+  });
+
+  it("stores only hashed idempotency keys", async () => {
+    const database = createFakeDatabase();
+    const gate = new PostgresPatientConfirmationGate(database);
+    await gate.issue(issueInput());
+    const inserted = await database.query<{ issue_key_hash: string }>(
+      "SELECT FROM patient_confirmation_receipt WHERE tenant_id = $1 AND clinic_id = $2 AND issue_key_hash = $3",
+      [
+        "tenant-a",
+        "clinic-a",
+        hashKey("tenant-a:clinic-a:doctor-1:patient-1:confirm-request-1"),
+      ],
+    );
+
+    expect(inserted.rows[0]?.issue_key_hash).toMatch(/^[a-f0-9]{64}$/);
+    expect(JSON.stringify(inserted.rows)).not.toContain("confirm-request-1");
+  });
+
+  it("allows an idempotent retry but rejects the same receipt for another encounter request", async () => {
+    const gate = new PostgresPatientConfirmationGate(createFakeDatabase());
+    const receipt = await gate.issue(issueInput());
+    const binding = {
+      context,
+      patientId: "patient-1",
+      actorId: "doctor-1",
+      confirmationId: receipt.id,
+      encounterIdempotencyKey: "encounter-request-1",
+    };
+
+    await expect(gate.bindToEncounter(binding)).resolves.toBeUndefined();
+    await expect(gate.bindToEncounter(binding)).resolves.toBeUndefined();
+    await expect(
+      gate.bindToEncounter({
+        ...binding,
+        encounterIdempotencyKey: "encounter-request-2",
+      }),
+    ).rejects.toMatchObject({ code: "PATIENT_CONFIRMATION_ALREADY_BOUND" });
+  });
+
+  it("rejects cross-tenant receipt use", async () => {
+    const gate = new PostgresPatientConfirmationGate(createFakeDatabase());
+    const receipt = await gate.issue(issueInput());
+
+    await expect(
+      gate.bindToEncounter({
+        context: { tenantId: "tenant-b", clinicId: "clinic-a" },
+        patientId: "patient-1",
+        actorId: "doctor-1",
+        confirmationId: receipt.id,
+        encounterIdempotencyKey: "encounter-request-1",
+      }),
+    ).rejects.toMatchObject({ code: "PATIENT_CONFIRMATION_REQUIRED" });
+  });
+
+  it("rejects cross-actor receipt use", async () => {
+    const gate = new PostgresPatientConfirmationGate(createFakeDatabase());
+    const receipt = await gate.issue(issueInput());
+
+    await expect(
+      gate.bindToEncounter({
+        context,
+        patientId: "patient-1",
+        actorId: "doctor-2",
+        confirmationId: receipt.id,
+        encounterIdempotencyKey: "encounter-request-1",
+      }),
+    ).rejects.toMatchObject({ code: "PATIENT_CONFIRMATION_FORBIDDEN" });
+  });
+
+  it("rejects cross-patient receipt use", async () => {
+    const gate = new PostgresPatientConfirmationGate(createFakeDatabase());
+    const receipt = await gate.issue(issueInput());
+
+    await expect(
+      gate.bindToEncounter({
+        context,
+        patientId: "patient-2",
+        actorId: "doctor-1",
+        confirmationId: receipt.id,
+        encounterIdempotencyKey: "encounter-request-1",
+      }),
+    ).rejects.toMatchObject({ code: "PATIENT_CONFIRMATION_FORBIDDEN" });
+  });
+
+  it("fails closed when a receipt reaches its five-minute expiry", async () => {
+    const issuedAt = new Date("2026-09-11T01:00:00.000Z");
+    let now = issuedAt;
+    const gate = new PostgresPatientConfirmationGate(
+      createFakeDatabase(),
+      () => now,
+    );
+    const receipt = await gate.issue(issueInput());
+    now = new Date(issuedAt.getTime() + 5 * 60 * 1000);
+
+    await expect(
+      gate.bindToEncounter({
+        context,
+        patientId: "patient-1",
+        actorId: "doctor-1",
+        confirmationId: receipt.id,
+        encounterIdempotencyKey: "encounter-request-1",
+      }),
+    ).rejects.toMatchObject({ code: "PATIENT_CONFIRMATION_REQUIRED" });
+  });
+});

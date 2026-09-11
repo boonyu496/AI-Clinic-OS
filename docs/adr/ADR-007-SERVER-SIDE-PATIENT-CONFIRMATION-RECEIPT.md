@@ -17,7 +17,9 @@ Doctor Web 已要求员工点击“确认并接诊”，但原 `POST /v1/encount
 
 当前 receipt gate 是进程内 construction adapter，只在 `DEVELOPMENT_CLINICAL_WRITES=true` 且 PostgreSQL 审计仓储可用时接线。进程重启会令全部回执失效；生产运行时不得复用该实现，必须通过后续独立 ADR 决定持久化或签名回执、撤销、密钥、滚动升级和恢复语义。
 
-ACI-0167 把病历草稿与处方草稿 Postgres 仓储从 `DEVELOPMENT_CLINICAL_WRITES` 中拆出，供 `production_verified` 在 `DATABASE_URL` 存在时装配。本 ADR 的 in-memory receipt 决策不变：生产组成不得接线 `InMemoryPatientConfirmationGate`。
+ACI-0167 把病历草稿与处方草稿 Postgres 仓储从 `DEVELOPMENT_CLINICAL_WRITES` 中拆出，供 `production_verified` 在 `DATABASE_URL` 存在时装配。
+
+ACI-0168 / [ADR-029](./ADR-029-DURABLE-PATIENT-CONFIRMATION-RECEIPT.md) 关闭本 ADR 延后的生产持久化项：`DATABASE_URL` 存在时装配 Postgres 确认回执，内存门不得进入生产 HTTP。签名 JWT 回执仍不在范围内。
 
 ## 备选方案与取舍
 

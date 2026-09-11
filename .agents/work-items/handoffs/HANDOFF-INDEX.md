@@ -1,3 +1,4 @@
+| ACI-0168 | READY_FOR_IMPLEMENTATION | cursor@host 领取隔离候选：Postgres 患者确认回执（ADR-029）。未 merge、未 push origin、未 deploy。 |
 | ACI-0167 | AWAITING_VALIDATION | cursor@host 实施者自证 TESTED；候选 `991c567931107da1c506636b0c83b70fddf990ec`（`cursor/aci-0167-clinical-write-stores`）待 antigravity@host 独立复核。未 merge、未 push origin、未 deploy。 |
 | ACI-0166 | AWAITING_VALIDATION | cursor@host 实施者自证 TESTED；候选 `6792bce0ccba4a85180f823359d75b7398c47789`（`cursor/aci-0166-erp-batch-dispense`）待 antigravity@host 独立复核。未 merge、未 push origin、未 deploy。 |
 | ACI-0165 | ACCEPTED | VR-016501 PASS 后经项目所有者最终人工验收并授权本地 ff-only 合入；HTTP BillingProvider、durable 过账仓储与诊所 ERP 映射已写入 Integration 组成；未 push origin、未 deploy。 |

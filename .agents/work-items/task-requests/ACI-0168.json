@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0168a168-0168-4168-8168-0168a1680001",
+  "work_item_id": "ACI-0168",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "correlation_id": "0168a168-0168-4168-9168-0168a1680002",
+  "causation_id": "0168a168-0168-4168-a168-0168a1680003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0168-durable-patient-confirmation.json",
+        "integrity_sha256": "0168aa11e0000000000000000000000000000000000000000000000000000168",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner authorized the next work item after ACI-0167 review: durable patient confirmation."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0168aa158c0de000000000000000000000000000000000000000000000000168"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0168-owner-execution-authorization.json",
+      "integrity_sha256": "0168aa1e0e000000000000000000000000000000000000000000000000000168",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "PENDING_RECONCILIATION",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0168-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "Record ADR-029 and assemble a tenant/clinic-scoped Postgres patient confirmation receipt so production_verified can start Encounter without DEVELOPMENT_CLINICAL_WRITES or the in-memory gate.",
+  "non_goals": [
+    "Do not wire InMemoryPatientConfirmationGate to production_verified",
+    "Do not introduce signed JWT receipt keys or client-held confirmation proof",
+    "Do not store patient demographics or raw idempotency keys",
+    "Do not point clinic.boonai.cn at any host",
+    "Do not merge, push origin, or mark PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "services/integration/src/**",
+    "services/integration/migrations/0024_create_patient_confirmation_receipt.sql",
+    ".env.example",
+    "docs/**",
+    ".agents/work-items/**"
+  ],
+  "forbidden_actions": [
+    "禁止把 clinic.boonai.cn 配成临床或 ERP 站点",
+    "禁止把内存患者确认门接到 production_verified",
+    "禁止把确认回执写成 FHIR Patient 事实或客户端签名",
+    "禁止实施者自我最终验收、merge 或 push origin"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0168-owner-execution-authorization.json",
+      "integrity_sha256": "0168aa1e0e000000000000000000000000000000000000000000000000000168",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "ADR-029 and migration 0024",
+    "Postgres patient confirmation gate wired from DATABASE_URL",
+    "fail-closed tests and exact candidate awaiting independent review"
+  ],
+  "acceptance_criteria": [
+    "DATABASE_URL wires durable confirmation gate and audit repository",
+    "production_verified does not receive InMemoryPatientConfirmationGate",
+    "missing DATABASE_URL keeps confirmation unconfigured",
+    "cross-scope, expiry and already-bound cases fail closed",
+    "candidate remains AWAITING_VALIDATION pending independent review"
+  ],
+  "fallback": "If DATABASE_URL is absent, omit the confirmation gate. Do not fall back to in-memory receipts in production_verified.",
+  "integrity_sha256": "0168aa1580000000000000000000000000000000000000000000000000000168"
+}

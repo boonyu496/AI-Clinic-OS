@@ -163,6 +163,15 @@ function clinicalWriteStoresCheck(
     : "unconfigured";
 }
 
+function patientConfirmationCheck(
+  options: BuildAppOptions,
+): "configured" | "unconfigured" {
+  return options.patientConfirmationGate &&
+    options.patientConfirmationAuditRepository
+    ? "configured"
+    : "unconfigured";
+}
+
 function requestIdFromHeader(header: string | string[] | undefined): string {
   if (typeof header === "string" && CORRELATION_ID_PATTERN.test(header)) {
     return header;
@@ -293,6 +302,7 @@ export function buildApp(options: BuildAppOptions = {}) {
           erpPlatform: erpPlatformCheck(options),
           clinicErpHttp: clinicErpHttpCheck(options),
           clinicalWriteStores: clinicalWriteStoresCheck(options),
+          patientConfirmation: patientConfirmationCheck(options),
         },
       });
     }
@@ -311,6 +321,7 @@ export function buildApp(options: BuildAppOptions = {}) {
           erpPlatform: erpPlatformCheck(options),
           clinicErpHttp: clinicErpHttpCheck(options),
           clinicalWriteStores: clinicalWriteStoresCheck(options),
+          patientConfirmation: patientConfirmationCheck(options),
         },
       };
     } catch {
@@ -326,6 +337,7 @@ export function buildApp(options: BuildAppOptions = {}) {
           erpPlatform: erpPlatformCheck(options),
           clinicErpHttp: clinicErpHttpCheck(options),
           clinicalWriteStores: clinicalWriteStoresCheck(options),
+          patientConfirmation: patientConfirmationCheck(options),
         },
       });
     }

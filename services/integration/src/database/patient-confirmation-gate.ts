@@ -1,0 +1,185 @@
+import { createHash } from "node:crypto";
+import type {
+  PatientConfirmationEncounterBindingInput,
+  PatientConfirmationIssueInput,
+  PatientConfirmationReceipt,
+} from "../domain/patient-confirmation.js";
+import { AppError } from "../errors.js";
+import type { PatientConfirmationGate } from "../ports/patient-confirmation-gate.js";
+import type { TransactionalSqlExecutor } from "./encounter-note-repository.js";
+
+const RECEIPT_TTL_MS = 5 * 60 * 1000;
+
+interface ReceiptRow {
+  id: string;
+  tenant_id: string;
+  clinic_id: string;
+  actor_id: string;
+  patient_id: string;
+  encounter_idempotency_key_hash: string | null;
+  expires_at: Date | string;
+}
+
+function hashKey(value: string): string {
+  return createHash("sha256").update(value).digest("hex");
+}
+
+function issueKeyHash(input: PatientConfirmationIssueInput): string {
+  return hashKey(
+    [
+      input.context.tenantId,
+      input.context.clinicId,
+      input.actorId,
+      input.patientId,
+      input.idempotencyKey,
+    ].join(":"),
+  );
+}
+
+function expiryTime(value: Date | string): number {
+  return value instanceof Date ? value.getTime() : Date.parse(value);
+}
+
+function asReceipt(row: ReceiptRow): PatientConfirmationReceipt {
+  const expiresAt =
+    row.expires_at instanceof Date
+      ? row.expires_at.toISOString()
+      : new Date(row.expires_at).toISOString();
+  return {
+    id: row.id,
+    patientId: row.patient_id,
+    expiresAt,
+  };
+}
+
+function isExpired(row: ReceiptRow, now: Date): boolean {
+  return expiryTime(row.expires_at) <= now.getTime();
+}
+
+/**
+ * Durable workflow gate. Stores no demographics, search criteria or FHIR
+ * resources. Production HTTP must use this adapter, not the in-memory gate.
+ */
+export class PostgresPatientConfirmationGate implements PatientConfirmationGate {
+  constructor(
+    private readonly database: TransactionalSqlExecutor,
+    private readonly now: () => Date = () => new Date(),
+  ) {}
+
+  async issue(
+    input: PatientConfirmationIssueInput,
+  ): Promise<PatientConfirmationReceipt> {
+    const now = this.now();
+    const issueHash = issueKeyHash(input);
+
+    return this.database.transaction(async (transaction) => {
+      const existing = await transaction.query<ReceiptRow>(
+        `SELECT id, tenant_id, clinic_id, actor_id, patient_id,
+                encounter_idempotency_key_hash, expires_at
+         FROM patient_confirmation_receipt
+         WHERE tenant_id = $1 AND clinic_id = $2 AND issue_key_hash = $3
+         FOR UPDATE`,
+        [input.context.tenantId, input.context.clinicId, issueHash],
+      );
+      const row = existing.rows[0];
+      if (row && !isExpired(row, now)) {
+        return asReceipt(row);
+      }
+      if (row) {
+        await transaction.query(
+          `DELETE FROM patient_confirmation_receipt
+           WHERE tenant_id = $1 AND clinic_id = $2 AND id = $3`,
+          [input.context.tenantId, input.context.clinicId, row.id],
+        );
+      }
+
+      const expiresAt = new Date(now.getTime() + RECEIPT_TTL_MS);
+      await transaction.query(
+        `INSERT INTO patient_confirmation_receipt (
+           id, tenant_id, clinic_id, actor_id, patient_id,
+           issue_key_hash, expires_at
+         ) VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+        [
+          input.confirmationId,
+          input.context.tenantId,
+          input.context.clinicId,
+          input.actorId,
+          input.patientId,
+          issueHash,
+          expiresAt,
+        ],
+      );
+      return {
+        id: input.confirmationId,
+        patientId: input.patientId,
+        expiresAt: expiresAt.toISOString(),
+      };
+    });
+  }
+
+  async bindToEncounter(
+    input: PatientConfirmationEncounterBindingInput,
+  ): Promise<void> {
+    const now = this.now();
+    const encounterKeyHash = hashKey(input.encounterIdempotencyKey);
+
+    await this.database.transaction(async (transaction) => {
+      const found = await transaction.query<ReceiptRow>(
+        `SELECT id, tenant_id, clinic_id, actor_id, patient_id,
+                encounter_idempotency_key_hash, expires_at
+         FROM patient_confirmation_receipt
+         WHERE tenant_id = $1 AND clinic_id = $2 AND id = $3
+         FOR UPDATE`,
+        [input.context.tenantId, input.context.clinicId, input.confirmationId],
+      );
+      const row = found.rows[0];
+      if (!row || isExpired(row, now)) {
+        throw new AppError(
+          409,
+          "PATIENT_CONFIRMATION_REQUIRED",
+          "请先在当前患者候选上完成并保持有效的人工作确认。",
+          false,
+        );
+      }
+
+      if (
+        row.actor_id !== input.actorId ||
+        row.patient_id !== input.patientId
+      ) {
+        throw new AppError(
+          403,
+          "PATIENT_CONFIRMATION_FORBIDDEN",
+          "当前患者确认不属于此用户、诊所范围或患者。",
+          false,
+        );
+      }
+
+      if (
+        row.encounter_idempotency_key_hash &&
+        row.encounter_idempotency_key_hash !== encounterKeyHash
+      ) {
+        throw new AppError(
+          409,
+          "PATIENT_CONFIRMATION_ALREADY_BOUND",
+          "该患者确认已绑定到另一项接诊请求。",
+          false,
+        );
+      }
+
+      if (!row.encounter_idempotency_key_hash) {
+        await transaction.query(
+          `UPDATE patient_confirmation_receipt
+           SET encounter_idempotency_key_hash = $1
+           WHERE tenant_id = $2 AND clinic_id = $3 AND id = $4
+             AND encounter_idempotency_key_hash IS NULL`,
+          [
+            encounterKeyHash,
+            input.context.tenantId,
+            input.context.clinicId,
+            input.confirmationId,
+          ],
+        );
+      }
+    });
+  }
+}

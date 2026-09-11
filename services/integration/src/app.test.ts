@@ -6,6 +6,8 @@ import type { DrugCatalogReader } from "./ports/drug-catalog-reader.js";
 import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
 import type { ErpNextBillingWriter } from "./ports/erpnext-billing-writer.js";
 import type { InventoryStatusReader } from "./ports/inventory-status-reader.js";
+import type { PatientConfirmationAuditRepository } from "./ports/patient-confirmation-audit-repository.js";
+import type { PatientConfirmationGate } from "./ports/patient-confirmation-gate.js";
 import type { PrescriptionDraftRepository } from "./ports/prescription-draft-repository.js";
 import type { PrincipalResolver } from "./ports/principal-resolver.js";
 import { buildApp } from "./app.js";
@@ -159,6 +161,7 @@ describe("integration health", () => {
         erpPlatform: "unconfigured",
         clinicErpHttp: "unconfigured",
         clinicalWriteStores: "unconfigured",
+        patientConfirmation: "unconfigured",
       },
     });
   });
@@ -193,6 +196,7 @@ describe("integration health", () => {
         erpPlatform: "configured",
         clinicErpHttp: "unconfigured",
         clinicalWriteStores: "unconfigured",
+        patientConfirmation: "unconfigured",
       },
     });
   });
@@ -242,6 +246,22 @@ describe("integration health", () => {
     const response = await app.inject({ method: "GET", url: "/health/ready" });
     expect(response.statusCode).toBe(200);
     expect(response.json().checks.clinicalWriteStores).toBe("unconfigured");
+  });
+
+  it("reports patient confirmation as configured when assembled", async () => {
+    const app = buildApp({
+      clinicalGateway: createGateway(),
+      principalResolver: doctor,
+      runtimeResolverMode: "test_injected",
+      protectedTrafficReady: true,
+      patientConfirmationGate: {} as PatientConfirmationGate,
+      patientConfirmationAuditRepository:
+        {} as PatientConfirmationAuditRepository,
+    });
+    apps.push(app);
+    const response = await app.inject({ method: "GET", url: "/health/ready" });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().checks.patientConfirmation).toBe("configured");
   });
 
   it("replaces an unsafe correlation id", async () => {
