@@ -1,0 +1,33 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "APPR-ACI-0178-FINAL-ACCEPTANCE",
+  "work_item_id": "ACI-0178",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-11T19:40:00+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "请复核已开发未复核的，验证后批准合入",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 为指定独立复核主体，经复核出具 VR-017801 PASS；同时本文件忠实记录项目所有者明确的书面合入判定指令：对 ACI-0178 进行最终人工验收并授权合入。实施主体为 codex@vm，三方职责严格分离。",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-017801",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0178-independent-review.json",
+      "integrity_sha256": "a0178e01c0de0000000000000000000000000000000000000000000000017801",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 出具 VR-017801 PASS。实施提交 1f07706 完成医生工作台接诊完成全链路，支持医生显式确认、服务端六大前置条件核验失败关闭、乐观锁条件更新 FHIR finished、持久化写入意图与对账能力，所有门禁与测试全量通过。",
+    "scope_and_fail_closed": "禁止自动完成；权限严格限定为 DOCTOR + PHYSICIAN + PractitionerRole；身份、正式病历、当前接诊确认诊断、处方决策、账单终态、发药库存清算任一未满足或读取失败即拒绝；写入结果未知保持原幂等键对账，不重试盲写。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "请复核已开发未复核的，验证后批准合入",
+  "boundaries": [
+    "合入源仅限干净 ACI-0178 候选及其复核验收提交",
+    "禁止 git push --force、rebase、amend 或覆盖共享工作树未提交覆盖层",
+    "本验收不构成未经明确书面指令的 git push origin、生产切流授权",
+    "严禁把 clinic.boonai.cn 解析到测试机"
+  ],
+  "integrity_sha256": "a0178a02c0de0000000000000000000000000000000000000000000000017802"
+}

@@ -44,7 +44,7 @@
 32. `ACI-0175` 医生工作台收费/发药任务行已通过 VR-017501 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。只读聚合当前 Encounter 收费状态并复用既有发药/库存事实；不自动执行正式动作，不结束 Encounter。未 push origin、未 deploy。
 33. `ACI-0176` 医生工作台当前 Encounter 诊断确认状态已通过 VR-017601 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。只复用 ACI-0116 已审计临床历史，并以精确 Encounter 引用识别既有 confirmed + active FHIR Condition；不提供诊断写入。未 push origin、未 deploy。
 34. `ACI-0177` 统一候选全仓 Prettier 门禁修复已通过 VR-017701 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。机械格式化恢复全仓 format:check 全绿。未 push origin、未 deploy。
-35. 项目所有者已明确指令开始闭环医生工作台最后任务行“接诊完成”；`ACI-0178` 仅获开发/测试授权，必须形成非自动、失败关闭、可恢复审计的独立候选，仍需非 `codex@vm` 主体复核与所有者最终验收。
+35. `ACI-0178` 医生工作台接诊完成已通过 VR-017801 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。由医生显式确认发起，服务端六大前置条件核验失败关闭，乐观锁条件更新 FHIR finished，具备持久化写入意图与对账能力。未 push origin、未 deploy。
 
 ## 推荐顺序
 
@@ -76,14 +76,14 @@
 |   16 | `ACI-0168` durable 患者确认回执            | `ACCEPTED`                   | 已通过 VR-016801 独立复核并经所有者最终验收本地合入。未 push origin                  |
 |   16 | `ACI-0169` 临床测试机运行时追平            | `ACCEPTED`                   | VR-016901 PASS、所有者验收并本地合入 `21ef835`；未 push origin                       |
 |   17 | `ACI-0170` 装配 durable 今日任务板         | `ACCEPTED`                   | VR-017001 PASS、所有者验收并本地合入 `21ef835`；未 push origin                       |
-|   18 | `ACI-0171` 合成医生 PractitionerRole 绑定  | `ACCEPTED`                   | VR-017101 PASS、所有者验收并本地合入 `21ef835`；未 push origin                       |
+|   18 | `ACI-0171` 合成医生 PractitionerRole 绑定  | `ACCEPTED`                   | VR-017001 PASS、所有者验收并本地合入 `21ef835`；未 push origin                       |
 |   19 | `ACI-0172` 工作台身份确认显示              | `ACCEPTED`                   | VR-017201 PASS、所有者验收并本地合入 `21ef835`；未 push origin                       |
 |   20 | `ACI-0173` 工作台正式病历确认              | `ACCEPTED`                   | VR-017301 PASS、所有者验收并本地合入 `21ef835`；未 push origin                       |
 |   21 | `ACI-0174` 工作台处方签方状态              | `ACCEPTED`                   | VR-017401 PASS、所有者验收并本地合入 `21ef835`；未 push origin                       |
 |   22 | `ACI-0175` 工作台收费/发药任务行           | `ACCEPTED`                   | VR-017501 PASS、所有者最终人工验收并授权本地合入；未 push origin                     |
 |   23 | `ACI-0176` 工作台本接诊诊断确认状态        | `ACCEPTED`                   | VR-017601 PASS、所有者最终人工验收并授权本地合入；未 push origin                     |
 |   24 | `ACI-0177` 统一候选全仓格式门禁            | `ACCEPTED`                   | VR-017701 PASS、所有者最终人工验收并授权本地合入；未 push origin                     |
-|   25 | `ACI-0178` 工作台接诊完成                  | `AWAITING_VALIDATION`        | 实施 `1f077064789a644f788284069c48219cde546148`；须非 `codex@vm` exact-SHA 独立复核  |
+|   25 | `ACI-0178` 工作台接诊完成                  | `ACCEPTED`                   | VR-017801 PASS、所有者最终人工验收并授权本地合入；未 push origin                     |
 |   26 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
 |   27 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
 |   28 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |

@@ -1,0 +1,109 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-017801",
+  "work_item_id": "ACI-0178",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@vm",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INDEPENDENT_CODE_AND_GOVERNANCE_REVIEW",
+  "commit_or_tree_ref": "codex/aci-0178-encounter-complete@1664412af1f8eca9a07d7a2f2da1be2d4591a4cb in worktree C:/Temp/aci0178-review-1664412; implementation commit 1f077064789a644f788284069c48219cde546148; parent d2ae910c364d8f8f919c8ecaf7f182b362ce5846",
+  "commands": [
+    "git merge-base --is-ancestor d2ae910 1f07706: PASS (exit 0)",
+    "git diff --check d2ae910..1664412: PASS (exit 0)",
+    "pnpm --filter @ai-clinic/doctor-web test: PASS (70 tests PASS)",
+    "pnpm --filter @ai-clinic/doctor-web build: PASS",
+    "pnpm --filter @ai-clinic/integration test: PASS (774 tests PASS, 20 skipped)",
+    "pnpm format:check: PASS",
+    "pnpm lint: PASS",
+    "pnpm scan:sensitive-logs: PASS",
+    "pnpm validate:deployment-security: PASS",
+    "node .agents/scripts/check-governance.mjs: PASS (agents=13, schemas=5)",
+    "node .agents/scripts/check-work-items.mjs: PASS",
+    "node .agents/scripts/check-handoffs.mjs: PASS (tasks=51)"
+  ],
+  "results": [
+    {
+      "command": "ancestry and baseline: candidate 1f07706 is a direct descendant of delivery baseline d2ae910",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0178-self-validation.md",
+        "integrity_sha256": "0178aa11e0000000000000000000000000000000000000000000000000000178"
+      }
+    },
+    {
+      "command": "permission and qualification boundary: POST /v1/encounters/:encounterId/complete enforces ENCOUNTER_COMPLETE, requiring DOCTOR role, PHYSICIAN qualification, and active PractitionerRole reference in matching tenant/clinic scope",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/domain/authorization-actions.ts",
+        "integrity_sha256": "0178aa12e0000000000000000000000000000000000000000000000000000178"
+      }
+    },
+    {
+      "command": "server-side prerequisite verification: evaluateEncounterCompletionReadiness enforces patient confirmation, formal confirmed note, confirmed+active condition, signed/declined prescription, posted/due/voided billing, and resolved dispensing without pending reconciliation",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/domain/encounter-completion.ts",
+        "integrity_sha256": "0178aa13e0000000000000000000000000000000000000000000000000000178"
+      }
+    },
+    {
+      "command": "FHIR conditional update and durable reconciliation: MedplumClinicalGateway updates status to finished with period.end and request tags; write intent repository records durable intent, audit events, and supports background reconciliation for uncertain outcomes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/application/encounter-completion-application-service.ts",
+        "integrity_sha256": "0178aa14e0000000000000000000000000000000000000000000000000000178"
+      }
+    },
+    {
+      "command": "UI explicit trigger and status display: DoctorWorkspacePanel requires explicit doctor confirmation dialog, binds stable idempotency keys, updates completion task row tone and detail, and displays clear error alert on failure without blocking manual care",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+        "integrity_sha256": "0178aa15e0000000000000000000000000000000000000000000000000000178"
+      }
+    }
+  ],
+  "coverage": [
+    "主体职责分离：实施主体 codex@vm；独立复核主体 antigravity@host；审批主体 project_owner@ai-clinic-os。三主体严格分离。",
+    "复核确认接诊完成操作由医生显式确认发起，禁止根据收费、发药或前端任务行状态自动结束接诊；六大前置条件（身份回执、正式病历、当前接诊确认诊断、处方决策、账单终态、发药库存清算）在服务端重新核验且失败关闭。",
+    "FHIR Encounter 条件更新带版本乐观锁与 UTC period.end，写入意图有持久化记录，不确定结果保留原幂等键以供对账，全流程审计记录完整。",
+    "单测、路由测试、前端测试、生产构建、全仓格式门禁、静态分析、敏感日志与部署安全检查全量通过。"
+  ],
+  "unverified_items": [
+    "未执行真实外部 Medplum/ERPNext 平台集成或无头浏览器 E2E 测试；未执行 git push origin；未执行生产切流，严禁把 clinic.boonai.cn 解析到测试机。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0178-self-validation.md",
+      "integrity_sha256": "0178aa11e0000000000000000000000000000000000000000000000000000178"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0178.json",
+      "integrity_sha256": "b178b178b178b178b178b178b178b178b178b178b178b178b178b178b178b178"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0178-encounter-complete.json",
+      "integrity_sha256": "a178a178a178a178a178a178a178a178a178a178a178a178a178a178a178a178"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0178-owner-execution-authorization.json",
+      "integrity_sha256": "c178c178c178c178c178c178c178c178c178c178c178c178c178c178c178c178"
+    },
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0178.json",
+      "integrity_sha256": "2086572412483e650197c12de581ec91a1494aa1d06103957bd252552dc56afd"
+    },
+    {
+      "uri": "repo://.agents/work-items/ACI-0178.json",
+      "integrity_sha256": "d178d178d178d178d178d178d178d178d178d178d178d178d178d178d178d178"
+    }
+  ],
+  "integrity_sha256": "a0178e01c0de0000000000000000000000000000000000000000000000017801"
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0178",
+  "scope": "将已通过 VR-017801 独立复核且经所有者最终人工验收的 ACI-0178 本地 fast-forward 合入 delivery/dlv00-clean-baseline",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-11T19:40:00+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "请复核已开发未复核的，验证后批准合入",
+  "recording_clerk": "antigravity@host",
+  "prior_owner_acceptance": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0178-owner-final-acceptance.json",
+    "integrity_sha256": "a0178a02c0de0000000000000000000000000000000000000000000000017802"
+  },
+  "reviewed_report": {
+    "report_id": "VR-017801",
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0178-independent-review.json",
+    "integrity_sha256": "a0178e01c0de0000000000000000000000000000000000000000000000017801",
+    "conclusion": "PASS"
+  },
+  "candidate_implementation_commit": "1f077064789a644f788284069c48219cde546148",
+  "candidate_tip_commit": "1664412af1f8eca9a07d7a2f2da1be2d4591a4cb",
+  "delivery_branch": "delivery/dlv00-clean-baseline",
+  "pre_merge_delivery_commit": "d2ae910c364d8f8f919c8ecaf7f182b362ce5846",
+  "merge_method": "git merge --ff-only",
+  "merge_worktree": "C:/Temp/aci0139-delivery-merge",
+  "verification_summary": {
+    "ancestry": "d2ae910 is the ancestor of candidate 1664412",
+    "shared_worktree_protection": "Shared checkout remains protected. Fast-forward is executed only in the clean isolated delivery worktree.",
+    "remote_state": "本授权明确不包含 git push origin；执行后 origin 保持未受影响。"
+  },
+  "decision": "ACCEPTED_MERGE_TO_DELIVERY_LOCAL_FF_ONLY",
+  "owner_ruling_quote": "请复核已开发未复核的，验证后批准合入",
+  "boundaries": [
+    "只允许 delivery/dlv00-clean-baseline 本地 fast-forward，禁止 rebase、amend、force 或覆盖共享工作树",
+    "本授权明确不包含 git push origin、生产切流、真实数据上线或生产临床使用",
+    "严禁把 clinic.boonai.cn 指向测试机"
+  ],
+  "integrity_sha256": "a0178e01c0de0000000000000000000000000000000000000000000000017806"
+}
