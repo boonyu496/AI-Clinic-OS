@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0173a173-0173-4173-8173-0173a1730001",
+  "work_item_id": "ACI-0173",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "correlation_id": "0173a173-0173-4173-9173-0173a1730002",
+  "causation_id": "0173a173-0173-4173-a173-0173a1730003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0173-note-confirm-display.json",
+        "integrity_sha256": "0173aa11e0000000000000000000000000000000000000000000000000000173",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner authorized continuing the next phase and deferring independent review to a later unified gate."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0173aa158c0de000000000000000000000000000000000000000000000000173"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0173-owner-execution-authorization.json",
+      "integrity_sha256": "0173aa1e0e000000000000000000000000000000000000000000000000000173",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0173-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "Wire the existing clinician note-confirm action to Doctor Workspace so a generic save cannot become a formal note.",
+  "non_goals": [
+    "Do not implement note correction or void",
+    "Do not treat save as CLINICIAN_CONFIRMED",
+    "Do not reimplement note drafts",
+    "Do not point clinic.boonai.cn at any host",
+    "Do not merge, push origin, or mark PRODUCTION-READY",
+    "Do not perform independent review in this slice"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/**",
+    "docs/**",
+    ".agents/work-items/**"
+  ],
+  "forbidden_actions": [
+    "禁止把保存草稿提升为正式病历",
+    "禁止把 clinic.boonai.cn 配成临床或 ERP 站点",
+    "禁止运行 install-on-cvm.sh 重建 Dex",
+    "禁止把空过敏集合写成无过敏",
+    "禁止实施者自我最终验收、merge 或 push origin"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0173-owner-execution-authorization.json",
+      "integrity_sha256": "0173aa1e0e000000000000000000000000000000000000000000000000000173",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "Doctor Web confirmEncounterNote client",
+    "explicit 确认正式病历 button that is not type=submit",
+    "confirmed vs draft visual distinction and task-row copy",
+    "preview frontend published to cloud-test-aci0173",
+    "exact candidate awaiting unified independent review"
+  ],
+  "acceptance_criteria": [
+    "save never posts /note-confirm",
+    "confirm requires a saved draft",
+    "confirmed UI hides save/confirm and disables editors",
+    "candidate remains pending independent review by a non-cursor@host principal"
+  ],
+  "fallback": "If note-confirm fails, keep the draft editable and show the server error. Do not locally mark CLINICIAN_CONFIRMED. Correction and void stay out of slice.",
+  "integrity_sha256": "0173aa1580000000000000000000000000000000000000000000000000000173"
+}

@@ -1,3 +1,4 @@
+| ACI-0173 | AWAITING_VALIDATION | cursor@host 实施者自证 TESTED；候选 `0ec62be33f60c308475ebd6bec08ef77bece1302`（`cursor/aci-0173-note-confirm`）。独立复核与 ACI-0169 至 ACI-0172 一并延后。未 push origin。 |
 | ACI-0172 | AWAITING_VALIDATION | cursor@host 实施者自证 TESTED；候选 `1072a694da931fcc82d11f012c2f7fddf09bc73c`（`cursor/aci-0172-identity-confirmation-display`）。独立复核与 ACI-0169/0170/0171 一并延后。未 push origin。 |
 | ACI-0171 | AWAITING_VALIDATION | cursor@host 实施者自证 TESTED；候选 `2b200d1b79392b0d5577e5ec202ff0300f20a3e8`（`cursor/aci-0171-practitioner-role-binding`）。合成机资格前缀 `PractitionerRole`。独立复核与 ACI-0169/0170 一并延后。未 push origin。 |
 | ACI-0170 | AWAITING_VALIDATION | cursor@host 实施者自证 TESTED；候选 `7c76f208d0165d1d6a47cc7a0199629b71bd80a1`（`cursor/aci-0170-today-board-runtime`）。合成机 `todayBoard=configured`。独立复核按所有者指令与 ACI-0169 一并延后。未 push origin。 |

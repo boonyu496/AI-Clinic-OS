@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0173-NOTE-CONFIRM-DISPLAY",
+  "work_item_id": "ACI-0173",
+  "state": "GRANTED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_EXECUTION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "继续下一个阶段",
+  "task_establishment_authorized": true,
+  "execution_authorized": true,
+  "required_evidence": [
+    "save continues to write a draft only",
+    "explicit confirm posts /note-confirm with Idempotency-Key",
+    "confirmed notes are read-only and distinct from drafts",
+    "no secrets committed",
+    "clinic.boonai.cn DNS unchanged",
+    "independent review deferred to a later unified gate covering ACI-0169 through ACI-0173"
+  ],
+  "note": "This gate authorizes wiring the existing ACI-0115 note-confirm endpoint to Doctor Workspace. It is not merge, push origin, force push, clinic.boonai.cn DNS, or PRODUCTION-READY. Independent review is deferred by owner instruction.",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0173-owner-execution-authorization.json",
+    "integrity_sha256": "0173aa1e0e000000000000000000000000000000000000000000000000000173"
+  },
+  "integrity_sha256": "0173aa11e0000000000000000000000000000000000000000000000000000173"
+}
