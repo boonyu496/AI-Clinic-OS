@@ -203,21 +203,21 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
             false,
           );
         }
+        const nextOriginalAiSnapshotHash =
+          current.original_ai_snapshot_hash ??
+          (sourceType === "AI_GENERATED" ? contentHash : null);
         const updated = await tx.query<PrescriptionDraftRow>(
           `UPDATE prescription_draft
            SET patient_id = $4, status = $5, version = version + 1, author_id = $6,
                lines_json = $7::jsonb, content_hash = $8, source_type = $9,
-               original_ai_snapshot_hash = CASE
-                 WHEN $9 = 'AI_GENERATED' AND original_ai_snapshot_hash IS NULL THEN $8
-                 ELSE original_ai_snapshot_hash
-               END,
-               safety_overall_outcome = NULL, safety_content_hash = NULL,
-               safety_result_hash = NULL, safety_rule_pack_id = NULL,
-               safety_rule_pack_version = NULL, safety_rule_pack_content_hash = NULL,
-               safety_evaluated_at = NULL, decline_reason_code = NULL,
-               decline_reason_detail = NULL, sign_acknowledgment_code = NULL,
-               sign_acknowledgment_text = NULL, idempotency_key_hash = $10,
-               last_correlation_id = $11, updated_at = CURRENT_TIMESTAMP
+               original_ai_snapshot_hash = $10, safety_overall_outcome = NULL,
+               safety_content_hash = NULL, safety_result_hash = NULL,
+               safety_rule_pack_id = NULL, safety_rule_pack_version = NULL,
+               safety_rule_pack_content_hash = NULL, safety_evaluated_at = NULL,
+               decline_reason_code = NULL, decline_reason_detail = NULL,
+               sign_acknowledgment_code = NULL, sign_acknowledgment_text = NULL,
+               idempotency_key_hash = $11, last_correlation_id = $12,
+               updated_at = CURRENT_TIMESTAMP
            WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3
            RETURNING ${RETURNING_COLUMNS}`,
           [
@@ -230,6 +230,7 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
             JSON.stringify(draft.lines),
             contentHash,
             sourceType,
+            nextOriginalAiSnapshotHash,
             idempotencyHash,
             input.correlationId,
           ],
@@ -243,12 +244,7 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
            author_id, lines_json, content_hash, source_type,
            original_ai_snapshot_hash, idempotency_key_hash, last_correlation_id
          ) VALUES (
-           $1, $2, $3, $4, $5, $6, 1, $7, $8::jsonb, $9, $10,
-           CASE
-             WHEN $10 = 'AI_GENERATED' THEN $9::character(64)
-             ELSE NULL::character(64)
-           END,
-           $11, $12
+           $1, $2, $3, $4, $5, $6, 1, $7, $8::jsonb, $9, $10, $11, $12, $13
          )
          RETURNING ${RETURNING_COLUMNS}`,
         [
@@ -262,6 +258,7 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
           JSON.stringify(draft.lines),
           contentHash,
           sourceType,
+          sourceType === "AI_GENERATED" ? contentHash : null,
           idempotencyHash,
           input.correlationId,
         ],
