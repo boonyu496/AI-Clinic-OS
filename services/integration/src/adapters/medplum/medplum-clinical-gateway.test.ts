@@ -177,6 +177,18 @@ class FakeTransport implements MedplumTransport {
     return this.conditions;
   }
 
+  createdCondition: Condition | undefined;
+  async conditionalCreateCondition(
+    condition: Condition,
+  ): Promise<IdentifiedCondition> {
+    this.createdCondition = condition;
+    return {
+      ...condition,
+      id: "condition-created",
+      meta: { ...condition.meta, versionId: "1" },
+    };
+  }
+
   async readAllergy(): Promise<IdentifiedAllergy> {
     return this.allergyToRead;
   }
@@ -1500,6 +1512,43 @@ describe("Medplum clinical gateway", () => {
           recordedDate: "2026-01-02T00:00:00.000Z",
         },
       ],
+    );
+  });
+
+  it("creates a FHIR Condition bound to the encounter", async () => {
+    const transport = new FakeTransport();
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    const result = await gateway.createCondition({
+      context,
+      patientId: "patient-1",
+      actor: {
+        id: "doc-1",
+        role: "DOCTOR",
+        practitionerRoleReference: "PractitionerRole/role-1",
+      },
+      condition: {
+        encounterId: "encounter-1",
+        code: [
+          {
+            system: "http://hl7.org/fhir/sid/icd-10",
+            code: "I10",
+            display: "原发性高血压",
+          },
+        ],
+        clinicalStatus: "active",
+        verificationStatus: "confirmed",
+      },
+      idempotencyReference: "idem-cond-1",
+    });
+    expect(result.id).toBe("condition-created");
+    expect(result.encounterId).toBe("encounter-1");
+    expect(result.clinicalStatus).toBe("active");
+    expect(result.verificationStatus).toBe("confirmed");
+    expect(transport.createdCondition?.subject?.reference).toBe(
+      "Patient/patient-1",
+    );
+    expect(transport.createdCondition?.encounter?.reference).toBe(
+      "Encounter/encounter-1",
     );
   });
 

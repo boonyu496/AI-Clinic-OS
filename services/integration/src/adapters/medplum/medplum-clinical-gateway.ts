@@ -14,7 +14,10 @@ import type {
   OperationOutcome,
   Patient,
 } from "@medplum/fhirtypes";
-import type { ConditionDto } from "../../domain/clinical-history.js";
+import type {
+  ConditionDto,
+  ConditionRecordInput,
+} from "../../domain/clinical-history.js";
 import type {
   AllergyCorrectionInput,
   AllergyDto,
@@ -120,6 +123,10 @@ export interface MedplumTransport {
   searchConditions(
     query: Record<string, string | number>,
   ): Promise<IdentifiedCondition[]>;
+  conditionalCreateCondition(
+    condition: Condition,
+    query: string,
+  ): Promise<IdentifiedCondition>;
   readAllergy(id: string): Promise<IdentifiedAllergy>;
   conditionalCreateAllergy(
     allergy: AllergyIntolerance,
@@ -282,6 +289,14 @@ class AuthenticatedMedplumTransport implements MedplumTransport {
   ): Promise<IdentifiedCondition[]> {
     await this.authenticate();
     return [...(await this.client.searchResources("Condition", query))];
+  }
+
+  async conditionalCreateCondition(
+    condition: Condition,
+    query: string,
+  ): Promise<IdentifiedCondition> {
+    await this.authenticate();
+    return this.client.createResourceIfNoneExist(condition, query);
   }
 
   async readAllergy(id: string): Promise<IdentifiedAllergy> {
@@ -1825,6 +1840,70 @@ export class MedplumClinicalGateway
           referenceId(item.subject?.reference, "Patient") === patientId,
       )
       .map(toConditionDto);
+  }
+
+  async createCondition(input: {
+    context: RequestContext;
+    patientId: string;
+    actor: ClinicalActor;
+    condition: ConditionRecordInput;
+    idempotencyReference: string;
+  }): Promise<ConditionDto> {
+    const condition: Condition = {
+      resourceType: "Condition",
+      meta: { tag: requestTag(input.context, input.idempotencyReference) },
+      clinicalStatus: {
+        coding: [
+          {
+            system: CONDITION_CLINICAL_STATUS_SYSTEM,
+            code: input.condition.clinicalStatus ?? "active",
+          },
+        ],
+      },
+      verificationStatus: {
+        coding: [
+          {
+            system: CONDITION_VERIFICATION_STATUS_SYSTEM,
+            code: input.condition.verificationStatus ?? "confirmed",
+          },
+        ],
+      },
+      category: [
+        {
+          coding: [
+            {
+              system:
+                "http://terminology.hl7.org/CodeSystem/condition-category",
+              code: "encounter-diagnosis",
+              display: "Encounter Diagnosis",
+            },
+          ],
+        },
+      ],
+      code: {
+        coding: input.condition.code.map((item) => ({
+          system: item.system,
+          code: item.code,
+          ...(item.display ? { display: item.display } : {}),
+        })),
+      },
+      subject: { reference: `Patient/${input.patientId}` },
+      encounter: { reference: `Encounter/${input.condition.encounterId}` },
+      asserter: { reference: input.actor.practitionerRoleReference },
+      recordedDate: new Date().toISOString(),
+      ...(input.condition.note
+        ? { note: [{ text: input.condition.note }] }
+        : {}),
+    };
+    const created = await this.fromMedplum(() =>
+      this.transport.conditionalCreateCondition(
+        condition,
+        `_tag=${encodeURIComponent(
+          `${REQUEST_TAG_SYSTEM}|${input.idempotencyReference}`,
+        )}`,
+      ),
+    );
+    return toConditionDto(created);
   }
 
   async readAllergy(

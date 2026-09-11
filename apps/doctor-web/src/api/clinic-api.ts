@@ -1019,6 +1019,55 @@ export async function getClinicalHistory(
   return toClinicalHistoryView(response.data.history);
 }
 
+export interface ConfirmConditionInput {
+  code: Array<{ system: string; code: string; display?: string }>;
+  clinicalStatus?:
+    "active" | "recurrence" | "relapse" | "inactive" | "remission" | "resolved";
+  verificationStatus?:
+    "confirmed" | "provisional" | "differential" | "unconfirmed";
+  note?: string;
+}
+
+export async function confirmEncounterCondition(
+  encounterId: string,
+  input: ConfirmConditionInput,
+): Promise<ClinicalHistoryFact> {
+  const response = await apiRequest<{
+    data: {
+      item: {
+        id: string;
+        version: string;
+        encounterId?: string;
+        verificationStatus: string;
+        clinicalStatus?: string;
+        code: Array<{ system: string; code: string; display?: string }>;
+        recordedDate?: string;
+      };
+    };
+  }>(`/v1/encounters/${encodeURIComponent(encounterId)}/conditions`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": `cond-${encounterId}-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`,
+    },
+    body: JSON.stringify({
+      encounterId,
+      code: input.code,
+      clinicalStatus: input.clinicalStatus ?? "active",
+      verificationStatus: input.verificationStatus ?? "confirmed",
+      ...(input.note ? { note: input.note } : {}),
+    }),
+  });
+  const item = response.data.item;
+  const display = item.code.map((c) => c.display || c.code).join(", ");
+  return {
+    id: item.id,
+    summary: display || "未命名诊断",
+    ...(item.recordedDate ? { recordedAt: item.recordedDate } : {}),
+    statusLabel: item.verificationStatus === "confirmed" ? "已确认" : "待确认",
+  };
+}
+
 export async function getClinicalScribeCapability(
   encounterId: string,
 ): Promise<ClinicalScribeCapability> {

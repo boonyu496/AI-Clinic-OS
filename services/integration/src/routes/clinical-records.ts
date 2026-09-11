@@ -11,6 +11,7 @@ import {
   vitalSignCorrectionInputSchema,
   vitalSignInputSchema,
 } from "../domain/clinical-records.js";
+import { conditionRecordInputSchema } from "../domain/clinical-history.js";
 import { authorizationActionIds } from "../domain/authorization-actions.js";
 import type {
   AuthenticatedPrincipal,
@@ -268,6 +269,29 @@ export function registerClinicalRecordRoutes(
       correlationId: request.id,
       idempotencyKey: idempotencyKeyFrom(request),
       vitalSign,
+    });
+    return { data: { item }, correlationId: request.id };
+  });
+
+  app.post("/v1/encounters/:encounterId/conditions", async (request) => {
+    const params = encounterParamsSchema.parse(request.params);
+    const condition = conditionRecordInputSchema.parse(request.body);
+    const authorized = await authorizedRequest(
+      request,
+      options,
+      authorizationActionIds.CONDITION_CONFIRM,
+      true,
+    );
+    const item = await authorized.service.confirmCondition({
+      context: authorized.context,
+      encounterId: params.encounterId,
+      actor: authorized.actor,
+      correlationId: request.id,
+      idempotencyKey: idempotencyKeyFrom(request),
+      condition: {
+        ...condition,
+        encounterId: params.encounterId,
+      },
     });
     return { data: { item }, correlationId: request.id };
   });

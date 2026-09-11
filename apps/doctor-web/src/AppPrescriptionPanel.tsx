@@ -118,10 +118,12 @@ function dispenseDisplayState(
 
 export function PrescriptionPanel({
   encounterId,
+  confirmedConditionCodes,
   onDispenseState,
   onWorkflowState,
 }: {
   encounterId: string;
+  confirmedConditionCodes?: string[];
   onDispenseState?: (state: DispenseWorkflowDisplayState) => void;
   onWorkflowState?: (state: PrescriptionWorkflowDisplayState) => void;
 }) {
@@ -522,8 +524,12 @@ export function PrescriptionPanel({
                   pregnancyLactation,
                   hepaticFunction: "NOT_ESTABLISHED",
                   renalFunction: "NOT_ESTABLISHED",
-                  conditionEstablishment: "NOT_ESTABLISHED",
-                  conditionCodes: [],
+                  conditionEstablishment:
+                    confirmedConditionCodes &&
+                    confirmedConditionCodes.length > 0
+                      ? "ESTABLISHED"
+                      : "NOT_ESTABLISHED",
+                  conditionCodes: confirmedConditionCodes ?? [],
                   currentMedicationCodes: [],
                   redFlagEstablishment,
                   redFlagCodes:

@@ -544,6 +544,110 @@ describe("Doctor Web patient slice", () => {
     expect(screen.getByText("合成高血压诊断")).toBeInTheDocument();
   });
 
+  it("allows a doctor to confirm an encounter condition and refreshes diagnosis state", async () => {
+    let historyRequested = 0;
+    const workspace = {
+      patient: {
+        id: "patient-7",
+        displayName: "张三",
+        identityConfirmation: "recorded" as const,
+      },
+      currentEncounter: {
+        id: "encounter-current",
+        patientId: "patient-7",
+        status: "in-progress" as const,
+        startedAt: "2026-08-19T01:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    };
+    const fetchMock = vi.fn((url: string, init?: RequestInit) => {
+      if (url.includes("/workspace")) {
+        return Promise.resolve(jsonResponse({ data: { workspace } }));
+      }
+      if (url.includes("/conditions") && init?.method === "POST") {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              item: {
+                id: "condition-new",
+                version: "1",
+                encounterId: "encounter-current",
+                verificationStatus: "confirmed",
+                clinicalStatus: "active",
+                code: [
+                  {
+                    system: "http://hl7.org/fhir/sid/icd-10",
+                    code: "J06.9",
+                    display: "急性上呼吸道感染",
+                  },
+                ],
+                recordedDate: "2026-09-11T12:00:00.000Z",
+              },
+            },
+          }),
+        );
+      }
+      if (url.includes("/clinical-history")) {
+        historyRequested += 1;
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              history: {
+                ...emptyClinicalHistory(),
+                overallAvailability:
+                  historyRequested > 1
+                    ? "CONFIRMED_FACT"
+                    : "NO_CONFIRMED_RECORD",
+                conditions: {
+                  availability:
+                    historyRequested > 1
+                      ? "CONFIRMED_FACT"
+                      : "NO_CONFIRMED_RECORD",
+                  items:
+                    historyRequested > 1
+                      ? [
+                          {
+                            id: "condition-new",
+                            encounterId: "encounter-current",
+                            clinicalStatus: "active",
+                            verificationStatus: "confirmed",
+                            code: [
+                              {
+                                system: "http://hl7.org/fhir/sid/icd-10",
+                                code: "J06.9",
+                                display: "急性上呼吸道感染",
+                              },
+                            ],
+                          },
+                        ]
+                      : [],
+                },
+              },
+            },
+          }),
+        );
+      }
+      return Promise.resolve(jsonResponse({ data: { note: null } }));
+    });
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+
+    render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
+
+    expect(
+      await screen.findByText("接诊临床诊断（FHIR Condition 签署）"),
+    ).toBeInTheDocument();
+    const confirmButton = screen.getByRole("button", {
+      name: "确认签署当前诊断",
+    });
+    fireEvent.click(confirmButton);
+
+    expect(
+      await screen.findByText("已记录本接诊确认诊断（FHIR Condition）"),
+    ).toBeInTheDocument();
+  });
+
   it("shows recorded identity confirmation for this encounter without exposing a receipt id", async () => {
     const fetchMock = workspaceAndNoteFetch({
       patient: {

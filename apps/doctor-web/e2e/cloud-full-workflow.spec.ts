@@ -118,6 +118,17 @@ test.describe("Cloud Live Clinic Full E2E Workflow", () => {
     ).toBeVisible({ timeout: 10_000 });
     await expect(page.getByText("已医生确认（正式病历）")).toBeVisible();
 
+    // 5.1 临床诊断录入与医生显式签署确认（FHIR Condition 写入与任务行点亮）
+    const confirmDiagBtn = page.getByRole("button", {
+      name: "确认签署当前诊断",
+    });
+    if (await confirmDiagBtn.isVisible({ timeout: 3000 }).catch(() => false)) {
+      await confirmDiagBtn.click();
+      await expect(
+        page.getByText("已记录本接诊确认诊断（FHIR Condition）"),
+      ).toBeVisible({ timeout: 10_000 });
+    }
+
     // 6. 处方录入与医生显式签署
     const drugCodeInput = page.getByLabel("药品编码");
     if (await drugCodeInput.isVisible({ timeout: 3000 }).catch(() => false)) {
