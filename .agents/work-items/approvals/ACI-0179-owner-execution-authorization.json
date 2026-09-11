@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0179-EXEC-20260911",
+  "work_item_id": "ACI-0179",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-11T22:20:35+08:00",
+  "authorization_source": "direct owner instruction in the current Codex conversation",
+  "owner_instruction_summary": "你把复核未通过的修改好，然后我交给其他AI来复核。",
+  "recording_clerk": "codex@host",
+  "scope": "修复方向 2/3/4 候选复核中发现的凭据、Condition 正式写契约、RX-01 编码映射、恢复审计及严格浏览器 E2E 阻断，并生成待其他 AI 独立复核的干净候选。",
+  "authorized_actions": [
+    "建立 ACI-0179 高风险修复工单与隔离候选",
+    "修复 Condition 正式确认、Medplum 响应校验、审计与恢复契约",
+    "修复 Doctor Web 临床历史编码到 RX-01 的映射",
+    "移除 E2E 凭据回退并强化 P0 全链路断言",
+    "执行合成数据本地测试并生成待独立复核候选"
+  ],
+  "not_authorized": [
+    "不使用真实患者、生产身份、收费或库存数据",
+    "不登录或修改云测试机和真实外部系统",
+    "不自我最终验收，不创建 ValidationReport",
+    "不 merge、push origin、deploy 或标记 E2E-VERIFIED / PRODUCTION-READY"
+  ],
+  "final_acceptance_gate": "ACI-0179 exact candidate must receive an independent ValidationReport from a non-codex@host principal before project-owner acceptance or any later merge decision.",
+  "integrity_sha256": "c179c179c179c179c179c179c179c179c179c179c179c179c179c179c179c179"
+}

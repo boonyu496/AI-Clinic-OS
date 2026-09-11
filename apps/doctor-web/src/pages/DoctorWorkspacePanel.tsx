@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Button, Card, StatusBadge } from "@ai-clinic/ui";
+import { BillingPanel } from "../AppBillingPanel";
 import { ClinicalScribePanel } from "../AppClinicalScribePanel";
 import { PrescriptionPanel } from "../AppPrescriptionPanel";
 import {
   applyAiDraftToNoteDraft,
   ClinicApiError,
   completeEncounter,
+  confirmEncounterCondition,
   confirmEncounterNote,
   generateAiDraft,
   getEncounterBillingStatus,
@@ -23,11 +25,12 @@ import {
   type CompletedEncounter,
   type DoctorWorkspace,
   type EncounterNoteFormalState,
-  type EncounterBillingStatus,
   type EncounterSummary,
   type PatientSafetyProfile,
 } from "../api/clinic-api";
 import {
+  billingDisplayState,
+  confirmedConditionsForEncounter,
   billingWorkflowLabel,
   diagnosisWorkflowDisplayState,
   diagnosisWorkflowLabel,
@@ -746,20 +749,6 @@ function draftWorkflowLabel(state: DraftWorkflowState): string {
   )[state];
 }
 
-function billingDisplayState(
-  status: EncounterBillingStatus["status"],
-): BillingWorkflowDisplayState {
-  return (
-    {
-      NOT_STARTED: "not-started",
-      DRAFT: "draft",
-      PAYMENT_DUE: "payment-due",
-      PAID: "paid",
-      VOIDED: "voided",
-    } as const
-  )[status];
-}
-
 function clinicalHistoryAvailabilityLabel(
   availability: ClinicalHistoryAvailability,
 ): string {
@@ -823,6 +812,285 @@ function ClinicalHistorySectionView({
   );
 }
 
+const COMMON_DIAGNOSES = [
+  { code: "J06.9", display: "急性上呼吸道感染" },
+  { code: "I10", display: "原发性高血压" },
+  { code: "E11.9", display: "2型糖尿病" },
+  { code: "M10.9", display: "痛风" },
+  { code: "K29.7", display: "胃炎" },
+  { code: "J20.9", display: "急性支气管炎" },
+];
+
+function EncounterDiagnosisPanel({
+  encounterId,
+  currentConfirmedConditions,
+  onConditionConfirmed,
+}: {
+  encounterId: string;
+  currentConfirmedConditions: Array<{
+    id: string;
+    summary: string;
+    statusLabel: string;
+    recordedAt?: string;
+  }>;
+  onConditionConfirmed: () => void;
+}) {
+  const [selectedCode, setSelectedCode] = useState(
+    COMMON_DIAGNOSES[0]?.code ?? "J06.9",
+  );
+  const [customDisplay, setCustomDisplay] = useState("");
+  const [customCode, setCustomCode] = useState("");
+  const [isCustom, setIsCustom] = useState(false);
+  const [status, setStatus] = useState<"idle" | "saving" | "error" | "success">(
+    "idle",
+  );
+  const [errorMessage, setErrorMessage] = useState<string | undefined>();
+
+  async function handleConfirm(e: React.FormEvent) {
+    e.preventDefault();
+    const code = isCustom ? customCode.trim() : selectedCode;
+    const display = isCustom
+      ? customDisplay.trim()
+      : COMMON_DIAGNOSES.find((d) => d.code === selectedCode)?.display ||
+        selectedCode;
+
+    if (!code || !display) {
+      setErrorMessage("请选择或输入诊断编码与诊断名称");
+      return;
+    }
+
+    if (
+      !window.confirm(
+        `确定将【${display} (${code})】作为当前接诊的正式临床诊断签署并确认？签署后将作为法定事实写入 Medplum FHIR Condition。`,
+      )
+    ) {
+      return;
+    }
+
+    setStatus("saving");
+    setErrorMessage(undefined);
+    try {
+      await confirmEncounterCondition(encounterId, {
+        code: [
+          {
+            system: "http://hl7.org/fhir/sid/icd-10",
+            code,
+            display,
+          },
+        ],
+      });
+      setStatus("success");
+      onConditionConfirmed();
+    } catch (err) {
+      setStatus("error");
+      setErrorMessage(err instanceof Error ? err.message : "诊断确认签署失败");
+    }
+  }
+
+  return (
+    <div
+      className="encounter-diagnosis-panel"
+      style={{ display: "flex", flexDirection: "column", gap: "1rem" }}
+    >
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
+        <div>
+          <p className="eyebrow" style={{ margin: 0 }}>
+            Clinical Assessment
+          </p>
+          <h3 style={{ margin: 0 }}>接诊临床诊断（FHIR Condition 签署）</h3>
+        </div>
+        <StatusBadge
+          tone={currentConfirmedConditions.length > 0 ? "success" : "warning"}
+        >
+          {currentConfirmedConditions.length > 0
+            ? `已确认本接诊诊断 (${currentConfirmedConditions.length})`
+            : "待确认"}
+        </StatusBadge>
+      </div>
+
+      <p
+        style={{
+          margin: 0,
+          fontSize: "0.875rem",
+          color: "var(--color-text-secondary, #64748b)",
+        }}
+      >
+        诊断确认属于医师法定医疗动作。点击【确认签署当前诊断】后将作为 Confirmed
+        Condition 写入 Medplum，并联动点亮诊断任务行与处方安全规则。
+      </p>
+
+      {currentConfirmedConditions.length > 0 && (
+        <div
+          style={{
+            background: "rgba(16, 185, 129, 0.08)",
+            padding: "0.75rem",
+            borderRadius: "6px",
+            border: "1px solid rgba(16, 185, 129, 0.2)",
+          }}
+        >
+          <strong style={{ fontSize: "0.875rem", color: "#065f46" }}>
+            当前接诊已确认诊断：
+          </strong>
+          <ul
+            style={{
+              margin: "0.5rem 0 0",
+              paddingLeft: "1.25rem",
+              fontSize: "0.875rem",
+            }}
+          >
+            {currentConfirmedConditions.map((cond) => (
+              <li key={cond.id}>
+                <strong>{cond.summary}</strong>
+                <span
+                  style={{
+                    marginLeft: "0.5rem",
+                    fontSize: "0.75rem",
+                    color: "#059669",
+                  }}
+                >
+                  （已医生签署确认）
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <form
+        onSubmit={handleConfirm}
+        style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}
+      >
+        <div
+          style={{
+            display: "flex",
+            gap: "0.5rem",
+            alignItems: "center",
+            flexWrap: "wrap",
+          }}
+        >
+          <label style={{ fontSize: "0.875rem", fontWeight: 500 }}>
+            诊断模式：
+          </label>
+          <Button
+            type="button"
+            variant={!isCustom ? "primary" : "secondary"}
+            onClick={() => setIsCustom(false)}
+          >
+            常见门诊诊断
+          </Button>
+          <Button
+            type="button"
+            variant={isCustom ? "primary" : "secondary"}
+            onClick={() => setIsCustom(true)}
+          >
+            自定义 ICD-10 录入
+          </Button>
+        </div>
+
+        {!isCustom ? (
+          <div>
+            <label
+              style={{
+                display: "block",
+                fontSize: "0.875rem",
+                marginBottom: "0.25rem",
+              }}
+            >
+              选择常用诊断：
+            </label>
+            <select
+              value={selectedCode}
+              onChange={(e) => setSelectedCode(e.target.value)}
+              style={{
+                width: "100%",
+                padding: "0.5rem",
+                borderRadius: "4px",
+                border: "1px solid #cbd5e1",
+                background: "white",
+              }}
+            >
+              {COMMON_DIAGNOSES.map((diag) => (
+                <option key={diag.code} value={diag.code}>
+                  {diag.display} (ICD-10: {diag.code})
+                </option>
+              ))}
+            </select>
+          </div>
+        ) : (
+          <div style={{ display: "flex", gap: "0.5rem" }}>
+            <div style={{ flex: 2 }}>
+              <label
+                style={{
+                  display: "block",
+                  fontSize: "0.875rem",
+                  marginBottom: "0.25rem",
+                }}
+              >
+                诊断名称：
+              </label>
+              <input
+                type="text"
+                placeholder="例如：急性胃肠炎"
+                value={customDisplay}
+                onChange={(e) => setCustomDisplay(e.target.value)}
+                style={{
+                  width: "100%",
+                  padding: "0.5rem",
+                  borderRadius: "4px",
+                  border: "1px solid #cbd5e1",
+                }}
+              />
+            </div>
+            <div style={{ flex: 1 }}>
+              <label
+                style={{
+                  display: "block",
+                  fontSize: "0.875rem",
+                  marginBottom: "0.25rem",
+                }}
+              >
+                ICD-10 编码：
+              </label>
+              <input
+                type="text"
+                placeholder="例如：K52.9"
+                value={customCode}
+                onChange={(e) => setCustomCode(e.target.value)}
+                style={{
+                  width: "100%",
+                  padding: "0.5rem",
+                  borderRadius: "4px",
+                  border: "1px solid #cbd5e1",
+                }}
+              />
+            </div>
+          </div>
+        )}
+
+        {errorMessage && (
+          <div role="alert" style={{ color: "#b91c1c", fontSize: "0.875rem" }}>
+            {errorMessage}
+          </div>
+        )}
+
+        <div>
+          <Button type="submit" disabled={status === "saving"}>
+            {status === "saving"
+              ? "正在签署写入 Medplum..."
+              : "确认签署当前诊断"}
+          </Button>
+        </div>
+      </form>
+    </div>
+  );
+}
+
 export function DoctorWorkspacePanel({
   encounter,
 }: {
@@ -854,6 +1122,7 @@ export function DoctorWorkspacePanel({
     "idle" | "working" | "completed" | "error"
   >("idle");
   const [completionError, setCompletionError] = useState<string>();
+  const [showBillingPanel, setShowBillingPanel] = useState(false);
   const completionKeys = useRef(new Map<string, string>());
 
   useEffect(() => {
@@ -913,6 +1182,33 @@ export function DoctorWorkspacePanel({
       active = false;
     };
   }, [encounter.id]);
+
+  function reloadClinicalHistory() {
+    void getClinicalHistory(encounter.id)
+      .then((result) => {
+        setClinicalHistory(result);
+        setClinicalHistoryState("ready");
+      })
+      .catch((requestError) => {
+        setClinicalHistory(undefined);
+        setClinicalHistoryError(errorMessage(requestError));
+        setClinicalHistoryState("error");
+      });
+  }
+
+  const currentConfirmedConditions = useMemo(() => {
+    return confirmedConditionsForEncounter(clinicalHistory, encounter.id);
+  }, [clinicalHistory, encounter.id]);
+
+  const confirmedConditionCodes = useMemo(() => {
+    return [
+      ...new Set(
+        currentConfirmedConditions.flatMap(
+          (item) => item.coding?.map((coding) => coding.code) ?? [],
+        ),
+      ),
+    ];
+  }, [currentConfirmedConditions]);
 
   async function finishEncounter() {
     if (
@@ -1244,12 +1540,43 @@ export function DoctorWorkspacePanel({
           onWorkflowState={setDraftWorkflowState}
         />
       </Card>
+      <Card className="encounter-diagnosis-card" title="当前接诊临床诊断">
+        <EncounterDiagnosisPanel
+          encounterId={encounter.id}
+          currentConfirmedConditions={currentConfirmedConditions}
+          onConditionConfirmed={reloadClinicalHistory}
+        />
+      </Card>
       <Card className="prescription-card" title="当前接诊处方">
         <PrescriptionPanel
           encounterId={encounter.id}
+          confirmedConditionCodes={confirmedConditionCodes}
           onDispenseState={setDispenseWorkflowState}
           onWorkflowState={setPrescriptionWorkflowState}
         />
+      </Card>
+      <Card className="encounter-billing-card" title="当前接诊收费">
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "0.75rem",
+          }}
+        >
+          <p style={{ margin: 0, color: "var(--color-text-muted, #666)" }}>
+            门诊服务项目与就诊结算。可录入服务项目、过账收费单并记录现金/外部支付结果。
+          </p>
+          <Button onClick={() => setShowBillingPanel((prev) => !prev)}>
+            {showBillingPanel ? "收起收费面板" : "办理接诊收费 / 查看单据"}
+          </Button>
+        </div>
+        {showBillingPanel && (
+          <BillingPanel
+            encounterId={encounter.id}
+            onBillingStateChange={setBillingWorkflowState}
+          />
+        )}
       </Card>
     </section>
   );

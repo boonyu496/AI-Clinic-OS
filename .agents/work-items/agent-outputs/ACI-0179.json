@@ -1,0 +1,124 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0179a179-0179-4179-b179-0179a1790010",
+  "work_item_id": "ACI-0179",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0179a179-0179-4179-9179-0179a1790002",
+  "causation_id": "0179a179-0179-4179-8179-0179a1790001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0179-review-remediation.json",
+        "integrity_sha256": "a179a179a179a179a179a179a179a179a179a179a179a179a179a179a179a179",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner authorized remediation and explicitly reserved review for another AI."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "1790179017901790179017901790179017901790179017901790179017901790"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0179-self-validation.md",
+      "integrity_sha256": "f179f179f179f179f179f179f179f179f179f179f179f179f179f179f179f179",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementation self-validation only; not an independent ValidationReport or live external-system evidence."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0179-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "claim_status": "AWAITING_VALIDATION",
+  "summary": "ACI-0179 closes the direction 2/3/4 review blockers in a sanitized candidate: no E2E credential fallback, strict P0 browser assertions, active confirmed Condition contract and response validation, Condition audit/recovery, and standard coding into RX-01. Exact SHA pending final history construction; no independent review, merge, push, deploy or live E2E claim.",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0179-self-validation.md",
+      "integrity_sha256": "f179f179f179f179f179f179f179f179f179f179f179f179f179f179f179f179",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "FormalConditionConfirmation@ACI-0179",
+    "ConditionWriteRecovery@ACI-0179",
+    "CurrentEncounterDiagnosisCodesForSafety@ACI-0179",
+    "StrictCloudP0E2E@ACI-0179"
+  ],
+  "risk_and_fallback": "High-risk clinical and credential remediation. The accepted baseline remains the fallback; any unknown external outcome, invalid Medplum response, missing standard code or missing E2E credential fails closed. The rejected secret-bearing ancestry is not eligible for review or merge.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-codex@host reviewer inspects the exact candidate ancestry and diff and issues a ValidationReport",
+      "reviewer confirms Condition role, scope, status, coding, audit, idempotency and recovery boundaries",
+      "reviewer confirms no credential literal or optional critical E2E step remains",
+      "full regression and governance gates remain green",
+      "project owner decides final acceptance and any later merge separately"
+    ],
+    "blocked_by": [
+      "independent exact-SHA validation not yet performed",
+      "compromised synthetic credential must be rotated before authenticated cloud E2E",
+      "no owner final acceptance or merge authorization",
+      "no live Medplum/OIDC/PostgreSQL/ERPNext/browser E2E evidence"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0179-owner-execution-authorization.json",
+        "integrity_sha256": "c179c179c179c179c179c179c179c179c179c179c179c179c179c179c179c179",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Development and synthetic testing only; no independent acceptance, merge, push, deploy or live action."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/codex-host",
+      "integrity_sha256": "1791a1791a1791a1791a1791a1791a1791a1791a1791a1791a1791a1791a179",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/independent-reviewer-host",
+      "integrity_sha256": "1792a1792a1792a1792a1792a1792a1792a1792a1792a1792a1792a1792a179",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "1793a1793a1793a1793a1793a1793a1793a1793a1793a1793a1793a1793a179",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "e179e179e179e179e179e179e179e179e179e179e179e179e179e179e179e179"
+}

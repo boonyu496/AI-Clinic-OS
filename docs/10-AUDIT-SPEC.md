@@ -91,3 +91,7 @@ ACI-0110 显示偏好更新使用 `DISPLAY_PREFERENCE_UPDATED`。事件记录 ac
 
 保存 `ai_run_id`、model/provider/version、prompt version、knowledge snapshot、evidence IDs、rule version、input/output hash 和医生最终操作。不得仅保存最终文本而丢失生成条件。
 ACI-0178 接诊完成复用 `clinical_write_intent` / `clinical_write_audit_event`，记录 `ENCOUNTER_COMPLETION_WRITE_INTENT`、`ENCOUNTER_COMPLETED` 与必要的 `CLINICAL_WRITE_RECONCILED`。只保存 actor/role、tenant/clinic、patient/encounter 标识、correlation ID、散列幂等引用、FHIR version、结果和稳定失败码；不得保存病历、诊断、处方行、金额、库存数量或原始幂等键。intent 不可写时不得读取其余前置事实或更新 FHIR；结果未知必须保留为可对账状态。
+
+ACI-0179 正式诊断确认复用 `clinical_write_intent` / `clinical_write_audit_event`，事件为 `CONDITION_CONFIRM` / `CONDITION_CONFIRMED` 与必要的 `CLINICAL_WRITE_RECONCILED`，所有 intent、outcome 与恢复记录的 `resource_type` 必须为 `Condition`。仅记录 actor/role、tenant/clinic、patient/encounter、Condition 标识、correlation ID、散列幂等引用、结果和稳定失败码；不得记录诊断名称、编码列表、说明原文、FHIR JSON 或原始幂等键。intent 失败不得调用 Medplum；响应校验失败不得写成功 outcome；timeout-after-success 只能按相同幂等引用与精确 Encounter 对账。
+
+敏感日志扫描把第一方 `e2e` 测试纳入凭据回退专项规则：密码、secret、token 或 API key 环境变量不得带字符串字面量回退。测试账号凭据只能由运行时环境注入，缺失时认证型 E2E 必须显式跳过或失败关闭，不得把可用凭据提交到代码。

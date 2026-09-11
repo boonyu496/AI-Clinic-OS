@@ -49,6 +49,9 @@ function gateway(): ClinicalRecordGateway {
     correctVitalSign: vi.fn().mockResolvedValue({ id: "obs-1", version: "2" }),
     listAllergies: vi.fn().mockResolvedValue([]),
     listConditions: vi.fn().mockResolvedValue([]),
+    createCondition: vi
+      .fn()
+      .mockResolvedValue({ id: "condition-1", version: "1" }),
     readAllergy: vi.fn().mockResolvedValue({
       id: "allergy-1",
       version: "1",
@@ -500,6 +503,97 @@ describe("ACI-0114 clinical record routes", () => {
     expect(response.statusCode).toBe(503);
     expect(response.json().error.code).toBe("CLINICAL_AUDIT_UNAVAILABLE");
     expect(response.json().data).toBeUndefined();
+    await app.close();
+  });
+
+  it("allows a qualified physician doctor to confirm encounter condition", async () => {
+    const createMock = vi.fn().mockResolvedValue({
+      id: "cond-101",
+      version: "1",
+      encounterId: "encounter-1",
+      verificationStatus: "confirmed",
+      clinicalStatus: "active",
+      code: [
+        {
+          system: "http://hl7.org/fhir/sid/icd-10",
+          code: "J06.9",
+          display: "急性上呼吸道感染",
+        },
+      ],
+    });
+    const app = buildWith(principal("DOCTOR", "PHYSICIAN"), {
+      createCondition: createMock,
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-1/conditions",
+      headers,
+      payload: {
+        encounterId: "encounter-1",
+        code: [
+          {
+            system: "http://hl7.org/fhir/sid/icd-10",
+            code: "J06.9",
+            display: "急性上呼吸道感染",
+          },
+        ],
+        clinicalStatus: "active",
+        verificationStatus: "confirmed",
+      },
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data.item.id).toBe("cond-101");
+    expect(createMock).toHaveBeenCalledTimes(1);
+    await app.close();
+  });
+
+  it.each([
+    { clinicalStatus: "inactive", verificationStatus: "confirmed" },
+    { clinicalStatus: "active", verificationStatus: "provisional" },
+  ])("rejects non-final condition confirmation status %#", async (statuses) => {
+    const createMock = vi.fn();
+    const app = buildWith(principal("DOCTOR", "PHYSICIAN"), {
+      createCondition: createMock,
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-1/conditions",
+      headers,
+      payload: {
+        encounterId: "encounter-1",
+        code: [
+          {
+            system: "http://hl7.org/fhir/sid/icd-10",
+            code: "J06.9",
+          },
+        ],
+        ...statuses,
+      },
+    });
+    expect(response.statusCode).toBe(400);
+    expect(createMock).not.toHaveBeenCalled();
+    await app.close();
+  });
+
+  it("denies a nurse from confirming encounter condition", async () => {
+    const app = buildWith(principal("NURSE", "REGISTERED_NURSE"));
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-1/conditions",
+      headers,
+      payload: {
+        encounterId: "encounter-1",
+        code: [
+          {
+            system: "http://hl7.org/fhir/sid/icd-10",
+            code: "J06.9",
+            display: "急性上呼吸道感染",
+          },
+        ],
+      },
+    });
+    expect(response.statusCode).toBe(403);
+    expect(response.json().error.code).toBe("PERMISSION_DENIED");
     await app.close();
   });
 });

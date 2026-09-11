@@ -3,6 +3,8 @@ import {
   clinicalHistoryResourceIds,
   projectClinicalHistory,
   type ClinicalHistoryView,
+  type ConditionRecordInput,
+  type ConditionDto,
 } from "../domain/clinical-history.js";
 import type {
   AllergyCorrectionInput,
@@ -278,6 +280,67 @@ export class ClinicalRecordApplicationService {
           encounterId: input.encounterId,
           actor: input.actor,
           vitalSign: input.vitalSign,
+          idempotencyReference: intent.idempotencyReference,
+        }),
+    );
+  }
+
+  async confirmCondition(input: {
+    context: RequestContext;
+    encounterId: string;
+    actor: ClinicalActor;
+    correlationId: string;
+    idempotencyKey: string;
+    condition: ConditionRecordInput;
+  }): Promise<ConditionDto> {
+    if (input.actor.role !== "DOCTOR") {
+      throw new AppError(
+        403,
+        "PERMISSION_DENIED",
+        "只有具备医师资格的医生可以确认并签署诊断。",
+        false,
+      );
+    }
+    const encounter = await this.dependencies.gateway.assertEncounterScope(
+      input.context,
+      input.encounterId,
+    );
+    const operation: ClinicalWriteOperation = "CONDITION_CONFIRM";
+    const intent = await this.beginWrite({
+      ...input,
+      operation,
+      patientId: encounter.patientId,
+      payload: input.condition,
+    });
+    if (intent.status === "SUCCEEDED") {
+      const conditions = await this.dependencies.gateway.listConditions(
+        input.context,
+        encounter.patientId,
+      );
+      const found = conditions.find(
+        (item) =>
+          item.encounterId === input.encounterId &&
+          item.code.some((c) =>
+            input.condition.code.some((req) => req.code === c.code),
+          ),
+      );
+      if (found) return found;
+    }
+    ensureFreshIntent(intent);
+
+    return this.executeWrite(
+      intent,
+      input.correlationId,
+      "CONDITION_CONFIRMED",
+      () =>
+        this.dependencies.gateway.createCondition({
+          context: input.context,
+          patientId: encounter.patientId,
+          actor: input.actor,
+          condition: {
+            ...input.condition,
+            encounterId: input.encounterId,
+          },
           idempotencyReference: intent.idempotencyReference,
         }),
     );
@@ -727,7 +790,9 @@ export class ClinicalRecordApplicationService {
           eventType === "VITAL_SIGN_RECORDED" ||
           eventType === "VITAL_SIGN_CORRECTED"
             ? "Observation"
-            : "AllergyIntolerance",
+            : eventType === "CONDITION_CONFIRMED"
+              ? "Condition"
+              : "AllergyIntolerance",
         resourceId: result.id,
         resourceVersion: result.version,
         correlationId,

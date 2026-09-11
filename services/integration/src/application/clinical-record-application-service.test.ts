@@ -678,4 +678,43 @@ describe("ClinicalRecordApplicationService", () => {
       }),
     ).resolves.toEqual({ id: "allergy-2", version: "2" });
   });
+
+  it("records a confirmed condition write as a Condition resource", async () => {
+    const recordSuccess = vi.fn().mockResolvedValue(undefined);
+    const service = new ClinicalRecordApplicationService({
+      gateway: gateway({
+        createCondition: vi.fn().mockResolvedValue({
+          id: "condition-1",
+          version: "1",
+          encounterId: "encounter-1",
+          clinicalStatus: "active",
+          verificationStatus: "confirmed",
+          code: [{ system: "http://hl7.org/fhir/sid/icd-10", code: "I10" }],
+        }),
+      }),
+      accessAuditRepository: { recordRead: vi.fn() },
+      writeIntentRepository: intentRepository({ recordSuccess }),
+    });
+
+    await service.confirmCondition({
+      context,
+      encounterId: "encounter-1",
+      actor,
+      correlationId: "corr-condition",
+      idempotencyKey: "idem-condition",
+      condition: {
+        encounterId: "encounter-1",
+        code: [{ system: "http://hl7.org/fhir/sid/icd-10", code: "I10" }],
+        clinicalStatus: "active",
+        verificationStatus: "confirmed",
+      },
+    });
+
+    expect(recordSuccess).toHaveBeenCalledWith(
+      expect.objectContaining({
+        eventType: "CONDITION_CONFIRMED",
+        resourceType: "Condition",
+      }),
+    );
+  });
 });

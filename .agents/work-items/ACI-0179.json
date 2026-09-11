@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0179",
+  "title": "方向 2/3/4 复核阻断修复与干净候选",
+  "construction_phase": "SAFETY",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "修复方向 2/3/4 候选中的凭据泄露、Condition 正式确认、审计恢复、RX-01 编码映射和浏览器 E2E 证据阻断，产出供其他 AI 独立复核的干净候选。",
+  "non_goals": [
+    "不操作云测试机或真实外部系统",
+    "不使用真实患者或生产凭据",
+    "不自我验收、merge、push、deploy 或声明生产就绪"
+  ],
+  "allowed_paths": [
+    ".agents/scripts/check-sensitive-logs.mjs",
+    ".agents/work-items/**",
+    "apps/doctor-web/e2e/**",
+    "apps/doctor-web/src/**",
+    "services/integration/src/**",
+    "docs/03-FHIR-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/16-TEST-STRATEGY.md"
+  ],
+  "forbidden_actions": [
+    "禁止保留硬编码测试凭据或凭据回退",
+    "禁止弱化医生资格、Condition confirmed active、审计、scope 或幂等门禁",
+    "禁止把 optional browser probe 报告为 P0 全链路通过",
+    "禁止实施者创建独立 ValidationReport、最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "credential fallback removed and scanner regression passes",
+    "Condition formal-write and recovery invariants pass fixed tests",
+    "RX-01 mapping uses exact current Encounter confirmed active standard codes",
+    "strict P0 E2E source asserts billing, payment, dispensing, stock and completion",
+    "sanitized exact-SHA candidate awaits a different AI reviewer"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "independent-reviewer@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0179-review-remediation.json",
+    "integrity_sha256": "a179a179a179a179a179a179a179a179a179a179a179a179a179a179a179a179"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0179.json",
+    "integrity_sha256": "b179b179b179b179b179b179b179b179b179b179b179b179b179b179b179b179"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0179-owner-execution-authorization.json",
+    "integrity_sha256": "c179c179c179c179c179c179c179c179c179c179c179c179c179c179c179c179"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0179.json",
+    "integrity_sha256": "e179e179e179e179e179e179e179e179e179e179e179e179e179e179e179e179"
+  },
+  "dependencies": ["ACI-0142", "ACI-0155", "ACI-0176", "ACI-0178"],
+  "notes": "Implementation candidate SHA will be fixed in the handoff after sanitized-history construction. Independent ValidationReport, owner final acceptance, merge, push, deploy and live E2E remain absent.",
+  "integrity_sha256": "d179d179d179d179d179d179d179d179d179d179d179d179d179d179d179d179"
+}

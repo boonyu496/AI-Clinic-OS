@@ -45,6 +45,8 @@ const WriteAuditSchemaVersion = "aci-0114-v1";
 
 function writeIntentEventType(operation: ClinicalWriteOperation): string {
   if (operation.startsWith("VITAL_SIGN")) return "VITAL_SIGN_WRITE_INTENT";
+  if (operation === "CONDITION_CONFIRM")
+    return "CONDITION_CONFIRM_WRITE_INTENT";
   if (operation === "ENCOUNTER_COMPLETE") {
     return "ENCOUNTER_COMPLETION_WRITE_INTENT";
   }

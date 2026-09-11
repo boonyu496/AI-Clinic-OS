@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { AllergyDto, VitalSignDto } from "./clinical-records.js";
 import {
+  conditionRecordInputSchema,
   projectClinicalHistory,
   projectHistorySection,
   isConfirmedAllergyFact,
@@ -44,6 +45,20 @@ const finalVital: VitalSignDto = {
 };
 
 describe("clinical history projection", () => {
+  it.each([
+    { clinicalStatus: "inactive", verificationStatus: "confirmed" },
+    { clinicalStatus: "active", verificationStatus: "provisional" },
+    { clinicalStatus: "recurrence", verificationStatus: "differential" },
+  ])("rejects non-final condition confirmation input %#", (statuses) => {
+    expect(
+      conditionRecordInputSchema.safeParse({
+        encounterId: "encounter-1",
+        code: [{ system: "http://hl7.org/fhir/sid/icd-10", code: "I10" }],
+        ...statuses,
+      }).success,
+    ).toBe(false);
+  });
+
   it("never treats an empty allergy set as no-known-allergy", () => {
     const view = projectClinicalHistory({
       patientId: "patient-1",

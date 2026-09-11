@@ -8,6 +8,7 @@ export type ClinicalWriteOperation =
   | "ALLERGY_REFUTE"
   | "ALLERGY_CONFIRM_NKA"
   | "ALLERGY_CORRECT"
+  | "CONDITION_CONFIRM"
   | "ENCOUNTER_COMPLETE";
 
 export type ClinicalWriteEvent =
@@ -18,6 +19,7 @@ export type ClinicalWriteEvent =
   | "ALLERGY_REFUTED"
   | "ALLERGY_NKA_CONFIRMED"
   | "ALLERGY_CORRECTED"
+  | "CONDITION_CONFIRMED"
   | "ENCOUNTER_COMPLETED"
   | "CLINICAL_WRITE_RECONCILED";
 
@@ -42,7 +44,12 @@ export interface ClinicalWriteIntent {
   idempotencyReference: string;
   isReplay: boolean;
   status: "PENDING" | "SUCCEEDED" | "FAILED" | "OUTCOME_UNKNOWN";
-  resourceType?: "Observation" | "AllergyIntolerance" | "Encounter" | undefined;
+  resourceType?:
+    | "Observation"
+    | "AllergyIntolerance"
+    | "Condition"
+    | "Encounter"
+    | undefined;
   resourceId?: string | undefined;
   resourceVersion?: string | undefined;
   errorCode?: string | undefined;
@@ -60,7 +67,8 @@ export interface ClinicalWriteRecoveryCandidate {
 export interface ClinicalWriteSuccessInput {
   intentId: string;
   eventType: ClinicalWriteEvent;
-  resourceType: "Observation" | "AllergyIntolerance" | "Encounter";
+  resourceType:
+    "Observation" | "AllergyIntolerance" | "Condition" | "Encounter";
   resourceId: string;
   resourceVersion: string;
   correlationId: string;

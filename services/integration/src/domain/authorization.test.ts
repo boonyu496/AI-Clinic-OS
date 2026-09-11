@@ -50,6 +50,7 @@ describe("authorization action catalog", () => {
       "ALLERGY_RECORD_UNCONFIRMED",
       "ALLERGY_VERIFY",
       "ALLERGY_CORRECT",
+      "CONDITION_CONFIRM",
       "CLINICAL_HISTORY_READ",
       "CLINICAL_SCRIBE_READ",
       "CLINICAL_SCRIBE_CONTROL",

@@ -1,0 +1,106 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0179a179-0179-4179-8179-0179a1790001",
+  "work_item_id": "ACI-0179",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "correlation_id": "0179a179-0179-4179-9179-0179a1790002",
+  "causation_id": "0179a179-0179-4179-a179-0179a1790003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0179-review-remediation.json",
+        "integrity_sha256": "a179a179a179a179a179a179a179a179a179a179a179a179a179a179a179a179",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner explicitly directed remediation before handing the candidate to another AI for review."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "1179117911791179117911791179117911791179117911791179117911791179"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0179-owner-execution-authorization.json",
+      "integrity_sha256": "c179c179c179c179c179c179c179c179c179c179c179c179c179c179c179c179",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0179-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "Close the direction 2, 3 and 4 review failures without weakening clinical, audit, integration or E2E boundaries, then produce a sanitized exact-SHA candidate for independent review.",
+  "non_goals": [
+    "Do not rotate credentials or operate cloud hosts in this implementation task",
+    "Do not use real external systems, patient data or production credentials",
+    "Do not self-validate, merge, push, deploy or claim E2E-VERIFIED"
+  ],
+  "allowed_paths": [
+    ".agents/scripts/check-sensitive-logs.mjs",
+    ".agents/work-items/**",
+    "apps/doctor-web/e2e/**",
+    "apps/doctor-web/src/**",
+    "services/integration/src/**",
+    "docs/03-FHIR-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/16-TEST-STRATEGY.md"
+  ],
+  "forbidden_actions": [
+    "禁止在代码或测试中保留可用凭据或凭据默认值",
+    "禁止由前端或调用方选择非 confirmed active 的正式诊断状态",
+    "禁止用摘要或展示文本替代 RX-01 标准诊断编码",
+    "禁止实施者自我最终验收、创建 ValidationReport、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0179-owner-execution-authorization.json",
+      "integrity_sha256": "c179c179c179c179c179c179c179c179c179c179c179c179c179c179c179c179",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "formal Condition confirmation and recovery contract fixes",
+    "standard Condition coding preserved into RX-01",
+    "credential-fallback scanner regression",
+    "strict P0 cloud browser workflow assertions",
+    "sanitized exact-SHA candidate awaiting independent review"
+  ],
+  "acceptance_criteria": [
+    "formal diagnosis accepts and writes only active confirmed Condition",
+    "Medplum mismatched scope, references, status, idempotency or coding fails closed",
+    "audit and reconciliation consistently use Condition and exact Encounter",
+    "RX-01 receives only current Encounter confirmed active standard codes",
+    "cloud E2E has no credential literal fallback and strongly asserts all P0 steps",
+    "candidate ancestry does not include the rejected secret-bearing commit"
+  ],
+  "fallback": "Keep the rejected candidate quarantined and retain the accepted baseline; missing credentials or external dependencies must skip/fail closed without fabricating E2E evidence.",
+  "integrity_sha256": "b179b179b179b179b179b179b179b179b179b179b179b179b179b179b179b179"
+}

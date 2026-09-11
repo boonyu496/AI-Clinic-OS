@@ -38,6 +38,7 @@ export const authorizationActionIds = {
   ALLERGY_RECORD_UNCONFIRMED: "ALLERGY_RECORD_UNCONFIRMED",
   ALLERGY_VERIFY: "ALLERGY_VERIFY",
   ALLERGY_CORRECT: "ALLERGY_CORRECT",
+  CONDITION_CONFIRM: "CONDITION_CONFIRM",
   CLINICAL_HISTORY_READ: "CLINICAL_HISTORY_READ",
   CLINICAL_SCRIBE_READ: "CLINICAL_SCRIBE_READ",
   CLINICAL_SCRIBE_CONTROL: "CLINICAL_SCRIBE_CONTROL",
@@ -220,6 +221,11 @@ export const authorizationActionCatalog: Record<
     resourceKind: "ALLERGY_INTOLERANCE",
     allowedRoles: ["DOCTOR", "NURSE"],
     requiredQualification: null,
+  },
+  [authorizationActionIds.CONDITION_CONFIRM]: {
+    resourceKind: "ENCOUNTER",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
   },
   [authorizationActionIds.CLINICAL_HISTORY_READ]: {
     resourceKind: "ENCOUNTER",

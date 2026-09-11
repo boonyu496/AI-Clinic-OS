@@ -42,9 +42,17 @@ receipt 是 Integration 的短期工作流门禁，不写入 FHIR Patient，也�
 
 两类资源均禁止硬删除；更正采用 FHIR version-aware update、`If-Match` 并发检查与 append-only 审计。FHIR `meta.versionId` 是不透明字符串而非整数：API 只接受 `[A-Za-z0-9.-]{1,64}` 的受控 token，必须逐字比较和传递，禁止数值运算、规范化或 last-write-wins。Observation 更正保留原 subject/encounter/performer；AllergyIntolerance 更正保留原 patient/recorder/recordedDate，且不得借 correction 改变 verification 状态。`entered-in-error` AllergyIntolerance 必须移除 `clinicalStatus`；可选更正说明作为新 Annotation 追加到 FHIR `note`，不覆盖既有 note。
 
-临床历史只读视图从 Medplum 聚合当前患者的 `AllergyIntolerance`、`Condition` 与闭集终态 `Observation`。Integration 不保存这些临床正文；空 Condition 集合是“未建立已确认病史”，不是“无疾病”。本切片不提供 Condition 写入。
+临床历史只读视图从 Medplum 聚合当前患者的 `AllergyIntolerance`、`Condition` 与闭集终态 `Observation`。Integration 不保存这些临床正文；空 Condition 集合是“未建立已确认病史”，不是“无疾病”。
 
-ACI-0176 在上述只读投影中保留可选的 `Condition.encounter` 引用，仅用于判断已有的 confirmed + active Condition 是否精确绑定当前 Encounter。历史 Encounter 或缺少 Encounter 引用的 Condition 不得把当前接诊标记为已确认；读取不完整、不可用或空集合均保持失败关闭。本切片不创建、确认、签署或更新 Condition，正式诊断写入仍须另立受控契约。
+ACI-0176 在上述只读投影中保留可选的 `Condition.encounter` 引用，仅用于判断已有的 confirmed + active Condition 是否精确绑定当前 Encounter。历史 Encounter 或缺少 Encounter 引用的 Condition 不得把当前接诊标记为已确认；读取不完整、不可用或空集合均保持失败关闭。ACI-0179 在独立受控契约中补入正式诊断确认写入，且不改变 ACI-0176 的只读、失败关闭语义。
+
+## ACI-0179 正式诊断确认
+
+- 只有精确 tenant/clinic 范围内具备有效 `DOCTOR + PHYSICIAN`、active membership 与服务端可信 `PractitionerRole` 的医生，才能显式创建当前 Encounter 的正式 `Condition`；AI、护士、管理员和普通保存不得代签。
+- 正式写入固定为 `clinicalStatus=active`、`verificationStatus=confirmed`，调用方不能选择 provisional、differential、inactive 或其他状态。`subject`、`encounter` 与 `asserter` 分别绑定服务端已核验的 Patient、当前 Encounter 与 PractitionerRole。
+- `Condition.code.coding` 必须使用结构化 system/code/display；处方安全评估只接收当前 Encounter 中 confirmed + active Condition 的标准 `coding.code`，不得用摘要或展示文本冒充编码。
+- Medplum conditional create 使用 clinic scope 与散列幂等 tag。返回资源必须重新校验 scope、Patient、Encounter、asserter、幂等 tag、状态和全部请求 coding；不可信响应返回 `CLINICAL_PLATFORM_INVALID_RESPONSE`，不得记为成功。
+- durable intent、结果审计和 timeout-after-success 对账均以 `resource_type=Condition` 记录；恢复查询必须再次核验精确 Encounter，不能按 AllergyIntolerance 或患者级模糊命中恢复。
 
 ## AI 草稿
 
