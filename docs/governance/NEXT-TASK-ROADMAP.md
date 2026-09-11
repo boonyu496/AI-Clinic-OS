@@ -45,6 +45,7 @@
 33. `ACI-0171` 合成医生资格绑定 PractitionerRole：候选 `AWAITING_VALIDATION`（实施 `2b200d1`）。修复 ACI-0162 把 `practitioner_reference` 写成 `Practitioner/` 导致临床历史失败关闭。独立复核与 ACI-0169/0170 一并延后。未授权 push origin。
 34. `ACI-0172` 工作台展示本接诊已绑定的患者确认回执：候选 `AWAITING_VALIDATION`（实施 `1072a69`）。可选 `encounter_id` 只用于显示，仍不是 Patient 临床事实。独立复核与 ACI-0169/0170/0171 一并延后。未授权 push origin。
 35. `ACI-0173` 医生工作台显式确认正式病历：候选 `AWAITING_VALIDATION`（实施 `0ec62be`）。保存只写草稿；确认走既有 ACI-0115 `note-confirm`。独立复核与 ACI-0169 至 ACI-0172 一并延后。未授权 push origin。
+36. `ACI-0174` 医生工作台展示处方签方状态：候选 `AWAITING_VALIDATION`（实施 `2a36555`）。保存只写草稿；签方走既有 ACI-0123 `prescription-sign`。独立复核与 ACI-0169 至 ACI-0173 一并延后。未授权 push origin。
 
 ## 推荐顺序
 
@@ -79,9 +80,10 @@
 |   18 | `ACI-0171` 合成医生 PractitionerRole 绑定  | `AWAITING_VALIDATION`        | 候选 `2b200d1`。独立复核与 ACI-0169/0170 一并延后。未 push origin |
 |   19 | `ACI-0172` 工作台身份确认显示             | `AWAITING_VALIDATION`        | 候选 `1072a69`。独立复核与 ACI-0169/0170/0171 一并延后。未 push origin |
 |   20 | `ACI-0173` 工作台正式病历确认             | `AWAITING_VALIDATION`        | 候选 `0ec62be`。独立复核与 ACI-0169 至 ACI-0172 一并延后。未 push origin |
-|   21 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
-|   21 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
-|   22 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |
+|   21 | `ACI-0174` 工作台处方签方状态             | `AWAITING_VALIDATION`        | 候选 `2a36555`。独立复核与 ACI-0169 至 ACI-0173 一并延后。未 push origin |
+|   22 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
+|   23 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
+|   24 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |
 
 ## ACI-0158 执行边界
 
@@ -206,6 +208,16 @@
 - 骨架不得返回患者数据，不得成为第二临床/经营事实源。
 - 员工邀请枚举不得增加 `PLATFORM_ADMIN`。
 - 实施者 `cursor@host` 不得自我最终验收、merge、push origin 或 deploy。
+
+## ACI-0174 执行边界
+
+- 只把既有 ACI-0123 `prescription-sign` 状态接到医生工作台任务行；不重做草稿、安全检查或签方状态机。
+- 保存必须继续只写草稿。签方必须是显式按钮。
+- 签方失败保持草稿未签署并展示服务器错误，不得在前端本地标成已签署。
+- 空过敏必须保持未建立，不得解释为无过敏来换取 PASS。
+- 必须重建并发布 Doctor Web 预览静态资源，否则任务行仍是占位文案。
+- 实施者 `cursor@host` 不得自我最终验收、merge、push origin。
+- 独立复核主体为 `antigravity@host`，与 ACI-0169 至 ACI-0173 一并延后到统一复核门。
 
 ## ACI-0173 执行边界
 

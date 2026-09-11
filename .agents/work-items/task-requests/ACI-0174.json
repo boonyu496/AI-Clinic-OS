@@ -1,0 +1,101 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0174a174-0174-4174-8174-0174a1740001",
+  "work_item_id": "ACI-0174",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "correlation_id": "0174a174-0174-4174-9174-0174a1740002",
+  "causation_id": "0174a174-0174-4174-a174-0174a1740003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0174-prescription-sign-display.json",
+        "integrity_sha256": "0174aa11e0000000000000000000000000000000000000000000000000000174",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner authorized continuing the next phase and deferring independent review to a later unified gate."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0174aa158c0de000000000000000000000000000000000000000000000000174"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0174-owner-execution-authorization.json",
+      "integrity_sha256": "0174aa1e0e000000000000000000000000000000000000000000000000000174",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0174-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "Overlay existing clinician prescription-sign status on Doctor Workspace so a generic save cannot become a formal prescription.",
+  "non_goals": [
+    "Do not reimplement prescription draft, safety evaluation, or signing",
+    "Do not treat save as SIGNED",
+    "Do not treat NOT_ESTABLISHED allergy as NKA",
+    "Do not wire diagnosis confirmation or billing/dispense task rows",
+    "Do not point clinic.boonai.cn at any host",
+    "Do not merge, push origin, or mark PRODUCTION-READY",
+    "Do not perform independent review in this slice"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/**",
+    "services/integration/src/database/prescription-draft-repository.ts",
+    "docs/**",
+    ".agents/work-items/**"
+  ],
+  "forbidden_actions": [
+    "禁止把保存草稿提升为正式签方",
+    "禁止把空过敏集合写成无过敏",
+    "禁止把 clinic.boonai.cn 配成临床或 ERP 站点",
+    "禁止运行 install-on-cvm.sh 重建 Dex",
+    "禁止实施者自我最终验收、merge 或 push origin"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0174-owner-execution-authorization.json",
+      "integrity_sha256": "0174aa1e0e000000000000000000000000000000000000000000000000000174",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "workspace task-row prescription status overlay",
+    "save never posts /prescription-sign",
+    "explicit 签署正式处方 posts Idempotency-Key to /prescription-sign",
+    "preview frontend published to cloud-test-aci0174",
+    "exact candidate awaiting unified independent review"
+  ],
+  "acceptance_criteria": [
+    "save never posts /prescription-sign",
+    "loading a SIGNED draft does not post a new sign request",
+    "task row shows 尚未保存可签署的处方草稿 when no draft exists",
+    "candidate remains pending independent review by a non-cursor@host principal"
+  ],
+  "fallback": "If prescription-sign fails, keep the draft unsigned and show the server error. Do not locally mark SIGNED. Billing and dispense task rows stay out of slice.",
+  "integrity_sha256": "0174aa1580000000000000000000000000000000000000000000000000000174"
+}
