@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "OWNER_HUMAN_DECISION_FACT_INPUT",
+  "work_item_id": "ACI-0186",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "recorded_at": "2026-09-12T17:16:59+08:00",
+  "authorization_source": "direct owner statement in the current Codex conversation",
+  "classification": "SECURE_REFERENCE_ONLY",
+  "privacy_note": "The owner supplied real names in the authorized conversation. Repository records use role aliases and secure references instead of repeating personal names.",
+  "d01": {
+    "pilot_clinic_alias": "YILIN-HEJI-SUINING-01",
+    "legal_identity_ref": "secure://owner-conversation/2026-09-12/ACI-0186/pilot-clinic",
+    "city": "四川遂宁",
+    "clinical_and_clinic_lead": {
+      "principal_alias": "principal-clinic-lead-01",
+      "identity_ref": "secure://owner-conversation/2026-09-12/ACI-0186/clinical-and-clinic-lead",
+      "owner_confirmed": true,
+      "professional_qualification_ref": "NOT_PROVIDED"
+    },
+    "technical_security_release_lead": {
+      "principal_alias": "principal-tech-release-01",
+      "identity_ref": "secure://owner-conversation/2026-09-12/ACI-0186/technical-security-release-lead",
+      "owner_confirmed": true
+    },
+    "owner_nominated_final_coordinator": "principal-tech-release-01",
+    "owner_nominated_escalation_contact": "principal-tech-release-01",
+    "independent_backup_contact": "NOT_ESTABLISHED",
+    "required_joint_signers": [
+      "principal-clinic-lead-01",
+      "principal-tech-release-01"
+    ],
+    "status": "OWNER_CONFIRMED_PARTIAL_IDENTITY_AND_BACKUP_EVIDENCE_PENDING"
+  },
+  "d02": {
+    "owner_selected_provider": "腾讯云",
+    "owner_approval_scope": "DESIGN_ONLY_NO_DEPLOYMENT_NO_DNS_NO_REAL_DATA_NO_PILOT",
+    "repository_verified_current_environment": {
+      "classification": "SYNTHETIC_CLOUD_TEST_ONLY",
+      "clinical_host": "Tencent Cloud CVM Beijing; 82.156.85.60",
+      "operations_host": "Tencent Cloud Lighthouse ap-beijing; 154.8.237.187",
+      "public_preview_entry": "https://clinic-preview.boonai.cn/",
+      "evidence_ref": "repo://docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+      "production_eligible_as_is": false
+    },
+    "production_region": "NOT_ESTABLISHED",
+    "production_domain": "NOT_ESTABLISHED",
+    "dns_certificate_owner": "NOT_ESTABLISHED",
+    "offsite_backup_region_and_key_owner": "NOT_ESTABLISHED",
+    "oidc_mfa": "NOT_ESTABLISHED",
+    "operations_primary": "principal-tech-release-01",
+    "operations_coverage_owner_statement": "ALL_DAY",
+    "operations_backup_and_escalation": "NOT_ESTABLISHED",
+    "supplier_contract_and_responsibility_ref": "NOT_ESTABLISHED",
+    "status": "PARTIAL_PROVIDER_AND_SYNTHETIC_REFERENCE_CONFIRMED_PRODUCTION_DESIGN_OPEN"
+  },
+  "d04": {
+    "owner_nominated_maintenance_and_withdrawal_principal": "principal-tech-release-01",
+    "professional_qualification_ref": "NOT_PROVIDED",
+    "authorized_professional_signatory": "NOT_ESTABLISHED",
+    "catalog_source_intent": "药典采集",
+    "catalog_edition_license_and_use_rights": "NOT_ESTABLISHED",
+    "exact_rule_pack_signoff": "NOT_ESTABLISHED",
+    "owner_delegated_governance_cadence": {
+      "on_every_rule_or_source_change": "REQUIRED_BEFORE_RELEASE",
+      "periodic_review": "AT_LEAST_QUARTERLY",
+      "regulatory_or_safety_alert": "IMMEDIATE_REVIEW_AND_AFFECTED_RULE_WITHDRAWAL"
+    },
+    "status": "NOT_APPROVED_FOR_PRODUCTION"
+  },
+  "constraints": [
+    "the same technical principal is primary operations and escalation contact, so no independent backup is established",
+    "a single final coordinator does not replace the joint clinic/clinical and technical-security signatures required by delivery-plan section 13.2",
+    "pharmacopeia collection requires an exact edition, lawful access/use basis and provenance; copyrighted prose must not be copied into the rule pack",
+    "Codex cannot create the professional rule-by-rule signoff",
+    "existing cloud hosts and preview domain remain synthetic only and cannot be promoted to production by this record"
+  ],
+  "integrity_sha256": "0186fa0100000000000000000000000000000000000000000000000000000186"
+}
