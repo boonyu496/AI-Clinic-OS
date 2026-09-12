@@ -3,8 +3,8 @@
 状态：BASELINE / CURRENT GOVERNANCE CANDIDATE
 核对时间：2026-09-12
 权威交付基线：delivery/dlv00-clean-baseline@3d9d96d727e31f2cd93824c8f75a39c5a87a0808
-当前治理候选：ACI-0186 / codex/aci-0186-human-decisions
-远程核对：2026-09-12 已确认 origin/delivery/dlv00-clean-baseline@3d9d96d，与本工单起始基线一致；本候选未授权 push。
+当前治理候选：无进行中实现候选；ACI-0186 已 ACCEPTED 并授权本地合入
+远程核对：2026-09-12 已确认 origin/delivery/dlv00-clean-baseline@3d9d96d；本合入未授权 push。
 
 本路线图只给出推荐顺序。执行者仍须按 AI-ONDUTY.md → 受控工单与 Task Handoff → 本文件 → 交付计划的真相链重新核对。
 
@@ -15,7 +15,7 @@
 3. 项目所有者已明确启动 3.1 G-01～G-06 治理收口。ACI-0185 只允许文档、治理账本、导航和发布门禁汇总，不改业务代码。
 4. 暂停新增产品功能和生产动作。禁止重做 ACI-0108、旧 ACI-0104、患者确认 salvage 或发明第二套患者/库存事实。
 5. ACI-0185 已独立复核、所有者验收、本地合入并由后续授权普通非强制同步到 origin@3d9d96d；force push 永久禁止。
-6. 项目所有者已补充 ACI-0186 的替补与 D-04 候选，并批准 D-02 设计方向；D-01/D-02 仍未关闭、D-04 仍禁止生产，现有腾讯云双主机只具合成测试证据。
+6. ACI-0186 已独立复核（VR-018601 PASS）并经所有者最终验收、授权本地合入；D-01/D-02 仍未关闭、D-04 仍禁止生产，现有腾讯云双主机只具合成测试证据。
 7. D-01～D-07 和交付计划第 13.1/13.2 节未关闭。真实诊疗、真实数据、真实试点、生产 DNS 和生产部署保持 FORBIDDEN / WITHHELD。
 
 ## 推荐顺序
@@ -27,7 +27,7 @@
 |    3 | ACI-0185 所有者最终验收/本地合入 | DONE                       | 已签署验收记录与交付合入授权，本地 fast-forward 合入完成                         |
 |    4 | ACI-0180～0182 状态处置          | OWNER_DECISION_REQUIRED    | 恢复原始 owner-final-acceptance 或由所有者重新确认；否则保持 VALIDATED_CANDIDATE |
 |    5 | 远程普通非强制同步               | DONE                       | 所有者另行授权后已普通非强制同步至 origin@3d9d96d                                |
-|    6 | ACI-0186 D-01/D-02/D-04 决策包   | AWAITING_VALIDATION        | 已登记 owner 部分事实；待形成精确候选并由非 codex@host 独立复核                  |
+|    6 | ACI-0186 D-01/D-02/D-04 决策包   | ACCEPTED                   | VR-018601 PASS，所有者最终验收并授权本地合入；未授权 push                        |
 |    7 | D-01/D-02 与 D-04 人类签字       | PARTIAL_EVIDENCE_REQUIRED  | 核验替补权限；为 D-02 选择 IdP 并补合同/恢复证据；核验 D-04 资格并完成专业会签   |
 |    8 | 生产前可靠性任务                 | NOT_STARTED                | 逐项受控实施身份、监控、备份、生产装配、故障注入、设备/A11Y                      |
 |    9 | D-06A/D-06B/D-07 与第 13.1 节    | DEFERRED_UNTIL_REAL_CLINIC | 有获批真实数据、设备、人员和停止/回退方案                                        |

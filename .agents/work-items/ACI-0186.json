@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0186",
   "title": "D-01 D-02 D-04 人类决策流程启动与最小签字包",
   "construction_phase": "GOVERNANCE",
-  "status": "VALIDATED_CANDIDATE",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -61,5 +61,6 @@
     "uri": "repo://.agents/work-items/validation-reports/ACI-0186-independent-review.json",
     "integrity_sha256": "011c4ce0017000b2869715505d4aefacb3c96a968a95e7d0b498b9f7760acdf4"
   },
+  "notes": "cursor@host 独立复核出具 VR-018601 PASS。项目所有者完成最终人工验收并授权 fast-forward 合入 delivery/dlv00-clean-baseline。未授权 git push origin。D-01/D-02/D-04 保持未关闭；严禁生产切流。",
   "integrity_sha256": "0186aa0100000000000000000000000000000000000000000000000000000186"
 }

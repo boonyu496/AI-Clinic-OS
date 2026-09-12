@@ -1,0 +1,28 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "APPR-ACI-0186-FINAL-ACCEPTANCE",
+  "work_item_id": "ACI-0186",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T19:21:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "接受并合入。",
+  "recording_clerk": "cursor@host",
+  "recording_clerk_note": "cursor@host 已对 3d9d96d..4f47cdd 签发 VR-018601 PASS。所有者本轮书面接受该候选并授权本地 fast-forward 合入 delivery/dlv00-clean-baseline。本验收不关闭 D-01/D-02/D-04，不授权 push、deploy、DNS、真实数据或试点。",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-018601",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0186-independent-review.json",
+      "integrity_sha256": "011c4ce0017000b2869715505d4aefacb3c96a968a95e7d0b498b9f7760acdf4",
+      "conclusion": "PASS"
+    }
+  ],
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "接受并合入。",
+  "boundaries": [
+    "合入源仅限干净候选 4f47cdd 及其独立复核/验收工件",
+    "D-01/D-02/D-04 保持未关闭；D-02 设计批准不等于部署授权",
+    "未授权 git push origin，严禁生产切流、改 DNS 或启动试点"
+  ],
+  "integrity_sha256": "0186aa02c0de0000000000000000000000000000000000000000000000018602"
+}

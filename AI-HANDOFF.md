@@ -1243,3 +1243,18 @@
 - 阻塞或剩余风险：D-01 替补权限/资格、D-02 具体 IdP/合同/职责/恢复证据、D-04 资格与精确规则包专业会签仍缺；所有者最终验收、merge、push、deploy 未授权。
 - 下一步明确动作：由项目所有者决定是否对 exact candidate `4f47cdd` / VR-018601 做最终验收与本地合入；未经另行书面授权禁止 merge、push、deploy、改 DNS 或启动试点。
 - 建议技能：`handoff`。
+
+---
+
+## 2026-09-12 19:21:00 +08:00｜cursor@host｜ACI-0186 所有者最终验收并本地合入
+
+- 执行 AI 身份：`cursor@host`（记录员）；实施者 `codex@host`；独立复核 `cursor@host` / VR-018601 PASS；审批人 `project_owner@ai-clinic-os`。
+- 状态：`ACCEPTED / OWNER_ACCEPTED / LOCAL_FF_MERGE_AUTHORIZED`；复核对象 `4f47cdd`；基线 `3d9d96d`。本记录授权并执行本地 `git merge --ff-only` 合入 `delivery/dlv00-clean-baseline`。未 push、未 deploy，不是 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 任务目标：按项目所有者书面“接受并合入”登记最终验收与交付合入授权，并完成本地快进合入。
+- 完成结果：已写入 `ACI-0186-owner-final-acceptance.json` 与 `ACI-0186-owner-delivery-merge-authorization.json`；工单置为 `ACCEPTED`。D-01/D-02/D-04 保持未关闭；D-02 设计批准不等于部署授权。
+- 变更文件：上述审批记录、WorkItem、Task 交接、HANDOFF-INDEX、队列、NEXT-TASK-ROADMAP 和本交接。
+- 实际检查及结果：治理三检 PASS（agents=13、schemas=5、tasks=59）；Prettier PASS；`git diff --check` PASS；`3d9d96d` 为 `74dce86` 祖先且为当前 `delivery/dlv00-clean-baseline`。
+- 数据归属/权限/审计/临床安全影响：仅治理验收与本地分支指针移动；运行时、Medplum/FHIR、ERPNext、权限、审计和 Safety Engine 不变。未改 DNS、未用真实数据、未启动试点。
+- 阻塞或剩余风险：D-01 替补权限/资格、D-02 具体 IdP/合同/职责/恢复证据、D-04 专业会签仍缺；push origin 未授权。
+- 下一步明确动作：在干净工作树执行 `git merge --ff-only`；随后补齐仍缺的人类证据。未经另行授权禁止 push、deploy、改 DNS 或启动试点。
+- 建议技能：`handoff`。
