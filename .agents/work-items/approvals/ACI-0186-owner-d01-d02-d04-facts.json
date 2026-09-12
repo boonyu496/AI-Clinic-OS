@@ -4,7 +4,7 @@
   "work_item_id": "ACI-0186",
   "approval_principal": "project_owner@ai-clinic-os",
   "recorded_at": "2026-09-12T17:16:59+08:00",
-  "supplemental_recorded_at": "2026-09-12T18:00:00+08:00",
+  "supplemental_recorded_at": "2026-09-12T17:52:28+08:00",
   "authorization_source": "direct owner statement in the current Codex conversation",
   "classification": "SECURE_REFERENCE_ONLY",
   "privacy_note": "The owner supplied real names in the authorized conversation. Repository records use role aliases and secure references instead of repeating personal names.",

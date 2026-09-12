@@ -43,18 +43,32 @@
       "note": "Implementer self-validation for owner-fact delta commit 4a3e7ef."
     },
     {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0186-d02-draft-self-validation.md",
+      "integrity_sha256": "f874bb300fd81c9551dcac7503a40a8bdacded070a21bdcd46e691cc28e44072",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer self-validation for backup/D-04 nominee intake and D-02 design draft commit 2a5ddd6."
+    },
+    {
       "kind": "decision",
       "uri": "repo://docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
-      "integrity_sha256": "de887ac39ca14e4cc9c886eb7ca876e9bbbd66f23f92090c679af845fbff6d85",
+      "integrity_sha256": "7406452270952c687e21173d5f164227c4ef7b2c9506d965faaeaca9029309f7",
       "classification": "NO_PATIENT_DATA",
       "note": "Owner facts incorporated with partial/open statuses; no D decision is closed."
     },
     {
+      "kind": "decision",
+      "uri": "repo://docs/governance/D02-PRODUCTION-DESIGN-DRAFT.md",
+      "integrity_sha256": "76a23b34d4ab1fc956da2fb394303e2cd78bf6516c52ba4823debfc40f206a3d",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Design-only Tencent Cloud production proposal; no resource, DNS, certificate, real-data or pilot action authorized."
+    },
+    {
       "kind": "approval_receipt",
       "uri": "repo://.agents/work-items/approvals/ACI-0186-owner-d01-d02-d04-facts.json",
-      "integrity_sha256": "1d9cf9cefeddcf7206b11988a052c6bad99801e5bf8d91457b01198e2e5f25a2",
+      "integrity_sha256": "94f045560edd059017d6ab54dbf5783782448b0bcd83c07a36470dd1810d627d",
       "classification": "NO_PATIENT_DATA",
-      "note": "Privacy-minimized record of owner-supplied D-01/D-02/D-04 facts and explicit design-only D-02 authorization."
+      "note": "Privacy-minimized owner record including alternate contact, D-04 nominee and explicit design-only D-02 drafting authorization."
     }
   ],
   "approval_plan": {
@@ -75,18 +89,24 @@
     ]
   },
   "claim_status": "IMPLEMENTED_CANDIDATE",
-  "summary": "ACI-0186 records the owner's D-01/D-02/D-04 partial facts using role aliases and controlled references. D-01 remains partially confirmed because qualification, independent backup, stop authority and joint signatures are incomplete. D-02 records Tencent Cloud and the existing Beijing synthetic-test topology but does not approve it for production. D-04 records a maintenance/withdrawal role and governance cadence while remaining NOT_APPROVED_FOR_PRODUCTION pending exact source/license and qualified professional sign-off. No business or production state changed.",
+  "summary": "ACI-0186 records the owner's D-01/D-02/D-04 facts using role aliases and controlled references. D-01 now has a named alternate contact but still lacks contact, availability, stop-authority and qualification evidence. D-02 now has a design-only proposal for a new Tencent Cloud Chengdu production environment, Shanghai encrypted backup, candidate production domain and OIDC/MFA requirements; the existing Beijing hosts remain synthetic only. D-04 has a named professional nominee but remains NOT_APPROVED_FOR_PRODUCTION until qualification, source/license and exact rule-pack sign-off are verified. No business or production state changed.",
   "artifacts": [
     {
       "kind": "decision",
       "uri": "repo://docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
-      "integrity_sha256": "de887ac39ca14e4cc9c886eb7ca876e9bbbd66f23f92090c679af845fbff6d85",
+      "integrity_sha256": "7406452270952c687e21173d5f164227c4ef7b2c9506d965faaeaca9029309f7",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://docs/governance/D02-PRODUCTION-DESIGN-DRAFT.md",
+      "integrity_sha256": "76a23b34d4ab1fc956da2fb394303e2cd78bf6516c52ba4823debfc40f206a3d",
       "classification": "NO_PATIENT_DATA"
     },
     {
       "kind": "approval_receipt",
       "uri": "repo://.agents/work-items/approvals/ACI-0186-owner-d01-d02-d04-facts.json",
-      "integrity_sha256": "1d9cf9cefeddcf7206b11988a052c6bad99801e5bf8d91457b01198e2e5f25a2",
+      "integrity_sha256": "94f045560edd059017d6ab54dbf5783782448b0bcd83c07a36470dd1810d627d",
       "classification": "NO_PATIENT_DATA"
     },
     {
@@ -100,25 +120,32 @@
       "uri": "repo://.agents/work-items/evidence/ACI-0186-owner-facts-self-validation.md",
       "integrity_sha256": "43f0b2a8eb5a3ca65d1d78011eb4b89f3caa590259906f009816ce51e75f80d5",
       "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0186-d02-draft-self-validation.md",
+      "integrity_sha256": "f874bb300fd81c9551dcac7503a40a8bdacded070a21bdcd46e691cc28e44072",
+      "classification": "NO_PATIENT_DATA"
     }
   ],
   "contracts_produced": [
     "HumanDecisionIntake@ACI-0186",
-    "D01D02D04MinimumConfirmationBlock@ACI-0186"
+    "D01D02D04MinimumConfirmationBlock@ACI-0186",
+    "D02ProductionDesignDraft@ACI-0186"
   ],
-  "risk_and_fallback": "The principal risks are treating synthetic Tencent Cloud hosts as production, treating one primary contact as an independent backup, or treating a non-qualified nominee/AI as a professional D-04 signer. Reviewers must reject any such promotion. The fallback is the unchanged 3d9d96d baseline with D-01/D-02/D-04 open and all production gates withheld.",
+  "risk_and_fallback": "The principal risks are treating the D-02 proposal or synthetic Tencent Cloud hosts as approved production, treating a named alternate without verified authority as an executable escalation path, or treating an unverified nominee/AI as a professional D-04 signer. Reviewers must reject any such promotion. The fallback is the unchanged 3d9d96d baseline with D-01/D-02/D-04 open and all production gates withheld.",
   "handoff": {
     "next_agents": ["verification-release"],
     "acceptance_conditions": [
-      "a non-codex@host reviewer inspects the exact final candidate including implementation commits 33a0e4c and 4a3e7ef and confirms the document does not impersonate an accountable human",
+      "a non-codex@host reviewer inspects the exact final candidate including implementation commits 33a0e4c, 4a3e7ef and 2a5ddd6 and confirms the document does not impersonate an accountable human",
       "reviewer confirms D-01/D-02/D-04 remain open and all production, DNS, real-data and pilot actions remain withheld",
       "remaining D-01/D-02 evidence is supplied and D-04 receives qualified professional sign-off before any decision is closed"
     ],
     "blocked_by": [
       "independent ValidationReport not yet issued",
-      "D-01 qualification/authorization, independent backup and stop-authority evidence is incomplete",
-      "D-02 production region/domain, backup, OIDC/MFA and supplier responsibility are not established",
-      "D-04 qualified pharmacist or clinical-safety sign-off is not established",
+      "D-01 qualification/authorization and alternate contact availability/stop-authority evidence is incomplete",
+      "D-02 proposal lacks accountable-human approval, exact production IdP and supplier responsibility evidence",
+      "D-04 nominee qualification and exact rule-pack professional sign-off are not established",
       "merge, push, deploy and production actions are not authorized"
     ]
   },
@@ -136,9 +163,9 @@
       {
         "kind": "approval_receipt",
         "uri": "repo://.agents/work-items/approvals/ACI-0186-owner-d01-d02-d04-facts.json",
-        "integrity_sha256": "1d9cf9cefeddcf7206b11988a052c6bad99801e5bf8d91457b01198e2e5f25a2",
+        "integrity_sha256": "94f045560edd059017d6ab54dbf5783782448b0bcd83c07a36470dd1810d627d",
         "classification": "NO_PATIENT_DATA",
-        "note": "Owner supplied partial facts and explicitly limited D-02 approval to design-only work."
+        "note": "Owner supplied an alternate contact and D-04 nominee and authorized a D-02 draft only; deployment and professional sign-off remain withheld."
       }
     ]
   },
