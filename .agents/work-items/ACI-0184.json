@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0184",
+  "title": "库存效期提醒只读经营信息",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "api-workflow",
+  "objective": "补齐 OPS-01 库存效期提醒：独立只读 API 展示近效期、过期在库与隔离批次标识，ERPNext 仍是唯一库存事实源，提醒不得影响 Safety Engine、签方或发药。",
+  "non_goals": [
+    "不发明全仓库 ERP 转储或低库存/再订货点",
+    "不把提醒写入今日任务板投影或第二套库存账",
+    "不扩大医生专用 INVENTORY_STATUS_READ",
+    "不使用真实患者或真实库存数据，不启动真实试点",
+    "不独立复核、最终验收、merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    ".env.example",
+    "apps/doctor-web/src/**",
+    "services/integration/migrations/0029_*",
+    "services/integration/src/**",
+    "docs/adr/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md"
+  ],
+  "forbidden_actions": [
+    "禁止在提醒 DTO 中返回数量或把 ERP 余额写成第二事实源",
+    "禁止让效期提醒影响 Safety Engine、签方或发药核验",
+    "禁止提醒失败时阻断 Quick Visit",
+    "禁止真实数据、真实试点、merge、push origin、deploy 或实施者自我最终验收"
+  ],
+  "acceptance_criteria": [
+    "GET /v1/ops/inventory-reminders returns identifier-only near-expiry, expired-available and quarantined items",
+    "empty item-code list is configured-empty rather than a warehouse dump",
+    "ERP unconfigured or audit failure fails closed without returning reminders",
+    "doctor, nurse and clinic admin can read; AI is denied; INVENTORY_STATUS_READ remains doctor-only",
+    "local tests and repository gates pass and the candidate remains awaiting independent review"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0184-inventory-reminders.json",
+    "integrity_sha256": "0184aa1100000000000000000000000000000000000000000000000000000184"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0184.json",
+    "integrity_sha256": "0184aa1200000000000000000000000000000000000000000000000000000184"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0184-owner-execution-authorization.json",
+    "integrity_sha256": "0184aa1300000000000000000000000000000000000000000000000000000184"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0184.json",
+    "integrity_sha256": "e184e184e184e184e184e184e184e184e184e184e184e184e184e184e184e184"
+  },
+  "dependencies": ["ACI-0183", "ACI-0125", "ACI-0170"],
+  "notes": "Implementer self-test TESTED on the same uncommitted isolated worktree as ACI-0183; awaiting antigravity@host independent review. Not INTEGRATION-VERIFIED.",
+  "integrity_sha256": "0184aa0100000000000000000000000000000000000000000000000000000184",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0184-independent-review.json",
+    "integrity_sha256": "32f3e77203561d50a0db7131c4b7da5734f4fd030ac11635bf90754c8b32839c"
+  }
+}

@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0182",
   "title": "员工端随访任务最小闭环",
   "construction_phase": "INTEGRATION",
-  "status": "VALIDATED",
+  "status": "VALIDATED_CANDIDATE",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -61,6 +61,10 @@
   "implementation_approval_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0182-owner-execution-authorization.json",
     "integrity_sha256": "0182aa1300000000000000000000000000000000000000000000000000000182"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0182.json",
+    "integrity_sha256": "e182e182e182e182e182e182e182e182e182e182e182e182e182e182e182e182"
   },
   "validation_report_ref": {
     "uri": "repo://.agents/work-items/validation-reports/ACI-0182-independent-review.json",

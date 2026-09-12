@@ -1,0 +1,101 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0183a183-0183-4183-8183-0183a1830001",
+  "work_item_id": "ACI-0183",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "api-workflow",
+  "correlation_id": "0183a183-0183-4183-9183-0183a1830002",
+  "causation_id": "0183a183-0183-4183-a183-0183a1830003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0183-today-board-follow-up.json",
+        "integrity_sha256": "0183aa1100000000000000000000000000000000000000000000000000000183",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized the next OPS-01 stage after ACI-0181/0182."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0183bb1200000000000000000000000000000000000000000000000000000183"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0183-owner-execution-authorization.json",
+      "integrity_sha256": "0183aa1300000000000000000000000000000000000000000000000000000183",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0183-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "Overlay due-today requested FHIR follow-up Tasks onto the today board without creating a second follow-up store.",
+  "non_goals": [
+    "No persistence of follow-up into the today-task projection table",
+    "No patient messaging, automatic Task creation or inventory reminders",
+    "No real patient data or controlled pilot start",
+    "No merge, push, deploy or production-ready claim"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "apps/doctor-web/src/**",
+    "services/integration/src/**",
+    "docs/adr/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md"
+  ],
+  "forbidden_actions": [
+    "Do not upsert follow-up into ops_today_task_projection",
+    "Do not return names, notes or free text on the board",
+    "Do not fail the whole board when overlay is unavailable",
+    "Do not independently accept, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0183-owner-execution-authorization.json",
+      "integrity_sha256": "0183aa1300000000000000000000000000000000000000000000000000000183",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "read-time FOLLOW_UP overlay from ClinicalGateway listFollowUps",
+    "today-board contract version aci0183-today-board-v2 with identifier-only items",
+    "Doctor Web 待随访 bucket",
+    "automated tests and exact candidate for later independent review"
+  ],
+  "acceptance_criteria": [
+    "requested due-today Tasks appear in the FOLLOW_UP bucket",
+    "overlay failure is best-effort skip",
+    "projection table remains encounter-centric work refs only",
+    "candidate remains awaiting a non-cursor@host independent review"
+  ],
+  "fallback": "When follow-up module, gateway or overlay is unavailable, skip the follow-up bucket and keep the remaining today-board and Quick Visit paths working.",
+  "integrity_sha256": "0183aa1200000000000000000000000000000000000000000000000000000183"
+}

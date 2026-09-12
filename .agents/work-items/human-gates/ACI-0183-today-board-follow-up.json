@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0183-TODAY-BOARD-FOLLOW-UP",
+  "work_item_id": "ACI-0183",
+  "decision": "APPROVED_FOR_IMPLEMENTATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T13:04:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "完成一个大阶段后继续下一阶段，最后交反重力统一独立复核；并确认开始执行",
+  "scope": "Continue one governed OPS-01 stage after ACI-0181/0182; the implementer selected today-board follow-up overlay and preserved unified independent review.",
+  "constraints": [
+    "FHIR Task remains the sole follow-up system of record",
+    "overlay is read-time and best-effort",
+    "synthetic/local development only; no real pilot",
+    "independent review, acceptance, merge, push and deploy remain deferred"
+  ],
+  "integrity_sha256": "0183aa1100000000000000000000000000000000000000000000000000000183"
+}

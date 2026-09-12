@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-018301",
+  "work_item_id": "ACI-0183",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0183-today-board-follow-up in worktree C:/Temp/aci0183-ops01-closeout on base 818142dc5f616bc653777894541304a8a5605bc7",
+  "commands": [
+    "pnpm --filter @ai-clinic/doctor-web test: PASS (14 files, 81 passed)",
+    "pnpm --filter @ai-clinic/integration test: PASS (127 files, 848 passed, 20 skipped)",
+    "pnpm run typecheck: PASS (4 workspace projects)",
+    "pnpm run lint: PASS (0 errors)",
+    "pnpm run format:check: PASS (All matched files use Prettier style)",
+    "pnpm run scan:sensitive-logs: PASS (0 credentials or patient secrets)",
+    "pnpm run validate:deployment-security: PASS",
+    "node .agents/scripts/check-governance.mjs: PASS",
+    "node .agents/scripts/check-work-items.mjs: PASS",
+    "node .agents/scripts/check-handoffs.mjs: PASS (tasks=57)",
+    "git diff --check: PASS"
+  ],
+  "results": [
+    {
+      "command": "Follow-up read-time overlay contract: board queries due-today requested FHIR Tasks and maps them into FOLLOW_UP bucket under contract aci0183-today-board-v2 without persisting into ops_today_task_projection",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/application/today-task-follow-up-overlay.ts",
+        "integrity_sha256": "37abe6c3e41b91d06f181aa07302f84b5af0fd1027e78a5e3c7921335840d482"
+      }
+    },
+    {
+      "command": "Graceful degradation boundary: gateway failure or disabled follow-up module skips the follow-up bucket without failing the board or returning 503; Quick Visit and core encounters remain completely unblocked",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/domain/today-task-board.ts",
+        "integrity_sha256": "890e3c9bcdd2b8f601a3ebbc4d45ce83b38c5b2fdd7cd29ee43a544afcc0bfb3"
+      }
+    },
+    {
+      "command": "Minimal reference and privacy protection: board items contain strictly identifier-only references, no patient names, clinical notes or free text",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://apps/doctor-web/src/AppTodayBoardPanel.tsx",
+        "integrity_sha256": "605a7b94fcea7ff02c8235f40967a0e56356edecb2c9cbe8fba90f68ce53f518"
+      }
+    }
+  ],
+  "coverage": [
+    "主体分离验证：实施主体 cursor@host，独立复核主体 antigravity@host，审批主体 project_owner@ai-clinic-os，满足主体分离要求。",
+    "前后端单元测试（81 + 848 项）、全工作区类型检查、编译构建、ESLint、Prettier、敏感日志扫描及治理三检全部绿灯。",
+    "随访任务事实源 strictly FHIR Task，今日任务板只做内存中只读投影叠加，杜绝第二事实源。"
+  ],
+  "unverified_items": [
+    "未连接公网生产集群，未进行真实患者数据演练；未授权 git push origin。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://services/integration/src/application/today-task-follow-up-overlay.ts",
+      "integrity_sha256": "37abe6c3e41b91d06f181aa07302f84b5af0fd1027e78a5e3c7921335840d482"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/today-task-board.ts",
+      "integrity_sha256": "890e3c9bcdd2b8f601a3ebbc4d45ce83b38c5b2fdd7cd29ee43a544afcc0bfb3"
+    }
+  ],
+  "integrity_sha256": "0183aa99e0000000000000000000000000000000000000000000000000000183"
+}

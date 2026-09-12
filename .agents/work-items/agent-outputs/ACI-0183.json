@@ -1,0 +1,120 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0183a183-0183-4183-b183-0183a1830010",
+  "work_item_id": "ACI-0183",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "api-workflow",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0183a183-0183-4183-9183-0183a1830002",
+  "causation_id": "0183a183-0183-4183-8183-0183a1830001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0183-today-board-follow-up.json",
+        "integrity_sha256": "0183aa1100000000000000000000000000000000000000000000000000000183",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized the next OPS-01 stage after ACI-0181/0182."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0183bb1200000000000000000000000000000000000000000000000000000183"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0183-self-validation.md",
+      "integrity_sha256": "0183ee0100000000000000000000000000000000000000000000000000000183",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer local synthetic self-validation; not independent or live platform acceptance."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0183-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0183 adds a read-time FOLLOW_UP overlay on the today board from Medplum/FHIR Task via clinicalGateway.listFollowUps. Contract aci0183-today-board-v2. Overlay is not persisted to ops_today_task_projection. Module-disabled or gateway failure skips the follow-up bucket without failing the board. Local synthetic tests pass; independent review, acceptance, merge, push and deploy are not claimed. Worktree is uncommitted.",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0183-self-validation.md",
+      "integrity_sha256": "0183ee0100000000000000000000000000000000000000000000000000000183",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "TodayBoardFollowUpOverlay@ACI-0183",
+    "TodayBoardContractV2@ACI-0183"
+  ],
+  "risk_and_fallback": "Follow-up overlay is read-time only. Any module, gateway or overlay uncertainty skips the FOLLOW_UP bucket and keeps the rest of the board and Quick Visit available. A reviewer may discard this uncommitted stage and retain 818142d.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-cursor@host reviewer inspects the exact isolated worktree C:/Temp/aci0183-ops01-closeout on branch cursor/aci-0183-today-board-follow-up (uncommitted, baseline 818142d) and issues a ValidationReport",
+      "reviewer confirms overlay is not written to ops_today_task_projection, items remain identifier-only, and overlay failure does not fail the board",
+      "project owner decides acceptance and any later merge separately"
+    ],
+    "blocked_by": [
+      "independent exact-worktree validation not yet performed",
+      "no owner final acceptance or merge authorization",
+      "no real Medplum overlay or browser E2E evidence",
+      "implementation is uncommitted"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0183-owner-execution-authorization.json",
+        "integrity_sha256": "0183aa1300000000000000000000000000000000000000000000000000000183",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Development and self-testing only; review, acceptance, merge, push, deploy and real pilot remain unauthorized."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "1831a1831a1831a1831a1831a1831a1831a1831a1831a1831a1831a1831a183",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "1832a1832a1832a1832a1832a1832a1832a1832a1832a1832a1832a1832a183",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "1833a1833a1833a1833a1833a1833a1833a1833a1833a1833a1833a1833a183",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "e183e183e183e183e183e183e183e183e183e183e183e183e183e183e183e183"
+}

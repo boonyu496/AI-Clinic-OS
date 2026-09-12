@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0184-INVENTORY-REMINDERS",
+  "work_item_id": "ACI-0184",
+  "decision": "APPROVED_FOR_IMPLEMENTATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T13:24:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "继续做0184",
+  "scope": "Continue the governed OPS-01 inventory expiry reminder slice after ACI-0183; preserve unified independent review.",
+  "constraints": [
+    "ERPNext remains the sole inventory system of record",
+    "reminders are informational and must not influence Safety Engine",
+    "synthetic/local development only; no real pilot",
+    "independent review, acceptance, merge, push and deploy remain deferred"
+  ],
+  "integrity_sha256": "0184aa1100000000000000000000000000000000000000000000000000000184"
+}

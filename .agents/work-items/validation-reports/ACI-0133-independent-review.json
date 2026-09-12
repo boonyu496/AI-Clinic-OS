@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-013301",
+  "work_item_id": "ACI-0133",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "salvage/dec01-pc01-patient-confirmation@76aa092bdb85f0801d2887406565ca2edf977002 read-only evaluation against delivery/dlv00-clean-baseline@818142d",
+  "commands": [
+    "git show --stat 76aa092: PASS (50 files inspected read-only)",
+    "git diff --check: PASS (no modifications to salvage or delivery code)",
+    "node .agents/scripts/check-governance.mjs: PASS (agents=13, schemas=5)",
+    "node .agents/scripts/check-work-items.mjs: PASS",
+    "node .agents/scripts/check-handoffs.mjs: PASS (tasks=57)"
+  ],
+  "results": [
+    {
+      "command": "Migration 0007 conflict evaluation: salvage 0007_create_patient_confirmation_audit_event.sql directly conflicts with baseline 0007_create_authentication_audit_event.sql; retargeting or renaming is rejected because durable confirmation receipt already exists in baseline as ACI-0168/ADR-029 migrations 0024 and 0026",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/migrations/0007_create_authentication_audit_event.sql",
+        "integrity_sha256": "0d46026bf79146fd9f30d42c65d843c93b045a0ef597d16ea9b6363002e0b263"
+      }
+    },
+    {
+      "command": "Architecture and security gap assessment: salvage ADR-0001 in-memory receipt is volatile and superseded by durable receipt table; salvage lacks appointment exclusivity binding and mixes out-of-scope AI drafts and Deepseek adapters; mainline implementation is strictly superior",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://docs/adr/ADR-029-DURABLE-PATIENT-CONFIRMATION-RECEIPT.md",
+        "integrity_sha256": "734ef9acb01bf612e932516ac353c0171db5e7d39882d9dfa14e65c8b934e684"
+      }
+    },
+    {
+      "command": "Ruling confirmation: DO_NOT_MERGE ruling is substantiated and confirmed; salvage branch shall be preserved as archive only and never cherry-picked or merged into delivery branch",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/routes/patients.ts",
+        "integrity_sha256": "0a7f2030a1333042c0a92856a57b1bd6d7e80b06793da58acf23728784ec697a"
+      }
+    }
+  ],
+  "coverage": [
+    "主体分离验证：实施主体 cursor@host，独立复核主体 antigravity@host，审批主体 project_owner@ai-clinic-os，满足治理总纲主体分离要求。",
+    "逐项核验 salvage 分支 50 个改动文件与主线 818142d 的重叠与冲突，确认裁定事实充分，DO_NOT_MERGE 判定完全成立。",
+    "全过程保持只读评估，未修改生产代码、未改写迁移历史、未删除归档分支。"
+  ],
+  "unverified_items": [
+    "本项仅为只读评估，不产生新代码实现，不进行真实平台或患者数据部署。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://services/integration/migrations/0007_create_authentication_audit_event.sql",
+      "integrity_sha256": "0d46026bf79146fd9f30d42c65d843c93b045a0ef597d16ea9b6363002e0b263"
+    },
+    {
+      "uri": "repo://docs/adr/ADR-029-DURABLE-PATIENT-CONFIRMATION-RECEIPT.md",
+      "integrity_sha256": "734ef9acb01bf612e932516ac353c0171db5e7d39882d9dfa14e65c8b934e684"
+    }
+  ],
+  "integrity_sha256": "0133aa99e0000000000000000000000000000000000000000000000000000133"
+}

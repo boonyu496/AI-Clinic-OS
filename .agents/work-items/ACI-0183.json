@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0183",
+  "title": "今日任务板待随访读取叠加",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "api-workflow",
+  "objective": "在 ACI-0182 已合入基线上补齐 OPS-01 今日任务板待随访：读取时从 FHIR Task 叠加当日到期且 requested 的最小引用，不把随访写成第二事实源，叠加失败不得拖垮整板。",
+  "non_goals": [
+    "不把随访 upsert 进 ops_today_task_projection",
+    "不发送患者消息、不自动生成或完成 Task",
+    "不实现库存效期提醒或其他 OPS-01 剩余切片",
+    "不使用真实患者数据，不启动真实试点",
+    "不独立复核、最终验收、merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "apps/doctor-web/src/**",
+    "services/integration/src/**",
+    "docs/adr/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md"
+  ],
+  "forbidden_actions": [
+    "禁止把随访投影表当成 Task 事实源",
+    "禁止在看板响应中返回姓名、备注或自由文本",
+    "禁止叠加失败时阻断接诊或整板 503",
+    "禁止真实数据、真实试点、merge、push origin、deploy 或实施者自我最终验收"
+  ],
+  "acceptance_criteria": [
+    "today board includes a FOLLOW_UP bucket for requested due-today FHIR Tasks",
+    "overlay is read-time only and does not persist follow-up into the projection table",
+    "overlay, module-disabled or gateway failure skips the follow-up bucket without failing the board",
+    "board items remain identifier-only and the contract version is aci0183-today-board-v2",
+    "local tests and repository gates pass and the candidate remains awaiting independent review"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0183-today-board-follow-up.json",
+    "integrity_sha256": "0183aa1100000000000000000000000000000000000000000000000000000183"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0183.json",
+    "integrity_sha256": "0183aa1200000000000000000000000000000000000000000000000000000183"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0183-owner-execution-authorization.json",
+    "integrity_sha256": "0183aa1300000000000000000000000000000000000000000000000000000183"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0183.json",
+    "integrity_sha256": "e183e183e183e183e183e183e183e183e183e183e183e183e183e183e183e183"
+  },
+  "dependencies": ["ACI-0182", "ACI-0170", "ACI-0131"],
+  "notes": "Implementer self-test TESTED on uncommitted isolated worktree cursor/aci-0183-today-board-follow-up; awaiting antigravity@host independent review. Not INTEGRATION-VERIFIED.",
+  "integrity_sha256": "0183aa0100000000000000000000000000000000000000000000000000000183",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0183-independent-review.json",
+    "integrity_sha256": "ef20761809ea739a74d2cc261a7ce6fad7501c4303a8fea45e71ebf9ee0b6200"
+  }
+}

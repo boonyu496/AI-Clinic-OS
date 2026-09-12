@@ -1,0 +1,27 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "APPR-ACI-0133-FINAL-ACCEPTANCE",
+  "work_item_id": "ACI-0133",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T14:32:00+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "合入（确认 ACI-0133 评估结论关闭）",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 独立复核出具 VR-013301 PASS，确认 salvage/dec01-pc01-patient-confirmation@76aa092 存在 migration 0007 冲突且已被主线健全实现替代，维持 DO_NOT_MERGE 裁定。所有者批准关闭评估工单。",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-013301",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0133-independent-review.json",
+      "integrity_sha256": "b12a38acde104b2a78cc98ef93059ba8d098438c8271a6473b43f63a06dde5be",
+      "conclusion": "PASS"
+    }
+  ],
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "合入",
+  "boundaries": [
+    "禁止把 salvage 分支合并或 cherry-pick 到交付分支",
+    "salvage 分支保持归档"
+  ],
+  "integrity_sha256": "0133aa02c0de0000000000000000000000000000000000000000000000013302"
+}

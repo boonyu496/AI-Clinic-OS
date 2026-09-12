@@ -46,8 +46,9 @@
 34. `ACI-0177` 统一候选全仓 Prettier 门禁修复已通过 VR-017701 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。机械格式化恢复全仓 format:check 全绿。未 push origin、未 deploy。
 35. `ACI-0178` 医生工作台接诊完成已通过 VR-017801 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。由医生显式确认发起，服务端六大前置条件核验失败关闭，乐观锁条件更新 FHIR finished，具备持久化写入意图与对账能力。未 push origin、未 deploy。
 36. `ACI-0180` 已由 `antigravity@host` 完成 VR-018001 独立复核；合成云认证 E2E 3/3、Medplum/PostgreSQL/ERPNext 对账通过，并已本地 fast-forward 至 `delivery/dlv00-clean-baseline@aedab43`。未 push origin；合成云不是生产。
-37. 项目所有者已授权进入下一个大阶段开发并在阶段末统一复核；`ACI-0181` P1 员工端 Appointment／到诊／候诊队列实施提交 `97221bb` 已迁移到 `aedab43` 并完成本地包级回归，状态 `AWAITING_VALIDATION`。未授权真实试点、验收、merge、push 或 deploy。
-38. 项目所有者已授权接着 ACI-0181 继续下一个大阶段；`ACI-0182` 映射 OPS-01 尚未实现的员工端随访 Task 最小闭环，堆叠起点为 `55e8280`。FHIR Task 是唯一事实源；患者消息、自动任务、真实试点、验收、merge、push 与 deploy 均未授权。
+37. `ACI-0181` 已由 `antigravity@host` 完成 VR-018101 独立复核并本地 fast-forward 至 `delivery/dlv00-clean-baseline@818142d`。未 push origin，不是生产。
+38. `ACI-0182` 已由 `antigravity@host` 完成 VR-018201 独立复核并本地 fast-forward 至同一基线 `818142d`。FHIR Task 是随访唯一事实源。未 push origin，不是生产。
+39. `ACI-0183` 与 `ACI-0184` 已由 `cursor@host` 在隔离工作树 `C:/Temp/aci0183-ops01-closeout`（分支 `cursor/aci-0183-today-board-follow-up`，基线 `818142d`，**未提交**）完成实施者自证 `TESTED`，状态 `AWAITING_VALIDATION`。下一步由 `antigravity@host` 对未提交工作树做独立复核。禁止真实试点、验收、merge、push origin 或 deploy。
 
 ## 推荐顺序
 
@@ -88,11 +89,13 @@
 |   24 | `ACI-0177` 统一候选全仓格式门禁            | `ACCEPTED`                   | VR-017701 PASS、所有者最终人工验收并授权本地合入；未 push origin                     |
 |   25 | `ACI-0178` 工作台接诊完成                  | `ACCEPTED`                   | VR-017801 PASS、所有者最终人工验收并授权本地合入；未 push origin                     |
 |   26 | `ACI-0180` 合成云 P0 认证 E2E 与对账       | `VALIDATED_CANDIDATE`        | VR-018001 PASS；已本地合入 `aedab43`；未 push origin，不是生产                       |
-|   27 | `ACI-0181` P1 员工端预约／到诊／候诊队列   | `AWAITING_VALIDATION`        | 由非 `codex@host` 主体复核 `aedab43..candidate-tip`，再由所有者决定是否验收/合入     |
-|   28 | `ACI-0182` OPS-01 员工端随访 Task          | `AWAITING_VALIDATION`        | 实施 `da14efd` 已本地合成自测；由非 `codex@host` 主体统一复核 `aedab43..候选 tip`    |
-|   29 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
-|   30 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
-|   31 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |
+|   27 | `ACI-0181` P1 员工端预约／到诊／候诊队列   | `ACCEPTED`                   | VR-018101 PASS，已本地合入 `818142d`；未 push origin                                 |
+|   28 | `ACI-0182` OPS-01 员工端随访 Task          | `ACCEPTED`                   | VR-018201 PASS，已本地合入 `818142d`；未 push origin                                 |
+|   29 | `ACI-0183` 今日任务板待随访叠加            | `AWAITING_VALIDATION`        | 未提交隔离工作树 `cursor/aci-0183-today-board-follow-up`；待 `antigravity@host` 复核 |
+|   30 | `ACI-0184` 库存效期提醒                    | `AWAITING_VALIDATION`        | 与 ACI-0183 同未提交工作树；待 `antigravity@host` 统一复核                           |
+|   31 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
+|   32 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
+|   33 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |
 
 ## ACI-0180 执行边界
 
@@ -114,7 +117,21 @@
 - 只实现 OPS-01 员工端受控代码随访 Task 的创建、按到期日列表、完成与取消；FHIR Task 是唯一事实源，Integration 只保存最小审计。
 - 创建前必须重读同 tenant/clinic Encounter 并核验 Patient；写操作必须幂等、`If-Match` 乐观锁与外部响应防御校验，审计不可用时读写均失败关闭。
 - 医生/护士可创建和完成；诊所管理员只读并可取消纠错；平台管理员、AI 与跨范围主体拒绝。权限不得延伸为诊断、签方、收费、发药或患者消息。
-- 禁止自由文本医疗建议、自动生成/完成 Task、患者端、短信、真实数据、真实试点。ACI-0181 尚未验收，本任务仅作为堆叠候选；实施者不得自验收、merge、push 或 deploy。
+- 禁止自由文本医疗建议、自动生成/完成 Task、患者端、短信、真实数据、真实试点。ACI-0181/0182 已独立复核并本地合入 `818142d`；后续切片不得回退该边界。实施者不得自验收、merge、push 或 deploy。
+
+## ACI-0183 执行边界
+
+- 只把当日到期且 `requested` 的 FHIR Task 以读取时叠加进入今日任务板 `FOLLOW_UP` 桶；Medplum/FHIR Task 仍是唯一随访事实源。
+- 禁止把随访 upsert 进 `ops_today_task_projection`。叠加走 ClinicalGateway `listFollowUps`，不走随访应用服务列表审计。
+- 模块关闭、网关缺失或叠加抛错时跳过随访桶，不得拖垮整板或阻断 Quick Visit。板面只含标识，不含姓名、备注或自由文本。
+- 不新增随访写权限、患者消息、自动 Task 或库存提醒。实施者 `cursor@host` 不得自我最终验收、merge、push origin 或 deploy；独立复核主体为 `antigravity@host`。
+
+## ACI-0184 执行边界
+
+- 只提供信息性库存效期提醒：近效期（30 个日历日运营默认）、过期在库与隔离批次标识；ERPNext 仍是唯一库存事实源。
+- DTO 不含数量。不得发明全仓库转储、低库存阈值或再订货点。不得扩大医生专用 `INVENTORY_STATUS_READ`。
+- Reader 未装配或审计失败时关闭提醒读取；单项 ERP 失败跳过该编码。提醒不可用不得阻断 Quick Visit、签方或发药。
+- 提醒不得进入 Safety Engine 或处方建议。实施者 `cursor@host` 不得自我最终验收、merge、push origin 或 deploy；独立复核主体为 `antigravity@host`。
 
 ## ACI-0158 执行边界
 

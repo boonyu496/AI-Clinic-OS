@@ -1144,3 +1144,43 @@
 - 下一步明确动作：由 `antigravity@host` 对隔离分支 cursor/aci-0156-role-workspaces 未提交工作树独立复核。未经项目所有者另行明确书面指令，严禁 merge、push origin 或 deploy。
 - 建议技能：karpathy-guidelines、code-reviewer。
 
+---
+
+## 2026-09-12 13:40:00 +08:00｜cursor@host｜ACI-0183 与 ACI-0184 实施者自证待独立复核
+
+- 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单指定 `antigravity@host`；审批人 `project_owner@ai-clinic-os`。
+- 状态：`AWAITING_VALIDATION / TESTED`；隔离工作树 `C:/Temp/aci0183-ops01-closeout` / 分支 `cursor/aci-0183-today-board-follow-up`；基线 `delivery/dlv00-clean-baseline@818142dc5f616bc653777894541304a8a5605bc7`。**尚未 git commit**。未 merge、未 push origin、未 deploy。不是 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 任务目标：按所有者「完成一个大阶段后继续下一阶段」执行 OPS-01 收口：ACI-0183 今日任务板待随访叠加 + ACI-0184 库存效期提醒。
+- 完成结果：
+  - ACI-0183：读取时从 ClinicalGateway `listFollowUps` 叠加当日到期 `requested` FHIR Task 为 `FOLLOW_UP` 桶；契约 `aci0183-today-board-v2`；不写入 `ops_today_task_projection`；叠加失败跳过随访桶。
+  - ACI-0184：独立 `GET /v1/ops/inventory-reminders`；近效期/过期在库/隔离标识；DTO 不含数量；空清单 `UNCONFIGURED_ITEM_LIST`；新动作 `INVENTORY_REMINDER_READ` 不扩大医生专用 `INVENTORY_STATUS_READ`；迁移 `0029`；医生/护士/诊所管理员信息性面板。
+- 变更文件：隔离工作树 `services/integration/src/**`、`services/integration/migrations/0029_*`、`apps/doctor-web/src/**`、`docs/adr/ADR-030-*`、`docs/05-*`/`09-*`/`10-*`/`16-*`、`.agents/work-items/ACI-0183.json`、`.agents/work-items/ACI-0184.json`。共享脏树未改业务代码。
+- 实际执行的检查及结果：Integration 今日板 14 tests PASS；库存提醒相关 39 tests PASS；Doctor Web App 31 tests PASS；两端 `tsc --noEmit` PASS；定向 Prettier 与 `git diff --check` PASS；治理三检 PASS（work-items / handoffs tasks=57 / governance）。NOT RUN：全量 verify；真实 Medplum/ERP；浏览器 E2E；共享库迁移。
+- 数据归属/权限/审计/临床安全影响：随访仍以 FHIR Task 为事实源；库存仍以 ERPNext 为事实源；提醒不得进入 Safety Engine、签方或发药；失败不阻断 Quick Visit；审计失败关闭提醒读取。
+- 阻塞或剩余风险：独立复核未执行；工作树未提交；未授权 merge/push/deploy。
+- 下一步明确动作：由 `antigravity@host` 对隔离未提交工作树 `C:/Temp/aci0183-ops01-closeout`（`818142d` 之上的未提交差异，含 ACI-0183+0184）独立复核。未经所有者明确指令，严禁 commit、merge、push origin 或 deploy。
+- 建议技能：`karpathy-guidelines`、`code-reviewer`。
+
+---
+
+## 2026-09-12 13:48:00 +08:00｜cursor@host｜所有者要求继续下一阶段：只读核对后停止，未发明新工单
+
+- 执行 AI 身份：`cursor@host`。未上岗改代码；在岗锁保持 `FREE`。
+- 状态：只读分析。未改业务代码，未 commit/merge/push/deploy。
+- 任务目标：按「请继续下一个阶段」核对真相链。
+- 完成结果：OPS-01 收口（ACI-0183/0184）之后没有未关闭的可实施产品工单；日历下一包已 ACCEPTED 或落入人类门禁。未发明范围。
+- 下一步：由所有者指定下一书面范围，或改由 `antigravity@host` 复核 0183/0184。
+- 建议技能：`handoff`。
+
+---
+
+## 2026-09-12 14:05:00 +08:00｜cursor@host｜ACI-0133 只读评估完成：禁止并入 salvage 患者确认候选
+
+- 执行 AI 身份：`cursor@host`。独立验证主体 `antigravity@host`。
+- 状态：`AWAITING_VALIDATION`。评估对象 `76aa092`；基线 `818142d`。未改生产代码。
+- 任务目标：执行下一张 READY 受控工单 ACI-0133。
+- 完成结果：裁定禁止并入。确认能力已在主线；salvage `0007` 与登录审计 `0007` 冲突。
+- 变更文件：`.agents/work-items/ACI-0133.json`、`handoffs/ACI-0133.md`、`agent-outputs/ACI-0133.json`。
+- 下一步：`antigravity@host` 复核本评估；0183/0184 仍待复核。
+- 建议技能：`code-reviewer`。
+

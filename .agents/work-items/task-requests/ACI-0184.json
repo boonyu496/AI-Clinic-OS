@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0184a184-0184-4184-8184-0184a1840001",
+  "work_item_id": "ACI-0184",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "api-workflow",
+  "correlation_id": "0184a184-0184-4184-9184-0184a1840002",
+  "causation_id": "0184a184-0184-4184-a184-0184a1840003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0184-inventory-reminders.json",
+        "integrity_sha256": "0184aa1100000000000000000000000000000000000000000000000000000184",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized the next OPS-01 stage after ACI-0183."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0184bb1200000000000000000000000000000000000000000000000000000184"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0184-owner-execution-authorization.json",
+      "integrity_sha256": "0184aa1300000000000000000000000000000000000000000000000000000184",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0184-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "Implement informational ERP inventory expiry reminders without a second stock ledger or Safety Engine influence.",
+  "non_goals": [
+    "No warehouse-wide ERP dump, reorder points or quantity DTO",
+    "No widening of doctor-only INVENTORY_STATUS_READ",
+    "No real inventory data or controlled pilot start",
+    "No merge, push, deploy or production-ready claim"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    ".env.example",
+    "apps/doctor-web/src/**",
+    "services/integration/migrations/0029_*",
+    "services/integration/src/**",
+    "docs/adr/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md"
+  ],
+  "forbidden_actions": [
+    "Do not return quantities or persist a second stock ledger",
+    "Do not let reminders influence Safety Engine, prescribing or dispensing",
+    "Do not block Quick Visit when reminders are unavailable",
+    "Do not independently accept, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0184-owner-execution-authorization.json",
+      "integrity_sha256": "0184aa1300000000000000000000000000000000000000000000000000000184",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "GET /v1/ops/inventory-reminders contract with identifier-only DTO",
+    "append-only reminder read audit migration 0029",
+    "Doctor, nurse and clinic-admin informational panel",
+    "automated tests and exact candidate for later independent review"
+  ],
+  "acceptance_criteria": [
+    "reminders are informational and quantity-free",
+    "empty item list and per-item ERP failure do not invent stock",
+    "audit failure fails closed",
+    "candidate remains awaiting a non-cursor@host independent review"
+  ],
+  "fallback": "When ERP reader or audit is unavailable, keep reminder reads closed and preserve Quick Visit, charting, prescribing, billing and dispensing.",
+  "integrity_sha256": "0184aa1200000000000000000000000000000000000000000000000000000184"
+}

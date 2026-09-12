@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0133",
   "title": "ACI-0133 评估 salvage/dec01-pc01 patient-confirmation 候选并入主线的路径（只读评估）",
   "construction_phase": "INTEGRATION",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "ACCEPTED",
   "risk_level": "MODERATE",
   "scope": {
     "scope_type": "PROJECT",
@@ -39,13 +39,21 @@
     "全过程只读：未改动 salvage 分支、未合并/推送候选、未改生产代码或迁移"
   ],
   "safe_default": "READ_ONLY",
-  "implementation_principal": "next-onduty-ai.assessment",
-  "validation_principal": "other-ai.independent-review",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0133.json",
     "integrity_sha256": "d689dae0aefd4faa4d1afd9c0cf5134df6bc6e943ae77bfd135727beae08d30d"
   },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0133.json",
+    "integrity_sha256": "e133e133e133e133e133e133e133e133e133e133e133e133e133e133e133e133"
+  },
   "dependencies": ["ACI-0107"],
-  "notes": "语义上对应队列保留槽 ACI-0112；本项为独立评估工单，避免占用实现槽。合入实现将是后续 HIGH 风险工单，须所有者人工门禁 + 其他 AI 独立复审、实施者≠验证者。回退依据：salvage/* 分支、backup/gov-4d1a134、archive/* 标签、origin 远程。",
-  "integrity_sha256": "1b2f6193878001c7f75e671f09a5ffc9eed6280fa45c7d1271d9cff1f32df323"
+  "notes": "Read-only assessment TESTED as documentation evidence only. Ruling DO_NOT_MERGE: salvage 0007 conflicts with authentication audit 0007; confirmation already delivered by ACCEPTED ACI-0112 plus ACI-0168/ADR-029 migrations 0024/0026. Do not open a new ACI-0112 implementation ticket. Not INTEGRATION-VERIFIED.",
+  "integrity_sha256": "1b2f6193878001c7f75e671f09a5ffc9eed6280fa45c7d1271d9cff1f32df323",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0133-independent-review.json",
+    "integrity_sha256": "b12a38acde104b2a78cc98ef93059ba8d098438c8271a6473b43f63a06dde5be"
+  }
 }

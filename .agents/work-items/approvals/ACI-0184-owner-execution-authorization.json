@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0184-EXEC-20260912",
+  "work_item_id": "ACI-0184",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T13:24:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "继续做0184",
+  "scope": "Create and implement one OPS-01 informational inventory expiry reminder slice on the ACI-0183 stacked candidate.",
+  "authorized_actions": [
+    "create ACI-0184 controlled governance records",
+    "implement GET /v1/ops/inventory-reminders with tests and fail-closed audit",
+    "keep reminders informational and quantity-free",
+    "implement accessible Doctor/Nurse/Clinic Admin reminder panels",
+    "produce implementer self-validation for later independent review"
+  ],
+  "not_authorized": [
+    "real inventory or patient data, warehouse dump or Safety Engine influence",
+    "controlled pilot, production DNS or production deployment",
+    "independent acceptance, merge, push origin or production-ready claim"
+  ],
+  "final_acceptance_gate": "The exact ACI-0183/ACI-0184 stacked candidate requires independent review by antigravity@host before owner acceptance or merge decisions.",
+  "integrity_sha256": "0184aa1300000000000000000000000000000000000000000000000000000184"
+}

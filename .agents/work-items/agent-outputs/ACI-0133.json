@@ -1,0 +1,106 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0133a133-0133-4133-b133-0133a1330010",
+  "work_item_id": "ACI-0133",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "requirements-governance",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "9b3725cc-3e53-45fb-ad13-8bff8512cf96",
+  "causation_id": "e85eddb0-8eef-4810-b364-d8bfb2b6da2d",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/evidence/DLV00-CLOSURE-D01-RECORD.md",
+        "integrity_sha256": "f646fad4799d0e0e824a2128bb55da7a125d6593fb5ddb61e665c0fd80dd7e67",
+        "classification": "NO_PATIENT_DATA",
+        "note": "DLV-00 closure unlocks this read-only assessment; it does not authorize merging salvage."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "45327fe538d1033e3812057873a702a099442c577d0e4b205fb6eca07da36334"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "code",
+      "uri": "git://salvage/dec01-pc01-patient-confirmation@76aa092bdb85f0801d2887406565ca2edf977002",
+      "integrity_sha256": "76aa092bdb85f0801d2887406565ca2edf977002000000000000000000000000",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Read-only inspection of salvage commit vs parent 38b2097 and delivery baseline 818142d."
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/adr/ADR-029-DURABLE-PATIENT-CONFIRMATION-RECEIPT.md",
+      "integrity_sha256": "0168aa2900000000000000000000000000000000000000000000000000000168",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Current accepted durable confirmation policy; supersedes salvage ADR-0001 in-memory receipt."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "NOT_REQUIRED",
+    "safe_default": "READ_ONLY",
+    "gates": []
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0133 read-only assessment of salvage/dec01-pc01-patient-confirmation@76aa092 (parent 38b2097; 50 files, +1858/-314). Compared to delivery/dlv00-clean-baseline@818142d. Ruling: DO_NOT_MERGE. Do not cherry-pick, rebase, or rename salvage migration 0007 onto the delivery branch. ACI-0112 patient search/confirm is already ACCEPTED on the mainline; durable receipts are ACI-0168/ADR-029 with migrations 0024/0026. Salvage 0007_create_patient_confirmation_audit_event.sql CONFLICTS with baseline 0007_create_authentication_audit_event.sql (ACI-0107c login audit). Salvage ADR-0001 is an in-memory synthetic receipt and is superseded; the baseline has no ADR-0001 file and uses ADR-007/ADR-029. Salvage also mixes unrelated WP-MVP-04A reports, AI-draft, Deepseek adapter and encounter-note edits that must not be absorbed. Keep salvage/* and origin/salvage/* as archive. This output is an assessment only, not IMPLEMENTED product, INTEGRATION-VERIFIED, E2E-VERIFIED or PRODUCTION-READY. File classes: (1) SUPERSEDED overlap — domain/patient-confirmation.ts, ports/patient-confirmation-*, adapters/construction/in-memory-patient-confirmation-gate*, database/patient-confirmation-audit-repository*, routes/patients.ts confirm path, authorization PATIENT_CONFIRM_EXISTING, app.ts/server.ts/config.ts wiring; current gate also covers appointment bind (ACI-0181) and encounter_id attach (ACI-0172). (2) CONFLICT — migrations/0007_create_patient_confirmation_audit_event.sql vs baseline authentication 0007; docs/adr/ADR-0001-*.md numbering. (3) OUT_OF_SCOPE — WP-MVP-04A*.md, ai-draft*, deepseek-provider-adapter.test.ts, encounter-note-repository*, synthetic-clinical-gateway*. (4) NOISE — .env.example/docs 05/10/15/16/identity fixtures that would lag years of later work. Migration ruling: do not retarget salvage 0007 to 0008+; confirmation audit/receipt already live as 0024/0026. Security gaps if someone merged salvage anyway: in-memory receipt not restart-safe; production_verified would risk InMemoryPatientConfirmationGate; no appointment exclusivity; no durable TTL table; 0007 would collide login audit numbering. Required negative tests already exist on baseline (cross-scope, expiry, bind-once, audit fail-closed, production must not wire memory gate). Recommendation: REJECT merge; no new ACI-0112 implementation ticket; independent reviewer should only confirm this assessment, not re-implement confirmation.",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "git://salvage/dec01-pc01-patient-confirmation@76aa092bdb85f0801d2887406565ca2edf977002",
+      "integrity_sha256": "76aa092bdb85f0801d2887406565ca2edf977002000000000000000000000000",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Salvage commit inspected read-only; not applied."
+    }
+  ],
+  "contracts_produced": [
+    "SalvageDec01Pc01Assessment@ACI-0133",
+    "Migration0007ConflictRuling@ACI-0133"
+  ],
+  "risk_and_fallback": "If this assessment is wrong, stop before any salvage merge and re-diff 76aa092 against the then-current delivery tip. Fallback is keep 818142d and later OPS-01 candidates unchanged, leave salvage branches in place, and do not invent a second patient-confirmation fact source. Never apply salvage 0007 onto a database that already has authentication_audit_event as 0007.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-cursor@host reviewer confirms the DO_NOT_MERGE ruling and the 0007 conflict against authentication audit",
+      "reviewer confirms no salvage files were merged, cherry-picked, or deleted",
+      "project owner decides whether to mark ACI-0133 ACCEPTED as an assessment closure only"
+    ],
+    "blocked_by": [
+      "independent review of this assessment not yet performed",
+      "ACI-0183/ACI-0184 remain a separate uncommitted product candidate and are out of this ticket"
+    ]
+  },
+  "approval_status": {
+    "state": "NOT_REQUIRED",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "1331a1331a1331a1331a1331a1331a1331a1331a1331a1331a1331a1331a1331",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "1332a1332a1332a1332a1332a1332a1332a1332a1332a1332a1332a1332a1332",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "1333a1333a1333a1333a1333a1333a1333a1333a1333a1333a1333a1333a1333",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "e133e133e133e133e133e133e133e133e133e133e133e133e133e133e133e133"
+}

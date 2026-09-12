@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-018401",
+  "work_item_id": "ACI-0184",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0183-today-board-follow-up in worktree C:/Temp/aci0183-ops01-closeout on base 818142dc5f616bc653777894541304a8a5605bc7",
+  "commands": [
+    "pnpm --filter @ai-clinic/doctor-web test: PASS (14 files, 81 passed)",
+    "pnpm --filter @ai-clinic/integration test: PASS (127 files, 848 passed, 20 skipped)",
+    "pnpm run typecheck: PASS (4 workspace projects)",
+    "pnpm run lint: PASS (0 errors)",
+    "pnpm run format:check: PASS (All matched files use Prettier style)",
+    "pnpm run scan:sensitive-logs: PASS (0 credentials or patient secrets)",
+    "pnpm run validate:deployment-security: PASS",
+    "node .agents/scripts/check-governance.mjs: PASS",
+    "node .agents/scripts/check-work-items.mjs: PASS",
+    "node .agents/scripts/check-handoffs.mjs: PASS (tasks=57)",
+    "git diff --check: PASS"
+  ],
+  "results": [
+    {
+      "command": "Independent read-only operational API: GET /v1/ops/inventory-reminders provides identifier-only near-expiry, expired and quarantined batches; strictly omits quantities and free-text locations; ERPNext remains single source of truth",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/domain/inventory-reminders.ts",
+        "integrity_sha256": "4e3dba8acd81ab977615d1811194aaa8918861e34fc9dd82d11a24ad217e38f0"
+      }
+    },
+    {
+      "command": "Clinical safety boundary isolation: expiry reminders are strictly operational notices and never leak into Safety Engine, prescription signing or dispensing verification; reminder failures never block Quick Visit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://docs/adr/ADR-030-INVENTORY-EXPIRY-REMINDERS.md",
+        "integrity_sha256": "ec7bf57db22b98331240fb1fb41d75b882a1c18658305c54ec73b4377fe1b108"
+      }
+    },
+    {
+      "command": "Role authorization and audit fail-closed: action INVENTORY_REMINDER_READ is restricted to DOCTOR, NURSE and CLINIC_ADMIN; AI role 403 denied; migration 0029 audit table failure fails closed with 503",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/routes/inventory-reminders.ts",
+        "integrity_sha256": "29e11dd6f24c5fe033ec26cd2f97a370a2e2f51fa11b7c763fc115f2926e8f76"
+      }
+    }
+  ],
+  "coverage": [
+    "主体分离验证：实施主体 cursor@host，独立复核主体 antigravity@host，审批主体 project_owner@ai-clinic-os，满足主体分离要求。",
+    "单测覆盖 NEAR_EXPIRY、EXPIRED_AVAILABLE、QUARANTINED 分类、空配置清单处理、跨诊所隔离、防越权及审计 fail-closed。",
+    "全量测试（81+848 项）、类型检查、构建、Prettier、ESLint、安全巡检全部通过。"
+  ],
+  "unverified_items": [
+    "未连接真实医院 ERPNext 生产网络，未配置生产环境物理硬件。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://services/integration/src/domain/inventory-reminders.ts",
+      "integrity_sha256": "4e3dba8acd81ab977615d1811194aaa8918861e34fc9dd82d11a24ad217e38f0"
+    },
+    {
+      "uri": "repo://services/integration/migrations/0029_create_ops_inventory_reminder_audit.sql",
+      "integrity_sha256": "fee639db9f9ffa1fe74caf83345c9271a699690f38c36216da29002f8f82793f"
+    }
+  ],
+  "integrity_sha256": "0184aa99e0000000000000000000000000000000000000000000000000000184"
+}

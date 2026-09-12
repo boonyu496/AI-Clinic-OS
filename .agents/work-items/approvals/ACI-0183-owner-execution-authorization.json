@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0183-EXEC-20260912",
+  "work_item_id": "ACI-0183",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T13:04:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "开始执行；完成后再领取下一项，直到做完或所有者叫停",
+  "scope": "Create and implement one OPS-01 today-board follow-up overlay slice on the ACI-0181/0182 accepted baseline.",
+  "authorized_actions": [
+    "create ACI-0183 controlled governance records and an isolated candidate",
+    "implement read-time FOLLOW_UP overlay from FHIR Task with tests",
+    "keep overlay best-effort so board and Quick Visit remain available",
+    "implement an accessible Doctor Web 待随访 bucket",
+    "produce implementer self-validation for later independent review"
+  ],
+  "not_authorized": [
+    "real patient data, patient portal, messaging or automatic clinical action",
+    "controlled pilot, production DNS or production deployment",
+    "independent acceptance, merge, push origin or production-ready claim"
+  ],
+  "final_acceptance_gate": "The exact ACI-0183 candidate requires independent review by antigravity@host before owner acceptance or merge decisions.",
+  "integrity_sha256": "0183aa1300000000000000000000000000000000000000000000000000000183"
+}
