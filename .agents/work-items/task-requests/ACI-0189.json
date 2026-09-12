@@ -1,0 +1,113 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0189a189-0189-4189-8189-0189a1890001",
+  "work_item_id": "ACI-0189",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "requirements-governance",
+  "correlation_id": "0189a189-0189-4189-9189-0189a1890002",
+  "causation_id": "0189a189-0189-4189-a189-0189a1890003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0189-d01-staffing-model.json",
+        "integrity_sha256": "658da00c9874628bf06d7eedcd63861beb976ac6476b6195ade3c97be19060a8",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner confirmed the simplified P0 staffing model and required a durable work item later AIs can follow without rewriting D-01."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "658da00c9874628bf06d7eedcd63861beb976ac6476b6195ade3c97be19060a8"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0189-owner-execution-authorization.json",
+      "integrity_sha256": "3f450edeb32becca5ab2226e0bf905c70823774fe4a441f092f1cea3b71af789",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "READ_ONLY",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0189-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "human_decision_boundary_check"
+        ]
+      }
+    ]
+  },
+  "objective": "Freeze the owner-approved P0 D-01 staffing model as one licensed doctor per clinic, optional nurse, and combinable operational hats. Write a durable follow-me document and machine-readable freeze so later AIs must not reopen D-01 as a hospital org chart.",
+  "non_goals": [
+    "Do not reopen D-01 as a hospital RACI or invent extra departments",
+    "Do not store license scans, telephone numbers or other raw identity documents in git",
+    "Do not delegate physician-only acts to a nurse, administrator, backup or AI",
+    "Do not mark D-02, D-04, pilot or production closed",
+    "Do not change business code, migrations, runtime, DNS, production infrastructure, or the ACI-0187 tree",
+    "Do not merge, push, deploy, use real data or start a real pilot"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/**",
+    "docs/README.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Do not ask later AIs for a hospital org chart, daytime second clinician, or section 13.2 go-live signatures to close D-01",
+    "Do not treat runtime verifyQualification as a reason to reopen this staffing model",
+    "Do not close D-02, D-04 or enable production, DNS, real data or pilot",
+    "Do not perform final acceptance, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0189-owner-execution-authorization.json",
+      "integrity_sha256": "3f450edeb32becca5ab2226e0bf905c70823774fe4a441f092f1cea3b71af789",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/D01-P0-STAFFING-MODEL.json",
+      "integrity_sha256": "ecd1962a3c7c8c5657b847e1a7d50ee2d2606d728ccb64baf7c3f6824e724d97",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Machine-readable freeze; reopen is FORBIDDEN."
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+      "integrity_sha256": "db43e35d64b6f3e0472c9791a67face3b7e3130a0812f1a3c3d9eee06a8e4907",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0188 pack before this freeze; D-01 close criteria are superseded."
+    }
+  ],
+  "expected_outputs": [
+    "durable D-01 P0 staffing-model document later AIs must follow",
+    "machine-readable freeze with reopen FORBIDDEN",
+    "updated human-decision pack, progress list, roadmap and handoff navigation"
+  ],
+  "acceptance_criteria": [
+    "canonical follow-me file exists at docs/governance/D01-P0-STAFFING-MODEL.md",
+    "later AIs are instructed not to reopen D-01 as a hospital org chart",
+    "per-clinic model is one licensed doctor, optional nurse, combinable hats, undelegated physician-only acts",
+    "runtime qualification and section 13.2 are explicitly not D-01 reopen reasons",
+    "D-02 and D-04 remain not production-closed",
+    "Prettier, governance checks, sensitive-log scan and diff checks pass on the exact candidate"
+  ],
+  "fallback": "Discard the isolated governance candidate and retain the ACI-0188 staffing facts without the simplified freeze; later AIs would still see the obsolete hospital-RACI close criteria.",
+  "integrity_sha256": "0189aa1200000000000000000000000000000000000000000000000000000189"
+}

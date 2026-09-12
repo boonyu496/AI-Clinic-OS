@@ -1,0 +1,153 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0189a189-0189-4189-b189-0189a1890010",
+  "work_item_id": "ACI-0189",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "requirements-governance",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0189a189-0189-4189-9189-0189a1890002",
+  "causation_id": "0189a189-0189-4189-8189-0189a1890001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0189-d01-staffing-model.json",
+        "integrity_sha256": "658da00c9874628bf06d7eedcd63861beb976ac6476b6195ade3c97be19060a8",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner required a durable freeze later AIs can follow without rewriting D-01."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "658da00c9874628bf06d7eedcd63861beb976ac6476b6195ade3c97be19060a8"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0189-self-validation.md",
+      "integrity_sha256": "a258822e2cad2e468ce536798db493cb83c3b1fd6c3849b2fc5b4eb4c5c7a092",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer governance self-validation for the D-01 staffing-model freeze."
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://docs/governance/D01-P0-STAFFING-MODEL.md",
+      "integrity_sha256": "36de5c486f05614692fcd115d10a063d8d4ac7b2e8f4a4ccd4b2d1fd7fee7ccb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Canonical later-AI entry. Status OWNER-APPROVED / FROZEN / DO_NOT_REOPEN."
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/D01-P0-STAFFING-MODEL.json",
+      "integrity_sha256": "ecd1962a3c7c8c5657b847e1a7d50ee2d2606d728ccb64baf7c3f6824e724d97",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Machine-readable freeze; reopen FORBIDDEN."
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+      "integrity_sha256": "db43e35d64b6f3e0472c9791a67face3b7e3130a0812f1a3c3d9eee06a8e4907",
+      "classification": "NO_PATIENT_DATA",
+      "note": "D-01 status STAFFING_MODEL_FROZEN / OWNER_APPROVED / DO_NOT_REOPEN. D-02 and D-04 remain open."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0189-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "human_decision_boundary_check"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0189 freezes the owner-approved P0 D-01 staffing model: one licensed doctor per clinic_id, optional nurse, combinable operational hats, and undelegated physician-only acts. Later AIs must follow docs/governance/D01-P0-STAFFING-MODEL.md and MUST NOT reopen a hospital org chart. Runtime qualification belongs to T-01. Section 13.2 remains a later go-live gate. D-02 and D-04 are not closed. No business, infrastructure or production state changed.",
+  "artifacts": [
+    {
+      "kind": "decision",
+      "uri": "repo://docs/governance/D01-P0-STAFFING-MODEL.md",
+      "integrity_sha256": "36de5c486f05614692fcd115d10a063d8d4ac7b2e8f4a4ccd4b2d1fd7fee7ccb",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/D01-P0-STAFFING-MODEL.json",
+      "integrity_sha256": "ecd1962a3c7c8c5657b847e1a7d50ee2d2606d728ccb64baf7c3f6824e724d97",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0189-self-validation.md",
+      "integrity_sha256": "a258822e2cad2e468ce536798db493cb83c3b1fd6c3849b2fc5b4eb4c5c7a092",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "D01P0StaffingModelFrozen@ACI-0189",
+    "D01DoNotReopenHospitalOrg@ACI-0189"
+  ],
+  "risk_and_fallback": "The principal risks are later AIs reopening D-01 as a hospital RACI, treating this freeze as production-ready, closing D-02/D-04, or writing identity documents into git. Reviewers must reject any such promotion. The fallback is the ACI-0188 supplemental facts without this simplified freeze.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-cursor@host reviewer inspects the exact candidate and confirms later AIs have a single follow-me file",
+      "reviewer confirms D-01 is frozen as SOLO/MICRO and hospital-org close criteria are marked obsolete",
+      "reviewer confirms D-02 and D-04 remain not production-closed and no telephone number is present"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not yet issued",
+      "D-02 production IdP/contract/restore evidence still open",
+      "D-04 clinic-doctor sign-off of the exact rule-pack hash still open",
+      "merge, push, deploy and production actions are not authorized"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0189-owner-execution-authorization.json",
+        "integrity_sha256": "3f450edeb32becca5ab2226e0bf905c70823774fe4a441f092f1cea3b71af789",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Freeze and self-validation only; not D-02/D-04 closure, merge, push or production authorization."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "9de3d5f4038314341b5d082ebdacb3a5a2a0821c2f4c0b3c9809b50edc61c319",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "693b9c8f0fe6389dc251fdd04d421b3e69d4fb3f3aa1fe550d3106a01b4801f9",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "f15585ad5c758ecff78e8538b2dd99c1bd4a9d4b4045ce5da1f602b26a79570e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0189ae0100000000000000000000000000000000000000000000000000000189"
+}

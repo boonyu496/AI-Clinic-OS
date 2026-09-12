@@ -1274,3 +1274,19 @@
 - 下一步明确动作：由非 `cursor@host` 主体独立复核本隔离候选；关闭 D-01 前不得进入 T-01/T-05/T-06 生产装配。
 - 建议技能：`code-reviewer`、`handoff`。
 
+
+---
+
+## 2026-09-12 21:30:00 +08:00｜cursor@host｜ACI-0189 D-01 人员模型冻结待独立复核
+
+- 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单提名 `antigravity@host`。
+- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；隔离工作树 `C:/Temp/aci0189-d01-staffing-model`；分支 `cursor/aci-0189-d01-staffing-model`；叠放 ACI-0188 `ead44b3b29f7ec441fe4f7ad8a23c6e3b581f1ae`；基线 `delivery/dlv00-clean-baseline@93f1db322a44efe14718eaccccf3266430e91ddb`。未 merge/push/deploy。
+- 任务目标：按项目所有者确认冻结小诊所 D-01 人员模型，并写成后续 AI 可遵守、不得推倒重来的文档工单。
+- 完成结果：每诊所 1 名有证医生、可选护士、其余职责可兼任；医师专属动作不可委派。后续 AI 入口为 `docs/governance/D01-P0-STAFFING-MODEL.md`，机检冻结 `reopen=FORBIDDEN`。运行时资格走 T-01；第 13.2 节仍是上线门禁。D-02/D-04 未关闭。
+- 变更文件：ACI-0189 WorkItem/TaskRequest/AgentOutput/授权/门禁/冻结 JSON/自证/handoff；`D01-P0-STAFFING-MODEL.md`；人类决策包、进度清单、路线图、docs 索引、交接索引和队列。
+- 实际检查及结果：治理三检 PASS（agents=13、schemas=5、tasks=61）；敏感日志自检与扫描 PASS；Prettier PASS；`git diff --check` PASS；电话号码扫描 PASS。未跑业务测试。
+- 数据归属/权限/审计/临床安全影响：运行时、Medplum/FHIR、ERPNext、权限、审计和 Safety Engine 不变。未改 DNS、未用真实数据、未启动试点。L5 临床动作仍不可委派。
+- 阻塞或剩余风险：缺独立 ValidationReport、最终验收与合入授权；D-02/D-04 仍开放；后续 AI 若忽略冻结文件仍可能重开编制。
+- 下一步明确动作：由非 `cursor@host` 主体复核本隔离候选；通过后后续 AI 必须遵守冻结文件，禁止新开医院编制工单。未经另行授权禁止 merge、push、deploy、改 DNS 或启动试点。
+- 建议技能：`code-reviewer`、`handoff`。
+

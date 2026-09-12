@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0189-D01-STAFFING-MODEL-FREEZE",
+  "work_item_id": "ACI-0189",
+  "decision": "OWNER_APPROVED_STAFFING_MODEL_DO_NOT_REOPEN",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T21:10:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "Owner confirmed the simplified P0 staffing model and required a durable work item later AIs can follow without rewriting D-01.",
+  "scope": "Freeze D-01 P0 clinic staffing. Do not start a real pilot, close D-02/D-04, or enable production.",
+  "constraints": [
+    "later AIs must follow the freeze file and MUST NOT reopen D-01 as a hospital org chart",
+    "physician-only confirmation, prescribing and dispensing confirmation remain undelegated",
+    "runtime qualification checks belong to IAM/T-01 and do not reopen this staffing model",
+    "section 13.2 go-live signatures remain a later P gate, not a D-01 reopen reason"
+  ],
+  "integrity_sha256": "0189aa1100000000000000000000000000000000000000000000000000000189"
+}

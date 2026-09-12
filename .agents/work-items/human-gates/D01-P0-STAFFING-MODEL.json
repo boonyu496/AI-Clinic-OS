@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "D01-P0-STAFFING-MODEL",
+  "decision_id": "D-01",
+  "work_item_id": "ACI-0189",
+  "status": "OWNER_APPROVED_FROZEN_DO_NOT_REOPEN",
+  "reopen": "FORBIDDEN",
+  "approved_at": "2026-09-12T21:10:00+08:00",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "canonical_doc": "repo://docs/governance/D01-P0-STAFFING-MODEL.md",
+  "product_fit": "SOLO_OR_MICRO",
+  "per_clinic": {
+    "licensed_doctor_required": 1,
+    "nurse": "OPTIONAL_ONLY_IF_THE_CLINIC_HAS_A_NURSE",
+    "hospital_departments_required": false,
+    "separate_clinical_director_required": false,
+    "separate_pharmacist_department_required": false,
+    "separate_compliance_officer_required": false,
+    "separate_release_manager_required": false
+  },
+  "hats_may_combine": true,
+  "combinable_hats": [
+    "clinic_lead",
+    "clinical_lead",
+    "tech_security_lead",
+    "release_lead",
+    "cashier",
+    "dispenser",
+    "overnight_stop_write_backup"
+  ],
+  "non_delegable": [
+    "formal_note_confirmation",
+    "prescription_sign",
+    "physician_only_clinical_acts"
+  ],
+  "later_clinics": "COPY_THIS_PATTERN_PER_CLINIC_ID_DO_NOT_INVENT_A_HOSPITAL_CHAIN_ORG",
+  "runtime_qualification_check": "DEFERRED_TO_IAM_T01_VERIFYQUALIFICATION_NOT_A_D01_REOPEN",
+  "go_live_section_13_2": "NOT_A_D01_CLOSE_BLOCKER",
+  "d04_p0_rule_pack_maintainer": "MAY_BE_THE_SAME_CLINIC_DOCTOR",
+  "first_clinic": {
+    "alias": "YILIN-HEJI-SUINING-01",
+    "mode": "SOLO_UNLESS_A_NURSE_IS_LATER_NAMED",
+    "named_doctor_alias": "principal-clinic-lead-01",
+    "owner_attested_as_clinic_doctor": true,
+    "named_nurse": "NOT_REQUIRED_FOR_SOLO"
+  },
+  "follow_on_ai_rules": [
+    "Read docs/governance/D01-P0-STAFFING-MODEL.md before any D-01, RACI, qualification or clinic-staffing task.",
+    "Do not open a new work item to redesign D-01 staffing.",
+    "Do not ask for a hospital org chart, daytime second clinician, or separate pharmacy department to close D-01.",
+    "Add a later clinic by copying one doctor plus optional nurse onto a new clinic_id."
+  ],
+  "integrity_sha256": "0189aa0100000000000000000000000000000000000000000000000000000189"
+}

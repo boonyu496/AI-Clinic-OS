@@ -1,0 +1,61 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0189",
+  "title": "D-01 P0 人员模型冻结：每诊所 1 医 + 可选护士，禁止重开医院编制",
+  "construction_phase": "GOVERNANCE",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "按项目所有者确认冻结 D-01 P0 人员模型：每个 clinic_id 1 名有证医生、可选护士、其余职责可兼任；写成后续 AI 必读文件，禁止推倒重来为医院编制。",
+  "non_goals": [
+    "不把 D-01 重写成医院科室或另开编制重写工单",
+    "不把执业证扫描件、电话号码或身份证写入仓库",
+    "不把签病历/开方交给护士、管理员、替补或 AI",
+    "不在本工单关闭 D-02、D-04、试点或生产",
+    "不修改业务代码、临床政策、迁移、运行时、ACI-0187 隔离树或生产基础设施",
+    "不 merge、push、deploy、改 DNS、使用真实数据或启动真实试点"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/**",
+    "docs/README.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止要求后续 AI 补医院编制、白天第二医生或第 13.2 节来关闭 D-01",
+    "禁止把运行时资格校验写成重开本模型的理由",
+    "禁止关闭 D-02/D-04 或启用生产、DNS、真实数据或试点",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "存在 docs/governance/D01-P0-STAFFING-MODEL.md 作为后续 AI 入口",
+    "机检冻结 reopen=FORBIDDEN",
+    "每诊所 1 医、可选护士、职责可兼任、医师专属动作不可委派",
+    "T-01 资格校验和第 13.2 节明确不是 D-01 重开条件",
+    "D-02/D-04 保持未生产关闭",
+    "候选通过 Prettier、治理三检、敏感日志和 diff/scope 检查"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0189-d01-staffing-model.json",
+    "integrity_sha256": "658da00c9874628bf06d7eedcd63861beb976ac6476b6195ade3c97be19060a8"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0189.json",
+    "integrity_sha256": "ecf720e0996046eede86f8ac359416f86f3ebbc3caa5a6bb38eac34f55dc14df"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0189.json",
+    "integrity_sha256": "9c5c6858ecf54a08250cfd4197a479ef9e9f6da607e528f1ffab6e3f712212be"
+  },
+  "notes": "Staffing model is OWNER_APPROVED / FROZEN / DO_NOT_REOPEN. This is not production-closed, not D-02/D-04 closure, and not go-live. Independent review must be performed by a non-cursor@host principal. Canonical later-AI entry: docs/governance/D01-P0-STAFFING-MODEL.md.",
+  "integrity_sha256": "0189aa0100000000000000000000000000000000000000000000000000000189"
+}

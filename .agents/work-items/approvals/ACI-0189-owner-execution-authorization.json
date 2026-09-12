@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0189-EXEC-20260912",
+  "work_item_id": "ACI-0189",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T21:10:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "确认这样简化，你新开的文档工单一定要保证后面的AI能跟着做，不要每个AI都要推倒重来。",
+  "scope": "Freeze the P0 D-01 staffing model as one licensed doctor per clinic, optional nurse, combinable hats; write durable follow-on instructions so later AIs must not reopen a hospital org chart.",
+  "authorized_actions": [
+    "create ACI-0189 governance records and a durable D-01 staffing-model document and machine-readable freeze",
+    "replace D-01 close criteria that implied separate hospital departments or a second daytime clinician",
+    "record that P0 D-04 rule-pack maintenance may be the same clinic doctor",
+    "update governance navigation so later AIs follow the freeze instead of reinventing D-01"
+  ],
+  "not_authorized": [
+    "reopening D-01 as a hospital RACI or inventing extra departments",
+    "storing license scans, telephone numbers or other raw identity documents in git",
+    "delegating physician-only acts to a nurse or non-clinician",
+    "closing D-02, D-04, pilot, DNS, deploy, merge or push",
+    "modifying business code, ACI-0187, or production infrastructure"
+  ],
+  "final_acceptance_gate": "A non-cursor@host reviewer must confirm the freeze is followable, does not reopen a hospital org chart, and does not claim production-ready or go-live.",
+  "integrity_sha256": "0189aa1300000000000000000000000000000000000000000000000000000189"
+}
