@@ -1290,3 +1290,18 @@
 - 下一步明确动作：由非 `cursor@host` 主体复核本隔离候选；通过后后续 AI 必须遵守冻结文件，禁止新开医院编制工单。未经另行授权禁止 merge、push、deploy、改 DNS 或启动试点。
 - 建议技能：`code-reviewer`、`handoff`。
 
+---
+
+## 2026-09-12 21:40:00 +08:00｜cursor@host｜ACI-0190 D-02 运维模型冻结待独立复核
+
+- 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单提名 `antigravity@host`。
+- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；隔离工作树 `C:/Temp/aci0190-d02-ops-model`；分支 `cursor/aci-0190-d02-ops-model`；叠放 ACI-0189 `381a04154324921573259f647b9a59d0945e88ee`。未 merge/push/deploy。
+- 任务目标：按项目所有者确认冻结小诊所 D-02 运维模型，并写成后续 AI 可遵守、不得推倒重来的文档工单。
+- 完成结果：与 D-01 同一人兼任；腾讯云现有标准账号/条款；成都主运行 + 上海加密备份；生产员工 IdP 为 Dex；恢复演练后置 T-05。后续 AI 入口 `docs/governance/D02-P0-OPS-MODEL.md`，`reopen=FORBIDDEN`，不是部署授权。实验室 Dex 不是生产 Dex。D-04 未关闭。
+- 变更文件：ACI-0190 WorkItem/TaskRequest/AgentOutput/授权/门禁/冻结 JSON/自证/handoff；`D02-P0-OPS-MODEL.md`；决策包、设计草案、进度、路线图、docs 索引、交接索引和队列。
+- 实际检查及结果：治理三检 PASS（agents=13、schemas=5、tasks=62）；敏感日志自检与扫描 PASS；Prettier PASS；`git diff --check` PASS；电话号码扫描 PASS。未跑业务测试。
+- 数据归属/权限/审计/临床安全影响：运行时、Medplum/FHIR、ERPNext、权限、审计和 Safety Engine 不变。未改 DNS、未用真实数据、未启动试点。TOTP 仍必做。
+- 阻塞或剩余风险：缺独立 ValidationReport、最终验收与合入授权；T-01/T-05 须另开受控工单；D-04 仍开放。本冻结不是生产就绪。
+- 下一步明确动作：由非 `cursor@host` 主体复核本隔离候选；通过后后续 AI 必须遵守冻结文件，禁止新开医院运维工单。未经另行授权禁止 merge、push、deploy、改 DNS 或启动试点。
+- 建议技能：`code-reviewer`、`handoff`。
+

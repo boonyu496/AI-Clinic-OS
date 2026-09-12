@@ -1,0 +1,154 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0190a190-0190-4190-b190-0190a1900010",
+  "work_item_id": "ACI-0190",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "requirements-governance",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0190a190-0190-4190-9190-0190a1900002",
+  "causation_id": "0190a190-0190-4190-8190-0190a1900001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0190-d02-ops-model.json",
+        "integrity_sha256": "f8a67d871edd11e33bd2cb08c7bb760a99da05a171a341bd89b357395cd1b3e8",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner required a durable D-02 freeze later AIs can follow without rewriting hospital ops."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "f8a67d871edd11e33bd2cb08c7bb760a99da05a171a341bd89b357395cd1b3e8"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0190-self-validation.md",
+      "integrity_sha256": "67be470ebc9f2aa224328e69a7b5a36e21d90da2e0f378685d91c4cac0dd8660",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer governance self-validation for the D-02 ops-model freeze."
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://docs/governance/D02-P0-OPS-MODEL.md",
+      "integrity_sha256": "c510af1e6f9cced3d29f65364701fa87ec584b356aba6810e740a10c5c60352d",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Canonical later-AI entry. Status OWNER-APPROVED / FROZEN / DO_NOT_REOPEN / NO_DEPLOYMENT_AUTHORIZATION."
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/D02-P0-OPS-MODEL.json",
+      "integrity_sha256": "7507d6142a5db1d9148016c1532b867cd9950439bd1843effffe0d922d64f2cc",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Machine-readable freeze; reopen FORBIDDEN; deployment withheld."
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+      "integrity_sha256": "54e58e3635953ed6bebd78485b4263836b689e499b8c94c251356b11ae15d8ba",
+      "classification": "NO_PATIENT_DATA",
+      "note": "D-02 status OPS_MODEL_FROZEN / OWNER_APPROVED / DO_NOT_REOPEN / NO_DEPLOYMENT_AUTHORIZATION."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0190-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "human_decision_boundary_check"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0190 freezes the owner-approved P0 D-02 ops model: D-01 combined hats, existing Tencent Cloud standard account/terms, Chengdu primary plus Shanghai encrypted backup, Dex as staff IdP, restore drills deferred to T-05. Later AIs must follow docs/governance/D02-P0-OPS-MODEL.md and MUST NOT reopen hospital ops. This is not deployment, DNS change, D-04 closure or go-live. Lab Dex is not production Dex. No business, infrastructure or production state changed.",
+  "artifacts": [
+    {
+      "kind": "decision",
+      "uri": "repo://docs/governance/D02-P0-OPS-MODEL.md",
+      "integrity_sha256": "c510af1e6f9cced3d29f65364701fa87ec584b356aba6810e740a10c5c60352d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/D02-P0-OPS-MODEL.json",
+      "integrity_sha256": "7507d6142a5db1d9148016c1532b867cd9950439bd1843effffe0d922d64f2cc",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0190-self-validation.md",
+      "integrity_sha256": "67be470ebc9f2aa224328e69a7b5a36e21d90da2e0f378685d91c4cac0dd8660",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "D02P0OpsModelFrozen@ACI-0190",
+    "D02StaffIdpDex@ACI-0190"
+  ],
+  "risk_and_fallback": "The principal risks are later AIs reopening D-02 as hospital ops, treating this freeze as deploy/DNS authorization, promoting lab Dex to production, skipping TOTP, or closing D-04. Reviewers must reject any such promotion. The fallback is the ACI-0186/0189 design-only D-02 state.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-cursor@host reviewer inspects the exact candidate and confirms later AIs have a single D-02 follow-me file",
+      "reviewer confirms Dex is recorded but not deployed and lab Dex is not production",
+      "reviewer confirms restore drills are T-05, DNS is withheld, and D-04 remains open"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not yet issued",
+      "T-01 production Dex assembly is not authorized by this ticket",
+      "T-05 restore drill is not authorized by this ticket",
+      "D-04 clinic-doctor sign-off of the exact rule-pack hash still open",
+      "merge, push, deploy and production actions are not authorized"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0190-owner-execution-authorization.json",
+        "integrity_sha256": "4dc18af8124691658077a0d80cfa3e1a01e322d351e985344a2991180cd2abcc",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Freeze and self-validation only; not D-04 closure, merge, push, DNS or production authorization."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "9de3d5f4038314341b5d082ebdacb3a5a2a0821c2f4c0b3c9809b50edc61c319",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "693b9c8f0fe6389dc251fdd04d421b3e69d4fb3f3aa1fe550d3106a01b4801f9",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "f15585ad5c758ecff78e8538b2dd99c1bd4a9d4b4045ce5da1f602b26a79570e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0190ae0100000000000000000000000000000000000000000000000000000190"
+}

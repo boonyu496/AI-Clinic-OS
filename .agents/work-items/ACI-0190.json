@@ -1,0 +1,61 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0190",
+  "title": "D-02 P0 运维模型冻结：兼任 + Dex + 成都/上海加密备份，禁止重开医院运维",
+  "construction_phase": "GOVERNANCE",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "按项目所有者确认冻结 D-02 P0 运维模型：与 D-01 同一人兼任、腾讯云现有标准账号/条款、成都主运行加上海加密备份、生产员工 IdP 为 Dex；写成后续 AI 必读文件，禁止推倒重来为医院运维编制。本冻结不是部署授权。",
+  "non_goals": [
+    "不把 D-02 重写成医院运维/法务/7x24 值班或另开运维重写工单",
+    "不改 DNS、不签发生产证书、不把预览主机升为生产",
+    "不把实验室 Dex 当成生产 Dex，不跳过 TOTP",
+    "不在本工单关闭 D-04、试点或生产",
+    "不修改业务代码、临床政策、迁移、运行时、ACI-0187 隔离树或生产基础设施",
+    "不 merge、push、deploy、改 DNS、使用真实数据或启动真实试点"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/**",
+    "docs/README.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止要求后续 AI 补医院合同、第二名云管理员或恢复演练来关闭 D-02",
+    "禁止在无新授权时把 Dex 换成其他 IdP",
+    "禁止关闭 D-04 或启用生产、DNS、真实数据或试点",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "存在 docs/governance/D02-P0-OPS-MODEL.md 作为后续 AI 入口",
+    "机检冻结 reopen=FORBIDDEN 且 deployment_authorization=WITHHELD",
+    "Dex 已记录为 P0 员工 IdP 但未部署",
+    "恢复演练明确属于 T-05",
+    "D-04 保持未生产关闭，DNS 保持锁闭",
+    "候选通过 Prettier、治理三检、敏感日志和 diff/scope 检查"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0190-d02-ops-model.json",
+    "integrity_sha256": "f8a67d871edd11e33bd2cb08c7bb760a99da05a171a341bd89b357395cd1b3e8"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0190.json",
+    "integrity_sha256": "78a0be97396e33236f5c6f59d5703a7dcea751c77be8e688a41c01e22e1baa3a"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0190.json",
+    "integrity_sha256": "134d00c52aed5e9d965dc9227fc3c08feb3bcaea03f31aa22fe42d614eabd892"
+  },
+  "notes": "Ops model is OWNER_APPROVED / FROZEN / DO_NOT_REOPEN / NO_DEPLOYMENT_AUTHORIZATION. Independent review must be performed by a non-cursor@host principal. Canonical later-AI entry: docs/governance/D02-P0-OPS-MODEL.md.",
+  "integrity_sha256": "0190aa0100000000000000000000000000000000000000000000000000000190"
+}

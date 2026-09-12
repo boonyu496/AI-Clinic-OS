@@ -1,31 +1,31 @@
 # D-01 / D-02 / D-04 人类决策包
 
-**文档状态：** `OWNER-APPROVED STAFFING MODEL PENDING INDEPENDENT REVIEW / PRODUCTION_WITHHELD`
+**文档状态：** `OWNER-APPROVED STAFFING AND OPS MODELS PENDING INDEPENDENT REVIEW / PRODUCTION_WITHHELD`
 
 日期：2026-09-12
 
-受控工单：ACI-0186（已 ACCEPTED）；ACI-0188（补充事实）；**ACI-0189（人员模型冻结，禁止重开）**
+受控工单：ACI-0186（已 ACCEPTED）；ACI-0188（补充事实）；ACI-0189（人员模型冻结）；**ACI-0190（运维模型冻结，禁止重开）**
 
-权威对照：delivery/dlv00-clean-baseline@93f1db3；本候选叠在 ACI-0188 `ead44b3` 上
+权威对照：delivery/dlv00-clean-baseline@93f1db3；本候选叠在 ACI-0189 `381a041` 上
 
-**后续 AI 必读：** [D01-P0-STAFFING-MODEL.md](./D01-P0-STAFFING-MODEL.md)
+**后续 AI 必读：** [D01-P0-STAFFING-MODEL.md](./D01-P0-STAFFING-MODEL.md)；[D02-P0-OPS-MODEL.md](./D02-P0-OPS-MODEL.md)
 
 ## 1. 授权解释
 
 项目所有者已书面授权按推荐方式启动 3.2 H，并于 2026-09-12 分次补充 D-01、D-02、D-04 事实，随后确认 **D-01 按小诊所简化，且必须写成后续 AI 可遵守、不得推倒重来的冻结模型**。仓库仅保存角色代号和受控引用，避免在普通治理文档重复个人姓名或联系电话。
 
-人员编制以 [D-01 P0 人员模型](./D01-P0-STAFFING-MODEL.md) 为准。该模型已冻结。后续 AI **MUST NOT** 把 D-01 重写成医院科室，也不得另开“完善编制”工单。
+人员编制以 [D-01 P0 人员模型](./D01-P0-STAFFING-MODEL.md) 为准。运维与 IdP 以 [D-02 P0 运维模型](./D02-P0-OPS-MODEL.md) 为准。两份模型均已冻结。后续 AI **MUST NOT** 把 D-01 重写成医院科室，也不得把 D-02 重写成医院运维/法务编制。
 
 该授权不等于以下事项已经完成：
 
-- 生产域名、获批数据/备份位置、具体 IdP 或供应商责任合同（D-02）；
+- T-01 生产 Dex 装配、T-05 恢复演练、改 DNS 或生产切流；
 - 本诊所医生对精确规则包 hash 的 D-04 会签；
 - 运行时 `verifyQualification`、真实试点或正式上线。
 
 ## 2. 推荐执行顺序
 
 1. **D-01 人员模型已冻结：** 每诊所 1 名有证医生，有护士再加护士证，其余职责可兼任。详见 [D01-P0-STAFFING-MODEL.md](./D01-P0-STAFFING-MODEL.md)。禁止重开编制讨论。
-2. **再关闭 D-02：** 只决定生产拓扑、数据位置、身份/MFA、备份和值守责任，不立即部署或改 DNS。
+2. **D-02 运维模型已冻结：** 同一人兼任、腾讯云标准条款、成都+上海加密备份、员工 IdP 为 Dex。详见 [D02-P0-OPS-MODEL.md](./D02-P0-OPS-MODEL.md)。禁止重开医院运维编制。本冻结不是部署或改 DNS。
 3. **最后由本诊所医生关闭 D-04：** 对固定规则包版本会签；不要求另设医院药学部。未覆盖场景继续结构化弃答。
 
 其他 H 项保持原状态。D-03 未批准时录音/ASR/外部 LLM 保持关闭并使用手工病历；D-06A/B、D-07 在没有真实数据、设备和试点人员前不得提前关闭。
@@ -75,23 +75,33 @@
 - 备份使用托管密钥加密，保存在与主运行环境不同的获批境内故障域；目标暂按计划中的 `RPO ≤ 15 分钟`、`RTO ≤ 4 小时`，须经恢复演练和诊所负责人确认后才成为承诺。
 - 试点期至少覆盖全部营业时间的人工值守，并有当日故障升级、停止写入、只读回退和纸质连续性负责人。
 
-项目所有者已批准 [D-02 生产设计草案](./D02-PRODUCTION-DESIGN-DRAFT.md) 的推荐方向：腾讯云成都 `ap-chengdu` 新建生产专用环境、上海 `ap-shanghai` 独立加密备份、`clinic.boonai.cn` 作为生产域名候选，以及 OIDC+PKCE+TOTP 和 P0 15 分钟响应目标。该批准不是部署授权，具体 IdP、供应商合同和责任接受证据仍未建立。
+项目所有者已批准设计方向，并于 2026-09-12 确认 [D-02 P0 运维模型](./D02-P0-OPS-MODEL.md)：职责与 D-01 同一人兼任；腾讯云用现有标准账号/条款；成都主运行 + 上海加密备份；生产员工 IdP 为 Dex；恢复演练后置到 T-05。该冻结不是部署授权。
 
-### 项目所有者已确认及仍缺证据
+### 项目所有者已确认及后置项
 
-| 字段          | 必填内容                                  | 当前值                                                                          |
-| ------------- | ----------------------------------------- | ------------------------------------------------------------------------------- |
-| 部署/云服务商 | 合同主体、服务区域、责任边界              | 腾讯云已确认；合同主体与责任边界 `NOT_ESTABLISHED`                              |
-| 生产域名      | 域名、DNS 管理人、证书责任人              | OWNER_APPROVED_DESIGN：`clinic.boonai.cn` 候选；DNS 仍锁闭，责任人须接受职责    |
-| 主数据位置    | 城市/区域及适用的数据处理协议             | OWNER_APPROVED_DESIGN：成都 `ap-chengdu`                                        |
-| 异地备份位置  | 不同故障域、恢复授权人和密钥托管人        | OWNER_APPROVED_DESIGN：上海 `ap-shanghai` 独立加密备份；恢复证据未建立          |
-| OIDC/MFA      | IdP、MFA 方法、账号恢复和撤销负责人       | OIDC+PKCE+TOTP 契约已起草；具体生产 IdP 和恢复责任未选择                        |
-| 运维值守      | 营业时间、联系人、替补、供应商升级窗口    | 主联系人全天意图已确认；替补夜间 `21:00–08:00` 与运营停写已登记；供应商窗口仍缺 |
-| 供应商责任    | 安全事件、备份失败、可用性和退出/导出责任 | NOT_ESTABLISHED                                                                 |
+| 字段          | 必填内容（按冻结模型）           | 当前值                                                           |
+| ------------- | -------------------------------- | ---------------------------------------------------------------- |
+| 部署/云服务商 | 腾讯云现有标准账号与标准条款即可 | OWNER_CONFIRMED：现有标准账号/条款；不另签医院级 SLA 来关闭 D-02 |
+| 生产域名      | 候选域名；本冻结不改解析         | `clinic.boonai.cn` 候选；DNS 仍锁闭                              |
+| 主数据位置    | 境内主运行地域                   | 成都 `ap-chengdu`                                                |
+| 异地备份位置  | 不同故障域的加密备份             | 上海 `ap-shanghai` 加密备份；恢复演练属 T-05                     |
+| OIDC/MFA      | 点名 IdP；TOTP 必做              | Dex；OIDC+PKCE+TOTP。实验室 Dex 不是生产 Dex                     |
+| 运维值守      | 与 D-01 同一人兼任即可           | 同一人兼任；夜间 `21:00–08:00` 运营停写已登记，不含 L5           |
+| 供应商责任    | 标准云条款即可，不要求医院法务包 | 腾讯云标准服务条款                                               |
 
 仓库核验到的两个现有环境是 `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md` 声明的腾讯云北京**合成测试**拓扑：Clinical Host `82.156.85.60`、Operations Host `154.8.237.187`，公开入口为 `https://clinic-preview.boonai.cn/`。它们只能作为现状参考，不能因本记录升级为生产环境，也不得把生产域名指向这些主机。
 
-当前状态：`OWNER_APPROVED_DESIGN / EVIDENCE_OPEN / NOT_CLOSED`。关闭条件仍为选定具体生产 IdP，并为供应商责任、身份、DNS/证书、备份和值守提供责任接受和受控证据。未关闭前不得执行 T-01、T-05 或生产装配。
+当前状态：`OPS_MODEL_FROZEN / OWNER_APPROVED / DO_NOT_REOPEN / NO_DEPLOYMENT_AUTHORIZATION`。
+
+T-01（成都生产 VPC 装配 Dex）和 T-05（合成数据恢复演练）是后续受控工单，**不是**重开 D-02 的理由。
+
+### 旧口径（作废，禁止再执行）
+
+- 为关闭 D-02 而另签医院级 SLA/DPA 或建立独立运维班；
+- 为关闭 D-02 而要求第二名云管理员；
+- 为关闭 D-02 而先完成 15 分钟 RPO 实测或生产全量恢复演练；
+- 为关闭 D-02 而改选 Authing 或其他 IdP；P0 已定为 Dex；
+- 把北京合成主机或实验室 Dex 升为生产。
 
 ## 5. D-04 — 药品目录、规则许可与临床维护
 
@@ -122,15 +132,15 @@
 
 ## 6. 本轮确认处理结果与最小剩余输入
 
-D-01 人员模型已冻结，不要再收集编制类材料。下一次人类输入只针对仍开放的决策：
+D-01 人员模型和 D-02 运维模型均已冻结，不要再收集编制或医院运维材料。下一次人类输入只针对仍开放的决策：
 
 - D-01：模型已冻结。不要再要白天第二医生、医院科室或 13.2 上线签字来“补 D-01”。运行时资格校验走 T-01。
-- D-02：设计方向已批准；仍需选择具体生产 IdP，补充供应商合同责任、DNS/证书和人员权限接受证据，并完成备份恢复验证。
+- D-02：模型已冻结。不要再要医院合同、独立值班或 15 分钟 RPO 实测来“补 D-02”。生产 Dex 装配走 T-01；恢复演练走 T-05。
 - D-04：由本诊所医生对精确 `rulePackId + version + contentHash` 会签；补药典精确版本/合法使用依据。不要为此新开医院药学部编制。
 
 ## 7. 当前裁决
 
 - D-01：`STAFFING_MODEL_FROZEN / OWNER_APPROVED / DO_NOT_REOPEN`
-- D-02：`OWNER_APPROVED_DESIGN / EVIDENCE_OPEN / NOT_CLOSED`
+- D-02：`OPS_MODEL_FROZEN / OWNER_APPROVED / DO_NOT_REOPEN / NO_DEPLOYMENT_AUTHORIZATION`
 - D-04：`NOT_APPROVED_FOR_PRODUCTION / CLINIC_DOCTOR_SIGNOFF_REQUIRED`
 - 真实数据、真实设备、受控试点、生产部署和生产 DNS：`FORBIDDEN / WITHHELD`

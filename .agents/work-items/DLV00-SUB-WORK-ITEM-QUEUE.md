@@ -381,3 +381,11 @@
 | ACI-0189 | 冻结每诊所 1 医+可选护士、职责可兼任的 P0 模型，写成后续 AI 必读文件，禁止重开医院编制 | 1    | ACI-0188 | `.agents/work-items/**`、`docs/governance/**`、`docs/README.md` | HIGH | **AWAITING_VALIDATION**：待非 cursor@host 独立复核；通过后禁止重开；未授权 merge/push/deploy。 |
 
 注：后续 AI 领取人员/RACI/资格任务前必须先读 `docs/governance/D01-P0-STAFFING-MODEL.md`。不修改 ACI-0187。
+
+## 42. D-02 P0 运维模型冻结（ACI-0190）
+
+| ID       | 目标（单一治理结果）                                                                  | 天数 | 依赖     | 允许修改路径（概要）                                            | 风险 | 人类门禁与合入裁定                                                                           |
+| -------- | ------------------------------------------------------------------------------------- | ---- | -------- | --------------------------------------------------------------- | ---- | -------------------------------------------------------------------------------------------- |
+| ACI-0190 | 冻结兼任+腾讯云标准条款+成都/上海加密备份+Dex，写成后续 AI 必读文件，禁止重开医院运维 | 1    | ACI-0189 | `.agents/work-items/**`、`docs/governance/**`、`docs/README.md` | HIGH | **AWAITING_VALIDATION**：待非 cursor@host 独立复核；不是部署授权；未授权 merge/push/deploy。 |
+
+注：后续 AI 领取 IdP/备份/DNS/值守任务前必须先读 `docs/governance/D02-P0-OPS-MODEL.md`。不修改 ACI-0187。实验室 Dex 不是生产 Dex。

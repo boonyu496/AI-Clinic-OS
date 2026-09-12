@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0190-EXEC-20260912",
+  "work_item_id": "ACI-0190",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T21:33:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "职责按 D-01 同一人兼任，腾讯云用你现有标准账号/条款。备份按「成都 + 上海加密、小数据、恢复演练后置」。生产 IdP：Dex。",
+  "scope": "Freeze the P0 D-02 ops model: combined hats, Tencent Cloud standard terms, Chengdu primary plus Shanghai encrypted backup, Dex as staff IdP; write durable follow-on instructions so later AIs must not reopen hospital ops.",
+  "authorized_actions": [
+    "create ACI-0190 governance records and a durable D-02 ops-model document and machine-readable freeze",
+    "replace D-02 close criteria that implied hospital contracts, separate on-call shifts, or restore-drill-before-close",
+    "record Dex as the P0 production staff IdP without deploying it",
+    "update governance navigation so later AIs follow the freeze instead of reinventing D-02"
+  ],
+  "not_authorized": [
+    "reopening D-02 as a hospital ops/legal/NOC org",
+    "changing DNS, issuing production certificates, or pointing clinic.boonai.cn at preview hosts",
+    "promoting Beijing synthetic hosts or lab Dex to production",
+    "skipping MFA or letting AI act as IdP",
+    "closing D-04, pilot, deploy, merge or push",
+    "modifying business code, ACI-0187, or production infrastructure"
+  ],
+  "final_acceptance_gate": "A non-cursor@host reviewer must confirm the freeze is followable, Dex is recorded without being deployed, restore drills are deferred to T-05, and the candidate does not claim production-ready or go-live.",
+  "integrity_sha256": "0190aa1300000000000000000000000000000000000000000000000000000190"
+}

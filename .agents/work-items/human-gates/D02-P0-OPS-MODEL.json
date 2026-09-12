@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "D02-P0-OPS-MODEL",
+  "decision_id": "D-02",
+  "work_item_id": "ACI-0190",
+  "status": "OWNER_APPROVED_FROZEN_DO_NOT_REOPEN",
+  "reopen": "FORBIDDEN",
+  "deployment_authorization": "WITHHELD",
+  "dns_change": "WITHHELD",
+  "approved_at": "2026-09-12T21:33:00+08:00",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "canonical_doc": "repo://docs/governance/D02-P0-OPS-MODEL.md",
+  "product_fit": "SOLO_OR_MICRO",
+  "hats_may_combine": true,
+  "combinable_hats": [
+    "clinic_lead",
+    "clinical_lead",
+    "tech_security_lead",
+    "release_lead",
+    "cloud_account_admin",
+    "dns_certificate_owner",
+    "backup_restore_authorizer",
+    "idp_recovery_owner",
+    "business_hours_oncall"
+  ],
+  "cloud": {
+    "provider": "Tencent Cloud",
+    "account_terms": "EXISTING_STANDARD_ACCOUNT_AND_STANDARD_TERMS",
+    "hospital_sla_required": false,
+    "primary_region": "ap-chengdu",
+    "backup_region": "ap-shanghai",
+    "backup_encryption": "MANAGED_KMS_OR_EQUIVALENT",
+    "reuse_beijing_synthetic_hosts": false
+  },
+  "identity": {
+    "staff_idp": "Dex",
+    "protocol": "OIDC_AUTHORIZATION_CODE_PKCE",
+    "mfa": "SERVER_VERIFIED_TOTP_REQUIRED",
+    "lab_dex_is_production": false
+  },
+  "domain": {
+    "production_candidate": "clinic.boonai.cn",
+    "preview_remains_synthetic": "clinic-preview.boonai.cn",
+    "dns_change_now": false
+  },
+  "restore_drill": "DEFERRED_TO_T05_SYNTHETIC_DATA_NOT_A_D02_REOPEN",
+  "rpo_rto_targets": "ASPIRATIONAL_NOT_A_D02_CLOSE_BLOCKER",
+  "follow_on_ai_rules": [
+    "Read docs/governance/D02-P0-OPS-MODEL.md before any D-02, IdP, backup, DNS or on-call task.",
+    "Do not open a new work item to redesign D-02 as a hospital ops org.",
+    "Do not replace Dex with another IdP without a new owner-authorized work item.",
+    "Do not treat this freeze as deploy, DNS change, or real-data authorization.",
+    "Implement production Dex in a new Chengdu VPC under T-01; run restore drills under T-05."
+  ],
+  "integrity_sha256": "0190aa0100000000000000000000000000000000000000000000000000000190"
+}

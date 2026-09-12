@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0190-D02-OPS-MODEL-FREEZE",
+  "work_item_id": "ACI-0190",
+  "decision": "OWNER_APPROVED_OPS_MODEL_DO_NOT_REOPEN",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T21:33:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "Owner confirmed D-02 simplification: D-01 combined hats, existing Tencent Cloud standard account/terms, Chengdu+Shanghai encrypted backup with restore drills deferred, production IdP Dex.",
+  "scope": "Freeze D-02 P0 ops model and IdP choice. Do not deploy, change DNS, close D-04, or enable production.",
+  "constraints": [
+    "later AIs must follow the freeze file and MUST NOT reopen D-02 as a hospital ops org",
+    "Dex lab/synthetic config is not production Dex",
+    "TOTP MFA remains required",
+    "restore drills belong to T-05 and do not reopen this model",
+    "Beijing synthetic hosts and clinic-preview remain non-production"
+  ],
+  "integrity_sha256": "0190aa1100000000000000000000000000000000000000000000000000000190"
+}

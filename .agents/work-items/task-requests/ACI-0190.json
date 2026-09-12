@@ -1,0 +1,113 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0190a190-0190-4190-8190-0190a1900001",
+  "work_item_id": "ACI-0190",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "requirements-governance",
+  "correlation_id": "0190a190-0190-4190-9190-0190a1900002",
+  "causation_id": "0190a190-0190-4190-a190-0190a1900003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0190-d02-ops-model.json",
+        "integrity_sha256": "f8a67d871edd11e33bd2cb08c7bb760a99da05a171a341bd89b357395cd1b3e8",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner confirmed D-02 simplification: combined hats, standard Tencent Cloud terms, Chengdu+Shanghai encrypted backup with restore drills deferred, Dex as staff IdP."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "f8a67d871edd11e33bd2cb08c7bb760a99da05a171a341bd89b357395cd1b3e8"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0190-owner-execution-authorization.json",
+      "integrity_sha256": "4dc18af8124691658077a0d80cfa3e1a01e322d351e985344a2991180cd2abcc",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "READ_ONLY",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0190-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "human_decision_boundary_check"
+        ]
+      }
+    ]
+  },
+  "objective": "Freeze the owner-approved P0 D-02 ops model: D-01 combined hats, existing Tencent Cloud standard account/terms, Chengdu primary plus Shanghai encrypted backup with restore drills deferred to T-05, and Dex as the production staff IdP. Write a durable follow-me document so later AIs must not reopen hospital ops.",
+  "non_goals": [
+    "Do not reopen D-02 as a hospital ops, legal or 24x7 NOC org",
+    "Do not change DNS, issue production certificates or promote preview hosts",
+    "Do not treat lab/synthetic Dex as production Dex or skip TOTP",
+    "Do not mark D-04, pilot or production closed",
+    "Do not change business code, migrations, runtime, DNS, production infrastructure, or the ACI-0187 tree",
+    "Do not merge, push, deploy, use real data or start a real pilot"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/**",
+    "docs/README.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Do not ask later AIs for hospital contracts, a second cloud admin, or a restore drill to close D-02",
+    "Do not replace Dex with another IdP without a new owner-authorized work item",
+    "Do not close D-04 or enable production, DNS, real data or pilot",
+    "Do not perform final acceptance, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0190-owner-execution-authorization.json",
+      "integrity_sha256": "4dc18af8124691658077a0d80cfa3e1a01e322d351e985344a2991180cd2abcc",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/D02-P0-OPS-MODEL.json",
+      "integrity_sha256": "7507d6142a5db1d9148016c1532b867cd9950439bd1843effffe0d922d64f2cc",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Machine-readable freeze; reopen is FORBIDDEN."
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/governance/D01-P0-STAFFING-MODEL.md",
+      "integrity_sha256": "36de5c486f05614692fcd115d10a063d8d4ac7b2e8f4a4ccd4b2d1fd7fee7ccb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0189 staffing freeze; D-02 hats follow the same person."
+    }
+  ],
+  "expected_outputs": [
+    "durable D-02 P0 ops-model document later AIs must follow",
+    "machine-readable freeze with reopen FORBIDDEN and deployment withheld",
+    "updated human-decision pack, design draft, progress list, roadmap and handoff navigation"
+  ],
+  "acceptance_criteria": [
+    "canonical follow-me file exists at docs/governance/D02-P0-OPS-MODEL.md",
+    "later AIs are instructed not to reopen D-02 as a hospital ops org",
+    "Dex is recorded as the P0 staff IdP without being deployed",
+    "restore drills are explicitly T-05 and not a D-02 reopen reason",
+    "D-04 remains not production-closed and DNS remains withheld",
+    "Prettier, governance checks, sensitive-log scan and diff checks pass on the exact candidate"
+  ],
+  "fallback": "Discard the isolated governance candidate and retain the ACI-0189/0186 D-02 design-only state without this simplified freeze.",
+  "integrity_sha256": "0190aa1200000000000000000000000000000000000000000000000000000190"
+}
