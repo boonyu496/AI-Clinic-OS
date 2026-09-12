@@ -1,0 +1,56 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0197",
+  "title": "D-07 冻结：现在不定日期，先冻结规则",
+  "construction_phase": "GOVERNANCE",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "按项目所有者口径把 D-07 写入现有人类决策包：现在不定日期，先冻结人员/数据/支持/停止规则。不新建分文件，不启动真实试点。",
+  "non_goals": [
+    "不定开诊日期或 5 日观察日历",
+    "不启动真实患者试点，不签第 13.1/13.2 节",
+    "不新建 D07-P0-*.md",
+    "不修改 clinic-p0-core-v1.json 或业务代码",
+    "不 merge、push、deploy、改 DNS 或把本冻结写成已经开诊"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/**",
+    "docs/README.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止把本冻结写成试点已启动或 CONTROLLED_PILOT_READY",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "D-07 写在 HUMAN-DECISION-PACK-D01-D02-D04.md 第 10 节",
+    "现在不定日期；人员/数据/支持/停止沿用已冻口径",
+    "未创建 D07 分文件，未修改规则包 JSON，未启动试点",
+    "候选通过 Prettier、治理三检、敏感日志和 diff/scope 检查"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0197-d07-pilot-rules.json",
+    "integrity_sha256": "03f07db237fbdca8acc4c941648599436bbdb1ae51d44c69c569c09097bea05c"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0197.json",
+    "integrity_sha256": "acb112b6fa93986beb45d5fc08e8c4a11fc15ce7362fed4db4f6fcacdd2840a0"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0197.json",
+    "integrity_sha256": "bf3a4e76b6a1923cecf49c6c73c2e19760954bb3b10063238e6fd7d165e59e9d"
+  },
+  "notes": "D-07 is PILOT_NOT_NOW / RULES_FROZEN / NOT_GO_LIVE. Independent review must be a non-cursor@host principal.",
+  "integrity_sha256": "0197aa0100000000000000000000000000000000000000000000000000000197"
+}

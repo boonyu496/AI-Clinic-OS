@@ -1,0 +1,132 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0197a197-0197-4197-b197-0197a1970010",
+  "work_item_id": "ACI-0197",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "requirements-governance",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0197a197-0197-4197-9197-0197a1970002",
+  "causation_id": "0197a197-0197-4197-8197-0197a1970001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0197-d07-pilot-rules.json",
+        "integrity_sha256": "03f07db237fbdca8acc4c941648599436bbdb1ae51d44c69c569c09097bea05c",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner froze D-07 as pilot-not-now with no start date."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "03f07db237fbdca8acc4c941648599436bbdb1ae51d44c69c569c09097bea05c"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0197-self-validation.md",
+      "integrity_sha256": "416b6ba0d7be5fba197d50b377a5f424f768b132a75e1e90fd2844bcd2d13bbe",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+      "integrity_sha256": "1489deef3de137d04da0bd7d3b4f91d0abd70188a08479e8b9a44e010147b608",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/HUMAN-DECISION-PACK.json",
+      "integrity_sha256": "98e9f6f33af5dd70c838cc1ca476e33202d8448b36d12bf87491fb744d92a323",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0197-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "human_decision_boundary_check"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0197 freezes D-07 in the existing human decision pack as pilot-not-now with no start date. People, data, support and stop rules reuse D-01/D-06A/D-02 and existing P0 stop actions. This is not section 13.1 sign-off and not go-live.",
+  "artifacts": [
+    {
+      "kind": "decision",
+      "uri": "repo://docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+      "integrity_sha256": "1489deef3de137d04da0bd7d3b4f91d0abd70188a08479e8b9a44e010147b608",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0197-self-validation.md",
+      "integrity_sha256": "416b6ba0d7be5fba197d50b377a5f424f768b132a75e1e90fd2844bcd2d13bbe",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": ["D07PilotNotNowRulesFrozen@ACI-0197"],
+  "risk_and_fallback": "Later AIs may treat missing dates as a reason to reopen D-07 or to start a real pilot. Reviewers must reject that. Fallback is D-07 remaining unsigned.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-cursor@host reviewer confirms D-07 is in the single pack as PILOT_NOT_NOW",
+      "reviewer confirms no start date, no D07 split file and no invented calendar",
+      "reviewer confirms this is not section 13.1 sign-off or go-live"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not yet issued",
+      "merge, push, deploy and production actions are not authorized"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0197-owner-execution-authorization.json",
+        "integrity_sha256": "06ae45f57979610b2feab342ddbdbf5f67618868e744ebe9d9ec09c008c30b0a",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Freeze pilot-not-now rules only; not section 13.1, merge, push or production authorization."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "9de3d5f4038314341b5d082ebdacb3a5a2a0821c2f4c0b3c9809b50edc61c319",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "693b9c8f0fe6389dc251fdd04d421b3e69d4fb3f3aa1fe550d3106a01b4801f9",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "f15585ad5c758ecff78e8538b2dd99c1bd4a9d4b4045ce5da1f602b26a79570e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0197ae0100000000000000000000000000000000000000000000000000000197"
+}

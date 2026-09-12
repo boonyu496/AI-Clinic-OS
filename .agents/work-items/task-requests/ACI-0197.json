@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0197a197-0197-4197-8197-0197a1970001",
+  "work_item_id": "ACI-0197",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "requirements-governance",
+  "correlation_id": "0197a197-0197-4197-9197-0197a1970002",
+  "causation_id": "0197a197-0197-4197-a197-0197a1970003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0197-d07-pilot-rules.json",
+        "integrity_sha256": "03f07db237fbdca8acc4c941648599436bbdb1ae51d44c69c569c09097bea05c",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner froze D-07 as pilot-not-now with no start date."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "03f07db237fbdca8acc4c941648599436bbdb1ae51d44c69c569c09097bea05c"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0197-owner-execution-authorization.json",
+      "integrity_sha256": "06ae45f57979610b2feab342ddbdbf5f67618868e744ebe9d9ec09c008c30b0a",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "READ_ONLY",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0197-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "human_decision_boundary_check"
+        ]
+      }
+    ]
+  },
+  "objective": "Freeze D-07 in the existing human decision pack as pilot-not-now: no start date, reuse frozen people/data/support/stop rules. Do not start a real pilot.",
+  "non_goals": [
+    "Do not invent a go-live date or 5-day calendar",
+    "Do not create D07-P0-*.md",
+    "Do not edit clinic-p0-core-v1.json or business code",
+    "Do not treat this as section 13.1 sign-off or go-live",
+    "Do not merge, push, deploy, use real data or start a real pilot"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/**",
+    "docs/README.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Do not treat this freeze as a real-patient cutover",
+    "Do not perform final acceptance, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0197-owner-execution-authorization.json",
+      "integrity_sha256": "06ae45f57979610b2feab342ddbdbf5f67618868e744ebe9d9ec09c008c30b0a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/HUMAN-DECISION-PACK.json",
+      "integrity_sha256": "98e9f6f33af5dd70c838cc1ca476e33202d8448b36d12bf87491fb744d92a323",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "D-07 section in the existing human decision pack",
+    "updated navigation stating no start date"
+  ],
+  "acceptance_criteria": [
+    "D-07 lives in docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md section 10",
+    "no D07 split markdown file is created",
+    "no start date or real-patient list is invented",
+    "the rule-pack JSON is not modified",
+    "Prettier, governance checks, sensitive-log scan and diff checks pass"
+  ],
+  "fallback": "Discard the isolated candidate and retain D-07 as unsigned in the ACI-0196 pack.",
+  "integrity_sha256": "0197aa1200000000000000000000000000000000000000000000000000000197"
+}

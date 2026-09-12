@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0197-D07-PILOT-RULES",
+  "work_item_id": "ACI-0197",
+  "decision": "OWNER_D07_PILOT_NOT_NOW_RULES_FROZEN",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T23:46:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "Owner chose not to set a pilot date now and to freeze existing people, data, support and stop rules.",
+  "scope": "Record D-07 pilot-not-now policy in HUMAN-DECISION-PACK-D01-D02-D04.md. Do not start a real pilot, invent a calendar, deploy, or enable real patients.",
+  "constraints": [
+    "no start date and no 5-day observation calendar now",
+    "pilot people follow D-01 SOLO; min real data follows D-06A empty-start",
+    "support follows D-02 same-person night stop-write; stop on listed P0 then paper continuity",
+    "section 13.1 remains required to start a real pilot",
+    "do not create D07-P0-*.md"
+  ],
+  "integrity_sha256": "0197aa1100000000000000000000000000000000000000000000000000000197"
+}

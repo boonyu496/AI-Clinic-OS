@@ -3,7 +3,7 @@
 状态：BASELINE / CURRENT GOVERNANCE CANDIDATE
 核对时间：2026-09-12
 权威交付基线：delivery/dlv00-clean-baseline@93f1db322a44efe14718eaccccf3266430e91ddb
-当前治理候选：ACI-0196 D-06B 设备无关 AWAITING_VALIDATION
+当前治理候选：ACI-0197 D-07 试点规则 AWAITING_VALIDATION
 远程核对：origin 仍为 3d9d96d；ACI-0186 本地合入未授权 push。ACI-0187 T-09 在独立隔离树，不在本候选。
 
 本路线图只给出推荐顺序。执行者仍须按 AI-ONDUTY.md → 受控工单与 Task Handoff → 本文件 → 交付计划的真相链重新核对。
@@ -22,31 +22,40 @@
 10. ACI-0194 按现有小诊所规则冻结 D-05：医生二次核验后自助发药、现有收费退款权限、正式处方用 `d05-rx-print-v1`。**不是真实发药/收费，不是上线。**
 11. ACI-0195 按所有者口径冻结 D-06A：空库起步，暂不迁历史。**不是已经完成迁移，不是上线。**
 12. ACI-0196 按所有者口径冻结 D-06B：设备无关，不绑定型号。**不是打印机 E2E，不是上线。**
-13. D-07 和第 13.1/13.2 节仍按原门禁。真实试点、生产 DNS 和生产部署保持 FORBIDDEN / WITHHELD。
+13. ACI-0197 按所有者口径冻结 D-07：现在不定日期，先冻结规则。**不是试点已启动，不是上线。**
+14. 第 13.1/13.2 节仍按原门禁。真实试点、生产 DNS 和生产部署保持 FORBIDDEN / WITHHELD。
 
 ## 推荐顺序
 
-| 顺序 | Task / Gate                      | 当前状态                   | 进入下一步的条件                                                                  |
-| ---: | -------------------------------- | -------------------------- | --------------------------------------------------------------------------------- |
-|    1 | ACI-0185 G-01～G-06 治理收口     | ACCEPTED                   | VR-018501 PASS，所有者最终验收并授权合入交付基线；未推送                          |
-|    2 | ACI-0185 独立复核                | DONE                       | antigravity@host 独立复核签发 VR-018501 (PASS)                                    |
-|    3 | ACI-0185 所有者最终验收/本地合入 | DONE                       | 已签署验收记录与交付合入授权，本地 fast-forward 合入完成                          |
-|    4 | ACI-0180～0182 状态处置          | OWNER_DECISION_REQUIRED    | 恢复原始 owner-final-acceptance 或由所有者重新确认；否则保持 VALIDATED_CANDIDATE  |
-|    5 | 远程普通非强制同步               | DONE                       | 所有者另行授权后已普通非强制同步至 origin@3d9d96d                                 |
-|    6 | ACI-0186 D-01/D-02/D-04 决策包   | ACCEPTED                   | VR-018601 PASS，所有者最终验收并授权本地合入；未授权 push                         |
-|    7 | ACI-0188 D-01 补充事实登记       | SUPERSEDED_BY_0189         | 事实仍有效；编制关闭口径改由 ACI-0189 冻结模型解释                                |
-|    8 | ACI-0189 D-01 人员模型冻结       | AWAITING_VALIDATION        | 非 cursor@host 独立复核；通过后后续 AI 必须遵守，禁止重开医院编制                 |
-|    9 | ACI-0190 D-02 运维模型冻结       | AWAITING_VALIDATION        | 非 cursor@host 独立复核；通过后后续 AI 必须遵守，禁止重开医院运维；不是部署授权   |
-|   10 | ACI-0191 D-04 规则包会签         | AWAITING_VALIDATION        | 非 cursor@host 独立复核；确认 hash 匹配且未改规则正文；不是上线                   |
-|   11 | ACI-0192 决策包单一入口          | AWAITING_VALIDATION        | 非 cursor@host 独立复核；确认三份分文件已并入总包且决策未改                       |
-|   12 | ACI-0193 D-03 录音/转写意向      | AWAITING_VALIDATION        | 非 cursor@host 独立复核；确认运行时仍关、未接真实 ASR、未收集密钥；不是上线       |
-|   13 | ACI-0194 D-05 现有小诊所现场制度 | AWAITING_VALIDATION        | 非 cursor@host 独立复核；确认未发明第二套发药/打印政策、未改业务代码；不是上线    |
-|   14 | ACI-0195 D-06A 空库起步          | AWAITING_VALIDATION        | 非 cursor@host 独立复核；确认未导入真实数据、未收集 PHI；不是已完成迁移；不是上线 |
-|   15 | ACI-0196 D-06B 设备无关          | AWAITING_VALIDATION        | 非 cursor@host 独立复核；确认未绑定型号、未写入厂商 SDK；不是打印机 E2E；不是上线 |
-|   16 | 生产前可靠性（含 ACI-0187 T-09） | PARALLEL_ISOLATED          | T-09 在独立隔离树待复核；本候选不修改、不合入该树                                 |
-|   17 | D-07 与第 13.1 节                | DEFERRED_UNTIL_REAL_CLINIC | 有获批人员和停止/回退方案；设备现场走查走 T-08，不要重开 D-06B                    |
-|   18 | 受控真实试点                     | FORBIDDEN                  | 第 13.1 节全部签字                                                                |
-|   19 | 第 13.2 节正式上线签字           | GO_LIVE_WITHHELD           | 至少 5 个连续工作日且覆盖门诊高峰，P0 事件关闭并重新计时                          |
+| 顺序 | Task / Gate                      | 当前状态                   | 进入下一步的条件                                                                      |
+| ---: | -------------------------------- | -------------------------- | ------------------------------------------------------------------------------------- |
+|    1 | ACI-0185 G-01～G-06 治理收口     | ACCEPTED                   | VR-018501 PASS，所有者最终验收并授权合入交付基线；未推送                              |
+|    2 | ACI-0185 独立复核                | DONE                       | antigravity@host 独立复核签发 VR-018501 (PASS)                                        |
+|    3 | ACI-0185 所有者最终验收/本地合入 | DONE                       | 已签署验收记录与交付合入授权，本地 fast-forward 合入完成                              |
+|    4 | ACI-0180～0182 状态处置          | OWNER_DECISION_REQUIRED    | 恢复原始 owner-final-acceptance 或由所有者重新确认；否则保持 VALIDATED_CANDIDATE      |
+|    5 | 远程普通非强制同步               | DONE                       | 所有者另行授权后已普通非强制同步至 origin@3d9d96d                                     |
+|    6 | ACI-0186 D-01/D-02/D-04 决策包   | ACCEPTED                   | VR-018601 PASS，所有者最终验收并授权本地合入；未授权 push                             |
+|    7 | ACI-0188 D-01 补充事实登记       | SUPERSEDED_BY_0189         | 事实仍有效；编制关闭口径改由 ACI-0189 冻结模型解释                                    |
+|    8 | ACI-0189 D-01 人员模型冻结       | AWAITING_VALIDATION        | 非 cursor@host 独立复核；通过后后续 AI 必须遵守，禁止重开医院编制                     |
+|    9 | ACI-0190 D-02 运维模型冻结       | AWAITING_VALIDATION        | 非 cursor@host 独立复核；通过后后续 AI 必须遵守，禁止重开医院运维；不是部署授权       |
+|   10 | ACI-0191 D-04 规则包会签         | AWAITING_VALIDATION        | 非 cursor@host 独立复核；确认 hash 匹配且未改规则正文；不是上线                       |
+|   11 | ACI-0192 决策包单一入口          | AWAITING_VALIDATION        | 非 cursor@host 独立复核；确认三份分文件已并入总包且决策未改                           |
+|   12 | ACI-0193 D-03 录音/转写意向      | AWAITING_VALIDATION        | 非 cursor@host 独立复核；确认运行时仍关、未接真实 ASR、未收集密钥；不是上线           |
+|   13 | ACI-0194 D-05 现有小诊所现场制度 | AWAITING_VALIDATION        | 非 cursor@host 独立复核；确认未发明第二套发药/打印政策、未改业务代码；不是上线        |
+|   14 | ACI-0195 D-06A 空库起步          | AWAITING_VALIDATION        | 非 cursor@host 独立复核；确认未导入真实数据、未收集 PHI；不是已完成迁移；不是上线     |
+|   15 | ACI-0196 D-06B 设备无关          | AWAITING_VALIDATION        | 非 cursor@host 独立复核；确认未绑定型号、未写入厂商 SDK；不是打印机 E2E；不是上线     |
+|   16 | ACI-0197 D-07 试点规则           | AWAITING_VALIDATION        | 非 cursor@host 独立复核；确认未排开诊日、未启动真实患者；不是第 13.1 节签字；不是上线 |
+|   17 | 生产前可靠性（含 ACI-0187 T-09） | PARALLEL_ISOLATED          | T-09 在独立隔离树待复核；本候选不修改、不合入该树                                     |
+|   18 | 第 13.1 节                       | DEFERRED_UNTIL_REAL_CLINIC | T-01～T-10 与现场证据齐备后，由人类逐项签字；不要重开 D-07“现在不定日期”              |
+|   19 | 受控真实试点                     | FORBIDDEN                  | 第 13.1 节全部签字                                                                    |
+|   20 | 第 13.2 节正式上线签字           | GO_LIVE_WITHHELD           | 至少 5 个连续工作日且覆盖门诊高峰，P0 事件关闭并重新计时                              |
+
+## ACI-0197 执行边界
+
+- 把 D-07 写入现有 `HUMAN-DECISION-PACK-D01-D02-D04.md` 第 10 节，不新建分文件。
+- 现在不定日期；人员/数据/支持/停止沿用已冻口径。
+- 不得改业务代码、不得改规则包正文、不是第 13.1 节签字、不是试点已启动、不是上线。
+- 实施者 cursor@host 不得自我独立复核或最终验收。
 
 ## ACI-0196 执行边界
 

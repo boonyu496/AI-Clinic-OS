@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0197-EXEC-20260912",
+  "work_item_id": "ACI-0197",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T23:46:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "现在不定日期，先冻结规则",
+  "scope": "Freeze D-07 as pilot-not-now with existing people/data/support/stop rules and no start date into the existing human decision pack.",
+  "authorized_actions": [
+    "append D-07 to docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+    "update the machine-readable pack freeze and navigation",
+    "record that section 13.1 remains required to start a real pilot"
+  ],
+  "not_authorized": [
+    "starting a real-patient pilot",
+    "signing section 13.1 or 13.2",
+    "inventing a go-live date or 5-day observation calendar",
+    "creating D07-P0-*.md",
+    "writing real patient names or schedules into git",
+    "closing DNS, deploy, merge or push",
+    "modifying clinic-p0-core-v1.json, ACI-0187 or production infrastructure",
+    "claiming CONTROLLED_PILOT_READY or go-live"
+  ],
+  "final_acceptance_gate": "A non-cursor@host reviewer must confirm D-07 is in the single pack as PILOT_NOT_NOW with no start date, no D07 split file, no invented calendar, and the candidate does not claim section 13.1 sign-off or go-live.",
+  "integrity_sha256": "0197aa1300000000000000000000000000000000000000000000000000000197"
+}

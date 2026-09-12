@@ -1395,3 +1395,18 @@
 - 下一步明确动作：由非 `cursor@host` 主体复核本隔离候选；确认设备无关、未绑定型号、未写入厂商 SDK、未宣称打印机 E2E 或上线。未经另行授权禁止 merge、push、deploy、改 DNS 或启动试点。
 - 建议技能：`code-reviewer`、`handoff`。
 
+---
+
+## 2026-09-12 23:55:00 +08:00｜cursor@host｜ACI-0197 D-07 试点规则待独立复核
+
+- 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单提名 `antigravity@host`。
+- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；隔离工作树 `C:/Temp/aci0197-d07-pilot-rules`；分支 `cursor/aci-0197-d07-pilot-rules`；叠放 ACI-0196 `e26ab3f7396de956e8af98f034a5ff8fbf44ddd9`。未 merge/push/deploy。
+- 任务目标：按所有者口径把 D-07 写入现有人类决策包：现在不定日期，先冻结规则。
+- 完成结果：D-07 写在 `docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md` 第 10 节。状态 `PILOT_NOT_NOW / RULES_FROZEN / DO_NOT_REOPEN / NOT_GO_LIVE`。未新建 `D07-P0-*.md`。未排开诊日，未启动真实患者。不是第 13.1 节签字，不是上线。
+- 变更文件：ACI-0197 工单套件；决策包第 10 节与机检冻结；进度、路线图、docs 索引、交接索引和队列。
+- 实际检查及结果：治理三检 PASS（agents=13、schemas=5、tasks=69）；敏感日志自检与扫描 PASS；Prettier PASS；`git diff --check` PASS；规则包文件无 diff；未创建 D07 分文件；电话号码扫描 PASS。未跑业务测试。
+- 数据归属/权限/审计/临床安全影响：运行时、Medplum/FHIR、ERPNext、权限、审计和 Safety Engine 规则正文不变。真实患者、生产 DNS 和部署仍禁止。未改 DNS、未用真实数据、未启动试点。
+- 阻塞或剩余风险：缺独立 ValidationReport、最终验收与合入授权。真正开诊属于第 13.1 节。5 日观察属于 P-03。本冻结不是生产就绪，不是试点已启动。
+- 下一步明确动作：由非 `cursor@host` 主体复核本隔离候选；确认现在不定日期、未发明日历、未宣称第 13.1 节已签或上线。未经另行授权禁止 merge、push、deploy、改 DNS 或启动试点。
+- 建议技能：`code-reviewer`、`handoff`。
+
