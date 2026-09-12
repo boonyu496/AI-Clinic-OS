@@ -6,7 +6,7 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "approved_at": "2026-09-12T18:35:58+08:00",
   "authorization_source": "direct owner statement in the current Codex conversation",
-  "owner_instruction_summary": "请你做好交接，我换个AI接着你的来做，请给我提示词，我同意你的方案。",
+  "owner_instruction_summary": "请继续接着codex干活，我同意他提出来的方案。",
   "approved_design_ref": "repo://docs/governance/D02-PRODUCTION-DESIGN-DRAFT.md",
   "approved_design_choices": [
     "Tencent Cloud China mainland provider",

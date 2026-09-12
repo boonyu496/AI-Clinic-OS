@@ -4,7 +4,7 @@
   "work_item_id": "ACI-0186",
   "approval_principal": "project_owner@ai-clinic-os",
   "recorded_at": "2026-09-12T17:16:59+08:00",
-  "supplemental_recorded_at": "2026-09-12T17:52:28+08:00",
+  "supplemental_recorded_at": "2026-09-12T18:35:58+08:00",
   "authorization_source": "direct owner statement in the current Codex conversation",
   "classification": "SECURE_REFERENCE_ONLY",
   "privacy_note": "The owner supplied real names in the authorized conversation. Repository records use role aliases and secure references instead of repeating personal names.",
@@ -51,16 +51,17 @@
       "evidence_ref": "repo://docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
       "production_eligible_as_is": false
     },
-    "production_region": "NOT_ESTABLISHED",
-    "production_domain": "NOT_ESTABLISHED",
+    "production_region": "OWNER_APPROVED_DESIGN: Tencent Cloud ap-chengdu",
+    "production_domain": "OWNER_APPROVED_CANDIDATE_DNS_WITHHELD: clinic.boonai.cn",
     "dns_certificate_owner": "NOT_ESTABLISHED",
-    "offsite_backup_region_and_key_owner": "NOT_ESTABLISHED",
-    "oidc_mfa": "NOT_ESTABLISHED",
+    "offsite_backup_region_and_key_owner": "OWNER_APPROVED_DESIGN: Tencent Cloud ap-shanghai independent encrypted backup; key owner NOT_ESTABLISHED",
+    "oidc_mfa": "OWNER_APPROVED_CONTRACT: OIDC Authorization Code with PKCE plus TOTP; exact production IdP and recovery owner NOT_ESTABLISHED",
     "operations_primary": "principal-tech-release-01",
     "operations_coverage_owner_statement": "ALL_DAY",
+    "p0_alert_acknowledgement_target": "OWNER_APPROVED_TARGET: within 15 minutes; accountable-principal acceptance evidence pending",
     "operations_backup_and_escalation": "alternate-escalation-contact-01; identity owner-confirmed, contact channel, availability and authority evidence pending",
     "supplier_contract_and_responsibility_ref": "NOT_ESTABLISHED",
-    "status": "PARTIAL_PROVIDER_AND_SYNTHETIC_REFERENCE_CONFIRMED_PRODUCTION_DESIGN_OPEN"
+    "status": "OWNER_APPROVED_DESIGN_EVIDENCE_OPEN_NOT_CLOSED"
   },
   "d04": {
     "owner_nominated_maintenance_and_withdrawal_principal": "principal-tech-release-01",
@@ -88,7 +89,8 @@
     "a single final coordinator does not replace the joint clinic/clinical and technical-security signatures required by delivery-plan section 13.2",
     "pharmacopeia collection requires an exact edition, lawful access/use basis and provenance; copyrighted prose must not be copied into the rule pack",
     "the D-04 nominee is not treated as qualified until qualification type, scope and controlled evidence are verified; Codex cannot create the professional rule-by-rule signoff",
-    "existing cloud hosts and preview domain remain synthetic only and cannot be promoted to production by this record"
+    "existing cloud hosts and preview domain remain synthetic only and cannot be promoted to production by this record",
+    "D-02 design approval does not authorize cloud purchase, server access, DNS or certificate changes, real data, pilot, merge, push or deployment"
   ],
   "integrity_sha256": "0186fa0100000000000000000000000000000000000000000000000000000186"
 }
