@@ -27,7 +27,7 @@
 |    3 | ACI-0185 所有者最终验收/本地合入 | DONE                       | 已签署验收记录与交付合入授权，本地 fast-forward 合入完成                         |
 |    4 | ACI-0180～0182 状态处置          | OWNER_DECISION_REQUIRED    | 恢复原始 owner-final-acceptance 或由所有者重新确认；否则保持 VALIDATED_CANDIDATE |
 |    5 | 远程普通非强制同步               | DONE                       | 所有者另行授权后已普通非强制同步至 origin@3d9d96d                                |
-|    6 | ACI-0186 D-01/D-02/D-04 决策包   | IN_PROGRESS                | 治理候选完成后独立复核；不等于三项人类决策已关闭                                 |
+|    6 | ACI-0186 D-01/D-02/D-04 决策包   | AWAITING_VALIDATION        | 实现 33a0e4c 与自验证完成；待非 codex@host 独立复核；不等于人类决策已关闭        |
 |    7 | D-01/D-02 与 D-04 人类签字       | OWNER_FACTS_REQUIRED       | 填入真实试点/RACI、生产拓扑/值守、许可与具备资格的药师会签                       |
 |    8 | 生产前可靠性任务                 | NOT_STARTED                | 逐项受控实施身份、监控、备份、生产装配、故障注入、设备/A11Y                      |
 |    9 | D-06A/D-06B/D-07 与第 13.1 节    | DEFERRED_UNTIL_REAL_CLINIC | 有获批真实数据、设备、人员和停止/回退方案                                        |

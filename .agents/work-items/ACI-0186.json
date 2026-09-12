@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0186",
   "title": "D-01 D-02 D-04 人类决策流程启动与最小签字包",
   "construction_phase": "GOVERNANCE",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -50,6 +50,10 @@
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0186.json",
     "integrity_sha256": "f72facb5f7890296005495c322d29a0513233d662b1edf15709b88696bec9848"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0186.json",
+    "integrity_sha256": "f8a9bd35f6fe735325f99aa8b609e0c50b804da8b866cc6eff9b3b283575ac96"
   },
   "integrity_sha256": "0186aa0100000000000000000000000000000000000000000000000000000186"
 }

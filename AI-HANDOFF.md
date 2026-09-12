@@ -1198,3 +1198,18 @@
 - 阻塞或剩余风险：独立 ValidationReport、所有者最终验收与本地合入未完成；G-05 普通 push 未授权，force push 永久禁止；真实试点和生产仍 FORBIDDEN。
 - 下一步明确动作：由非 `codex@host` 的 verification-release 主体复核 `ce43494..5bf7a1e` 及治理证据提交，重算状态和引用哈希并签发 ValidationReport；之后由所有者单独决定验收/合入/push。
 - 建议技能：`code-reviewer`、`handoff`。
+
+---
+
+## 2026-09-12 16:44:40 +08:00｜codex@host｜ACI-0186 D-01/D-02/D-04 决策包候选待独立复核
+
+- 执行 AI 身份：`codex@host`（实施者）；独立验证主体必须非 `codex@host`，工单指定 `antigravity@host`。
+- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；隔离工作树 `C:/Temp/aci0186-human-decisions`；分支 `codex/aci-0186-human-decisions`；基线 `3d9d96d727e31f2cd93824c8f75a39c5a87a0808`；实现提交 `33a0e4c8fd8569270d56d19d7f0e6bda1ce6fc17`。未 merge/push/deploy。
+- 任务目标：按所有者“采用推荐方式并授权执行”启动 3.2 H，形成 D-01/D-02/D-04 推荐方案、最小事实字段、签字边界和确认模板。
+- 完成结果：决策起草授权已登记；决策包明确顺序 D-01 → D-02 → D-04；所有未知诊所、责任人、供应商、域名、区域、专业资格保持 NOT_ESTABLISHED；三项决策未标 CLOSED。
+- 变更文件：`.agents/work-items/**`、`docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md`、项目进度/路线图、`docs/README.md` 和本交接。未改业务代码或运行时。
+- 实际检查：治理三检 PASS（agents=13、schemas=5、tasks=59）；敏感日志、Prettier、diff-check、allowed-path PASS。未跑全量业务测试，因为无业务代码变更。
+- 数据归属/权限/审计/临床安全影响：所有事实源、权限、审计与 Safety Engine 行为不变；D-04 仍要求具备资格的药师/临床安全负责人对精确规则包会签；生产与真实试点继续失败关闭。
+- 阻塞或剩余风险：独立复核未完成；D-01/D-02 缺真实责任主体与拓扑事实；D-04 缺专业会签；未授权验收、merge、push、deploy、DNS、真实数据或试点。
+- 下一步明确动作：由非 `codex@host` 主体独立复核 `3d9d96d..33a0e4c` 及证据提交；项目所有者随后填写决策包第 6 节最小确认块，D-04 另附专业会签。
+- 建议技能：`code-reviewer`、`handoff`。
