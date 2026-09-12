@@ -109,3 +109,9 @@ ACI-0179 正式诊断确认复用 `clinical_write_intent` / `clinical_write_audi
 - Follow-up 读取与写入记录 `FOLLOW_UP_LIST`、`FOLLOW_UP_CREATE`、`FOLLOW_UP_COMPLETE`、`FOLLOW_UP_CANCEL` 的 `ATTEMPTED` / `SUCCEEDED` / `FAILED`，以及最小 Patient/Encounter/Task 引用、correlation ID、稳定失败码与资源散列。
 - 审计表不保存患者人口学、Task JSON、自由文本、医疗建议或原始幂等键。审计未配置或写入失败时不得读取敏感列表、调用 Medplum 写入或返回成功。
 - 取消/完成追加新 FHIR 版本与审计事件，不删除或改写既有 Task/审计历史。
+
+## ACI-0187 T-09 恢复审计
+
+- 临床写 intent 一旦进入 `OUTCOME_UNKNOWN`，迟到的普通失败不得把它改成 `FAILED` 或移出待对账集合；只允许精确外部事实追加成功/对账事件。
+- 正式处方本体已签署而 `SUCCEEDED` 审计失败时，请求保持 503 失败关闭；同一签方幂等键重试可重新追加 `ATTEMPTED` / `SUCCEEDED` 并返回既有签署结果，不再次写 MedicationRequest。不同 key 仍冲突。
+- 收款和退款 timeout-after-success 的业务重试复用相同 ERP 操作身份；审计和普通日志不得记录原始业务幂等键、患者内容、ERP 凭据或远端异常正文。

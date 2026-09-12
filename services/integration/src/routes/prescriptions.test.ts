@@ -358,6 +358,56 @@ describe("prescription draft and sign API", () => {
     expect(repo.signDraft).not.toHaveBeenCalled();
   });
 
+  it("returns the existing signed prescription when the same key retries after success-audit failure", async () => {
+    const signed = draft({
+      status: "SIGNED",
+      boundSafety: passedSafety(),
+      medicationRequestIds: ["mr-1"],
+    });
+    const repo = repository({
+      findDraft: vi
+        .fn()
+        .mockResolvedValueOnce(draft({ boundSafety: passedSafety() }))
+        .mockResolvedValueOnce(signed),
+      signDraft: vi.fn().mockResolvedValue(signed),
+    });
+    const clinicalGateway = gateway();
+    const append = vi
+      .fn()
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new Error("success audit unavailable"))
+      .mockResolvedValue(undefined);
+    const app = await appWith({
+      clinicalGateway,
+      prescriptionDraftRepository: repo,
+      clinicalRecordAuditRepository: { append },
+    });
+    const signHeaders = {
+      ...headers,
+      "idempotency-key": "rx-sign-audit-recovery",
+    };
+
+    const first = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/prescription-sign",
+      headers: signHeaders,
+      payload: {},
+    });
+    const retry = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/prescription-sign",
+      headers: signHeaders,
+      payload: {},
+    });
+
+    expect(first.statusCode).toBe(503);
+    expect(first.json().error.code).toBe("PRESCRIPTION_AUDIT_FAILED");
+    expect(retry.statusCode).toBe(200);
+    expect(retry.json().data.prescription.status).toBe("SIGNED");
+    expect(repo.signDraft).toHaveBeenCalledTimes(2);
+    expect(clinicalGateway.syncFormalMedicationRequest).toHaveBeenCalledOnce();
+  });
+
   it("refuses to sign when formal MedicationRequest sync is unconfigured", async () => {
     const clinicalGateway = gateway();
     delete clinicalGateway.syncFormalMedicationRequest;

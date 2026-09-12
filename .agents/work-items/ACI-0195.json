@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0195",
   "title": "D-06A 冻结：空库起步，暂不迁历史",
   "construction_phase": "GOVERNANCE",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -52,5 +52,9 @@
     "integrity_sha256": "066c4b281ce376d5b52b6af775124f31a9bfaec50fb97933018323b9eb762b4f"
   },
   "notes": "D-06A is EMPTY_START / NO_HISTORICAL_IMPORT / NOT_GO_LIVE. Independent review must be a non-cursor@host principal.",
-  "integrity_sha256": "0195aa0100000000000000000000000000000000000000000000000000000195"
+  "integrity_sha256": "0195aa0100000000000000000000000000000000000000000000000000000195",
+  "validation_report_ref": {
+    "uri": "repo://.agents\\work-items\\validation-reports\\ACI-0195-independent-review.json",
+    "integrity_sha256": "35b9e862698289c41e4027c9c0a9fe5512da5f493df178b2e1722a6cf41595be"
+  }
 }

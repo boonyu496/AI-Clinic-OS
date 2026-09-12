@@ -1,0 +1,28 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "APPR-ACI-0197-FINAL-ACCEPTANCE",
+  "work_item_id": "ACI-0197",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T00:15:00+08:00",
+  "authorization_source": "direct owner instruction: 请从ACI-0187-ACI-0197进行复核，通过的请合入，部署和上传到github",
+  "owner_instruction_summary": "复核通过后合入、部署并上传 GitHub。",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 独立复核出具 VR-019701 PASS。所有者指令要求通过者合入。",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-019701",
+      "uri": "repo://.agents\\work-items\\validation-reports\\ACI-0197-independent-review.json",
+      "integrity_sha256": "5b3f0854dd7cff92a121071f42f94f1b2d62fc85eac91d613d98b47042560b3e",
+      "conclusion": "PASS"
+    }
+  ],
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "请从ACI-0187-ACI-0197进行复核，通过的请合入，部署和上传到github",
+  "boundaries": [
+    "合入交付基线 delivery/dlv00-clean-baseline",
+    "部署至合成预览平台",
+    "非强制同步推送至 GitHub origin"
+  ],
+  "integrity_sha256": "0197aa02c0de000000000000000000000000000000000000000000000000019702"
+}

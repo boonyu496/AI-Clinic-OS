@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0194",
   "title": "D-05 冻结：按现有小诊所规则确认自助发药、收费退款与正式处方打印",
   "construction_phase": "GOVERNANCE",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -52,5 +52,9 @@
     "integrity_sha256": "f15bc30d18a581d82797ffd46555efd9c0fce4ea62e4f9222a65a826e971a96e"
   },
   "notes": "D-05 is EXISTING_SOLO_RULES_FROZEN / NOT_GO_LIVE. Independent review must be a non-cursor@host principal.",
-  "integrity_sha256": "0194aa0100000000000000000000000000000000000000000000000000000194"
+  "integrity_sha256": "0194aa0100000000000000000000000000000000000000000000000000000194",
+  "validation_report_ref": {
+    "uri": "repo://.agents\\work-items\\validation-reports\\ACI-0194-independent-review.json",
+    "integrity_sha256": "ed1dba157860f49da132181769289d160488885a84a63220da6cd43d4710cb08"
+  }
 }

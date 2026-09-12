@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0196",
   "title": "D-06B 冻结：设备无关，不绑定型号",
   "construction_phase": "GOVERNANCE",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -53,5 +53,9 @@
     "integrity_sha256": "8567ede9749bb7a8964a3970e4577b0db5c2b2ca4b2407c4920dcb52b5b17d33"
   },
   "notes": "D-06B is DEVICE_AGNOSTIC / NO_MODEL_BINDING / NOT_GO_LIVE. Independent review must be a non-cursor@host principal.",
-  "integrity_sha256": "0196aa0100000000000000000000000000000000000000000000000000000196"
+  "integrity_sha256": "0196aa0100000000000000000000000000000000000000000000000000000196",
+  "validation_report_ref": {
+    "uri": "repo://.agents\\work-items\\validation-reports\\ACI-0196-independent-review.json",
+    "integrity_sha256": "11d88c0e7dbae10e3f4db6b027a79df50ae6de5aa732fabd2f7ec98e99f934fe"
+  }
 }

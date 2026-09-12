@@ -471,11 +471,6 @@ export function registerPrescriptionRoutes(
       authorizationActionIds.FORMAL_PRESCRIPTION_SIGN,
       context,
     );
-    const syncFormalMedicationRequest = requireConfigured(
-      gateway.syncFormalMedicationRequest?.bind(gateway),
-      "PRESCRIPTION_FORMAL_SYNC_UNCONFIGURED",
-      "正式处方同步尚未配置，系统不会签署处方。",
-    );
     const { audit, operationKey } = requireClinicalAudit(options);
     const actor = auditActor(principal, context);
     const key = idempotencyKey(request);
@@ -494,20 +489,30 @@ export function registerPrescriptionRoutes(
         false,
       );
     }
-    const gate = evaluatePrescriptionSignGate({
-      status: existing.status,
-      contentHash: existing.provenance.contentHash,
-      ...(existing.boundSafety ? { boundSafety: existing.boundSafety } : {}),
-      ...(sign.acknowledgmentCode
-        ? { acknowledgmentCode: sign.acknowledgmentCode }
-        : {}),
-      ...(sign.acknowledgmentText
-        ? { acknowledgmentText: sign.acknowledgmentText }
-        : {}),
-    });
-    if (!gate.allowed) {
-      throw new AppError(409, gate.code, gate.message, false);
+    const signedReplay = existing.status === "SIGNED";
+    if (!signedReplay) {
+      const gate = evaluatePrescriptionSignGate({
+        status: existing.status,
+        contentHash: existing.provenance.contentHash,
+        ...(existing.boundSafety ? { boundSafety: existing.boundSafety } : {}),
+        ...(sign.acknowledgmentCode
+          ? { acknowledgmentCode: sign.acknowledgmentCode }
+          : {}),
+        ...(sign.acknowledgmentText
+          ? { acknowledgmentText: sign.acknowledgmentText }
+          : {}),
+      });
+      if (!gate.allowed) {
+        throw new AppError(409, gate.code, gate.message, false);
+      }
     }
+    const syncFormalMedicationRequest = signedReplay
+      ? undefined
+      : requireConfigured(
+          gateway.syncFormalMedicationRequest?.bind(gateway),
+          "PRESCRIPTION_FORMAL_SYNC_UNCONFIGURED",
+          "正式处方同步尚未配置，系统不会签署处方。",
+        );
     const operationId = auditOperationId(operationKey, {
       action: "PRESCRIPTION_SIGN",
       context,
@@ -527,14 +532,18 @@ export function registerPrescriptionRoutes(
       operationId,
     });
     try {
-      const synced = await syncFormalMedicationRequest({
-        context,
-        encounterId: encounter.id,
-        patientId: encounter.patientId,
-        authorId: principal.id,
-        lines: existing.lines,
-        idempotencyReference: key,
-      });
+      const medicationRequestIds = syncFormalMedicationRequest
+        ? (
+            await syncFormalMedicationRequest({
+              context,
+              encounterId: encounter.id,
+              patientId: encounter.patientId,
+              authorId: principal.id,
+              lines: existing.lines,
+              idempotencyReference: key,
+            })
+          ).medicationRequestIds
+        : (existing.medicationRequestIds ?? []);
       const signed = await repository.signDraft({
         context,
         encounterId: encounter.id,
@@ -542,7 +551,7 @@ export function registerPrescriptionRoutes(
         actorId: principal.id,
         idempotencyKey: key,
         sign,
-        medicationRequestIds: synced.medicationRequestIds,
+        medicationRequestIds,
         correlationId: request.id,
       });
       await appendAuditOrThrow(audit, {
@@ -554,8 +563,8 @@ export function registerPrescriptionRoutes(
         patientId: encounter.patientId,
         encounterId: encounter.id,
         resourceType: "MedicationRequest",
-        ...(synced.medicationRequestIds[0]
-          ? { resourceId: synced.medicationRequestIds[0] }
+        ...(medicationRequestIds[0]
+          ? { resourceId: medicationRequestIds[0] }
           : {}),
         idempotencyKey: key,
         operationId,

@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0192",
   "title": "把 D-01/D-02/D-04 收束进同一份人类决策包，禁止再拆入口",
   "construction_phase": "GOVERNANCE",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -55,5 +55,9 @@
     "integrity_sha256": "f330df487ddb2c4bc9f714891455e00c28bf6196df3a9fa68e5d3852c424b124"
   },
   "notes": "Single later-AI entry is HUMAN-DECISION-PACK-D01-D02-D04.md. Split freeze markdown files are deleted. Decisions unchanged. Not go-live. Independent review must be a non-cursor@host principal.",
-  "integrity_sha256": "0192aa0100000000000000000000000000000000000000000000000000000192"
+  "integrity_sha256": "0192aa0100000000000000000000000000000000000000000000000000000192",
+  "validation_report_ref": {
+    "uri": "repo://.agents\\work-items\\validation-reports\\ACI-0192-independent-review.json",
+    "integrity_sha256": "985c9e73c07224943380c7b9b2052fb8b7da08f79006b2e62a520e5acc5d9d3c"
+  }
 }

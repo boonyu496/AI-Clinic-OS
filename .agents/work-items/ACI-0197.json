@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0197",
   "title": "D-07 冻结：现在不定日期，先冻结规则",
   "construction_phase": "GOVERNANCE",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -52,5 +52,9 @@
     "integrity_sha256": "bf3a4e76b6a1923cecf49c6c73c2e19760954bb3b10063238e6fd7d165e59e9d"
   },
   "notes": "D-07 is PILOT_NOT_NOW / RULES_FROZEN / NOT_GO_LIVE. Independent review must be a non-cursor@host principal.",
-  "integrity_sha256": "0197aa0100000000000000000000000000000000000000000000000000000197"
+  "integrity_sha256": "0197aa0100000000000000000000000000000000000000000000000000000197",
+  "validation_report_ref": {
+    "uri": "repo://.agents\\work-items\\validation-reports\\ACI-0197-independent-review.json",
+    "integrity_sha256": "5b3f0854dd7cff92a121071f42f94f1b2d62fc85eac91d613d98b47042560b3e"
+  }
 }

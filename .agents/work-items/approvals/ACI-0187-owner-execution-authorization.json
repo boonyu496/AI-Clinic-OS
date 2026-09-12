@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0187-EXEC-20260912",
+  "work_item_id": "ACI-0187",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T19:31:18+08:00",
+  "authorization_source": "direct owner instruction in the current Codex conversation",
+  "owner_instruction_summary": "那先做T09，请开始",
+  "recording_clerk": "codex@host",
+  "scope": "在干净隔离树启动 T-09 本地合成跨系统可靠性与恢复验证，修复可由故障注入复现的最小幂等和审计恢复缺口并形成待独立复核候选。",
+  "authorized_actions": [
+    "建立 ACI-0187 高风险工单与本地合成 T-09 测试入口",
+    "对正式病历、Condition、Encounter 完成、签方、发药、库存与收费运行受控故障回归",
+    "修复故障回归证明的最小幂等、对账和审计恢复缺口",
+    "更新集成、审计、测试和治理文档并生成精确 SHA 候选"
+  ],
+  "not_authorized": [
+    "不使用真实患者、真实库存、真实收费或生产凭据",
+    "不启动生产 Medplum、ERPNext、OIDC、DNS、部署或试点",
+    "不把 fake、mock 或未运行的 live suite 报告为真实边界验证",
+    "不自我最终验收、merge、push origin 或 deploy"
+  ],
+  "final_acceptance_gate": "ACI-0187 exact candidate must receive an independent ValidationReport from a non-codex@host principal before project-owner acceptance or any merge decision.",
+  "integrity_sha256": "a187a187a187a187a187a187a187a187a187a187a187a187a187a187a187a187"
+}

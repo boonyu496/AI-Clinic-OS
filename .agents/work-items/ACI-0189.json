@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0189",
   "title": "D-01 P0 人员模型冻结：每诊所 1 医 + 可选护士，禁止重开医院编制",
   "construction_phase": "GOVERNANCE",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -57,5 +57,9 @@
     "integrity_sha256": "9c5c6858ecf54a08250cfd4197a479ef9e9f6da607e528f1ffab6e3f712212be"
   },
   "notes": "Staffing model is OWNER_APPROVED / FROZEN / DO_NOT_REOPEN. This is not production-closed, not D-02/D-04 closure, and not go-live. Independent review must be performed by a non-cursor@host principal. Canonical later-AI entry: docs/governance/D01-P0-STAFFING-MODEL.md.",
-  "integrity_sha256": "0189aa0100000000000000000000000000000000000000000000000000000189"
+  "integrity_sha256": "0189aa0100000000000000000000000000000000000000000000000000000189",
+  "validation_report_ref": {
+    "uri": "repo://.agents\\work-items\\validation-reports\\ACI-0189-independent-review.json",
+    "integrity_sha256": "d6b883ce8ab41772628fe4f8d6279b7721f2921d92db4ba851e82eee8983bc04"
+  }
 }

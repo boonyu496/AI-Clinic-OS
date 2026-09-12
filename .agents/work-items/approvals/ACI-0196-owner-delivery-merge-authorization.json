@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0196",
+  "scope": "将已通过独立复核并经所有者最终验收的 ACI-0196 合入 delivery/dlv00-clean-baseline",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T00:15:00+08:00",
+  "authorization_source": "direct owner instruction: 请从ACI-0187-ACI-0197进行复核，通过的请合入，部署和上传到github",
+  "owner_instruction_summary": "复核通过后合入、部署并上传 GitHub。",
+  "recording_clerk": "antigravity@host",
+  "delivery_branch": "delivery/dlv00-clean-baseline",
+  "merge_method": "git merge",
+  "merge_worktree": "C:/Temp/aci0186-delivery-merge",
+  "reviewed_candidate": "cursor/aci-0196-d06b-device-agnostic@e26ab3f",
+  "validation_report": "VR-019601",
+  "decision": "ACCEPTED_MERGE_TO_DELIVERY",
+  "owner_ruling_quote": "请从ACI-0187-ACI-0197进行复核，通过的请合入，部署和上传到github",
+  "boundaries": [
+    "合入后推送到 origin/delivery/dlv00-clean-baseline 与 origin/main",
+    "更新云测试环境"
+  ],
+  "integrity_sha256": "0196aa03c0de000000000000000000000000000000000000000000000000019603"
+}

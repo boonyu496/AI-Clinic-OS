@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0193",
   "title": "D-03 冻结：准备启用录音/转写，运行时仍关，密钥后置管理员后台",
   "construction_phase": "GOVERNANCE",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -52,5 +52,9 @@
     "integrity_sha256": "25dd427bf49da32f356799c1cc13d2d88ed582430ebe24540fd8b55a3fa804bd"
   },
   "notes": "D-03 is ENABLE_LATER / RUNTIME_LOCKED / KEYS_VIA_ADMIN_BACKEND / NOT_GO_LIVE. Independent review must be a non-cursor@host principal.",
-  "integrity_sha256": "0193aa0100000000000000000000000000000000000000000000000000000193"
+  "integrity_sha256": "0193aa0100000000000000000000000000000000000000000000000000000193",
+  "validation_report_ref": {
+    "uri": "repo://.agents\\work-items\\validation-reports\\ACI-0193-independent-review.json",
+    "integrity_sha256": "449bd9978de5b39c1902fcfe4178ec807ccf37188226a2ec492938b3e5e761af"
+  }
 }

@@ -1,0 +1,104 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0187a187-0187-4187-8187-0187a1870001",
+  "work_item_id": "ACI-0187",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "correlation_id": "0187a187-0187-4187-9187-0187a1870002",
+  "causation_id": "0187a187-0187-4187-a187-0187a1870003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0187-t09-reliability.json",
+        "integrity_sha256": "b187b187b187b187b187b187b187b187b187b187b187b187b187b187b187b187",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner explicitly authorized Codex to start T-09."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "b187b187b187b187b187b187b187b187b187b187b187b187b187b187b187b187"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0187-owner-execution-authorization.json",
+      "integrity_sha256": "a187a187a187a187a187a187a187a187a187a187a187a187a187a187a187a187",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0187-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "red_green_test_evidence",
+          "synthetic_reliability_matrix",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "Produce the first T-09 reliability candidate: run a repeatable local synthetic fault matrix across formal clinical and ERP-backed operations, fix proven idempotency and audit-recovery gaps, and preserve explicit boundaries for live fault injection still not run.",
+  "non_goals": [
+    "Do not build a second clinical durable outbox or another system of record",
+    "Do not operate real or production Medplum, ERPNext, OIDC, DNS, data or credentials",
+    "Do not claim mock-backed tests as live PostgreSQL, Medplum or ERPNext verification",
+    "Do not self-validate, merge, push, deploy or claim PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/**",
+    "docs/README.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止把 OUTCOME_UNKNOWN 降级成无需对账的失败",
+    "禁止同一业务幂等键在重试时生成新的 ERP 收款或退款身份",
+    "禁止跳过签方权限、安全门、审计或正式 FHIR 写入边界",
+    "禁止真实数据、生产系统、merge、push、deploy 或实施者最终验收"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0187-owner-execution-authorization.json",
+      "integrity_sha256": "a187a187a187a187a187a187a187a187a187a187a187a187a187a187a187a187",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "repeatable test:t09-reliability local synthetic matrix",
+    "stable ERP payment and refund identities across retry and same-key concurrency",
+    "monotonic clinical write outcome state transitions",
+    "same-key signed-prescription replay after success-audit failure",
+    "exact-SHA candidate awaiting independent review"
+  ],
+  "acceptance_criteria": [
+    "payment and refund timeout-after-success retry use the exact same ERP source event and idempotency identities",
+    "same-key concurrent payment requests converge on one ERP identity",
+    "OUTCOME_UNKNOWN clinical writes remain eligible for reconciliation after late failures",
+    "a signed prescription replays with the same key after success-audit failure without a second MedicationRequest sync",
+    "the T-09 synthetic matrix covers formal note, Condition, Encounter completion, prescription signing, dispensing, stock and billing",
+    "live tests not run are named and the candidate remains AWAITING_VALIDATION"
+  ],
+  "fallback": "Revert the isolated ACI-0187 candidate and retain delivery/dlv00-clean-baseline@93f1db322a44efe14718eaccccf3266430e91ddb; all production and real-data gates remain closed.",
+  "integrity_sha256": "c187c187c187c187c187c187c187c187c187c187c187c187c187c187c187c187"
+}

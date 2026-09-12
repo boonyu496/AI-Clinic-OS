@@ -182,6 +182,171 @@ describe("DurableErpBillingProvider", () => {
     expect(stored?.status).toBe("DRAFT");
   });
 
+  it("reuses the same ERP payment identity after timeout-after-success", async () => {
+    const writer = writerSpy();
+    writer.postPayment = vi
+      .fn()
+      .mockResolvedValueOnce({
+        outcome: "UNKNOWN",
+        kind: "PAYMENT_ENTRY",
+      })
+      .mockResolvedValueOnce({
+        outcome: "POSTED",
+        kind: "PAYMENT_ENTRY",
+        erpDocumentId: "PE-TIMEOUT-1",
+      });
+    const provider = new DurableErpBillingProvider(
+      new MemoryChargeStore(),
+      new InMemoryErpNextPriceReader(syntheticTestItemPrices),
+      writer,
+      mapping,
+    );
+    const created = await provider.createCharge(
+      operationContext("create-timeout-payment"),
+      {
+        businessDate: "2026-09-10",
+        currency: "CNY",
+        lines: [{ serviceItemId: "consultation", quantityDecimal: "1" }],
+      },
+    );
+    const posted = await provider.postCharge(
+      operationContext("post-timeout-payment"),
+      created.id,
+    );
+    const paymentContext = operationContext("pay-timeout-payment");
+
+    await expect(
+      provider.recordPayment(paymentContext, created.id, {
+        method: "CASH",
+        amountMinor: posted.outstandingMinor,
+      }),
+    ).rejects.toMatchObject({ code: "ERPNEXT_BILLING_OUTCOME_UNKNOWN" });
+    await expect(
+      provider.recordPayment(paymentContext, created.id, {
+        method: "CASH",
+        amountMinor: posted.outstandingMinor,
+      }),
+    ).resolves.toMatchObject({ settlementStatus: "PAID" });
+
+    const first = vi.mocked(writer.postPayment).mock.calls[0]?.[0];
+    const replay = vi.mocked(writer.postPayment).mock.calls[1]?.[0];
+    expect(replay).toMatchObject({
+      sourceEventId: first?.sourceEventId,
+      idempotencyKey: first?.idempotencyKey,
+    });
+  });
+
+  it("uses one ERP payment identity for concurrent requests with the same key", async () => {
+    const writer = writerSpy();
+    const provider = new DurableErpBillingProvider(
+      new MemoryChargeStore(),
+      new InMemoryErpNextPriceReader(syntheticTestItemPrices),
+      writer,
+      mapping,
+    );
+    const created = await provider.createCharge(
+      operationContext("create-concurrent-payment"),
+      {
+        businessDate: "2026-09-10",
+        currency: "CNY",
+        lines: [{ serviceItemId: "consultation", quantityDecimal: "1" }],
+      },
+    );
+    const posted = await provider.postCharge(
+      operationContext("post-concurrent-payment"),
+      created.id,
+    );
+
+    const results = await Promise.all([
+      provider.recordPayment(
+        operationContext("pay-concurrent-payment"),
+        created.id,
+        { method: "CASH", amountMinor: posted.outstandingMinor },
+      ),
+      provider.recordPayment(
+        operationContext("pay-concurrent-payment"),
+        created.id,
+        { method: "CASH", amountMinor: posted.outstandingMinor },
+      ),
+    ]);
+
+    expect(results.every((charge) => charge.payments.length === 1)).toBe(true);
+    const attempts = vi
+      .mocked(writer.postPayment)
+      .mock.calls.map(([input]) => ({
+        sourceEventId: input.sourceEventId,
+        idempotencyKey: input.idempotencyKey,
+      }));
+    expect(new Set(attempts.map((item) => item.sourceEventId)).size).toBe(1);
+    expect(new Set(attempts.map((item) => item.idempotencyKey)).size).toBe(1);
+  });
+
+  it("reuses the same ERP refund identity after timeout-after-success", async () => {
+    const writer = writerSpy();
+    writer.postRefund = vi
+      .fn()
+      .mockResolvedValueOnce({
+        outcome: "UNKNOWN",
+        kind: "PAYMENT_REFUND",
+      })
+      .mockResolvedValueOnce({
+        outcome: "POSTED",
+        kind: "PAYMENT_REFUND",
+        erpDocumentId: "PE-REFUND-TIMEOUT-1",
+      });
+    const provider = new DurableErpBillingProvider(
+      new MemoryChargeStore(),
+      new InMemoryErpNextPriceReader(syntheticTestItemPrices),
+      writer,
+      mapping,
+    );
+    const created = await provider.createCharge(
+      operationContext("create-timeout-refund"),
+      {
+        businessDate: "2026-09-10",
+        currency: "CNY",
+        lines: [{ serviceItemId: "consultation", quantityDecimal: "1" }],
+      },
+    );
+    const posted = await provider.postCharge(
+      operationContext("post-timeout-refund"),
+      created.id,
+    );
+    await provider.recordPayment(
+      operationContext("pay-timeout-refund"),
+      created.id,
+      { method: "CASH", amountMinor: posted.outstandingMinor },
+    );
+    const refundContext = operationContext("refund-timeout-refund");
+
+    await expect(
+      provider.recordRefund(refundContext, created.id, {
+        method: "CASH",
+        amountMinor: posted.outstandingMinor,
+        reason: "合成退款故障注入",
+        reasonCode: "REFUND",
+      }),
+    ).rejects.toMatchObject({ code: "ERPNEXT_BILLING_OUTCOME_UNKNOWN" });
+    await expect(
+      provider.recordRefund(refundContext, created.id, {
+        method: "CASH",
+        amountMinor: posted.outstandingMinor,
+        reason: "合成退款故障注入",
+        reasonCode: "REFUND",
+      }),
+    ).resolves.toMatchObject({
+      settlementStatus: "UNPAID",
+      refundedTotalMinor: posted.outstandingMinor,
+    });
+
+    const first = vi.mocked(writer.postRefund).mock.calls[0]?.[0];
+    const replay = vi.mocked(writer.postRefund).mock.calls[1]?.[0];
+    expect(replay).toMatchObject({
+      sourceEventId: first?.sourceEventId,
+      idempotencyKey: first?.idempotencyKey,
+    });
+  });
+
   it("rejects external confirmed payments until they have an ERP mapping", async () => {
     const provider = new DurableErpBillingProvider(
       new MemoryChargeStore(),

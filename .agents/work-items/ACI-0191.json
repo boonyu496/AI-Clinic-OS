@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0191",
   "title": "D-04 当前规则包会签：clinic.p0.core v1，禁止重开药事会",
   "construction_phase": "GOVERNANCE",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -57,5 +57,9 @@
     "integrity_sha256": "4625e483ed53029715ef3eac6075d886e5cf499fd341b840767b79df28838077"
   },
   "notes": "D-04 current hash is CLINIC_DOCTOR_SIGNED / FROZEN / DO_NOT_REOPEN / NOT_GO_LIVE. Independent review must be a non-cursor@host principal. Canonical later-AI entry: docs/governance/D04-P0-RULE-PACK-SIGNOFF.md.",
-  "integrity_sha256": "0191aa0100000000000000000000000000000000000000000000000000000191"
+  "integrity_sha256": "0191aa0100000000000000000000000000000000000000000000000000000191",
+  "validation_report_ref": {
+    "uri": "repo://.agents\\work-items\\validation-reports\\ACI-0191-independent-review.json",
+    "integrity_sha256": "8e4555bd982b1d27556834ac439eda604f429cd1cf51552fc96dc849ffc7e505"
+  }
 }

@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import {
   lookupClinicErpMapping,
   type ClinicErpMapping,
@@ -50,6 +50,25 @@ function invoiceIdentity(charge: BillingCharge) {
     sourceEventId: `billing:invoice:${charge.tenantId}:${charge.clinicId}:${charge.id}`,
     idempotencyKey: `chg-post-${charge.id}`,
   };
+}
+
+function stableSettlementId(
+  context: BillingOperationContext,
+  operation: "PAYMENT" | "REFUND",
+  chargeId: string,
+): string {
+  return createHash("sha256")
+    .update(
+      [
+        "aci0187-billing-settlement-v1",
+        operation,
+        context.tenantId,
+        context.clinicId,
+        chargeId,
+        context.idempotencyKey,
+      ].join(":"),
+    )
+    .digest("hex");
 }
 
 export class DurableErpBillingProvider implements BillingProvider {
@@ -201,13 +220,13 @@ export class DurableErpBillingProvider implements BillingProvider {
       );
     }
     const existing = await this.requireCharge(context, chargeId);
-    const paymentId = randomUUID();
+    const paymentId = stableSettlementId(context, "PAYMENT", existing.id);
     const invoice = invoiceIdentity(existing);
     const receipt = await this.billingWriter.postPayment({
       scope: { tenantId: context.tenantId, clinicId: context.clinicId },
       correlationId: context.correlationId,
-      sourceEventId: `billing:payment:${existing.id}:${paymentId}`,
-      idempotencyKey: `chg-pay-${existing.id}-${paymentId}`.slice(0, 128),
+      sourceEventId: `billing:payment:${paymentId}`,
+      idempotencyKey: `chg-pay-${paymentId}`,
       customerCode: mapping.customerCode,
       currency: "CNY",
       businessDate: existing.businessDate,
@@ -246,13 +265,13 @@ export class DurableErpBillingProvider implements BillingProvider {
       );
     }
     const existing = await this.requireCharge(context, chargeId);
-    const refundId = randomUUID();
+    const refundId = stableSettlementId(context, "REFUND", existing.id);
     const invoice = invoiceIdentity(existing);
     const receipt = await this.billingWriter.postRefund({
       scope: { tenantId: context.tenantId, clinicId: context.clinicId },
       correlationId: context.correlationId,
-      sourceEventId: `billing:refund:${existing.id}:${refundId}`,
-      idempotencyKey: `chg-ref-${existing.id}-${refundId}`.slice(0, 128),
+      sourceEventId: `billing:refund:${refundId}`,
+      idempotencyKey: `chg-ref-${refundId}`,
       customerCode: mapping.customerCode,
       currency: "CNY",
       businessDate: existing.businessDate,

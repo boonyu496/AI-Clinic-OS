@@ -139,4 +139,70 @@ describe("PostgresClinicalWriteIntentRepository", () => {
       [25],
     );
   });
+
+  it("keeps an outcome-unknown write eligible for reconciliation after a late failure", async () => {
+    let status: "PENDING" | "SUCCEEDED" | "FAILED" | "OUTCOME_UNKNOWN" =
+      "OUTCOME_UNKNOWN";
+    const query: TransactionalSqlExecutor["query"] = vi.fn(
+      async (sql: string, values: readonly unknown[]) => {
+        if (sql.includes("FOR UPDATE")) {
+          return {
+            rows: [
+              {
+                tenant_id: "tenant-a",
+                clinic_id: "clinic-a",
+                actor_id: "doctor-1",
+                actor_role: "DOCTOR",
+                patient_id: "patient-1",
+                encounter_id: "encounter-1",
+                operation: "VITAL_SIGN_RECORD",
+                status,
+                previous_version: null,
+                previous_resource_hash: null,
+                reason_code: null,
+                reason_text_hash: null,
+              },
+            ],
+          };
+        }
+        if (sql.includes("UPDATE clinical_write_intent SET status")) {
+          status = values[1] as typeof status;
+          return { rows: [] };
+        }
+        if (
+          sql.includes("FROM clinical_write_intent") &&
+          sql.includes("LIMIT")
+        ) {
+          return {
+            rows:
+              status === "PENDING" || status === "OUTCOME_UNKNOWN"
+                ? [
+                    {
+                      id: "intent-unknown",
+                      tenant_id: "tenant-a",
+                      clinic_id: "clinic-a",
+                      operation: "VITAL_SIGN_RECORD",
+                      patient_id: "patient-1",
+                      encounter_id: "encounter-1",
+                      idempotency_reference: "e".repeat(64),
+                    },
+                  ]
+                : [],
+          };
+        }
+        return { rows: [] };
+      },
+    );
+    const repository = new PostgresClinicalWriteIntentRepository(
+      databaseWith(query),
+    );
+
+    await repository.recordFailure({
+      intentId: "intent-unknown",
+      errorCode: "CLINICAL_PLATFORM_UNAVAILABLE",
+      correlationId: "late-failure-correlation",
+    });
+
+    await expect(repository.listOutstanding(25)).resolves.toHaveLength(1);
+  });
 });

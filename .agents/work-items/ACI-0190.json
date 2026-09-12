@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0190",
   "title": "D-02 P0 运维模型冻结：兼任 + Dex + 成都/上海加密备份，禁止重开医院运维",
   "construction_phase": "GOVERNANCE",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -57,5 +57,9 @@
     "integrity_sha256": "134d00c52aed5e9d965dc9227fc3c08feb3bcaea03f31aa22fe42d614eabd892"
   },
   "notes": "Ops model is OWNER_APPROVED / FROZEN / DO_NOT_REOPEN / NO_DEPLOYMENT_AUTHORIZATION. Independent review must be performed by a non-cursor@host principal. Canonical later-AI entry: docs/governance/D02-P0-OPS-MODEL.md.",
-  "integrity_sha256": "0190aa0100000000000000000000000000000000000000000000000000000190"
+  "integrity_sha256": "0190aa0100000000000000000000000000000000000000000000000000000190",
+  "validation_report_ref": {
+    "uri": "repo://.agents\\work-items\\validation-reports\\ACI-0190-independent-review.json",
+    "integrity_sha256": "053bcd2ff67953575ff404b1b49a6574e382af8388526278f517995d3acd7a7f"
+  }
 }

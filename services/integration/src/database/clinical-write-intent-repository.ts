@@ -309,7 +309,7 @@ export class PostgresClinicalWriteIntentRepository implements ClinicalWriteInten
   ): Promise<void> {
     await this.database.transaction(async (transaction) => {
       const scope = await this.lockIntent(transaction, input.intentId);
-      if (scope.status === "SUCCEEDED") return;
+      if (scope.status !== "PENDING") return;
       await transaction.query(
         `INSERT INTO clinical_write_audit_event (
           id, intent_id, tenant_id, clinic_id, event_type, actor_id,

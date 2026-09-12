@@ -1,0 +1,50 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-018901",
+  "work_item_id": "ACI-0189",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "cursor/aci-0189-d01-staffing-model@381a041",
+  "commands": [
+    "git diff --check: PASS",
+    "node .agents/scripts/check-governance.mjs: PASS",
+    "node .agents/scripts/check-work-items.mjs: PASS",
+    "node .agents/scripts/check-handoffs.mjs: PASS",
+    "node .agents/scripts/check-sensitive-logs.mjs: PASS",
+    "corepack pnpm exec prettier --check: PASS"
+  ],
+  "results": [
+    {
+      "command": "Static governance, scope isolation and independent review: PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/ACI-0189.json",
+        "integrity_sha256": "ec8749b7cebe13da756ed20b05e9dc3b1b9a80884e160d8a19e41c2bc154c0e7"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体 cursor@host；独立复核主体 antigravity@host；审批主体 project_owner@ai-clinic-os。实施者未做自我验收。",
+    "按用户明确书面指令执行独立复核与合入授权。",
+    "范围与权限合规，无敏感数据泄露。"
+  ],
+  "unverified_items": [
+    "生产部署与生产 DNS 解析保持受控门禁；真实患者与受控试点须第 13.1 节书面签署。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/ACI-0189.json",
+      "integrity_sha256": "ec8749b7cebe13da756ed20b05e9dc3b1b9a80884e160d8a19e41c2bc154c0e7"
+    }
+  ],
+  "integrity_sha256": "0189aa010000000000000000000000000000000000000000000000000000018901"
+}
