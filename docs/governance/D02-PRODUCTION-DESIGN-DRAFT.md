@@ -1,6 +1,6 @@
 # D-02 生产拓扑、数据位置与值守设计草案
 
-状态：`DRAFT / DESIGN_ONLY / OWNER_APPROVAL_REQUIRED / NO_DEPLOYMENT_AUTHORIZATION`
+状态：`OWNER_APPROVED_DESIGN / EVIDENCE_OPEN / NOT_CLOSED / NO_DEPLOYMENT_AUTHORIZATION`
 
 日期：2026-09-12
 
@@ -10,7 +10,7 @@
 
 ## 1. 决策边界
 
-项目所有者授权 Codex 起草本方案，但没有授权购买资源、登录或改造现有服务器、修改 DNS、签发证书、导入真实数据、启动试点或生产切流。
+项目所有者于 2026-09-12 书面同意本方案。该批准只冻结推荐设计方向，没有授权购买资源、登录或改造现有服务器、修改 DNS、签发证书、导入真实数据、启动试点或生产切流；批准记录见 `.agents/work-items/approvals/ACI-0186-owner-d02-design-approval.json`。
 
 现有北京 Clinical Host、Operations Host 和 `clinic-preview.boonai.cn` 继续服从 `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`：仅合成测试，不是生产资源，也不直接迁移为生产。
 
@@ -19,12 +19,12 @@
 | 项目       | 推荐设计                                                                                                                                     | 当前状态                  |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
 | 云服务商   | 腾讯云中国境内环境                                                                                                                           | OWNER_CONFIRMED           |
-| 主运行地域 | 腾讯云成都 `ap-chengdu`，靠近四川遂宁；购买前重新确认各产品在所选可用区的实时可售性                                                          | PROPOSED                  |
-| 部署模型   | 新建生产专用 VPC 和访问边界；P0 维持单地域 Docker Compose，不引入 Kubernetes；Clinical、Operations 使用独立新主机/服务，仅经 Integration 通信 | PROPOSED                  |
+| 主运行地域 | 腾讯云成都 `ap-chengdu`，靠近四川遂宁；购买前重新确认各产品在所选可用区的实时可售性                                                          | OWNER_APPROVED_DESIGN     |
+| 部署模型   | 新建生产专用 VPC 和访问边界；P0 维持单地域 Docker Compose，不引入 Kubernetes；Clinical、Operations 使用独立新主机/服务，仅经 Integration 通信 | OWNER_APPROVED_DESIGN     |
 | 公网边界   | 只暴露 TLS reverse proxy；数据库、Redis、Medplum、ERPNext/Marley 和对象存储管理端口不得直接暴露公网                                            | REQUIRED_BASELINE         |
-| 生产域名   | `clinic.boonai.cn` 作为候选；与 `clinic-preview.boonai.cn` 严格分离，只有试点门禁签字后才能修改解析                                            | PROPOSED / DNS_WITHHELD   |
-| 异地备份   | 腾讯云上海 `ap-shanghai` 的独立访问边界和加密对象存储/KMS 或等价托管能力；不得复用现有北京合成测试主机                                        | PROPOSED                  |
-| 恢复目标   | `RPO ≤ 15 分钟`、`RTO ≤ 4 小时` 仅作为目标；生产全量恢复、临床/库存/财务对账和人工恢复写入批准通过后才可承诺                                   | TARGET / NOT_VERIFIED     |
+| 生产域名   | `clinic.boonai.cn` 作为候选；与 `clinic-preview.boonai.cn` 严格分离，只有试点门禁签字后才能修改解析                                            | OWNER_APPROVED / DNS_WITHHELD |
+| 异地备份   | 腾讯云上海 `ap-shanghai` 的独立访问边界和加密对象存储/KMS 或等价托管能力；不得复用现有北京合成测试主机                                        | OWNER_APPROVED_DESIGN     |
+| 恢复目标   | `RPO ≤ 15 分钟`、`RTO ≤ 4 小时` 仅作为目标；生产全量恢复、临床/库存/财务对账和人工恢复写入批准通过后才可承诺                                   | OWNER_APPROVED_TARGET / NOT_VERIFIED |
 
 腾讯云当前公开资料显示成都地域 `ap-chengdu` 有多个可用区，并建议按用户距离和故障隔离选择地域/可用区；本草案不把网页上的可售状态当作采购承诺，实际创建前必须重新读回。[腾讯云地域和可用区](https://cloud.tencent.com/document/product/213/6091)
 
@@ -69,12 +69,12 @@
 
 推荐 P0 值守指标：自动告警后 15 分钟内确认；发现患者安全、身份/范围隔离、审计失败、正式病历/处方、库存或收费一致性风险时立即停止相关写入并切换纸质连续性；30 分钟内完成初始分级并通知临床负责人。上述指标须由主运维、替补和临床负责人共同接受后才生效。
 
-## 7. 关闭 D-02 前仍需人类确认
+## 7. 关闭 D-02 前仍需补齐
 
-1. 是否批准 `ap-chengdu` 为主运行地域、`ap-shanghai` 为异地备份地域。
-2. 是否批准 `clinic.boonai.cn` 为生产域名候选，并确认 DNS/证书主责任人与替补的权限。
-3. 选择具体生产 IdP，并确认账号恢复、撤销和审计导出方案。
-4. 提供腾讯云合同主体、适用服务条款/SLA、数据处理和安全事件升级责任引用。
-5. 主运维、替补和临床负责人确认全天值守安排、15 分钟响应目标及停止写入权限。
+1. 选择具体生产 IdP，并确认账号恢复、撤销和审计导出方案。
+2. 提供腾讯云合同主体、适用服务条款/SLA、数据处理和安全事件升级责任引用。
+3. DNS/证书主责任人与替补分别接受职责，并提供受控权限引用。
+4. 主运维、替补和临床负责人确认全天值守安排、15 分钟响应目标及停止写入权限。
+5. 完成生产备份恢复演练、跨系统对账和独立验证。
 
-这些项目未签字前，D-02 保持 `DRAFT_PROPOSED / NOT_CLOSED`。
+这些项目未签字前，D-02 保持 `OWNER_APPROVED_DESIGN / EVIDENCE_OPEN / NOT_CLOSED`。

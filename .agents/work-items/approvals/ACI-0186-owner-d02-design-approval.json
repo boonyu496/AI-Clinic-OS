@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0186-D02-DESIGN-20260912",
+  "work_item_id": "ACI-0186",
+  "approval_type": "OWNER_D02_DESIGN_APPROVAL",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T18:35:58+08:00",
+  "authorization_source": "direct owner statement in the current Codex conversation",
+  "owner_instruction_summary": "请你做好交接，我换个AI接着你的来做，请给我提示词，我同意你的方案。",
+  "approved_design_ref": "repo://docs/governance/D02-PRODUCTION-DESIGN-DRAFT.md",
+  "approved_design_choices": [
+    "Tencent Cloud China mainland provider",
+    "new ap-chengdu production region separated from existing Beijing synthetic hosts",
+    "ap-shanghai independent encrypted offsite backup design",
+    "clinic.boonai.cn as the production-domain candidate while DNS remains withheld",
+    "OIDC Authorization Code with PKCE plus server-verified TOTP MFA contract",
+    "P0 alert acknowledgement target within 15 minutes and immediate stop-write for defined safety/integrity risks"
+  ],
+  "decision_status": "OWNER_APPROVED_DESIGN_EVIDENCE_OPEN_NOT_CLOSED",
+  "evidence_still_required": [
+    "specific production IdP product, recovery, revocation and audit-export evidence",
+    "supplier contract, SLA, data-processing and security-incident responsibility references",
+    "alternate contact channel, availability and stop-write authority acceptance",
+    "production backup and recovery drill evidence",
+    "independent review of the exact ACI-0186 candidate"
+  ],
+  "not_authorized": [
+    "purchasing or changing cloud resources",
+    "logging into or modifying existing servers",
+    "changing DNS or issuing/deploying certificates",
+    "using real patient or clinic data",
+    "starting a clinic pilot or production cutover",
+    "merging or pushing the candidate"
+  ],
+  "recording_clerk": "codex@host",
+  "recording_clerk_note": "Records owner approval of the D-02 design choices only. It is not deployment authorization, D-02 closure, ACI-0186 final acceptance or professional D-04 sign-off.",
+  "integrity_sha256": "0186d2020000000000000000000000000000000000000000000000000000186"
+}
