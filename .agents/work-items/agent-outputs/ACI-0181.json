@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0181a181-0181-4181-b181-0181a1810010",
+  "work_item_id": "ACI-0181",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "api-workflow",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0181a181-0181-4181-9181-0181a1810002",
+  "causation_id": "0181a181-0181-4181-8181-0181a1810001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0181-p1-appointment-queue.json",
+        "integrity_sha256": "0181aa1100000000000000000000000000000000000000000000000000000181",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized the next major development stage and deferred independent review to the final unified gate."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "7df9837eb46df2dfe7a2f8601850307c37bc2eba5dede11ed33de258d8b55288"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0181-self-validation.md",
+      "integrity_sha256": "b73ecb9d313cef888add9f17d7b91237daa0e9cb1546ef2f7a41d8fc415d1e2b",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer self-validation on the rebased candidate; not independent or live platform acceptance."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      "independent exact-SHA validation by a non-codex@host principal",
+      "project owner final acceptance"
+    ]
+  },
+  "claim_status": "AWAITING_VALIDATION",
+  "summary": "ACI-0181 implements optional staff Appointment create/list/arrive/cancel on independently validated ACI-0180 baseline aedab43. Implementation commit 97221bb. Medplum remains the sole Appointment source of truth; patient confirmation, scope, authorization, audit, idempotency and FHIR optimistic locking fail closed. Local package regressions pass; no independent review, merge, push or deploy claim.",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0181-self-validation.md",
+      "integrity_sha256": "b73ecb9d313cef888add9f17d7b91237daa0e9cb1546ef2f7a41d8fc415d1e2b",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "StaffAppointmentAPI@ACI-0181",
+    "AppointmentPatientConfirmationBinding@ACI-0181",
+    "AppointmentAudit@ACI-0181"
+  ],
+  "risk_and_fallback": "Appointment is an optional high-risk identity-bound workflow. Any module, identity, scope, receipt, audit, FHIR response or version uncertainty stops Appointment access while Direct Visit remains available. Reviewer may discard the candidate and retain aedab43; migration 0027 has not been applied to a shared database.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-codex@host reviewer inspects the exact candidate range from aedab43 and issues a ValidationReport",
+      "reviewer confirms patient receipt exclusivity, tenant/clinic scope, role, audit, idempotency, If-Match and Quick Visit independence",
+      "full Integration and Doctor Web regression plus governance gates remain green",
+      "project owner decides acceptance and any later merge separately"
+    ],
+    "blocked_by": [
+      "independent exact-SHA validation not yet performed",
+      "no owner final acceptance or merge authorization",
+      "no real PostgreSQL migration, Medplum/OIDC integration or browser E2E evidence"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0181-owner-execution-authorization.json",
+        "integrity_sha256": "0181aa1300000000000000000000000000000000000000000000000000000181",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Development and self-testing only; review, merge, push, deploy and real pilot remain unauthorized."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/codex-host",
+      "integrity_sha256": "1811a1811a1811a1811a1811a1811a1811a1811a1811a1811a1811a1811a181",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "1812a1812a1812a1812a1812a1812a1812a1812a1812a1812a1812a1812a181",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "1813a1813a1813a1813a1813a1813a1813a1813a1813a1813a1813a1813a181",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "e181e181e181e181e181e181e181e181e181e181e181e181e181e181e181e181"
+}

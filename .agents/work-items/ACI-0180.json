@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0180",
   "title": "合成云 P0 全链路认证 E2E 与跨系统对账",
   "construction_phase": "INTEGRATION",
-  "status": "VALIDATED",
+  "status": "VALIDATED_CANDIDATE",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",

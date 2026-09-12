@@ -45,8 +45,8 @@
 33. `ACI-0176` 医生工作台当前 Encounter 诊断确认状态已通过 VR-017601 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。只复用 ACI-0116 已审计临床历史，并以精确 Encounter 引用识别既有 confirmed + active FHIR Condition；不提供诊断写入。未 push origin、未 deploy。
 34. `ACI-0177` 统一候选全仓 Prettier 门禁修复已通过 VR-017701 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。机械格式化恢复全仓 format:check 全绿。未 push origin、未 deploy。
 35. `ACI-0178` 医生工作台接诊完成已通过 VR-017801 独立复核（`antigravity@host`），经所有者最终人工验收并授权本地 ff-only 合入 `delivery/dlv00-clean-baseline`。由医生显式确认发起，服务端六大前置条件核验失败关闭，乐观锁条件更新 FHIR finished，具备持久化写入意图与对账能力。未 push origin、未 deploy。
-36. `ACI-0180` 本地实施提交 `c80e5ef` 已完成 ERP 库存/收费分离凭据与 Playwright 对账键，全量本地门禁 PASS；当前云 SSH 私钥在本机账户不可用，未轮换 secret、部署、认证 E2E、对账或独立复核，状态 `BLOCKED`。
-37. 项目所有者已授权先进入下一个大阶段开发并在阶段末统一复核；`ACI-0181` 作为 P1 首个员工端 Appointment／到诊／候诊队列垂直切片进行中。该授权不解除 ACI-0180 云阻塞，也不授权真实试点。
+36. `ACI-0180` 已由 `antigravity@host` 完成 VR-018001 独立复核；合成云认证 E2E 3/3、Medplum/PostgreSQL/ERPNext 对账通过，并已本地 fast-forward 至 `delivery/dlv00-clean-baseline@aedab43`。未 push origin；合成云不是生产。
+37. 项目所有者已授权进入下一个大阶段开发并在阶段末统一复核；`ACI-0181` P1 员工端 Appointment／到诊／候诊队列实施提交 `97221bb` 已迁移到 `aedab43` 并完成本地包级回归，状态 `AWAITING_VALIDATION`。未授权真实试点、验收、merge、push 或 deploy。
 
 ## 推荐顺序
 
@@ -86,8 +86,8 @@
 |   23 | `ACI-0176` 工作台本接诊诊断确认状态        | `ACCEPTED`                   | VR-017601 PASS、所有者最终人工验收并授权本地合入；未 push origin                     |
 |   24 | `ACI-0177` 统一候选全仓格式门禁            | `ACCEPTED`                   | VR-017701 PASS、所有者最终人工验收并授权本地合入；未 push origin                     |
 |   25 | `ACI-0178` 工作台接诊完成                  | `ACCEPTED`                   | VR-017801 PASS、所有者最终人工验收并授权本地合入；未 push origin                     |
-|   26 | `ACI-0180` 合成云 P0 认证 E2E 与对账       | `BLOCKED`                    | 恢复两台合成云主机私钥访问；exact candidate 部署；认证 E2E 无 skip；跨系统对账       |
-|   27 | `ACI-0181` P1 员工端预约／到诊／候诊队列   | `IN_PROGRESS`                | 本地候选与门禁完成后，连同 ACI-0180 谱系统一交由其他 AI 独立复核                     |
+|   26 | `ACI-0180` 合成云 P0 认证 E2E 与对账       | `VALIDATED_CANDIDATE`        | VR-018001 PASS；已本地合入 `aedab43`；未 push origin，不是生产                       |
+|   27 | `ACI-0181` P1 员工端预约／到诊／候诊队列   | `AWAITING_VALIDATION`        | 由非 `codex@host` 主体复核 `aedab43..candidate-tip`，再由所有者决定是否验收/合入     |
 |   28 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
 |   29 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
 |   30 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |
@@ -105,7 +105,7 @@
 - Appointment 由 Medplum/FHIR 唯一持有；创建前必须使用 tenant/clinic/actor/patient 绑定的短期人工确认 receipt。Integration 只保存最小确认绑定与审计引用，不建立第二预约主档。
 - 列表、创建、到诊和取消均执行服务端角色、成员关系和 scope 检查；写入采用幂等请求与 FHIR version 乐观锁，外部响应回读不符即失败关闭，取消不得硬删除。
 - 审计不可用时不得返回敏感列表或执行写入。患者匹配歧义不得自动选择，Appointment 不得自动创建 Encounter。
-- 仅使用合成/本地测试数据；ACI-0180 云 E2E 阻塞保持独立可见。实施者不得自我最终验收、merge、push、deploy 或启动真实试点。
+- 仅使用合成/本地测试数据；ACI-0180 的合成云验证不自动证明本 P1 切片。实施者不得自我最终验收、merge、push、deploy 或启动真实试点。
 
 ## ACI-0158 执行边界
 

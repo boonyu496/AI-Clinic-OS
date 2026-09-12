@@ -1,4 +1,4 @@
-| ACI-0180 | BLOCKED | codex@host 实施 `c80e5ef`：ERP 库存/收费分离凭据与 E2E 对账键；本地全量门禁 PASS。当前 Windows 账户无两台合成云主机私钥，未部署、未跑认证 E2E/对账，远端未改。 |
+| ACI-0180 | VALIDATED_CANDIDATE | antigravity@host 独立复核 VR-018001 PASS；合成云认证 E2E 3/3 与跨系统对账通过，已本地 fast-forward 至 `delivery/dlv00-clean-baseline@aedab43`。未 push origin，不是生产。 |
 | ACI-0178 | AWAITING_VALIDATION | codex@vm 实施 `1f077064789a644f788284069c48219cde546148`：医生显式接诊完成 + 服务端全前置核验 + FHIR 条件更新 + durable intent/幂等恢复；待其他 AI 独立复核。未 merge/push/deploy。 |
 | ACI-0177 | AWAITING_VALIDATION | codex@host 实施 `bbec33d4dc71caf52549dbcbe172967715dcb3f5`；全仓 format 与语义/安全门禁通过。仅机械格式化，不复核 ACI-0175/0176。 |
 | ACI-0176 | AWAITING_VALIDATION | codex@host 实施者自证 TESTED；实施 `6fe2cf8ae7047567a3548417e5b9048366934ae1`。仅精确绑定当前 Encounter 的 confirmed + active Condition 点亮任务行；与 ACI-0175 待统一独立复核。 |
@@ -93,7 +93,7 @@
 | Task ID  | 状态                     | 交接摘要                                                                                                                                                                                                                                |
 | -------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | ACI-0179 | ACCEPTED                 | 方向 2/3/4 复核阻断修复与干净候选，antigravity@host 独立复核（VR-017901 PASS），经项目所有者授权已 fast-forward 合入 delivery/dlv00-clean-baseline。未 push/deploy。                                                                    |
-| ACI-0181 | IN_PROGRESS              | P1 员工端预约、到诊与候诊队列可选入口；基于 ACI-0180 候选继续开发，阶段末统一独立复核；真实试点、merge/push/deploy 均未授权。                                                                                                           |
+| ACI-0181 | AWAITING_VALIDATION      | codex@host 实施 `97221bb`：P1 员工端预约、到诊与候诊队列可选入口；已迁移到 `aedab43` 并完成包级回归。待非实施者统一独立复核；真实试点、merge/push/deploy 均未授权。                                                                     |
 | ACI-0156 | AWAITING_VALIDATION      | cursor@host 隔离候选：四角色工作台外壳 + SOLO 视角 + 开发走查；Doctor Web 49 tests PASS；待 antigravity@host 独立复核。未 merge/push/deploy。                                                                                           |
 | ACI-0155 | ACCEPTED                 | VR-015501 PASS 后经项目所有者最终人工验收并授权合入；第一方 P0 核心安全规则包 clinic.p0.core v1（contentHash fe32095a...）+ 签名 JSON 加载器 fail-closed 强校验 + 核心目录 PASS/BLOCKED/ABSTAINED 签方闭环；未 push origin、未 deploy。 |
 | ACI-0154 | ACCEPTED                 | VR-015401 PASS 后经项目所有者最终人工验收并授权合入；浏览器员工登录与医生工作台挂载自动化 E2E 未配置路径 1 passed；未 push origin、未 deploy。                                                                                          |

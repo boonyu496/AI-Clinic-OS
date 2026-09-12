@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0181",
   "title": "P1 员工端预约、到诊与候诊队列可选入口",
   "construction_phase": "INTEGRATION",
-  "status": "IN_PROGRESS",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -58,11 +58,15 @@
     "uri": "repo://.agents/work-items/task-requests/ACI-0181.json",
     "integrity_sha256": "0181aa1200000000000000000000000000000000000000000000000000000181"
   },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0181.json",
+    "integrity_sha256": "e181e181e181e181e181e181e181e181e181e181e181e181e181e181e181e181"
+  },
   "implementation_approval_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0181-owner-execution-authorization.json",
     "integrity_sha256": "0181aa1300000000000000000000000000000000000000000000000000000181"
   },
   "dependencies": ["ACI-0180", "ACI-0168", "ACI-0131"],
-  "notes": "Project owner authorized the next major development stage and explicitly deferred independent review to the final unified gate. ACI-0180 cloud validation remains blocked and is not treated as accepted.",
+  "notes": "Implementation commit 97221bb is rebased on independently validated ACI-0180 baseline aedab43. Local package regressions pass. Independent review, owner acceptance, merge, push, deploy and real pilot remain pending or unauthorized.",
   "integrity_sha256": "0181aa0100000000000000000000000000000000000000000000000000000181"
 }
