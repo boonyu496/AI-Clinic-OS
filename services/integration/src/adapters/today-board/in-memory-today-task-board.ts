@@ -11,6 +11,11 @@ import type {
   TodayTaskProjectionRepository,
 } from "../../ports/today-task-board-provider.js";
 
+export type ExtraTodayBoardTasks = (
+  context: RequestContext,
+  businessDate: string,
+) => Promise<TodayTaskRef[]>;
+
 export class InMemoryTodayTaskProjectionRepository implements TodayTaskProjectionRepository {
   private readonly tasks = new Map<string, TodayTaskRef>();
 
@@ -45,6 +50,7 @@ export class InMemoryTodayTaskBoardProvider implements TodayTaskBoardProvider {
   constructor(
     private readonly repository: TodayTaskProjectionRepository,
     private readonly now: () => Date = () => new Date(),
+    private readonly extraOpenTasks?: ExtraTodayBoardTasks,
   ) {}
 
   async listBoard(
@@ -53,12 +59,20 @@ export class InMemoryTodayTaskBoardProvider implements TodayTaskBoardProvider {
   ): Promise<TodayTaskBoard> {
     const businessDate =
       query.businessDate ?? businessDateInClinicTimezone(this.now());
-    const tasks = await this.repository.listOpen(context, businessDate);
+    const projected = await this.repository.listOpen(context, businessDate);
+    let overlay: TodayTaskRef[] = [];
+    if (this.extraOpenTasks) {
+      try {
+        overlay = await this.extraOpenTasks(context, businessDate);
+      } catch {
+        overlay = [];
+      }
+    }
     return assembleTodayBoard({
       tenantId: context.tenantId,
       clinicId: context.clinicId,
       businessDate,
-      tasks,
+      tasks: [...projected, ...overlay],
     });
   }
 }

@@ -61,6 +61,7 @@ export const authorizationActionIds = {
   DISPENSE_LEAFLET_READ: "DISPENSE_LEAFLET_READ",
   DRUG_CATALOG_READ: "DRUG_CATALOG_READ",
   INVENTORY_STATUS_READ: "INVENTORY_STATUS_READ",
+  INVENTORY_REMINDER_READ: "INVENTORY_REMINDER_READ",
   BILLING_SERVICE_ITEM_READ: "BILLING_SERVICE_ITEM_READ",
   BILLING_CHARGE_CREATE: "BILLING_CHARGE_CREATE",
   BILLING_CHARGE_READ: "BILLING_CHARGE_READ",
@@ -106,6 +107,7 @@ export const authorizationActionCatalog: Record<
       | "ALLERGY_INTOLERANCE"
       | "DRUG_CATALOG"
       | "INVENTORY_STATUS"
+      | "INVENTORY_REMINDER"
       | "BILLING"
       | "TODAY_TASK_BOARD"
       | "CLINIC_OPS_DEVICE"
@@ -345,6 +347,11 @@ export const authorizationActionCatalog: Record<
   [authorizationActionIds.INVENTORY_STATUS_READ]: {
     resourceKind: "INVENTORY_STATUS",
     allowedRoles: ["DOCTOR"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.INVENTORY_REMINDER_READ]: {
+    resourceKind: "INVENTORY_REMINDER",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
     requiredQualification: null,
   },
   [authorizationActionIds.BILLING_SERVICE_ITEM_READ]: {

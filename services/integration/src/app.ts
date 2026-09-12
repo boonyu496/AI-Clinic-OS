@@ -16,6 +16,7 @@ import type { BillingProvider } from "./ports/billing-provider.js";
 import type { BillingAuditRepository } from "./ports/billing-audit-repository.js";
 import type { ClinicOpsAuditRepository } from "./ports/clinic-ops-audit-repository.js";
 import type { ClinicOpsDeviceProvider } from "./ports/clinic-ops-device-provider.js";
+import type { InventoryReminderAuditRepository } from "./ports/inventory-reminder-audit-repository.js";
 import type { TodayTaskBoardAuditRepository } from "./ports/today-task-board-audit-repository.js";
 import type {
   TodayTaskBoardProvider,
@@ -61,6 +62,7 @@ import { registerAiDraftRoutes } from "./routes/ai-drafts.js";
 import { registerBillingRoutes } from "./routes/billing.js";
 import { registerClinicOpsDeviceRoutes } from "./routes/clinic-ops-devices.js";
 import { registerTodayBoardRoutes } from "./routes/today-board.js";
+import { registerInventoryReminderRoutes } from "./routes/inventory-reminders.js";
 import { registerClinicAdminRoutes } from "./routes/clinic-admin.js";
 import { registerClinicalNoteRoutes } from "./routes/clinical-notes.js";
 import { registerClinicalRecordRoutes } from "./routes/clinical-records.js";
@@ -121,6 +123,8 @@ export interface BuildAppOptions {
   drugCatalogReader?: DrugCatalogReader;
   inventoryStatusReader?: InventoryStatusReader;
   erpNextInventoryReader?: ErpNextInventoryReader;
+  inventoryReminderErpItemCodes?: readonly string[];
+  inventoryReminderAuditRepository?: InventoryReminderAuditRepository;
   licensedDrugLeafletProvider?: LicensedDrugLeafletProvider;
   inventoryBatchNow?: () => Date;
   billingProvider?: BillingProvider;
@@ -757,6 +761,27 @@ export function buildApp(options: BuildAppOptions = {}) {
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
       : {}),
+    authorizationService,
+  });
+  registerInventoryReminderRoutes(app, {
+    ...(options.erpNextInventoryReader
+      ? { erpNextInventoryReader: options.erpNextInventoryReader }
+      : {}),
+    ...(options.inventoryReminderErpItemCodes
+      ? {
+          inventoryReminderErpItemCodes: options.inventoryReminderErpItemCodes,
+        }
+      : {}),
+    ...(options.inventoryReminderAuditRepository
+      ? {
+          inventoryReminderAuditRepository:
+            options.inventoryReminderAuditRepository,
+        }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    ...(options.now ? { now: options.now } : {}),
     authorizationService,
   });
   registerClinicAdminRoutes(app, {

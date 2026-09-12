@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const todayTaskBoardContractVersion = "aci0131-today-board-v1" as const;
+export const todayTaskBoardContractVersion = "aci0183-today-board-v2" as const;
 export const todayTaskBoardClinicTimezone = "Asia/Shanghai" as const;
 
 export const todayTaskKinds = [
@@ -9,6 +9,7 @@ export const todayTaskKinds = [
   "RX_UNSIGNED",
   "CHARGE_PENDING",
   "DISPENSE_PENDING",
+  "FOLLOW_UP",
   "EXCEPTION",
 ] as const;
 
@@ -31,6 +32,7 @@ export const todayTaskSourceKinds = [
   "STOCK_POSTING",
   "PRINT",
   "INVENTORY",
+  "FOLLOW_UP_TASK",
 ] as const;
 
 export type TodayTaskSourceKind = (typeof todayTaskSourceKinds)[number];
@@ -53,6 +55,7 @@ const expectedSourceKind: Record<
   RX_UNSIGNED: ["PRESCRIPTION"],
   CHARGE_PENDING: ["CHARGE"],
   DISPENSE_PENDING: ["DISPENSE"],
+  FOLLOW_UP: ["FOLLOW_UP_TASK"],
   EXCEPTION: ["PRINT", "INVENTORY", "STOCK_POSTING"],
 };
 
@@ -69,6 +72,7 @@ export const todayTaskBoardCopy = {
   rxUnsigned: "待签方",
   chargePending: "待收费",
   dispensePending: "待发药",
+  followUp: "待随访",
   exceptions: "异常",
   printFailed: "打印失败",
   inventoryException: "库存异常",
@@ -149,6 +153,7 @@ export interface TodayTaskBoardCounts {
   rxUnsigned: number;
   chargePending: number;
   dispensePending: number;
+  followUp: number;
   exceptions: number;
 }
 
@@ -164,6 +169,7 @@ export interface TodayTaskBoard {
     rxUnsigned: TodayTaskBoardItem[];
     chargePending: TodayTaskBoardItem[];
     dispensePending: TodayTaskBoardItem[];
+    followUp: TodayTaskBoardItem[];
     exceptions: TodayTaskBoardItem[];
   };
 }
@@ -287,6 +293,9 @@ export function assembleTodayBoard(input: {
     dispensePending: sortItems(
       open.filter((task) => task.kind === "DISPENSE_PENDING").map(toBoardItem),
     ),
+    followUp: sortItems(
+      open.filter((task) => task.kind === "FOLLOW_UP").map(toBoardItem),
+    ),
     exceptions: sortItems(
       open.filter((task) => task.kind === "EXCEPTION").map(toBoardItem),
     ),
@@ -303,6 +312,7 @@ export function assembleTodayBoard(input: {
       rxUnsigned: buckets.rxUnsigned.length,
       chargePending: buckets.chargePending.length,
       dispensePending: buckets.dispensePending.length,
+      followUp: buckets.followUp.length,
       exceptions: buckets.exceptions.length,
     },
     buckets,

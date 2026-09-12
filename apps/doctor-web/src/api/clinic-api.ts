@@ -349,6 +349,7 @@ export type TodayTaskKind =
   | "RX_UNSIGNED"
   | "CHARGE_PENDING"
   | "DISPENSE_PENDING"
+  | "FOLLOW_UP"
   | "EXCEPTION";
 
 export type TodayTaskExceptionCode =
@@ -366,7 +367,7 @@ export interface TodayTaskBoardItem {
 }
 
 export interface TodayTaskBoard {
-  contractVersion: "aci0131-today-board-v1";
+  contractVersion: "aci0183-today-board-v2";
   clinicTimezone: "Asia/Shanghai";
   sourceOfTruth: "PROJECTION_NOT_SYSTEM_OF_RECORD";
   businessDate: string;
@@ -376,6 +377,7 @@ export interface TodayTaskBoard {
     rxUnsigned: number;
     chargePending: number;
     dispensePending: number;
+    followUp: number;
     exceptions: number;
   };
   buckets: {
@@ -384,8 +386,37 @@ export interface TodayTaskBoard {
     rxUnsigned: TodayTaskBoardItem[];
     chargePending: TodayTaskBoardItem[];
     dispensePending: TodayTaskBoardItem[];
+    followUp: TodayTaskBoardItem[];
     exceptions: TodayTaskBoardItem[];
   };
+}
+
+export type InventoryReminderKind =
+  "NEAR_EXPIRY" | "EXPIRED_AVAILABLE" | "QUARANTINED";
+
+export interface InventoryReminderItem {
+  kind: InventoryReminderKind;
+  erpItemCode: string;
+  batchId: string;
+  batchNumber: string;
+  warehouseCode: string;
+  expiryDate: string;
+}
+
+export interface InventoryReminderBoard {
+  contractVersion: "aci0184-inventory-reminders-v1";
+  clinicTimezone: "Asia/Shanghai";
+  sourceOfTruth: "ERPNEXT_MARLEY";
+  informationalOnly: true;
+  nearExpiryWindowDays: 30;
+  asOfDate: string;
+  catalogStatus: "CONFIGURED" | "UNCONFIGURED_ITEM_LIST";
+  counts: {
+    nearExpiry: number;
+    expiredAvailable: number;
+    quarantined: number;
+  };
+  reminders: InventoryReminderItem[];
 }
 
 export type ClinicDeviceRole =
@@ -855,6 +886,13 @@ export async function getTodayTaskBoard(
   const response = await apiRequest<{ data: { board: TodayTaskBoard } }>(
     `/v1/ops/today-board${suffix}`,
   );
+  return response.data.board;
+}
+
+export async function getInventoryReminders(): Promise<InventoryReminderBoard> {
+  const response = await apiRequest<{
+    data: { board: InventoryReminderBoard };
+  }>("/v1/ops/inventory-reminders");
   return response.data.board;
 }
 

@@ -73,13 +73,22 @@ describe("today task board projection", () => {
     ).toBe("RECONCILIATION_FAILED");
   });
 
-  it("rejects follow-up and mismatched source kinds without inventing a new state machine", () => {
+  it("accepts follow-up overlay refs and still rejects mismatched source kinds", () => {
     expect(
-      todayTaskProjectionInputSchema.safeParse({
+      projectTodayTask({
         ...task(),
         kind: "FOLLOW_UP",
-      }).success,
-    ).toBe(false);
+        sourceKind: "FOLLOW_UP_TASK",
+        sourceId: "follow-up-1",
+      }).kind,
+    ).toBe("FOLLOW_UP");
+    expect(() =>
+      projectTodayTask({
+        ...task(),
+        kind: "FOLLOW_UP",
+        sourceKind: "NOTE",
+      }),
+    ).toThrow(/任务种类与来源种类不匹配/);
     expect(() =>
       projectTodayTask({
         ...task(),
@@ -122,6 +131,12 @@ describe("today task board projection", () => {
           sourceId: "disp-1",
         }),
         task({
+          id: "follow",
+          kind: "FOLLOW_UP",
+          sourceKind: "FOLLOW_UP_TASK",
+          sourceId: "follow-up-1",
+        }),
+        task({
           id: "ex",
           kind: "EXCEPTION",
           sourceKind: "INVENTORY",
@@ -154,9 +169,11 @@ describe("today task board projection", () => {
       rxUnsigned: 1,
       chargePending: 1,
       dispensePending: 1,
+      followUp: 1,
       exceptions: 1,
     });
     expect(board.buckets.noteUnsigned).toHaveLength(1);
+    expect(board.buckets.followUp).toHaveLength(1);
     expect(JSON.stringify(board)).not.toMatch(/主诉|amountMinor|阿莫西林/);
   });
 

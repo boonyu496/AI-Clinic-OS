@@ -70,6 +70,19 @@ function ignoreTodayBoard(
         ),
       );
     }
+    if (String(url).includes("/v1/ops/inventory-reminders")) {
+      return Promise.resolve(
+        jsonResponse(
+          {
+            error: {
+              code: "INVENTORY_REMINDERS_UNCONFIGURED",
+              message: "库存效期提醒尚未配置。",
+            },
+          },
+          false,
+        ),
+      );
+    }
     return mock(url, init);
   });
 }
@@ -2694,7 +2707,7 @@ describe("Today task board", () => {
           jsonResponse({
             data: {
               board: {
-                contractVersion: "aci0131-today-board-v1",
+                contractVersion: "aci0183-today-board-v2",
                 clinicTimezone: "Asia/Shanghai",
                 sourceOfTruth: "PROJECTION_NOT_SYSTEM_OF_RECORD",
                 businessDate: "2026-09-08",
@@ -2704,6 +2717,7 @@ describe("Today task board", () => {
                   rxUnsigned: 0,
                   chargePending: 1,
                   dispensePending: 1,
+                  followUp: 1,
                   exceptions: 1,
                 },
                 buckets: {
@@ -2752,6 +2766,17 @@ describe("Today task board", () => {
                       openedAt: "2026-09-08T01:03:00.000Z",
                     },
                   ],
+                  followUp: [
+                    {
+                      id: "t-fu",
+                      kind: "FOLLOW_UP",
+                      sourceKind: "FOLLOW_UP_TASK",
+                      sourceId: "follow-up-1",
+                      encounterId: "enc-1",
+                      patientId: "pat-1",
+                      openedAt: "2026-09-08T01:03:30.000Z",
+                    },
+                  ],
                   exceptions: [
                     {
                       id: "t-ex",
@@ -2770,15 +2795,51 @@ describe("Today task board", () => {
           }),
         );
       }
+      if (url.includes("/v1/ops/inventory-reminders")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              board: {
+                contractVersion: "aci0184-inventory-reminders-v1",
+                clinicTimezone: "Asia/Shanghai",
+                sourceOfTruth: "ERPNEXT_MARLEY",
+                informationalOnly: true,
+                nearExpiryWindowDays: 30,
+                asOfDate: "2026-09-08",
+                catalogStatus: "CONFIGURED",
+                counts: {
+                  nearExpiry: 1,
+                  expiredAvailable: 0,
+                  quarantined: 0,
+                },
+                reminders: [
+                  {
+                    kind: "NEAR_EXPIRY",
+                    erpItemCode: "SYNTH-DRUG-A",
+                    batchId: "batch-near",
+                    batchNumber: "LOT-NEAR",
+                    warehouseCode: "WH-A",
+                    expiryDate: "2026-09-20",
+                  },
+                ],
+              },
+            },
+          }),
+        );
+      }
       return Promise.resolve(jsonResponse({ data: {} }));
     });
     vi.stubGlobal("fetch", ignoreDeviceMap(fetchMock));
 
     render(<App />);
-    expect(await screen.findAllByText("1 项")).toHaveLength(5);
+    expect(await screen.findAllByText("1 项")).toHaveLength(6);
     expect(
       await screen.findByText("打印失败 · 接诊 enc-1"),
     ).toBeInTheDocument();
+    expect(
+      await screen.findByText("随访任务 · 接诊 enc-1"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("待随访")).toBeInTheDocument();
     expect(
       screen.getByText(
         "今日任务板是工作视图，不是病历、收费或库存的权威记录。",
@@ -2786,6 +2847,16 @@ describe("Today task board", () => {
     ).toBeInTheDocument();
     expect(screen.queryByText("主诉发热")).not.toBeInTheDocument();
     expect(screen.queryByText("¥30.00")).not.toBeInTheDocument();
+    expect(
+      await screen.findByText(
+        "近效期 · SYNTH-DRUG-A · 批次 LOT-NEAR · 效期 2026-09-20",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "库存效期提醒是经营只读信息，不是发药、处方或安全检查。",
+      ),
+    ).toBeInTheDocument();
   });
 });
 

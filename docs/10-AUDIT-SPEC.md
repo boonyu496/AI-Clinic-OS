@@ -61,7 +61,9 @@ ADR-008 补充 01 要求 patient-level 读取事件保存经服务端验证的 c
 
 收费与付款写入使用 `BILLING_CHARGE_CREATE`、`BILLING_CHARGE_POST` 与 `BILLING_PAYMENT_RECORD`。作废、退款与日结读取使用 `BILLING_CHARGE_VOID`、`BILLING_REFUND_RECORD` 与 `BILLING_DAILY_SUMMARY_READ`。事件记录 actor、role、tenant、clinic、charge/payment/refund 标识、correlation ID、操作结果与失败码；不得记录金额原文、价目名称、患者姓名、退款原因原文或原始幂等键。审计未配置或写入失败时，过账、付款、作废、退款与日结读取必须 `503` fail-closed，严禁向客户端返回成功收费单或日结。
 
-今日任务板读取使用 `TODAY_BOARD_READ`。事件记录 actor、role、tenant、clinic、营业日、correlation ID 与操作结果；不得记录患者姓名、病历正文、处方行、金额或库存数量。审计未配置或写入失败时必须 `503` fail-closed，严禁向客户端返回待办。
+今日任务板读取使用 `TODAY_BOARD_READ`。事件记录 actor、role、tenant、clinic、营业日、correlation ID 与操作结果；不得记录患者姓名、病历正文、处方行、金额或库存数量。审计未配置或写入失败时必须 `503` fail-closed，严禁向客户端返回待办。ACI-0183 读取时叠加随访引用仍记入该 `TODAY_BOARD_READ` 事件，不得为看板再写 `FOLLOW_UP_LIST`；正式随访列表仍走 `/v1/follow-ups` 的 fail-closed 审计。
+
+库存效期提醒读取使用 `INVENTORY_REMINDER_READ`。事件记录 actor、role、tenant、clinic、营业日、correlation ID 与操作结果；不得记录数量、药品名、批次号或库位正文。审计未配置或写入失败时必须 `503` fail-closed，严禁返回提醒列表。
 
 设备映射、打印重试与扫码使用 `DEVICE_MAP_READ`、`DEVICE_MAP_WRITE`、`PRINT_RETRY` 与 `BARCODE_SCAN`。事件记录 actor、role、tenant、clinic、可选 job/scan 标识、correlation ID 与操作结果；不得记录条码原文、药品名、金额或打印 HTML。审计未配置或写入失败时必须 `503` fail-closed。
 

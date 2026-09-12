@@ -14,6 +14,7 @@ const bucketCopy = [
   { key: "rxUnsigned", label: "待签方" },
   { key: "chargePending", label: "待收费" },
   { key: "dispensePending", label: "待发药" },
+  { key: "followUp", label: "待随访" },
   { key: "exceptions", label: "异常" },
 ] as const;
 
@@ -82,6 +83,9 @@ function metricValue(
 }
 
 function itemLabel(item: TodayTaskBoardItem): string {
+  if (item.kind === "FOLLOW_UP") {
+    return `随访任务 · 接诊 ${item.encounterId}`;
+  }
   const exception = item.exceptionCode
     ? exceptionCopy[item.exceptionCode]
     : undefined;

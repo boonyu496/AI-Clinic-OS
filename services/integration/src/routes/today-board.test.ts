@@ -201,6 +201,7 @@ describe("today board routes", () => {
       rxUnsigned: 1,
       chargePending: 1,
       dispensePending: 1,
+      followUp: 0,
       exceptions: 1,
     });
     expect(body.data.board.buckets.exceptions[0]?.exceptionCode).toBe(
@@ -274,6 +275,78 @@ describe("today board routes", () => {
       error: { code: "TODAY_BOARD_AUDIT_FAILED" },
     });
     expect(audited.json().data).toBeUndefined();
+  });
+
+  it("overlays requested follow-up tasks without failing the board when overlay throws", async () => {
+    const repository = new InMemoryTodayTaskProjectionRepository();
+    const audit = new InMemoryTodayTaskBoardAuditRepository();
+    repository.seed(
+      projectTodayTask({
+        id: "task-note",
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        businessDate: "2026-09-08",
+        kind: "NOTE_UNSIGNED",
+        sourceKind: "NOTE",
+        sourceId: "note-1",
+        encounterId: "enc-1",
+        patientId: "pat-1",
+        status: "OPEN",
+        openedAt: "2026-09-08T01:00:00.000Z",
+      }),
+    );
+    const overlay = vi
+      .fn()
+      .mockResolvedValueOnce([
+        projectTodayTask({
+          id: "follow-up-1",
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          businessDate: "2026-09-08",
+          kind: "FOLLOW_UP",
+          sourceKind: "FOLLOW_UP_TASK",
+          sourceId: "follow-up-1",
+          encounterId: "enc-1",
+          patientId: "pat-1",
+          status: "OPEN",
+          openedAt: "2026-09-08T02:00:00.000Z",
+        }),
+      ])
+      .mockRejectedValueOnce(new Error("gateway down"));
+    const overlayApp = buildApp({
+      principalResolver: resolverOf(doctorPrincipal()),
+      todayTaskBoardProvider: new InMemoryTodayTaskBoardProvider(
+        repository,
+        () => new Date("2026-09-08T01:00:00.000Z"),
+        overlay,
+      ),
+      todayTaskBoardAuditRepository: audit,
+    });
+    apps.push(overlayApp);
+
+    const success = await overlayApp.inject({
+      method: "GET",
+      url: "/v1/ops/today-board?date=2026-09-08",
+      headers,
+    });
+    expect(success.statusCode).toBe(200);
+    const successBody = success.json() as {
+      data: { board: { counts: Record<string, number> } };
+    };
+    expect(successBody.data.board.counts.followUp).toBe(1);
+    expect(JSON.stringify(success.json())).not.toMatch(/合成患者|主诉/);
+
+    const degraded = await overlayApp.inject({
+      method: "GET",
+      url: "/v1/ops/today-board?date=2026-09-08",
+      headers,
+    });
+    expect(degraded.statusCode).toBe(200);
+    const degradedBody = degraded.json() as {
+      data: { board: { counts: Record<string, number> } };
+    };
+    expect(degradedBody.data.board.counts.followUp).toBe(0);
+    expect(degradedBody.data.board.counts.noteUnsigned).toBe(1);
   });
 
   it("rejects malformed dates before reading projections", async () => {

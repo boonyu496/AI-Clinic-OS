@@ -65,6 +65,21 @@ const scopedClinicId = z
   .string()
   .trim()
   .regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/);
+const erpReminderItemCode = z
+  .string()
+  .trim()
+  .regex(/^[A-Za-z0-9][A-Za-z0-9._/-]{0,127}$/);
+const inventoryReminderItemCodes = z.preprocess((value) => {
+  if (typeof value !== "string" || value.trim() === "") return [];
+  return [
+    ...new Set(
+      value
+        .split(",")
+        .map((part) => part.trim())
+        .filter((part) => part.length > 0),
+    ),
+  ];
+}, z.array(erpReminderItemCode).max(32));
 const ianaTimezone = z
   .string()
   .trim()
@@ -113,6 +128,7 @@ const environmentSchema = z
     MFA_ENFORCEMENT_ENABLED: serverBooleanFlag,
     APPOINTMENT_MODULE_ENABLED: serverBooleanFlag,
     FOLLOW_UP_MODULE_ENABLED: serverBooleanFlag,
+    INVENTORY_REMINDER_ERP_ITEM_CODES: inventoryReminderItemCodes,
     MFA_ENCRYPTION_KEY_HEX: z.preprocess(
       emptyToUndefined,
       z

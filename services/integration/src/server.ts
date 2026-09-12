@@ -19,6 +19,7 @@ import { resolveErpNextRestRuntime } from "./erpnext-runtime.js";
 import { resolveClinicErpHttpRuntime } from "./clinic-erp-http-runtime.js";
 import { resolveClinicalWriteRuntime } from "./clinical-write-runtime.js";
 import { resolvePatientConfirmationRuntime } from "./patient-confirmation-runtime.js";
+import { tryListFollowUpOverlay } from "./application/today-task-follow-up-overlay.js";
 import { resolveTodayBoardRuntime } from "./today-board-runtime.js";
 import { PostgresAiDraftRepository } from "./database/ai-draft-repository.js";
 import { PostgresSqlDatabase } from "./database/encounter-note-repository.js";
@@ -36,6 +37,7 @@ import { PostgresStaffIdentityLifecycleRepository } from "./database/staff-ident
 import { PostgresDisplayPreferencesRepository } from "./database/display-preferences-repository.js";
 import { PostgresAppointmentAuditRepository } from "./database/appointment-audit-repository.js";
 import { PostgresFollowUpAuditRepository } from "./database/follow-up-audit-repository.js";
+import { PostgresInventoryReminderAuditRepository } from "./database/inventory-reminder-audit-repository.js";
 import { AuditedPrincipalResolver } from "./adapters/construction/audited-principal-resolver.js";
 import { selectRuntimeResolver } from "./runtime-resolver-selection.js";
 
@@ -75,6 +77,9 @@ const appointmentAuditRepository = databaseDependencies
   : undefined;
 const followUpAuditRepository = databaseDependencies
   ? new PostgresFollowUpAuditRepository(databaseDependencies.database)
+  : undefined;
+const inventoryReminderAuditRepository = databaseDependencies
+  ? new PostgresInventoryReminderAuditRepository(databaseDependencies.database)
   : undefined;
 const productionIdentityDomainRepository = databaseDependencies
   ? new PostgresIdentityDomainRepository(databaseDependencies.database)
@@ -161,8 +166,21 @@ const billingProvider = new UnconfiguredBillingProvider();
 const clinicOpsDeviceProvider = new UnconfiguredClinicOpsDeviceProvider();
 const unconfiguredTodayTaskBoardProvider =
   new UnconfiguredTodayTaskBoardProvider();
+const followUpOverlayGateway = clinicalGateway;
 const todayBoardRuntime = resolveTodayBoardRuntime({
   ...(databaseDependencies ? { database: databaseDependencies.database } : {}),
+  ...(environment.FOLLOW_UP_MODULE_ENABLED
+    ? {
+        extraOpenTasks: (context, businessDate) =>
+          tryListFollowUpOverlay({
+            ...(followUpOverlayGateway
+              ? { gateway: followUpOverlayGateway }
+              : {}),
+            context,
+            businessDate,
+          }),
+      }
+    : {}),
 });
 const erpNextRuntime = resolveErpNextRestRuntime(environment);
 const clinicErpHttpRuntime = resolveClinicErpHttpRuntime({
@@ -283,6 +301,10 @@ const app = buildApp({
   ...(displayPreferencesRepository ? { displayPreferencesRepository } : {}),
   ...(appointmentAuditRepository ? { appointmentAuditRepository } : {}),
   ...(followUpAuditRepository ? { followUpAuditRepository } : {}),
+  ...(inventoryReminderAuditRepository
+    ? { inventoryReminderAuditRepository }
+    : {}),
+  inventoryReminderErpItemCodes: environment.INVENTORY_REMINDER_ERP_ITEM_CODES,
   ...(environment.MFA_ENCRYPTION_KEY_HEX
     ? { mfaEncryptionKeyHex: environment.MFA_ENCRYPTION_KEY_HEX }
     : {}),

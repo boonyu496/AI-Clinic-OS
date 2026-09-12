@@ -1,4 +1,7 @@
-import { InMemoryTodayTaskBoardProvider } from "./adapters/today-board/in-memory-today-task-board.js";
+import {
+  InMemoryTodayTaskBoardProvider,
+  type ExtraTodayBoardTasks,
+} from "./adapters/today-board/in-memory-today-task-board.js";
 import { PostgresTodayTaskBoardAuditRepository } from "./database/today-task-board-audit-repository.js";
 import { PostgresTodayTaskProjectionRepository } from "./database/today-task-projection-repository.js";
 import type { SqlExecutor } from "./database/encounter-note-repository.js";
@@ -17,6 +20,7 @@ export interface TodayBoardRuntime {
 export function resolveTodayBoardRuntime(input: {
   database?: SqlExecutor;
   now?: () => Date;
+  extraOpenTasks?: ExtraTodayBoardTasks;
 }): TodayBoardRuntime | undefined {
   if (!input.database) return undefined;
 
@@ -26,6 +30,7 @@ export function resolveTodayBoardRuntime(input: {
     todayTaskBoardProvider: new InMemoryTodayTaskBoardProvider(
       todayTaskProjectionRepository,
       input.now ?? (() => new Date()),
+      input.extraOpenTasks,
     ),
     todayTaskBoardAuditRepository: new PostgresTodayTaskBoardAuditRepository(
       input.database,

@@ -73,6 +73,7 @@ describe("authorization action catalog", () => {
       "DISPENSE_LEAFLET_READ",
       "DRUG_CATALOG_READ",
       "INVENTORY_STATUS_READ",
+      "INVENTORY_REMINDER_READ",
       "BILLING_SERVICE_ITEM_READ",
       "BILLING_CHARGE_CREATE",
       "BILLING_CHARGE_READ",
@@ -213,6 +214,11 @@ describe("authorization action catalog", () => {
     expect(authorizationActionCatalog.INVENTORY_STATUS_READ).toEqual({
       resourceKind: "INVENTORY_STATUS",
       allowedRoles: ["DOCTOR"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.INVENTORY_REMINDER_READ).toEqual({
+      resourceKind: "INVENTORY_REMINDER",
+      allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
       requiredQualification: null,
     });
     expect(authorizationActionCatalog.BILLING_SERVICE_ITEM_READ).toEqual({

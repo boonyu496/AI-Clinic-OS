@@ -7,6 +7,7 @@ import {
   TodayBoardQueue,
   useTodayTaskBoard,
 } from "../AppTodayBoardPanel";
+import { InventoryRemindersPanel } from "../AppInventoryRemindersPanel";
 import type { EncounterSummary } from "../api/clinic-api";
 import { NurseVitalsPanel } from "./NurseVitalsPanel";
 import type { WorkspaceNavItem } from "./workspace-model";
@@ -71,6 +72,7 @@ export function NurseWorkspaceView({
       />
       <TodayBoardMetrics state={todayBoard} />
       <TodayBoardQueue state={todayBoard} />
+      <InventoryRemindersPanel />
     </>
   );
 }

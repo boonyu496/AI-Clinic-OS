@@ -6,6 +6,7 @@ import {
   TodayBoardQueue,
   useTodayTaskBoard,
 } from "../AppTodayBoardPanel";
+import { InventoryRemindersPanel } from "../AppInventoryRemindersPanel";
 import { PrescriptionPanel } from "../AppPrescriptionPanel";
 import { DoctorWorkspacePanel } from "../pages/DoctorWorkspacePanel";
 import type { EncounterSummary } from "../api/clinic-api";
@@ -84,6 +85,7 @@ export function DoctorWorkspaceView({
         refreshToken={appointmentRefreshToken}
       />
       <TodayBoardMetrics state={todayBoard} />
+      <InventoryRemindersPanel />
       {!activeVisit ? (
         <section className="dashboard-grid">
           <Card title="开始接诊">

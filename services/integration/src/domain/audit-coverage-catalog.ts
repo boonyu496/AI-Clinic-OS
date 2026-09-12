@@ -210,6 +210,16 @@ export const AUDIT_COVERAGE_CATALOG: readonly AuditCoverageEntry[] = [
   },
   {
     family: "OPS",
+    event: "INVENTORY_REMINDER_READ",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/ports/inventory-reminder-audit-repository.ts",
+    ],
+    failClosedEvidence:
+      "services/integration/src/routes/inventory-reminders.test.ts",
+  },
+  {
+    family: "OPS",
     event: "DEVICE_MAP_WRITE",
     status: "IMPLEMENTED",
     sourceFiles: [

@@ -169,4 +169,21 @@ describe("integration environment", () => {
       }),
     ).toThrow(/must be configured together/);
   });
+
+  it("parses a bounded inventory reminder item-code list and defaults to empty", () => {
+    expect(parseEnvironment({}).INVENTORY_REMINDER_ERP_ITEM_CODES).toEqual([]);
+    expect(
+      parseEnvironment({
+        INVENTORY_REMINDER_ERP_ITEM_CODES: " SYNTH-A, SYNTH-B, SYNTH-A ",
+      }).INVENTORY_REMINDER_ERP_ITEM_CODES,
+    ).toEqual(["SYNTH-A", "SYNTH-B"]);
+    expect(() =>
+      parseEnvironment({
+        INVENTORY_REMINDER_ERP_ITEM_CODES: Array.from(
+          { length: 33 },
+          (_, index) => `ITEM${index}`,
+        ).join(","),
+      }),
+    ).toThrow();
+  });
 });

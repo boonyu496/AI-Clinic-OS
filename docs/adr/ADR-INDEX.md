@@ -32,7 +32,7 @@
 | [ADR-018](./ADR-018-BILLING-CHARGE-PAYMENT-AND-ITEM-PRICE.md)                | Billing Charge / Payment / Item Price     | `AGENTS.md`、ADR-004、OPS-01、ACI-0129                                         | `Accepted — ACI-0129 development/test scope only`  | 项目所有者（已领取执行并绑定价目来源）；候选仍需其他 AI 独立复审 |
 
 | [ADR-019](./ADR-019-VOID-REFUND-REVERSAL-AND-DAILY-CLOSE.md) | Void / Refund / Reversal / Daily Close | `AGENTS.md`、ADR-004、ADR-018、交付计划 §7.4、ACI-0130 | `Accepted — ACI-0130 development/test scope only` | 项目所有者（已领取执行并绑定日结口径）；候选仍需其他 AI 独立复审 |
-| [ADR-020](./ADR-020-TODAY-TASK-BOARD-PROJECTION.md) | Today Task Board Projection | `AGENTS.md`、交付计划 §7.4、ACI-0131、ACI-0170 | `Accepted — ACI-0131 domain; ACI-0170 assembly candidate` | 项目所有者（已领取继续下一阶段）；候选仍需其他 AI 独立复审 |
+| [ADR-020](./ADR-020-TODAY-TASK-BOARD-PROJECTION.md) | Today Task Board Projection | `AGENTS.md`、交付计划 §7.4、ACI-0131、ACI-0170、ACI-0183 | `Accepted — ACI-0131 domain; ACI-0170 assembly; ACI-0183 overlay candidate` | 项目所有者（已领取继续下一阶段）；候选仍需其他 AI 独立复审 |
 | [ADR-021](./ADR-021-DEVICE-AGNOSTIC-PRINT-SCAN-AND-OPENING-AR.md) | Device-agnostic Print/Scan / Opening AR | `AGENTS.md`、D-06B、DLV00 设备初盘、ACI-0132 | `Accepted — ACI-0132 development/test scope only` | 项目所有者（已领取继续完成并绑定设备无关清单）；候选仍需其他 AI 独立复审 |
 | [ADR-022](./ADR-022-AUDIT-COVERAGE-AND-SENSITIVE-LOG-SCAN.md) | Audit Coverage / Sensitive Log Scan | `AGENTS.md`、`docs/10-*`、CHK-06/CHK-10、ACI-0142 | `Accepted — ACI-0142 development/test scope only` | 项目所有者（已领取继续执行 SEC-01）；候选仍需其他 AI 独立复审 |
 | [ADR-023](./ADR-023-TLS-SECRET-LIFECYCLE-AND-RECOVERY-DRILL.md) | TLS / Secret Lifecycle / Recovery Drill | `AGENTS.md`、`docs/15-*`、SEC-01、ACI-0134 | `Accepted — ACI-0134 development/test scope only` | 项目所有者（已领取执行 ACI-0134）；恢复结果仍需人类接受，候选需其他 AI 独立复审 |
@@ -42,6 +42,7 @@
 | [ADR-027](./ADR-027-GO-LIVE-AND-ROLLBACK-DECISION-PACK.md) | Go-live / Rollback Decision Pack | `AGENTS.md`、交付计划 §13.2、REL-01、ACI-0138 | `Accepted — ACI-0138 development/test scope only` | 项目所有者（已领取执行 ACI-0138）；正式上线签字仍需人类接受，候选需其他 AI 独立复审 |
 | [ADR-028](./ADR-028-FIRST-PARTY-P0-CORE-SAFETY-RULE-PACK.md) | First-party P0 Core Safety Rule Pack | `AGENTS.md`、ADR-011、D-04、ACI-0155 | `Accepted — ACI-0155 development/test scope only` | 项目所有者（已通过 ACI-0155 立项指令）；候选仍需其他 AI 独立复审 |
 | [ADR-029](./ADR-029-DURABLE-PATIENT-CONFIRMATION-RECEIPT.md) | Durable Patient Confirmation Receipt | ADR-007、`AGENTS.md`、ACI-0168 | `Accepted — ACI-0168 candidate; independent review still required` | 项目所有者（已通过进入下一项任务指令）；候选仍需其他 AI 独立复审 |
+| [ADR-030](./ADR-030-INVENTORY-EXPIRY-REMINDERS.md) | Inventory Expiry Reminders | `AGENTS.md`、交付计划 §7.4、ADR-016、ACI-0184 | `Accepted — ACI-0184 overlay candidate` | 项目所有者（已领取继续下一阶段）；候选仍需其他 AI 独立复审 |
 
 ## Acceptance Protocol
 

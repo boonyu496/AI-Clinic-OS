@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Card, StatusBadge } from "@ai-clinic/ui";
 import { OpsDevicesPanel } from "../AppOpsDevicesPanel";
+import { InventoryRemindersPanel } from "../AppInventoryRemindersPanel";
 import {
   getClinicProfile,
   getStaffRoster,
@@ -100,6 +101,8 @@ export function ClinicAdminPage() {
         </div>
         <StatusBadge tone="neutral">仅查看 · 03A</StatusBadge>
       </header>
+
+      <InventoryRemindersPanel />
 
       <section className="clinic-admin-grid" aria-label="诊所管理概览">
         <Card title="诊所概览">

@@ -66,7 +66,8 @@ Doctor Web（ACI-0156）把 P0 界面拆成四个工作台外壳：医生接诊�
 - `DISPENSE_LEAFLET_READ`：同范围 `DOCTOR` 或 `NURSE` 可查看许可说明书摘要；单独管理员与 AI 默认拒绝。说明书不是患者病历。
 - `BILLING_SERVICE_ITEM_READ` / `BILLING_CHARGE_CREATE` / `BILLING_CHARGE_READ` / `BILLING_CHARGE_POST` / `BILLING_PAYMENT_RECORD` / `BILLING_REFUND_RECORD`：同范围 `DOCTOR`、`NURSE` 或 `CLINIC_ADMIN` 可读取价目、创建收费单、过账、登记现金或外部已确认付款，以及在净已收范围内退款。AI 默认拒绝。护士可收款和退款，仍不得签方，也不得作废收费单或读取日结。
 - `BILLING_CHARGE_VOID` / `BILLING_DAILY_SUMMARY_READ`：同范围 `DOCTOR` 或 `CLINIC_ADMIN` 可对草稿或净已收为零的过账单作废，并读取日结聚合。护士与 AI 默认拒绝。日结差异只显示，不得作为改账授权。
-- `TODAY_BOARD_READ`：同范围 `DOCTOR`、`NURSE` 或 `CLINIC_ADMIN` 可读取今日任务板工作视图。AI 默认拒绝。读取授权不得把投影提升为病历、收费或库存事实；护士仍不得签方。
+- `TODAY_BOARD_READ`：同范围 `DOCTOR`、`NURSE` 或 `CLINIC_ADMIN` 可读取今日任务板工作视图，含 ACI-0183 读取时叠加的待随访引用。AI 默认拒绝。读取授权不得把投影或随访叠加提升为病历、收费、库存或 Task 事实源；护士仍不得签方。叠加失败不得扩大授权面。
+- `INVENTORY_REMINDER_READ`：同范围 `DOCTOR`、`NURSE` 或 `CLINIC_ADMIN` 可读取只读库存效期提醒。AI 默认拒绝。不得扩大医生专用的 `INVENTORY_STATUS_READ`。该授权不授予发药、签方或 Safety Engine 覆盖。
 - `DEVICE_MAP_READ`：同范围 `DOCTOR`、`NURSE` 或 `CLINIC_ADMIN` 可读取设备角色到通用打印/HID 通道的映射。AI 默认拒绝。
 - `DEVICE_MAP_WRITE`：仅同范围 `CLINIC_ADMIN` 可写入设备映射。医生、护士与 AI 默认拒绝。不得登记厂商 SDK 或具体型号。
 - `PRINT_RETRY` / `BARCODE_SCAN`：同范围 `DOCTOR` 或 `NURSE` 可记录/重试打印并提交 HID 扫码查找。单独管理员与 AI 默认拒绝。打印重试不是签方；扫码不是发药或收费。
@@ -109,3 +110,4 @@ Doctor Web（ACI-0156）把 P0 界面拆成四个工作台外壳：医生接诊�
 - `FOLLOW_UP_READ` 允许当前 tenant/clinic 的 active `DOCTOR`、`NURSE`、`CLINIC_ADMIN`；`FOLLOW_UP_CREATE` 与 `FOLLOW_UP_COMPLETE` 只允许同范围 `DOCTOR`、`NURSE`；`FOLLOW_UP_CANCEL` 允许医生、护士或诊所管理员纠正/终止任务。
 - `PLATFORM_ADMIN`、AI、跨范围、失效 membership 与调用方自报 role/scope 默认拒绝。创建时还必须重读 Encounter 并确认其 Patient 与请求一致。
 - 随访权限不授予诊断、病历确认、签方、收费、发药或患者消息权限；SOLO 复合角色仍需执行独立显式动作。
+- ACI-0183 今日任务板待随访桶复用既有 `TODAY_BOARD_READ`，不另开随访写权限；读取叠加不得调用 `FOLLOW_UP_LIST` 写审计以免拖垮整板。正式随访读写仍走 `/v1/follow-ups` 与 `FOLLOW_UP_*`。

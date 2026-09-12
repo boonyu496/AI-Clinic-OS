@@ -37,5 +37,7 @@ describe("integration migration numbering", () => {
     expect(names).toContain("0025_create_ops_today_task_board_audit.sql");
     expect(names).toContain("0026_add_patient_confirmation_encounter_id.sql");
     expect(names).toContain("0027_create_appointment_workflow_audit.sql");
+    expect(names).toContain("0028_create_follow_up_audit.sql");
+    expect(names).toContain("0029_create_ops_inventory_reminder_audit.sql");
   });
 });
