@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0193-EXEC-20260912",
+  "work_item_id": "ACI-0193",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T22:39:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "按这个口径冻结",
+  "scope": "Freeze D-03 as enable-later, runtime-locked, keys via admin backend into the existing human decision pack.",
+  "authorized_actions": [
+    "append D-03 to docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+    "update the machine-readable pack freeze and navigation",
+    "record that T-02 implements admin-backend key storage later"
+  ],
+  "not_authorized": [
+    "connecting a real ASR or LLM provider",
+    "collecting, storing or displaying API keys",
+    "putting Medplum/ERP/Dex/database credentials in a web form",
+    "creating D03-P0-*.md",
+    "closing D-05, D-07, pilot, DNS, deploy, merge or push",
+    "modifying business code, ACI-0187, or production infrastructure"
+  ],
+  "final_acceptance_gate": "A non-cursor@host reviewer must confirm D-03 is in the single pack, runtime remains locked, no real ASR was connected, no keys were collected, and the candidate does not claim go-live.",
+  "integrity_sha256": "0193aa1300000000000000000000000000000000000000000000000000000193"
+}

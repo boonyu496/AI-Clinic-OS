@@ -3,7 +3,7 @@
 状态：BASELINE / CURRENT GOVERNANCE CANDIDATE
 核对时间：2026-09-12
 权威交付基线：delivery/dlv00-clean-baseline@93f1db322a44efe14718eaccccf3266430e91ddb
-当前治理候选：ACI-0192 人类决策包单一入口 AWAITING_VALIDATION
+当前治理候选：ACI-0193 D-03 录音/转写意向 AWAITING_VALIDATION
 远程核对：origin 仍为 3d9d96d；ACI-0186 本地合入未授权 push。ACI-0187 T-09 在独立隔离树，不在本候选。
 
 本路线图只给出推荐顺序。执行者仍须按 AI-ONDUTY.md → 受控工单与 Task Handoff → 本文件 → 交付计划的真相链重新核对。
@@ -17,8 +17,9 @@
 5. ACI-0185 已独立复核、所有者验收、本地合入并由后续授权普通非强制同步到 origin@3d9d96d；force push 永久禁止。
 6. ACI-0186 已独立复核（VR-018601 PASS）并经所有者最终验收、授权本地合入；D-01/D-02 模型与 D-04 当前 hash 会签随后冻结，现有腾讯云双主机只具合成测试证据。
 7. ACI-0191 按本诊所医生会签冻结 D-04 当前规则包：`clinic.p0.core` v1 hash `fe32095a…`，26 种成人口服药，目录外弃答。本会签不是上线。
-8. ACI-0192 按所有者要求把 D-01/D-02/D-04 收束进 `HUMAN-DECISION-PACK-D01-D02-D04.md` 这一份文件。**禁止再拆入口。** 决策内容不变。
-9. D-03、D-05～D-07 和第 13.1/13.2 节仍按原门禁。真实诊疗、真实数据、真实试点、生产 DNS 和生产部署保持 FORBIDDEN / WITHHELD。
+8. ACI-0192 按所有者要求把 D-01/D-02/D-04 收束进 `HUMAN-DECISION-PACK-D01-D02-D04.md` 这一份文件。**禁止再拆入口。**
+9. ACI-0193 按所有者口径冻结 D-03：准备启用录音/转写，运行时仍关，密钥后置管理员后台。**不是已接通语音，不是上线。**
+10. D-05～D-07 和第 13.1/13.2 节仍按原门禁。真实诊疗、真实数据、真实试点、生产 DNS 和生产部署保持 FORBIDDEN / WITHHELD。
 
 ## 推荐顺序
 
@@ -35,10 +36,18 @@
 |    9 | ACI-0190 D-02 运维模型冻结       | AWAITING_VALIDATION        | 非 cursor@host 独立复核；通过后后续 AI 必须遵守，禁止重开医院运维；不是部署授权  |
 |   10 | ACI-0191 D-04 规则包会签         | AWAITING_VALIDATION        | 非 cursor@host 独立复核；确认 hash 匹配且未改规则正文；不是上线                  |
 |   11 | ACI-0192 决策包单一入口          | AWAITING_VALIDATION        | 非 cursor@host 独立复核；确认三份分文件已并入总包且决策未改                      |
-|   12 | 生产前可靠性（含 ACI-0187 T-09） | PARALLEL_ISOLATED          | T-09 在独立隔离树待复核；本候选不修改、不合入该树                                |
-|   13 | D-06A/D-06B/D-07 与第 13.1 节    | DEFERRED_UNTIL_REAL_CLINIC | 有获批真实数据、设备、人员和停止/回退方案                                        |
-|   14 | 受控真实试点                     | FORBIDDEN                  | 第 13.1 节全部签字                                                               |
-|   15 | 第 13.2 节正式上线签字           | GO_LIVE_WITHHELD           | 至少 5 个连续工作日且覆盖门诊高峰，P0 事件关闭并重新计时                         |
+|   12 | ACI-0193 D-03 录音/转写意向      | AWAITING_VALIDATION        | 非 cursor@host 独立复核；确认运行时仍关、未接真实 ASR、未收集密钥；不是上线      |
+|   13 | 生产前可靠性（含 ACI-0187 T-09） | PARALLEL_ISOLATED          | T-09 在独立隔离树待复核；本候选不修改、不合入该树                                |
+|   14 | D-06A/D-06B/D-07 与第 13.1 节    | DEFERRED_UNTIL_REAL_CLINIC | 有获批真实数据、设备、人员和停止/回退方案                                        |
+|   15 | 受控真实试点                     | FORBIDDEN                  | 第 13.1 节全部签字                                                               |
+|   16 | 第 13.2 节正式上线签字           | GO_LIVE_WITHHELD           | 至少 5 个连续工作日且覆盖门诊高峰，P0 事件关闭并重新计时                         |
+
+## ACI-0193 执行边界
+
+- 把 D-03 写入现有 `HUMAN-DECISION-PACK-D01-D02-D04.md` 第 6 节，不新建分文件。
+- 准备启用录音/转写；运行时保持关闭；密钥后置管理员后台到服务器。
+- 不得接真实 ASR/LLM、不得收集密钥、不得改规则包正文、不是上线。
+- 实施者 cursor@host 不得自我独立复核或最终验收。
 
 ## ACI-0192 执行边界
 

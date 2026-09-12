@@ -1,7 +1,8 @@
 {
   "schema_version": "1.0.0",
   "record_id": "HUMAN-DECISION-PACK",
-  "work_item_id": "ACI-0192",
+  "work_item_id": "ACI-0193",
+  "pack_created_by": "ACI-0192",
   "status": "SINGLE_ENTRY_DO_NOT_SPLIT",
   "reopen_split_files": "FORBIDDEN",
   "canonical_doc": "repo://docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
@@ -15,17 +16,29 @@
     "repo://.agents/work-items/human-gates/D02-P0-OPS-MODEL.json",
     "repo://.agents/work-items/human-gates/D04-P0-RULE-PACK-SIGNOFF.json"
   ],
-  "later_h_items": "Append D-03/D-05/D-06/D-07 to the same markdown pack. Do not create new D0x-P0-*.md entry files.",
+  "later_h_items": "Append D-05/D-06/D-07 to the same markdown pack. Do not create new D0x-P0-*.md entry files.",
   "decisions": {
     "D-01": "STAFFING_MODEL_FROZEN_DO_NOT_REOPEN",
     "D-02": "OPS_MODEL_FROZEN_DO_NOT_REOPEN_NO_DEPLOYMENT_AUTHORIZATION",
+    "D-03": "ENABLE_LATER_RUNTIME_LOCKED_KEYS_VIA_ADMIN_BACKEND_DO_NOT_REOPEN_NOT_GO_LIVE",
     "D-04": "CLINIC_DOCTOR_SIGNED_THIS_HASH_DO_NOT_REOPEN_NOT_GO_LIVE"
   },
+  "d03": {
+    "work_item_id": "ACI-0193",
+    "intent": "ENABLE_RECORDING_AND_TRANSCRIPTION_LATER",
+    "runtime": "LOCKED_FAIL_CLOSED",
+    "keys": "CLINIC_ADMIN_BACKEND_TO_SERVER_SIDE_STORE_NOT_NOW",
+    "processing_location": "CHINA_ONLY",
+    "audio_retention": "NOT_INDEFINITE_DELETE_AFTER_TRANSCRIBE_OR_SHORT_WINDOW",
+    "consent_text": "REQUIRED_BEFORE_REAL_PATIENT_USE_OWNER_MUST_APPROVE_VERSION_HASH",
+    "ai_cannot_sign": true,
+    "platform_credentials_in_web_form": "FORBIDDEN"
+  },
   "follow_on_ai_rules": [
-    "Read docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md before any D-01, D-02, D-04, staffing, IdP, backup, DNS, pharmacopoeia or DDI task.",
-    "Do not recreate D01-P0-STAFFING-MODEL.md, D02-P0-OPS-MODEL.md or D04-P0-RULE-PACK-SIGNOFF.md.",
-    "Do not invent a new per-decision markdown file to close D-03 or later H items.",
-    "Do not treat this consolidation as go-live, deploy, DNS change or a change to the signed rule-pack hash."
+    "Read docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md before any D-01, D-02, D-03, D-04, staffing, IdP, backup, DNS, pharmacopoeia, DDI, ASR or LLM task.",
+    "Do not recreate D01-P0-STAFFING-MODEL.md, D02-P0-OPS-MODEL.md, D03-P0-*.md or D04-P0-RULE-PACK-SIGNOFF.md.",
+    "Do not connect a real ASR/LLM provider or collect API keys in this freeze.",
+    "Do not treat this as go-live, deploy, DNS change or a change to the signed rule-pack hash."
   ],
   "approved_at": "2026-09-12T22:16:00+08:00",
   "approval_principal": "project_owner@ai-clinic-os",

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0193-D03-SCRIBE-INTENT",
+  "work_item_id": "ACI-0193",
+  "decision": "OWNER_D03_ENABLE_LATER_RUNTIME_LOCKED_KEYS_VIA_ADMIN_BACKEND",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T22:39:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "Owner chose to enable recording/transcription, but not configure keys now; keys should later be set in a general admin backend. Freeze that policy into the existing decision pack.",
+  "scope": "Record D-03 intent in HUMAN-DECISION-PACK-D01-D02-D04.md. Do not connect real ASR/LLM, collect keys, deploy, or enable real patients.",
+  "constraints": [
+    "runtime remains fail-closed until admin-backend keys and approved consent text exist",
+    "keys go to server-side storage via clinic admin UI later, never browser or git",
+    "China-only processing; AI cannot sign notes or prescriptions",
+    "do not create D03-P0-*.md"
+  ],
+  "integrity_sha256": "0193aa1100000000000000000000000000000000000000000000000000000193"
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0193",
+  "title": "D-03 冻结：准备启用录音/转写，运行时仍关，密钥后置管理员后台",
+  "construction_phase": "GOVERNANCE",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "按项目所有者口径把 D-03 写入现有人类决策包：准备启用录音/转写；现在不配密钥；密钥以后经管理员后台交服务器保管；运行时保持关闭。不新建分文件，不接通真实 ASR。",
+  "non_goals": [
+    "不接真实麦克风、ASR、外部 LLM，不收集密钥",
+    "不把 Medplum/ERP/Dex/数据库凭据放进网页表单",
+    "不新建 D03-P0-*.md",
+    "不修改 clinic-p0-core-v1.json 或业务代码",
+    "不 merge、push、deploy、改 DNS、使用真实数据或启动真实试点"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/**",
+    "docs/README.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止把本冻结写成语音已接通或密钥已配置",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "D-03 写在 HUMAN-DECISION-PACK-D01-D02-D04.md 第 6 节",
+    "运行时保持关闭；密钥后置管理员后台",
+    "未创建 D03 分文件，未修改规则包 JSON",
+    "候选通过 Prettier、治理三检、敏感日志和 diff/scope 检查"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0193-d03-scribe-intent.json",
+    "integrity_sha256": "a3018cd2a6db85a39b3e185b396bb874c0607fabae125161023a2eb14ae3855f"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0193.json",
+    "integrity_sha256": "b19f8308aff5d426f20d645309f99ed5df71b80bc1e76bce1cac8838170c9fb0"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0193.json",
+    "integrity_sha256": "25dd427bf49da32f356799c1cc13d2d88ed582430ebe24540fd8b55a3fa804bd"
+  },
+  "notes": "D-03 is ENABLE_LATER / RUNTIME_LOCKED / KEYS_VIA_ADMIN_BACKEND / NOT_GO_LIVE. Independent review must be a non-cursor@host principal.",
+  "integrity_sha256": "0193aa0100000000000000000000000000000000000000000000000000000193"
+}
