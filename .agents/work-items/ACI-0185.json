@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0185",
   "title": "项目进度清单与交付基线治理收口",
   "construction_phase": "GOVERNANCE",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -43,7 +43,7 @@
   ],
   "safe_default": "READ_ONLY",
   "implementation_principal": "codex@host",
-  "validation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
     "uri": "repo://.agents/work-items/human-gates/ACI-0185-governance-closeout.json",
@@ -62,6 +62,10 @@
     "integrity_sha256": "345a8f0c22cb031084debf55f0823494dd66be3b103329f367c494dfb4ce22e7"
   },
   "dependencies": ["ACI-0184"],
-  "notes": "Governance-only implementation commit 5bf7a1e passed implementer self-validation. A non-codex@host independent ValidationReport and owner final acceptance are required; merge, push, deploy and production claims remain unauthorized.",
-  "integrity_sha256": "0185aa0100000000000000000000000000000000000000000000000000000185"
+  "notes": "antigravity@host 独立复核出具 VR-018501 PASS。项目所有者完成最终人工验收并授权 fast-forward 合入 delivery/dlv00-clean-baseline。未授权 git push origin，严禁生产切流。",
+  "integrity_sha256": "0185aa0100000000000000000000000000000000000000000000000000000185",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0185-independent-review.json",
+    "integrity_sha256": "000fd1c5a4e6174cf0d539219e0037d1529fee3db011787d63d62c9f8ff51210"
+  }
 }

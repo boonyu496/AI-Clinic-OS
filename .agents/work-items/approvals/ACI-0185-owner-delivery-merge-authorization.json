@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0185",
+  "scope": "将已通过独立复核并经所有者最终人工验收的 ACI-0185 本地 fast-forward 合入 delivery/dlv00-clean-baseline",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T16:15:00+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "复核 ce43494..e011c97 并签发 ValidationReport，并合入",
+  "recording_clerk": "antigravity@host",
+  "delivery_branch": "delivery/dlv00-clean-baseline",
+  "pre_merge_delivery_commit": "ce434949daa65ee401920a304ba800df75813ff8",
+  "merge_method": "git merge --ff-only",
+  "merge_worktree": "C:/Temp/aci0185-review-e011c97",
+  "decision": "ACCEPTED_MERGE_TO_DELIVERY_LOCAL_FF_ONLY",
+  "owner_ruling_quote": "合入",
+  "boundaries": [
+    "本授权明确不包含 git push origin；执行后 origin 保持未受影响",
+    "严禁生产切流，严禁将 clinic.boonai.cn 解析到测试机"
+  ],
+  "integrity_sha256": "0185aa03c0de0000000000000000000000000000000000000000000000018503"
+}

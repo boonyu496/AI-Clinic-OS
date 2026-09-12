@@ -1,0 +1,27 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "APPR-ACI-0185-FINAL-ACCEPTANCE",
+  "work_item_id": "ACI-0185",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T16:15:00+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "复核 ce43494..e011c97 并签发 ValidationReport，并合入",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 独立复核 ce43494..e011c97 出具 VR-018501 PASS。收口项目进度清单、治理账本对账、导航索引与发布门禁汇总。全量测试（81+848 项）、类型检查、ESLint、Prettier、敏感日志扫描与治理三检全部通过。零业务代码/迁移变更。所有者批准最终人工验收。",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-018501",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0185-independent-review.json",
+      "integrity_sha256": "000fd1c5a4e6174cf0d539219e0037d1529fee3db011787d63d62c9f8ff51210",
+      "conclusion": "PASS"
+    }
+  ],
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "复核 ce43494..e011c97 并签发 ValidationReport，并合入",
+  "boundaries": [
+    "合入源仅限干净候选及其复核验收工件",
+    "未授权 git push origin，严禁生产切流"
+  ],
+  "integrity_sha256": "0185aa02c0de0000000000000000000000000000000000000000000000018502"
+}

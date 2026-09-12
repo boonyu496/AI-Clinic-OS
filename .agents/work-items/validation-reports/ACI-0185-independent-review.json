@@ -1,0 +1,74 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-018501",
+  "work_item_id": "ACI-0185",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "codex/aci-0185-governance-closeout @ e011c971652d9a1220c2da20a03799ea58a939bd",
+  "commands": [
+    "node .agents/scripts/check-governance.mjs: PASS (agents=13, schemas=5)",
+    "node .agents/scripts/check-work-items.mjs: PASS",
+    "node .agents/scripts/check-handoffs.mjs: PASS (tasks=58)",
+    "pnpm run format:check: PASS (All matched files use Prettier code style!)",
+    "pnpm run scan:sensitive-logs: PASS (SENSITIVE_LOG_SCAN_SELFTEST=PASS, SENSITIVE_LOG_SCAN=PASS)",
+    "pnpm run typecheck: PASS (4 workspace projects)",
+    "pnpm run lint: PASS (0 errors)",
+    "pnpm --filter @ai-clinic/doctor-web test -- --run: PASS (14 files, 81 passed)",
+    "pnpm --filter @ai-clinic/integration test -- --run: PASS (127 files, 848 passed, 20 skipped)",
+    "git diff --check ce43494..e011c97: PASS (0 warnings, 0 errors)"
+  ],
+  "results": [
+    {
+      "command": "Progress checklist and docs/README indexing: docs/governance/PROJECT-PROGRESS-AND-REMAINING-WORK.md is added and indexed in docs/README.md as ASSESSMENT without promoting unverified delivery status",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://docs/governance/PROJECT-PROGRESS-AND-REMAINING-WORK.md",
+        "integrity_sha256": "02b46b958661beccd8d9f56cf30ddafec9c69c6af58cb6d2965b4a56dc69f91e"
+      }
+    },
+    {
+      "command": "Governance and WorkItem ledger reconciliation: 57 delivery baseline WorkItems, 39 owner final acceptances and stale handoff index reconciled in .agents/work-items/evidence/ACI-0185-governance-reconciliation.md; tasks count reaches 58 with zero orphaned tasks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0185-governance-reconciliation.md",
+        "integrity_sha256": "b95e6a739873e2bd5d972b2d59428a1e65494df0ad2a9c5763177d199d75fa19"
+      }
+    },
+    {
+      "command": "Release gate evidence summary: CHK-06 and CHK-10 release gate states recorded in .agents/work-items/evidence/ACI-0185-release-gate-summary.md with explicit unverified boundaries for real clinic, real hardware, production IAM and cutover",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0185-release-gate-summary.md",
+        "integrity_sha256": "b26e478e16d5d80b92a12cbe0f5ebf77d9a958e4ad043861f6d0e2546176904a"
+      }
+    }
+  ],
+  "coverage": [
+    "主体分离验证：实施主体 codex@host，独立复核主体 antigravity@host，审批主体 project_owner@ai-clinic-os，严格满足三主体分离要求。",
+    "基线审计：逐项核对 ce43494..e011c97 共 17 个文件变更，确认全为治理、对账、导航与文档收口，零业务代码、零数据库迁移、零运行时配置变更，未碰触临床安全与财务库存核心逻辑。",
+    "全量工程与治理验证：前后端单元测试（81+848 项通过）、全工程类型检查、ESLint、Prettier 代码风格、敏感日志扫描与治理三检（tasks=58）全部实测通过。"
+  ],
+  "unverified_items": [
+    "真实生产 IAM、真实医疗设备连接、真实患者历史数据迁移及现场门诊切流不在本治理收口范围内，保持 fail-closed 阻断。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0185-governance-reconciliation.md",
+      "integrity_sha256": "b95e6a739873e2bd5d972b2d59428a1e65494df0ad2a9c5763177d199d75fa19"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0185-release-gate-summary.md",
+      "integrity_sha256": "b26e478e16d5d80b92a12cbe0f5ebf77d9a958e4ad043861f6d0e2546176904a"
+    }
+  ],
+  "integrity_sha256": "0185aa99e0000000000000000000000000000000000000000000000000000185"
+}
