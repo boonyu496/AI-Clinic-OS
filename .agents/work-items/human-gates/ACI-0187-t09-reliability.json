@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0187-T09-RELIABILITY",
+  "work_item_id": "ACI-0187",
+  "state": "GRANTED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_EXECUTION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct owner instruction in the current Codex conversation",
+  "owner_instruction_summary": "那先做T09，请开始",
+  "task_establishment_authorized": true,
+  "execution_authorized": true,
+  "required_evidence": [
+    "red-green regression for timeout-after-success settlement identity",
+    "out-of-order clinical write outcome remains reconcilable",
+    "signed prescription can replay after success-audit failure without a second FHIR write",
+    "repeatable local synthetic matrix for all listed T-09 business boundaries",
+    "explicit record of live tests not run and independent exact-SHA review"
+  ],
+  "note": "仅授权本地合成开发与测试。真实 PostgreSQL/Medplum/ERPNext 故障注入仍需相应环境和后续证据；不授权生产、真实数据、merge、push 或实施者最终验收。",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0187-owner-execution-authorization.json",
+    "integrity_sha256": "a187a187a187a187a187a187a187a187a187a187a187a187a187a187a187a187"
+  },
+  "integrity_sha256": "b187b187b187b187b187b187b187b187b187b187b187b187b187b187b187b187"
+}

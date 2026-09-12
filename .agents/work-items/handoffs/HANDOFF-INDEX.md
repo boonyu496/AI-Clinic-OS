@@ -1,9 +1,9 @@
 # WorkItem Handoff Index
 
 状态：CURRENT GOVERNANCE INDEX
-核对基线：delivery/dlv00-clean-baseline@3d9d96d727e31f2cd93824c8f75a39c5a87a0808
+核对基线：delivery/dlv00-clean-baseline@93f1db322a44efe14718eaccccf3266430e91ddb
 核对时间：2026-09-12
-当前治理候选：无进行中实现候选；ACI-0186 已 ACCEPTED
+当前治理候选：ACI-0187 T-09 第一候选 AWAITING_VALIDATION
 
 本文件只提供当前导航，不替代 WorkItem、ValidationReport、owner-final-acceptance 或 AI-HANDOFF.md。状态冲突时按 AGENTS.md 的真相链重新核对。重写前的重复/陈旧索引已完整保存在 ../evidence/ACI-0185-pre-reconciliation-handoff-index.md，Git 历史未删除。
 
@@ -11,6 +11,7 @@
 
 | Task ID  | WorkItem 状态       | 当前治理结论                                                                                                  |
 | -------- | ------------------- | ------------------------------------------------------------------------------------------------------------- |
+| ACI-0187 | AWAITING_VALIDATION | 默认合成矩阵通过；真实 PostgreSQL/Medplum/ERPNext 故障注入未运行；待非 codex@host 独立复核 exact SHA          |
 | ACI-0186 | ACCEPTED            | VR-018601 PASS（cursor@host）；所有者最终验收并授权本地 ff-only 合入；D-01/D-02/D-04 均未关闭；未 push/deploy |
 | ACI-0185 | ACCEPTED            | VR-018501 PASS（antigravity@host 独立复核）；所有者最终人工验收并授权本地合入交付基线；未 push/deploy         |
 | ACI-0180 | VALIDATED_CANDIDATE | VR PASS 且本地已合入，但交付基线内缺 owner-final-acceptance；保持现状                                         |

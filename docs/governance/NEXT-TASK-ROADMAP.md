@@ -2,8 +2,8 @@
 
 状态：BASELINE / CURRENT GOVERNANCE CANDIDATE
 核对时间：2026-09-12
-权威交付基线：delivery/dlv00-clean-baseline@3d9d96d727e31f2cd93824c8f75a39c5a87a0808
-当前治理候选：无进行中实现候选；ACI-0186 已 ACCEPTED 并授权本地合入
+权威交付基线：delivery/dlv00-clean-baseline@93f1db322a44efe14718eaccccf3266430e91ddb
+当前治理候选：ACI-0187 T-09 第一候选 AWAITING_VALIDATION
 远程核对：2026-09-12 已确认 origin/delivery/dlv00-clean-baseline@3d9d96d；本合入未授权 push。
 
 本路线图只给出推荐顺序。执行者仍须按 AI-ONDUTY.md → 受控工单与 Task Handoff → 本文件 → 交付计划的真相链重新核对。
@@ -29,7 +29,7 @@
 |    5 | 远程普通非强制同步               | DONE                       | 所有者另行授权后已普通非强制同步至 origin@3d9d96d                                |
 |    6 | ACI-0186 D-01/D-02/D-04 决策包   | ACCEPTED                   | VR-018601 PASS，所有者最终验收并授权本地合入；未授权 push                        |
 |    7 | D-01/D-02 与 D-04 人类签字       | PARTIAL_EVIDENCE_REQUIRED  | 核验替补权限；为 D-02 选择 IdP 并补合同/恢复证据；核验 D-04 资格并完成专业会签   |
-|    8 | 生产前可靠性任务                 | NOT_STARTED                | 逐项受控实施身份、监控、备份、生产装配、故障注入、设备/A11Y                      |
+|    8 | ACI-0187 T-09 第一候选           | AWAITING_VALIDATION        | 非 codex@host 独立复核 exact SHA；真实边界故障注入仍须后续环境证据               |
 |    9 | D-06A/D-06B/D-07 与第 13.1 节    | DEFERRED_UNTIL_REAL_CLINIC | 有获批真实数据、设备、人员和停止/回退方案                                        |
 |   10 | 受控真实试点                     | FORBIDDEN                  | 第 13.1 节全部签字                                                               |
 |   11 | 第 13.2 节正式上线签字           | GO_LIVE_WITHHELD           | 至少 5 个连续工作日且覆盖门诊高峰，P0 事件关闭并重新计时                         |

@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0187",
+  "title": "T-09 本地合成跨系统可靠性与恢复验证（第一候选）",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "为 T-09 建立可重复的本地合成故障矩阵，修复收付款超时重试、临床结果乱序和签方成功审计失败后重放的最小可靠性缺口，并保留真实边界未验证声明。",
+  "non_goals": [
+    "不新增第二套临床 durable outbox 或事实源",
+    "不连接或修改真实/生产 Medplum、ERPNext、OIDC、DNS 和数据",
+    "不把默认 fake/contract 测试标记为 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY",
+    "不自我最终验收、merge、push 或 deploy"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/**",
+    "docs/README.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止 OUTCOME_UNKNOWN 被迟到失败覆盖后漏过对账",
+    "禁止同一幂等键生成新的 ERP 收款或退款身份",
+    "禁止已签处方用不同幂等键冒充成功重放",
+    "禁止真实数据、生产动作、实施者最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "T-09 synthetic matrix covers all named clinical, dispensing, stock and billing boundaries",
+    "payment/refund timeout and same-key concurrency retain stable ERP identities",
+    "clinical unknown outcomes remain reconcilable under out-of-order failure",
+    "same-key prescription replay recovers from a failed success audit without another FHIR sync",
+    "targeted tests, full Integration regression, typecheck, build and governance gates pass",
+    "candidate records all live suites not run and awaits a different AI reviewer"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0187-t09-reliability.json",
+    "integrity_sha256": "b187b187b187b187b187b187b187b187b187b187b187b187b187b187b187b187"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0187.json",
+    "integrity_sha256": "c187c187c187c187c187c187c187c187c187c187c187c187c187c187c187c187"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0187-owner-execution-authorization.json",
+    "integrity_sha256": "a187a187a187a187a187a187a187a187a187a187a187a187a187a187a187a187"
+  },
+  "dependencies": ["ACI-0179", "ACI-0178", "ACI-0165", "ACI-0146", "ACI-0147"],
+  "notes": "Local synthetic implementation candidate only. Docker Desktop and live lab credentials were unavailable during implementation, so PostgreSQL/Medplum/ERPNext live fault injection remains NOT_RUN. Independent exact-SHA review is required.",
+  "integrity_sha256": "d187d187d187d187d187d187d187d187d187d187d187d187d187d187d187d187"
+}
