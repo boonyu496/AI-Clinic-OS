@@ -1,8 +1,8 @@
 # AI Clinic OS
 
-AI Clinic OS 面向 1 名医生，或 1 名医生 + 1 名护士的小诊所。本仓库当前完成了工程基础与第一条 Patient 垂直切片：Doctor Web 可执行患者搜索、人工确认、最小建档、直接 Encounter 与当前接诊病历草稿恢复；Integration 通过独立 Medplum 适配层执行带诊所范围与幂等保护的 FHIR 操作。
+AI Clinic OS 面向 1 名医生，或 1 名医生 + 1 名护士的小诊所。当前本地交付基线已具备合成数据下的 P0 主路径软件切片：患者人工确认/建档、Quick Visit、Encounter、病历与诊断确认、确定性 Safety Engine、医生签方、收费、发药、库存过账、打印、完成就诊与随访。
 
-> 当前状态：工程骨架，不可用于真实诊疗，也不要录入真实患者数据。
+> 当前状态：`SYNTHETIC-CANDIDATE / NOT CONTROLLED-PILOT-READY / NOT PRODUCTION-READY`。合成云 P0 E2E 有独立复核证据，但生产身份、真实平台/设备、监控备份、人类决策和第 13 节试点/上线签字未完成。不可用于真实诊疗，也不要录入真实患者数据。
 
 ## 多 AI 协作（开工前必读）
 
@@ -42,23 +42,24 @@ pnpm --filter @ai-clinic/integration run db:migrate
 pnpm verify
 ```
 
-## 当前切片
+## 当前证据边界
 
 - Medplum `v5.1.29`、Frappe `v16.31.0`、ERPNext `v16.32.0`、Marley `v16.5.1` 源码/API 契约锁定；
-- Patient Search：tenant/clinic scope、脱敏候选、禁止自动确认；
-- Minimal Patient Registration：FHIR conditional create + 幂等标签；
-- Quick Visit：无需 Appointment 的直接 Encounter；
-- Manual Note Draft Recovery：仅临床角色可在当前 Encounter、tenant/clinic 范围内恢复草稿；读取留存最小化审计事件，保存继续使用版本并发控制；
-- PostgreSQL `integration_id_mapping` 迁移和仓储；
-- Medplum 未配置或不可用时，readiness 与 Doctor Web 写入门禁保持关闭。
+- 临床事实只归 Medplum/FHIR，经营/库存事实只归 ERPNext/Marley；
+- Patient Search 保持 tenant/clinic scope、脱敏候选与人工确认；Quick Visit 不依赖 Appointment；
+- AI 内容保持草稿，正式病历和处方需要医生显式确认，Safety Engine 不能被 feature flag 绕过；
+- 高风险临床写入使用 durable intent/outcome 与同一幂等键恢复；审计不可写时失败关闭；
+- 合成云 ACI-0180 Headless P0 E2E 3/3 与跨系统对账通过，但这不是生产平台或真实诊所验收；
+- 真实录音/ASR、生产 OIDC、真实数据迁移、真实设备、受控试点和生产切流继续锁闭。
 
-当前版本锁只证明源码声明和 API 契约相容，不代表第三方运行时已部署。下一切片是构建并验证 Medplum 与 ERPNext/Marley 的独立运行环境，随后跑通 Patient 跨系统最小镜像。系统不会建立第二套患者或库存主数据库。
+当前主线是治理账本与交付基线收口、人类 D-01～D-07 决策和生产前可靠性，不是新增患者端或继续堆 P0 功能。详细状态与执行顺序见项目进度与未完成执行清单。
 
 ## 文档
 
 - [AI Clinic OS 诊所可交付计划（12–16 周）](./AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md)
 - [总体开发计划入口](./docs/00-MASTER-DEVELOPMENT-PLAN.md)
 - [工程文档索引](./docs/README.md)
+- [项目进度与未完成执行清单](./docs/governance/PROJECT-PROGRESS-AND-REMAINING-WORK.md)
 - [仓库协作规则](./AGENTS.md)
 - [多 AI 轮流开发总纲](./docs/governance/MULTI-AI-COLLABORATION-PROTOCOL.md)
 - [在岗锁（当前在岗 AI）](./AI-ONDUTY.md)

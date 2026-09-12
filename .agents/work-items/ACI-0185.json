@@ -1,0 +1,57 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0185",
+  "title": "项目进度清单与交付基线治理收口",
+  "construction_phase": "GOVERNANCE",
+  "status": "READY_FOR_IMPLEMENTATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "在 ce43494 干净交付基线完成 G-01～G-06 的治理收口候选：索引进度清单、核对工单与交接状态、刷新导航、汇总发布门禁、保持共享脏树隔离，并只准备不执行远程同步。",
+  "non_goals": [
+    "不修改业务代码、数据库迁移、运行时配置或产品行为",
+    "不改临床、身份、库存、收费、审计政策或 Safety Engine 规则",
+    "不批量导入共享脏树，不伪造历史审批或提升缺证据工单状态",
+    "不 push origin、force push、deploy、生产切流、真实数据或真实试点"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "README.md",
+    "docs/README.md",
+    "docs/governance/PROJECT-PROGRESS-AND-REMAINING-WORK.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "forbidden_actions": [
+    "禁止在无权威 owner-final-acceptance 时把旧工单改成 ACCEPTED",
+    "禁止删除或覆盖历史交接",
+    "禁止从共享脏树搬运未知文件",
+    "禁止修改业务行为、push、deploy 或提升试点/生产状态"
+  ],
+  "acceptance_criteria": [
+    "进度清单进入干净候选并在 docs/README.md 标为 ASSESSMENT",
+    "57 个基线 WorkItem、缺失记录和陈旧索引有可复验对账且无无证据状态提升",
+    "README 与 NEXT-TASK-ROADMAP 指向 ce43494 和治理优先顺序并保留禁止真实诊疗边界",
+    "CHK-06、CHK-10 与当前发布候选门禁形成统一 PASS/NOT_RUN/BLOCKED 证据",
+    "在线远程核对尽力执行且 push 继续等待独立复核与单独所有者决定",
+    "精确候选通过 Prettier、治理三检、敏感日志与 diff 检查"
+  ],
+  "safe_default": "READ_ONLY",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0185-governance-closeout.json",
+    "integrity_sha256": "623ec87fbed5b83e9bf7bfea9bc02b83e501cb5013ca0b456879450ba76ddbfc"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0185.json",
+    "integrity_sha256": "7bfdca5e1d3e4bbd618d92fff6d2848bdb4fe6b842c0ca24cc9e8838bcdf1ea6"
+  },
+  "integrity_sha256": "0185aa0100000000000000000000000000000000000000000000000000000185"
+}

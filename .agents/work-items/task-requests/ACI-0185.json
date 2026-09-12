@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0185a185-0185-4185-8185-0185a1850001",
+  "work_item_id": "ACI-0185",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "requirements-governance",
+  "correlation_id": "0185a185-0185-4185-9185-0185a1850002",
+  "causation_id": "0185a185-0185-4185-a185-0185a1850003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0185-governance-closeout.json",
+        "integrity_sha256": "623ec87fbed5b83e9bf7bfea9bc02b83e501cb5013ca0b456879450ba76ddbfc",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner directed Codex to start section 3.1 governance and delivery-baseline closeout."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0185bb1200000000000000000000000000000000000000000000000000000185"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0185-owner-execution-authorization.json",
+      "integrity_sha256": "3842839719033d8f83862e200db898aa5f0599d6231b5b1875447e20d30fe0e4",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "READ_ONLY",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0185-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "governance_test"
+        ]
+      }
+    ]
+  },
+  "objective": "Produce a clean, reviewable governance-only closeout candidate for G-01 through G-06: index the progress assessment, reconcile status evidence without unsupported promotions, refresh navigation, aggregate release gates, preserve shared-tree isolation and prepare but do not perform remote synchronization.",
+  "non_goals": [
+    "No product feature, business code, database migration, schema or runtime configuration change",
+    "No clinical, identity, inventory, billing, audit-policy or Safety Engine behavior change",
+    "No bulk copy of the dirty shared overlay and no fabricated historical approval",
+    "No git push origin, force push, deploy, production DNS, real data or real pilot"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "README.md",
+    "docs/README.md",
+    "docs/governance/PROJECT-PROGRESS-AND-REMAINING-WORK.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "forbidden_actions": [
+    "Do not promote a WorkItem to ACCEPTED without authoritative owner-final-acceptance evidence",
+    "Do not delete or rewrite historical handoff evidence",
+    "Do not import unknown files from the shared dirty worktree",
+    "Do not change business behavior, push, deploy or claim pilot/production readiness"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0185-owner-execution-authorization.json",
+      "integrity_sha256": "3842839719033d8f83862e200db898aa5f0599d6231b5b1875447e20d30fe0e4",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "0185cc0100000000000000000000000000000000000000000000000000000185",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Sections 9, 13, 14 and 15 define the work-package and release gates."
+    }
+  ],
+  "expected_outputs": [
+    "indexed PROJECT-PROGRESS-AND-REMAINING-WORK assessment",
+    "ACI-0185 governance reconciliation and release-gate evidence",
+    "current README and NEXT-TASK-ROADMAP navigation",
+    "governance self-validation and handoff for independent review"
+  ],
+  "acceptance_criteria": [
+    "the progress assessment is present in the clean candidate and indexed as ASSESSMENT",
+    "all baseline WorkItem statuses and missing or stale governance records are reconciled without unsupported ACCEPTED promotion",
+    "README and NEXT-TASK-ROADMAP identify ce43494 and the current governance-first sequence without weakening the no-real-care boundary",
+    "CHK-06, CHK-10 and release-candidate gates have one evidence ledger with PASS, NOT_RUN and BLOCKED boundaries",
+    "remote state is live-checked when possible and any push remains separately authorized after review",
+    "Prettier, governance checks, sensitive-log scan and diff checks pass on the exact candidate"
+  ],
+  "fallback": "Discard the isolated candidate and retain delivery/dlv00-clean-baseline@ce43494; the shared dirty worktree and all production systems remain unchanged.",
+  "integrity_sha256": "0185aa1200000000000000000000000000000000000000000000000000000185"
+}

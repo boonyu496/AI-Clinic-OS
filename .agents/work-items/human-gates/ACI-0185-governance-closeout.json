@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0185-GOVERNANCE-CLOSEOUT",
+  "work_item_id": "ACI-0185",
+  "decision": "APPROVED_FOR_IMPLEMENTATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T15:14:51+08:00",
+  "authorization_source": "direct owner instruction in the current Codex conversation",
+  "owner_instruction_summary": "你开始执行 3.1 G — 治理与交付基线收口",
+  "scope": "Execute G-01 through G-06 as a governance-only closeout candidate on the clean delivery baseline.",
+  "constraints": [
+    "governance and documentation only; no business code, migration, real data or production change",
+    "do not promote any historical WorkItem without authoritative acceptance evidence",
+    "do not bulk-copy the dirty shared overlay into the clean candidate",
+    "do not push origin, deploy or claim production readiness",
+    "HIGH-risk governance candidate requires a non-codex@host independent review before acceptance"
+  ],
+  "integrity_sha256": "0185aa1100000000000000000000000000000000000000000000000000000185"
+}

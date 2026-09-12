@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0185-EXEC-20260912",
+  "work_item_id": "ACI-0185",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T15:14:51+08:00",
+  "authorization_source": "direct owner instruction in the current Codex conversation",
+  "owner_instruction_summary": "你开始执行 3.1 G — 治理与交付基线收口",
+  "scope": "Create and self-validate one governance-only ACI-0185 candidate covering G-01 through G-06.",
+  "authorized_actions": [
+    "create ACI-0185 controlled governance records",
+    "add and index the progress and remaining-work assessment",
+    "reconcile current WorkItem and handoff state without unsupported status promotion",
+    "update README and NEXT-TASK-ROADMAP current-state navigation",
+    "produce CHK-06, CHK-10 and release-candidate governance evidence",
+    "perform read-only remote verification and prepare a later ordinary push decision"
+  ],
+  "not_authorized": [
+    "business code, database migration, clinical, inventory or financial rule changes",
+    "bulk import from the dirty shared worktree",
+    "unsupported ACCEPTED status or fabricated owner-final-acceptance records",
+    "git push origin, force push, deploy, production DNS, real data or real pilot"
+  ],
+  "final_acceptance_gate": "The exact ACI-0185 candidate requires independent review by a non-codex@host principal and separate project-owner acceptance before merge or any push decision.",
+  "integrity_sha256": "0185aa1300000000000000000000000000000000000000000000000000000185"
+}
