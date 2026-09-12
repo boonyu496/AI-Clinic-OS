@@ -11,7 +11,7 @@
     "clinic_id": "GLOBAL"
   },
   "owner_agent": "requirements-governance",
-  "objective": "在已同步的 3d9d96d 交付基线上启动 3.2 H，形成 D-01、D-02、D-04 的保守推荐方案并登记项目所有者补充的部分事实，同时保持所有生产与真实试点动作锁闭。",
+  "objective": "在已同步的 3d9d96d 交付基线上启动 3.2 H，形成 D-01、D-02、D-04 的保守推荐方案，登记项目所有者补充的事实及 D-02 设计批准，同时保持所有生产与真实试点动作锁闭。",
   "non_goals": [
     "不代填或发明真实诊所、人员资格、供应商、生产域名、数据区域、联系方式或设备事实",
     "不在本工单关闭 D-01、D-02 或 D-04",
@@ -55,7 +55,7 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0186.json",
-    "integrity_sha256": "5fc7b683fbe2640d4d68a1e6ddb41faa80c61343952dd21a31a6021e018b701a"
+    "integrity_sha256": "620808dc34f8639f033ece0fa313c6f2136ad2bf7731935f68d33615827e9525"
   },
   "integrity_sha256": "0186aa0100000000000000000000000000000000000000000000000000000186"
 }

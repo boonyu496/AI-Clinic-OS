@@ -1213,3 +1213,18 @@
 - 阻塞或剩余风险：独立复核未完成；D-01/D-02 缺真实责任主体与拓扑事实；D-04 缺专业会签；未授权验收、merge、push、deploy、DNS、真实数据或试点。
 - 下一步明确动作：由非 `codex@host` 主体独立复核 `3d9d96d..33a0e4c` 及证据提交；项目所有者随后填写决策包第 6 节最小确认块，D-04 另附专业会签。
 - 建议技能：`code-reviewer`、`handoff`。
+
+---
+
+## 2026-09-12 18:50:00 +08:00｜codex@host｜ACI-0186 D-02 设计批准已登记，证据仍开放
+
+- 执行 AI 身份：`codex@host`（实施者）；独立验证主体必须非 `codex@host`，工单指定 `antigravity@host`。
+- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE / OWNER_APPROVED_DESIGN`；隔离工作树 `C:/Temp/aci0186-human-decisions`；分支 `codex/aci-0186-human-decisions`；基线 `3d9d96d727e31f2cd93824c8f75a39c5a87a0808`；批准登记提交 `5378128a65e5b6d89f981e23a0636048c223f254`；事实校正提交 `1d8b3511c13117d05d273e3f7745fc49d1b9aba2`。未 merge/push/deploy。
+- 任务目标：按项目所有者本轮“同意该方案”的书面决定，登记 D-02 推荐设计方向的批准并保持部署与证据门禁锁闭。
+- 完成结果：成都 `ap-chengdu` 主区、上海 `ap-shanghai` 独立加密备份、`clinic.boonai.cn` 生产域名候选、OIDC+PKCE+TOTP 和 P0 告警 15 分钟内响应目标已标为 owner 批准的设计方向；中央事实记录与文档索引已同步。具体 IdP、合同责任、DNS/证书职责、替补权限和恢复演练仍未建立，D-02 保持 `EVIDENCE_OPEN / NOT_CLOSED`。
+- 变更文件：ACI-0186 approval/facts/AgentOutput/self-validation/WorkItem/handoff/index/queue；D-02 设计文档、人类决策包、进度/路线图、docs 索引和本交接。无业务代码、迁移或运行时配置变化。
+- 实际检查：治理三检 PASS（agents=13、schemas=5、tasks=59）；敏感日志自检与扫描 PASS；批准增量 Prettier PASS；`git diff --check` PASS。未跑全量业务测试、浏览器 E2E、真实平台集成或恢复演练，因为本增量只登记治理决定。
+- 数据归属/权限/审计/临床安全影响：运行时、Medplum/FHIR、ERPNext、权限、审计和 Safety Engine 均不变；未购买或修改云资源，未登录服务器，未改 DNS，未用真实数据，未启动试点。现有北京双主机继续仅限合成测试。
+- 阻塞或剩余风险：非实施者独立 ValidationReport 未完成；D-01 替补权限/资格、D-02 具体 IdP/合同/职责/恢复证据、D-04 候选资格与精确规则包专业会签仍缺；未授权最终验收、merge、push 或 deploy。
+- 下一步明确动作：由非 `codex@host` 主体复核精确范围 `3d9d96d..codex/aci-0186-human-decisions` 并签发独立 ValidationReport；通过后仍需所有者另行决定最终验收与本地合入。
+- 建议技能：`code-reviewer`、`handoff`。
