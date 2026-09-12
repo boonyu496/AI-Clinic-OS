@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0192-EXEC-20260912",
+  "work_item_id": "ACI-0192",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T22:16:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "你不能每个都单独写一个文件呀，后面多了堆积的文件也多了，还不好找，要统计到一起吧？是不是这样？",
+  "scope": "Consolidate D-01, D-02 and D-04 later-AI entry markdown into one human decision pack. Do not reopen the frozen decisions or edit the signed rule pack.",
+  "authorized_actions": [
+    "merge the three split freeze documents into docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+    "delete D01-P0-STAFFING-MODEL.md, D02-P0-OPS-MODEL.md and D04-P0-RULE-PACK-SIGNOFF.md",
+    "point navigation so later AIs follow the single pack",
+    "record that later H items must be appended to the same pack"
+  ],
+  "not_authorized": [
+    "changing D-01/D-02 frozen models or the signed clinic.p0.core v1 hash",
+    "editing clinic-p0-core-v1.json or Safety Engine rule bodies",
+    "closing D-03, D-07, pilot, DNS, deploy, merge or push",
+    "modifying business code, ACI-0187, or production infrastructure"
+  ],
+  "final_acceptance_gate": "A non-cursor@host reviewer must confirm the three split files are gone, the pack still contains the frozen decisions and signed hash, uncovered cases remain abstain, and the candidate does not claim go-live.",
+  "integrity_sha256": "0192aa1300000000000000000000000000000000000000000000000000000192"
+}

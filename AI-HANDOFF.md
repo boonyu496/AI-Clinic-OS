@@ -1320,3 +1320,18 @@
 - 下一步明确动作：由非 `cursor@host` 主体复核本隔离候选；通过后后续 AI 必须遵守冻结文件，禁止新开药事会工单，禁止改已签 v1。未经另行授权禁止 merge、push、deploy、改 DNS 或启动试点。
 - 建议技能：`code-reviewer`、`handoff`。
 
+---
+
+## 2026-09-12 22:25:00 +08:00｜cursor@host｜ACI-0192 人类决策包单一入口待独立复核
+
+- 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单提名 `antigravity@host`。
+- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；隔离工作树 `C:/Temp/aci0192-human-decision-pack-unify`；分支 `cursor/aci-0192-human-decision-pack-unify`；叠放 ACI-0191 `5699cf1b7d81b394a473197b9b7dcdb3e931257e`。未 merge/push/deploy。
+- 任务目标：按所有者要求把 D-01/D-02/D-04 三个分文件收束进同一份人类决策包，避免以后堆积难找。
+- 完成结果：唯一后续 AI 入口为 `docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md`。三个分文件已删除。人员/运维模型和已会签 hash 未改。后续 D-03 等也写进同一文件。不是上线。
+- 变更文件：ACI-0192 工单套件；决策包；删除三个分文件；进度、路线图、docs 索引、交接索引和队列。
+- 实际检查及结果：治理三检 PASS（agents=13、schemas=5、tasks=64）；敏感日志自检与扫描 PASS；Prettier PASS；`git diff --check` PASS；规则包文件无 diff；电话号码扫描 PASS。未跑业务测试。
+- 数据归属/权限/审计/临床安全影响：运行时、Medplum/FHIR、ERPNext、权限、审计和 Safety Engine 规则正文不变。未改 DNS、未用真实数据、未启动试点。
+- 阻塞或剩余风险：缺独立 ValidationReport、最终验收与合入授权。本收束不是生产就绪。
+- 下一步明确动作：由非 `cursor@host` 主体复核本隔离候选；通过后后续 AI 只读决策包，禁止再拆文件。未经另行授权禁止 merge、push、deploy、改 DNS 或启动试点。
+- 建议技能：`code-reviewer`、`handoff`。
+

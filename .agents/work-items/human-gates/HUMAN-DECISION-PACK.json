@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "HUMAN-DECISION-PACK",
+  "work_item_id": "ACI-0192",
+  "status": "SINGLE_ENTRY_DO_NOT_SPLIT",
+  "reopen_split_files": "FORBIDDEN",
+  "canonical_doc": "repo://docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+  "merged_and_deleted": [
+    "docs/governance/D01-P0-STAFFING-MODEL.md",
+    "docs/governance/D02-P0-OPS-MODEL.md",
+    "docs/governance/D04-P0-RULE-PACK-SIGNOFF.md"
+  ],
+  "historical_machine_records_kept": [
+    "repo://.agents/work-items/human-gates/D01-P0-STAFFING-MODEL.json",
+    "repo://.agents/work-items/human-gates/D02-P0-OPS-MODEL.json",
+    "repo://.agents/work-items/human-gates/D04-P0-RULE-PACK-SIGNOFF.json"
+  ],
+  "later_h_items": "Append D-03/D-05/D-06/D-07 to the same markdown pack. Do not create new D0x-P0-*.md entry files.",
+  "decisions": {
+    "D-01": "STAFFING_MODEL_FROZEN_DO_NOT_REOPEN",
+    "D-02": "OPS_MODEL_FROZEN_DO_NOT_REOPEN_NO_DEPLOYMENT_AUTHORIZATION",
+    "D-04": "CLINIC_DOCTOR_SIGNED_THIS_HASH_DO_NOT_REOPEN_NOT_GO_LIVE"
+  },
+  "follow_on_ai_rules": [
+    "Read docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md before any D-01, D-02, D-04, staffing, IdP, backup, DNS, pharmacopoeia or DDI task.",
+    "Do not recreate D01-P0-STAFFING-MODEL.md, D02-P0-OPS-MODEL.md or D04-P0-RULE-PACK-SIGNOFF.md.",
+    "Do not invent a new per-decision markdown file to close D-03 or later H items.",
+    "Do not treat this consolidation as go-live, deploy, DNS change or a change to the signed rule-pack hash."
+  ],
+  "approved_at": "2026-09-12T22:16:00+08:00",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "integrity_sha256": "0192aa0100000000000000000000000000000000000000000000000000000192"
+}

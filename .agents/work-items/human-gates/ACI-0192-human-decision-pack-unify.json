@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0192-HUMAN-DECISION-PACK-UNIFY",
+  "work_item_id": "ACI-0192",
+  "decision": "OWNER_REQUIRED_SINGLE_DECISION_PACK_DO_NOT_SPLIT",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T22:16:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "Owner: do not keep a separate file for each D-01/D-02/D-04 freeze; consolidate so later decisions do not pile up and become hard to find.",
+  "scope": "Merge D-01/D-02/D-04 split markdown entry files into HUMAN-DECISION-PACK-D01-D02-D04.md and delete the split files. Do not change frozen decisions or the signed rule-pack hash.",
+  "constraints": [
+    "later AIs must read only the consolidated pack",
+    "do not recreate the three split markdown files",
+    "later H items must be appended to the same pack",
+    "this is not go-live and does not edit clinic-p0-core-v1.json"
+  ],
+  "integrity_sha256": "0192aa1100000000000000000000000000000000000000000000000000000192"
+}

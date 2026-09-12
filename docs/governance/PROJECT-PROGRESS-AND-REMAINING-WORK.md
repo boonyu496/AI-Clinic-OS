@@ -118,7 +118,7 @@ AI 不得代填默认值。D-04 当前 hash 已由本诊所医生会签，不等
 
 每项必须另有受控工单，不得混入无关功能；高风险任务继续保持实施者、独立复核者、审批人三主体分离。
 
-- [ ] **T-01 生产身份与密钥链。** 在成都生产 VPC 落地 Dex（OIDC+PKCE+TOTP）、持久身份域仓储、tenant onboarding、会话撤销、最小权限凭据、密钥轮换、`verifyQualification` 与越权 E2E。人员模型以 `D01-P0-STAFFING-MODEL.md` 为准，运维模型以 `D02-P0-OPS-MODEL.md` 为准；不要重开 D-01/D-02。实验室 Dex 不得当生产。须另开受控工单，本冻结不是装配授权。
+- [ ] **T-01 生产身份与密钥链。** 在成都生产 VPC 落地 Dex（OIDC+PKCE+TOTP）、持久身份域仓储、tenant onboarding、会话撤销、最小权限凭据、密钥轮换、`verifyQualification` 与越权 E2E。人员与运维模型以 `HUMAN-DECISION-PACK-D01-D02-D04.md` 为准；不要重开 D-01/D-02。实验室 Dex 不得当生产。须另开受控工单，本冻结不是装配授权。
 - [ ] **T-02 录音/ASR 运行时。** 依 D-03 落地版本化同意、加密对象存储/KMS、保留删除、Provider adapter 或本地方案、低置信度/断网/撤回同意 E2E；未批准时保持 fail-closed 和手工病历。
 - [ ] **T-03 生产 Safety Engine 规则治理。** D-04 当前 `clinic.p0.core` v1 hash 已会签。后续改包须新 version/hash 并再请本诊所医生会签；儿科/妊娠/肝肾/目录外继续弃答。不要重开药学部。扩充规则须另开受控工单。
 - [ ] **T-04 监控、告警与审计运营。** 建立审计失败、CLINICAL_WRITE_OUTCOME_UNKNOWN、库存/收费同步 UNKNOWN、备份失败、磁盘/证书到期的最小告警、值守、升级、留存和演练。
@@ -163,9 +163,7 @@ AI 不得代填默认值。D-04 当前 hash 已由本诊所医生会签，不等
 - 库存效期提醒不返回数量、不进入 Safety Engine 是 ACI-0184 的有意边界。
 - AI/ASR/知识服务不可用时继续手工诊疗是正确降级。
 - AI 自动确认病历、自动签方、自动发药永久禁止。
-- D-01 P0 人员模型：每诊所 1 名有证医生、可选护士、其余职责可兼任。后续 AI 必须遵守 `docs/governance/D01-P0-STAFFING-MODEL.md`，禁止重开为医院编制。
-- D-02 P0 运维模型：同一人兼任、腾讯云标准条款、成都+上海加密备份、Dex。后续 AI 必须遵守 `docs/governance/D02-P0-OPS-MODEL.md`，禁止重开为医院运维编制。本冻结不是部署授权。
-- D-04 当前规则包：本诊所医生已会签 `clinic.p0.core` v1 hash `fe32095a…`。后续 AI 必须遵守 `docs/governance/D04-P0-RULE-PACK-SIGNOFF.md`。目录外弃答；改包须再签；禁止重开药事会。本会签不是上线。
+- D-01 / D-02 / D-04 已写入同一份 `docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md`。后续 AI 只读这一份，禁止再拆成三个入口文件。人员：1 医+可选护士、可兼任。运维：兼任、腾讯云标准条款、成都+上海加密备份、Dex，不是部署授权。规则包：`clinic.p0.core` v1 hash `fe32095a…` 已会签，目录外弃答，改包须再签。不是上线。
 
 ---
 

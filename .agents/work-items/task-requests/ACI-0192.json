@@ -1,0 +1,104 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0192a192-0192-4192-8192-0192a1920001",
+  "work_item_id": "ACI-0192",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "requirements-governance",
+  "correlation_id": "0192a192-0192-4192-9192-0192a1920002",
+  "causation_id": "0192a192-0192-4192-a192-0192a1920003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0192-human-decision-pack-unify.json",
+        "integrity_sha256": "3b30c1e3f7788f4c35b57e8184c5b28a1bd1aa0400dd94c654bd26748554408a",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner required one later-AI decision pack instead of one file per H item."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "3b30c1e3f7788f4c35b57e8184c5b28a1bd1aa0400dd94c654bd26748554408a"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0192-owner-execution-authorization.json",
+      "integrity_sha256": "cd5576b733ea848357085daba567deb6ca3a5559dbc06a02be7eb79312b52143",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "READ_ONLY",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0192-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "human_decision_boundary_check"
+        ]
+      }
+    ]
+  },
+  "objective": "Merge D-01, D-02 and D-04 later-AI markdown files into docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md and delete the split files so later H items do not create more entry files.",
+  "non_goals": [
+    "Do not change frozen D-01/D-02 models or the signed clinic.p0.core v1 hash",
+    "Do not edit clinic-p0-core-v1.json or Safety Engine rule bodies",
+    "Do not mark D-03, D-07, pilot or production closed",
+    "Do not change business code, migrations, runtime, DNS, production infrastructure, or the ACI-0187 tree",
+    "Do not merge, push, deploy, use real data or start a real pilot"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/**",
+    "docs/README.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Do not recreate the three deleted split markdown files",
+    "Do not treat this consolidation as reopening D-01/D-02/D-04 or as go-live",
+    "Do not perform final acceptance, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0192-owner-execution-authorization.json",
+      "integrity_sha256": "cd5576b733ea848357085daba567deb6ca3a5559dbc06a02be7eb79312b52143",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/HUMAN-DECISION-PACK.json",
+      "integrity_sha256": "dc2922ec6255aebefcf6fd24b821b8c8a2de0650d108b5d087258d2025e8245d",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Machine-readable single-entry freeze; split files FORBIDDEN."
+    }
+  ],
+  "expected_outputs": [
+    "one later-AI human decision pack containing D-01, D-02 and D-04",
+    "deleted split markdown entry files",
+    "updated navigation so later AIs follow the pack"
+  ],
+  "acceptance_criteria": [
+    "canonical later-AI file is docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+    "the three split markdown files are deleted",
+    "frozen decisions and signed hash remain in the pack",
+    "later H items are instructed to append to the same pack",
+    "the rule-pack JSON is not modified",
+    "Prettier, governance checks, sensitive-log scan and diff checks pass on the exact candidate"
+  ],
+  "fallback": "Discard the isolated governance candidate and retain the three split freeze files from ACI-0191.",
+  "integrity_sha256": "0192aa1200000000000000000000000000000000000000000000000000000192"
+}

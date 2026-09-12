@@ -1,0 +1,148 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0192a192-0192-4192-b192-0192a1920010",
+  "work_item_id": "ACI-0192",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "requirements-governance",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0192a192-0192-4192-9192-0192a1920002",
+  "causation_id": "0192a192-0192-4192-8192-0192a1920001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0192-human-decision-pack-unify.json",
+        "integrity_sha256": "3b30c1e3f7788f4c35b57e8184c5b28a1bd1aa0400dd94c654bd26748554408a",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner required a single later-AI pack instead of one file per decision."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "3b30c1e3f7788f4c35b57e8184c5b28a1bd1aa0400dd94c654bd26748554408a"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0192-self-validation.md",
+      "integrity_sha256": "0c209662849a5055e220e534b0741477243bfd604a74daaac482907e1c0b318b",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer governance self-validation for pack unification."
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+      "integrity_sha256": "083de2fb49ca2a7698fcd7189ad5bb7b54854dd535c5b6da4bea0d14602051a3",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Canonical later-AI entry for D-01, D-02 and D-04."
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/HUMAN-DECISION-PACK.json",
+      "integrity_sha256": "dc2922ec6255aebefcf6fd24b821b8c8a2de0650d108b5d087258d2025e8245d",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Machine-readable single-entry freeze."
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://services/integration/resources/safety/clinic-p0-core-v1.json",
+      "integrity_sha256": "1137fa764e3fd5c06331739ffe9417fb0ff5b6809f65f1778a1b597f47d92e59",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Unmodified signed snapshot."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0192-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "human_decision_boundary_check"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0192 merges D-01, D-02 and D-04 later-AI markdown into docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md and deletes the three split files. Frozen staffing/ops models and the signed clinic.p0.core v1 hash are unchanged. Later H items must append to the same pack. This is not go-live.",
+  "artifacts": [
+    {
+      "kind": "decision",
+      "uri": "repo://docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+      "integrity_sha256": "083de2fb49ca2a7698fcd7189ad5bb7b54854dd535c5b6da4bea0d14602051a3",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/HUMAN-DECISION-PACK.json",
+      "integrity_sha256": "dc2922ec6255aebefcf6fd24b821b8c8a2de0650d108b5d087258d2025e8245d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0192-self-validation.md",
+      "integrity_sha256": "0c209662849a5055e220e534b0741477243bfd604a74daaac482907e1c0b318b",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": ["HumanDecisionPackSingleEntry@ACI-0192"],
+  "risk_and_fallback": "The principal risks are later AIs recreating split freeze files, or treating this file move as a change to the signed hash or as go-live. Reviewers must reject any such promotion. The fallback is keeping the three split files from ACI-0191.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-cursor@host reviewer confirms the three split markdown files are deleted and the pack retains frozen decisions plus the signed hash",
+      "reviewer confirms later H items must append to the same pack",
+      "reviewer confirms this is not go-live and the rule-pack JSON was not modified"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not yet issued",
+      "merge, push, deploy and production actions are not authorized"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0192-owner-execution-authorization.json",
+        "integrity_sha256": "cd5576b733ea848357085daba567deb6ca3a5559dbc06a02be7eb79312b52143",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Consolidation and self-validation only; not go-live, merge, push or production authorization."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "9de3d5f4038314341b5d082ebdacb3a5a2a0821c2f4c0b3c9809b50edc61c319",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "693b9c8f0fe6389dc251fdd04d421b3e69d4fb3f3aa1fe550d3106a01b4801f9",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "f15585ad5c758ecff78e8538b2dd99c1bd4a9d4b4045ce5da1f602b26a79570e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0192ae0100000000000000000000000000000000000000000000000000000192"
+}

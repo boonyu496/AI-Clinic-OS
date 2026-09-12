@@ -6,7 +6,7 @@
 
 受控工单：ACI-0186（设计方向）；**ACI-0190（运维模型冻结）**
 
-后续 AI 必读：[D02-P0-OPS-MODEL.md](./D02-P0-OPS-MODEL.md)
+后续 AI 必读：[HUMAN-DECISION-PACK-D01-D02-D04.md](./HUMAN-DECISION-PACK-D01-D02-D04.md) 第 4 节。本草案只补充拓扑细节，不是第二入口。
 
 适用诊所：`YILIN-HEJI-SUINING-01`（四川遂宁）
 

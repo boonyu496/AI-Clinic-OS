@@ -3,7 +3,7 @@
 状态：BASELINE / CURRENT GOVERNANCE CANDIDATE
 核对时间：2026-09-12
 权威交付基线：delivery/dlv00-clean-baseline@93f1db322a44efe14718eaccccf3266430e91ddb
-当前治理候选：ACI-0191 D-04 规则包会签 AWAITING_VALIDATION
+当前治理候选：ACI-0192 人类决策包单一入口 AWAITING_VALIDATION
 远程核对：origin 仍为 3d9d96d；ACI-0186 本地合入未授权 push。ACI-0187 T-09 在独立隔离树，不在本候选。
 
 本路线图只给出推荐顺序。执行者仍须按 AI-ONDUTY.md → 受控工单与 Task Handoff → 本文件 → 交付计划的真相链重新核对。
@@ -16,8 +16,9 @@
 4. 暂停新增产品功能和生产动作。禁止重做 ACI-0108、旧 ACI-0104、患者确认 salvage 或发明第二套患者/库存事实。
 5. ACI-0185 已独立复核、所有者验收、本地合入并由后续授权普通非强制同步到 origin@3d9d96d；force push 永久禁止。
 6. ACI-0186 已独立复核（VR-018601 PASS）并经所有者最终验收、授权本地合入；D-01/D-02 模型与 D-04 当前 hash 会签随后冻结，现有腾讯云双主机只具合成测试证据。
-7. ACI-0191 按本诊所医生会签冻结 D-04 当前规则包：`clinic.p0.core` v1 hash `fe32095a…`，26 种成人口服药，目录外弃答。**禁止后续 AI 重开药事会。本会签不是上线。**
-8. D-03、D-05～D-07 和第 13.1/13.2 节仍按原门禁。真实诊疗、真实数据、真实试点、生产 DNS 和生产部署保持 FORBIDDEN / WITHHELD。
+7. ACI-0191 按本诊所医生会签冻结 D-04 当前规则包：`clinic.p0.core` v1 hash `fe32095a…`，26 种成人口服药，目录外弃答。本会签不是上线。
+8. ACI-0192 按所有者要求把 D-01/D-02/D-04 收束进 `HUMAN-DECISION-PACK-D01-D02-D04.md` 这一份文件。**禁止再拆入口。** 决策内容不变。
+9. D-03、D-05～D-07 和第 13.1/13.2 节仍按原门禁。真实诊疗、真实数据、真实试点、生产 DNS 和生产部署保持 FORBIDDEN / WITHHELD。
 
 ## 推荐顺序
 
@@ -33,15 +34,23 @@
 |    8 | ACI-0189 D-01 人员模型冻结       | AWAITING_VALIDATION        | 非 cursor@host 独立复核；通过后后续 AI 必须遵守，禁止重开医院编制                |
 |    9 | ACI-0190 D-02 运维模型冻结       | AWAITING_VALIDATION        | 非 cursor@host 独立复核；通过后后续 AI 必须遵守，禁止重开医院运维；不是部署授权  |
 |   10 | ACI-0191 D-04 规则包会签         | AWAITING_VALIDATION        | 非 cursor@host 独立复核；确认 hash 匹配且未改规则正文；不是上线                  |
-|   11 | 生产前可靠性（含 ACI-0187 T-09） | PARALLEL_ISOLATED          | T-09 在独立隔离树待复核；本候选不修改、不合入该树                                |
-|   12 | D-06A/D-06B/D-07 与第 13.1 节    | DEFERRED_UNTIL_REAL_CLINIC | 有获批真实数据、设备、人员和停止/回退方案                                        |
-|   13 | 受控真实试点                     | FORBIDDEN                  | 第 13.1 节全部签字                                                               |
-|   14 | 第 13.2 节正式上线签字           | GO_LIVE_WITHHELD           | 至少 5 个连续工作日且覆盖门诊高峰，P0 事件关闭并重新计时                         |
+|   11 | ACI-0192 决策包单一入口          | AWAITING_VALIDATION        | 非 cursor@host 独立复核；确认三份分文件已并入总包且决策未改                      |
+|   12 | 生产前可靠性（含 ACI-0187 T-09） | PARALLEL_ISOLATED          | T-09 在独立隔离树待复核；本候选不修改、不合入该树                                |
+|   13 | D-06A/D-06B/D-07 与第 13.1 节    | DEFERRED_UNTIL_REAL_CLINIC | 有获批真实数据、设备、人员和停止/回退方案                                        |
+|   14 | 受控真实试点                     | FORBIDDEN                  | 第 13.1 节全部签字                                                               |
+|   15 | 第 13.2 节正式上线签字           | GO_LIVE_WITHHELD           | 至少 5 个连续工作日且覆盖门诊高峰，P0 事件关闭并重新计时                         |
+
+## ACI-0192 执行边界
+
+- 把 D-01/D-02/D-04 三个分文件并入 `docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md`。
+- 后续 AI 只读这一份。禁止再创建 D01/D02/D04 分文件。后续 H 项也写进同一文件。
+- 不改已冻结的人员/运维模型和已会签 hash。不改规则包正文。不是上线。
+- 实施者 cursor@host 不得自我独立复核或最终验收。
 
 ## ACI-0191 执行边界
 
 - 冻结 D-04 当前规则包会签：`clinic.p0.core` v1 精确 hash，26 种成人口服药。
-- 后续 AI 必须阅读 `docs/governance/D04-P0-RULE-PACK-SIGNOFF.md`，禁止重开医院药事会。
+- 后续 AI 必须阅读 `docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md` 第 5 节，禁止重开医院药事会。
 - 不得修改规则包正文。目录外继续弃答。按药典/公开信息完善必须出新 hash 再签。
 - 本会签不是上线、不是自动开方。不修改业务代码或 ACI-0187。
 - 实施者 cursor@host 不得自我独立复核或最终验收。
@@ -49,7 +58,7 @@
 ## ACI-0190 执行边界
 
 - 冻结 D-02 P0 运维模型：同一人兼任、腾讯云标准条款、成都+上海加密备份、Dex。
-- 后续 AI 必须阅读 `docs/governance/D02-P0-OPS-MODEL.md`，禁止重开医院运维编制。
+- 后续 AI 必须阅读 `docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md` 第 4 节，禁止重开医院运维编制。
 - 不得把实验室 Dex 写成生产 Dex，不得改 DNS，不得跳过 TOTP。
 - 恢复演练属于 T-05，不是重开 D-02 的理由。本工单不关闭 D-04，不授权部署。
 - 不修改业务代码或 ACI-0187。实施者 cursor@host 不得自我独立复核或最终验收。
@@ -57,7 +66,7 @@
 ## ACI-0189 执行边界
 
 - 冻结 D-01 P0 人员模型：每诊所 1 名有证医生、可选护士、其余职责可兼任。
-- 后续 AI 必须阅读 `docs/governance/D01-P0-STAFFING-MODEL.md`，禁止重开医院编制。
+- 后续 AI 必须阅读 `docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md` 第 3 节，禁止重开医院编制。
 - 不得把运行时资格校验或第 13.2 节上线签字写成 D-01 未完成。
 - D-04 P0 维护人可以是本诊所医生；本工单不关闭 D-04。
 - 不修改业务代码或 ACI-0187。实施者 cursor@host 不得自我独立复核或最终验收。

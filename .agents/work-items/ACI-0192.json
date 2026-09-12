@@ -1,0 +1,59 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0192",
+  "title": "把 D-01/D-02/D-04 收束进同一份人类决策包，禁止再拆入口",
+  "construction_phase": "GOVERNANCE",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "按项目所有者要求把 D-01、D-02、D-04 三个后续 AI 入口文件并入 docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md，删除分文件，避免以后每关一项就多一个文件。冻结内容和已会签 hash 不变。",
+  "non_goals": [
+    "不改 D-01/D-02 冻结模型，不改已会签 clinic.p0.core v1 hash",
+    "不修改 clinic-p0-core-v1.json 或 Safety Engine 规则正文",
+    "不在本工单关闭 D-03、D-07、试点或生产",
+    "不修改业务代码、临床政策、迁移、运行时、ACI-0187 隔离树或生产基础设施",
+    "不 merge、push、deploy、改 DNS、使用真实数据或启动真实试点"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/**",
+    "docs/README.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止重建三个已删除的分文件",
+    "禁止把收束写成重开 D-01/D-02/D-04 或上线",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md 是唯一后续 AI 入口",
+    "D01-P0-STAFFING-MODEL.md、D02-P0-OPS-MODEL.md、D04-P0-RULE-PACK-SIGNOFF.md 已删除",
+    "包内仍有 D-01 1医+可选护士、D-02 Dex/成都上海、D-04 已会签 hash 与弃答",
+    "后续 H 项被要求写进同一文件",
+    "规则包 JSON 未被修改",
+    "候选通过 Prettier、治理三检、敏感日志和 diff/scope 检查"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0192-human-decision-pack-unify.json",
+    "integrity_sha256": "3b30c1e3f7788f4c35b57e8184c5b28a1bd1aa0400dd94c654bd26748554408a"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0192.json",
+    "integrity_sha256": "45901234710743d6985a2ae097c54484e8aea112bc1bbe3fe80ee4535fb432aa"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0192.json",
+    "integrity_sha256": "f330df487ddb2c4bc9f714891455e00c28bf6196df3a9fa68e5d3852c424b124"
+  },
+  "notes": "Single later-AI entry is HUMAN-DECISION-PACK-D01-D02-D04.md. Split freeze markdown files are deleted. Decisions unchanged. Not go-live. Independent review must be a non-cursor@host principal.",
+  "integrity_sha256": "0192aa0100000000000000000000000000000000000000000000000000000192"
+}
