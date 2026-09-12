@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0182-STAFF-FOLLOW-UP",
+  "work_item_id": "ACI-0182",
+  "decision": "APPROVED_FOR_IMPLEMENTATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T10:28:00+08:00",
+  "authorization_source": "direct owner instruction in the current Codex conversation",
+  "owner_instruction_summary": "请你继续接着ACI-0181开发下一个大阶段",
+  "scope": "Continue one governed staff-side stage after ACI-0181; the implementer selected the outstanding OPS-01 follow-up vertical slice and preserved unified independent review.",
+  "constraints": [
+    "FHIR Task remains the sole follow-up system of record",
+    "staff-side only; no patient messaging or public surface",
+    "synthetic/local development only; no real pilot",
+    "independent review, acceptance, merge, push and deploy remain deferred"
+  ],
+  "integrity_sha256": "0182aa1100000000000000000000000000000000000000000000000000000182"
+}

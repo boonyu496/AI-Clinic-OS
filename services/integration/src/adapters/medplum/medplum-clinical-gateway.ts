@@ -15,6 +15,7 @@ import type {
   Observation,
   OperationOutcome,
   Patient,
+  Task,
 } from "@medplum/fhirtypes";
 import {
   appointmentCancellationCodes,
@@ -25,6 +26,14 @@ import {
   type AppointmentSummary,
   type AppointmentTransitionCommand,
 } from "../../domain/appointment.js";
+import {
+  followUpCancellationCodes,
+  followUpReasonCodes,
+  type FollowUpCreateCommand,
+  type FollowUpListQuery,
+  type FollowUpSummary,
+  type FollowUpTransitionCommand,
+} from "../../domain/follow-up.js";
 import type {
   ConditionDto,
   ConditionRecordInput,
@@ -92,6 +101,10 @@ const APPOINTMENT_REASON_SYSTEM =
   "https://ai-clinic.local/fhir/CodeSystem/appointment-reason";
 const APPOINTMENT_CANCELLATION_SYSTEM =
   "https://ai-clinic.local/fhir/CodeSystem/appointment-cancellation";
+const FOLLOW_UP_REASON_SYSTEM =
+  "https://ai-clinic.local/fhir/CodeSystem/follow-up-reason";
+const FOLLOW_UP_CANCELLATION_SYSTEM =
+  "https://ai-clinic.local/fhir/CodeSystem/follow-up-cancellation";
 
 type IdentifiedPatient = Patient & { id: string };
 type IdentifiedEncounter = Encounter & { id: string };
@@ -102,6 +115,7 @@ type IdentifiedDocumentReference = DocumentReference & { id: string };
 type IdentifiedMedicationRequest = MedicationRequest & { id: string };
 type IdentifiedMedicationDispense = MedicationDispense & { id: string };
 type IdentifiedAppointment = Appointment & { id: string };
+type IdentifiedTask = Task & { id: string };
 
 export interface MedplumTransport {
   checkReady(): Promise<void>;
@@ -187,6 +201,10 @@ export interface MedplumTransport {
     appointment: IdentifiedAppointment,
     version: string,
   ): Promise<IdentifiedAppointment>;
+  searchTasks(query: URLSearchParams): Promise<IdentifiedTask[]>;
+  readTask(id: string): Promise<IdentifiedTask>;
+  conditionalCreateTask(task: Task, query: string): Promise<IdentifiedTask>;
+  updateTask(task: IdentifiedTask, version: string): Promise<IdentifiedTask>;
 }
 
 export interface MedplumGatewayConfig {
@@ -452,6 +470,36 @@ class AuthenticatedMedplumTransport implements MedplumTransport {
       headers: { "If-Match": `W/\"${version}\"` },
     });
   }
+
+  async searchTasks(query: URLSearchParams): Promise<IdentifiedTask[]> {
+    await this.authenticate();
+    return [
+      ...(await this.client.searchResources("Task", query)),
+    ] as IdentifiedTask[];
+  }
+
+  async readTask(id: string): Promise<IdentifiedTask> {
+    await this.authenticate();
+    return this.client.readResource("Task", id);
+  }
+
+  async conditionalCreateTask(
+    task: Task,
+    query: string,
+  ): Promise<IdentifiedTask> {
+    await this.authenticate();
+    return this.client.createResourceIfNoneExist(task, query);
+  }
+
+  async updateTask(
+    task: IdentifiedTask,
+    version: string,
+  ): Promise<IdentifiedTask> {
+    await this.authenticate();
+    return this.client.updateResource(task, {
+      headers: { "If-Match": `W/\"${version}\"` },
+    });
+  }
 }
 
 function scopeCode(context: RequestContext): string {
@@ -464,7 +512,10 @@ function requestCode(
     | "encounter-start"
     | "appointment-create"
     | "appointment-arrive"
-    | "appointment-cancel",
+    | "appointment-cancel"
+    | "follow-up-create"
+    | "follow-up-complete"
+    | "follow-up-cancel",
   context: RequestContext,
   idempotencyKey: string,
 ): string {
@@ -969,6 +1020,13 @@ function appointmentConceptCode(
   return codings?.coding?.find((coding) => coding.system === system)?.code;
 }
 
+function taskConceptCode(
+  concept: Task["code"] | Task["statusReason"],
+  system: string,
+): string | undefined {
+  return concept?.coding?.find((coding) => coding.system === system)?.code;
+}
+
 export class MedplumClinicalGateway
   implements ClinicalGateway, ClinicalRecordGateway
 {
@@ -1288,6 +1346,14 @@ export class MedplumClinicalGateway
       );
     }
     const patient = await this.readPatientWithScope(context, patientId);
+    if (patient.id !== patientId) {
+      throw new AppError(
+        502,
+        "CLINICAL_PLATFORM_RESPONSE_INVALID",
+        "临床数据平台返回了与预约患者引用不一致的记录。",
+        false,
+      );
+    }
     return {
       id: appointment.id,
       patient: this.toCandidate(patient, []),
@@ -1518,6 +1584,367 @@ export class MedplumClinicalGateway
         502,
         "CLINICAL_PLATFORM_RESPONSE_INVALID",
         "临床数据平台未返回与状态更新一致的预约记录。",
+        false,
+      );
+    }
+    return summary;
+  }
+
+  private async readTaskWithScope(
+    context: RequestContext,
+    followUpId: string,
+  ): Promise<IdentifiedTask> {
+    let task: IdentifiedTask;
+    try {
+      task = await this.fromMedplum(() => this.transport.readTask(followUpId));
+    } catch (error) {
+      if (
+        isMedplumNotFound(error) ||
+        (error instanceof AppError && isMedplumNotFound(error.cause))
+      ) {
+        throw new AppError(
+          404,
+          "FOLLOW_UP_NOT_FOUND",
+          "未找到当前诊所范围内的随访。",
+          false,
+        );
+      }
+      throw error;
+    }
+    if (task.id !== followUpId) {
+      throw new AppError(
+        502,
+        "CLINICAL_PLATFORM_RESPONSE_INVALID",
+        "临床数据平台返回了与请求不一致的随访记录。",
+        false,
+      );
+    }
+    if (
+      !hasScope(task, context) ||
+      !referenceId(task.for?.reference, "Patient") ||
+      !referenceId(task.encounter?.reference, "Encounter")
+    ) {
+      throw new AppError(
+        404,
+        "FOLLOW_UP_NOT_FOUND",
+        "未找到当前诊所范围内的随访。",
+        false,
+      );
+    }
+    return task;
+  }
+
+  private async toFollowUpSummary(
+    context: RequestContext,
+    task: IdentifiedTask,
+  ): Promise<FollowUpSummary> {
+    const patientId = referenceId(task.for?.reference, "Patient");
+    const encounterId = referenceId(task.encounter?.reference, "Encounter");
+    const reasonCode = taskConceptCode(task.code, FOLLOW_UP_REASON_SYSTEM);
+    const cancellationCode = taskConceptCode(
+      task.statusReason,
+      FOLLOW_UP_CANCELLATION_SYSTEM,
+    );
+    const dueAt = task.restriction?.period?.end;
+    const version = task.meta?.versionId;
+    if (
+      !hasScope(task, context) ||
+      !patientId ||
+      !encounterId ||
+      task.intent !== "plan" ||
+      !["requested", "completed", "cancelled"].includes(task.status) ||
+      !dueAt ||
+      !version ||
+      !reasonCode ||
+      (task.status === "cancelled") !== Boolean(cancellationCode) ||
+      !followUpReasonCodes.includes(
+        reasonCode as (typeof followUpReasonCodes)[number],
+      )
+    ) {
+      throw new AppError(
+        502,
+        "CLINICAL_PLATFORM_RESPONSE_INVALID",
+        "临床数据平台返回了不完整或越界的随访记录。",
+        false,
+      );
+    }
+    if (
+      cancellationCode &&
+      !followUpCancellationCodes.includes(
+        cancellationCode as (typeof followUpCancellationCodes)[number],
+      )
+    ) {
+      throw new AppError(
+        502,
+        "CLINICAL_PLATFORM_RESPONSE_INVALID",
+        "临床数据平台返回了未知的随访取消原因。",
+        false,
+      );
+    }
+    const patient = await this.readPatientWithScope(context, patientId);
+    if (patient.id !== patientId) {
+      throw new AppError(
+        502,
+        "CLINICAL_PLATFORM_RESPONSE_INVALID",
+        "临床数据平台返回了与随访患者引用不一致的记录。",
+        false,
+      );
+    }
+    return {
+      id: task.id,
+      patient: this.toCandidate(patient, []),
+      encounterId,
+      status: task.status as FollowUpSummary["status"],
+      dueAt,
+      reasonCode: reasonCode as FollowUpSummary["reasonCode"],
+      ...(cancellationCode
+        ? {
+            cancellationCode:
+              cancellationCode as (typeof followUpCancellationCodes)[number],
+          }
+        : {}),
+      version,
+    };
+  }
+
+  async listFollowUps(
+    context: RequestContext,
+    query: FollowUpListQuery,
+  ): Promise<FollowUpSummary[]> {
+    const search = new URLSearchParams({
+      _count: "100",
+      _sort: "authored-on",
+      _tag: `${SCOPE_TAG_SYSTEM}|${scopeCode(context)}`,
+      code: `${FOLLOW_UP_REASON_SYSTEM}|`,
+    });
+    if (query.status) search.set("status", query.status);
+    const tasks = await this.fromMedplum(() =>
+      this.transport.searchTasks(search),
+    );
+    const range = clinicDateRange(query.date);
+    const tasksInRange = tasks.filter((task) => {
+      const dueAt = task.restriction?.period?.end;
+      return (
+        dueAt !== undefined &&
+        Date.parse(dueAt) >= Date.parse(range.start) &&
+        Date.parse(dueAt) < Date.parse(range.end)
+      );
+    });
+    const summaries = await Promise.all(
+      tasksInRange.map((task) => this.toFollowUpSummary(context, task)),
+    );
+    return summaries.sort((left, right) =>
+      left.dueAt.localeCompare(right.dueAt),
+    );
+  }
+
+  async createFollowUp(input: FollowUpCreateCommand): Promise<FollowUpSummary> {
+    const encounter = await this.readEncounterWithScope(
+      input.context,
+      input.encounterId,
+    );
+    if (
+      encounter.id !== input.encounterId ||
+      encounterPatientId(encounter) !== input.patientId
+    ) {
+      throw new AppError(
+        409,
+        "FOLLOW_UP_PATIENT_MISMATCH",
+        "随访患者与当前接诊不一致。",
+        false,
+      );
+    }
+    await this.readPatientWithScope(input.context, input.patientId);
+    const idempotencyCode = requestCode(
+      "follow-up-create",
+      input.context,
+      input.idempotencyKey,
+    );
+    const task: Task = {
+      resourceType: "Task",
+      status: "requested",
+      intent: "plan",
+      code: {
+        coding: [{ system: FOLLOW_UP_REASON_SYSTEM, code: input.reasonCode }],
+      },
+      for: { reference: `Patient/${input.patientId}` },
+      encounter: { reference: `Encounter/${input.encounterId}` },
+      authoredOn: input.authoredAt,
+      restriction: { period: { end: input.dueAt } },
+      meta: {
+        tag: [
+          { system: SCOPE_TAG_SYSTEM, code: scopeCode(input.context) },
+          { system: REQUEST_TAG_SYSTEM, code: idempotencyCode },
+        ],
+      },
+    };
+    const created = await this.fromMedplum(() =>
+      this.transport.conditionalCreateTask(
+        task,
+        conditionalTagQuery(REQUEST_TAG_SYSTEM, idempotencyCode),
+      ),
+    );
+    const summary = await this.toFollowUpSummary(input.context, created);
+    if (
+      summary.patient.id !== input.patientId ||
+      summary.encounterId !== input.encounterId ||
+      summary.status !== "requested" ||
+      Date.parse(summary.dueAt) !== Date.parse(input.dueAt) ||
+      summary.reasonCode !== input.reasonCode ||
+      !created.meta?.tag?.some(
+        (tag) =>
+          tag.system === REQUEST_TAG_SYSTEM && tag.code === idempotencyCode,
+      )
+    ) {
+      throw new AppError(
+        502,
+        "CLINICAL_PLATFORM_RESPONSE_INVALID",
+        "临床数据平台未返回与随访请求一致的记录。",
+        false,
+      );
+    }
+    return summary;
+  }
+
+  async getFollowUp(
+    context: RequestContext,
+    followUpId: string,
+  ): Promise<FollowUpSummary> {
+    return this.toFollowUpSummary(
+      context,
+      await this.readTaskWithScope(context, followUpId),
+    );
+  }
+
+  async transitionFollowUp(
+    input: FollowUpTransitionCommand,
+  ): Promise<FollowUpSummary> {
+    const current = await this.readTaskWithScope(
+      input.context,
+      input.followUpId,
+    );
+    const currentPatientId = referenceId(current.for?.reference, "Patient");
+    const currentEncounterId = referenceId(
+      current.encounter?.reference,
+      "Encounter",
+    );
+    const idempotencyCode = requestCode(
+      input.targetStatus === "completed"
+        ? "follow-up-complete"
+        : "follow-up-cancel",
+      input.context,
+      [
+        input.idempotencyKey,
+        input.followUpId,
+        input.targetStatus,
+        input.cancellationCode ?? "",
+      ].join(":"),
+    );
+    const isExactReplay =
+      current.status === input.targetStatus &&
+      current.meta?.tag?.some(
+        (tag) =>
+          tag.system === REQUEST_TAG_SYSTEM && tag.code === idempotencyCode,
+      );
+    if (isExactReplay) return this.toFollowUpSummary(input.context, current);
+    if (current.status === input.targetStatus) {
+      throw new AppError(
+        409,
+        "FOLLOW_UP_IDEMPOTENCY_CONFLICT",
+        "该随访已由另一项请求完成相同状态转换。",
+        false,
+      );
+    }
+    if (
+      !currentPatientId ||
+      !currentEncounterId ||
+      current.meta?.versionId !== input.expectedVersion
+    ) {
+      throw new AppError(
+        409,
+        "FOLLOW_UP_VERSION_CONFLICT",
+        "随访已被其他用户更新，请刷新后重试。",
+        false,
+      );
+    }
+    let updated: IdentifiedTask = {
+      ...current,
+      status: input.targetStatus,
+      lastModified: input.occurredAt,
+      meta: {
+        ...current.meta,
+        tag: [
+          ...(current.meta?.tag ?? []),
+          { system: REQUEST_TAG_SYSTEM, code: idempotencyCode },
+        ],
+      },
+    };
+    if (input.targetStatus === "completed") {
+      updated = {
+        ...updated,
+        executionPeriod: {
+          ...(current.executionPeriod ?? {}),
+          end: input.occurredAt,
+        },
+      };
+    } else {
+      if (!input.cancellationCode) {
+        throw new AppError(
+          400,
+          "FOLLOW_UP_CANCELLATION_REASON_REQUIRED",
+          "取消随访必须提供原因代码。",
+          false,
+        );
+      }
+      updated = {
+        ...updated,
+        statusReason: {
+          coding: [
+            {
+              system: FOLLOW_UP_CANCELLATION_SYSTEM,
+              code: input.cancellationCode,
+            },
+          ],
+        },
+      };
+    }
+    let result: IdentifiedTask;
+    try {
+      result = await this.fromMedplum(() =>
+        this.transport.updateTask(updated, input.expectedVersion),
+      );
+    } catch (error) {
+      const cause = error instanceof AppError ? error.cause : error;
+      const status =
+        typeof cause === "object" && cause !== null && "status" in cause
+          ? Number((cause as { status?: unknown }).status)
+          : undefined;
+      if (status === 409 || status === 412) {
+        throw new AppError(
+          409,
+          "FOLLOW_UP_VERSION_CONFLICT",
+          "随访已被其他用户更新，请刷新后重试。",
+          false,
+        );
+      }
+      throw error;
+    }
+    const summary = await this.toFollowUpSummary(input.context, result);
+    if (
+      summary.patient.id !== currentPatientId ||
+      summary.encounterId !== currentEncounterId ||
+      summary.status !== input.targetStatus ||
+      !result.meta?.tag?.some(
+        (tag) =>
+          tag.system === REQUEST_TAG_SYSTEM && tag.code === idempotencyCode,
+      ) ||
+      (input.targetStatus === "cancelled" &&
+        summary.cancellationCode !== input.cancellationCode)
+    ) {
+      throw new AppError(
+        502,
+        "CLINICAL_PLATFORM_RESPONSE_INVALID",
+        "临床数据平台未返回与状态更新一致的随访记录。",
         false,
       );
     }

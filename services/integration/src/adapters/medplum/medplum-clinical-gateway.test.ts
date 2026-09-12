@@ -1,4 +1,5 @@
 import { OperationOutcomeError, notFound } from "@medplum/core";
+import { createHash } from "node:crypto";
 import type {
   AllergyIntolerance,
   Appointment,
@@ -9,6 +10,7 @@ import type {
   MedicationRequest,
   Observation,
   Patient,
+  Task,
 } from "@medplum/fhirtypes";
 import { describe, expect, it } from "vitest";
 import type { AppError } from "../../errors.js";
@@ -27,6 +29,7 @@ type IdentifiedDocumentReference = DocumentReference & { id: string };
 type IdentifiedMedicationRequest = MedicationRequest & { id: string };
 type IdentifiedMedicationDispense = MedicationDispense & { id: string };
 type IdentifiedAppointment = Appointment & { id: string };
+type IdentifiedTask = Task & { id: string };
 
 class FakeTransport implements MedplumTransport {
   patients: IdentifiedPatient[] = [];
@@ -37,6 +40,22 @@ class FakeTransport implements MedplumTransport {
   lastAppointmentSearch: URLSearchParams | undefined;
   createdAppointment: Appointment | undefined;
   appointmentCreateQuery: string | undefined;
+  tasks: IdentifiedTask[] = [];
+  lastTaskSearch: URLSearchParams | undefined;
+  createdTask: Task | undefined;
+  taskCreateQuery: string | undefined;
+  updateTaskVersion: string | undefined;
+  updateTaskError: unknown = undefined;
+  taskToRead: IdentifiedTask = {
+    resourceType: "Task",
+    id: "follow-up-1",
+    status: "requested",
+    intent: "plan",
+    for: { reference: "Patient/patient-1" },
+    encounter: { reference: "Encounter/encounter-1" },
+    restriction: { period: { end: "2026-09-13T01:00:00.000Z" } },
+    meta: { versionId: "1" },
+  };
   appointmentToRead: IdentifiedAppointment = {
     resourceType: "Appointment",
     id: "appointment-1",
@@ -60,6 +79,7 @@ class FakeTransport implements MedplumTransport {
   updateEncounterVersion: string | undefined;
   updateEncounterError: unknown = undefined;
   readPatientError: unknown = undefined;
+  readPatientIds: string[] = [];
   readEncounterError: unknown = undefined;
   patientToRead: IdentifiedPatient = {
     resourceType: "Patient",
@@ -110,7 +130,8 @@ class FakeTransport implements MedplumTransport {
     return this.encounters;
   }
 
-  async readPatient(): Promise<IdentifiedPatient> {
+  async readPatient(patientId: string): Promise<IdentifiedPatient> {
+    this.readPatientIds.push(patientId);
     if (this.readPatientError) {
       throw this.readPatientError;
     }
@@ -337,6 +358,42 @@ class FakeTransport implements MedplumTransport {
     this.appointmentToRead = result;
     return result;
   }
+
+  async searchTasks(query: URLSearchParams): Promise<IdentifiedTask[]> {
+    this.lastTaskSearch = query;
+    return this.tasks;
+  }
+
+  async readTask(): Promise<IdentifiedTask> {
+    return this.taskToRead;
+  }
+
+  async conditionalCreateTask(
+    task: Task,
+    query: string,
+  ): Promise<IdentifiedTask> {
+    this.createdTask = task;
+    this.taskCreateQuery = query;
+    return {
+      ...task,
+      id: "follow-up-created",
+      meta: { ...task.meta, versionId: "1" },
+    };
+  }
+
+  async updateTask(
+    task: IdentifiedTask,
+    version: string,
+  ): Promise<IdentifiedTask> {
+    if (this.updateTaskError) throw this.updateTaskError;
+    this.updateTaskVersion = version;
+    const result = {
+      ...task,
+      meta: { ...task.meta, versionId: String(Number(version) + 1) },
+    };
+    this.taskToRead = result;
+    return result;
+  }
 }
 
 const context = { tenantId: "tenant-a", clinicId: "clinic-a" };
@@ -344,6 +401,306 @@ const patientNumberSystem =
   "https://ai-clinic.local/fhir/identifier/patient-number";
 
 describe("Medplum clinical gateway", () => {
+  it("creates a scoped idempotent follow-up Task bound to Encounter and Patient", async () => {
+    const transport = new FakeTransport();
+    transport.patientToRead = {
+      resourceType: "Patient",
+      id: "patient-1",
+      name: [{ text: "合成患者一" }],
+      meta: {
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+    };
+    transport.encounterToRead = {
+      resourceType: "Encounter",
+      id: "encounter-1",
+      status: "in-progress",
+      subject: { reference: "Patient/patient-1" },
+      meta: {
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+    };
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    const result = await gateway.createFollowUp({
+      context,
+      patientId: "patient-1",
+      encounterId: "encounter-1",
+      dueAt: "2026-09-13T01:00:00.000Z",
+      reasonCode: "RESULT_REVIEW",
+      authoredAt: "2026-09-12T00:00:00.000Z",
+      idempotencyKey: "follow-up-create-1",
+    });
+
+    expect(result).toMatchObject({
+      id: "follow-up-created",
+      encounterId: "encounter-1",
+      status: "requested",
+      reasonCode: "RESULT_REVIEW",
+    });
+    expect(transport.createdTask).toMatchObject({
+      resourceType: "Task",
+      status: "requested",
+      intent: "plan",
+      for: { reference: "Patient/patient-1" },
+      encounter: { reference: "Encounter/encounter-1" },
+      restriction: { period: { end: "2026-09-13T01:00:00.000Z" } },
+    });
+    expect(transport.taskCreateQuery).toContain("_tag=");
+  });
+
+  it("rejects a follow-up Task response whose scoped Patient is inconsistent", async () => {
+    const transport = new FakeTransport();
+    transport.patientToRead = {
+      resourceType: "Patient",
+      id: "patient-other",
+      meta: {
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+    };
+    transport.tasks = [
+      {
+        resourceType: "Task",
+        id: "follow-up-1",
+        status: "requested",
+        intent: "plan",
+        code: {
+          coding: [
+            {
+              system:
+                "https://ai-clinic.local/fhir/CodeSystem/follow-up-reason",
+              code: "ROUTINE",
+            },
+          ],
+        },
+        for: { reference: "Patient/patient-1" },
+        encounter: { reference: "Encounter/encounter-1" },
+        restriction: { period: { end: "2026-09-13T01:00:00.000Z" } },
+        meta: {
+          versionId: "1",
+          tag: [
+            {
+              system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+              code: "tenant-a:clinic-a",
+            },
+          ],
+        },
+      },
+    ];
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+
+    await expect(
+      gateway.listFollowUps(context, { date: "2026-09-13" }),
+    ).rejects.toMatchObject({ code: "CLINICAL_PLATFORM_RESPONSE_INVALID" });
+  });
+
+  it("does not resolve Patient details for Tasks outside the requested clinic date", async () => {
+    const transport = new FakeTransport();
+    transport.tasks = [
+      {
+        ...transport.taskToRead,
+        restriction: { period: { end: "2026-09-14T01:00:00.000Z" } },
+        meta: {
+          versionId: "1",
+          tag: [
+            {
+              system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+              code: "tenant-a:clinic-a",
+            },
+          ],
+        },
+      },
+    ];
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+
+    await expect(
+      gateway.listFollowUps(context, { date: "2026-09-13" }),
+    ).resolves.toEqual([]);
+    expect(transport.readPatientIds).toEqual([]);
+  });
+
+  it("completes a follow-up with the opaque FHIR version and hashed replay tag", async () => {
+    const transport = new FakeTransport();
+    transport.patientToRead = {
+      resourceType: "Patient",
+      id: "patient-1",
+      name: [{ text: "合成患者一" }],
+      meta: {
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+    };
+    transport.taskToRead = {
+      resourceType: "Task",
+      id: "follow-up-1",
+      status: "requested",
+      intent: "plan",
+      code: {
+        coding: [
+          {
+            system: "https://ai-clinic.local/fhir/CodeSystem/follow-up-reason",
+            code: "ROUTINE",
+          },
+        ],
+      },
+      for: { reference: "Patient/patient-1" },
+      encounter: { reference: "Encounter/encounter-1" },
+      restriction: { period: { end: "2026-09-13T01:00:00.000Z" } },
+      meta: {
+        versionId: "v1.alpha-7",
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+    };
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    const result = await gateway.transitionFollowUp({
+      context,
+      followUpId: "follow-up-1",
+      expectedVersion: "v1.alpha-7",
+      targetStatus: "completed",
+      occurredAt: "2026-09-12T03:00:00.000Z",
+      idempotencyKey: "complete-follow-up-1",
+    });
+
+    expect(result.status).toBe("completed");
+    expect(transport.updateTaskVersion).toBe("v1.alpha-7");
+    expect(transport.taskToRead.meta?.tag).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          system: "https://ai-clinic.local/fhir/tag/idempotency",
+          code: expect.stringMatching(/^[a-f0-9]{64}$/),
+        }),
+      ]),
+    );
+  });
+
+  it("returns the existing Task for an exact completion replay without writing", async () => {
+    const transport = new FakeTransport();
+    const replayKey = "complete-follow-up-replay";
+    const idempotencyCode = createHash("sha256")
+      .update(
+        `follow-up-complete:tenant-a:clinic-a:${replayKey}:follow-up-1:completed:`,
+      )
+      .digest("hex");
+    transport.patientToRead = {
+      resourceType: "Patient",
+      id: "patient-1",
+      meta: {
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+    };
+    transport.taskToRead = {
+      ...transport.taskToRead,
+      status: "completed",
+      code: {
+        coding: [
+          {
+            system: "https://ai-clinic.local/fhir/CodeSystem/follow-up-reason",
+            code: "ROUTINE",
+          },
+        ],
+      },
+      meta: {
+        versionId: "2",
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+          {
+            system: "https://ai-clinic.local/fhir/tag/idempotency",
+            code: idempotencyCode,
+          },
+        ],
+      },
+    };
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+
+    await expect(
+      gateway.transitionFollowUp({
+        context,
+        followUpId: "follow-up-1",
+        expectedVersion: "1",
+        targetStatus: "completed",
+        occurredAt: "2026-09-12T03:00:00.000Z",
+        idempotencyKey: replayKey,
+      }),
+    ).resolves.toMatchObject({ status: "completed", version: "2" });
+    expect(transport.updateTaskVersion).toBeUndefined();
+  });
+
+  it("rejects a stale follow-up version before updating the Task", async () => {
+    const transport = new FakeTransport();
+    transport.taskToRead = {
+      ...transport.taskToRead,
+      meta: {
+        versionId: "current-version",
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+    };
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+
+    await expect(
+      gateway.transitionFollowUp({
+        context,
+        followUpId: "follow-up-1",
+        expectedVersion: "stale-version",
+        targetStatus: "cancelled",
+        cancellationCode: "DUPLICATE",
+        occurredAt: "2026-09-12T03:00:00.000Z",
+        idempotencyKey: "cancel-stale-follow-up",
+      }),
+    ).rejects.toMatchObject({ code: "FOLLOW_UP_VERSION_CONFLICT" });
+    expect(transport.updateTaskVersion).toBeUndefined();
+  });
+
+  it("rejects a Task read whose returned id differs from the requested follow-up", async () => {
+    const transport = new FakeTransport();
+    transport.taskToRead = {
+      ...transport.taskToRead,
+      id: "follow-up-other",
+    };
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+
+    await expect(
+      gateway.getFollowUp(context, "follow-up-1"),
+    ).rejects.toMatchObject({
+      code: "CLINICAL_PLATFORM_RESPONSE_INVALID",
+    });
+  });
+
   it("creates a scoped idempotent Appointment and defensively revalidates it", async () => {
     const transport = new FakeTransport();
     transport.patientToRead = {

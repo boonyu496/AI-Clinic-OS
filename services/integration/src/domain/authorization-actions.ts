@@ -35,6 +35,10 @@ export const authorizationActionIds = {
   APPOINTMENT_CREATE: "APPOINTMENT_CREATE",
   APPOINTMENT_ARRIVE: "APPOINTMENT_ARRIVE",
   APPOINTMENT_CANCEL: "APPOINTMENT_CANCEL",
+  FOLLOW_UP_READ: "FOLLOW_UP_READ",
+  FOLLOW_UP_CREATE: "FOLLOW_UP_CREATE",
+  FOLLOW_UP_COMPLETE: "FOLLOW_UP_COMPLETE",
+  FOLLOW_UP_CANCEL: "FOLLOW_UP_CANCEL",
   VITAL_SIGN_READ: "VITAL_SIGN_READ",
   VITAL_SIGN_WRITE: "VITAL_SIGN_WRITE",
   VITAL_SIGN_CORRECT: "VITAL_SIGN_CORRECT",
@@ -97,6 +101,7 @@ export const authorizationActionCatalog: Record<
       | "PATIENT"
       | "ENCOUNTER"
       | "APPOINTMENT"
+      | "FOLLOW_UP"
       | "OBSERVATION"
       | "ALLERGY_INTOLERANCE"
       | "DRUG_CATALOG"
@@ -209,6 +214,26 @@ export const authorizationActionCatalog: Record<
   },
   [authorizationActionIds.APPOINTMENT_CANCEL]: {
     resourceKind: "APPOINTMENT",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.FOLLOW_UP_READ]: {
+    resourceKind: "FOLLOW_UP",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.FOLLOW_UP_CREATE]: {
+    resourceKind: "FOLLOW_UP",
+    allowedRoles: ["DOCTOR", "NURSE"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.FOLLOW_UP_COMPLETE]: {
+    resourceKind: "FOLLOW_UP",
+    allowedRoles: ["DOCTOR", "NURSE"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.FOLLOW_UP_CANCEL]: {
+    resourceKind: "FOLLOW_UP",
     allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
     requiredQualification: null,
   },

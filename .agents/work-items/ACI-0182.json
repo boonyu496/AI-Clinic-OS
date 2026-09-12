@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0182",
+  "title": "员工端随访任务最小闭环",
+  "construction_phase": "INTEGRATION",
+  "status": "READY_FOR_IMPLEMENTATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "api-workflow",
+  "objective": "在 ACI-0181 堆叠候选上补齐 OPS-01 员工端随访任务最小闭环：从已核验 Encounter 显式创建、按诊所日期列出、完成或取消；FHIR Task 是唯一事实源，服务端强制范围、授权、幂等、乐观锁与审计。",
+  "non_goals": [
+    "不建设患者账号、患者消息、短信、小程序或公开入口",
+    "不由 AI 或 Encounter 完成动作自动生成随访",
+    "不存储自由文本医疗建议，不执行诊断、处方或治疗动作",
+    "不使用真实患者数据，不启动真实试点",
+    "不独立复核、最终验收、merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    ".env.example",
+    "apps/doctor-web/src/**",
+    "services/integration/migrations/0028_*",
+    "services/integration/src/**",
+    "docs/03-FHIR-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md"
+  ],
+  "forbidden_actions": [
+    "禁止前端提供 tenant/clinic 或权威状态规则",
+    "禁止为未核验 Encounter 或不一致 Patient 创建随访 Task",
+    "禁止硬删除 Task 或把任务板投影变成第二事实源",
+    "禁止发送患者消息或自动生成医疗建议",
+    "禁止真实数据、真实试点、merge、push origin、deploy 或实施者自我最终验收"
+  ],
+  "acceptance_criteria": [
+    "follow-up Task is created idempotently only for a scoped Encounter whose Patient matches the request",
+    "list, complete and cancel operations enforce server-side role and tenant/clinic scope and fail closed when audit is unavailable",
+    "FHIR optimistic concurrency prevents lost updates and external responses are defensively revalidated",
+    "Doctor and nurse staff can use keyboard-accessible coded follow-up actions without patient messaging or automatic clinical action",
+    "local tests and repository gates pass and the stacked candidate remains awaiting independent review"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0182-follow-up.json",
+    "integrity_sha256": "0182aa1100000000000000000000000000000000000000000000000000000182"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0182.json",
+    "integrity_sha256": "0182aa1200000000000000000000000000000000000000000000000000000182"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0182-owner-execution-authorization.json",
+    "integrity_sha256": "0182aa1300000000000000000000000000000000000000000000000000000182"
+  },
+  "dependencies": ["ACI-0181", "ACI-0170"],
+  "notes": "This is a stacked implementation candidate based on ACI-0181 tip 55e8280, not an accepted delivery baseline. ACI-0181 and ACI-0182 require non-codex@host independent review before any owner acceptance or merge decision.",
+  "integrity_sha256": "0182aa0100000000000000000000000000000000000000000000000000000182"
+}

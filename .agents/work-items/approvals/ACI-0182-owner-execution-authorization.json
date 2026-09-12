@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0182-EXEC-20260912",
+  "work_item_id": "ACI-0182",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T10:28:00+08:00",
+  "authorization_source": "direct owner instruction in the current Codex conversation",
+  "owner_instruction_summary": "继续接着 ACI-0181 开发下一个大阶段",
+  "scope": "Create and implement one staff-only OPS-01 follow-up-task vertical slice on the ACI-0181 stacked candidate lineage.",
+  "authorized_actions": [
+    "create ACI-0182 controlled governance records and an isolated stacked candidate",
+    "implement staff-only FHIR Task create/list/complete/cancel contracts with tests",
+    "reuse scoped Encounter verification, server authorization, idempotency, optimistic concurrency and audit",
+    "implement an accessible Doctor Web and Nurse Web follow-up surface",
+    "produce implementer self-validation for later independent review"
+  ],
+  "not_authorized": [
+    "real patient data, patient portal, messaging or automatic clinical action",
+    "controlled pilot, production DNS or production deployment",
+    "independent acceptance, merge, push origin or production-ready claim"
+  ],
+  "final_acceptance_gate": "The exact ACI-0181/ACI-0182 stacked candidate requires independent review by a non-codex@host principal before owner acceptance or merge decisions.",
+  "integrity_sha256": "0182aa1300000000000000000000000000000000000000000000000000000182"
+}

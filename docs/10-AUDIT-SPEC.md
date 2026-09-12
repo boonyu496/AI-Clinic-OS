@@ -101,3 +101,9 @@ ACI-0179 正式诊断确认复用 `clinical_write_intent` / `clinical_write_audi
 - Patient confirmation 追加 `PATIENT_CONFIRMATION_BOUND_TO_APPOINTMENT`，只保存 tenant/clinic、actor/role、Patient、confirmation、correlation ID 与预约幂等键散列；不保存姓名、手机号或预约原因正文。
 - Appointment 读取与状态写入记录 `APPOINTMENT_LIST`、`APPOINTMENT_CREATE`、`APPOINTMENT_ARRIVE`、`APPOINTMENT_CANCEL` 的 `ATTEMPTED` / `SUCCEEDED` / `FAILED` 结果，以及最小 Patient/Appointment 引用、稳定错误码和资源散列。
 - 必需审计失败时不得调用 Medplum 写入或向客户端返回读取/写入成功。普通运营日志不得包含 Patient DTO、FHIR Appointment JSON、确认回执或原始幂等键。
+
+## ACI-0182 Follow-up 审计
+
+- Follow-up 读取与写入记录 `FOLLOW_UP_LIST`、`FOLLOW_UP_CREATE`、`FOLLOW_UP_COMPLETE`、`FOLLOW_UP_CANCEL` 的 `ATTEMPTED` / `SUCCEEDED` / `FAILED`，以及最小 Patient/Encounter/Task 引用、correlation ID、稳定失败码与资源散列。
+- 审计表不保存患者人口学、Task JSON、自由文本、医疗建议或原始幂等键。审计未配置或写入失败时不得读取敏感列表、调用 Medplum 写入或返回成功。
+- 取消/完成追加新 FHIR 版本与审计事件，不删除或改写既有 Task/审计历史。

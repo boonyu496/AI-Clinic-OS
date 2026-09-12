@@ -300,6 +300,40 @@ h2 {
   margin: 0 0 var(--clinic-space-4);
 }
 
+.follow-up-panel {
+  margin-block: var(--clinic-space-4);
+}
+
+.follow-up-create {
+  display: grid;
+  grid-template-columns: minmax(14rem, 1fr) minmax(10rem, 0.7fr) auto;
+  gap: var(--clinic-space-3);
+  align-items: end;
+  margin-block: var(--clinic-space-4);
+}
+
+.follow-up-create label {
+  display: grid;
+  gap: var(--clinic-space-2);
+}
+
+.follow-up-create input,
+.follow-up-create select {
+  min-height: var(--clinic-touch-min);
+  border: 1px solid var(--clinic-color-border);
+  border-radius: var(--clinic-radius-control);
+  background: var(--clinic-color-background);
+  color: var(--clinic-color-text-primary);
+  padding-inline: var(--clinic-space-3);
+  font: inherit;
+}
+
+.follow-up-create input:focus-visible,
+.follow-up-create select:focus-visible {
+  box-shadow: var(--clinic-focus-ring);
+  outline: none;
+}
+
 .appointment-time-rail {
   display: grid;
   gap: 0;
@@ -1782,6 +1816,7 @@ h2 {
   }
 
   .form-row,
+  .follow-up-create,
   .metric-grid {
     grid-template-columns: 1fr;
   }

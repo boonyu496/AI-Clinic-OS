@@ -6,6 +6,12 @@ import type {
   AppointmentTransitionCommand,
 } from "../domain/appointment.js";
 import type {
+  FollowUpCreateCommand,
+  FollowUpListQuery,
+  FollowUpSummary,
+  FollowUpTransitionCommand,
+} from "../domain/follow-up.js";
+import type {
   EncounterSummary,
   MinimalPatientInput,
   PatientCandidate,
@@ -68,6 +74,18 @@ export interface ClinicalGateway {
   transitionAppointment?(
     input: AppointmentTransitionCommand,
   ): Promise<AppointmentSummary>;
+  listFollowUps?(
+    context: RequestContext,
+    query: FollowUpListQuery,
+  ): Promise<FollowUpSummary[]>;
+  createFollowUp?(input: FollowUpCreateCommand): Promise<FollowUpSummary>;
+  getFollowUp?(
+    context: RequestContext,
+    followUpId: string,
+  ): Promise<FollowUpSummary>;
+  transitionFollowUp?(
+    input: FollowUpTransitionCommand,
+  ): Promise<FollowUpSummary>;
   syncFormalNote?(input: FormalNoteSyncInput): Promise<FormalNoteSyncResult>;
   syncFormalMedicationRequest?(
     input: FormalMedicationRequestSyncInput,

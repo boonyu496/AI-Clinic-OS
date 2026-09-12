@@ -1620,6 +1620,141 @@ export async function cancelAppointment(
   return validatedAppointment(response.data?.appointment);
 }
 
+export type FollowUpStatus = "requested" | "completed" | "cancelled";
+
+export interface FollowUpSummary {
+  id: string;
+  patient: PatientCandidate;
+  encounterId: string;
+  status: FollowUpStatus;
+  dueAt: string;
+  reasonCode:
+    "MEDICATION_REVIEW" | "RESULT_REVIEW" | "SYMPTOM_CHECK" | "ROUTINE";
+  cancellationCode?: "NO_LONGER_NEEDED" | "DUPLICATE" | "ENTERED_IN_ERROR";
+  version: string;
+}
+
+function validatedFollowUp(value: unknown): FollowUpSummary {
+  if (typeof value !== "object" || value === null) {
+    throw new ClinicApiError(
+      "FOLLOW_UP_RESPONSE_INVALID",
+      "随访服务返回了无法识别的数据。",
+    );
+  }
+  const candidate = value as Partial<FollowUpSummary>;
+  const patient = candidate.patient as Partial<PatientCandidate> | undefined;
+  if (
+    typeof candidate.id !== "string" ||
+    !patient ||
+    typeof patient.id !== "string" ||
+    typeof patient.displayName !== "string" ||
+    typeof candidate.encounterId !== "string" ||
+    !["requested", "completed", "cancelled"].includes(candidate.status ?? "") ||
+    typeof candidate.dueAt !== "string" ||
+    !Number.isFinite(Date.parse(candidate.dueAt)) ||
+    ![
+      "MEDICATION_REVIEW",
+      "RESULT_REVIEW",
+      "SYMPTOM_CHECK",
+      "ROUTINE",
+    ].includes(candidate.reasonCode ?? "") ||
+    (candidate.cancellationCode !== undefined &&
+      !["NO_LONGER_NEEDED", "DUPLICATE", "ENTERED_IN_ERROR"].includes(
+        candidate.cancellationCode,
+      )) ||
+    typeof candidate.version !== "string"
+  ) {
+    throw new ClinicApiError(
+      "FOLLOW_UP_RESPONSE_INVALID",
+      "随访服务返回了无法识别的数据。",
+    );
+  }
+  return candidate as FollowUpSummary;
+}
+
+export async function listFollowUps(date: string): Promise<FollowUpSummary[]> {
+  const response = await apiRequest<{
+    data: { followUps: FollowUpSummary[] };
+  }>(`/v1/follow-ups?date=${encodeURIComponent(date)}`);
+  if (!Array.isArray(response.data?.followUps)) {
+    throw new ClinicApiError(
+      "FOLLOW_UP_RESPONSE_INVALID",
+      "随访服务返回了无法识别的数据。",
+    );
+  }
+  return response.data.followUps.map(validatedFollowUp);
+}
+
+export async function createFollowUp(
+  input: {
+    patientId: string;
+    encounterId: string;
+    dueAt: string;
+    reasonCode: FollowUpSummary["reasonCode"];
+  },
+  idempotencyKey: string,
+): Promise<FollowUpSummary> {
+  const response = await apiRequest<{ data: { followUp: FollowUpSummary } }>(
+    "/v1/follow-ups",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify(input),
+    },
+  );
+  return validatedFollowUp(response.data?.followUp);
+}
+
+async function transitionFollowUp(
+  followUpId: string,
+  action: "complete" | "cancel",
+  input: { expectedVersion: string; cancellationCode?: string },
+  idempotencyKey: string,
+): Promise<FollowUpSummary> {
+  const response = await apiRequest<{ data: { followUp: FollowUpSummary } }>(
+    `/v1/follow-ups/${encodeURIComponent(followUpId)}/${action}`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify(input),
+    },
+  );
+  return validatedFollowUp(response.data?.followUp);
+}
+
+export function completeFollowUp(
+  followUpId: string,
+  expectedVersion: string,
+  idempotencyKey: string,
+): Promise<FollowUpSummary> {
+  return transitionFollowUp(
+    followUpId,
+    "complete",
+    { expectedVersion },
+    idempotencyKey,
+  );
+}
+
+export function cancelFollowUp(
+  followUpId: string,
+  expectedVersion: string,
+  cancellationCode: NonNullable<FollowUpSummary["cancellationCode"]>,
+  idempotencyKey: string,
+): Promise<FollowUpSummary> {
+  return transitionFollowUp(
+    followUpId,
+    "cancel",
+    { expectedVersion, cancellationCode },
+    idempotencyKey,
+  );
+}
+
 export async function completeEncounter(
   encounterId: string,
   idempotencyKey: string,

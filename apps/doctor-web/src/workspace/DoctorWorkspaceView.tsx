@@ -1,5 +1,6 @@
 import { Button, Card } from "@ai-clinic/ui";
 import { AppointmentQueuePanel } from "../AppointmentQueuePanel";
+import { FollowUpPanel } from "../FollowUpPanel";
 import {
   TodayBoardMetrics,
   TodayBoardQueue,
@@ -49,6 +50,10 @@ export function DoctorWorkspaceView({
         title="L4 安全处方"
       />
     );
+  }
+
+  if (activeNav === "随访") {
+    return <FollowUpPanel encounter={activeVisit?.encounter} />;
   }
 
   if (activeNav === "病历采集" || activeVisit) {

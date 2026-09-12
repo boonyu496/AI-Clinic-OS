@@ -103,3 +103,9 @@ Doctor Web（ACI-0156）把 P0 界面拆成四个工作台外壳：医生接诊�
 - `APPOINTMENT_READ`、`APPOINTMENT_CREATE`、`APPOINTMENT_ARRIVE`、`APPOINTMENT_CANCEL` 仅允许当前 tenant/clinic 的 active `DOCTOR`、`NURSE` 或 `CLINIC_ADMIN` 员工；`PLATFORM_ADMIN`、AI、跨范围或失效 membership 默认拒绝。
 - 创建 Appointment 还必须提交由同一可信 actor 对同一 Patient 执行人工确认所得的有效 receipt。角色授权、前端候选选择或手机号相似均不能代替患者确认。
 - 到诊与取消权限不授予临床确认权；`arrived` 不代表已开始 Encounter。开始接诊时仍须走 Quick Visit 的患者人工确认和独立服务端门禁。
+
+## ACI-0182 员工随访权限
+
+- `FOLLOW_UP_READ` 允许当前 tenant/clinic 的 active `DOCTOR`、`NURSE`、`CLINIC_ADMIN`；`FOLLOW_UP_CREATE` 与 `FOLLOW_UP_COMPLETE` 只允许同范围 `DOCTOR`、`NURSE`；`FOLLOW_UP_CANCEL` 允许医生、护士或诊所管理员纠正/终止任务。
+- `PLATFORM_ADMIN`、AI、跨范围、失效 membership 与调用方自报 role/scope 默认拒绝。创建时还必须重读 Encounter 并确认其 Patient 与请求一致。
+- 随访权限不授予诊断、病历确认、签方、收费、发药或患者消息权限；SOLO 复合角色仍需执行独立显式动作。

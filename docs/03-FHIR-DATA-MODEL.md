@@ -77,3 +77,10 @@ ScribeSession、TranscriptSegment、ClinicalFact 和 DraftClinicalNote 属于辅
 - Patient participant、clinic scope、预约类型、起止时间和取消原因使用结构化字段。创建与状态转换写入散列幂等 tag；原始幂等键不得进入 FHIR。
 - 状态转换必须提交当前 `meta.versionId` 并通过 `If-Match`。同一幂等请求的超时重放可返回已写结果；其他陈旧或并发请求返回版本冲突。
 - 患者人工确认 receipt 绑定 Appointment 的过程由 Integration 持久化为短生命周期工作流门禁，不构成 Patient 或预约的第二事实源。
+
+## ACI-0182 员工随访 Task
+
+- 员工随访以 Medplum/FHIR `Task` 为唯一事实源；Integration 只保留最小 append-only 审计，不持久化第二份随访主档。
+- 首阶段只允许从服务端重新核验过的 Encounter/Patient 对显式创建 `requested` Task，并由员工显式转换为 `completed` 或 `cancelled`；不得由 AI、Encounter 完成、收费或发药状态自动创建或完成。
+- `Task.for` 精确引用 Patient，`Task.encounter` 精确引用 Encounter，`restriction.period.end` 保存带 offset 的到期时间；`code` 和取消原因只使用受控代码，不写自由文本医疗建议。
+- 创建与状态转换附加散列幂等 tag；状态更新使用不透明 `meta.versionId` 的 `If-Match`。FHIR 返回的 scope、Patient、Encounter、状态、代码、到期时间、版本或幂等 tag 不一致时失败关闭。

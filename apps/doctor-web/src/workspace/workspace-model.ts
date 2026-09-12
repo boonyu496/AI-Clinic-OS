@@ -30,6 +30,7 @@ export const doctorClinicalNav = [
   "接诊看板",
   "病历采集",
   "L4 安全处方",
+  "随访",
 ] as const;
 export const doctorDispenseNav = ["药品", "发药复核"] as const;
 export const clinicOperationsNav = [
@@ -38,7 +39,7 @@ export const clinicOperationsNav = [
   "价目表",
   "收支",
 ] as const;
-export const nurseNav = ["候诊排队", "生命体征", "发药复核"] as const;
+export const nurseNav = ["候诊排队", "生命体征", "发药复核", "随访"] as const;
 export const platformAdminNav = ["服务就绪", "审计追踪", "备份状态"] as const;
 
 export type WorkspaceNavItem =

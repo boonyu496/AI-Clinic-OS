@@ -182,3 +182,10 @@ Patient 路由要求 `x-tenant-id`、`x-clinic-id`；Patient 建档、人工确�
 - `POST /v1/appointments/:appointmentId/arrive` 与 `/cancel`：要求 `Idempotency-Key` 和 `expectedVersion`；取消另需受控 `cancellationCode`。服务端重读 scope 与当前状态，使用 FHIR `If-Match` 更新，并验证返回的 Patient、状态、原因和散列幂等 tag。
 - 允许状态仅为 `booked -> arrived`、`booked -> cancelled`。相同幂等键可安全重放；不同请求不能把陈旧版本当成功。所有读取与写入均从可信 principal 派生 tenant/clinic，浏览器不能提交权威 scope。
 - `APPOINTMENT_MODULE_ENABLED` 默认关闭。关闭或外部依赖失败不得影响 Patient search/create、Quick Visit 或手工 Encounter 路径；到诊仅进入候诊视图，不触发 Encounter、收费、发药或库存动作。
+
+## ACI-0182 员工随访 API
+
+- `GET /v1/follow-ups?date=YYYY-MM-DD`：按 `Asia/Shanghai` 到期日列出当前 tenant/clinic 的 FHIR Task 最小 DTO；读取前后写 `ATTEMPTED`/`SUCCEEDED` 审计，失败时不得返回列表。
+- `POST /v1/follow-ups`：要求 `Idempotency-Key`、`patientId`、`encounterId`、带 offset 的 `dueAt` 与受控 `reasonCode`。服务端先写尝试审计，再重读同范围 Encounter 并核验其 Patient，随后执行 conditional create。
+- `POST /v1/follow-ups/:followUpId/complete` 与 `/cancel`：要求 `Idempotency-Key`、不透明 `expectedVersion`；取消另需受控 `cancellationCode`。仅允许 `requested -> completed|cancelled`，精确重放可返回原结果，其他重复或陈旧版本返回冲突。
+- `FOLLOW_UP_MODULE_ENABLED` 默认关闭。关闭、审计或 Medplum 不可用时只关闭随访能力，不阻断接诊、病历、签方、收费或发药；本阶段不发送短信/患者消息、不生成医疗建议、不自动创建 Task。

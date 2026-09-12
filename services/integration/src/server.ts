@@ -35,6 +35,7 @@ import { PostgresIdentityDomainRepository } from "./database/identity-domain-rep
 import { PostgresStaffIdentityLifecycleRepository } from "./database/staff-identity-lifecycle-repository.js";
 import { PostgresDisplayPreferencesRepository } from "./database/display-preferences-repository.js";
 import { PostgresAppointmentAuditRepository } from "./database/appointment-audit-repository.js";
+import { PostgresFollowUpAuditRepository } from "./database/follow-up-audit-repository.js";
 import { AuditedPrincipalResolver } from "./adapters/construction/audited-principal-resolver.js";
 import { selectRuntimeResolver } from "./runtime-resolver-selection.js";
 
@@ -71,6 +72,9 @@ const displayPreferencesRepository = databaseDependencies
   : undefined;
 const appointmentAuditRepository = databaseDependencies
   ? new PostgresAppointmentAuditRepository(databaseDependencies.database)
+  : undefined;
+const followUpAuditRepository = databaseDependencies
+  ? new PostgresFollowUpAuditRepository(databaseDependencies.database)
   : undefined;
 const productionIdentityDomainRepository = databaseDependencies
   ? new PostgresIdentityDomainRepository(databaseDependencies.database)
@@ -228,6 +232,7 @@ const staffSessionBootstrapPrincipalResolver =
 const app = buildApp({
   logger: true,
   appointmentModuleEnabled: environment.APPOINTMENT_MODULE_ENABLED,
+  followUpModuleEnabled: environment.FOLLOW_UP_MODULE_ENABLED,
   ...(clinicalGateway ? { clinicalGateway } : {}),
   ...(clinicalGateway ? { clinicalRecordGateway: clinicalGateway } : {}),
   runtimeResolverMode: runtimeSelection.mode,
@@ -277,6 +282,7 @@ const app = buildApp({
   ...(staffIdentityRepository ? { staffIdentityRepository } : {}),
   ...(displayPreferencesRepository ? { displayPreferencesRepository } : {}),
   ...(appointmentAuditRepository ? { appointmentAuditRepository } : {}),
+  ...(followUpAuditRepository ? { followUpAuditRepository } : {}),
   ...(environment.MFA_ENCRYPTION_KEY_HEX
     ? { mfaEncryptionKeyHex: environment.MFA_ENCRYPTION_KEY_HEX }
     : {}),

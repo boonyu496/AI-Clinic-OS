@@ -1,5 +1,6 @@
 import { Button, Card } from "@ai-clinic/ui";
 import { AppointmentQueuePanel } from "../AppointmentQueuePanel";
+import { FollowUpPanel } from "../FollowUpPanel";
 import { PrescriptionPanel } from "../AppPrescriptionPanel";
 import {
   TodayBoardMetrics,
@@ -55,6 +56,10 @@ export function NurseWorkspaceView({
         onOpenQuickVisit={onOpenQuickVisit}
       />
     );
+  }
+
+  if (activeNav === "随访") {
+    return <FollowUpPanel encounter={activeVisit?.encounter} />;
   }
 
   return (

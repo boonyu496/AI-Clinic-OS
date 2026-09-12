@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0182a182-0182-4182-8182-0182a1820001",
+  "work_item_id": "ACI-0182",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "api-workflow",
+  "correlation_id": "0182a182-0182-4182-9182-0182a1820002",
+  "causation_id": "0182a182-0182-4182-a182-0182a1820003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0182-follow-up.json",
+        "integrity_sha256": "0182aa1100000000000000000000000000000000000000000000000000000182",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized the next major development stage after ACI-0181."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0182bb1200000000000000000000000000000000000000000000000000000182"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0182-owner-execution-authorization.json",
+      "integrity_sha256": "0182aa1300000000000000000000000000000000000000000000000000000182",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0182-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "Implement a staff-only coded follow-up Task vertical slice from a verified Encounter, without patient messaging or automatic clinical action.",
+  "non_goals": [
+    "No patient-facing identity, portal, miniapp, messages or public workflow",
+    "No AI-generated follow-up plan and no automatic Task creation",
+    "No real patient data or controlled pilot start",
+    "No merge, push, deploy or production-ready claim"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    ".env.example",
+    "apps/doctor-web/src/**",
+    "services/integration/migrations/0028_*",
+    "services/integration/src/**",
+    "docs/03-FHIR-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md"
+  ],
+  "forbidden_actions": [
+    "Do not accept caller-provided authoritative scope or Task status",
+    "Do not create a Task for an unverified Encounter/Patient pair",
+    "Do not hard-delete Task history or persist follow-up as a local second source of truth",
+    "Do not independently accept, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0182-owner-execution-authorization.json",
+      "integrity_sha256": "0182aa1300000000000000000000000000000000000000000000000000000182",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "Medplum FHIR Task gateway and staff-only API contract",
+    "minimum append-only follow-up audit without clinical free text",
+    "Doctor Web and Nurse Web coded follow-up interface",
+    "automated tests and exact stacked candidate for later independent review"
+  ],
+  "acceptance_criteria": [
+    "all writes are idempotent, scope-bound, audited and optimistic-lock protected",
+    "Task creation re-reads Encounter and confirms its Patient matches",
+    "empty, unavailable, conflict and cross-scope states fail closed",
+    "candidate remains awaiting a non-codex@host independent review"
+  ],
+  "fallback": "When follow-up, audit, identity or Medplum is unavailable, keep follow-up reads/writes closed and preserve all existing manual clinic workflows.",
+  "integrity_sha256": "0182aa1200000000000000000000000000000000000000000000000000000182"
+}

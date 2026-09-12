@@ -112,6 +112,7 @@ const environmentSchema = z
     OIDC_AUDIENCE: optionalString,
     MFA_ENFORCEMENT_ENABLED: serverBooleanFlag,
     APPOINTMENT_MODULE_ENABLED: serverBooleanFlag,
+    FOLLOW_UP_MODULE_ENABLED: serverBooleanFlag,
     MFA_ENCRYPTION_KEY_HEX: z.preprocess(
       emptyToUndefined,
       z
