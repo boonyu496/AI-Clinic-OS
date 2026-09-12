@@ -1,0 +1,144 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0185a185-0185-4185-b185-0185a1850010",
+  "work_item_id": "ACI-0185",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "requirements-governance",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0185a185-0185-4185-9185-0185a1850002",
+  "causation_id": "0185a185-0185-4185-8185-0185a1850001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0185-governance-closeout.json",
+        "integrity_sha256": "623ec87fbed5b83e9bf7bfea9bc02b83e501cb5013ca0b456879450ba76ddbfc",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner explicitly authorized execution of section 3.1 G governance closeout."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.1.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "623ec87fbed5b83e9bf7bfea9bc02b83e501cb5013ca0b456879450ba76ddbfc"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0185-self-validation.md",
+      "integrity_sha256": "a68f7b319314990a075c75ae6485a91f6a90a7a9d2aa42dfacc2daf12bfeb351",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer self-validation on exact commit 5bf7a1e; not independent acceptance."
+    },
+    {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/evidence/ACI-0185-governance-reconciliation.md",
+      "integrity_sha256": "b95e6a739873e2bd5d972b2d59428a1e65494df0ad2a9c5763177d199d75fa19",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Reconciliation of baseline WorkItems, final acceptance evidence and stale handoff index."
+    },
+    {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/evidence/ACI-0185-release-gate-summary.md",
+      "integrity_sha256": "b26e478e16d5d80b92a12cbe0f5ebf77d9a958e4ad043861f6d0e2546176904a",
+      "classification": "NO_PATIENT_DATA",
+      "note": "CHK-06, CHK-10 and release candidate evidence with explicit unverified boundaries."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0185-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "owner_final_acceptance"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0185 reconciles the project progress checklist, controlled WorkItem/handoff index, repository navigation and CHK-06/CHK-10 release gates on clean baseline ce43494. No unsupported historical status was promoted. The remote branch was read back as 71d99b2 and no push was performed. Exact candidate 5bf7a1e passed implementer governance, sensitive-log, development/test security, synthetic recovery/migration/rehearsal and dependency checks. Independent review and owner final acceptance remain required.",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0185-self-validation.md",
+      "integrity_sha256": "a68f7b319314990a075c75ae6485a91f6a90a7a9d2aa42dfacc2daf12bfeb351",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/evidence/ACI-0185-release-gate-summary.md",
+      "integrity_sha256": "b26e478e16d5d80b92a12cbe0f5ebf77d9a958e4ad043861f6d0e2546176904a",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ProjectProgressAssessment@ACI-0185",
+    "GovernanceReconciliation@ACI-0185",
+    "ReleaseGateSummary@ACI-0185"
+  ],
+  "risk_and_fallback": "This is a governance-only candidate. It must be rejected or corrected if the independent reviewer finds unsupported status promotion, missing task references, inaccurate evidence grades or scope drift. The fallback is ce43494; no business runtime, remote branch or production environment was changed.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-codex@host reviewer inspects exact range ce434949daa65ee401920a304ba800df75813ff8..5bf7a1e9871abb73ab9f9847d4edccd44cd371f9 and issues a ValidationReport",
+      "reviewer independently recomputes WorkItem states, handoff coverage and referenced evidence hashes and confirms no unsupported status promotion",
+      "project owner separately decides final acceptance, local integration and any later ordinary non-force push"
+    ],
+    "blocked_by": [
+      "independent exact-commit validation not yet performed",
+      "no owner final acceptance or merge authorization",
+      "ordinary push and deploy are not authorized",
+      "real platform, browser, device, clinic and production gates remain unverified"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0185-owner-execution-authorization.json",
+        "integrity_sha256": "3842839719033d8f83862e200db898aa5f0599d6231b5b1875447e20d30fe0e4",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Authorization covers implementation and self-test only; acceptance, merge, push and deploy remain separate decisions."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/codex-host",
+      "integrity_sha256": "9959b5a5cb339701a5464004eb6ff119bf31eea8a62434173b422d4e9ed0f7f3",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Hash identifies the declared principal string only; runtime identity is not independently verified."
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/cursor-host",
+      "integrity_sha256": "485c3f0d56e7d179cb83263f72cca0d35201b2ab01768318c014274b54a187df",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Planned non-implementer principal; no validation has yet occurred."
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "f15585ad5c758ecff78e8538b2dd99c1bd4a9d4b4045ce5da1f602b26a79570e",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Hash identifies the declared project owner principal string only."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0185ae0100000000000000000000000000000000000000000000000000000185"
+}

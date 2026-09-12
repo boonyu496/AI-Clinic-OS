@@ -1184,3 +1184,17 @@
 - 下一步：`antigravity@host` 复核本评估；0183/0184 仍待复核。
 - 建议技能：`code-reviewer`。
 
+---
+
+## 2026-09-12 15:55:00 +08:00｜codex@host｜ACI-0185 G-01～G-06 治理收口候选待独立复核
+
+- 执行 AI 身份：`codex@host`（实施者）；独立验证主体必须非 `codex@host`，工单指定 `cursor@host`；审批人 `project_owner@ai-clinic-os`。
+- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；隔离工作树 `C:/Temp/aci0185-governance-closeout` / 分支 `codex/aci-0185-governance-closeout`；基线 `ce434949daa65ee401920a304ba800df75813ff8`；实现提交 `5bf7a1e9871abb73ab9f9847d4edccd44cd371f9`。未 merge、push、deploy，不是 E2E 或生产证明。
+- 任务目标：执行项目进度清单 3.1 G-01～G-06，收口进度清单、治理账本、导航与 CHK-06/CHK-10 发布门禁，不改业务代码。
+- 完成结果：新增受控 ACI-0185；对账 57 个基线 WorkItem 与 39 个 ACCEPTED 最终验收；列明 20 个旧交接索引缺失 WorkItem；重建 58 项当前 HANDOFF 索引；刷新 README、docs 索引与路线图；形成发布门禁汇总。未提升 ACI-0180～0182 或其他缺证据状态。
+- 变更文件：`.agents/work-items/**`、`README.md`、`docs/README.md`、`docs/governance/NEXT-TASK-ROADMAP.md`、`docs/governance/PROJECT-PROGRESS-AND-REMAINING-WORK.md` 和本交接。共享业务树未作为实现来源。
+- 实际检查：治理三检 PASS（agents=13、schemas=5、tasks=58）；敏感日志 PASS；deployment-security development/test、recovery/migration、P0 rehearsal、pilot monitor、go-live decision self-test PASS；生产依赖审计 PASS；Prettier、diff-check、allowed-path PASS；实时 `ls-remote` 确认远程 71d99b2。未执行全量 verify、浏览器/云端 E2E、真实平台/设备/诊所/生产验证。
+- 数据归属/权限/审计/临床安全影响：仅治理和证据索引；不改 Medplum/ERPNext 所有权、权限、审计、Safety Engine、临床/库存/收费行为。所有高风险生产门禁继续失败关闭。
+- 阻塞或剩余风险：独立 ValidationReport、所有者最终验收与本地合入未完成；G-05 普通 push 未授权，force push 永久禁止；真实试点和生产仍 FORBIDDEN。
+- 下一步明确动作：由非 `codex@host` 的 verification-release 主体复核 `ce43494..5bf7a1e` 及治理证据提交，重算状态和引用哈希并签发 ValidationReport；之后由所有者单独决定验收/合入/push。
+- 建议技能：`code-reviewer`、`handoff`。

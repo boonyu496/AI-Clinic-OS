@@ -21,8 +21,8 @@
 
 | 顺序 | Task / Gate                      | 当前状态                   | 进入下一步的条件                                                                 |
 | ---: | -------------------------------- | -------------------------- | -------------------------------------------------------------------------------- |
-|    1 | ACI-0185 G-01～G-06 治理收口     | IN_PROGRESS                | 实施者在干净隔离树完成自验证并提交精确候选                                       |
-|    2 | ACI-0185 独立复核                | NOT_STARTED                | 非 codex@host 主体检查差异、治理证据、状态未提升和验证结果                       |
+|    1 | ACI-0185 G-01～G-06 治理收口     | AWAITING_VALIDATION        | 实现提交 5bf7a1e 与实施者自验证已完成；未合入/推送                               |
+|    2 | ACI-0185 独立复核                | READY                      | 非 codex@host 主体检查差异、治理证据、状态未提升和验证结果                       |
 |    3 | ACI-0185 所有者最终验收/本地合入 | NOT_AUTHORIZED             | 独立 ValidationReport PASS 后由所有者另行决定                                    |
 |    4 | ACI-0180～0182 状态处置          | OWNER_DECISION_REQUIRED    | 恢复原始 owner-final-acceptance 或由所有者重新确认；否则保持 VALIDATED_CANDIDATE |
 |    5 | 远程普通非强制同步               | NOT_AUTHORIZED             | G-01～G-04 已接受、实时 ls-remote 已确认、所有者单独书面授权                     |

@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0185",
   "title": "项目进度清单与交付基线治理收口",
   "construction_phase": "GOVERNANCE",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -53,5 +53,15 @@
     "uri": "repo://.agents/work-items/task-requests/ACI-0185.json",
     "integrity_sha256": "7bfdca5e1d3e4bbd618d92fff6d2848bdb4fe6b842c0ca24cc9e8838bcdf1ea6"
   },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0185-owner-execution-authorization.json",
+    "integrity_sha256": "3842839719033d8f83862e200db898aa5f0599d6231b5b1875447e20d30fe0e4"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0185.json",
+    "integrity_sha256": "345a8f0c22cb031084debf55f0823494dd66be3b103329f367c494dfb4ce22e7"
+  },
+  "dependencies": ["ACI-0184"],
+  "notes": "Governance-only implementation commit 5bf7a1e passed implementer self-validation. A non-codex@host independent ValidationReport and owner final acceptance are required; merge, push, deploy and production claims remain unauthorized.",
   "integrity_sha256": "0185aa0100000000000000000000000000000000000000000000000000000185"
 }
