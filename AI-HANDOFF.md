@@ -1365,3 +1365,18 @@
 - 下一步明确动作：由非 `cursor@host` 主体复核本隔离候选；确认未发明第二套政策、未改业务代码、未宣称上线。未经另行授权禁止 merge、push、deploy、改 DNS 或启动试点。
 - 建议技能：`code-reviewer`、`handoff`。
 
+---
+
+## 2026-09-12 23:25:00 +08:00｜cursor@host｜ACI-0195 D-06A 空库起步待独立复核
+
+- 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单提名 `antigravity@host`。
+- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；隔离工作树 `C:/Temp/aci0195-d06a-empty-start`；分支 `cursor/aci-0195-d06a-empty-start`；叠放 ACI-0194 `5c5cd71e9715bf9bac26c9106caa866fa6984ae7`。未 merge/push/deploy。
+- 任务目标：按所有者口径把 D-06A 写入现有人类决策包：空库起步，暂不迁历史。
+- 完成结果：D-06A 写在 `docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md` 第 8 节。状态 `EMPTY_START / NO_HISTORICAL_IMPORT / DO_NOT_REOPEN / NOT_GO_LIVE`。未新建 `D06A-P0-*.md`。未导入真实数据，未收集 PHI。不是已完成迁移，不是上线。
+- 变更文件：ACI-0195 工单套件；决策包第 8 节与机检冻结；进度、路线图、docs 索引、交接索引和队列。
+- 实际检查及结果：治理三检 PASS（agents=13、schemas=5、tasks=67）；敏感日志自检与扫描 PASS；Prettier PASS；`git diff --check` PASS；规则包文件无 diff；未创建 D06A 分文件；电话号码扫描 PASS。未跑业务测试。
+- 数据归属/权限/审计/临床安全影响：运行时、Medplum/FHIR、ERPNext、权限、审计和 Safety Engine 规则正文不变。禁止自动合并患者。未改 DNS、未用真实数据、未启动试点。
+- 阻塞或剩余风险：缺独立 ValidationReport、最终验收与合入授权。以后迁最小集合属于 T-07。本冻结不是生产就绪，不是已经完成迁移。
+- 下一步明确动作：由非 `cursor@host` 主体复核本隔离候选；确认空库起步、未导入真实数据、未收集 PHI、未宣称上线。未经另行授权禁止 merge、push、deploy、改 DNS 或启动试点。
+- 建议技能：`code-reviewer`、`handoff`。
+

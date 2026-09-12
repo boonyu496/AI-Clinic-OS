@@ -1,0 +1,132 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0195a195-0195-4195-b195-0195a1950010",
+  "work_item_id": "ACI-0195",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "requirements-governance",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0195a195-0195-4195-9195-0195a1950002",
+  "causation_id": "0195a195-0195-4195-8195-0195a1950001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0195-d06a-empty-start.json",
+        "integrity_sha256": "8ed02341eb313cf1b417fc67ac7bfc699df93e9d739869af36f0b20cb059c91c",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner froze D-06A as empty start with no historical import."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "8ed02341eb313cf1b417fc67ac7bfc699df93e9d739869af36f0b20cb059c91c"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0195-self-validation.md",
+      "integrity_sha256": "2cf3988511f22261afe382ffce39139f143fed038f1964fe23eab13eba43c97d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+      "integrity_sha256": "e62421907c9b48156e6e570f0cb55d50a4953964b54c7575b66bb464a6642309",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/HUMAN-DECISION-PACK.json",
+      "integrity_sha256": "45e618b738d62e119ce02cf312678318a14d4b92cea5e8001cc52a2074198705",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0195-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "human_decision_boundary_check"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0195 freezes D-06A in the existing human decision pack as empty start with no historical import. No real data was imported and no PHI was collected. This is not a completed migration and not go-live.",
+  "artifacts": [
+    {
+      "kind": "decision",
+      "uri": "repo://docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+      "integrity_sha256": "e62421907c9b48156e6e570f0cb55d50a4953964b54c7575b66bb464a6642309",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0195-self-validation.md",
+      "integrity_sha256": "2cf3988511f22261afe382ffce39139f143fed038f1964fe23eab13eba43c97d",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": ["D06AEmptyStartNoHistoricalImport@ACI-0195"],
+  "risk_and_fallback": "Later AIs may treat empty-start as permission to import Excel dumps. Reviewers must reject that. Fallback is D-06A remaining unsigned.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-cursor@host reviewer confirms D-06A is in the single pack as empty-start",
+      "reviewer confirms no real data or PHI and no D06A split file",
+      "reviewer confirms this is not go-live"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not yet issued",
+      "merge, push, deploy and production actions are not authorized"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0195-owner-execution-authorization.json",
+        "integrity_sha256": "dcf66d87602108293d5d17719a01bb4d5b6e8aff7eb37a3ccb89e99adc1357d9",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Freeze empty-start only; not real-data import, merge, push or production authorization."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "9de3d5f4038314341b5d082ebdacb3a5a2a0821c2f4c0b3c9809b50edc61c319",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "693b9c8f0fe6389dc251fdd04d421b3e69d4fb3f3aa1fe550d3106a01b4801f9",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "f15585ad5c758ecff78e8538b2dd99c1bd4a9d4b4045ce5da1f602b26a79570e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0195ae0100000000000000000000000000000000000000000000000000000195"
+}

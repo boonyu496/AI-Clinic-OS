@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0195a195-0195-4195-8195-0195a1950001",
+  "work_item_id": "ACI-0195",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "requirements-governance",
+  "correlation_id": "0195a195-0195-4195-9195-0195a1950002",
+  "causation_id": "0195a195-0195-4195-a195-0195a1950003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0195-d06a-empty-start.json",
+        "integrity_sha256": "8ed02341eb313cf1b417fc67ac7bfc699df93e9d739869af36f0b20cb059c91c",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner froze D-06A as empty start with no historical import."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "8ed02341eb313cf1b417fc67ac7bfc699df93e9d739869af36f0b20cb059c91c"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0195-owner-execution-authorization.json",
+      "integrity_sha256": "dcf66d87602108293d5d17719a01bb4d5b6e8aff7eb37a3ccb89e99adc1357d9",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "READ_ONLY",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0195-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "human_decision_boundary_check"
+        ]
+      }
+    ]
+  },
+  "objective": "Freeze D-06A in the existing human decision pack as empty start with no historical patient, drug, stock or receivable import. Do not import real data now.",
+  "non_goals": [
+    "Do not import real PHI or operational history",
+    "Do not create D06A-P0-*.md",
+    "Do not edit clinic-p0-core-v1.json or business code",
+    "Do not treat this as completed migration or go-live",
+    "Do not merge, push, deploy, use real data or start a real pilot"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/**",
+    "docs/README.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Do not treat this freeze as a real-data cutover",
+    "Do not perform final acceptance, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0195-owner-execution-authorization.json",
+      "integrity_sha256": "dcf66d87602108293d5d17719a01bb4d5b6e8aff7eb37a3ccb89e99adc1357d9",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/HUMAN-DECISION-PACK.json",
+      "integrity_sha256": "45e618b738d62e119ce02cf312678318a14d4b92cea5e8001cc52a2074198705",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "D-06A section in the existing human decision pack",
+    "updated navigation stating no historical import"
+  ],
+  "acceptance_criteria": [
+    "D-06A lives in docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md section 8",
+    "no D06A split markdown file is created",
+    "no real data is imported and no PHI is collected",
+    "the rule-pack JSON is not modified",
+    "Prettier, governance checks, sensitive-log scan and diff checks pass"
+  ],
+  "fallback": "Discard the isolated candidate and retain D-06A as unsigned in the ACI-0194 pack.",
+  "integrity_sha256": "0195aa1200000000000000000000000000000000000000000000000000000195"
+}

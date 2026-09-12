@@ -1,0 +1,56 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0195",
+  "title": "D-06A 冻结：空库起步，暂不迁历史",
+  "construction_phase": "GOVERNANCE",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "按项目所有者口径把 D-06A 写入现有人类决策包：空库起步，暂不迁历史患者/药品/库存/欠款。不新建分文件，不导入真实数据。",
+  "non_goals": [
+    "不导入真实患者、药品、库存或欠款",
+    "不把真实身份信息写入 Git 或聊天",
+    "不新建 D06A-P0-*.md",
+    "不修改 clinic-p0-core-v1.json 或业务代码",
+    "不 merge、push、deploy、改 DNS 或启动真实试点"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/**",
+    "docs/README.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止把本冻结写成已经完成真实迁移",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "D-06A 写在 HUMAN-DECISION-PACK-D01-D02-D04.md 第 8 节",
+    "空库起步；未导入真实数据；未收集 PHI",
+    "未创建 D06A 分文件，未修改规则包 JSON",
+    "候选通过 Prettier、治理三检、敏感日志和 diff/scope 检查"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0195-d06a-empty-start.json",
+    "integrity_sha256": "8ed02341eb313cf1b417fc67ac7bfc699df93e9d739869af36f0b20cb059c91c"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0195.json",
+    "integrity_sha256": "851c1c40ab99627e7d000dcd6b1cf0f8166151d04c2cfa3a64a2652585520948"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0195.json",
+    "integrity_sha256": "066c4b281ce376d5b52b6af775124f31a9bfaec50fb97933018323b9eb762b4f"
+  },
+  "notes": "D-06A is EMPTY_START / NO_HISTORICAL_IMPORT / NOT_GO_LIVE. Independent review must be a non-cursor@host principal.",
+  "integrity_sha256": "0195aa0100000000000000000000000000000000000000000000000000000195"
+}

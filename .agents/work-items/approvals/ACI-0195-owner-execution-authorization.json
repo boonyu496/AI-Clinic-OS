@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0195-EXEC-20260912",
+  "work_item_id": "ACI-0195",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T23:15:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "空库起步，暂不迁历史",
+  "scope": "Freeze D-06A as empty start with no historical import into the existing human decision pack.",
+  "authorized_actions": [
+    "append D-06A to docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+    "update the machine-readable pack freeze and navigation",
+    "record that T-07 real import requires a later controlled work item"
+  ],
+  "not_authorized": [
+    "importing real patients, drugs, stock or receivables",
+    "writing real PHI into git, logs or chat",
+    "creating D06A-P0-*.md",
+    "closing D-06B, D-07, DNS, deploy, merge or push",
+    "modifying clinic-p0-core-v1.json, ACI-0187 or production infrastructure"
+  ],
+  "final_acceptance_gate": "A non-cursor@host reviewer must confirm D-06A is in the single pack as empty-start, no real data was imported, no PHI was collected, and the candidate does not claim go-live.",
+  "integrity_sha256": "0195aa1300000000000000000000000000000000000000000000000000000195"
+}

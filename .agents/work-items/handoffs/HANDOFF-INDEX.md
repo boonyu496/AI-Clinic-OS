@@ -3,7 +3,7 @@
 状态：CURRENT GOVERNANCE INDEX
 核对基线：delivery/dlv00-clean-baseline@93f1db322a44efe14718eaccccf3266430e91ddb
 核对时间：2026-09-12
-当前治理候选：ACI-0194 D-05 现有小诊所现场制度 AWAITING_VALIDATION
+当前治理候选：ACI-0195 D-06A 空库起步 AWAITING_VALIDATION
 
 本文件只提供当前导航，不替代 WorkItem、ValidationReport、owner-final-acceptance 或 AI-HANDOFF.md。状态冲突时按 AGENTS.md 的真相链重新核对。重写前的重复/陈旧索引已完整保存在 ../evidence/ACI-0185-pre-reconciliation-handoff-index.md，Git 历史未删除。
 
@@ -11,6 +11,7 @@
 
 | Task ID  | WorkItem 状态       | 当前治理结论                                                                                                                  |
 | -------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| ACI-0195 | AWAITING_VALIDATION | D-06A 空库起步，暂不迁历史；不是已完成迁移；不是上线；待非 cursor@host 复核                                                   |
 | ACI-0194 | AWAITING_VALIDATION | D-05 按现有小诊所规则冻结自助发药、收费退款与正式处方打印；不是真实发药/收费；不是上线；待非 cursor@host 复核                 |
 | ACI-0193 | AWAITING_VALIDATION | D-03 准备启用录音/转写；运行时仍关；密钥后置管理员后台；不是上线；待非 cursor@host 复核                                       |
 | ACI-0192 | AWAITING_VALIDATION | D-01/D-02/D-04 已收束进同一份人类决策包；三个分文件已删除；决策内容不变；待非 cursor@host 复核                                |
@@ -95,7 +96,7 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 ## 当前安全下一步
 
-1. 由非 `cursor@host` 主体独立复核 ACI-0194；确认 D-05 写入同一决策包、未发明第二套政策、未改业务代码、未宣称上线。
-2. ACI-0189～0193 冻结仍有效，可后置并行复核。后续 AI 只读决策包。
-3. T-01/T-02/T-05 须另开受控工单。设备走 D-06B。未配密钥、未批告知全文前保持手工病历。
+1. 由非 `cursor@host` 主体独立复核 ACI-0195；确认 D-06A 写入同一决策包、空库起步、未导入真实数据、未收集 PHI、未宣称上线。
+2. ACI-0189～0194 冻结仍有效，可后置并行复核。后续 AI 只读决策包。
+3. T-01/T-02/T-05 须另开受控工单。设备走 D-06B。以后迁历史走新的 T-07。
 4. 未经另行书面授权禁止 push origin、deploy、改 DNS 或启动试点。

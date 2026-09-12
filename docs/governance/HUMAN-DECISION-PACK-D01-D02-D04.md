@@ -1,16 +1,16 @@
-# P0 人类决策包（D-01 / D-02 / D-03 / D-04 / D-05）
+# P0 人类决策包（D-01 / D-02 / D-03 / D-04 / D-05 / D-06A）
 
 **文档状态：** `OWNER-APPROVED / SINGLE_ENTRY / DO_NOT_SPLIT / PRODUCTION_WITHHELD`
 
 日期：2026-09-12
 
-**后续 AI 只读这一份。** 禁止再为 D-01、D-02、D-03、D-04、D-05 各写一个入口文件。以后 D-06、D-07 的人类决定也追加到本文新章节，不要再拆文件。
+**后续 AI 只读这一份。** 禁止再为 D-01、D-02、D-03、D-04、D-05、D-06A 各写一个入口文件。以后 D-06B、D-07 的人类决定也追加到本文新章节，不要再拆文件。
 
 原 `D01-P0-STAFFING-MODEL.md`、`D02-P0-OPS-MODEL.md`、`D04-P0-RULE-PACK-SIGNOFF.md` 已并入本文并删除。机检冻结：`.agents/work-items/human-gates/HUMAN-DECISION-PACK.json`。
 
-受控工单：ACI-0186（已 ACCEPTED）；ACI-0188（补充事实）；ACI-0189（人员模型）；ACI-0190（运维模型）；ACI-0191（规则包会签）；ACI-0192（收束为单一入口）；ACI-0193（D-03 录音/转写意向）；**ACI-0194（D-05 现有小诊所现场制度）**
+受控工单：ACI-0186（已 ACCEPTED）；ACI-0188（补充事实）；ACI-0189（人员模型）；ACI-0190（运维模型）；ACI-0191（规则包会签）；ACI-0192（收束为单一入口）；ACI-0193（D-03 录音/转写意向）；ACI-0194（D-05 现有小诊所现场制度）；**ACI-0195（D-06A 空库起步）**
 
-权威对照：delivery/dlv00-clean-baseline@93f1db3；本候选叠在 ACI-0193 `cd93fce` 上
+权威对照：delivery/dlv00-clean-baseline@93f1db3；本候选叠在 ACI-0194 `5c5cd71` 上
 
 D-02 详细拓扑草案仍见 [D02-PRODUCTION-DESIGN-DRAFT.md](./D02-PRODUCTION-DESIGN-DRAFT.md)，那是设计说明，不是第二入口。
 
@@ -23,20 +23,22 @@ D-02 详细拓扑草案仍见 [D02-PRODUCTION-DESIGN-DRAFT.md](./D02-PRODUCTION-
 | 药品目录、Safety 规则、药典、DDI | 第 5 节  | 不要新开药事会；不要改已签 v1 正文       |
 | 录音/ASR/外部 LLM                | 第 6 节  | 不要现在接真实 Provider 或在网页里贴密钥 |
 | 自助发药、收费退款、正式处方打印 | 第 7 节  | 不要发明第二套发药/打印/收费政策         |
-| 真实数据、设备、试点             | 第 8 节  | 没有签字就禁止                           |
+| 历史患者/药品/库存/欠款          | 第 8 节  | 不要导入真实名单或自动合并               |
+| 设备、试点                       | 第 9 节  | 没有签字就禁止                           |
 
 该授权不等于 T-01 生产 Dex 已装配、T-05 恢复演练已做、DNS 已改、真实试点或正式上线。
 
 ## 2. 一页总表
 
-| ID            | 状态                                                                                   | 冻结内容摘要                                                                   | 后续完善怎么做                                    |
-| ------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------- |
-| D-01          | `STAFFING_MODEL_FROZEN / DO_NOT_REOPEN`                                                | 每诊所 1 名有证医生；有护士再加护士；其余职责可兼任                            | 新诊所复制本模式；运行时资格走 T-01               |
-| D-02          | `OPS_MODEL_FROZEN / DO_NOT_REOPEN / NO_DEPLOYMENT_AUTHORIZATION`                       | 同一人兼任；腾讯云标准条款；成都主运行 + 上海加密备份；员工 IdP 为 Dex         | 生产 Dex 走 T-01；恢复演练走 T-05；本冻结不改 DNS |
-| D-04          | `CLINIC_DOCTOR_SIGNED_THIS_HASH / DO_NOT_REOPEN / NOT_GO_LIVE`                         | `clinic.p0.core` v1 hash `fe32095a…`，26 种成人口服药；目录外弃答              | 按药典/公开信息完善须新 version/hash 再签         |
-| D-03          | `ENABLE_LATER / RUNTIME_LOCKED / KEYS_VIA_ADMIN_BACKEND / DO_NOT_REOPEN / NOT_GO_LIVE` | 准备启用录音/转写；运行时先关；密钥后置管理员后台                              | 真正给患者用前须批准告知全文；T-02 另开受控工单   |
-| D-05          | `EXISTING_SOLO_RULES_FROZEN / DO_NOT_REOPEN / NOT_GO_LIVE`                             | 医生二次核验后自助发药；护士可发药不可签方；价目认 ERP；正式处方用已有字段清单 | 打印机型号走 D-06B；不要发明第二套发药/打印政策   |
-| D-06A/B、D-07 | 未关闭 / 未授权                                                                        | 真实数据、设备、试点人员                                                       | 有获批范围前不得提前关闭                          |
+| ID          | 状态                                                                                   | 冻结内容摘要                                                                   | 后续完善怎么做                                          |
+| ----------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------- |
+| D-01        | `STAFFING_MODEL_FROZEN / DO_NOT_REOPEN`                                                | 每诊所 1 名有证医生；有护士再加护士；其余职责可兼任                            | 新诊所复制本模式；运行时资格走 T-01                     |
+| D-02        | `OPS_MODEL_FROZEN / DO_NOT_REOPEN / NO_DEPLOYMENT_AUTHORIZATION`                       | 同一人兼任；腾讯云标准条款；成都主运行 + 上海加密备份；员工 IdP 为 Dex         | 生产 Dex 走 T-01；恢复演练走 T-05；本冻结不改 DNS       |
+| D-04        | `CLINIC_DOCTOR_SIGNED_THIS_HASH / DO_NOT_REOPEN / NOT_GO_LIVE`                         | `clinic.p0.core` v1 hash `fe32095a…`，26 种成人口服药；目录外弃答              | 按药典/公开信息完善须新 version/hash 再签               |
+| D-03        | `ENABLE_LATER / RUNTIME_LOCKED / KEYS_VIA_ADMIN_BACKEND / DO_NOT_REOPEN / NOT_GO_LIVE` | 准备启用录音/转写；运行时先关；密钥后置管理员后台                              | 真正给患者用前须批准告知全文；T-02 另开受控工单         |
+| D-05        | `EXISTING_SOLO_RULES_FROZEN / DO_NOT_REOPEN / NOT_GO_LIVE`                             | 医生二次核验后自助发药；护士可发药不可签方；价目认 ERP；正式处方用已有字段清单 | 打印机型号走 D-06B；不要发明第二套发药/打印政策         |
+| D-06A       | `EMPTY_START / NO_HISTORICAL_IMPORT / DO_NOT_REOPEN / NOT_GO_LIVE`                     | 空库起步；暂不迁历史患者/药品/库存/欠款                                        | 以后要迁最小集合须新开受控工单；T-07 不得提前跑真实数据 |
+| D-06B、D-07 | 未关闭 / 未授权                                                                        | 现场设备、试点人员                                                             | 有获批范围前不得提前关闭                                |
 
 真实数据、真实设备、受控试点、生产部署和生产 DNS：`FORBIDDEN / WITHHELD`。
 
@@ -278,22 +280,61 @@ ACI-0191 已核验该 contentHash 与 `clinic-p0-core-v1.json` 正文一致。�
 - 为关闭 D-05 而先买专用打印 SDK 或改打印机型号；
 - 把“软件切片已实现”写成真实发药/真实收费已经生产启用。
 
-## 8. 仍开放的人类决策（也写在本文件，不要另开入口）
+## 8. D-06A — 历史数据
+
+受控工单：ACI-0195。状态：`EMPTY_START / NO_HISTORICAL_IMPORT / OWNER_APPROVED / DO_NOT_REOPEN / NOT_GO_LIVE`。
+
+所有者 2026-09-12 确认：空库起步，暂不迁历史。
+
+本冻结只决定**不导入旧账**。患者来了再按现有匹配规则建档；药品、库存、欠款在开始使用 ERP 时按日常经营登记。ACI-0135 合成迁移实验室仍然只许合成数据。这不是已经完成迁移，也不是上线。
+
+### 冻结规则（MUST）
+
+1. **方向：** P0 从空库起步。现在不迁历史患者、药品目录、库存批次或期初欠款。
+2. **日常新增：** 患者在接诊时搜索/人工确认后新建。药品、批次、库存和欠款作为经营事实进入 ERPNext/Marley，不从聊天、Excel 或 Git 偷运真实名单。
+3. **匹配：** 同名、重复电话仍只返回候选。人类必须确认已有患者后才能使用或合并。禁止自动合并。
+4. **以后若要迁最小集合：** 必须新开受控工单（T-07），写明来源、规模级别、迁哪些域、冲突失败关闭和回滚。不得把本冻结当成已经授权导入。
+5. **工具：** 复用 ACI-0135 最小迁移/对账工具；校验和冲突失败关闭；对账只报告，不自动修复；不静默覆盖。
+6. **敏感数据：** 真实姓名、身份证、电话、处方和欠款明细不得写入 Git、普通日志或聊天。AI 不得代收或代存真实名单。
+
+### 禁止事项（MUST NOT）
+
+- 不得把“空库起步”写成已经导入或已经对账完成。
+- 不得为关闭 D-06A 而要求医院信息科、数据治理部或现在导出全量旧系统。
+- 不得把合成实验室、期初应收接口或空目录当成真实迁移证据。
+- 不得新建 `D06A-P0-*.md` 或 `D06-P0-*.md` 分文件。T-07 实施时仍读本节。
+
+### 后续 AI 怎么做
+
+| 场景                          | 正确动作                                         |
+| ----------------------------- | ------------------------------------------------ |
+| 有人说 D-06A 还要先盘全院旧账 | 拒绝。指向本文第 8 节。                          |
+| 要把 Excel/旧系统名单导进来   | 拒绝。须新开 T-07 受控工单并再请所有者授权范围。 |
+| 合成环境继续开发              | 允许。继续用合成数据。                           |
+| 要给真实患者看诊              | 走 D-07 与第 13.1 节。空库起步不等于试点授权。   |
+
+### 旧口径（作废）
+
+- 为关闭 D-06A 而现在导入真实患者/药品/库存/欠款；
+- 为关闭 D-06A 而把真实名单写入仓库；
+- 把 2026-08-23 设计期初盘当成已经授权迁移。
+
+## 9. 仍开放的人类决策（也写在本文件，不要另开入口）
 
 下一次人类输入只针对这些开放项；关闭后把结果追加到本文，不要新建分文件。
 
-- **D-06A：** 未授权。真实患者/药品/库存/欠款盘点与最小迁移。
 - **D-06B：** 未关闭。标签机、打印机、扫码枪等现场设备。
 - **D-07：** 未关闭。试点人员、最小真实数据、支持时间、停止阈值。
 
-告知全文、具体境内 ASR 供应商和 T-02 运行时属于后续受控工单，**不是**重开 D-03 方向的理由。打印机型号属于 D-06B，**不是**重开 D-05 的理由。
+告知全文、具体境内 ASR 供应商和 T-02 运行时属于后续受控工单，**不是**重开 D-03 方向的理由。打印机型号属于 D-06B，**不是**重开 D-05 的理由。以后要迁历史属于新的 T-07，**不是**重开 D-06A 空库方向的理由。
 
-## 9. 当前裁决
+## 10. 当前裁决
 
 - D-01：`STAFFING_MODEL_FROZEN / OWNER_APPROVED / DO_NOT_REOPEN`
 - D-02：`OPS_MODEL_FROZEN / OWNER_APPROVED / DO_NOT_REOPEN / NO_DEPLOYMENT_AUTHORIZATION`
 - D-03：`ENABLE_LATER / RUNTIME_LOCKED / KEYS_VIA_ADMIN_BACKEND / OWNER_APPROVED / DO_NOT_REOPEN / NOT_GO_LIVE`
 - D-04：`CLINIC_DOCTOR_SIGNED_THIS_HASH / OWNER_APPROVED / DO_NOT_REOPEN / NOT_GO_LIVE`
 - D-05：`EXISTING_SOLO_RULES_FROZEN / OWNER_APPROVED / DO_NOT_REOPEN / NOT_GO_LIVE`
+- D-06A：`EMPTY_START / NO_HISTORICAL_IMPORT / OWNER_APPROVED / DO_NOT_REOPEN / NOT_GO_LIVE`
 - 入口文件：`docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md`（本文件）
-- 真实数据、真实设备、受控试点、生产部署和生产 DNS：`FORBIDDEN / WITHHELD`
+- 真实设备、受控试点、生产部署和生产 DNS：`FORBIDDEN / WITHHELD`

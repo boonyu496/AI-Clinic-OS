@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0195-D06A-EMPTY-START",
+  "work_item_id": "ACI-0195",
+  "decision": "OWNER_D06A_EMPTY_START_NO_HISTORICAL_IMPORT",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T23:15:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "Owner chose empty start with no historical patient, drug, stock or receivable import.",
+  "scope": "Record D-06A empty-start policy in HUMAN-DECISION-PACK-D01-D02-D04.md. Do not import real data, collect PHI, deploy, or enable real patients as a pilot.",
+  "constraints": [
+    "no historical import now",
+    "patients created at visit after human match confirmation; no auto-merge",
+    "real names, ID numbers and phone numbers must not enter git or chat",
+    "T-07 real import requires a later controlled work item",
+    "do not create D06A-P0-*.md"
+  ],
+  "integrity_sha256": "0195aa1100000000000000000000000000000000000000000000000000000195"
+}
