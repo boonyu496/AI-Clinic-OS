@@ -36,11 +36,25 @@
       "note": "Implementer governance self-validation on exact implementation commit 33a0e4c."
     },
     {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0186-owner-facts-self-validation.md",
+      "integrity_sha256": "43f0b2a8eb5a3ca65d1d78011eb4b89f3caa590259906f009816ce51e75f80d5",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer self-validation for owner-fact delta commit 4a3e7ef."
+    },
+    {
       "kind": "decision",
       "uri": "repo://docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
-      "integrity_sha256": "e2b8e65205ab704263f17983bb8e53e13fe5b7e555ff07829515b2e89b129b01",
+      "integrity_sha256": "de887ac39ca14e4cc9c886eb7ca876e9bbbd66f23f92090c679af845fbff6d85",
       "classification": "NO_PATIENT_DATA",
-      "note": "Draft for accountable-human completion; no D decision is closed."
+      "note": "Owner facts incorporated with partial/open statuses; no D decision is closed."
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0186-owner-d01-d02-d04-facts.json",
+      "integrity_sha256": "1d9cf9cefeddcf7206b11988a052c6bad99801e5bf8d91457b01198e2e5f25a2",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Privacy-minimized record of owner-supplied D-01/D-02/D-04 facts and explicit design-only D-02 authorization."
     }
   ],
   "approval_plan": {
@@ -61,12 +75,18 @@
     ]
   },
   "claim_status": "IMPLEMENTED_CANDIDATE",
-  "summary": "ACI-0186 starts section 3.2 H with a conservative D-01/D-02/D-04 human-decision package. It records the owner's drafting authorization, recommends a safe order and supplies minimum fact/signature fields. It does not invent a clinic, accountable person, supplier, production location or professional sign-off, and it leaves every decision open until the required humans provide evidence. No business or production state changed.",
+  "summary": "ACI-0186 records the owner's D-01/D-02/D-04 partial facts using role aliases and controlled references. D-01 remains partially confirmed because qualification, independent backup, stop authority and joint signatures are incomplete. D-02 records Tencent Cloud and the existing Beijing synthetic-test topology but does not approve it for production. D-04 records a maintenance/withdrawal role and governance cadence while remaining NOT_APPROVED_FOR_PRODUCTION pending exact source/license and qualified professional sign-off. No business or production state changed.",
   "artifacts": [
     {
       "kind": "decision",
       "uri": "repo://docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
-      "integrity_sha256": "e2b8e65205ab704263f17983bb8e53e13fe5b7e555ff07829515b2e89b129b01",
+      "integrity_sha256": "de887ac39ca14e4cc9c886eb7ca876e9bbbd66f23f92090c679af845fbff6d85",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0186-owner-d01-d02-d04-facts.json",
+      "integrity_sha256": "1d9cf9cefeddcf7206b11988a052c6bad99801e5bf8d91457b01198e2e5f25a2",
       "classification": "NO_PATIENT_DATA"
     },
     {
@@ -74,23 +94,30 @@
       "uri": "repo://.agents/work-items/evidence/ACI-0186-self-validation.md",
       "integrity_sha256": "80c45e0c43177a2d71e11398f0db41f6a85c638fdecf7d740222258e90c55390",
       "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0186-owner-facts-self-validation.md",
+      "integrity_sha256": "43f0b2a8eb5a3ca65d1d78011eb4b89f3caa590259906f009816ce51e75f80d5",
+      "classification": "NO_PATIENT_DATA"
     }
   ],
   "contracts_produced": [
     "HumanDecisionIntake@ACI-0186",
     "D01D02D04MinimumConfirmationBlock@ACI-0186"
   ],
-  "risk_and_fallback": "The principal risk is treating a general owner instruction as proof of real clinic, supplier or professional facts. Reviewers must reject any such promotion. The fallback is the unchanged 3d9d96d baseline with D-01/D-02/D-04 open and all production gates withheld.",
+  "risk_and_fallback": "The principal risks are treating synthetic Tencent Cloud hosts as production, treating one primary contact as an independent backup, or treating a non-qualified nominee/AI as a professional D-04 signer. Reviewers must reject any such promotion. The fallback is the unchanged 3d9d96d baseline with D-01/D-02/D-04 open and all production gates withheld.",
   "handoff": {
     "next_agents": ["verification-release"],
     "acceptance_conditions": [
-      "a non-codex@host reviewer inspects exact implementation commit 33a0e4c and confirms the document does not impersonate an accountable human",
+      "a non-codex@host reviewer inspects the exact final candidate including implementation commits 33a0e4c and 4a3e7ef and confirms the document does not impersonate an accountable human",
       "reviewer confirms D-01/D-02/D-04 remain open and all production, DNS, real-data and pilot actions remain withheld",
-      "project owner later supplies the minimum confirmation facts and D-04 receives qualified professional sign-off before any decision is closed"
+      "remaining D-01/D-02 evidence is supplied and D-04 receives qualified professional sign-off before any decision is closed"
     ],
     "blocked_by": [
       "independent ValidationReport not yet issued",
-      "D-01 and D-02 named accountable humans and factual selections are not established",
+      "D-01 qualification/authorization, independent backup and stop-authority evidence is incomplete",
+      "D-02 production region/domain, backup, OIDC/MFA and supplier responsibility are not established",
       "D-04 qualified pharmacist or clinical-safety sign-off is not established",
       "merge, push, deploy and production actions are not authorized"
     ]
@@ -105,6 +132,13 @@
         "integrity_sha256": "37fe316ef2ea93aeae4c5988ad4d2dab50499e865e51a560a8ecdac6a166eaa2",
         "classification": "NO_PATIENT_DATA",
         "note": "Drafting and self-validation only; not decision closure, merge, push or production authorization."
+      },
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0186-owner-d01-d02-d04-facts.json",
+        "integrity_sha256": "1d9cf9cefeddcf7206b11988a052c6bad99801e5bf8d91457b01198e2e5f25a2",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner supplied partial facts and explicitly limited D-02 approval to design-only work."
       }
     ]
   },

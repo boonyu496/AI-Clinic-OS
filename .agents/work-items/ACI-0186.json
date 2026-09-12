@@ -54,7 +54,7 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0186.json",
-    "integrity_sha256": "f8a9bd35f6fe735325f99aa8b609e0c50b804da8b866cc6eff9b3b283575ac96"
+    "integrity_sha256": "0a50e9e3cfe3caffb0dd9bf7efb9ac921afef69d605735c771ad27f82b339072"
   },
   "integrity_sha256": "0186aa0100000000000000000000000000000000000000000000000000000186"
 }

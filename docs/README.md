@@ -27,7 +27,7 @@
 | [governance/HANDOFF-PROTOCOL.md](./governance/HANDOFF-PROTOCOL.md)                                       | BASELINE   | 三层交接协议与执行 AI 身份                               |
 | [governance/NEXT-TASK-ROADMAP.md](./governance/NEXT-TASK-ROADMAP.md)                                     | BASELINE   | 下一步任务推荐顺序                                       |
 | [governance/PROJECT-PROGRESS-AND-REMAINING-WORK.md](./governance/PROJECT-PROGRESS-AND-REMAINING-WORK.md) | ASSESSMENT | 当前项目证据等级、未完成执行清单与禁止重复建设项         |
-| [governance/HUMAN-DECISION-PACK-D01-D02-D04.md](./governance/HUMAN-DECISION-PACK-D01-D02-D04.md)         | DRAFT      | D-01/D-02/D-04 推荐方案、最小事实字段与人类签字边界      |
+| [governance/HUMAN-DECISION-PACK-D01-D02-D04.md](./governance/HUMAN-DECISION-PACK-D01-D02-D04.md)         | DRAFT      | D-01/D-02 owner 部分事实、D-04 生产禁用与专业签字边界    |
 | [ADR-INDEX.md](./adr/ADR-INDEX.md)                                                                       | PROPOSED   | Stage 02 决策治理索引                                    |
 
 Doctor Workspace、TCM、Pharmacy、Patient MiniApp 的详细产品规格会在对应 P0/P1 切片开始前创建，避免先写无实现约束的空文档。
