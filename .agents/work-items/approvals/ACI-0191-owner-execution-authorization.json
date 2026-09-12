@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0191-EXEC-20260912",
+  "work_item_id": "ACI-0191",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T21:51:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "我维护这套规则。我接受 这一份 clinic.p0.core v1 和上面那个 hash，用于这 26 种成人口服药，后期会根据中国的药典或者其他的用药公开信息继续完善。目录外和没写进规则的情况继续弃答，不让系统猜。",
+  "scope": "Record the clinic-doctor sign-off of clinic.p0.core v1 contentHash fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b and freeze follow-on D-04 rules so later AIs do not reopen a hospital pharmacy org.",
+  "authorized_actions": [
+    "create ACI-0191 governance records and a durable D-04 sign-off document and machine-readable freeze",
+    "replace D-04 close criteria that implied a hospital pharmacy department or an unbound pharmacopoeia edition before this hash can be signed",
+    "record future first-party structured updates from pharmacopoeia/public sources as requiring a new hash and re-sign",
+    "update governance navigation so later AIs follow the freeze"
+  ],
+  "not_authorized": [
+    "editing clinic-p0-core-v1.json or any Safety Engine rule body",
+    "copying copyrighted package-insert or pharmacopoeia prose",
+    "authorizing a commercial DDI database or LLM-generated rules",
+    "AI signing prescriptions or converting ABSTAIN to PASS",
+    "closing D-03, D-07, pilot, DNS, deploy, merge or push",
+    "modifying business code, ACI-0187, or production infrastructure"
+  ],
+  "final_acceptance_gate": "A non-cursor@host reviewer must confirm the recorded hash matches the locked pack, uncovered cases remain abstain, the freeze is followable, and the candidate does not claim go-live or automatic prescribing.",
+  "integrity_sha256": "0191aa1300000000000000000000000000000000000000000000000000000191"
+}

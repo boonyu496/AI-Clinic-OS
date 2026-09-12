@@ -1305,3 +1305,18 @@
 - 下一步明确动作：由非 `cursor@host` 主体复核本隔离候选；通过后后续 AI 必须遵守冻结文件，禁止新开医院运维工单。未经另行授权禁止 merge、push、deploy、改 DNS 或启动试点。
 - 建议技能：`code-reviewer`、`handoff`。
 
+---
+
+## 2026-09-12 22:10:00 +08:00｜cursor@host｜ACI-0191 D-04 当前规则包会签待独立复核
+
+- 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单提名 `antigravity@host`。
+- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；隔离工作树 `C:/Temp/aci0191-d04-rule-signoff`；分支 `cursor/aci-0191-d04-rule-signoff`；叠放 ACI-0190 `bee55acb5b86d58df68b05813425004ddc968eb5`。未 merge/push/deploy。
+- 任务目标：按本诊所医生书面会签冻结 D-04 当前规则包，并写成后续 AI 可遵守、不得推倒重来的文档工单。
+- 完成结果：本诊所医生维护规则，并接受 `clinic.p0.core` v1 contentHash `fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b`，用于 26 种成人口服药。目录外和未写入规则继续弃答。后期按药典/公开用药信息完善必须新 version/hash 再签。后续 AI 入口 `docs/governance/D04-P0-RULE-PACK-SIGNOFF.md`，`reopen=FORBIDDEN`，不是上线。未改规则包正文。
+- 变更文件：ACI-0191 WorkItem/TaskRequest/AgentOutput/授权/门禁/冻结 JSON/自证/handoff；`D04-P0-RULE-PACK-SIGNOFF.md`；决策包、进度、路线图、docs 索引、交接索引和队列。
+- 实际检查及结果：payload contentHash HASH_MATCH（26 种）；规则包文件无 diff；治理三检 PASS（agents=13、schemas=5、tasks=63）；敏感日志自检与扫描 PASS；Prettier PASS；`git diff --check` PASS；电话号码扫描 PASS。未跑业务测试。
+- 数据归属/权限/审计/临床安全影响：运行时、Medplum/FHIR、ERPNext、权限、审计和 Safety Engine 规则正文不变。未改 DNS、未用真实数据、未启动试点。AI 不能代签方；`BLOCKED` 不可覆盖。
+- 阻塞或剩余风险：缺独立 ValidationReport、最终验收与合入授权；精确药典版次仍未绑定。本会签不是生产就绪。
+- 下一步明确动作：由非 `cursor@host` 主体复核本隔离候选；通过后后续 AI 必须遵守冻结文件，禁止新开药事会工单，禁止改已签 v1。未经另行授权禁止 merge、push、deploy、改 DNS 或启动试点。
+- 建议技能：`code-reviewer`、`handoff`。
+

@@ -29,7 +29,8 @@
 | [governance/PROJECT-PROGRESS-AND-REMAINING-WORK.md](./governance/PROJECT-PROGRESS-AND-REMAINING-WORK.md) | ASSESSMENT | 当前项目证据等级、未完成执行清单与禁止重复建设项              |
 | [governance/D01-P0-STAFFING-MODEL.md](./governance/D01-P0-STAFFING-MODEL.md)                             | DRAFT      | P0 每诊所 1 医+可选护士；所有者已批准，禁止重开为医院编制     |
 | [governance/D02-P0-OPS-MODEL.md](./governance/D02-P0-OPS-MODEL.md)                                       | DRAFT      | P0 兼任+Dex+成都/上海加密备份；所有者已批准，禁止重开医院运维 |
-| [governance/HUMAN-DECISION-PACK-D01-D02-D04.md](./governance/HUMAN-DECISION-PACK-D01-D02-D04.md)         | DRAFT      | D-01/D-02 模型已冻结；D-04 仍待本诊所医生会签                 |
+| [governance/D04-P0-RULE-PACK-SIGNOFF.md](./governance/D04-P0-RULE-PACK-SIGNOFF.md)                       | DRAFT      | P0 clinic.p0.core v1 已由本诊所医生会签；禁止重开药事会       |
+| [governance/HUMAN-DECISION-PACK-D01-D02-D04.md](./governance/HUMAN-DECISION-PACK-D01-D02-D04.md)         | DRAFT      | D-01/D-02 模型已冻结；D-04 当前 hash 已会签，不是上线         |
 | [governance/D02-PRODUCTION-DESIGN-DRAFT.md](./governance/D02-PRODUCTION-DESIGN-DRAFT.md)                 | DRAFT      | D-02 运维模型已冻结；部署与 DNS 仍锁闭                        |
 | [ADR-INDEX.md](./adr/ADR-INDEX.md)                                                                       | PROPOSED   | Stage 02 决策治理索引                                         |
 

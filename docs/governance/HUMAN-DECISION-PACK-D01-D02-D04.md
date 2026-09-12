@@ -1,14 +1,14 @@
 # D-01 / D-02 / D-04 人类决策包
 
-**文档状态：** `OWNER-APPROVED STAFFING AND OPS MODELS PENDING INDEPENDENT REVIEW / PRODUCTION_WITHHELD`
+**文档状态：** `OWNER-APPROVED STAFFING, OPS MODELS AND CURRENT RULE-PACK HASH PENDING INDEPENDENT REVIEW / PRODUCTION_WITHHELD`
 
 日期：2026-09-12
 
-受控工单：ACI-0186（已 ACCEPTED）；ACI-0188（补充事实）；ACI-0189（人员模型冻结）；**ACI-0190（运维模型冻结，禁止重开）**
+受控工单：ACI-0186（已 ACCEPTED）；ACI-0188（补充事实）；ACI-0189（人员模型冻结）；ACI-0190（运维模型冻结）；**ACI-0191（规则包会签，禁止重开药事会）**
 
-权威对照：delivery/dlv00-clean-baseline@93f1db3；本候选叠在 ACI-0189 `381a041` 上
+权威对照：delivery/dlv00-clean-baseline@93f1db3；本候选叠在 ACI-0190 `bee55ac` 上
 
-**后续 AI 必读：** [D01-P0-STAFFING-MODEL.md](./D01-P0-STAFFING-MODEL.md)；[D02-P0-OPS-MODEL.md](./D02-P0-OPS-MODEL.md)
+**后续 AI 必读：** [D01-P0-STAFFING-MODEL.md](./D01-P0-STAFFING-MODEL.md)；[D02-P0-OPS-MODEL.md](./D02-P0-OPS-MODEL.md)；[D04-P0-RULE-PACK-SIGNOFF.md](./D04-P0-RULE-PACK-SIGNOFF.md)
 
 ## 1. 授权解释
 
@@ -19,14 +19,13 @@
 该授权不等于以下事项已经完成：
 
 - T-01 生产 Dex 装配、T-05 恢复演练、改 DNS 或生产切流；
-- 本诊所医生对精确规则包 hash 的 D-04 会签；
 - 运行时 `verifyQualification`、真实试点或正式上线。
 
 ## 2. 推荐执行顺序
 
 1. **D-01 人员模型已冻结：** 每诊所 1 名有证医生，有护士再加护士证，其余职责可兼任。详见 [D01-P0-STAFFING-MODEL.md](./D01-P0-STAFFING-MODEL.md)。禁止重开编制讨论。
 2. **D-02 运维模型已冻结：** 同一人兼任、腾讯云标准条款、成都+上海加密备份、员工 IdP 为 Dex。详见 [D02-P0-OPS-MODEL.md](./D02-P0-OPS-MODEL.md)。禁止重开医院运维编制。本冻结不是部署或改 DNS。
-3. **最后由本诊所医生关闭 D-04：** 对固定规则包版本会签；不要求另设医院药学部。未覆盖场景继续结构化弃答。
+3. **D-04 当前规则包已会签：** 本诊所医生接受 `clinic.p0.core` v1 精确 hash，用于 26 种成人口服药；目录外弃答。详见 [D04-P0-RULE-PACK-SIGNOFF.md](./D04-P0-RULE-PACK-SIGNOFF.md)。以后按药典/公开信息完善必须出新 hash 再签。本会签不是上线。
 
 其他 H 项保持原状态。D-03 未批准时录音/ASR/外部 LLM 保持关闭并使用手工病历；D-06A/B、D-07 在没有真实数据、设备和试点人员前不得提前关闭。
 
@@ -110,7 +109,7 @@ T-01（成都生产 VPC 装配 Dex）和 T-05（合成数据恢复演练）是�
 - `clinic.p0.core` v1 为 `FIRST_PARTY_CLINIC_AUTHORED` 结构化规则快照。
 - 商业 DDI/剂量数据库未授权；LLM 生成规则、复制未授权正文和患者数据进入共享知识均禁止。
 - 规则包以 `rulePackId + version + contentHash` 锁定；缺失、篡改、目录外或上下文不足时必须 `ABSTAIN`/fail-closed。
-- 这些证据没有替代本诊所医生对生产规则包的会签。
+- 这些证据在 ACI-0191 之前不能替代会签；当前 v1 hash 已由本诊所医生签署。新包仍须重新会签。
 
 ### 推荐决策
 
@@ -118,29 +117,42 @@ T-01（成都生产 VPC 装配 Dex）和 T-05（合成数据恢复演练）是�
 - 每次规则包版本或来源变化均重新会签；发生监管更新、安全事件或撤回时立即停用受影响规则并发布新快照。
 - 儿科、妊娠/哺乳、肝肾功能、单位无法换算及目录外药品在未建立专门规则前保持结构化弃答，不得推断 PASS。
 
-### 项目所有者已确认及仍缺证据
+### 已会签的当前快照（所有者/本诊所医生 2026-09-12）
 
-| 字段                | 必填内容                                   | 当前值                                                                      |
-| ------------------- | ------------------------------------------ | --------------------------------------------------------------------------- |
-| 药事/临床安全负责人 | 本诊所医生即可，不要求独立药学部           | P0 维护人可以是 `principal-clinic-lead-01`；精确规则包会签仍缺              |
-| 获批药品目录        | 版本、来源、许可或机构编制依据             | 意向为药典采集；精确版本、合法使用依据与来源链未建立                        |
-| 当前规则包会签      | rulePackId、version、contentHash、逐条结论 | NOT_SIGNED_FOR_PRODUCTION                                                   |
-| 更新频率            | 固定复核周期及监管更新触发机制             | OWNER_DELEGATED：每次规则/来源变更发布前；至少每季度；监管/安全警报立即复核 |
-| 撤回责任            | 发现错误后停用、通知、回归和发布责任人     | 维护/撤回角色已确认；专业判断与发布仍须按职责分离                           |
+- 维护人：本诊所医生，与 D-01 同一人。
+- 已接受：`clinic.p0.core` v1，`contentHash=fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b`，用于包内 26 种成人口服药。
+- 目录外和未写入规则：继续弃答，不让系统猜。
+- 后期可用中国药典或其他公开用药信息做第一方结构化完善；每次必须新 version + 新 hash + 重新会签。精确药典版次仍未绑定。
 
-当前状态：`NOT_APPROVED_FOR_PRODUCTION / CLINIC_DOCTOR_SIGNOFF_REQUIRED`。关闭条件是本诊所医生对精确规则包 hash 会签，而不是先建立药学部编制。AI 不能代签。
+| 字段                | 必填内容（按冻结模型）           | 当前值                                                                                              |
+| ------------------- | -------------------------------- | --------------------------------------------------------------------------------------------------- |
+| 药事/临床安全负责人 | 本诊所医生即可                   | `principal-clinic-lead-01` 会签本包                                                                 |
+| 获批药品目录        | 本会签范围内的 26 种成人口服药   | `clinic.p0.core` v1 `coreDrugCodes`；不是全药典                                                     |
+| 当前规则包会签      | rulePackId、version、contentHash | SIGNED：`clinic.p0.core` / `1` / `fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b` |
+| 更新频率            | 改包即重签                       | 每次规则变更发布前；公开药典/用药信息只作为后续第一方更新来源                                       |
+| 撤回责任            | 发现错误后停用并发布新快照       | 本诊所医生停用/发布；AI 不能代签                                                                    |
+
+当前状态：`CLINIC_DOCTOR_SIGNED_THIS_HASH / OWNER_APPROVED / DO_NOT_REOPEN / NOT_GO_LIVE`。
+
+ACI-0191 已核验该 contentHash 与 `clinic-p0-core-v1.json` 正文一致。改包正文必须另开受控工单。
+
+### 旧口径（作废，禁止再执行）
+
+- 为关闭 D-04 而设立医院药学部或药事会；
+- 为关闭 D-04 而先绑定精确药典版次或购买商业 DDI 库；
+- 为关闭 D-04 而让 AI 代签或把弃答改成 PASS。
 
 ## 6. 本轮确认处理结果与最小剩余输入
 
-D-01 人员模型和 D-02 运维模型均已冻结，不要再收集编制或医院运维材料。下一次人类输入只针对仍开放的决策：
+D-01 人员模型、D-02 运维模型和 D-04 当前规则包会签均已冻结，不要再收集医院编制、医院运维或药事会材料。下一次人类输入只针对仍开放的决策：
 
 - D-01：模型已冻结。不要再要白天第二医生、医院科室或 13.2 上线签字来“补 D-01”。运行时资格校验走 T-01。
 - D-02：模型已冻结。不要再要医院合同、独立值班或 15 分钟 RPO 实测来“补 D-02”。生产 Dex 装配走 T-01；恢复演练走 T-05。
-- D-04：由本诊所医生对精确 `rulePackId + version + contentHash` 会签；补药典精确版本/合法使用依据。不要为此新开医院药学部编制。
+- D-04：当前 hash 已会签。不要再要药学部。按药典/公开信息完善时出新 hash 再签；禁止抄正文、禁止 LLM 编规则。本会签不是上线。
 
 ## 7. 当前裁决
 
 - D-01：`STAFFING_MODEL_FROZEN / OWNER_APPROVED / DO_NOT_REOPEN`
 - D-02：`OPS_MODEL_FROZEN / OWNER_APPROVED / DO_NOT_REOPEN / NO_DEPLOYMENT_AUTHORIZATION`
-- D-04：`NOT_APPROVED_FOR_PRODUCTION / CLINIC_DOCTOR_SIGNOFF_REQUIRED`
+- D-04：`CLINIC_DOCTOR_SIGNED_THIS_HASH / OWNER_APPROVED / DO_NOT_REOPEN / NOT_GO_LIVE`
 - 真实数据、真实设备、受控试点、生产部署和生产 DNS：`FORBIDDEN / WITHHELD`

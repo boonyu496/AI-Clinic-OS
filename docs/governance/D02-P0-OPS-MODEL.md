@@ -57,4 +57,4 @@
 
 ## 5. 本冻结不证明的事
 
-本文件冻结的是 **运维模型与 IdP 选择**，不是生产就绪、不是 T-01/T-05/T-06 已实施、不是试点启动、不是 D-04 关闭。未授权 merge、push、deploy、改 DNS 或导入真实患者数据。
+本文件冻结的是 **运维模型与 IdP 选择**，不是生产就绪、不是 T-01/T-05/T-06 已实施、不是试点启动。D-04 当前规则包会签见 [D04-P0-RULE-PACK-SIGNOFF.md](./D04-P0-RULE-PACK-SIGNOFF.md)。未授权 merge、push、deploy、改 DNS 或导入真实患者数据。

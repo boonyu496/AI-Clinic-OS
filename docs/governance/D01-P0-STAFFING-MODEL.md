@@ -52,4 +52,4 @@
 
 ## 5. 本冻结不证明的事
 
-本文件不是生产就绪、不是试点启动、不是 D-04 关闭。D-02 运维模型由 [D02-P0-OPS-MODEL.md](./D02-P0-OPS-MODEL.md) 冻结，仍不是部署授权。未授权 merge、push、deploy、改 DNS 或导入真实患者数据。
+本文件不是生产就绪、不是试点启动。D-02 运维模型见 [D02-P0-OPS-MODEL.md](./D02-P0-OPS-MODEL.md)；D-04 当前规则包会签见 [D04-P0-RULE-PACK-SIGNOFF.md](./D04-P0-RULE-PACK-SIGNOFF.md)。未授权 merge、push、deploy、改 DNS 或导入真实患者数据。

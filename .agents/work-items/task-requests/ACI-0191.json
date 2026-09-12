@@ -1,0 +1,114 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0191a191-0191-4191-8191-0191a1910001",
+  "work_item_id": "ACI-0191",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "requirements-governance",
+  "correlation_id": "0191a191-0191-4191-9191-0191a1910002",
+  "causation_id": "0191a191-0191-4191-a191-0191a1910003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0191-d04-rule-signoff.json",
+        "integrity_sha256": "a0cd0156e9cdab4551050dcfa340ea238ca7d750d746869fb419ffbf44437cfd",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner as clinic doctor signed clinic.p0.core v1 for 26 adult oral drugs; uncovered cases abstain; later pharmacopoeia/public updates require a new hash."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "a0cd0156e9cdab4551050dcfa340ea238ca7d750d746869fb419ffbf44437cfd"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0191-owner-execution-authorization.json",
+      "integrity_sha256": "4e4cbe39c69eda2932619e37b7c90b8c1db976bfd45bb6c66037f9a0eab3c20a",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "READ_ONLY",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0191-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "human_decision_boundary_check"
+        ]
+      }
+    ]
+  },
+  "objective": "Record the clinic-doctor sign-off of clinic.p0.core v1 contentHash fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b for the 26 adult oral drugs, with uncovered cases remaining abstain. Write a durable follow-me document so later AIs must not reopen a hospital P&T org or edit the signed pack without a new hash and re-sign.",
+  "non_goals": [
+    "Do not edit clinic-p0-core-v1.json or Safety Engine rule bodies",
+    "Do not copy copyrighted package-insert or pharmacopoeia prose",
+    "Do not authorize a commercial DDI database or LLM-generated rules",
+    "Do not let AI sign prescriptions or convert ABSTAIN to PASS",
+    "Do not mark D-03, D-07, pilot or production closed",
+    "Do not change business code, migrations, runtime, DNS, production infrastructure, or the ACI-0187 tree",
+    "Do not merge, push, deploy, use real data or start a real pilot"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/**",
+    "docs/README.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Do not ask later AIs for a hospital pharmacy department to close D-04",
+    "Do not modify the signed v1 pack without a new owner-authorized work item",
+    "Do not claim go-live or automatic prescribing",
+    "Do not perform final acceptance, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0191-owner-execution-authorization.json",
+      "integrity_sha256": "4e4cbe39c69eda2932619e37b7c90b8c1db976bfd45bb6c66037f9a0eab3c20a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/D04-P0-RULE-PACK-SIGNOFF.json",
+      "integrity_sha256": "71da549b35e09ed89a4bf4e51ad64719691c9485dc2d407490ec5f2280caa3c4",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Machine-readable freeze; reopen is FORBIDDEN."
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://services/integration/resources/safety/clinic-p0-core-v1.json",
+      "integrity_sha256": "1137fa764e3fd5c06331739ffe9417fb0ff5b6809f65f1778a1b597f47d92e59",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Signed snapshot file bytes. Payload contentHash remains fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b."
+    }
+  ],
+  "expected_outputs": [
+    "durable D-04 sign-off document later AIs must follow",
+    "machine-readable freeze with reopen FORBIDDEN and go-live withheld",
+    "updated human-decision pack, progress list, roadmap and handoff navigation"
+  ],
+  "acceptance_criteria": [
+    "canonical follow-me file exists at docs/governance/D04-P0-RULE-PACK-SIGNOFF.md",
+    "recorded contentHash matches the locked clinic.p0.core v1 pack",
+    "uncovered and out-of-catalog cases remain abstain",
+    "future pharmacopoeia/public updates require a new hash and re-sign",
+    "the rule-pack JSON is not modified",
+    "Prettier, governance checks, sensitive-log scan and diff checks pass on the exact candidate"
+  ],
+  "fallback": "Discard the isolated governance candidate and retain D-04 as CLINIC_DOCTOR_SIGNOFF_REQUIRED without this hash sign-off.",
+  "integrity_sha256": "0191aa1200000000000000000000000000000000000000000000000000000191"
+}

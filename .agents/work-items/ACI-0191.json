@@ -1,0 +1,61 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0191",
+  "title": "D-04 当前规则包会签：clinic.p0.core v1，禁止重开药事会",
+  "construction_phase": "GOVERNANCE",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "按本诊所医生书面会签冻结 D-04 当前规则包：clinic.p0.core v1 contentHash fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b，用于 26 种成人口服药；目录外弃答。写成后续 AI 必读文件。本会签不是上线。",
+  "non_goals": [
+    "不修改 clinic-p0-core-v1.json 或 Safety Engine 规则正文",
+    "不拷贝说明书/药典版权正文，不引入商业 DDI，不用 LLM 生成规则",
+    "不让 AI 代签方或把弃答改成 PASS",
+    "不在本工单关闭 D-03、D-07、试点或生产",
+    "不修改业务代码、临床政策、迁移、运行时、ACI-0187 隔离树或生产基础设施",
+    "不 merge、push、deploy、改 DNS、使用真实数据或启动真实试点"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/**",
+    "docs/README.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止要求后续 AI 补医院药学部来关闭 D-04",
+    "禁止在无新授权时修改已会签的 v1 包",
+    "禁止宣称上线或自动开方",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "存在 docs/governance/D04-P0-RULE-PACK-SIGNOFF.md 作为后续 AI 入口",
+    "记录的 contentHash 与锁定规则包一致",
+    "目录外和未写入规则保持弃答",
+    "后续药典/公开信息完善必须新 hash 再签",
+    "规则包 JSON 未被修改",
+    "候选通过 Prettier、治理三检、敏感日志和 diff/scope 检查"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0191-d04-rule-signoff.json",
+    "integrity_sha256": "a0cd0156e9cdab4551050dcfa340ea238ca7d750d746869fb419ffbf44437cfd"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0191.json",
+    "integrity_sha256": "76b1d33000f71c06db7b804658bbc56b9893db0152496e4d379706fe49b55112"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0191.json",
+    "integrity_sha256": "4625e483ed53029715ef3eac6075d886e5cf499fd341b840767b79df28838077"
+  },
+  "notes": "D-04 current hash is CLINIC_DOCTOR_SIGNED / FROZEN / DO_NOT_REOPEN / NOT_GO_LIVE. Independent review must be a non-cursor@host principal. Canonical later-AI entry: docs/governance/D04-P0-RULE-PACK-SIGNOFF.md.",
+  "integrity_sha256": "0191aa0100000000000000000000000000000000000000000000000000000191"
+}

@@ -389,3 +389,11 @@
 | ACI-0190 | 冻结兼任+腾讯云标准条款+成都/上海加密备份+Dex，写成后续 AI 必读文件，禁止重开医院运维 | 1    | ACI-0189 | `.agents/work-items/**`、`docs/governance/**`、`docs/README.md` | HIGH | **AWAITING_VALIDATION**：待非 cursor@host 独立复核；不是部署授权；未授权 merge/push/deploy。 |
 
 注：后续 AI 领取 IdP/备份/DNS/值守任务前必须先读 `docs/governance/D02-P0-OPS-MODEL.md`。不修改 ACI-0187。实验室 Dex 不是生产 Dex。
+
+## 43. D-04 当前规则包会签（ACI-0191）
+
+| ID       | 目标（单一治理结果）                                                                      | 天数 | 依赖     | 允许修改路径（概要）                                            | 风险 | 人类门禁与合入裁定                                                                                     |
+| -------- | ----------------------------------------------------------------------------------------- | ---- | -------- | --------------------------------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------ |
+| ACI-0191 | 登记本诊所医生对 clinic.p0.core v1 精确 hash 的会签，写成后续 AI 必读文件，禁止重开药事会 | 1    | ACI-0190 | `.agents/work-items/**`、`docs/governance/**`、`docs/README.md` | HIGH | **AWAITING_VALIDATION**：待非 cursor@host 独立复核；不改规则正文；不是上线；未授权 merge/push/deploy。 |
+
+注：后续 AI 领取规则/药典/DDI 任务前必须先读 `docs/governance/D04-P0-RULE-PACK-SIGNOFF.md`。不修改 ACI-0187 或 `clinic-p0-core-v1.json`。

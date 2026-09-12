@@ -3,7 +3,7 @@
 状态：CURRENT GOVERNANCE INDEX
 核对基线：delivery/dlv00-clean-baseline@93f1db322a44efe14718eaccccf3266430e91ddb
 核对时间：2026-09-12
-当前治理候选：ACI-0190 D-02 运维模型冻结 AWAITING_VALIDATION
+当前治理候选：ACI-0191 D-04 规则包会签 AWAITING_VALIDATION
 
 本文件只提供当前导航，不替代 WorkItem、ValidationReport、owner-final-acceptance 或 AI-HANDOFF.md。状态冲突时按 AGENTS.md 的真相链重新核对。重写前的重复/陈旧索引已完整保存在 ../evidence/ACI-0185-pre-reconciliation-handoff-index.md，Git 历史未删除。
 
@@ -11,6 +11,7 @@
 
 | Task ID  | WorkItem 状态       | 当前治理结论                                                                                                                  |
 | -------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| ACI-0191 | AWAITING_VALIDATION | D-04 当前 `clinic.p0.core` v1 hash 已由本诊所医生会签；目录外弃答；禁止重开药事会；不是上线；待非 cursor@host 复核            |
 | ACI-0190 | AWAITING_VALIDATION | D-02 P0 运维模型已冻结（兼任、腾讯云标准条款、成都+上海加密备份、Dex）；禁止重开医院运维；不是部署授权；待非 cursor@host 复核 |
 | ACI-0189 | AWAITING_VALIDATION | D-01 P0 人员模型已冻结（1 医+可选护士，可兼任）；禁止后续 AI 重开医院编制；待非 cursor@host 复核                              |
 | ACI-0188 | AWAITING_VALIDATION | D-01 夜间升级链与任职授权事实仍有效；编制口径以 ACI-0189 为准                                                                 |
@@ -91,7 +92,7 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 ## 当前安全下一步
 
-1. 由非 `cursor@host` 主体独立复核 ACI-0190；通过后后续 AI 必须遵守 `docs/governance/D02-P0-OPS-MODEL.md`，禁止重开医院运维，且不得把本冻结当成部署授权。
-2. ACI-0189 人员模型冻结仍待独立复核；两份冻结可并行后置复核。
-3. D-04 由本诊所医生会签精确规则包（不新开药学部）。T-01/T-05 须另开受控工单。
+1. 由非 `cursor@host` 主体独立复核 ACI-0191；确认 recorded contentHash 与 `clinic-p0-core-v1.json` 一致、规则正文未改、目录外仍弃答、未宣称上线。
+2. ACI-0189/0190 冻结仍待独立复核，可后置并行。后续 AI 必须遵守三份冻结文件。
+3. T-01/T-05 须另开受控工单。D-03 未批准则保持手工病历。
 4. 未经另行书面授权禁止 push origin、deploy、改 DNS 或启动试点。

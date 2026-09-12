@@ -1,0 +1,151 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0191a191-0191-4191-b191-0191a1910010",
+  "work_item_id": "ACI-0191",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "requirements-governance",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0191a191-0191-4191-9191-0191a1910002",
+  "causation_id": "0191a191-0191-4191-8191-0191a1910001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0191-d04-rule-signoff.json",
+        "integrity_sha256": "a0cd0156e9cdab4551050dcfa340ea238ca7d750d746869fb419ffbf44437cfd",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner as clinic doctor signed the exact current rule-pack hash."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "a0cd0156e9cdab4551050dcfa340ea238ca7d750d746869fb419ffbf44437cfd"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0191-self-validation.md",
+      "integrity_sha256": "46ec8d5bad94c55933c7694ee75dcf9a12768afcbfcc69afd24e2080fe5d61f7",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer governance self-validation including contentHash match."
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://docs/governance/D04-P0-RULE-PACK-SIGNOFF.md",
+      "integrity_sha256": "7dceaf6276b60f01efd32a03bd4cdeb04c6983452d4c741a7412907b9d34ec22",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Canonical later-AI entry."
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/D04-P0-RULE-PACK-SIGNOFF.json",
+      "integrity_sha256": "71da549b35e09ed89a4bf4e51ad64719691c9485dc2d407490ec5f2280caa3c4",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Machine-readable freeze; reopen FORBIDDEN; go-live withheld."
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://services/integration/resources/safety/clinic-p0-core-v1.json",
+      "integrity_sha256": "1137fa764e3fd5c06331739ffe9417fb0ff5b6809f65f1778a1b597f47d92e59",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Unmodified signed snapshot. Payload contentHash fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0191-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "human_decision_boundary_check"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0191 records the clinic-doctor sign-off of clinic.p0.core v1 contentHash fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b for 26 adult oral drugs. Out-of-catalog and unwritten rules stay abstain. Later pharmacopoeia or public-source improvements require a new version, hash and re-sign. Later AIs must follow docs/governance/D04-P0-RULE-PACK-SIGNOFF.md. The rule-pack JSON was not modified. This is not go-live, automatic prescribing, or a hospital P&T org.",
+  "artifacts": [
+    {
+      "kind": "decision",
+      "uri": "repo://docs/governance/D04-P0-RULE-PACK-SIGNOFF.md",
+      "integrity_sha256": "7dceaf6276b60f01efd32a03bd4cdeb04c6983452d4c741a7412907b9d34ec22",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/D04-P0-RULE-PACK-SIGNOFF.json",
+      "integrity_sha256": "71da549b35e09ed89a4bf4e51ad64719691c9485dc2d407490ec5f2280caa3c4",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0191-self-validation.md",
+      "integrity_sha256": "46ec8d5bad94c55933c7694ee75dcf9a12768afcbfcc69afd24e2080fe5d61f7",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "D04ClinicP0CoreV1Signed@ACI-0191",
+    "D04DoNotReopenHospitalPNT@ACI-0191"
+  ],
+  "risk_and_fallback": "The principal risks are later AIs reopening D-04 as a hospital P&T, editing the signed v1 pack, converting abstain to PASS, copying copyrighted insert text, or treating this as go-live. Reviewers must reject any such promotion. The fallback is D-04 remaining unsigned.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-cursor@host reviewer confirms the recorded contentHash matches the locked pack and the JSON file was not modified",
+      "reviewer confirms uncovered cases remain abstain and AI cannot sign",
+      "reviewer confirms this is not go-live"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not yet issued",
+      "merge, push, deploy and production actions are not authorized"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0191-owner-execution-authorization.json",
+        "integrity_sha256": "4e4cbe39c69eda2932619e37b7c90b8c1db976bfd45bb6c66037f9a0eab3c20a",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Sign-off recording and self-validation only; not go-live, merge, push or production authorization."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "9de3d5f4038314341b5d082ebdacb3a5a2a0821c2f4c0b3c9809b50edc61c319",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "693b9c8f0fe6389dc251fdd04d421b3e69d4fb3f3aa1fe550d3106a01b4801f9",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "f15585ad5c758ecff78e8538b2dd99c1bd4a9d4b4045ce5da1f602b26a79570e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0191ae0100000000000000000000000000000000000000000000000000000191"
+}

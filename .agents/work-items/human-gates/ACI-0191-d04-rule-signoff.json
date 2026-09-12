@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0191-D04-RULE-PACK-SIGNOFF",
+  "work_item_id": "ACI-0191",
+  "decision": "OWNER_CLINIC_DOCTOR_SIGNED_THIS_HASH_DO_NOT_REOPEN",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T21:51:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "Owner as clinic doctor: I maintain these rules; I accept clinic.p0.core v1 and the stated hash for the 26 adult oral drugs; later improvements may use Chinese pharmacopoeia or other public medication information; out-of-catalog and unwritten rules stay abstain; the system must not guess.",
+  "scope": "Record D-04 clinic-doctor sign-off of the exact current rule-pack hash. Do not edit the rule pack, deploy, or enable real patients.",
+  "constraints": [
+    "later AIs must follow the freeze file and MUST NOT reopen D-04 as a hospital P&T org",
+    "future pharmacopoeia/public-source updates require a new version, hash and re-sign",
+    "LLM-generated rules and copyrighted insert prose remain forbidden",
+    "this sign-off is not go-live or automatic prescribing"
+  ],
+  "integrity_sha256": "0191aa1100000000000000000000000000000000000000000000000000000191"
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "D04-P0-RULE-PACK-SIGNOFF",
+  "decision_id": "D-04",
+  "work_item_id": "ACI-0191",
+  "status": "CLINIC_DOCTOR_SIGNED_THIS_HASH_DO_NOT_REOPEN",
+  "reopen": "FORBIDDEN",
+  "go_live": "WITHHELD",
+  "approved_at": "2026-09-12T21:51:00+08:00",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "signer_role": "clinic_doctor_same_as_principal_clinic_lead_01",
+  "canonical_doc": "repo://docs/governance/D04-P0-RULE-PACK-SIGNOFF.md",
+  "rule_pack": {
+    "rulePackId": "clinic.p0.core",
+    "rulePackVersion": "1",
+    "contentHash": "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b",
+    "license": "FIRST_PARTY_CLINIC_AUTHORED",
+    "resource": "repo://services/integration/resources/safety/clinic-p0-core-v1.json",
+    "adult_oral_catalog_size": 26,
+    "hash_verified_in_aci0191": true
+  },
+  "coverage_policy": {
+    "signed_scope": "THE_26_ADULT_ORAL_DRUGS_IN_THIS_PACK",
+    "out_of_catalog": "ABSTAIN_DO_NOT_GUESS",
+    "unwritten_rules": "ABSTAIN_DO_NOT_GUESS",
+    "blocked_not_overridable": true,
+    "pass_still_requires_explicit_clinician_sign": true
+  },
+  "future_updates": {
+    "sources_allowed": [
+      "Chinese pharmacopoeia structured constraints",
+      "other public medication information as first-party structured rules"
+    ],
+    "exact_pharmacopoeia_edition": "NOT_BOUND",
+    "requires_new_version_and_hash_and_resign": true,
+    "llm_generated_rules": "FORBIDDEN",
+    "copyrighted_insert_prose": "NOT_COPIED",
+    "commercial_ddi_database": "NOT_AUTHORIZED"
+  },
+  "follow_on_ai_rules": [
+    "Read docs/governance/D04-P0-RULE-PACK-SIGNOFF.md before any D-04, Safety Engine rule, pharmacopoeia or DDI task.",
+    "Do not open a hospital pharmacy/P&T work item to redo D-04.",
+    "Do not edit clinic-p0-core-v1.json without a new owner-authorized work item and a new doctor sign-off of the new hash.",
+    "Do not treat this sign-off as go-live, deploy, or real-patient authorization.",
+    "Do not let AI sign prescriptions or invent missing rules."
+  ],
+  "integrity_sha256": "0191aa0100000000000000000000000000000000000000000000000000000191"
+}
