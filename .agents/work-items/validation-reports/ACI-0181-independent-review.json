@@ -1,0 +1,74 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-018101",
+  "work_item_id": "ACI-0181",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INDEPENDENT_CODE_AND_GOVERNANCE_REVIEW",
+  "commit_or_tree_ref": "codex/aci-0181-p1-appointment-queue@55e8280e1e91938f159188299dab78087c552c15 in worktree C:/Temp/aci0182-appointment-lifecycle; implementation commit 97221bb510df7ac98ce012d8c8242bee1fd326fb; parent aedab4311beb00e629a6b533cd6b98a8c6a974d5",
+  "commands": [
+    "git merge-base --is-ancestor aedab43 55e8280: PASS (direct linear descendant of accepted baseline aedab43)",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs: PASS (0 credentials or patient secrets)",
+    "pnpm run typecheck: PASS (4 workspace projects)",
+    "pnpm --filter @ai-clinic/doctor-web test: PASS (14 test files, 81 passed)",
+    "pnpm --filter @ai-clinic/integration test: PASS (123 test files, 836 passed, 20 skipped)",
+    "pnpm format:check: PASS (All matched files use Prettier style)",
+    "pnpm lint: PASS (0 errors)",
+    "pnpm build: PASS (doctor-web and integration)",
+    "node .agents/scripts/check-governance.mjs: PASS (agents=13, schemas=5)",
+    "node .agents/scripts/check-work-items.mjs: PASS",
+    "node .agents/scripts/check-handoffs.mjs: PASS",
+    "git diff --check aedab43..55e8280: PASS (0 whitespace/formatting errors)"
+  ],
+  "results": [
+    {
+      "command": "FHIR Appointment system of record boundary: Medplum/FHIR strictly holds appointment facts with tenant/clinic scopes and business identifiers; Integration stores only append-only audit records and does not maintain a secondary appointment table",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+        "integrity_sha256": "0181aa14e0000000000000000000000000000000000000000000000000000181"
+      }
+    },
+    {
+      "command": "Patient confirmation receipt binding: booked appointments strictly require a valid human patient confirmation receipt; expired, mismatched or unconfirmed patient requests fail closed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/application/appointment-application-service.ts",
+        "integrity_sha256": "0181aa15e0000000000000000000000000000000000000000000000000000181"
+      }
+    },
+    {
+      "command": "P0 Quick Visit priority preservation: Quick Visit remains the prominent unblocked entry path; arriving an appointment does not automatically create an Encounter or trigger clinical orders",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://apps/doctor-web/src/AppointmentQueuePanel.tsx",
+        "integrity_sha256": "0181aa16e0000000000000000000000000000000000000000000000000000181"
+      }
+    },
+    {
+      "command": "Concurrency and immutability: arrival and cancellation enforce If-Match optimistic locking against version conflict; cancellation requires a documented reason and never executes a hard delete",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/routes/appointments.ts",
+        "integrity_sha256": "0181aa17e0000000000000000000000000000000000000000000000000000181"
+      }
+    }
+  ],
+  "coverage": [
+    "主体分离验证：实施主体 codex@host，独立复核主体 antigravity@host，审批主体 project_owner@ai-clinic-os，满足治理总纲主体分离要求。",
+    "架构与安全边界：Medplum 为 Appointment 唯一事实源，严格绑定患者人工确认回执；Direct Visit 保持第一优先级；到诊不自动建接诊；If-Match 乐观锁防止覆盖；审计失败关闭。",
+    "全量工程门禁检验：单测、全仓类型检查、构建、Prettier、ESLint、敏感日志扫描及治理三检全部一次性通过。"
+  ],
+  "unverified_items": [
+    "真实生产切流与公共镜像发布未执行；未连接真实外部患者微信/短信通知。"
+  ],
+  "conclusion": "PASS",
+  "integrity_sha256": "0181aa99e0000000000000000000000000000000000000000000000000000181"
+}

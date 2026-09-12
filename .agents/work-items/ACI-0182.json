@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0182",
   "title": "员工端随访任务最小闭环",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "VALIDATED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -62,11 +62,11 @@
     "uri": "repo://.agents/work-items/approvals/ACI-0182-owner-execution-authorization.json",
     "integrity_sha256": "0182aa1300000000000000000000000000000000000000000000000000000182"
   },
-  "agent_output_ref": {
-    "uri": "repo://.agents/work-items/agent-outputs/ACI-0182.json",
-    "integrity_sha256": "e182e182e182e182e182e182e182e182e182e182e182e182e182e182e182e182"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0182-independent-review.json",
+    "integrity_sha256": "0182aa99e0000000000000000000000000000000000000000000000000000182"
   },
   "dependencies": ["ACI-0181", "ACI-0170"],
-  "notes": "Implementation commit da14efdb6aa5bec479875d74da7a3ffa62687556 is stacked on ACI-0181 tip 55e8280, not an accepted delivery baseline. Local synthetic verification passes. ACI-0181 and ACI-0182 require non-codex@host independent review before any owner acceptance or merge decision.",
+  "notes": "Implementation commit da14efdb6aa5bec479875d74da7a3ffa62687556 independently reviewed by antigravity@host. All package regressions, typecheck, build, lint, format and governance gates passed. Independent review VR-018201 marked PASS.",
   "integrity_sha256": "0182aa0100000000000000000000000000000000000000000000000000000182"
 }

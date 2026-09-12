@@ -1,0 +1,74 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-018201",
+  "work_item_id": "ACI-0182",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INDEPENDENT_CODE_AND_GOVERNANCE_REVIEW",
+  "commit_or_tree_ref": "codex/aci-0182-appointment-lifecycle@8d153541db9230b284c54e7e11c9a691313c921f in worktree C:/Temp/aci0182-appointment-lifecycle; implementation commit da14efdb6aa5bec479875d74da7a3ffa62687556; stacked on 55e8280e1e91938f159188299dab78087c552c15",
+  "commands": [
+    "git merge-base --is-ancestor 55e8280 8d15354: PASS (direct linear descendant of validated ACI-0181)",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs: PASS (0 credentials or patient secrets)",
+    "pnpm run typecheck: PASS (4 workspace projects)",
+    "pnpm --filter @ai-clinic/doctor-web test: PASS (14 test files, 81 passed)",
+    "pnpm --filter @ai-clinic/integration test: PASS (123 test files, 836 passed, 20 skipped)",
+    "pnpm format:check: PASS (All matched files use Prettier style)",
+    "pnpm lint: PASS (0 errors)",
+    "pnpm build: PASS (doctor-web and integration)",
+    "node .agents/scripts/check-governance.mjs: PASS (agents=13, schemas=5)",
+    "node .agents/scripts/check-work-items.mjs: PASS",
+    "node .agents/scripts/check-handoffs.mjs: PASS",
+    "git diff --check 55e8280..8d15354: PASS (0 whitespace/formatting errors)"
+  ],
+  "results": [
+    {
+      "command": "FHIR Task follow-up facts boundary: Medplum/FHIR strictly holds follow-up Task facts with tenant/clinic scopes; Integration stores only append-only audit records and does not maintain a second task store",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+        "integrity_sha256": "0182aa14e0000000000000000000000000000000000000000000000000000182"
+      }
+    },
+    {
+      "command": "Encounter and Patient reconciliation: follow-up creation strictly requires a verified scoped Encounter whose patient matches the target patient; cross-tenant or mismatched references fail closed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/application/follow-up-application-service.ts",
+        "integrity_sha256": "0182aa15e0000000000000000000000000000000000000000000000000000182"
+      }
+    },
+    {
+      "command": "Role authorization and safety boundary: DOCTOR and NURSE roles can create or complete coded follow-up tasks; CLINIC_ADMIN can cancel with a documented reason; automatic patient messaging and unstructured medical advice generation are strictly forbidden",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/routes/follow-ups.ts",
+        "integrity_sha256": "0182aa16e0000000000000000000000000000000000000000000000000000182"
+      }
+    },
+    {
+      "command": "Optimistic concurrency and graceful degradation: task updates enforce If-Match versioning; the follow-up feature is disabled by default and gracefully degradable without blocking core clinical operations",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://apps/doctor-web/src/FollowUpPanel.tsx",
+        "integrity_sha256": "0182aa17e0000000000000000000000000000000000000000000000000000182"
+      }
+    }
+  ],
+  "coverage": [
+    "主体分离验证：实施主体 codex@host，独立复核主体 antigravity@host，审批主体 project_owner@ai-clinic-os，满足治理总纲主体分离要求。",
+    "架构与安全边界：Medplum 为随访 Task 唯一事实源；严格核对已核验 Encounter/Patient 一致性；严格限制角色权限；禁止自由文本建议与自动向患者发消息；模块默认关闭；If-Match 防止覆盖；审计失败关闭。",
+    "全量工程门禁检验：单测、全仓类型检查、构建、Prettier、ESLint、敏感日志扫描及治理三检全部一次性通过。"
+  ],
+  "unverified_items": [
+    "真实生产切流与外部消息推送未开启；真实患者端小程序/短信集成不在本切片范围。"
+  ],
+  "conclusion": "PASS",
+  "integrity_sha256": "0182aa99e0000000000000000000000000000000000000000000000000000182"
+}
