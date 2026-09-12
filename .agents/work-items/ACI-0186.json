@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0186",
   "title": "D-01 D-02 D-04 人类决策流程启动与最小签字包",
   "construction_phase": "GOVERNANCE",
-  "status": "AWAITING_VALIDATION",
+  "status": "VALIDATED_CANDIDATE",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -43,7 +43,7 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "codex@host",
-  "validation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
     "uri": "repo://.agents/work-items/human-gates/ACI-0186-human-decision-intake.json",
@@ -56,6 +56,10 @@
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0186.json",
     "integrity_sha256": "620808dc34f8639f033ece0fa313c6f2136ad2bf7731935f68d33615827e9525"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0186-independent-review.json",
+    "integrity_sha256": "011c4ce0017000b2869715505d4aefacb3c96a968a95e7d0b498b9f7760acdf4"
   },
   "integrity_sha256": "0186aa0100000000000000000000000000000000000000000000000000000186"
 }

@@ -9,28 +9,28 @@
 
 ## 当前未关闭 WorkItem
 
-| Task ID  | WorkItem 状态       | 当前治理结论                                                                                          |
-| -------- | ------------------- | ----------------------------------------------------------------------------------------------------- |
-| ACI-0186 | AWAITING_VALIDATION | D-02 设计方向已获 owner 批准但证据仍开放；D-01/D-02/D-04 均未关闭；待非 codex@host 独立复核           |
-| ACI-0185 | ACCEPTED            | VR-018501 PASS（antigravity@host 独立复核）；所有者最终人工验收并授权本地合入交付基线；未 push/deploy |
-| ACI-0180 | VALIDATED_CANDIDATE | VR PASS 且本地已合入，但交付基线内缺 owner-final-acceptance；保持现状                                 |
-| ACI-0181 | VALIDATED_CANDIDATE | VR PASS 且本地已合入，但交付基线内缺 owner-final-acceptance；保持现状                                 |
-| ACI-0182 | VALIDATED_CANDIDATE | VR PASS 且本地已合入，但交付基线内缺 owner-final-acceptance；保持现状                                 |
-| ACI-0103 | AWAITING_VALIDATION | 已被后续正式病历链覆盖；无最终验收文件，不提升状态，待所有者决定归档处置                              |
-| ACI-0120 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                |
-| ACI-0121 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                |
-| ACI-0122 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                |
-| ACI-0123 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                |
-| ACI-0124 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                |
-| ACI-0135 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                |
-| ACI-0136 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                |
-| ACI-0137 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                |
-| ACI-0138 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                |
-| ACI-0101 | DRAFT               | 历史差异冻结，不是可直接实施的新功能                                                                  |
-| ACI-0104 | DRAFT               | 已被现行正式病历确认/补正链替代；保持阻断                                                             |
-| ACI-0106 | BLOCKED             | 远程治理需所有者单独授权；本候选不执行 push                                                           |
-| ACI-0105 | DONE                | 旧生命周期状态；不重开                                                                                |
-| ACI-0107 | DONE                | 旧生命周期状态；后续身份基线由 ACI-0143 持有                                                          |
+| Task ID  | WorkItem 状态       | 当前治理结论                                                                                                        |
+| -------- | ------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| ACI-0186 | VALIDATED_CANDIDATE | VR-018601 PASS（cursor@host）；D-02 设计方向已获 owner 批准但证据仍开放；D-01/D-02/D-04 均未关闭；待 owner 最终验收 |
+| ACI-0185 | ACCEPTED            | VR-018501 PASS（antigravity@host 独立复核）；所有者最终人工验收并授权本地合入交付基线；未 push/deploy               |
+| ACI-0180 | VALIDATED_CANDIDATE | VR PASS 且本地已合入，但交付基线内缺 owner-final-acceptance；保持现状                                               |
+| ACI-0181 | VALIDATED_CANDIDATE | VR PASS 且本地已合入，但交付基线内缺 owner-final-acceptance；保持现状                                               |
+| ACI-0182 | VALIDATED_CANDIDATE | VR PASS 且本地已合入，但交付基线内缺 owner-final-acceptance；保持现状                                               |
+| ACI-0103 | AWAITING_VALIDATION | 已被后续正式病历链覆盖；无最终验收文件，不提升状态，待所有者决定归档处置                                            |
+| ACI-0120 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                              |
+| ACI-0121 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                              |
+| ACI-0122 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                              |
+| ACI-0123 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                              |
+| ACI-0124 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                              |
+| ACI-0135 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                              |
+| ACI-0136 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                              |
+| ACI-0137 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                              |
+| ACI-0138 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                              |
+| ACI-0101 | DRAFT               | 历史差异冻结，不是可直接实施的新功能                                                                                |
+| ACI-0104 | DRAFT               | 已被现行正式病历确认/补正链替代；保持阻断                                                                           |
+| ACI-0106 | BLOCKED             | 远程治理需所有者单独授权；本候选不执行 push                                                                         |
+| ACI-0105 | DONE                | 旧生命周期状态；不重开                                                                                              |
+| ACI-0107 | DONE                | 旧生命周期状态；后续身份基线由 ACI-0143 持有                                                                        |
 
 ## 已有最终验收记录的当前 WorkItem
 
@@ -88,6 +88,6 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 ## 当前安全下一步
 
-1. 非 codex@host 主体独立复核 ACI-0186 精确候选并签发 ValidationReport。
+1. 项目所有者决定是否接受 VR-018601 并对 exact candidate `4f47cdd` 做最终验收与本地合入。
 2. 确认替补联系方式/权限；为 D-02 选定 IdP 并补合同、职责和恢复证据；核验 D-04 候选资格后完成精确规则包专业会签。
-3. 在三项决策关闭且后续技术工单验收前，生产、真实数据和真实试点保持禁止。
+3. 在三项决策关闭且后续技术工单验收前，生产、真实数据和真实试点保持禁止。未经另行授权禁止 merge、push、deploy。

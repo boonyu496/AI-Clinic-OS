@@ -1228,3 +1228,18 @@
 - 阻塞或剩余风险：非实施者独立 ValidationReport 未完成；D-01 替补权限/资格、D-02 具体 IdP/合同/职责/恢复证据、D-04 候选资格与精确规则包专业会签仍缺；未授权最终验收、merge、push 或 deploy。
 - 下一步明确动作：由非 `codex@host` 主体复核精确范围 `3d9d96d..codex/aci-0186-human-decisions` 并签发独立 ValidationReport；通过后仍需所有者另行决定最终验收与本地合入。
 - 建议技能：`code-reviewer`、`handoff`。
+
+---
+
+## 2026-09-12 19:16:44 +08:00｜cursor@host｜ACI-0186 独立复核 VR-018601 PASS
+
+- 执行 AI 身份：`cursor@host`（独立复核者）；实施者 `codex@host`；审批人 `project_owner@ai-clinic-os`。工单原提名 `antigravity@host`，本轮由项目所有者改派 `cursor@host`。
+- 状态：`VALIDATED_CANDIDATE / independent ValidationReport PASS`；复核对象精确范围 `3d9d96d727e31f2cd93824c8f75a39c5a87a0808..4f47cdd34bbc98869992f5525bccbf067bab6188`；隔离工作树 `C:/Temp/aci0186-human-decisions`；分支 `codex/aci-0186-human-decisions`。未 merge/push/deploy，不是 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 任务目标：逐文件独立复核 D-02 设计批准边界、全部 repo 引用哈希、D-01/D-02/D-04 未关闭状态及生产禁令；重跑治理三检、敏感扫描、Prettier 与 diff-check；通过后签发独立 ValidationReport。
+- 完成结果：签发 `VR-018601` 结论 `PASS`。D-02 仅冻结成都 `ap-chengdu`、上海 `ap-shanghai`、`clinic.boonai.cn` 候选、OIDC+PKCE+TOTP 与 P0 15 分钟响应的设计方向，仍为 `EVIDENCE_OPEN / NOT_CLOSED`。D-01 仍为 `OWNER_CONFIRMED_PARTIAL / NOT_CLOSED`；D-04 仍为 `NOT_APPROVED_FOR_PRODUCTION`。北京双主机保持合成测试。
+- 变更文件：`.agents/work-items/validation-reports/ACI-0186-independent-review.json`、`.agents/work-items/ACI-0186.json`、`.agents/work-items/handoffs/ACI-0186.md`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md`、本交接。未修改被审决策正文或业务代码。
+- 实际检查及结果：祖先检查 PASS；20 个文件均在 allowed_paths；`git diff --check 3d9d96d..4f47cdd` PASS；repo 引用哈希 27 项现用引用全部匹配，TaskRequest 对进度文件的输入哈希锁定基线 `3d9d96d` blob `02b46b95...`；治理三检 PASS（agents=13、schemas=5、tasks=59）；敏感日志自检与扫描 PASS；候选与复核文件 Prettier PASS。未跑业务测试、浏览器 E2E、真实平台集成或恢复演练。
+- 数据归属/权限/审计/临床安全影响：运行时、Medplum/FHIR、ERPNext、权限、审计和 Safety Engine 均不变；未购买或修改云资源，未登录服务器，未改 DNS，未签发/部署证书，未用真实数据，未启动试点。
+- 阻塞或剩余风险：D-01 替补权限/资格、D-02 具体 IdP/合同/职责/恢复证据、D-04 资格与精确规则包专业会签仍缺；所有者最终验收、merge、push、deploy 未授权。
+- 下一步明确动作：由项目所有者决定是否对 exact candidate `4f47cdd` / VR-018601 做最终验收与本地合入；未经另行书面授权禁止 merge、push、deploy、改 DNS 或启动试点。
+- 建议技能：`handoff`。

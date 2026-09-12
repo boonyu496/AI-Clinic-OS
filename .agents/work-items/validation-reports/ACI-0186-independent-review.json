@@ -1,0 +1,123 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-018601",
+  "work_item_id": "ACI-0186",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "codex/aci-0186-human-decisions@4f47cdd34bbc98869992f5525bccbf067bab6188 reviewed in worktree C:/Temp/aci0186-human-decisions; range 3d9d96d727e31f2cd93824c8f75a39c5a87a0808..4f47cdd34bbc98869992f5525bccbf067bab6188; implementation commits 33a0e4c, 4a3e7ef, 2a5ddd6, 5378128, 1d8b351",
+  "commands": [
+    "git -C C:/Temp/aci0186-human-decisions rev-parse HEAD: 4f47cdd34bbc98869992f5525bccbf067bab6188",
+    "git merge-base --is-ancestor 3d9d96d727e31f2cd93824c8f75a39c5a87a0808 4f47cdd34bbc98869992f5525bccbf067bab6188: PASS",
+    "git diff --name-only 3d9d96d..4f47cdd: 20 files, all inside ACI-0186 allowed_paths; no business/runtime/migration files",
+    "git diff --check 3d9d96d727e31f2cd93824c8f75a39c5a87a0808 4f47cdd34bbc98869992f5525bccbf067bab6188: PASS",
+    "independent repo:// hash audit of WorkItem/AgentOutput/TaskRequest refs: 27 current refs MATCH; TaskRequest.inputs[2] correctly pins baseline 3d9d96d blob 02b46b958661beccd8d9f56cf30ddafec9c69c6af58cb6d2965b4a56dc69f91e",
+    "node .agents/scripts/check-governance.mjs: PASS (agents=13, schemas=5)",
+    "node .agents/scripts/check-work-items.mjs: PASS",
+    "node .agents/scripts/check-handoffs.mjs: PASS (tasks=59)",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test: PASS",
+    "node .agents/scripts/check-sensitive-logs.mjs: PASS",
+    "corepack pnpm exec prettier --check <20 candidate files including AI-HANDOFF.md>: PASS"
+  ],
+  "results": [
+    {
+      "command": "Ancestry, path scope and whitespace: 3d9d96d is an ancestor of 4f47cdd; 20-file candidate stays inside WorkItem allowed_paths; git diff --check PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/ACI-0186.json",
+        "integrity_sha256": "15e5a5bffc4fb7bb680600f716b4e8b60b4ee5a06ad70597d1a0f86c2c5fb755"
+      }
+    },
+    {
+      "command": "D-02 design-approval boundary: owner approval freezes Chengdu/Shanghai/clinic.boonai.cn/OIDC+PKCE+TOTP/P0-15min direction only; not_authorized keeps purchase, server login, DNS, certificates, real data, pilot, merge and push withheld; D-02 remains EVIDENCE_OPEN / NOT_CLOSED",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0186-owner-d02-design-approval.json",
+        "integrity_sha256": "52f3a99e99fb01ec647cdfec66c8545d12e09108096431b9217a6d36667f973f"
+      }
+    },
+    {
+      "command": "D-01/D-02/D-04 closure and production ban: D-01 OWNER_CONFIRMED_PARTIAL / NOT_CLOSED; D-02 OWNER_APPROVED_DESIGN / EVIDENCE_OPEN / NOT_CLOSED; D-04 NOT_APPROVED_FOR_PRODUCTION; Beijing hosts remain synthetic; production/DNS/pilot FORBIDDEN / WITHHELD",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+        "integrity_sha256": "4b48c46a160b631dc9ca46de662a862141fd62a41b373481d28b1022f99a4973"
+      }
+    },
+    {
+      "command": "Current repo:// integrity hashes: WorkItem and AgentOutput live refs match working-tree SHA-256; TaskRequest.inputs[2] matches delivery baseline blob rather than the later modified progress file",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0186.json",
+        "integrity_sha256": "620808dc34f8639f033ece0fa313c6f2136ad2bf7731935f68d33615827e9525"
+      }
+    },
+    {
+      "command": "Governance triple check, sensitive-log scan, Prettier and diff-check rerun on exact candidate 4f47cdd: all PASS (agents=13, schemas=5, tasks=59)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0186-d02-design-approval-self-validation.md",
+        "integrity_sha256": "1c7eff94cca58d9a0b0cc5299c87314060731983ae2a63651b71d8dbc2302af1"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体 codex@host；本轮独立复核主体 cursor@host（工单原提名 antigravity@host，项目所有者改派 cursor@host）；审批主体 project_owner@ai-clinic-os。实施者未自我验收。",
+    "复核对象为精确范围 3d9d96d..4f47cdd（含 33a0e4c、4a3e7ef、2a5ddd6、5378128、1d8b351），隔离工作树 C:/Temp/aci0186-human-decisions，分支 codex/aci-0186-human-decisions。",
+    "逐文件核对 20 个变更文件：全部落在 ACI-0186 allowed_paths；无业务代码、无迁移、无运行时/生产配置、无 DNS/证书/云资源动作。",
+    "D-02 设计批准边界成立：OWNER_APPROVED_DESIGN 不等于关闭、部署、DNS、真实数据、试点、最终验收、合入或推送。1d8b351 仅校正 owner 原话与事实字段，未扩大授权。",
+    "D-01 仍为 OWNER_CONFIRMED_PARTIAL / NOT_CLOSED；D-02 仍为 EVIDENCE_OPEN / NOT_CLOSED；D-04 从进度表原“部分关闭”下调为 NOT_APPROVED_FOR_PRODUCTION，专业会签未完成。",
+    "现有北京双主机与 clinic-preview.boonai.cn 保持合成测试；clinic.boonai.cn 仅为 DNS_WITHHELD 候选。真实姓名仅角色代号与受控会话引用。",
+    "当前 WorkItem/AgentOutput repo:// 哈希 27 项全部匹配；TaskRequest 对 PROJECT-PROGRESS 的输入哈希锁定基线 3d9d96d。治理三检、敏感扫描、Prettier、diff-check 已独立重跑并通过。"
+  ],
+  "unverified_items": [
+    "未运行 typecheck、lint、业务单测、浏览器 E2E、真实平台集成或恢复演练，因为候选无运行时代码变化。",
+    "D-01 替补联系方式/可用时间/停写权限与资格联合签字仍缺。",
+    "D-02 具体生产 IdP、供应商合同责任、DNS/证书职责接受和备份恢复演练证据仍缺。",
+    "D-04 候选资格种类/范围/证明、药典精确版本/合法使用依据和精确规则包逐条专业会签仍缺。",
+    "所有者最终验收、本地合入、push、deploy、DNS 变更和试点启动均未授权，本报告不构成上述授权。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/ACI-0186.json",
+      "integrity_sha256": "15e5a5bffc4fb7bb680600f716b4e8b60b4ee5a06ad70597d1a0f86c2c5fb755"
+    },
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0186.json",
+      "integrity_sha256": "620808dc34f8639f033ece0fa313c6f2136ad2bf7731935f68d33615827e9525"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0186.json",
+      "integrity_sha256": "f72facb5f7890296005495c322d29a0513233d662b1edf15709b88696bec9848"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0186-owner-d02-design-approval.json",
+      "integrity_sha256": "52f3a99e99fb01ec647cdfec66c8545d12e09108096431b9217a6d36667f973f"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0186-owner-d01-d02-d04-facts.json",
+      "integrity_sha256": "606244fa864187d0aa509694d75767b5a11240f8922b97f9d199a21cd9972bbe"
+    },
+    {
+      "uri": "repo://docs/governance/D02-PRODUCTION-DESIGN-DRAFT.md",
+      "integrity_sha256": "7f6d0e0c8e9a3d9d44a14f1500c36edccaa940c9323a5778c1fe3d7696d3aced"
+    },
+    {
+      "uri": "repo://docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+      "integrity_sha256": "4b48c46a160b631dc9ca46de662a862141fd62a41b373481d28b1022f99a4973"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0186-human-decision-intake.json",
+      "integrity_sha256": "5d16e508d4022fdd96812712185e596f973052676e244e0bdf66fa74b7d8f73c"
+    }
+  ],
+  "integrity_sha256": "0186c001a11d0000000000000000000000000000000000000000000000018601"
+}
