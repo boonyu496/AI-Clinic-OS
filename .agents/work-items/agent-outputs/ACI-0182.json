@@ -1,0 +1,121 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0182a182-0182-4182-b182-0182a1820010",
+  "work_item_id": "ACI-0182",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "api-workflow",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0182a182-0182-4182-9182-0182a1820002",
+  "causation_id": "0182a182-0182-4182-8182-0182a1820001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0182-follow-up.json",
+        "integrity_sha256": "0182aa1100000000000000000000000000000000000000000000000000000182",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized the next governed development stage after ACI-0181."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0182bb1200000000000000000000000000000000000000000000000000000182"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0182-self-validation.md",
+      "integrity_sha256": "f5fc777949cc1e721587be04b681d618dd795fea2e5764d9e04e6334e8f6c3a5",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer local synthetic self-validation; not independent or live platform acceptance."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0182-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0182 implements an optional staff-only follow-up Task vertical slice on ACI-0181 tip 55e8280. Implementation commit da14efd keeps Medplum/FHIR as the sole source of truth and adds explicit create/list/complete/cancel, server scope and role checks, fail-closed minimum audit, conditional idempotency, FHIR optimistic locking and defensive response validation. Local synthetic verification passes; independent review, acceptance, merge, push and deploy are not claimed.",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0182-self-validation.md",
+      "integrity_sha256": "f5fc777949cc1e721587be04b681d618dd795fea2e5764d9e04e6334e8f6c3a5",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "StaffFollowUpTaskAPI@ACI-0182",
+    "FollowUpEncounterPatientBinding@ACI-0182",
+    "FollowUpAudit@ACI-0182"
+  ],
+  "risk_and_fallback": "Follow-up is an identity-bound clinical operations workflow stacked on an unvalidated ACI-0181 candidate. Any module, identity, scope, Encounter/Patient, audit, Medplum response or version uncertainty closes only follow-up access while existing manual clinic workflows remain available. A reviewer may discard this stage and retain 55e8280; migration 0028 has not been applied to a shared database.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-codex@host reviewer inspects the exact stacked range 55e8280..candidate-tip and issues a ValidationReport",
+      "reviewer confirms Encounter/Patient binding, tenant/clinic scope, role separation, audit fail-closed, idempotent replay, If-Match and manual-workflow independence",
+      "full Integration and Doctor Web regressions plus governance gates remain green",
+      "project owner decides acceptance and any later merge separately"
+    ],
+    "blocked_by": [
+      "ACI-0181 and ACI-0182 independent exact-SHA validation not yet performed",
+      "no owner final acceptance or merge authorization",
+      "no real PostgreSQL migration, Medplum/OIDC integration or browser E2E evidence"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0182-owner-execution-authorization.json",
+        "integrity_sha256": "0182aa1300000000000000000000000000000000000000000000000000000182",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Development and self-testing only; review, acceptance, merge, push, deploy and real pilot remain unauthorized."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/codex-host",
+      "integrity_sha256": "1821a1821a1821a1821a1821a1821a1821a1821a1821a1821a1821a1821a182",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "1822a1822a1822a1822a1822a1822a1822a1822a1822a1822a1822a1822a182",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "1823a1823a1823a1823a1823a1823a1823a1823a1823a1823a1823a1823a182",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "e182e182e182e182e182e182e182e182e182e182e182e182e182e182e182e182"
+}

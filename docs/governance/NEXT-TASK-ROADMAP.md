@@ -89,7 +89,7 @@
 |   25 | `ACI-0178` 工作台接诊完成                  | `ACCEPTED`                   | VR-017801 PASS、所有者最终人工验收并授权本地合入；未 push origin                     |
 |   26 | `ACI-0180` 合成云 P0 认证 E2E 与对账       | `VALIDATED_CANDIDATE`        | VR-018001 PASS；已本地合入 `aedab43`；未 push origin，不是生产                       |
 |   27 | `ACI-0181` P1 员工端预约／到诊／候诊队列   | `AWAITING_VALIDATION`        | 由非 `codex@host` 主体复核 `aedab43..candidate-tip`，再由所有者决定是否验收/合入     |
-|   28 | `ACI-0182` OPS-01 员工端随访 Task          | `READY_FOR_IMPLEMENTATION`   | 在 ACI-0181 堆叠候选上实现并自测，随后由非 `codex@host` 主体统一独立复核             |
+|   28 | `ACI-0182` OPS-01 员工端随访 Task          | `AWAITING_VALIDATION`        | 实施 `da14efd` 已本地合成自测；由非 `codex@host` 主体统一复核 `aedab43..候选 tip`    |
 |   29 | D-06A / D-06B / D-07 与第 13.1 节          | `DEFERRED_UNTIL_REAL_CLINIC` | 有真实数据/设备/真人试点时再关闭                                                     |
 |   30 | 受控真实试点                               | `FORBIDDEN`                  | 第 13.1 节全部门禁通过                                                               |
 |   31 | 第 13.2 节正式上线签字                     | `FORBIDDEN`                  | 观察周期与对账证据齐全                                                               |
