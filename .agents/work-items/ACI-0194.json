@@ -1,0 +1,56 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0194",
+  "title": "D-05 冻结：按现有小诊所规则确认自助发药、收费退款与正式处方打印",
+  "construction_phase": "GOVERNANCE",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "按项目所有者口径把 D-05 写入现有人类决策包：沿用现有小诊所自助发药、收费退款权限和正式处方打印字段。不新建分文件，不改业务代码。",
+  "non_goals": [
+    "不重写发药、收费或打印运行时代码",
+    "不新建 D05-P0-*.md",
+    "不修改 clinic-p0-core-v1.json",
+    "不把本冻结写成真实发药、真实收费或上线",
+    "不 merge、push、deploy、改 DNS、使用真实数据或启动真实试点"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/**",
+    "docs/README.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止把本冻结写成生产发药或生产收费",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "D-05 写在 HUMAN-DECISION-PACK-D01-D02-D04.md 第 7 节",
+    "沿用现有 SOLO 发药/收费/打印规则，未发明第二套政策",
+    "未创建 D05 分文件，未修改规则包 JSON",
+    "候选通过 Prettier、治理三检、敏感日志和 diff/scope 检查"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0194-d05-clinic-policy.json",
+    "integrity_sha256": "2e5ccd0f141d84ab161e4d4246c60e69900d1da0bf22137818cd4da672c61815"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0194.json",
+    "integrity_sha256": "a5f4a037ce4f09e14c8ff49689534c28d02de4373c8e48a971efbbb6aa2182ee"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0194.json",
+    "integrity_sha256": "f15bc30d18a581d82797ffd46555efd9c0fce4ea62e4f9222a65a826e971a96e"
+  },
+  "notes": "D-05 is EXISTING_SOLO_RULES_FROZEN / NOT_GO_LIVE. Independent review must be a non-cursor@host principal.",
+  "integrity_sha256": "0194aa0100000000000000000000000000000000000000000000000000000194"
+}

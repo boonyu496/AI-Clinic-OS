@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "record_id": "HUMAN-DECISION-PACK",
-  "work_item_id": "ACI-0193",
+  "work_item_id": "ACI-0194",
   "pack_created_by": "ACI-0192",
   "status": "SINGLE_ENTRY_DO_NOT_SPLIT",
   "reopen_split_files": "FORBIDDEN",
@@ -16,12 +16,13 @@
     "repo://.agents/work-items/human-gates/D02-P0-OPS-MODEL.json",
     "repo://.agents/work-items/human-gates/D04-P0-RULE-PACK-SIGNOFF.json"
   ],
-  "later_h_items": "Append D-05/D-06/D-07 to the same markdown pack. Do not create new D0x-P0-*.md entry files.",
+  "later_h_items": "Append D-06/D-07 to the same markdown pack. Do not create new D0x-P0-*.md entry files.",
   "decisions": {
     "D-01": "STAFFING_MODEL_FROZEN_DO_NOT_REOPEN",
     "D-02": "OPS_MODEL_FROZEN_DO_NOT_REOPEN_NO_DEPLOYMENT_AUTHORIZATION",
     "D-03": "ENABLE_LATER_RUNTIME_LOCKED_KEYS_VIA_ADMIN_BACKEND_DO_NOT_REOPEN_NOT_GO_LIVE",
-    "D-04": "CLINIC_DOCTOR_SIGNED_THIS_HASH_DO_NOT_REOPEN_NOT_GO_LIVE"
+    "D-04": "CLINIC_DOCTOR_SIGNED_THIS_HASH_DO_NOT_REOPEN_NOT_GO_LIVE",
+    "D-05": "EXISTING_SOLO_RULES_FROZEN_DO_NOT_REOPEN_NOT_GO_LIVE"
   },
   "d03": {
     "work_item_id": "ACI-0193",
@@ -34,13 +35,28 @@
     "ai_cannot_sign": true,
     "platform_credentials_in_web_form": "FORBIDDEN"
   },
+  "d05": {
+    "work_item_id": "ACI-0194",
+    "intent": "FREEZE_EXISTING_SOLO_DISPENSE_BILLING_PRINT_RULES",
+    "self_dispense": "PHYSICIAN_SECOND_VERIFICATION_AFTER_SIGN_REQUIRED",
+    "nurse_dispense": "ALLOWED_IF_PRESENT_CANNOT_SIGN",
+    "admin_or_ai_dispense": "FORBIDDEN",
+    "admin_toggle": "FORBIDDEN",
+    "billing": "DOCTOR_OR_ADMIN_CHARGE_VOID_CLOSE_NURSE_COLLECT_REFUND_ONLY",
+    "price_source": "ERPNEXT_ITEM_PRICE_ONLY",
+    "payment": "CASH_OR_EXTERNAL_CONFIRMED_NO_WALLET_INITIATION",
+    "daily_close": "SHOW_DIFFERENCE_NO_AUTO_BALANCE",
+    "rx_print": "d05-rx-print-v1_UNSIGNED_AND_AI_DRAFT_FORBIDDEN",
+    "clinical_note_print": "NOT_REQUIRED_FOR_P0",
+    "devices": "DEFERRED_TO_D06B"
+  },
   "follow_on_ai_rules": [
-    "Read docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md before any D-01, D-02, D-03, D-04, staffing, IdP, backup, DNS, pharmacopoeia, DDI, ASR or LLM task.",
-    "Do not recreate D01-P0-STAFFING-MODEL.md, D02-P0-OPS-MODEL.md, D03-P0-*.md or D04-P0-RULE-PACK-SIGNOFF.md.",
+    "Read docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md before any D-01, D-02, D-03, D-04, D-05, staffing, IdP, backup, DNS, pharmacopoeia, DDI, ASR, LLM, dispense, billing or print task.",
+    "Do not recreate D01-P0-STAFFING-MODEL.md, D02-P0-OPS-MODEL.md, D03-P0-*.md, D04-P0-RULE-PACK-SIGNOFF.md or D05-P0-*.md.",
     "Do not connect a real ASR/LLM provider or collect API keys in this freeze.",
-    "Do not treat this as go-live, deploy, DNS change or a change to the signed rule-pack hash."
+    "Do not invent a second dispense, billing or print policy, and do not treat this as go-live, real stock posting or real billing."
   ],
-  "approved_at": "2026-09-12T22:16:00+08:00",
+  "approved_at": "2026-09-12T22:58:00+08:00",
   "approval_principal": "project_owner@ai-clinic-os",
-  "integrity_sha256": "0192aa0100000000000000000000000000000000000000000000000000000192"
+  "integrity_sha256": "0194aa0100000000000000000000000000000000000000000000000000000194"
 }

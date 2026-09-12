@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0194a194-0194-4194-8194-0194a1940001",
+  "work_item_id": "ACI-0194",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "requirements-governance",
+  "correlation_id": "0194a194-0194-4194-9194-0194a1940002",
+  "causation_id": "0194a194-0194-4194-a194-0194a1940003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0194-d05-clinic-policy.json",
+        "integrity_sha256": "2e5ccd0f141d84ab161e4d4246c60e69900d1da0bf22137818cd4da672c61815",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner froze D-05 using existing small-clinic dispense, billing and print rules."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "2e5ccd0f141d84ab161e4d4246c60e69900d1da0bf22137818cd4da672c61815"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0194-owner-execution-authorization.json",
+      "integrity_sha256": "9054f391b67ce6d5d45fc853dfda09e756c036cb589c015ff496ba967fa11963",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "READ_ONLY",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0194-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "human_decision_boundary_check"
+        ]
+      }
+    ]
+  },
+  "objective": "Freeze D-05 in the existing human decision pack using current small-clinic rules: physician self-dispense after second verification, existing billing/refund permissions, and d05-rx-print-v1. Do not invent a second policy or rewrite business code.",
+  "non_goals": [
+    "Do not rewrite dispense, billing or print runtime code",
+    "Do not create D05-P0-*.md",
+    "Do not edit clinic-p0-core-v1.json",
+    "Do not treat this as real stock posting, real billing or go-live",
+    "Do not merge, push, deploy, use real data or start a real pilot"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/**",
+    "docs/README.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Do not treat this freeze as production dispensing or billing",
+    "Do not perform final acceptance, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0194-owner-execution-authorization.json",
+      "integrity_sha256": "9054f391b67ce6d5d45fc853dfda09e756c036cb589c015ff496ba967fa11963",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/HUMAN-DECISION-PACK.json",
+      "integrity_sha256": "d83cfd6b43c4d35dbcacc7638ee3f20ca8e8fc90107f045a63bfa191983c8c42",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "D-05 section in the existing human decision pack",
+    "updated navigation stating this is not go-live"
+  ],
+  "acceptance_criteria": [
+    "D-05 lives in docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md section 7",
+    "no D05 split markdown file is created",
+    "existing SOLO dispense/billing/print rules are recorded without a second policy",
+    "the rule-pack JSON is not modified",
+    "Prettier, governance checks, sensitive-log scan and diff checks pass"
+  ],
+  "fallback": "Discard the isolated candidate and retain D-05 as unsigned in the ACI-0193 pack.",
+  "integrity_sha256": "0194aa1200000000000000000000000000000000000000000000000000000194"
+}

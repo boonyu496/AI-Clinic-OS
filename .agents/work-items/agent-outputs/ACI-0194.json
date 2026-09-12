@@ -1,0 +1,132 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0194a194-0194-4194-b194-0194a1940010",
+  "work_item_id": "ACI-0194",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "requirements-governance",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0194a194-0194-4194-9194-0194a1940002",
+  "causation_id": "0194a194-0194-4194-8194-0194a1940001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0194-d05-clinic-policy.json",
+        "integrity_sha256": "2e5ccd0f141d84ab161e4d4246c60e69900d1da0bf22137818cd4da672c61815",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner froze D-05 using existing small-clinic rules."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "2e5ccd0f141d84ab161e4d4246c60e69900d1da0bf22137818cd4da672c61815"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0194-self-validation.md",
+      "integrity_sha256": "c60ff4d76c16651cf9790da06a524735bc5fc7778b1ff6e9bcde38eed96e9b2d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+      "integrity_sha256": "6c8c5dd53a455fc4d0030b3b7cfad63b47b45757bf1d27ab6b9fc916d9c358c7",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/HUMAN-DECISION-PACK.json",
+      "integrity_sha256": "d83cfd6b43c4d35dbcacc7638ee3f20ca8e8fc90107f045a63bfa191983c8c42",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0194-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "human_decision_boundary_check"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0194 freezes D-05 in the existing human decision pack using current small-clinic rules: physician self-dispense after second verification, existing billing/refund permissions, and d05-rx-print-v1. No second policy was invented and no business code was changed. This is not go-live.",
+  "artifacts": [
+    {
+      "kind": "decision",
+      "uri": "repo://docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+      "integrity_sha256": "6c8c5dd53a455fc4d0030b3b7cfad63b47b45757bf1d27ab6b9fc916d9c358c7",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0194-self-validation.md",
+      "integrity_sha256": "c60ff4d76c16651cf9790da06a524735bc5fc7778b1ff6e9bcde38eed96e9b2d",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": ["D05ExistingSoloRulesFrozen@ACI-0194"],
+  "risk_and_fallback": "Later AIs may treat this as permission to rewrite print/dispense policy or claim real billing. Reviewers must reject that. Fallback is D-05 remaining unsigned.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-cursor@host reviewer confirms D-05 is in the single pack and no second policy was invented",
+      "reviewer confirms no business code or rule-pack JSON change",
+      "reviewer confirms this is not go-live"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not yet issued",
+      "merge, push, deploy and production actions are not authorized"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0194-owner-execution-authorization.json",
+        "integrity_sha256": "9054f391b67ce6d5d45fc853dfda09e756c036cb589c015ff496ba967fa11963",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Freeze clinic policy only; not real dispensing, real billing, merge, push or production authorization."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "9de3d5f4038314341b5d082ebdacb3a5a2a0821c2f4c0b3c9809b50edc61c319",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "693b9c8f0fe6389dc251fdd04d421b3e69d4fb3f3aa1fe550d3106a01b4801f9",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "f15585ad5c758ecff78e8538b2dd99c1bd4a9d4b4045ce5da1f602b26a79570e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0194ae0100000000000000000000000000000000000000000000000000000194"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0194-D05-CLINIC-POLICY",
+  "work_item_id": "ACI-0194",
+  "decision": "OWNER_D05_EXISTING_SOLO_RULES_FROZEN",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T22:58:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "Owner chose to freeze D-05 using the existing small-clinic rules for self-dispense, billing/refund permissions, and formal prescription print fields.",
+  "scope": "Record D-05 clinic policy in HUMAN-DECISION-PACK-D01-D02-D04.md. Do not rewrite business code, invent a second policy, deploy, or enable real patients.",
+  "constraints": [
+    "physician self-dispense only after explicit second verification; sign is not dispense",
+    "nurse may dispense if present but cannot sign; admin/AI cannot dispense; no admin toggle",
+    "prices from ERP only; cash or externally confirmed payment; daily close shows difference",
+    "formal Rx print uses d05-rx-print-v1; unsigned/AI drafts forbidden; devices are D-06B",
+    "do not create D05-P0-*.md"
+  ],
+  "integrity_sha256": "0194aa1100000000000000000000000000000000000000000000000000000194"
+}

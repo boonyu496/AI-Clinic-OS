@@ -1350,3 +1350,18 @@
 - 下一步明确动作：由非 `cursor@host` 主体复核本隔离候选；确认运行时仍关、未接 ASR、未收集密钥、未宣称上线。未经另行授权禁止 merge、push、deploy、改 DNS、接真实 ASR 或启动试点。
 - 建议技能：`code-reviewer`、`handoff`。
 
+---
+
+## 2026-09-12 23:10:00 +08:00｜cursor@host｜ACI-0194 D-05 现有小诊所现场制度待独立复核
+
+- 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单提名 `antigravity@host`。
+- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；隔离工作树 `C:/Temp/aci0194-d05-clinic-policy`；分支 `cursor/aci-0194-d05-clinic-policy`；叠放 ACI-0193 `cd93fce3435972fc56b142d4db4aa5628a43e2ad`。未 merge/push/deploy。
+- 任务目标：按现有小诊所规则把 D-05 写入现有人类决策包。
+- 完成结果：D-05 写在 `docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md` 第 7 节。状态 `EXISTING_SOLO_RULES_FROZEN / DO_NOT_REOPEN / NOT_GO_LIVE`。未新建 `D05-P0-*.md`。未改业务代码。不是真实发药/收费，不是上线。
+- 变更文件：ACI-0194 工单套件；决策包第 7 节与机检冻结；进度、路线图、docs 索引、交接索引和队列。
+- 实际检查及结果：治理三检 PASS（agents=13、schemas=5、tasks=66）；敏感日志自检与扫描 PASS；Prettier PASS；`git diff --check` PASS；规则包文件无 diff；未创建 D05 分文件；电话号码扫描 PASS。未跑业务测试。
+- 数据归属/权限/审计/临床安全影响：运行时、Medplum/FHIR、ERPNext、权限、审计和 Safety Engine 规则正文不变。签方仍不等于发药。未改 DNS、未用真实数据、未启动试点。
+- 阻塞或剩余风险：缺独立 ValidationReport、最终验收与合入授权。打印机型号属于 D-06B。本冻结不是生产就绪，不是真实发药或真实收费。
+- 下一步明确动作：由非 `cursor@host` 主体复核本隔离候选；确认未发明第二套政策、未改业务代码、未宣称上线。未经另行授权禁止 merge、push、deploy、改 DNS 或启动试点。
+- 建议技能：`code-reviewer`、`handoff`。
+
