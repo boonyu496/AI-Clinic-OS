@@ -1,0 +1,57 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0196",
+  "title": "D-06B 冻结：设备无关，不绑定型号",
+  "construction_phase": "GOVERNANCE",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "按项目所有者口径把 D-06B 写入现有人类决策包：设备无关，不绑定打印机/标签机/扫码枪型号。不新建分文件，不改打印/扫码运行时。",
+  "non_goals": [
+    "不绑定具体型号或要求统一采购",
+    "不把厂商 SDK 写入领域代码",
+    "不新建 D06B-P0-*.md",
+    "不修改 clinic-p0-core-v1.json、打印/扫码运行时或业务代码",
+    "不 merge、push、deploy、改 DNS 或启动真实试点",
+    "不把本冻结写成打印机 E2E 或上线"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/**",
+    "docs/README.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止把本冻结写成打印机/扫码枪 E2E 已完成",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "D-06B 写在 HUMAN-DECISION-PACK-D01-D02-D04.md 第 9 节",
+    "设备无关；未绑定型号；未写入厂商 SDK",
+    "未创建 D06B 分文件，未修改规则包 JSON 或打印/扫码运行时",
+    "候选通过 Prettier、治理三检、敏感日志和 diff/scope 检查"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0196-d06b-device-agnostic.json",
+    "integrity_sha256": "1ca097b279f27601bd091e8fd6c7ce4078d0b642791d4d2c316d7f612590688d"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0196.json",
+    "integrity_sha256": "f9d7ab03f45da1ed2ca7b3809677746619f9b381cac9e7e9d061d83a527d7063"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0196.json",
+    "integrity_sha256": "8567ede9749bb7a8964a3970e4577b0db5c2b2ca4b2407c4920dcb52b5b17d33"
+  },
+  "notes": "D-06B is DEVICE_AGNOSTIC / NO_MODEL_BINDING / NOT_GO_LIVE. Independent review must be a non-cursor@host principal.",
+  "integrity_sha256": "0196aa0100000000000000000000000000000000000000000000000000000196"
+}

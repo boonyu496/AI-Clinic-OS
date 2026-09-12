@@ -3,7 +3,7 @@
 状态：BASELINE / CURRENT GOVERNANCE CANDIDATE
 核对时间：2026-09-12
 权威交付基线：delivery/dlv00-clean-baseline@93f1db322a44efe14718eaccccf3266430e91ddb
-当前治理候选：ACI-0195 D-06A 空库起步 AWAITING_VALIDATION
+当前治理候选：ACI-0196 D-06B 设备无关 AWAITING_VALIDATION
 远程核对：origin 仍为 3d9d96d；ACI-0186 本地合入未授权 push。ACI-0187 T-09 在独立隔离树，不在本候选。
 
 本路线图只给出推荐顺序。执行者仍须按 AI-ONDUTY.md → 受控工单与 Task Handoff → 本文件 → 交付计划的真相链重新核对。
@@ -21,7 +21,8 @@
 9. ACI-0193 按所有者口径冻结 D-03：准备启用录音/转写，运行时仍关，密钥后置管理员后台。**不是已接通语音，不是上线。**
 10. ACI-0194 按现有小诊所规则冻结 D-05：医生二次核验后自助发药、现有收费退款权限、正式处方用 `d05-rx-print-v1`。**不是真实发药/收费，不是上线。**
 11. ACI-0195 按所有者口径冻结 D-06A：空库起步，暂不迁历史。**不是已经完成迁移，不是上线。**
-12. D-06B、D-07 和第 13.1/13.2 节仍按原门禁。真实试点、生产 DNS 和生产部署保持 FORBIDDEN / WITHHELD。
+12. ACI-0196 按所有者口径冻结 D-06B：设备无关，不绑定型号。**不是打印机 E2E，不是上线。**
+13. D-07 和第 13.1/13.2 节仍按原门禁。真实试点、生产 DNS 和生产部署保持 FORBIDDEN / WITHHELD。
 
 ## 推荐顺序
 
@@ -41,10 +42,18 @@
 |   12 | ACI-0193 D-03 录音/转写意向      | AWAITING_VALIDATION        | 非 cursor@host 独立复核；确认运行时仍关、未接真实 ASR、未收集密钥；不是上线       |
 |   13 | ACI-0194 D-05 现有小诊所现场制度 | AWAITING_VALIDATION        | 非 cursor@host 独立复核；确认未发明第二套发药/打印政策、未改业务代码；不是上线    |
 |   14 | ACI-0195 D-06A 空库起步          | AWAITING_VALIDATION        | 非 cursor@host 独立复核；确认未导入真实数据、未收集 PHI；不是已完成迁移；不是上线 |
-|   15 | 生产前可靠性（含 ACI-0187 T-09） | PARALLEL_ISOLATED          | T-09 在独立隔离树待复核；本候选不修改、不合入该树                                 |
-|   16 | D-06B/D-07 与第 13.1 节          | DEFERRED_UNTIL_REAL_CLINIC | 有获批设备、人员和停止/回退方案                                                   |
-|   17 | 受控真实试点                     | FORBIDDEN                  | 第 13.1 节全部签字                                                                |
-|   18 | 第 13.2 节正式上线签字           | GO_LIVE_WITHHELD           | 至少 5 个连续工作日且覆盖门诊高峰，P0 事件关闭并重新计时                          |
+|   15 | ACI-0196 D-06B 设备无关          | AWAITING_VALIDATION        | 非 cursor@host 独立复核；确认未绑定型号、未写入厂商 SDK；不是打印机 E2E；不是上线 |
+|   16 | 生产前可靠性（含 ACI-0187 T-09） | PARALLEL_ISOLATED          | T-09 在独立隔离树待复核；本候选不修改、不合入该树                                 |
+|   17 | D-07 与第 13.1 节                | DEFERRED_UNTIL_REAL_CLINIC | 有获批人员和停止/回退方案；设备现场走查走 T-08，不要重开 D-06B                    |
+|   18 | 受控真实试点                     | FORBIDDEN                  | 第 13.1 节全部签字                                                                |
+|   19 | 第 13.2 节正式上线签字           | GO_LIVE_WITHHELD           | 至少 5 个连续工作日且覆盖门诊高峰，P0 事件关闭并重新计时                          |
+
+## ACI-0196 执行边界
+
+- 把 D-06B 写入现有 `HUMAN-DECISION-PACK-D01-D02-D04.md` 第 9 节，不新建分文件。
+- 设备无关，不绑定型号；打印走操作系统/浏览器通用打印，扫码走 HID 键盘仿真。
+- 不得改业务代码、不得改规则包正文、不得写入厂商 SDK、不是打印机 E2E、不是上线。
+- 实施者 cursor@host 不得自我独立复核或最终验收。
 
 ## ACI-0195 执行边界
 

@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0196a196-0196-4196-8196-0196a1960001",
+  "work_item_id": "ACI-0196",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "requirements-governance",
+  "correlation_id": "0196a196-0196-4196-9196-0196a1960002",
+  "causation_id": "0196a196-0196-4196-a196-0196a1960003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0196-d06b-device-agnostic.json",
+        "integrity_sha256": "1ca097b279f27601bd091e8fd6c7ce4078d0b642791d4d2c316d7f612590688d",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner froze D-06B as device-agnostic with no model binding."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "1ca097b279f27601bd091e8fd6c7ce4078d0b642791d4d2c316d7f612590688d"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0196-owner-execution-authorization.json",
+      "integrity_sha256": "a38e868397ddb1ef171b55ea44755839968ecaeebdaea4db7c9ed78813b73234",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "READ_ONLY",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0196-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "human_decision_boundary_check"
+        ]
+      }
+    ]
+  },
+  "objective": "Freeze D-06B in the existing human decision pack as device-agnostic printers, labelers and scanners with no model binding. Do not rewrite print/scan runtime.",
+  "non_goals": [
+    "Do not bind models or require unified purchase",
+    "Do not create D06B-P0-*.md",
+    "Do not edit clinic-p0-core-v1.json, print/scan runtime or business code",
+    "Do not treat this as printer E2E or go-live",
+    "Do not merge, push, deploy, use real data or start a real pilot"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/**",
+    "docs/README.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Do not treat this freeze as printer E2E",
+    "Do not perform final acceptance, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0196-owner-execution-authorization.json",
+      "integrity_sha256": "a38e868397ddb1ef171b55ea44755839968ecaeebdaea4db7c9ed78813b73234",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/HUMAN-DECISION-PACK.json",
+      "integrity_sha256": "c5bee79ad1eaded36427df9f9190832e70230edfbafbd386f538b7cfb03ea85f",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "D-06B section in the existing human decision pack",
+    "updated navigation stating no model binding"
+  ],
+  "acceptance_criteria": [
+    "D-06B lives in docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md section 9",
+    "no D06B split markdown file is created",
+    "no vendor SDK or model binding is introduced",
+    "the rule-pack JSON is not modified",
+    "Prettier, governance checks, sensitive-log scan and diff checks pass"
+  ],
+  "fallback": "Discard the isolated candidate and retain D-06B as unsigned in the ACI-0195 pack.",
+  "integrity_sha256": "0196aa1200000000000000000000000000000000000000000000000000000196"
+}

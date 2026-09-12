@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "record_id": "HUMAN-DECISION-PACK",
-  "work_item_id": "ACI-0195",
+  "work_item_id": "ACI-0196",
   "pack_created_by": "ACI-0192",
   "status": "SINGLE_ENTRY_DO_NOT_SPLIT",
   "reopen_split_files": "FORBIDDEN",
@@ -16,14 +16,15 @@
     "repo://.agents/work-items/human-gates/D02-P0-OPS-MODEL.json",
     "repo://.agents/work-items/human-gates/D04-P0-RULE-PACK-SIGNOFF.json"
   ],
-  "later_h_items": "Append D-06B/D-07 to the same markdown pack. Do not create new D0x-P0-*.md entry files.",
+  "later_h_items": "Append D-07 to the same markdown pack. Do not create new D0x-P0-*.md entry files.",
   "decisions": {
     "D-01": "STAFFING_MODEL_FROZEN_DO_NOT_REOPEN",
     "D-02": "OPS_MODEL_FROZEN_DO_NOT_REOPEN_NO_DEPLOYMENT_AUTHORIZATION",
     "D-03": "ENABLE_LATER_RUNTIME_LOCKED_KEYS_VIA_ADMIN_BACKEND_DO_NOT_REOPEN_NOT_GO_LIVE",
     "D-04": "CLINIC_DOCTOR_SIGNED_THIS_HASH_DO_NOT_REOPEN_NOT_GO_LIVE",
     "D-05": "EXISTING_SOLO_RULES_FROZEN_DO_NOT_REOPEN_NOT_GO_LIVE",
-    "D-06A": "EMPTY_START_NO_HISTORICAL_IMPORT_DO_NOT_REOPEN_NOT_GO_LIVE"
+    "D-06A": "EMPTY_START_NO_HISTORICAL_IMPORT_DO_NOT_REOPEN_NOT_GO_LIVE",
+    "D-06B": "DEVICE_AGNOSTIC_NO_MODEL_BINDING_DO_NOT_REOPEN_NOT_GO_LIVE"
   },
   "d03": {
     "work_item_id": "ACI-0193",
@@ -49,7 +50,7 @@
     "daily_close": "SHOW_DIFFERENCE_NO_AUTO_BALANCE",
     "rx_print": "d05-rx-print-v1_UNSIGNED_AND_AI_DRAFT_FORBIDDEN",
     "clinical_note_print": "NOT_REQUIRED_FOR_P0",
-    "devices": "DEFERRED_TO_D06B"
+    "devices": "DEVICE_AGNOSTIC_PER_D06B"
   },
   "d06a": {
     "work_item_id": "ACI-0195",
@@ -60,13 +61,31 @@
     "real_phi_in_git_or_chat": "FORBIDDEN",
     "t07_real_import": "REQUIRES_NEW_CONTROLLED_WORK_ITEM"
   },
+  "d06b": {
+    "work_item_id": "ACI-0196",
+    "intent": "DEVICE_AGNOSTIC_NO_MODEL_BINDING",
+    "unified_purchase": "NOT_REQUIRED",
+    "print_channel": "BROWSER_OS_PRINT",
+    "scan_channel": "HID_KEYBOARD_WEDGE",
+    "vendor_sdk_in_domain": "FORBIDDEN",
+    "auto_dispense": false,
+    "auto_charge": false,
+    "print_failure_blocks_visit": false,
+    "logical_roles": [
+      "PRESCRIPTION_PRINTER",
+      "RECEIPT_PRINTER",
+      "LABEL_PRINTER",
+      "BARCODE_SCANNER"
+    ],
+    "t08_field_walkthrough": "REQUIRES_NEW_CONTROLLED_WORK_ITEM"
+  },
   "follow_on_ai_rules": [
-    "Read docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md before any D-01, D-02, D-03, D-04, D-05, D-06A, staffing, IdP, backup, DNS, pharmacopoeia, DDI, ASR, LLM, dispense, billing, print or migration task.",
-    "Do not recreate D01-P0-STAFFING-MODEL.md, D02-P0-OPS-MODEL.md, D03-P0-*.md, D04-P0-RULE-PACK-SIGNOFF.md, D05-P0-*.md or D06A-P0-*.md.",
-    "Do not import real patient, drug, stock or receivable data in this freeze.",
-    "Do not treat empty-start as completed migration, go-live or permission to auto-merge patients."
+    "Read docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md before any D-01, D-02, D-03, D-04, D-05, D-06A, D-06B, staffing, IdP, backup, DNS, pharmacopoeia, DDI, ASR, LLM, dispense, billing, print, scan or migration task.",
+    "Do not recreate D01-P0-STAFFING-MODEL.md, D02-P0-OPS-MODEL.md, D03-P0-*.md, D04-P0-RULE-PACK-SIGNOFF.md, D05-P0-*.md, D06A-P0-*.md or D06B-P0-*.md.",
+    "Do not bind printer, labeler or scanner models, and do not add vendor SDKs to domain code.",
+    "Do not treat this freeze as printer E2E, go-live or permission to auto-dispense or auto-charge on scan."
   ],
-  "approved_at": "2026-09-12T23:15:00+08:00",
+  "approved_at": "2026-09-12T23:29:00+08:00",
   "approval_principal": "project_owner@ai-clinic-os",
-  "integrity_sha256": "0195aa0100000000000000000000000000000000000000000000000000000195"
+  "integrity_sha256": "0196aa0100000000000000000000000000000000000000000000000000000196"
 }

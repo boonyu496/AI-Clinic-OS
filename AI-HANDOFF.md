@@ -1380,3 +1380,18 @@
 - 下一步明确动作：由非 `cursor@host` 主体复核本隔离候选；确认空库起步、未导入真实数据、未收集 PHI、未宣称上线。未经另行授权禁止 merge、push、deploy、改 DNS 或启动试点。
 - 建议技能：`code-reviewer`、`handoff`。
 
+---
+
+## 2026-09-12 23:45:00 +08:00｜cursor@host｜ACI-0196 D-06B 设备无关待独立复核
+
+- 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单提名 `antigravity@host`。
+- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；隔离工作树 `C:/Temp/aci0196-d06b-device-agnostic`；分支 `cursor/aci-0196-d06b-device-agnostic`；叠放 ACI-0195 `096c6ca68e79417a305e048f0713265c6bc4ede9`。未 merge/push/deploy。
+- 任务目标：按所有者口径把 D-06B 写入现有人类决策包：设备无关，不绑定型号。
+- 完成结果：D-06B 写在 `docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md` 第 9 节。状态 `DEVICE_AGNOSTIC / NO_MODEL_BINDING / DO_NOT_REOPEN / NOT_GO_LIVE`。未新建 `D06B-P0-*.md`。未改打印/扫码运行时，未绑定厂商 SDK。不是打印机 E2E，不是上线。
+- 变更文件：ACI-0196 工单套件；决策包第 9 节与机检冻结；进度、路线图、docs 索引、交接索引和队列。
+- 实际检查及结果：治理三检 PASS（agents=13、schemas=5、tasks=68）；敏感日志自检与扫描 PASS；Prettier PASS；`git diff --check` PASS；规则包文件无 diff；未创建 D06B 分文件；电话号码扫描 PASS。未跑业务测试。
+- 数据归属/权限/审计/临床安全影响：运行时、Medplum/FHIR、ERPNext、权限、审计和 Safety Engine 规则正文不变。扫码不得自动发药或收费。打印失败不得阻断看诊。未改 DNS、未用真实数据、未启动试点。
+- 阻塞或剩余风险：缺独立 ValidationReport、最终验收与合入授权。现场接线与走查属于 T-08。D-07 仍开放。本冻结不是生产就绪，不是打印机 E2E。
+- 下一步明确动作：由非 `cursor@host` 主体复核本隔离候选；确认设备无关、未绑定型号、未写入厂商 SDK、未宣称打印机 E2E 或上线。未经另行授权禁止 merge、push、deploy、改 DNS 或启动试点。
+- 建议技能：`code-reviewer`、`handoff`。
+

@@ -27,7 +27,7 @@
 | [governance/HANDOFF-PROTOCOL.md](./governance/HANDOFF-PROTOCOL.md)                                       | BASELINE   | 三层交接协议与执行 AI 身份                               |
 | [governance/NEXT-TASK-ROADMAP.md](./governance/NEXT-TASK-ROADMAP.md)                                     | BASELINE   | 下一步任务推荐顺序                                       |
 | [governance/PROJECT-PROGRESS-AND-REMAINING-WORK.md](./governance/PROJECT-PROGRESS-AND-REMAINING-WORK.md) | ASSESSMENT | 当前项目证据等级、未完成执行清单与禁止重复建设项         |
-| [governance/HUMAN-DECISION-PACK-D01-D02-D04.md](./governance/HUMAN-DECISION-PACK-D01-D02-D04.md)         | DRAFT      | D-01～D-06A 唯一入口；禁止再拆分文件；不是上线           |
+| [governance/HUMAN-DECISION-PACK-D01-D02-D04.md](./governance/HUMAN-DECISION-PACK-D01-D02-D04.md)         | DRAFT      | D-01～D-06B 唯一入口；禁止再拆分文件；不是上线           |
 | [governance/D02-PRODUCTION-DESIGN-DRAFT.md](./governance/D02-PRODUCTION-DESIGN-DRAFT.md)                 | DRAFT      | D-02 运维模型已冻结；部署与 DNS 仍锁闭                   |
 | [ADR-INDEX.md](./adr/ADR-INDEX.md)                                                                       | PROPOSED   | Stage 02 决策治理索引                                    |
 

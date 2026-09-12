@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0196-EXEC-20260912",
+  "work_item_id": "ACI-0196",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T23:29:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "设备无关，不绑定型号",
+  "scope": "Freeze D-06B as device-agnostic with no model binding into the existing human decision pack.",
+  "authorized_actions": [
+    "append D-06B to docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+    "update the machine-readable pack freeze and navigation",
+    "record that T-08 field walkthrough requires a later controlled work item"
+  ],
+  "not_authorized": [
+    "binding printer, labeler or scanner models",
+    "adding vendor SDKs to domain code",
+    "creating D06B-P0-*.md",
+    "rewriting print or scan runtime",
+    "closing D-07, DNS, deploy, merge or push",
+    "modifying clinic-p0-core-v1.json, ACI-0187 or production infrastructure",
+    "claiming printer E2E or go-live"
+  ],
+  "final_acceptance_gate": "A non-cursor@host reviewer must confirm D-06B is in the single pack as device-agnostic with no model binding, no D06B split file, no vendor SDK, and the candidate does not claim printer E2E or go-live.",
+  "integrity_sha256": "0196aa1300000000000000000000000000000000000000000000000000000196"
+}

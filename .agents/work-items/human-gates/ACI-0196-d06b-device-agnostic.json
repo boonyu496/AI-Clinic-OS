@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0196-D06B-DEVICE-AGNOSTIC",
+  "work_item_id": "ACI-0196",
+  "decision": "OWNER_D06B_DEVICE_AGNOSTIC_NO_MODEL_BINDING",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T23:29:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "Owner chose device-agnostic printers, labelers and scanners with no model binding and no unified purchase.",
+  "scope": "Record D-06B device-agnostic policy in HUMAN-DECISION-PACK-D01-D02-D04.md. Do not bind models, add vendor SDKs, rewrite print/scan runtime, deploy, or enable real patients as a pilot.",
+  "constraints": [
+    "no model binding and no unified purchase",
+    "print via Windows/browser/OS generic print; scan via HID keyboard wedge",
+    "scan is lookup only; auto-dispense and auto-charge remain closed",
+    "print failure must not block visit, notes, sign, bill or dispense",
+    "T-08 field walkthrough requires a later controlled work item",
+    "do not create D06B-P0-*.md"
+  ],
+  "integrity_sha256": "0196aa1100000000000000000000000000000000000000000000000000000196"
+}
