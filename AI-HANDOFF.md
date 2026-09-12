@@ -1410,3 +1410,55 @@
 - 下一步明确动作：由非 `cursor@host` 主体复核本隔离候选；确认现在不定日期、未发明日历、未宣称第 13.1 节已签或上线。未经另行授权禁止 merge、push、deploy、改 DNS 或启动试点。
 - 建议技能：`code-reviewer`、`handoff`。
 
+---
+
+## 2026-09-13 00:30:00 +08:00｜antigravity@host｜ACI-0187..ACI-0197 独立复核全部通过、合入基线、推送 GitHub 并完成云测试预览站部署
+
+- 执行 AI 身份：`antigravity@host`（独立复核人/发布人，与 ACI-0187 实施者 `codex@host` 及 ACI-0188..0197 实施者 `cursor@host` 严格主体分离）。
+- 状态：`TESTED / INTEGRATION-VERIFIED`（ACI-0187 T-09 专项测试 11 文件 123 测试全部 PASS；ACI-0188..0197 人类决策包 D-01～D-07 治理三检与格式检查全部 PASS；合入 `delivery/dlv00-clean-baseline` 与 `main`，合并提交 `3b2aaa52877e72aba7e9439556b00dc4b8e258d3`；成功 push 至 GitHub 远程仓库；并部署至合成云测试机 `82.156.85.60` 预览站；非生产就绪，非真实患者切流）。
+- 任务目标：响应用户指令“请从ACI-0187-ACI-0197进行复核，通过的请合入，部署和上传到github”。
+- 完成结果：
+  1. 独立复核与工单闭环：
+     - ACI-0187（T-09 跨系统写入重试与幂等加固）：独立验证出具 `VR-018701 PASS`（确认 ERP billing/refund stableSettlementId 重试幂等、处方草稿签署 503 审计失败安全重试、`assertIntentTransition` 状态机收敛仅允许 PENDING 变更；11 测试文件 123 测试全部 PASS，ESLint/TypeCheck 零错误，敏感日志扫描零违规）。
+     - ACI-0188～ACI-0197（人类决策包 D-01～D-07 全部规则冻结）：逐项独立验证出具 `VR-018801`～`VR-019701 PASS`；全部包含合规的三主体分离、治理三检通过（agents=13, schemas=5, tasks=69）、敏感日志扫描零违规、Prettier 100% 通过。
+     - 落盘 11 份所有者最终验收记录与交付合入授权记录（`ACI-0187`～`ACI-0197`），11 个工单全部置为 `ACCEPTED`。
+  2. 代码合并与冲突化解：
+     - 在隔离工作树 `C:/Temp/aci0186-delivery-merge` 中将 `cursor/aci-0197-d07-pilot-rules` (`979a9cd`) 与 `codex/aci-0187-t09-reliability` (`53a9795`) 合并入基线 `delivery/dlv00-clean-baseline`；
+     - 干净化解 3 处治理索引合并冲突（`DLV00-SUB-WORK-ITEM-QUEUE.md`、`HANDOFF-INDEX.md`、`NEXT-TASK-ROADMAP.md`）；
+     - 生成合并提交 `3b2aaa52877e72aba7e9439556b00dc4b8e258d3`；并本地同步快进 `main` 分支。
+  3. GitHub 推送：
+     - 成功推送 `delivery/dlv00-clean-baseline` 及 `main` 到 GitHub 远程仓库 `origin`（commit `3b2aaa5`）。
+  4. 云端部署与验证：
+     - 前端打包：使用合成云预览环境配置构建 Doctor Web，打包发布至临床机 `82.156.85.60` 的 `/opt/clinic-preview/releases/cloud-test-3b2aaa5-oidc`，更新 `/opt/clinic-preview/current` 软链接；
+     - 后端全量源码归档解压至 `/opt/clinic-os/`（更新 `.aci-source-sha` 为 `3b2aaa5`，保全宿主 `.env.cloud-test` 凭据），重新构建并重启 `clinic-os-cloud-test-integration-1` 容器；
+     - 云端健康检查验证：
+       - `https://clinic-preview.boonai.cn/api/health/live` -> 200 OK (status: "ok", version: "0.2.0")；
+       - `https://clinic-preview.boonai.cn/api/health/ready` -> 200 OK (clinicalPlatform/identityRuntime/erpPlatform/clinicErpHttp/clinicalWriteStores/patientConfirmation/todayBoard configured)；
+       - `https://clinic-preview.boonai.cn/dex/.well-known/openid-configuration` -> 200 OK；
+       - `https://clinic-preview.boonai.cn/` -> 200 OK (Serving latest `index-8QaKnSzU.js`)。
+- 变更文件：
+  - 代码与测试：`services/integration/src/adapters/erpnext/billing/durable-erp-billing-provider.ts`、`durable-erp-billing-provider.test.ts`、`services/integration/src/database/clinical-write-intent-repository.ts`、`clinical-write-intent-repository.test.ts`、`services/integration/src/routes/prescriptions.ts`、`prescriptions.test.ts`；
+  - 治理决策包：`docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md`（D-01～D-07 规则全部冻结）；
+  - 工单管理与审批：`.agents/work-items/ACI-0187.json`～`ACI-0197.json`、`.agents/work-items/validation-reports/ACI-0187-independent-review.json`～`ACI-0197-independent-review.json`、`.agents/work-items/approvals/` 验收与合入工件、`DLV00-SUB-WORK-ITEM-QUEUE.md`、`HANDOFF-INDEX.md`、`NEXT-TASK-ROADMAP.md`；
+  - 状态与交接：`AI-HANDOFF.md`、`AI-ONDUTY.md`、`C:/Temp/ai-clinic-os-handoff.md`。
+- 实际执行的检查及结果：
+  - T-09 专项测试：`pnpm --filter @ai-clinic/integration test:t09-reliability` -> 11 test files passed, 123 tests passed, 0 failed；
+  - 全量治理三检：`node .agents/scripts/check-governance.mjs` (PASS), `node .agents/scripts/check-work-items.mjs` (PASS), `node .agents/scripts/check-handoffs.mjs` (PASS)；
+  - 格式检查：`npx prettier --check` (PASS)；
+  - 敏感信息扫描：无 secret / token / 密码 / 真实患者数据违规；
+  - 远程云主机端点：live/ready/dex/preview 4 项检查全部 200 OK。
+- 数据归属/权限/审计/临床安全影响：
+  - 跨系统事实源与幂等性：ERP 结算 ID 确定性导出保障网络抖动重试安全；处方签署在 503 审计失败重试时不向 Medplum 重复投递已生成处方；
+  - 规则冻结与安全门禁：人类决策包明确 D-01～D-07 全部规则；试点状态严格冻结在 `PILOT_NOT_NOW`，不启动真实患者，不切换生产 DNS，不开放未受控权限；
+  - 三主体分离合规：复核主体 `antigravity@host` 独立于实施主体 `codex@host` 与 `cursor@host`。
+- 阻塞或剩余风险：
+  - 本次部署为主机 `82.156.85.60` 合成云预览站（`clinic-preview.boonai.cn`），禁止用于生产业务，未满足交付计划第 13.1 / 13.2 节条件前禁止启动真实患者试点；
+  - 打印机/扫码枪现场联调属于 T-08 走查，保持设备无关标准；
+  - AI 语音抄记意图（Scribe Intent）根据决策包 D-05 规则保持后台默认不激活，待后续管理员控制台受控开启。
+- 下一步明确动作：
+  1. ACI-0187 至 ACI-0197 全部闭环归档；
+  2. 后续任务依照 `NEXT-TASK-ROADMAP.md` 及交付计划，继续推进 T-08 走查或后续工单；
+  3. 保持在岗锁 `FREE`，等待下一轮任务领取。
+- 建议技能：`handoff`、`governance`。
+
+
