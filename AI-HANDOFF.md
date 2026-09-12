@@ -1186,7 +1186,7 @@
 
 ---
 
-## 2026-09-12 15:55:00 +08:00｜codex@host｜ACI-0185 G-01～G-06 治理收口候选待独立复核
+## 2026-09-12 15:49:00 +08:00｜codex@host｜ACI-0185 G-01～G-06 治理收口候选待独立复核
 
 - 执行 AI 身份：`codex@host`（实施者）；独立验证主体必须非 `codex@host`，工单指定 `cursor@host`；审批人 `project_owner@ai-clinic-os`。
 - 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；隔离工作树 `C:/Temp/aci0185-governance-closeout` / 分支 `codex/aci-0185-governance-closeout`；基线 `ce434949daa65ee401920a304ba800df75813ff8`；实现提交 `5bf7a1e9871abb73ab9f9847d4edccd44cd371f9`。未 merge、push、deploy，不是 E2E 或生产证明。
