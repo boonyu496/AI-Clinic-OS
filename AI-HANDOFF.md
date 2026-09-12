@@ -1258,3 +1258,19 @@
 - 阻塞或剩余风险：D-01 替补权限/资格、D-02 具体 IdP/合同/职责/恢复证据、D-04 专业会签仍缺；push origin 未授权。
 - 下一步明确动作：在干净工作树执行 `git merge --ff-only`；随后补齐仍缺的人类证据。未经另行授权禁止 push、deploy、改 DNS 或启动试点。
 - 建议技能：`handoff`。
+
+---
+
+## 2026-09-12 20:55:00 +08:00｜cursor@host｜ACI-0188 D-01 补充事实待独立复核
+
+- 执行 AI 身份：`cursor@host`（实施者）；独立验证主体必须非 `cursor@host`，工单提名 `antigravity@host`。
+- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；隔离工作树 `C:/Temp/aci0188-d01-facts`；分支 `cursor/aci-0188-d01-facts`；基线 `delivery/dlv00-clean-baseline@93f1db322a44efe14718eaccccf3266430e91ddb`。未 merge/push/deploy。
+- 任务目标：按项目所有者书面确认 `codex@host` 已退出并授权接管，登记 D-01 补充事实。
+- 完成结果：替补联系方式仅以受控引用登记；可用窗口 `21:00–08:00`（Asia/Shanghai）；运营停写/接管/发布控制已授予，不含签病历/开方/发药；临床负责人任职授权已登记，执业资格证明仍缺。D-01 保持 `OWNER_CONFIRMED_PARTIAL / ESCALATION_CHANNEL_RECORDED / NOT_CLOSED`。
+- 变更文件：ACI-0188 WorkItem/TaskRequest/AgentOutput/授权/门禁/事实/自证/handoff；人类决策包、进度清单、路线图、docs 索引、交接索引和队列。
+- 实际检查及结果：治理三检 PASS（agents=13、schemas=5、tasks=60）；敏感日志自检与扫描 PASS；Prettier PASS；`git diff --check` PASS；候选树电话号码扫描 PASS。未跑业务测试。
+- 数据归属/权限/审计/临床安全影响：运行时、Medplum/FHIR、ERPNext、权限、审计和 Safety Engine 不变。未改 DNS、未用真实数据、未启动试点。L5 临床动作未因“所有权限”而授权给替补。
+- 阻塞或剩余风险：执业资格证明、白天替补覆盖和第 13.2 节联合签字仍缺；D-02/D-04 仍未关闭；缺独立 ValidationReport、最终验收与合入授权。
+- 下一步明确动作：由非 `cursor@host` 主体独立复核本隔离候选；关闭 D-01 前不得进入 T-01/T-05/T-06 生产装配。
+- 建议技能：`code-reviewer`、`handoff`。
+

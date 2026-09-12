@@ -1,0 +1,63 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0188",
+  "title": "D-01 补充事实：夜间升级链与临床负责人任职授权",
+  "construction_phase": "GOVERNANCE",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "在 93f1db3 交付基线上登记项目所有者补充的 D-01 事实：替补夜间联系窗口、运营停写/接管/发布控制，以及已点名临床负责人的任职授权。保持 D-01 未关闭，且不把原始电话号码写入仓库。",
+  "non_goals": [
+    "不把替补电话号码或其他原始联系标识写入仓库",
+    "不把所有者“所有权限”解释为可代签病历、代开方或代发药",
+    "不把所有者“允许”解释为已核验的执业资格证明",
+    "不在本工单关闭 D-01、D-02 或 D-04",
+    "不修改业务代码、临床政策、迁移、运行时、ACI-0187 隔离树或生产基础设施",
+    "不 merge、push、deploy、改 DNS、使用真实数据或启动真实试点"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+    "docs/governance/PROJECT-PROGRESS-AND-REMAINING-WORK.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/README.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止在仓库文件中写入电话号码或原始个人联系方式",
+    "禁止把运营权限扩大为 L5 正式医疗动作",
+    "禁止在缺执业资格证明、白天覆盖和第 13.2 节联合签字时标记 D-01 CLOSED",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "替补联系方式仅以受控引用登记，仓库只保留 21:00-08:00 Asia/Shanghai 窗口",
+    "运营停写/接管/发布控制已登记，且明确排除签病历、开方和发药",
+    "临床负责人任职授权已登记，执业资格证明仍为 NOT_PROVIDED",
+    "D-01/D-02/D-04 明确保持未关闭",
+    "候选 diff 不含电话号码",
+    "候选通过 Prettier、治理三检、敏感日志和 diff/scope 检查"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0188-d01-fact-intake.json",
+    "integrity_sha256": "7b3ed4538746b8da29a186c328a629d3aa164d3f72bf5d5e32946f243cbfb92c"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0188.json",
+    "integrity_sha256": "37b24610ff32536e04f9dc7f148c9fb8078e898a5842992ffc46d4e72c7441b7"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0188.json",
+    "integrity_sha256": "51a8e2af10b77bf486b002313ba57c1f7061d7d3195b408acc0fe8b22d00aa43"
+  },
+  "notes": "D-01 remains OWNER_CONFIRMED_PARTIAL / ESCALATION_CHANNEL_RECORDED / NOT_CLOSED. Independent review must be performed by a non-cursor@host principal. No merge, push, deploy or production cutover is authorized.",
+  "integrity_sha256": "0188aa0100000000000000000000000000000000000000000000000000000188"
+}

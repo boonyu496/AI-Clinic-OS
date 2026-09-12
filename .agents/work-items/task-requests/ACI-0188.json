@@ -1,0 +1,122 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0188a188-0188-4188-8188-0188a1880001",
+  "work_item_id": "ACI-0188",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "requirements-governance",
+  "correlation_id": "0188a188-0188-4188-9188-0188a1880002",
+  "causation_id": "0188a188-0188-4188-a188-0188a1880003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0188-d01-fact-intake.json",
+        "integrity_sha256": "7b3ed4538746b8da29a186c328a629d3aa164d3f72bf5d5e32946f243cbfb92c",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner directed cursor@host to take over after codex@host exited without handoff and to record D-01 facts."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "7b3ed4538746b8da29a186c328a629d3aa164d3f72bf5d5e32946f243cbfb92c"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0188-owner-execution-authorization.json",
+      "integrity_sha256": "289e48fbab79a8272e86531a9c46969480e2f7cb1bfd0f2625dd8e30823662f3",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "READ_ONLY",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0188-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "human_decision_boundary_check"
+        ]
+      }
+    ]
+  },
+  "objective": "Record the owner's supplemental D-01 facts using role aliases and secure references: overnight backup availability, operational stop-write/takeover/release authority, and authorization for the named clinical lead to serve. Do not close D-01 or write raw contact identifiers into the repository.",
+  "non_goals": [
+    "Do not store the backup telephone number or other raw contact identifiers in git",
+    "Do not treat owner 'all permissions' as L5 physician-only clinical authority",
+    "Do not treat owner '允许' as verified professional qualification evidence",
+    "Do not mark D-01, D-02 or D-04 closed",
+    "Do not change business code, migrations, runtime, DNS, production infrastructure, or the ACI-0187 tree",
+    "Do not merge, push, deploy, use real data or start a real pilot"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+    "docs/governance/PROJECT-PROGRESS-AND-REMAINING-WORK.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/README.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Do not write telephone numbers, identity numbers or raw personal contact data into repository files",
+    "Do not delegate physician-only confirmation, prescribing or dispensing through an operational permission grant",
+    "Do not close any H decision or enable production, DNS, real data or pilot",
+    "Do not perform final acceptance, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0188-owner-execution-authorization.json",
+      "integrity_sha256": "289e48fbab79a8272e86531a9c46969480e2f7cb1bfd0f2625dd8e30823662f3",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0186-owner-d01-d02-d04-facts.json",
+      "integrity_sha256": "606244fa864187d0aa509694d75767b5a11240f8922b97f9d199a21cd9972bbe",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Prior ACI-0186 owner facts; this task appends D-01 fields only."
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+      "integrity_sha256": "4b48c46a160b631dc9ca46de662a862141fd62a41b373481d28b1022f99a4973",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Baseline pack at 93f1db3 before this supplemental recording."
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/governance/PROJECT-PROGRESS-AND-REMAINING-WORK.md",
+      "integrity_sha256": "634772d2491095089438085926a1f74bc92244b98cb32737d2860d4f5118da3d",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Section 3.2 D-01 was OWNER_CONFIRMED_PARTIAL and not closed."
+    }
+  ],
+  "expected_outputs": [
+    "privacy-minimized D-01 supplemental fact record",
+    "updated human-decision pack that still marks D-01 not closed",
+    "governance navigation and handoff for independent review"
+  ],
+  "acceptance_criteria": [
+    "backup contact is recorded only as a secure reference plus the 21:00-08:00 Asia/Shanghai window",
+    "operational stop-write/takeover/release authority is recorded without L5 clinical delegation",
+    "clinical-lead owner authorization is recorded without fabricating a license",
+    "D-01, D-02 and D-04 remain explicitly not closed",
+    "no telephone number appears in the candidate diff",
+    "Prettier, governance checks, sensitive-log scan and diff checks pass on the exact candidate"
+  ],
+  "fallback": "Discard the isolated governance candidate and retain delivery/dlv00-clean-baseline@93f1db3; D-01 remains open with only the prior ACI-0186 partial facts.",
+  "integrity_sha256": "0188aa1200000000000000000000000000000000000000000000000000000188"
+}

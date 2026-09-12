@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0188-EXEC-20260912",
+  "work_item_id": "ACI-0188",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T20:46:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "codex@host已退出，只是他没有交接，你可以直接上岗，开始执行D-01",
+  "scope": "Record the owner's additional D-01 facts on the clean delivery baseline using role aliases and secure references; do not close D-01 or authorize production.",
+  "authorized_actions": [
+    "take over the on-duty lock after the owner confirmed codex@host had exited without handoff",
+    "create ACI-0188 controlled governance records for the supplemental D-01 facts",
+    "record backup contact as a secure reference, overnight availability window, operational stop-write/takeover/release authority, and owner authorization for the named clinical lead",
+    "update the human-decision pack and governance navigation without marking D-01 CLOSED"
+  ],
+  "not_authorized": [
+    "writing the backup telephone number or other raw contact identifiers into the repository",
+    "treating owner 'all permissions' as delegation of physician-only confirmation, prescribing, or dispensing",
+    "treating owner '允许' as a verified professional qualification certificate",
+    "marking D-01, D-02 or D-04 CLOSED",
+    "business code, migration, production configuration, DNS, real data, pilot, deploy, merge, push or final acceptance"
+  ],
+  "final_acceptance_gate": "A non-cursor@host reviewer must review the exact governance candidate. D-01 remains open until remaining qualification, daytime coverage and section 13.2 joint-signoff evidence are recorded.",
+  "integrity_sha256": "0188aa1300000000000000000000000000000000000000000000000000000188"
+}

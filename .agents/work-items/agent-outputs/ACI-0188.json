@@ -1,0 +1,154 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0188a188-0188-4188-b188-0188a1880010",
+  "work_item_id": "ACI-0188",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "requirements-governance",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0188a188-0188-4188-9188-0188a1880002",
+  "causation_id": "0188a188-0188-4188-8188-0188a1880001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0188-d01-fact-intake.json",
+        "integrity_sha256": "7b3ed4538746b8da29a186c328a629d3aa164d3f72bf5d5e32946f243cbfb92c",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner directed cursor@host to take over and record D-01 facts; not decision closure."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "7b3ed4538746b8da29a186c328a629d3aa164d3f72bf5d5e32946f243cbfb92c"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0188-self-validation.md",
+      "integrity_sha256": "9f51a0ad35da2d9fe932e9ee72c92eee7469093cb971a70834479cf9abb936b9",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer governance self-validation for the D-01 supplemental fact candidate."
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+      "integrity_sha256": "673dd04e9f137b3c89f22236f31b508e80c4114d9694ca59d33af2ad186a1275",
+      "classification": "NO_PATIENT_DATA",
+      "note": "D-01 remains OWNER_CONFIRMED_PARTIAL / ESCALATION_CHANNEL_RECORDED / NOT_CLOSED."
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0188-owner-d01-facts.json",
+      "integrity_sha256": "9a4a1794e6435ff54e8364f416bff4088530a21f337b11db2833cdf6a4ae7bfe",
+      "classification": "SECURE_REFERENCE_ONLY",
+      "note": "Privacy-minimized D-01 facts; raw telephone number is not stored."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0188-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "human_decision_boundary_check"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0188 records the owner's supplemental D-01 facts using role aliases and a secure contact reference. The backup coverage window is 21:00-08:00 Asia/Shanghai. Operational stop-write, takeover and release control are granted; L5 physician-only acts are not delegated. The named clinical lead has owner authorization to serve, but professional qualification evidence remains NOT_PROVIDED. D-01 is not closed. No business, infrastructure or production state changed.",
+  "artifacts": [
+    {
+      "kind": "decision",
+      "uri": "repo://docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+      "integrity_sha256": "673dd04e9f137b3c89f22236f31b508e80c4114d9694ca59d33af2ad186a1275",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0188-owner-d01-facts.json",
+      "integrity_sha256": "9a4a1794e6435ff54e8364f416bff4088530a21f337b11db2833cdf6a4ae7bfe",
+      "classification": "SECURE_REFERENCE_ONLY"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0188-self-validation.md",
+      "integrity_sha256": "9f51a0ad35da2d9fe932e9ee72c92eee7469093cb971a70834479cf9abb936b9",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "D01SupplementalFacts@ACI-0188",
+    "D01EscalationChannelRecordedNotClosed@ACI-0188"
+  ],
+  "risk_and_fallback": "The principal risks are treating overnight coverage as all-day backup, treating operational 'all permissions' as L5 clinical authority, treating owner '允许' as a verified license, writing the telephone number into git, or marking D-01 CLOSED. Reviewers must reject any such promotion. The fallback is the unchanged 93f1db3 baseline with only ACI-0186 partial D-01 facts.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-cursor@host reviewer inspects the exact candidate and confirms the telephone number is absent",
+      "reviewer confirms D-01 remains not closed and L5 acts are not delegated",
+      "remaining qualification, daytime coverage and section 13.2 joint-signoff evidence are still listed as open"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not yet issued",
+      "clinical-lead professional qualification evidence is still NOT_PROVIDED",
+      "daytime 08:00-21:00 backup coverage is not established",
+      "section 13.2 joint sign-off arrangement is not established",
+      "merge, push, deploy and production actions are not authorized"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0188-owner-execution-authorization.json",
+        "integrity_sha256": "289e48fbab79a8272e86531a9c46969480e2f7cb1bfd0f2625dd8e30823662f3",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Recording and self-validation only; not decision closure, merge, push or production authorization."
+      },
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0188-owner-d01-facts.json",
+        "integrity_sha256": "9a4a1794e6435ff54e8364f416bff4088530a21f337b11db2833cdf6a4ae7bfe",
+        "classification": "SECURE_REFERENCE_ONLY",
+        "note": "Supplemental D-01 facts recorded; D-01 remains open."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "9de3d5f4038314341b5d082ebdacb3a5a2a0821c2f4c0b3c9809b50edc61c319",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "693b9c8f0fe6389dc251fdd04d421b3e69d4fb3f3aa1fe550d3106a01b4801f9",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "f15585ad5c758ecff78e8538b2dd99c1bd4a9d4b4045ce5da1f602b26a79570e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0188ae0100000000000000000000000000000000000000000000000000000188"
+}

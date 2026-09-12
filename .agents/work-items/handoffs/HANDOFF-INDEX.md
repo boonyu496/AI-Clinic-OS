@@ -1,9 +1,9 @@
 # WorkItem Handoff Index
 
 状态：CURRENT GOVERNANCE INDEX
-核对基线：delivery/dlv00-clean-baseline@3d9d96d727e31f2cd93824c8f75a39c5a87a0808
+核对基线：delivery/dlv00-clean-baseline@93f1db322a44efe14718eaccccf3266430e91ddb
 核对时间：2026-09-12
-当前治理候选：无进行中实现候选；ACI-0186 已 ACCEPTED
+当前治理候选：ACI-0188 D-01 补充事实 AWAITING_VALIDATION
 
 本文件只提供当前导航，不替代 WorkItem、ValidationReport、owner-final-acceptance 或 AI-HANDOFF.md。状态冲突时按 AGENTS.md 的真相链重新核对。重写前的重复/陈旧索引已完整保存在 ../evidence/ACI-0185-pre-reconciliation-handoff-index.md，Git 历史未删除。
 
@@ -11,6 +11,7 @@
 
 | Task ID  | WorkItem 状态       | 当前治理结论                                                                                                  |
 | -------- | ------------------- | ------------------------------------------------------------------------------------------------------------- |
+| ACI-0188 | AWAITING_VALIDATION | D-01 夜间升级链与任职授权已去标识化登记；D-01 未关闭；待非 cursor@host 独立复核；未 merge/push/deploy         |
 | ACI-0186 | ACCEPTED            | VR-018601 PASS（cursor@host）；所有者最终验收并授权本地 ff-only 合入；D-01/D-02/D-04 均未关闭；未 push/deploy |
 | ACI-0185 | ACCEPTED            | VR-018501 PASS（antigravity@host 独立复核）；所有者最终人工验收并授权本地合入交付基线；未 push/deploy         |
 | ACI-0180 | VALIDATED_CANDIDATE | VR PASS 且本地已合入，但交付基线内缺 owner-final-acceptance；保持现状                                         |
@@ -88,6 +89,7 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 ## 当前安全下一步
 
-1. 确认替补联系方式/权限；为 D-02 选定 IdP 并补合同、职责和恢复证据；核验 D-04 候选资格后完成精确规则包专业会签。
-2. 在三项决策关闭且后续技术工单验收前，生产、真实数据和真实试点保持禁止。
-3. 未经另行书面授权禁止 push origin、deploy、改 DNS 或启动试点。
+1. 由非 `cursor@host` 主体独立复核 ACI-0188；补齐执业资格证明、白天覆盖和第 13.2 节联合签字后才能关闭 D-01。
+2. 为 D-02 选定 IdP 并补合同、职责和恢复证据；核验 D-04 候选资格后完成精确规则包专业会签。
+3. 在三项决策关闭且后续技术工单验收前，生产、真实数据和真实试点保持禁止。
+4. 未经另行书面授权禁止 push origin、deploy、改 DNS 或启动试点。

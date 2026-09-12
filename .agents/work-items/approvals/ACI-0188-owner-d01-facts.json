@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "OWNER_HUMAN_DECISION_FACT_INPUT",
+  "work_item_id": "ACI-0188",
+  "supersedes_fact_fields_from": "ACI-0186",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "recorded_at": "2026-09-12T20:46:00+08:00",
+  "authorization_source": "direct owner statement in the current Cursor conversation",
+  "classification": "SECURE_REFERENCE_ONLY",
+  "privacy_note": "The owner supplied a backup telephone number in the authorized conversation. Repository records store only a secure reference, the availability window, and role aliases. The telephone number is not repeated in git.",
+  "d01": {
+    "pilot_clinic_alias": "YILIN-HEJI-SUINING-01",
+    "city": "四川遂宁",
+    "clinical_and_clinic_lead": {
+      "principal_alias": "principal-clinic-lead-01",
+      "identity_ref": "secure://owner-conversation/2026-09-12/ACI-0186/clinical-and-clinic-lead",
+      "owner_confirmed": true,
+      "owner_authorization_to_serve": "GRANTED",
+      "owner_authorization_ref": "secure://owner-conversation/2026-09-12/ACI-0188/clinical-lead-authorization",
+      "owner_authorization_statement_summary": "允许",
+      "professional_qualification_type_scope_and_evidence_ref": "NOT_PROVIDED"
+    },
+    "independent_backup_contact": {
+      "principal_alias": "alternate-escalation-contact-01",
+      "identity_ref": "secure://owner-conversation/2026-09-12/ACI-0186/alternate-escalation-contact",
+      "owner_confirmed": true,
+      "contact_channel_and_availability_ref": "secure://owner-conversation/2026-09-12/ACI-0188/backup-contact-channel",
+      "availability_window": "21:00-08:00",
+      "availability_timezone": "Asia/Shanghai",
+      "availability_coverage_note": "Owner-stated overnight window only; daytime 08:00-21:00 backup coverage is not established by this record",
+      "stop_write_authority": "OWNER_GRANTED",
+      "operational_authority_owner_statement": "ALL_OPERATIONAL_PERMISSIONS_INCLUDING_STOP_WRITE_TAKEOVER_AND_RELEASE_CONTROL",
+      "clinical_l5_acts_included": false,
+      "clinical_l5_boundary": "Physician-only confirmation, prescribing and dispensing remain with a qualified clinician and are not delegated by an 'all permissions' operational grant"
+    },
+    "required_joint_signers": [
+      "principal-clinic-lead-01",
+      "principal-tech-release-01"
+    ],
+    "section_13_2_joint_signoff_arrangement": "NOT_ESTABLISHED",
+    "p0_acknowledgement_target_ref": "OWNER_APPROVED_TARGET_FROM_ACI-0186_D02_WITHIN_15_MINUTES",
+    "status": "OWNER_CONFIRMED_PARTIAL_ESCALATION_CHANNEL_RECORDED_NOT_CLOSED"
+  },
+  "constraints": [
+    "the backup telephone number must not appear in repository files, ordinary logs or handoff text",
+    "overnight availability does not close daytime escalation coverage",
+    "owner-granted operational authority is not L5 clinical authority",
+    "owner authorization '允许' is not a verified professional qualification",
+    "section 13.2 joint clinic/clinical and technical-security signatures remain required",
+    "this record does not close D-01, D-02 or D-04 and does not authorize merge, push, DNS, deploy, real data or pilot"
+  ],
+  "integrity_sha256": "0188fa0100000000000000000000000000000000000000000000000000000188"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0188-D01-FACT-INTAKE",
+  "work_item_id": "ACI-0188",
+  "decision": "APPROVED_FOR_GOVERNANCE_RECORDING",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T20:46:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "Owner supplied D-01 backup channel/availability, operational authority, and clinical-lead authorization, and directed cursor@host to take over after codex@host exited without handoff.",
+  "scope": "Append privacy-minimized D-01 facts to the existing ACI-0186 decision pack. Do not close D-01 or activate production, DNS, real data or pilot.",
+  "constraints": [
+    "contact identifiers remain outside the repository and are referenced only through a secure conversation URI",
+    "overnight availability does not create daytime backup coverage",
+    "operational stop-write/takeover/release authority does not delegate L5 physician-only acts",
+    "owner authorization to serve as clinical lead is not a license-type/scope/evidence record",
+    "D-01, D-02 and D-04 remain open; production gates remain fail-closed"
+  ],
+  "integrity_sha256": "0188aa1100000000000000000000000000000000000000000000000000000188"
+}
