@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0182",
   "title": "员工端随访任务最小闭环",
   "construction_phase": "INTEGRATION",
-  "status": "VALIDATED_CANDIDATE",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",

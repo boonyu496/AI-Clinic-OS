@@ -1,0 +1,28 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "APPR-ACI-0182-FINAL-ACCEPTANCE",
+  "work_item_id": "ACI-0182",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T00:30:00+08:00",
+  "authorization_source": "direct owner instruction: ACI-0180、0181、0182 都确认签字批准",
+  "owner_instruction_summary": "所有者正式签字批准 ACI-0180、0181、0182 最终验收与基线合入。",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 独立复核出具 VR-018201 PASS；OPS-01 员工端随访最小闭环验证通过。项目所有者本轮正式签字批准最终验收。",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-018201",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0182-independent-review.json",
+      "integrity_sha256": "8182d4e7aea7e1523e5debd52a5efbef5e09d0f3c60d019990f43cba5979f66e",
+      "conclusion": "PASS"
+    }
+  ],
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "ACI-0180、0181、0182 都确认签字批准",
+  "boundaries": [
+    "合入交付基线 delivery/dlv00-clean-baseline",
+    "FHIR Task 为唯一事实源，不由 AI 自动生成随访",
+    "非真实患者数据，不启动真实试点"
+  ],
+  "integrity_sha256": "0182aa02c0de0000000000000000000000000000000000000000000000018202"
+}

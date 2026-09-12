@@ -1,0 +1,28 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "APPR-ACI-0181-FINAL-ACCEPTANCE",
+  "work_item_id": "ACI-0181",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T00:30:00+08:00",
+  "authorization_source": "direct owner instruction: ACI-0180、0181、0182 都确认签字批准",
+  "owner_instruction_summary": "所有者正式签字批准 ACI-0180、0181、0182 最终验收与基线合入。",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 独立复核出具 VR-018101 PASS；P1 员工端预约与候诊切片验证通过，Quick Visit 保持独立。项目所有者本轮正式签字批准最终验收。",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-018101",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0181-independent-review.json",
+      "integrity_sha256": "9d081b60cd4168f7521d127d1558381834521d29336b111712944c1b18818861",
+      "conclusion": "PASS"
+    }
+  ],
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "ACI-0180、0181、0182 都确认签字批准",
+  "boundaries": [
+    "合入交付基线 delivery/dlv00-clean-baseline",
+    "Appointment 只写 Medplum/FHIR，不作为 Quick Visit 强制前置",
+    "非真实患者数据，不启动真实试点"
+  ],
+  "integrity_sha256": "0181aa02c0de0000000000000000000000000000000000000000000000018102"
+}

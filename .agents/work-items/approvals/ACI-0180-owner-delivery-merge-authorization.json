@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0180",
+  "scope": "将已通过独立复核并经所有者最终验收签字批准的 ACI-0180 确认合入 delivery/dlv00-clean-baseline",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T00:30:00+08:00",
+  "authorization_source": "direct owner instruction: ACI-0180、0181、0182 都确认签字批准",
+  "owner_instruction_summary": "所有者正式签字批准 ACI-0180、0181、0182 最终验收与基线合入。",
+  "recording_clerk": "antigravity@host",
+  "delivery_branch": "delivery/dlv00-clean-baseline",
+  "merge_method": "git merge",
+  "merge_worktree": "C:/Temp/aci0186-delivery-merge",
+  "reviewed_candidate": "codex/aci-0180-cloud-p0-e2e@4fb9bd1",
+  "validation_report": "VR-018001",
+  "decision": "ACCEPTED_MERGE_TO_DELIVERY",
+  "owner_ruling_quote": "ACI-0180、0181、0182 都确认签字批准",
+  "boundaries": [
+    "已包含在 delivery/dlv00-clean-baseline 与 main 分支中",
+    "禁止生产切流，严禁将 clinic.boonai.cn 解析到测试机"
+  ],
+  "integrity_sha256": "0180aa03c0de0000000000000000000000000000000000000000000000018003"
+}

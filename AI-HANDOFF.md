@@ -1461,4 +1461,60 @@
   3. 保持在岗锁 `FREE`，等待下一轮任务领取。
 - 建议技能：`handoff`、`governance`。
 
+---
+
+## 2026-09-13 00:40:00 +08:00｜antigravity@host｜记录项目所有者对 ACI-0180、0181、0182 签字批准，闭环最终验收工件与状态（ACCEPTED）
+
+- 执行 AI 身份：`antigravity@host`（记录人，与实施者 `codex@host` 严格主体分离）。
+- 状态：`ACCEPTED / CLOSED`（ACI-0180、ACI-0181、ACI-0182 均已由独立主体完成独立复核并出具 VR-018001、VR-018101、VR-018201 PASS；代码已在交付基线 `delivery/dlv00-clean-baseline` 与 `main` 中；项目所有者本轮正式指令“ACI-0180、0181、0182 都确认签字批准”；落盘 6 份最终验收与合入授权审批工件；工单状态全部闭环为 `ACCEPTED`）。
+- 任务目标：响应项目所有者直接指令“ACI-0180、0181、0182 都确认签字批准”。
+- 完成结果：
+  1. 审批工件落盘：
+     - ACI-0180：创建 `APPR-ACI-0180-FINAL-ACCEPTANCE` 及交付合入授权工件；
+     - ACI-0181：创建 `APPR-ACI-0181-FINAL-ACCEPTANCE` 及交付合入授权工件；
+     - ACI-0182：创建 `APPR-ACI-0182-FINAL-ACCEPTANCE` 及交付合入授权工件；
+  2. 工单状态更新：
+     - 将 `ACI-0180.json`、`ACI-0181.json`、`ACI-0182.json` 状态由 `VALIDATED_CANDIDATE` 更新为 `ACCEPTED`；
+  3. 交接与治理索引对齐：
+     - 更新 `handoffs/ACI-0180.md`、`ACI-0181.md`、`ACI-0182.md` 状态为 `ACCEPTED` 并追加更新日志；
+     - 更新 `HANDOFF-INDEX.md` 与 `DLV00-SUB-WORK-ITEM-QUEUE.md`，将 ACI-0180～0182 全部标记为 `ACCEPTED / 已合入交付基线`；
+  4. 治理与质量核验：
+     - `node .agents/scripts/check-governance.mjs` -> PASS；
+     - `node .agents/scripts/check-work-items.mjs` -> PASS；
+     - `node .agents/scripts/check-handoffs.mjs` -> PASS（tasks=70）；
+     - `npx prettier --check` -> PASS；
+     - `node .agents/scripts/check-sensitive-logs.mjs` -> PASS。
+- 变更文件：
+  - `.agents/work-items/ACI-0180.json`
+  - `.agents/work-items/ACI-0181.json`
+  - `.agents/work-items/ACI-0182.json`
+  - `.agents/work-items/approvals/ACI-0180-owner-final-acceptance.json`
+  - `.agents/work-items/approvals/ACI-0180-owner-delivery-merge-authorization.json`
+  - `.agents/work-items/approvals/ACI-0181-owner-final-acceptance.json`
+  - `.agents/work-items/approvals/ACI-0181-owner-delivery-merge-authorization.json`
+  - `.agents/work-items/approvals/ACI-0182-owner-final-acceptance.json`
+  - `.agents/work-items/approvals/ACI-0182-owner-delivery-merge-authorization.json`
+  - `.agents/work-items/handoffs/ACI-0180.md`
+  - `.agents/work-items/handoffs/ACI-0181.md`
+  - `.agents/work-items/handoffs/ACI-0182.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `C:/Temp/ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - 治理三检、敏感日志自检与扫描、Prettier 格式检查全部 100% PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 本次仅为治理工件与所有者审批确认闭环，业务代码早已在基线中；
+  - 维持最小权限分离与安全门禁不变；非生产就绪，严禁真实患者切流。
+- 阻塞或剩余风险：
+  - 历史早期工单（ACI-0103、ACI-0120～0124、ACI-0135～0138）仍保持历史现状，待后续统一归档；
+  - 现场设备走查属于 T-08。
+- 下一步明确动作：
+  1. 提交本次所有者审批闭环并推送到 GitHub origin；
+  2. 释放在岗锁回 `FREE`；
+  3. 等待所有者下一步指令或下一 AI 领取新任务。
+- 建议技能：`handoff`、`governance`。
+
+
 

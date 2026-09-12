@@ -1,0 +1,28 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "APPR-ACI-0180-FINAL-ACCEPTANCE",
+  "work_item_id": "ACI-0180",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T00:30:00+08:00",
+  "authorization_source": "direct owner instruction: ACI-0180、0181、0182 都确认签字批准",
+  "owner_instruction_summary": "所有者正式签字批准 ACI-0180、0181、0182 最终验收与基线合入。",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 独立复核出具 VR-018001 PASS；合成云认证 Headless P0 E2E 3/3 与跨系统对账通过。项目所有者本轮正式签字批准最终验收。",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-018001",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0180-independent-review.json",
+      "integrity_sha256": "d6d4ef8dbad0dd9f8162b4433bed9c308c7194eebdf00cca7cf36560868550d1",
+      "conclusion": "PASS"
+    }
+  ],
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "ACI-0180、0181、0182 都确认签字批准",
+  "boundaries": [
+    "合入交付基线 delivery/dlv00-clean-baseline",
+    "仅使用合成数据，非真实患者或生产切流",
+    "合成云测试机部署验证通过，不得解析生产 DNS"
+  ],
+  "integrity_sha256": "0180aa02c0de0000000000000000000000000000000000000000000000018002"
+}

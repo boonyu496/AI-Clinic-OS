@@ -24,9 +24,9 @@
 | ACI-0187 | ACCEPTED            | VR-018701 PASS（antigravity@host）；T-09 合成可靠性矩阵通过（收付款/outcome/签方审计恢复）；所有者最终验收并授权合入           |
 | ACI-0186 | ACCEPTED            | VR-018601 PASS（cursor@host）；所有者最终验收并授权本地 ff-only 合入；D-01/D-02/D-04 均未关闭；未 push/deploy                  |
 | ACI-0185 | ACCEPTED            | VR-018501 PASS（antigravity@host 独立复核）；所有者最终人工验收并授权本地合入交付基线；未 push/deploy                          |
-| ACI-0180 | VALIDATED_CANDIDATE | VR PASS 且本地已合入，但交付基线内缺 owner-final-acceptance；保持现状                                                          |
-| ACI-0181 | VALIDATED_CANDIDATE | VR PASS 且本地已合入，但交付基线内缺 owner-final-acceptance；保持现状                                                          |
-| ACI-0182 | VALIDATED_CANDIDATE | VR PASS 且本地已合入，但交付基线内缺 owner-final-acceptance；保持现状                                                          |
+| ACI-0180 | ACCEPTED            | VR-018001 PASS（antigravity@host）；合成云认证 E2E 与跨系统对账通过；所有者正式签字批准最终验收与基线合入授权                  |
+| ACI-0181 | ACCEPTED            | VR-018101 PASS（antigravity@host）；P1 预约到诊切片通过；所有者正式签字批准最终验收与基线合入授权                              |
+| ACI-0182 | ACCEPTED            | VR-018201 PASS（antigravity@host）；OPS-01 随访任务最小闭环通过；所有者正式签字批准最终验收与基线合入授权                      |
 | ACI-0103 | AWAITING_VALIDATION | 已被后续正式病历链覆盖；无最终验收文件，不提升状态，待所有者决定归档处置                                                       |
 | ACI-0120 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                                         |
 | ACI-0121 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                                         |
