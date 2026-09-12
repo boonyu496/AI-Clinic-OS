@@ -4,6 +4,7 @@
   "work_item_id": "ACI-0186",
   "approval_principal": "project_owner@ai-clinic-os",
   "recorded_at": "2026-09-12T17:16:59+08:00",
+  "supplemental_recorded_at": "2026-09-12T18:00:00+08:00",
   "authorization_source": "direct owner statement in the current Codex conversation",
   "classification": "SECURE_REFERENCE_ONLY",
   "privacy_note": "The owner supplied real names in the authorized conversation. Repository records use role aliases and secure references instead of repeating personal names.",
@@ -24,16 +25,24 @@
     },
     "owner_nominated_final_coordinator": "principal-tech-release-01",
     "owner_nominated_escalation_contact": "principal-tech-release-01",
-    "independent_backup_contact": "NOT_ESTABLISHED",
+    "independent_backup_contact": {
+      "principal_alias": "alternate-escalation-contact-01",
+      "identity_ref": "secure://owner-conversation/2026-09-12/ACI-0186/alternate-escalation-contact",
+      "owner_confirmed": true,
+      "contact_channel_and_availability_ref": "NOT_PROVIDED",
+      "stop_write_authority": "NOT_ESTABLISHED"
+    },
     "required_joint_signers": [
       "principal-clinic-lead-01",
       "principal-tech-release-01"
     ],
-    "status": "OWNER_CONFIRMED_PARTIAL_IDENTITY_AND_BACKUP_EVIDENCE_PENDING"
+    "status": "OWNER_CONFIRMED_PARTIAL_BACKUP_NAMED_AUTHORITY_EVIDENCE_PENDING"
   },
   "d02": {
     "owner_selected_provider": "腾讯云",
     "owner_approval_scope": "DESIGN_ONLY_NO_DEPLOYMENT_NO_DNS_NO_REAL_DATA_NO_PILOT",
+    "production_design_drafting_authorization": "GRANTED_TO_CODEX_BY_PROJECT_OWNER",
+    "production_design_draft_ref": "repo://docs/governance/D02-PRODUCTION-DESIGN-DRAFT.md",
     "repository_verified_current_environment": {
       "classification": "SYNTHETIC_CLOUD_TEST_ONLY",
       "clinical_host": "Tencent Cloud CVM Beijing; 82.156.85.60",
@@ -49,14 +58,21 @@
     "oidc_mfa": "NOT_ESTABLISHED",
     "operations_primary": "principal-tech-release-01",
     "operations_coverage_owner_statement": "ALL_DAY",
-    "operations_backup_and_escalation": "NOT_ESTABLISHED",
+    "operations_backup_and_escalation": "alternate-escalation-contact-01; identity owner-confirmed, contact channel, availability and authority evidence pending",
     "supplier_contract_and_responsibility_ref": "NOT_ESTABLISHED",
     "status": "PARTIAL_PROVIDER_AND_SYNTHETIC_REFERENCE_CONFIRMED_PRODUCTION_DESIGN_OPEN"
   },
   "d04": {
     "owner_nominated_maintenance_and_withdrawal_principal": "principal-tech-release-01",
     "professional_qualification_ref": "NOT_PROVIDED",
-    "authorized_professional_signatory": "NOT_ESTABLISHED",
+    "owner_nominated_professional_signatory": {
+      "principal_alias": "nominated-professional-signatory-01",
+      "identity_ref": "secure://owner-conversation/2026-09-12/ACI-0186/d04-professional-signatory",
+      "owner_description": "D4资格人",
+      "qualification_type_scope_and_evidence_ref": "NOT_PROVIDED",
+      "nomination_status": "OWNER_NOMINATED_PENDING_QUALIFICATION_VERIFICATION"
+    },
+    "authorized_professional_signatory": "NOT_ESTABLISHED_PENDING_QUALIFICATION_AND_RULE_PACK_SIGNOFF",
     "catalog_source_intent": "药典采集",
     "catalog_edition_license_and_use_rights": "NOT_ESTABLISHED",
     "exact_rule_pack_signoff": "NOT_ESTABLISHED",
@@ -68,10 +84,10 @@
     "status": "NOT_APPROVED_FOR_PRODUCTION"
   },
   "constraints": [
-    "the same technical principal is primary operations and escalation contact, so no independent backup is established",
+    "an alternate contact is owner-named, but contact channel, availability and stop-write authority evidence are still required",
     "a single final coordinator does not replace the joint clinic/clinical and technical-security signatures required by delivery-plan section 13.2",
     "pharmacopeia collection requires an exact edition, lawful access/use basis and provenance; copyrighted prose must not be copied into the rule pack",
-    "Codex cannot create the professional rule-by-rule signoff",
+    "the D-04 nominee is not treated as qualified until qualification type, scope and controlled evidence are verified; Codex cannot create the professional rule-by-rule signoff",
     "existing cloud hosts and preview domain remain synthetic only and cannot be promoted to production by this record"
   ],
   "integrity_sha256": "0186fa0100000000000000000000000000000000000000000000000000000186"

@@ -11,7 +11,7 @@
 
 | Task ID  | WorkItem 状态       | 当前治理结论                                                                                          |
 | -------- | ------------------- | ----------------------------------------------------------------------------------------------------- |
-| ACI-0186 | AWAITING_VALIDATION | owner 部分事实已登记；D-01/D-02 未关闭，D-04 禁止生产；待更新后精确候选由非 codex@host 独立复核       |
+| ACI-0186 | AWAITING_VALIDATION | 替补与 D-04 候选已登记，D-02 草案已形成；三项仍未关闭；待更新后精确候选由非 codex@host 独立复核     |
 | ACI-0185 | ACCEPTED            | VR-018501 PASS（antigravity@host 独立复核）；所有者最终人工验收并授权本地合入交付基线；未 push/deploy |
 | ACI-0180 | VALIDATED_CANDIDATE | VR PASS 且本地已合入，但交付基线内缺 owner-final-acceptance；保持现状                                 |
 | ACI-0181 | VALIDATED_CANDIDATE | VR PASS 且本地已合入，但交付基线内缺 owner-final-acceptance；保持现状                                 |
@@ -89,5 +89,5 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 ## 当前安全下一步
 
 1. 非 codex@host 主体独立复核 ACI-0186 精确候选并签发 ValidationReport。
-2. 补齐 D-01 独立替补/资格授权、D-02 生产域名/备份/MFA/供应商责任；D-04 另需具备资格的药师或临床安全负责人会签。
+2. 确认替补的联系方式/权限，批准或修改 D-02 草案；核验 D-04 候选资格后完成精确规则包专业会签。
 3. 在三项决策关闭且后续技术工单验收前，生产、真实数据和真实试点保持禁止。

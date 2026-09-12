@@ -20,6 +20,7 @@
   ],
   "allowed_paths": [
     ".agents/work-items/**",
+    "docs/governance/D02-PRODUCTION-DESIGN-DRAFT.md",
     "docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
     "docs/governance/PROJECT-PROGRESS-AND-REMAINING-WORK.md",
     "docs/governance/NEXT-TASK-ROADMAP.md",
