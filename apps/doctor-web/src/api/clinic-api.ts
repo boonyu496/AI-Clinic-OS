@@ -1493,6 +1493,133 @@ export async function startEncounter(
   return response.data.encounter;
 }
 
+export type AppointmentStatus = "booked" | "arrived" | "cancelled";
+
+export interface AppointmentSummary {
+  id: string;
+  patient: PatientCandidate;
+  status: AppointmentStatus;
+  scheduledStart: string;
+  scheduledEnd: string;
+  reasonCode: "NEW_CONCERN" | "FOLLOW_UP" | "ROUTINE" | "OTHER";
+  cancellationCode?:
+    "PATIENT_REQUEST" | "CLINIC_REQUEST" | "DUPLICATE" | "OTHER";
+  version: string;
+}
+
+function validatedAppointment(value: unknown): AppointmentSummary {
+  if (typeof value !== "object" || value === null) {
+    throw new ClinicApiError(
+      "APPOINTMENT_RESPONSE_INVALID",
+      "预约服务返回了无法识别的数据。",
+    );
+  }
+  const candidate = value as Partial<AppointmentSummary>;
+  const patient = candidate.patient as Partial<PatientCandidate> | undefined;
+  const validCancellationCode =
+    candidate.cancellationCode === undefined ||
+    ["PATIENT_REQUEST", "CLINIC_REQUEST", "DUPLICATE", "OTHER"].includes(
+      candidate.cancellationCode,
+    );
+  if (
+    typeof candidate.id !== "string" ||
+    !patient ||
+    typeof patient.id !== "string" ||
+    typeof patient.displayName !== "string" ||
+    !["booked", "arrived", "cancelled"].includes(candidate.status ?? "") ||
+    typeof candidate.scheduledStart !== "string" ||
+    !Number.isFinite(Date.parse(candidate.scheduledStart)) ||
+    typeof candidate.scheduledEnd !== "string" ||
+    !Number.isFinite(Date.parse(candidate.scheduledEnd)) ||
+    !["NEW_CONCERN", "FOLLOW_UP", "ROUTINE", "OTHER"].includes(
+      candidate.reasonCode ?? "",
+    ) ||
+    !validCancellationCode ||
+    typeof candidate.version !== "string"
+  ) {
+    throw new ClinicApiError(
+      "APPOINTMENT_RESPONSE_INVALID",
+      "预约服务返回了无法识别的数据。",
+    );
+  }
+  return candidate as AppointmentSummary;
+}
+
+export async function listAppointments(
+  date: string,
+): Promise<AppointmentSummary[]> {
+  const response = await apiRequest<{
+    data: { appointments: AppointmentSummary[] };
+  }>(`/v1/appointments?date=${encodeURIComponent(date)}`);
+  if (!Array.isArray(response.data?.appointments)) {
+    throw new ClinicApiError(
+      "APPOINTMENT_RESPONSE_INVALID",
+      "预约服务返回了无法识别的数据。",
+    );
+  }
+  return response.data.appointments.map(validatedAppointment);
+}
+
+export async function createAppointment(
+  input: {
+    patientId: string;
+    confirmationId: string;
+    scheduledStart: string;
+    durationMinutes: number;
+    reasonCode: AppointmentSummary["reasonCode"];
+  },
+  idempotencyKey: string,
+): Promise<AppointmentSummary> {
+  const response = await apiRequest<{
+    data: { appointment: AppointmentSummary };
+  }>("/v1/appointments", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": idempotencyKey,
+    },
+    body: JSON.stringify(input),
+  });
+  return validatedAppointment(response.data?.appointment);
+}
+
+export async function markAppointmentArrived(
+  appointmentId: string,
+  expectedVersion: string,
+  idempotencyKey: string,
+): Promise<AppointmentSummary> {
+  const response = await apiRequest<{
+    data: { appointment: AppointmentSummary };
+  }>(`/v1/appointments/${encodeURIComponent(appointmentId)}/arrive`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": idempotencyKey,
+    },
+    body: JSON.stringify({ expectedVersion }),
+  });
+  return validatedAppointment(response.data?.appointment);
+}
+
+export async function cancelAppointment(
+  appointmentId: string,
+  expectedVersion: string,
+  cancellationCode: NonNullable<AppointmentSummary["cancellationCode"]>,
+  idempotencyKey: string,
+): Promise<AppointmentSummary> {
+  const response = await apiRequest<{
+    data: { appointment: AppointmentSummary };
+  }>(`/v1/appointments/${encodeURIComponent(appointmentId)}/cancel`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": idempotencyKey,
+    },
+    body: JSON.stringify({ expectedVersion, cancellationCode }),
+  });
+  return validatedAppointment(response.data?.appointment);
+}
+
 export async function completeEncounter(
   encounterId: string,
   idempotencyKey: string,

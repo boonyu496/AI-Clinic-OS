@@ -31,6 +31,10 @@ export const authorizationActionIds = {
   ENCOUNTER_CREATE: "ENCOUNTER_CREATE",
   ENCOUNTER_READ: "ENCOUNTER_READ",
   ENCOUNTER_COMPLETE: "ENCOUNTER_COMPLETE",
+  APPOINTMENT_READ: "APPOINTMENT_READ",
+  APPOINTMENT_CREATE: "APPOINTMENT_CREATE",
+  APPOINTMENT_ARRIVE: "APPOINTMENT_ARRIVE",
+  APPOINTMENT_CANCEL: "APPOINTMENT_CANCEL",
   VITAL_SIGN_READ: "VITAL_SIGN_READ",
   VITAL_SIGN_WRITE: "VITAL_SIGN_WRITE",
   VITAL_SIGN_CORRECT: "VITAL_SIGN_CORRECT",
@@ -92,6 +96,7 @@ export const authorizationActionCatalog: Record<
     resourceKind:
       | "PATIENT"
       | "ENCOUNTER"
+      | "APPOINTMENT"
       | "OBSERVATION"
       | "ALLERGY_INTOLERANCE"
       | "DRUG_CATALOG"
@@ -186,6 +191,26 @@ export const authorizationActionCatalog: Record<
     resourceKind: "ENCOUNTER",
     allowedRoles: ["DOCTOR"],
     requiredQualification: "PHYSICIAN",
+  },
+  [authorizationActionIds.APPOINTMENT_READ]: {
+    resourceKind: "APPOINTMENT",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.APPOINTMENT_CREATE]: {
+    resourceKind: "APPOINTMENT",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.APPOINTMENT_ARRIVE]: {
+    resourceKind: "APPOINTMENT",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.APPOINTMENT_CANCEL]: {
+    resourceKind: "APPOINTMENT",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
   },
   [authorizationActionIds.VITAL_SIGN_READ]: {
     resourceKind: "OBSERVATION",

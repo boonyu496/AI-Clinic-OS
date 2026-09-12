@@ -15,6 +15,8 @@ interface StoredReceipt {
   issue_key_hash: string;
   encounter_idempotency_key_hash: string | null;
   encounter_id: string | null;
+  appointment_idempotency_key_hash: string | null;
+  appointment_id: string | null;
   expires_at: Date;
 }
 
@@ -71,6 +73,8 @@ function createFakeDatabase(): TransactionalSqlExecutor {
           issue_key_hash: values[5] as string,
           encounter_idempotency_key_hash: null,
           encounter_id: null,
+          appointment_idempotency_key_hash: null,
+          appointment_id: null,
           expires_at: values[6] as Date,
         });
         return { rows: [] };
@@ -102,6 +106,37 @@ function createFakeDatabase(): TransactionalSqlExecutor {
         );
         if (!row) return { rows: [] };
         row.encounter_id = encounterId;
+        return { rows: [{ id: row.id }] as Row[] };
+      }
+      if (sql.includes("SET appointment_idempotency_key_hash")) {
+        const [hash, tenantId, clinicId, id] = values as string[];
+        const row = rows.find(
+          (item) =>
+            item.tenant_id === tenantId &&
+            item.clinic_id === clinicId &&
+            item.id === id &&
+            item.encounter_idempotency_key_hash == null &&
+            item.appointment_idempotency_key_hash == null,
+        );
+        if (row) row.appointment_idempotency_key_hash = hash;
+        return { rows: [] };
+      }
+      if (sql.includes("SET appointment_id")) {
+        const [appointmentId, tenantId, clinicId, id, actorId, patientId] =
+          values as string[];
+        const row = rows.find(
+          (item) =>
+            item.tenant_id === tenantId &&
+            item.clinic_id === clinicId &&
+            item.id === id &&
+            item.actor_id === actorId &&
+            item.patient_id === patientId &&
+            item.appointment_idempotency_key_hash != null &&
+            (item.appointment_id == null ||
+              item.appointment_id === appointmentId),
+        );
+        if (!row) return { rows: [] };
+        row.appointment_id = appointmentId;
         return { rows: [{ id: row.id }] as Row[] };
       }
       if (sql.includes("AND encounter_id = $4")) {
@@ -307,5 +342,50 @@ describe("PostgresPatientConfirmationGate", () => {
         ),
       ),
     ).not.toMatch(/张三|138|SOAP/);
+  });
+
+  it("hashes and exclusively binds a receipt to one Appointment request", async () => {
+    const database = createFakeDatabase();
+    const gate = new PostgresPatientConfirmationGate(database);
+    const receipt = await gate.issue(issueInput());
+    const binding = {
+      context,
+      patientId: "patient-1",
+      actorId: "doctor-1",
+      confirmationId: receipt.id,
+      appointmentIdempotencyKey: "appointment-request-1",
+    };
+
+    await expect(gate.bindToAppointment(binding)).resolves.toBeUndefined();
+    await expect(gate.bindToAppointment(binding)).resolves.toBeUndefined();
+    await gate.attachBoundAppointment({
+      context,
+      patientId: "patient-1",
+      actorId: "doctor-1",
+      confirmationId: receipt.id,
+      appointmentId: "appointment-1",
+    });
+    await expect(
+      gate.bindToEncounter({
+        context,
+        patientId: "patient-1",
+        actorId: "doctor-1",
+        confirmationId: receipt.id,
+        encounterIdempotencyKey: "encounter-request-1",
+      }),
+    ).rejects.toMatchObject({ code: "PATIENT_CONFIRMATION_ALREADY_BOUND" });
+    const stored = await database.query<StoredReceipt>(
+      "SELECT FROM patient_confirmation_receipt WHERE tenant_id = $1 AND clinic_id = $2 AND issue_key_hash = $3",
+      [
+        "tenant-a",
+        "clinic-a",
+        hashKey("tenant-a:clinic-a:doctor-1:patient-1:confirm-request-1"),
+      ],
+    );
+    expect(stored.rows[0]?.appointment_idempotency_key_hash).toBe(
+      hashKey("appointment-request-1"),
+    );
+    expect(stored.rows[0]?.appointment_id).toBe("appointment-1");
+    expect(JSON.stringify(stored.rows)).not.toContain("appointment-request-1");
   });
 });

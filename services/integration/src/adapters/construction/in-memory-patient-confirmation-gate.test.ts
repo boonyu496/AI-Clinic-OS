@@ -147,4 +147,34 @@ describe("InMemoryPatientConfirmationGate", () => {
       }),
     ).resolves.toBe(false);
   });
+
+  it("binds one receipt idempotently to an Appointment and excludes Encounter reuse", async () => {
+    const gate = new InMemoryPatientConfirmationGate();
+    const receipt = await gate.issue(issueInput());
+    const binding = {
+      context,
+      patientId: "patient-1",
+      actorId: "doctor-1",
+      confirmationId: receipt.id,
+      appointmentIdempotencyKey: "appointment-request-1",
+    };
+
+    await expect(gate.bindToAppointment(binding)).resolves.toBeUndefined();
+    await expect(gate.bindToAppointment(binding)).resolves.toBeUndefined();
+    await expect(
+      gate.bindToAppointment({
+        ...binding,
+        appointmentIdempotencyKey: "appointment-request-2",
+      }),
+    ).rejects.toMatchObject({ code: "PATIENT_CONFIRMATION_ALREADY_BOUND" });
+    await expect(
+      gate.bindToEncounter({
+        context,
+        patientId: "patient-1",
+        actorId: "doctor-1",
+        confirmationId: receipt.id,
+        encounterIdempotencyKey: "encounter-request-1",
+      }),
+    ).rejects.toMatchObject({ code: "PATIENT_CONFIRMATION_ALREADY_BOUND" });
+  });
 });

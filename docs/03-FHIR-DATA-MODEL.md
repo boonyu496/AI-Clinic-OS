@@ -69,3 +69,11 @@ ScribeSession、TranscriptSegment、ClinicalFact 和 DraftClinicalNote 属于辅
 - Medplum/FHIR `Encounter` 仍是接诊状态唯一事实源。医生显式完成时仅允许把同 tenant/clinic、当前 `in-progress` 的资源条件更新为 `finished`，并写入服务器 UTC `period.end`；不得由收费、发药或前端状态自动完成。
 - 更新使用当前 `meta.versionId` 的 `If-Match`，并附加散列幂等引用 tag。版本冲突返回 `ENCOUNTER_VERSION_CONFLICT`；已结束但不属于同一幂等结果的 Encounter 不得重放为成功。
 - 完成前必须重新核验患者确认、正式病历、当前 Encounter 的 confirmed + active `Condition`、处方决策、收费过账与发药/库存终态。Integration 仅保存最小审计/对账引用，不成为第二套 Encounter 状态源。
+
+## ACI-0181 P1 员工预约与到诊
+
+- `Appointment` 是可选 P1 入口，唯一事实源仍为 Medplum/FHIR。Quick Visit 与 `Encounter` 创建不得依赖 Appointment 存在或已到诊。
+- 首阶段只允许员工为既有 Patient 创建 `booked` 预约，并显式转换为 `arrived` 或 `cancelled`；不自动匹配/合并 Patient，不自动创建 Encounter，不硬删除取消记录。
+- Patient participant、clinic scope、预约类型、起止时间和取消原因使用结构化字段。创建与状态转换写入散列幂等 tag；原始幂等键不得进入 FHIR。
+- 状态转换必须提交当前 `meta.versionId` 并通过 `If-Match`。同一幂等请求的超时重放可返回已写结果；其他陈旧或并发请求返回版本冲突。
+- 患者人工确认 receipt 绑定 Appointment 的过程由 Integration 持久化为短生命周期工作流门禁，不构成 Patient 或预约的第二事实源。

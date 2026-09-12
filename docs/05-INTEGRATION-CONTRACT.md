@@ -174,3 +174,11 @@ Patient 路由要求 `x-tenant-id`、`x-clinic-id`；Patient 建档、人工确�
 - `POST /v1/encounters/:encounterId/complete` 要求可信同范围 `DOCTOR + PHYSICIAN + PractitionerRole`、`Idempotency-Key` 与 `{ "acknowledged": true }`。该端点是唯一显式完成动作；任何任务行状态都不会自动调用它。
 - 服务端先写 `ENCOUNTER_COMPLETION_WRITE_INTENT`，再重新读取患者确认、正式病历、当前 Encounter 的 confirmed + active 诊断、处方签署/拒绝、收费状态和发药/库存账本。收费 `PAYMENT_DUE` 表示已形成应收，可完成；`NOT_STARTED`/`DRAFT` 阻断。签署处方必须已完整过账、全部退回或明确取消未发剩余；任何待对账状态阻断。
 - 前置项不全返回 `409 ENCOUNTER_COMPLETION_BLOCKED` 且不写 FHIR。成功以 `If-Match` 把 FHIR Encounter 更新为 `finished` + `period.end`。超时后成功或结果审计失败返回 `503 CLINICAL_WRITE_OUTCOME_UNKNOWN`，同一幂等引用由重试/后台对账查询 FHIR tag 后追加 `CLINICAL_WRITE_RECONCILED`，不得换 key 盲写。
+
+## ACI-0181 P1 员工预约 API
+
+- `GET /v1/appointments?date=YYYY-MM-DD`：按 `Asia/Shanghai` 营业日列出当前 tenant/clinic 的 Appointment 最小 DTO。成功返回前必须完成敏感读取审计；模块或审计未配置时失败关闭。
+- `POST /v1/appointments`：要求 `Idempotency-Key`、既有 `Patient`、五分钟内且与同 actor/patient/scope 绑定的人工确认 `confirmationId`、带时区的 `scheduledStart`、受控 `durationMinutes` 和 `reasonCode`。receipt 先绑定到单一预约幂等请求并完成审计，再执行 Medplum conditional create。
+- `POST /v1/appointments/:appointmentId/arrive` 与 `/cancel`：要求 `Idempotency-Key` 和 `expectedVersion`；取消另需受控 `cancellationCode`。服务端重读 scope 与当前状态，使用 FHIR `If-Match` 更新，并验证返回的 Patient、状态、原因和散列幂等 tag。
+- 允许状态仅为 `booked -> arrived`、`booked -> cancelled`。相同幂等键可安全重放；不同请求不能把陈旧版本当成功。所有读取与写入均从可信 principal 派生 tenant/clinic，浏览器不能提交权威 scope。
+- `APPOINTMENT_MODULE_ENABLED` 默认关闭。关闭或外部依赖失败不得影响 Patient search/create、Quick Visit 或手工 Encounter 路径；到诊仅进入候诊视图，不触发 Encounter、收费、发药或库存动作。

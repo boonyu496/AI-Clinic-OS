@@ -6,6 +6,7 @@ import {
 } from "@medplum/core";
 import type {
   AllergyIntolerance,
+  Appointment,
   Condition,
   DocumentReference,
   Encounter,
@@ -15,6 +16,15 @@ import type {
   OperationOutcome,
   Patient,
 } from "@medplum/fhirtypes";
+import {
+  appointmentCancellationCodes,
+  appointmentReasonCodes,
+  clinicDateRange,
+  type AppointmentCreateCommand,
+  type AppointmentListQuery,
+  type AppointmentSummary,
+  type AppointmentTransitionCommand,
+} from "../../domain/appointment.js";
 import type {
   ConditionDto,
   ConditionRecordInput,
@@ -78,6 +88,10 @@ const CONDITION_VERIFICATION_STATUS_SYSTEM =
   "http://terminology.hl7.org/CodeSystem/condition-ver-status";
 const AMBULATORY_CLASS_SYSTEM =
   "http://terminology.hl7.org/CodeSystem/v3-ActCode";
+const APPOINTMENT_REASON_SYSTEM =
+  "https://ai-clinic.local/fhir/CodeSystem/appointment-reason";
+const APPOINTMENT_CANCELLATION_SYSTEM =
+  "https://ai-clinic.local/fhir/CodeSystem/appointment-cancellation";
 
 type IdentifiedPatient = Patient & { id: string };
 type IdentifiedEncounter = Encounter & { id: string };
@@ -87,6 +101,7 @@ type IdentifiedCondition = Condition & { id: string };
 type IdentifiedDocumentReference = DocumentReference & { id: string };
 type IdentifiedMedicationRequest = MedicationRequest & { id: string };
 type IdentifiedMedicationDispense = MedicationDispense & { id: string };
+type IdentifiedAppointment = Appointment & { id: string };
 
 export interface MedplumTransport {
   checkReady(): Promise<void>;
@@ -162,6 +177,16 @@ export interface MedplumTransport {
   createMedicationDispense?(
     dispense: MedicationDispense,
   ): Promise<IdentifiedMedicationDispense>;
+  searchAppointments(query: URLSearchParams): Promise<IdentifiedAppointment[]>;
+  readAppointment(id: string): Promise<IdentifiedAppointment>;
+  conditionalCreateAppointment(
+    appointment: Appointment,
+    query: string,
+  ): Promise<IdentifiedAppointment>;
+  updateAppointment(
+    appointment: IdentifiedAppointment,
+    version: string,
+  ): Promise<IdentifiedAppointment>;
 }
 
 export interface MedplumGatewayConfig {
@@ -395,6 +420,38 @@ class AuthenticatedMedplumTransport implements MedplumTransport {
     if (!created.id) throw new Error("Created MedicationDispense missing id");
     return created as IdentifiedMedicationDispense;
   }
+
+  async searchAppointments(
+    query: URLSearchParams,
+  ): Promise<IdentifiedAppointment[]> {
+    await this.authenticate();
+    return [
+      ...(await this.client.searchResources("Appointment", query)),
+    ] as IdentifiedAppointment[];
+  }
+
+  async readAppointment(id: string): Promise<IdentifiedAppointment> {
+    await this.authenticate();
+    return this.client.readResource("Appointment", id);
+  }
+
+  async conditionalCreateAppointment(
+    appointment: Appointment,
+    query: string,
+  ): Promise<IdentifiedAppointment> {
+    await this.authenticate();
+    return this.client.createResourceIfNoneExist(appointment, query);
+  }
+
+  async updateAppointment(
+    appointment: IdentifiedAppointment,
+    version: string,
+  ): Promise<IdentifiedAppointment> {
+    await this.authenticate();
+    return this.client.updateResource(appointment, {
+      headers: { "If-Match": `W/\"${version}\"` },
+    });
+  }
 }
 
 function scopeCode(context: RequestContext): string {
@@ -402,7 +459,12 @@ function scopeCode(context: RequestContext): string {
 }
 
 function requestCode(
-  operation: "patient-create" | "encounter-start",
+  operation:
+    | "patient-create"
+    | "encounter-start"
+    | "appointment-create"
+    | "appointment-arrive"
+    | "appointment-cancel",
   context: RequestContext,
   idempotencyKey: string,
 ): string {
@@ -891,6 +953,22 @@ function requestTag(context: RequestContext, reference: string) {
   ];
 }
 
+function appointmentPatientId(appointment: Appointment): string | undefined {
+  const references = appointment.participant
+    .map((participant) => participant.actor?.reference)
+    .filter((reference): reference is string => Boolean(reference))
+    .filter((reference) => reference.startsWith("Patient/"));
+  if (references.length !== 1) return undefined;
+  return references[0]?.slice("Patient/".length);
+}
+
+function appointmentConceptCode(
+  codings: Appointment["appointmentType"] | Appointment["cancelationReason"],
+  system: string,
+): string | undefined {
+  return codings?.coding?.find((coding) => coding.system === system)?.code;
+}
+
 export class MedplumClinicalGateway
   implements ClinicalGateway, ClinicalRecordGateway
 {
@@ -1127,6 +1205,323 @@ export class MedplumClinicalGateway
       status: "in-progress",
       startedAt: created.period?.start ?? startedAt,
     };
+  }
+
+  private async readAppointmentWithScope(
+    context: RequestContext,
+    appointmentId: string,
+  ): Promise<IdentifiedAppointment> {
+    let appointment: IdentifiedAppointment;
+    try {
+      appointment = await this.fromMedplum(() =>
+        this.transport.readAppointment(appointmentId),
+      );
+    } catch (error) {
+      if (
+        isMedplumNotFound(error) ||
+        (error instanceof AppError && isMedplumNotFound(error.cause))
+      ) {
+        throw new AppError(
+          404,
+          "APPOINTMENT_NOT_FOUND",
+          "未找到当前诊所范围内的预约。",
+          false,
+        );
+      }
+      throw error;
+    }
+    if (!hasScope(appointment, context) || !appointmentPatientId(appointment)) {
+      throw new AppError(
+        404,
+        "APPOINTMENT_NOT_FOUND",
+        "未找到当前诊所范围内的预约。",
+        false,
+      );
+    }
+    return appointment;
+  }
+
+  private async toAppointmentSummary(
+    context: RequestContext,
+    appointment: IdentifiedAppointment,
+  ): Promise<AppointmentSummary> {
+    const patientId = appointmentPatientId(appointment);
+    const reasonCode = appointmentConceptCode(
+      appointment.appointmentType,
+      APPOINTMENT_REASON_SYSTEM,
+    );
+    const version = appointment.meta?.versionId;
+    if (
+      !hasScope(appointment, context) ||
+      !patientId ||
+      !["booked", "arrived", "cancelled"].includes(appointment.status) ||
+      !appointment.start ||
+      !appointment.end ||
+      !version ||
+      !reasonCode ||
+      !appointmentReasonCodes.includes(
+        reasonCode as (typeof appointmentReasonCodes)[number],
+      )
+    ) {
+      throw new AppError(
+        502,
+        "CLINICAL_PLATFORM_RESPONSE_INVALID",
+        "临床数据平台返回了不完整或越界的预约记录。",
+        false,
+      );
+    }
+    const cancellationCode = appointmentConceptCode(
+      appointment.cancelationReason,
+      APPOINTMENT_CANCELLATION_SYSTEM,
+    );
+    if (
+      cancellationCode &&
+      !appointmentCancellationCodes.includes(
+        cancellationCode as (typeof appointmentCancellationCodes)[number],
+      )
+    ) {
+      throw new AppError(
+        502,
+        "CLINICAL_PLATFORM_RESPONSE_INVALID",
+        "临床数据平台返回了未知的预约取消原因。",
+        false,
+      );
+    }
+    const patient = await this.readPatientWithScope(context, patientId);
+    return {
+      id: appointment.id,
+      patient: this.toCandidate(patient, []),
+      status: appointment.status as AppointmentSummary["status"],
+      scheduledStart: appointment.start,
+      scheduledEnd: appointment.end,
+      reasonCode: reasonCode as AppointmentSummary["reasonCode"],
+      ...(cancellationCode
+        ? {
+            cancellationCode:
+              cancellationCode as (typeof appointmentCancellationCodes)[number],
+          }
+        : {}),
+      version,
+    };
+  }
+
+  async listAppointments(
+    context: RequestContext,
+    query: AppointmentListQuery,
+  ): Promise<AppointmentSummary[]> {
+    const range = clinicDateRange(query.date);
+    const search = new URLSearchParams({
+      _count: "100",
+      _sort: "date",
+      _tag: `${SCOPE_TAG_SYSTEM}|${scopeCode(context)}`,
+    });
+    search.append("date", `ge${range.start}`);
+    search.append("date", `lt${range.end}`);
+    if (query.status) search.set("status", query.status);
+    const appointments = await this.fromMedplum(() =>
+      this.transport.searchAppointments(search),
+    );
+    const summaries = await Promise.all(
+      appointments.map((appointment) =>
+        this.toAppointmentSummary(context, appointment),
+      ),
+    );
+    return summaries.filter(
+      (appointment) =>
+        Date.parse(appointment.scheduledStart) >= Date.parse(range.start) &&
+        Date.parse(appointment.scheduledStart) < Date.parse(range.end),
+    );
+  }
+
+  async createAppointment(
+    input: AppointmentCreateCommand,
+  ): Promise<AppointmentSummary> {
+    const patient = await this.readPatientWithScope(
+      input.context,
+      input.patientId,
+    );
+    const idempotencyCode = requestCode(
+      "appointment-create",
+      input.context,
+      input.idempotencyKey,
+    );
+    const appointment: Appointment = {
+      resourceType: "Appointment",
+      status: "booked",
+      start: input.scheduledStart,
+      end: input.scheduledEnd,
+      appointmentType: {
+        coding: [{ system: APPOINTMENT_REASON_SYSTEM, code: input.reasonCode }],
+      },
+      participant: [
+        { actor: { reference: `Patient/${patient.id}` }, status: "accepted" },
+      ],
+      meta: {
+        tag: [
+          { system: SCOPE_TAG_SYSTEM, code: scopeCode(input.context) },
+          { system: REQUEST_TAG_SYSTEM, code: idempotencyCode },
+        ],
+      },
+    };
+    const created = await this.fromMedplum(() =>
+      this.transport.conditionalCreateAppointment(
+        appointment,
+        conditionalTagQuery(REQUEST_TAG_SYSTEM, idempotencyCode),
+      ),
+    );
+    const summary = await this.toAppointmentSummary(input.context, created);
+    const hasRequestTag = created.meta?.tag?.some(
+      (tag) =>
+        tag.system === REQUEST_TAG_SYSTEM && tag.code === idempotencyCode,
+    );
+    if (
+      !hasRequestTag ||
+      summary.patient.id !== input.patientId ||
+      summary.status !== "booked" ||
+      Date.parse(summary.scheduledStart) !== Date.parse(input.scheduledStart) ||
+      Date.parse(summary.scheduledEnd) !== Date.parse(input.scheduledEnd) ||
+      summary.reasonCode !== input.reasonCode
+    ) {
+      throw new AppError(
+        502,
+        "CLINICAL_PLATFORM_RESPONSE_INVALID",
+        "临床数据平台未返回与预约请求一致的记录。",
+        false,
+      );
+    }
+    return summary;
+  }
+
+  async getAppointment(
+    context: RequestContext,
+    appointmentId: string,
+  ): Promise<AppointmentSummary> {
+    return this.toAppointmentSummary(
+      context,
+      await this.readAppointmentWithScope(context, appointmentId),
+    );
+  }
+
+  async transitionAppointment(
+    input: AppointmentTransitionCommand,
+  ): Promise<AppointmentSummary> {
+    const current = await this.readAppointmentWithScope(
+      input.context,
+      input.appointmentId,
+    );
+    const currentPatientId = appointmentPatientId(current);
+    const idempotencyCode = requestCode(
+      input.targetStatus === "arrived"
+        ? "appointment-arrive"
+        : "appointment-cancel",
+      input.context,
+      [
+        input.idempotencyKey,
+        input.appointmentId,
+        input.targetStatus,
+        input.cancellationCode ?? "",
+      ].join(":"),
+    );
+    const isExactReplay =
+      current.status === input.targetStatus &&
+      current.meta?.tag?.some(
+        (tag) =>
+          tag.system === REQUEST_TAG_SYSTEM && tag.code === idempotencyCode,
+      );
+    if (isExactReplay) {
+      return this.toAppointmentSummary(input.context, current);
+    }
+    if (current.status === input.targetStatus) {
+      throw new AppError(
+        409,
+        "APPOINTMENT_IDEMPOTENCY_CONFLICT",
+        "该预约已由另一项请求完成相同状态转换。",
+        false,
+      );
+    }
+    if (
+      !currentPatientId ||
+      current.meta?.versionId !== input.expectedVersion
+    ) {
+      throw new AppError(
+        409,
+        "APPOINTMENT_VERSION_CONFLICT",
+        "预约已被其他用户更新，请刷新后重试。",
+        false,
+      );
+    }
+    let updated: IdentifiedAppointment = {
+      ...current,
+      status: input.targetStatus,
+      meta: {
+        ...current.meta,
+        tag: [
+          ...(current.meta?.tag ?? []),
+          { system: REQUEST_TAG_SYSTEM, code: idempotencyCode },
+        ],
+      },
+    };
+    if (input.targetStatus === "cancelled") {
+      if (!input.cancellationCode) {
+        throw new AppError(
+          400,
+          "APPOINTMENT_CANCELLATION_REASON_REQUIRED",
+          "取消预约必须提供原因代码。",
+          false,
+        );
+      }
+      updated = {
+        ...updated,
+        cancelationReason: {
+          coding: [
+            {
+              system: APPOINTMENT_CANCELLATION_SYSTEM,
+              code: input.cancellationCode,
+            },
+          ],
+        },
+      };
+    }
+    let result: IdentifiedAppointment;
+    try {
+      result = await this.fromMedplum(() =>
+        this.transport.updateAppointment(updated, input.expectedVersion),
+      );
+    } catch (error) {
+      const cause = error instanceof AppError ? error.cause : error;
+      const status =
+        typeof cause === "object" && cause !== null && "status" in cause
+          ? Number((cause as { status?: unknown }).status)
+          : undefined;
+      if (status === 409 || status === 412) {
+        throw new AppError(
+          409,
+          "APPOINTMENT_VERSION_CONFLICT",
+          "预约已被其他用户更新，请刷新后重试。",
+          false,
+        );
+      }
+      throw error;
+    }
+    const summary = await this.toAppointmentSummary(input.context, result);
+    if (
+      summary.patient.id !== currentPatientId ||
+      summary.status !== input.targetStatus ||
+      !result.meta?.tag?.some(
+        (tag) =>
+          tag.system === REQUEST_TAG_SYSTEM && tag.code === idempotencyCode,
+      ) ||
+      (input.targetStatus === "cancelled" &&
+        summary.cancellationCode !== input.cancellationCode)
+    ) {
+      throw new AppError(
+        502,
+        "CLINICAL_PLATFORM_RESPONSE_INVALID",
+        "临床数据平台未返回与状态更新一致的预约记录。",
+        false,
+      );
+    }
+    return summary;
   }
 
   async getEncounter(

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { AppointmentBookingDialog } from "./AppointmentBookingDialog";
 import type { EncounterSummary, PatientCandidate } from "./api/clinic-api";
 import { ClinicAdminWorkspaceView } from "./workspace/ClinicAdminWorkspaceView";
 import {
@@ -38,6 +39,8 @@ export function App({
 }: AppProps = {}) {
   const readiness = useClinicalReadiness();
   const [quickVisitOpen, setQuickVisitOpen] = useState(false);
+  const [appointmentBookingOpen, setAppointmentBookingOpen] = useState(false);
+  const [appointmentRefreshToken, setAppointmentRefreshToken] = useState(0);
   const [perspective, setPerspective] = useState<SoloPerspective>(() =>
     defaultPerspective(workspaceRole),
   );
@@ -71,6 +74,8 @@ export function App({
       <NurseWorkspaceView
         activeNav={activeNav}
         activeVisit={activeVisit}
+        appointmentRefreshToken={appointmentRefreshToken}
+        onOpenAppointmentBooking={() => setAppointmentBookingOpen(true)}
         onOpenQuickVisit={() => setQuickVisitOpen(true)}
       />
     ) : workspaceRole === "CLINIC_ADMIN" ||
@@ -91,6 +96,8 @@ export function App({
       <DoctorWorkspaceView
         activeNav={activeNav}
         activeVisit={activeVisit}
+        appointmentRefreshToken={appointmentRefreshToken}
+        onOpenAppointmentBooking={() => setAppointmentBookingOpen(true)}
         onOpenQuickVisit={() => setQuickVisitOpen(true)}
       />
     );
@@ -126,6 +133,16 @@ export function App({
           }}
         />
       )}
+      {appointmentBookingOpen &&
+        (workspaceRole === "DOCTOR" || workspaceRole === "NURSE") && (
+          <AppointmentBookingDialog
+            available={readiness === "ready"}
+            onBooked={() =>
+              setAppointmentRefreshToken((current) => current + 1)
+            }
+            onClose={() => setAppointmentBookingOpen(false)}
+          />
+        )}
     </>
   );
 }

@@ -31,6 +31,22 @@ export interface PatientConfirmationEncounterAttachInput {
   encounterId: string;
 }
 
+export interface PatientConfirmationAppointmentBindingInput {
+  context: RequestContext;
+  patientId: string;
+  actorId: string;
+  confirmationId: string;
+  appointmentIdempotencyKey: string;
+}
+
+export interface PatientConfirmationAppointmentAttachInput {
+  context: RequestContext;
+  patientId: string;
+  actorId: string;
+  confirmationId: string;
+  appointmentId: string;
+}
+
 export interface PatientConfirmationBoundEncounterLookupInput {
   context: RequestContext;
   patientId: string;
@@ -48,4 +64,8 @@ export interface PatientConfirmationAuditInput {
 
 export interface PatientConfirmationEncounterBindingAuditInput extends PatientConfirmationAuditInput {
   encounterIdempotencyKey: string;
+}
+
+export interface PatientConfirmationAppointmentBindingAuditInput extends PatientConfirmationAuditInput {
+  appointmentIdempotencyKey: string;
 }

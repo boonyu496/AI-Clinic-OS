@@ -1,5 +1,7 @@
 import { createHash } from "node:crypto";
 import type {
+  PatientConfirmationAppointmentAttachInput,
+  PatientConfirmationAppointmentBindingInput,
   PatientConfirmationBoundEncounterLookupInput,
   PatientConfirmationEncounterAttachInput,
   PatientConfirmationEncounterBindingInput,
@@ -20,6 +22,8 @@ interface ReceiptRow {
   patient_id: string;
   encounter_idempotency_key_hash: string | null;
   encounter_id: string | null;
+  appointment_idempotency_key_hash: string | null;
+  appointment_id: string | null;
   expires_at: Date | string;
 }
 
@@ -78,7 +82,8 @@ export class PostgresPatientConfirmationGate implements PatientConfirmationGate 
     return this.database.transaction(async (transaction) => {
       const existing = await transaction.query<ReceiptRow>(
         `SELECT id, tenant_id, clinic_id, actor_id, patient_id,
-                encounter_idempotency_key_hash, encounter_id, expires_at
+                encounter_idempotency_key_hash, encounter_id,
+                appointment_idempotency_key_hash, appointment_id, expires_at
          FROM patient_confirmation_receipt
          WHERE tenant_id = $1 AND clinic_id = $2 AND issue_key_hash = $3
          FOR UPDATE`,
@@ -129,7 +134,8 @@ export class PostgresPatientConfirmationGate implements PatientConfirmationGate 
     await this.database.transaction(async (transaction) => {
       const found = await transaction.query<ReceiptRow>(
         `SELECT id, tenant_id, clinic_id, actor_id, patient_id,
-                encounter_idempotency_key_hash, encounter_id, expires_at
+                encounter_idempotency_key_hash, encounter_id,
+                appointment_idempotency_key_hash, appointment_id, expires_at
          FROM patient_confirmation_receipt
          WHERE tenant_id = $1 AND clinic_id = $2 AND id = $3
          FOR UPDATE`,
@@ -153,6 +159,15 @@ export class PostgresPatientConfirmationGate implements PatientConfirmationGate 
           403,
           "PATIENT_CONFIRMATION_FORBIDDEN",
           "当前患者确认不属于此用户、诊所范围或患者。",
+          false,
+        );
+      }
+
+      if (row.appointment_idempotency_key_hash) {
+        throw new AppError(
+          409,
+          "PATIENT_CONFIRMATION_ALREADY_BOUND",
+          "该患者确认已绑定到另一项预约请求。",
           false,
         );
       }
@@ -237,5 +252,111 @@ export class PostgresPatientConfirmationGate implements PatientConfirmationGate 
       ],
     );
     return found.rows.length > 0;
+  }
+
+  async bindToAppointment(
+    input: PatientConfirmationAppointmentBindingInput,
+  ): Promise<void> {
+    const now = this.now();
+    const appointmentKeyHash = hashKey(input.appointmentIdempotencyKey);
+
+    await this.database.transaction(async (transaction) => {
+      const found = await transaction.query<ReceiptRow>(
+        `SELECT id, tenant_id, clinic_id, actor_id, patient_id,
+                encounter_idempotency_key_hash, encounter_id,
+                appointment_idempotency_key_hash, appointment_id, expires_at
+         FROM patient_confirmation_receipt
+         WHERE tenant_id = $1 AND clinic_id = $2 AND id = $3
+         FOR UPDATE`,
+        [input.context.tenantId, input.context.clinicId, input.confirmationId],
+      );
+      const row = found.rows[0];
+      if (!row || isExpired(row, now)) {
+        throw new AppError(
+          409,
+          "PATIENT_CONFIRMATION_REQUIRED",
+          "请先在当前患者候选上完成并保持有效的人工作确认。",
+          false,
+        );
+      }
+      if (
+        row.actor_id !== input.actorId ||
+        row.patient_id !== input.patientId
+      ) {
+        throw new AppError(
+          403,
+          "PATIENT_CONFIRMATION_FORBIDDEN",
+          "当前患者确认不属于此用户、诊所范围或患者。",
+          false,
+        );
+      }
+      if (row.encounter_idempotency_key_hash) {
+        throw new AppError(
+          409,
+          "PATIENT_CONFIRMATION_ALREADY_BOUND",
+          "该患者确认已绑定到另一项接诊请求。",
+          false,
+        );
+      }
+      if (
+        row.appointment_idempotency_key_hash &&
+        row.appointment_idempotency_key_hash !== appointmentKeyHash
+      ) {
+        throw new AppError(
+          409,
+          "PATIENT_CONFIRMATION_ALREADY_BOUND",
+          "该患者确认已绑定到另一项预约请求。",
+          false,
+        );
+      }
+      if (!row.appointment_idempotency_key_hash) {
+        await transaction.query(
+          `UPDATE patient_confirmation_receipt
+           SET appointment_idempotency_key_hash = $1
+           WHERE tenant_id = $2 AND clinic_id = $3 AND id = $4
+             AND encounter_idempotency_key_hash IS NULL
+             AND appointment_idempotency_key_hash IS NULL`,
+          [
+            appointmentKeyHash,
+            input.context.tenantId,
+            input.context.clinicId,
+            input.confirmationId,
+          ],
+        );
+      }
+    });
+  }
+
+  async attachBoundAppointment(
+    input: PatientConfirmationAppointmentAttachInput,
+  ): Promise<void> {
+    const updated = await this.database.query<{ id: string }>(
+      `UPDATE patient_confirmation_receipt
+       SET appointment_id = $1
+       WHERE tenant_id = $2
+         AND clinic_id = $3
+         AND id = $4
+         AND actor_id = $5
+         AND patient_id = $6
+         AND appointment_idempotency_key_hash IS NOT NULL
+         AND (appointment_id IS NULL OR appointment_id = $1)
+       RETURNING id`,
+      [
+        input.appointmentId,
+        input.context.tenantId,
+        input.context.clinicId,
+        input.confirmationId,
+        input.actorId,
+        input.patientId,
+      ],
+    );
+    if (updated.rows.length === 0) {
+      throw new AppError(
+        409,
+        "PATIENT_CONFIRMATION_REQUIRED",
+        "请先在当前患者候选上完成并保持有效的人工作确认。",
+        false,
+      );
+    }
   }
 }

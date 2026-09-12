@@ -1,5 +1,11 @@
 import type { DoctorWorkspace } from "../domain/doctor-workspace.js";
 import type {
+  AppointmentCreateCommand,
+  AppointmentListQuery,
+  AppointmentSummary,
+  AppointmentTransitionCommand,
+} from "../domain/appointment.js";
+import type {
   EncounterSummary,
   MinimalPatientInput,
   PatientCandidate,
@@ -48,6 +54,20 @@ export interface ClinicalGateway {
     patientId: string,
     idempotencyReference: string,
   ): Promise<CompletedEncounter | undefined>;
+  listAppointments?(
+    context: RequestContext,
+    query: AppointmentListQuery,
+  ): Promise<AppointmentSummary[]>;
+  createAppointment?(
+    input: AppointmentCreateCommand,
+  ): Promise<AppointmentSummary>;
+  getAppointment?(
+    context: RequestContext,
+    appointmentId: string,
+  ): Promise<AppointmentSummary>;
+  transitionAppointment?(
+    input: AppointmentTransitionCommand,
+  ): Promise<AppointmentSummary>;
   syncFormalNote?(input: FormalNoteSyncInput): Promise<FormalNoteSyncResult>;
   syncFormalMedicationRequest?(
     input: FormalMedicationRequestSyncInput,

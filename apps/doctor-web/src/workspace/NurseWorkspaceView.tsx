@@ -1,4 +1,5 @@
 import { Button, Card } from "@ai-clinic/ui";
+import { AppointmentQueuePanel } from "../AppointmentQueuePanel";
 import { PrescriptionPanel } from "../AppPrescriptionPanel";
 import {
   TodayBoardMetrics,
@@ -12,10 +13,14 @@ import type { WorkspaceNavItem } from "./workspace-model";
 export function NurseWorkspaceView({
   activeNav,
   activeVisit,
+  appointmentRefreshToken,
+  onOpenAppointmentBooking,
   onOpenQuickVisit,
 }: {
   activeNav: WorkspaceNavItem;
   activeVisit?: { encounter: EncounterSummary } | undefined;
+  appointmentRefreshToken: number;
+  onOpenAppointmentBooking: () => void;
   onOpenQuickVisit: () => void;
 }) {
   const todayBoard = useTodayTaskBoard(activeNav === "候诊排队");
@@ -54,18 +59,13 @@ export function NurseWorkspaceView({
 
   return (
     <>
-      <section className="primary-actions" aria-label="候诊与叫号">
-        <Button onClick={onOpenQuickVisit} variant="primary">
-          ＋ 直接接诊
-        </Button>
-        <span>叫号前必须人工确认患者；系统不会自动合并同名患者。</span>
-      </section>
+      <AppointmentQueuePanel
+        onBook={onOpenAppointmentBooking}
+        onDirectVisit={onOpenQuickVisit}
+        refreshToken={appointmentRefreshToken}
+      />
       <TodayBoardMetrics state={todayBoard} />
-      <section className="dashboard-grid">
-        <Card title="候诊排队叫号">
-          <TodayBoardQueue state={todayBoard} />
-        </Card>
-      </section>
+      <TodayBoardQueue state={todayBoard} />
     </>
   );
 }

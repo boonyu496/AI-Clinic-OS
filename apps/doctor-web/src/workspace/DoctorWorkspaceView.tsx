@@ -1,4 +1,5 @@
 import { Button, Card } from "@ai-clinic/ui";
+import { AppointmentQueuePanel } from "../AppointmentQueuePanel";
 import {
   TodayBoardMetrics,
   TodayBoardQueue,
@@ -12,10 +13,14 @@ import type { WorkspaceNavItem } from "./workspace-model";
 export function DoctorWorkspaceView({
   activeNav,
   activeVisit,
+  appointmentRefreshToken,
+  onOpenAppointmentBooking,
   onOpenQuickVisit,
 }: {
   activeNav: WorkspaceNavItem;
   activeVisit?: { encounter: EncounterSummary } | undefined;
+  appointmentRefreshToken: number;
+  onOpenAppointmentBooking: () => void;
   onOpenQuickVisit: () => void;
 }) {
   const todayBoard = useTodayTaskBoard(activeNav === "接诊看板");
@@ -68,14 +73,11 @@ export function DoctorWorkspaceView({
 
   return (
     <>
-      <section className="primary-actions" aria-label="高频操作">
-        <Button onClick={onOpenQuickVisit} variant="primary">
-          ＋ 直接接诊
-        </Button>
-        <Button onClick={onOpenQuickVisit}>搜索患者</Button>
-        <Button disabled>经营功能规划中</Button>
-        <span>Patient Search / Create / Direct Encounter 已接入安全适配层</span>
-      </section>
+      <AppointmentQueuePanel
+        onBook={onOpenAppointmentBooking}
+        onDirectVisit={onOpenQuickVisit}
+        refreshToken={appointmentRefreshToken}
+      />
       <TodayBoardMetrics state={todayBoard} />
       {!activeVisit ? (
         <section className="dashboard-grid">

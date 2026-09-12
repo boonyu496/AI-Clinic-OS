@@ -1,4 +1,6 @@
 import type {
+  PatientConfirmationAppointmentAttachInput,
+  PatientConfirmationAppointmentBindingInput,
   PatientConfirmationBoundEncounterLookupInput,
   PatientConfirmationEncounterAttachInput,
   PatientConfirmationEncounterBindingInput,
@@ -19,4 +21,10 @@ export interface PatientConfirmationGate {
   findBoundEncounter(
     input: PatientConfirmationBoundEncounterLookupInput,
   ): Promise<boolean>;
+  bindToAppointment?(
+    input: PatientConfirmationAppointmentBindingInput,
+  ): Promise<void>;
+  attachBoundAppointment?(
+    input: PatientConfirmationAppointmentAttachInput,
+  ): Promise<void>;
 }

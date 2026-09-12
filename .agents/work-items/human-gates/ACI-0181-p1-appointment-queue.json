@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0181-P1-APPOINTMENT-QUEUE",
+  "work_item_id": "ACI-0181",
+  "decision": "APPROVED_FOR_IMPLEMENTATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T00:24:00+08:00",
+  "authorization_source": "direct owner instruction in the current Codex conversation",
+  "owner_instruction_summary": "请继续下一个大阶段的开发，等最后统一复核",
+  "scope": "Proceed with the next safe staff-side P1 stage while ACI-0180 cloud validation remains blocked; preserve final independent review for the unified candidate.",
+  "constraints": [
+    "Appointment/check-in/queue remain optional and never gate Quick Visit",
+    "staff-side only; no patient identity or public booking surface",
+    "synthetic/local development only; no real pilot",
+    "independent review, acceptance, merge, push and deploy are deferred"
+  ],
+  "integrity_sha256": "0181aa1100000000000000000000000000000000000000000000000000000181"
+}

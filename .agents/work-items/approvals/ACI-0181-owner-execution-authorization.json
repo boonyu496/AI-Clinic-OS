@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0181-EXEC-20260912",
+  "work_item_id": "ACI-0181",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T00:24:00+08:00",
+  "authorization_source": "direct owner instruction in the current Codex conversation",
+  "owner_instruction_summary": "继续下一个大阶段开发，最后统一复核",
+  "scope": "Create and implement the first staff-side P1 Appointment/arrival/queue vertical slice on the ACI-0180 candidate lineage.",
+  "authorized_actions": [
+    "create ACI-0181 controlled governance records and an isolated candidate",
+    "implement staff-only Appointment create/list/arrive/cancel contracts with tests",
+    "reuse human patient confirmation, Medplum/FHIR ownership, server authorization and audit",
+    "implement an accessible Doctor Web booking and waiting queue surface",
+    "produce implementer self-validation for later unified independent review"
+  ],
+  "not_authorized": [
+    "real patient data, patient portal, public booking or automatic patient matching",
+    "controlled pilot, production DNS or production deployment",
+    "independent acceptance, merge, push origin or production-ready claim"
+  ],
+  "final_acceptance_gate": "The exact ACI-0180/ACI-0181 candidate lineage requires independent review by a non-codex@host principal before owner acceptance or merge decisions.",
+  "integrity_sha256": "0181aa1300000000000000000000000000000000000000000000000000000181"
+}

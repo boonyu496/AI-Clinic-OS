@@ -95,3 +95,9 @@ ACI-0178 接诊完成复用 `clinical_write_intent` / `clinical_write_audit_even
 ACI-0179 正式诊断确认复用 `clinical_write_intent` / `clinical_write_audit_event`，事件为 `CONDITION_CONFIRM` / `CONDITION_CONFIRMED` 与必要的 `CLINICAL_WRITE_RECONCILED`，所有 intent、outcome 与恢复记录的 `resource_type` 必须为 `Condition`。仅记录 actor/role、tenant/clinic、patient/encounter、Condition 标识、correlation ID、散列幂等引用、结果和稳定失败码；不得记录诊断名称、编码列表、说明原文、FHIR JSON 或原始幂等键。intent 失败不得调用 Medplum；响应校验失败不得写成功 outcome；timeout-after-success 只能按相同幂等引用与精确 Encounter 对账。
 
 敏感日志扫描把第一方 `e2e` 测试纳入凭据回退专项规则：密码、secret、token 或 API key 环境变量不得带字符串字面量回退。测试账号凭据只能由运行时环境注入，缺失时认证型 E2E 必须显式跳过或失败关闭，不得把可用凭据提交到代码。
+
+## ACI-0181 Appointment 审计
+
+- Patient confirmation 追加 `PATIENT_CONFIRMATION_BOUND_TO_APPOINTMENT`，只保存 tenant/clinic、actor/role、Patient、confirmation、correlation ID 与预约幂等键散列；不保存姓名、手机号或预约原因正文。
+- Appointment 读取与状态写入记录 `APPOINTMENT_LIST`、`APPOINTMENT_CREATE`、`APPOINTMENT_ARRIVE`、`APPOINTMENT_CANCEL` 的 `ATTEMPTED` / `SUCCEEDED` / `FAILED` 结果，以及最小 Patient/Appointment 引用、稳定错误码和资源散列。
+- 必需审计失败时不得调用 Medplum 写入或向客户端返回读取/写入成功。普通运营日志不得包含 Patient DTO、FHIR Appointment JSON、确认回执或原始幂等键。

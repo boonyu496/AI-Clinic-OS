@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import type {
+  PatientConfirmationAppointmentBindingAuditInput,
   PatientConfirmationAuditInput,
   PatientConfirmationEncounterBindingAuditInput,
 } from "../domain/patient-confirmation.js";
@@ -9,13 +10,16 @@ import type { SqlExecutor } from "./encounter-note-repository.js";
 function referenceHash(
   input:
     | PatientConfirmationAuditInput
-    | PatientConfirmationEncounterBindingAuditInput,
-  operation: "confirmed" | "bound",
+    | PatientConfirmationEncounterBindingAuditInput
+    | PatientConfirmationAppointmentBindingAuditInput,
+  operation: "confirmed" | "encounter-bound" | "appointment-bound",
 ): string {
-  const encounterKey =
+  const bindingKey =
     "encounterIdempotencyKey" in input
       ? input.encounterIdempotencyKey
-      : undefined;
+      : "appointmentIdempotencyKey" in input
+        ? input.appointmentIdempotencyKey
+        : undefined;
   return createHash("sha256")
     .update(
       [
@@ -27,7 +31,7 @@ function referenceHash(
         input.actorId,
         input.confirmationId,
         input.correlationId,
-        encounterKey ?? "",
+        bindingKey ?? "",
       ].join(":"),
     )
     .digest("hex");
@@ -52,18 +56,30 @@ export class PostgresPatientConfirmationAuditRepository implements PatientConfir
     await this.record(
       input,
       "PATIENT_CONFIRMATION_BOUND_TO_ENCOUNTER_REQUEST",
-      "bound",
+      "encounter-bound",
+    );
+  }
+
+  async recordAppointmentBinding(
+    input: PatientConfirmationAppointmentBindingAuditInput,
+  ): Promise<void> {
+    await this.record(
+      input,
+      "PATIENT_CONFIRMATION_BOUND_TO_APPOINTMENT_REQUEST",
+      "appointment-bound",
     );
   }
 
   private async record(
     input:
       | PatientConfirmationAuditInput
-      | PatientConfirmationEncounterBindingAuditInput,
+      | PatientConfirmationEncounterBindingAuditInput
+      | PatientConfirmationAppointmentBindingAuditInput,
     eventType:
       | "PATIENT_CONFIRMATION_RECORDED"
-      | "PATIENT_CONFIRMATION_BOUND_TO_ENCOUNTER_REQUEST",
-    operation: "confirmed" | "bound",
+      | "PATIENT_CONFIRMATION_BOUND_TO_ENCOUNTER_REQUEST"
+      | "PATIENT_CONFIRMATION_BOUND_TO_APPOINTMENT_REQUEST",
+    operation: "confirmed" | "encounter-bound" | "appointment-bound",
   ): Promise<void> {
     await this.database.query(
       `INSERT INTO patient_confirmation_audit_event (

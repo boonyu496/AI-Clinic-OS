@@ -34,6 +34,7 @@ import { PostgresWorkspaceAccessAuditRepository } from "./database/workspace-acc
 import { PostgresIdentityDomainRepository } from "./database/identity-domain-repository.js";
 import { PostgresStaffIdentityLifecycleRepository } from "./database/staff-identity-lifecycle-repository.js";
 import { PostgresDisplayPreferencesRepository } from "./database/display-preferences-repository.js";
+import { PostgresAppointmentAuditRepository } from "./database/appointment-audit-repository.js";
 import { AuditedPrincipalResolver } from "./adapters/construction/audited-principal-resolver.js";
 import { selectRuntimeResolver } from "./runtime-resolver-selection.js";
 
@@ -67,6 +68,9 @@ const staffIdentityRepository = databaseDependencies
   : undefined;
 const displayPreferencesRepository = databaseDependencies
   ? new PostgresDisplayPreferencesRepository(databaseDependencies.database)
+  : undefined;
+const appointmentAuditRepository = databaseDependencies
+  ? new PostgresAppointmentAuditRepository(databaseDependencies.database)
   : undefined;
 const productionIdentityDomainRepository = databaseDependencies
   ? new PostgresIdentityDomainRepository(databaseDependencies.database)
@@ -223,6 +227,7 @@ const staffSessionBootstrapPrincipalResolver =
 
 const app = buildApp({
   logger: true,
+  appointmentModuleEnabled: environment.APPOINTMENT_MODULE_ENABLED,
   ...(clinicalGateway ? { clinicalGateway } : {}),
   ...(clinicalGateway ? { clinicalRecordGateway: clinicalGateway } : {}),
   runtimeResolverMode: runtimeSelection.mode,
@@ -271,6 +276,7 @@ const app = buildApp({
     : {}),
   ...(staffIdentityRepository ? { staffIdentityRepository } : {}),
   ...(displayPreferencesRepository ? { displayPreferencesRepository } : {}),
+  ...(appointmentAuditRepository ? { appointmentAuditRepository } : {}),
   ...(environment.MFA_ENCRYPTION_KEY_HEX
     ? { mfaEncryptionKeyHex: environment.MFA_ENCRYPTION_KEY_HEX }
     : {}),

@@ -170,8 +170,11 @@ describe("createProductionPrincipalResolver", () => {
       iat: IAT,
     });
     const segments = token.split(".");
-    const tampered =
-      segments[0] + "." + segments[1] + "." + segments[2].slice(0, -2) + "AA";
+    const signature = segments[2];
+    if (!signature) throw new Error("test token signature is missing");
+    const tamperedSignature =
+      (signature.startsWith("A") ? "B" : "A") + signature.slice(1);
+    const tampered = segments[0] + "." + segments[1] + "." + tamperedSignature;
 
     await expect(
       resolver.resolve({ headers: { authorization: "Bearer " + tampered } }),

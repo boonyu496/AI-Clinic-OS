@@ -44,6 +44,19 @@ function ignoreTodayBoard(
   mock: (url: string, init?: RequestInit) => ReturnType<typeof fetch>,
 ) {
   return ignoreDeviceMap((url, init) => {
+    if (String(url).includes("/v1/appointments")) {
+      return Promise.resolve(
+        jsonResponse(
+          {
+            error: {
+              code: "APPOINTMENT_MODULE_DISABLED",
+              message: "预约模块未启用。",
+            },
+          },
+          false,
+        ),
+      );
+    }
     if (String(url).includes("/v1/ops/today-board")) {
       return Promise.resolve(
         jsonResponse(

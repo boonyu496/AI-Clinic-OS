@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0181",
+  "title": "P1 员工端预约、到诊与候诊队列可选入口",
+  "construction_phase": "INTEGRATION",
+  "status": "IN_PROGRESS",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "api-workflow",
+  "objective": "在不改变 Quick Visit P0 主路径的前提下，增加员工端可选预约、到诊和候诊队列垂直切片；Appointment 只写 Medplum/FHIR，服务端强制租户/诊所范围、患者人工确认、授权、幂等、乐观锁与审计。",
+  "non_goals": [
+    "不建设患者账号、小程序、公开预约或在线支付",
+    "不要求 Appointment 才能创建 Encounter",
+    "不自动匹配、合并患者或从 Appointment 自动创建 Encounter",
+    "不使用真实患者数据，不启动真实试点",
+    "不独立复核、最终验收、merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    ".env.example",
+    "apps/doctor-web/src/**",
+    "services/integration/migrations/0027_*",
+    "services/integration/src/**",
+    "docs/03-FHIR-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md"
+  ],
+  "forbidden_actions": [
+    "禁止前端提供 tenant/clinic 或权威状态规则",
+    "禁止绕过患者人工确认创建 Appointment",
+    "禁止硬删除 Appointment 或把取消改成删除",
+    "禁止排队入口成为 Quick Visit 的前置条件",
+    "禁止真实数据、真实试点、merge、push origin、deploy 或实施者自我最终验收"
+  ],
+  "acceptance_criteria": [
+    "booked Appointment is created idempotently only after a scoped human patient confirmation receipt",
+    "list, arrive and cancel operations enforce server-side role and tenant/clinic scope and fail closed when audit is unavailable",
+    "Appointment optimistic concurrency prevents lost updates and external responses are defensively revalidated",
+    "the staff queue exposes text status and keyboard-accessible actions while Quick Visit remains directly available",
+    "local tests and repository gates pass and the exact candidate remains awaiting a later unified independent review"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0181-p1-appointment-queue.json",
+    "integrity_sha256": "0181aa1100000000000000000000000000000000000000000000000000000181"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0181.json",
+    "integrity_sha256": "0181aa1200000000000000000000000000000000000000000000000000000181"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0181-owner-execution-authorization.json",
+    "integrity_sha256": "0181aa1300000000000000000000000000000000000000000000000000000181"
+  },
+  "dependencies": ["ACI-0180", "ACI-0168", "ACI-0131"],
+  "notes": "Project owner authorized the next major development stage and explicitly deferred independent review to the final unified gate. ACI-0180 cloud validation remains blocked and is not treated as accepted.",
+  "integrity_sha256": "0181aa0100000000000000000000000000000000000000000000000000000181"
+}

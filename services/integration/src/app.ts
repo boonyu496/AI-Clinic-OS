@@ -55,6 +55,7 @@ import type { StockPostingRepository } from "./ports/stock-posting.js";
 import type { WorkspaceAccessAuditRepository } from "./ports/workspace-access-audit-repository.js";
 import type { WorkspaceCapabilityScopeReader } from "./ports/workspace-capability-scope-reader.js";
 import type { DisplayPreferencesRepository } from "./ports/display-preferences-repository.js";
+import type { AppointmentAuditRepository } from "./ports/appointment-audit-repository.js";
 import { registerAiDraftRoutes } from "./routes/ai-drafts.js";
 import { registerBillingRoutes } from "./routes/billing.js";
 import { registerClinicOpsDeviceRoutes } from "./routes/clinic-ops-devices.js";
@@ -77,6 +78,7 @@ import { registerStockPostingRoutes } from "./routes/stock-posting.js";
 import { registerStaffIdentityRoutes } from "./routes/staff-identity.js";
 import { registerDisplayPreferencesRoutes } from "./routes/display-preferences.js";
 import { registerInternalWorkspaceRoutes } from "./routes/internal-workspaces.js";
+import { registerAppointmentRoutes } from "./routes/appointments.js";
 
 const SERVICE_NAME = "clinic-integration";
 const SERVICE_VERSION = "0.2.0";
@@ -132,6 +134,8 @@ export interface BuildAppOptions {
   workspaceCapabilityScopeReader?: WorkspaceCapabilityScopeReader;
   staffIdentityRepository?: StaffIdentityLifecycleRepository;
   displayPreferencesRepository?: DisplayPreferencesRepository;
+  appointmentAuditRepository?: AppointmentAuditRepository;
+  appointmentModuleEnabled?: boolean;
   mfaEncryptionKeyHex?: string;
   mfaEnforcementEnabled?: boolean;
   /** Trusted server clock override (tests); never derived from requests. */
@@ -821,6 +825,29 @@ export function buildApp(options: BuildAppOptions = {}) {
       ? { principalResolver: options.principalResolver }
       : {}),
     authorizationService,
+    ...(options.now ? { now: options.now } : {}),
+  });
+  registerAppointmentRoutes(app, {
+    enabled: options.appointmentModuleEnabled ?? false,
+    ...(options.clinicalGateway
+      ? { clinicalGateway: options.clinicalGateway }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    authorizationService,
+    ...(options.patientConfirmationGate
+      ? { patientConfirmationGate: options.patientConfirmationGate }
+      : {}),
+    ...(options.patientConfirmationAuditRepository
+      ? {
+          patientConfirmationAuditRepository:
+            options.patientConfirmationAuditRepository,
+        }
+      : {}),
+    ...(options.appointmentAuditRepository
+      ? { appointmentAuditRepository: options.appointmentAuditRepository }
+      : {}),
     ...(options.now ? { now: options.now } : {}),
   });
   registerInternalWorkspaceRoutes(app, {

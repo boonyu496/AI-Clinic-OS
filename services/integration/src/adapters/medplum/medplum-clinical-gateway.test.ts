@@ -1,6 +1,7 @@
 import { OperationOutcomeError, notFound } from "@medplum/core";
 import type {
   AllergyIntolerance,
+  Appointment,
   Condition,
   DocumentReference,
   Encounter,
@@ -25,12 +26,28 @@ type IdentifiedCondition = Condition & { id: string };
 type IdentifiedDocumentReference = DocumentReference & { id: string };
 type IdentifiedMedicationRequest = MedicationRequest & { id: string };
 type IdentifiedMedicationDispense = MedicationDispense & { id: string };
+type IdentifiedAppointment = Appointment & { id: string };
 
 class FakeTransport implements MedplumTransport {
   patients: IdentifiedPatient[] = [];
   encounters: IdentifiedEncounter[] = [];
   documentReferences: IdentifiedDocumentReference[] = [];
   medicationRequests: IdentifiedMedicationRequest[] = [];
+  appointments: IdentifiedAppointment[] = [];
+  lastAppointmentSearch: URLSearchParams | undefined;
+  createdAppointment: Appointment | undefined;
+  appointmentCreateQuery: string | undefined;
+  appointmentToRead: IdentifiedAppointment = {
+    resourceType: "Appointment",
+    id: "appointment-1",
+    status: "booked",
+    start: "2026-09-12T09:00:00.000Z",
+    end: "2026-09-12T09:30:00.000Z",
+    participant: [
+      { actor: { reference: "Patient/patient-1" }, status: "accepted" },
+    ],
+    meta: { versionId: "1" },
+  };
   documentReferenceUpdateCount = 0;
   lastSearch: Record<string, string | number> | undefined;
   lastEncounterSearch: Record<string, string | number> | undefined;
@@ -284,6 +301,42 @@ class FakeTransport implements MedplumTransport {
     this.medicationDispenses.push(created);
     return created;
   }
+
+  async searchAppointments(
+    query: URLSearchParams,
+  ): Promise<IdentifiedAppointment[]> {
+    this.lastAppointmentSearch = query;
+    return this.appointments;
+  }
+
+  async readAppointment(): Promise<IdentifiedAppointment> {
+    return this.appointmentToRead;
+  }
+
+  async conditionalCreateAppointment(
+    appointment: Appointment,
+    query: string,
+  ): Promise<IdentifiedAppointment> {
+    this.createdAppointment = appointment;
+    this.appointmentCreateQuery = query;
+    return {
+      ...appointment,
+      id: "appointment-created",
+      meta: { ...appointment.meta, versionId: "1" },
+    };
+  }
+
+  async updateAppointment(
+    appointment: IdentifiedAppointment,
+    version: string,
+  ): Promise<IdentifiedAppointment> {
+    const result = {
+      ...appointment,
+      meta: { ...appointment.meta, versionId: String(Number(version) + 1) },
+    };
+    this.appointmentToRead = result;
+    return result;
+  }
 }
 
 const context = { tenantId: "tenant-a", clinicId: "clinic-a" };
@@ -291,6 +344,145 @@ const patientNumberSystem =
   "https://ai-clinic.local/fhir/identifier/patient-number";
 
 describe("Medplum clinical gateway", () => {
+  it("creates a scoped idempotent Appointment and defensively revalidates it", async () => {
+    const transport = new FakeTransport();
+    transport.patientToRead = {
+      resourceType: "Patient",
+      id: "patient-1",
+      name: [{ text: "合成患者一" }],
+      meta: {
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+    };
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    const result = await gateway.createAppointment({
+      context,
+      patientId: "patient-1",
+      scheduledStart: "2026-09-12T09:00:00.000Z",
+      scheduledEnd: "2026-09-12T09:30:00.000Z",
+      reasonCode: "FOLLOW_UP",
+      idempotencyKey: "appointment-request-1",
+    });
+
+    expect(result).toMatchObject({
+      id: "appointment-created",
+      status: "booked",
+      patient: { id: "patient-1" },
+      reasonCode: "FOLLOW_UP",
+      version: "1",
+    });
+    expect(transport.createdAppointment?.participant).toEqual([
+      { actor: { reference: "Patient/patient-1" }, status: "accepted" },
+    ]);
+    expect(transport.createdAppointment?.meta?.tag).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+          code: "tenant-a:clinic-a",
+        }),
+      ]),
+    );
+    expect(transport.appointmentCreateQuery).toContain("_tag=");
+  });
+
+  it("rejects an Appointment whose FHIR scope does not match", async () => {
+    const transport = new FakeTransport();
+    transport.appointmentToRead = {
+      ...transport.appointmentToRead,
+      meta: {
+        versionId: "1",
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-other",
+          },
+        ],
+      },
+    };
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    await expect(
+      gateway.getAppointment(context, "appointment-1"),
+    ).rejects.toMatchObject<AppError>({
+      statusCode: 404,
+      code: "APPOINTMENT_NOT_FOUND",
+    });
+  });
+
+  it("updates Appointment status only at the expected FHIR version", async () => {
+    const transport = new FakeTransport();
+    const scopeTag = {
+      system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+      code: "tenant-a:clinic-a",
+    };
+    transport.patientToRead = {
+      resourceType: "Patient",
+      id: "patient-1",
+      name: [{ text: "合成患者一" }],
+      meta: { tag: [scopeTag] },
+    };
+    transport.appointmentToRead = {
+      ...transport.appointmentToRead,
+      appointmentType: {
+        coding: [
+          {
+            system:
+              "https://ai-clinic.local/fhir/CodeSystem/appointment-reason",
+            code: "FOLLOW_UP",
+          },
+        ],
+      },
+      meta: { versionId: "1", tag: [scopeTag] },
+    };
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    await expect(
+      gateway.transitionAppointment({
+        context,
+        appointmentId: "appointment-1",
+        expectedVersion: "2",
+        idempotencyKey: "arrive-request-1",
+        targetStatus: "arrived",
+      }),
+    ).rejects.toMatchObject<AppError>({
+      statusCode: 409,
+      code: "APPOINTMENT_VERSION_CONFLICT",
+    });
+    await expect(
+      gateway.transitionAppointment({
+        context,
+        appointmentId: "appointment-1",
+        expectedVersion: "1",
+        idempotencyKey: "arrive-request-1",
+        targetStatus: "arrived",
+      }),
+    ).resolves.toMatchObject({ status: "arrived", version: "2" });
+    await expect(
+      gateway.transitionAppointment({
+        context,
+        appointmentId: "appointment-1",
+        expectedVersion: "1",
+        idempotencyKey: "arrive-request-1",
+        targetStatus: "arrived",
+      }),
+    ).resolves.toMatchObject({ status: "arrived", version: "2" });
+    await expect(
+      gateway.transitionAppointment({
+        context,
+        appointmentId: "appointment-1",
+        expectedVersion: "2",
+        idempotencyKey: "different-arrive-request",
+        targetStatus: "arrived",
+      }),
+    ).rejects.toMatchObject<AppError>({
+      statusCode: 409,
+      code: "APPOINTMENT_IDEMPOTENCY_CONFLICT",
+    });
+  });
+
   it("scopes searches and returns masked, human-confirmed candidates", async () => {
     const transport = new FakeTransport();
     transport.patients = [

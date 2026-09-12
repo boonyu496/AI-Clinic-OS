@@ -266,6 +266,97 @@ h2 {
   margin-left: auto;
 }
 
+.appointment-board {
+  margin-top: var(--clinic-space-4);
+}
+
+.appointment-date-filter {
+  align-items: center;
+  color: var(--clinic-color-text-secondary);
+  display: flex;
+  font-size: var(--clinic-font-size-caption);
+  gap: var(--clinic-space-2);
+}
+
+.appointment-date-filter input,
+.appointment-row__actions select {
+  background: var(--clinic-color-background);
+  border: 1px solid var(--clinic-color-border);
+  border-radius: var(--clinic-radius-control);
+  color: var(--clinic-color-text-primary);
+  min-height: var(--clinic-touch-min);
+  padding: 0 var(--clinic-space-3);
+}
+
+.appointment-date-filter input:focus-visible,
+.appointment-row__actions select:focus-visible {
+  box-shadow: var(--clinic-focus-ring);
+  outline: none;
+}
+
+.appointment-board__guidance {
+  color: var(--clinic-color-text-secondary);
+  font-size: var(--clinic-font-size-caption);
+  margin: 0 0 var(--clinic-space-4);
+}
+
+.appointment-time-rail {
+  display: grid;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.appointment-row {
+  align-items: center;
+  border-left: 3px solid var(--clinic-color-primary-100);
+  border-top: 1px solid var(--clinic-color-border-subtle);
+  display: grid;
+  gap: var(--clinic-space-4);
+  grid-template-columns: 72px minmax(180px, 1fr) minmax(260px, auto);
+  padding: var(--clinic-space-4) var(--clinic-space-3);
+}
+
+.appointment-row:first-child {
+  border-top: 0;
+}
+
+.appointment-row > time {
+  color: var(--clinic-color-primary-600);
+  font-size: var(--clinic-font-size-section);
+  font-weight: 600;
+}
+
+.appointment-row__body,
+.appointment-row__actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--clinic-space-3);
+}
+
+.appointment-row__body {
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.appointment-row__body > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.appointment-row__body span:not(.clinic-status) {
+  color: var(--clinic-color-text-secondary);
+  font-size: var(--clinic-font-size-caption);
+}
+
+.appointment-row__actions {
+  justify-content: flex-end;
+}
+
 .metric-grid {
   display: grid;
   gap: var(--clinic-space-4);
@@ -562,6 +653,15 @@ h2 {
 
   .primary-actions > span {
     display: none;
+  }
+
+  .appointment-row {
+    grid-template-columns: 64px minmax(160px, 1fr);
+  }
+
+  .appointment-row__actions {
+    grid-column: 2;
+    justify-content: flex-start;
   }
 }
 
@@ -1689,6 +1789,16 @@ h2 {
   .patient-candidate {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .appointment-row {
+    align-items: flex-start;
+    grid-template-columns: 1fr;
+  }
+
+  .appointment-row__actions {
+    grid-column: 1;
+    justify-content: flex-start;
   }
 
   .auth-page {

@@ -95,3 +95,4 @@ ACI-0139 本机合成联调（`infra/docker/compose.integration-lab.yml`，环�
 后续功能不得删除门禁来“让测试通过”；应补齐依赖或显式更新契约。
 
 - ACI-0178 Encounter Complete：覆盖医生显式确认、同范围资格与 PractitionerRole、身份回执、正式病历、当前 Encounter confirmed + active 诊断、处方签署/拒绝、收费已过账/欠款/作废、发药完整过账/退回/取消剩余、部分未决与待对账阻断；覆盖 `If-Match` 冲突、幂等键重用、timeout-after-success、成功审计失败及后台对账。UI 测试只证明显式按钮与错误呈现；fake Medplum/仓储不是第三方集成或浏览器 E2E。
+- ACI-0181 P1 Appointment：覆盖默认关闭仍保留 Direct Visit、创建前人工 Patient receipt、同 actor/patient/scope 绑定、跨范围拒绝、审计失败零写入/零泄露、日期范围、FHIR 响应防御校验、到诊/取消状态机、`If-Match` 冲突和同幂等键重放；Doctor Web 覆盖文本状态、键盘可操作按钮与到诊不会自动创建 Encounter。端口 fake、jsdom 和本地 PostgreSQL schema 检查均不等于真实 Medplum/OIDC/PostgreSQL 集成或浏览器 E2E。
