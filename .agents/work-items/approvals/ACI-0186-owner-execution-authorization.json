@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0186-EXEC-20260912",
+  "work_item_id": "ACI-0186",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T16:28:35+08:00",
+  "authorization_source": "direct owner instruction in the current Codex conversation",
+  "owner_instruction_summary": "我需要你按照你推荐的方式来进行，我授权给你",
+  "scope": "Prepare and self-validate a governance-only D-01/D-02/D-04 human decision package on the clean delivery baseline.",
+  "authorized_actions": [
+    "create ACI-0186 controlled governance records and a human-decision intake document",
+    "recommend conservative pilot, deployment-security and rule-governance choices",
+    "identify required named principals, factual selections, evidence and signatures",
+    "update governance navigation to show decision intake started but not closed"
+  ],
+  "not_authorized": [
+    "inventing real clinic, clinician, pharmacist, vendor, domain, region, contact or device facts",
+    "marking D-01, D-02 or D-04 CLOSED without the required accountable-human records",
+    "business code, migration, production configuration, DNS, real data, pilot, deploy or production activation",
+    "merge, push or final acceptance without separate review and owner decision"
+  ],
+  "final_acceptance_gate": "A non-codex@host reviewer must review the exact governance candidate. Human decisions are closed only after the named accountable principals confirm the completed decision record; D-04 additionally requires qualified pharmacist or clinical-safety sign-off.",
+  "integrity_sha256": "0186aa1300000000000000000000000000000000000000000000000000000186"
+}

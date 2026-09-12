@@ -1,0 +1,113 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0186a186-0186-4186-8186-0186a1860001",
+  "work_item_id": "ACI-0186",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "requirements-governance",
+  "correlation_id": "0186a186-0186-4186-9186-0186a1860002",
+  "causation_id": "0186a186-0186-4186-a186-0186a1860003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0186-human-decision-intake.json",
+        "integrity_sha256": "5d16e508d4022fdd96812712185e596f973052676e244e0bdf66fa74b7d8f73c",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized Codex to start section 3.2 H using the recommended approach."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "5d16e508d4022fdd96812712185e596f973052676e244e0bdf66fa74b7d8f73c"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0186-owner-execution-authorization.json",
+      "integrity_sha256": "37fe316ef2ea93aeae4c5988ad4d2dab50499e865e51a560a8ecdac6a166eaa2",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "READ_ONLY",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0186-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "human_decision_boundary_check"
+        ]
+      }
+    ]
+  },
+  "objective": "Create a conservative, reviewable D-01/D-02/D-04 human-decision intake package that records the owner's drafting authorization, recommended choices, minimum factual inputs and signature boundaries without falsely closing a decision or authorizing production activity.",
+  "non_goals": [
+    "Do not choose or invent real clinic, clinician, pharmacist, vendor, domain, region, contact or device facts",
+    "Do not mark D-01, D-02 or D-04 closed in this drafting slice",
+    "Do not change business code, clinical policy, database migration, runtime configuration or production infrastructure",
+    "Do not merge, push, deploy, change DNS, use real data or start a real pilot"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+    "docs/governance/PROJECT-PROGRESS-AND-REMAINING-WORK.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/README.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Do not record a named principal, qualification, supplier or production location without owner-provided evidence",
+    "Do not treat general owner authorization as pharmacist or compliance sign-off",
+    "Do not enable recording, external AI, production rules, migration, pilot or deployment",
+    "Do not perform final acceptance, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0186-owner-execution-authorization.json",
+      "integrity_sha256": "37fe316ef2ea93aeae4c5988ad4d2dab50499e865e51a560a8ecdac6a166eaa2",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Sections 13 and 15 define human decision and pilot gates."
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/governance/PROJECT-PROGRESS-AND-REMAINING-WORK.md",
+      "integrity_sha256": "02b46b958661beccd8d9f56cf30ddafec9c69c6af58cb6d2965b4a56dc69f91e",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Section 3.2 lists D-01 through D-07 and explicitly forbids AI-filled defaults."
+    }
+  ],
+  "expected_outputs": [
+    "D-01/D-02/D-04 human-decision intake document",
+    "explicit distinction between drafting authorization and decision closure",
+    "minimal owner confirmation block with secure-reference placeholders",
+    "current governance navigation and handoff for independent review"
+  ],
+  "acceptance_criteria": [
+    "the decision pack recommends an order and conservative choices without inventing real-world facts",
+    "D-01, D-02 and D-04 remain explicitly not closed until accountable humans and evidence are recorded",
+    "D-04 requires qualified pharmacist or clinical-safety sign-off for the exact production rule-pack hash",
+    "all production, real-data, DNS, deployment and pilot actions remain withheld",
+    "Prettier, governance checks, sensitive-log scan and diff checks pass on the exact candidate"
+  ],
+  "fallback": "Discard the isolated governance candidate and retain delivery/dlv00-clean-baseline@3d9d96d; all H decisions and production gates remain open and fail-closed.",
+  "integrity_sha256": "0186aa1200000000000000000000000000000000000000000000000000000186"
+}

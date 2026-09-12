@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0186-HUMAN-DECISION-INTAKE",
+  "work_item_id": "ACI-0186",
+  "decision": "APPROVED_FOR_GOVERNANCE_DRAFTING",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-12T16:28:35+08:00",
+  "authorization_source": "direct owner instruction in the current Codex conversation",
+  "owner_instruction_summary": "开始 3.2 H，并按照推荐方式进行；授权 Codex 执行",
+  "scope": "Create a conservative human-decision intake package for D-01, D-02 and D-04 and record the minimum facts and signatures still required for closure.",
+  "constraints": [
+    "authorization permits drafting and governance recording but does not authorize Codex to impersonate a clinic owner, clinician, pharmacist, compliance officer, vendor or operator",
+    "D-01, D-02 and D-04 remain open until named accountable humans and factual production selections are recorded",
+    "no production DNS, provider contract, real patient data, deployment, migration, pilot or clinical-rule activation",
+    "manual clinic workflow and all production gates remain fail-closed"
+  ],
+  "integrity_sha256": "0186aa1100000000000000000000000000000000000000000000000000000186"
+}

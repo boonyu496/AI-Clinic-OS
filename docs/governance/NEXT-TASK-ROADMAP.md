@@ -2,9 +2,9 @@
 
 状态：BASELINE / CURRENT GOVERNANCE CANDIDATE
 核对时间：2026-09-12
-权威交付基线：delivery/dlv00-clean-baseline@ce434949daa65ee401920a304ba800df75813ff8
-当前治理候选：ACI-0185 / codex/aci-0185-governance-closeout
-远程核对：2026-09-12 实时 `git ls-remote` 确认 origin/delivery/dlv00-clean-baseline@71d99b2，本地 ce43494 超前 88 提交；该核对不构成 push 授权，任何后续 push 前仍须再次核对。
+权威交付基线：delivery/dlv00-clean-baseline@3d9d96d727e31f2cd93824c8f75a39c5a87a0808
+当前治理候选：ACI-0186 / codex/aci-0186-human-decisions
+远程核对：2026-09-12 已确认 origin/delivery/dlv00-clean-baseline@3d9d96d，与本工单起始基线一致；本候选未授权 push。
 
 本路线图只给出推荐顺序。执行者仍须按 AI-ONDUTY.md → 受控工单与 Task Handoff → 本文件 → 交付计划的真相链重新核对。
 
@@ -14,8 +14,9 @@
 2. ACI-0180、ACI-0181、ACI-0182 有独立复核且已在本地交付历史中，但当前 WorkItem 为 VALIDATED_CANDIDATE，交付基线缺 owner-final-acceptance；不得自动提升状态。
 3. 项目所有者已明确启动 3.1 G-01～G-06 治理收口。ACI-0185 只允许文档、治理账本、导航和发布门禁汇总，不改业务代码。
 4. 暂停新增产品功能和生产动作。禁止重做 ACI-0108、旧 ACI-0104、患者确认 salvage 或发明第二套患者/库存事实。
-5. G-05 只允许远程核对与推送准备。ACI-0185 未经独立复核、所有者最终验收和单独 push 决定前，不执行 git push origin；force push 永久禁止。
-6. D-01～D-07 和交付计划第 13.1/13.2 节未关闭。真实诊疗、真实数据、真实试点、生产 DNS 和生产部署保持 FORBIDDEN / WITHHELD。
+5. ACI-0185 已独立复核、所有者验收、本地合入并由后续授权普通非强制同步到 origin@3d9d96d；force push 永久禁止。
+6. 项目所有者已授权 ACI-0186 启动 3.2 H 决策起草；D-01/D-02/D-04 在具名责任人与受控证据齐全前仍未关闭。
+7. D-01～D-07 和交付计划第 13.1/13.2 节未关闭。真实诊疗、真实数据、真实试点、生产 DNS 和生产部署保持 FORBIDDEN / WITHHELD。
 
 ## 推荐顺序
 
@@ -25,12 +26,13 @@
 |    2 | ACI-0185 独立复核                | DONE                       | antigravity@host 独立复核签发 VR-018501 (PASS)                                   |
 |    3 | ACI-0185 所有者最终验收/本地合入 | DONE                       | 已签署验收记录与交付合入授权，本地 fast-forward 合入完成                         |
 |    4 | ACI-0180～0182 状态处置          | OWNER_DECISION_REQUIRED    | 恢复原始 owner-final-acceptance 或由所有者重新确认；否则保持 VALIDATED_CANDIDATE |
-|    5 | 远程普通非强制同步               | NOT_AUTHORIZED             | G-01～G-04 已接受、实时 ls-remote 已确认、所有者单独书面授权                     |
-|    6 | D-01/D-02 与 D-04 生产会签       | BLOCKED_BY_HUMAN_DECISION  | 明确试点/RACI、生产拓扑/值守、规则许可与药师会签                                 |
-|    7 | 生产前可靠性任务                 | NOT_STARTED                | 逐项受控实施身份、监控、备份、生产装配、故障注入、设备/A11Y                      |
-|    8 | D-06A/D-06B/D-07 与第 13.1 节    | DEFERRED_UNTIL_REAL_CLINIC | 有获批真实数据、设备、人员和停止/回退方案                                        |
-|    9 | 受控真实试点                     | FORBIDDEN                  | 第 13.1 节全部签字                                                               |
-|   10 | 第 13.2 节正式上线签字           | GO_LIVE_WITHHELD           | 至少 5 个连续工作日且覆盖门诊高峰，P0 事件关闭并重新计时                         |
+|    5 | 远程普通非强制同步               | DONE                       | 所有者另行授权后已普通非强制同步至 origin@3d9d96d                                |
+|    6 | ACI-0186 D-01/D-02/D-04 决策包   | IN_PROGRESS                | 治理候选完成后独立复核；不等于三项人类决策已关闭                                 |
+|    7 | D-01/D-02 与 D-04 人类签字       | OWNER_FACTS_REQUIRED       | 填入真实试点/RACI、生产拓扑/值守、许可与具备资格的药师会签                       |
+|    8 | 生产前可靠性任务                 | NOT_STARTED                | 逐项受控实施身份、监控、备份、生产装配、故障注入、设备/A11Y                      |
+|    9 | D-06A/D-06B/D-07 与第 13.1 节    | DEFERRED_UNTIL_REAL_CLINIC | 有获批真实数据、设备、人员和停止/回退方案                                        |
+|   10 | 受控真实试点                     | FORBIDDEN                  | 第 13.1 节全部签字                                                               |
+|   11 | 第 13.2 节正式上线签字           | GO_LIVE_WITHHELD           | 至少 5 个连续工作日且覆盖门诊高峰，P0 事件关闭并重新计时                         |
 
 ## ACI-0185 执行边界
 

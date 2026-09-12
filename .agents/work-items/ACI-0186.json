@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0186",
+  "title": "D-01 D-02 D-04 人类决策流程启动与最小签字包",
+  "construction_phase": "GOVERNANCE",
+  "status": "READY_FOR_IMPLEMENTATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "在已同步的 3d9d96d 交付基线上启动 3.2 H，形成 D-01、D-02、D-04 的保守推荐方案、最小事实字段、签字边界和所有者确认模板，同时保持所有生产与真实试点动作锁闭。",
+  "non_goals": [
+    "不代填或发明真实诊所、人员资格、供应商、生产域名、数据区域、联系方式或设备事实",
+    "不在本工单关闭 D-01、D-02 或 D-04",
+    "不修改业务代码、临床政策、迁移、运行时或生产基础设施",
+    "不 merge、push、deploy、改 DNS、使用真实数据或启动真实试点"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+    "docs/governance/PROJECT-PROGRESS-AND-REMAINING-WORK.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/README.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止把一般所有者授权冒充诊所、药师、合规、供应商或运维主体签字",
+    "禁止在缺具名责任人和受控证据时标记任何 H 决策 CLOSED",
+    "禁止启用录音、外部 AI、生产规则、迁移、试点或部署",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "决策包明确区分启动授权和决策关闭授权",
+    "D-01 D-02 D-04 具有推荐方案、最小必填事实、责任人和关闭条件",
+    "D-04 明确要求具备资格的药师或临床安全负责人对精确规则包 hash 会签",
+    "D-03 及其他未批准 H 项保持原安全状态，真实数据与生产动作继续锁闭",
+    "候选通过 Prettier、治理三检、敏感日志和 diff/scope 检查"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0186-human-decision-intake.json",
+    "integrity_sha256": "5d16e508d4022fdd96812712185e596f973052676e244e0bdf66fa74b7d8f73c"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0186.json",
+    "integrity_sha256": "f72facb5f7890296005495c322d29a0513233d662b1edf15709b88696bec9848"
+  },
+  "integrity_sha256": "0186aa0100000000000000000000000000000000000000000000000000000186"
+}
