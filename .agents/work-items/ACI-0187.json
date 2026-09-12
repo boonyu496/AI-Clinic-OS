@@ -58,6 +58,10 @@
     "uri": "repo://.agents/work-items/approvals/ACI-0187-owner-execution-authorization.json",
     "integrity_sha256": "a187a187a187a187a187a187a187a187a187a187a187a187a187a187a187a187"
   },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0187.json",
+    "integrity_sha256": "e187e187e187e187e187e187e187e187e187e187e187e187e187e187e187e187"
+  },
   "dependencies": ["ACI-0179", "ACI-0178", "ACI-0165", "ACI-0146", "ACI-0147"],
   "notes": "Local synthetic implementation candidate only. Docker Desktop and live lab credentials were unavailable during implementation, so PostgreSQL/Medplum/ERPNext live fault injection remains NOT_RUN. Independent exact-SHA review is required.",
   "integrity_sha256": "d187d187d187d187d187d187d187d187d187d187d187d187d187d187d187d187"

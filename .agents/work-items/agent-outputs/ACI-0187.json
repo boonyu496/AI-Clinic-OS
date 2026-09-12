@@ -1,0 +1,125 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0187a187-0187-4187-b187-0187a1870010",
+  "work_item_id": "ACI-0187",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0187a187-0187-4187-9187-0187a1870002",
+  "causation_id": "0187a187-0187-4187-8187-0187a1870001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0187-t09-reliability.json",
+        "integrity_sha256": "b187b187b187b187b187b187b187b187b187b187b187b187b187b187b187b187",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Project owner authorized T-09 local synthetic implementation and reserved independent review."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "b187b187b187b187b187b187b187b187b187b187b187b187b187b187b187b187"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0187-self-validation.md",
+      "integrity_sha256": "e8805e440d0bbc3432cf6c8aa88b3630c9f9375999179edcba293de0d8db11c3",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer red-green and regression evidence only; live external fault injection and independent validation remain not run."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0187-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "red_green_test_evidence",
+          "synthetic_reliability_matrix",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "AWAITING_VALIDATION",
+  "summary": "ACI-0187 implementation commit 929cfdef68323fec72f7da57c9f21185117e8e6e adds a repeatable T-09 local synthetic matrix and fixes stable ERP payment/refund retry identity, monotonic clinical unknown outcomes, and exact-key prescription replay after success-audit failure. The matrix and full Integration regression pass. Live PostgreSQL/Medplum/ERPNext fault injection, independent review, acceptance, merge, push and deployment remain not run.",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0187-self-validation.md",
+      "integrity_sha256": "e8805e440d0bbc3432cf6c8aa88b3630c9f9375999179edcba293de0d8db11c3",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "T09SyntheticReliabilityMatrix@ACI-0187",
+    "StableErpSettlementIdentity@ACI-0187",
+    "MonotonicClinicalWriteOutcome@ACI-0187",
+    "PrescriptionSignAuditRecovery@ACI-0187"
+  ],
+  "risk_and_fallback": "High-risk clinical and financial reliability candidate. If review finds identity collision, cross-scope leakage, non-exact replay or lost reconciliation eligibility, reject the isolated candidate and retain 93f1db322a44efe14718eaccccf3266430e91ddb. No external system or production state was changed.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-codex@host reviewer inspects exact implementation commit 929cfdef68323fec72f7da57c9f21185117e8e6e and issues a ValidationReport",
+      "reviewer confirms settlement identities are stable and scope-separated",
+      "reviewer confirms clinical unknown outcomes remain reconcilable and signed replay requires the original key",
+      "T-09 matrix, full Integration regression and governance/security gates remain green",
+      "project owner separately decides final acceptance and any later local merge"
+    ],
+    "blocked_by": [
+      "independent exact-SHA validation not yet performed",
+      "Docker and live lab were unavailable, so real PostgreSQL/Medplum/ERPNext fault injection is NOT_RUN",
+      "no owner final acceptance or merge authorization",
+      "no push, deploy, real-data or production authorization"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0187-owner-execution-authorization.json",
+        "integrity_sha256": "a187a187a187a187a187a187a187a187a187a187a187a187a187a187a187a187",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Local synthetic development only; no independent acceptance, merge, push, deploy or live action."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/codex-host",
+      "integrity_sha256": "1871187118711871187118711871187118711871187118711871187118711871",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/independent-reviewer-host",
+      "integrity_sha256": "1872187218721872187218721872187218721872187218721872187218721872",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "1873187318731873187318731873187318731873187318731873187318731873",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "e187e187e187e187e187e187e187e187e187e187e187e187e187e187e187e187"
+}
