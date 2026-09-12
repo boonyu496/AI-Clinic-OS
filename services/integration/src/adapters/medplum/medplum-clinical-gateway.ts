@@ -9,6 +9,7 @@ import type {
   Condition,
   DocumentReference,
   Encounter,
+  MedicationDispense,
   MedicationRequest,
   Observation,
   OperationOutcome,
@@ -55,6 +56,9 @@ import type {
   FormalMedicationRequestSyncResult,
   FormalNoteSyncInput,
   FormalNoteSyncResult,
+  MedicationDispenseQueryInput,
+  MedicationDispenseSyncInput,
+  MedicationDispenseSyncResult,
 } from "../../ports/clinical-gateway.js";
 import type { ClinicalRecordGateway } from "../../ports/clinical-record-gateway.js";
 
@@ -82,6 +86,7 @@ type IdentifiedAllergy = AllergyIntolerance & { id: string };
 type IdentifiedCondition = Condition & { id: string };
 type IdentifiedDocumentReference = DocumentReference & { id: string };
 type IdentifiedMedicationRequest = MedicationRequest & { id: string };
+type IdentifiedMedicationDispense = MedicationDispense & { id: string };
 
 export interface MedplumTransport {
   checkReady(): Promise<void>;
@@ -151,6 +156,12 @@ export interface MedplumTransport {
   createMedicationRequest(
     request: MedicationRequest,
   ): Promise<IdentifiedMedicationRequest>;
+  searchMedicationDispenses?(
+    query: Record<string, string | number>,
+  ): Promise<IdentifiedMedicationDispense[]>;
+  createMedicationDispense?(
+    dispense: MedicationDispense,
+  ): Promise<IdentifiedMedicationDispense>;
 }
 
 export interface MedplumGatewayConfig {
@@ -365,6 +376,24 @@ class AuthenticatedMedplumTransport implements MedplumTransport {
     const created = await this.client.createResource(request);
     if (!created.id) throw new Error("Created MedicationRequest missing id");
     return created as IdentifiedMedicationRequest;
+  }
+
+  async searchMedicationDispenses(
+    query: Record<string, string | number>,
+  ): Promise<IdentifiedMedicationDispense[]> {
+    await this.authenticate();
+    return [
+      ...(await this.client.searchResources("MedicationDispense", query)),
+    ] as IdentifiedMedicationDispense[];
+  }
+
+  async createMedicationDispense(
+    dispense: MedicationDispense,
+  ): Promise<IdentifiedMedicationDispense> {
+    await this.authenticate();
+    const created = await this.client.createResource(dispense);
+    if (!created.id) throw new Error("Created MedicationDispense missing id");
+    return created as IdentifiedMedicationDispense;
   }
 }
 
@@ -1469,6 +1498,125 @@ export class MedplumClinicalGateway
       return { medicationRequestIds: createdIds };
     });
   }
+
+  syncMedicationDispense = async (
+    input: MedicationDispenseSyncInput,
+  ): Promise<MedicationDispenseSyncResult> => {
+    return this.fromMedplum(async () => {
+      const scope = scopeCode(input.context);
+      const searchFn = this.transport.searchMedicationDispenses?.bind(
+        this.transport,
+      );
+      const createFn = this.transport.createMedicationDispense?.bind(
+        this.transport,
+      );
+      if (!searchFn || !createFn) {
+        throw new AppError(
+          503,
+          "CLINICAL_PLATFORM_UNAVAILABLE",
+          "临床数据平台尚未就绪。",
+          true,
+        );
+      }
+      const existing = await searchFn({
+        subject: `Patient/${input.patientId}`,
+        _tag: `${SCOPE_TAG_SYSTEM}|${scope}`,
+        _count: 50,
+      });
+      const replayed = existing.find((item) =>
+        item.meta?.tag?.some(
+          (tag) =>
+            tag.system === REQUEST_TAG_SYSTEM &&
+            tag.code === input.idempotencyReference,
+        ),
+      );
+      if (replayed) {
+        return { medicationDispenseId: replayed.id };
+      }
+
+      const firstLine = input.lines?.[0];
+      const created = await createFn({
+        resourceType: "MedicationDispense",
+        status: input.operation === "DEDUCT" ? "completed" : "stopped",
+        medicationCodeableConcept: firstLine
+          ? {
+              coding: [
+                {
+                  code: firstLine.drugCode,
+                  display: firstLine.drugDisplayName,
+                },
+              ],
+              text: firstLine.drugDisplayName,
+            }
+          : {
+              coding: [{ code: "CLINIC-DRUG", display: "处方发药" }],
+              text: "处方发药",
+            },
+        subject: { reference: `Patient/${input.patientId}` },
+        context: { reference: `Encounter/${input.encounterId}` },
+        performer: [{ actor: { reference: `Practitioner/${input.authorId}` } }],
+        authorizingPrescription: input.medicationRequestIds.map((id) => ({
+          reference: `MedicationRequest/${id}`,
+        })),
+        whenHandedOver: new Date().toISOString(),
+        identifier: [
+          {
+            system: REQUEST_TAG_SYSTEM,
+            value: input.idempotencyReference,
+          },
+          ...(input.erpDocumentId
+            ? [
+                {
+                  system: "https://ai-clinic.local/erp/stock-entry",
+                  value: input.erpDocumentId,
+                },
+              ]
+            : []),
+        ],
+        meta: {
+          tag: [
+            { system: SCOPE_TAG_SYSTEM, code: scope },
+            {
+              system: REQUEST_TAG_SYSTEM,
+              code: input.idempotencyReference,
+            },
+          ],
+        },
+      });
+      return { medicationDispenseId: created.id };
+    });
+  };
+
+  queryMedicationDispense = async (
+    input: MedicationDispenseQueryInput,
+  ): Promise<MedicationDispenseSyncResult | undefined> => {
+    return this.fromMedplum(async () => {
+      const scope = scopeCode(input.context);
+      const searchFn = this.transport.searchMedicationDispenses?.bind(
+        this.transport,
+      );
+      if (!searchFn) {
+        throw new AppError(
+          503,
+          "CLINICAL_PLATFORM_UNAVAILABLE",
+          "临床数据平台尚未就绪。",
+          true,
+        );
+      }
+      const existing = await searchFn({
+        _tag: `${SCOPE_TAG_SYSTEM}|${scope}`,
+        _count: 50,
+      });
+      const found = existing.find((item) =>
+        item.meta?.tag?.some(
+          (tag) =>
+            tag.system === REQUEST_TAG_SYSTEM &&
+            tag.code === input.idempotencyReference,
+        ),
+      );
+      return found ? { medicationDispenseId: found.id } : undefined;
+    });
+  };
 
   async assertPatientScope(
     context: RequestContext,

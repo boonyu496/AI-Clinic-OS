@@ -155,7 +155,7 @@ test.describe("Cloud Live Clinic Full E2E Workflow", () => {
     ).toBeVisible({ timeout: 10_000 });
 
     // 6. 处方录入与医生显式签署
-    const drugCodeInput = page.getByLabel("药品编码");
+    const drugCodeInput = page.getByLabel("药品编码", { exact: true });
     await expect(drugCodeInput).toBeVisible();
     await drugCodeInput.fill("PARACETAMOL");
     await page.getByLabel("药品名称").fill("对乙酰氨基酚片");
@@ -234,12 +234,14 @@ test.describe("Cloud Live Clinic Full E2E Workflow", () => {
     // 7. 真实收费创建、过账与全额现金结清
     await page.getByRole("button", { name: "办理接诊收费 / 查看单据" }).click();
     await expect(page.getByText("经营收费来源已就绪")).toBeVisible();
+    const createChargeBtn = page.getByRole("button", { name: "创建收费单" });
+    await expect(createChargeBtn).toBeEnabled({ timeout: 15_000 });
     const chargeResponsePromise = page.waitForResponse(
       (response) =>
         new URL(response.url()).pathname.endsWith("/v1/billing/charges") &&
         response.request().method() === "POST",
     );
-    await page.getByRole("button", { name: "创建收费单" }).click();
+    await createChargeBtn.click();
     const chargeResponse = await chargeResponsePromise;
     expect(chargeResponse.ok()).toBeTruthy();
     const chargePayload = (await chargeResponse.json()) as {

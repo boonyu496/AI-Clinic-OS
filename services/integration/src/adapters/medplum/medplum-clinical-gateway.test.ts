@@ -4,6 +4,7 @@ import type {
   Condition,
   DocumentReference,
   Encounter,
+  MedicationDispense,
   MedicationRequest,
   Observation,
   Patient,
@@ -23,6 +24,7 @@ type IdentifiedAllergy = AllergyIntolerance & { id: string };
 type IdentifiedCondition = Condition & { id: string };
 type IdentifiedDocumentReference = DocumentReference & { id: string };
 type IdentifiedMedicationRequest = MedicationRequest & { id: string };
+type IdentifiedMedicationDispense = MedicationDispense & { id: string };
 
 class FakeTransport implements MedplumTransport {
   patients: IdentifiedPatient[] = [];
@@ -255,6 +257,8 @@ class FakeTransport implements MedplumTransport {
     return this.medicationRequests;
   }
 
+  medicationDispenses: IdentifiedMedicationDispense[] = [];
+
   async createMedicationRequest(
     request: MedicationRequest,
   ): Promise<IdentifiedMedicationRequest> {
@@ -263,6 +267,21 @@ class FakeTransport implements MedplumTransport {
       id: request.id ?? `mr-created-${this.medicationRequests.length + 1}`,
     };
     this.medicationRequests.push(created);
+    return created;
+  }
+
+  async searchMedicationDispenses(): Promise<IdentifiedMedicationDispense[]> {
+    return this.medicationDispenses;
+  }
+
+  async createMedicationDispense(
+    dispense: MedicationDispense,
+  ): Promise<IdentifiedMedicationDispense> {
+    const created: IdentifiedMedicationDispense = {
+      ...dispense,
+      id: dispense.id ?? `md-created-${this.medicationDispenses.length + 1}`,
+    };
+    this.medicationDispenses.push(created);
     return created;
   }
 }
@@ -1886,6 +1905,135 @@ describe("Medplum clinical gateway", () => {
       const doc = transport.documentReferences[0];
       expect(doc.status).toBe("entered-in-error");
       expect(doc.docStatus).toBe("entered-in-error");
+    });
+  });
+
+  describe("syncMedicationDispense & queryMedicationDispense", () => {
+    it("creates MedicationDispense with scope, idempotency tag and erp document id", async () => {
+      const transport = new FakeTransport();
+      const gateway = new MedplumClinicalGateway(
+        transport,
+        patientNumberSystem,
+      );
+
+      const result = await gateway.syncMedicationDispense({
+        context,
+        encounterId: "encounter-1",
+        patientId: "patient-1",
+        authorId: "doctor-1",
+        operation: "DEDUCT",
+        medicationRequestIds: ["mr-1"],
+        sourceEventId: "dispense-evt-1",
+        erpDocumentId: "MAT-STE-2026-00001",
+        idempotencyReference: "idem-dispense-1",
+      });
+
+      expect(result.medicationDispenseId).toBe("md-created-1");
+      expect(transport.medicationDispenses).toHaveLength(1);
+      const created = transport.medicationDispenses[0];
+      expect(created.status).toBe("completed");
+      expect(created.subject?.reference).toBe("Patient/patient-1");
+      expect(created.context?.reference).toBe("Encounter/encounter-1");
+      expect(created.authorizingPrescription).toEqual([
+        { reference: "MedicationRequest/mr-1" },
+      ]);
+      expect(created.identifier).toContainEqual({
+        system: "https://ai-clinic.local/erp/stock-entry",
+        value: "MAT-STE-2026-00001",
+      });
+      expect(created.meta?.tag).toContainEqual({
+        system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+        code: "tenant-a:clinic-a",
+      });
+      expect(created.meta?.tag).toContainEqual({
+        system: "https://ai-clinic.local/fhir/tag/idempotency",
+        code: "idem-dispense-1",
+      });
+    });
+
+    it("replays existing MedicationDispense when idempotencyReference matches", async () => {
+      const transport = new FakeTransport();
+      const gateway = new MedplumClinicalGateway(
+        transport,
+        patientNumberSystem,
+      );
+
+      transport.medicationDispenses = [
+        {
+          resourceType: "MedicationDispense",
+          id: "md-existing-99",
+          status: "completed",
+          meta: {
+            tag: [
+              {
+                system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+                code: "tenant-a:clinic-a",
+              },
+              {
+                system: "https://ai-clinic.local/fhir/tag/idempotency",
+                code: "idem-dispense-replayed",
+              },
+            ],
+          },
+        },
+      ];
+
+      const result = await gateway.syncMedicationDispense({
+        context,
+        encounterId: "encounter-1",
+        patientId: "patient-1",
+        authorId: "doctor-1",
+        operation: "DEDUCT",
+        medicationRequestIds: ["mr-1"],
+        sourceEventId: "dispense-evt-2",
+        erpDocumentId: "MAT-STE-2026-00002",
+        idempotencyReference: "idem-dispense-replayed",
+      });
+
+      expect(result.medicationDispenseId).toBe("md-existing-99");
+      expect(transport.medicationDispenses).toHaveLength(1);
+    });
+
+    it("queries MedicationDispense by idempotencyReference", async () => {
+      const transport = new FakeTransport();
+      const gateway = new MedplumClinicalGateway(
+        transport,
+        patientNumberSystem,
+      );
+
+      transport.medicationDispenses = [
+        {
+          resourceType: "MedicationDispense",
+          id: "md-query-1",
+          status: "completed",
+          meta: {
+            tag: [
+              {
+                system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+                code: "tenant-a:clinic-a",
+              },
+              {
+                system: "https://ai-clinic.local/fhir/tag/idempotency",
+                code: "query-key-1",
+              },
+            ],
+          },
+        },
+      ];
+
+      const found = await gateway.queryMedicationDispense({
+        context,
+        sourceEventId: "dispense-evt-3",
+        idempotencyReference: "query-key-1",
+      });
+      expect(found?.medicationDispenseId).toBe("md-query-1");
+
+      const notFound = await gateway.queryMedicationDispense({
+        context,
+        sourceEventId: "dispense-evt-4",
+        idempotencyReference: "query-key-none",
+      });
+      expect(notFound).toBeUndefined();
     });
   });
 });

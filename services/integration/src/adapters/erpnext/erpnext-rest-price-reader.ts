@@ -13,15 +13,15 @@ const PRICE_LIST_VERSION = "aci0129-erpnext-item-price-v1";
 const entityId = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 
 const itemPriceRowSchema = z.object({
-  name: z.string().trim().min(1).max(140).optional(),
+  name: z.string().trim().min(1).max(140).nullish(),
   item_code: z.string().trim().min(1).max(128),
-  item_name: z.string().trim().min(1).max(120).optional(),
-  price_list: z.string().trim().min(1).max(120).optional(),
+  item_name: z.string().trim().min(1).max(120).nullish(),
+  price_list: z.string().trim().min(1).max(120).nullish(),
   price_list_rate: z.unknown(),
-  currency: z.string().trim().min(1).max(8).optional(),
-  selling: z.unknown().optional(),
-  valid_from: z.string().optional(),
-  valid_upto: z.string().optional(),
+  currency: z.string().trim().min(1).max(8).nullish(),
+  selling: z.unknown().nullish(),
+  valid_from: z.string().nullish(),
+  valid_upto: z.string().nullish(),
 });
 
 const listResponseSchema = z.object({

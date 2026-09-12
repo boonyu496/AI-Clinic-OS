@@ -746,7 +746,7 @@ export function registerStockPostingRoutes(
         }
         erpDocumentId = receipt.erpDocumentId;
         stockMutated = true;
-        const sync = gateway.syncMedicationDispense;
+        const sync = gateway.syncMedicationDispense?.bind(gateway);
         if (!sync) {
           const compensate = await writer.postMovement({
             scope: context,
@@ -803,12 +803,17 @@ export function registerStockPostingRoutes(
             authorId: principal.id,
             operation: command.operation,
             medicationRequestIds: draft.medicationRequestIds ?? [],
+            lines: draft.lines,
             sourceEventId,
             erpDocumentId: erpDocumentId ?? "",
             idempotencyReference: key,
           });
           fhirMedicationDispenseId = fhir.medicationDispenseId;
-        } catch {
+        } catch (syncError) {
+          request.log.error(
+            { err: syncError, encounterId: encounter.id },
+            "MedicationDispense sync failed",
+          );
           const compensate = await writer.postMovement({
             scope: context,
             correlationId: request.id,

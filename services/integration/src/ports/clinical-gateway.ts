@@ -130,6 +130,7 @@ export interface MedicationDispenseSyncInput {
   authorId: string;
   operation: "DEDUCT" | "RETURN";
   medicationRequestIds: readonly string[];
+  lines?: readonly PrescriptionLineInput[] | undefined;
   sourceEventId: string;
   erpDocumentId: string;
   idempotencyReference: string;
