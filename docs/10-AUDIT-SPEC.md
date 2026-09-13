@@ -71,6 +71,8 @@ ADR-008 补充 01 要求 patient-level 读取事件保存经服务端验证的 c
 
 ACI-0110 显示偏好更新使用 `DISPLAY_PREFERENCE_UPDATED`。事件记录 actor、role、tenant、clinic、principal 标识、字体档位、版本、correlation ID 与引用哈希；不得记录患者标识、病历、打印正文或原始幂等键。读取默认档位不审计。更新时偏好行与审计必须同事务写入；审计失败 `503` 且不得保存新档位。这不是临床或财务正式动作。
 
+ACI-0198 身份开通与密钥轮换复用 `authentication_audit_event`，事件为 `CLINIC_ONBOARDED`、`QUALIFICATION_VERIFIED` 与 `CREDENTIAL_ROTATED`。记录 actor、role、tenant、clinic、主体引用、correlation ID 与引用哈希；不得记录 TOTP 密钥、OIDC client secret、数据库口令、执业证扫描件、电话号码或患者数据。审计失败必须 503 失败关闭。这不是生产 Dex 已装配。
+
 ## 约束
 
 - 审计与应用日志分离；普通日志不得记录完整病历、证件号、密钥或原始音频；

@@ -19,10 +19,19 @@ import {
   verifyTotpCode,
 } from "../domain/staff-identity-lifecycle.js";
 import { requestContextSchema } from "../domain/patient.js";
+import {
+  evaluateClinicOnboarding,
+  type ClinicOnboardingStaffMember,
+} from "../domain/identity-access.js";
 import { resolveClinicWorkspaceRole } from "../domain/workspace-role.js";
 import { AppError } from "../errors.js";
 import type { AuthorizationService } from "../ports/authorization-service.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
+import type { IdentityOnboardingRepository } from "../ports/identity-onboarding-repository.js";
+import {
+  IdentityOnboardingAuditWriteError,
+  IdentityOnboardingConflictError,
+} from "../ports/identity-onboarding-repository.js";
 import type { StaffIdentityLifecycleRepository } from "../ports/staff-identity-lifecycle-repository.js";
 import { StaffIdentityAuditWriteError } from "../ports/staff-identity-lifecycle-repository.js";
 import {
@@ -35,6 +44,8 @@ const SESSION_TTL_HOURS = 12;
 
 export interface StaffIdentityRouteOptions {
   staffIdentityRepository?: StaffIdentityLifecycleRepository;
+  identityOnboardingRepository?: IdentityOnboardingRepository;
+  identityOnboardingBootstrapEnabled?: boolean;
   principalResolver?: PrincipalResolver;
   staffSessionBootstrapPrincipalResolver?: PrincipalResolver;
   verifiedIdentityResolver?: VerifiedIdentityResolver;
@@ -64,6 +75,42 @@ const sessionCreateSchema = z.object({
     .regex(/^\d{6}$/u)
     .optional(),
 });
+
+const clinicOnboardSchema = z
+  .object({
+    staff: z
+      .array(
+        z.object({
+          issuer: z.string().url().max(2048),
+          subject: z.string().min(3).max(256),
+          role: z.enum(["DOCTOR", "NURSE"]),
+          practitionerReference: z.string().min(16).max(256),
+        }),
+      )
+      .min(1)
+      .max(4),
+    grantClinicAdminToPhysician: z.boolean().optional(),
+  })
+  .strict();
+
+const verifyQualificationSchema = z
+  .object({
+    targetUserId: z.string().min(1).max(256),
+    requestedType: z.enum(["PHYSICIAN", "REGISTERED_NURSE"]),
+    practitionerReference: z.string().min(16).max(256),
+  })
+  .strict();
+
+const rotateCredentialSchema = z
+  .object({
+    kind: z.enum([
+      "MFA_ENCRYPTION_KEY",
+      "OIDC_CLIENT_SECRET",
+      "POSTGRES_PASSWORD",
+    ]),
+    nextVersion: z.number().int().min(1).max(10_000),
+  })
+  .strict();
 
 function firstHeader(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
@@ -107,6 +154,21 @@ function requireConfigured<T>(
     throw new AppError(503, code, message, false);
   }
   return value;
+}
+
+function mapOnboardingError(error: unknown): never {
+  if (error instanceof IdentityOnboardingAuditWriteError) {
+    throw new AppError(
+      503,
+      "AUDIT_WRITE_FAILED",
+      "身份审计写入失败，操作已回滚；请稍后重试或联系管理员。",
+      true,
+    );
+  }
+  if (error instanceof IdentityOnboardingConflictError) {
+    throw new AppError(409, error.message, "身份开通或资格核验被拒绝。", false);
+  }
+  throw error;
 }
 
 function requireAllowed(
@@ -693,5 +755,145 @@ export function registerStaffIdentityRoutes(
       data: { sessionId: revoked.id, status: "REVOKED" as const },
       correlationId: request.id,
     };
+  });
+
+  app.post("/v1/staff-identity/clinics/onboard", async (request) => {
+    const context = requestContext(request);
+    const body = clinicOnboardSchema.parse(request.body);
+    const onboarding = requireConfigured(
+      options.identityOnboardingRepository,
+      "STAFF_IDENTITY_REPOSITORY_UNCONFIGURED",
+      "诊所开通数据源尚未配置。",
+    );
+    const alreadyOnboarded = await onboarding.clinicHasMembers(context);
+    const evaluation = evaluateClinicOnboarding({
+      tenantId: context.tenantId,
+      clinicId: context.clinicId,
+      staff: body.staff as ClinicOnboardingStaffMember[],
+      ...(body.grantClinicAdminToPhysician === undefined
+        ? {}
+        : { grantClinicAdminToPhysician: body.grantClinicAdminToPhysician }),
+      clinicAlreadyOnboarded: alreadyOnboarded,
+    });
+    if (evaluation.outcome !== "ACCEPTABLE") {
+      throw new AppError(409, evaluation.reason, "诊所开通请求被拒绝。", false);
+    }
+
+    if (options.identityOnboardingBootstrapEnabled) {
+      const verifiedIdentityResolver = requireConfigured(
+        options.verifiedIdentityResolver,
+        "STAFF_INVITATION_IDENTITY_UNCONFIGURED",
+        "诊所开通的可信身份验证尚未配置。",
+      );
+      const verification =
+        await verifiedIdentityResolver.resolveVerifiedIdentity(request);
+      if (!isAuthenticatedIdentity(verification)) {
+        throw new AppError(
+          401,
+          "AUTHENTICATION_REQUIRED",
+          "空诊所开通前需要有效身份认证。",
+          verification.retryable,
+        );
+      }
+      const physician = evaluation.plan.staff.find(
+        (member) => member.role === "DOCTOR",
+      );
+      if (
+        !physician ||
+        physician.issuer !== verification.issuer ||
+        physician.subject !== verification.subject
+      ) {
+        throw new AppError(
+          403,
+          "STAFF_IDENTITY_FORBIDDEN",
+          "空诊所开通只能绑定当前已验证员工身份。",
+          false,
+        );
+      }
+    } else {
+      await resolveAuthorizedContext(
+        request,
+        options,
+        authorizationActionIds.CLINIC_ONBOARD,
+      );
+    }
+
+    try {
+      const onboarded = await onboarding.onboardClinic({
+        plan: evaluation.plan,
+        actorId: evaluation.plan.staff[0]?.subject ?? "unknown",
+        correlationId: request.id,
+        at: (options.now ?? (() => new Date()))(),
+      });
+      return { data: onboarded, correlationId: request.id };
+    } catch (error) {
+      throw mapOnboardingError(error);
+    }
+  });
+
+  app.post("/v1/staff-identity/qualifications/verify", async (request) => {
+    const { context, principal } = await resolveAuthorizedContext(
+      request,
+      options,
+      authorizationActionIds.QUALIFICATION_VERIFY,
+    );
+    const body = verifyQualificationSchema.parse(request.body);
+    const onboarding = requireConfigured(
+      options.identityOnboardingRepository,
+      "STAFF_IDENTITY_REPOSITORY_UNCONFIGURED",
+      "资格核验数据源尚未配置。",
+    );
+    try {
+      const verified = await onboarding.verifyQualification({
+        tenantId: context.tenantId,
+        clinicId: context.clinicId,
+        actorId: principal.id,
+        actorRoles: principal.roleAssignments
+          .filter((assignment) => assignment.active)
+          .map((assignment) => assignment.role),
+        actorHasPhysician: principal.clinicalQualifications.some(
+          (qualification) =>
+            qualification.active &&
+            qualification.type === "PHYSICIAN" &&
+            qualification.tenantId === context.tenantId &&
+            qualification.clinicId === context.clinicId,
+        ),
+        targetUserId: body.targetUserId,
+        requestedType: body.requestedType,
+        practitionerReference: body.practitionerReference,
+        at: (options.now ?? (() => new Date()))(),
+        correlationId: request.id,
+      });
+      return { data: verified, correlationId: request.id };
+    } catch (error) {
+      throw mapOnboardingError(error);
+    }
+  });
+
+  app.post("/v1/staff-identity/credentials/rotate", async (request) => {
+    const { context, principal } = await resolveAuthorizedContext(
+      request,
+      options,
+      authorizationActionIds.CREDENTIAL_ROTATE,
+    );
+    const body = rotateCredentialSchema.parse(request.body);
+    const onboarding = requireConfigured(
+      options.identityOnboardingRepository,
+      "STAFF_IDENTITY_REPOSITORY_UNCONFIGURED",
+      "密钥轮换数据源尚未配置。",
+    );
+    try {
+      const rotated = await onboarding.rotateCredential({
+        tenantId: context.tenantId,
+        clinicId: context.clinicId,
+        kind: body.kind,
+        nextVersion: body.nextVersion,
+        actorId: principal.id,
+        correlationId: request.id,
+      });
+      return { data: rotated, correlationId: request.id };
+    } catch (error) {
+      throw mapOnboardingError(error);
+    }
   });
 }

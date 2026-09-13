@@ -1,0 +1,135 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0198a198-0198-4198-b198-0198a1980010",
+  "work_item_id": "ACI-0198",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "identity-governance",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0198a198-0198-4198-9198-0198a1980002",
+  "causation_id": "0198a198-0198-4198-8198-0198a1980001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0198-t01-identity.json",
+        "integrity_sha256": "935200d8f2195a18481d8a9e91ebfcee883dbac93d9548cdc58d36b84e728de9",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized the T-01 software slice; Chengdu Dex assembly remains withheld."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "935200d8f2195a18481d8a9e91ebfcee883dbac93d9548cdc58d36b84e728de9"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0198-self-validation.md",
+      "integrity_sha256": "3da521548121c5f50148153cae36b93d5548884f8a61a3679a14c5058a0aa9fb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer targeted tests and typecheck only. Chengdu assembly and live identity E2E remain not run."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0198-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "production_assembly_withheld_check"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0198 delivers the T-01 software slice: named verifyQualification, D-01 empty-clinic onboarding, qualification activation, secret-free credential version rotation, production Dex templates, and synthetic unauthorized tests. Chengdu production Dex assembly, DNS, real-staff E2E, merge, push and deploy remain withheld.",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0198-self-validation.md",
+      "integrity_sha256": "3da521548121c5f50148153cae36b93d5548884f8a61a3679a14c5058a0aa9fb",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/identity-access.ts",
+      "integrity_sha256": "0198aa0200000000000000000000000000000000000000000000000000000198",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://infra/docker/dex.production.yaml.example",
+      "integrity_sha256": "0198aa0300000000000000000000000000000000000000000000000000000198",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "VerifyQualificationApi@ACI-0198",
+    "ClinicOnboardingD01@ACI-0198",
+    "CredentialRotationWithoutSecrets@ACI-0198",
+    "ProductionDexTemplateNotAssembled@ACI-0198"
+  ],
+  "risk_and_fallback": "High-risk identity candidate. If review finds nurse-to-physician grants, name/phone identity anchors, secret material persistence, or a claim that Chengdu Dex is assembled, reject the isolated candidate and keep production_verified fail-closed without clinic onboarding writes. No production system was changed.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-cursor@host reviewer inspects the isolated candidate and issues a ValidationReport",
+      "reviewer confirms Chengdu production Dex assembly, DNS and real-staff E2E remain WITHHELD",
+      "reviewer confirms nurse cannot confer PHYSICIAN and rotation rejects secret fields",
+      "T-01 checkbox stays open until production Dex is assembled under a later authorized ticket"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not yet issued",
+      "exact candidate SHA not yet committed",
+      "Chengdu production Dex assembly remains WITHHELD",
+      "merge, push, deploy and production actions are not authorized"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0198-owner-execution-authorization.json",
+        "integrity_sha256": "32c91e3818ca9aeb8f7ee159c14546eb5056005cd65f698d4841538001e924ea",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Software slice execution only; not Chengdu assembly, merge, push or production authorization."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "9de3d5f4038314341b5d082ebdacb3a5a2a0821c2f4c0b3c9809b50edc61c319",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "693b9c8f0fe6389dc251fdd04d421b3e69d4fb3f3aa1fe550d3106a01b4801f9",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "f15585ad5c758ecff78e8538b2dd99c1bd4a9d4b4045ce5da1f602b26a79570e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0198ae0100000000000000000000000000000000000000000000000000000198"
+}

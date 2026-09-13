@@ -1,0 +1,35 @@
+name: ai-clinic-os-production-dex
+
+# ACI-0198 / T-01 example only. Do not start this stack against lab,
+# preview, or Beijing synthetic hosts. Do not bind public 0.0.0.0 until
+# Chengdu VPC firewall, TLS, and owner deployment authorization exist.
+# Image tag must come from versions.yaml once a production Dex version
+# is locked. Secrets stay in the host secret manager.
+
+services:
+  dex:
+    image: ghcr.io/dexidp/dex:v2.41.1
+    read_only: true
+    user: "1001:1001"
+    environment:
+      DEX_POSTGRES_DATABASE: ${DEX_POSTGRES_DATABASE}
+      DEX_POSTGRES_USER: ${DEX_POSTGRES_USER}
+      DEX_POSTGRES_PASSWORD: ${DEX_POSTGRES_PASSWORD}
+      DEX_POSTGRES_HOST: ${DEX_POSTGRES_HOST}
+      DEX_OIDC_CLIENT_ID: ${DEX_OIDC_CLIENT_ID}
+    volumes:
+      - ./dex.production.yaml.example:/etc/dex/config.yaml:ro
+      - ${DEX_TLS_DIR}:/etc/dex/tls:ro
+    command:
+      - dex
+      - serve
+      - /etc/dex/config.yaml
+    restart: unless-stopped
+    networks:
+      - clinic-production
+    # Intentionally no published host ports in this example.
+
+networks:
+  clinic-production:
+    driver: bridge
+    internal: true

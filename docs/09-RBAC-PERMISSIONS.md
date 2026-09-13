@@ -78,6 +78,15 @@ Doctor Web（ACI-0156）把 P0 界面拆成四个工作台外壳：医生接诊�
 - `NURSE_WORKSPACE_READ`：仅同范围 `NURSE` 可读取护士空骨架；进入空骨架不要求 `REGISTERED_NURSE`。护士仍不得签诊断、正式病历或处方。
 - 医生空骨架复用既有 `DOCTOR_WORKSPACE_READ`（同范围 `DOCTOR + PHYSICIAN`）。护士、诊所管理员、平台系统管理员与无医师资格医生默认拒绝。
 - 四类内部工作台互相排斥：前端隐藏路由或 `x-role` 不能替代服务端拒绝。员工邀请仍只允许 `DOCTOR`、`NURSE`、`CLINIC_ADMIN`。
+
+## ACI-0198 T-01 身份开通与资格核验
+
+- `verifyQualification` 是 IdentityAndAccess 的具名 API。`DOCTOR` 角色本身不能签病历或签方；必须有同范围已审核、有效的 `PHYSICIAN` 投影，且 `practitionerReference` 为 `PractitionerRole/*`。
+- `QUALIFICATION_VERIFY`：同范围 `DOCTOR` 或 `CLINIC_ADMIN` 可提交核验请求；激活 `PHYSICIAN` 仍要求操作者本人已有 `PHYSICIAN`。护士不得把医师资格授给自己或他人。
+- `CLINIC_ONBOARD`：同范围 `CLINIC_ADMIN` 可按 D-01 复制 1 医 + 可选护士。空诊所首次开通仅在服务器 `IDENTITY_ONBOARDING_BOOTSTRAP_ENABLED` 且已验证 OIDC issuer/subject 与医师锚点一致时允许。姓名、电话、Practitioner 资源 id 不能当身份锚点。
+- `CREDENTIAL_ROTATE`：仅同范围 `CLINIC_ADMIN` 可登记 MFA 加密密钥、OIDC client secret 或 Postgres 口令的版本递增。请求体不得携带密钥材料。本动作不是成都生产 Dex 装配授权。
+- 实验室 Dex 与 `clinic-preview.boonai.cn` 不得当作生产 IdP。
+
 - 前端隐藏「签署正式处方」不能替代服务端拒绝。Feature flag 不得关闭签方资格或 Safety Engine 阻断。
 
 ## ACI-0117 问诊录音权限

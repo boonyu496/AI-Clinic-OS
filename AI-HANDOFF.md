@@ -1516,5 +1516,23 @@
   3. 等待所有者下一步指令或下一 AI 领取新任务。
 - 建议技能：`handoff`、`governance`。
 
+## 2026-09-13 08:35:00 +08:00｜cursor@host｜ACI-0198 T-01 软件切片候选（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`AWAITING_VALIDATION`（软件切片候选；不是独立复核，不是生产 Dex 已装配，不是 T-01 完成）
+- 任务目标：按所有者指令从 T-01 开始执行；本工单只做软件切片，不自动完成 T-02～T-10。
+- 完成结果：
+  1. 隔离工作树 `C:/Temp/aci0198-t01-identity`，分支 `cursor/aci-0198-t01-identity`，基线 `delivery/dlv00-clean-baseline@7ec7a63ef69567783bebd480a01d96483b343f3f`。
+  2. 新增具名 `verifyQualification`、D-01 空诊所开通、资格激活、不含密钥材料的轮换登记、生产 Dex 模板与合成越权测试。
+  3. 定向测试 5 files / 64 PASS；integration typecheck PASS；敏感日志扫描 PASS；治理三检 PASS（handoffs=71）。
+- 变更文件：见隔离树 `git status`；共享脏树未写入业务代码。
+- 数据归属/权限/审计/临床安全影响：身份锚点仍为 OIDC issuer/subject + `PractitionerRole/*`；护士不能授 `PHYSICIAN`；审计失败 fail-closed；未写入密钥材料。Medplum/ERP 事实源未改。
+- 阻塞或剩余风险：候选尚未 commit；成都生产 Dex / DNS / 真实员工 E2E 仍 WITHHELD；Postgres live 测试 NOT_RUN。
+- 下一步明确动作：
+  1. 非 `cursor@host`（预留 `antigravity@host`）独立复核隔离候选并签发 ValidationReport。
+  2. 所有者再决定是否授权 commit/合入。不得勾选 T-01 完成，不得把实验室 Dex 当生产。
+  3. T-02～T-08、T-10 另开受控工单；T-09 合成部分已是 ACI-0187 ACCEPTED，真实故障注入仍 NOT_RUN。
+- 建议技能：`karpathy-guidelines`、`codebase-design`、`tdd`。
+
 
 

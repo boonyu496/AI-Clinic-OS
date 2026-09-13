@@ -34,6 +34,7 @@ import { PostgresClinicalWriteIntentRepository } from "./database/clinical-write
 import { PostgresWorkspaceAccessAuditRepository } from "./database/workspace-access-audit-repository.js";
 import { PostgresIdentityDomainRepository } from "./database/identity-domain-repository.js";
 import { PostgresStaffIdentityLifecycleRepository } from "./database/staff-identity-lifecycle-repository.js";
+import { PostgresIdentityOnboardingRepository } from "./database/identity-onboarding-repository.js";
 import { PostgresDisplayPreferencesRepository } from "./database/display-preferences-repository.js";
 import { PostgresAppointmentAuditRepository } from "./database/appointment-audit-repository.js";
 import { PostgresFollowUpAuditRepository } from "./database/follow-up-audit-repository.js";
@@ -68,6 +69,9 @@ const workspaceAccessAuditRepository = databaseDependencies
   : undefined;
 const staffIdentityRepository = databaseDependencies
   ? new PostgresStaffIdentityLifecycleRepository(databaseDependencies.database)
+  : undefined;
+const identityOnboardingRepository = databaseDependencies
+  ? new PostgresIdentityOnboardingRepository(databaseDependencies.database)
   : undefined;
 const displayPreferencesRepository = databaseDependencies
   ? new PostgresDisplayPreferencesRepository(databaseDependencies.database)
@@ -298,6 +302,9 @@ const app = buildApp({
     ? { verifiedIdentityResolver: productionVerifiedIdentityResolver }
     : {}),
   ...(staffIdentityRepository ? { staffIdentityRepository } : {}),
+  ...(identityOnboardingRepository ? { identityOnboardingRepository } : {}),
+  identityOnboardingBootstrapEnabled:
+    environment.IDENTITY_ONBOARDING_BOOTSTRAP_ENABLED,
   ...(displayPreferencesRepository ? { displayPreferencesRepository } : {}),
   ...(appointmentAuditRepository ? { appointmentAuditRepository } : {}),
   ...(followUpAuditRepository ? { followUpAuditRepository } : {}),
