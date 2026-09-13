@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0207",
+  "title": "T-10 发布工件与供应链证据第一候选（软件切片）",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "identity-governance",
+  "objective": "为 T-10 交付软件切片：发布工件目录，并对当前 RC 重跑 pnpm audit --prod。镜像 digest 与 SBOM 装配保持 WITHHELD。",
+  "non_goals": [
+    "不把 ACI-0151/0152 历史审计当成当前 RC 完成",
+    "不提交巨型 node_modules SBOM",
+    "不装配生产镜像或宣称 PRODUCTION-READY",
+    "不宣称 T-10 完成",
+    "不在本工单实施 T-08 或 T-09",
+    "不自我最终验收、merge、push 或 deploy"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/27-RELEASE-SUPPLY-CHAIN.md",
+    "docs/README.md",
+    "docs/governance/**",
+    "package.json",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止把历史依赖审计标为当前 RC 完成",
+    "禁止提交巨型 SBOM 或宣称镜像 digest 已冻结",
+    "禁止把本切片标为 T-10 完成或 PRODUCTION-READY",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "historical ACI-0151/0152 remain THEN-only",
+    "current RC pnpm audit --prod is required and recorded as TESTED at most",
+    "image digest and SBOM remain WITHHELD unless produced",
+    "PRODUCTION-READY remains withheld",
+    "candidate records T-10 complete as WITHHELD and awaits a different AI reviewer"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0207-t10-release.json",
+    "integrity_sha256": "0207aa1100000000000000000000000000000000000000000000000000000207"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0207.json",
+    "integrity_sha256": "0207aa1300000000000000000000000000000000000000000000000000000207"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0207-owner-execution-authorization.json",
+    "integrity_sha256": "0207aa1200000000000000000000000000000000000000000000000000000207"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0207.json",
+    "integrity_sha256": "0207aa1400000000000000000000000000000000000000000000000000000207"
+  },
+  "notes": "Software slice only. Image digest and SBOM remain WITHHELD. Independent review must be a non-cursor@host principal.",
+  "integrity_sha256": "0207aa0100000000000000000000000000000000000000000000000000000207",
+  "final_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0207-owner-final-acceptance.json",
+    "integrity_sha256": "0207bb0200000000000000000000000000000000000000000000000000000207"
+  }
+}

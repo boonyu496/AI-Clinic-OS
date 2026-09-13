@@ -295,6 +295,17 @@ corepack pnpm test:live-reliability
 
 该门禁证明仍缺的 PostgreSQL/Medplum/ERPNext 注入清单、同一幂等键冲突失败关闭、禁止自动修复。live 实测仍 WITHHELD。它不是 T-09 完成，也不重写 ACI-0187。
 
+## 发布工件与供应链目录（ACI-0207 / T-10）
+
+当前 RC 供应链走 `docs/27-RELEASE-SUPPLY-CHAIN.md`。领域针脚在 Integration：`src/domain/release-supply-chain-policy.ts`。历史 ACI-0151/0152 只证明当时的依赖树。
+
+```powershell
+corepack pnpm test:release-supply-chain
+corepack pnpm audit:dependencies
+```
+
+该门禁证明仍缺的镜像 digest/SBOM 清单，并要求对当前 RC 重跑 `pnpm audit --prod`。镜像与 SBOM 仍 WITHHELD。它不是 T-10 完成，也不是 `PRODUCTION-READY`。
+
 ## 上线与回退决策包（ACI-0138）
 
 从试点转正式生产看 `docs/20-GO-LIVE-ROLLBACK.md`。可机检配置在 `infra/operations/go-live-decision/`：

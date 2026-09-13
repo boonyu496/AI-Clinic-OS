@@ -94,6 +94,7 @@ contract validation (when applicable)
 - ACI-0137 纸质连续性与试点监控：`test:pilot-monitor` 证明纸质单据/监控信号 ID、禁止在第 13.1 节签字前启动试点、禁止真实身份入看板、禁止纸质自动过账、恢复后只读对账。本切片不是受控真实试点，也不是 `CONTROLLED_PILOT_READY`。
 - ACI-0201 T-04 运营告警切片：`test:alert-ops` 证明审计失败 / `CLINICAL_WRITE_OUTCOME_UNKNOWN` / 库存收费 UNKNOWN / 备份失败 / 磁盘与证书到期进入最小目录；双肩值守必须记停写；15 分钟后升级夜间替补且不含 L5；告警记录无 PHI；生产 webhook/短信 WITHHELD。不构成生产监控启用或 T-04 完成。
 - ACI-0138 上线/回退决策包：`test:go-live-decision` 证明第 13.2 节观察周期、转生产条件、三方签字与回退动作 ID 可机检；缺少正式上线签字时 `GO_LIVE_FORBIDDEN`；不得声称 `PRODUCTION-READY`。本切片不是正式生产启用。
+- ACI-0207 T-10 发布工件切片：`test:release-supply-chain` 证明镜像 digest/SBOM/许可证清单 WITHHELD、迁移文件已目录化、当前 RC `pnpm audit --prod` 为必需软件门禁。历史 ACI-0151/0152 不得顶替当前 RC。不构成 `PRODUCTION-READY` 或 T-10 完成。
 - WP-MVP-04A AI Draft：synthetic-only 请求门禁、DeepSeek JSON 契约、Provider unavailable/429/timeout、无效 JSON、禁止诊断/处方/治疗/剂量字段、AI Draft 生成零 Note Draft 写入、医生拒绝、修改后审核与显式应用；
 - WP-MVP-04A Atomic Apply：同一 transaction 的 Note Draft + Application Event + AI Audit 成功提交、Note Draft 保存失败 rollback、AI Audit 写入失败 rollback、已应用 Draft 的 `AI_DRAFT_ALREADY_APPLIED` 拒绝；
 - Medplum adapter：诊所 scope、手机号脱敏、幂等标签散列、跨诊所 Encounter 拒绝；

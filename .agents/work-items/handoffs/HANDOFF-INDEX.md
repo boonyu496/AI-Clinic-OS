@@ -25,6 +25,8 @@
 | ACI-0204 | AWAITING_VALIDATION | cursor@host T-07 软件切片候选；所有者最小集合与真实名单仍 WITHHELD；待非 cursor@host 独立复核。                                |
 
 | ACI-0205 | AWAITING_VALIDATION | cursor@host T-08 软件切片候选；现场接线与医生签字仍 WITHHELD；待非 cursor@host 独立复核。                                      |
+
+| ACI-0207 | AWAITING_VALIDATION | cursor@host T-10 软件切片候选；当前 RC 依赖审计上限 TESTED；镜像 digest/SBOM 仍 WITHHELD；待非 cursor@host 独立复核。          |
 | ACI-0197 | ACCEPTED            | VR-019701 PASS（antigravity@host）；D-07 现在不定日期，先冻结规则；所有者最终验收并授权合入                                    |
 | ACI-0196 | ACCEPTED            | VR-019601 PASS（antigravity@host）；D-06B 设备无关，不绑定型号；所有者最终验收并授权合入                                       |
 | ACI-0195 | ACCEPTED            | VR-019501 PASS（antigravity@host）；D-06A 空库起步，暂不迁历史；所有者最终验收并授权合入                                       |
@@ -176,4 +178,8 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 1. 由非 `cursor@host` 主体独立复核 ACI-0206；确认未重写 ACI-0187、未新建第二套 durable outbox、未宣称 live 注入已跑、未勾选 T-09 完成。
 2. ACI-0187 合成矩阵仍有效。真实 PostgreSQL/Medplum/ERPNext 故障注入须另开受控工单。
 3. T-01～T-08 / T-10 仍须各走隔离候选。真正开诊走第 13.1 节。
+
+1. 由非 `cursor@host` 主体独立复核 ACI-0207；确认未把 ACI-0151/0152 当成当前 RC、未伪造 digest/SBOM、未宣称 PRODUCTION-READY、未勾选 T-10 完成。
+2. 镜像 digest、SBOM 与许可证清单须另开受控工单实际产出。
+3. T-01～T-09 仍须各走隔离候选。真正开诊走第 13.1 节。
 4. 未经另行书面授权禁止 push origin、deploy、改 DNS 或启动试点。
