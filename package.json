@@ -28,6 +28,7 @@
 "test:offsite-restore": "corepack pnpm --filter @ai-clinic/integration run test:offsite-restore",
     "test:production-platform": "corepack pnpm --filter @ai-clinic/integration run test:production-platform",
     "test:migration-lab": "node scripts/migration-lab/run-migration-lab.mjs --self-test",
+    "test:historical-import": "corepack pnpm --filter @ai-clinic/integration run test:historical-import",
     "test:p0-rehearsal": "node testing/rehearsal/run-p0-rehearsal.mjs --self-test",
     "test:pilot-monitor": "node infra/operations/pilot-monitor/run-pilot-monitor.mjs --self-test",
     "test:alert-ops": "corepack pnpm --filter @ai-clinic/integration run test:alert-ops",
