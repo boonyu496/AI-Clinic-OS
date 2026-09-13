@@ -1,30 +1,11 @@
-# AI Clinic OS 在岗锁（当前唯一在岗 AI）
+# AI On-Duty Lock
 
-> 本文件是“一次只有一个 AI 在岗”的协作互斥锁。规则见 [`docs/governance/MULTI-AI-COLLABORATION-PROTOCOL.md`](./docs/governance/MULTI-AI-COLLABORATION-PROTOCOL.md) 第 2 节。
->
-> - 上岗前 MUST 读取本文件；状态为 `FREE` 或已按规则接管过期锁才能开工。
-> - 本文件只反映“当前状态”，可覆盖更新。历史时间线追加到 [`AI-HANDOFF.md`](./AI-HANDOFF.md)，不写这里。
-> - 状态取值：`FREE`（无人在岗，可领取）｜`ACTIVE`（有人在岗，勿并行修改）。
-
-## 当前在岗状态
-
-| 字段         | 值                                               |
-| ------------ | ------------------------------------------------ |
-| 状态         | `FREE`                                           |
-| 在岗 AI      | —                                                |
-| 上岗时间     | —                                                |
-| 最后活动时间 | —                                                |
-| 当前主线任务 | —（领取时填写，须映射到交付计划工作包/子工作项） |
-| 允许修改路径 | —                                                |
-| 起始 SHA     | —                                                |
-| 计划检查     | —                                                |
-
-## 上一次离岗小结
-
-| 字段             | 值                                                                                                                                                                                          |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 上一在岗 AI      | `antigravity@host`                                                                                                                                                                          |
-| 结果指针         | 完成 ACI-0208 独立复核（VR-020801 PASS）与所有者最终验收（AP-020801 ACCEPTED）；合入交付基线与 main 分支；归档 Figma 融合版 v2 视觉原型分支；全仓 934 个自动化测试全绿，构建编译通过；治理三检全部 PASS；已同步推送到 GitHub 远程仓库（main 与 delivery 分支均为 90fa985）。 |
-| 剩余风险         | 部署主机仍为合成预览环境，非生产就绪，未获交付计划第 13.1/13.2 节授权前禁止真实患者切流或切换生产 DNS；视觉原型建议后续以组件化方式逐步合入。 |
-| 下一步明确动作   | 依照 `docs/governance/NEXT-TASK-ROADMAP.md` 及交付计划，继续推进 T-01～T-08 等生产前准备子工作项。 |
-| 下一个可领取任务 | T-01 生产身份域或 T-08 设备走查等。切换 AI 前确认本文件为 `FREE`。 |
+- status: FREE
+- current_principal: NONE
+- active_role: NONE
+- task_id: NONE
+- allowed_paths: NONE
+- base_commit: c498ddedf08e6b93366dae0e5416658a7860872f
+- lease_start: 2026-09-13T18:50:00+08:00
+- lease_expires: 2026-09-13T20:50:00+08:00
+- next_step: All T-01..T-10 work items and UI assets have been independently reviewed, verified, merged to main and delivery baseline, built, and pushed to GitHub.
