@@ -318,6 +318,81 @@ describe("evaluatePrescriptionSafety", () => {
     );
   });
 
+  it("abstains when pediatric, pregnancy, hepatic or renal rules are unwritten", () => {
+    const child = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: { ...baselineInput().patientContext, ageYears: 5 },
+      }),
+      pack,
+    );
+    expect(child.overallOutcome).toBe("ABSTAINED");
+    expect(child.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "AGE",
+          code: "PEDIATRIC_RULE_UNWRITTEN",
+        }),
+      ]),
+    );
+
+    const pregnant = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          pregnancyLactation: "PREGNANT",
+        },
+      }),
+      pack,
+    );
+    expect(pregnant.overallOutcome).toBe("ABSTAINED");
+    expect(pregnant.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "PREGNANCY_LACTATION",
+          code: "PREGNANCY_RULE_UNWRITTEN",
+        }),
+      ]),
+    );
+
+    const hepatic = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          hepaticFunction: "IMPAIRED",
+        },
+      }),
+      pack,
+    );
+    expect(hepatic.overallOutcome).toBe("ABSTAINED");
+    expect(hepatic.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "HEPATIC",
+          code: "HEPATIC_RULE_UNWRITTEN",
+        }),
+      ]),
+    );
+
+    const renal = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          renalFunction: "IMPAIRED",
+        },
+      }),
+      pack,
+    );
+    expect(renal.overallOutcome).toBe("ABSTAINED");
+    expect(renal.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "RENAL",
+          code: "RENAL_RULE_UNWRITTEN",
+        }),
+      ]),
+    );
+  });
+
   it("blocks hepatic and renal impairment matches and contraindications", () => {
     const hepatic = evaluatePrescriptionSafety(
       baselineInput({

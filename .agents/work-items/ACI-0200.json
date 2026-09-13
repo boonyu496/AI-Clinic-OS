@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0200",
+  "title": "T-03 生产 Safety Engine 规则治理第一候选（软件切片）",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "identity-governance",
+  "objective": "为 T-03 交付软件切片：锁定已会签 clinic.p0.core v1 针脚、禁止原地改写、儿科/妊娠/肝肾未写入结构化弃答。已会签 JSON 与医院药事会保持 WITHHELD。",
+  "non_goals": [
+    "不修改 clinic-p0-core-v1.json",
+    "不重开 D-04 或发明医院药事会",
+    "不在本工单扩充 26 药目录",
+    "不在本工单实施 T-04 至 T-10",
+    "不自我最终验收、merge、push 或 deploy"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止修改已会签 JSON",
+    "禁止重开药事会或把未写入规则当成 PASS",
+    "禁止把本切片标为 T-03 完成或 PRODUCTION-READY",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "signed clinic-p0-core-v1.json is byte-identical to the delivery baseline",
+    "same version plus a different hash is REJECTED as in-place mutation",
+    "new version plus new hash without clinic-doctor confirmation is REJECTED",
+    "child, pregnant, hepatic-impaired and renal-impaired amoxicillin on v1 ABSTAIN",
+    "levofloxacin under 18 and enalapril in pregnancy remain BLOCKED",
+    "candidate records T-03 complete as WITHHELD and awaits a different AI reviewer"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0200-t03-safety.json",
+    "integrity_sha256": "0200aa1100000000000000000000000000000000000000000000000000000200"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0200.json",
+    "integrity_sha256": "0200aa1300000000000000000000000000000000000000000000000000000200"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0200-owner-execution-authorization.json",
+    "integrity_sha256": "0200aa1200000000000000000000000000000000000000000000000000000200"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0200.json",
+    "integrity_sha256": "0200aa1400000000000000000000000000000000000000000000000000000200"
+  },
+  "notes": "Software slice only. Signed v1 JSON, hospital P&T, catalog expansion, merge, push and deploy remain WITHHELD. Independent review must be a non-cursor@host principal.",
+  "integrity_sha256": "0200aa0100000000000000000000000000000000000000000000000000000200",
+  "final_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0200-owner-final-acceptance.json",
+    "integrity_sha256": "0200bb0200000000000000000000000000000000000000000000000000000200"
+  }
+}

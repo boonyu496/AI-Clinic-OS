@@ -60,6 +60,7 @@ contract validation (when applicable)
 - ACI-0121 drug dose profile：十进制强度字符串、禁止浮点/`UNKNOWN` 单位、缺失规格省略字段、不完整规格失败关闭、`0004`/`0005` 文件名保持目录与库存快照、`0014` 剂量规格表为空且不写入处方。
 - ACI-0122 Safety Engine：空规则包全族弃答且不得 PASS；过敏未建立不得视为 NKA；过敏/禁忌/相互作用/重复/剂量/年龄/妊娠/肝肾/途径/频次/疗程/专业权限/红旗固定场景；单位不一致弃答不做换算；护士拒绝评估；审计失败 503 且不返回结果。合成夹具 `SYNTHETIC_TEST_ONLY` 不构成商业药典或生产临床正确性。
 - ACI-0155 第一方 P0 核心规则包：签名 JSON 哈希强校验；目录内常用药无冲突 `PASS`；青霉素/头孢交叉过敏、华法林+阿司匹林、NSAID 重复、喹诺酮 <18 岁、ACEI 妊娠、单次/日极量 `BLOCKED`；目录外 `DRUG_NOT_COVERED` 弃答；对乙酰氨基酚不得编入 NSAID 重复组。不构成 PRODUCTION-READY 或法定说明书版权转载。
+- ACI-0200 T-03 规则治理切片：生产针脚拒绝同一 version 原地改写、跨版本复用旧 hash、无诊所医生确认的新包；新 version+新 hash 只记为待会签候选，不得自动加载。已会签 v1 上阿莫西林儿科/妊娠/肝肾受损未写入规则必须 `ABSTAINED`；喹诺酮 <18 与 ACEI 妊娠仍 `BLOCKED`；成人口服阿莫西林与无 maxAge 的老年路径仍 `PASS`。不改 `clinic-p0-core-v1.json`，不构成 T-03 完成或 PRODUCTION-READY。
 - ACI-0123 处方草稿与显式签方：`PUT` 保存永不签方；护士可写草稿但签方 403；无医师资格/管理员 403；`BLOCKED` 不可覆盖；`ABSTAINED` 须 `SAFETY_INCOMPLETE_ACKNOWLEDGED`；审计失败 503 不返回签方结果；正式 MedicationRequest 同步未配置 503。不覆盖打印或发药。
 - ACI-0167 durable 临床写仓储组成：`DATABASE_URL` 齐全时装配 Postgres 病历草稿、处方草稿、本地药品目录与 Lite 库存状态；无数据库保持 unconfigured。不覆盖签方规则或云部署。
 - ACI-0168 durable 患者确认回执：`DATABASE_URL` 齐全时装配 Postgres 五分钟回执；跨范围/过期/已绑定失败关闭；幂等键只存哈希；健康检查 `patientConfirmation` 不把内存门算作生产路径。不覆盖签名 JWT 或云部署。

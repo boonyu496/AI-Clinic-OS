@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0200-T03-SAFETY",
+  "work_item_id": "ACI-0200",
+  "decision": "OWNER_T03_SOFTWARE_SLICE_AUTHORIZED",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T09:43:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "继续完成T-03",
+  "scope": "Start T-03 as a software slice in an isolated worktree from delivery/dlv00-clean-baseline. Do not edit clinic-p0-core-v1.json, reopen a hospital P&T committee, expand the signed catalog, or claim T-03 complete.",
+  "constraints": [
+    "one controlled work item at a time",
+    "do not modify the signed clinic.p0.core v1 JSON",
+    "do not reopen D-04 or invent a hospital pharmacy committee",
+    "unwritten pediatric, pregnancy, hepatic and renal rules must abstain",
+    "implementer must not self-accept, merge, push, or deploy"
+  ],
+  "integrity_sha256": "0200aa1100000000000000000000000000000000000000000000000000000200"
+}

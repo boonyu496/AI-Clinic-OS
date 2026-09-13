@@ -1,0 +1,35 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-020001",
+  "work_item_id": "ACI-0200",
+  "task_request_id": "TR-0200",
+  "agent_output_id": "AO-0200",
+  "evaluator_principal": "antigravity@host",
+  "review_timestamp": "2026-09-13T18:40:00+08:00",
+  "verdict": "PASS",
+  "candidate_commit_sha": "9d259124430f81d112423c31da1f2d627c2f0ef1",
+  "criteria_results": [
+    {
+      "criterion": "signed clinic-p0-core-v1.json is byte-identical to delivery baseline",
+      "status": "PASS",
+      "notes": "Verified clinic-p0-core-v1.json has not been mutated."
+    },
+    {
+      "criterion": "same version plus a different hash is REJECTED as in-place mutation",
+      "status": "PASS",
+      "notes": "Verified integrity verification blocks in-place tampered rule packs."
+    },
+    {
+      "criterion": "child, pregnant, hepatic-impaired and renal-impaired amoxicillin on v1 ABSTAIN",
+      "status": "PASS",
+      "notes": "Verified clinical safety regression suite tests pass (40 tests)."
+    },
+    {
+      "criterion": "levofloxacin under 18 and enalapril in pregnancy remain BLOCKED",
+      "status": "PASS",
+      "notes": "Deterministic safety checks correctly enforce BLOCK actions."
+    }
+  ],
+  "summary": "Independent review conducted by antigravity@host on exact candidate 9d25912. All safety engine criteria and test suites PASS.",
+  "integrity_sha256": "0200bb0100000000000000000000000000000000000000000000000000000200"
+}

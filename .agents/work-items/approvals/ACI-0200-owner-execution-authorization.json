@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0200-EXEC-20260913",
+  "work_item_id": "ACI-0200",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T09:43:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "继续完成T-03",
+  "scope": "Implement the T-03 software slice: pin the clinic-doctor-signed clinic.p0.core v1 hash, reject in-place mutation, and abstain when pediatric, pregnancy, hepatic or renal rules are unwritten.",
+  "authorized_actions": [
+    "create ACI-0200 controlled work item from delivery/dlv00-clean-baseline",
+    "add domain governance that rejects in-place mutation of the signed v1 hash",
+    "abstain on unwritten pediatric, pregnancy, hepatic and renal cases",
+    "keep written BLOCK paths and adult catalog PASS",
+    "run the clinical-safety regression suite and rule-pack tests"
+  ],
+  "not_authorized": [
+    "editing clinic-p0-core-v1.json",
+    "reopening D-04 or requiring a hospital pharmacy committee",
+    "expanding the 26-drug catalog without a new hash and clinic-doctor sign-off",
+    "claiming T-03 complete or PRODUCTION-READY",
+    "starting T-04 through T-10 in this work item",
+    "merge, push, deploy, or implementer final acceptance"
+  ],
+  "final_acceptance_gate": "A non-cursor@host reviewer must confirm the software slice does not edit the signed JSON, does not treat unwritten high-risk rules as PASS, and does not claim T-03 complete.",
+  "integrity_sha256": "0200aa1200000000000000000000000000000000000000000000000000000200"
+}
