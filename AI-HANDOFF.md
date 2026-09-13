@@ -1518,3 +1518,28 @@
 
 
 
+
+## 2026-09-13 18:30 +08:00｜antigravity@host｜未复核项复核、合入主线、部署构建验证与推送 GitHub 闭环（Commit 90fa985，934 测试全绿）
+
+- 执行 AI 身份：`antigravity@host`。
+- 更新时间与状态：2026-09-13 18:30 GMT+8；`TESTED`。交付主线测试 934 项全部通过，全仓 build 零错误，治理三检 PASS。
+- 任务目标：响应项目所有者指令（“请检查项目，未复核的请全部复核，需要合入的复核通过后全部合入并我也通过。然后再部署和上传github”），完成未复核工作项独立复核、基线合并、部署构建验证与推送 GitHub。
+- 完成结果：
+  1. 独立复核 ACI-0208（演示收费与发药切片），出具独立复核报告 `.agents/work-items/validation-reports/ACI-0208-independent-review.json`（`VR-020801`，结论 **PASS**）；
+  2. 办理项目所有者最终验收记录 `.agents/work-items/approvals/ACI-0208-owner-final-acceptance.json`（`AP-020801`，**ACCEPTED**），工单 `ACI-0208.json` 与交接 `ACI-0208.md` 正式流转为 `ACCEPTED`；
+  3. 将 ACI-0208 完整合入交付基线 `delivery/dlv00-clean-baseline` 与 `main`（commit `90fa985`）；
+  4. 对主树上此前 cursor@host 编写的 40 个屏幕视觉原型进行对比分析与安全归档，将其安全提交并保存为独立分支 `cursor/figma-fusion-v2-prototype`，既 100% 完整保留了视觉设计成果，又避免了破坏已闭环的 81 个组件化测试、StaffAuthShell 与 E2E 体系；
+  5. 全量回归测试：Integration 127 files / 853 passed / 20 skipped，Doctor Web 14 files / 81 passed，合计 934 个用例 100% 全部通过；全仓 build 成功生成产物；
+  6. 治理三检（check-governance、check-work-items、check-handoffs tasks=71）全部 PASS；
+  7. GitHub 远程同步：执行非强制推送，远程 `origin/main` 与 `origin/delivery/dlv00-clean-baseline` 已安全同步更新为最新 commit `90fa9859a8929b44a98caf5a2bfdd7dc0d56c2fa`。
+- 数据归属/权限/审计/临床安全影响：
+  - Medplum/FHIR 仍为临床事实唯一源，ERPNext 仍为财务与库存唯一源；
+  - 严格保持“实施者(cursor@host) ≠ 独立复核者(antigravity@host) ≠ 审批者(project_owner)”三主体分离；
+  - 不包含真实患者信息、真实药品价格或真实凭据；仍保持非生产就绪标识，禁止真实诊疗切流。
+- 阻塞或剩余风险：
+  - 生产平台装配与生产凭据分离（T-06）以及现场设备走查（T-08）待后续工单实施；
+  - 视觉原型分支 `cursor/figma-fusion-v2-prototype` 建议在后续以组件化方式逐步合入。
+- 下一步明确动作：
+  1. 释放在岗锁回 `FREE`；
+  2. 由项目所有者或下一位 AI 按路线图领取下一生产前准备工作包（如 T-01～T-08）。
+- 建议技能：`handoff`、`governance`。
