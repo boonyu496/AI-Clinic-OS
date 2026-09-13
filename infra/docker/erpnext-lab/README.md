@@ -52,4 +52,13 @@ corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/live/a
 
 唯一字段防止同一 identity 生成两张发票或两张收款单；payload hash 拒绝同键异载荷。live 测试只创建带随机 operation identity 的可审计财务单据，不删除既有经营记录，不处理真实患者。此 fixture 不是生产迁移。
 
+## ACI-0208 合成药品卖价（预览试用）
+
+ACI-0208 只给已有库存药 `ACI0146-SYNTH-DRUG` 补一条 Standard Selling 价目，让预览收费下拉能同时出现诊费与演示药。脚本可重放，不创建用户、不轮换 API secret。合成单价 1，不是临床价。
+
+```powershell
+docker cp infra/docker/erpnext-lab/bootstrap-aci0208-synth-drug-price.py docker_erpnext_1:/tmp/bootstrap-aci0208-synth-drug-price.py
+docker exec -w /home/frappe/frappe-bench docker_erpnext_1 bench --site lab.localhost execute "exec(open('/tmp/bootstrap-aci0208-synth-drug-price.py').read(), globals())"
+```
+
 回滚：`docker compose --env-file .env.erpnext-lab -f infra/docker/compose.erpnext-lab.yml down`。

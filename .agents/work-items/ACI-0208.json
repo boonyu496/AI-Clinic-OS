@@ -1,0 +1,65 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0208",
+  "title": "ACI-0208 现有两台预览接通演示收费与发药",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "dispense-financial-reconciliation",
+  "objective": "在现有两台 clinic-preview 上用演示数据接通收费与发药：可读价目、可过账现金收费、演示药 FEFO 预览完整。不升配、不上真实患者、不改生产 DNS。",
+  "non_goals": [
+    "不购买或升配云主机",
+    "不把 clinic.boonai.cn 解析到任一主机",
+    "不导入真实患者、真实药目录或真实库存",
+    "不宣称 PRODUCTION-READY 或浏览器 E2E-VERIFIED",
+    "不自我最终验收、merge 或 push origin"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "infra/docker/erpnext-lab/**",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止真实患者或生产凭据",
+    "禁止重跑会轮换 API secret 的 ACI-0146 全量 bootstrap",
+    "禁止宣称 PRODUCTION-READY",
+    "禁止实施者自我最终验收、merge 或 push origin"
+  ],
+  "acceptance_criteria": [
+    "clinic-preview clinicErpHttp remains configured",
+    "synthetic consult and demo drug are billable",
+    "a synthetic cash-paid posted charge is proven",
+    "FEFO preview for ACI0146-SYNTH-DRUG is PREVIEW_COMPLETE",
+    "PRODUCTION-READY remains withheld pending a non-cursor@host reviewer"
+  ],
+  "safe_default": "PENDING_RECONCILIATION",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0208-preview-billing-dispense.json",
+    "integrity_sha256": "0208aa1100000000000000000000000000000000000000000000000000000208"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0208.json",
+    "integrity_sha256": "0208aa1300000000000000000000000000000000000000000000000000000208"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0208-owner-execution-authorization.json",
+    "integrity_sha256": "0208aa1200000000000000000000000000000000000000000000000000000208"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0208.json",
+    "integrity_sha256": "0208aa1400000000000000000000000000000000000000000000000000000208"
+  },
+  "dependencies": ["ACI-0165", "ACI-0166", "ACI-0169", "ACI-0146", "ACI-0147"],
+  "notes": "Software and synthetic ERP fixture slice. Independent review must be a non-cursor@host principal. Not PRODUCTION-READY.",
+  "integrity_sha256": "0208aa0100000000000000000000000000000000000000000000000000000208"
+}

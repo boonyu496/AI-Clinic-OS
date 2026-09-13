@@ -1,0 +1,56 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0208a208-0208-4208-b208-0208a2080004",
+  "work_item_id": "ACI-0208",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "cursor@host",
+  "consumer": "antigravity@host",
+  "correlation_id": "0208a208-0208-4208-9208-0208a2080002",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "status": "AWAITING_VALIDATION",
+  "summary": "Synthetic clinic-preview billing write and demo-drug FEFO preview are live on the existing two hosts. Added replay-safe selling price for ACI0146-SYNTH-DRUG. PRODUCTION-READY withheld.",
+  "changed_paths": [
+    "infra/docker/erpnext-lab/bootstrap-aci0208-synth-drug-price.py",
+    "infra/docker/erpnext-lab/README.md",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    ".agents/work-items/ACI-0208.json",
+    ".agents/work-items/task-requests/ACI-0208.json",
+    ".agents/work-items/human-gates/ACI-0208-preview-billing-dispense.json",
+    ".agents/work-items/approvals/ACI-0208-owner-execution-authorization.json",
+    ".agents/work-items/evidence/ACI-0208-self-validation.md",
+    ".agents/work-items/handoffs/ACI-0208.md",
+    ".agents/work-items/agent-outputs/ACI-0208.json"
+  ],
+  "commands": [
+    "GET https://clinic-preview.boonai.cn/api/health/ready",
+    "host-local Dex password grant + POST /v1/staff-identity/sessions",
+    "GET /v1/billing/service-items, POST /v1/billing/charges, POST .../post, POST .../payments",
+    "bench execute bootstrap-aci0208-synth-drug-price.py",
+    "GET /v1/inventory/erp-items/ACI0146-SYNTH-DRUG/fefo-preview"
+  ],
+  "results": [
+    {
+      "command": "health/ready",
+      "status": "PASS",
+      "note": "clinicErpHttp=configured erpPlatform=configured"
+    },
+    {
+      "command": "synthetic charge create/post/cash-pay",
+      "status": "PASS",
+      "note": "DRAFT then POSTED then PAID for ACI0147-SYNTH-CONSULT"
+    },
+    {
+      "command": "FEFO preview ACI0146-SYNTH-DRUG",
+      "status": "PASS",
+      "note": "PREVIEW_COMPLETE allocations=1"
+    }
+  ],
+  "unverified_items": [
+    "Authenticated browser walkthrough of sign-Rx then dispense-verify then stock-post",
+    "ACI-0180 split ERP inventory/billing credentials",
+    "Local drug_catalog_item seed for PARA search"
+  ],
+  "evidence_grade": "TESTED",
+  "integrity_sha256": "0208aa1400000000000000000000000000000000000000000000000000000208"
+}

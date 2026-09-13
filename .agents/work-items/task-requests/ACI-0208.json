@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0208a208-0208-4208-8208-0208a2080001",
+  "work_item_id": "ACI-0208",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "dispense-financial-reconciliation",
+  "correlation_id": "0208a208-0208-4208-9208-0208a2080002",
+  "causation_id": "0208a208-0208-4208-a208-0208a2080003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0208-preview-billing-dispense.json",
+        "integrity_sha256": "0208aa1100000000000000000000000000000000000000000000000000000208",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized wiring synthetic billing and dispensing on the existing two-host clinic-preview."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0208aa1100000000000000000000000000000000000000000000000000000208"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0208-owner-execution-authorization.json",
+      "integrity_sha256": "0208aa1200000000000000000000000000000000000000000000000000000208",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "PENDING_RECONCILIATION",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0208-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "production_ready_withheld_check"
+        ]
+      }
+    ]
+  },
+  "objective": "On the existing two clinic-preview hosts, connect synthetic billing and dispensing so a clinic can trial charge, cash pay, FEFO preview and stocked demo-drug dispense without real patients or production DNS.",
+  "non_goals": [
+    "Do not buy or resize CVM hardware",
+    "Do not point clinic.boonai.cn at any host",
+    "Do not import real patients, formulary or stock",
+    "Do not claim PRODUCTION-READY or browser E2E-VERIFIED",
+    "Do not merge, push origin, or self-accept"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "infra/docker/erpnext-lab/**",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Do not use real patient or production credentials",
+    "Do not rotate ERP API secrets as a side effect of full ACI-0146 bootstrap",
+    "Do not claim PRODUCTION-READY",
+    "Do not perform final acceptance, merge or push origin"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0208-owner-execution-authorization.json",
+      "integrity_sha256": "0208aa1200000000000000000000000000000000000000000000000000000208",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "live synthetic service-item read plus charge create/post/cash-pay",
+    "FEFO preview complete for ACI0146-SYNTH-DRUG",
+    "replay-safe synthetic selling price for the demo stock item",
+    "clinic-preview trial notes without secrets"
+  ],
+  "acceptance_criteria": [
+    "clinicErpHttp remains configured on clinic-preview",
+    "synthetic consult and demo drug are billable",
+    "a synthetic cash-paid posted charge is proven",
+    "FEFO preview for ACI0146-SYNTH-DRUG is PREVIEW_COMPLETE",
+    "PRODUCTION-READY remains withheld and the candidate awaits a different AI reviewer"
+  ],
+  "fallback": "Keep UnconfiguredBillingProvider behavior if mapping or ERP HTTP is missing; do not invent prices or stock.",
+  "integrity_sha256": "0208aa1300000000000000000000000000000000000000000000000000000208"
+}

@@ -179,6 +179,8 @@ INPUT：回环 ACCEPT `8104`/`3307`/`56380`，非回环 DROP 同端口。规则 
 
 **ACI-0180 对账证据：** 云 E2E 为每次合成运行生成唯一 `runMarker`，并把 Patient、Encounter、durable stock posting、ERP document 与 billing charge 的最小 ID 作为 Playwright attachment 保存；附件不含登录口令、API secret、临床正文或真实身份信息。只有 exact candidate、认证用例无 skip、FHIR/Integration PostgreSQL/ERPNext 记录按相同 Encounter/operation identity 对齐时，才可报告合成云 `E2E-VERIFIED`；仍不等于生产就绪。
 
+**ACI-0208：** 所有者授权在现有两台用演示数据接通收费/发药。公网 `/health/ready` 已是 `erpPlatform=configured` 且 `clinicErpHttp=configured`。合成会话下 `GET /v1/billing/service-items` 现返回 `ACI0146-SYNTH-DRUG` 与 `ACI0147-SYNTH-CONSULT`；演示收费单已创建、过账并现金付清（`POSTED` / `PAID`）。`GET .../fefo-preview` 对 `ACI0146-SYNTH-DRUG` 返回 `PREVIEW_COMPLETE`（批次 `ACI0146-SYNTH-BATCH`，库位 `Stores - ACS`）。经营机补了该药的 Standard Selling 价目（合成单价 1，不是临床价）。前端 `cloud-test-3b2aaa5-oidc` 已含「办理接诊收费 / 查看单据」与「确认发药核验」。发药时 ERP 药品编码填 `ACI0146-SYNTH-DRUG`，核验批次填 `ACI0146-SYNTH-BATCH`。当前仍用 legacy 共享 `ERPNEXT_API_KEY`（分离凭据为空）；容器走 `172.19.0.1:8104` 可达隧道，`host.docker.internal:8104` 失败。未改 `clinic.boonai.cn`。不是浏览器全链路 `E2E-VERIFIED`，不是 `PRODUCTION-READY`。
+
 回退（经营机，会停合成 ERP）：
 
 ```bash

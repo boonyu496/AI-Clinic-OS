@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0208-EXEC-20260913",
+  "work_item_id": "ACI-0208",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T13:24:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "在现有两台上把收费发药用演示数据接到预览",
+  "recording_clerk": "cursor@host",
+  "scope": "Wire synthetic billing and dispensing on the existing clinic-preview two-host stack. Do not buy hardware, change production DNS, or import real patients.",
+  "authorized_actions": [
+    "create ACI-0208 from delivery/dlv00-clean-baseline",
+    "verify live billing HTTP against demo ERP",
+    "add replay-safe synthetic selling price for ACI0146-SYNTH-DRUG",
+    "verify FEFO preview for the demo drug",
+    "record clinic-preview trial steps without secrets"
+  ],
+  "not_authorized": [
+    "pointing clinic.boonai.cn at any host",
+    "upgrading CVM specs or buying Chengdu hardware",
+    "importing real patients, real formulary, or real stock",
+    "claiming PRODUCTION-READY or E2E-VERIFIED",
+    "merge, push origin, force push, or implementer final acceptance"
+  ],
+  "final_acceptance_gate": "A non-cursor@host reviewer must confirm synthetic-only billing/dispense evidence and that PRODUCTION-READY remains withheld.",
+  "integrity_sha256": "0208aa1200000000000000000000000000000000000000000000000000000208"
+}

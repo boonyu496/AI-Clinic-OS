@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0208-PREVIEW-BILLING-DISPENSE",
+  "work_item_id": "ACI-0208",
+  "state": "GRANTED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_EXECUTION",
+  "safe_default": "PENDING_RECONCILIATION",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "在现有两台上把收费发药用演示数据接到预览",
+  "task_establishment_authorized": true,
+  "execution_authorized": true,
+  "required_evidence": [
+    "clinic-preview health remains clinicErpHttp=configured",
+    "synthetic service-items are readable",
+    "synthetic charge can be created, posted and cash-paid",
+    "FEFO preview for ACI0146-SYNTH-DRUG is PREVIEW_COMPLETE",
+    "no real patients, no clinic.boonai.cn DNS, no PRODUCTION-READY claim"
+  ],
+  "note": "Authorizes synthetic clinic-preview billing/dispense wiring on the existing two Beijing hosts only.",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0208-owner-execution-authorization.json",
+    "integrity_sha256": "0208aa1200000000000000000000000000000000000000000000000000000208"
+  },
+  "integrity_sha256": "0208aa1100000000000000000000000000000000000000000000000000000208"
+}
