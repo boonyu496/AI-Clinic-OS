@@ -9,7 +9,7 @@
   "risk_level": "HIGH",
   "classification": "NO_PATIENT_DATA",
   "status": "AWAITING_VALIDATION",
-  "summary": "Synthetic clinic-preview billing write and demo-drug FEFO preview are live on the existing two hosts. Added replay-safe selling price for ACI0146-SYNTH-DRUG. PRODUCTION-READY withheld.",
+  "summary": "Synthetic clinic-preview billing write and demo-drug FEFO preview are live on the existing two hosts. Added replay-safe selling price for ACI0146-SYNTH-DRUG. Candidate aaff0a12bebf9daa6f23c0e34c222db6485a9e14. PRODUCTION-READY withheld.",
   "changed_paths": [
     "infra/docker/erpnext-lab/bootstrap-aci0208-synth-drug-price.py",
     "infra/docker/erpnext-lab/README.md",
