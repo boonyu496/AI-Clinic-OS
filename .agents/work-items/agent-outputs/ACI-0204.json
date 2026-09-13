@@ -1,0 +1,133 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0204a204-0204-4204-b204-0204a2040010",
+  "work_item_id": "ACI-0204",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "identity-governance",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0204a204-0204-4204-9204-0204a2040002",
+  "causation_id": "0204a204-0204-4204-8204-0204a2040001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0204-t07-migrate.json",
+        "integrity_sha256": "0204aa1100000000000000000000000000000000000000000000000000000204",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized the T-07 software slice; real historical import remains withheld."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0204aa1100000000000000000000000000000000000000000000000000000204"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0204-self-validation.md",
+      "integrity_sha256": "0204aa1500000000000000000000000000000000000000000000000000000204",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer targeted tests and typecheck only. Real historical import remains not run."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0204-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "real_import_withheld_check"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0204 delivers the T-07 software slice: empty-start historical import gate, ACI-0135 reuse, and fail-closed checksum/conflict rules. Owner minimal set, real lists, merge, push and deploy remain withheld.",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0204-self-validation.md",
+      "integrity_sha256": "0204aa1500000000000000000000000000000000000000000000000000000204",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/historical-import-policy.ts",
+      "integrity_sha256": "0204aa0200000000000000000000000000000000000000000000000000000204",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "document",
+      "uri": "repo://docs/24-HISTORICAL-IMPORT.md",
+      "integrity_sha256": "0204aa0300000000000000000000000000000000000000000000000000000204",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "HistoricalImportPin@ACI-0204",
+    "SyntheticEmptyStartDrill@ACI-0204"
+  ],
+  "risk_and_fallback": "High-risk import candidate. If review finds real lists, D-06A reopened, PHI in git, or a claim that T-07 is complete, reject the isolated candidate. No production system was changed.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-cursor@host reviewer inspects the isolated candidate and issues a ValidationReport",
+      "reviewer confirms real historical import remains WITHHELD",
+      "reviewer confirms D-06A stays EMPTY_START",
+      "T-07 checkbox stays open until an authorized owner minimal set exists"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not yet issued",
+      "exact candidate SHA not yet committed",
+      "owner minimal set remains WITHHELD",
+      "merge, push, deploy and production actions are not authorized"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0204-owner-execution-authorization.json",
+        "integrity_sha256": "0204aa1200000000000000000000000000000000000000000000000000000204",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Software slice execution only; not real import, merge, push or production authorization."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "9de3d5f4038314341b5d082ebdacb3a5a2a0821c2f4c0b3c9809b50edc61c319",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "693b9c8f0fe6389dc251fdd04d421b3e69d4fb3f3aa1fe550d3106a01b4801f9",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "f15585ad5c758ecff78e8538b2dd99c1bd4a9d4b4045ce5da1f602b26a79570e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0204aa1400000000000000000000000000000000000000000000000000000204"
+}

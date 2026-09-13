@@ -25,6 +25,16 @@ node scripts/migration-lab/run-migration-lab.mjs
 
 自测不需要 Docker。实际实验室会应用当前共享 SQL、证明幂等重放、故意失败事务回滚、校验和冲突失败关闭，并报告工作层对账缺口；它不改写已共享迁移，不自动修复映射，也不授权 D-06A 真实数据迁移。
 
+## 最小历史导入闸（ACI-0204 / T-07）
+
+D-06A 空库起步走 `docs/24-HISTORICAL-IMPORT.md`。领域针脚在 Integration：`src/domain/historical-import-policy.ts`。复用 ACI-0135，不重写实验室脚本。
+
+```powershell
+corepack pnpm test:historical-import
+```
+
+该门禁证明空库起步不得导入患者/药品/库存/欠款、校验和冲突失败关闭、禁止自动合并与静默覆盖、禁止 PHI 入库。所有者最小集合仍 WITHHELD。它不是 T-07 完成，也不重开 D-06A。
+
 ## 本机合成联调实验室（ACI-0139 / ACI-0144）
 
 仅用于合成数据。与日常 `compose.dev.yml` 隔离，主机端口偏移，避免抢占 5432/6379。ACI-0144 增加 loopback HTTPS 员工 OIDC（Dex + Caddy），以满足 `OidcVerifiedIdentityResolver` 的 HTTPS issuer 要求。这不是云部署，也不是 `clinic-preview.boonai.cn`。

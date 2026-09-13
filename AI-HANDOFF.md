@@ -1516,5 +1516,25 @@
   3. 等待所有者下一步指令或下一 AI 领取新任务。
 - 建议技能：`handoff`、`governance`。
 
+---
+
+## 2026-09-13 11:05:00 +08:00｜cursor@host｜ACI-0204 T-07 软件切片候选（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`AWAITING_VALIDATION`（软件切片候选；不是独立复核，不是已授权真实迁移，不是 T-07 完成）
+- 任务目标：按所有者指令开始 T-07；本工单只做软件切片，不自动完成其余 T 项。
+- 完成结果：
+  1. 隔离工作树 `C:/Temp/aci0204-t07-migrate`，分支 `cursor/aci-0204-t07-migrate`，基线 `delivery/dlv00-clean-baseline@7ec7a63ef69567783bebd480a01d96483b343f3f`。
+  2. 空库起步闸：患者/药品/库存/欠款不得导入；校验和冲突失败关闭；禁止自动合并、静默覆盖与 PHI 入库。
+  3. 定向测试 1 file / 7 PASS；integration typecheck PASS；敏感日志扫描 PASS；治理三检 PASS（handoffs=71）。
+- 变更文件：见本隔离树 ACI-0204 相关文件。
+- 数据归属/权限/审计/临床安全影响：导入闸不是第二套患者/库存账。未收集 PHI。未重开 D-06A。Medplum/ERP 事实源未改。
+- 阻塞或剩余风险：候选尚未 commit；所有者最小集合仍 WITHHELD。不得勾选 T-07 完成。
+- 下一步明确动作：
+  1. 非 `cursor@host`（预留 `antigravity@host`）独立复核隔离候选并签发 ValidationReport。
+  2. 所有者再决定是否授权 commit/合入。不得把本切片当成已经迁完历史。
+  3. T-01～T-06 隔离候选仍待独立复核；T-08 须另开受控工单。
+- 建议技能：`karpathy-guidelines`、`codebase-design`、`tdd`。
+
 
 
