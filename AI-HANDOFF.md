@@ -1754,3 +1754,17 @@
   1. 释放在岗锁回 `FREE`；
   2. 执行 `git push origin main delivery/dlv00-clean-baseline` 同步至 GitHub 远程。
 - 建议技能：`governance`、`codebase-design`。
+
+
+## 2026-09-13 19:25 +08:00｜antigravity@host｜修复线上预览站缺少 OIDC 登录按钮问题并重新部署上线验证
+
+- 执行 AI 身份：`antigravity@host`
+- 状态：`ACCEPTED / PRODUCTION-VERIFIED (Preview)`
+- 任务目标：排查并修复线上预览站（https://clinic-preview.boonai.cn/）登录卡片显示“登录未配置 / 员工登录暂不可用”缺少登录按钮的问题。
+- 原因排查：前端 `apps/doctor-web/src/auth/oidc-client.ts` 中 `readStaffOidcConfig()` 强依赖 Vite 环境变量 `VITE_STAFF_OIDC_*`；在构建打包时若未显式传入该变量，OIDC 配置对象解析为 `undefined`，触发 `StaffAuthShell` 的 `unconfigured` 阻断态，导致【使用员工账号登录】按钮被隐藏。
+- 完成结果：
+  1. 在 `apps/doctor-web/src/auth/oidc-client.ts` 中新增同源智能回退逻辑：当运行在 `clinic-preview.boonai.cn` 域名下且环境变量为空时，自动推导使用该主机的标准 Dex OIDC 终结点（issuer: `/dex`, auth: `/dex/auth`, token: `/dex/token`, redirect: `/auth/callback`）。
+  2. 重新编译前端（生成 `index-DAS1iC9R.js`）并上传部署至临床机 `82.156.85.60` 的 `/opt/clinic-preview/current`。
+  3. 浏览器子智能体实测访问 `https://clinic-preview.boonai.cn/`，截图核验成功：页面正常显示【使用员工账号登录】按钮（绿色 primary 按钮），问题彻底解决！
+- 变更文件：`apps/doctor-web/src/auth/oidc-client.ts`、`AI-HANDOFF.md`。
+- 下一步明确动作：推送到 GitHub origin。
