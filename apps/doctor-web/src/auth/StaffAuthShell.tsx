@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import { App } from "../App";
 import { LocalRoleSwitcher } from "./LocalRoleSwitcher";
-import { FontScaleControl } from "../display/FontScaleControl";
 import { isLocalRoleSwitcherEnabled } from "../workspace/local-role-switcher";
 import {
   isClinicWorkspaceRole,
@@ -220,17 +219,26 @@ export function StaffAuthShell({
   }
 
   return (
-    <main className="auth-page">
+    <main className="login-shell auth-page">
       <a className="skip-link" href="#staff-login-panel">
         跳到登录内容
       </a>
-      <FontScaleControl />
-      <Card className="auth-card" title="员工安全登录" id="staff-login-panel">
+      <header className="login-bar">
+        <div className="login-bar__brand" aria-label="AI Clinic OS">
+          <span className="brand-symbol">AI</span>
+          <span>
+            <strong>Clinic OS</strong>
+            <small>员工登录</small>
+          </span>
+        </div>
+      </header>
+      <div className="login-main">
+        <Card className="auth-card login-card" id="staff-login-panel">
         <div className="auth-brand" aria-label="AI Clinic OS">
           <span className="brand-symbol">AI</span>
           <div>
             <strong>Clinic OS</strong>
-            <span>Doctor Web</span>
+            <span>诊所员工工作台</span>
           </div>
         </div>
 
@@ -297,9 +305,9 @@ export function StaffAuthShell({
         ) : (
           <section aria-labelledby="staff-login-title">
             <StatusBadge tone="neutral">仅限诊所员工</StatusBadge>
-            <h1 id="staff-login-title">登录 Doctor Web</h1>
+            <h1 id="staff-login-title">员工安全登录</h1>
             <p>
-              使用诊所员工统一身份登录。角色、诊所范围和执业资格仅由服务器可信身份域确定。
+              使用诊所员工账号登录。角色、诊所范围和执业资格仅由服务器确定。
             </p>
             <Button onClick={() => void startLogin()} variant="primary">
               使用员工账号登录
@@ -310,6 +318,7 @@ export function StaffAuthShell({
           </section>
         )}
       </Card>
+      </div>
     </main>
   );
 }

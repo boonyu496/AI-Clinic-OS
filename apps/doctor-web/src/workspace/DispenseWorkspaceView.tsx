@@ -1,4 +1,5 @@
 import { DrugCatalogPage } from "../pages/DrugCatalogPage";
+import { BillingShellPage } from "./BillingShellPage";
 import { PrescriptionPanel } from "../AppPrescriptionPanel";
 import { Button, Card } from "@ai-clinic/ui";
 import type { EncounterSummary } from "../api/clinic-api";
@@ -13,6 +14,10 @@ export function DispenseWorkspaceView({
   activeVisit?: { encounter: EncounterSummary } | undefined;
   onOpenQuickVisit: () => void;
 }) {
+  if (activeNav === "收费发药") {
+    return <BillingShellPage />;
+  }
+
   if (activeNav === "发药复核") {
     return activeVisit ? (
       <section aria-label="发药复核">

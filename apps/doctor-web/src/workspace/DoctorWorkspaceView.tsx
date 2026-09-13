@@ -1,31 +1,37 @@
 import { Button, Card } from "@ai-clinic/ui";
-import { AppointmentQueuePanel } from "../AppointmentQueuePanel";
 import { FollowUpPanel } from "../FollowUpPanel";
-import {
-  TodayBoardMetrics,
-  TodayBoardQueue,
-  useTodayTaskBoard,
-} from "../AppTodayBoardPanel";
-import { InventoryRemindersPanel } from "../AppInventoryRemindersPanel";
+import { useTodayTaskBoard } from "../AppTodayBoardPanel";
 import { PrescriptionPanel } from "../AppPrescriptionPanel";
 import { DoctorWorkspacePanel } from "../pages/DoctorWorkspacePanel";
-import type { EncounterSummary } from "../api/clinic-api";
+import type {
+  EncounterSummary,
+  PatientCandidate,
+} from "../api/clinic-api";
+import { DoctorTodayHome } from "./DoctorTodayHome";
+import { PatientDirectoryPage } from "./PatientDirectoryPage";
 import type { WorkspaceNavItem } from "./workspace-model";
 
 export function DoctorWorkspaceView({
   activeNav,
   activeVisit,
-  appointmentRefreshToken,
-  onOpenAppointmentBooking,
+  appointmentRefreshToken: _appointmentRefreshToken,
+  onOpenAppointmentBooking: _onOpenAppointmentBooking,
   onOpenQuickVisit,
+  onResumeVisit,
 }: {
   activeNav: WorkspaceNavItem;
   activeVisit?: { encounter: EncounterSummary } | undefined;
   appointmentRefreshToken: number;
   onOpenAppointmentBooking: () => void;
   onOpenQuickVisit: () => void;
+  onResumeVisit: (
+    patient: PatientCandidate,
+    encounter: EncounterSummary,
+  ) => void;
 }) {
-  const todayBoard = useTodayTaskBoard(activeNav === "接诊看板");
+  const todayBoard = useTodayTaskBoard(
+    activeNav === "今日接诊" || activeNav === "接诊看板",
+  );
 
   if (activeNav === "L4 安全处方") {
     return activeVisit ? (
@@ -57,55 +63,37 @@ export function DoctorWorkspaceView({
     return <FollowUpPanel encounter={activeVisit?.encounter} />;
   }
 
-  if (activeNav === "病历采集" || activeVisit) {
-    if (!activeVisit) {
-      return (
-        <NeedEncounter
-          action="采集病历"
-          onOpenQuickVisit={onOpenQuickVisit}
-          title="病历采集"
-        />
-      );
-    }
-    if (activeNav === "病历采集") {
-      return (
-        <DoctorWorkspacePanel
-          encounter={activeVisit.encounter}
-          key={activeVisit.encounter.id}
-        />
-      );
-    }
+  if (activeNav === "患者") {
+    return (
+      <PatientDirectoryPage onOpenQuickVisit={onOpenQuickVisit} />
+    );
+  }
+
+  if (activeVisit && (activeNav === "病历采集" || activeNav === "今日接诊")) {
+    return (
+      <DoctorWorkspacePanel
+        encounter={activeVisit.encounter}
+        key={activeVisit.encounter.id}
+      />
+    );
+  }
+
+  if (activeNav === "病历采集") {
+    return (
+      <NeedEncounter
+        action="采集病历"
+        onOpenQuickVisit={onOpenQuickVisit}
+        title="病历采集"
+      />
+    );
   }
 
   return (
-    <>
-      <AppointmentQueuePanel
-        onBook={onOpenAppointmentBooking}
-        onDirectVisit={onOpenQuickVisit}
-        refreshToken={appointmentRefreshToken}
-      />
-      <TodayBoardMetrics state={todayBoard} />
-      <InventoryRemindersPanel />
-      {!activeVisit ? (
-        <section className="dashboard-grid">
-          <Card title="开始接诊">
-            <div className="empty-state">
-              <span aria-hidden="true" className="empty-icon">
-                ＋
-              </span>
-              <strong>今天还没有接诊记录</strong>
-              <p>从“直接接诊”搜索并人工确认患者，或完成最小建档。</p>
-            </div>
-          </Card>
-          <TodayBoardQueue state={todayBoard} />
-        </section>
-      ) : (
-        <DoctorWorkspacePanel
-          encounter={activeVisit.encounter}
-          key={activeVisit.encounter.id}
-        />
-      )}
-    </>
+    <DoctorTodayHome
+      onOpenQuickVisit={onOpenQuickVisit}
+      onResumeVisit={onResumeVisit}
+      todayBoard={todayBoard}
+    />
   );
 }
 

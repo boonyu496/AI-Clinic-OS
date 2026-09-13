@@ -29,7 +29,7 @@ test.describe("synthetic staff login", () => {
 
     await page.goto("/");
     await expect(
-      page.getByRole("heading", { name: "登录 Doctor Web" }),
+      page.getByRole("heading", { name: "员工安全登录" }),
     ).toBeVisible();
     await page.getByRole("button", { name: "使用员工账号登录" }).click();
 

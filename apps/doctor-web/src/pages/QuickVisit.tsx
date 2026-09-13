@@ -194,6 +194,7 @@ export function QuickVisit({
             <p className="dialog-guidance">
               先搜索历史患者；系统只给出候选，必须由医护人员人工确认。
             </p>
+            <div className="quick-visit-layout">
             <form className="quick-visit-form" onSubmit={findPatients}>
               <label>
                 姓名
@@ -313,6 +314,7 @@ export function QuickVisit({
                 </Button>
               </section>
             )}
+            </div>
           </>
         )}
       </section>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>员工登录 · AI Clinic OS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+      :root {
+        --clinic-color-primary-600: #057d78;
+        --clinic-color-text-primary: #102a43;
+        --clinic-color-text-secondary: #5d7284;
+        --clinic-color-text-muted: #526685;
+        --clinic-color-border: #d1dee5;
+        --clinic-color-background: #f2fafa;
+        --clinic-color-surface: #ffffff;
+        --clinic-color-danger: #b51d2b;
+        --clinic-color-danger-soft: #fde9ea;
+        --clinic-color-brand-mark: #a8ece6;
+        --clinic-color-brand-mark-text: #063f49;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        min-height: 100%;
+      }
+      body {
+        background: var(--clinic-color-background);
+        color: var(--clinic-color-text-primary);
+        display: flex;
+        flex-direction: column;
+        font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+        min-height: 100vh;
+      }
+      .login-bar {
+        align-items: center;
+        background: var(--clinic-color-surface);
+        border-bottom: 1px solid var(--clinic-color-border);
+        display: flex;
+        gap: 12px;
+        min-height: 72px;
+        padding: 14px 32px;
+      }
+      .login-bar__brand {
+        align-items: center;
+        display: flex;
+        gap: 12px;
+      }
+      .brand-symbol {
+        align-items: center;
+        background: var(--clinic-color-brand-mark);
+        border-radius: 16px;
+        color: var(--clinic-color-brand-mark-text);
+        display: flex;
+        font-size: 18px;
+        font-weight: 700;
+        height: 48px;
+        justify-content: center;
+        width: 48px;
+      }
+      .login-bar__brand span:last-child {
+        display: flex;
+        flex-direction: column;
+      }
+      .login-bar__brand strong {
+        font-size: 18px;
+        line-height: 22px;
+      }
+      .login-bar__brand small {
+        color: var(--clinic-color-text-muted);
+        font-size: 11px;
+      }
+      .login-main {
+        align-items: center;
+        display: flex;
+        flex: 1;
+        justify-content: center;
+        padding: 32px 20px;
+      }
+      .login-card {
+        background: var(--clinic-color-surface);
+        border: 1px solid var(--clinic-color-border);
+        border-radius: 18px;
+        display: grid;
+        gap: 16px;
+        padding: 34px 36px;
+        width: min(100%, 34rem);
+      }
+      .auth-brand {
+        align-items: center;
+        display: flex;
+        gap: 12px;
+      }
+      .auth-brand strong { display: block; font-size: 16px; }
+      .auth-brand span { color: var(--clinic-color-text-muted); font-size: 12px; }
+      .badge {
+        background: #edf3ff;
+        border-radius: 999px;
+        color: #3159a5;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 10px;
+        white-space: nowrap;
+        width: fit-content;
+      }
+      h1 {
+        font-size: 28px;
+        line-height: 36px;
+        margin: 0;
+      }
+      p, .hint {
+        color: var(--clinic-color-text-secondary);
+        font-size: 13px;
+        line-height: 20px;
+        margin: 0;
+      }
+      form { display: grid; gap: 14px; }
+      label {
+        display: grid;
+        font-size: 12px;
+        font-weight: 700;
+        gap: 7px;
+      }
+      input[type="text"],
+      input[type="password"] {
+        border: 1px solid var(--clinic-color-border);
+        border-radius: 9px;
+        font-size: 16px;
+        min-height: 44px;
+        padding: 8px 12px;
+      }
+      input:focus {
+        outline: 3px solid rgb(5 125 120 / 22%);
+      }
+      button,
+      .dex-btn {
+        background: var(--clinic-color-primary-600);
+        border: 0;
+        border-radius: 9px;
+        color: var(--clinic-color-surface);
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 700;
+        min-height: 44px;
+        padding: 10px 16px;
+        width: 100%;
+      }
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.65;
+      }
+      .dex-error-box {
+        background: var(--clinic-color-danger-soft);
+        border-radius: 9px;
+        color: var(--clinic-color-danger);
+        font-size: 13px;
+        padding: 10px 12px;
+      }
+      a {
+        color: var(--clinic-color-primary-600);
+        font-size: 13px;
+      }
+      ul { margin: 0; padding-left: 1.2rem; }
+    </style>
+  </head>
+  <body>
+    <header class="login-bar">
+      <div class="login-bar__brand" aria-label="AI Clinic OS">
+        <span class="brand-symbol">AI</span>
+        <span>
+          <strong>Clinic OS</strong>
+          <small>员工登录</small>
+        </span>
+      </div>
+    </header>
+    <main class="login-main">
+      <section class="login-card" aria-label="员工安全登录">
+        <div class="auth-brand" aria-label="AI Clinic OS">
+          <span class="brand-symbol">AI</span>
+          <div>
+            <strong>Clinic OS</strong>
+            <span>诊所员工工作台</span>
+          </div>
+        </div>

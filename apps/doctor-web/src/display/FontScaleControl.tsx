@@ -183,7 +183,7 @@ export function FontScaleControl({
       }
     >
       <span className="font-scale-control__label" id={labelId}>
-        字体大小
+        {variant === "compact" ? "字号" : "字体大小"}
       </span>
       <div
         aria-keyshortcuts="Control+Alt+Plus Control+Alt+Minus"
@@ -202,12 +202,17 @@ export function FontScaleControl({
                   ? "font-scale-control__option font-scale-control__option--selected"
                   : "font-scale-control__option"
               }
+              data-scale={option.id}
               key={option.id}
               onClick={() => void chooseScale(option.id)}
               role="radio"
               type="button"
             >
-              {option.label} {option.baseFontSizePx}px
+              {variant === "compact"
+                ? option.id === "extra-large"
+                  ? "特大"
+                  : option.label
+                : `${option.label} ${option.baseFontSizePx}px`}
             </button>
           );
         })}

@@ -26,6 +26,13 @@ export type SoloPerspective = (typeof soloPerspectives)[number]["id"];
 
 export type IdentitySource = "OIDC_SESSION" | "LOCAL_WALKTHROUGH";
 
+export const doctorHomeNav = [
+  "今日接诊",
+  "患者",
+  "药品",
+  "收费发药",
+  "诊所设置",
+] as const;
 export const doctorClinicalNav = [
   "接诊看板",
   "病历采集",
@@ -43,6 +50,7 @@ export const nurseNav = ["候诊排队", "生命体征", "发药复核", "随访
 export const platformAdminNav = ["服务就绪", "审计追踪", "备份状态"] as const;
 
 export type WorkspaceNavItem =
+  | (typeof doctorHomeNav)[number]
   | (typeof doctorClinicalNav)[number]
   | (typeof doctorDispenseNav)[number]
   | (typeof clinicOperationsNav)[number]
@@ -78,21 +86,19 @@ export function workspaceUserChip(role: ClinicWorkspaceRole): string {
 
 export function navigationFor(
   role: ClinicWorkspaceRole,
-  perspective: SoloPerspective,
+  _perspective: SoloPerspective,
 ): readonly WorkspaceNavItem[] {
   if (role === "NURSE") return nurseNav;
   if (role === "CLINIC_ADMIN") return clinicOperationsNav;
   if (role === "PLATFORM_ADMIN") return platformAdminNav;
-  if (perspective === "DISPENSE") return doctorDispenseNav;
-  if (perspective === "OPERATIONS") return clinicOperationsNav;
-  return doctorClinicalNav;
+  return doctorHomeNav;
 }
 
 export function defaultNavFor(
   role: ClinicWorkspaceRole,
   perspective: SoloPerspective,
 ): WorkspaceNavItem {
-  return navigationFor(role, perspective)[0] ?? "接诊看板";
+  return navigationFor(role, perspective)[0] ?? "今日接诊";
 }
 
 export function defaultPerspective(role: ClinicWorkspaceRole): SoloPerspective {

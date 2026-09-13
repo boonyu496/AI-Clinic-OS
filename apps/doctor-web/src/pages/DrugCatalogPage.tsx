@@ -173,7 +173,7 @@ export function DrugCatalogPage() {
     <section aria-labelledby="drug-catalog-title" className="drug-catalog-page">
       <header className="drug-catalog-page__header">
         <div>
-          <p className="eyebrow">Drug Catalog</p>
+          <p className="eyebrow">药品</p>
           <h2 id="drug-catalog-title">药品目录</h2>
           <p>
             查询诊所药品目录并核对规格、剂型、状态、来源与更新时间。药品信息不构成处方、发药或临床建议。

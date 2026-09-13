@@ -107,12 +107,14 @@ function ignoreTodayBoard(
 }
 
 function openWorkspaceNav(name: "药品" | "收支" | "诊所管理") {
-  fireEvent.click(
-    screen.getByRole("button", {
-      name: name === "药品" ? "发药与库存" : "诊所经营",
-    }),
-  );
-  fireEvent.click(screen.getByRole("button", { name }));
+  if (name === "药品") {
+    fireEvent.click(screen.getByRole("button", { name: "药品" }));
+    return;
+  }
+  fireEvent.click(screen.getByRole("button", { name: "诊所设置" }));
+  if (name === "收支") {
+    fireEvent.click(screen.getByRole("button", { name: "收支" }));
+  }
 }
 
 function emptyClinicalHistory(
@@ -2704,10 +2706,10 @@ describe("Today task board", () => {
     );
 
     render(<App />);
-    expect(await screen.findByText("待签病历")).toBeInTheDocument();
-    expect(screen.getAllByText("来源未配置").length).toBeGreaterThan(0);
+    expect(await screen.findByText("待确认病历")).toBeInTheDocument();
+    expect(screen.getAllByText("未配置").length).toBeGreaterThan(0);
     expect(
-      await screen.findByText("暂无可安全聚合的待处理事项"),
+      await screen.findByText("今天还没有接诊记录"),
     ).toBeInTheDocument();
   });
 
@@ -2846,23 +2848,91 @@ describe("Today task board", () => {
           }),
         );
       }
+      const workspaceMatch = String(url).match(
+        /\/v1\/encounters\/([^/]+)\/workspace/,
+      );
+      if (workspaceMatch) {
+        const encounterId = workspaceMatch[1] ?? "enc-open";
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              workspace: {
+                patient: {
+                  id: "pat-1",
+                  displayName: "张三",
+                  identityConfirmation: "not-recorded",
+                },
+                currentEncounter: {
+                  id: encounterId,
+                  patientId: "pat-1",
+                  status: "in-progress",
+                  startedAt: "2026-09-08T01:00:00.000Z",
+                },
+                clinicId: "clinic-local",
+                history: [],
+              },
+            },
+          }),
+        );
+      }
+      if (url.includes("/clinical-history")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: { history: emptyClinicalHistory("enc-1", "pat-1") },
+          }),
+        );
+      }
+      if (url.includes("/billing-status")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              status: {
+                encounterId: "enc-1",
+                status: "NOT_STARTED",
+                chargeCount: 0,
+              },
+            },
+          }),
+        );
+      }
+      if (url.includes("/note-draft")) {
+        return Promise.resolve(jsonResponse({ data: { note: null } }));
+      }
+      if (url.includes("/ai-drafts")) {
+        return Promise.resolve(jsonResponse({ data: { draft: null } }));
+      }
+      if (url.includes("/prescription-draft")) {
+        return Promise.resolve(
+          jsonResponse({ data: { prescription: null, uiCopy: {} } }),
+        );
+      }
       return Promise.resolve(jsonResponse({ data: {} }));
     });
     vi.stubGlobal("fetch", ignoreDeviceMap(fetchMock));
 
     render(<App />);
-    expect(await screen.findAllByText("1 项")).toHaveLength(6);
+    expect(await screen.findByText("今日患者")).toBeInTheDocument();
+    expect(screen.getAllByText("1 人").length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("待确认病历")).length).toBeGreaterThan(0);
+    expect(screen.getByText("1 份")).toBeInTheDocument();
+    expect((await screen.findAllByText("张三")).length).toBeGreaterThan(0);
+    expect(screen.queryByText("pat-1")).not.toBeInTheDocument();
+    expect(screen.queryByText(/患者 pat-1/)).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "＋ 直接接诊" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "继续接诊 →" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "开始接诊 张三" }),
+    ).toBeInTheDocument();
     expect(
       await screen.findByText("打印失败 · 接诊 enc-1"),
     ).toBeInTheDocument();
-    expect(
-      await screen.findByText("随访任务 · 接诊 enc-1"),
-    ).toBeInTheDocument();
     expect(screen.getByText("待随访")).toBeInTheDocument();
     expect(
-      screen.getByText(
-        "今日任务板是工作视图，不是病历、收费或库存的权威记录。",
-      ),
+      screen.getByText("工作视图，不是病历事实源"),
     ).toBeInTheDocument();
     expect(screen.queryByText("主诉发热")).not.toBeInTheDocument();
     expect(screen.queryByText("¥30.00")).not.toBeInTheDocument();
@@ -2876,6 +2946,145 @@ describe("Today task board", () => {
         "库存效期提醒是经营只读信息，不是发药、处方或安全检查。",
       ),
     ).toBeInTheDocument();
+  });
+
+  it("opens the existing encounter from the today table instead of Quick Visit", async () => {
+    const fetchMock = vi.fn((url: string) => {
+      if (url.includes("/api/health/ready")) {
+        return Promise.resolve(
+          jsonResponse({
+            status: "ok",
+            checks: { clinicalPlatform: "ok" },
+          }),
+        );
+      }
+      if (url.includes("/v1/ops/today-board")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              board: {
+                contractVersion: "aci0183-today-board-v2",
+                clinicTimezone: "Asia/Shanghai",
+                sourceOfTruth: "PROJECTION_NOT_SYSTEM_OF_RECORD",
+                businessDate: "2026-09-08",
+                counts: {
+                  waitingIntake: 1,
+                  noteUnsigned: 0,
+                  rxUnsigned: 0,
+                  chargePending: 0,
+                  dispensePending: 0,
+                  followUp: 0,
+                  exceptions: 0,
+                },
+                buckets: {
+                  waitingIntake: [
+                    {
+                      id: "t-in",
+                      kind: "WAITING_INTAKE",
+                      sourceKind: "ENCOUNTER",
+                      sourceId: "enc-open",
+                      encounterId: "enc-open",
+                      patientId: "pat-1",
+                      openedAt: "2026-09-08T01:00:00.000Z",
+                    },
+                  ],
+                  noteUnsigned: [],
+                  rxUnsigned: [],
+                  chargePending: [],
+                  dispensePending: [],
+                  followUp: [],
+                  exceptions: [],
+                },
+              },
+            },
+          }),
+        );
+      }
+      if (url.includes("/v1/ops/inventory-reminders")) {
+        return Promise.resolve(
+          jsonResponse(
+            {
+              error: {
+                code: "INVENTORY_REMINDERS_UNCONFIGURED",
+                message: "库存效期提醒尚未配置。",
+              },
+            },
+            false,
+          ),
+        );
+      }
+      const workspaceMatch = String(url).match(
+        /\/v1\/encounters\/([^/]+)\/workspace/,
+      );
+      if (workspaceMatch) {
+        const encounterId = workspaceMatch[1] ?? "enc-open";
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              workspace: {
+                patient: {
+                  id: "pat-1",
+                  displayName: "张三",
+                  identityConfirmation: "not-recorded",
+                },
+                currentEncounter: {
+                  id: encounterId,
+                  patientId: "pat-1",
+                  status: "in-progress",
+                  startedAt: "2026-09-08T01:00:00.000Z",
+                },
+                clinicId: "clinic-local",
+                history: [],
+              },
+            },
+          }),
+        );
+      }
+      if (url.includes("/clinical-history")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: { history: emptyClinicalHistory("enc-open", "pat-1") },
+          }),
+        );
+      }
+      if (url.includes("/billing-status")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              status: {
+                encounterId: "enc-open",
+                status: "NOT_STARTED",
+                chargeCount: 0,
+              },
+            },
+          }),
+        );
+      }
+      if (url.includes("/note-draft")) {
+        return Promise.resolve(jsonResponse({ data: { note: null } }));
+      }
+      if (url.includes("/ai-drafts")) {
+        return Promise.resolve(jsonResponse({ data: { draft: null } }));
+      }
+      if (url.includes("/prescription-draft")) {
+        return Promise.resolve(
+          jsonResponse({ data: { prescription: null, uiCopy: {} } }),
+        );
+      }
+      return Promise.resolve(jsonResponse({ data: {} }));
+    });
+    vi.stubGlobal("fetch", ignoreDeviceMap(fetchMock));
+
+    render(<App />);
+    expect(await screen.findByText("张三")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "开始接诊 张三" }));
+
+    expect(
+      screen.queryByRole("dialog", { name: "直接接诊" }),
+    ).not.toBeInTheDocument();
+    expect(await screen.findByText("问诊")).toBeInTheDocument();
+    expect(await screen.findByText("张三")).toBeInTheDocument();
+    expect(screen.queryByText("pat-1")).not.toBeInTheDocument();
   });
 });
 
@@ -2895,11 +3104,11 @@ describe("Doctor Web login and patient-search accessibility", () => {
 
     render(<App />);
 
-    expect(await screen.findByText("字体大小")).toBeInTheDocument();
+    expect(await screen.findByText("字号")).toBeInTheDocument();
     expect(
       screen.getByRole("radio", { name: "标准 16 像素" }),
     ).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "搜索患者" }));
+    fireEvent.click(screen.getByRole("button", { name: "＋ 直接接诊" }));
     expect(
       screen.getByRole("dialog", { name: "直接接诊" }),
     ).toBeInTheDocument();
@@ -2927,13 +3136,9 @@ describe("four-role workspace shell", () => {
 
     render(<App />);
     expect(await screen.findByText("● 临床平台就绪")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "临床接诊" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    expect(
-      screen.getByRole("button", { name: "接诊看板" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "今日接诊" })).toBeInTheDocument();
+    expect(document.querySelector(".nav-icon")).not.toBeNull();
+    expect(document.querySelector(".nav-dot")).toBeNull();
     expect(
       screen.queryByRole("button", { name: "知识库" }),
     ).not.toBeInTheDocument();
@@ -2941,12 +3146,12 @@ describe("four-role workspace shell", () => {
       screen.queryByRole("button", { name: "首页" }),
     ).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "发药与库存" }));
+    fireEvent.click(screen.getByRole("button", { name: "药品" }));
     expect(
       await screen.findByRole("heading", { name: "药品目录" }),
     ).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "诊所经营" }));
+    fireEvent.click(screen.getByRole("button", { name: "诊所设置" }));
     expect(
       await screen.findByRole("heading", { name: "诊所管理" }),
     ).toBeInTheDocument();

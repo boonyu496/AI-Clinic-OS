@@ -40,18 +40,40 @@ export function useClinicalReadiness(): ClinicalReadiness {
   return state;
 }
 
-export function FoundationStatus({ state }: { state: ClinicalReadiness }) {
+export function FoundationStatus({
+  state,
+  className,
+}: {
+  state: ClinicalReadiness;
+  className?: string;
+}) {
   if (state === "ready") {
-    return <StatusBadge tone="success">● 临床平台就绪</StatusBadge>;
+    return (
+      <StatusBadge className={className} tone="success">
+        ● 临床平台就绪
+      </StatusBadge>
+    );
   }
 
   if (state === "unconfigured") {
-    return <StatusBadge tone="warning">○ 临床平台未配置</StatusBadge>;
+    return (
+      <StatusBadge className={className} tone="warning">
+        ○ 临床平台未配置
+      </StatusBadge>
+    );
   }
 
   if (state === "unavailable") {
-    return <StatusBadge tone="danger">● 临床平台不可用</StatusBadge>;
+    return (
+      <StatusBadge className={className} tone="danger">
+        ● 临床平台不可用
+      </StatusBadge>
+    );
   }
 
-  return <StatusBadge tone="neutral">○ 正在检查临床平台</StatusBadge>;
+  return (
+    <StatusBadge className={className} tone="neutral">
+      ○ 正在检查临床平台
+    </StatusBadge>
+  );
 }

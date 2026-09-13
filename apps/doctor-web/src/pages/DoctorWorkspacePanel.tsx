@@ -1381,6 +1381,59 @@ export function DoctorWorkspacePanel({
               )}
             </p>
           </section>
+          <div className="visit-stepper-wrap">
+            <ol className="visit-stepper" aria-label="接诊流程">
+              {(
+                [
+                  {
+                    label: "问诊",
+                    detail: "病历草稿",
+                    tone:
+                      draftWorkflowState === "saved"
+                        ? ("success" as const)
+                        : draftWorkflowState === "error"
+                          ? ("danger" as const)
+                          : ("neutral" as const),
+                  },
+                  {
+                    label: "检查",
+                    detail: "生命体征",
+                    tone: "neutral" as const,
+                  },
+                  {
+                    label: "处方",
+                    detail: "医生确认",
+                    tone: prescriptionWorkflowTone(prescriptionWorkflowState),
+                  },
+                  {
+                    label: "收费",
+                    detail: "经营过账",
+                    tone: operationalWorkflowTone(billingWorkflowState),
+                  },
+                  {
+                    label: "完成",
+                    detail: completedEncounter ? "已结束" : "待结束",
+                    tone: completedEncounter
+                      ? ("success" as const)
+                      : ("neutral" as const),
+                  },
+                ] as const
+              ).map((step, index) => (
+                <li
+                  className={`visit-stepper__item visit-stepper__item--${step.tone}`}
+                  key={step.label}
+                >
+                  <span aria-hidden="true" className="visit-stepper__index">
+                    {index + 1}
+                  </span>
+                  <div>
+                    <span>{step.label}</span>
+                    <span>{step.detail}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
 
           <section className="workspace-grid">
             <Card className="visit-card" title="当前接诊">

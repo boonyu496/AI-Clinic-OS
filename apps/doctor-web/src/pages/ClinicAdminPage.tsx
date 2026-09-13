@@ -96,13 +96,13 @@ export function ClinicAdminPage() {
     <section aria-labelledby="clinic-admin-title" className="clinic-admin-page">
       <header className="clinic-admin-page__header">
         <div>
-          <p className="eyebrow">Clinic Admin</p>
+          <p className="eyebrow">诊所设置</p>
           <h2 id="clinic-admin-title">诊所管理</h2>
           <p>
             查看本诊所的基础资料、工作人员投影与工作台模块范围；境内转写密钥只显示已配置或未配置。
           </p>
         </div>
-        <StatusBadge tone="neutral">诊所管理 · 03A</StatusBadge>
+        <StatusBadge tone="neutral">仅查看</StatusBadge>
       </header>
 
       <InventoryRemindersPanel />

@@ -75,7 +75,7 @@ ssh -i "C:\Users\陈雨\Downloads\os.pem" -p 22 -o IdentitiesOnly=yes root@154.8
 ## 临床机上已部署（ACI-0162，`TESTED`）
 
 源码树：`/opt/clinic-os`（compose：`infra/docker/compose.cloud-test.yml`）。
-前端：`/opt/clinic-preview/current` → `/opt/clinic-preview/releases/cloud-test-aci0174`（ACI-0174）。回滚可把 `current` 指回 `cloud-test-aci0173`、`cloud-test-aci0172` 或 `cloud-test-c1d6dd5`。
+前端：`/opt/clinic-preview/current` → `/opt/clinic-preview/releases/cloud-test-figma-ui-20260913-2`（Figma 融合版 v2 医生工作台 + 今日表姓名/已有就诊入口，2026-09-13 晚）。资源 `index-j1Ojd2Z1.js`。Dex 登录页使用 `infra/docker/cloud-test/dex-web` 中文模板。回滚静态页可把 `current` 指回 `cloud-test-figma-ui-20260913`、`cloud-test-32fd665-oidc`、`cloud-test-3b2aaa5-oidc`、`cloud-test-aci0174` 或 `cloud-test-c1d6dd5`。Dex 回滚：恢复 `dex.cloud-test.yaml.bak-figma-login-20260913` 与 `compose.cloud-test.yml.bak-figma-login-20260913` 后 `docker compose ... up -d --no-deps dex`。
 Nginx：`/www/server/panel/vhost/nginx/clinic-preview.boonai.cn.conf`（`/api/`、`/dex/` 反代到回环）。
 
 未跟踪密钥（mode 600，可读不可打印到 git）：

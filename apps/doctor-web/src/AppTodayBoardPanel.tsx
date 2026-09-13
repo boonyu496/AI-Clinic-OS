@@ -7,6 +7,7 @@ import {
   type TodayTaskBoardItem,
   type TodayTaskExceptionCode,
 } from "./api/clinic-api";
+import { errorMessage } from "./workspace/ui-helpers";
 
 const bucketCopy = [
   { key: "waitingIntake", label: "待接诊" },
@@ -23,12 +24,6 @@ const exceptionCopy: Record<TodayTaskExceptionCode, string> = {
   INVENTORY_EXCEPTION: "库存异常",
   RECONCILIATION_FAILED: "对账失败",
 };
-
-function errorMessage(error: unknown): string {
-  if (error instanceof ClinicApiError) return error.message;
-  if (error instanceof Error) return error.message;
-  return "今日任务板暂时不可用。";
-}
 
 export type TodayBoardViewState =
   | { status: "loading" }

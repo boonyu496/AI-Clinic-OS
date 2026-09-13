@@ -10,6 +10,7 @@ import {
   type ClinicDeviceMapping,
   type PrintJob,
 } from "./api/clinic-api";
+import { errorMessage } from "./workspace/ui-helpers";
 
 const defaultMappings: ClinicDeviceMapping[] = [
   { deviceRole: "PRESCRIPTION_PRINTER", channel: "BROWSER_OS_PRINT" },
@@ -17,12 +18,6 @@ const defaultMappings: ClinicDeviceMapping[] = [
   { deviceRole: "LABEL_PRINTER", channel: "BROWSER_OS_PRINT" },
   { deviceRole: "BARCODE_SCANNER", channel: "HID_KEYBOARD_WEDGE" },
 ];
-
-function errorMessage(error: unknown): string {
-  if (error instanceof ClinicApiError) return error.message;
-  if (error instanceof Error) return error.message;
-  return "设备与打印暂时不可用。";
-}
 
 function newKey(): string {
   return crypto.randomUUID();

@@ -17,14 +17,9 @@ import {
 } from "./api/clinic-api";
 import {
   billingDisplayState,
+  errorMessage,
   type BillingWorkflowDisplayState,
 } from "./workspace/ui-helpers";
-
-function errorMessage(error: unknown): string {
-  if (error instanceof ClinicApiError) return error.message;
-  if (error instanceof Error) return error.message;
-  return "经营收费暂时不可用。";
-}
 
 function formatMinor(amountMinor: number, currency: string): string {
   const major = (amountMinor / 100).toFixed(2);
@@ -142,7 +137,7 @@ export function BillingPanel({
           </p>
         </div>
         <StatusBadge tone={state === "configured" ? "success" : "neutral"}>
-          {state === "configured" ? "收费单据" : "Billing Contract Shell"}
+          {state === "configured" ? "收费单据" : "仅查看"}
         </StatusBadge>
       </header>
 

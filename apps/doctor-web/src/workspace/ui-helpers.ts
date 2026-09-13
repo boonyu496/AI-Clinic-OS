@@ -1,5 +1,4 @@
 import {
-  ClinicApiError,
   type ClinicalHistoryFact,
   type ClinicalHistoryView,
   type EncounterBillingStatus,
@@ -224,9 +223,17 @@ export function genderLabel(gender: PatientCandidate["gender"]): string {
   )[gender ?? "unknown"];
 }
 
+function isTransportFailureMessage(message: string): boolean {
+  return /failed to execute ['"]json['"]|unexpected end of json|failed to fetch|networkerror|load failed/i.test(
+    message,
+  );
+}
+
 export function errorMessage(error: unknown): string {
-  if (error instanceof ClinicApiError || error instanceof Error) {
-    return error.message;
+  if (error instanceof Error) {
+    return isTransportFailureMessage(error.message)
+      ? "来源暂不可用。"
+      : error.message;
   }
   return "操作未完成，请稍后重试。";
 }

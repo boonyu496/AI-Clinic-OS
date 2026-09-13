@@ -63,16 +63,8 @@ describe("StaffAuthShell", () => {
     expect(
       screen.getByRole("heading", { name: "员工登录暂不可用" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("字体大小")).toBeInTheDocument();
-    expect(
-      screen.getByRole("radio", { name: "标准 16 像素" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("radio", { name: "大号 19 像素" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("radio", { name: "特大号 22 像素" }),
-    ).toBeInTheDocument();
+    expect(screen.queryByText("字体大小")).not.toBeInTheDocument();
+    expect(screen.queryByText("字号")).not.toBeInTheDocument();
     expect(screen.queryByText("早上好，陈医生")).not.toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "以医生进入" }),
@@ -252,7 +244,7 @@ describe("StaffAuthShell", () => {
     fireEvent.click(await screen.findByRole("button", { name: "退出登录" }));
 
     expect(
-      await screen.findByRole("heading", { name: "登录 Doctor Web" }),
+      await screen.findByRole("heading", { name: "员工安全登录" }),
     ).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledWith(
       "/api/v1/staff-identity/sessions/current/revoke",

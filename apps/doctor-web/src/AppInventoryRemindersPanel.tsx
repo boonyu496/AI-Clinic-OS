@@ -7,18 +7,13 @@ import {
   type InventoryReminderItem,
   type InventoryReminderKind,
 } from "./api/clinic-api";
+import { errorMessage } from "./workspace/ui-helpers";
 
 const kindCopy: Record<InventoryReminderKind, string> = {
   NEAR_EXPIRY: "近效期",
   EXPIRED_AVAILABLE: "过期在库",
   QUARANTINED: "已隔离",
 };
-
-function errorMessage(error: unknown): string {
-  if (error instanceof ClinicApiError) return error.message;
-  if (error instanceof Error) return error.message;
-  return "库存效期提醒暂时不可用。";
-}
 
 export type InventoryReminderViewState =
   | { status: "loading" }
@@ -62,7 +57,7 @@ export function useInventoryReminders(): InventoryReminderViewState {
   return state;
 }
 
-function itemLabel(item: InventoryReminderItem): string {
+export function formatInventoryReminderItem(item: InventoryReminderItem): string {
   return `${kindCopy[item.kind]} · ${item.erpItemCode} · 批次 ${item.batchNumber} · 效期 ${item.expiryDate}`;
 }
 
@@ -94,7 +89,10 @@ export function InventoryRemindersPanel() {
   if (state.status === "error") {
     return (
       <Card title="库存效期提醒">
-        <p>{state.message}</p>
+        <div className="empty-state empty-state--compact">
+          <strong>库存效期提醒暂不可用</strong>
+          <p>库存效期提醒是经营只读信息，不是发药、处方或安全检查。</p>
+        </div>
       </Card>
     );
   }
@@ -132,7 +130,9 @@ export function InventoryRemindersPanel() {
       <p>库存效期提醒是经营只读信息，不是发药、处方或安全检查。</p>
       <ul>
         {state.board.reminders.map((item) => (
-          <li key={`${item.erpItemCode}:${item.batchId}`}>{itemLabel(item)}</li>
+          <li key={`${item.erpItemCode}:${item.batchId}`}>
+            {formatInventoryReminderItem(item)}
+          </li>
         ))}
       </ul>
     </Card>

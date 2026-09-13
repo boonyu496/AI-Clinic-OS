@@ -79,14 +79,22 @@ export function App({
         onOpenQuickVisit={() => setQuickVisitOpen(true)}
       />
     ) : workspaceRole === "CLINIC_ADMIN" ||
-      (workspaceRole === "DOCTOR" && perspective === "OPERATIONS") ? (
+      activeNav === "诊所设置" ||
+      activeNav === "诊所管理" ||
+      activeNav === "设备条码" ||
+      activeNav === "价目表" ||
+      activeNav === "收支" ? (
       <ClinicAdminWorkspaceView
         activeNav={activeNav}
         encounterId={
           workspaceRole === "DOCTOR" ? activeVisit?.encounter.id : undefined
         }
+        {...(workspaceRole === "DOCTOR" ? { onNavigate: changeRoleNav } : {})}
       />
-    ) : workspaceRole === "DOCTOR" && perspective === "DISPENSE" ? (
+    ) : workspaceRole === "DOCTOR" &&
+      (activeNav === "药品" ||
+        activeNav === "收费发药" ||
+        activeNav === "发药复核") ? (
       <DispenseWorkspaceView
         activeNav={activeNav}
         activeVisit={activeVisit}
@@ -99,6 +107,10 @@ export function App({
         appointmentRefreshToken={appointmentRefreshToken}
         onOpenAppointmentBooking={() => setAppointmentBookingOpen(true)}
         onOpenQuickVisit={() => setQuickVisitOpen(true)}
+        onResumeVisit={(patient, encounter) => {
+          setActiveVisit({ patient, encounter });
+          setActiveNav("今日接诊");
+        }}
       />
     );
 
@@ -125,10 +137,10 @@ export function App({
             setActiveVisit({ patient, encounter });
             if (workspaceRole === "NURSE") {
               setActiveNav("生命体征");
-            } else if (perspective === "DISPENSE") {
-              setActiveNav("发药复核");
+            } else if (activeNav === "收费发药" || activeNav === "药品") {
+              setActiveNav("收费发药");
             } else {
-              setActiveNav("病历采集");
+              setActiveNav("今日接诊");
             }
           }}
         />

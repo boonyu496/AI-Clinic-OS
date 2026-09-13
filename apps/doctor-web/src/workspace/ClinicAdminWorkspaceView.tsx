@@ -6,12 +6,20 @@ import type { WorkspaceNavItem } from "./workspace-model";
 export function ClinicAdminWorkspaceView({
   activeNav,
   encounterId,
+  onNavigate,
 }: {
   activeNav: WorkspaceNavItem;
   encounterId?: string | undefined;
+  onNavigate?: (item: WorkspaceNavItem) => void;
 }) {
-  if (activeNav === "设备条码") {
-    return (
+  const resolvedNav =
+    activeNav === "诊所设置" || activeNav === "诊所管理"
+      ? "诊所管理"
+      : activeNav;
+  const showOpsTabs = Boolean(onNavigate);
+
+  const page =
+    resolvedNav === "设备条码" ? (
       <section aria-label="设备条码绑定">
         <header className="page-heading">
           <div>
@@ -22,11 +30,7 @@ export function ClinicAdminWorkspaceView({
         </header>
         <OpsDevicesPanel allowWrite />
       </section>
-    );
-  }
-
-  if (activeNav === "价目表") {
-    return (
+    ) : resolvedNav === "价目表" ? (
       <section aria-label="价目表维护">
         <header className="page-heading">
           <div>
@@ -39,11 +43,7 @@ export function ClinicAdminWorkspaceView({
         </header>
         <BillingPanel encounterId={encounterId} />
       </section>
-    );
-  }
-
-  if (activeNav === "收支") {
-    return (
+    ) : resolvedNav === "收支" ? (
       <section aria-label="收支日结与退费审计">
         <header className="page-heading">
           <div>
@@ -56,8 +56,43 @@ export function ClinicAdminWorkspaceView({
         </header>
         <BillingPanel encounterId={encounterId} />
       </section>
+    ) : (
+      <ClinicAdminPage />
     );
+
+  if (!showOpsTabs || !onNavigate) {
+    return page;
   }
 
-  return <ClinicAdminPage />;
+  const opsItems = [
+    { id: "诊所管理", detail: "资料、人员与能力范围" },
+    { id: "设备条码", detail: "打印通道与扫码" },
+    { id: "价目表", detail: "服务项目来源" },
+    { id: "收支", detail: "收费、退款与日结" },
+  ] as const;
+
+  return (
+    <>
+      <div aria-label="诊所经营分区" className="ops-subnav" role="group">
+        {opsItems.map((item) => (
+          <button
+            aria-label={item.id}
+            aria-pressed={resolvedNav === item.id}
+            className={
+              resolvedNav === item.id
+                ? "ops-subnav__item ops-subnav__item--active"
+                : "ops-subnav__item"
+            }
+            key={item.id}
+            onClick={() => onNavigate(item.id)}
+            type="button"
+          >
+            <strong>{item.id}</strong>
+            <span aria-hidden="true">{item.detail}</span>
+          </button>
+        ))}
+      </div>
+      {page}
+    </>
+  );
 }

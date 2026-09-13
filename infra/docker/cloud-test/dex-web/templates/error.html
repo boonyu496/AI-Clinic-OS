@@ -1,0 +1,8 @@
+{{ template "header.html" . }}
+
+        <span class="badge">登录失败</span>
+        <h1>无法完成登录</h1>
+        <p>{{ .ErrType }}</p>
+        <p>{{ .ErrMsg }}</p>
+
+{{ template "footer.html" . }}

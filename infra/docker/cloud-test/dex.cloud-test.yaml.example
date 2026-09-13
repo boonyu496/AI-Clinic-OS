@@ -8,6 +8,9 @@ web:
 oauth2:
   skipApprovalScreen: true
   passwordConnector: local
+frontend:
+  issuer: AI Clinic OS
+  dir: /srv/dex/web
 enablePasswordDB: true
 staticPasswords: []
 staticClients:

@@ -64,7 +64,16 @@ export function NurseWorkspaceView({
   }
 
   return (
-    <>
+    <section aria-label="护士工作台" className="nurse-desk-page">
+      <header className="page-heading">
+        <div>
+          <p className="eyebrow">护士工作台</p>
+          <h2>今日护理</h2>
+          <p>
+            预约与排队是可选入口。可直接接诊，不要求先有预约。护士不能签署病历、诊断或处方。
+          </p>
+        </div>
+      </header>
       <AppointmentQueuePanel
         onBook={onOpenAppointmentBooking}
         onDirectVisit={onOpenQuickVisit}
@@ -73,7 +82,7 @@ export function NurseWorkspaceView({
       <TodayBoardMetrics state={todayBoard} />
       <TodayBoardQueue state={todayBoard} />
       <InventoryRemindersPanel />
-    </>
+    </section>
   );
 }
 
