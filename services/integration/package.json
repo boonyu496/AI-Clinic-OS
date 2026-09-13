@@ -15,6 +15,7 @@
     "test:production-platform": "vitest run src/domain/production-platform-assembly-policy.test.ts",
     "test:historical-import": "vitest run src/domain/historical-import-policy.test.ts",
     "test:field-walkthrough": "vitest run src/domain/field-walkthrough-policy.test.ts",
+    "test:live-reliability": "vitest run src/domain/live-reliability-injection-policy.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

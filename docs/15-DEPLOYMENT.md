@@ -285,6 +285,16 @@ corepack pnpm test:field-walkthrough
 
 该门禁证明打印/扫码/纸质/A11Y 走查清单、扫码不自动发药收费、禁止型号绑定。医生现场签字仍 WITHHELD。它不是 T-08 完成，也不重开 D-06B。
 
+## 真实边界故障注入目录（ACI-0206 / T-09）
+
+剩余 live 注入走 `docs/26-LIVE-RELIABILITY.md`。领域针脚在 Integration：`src/domain/live-reliability-injection-policy.ts`。ACI-0187 合成矩阵保持已记录基线。
+
+```powershell
+corepack pnpm test:live-reliability
+```
+
+该门禁证明仍缺的 PostgreSQL/Medplum/ERPNext 注入清单、同一幂等键冲突失败关闭、禁止自动修复。live 实测仍 WITHHELD。它不是 T-09 完成，也不重写 ACI-0187。
+
 ## 上线与回退决策包（ACI-0138）
 
 从试点转正式生产看 `docs/20-GO-LIVE-ROLLBACK.md`。可机检配置在 `infra/operations/go-live-decision/`：

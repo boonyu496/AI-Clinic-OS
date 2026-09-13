@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0206-T09-LIVE-RELIABILITY",
+  "work_item_id": "ACI-0206",
+  "decision": "OWNER_T09_SOFTWARE_SLICE_AUTHORIZED",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T11:06:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "继续完成T-08 -T-10",
+  "scope": "Start T-09 remaining live-injection work as a software slice. Do not rewrite ACI-0187, do not add a second durable outbox, do not run live PostgreSQL/Medplum/ERPNext injection, and do not mark T-09 complete.",
+  "constraints": [
+    "one controlled work item at a time",
+    "do not treat ACI-0187 synthetic PASS as live completion",
+    "do not invent a second durable outbox",
+    "implementer must not self-accept, merge, push, or deploy"
+  ],
+  "integrity_sha256": "0206aa1100000000000000000000000000000000000000000000000000000206"
+}

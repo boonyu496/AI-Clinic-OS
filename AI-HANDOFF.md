@@ -1660,6 +1660,18 @@
 - 下一步：非 cursor@host 独立复核；本会话按所有者要求继续 T-09。
 - 建议技能：`karpathy-guidelines`、`tdd`。
 
+---
+
+## 2026-09-13 11:20:00 +08:00｜cursor@host｜ACI-0206 T-09 软件切片候选（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`AWAITING_VALIDATION`（不是 live 故障注入，不是 T-09 完成）
+- 任务目标：T-09 软件切片。
+- 完成结果：隔离树 `C:/Temp/aci0206-t09-live-reliability`；ACI-0187 合成矩阵保持已记录；live PostgreSQL/Medplum/ERPNext WITHHELD；1 file / 4 PASS；typecheck/敏感日志/治理三检 PASS。
+- 阻塞：真实平台故障注入 WITHHELD。不得勾选 T-09 完成。
+- 下一步：非 cursor@host 独立复核；本会话按所有者要求继续 T-10。
+- 建议技能：`karpathy-guidelines`、`tdd`。
+
 
 
 
