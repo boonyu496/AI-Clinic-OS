@@ -57,13 +57,26 @@ function validBrowserEndpoint(value: string): boolean {
 }
 
 export function readStaffOidcConfig(): StaffOidcConfig | undefined {
-  const issuer = import.meta.env.VITE_STAFF_OIDC_ISSUER?.trim();
-  const clientId = import.meta.env.VITE_STAFF_OIDC_CLIENT_ID?.trim();
+  const isPreviewHost =
+    typeof window !== "undefined" &&
+    (window.location.origin === "https://clinic-preview.boonai.cn" ||
+      window.location.hostname === "clinic-preview.boonai.cn");
+
+  const issuer =
+    import.meta.env.VITE_STAFF_OIDC_ISSUER?.trim() ||
+    (isPreviewHost ? "https://clinic-preview.boonai.cn/dex" : "");
+  const clientId =
+    import.meta.env.VITE_STAFF_OIDC_CLIENT_ID?.trim() ||
+    (isPreviewHost ? "ai-clinic-integration" : "");
   const authorizationEndpoint =
-    import.meta.env.VITE_STAFF_OIDC_AUTHORIZATION_ENDPOINT?.trim();
-  const tokenEndpoint = import.meta.env.VITE_STAFF_OIDC_TOKEN_ENDPOINT?.trim();
+    import.meta.env.VITE_STAFF_OIDC_AUTHORIZATION_ENDPOINT?.trim() ||
+    (isPreviewHost ? "https://clinic-preview.boonai.cn/dex/auth" : "");
+  const tokenEndpoint =
+    import.meta.env.VITE_STAFF_OIDC_TOKEN_ENDPOINT?.trim() ||
+    (isPreviewHost ? "https://clinic-preview.boonai.cn/dex/token" : "");
   const configuredRedirectUri =
-    import.meta.env.VITE_STAFF_OIDC_REDIRECT_URI?.trim();
+    import.meta.env.VITE_STAFF_OIDC_REDIRECT_URI?.trim() ||
+    (isPreviewHost ? "https://clinic-preview.boonai.cn/auth/callback" : "");
   const redirectUri =
     configuredRedirectUri ||
     (typeof window === "undefined"
