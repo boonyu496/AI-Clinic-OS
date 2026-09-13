@@ -15,6 +15,8 @@
 | ACI-0198 | ACCEPTED            | VR-019801 PASS（antigravity@host）；T-01 软件切片候选；成都生产 Dex 装配仍 WITHHELD；所有者最终验收并合入交付基线 |
 | ACI-0199 | ACCEPTED            | VR-019901 PASS（antigravity@host）；T-02 软件切片候选；真实 ASR / 生产告知全文仍 WITHHELD；所有者最终验收并合入交付基线 |
 | ACI-0200 | ACCEPTED            | VR-020001 PASS（antigravity@host）；T-03 软件切片候选；已会签 v1 JSON 未改；儿科/妊娠/肝肾未写入弃答；所有者最终验收并合入交付基线 |
+
+| ACI-0201 | AWAITING_VALIDATION | cursor@host T-04 软件切片候选；生产监控通道仍 WITHHELD；待非 cursor@host 独立复核。                                            |
 | ACI-0197 | ACCEPTED            | VR-019701 PASS（antigravity@host）；D-07 现在不定日期，先冻结规则；所有者最终验收并授权合入                                    |
 | ACI-0196 | ACCEPTED            | VR-019601 PASS（antigravity@host）；D-06B 设备无关，不绑定型号；所有者最终验收并授权合入                                       |
 | ACI-0195 | ACCEPTED            | VR-019501 PASS（antigravity@host）；D-06A 空库起步，暂不迁历史；所有者最终验收并授权合入                                       |
@@ -107,3 +109,8 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 1. 推进后续 T-04 至 T-10 工作项。
 2. 保持独立复核与治理三检通过后合入。
+
+1. 由非 `cursor@host` 主体独立复核 ACI-0201；确认未接生产监控通道、未写电话号码、未重开 D-02、未勾选 T-04 完成。
+2. ACI-0189～0197 冻结仍有效。T-01/T-02/T-03 若有隔离候选，保持独立复核，不得叠在本树上。
+3. T-05 须另开受控工单。现场打印/扫码走查走 T-08。以后迁历史走新的 T-07。真正开诊走第 13.1 节。
+4. 未经另行书面授权禁止 push origin、deploy、改 DNS 或启动试点。

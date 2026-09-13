@@ -83,6 +83,7 @@ ACI-0198 身份开通与密钥轮换复用 `authentication_audit_event`，事件
 - 敏感 before/after 内容可存加密对象并在审计中保存哈希与引用；
 - 审计写入失败时，高风险正式动作必须失败并向用户明确提示；
 - 查询和导出审计本身也产生审计事件。
+- ACI-0201 运营告警记录是值班证据，不是第二套临床/收费账。只保存告警 ID、级别、动作、主体、correlation ID、结果码和时间；append-only，默认 365 天。审计失败与 `CLINICAL_WRITE_OUTCOME_UNKNOWN` / 库存收费 UNKNOWN 必须进入该目录并 fail-closed，不得改写正式审计历史。
 
 ## SEC-01 / ACI-0142 覆盖汇总
 
