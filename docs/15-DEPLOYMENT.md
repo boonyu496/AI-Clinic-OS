@@ -235,6 +235,16 @@ corepack pnpm test:pilot-monitor
 
 该门禁证明纸质单据与监控信号存在、禁止在第 13.1 节签字前启动试点、禁止真实身份入看板、禁止纸质自动过账。它不是受控真实试点，也不是生产监控平台。
 
+## 现场走查目录（ACI-0205 / T-08）
+
+D-06B 设备无关走查走 `docs/25-FIELD-WALKTHROUGH.md`。领域针脚在 Integration：`src/domain/field-walkthrough-policy.ts`。
+
+```powershell
+corepack pnpm test:field-walkthrough
+```
+
+该门禁证明打印/扫码/纸质/A11Y 走查清单、扫码不自动发药收费、禁止型号绑定。医生现场签字仍 WITHHELD。它不是 T-08 完成，也不重开 D-06B。
+
 ## 上线与回退决策包（ACI-0138）
 
 从试点转正式生产看 `docs/20-GO-LIVE-ROLLBACK.md`。可机检配置在 `infra/operations/go-live-decision/`：

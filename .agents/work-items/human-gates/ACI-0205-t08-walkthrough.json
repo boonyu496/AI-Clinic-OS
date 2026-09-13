@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0205-T08-WALKTHROUGH",
+  "work_item_id": "ACI-0205",
+  "decision": "OWNER_T08_SOFTWARE_SLICE_AUTHORIZED",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T11:06:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "继续完成T-08 -T-10",
+  "scope": "Start T-08 as a software slice. Do not bind printer models, add vendor SDKs, forge a doctor signature, reopen D-06B, or mark T-08 complete.",
+  "constraints": [
+    "one controlled work item at a time",
+    "do not plug in or claim field printers",
+    "do not reopen D-06B",
+    "implementer must not self-accept, merge, push, or deploy"
+  ],
+  "integrity_sha256": "0205aa1100000000000000000000000000000000000000000000000000000205"
+}

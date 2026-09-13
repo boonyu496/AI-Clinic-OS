@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0205-EXEC-20260913",
+  "work_item_id": "ACI-0205",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T11:06:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "继续完成T-08 -T-10",
+  "scope": "Implement the T-08 software slice: device-agnostic walkthrough catalog, scan lookup-only, print retry without source mutation. Doctor sign-off remains withheld.",
+  "authorized_actions": [
+    "create ACI-0205 from delivery/dlv00-clean-baseline",
+    "pin OS/browser print and HID scan",
+    "reject auto-dispense, auto-charge, vendor SDK and model binding",
+    "keep doctor sign-off and field-complete claims withheld"
+  ],
+  "not_authorized": [
+    "binding printer or scanner models",
+    "adding vendor SDKs",
+    "forging a doctor field signature",
+    "claiming T-08 complete or printer E2E",
+    "starting T-09 or T-10 inside this work item",
+    "merge, push, deploy, or implementer final acceptance"
+  ],
+  "final_acceptance_gate": "A non-cursor@host reviewer must confirm no model/SDK binding, no forged doctor signature, and T-08 remains incomplete.",
+  "integrity_sha256": "0205aa1200000000000000000000000000000000000000000000000000000205"
+}

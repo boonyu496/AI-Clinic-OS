@@ -84,6 +84,7 @@ contract validation (when applicable)
 - ACI-0134 TLS/secret/恢复：`validate:deployment-security` 证明 TLS 最低版本、运行时 secret 文件、私钥不得入库、secret 生命周期、Compose loopback 发布和负向夹具；`test:recovery-drill` 证明 AES-256-GCM 备份包可往返且 RPO/RTO 超限会失败；实际 Docker 演练须生成不含 secret 的独立恢复证据并完成清理。loopback 端口扫描和合成 PostgreSQL 恢复不能替代生产证书续期、互联网边界、Medplum/ERPNext/对象存储恢复或人类结果接受。
 - ACI-0135 最小迁移/对账/回滚：`test:migration-lab` 证明冻结 `0004`/`0005`、空账本前滚计划、匹配账本跳过、校验和冲突失败关闭、对账报告不自动修复、单位换算不入库。实际 Docker 实验室须应用当前共享迁移、幂等重放、故意失败回滚并留下无 secret 证据。合成实验室不是 D-06A 真实数据迁移，也不是 Medplum/ERP 生产对账。
 - ACI-0136 合成 P0 彩排与培训：`test:p0-rehearsal` 证明 SOLO/MICRO/降级编排、患者人工确认、AI/护士不能签方、过期批次与负库存失败关闭、打印重试不改写来源、日结不自动调账，以及培训文档包含全部步骤 ID。合成彩排不是浏览器 E2E、真实 Medplum/ERP 联调或生产启用，人类门禁「彩排通过判定」仍待接受。
+- ACI-0205 T-08 现场走查切片：`test:field-walkthrough` 证明设备无关走查目录、扫码不自动发药/收费、打印重试不改写来源、16/19/22px 与 200%/320px 目录、医生签字 WITHHELD。不构成打印机 E2E 或 T-08 完成。
 - ACI-0137 纸质连续性与试点监控：`test:pilot-monitor` 证明纸质单据/监控信号 ID、禁止在第 13.1 节签字前启动试点、禁止真实身份入看板、禁止纸质自动过账、恢复后只读对账。本切片不是受控真实试点，也不是 `CONTROLLED_PILOT_READY`。
 - ACI-0138 上线/回退决策包：`test:go-live-decision` 证明第 13.2 节观察周期、转生产条件、三方签字与回退动作 ID 可机检；缺少正式上线签字时 `GO_LIVE_FORBIDDEN`；不得声称 `PRODUCTION-READY`。本切片不是正式生产启用。
 - WP-MVP-04A AI Draft：synthetic-only 请求门禁、DeepSeek JSON 契约、Provider unavailable/429/timeout、无效 JSON、禁止诊断/处方/治疗/剂量字段、AI Draft 生成零 Note Draft 写入、医生拒绝、修改后审核与显式应用；

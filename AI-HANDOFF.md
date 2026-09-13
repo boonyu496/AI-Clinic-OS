@@ -1516,5 +1516,17 @@
   3. 等待所有者下一步指令或下一 AI 领取新任务。
 - 建议技能：`handoff`、`governance`。
 
+---
+
+## 2026-09-13 11:12:00 +08:00｜cursor@host｜ACI-0205 T-08 软件切片候选（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`AWAITING_VALIDATION`（不是现场走查完成，不是打印机 E2E）
+- 任务目标：T-08 软件切片。
+- 完成结果：隔离树 `C:/Temp/aci0205-t08-walkthrough`；走查目录与扫码不自动发药收费；1 file / 4 PASS；typecheck/敏感日志/治理三检 PASS。
+- 阻塞：现场接线与医生签字 WITHHELD。不得勾选 T-08 完成。
+- 下一步：非 cursor@host 独立复核；本会话按所有者要求继续 T-09。
+- 建议技能：`karpathy-guidelines`、`tdd`。
+
 
 
