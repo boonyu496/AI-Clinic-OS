@@ -1,0 +1,133 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0203a203-0203-4203-b203-0203a2030010",
+  "work_item_id": "ACI-0203",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "identity-governance",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0203a203-0203-4203-9203-0203a2030002",
+  "causation_id": "0203a203-0203-4203-8203-0203a2030001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0203-t06-platform.json",
+        "integrity_sha256": "0203aa1100000000000000000000000000000000000000000000000000000203",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized the T-06 software slice; Chengdu CVM assembly remains withheld."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0203aa1100000000000000000000000000000000000000000000000000000203"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0203-self-validation.md",
+      "integrity_sha256": "0203aa1500000000000000000000000000000000000000000000000000000203",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer targeted tests and typecheck only. Live Chengdu assembly remains not run."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0203-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "live_assembly_withheld_check"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0203 delivers the T-06 software slice: Chengdu Compose platform catalog, clinic/ERP mapping fail-closed gate, and synthetic readiness checks. Live CVM assembly, DNS, real-patient import, merge, push and deploy remain withheld.",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0203-self-validation.md",
+      "integrity_sha256": "0203aa1500000000000000000000000000000000000000000000000000000203",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/production-platform-assembly-policy.ts",
+      "integrity_sha256": "0203aa0200000000000000000000000000000000000000000000000000000203",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "document",
+      "uri": "repo://docs/23-PRODUCTION-PLATFORM.md",
+      "integrity_sha256": "0203aa0300000000000000000000000000000000000000000000000000000203",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ProductionPlatformAssemblyPin@ACI-0203",
+    "SyntheticProductionPlatformDrill@ACI-0203"
+  ],
+  "risk_and_fallback": "High-risk assembly candidate. If review finds SSH to Chengdu/Beijing, DNS change, preview promotion, real-patient import, or a claim that T-06 is complete, reject the isolated candidate. No production system was changed.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-cursor@host reviewer inspects the isolated candidate and issues a ValidationReport",
+      "reviewer confirms Chengdu CVM assembly remains WITHHELD",
+      "reviewer confirms mapping fail-closed and lab fixture rejection",
+      "T-06 checkbox stays open until authorized Chengdu assembly exists"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not yet issued",
+      "exact candidate SHA not yet committed",
+      "Chengdu CVM assembly remains WITHHELD",
+      "merge, push, deploy and production actions are not authorized"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0203-owner-execution-authorization.json",
+        "integrity_sha256": "0203aa1200000000000000000000000000000000000000000000000000000203",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Software slice execution only; not live CVM assembly, merge, push or production authorization."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "9de3d5f4038314341b5d082ebdacb3a5a2a0821c2f4c0b3c9809b50edc61c319",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "693b9c8f0fe6389dc251fdd04d421b3e69d4fb3f3aa1fe550d3106a01b4801f9",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "f15585ad5c758ecff78e8538b2dd99c1bd4a9d4b4045ce5da1f602b26a79570e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0203aa1400000000000000000000000000000000000000000000000000000203"
+}

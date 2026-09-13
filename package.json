@@ -25,6 +25,7 @@
     "validate:deployment-security": "node infra/security/validate-deployment-security.mjs --self-test && node infra/security/validate-deployment-security.mjs && node infra/security/scan-loopback-ports.mjs --self-test",
     "scan:loopback-ports": "node infra/security/scan-loopback-ports.mjs --target 127.0.0.1",
     "test:recovery-drill": "node infra/operations/recovery-lab/run-recovery-drill.mjs --self-test",
+    "test:production-platform": "corepack pnpm --filter @ai-clinic/integration run test:production-platform",
     "test:migration-lab": "node scripts/migration-lab/run-migration-lab.mjs --self-test",
     "test:p0-rehearsal": "node testing/rehearsal/run-p0-rehearsal.mjs --self-test",
     "test:pilot-monitor": "node infra/operations/pilot-monitor/run-pilot-monitor.mjs --self-test",
