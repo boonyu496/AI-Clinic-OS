@@ -52,7 +52,7 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
     "uri": "repo://.agents/work-items/human-gates/ACI-0199-t02-scribe.json",
-    "integrity_sha256": "81fcae0f218206d967e891ebfcee883dbac93d9548cdc58d36b84e728de9"
+    "integrity_sha256": "9b97b71f5582a196ef6397baa88c1e45494859130084f049e04485975f7f20bf"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0199.json",

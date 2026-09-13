@@ -67,5 +67,9 @@
   "final_approval_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0200-owner-final-acceptance.json",
     "integrity_sha256": "0200bb0200000000000000000000000000000000000000000000000000000200"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0200-independent-review.json",
+    "integrity_sha256": "da5b6cde033b4191c82821a817d7da5e139df04d52c2bd0e8c4ff7bce5279e09"
   }
 }
