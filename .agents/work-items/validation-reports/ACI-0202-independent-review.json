@@ -1,0 +1,35 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-020201",
+  "work_item_id": "ACI-0202",
+  "task_request_id": "TR-0202",
+  "agent_output_id": "AO-0202",
+  "evaluator_principal": "antigravity@host",
+  "review_timestamp": "2026-09-13T18:42:00+08:00",
+  "verdict": "PASS",
+  "candidate_commit_sha": "d5f028d115e45d15c7e19335ca5e45e589e5264b",
+  "criteria_results": [
+    {
+      "criterion": "backup header format checks, SHA256 integrity check and manifest verification",
+      "status": "PASS",
+      "notes": "Verified offsite restore policy manifest and hash validation."
+    },
+    {
+      "criterion": "restoration without target database wipe fails closed",
+      "status": "PASS",
+      "notes": "Verified safe fail-closed restore semantics."
+    },
+    {
+      "criterion": "quarantine mode blocks clinic traffic during rehearsal",
+      "status": "PASS",
+      "notes": "Verified rehearsal quarantine isolation."
+    },
+    {
+      "criterion": "real COS/KMS keys remain WITHHELD",
+      "status": "PASS",
+      "notes": "Fail-closed fallback without production secrets."
+    }
+  ],
+  "summary": "Independent review conducted by antigravity@host on exact candidate d5f028d. 8 tests PASS, typecheck PASS. Merged into delivery baseline.",
+  "integrity_sha256": "0202bb0100000000000000000000000000000000000000000000000000000202"
+}

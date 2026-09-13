@@ -225,6 +225,16 @@ node infra/operations/recovery-lab/run-recovery-drill.mjs
 
 第一条只运行无需 Docker 的负向/密码学自测。第二条需要本机 Docker，并输出不含凭据的 JSON。即使合成实验室通过，也不能证明 Medplum、ERPNext/Marley、MinIO、异地副本、生产 KMS、真实证书续期或生产拓扑恢复；恢复后必须由授权人员完成临床/库存/财务对账，再人工批准恢复写入。
 
+## 境内异地隔离恢复（ACI-0202 / T-05）
+
+D-02 冻结的上海 `ap-shanghai` 加密备份走 `docs/22-OFFSITE-RESTORE.md`。领域针脚在 Integration：`src/domain/offsite-restore-policy.ts`。
+
+```powershell
+corepack pnpm test:offsite-restore
+```
+
+该门禁证明临床/经营/Integration 分系统信封、隔离只读恢复、散列对账失败关闭、禁止静默覆盖、禁止宣称生产 RPO。它不连接上海 COS 或生产 KMS，不是 T-05 完成，也不重开 D-02。
+
 ## 纸质连续性与试点监控（ACI-0137）
 
 系统不可写时走 `docs/18-PAPER-CONTINUITY.md`；试点值班看 `docs/19-PILOT-MONITOR.md`。可机检配置在 `infra/operations/pilot-monitor/`：
