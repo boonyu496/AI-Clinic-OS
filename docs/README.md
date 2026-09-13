@@ -27,6 +27,7 @@
 | [22-OFFSITE-RESTORE.md](./22-OFFSITE-RESTORE.md)                                                         | DRAFT      | T-05 上海加密备份隔离恢复；不是 COS/KMS 已装配           |
 | [23-PRODUCTION-PLATFORM.md](./23-PRODUCTION-PLATFORM.md)                                                 | DRAFT      | T-06 成都生产平台物料清单；不是 CVM 已装配               |
 | [24-HISTORICAL-IMPORT.md](./24-HISTORICAL-IMPORT.md)                                                     | DRAFT      | T-07 空库起步历史导入闸；不是已授权真实迁移              |
+| [25-FIELD-WALKTHROUGH.md](./25-FIELD-WALKTHROUGH.md)                                                     | DRAFT      | T-08 现场走查目录；不是打印机 E2E                        |
 | [governance/MULTI-AI-COLLABORATION-PROTOCOL.md](./governance/MULTI-AI-COLLABORATION-PROTOCOL.md)         | BASELINE   | 多 AI 轮流开发总纲（在岗锁、防脱轨、评审分级、归档规范） |
 | [governance/HANDOFF-PROTOCOL.md](./governance/HANDOFF-PROTOCOL.md)                                       | BASELINE   | 三层交接协议与执行 AI 身份                               |
 | [governance/NEXT-TASK-ROADMAP.md](./governance/NEXT-TASK-ROADMAP.md)                                     | BASELINE   | 下一步任务推荐顺序                                       |

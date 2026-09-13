@@ -23,6 +23,8 @@
 | ACI-0203 | AWAITING_VALIDATION | cursor@host T-06 软件切片候选；成都 CVM 装配与 DNS 仍 WITHHELD；待非 cursor@host 独立复核。                                    |
 
 | ACI-0204 | AWAITING_VALIDATION | cursor@host T-07 软件切片候选；所有者最小集合与真实名单仍 WITHHELD；待非 cursor@host 独立复核。                                |
+
+| ACI-0205 | AWAITING_VALIDATION | cursor@host T-08 软件切片候选；现场接线与医生签字仍 WITHHELD；待非 cursor@host 独立复核。                                      |
 | ACI-0197 | ACCEPTED            | VR-019701 PASS（antigravity@host）；D-07 现在不定日期，先冻结规则；所有者最终验收并授权合入                                    |
 | ACI-0196 | ACCEPTED            | VR-019601 PASS（antigravity@host）；D-06B 设备无关，不绑定型号；所有者最终验收并授权合入                                       |
 | ACI-0195 | ACCEPTED            | VR-019501 PASS（antigravity@host）；D-06A 空库起步，暂不迁历史；所有者最终验收并授权合入                                       |
@@ -131,4 +133,8 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 1. 由非 `cursor@host` 主体独立复核 ACI-0204；确认未导入真实数据、未重开 D-06A、未把空库起步写成已迁移、未勾选 T-07 完成。
 2. ACI-0189～0197 冻结仍有效。T-01～T-06 若有隔离候选，保持独立复核，不得叠在本树上。
 3. T-08 须另开受控工单。真正开诊走第 13.1 节。
+
+1. 由非 `cursor@host` 主体独立复核 ACI-0205；确认未绑型号/SDK、未代医生签字、未勾选 T-08 完成。
+2. ACI-0189～0197 冻结仍有效。T-01～T-07 若有隔离候选，保持独立复核，不得叠在本树上。
+3. T-09/T-10 须另开受控工单。真正开诊走第 13.1 节。
 4. 未经另行书面授权禁止 push origin、deploy、改 DNS 或启动试点。

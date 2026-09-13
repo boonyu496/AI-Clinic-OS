@@ -30,6 +30,7 @@
     "test:migration-lab": "node scripts/migration-lab/run-migration-lab.mjs --self-test",
     "test:historical-import": "corepack pnpm --filter @ai-clinic/integration run test:historical-import",
     "test:p0-rehearsal": "node testing/rehearsal/run-p0-rehearsal.mjs --self-test",
+    "test:field-walkthrough": "corepack pnpm --filter @ai-clinic/integration run test:field-walkthrough",
     "test:pilot-monitor": "node infra/operations/pilot-monitor/run-pilot-monitor.mjs --self-test",
     "test:alert-ops": "corepack pnpm --filter @ai-clinic/integration run test:alert-ops",
     "test:go-live-decision": "node infra/operations/go-live-decision/run-go-live-decision.mjs --self-test",
