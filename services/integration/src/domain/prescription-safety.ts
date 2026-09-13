@@ -806,6 +806,23 @@ function evaluateAge(
   if (blocked.length > 0) {
     return blocked;
   }
+  if (age !== undefined && age < 18) {
+    const unwritten = input.lines.filter(
+      (line) => !pack.ageRules.some((rule) => rule.drugCode === line.drugCode),
+    );
+    if (unwritten.length > 0) {
+      return [
+        finding({
+          checkKind: "AGE",
+          outcome: "ABSTAIN",
+          code: "PEDIATRIC_RULE_UNWRITTEN",
+          message: "儿科场景未写入该药品年龄规则，不能视为已通过。",
+          drugCodes: unwritten.map((line) => line.drugCode),
+          lineIds: unwritten.map((line) => line.lineId),
+        }),
+      ];
+    }
+  }
   return [
     finding({
       checkKind: "AGE",
@@ -879,6 +896,27 @@ function evaluatePregnancy(
   if (blocked.length > 0) {
     return blocked;
   }
+  if (
+    input.patientContext.pregnancyLactation === "PREGNANT" ||
+    input.patientContext.pregnancyLactation === "LACTATING"
+  ) {
+    const unwritten = input.lines.filter(
+      (line) =>
+        !pack.pregnancyRules.some((rule) => rule.drugCode === line.drugCode),
+    );
+    if (unwritten.length > 0) {
+      return [
+        finding({
+          checkKind: "PREGNANCY_LACTATION",
+          outcome: "ABSTAIN",
+          code: "PREGNANCY_RULE_UNWRITTEN",
+          message: "妊娠或哺乳场景未写入该药品规则，不能视为已通过。",
+          drugCodes: unwritten.map((line) => line.drugCode),
+          lineIds: unwritten.map((line) => line.lineId),
+        }),
+      ];
+    }
+  }
   return [
     finding({
       checkKind: "PREGNANCY_LACTATION",
@@ -931,6 +969,23 @@ function evaluateOrgan(
   }
   if (blocked.length > 0) {
     return blocked;
+  }
+  if (status === "IMPAIRED") {
+    const unwritten = input.lines.filter(
+      (line) => !rules.some((rule) => rule.drugCode === line.drugCode),
+    );
+    if (unwritten.length > 0) {
+      return [
+        finding({
+          checkKind: kind,
+          outcome: "ABSTAIN",
+          code: `${kind}_RULE_UNWRITTEN`,
+          message: "脏器功能受损但该药品未写入肝肾规则，不能视为已通过。",
+          drugCodes: unwritten.map((line) => line.drugCode),
+          lineIds: unwritten.map((line) => line.lineId),
+        }),
+      ];
+    }
   }
   return [
     finding({

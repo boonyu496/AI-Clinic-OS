@@ -1,4 +1,5 @@
 import type { SafetyRulePack } from "../../domain/prescription-safety.js";
+import { productionSignedClinicP0CorePin } from "../../domain/safety-rule-pack-governance.js";
 import { withContentHash } from "./safety-rule-packs.js";
 
 /**
@@ -9,10 +10,12 @@ import { withContentHash } from "./safety-rule-packs.js";
  *
  * 明确更正：对乙酰氨基酚（PARACETAMOL）不是 NSAID；不得与布洛芬编为同类重复用药。
  */
-export const clinicP0CoreRulePackId = "clinic.p0.core";
-export const clinicP0CoreRulePackVersion = "1";
+export const clinicP0CoreRulePackId =
+  productionSignedClinicP0CorePin.rulePackId;
+export const clinicP0CoreRulePackVersion =
+  productionSignedClinicP0CorePin.rulePackVersion;
 export const clinicP0CoreV1ContentHash =
-  "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b";
+  productionSignedClinicP0CorePin.contentHash;
 
 const PENICILLINS = ["AMOXICILLIN", "AMOXICILLIN_CLAVULANATE"] as const;
 const CEPHALOSPORINS = [

@@ -1,0 +1,109 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0200a200-0200-4200-8200-0200a2000001",
+  "work_item_id": "ACI-0200",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "identity-governance",
+  "correlation_id": "0200a200-0200-4200-9200-0200a2000002",
+  "causation_id": "0200a200-0200-4200-a200-0200a2000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0200-t03-safety.json",
+        "integrity_sha256": "0200aa1100000000000000000000000000000000000000000000000000000200",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner asked to continue T-03; signed v1 JSON and hospital P&T remain withheld from change."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0200aa1100000000000000000000000000000000000000000000000000000200"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0200-owner-execution-authorization.json",
+      "integrity_sha256": "0200aa1200000000000000000000000000000000000000000000000000000200",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0200-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "signed_pack_unmodified_check"
+        ]
+      }
+    ]
+  },
+  "objective": "Deliver the T-03 software slice: pin the clinic-doctor-signed clinic.p0.core v1 hash, reject in-place mutation, and structured-abstain when pediatric, pregnancy, hepatic or renal rules are unwritten. Do not edit the signed JSON or claim T-03 complete.",
+  "non_goals": [
+    "Do not edit clinic-p0-core-v1.json",
+    "Do not reopen D-04 or invent a hospital pharmacy committee",
+    "Do not expand the 26-drug catalog in this work item",
+    "Do not start T-04 through T-10 in this work item",
+    "Do not merge, push, deploy, or self-accept"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Do not edit clinic-p0-core-v1.json",
+    "Do not reopen D-04 or require hospital P&T",
+    "Do not treat unwritten pediatric, pregnancy, hepatic or renal rules as PASS",
+    "Do not claim T-03 complete or PRODUCTION-READY",
+    "Do not perform final acceptance, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0200-owner-execution-authorization.json",
+      "integrity_sha256": "0200aa1200000000000000000000000000000000000000000000000000000200",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/HUMAN-DECISION-PACK.json",
+      "integrity_sha256": "98e9f6f33af5dd70c838cc1ca476e33202d8448b36d12bf87491fb744d92a323",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "domain gate that rejects in-place mutation of the signed v1 pin",
+    "engine abstention for unwritten pediatric, pregnancy, hepatic and renal cases",
+    "clinical-safety regression still blocking written fluoroquinolone/ACEI/hepatic/renal rules",
+    "adult catalog amoxicillin still PASS on the signed pack"
+  ],
+  "acceptance_criteria": [
+    "signed clinic-p0-core-v1.json is byte-identical to the delivery baseline",
+    "same version plus a different hash is REJECTED as in-place mutation",
+    "new version plus new hash without clinic-doctor confirmation is REJECTED",
+    "child, pregnant, hepatic-impaired and renal-impaired amoxicillin on v1 ABSTAIN",
+    "levofloxacin under 18 and enalapril in pregnancy remain BLOCKED",
+    "candidate records T-03 complete as WITHHELD and awaits a different AI reviewer"
+  ],
+  "fallback": "Discard the isolated candidate and keep the signed v1 pack with the previous engine behavior pending a new authorized work item.",
+  "integrity_sha256": "0200aa1300000000000000000000000000000000000000000000000000000200"
+}

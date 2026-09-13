@@ -1516,5 +1516,23 @@
   3. 等待所有者下一步指令或下一 AI 领取新任务。
 - 建议技能：`handoff`、`governance`。
 
+## 2026-09-13 10:00:00 +08:00｜cursor@host｜ACI-0200 T-03 软件切片候选（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`AWAITING_VALIDATION`（软件切片候选；不是独立复核，不是规则库已完备，不是 T-03 完成）
+- 任务目标：按所有者指令继续完成 T-03；本工单只做软件切片，不自动完成其余 T 项。
+- 完成结果：
+  1. 隔离工作树 `C:/Temp/aci0200-t03-safety`，分支 `cursor/aci-0200-t03-safety`，基线 `delivery/dlv00-clean-baseline@7ec7a63ef69567783bebd480a01d96483b343f3f`。
+  2. 生产针脚锁定已会签 `clinic.p0.core` v1；禁止原地改写；儿科/妊娠/肝肾未写入结构化弃答。未改 `clinic-p0-core-v1.json`。
+  3. 定向测试 5 files / 45 PASS；integration typecheck PASS；敏感日志扫描 PASS；治理三检 PASS（handoffs=71）。
+- 变更文件：见本隔离树 ACI-0200 相关文件；未改 `clinic-p0-core-v1.json`。
+- 数据归属/权限/审计/临床安全影响：Safety Engine 仍为确定性规则层；未写入规则不得 PASS；BLOCK 仍优先；评估不是签方。Medplum/ERP 事实源未改。
+- 阻塞或剩余风险：候选尚未 commit；目录扩充与新会签仍 WITHHELD。不得勾选 T-03 完成。
+- 下一步明确动作：
+  1. 非 `cursor@host`（预留 `antigravity@host`）独立复核隔离候选并签发 ValidationReport。
+  2. 所有者再决定是否授权 commit/合入。不得把本切片当生产规则库已完备。
+  3. T-01 / T-02 隔离候选仍待独立复核；T-04～T-08、T-10 另开受控工单。
+- 建议技能：`karpathy-guidelines`、`codebase-design`、`tdd`。
+
 
 
