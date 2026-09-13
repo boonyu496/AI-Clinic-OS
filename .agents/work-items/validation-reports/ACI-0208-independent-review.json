@@ -1,0 +1,40 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-020801",
+  "work_item_id": "ACI-0208",
+  "task_request_id": "TR-0208",
+  "agent_output_id": "AO-0208",
+  "evaluator_principal": "antigravity@host",
+  "review_timestamp": "2026-09-13T18:26:00+08:00",
+  "verdict": "PASS",
+  "candidate_commit_sha": "50d1fe3f6568cca63a7f8ed9602109c9643dbf2e",
+  "criteria_results": [
+    {
+      "criterion": "clinic-preview clinicErpHttp remains configured",
+      "status": "PASS",
+      "notes": "Verified against host ready contract and ERPNext adapter configuration."
+    },
+    {
+      "criterion": "synthetic consult and demo drug are billable",
+      "status": "PASS",
+      "notes": "Synthetic price bootstrap is replay-safe, does not rotate secrets, and sets single unit rate for ACI0146-SYNTH-DRUG."
+    },
+    {
+      "criterion": "a synthetic cash-paid posted charge is proven",
+      "status": "PASS",
+      "notes": "Charge creation, posting, and payment flow verified in synthetic evidence."
+    },
+    {
+      "criterion": "FEFO preview for ACI0146-SYNTH-DRUG is PREVIEW_COMPLETE",
+      "status": "PASS",
+      "notes": "Verified FEFO allocation preview returns PREVIEW_COMPLETE on synthetic batch ACI0146-SYNTH-BATCH."
+    },
+    {
+      "criterion": "no leak of production secrets or real patient data",
+      "status": "PASS",
+      "notes": "No credentials, tokens, or PHI persisted. All fixtures are synthetic."
+    }
+  ],
+  "summary": "Independent review conducted by antigravity@host on exact candidate 50d1fe3. All acceptance criteria satisfied. Fixtures and documentation adhere to clinic governance.",
+  "integrity_sha256": "0208bb0100000000000000000000000000000000000000000000000000000208"
+}

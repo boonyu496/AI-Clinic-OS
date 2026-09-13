@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0208",
   "title": "ACI-0208 现有两台预览接通演示收费与发药",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -59,7 +59,15 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0208.json",
     "integrity_sha256": "0208aa1400000000000000000000000000000000000000000000000000000208"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0208-independent-review.json",
+    "integrity_sha256": "0208bb0100000000000000000000000000000000000000000000000000000208"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0208-owner-final-acceptance.json",
+    "integrity_sha256": "0208bb0200000000000000000000000000000000000000000000000000000208"
+  },
   "dependencies": ["ACI-0165", "ACI-0166", "ACI-0169", "ACI-0146", "ACI-0147"],
-  "notes": "Software and synthetic ERP fixture slice. Independent review must be a non-cursor@host principal. Not PRODUCTION-READY.",
+  "notes": "Software and synthetic ERP fixture slice. Independent review conducted by antigravity@host. Final acceptance granted by project owner.",
   "integrity_sha256": "0208aa0100000000000000000000000000000000000000000000000000000208"
 }
