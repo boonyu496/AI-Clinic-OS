@@ -1,0 +1,106 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0209a209-0209-4209-8209-0209a2090001",
+  "work_item_id": "ACI-0209",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "requirements-governance",
+  "correlation_id": "0209a209-0209-4209-9209-0209a2090002",
+  "causation_id": "0209a209-0209-4209-a209-0209a2090003",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0209-r0-protect-candidate.json",
+        "integrity_sha256": "0209aa1100000000000000000000000000000000000000000000000000000209",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner directed execution of docs/28 R0."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0209aa1100000000000000000000000000000000000000000000000000000209"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0209-owner-execution-authorization.json",
+      "integrity_sha256": "0209aa1200000000000000000000000000000000000000000000000000000209",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0209-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "worktree_snapshot"
+        ]
+      }
+    ]
+  },
+  "objective": "Complete doctor-pilot remediation R0: snapshot the dirty main worktree, archive the existing cursor@host UI candidate onto a controlled branch from 270aa1e, and create the first R1 controlled tickets with human gates and rollback. Do not start secret-permission code.",
+  "non_goals": [
+    "Do not reset --hard, git clean, or overwrite the dirty tree",
+    "Do not migrate provider-secret APIs or authorization code",
+    "Do not merge, push, deploy, change DNS, or start a real pilot"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md",
+    "docs/README.md",
+    "docs/governance/**",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "apps/doctor-web/**",
+    "packages/design-tokens/tokens.css",
+    "infra/docker/cloud-test/**",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md"
+  ],
+  "forbidden_actions": [
+    "Do not attribute dirty UI files to a later implementation AI",
+    "Do not edit oidc-client.ts or services/integration",
+    "Do not perform final acceptance, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md",
+      "integrity_sha256": "0209aa1600000000000000000000000000000000000000000000000000000209",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0209-owner-execution-authorization.json",
+      "integrity_sha256": "0209aa1200000000000000000000000000000000000000000000000000000209",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "worktree snapshot with HEAD, remote and preview package pointer",
+    "controlled-branch SHA for the cursor@host UI candidate",
+    "ACI-0210 and ACI-0211 controlled tickets"
+  ],
+  "acceptance_criteria": [
+    "clean starting SHA 270aa1ea33aae1bb8a08afe01900e9612ba7a776 is recorded",
+    "UI candidate destination is an exact SHA on a controlled branch",
+    "first R1 tickets exist with human gates and rollback",
+    "no provider-secret runtime code changed",
+    "governance checks pass"
+  ],
+  "fallback": "Leave the UI files uncommitted on main, keep HEAD at 270aa1e, and stop before creating R1 tickets.",
+  "integrity_sha256": "0209aa1300000000000000000000000000000000000000000000000000000209"
+}

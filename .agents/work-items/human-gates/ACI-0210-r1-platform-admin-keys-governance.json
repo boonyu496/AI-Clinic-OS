@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0210-R1-PLATFORM-ADMIN-KEYS-GOVERNANCE",
+  "work_item_id": "ACI-0210",
+  "decision": "OWNER_D03_KEYS_VIA_PLATFORM_ADMIN_GOVERNANCE_AUTHORIZED",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T22:46:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation plus docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md section 2.1",
+  "owner_instruction_summary": "供应商密钥由平台管理员配置，不能交给诊所管理员。Execute the doctor-pilot remediation plan at high standard.",
+  "scope": "Append the owner key-ownership correction to the single D-03 entry, add ADR-031 for platform-admin secrets and cross-clinic operational capability, and sync RBAC/API/audit/test documents. Do not migrate runtime permission code in this work item.",
+  "constraints": [
+    "do not create a new D-03 markdown entry file",
+    "do not start /v1/clinic-admin/provider-secrets code migration in ACI-0210",
+    "PLATFORM_ADMIN must not gain patient, chart, prescription, recording or billing-detail read",
+    "runtime remains fail-closed until keys and approved consent exist",
+    "implementer must not self-accept, merge, push, or deploy"
+  ],
+  "integrity_sha256": "0210aa1100000000000000000000000000000000000000000000000000000210"
+}

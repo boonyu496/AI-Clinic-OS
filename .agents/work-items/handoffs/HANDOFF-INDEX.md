@@ -9,55 +9,58 @@
 
 ## 当前未关闭 WorkItem
 
-| Task ID  | WorkItem 状态       | 当前治理结论                                                                                                                   |
-| -------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| ACI-0208 | ACCEPTED            | VR-020801 PASS（antigravity@host）；演示收费过账与演示药 FEFO 预览；所有者最终验收并合入交付基线 |
-| ACI-0198 | ACCEPTED            | VR-019801 PASS（antigravity@host）；T-01 软件切片候选；成都生产 Dex 装配仍 WITHHELD；所有者最终验收并合入交付基线 |
-| ACI-0199 | ACCEPTED            | VR-019901 PASS（antigravity@host）；T-02 软件切片候选；真实 ASR / 生产告知全文仍 WITHHELD；所有者最终验收并合入交付基线 |
+| Task ID  | WorkItem 状态       | 当前治理结论                                                                                                                       |
+| -------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| ACI-0209 | AWAITING_VALIDATION | cursor@host R0：UI 候选 `9610c87`；干净起点 `270aa1e`；待非 cursor@host 独立复核                                                   |
+| ACI-0210 | AWAITING_VALIDATION | cursor@host R1 治理：D-03 密钥改 PLATFORM_ADMIN；ADR-031 Proposed；待非 cursor@host 独立复核                                       |
+| ACI-0211 | BLOCKED             | R1 密钥运行时；待 ACI-0210 独立复核且所有者接受 ADR-031                                                                            |
+| ACI-0208 | ACCEPTED            | VR-020801 PASS（antigravity@host）；演示收费过账与演示药 FEFO 预览；所有者最终验收并合入交付基线                                   |
+| ACI-0198 | ACCEPTED            | VR-019801 PASS（antigravity@host）；T-01 软件切片候选；成都生产 Dex 装配仍 WITHHELD；所有者最终验收并合入交付基线                  |
+| ACI-0199 | ACCEPTED            | VR-019901 PASS（antigravity@host）；T-02 软件切片候选；真实 ASR / 生产告知全文仍 WITHHELD；所有者最终验收并合入交付基线            |
 | ACI-0200 | ACCEPTED            | VR-020001 PASS（antigravity@host）；T-03 软件切片候选；已会签 v1 JSON 未改；儿科/妊娠/肝肾未写入弃答；所有者最终验收并合入交付基线 |
 
-| ACI-0201 | AWAITING_VALIDATION | cursor@host T-04 软件切片候选；生产监控通道仍 WITHHELD；待非 cursor@host 独立复核。                                            |
+| ACI-0201 | AWAITING_VALIDATION | cursor@host T-04 软件切片候选；生产监控通道仍 WITHHELD；待非 cursor@host 独立复核。 |
 
-| ACI-0202 | AWAITING_VALIDATION | cursor@host T-05 软件切片候选；上海 COS/KMS 仍 WITHHELD；待非 cursor@host 独立复核。                                           |
+| ACI-0202 | AWAITING_VALIDATION | cursor@host T-05 软件切片候选；上海 COS/KMS 仍 WITHHELD；待非 cursor@host 独立复核。 |
 
-| ACI-0203 | AWAITING_VALIDATION | cursor@host T-06 软件切片候选；成都 CVM 装配与 DNS 仍 WITHHELD；待非 cursor@host 独立复核。                                    |
+| ACI-0203 | AWAITING_VALIDATION | cursor@host T-06 软件切片候选；成都 CVM 装配与 DNS 仍 WITHHELD；待非 cursor@host 独立复核。 |
 
-| ACI-0204 | AWAITING_VALIDATION | cursor@host T-07 软件切片候选；所有者最小集合与真实名单仍 WITHHELD；待非 cursor@host 独立复核。                                |
+| ACI-0204 | AWAITING_VALIDATION | cursor@host T-07 软件切片候选；所有者最小集合与真实名单仍 WITHHELD；待非 cursor@host 独立复核。 |
 
-| ACI-0205 | AWAITING_VALIDATION | cursor@host T-08 软件切片候选；现场接线与医生签字仍 WITHHELD；待非 cursor@host 独立复核。                                      |
+| ACI-0205 | AWAITING_VALIDATION | cursor@host T-08 软件切片候选；现场接线与医生签字仍 WITHHELD；待非 cursor@host 独立复核。 |
 
-| ACI-0207 | AWAITING_VALIDATION | cursor@host T-10 软件切片候选；当前 RC 依赖审计上限 TESTED；镜像 digest/SBOM 仍 WITHHELD；待非 cursor@host 独立复核。          |
-| ACI-0197 | ACCEPTED            | VR-019701 PASS（antigravity@host）；D-07 现在不定日期，先冻结规则；所有者最终验收并授权合入                                    |
-| ACI-0196 | ACCEPTED            | VR-019601 PASS（antigravity@host）；D-06B 设备无关，不绑定型号；所有者最终验收并授权合入                                       |
-| ACI-0195 | ACCEPTED            | VR-019501 PASS（antigravity@host）；D-06A 空库起步，暂不迁历史；所有者最终验收并授权合入                                       |
-| ACI-0194 | ACCEPTED            | VR-019401 PASS（antigravity@host）；D-05 按现有小诊所规则冻结发药二次核验、收费退款与正式处方打印；所有者最终验收并授权合入    |
-| ACI-0193 | ACCEPTED            | VR-019301 PASS（antigravity@host）；D-03 准备启用录音/转写；运行时仍关；密钥后置管理员后台；所有者最终验收并授权合入           |
-| ACI-0192 | ACCEPTED            | VR-019201 PASS（antigravity@host）；D-01/D-02/D-04 已收束进同一份人类决策包单一入口；所有者最终验收并授权合入                  |
-| ACI-0191 | ACCEPTED            | VR-019101 PASS（antigravity@host）；D-04 当前 `clinic.p0.core` v1 hash 已由医生会签；目录外弃答；所有者最终验收并授权合入      |
-| ACI-0190 | ACCEPTED            | VR-019001 PASS（antigravity@host）；D-02 P0 运维模型已冻结（兼任、腾讯云标准条款、成都+上海加密备份、Dex）；所有者最终验收合入 |
-| ACI-0189 | ACCEPTED            | VR-018901 PASS（antigravity@host）；D-01 P0 人员模型已冻结（1 医+可选护士，可兼任）；所有者最终验收并授权合入                  |
-| ACI-0188 | ACCEPTED            | VR-018801 PASS（antigravity@host）；D-01 夜间升级链与任职授权事实已记录；所有者最终验收并授权合入                              |
-| ACI-0187 | ACCEPTED            | VR-018701 PASS（antigravity@host）；T-09 合成可靠性矩阵通过（收付款/outcome/签方审计恢复）；所有者最终验收并授权合入           |
-| ACI-0186 | ACCEPTED            | VR-018601 PASS（cursor@host）；所有者最终验收并授权本地 ff-only 合入；D-01/D-02/D-04 均未关闭；未 push/deploy                  |
-| ACI-0185 | ACCEPTED            | VR-018501 PASS（antigravity@host 独立复核）；所有者最终人工验收并授权本地合入交付基线；未 push/deploy                          |
-| ACI-0180 | ACCEPTED            | VR-018001 PASS（antigravity@host）；合成云认证 E2E 与跨系统对账通过；所有者正式签字批准最终验收与基线合入授权                  |
-| ACI-0181 | ACCEPTED            | VR-018101 PASS（antigravity@host）；P1 预约到诊切片通过；所有者正式签字批准最终验收与基线合入授权                              |
-| ACI-0182 | ACCEPTED            | VR-018201 PASS（antigravity@host）；OPS-01 随访任务最小闭环通过；所有者正式签字批准最终验收与基线合入授权                      |
-| ACI-0103 | AWAITING_VALIDATION | 已被后续正式病历链覆盖；无最终验收文件，不提升状态，待所有者决定归档处置                                                       |
-| ACI-0120 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                                         |
-| ACI-0121 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                                         |
-| ACI-0122 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                                         |
-| ACI-0123 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                                         |
-| ACI-0124 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                                         |
-| ACI-0135 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                                         |
-| ACI-0136 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                                         |
-| ACI-0137 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                                         |
-| ACI-0138 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状                                                                         |
-| ACI-0101 | DRAFT               | 历史差异冻结，不是可直接实施的新功能                                                                                           |
-| ACI-0104 | DRAFT               | 已被现行正式病历确认/补正链替代；保持阻断                                                                                      |
-| ACI-0106 | BLOCKED             | 远程治理需所有者单独授权；本候选不执行 push                                                                                    |
-| ACI-0105 | DONE                | 旧生命周期状态；不重开                                                                                                         |
-| ACI-0107 | DONE                | 旧生命周期状态；后续身份基线由 ACI-0143 持有                                                                                   |
+| ACI-0207 | AWAITING_VALIDATION | cursor@host T-10 软件切片候选；当前 RC 依赖审计上限 TESTED；镜像 digest/SBOM 仍 WITHHELD；待非 cursor@host 独立复核。 |
+| ACI-0197 | ACCEPTED | VR-019701 PASS（antigravity@host）；D-07 现在不定日期，先冻结规则；所有者最终验收并授权合入 |
+| ACI-0196 | ACCEPTED | VR-019601 PASS（antigravity@host）；D-06B 设备无关，不绑定型号；所有者最终验收并授权合入 |
+| ACI-0195 | ACCEPTED | VR-019501 PASS（antigravity@host）；D-06A 空库起步，暂不迁历史；所有者最终验收并授权合入 |
+| ACI-0194 | ACCEPTED | VR-019401 PASS（antigravity@host）；D-05 按现有小诊所规则冻结发药二次核验、收费退款与正式处方打印；所有者最终验收并授权合入 |
+| ACI-0193 | ACCEPTED | VR-019301 PASS（antigravity@host）；D-03 准备启用录音/转写；运行时仍关；密钥后置管理员后台；所有者最终验收并授权合入 |
+| ACI-0192 | ACCEPTED | VR-019201 PASS（antigravity@host）；D-01/D-02/D-04 已收束进同一份人类决策包单一入口；所有者最终验收并授权合入 |
+| ACI-0191 | ACCEPTED | VR-019101 PASS（antigravity@host）；D-04 当前 `clinic.p0.core` v1 hash 已由医生会签；目录外弃答；所有者最终验收并授权合入 |
+| ACI-0190 | ACCEPTED | VR-019001 PASS（antigravity@host）；D-02 P0 运维模型已冻结（兼任、腾讯云标准条款、成都+上海加密备份、Dex）；所有者最终验收合入 |
+| ACI-0189 | ACCEPTED | VR-018901 PASS（antigravity@host）；D-01 P0 人员模型已冻结（1 医+可选护士，可兼任）；所有者最终验收并授权合入 |
+| ACI-0188 | ACCEPTED | VR-018801 PASS（antigravity@host）；D-01 夜间升级链与任职授权事实已记录；所有者最终验收并授权合入 |
+| ACI-0187 | ACCEPTED | VR-018701 PASS（antigravity@host）；T-09 合成可靠性矩阵通过（收付款/outcome/签方审计恢复）；所有者最终验收并授权合入 |
+| ACI-0186 | ACCEPTED | VR-018601 PASS（cursor@host）；所有者最终验收并授权本地 ff-only 合入；D-01/D-02/D-04 均未关闭；未 push/deploy |
+| ACI-0185 | ACCEPTED | VR-018501 PASS（antigravity@host 独立复核）；所有者最终人工验收并授权本地合入交付基线；未 push/deploy |
+| ACI-0180 | ACCEPTED | VR-018001 PASS（antigravity@host）；合成云认证 E2E 与跨系统对账通过；所有者正式签字批准最终验收与基线合入授权 |
+| ACI-0181 | ACCEPTED | VR-018101 PASS（antigravity@host）；P1 预约到诊切片通过；所有者正式签字批准最终验收与基线合入授权 |
+| ACI-0182 | ACCEPTED | VR-018201 PASS（antigravity@host）；OPS-01 随访任务最小闭环通过；所有者正式签字批准最终验收与基线合入授权 |
+| ACI-0103 | AWAITING_VALIDATION | 已被后续正式病历链覆盖；无最终验收文件，不提升状态，待所有者决定归档处置 |
+| ACI-0120 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状 |
+| ACI-0121 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状 |
+| ACI-0122 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状 |
+| ACI-0123 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状 |
+| ACI-0124 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状 |
+| ACI-0135 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状 |
+| ACI-0136 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状 |
+| ACI-0137 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状 |
+| ACI-0138 | AWAITING_VALIDATION | 历史交接写为已验收，但交付基线缺最终验收文件；保持现状 |
+| ACI-0101 | DRAFT | 历史差异冻结，不是可直接实施的新功能 |
+| ACI-0104 | DRAFT | 已被现行正式病历确认/补正链替代；保持阻断 |
+| ACI-0106 | BLOCKED | 远程治理需所有者单独授权；本候选不执行 push |
+| ACI-0105 | DONE | 旧生命周期状态；不重开 |
+| ACI-0107 | DONE | 旧生命周期状态；后续身份基线由 ACI-0143 持有 |
 
 | Task ID  | WorkItem 状态       | 当前治理结论                                                                                                                         |
 | -------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
@@ -150,36 +153,40 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 ## 当前安全下一步
 
+1. 由非 `cursor@host` 主体独立复核 ACI-0209 与 ACI-0210；确认 UI 候选 SHA `9610c87`、干净起点 `270aa1e`、D-03 仍在单一入口、ADR-031 仍为 Proposed、未迁移密钥运行时代码。
+2. ACI-0211 保持 BLOCKED，直至 ACI-0210 复核通过且所有者接受 ADR-031。
+3. 未经另行书面授权禁止 merge、push origin、deploy、改 DNS 或启动试点。
+
 ## 当前安全下一步
 
 1. 推进后续 T-04 至 T-10 工作项。
 2. 保持独立复核与治理三检通过后合入。
 
-1. 由非 `cursor@host` 主体独立复核 ACI-0201；确认未接生产监控通道、未写电话号码、未重开 D-02、未勾选 T-04 完成。
-2. ACI-0189～0197 冻结仍有效。T-01/T-02/T-03 若有隔离候选，保持独立复核，不得叠在本树上。
-3. T-05 须另开受控工单。现场打印/扫码走查走 T-08。以后迁历史走新的 T-07。真正开诊走第 13.1 节。
+3. 由非 `cursor@host` 主体独立复核 ACI-0201；确认未接生产监控通道、未写电话号码、未重开 D-02、未勾选 T-04 完成。
+4. ACI-0189～0197 冻结仍有效。T-01/T-02/T-03 若有隔离候选，保持独立复核，不得叠在本树上。
+5. T-05 须另开受控工单。现场打印/扫码走查走 T-08。以后迁历史走新的 T-07。真正开诊走第 13.1 节。
 
-1. 由非 `cursor@host` 主体独立复核 ACI-0202；确认未连上海 COS/KMS、未宣称生产 RPO、未重开 D-02、未勾选 T-05 完成。
-2. ACI-0189～0197 冻结仍有效。T-01～T-04 若有隔离候选，保持独立复核，不得叠在本树上。
-3. T-06 须另开受控工单。现场打印/扫码走查走 T-08。以后迁历史走新的 T-07。真正开诊走第 13.1 节。
+6. 由非 `cursor@host` 主体独立复核 ACI-0202；确认未连上海 COS/KMS、未宣称生产 RPO、未重开 D-02、未勾选 T-05 完成。
+7. ACI-0189～0197 冻结仍有效。T-01～T-04 若有隔离候选，保持独立复核，不得叠在本树上。
+8. T-06 须另开受控工单。现场打印/扫码走查走 T-08。以后迁历史走新的 T-07。真正开诊走第 13.1 节。
 
-1. 由非 `cursor@host` 主体独立复核 ACI-0203；确认未 SSH 成都/北京主机、未改 DNS、未升预览站、未导入真实数据、未勾选 T-06 完成。
-2. ACI-0189～0197 冻结仍有效。T-01～T-05 若有隔离候选，保持独立复核，不得叠在本树上。
-3. T-07 须另开受控工单。现场打印/扫码走查走 T-08。真正开诊走第 13.1 节。
+9. 由非 `cursor@host` 主体独立复核 ACI-0203；确认未 SSH 成都/北京主机、未改 DNS、未升预览站、未导入真实数据、未勾选 T-06 完成。
+10. ACI-0189～0197 冻结仍有效。T-01～T-05 若有隔离候选，保持独立复核，不得叠在本树上。
+11. T-07 须另开受控工单。现场打印/扫码走查走 T-08。真正开诊走第 13.1 节。
 
-1. 由非 `cursor@host` 主体独立复核 ACI-0204；确认未导入真实数据、未重开 D-06A、未把空库起步写成已迁移、未勾选 T-07 完成。
-2. ACI-0189～0197 冻结仍有效。T-01～T-06 若有隔离候选，保持独立复核，不得叠在本树上。
-3. T-08 须另开受控工单。真正开诊走第 13.1 节。
+12. 由非 `cursor@host` 主体独立复核 ACI-0204；确认未导入真实数据、未重开 D-06A、未把空库起步写成已迁移、未勾选 T-07 完成。
+13. ACI-0189～0197 冻结仍有效。T-01～T-06 若有隔离候选，保持独立复核，不得叠在本树上。
+14. T-08 须另开受控工单。真正开诊走第 13.1 节。
 
-1. 由非 `cursor@host` 主体独立复核 ACI-0205；确认未绑型号/SDK、未代医生签字、未勾选 T-08 完成。
-2. ACI-0189～0197 冻结仍有效。T-01～T-07 若有隔离候选，保持独立复核，不得叠在本树上。
-3. T-09/T-10 须另开受控工单。真正开诊走第 13.1 节。
+15. 由非 `cursor@host` 主体独立复核 ACI-0205；确认未绑型号/SDK、未代医生签字、未勾选 T-08 完成。
+16. ACI-0189～0197 冻结仍有效。T-01～T-07 若有隔离候选，保持独立复核，不得叠在本树上。
+17. T-09/T-10 须另开受控工单。真正开诊走第 13.1 节。
 
-1. 由非 `cursor@host` 主体独立复核 ACI-0206；确认未重写 ACI-0187、未新建第二套 durable outbox、未宣称 live 注入已跑、未勾选 T-09 完成。
-2. ACI-0187 合成矩阵仍有效。真实 PostgreSQL/Medplum/ERPNext 故障注入须另开受控工单。
-3. T-01～T-08 / T-10 仍须各走隔离候选。真正开诊走第 13.1 节。
+18. 由非 `cursor@host` 主体独立复核 ACI-0206；确认未重写 ACI-0187、未新建第二套 durable outbox、未宣称 live 注入已跑、未勾选 T-09 完成。
+19. ACI-0187 合成矩阵仍有效。真实 PostgreSQL/Medplum/ERPNext 故障注入须另开受控工单。
+20. T-01～T-08 / T-10 仍须各走隔离候选。真正开诊走第 13.1 节。
 
-1. 由非 `cursor@host` 主体独立复核 ACI-0207；确认未把 ACI-0151/0152 当成当前 RC、未伪造 digest/SBOM、未宣称 PRODUCTION-READY、未勾选 T-10 完成。
-2. 镜像 digest、SBOM 与许可证清单须另开受控工单实际产出。
-3. T-01～T-09 仍须各走隔离候选。真正开诊走第 13.1 节。
-4. 未经另行书面授权禁止 push origin、deploy、改 DNS 或启动试点。
+21. 由非 `cursor@host` 主体独立复核 ACI-0207；确认未把 ACI-0151/0152 当成当前 RC、未伪造 digest/SBOM、未宣称 PRODUCTION-READY、未勾选 T-10 完成。
+22. 镜像 digest、SBOM 与许可证清单须另开受控工单实际产出。
+23. T-01～T-09 仍须各走隔离候选。真正开诊走第 13.1 节。
+24. 未经另行书面授权禁止 push origin、deploy、改 DNS 或启动试点。

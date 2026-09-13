@@ -1,0 +1,109 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0210a210-0210-4210-8210-0210a2100001",
+  "work_item_id": "ACI-0210",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "requirements-governance",
+  "correlation_id": "0210a210-0210-4210-9210-0210a2100002",
+  "causation_id": "0210a210-0210-4210-a210-0210a2100003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0210-r1-platform-admin-keys-governance.json",
+        "integrity_sha256": "0210aa1100000000000000000000000000000000000000000000000000000210",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner corrected D-03: provider secrets are PLATFORM_ADMIN only."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0210aa1100000000000000000000000000000000000000000000000000000210"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0210-owner-execution-authorization.json",
+      "integrity_sha256": "0210aa1200000000000000000000000000000000000000000000000000000210",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0210-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "human_decision_boundary_check"
+        ]
+      }
+    ]
+  },
+  "objective": "R1 governance slice: append the owner correction that only PLATFORM_ADMIN may submit, rotate, disable or test provider secrets into the existing D-03 section; add ADR-031 for platform principal, cross-clinic operational fields, secret ownership and clinic capability assignment; sync RBAC, integration, audit and test docs. Do not migrate runtime code.",
+  "non_goals": [
+    "Do not create D03-P0-*.md",
+    "Do not edit services/integration or doctor-web clinic-admin secret forms",
+    "Do not connect a real provider or collect keys",
+    "Do not grant PLATFORM_ADMIN patient or billing-detail access",
+    "Do not merge, push, deploy or self-accept"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/**",
+    "docs/adr/**",
+    "docs/README.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Do not start provider-secret code migration",
+    "Do not treat ADR-031 as Accepted without owner review",
+    "Do not perform final acceptance, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0210-owner-execution-authorization.json",
+      "integrity_sha256": "0210aa1200000000000000000000000000000000000000000000000000000210",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/HUMAN-DECISION-PACK.json",
+      "integrity_sha256": "d855bb6c982c131123605e9de1b9d526335860b3f9edd2ea6afd91fb040fcfc2",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "D-03 section 6 correction in the existing human decision pack",
+    "ADR-031 Proposed for platform-admin secrets and clinic capability",
+    "synced RBAC, API, audit and test documents"
+  ],
+  "acceptance_criteria": [
+    "D-03 remains in HUMAN-DECISION-PACK-D01-D02-D04.md section 6",
+    "no D03 split markdown file is created",
+    "PLATFORM_ADMIN owns secrets; CLINIC_ADMIN is desensitized status only",
+    "ADR-031 is Proposed and does not claim runtime already migrated",
+    "no services/integration permission code changed",
+    "Prettier, governance checks and sensitive-log scan pass"
+  ],
+  "fallback": "Keep ACI-0193 D-03 clinic-admin key wording and leave ACI-0211 blocked.",
+  "integrity_sha256": "0210aa1300000000000000000000000000000000000000000000000000000210"
+}

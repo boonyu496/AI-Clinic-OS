@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0211-EXEC-20260913",
+  "work_item_id": "ACI-0211",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T22:46:00+08:00",
+  "authorization_source": "docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md R1 sequencing",
+  "owner_instruction_summary": "R1 code migration is scheduled after governance correction; not authorized to start in this session.",
+  "scope": "Create the blocked R1 code ticket only. Do not implement routes, migrations or UI in ACI-0211 until ACI-0210 clears independent review and ADR-031 is accepted.",
+  "authorized_actions": ["create the blocked ACI-0211 work item and handoff"],
+  "not_authorized": [
+    "changing PROVIDER_SECRET_MANAGE runtime authorization",
+    "moving /v1/clinic-admin/provider-secrets in this session",
+    "collecting provider keys",
+    "merge, push, deploy, or implementer final acceptance"
+  ],
+  "final_acceptance_gate": "ACI-0211 must remain BLOCKED until a non-cursor@host reviewer clears ACI-0210 and the owner accepts ADR-031.",
+  "integrity_sha256": "0211aa1200000000000000000000000000000000000000000000000000000211"
+}

@@ -1,0 +1,136 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0210a210-0210-4210-b210-0210a2100010",
+  "work_item_id": "ACI-0210",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "requirements-governance",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0210a210-0210-4210-9210-0210a2100002",
+  "causation_id": "0210a210-0210-4210-8210-0210a2100001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0210-r1-platform-admin-keys-governance.json",
+        "integrity_sha256": "0210aa1100000000000000000000000000000000000000000000000000000210",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner corrected D-03: provider secrets are PLATFORM_ADMIN only."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0210aa1100000000000000000000000000000000000000000000000000000210"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+      "integrity_sha256": "0210aa1800000000000000000000000000000000000000000000000000000210",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://docs/adr/ADR-031-PLATFORM-ADMIN-PROVIDER-SECRETS-AND-CLINIC-CAPABILITY.md",
+      "integrity_sha256": "0210aa1900000000000000000000000000000000000000000000000000000210",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0210-self-validation.md",
+      "integrity_sha256": "0210aa1700000000000000000000000000000000000000000000000000000210",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0210-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "human_decision_boundary_check"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0210 appends the owner correction that only PLATFORM_ADMIN may manage provider secrets into the existing D-03 section, adds ADR-031 as Proposed, and syncs RBAC/API/audit/test docs. Runtime clinic-admin secret writes remain until ACI-0211. This is not go-live and not an accepted ADR.",
+  "artifacts": [
+    {
+      "kind": "decision",
+      "uri": "repo://docs/adr/ADR-031-PLATFORM-ADMIN-PROVIDER-SECRETS-AND-CLINIC-CAPABILITY.md",
+      "integrity_sha256": "0210aa1900000000000000000000000000000000000000000000000000000210",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+      "integrity_sha256": "0210aa1800000000000000000000000000000000000000000000000000000210",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "D03KeysViaPlatformAdmin@ACI-0210",
+    "ADR031PlatformAdminSecretsProposed@ACI-0210"
+  ],
+  "risk_and_fallback": "Reviewers may confuse the documentation contract with runtime. Runtime still allows CLINIC_ADMIN writes until ACI-0211. Fallback is revert section 6 and ADR-031.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-cursor@host reviewer confirms D-03 stays in the single pack",
+      "reviewer confirms ADR-031 is Proposed and no secret-permission code migrated",
+      "reviewer confirms PLATFORM_ADMIN cannot read patients"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not yet issued",
+      "ADR-031 not owner-accepted",
+      "ACI-0211 remains BLOCKED"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0210-owner-execution-authorization.json",
+        "integrity_sha256": "0210aa1200000000000000000000000000000000000000000000000000000210",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Governance slice execution only; not ADR acceptance, merge or production."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "9de3d5f4038314341b5d082ebdacb3a5a2a0821c2f4c0b3c9809b50edc61c319",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "693b9c8f0fe6389dc251fdd04d421b3e69d4fb3f3aa1fe550d3106a01b4801f9",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "f15585ad5c758ecff78e8538b2dd99c1bd4a9d4b4045ce5da1f602b26a79570e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0210aa1400000000000000000000000000000000000000000000000000000210"
+}

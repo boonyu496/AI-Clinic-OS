@@ -19,6 +19,7 @@
 | `codex@host`       | Codex CLI       | 主机      |
 | `codex@vm`         | Codex CLI       | VM 虚拟机 |
 | `antigravity@host` | Antigravity     | 主机      |
+| `cursor@host`      | Cursor          | 主机      |
 
 - 主机与 VM **共享同一份磁盘工作树**（同一个仓库目录）。因此任何时刻对该工作树的改动会被所有工具立即看到，冲突风险来自"同时改动"，而不是"同步延迟"。
 - 新增 AI 或改变运行位置时，先在本表登记统一身份，再开始工作。

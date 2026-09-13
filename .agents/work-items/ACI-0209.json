@@ -1,0 +1,65 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0209",
+  "title": "R0 保护 Cursor 医生端候选并建立试用修复工单",
+  "construction_phase": "GOVERNANCE",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "按 docs/28 R0 保护 cursor@host 未提交 Doctor Web 候选，固定干净起始 SHA 270aa1e，并建立 R1 受控工单与回退。不开始密钥权限代码迁移。",
+  "non_goals": [
+    "不 reset --hard / git clean / 覆盖式合并",
+    "不迁移 provider-secret 运行时代码",
+    "不 merge、push、deploy、改 DNS 或启动真实试点"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md",
+    "docs/README.md",
+    "docs/governance/**",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "apps/doctor-web/**",
+    "packages/design-tokens/tokens.css",
+    "infra/docker/cloud-test/**",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md"
+  ],
+  "forbidden_actions": [
+    "禁止把脏 UI 改动归因给后续实施 AI",
+    "禁止修改 oidc-client.ts 或 services/integration",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "clean starting SHA 270aa1e is recorded",
+    "UI candidate has an exact SHA on a controlled branch",
+    "ACI-0210 and ACI-0211 tickets exist with gates and rollback",
+    "no provider-secret runtime code changed"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0209-r0-protect-candidate.json",
+    "integrity_sha256": "0209aa1100000000000000000000000000000000000000000000000000000209"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0209.json",
+    "integrity_sha256": "0209aa1300000000000000000000000000000000000000000000000000000209"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0209-owner-execution-authorization.json",
+    "integrity_sha256": "0209aa1200000000000000000000000000000000000000000000000000000209"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0209.json",
+    "integrity_sha256": "0209aa1400000000000000000000000000000000000000000000000000000209"
+  },
+  "notes": "R0 archive only. Independent review must be a non-cursor@host principal.",
+  "integrity_sha256": "0209aa0100000000000000000000000000000000000000000000000000000209"
+}

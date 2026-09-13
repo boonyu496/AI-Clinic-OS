@@ -1,0 +1,57 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0211",
+  "title": "R1 代码：平台管理员密钥 API 与旧诊所写入口关闭",
+  "construction_phase": "API",
+  "status": "BLOCKED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "iam-audit",
+  "objective": "在 ACI-0210 独立复核且 ADR-031 被所有者接受之后，把供应商密钥写 API 迁到平台管理员命名空间，拆分服务端动作，并让旧诊所管理员写入口稳定拒绝。",
+  "non_goals": [
+    "不在 ACI-0210 完成前改运行时代码",
+    "不把旧写入口留作兼容后门",
+    "不让 GET/日志/浏览器回显密钥",
+    "不授予 PLATFORM_ADMIN 临床读取"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "apps/doctor-web/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止在 ACI-0210 复核前修改授权代码",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "status remains BLOCKED until ACI-0210 independent review",
+    "no runtime files change in the R0/R1-governance session"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0211-r1-provider-secret-code.json",
+    "integrity_sha256": "0211aa1100000000000000000000000000000000000000000000000000000211"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0211.json",
+    "integrity_sha256": "0211aa1300000000000000000000000000000000000000000000000000000211"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0211-owner-execution-authorization.json",
+    "integrity_sha256": "0211aa1200000000000000000000000000000000000000000000000000000211"
+  },
+  "notes": "Blocked on ACI-0210. Do not implement in this session.",
+  "integrity_sha256": "0211aa0100000000000000000000000000000000000000000000000000000211"
+}

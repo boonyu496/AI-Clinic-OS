@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0209-R0-PROTECT-CANDIDATE",
+  "work_item_id": "ACI-0209",
+  "decision": "OWNER_DOCTOR_PILOT_REMEDIATION_R0_AUTHORIZED",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T22:46:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "请根据28-DOCTOR-PILOT-REMEDIATION-PLAN.md文档的修复计划执行修复，一定要高标准执行。",
+  "scope": "Execute R0 of the doctor-pilot remediation plan: snapshot the dirty tree, archive the existing cursor@host UI candidate onto a controlled branch, and create the first R1 controlled work items. Do not reset --hard, clean, merge, push, deploy, or start provider-secret code migration.",
+  "constraints": [
+    "one AI on duty",
+    "do not attribute dirty UI files to later implementation AIs",
+    "do not start R1 secret-permission code until D-03 is corrected in the single human decision pack and ADR-031 exists",
+    "high-risk candidates stop at AWAITING_VALIDATION",
+    "implementer must not self-accept, merge, push, or deploy"
+  ],
+  "integrity_sha256": "0209aa1100000000000000000000000000000000000000000000000000000209"
+}

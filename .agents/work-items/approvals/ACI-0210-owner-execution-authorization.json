@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0210-EXEC-20260913",
+  "work_item_id": "ACI-0210",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T22:46:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation plus docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md section 2.1",
+  "owner_instruction_summary": "供应商密钥由平台管理员配置，不能交给诊所管理员。",
+  "scope": "R1 governance slice only: D-03 single-entry correction, ADR-031, and documentation sync for RBAC, integration contract, audit and tests.",
+  "authorized_actions": [
+    "append the 2026-09-13 key-ownership correction to HUMAN-DECISION-PACK-D01-D02-D04.md section 6",
+    "add docs/adr/ADR-031-PLATFORM-ADMIN-PROVIDER-SECRETS-AND-CLINIC-CAPABILITY.md as Proposed",
+    "sync docs/05-INTEGRATION-CONTRACT.md, docs/09-RBAC-PERMISSIONS.md, docs/10-AUDIT-SPEC.md and docs/16-TEST-STRATEGY.md"
+  ],
+  "not_authorized": [
+    "editing services/integration authorization or clinic-admin routes",
+    "connecting a real ASR or LLM provider or collecting API keys",
+    "creating D03-P0-*.md",
+    "granting PLATFORM_ADMIN clinical or financial record access",
+    "merge, push, deploy, or implementer final acceptance"
+  ],
+  "final_acceptance_gate": "A non-cursor@host reviewer must confirm D-03 still lives in the single pack, ADR-031 is Proposed not silently Accepted, no secret bytes were introduced, and no provider-secret code migrated.",
+  "integrity_sha256": "0210aa1200000000000000000000000000000000000000000000000000000210"
+}

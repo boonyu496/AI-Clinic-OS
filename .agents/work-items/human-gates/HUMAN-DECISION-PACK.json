@@ -20,7 +20,7 @@
   "decisions": {
     "D-01": "STAFFING_MODEL_FROZEN_DO_NOT_REOPEN",
     "D-02": "OPS_MODEL_FROZEN_DO_NOT_REOPEN_NO_DEPLOYMENT_AUTHORIZATION",
-    "D-03": "ENABLE_LATER_RUNTIME_LOCKED_KEYS_VIA_ADMIN_BACKEND_DO_NOT_REOPEN_NOT_GO_LIVE",
+    "D-03": "ENABLE_LATER_RUNTIME_LOCKED_KEYS_VIA_PLATFORM_ADMIN_DO_NOT_REOPEN_NOT_GO_LIVE",
     "D-04": "CLINIC_DOCTOR_SIGNED_THIS_HASH_DO_NOT_REOPEN_NOT_GO_LIVE",
     "D-05": "EXISTING_SOLO_RULES_FROZEN_DO_NOT_REOPEN_NOT_GO_LIVE",
     "D-06A": "EMPTY_START_NO_HISTORICAL_IMPORT_DO_NOT_REOPEN_NOT_GO_LIVE",
@@ -28,14 +28,19 @@
     "D-07": "PILOT_NOT_NOW_RULES_FROZEN_DO_NOT_REOPEN_NOT_GO_LIVE"
   },
   "d03": {
-    "work_item_id": "ACI-0193",
+    "work_item_id": "ACI-0210",
     "intent": "ENABLE_RECORDING_AND_TRANSCRIPTION_LATER",
     "runtime": "LOCKED_FAIL_CLOSED",
-    "keys": "CLINIC_ADMIN_BACKEND_TO_SERVER_SIDE_STORE_NOT_NOW",
+    "keys": "PLATFORM_ADMIN_ONLY_SERVER_SIDE_STORE_NOT_NOW",
+    "clinic_admin": "DESENSITIZED_CAPABILITY_STATUS_ONLY",
+    "historical_intent_work_item_id": "ACI-0193",
+    "runtime_code_migration_work_item_id": "ACI-0211",
+    "runtime_code_migration": "BLOCKED_UNTIL_ADR031_ACCEPTED",
     "processing_location": "CHINA_ONLY",
     "audio_retention": "NOT_INDEFINITE_DELETE_AFTER_TRANSCRIBE_OR_SHORT_WINDOW",
     "consent_text": "REQUIRED_BEFORE_REAL_PATIENT_USE_OWNER_MUST_APPROVE_VERSION_HASH",
     "ai_cannot_sign": true,
+    "platform_admin_clinical_read": "FORBIDDEN",
     "platform_credentials_in_web_form": "FORBIDDEN"
   },
   "d05": {

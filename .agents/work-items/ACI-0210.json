@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0210",
+  "title": "R1 治理：D-03 平台管理员密钥修正与跨诊所能力 ADR",
+  "construction_phase": "GOVERNANCE",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "在唯一人类决策包追加所有者修正：供应商密钥只由 PLATFORM_ADMIN 配置；新增 ADR-031；同步 RBAC/API/审计/测试文档。本工单不迁移运行时权限代码。",
+  "non_goals": [
+    "不新建 D03-P0-*.md",
+    "不修改 services/integration 授权或诊所管理员密钥路由",
+    "不接真实 Provider、不收集密钥",
+    "不授予 PLATFORM_ADMIN 患者或收费明细读取",
+    "不 merge、push、deploy 或自我最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/**",
+    "docs/adr/**",
+    "docs/README.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止开始密钥权限代码迁移",
+    "禁止把 ADR-031 写成已 Accepted",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "D-03 remains in the single human decision pack section 6",
+    "PLATFORM_ADMIN owns secrets; CLINIC_ADMIN is desensitized status only",
+    "ADR-031 is Proposed with migration and rollback",
+    "RBAC, API, audit and test docs describe the split actions",
+    "no runtime authorization code changed"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0210-r1-platform-admin-keys-governance.json",
+    "integrity_sha256": "0210aa1100000000000000000000000000000000000000000000000000000210"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0210.json",
+    "integrity_sha256": "0210aa1300000000000000000000000000000000000000000000000000000210"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0210-owner-execution-authorization.json",
+    "integrity_sha256": "0210aa1200000000000000000000000000000000000000000000000000000210"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0210.json",
+    "integrity_sha256": "0210aa1400000000000000000000000000000000000000000000000000000210"
+  },
+  "notes": "Governance slice only. ADR-031 stays Proposed. Independent review must be a non-cursor@host principal.",
+  "integrity_sha256": "0210aa0100000000000000000000000000000000000000000000000000000210"
+}

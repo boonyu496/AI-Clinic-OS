@@ -1,0 +1,90 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0211a211-0211-4211-8211-0211a2110001",
+  "work_item_id": "ACI-0211",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "iam-audit",
+  "correlation_id": "0211a211-0211-4211-9211-0211a2110002",
+  "causation_id": "0211a211-0211-4211-a211-0211a2110003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0211-r1-provider-secret-code.json",
+        "integrity_sha256": "0211aa1100000000000000000000000000000000000000000000000000000211",
+        "classification": "NO_PATIENT_DATA",
+        "note": "R1 runtime migration is blocked until ACI-0210 clears."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0211aa1100000000000000000000000000000000000000000000000000000211"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0211-owner-execution-authorization.json",
+      "integrity_sha256": "0211aa1200000000000000000000000000000000000000000000000000000211",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0211-WAIT-FOR-ACI0210",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_OR_REJECT",
+        "evidence_kinds": [
+          "aci0210_independent_validation_report",
+          "adr031_owner_acceptance"
+        ]
+      }
+    ]
+  },
+  "objective": "After ACI-0210 is independently reviewed and ADR-031 is accepted, migrate provider-secret write APIs from clinic-admin to platform-admin, split server actions, keep clinic status desensitized, and fail-close the old write path. This ticket starts BLOCKED.",
+  "non_goals": [
+    "Do not implement in the same session as ACI-0210",
+    "Do not leave the old write API as a compatibility backdoor",
+    "Do not echo secret bytes in GET, logs or browser storage",
+    "Do not grant PLATFORM_ADMIN clinical reads"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "apps/doctor-web/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Do not start until ACI-0210 is independently reviewed",
+    "Do not perform final acceptance, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0211-owner-execution-authorization.json",
+      "integrity_sha256": "0211aa1200000000000000000000000000000000000000000000000000000211",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": ["blocked work item until ACI-0210 clears"],
+  "acceptance_criteria": [
+    "work item status remains BLOCKED until ACI-0210 independent review",
+    "no runtime authorization files are changed in the R0/R1-governance session"
+  ],
+  "fallback": "Keep ACI-0199 clinic-admin secret write path until a later authorized ticket.",
+  "integrity_sha256": "0211aa1300000000000000000000000000000000000000000000000000000211"
+}

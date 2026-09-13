@@ -1768,3 +1768,230 @@
   3. 浏览器子智能体实测访问 `https://clinic-preview.boonai.cn/`，截图核验成功：页面正常显示【使用员工账号登录】按钮（绿色 primary 按钮），问题彻底解决！
 - 变更文件：`apps/doctor-web/src/auth/oidc-client.ts`、`AI-HANDOFF.md`。
 - 下一步明确动作：推送到 GitHub origin。
+
+
+## 2026-09-13 19:30 +08:00｜cursor@host｜只读排查：新 Figma UI 未出现在当前 Web 的原因
+
+- 执行 AI 身份：`cursor@host`
+- 状态：分析完成（只读；无产品代码改动；不提升实现/测试等级）
+- 任务目标：响应所有者截图问询「为什么新构建的 UI 没有展示出来，现在的 web 还是原来的 UI」。
+- 完成结果：
+  1. 当前浏览器看到的是 `main` 上的旧工作台壳（`WorkspaceChrome` + `DoctorWorkspaceView`）：浅色侧栏圆点导航、「接诊看板 / 病历采集 / L4 安全处方 / 随访」、`DAILY COMMAND CENTER`。与截图一致。
+  2. 今天下午接到产品里的 Figma 融合版（深色侧栏、导航「今日接诊 / 患者 / 药品 / 收费发药 / 诊所设置」）**没有留在 `main`**。约 18:27 被归档到本地分支 `cursor/figma-fusion-v2-prototype`（commit `3859bca`），随后工作树回到模块化主线，以免覆盖已闭环的组件测试、`StaffAuthShell` 与 E2E。
+  3. `main` 上唯一合入的视觉产物是 `d095b99` 的图标文件 `apps/doctor-web/src/assets/figma/*`；`WorkspaceChrome.tsx` 仍渲染 `nav-dot`，**从未 import 这些图标**，因此构建/热更新后外观不会变。
+  4. 本机 `http://127.0.0.1:5173/` Vite 开发服自 14:47 持续运行，18:49 HMR 已切回主线模块文件，故刷新后仍是旧 UI。线上预览站部署的是 `main` 产物 `index-DAS1iC9R.js`，同样不会出现融合版。
+  5. 该原型分支目前只有本地引用，`origin` 上没有 `cursor/figma-fusion-v2-prototype`。
+- 变更文件：仅 `AI-ONDUTY.md`、`AI-HANDOFF.md`（交接）。
+- 数据归属/权限/审计/临床安全影响：无。未改临床确认、患者匹配、租户隔离或审计路径。
+- 阻塞或剩余风险：融合版若整分支检出，会用单文件 `App.tsx` 覆盖当前模块化工作台；且该分支尚未推远程，仅存在于本机。
+- 下一步明确动作：由项目所有者决定是否（a）先把原型分支推到 origin 做备份；（b）另开工单，以组件化方式把 Figma 壳合入 `WorkspaceChrome`，而不是整分支覆盖 `main`。
+- 建议技能：`figma-design-to-code`、`codebase-design`。
+
+
+## 2026-09-13 19:52 +08:00｜cursor@host｜原型分支远程备份 + Figma 工作台壳组件化合入 main（不部署预览站）
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`TESTED`（doctor-web 15 files / 83 tests PASS；design-tokens 4 PASS；本地 5173 浏览器走查通过）。**未部署** clinic-preview，不提升为 INTEGRATION-VERIFIED / PRODUCTION-READY。
+- 任务目标：按所有者确认，将 Figma 融合版以组件化方式接到现有 `WorkspaceChrome`，且不得与 antigravity@host 刚部署的预览站登录修复冲突。
+- 完成结果：
+  1. 已把本地原型分支推到 `origin/cursor/figma-fusion-v2-prototype`（`3859bca`）做备份；未开 PR、未合入 main 单文件原型。
+  2. 在 `main` 工作树把 Figma 色板与深色侧栏接到 `packages/design-tokens/tokens.css` 与 `WorkspaceChrome`：导航仍是「接诊看板 / 病历采集 / L4 安全处方 / 随访」，只把未使用的 Figma 图标真正渲染出来。
+  3. **未改** `apps/doctor-web/src/auth/oidc-client.ts`；**未登录、未覆盖** `82.156.85.60:/opt/clinic-preview/current`。预览站仍是 antigravity 部署的 `index-DAS1iC9R.js` 登录修复。
+  4. 本机 `http://127.0.0.1:5173/` 以医生走查进入后，侧栏已是深色 Figma 壳 + 图标；字号档位与直接接诊入口仍在。
+- 变更文件：`packages/design-tokens/tokens.css`、`apps/doctor-web/src/workspace/WorkspaceChrome.tsx`、`apps/doctor-web/src/styles.css`、`apps/doctor-web/src/App.test.tsx`、`apps/doctor-web/index.html`、`AI-ONDUTY.md`、`AI-HANDOFF.md`。
+- 实际检查：`pnpm --filter @ai-clinic/design-tokens test` 4 PASS；`pnpm --filter @ai-clinic/doctor-web run test` 83 PASS；`tsc --noEmit` 通过；浏览器走查 5173。未跑 E2E，未打生产包上传。
+- 数据归属/权限/审计/临床安全影响：导航文案与权限模型未改；StaffAuthShell / OIDC 登录路径未改；AI 草稿区补了紫色底以区分 `DRAFT_AI_GENERATED`，不改变确认语义。
+- 阻塞或剩余风险：40 屏原型仍在独立分支，首页「今日患者表」等尚未组件化合入；本地无 OIDC 环境变量时登录页仍显示「员工登录暂不可用」，需走查角色进入，这与预览站 Dex 回退无关。
+- 下一步明确动作：所有者确认是否提交 main 上的壳层改动；若要预览站也看到新壳，需**另一次**授权部署，不能覆盖当前登录修复包除非同包包含 OIDC 回退。
+- 建议技能：`handoff`。
+
+
+## 2026-09-13 20:10 +08:00｜cursor@host｜Figma 03 医生首页接到 WorkspaceChrome（不部署预览站）
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`TESTED`（`pnpm --filter @ai-clinic/doctor-web run test` 15 files / 83 PASS；`tsc --noEmit` PASS；本地 5173 以医生走查截图对照 Figma `57:61`）。**未提交、未部署** clinic-preview。不提升为 INTEGRATION-VERIFIED / PRODUCTION-READY。
+- 任务目标：回答并修复「127.0.0.1:5173 不是 Figma 设计页」——画布 `57:58` 是整套融合版 v2；落地屏是 **03 医生首页 `57:61`**。把该屏接到现有模块化工作台，而不是检出单文件原型分支覆盖 main。
+- 完成结果：
+  1. 医生侧栏改为 Figma 五项：今日接诊、患者、药品、收费发药、诊所设置；去掉医生端「临床接诊 / 发药与库存 / 诊所经营」视角切换。
+  2. 新增 `DoctorTodayHome.tsx`：问候 + `＋ 直接接诊`、四 KPI、今日患者表、紫色 AI 交班摘要（仅供参考）、今日提醒。不渲染 Figma 演示患者（李明 / 演示患者 A–D）。
+  3. **未改** `apps/doctor-web/src/auth/oidc-client.ts`；**未登录、未覆盖** `82.156.85.60:/opt/clinic-preview/current`。
+  4. 登录页仍是 `StaffAuthShell` + 本地走查角色（Figma 01/02 不在本切片）。本地未起 integration API 时 KPI/表格会显示「暂不可用」或 JSON 解析失败，这是数据路径，不是首页结构。
+- 变更文件：`apps/doctor-web/src/workspace/DoctorTodayHome.tsx`（新）、`WorkspaceChrome.tsx`、`DoctorWorkspaceView.tsx`、`workspace-model.ts`、`ClinicAdminWorkspaceView.tsx`、`DispenseWorkspaceView.tsx`、`App.tsx`、`App.test.tsx`、`styles.css`、`apps/doctor-web/index.html`、`packages/design-tokens/tokens.css`、`AI-ONDUTY.md`、`AI-HANDOFF.md`。
+- 实际检查：doctor-web 83 PASS；typecheck PASS；浏览器走查 5173 医生首页。未跑 E2E；未打生产包；未部署预览站。
+- 数据归属/权限/审计/临床安全影响：今日任务板仍是工作视图，不是病历事实源。未改临床确认、患者匹配、租户隔离、签方或发药权限。走查横幅仍标明本地演示视角。
+- 阻塞或剩余风险：改动未提交；40 屏其余帧（登录、接诊、患者目录、收费发药合屏）未做；本地 API 未起时首页数据区会报错。
+- 下一步明确动作：所有者决定是否提交；下一屏需指定（01/02 登录视觉或 04 接诊）。不要覆盖 antigravity 的 clinic-preview 登录修复。
+- 建议技能：`figma-design-to-code`、`handoff`。
+
+
+## 2026-09-13 20:30 +08:00｜cursor@host｜对照 5173 与 Figma 03 修医生首页壳层差距
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`TESTED`（`pnpm --filter @ai-clinic/doctor-web run test` 15 files / 83 PASS；`tsc --noEmit` PASS；浏览器走查 5173 以医生进入后截图对照 Figma `57:61`）。**未提交、未部署** clinic-preview。
+- 任务目标：用户提供 5173 截图与 Figma 截图，要求自行开浏览器看差距并修。不编造李明 / 演示患者 A–D。
+- 完成结果：
+  1. 工具条：字号控件改为「字号 标准 / 大号 / 特大」；时钟格式 `2026-09-13  星期日  HH:mm`；用户为 `陈医生⌄`（`aria-label` 仍为退出登录）；走查横幅收到工具条下方细条，不再顶开主列。
+  2. 首页：KPI 标签「今日患者」；空/错态显示「暂无」+「暂不可用」芯片，不再把 `Unexpected end of JSON input` 画进主区；表格表头始终在；临床说明在表底；提醒改为编号色条；去掉嵌套库存 Card。
+  3. 侧栏增加 `Patient Slice v0.2`。侧栏图标仍用仓库内 Figma SVG，外框 `calc(22px * var(--font-scale))`。
+  4. **未改** `oidc-client.ts`；**未部署** clinic-preview。
+- 变更文件：`DoctorTodayHome.tsx`、`WorkspaceChrome.tsx`、`clinical-readiness.tsx`、`FontScaleControl.tsx`、`AppInventoryRemindersPanel.tsx`、`styles.css`、`App.test.tsx`、`packages/design-tokens/tokens.css`、`AI-ONDUTY.md`、`AI-HANDOFF.md`。
+- 实际检查：doctor-web 83 PASS；typecheck PASS；5173 医生首页走查。未跑 E2E；未打生产包。
+- 数据归属/权限/审计/临床安全影响：无演示患者；任务板失败时明确「暂无/暂不可用」，不把解析错误当病历。走查横幅与平台探针仍反映真实本地状态。
+- 阻塞或剩余风险：本地 integration API 未起时不会出现 Figma 里的 8 人/演示行；登录页仍是 StaffAuthShell；改动未提交。
+- 下一步明确动作：硬刷新 `http://127.0.0.1:5173/` 后点「以医生进入」看本轮壳层。若要数字与表格有行，需先起本地临床 API。下一屏与是否提交由所有者指定。
+- 建议技能：`figma-design-to-code`、`handoff`。
+
+
+## 2026-09-13 20:35 +08:00｜cursor@host｜医生首页主栏向两侧拉满
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`TESTED`（浏览器走查 5173 医生首页；本次仅改 `styles.css` 留白，未重跑 83 项单测）。**未提交、未部署**。
+- 任务目标：按用户红线缩小主栏左右空白，让 KPI/表格/侧栏卡片贴齐工作区，而不是 1440 居中留大边。
+- 完成结果：去掉 `.main-content` 的 `max-width: 1440px` 与 `margin: 0 auto`；水平内边距改为与工具条相同的 `--clinic-space-5`。走查后问候语、KPI、右侧卡片已与顶栏左右对齐。
+- 变更文件：`apps/doctor-web/src/styles.css`、`AI-ONDUTY.md`、`AI-HANDOFF.md`。
+- 实际检查：本地 5173 以医生进入截图。未跑 E2E；未打生产包；未部署预览站。
+- 数据归属/权限/审计/临床安全影响：无。纯布局。
+- 阻塞或剩余风险：改动未提交。
+- 下一步明确动作：硬刷新 5173 看两侧留白是否够。是否提交由所有者指定。
+- 建议技能：`handoff`。
+
+
+## 2026-09-13 21:00 +08:00｜cursor@host｜医生可达 Figma 剩余屏接到现有工作台
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`TESTED`（`pnpm --filter @ai-clinic/doctor-web run test` 15 files / 83 PASS；`tsc --noEmit` PASS；本地 5173 浏览器走查医生五项导航、直接接诊对话框、登录壳、护士今日护理）。**未提交、未部署** clinic-preview。本会话 Figma MCP 不可用，按既有融合版 v2 结构与原型分支视觉继续，没有重新拉取 `get_design_context`。
+- 任务目标：在用户确认首页留白后，继续对齐医生可达、且尚未与 Figma 对齐的 UI。不编造李明 / 演示患者；不改 `oidc-client.ts`；不部署 `82.156.85.60`。
+- 完成结果：
+  1. **患者**接到 `PatientDirectoryPage`：搜索 → 候选证据 → 人工确认；无自动合并。
+  2. **收费发药**接到 `BillingShellPage`：步进条 + 空/未配置态；本页不收费、不发药。
+  3. **药品 / 诊所设置**保留原契约页，加上 Figma 页眉；诊所设置分区改为四张卡片（诊所管理 / 设备条码 / 价目表 / 收支），医生仍可点「收支」进入既有 BillingPanel（测试路径保留）。
+  4. **接诊**现有 `DoctorWorkspacePanel` 增加问诊/检查/处方/收费/完成步进，不复用任务行唯一文案。
+  5. **登录**改为顶栏 + 居中卡片；顶栏副文案为「员工登录」，避免 e2e 把「小诊所工作台」当成已进入工作台。字号控件仍是可访问的「字体大小」。
+  6. JSON 解析/空响应不再画进页面，统一显示「来源暂不可用。」。库存效期失败用「库存效期提醒暂不可用」。
+  7. 护士走查首页加「今日护理」说明；预约仍是可选入口。
+- 变更文件：`PatientDirectoryPage.tsx`、`BillingShellPage.tsx`、`DoctorWorkspaceView.tsx`、`DispenseWorkspaceView.tsx`、`ClinicAdminWorkspaceView.tsx`、`NurseWorkspaceView.tsx`、`StaffAuthShell.tsx`、`DoctorWorkspacePanel.tsx`、`QuickVisit.tsx`、`DrugCatalogPage.tsx`、`ClinicAdminPage.tsx`、`AppBillingPanel.tsx`、`AppInventoryRemindersPanel.tsx`、`AppTodayBoardPanel.tsx`、`AppOpsDevicesPanel.tsx`、`ui-helpers.ts`、`styles.css`、`AI-ONDUTY.md`、`AI-HANDOFF.md`。此前首页相关未提交改动仍在工作树。
+- 实际检查：doctor-web 83 PASS；typecheck PASS；5173 走查 今日接诊 / 患者 / 药品 / 收费发药 / 诊所设置 / 直接接诊 / 登录 / 护士。未跑 Playwright E2E；未打生产包。
+- 数据归属/权限/审计/临床安全影响：患者页仍只返回候选；收费发药页不写经营过账或 MedicationDispense。空态保持空，不填演示患者、金额、批次。未改签方、匹配、租户隔离、审计或 `oidc-client.ts`。
+- 阻塞或剩余风险：融合版 v2 画布约 40 屏，本切片**没有**做成完整高保真。仍未对齐或未建：护士 05 细排、患者门户 19/32、库存 26–28/38、收费明细 15/16/33/37/43、签方 14、录音 13、就诊完成 34、设置子页 10/21–25/30、平台管理、真实 MFA 11。04 接诊主体仍是现有工作台 + 步进条。本地 API 未起时各页为「暂无 / 来源暂不可用」。改动未提交。
+- 下一步明确动作：所有者硬刷新 `http://127.0.0.1:5173/` 后走查医生五项与登录。是否提交由所有者指定。不要覆盖 clinic-preview 登录修复。若要像素级对照其余帧，需恢复 Figma MCP 后按节点逐屏。
+- 建议技能：`figma-design-to-code`、`handoff`。
+
+
+## 2026-09-13 21:05 +08:00｜cursor@host｜登录页去掉大号字体控件
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`TESTED`（doctor-web 15 files / 83 PASS；5173 登录页截图对照：无「字体大小」面板）。**未提交、未部署**。
+- 任务目标：用户指出登录页大号「字体大小」占位与 Figma 01 不符，要求再核对。
+- 完成结果：从 `StaffAuthShell` 移除 `FontScaleControl`。融合版 v2 登录帧没有该面板；字号仍由 `main.tsx` 的 `applyGuestFontScale()` 读取本机偏好，进入工作台后顶栏紧凑「字号」控件仍在。登录单测改为断言登录页**不出现**「字体大小 / 字号」。
+- 变更文件：`apps/doctor-web/src/auth/StaffAuthShell.tsx`、`StaffAuthShell.test.tsx`、`AI-ONDUTY.md`、`AI-HANDOFF.md`。
+- 实际检查：83 PASS；浏览器刷新 `http://127.0.0.1:5173/`。未跑 E2E。
+- 数据归属/权限/审计/临床安全影响：无。显示偏好不是临床事实。
+- 阻塞或剩余风险：交付计划 A11Y-01 曾写「登录页始终提供可见字体大小按钮」；本切片按 Figma 01 与用户确认从登录页拿掉，工作台顶栏仍保留。改动未提交。
+- 下一步明确动作：硬刷新登录页确认中间不再有青绿字号卡。是否提交由所有者指定。
+- 建议技能：`handoff`。
+
+
+## 2026-09-13 21:12 +08:00｜cursor@host｜把 Figma 医生工作台静态页发布到 clinic-preview
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`TESTED`（本地 doctor-web production build；临床机静态发布；公网 index/js/css/`/api/health/live`/`ready`/`dex` 均为 200；浏览器打开预览登录页）。**不是** `E2E-VERIFIED`、**不是** `PRODUCTION-READY`。未改 `clinic.boonai.cn`。未重建 Integration。未提交 git。
+- 任务目标：所有者要求把修改后的 UI 部署到云端，替换当前预览站页面。
+- 完成结果：
+  1. 本地 `pnpm --filter @ai-clinic/doctor-web run build`，OIDC 使用预览站公开回调（无 client secret）。
+  2. 发布目录 `/opt/clinic-preview/releases/cloud-test-figma-ui-20260913`，资源 `index-DHnMUNvS.js` / `index-WLqbIQLP.css`。
+  3. `/opt/clinic-preview/current` 从 `cloud-test-32fd665-oidc` 切到新发布。旧目录保留可回滚。
+  4. 浏览器 `https://clinic-preview.boonai.cn/` 为 Figma 登录壳：顶栏 + 居中卡片 +「使用员工账号登录」，无大号字体面板，无本地走查入口。
+- 变更文件：云上 `/opt/clinic-preview/releases/cloud-test-figma-ui-20260913/`；仓库 `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md` 当前前端指针；`AI-ONDUTY.md`、`AI-HANDOFF.md`。未改 `oidc-client.ts`、未改 `.env.cloud-test`、未动经营机。
+- 实际检查：js/css/live/ready/dex HTTP 200；预览登录页截图。未跑云端 Playwright、未用合成医生走完整接诊。
+- 数据归属/权限/审计/临床安全影响：只替换静态前端。Medplum/ERP/Integration 未改。OIDC 仍走 Dex。这是合成预览，不是生产切流。
+- 阻塞或剩余风险：工作树 UI 仍未 git 提交；登录后工作台需硬刷新。回滚：`ln -sfn /opt/clinic-preview/releases/cloud-test-32fd665-oidc /opt/clinic-preview/current`。
+- 下一步明确动作：硬刷新 `https://clinic-preview.boonai.cn/` 后用员工账号登录看医生首页。是否提交仓库由所有者指定。
+- 建议技能：`handoff`。
+
+
+## 2026-09-13 21:30 +08:00｜cursor@host｜云端预览站视觉走查（对照融合版 v2）
+
+- 执行 AI 身份：`cursor@host`
+- 状态：走查完成。**未改业务代码、未重新部署、未 git 提交**。不是 `E2E-VERIFIED`、不是 `PRODUCTION-READY`。
+- 任务目标：按所有者要求，用人眼浏览 `https://clinic-preview.boonai.cn/`，用视觉找出云端 UI 仍不足处。合成医生会话；不打印凭据；未编造李明/演示患者 A–D。
+- 完成结果：已走查登录（含 Dex）、今日接诊、患者（含搜索）、药品目录、收费发药壳、诊所设置（诊所管理 / 价目表 / 收支 / 设备条码）、直接接诊对话框、特大字号。缺口清单见本条「阻塞」；完整面向所有者的说明在对话回复。
+- 变更文件：仅 `AI-ONDUTY.md`、`AI-HANDOFF.md`、系统临时交接快照。未改 `oidc-client.ts`、未动经营机、未改 `clinic.boonai.cn` DNS。
+- 实际检查：浏览器真实点击 + 截图。未跑单测/E2E。Figma MCP 本会话不可用，对照基于融合版 v2 结构与既有原型，不是像素级 `get_design_context`。
+- 数据归属/权限/审计/临床安全影响：只读走查。收费发药页未过账。设置页对合成医生返回「无权查看」。患者搜索未自动合并。
+- 阻塞或剩余风险（按严重度）：
+  1. 今日表患者显示为 FHIR UUID（`患者 e658c6e5-…`），不是姓名；该片段在患者页搜不到。
+  2. 表行「开始接诊」和 AI 卡「查看接诊任务」都调用 `onOpenQuickVisit`，无法进入已有 Encounter 工作台（Figma 04）。
+  3. 顶栏 CTA 是单按钮，视觉像两颗；右侧被裁成「开始 →」。
+  4. Dex 登录页全英文，与 Figma 01 中文壳不一致。
+  5. 特大字号：侧栏品牌/导航折行；底部字号提示仍写「当前字号：标准」。
+  6. 药品仍是旧目录空态；收费发药与今日候诊未绑定；价目表/收支几乎同一套旧经营表单（英文 eyebrow、Synthetic 品名、Item Price）。
+  7. 合成医生对诊所管理资料无权；设置页大片粉红错误。仍未建：护士细排、签方、录音、就诊完成、库存/收费明细、患者门户、真实 MFA。
+- 下一步明确动作：所有者决定是否按缺口修 UI（建议先修姓名展示 + 表行动作接到已有就诊 + CTA 截断）。是否提交由所有者指定。
+- 建议技能：`figma-design-to-code`、`handoff`。
+
+
+## 2026-09-13 21:40 +08:00｜cursor@host｜今日表姓名、已有就诊入口、拆开顶栏 CTA
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`TESTED`（`pnpm --filter @ai-clinic/doctor-web run test` 15 files / 84 PASS；`tsc --noEmit` PASS；5173 医生走查：无任务时仅「＋ 直接接诊」完整可见，点开仍是直接接诊对话框）。**未部署** clinic-preview。**未 git 提交**。不是 E2E、不是生产。
+- 任务目标：按所有者指定顺序修云端走查三条：今日表显示姓名、表行接到已有 Encounter、拆开顶栏 CTA。不编造李明/演示患者；不改今日板契约（板面仍不含姓名）；不改 `oidc-client.ts`。
+- 完成结果：
+  1. 今日表用已审计的 `GET /v1/encounters/:id/workspace` 取 `patient.displayName`。读失败显示「姓名暂不可用」；空或 UUID 显示「未命名患者」。**不**把 FHIR UUID 画进患者列。
+  2. 表行操作、顶栏第二颗按钮、AI「查看接诊任务」均 `onResumeVisit` → `DoctorWorkspacePanel`。「＋ 直接接诊」仍只开新建 Quick Visit。
+  3. 顶栏拆成两颗独立按钮；无今日行时只保留「＋ 直接接诊」，避免再被裁成「开始 →」。
+- 变更文件：`today-board-visit-headers.ts`（新）、`DoctorTodayHome.tsx`、`DoctorWorkspaceView.tsx`、`App.tsx`、`App.test.tsx`、`styles.css`、`AI-ONDUTY.md`、`AI-HANDOFF.md`。
+- 实际检查：新增单测「opens the existing encounter from the today table instead of Quick Visit」；聚合任务板断言出现「张三」、不出现 `pat-1`、存在独立「＋ 直接接诊」与「继续接诊 →」。未跑 Playwright E2E。本地 5173 临床平台不可用，无法用真人候诊行做浏览器复验（由单测覆盖）。
+- 数据归属/权限/审计/临床安全影响：未改 today-board 投影契约（仍无姓名）。显示名来自接诊工作台敏感读，沿用既有 `ENCOUNTER_SUMMARY_VIEWED` 审计。打开已有就诊不自动合并患者、不签方、不发药。
+- 阻塞或剩余风险：云端 `clinic-preview` 仍是旧静态包，硬刷新预览站看不到本切片。Medplum 无姓名时为「未命名患者」，不是编造姓名。工作树未提交。
+- 下一步明确动作：硬刷新 `http://127.0.0.1:5173/`。若要云端生效，所有者授权后再发 clinic-preview。是否提交由所有者指定。
+- 建议技能：`handoff`。
+
+
+## 2026-09-13 22:00 +08:00｜cursor@host｜clinic-preview 发布 + Dex 登录页对齐 Figma 01
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`TESTED`（doctor-web 15 files / 84 PASS；生产构建；公网 index/live/ready/dex discovery 200；浏览器打开预览登录壳与 Dex 密码页）。**不是** `E2E-VERIFIED`、**不是** `PRODUCTION-READY`。未改 `clinic.boonai.cn`。未重建 Integration。未提交 git。
+- 任务目标：所有者要求把当前 UI 上传到云端，并把云端登录页按 Figma 改（用户截图为英文 Dex「Log in to Your Account」）。
+- 完成结果：
+  1. 静态预览 `current` → `/opt/clinic-preview/releases/cloud-test-figma-ui-20260913-2`，资源 `index-j1Ojd2Z1.js` / `index-CF8EvnIk.css`（含今日表姓名、已有就诊入口、拆开 CTA、登录中文标题）。
+  2. Dex 自定义模板 `infra/docker/cloud-test/dex-web`：顶栏 + 居中卡片 +「员工安全登录」/邮箱/密码/登录。compose 增加只读挂载；服务器 `dex.cloud-test.yaml` 写入 `frontend.dir=/srv/dex/web`（未把 bcrypt 打进 git）。只重启 dex。
+  3. 预览登录壳标题改为「员工安全登录」，去掉英文 Doctor Web。
+- 变更文件：`StaffAuthShell.tsx`、`StaffAuthShell.test.tsx`、`e2e/live.spec.ts`、`styles.css`、`compose.cloud-test.yml`、`dex.cloud-test.yaml.example`、`infra/docker/cloud-test/dex-web/**`、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`。未改 `oidc-client.ts`。
+- 实际检查：Dex `/auth/local/login` HTML 含「员工安全登录」「邮箱」，不含 “Log in to Your Account”；浏览器对照两页。未提交密码、未跑云端 Playwright 全链路。
+- 数据归属/权限/审计/临床安全影响：仍走 OIDC Authorization Code + PKCE + 服务器会话。未改签方、匹配、租户隔离。Dex 为内存存储，重启后旧会话失效，需重新登录。
+- 阻塞或剩余风险：仓库改动未 git 提交。Dex 回滚需恢复 bak 后只重启 dex。静态回滚：`ln -sfn /opt/clinic-preview/releases/cloud-test-figma-ui-20260913 /opt/clinic-preview/current`。
+- 下一步明确动作：硬刷新 `https://clinic-preview.boonai.cn/` 后重新登录。是否提交由所有者指定。
+- 建议技能：`handoff`。
+
+
+## 2026-09-13 22:40 +08:00｜codex@host｜医生端诊所试用修复计划
+
+- 执行 AI 身份：`codex@host`
+- 状态：`PLANNED / NOT_IMPLEMENTED / PILOT_WITHHELD`。本轮只制定计划，没有修改业务代码、提交、推送或部署。
+- 任务目标：根据 `clinic-doctor-flow-audit-2026-09-13.md` 把医生真实浏览器试用发现的问题整理为其他 AI 可按顺序领取、实现和独立验收的修复计划；落实“AI/ASR key 只能由平台管理员配置”的所有者修正。
+- 完成结果：新增 `docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md`，登记 DR-01～DR-19，并拆成 R0～R8：保护现有 Cursor 候选、平台管理员密钥/多诊所能力、会话与接诊恢复、安全事实快照、快速处方、临床-ERP 映射、FEFO 发药、医生端收口、语音/知识/全流程验收。计划含依赖、2～5 天切片原则、权限/审计/数据归属、验收和真实试点门禁。
+- 变更文件：`docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md`、`docs/README.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：Prettier 已写入计划文件；文档引用目标存在；待释放锁前运行 focused Prettier 与治理/交接校验。本轮未运行应用单测、E2E 或构建，因为没有业务代码变化。
+- 数据归属/权限/审计/临床安全影响：计划保持 Medplum 临床事实、ERPNext 经营事实、Knowledge Engine 知识事实和 Integration 边界；明确 `PLATFORM_ADMIN` 独占供应商密钥管理、`CLINIC_ADMIN` 只读脱敏能力状态。该决定与现有 D-03/ACI-0199 旧口径冲突，R1 必须先在唯一人类决策包追加修正并建立 ADR，再迁移权限/API/审计。
+- 阻塞或剩余风险：`main` 仍保留 cursor@host 未提交 UI/Dex/预览文档改动，本轮未覆盖也未归档；计划尚未实施。真实 Provider、真实患者、生产部署、真实试点和 `PRODUCTION-READY` 均未授权。
+- 下一步明确动作：下一位 AI 先执行计划 R0，固定 Cursor 候选和干净起始 SHA；再为 R1 建立独立受控 TaskRequest/Human Gate，完成 D-03 单一入口修正与平台管理员密钥 ADR。高风险候选停在 `AWAITING_VALIDATION`，交给非实施者复核。
+- 建议技能：`codebase-design`、`domain-modeling`、`karpathy-guidelines`。
+- 检查补记：focused Prettier PASS；`validate:agent-governance` PASS；`validate:handoffs` PASS（81 tasks）；敏感日志扫描 PASS；计划引用的治理/RBAC/API/审计/测试文档均存在。未运行应用测试、E2E 或构建，原因仍为本轮没有业务代码变化。
+
+
+## 2026-09-13 23:35 +08:00｜cursor@host｜医生试用修复 R0 + R1 治理
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`IMPLEMENTED_CANDIDATE` / `AWAITING_VALIDATION`。**不是**独立复核、**不是** ADR Accepted、**不是**运行时密钥已迁移、**不是** `PRODUCTION-READY`。未 merge、未 push、未部署。
+- 任务目标：按 `docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md` 高标准执行。先完成 R0，再做 R1 治理切片；密钥代码迁移保持阻断。
+- 完成结果：
+  1. R0（ACI-0209）：干净起点 `270aa1ea33aae1bb8a08afe01900e9612ba7a776`。Cursor UI 候选归档到 `cursor/doctor-web-figma-pilot-20260913` @ `9610c872ab11d2eb015f082b189c338f7e778c4e`。预览静态包指针仍为 `cloud-test-figma-ui-20260913-2`。未 `reset --hard`。
+  2. R1 工单：ACI-0210 治理切片 `AWAITING_VALIDATION`；ACI-0211 运行时 `BLOCKED`。
+  3. D-03 仍在 `HUMAN-DECISION-PACK-D01-D02-D04.md` 第 6 节；密钥改为仅 `PLATFORM_ADMIN`；诊所管理员只读脱敏能力状态。未建 `D03-P0-*.md`。
+  4. 新增 `docs/adr/ADR-031-PLATFORM-ADMIN-PROVIDER-SECRETS-AND-CLINIC-CAPABILITY.md`，状态 Proposed。同步 `docs/05` / `docs/09` / `docs/10` / `docs/16`。协作总纲补登 `cursor@host`。
+- 变更文件：UI 候选见 `9610c87`；治理见 `cursor/aci-0209-doctor-pilot-r0` 上决策包、ADR-031、RBAC/API/审计/测试文档、`.agents/work-items/ACI-0209|0210|0211*`、`AI-ONDUTY.md`、`AI-HANDOFF.md`。未改 `services/integration`、`oidc-client.ts`、规则包 JSON。
+- 实际检查：治理三检 PASS（handoffs tasks=84）；敏感日志扫描 PASS；`git diff --check` PASS；focused Prettier PASS。未跑应用单测/E2E/构建，原因是本切片不迁移运行时密钥代码。
+- 数据归属/权限/审计/临床安全影响：文档层把供应商密钥从诊所管理员收回给平台管理员；平台管理员仍禁读患者/病历/处方/录音/收费明细。运行时仍是 ACI-0199 诊所写密钥，直到 ACI-0211。审计失败关闭与手工病历降级口径未放宽。
+- 阻塞或剩余风险：文档契约与运行时暂时不一致，这是有意窗口。DR-02～DR-19 / R2～R8 未开始。ADR-031 未被所有者接受。
+- 下一步明确动作：非 `cursor@host` 独立复核 ACI-0209 与 ACI-0210。所有者接受 ADR-031 后才能领取 ACI-0211。随后按计划 R2 会话恢复。禁止自我验收、merge、push、deploy。
+- 建议技能：`codebase-design`、`domain-modeling`、`karpathy-guidelines`。

@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0209a209-0209-4209-b209-0209a2090010",
+  "work_item_id": "ACI-0209",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "requirements-governance",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0209a209-0209-4209-9209-0209a2090002",
+  "causation_id": "0209a209-0209-4209-8209-0209a2090001",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0209-r0-protect-candidate.json",
+        "integrity_sha256": "0209aa1100000000000000000000000000000000000000000000000000000209",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner directed R0 of the doctor-pilot remediation plan."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0209aa1100000000000000000000000000000000000000000000000000000209"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0209-r0-worktree-snapshot.md",
+      "integrity_sha256": "0209aa1500000000000000000000000000000000000000000000000000000209",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0209-self-validation.md",
+      "integrity_sha256": "0209aa1700000000000000000000000000000000000000000000000000000209",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0209-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "worktree_snapshot"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0209 completed doctor-pilot R0: clean start SHA 270aa1ea33aae1bb8a08afe01900e9612ba7a776, UI candidate archived at 9610c872ab11d2eb015f082b189c338f7e778c4e on cursor/doctor-web-figma-pilot-20260913, and R1 tickets ACI-0210/ACI-0211 created. No provider-secret runtime code was migrated. Not production-ready.",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0209-r0-worktree-snapshot.md",
+      "integrity_sha256": "0209aa1500000000000000000000000000000000000000000000000000000209",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": ["DoctorPilotR0ProtectedCandidate@ACI-0209"],
+  "risk_and_fallback": "A later AI might treat the UI branch as main or start ACI-0211 early. Reviewers must reject that. Fallback is git switch main at 270aa1e.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-cursor@host reviewer confirms the UI candidate SHA and clean start SHA",
+      "reviewer confirms no secret-permission code shipped in R0"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not yet issued",
+      "merge, push and deploy are not authorized"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0209-owner-execution-authorization.json",
+        "integrity_sha256": "0209aa1200000000000000000000000000000000000000000000000000000209",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Execution authorization for R0 only; not merge or production."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "9de3d5f4038314341b5d082ebdacb3a5a2a0821c2f4c0b3c9809b50edc61c319",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "693b9c8f0fe6389dc251fdd04d421b3e69d4fb3f3aa1fe550d3106a01b4801f9",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "f15585ad5c758ecff78e8538b2dd99c1bd4a9d4b4045ce5da1f602b26a79570e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0209aa1400000000000000000000000000000000000000000000000000000209"
+}

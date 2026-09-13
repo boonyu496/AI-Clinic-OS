@@ -1,11 +1,13 @@
 # AI On-Duty Lock
 
 - status: FREE
-- current_principal: NONE
-- active_role: NONE
-- task_id: NONE
-- allowed_paths: NONE
-- base_commit: c498ddedf08e6b93366dae0e5416658a7860872f
-- lease_start: 2026-09-13T18:50:00+08:00
-- lease_expires: 2026-09-13T20:50:00+08:00
-- next_step: All T-01..T-10 work items and UI assets have been independently reviewed, verified, merged to main and delivery baseline, built, and pushed to GitHub.
+- current_principal: none
+- active_role: none
+- task_id: none
+- allowed_paths: none
+- excluded_paths: apps/doctor-web/src/auth/oidc-client.ts; /opt/clinic-os/.env.cloud-test; clinic.boonai.cn DNS; 154.8.237.187; services/integration/**
+- base_commit: 270aa1e
+- lease_start: none
+- lease_expires: none
+- last_result: AI-HANDOFF.md 2026-09-13 23:35 cursor@host R0+R1 governance
+- next_step: 由非 cursor@host 独立复核 ACI-0209 与 ACI-0210。确认 UI 候选 SHA 9610c87、干净起点 270aa1e、D-03 仍在单一入口、ADR-031 为 Proposed、未迁移密钥运行时代码。所有者接受 ADR-031 后领取 ACI-0211。高风险候选仅到 AWAITING_VALIDATION。禁止 merge、push、deploy。

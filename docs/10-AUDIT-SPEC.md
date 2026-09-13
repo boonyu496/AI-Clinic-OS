@@ -45,6 +45,8 @@ ACI-0120 录音主动销毁端点（`/delete-audio`）复用 `STORAGE_DELETED` �
 
 ACI-0199 诊所管理转写运行时使用独立 append-only `clinic_scribe_runtime_audit_event`。事件为 `PROVIDER_SECRET_CONFIGURED` 与 `SCRIBE_CONSENT_MATERIAL_REGISTERED`。只保存 actor/role、tenant、clinic、密钥种类或告知版本、correlation ID 与引用哈希；不得保存密钥明文、封装密钥、告知全文、音频、转写或患者对象。密钥审计失败必须回滚配置并 503 失败关闭。
 
+ACI-0210 规定后续平台密钥审计（ACI-0211 实施）：在同一或后继 append-only 表追加 `PROVIDER_SECRET_ROTATED`、`PROVIDER_SECRET_DISABLED`、`PROVIDER_SECRET_TESTED` 与 `CLINIC_CAPABILITY_ASSIGNED`。actor 必须是 `PLATFORM_ADMIN`。记录租户/诊所（若为分配）、kind、version、结果与引用哈希；不得保存 secret bytes、测试输入或患者对象。审计失败时写操作必须回滚并 503。平台管理员查看诊所目录不是临床敏感读，但仍须记录 `PLATFORM_CLINIC_DIRECTORY_VIEWED` 且不得带患者标识。
+
 ACI-0123 处方签方与拒绝签署复用 append-only `clinical_write_audit_event`，事件为 `PRESCRIPTION_SIGN` 与 `PRESCRIPTION_DECLINE`。记录 actor、role、tenant、clinic、patient、encounter、`MedicationRequest` 标识（若已同步）、correlation ID、幂等引用哈希与结果；不得写入药名、剂量、安全评估正文、拒绝说明原文或 FHIR JSON。签方或拒绝的审计失败必须 503 失败关闭，且不得向客户端返回已签方结果。
 
 ACI-0124 正式处方预览与打印追加 `PRESCRIPTION_PRINT_PREVIEW` 与 `PRESCRIPTION_PRINT`。记录 actor、role、tenant、clinic、patient、encounter、`MedicationRequest` 标识与结果；不得写入打印 HTML、药名、剂量或患者姓名。审计失败必须 503 失败关闭，且不得返回打印件。打印失败不回滚已签署处方。

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0209-EXEC-20260913",
+  "work_item_id": "ACI-0209",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T22:46:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "请根据28-DOCTOR-PILOT-REMEDIATION-PLAN.md文档的修复计划执行修复，一定要高标准执行。",
+  "scope": "R0 only: protect the cursor@host uncommitted candidate, fix the clean starting SHA, and create the first R1 controlled tickets. Archiving the UI candidate onto a controlled branch is an authorized R0 method.",
+  "authorized_actions": [
+    "record git status, HEAD, remote baseline, and preview static-package pointer",
+    "commit the existing cursor@host doctor-web/Dex/preview-doc candidate to cursor/doctor-web-figma-pilot-20260913",
+    "create ACI-0209, ACI-0210 and ACI-0211 controlled work items with human gates and rollback notes"
+  ],
+  "not_authorized": [
+    "reset --hard, git clean, whole-tree copy, or overwrite merge",
+    "provider-secret permission code migration",
+    "real provider keys, real patients, production DNS, merge, push, or deploy",
+    "implementer final acceptance"
+  ],
+  "final_acceptance_gate": "A non-cursor@host reviewer must confirm the UI candidate SHA is attributable, main remains at 270aa1e unless later accepted, and no secret-permission code shipped in R0.",
+  "integrity_sha256": "0209aa1200000000000000000000000000000000000000000000000000000209"
+}

@@ -82,12 +82,23 @@
 
 ## ACI-0199 诊所管理转写运行时（T-02 软件切片）
 
-- `GET /v1/clinic-admin/scribe-runtime`：`PROVIDER_SECRET_MANAGE`。返回 `asrConfigured`、`llmConfigured`、`consentApproved`、`processingRegion: "CN"` 与 `runtimeLocked`。只显示已配置/未配置，不得回显密钥或告知全文。
-- `POST /v1/clinic-admin/provider-secrets`：`PROVIDER_SECRET_MANAGE`。请求体只接受 `kind`、`secret`、`processingRegion: "CN"` 与可选境内 `endpoint`。境外主机返回 `409 OVERSEAS_PROCESSING_FORBIDDEN`。封装密钥未配置返回 `503 PROVIDER_SECRET_WRAPPING_KEY_UNCONFIGURED`。成功响应只含 kind/configured/version。
+- `GET /v1/clinic-admin/scribe-runtime`：当前运行时仍绑定 `PROVIDER_SECRET_MANAGE`。返回 `asrConfigured`、`llmConfigured`、`consentApproved`、`processingRegion: "CN"` 与 `runtimeLocked`。只显示已配置/未配置，不得回显密钥或告知全文。
+- `POST /v1/clinic-admin/provider-secrets`：当前运行时仍绑定 `PROVIDER_SECRET_MANAGE`。请求体只接受 `kind`、`secret`、`processingRegion: "CN"` 与可选境内 `endpoint`。境外主机返回 `409 OVERSEAS_PROCESSING_FORBIDDEN`。封装密钥未配置返回 `503 PROVIDER_SECRET_WRAPPING_KEY_UNCONFIGURED`。成功响应只含 kind/configured/version。
 - `POST /v1/clinic-admin/scribe-consent-material`：`SCRIBE_CONSENT_MATERIAL_REGISTER`（`DOCTOR + PHYSICIAN`）。请求体须 `clinicDoctorConfirmed: true`。服务端计算 SHA-256；HTTP 路径 `syntheticTestOnly=false`。系统不得代写生产告知全文。
 - 当 `providerSecretCustody` 已装配且 ASR 密钥未配置时，问诊录音 capability 为 `UNAVAILABLE_PROVIDER_SECRET`，启动返回 `503 CLINICAL_SCRIBE_PROVIDER_SECRET_UNCONFIGURED`。
 - 成功转写后删除加密录音容器；ASR 失败不得删除。删除失败返回 `503 CLINICAL_SCRIBE_STORAGE_DELETE_FAILED` 并保持手工病历。
 - 当前生产默认 ASR 仍为 `RuntimeLockedAsrBatchTranscriptionProvider`。本切片不接真实 Provider SDK、不写生产告知全文、不装配生产 KMS/对象存储。
+
+## ACI-0210 / ADR-031 平台管理员密钥（治理目标；ACI-0211 实施）
+
+下列路由是目标契约，运行时在 ACI-0211 完成前**不得**当作已迁移。
+
+- `POST /v1/platform-admin/provider-secrets` 以及轮换/停用/测试后继：`PROVIDER_SECRET_PLATFORM_MANAGE`。只接受 kind、密文材料、`processingRegion: "CN"` 与境内 endpoint。成功响应只含 kind/configured/version/status。审计失败 503 并回滚。
+- `POST /v1/platform-admin/clinics/:clinicId/capabilities`：`CLINIC_CAPABILITY_ASSIGN`。保存密钥引用与策略，不复制明文。
+- `GET /v1/platform-admin/clinics`：运营健康目录（启停、能力状态、密钥版本）。禁止患者、病历、处方、录音或收费明细字段。
+- `GET /v1/clinic-admin/provider-capability-status`：`PROVIDER_CAPABILITY_STATUS_READ`。只返回 `AVAILABLE / UNAVAILABLE / DEGRADED / DISABLED`、供应商显示名、版本、更新时间。
+- ACI-0211 必须让 `POST /v1/clinic-admin/provider-secrets` 稳定拒绝（建议 `403 PROVIDER_SECRET_CLINIC_WRITE_FORBIDDEN`），不能作为兼容后门。
+- 未配置或 Provider 失败时，医生端 capability 继续 fail-closed 为手工病历。
 
 ## 同步状态
 
