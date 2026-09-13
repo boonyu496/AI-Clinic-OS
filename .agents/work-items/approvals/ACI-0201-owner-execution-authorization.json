@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0201-EXEC-20260913",
+  "work_item_id": "ACI-0201",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T10:00:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "开始T-04",
+  "scope": "Implement the T-04 software slice: minimum alerts for audit failure, CLINICAL_WRITE_OUTCOME_UNKNOWN, stock/billing UNKNOWN, backup failure, disk/certificate expiry, plus duty, escalation, retention and a synthetic drill.",
+  "authorized_actions": [
+    "create ACI-0201 controlled work item from delivery/dlv00-clean-baseline",
+    "add a minimum operational alert catalog in Integration domain",
+    "encode solo dual-hat duty, 15-minute ack target, night alternate stop-write only",
+    "keep alert records append-only without PHI",
+    "run a synthetic drill that withholds production channels"
+  ],
+  "not_authorized": [
+    "assembling Prometheus, cloud monitoring, Kubernetes, or SMS/webhook production channels",
+    "writing telephone numbers or national IDs",
+    "reopening D-02 or claiming a measured 15-minute SLA",
+    "claiming T-04 complete or PRODUCTION-READY",
+    "starting T-05 through T-10 in this work item",
+    "merge, push, deploy, or implementer final acceptance"
+  ],
+  "final_acceptance_gate": "A non-cursor@host reviewer must confirm the software slice does not assemble production monitoring, does not write phone numbers, and does not claim T-04 complete.",
+  "integrity_sha256": "0201aa1200000000000000000000000000000000000000000000000000000201"
+}

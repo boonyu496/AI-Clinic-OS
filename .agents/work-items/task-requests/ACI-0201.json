@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0201a201-0201-4201-8201-0201a2010001",
+  "work_item_id": "ACI-0201",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "identity-governance",
+  "correlation_id": "0201a201-0201-4201-9201-0201a2010002",
+  "causation_id": "0201a201-0201-4201-a201-0201a2010003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0201-t04-alert-ops.json",
+        "integrity_sha256": "0201aa1100000000000000000000000000000000000000000000000000000201",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner asked to start T-04; production monitoring channels remain withheld."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0201aa1100000000000000000000000000000000000000000000000000000201"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0201-owner-execution-authorization.json",
+      "integrity_sha256": "0201aa1200000000000000000000000000000000000000000000000000000201",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0201-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "production_channel_withheld_check"
+        ]
+      }
+    ]
+  },
+  "objective": "Deliver the T-04 software slice: minimum alerts for audit failure, CLINICAL_WRITE_OUTCOME_UNKNOWN, stock/billing UNKNOWN, backup failure and disk/certificate expiry, plus duty, escalation, retention and a synthetic drill. Do not assemble production monitoring.",
+  "non_goals": [
+    "Do not assemble Prometheus, cloud monitoring, Kubernetes, SMS or production webhooks",
+    "Do not write telephone numbers or national IDs",
+    "Do not reopen D-02 or claim a measured 15-minute SLA",
+    "Do not start T-05 through T-10 in this work item",
+    "Do not merge, push, deploy, or self-accept"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/21-OPS-ALERTING.md",
+    "docs/README.md",
+    "docs/governance/**",
+    "package.json",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Do not assemble a production monitoring platform",
+    "Do not write telephone numbers",
+    "Do not reopen D-02",
+    "Do not claim T-04 complete or PRODUCTION-READY",
+    "Do not perform final acceptance, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0201-owner-execution-authorization.json",
+      "integrity_sha256": "0201aa1200000000000000000000000000000000000000000000000000000201",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/HUMAN-DECISION-PACK.json",
+      "integrity_sha256": "98e9f6f33af5dd70c838cc1ca476e33202d8448b36d12bf87491fb744d92a323",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "domain catalog covering the seven T-04 alert families",
+    "duty ack that requires a stop-write record even for dual-hat",
+    "escalation to night alternate with STOP_WRITE_ONLY",
+    "synthetic drill with production channels withheld"
+  ],
+  "acceptance_criteria": [
+    "audit failure, CLINICAL_WRITE_OUTCOME_UNKNOWN, stock/billing UNKNOWN, backup failure, disk and certificate expiry are in the catalog",
+    "dual-hat acknowledgement without a stop-write record is rejected",
+    "alternate cannot perform L5 actions",
+    "alert payloads with phone/national ID are rejected",
+    "production webhook/SMS remain UNAVAILABLE",
+    "candidate records T-04 complete as WITHHELD and awaits a different AI reviewer"
+  ],
+  "fallback": "Discard the isolated candidate and keep ACI-0137 synthetic pilot-monitor signals without an operational alert catalog.",
+  "integrity_sha256": "0201aa1300000000000000000000000000000000000000000000000000000201"
+}

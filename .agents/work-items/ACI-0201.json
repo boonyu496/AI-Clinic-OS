@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0201",
+  "title": "T-04 监控、告警与审计运营第一候选（软件切片）",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "identity-governance",
+  "objective": "为 T-04 交付软件切片：最小告警目录、双肩值守/升级、无 PHI 留存和合成演练。生产监控通道保持 WITHHELD。",
+  "non_goals": [
+    "不装配 Prometheus、云监控、Kubernetes、短信或生产 webhook",
+    "不写入电话号码或证件号",
+    "不重开 D-02 或宣称已实测 15 分钟 SLA",
+    "不在本工单实施 T-05 至 T-10",
+    "不自我最终验收、merge、push 或 deploy"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/21-OPS-ALERTING.md",
+    "docs/README.md",
+    "docs/governance/**",
+    "package.json",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止装配生产监控平台",
+    "禁止写入电话号码",
+    "禁止把本切片标为 T-04 完成或 PRODUCTION-READY",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "audit failure, CLINICAL_WRITE_OUTCOME_UNKNOWN, stock/billing UNKNOWN, backup failure, disk and certificate expiry are in the catalog",
+    "dual-hat acknowledgement without a stop-write record is rejected",
+    "alternate cannot perform L5 actions",
+    "alert payloads with phone/national ID are rejected",
+    "production webhook/SMS remain UNAVAILABLE",
+    "candidate records T-04 complete as WITHHELD and awaits a different AI reviewer"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0201-t04-alert-ops.json",
+    "integrity_sha256": "0201aa1100000000000000000000000000000000000000000000000000000201"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0201.json",
+    "integrity_sha256": "0201aa1300000000000000000000000000000000000000000000000000000201"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0201-owner-execution-authorization.json",
+    "integrity_sha256": "0201aa1200000000000000000000000000000000000000000000000000000201"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0201.json",
+    "integrity_sha256": "0201aa1400000000000000000000000000000000000000000000000000000201"
+  },
+  "notes": "Software slice only. Production monitoring channels, measured 15-minute SLA, merge, push and deploy remain WITHHELD. Independent review must be a non-cursor@host principal.",
+  "integrity_sha256": "0201aa0100000000000000000000000000000000000000000000000000000201"
+}

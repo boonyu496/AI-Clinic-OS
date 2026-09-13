@@ -1516,5 +1516,23 @@
   3. 等待所有者下一步指令或下一 AI 领取新任务。
 - 建议技能：`handoff`、`governance`。
 
+## 2026-09-13 10:15:00 +08:00｜cursor@host｜ACI-0201 T-04 软件切片候选（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`AWAITING_VALIDATION`（软件切片候选；不是独立复核，不是生产监控已启用，不是 T-04 完成）
+- 任务目标：按所有者指令开始 T-04；本工单只做软件切片，不自动完成其余 T 项。
+- 完成结果：
+  1. 隔离工作树 `C:/Temp/aci0201-t04-alert-ops`，分支 `cursor/aci-0201-t04-alert-ops`，基线 `delivery/dlv00-clean-baseline@7ec7a63ef69567783bebd480a01d96483b343f3f`。
+  2. 最小告警目录覆盖审计失败、临床/库存/收费 UNKNOWN、备份失败、磁盘和证书到期；双肩值守必须记停写；夜间替补仅停写；生产通道 WITHHELD。
+  3. 定向测试 1 file / 8 PASS；integration typecheck PASS；敏感日志扫描 PASS；治理三检 PASS（handoffs=71）。
+- 变更文件：见本隔离树 ACI-0201 相关文件。
+- 数据归属/权限/审计/临床安全影响：告警记录不是第二套患者账；不含 PHI；高风险告警停写并切纸质。Medplum/ERP 事实源未改。未重开 D-02。
+- 阻塞或剩余风险：候选尚未 commit；生产监控通道与实测 15 分钟 SLA 仍 WITHHELD。不得勾选 T-04 完成。
+- 下一步明确动作：
+  1. 非 `cursor@host`（预留 `antigravity@host`）独立复核隔离候选并签发 ValidationReport。
+  2. 所有者再决定是否授权 commit/合入。不得把本切片当生产告警已启用。
+  3. T-01 / T-02 / T-03 隔离候选仍待独立复核；T-05～T-08、T-10 另开受控工单。
+- 建议技能：`karpathy-guidelines`、`codebase-design`、`tdd`。
+
 
 

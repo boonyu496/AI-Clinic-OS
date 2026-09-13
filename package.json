@@ -28,6 +28,7 @@
     "test:migration-lab": "node scripts/migration-lab/run-migration-lab.mjs --self-test",
     "test:p0-rehearsal": "node testing/rehearsal/run-p0-rehearsal.mjs --self-test",
     "test:pilot-monitor": "node infra/operations/pilot-monitor/run-pilot-monitor.mjs --self-test",
+    "test:alert-ops": "corepack pnpm --filter @ai-clinic/integration run test:alert-ops",
     "test:go-live-decision": "node infra/operations/go-live-decision/run-go-live-decision.mjs --self-test",
     "test:e2e:staff-login": "node testing/e2e/staff-login/run-regression.mjs",
     "test:e2e:cloud": "corepack pnpm --filter @ai-clinic/doctor-web test:e2e:cloud",

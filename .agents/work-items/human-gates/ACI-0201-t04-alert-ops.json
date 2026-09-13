@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0201-T04-ALERT-OPS",
+  "work_item_id": "ACI-0201",
+  "decision": "OWNER_T04_SOFTWARE_SLICE_AUTHORIZED",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T10:00:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "开始T-04",
+  "scope": "Start T-04 as a software slice in an isolated worktree from delivery/dlv00-clean-baseline. Do not assemble a production monitoring platform, write phone numbers, reopen D-02, or claim T-04 complete.",
+  "constraints": [
+    "one controlled work item at a time",
+    "do not introduce Kubernetes, Prometheus, or a public monitoring SaaS",
+    "do not write telephone numbers or national IDs",
+    "do not reopen D-02",
+    "implementer must not self-accept, merge, push, or deploy"
+  ],
+  "integrity_sha256": "0201aa1100000000000000000000000000000000000000000000000000000201"
+}
