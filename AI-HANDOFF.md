@@ -1516,5 +1516,18 @@
   3. 等待所有者下一步指令或下一 AI 领取新任务。
 - 建议技能：`handoff`、`governance`。
 
+---
+
+## 2026-09-13 11:30:00 +08:00｜cursor@host｜ACI-0207 T-10 软件切片候选（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`AWAITING_VALIDATION`（不是镜像 digest/SBOM 已冻结，不是 PRODUCTION-READY，不是 T-10 完成）
+- 任务目标：T-10 软件切片。
+- 完成结果：隔离树 `C:/Temp/aci0207-t10-release`；发布工件目录；当前 RC `pnpm audit --prod --audit-level=high` 为 `No known vulnerabilities found`（上限 TESTED）；1 file / 4 PASS；typecheck/敏感日志/治理三检 PASS。
+- 阻塞：镜像 digest 与 SBOM WITHHELD。不得勾选 T-10 完成。
+- 下一步：非 cursor@host 独立复核 T-08～T-10 隔离候选。
+- 建议技能：`karpathy-guidelines`、`tdd`。
+
+
 
 

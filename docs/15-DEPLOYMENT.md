@@ -235,6 +235,17 @@ corepack pnpm test:pilot-monitor
 
 该门禁证明纸质单据与监控信号存在、禁止在第 13.1 节签字前启动试点、禁止真实身份入看板、禁止纸质自动过账。它不是受控真实试点，也不是生产监控平台。
 
+## 发布工件与供应链目录（ACI-0207 / T-10）
+
+当前 RC 供应链走 `docs/27-RELEASE-SUPPLY-CHAIN.md`。领域针脚在 Integration：`src/domain/release-supply-chain-policy.ts`。历史 ACI-0151/0152 只证明当时的依赖树。
+
+```powershell
+corepack pnpm test:release-supply-chain
+corepack pnpm audit:dependencies
+```
+
+该门禁证明仍缺的镜像 digest/SBOM 清单，并要求对当前 RC 重跑 `pnpm audit --prod`。镜像与 SBOM 仍 WITHHELD。它不是 T-10 完成，也不是 `PRODUCTION-READY`。
+
 ## 上线与回退决策包（ACI-0138）
 
 从试点转正式生产看 `docs/20-GO-LIVE-ROLLBACK.md`。可机检配置在 `infra/operations/go-live-decision/`：

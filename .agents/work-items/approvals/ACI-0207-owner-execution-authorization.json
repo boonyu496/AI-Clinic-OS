@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0207-EXEC-20260913",
+  "work_item_id": "ACI-0207",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T11:06:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "继续完成T-08 -T-10",
+  "scope": "Implement the T-10 software slice: release-artifact catalog plus current RC pnpm audit --prod. Image digest and SBOM remain withheld.",
+  "authorized_actions": [
+    "create ACI-0207 from delivery/dlv00-clean-baseline",
+    "catalog required release artifacts",
+    "run current RC pnpm audit --prod --audit-level=high",
+    "reject PRODUCTION-READY and T-10-complete claims"
+  ],
+  "not_authorized": [
+    "treating ACI-0151/0152 as the current RC audit",
+    "committing a generated node_modules SBOM",
+    "fabricating image digests",
+    "claiming T-10 complete or PRODUCTION-READY",
+    "starting T-08 or T-09 inside this work item",
+    "merge, push, deploy, or implementer final acceptance"
+  ],
+  "final_acceptance_gate": "A non-cursor@host reviewer must confirm historical audits were not reused as current, image digest/SBOM remain WITHHELD, and T-10 remains incomplete.",
+  "integrity_sha256": "0207aa1200000000000000000000000000000000000000000000000000000207"
+}

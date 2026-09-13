@@ -1,0 +1,107 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0207a207-0207-4207-8207-0207a2070001",
+  "work_item_id": "ACI-0207",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "identity-governance",
+  "correlation_id": "0207a207-0207-4207-9207-0207a2070002",
+  "causation_id": "0207a207-0207-4207-a207-0207a2070003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0207-t10-release.json",
+        "integrity_sha256": "0207aa1100000000000000000000000000000000000000000000000000000207",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner asked to continue T-08 through T-10; this ticket is T-10 only."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0207aa1100000000000000000000000000000000000000000000000000000207"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0207-owner-execution-authorization.json",
+      "integrity_sha256": "0207aa1200000000000000000000000000000000000000000000000000000207",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0207-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "production_ready_withheld_check"
+        ]
+      }
+    ]
+  },
+  "objective": "Deliver the T-10 software slice: release-artifact catalog and current RC pnpm audit --prod. Do not assemble production images or claim PRODUCTION-READY.",
+  "non_goals": [
+    "Do not reuse ACI-0151/0152 as the current RC audit",
+    "Do not commit a generated node_modules SBOM",
+    "Do not fabricate image digests",
+    "Do not start T-08 or T-09 in this work item",
+    "Do not merge, push, deploy, or self-accept"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/27-RELEASE-SUPPLY-CHAIN.md",
+    "docs/README.md",
+    "docs/governance/**",
+    "package.json",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Do not treat historical audits as current",
+    "Do not claim T-10 complete or PRODUCTION-READY",
+    "Do not perform final acceptance, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0207-owner-execution-authorization.json",
+      "integrity_sha256": "0207aa1200000000000000000000000000000000000000000000000000000207",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/HUMAN-DECISION-PACK.json",
+      "integrity_sha256": "98e9f6f33af5dd70c838cc1ca476e33202d8448b36d12bf87491fb744d92a323",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "release artifact catalog covering digest, migrations, SBOM, licenses, secret/PHI scan and current RC audit",
+    "current RC pnpm audit --prod recorded as TESTED at most",
+    "image digest and SBOM withheld"
+  ],
+  "acceptance_criteria": [
+    "historical ACI-0151/0152 remain THEN-only",
+    "current RC pnpm audit --prod is required and recorded as TESTED at most",
+    "image digest and SBOM remain WITHHELD unless produced",
+    "PRODUCTION-READY remains withheld",
+    "candidate records T-10 complete as WITHHELD and awaits a different AI reviewer"
+  ],
+  "fallback": "Discard the isolated candidate and keep historical ACI-0151/0152 plus the existing audit:dependencies script.",
+  "integrity_sha256": "0207aa1300000000000000000000000000000000000000000000000000000207"
+}

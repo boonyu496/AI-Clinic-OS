@@ -10,6 +10,7 @@
     "start": "node dist/server.js",
     "test": "vitest run",
     "test:t09-reliability": "vitest run src/routes/clinical-notes.test.ts src/routes/prescriptions.test.ts src/application/clinical-record-application-service.test.ts src/application/clinical-write-reconciler.test.ts src/application/encounter-completion-application-service.test.ts src/routes/dispensing.test.ts src/routes/stock-posting.test.ts src/adapters/billing/durable-erp-billing-provider.test.ts src/adapters/erpnext/erpnext-rest-billing-writer.test.ts src/adapters/erpnext/erpnext-rest-inventory-writer.test.ts src/database/clinical-write-intent-repository.test.ts",
+    "test:release-supply-chain": "vitest run src/domain/release-supply-chain-policy.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

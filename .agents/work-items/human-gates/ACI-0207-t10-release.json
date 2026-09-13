@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0207-T10-RELEASE",
+  "work_item_id": "ACI-0207",
+  "decision": "OWNER_T10_SOFTWARE_SLICE_AUTHORIZED",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T11:06:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "继续完成T-08 -T-10",
+  "scope": "Start T-10 as a software slice. Re-run the current RC production dependency audit. Do not treat ACI-0151/0152 as current, do not commit a generated node_modules SBOM, and do not mark T-10 or PRODUCTION-READY complete.",
+  "constraints": [
+    "one controlled work item at a time",
+    "do not invent image digests or SBOMs",
+    "do not claim PRODUCTION-READY",
+    "implementer must not self-accept, merge, push, or deploy"
+  ],
+  "integrity_sha256": "0207aa1100000000000000000000000000000000000000000000000000000207"
+}
