@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0202-EXEC-20260913",
+  "work_item_id": "ACI-0202",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T10:28:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "开始T-05",
+  "scope": "Implement the T-05 software slice: Shanghai encrypted offsite topology, isolated per-system restore, reconcile-before-resume-writes, with 15-minute RPO as a target only.",
+  "authorized_actions": [
+    "create ACI-0202 controlled work item from delivery/dlv00-clean-baseline",
+    "pin Chengdu primary and Shanghai backup regions",
+    "require separate Medplum, ERPNext and Integration restore streams",
+    "keep restored labs read-only until human-authorized synthetic resume",
+    "reject production COS/KMS and production RPO claims"
+  ],
+  "not_authorized": [
+    "connecting Shanghai COS or production KMS",
+    "importing real patient data",
+    "reopening D-02 or claiming a measured 15-minute production RPO",
+    "claiming T-05 complete or PRODUCTION-READY",
+    "starting T-06 through T-10 in this work item",
+    "merge, push, deploy, or implementer final acceptance"
+  ],
+  "final_acceptance_gate": "A non-cursor@host reviewer must confirm the software slice does not connect Shanghai COS/KMS, does not claim production RPO, and does not mark T-05 complete.",
+  "integrity_sha256": "0202aa1200000000000000000000000000000000000000000000000000000202"
+}

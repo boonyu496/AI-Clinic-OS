@@ -1516,5 +1516,25 @@
   3. 等待所有者下一步指令或下一 AI 领取新任务。
 - 建议技能：`handoff`、`governance`。
 
+---
+
+## 2026-09-13 10:40:00 +08:00｜cursor@host｜ACI-0202 T-05 软件切片候选（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`AWAITING_VALIDATION`（软件切片候选；不是独立复核，不是上海 COS/KMS 已装配，不是 T-05 完成）
+- 任务目标：按所有者指令开始 T-05；本工单只做软件切片，不自动完成其余 T 项。
+- 完成结果：
+  1. 隔离工作树 `C:/Temp/aci0202-t05-restore`，分支 `cursor/aci-0202-t05-restore`，基线 `delivery/dlv00-clean-baseline@7ec7a63ef69567783bebd480a01d96483b343f3f`。
+  2. 成都主运行/上海备份针脚、三套事实源分系统隔离恢复、对账后才允许合成恢复写入；混装信封、纸质未对账、last-write-wins 失败关闭。
+  3. 定向测试 1 file / 8 PASS；integration typecheck PASS；敏感日志扫描 PASS；治理三检 PASS（handoffs=71）。
+- 变更文件：见本隔离树 ACI-0202 相关文件。
+- 数据归属/权限/审计/临床安全影响：恢复信封不是第二套患者/库存账；临床、经营、Integration 分系统恢复。恢复后默认停写。未重开 D-02。
+- 阻塞或剩余风险：候选尚未 commit；真实上海 COS/KMS 与生产 RPO 实测仍 WITHHELD。不得勾选 T-05 完成。
+- 下一步明确动作：
+  1. 非 `cursor@host`（预留 `antigravity@host`）独立复核隔离候选并签发 ValidationReport。
+  2. 所有者再决定是否授权 commit/合入。不得把本切片当上海备份已装配。
+  3. T-01～T-04 隔离候选仍待独立复核；T-06 须另开受控工单，现场走查走 T-08。
+- 建议技能：`karpathy-guidelines`、`codebase-design`、`tdd`。
+
 
 

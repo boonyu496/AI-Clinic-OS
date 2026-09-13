@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0202",
+  "title": "T-05 境内异地备份与恢复第一候选（软件切片）",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "identity-governance",
+  "objective": "为 T-05 交付软件切片：上海加密备份拓扑、分系统隔离恢复、对账后才恢复写入。真实 COS/KMS 保持 WITHHELD。",
+  "non_goals": [
+    "不连接上海 COS 或生产 KMS",
+    "不导入真实患者数据",
+    "不重开 D-02 或宣称已实测 15 分钟生产 RPO",
+    "不在本工单实施 T-06 至 T-10",
+    "不自我最终验收、merge、push 或 deploy"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/22-OFFSITE-RESTORE.md",
+    "docs/README.md",
+    "docs/governance/**",
+    "package.json",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止连接真实异地存储",
+    "禁止把临床与经营备份混成一套事实源",
+    "禁止把本切片标为 T-05 完成或 PRODUCTION-READY",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "backup region is ap-shanghai and primary is ap-chengdu",
+    "mixed clinical/operational envelopes are rejected",
+    "isolated restore stays read-only until human-authorized synthetic resume",
+    "paper-pending and last-write-wins fail closed",
+    "live COS/KMS and production RPO claims remain UNAVAILABLE/REJECTED",
+    "candidate records T-05 complete as WITHHELD and awaits a different AI reviewer"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0202-t05-restore.json",
+    "integrity_sha256": "0202aa1100000000000000000000000000000000000000000000000000000202"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0202.json",
+    "integrity_sha256": "0202aa1300000000000000000000000000000000000000000000000000000202"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0202-owner-execution-authorization.json",
+    "integrity_sha256": "0202aa1200000000000000000000000000000000000000000000000000000202"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0202.json",
+    "integrity_sha256": "0202aa1400000000000000000000000000000000000000000000000000000202"
+  },
+  "notes": "Software slice only. Live Shanghai COS/KMS, measured production RPO, merge, push and deploy remain WITHHELD. Independent review must be a non-cursor@host principal.",
+  "integrity_sha256": "0202aa0100000000000000000000000000000000000000000000000000000202"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0202-T05-RESTORE",
+  "work_item_id": "ACI-0202",
+  "decision": "OWNER_T05_SOFTWARE_SLICE_AUTHORIZED",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T10:28:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "开始T-05",
+  "scope": "Start T-05 as a software slice in an isolated worktree from delivery/dlv00-clean-baseline. Do not connect Shanghai COS/KMS, reopen D-02, claim a measured production RPO, or mark T-05 complete.",
+  "constraints": [
+    "one controlled work item at a time",
+    "do not connect live Shanghai object storage or production KMS",
+    "do not mix Medplum and ERPNext backups into one fact source",
+    "do not reopen D-02",
+    "implementer must not self-accept, merge, push, or deploy"
+  ],
+  "integrity_sha256": "0202aa1100000000000000000000000000000000000000000000000000000202"
+}
