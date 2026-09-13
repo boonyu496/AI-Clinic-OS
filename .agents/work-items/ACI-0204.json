@@ -1,0 +1,78 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0204",
+  "title": "T-07 最小真实数据迁移第一候选（软件切片）",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "identity-governance",
+  "objective": "为 T-07 交付软件切片：空库起步导入闸、ACI-0135 复用、校验和冲突失败关闭。所有者最小集合保持 WITHHELD。",
+  "non_goals": [
+    "不导入真实患者、药品、库存或欠款名单",
+    "不重开 D-06A",
+    "不把 PHI 写入 git、普通日志或聊天",
+    "不宣称 T-07 完成",
+    "不在本工单实施 T-08 至 T-10",
+    "不自我最终验收、merge、push 或 deploy"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/24-HISTORICAL-IMPORT.md",
+    "docs/README.md",
+    "docs/governance/**",
+    "package.json",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止导入真实历史事实",
+    "禁止重开 D-06A",
+    "禁止把本切片标为 T-07 完成或 PRODUCTION-READY",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "D-06A remains EMPTY_START",
+    "PATIENT, DRUG_CATALOG, STOCK_BATCH and OPENING_AR stay unimported",
+    "checksum mismatch fail-closes",
+    "auto-merge and last-write-wins are rejected",
+    "PHI carriers are rejected without writing real identifiers",
+    "candidate records T-07 complete as WITHHELD and awaits a different AI reviewer"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0204-t07-migrate.json",
+    "integrity_sha256": "0204aa1100000000000000000000000000000000000000000000000000000204"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0204.json",
+    "integrity_sha256": "0204aa1300000000000000000000000000000000000000000000000000000204"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0204-owner-execution-authorization.json",
+    "integrity_sha256": "0204aa1200000000000000000000000000000000000000000000000000000204"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0204.json",
+    "integrity_sha256": "0204aa1400000000000000000000000000000000000000000000000000000204"
+  },
+  "notes": "Software slice only. Owner minimal set, real lists, merge, push and deploy remain WITHHELD. Independent review must be a non-cursor@host principal.",
+  "integrity_sha256": "0204aa0100000000000000000000000000000000000000000000000000000204",
+  "final_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0204-owner-final-acceptance.json",
+    "integrity_sha256": "0204bb0200000000000000000000000000000000000000000000000000000204"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0204-independent-review.json",
+    "integrity_sha256": "500a6597c40f693a1c1fa2887d7bc171a5a23249e1ae13fa8169eea324bae60e"
+  }
+}

@@ -43,6 +43,8 @@ ACI-0117 使用独立 append-only `clinical_scribe_audit_event`，事件为 `SES
 
 ACI-0120 录音主动销毁端点（`/delete-audio`）复用 `STORAGE_DELETED` 与 `STORAGE_DELETE_FAILED` 审计事件；到期自动物理销毁记录 `SESSION_EXPIRED` 与 `STORAGE_DELETED`。审计记录明确区隔操作主体（主动销毁记录医生 actorId 与 DOCTOR 角色，后台到期回收记录 SYSTEM 角色）。断网或服务不可用时显式返回降级标志（`mode: MANUAL_WORKFLOW_ONLY`, `manualDraftAllowed: true`），严禁任何音频、ASR 原文或患者信息进入普通控制台日志或未脱敏链路。
 
+ACI-0199 诊所管理转写运行时使用独立 append-only `clinic_scribe_runtime_audit_event`。事件为 `PROVIDER_SECRET_CONFIGURED` 与 `SCRIBE_CONSENT_MATERIAL_REGISTERED`。只保存 actor/role、tenant、clinic、密钥种类或告知版本、correlation ID 与引用哈希；不得保存密钥明文、封装密钥、告知全文、音频、转写或患者对象。密钥审计失败必须回滚配置并 503 失败关闭。
+
 ACI-0123 处方签方与拒绝签署复用 append-only `clinical_write_audit_event`，事件为 `PRESCRIPTION_SIGN` 与 `PRESCRIPTION_DECLINE`。记录 actor、role、tenant、clinic、patient、encounter、`MedicationRequest` 标识（若已同步）、correlation ID、幂等引用哈希与结果；不得写入药名、剂量、安全评估正文、拒绝说明原文或 FHIR JSON。签方或拒绝的审计失败必须 503 失败关闭，且不得向客户端返回已签方结果。
 
 ACI-0124 正式处方预览与打印追加 `PRESCRIPTION_PRINT_PREVIEW` 与 `PRESCRIPTION_PRINT`。记录 actor、role、tenant、clinic、patient、encounter、`MedicationRequest` 标识与结果；不得写入打印 HTML、药名、剂量或患者姓名。审计失败必须 503 失败关闭，且不得返回打印件。打印失败不回滚已签署处方。
@@ -71,6 +73,8 @@ ADR-008 补充 01 要求 patient-level 读取事件保存经服务端验证的 c
 
 ACI-0110 显示偏好更新使用 `DISPLAY_PREFERENCE_UPDATED`。事件记录 actor、role、tenant、clinic、principal 标识、字体档位、版本、correlation ID 与引用哈希；不得记录患者标识、病历、打印正文或原始幂等键。读取默认档位不审计。更新时偏好行与审计必须同事务写入；审计失败 `503` 且不得保存新档位。这不是临床或财务正式动作。
 
+ACI-0198 身份开通与密钥轮换复用 `authentication_audit_event`，事件为 `CLINIC_ONBOARDED`、`QUALIFICATION_VERIFIED` 与 `CREDENTIAL_ROTATED`。记录 actor、role、tenant、clinic、主体引用、correlation ID 与引用哈希；不得记录 TOTP 密钥、OIDC client secret、数据库口令、执业证扫描件、电话号码或患者数据。审计失败必须 503 失败关闭。这不是生产 Dex 已装配。
+
 ## 约束
 
 - 审计与应用日志分离；普通日志不得记录完整病历、证件号、密钥或原始音频；
@@ -79,6 +83,7 @@ ACI-0110 显示偏好更新使用 `DISPLAY_PREFERENCE_UPDATED`。事件记录 ac
 - 敏感 before/after 内容可存加密对象并在审计中保存哈希与引用；
 - 审计写入失败时，高风险正式动作必须失败并向用户明确提示；
 - 查询和导出审计本身也产生审计事件。
+- ACI-0201 运营告警记录是值班证据，不是第二套临床/收费账。只保存告警 ID、级别、动作、主体、correlation ID、结果码和时间；append-only，默认 365 天。审计失败与 `CLINICAL_WRITE_OUTCOME_UNKNOWN` / 库存收费 UNKNOWN 必须进入该目录并 fail-closed，不得改写正式审计历史。
 
 ## SEC-01 / ACI-0142 覆盖汇总
 

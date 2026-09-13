@@ -1,0 +1,111 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0202a202-0202-4202-8202-0202a2020001",
+  "work_item_id": "ACI-0202",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "identity-governance",
+  "correlation_id": "0202a202-0202-4202-9202-0202a2020002",
+  "causation_id": "0202a202-0202-4202-a202-0202a2020003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0202-t05-restore.json",
+        "integrity_sha256": "0202aa1100000000000000000000000000000000000000000000000000000202",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner asked to start T-05; live Shanghai COS/KMS remain withheld."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0202aa1100000000000000000000000000000000000000000000000000000202"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0202-owner-execution-authorization.json",
+      "integrity_sha256": "0202aa1200000000000000000000000000000000000000000000000000000202",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0202-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "offsite_channel_withheld_check"
+        ]
+      }
+    ]
+  },
+  "objective": "Deliver the T-05 software slice: Shanghai encrypted offsite topology, isolated per-system restore, and reconcile-before-resume-writes using synthetic data. Do not connect live COS/KMS or claim a measured production RPO.",
+  "non_goals": [
+    "Do not connect Shanghai COS or production KMS",
+    "Do not import real patient data",
+    "Do not reopen D-02 or claim a measured 15-minute production RPO",
+    "Do not start T-06 through T-10 in this work item",
+    "Do not merge, push, deploy, or self-accept"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/22-OFFSITE-RESTORE.md",
+    "docs/README.md",
+    "docs/governance/**",
+    "package.json",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Do not connect live offsite storage",
+    "Do not mix clinical and operational backups",
+    "Do not reopen D-02",
+    "Do not claim T-05 complete or PRODUCTION-READY",
+    "Do not perform final acceptance, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0202-owner-execution-authorization.json",
+      "integrity_sha256": "0202aa1200000000000000000000000000000000000000000000000000000202",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/HUMAN-DECISION-PACK.json",
+      "integrity_sha256": "98e9f6f33af5dd70c838cc1ca476e33202d8448b36d12bf87491fb744d92a323",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "domain pin for Chengdu primary and Shanghai encrypted backups",
+    "separate restore streams for Medplum, ERPNext and Integration",
+    "reconcile-before-resume-writes with silent overwrite forbidden",
+    "synthetic drill that withholds live COS/KMS and production RPO claims"
+  ],
+  "acceptance_criteria": [
+    "backup region is ap-shanghai and primary is ap-chengdu",
+    "mixed clinical/operational envelopes are rejected",
+    "isolated restore stays read-only until human-authorized synthetic resume",
+    "paper-pending and last-write-wins fail closed",
+    "live COS/KMS and production RPO claims remain UNAVAILABLE/REJECTED",
+    "candidate records T-05 complete as WITHHELD and awaits a different AI reviewer"
+  ],
+  "fallback": "Discard the isolated candidate and keep ACI-0134 local PostgreSQL recovery-lab without an offsite restore catalog.",
+  "integrity_sha256": "0202aa1300000000000000000000000000000000000000000000000000000202"
+}

@@ -78,6 +78,15 @@ Doctor Web（ACI-0156）把 P0 界面拆成四个工作台外壳：医生接诊�
 - `NURSE_WORKSPACE_READ`：仅同范围 `NURSE` 可读取护士空骨架；进入空骨架不要求 `REGISTERED_NURSE`。护士仍不得签诊断、正式病历或处方。
 - 医生空骨架复用既有 `DOCTOR_WORKSPACE_READ`（同范围 `DOCTOR + PHYSICIAN`）。护士、诊所管理员、平台系统管理员与无医师资格医生默认拒绝。
 - 四类内部工作台互相排斥：前端隐藏路由或 `x-role` 不能替代服务端拒绝。员工邀请仍只允许 `DOCTOR`、`NURSE`、`CLINIC_ADMIN`。
+
+## ACI-0198 T-01 身份开通与资格核验
+
+- `verifyQualification` 是 IdentityAndAccess 的具名 API。`DOCTOR` 角色本身不能签病历或签方；必须有同范围已审核、有效的 `PHYSICIAN` 投影，且 `practitionerReference` 为 `PractitionerRole/*`。
+- `QUALIFICATION_VERIFY`：同范围 `DOCTOR` 或 `CLINIC_ADMIN` 可提交核验请求；激活 `PHYSICIAN` 仍要求操作者本人已有 `PHYSICIAN`。护士不得把医师资格授给自己或他人。
+- `CLINIC_ONBOARD`：同范围 `CLINIC_ADMIN` 可按 D-01 复制 1 医 + 可选护士。空诊所首次开通仅在服务器 `IDENTITY_ONBOARDING_BOOTSTRAP_ENABLED` 且已验证 OIDC issuer/subject 与医师锚点一致时允许。姓名、电话、Practitioner 资源 id 不能当身份锚点。
+- `CREDENTIAL_ROTATE`：仅同范围 `CLINIC_ADMIN` 可登记 MFA 加密密钥、OIDC client secret 或 Postgres 口令的版本递增。请求体不得携带密钥材料。本动作不是成都生产 Dex 装配授权。
+- 实验室 Dex 与 `clinic-preview.boonai.cn` 不得当作生产 IdP。
+
 - 前端隐藏「签署正式处方」不能替代服务端拒绝。Feature flag 不得关闭签方资格或 Safety Engine 阻断。
 
 ## ACI-0117 问诊录音权限
@@ -85,6 +94,12 @@ Doctor Web（ACI-0156）把 P0 界面拆成四个工作台外壳：医生接诊�
 - `CLINICAL_SCRIBE_READ` 与 `CLINICAL_SCRIBE_CONTROL` 均要求同范围 `DOCTOR + PHYSICIAN + active membership`。转写读取走 READ；说话人标注、修订、转写生成与 working-layer 草稿生成走 CONTROL。当前不向 NURSE、单独 CLINIC_ADMIN、AI 或患者端开放。
 - Encounter 必须由服务端临床 gateway 在 tenant/clinic scope 内读取，Patient 由 Encounter 派生。跨范围、无资格、无 membership 或调用方自报身份均不能授权。
 - 获得权限不等于获得同意：每次启动还必须验证当前 `APPROVED` consent material 的 version/hash 与主动确认。暂停、停止、撤回和手工病历能力不得被 feature flag 绕过。
+
+## ACI-0199 录音/转写运行时权限
+
+- `PROVIDER_SECRET_MANAGE` 仅允许当前 tenant/clinic 的 active `CLINIC_ADMIN` 配置或查看境内 ASR/LLM 密钥代管状态。护士、无管理员岗位的医生、跨范围或调用方自报身份默认拒绝。成功响应与 GET 状态不得回显密钥。
+- `SCRIBE_CONSENT_MATERIAL_REGISTER` 仅允许同范围 `DOCTOR + PHYSICIAN` 登记已批准告知全文。诊所管理员不能代签；SOLO 医生须同时具备管理员岗位才能配密钥、具备医师资格才能登记告知。
+- 配密钥或登记告知不等于录音已启用：问诊录音仍须服务端核对密钥、批准材料、加密存储与运行时 ASR。Feature flag 不得关闭这些门禁。
 
 本节核心权限与 [ADR-008](./adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md) 已获临床安全批准；新增的 care relationship 与 correction 权限细节来自 [ADR-008 补充 01](./adr/ADR-008-ADDENDUM-01-CORRECTION-AND-CARE-RELATIONSHIP.md)，当前仍待临床安全批准和独立复核。真实身份系统和 care relationship 仍未集成验证。
 

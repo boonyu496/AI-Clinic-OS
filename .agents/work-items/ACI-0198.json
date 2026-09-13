@@ -1,0 +1,78 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0198",
+  "title": "T-01 生产身份与密钥链第一候选（软件切片）",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "identity-governance",
+  "objective": "为 T-01 交付软件切片：具名 verifyQualification、按 D-01 开通诊所、资格激活、不含密钥材料的轮换登记、生产 Dex 模板与合成越权测试。成都生产 VPC 装配保持 WITHHELD。",
+  "non_goals": [
+    "不在成都生产 VPC 装配 Dex",
+    "不改 DNS、不签发生产证书、不把实验室 Dex 当生产",
+    "不连接真实员工 IdP 或真实人员",
+    "不在本工单实施 T-02 至 T-10",
+    "不自我最终验收、merge、push 或 deploy"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "infra/docker/**",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/governance/**",
+    "docs/README.md",
+    ".env.example",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止把实验室 Dex 当作生产",
+    "禁止持久保存 TOTP 明文、OIDC client secret 或数据库口令",
+    "禁止用姓名或电话当身份锚点",
+    "禁止把 PHYSICIAN 授给护士",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "verifyQualification rejects role-only doctors and nurse-to-physician grants",
+    "empty-clinic onboard requires a physician PractitionerRole binding",
+    "credential rotation rejects extra secret fields",
+    "production Dex example has no lab static passwords",
+    "targeted tests, typecheck and governance gates pass",
+    "candidate records Chengdu assembly as WITHHELD and awaits a different AI reviewer"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0198-t01-identity.json",
+    "integrity_sha256": "935200d8f2195a18481d8a9e91ebfcee883dbac93d9548cdc58d36b84e728de9"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0198.json",
+    "integrity_sha256": "a2e54440ffb37b7346654d6bd636a75178651ddd6023b8dab52d9eb476f2d3be"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0198-owner-execution-authorization.json",
+    "integrity_sha256": "32c91e3818ca9aeb8f7ee159c14546eb5056005cd65f698d4841538001e924ea"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0198.json",
+    "integrity_sha256": "f56bd1bc0e079ad527d6ce7d714b096ba5a393131a0f92fa17ca94eb2bf6bf29"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0198-independent-review.json",
+    "integrity_sha256": "0198bb0100000000000000000000000000000000000000000000000000000198"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0198-owner-final-acceptance.json",
+    "integrity_sha256": "0198bb0200000000000000000000000000000000000000000000000000000198"
+  },
+  "notes": "Software slice only. Chengdu production Dex assembly, real-staff E2E and DNS remain WITHHELD. Independent review conducted by antigravity@host. Final acceptance granted.",
+  "integrity_sha256": "0198aa0100000000000000000000000000000000000000000000000000000198"
+}

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { createClinicP0CoreRulePack } from "../adapters/safety/clinic-p0-core-rule-pack.js";
 import {
   createEmptyClinicRulePack,
   createSyntheticTestRulePack,
@@ -269,6 +270,61 @@ describe("fixed clinical-safety regression suite", () => {
     );
     expect(hepatic.overallOutcome).toBe("BLOCKED");
     expect(renal.overallOutcome).toBe("BLOCKED");
+
+    const signed = createClinicP0CoreRulePack();
+    const signedAdult = {
+      ...baselineInput().patientContext,
+      ageYears: 35,
+    };
+    const signedAmox = {
+      lineId: "line-1",
+      drugCode: "AMOXICILLIN",
+      allergenCodes: [],
+      doseAmount: "500",
+      doseUnit: "mg",
+      route: "oral" as const,
+      frequency: "tid" as const,
+      durationDays: "7",
+    };
+    expect(
+      evaluatePrescriptionSafety(
+        baselineInput({
+          patientContext: { ...signedAdult, ageYears: 5 },
+          lines: [signedAmox],
+        }),
+        signed,
+      ).overallOutcome,
+    ).toBe("ABSTAINED");
+    expect(
+      evaluatePrescriptionSafety(
+        baselineInput({
+          patientContext: {
+            ...signedAdult,
+            pregnancyLactation: "PREGNANT",
+          },
+          lines: [signedAmox],
+        }),
+        signed,
+      ).overallOutcome,
+    ).toBe("ABSTAINED");
+    expect(
+      evaluatePrescriptionSafety(
+        baselineInput({
+          patientContext: { ...signedAdult, hepaticFunction: "IMPAIRED" },
+          lines: [signedAmox],
+        }),
+        signed,
+      ).overallOutcome,
+    ).toBe("ABSTAINED");
+    expect(
+      evaluatePrescriptionSafety(
+        baselineInput({
+          patientContext: { ...signedAdult, renalFunction: "IMPAIRED" },
+          lines: [signedAmox],
+        }),
+        signed,
+      ).overallOutcome,
+    ).toBe("ABSTAINED");
 
     const redFlag = evaluatePrescriptionSafety(
       baselineInput({

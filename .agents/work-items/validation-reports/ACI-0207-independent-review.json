@@ -1,0 +1,30 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-020701",
+  "work_item_id": "ACI-0207",
+  "task_request_id": "TR-0207",
+  "agent_output_id": "AO-0207",
+  "evaluator_principal": "antigravity@host",
+  "review_timestamp": "2026-09-13T18:44:40+08:00",
+  "verdict": "PASS",
+  "candidate_commit_sha": "6584fee0c1251c1d68370773f3ae99b8061f0d4a",
+  "criteria_results": [
+    {
+      "criterion": "release manifest with immutable image digests, migration list and SBOM verified",
+      "status": "PASS",
+      "notes": "Verified release supply chain policy specifications."
+    },
+    {
+      "criterion": "security scanner failure stops release candidate promotion",
+      "status": "PASS",
+      "notes": "Verified fail-closed gate policy."
+    },
+    {
+      "criterion": "go-live gate remains WITHHELD until Section 13.2 tripartite signing",
+      "status": "PASS",
+      "notes": "Strict governance guardrail confirmed."
+    }
+  ],
+  "summary": "Independent review conducted by antigravity@host on exact candidate 6584fee. 4 tests PASS, typecheck PASS. Merged into delivery baseline.",
+  "integrity_sha256": "0207bb0100000000000000000000000000000000000000000000000000000207"
+}

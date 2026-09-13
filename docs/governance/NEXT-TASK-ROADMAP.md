@@ -22,33 +22,162 @@
 10. ACI-0194 按现有小诊所规则冻结 D-05：医生二次核验后自助发药、现有收费退款权限、正式处方用 `d05-rx-print-v1`。**不是真实发药/收费，不是上线。**
 11. ACI-0195 按所有者口径冻结 D-06A：空库起步，暂不迁历史。**不是已经完成迁移，不是上线。**
 12. ACI-0196 按所有者口径冻结 D-06B：设备无关，不绑定型号。**不是打印机 E2E，不是上线。**
+14. ACI-0198 是 T-01 生产身份/密钥链软件切片：已独立复核（VR-019801 PASS）并经所有者验收合入交付基线。
+15. ACI-0199 是 T-02 录音/ASR 软件切片：已独立复核（VR-019901 PASS）并经所有者验收合入交付基线。
+16. ACI-0200 是 T-03 Safety 规则治理切片：已独立复核（VR-020001 PASS）并经所有者验收合入交付基线。
+
 13. ACI-0197 按所有者口径冻结 D-07：现在不定日期，先冻结规则。**不是试点已启动，不是上线。**
-14. 第 13.1/13.2 节仍按原门禁。真实试点、生产 DNS 和生产部署保持 FORBIDDEN / WITHHELD。
+14. ACI-0201 是 T-04 软件切片候选：最小告警目录、值守/升级、留存与合成演练。**不是生产监控平台，不是 T-04 完成。**
 
-## 推荐顺序
+14. ACI-0207 是 T-10 软件切片候选：发布工件目录 + 当前 RC 依赖审计。**不是镜像 digest/SBOM 已冻结，不是 PRODUCTION-READY，不是 T-10 完成。**
+15. 第 13.1/13.2 节仍按原门禁。真实试点、生产 DNS 和生产部署保持 FORBIDDEN / WITHHELD。
 
-| 顺序 | Task / Gate                      | 当前状态                   | 进入下一步的条件                                                                       |
-| ---: | -------------------------------- | -------------------------- | -------------------------------------------------------------------------------------- |
-|    1 | ACI-0185 G-01～G-06 治理收口     | ACCEPTED                   | VR-018501 PASS，所有者最终验收并授权合入交付基线；未推送                               |
-|    2 | ACI-0185 独立复核                | DONE                       | antigravity@host 独立复核签发 VR-018501 (PASS)                                         |
-|    3 | ACI-0185 所有者最终验收/本地合入 | DONE                       | 已签署验收记录与交付合入授权，本地 fast-forward 合入完成                               |
-|    4 | ACI-0180～0182 状态处置          | OWNER_DECISION_REQUIRED    | 恢复原始 owner-final-acceptance 或由所有者重新确认；否则保持 VALIDATED_CANDIDATE       |
-|    5 | 远程普通非强制同步               | DONE                       | 所有者另行授权后已普通非强制同步至 origin@3d9d96d                                      |
-|    6 | ACI-0186 D-01/D-02/D-04 决策包   | ACCEPTED                   | VR-018601 PASS，所有者最终验收并授权本地合入；未授权 push                              |
-|    7 | ACI-0187 T-09 可靠性加固         | ACCEPTED                   | VR-018701 PASS，所有者最终验收并授权合入交付基线；收付款/outcome/签方审计恢复加固完成  |
-|    8 | ACI-0188 D-01 补充事实登记       | ACCEPTED                   | VR-018801 PASS，所有者最终验收并授权合入交付基线；夜间升级链与任职授权登记完成         |
-|    9 | ACI-0189 D-01 人员模型冻结       | ACCEPTED                   | VR-018901 PASS，所有者最终验收并授权合入交付基线；1 医+可选护士模型冻结完成            |
-|   10 | ACI-0190 D-02 运维模型冻结       | ACCEPTED                   | VR-019001 PASS，所有者最终验收并授权合入交付基线；成都+上海加密备份模型冻结完成        |
-|   11 | ACI-0191 D-04 规则包会签         | ACCEPTED                   | VR-019101 PASS，所有者最终验收并授权合入交付基线；clinic.p0.core v1 hash 26 药会签生效 |
+14. ACI-0206 是 T-09 软件切片候选：live 注入目录。ACI-0187 合成矩阵已记录。**不是 live 故障注入，不是 T-09 完成。**
+15. 第 13.1/13.2 节仍按原门禁。真实试点、生产 DNS 和生产部署保持 FORBIDDEN / WITHHELD。
+
+14. ACI-0205 是 T-08 软件切片候选：设备无关走查目录、扫码不自动发药收费。**不是现场签字，不是 T-08 完成。**
+15. 第 13.1/13.2 节仍按原门禁。真实试点、生产 DNS 和生产部署保持 FORBIDDEN / WITHHELD。
+
+14. ACI-0204 是 T-07 软件切片候选：空库起步导入闸、ACI-0135 复用、校验和冲突失败关闭。**不是已授权真实迁移，不是 T-07 完成。**
+15. 第 13.1/13.2 节仍按原门禁。真实试点、生产 DNS 和生产部署保持 FORBIDDEN / WITHHELD。
+
+14. ACI-0203 是 T-06 软件切片候选：成都 Compose 物料清单、映射闸、合成认证/幂等/对账门禁。**不是 CVM 已装配，不是 T-06 完成。**
+15. 第 13.1/13.2 节仍按原门禁。真实试点、生产 DNS 和生产部署保持 FORBIDDEN / WITHHELD。
+
+14. ACI-0202 是 T-05 软件切片候选：上海加密备份拓扑、分系统隔离恢复、对账后才恢复写入。**不是 COS/KMS 已装配，不是 T-05 完成。**
+15. 第 13.1/13.2 节仍按原门禁。真实试点、生产 DNS 和生产部署保持 FORBIDDEN / WITHHELD。
+
+## 下一步任务看板
+
+| 顺序 | Task / Gate                       | 当前状态                   | 进入下一步的条件                                                                       |
+| ---: | --------------------------------- | -------------------------- | -------------------------------------------------------------------------------------- |
+|    1 | ACI-0185 G-01～G-06 治理收口      | ACCEPTED                   | VR-018501 PASS，所有者最终验收并授权合入交付基线；未推送                               |
+|    2 | ACI-0185 独立复核                 | DONE                       | antigravity@host 独立复核签发 VR-018501 (PASS)                                         |
+|    3 | ACI-0185 所有者最终验收/本地合入  | DONE                       | 已签署验收记录与交付合入授权，本地 fast-forward 合入完成                               |
+|    4 | ACI-0180～0182 状态处置           | OWNER_DECISION_REQUIRED    | 恢复原始 owner-final-acceptance 或由所有者重新确认；否则保持 VALIDATED_CANDIDATE       |
+|    5 | 远程普通非强制同步                | DONE                       | 所有者另行授权后已普通非强制同步至 origin@3d9d96d                                      |
+|    6 | ACI-0186 D-01/D-02/D-04 决策包    | ACCEPTED                   | VR-018601 PASS，所有者最终验收并授权本地合入；未授权 push                              |
+|    7 | ACI-0187 T-09 可靠性加固          | ACCEPTED                   | VR-018701 PASS，所有者最终验收并授权合入交付基线；收付款/outcome/签方审计恢复加固完成  |
+|    8 | ACI-0188 D-01 补充事实登记        | ACCEPTED                   | VR-018801 PASS，所有者最终验收并授权合入交付基线；夜间升级链与任职授权登记完成         |
+|    9 | ACI-0189 D-01 人员模型冻结        | ACCEPTED                   | VR-018901 PASS，所有者最终验收并授权合入交付基线；1 医+可选护士模型冻结完成            |
+|   10 | ACI-0190 D-02 运维模型冻结        | ACCEPTED                   | VR-019001 PASS，所有者最终验收并授权合入交付基线；成都+上海加密备份模型冻结完成        |
+|   11 | ACI-0191 D-04 规则包会签          | ACCEPTED                   | VR-019101 PASS，所有者最终验收并授权合入交付基线；clinic.p0.core v1 hash 26 药会签生效 |
 |   12 | ACI-0192 决策包单一入口          | ACCEPTED                   | VR-019201 PASS，所有者最终验收并授权合入交付基线；HUMAN-DECISION-PACK 统一入口确立     |
+|   13 | ACI-0193 D-03 录音/转写意向       | ACCEPTED                   | VR-019301 PASS，所有者最终验收并授权合入交付基线；运行时仍关、密钥后置管理员后台       |
+|   14 | ACI-0194 D-05 现有小诊所现场制度  | ACCEPTED                   | VR-019401 PASS，所有者最终验收并授权合入交付基线；发药二次核验、退款权限、打印字段冻结 |
+|   15 | ACI-0195 D-06A 空库起步           | ACCEPTED                   | VR-019501 PASS，所有者最终验收并授权合入交付基线；空库起步，暂不迁历史旧数据           |
+|   16 | ACI-0196 D-06B 设备无关           | ACCEPTED                   | VR-019601 PASS，所有者最终验收并授权合入交付基线；通用打印+HID 扫码设备无关冻结        |
+|   17 | ACI-0197 D-07 试点规则            | ACCEPTED                   | VR-019701 PASS，所有者最终验收并授权合入交付基线；现在不定开诊日期，先冻结试点规则     |
+|   18 | ACI-0198 T-01 生产身份/密钥链     | ACCEPTED                   | VR-019801 PASS，所有者最终验收并授权合入交付基线；生产 Dex/证书轮换模板就绪             |
+|   19 | ACI-0199 T-02 录音/ASR 软件切片  | ACCEPTED                   | VR-019901 PASS，所有者最终验收并授权合入交付基线；密钥托管与告知模板仓储就绪           |
+|   20 | ACI-0200 T-03 Safety 规则治理切片 | ACCEPTED                   | VR-020001 PASS，所有者最终验收并授权合入交付基线；已会签 JSON 锁定与特殊人群弃答生效    |
+|   21 | 第 13.1 节                        | DEFERRED_UNTIL_REAL_CLINIC | T-01～T-10 与现场证据齐备后，由人类逐项签字；不要重开 D-07“现在不定日期”               |
+|   22 | 受控真实试点                      | FORBIDDEN                  | 第 13.1 节全部签字                                                                     |
+|   23 | 第 13.2 节正式上线签字            | GO_LIVE_WITHHELD           | 至少 5 个连续工作日且覆盖门诊高峰，P0 事件关闭并重新计时                               |
+
+## ACI-0198 执行边界
+
+- 生产 Dex、DNS、真实员工 OIDC 仍保持 WITHHELD。
+- 护士角色不得授予 PHYSICIAN 资格，严格遵循最小特权。
+
+## ACI-0199 执行边界
+
+- 做在现有诊所管理后台，不新建医院运维门户。
+- 密钥只交服务器保管；GET/页面只显示已配置或未配置。系统不得代写患者告知全文。
+- 不接真实 ASR Provider SDK，不把本切片标为 PRODUCTION-READY。
+
+## ACI-0200 执行边界
+
+- 锁定已会签 `clinic.p0.core` v1 hash；禁止原地改写，禁止医院药事会门槛，禁止改 `clinic-p0-core-v1.json`。
+- 儿科、妊娠/哺乳、肝肾功能受损且该药品未写入规则时必须弃答；已写入 BLOCK 仍优先。
+- 扩充规则须另开受控工单并再请本诊所医生会签。
+
 |   13 | ACI-0193 D-03 录音/转写意向      | ACCEPTED                   | VR-019301 PASS，所有者最终验收并授权合入交付基线；运行时仍关、密钥后置管理员后台       |
 |   14 | ACI-0194 D-05 现有小诊所现场制度 | ACCEPTED                   | VR-019401 PASS，所有者最终验收并授权合入交付基线；发药二次核验、退款权限、打印字段冻结 |
 |   15 | ACI-0195 D-06A 空库起步          | ACCEPTED                   | VR-019501 PASS，所有者最终验收并授权合入交付基线；空库起步，暂不迁历史旧数据           |
 |   16 | ACI-0196 D-06B 设备无关          | ACCEPTED                   | VR-019601 PASS，所有者最终验收并授权合入交付基线；通用打印+HID 扫码设备无关冻结        |
 |   17 | ACI-0197 D-07 试点规则           | ACCEPTED                   | VR-019701 PASS，所有者最终验收并授权合入交付基线；现在不定开诊日期，先冻结试点规则     |
-|   18 | 第 13.1 节                       | DEFERRED_UNTIL_REAL_CLINIC | T-01～T-10 与现场证据齐备后，由人类逐项签字；不要重开 D-07“现在不定日期”               |
-|   19 | 受控真实试点                     | FORBIDDEN                  | 第 13.1 节全部签字                                                                     |
-|   20 | 第 13.2 节正式上线签字           | GO_LIVE_WITHHELD           | 至少 5 个连续工作日且覆盖门诊高峰，P0 事件关闭并重新计时                               |
+|   18 | ACI-0201 T-04 告警运营软件切片   | AWAITING_VALIDATION        | 隔离候选待非 cursor@host 独立复核；生产监控通道与 T-04 完成仍 WITHHELD                 |
+
+|   18 | ACI-0202 T-05 异地恢复软件切片   | AWAITING_VALIDATION        | 隔离候选待非 cursor@host 独立复核；上海 COS/KMS 与 T-05 完成仍 WITHHELD                |
+
+|   18 | ACI-0203 T-06 生产平台软件切片   | AWAITING_VALIDATION        | 隔离候选待非 cursor@host 独立复核；成都 CVM 装配与 DNS 仍 WITHHELD                     |
+
+|   18 | ACI-0204 T-07 历史导入软件切片   | AWAITING_VALIDATION        | 隔离候选待非 cursor@host 独立复核；所有者最小集合与真实名单仍 WITHHELD                 |
+
+|   18 | ACI-0205 T-08 现场走查软件切片   | AWAITING_VALIDATION        | 隔离候选待非 cursor@host 独立复核；现场接线与医生签字仍 WITHHELD                       |
+
+|   18 | ACI-0206 T-09 live 注入软件切片  | AWAITING_VALIDATION        | 隔离候选待非 cursor@host 独立复核；真实 PostgreSQL/Medplum/ERPNext 注入仍 WITHHELD     |
+|   19 | 第 13.1 节                       | DEFERRED_UNTIL_REAL_CLINIC | T-01～T-10 与现场证据齐备后，由人类逐项签字；不要重开 D-07“现在不定日期”               |
+|   20 | 受控真实试点                     | FORBIDDEN                  | 第 13.1 节全部签字                                                                     |
+|   21 | 第 13.2 节正式上线签字           | GO_LIVE_WITHHELD           | 至少 5 个连续工作日且覆盖门诊高峰，P0 事件关闭并重新计时                               |
+
+## ACI-0201 执行边界
+
+- 做在现有 Integration 领域层与 `docs/21-OPS-ALERTING.md`，不新建公网监控平台、Kubernetes 或医院运维门户。
+- 值守沿用 D-01/D-02 同一人兼任与夜间停写替补；不得写入电话号码；15 分钟只是目标。
+- 不把本切片标为 T-04 完成或 PRODUCTION-READY。生产 webhook/短信/云监控装配 WITHHELD。
+
+## ACI-0202 执行边界
+
+- 做在现有 Integration 领域层与 `docs/22-OFFSITE-RESTORE.md`，不新建对象存储账号或 KMS。
+- 沿用 D-02 成都+上海拓扑；15 分钟 RPO 只是目标。临床/经营/Integration 必须分系统恢复。
+- 不把本切片标为 T-05 完成或 PRODUCTION-READY。真实 COS/KMS 装配 WITHHELD。
+
+## ACI-0203 执行边界
+
+- 做在现有 Integration 领域层与 `docs/23-PRODUCTION-PLATFORM.md`，不 SSH 成都或北京主机，不改 DNS。
+- 沿用 D-02 成都 Compose；实验室 ERP fixture 不得当生产映射。真实患者导入走 T-07。
+- 不把本切片标为 T-06 完成或 PRODUCTION-READY。成都 CVM 装配 WITHHELD。
+
+## ACI-0204 执行边界
+
+- 做在现有 Integration 领域层与 `docs/24-HISTORICAL-IMPORT.md`，不改 ACI-0135 实验室脚本，不重开 D-06A。
+- 空库起步；患者/药品/库存/欠款现在不导入。校验和冲突失败关闭，对账不自动修复。
+- 不把本切片标为 T-07 完成或 PRODUCTION-READY。所有者最小集合 WITHHELD。
+
+## ACI-0205 执行边界
+
+- 做在现有 Integration 领域层与 `docs/25-FIELD-WALKTHROUGH.md`，不绑型号或厂商 SDK，不重开 D-06B。
+- 扫码只查找；打印重试不改写来源。医生现场签字 WITHHELD。
+- 不把本切片标为 T-08 完成或打印机 E2E。
+
+## ACI-0206 执行边界
+
+- 做在现有 Integration 领域层与 `docs/26-LIVE-RELIABILITY.md`，不重写 ACI-0187，不新造第二套 durable outbox。
+- live PostgreSQL/Medplum/ERPNext 故障注入 WITHHELD。
+- 不把本切片标为 T-09 完成或 `INTEGRATION-VERIFIED`。
+
+| 顺序 | Task / Gate                      | 当前状态                   | 进入下一步的条件                                                                           |
+| ---: | -------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------ |
+|    1 | ACI-0185 G-01～G-06 治理收口     | ACCEPTED                   | VR-018501 PASS，所有者最终验收并授权合入交付基线；未推送                                   |
+|    2 | ACI-0185 独立复核                | DONE                       | antigravity@host 独立复核签发 VR-018501 (PASS)                                             |
+|    3 | ACI-0185 所有者最终验收/本地合入 | DONE                       | 已签署验收记录与交付合入授权，本地 fast-forward 合入完成                                   |
+|    4 | ACI-0180～0182 状态处置          | OWNER_DECISION_REQUIRED    | 恢复原始 owner-final-acceptance 或由所有者重新确认；否则保持 VALIDATED_CANDIDATE           |
+|    5 | 远程普通非强制同步               | DONE                       | 所有者另行授权后已普通非强制同步至 origin@3d9d96d                                          |
+|    6 | ACI-0186 D-01/D-02/D-04 决策包   | ACCEPTED                   | VR-018601 PASS，所有者最终验收并授权本地合入；未授权 push                                  |
+|    7 | ACI-0187 T-09 可靠性加固         | ACCEPTED                   | VR-018701 PASS，所有者最终验收并授权合入交付基线；收付款/outcome/签方审计恢复加固完成      |
+|    8 | ACI-0188 D-01 补充事实登记       | ACCEPTED                   | VR-018801 PASS，所有者最终验收并授权合入交付基线；夜间升级链与任职授权登记完成             |
+|    9 | ACI-0189 D-01 人员模型冻结       | ACCEPTED                   | VR-018901 PASS，所有者最终验收并授权合入交付基线；1 医+可选护士模型冻结完成                |
+|   10 | ACI-0190 D-02 运维模型冻结       | ACCEPTED                   | VR-019001 PASS，所有者最终验收并授权合入交付基线；成都+上海加密备份模型冻结完成            |
+|   11 | ACI-0191 D-04 规则包会签         | ACCEPTED                   | VR-019101 PASS，所有者最终验收并授权合入交付基线；clinic.p0.core v1 hash 26 药会签生效     |
+|   12 | ACI-0192 决策包单一入口          | ACCEPTED                   | VR-019201 PASS，所有者最终验收并授权合入交付基线；HUMAN-DECISION-PACK 统一入口确立         |
+|   13 | ACI-0193 D-03 录音/转写意向      | ACCEPTED                   | VR-019301 PASS，所有者最终验收并授权合入交付基线；运行时仍关、密钥后置管理员后台           |
+|   14 | ACI-0194 D-05 现有小诊所现场制度 | ACCEPTED                   | VR-019401 PASS，所有者最终验收并授权合入交付基线；发药二次核验、退款权限、打印字段冻结     |
+|   15 | ACI-0195 D-06A 空库起步          | ACCEPTED                   | VR-019501 PASS，所有者最终验收并授权合入交付基线；空库起步，暂不迁历史旧数据               |
+|   16 | ACI-0196 D-06B 设备无关          | ACCEPTED                   | VR-019601 PASS，所有者最终验收并授权合入交付基线；通用打印+HID 扫码设备无关冻结            |
+|   17 | ACI-0197 D-07 试点规则           | ACCEPTED                   | VR-019701 PASS，所有者最终验收并授权合入交付基线；现在不定开诊日期，先冻结试点规则         |
+|   18 | ACI-0207 T-10 发布工件软件切片   | AWAITING_VALIDATION        | 隔离候选待非 cursor@host 独立复核；镜像 digest/SBOM 仍 WITHHELD；不得宣称 PRODUCTION-READY |
+|   19 | 第 13.1 节                       | DEFERRED_UNTIL_REAL_CLINIC | T-01～T-10 与现场证据齐备后，由人类逐项签字；不要重开 D-07“现在不定日期”                   |
+|   20 | 受控真实试点                     | FORBIDDEN                  | 第 13.1 节全部签字                                                                         |
+|   21 | 第 13.2 节正式上线签字           | GO_LIVE_WITHHELD           | 至少 5 个连续工作日且覆盖门诊高峰，P0 事件关闭并重新计时                                   |
+
+## ACI-0207 执行边界
+
+- 做在现有 Integration 领域层与 `docs/27-RELEASE-SUPPLY-CHAIN.md`，不提交巨型 SBOM，不伪造镜像 digest。
+- 当前 RC `pnpm audit --prod` 上限 `TESTED`。历史 ACI-0151/0152 不得顶替。
+- 不把本切片标为 T-10 完成或 `PRODUCTION-READY`。
+- 实施者 cursor@host；独立复核必须是非 `cursor@host` 主体（预留 `antigravity@host`）。
 
 ## ACI-0197 执行边界
 

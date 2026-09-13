@@ -49,16 +49,19 @@ contract validation (when applicable)
 - ACI-0114 contract gate（部分实现候选）：固定 LOINC/UCUM 全组合、非法/自由文本单位、NaN/Infinity、血压缺项、服务端 performer、未来时间与 provider DTO 校验已有定向测试；真实 FHIR Profile 验证待 Medplum 集成环境；
 - ACI-0114 permission/audit（部分实现候选）：NURSE verify 拒绝、岗位与临床资格精确配对、`PractitionerRole` 缺失拒绝、读审计失败零泄露、intent 失败零 Medplum 调用、outcome unknown 与运行时周期对账已有测试；care relationship 候选已冻结为服务端校验 `X-Care-Encounter-Id` 指向同 scope/Patient 的 `in-progress` Encounter，尚待批准、实现及真实 OIDC/Medplum 回归；
 - ACI-0117（实现候选）：覆盖 consent material schema/hash/失效、attestation version/hash/时间窗、录音状态机、陈旧 version、启动幂等、仅 DOCTOR + PHYSICIAN、审计失败补偿、AES-256-GCM 测试容器、撤回删除/删除失败、到期批量 claim/delete、公开 DTO 最小化，以及 Doctor Web 未配置降级、主动勾选和状态文字。测试 fixture 不构成隐私批准；真实 PostgreSQL/OIDC/对象存储/KMS、麦克风/音频、生产调度器、ASR 和生产 E2E 仍待后续独立验证。
+- ACI-0199 T-02 软件切片：管理员后台密钥代管只回显已配置/未配置；护士 403；境外 endpoint 409；未配封装密钥 503；custody 已装配但未配 ASR 密钥时 capability 为 `UNAVAILABLE_PROVIDER_SECRET`；合成转写成功后删除测试容器，ASR 失败不删除。测试文本必须标明 `SYNTHETIC_TEST_ONLY`，不构成患者告知批准。真实 ASR、生产告知全文、KMS/对象存储与生产 E2E 仍 NOT_RUN。
 - ACI-0118（实现候选）：通过 Provider seam 测试覆盖 runtime-locked 默认失败、SYNTHETIC_TEST_ONLY fake 防御性复制、时间戳/置信度/uncertainty 保留，以及空白文本、非法置信度、负数/反向/重叠/乱序/超时长时间戳、稳定 Provider 失败、未知敏感错误脱敏和非法 scope 输入。该套件不调用网络、不处理音频字节，也不证明任何真实 ASR Provider 集成；D-03 与运行时门禁仍待完成。
 - ACI-0119（实现候选）：覆盖默认 UNKNOWN 说话人、手工标注、修订保留 originalText/uncertainty、runtime-locked ASR/草稿生成 fail-closed、SYNTHETIC_TEST_ONLY 草稿仅 `DRAFT_AI_GENERATED`、审计不含转写正文、Nurse 拒绝走既有 CONTROL 权限，以及 Doctor Web 在转写不可用时继续手工病历。fake 与 locked adapter 不证明真实 LLM/ASR 集成。
 - ACI-0114 allergy safety：空集合返回 `NOT_ESTABLISHED`、具体过敏只创建 unconfirmed、NKA 与 active 过敏冲突、version-aware verify 已覆盖；ACI-0140 进一步要求真实 Medplum 风格的 opaque `meta.versionId` 经公开 route 原样传递，并拒绝空白、控制字符、引号、反斜杠及超长 token；更正继续要求严格 action payload、`If-Match`、状态感知权限、保留原 recorder、禁止 correction 承担 verification transition；
 - ACI-0114 correction/care relationship（待实现）：覆盖缺失/伪造/mismatch/cross-scope/closed Encounter、岗位资格错配、读审计失败零数据、AMEND/ENTERED_IN_ERROR strict schema、原 performer/recorder 保留、NKA 与 verification-transition 旁路、If-Match 缺失/非法/陈旧、幂等冲突、intent/outcome 故障和对账；单元 fake 不替代真实 PostgreSQL/Medplum/OIDC 验证；
 - ACI-0114 recovery（部分实现候选）：重复 key payload 冲突、成功/PENDING 重放、timeout-after-success、outcome 审计失败与同一散列引用周期对账已有端口/仓储测试；单个失败候选不会阻塞同批后续候选。重复/乱序 outcome 的真实 PostgreSQL 并发与 Medplum 5xx 注入待集成环境；
 - ACI-0187 T-09 第一候选：`pnpm --filter @ai-clinic/integration test:t09-reliability` 汇总正式病历、Condition、Encounter 完成、签方、发药、库存和收费的 11 个默认合成契约套件。新增红绿回归证明收款/退款 timeout-after-success 与同 key 并发复用同一 ERP 操作身份、`OUTCOME_UNKNOWN` 不会被迟到失败移出对账集合、签方成功审计失败后同 key 返回既有签署且不二次同步 MedicationRequest。默认矩阵仍使用受控边界 fake；Docker/实验室不可用时，真实 PostgreSQL 并发、Medplum 5xx/断网和 ERPNext timeout 注入必须保持 `NOT_RUN`，不得提升为 `INTEGRATION-VERIFIED` 或 T-09 完成。
+- ACI-0206 T-09 live 注入切片：`test:live-reliability` 证明仍缺的真实边界注入目录、同一幂等键冲突失败关闭、禁止自动修复、live PostgreSQL/Medplum/ERPNext 保持 WITHHELD。不重写 ACI-0187，不构成 `INTEGRATION-VERIFIED` 或 T-09 完成。
 - ACI-0116 clinical history：空集合不得解释为 NKA/无疾病、护士拒绝 `CLINICAL_HISTORY_READ`、审计失败零泄露、Encounter 绑定 Patient 推导、未确认记录不得提升为已确认事实；默认测试使用 fake/contract。合成 Medplum live 套件在 `ACI0139_LIVE_INTEGRATION=true` 时覆盖确认后历史投影与跨范围 404；不得把 fake 标为第三方运行时通过。ACI-0171 回归：`Practitioner/` 资格前缀必须 403，`PractitionerRole/` 才允许读取；cloud-test 种子不得再写入 `Practitioner/`。
 - ACI-0121 drug dose profile：十进制强度字符串、禁止浮点/`UNKNOWN` 单位、缺失规格省略字段、不完整规格失败关闭、`0004`/`0005` 文件名保持目录与库存快照、`0014` 剂量规格表为空且不写入处方。
 - ACI-0122 Safety Engine：空规则包全族弃答且不得 PASS；过敏未建立不得视为 NKA；过敏/禁忌/相互作用/重复/剂量/年龄/妊娠/肝肾/途径/频次/疗程/专业权限/红旗固定场景；单位不一致弃答不做换算；护士拒绝评估；审计失败 503 且不返回结果。合成夹具 `SYNTHETIC_TEST_ONLY` 不构成商业药典或生产临床正确性。
 - ACI-0155 第一方 P0 核心规则包：签名 JSON 哈希强校验；目录内常用药无冲突 `PASS`；青霉素/头孢交叉过敏、华法林+阿司匹林、NSAID 重复、喹诺酮 <18 岁、ACEI 妊娠、单次/日极量 `BLOCKED`；目录外 `DRUG_NOT_COVERED` 弃答；对乙酰氨基酚不得编入 NSAID 重复组。不构成 PRODUCTION-READY 或法定说明书版权转载。
+- ACI-0200 T-03 规则治理切片：生产针脚拒绝同一 version 原地改写、跨版本复用旧 hash、无诊所医生确认的新包；新 version+新 hash 只记为待会签候选，不得自动加载。已会签 v1 上阿莫西林儿科/妊娠/肝肾受损未写入规则必须 `ABSTAINED`；喹诺酮 <18 与 ACEI 妊娠仍 `BLOCKED`；成人口服阿莫西林与无 maxAge 的老年路径仍 `PASS`。不改 `clinic-p0-core-v1.json`，不构成 T-03 完成或 PRODUCTION-READY。
 - ACI-0123 处方草稿与显式签方：`PUT` 保存永不签方；护士可写草稿但签方 403；无医师资格/管理员 403；`BLOCKED` 不可覆盖；`ABSTAINED` 须 `SAFETY_INCOMPLETE_ACKNOWLEDGED`；审计失败 503 不返回签方结果；正式 MedicationRequest 同步未配置 503。不覆盖打印或发药。
 - ACI-0167 durable 临床写仓储组成：`DATABASE_URL` 齐全时装配 Postgres 病历草稿、处方草稿、本地药品目录与 Lite 库存状态；无数据库保持 unconfigured。不覆盖签方规则或云部署。
 - ACI-0168 durable 患者确认回执：`DATABASE_URL` 齐全时装配 Postgres 五分钟回执；跨范围/过期/已绑定失败关闭；幂等键只存哈希；健康检查 `patientConfirmation` 不把内存门算作生产路径。不覆盖签名 JWT 或云部署。
@@ -82,10 +85,16 @@ contract validation (when applicable)
 - ACI-0184 库存效期提醒：覆盖近效期/过期在库/隔离三类、零数量排除、跨诊所快照丢弃、空清单 `UNCONFIGURED_ITEM_LIST`、单项 ERP 失败跳过、医生/护士/管理员可读、AI 403、审计失败 503、响应无数量。内存 Reader 不是真实 ERPNext 集成验证，也不得声称影响 Safety Engine。
 - ACI-0142 审计覆盖与敏感日志扫描：覆盖目录核对既有事件源文件与 fail-closed 测试；运营日志脱敏且 best-effort；`pnpm scan:sensitive-logs` 对含合成 PHI 的夹具失败、对当前第一方生产源通过。本切片不是 TLS/备份/端口扫描，也不是 INTEGRATION-VERIFIED。
 - ACI-0134 TLS/secret/恢复：`validate:deployment-security` 证明 TLS 最低版本、运行时 secret 文件、私钥不得入库、secret 生命周期、Compose loopback 发布和负向夹具；`test:recovery-drill` 证明 AES-256-GCM 备份包可往返且 RPO/RTO 超限会失败；实际 Docker 演练须生成不含 secret 的独立恢复证据并完成清理。loopback 端口扫描和合成 PostgreSQL 恢复不能替代生产证书续期、互联网边界、Medplum/ERPNext/对象存储恢复或人类结果接受。
+- ACI-0202 T-05 异地隔离恢复切片：`test:offsite-restore` 证明成都主运行/上海备份针脚、三套事实源分系统恢复、隔离只读、对账失败关闭、纸质未对账不得恢复写入、禁止 last-write-wins、生产 COS/KMS 与生产 RPO 宣称 WITHHELD。不构成上海备份已装配或 T-05 完成。
+- ACI-0203 T-06 生产平台装配切片：`test:production-platform` 证明成都 Compose 物料清单、clinic/company/warehouse/customer 映射失败关闭、实验室 fixture 不得当生产映射、凭据只登记版本、真实患者导入交给 T-07、北京预览站与 Kubernetes 禁止升生产。不构成成都 CVM 已装配或 T-06 完成。
 - ACI-0135 最小迁移/对账/回滚：`test:migration-lab` 证明冻结 `0004`/`0005`、空账本前滚计划、匹配账本跳过、校验和冲突失败关闭、对账报告不自动修复、单位换算不入库。实际 Docker 实验室须应用当前共享迁移、幂等重放、故意失败回滚并留下无 secret 证据。合成实验室不是 D-06A 真实数据迁移，也不是 Medplum/ERP 生产对账。
+- ACI-0204 T-07 历史导入切片：`test:historical-import` 证明 D-06A 空库起步、患者/药品/库存/欠款不得导入、所有者最小集合 WITHHELD、校验和冲突失败关闭、禁止自动合并/静默覆盖/PHI 入库。不构成已授权真实迁移或 T-07 完成。
 - ACI-0136 合成 P0 彩排与培训：`test:p0-rehearsal` 证明 SOLO/MICRO/降级编排、患者人工确认、AI/护士不能签方、过期批次与负库存失败关闭、打印重试不改写来源、日结不自动调账，以及培训文档包含全部步骤 ID。合成彩排不是浏览器 E2E、真实 Medplum/ERP 联调或生产启用，人类门禁「彩排通过判定」仍待接受。
+- ACI-0205 T-08 现场走查切片：`test:field-walkthrough` 证明设备无关走查目录、扫码不自动发药/收费、打印重试不改写来源、16/19/22px 与 200%/320px 目录、医生签字 WITHHELD。不构成打印机 E2E 或 T-08 完成。
 - ACI-0137 纸质连续性与试点监控：`test:pilot-monitor` 证明纸质单据/监控信号 ID、禁止在第 13.1 节签字前启动试点、禁止真实身份入看板、禁止纸质自动过账、恢复后只读对账。本切片不是受控真实试点，也不是 `CONTROLLED_PILOT_READY`。
+- ACI-0201 T-04 运营告警切片：`test:alert-ops` 证明审计失败 / `CLINICAL_WRITE_OUTCOME_UNKNOWN` / 库存收费 UNKNOWN / 备份失败 / 磁盘与证书到期进入最小目录；双肩值守必须记停写；15 分钟后升级夜间替补且不含 L5；告警记录无 PHI；生产 webhook/短信 WITHHELD。不构成生产监控启用或 T-04 完成。
 - ACI-0138 上线/回退决策包：`test:go-live-decision` 证明第 13.2 节观察周期、转生产条件、三方签字与回退动作 ID 可机检；缺少正式上线签字时 `GO_LIVE_FORBIDDEN`；不得声称 `PRODUCTION-READY`。本切片不是正式生产启用。
+- ACI-0207 T-10 发布工件切片：`test:release-supply-chain` 证明镜像 digest/SBOM/许可证清单 WITHHELD、迁移文件已目录化、当前 RC `pnpm audit --prod` 为必需软件门禁。历史 ACI-0151/0152 不得顶替当前 RC。不构成 `PRODUCTION-READY` 或 T-10 完成。
 - WP-MVP-04A AI Draft：synthetic-only 请求门禁、DeepSeek JSON 契约、Provider unavailable/429/timeout、无效 JSON、禁止诊断/处方/治疗/剂量字段、AI Draft 生成零 Note Draft 写入、医生拒绝、修改后审核与显式应用；
 - WP-MVP-04A Atomic Apply：同一 transaction 的 Note Draft + Application Event + AI Audit 成功提交、Note Draft 保存失败 rollback、AI Audit 写入失败 rollback、已应用 Draft 的 `AI_DRAFT_ALREADY_APPLIED` 拒绝；
 - Medplum adapter：诊所 scope、手机号脱敏、幂等标签散列、跨诊所 Encounter 拒绝；

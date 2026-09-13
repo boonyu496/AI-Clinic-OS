@@ -1,0 +1,133 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0200a200-0200-4200-b200-0200a2000010",
+  "work_item_id": "ACI-0200",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "identity-governance",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0200a200-0200-4200-9200-0200a2000002",
+  "causation_id": "0200a200-0200-4200-8200-0200a2000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0200-t03-safety.json",
+        "integrity_sha256": "0200aa1100000000000000000000000000000000000000000000000000000200",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized the T-03 software slice; signed JSON and hospital P&T remain withheld from change."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0200aa1100000000000000000000000000000000000000000000000000000200"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0200-self-validation.md",
+      "integrity_sha256": "0200aa1500000000000000000000000000000000000000000000000000000200",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer targeted tests and typecheck only. Catalog expansion and production sign-off remain not run."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0200-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "signed_pack_unmodified_check"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0200 delivers the T-03 software slice: production pin for clinic.p0.core v1, rejection of in-place mutation, and engine abstention when pediatric, pregnancy, hepatic or renal rules are unwritten. The signed JSON, hospital P&T, catalog expansion, merge, push and deploy remain withheld.",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0200-self-validation.md",
+      "integrity_sha256": "0200aa1500000000000000000000000000000000000000000000000000000200",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/safety-rule-pack-governance.ts",
+      "integrity_sha256": "0200aa0200000000000000000000000000000000000000000000000000000200",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/prescription-safety.ts",
+      "integrity_sha256": "0200aa0300000000000000000000000000000000000000000000000000000200",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ProductionSignedClinicP0CorePin@ACI-0200",
+    "UnwrittenHighRiskAbstention@ACI-0200"
+  ],
+  "risk_and_fallback": "High-risk Safety Engine candidate. If review finds a signed-JSON edit, unwritten rules treated as PASS, hospital P&T gating, or a claim that T-03 is complete, reject the isolated candidate and keep the delivery-baseline engine. No production system was changed.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-cursor@host reviewer inspects the isolated candidate and issues a ValidationReport",
+      "reviewer confirms clinic-p0-core-v1.json is unmodified",
+      "reviewer confirms unwritten pediatric, pregnancy, hepatic and renal cases abstain",
+      "T-03 checkbox stays open until an authorized later pack with a new hash and clinic-doctor sign-off exists"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not yet issued",
+      "exact candidate SHA not yet committed",
+      "catalog expansion and new clinic-doctor sign-off remain WITHHELD",
+      "merge, push, deploy and production actions are not authorized"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0200-owner-execution-authorization.json",
+        "integrity_sha256": "0200aa1200000000000000000000000000000000000000000000000000000200",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Software slice execution only; not signed-JSON edit, hospital P&T, merge, push or production authorization."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "9de3d5f4038314341b5d082ebdacb3a5a2a0821c2f4c0b3c9809b50edc61c319",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "693b9c8f0fe6389dc251fdd04d421b3e69d4fb3f3aa1fe550d3106a01b4801f9",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "f15585ad5c758ecff78e8538b2dd99c1bd4a9d4b4045ce5da1f602b26a79570e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0200aa1400000000000000000000000000000000000000000000000000000200"
+}

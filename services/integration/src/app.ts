@@ -30,6 +30,8 @@ import type { ClinicalAccessAuditRepository } from "./ports/clinical-access-audi
 import type { ClinicalWriteIntentRepository } from "./ports/clinical-write-intent-repository.js";
 import type { ClinicalScribeAudioStorage } from "./ports/clinical-scribe-audio-storage.js";
 import type { ClinicalScribeConsentMaterialProvider } from "./ports/clinical-scribe-consent-material.js";
+import type { ScribeConsentMaterialStore } from "./ports/clinical-scribe-consent-material.js";
+import type { ProviderSecretCustody } from "./ports/provider-secret-custody.js";
 import type { ClinicalScribeRepository } from "./ports/clinical-scribe-repository.js";
 import type { ClinicalScribeTranscriptRepository } from "./ports/clinical-scribe-transcript-repository.js";
 import type { AsrBatchTranscriptionProvider } from "./ports/asr-batch-transcription-provider.js";
@@ -50,6 +52,7 @@ import type { PrescriptionDraftRepository } from "./ports/prescription-draft-rep
 import type { PrescriptionSafetyAuditRepository } from "./ports/prescription-safety-audit-repository.js";
 import type { SafetyRulePackProvider } from "./ports/safety-rule-pack-provider.js";
 import type { StaffIdentityLifecycleRepository } from "./ports/staff-identity-lifecycle-repository.js";
+import type { IdentityOnboardingRepository } from "./ports/identity-onboarding-repository.js";
 import type { VerifiedIdentityResolver } from "./ports/verified-identity-resolver.js";
 import type { StaffRosterViewReader } from "./ports/staff-roster-view-reader.js";
 import type { StockPostingRepository } from "./ports/stock-posting.js";
@@ -98,6 +101,9 @@ export interface BuildAppOptions {
   clinicalWriteIntentRepository?: ClinicalWriteIntentRepository;
   clinicalScribeRepository?: ClinicalScribeRepository;
   clinicalScribeConsentMaterialProvider?: ClinicalScribeConsentMaterialProvider;
+  providerSecretCustody?: ProviderSecretCustody;
+  scribeConsentMaterialStore?: ScribeConsentMaterialStore;
+  providerSecretWrappingKeyHex?: string;
   clinicalScribeAudioStorage?: ClinicalScribeAudioStorage;
   clinicalScribeTranscriptRepository?: ClinicalScribeTranscriptRepository;
   asrBatchTranscriptionProvider?: AsrBatchTranscriptionProvider;
@@ -139,6 +145,8 @@ export interface BuildAppOptions {
   staffRosterViewReader?: StaffRosterViewReader;
   workspaceCapabilityScopeReader?: WorkspaceCapabilityScopeReader;
   staffIdentityRepository?: StaffIdentityLifecycleRepository;
+  identityOnboardingRepository?: IdentityOnboardingRepository;
+  identityOnboardingBootstrapEnabled?: boolean;
   displayPreferencesRepository?: DisplayPreferencesRepository;
   appointmentAuditRepository?: AppointmentAuditRepository;
   appointmentModuleEnabled?: boolean;
@@ -491,6 +499,9 @@ export function buildApp(options: BuildAppOptions = {}) {
             options.clinicalScribeConsentMaterialProvider,
         }
       : {}),
+    ...(options.providerSecretCustody
+      ? { providerSecretCustody: options.providerSecretCustody }
+      : {}),
     ...(options.clinicalScribeAudioStorage
       ? { clinicalScribeAudioStorage: options.clinicalScribeAudioStorage }
       : {}),
@@ -797,9 +808,19 @@ export function buildApp(options: BuildAppOptions = {}) {
             options.workspaceCapabilityScopeReader,
         }
       : {}),
+    ...(options.providerSecretCustody
+      ? { providerSecretCustody: options.providerSecretCustody }
+      : {}),
+    ...(options.scribeConsentMaterialStore
+      ? { scribeConsentMaterialStore: options.scribeConsentMaterialStore }
+      : {}),
+    ...(options.providerSecretWrappingKeyHex
+      ? { providerSecretWrappingKeyHex: options.providerSecretWrappingKeyHex }
+      : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
       : {}),
+    ...(options.now ? { now: options.now } : {}),
     authorizationService,
   });
   registerDoctorWorkspaceRoutes(app, {
@@ -827,6 +848,11 @@ export function buildApp(options: BuildAppOptions = {}) {
     ...(options.staffIdentityRepository
       ? { staffIdentityRepository: options.staffIdentityRepository }
       : {}),
+    ...(options.identityOnboardingRepository
+      ? { identityOnboardingRepository: options.identityOnboardingRepository }
+      : {}),
+    identityOnboardingBootstrapEnabled:
+      options.identityOnboardingBootstrapEnabled ?? false,
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
       : {}),

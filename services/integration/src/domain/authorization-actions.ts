@@ -85,6 +85,11 @@ export const authorizationActionIds = {
   STAFF_SESSION_CREATE: "STAFF_SESSION_CREATE",
   STAFF_SESSION_SELF_REVOKE: "STAFF_SESSION_SELF_REVOKE",
   STAFF_SESSION_REVOKE: "STAFF_SESSION_REVOKE",
+  QUALIFICATION_VERIFY: "QUALIFICATION_VERIFY",
+  CLINIC_ONBOARD: "CLINIC_ONBOARD",
+  CREDENTIAL_ROTATE: "CREDENTIAL_ROTATE",
+  PROVIDER_SECRET_MANAGE: "PROVIDER_SECRET_MANAGE",
+  SCRIBE_CONSENT_MATERIAL_REGISTER: "SCRIBE_CONSENT_MATERIAL_REGISTER",
   DISPLAY_PREFERENCES_READ: "DISPLAY_PREFERENCES_READ",
   DISPLAY_PREFERENCES_WRITE: "DISPLAY_PREFERENCES_WRITE",
   PLATFORM_ADMIN_WORKSPACE_READ: "PLATFORM_ADMIN_WORKSPACE_READ",
@@ -115,6 +120,7 @@ export const authorizationActionCatalog: Record<
       | "CLINIC_STAFF_ROSTER"
       | "CLINIC_WORKSPACE_CAPABILITY_SCOPE"
       | "STAFF_IDENTITY"
+      | "SCRIBE_RUNTIME"
       | "DISPLAY_PREFERENCES"
       | "PRESCRIPTION_SAFETY"
       | "PRESCRIPTION"
@@ -463,6 +469,31 @@ export const authorizationActionCatalog: Record<
     resourceKind: "STAFF_IDENTITY",
     allowedRoles: ["CLINIC_ADMIN"],
     requiredQualification: null,
+  },
+  [authorizationActionIds.QUALIFICATION_VERIFY]: {
+    resourceKind: "STAFF_IDENTITY",
+    allowedRoles: ["DOCTOR", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.CLINIC_ONBOARD]: {
+    resourceKind: "STAFF_IDENTITY",
+    allowedRoles: ["CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.CREDENTIAL_ROTATE]: {
+    resourceKind: "STAFF_IDENTITY",
+    allowedRoles: ["CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.PROVIDER_SECRET_MANAGE]: {
+    resourceKind: "SCRIBE_RUNTIME",
+    allowedRoles: ["CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.SCRIBE_CONSENT_MATERIAL_REGISTER]: {
+    resourceKind: "SCRIBE_RUNTIME",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
   },
   [authorizationActionIds.DISPLAY_PREFERENCES_READ]: {
     resourceKind: "DISPLAY_PREFERENCES",

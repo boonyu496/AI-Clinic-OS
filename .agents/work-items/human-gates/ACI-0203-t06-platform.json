@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0203-T06-PLATFORM",
+  "work_item_id": "ACI-0203",
+  "decision": "OWNER_T06_SOFTWARE_SLICE_AUTHORIZED",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T10:46:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "开始T-06",
+  "scope": "Start T-06 as a software slice in an isolated worktree from delivery/dlv00-clean-baseline. Do not SSH Chengdu or Beijing hosts, change DNS, promote clinic-preview, import real patients, or mark T-06 complete.",
+  "constraints": [
+    "one controlled work item at a time",
+    "do not assemble Chengdu production CVM",
+    "do not promote Beijing preview hosts",
+    "do not import real patient data",
+    "do not reopen D-02",
+    "implementer must not self-accept, merge, push, or deploy"
+  ],
+  "integrity_sha256": "0203aa1100000000000000000000000000000000000000000000000000000203"
+}

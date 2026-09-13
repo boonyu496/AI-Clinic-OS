@@ -23,6 +23,13 @@
 | [18-PAPER-CONTINUITY.md](./18-PAPER-CONTINUITY.md)                                                       | DRAFT      | 系统不可写时的纸质/手工连续性；恢复后禁止静默覆盖        |
 | [19-PILOT-MONITOR.md](./19-PILOT-MONITOR.md)                                                             | DRAFT      | 限量试点监控信号表；不是试点已启动                       |
 | [20-GO-LIVE-ROLLBACK.md](./20-GO-LIVE-ROLLBACK.md)                                                       | DRAFT      | 第 13.2 节上线/回退决策包；不是正式上线                  |
+| [21-OPS-ALERTING.md](./21-OPS-ALERTING.md)                                                               | DRAFT      | T-04 最小运营告警/值守/留存；不是生产监控已启用          |
+| [22-OFFSITE-RESTORE.md](./22-OFFSITE-RESTORE.md)                                                         | DRAFT      | T-05 上海加密备份隔离恢复；不是 COS/KMS 已装配           |
+| [23-PRODUCTION-PLATFORM.md](./23-PRODUCTION-PLATFORM.md)                                                 | DRAFT      | T-06 成都生产平台物料清单；不是 CVM 已装配               |
+| [24-HISTORICAL-IMPORT.md](./24-HISTORICAL-IMPORT.md)                                                     | DRAFT      | T-07 空库起步历史导入闸；不是已授权真实迁移              |
+| [25-FIELD-WALKTHROUGH.md](./25-FIELD-WALKTHROUGH.md)                                                     | DRAFT      | T-08 现场走查目录；不是打印机 E2E                        |
+| [26-LIVE-RELIABILITY.md](./26-LIVE-RELIABILITY.md)                                                       | DRAFT      | T-09 live 注入目录；不是真实平台故障注入                 |
+| [27-RELEASE-SUPPLY-CHAIN.md](./27-RELEASE-SUPPLY-CHAIN.md)                                               | DRAFT      | T-10 发布工件目录；不是 PRODUCTION-READY                 |
 | [governance/MULTI-AI-COLLABORATION-PROTOCOL.md](./governance/MULTI-AI-COLLABORATION-PROTOCOL.md)         | BASELINE   | 多 AI 轮流开发总纲（在岗锁、防脱轨、评审分级、归档规范） |
 | [governance/HANDOFF-PROTOCOL.md](./governance/HANDOFF-PROTOCOL.md)                                       | BASELINE   | 三层交接协议与执行 AI 身份                               |
 | [governance/NEXT-TASK-ROADMAP.md](./governance/NEXT-TASK-ROADMAP.md)                                     | BASELINE   | 下一步任务推荐顺序                                       |

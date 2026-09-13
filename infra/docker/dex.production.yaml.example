@@ -1,0 +1,43 @@
+# Production Dex example — ACI-0198 / T-01
+#
+# NOT for lab, preview, or clinic-preview.boonai.cn.
+# NOT a deployment authorization. Do not copy static passwords from
+# dex.integration-lab.yaml. Assemble only in the Chengdu production VPC
+# after a separate owner deployment authorization.
+#
+# Required: OIDC Authorization Code + PKCE, HTTPS issuer, server-side TOTP.
+# SMS must not be the only MFA. Lab Dex must not be reused.
+
+issuer: https://clinic.boonai.cn/dex
+storage:
+  type: postgres
+  config:
+    # Inject via secret manager / systemd credentials. Never commit a DSN.
+    database: $DEX_POSTGRES_DATABASE
+    user: $DEX_POSTGRES_USER
+    password: $DEX_POSTGRES_PASSWORD
+    host: $DEX_POSTGRES_HOST
+    ssl:
+      mode: verify-full
+web:
+  https: 0.0.0.0:5556
+  tlsCert: /etc/dex/tls/tls.crt
+  tlsKey: /etc/dex/tls/tls.key
+oauth2:
+  skipApprovalScreen: false
+  responseTypes:
+    - code
+enablePasswordDB: true
+staticClients:
+  - id: $DEX_OIDC_CLIENT_ID
+    name: AI Clinic Doctor Web
+    public: true
+    redirectURIs:
+      - https://clinic.boonai.cn/auth/callback
+connectors: []
+expiry:
+  idTokens: 12h
+  refreshTokens:
+    validIfNotUsedFor: 24h
+logger:
+  level: info

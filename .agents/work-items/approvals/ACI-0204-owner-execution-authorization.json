@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0204-EXEC-20260913",
+  "work_item_id": "ACI-0204",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T10:58:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "继续完成开始T-07",
+  "scope": "Implement the T-07 software slice: empty-start historical import gate, ACI-0135 reuse, checksum/conflict fail-closed, no silent overwrite. The owner minimal set remains withheld.",
+  "authorized_actions": [
+    "create ACI-0204 controlled work item from delivery/dlv00-clean-baseline",
+    "pin EMPTY_START and withhold real historical domains",
+    "reuse ACI-0135 checksum, reconcile-report-only and uncommitted rollback rules",
+    "forbid auto-merge, last-write-wins and PHI in the repo"
+  ],
+  "not_authorized": [
+    "importing real patient, drug, stock or AR lists",
+    "reopening D-06A or treating empty-start as completed migration",
+    "collecting PHI into git, logs or chat",
+    "claiming T-07 complete or PRODUCTION-READY",
+    "starting T-08 through T-10 in this work item",
+    "merge, push, deploy, or implementer final acceptance"
+  ],
+  "final_acceptance_gate": "A non-cursor@host reviewer must confirm the software slice does not import real data, does not reopen D-06A, and does not mark T-07 complete.",
+  "integrity_sha256": "0204aa1200000000000000000000000000000000000000000000000000000204"
+}

@@ -5,10 +5,10 @@ import {
   safetyRulePackSchema,
   type SafetyRulePack,
 } from "../../domain/prescription-safety.js";
+import { productionSignedClinicP0CorePin } from "../../domain/safety-rule-pack-governance.js";
 import {
   clinicP0CoreRulePackId,
   clinicP0CoreRulePackVersion,
-  clinicP0CoreV1ContentHash,
 } from "./clinic-p0-core-rule-pack.js";
 import { hashRulePackPayload } from "./safety-rule-packs.js";
 
@@ -87,6 +87,6 @@ export function loadSignedClinicP0CoreRulePack(options?: {
   }
   return verifySignedClinicRulePack(
     raw,
-    options?.expectedContentHash ?? clinicP0CoreV1ContentHash,
+    options?.expectedContentHash ?? productionSignedClinicP0CorePin.contentHash,
   );
 }

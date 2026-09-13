@@ -33,6 +33,16 @@ describe("integration environment", () => {
     ).toThrow();
   });
 
+  it("keeps clinic onboarding bootstrap off by default", () => {
+    expect(parseEnvironment({}).IDENTITY_ONBOARDING_BOOTSTRAP_ENABLED).toBe(
+      false,
+    );
+    expect(
+      parseEnvironment({ IDENTITY_ONBOARDING_BOOTSTRAP_ENABLED: "true" })
+        .IDENTITY_ONBOARDING_BOOTSTRAP_ENABLED,
+    ).toBe(true);
+  });
+
   it("accepts only a 32-byte hex MFA encryption key", () => {
     expect(
       parseEnvironment({ MFA_ENCRYPTION_KEY_HEX: "a".repeat(64) })
@@ -41,6 +51,16 @@ describe("integration environment", () => {
     expect(() =>
       parseEnvironment({ MFA_ENCRYPTION_KEY_HEX: "not-a-key" }),
     ).toThrow();
+  });
+
+  it("keeps provider-secret wrapping key optional and rejects non-hex values", () => {
+    expect(
+      parseEnvironment({}).PROVIDER_SECRET_ENCRYPTION_KEY_HEX,
+    ).toBeUndefined();
+    expect(
+      parseEnvironment({ PROVIDER_SECRET_ENCRYPTION_KEY_HEX: "b".repeat(64) })
+        .PROVIDER_SECRET_ENCRYPTION_KEY_HEX,
+    ).toBe("b".repeat(64));
   });
 
   it("treats blank ERPNext variables as unconfigured", () => {

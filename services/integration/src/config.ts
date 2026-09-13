@@ -126,10 +126,18 @@ const environmentSchema = z
     OIDC_ISSUER: optionalUrl,
     OIDC_AUDIENCE: optionalString,
     MFA_ENFORCEMENT_ENABLED: serverBooleanFlag,
+    IDENTITY_ONBOARDING_BOOTSTRAP_ENABLED: serverBooleanFlag,
     APPOINTMENT_MODULE_ENABLED: serverBooleanFlag,
     FOLLOW_UP_MODULE_ENABLED: serverBooleanFlag,
     INVENTORY_REMINDER_ERP_ITEM_CODES: inventoryReminderItemCodes,
     MFA_ENCRYPTION_KEY_HEX: z.preprocess(
+      emptyToUndefined,
+      z
+        .string()
+        .regex(/^[a-fA-F0-9]{64}$/u)
+        .optional(),
+    ),
+    PROVIDER_SECRET_ENCRYPTION_KEY_HEX: z.preprocess(
       emptyToUndefined,
       z
         .string()

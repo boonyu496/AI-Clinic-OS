@@ -1,4 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { InMemoryProviderSecretCustody } from "../adapters/construction/in-memory-provider-secret-custody.js";
+import { InMemoryScribeConsentMaterialStore } from "../adapters/construction/in-memory-scribe-consent-material-store.js";
 import { buildApp } from "../app.js";
 import type { AuthenticatedPrincipal } from "../domain/authorization.js";
 import type { ClinicProfileReadPort } from "../ports/clinic-profile-read-port.js";
@@ -260,5 +262,242 @@ describe("Clinic Admin read-only API", () => {
 
     expect(response.statusCode).toBe(403);
     expect(readOnlyReaders.clinicProfileReadPort.read).not.toHaveBeenCalled();
+  });
+});
+
+const wrappingKeyHex = "a".repeat(64);
+const syntheticConsentText =
+  "SYNTHETIC_TEST_ONLY：本文本仅用于诊所管理路由契约测试，不是患者告知全文，不得用于真实问诊录音。";
+
+function nursePrincipal(): PrincipalResolver {
+  return {
+    resolve: vi.fn().mockResolvedValue({
+      id: "nurse-1",
+      roleAssignments: [
+        {
+          role: "NURSE",
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          active: true,
+        },
+      ],
+      clinicMemberships: [
+        { tenantId: "tenant-a", clinicId: "clinic-a", active: true },
+      ],
+      clinicalQualifications: [],
+    }),
+  };
+}
+
+function physicianPrincipal(): PrincipalResolver {
+  return {
+    resolve: vi.fn().mockResolvedValue({
+      id: "doctor-1",
+      roleAssignments: [
+        {
+          role: "DOCTOR",
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          active: true,
+        },
+        {
+          role: "CLINIC_ADMIN",
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          active: true,
+        },
+      ],
+      clinicMemberships: [
+        { tenantId: "tenant-a", clinicId: "clinic-a", active: true },
+      ],
+      clinicalQualifications: [
+        {
+          type: "PHYSICIAN",
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          active: true,
+        },
+      ],
+    }),
+  };
+}
+
+describe("Clinic Admin scribe runtime custody", () => {
+  it("denies a nurse from configuring provider secrets", async () => {
+    const app = buildApp({
+      principalResolver: nursePrincipal(),
+      providerSecretCustody: new InMemoryProviderSecretCustody(),
+      providerSecretWrappingKeyHex: wrappingKeyHex,
+    });
+    apps.push(app);
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/clinic-admin/provider-secrets",
+      headers,
+      payload: {
+        kind: "ASR_TRANSCRIPTION",
+        secret: "synthetic-asr-key-never-echo",
+        processingRegion: "CN",
+      },
+    });
+    expect(response.statusCode).toBe(403);
+    expect(JSON.stringify(response.json())).not.toContain(
+      "synthetic-asr-key-never-echo",
+    );
+  });
+
+  it("stores a domestic ASR secret without echoing it and reports configured status", async () => {
+    const custody = new InMemoryProviderSecretCustody();
+    const store = new InMemoryScribeConsentMaterialStore();
+    const app = buildApp({
+      principalResolver: clinicAdmin,
+      providerSecretCustody: custody,
+      scribeConsentMaterialStore: store,
+      providerSecretWrappingKeyHex: wrappingKeyHex,
+    });
+    apps.push(app);
+    const configured = await app.inject({
+      method: "POST",
+      url: "/v1/clinic-admin/provider-secrets",
+      headers,
+      payload: {
+        kind: "ASR_TRANSCRIPTION",
+        secret: "synthetic-asr-key-never-echo",
+        processingRegion: "CN",
+        endpoint: "https://asr.tencentcloudapi.com.cn",
+      },
+    });
+    expect(configured.statusCode).toBe(200);
+    expect(configured.json()).toEqual({
+      data: {
+        kind: "ASR_TRANSCRIPTION",
+        configured: true,
+        version: 1,
+      },
+      correlationId: "clinic-admin-1",
+    });
+    expect(JSON.stringify(configured.json())).not.toContain(
+      "synthetic-asr-key-never-echo",
+    );
+
+    const status = await app.inject({
+      method: "GET",
+      url: "/v1/clinic-admin/scribe-runtime",
+      headers,
+    });
+    expect(status.statusCode).toBe(200);
+    expect(status.json().data).toEqual({
+      asrConfigured: true,
+      llmConfigured: false,
+      consentApproved: false,
+      processingRegion: "CN",
+      runtimeLocked: true,
+    });
+    expect(JSON.stringify(status.json())).not.toContain(
+      "synthetic-asr-key-never-echo",
+    );
+  });
+
+  it("rejects overseas processing endpoints and missing wrapping keys", async () => {
+    const custody = new InMemoryProviderSecretCustody();
+    const withoutKey = buildApp({
+      principalResolver: clinicAdmin,
+      providerSecretCustody: custody,
+    });
+    apps.push(withoutKey);
+    const missingKey = await withoutKey.inject({
+      method: "POST",
+      url: "/v1/clinic-admin/provider-secrets",
+      headers,
+      payload: {
+        kind: "ASR_TRANSCRIPTION",
+        secret: "synthetic-asr-key-never-echo",
+        processingRegion: "CN",
+      },
+    });
+    expect(missingKey.statusCode).toBe(503);
+    expect(missingKey.json().error.code).toBe(
+      "PROVIDER_SECRET_WRAPPING_KEY_UNCONFIGURED",
+    );
+
+    const withKey = buildApp({
+      principalResolver: clinicAdmin,
+      providerSecretCustody: custody,
+      providerSecretWrappingKeyHex: wrappingKeyHex,
+    });
+    apps.push(withKey);
+    const overseas = await withKey.inject({
+      method: "POST",
+      url: "/v1/clinic-admin/provider-secrets",
+      headers,
+      payload: {
+        kind: "ASR_TRANSCRIPTION",
+        secret: "synthetic-asr-key-never-echo",
+        processingRegion: "CN",
+        endpoint: "https://api.openai.com/v1/audio",
+      },
+    });
+    expect(overseas.statusCode).toBe(409);
+    expect(overseas.json().error.code).toBe("OVERSEAS_PROCESSING_FORBIDDEN");
+    expect(JSON.stringify(overseas.json())).not.toContain(
+      "synthetic-asr-key-never-echo",
+    );
+  });
+
+  it("lets a physician register synthetic consent material and keeps clinic-admin-only actors out", async () => {
+    const store = new InMemoryScribeConsentMaterialStore();
+    const custody = new InMemoryProviderSecretCustody();
+    custody.seedConfigured({ tenantId: "tenant-a", clinicId: "clinic-a" });
+    const adminApp = buildApp({
+      principalResolver: clinicAdmin,
+      providerSecretCustody: custody,
+      scribeConsentMaterialStore: store,
+    });
+    apps.push(adminApp);
+    const denied = await adminApp.inject({
+      method: "POST",
+      url: "/v1/clinic-admin/scribe-consent-material",
+      headers,
+      payload: {
+        version: "synthetic-route-v1",
+        displayText: syntheticConsentText,
+        clinicDoctorConfirmed: true,
+      },
+    });
+    expect(denied.statusCode).toBe(403);
+
+    const physicianApp = buildApp({
+      principalResolver: physicianPrincipal(),
+      providerSecretCustody: custody,
+      scribeConsentMaterialStore: store,
+    });
+    apps.push(physicianApp);
+    const registered = await physicianApp.inject({
+      method: "POST",
+      url: "/v1/clinic-admin/scribe-consent-material",
+      headers,
+      payload: {
+        version: "synthetic-route-v1",
+        displayText: syntheticConsentText,
+        clinicDoctorConfirmed: true,
+      },
+    });
+    expect(registered.statusCode).toBe(200);
+    expect(registered.json().data).toMatchObject({
+      version: "synthetic-route-v1",
+      syntheticTestOnly: false,
+    });
+    expect(registered.json().data.contentSha256).toMatch(/^[a-f0-9]{64}$/u);
+
+    const status = await physicianApp.inject({
+      method: "GET",
+      url: "/v1/clinic-admin/scribe-runtime",
+      headers,
+    });
+    expect(status.json().data).toMatchObject({
+      asrConfigured: true,
+      consentApproved: true,
+      runtimeLocked: false,
+    });
   });
 });

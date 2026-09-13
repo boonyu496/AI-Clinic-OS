@@ -13,6 +13,7 @@ import type { RequestContext } from "../domain/patient.js";
 import { AppError } from "../errors.js";
 import type { ClinicalScribeAudioStorage } from "../ports/clinical-scribe-audio-storage.js";
 import type { ClinicalScribeConsentMaterialProvider } from "../ports/clinical-scribe-consent-material.js";
+import type { ProviderSecretCustody } from "../ports/provider-secret-custody.js";
 import type {
   ClinicalScribeDoctorActor,
   ClinicalScribeRepository,
@@ -33,7 +34,10 @@ export type ClinicalScribeCapability =
       };
     }
   | {
-      state: "UNAVAILABLE_CONSENT_MATERIAL" | "UNAVAILABLE_STORAGE";
+      state:
+        | "UNAVAILABLE_CONSENT_MATERIAL"
+        | "UNAVAILABLE_STORAGE"
+        | "UNAVAILABLE_PROVIDER_SECRET";
       mode: "MANUAL_WORKFLOW_ONLY";
       manualDraftAllowed: true;
       material: null;
@@ -44,6 +48,7 @@ interface ServiceDependencies {
   repository?: ClinicalScribeRepository;
   consentMaterialProvider?: ClinicalScribeConsentMaterialProvider;
   audioStorage?: ClinicalScribeAudioStorage;
+  providerSecretCustody?: ProviderSecretCustody;
   now?: () => Date;
   newId?: () => string;
 }
@@ -141,6 +146,21 @@ export class ClinicalScribeApplicationService {
       input.context,
       input.encounterId,
     );
+    if (this.dependencies.providerSecretCustody) {
+      const asrConfigured =
+        await this.dependencies.providerSecretCustody.hasConfiguredSecret(
+          input.context,
+          "ASR_TRANSCRIPTION",
+        );
+      if (!asrConfigured) {
+        return {
+          state: "UNAVAILABLE_PROVIDER_SECRET",
+          mode: "MANUAL_WORKFLOW_ONLY",
+          manualDraftAllowed: true,
+          material: null,
+        };
+      }
+    }
     const material = await this.dependencies.consentMaterialProvider
       ?.getApprovedMaterial(input.context)
       .catch(() => undefined);
@@ -199,6 +219,21 @@ export class ClinicalScribeApplicationService {
     input: StartClinicalScribeSessionInput,
   ): Promise<{ session: ClinicalScribeSession; replayed: boolean }> {
     const now = this.now();
+    if (this.dependencies.providerSecretCustody) {
+      const asrConfigured =
+        await this.dependencies.providerSecretCustody.hasConfiguredSecret(
+          input.context,
+          "ASR_TRANSCRIPTION",
+        );
+      if (!asrConfigured) {
+        throw new AppError(
+          503,
+          "CLINICAL_SCRIBE_PROVIDER_SECRET_UNCONFIGURED",
+          "转写密钥尚未在管理员后台配置，录音保持关闭。请继续手工病历。",
+          false,
+        );
+      }
+    }
     const material = await this.dependencies.consentMaterialProvider
       ?.getApprovedMaterial(input.context)
       .catch(() => undefined);

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0203-EXEC-20260913",
+  "work_item_id": "ACI-0203",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T10:46:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "开始T-06",
+  "scope": "Implement the T-06 software slice: Chengdu Compose platform catalog, clinic/company/warehouse/customer mapping gate, synthetic auth/contract/idempotency/reconcile/degradation checks. Live CVM assembly remains withheld.",
+  "authorized_actions": [
+    "create ACI-0203 controlled work item from delivery/dlv00-clean-baseline",
+    "pin Chengdu Docker Compose components and mapping requirements",
+    "reject Beijing preview promotion, Kubernetes, DNS cutover, and secret material",
+    "keep writers fail-closed without a complete synthetic catalog",
+    "send real patient import to T-07"
+  ],
+  "not_authorized": [
+    "SSH or deploying to Chengdu production or Beijing preview hosts",
+    "changing DNS for clinic.boonai.cn",
+    "importing real patient data",
+    "reopening D-02 or claiming T-06 complete",
+    "starting T-07 through T-10 in this work item",
+    "merge, push, deploy, or implementer final acceptance"
+  ],
+  "final_acceptance_gate": "A non-cursor@host reviewer must confirm the software slice does not SSH hosts, change DNS, promote preview, import real data, or mark T-06 complete.",
+  "integrity_sha256": "0203aa1200000000000000000000000000000000000000000000000000000203"
+}

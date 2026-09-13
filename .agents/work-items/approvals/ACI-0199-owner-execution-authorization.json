@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0199-EXEC-20260913",
+  "work_item_id": "ACI-0199",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T09:05:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "继续做 T-02，后面一起复核。",
+  "scope": "Implement the T-02 software slice: clinic-admin custody for domestic ASR/LLM keys, durable consent material store, fail-closed capability until key and approved notice exist, and delete-after-successful-transcript.",
+  "authorized_actions": [
+    "create ACI-0199 controlled work item from delivery/dlv00-clean-baseline",
+    "add clinic-admin key custody that never echoes secrets",
+    "add durable approved consent material store without inventing production notice text",
+    "keep runtime fail-closed until ASR key and approved notice exist",
+    "delete encrypted audio after successful transcript ingest",
+    "run synthetic unauthorized and fail-closed tests"
+  ],
+  "not_authorized": [
+    "connecting a real ASR or LLM provider",
+    "inventing or approving production patient-notice text",
+    "reopening D-03",
+    "assembling production KMS or object storage",
+    "starting T-03 through T-10 in this work item",
+    "merge, push, deploy, or implementer final acceptance"
+  ],
+  "final_acceptance_gate": "A non-cursor@host reviewer must confirm the software slice does not claim real ASR, production notice text, KMS/object-storage assembly, or T-02 completion.",
+  "integrity_sha256": "0199aa1200000000000000000000000000000000000000000000000000000199"
+}

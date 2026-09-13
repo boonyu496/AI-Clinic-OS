@@ -25,6 +25,16 @@ node scripts/migration-lab/run-migration-lab.mjs
 
 自测不需要 Docker。实际实验室会应用当前共享 SQL、证明幂等重放、故意失败事务回滚、校验和冲突失败关闭，并报告工作层对账缺口；它不改写已共享迁移，不自动修复映射，也不授权 D-06A 真实数据迁移。
 
+## 最小历史导入闸（ACI-0204 / T-07）
+
+D-06A 空库起步走 `docs/24-HISTORICAL-IMPORT.md`。领域针脚在 Integration：`src/domain/historical-import-policy.ts`。复用 ACI-0135，不重写实验室脚本。
+
+```powershell
+corepack pnpm test:historical-import
+```
+
+该门禁证明空库起步不得导入患者/药品/库存/欠款、校验和冲突失败关闭、禁止自动合并与静默覆盖、禁止 PHI 入库。所有者最小集合仍 WITHHELD。它不是 T-07 完成，也不重开 D-06A。
+
 ## 本机合成联调实验室（ACI-0139 / ACI-0144）
 
 仅用于合成数据。与日常 `compose.dev.yml` 隔离，主机端口偏移，避免抢占 5432/6379。ACI-0144 增加 loopback HTTPS 员工 OIDC（Dex + Caddy），以满足 `OidcVerifiedIdentityResolver` 的 HTTPS issuer 要求。这不是云部署，也不是 `clinic-preview.boonai.cn`。
@@ -225,6 +235,26 @@ node infra/operations/recovery-lab/run-recovery-drill.mjs
 
 第一条只运行无需 Docker 的负向/密码学自测。第二条需要本机 Docker，并输出不含凭据的 JSON。即使合成实验室通过，也不能证明 Medplum、ERPNext/Marley、MinIO、异地副本、生产 KMS、真实证书续期或生产拓扑恢复；恢复后必须由授权人员完成临床/库存/财务对账，再人工批准恢复写入。
 
+## 境内异地隔离恢复（ACI-0202 / T-05）
+
+D-02 冻结的上海 `ap-shanghai` 加密备份走 `docs/22-OFFSITE-RESTORE.md`。领域针脚在 Integration：`src/domain/offsite-restore-policy.ts`。
+
+```powershell
+corepack pnpm test:offsite-restore
+```
+
+该门禁证明临床/经营/Integration 分系统信封、隔离只读恢复、散列对账失败关闭、禁止静默覆盖、禁止宣称生产 RPO。它不连接上海 COS 或生产 KMS，不是 T-05 完成，也不重开 D-02。
+
+## 成都生产平台装配目录（ACI-0203 / T-06）
+
+D-02 冻结的成都 `ap-chengdu` Docker Compose 生产专用环境走 `docs/23-PRODUCTION-PLATFORM.md`。领域针脚在 Integration：`src/domain/production-platform-assembly-policy.ts`。
+
+```powershell
+corepack pnpm test:production-platform
+```
+
+该门禁证明 Medplum/ERPNext/PostgreSQL/Dex/Integration 与 clinic/company/warehouse/customer 映射清单、写入失败关闭、禁止北京预览站升生产、禁止密钥入库。它不 SSH 成都或北京主机，不是 T-06 完成，也不重开 D-02。
+
 ## 纸质连续性与试点监控（ACI-0137）
 
 系统不可写时走 `docs/18-PAPER-CONTINUITY.md`；试点值班看 `docs/19-PILOT-MONITOR.md`。可机检配置在 `infra/operations/pilot-monitor/`：
@@ -234,6 +264,47 @@ corepack pnpm test:pilot-monitor
 ```
 
 该门禁证明纸质单据与监控信号存在、禁止在第 13.1 节签字前启动试点、禁止真实身份入看板、禁止纸质自动过账。它不是受控真实试点，也不是生产监控平台。
+
+## 最小运营告警与值守（ACI-0201 / T-04）
+
+审计失败、临床/库存/收费 UNKNOWN、备份失败、磁盘和证书到期走 `docs/21-OPS-ALERTING.md`。领域目录在 Integration：`src/domain/ops-alert-policy.ts`。
+
+```powershell
+corepack pnpm test:alert-ops
+```
+
+该门禁证明最小告警目录、双肩值守必须记停写、15 分钟后升级夜间替补（仅停写）、告警记录不含 PHI、生产 webhook/短信 WITHHELD。它不是生产监控平台，不是 T-04 完成，也不重开 D-02。
+
+## 现场走查目录（ACI-0205 / T-08）
+
+D-06B 设备无关走查走 `docs/25-FIELD-WALKTHROUGH.md`。领域针脚在 Integration：`src/domain/field-walkthrough-policy.ts`。
+
+```powershell
+corepack pnpm test:field-walkthrough
+```
+
+该门禁证明打印/扫码/纸质/A11Y 走查清单、扫码不自动发药收费、禁止型号绑定。医生现场签字仍 WITHHELD。它不是 T-08 完成，也不重开 D-06B。
+
+## 真实边界故障注入目录（ACI-0206 / T-09）
+
+剩余 live 注入走 `docs/26-LIVE-RELIABILITY.md`。领域针脚在 Integration：`src/domain/live-reliability-injection-policy.ts`。ACI-0187 合成矩阵保持已记录基线。
+
+```powershell
+corepack pnpm test:live-reliability
+```
+
+该门禁证明仍缺的 PostgreSQL/Medplum/ERPNext 注入清单、同一幂等键冲突失败关闭、禁止自动修复。live 实测仍 WITHHELD。它不是 T-09 完成，也不重写 ACI-0187。
+
+## 发布工件与供应链目录（ACI-0207 / T-10）
+
+当前 RC 供应链走 `docs/27-RELEASE-SUPPLY-CHAIN.md`。领域针脚在 Integration：`src/domain/release-supply-chain-policy.ts`。历史 ACI-0151/0152 只证明当时的依赖树。
+
+```powershell
+corepack pnpm test:release-supply-chain
+corepack pnpm audit:dependencies
+```
+
+该门禁证明仍缺的镜像 digest/SBOM 清单，并要求对当前 RC 重跑 `pnpm audit --prod`。镜像与 SBOM 仍 WITHHELD。它不是 T-10 完成，也不是 `PRODUCTION-READY`。
 
 ## 上线与回退决策包（ACI-0138）
 

@@ -1,0 +1,76 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0205",
+  "title": "T-08 设备、连续性与 A11Y 现场走查第一候选（软件切片）",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "identity-governance",
+  "objective": "为 T-08 交付软件切片：设备无关走查目录、扫码不自动发药收费。现场接线与医生签字保持 WITHHELD。",
+  "non_goals": [
+    "不绑定打印机或扫码枪型号",
+    "不写入厂商 SDK",
+    "不代医生现场签字",
+    "不重开 D-06B 或宣称 T-08 完成",
+    "不在本工单实施 T-09 或 T-10",
+    "不自我最终验收、merge、push 或 deploy"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/25-FIELD-WALKTHROUGH.md",
+    "docs/README.md",
+    "docs/governance/**",
+    "package.json",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止绑定型号或厂商 SDK",
+    "禁止把本切片标为 T-08 完成或打印机 E2E",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "D-06B remains DEVICE_AGNOSTIC",
+    "scan auto-dispense and auto-charge are rejected",
+    "vendor SDK and model binding are rejected",
+    "field-complete and doctor sign-off remain WITHHELD",
+    "candidate records T-08 complete as WITHHELD and awaits a different AI reviewer"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0205-t08-walkthrough.json",
+    "integrity_sha256": "0205aa1100000000000000000000000000000000000000000000000000000205"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0205.json",
+    "integrity_sha256": "0205aa1300000000000000000000000000000000000000000000000000000205"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0205-owner-execution-authorization.json",
+    "integrity_sha256": "0205aa1200000000000000000000000000000000000000000000000000000205"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0205.json",
+    "integrity_sha256": "0205aa1400000000000000000000000000000000000000000000000000000205"
+  },
+  "notes": "Software slice only. Field wiring and doctor sign-off remain WITHHELD. Independent review must be a non-cursor@host principal.",
+  "integrity_sha256": "0205aa0100000000000000000000000000000000000000000000000000000205",
+  "final_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0205-owner-final-acceptance.json",
+    "integrity_sha256": "0205bb0200000000000000000000000000000000000000000000000000000205"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0205-independent-review.json",
+    "integrity_sha256": "9818860ec9b97a4bddbdb08759c033fb1a8193110e4c473bae0e9de306778dba"
+  }
+}

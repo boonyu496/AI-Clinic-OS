@@ -2,6 +2,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { productionSignedClinicP0CorePin } from "../../domain/safety-rule-pack-governance.js";
 import {
   clinicP0CoreV1ContentHash,
   createClinicP0CoreRulePack,
@@ -49,6 +50,7 @@ describe("clinic P0 core rule pack", () => {
   it("locks the authored snapshot hash", () => {
     expect(pack.license).toBe("FIRST_PARTY_CLINIC_AUTHORED");
     expect(pack.contentHash).toBe(clinicP0CoreV1ContentHash);
+    expect(pack.contentHash).toBe(productionSignedClinicP0CorePin.contentHash);
     expect(pack.coreDrugCodes).toHaveLength(26);
     expect(loadSignedClinicP0CoreRulePack().contentHash).toBe(
       clinicP0CoreV1ContentHash,
@@ -314,6 +316,97 @@ describe("clinic P0 core rule pack", () => {
       createEmptyClinicRulePack(),
     );
     expect(result.overallOutcome).toBe("ABSTAINED");
+  });
+
+  it("abstains for unwritten pediatric, pregnancy, hepatic and renal cases on the signed pack", () => {
+    const child = evaluatePrescriptionSafety(
+      {
+        patientId: "11111111-1111-4111-8111-111111111111",
+        actorQualification: "PHYSICIAN",
+        patientContext: { ...adultContext(), ageYears: 5 },
+        lines: [amoxicillinLine()],
+      },
+      pack,
+    );
+    expect(child.overallOutcome).toBe("ABSTAINED");
+    expect(child.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "AGE",
+          code: "PEDIATRIC_RULE_UNWRITTEN",
+        }),
+      ]),
+    );
+
+    const pregnant = evaluatePrescriptionSafety(
+      {
+        patientId: "11111111-1111-4111-8111-111111111111",
+        actorQualification: "PHYSICIAN",
+        patientContext: { ...adultContext(), pregnancyLactation: "PREGNANT" },
+        lines: [amoxicillinLine()],
+      },
+      pack,
+    );
+    expect(pregnant.overallOutcome).toBe("ABSTAINED");
+    expect(pregnant.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "PREGNANCY_LACTATION",
+          code: "PREGNANCY_RULE_UNWRITTEN",
+        }),
+      ]),
+    );
+
+    const hepatic = evaluatePrescriptionSafety(
+      {
+        patientId: "11111111-1111-4111-8111-111111111111",
+        actorQualification: "PHYSICIAN",
+        patientContext: { ...adultContext(), hepaticFunction: "IMPAIRED" },
+        lines: [amoxicillinLine()],
+      },
+      pack,
+    );
+    expect(hepatic.overallOutcome).toBe("ABSTAINED");
+    expect(hepatic.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "HEPATIC",
+          code: "HEPATIC_RULE_UNWRITTEN",
+        }),
+      ]),
+    );
+
+    const renal = evaluatePrescriptionSafety(
+      {
+        patientId: "11111111-1111-4111-8111-111111111111",
+        actorQualification: "PHYSICIAN",
+        patientContext: { ...adultContext(), renalFunction: "IMPAIRED" },
+        lines: [amoxicillinLine()],
+      },
+      pack,
+    );
+    expect(renal.overallOutcome).toBe("ABSTAINED");
+    expect(renal.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "RENAL",
+          code: "RENAL_RULE_UNWRITTEN",
+        }),
+      ]),
+    );
+  });
+
+  it("still passes elderly catalog amoxicillin when no max-age rule is written", () => {
+    const result = evaluatePrescriptionSafety(
+      {
+        patientId: "11111111-1111-4111-8111-111111111111",
+        actorQualification: "PHYSICIAN",
+        patientContext: { ...adultContext(), ageYears: 82 },
+        lines: [amoxicillinLine()],
+      },
+      pack,
+    );
+    expect(result.overallOutcome).toBe("PASS");
   });
 });
 

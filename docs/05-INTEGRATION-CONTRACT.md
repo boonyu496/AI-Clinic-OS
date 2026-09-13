@@ -45,7 +45,7 @@
 
 ## ACI-0117 问诊录音控制 API
 
-- `GET /v1/encounters/:encounterId/clinical-scribe/capability`：返回 `READY`、`UNAVAILABLE_CONSENT_MATERIAL` 或 `UNAVAILABLE_STORAGE`；只有 `READY` 携带版本化展示全文和 SHA-256。
+- `GET /v1/encounters/:encounterId/clinical-scribe/capability`：返回 `READY`、`UNAVAILABLE_CONSENT_MATERIAL`、`UNAVAILABLE_STORAGE` 或 `UNAVAILABLE_PROVIDER_SECRET`；只有 `READY` 携带版本化展示全文和 SHA-256。
 - `GET /v1/encounters/:encounterId/clinical-scribe/session`：返回当前会话最小 DTO 或 `null`，不返回 Patient、对象存储引用、音频、密钥或同意全文。
 - `POST /v1/encounters/:encounterId/clinical-scribe/sessions`：要求 `Idempotency-Key` 和与当前材料完全匹配的显式 consent attestation。
 - `POST /v1/encounters/:encounterId/clinical-scribe/sessions/:sessionId/actions`：只接受 `PAUSE`、`RESUME`、`STOP`、`WITHDRAW_CONSENT` 与正整数 `expectedVersion`。
@@ -80,6 +80,15 @@
   - 若底层物理删除失败，状态更新为 `DELETION_PENDING`，返回 503 `CLINICAL_SCRIBE_STORAGE_DELETE_FAILED` 并记录 `STORAGE_DELETE_FAILED` 审计事件，保留人工介入对账路径。
 - 隐私与脱敏规则：响应体、普通运行日志与审计日志中严格禁止包含原始音频二进制、转写全文或患者明文标识。
 
+## ACI-0199 诊所管理转写运行时（T-02 软件切片）
+
+- `GET /v1/clinic-admin/scribe-runtime`：`PROVIDER_SECRET_MANAGE`。返回 `asrConfigured`、`llmConfigured`、`consentApproved`、`processingRegion: "CN"` 与 `runtimeLocked`。只显示已配置/未配置，不得回显密钥或告知全文。
+- `POST /v1/clinic-admin/provider-secrets`：`PROVIDER_SECRET_MANAGE`。请求体只接受 `kind`、`secret`、`processingRegion: "CN"` 与可选境内 `endpoint`。境外主机返回 `409 OVERSEAS_PROCESSING_FORBIDDEN`。封装密钥未配置返回 `503 PROVIDER_SECRET_WRAPPING_KEY_UNCONFIGURED`。成功响应只含 kind/configured/version。
+- `POST /v1/clinic-admin/scribe-consent-material`：`SCRIBE_CONSENT_MATERIAL_REGISTER`（`DOCTOR + PHYSICIAN`）。请求体须 `clinicDoctorConfirmed: true`。服务端计算 SHA-256；HTTP 路径 `syntheticTestOnly=false`。系统不得代写生产告知全文。
+- 当 `providerSecretCustody` 已装配且 ASR 密钥未配置时，问诊录音 capability 为 `UNAVAILABLE_PROVIDER_SECRET`，启动返回 `503 CLINICAL_SCRIBE_PROVIDER_SECRET_UNCONFIGURED`。
+- 成功转写后删除加密录音容器；ASR 失败不得删除。删除失败返回 `503 CLINICAL_SCRIBE_STORAGE_DELETE_FAILED` 并保持手工病历。
+- 当前生产默认 ASR 仍为 `RuntimeLockedAsrBatchTranscriptionProvider`。本切片不接真实 Provider SDK、不写生产告知全文、不装配生产 KMS/对象存储。
+
 ## 同步状态
 
 ```text
@@ -113,7 +122,7 @@ PENDING -> PROCESSING -> SUCCEEDED
 - `GET /v1/encounters/:encounterId/workspace`：仅在服务端授权允许后返回当前患者最小安全头、当前 Encounter、当前患者范围内的历史 Encounter 与工作层草稿状态；读取先写入最小化访问审计。
 - `GET /v1/drugs`：仅在服务端授权允许后，在当前 tenant/clinic 的 `LOCAL_MVP` 药品目录读模型中搜索药品；返回来源、更新时间和可选的临床剂量规格（`doseProfile`：十进制 `strengthAmount`、已知 `strengthUnit`、已知 `dispensingUnit`）。无剂量规格时省略该字段，不得发明 `UNKNOWN`。不返回库存数量、处方、发药或临床建议。
 - `GET /v1/drugs/:drugId`：仅在服务端授权允许后返回当前 tenant/clinic 范围内的药品目录详情，同样可附带只读 `doseProfile`；未找到时返回稳定的 `DRUG_NOT_FOUND` 错误。剂量规格不是处方、签方或 Safety Engine 输入。
-- `POST /v1/prescription-safety/evaluate`：仅在 `PRESCRIPTION_SAFETY_EVALUATE`、有效 DOCTOR + PHYSICIAN 与精确 tenant/clinic scope 通过后，用当前诊所第一方版本化规则快照对处方候选做确定性评估。返回 `overallOutcome`（`PASS`/`BLOCKED`/`ABSTAINED`）、各检查族 findings、规则包版本/哈希，并固定 `draftOnly: true`、`formalState: "blocked"`。ACI-0155 生产默认加载已签名 `clinic.p0.core` v1：目录内无冲突可为 `PASS`；禁忌/超量 `BLOCKED`；目录外 `DRUG_NOT_COVERED` → `ABSTAINED`。空规则包或未覆盖检查族只能弃答，不得视为通过。空过敏状态不得解释为无已知过敏。审计写入失败返回 `503 PRESCRIPTION_SAFETY_AUDIT_FAILED` 且不返回评估结果。该端点不创建处方、不签方、不发药，也不接受调用方提交的规则包。启动时规则包哈希/版本不符则 fail-closed 拒载。
+- `POST /v1/prescription-safety/evaluate`：仅在 `PRESCRIPTION_SAFETY_EVALUATE`、有效 DOCTOR + PHYSICIAN 与精确 tenant/clinic scope 通过后，用当前诊所第一方版本化规则快照对处方候选做确定性评估。返回 `overallOutcome`（`PASS`/`BLOCKED`/`ABSTAINED`）、各检查族 findings、规则包版本/哈希，并固定 `draftOnly: true`、`formalState: "blocked"`。ACI-0155 生产默认加载已签名 `clinic.p0.core` v1：目录内无冲突可为 `PASS`；禁忌/超量 `BLOCKED`；目录外 `DRUG_NOT_COVERED` → `ABSTAINED`。ACI-0200：儿科、妊娠/哺乳或肝肾功能受损但该药品未写入对应规则时，引擎必须弃答，不得把空规则数组当成已通过；已会签 v1 禁止原地改写，扩充须新 version/hash 并再请本诊所医生会签。空规则包或未覆盖检查族只能弃答，不得视为通过。空过敏状态不得解释为无已知过敏。审计写入失败返回 `503 PRESCRIPTION_SAFETY_AUDIT_FAILED` 且不返回评估结果。该端点不创建处方、不签方、不发药，也不接受调用方提交的规则包。启动时规则包哈希/版本不符则 fail-closed 拒载。
 - `GET /v1/encounters/:encounterId/prescription-draft` 与 `PUT /v1/encounters/:encounterId/prescription-draft`：工作层处方草稿；`PUT` 保存永不签方。护士可读写草稿。已签署草稿 `PUT` 返回 `409 PRESCRIPTION_ALREADY_SIGNED`。ACI-0167 在 `DATABASE_URL` 存在时装配 durable `PostgresPrescriptionDraftRepository`；缺数据库仍 `503 PRESCRIPTION_WORKFLOW_UNCONFIGURED`。不得把内存仓储作为生产 HTTP 处方路径。ACI-0168 在同一 `DATABASE_URL` 下装配 durable 患者确认回执；`FixedDevelopmentPrincipalResolver` 仍只在 `DEVELOPMENT_CLINICAL_WRITES` 接线。`InMemoryPatientConfirmationGate` 不得进入生产 HTTP。
 - `POST /v1/encounters/:encounterId/prescription-draft/evaluate`：仅 `PRESCRIPTION_SAFETY_EVALUATE`（DOCTOR + PHYSICIAN）对当前草稿绑定 Safety Engine 结果。护士拒绝。
 - `POST /v1/encounters/:encounterId/prescription-sign`：仅 `FORMAL_PRESCRIPTION_SIGN`（DOCTOR + PHYSICIAN）显式签方。必须绑定当前 `contentHash` 的安全评估。`BLOCKED` 不得签署且不可覆盖。`ABSTAINED` 必须提交 `SAFETY_INCOMPLETE_ACKNOWLEDGED` 与说明。成功后同步 Medplum `MedicationRequest`。审计失败 `503 PRESCRIPTION_AUDIT_FAILED` 且不返回已签方结果。正式同步未配置返回 `503 PRESCRIPTION_FORMAL_SYNC_UNCONFIGURED`。护士/管理员/无医师资格返回 `403 PRESCRIPTION_SIGN_FORBIDDEN`。

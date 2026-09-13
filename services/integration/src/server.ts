@@ -33,7 +33,10 @@ import { PostgresClinicalRecordAuditRepository } from "./database/clinical-recor
 import { PostgresClinicalWriteIntentRepository } from "./database/clinical-write-intent-repository.js";
 import { PostgresWorkspaceAccessAuditRepository } from "./database/workspace-access-audit-repository.js";
 import { PostgresIdentityDomainRepository } from "./database/identity-domain-repository.js";
+import { PostgresProviderSecretCustody } from "./database/provider-secret-custody.js";
+import { PostgresScribeConsentMaterialStore } from "./database/scribe-consent-material-store.js";
 import { PostgresStaffIdentityLifecycleRepository } from "./database/staff-identity-lifecycle-repository.js";
+import { PostgresIdentityOnboardingRepository } from "./database/identity-onboarding-repository.js";
 import { PostgresDisplayPreferencesRepository } from "./database/display-preferences-repository.js";
 import { PostgresAppointmentAuditRepository } from "./database/appointment-audit-repository.js";
 import { PostgresFollowUpAuditRepository } from "./database/follow-up-audit-repository.js";
@@ -69,6 +72,9 @@ const workspaceAccessAuditRepository = databaseDependencies
 const staffIdentityRepository = databaseDependencies
   ? new PostgresStaffIdentityLifecycleRepository(databaseDependencies.database)
   : undefined;
+const identityOnboardingRepository = databaseDependencies
+  ? new PostgresIdentityOnboardingRepository(databaseDependencies.database)
+  : undefined;
 const displayPreferencesRepository = databaseDependencies
   ? new PostgresDisplayPreferencesRepository(databaseDependencies.database)
   : undefined;
@@ -83,6 +89,12 @@ const inventoryReminderAuditRepository = databaseDependencies
   : undefined;
 const productionIdentityDomainRepository = databaseDependencies
   ? new PostgresIdentityDomainRepository(databaseDependencies.database)
+  : undefined;
+const providerSecretCustody = databaseDependencies
+  ? new PostgresProviderSecretCustody(databaseDependencies.database)
+  : undefined;
+const scribeConsentMaterialStore = databaseDependencies
+  ? new PostgresScribeConsentMaterialStore(databaseDependencies.database)
   : undefined;
 
 const encounterAccessAuditRepository = databaseDependencies
@@ -298,6 +310,9 @@ const app = buildApp({
     ? { verifiedIdentityResolver: productionVerifiedIdentityResolver }
     : {}),
   ...(staffIdentityRepository ? { staffIdentityRepository } : {}),
+  ...(identityOnboardingRepository ? { identityOnboardingRepository } : {}),
+  identityOnboardingBootstrapEnabled:
+    environment.IDENTITY_ONBOARDING_BOOTSTRAP_ENABLED,
   ...(displayPreferencesRepository ? { displayPreferencesRepository } : {}),
   ...(appointmentAuditRepository ? { appointmentAuditRepository } : {}),
   ...(followUpAuditRepository ? { followUpAuditRepository } : {}),
@@ -307,6 +322,19 @@ const app = buildApp({
   inventoryReminderErpItemCodes: environment.INVENTORY_REMINDER_ERP_ITEM_CODES,
   ...(environment.MFA_ENCRYPTION_KEY_HEX
     ? { mfaEncryptionKeyHex: environment.MFA_ENCRYPTION_KEY_HEX }
+    : {}),
+  ...(environment.PROVIDER_SECRET_ENCRYPTION_KEY_HEX
+    ? {
+        providerSecretWrappingKeyHex:
+          environment.PROVIDER_SECRET_ENCRYPTION_KEY_HEX,
+      }
+    : {}),
+  ...(providerSecretCustody ? { providerSecretCustody } : {}),
+  ...(scribeConsentMaterialStore
+    ? {
+        scribeConsentMaterialStore,
+        clinicalScribeConsentMaterialProvider: scribeConsentMaterialStore,
+      }
     : {}),
   mfaEnforcementEnabled: environment.MFA_ENFORCEMENT_ENABLED,
   ...(workspaceAccessAuditRepository ? { workspaceAccessAuditRepository } : {}),

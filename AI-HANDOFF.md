@@ -1516,6 +1516,174 @@
   3. 等待所有者下一步指令或下一 AI 领取新任务。
 - 建议技能：`handoff`、`governance`。
 
+## 2026-09-13 08:35:00 +08:00｜cursor@host｜ACI-0198 T-01 软件切片候选（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`AWAITING_VALIDATION`（软件切片候选；不是独立复核，不是生产 Dex 已装配，不是 T-01 完成）
+- 任务目标：按所有者指令从 T-01 开始执行；本工单只做软件切片，不自动完成 T-02～T-10。
+- 完成结果：
+  1. 隔离工作树 `C:/Temp/aci0198-t01-identity`，分支 `cursor/aci-0198-t01-identity`，基线 `delivery/dlv00-clean-baseline@7ec7a63ef69567783bebd480a01d96483b343f3f`。
+  2. 新增具名 `verifyQualification`、D-01 空诊所开通、资格激活、不含密钥材料的轮换登记、生产 Dex 模板与合成越权测试。
+  3. 定向测试 5 files / 64 PASS；integration typecheck PASS；敏感日志扫描 PASS；治理三检 PASS（handoffs=71）。
+- 变更文件：见隔离树 `git status`；共享脏树未写入业务代码。
+- 数据归属/权限/审计/临床安全影响：身份锚点仍为 OIDC issuer/subject + `PractitionerRole/*`；护士不能授 `PHYSICIAN`；审计失败 fail-closed；未写入密钥材料。Medplum/ERP 事实源未改。
+- 阻塞或剩余风险：候选尚未 commit；成都生产 Dex / DNS / 真实员工 E2E 仍 WITHHELD；Postgres live 测试 NOT_RUN。
+- 下一步明确动作：
+  1. 非 `cursor@host`（预留 `antigravity@host`）独立复核隔离候选并签发 ValidationReport。
+  2. 所有者再决定是否授权 commit/合入。不得勾选 T-01 完成，不得把实验室 Dex 当生产。
+  3. T-02～T-08、T-10 另开受控工单；T-09 合成部分已是 ACI-0187 ACCEPTED，真实故障注入仍 NOT_RUN。
+- 建议技能：`karpathy-guidelines`、`codebase-design`、`tdd`。
+
+## 2026-09-13 09:35:00 +08:00｜cursor@host｜ACI-0199 T-02 软件切片候选（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`AWAITING_VALIDATION`（软件切片候选；不是独立复核，不是真实 ASR 已接通，不是 T-02 完成）
+- 任务目标：按所有者指令继续 T-02；本工单只做软件切片，不自动完成其余 T 项。
+- 完成结果：
+  1. 隔离工作树 `C:/Temp/aci0199-t02-scribe`，分支 `cursor/aci-0199-t02-scribe`，基线 `delivery/dlv00-clean-baseline@7ec7a63ef69567783bebd480a01d96483b343f3f`。
+  2. 诊所管理后台保管境内 ASR/LLM 密钥（只显示已配置/未配置）；版本化告知仓储须医生确认；未配密钥 fail-closed；合成转写成功后删除测试容器。
+  3. 定向测试 integration 7 files / 73 PASS，doctor-web 2 files / 8 PASS；两端 typecheck PASS；敏感日志扫描 PASS；治理三检 PASS（handoffs=71）。
+- 变更文件：见隔离树；共享脏树仅交接与在岗锁，未写入业务代码。
+- 数据归属/权限/审计/临床安全影响：密钥不回显；护士不能配密钥；告知全文不能由管理员代签；未接真实 ASR；未代写生产告知全文。Medplum/ERP 事实源未改。
+- 阻塞或剩余风险：候选尚未 commit；真实 ASR / 生产告知全文 / KMS 仍 WITHHELD；Postgres live 测试 NOT_RUN。
+- 下一步明确动作：
+  1. 非 `cursor@host`（预留 `antigravity@host`）独立复核隔离候选并签发 ValidationReport。
+  2. 所有者再决定是否授权 commit/合入。不得勾选 T-02 完成，不得把本切片当真实录音启用。
+  3. T-01 仍在 `C:/Temp/aci0198-t01-identity` 等待独立复核；T-03～T-08、T-10 另开受控工单；T-09 合成部分已是 ACI-0187 ACCEPTED，真实故障注入仍 NOT_RUN。
+- 建议技能：`karpathy-guidelines`、`codebase-design`、`tdd`。
+
+## 2026-09-13 10:00:00 +08:00｜cursor@host｜ACI-0200 T-03 软件切片候选（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`AWAITING_VALIDATION`（软件切片候选；不是独立复核，不是规则库已完备，不是 T-03 完成）
+- 任务目标：按所有者指令继续完成 T-03；本工单只做软件切片，不自动完成其余 T 项。
+- 完成结果：
+  1. 隔离工作树 `C:/Temp/aci0200-t03-safety`，分支 `cursor/aci-0200-t03-safety`，基线 `delivery/dlv00-clean-baseline@7ec7a63ef69567783bebd480a01d96483b343f3f`。
+  2. 生产针脚锁定已会签 `clinic.p0.core` v1；禁止原地改写；儿科/妊娠/肝肾未写入结构化弃答。未改 `clinic-p0-core-v1.json`。
+  3. 定向测试 5 files / 45 PASS；integration typecheck PASS；敏感日志扫描 PASS；治理三检 PASS（handoffs=71）。
+- 变更文件：见本隔离树 ACI-0200 相关文件；未改 `clinic-p0-core-v1.json`。
+- 数据归属/权限/审计/临床安全影响：Safety Engine 仍为确定性规则层；未写入规则不得 PASS；BLOCK 仍优先；评估不是签方。Medplum/ERP 事实源未改。
+- 阻塞或剩余风险：候选尚未 commit；目录扩充与新会签仍 WITHHELD。不得勾选 T-03 完成。
+- 下一步明确动作：
+  1. 非 `cursor@host`（预留 `antigravity@host`）独立复核隔离候选并签发 ValidationReport。
+  2. 所有者再决定是否授权 commit/合入。不得把本切片当生产规则库已完备。
+  3. T-01 / T-02 隔离候选仍待独立复核；T-04～T-08、T-10 另开受控工单。
+- 建议技能：`karpathy-guidelines`、`codebase-design`、`tdd`。
+
+## 2026-09-13 10:15:00 +08:00｜cursor@host｜ACI-0201 T-04 软件切片候选（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`AWAITING_VALIDATION`（软件切片候选；不是独立复核，不是生产监控已启用，不是 T-04 完成）
+- 任务目标：按所有者指令开始 T-04；本工单只做软件切片，不自动完成其余 T 项。
+- 完成结果：
+  1. 隔离工作树 `C:/Temp/aci0201-t04-alert-ops`，分支 `cursor/aci-0201-t04-alert-ops`，基线 `delivery/dlv00-clean-baseline@7ec7a63ef69567783bebd480a01d96483b343f3f`。
+  2. 最小告警目录覆盖审计失败、临床/库存/收费 UNKNOWN、备份失败、磁盘和证书到期；双肩值守必须记停写；夜间替补仅停写；生产通道 WITHHELD。
+  3. 定向测试 1 file / 8 PASS；integration typecheck PASS；敏感日志扫描 PASS；治理三检 PASS（handoffs=71）。
+- 变更文件：见本隔离树 ACI-0201 相关文件。
+- 数据归属/权限/审计/临床安全影响：告警记录不是第二套患者账；不含 PHI；高风险告警停写并切纸质。Medplum/ERP 事实源未改。未重开 D-02。
+- 阻塞或剩余风险：候选尚未 commit；生产监控通道与实测 15 分钟 SLA 仍 WITHHELD。不得勾选 T-04 完成。
+- 下一步明确动作：
+  1. 非 `cursor@host`（预留 `antigravity@host`）独立复核隔离候选并签发 ValidationReport。
+  2. 所有者再决定是否授权 commit/合入。不得把本切片当生产告警已启用。
+  3. T-01 / T-02 / T-03 隔离候选仍待独立复核；T-05～T-08、T-10 另开受控工单。
+- 建议技能：`karpathy-guidelines`、`codebase-design`、`tdd`。
+
+---
+
+## 2026-09-13 10:40:00 +08:00｜cursor@host｜ACI-0202 T-05 软件切片候选（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`AWAITING_VALIDATION`（软件切片候选；不是独立复核，不是上海 COS/KMS 已装配，不是 T-05 完成）
+- 任务目标：按所有者指令开始 T-05；本工单只做软件切片，不自动完成其余 T 项。
+- 完成结果：
+  1. 隔离工作树 `C:/Temp/aci0202-t05-restore`，分支 `cursor/aci-0202-t05-restore`，基线 `delivery/dlv00-clean-baseline@7ec7a63ef69567783bebd480a01d96483b343f3f`。
+  2. 成都主运行/上海备份针脚、三套事实源分系统隔离恢复、对账后才允许合成恢复写入；混装信封、纸质未对账、last-write-wins 失败关闭。
+  3. 定向测试 1 file / 8 PASS；integration typecheck PASS；敏感日志扫描 PASS；治理三检 PASS（handoffs=71）。
+- 变更文件：见本隔离树 ACI-0202 相关文件。
+- 数据归属/权限/审计/临床安全影响：恢复信封不是第二套患者/库存账；临床、经营、Integration 分系统恢复。恢复后默认停写。未重开 D-02。
+- 阻塞或剩余风险：候选尚未 commit；真实上海 COS/KMS 与生产 RPO 实测仍 WITHHELD。不得勾选 T-05 完成。
+- 下一步明确动作：
+  1. 非 `cursor@host`（预留 `antigravity@host`）独立复核隔离候选并签发 ValidationReport。
+  2. 所有者再决定是否授权 commit/合入。不得把本切片当上海备份已装配。
+  3. T-01～T-04 隔离候选仍待独立复核；T-06 须另开受控工单，现场走查走 T-08。
+- 建议技能：`karpathy-guidelines`、`codebase-design`、`tdd`。
+
+---
+
+## 2026-09-13 10:55:00 +08:00｜cursor@host｜ACI-0203 T-06 软件切片候选（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`AWAITING_VALIDATION`（软件切片候选；不是独立复核，不是成都 CVM 已装配，不是 T-06 完成）
+- 任务目标：按所有者指令开始 T-06；本工单只做软件切片，不自动完成其余 T 项。
+- 完成结果：
+  1. 隔离工作树 `C:/Temp/aci0203-t06-platform`，分支 `cursor/aci-0203-t06-platform`，基线 `delivery/dlv00-clean-baseline@7ec7a63ef69567783bebd480a01d96483b343f3f`。
+  2. 成都 Compose 六件套物料清单、clinic/company/warehouse/customer 映射失败关闭、禁止预览站升生产、禁止密钥入库；真实患者导入交给 T-07。
+  3. 定向测试 1 file / 9 PASS；integration typecheck PASS；敏感日志扫描 PASS；治理三检 PASS（handoffs=71）。
+- 变更文件：见本隔离树 ACI-0203 相关文件。
+- 数据归属/权限/审计/临床安全影响：映射闸不是第二套患者/库存账。写入在目录不齐时失败关闭。未重开 D-02。未导入真实数据。
+- 阻塞或剩余风险：候选尚未 commit；成都 CVM 装配与 DNS 仍 WITHHELD。不得勾选 T-06 完成。
+- 下一步明确动作：
+  1. 非 `cursor@host`（预留 `antigravity@host`）独立复核隔离候选并签发 ValidationReport。
+  2. 所有者再决定是否授权 commit/合入。不得把本切片当成都生产已装配。
+  3. T-01～T-05 隔离候选仍待独立复核；T-07 须另开受控工单，现场走查走 T-08。
+- 建议技能：`karpathy-guidelines`、`codebase-design`、`tdd`。
+
+---
+
+## 2026-09-13 11:05:00 +08:00｜cursor@host｜ACI-0204 T-07 软件切片候选（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`AWAITING_VALIDATION`（软件切片候选；不是独立复核，不是已授权真实迁移，不是 T-07 完成）
+- 任务目标：按所有者指令开始 T-07；本工单只做软件切片，不自动完成其余 T 项。
+- 完成结果：
+  1. 隔离工作树 `C:/Temp/aci0204-t07-migrate`，分支 `cursor/aci-0204-t07-migrate`，基线 `delivery/dlv00-clean-baseline@7ec7a63ef69567783bebd480a01d96483b343f3f`。
+  2. 空库起步闸：患者/药品/库存/欠款不得导入；校验和冲突失败关闭；禁止自动合并、静默覆盖与 PHI 入库。
+  3. 定向测试 1 file / 7 PASS；integration typecheck PASS；敏感日志扫描 PASS；治理三检 PASS（handoffs=71）。
+- 变更文件：见本隔离树 ACI-0204 相关文件。
+- 数据归属/权限/审计/临床安全影响：导入闸不是第二套患者/库存账。未收集 PHI。未重开 D-06A。Medplum/ERP 事实源未改。
+- 阻塞或剩余风险：候选尚未 commit；所有者最小集合仍 WITHHELD。不得勾选 T-07 完成。
+- 下一步明确动作：
+  1. 非 `cursor@host`（预留 `antigravity@host`）独立复核隔离候选并签发 ValidationReport。
+  2. 所有者再决定是否授权 commit/合入。不得把本切片当成已经迁完历史。
+  3. T-01～T-06 隔离候选仍待独立复核；T-08 须另开受控工单。
+- 建议技能：`karpathy-guidelines`、`codebase-design`、`tdd`。
+
+---
+
+## 2026-09-13 11:12:00 +08:00｜cursor@host｜ACI-0205 T-08 软件切片候选（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`AWAITING_VALIDATION`（不是现场走查完成，不是打印机 E2E）
+- 任务目标：T-08 软件切片。
+- 完成结果：隔离树 `C:/Temp/aci0205-t08-walkthrough`；走查目录与扫码不自动发药收费；1 file / 4 PASS；typecheck/敏感日志/治理三检 PASS。
+- 阻塞：现场接线与医生签字 WITHHELD。不得勾选 T-08 完成。
+- 下一步：非 cursor@host 独立复核；本会话按所有者要求继续 T-09。
+- 建议技能：`karpathy-guidelines`、`tdd`。
+
+---
+
+## 2026-09-13 11:20:00 +08:00｜cursor@host｜ACI-0206 T-09 软件切片候选（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`AWAITING_VALIDATION`（不是 live 故障注入，不是 T-09 完成）
+- 任务目标：T-09 软件切片。
+- 完成结果：隔离树 `C:/Temp/aci0206-t09-live-reliability`；ACI-0187 合成矩阵保持已记录；live PostgreSQL/Medplum/ERPNext WITHHELD；1 file / 4 PASS；typecheck/敏感日志/治理三检 PASS。
+- 阻塞：真实平台故障注入 WITHHELD。不得勾选 T-09 完成。
+- 下一步：非 cursor@host 独立复核；本会话按所有者要求继续 T-10。
+- 建议技能：`karpathy-guidelines`、`tdd`。
+
+---
+
+## 2026-09-13 11:30:00 +08:00｜cursor@host｜ACI-0207 T-10 软件切片候选（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`AWAITING_VALIDATION`（不是镜像 digest/SBOM 已冻结，不是 PRODUCTION-READY，不是 T-10 完成）
+- 任务目标：T-10 软件切片。
+- 完成结果：隔离树 `C:/Temp/aci0207-t10-release`；发布工件目录；当前 RC `pnpm audit --prod --audit-level=high` 为 `No known vulnerabilities found`（上限 TESTED）；1 file / 4 PASS；typecheck/敏感日志/治理三检 PASS。
+- 阻塞：镜像 digest 与 SBOM WITHHELD。不得勾选 T-10 完成。
+- 下一步：非 cursor@host 独立复核 T-08～T-10 隔离候选。
+- 建议技能：`karpathy-guidelines`、`tdd`。
+
 
 
 

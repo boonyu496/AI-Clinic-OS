@@ -21,6 +21,25 @@ function ignoreDeviceMap(
 ) {
   return (url: string, init?: RequestInit) => {
     if (
+      String(url).includes("/api/v1/clinic-admin/scribe-runtime") ||
+      String(url).includes("/api/scribe/custody")
+    ) {
+      return Promise.resolve(
+        jsonResponse({
+          data: {
+            asrTranscriptionSecretConfigured: false,
+            llmNoteDraftSecretConfigured: false,
+            consentMaterialApproved: false,
+            consentMaterialVersion: null,
+            consentMaterialConfirmedBy: null,
+            consentMaterialConfirmedAt: null,
+            processingRegion: "CN",
+            runtimeReady: true,
+          },
+        }),
+      );
+    }
+    if (
       String(url).includes("/v1/ops/device-map") ||
       String(url).includes("/v1/ops/print-jobs")
     ) {
@@ -2577,7 +2596,7 @@ describe("Clinic Admin read-only page", () => {
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
-    openWorkspaceNav("诊所管理");
+    openWorkspaceNav("诊所管理"); 
 
     expect(
       await screen.findByRole("heading", { name: "诊所管理" }),
@@ -2649,7 +2668,7 @@ describe("Clinic Admin read-only page", () => {
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
-    openWorkspaceNav("诊所管理");
+    openWorkspaceNav("诊所管理"); 
 
     expect(await screen.findByText("诊所资料尚未配置")).toBeInTheDocument();
     expect(screen.getByText("工作人员名单暂不可用")).toBeInTheDocument();
