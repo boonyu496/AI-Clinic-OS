@@ -45,7 +45,7 @@
 
 ## ACI-0117 问诊录音控制 API
 
-- `GET /v1/encounters/:encounterId/clinical-scribe/capability`：返回 `READY`、`UNAVAILABLE_CONSENT_MATERIAL` 或 `UNAVAILABLE_STORAGE`；只有 `READY` 携带版本化展示全文和 SHA-256。
+- `GET /v1/encounters/:encounterId/clinical-scribe/capability`：返回 `READY`、`UNAVAILABLE_CONSENT_MATERIAL`、`UNAVAILABLE_STORAGE` 或 `UNAVAILABLE_PROVIDER_SECRET`；只有 `READY` 携带版本化展示全文和 SHA-256。
 - `GET /v1/encounters/:encounterId/clinical-scribe/session`：返回当前会话最小 DTO 或 `null`，不返回 Patient、对象存储引用、音频、密钥或同意全文。
 - `POST /v1/encounters/:encounterId/clinical-scribe/sessions`：要求 `Idempotency-Key` 和与当前材料完全匹配的显式 consent attestation。
 - `POST /v1/encounters/:encounterId/clinical-scribe/sessions/:sessionId/actions`：只接受 `PAUSE`、`RESUME`、`STOP`、`WITHDRAW_CONSENT` 与正整数 `expectedVersion`。
@@ -79,6 +79,15 @@
   - 执行物理删除存储容器，将 `storageState` 更新为 `DELETED` 并记录 `STORAGE_DELETED` 审计事件；调用具有幂等性（对已删除音频再次请求直接返回 200）。
   - 若底层物理删除失败，状态更新为 `DELETION_PENDING`，返回 503 `CLINICAL_SCRIBE_STORAGE_DELETE_FAILED` 并记录 `STORAGE_DELETE_FAILED` 审计事件，保留人工介入对账路径。
 - 隐私与脱敏规则：响应体、普通运行日志与审计日志中严格禁止包含原始音频二进制、转写全文或患者明文标识。
+
+## ACI-0199 诊所管理转写运行时（T-02 软件切片）
+
+- `GET /v1/clinic-admin/scribe-runtime`：`PROVIDER_SECRET_MANAGE`。返回 `asrConfigured`、`llmConfigured`、`consentApproved`、`processingRegion: "CN"` 与 `runtimeLocked`。只显示已配置/未配置，不得回显密钥或告知全文。
+- `POST /v1/clinic-admin/provider-secrets`：`PROVIDER_SECRET_MANAGE`。请求体只接受 `kind`、`secret`、`processingRegion: "CN"` 与可选境内 `endpoint`。境外主机返回 `409 OVERSEAS_PROCESSING_FORBIDDEN`。封装密钥未配置返回 `503 PROVIDER_SECRET_WRAPPING_KEY_UNCONFIGURED`。成功响应只含 kind/configured/version。
+- `POST /v1/clinic-admin/scribe-consent-material`：`SCRIBE_CONSENT_MATERIAL_REGISTER`（`DOCTOR + PHYSICIAN`）。请求体须 `clinicDoctorConfirmed: true`。服务端计算 SHA-256；HTTP 路径 `syntheticTestOnly=false`。系统不得代写生产告知全文。
+- 当 `providerSecretCustody` 已装配且 ASR 密钥未配置时，问诊录音 capability 为 `UNAVAILABLE_PROVIDER_SECRET`，启动返回 `503 CLINICAL_SCRIBE_PROVIDER_SECRET_UNCONFIGURED`。
+- 成功转写后删除加密录音容器；ASR 失败不得删除。删除失败返回 `503 CLINICAL_SCRIBE_STORAGE_DELETE_FAILED` 并保持手工病历。
+- 当前生产默认 ASR 仍为 `RuntimeLockedAsrBatchTranscriptionProvider`。本切片不接真实 Provider SDK、不写生产告知全文、不装配生产 KMS/对象存储。
 
 ## 同步状态
 

@@ -12,13 +12,25 @@ import type { ClinicProfileReadPort } from "../ports/clinic-profile-read-port.js
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
 import type { StaffRosterViewReader } from "../ports/staff-roster-view-reader.js";
 import type { WorkspaceCapabilityScopeReader } from "../ports/workspace-capability-scope-reader.js";
+import type { ProviderSecretCustody } from "../ports/provider-secret-custody.js";
+import {
+  ProviderSecretAuditWriteError,
+  ProviderSecretConflictError,
+} from "../ports/provider-secret-custody.js";
+import type { ScribeConsentMaterialStore } from "../ports/clinical-scribe-consent-material.js";
+import { evaluateProviderSecretSubmission } from "../domain/scribe-runtime-policy.js";
+import { z } from "zod";
 
 export interface ClinicAdminRouteOptions {
   clinicProfileReadPort?: ClinicProfileReadPort;
   staffRosterViewReader?: StaffRosterViewReader;
   workspaceCapabilityScopeReader?: WorkspaceCapabilityScopeReader;
+  providerSecretCustody?: ProviderSecretCustody;
+  scribeConsentMaterialStore?: ScribeConsentMaterialStore;
+  providerSecretWrappingKeyHex?: string;
   principalResolver?: PrincipalResolver;
   authorizationService?: AuthorizationService;
+  now?: () => Date;
 }
 
 function firstHeader(value: string | string[] | undefined): string | undefined {
@@ -65,11 +77,11 @@ function requireAllowed(
   }
 }
 
-async function resolveAuthorizedContext(
+async function resolveAuthorizedActor(
   request: FastifyRequest,
   options: ClinicAdminRouteOptions,
   action: AuthorizationAction,
-): Promise<ResourceScope> {
+): Promise<{ context: ResourceScope; principal: AuthenticatedPrincipal }> {
   const context = requestContext(request);
   const principalResolver = requireConfigured(
     options.principalResolver,
@@ -83,6 +95,47 @@ async function resolveAuthorizedContext(
   );
   const principal = await principalResolver.resolve(request);
   requireAllowed(authorizationService, principal, action, context);
+  return { context, principal };
+}
+
+const providerSecretBodySchema = z
+  .object({
+    kind: z.enum(["ASR_TRANSCRIPTION", "LLM_NOTE_DRAFT"]),
+    secret: z.string().min(8).max(256),
+    processingRegion: z.literal("CN"),
+    endpoint: z.string().url().max(2048).optional(),
+  })
+  .strict();
+
+const consentMaterialBodySchema = z
+  .object({
+    version: z.string().min(1).max(96),
+    displayText: z.string().min(20).max(4000),
+    clinicDoctorConfirmed: z.literal(true),
+  })
+  .strict();
+
+function mapSecretError(error: unknown): never {
+  if (error instanceof ProviderSecretAuditWriteError) {
+    throw new AppError(
+      503,
+      "AUDIT_WRITE_FAILED",
+      "转写密钥审计写入失败，操作已回滚。",
+      true,
+    );
+  }
+  if (error instanceof ProviderSecretConflictError) {
+    throw new AppError(409, error.message, "转写密钥提交被拒绝。", false);
+  }
+  throw error;
+}
+
+async function resolveAuthorizedContext(
+  request: FastifyRequest,
+  options: ClinicAdminRouteOptions,
+  action: AuthorizationAction,
+): Promise<ResourceScope> {
+  const { context } = await resolveAuthorizedActor(request, options, action);
   return context;
 }
 
@@ -133,5 +186,112 @@ export function registerClinicAdminRoutes(
     );
     const capabilityScope = await reader.read(context);
     return { data: { capabilityScope }, correlationId: request.id };
+  });
+
+  app.get("/v1/clinic-admin/scribe-runtime", async (request) => {
+    const context = await resolveAuthorizedContext(
+      request,
+      options,
+      authorizationActionIds.PROVIDER_SECRET_MANAGE,
+    );
+    const custody = requireConfigured(
+      options.providerSecretCustody,
+      "PROVIDER_SECRET_CUSTODY_UNCONFIGURED",
+      "转写密钥代管尚未配置。",
+    );
+    const secrets = await custody.getStatus(context);
+    const material = options.scribeConsentMaterialStore
+      ? await options.scribeConsentMaterialStore.getApprovedMaterial(context)
+      : undefined;
+    return {
+      data: {
+        asrConfigured: secrets.asrConfigured,
+        llmConfigured: secrets.llmConfigured,
+        consentApproved: Boolean(material),
+        processingRegion: "CN",
+        runtimeLocked: !(secrets.asrConfigured && material),
+      },
+      correlationId: request.id,
+    };
+  });
+
+  app.post("/v1/clinic-admin/provider-secrets", async (request) => {
+    const { context, principal } = await resolveAuthorizedActor(
+      request,
+      options,
+      authorizationActionIds.PROVIDER_SECRET_MANAGE,
+    );
+    const body = providerSecretBodySchema.parse(request.body);
+    const evaluation = evaluateProviderSecretSubmission({
+      kind: body.kind,
+      secret: body.secret,
+      processingRegion: body.processingRegion,
+      ...(body.endpoint ? { endpoint: body.endpoint } : {}),
+    });
+    if (evaluation.outcome !== "ACCEPTABLE") {
+      throw new AppError(409, evaluation.reason, "转写密钥提交被拒绝。", false);
+    }
+    const wrappingKeyHex = requireConfigured(
+      options.providerSecretWrappingKeyHex,
+      "PROVIDER_SECRET_WRAPPING_KEY_UNCONFIGURED",
+      "服务器封装密钥尚未配置，无法保管转写密钥。",
+    );
+    const custody = requireConfigured(
+      options.providerSecretCustody,
+      "PROVIDER_SECRET_CUSTODY_UNCONFIGURED",
+      "转写密钥代管尚未配置。",
+    );
+    try {
+      const stored = await custody.putSecret({
+        tenantId: context.tenantId,
+        clinicId: context.clinicId,
+        kind: evaluation.kind,
+        secret: body.secret,
+        actorId: principal.id,
+        correlationId: request.id,
+        wrappingKeyHex,
+      });
+      return {
+        data: {
+          kind: stored.kind,
+          configured: true,
+          version: stored.version,
+        },
+        correlationId: request.id,
+      };
+    } catch (error) {
+      throw mapSecretError(error);
+    }
+  });
+
+  app.post("/v1/clinic-admin/scribe-consent-material", async (request) => {
+    const { context, principal } = await resolveAuthorizedActor(
+      request,
+      options,
+      authorizationActionIds.SCRIBE_CONSENT_MATERIAL_REGISTER,
+    );
+    const body = consentMaterialBodySchema.parse(request.body);
+    const store = requireConfigured(
+      options.scribeConsentMaterialStore,
+      "SCRIBE_CONSENT_MATERIAL_UNCONFIGURED",
+      "录音告知文本仓储尚未配置。",
+    );
+    const material = await store.register({
+      tenantId: context.tenantId,
+      clinicId: context.clinicId,
+      version: body.version,
+      displayText: body.displayText,
+      actorId: principal.id,
+      correlationId: request.id,
+      at: (options.now ?? (() => new Date()))(),
+    });
+    return {
+      data: {
+        version: material.version,
+        contentSha256: material.contentSha256,
+        syntheticTestOnly: material.syntheticTestOnly,
+      },
+      correlationId: request.id,
+    };
   });
 }

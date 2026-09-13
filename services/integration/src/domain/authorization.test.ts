@@ -99,6 +99,8 @@ describe("authorization action catalog", () => {
       "QUALIFICATION_VERIFY",
       "CLINIC_ONBOARD",
       "CREDENTIAL_ROTATE",
+      "PROVIDER_SECRET_MANAGE",
+      "SCRIBE_CONSENT_MATERIAL_REGISTER",
       "DISPLAY_PREFERENCES_READ",
       "DISPLAY_PREFERENCES_WRITE",
       "PLATFORM_ADMIN_WORKSPACE_READ",
@@ -288,6 +290,18 @@ describe("authorization action catalog", () => {
       allowedRoles: ["CLINIC_ADMIN"],
       requiredQualification: null,
     });
+    expect(authorizationActionCatalog.PROVIDER_SECRET_MANAGE).toEqual({
+      resourceKind: "SCRIBE_RUNTIME",
+      allowedRoles: ["CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.SCRIBE_CONSENT_MATERIAL_REGISTER).toEqual(
+      {
+        resourceKind: "SCRIBE_RUNTIME",
+        allowedRoles: ["DOCTOR"],
+        requiredQualification: "PHYSICIAN",
+      },
+    );
     expect(authorizationActionCatalog.DISPLAY_PREFERENCES_READ).toEqual({
       resourceKind: "DISPLAY_PREFERENCES",
       allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
@@ -317,6 +331,45 @@ describe("authorization action catalog", () => {
 });
 
 describe("evaluateAuthorization", () => {
+  it("allows clinic admin to manage provider secrets and a physician to register consent material", () => {
+    const clinicAdmin = doctorPrincipal({
+      roleAssignments: [{ role: "CLINIC_ADMIN", ...scope, active: true }],
+      clinicalQualifications: [],
+    });
+    const nurse = doctorPrincipal({
+      roleAssignments: [{ role: "NURSE", ...scope, active: true }],
+      clinicalQualifications: [],
+    });
+    expect(
+      evaluateAuthorization({
+        principal: clinicAdmin,
+        action: "PROVIDER_SECRET_MANAGE",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: nurse,
+        action: "PROVIDER_SECRET_MANAGE",
+        resourceScope: scope,
+      }),
+    ).toMatchObject({ outcome: "DENY" });
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal(),
+        action: "SCRIBE_CONSENT_MATERIAL_REGISTER",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: clinicAdmin,
+        action: "SCRIBE_CONSENT_MATERIAL_REGISTER",
+        resourceScope: scope,
+      }),
+    ).toMatchObject({ outcome: "DENY" });
+  });
+
   it("allows a qualified active doctor only in the matching clinic scope for physician-only actions", () => {
     expect(
       evaluateAuthorization({

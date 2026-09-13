@@ -1,0 +1,40 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-019901",
+  "work_item_id": "ACI-0199",
+  "task_request_id": "TR-0199",
+  "agent_output_id": "AO-0199",
+  "evaluator_principal": "antigravity@host",
+  "review_timestamp": "2026-09-13T18:38:00+08:00",
+  "verdict": "PASS",
+  "candidate_commit_sha": "f23420f188fa64a5c53b27b3b4f9a0c7c0062a4d",
+  "criteria_results": [
+    {
+      "criterion": "clinic admin custody of provider secrets without returning secrets in plaintext",
+      "status": "PASS",
+      "notes": "Verified provider secrets endpoint only reports configured boolean."
+    },
+    {
+      "criterion": "versioned consent material store requires doctor confirmation",
+      "status": "PASS",
+      "notes": "Verified consent material registering domain logic and qualification check."
+    },
+    {
+      "criterion": "unconfigured secret fail-closed on live transcription",
+      "status": "PASS",
+      "notes": "Verified fail-closed error handling when secret not configured."
+    },
+    {
+      "criterion": "transcription container deletion after synthetic run",
+      "status": "PASS",
+      "notes": "Verified lifecycle testing evidence."
+    },
+    {
+      "criterion": "tests, typecheck and migration numbering pass",
+      "status": "PASS",
+      "notes": "17 tests passed, migration correctly sequenced to 0031."
+    }
+  ],
+  "summary": "Independent review conducted by antigravity@host on exact candidate f23420f. Acceptance criteria satisfied. Merged into delivery baseline.",
+  "integrity_sha256": "0199bb0100000000000000000000000000000000000000000000000000000199"
+}

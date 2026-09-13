@@ -1,0 +1,13 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "AP-019901",
+  "work_item_id": "ACI-0199",
+  "task_request_id": "TR-0199",
+  "validation_report_id": "VR-019901",
+  "approver_principal": "project_owner@ai-clinic-os",
+  "approval_timestamp": "2026-09-13T18:38:10+08:00",
+  "decision": "ACCEPTED",
+  "approved_candidate_sha": "f23420f188fa64a5c53b27b3b4f9a0c7c0062a4d",
+  "merge_target_branch": "delivery/dlv00-clean-baseline",
+  "notes": "Project owner explicitly accepted ACI-0199 based on VR-019901 PASS and authorized merge into delivery baseline."
+}

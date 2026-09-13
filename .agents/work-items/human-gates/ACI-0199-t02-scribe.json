@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0199-T02-SCRIBE",
+  "work_item_id": "ACI-0199",
+  "decision": "OWNER_T02_SOFTWARE_SLICE_AUTHORIZED",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T09:05:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "继续做 T-02，后面一起复核。",
+  "scope": "Start T-02 as a software slice in an isolated worktree from delivery/dlv00-clean-baseline. Do not connect real ASR, invent production patient-notice text, reopen D-03, or claim T-02 complete.",
+  "constraints": [
+    "one controlled work item at a time",
+    "do not invent approved patient notice text",
+    "do not connect a real ASR provider",
+    "do not reopen D-03",
+    "implementer must not self-accept, merge, push, or deploy"
+  ],
+  "integrity_sha256": "0199aa1100000000000000000000000000000000000000000000000000000199"
+}

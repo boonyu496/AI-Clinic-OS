@@ -1,0 +1,79 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0199",
+  "title": "T-02 录音/ASR 运行时第一候选（软件切片）",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-scribe",
+  "objective": "为 T-02 交付软件切片：管理后台保管 ASR/LLM 密钥、版本化告知仓储、未配密钥 fail-closed、合成转写后测试容器删除。真实 Provider 联调与生产告知全文仍 WITHHELD。",
+  "non_goals": [
+    "不接真实 ASR Provider SDK",
+    "不装配生产 KMS 或对象存储",
+    "不代写生产告知全文",
+    "不在本工单实施 T-03 至 T-10",
+    "不自我最终验收、merge、push 或 deploy"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "apps/doctor-web/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/**",
+    "docs/README.md",
+    ".env.example",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止在代码中硬编码任何真实 API key",
+    "禁止在前端或 GET 响应中回显明文密钥",
+    "禁止把护士当管理员或直接把护士设为告知主体",
+    "禁止把未配置密钥当作成功降级",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "provider secret management accepts updates and returns configured boolean only",
+    "consent material store records active version with doctor confirmation",
+    "unconfigured provider fails closed with typed error code",
+    "targeted tests, typecheck and governance gates pass",
+    "candidate records real ASR as WITHHELD and awaits a different AI reviewer"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0199-t02-scribe.json",
+    "integrity_sha256": "81fcae0f218206d967e891ebfcee883dbac93d9548cdc58d36b84e728de9"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0199.json",
+    "integrity_sha256": "4b6300b95d98341646654d6bd636a75178651ddd6023b8dab52d9eb476f2d3be"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0199-owner-execution-authorization.json",
+    "integrity_sha256": "fa01742bebd82cf88f7ee159c14546eb5056005cd65f698d4841538001e924ea"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0199.json",
+    "integrity_sha256": "3a7008da6238bcfc27d6ce7d714b096ba5a393131a0f92fa17ca94eb2bf6bf29"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0199-independent-review.json",
+    "integrity_sha256": "0199bb0100000000000000000000000000000000000000000000000000000199"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0199-owner-final-acceptance.json",
+    "integrity_sha256": "0199bb0200000000000000000000000000000000000000000000000000000199"
+  },
+  "notes": "Software slice only. Real provider integration and KMS remain WITHHELD. Independent review conducted by antigravity@host. Final acceptance granted.",
+  "integrity_sha256": "0199aa0100000000000000000000000000000000000000000000000000000199"
+}

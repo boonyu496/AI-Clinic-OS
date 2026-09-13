@@ -13,6 +13,7 @@
 | -------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | ACI-0208 | ACCEPTED            | VR-020801 PASS（antigravity@host）；演示收费过账与演示药 FEFO 预览；所有者最终验收并合入交付基线 |
 | ACI-0198 | ACCEPTED            | VR-019801 PASS（antigravity@host）；T-01 软件切片候选；成都生产 Dex 装配仍 WITHHELD；所有者最终验收并合入交付基线 |
+| ACI-0199 | ACCEPTED            | VR-019901 PASS（antigravity@host）；T-02 软件切片候选；真实 ASR / 生产告知全文仍 WITHHELD；所有者最终验收并合入交付基线 |
 | ACI-0197 | ACCEPTED            | VR-019701 PASS（antigravity@host）；D-07 现在不定日期，先冻结规则；所有者最终验收并授权合入                                    |
 | ACI-0196 | ACCEPTED            | VR-019601 PASS（antigravity@host）；D-06B 设备无关，不绑定型号；所有者最终验收并授权合入                                       |
 | ACI-0195 | ACCEPTED            | VR-019501 PASS（antigravity@host）；D-06A 空库起步，暂不迁历史；所有者最终验收并授权合入                                       |

@@ -283,6 +283,13 @@ export function ClinicalScribePanel({ encounterId }: { encounterId: string }) {
           </p>
         )}
 
+      {state === "ready" &&
+        capability?.state === "UNAVAILABLE_PROVIDER_SECRET" && (
+          <p className="scribe-card__alert" role="alert">
+            转写密钥尚未在诊所管理后台配置。录音保持关闭，请继续手工病历。
+          </p>
+        )}
+
       {state === "ready" && capability?.state === "UNAVAILABLE_STORAGE" && (
         <p className="scribe-card__alert" role="alert">
           加密存储不可用。录音保持关闭，手工病历不受影响。

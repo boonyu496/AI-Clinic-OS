@@ -127,6 +127,7 @@ function transcriptService(options?: {
   >[0]["noteDraftGenerator"];
   sessionRepository: InMemoryClinicalScribeRepository;
   transcripts?: InMemoryClinicalScribeTranscriptRepository;
+  audioStorage?: InMemoryEncryptedClinicalScribeStorage;
 }) {
   const transcripts =
     options?.transcripts ?? new InMemoryClinicalScribeTranscriptRepository();
@@ -136,6 +137,7 @@ function transcriptService(options?: {
     transcriptRepository: transcripts,
     ...(options?.asr ? { asrProvider: options.asr } : {}),
     ...(options?.generator ? { noteDraftGenerator: options.generator } : {}),
+    ...(options?.audioStorage ? { audioStorage: options.audioStorage } : {}),
     now: () => now,
     newId: () => "generated-1",
   });
@@ -166,10 +168,12 @@ describe("ClinicalScribeTranscriptApplicationService", () => {
   });
 
   it("ingests synthetic ASR with UNKNOWN speakers and preserves uncertainty", async () => {
-    const { sessionRepository } = await stoppedSession();
+    const { sessionRepository, storage } = await stoppedSession();
+    expect(storage.containerCount()).toBe(1);
     const { service } = transcriptService({
       sessionRepository,
       asr: new SyntheticFakeAsrBatchTranscriptionProvider(asrResult),
+      audioStorage: storage,
     });
 
     const ingested = await service.transcribeStoppedSession({
@@ -189,6 +193,51 @@ describe("ClinicalScribeTranscriptApplicationService", () => {
       uncertainty: "LOW_CONFIDENCE",
       asrConfidence: 0.42,
     });
+    expect(storage.containerCount()).toBe(0);
+  });
+
+  it("does not delete audio when runtime ASR is locked", async () => {
+    const { sessionRepository, storage } = await stoppedSession();
+    const { service } = transcriptService({
+      sessionRepository,
+      audioStorage: storage,
+    });
+    await expect(
+      service.transcribeStoppedSession({
+        ...identity,
+        sessionId: "session-1",
+        idempotencyKey: "transcribe-locked",
+        durationMs: 4_000,
+        contentType: "audio/wav",
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      code: "ASR_UNAVAILABLE",
+    });
+    expect(storage.containerCount()).toBe(1);
+  });
+
+  it("fails closed to manual handling when delete-after-transcript fails", async () => {
+    const { sessionRepository, storage } = await stoppedSession();
+    storage.failDelete = true;
+    const { service } = transcriptService({
+      sessionRepository,
+      asr: new SyntheticFakeAsrBatchTranscriptionProvider(asrResult),
+      audioStorage: storage,
+    });
+    await expect(
+      service.transcribeStoppedSession({
+        ...identity,
+        sessionId: "session-1",
+        idempotencyKey: "transcribe-delete-fail",
+        durationMs: 4_000,
+        contentType: "audio/wav",
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      code: "CLINICAL_SCRIBE_STORAGE_DELETE_FAILED",
+    });
+    expect(storage.containerCount()).toBe(1);
   });
 
   it("labels, revises, and generates a DRAFT_AI_GENERATED working-layer note", async () => {

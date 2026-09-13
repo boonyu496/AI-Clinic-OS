@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Card, StatusBadge } from "@ai-clinic/ui";
 import { OpsDevicesPanel } from "../AppOpsDevicesPanel";
 import { InventoryRemindersPanel } from "../AppInventoryRemindersPanel";
+import { ScribeRuntimePanel } from "../AppScribeRuntimePanel";
 import {
   getClinicProfile,
   getStaffRoster,
@@ -95,11 +96,13 @@ export function ClinicAdminPage() {
     <section aria-labelledby="clinic-admin-title" className="clinic-admin-page">
       <header className="clinic-admin-page__header">
         <div>
-          <p className="eyebrow">Clinic Admin · Read Only</p>
+          <p className="eyebrow">Clinic Admin</p>
           <h2 id="clinic-admin-title">诊所管理</h2>
-          <p>查看本诊所的基础资料、工作人员投影与工作台模块范围。</p>
+          <p>
+            查看本诊所的基础资料、工作人员投影与工作台模块范围；境内转写密钥只显示已配置或未配置。
+          </p>
         </div>
-        <StatusBadge tone="neutral">仅查看 · 03A</StatusBadge>
+        <StatusBadge tone="neutral">诊所管理 · 03A</StatusBadge>
       </header>
 
       <InventoryRemindersPanel />
@@ -239,11 +242,13 @@ export function ClinicAdminPage() {
         </Card>
       </section>
 
+      <ScribeRuntimePanel />
+
       <OpsDevicesPanel allowWrite />
 
       <p className="clinic-admin-page__notice">
         除设备角色到通用打印/HID
-        通道的映射外，此页面不提供人员创建、邀请、角色管理、资格修改、诊所资料写入或能力范围写入。
+        通道的映射、境内转写密钥代管与诊所医生确认的告知全文登记外，此页面不提供人员创建、邀请、角色管理、资格修改、诊所资料写入或能力范围写入。系统不会代写患者告知全文，也不会把密钥回显到页面。
       </p>
     </section>
   );

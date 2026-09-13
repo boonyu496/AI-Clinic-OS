@@ -99,7 +99,10 @@ export type ClinicalScribeCapability =
       };
     }
   | {
-      state: "UNAVAILABLE_CONSENT_MATERIAL" | "UNAVAILABLE_STORAGE";
+      state:
+        | "UNAVAILABLE_CONSENT_MATERIAL"
+        | "UNAVAILABLE_STORAGE"
+        | "UNAVAILABLE_PROVIDER_SECRET";
       mode?: "MANUAL_WORKFLOW_ONLY";
       manualDraftAllowed?: boolean;
       material: null;
@@ -1001,6 +1004,70 @@ export async function getWorkspaceCapabilityScope(): Promise<WorkspaceCapability
     data: { capabilityScope: WorkspaceCapabilityScopeReadResult };
   }>("/v1/clinic-admin/capability-scope");
   return response.data.capabilityScope;
+}
+
+export type ClinicProviderSecretKind = "ASR_TRANSCRIPTION" | "LLM_NOTE_DRAFT";
+
+export interface ClinicScribeRuntimeStatus {
+  asrConfigured: boolean;
+  llmConfigured: boolean;
+  consentApproved: boolean;
+  processingRegion: "CN";
+  runtimeLocked: boolean;
+}
+
+export async function getClinicScribeRuntime(): Promise<ClinicScribeRuntimeStatus> {
+  const response = await apiRequest<{ data: ClinicScribeRuntimeStatus }>(
+    "/v1/clinic-admin/scribe-runtime",
+  );
+  return response.data;
+}
+
+export async function putClinicProviderSecret(input: {
+  kind: ClinicProviderSecretKind;
+  secret: string;
+  processingRegion: "CN";
+  endpoint?: string;
+}): Promise<{
+  kind: ClinicProviderSecretKind;
+  configured: true;
+  version: number;
+}> {
+  const response = await apiRequest<{
+    data: {
+      kind: ClinicProviderSecretKind;
+      configured: true;
+      version: number;
+    };
+  }>("/v1/clinic-admin/provider-secrets", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  return response.data;
+}
+
+export async function registerClinicScribeConsentMaterial(input: {
+  version: string;
+  displayText: string;
+  clinicDoctorConfirmed: true;
+}): Promise<{
+  version: string;
+  contentSha256: string;
+  syntheticTestOnly: boolean;
+}> {
+  const response = await apiRequest<{
+    data: {
+      version: string;
+      contentSha256: string;
+      syntheticTestOnly: boolean;
+    };
+  }>("/v1/clinic-admin/scribe-consent-material", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  return response.data;
 }
 
 export async function confirmPatient(

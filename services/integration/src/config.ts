@@ -137,6 +137,13 @@ const environmentSchema = z
         .regex(/^[a-fA-F0-9]{64}$/u)
         .optional(),
     ),
+    PROVIDER_SECRET_ENCRYPTION_KEY_HEX: z.preprocess(
+      emptyToUndefined,
+      z
+        .string()
+        .regex(/^[a-fA-F0-9]{64}$/u)
+        .optional(),
+    ),
     DEVELOPMENT_CLINICIAN_ID: optionalString,
     DEVELOPMENT_TENANT_ID: optionalString,
     DEVELOPMENT_CLINIC_ID: optionalString,

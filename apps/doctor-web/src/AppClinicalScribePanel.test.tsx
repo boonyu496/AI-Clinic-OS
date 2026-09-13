@@ -76,6 +76,24 @@ describe("ClinicalScribePanel", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("keeps recording closed when the ASR secret is not configured", async () => {
+    api.getClinicalScribeCapability.mockResolvedValue({
+      state: "UNAVAILABLE_PROVIDER_SECRET",
+      mode: "MANUAL_WORKFLOW_ONLY",
+      manualDraftAllowed: true,
+      material: null,
+    });
+    render(<ClinicalScribePanel encounterId="encounter-1" />);
+    expect(
+      await screen.findByText(
+        "转写密钥尚未在诊所管理后台配置。录音保持关闭，请继续手工病历。",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "开始录音" }),
+    ).not.toBeInTheDocument();
+  });
+
   it("requires explicit confirmation and sends the displayed material identity", async () => {
     api.getClinicalScribeCapability.mockResolvedValue({
       state: "READY",
