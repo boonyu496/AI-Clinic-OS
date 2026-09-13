@@ -23,7 +23,8 @@
 11. ACI-0195 按所有者口径冻结 D-06A：空库起步，暂不迁历史。**不是已经完成迁移，不是上线。**
 12. ACI-0196 按所有者口径冻结 D-06B：设备无关，不绑定型号。**不是打印机 E2E，不是上线。**
 13. ACI-0197 按所有者口径冻结 D-07：现在不定日期，先冻结规则。**不是试点已启动，不是上线。**
-14. 第 13.1/13.2 节仍按原门禁。真实试点、生产 DNS 和生产部署保持 FORBIDDEN / WITHHELD。
+14. ACI-0206 是 T-09 软件切片候选：live 注入目录。ACI-0187 合成矩阵已记录。**不是 live 故障注入，不是 T-09 完成。**
+15. 第 13.1/13.2 节仍按原门禁。真实试点、生产 DNS 和生产部署保持 FORBIDDEN / WITHHELD。
 
 ## 推荐顺序
 
@@ -46,9 +47,17 @@
 |   15 | ACI-0195 D-06A 空库起步          | ACCEPTED                   | VR-019501 PASS，所有者最终验收并授权合入交付基线；空库起步，暂不迁历史旧数据           |
 |   16 | ACI-0196 D-06B 设备无关          | ACCEPTED                   | VR-019601 PASS，所有者最终验收并授权合入交付基线；通用打印+HID 扫码设备无关冻结        |
 |   17 | ACI-0197 D-07 试点规则           | ACCEPTED                   | VR-019701 PASS，所有者最终验收并授权合入交付基线；现在不定开诊日期，先冻结试点规则     |
-|   18 | 第 13.1 节                       | DEFERRED_UNTIL_REAL_CLINIC | T-01～T-10 与现场证据齐备后，由人类逐项签字；不要重开 D-07“现在不定日期”               |
-|   19 | 受控真实试点                     | FORBIDDEN                  | 第 13.1 节全部签字                                                                     |
-|   20 | 第 13.2 节正式上线签字           | GO_LIVE_WITHHELD           | 至少 5 个连续工作日且覆盖门诊高峰，P0 事件关闭并重新计时                               |
+|   18 | ACI-0206 T-09 live 注入软件切片  | AWAITING_VALIDATION        | 隔离候选待非 cursor@host 独立复核；真实 PostgreSQL/Medplum/ERPNext 注入仍 WITHHELD     |
+|   19 | 第 13.1 节                       | DEFERRED_UNTIL_REAL_CLINIC | T-01～T-10 与现场证据齐备后，由人类逐项签字；不要重开 D-07“现在不定日期”               |
+|   20 | 受控真实试点                     | FORBIDDEN                  | 第 13.1 节全部签字                                                                     |
+|   21 | 第 13.2 节正式上线签字           | GO_LIVE_WITHHELD           | 至少 5 个连续工作日且覆盖门诊高峰，P0 事件关闭并重新计时                               |
+
+## ACI-0206 执行边界
+
+- 做在现有 Integration 领域层与 `docs/26-LIVE-RELIABILITY.md`，不重写 ACI-0187，不新造第二套 durable outbox。
+- live PostgreSQL/Medplum/ERPNext 故障注入 WITHHELD。
+- 不把本切片标为 T-09 完成或 `INTEGRATION-VERIFIED`。
+- 实施者 cursor@host；独立复核必须是非 `cursor@host` 主体（预留 `antigravity@host`）。
 
 ## ACI-0197 执行边界
 

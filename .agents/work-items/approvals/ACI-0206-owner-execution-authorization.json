@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0206-EXEC-20260913",
+  "work_item_id": "ACI-0206",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T11:06:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "继续完成T-08 -T-10",
+  "scope": "Implement the T-09 software slice: remaining live-boundary injection catalog. Keep ACI-0187 as the recorded synthetic matrix. Live PostgreSQL/Medplum/ERPNext injection remains withheld.",
+  "authorized_actions": [
+    "create ACI-0206 from delivery/dlv00-clean-baseline",
+    "catalog remaining live injections without running them",
+    "keep clinical_write_intent as the existing durable outbox",
+    "reject live-verified and T-09-complete claims"
+  ],
+  "not_authorized": [
+    "rewriting ACI-0187 synthetic tests",
+    "creating a second durable outbox",
+    "running live PostgreSQL/Medplum/ERPNext fault injection",
+    "claiming T-09 complete or INTEGRATION-VERIFIED",
+    "starting T-08 or T-10 inside this work item",
+    "merge, push, deploy, or implementer final acceptance"
+  ],
+  "final_acceptance_gate": "A non-cursor@host reviewer must confirm ACI-0187 was not rewritten, live injection remains WITHHELD, and T-09 remains incomplete.",
+  "integrity_sha256": "0206aa1200000000000000000000000000000000000000000000000000000206"
+}

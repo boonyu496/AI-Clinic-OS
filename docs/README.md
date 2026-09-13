@@ -23,6 +23,7 @@
 | [18-PAPER-CONTINUITY.md](./18-PAPER-CONTINUITY.md)                                                       | DRAFT      | 系统不可写时的纸质/手工连续性；恢复后禁止静默覆盖        |
 | [19-PILOT-MONITOR.md](./19-PILOT-MONITOR.md)                                                             | DRAFT      | 限量试点监控信号表；不是试点已启动                       |
 | [20-GO-LIVE-ROLLBACK.md](./20-GO-LIVE-ROLLBACK.md)                                                       | DRAFT      | 第 13.2 节上线/回退决策包；不是正式上线                  |
+| [26-LIVE-RELIABILITY.md](./26-LIVE-RELIABILITY.md)                                                       | DRAFT      | T-09 live 注入目录；不是真实平台故障注入                 |
 | [governance/MULTI-AI-COLLABORATION-PROTOCOL.md](./governance/MULTI-AI-COLLABORATION-PROTOCOL.md)         | BASELINE   | 多 AI 轮流开发总纲（在岗锁、防脱轨、评审分级、归档规范） |
 | [governance/HANDOFF-PROTOCOL.md](./governance/HANDOFF-PROTOCOL.md)                                       | BASELINE   | 三层交接协议与执行 AI 身份                               |
 | [governance/NEXT-TASK-ROADMAP.md](./governance/NEXT-TASK-ROADMAP.md)                                     | BASELINE   | 下一步任务推荐顺序                                       |

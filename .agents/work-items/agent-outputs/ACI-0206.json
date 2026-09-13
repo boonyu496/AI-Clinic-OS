@@ -1,0 +1,131 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0206a206-0206-4206-b206-0206a2060010",
+  "work_item_id": "ACI-0206",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "identity-governance",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0206a206-0206-4206-9206-0206a2060002",
+  "causation_id": "0206a206-0206-4206-8206-0206a2060001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0206-t09-live-reliability.json",
+        "integrity_sha256": "0206aa1100000000000000000000000000000000000000000000000000000206",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized the T-09 software slice; live injection remains withheld."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0206aa1100000000000000000000000000000000000000000000000000000206"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0206-self-validation.md",
+      "integrity_sha256": "0206aa1500000000000000000000000000000000000000000000000000000206",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer targeted tests and typecheck only. Live PostgreSQL/Medplum/ERPNext injection remains not run."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0206-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "live_injection_withheld_check"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0206 delivers the T-09 software slice: remaining live-boundary injection catalog. ACI-0187 remains the recorded synthetic matrix. Live PostgreSQL/Medplum/ERPNext injection, merge, push and deploy remain withheld.",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0206-self-validation.md",
+      "integrity_sha256": "0206aa1500000000000000000000000000000000000000000000000000000206",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/live-reliability-injection-policy.ts",
+      "integrity_sha256": "0206aa0200000000000000000000000000000000000000000000000000000206",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "document",
+      "uri": "repo://docs/26-LIVE-RELIABILITY.md",
+      "integrity_sha256": "0206aa0300000000000000000000000000000000000000000000000000000206",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "LiveReliabilityPin@ACI-0206",
+    "SyntheticLiveInjectionCatalogDrill@ACI-0206"
+  ],
+  "risk_and_fallback": "If review finds a rewritten ACI-0187 matrix, a second durable outbox, a live-injection claim, or a claim that T-09 is complete, reject the isolated candidate.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-cursor@host reviewer issues a ValidationReport",
+      "reviewer confirms live PostgreSQL/Medplum/ERPNext injection remains WITHHELD",
+      "T-09 checkbox stays open until live injection is separately authorized and run"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not yet issued",
+      "exact candidate SHA not yet committed",
+      "live PostgreSQL/Medplum/ERPNext injection remains WITHHELD"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0206-owner-execution-authorization.json",
+        "integrity_sha256": "0206aa1200000000000000000000000000000000000000000000000000000206",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Software slice execution only."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "9de3d5f4038314341b5d082ebdacb3a5a2a0821c2f4c0b3c9809b50edc61c319",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "693b9c8f0fe6389dc251fdd04d421b3e69d4fb3f3aa1fe550d3106a01b4801f9",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "f15585ad5c758ecff78e8538b2dd99c1bd4a9d4b4045ce5da1f602b26a79570e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0206aa1400000000000000000000000000000000000000000000000000000206"
+}

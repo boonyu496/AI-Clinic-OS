@@ -235,6 +235,16 @@ corepack pnpm test:pilot-monitor
 
 该门禁证明纸质单据与监控信号存在、禁止在第 13.1 节签字前启动试点、禁止真实身份入看板、禁止纸质自动过账。它不是受控真实试点，也不是生产监控平台。
 
+## 真实边界故障注入目录（ACI-0206 / T-09）
+
+剩余 live 注入走 `docs/26-LIVE-RELIABILITY.md`。领域针脚在 Integration：`src/domain/live-reliability-injection-policy.ts`。ACI-0187 合成矩阵保持已记录基线。
+
+```powershell
+corepack pnpm test:live-reliability
+```
+
+该门禁证明仍缺的 PostgreSQL/Medplum/ERPNext 注入清单、同一幂等键冲突失败关闭、禁止自动修复。live 实测仍 WITHHELD。它不是 T-09 完成，也不重写 ACI-0187。
+
 ## 上线与回退决策包（ACI-0138）
 
 从试点转正式生产看 `docs/20-GO-LIVE-ROLLBACK.md`。可机检配置在 `infra/operations/go-live-decision/`：

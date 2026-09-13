@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0206",
+  "title": "T-09 真实边界故障注入第一候选（软件切片）",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "identity-governance",
+  "objective": "为 T-09 交付软件切片：真实边界故障注入目录。ACI-0187 合成矩阵已 ACCEPTED，不重做。PostgreSQL/Medplum/ERPNext 实测保持 WITHHELD。",
+  "non_goals": [
+    "不重写 ACI-0187 合成矩阵测试",
+    "不新建第二套 durable outbox",
+    "不连接真实 PostgreSQL/Medplum/ERPNext 做故障注入",
+    "不宣称 T-09 完成或 INTEGRATION-VERIFIED",
+    "不在本工单实施 T-08 或 T-10",
+    "不自我最终验收、merge、push 或 deploy"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/26-LIVE-RELIABILITY.md",
+    "docs/README.md",
+    "docs/governance/**",
+    "package.json",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止把 ACI-0187 合成 PASS 标为 live 完成",
+    "禁止新建第二套 durable outbox",
+    "禁止把本切片标为 T-09 完成或 INTEGRATION-VERIFIED",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "ACI-0187 synthetic matrix remains the recorded baseline",
+    "live PostgreSQL/Medplum/ERPNext injection remains WITHHELD",
+    "same idempotency key conflict fails closed",
+    "auto-repair remains forbidden",
+    "candidate records T-09 complete as WITHHELD and awaits a different AI reviewer"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0206-t09-live-reliability.json",
+    "integrity_sha256": "0206aa1100000000000000000000000000000000000000000000000000000206"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0206.json",
+    "integrity_sha256": "0206aa1300000000000000000000000000000000000000000000000000000206"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0206-owner-execution-authorization.json",
+    "integrity_sha256": "0206aa1200000000000000000000000000000000000000000000000000000206"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0206.json",
+    "integrity_sha256": "0206aa1400000000000000000000000000000000000000000000000000000206"
+  },
+  "notes": "Software slice only. Live PostgreSQL/Medplum/ERPNext injection remains WITHHELD. Independent review must be a non-cursor@host principal.",
+  "integrity_sha256": "0206aa0100000000000000000000000000000000000000000000000000000206"
+}
