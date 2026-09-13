@@ -25,6 +25,7 @@ import { type ScribeTranscript } from "../domain/clinical-scribe-transcript.js";
 import type { AsrBatchTranscriptionProvider } from "../ports/asr-batch-transcription-provider.js";
 import type { ClinicalScribeAudioStorage } from "../ports/clinical-scribe-audio-storage.js";
 import type { ClinicalScribeConsentMaterialProvider } from "../ports/clinical-scribe-consent-material.js";
+import type { ProviderSecretCustody } from "../ports/provider-secret-custody.js";
 import type {
   ClinicalScribeDoctorActor,
   ClinicalScribeRepository,
@@ -68,6 +69,7 @@ export interface ClinicalScribeRouteOptions {
   clinicalGateway?: ClinicalGateway;
   clinicalScribeRepository?: ClinicalScribeRepository;
   clinicalScribeConsentMaterialProvider?: ClinicalScribeConsentMaterialProvider;
+  providerSecretCustody?: ProviderSecretCustody;
   clinicalScribeAudioStorage?: ClinicalScribeAudioStorage;
   clinicalScribeTranscriptRepository?: ClinicalScribeTranscriptRepository;
   asrBatchTranscriptionProvider?: AsrBatchTranscriptionProvider;
@@ -166,6 +168,9 @@ function serviceFrom(options: ClinicalScribeRouteOptions) {
             options.clinicalScribeConsentMaterialProvider,
         }
       : {}),
+    ...(options.providerSecretCustody
+      ? { providerSecretCustody: options.providerSecretCustody }
+      : {}),
     ...(options.clinicalScribeAudioStorage
       ? { audioStorage: options.clinicalScribeAudioStorage }
       : {}),
@@ -194,6 +199,9 @@ function transcriptServiceFrom(options: ClinicalScribeRouteOptions) {
       : {}),
     ...(options.scribeNoteDraftGenerator
       ? { noteDraftGenerator: options.scribeNoteDraftGenerator }
+      : {}),
+    ...(options.clinicalScribeAudioStorage
+      ? { audioStorage: options.clinicalScribeAudioStorage }
       : {}),
   });
 }

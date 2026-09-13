@@ -86,6 +86,12 @@ Doctor Web（ACI-0156）把 P0 界面拆成四个工作台外壳：医生接诊�
 - Encounter 必须由服务端临床 gateway 在 tenant/clinic scope 内读取，Patient 由 Encounter 派生。跨范围、无资格、无 membership 或调用方自报身份均不能授权。
 - 获得权限不等于获得同意：每次启动还必须验证当前 `APPROVED` consent material 的 version/hash 与主动确认。暂停、停止、撤回和手工病历能力不得被 feature flag 绕过。
 
+## ACI-0199 录音/转写运行时权限
+
+- `PROVIDER_SECRET_MANAGE` 仅允许当前 tenant/clinic 的 active `CLINIC_ADMIN` 配置或查看境内 ASR/LLM 密钥代管状态。护士、无管理员岗位的医生、跨范围或调用方自报身份默认拒绝。成功响应与 GET 状态不得回显密钥。
+- `SCRIBE_CONSENT_MATERIAL_REGISTER` 仅允许同范围 `DOCTOR + PHYSICIAN` 登记已批准告知全文。诊所管理员不能代签；SOLO 医生须同时具备管理员岗位才能配密钥、具备医师资格才能登记告知。
+- 配密钥或登记告知不等于录音已启用：问诊录音仍须服务端核对密钥、批准材料、加密存储与运行时 ASR。Feature flag 不得关闭这些门禁。
+
 本节核心权限与 [ADR-008](./adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md) 已获临床安全批准；新增的 care relationship 与 correction 权限细节来自 [ADR-008 补充 01](./adr/ADR-008-ADDENDUM-01-CORRECTION-AND-CARE-RELATIONSHIP.md)，当前仍待临床安全批准和独立复核。真实身份系统和 care relationship 仍未集成验证。
 
 ## ACI-0178 接诊完成权限

@@ -23,6 +23,7 @@ import type {
   ClinicalScribeRepository,
 } from "../ports/clinical-scribe-repository.js";
 import type { ClinicalScribeTranscriptRepository } from "../ports/clinical-scribe-transcript-repository.js";
+import type { ClinicalScribeAudioStorage } from "../ports/clinical-scribe-audio-storage.js";
 import type { ScribeWorkingNoteDraft } from "../ports/clinical-scribe-transcript-repository.js";
 import {
   ScribeNoteDraftGeneratorError,
@@ -33,6 +34,7 @@ interface ServiceDependencies {
   clinicalGateway: ClinicalGateway;
   sessionRepository: ClinicalScribeRepository;
   transcriptRepository: ClinicalScribeTranscriptRepository;
+  audioStorage?: ClinicalScribeAudioStorage;
   asrProvider?: AsrBatchTranscriptionProvider;
   noteDraftGenerator?: ScribeNoteDraftGenerator;
   now?: () => Date;
@@ -137,10 +139,29 @@ export class ClinicalScribeTranscriptApplicationService {
         occurredAt: this.now().toISOString(),
         newSpanId: (index) => `${this.newId()}-span-${index + 1}`,
       });
-      return await this.dependencies.transcriptRepository.create({
+      const created = await this.dependencies.transcriptRepository.create({
         ...input,
         transcript,
       });
+      if (!created.replayed && this.dependencies.audioStorage) {
+        try {
+          await this.dependencies.audioStorage.deleteSessionContainer({
+            context: input.context,
+            encounterId: input.encounterId,
+            sessionId: session.id,
+            storageObjectRef: session.storageObjectRef,
+          });
+        } catch (error) {
+          throw new AppError(
+            503,
+            "CLINICAL_SCRIBE_STORAGE_DELETE_FAILED",
+            "转写已保存，但原始录音删除失败，已进入人工处置。请继续手工病历。",
+            true,
+            { cause: error },
+          );
+        }
+      }
+      return created;
     } catch (error) {
       throw domainError(error);
     }

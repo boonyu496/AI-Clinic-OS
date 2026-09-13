@@ -1,0 +1,115 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0199a199-0199-4199-8199-0199a1990001",
+  "work_item_id": "ACI-0199",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "identity-governance",
+  "correlation_id": "0199a199-0199-4199-9199-0199a1990002",
+  "causation_id": "0199a199-0199-4199-a199-0199a1990003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0199-t02-scribe.json",
+        "integrity_sha256": "0199aa1100000000000000000000000000000000000000000000000000000199",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner asked to continue T-02; real ASR and production notice text remain withheld."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0199aa1100000000000000000000000000000000000000000000000000000199"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0199-owner-execution-authorization.json",
+      "integrity_sha256": "0199aa1200000000000000000000000000000000000000000000000000000199",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0199-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "real_asr_withheld_check"
+        ]
+      }
+    ]
+  },
+  "objective": "Deliver the T-02 software slice: clinic-admin domestic ASR/LLM key custody, durable consent material store, fail-closed recording until key and approved notice exist, and delete-after-successful-transcript. Do not connect real ASR or invent production notice text.",
+  "non_goals": [
+    "Do not connect a real ASR or LLM provider",
+    "Do not invent or approve production patient-notice text",
+    "Do not reopen D-03 or create D03-P0-*.md",
+    "Do not assemble production KMS or object storage",
+    "Do not start T-03 through T-10 in this work item",
+    "Do not merge, push, deploy, or self-accept"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "apps/doctor-web/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/**",
+    ".env.example",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Do not connect real ASR",
+    "Do not invent production patient-notice text",
+    "Do not persist ASR provider keys in Git, logs, GET JSON, or browser storage",
+    "Do not claim T-02 complete or PRODUCTION-READY",
+    "Do not perform final acceptance, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0199-owner-execution-authorization.json",
+      "integrity_sha256": "0199aa1200000000000000000000000000000000000000000000000000000199",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/HUMAN-DECISION-PACK.json",
+      "integrity_sha256": "98e9f6f33af5dd70c838cc1ca476e33202d8448b36d12bf87491fb744d92a323",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "clinic-admin key custody APIs that never echo secrets",
+    "durable approved consent material store",
+    "fail-closed capability when ASR secret is missing",
+    "delete-after-successful-transcript",
+    "Doctor Web configured/not-configured UI on Clinic Admin"
+  ],
+  "acceptance_criteria": [
+    "nurse cannot configure provider secrets",
+    "GET/status never echoes secret bytes",
+    "overseas endpoints are rejected",
+    "missing wrapping key fails closed",
+    "capability is UNAVAILABLE_PROVIDER_SECRET when custody is wired without ASR secret",
+    "successful synthetic transcript deletes the test container; ASR failure does not",
+    "candidate records real ASR and production notice as WITHHELD and awaits a different AI reviewer"
+  ],
+  "fallback": "Discard the isolated candidate and keep runtime recording fail-closed without clinic-admin key custody writes.",
+  "integrity_sha256": "0199aa1300000000000000000000000000000000000000000000000000000199"
+}

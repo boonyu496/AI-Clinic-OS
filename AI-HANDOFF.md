@@ -1516,5 +1516,23 @@
   3. 等待所有者下一步指令或下一 AI 领取新任务。
 - 建议技能：`handoff`、`governance`。
 
+## 2026-09-13 09:35:00 +08:00｜cursor@host｜ACI-0199 T-02 软件切片候选（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`AWAITING_VALIDATION`（软件切片候选；不是独立复核，不是真实 ASR 已接通，不是 T-02 完成）
+- 任务目标：按所有者指令继续 T-02；本工单只做软件切片，不自动完成其余 T 项。
+- 完成结果：
+  1. 隔离工作树 `C:/Temp/aci0199-t02-scribe`，分支 `cursor/aci-0199-t02-scribe`，基线 `delivery/dlv00-clean-baseline@7ec7a63ef69567783bebd480a01d96483b343f3f`。
+  2. 诊所管理后台保管境内 ASR/LLM 密钥（只显示已配置/未配置）；版本化告知仓储须医生确认；未配密钥 fail-closed；合成转写成功后删除测试容器。
+  3. 定向测试 integration 7 files / 73 PASS，doctor-web 2 files / 8 PASS；两端 typecheck PASS；敏感日志扫描 PASS；治理三检 PASS（handoffs=71）。
+- 变更文件：见隔离树；共享脏树仅交接与在岗锁，未写入业务代码。
+- 数据归属/权限/审计/临床安全影响：密钥不回显；护士不能配密钥；告知全文不能由管理员代签；未接真实 ASR；未代写生产告知全文。Medplum/ERP 事实源未改。
+- 阻塞或剩余风险：候选尚未 commit；真实 ASR / 生产告知全文 / KMS 仍 WITHHELD；Postgres live 测试 NOT_RUN。
+- 下一步明确动作：
+  1. 非 `cursor@host`（预留 `antigravity@host`）独立复核隔离候选并签发 ValidationReport。
+  2. 所有者再决定是否授权 commit/合入。不得勾选 T-02 完成，不得把本切片当真实录音启用。
+  3. T-01 仍在 `C:/Temp/aci0198-t01-identity` 等待独立复核；T-03～T-08、T-10 另开受控工单；T-09 合成部分已是 ACI-0187 ACCEPTED，真实故障注入仍 NOT_RUN。
+- 建议技能：`karpathy-guidelines`、`codebase-design`、`tdd`。
+
 
 

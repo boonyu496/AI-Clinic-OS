@@ -1,0 +1,135 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0199a199-0199-4199-b199-0199a1990010",
+  "work_item_id": "ACI-0199",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "identity-governance",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0199a199-0199-4199-9199-0199a1990002",
+  "causation_id": "0199a199-0199-4199-8199-0199a1990001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0199-t02-scribe.json",
+        "integrity_sha256": "0199aa1100000000000000000000000000000000000000000000000000000199",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized the T-02 software slice; real ASR and production notice remain withheld."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0199aa1100000000000000000000000000000000000000000000000000000199"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0199-self-validation.md",
+      "integrity_sha256": "0199aa1500000000000000000000000000000000000000000000000000000199",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer targeted tests and typecheck only. Real ASR, production notice and KMS remain not run."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0199-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "real_asr_withheld_check"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0199 delivers the T-02 software slice: clinic-admin domestic ASR/LLM key custody, durable consent material store, fail-closed recording until key and approved notice exist, and delete-after-successful-transcript. Real ASR, production patient-notice text, KMS/object storage, merge, push and deploy remain withheld.",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0199-self-validation.md",
+      "integrity_sha256": "0199aa1500000000000000000000000000000000000000000000000000000199",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/scribe-runtime-policy.ts",
+      "integrity_sha256": "0199aa0200000000000000000000000000000000000000000000000000000199",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/AppScribeRuntimePanel.tsx",
+      "integrity_sha256": "0199aa0300000000000000000000000000000000000000000000000000000199",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ClinicAdminProviderSecretCustody@ACI-0199",
+    "ScribeConsentMaterialStore@ACI-0199",
+    "UnavailableProviderSecretCapability@ACI-0199",
+    "DeleteAfterSuccessfulTranscript@ACI-0199"
+  ],
+  "risk_and_fallback": "High-risk scribe-runtime candidate. If review finds secret echo, real ASR wiring, invented production notice text, or a claim that T-02 is complete, reject the isolated candidate and keep recording fail-closed. No production system was changed.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-cursor@host reviewer inspects the isolated candidate and issues a ValidationReport",
+      "reviewer confirms real ASR, production notice text and KMS/object storage remain WITHHELD",
+      "reviewer confirms nurse cannot configure secrets and GET/status never echoes secret bytes",
+      "T-02 checkbox stays open until authorized real ASR, approved notice and runtime E2E exist"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not yet issued",
+      "exact candidate SHA not yet committed",
+      "real ASR and production notice remain WITHHELD",
+      "merge, push, deploy and production actions are not authorized"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0199-owner-execution-authorization.json",
+        "integrity_sha256": "0199aa1200000000000000000000000000000000000000000000000000000199",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Software slice execution only; not real ASR, production notice, merge, push or production authorization."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "9de3d5f4038314341b5d082ebdacb3a5a2a0821c2f4c0b3c9809b50edc61c319",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "693b9c8f0fe6389dc251fdd04d421b3e69d4fb3f3aa1fe550d3106a01b4801f9",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "f15585ad5c758ecff78e8538b2dd99c1bd4a9d4b4045ce5da1f602b26a79570e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0199aa1400000000000000000000000000000000000000000000000000000199"
+}

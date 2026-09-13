@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0199",
+  "title": "T-02 录音/ASR 运行时第一候选（软件切片）",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "identity-governance",
+  "objective": "为 T-02 交付软件切片：诊所管理境内 ASR/LLM 密钥代管、版本化告知仓储、未配密钥 fail-closed、转写成功后删除测试容器。真实 ASR 与生产告知全文保持 WITHHELD。",
+  "non_goals": [
+    "不连接真实 ASR 或 LLM Provider",
+    "不代写或批准生产患者告知全文",
+    "不重开 D-03，不新建 D03-P0-*.md",
+    "不装配生产 KMS 或对象存储",
+    "不在本工单实施 T-03 至 T-10",
+    "不自我最终验收、merge、push 或 deploy"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "apps/doctor-web/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/**",
+    ".env.example",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止连接真实 ASR",
+    "禁止代写生产患者告知全文",
+    "禁止把密钥写入 Git、日志、GET JSON 或浏览器存储",
+    "禁止把本切片标为 T-02 完成或 PRODUCTION-READY",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "nurse cannot configure provider secrets",
+    "GET/status never echoes secret bytes",
+    "overseas endpoints are rejected",
+    "missing wrapping key fails closed",
+    "capability is UNAVAILABLE_PROVIDER_SECRET when custody is wired without ASR secret",
+    "successful synthetic transcript deletes the test container; ASR failure does not",
+    "candidate records real ASR and production notice as WITHHELD and awaits a different AI reviewer"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0199-t02-scribe.json",
+    "integrity_sha256": "0199aa1100000000000000000000000000000000000000000000000000000199"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0199.json",
+    "integrity_sha256": "0199aa1300000000000000000000000000000000000000000000000000000199"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0199-owner-execution-authorization.json",
+    "integrity_sha256": "0199aa1200000000000000000000000000000000000000000000000000000199"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0199.json",
+    "integrity_sha256": "0199aa1400000000000000000000000000000000000000000000000000000199"
+  },
+  "notes": "Software slice only. Real ASR, production patient-notice text, KMS/object storage, merge, push and deploy remain WITHHELD. Independent review must be a non-cursor@host principal.",
+  "integrity_sha256": "0199aa0100000000000000000000000000000000000000000000000000000199"
+}

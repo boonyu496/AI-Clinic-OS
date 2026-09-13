@@ -43,6 +43,16 @@ describe("integration environment", () => {
     ).toThrow();
   });
 
+  it("keeps provider-secret wrapping key optional and rejects non-hex values", () => {
+    expect(
+      parseEnvironment({}).PROVIDER_SECRET_ENCRYPTION_KEY_HEX,
+    ).toBeUndefined();
+    expect(
+      parseEnvironment({ PROVIDER_SECRET_ENCRYPTION_KEY_HEX: "b".repeat(64) })
+        .PROVIDER_SECRET_ENCRYPTION_KEY_HEX,
+    ).toBe("b".repeat(64));
+  });
+
   it("treats blank ERPNext variables as unconfigured", () => {
     const environment = parseEnvironment({
       ERPNEXT_BASE_URL: "",

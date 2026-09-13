@@ -5,6 +5,7 @@ import { InMemoryEncryptedClinicalScribeStorage } from "../adapters/construction
 import { FixedClinicalScribeConsentMaterialProvider } from "../adapters/construction/fixed-clinical-scribe-consent-material.js";
 import { SyntheticFakeAsrBatchTranscriptionProvider } from "../adapters/asr/synthetic-fake-asr-batch-transcription-provider.js";
 import { SyntheticFakeScribeNoteDraftGenerator } from "../adapters/scribe/synthetic-fake-scribe-note-draft-generator.js";
+import { InMemoryProviderSecretCustody } from "../adapters/construction/in-memory-provider-secret-custody.js";
 import { buildApp } from "../app.js";
 import {
   consentMaterialContentHash,
@@ -75,6 +76,7 @@ function appWith(options?: {
     typeof SyntheticFakeAsrBatchTranscriptionProvider
   >[0];
   generator?: SyntheticFakeScribeNoteDraftGenerator;
+  providerSecretCustody?: InMemoryProviderSecretCustody;
 }) {
   return buildApp({
     clinicalGateway: gateway(),
@@ -98,6 +100,9 @@ function appWith(options?: {
       : {}),
     ...(options?.generator
       ? { scribeNoteDraftGenerator: options.generator }
+      : {}),
+    ...(options?.providerSecretCustody
+      ? { providerSecretCustody: options.providerSecretCustody }
       : {}),
   });
 }
@@ -425,6 +430,51 @@ describe("ACI-0119 transcript and working-layer draft routes", () => {
       manualDraftAllowed: true,
       material: null,
     });
+    await app.close();
+  });
+
+  it("keeps capability fail-closed when custody is wired without an ASR secret", async () => {
+    const app = appWith({
+      consentMaterial: material,
+      providerSecretCustody: new InMemoryProviderSecretCustody(),
+    });
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-1/clinical-scribe/capability",
+      headers,
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data.capability).toEqual({
+      state: "UNAVAILABLE_PROVIDER_SECRET",
+      mode: "MANUAL_WORKFLOW_ONLY",
+      manualDraftAllowed: true,
+      material: null,
+    });
+    await app.close();
+  });
+
+  it("deletes the encrypted container after a successful synthetic transcript", async () => {
+    const storage = new InMemoryEncryptedClinicalScribeStorage();
+    const transcripts = new InMemoryClinicalScribeTranscriptRepository();
+    const app = appWith({
+      consentMaterial: material,
+      storage,
+      transcripts,
+      asr: asrResult,
+    });
+    const sessionId = await startAndStop(app);
+    expect(storage.containerCount()).toBe(1);
+    const ingested = await app.inject({
+      method: "POST",
+      url: `/v1/encounters/encounter-1/clinical-scribe/sessions/${sessionId}/transcript`,
+      headers: { ...headers, "idempotency-key": "transcribe-delete-1" },
+      payload: { durationMs: 4_000, contentType: "audio/wav" },
+    });
+    expect(ingested.statusCode).toBe(200);
+    expect(ingested.json().data.transcript.spans[1]).toMatchObject({
+      uncertainty: "LOW_CONFIDENCE",
+    });
+    expect(storage.containerCount()).toBe(0);
     await app.close();
   });
 

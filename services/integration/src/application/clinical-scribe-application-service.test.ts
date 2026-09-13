@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { FixedClinicalScribeConsentMaterialProvider } from "../adapters/construction/fixed-clinical-scribe-consent-material.js";
 import { InMemoryClinicalScribeRepository } from "../adapters/construction/in-memory-clinical-scribe-repository.js";
 import { InMemoryEncryptedClinicalScribeStorage } from "../adapters/construction/in-memory-encrypted-clinical-scribe-storage.js";
+import { InMemoryProviderSecretCustody } from "../adapters/construction/in-memory-provider-secret-custody.js";
 import { consentMaterialContentHash } from "../domain/clinical-scribe.js";
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
 import { ClinicalScribeApplicationService } from "./clinical-scribe-application-service.js";
@@ -62,7 +63,12 @@ function gateway(patientId = "patient-1"): ClinicalGateway {
   };
 }
 
-function fixture(options: { materialConfigured?: boolean } = {}) {
+function fixture(
+  options: {
+    materialConfigured?: boolean;
+    providerSecretCustody?: InMemoryProviderSecretCustody;
+  } = {},
+) {
   let clock = now;
   const repository = new InMemoryClinicalScribeRepository();
   const storage = new InMemoryEncryptedClinicalScribeStorage();
@@ -73,6 +79,9 @@ function fixture(options: { materialConfigured?: boolean } = {}) {
       options.materialConfigured === false ? undefined : material,
     ),
     audioStorage: storage,
+    ...(options.providerSecretCustody
+      ? { providerSecretCustody: options.providerSecretCustody }
+      : {}),
     now: () => clock,
     newId: () => "session-1",
   });
@@ -87,6 +96,32 @@ function fixture(options: { materialConfigured?: boolean } = {}) {
 }
 
 describe("ClinicalScribeApplicationService", () => {
+  it("keeps recording unavailable when custody is wired but ASR secret is missing", async () => {
+    const custody = new InMemoryProviderSecretCustody();
+    const { service } = fixture({ providerSecretCustody: custody });
+    await expect(
+      service.getCapability({
+        context: identity.context,
+        encounterId: identity.encounterId,
+      }),
+    ).resolves.toEqual({
+      state: "UNAVAILABLE_PROVIDER_SECRET",
+      mode: "MANUAL_WORKFLOW_ONLY",
+      manualDraftAllowed: true,
+      material: null,
+    });
+    await expect(
+      service.startSession({
+        ...identity,
+        idempotencyKey: "start-key-0001",
+        consent,
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      code: "CLINICAL_SCRIBE_PROVIDER_SECRET_UNCONFIGURED",
+    });
+  });
+
   it("keeps recording unavailable when approved consent material is absent", async () => {
     const { service } = fixture({ materialConfigured: false });
     await expect(
