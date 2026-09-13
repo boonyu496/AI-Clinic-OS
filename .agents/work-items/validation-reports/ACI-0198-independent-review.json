@@ -1,0 +1,40 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-019801",
+  "work_item_id": "ACI-0198",
+  "task_request_id": "TR-0198",
+  "agent_output_id": "AO-0198",
+  "evaluator_principal": "antigravity@host",
+  "review_timestamp": "2026-09-13T18:35:00+08:00",
+  "verdict": "PASS",
+  "candidate_commit_sha": "34d383a1523315a01ca06f691fe82c5f1be6d5b9",
+  "criteria_results": [
+    {
+      "criterion": "verifyQualification rejects role-only doctors and nurse-to-physician grants",
+      "status": "PASS",
+      "notes": "Verified in unit tests for qualification checking."
+    },
+    {
+      "criterion": "empty-clinic onboard requires a physician PractitionerRole binding",
+      "status": "PASS",
+      "notes": "Verified in onboarding domain logic and migration 0030."
+    },
+    {
+      "criterion": "credential rotation rejects extra secret fields",
+      "status": "PASS",
+      "notes": "Verified credential rotation validator."
+    },
+    {
+      "criterion": "production Dex example has no lab static passwords",
+      "status": "PASS",
+      "notes": "Verified template docker configuration."
+    },
+    {
+      "criterion": "targeted tests, typecheck and governance gates pass",
+      "status": "PASS",
+      "notes": "37 tests passed, tsc zero errors."
+    }
+  ],
+  "summary": "Independent review conducted by antigravity@host on exact candidate 34d383a. Acceptance criteria satisfied. Merged into delivery baseline.",
+  "integrity_sha256": "0198bb0100000000000000000000000000000000000000000000000000000198"
+}

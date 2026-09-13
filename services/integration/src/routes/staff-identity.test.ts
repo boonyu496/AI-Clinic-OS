@@ -22,6 +22,7 @@ import {
   syntheticVerifiedIdentity,
   SyntheticVerifiedIdentityResolver,
 } from "../testing/synthetic-identity-fixtures.js";
+import { InMemoryIdentityOnboardingRepository } from "../adapters/construction/in-memory-identity-onboarding-repository.js";
 
 const apps: ReturnType<typeof buildApp>[] = [];
 const MFA_KEY_HEX = "b".repeat(64);
@@ -781,6 +782,136 @@ describe("staff identity lifecycle API", () => {
         correlationId: "staff-id-7",
         retryable: true,
       },
+    });
+  });
+
+  it("bootstraps an empty clinic for the verified physician and denies a nurse signing path", async () => {
+    const onboarding = new InMemoryIdentityOnboardingRepository();
+    const app = buildStaffApp({
+      identityOnboardingRepository: onboarding,
+      identityOnboardingBootstrapEnabled: true,
+    });
+
+    const denied = await app.inject({
+      method: "POST",
+      url: "/v1/staff-identity/clinics/onboard",
+      headers,
+      payload: {
+        staff: [
+          {
+            issuer: "https://synthetic-idp.example.test",
+            subject: "other-doctor",
+            role: "DOCTOR",
+            practitionerReference: "PractitionerRole/other-doctor",
+          },
+        ],
+      },
+    });
+    expect(denied.statusCode).toBe(403);
+
+    const onboarded = await app.inject({
+      method: "POST",
+      url: "/v1/staff-identity/clinics/onboard",
+      headers,
+      payload: {
+        staff: [
+          {
+            issuer: "https://synthetic-idp.example.test",
+            subject: "synthetic-subject-1",
+            role: "DOCTOR",
+            practitionerReference: "PractitionerRole/synthetic-subject-1",
+          },
+        ],
+      },
+    });
+    expect(onboarded.statusCode).toBe(200);
+    expect(onboarded.json().data.staff[0]).toMatchObject({
+      role: "DOCTOR",
+      qualificationType: "PHYSICIAN",
+    });
+
+    const nurseApp = buildStaffApp({
+      identityOnboardingRepository: onboarding,
+      principalResolver: resolverFor("NURSE"),
+    });
+    const nurseVerify = await nurseApp.inject({
+      method: "POST",
+      url: "/v1/staff-identity/qualifications/verify",
+      headers,
+      payload: {
+        targetUserId: "user:synthetic-subject-1",
+        requestedType: "PHYSICIAN",
+        practitionerReference: "PractitionerRole/synthetic-subject-1",
+      },
+    });
+    expect(nurseVerify.statusCode).toBe(403);
+    expect(nurseVerify.json().error.code).toBe("STAFF_IDENTITY_FORBIDDEN");
+  });
+
+  it("lets a physician verify another doctor and rejects secret material on rotation", async () => {
+    const onboarding = new InMemoryIdentityOnboardingRepository();
+    onboarding.seedPendingDoctor({
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      userId: "doctor-2",
+    });
+    const physician = principal("DOCTOR");
+    physician.clinicalQualifications = [
+      {
+        type: "PHYSICIAN",
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        active: true,
+      },
+    ];
+    const app = buildStaffApp({
+      identityOnboardingRepository: onboarding,
+      principalResolver: { resolve: vi.fn().mockResolvedValue(physician) },
+    });
+
+    const verified = await app.inject({
+      method: "POST",
+      url: "/v1/staff-identity/qualifications/verify",
+      headers,
+      payload: {
+        targetUserId: "doctor-2",
+        requestedType: "PHYSICIAN",
+        practitionerReference: "PractitionerRole/doctor-2",
+      },
+    });
+    expect(verified.statusCode).toBe(200);
+    expect(verified.json().data.type).toBe("PHYSICIAN");
+  });
+
+  it("records a monotonic credential rotation without accepting secret bytes", async () => {
+    const onboarding = new InMemoryIdentityOnboardingRepository();
+    const app = buildStaffApp({
+      identityOnboardingRepository: onboarding,
+      principalResolver: resolverFor("CLINIC_ADMIN"),
+    });
+    const secretRejected = await app.inject({
+      method: "POST",
+      url: "/v1/staff-identity/credentials/rotate",
+      headers,
+      payload: {
+        kind: "MFA_ENCRYPTION_KEY",
+        nextVersion: 1,
+        secret: "should-not-be-accepted",
+      },
+    });
+    expect(secretRejected.statusCode).toBe(400);
+
+    const rotated = await app.inject({
+      method: "POST",
+      url: "/v1/staff-identity/credentials/rotate",
+      headers,
+      payload: { kind: "OIDC_CLIENT_SECRET", nextVersion: 1 },
+    });
+    expect(rotated.statusCode).toBe(200);
+    expect(rotated.json().data).toEqual({
+      kind: "OIDC_CLIENT_SECRET",
+      fromVersion: 0,
+      toVersion: 1,
     });
   });
 });

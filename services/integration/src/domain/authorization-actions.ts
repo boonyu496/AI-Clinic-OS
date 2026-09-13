@@ -85,6 +85,9 @@ export const authorizationActionIds = {
   STAFF_SESSION_CREATE: "STAFF_SESSION_CREATE",
   STAFF_SESSION_SELF_REVOKE: "STAFF_SESSION_SELF_REVOKE",
   STAFF_SESSION_REVOKE: "STAFF_SESSION_REVOKE",
+  QUALIFICATION_VERIFY: "QUALIFICATION_VERIFY",
+  CLINIC_ONBOARD: "CLINIC_ONBOARD",
+  CREDENTIAL_ROTATE: "CREDENTIAL_ROTATE",
   DISPLAY_PREFERENCES_READ: "DISPLAY_PREFERENCES_READ",
   DISPLAY_PREFERENCES_WRITE: "DISPLAY_PREFERENCES_WRITE",
   PLATFORM_ADMIN_WORKSPACE_READ: "PLATFORM_ADMIN_WORKSPACE_READ",
@@ -460,6 +463,21 @@ export const authorizationActionCatalog: Record<
     requiredQualification: null,
   },
   [authorizationActionIds.STAFF_SESSION_REVOKE]: {
+    resourceKind: "STAFF_IDENTITY",
+    allowedRoles: ["CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.QUALIFICATION_VERIFY]: {
+    resourceKind: "STAFF_IDENTITY",
+    allowedRoles: ["DOCTOR", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.CLINIC_ONBOARD]: {
+    resourceKind: "STAFF_IDENTITY",
+    allowedRoles: ["CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.CREDENTIAL_ROTATE]: {
     resourceKind: "STAFF_IDENTITY",
     allowedRoles: ["CLINIC_ADMIN"],
     requiredQualification: null,

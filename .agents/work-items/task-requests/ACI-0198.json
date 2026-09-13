@@ -1,0 +1,113 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0198a198-0198-4198-8198-0198a1980001",
+  "work_item_id": "ACI-0198",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "identity-governance",
+  "correlation_id": "0198a198-0198-4198-9198-0198a1980002",
+  "causation_id": "0198a198-0198-4198-a198-0198a1980003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0198-t01-identity.json",
+        "integrity_sha256": "935200d8f2195a18481d8a9e91ebfcee883dbac93d9548cdc58d36b84e728de9",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner asked to start T-01; Chengdu Dex assembly remains withheld."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "935200d8f2195a18481d8a9e91ebfcee883dbac93d9548cdc58d36b84e728de9"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0198-owner-execution-authorization.json",
+      "integrity_sha256": "32c91e3818ca9aeb8f7ee159c14546eb5056005cd65f698d4841538001e924ea",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0198-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "production_assembly_withheld_check"
+        ]
+      }
+    ]
+  },
+  "objective": "Deliver the T-01 software slice: named verifyQualification, D-01 clinic onboarding, qualification activation, credential version rotation without secrets, production Dex templates, and synthetic unauthorized tests. Do not assemble Chengdu Dex.",
+  "non_goals": [
+    "Do not assemble Dex in the Chengdu production VPC",
+    "Do not change DNS or issue production certificates",
+    "Do not reuse laboratory Dex as production",
+    "Do not connect real employee IdP or real staff",
+    "Do not start T-02 through T-10 in this work item",
+    "Do not merge, push, deploy, or self-accept"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "infra/docker/**",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/governance/**",
+    "docs/README.md",
+    ".env.example",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Do not treat laboratory Dex as production",
+    "Do not persist TOTP secrets, OIDC client secrets, or database passwords",
+    "Do not use names or phone numbers as identity anchors",
+    "Do not confer PHYSICIAN on a nurse",
+    "Do not perform final acceptance, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0198-owner-execution-authorization.json",
+      "integrity_sha256": "32c91e3818ca9aeb8f7ee159c14546eb5056005cd65f698d4841538001e924ea",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/HUMAN-DECISION-PACK.json",
+      "integrity_sha256": "98e9f6f33af5dd70c838cc1ca476e33202d8448b36d12bf87491fb744d92a323",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "verifyQualification domain API and tests",
+    "clinic onboarding and qualification activation",
+    "credential rotation audit without secrets",
+    "production Dex templates marked not deployed",
+    "synthetic unauthorized tests"
+  ],
+  "acceptance_criteria": [
+    "verifyQualification rejects role-only doctors and nurse-to-physician grants",
+    "empty-clinic onboard requires a physician PractitionerRole binding",
+    "credential rotation rejects extra secret fields",
+    "production Dex example has no lab static passwords",
+    "targeted tests, typecheck and governance gates pass",
+    "candidate records Chengdu assembly as WITHHELD and awaits a different AI reviewer"
+  ],
+  "fallback": "Discard the isolated candidate and keep production_verified fail-closed without clinic onboarding writes.",
+  "integrity_sha256": "0198aa1200000000000000000000000000000000000000000000000000000198"
+}

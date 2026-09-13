@@ -50,6 +50,7 @@ import type { PrescriptionDraftRepository } from "./ports/prescription-draft-rep
 import type { PrescriptionSafetyAuditRepository } from "./ports/prescription-safety-audit-repository.js";
 import type { SafetyRulePackProvider } from "./ports/safety-rule-pack-provider.js";
 import type { StaffIdentityLifecycleRepository } from "./ports/staff-identity-lifecycle-repository.js";
+import type { IdentityOnboardingRepository } from "./ports/identity-onboarding-repository.js";
 import type { VerifiedIdentityResolver } from "./ports/verified-identity-resolver.js";
 import type { StaffRosterViewReader } from "./ports/staff-roster-view-reader.js";
 import type { StockPostingRepository } from "./ports/stock-posting.js";
@@ -139,6 +140,8 @@ export interface BuildAppOptions {
   staffRosterViewReader?: StaffRosterViewReader;
   workspaceCapabilityScopeReader?: WorkspaceCapabilityScopeReader;
   staffIdentityRepository?: StaffIdentityLifecycleRepository;
+  identityOnboardingRepository?: IdentityOnboardingRepository;
+  identityOnboardingBootstrapEnabled?: boolean;
   displayPreferencesRepository?: DisplayPreferencesRepository;
   appointmentAuditRepository?: AppointmentAuditRepository;
   appointmentModuleEnabled?: boolean;
@@ -827,6 +830,11 @@ export function buildApp(options: BuildAppOptions = {}) {
     ...(options.staffIdentityRepository
       ? { staffIdentityRepository: options.staffIdentityRepository }
       : {}),
+    ...(options.identityOnboardingRepository
+      ? { identityOnboardingRepository: options.identityOnboardingRepository }
+      : {}),
+    identityOnboardingBootstrapEnabled:
+      options.identityOnboardingBootstrapEnabled ?? false,
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
       : {}),

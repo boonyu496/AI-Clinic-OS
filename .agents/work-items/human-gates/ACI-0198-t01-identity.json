@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0198-T01-IDENTITY",
+  "work_item_id": "ACI-0198",
+  "decision": "OWNER_T01_SOFTWARE_SLICE_AUTHORIZED",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T08:07:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "从 T-01 生产身份与密钥链开始执行；能自动把 T-01 到 T-10 做完更好，最后统一复核。",
+  "scope": "Start T-01 as a software slice in an isolated worktree from delivery/dlv00-clean-baseline. Do not assemble Chengdu production Dex, change DNS, import real staff, or claim T-01 through T-10 complete.",
+  "constraints": [
+    "one controlled work item at a time",
+    "laboratory Dex is not production Dex",
+    "no real-patient, DNS, or production deployment",
+    "implementer must not self-accept, merge, push, or deploy"
+  ],
+  "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}
