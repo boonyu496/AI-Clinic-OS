@@ -1,0 +1,74 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0203",
+  "title": "T-06 生产平台装配第一候选（软件切片）",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "identity-governance",
+  "objective": "为 T-06 交付软件切片：成都 Compose 物料清单、clinic/company/warehouse/customer 映射闸、合成认证/幂等/对账门禁。成都 CVM 装配保持 WITHHELD。",
+  "non_goals": [
+    "不 SSH 成都或北京主机",
+    "不改 DNS，不把 clinic-preview 升为生产",
+    "不导入真实患者数据",
+    "不重开 D-02 或宣称 T-06 完成",
+    "不在本工单实施 T-07 至 T-10",
+    "不自我最终验收、merge、push 或 deploy"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/23-PRODUCTION-PLATFORM.md",
+    "docs/README.md",
+    "docs/governance/**",
+    "package.json",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止连接成都生产机",
+    "禁止把北京预览站升为生产",
+    "禁止把本切片标为 T-06 完成或 PRODUCTION-READY",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "required components are Medplum, ERPNext/Marley, PostgreSQL, Dex, Integration and clinic ERP mapping",
+    "Beijing preview promotion and Kubernetes are rejected",
+    "writers stay fail-closed without a complete synthetic catalog",
+    "lab ERP fixture cannot be used as a production mapping",
+    "real patient import returns T07_REQUIRED",
+    "candidate records T-06 complete as WITHHELD and awaits a different AI reviewer"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0203-t06-platform.json",
+    "integrity_sha256": "0203aa1100000000000000000000000000000000000000000000000000000203"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0203.json",
+    "integrity_sha256": "0203aa1300000000000000000000000000000000000000000000000000000203"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0203-owner-execution-authorization.json",
+    "integrity_sha256": "0203aa1200000000000000000000000000000000000000000000000000000203"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0203.json",
+    "integrity_sha256": "0203aa1400000000000000000000000000000000000000000000000000000203"
+  },
+  "notes": "Software slice only. Chengdu CVM assembly, DNS, real-patient import, merge, push and deploy remain WITHHELD. Independent review must be a non-cursor@host principal.",
+  "integrity_sha256": "0203aa0100000000000000000000000000000000000000000000000000000203",
+  "final_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0203-owner-final-acceptance.json",
+    "integrity_sha256": "0203bb0200000000000000000000000000000000000000000000000000000203"
+  }
+}

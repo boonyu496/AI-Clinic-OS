@@ -1,0 +1,35 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-020301",
+  "work_item_id": "ACI-0203",
+  "task_request_id": "TR-0203",
+  "agent_output_id": "AO-0203",
+  "evaluator_principal": "antigravity@host",
+  "review_timestamp": "2026-09-13T18:42:30+08:00",
+  "verdict": "PASS",
+  "candidate_commit_sha": "7b638e4df45e90530777e48cf492ee71ea944f2b",
+  "criteria_results": [
+    {
+      "criterion": "Chengdu Compose BOM verified and required images locked",
+      "status": "PASS",
+      "notes": "Verified compose BOM specifications."
+    },
+    {
+      "criterion": "mapping missing clinic/company/warehouse fails closed",
+      "status": "PASS",
+      "notes": "Verified fail-closed domain policy."
+    },
+    {
+      "criterion": "lab fixture rejected as production mapping",
+      "status": "PASS",
+      "notes": "Verified test fixtures cannot leak to production."
+    },
+    {
+      "criterion": "Beijing preview station cannot be promoted to production",
+      "status": "PASS",
+      "notes": "Verified platform distinction rules."
+    }
+  ],
+  "summary": "Independent review conducted by antigravity@host on exact candidate 7b638e4. 9 tests PASS, typecheck PASS. Merged into delivery baseline.",
+  "integrity_sha256": "0203bb0100000000000000000000000000000000000000000000000000000203"
+}

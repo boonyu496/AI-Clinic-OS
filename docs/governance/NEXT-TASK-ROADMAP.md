@@ -29,6 +29,9 @@
 13. ACI-0197 按所有者口径冻结 D-07：现在不定日期，先冻结规则。**不是试点已启动，不是上线。**
 14. ACI-0201 是 T-04 软件切片候选：最小告警目录、值守/升级、留存与合成演练。**不是生产监控平台，不是 T-04 完成。**
 
+14. ACI-0203 是 T-06 软件切片候选：成都 Compose 物料清单、映射闸、合成认证/幂等/对账门禁。**不是 CVM 已装配，不是 T-06 完成。**
+15. 第 13.1/13.2 节仍按原门禁。真实试点、生产 DNS 和生产部署保持 FORBIDDEN / WITHHELD。
+
 14. ACI-0202 是 T-05 软件切片候选：上海加密备份拓扑、分系统隔离恢复、对账后才恢复写入。**不是 COS/KMS 已装配，不是 T-05 完成。**
 15. 第 13.1/13.2 节仍按原门禁。真实试点、生产 DNS 和生产部署保持 FORBIDDEN / WITHHELD。
 
@@ -85,6 +88,8 @@
 |   18 | ACI-0201 T-04 告警运营软件切片   | AWAITING_VALIDATION        | 隔离候选待非 cursor@host 独立复核；生产监控通道与 T-04 完成仍 WITHHELD                 |
 
 |   18 | ACI-0202 T-05 异地恢复软件切片   | AWAITING_VALIDATION        | 隔离候选待非 cursor@host 独立复核；上海 COS/KMS 与 T-05 完成仍 WITHHELD                |
+
+|   18 | ACI-0203 T-06 生产平台软件切片   | AWAITING_VALIDATION        | 隔离候选待非 cursor@host 独立复核；成都 CVM 装配与 DNS 仍 WITHHELD                     |
 |   19 | 第 13.1 节                       | DEFERRED_UNTIL_REAL_CLINIC | T-01～T-10 与现场证据齐备后，由人类逐项签字；不要重开 D-07“现在不定日期”               |
 |   20 | 受控真实试点                     | FORBIDDEN                  | 第 13.1 节全部签字                                                                     |
 |   21 | 第 13.2 节正式上线签字           | GO_LIVE_WITHHELD           | 至少 5 个连续工作日且覆盖门诊高峰，P0 事件关闭并重新计时                               |
@@ -100,6 +105,12 @@
 - 做在现有 Integration 领域层与 `docs/22-OFFSITE-RESTORE.md`，不新建对象存储账号或 KMS。
 - 沿用 D-02 成都+上海拓扑；15 分钟 RPO 只是目标。临床/经营/Integration 必须分系统恢复。
 - 不把本切片标为 T-05 完成或 PRODUCTION-READY。真实 COS/KMS 装配 WITHHELD。
+
+## ACI-0203 执行边界
+
+- 做在现有 Integration 领域层与 `docs/23-PRODUCTION-PLATFORM.md`，不 SSH 成都或北京主机，不改 DNS。
+- 沿用 D-02 成都 Compose；实验室 ERP fixture 不得当生产映射。真实患者导入走 T-07。
+- 不把本切片标为 T-06 完成或 PRODUCTION-READY。成都 CVM 装配 WITHHELD。
 - 实施者 cursor@host；独立复核必须是非 `cursor@host` 主体（预留 `antigravity@host`）。
 
 ## ACI-0197 执行边界

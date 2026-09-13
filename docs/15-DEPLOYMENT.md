@@ -235,6 +235,16 @@ corepack pnpm test:offsite-restore
 
 该门禁证明临床/经营/Integration 分系统信封、隔离只读恢复、散列对账失败关闭、禁止静默覆盖、禁止宣称生产 RPO。它不连接上海 COS 或生产 KMS，不是 T-05 完成，也不重开 D-02。
 
+## 成都生产平台装配目录（ACI-0203 / T-06）
+
+D-02 冻结的成都 `ap-chengdu` Docker Compose 生产专用环境走 `docs/23-PRODUCTION-PLATFORM.md`。领域针脚在 Integration：`src/domain/production-platform-assembly-policy.ts`。
+
+```powershell
+corepack pnpm test:production-platform
+```
+
+该门禁证明 Medplum/ERPNext/PostgreSQL/Dex/Integration 与 clinic/company/warehouse/customer 映射清单、写入失败关闭、禁止北京预览站升生产、禁止密钥入库。它不 SSH 成都或北京主机，不是 T-06 完成，也不重开 D-02。
+
 ## 纸质连续性与试点监控（ACI-0137）
 
 系统不可写时走 `docs/18-PAPER-CONTINUITY.md`；试点值班看 `docs/19-PILOT-MONITOR.md`。可机检配置在 `infra/operations/pilot-monitor/`：
