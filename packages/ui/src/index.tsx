@@ -6,6 +6,7 @@ import type {
 } from "react";
 
 type ButtonVariant = "primary" | "secondary" | "quiet";
+export type FontScale = "standard" | "large" | "xlarge";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
@@ -73,5 +74,39 @@ export function StatusBadge({
     >
       {children}
     </span>
+  );
+}
+
+const FONT_SCALE_LABELS: Record<FontScale, string> = {
+  standard: "标准",
+  large: "大号",
+  xlarge: "特大",
+};
+
+export interface FontScaleToggleProps {
+  value: FontScale;
+  onChange: (value: FontScale) => void;
+}
+
+export function FontScaleToggle({ value, onChange }: FontScaleToggleProps) {
+  return (
+    <div aria-label="字号" className="clinic-font-scale" role="group">
+      <span className="clinic-font-scale__label">字号</span>
+      {(Object.keys(FONT_SCALE_LABELS) as FontScale[]).map((scale) => (
+        <button
+          aria-pressed={value === scale}
+          className={
+            value === scale
+              ? "clinic-font-scale__option clinic-font-scale__option--active"
+              : "clinic-font-scale__option"
+          }
+          key={scale}
+          onClick={() => onChange(scale)}
+          type="button"
+        >
+          {FONT_SCALE_LABELS[scale]}
+        </button>
+      ))}
+    </div>
   );
 }

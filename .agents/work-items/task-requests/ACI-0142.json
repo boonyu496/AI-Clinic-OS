@@ -1,0 +1,160 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "4a8c2e91-6b47-4d0f-a1c3-9e5f7b2d8046",
+  "work_item_id": "ACI-0142",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "iam-audit",
+  "correlation_id": "5b9d3f02-7c58-4e10-b2d4-0f6a8c3e9157",
+  "causation_id": "6c0e4013-8d69-4f21-c3e5-1a7b9d4f0268",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0142-owner-execution-authorization.json",
+        "integrity_sha256": "f2602faed2c7ea877a9be30a43fb1a929bce1f6d3e8c74f6ad979aebcd2bbd1e",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者下达「开始继续执行SECSEC-01」；授权 development/test 审计覆盖汇总与敏感日志扫描门禁，不授权生产安全签字。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0142a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec014201"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0142-owner-execution-authorization.json",
+      "integrity_sha256": "f2602faed2c7ea877a9be30a43fb1a929bce1f6d3e8c74f6ad979aebcd2bbd1e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0142-before-implementation.json",
+      "integrity_sha256": "3027b67f3ff09cd25b06e3269e426fdedde89e90e458c5c8c3f86b7561658f82",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md",
+      "integrity_sha256": "a457d2f3d5a57136762f1e538df51027165c9d94b1354123234703d70cef26f4",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0132.json",
+      "integrity_sha256": "b899b4dd5dcccdb5236d0e4a96afeba6a9d50ed3551ef9e8c9408330334edcfc",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0142-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "audit_coverage_catalog_matches_implemented_events",
+          "sensitive_log_scan_gate_fails_on_phi_fixture",
+          "operational_log_redaction_paths_and_best_effort",
+          "chk06_chk10_leftovers_have_owner_and_stop",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "从 delivery/dlv00-clean-baseline@ae15e79fc5e28021c34614619938c10a1411b6d3 的干净隔离工作树实现 SEC-01 ACI-0142：汇总既有敏感读写审计覆盖并登记缺口；把脱敏运营日志与敏感日志扫描门禁接入 verify/CI；关闭 CHK-06/CHK-10 中属于审计覆盖与普通日志脱敏的遗留，TLS/备份/端口扫描留给 ACI-0134。",
+  "non_goals": [
+    "不新开临床或财务状态机，不首次实现处方/发药/收费审计",
+    "不实施 TLS/secret 生命周期、备份恢复演练或端口扫描",
+    "不实施最小迁移/对账工具或回滚验证",
+    "不连接真实 Medplum/ERPNext 生产环境",
+    "不把运营日志提升为审计事实源",
+    "不声称 CHK-06/CHK-10 全部关闭、INTEGRATION-VERIFIED 或 PRODUCTION-READY",
+    "不 merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/audit-coverage-catalog*.ts",
+    "services/integration/src/domain/sensitive-log-redaction*.ts",
+    "services/integration/src/observability/**",
+    "services/integration/src/app.ts",
+    "services/integration/src/server.ts",
+    ".agents/scripts/check-sensitive-logs.mjs",
+    "package.json",
+    ".github/workflows/agent-governance.yml",
+    "docs/adr/ADR-022-AUDIT-COVERAGE-AND-SENSITIVE-LOG-SCAN.md",
+    "docs/adr/ADR-INDEX.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止把运营日志当作审计或第二套患者记录",
+    "禁止在普通日志中写入病历正文、证件号、令牌、处方原文、转写或未脱敏患者对象",
+    "禁止用日志失败阻断诊疗主路径",
+    "禁止删除、跳过或弱化既有审计 fail-closed 测试",
+    "禁止关闭 TLS/备份/端口扫描遗留或声称生产安全签字",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0142-owner-execution-authorization.json",
+      "integrity_sha256": "f2602faed2c7ea877a9be30a43fb1a929bce1f6d3e8c74f6ad979aebcd2bbd1e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0142-before-implementation.json",
+      "integrity_sha256": "3027b67f3ff09cd25b06e3269e426fdedde89e90e458c5c8c3f86b7561658f82",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "ADR-022：审计覆盖汇总与敏感日志扫描门禁",
+    "可测试的审计覆盖目录与 CHK 遗留登记",
+    "脱敏运营 logger 与 Pino redaction paths",
+    "check-sensitive-logs 扫描门禁接入 pnpm verify 与 CI"
+  ],
+  "acceptance_criteria": [
+    "覆盖目录列出既有敏感读写审计事件、仓储与 fail-closed 测试，缺口有 owner 与停止条件",
+    "敏感日志扫描在含合成 PHI/secret 的夹具上失败，在当前第一方生产源上通过",
+    "运营日志脱敏路径覆盖 authorization/cookie/token/password/DATABASE_URL；日志失败不阻断请求",
+    "CHK-06/CHK-10 中审计覆盖与普通日志脱敏遗留关闭；TLS/备份/端口扫描仍指向 ACI-0134",
+    "自动化、typecheck、ESLint、触碰文件 Prettier、build 与治理三检通过；不得声称 INTEGRATION-VERIFIED",
+    "由非 cursor@host 主体出具独立 ValidationReport 后方可提交所有者验收"
+  ],
+  "fallback": "审计未配置或写入失败保持既有 503 fail-closed；运营日志失败忽略；扫描门禁失败则 verify 失败，不得放行含明文 PHI/secret 的普通日志。",
+  "integrity_sha256": "a0142e01c0de0000000000000000000000000000000000000000000000000003"
+}

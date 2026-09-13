@@ -1,0 +1,174 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "7f1b4d5e-9a03-4234-d6e8-2b3f5a7c9d41",
+  "work_item_id": "ACI-0130",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "dispense-financial-reconciliation",
+  "consumer": [
+    "orchestrator",
+    "verification-release"
+  ],
+  "correlation_id": "5d9f2b3c-7e81-4012-b4c6-0f1d3e5a7b29",
+  "causation_id": "4c8e1a2b-6d70-4f91-a3b5-9e0c2d4f6a18",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0130-owner-execution-authorization.json",
+        "integrity_sha256": "f28d576939c7959818b0481b534d5d53af009aa3f38ff90d4310bb3bd895a58b",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者下达「领取并执行ACI-0130」；development/test 作废/退款/冲正与日结聚合，不授权真实生产连接。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "8c4e0a2b5d8f1e6c9a3b7d0f2e5c8a1d4b7e0c3f6a9d2b5e8c1f4a7d0b3e6c90"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0130-owner-execution-authorization.json",
+      "integrity_sha256": "f28d576939c7959818b0481b534d5d53af009aa3f38ff90d4310bb3bd895a58b",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0130.json",
+      "integrity_sha256": "d84e8f2b136e99ecc1962600d74f67f62c4c94e82a1334e89f6f27ec8566f5b5",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0130-self-validation.md",
+      "integrity_sha256": "3fe10379183ee2eabff7f074c092f991caa882a584ce951d9e0887c7c8ca6f4c",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0130-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "void_with_reason_no_hard_delete_tests",
+          "refund_cap_and_partial_refund_tests",
+          "daily_summary_variance_display_tests",
+          "nurse_admin_ai_permission_tests",
+          "audit_fail_closed_tests",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "candidate": {
+    "branch": "cursor/aci-0130-void-refund-daily-close",
+    "base_commit": "4605a6807e85df71ad117913817217fa80159ee5",
+    "commit": "494a9ae190ca9b1860ce2ad0559b190e78faa0fe",
+    "tree": "324c1d4b586d6d304e708c83ee1f0fcf107a59d5",
+    "worktree": "C:/Temp/aci0130-void-refund-close"
+  },
+  "summary": "ACI-0130 已在隔离基线 4605a68 实现作废、退款、冲正与日结聚合。作废须原因且保留原单；有净收款须先退款；日结显示已过账/实收/欠款/退款/按支付方式/差异且不自动调账。全量测试 Integration 519 + Doctor Web 24、typecheck、ESLint、触碰文件 Prettier、build 通过；交由 antigravity@host 独立复核。不是 INTEGRATION-VERIFIED。",
+  "artifacts": [
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0130.json",
+      "integrity_sha256": "d84e8f2b136e99ecc1962600d74f67f62c4c94e82a1334e89f6f27ec8566f5b5",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0130-owner-execution-authorization.json",
+      "integrity_sha256": "f28d576939c7959818b0481b534d5d53af009aa3f38ff90d4310bb3bd895a58b",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0130-self-validation.md",
+      "integrity_sha256": "3fe10379183ee2eabff7f074c092f991caa882a584ce951d9e0887c7c8ca6f4c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "git://cursor/aci-0130-void-refund-daily-close@494a9ae190ca9b1860ce2ad0559b190e78faa0fe/docs/adr/ADR-019-VOID-REFUND-REVERSAL-AND-DAILY-CLOSE.md",
+      "integrity_sha256": "532fc2bd1fc7484ab2a30ec7e2aa64c9b3931099adf7fd083aa496e7d285201a",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ADR-019 作废/退款/冲正与日结聚合口径",
+    "POST /v1/billing/charges/:chargeId/refunds",
+    "POST /v1/billing/charges/:chargeId/void 与 GET /v1/billing/daily-summary 启用",
+    "BILLING_CHARGE_VOID / BILLING_REFUND_RECORD / BILLING_DAILY_SUMMARY_READ 审计"
+  ],
+  "validation_summary": {
+    "targeted_tests": "billing domain/routes + authorization + unconfigured provider + doctor-web App.test PASS",
+    "full_tests": "Integration 519 tests PASS, 2 skipped; Doctor Web 24 tests PASS",
+    "typecheck": "PASS",
+    "eslint": "PASS",
+    "touched_file_prettier": "PASS",
+    "build": "PASS",
+    "dependency_audit": "NOT_RUN_NO_LOCKFILE_CHANGE"
+  },
+  "risk_and_fallback": "真实 ERPNext 合成联调环境仍 NOT_PROVISIONED；作废、退款或日结口径无法确认时停止财务写侧，不硬删、不自动调差。未 merge、未 push、未部署。实施者未自我验收。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "由独立验证主体 antigravity@host 对提交 494a9ae190ca9b1860ce2ad0559b190e78faa0fe 逐文件复核并签署 ValidationReport",
+      "确认作废保留原单、有净收款须先退款、退款不超过净已收",
+      "确认日结差异只显示且 varianceAdjusted 恒为 false",
+      "确认未把合成收费提升为 INTEGRATION-VERIFIED 或 E2E 验证"
+    ],
+    "blocked_by": [
+      "GATE-ACI0130-INDEPENDENT-REVIEW",
+      "真实 ERPNext 合成联调环境 NOT_PROVISIONED"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0130-owner-execution-authorization.json",
+        "integrity_sha256": "f28d576939c7959818b0481b534d5d53af009aa3f38ff90d4310bb3bd895a58b",
+        "classification": "NO_PATIENT_DATA"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/cursor@host",
+      "integrity_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/antigravity@host",
+      "integrity_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/project_owner@ai-clinic-os",
+      "integrity_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED",
+    "attestation": "实施主体为 cursor@host，预定验证主体为 antigravity@host。实施者只出具自验证证据，未对自身高风险候选签发 ValidationReport 或最终验收。"
+  },
+  "integrity_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+}

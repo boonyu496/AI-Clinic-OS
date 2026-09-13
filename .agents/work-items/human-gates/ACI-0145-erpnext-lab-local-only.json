@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0145-ERPNEXT-LAB-LOCAL-ONLY",
+  "work_item_id": "ACI-0145",
+  "state": "GRANTED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_EXECUTION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction selecting path B after ACI-0144 ACCEPTED",
+  "owner_instruction_summary": "你说的下一步是做：开通 ERPNext/Marley 合成实验室",
+  "task_establishment_authorized": true,
+  "execution_authorized": true,
+  "required_evidence": [
+    "按锁定 tag 自建 Frappe/ERPNext/Marley 镜像并记录 digest",
+    "仅 127.0.0.1 与合成数据；密钥不入库",
+    "REST smoke；不得把内存假适配器称作第三方集成",
+    "实施 cursor@host；独立复核须另一 AI"
+  ],
+  "note": "本门禁授权本机 ERPNext/Marley 合成实验室执行。不是云部署，不是 clinic-preview 改后端，不是生产库存/收费。",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0145-owner-execution-authorization.json",
+    "integrity_sha256": "aee98e76e569c2e921e4f63f52243d9c9b63c5ce61e8b0e0a4b0a08425fa6238"
+  },
+  "integrity_sha256": "6de3f7511f1f654eabb431f3bf008d6c6146c5857cb52b98581bd7d34620f230"
+}

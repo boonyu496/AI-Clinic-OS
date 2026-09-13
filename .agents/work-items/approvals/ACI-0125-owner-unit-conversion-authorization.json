@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "approval_id": "ACI-0125-OWNER-UNIT-CONVERSION-AUTHORIZATION",
+  "work_item_id": "ACI-0125",
+  "scope": "仅授权 ACI-0125 development/test：实现 ERP 批次/效期/FEFO 只读模型，以及 tenant/clinic/ERP Item 范围内的盒、板、片等单位到基础库存单位的直接精确换算。",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-07T22:00:52+08:00",
+  "authorization_source": "direct owner instruction in the current Codex conversation",
+  "owner_instruction_summary": "批准，以上是否有采用标准盒-板-片单位换算？",
+  "recording_clerk": "codex@vm",
+  "recording_clerk_note": "codex@vm 只记录所有者批准并按安全边界解释为支持盒/板/片标签、比例按 Item 明确配置；记录者不是审批主体，也不把合成比例提升为生产事实。",
+  "implementation_principal": "codex@vm",
+  "validation_principal": "antigravity@host",
+  "decision": "DEVELOPMENT_TEST_EXECUTION_AUTHORIZED",
+  "unit_conversion_decision": {
+    "contractVersion": "aci0125-uom-conversion-v1",
+    "mappingScope": "TENANT_CLINIC_ERP_ITEM",
+    "canonicalDirection": "SOURCE_UNIT_TO_BASE_STOCK_UNIT",
+    "sourceUnitRoles": ["PURCHASE", "DISPENSE"],
+    "allowedUnitLabels": ["盒", "板", "片"],
+    "factorRepresentation": "POSITIVE_DECIMAL_STRING",
+    "chainedConversion": "FORBIDDEN",
+    "crossItemFactorReuse": "FORBIDDEN",
+    "implicitNameBasedConversion": "FORBIDDEN",
+    "automaticRounding": "FORBIDDEN",
+    "missingOrConflictingMapping": "UNIT_CONVERSION_NOT_ESTABLISHED",
+    "productionRows": "NOT_SUPPLIED_AND_NOT_AUTHORIZED",
+    "syntheticRows": "AUTHORIZED_FOR_AUTOMATED_TESTS_ONLY"
+  },
+  "approved_synthetic_rows": [
+    {
+      "erpItemCode": "SYNTH-DRUG-A",
+      "baseStockUnit": "片",
+      "mappings": [
+        { "role": "PURCHASE", "sourceUnit": "盒", "factorToBase": "20" },
+        { "role": "DISPENSE", "sourceUnit": "板", "factorToBase": "10" },
+        { "role": "DISPENSE", "sourceUnit": "片", "factorToBase": "1" }
+      ]
+    },
+    {
+      "erpItemCode": "SYNTH-DRUG-B",
+      "baseStockUnit": "片",
+      "mappings": [
+        { "role": "PURCHASE", "sourceUnit": "盒", "factorToBase": "30" },
+        { "role": "DISPENSE", "sourceUnit": "板", "factorToBase": "15" },
+        { "role": "DISPENSE", "sourceUnit": "片", "factorToBase": "1" }
+      ]
+    }
+  ],
+  "boundaries": [
+    "盒、板、片是允许的单位标签，不是全局固定包装比例；比例必须按 ERP Item 分别批准和版本化",
+    "只允许来源单位直接换算到基础库存单位，不做盒到板再到片的链式推导",
+    "缺失、冲突、未生效、已过期、跨 Item 或非法比例必须失败关闭",
+    "不使用二进制浮点，不自动舍入，不猜测真实药品包装信息",
+    "合成行只用于自动化测试，不得写入生产或宣称为诊所真实药品数据",
+    "真实生产换算行仍须药房运营责任人逐 Item 批准并在 ERPNext 验证",
+    "本授权不包括发药、预留、扣库存、收费、merge、push、deploy 或生产使用",
+    "实施者不得对自己的高风险候选做最终验收"
+  ],
+  "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

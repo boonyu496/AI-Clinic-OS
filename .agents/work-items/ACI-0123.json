@@ -1,0 +1,90 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0123",
+  "title": "ACI-0123 处方草稿状态机与医生显式签方",
+  "construction_phase": "SAFETY",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "在隔离干净基线 92cc74c 上实现 RX-01 ACI-0123：处方草稿状态机 + 医生显式签方，护士/AI 拒签负向全覆盖。",
+  "non_goals": [
+    "不实现正式打印或 D-05 打印字段清单",
+    "不实现发药、ERP 换算或库存扣减",
+    "不允许覆盖 Safety Engine BLOCKED 结果",
+    "不直接推送交付分支、不部署生产"
+  ],
+  "allowed_paths": [
+    "services/integration/migrations/**",
+    "services/integration/src/domain/prescription*.ts",
+    "services/integration/src/domain/authorization*.ts",
+    "services/integration/src/ports/prescription*.ts",
+    "services/integration/src/ports/clinical-gateway*.ts",
+    "services/integration/src/ports/clinical-record-audit-repository.ts",
+    "services/integration/src/adapters/medplum/**",
+    "services/integration/src/database/prescription*.ts",
+    "services/integration/src/database/migration-numbering.test.ts",
+    "services/integration/src/routes/prescription*.ts",
+    "services/integration/src/app.ts",
+    "services/integration/src/server.ts",
+    "apps/doctor-web/src/**",
+    "docs/adr/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止用普通保存、安全检查或 AI 输出把草稿转为正式处方",
+    "禁止护士、单独管理员或 AI 签方",
+    "禁止覆盖 Safety Engine BLOCKED 结果",
+    "禁止把 ABSTAINED 签署宣传为安全通过",
+    "禁止实施者对自己的高风险候选做最终验收"
+  ],
+  "acceptance_criteria": [
+    "PUT 保存永不签方；仅 POST prescription-sign 可签方",
+    "护士可写草稿但签方 403；无医师资格/管理员 403；不存在 AI 签方路径",
+    "BLOCKED 不可覆盖；ABSTAINED 须 SAFETY_INCOMPLETE_ACKNOWLEDGED",
+    "审计失败 503 且不返回已签方结果；正式 MedicationRequest 未配置 503",
+    "全量类型检查、代码规范、测试套件与构建通过",
+    "由 antigravity@host 独立复核；实施者不得最终验收"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0123-owner-final-acceptance.json",
+    "integrity_sha256": "644dda44709849fbc40b90f8cfacd6b645fece2e1ce0bf886c831633fa15c3d5"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0123.json",
+    "integrity_sha256": "961b9fb01493a140567b5b3651841b36ec86ce1aa42281782e0808cdbb3a16b4"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0123-owner-signing-copy-authorization.json",
+    "integrity_sha256": "244e1c9e690bb1cd59207a2d0e486ffee75e5e08f890cae1f5d6fa3f1926baf4"
+  },
+  "dependencies": [
+    "ACI-0122"
+  ],
+  "notes": "项目所有者于 2026-09-07 依据 VR-012301（PASS）最终人工验收 ACI-0123，并授权本地 ff-only 合入 delivery/dlv00-clean-baseline@2524b70。生产规则包仍为空、未连接真实外部平台、未部署生产。未经明确授权不得 push、deploy。",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0123.json",
+    "integrity_sha256": "c0ae1830f276528d1696aba2c58eb83ce0d74572464511b13c3019afb22da51d"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0123-independent-review.json",
+    "integrity_sha256": "f12d6d3fb090980fd2e91bddfb481624ff625a914dd90c556329dc2264e834f6"
+  },
+  "integrity_sha256": "397ddedcf419d57589c2ac224f0e9231c52261ca6585a47c8e115272c08c5f9d"
+}

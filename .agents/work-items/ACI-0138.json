@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0138",
+  "title": "ACI-0138 上线与回退决策包（第 13.2 节）",
+  "construction_phase": "RELEASE_PREP",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "建立第 13.2 节上线/回退决策包，并证明在三方正式上线签字前不得标记 PRODUCTION-READY。",
+  "non_goals": [
+    "不签署第 13.2 节，不启动生产",
+    "不关闭 D-06A、D-06B、D-07 或第 13.1 节",
+    "不 merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    "docs/20-GO-LIVE-ROLLBACK.md",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "docs/adr/ADR-027-GO-LIVE-AND-ROLLBACK-DECISION-PACK.md",
+    "docs/adr/ADR-INDEX.md",
+    "infra/operations/go-live-decision/**",
+    "package.json",
+    ".github/workflows/agent-governance.yml",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止签署正式上线或自动部署",
+    "禁止把本切片标为 PRODUCTION-READY 或 CONTROLLED_PILOT_READY",
+    "禁止把凭据或真实身份写入源码、证据或普通日志",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "上线条件 ID 与回退动作 ID 可机检且出现在决策文档",
+    "缺少第 13.2 节三方签字时正式上线失败关闭",
+    "声称 PRODUCTION-READY 失败关闭；回退停写/纸质/只读/禁止静默覆盖",
+    "format/lint/typecheck/test/build/治理与新增门禁通过；不得声称 PRODUCTION-READY",
+    "由非 cursor@host 主体出具独立 ValidationReport，之后再由人类决定是否签署正式上线"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0138-owner-final-acceptance.json",
+    "integrity_sha256": "3e612035a2079fc2bef28a67714f3520e83761b5210f4691a2c9d445986ce17e"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0138.json",
+    "integrity_sha256": "771a84b87c0caf678de51786cf943f9ddd825429828f5759048ecad9ca75ce13"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0138.json",
+    "integrity_sha256": "593a4d934ce789c04ba478b6feafb107bb7661d908526664c357f865eea32c84"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0138-owner-execution-authorization.json",
+    "integrity_sha256": "a4e64402aebfe79d286f7565d1b4be59e1e6dbf6dd8fc5d0f48e437daa84383b"
+  },
+  "dependencies": ["ACI-0137"],
+  "notes": "隔离候选 exact commit 482a75a4bd56760e2ee16351f727d69eb0640de7（feat 1d5c071a58040cc6843a2758b00f44f9a409a506，tree 9a5fa2a33a07a354c68a7dd79852e5a6be124310）。已通过 VR-013801 独立复核，经项目所有者最终人工验收并接受决策包判定（真实正式上线签字保持未签署），已本地 ff-only 合入 delivery/dlv00-clean-baseline。未签署第 13.2 节正式上线，未 push origin，未部署。",
+  "integrity_sha256": "a0138e0100000000000000000000000000000000000000000000000000000006",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0138-independent-review.json",
+    "integrity_sha256": "870fde8f9fcef05895681b842635fd94962b6a5a9b590b8b618cf64aab5456b0"
+  }
+}

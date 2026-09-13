@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0135-BEFORE-IMPLEMENTATION",
+  "work_item_id": "ACI-0135",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "授权实施",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "implementation_authorization_scope": "SYNTHETIC_DEVELOPMENT_TEST_ONLY",
+  "required_evidence": [
+    "ACI-0121 已 ACCEPTED：共享 0004/0005 冻结为药品目录与库存快照，剂量规格为 0014",
+    "ACI-0125 已 ACCEPTED：单位换算为运行时许可表，不是 SQL 迁移",
+    "工具必须拒绝改写已应用迁移，校验和冲突 fail-closed",
+    "隔离合成 PostgreSQL 必须证明前滚、幂等重放、故意失败事务回滚和对账报告不自动修复",
+    "真实数据迁移在 D-06A 签字前保持 STOP_NO_WRITE",
+    "implementation cursor@host；validation 必须由非 cursor@host 主体执行"
+  ],
+  "migration_rollback_review_bound": {
+    "gateName": "迁移回滚评审",
+    "thisSlice": "synthetic-migration-reconcile-and-rollback",
+    "implementationAuthorized": true,
+    "humanAcceptanceGranted": false,
+    "realDataMigrationAuthorized": false
+  },
+  "note": "本门禁授权受控 development/test 实施与无患者数据实验室；不授权真实数据迁移、最终迁移回滚评审接受、merge、push 或部署。",
+  "execution_authorization_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0135-owner-execution-authorization.json",
+    "integrity_sha256": "bd369c78280139d5201b547133bcfe7037bcbfd4816d636f3e5c33c016c0c2e4"
+  },
+  "integrity_sha256": "a0135e0100000000000000000000000000000000000000000000000000000002"
+}

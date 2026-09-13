@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "e2a91c70-4b38-4d55-8f16-7c3a0e9d5128",
+  "work_item_id": "ACI-0137",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "verification-release",
+  "correlation_id": "f6b04d81-5c49-4e66-a027-8d4b1f0e6239",
+  "causation_id": "a1c15e92-6d50-4f77-b138-9e5c2a1f7340",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0137-owner-execution-authorization.json",
+        "integrity_sha256": "84a97db51de64c1cc6bceb1eeaa3fa13d61d18d47b50e333c9cbfb73af1b6f37",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者下达「授权继续实施 ACI-0137」；授权 development/test 流程文档与监控配置，不授权试点启动签字或真实患者试点。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0137a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec013701"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0137-owner-execution-authorization.json",
+      "integrity_sha256": "84a97db51de64c1cc6bceb1eeaa3fa13d61d18d47b50e333c9cbfb73af1b6f37",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0137-before-implementation.json",
+      "integrity_sha256": "21a2a3ae3ca16fe43fff8a005e1b42819a0a88d6e47937fe5b7ef7d71803f67d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md",
+      "integrity_sha256": "a457d2f3d5a57136762f1e538df51027165c9d94b1354123234703d70cef26f4",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "f3282a1ff1cd1a5129ea526fc23da1b7e11b137bdeab4d5d9104b12e2a420e02",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0137-PILOT-START-SIGNOFF",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "paper_form_ids",
+          "monitor_signal_ids",
+          "pilot_start_forbidden_without_section_13_1",
+          "no_real_identity_on_board",
+          "paper_auto_post_forbidden",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "从 delivery/dlv00-clean-baseline@857408d645d7e8e9bd93f812212c92ba173d5b44 的干净隔离工作树实现 REL-01 ACI-0137：建立纸质连续性流程与限量真实试点监控看板配置，并证明在第 13.1 节签字前不得启动真实试点。",
+  "non_goals": [
+    "不启动限量真实试点，不使用真实患者数据",
+    "不关闭 D-06A、D-06B、D-07 或第 13.1 节",
+    "不实施 ACI-0138 上线/回退决策包",
+    "不 merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    "docs/18-PAPER-CONTINUITY.md",
+    "docs/19-PILOT-MONITOR.md",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "docs/adr/ADR-026-PAPER-CONTINUITY-AND-PILOT-MONITOR.md",
+    "docs/adr/ADR-INDEX.md",
+    "infra/operations/pilot-monitor/**",
+    "package.json",
+    ".github/workflows/agent-governance.yml",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止启动真实试点或写入真实患者",
+    "禁止纸质记录自动过账到 Medplum/ERP",
+    "禁止把凭据或真实身份写入源码、证据或普通日志",
+    "禁止把本切片标为 CONTROLLED_PILOT_READY",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0137-owner-execution-authorization.json",
+      "integrity_sha256": "84a97db51de64c1cc6bceb1eeaa3fa13d61d18d47b50e333c9cbfb73af1b6f37",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "f3282a1ff1cd1a5129ea526fc23da1b7e11b137bdeab4d5d9104b12e2a420e02",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "ADR-026 与纸质连续性/监控策略",
+    "docs/18-PAPER-CONTINUITY.md 与 docs/19-PILOT-MONITOR.md",
+    "infra/operations/pilot-monitor 自测门禁",
+    "禁止启动试点与纸质自动过账的证据"
+  ],
+  "acceptance_criteria": [
+    "纸质单据 ID 与监控信号 ID 可机检且出现在对应文档",
+    "缺少第 13.1 节或 D-07 签字时启动试点失败关闭",
+    "看板拒绝真实身份；纸质自动过账失败关闭；恢复后只读对账",
+    "format/lint/typecheck/test/build/治理与新增门禁通过；不得声称 CONTROLLED_PILOT_READY",
+    "由非 cursor@host 主体出具独立 ValidationReport，之后再由人类决定是否签署试点启动"
+  ],
+  "fallback": "任何真实试点启动、真实身份入看板或纸质自动过账均 STOP_NO_WRITE；诊所继续纸质/手工路径。",
+  "integrity_sha256": "a0137e0100000000000000000000000000000000000000000000000000000003"
+}

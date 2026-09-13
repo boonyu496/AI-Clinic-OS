@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0134",
+  "title": "ACI-0134 TLS 与 Secret 生命周期及备份恢复演练",
+  "construction_phase": "RELEASE_PREP",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "iam-audit",
+  "objective": "建立 TLS/secret 生命周期和最小端口暴露门禁，执行无患者数据的隔离备份恢复演练，记录 RPO/RTO、完整性、一致性、清理结果与证据限制。",
+  "non_goals": [
+    "不启用生产反向代理、真实证书、生产 secret manager 或 KMS",
+    "不连接真实 Medplum、ERPNext/Marley、OIDC 或患者数据",
+    "不实施 ACI-0135 迁移回滚工具",
+    "不把本机或合成实验室证据称为生产验证",
+    "不 merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    "infra/**",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/adr/**",
+    "package.json",
+    ".github/workflows/agent-governance.yml",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "把证书私钥、token、口令、备份密钥或患者数据写入源码、证据或普通日志",
+    "把数据库、Redis、MinIO 管理面或实验室 Medplum 直接暴露公网",
+    "在恢复后自动恢复临床、库存或财务写入",
+    "在实际演练未运行时填写 RPO/RTO 成绩",
+    "实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "TLS/secret 生命周期和源码私钥禁入规则可机检",
+    "开发与合成 Compose 仅 loopback 发布且端口扫描无违规",
+    "合成 PostgreSQL 备份经加密、完整性校验、隔离恢复和确定性比对",
+    "实际演练达到 RPO≤900 秒、RTO≤14400 秒并证明临时资源清理",
+    "非实施者独立复核后由项目所有者/安全责任人接受恢复结果"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0134-owner-final-acceptance.json",
+    "integrity_sha256": "d49c0ba1e08388f238bab26471350bf268d814b9b2d4aab7573ccfdbcede3651"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0134.json",
+    "integrity_sha256": "aa94fe946cd1def96caaab3ac5e6b31bc37a0d0dc599458ad6c19840fce09903"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0134-owner-execution-authorization.json",
+    "integrity_sha256": "5341c00505aa706f7ad9bb23b9447418a259d7cc258c5c9a25a49a356d875365"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0134.json",
+    "integrity_sha256": "b55f11926b8c0cfa5e19991bfbc2de0d297c5aead554e33bf66b7e3dec00c3d9"
+  },
+  "dependencies": ["ACI-0142"],
+  "notes": "隔离候选 exact commit 00b8de3e108577eec0226e73233da7a41119bb82（tree 68d7729b38c0bcc39aecdd0fda9455fafd084e3f）。已通过 VR-013401 独立复核，经项目所有者最终人工验收并接受恢复演练结果，已本地 ff-only 合入 delivery/dlv00-clean-baseline。未 push origin，未部署。",
+  "integrity_sha256": "a0134e0100000000000000000000000000000000000000000000000000000004",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0134-independent-review.json",
+    "integrity_sha256": "d474cc1105f658b7175e78b248bc74a283b1ef7aee193137be1c1a53db3dde85"
+  }
+}

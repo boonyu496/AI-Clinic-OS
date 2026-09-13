@@ -1,0 +1,178 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "a1b4c7d0-3e58-6293-cd45-b19e3f608204",
+  "work_item_id": "ACI-0132",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinic-operations-board",
+  "consumer": [
+    "orchestrator",
+    "verification-release"
+  ],
+  "correlation_id": "8d2f5b9c-3e46-5071-ab23-9f7c1d4e6082",
+  "causation_id": "7c1e4a8b-2d35-4f60-9a12-8e6b0c3d5f71",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0132-owner-execution-authorization.json",
+        "integrity_sha256": "aae4b8378bcbeb3d3b9ca154ca5222833cb6129ebdb1a7d13c351669d9a1a4a2",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者下达「继续完成ACI-0132」；development/test 设备无关打印/扫码与期初应收导入，不授权真实生产连接。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "2e6f3c9d5a8b1e4f7c0d3a6b9e2f5c8a1d4b7e0c3f6a9d2e5b8c1f4a7d0e3501"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0132-owner-execution-authorization.json",
+      "integrity_sha256": "aae4b8378bcbeb3d3b9ca154ca5222833cb6129ebdb1a7d13c351669d9a1a4a2",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0132.json",
+      "integrity_sha256": "93a918552646da0ffdfe3bff26e7cb770eebb3e6eb5728175c2e7842e9f17aeb",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0132-self-validation.md",
+      "integrity_sha256": "4ffbd81b3835b6d751131359c37f79ae67d1dcd408b742027a6c6a32a151b2e5",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0132-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "device_agnostic_map_no_vendor_sdk_tests",
+          "print_retry_does_not_mutate_signed_rx_or_stock_tests",
+          "scan_does_not_auto_dispense_or_charge_tests",
+          "opening_receivable_not_item_price_bypass_tests",
+          "doctor_nurse_admin_ai_permission_tests",
+          "audit_fail_closed_tests",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "candidate": {
+    "branch": "cursor/aci-0132-print-scan-opening-ar",
+    "base_commit": "8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2",
+    "commit": "ae15e79fc5e28021c34614619938c10a1411b6d3",
+    "tree": "168c4ba357ef590b4eed36c16d9c86700fc1850f",
+    "worktree": "C:/Temp/aci0132-print-scan-ar"
+  },
+  "summary": "ACI-0132 已在隔离基线 8f29cdc 实现设备无关打印/扫码与期初应收导入。设备映射只登记通用打印与 HID 通道；打印重试不改写已签处方/库存/收费；扫码不自动发药收费；期初应收按来源标识幂等导入。全量测试 Integration 549 + Doctor Web 26、typecheck、ESLint、触碰文件 Prettier、build 通过；交由 antigravity@host 独立复核。不是 INTEGRATION-VERIFIED，不关闭 D-06B。",
+  "artifacts": [
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0132.json",
+      "integrity_sha256": "93a918552646da0ffdfe3bff26e7cb770eebb3e6eb5728175c2e7842e9f17aeb",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0132-owner-execution-authorization.json",
+      "integrity_sha256": "aae4b8378bcbeb3d3b9ca154ca5222833cb6129ebdb1a7d13c351669d9a1a4a2",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0132-self-validation.md",
+      "integrity_sha256": "4ffbd81b3835b6d751131359c37f79ae67d1dcd408b742027a6c6a32a151b2e5",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "git://cursor/aci-0132-print-scan-opening-ar@ae15e79fc5e28021c34614619938c10a1411b6d3/docs/adr/ADR-021-DEVICE-AGNOSTIC-PRINT-SCAN-AND-OPENING-AR.md",
+      "integrity_sha256": "b5c9f3f4d29b0f6919825852513eb74f2f1814987421f1e13e71d2d372e36fa1",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ADR-021 设备无关打印/扫码与期初应收导入口径",
+    "GET/PUT /v1/ops/device-map",
+    "GET/POST /v1/ops/print-jobs 与 retry",
+    "POST /v1/ops/barcode-scans",
+    "POST /v1/billing/opening-receivables",
+    "迁移 0018 ops_clinic_device_map / ops_print_attempt / ops_barcode_scan_attempt"
+  ],
+  "validation_summary": {
+    "targeted_tests": "clinic-ops + billing + authorization domain/routes PASS",
+    "full_tests": "Integration 549 tests PASS, 2 skipped; Doctor Web 26 tests PASS",
+    "typecheck": "PASS",
+    "eslint": "PASS",
+    "touched_file_prettier": "PASS",
+    "build": "PASS",
+    "dependency_audit": "NOT_RUN_NO_LOCKFILE_CHANGE"
+  },
+  "risk_and_fallback": "真实打印机/扫码枪与 Medplum/ERPNext 合成联调环境仍 NOT_PROVISIONED；未配置时 503 fail-closed，不编造打印成功、扫码命中或应收余额。未关闭 D-06B。未 merge、未 push、未部署。实施者未自我验收。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "由独立验证主体 antigravity@host 对提交 ae15e79fc5e28021c34614619938c10a1411b6d3 逐文件复核并签署 ValidationReport",
+      "确认设备映射拒绝厂商 SDK 且不绑定型号",
+      "确认打印重试不改写已签处方/库存/收费，扫码不自动发药收费",
+      "确认期初应收不是 Item Price 旁路或第二套账",
+      "确认未把本切片提升为 INTEGRATION-VERIFIED、设备 E2E 或关闭 D-06B"
+    ],
+    "blocked_by": [
+      "GATE-ACI0132-INDEPENDENT-REVIEW",
+      "真实打印机/扫码枪与 Medplum/ERPNext 合成联调环境 NOT_PROVISIONED"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0132-owner-execution-authorization.json",
+        "integrity_sha256": "aae4b8378bcbeb3d3b9ca154ca5222833cb6129ebdb1a7d13c351669d9a1a4a2",
+        "classification": "NO_PATIENT_DATA"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/cursor@host",
+      "integrity_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/antigravity@host",
+      "integrity_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/project_owner@ai-clinic-os",
+      "integrity_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED",
+    "attestation": "实施主体为 cursor@host，预定验证主体为 antigravity@host。实施者只出具自验证证据，未对自身高风险候选签发 ValidationReport 或最终验收。"
+  },
+  "integrity_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+}

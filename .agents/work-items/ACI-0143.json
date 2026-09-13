@@ -1,0 +1,83 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0143",
+  "title": "ACI-0143 员工登录能力当前基线重整",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "iam-audit",
+  "objective": "修复过期路线图，把历史 ACI-0108 的员工身份生命周期能力选择性重整到当前交付基线，并补齐生产持久身份装配与 Doctor Web OIDC PKCE 登录代码包。",
+  "non_goals": [
+    "不连接真实 Provider 或真实数据",
+    "不建设患者账户或患者端",
+    "不签署试点/上线门禁，不 merge、push 或 deploy"
+  ],
+  "allowed_paths": [
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**",
+    "services/integration/migrations/0019*.sql",
+    "services/integration/migrations/0020*.sql",
+    "services/integration/src/**identity*.ts",
+    "services/integration/src/app.ts",
+    "services/integration/src/app.authentication-audit.test.ts",
+    "services/integration/src/config.ts",
+    "services/integration/src/config.test.ts",
+    "services/integration/src/database/workspace-access-audit-repository.ts",
+    "services/integration/src/ports/workspace-access-audit-repository.ts",
+    "services/integration/src/routes/doctor-workspace.test.ts",
+    "services/integration/src/server.ts",
+    "apps/doctor-web/src/**",
+    ".env.example",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止信任调用方自报角色、tenant、clinic 或资格",
+    "禁止持久保存访问令牌、刷新令牌、TOTP 明文或邀请原始 token",
+    "禁止改写既有迁移或审计失败时放行",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "路线图与当前交付基线和真实阻塞一致",
+    "持久身份域、邀请、会话撤销、MFA 和审计失败关闭适配当前迁移历史",
+    "Doctor Web OIDC PKCE 登录/callback/退出和 bearer 注入具备正负向测试",
+    "质量、治理和敏感日志门禁通过",
+    "非 codex@host 独立复核后才能接受"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-final-acceptance.json",
+    "integrity_sha256": "3d900c5fea92ae957657171bfd4f174f97a0ee38fb3e1cd0603d0f35b2239f5b"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0143.json",
+    "integrity_sha256": "a0143e0100000000000000000000000000000000000000000000000000000003"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0143.json",
+    "integrity_sha256": "95417306e130ec65f893c822300ad2e50ddd407114faa469bcc2014fe39c1b19"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0143-independent-review.json",
+    "integrity_sha256": "750c33d5040c46c5ca5f1a64313329847e5b4297711f65c1bed628bced37c071"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-execution-authorization.json",
+    "integrity_sha256": "a0143e0100000000000000000000000000000000000000000000000000000001"
+  },
+  "dependencies": [
+    "ACI-0107",
+    "ACI-0138"
+  ],
+  "notes": "OWNER_ACCEPTED。VR-014301 PASS。干净 tip 33714c2（feat d5bf053，tree bbf48a65）已本地 ff-only 合入 delivery/dlv00-clean-baseline，并经所有者授权普通非强制同步至 origin@33714c2。未部署。实施者未自我验收。",
+  "integrity_sha256": "dea6e77873ff97949c3af08865056949e68c91241c5ccf7f7d26e0d9923ed4f7"
+}

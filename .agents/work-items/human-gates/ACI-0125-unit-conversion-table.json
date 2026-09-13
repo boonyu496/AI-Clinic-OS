@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0125-UNIT-CONVERSION-TABLE",
+  "work_item_id": "ACI-0125",
+  "state": "DEVELOPMENT_TEST_AUTHORIZED_PRODUCTION_ROWS_BLOCKED",
+  "approver_role": "PROJECT_OWNER_AND_PHARMACY_OPERATIONS_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "implementation_principal": "codex@vm",
+  "validation_principal": "antigravity@host",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Codex task to claim and execute ACI-0125",
+  "owner_instruction_summary": "批准，以上是否有采用标准盒-板-片单位换算？",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "implementation_authorization_scope": "SYNTHETIC_DEVELOPMENT_TEST_ONLY",
+  "approval_record": "repo://.agents/work-items/approvals/ACI-0125-owner-unit-conversion-authorization.json",
+  "required_decisions": [
+    "确认版本化单位换算表的责任人、来源和生效日期；真实条目必须按 tenant/clinic/ERP Item 显式登记，不得按单位名称全局猜测。",
+    "确认 factorToBase 语义：1 个采购或发药单位等于多少基础库存单位，因子使用正数十进制字符串，禁止二进制浮点。",
+    "确认只允许 purchaseUnit -> baseStockUnit 与 dispenseUnit -> baseStockUnit 的直接换算，禁止链式推导、名称推断或跨药品复用比例。",
+    "确认数量精度与舍入规则；建议 P0 不自动舍入，无法精确表示或不允许分拆的单位直接阻断。",
+    "确认缺失、重复冲突、非正因子、未知单位或过期版本的处置统一为 UNIT_CONVERSION_NOT_ESTABLISHED，不返回可发药结论。",
+    "提供或明确批准用于开发验收的去标识化合成换算条目；合成条目不得伪称为诊所真实药品包装信息。"
+  ],
+  "proposed_fail_closed_contract": {
+    "contractVersion": "aci0125-uom-conversion-v1",
+    "mappingScope": "TENANT_CLINIC_ERP_ITEM",
+    "canonicalDirection": "SOURCE_UNIT_TO_BASE_STOCK_UNIT",
+    "sourceUnitRoles": ["PURCHASE", "DISPENSE"],
+    "factorRepresentation": "POSITIVE_DECIMAL_STRING",
+    "chainedConversion": "FORBIDDEN",
+    "crossItemFactorReuse": "FORBIDDEN",
+    "implicitNameBasedConversion": "FORBIDDEN",
+    "automaticRounding": "FORBIDDEN",
+    "missingOrConflictingMapping": "UNIT_CONVERSION_NOT_ESTABLISHED",
+    "productionRows": "NOT_SUPPLIED",
+    "syntheticRows": "OWNER_APPROVED_FOR_AUTOMATED_TESTS_ONLY"
+  },
+  "note": "项目所有者已批准 development/test 的 Item 级盒/板/片换算契约与两组相异 SYNTHETIC_TEST_ONLY 比例。真实生产换算行仍未提供且须药房运营责任人逐 Item 批准；不授权连接真实 ERP、写库存、发药、merge、push 或 deploy。",
+  "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

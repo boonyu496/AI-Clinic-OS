@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0127",
+  "scope": "ACI-0127 发药库存扣减状态机与 ERPNext 过账 seam independent review VR-012701 PASS 后的项目所有者最终人工验收（exact commit 98e6699a0731b57dc7c3179aa2b938b72101561f）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-08T08:11:49+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "批准授权ACI-0127",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 是独立复核主体，本文件仅忠实记录项目所有者的明确书面验收决定；验收权属于 project_owner@ai-clinic-os，非由实施者或复核者自行决定。",
+  "candidate_base_commit": "c68b3bb0c1462517210de2a42e7fb76995cf3157",
+  "candidate_commit": "98e6699a0731b57dc7c3179aa2b938b72101561f",
+  "candidate_tree": "0b8d46b3d8b568cf329227ef6fef4d9496db0510",
+  "candidate_worktree": "C:/Temp/aci0127-stock-posting",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-012701",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0127-independent-review.json",
+      "integrity_sha256": "b294819ee10c4e8d999d681f8d5133b6361aff0dbe2c5122af5b303a1154febf",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 对 cursor@host 提交的 exact commit 98e6699 签发 VR-012701 PASS。实施 cursor@host、复核 antigravity@host、审批 project_owner@ai-clinic-os 三主体严格分离成立。",
+    "functional_evidence": "发药库存扣减状态机与 ERP/FHIR Outbox seam：仅 SIGNED 处方且已核验状态可扣库；核验成功初始状态 NOT_POSTED；过账状态机 POSTING -> POSTED/PARTIALLY_DISPENSED/RETURNED/CANCELLED；ERP 超时/未知先按同一 Idempotency-Key 查询，未知进入 PENDING_RECONCILIATION，绝不盲目二次扣减；FHIR 写入失败自动发起 ERP 反向补偿事务；单独管理员与 AI 扣库 403；护士不能签方；审计失败 503 fail-closed；前端签方、核验与扣库彻底三级解耦。隔离工作树全量 516 项测试、typecheck、ESLint、Prettier、build 通过。",
+    "evidence_level": "仅接受 TESTED / independent ValidationReport PASS；不提升为 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。",
+    "repository_state": "候选位于隔离分支 cursor/aci-0127-stock-posting@98e6699；本指令同时授权本地 ff-only 合入 delivery/dlv00-clean-baseline，不授权 push origin、部署或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "批准授权ACI-0127",
+  "boundaries": [
+    "签方、发药核验与库存扣减是独立动作；签署不能代替核验，核验不能代替扣库",
+    "ERPNext/Marley 仍是库存数量事实源；扣库记录及 Outbox 协调层不作为第二套库存账",
+    "单独 CLINIC_ADMIN 与 AI 主体禁止扣库或退药",
+    "护士有权核验发药与扣减库存，但严格禁止签署正式处方",
+    "ERP 结果未知时必须进入待对账，严禁盲目发起二次扣减；FHIR 失败必须执行 ERP 补偿",
+    "批次过期、隔离、召回、不足或负库存必须失败关闭",
+    "审计写入失败必须 fail-closed 抛出 503，不得假装成功",
+    "真实 ERPNext/Medplum 生产环境联调、PostgreSQL outbox 生产持久化表与 OIDC 生产鉴权尚未配置",
+    "既有 fast-uri 间接依赖公告仍须独立工单处理",
+    "本验收不构成 git push origin、部署、上线或生产临床使用授权"
+  ],
+  "integrity_sha256": "496aa4997a57456495d156c9d54224bca4f3474ffa7ae67300234e91ad792eb7"
+}

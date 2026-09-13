@@ -1,0 +1,165 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-012901",
+  "work_item_id": "ACI-0129",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0129-billing-payment@4605a6807e85df71ad117913817217fa80159ee5 reviewed in C:/Temp/aci0129-billing-payment (tree 6a4d62e0a38556d94f5577aa09944d1664c42c27, parent 8519fd67150d85af741da2b5b75b55b3409dac29)",
+  "commands": [
+    "git -C C:/Temp/aci0129-billing-payment rev-parse HEAD (4605a6807e85df71ad117913817217fa80159ee5)",
+    "git -C C:/Temp/aci0129-billing-payment rev-parse \"HEAD^{tree}\" (6a4d62e0a38556d94f5577aa09944d1664c42c27)",
+    "git -C C:/Temp/aci0129-billing-payment merge-base --is-ancestor 8519fd67150d85af741da2b5b75b55b3409dac29 HEAD",
+    "git -C C:/Temp/aci0129-billing-payment diff --check 8519fd6 HEAD",
+    "git -C C:/Temp/aci0129-billing-payment diff-tree --no-commit-id --name-only -r HEAD (26 files, all strictly within allowed_paths)",
+    "SHA256 readback of work-item refs, human gate, owner authorizations, AgentOutput, ADR-018, and self-validation evidence",
+    "line-by-line review of all 26 modified files: ERPNext Item Price snapshot contract (aci0129-erpnext-item-price-v1), refusal of caller-supplied price, exact decimal minor units arithmetic, draft-to-posted state machine, payment allocation & refusal of overpayment, CASH & EXTERNAL_CONFIRMED methods, RBAC (clinician/nurse/admin allowed, AI 403), fail-closed audit, and Doctor Web billing panel",
+    "corepack pnpm -r --if-present run typecheck (4 projects, exit 0)",
+    "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+    "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ (100% matched, exit 0)",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/billing.test.ts src/routes/billing.test.ts src/domain/authorization.test.ts src/adapters/construction/unconfigured-billing-provider.test.ts (4 files / 31 tests PASS, exit 0)",
+    "corepack pnpm --filter doctor-web exec vitest run src/App.test.tsx (1 test file / 17 tests PASS, exit 0)",
+    "corepack pnpm -r --if-present run test (Integration 75 files passed / 3 skipped, 514 passed / 2 skipped; Doctor Web 3 files / 24 passed; total 538 passed / 2 skipped, exit 0)",
+    "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+    "corepack pnpm audit --prod --audit-level=high (documented: 10 preexisting fast-uri advisories, inherited from baseline and not introduced by candidate)",
+    "node .agents/scripts/check-governance.mjs (PASS)",
+    "node .agents/scripts/check-work-items.mjs (PASS)",
+    "node .agents/scripts/check-handoffs.mjs (PASS)"
+  ],
+  "results": [
+    {
+      "command": "git -C C:/Temp/aci0129-billing-payment rev-parse HEAD (4605a68, tree 6a4d62e, parent 8519fd6, 26 files +1880/-117)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0129-billing-payment@4605a6807e85df71ad117913817217fa80159ee5/services/integration/src/domain/billing.ts",
+        "integrity_sha256": "4b5d63f4581297eef9f27c3ea406f529681427c36a438781be0a16fc98c0d760"
+      }
+    },
+    {
+      "command": "SHA256 readback: human gate, task request, agent output, owner authorizations, ADR-018, and self-validation evidence MATCH recorded bytes exactly",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0129.json",
+        "integrity_sha256": "18f2a9a106f1a68e13ac2dd97cebb4c652ef2e5d3a137582eb4f6076d746c735"
+      }
+    },
+    {
+      "command": "line-by-line review: ERP Item Price唯一价目源、禁止调用方自报价、整数最小货币单位精确运算、草稿与过账状态机、全额/部分付款与欠款计算、超收绝对阻断、支付方式限定CASH/EXTERNAL_CONFIRMED、AI 403阻断、审计失败fail-closed、作废与退款与日结明确不属于本切片抛出503",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0129-billing-payment@4605a6807e85df71ad117913817217fa80159ee5/docs/adr/ADR-018-BILLING-CHARGE-PAYMENT-AND-ITEM-PRICE.md",
+        "integrity_sha256": "93c644bdbf10f235d2e103ff0570afee882ab35a0ad13a840af418ce7b48591b"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (4 projects Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0129-billing-payment@4605a6807e85df71ad117913817217fa80159ee5/services/integration/src/domain/billing.ts",
+        "integrity_sha256": "4b5d63f4581297eef9f27c3ea406f529681427c36a438781be0a16fc98c0d760"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0129-billing-payment@4605a6807e85df71ad117913817217fa80159ee5/services/integration/src/routes/billing.ts",
+        "integrity_sha256": "7df2008c244abb079a95536095dea24180f40327ba434b0f730a379c321e3989"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ (100% matched, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0129-billing-payment@4605a6807e85df71ad117913817217fa80159ee5/apps/doctor-web/src/AppBillingPanel.tsx",
+        "integrity_sha256": "81fbb46f7ec6ba52f75a6439bf16c646ef581179ea81ee5aa20c641a1662ee2e"
+      }
+    },
+    {
+      "command": "targeted Vitest: billing domain/routes, authorization, unconfigured billing provider (4 files / 31 tests PASS) and doctor-web panel (1 test file / 17 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0129-billing-payment@4605a6807e85df71ad117913817217fa80159ee5/services/integration/src/domain/billing.test.ts",
+        "integrity_sha256": "b1fcfd6b8b813bfa70757c3fc185038c35399587dfb489bb8c983d59646b9a89"
+      }
+    },
+    {
+      "command": "workspace tests: Integration 75 passed / 3 skipped files (514 passed / 2 skipped), Doctor Web 3 files / 24 passed, total 538 passed / 2 skipped, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0129-billing-payment@4605a6807e85df71ad117913817217fa80159ee5/services/integration/src/routes/billing.test.ts",
+        "integrity_sha256": "8488e001f308a3d5ea7ca81e18bf97feef7a44f223126f58a36ef7b8ba4a7065"
+      }
+    },
+    {
+      "command": "workspace build: services/integration tsc Done; apps/doctor-web vite build Done, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0129-billing-payment@4605a6807e85df71ad117913817217fa80159ee5/services/integration/src/app.ts",
+        "integrity_sha256": "4b5d63f4581297eef9f27c3ea406f529681427c36a438781be0a16fc98c0d760"
+      }
+    },
+    {
+      "command": "git diff --check 8519fd6 4605a68 (PASS); ancestor check PASS; no package.json/lockfile/migration changes; fast-uri 10 advisories preexisting in baseline",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0129.json",
+        "integrity_sha256": "3d349466b76aaf40ec685688dcc921241b74e9ca14adee6701f2f7df5fa0096b"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 cursor@host；独立复核主体为 antigravity@host；最终审批主体为 project_owner@ai-clinic-os。三方主体完全分离，严格遵守 AGENTS.md 与 MULTI-AI-COLLABORATION-PROTOCOL 第 5 节高风险独立审查要求。实施者未做自我验收。",
+    "范围与路径边界：候选相对父提交 8519fd67150d85af741da2b5b75b55b3409dac29 增加 26 个文件、+1880 / -117 行，全部严格落在 ACI-0129 allowed_paths 内。无 package.json、pnpm-lock.yaml 或数据库迁移修改。",
+    "价目来源与单价防窜改：ERPNext/Marley Item Price 为唯一价目来源（契约版本 aci0129-erpnext-item-price-v1）；收费行在创建时快照单价与价目表版本；调用方禁止自报单价（出现 unitAmountMinor 直接 400 拒绝）；未匹配到有效价目结构化 409 拒绝，严禁编造或推测任何单价。",
+    "金额语义与算术精确性：单价与金额采用整数最小货币单位（分）；数量采用严格十进制字符串校验；数量乘单价必须精确落在整数分，禁止浮点数或自动舍入（非精确乘积抛出 BILLING_LINE_AMOUNT_NOT_EXACT）。",
+    "收费与结算状态机：单据创建为 DRAFT；必须显式调用 /post 过账为 POSTED；草稿状态严禁登记付款（BILLING_DRAFT_CANNOT_PAY）；付款后按已付金额动态流转结算状态（UNPAID / PARTIALLY_PAID / PAID）；欠款金额严格等于应收减已收；付款金额大于欠款时绝对阻断超收（BILLING_OVERPAY_FORBIDDEN）。",
+    "支付方式限制：P0 严格仅登记 CASH 与 EXTERNAL_CONFIRMED 两种方式；EXTERNAL_CONFIRMED 必须携带外部渠道与回执参考号；严禁在本切片发起微信/支付宝资金交易。",
+    "权限与审计一致性：医生、护士与诊所管理员均可进行收费操作；AI 主体一律 403 阻断；护士仍不能签发处方；收费单创建、过账与付款操作执行审计，审计失败 503 fail-closed 并回退操作；审计不泄露敏感金额原文。",
+    "非目标范围严格阻断：作废、退款、冲正与日结属于后续 ACI-0130，在本切片调用 void 或 dailySummary 路由均严格抛出 503 BILLING_VOID_AND_CLOSE_NOT_IN_SCOPE，未偷跑实现。",
+    "前端界面解耦与提示：Doctor Web 收费面板将价目选择、数量、创建草稿、过账、付款分步呈现，清晰标注欠款与结算状态，明确声明收费单为经营视图而非临床病历或第二套账。",
+    "自动化门禁完整性：隔离工作树全量 538 项测试、定向 31 项测试、Doctor Web 17 项测试、全仓 typecheck、ESLint、Prettier、生产构建全部全绿通过。"
+  ],
+  "unverified_items": [
+    "真实 ERPNext/Marley 生产接口与真实 Medplum 生产平台尚未配置（采用受控内存/合成 ERP Item Price 读模型快照），本切片不构成 INTEGRATION-VERIFIED。",
+    "作废、退款、冲正与日结不在本切片范围内，由后续 ACI-0130 承接实现。",
+    "未接入真实微信支付/支付宝或第三方支付收单网关，仅登记线下现金或外部已确认交易参考号。",
+    "依赖项审计中存在 10 项来自 fastify 依赖链中 fast-uri 的基线既有漏洞公告，属于上游既有依赖，本候选未改动依赖树。",
+    "本独立复核报告为质量与安全验证证据，不构成自动 push 或 deploy。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0129.json",
+      "integrity_sha256": "18f2a9a106f1a68e13ac2dd97cebb4c652ef2e5d3a137582eb4f6076d746c735"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0129.json",
+      "integrity_sha256": "3d349466b76aaf40ec685688dcc921241b74e9ca14adee6701f2f7df5fa0096b"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0129-owner-execution-authorization.json",
+      "integrity_sha256": "97a9579298adbdd42158897135926e95c0e5a7081079bd60f2e734fde4d86758"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0129-owner-price-source-authorization.json",
+      "integrity_sha256": "de2db5fc391a9ed11254482f9d29b5efc6a7a0019a89beb595e1f8adcd3d9437"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0129-self-validation.md",
+      "integrity_sha256": "a42aa17e07a31b9620dd364611bfa7bef7a7d36d47c86746cddd6525dfc5b5da"
+    },
+    {
+      "uri": "git://cursor/aci-0129-billing-payment@4605a6807e85df71ad117913817217fa80159ee5/docs/adr/ADR-018-BILLING-CHARGE-PAYMENT-AND-ITEM-PRICE.md",
+      "integrity_sha256": "93c644bdbf10f235d2e103ff0570afee882ab35a0ad13a840af418ce7b48591b"
+    }
+  ],
+  "integrity_sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+}

@@ -8,13 +8,36 @@
 
 ```powershell
 docker compose --env-file .env -f infra/docker/compose.dev.yml up -d
-pnpm --filter @ai-clinic/integration run db:migrate
-pnpm dev
+corepack pnpm --filter @ai-clinic/integration run db:migrate
+corepack pnpm dev
 ```
 
 `docker compose ... config` 必须在提交前通过。开发凭据不得复用于共享、试点或生产环境。
 
 `MEDPLUM_BASE_URL`、`MEDPLUM_CLIENT_ID`、`MEDPLUM_CLIENT_SECRET` 必须同时配置；留空时 Integration 仍提供 liveness，但 readiness 返回 `503`，Patient/Encounter 路由保持关闭。`DATABASE_URL` 仅用于 Integration 迁移/仓储，不承载 Patient 主数据。
+
+日常开发前滚仍使用 `corepack pnpm --filter @ai-clinic/integration run db:migrate`。ACI-0135 另提供最小迁移实验室（无宿主端口、合成数据）：
+
+```powershell
+corepack pnpm test:migration-lab
+node scripts/migration-lab/run-migration-lab.mjs
+```
+
+自测不需要 Docker。实际实验室会应用当前共享 SQL、证明幂等重放、故意失败事务回滚、校验和冲突失败关闭，并报告工作层对账缺口；它不改写已共享迁移，不自动修复映射，也不授权 D-06A 真实数据迁移。
+
+## 本机合成联调实验室（ACI-0139 / ACI-0144）
+
+仅用于合成数据。与日常 `compose.dev.yml` 隔离，主机端口偏移，避免抢占 5432/6379。ACI-0144 增加 loopback HTTPS 员工 OIDC（Dex + Caddy），以满足 `OidcVerifiedIdentityResolver` 的 HTTPS issuer 要求。这不是云部署，也不是 `clinic-preview.boonai.cn`。
+
+```powershell
+copy infra\docker\integration-lab.env.example .env.integration-lab
+node infra/docker/prepare-integration-lab.mjs
+docker compose --env-file .env.integration-lab -f infra/docker/compose.integration-lab.yml up -d
+node infra/docker/bootstrap-integration-lab.mjs
+corepack pnpm --filter @ai-clinic/integration exec vitest run src/testing/live
+```
+
+`.env.integration-lab`、Medplum ClientApplication 密钥和 `infra/docker/.integration-lab-certs/` 不得入库。本实验室不是生产 Medplum、不是公网身份提供方，也不是浏览器 E2E。ERPNext/Marley 仍见 `infra/docker/erpnext-lab/README.md`（`NOT_PROVISIONED`）。
 
 ## P0 试点边界
 
@@ -30,3 +53,60 @@ pnpm dev
 - AI/ASR/知识服务降级演练。
 
 当前 compose 文件不是生产模板。
+
+## ACI-0134 安全与恢复基线
+
+`infra/security/deployment-security-baseline.json` 是可机检的 development/test 契约，不是生产配置或安全签字：
+
+- 外部入口只允许 TLS 1.2/1.3，明文 HTTP 只能重定向；证书和私钥必须由运行时托管 secret 文件注入，仓库、镜像层、浏览器存储和普通日志禁止承载 secret；
+- secret 必须具备 `CREATED → ACTIVE → ROTATING → REVOKED → DESTROYED` 生命周期，轮换需重叠验证，撤销/销毁需保留不含 secret 值的证据；
+- 当前开发与合成联调 Compose 的宿主端口全部显式绑定 `127.0.0.1`。数据库、Redis、Medplum 实验室端口、MinIO API/控制台不得直接成为公网入口；
+- `infra/security/nginx.pilot.conf.template` 仅冻结反向代理契约。没有已批准域名、托管证书、固定镜像 digest、私有网络和安全责任人验收时不得启用为生产入口。
+
+静态及负向门禁：
+
+```powershell
+corepack pnpm validate:deployment-security
+corepack pnpm scan:loopback-ports
+```
+
+端口扫描器强制限制在 loopback；其结果只证明执行时该工作站所扫端口，不能替代云防火墙、互联网边界或生产主机扫描。
+
+## 备份与恢复演练
+
+暂定目标保持关键数据 `RPO ≤ 15 分钟`、核心临床可用性 `RTO ≤ 4 小时`。`infra/operations/recovery-lab/` 提供不含患者数据的 PostgreSQL 隔离实验室：内存生成凭据和 AES-256-GCM 测试密钥，生成 `pg_dump`、加密、完整性校验、恢复到第二实例、逐行散列比对、测量 RPO/RTO，随后删除容器、卷、密钥和备份文件。
+
+```powershell
+corepack pnpm test:recovery-drill
+node infra/operations/recovery-lab/run-recovery-drill.mjs
+```
+
+第一条只运行无需 Docker 的负向/密码学自测。第二条需要本机 Docker，并输出不含凭据的 JSON。即使合成实验室通过，也不能证明 Medplum、ERPNext/Marley、MinIO、异地副本、生产 KMS、真实证书续期或生产拓扑恢复；恢复后必须由授权人员完成临床/库存/财务对账，再人工批准恢复写入。
+
+## 纸质连续性与试点监控（ACI-0137）
+
+系统不可写时走 `docs/18-PAPER-CONTINUITY.md`；试点值班看 `docs/19-PILOT-MONITOR.md`。可机检配置在 `infra/operations/pilot-monitor/`：
+
+```powershell
+corepack pnpm test:pilot-monitor
+```
+
+该门禁证明纸质单据与监控信号存在、禁止在第 13.1 节签字前启动试点、禁止真实身份入看板、禁止纸质自动过账。它不是受控真实试点，也不是生产监控平台。
+
+## 上线与回退决策包（ACI-0138）
+
+从试点转正式生产看 `docs/20-GO-LIVE-ROLLBACK.md`。可机检配置在 `infra/operations/go-live-decision/`：
+
+```powershell
+corepack pnpm test:go-live-decision
+```
+
+该门禁证明第 13.2 节条件与回退动作存在，并在缺少三方「正式上线签字」时失败关闭。它不是生产启用，也不是 `PRODUCTION-READY`。
+
+## 合成云测试主机（两台小机器）
+
+前期测试拆成临床机 + 经营机，**不是**生产拓扑。登录端口、密钥路径、已部署路径、禁令和后续 ERP 安装约定见：
+
+[`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`](./15-SYNTHETIC-CLOUD-TEST-HOSTS.md)
+
+任何 AI 云上 SSH/维护/部署前必须先读该文。私钥不得入库。

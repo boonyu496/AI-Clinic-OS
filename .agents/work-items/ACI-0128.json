@@ -1,0 +1,88 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0128",
+  "title": "ACI-0128 发药标签打印与合规说明书展示",
+  "construction_phase": "SAFETY",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "dispense-financial-reconciliation",
+  "objective": "按已批准的领取并执行指令实现 DISP-01 ACI-0128：已核验且已扣库发药的用药标签打印、合规说明书只读展示，以及打印前对过期/隔离/召回/零净发数量的阻断。",
+  "non_goals": [
+    "不连接真实 ERPNext/Marley 或真实 Medplum 生产环境",
+    "不把合成 ERP 快照标为 INTEGRATION-VERIFIED",
+    "不实现收费、换批次或专用标签机 SDK",
+    "不 merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/dispens*.ts",
+    "services/integration/src/domain/authorization*.ts",
+    "services/integration/src/domain/clinical-safety-regression.suite.test.ts",
+    "services/integration/src/domain/inventory*.ts",
+    "services/integration/src/domain/stock-posting*.ts",
+    "services/integration/src/domain/prescription-print.ts",
+    "services/integration/src/routes/dispens*.ts",
+    "services/integration/src/ports/**",
+    "services/integration/src/adapters/knowledge/**",
+    "services/integration/src/adapters/dispensing/**",
+    "services/integration/src/adapters/erpnext/**",
+    "services/integration/src/app.ts",
+    "apps/doctor-web/src/**",
+    "docs/adr/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "未签署、未核验、未扣库或过期/隔离/召回批次打印标签",
+    "缺字段时编造批号、效期或说明书正文",
+    "把说明书写入患者病历",
+    "AI 或单独管理员打印标签",
+    "实施者对自己的高风险候选做最终验收"
+  ],
+  "acceptance_criteria": [
+    "仅已核验且净发数量大于零的 SIGNED 处方可打印标签",
+    "过期/隔离/召回/待对账/零净发阻断；管理员/AI 403",
+    "说明书只读且 isPatientRecord=false；未许可弃答",
+    "打印失败不回滚库存；审计失败 fail-closed",
+    "由非实施者出具独立 ValidationReport 后方可提交所有者验收"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0128-owner-final-acceptance.json",
+    "integrity_sha256": "7784a03f5702392c40d5fd62fbb3956d46e0d10e576409800b5f0d43a711c426"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0128.json",
+    "integrity_sha256": "a561f39ec769aff36adf7b5599017591bf6021f832602ec7de88f71eca75900e"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0128-owner-execution-authorization.json",
+    "integrity_sha256": "4e319e5cb25cb8ccc1ff39483877d025ff77ff5a3eac338c666ca99f5066aaea"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0128.json",
+    "integrity_sha256": "1e95cbf5573607f12b204c765c9f390934ce9bb7dc9d6c75177af035dc1a7332"
+  },
+  "dependencies": [
+    "ACI-0127"
+  ],
+  "notes": "已通过 VR-012801 独立复核（PASS）并获项目所有者最终人工验收与合入授权；候选 exact commit 8519fd67150d85af741da2b5b75b55b3409dac29（tree 80b8c5d8391bc5c5e0053b2d9738b43b99e82136）已本地 ff-only 合入 delivery/dlv00-clean-baseline。未 push origin，未部署。",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0128-independent-review.json",
+    "integrity_sha256": "07c762e441ef62e45938d103b82045ca731c8636562525f56475f47d7f5246b8"
+  },
+  "integrity_sha256": "6666666666666666666666666666666666666666666666666666666666666666"
+}

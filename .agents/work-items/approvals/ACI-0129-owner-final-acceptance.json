@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0129",
+  "scope": "ACI-0129 收费单据与全额/部分付款欠款 independent review VR-012901 PASS 后的项目所有者最终人工验收（exact commit 4605a6807e85df71ad117913817217fa80159ee5）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-08T11:06:59+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "请对ACI-0129进行复审，并且我批准授权，并告诉我下一步做什么",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 是独立复核主体，本文件仅忠实记录项目所有者的明确书面验收决定；验收权属于 project_owner@ai-clinic-os，非由实施者或复核者自行决定。",
+  "candidate_base_commit": "8519fd67150d85af741da2b5b75b55b3409dac29",
+  "candidate_commit": "4605a6807e85df71ad117913817217fa80159ee5",
+  "candidate_tree": "6a4d62e0a38556d94f5577aa09944d1664c42c27",
+  "candidate_worktree": "C:/Temp/aci0129-billing-payment",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-012901",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0129-independent-review.json",
+      "integrity_sha256": "3936aa22d2b4af52a7848019240656af0a4e11b870c97a445698144f27dbc23b",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 对 cursor@host 提交的 exact commit 4605a68 签发 VR-012901 PASS。实施 cursor@host、复核 antigravity@host、审批 project_owner@ai-clinic-os 三主体严格分离成立。",
+    "functional_evidence": "收费单据与全额/部分付款欠款：单价唯一来源于 ERPNext Item Price 快照（契约版本 aci0129-erpnext-item-price-v1）；禁止调用方自报单价；整数最小货币单位精确运算，禁止浮点数或自动舍入；创建单据为 DRAFT，过账后为 POSTED 才能登记付款；付款按已付金额动态流转结算状态（UNPAID / PARTIALLY_PAID / PAID），欠款等于应收减已收，绝对阻断超收；支付方式限制 CASH 与 EXTERNAL_CONFIRMED；医生、护士与管理员均可收费，AI 403 阻断；审计失败 503 fail-closed；作废/退款/日结不在本切片，调用返回 503 BILLING_VOID_AND_CLOSE_NOT_IN_SCOPE。隔离工作树全量 538 项测试、typecheck、ESLint、Prettier、build 通过。",
+    "evidence_level": "仅接受 TESTED / independent ValidationReport PASS；不提升为 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。",
+    "repository_state": "候选位于隔离分支 cursor/aci-0129-billing-payment@4605a68；本指令同时授权本地 ff-only 合入 delivery/dlv00-clean-baseline，不授权 push origin、部署或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "请对ACI-0129进行复审，并且我批准授权，并告诉我下一步做什么",
+  "boundaries": [
+    "ERPNext Item Price 为收费项目唯一价目来源，严禁调用方自报单价或维护本地第二套价目",
+    "金额与单价必须采用整数最小货币单位精确表示，严禁二进制浮点数与自动舍入",
+    "草稿单据严禁登记付款，必须显式过账为 POSTED",
+    "严禁超收，付款金额不得大于当前欠款",
+    "P0 严格仅支持登记现金或外部已确认的支付结果，严禁在本切片发起第三方资金交易",
+    "单独 CLINIC_ADMIN 与医护人员可操作收费，但严格禁止 AI 角色收费，护士仍禁止签发处方",
+    "收费审计写入失败必须 fail-closed 抛出 503",
+    "作废、退款、冲正与日结明确不属于本切片，由 ACI-0130 承接",
+    "真实 ERPNext 合成联调环境仍 NOT_PROVISIONED，不得声称 INTEGRATION-VERIFIED",
+    "本验收不构成 git push origin、部署、上线或生产临床使用授权"
+  ],
+  "integrity_sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+}

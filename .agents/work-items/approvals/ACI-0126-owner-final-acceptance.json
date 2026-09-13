@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0126",
+  "scope": "ACI-0126 发药核验状态机与 SOLO/护士发药制度 independent review VR-012601 PASS 后的项目所有者最终人工验收（exact commit c68b3bb0c1462517210de2a42e7fb76995cf3157）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-07T23:55:00+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "批准 ACI-0126 最终人工验收并授权合入 delivery/dlv00-clean-baseline",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 是独立复核主体，本文件仅忠实记录项目所有者的明确书面验收决定；验收权属于 project_owner@ai-clinic-os，非由实施者或复核者自行决定。",
+  "candidate_base_commit": "6d55ac6576702130e9bda859f093c86ee5604032",
+  "candidate_commit": "c68b3bb0c1462517210de2a42e7fb76995cf3157",
+  "candidate_tree": "afced747c514956f0da4b70857f113e6b38b0600",
+  "candidate_worktree": "C:/Temp/aci0126-dispense-verify",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-012601",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0126-independent-review.json",
+      "integrity_sha256": "76da549c07e0e47d2655070de7a0a6751db6fa589e42ca3b3ac1d3a0a5c7beeb",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 对 cursor@host 提交的 exact commit c68b3bb 签发 VR-012601 PASS。实施 cursor@host、复核 antigravity@host、审批 project_owner@ai-clinic-os 三主体严格分离成立。",
+    "functional_evidence": "发药核验状态机与二次核验：仅已签署 SIGNED 处方进入 READY_TO_VERIFY，成功后进入 VERIFIED_AWAITING_STOCK_POSTING；草稿、AI 草稿、已拒绝阻断；SOLO 医生 SELF_DISPENSE_VERIFIED 与护士 NURSE_DISPENSE_VERIFIED 分离；护士不能签方；单独管理员与 AI 发药 403；FEFO 排除过期/隔离/召回/不足批次；审计失败 503 fail-closed；stockPostingStatus 恒为 DEFERRED_TO_ACI0127，stockMutated 恒为 false，未扣库存；前端签署与发药分离按钮及二次确认复选框。隔离工作树全量 502 项测试、typecheck、ESLint、Prettier、build 通过。",
+    "evidence_level": "仅接受 TESTED / independent ValidationReport PASS；不提升为 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。",
+    "repository_state": "候选位于隔离分支 cursor/aci-0126-dispense-verify@c68b3bb；本指令同时授权本地 ff-only 合入 delivery/dlv00-clean-baseline，不授权 push origin、部署或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "批准 ACI-0126 最终人工验收并授权合入 delivery/dlv00-clean-baseline",
+  "boundaries": [
+    "签方与发药是独立动作；签署不能代替发药，发药不能代替签方",
+    "ERPNext/Marley 仍是库存数量事实源；本次发药核验不扣减库存、不预留、不改库存余额（stockMutated: false）",
+    "单独 CLINIC_ADMIN 与 AI 主体禁止发药",
+    "护士可以核验已签署处方发药，但严格禁止签发处方",
+    "批次过期、隔离、召回、不足或单位换算未建立时必须失败关闭，不允许负库存",
+    "审计写入失败必须 fail-closed 抛出 503，不得假装成功",
+    "真实 ERPNext 扣库推迟至 ACI-0127；本切片核验记录仅为开发测试工作层",
+    "既有 fast-uri 间接依赖公告仍须独立工单处理",
+    "本验收不构成 git push origin、部署、上线或生产临床使用授权"
+  ],
+  "integrity_sha256": "e5ad1e374eaedd9ae741033d51c7ff8d680d9a07d85157635d6015decd7aeca2"
+}

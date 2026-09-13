@@ -1,0 +1,159 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-012701",
+  "work_item_id": "ACI-0127",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0127-stock-posting@98e6699a0731b57dc7c3179aa2b938b72101561f reviewed in C:/Temp/aci0127-stock-posting (tree 0b8d46b3d8b568cf329227ef6fef4d9496db0510, parent c68b3bb0c1462517210de2a42e7fb76995cf3157)",
+  "commands": [
+    "git -C C:/Temp/aci0127-stock-posting rev-parse HEAD (98e6699a0731b57dc7c3179aa2b938b72101561f)",
+    "git -C C:/Temp/aci0127-stock-posting rev-parse HEAD^{tree} (0b8d46b3d8b568cf329227ef6fef4d9496db0510)",
+    "git -C C:/Temp/aci0127-stock-posting merge-base --is-ancestor c68b3bb0c1462517210de2a42e7fb76995cf3157 98e6699a0731b57dc7c3179aa2b938b72101561f",
+    "git -C C:/Temp/aci0127-stock-posting diff --check c68b3bb0c1462517210de2a42e7fb76995cf3157 98e6699a0731b57dc7c3179aa2b938b72101561f",
+    "git -C C:/Temp/aci0127-stock-posting diff-tree --no-commit-id --name-only -r 98e6699a0731b57dc7c3179aa2b938b72101561f (28 files, all within allowed_paths)",
+    "SHA256 readback of work-item refs, human gate, owner authorizations, AgentOutput, ADR-016, and self-validation evidence",
+    "line-by-line review of all 28 modified files: stock posting state machine, ERP writer outbox seam, query on unknown outcome, compensation on FHIR failure, fail-closed audit, negative stock prevention, and separated UI buttons",
+    "corepack pnpm -r --if-present run typecheck (4 projects, exit 0)",
+    "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+    "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ (100% matched, exit 0)",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/stock-posting.test.ts src/routes/stock-posting.test.ts src/domain/dispensing.test.ts src/routes/dispensing.test.ts src/domain/clinical-safety-regression.suite.test.ts (5 files / 29 tests PASS, exit 0)",
+    "corepack pnpm --filter doctor-web exec vitest run src/AppPrescriptionPanel.test.tsx (1 test PASS, exit 0)",
+    "corepack pnpm -r --if-present run test (Integration 71 files passed / 3 skipped, 493 passed / 2 skipped; Doctor Web 3 files / 23 passed; total 516 passed / 2 skipped, exit 0)",
+    "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+    "corepack pnpm audit --prod --audit-level=high (documented: 10 preexisting fast-uri advisories, inherited from baseline and not introduced by candidate)",
+    "node .agents/scripts/check-governance.mjs (PASS)",
+    "node .agents/scripts/check-work-items.mjs (PASS)",
+    "node .agents/scripts/check-handoffs.mjs (PASS)"
+  ],
+  "results": [
+    {
+      "command": "git -C C:/Temp/aci0127-stock-posting rev-parse HEAD (98e6699, tree 0b8d46b, parent c68b3bb, 28 files +3129/-21)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0127-stock-posting@98e6699a0731b57dc7c3179aa2b938b72101561f/services/integration/src/domain/stock-posting.ts",
+        "integrity_sha256": "3000c721b6d79101f28744f14ac9c0c2601a8789e6badab0d1c847380f69cdc8"
+      }
+    },
+    {
+      "command": "SHA256 readback: human gate, task request, agent output, owner authorization, ADR-016, and self-validation evidence MATCH recorded bytes exactly",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0127.json",
+        "integrity_sha256": "2caf0d29279ae7e6ae767de23d458343c2f55f567ec0ec0b48181f029e3c82c1"
+      }
+    },
+    {
+      "command": "line-by-line review: 发药库存扣减状态机、ERP写Outbox seam、超时查询避免二次扣减、FHIR失败ERP反向补偿、未知结果待对账、负库存与过期隔离阻断、审计失败fail-closed、前端扣库按钮独立分离",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0127-stock-posting@98e6699a0731b57dc7c3179aa2b938b72101561f/docs/adr/ADR-016-STOCK-POSTING-AND-ERP-FHIR-IDEMPOTENT-SEAM.md",
+        "integrity_sha256": "c19db8457fdc551b3a999ce9d6241b571b0f4d4833b68f5982bd3a2e24f9e39f"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (4 projects Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0127-stock-posting@98e6699a0731b57dc7c3179aa2b938b72101561f/services/integration/src/ports/stock-posting.ts",
+        "integrity_sha256": "61b1be0462dc3a73c1d957eb0506eb6f499e917d5ea1385489f647900b95764d"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0127-stock-posting@98e6699a0731b57dc7c3179aa2b938b72101561f/services/integration/src/routes/stock-posting.ts",
+        "integrity_sha256": "382d955eb8e7070980ddf3c45796191ebafcbd28d2402908cc0e47c6999e6756"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ (100% matched, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0127-stock-posting@98e6699a0731b57dc7c3179aa2b938b72101561f/apps/doctor-web/src/AppPrescriptionPanel.tsx",
+        "integrity_sha256": "7d76ef0adb190b6833ea983c7cc1425cf806a0368173220f19ceeae77e665624"
+      }
+    },
+    {
+      "command": "targeted Vitest: stock-posting domain/routes, dispensing domain/routes, clinical-safety suite (5 files / 29 tests PASS) and doctor-web panel (1 test PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0127-stock-posting@98e6699a0731b57dc7c3179aa2b938b72101561f/services/integration/src/domain/stock-posting.test.ts",
+        "integrity_sha256": "3db6522cbb415a7cf9f1406e1ccb9fc769fe31885f8c8535fe6f6345ec437c35"
+      }
+    },
+    {
+      "command": "workspace tests: Integration 71 passed / 3 skipped files (493 passed / 2 skipped), Doctor Web 3 files / 23 passed, total 516 passed / 2 skipped, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0127-stock-posting@98e6699a0731b57dc7c3179aa2b938b72101561f/services/integration/src/domain/clinical-safety-regression.suite.test.ts",
+        "integrity_sha256": "f25e7ca70c3ce447192ca1f8ea4b01e3b5e40e676d16cc364fb6ceb7d3f231f8"
+      }
+    },
+    {
+      "command": "workspace build: services/integration tsc Done; apps/doctor-web vite build Done, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0127-stock-posting@98e6699a0731b57dc7c3179aa2b938b72101561f/services/integration/src/app.ts",
+        "integrity_sha256": "ec74db84cfa976df47c87c95a02524a8fc3aebf90b9b3f3e2b20bf44a530eb76"
+      }
+    },
+    {
+      "command": "git diff --check c68b3bb 98e6699 (PASS); ancestor check PASS; no package.json/lockfile/migration changes; fast-uri 10 advisories preexisting in baseline",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0127.json",
+        "integrity_sha256": "07044448b53a2c6de46b2934432b437485c73104a379c46f09a6e0013ae484a4"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 cursor@host；独立复核主体为 antigravity@host；最终审批主体为 project_owner@ai-clinic-os。三方主体完全分离，严格遵守 AGENTS.md 与 MULTI-AI-COLLABORATION-PROTOCOL 第 5 节高风险独立审查要求。实施者未做自我验收。",
+    "范围与路径边界：候选相对父提交 c68b3bb0c1462517210de2a42e7fb76995cf3157 增加 28 个文件、+3129 / -21 行，全部严格落在 ACI-0127 allowed_paths 内。无 package.json、pnpm-lock.yaml 或数据库迁移修改。",
+    "发药库存扣减状态机：核验成功后由 DEFERRED_TO_ACI0127 改为初始状态 NOT_POSTED；过账记录由 POSTING 进入 POSTED、PARTIALLY_DISPENSED、RETURNED、CANCELLED、FAILED、COMPENSATED 或 PENDING_RECONCILIATION；未核验、未签署处方绝对阻断扣库。",
+    "ERPNext 与 FHIR Outbox 协调：单一写 seam POST /v1/encounters/:encounterId/stock-postings 以 operation=DEDUCT|RETURN|CANCEL_REMAINDER 表达；先落记录再写 ERP；ERP 超时/未知时按同一 Idempotency-Key 先查询，不得盲目重复扣减；未知结果进入 PENDING_RECONCILIATION 并返回 503 STOCK_POSTING_OUTCOME_UNKNOWN；ERP 成功且 FHIR MedicationDispense 成功才算完成，FHIR 失败自动发起 ERP 反向补偿事务。",
+    "数量账与退药/撤销剩余：多批次已核验数量减去净扣减精确维护剩余；部分发药必须选择原因代码；退药必须关联既有成功扣减记录，校验退药数量不超该次扣减净额，且通过 ERP 反向事务不直接改余额；撤销未发剩余后阻断后续扣减。",
+    "权限与审计一致性：扣库权限复用 DISPENSE_VERIFY（限医生与护士）；单独 CLINIC_ADMIN 与 AI 主体扣库一律返回 403 DISPENSE_ACCESS_FORBIDDEN；护士仍不能签方；审计码为 DISPENSE_STOCK_POST / DISPENSE_STOCK_RETURN / DISPENSE_STOCK_CANCEL，HMAC operationId 贯通 ATTEMPTED / SUCCEEDED / FAILED / OUTCOME_UNKNOWN；审计失败 503 fail-closed。",
+    "前端界面彻底解耦：Doctor Web PrescriptionPanel 中「确认库存扣减」、「部分发药扣减」、「退药入库」、「撤销未发剩余」做成与「签署正式处方」及「确认发药核验」完全解耦的独立按钮；未核验或未勾选确认复选框时扣库按钮严格禁用。",
+    "自动化门禁完整性：候选工作树中定向 29 项测试、全量 516 项测试、全仓 typecheck、ESLint、Prettier、生产构建均全绿通过。"
+  ],
+  "unverified_items": [
+    "真实 ERPNext/Marley 生产接口与真实 Medplum MedicationDispense 生产平台尚未配置（采用受控内存 writer/outbox 与 Gateway seam），本切片不构成 INTEGRATION-VERIFIED。",
+    "未验证真实 PostgreSQL outbox 表持久化（当前开发测试环境采用工作层内存仓储），未配置仓储时安全返回 503。",
+    "未进行真实 OIDC 生产鉴权运行时、标签打印（推迟至 ACI-0128）、收费、换批次、盘点调整、真实浏览器端 E2E 或生产部署验证。",
+    "全项目 pnpm audit 存在 10 项来自 fastify 间接依赖 fast-uri 的既有漏洞公告，属于基线既有依赖，本候选未改动依赖树。",
+    "本独立复核报告为质量与安全验证证据，不构成自动 merge、push 或 deploy。最终验收与合入授权须由项目所有者 project_owner@ai-clinic-os 签署。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0127.json",
+      "integrity_sha256": "2caf0d29279ae7e6ae767de23d458343c2f55f567ec0ec0b48181f029e3c82c1"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0127.json",
+      "integrity_sha256": "07044448b53a2c6de46b2934432b437485c73104a379c46f09a6e0013ae484a4"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0127-owner-execution-authorization.json",
+      "integrity_sha256": "e231490275a0438915f83cbb090774befee9db6c095e842b8bad53a6c828d01e"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0127-self-validation.md",
+      "integrity_sha256": "73e8c00ce9f587bd3e35d8f09b40ddccfcaff42355785462006dc6743f823289"
+    },
+    {
+      "uri": "git://cursor/aci-0127-stock-posting@98e6699a0731b57dc7c3179aa2b938b72101561f/docs/adr/ADR-016-STOCK-POSTING-AND-ERP-FHIR-IDEMPOTENT-SEAM.md",
+      "integrity_sha256": "c19db8457fdc551b3a999ce9d6241b571b0f4d4833b68f5982bd3a2e24f9e39f"
+    }
+  ],
+  "integrity_sha256": "9b2ad29752ca3687fe29c42899c1d0370919fed9d5a55f80d7eb28e9169889c0"
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0126",
+  "title": "ACI-0126 发药核验状态机与 SOLO/护士发药制度",
+  "construction_phase": "SAFETY",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "dispense-financial-reconciliation",
+  "objective": "按已批准的 aci0126-dispense-policy-v1 实现 DISP-01 ACI-0126：SOLO 签方后二次核验自助发药、护士对已签署处方发药、幂等协调。不扣库存。",
+  "non_goals": [
+    "不实现部分发药、退药、撤销、ERP 库存扣减或标签打印",
+    "不让 AI、单独管理员或未签署处方发药",
+    "不 merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/dispens*.ts",
+    "services/integration/src/domain/authorization*.ts",
+    "services/integration/src/domain/clinical-safety-regression.suite.test.ts",
+    "services/integration/src/routes/dispens*.ts",
+    "services/integration/src/ports/**",
+    "services/integration/src/adapters/dispensing/**",
+    "services/integration/src/app.ts",
+    "apps/doctor-web/src/**",
+    "docs/adr/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "建立绕过二次核验的快捷发药路径",
+    "把签方、保存或安全检查当作发药",
+    "允许未签署、AI 草稿、已取消、过期/隔离/召回或管理员/AI 发药",
+    "在审计失败时把发药标为成功",
+    "在本批次开始扣库存或连接真实 ERP",
+    "实施者对自己的高风险候选做最终验收"
+  ],
+  "acceptance_criteria": [
+    "仅 SIGNED 未取消且范围内处方可进入发药核验",
+    "SOLO 医生必须在签方后另做发药二次核验并产生 SELF_DISPENSE_VERIFIED",
+    "护士可发已签署处方并产生 NURSE_DISPENSE_VERIFIED，但不得签方",
+    "单独 CLINIC_ADMIN 与 AI 发药 403；过期/隔离/召回/不足阻断；负库存默认禁止",
+    "审计失败 fail-closed；由非实施者出具独立 ValidationReport 后方可提交所有者验收"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0126-owner-final-acceptance.json",
+    "integrity_sha256": "46e4af6dcc072634ef4e7d6996b9d045b366dcdacd95b38ed31b0b842d340bd2"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0126.implementation-authorized.json",
+    "integrity_sha256": "dbf892cdeb65464b8d586d460378ef9d24e0047dafe188ec751bee32a9312a26"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0126.json",
+    "integrity_sha256": "d01dbe24742a25988e347c16c691400fada9098f5c592febff1cc6da944aea64"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0126-owner-execution-authorization.json",
+    "integrity_sha256": "ba781669115c5db019a6bab3273a0b0fee8c28967e9c24c61f089d6cab9c2098"
+  },
+  "dependencies": [
+    "ACI-0123",
+    "ACI-0125"
+  ],
+  "notes": "候选提交 c68b3bb0c1462517210de2a42e7fb76995cf3157（tree afced747c514956f0da4b70857f113e6b38b0600），隔离分支 cursor/aci-0126-dispense-verify。证据等级 TESTED，通过 antigravity@host 独立复核（报告 VR-012601 PASS）并经项目所有者最终人工验收与合入授权。合入后 delivery/dlv00-clean-baseline tip 为 c68b3bb。未经项目所有者另发明确授权，不得 push 或 deploy。",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0126-independent-review.json",
+    "integrity_sha256": "76da549c07e0e47d2655070de7a0a6751db6fa589e42ca3b3ac1d3a0a5c7beeb"
+  },
+  "integrity_sha256": "9e6152d036e3e8a895cdbacc58563f498d6f75fb8f49ad577d5df1a1948ee622"
+}

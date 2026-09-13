@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0143",
+  "scope": "将已通过 VR-014301 独立复核且经所有者最终验收的干净 tip 33714c2d385fa5889041e749b82d3c87b243ffda 本地 fast-forward 合入 delivery/dlv00-clean-baseline",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-08T23:15:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "接受，并授权合入，并且告诉我下一步做什么？",
+  "recording_clerk": "cursor@host",
+  "prior_owner_acceptance": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-final-acceptance.json",
+    "integrity_sha256": "3d900c5fea92ae957657171bfd4f174f97a0ee38fb3e1cd0603d0f35b2239f5b"
+  },
+  "reviewed_report": {
+    "report_id": "VR-014301",
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0143-independent-review.json",
+    "integrity_sha256": "750c33d5040c46c5ca5f1a64313329847e5b4297711f65c1bed628bced37c071",
+    "conclusion": "PASS"
+  },
+  "candidate_implementation_commit": "d5bf0531ea64b29094ad9505397b9669d435aeb7",
+  "candidate_commit": "33714c2d385fa5889041e749b82d3c87b243ffda",
+  "candidate_tree": "bbf48a651fba35f19e3b6dc5f4270950ade9a38c",
+  "delivery_branch": "delivery/dlv00-clean-baseline",
+  "pre_merge_delivery_commit": "482a75a4bd56760e2ee16351f727d69eb0640de7",
+  "merge_method": "git merge --ff-only",
+  "merge_worktree": "C:/Temp/aci0139-delivery-merge",
+  "verification_summary": {
+    "ancestry": "482a75a is the ancestor of 33714c2; merge-base equals pre-merge delivery tip; fast-forward includes adede8c, 5045941, d5bf053, ba9e1cd and 33714c2.",
+    "shared_worktree_protection": "Shared checkout remains worktree-uncommitted-20260906-cursor. Fast-forward is executed only in the clean isolated delivery worktree C:/Temp/aci0139-delivery-merge. Dirty overlay in C:/Temp/aci0143-login-baseline-repair was not merged.",
+    "post_merge_ref": "delivery/dlv00-clean-baseline = 33714c2d385fa5889041e749b82d3c87b243ffda",
+    "exact_tree": "合入后 delivery tree 为 bbf48a651fba35f19e3b6dc5f4270950ade9a38c。",
+    "remote_state": "本授权和执行均未 push；执行后 origin/delivery/dlv00-clean-baseline 仍为 482a75a4bd56760e2ee16351f727d69eb0640de7。"
+  },
+  "decision": "ACCEPTED_MERGE_TO_DELIVERY_LOCAL_FF_ONLY",
+  "owner_ruling_quote": "接受，并授权合入，并且告诉我下一步做什么？",
+  "boundaries": [
+    "只允许 delivery/dlv00-clean-baseline 本地 fast-forward，禁止 rebase、amend、force 或覆盖共享工作树",
+    "禁止合入 C:/Temp/aci0143-login-baseline-repair 未提交覆盖层",
+    "本授权明确不包含 git push origin、部署、上线或生产临床使用",
+    "不得夹带其他未经独立复核和审批的改动",
+    "合入后证据等级仍为 TESTED / independent ValidationReport PASS，不得提升为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY",
+    "真实 OIDC/Medplum/ERPNext 仍处于 NOT_PROVISIONED；D-06A/D-06B/D-07 与第 13.1/13.2 节仍未关闭"
+  ],
+  "integrity_sha256": "46305bd8b06a9a2f369d068f75d5191667cf41d9bcb7c193c7d2bae63f2cd3f3"
+}

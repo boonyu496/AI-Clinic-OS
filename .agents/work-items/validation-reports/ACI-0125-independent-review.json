@@ -1,0 +1,156 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-012501",
+  "work_item_id": "ACI-0125",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@vm",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "codex/aci-0125-erp-fefo@6d55ac6576702130e9bda859f093c86ee5604032 reviewed in C:/Temp/aci0125-review-6d55ac6 (tree 64874cd8c6ddf64bd94a4c9beda9a637a6c3f75f, parent 01989bc8fac9446cb4b76e6fa89848d896609b45)",
+  "commands": [
+    "git worktree add --detach C:/Temp/aci0125-review-6d55ac6 6d55ac6576702130e9bda859f093c86ee5604032",
+    "git log -1 --stat 01989bc8fac9446cb4b76e6fa89848d896609b45 6d55ac6576702130e9bda859f093c86ee5604032 (13 files, +1518)",
+    "git merge-base --is-ancestor 01989bc8fac9446cb4b76e6fa89848d896609b45 6d55ac6576702130e9bda859f093c86ee5604032",
+    "git diff --check 01989bc8fac9446cb4b76e6fa89848d896609b45 6d55ac6576702130e9bda859f093c86ee5604032",
+    "SHA256 readback of work-item refs, human gate, owner authorization, AgentOutput repo:// artifacts, and 13 candidate files",
+    "line-by-line review of all 13 modified files; scan for credentials, writes, chained/global UOM, LOCAL_MVP fallback, lockfile/migration changes",
+    "corepack pnpm -r --if-present run typecheck",
+    "corepack pnpm exec eslint .",
+    "corepack pnpm exec prettier --check services/ apps/ docs/ packages/",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/inventory-batch-read-model.test.ts src/adapters/erpnext/validated-erpnext-inventory-reader.test.ts src/routes/inventory-batches.test.ts",
+    "corepack pnpm -r --if-present run test (integration 67 passed / 3 skipped files, 467 passed / 2 skipped; doctor-web 3 files / 23 passed)",
+    "corepack pnpm -r --if-present run build",
+    "corepack pnpm audit --prod --audit-level=high (documented FAIL: 10 existing fast-uri advisories, inherited and not introduced by candidate)",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs"
+  ],
+  "results": [
+    {
+      "command": "git worktree add --detach C:/Temp/aci0125-review-6d55ac6 6d55ac6576702130e9bda859f093c86ee5604032 (HEAD 6d55ac6, tree 64874cd, parent 01989bc, 13 files +1518/-0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0125-erp-fefo@6d55ac6576702130e9bda859f093c86ee5604032/services/integration/src/domain/inventory-batch-read-model.ts",
+        "integrity_sha256": "b4c1052ca5cf7ce96ac81ca1cc4f1f9b2af82bba2288e88b7e010ee0aaa9d5c8"
+      }
+    },
+    {
+      "command": "SHA256 readback: work-item task_request/human_gate/agent_output refs MATCH file bytes; approval and evidence MATCH; AgentOutput listed repo:// artifacts 3/3 MATCH; git:// ADR artifact remains placeholder zeros; 13 candidate files independently hashed; commit-id string SHA256 c0ebcb87...",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0125.json",
+        "integrity_sha256": "1e9cd464fadcd19ed96ca6c568cb75b8d51afd798d44c93d107a30a41830e350"
+      }
+    },
+    {
+      "command": "line-by-line review: Item-scoped box/blister/tablet direct Decimal conversion; no global ratio or chain; FEFO excludes expired/quarantined/recalled/zero/unit-mismatch; GET-only preview; INVENTORY_STATUS_READ before clinic/ERP; unconfigured reader 503; no LOCAL_MVP fallback; no package.json/lockfile/migration changes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0125-erp-fefo@6d55ac6576702130e9bda859f093c86ee5604032/docs/adr/ADR-014-ERP-BATCH-FEFO-AND-ITEM-SCOPED-UNIT-CONVERSION.md",
+        "integrity_sha256": "1b473219ecd9b7659461d36406e140677376b38f942f590feeecb25acddb4788"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (packages/ui, services/integration, apps/doctor-web all Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0125-erp-fefo@6d55ac6576702130e9bda859f093c86ee5604032/services/integration/src/ports/erpnext-inventory-reader.ts",
+        "integrity_sha256": "1b73195215a6900a5928f34f71eef907c3238af4cbaec8bb60a70ad449b336a0"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0125-erp-fefo@6d55ac6576702130e9bda859f093c86ee5604032/services/integration/src/routes/inventory-batches.ts",
+        "integrity_sha256": "8893d1a322291a3389a65b03b327fdf5555f43af8a583c2821f6dd4b423b968c"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ (100% matched files use Prettier style, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0125-erp-fefo@6d55ac6576702130e9bda859f093c86ee5604032/docs/04-ERPNEXT-DATA-MODEL.md",
+        "integrity_sha256": "05ed669d670c6caf301853085a11e4e37399f78b48ecd1b8cc21c3bd89e39863"
+      }
+    },
+    {
+      "command": "targeted Vitest 3 files / 18 tests PASS; corepack pnpm -r --if-present run test (integration 67 passed / 3 skipped files, 467 passed / 2 skipped; doctor-web 3 files / 23 passed; total 490 passed / 2 skipped, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0125-erp-fefo@6d55ac6576702130e9bda859f093c86ee5604032/services/integration/src/domain/inventory-batch-read-model.test.ts",
+        "integrity_sha256": "97acaa511f033ae2062ec0f4ba17092fa4d8e67cd8b9c1853645919914c842a0"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/codex/aci-0125-erp-fefo@6d55ac6576702130e9bda859f093c86ee5604032/services/integration/src/app.ts",
+        "integrity_sha256": "7fc363baa8b88afaa344a9537b8a614024599a4a204be4a05ae7f7c931e0ed8f"
+      }
+    },
+    {
+      "command": "git diff --check 01989bc 6d55ac6 (no whitespace/syntax errors, exit 0); ancestor check PASS; no package.json/lockfile/migration changes; full-repo prettier FAIL is 9 preexisting ACI-0122/0123/0124 governance files in baseline, not this candidate",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0125.implementation-authorized.json",
+        "integrity_sha256": "9926b89ded284f707bcb84f126151d517ea5bd22e88a57eeaed301d7c106d6dc"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 codex@vm；工单原预定验证主体为 antigravity@host。项目所有者在本会话明确指令「独立复核 ACI-0125」，由未参与实施的 cursor@host 执行独立复核。审批主体仍为 project_owner@ai-clinic-os。实施者 ≠ 复核者 ≠ 审批者，满足 MULTI-AI-COLLABORATION-PROTOCOL 第 5 节与 AGENTS.md。",
+    "范围边界：候选相对 01989bc 共 13 个文件、+1518 行，全部落在 allowed_paths；未修改 package.json、pnpm-lock.yaml 或既有迁移；未实现发药、预留、扣库、收费、护士发药权限或生产单位行。",
+    "单位换算：convertInventoryQuantityToBase 仅按 tenant/clinic 请求范围内单一 erpItemCode 做 PURCHASE/DISPENSE 来源单位到 baseStockUnit 的直接精确 Decimal 乘法；合成验收行 SYNTH-DRUG-A 盒→片=20、板→片=10 与 SYNTH-DRUG-B 盒→片=30、板→片=15 证明无全局包装比例。DISPENSE 角色请求「盒」因缺直接映射返回 MAPPING_MISSING，证明不做盒→板→片链式推导。",
+    "失败关闭：映射缺失、重复冲突、跨 Item、表未生效或已过期返回 UNIT_CONVERSION_NOT_ESTABLISHED 且 allocations 为空；非规范数量 0001 在读取 ERP 前 400；过期快照抛 INVALID_OR_STALE_ERP_INVENTORY_SNAPSHOT；ValidatedErpNextInventoryReader 拒绝跨 tenant/clinic/Item 与 schema 无效响应。",
+    "FEFO 只读：按诊所本地日期排除已过期、隔离、召回、零量、基础单位不一致批次；效期当天仍可用；同效期按 warehouseCode、batchNumber、batchId 稳定排序；预览不修改来源批次数量；readOnly 恒为 true。",
+    "权限与数据归属：路由为 GET /v1/inventory/erp-items/:erpItemCode/fefo-preview，复用服务端 INVENTORY_STATUS_READ（仅 DOCTOR）；跨租户在读取诊所资料或 ERP 前 403。默认不注入 ERP transport，未配置时 503 ERPNEXT_INVENTORY_UNCONFIGURED。不回退 LOCAL_MVP_STATUS 冒充 ERP 事实。ERPNext/Marley 仍是批次、效期、库位与数量唯一事实源。",
+    "十进制与错误脱敏：数量与因子使用受限十进制字符串与 BigInt，不使用 JavaScript number 浮点或自动舍入。Provider 失败映射为稳定错误码，响应不含底层 secret。correlation_id 贯通。",
+    "自动化门禁：隔离工作树定向 18 项与全量 490 项测试、typecheck、ESLint、触碰路径 Prettier、生产构建均 PASS。治理三检在共享根对更新后的工单与报告执行。"
+  ],
+  "unverified_items": [
+    "真实 ERPNext/Marley transport、DocType、凭据与合成实验环境仍 NOT_PROVISIONED；本候选不是 INTEGRATION-VERIFIED。",
+    "真实药品盒/板/片生产换算行未提供，须药房运营责任人逐 Item 批准；合成行不得写入生产。",
+    "未验证真实 OIDC、PostgreSQL、浏览器 E2E、发药/退药/扣库存、并发预留或生产部署。",
+    "新路由未单列护士/管理员 403 用例；当前目录 INVENTORY_STATUS_READ 仅允许 DOCTOR，服务端授权会拒绝其他角色，但本切片未新增发药权限测试。",
+    "路由信任 ErpNextInventoryReader 端口返回值；tenant/clinic/Item 再校验在 ValidatedErpNextInventoryReader。若绕过该 adapter 接线，领域层不会再次核对 snapshot.scope。",
+    "全仓 corepack pnpm audit --prod --audit-level=high 存在 10 项既有 fast-uri 间接依赖公告（8 high、2 moderate），候选未改依赖树。",
+    "基线已有 9 个 ACI-0122/0123/0124 治理/证据文件 Prettier 不一致；候选 13 个文件不在其中。实施者 AgentOutput 对 git:// ADR 的 integrity_sha256 与若干治理文件自哈希仍为占位零，但 repo:// 受控引用文件字节与工单记录 MATCH。",
+    "本报告仅作为独立验证证据，不构成将 6d55ac6 合入 delivery/dlv00-clean-baseline、远程 push、部署或生产使用的授权。最终人工验收与合入授权须由项目所有者批准。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0125.json",
+      "integrity_sha256": "1e9cd464fadcd19ed96ca6c568cb75b8d51afd798d44c93d107a30a41830e350"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0125.implementation-authorized.json",
+      "integrity_sha256": "9926b89ded284f707bcb84f126151d517ea5bd22e88a57eeaed301d7c106d6dc"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0125-owner-unit-conversion-authorization.json",
+      "integrity_sha256": "ad6e7cd66f184755cbfde86fb77312270b680bd709c0e21e4ef7dfbe142fd28c"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0125-unit-conversion-table.json",
+      "integrity_sha256": "28ee6f9684555db96de6501c72cf96885ebc6d5c7317a61192d2df24012e1402"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0125-self-validation.md",
+      "integrity_sha256": "b5c71918a79c7c37d8eb3dbcd721574c18b1fd6d3e0f6e132ca9da25a453a58c"
+    },
+    {
+      "uri": "git://local/codex/aci-0125-erp-fefo@6d55ac6576702130e9bda859f093c86ee5604032",
+      "integrity_sha256": "c0ebcb874b35bb5987c1e4030f745602604366a6e859e45d5cd74e18a1d2197d"
+    }
+  ],
+  "integrity_sha256": "ae0345f26cf556bb706e310b558ffb51ff60fcc251d14019b65023f3880261ad"
+}

@@ -1,0 +1,173 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "e8a3b6c7-1f93-4e34-d072-5d012e6f8a14",
+  "work_item_id": "ACI-0129",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "dispense-financial-reconciliation",
+  "consumer": [
+    "orchestrator",
+    "verification-release"
+  ],
+  "correlation_id": "8f3b0d5e-2c69-4e14-b7f2-0d9a1c3e6b82",
+  "causation_id": "7e2a9c4f-1b58-4d03-a6e1-9c8f0b2d5a71",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0129-owner-execution-authorization.json",
+        "integrity_sha256": "97a9579298adbdd42158897135926e95c0e5a7081079bd60f2e734fde4d86758",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者下达「上岗领取执行ACI-0129」；development/test 收费单据与付款/欠款，不授权真实生产连接。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "6b2d8e1c4a7f0d3b9e5c1a8f2d6b0c4e7a1d5f9b3c8e0a6d2f4b7c1e9a3d5f80"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0129-owner-execution-authorization.json",
+      "integrity_sha256": "97a9579298adbdd42158897135926e95c0e5a7081079bd60f2e734fde4d86758",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0129.json",
+      "integrity_sha256": "3d349466b76aaf40ec685688dcc921241b74e9ca14adee6701f2f7df5fa0096b",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0129-self-validation.md",
+      "integrity_sha256": "a42aa17e07a31b9620dd364611bfafbef7a7d36d47c86746cddd6525dfc5b5da",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0129-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "billing_charge_create_post_tests",
+          "full_partial_payment_outstanding_tests",
+          "price_source_fail_closed_tests",
+          "decimal_minor_unit_tests",
+          "admin_ai_denial_tests",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "candidate": {
+    "branch": "cursor/aci-0129-billing-payment",
+    "base_commit": "8519fd67150d85af741da2b5b75b55b3409dac29",
+    "commit": "4605a6807e85df71ad117913817217fa80159ee5",
+    "tree": "6a4d62e0a38556d94f5577aa09944d1664c42c27",
+    "worktree": "C:/Temp/aci0129-billing-payment"
+  },
+  "summary": "ACI-0129 已在隔离基线 8519fd6 实现收费单据、ERP Item Price 价目快照、全额/部分付款与欠款。金额使用整数最小货币单位。全量测试 Integration 514 + Doctor Web 24、typecheck、ESLint、触碰文件 Prettier、build 通过；交由 antigravity@host 独立复核。不是 INTEGRATION-VERIFIED。",
+  "artifacts": [
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0129.json",
+      "integrity_sha256": "3d349466b76aaf40ec685688dcc921241b74e9ca14adee6701f2f7df5fa0096b",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0129-owner-execution-authorization.json",
+      "integrity_sha256": "97a9579298adbdd42158897135926e95c0e5a7081079bd60f2e734fde4d86758",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0129-self-validation.md",
+      "integrity_sha256": "a42aa17e07a31b9620dd364611bfafbef7a7d36d47c86746cddd6525dfc5b5da",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "git://cursor/aci-0129-billing-payment@4605a6807e85df71ad117913817217fa80159ee5/docs/adr/ADR-018-BILLING-CHARGE-PAYMENT-AND-ITEM-PRICE.md",
+      "integrity_sha256": "f5aa7bc023f5ac8341d2db8559d276666add6a0d859b3fd327a4b56563f71584",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ADR-018 收费单据、Item Price 价目快照与付款/欠款",
+    "POST /v1/billing/charges/:chargeId/payments",
+    "BILLING_CHARGE_CREATE / BILLING_CHARGE_POST / BILLING_PAYMENT_RECORD 审计"
+  ],
+  "validation_summary": {
+    "targeted_tests": "billing domain/routes + authorization + unconfigured provider + doctor-web billing PASS",
+    "full_tests": "Integration 514 tests PASS, 2 skipped; Doctor Web 24 tests PASS",
+    "typecheck": "PASS",
+    "eslint": "PASS",
+    "touched_file_prettier": "PASS",
+    "build": "PASS",
+    "dependency_audit": "FAIL_PREEXISTING_FAST_URI"
+  },
+  "risk_and_fallback": "真实 ERPNext 合成联调环境仍 NOT_PROVISIONED；价目、金额精度、权限或审计无法确认时停止收费/付款，不编造单价。未 merge、未 push、未部署。实施者未自我验收。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "由独立验证主体 antigravity@host 对提交 4605a6807e85df71ad117913817217fa80159ee5 逐文件复核并签署 ValidationReport",
+      "确认调用方不能自报价，缺价与非精确金额 fail-closed",
+      "确认仅 POSTED 可付款，全额/部分/欠款正确且禁止超收",
+      "确认未把合成价目提升为 INTEGRATION-VERIFIED 或 E2E 验证"
+    ],
+    "blocked_by": [
+      "GATE-ACI0129-INDEPENDENT-REVIEW",
+      "真实 ERPNext 合成联调环境 NOT_PROVISIONED"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0129-owner-execution-authorization.json",
+        "integrity_sha256": "97a9579298adbdd42158897135926e95c0e5a7081079bd60f2e734fde4d86758",
+        "classification": "NO_PATIENT_DATA"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/cursor@host",
+      "integrity_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/antigravity@host",
+      "integrity_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/project_owner@ai-clinic-os",
+      "integrity_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED",
+    "attestation": "实施主体为 cursor@host，预定验证主体为 antigravity@host。实施者只出具自验证证据，未对自身高风险候选签发 ValidationReport 或最终验收。"
+  },
+  "integrity_sha256": "8888888888888888888888888888888888888888888888888888888888888888"
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "8f25b56b-0148-4227-9127-56b0148e0010",
+  "work_item_id": "ACI-0148",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "dispense-financial-reconciliation",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "8f25b56b-0148-4227-9127-56b0148e0002",
+  "causation_id": "8f25b56b-0148-4227-9127-56b0148e0001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0148-erpnext-refund-live-local-only.json",
+        "integrity_sha256": "babe8b6666f798f032f2dbd632929f2542ef7ec60ab63111514656d958a296a5",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者确认执行 ACI-0148 本机合成 ERPNext 退款/作废过账切片。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0148a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec014801"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0148-self-validation.md",
+      "integrity_sha256": "8b2422802474290d1ac7a98dfa459c3d2bc81540c29793db4404f8cb58502e4b",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者自证：真实本机合成 ERPNext REST 部分退款、超退拒绝、未收款作废、净已收清零后作废、重放和对账通过；不是独立复核。"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0148-owner-execution-authorization.json",
+      "integrity_sha256": "c99b5694502e6397ebdd25c321a56d706204c5cb6ebf4b214fb4c9d15faa091a",
+      "classification": "NO_PATIENT_DATA",
+      "note": "项目所有者授权执行本机合成退款/作废过账切片。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "PENDING_RECONCILIATION",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0148-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "已在隔离工作树扩展 ERPNext REST billing writer：现金退款写入 Pay Payment Entry，净已收为零时 cancel Sales Invoice。真实 loopback ERPNext 已证明合成咨询发票 100.00 过账、收款 40.00、退款 20.00 后欠款 80.00、重复 identity 防重、超退拒绝、净已收清零后作废和未收款发票作废。production Billing Provider 与 server 未装配，未 merge、push 或 deploy。",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0148-self-validation.md",
+      "integrity_sha256": "8b2422802474290d1ac7a98dfa459c3d2bc81540c29793db4404f8cb58502e4b",
+      "classification": "NO_PATIENT_DATA",
+      "note": "命令、结果、权限和证据等级；不含密钥或患者数据。"
+    }
+  ],
+  "contracts_produced": [
+    "ErpNextBillingWriter@aci0147-billing-posting-v1",
+    "SyntheticErpNextBillingRefundVoidLab@ACI-0148"
+  ],
+  "risk_and_fallback": "REST timeout 或无法确认 submit/cancel 时返回 UNKNOWN，并依靠 queryRefund/voidInvoice 对账；同键异载荷、超退与仍有净收款时作废失败关闭。实验室 fixture 不是生产 migration，未做并发压测、日结自动调账或真实数据迁移。没有受控凭据和 clinic/company/customer 映射时保持 writer 未装配。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "由非 cursor@host 的独立主体针对 exact candidate SHA 复核 adapter、唯一索引、权限、live 测试与证据等级",
+      "不得把合成实验室结果提升为 E2E-VERIFIED 或 PRODUCTION-READY"
+    ],
+    "blocked_by": [
+      "独立复核与项目所有者最终验收尚未执行",
+      "production server wiring、真实凭据与 clinic/company/customer 映射未授权",
+      "日结 adapter、并发竞态、网络故障注入和真实 ERP migration 未验证"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0148-owner-execution-authorization.json",
+        "integrity_sha256": "c99b5694502e6397ebdd25c321a56d706204c5cb6ebf4b214fb4c9d15faa091a",
+        "classification": "NO_PATIENT_DATA",
+        "note": "执行授权已签发；最终验收仍需独立复核与项目所有者决定。"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "classification": "NO_PATIENT_DATA",
+      "note": "cursor@host 实施 ACI-0148。"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/unassigned-reviewer",
+      "integrity_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "独立复核尚未指派，实施者不得验收。"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "classification": "NO_PATIENT_DATA",
+      "note": "project_owner@ai-clinic-os 已授权执行，尚未最终验收。"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "a0148e01c0de0000000000000000000000000000000000000000000000000005"
+}

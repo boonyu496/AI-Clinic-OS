@@ -1,0 +1,161 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "8c1e4b72-9d3a-4f5e-a6b7-2c8d9e0f1a23",
+  "work_item_id": "ACI-0127",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "dispense-financial-reconciliation",
+  "correlation_id": "5a7b9c1d-2e3f-4a5b-8c9d-0e1f2a3b4c5d",
+  "causation_id": "a91f0c33-6b4e-4d2a-9c17-8e5f4b2a1d06",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0127-owner-execution-authorization.json",
+        "integrity_sha256": "e231490275a0438915f83cbb090774befee9db6c095e842b8bad53a6c828d01e",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者下达「领取并执行任务ACI-0127」；授权 development/test 库存扣减状态机与 ERP/FHIR 过账 seam，不授权真实生产连接。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "58c61aae04f738e11e888d73d5ff13d7318ac964b885644752c7b107f1508704"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0127-owner-execution-authorization.json",
+      "integrity_sha256": "e231490275a0438915f83cbb090774befee9db6c095e842b8bad53a6c828d01e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0126-owner-final-acceptance.json",
+      "integrity_sha256": "46e4af6dcc072634ef4e7d6996b9d045b366dcdacd95b38ed31b0b842d340bd2",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0126.json",
+      "integrity_sha256": "1a6ad6160aff20fc8143972e4a121f37ed54631d1a7636d37d66aa5b4b7910e5",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md",
+      "integrity_sha256": "d4e35f37c0d266059f9f55516d4168f440ef250170a5cceffbdbcea9b885ed4f",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0127-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "stock_posting_state_machine_tests",
+          "partial_return_cancel_compensation_tests",
+          "idempotent_timeout_query_tests",
+          "negative_stock_and_unsigned_denial_tests",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "从 delivery/dlv00-clean-baseline@c68b3bb0c1462517210de2a42e7fb76995cf3157 的干净隔离工作树实现 ACI-0127：已核验处方的 ERP 库存扣减事务、部分发药/退药/撤销未发剩余/失败补偿，以及同一幂等键协调 ERPNext 库存事务与 Medplum MedicationDispense 的 outbox seam。",
+  "non_goals": [
+    "不连接真实 ERPNext/Marley 或真实 Medplum 生产环境",
+    "不实现标签打印、收费、换批次或盘点调整",
+    "不把核验、签方或保存当作库存扣减",
+    "不让 AI、单独管理员或未核验处方扣库/退药",
+    "不默认允许负库存",
+    "不 merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/dispens*.ts",
+    "services/integration/src/domain/stock-posting*.ts",
+    "services/integration/src/domain/authorization*.ts",
+    "services/integration/src/domain/clinical-safety-regression.suite.test.ts",
+    "services/integration/src/domain/inventory*.ts",
+    "services/integration/src/routes/dispens*.ts",
+    "services/integration/src/routes/stock-posting*.ts",
+    "services/integration/src/ports/**",
+    "services/integration/src/adapters/dispensing/**",
+    "services/integration/src/adapters/erpnext/**",
+    "services/integration/src/adapters/reliability/**",
+    "services/integration/src/app.ts",
+    "apps/doctor-web/src/**",
+    "docs/adr/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止未核验、未签署、AI 草稿、已取消、过期/隔离/召回或管理员/AI 扣库",
+    "禁止直接改库存余额或绕过 ERP 事务",
+    "禁止超时后盲目重复扣减；未知结果不得标为成功",
+    "禁止在审计失败时把扣库/退药标为成功",
+    "禁止默认负库存、标签打印、收费或连接真实生产 ERP",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0127-owner-execution-authorization.json",
+      "integrity_sha256": "e231490275a0438915f83cbb090774befee9db6c095e842b8bad53a6c828d01e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0126.json",
+      "integrity_sha256": "1a6ad6160aff20fc8143972e4a121f37ed54631d1a7636d37d66aa5b4b7910e5",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "ADR-016：库存扣减状态机、部分发药/退药/撤销与 ERP/FHIR 幂等过账契约",
+    "GET/POST /v1/encounters/:encounterId/stock-postings",
+    "DISPENSE_STOCK_POST / DISPENSE_STOCK_RETURN / DISPENSE_STOCK_CANCEL 审计；未知结果 PENDING_RECONCILIATION",
+    "覆盖全额扣减、部分发药、退药、撤销剩余、超时查询、负库存、未核验/管理员/AI 拒绝与审计失败的自动化测试"
+  ],
+  "acceptance_criteria": [
+    "仅 ACI-0126 已核验的 SIGNED 处方可扣库；未核验/未签署/AI/已拒绝失败关闭",
+    "同一幂等键重放返回同一过账记录；超时后先查询 ERP 结果，不得盲目二次扣减",
+    "ERP 成功且 FHIR 成功才算 POSTED/PARTIALLY_DISPENSED；任一侧未知则为 PENDING_RECONCILIATION",
+    "ERP 成功但 FHIR 失败必须进入补偿；补偿失败或未知不得伪造成功",
+    "部分发药后剩余可继续扣减、退药或撤销未发剩余；退药通过 ERP 反向事务，不直接改余额",
+    "负库存、过期/隔离/召回默认阻断；单独 CLINIC_ADMIN 与 AI 403",
+    "审计失败 503 且不返回扣库成功；ERPNext 仍是库存事实源",
+    "自动化、typecheck、ESLint、触碰文件 Prettier、build 与治理三检通过；全仓基线门禁失败必须如实记录",
+    "由非 cursor@host 主体出具独立 ValidationReport 后方可提交所有者验收"
+  ],
+  "fallback": "核验、批次质量、数量剩余、权限、审计或外部过账结果无法确认时停止库存写侧；不盲目重试、不把核验当扣库，继续现有手工发药流程。",
+  "integrity_sha256": "f56a015c9c6313a147eacf434cd1a150d23270a3578e376f9d8bf76d4c012aec"
+}

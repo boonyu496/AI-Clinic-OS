@@ -1,0 +1,166 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "4239f248-c5e4-4c7b-a46c-6e4c9255c5bc",
+  "work_item_id": "ACI-0143",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "iam-audit",
+  "consumer": ["orchestrator", "iam-audit"],
+  "correlation_id": "7d2668dc-3aae-4197-a9a8-500c6f7daec2",
+  "causation_id": "06c36637-b88a-408a-850c-a024aa949c85",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-execution-authorization.json",
+        "integrity_sha256": "a0143e0100000000000000000000000000000000000000000000000000000001",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者授权基于 482a75a 在隔离工作树实施员工登录重整；不授权真实 IdP、merge、push 或 deploy。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0143a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec014301"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-execution-authorization.json",
+      "integrity_sha256": "a0143e0100000000000000000000000000000000000000000000000000000001",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0143.json",
+      "integrity_sha256": "a0143e0100000000000000000000000000000000000000000000000000000003",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0143-self-validation.md",
+      "integrity_sha256": "31750481c4dee8bdacd81fde358a672cb768a113625a2e170db146da8830694a",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0143-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "identity_scope_and_authorization_review",
+          "session_and_mfa_fail_closed_review",
+          "audit_transaction_review",
+          "migration_0019_0020_database_execution",
+          "doctor_web_pkce_review",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "candidate": {
+    "branch": "codex/aci-0143-login-baseline-repair",
+    "base_commit": "482a75a4bd56760e2ee16351f727d69eb0640de7",
+    "commit": "d5bf0531ea64b29094ad9505397b9669d435aeb7",
+    "tree": "71b1f5d13c386df9ac5c6a40c1c1848efc13eebb",
+    "worktree": "C:/Temp/aci0143-login-baseline-repair"
+  },
+  "summary": "ACI-0143 已在干净隔离基线选择性重整员工身份生命周期与 Doctor Web OIDC PKCE 登录包。服务器会话、MFA、tenant/clinic scope 与审计均失败关闭；未配置 OIDC 时无模拟登录。本地质量门禁通过，但真实 PostgreSQL、真实 IdP/平台 E2E 与依赖漏洞尚未关闭，候选等待非实施者独立复核。",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0143-self-validation.md",
+      "integrity_sha256": "31750481c4dee8bdacd81fde358a672cb768a113625a2e170db146da8830694a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "git://codex/aci-0143-login-baseline-repair@d5bf0531ea64b29094ad9505397b9669d435aeb7/services/integration/src/routes/staff-identity.ts",
+      "integrity_sha256": "0143014301430143014301430143014301430143014301430143014301430143",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "git://codex/aci-0143-login-baseline-repair@d5bf0531ea64b29094ad9505397b9669d435aeb7/apps/doctor-web/src/auth/StaffAuthShell.tsx",
+      "integrity_sha256": "1430143014301430143014301430143014301430143014301430143014301430",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "员工邀请、TOTP、服务器会话与撤销 API",
+    "OIDC Authorization Code + PKCE browser client seam",
+    "0019/0020 scoped identity migrations"
+  ],
+  "validation_summary": {
+    "governance_and_sensitive_log_gates": "PASS",
+    "full_tests": "Integration 601 passed / 13 skipped; Doctor Web 35 passed",
+    "typecheck": "PASS",
+    "eslint": "PASS",
+    "format_and_diff_check": "PASS",
+    "build": "PASS",
+    "browser_render": "PASS_UNCONFIGURED_FAIL_CLOSED",
+    "postgres_integration": "NOT_RUN_NO_DOCKER_OR_PSQL",
+    "dependency_audit": "FAIL_INHERITED_8_HIGH_2_MODERATE"
+  },
+  "risk_and_fallback": "真实数据库/IdP/平台边界未验证且依赖漏洞未关闭；保持 AWAITING_VALIDATION。任一身份配置、会话、范围、MFA 或审计缺失均 STOP_NO_WRITE。未 merge、未 push、未部署。",
+  "handoff": {
+    "next_agents": ["iam-audit"],
+    "acceptance_conditions": [
+      "由非 codex@host 主体独立复核 exact candidate d5bf0531ea64b29094ad9505397b9669d435aeb7",
+      "在一次性 PostgreSQL 实际执行 0001-0020 并重跑 Postgres identity tests",
+      "独立检查 OIDC PKCE、server-side TOTP challenge、session revoke、scope 与 audit rollback",
+      "出具 ValidationReport 后仍由项目所有者单独决定接受和是否合入"
+    ],
+    "blocked_by": [
+      "GATE-ACI0143-INDEPENDENT-REVIEW",
+      "POSTGRES_INTEGRATION_NOT_RUN",
+      "REAL_OIDC_AND_PLATFORM_NOT_PROVISIONED",
+      "DEPENDENCY_AUDIT_HIGH_FINDINGS"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-execution-authorization.json",
+        "integrity_sha256": "a0143e0100000000000000000000000000000000000000000000000000000001",
+        "classification": "NO_PATIENT_DATA"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/codex@host",
+      "integrity_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/antigravity@host",
+      "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/project_owner@ai-clinic-os",
+      "integrity_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED",
+    "attestation": "实施者 codex@host 仅生成实现候选和自验证证据；尚无独立 ValidationReport，未自我最终验收。"
+  },
+  "integrity_sha256": "a0143e0100000000000000000000000000000000000000000000000000000005"
+}

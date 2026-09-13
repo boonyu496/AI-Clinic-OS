@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0143",
+  "scope": "ACI-0143 员工登录当前基线重整 independent review VR-014301 PASS 后的项目所有者最终人工验收（exact implementation d5bf0531ea64b29094ad9505397b9669d435aeb7；reviewed tip 33714c2d385fa5889041e749b82d3c87b243ffda）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-08T23:15:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "接受，并授权合入，并且告诉我下一步做什么？",
+  "recording_clerk": "cursor@host",
+  "recording_clerk_note": "cursor@host 是独立复核主体，本文件仅忠实记录项目所有者的明确书面验收决定；验收权属于 project_owner@ai-clinic-os。实施主体为 codex@host，三方分离成立。",
+  "candidate_base_commit": "482a75a4bd56760e2ee16351f727d69eb0640de7",
+  "candidate_implementation_commit": "d5bf0531ea64b29094ad9505397b9669d435aeb7",
+  "candidate_implementation_tree": "71b1f5d13c386df9ac5c6a40c1c1848efc13eebb",
+  "candidate_commit": "33714c2d385fa5889041e749b82d3c87b243ffda",
+  "candidate_tree": "bbf48a651fba35f19e3b6dc5f4270950ade9a38c",
+  "candidate_worktree": "C:/Temp/aci0143-review-ba9e1cd",
+  "excluded_worktree": "C:/Temp/aci0143-login-baseline-repair 交接后未提交覆盖层不得作为验收或合入源",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-014301",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0143-independent-review.json",
+      "integrity_sha256": "750c33d5040c46c5ca5f1a64313329847e5b4297711f65c1bed628bced37c071",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "cursor@host 对 codex@host 提交的 exact implementation d5bf053 签发 VR-014301 PASS，并补跑一次性 PostgreSQL 0001-0020 与 11 项 identity tests。实施 codex@host、复核 cursor@host、审批 project_owner@ai-clinic-os 三主体严格分离成立。",
+    "functional_evidence": "持久身份域、邀请、会话撤销、服务端 TOTP、0019/0020 迁移与 Doctor Web OIDC PKCE 内存 bearer。未配置 OIDC 时无模拟登录。一次性 PostgreSQL 幂等应用 0001-0020；Integration 612 passed / 2 skipped；Doctor Web 35 passed。",
+    "evidence_level": "仅接受 TESTED / independent ValidationReport PASS / 一次性 PostgreSQL identity tests PASS；不提升为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。",
+    "repository_state": "本指令同时授权将干净 tip 33714c2 本地 ff-only 合入 delivery/dlv00-clean-baseline，不授权 push origin、部署、真实 IdP 连接或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "接受，并授权合入，并且告诉我下一步做什么？",
+  "boundaries": [
+    "合入源仅限干净 d5bf053 / ba9e1cd / 33714c2，禁止夹带 C:/Temp/aci0143-login-baseline-repair 未提交覆盖层",
+    "角色、成员、资格仅由服务器身份域确定，禁止信任调用方自报角色或诊所范围",
+    "访问令牌不得写入 localStorage 或长期 sessionStorage；TOTP 明文不得持久化",
+    "审计失败必须回滚身份生命周期写入",
+    "真实 OIDC/Medplum/ERPNext 仍为 NOT_PROVISIONED，不得声称真实平台 INTEGRATION-VERIFIED",
+    "本验收不构成 git push origin、部署、第 13.1 节试点或第 13.2 节正式上线授权"
+  ],
+  "integrity_sha256": "8e3e13b067af6678771ea00b8f12757a53e5e56d947668d3f2344bf4e854caaf"
+}

@@ -1,0 +1,189 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-013401",
+  "work_item_id": "ACI-0134",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "codex/aci-0134-tls-backup-recovery@00b8de3e108577eec0226e73233da7a41119bb82 reviewed in C:/Temp/aci0134-tls-backup (tree 68d7729b38c0bcc39aecdd0fda9455fafd084e3f, parent 1fcf5138b4052f7afe09be7cc3a3ad9286570f44)",
+  "commands": [
+    "git -C C:/Temp/aci0134-tls-backup rev-parse HEAD (00b8de3e108577eec0226e73233da7a41119bb82)",
+    "git -C C:/Temp/aci0134-tls-backup rev-parse \"HEAD^{tree}\" (68d7729b38c0bcc39aecdd0fda9455fafd084e3f)",
+    "git -C C:/Temp/aci0134-tls-backup merge-base --is-ancestor 1fcf5138b4052f7afe09be7cc3a3ad9286570f44 HEAD",
+    "git -C C:/Temp/aci0134-tls-backup diff --check 1fcf5138b4052f7afe09be7cc3a3ad9286570f44 HEAD",
+    "git -C C:/Temp/aci0134-tls-backup diff-tree --no-commit-id --name-only -r HEAD (22 files, all strictly within allowed_paths)",
+    "SHA256 readback of work-item refs, human gate, owner execution authorization, AgentOutput, ADR-023, and self-validation evidence",
+    "line-by-line review of all 22 candidate files: ADR-023 TLS/secret lifecycle and recovery drill, deployment-security-baseline.json, port-policy.json, compose.dev.yml loopback bind, compose.integration-lab.yml loopback bind, compose.recovery-lab.yml internal network, validate-deployment-security.mjs, scan-loopback-ports.mjs, run-recovery-drill.mjs, docs/15, docs/16, package.json scripts, agent-governance workflow",
+    "node infra/security/validate-deployment-security.mjs --self-test && node infra/security/validate-deployment-security.mjs && node infra/security/scan-loopback-ports.mjs --self-test (PASS)",
+    "node infra/security/scan-loopback-ports.mjs --target 127.0.0.1 (11 scanned ports, 0 open, 0 prohibited, passed: true)",
+    "node infra/operations/recovery-lab/run-recovery-drill.mjs --self-test (PASS)",
+    "node infra/operations/recovery-lab/run-recovery-drill.mjs (Actual synthetic recovery drill executed on Docker: 3 rows restored, sourceRowsSha256 and restoredRowsSha256 both 7c117e68..., exactMatch=true, RPO=0.507s <= 900s, RTO=3.447s <= 14400s, cleanup: 0 containers / 0 volumes / 0 temp dirs)",
+    "docker ps -a (0 recovery containers remaining, 4 legacy aci-0139 containers remain stopped with 0.0.0.0 binding not restarted)",
+    "docker compose config checks on dev, integration-lab, recovery-lab compose files (PASS)",
+    "corepack pnpm -r --if-present run typecheck (4 projects, exit 0)",
+    "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+    "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ infra/ (100% matched, exit 0)",
+    "corepack pnpm -r --if-present run test (Integration 85 passed / 3 skipped, 558 passed / 2 skipped; Doctor Web 3 files / 26 passed; total 584 passed / 2 skipped, exit 0)",
+    "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs (PASS)",
+    "node .agents/scripts/check-governance.mjs (PASS)",
+    "node .agents/scripts/check-work-items.mjs (PASS)",
+    "node .agents/scripts/check-handoffs.mjs (PASS)"
+  ],
+  "results": [
+    {
+      "command": "git -C C:/Temp/aci0134-tls-backup rev-parse HEAD (00b8de3, tree 68d7729, parent 1fcf513, 22 files)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://codex/aci-0134-tls-backup-recovery@00b8de3e108577eec0226e73233da7a41119bb82/infra/security/validate-deployment-security.mjs",
+        "integrity_sha256": "4b971a2a89c927f6e09e1e2474fec7b3e0da051b8ef979854efca27fba265a7f"
+      }
+    },
+    {
+      "command": "SHA256 readback: human gate, task request, agent output, owner execution authorization, ADR-023, and self-validation evidence MATCH recorded bytes exactly",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0134.json",
+        "integrity_sha256": "b55f11926b8c0cfa5e19991bfbc2de0d297c5aead554e33bf66b7e3dec00c3d9"
+      }
+    },
+    {
+      "command": "line-by-line review: ADR-023 冻结 TLS 最低版本/生命周期/loopback 端口策略与隔离演练机制；deployment-security-baseline.json 明确 development/test scope 与不含生产签字；端口扫描器强制限制 loopback 目标；开发与集成 Compose 宿主端口显式绑定 127.0.0.1 消除 0.0.0.0 暴露风险；恢复实验室采用 pg_dump、AES-256-GCM、临时加密包隔离还原与逐行散列核验，未引入任何真实患者或凭据材料",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://codex/aci-0134-tls-backup-recovery@00b8de3e108577eec0226e73233da7a41119bb82/docs/adr/ADR-023-TLS-SECRET-LIFECYCLE-AND-RECOVERY-DRILL.md",
+        "integrity_sha256": "867a190383d7df5350efd77894acdc6295fe3ec231622b56bb17d65a0a8b46fb"
+      }
+    },
+    {
+      "command": "node infra/security/validate-deployment-security.mjs --self-test && node infra/security/validate-deployment-security.mjs && node infra/security/scan-loopback-ports.mjs --self-test (PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://codex/aci-0134-tls-backup-recovery@00b8de3e108577eec0226e73233da7a41119bb82/infra/security/deployment-security-baseline.json",
+        "integrity_sha256": "025a4d0484594c77dbfb897581be2d7c5417435f3dfd9d5c392f23b7ffc5c24d"
+      }
+    },
+    {
+      "command": "node infra/security/scan-loopback-ports.mjs --target 127.0.0.1 (target=127.0.0.1, 11 ports scanned, 0 open, 0 prohibited, passed=true)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://codex/aci-0134-tls-backup-recovery@00b8de3e108577eec0226e73233da7a41119bb82/infra/evidence/ACI-0134-loopback-port-scan-20260908.json",
+        "integrity_sha256": "5dd0b189feeae14fc335f89877560bc0ebf06572546fbc9bbbf3fb23972afe8d"
+      }
+    },
+    {
+      "command": "node infra/operations/recovery-lab/run-recovery-drill.mjs --self-test (PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://codex/aci-0134-tls-backup-recovery@00b8de3e108577eec0226e73233da7a41119bb82/infra/operations/recovery-lab/run-recovery-drill.mjs",
+        "integrity_sha256": "cbeba1bbcfcbf36881c64eb37a064bc14d6ea4f9c6d3663a8a361bc4dfc3bc22"
+      }
+    },
+    {
+      "command": "node infra/operations/recovery-lab/run-recovery-drill.mjs (Actual synthetic recovery drill executed on Docker: 3 rows restored, exactMatch=true, RPO=0.507s <= 900s, RTO=3.447s <= 14400s, cleanup: 0 containers / 0 volumes / 0 temp dirs)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://codex/aci-0134-tls-backup-recovery@00b8de3e108577eec0226e73233da7a41119bb82/infra/evidence/ACI-0134-synthetic-recovery-drill-20260908.json",
+        "integrity_sha256": "1ebfbdaa27f76a0ac0b048f60a7c7283a922c83fe03e9fa2800735648732cec9"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (4 projects Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://codex/aci-0134-tls-backup-recovery@00b8de3e108577eec0226e73233da7a41119bb82/package.json",
+        "integrity_sha256": "b063da525287e0ce3e264fe06d962ea90029bce05500e2652158654c68025232"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://codex/aci-0134-tls-backup-recovery@00b8de3e108577eec0226e73233da7a41119bb82/infra/security/scan-loopback-ports.mjs",
+        "integrity_sha256": "9b8fa0a8b981ca9f8a32b95b87440eec5ee5d92e591ea7064bf681729b71f308"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ infra/ (100% matched, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://codex/aci-0134-tls-backup-recovery@00b8de3e108577eec0226e73233da7a41119bb82/infra/docker/compose.dev.yml",
+        "integrity_sha256": "c866f81e3557cf14e7a835b0d77ae2bbda7a73fbc23b1e3ce5cb3f73315a6b0c"
+      }
+    },
+    {
+      "command": "workspace tests: Integration 85 passed / 3 skipped files (558 passed / 2 skipped), Doctor Web 3 files / 26 passed, total 584 passed / 2 skipped, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://codex/aci-0134-tls-backup-recovery@00b8de3e108577eec0226e73233da7a41119bb82/docs/16-TEST-STRATEGY.md",
+        "integrity_sha256": "4b684cbfe7e8bf280dc1d743ff3eb6c34827553f191060ca8397a6671ec5dd3d"
+      }
+    },
+    {
+      "command": "workspace build: services/integration tsc Done; apps/doctor-web vite build Done, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://codex/aci-0134-tls-backup-recovery@00b8de3e108577eec0226e73233da7a41119bb82/docs/15-DEPLOYMENT.md",
+        "integrity_sha256": "25257ef354ee00b8be354beba001099ec51a9bf7f85885fe77bcfe2ca79feef8"
+      }
+    },
+    {
+      "command": "git diff --check 1fcf513 00b8de3 (PASS); ancestor check PASS; governance scripts PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0134.json",
+        "integrity_sha256": "aa94fe946cd1def96caaab3ac5e6b31bc37a0d0dc599458ad6c19840fce09903"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 codex@host；独立复核主体为 antigravity@host；最终审批主体为 project_owner@ai-clinic-os。三方主体完全分离，严格遵守 AGENTS.md 与 MULTI-AI-COLLABORATION-PROTOCOL 第 5 节高风险独立审查要求。实施者未做自我验收。",
+    "范围与路径边界：候选相对父提交 1fcf5138b4052f7afe09be7cc3a3ad9286570f44 修改 22 个文件，全部严格落在 ACI-0134 allowed_paths 内。未引入任何外部 npm 依赖，lockfile 未变。",
+    "TLS 与 Secret 生命周期安全契约：严格遵从 ADR-023，deployment-security-baseline.json 明确外部入口仅允许 TLS 1.2/1.3，明文 HTTP 只能 308 跳转；证书和私钥仅通过运行时托管 secret 文件注入，严禁源码、镜像层、普通日志或浏览器存储持有密钥；Secret 具备五态生命周期（CREATED, ACTIVE, ROTATING, REVOKED, DESTROYED），轮换必须重叠验证，撤销保留无凭据证据；源码中无任何私钥材料入库。",
+    "端口最小暴露策略：compose.dev.yml 与 compose.integration-lab.yml 的宿主端口已全部显式收敛为 127.0.0.1 绑定，坚决拒绝 0.0.0.0 通配发布；scan-loopback-ports.mjs 限制扫描目标仅限 loopback（127.0.0.1, ::1, localhost），实测 11 个受控端口均关闭且无违规开放；发现旧 ACI-0139 容器全接口发布后立即按 STOP_NO_WRITE 停止，未重启、未删除数据。",
+    "PostgreSQL 真实隔离备份恢复演练：在本地 Docker Desktop 环境实际运行 run-recovery-drill.mjs，创建隔离临时数据库，注入 3 条合成记录，执行 pg_dump custom format 备份，采用 AES-256-GCM 内存加密生成加密备份包，完整性校验通过；在第二独立容器执行隔离恢复，比对源与恢复数据散列完全一致（7c117e68...ce9，exactMatch=true）；实测 RPO 0.507 秒（≤900 秒目标），实测 RTO 3.447 秒（≤14400 秒目标）；演练完成后自动完全清理临时容器、临时卷与临时文件目录，零残留。",
+    "自动化门禁验证：隔离工作树全量 584 项测试（Integration 558 passed / 2 skipped, Doctor Web 26 passed）、全仓 typecheck、ESLint、Prettier、生产构建、部署安全校验及恢复自测试验全部全绿通过。"
+  ],
+  "unverified_items": [
+    "真实 Medplum/ERPNext/OIDC 生产服务与生产数据未连接（NOT_PROVISIONED），本切片不构成 INTEGRATION-VERIFIED 或 E2E-VERIFIED。",
+    "本演练仅为单机合成 PostgreSQL 隔离恢复实验，不证明生产 KMS、公网真实证书自动续期、互联网边界防火墙、多服务（Medplum/ERP/MinIO/Redis）联合恢复或异地容灾拓扑。",
+    "恢复演练后禁止自动恢复业务写入，生产实际恢复后必须由授权人员完成临床、库存与财务三方人工对账并正式放行。",
+    "依赖项审计中存在 10 项来自 fastify 依赖链中 fast-uri 的基线既有漏洞公告，属于上游既有依赖，本候选未改动依赖树。",
+    "本独立复核报告为质量与安全验证证据，不构成自动 push origin 或 deploy。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0134.json",
+      "integrity_sha256": "b55f11926b8c0cfa5e19991bfbc2de0d297c5aead554e33bf66b7e3dec00c3d9"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0134.json",
+      "integrity_sha256": "aa94fe946cd1def96caaab3ac5e6b31bc37a0d0dc599458ad6c19840fce09903"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0134-owner-execution-authorization.json",
+      "integrity_sha256": "5341c00505aa706f7ad9bb23b9447418a259d7cc258c5c9a25a49a356d875365"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0134-self-validation.md",
+      "integrity_sha256": "fce54e39f9a819d2b2f342c96488912af1c61a690a3f204cb873e699b423900f"
+    },
+    {
+      "uri": "git://codex/aci-0134-tls-backup-recovery@00b8de3e108577eec0226e73233da7a41119bb82/docs/adr/ADR-023-TLS-SECRET-LIFECYCLE-AND-RECOVERY-DRILL.md",
+      "integrity_sha256": "867a190383d7df5350efd77894acdc6295fe3ec231622b56bb17d65a0a8b46fb"
+    },
+    {
+      "uri": "git://codex/aci-0134-tls-backup-recovery@00b8de3e108577eec0226e73233da7a41119bb82/infra/evidence/ACI-0134-synthetic-recovery-drill-20260908.json",
+      "integrity_sha256": "1ebfbdaa27f76a0ac0b048f60a7c7283a922c83fe03e9fa2800735648732cec9"
+    }
+  ],
+  "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

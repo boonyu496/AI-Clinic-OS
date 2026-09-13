@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0138-BEFORE-IMPLEMENTATION",
+  "work_item_id": "ACI-0138",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "继续实施执行ACI-0138",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "implementation_authorization_scope": "SYNTHETIC_DEVELOPMENT_TEST_ONLY",
+  "required_evidence": [
+    "ACI-0137 已 ACCEPTED 并合入 delivery/dlv00-clean-baseline@4d345db",
+    "上线条件与回退动作 ID 可机检",
+    "缺少第 13.2 节三方签字时禁止正式上线",
+    "不得声称 PRODUCTION-READY",
+    "implementation cursor@host；validation 必须由非 cursor@host 主体执行"
+  ],
+  "go_live_signoff_bound": {
+    "gateName": "正式上线签字",
+    "section": "13.2",
+    "implementationAuthorized": true,
+    "humanAcceptanceGranted": false,
+    "productionAuthorized": false
+  },
+  "note": "本门禁授权受控 development/test 实施；不授权正式上线、D-07 关闭、merge、push 或部署。",
+  "execution_authorization_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0138-owner-execution-authorization.json",
+    "integrity_sha256": "a4e64402aebfe79d286f7565d1b4be59e1e6dbf6dd8fc5d0f48e437daa84383b"
+  },
+  "integrity_sha256": "a0138e0100000000000000000000000000000000000000000000000000000002"
+}

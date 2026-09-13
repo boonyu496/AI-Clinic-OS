@@ -1,0 +1,147 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "c4905cdd-08e8-4c8a-ae71-ce57ee6df68c",
+  "work_item_id": "ACI-0134",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "iam-audit",
+  "correlation_id": "1bfbc85b-a300-4cf6-89ef-62430c41968e",
+  "causation_id": "4e34bc95-2f53-4255-831e-47e25295f23a",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0134-owner-execution-authorization.json",
+        "integrity_sha256": "5341c00505aa706f7ad9bb23b9447418a259d7cc258c5c9a25a49a356d875365",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者下达「请上岗执行ACI-0134」；授权 development/test 与无患者数据恢复实验室，不授权最终接受或生产操作。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0134a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec013401"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0134-owner-execution-authorization.json",
+      "integrity_sha256": "5341c00505aa706f7ad9bb23b9447418a259d7cc258c5c9a25a49a356d875365",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0134-before-implementation.json",
+      "integrity_sha256": "1a664dabd409f06094361b5055727e1f4a4069941e10e445c2d7be09ceabb9c7",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md",
+      "integrity_sha256": "a457d2f3d5a57136762f1e538df51027165c9d94b1354123234703d70cef26f4",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0142.json",
+      "integrity_sha256": "21a4d82da61f90c7bb828476048d16535fa834a20a537df05d2524b9d4a9a9e0",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0134-RECOVERY-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER_AND_SECURITY_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "tls_and_secret_policy_static_gate",
+          "loopback_port_scan",
+          "isolated_postgres_backup_restore",
+          "backup_integrity_and_exact_data_match",
+          "measured_rpo_rto",
+          "cleanup_attestation",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "从 delivery/dlv00-clean-baseline@1fcf5138b4052f7afe09be7cc3a3ad9286570f44 的干净隔离工作树实现 SEC-01 ACI-0134：建立 TLS/secret 生命周期与最小端口暴露门禁，执行不含患者数据的备份恢复演练并记录 RPO/RTO 与限制。",
+  "non_goals": [
+    "不启用生产反向代理、真实证书、生产 secret manager 或 KMS",
+    "不连接真实 Medplum、ERPNext/Marley、OIDC 或患者数据",
+    "不实施 ACI-0135 迁移/对账/回滚工具",
+    "不把 loopback 扫描或合成 PostgreSQL 恢复称为生产验证",
+    "不 merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    "infra/**",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/adr/ADR-023-TLS-SECRET-LIFECYCLE-AND-RECOVERY-DRILL.md",
+    "docs/adr/ADR-INDEX.md",
+    "package.json",
+    ".github/workflows/agent-governance.yml",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止把私钥、token、数据库口令、备份密钥或患者数据写入源码、证据或普通日志",
+    "禁止开发数据库、Redis、MinIO 管理面或实验室 Medplum 对公网暴露",
+    "禁止在恢复后自动恢复临床、库存或财务写入",
+    "禁止在缺少实际演练时填写 RPO/RTO 结果",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0134-owner-execution-authorization.json",
+      "integrity_sha256": "5341c00505aa706f7ad9bb23b9447418a259d7cc258c5c9a25a49a356d875365",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "ADR-023 与可机检 TLS/secret/recovery policy",
+    "开发与合成 Compose loopback 端口收敛及负向门禁",
+    "受限 loopback 端口扫描器与无 secret 证据",
+    "合成 PostgreSQL 加密备份、隔离恢复、完整性/一致性和 RPO/RTO 演练"
+  ],
+  "acceptance_criteria": [
+    "TLS 最低版本、运行时 secret 文件、私钥不得入库、生命周期状态与 owner 可机检",
+    "当前 Compose 宿主端口显式 loopback，扫描器拒绝非 loopback 目标且敏感端口扫描无违规",
+    "恢复脚本使用合成数据执行 pg_dump、自包含加密、隔离恢复、确定性哈希比对和临时资源清理",
+    "实际恢复证据记录 RPO≤900 秒、RTO≤14400 秒；未执行时结果保持 null 并阻止验收",
+    "format/lint/typecheck/test/build/治理与新增门禁通过；不得声称 INTEGRATION-VERIFIED 或 PRODUCTION-READY",
+    "由非 codex@host/codex@vm 主体出具独立 ValidationReport，之后再由人类接受恢复结果"
+  ],
+  "fallback": "任何证书、secret、端口、备份完整性、恢复一致性、RPO/RTO 或清理门禁失败均 STOP_NO_WRITE；诊所继续纸质/手工连续性流程，禁止自动恢复业务写入。",
+  "integrity_sha256": "a0134e0100000000000000000000000000000000000000000000000000000003"
+}

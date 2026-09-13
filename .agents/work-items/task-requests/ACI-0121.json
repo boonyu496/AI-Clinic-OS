@@ -1,0 +1,132 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "3e8f1c2a-7b4d-4a91-9e2c-6f0d8a1b3c45",
+  "work_item_id": "ACI-0121",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "integration",
+  "correlation_id": "9c4d2e18-5a67-4b80-8f31-2d9e7c6a5b40",
+  "causation_id": "1a7b3c5d-8e9f-4a12-b345-6789abcdef01",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0121-owner-execution-authorization.json",
+        "integrity_sha256": "39aa6c9dca98b3c280e135cda6611a9f76816fe74ae2452a14ac6703a573e28a",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者书面指令「请继续执行 ACI-0121」，并冻结 0004/0005 重排方案。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "c3d4e5f6a7b8091c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b50"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0121-owner-execution-authorization.json",
+      "integrity_sha256": "39aa6c9dca98b3c280e135cda6611a9f76816fe74ae2452a14ac6703a573e28a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0121-before-implementation.json",
+      "integrity_sha256": "5aae1f41d338d484bfdd7779d0f749a1ef1b41ce7765141ce999fdeaec614aea",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/adr/ADR-006-WP-MVP-01A-LOCAL-DRUG-CATALOG-READ-MODEL.md",
+      "integrity_sha256": "8a46013f64f4998906fd5ac8e274f91ed52942a5c71db3d3c4591d92aba848ba",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://docs/adr/ADR-010-DRUG-DOSE-MODEL-AND-MIGRATION-REMAP.md",
+      "integrity_sha256": "a0de84ced493e22362955648de1e6b2bc4416e0b719cf4f9faf54f6088de4418",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0121-MIGRATION-REMAP",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "migration_remap_decision",
+          "drug_dose_domain_tests",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "在隔离干净基线 3cb9c7debe8f3bbefc90248f6328fb4f5a55565f 上实现 RX-01 ACI-0121：冻结共享 0004/0005，以 0014 建立 tenant/clinic 范围临床剂量规格读模型，并文档化 d2a2251 编号重排。",
+  "non_goals": [
+    "不改写、改号或删除已共享的 0004/0005 迁移",
+    "不吸收 diagnosis_draft 或创建处方草稿表/签方 API",
+    "不实现 Safety Engine、ERP 单位换算、库存数量或发药",
+    "不直接推送交付分支、不部署生产"
+  ],
+  "allowed_paths": [
+    "services/integration/migrations/**",
+    "services/integration/src/domain/drug*.ts",
+    "services/integration/src/database/local-drug-catalog*.ts",
+    "services/integration/src/database/migration-numbering.test.ts",
+    "services/integration/src/ports/drug*.ts",
+    "services/integration/src/routes/drug-catalog*.ts",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "docs/adr/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止改写共享迁移 0004/0005",
+    "禁止实现处方签方、Safety Engine 或 ERP 换算",
+    "禁止把缺失剂量规格发明为 UNKNOWN 或浮点数量",
+    "禁止实施者自我验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0121-owner-execution-authorization.json",
+      "integrity_sha256": "39aa6c9dca98b3c280e135cda6611a9f76816fe74ae2452a14ac6703a573e28a",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "ADR-010 冻结 0004/0005 并声明 0014 剂量规格表",
+    "drug_dose_profile 空表迁移与十进制剂量领域规则",
+    "目录只读 API 可选 doseProfile，无新写接口",
+    "0004/0005 文件名回归与缺失/不完整规格测试"
+  ],
+  "acceptance_criteria": [
+    "共享 0004/0005 文件名与职责不变，且仓库中各仅一份",
+    "0014 创建 tenant/clinic 范围空剂量规格表，外键指向 drug_catalog_item",
+    "剂量强度为十进制字符串；目录规格禁止 UNKNOWN；缺失规格省略字段",
+    "GET /v1/drugs 与 GET /v1/drugs/:drugId 可返回只读 doseProfile，不新增写 API",
+    "全量类型检查、代码规范、测试套件与构建通过",
+    "由非 cursor@host 的独立主体出具 ValidationReport；实施者不得最终验收"
+  ],
+  "fallback": "若剂量规格缺失或校验失败，目录读取仍返回识别字段并省略 doseProfile；不完整规格失败关闭，不猜测单位或数量。手工查药与后续手工处方路径保持可用。",
+  "integrity_sha256": "a11de9aaae874db5e05d1ff1ec927435f1893154d074713e1e81eb09843d5d81"
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0134-BEFORE-IMPLEMENTATION",
+  "work_item_id": "ACI-0134",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Codex task",
+  "owner_instruction_summary": "请上岗执行ACI-0134",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "implementation_authorization_scope": "SYNTHETIC_DEVELOPMENT_TEST_ONLY",
+  "required_evidence": [
+    "ACI-0142 已 ACCEPTED 并本地 ff-only 合入 delivery/dlv00-clean-baseline@1fcf513",
+    "TLS/secret/端口策略必须可机检且不得包含真实密钥或生产启用默认值",
+    "恢复演练只使用合成 PostgreSQL 数据，必须验证加密、完整性、隔离恢复、确定性比对和清理",
+    "RPO≤900 秒、RTO≤14400 秒只在实际演练后记录；未运行时必须保持 null",
+    "implementation codex@host；后续 validation 必须由非 codex@host/codex@vm 主体执行"
+  ],
+  "recovery_acceptance_bound": {
+    "gateName": "恢复演练结果接受",
+    "thisSlice": "tls-secret-port-and-synthetic-recovery",
+    "implementationAuthorized": true,
+    "humanAcceptanceGranted": false,
+    "productionSecuritySignOff": false
+  },
+  "note": "本门禁授权受控 development/test 实施与无患者数据实验室；不授权真实平台连接、恢复写入决定、生产安全签字、merge、push 或部署。",
+  "execution_authorization_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0134-owner-execution-authorization.json",
+    "integrity_sha256": "5341c00505aa706f7ad9bb23b9447418a259d7cc258c5c9a25a49a356d875365"
+  },
+  "integrity_sha256": "a0134e0100000000000000000000000000000000000000000000000000000002"
+}

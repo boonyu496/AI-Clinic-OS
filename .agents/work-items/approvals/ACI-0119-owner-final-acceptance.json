@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0119",
+  "scope": "ACI-0119 手工说话人标注、转写修订与 AI working layer 病历草稿 independent review VR-011901 PASS 后的项目所有者最终人工验收（exact commit c2a38f8506a3a3822289277f0ddbd472c3d920e4）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-07T14:45:34+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "授权批准执行",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 是独立复核主体，本文件仅忠实记录项目所有者的明确书面验收决定；验收权属于 project_owner@ai-clinic-os，非由实施者或复核者自行决定。",
+  "candidate_base_commit": "65f707a89388a2a7befee52eb69dc8322e484236",
+  "candidate_commit": "c2a38f8506a3a3822289277f0ddbd472c3d920e4",
+  "candidate_tree": "f96a5aa24cf2305540e1b3ddbf7a80802c67ef17",
+  "candidate_worktree": "C:/Temp/aci0119-speaker-label",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-011901",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0119-independent-review.json",
+      "integrity_sha256": "0d36ff6d8bb948ce5b108f267625a8489bb7a69bb3a1f3982772c0024c1bbf0e",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 对 cursor@host 提交的 exact commit c2a38f8 签发 VR-011901 PASS。实施 cursor@host、复核 antigravity@host、审批 project_owner@ai-clinic-os 三主体严格分离成立。",
+    "functional_evidence": "手工说话人标注、转写修订保留原文与时间戳/置信度、AI working layer 草稿严格为 DRAFT_AI_GENERATED，通用保存不自动转换为确认；负向测试覆盖 tenant 隔离、默认降级 MANUAL_WORKFLOW、审计与脱敏；全量测试 361 passed / 2 skipped，Doctor Web 19 passed，typecheck、ESLint、Prettier、build PASS。",
+    "evidence_level": "仅接受 TESTED / independent ValidationReport PASS；不提升为 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。",
+    "repository_state": "候选位于隔离分支 cursor/aci-0119-speaker-label-note-draft@c2a38f8；本指令同时授权本地 ff-only 合入 delivery/dlv00-clean-baseline，不授权 push origin、部署或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "授权批准执行",
+  "boundaries": [
+    "Medplum/FHIR 继续作为正式临床事实唯一源；本候选仅属于 AI working layer，不形成第二套病历系统",
+    "D-03 尚未批准，真实 Provider、网络调用与运行时 ASR/LLM 保持锁闭",
+    "真实 IAM/OIDC、对象存储/KMS、浏览器麦克风 E2E、Provider integration 与部署未验证",
+    "既有 fast-uri 依赖公告仍须独立工单处理，不混入本验收",
+    "本验收不构成 git push origin、部署、上线或生产临床使用授权"
+  ],
+  "integrity_sha256": "de7f49e4110f2756b9544de03c75dc3b17525792789c9d012419f022dcd3180d"
+}

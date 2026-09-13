@@ -1,0 +1,188 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "7c1e4a8b-2d35-4f60-9a12-8e6b0c3d5f71",
+  "work_item_id": "ACI-0132",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "clinic-operations-board",
+  "correlation_id": "8d2f5b9c-3e46-5071-ab23-9f7c1d4e6082",
+  "causation_id": "9e3a6c0d-4f57-6182-bc34-a08d2e5f7193",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0132-owner-execution-authorization.json",
+        "integrity_sha256": "aae4b8378bcbeb3d3b9ca154ca5222833cb6129ebdb1a7d13c351669d9a1a4a2",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者下达「继续完成ACI-0132」；授权 development/test 设备无关打印/扫码与期初应收导入，不授权真实生产连接。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "2e6f3c9d5a8b1e4f7c0d3a6b9e2f5c8a1d4b7e0c3f6a9d2e5b8c1f4a7d0e3501"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0132-owner-execution-authorization.json",
+      "integrity_sha256": "aae4b8378bcbeb3d3b9ca154ca5222833cb6129ebdb1a7d13c351669d9a1a4a2",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0132-before-implementation.json",
+      "integrity_sha256": "4a5c0ca5a9a5fb48d46ed760463600995db9cb62d46c16b4fd1355e4d2024c83",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/DLV00-DATA-DEVICE-INVENTORY.md",
+      "integrity_sha256": "243111869f625e752f83763d7ab61b201c0fe6b74823758744e5ae925e6e5f15",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0130.json",
+      "integrity_sha256": "ad81d1324f3459c9d03b0d222f30ffad68ff0bbf667ce7eaa04ab27435917b1f",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0131.json",
+      "integrity_sha256": "f29212354ee34481d8a44953b8e3697a6b786003c0335f4fc0dfcb3426ffa04c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md",
+      "integrity_sha256": "d4e35f37c0d266059f9f55516d4168f440ef250170a5cceffbdbcea9b885ed4f",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0132-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "device_agnostic_map_no_vendor_sdk_tests",
+          "print_retry_does_not_mutate_signed_rx_or_stock_tests",
+          "scan_does_not_auto_dispense_or_charge_tests",
+          "opening_receivable_not_item_price_bypass_tests",
+          "doctor_nurse_admin_ai_permission_tests",
+          "audit_fail_closed_tests",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "从 delivery/dlv00-clean-baseline@8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2 的干净隔离工作树实现 ACI-0132：诊所设备角色映射到 OS/浏览器通用打印与 HID 扫码通道；打印失败可重试且不改写已签处方/库存/收费事实；扫码失败可重试且不自动发药收费；导入期初应收并保留来源标识。",
+  "non_goals": [
+    "不连接真实 ERPNext/Marley 或真实 Medplum 生产环境",
+    "不绑定具体打印机/标签机/扫码枪型号或厂商 SDK",
+    "不关闭 D-06B",
+    "不让扫码自动发药或收费",
+    "不让打印重试改写已签处方、库存过账或收费事实",
+    "不把期初应收做成第二套账或普通就诊收费对 Item Price 的旁路",
+    "不新增临床或财务状态机",
+    "不 merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    "services/integration/migrations/**",
+    "services/integration/src/domain/clinic-ops-device*.ts",
+    "services/integration/src/domain/print-retry*.ts",
+    "services/integration/src/domain/barcode-scan*.ts",
+    "services/integration/src/domain/billing*.ts",
+    "services/integration/src/domain/authorization*.ts",
+    "services/integration/src/routes/clinic-ops*.ts",
+    "services/integration/src/routes/billing*.ts",
+    "services/integration/src/ports/**",
+    "services/integration/src/adapters/clinic-ops/**",
+    "services/integration/src/adapters/billing/**",
+    "services/integration/src/adapters/construction/unconfigured-billing*.ts",
+    "services/integration/src/adapters/construction/unconfigured-clinic-ops*.ts",
+    "services/integration/src/app.ts",
+    "services/integration/src/server.ts",
+    "apps/doctor-web/src/**",
+    "docs/adr/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止硬编码设备型号或私有 SDK 分支进入领域代码",
+    "禁止扫码自动发药、收费或跳过规格/批次核验",
+    "禁止打印重试改写已签处方、库存过账或收费事实",
+    "禁止期初应收绕过普通就诊收费的 ERP Item Price 或形成第二套账",
+    "禁止新增临床或财务状态机",
+    "禁止关闭 D-06B 或声称打印机/扫码枪 E2E",
+    "禁止在审计失败时返回成功结果",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0132-owner-execution-authorization.json",
+      "integrity_sha256": "aae4b8378bcbeb3d3b9ca154ca5222833cb6129ebdb1a7d13c351669d9a1a4a2",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/DLV00-DATA-DEVICE-INVENTORY.md",
+      "integrity_sha256": "243111869f625e752f83763d7ab61b201c0fe6b74823758744e5ae925e6e5f15",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0130.json",
+      "integrity_sha256": "ad81d1324f3459c9d03b0d222f30ffad68ff0bbf667ce7eaa04ab27435917b1f",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "ADR-021：设备无关打印/扫码与期初应收导入口径",
+    "GET/PUT /v1/ops/device-map",
+    "GET/POST /v1/ops/print-jobs 与 retry",
+    "POST /v1/ops/barcode-scans",
+    "POST /v1/billing/opening-receivables",
+    "迁移 0018 ops_device_map / print_attempt / barcode_scan_attempt"
+  ],
+  "acceptance_criteria": [
+    "设备映射只登记逻辑角色到 BROWSER_OS_PRINT / HID_KEYBOARD_WEDGE；拒绝厂商 SDK",
+    "打印重试针对同一来源新开尝试，不改写已签处方、库存或收费事实",
+    "扫码未识别可重试；命中仅为查找候选，不发药不收费",
+    "期初应收按来源系统+来源标识幂等导入 POSTED+UNPAID；普通就诊收费仍要求 Item Price",
+    "医生/护士/管理员权限与 AI 403、审计失败 503 fail-closed 成立",
+    "自动化、typecheck、ESLint、触碰文件 Prettier、build 与治理三检通过；不得声称 INTEGRATION-VERIFIED 或关闭 D-06B",
+    "由非 cursor@host 主体出具独立 ValidationReport 后方可提交所有者验收"
+  ],
+  "fallback": "设备映射、打印/扫码或收费来源未配置时 503 fail-closed；不编造打印成功、扫码命中或应收余额。",
+  "integrity_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+}

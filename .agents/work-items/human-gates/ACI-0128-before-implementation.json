@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0128-D05-LABEL-FIELDS",
+  "work_item_id": "ACI-0128",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Cursor task to claim and execute ACI-0128",
+  "owner_instruction_summary": "请上岗领取并执行 ACI-0128",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "required_evidence": [
+    "交付队列人类门禁：联调环境就绪（第⑩项）。ACI-0139 仅提供实验室级 Medplum；真实 ERPNext 合成环境仍 NOT_PROVISIONED。本门禁授权 development/test 合成 ERP 读模型，不得声称 INTEGRATION-VERIFIED。",
+    "前置 ACI-0127 已 ACCEPTED 并已合入交付基线 98e6699",
+    "干净隔离基线 98e6699a0731b57dc7c3179aa2b938b72101561f",
+    "三主体分离：implementation cursor@host，validation antigravity@host，approval project_owner@ai-clinic-os"
+  ],
+  "d05_bound": {
+    "documentKind": "DISPENSE_MEDICATION_LABEL",
+    "fieldListVersion": "d05-dispense-label-v1",
+    "unsignedOrUnverifiedLabelPrint": false,
+    "expiredQuarantinedRecalledLabelPrint": false,
+    "leafletPersistenceAsPatientRecord": false
+  },
+  "note": "本门禁授权受控发药标签打印与合规说明书只读展示，不授权真实 ERP 生产连接、收费、专用标签机 SDK、push 或生产部署。",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0128-owner-d05-label-field-authorization.json",
+    "integrity_sha256": "9acd7de05a4b4f5141e2493b67077de4b26236144d8db04efd24228baf7bc1f3"
+  },
+  "execution_authorization_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0128-owner-execution-authorization.json",
+    "integrity_sha256": "4e319e5cb25cb8ccc1ff39483877d025ff77ff5a3eac338c666ca99f5066aaea"
+  },
+  "integrity_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0120",
+  "title": "ACI-0120 音频删除与保留策略、断网离线降级与隐私审查",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "在隔离干净基线 c2a38f8 上实现 SCRIBE-01 的 ACI-0120：音频物理删除与临时保留策略、断网离线降级机制与隐私审查。关闭 SCRIBE-01 问诊录音阶段。",
+  "non_goals": [
+    "不连接或选择真实 ASR/LLM Provider，不处理真实音频或患者数据",
+    "不改变 ACI-0115 正式病历确认状态机",
+    "不建立患者端，不开放未授权外部访问",
+    "不直接推送交付分支、不部署生产"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/clinical-scribe*.ts",
+    "services/integration/src/application/clinical-scribe*.ts",
+    "services/integration/src/ports/clinical-scribe*.ts",
+    "services/integration/src/database/clinical-scribe*.ts",
+    "services/integration/src/adapters/scribe/**",
+    "services/integration/src/routes/clinical-scribe*.ts",
+    "services/integration/src/app*.ts",
+    "apps/doctor-web/src/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/10-AUDIT-SPEC.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止连接真实 Provider，禁止添加 SDK、URL、凭据或网络调用",
+    "禁止在普通日志中输出音频字节、转写正文或敏感患者标识",
+    "禁止在服务异常时阻断医生手工录入病历",
+    "禁止实施者对自己的高风险候选做最终验收"
+  ],
+  "acceptance_criteria": [
+    "前置 ACI-0119 已 ACCEPTED 并已合入交付基线 c2a38f8",
+    "录音音频会话默认保留 24 小时并支持医生显式主动删除；撤回同意时强制级联删除",
+    "转写服务异常或断网时系统显式展示降级并保留手工录入内容，完全不阻断接诊",
+    "音频删除、保留过期与降级事件在审计规范中有明确登记并产生审计记录",
+    "普通日志通过零敏感泄露扫描；全量类型检查、代码规范、测试套件与构建通过"
+  ],
+  "safe_default": "MANUAL_WORKFLOW",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0120-owner-final-acceptance.json",
+    "integrity_sha256": "8a22ad5746dd36bffc7345f1cd75f9e1e5702d0aead79fdbdba69d981c85d7ec"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0120.json",
+    "integrity_sha256": "9714c765488baa4a135e09ac26905aa187e8a554ff0dcec873c37028907838b2"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0120-owner-retention-policy-authorization.json",
+    "integrity_sha256": "f12180914a16882e11fddbdc6b465d8fa5b52c40cae53fc358115b32b4545215"
+  },
+  "dependencies": [
+    "ACI-0119"
+  ],
+  "notes": "项目所有者于 2026-09-07 依据 VR-012001（PASS）最终人工验收 ACI-0120，并授权本地 ff-only 合入 delivery/dlv00-clean-baseline@3cb9c7d。真实 Provider 与运行时 ASR/LLM 保持锁闭。未经明确授权不得 push、deploy。",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0120.json",
+    "integrity_sha256": "1f9b6d881c080cf708e93796efee052d9a954844aef06894a678951f34fc0070"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0120-independent-review.json",
+    "integrity_sha256": "0d1edbc1c074b0df020690cef21b15acb83b028d2065e58375c58da633efe8d9"
+  },
+  "integrity_sha256": "d8bac313b7a5620cc817f700db54382d96bceb0ebfe7bce6c36e5f78ed359697"
+}

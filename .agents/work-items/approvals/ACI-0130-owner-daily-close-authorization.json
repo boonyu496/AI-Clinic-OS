@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "approval_id": "ACI-0130-OWNER-DAILY-CLOSE-AUTHORIZATION",
+  "work_item_id": "ACI-0130",
+  "gate_id": "GATE-ACI0130-DAILY-CLOSE-BASIS",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-08T11:20:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation plus AGENTS.md / ADR-004 / delivery plan OPS-01 §7.4",
+  "owner_instruction_summary": "领取并执行ACI-0130",
+  "decision": "DAILY_CLOSE_BASIS_BOUND_TO_DELIVERY_PLAN_7_4",
+  "implementation_authorization_scope": "SYNTHETIC_DEVELOPMENT_TEST_ONLY",
+  "daily_close_contract": {
+    "contractVersion": "aci0130-daily-close-v1",
+    "authoritativeSource": "ERPNEXT_MARLEY_OPERATIONAL_FACTS",
+    "aggregationView": "POSTED_CHARGES_RECEIVED_OUTSTANDING_REFUNDS_BY_METHOD_AND_VARIANCE",
+    "businessDate": "CHARGE_BUSINESS_DATE",
+    "clinicTimezone": "IANA_CLINIC_TIMEZONE_DISPLAY_ONLY",
+    "hardDelete": "FORBIDDEN",
+    "autoAdjustVariance": "FORBIDDEN",
+    "countedCashLock": "NOT_IN_SCOPE",
+    "wechatAlipayCapture": "FORBIDDEN",
+    "voidOfPostedWithNetPaid": "REFUND_TO_ZERO_FIRST",
+    "refundCap": "NET_PAID_TOTAL",
+    "reversal": "LINKED_VOID_OR_REFUND_AFTER_CLOSE_OR_CROSS_DAY",
+    "productionRows": "NOT_SUPPLIED",
+    "syntheticRows": "OWNER_APPROVED_FOR_AUTOMATED_TESTS_ONLY"
+  },
+  "note": "项目所有者指令执行 ACI-0130，且交付计划 §7.4 已规定日结显示已过账收费、实收、欠款、退款、按支付方式汇总和差异，结账后通过冲正/补正处理、不硬删历史。本文件把队列人类门禁「日结口径确认」绑定为该聚合契约。不引入锁账盘点录入，不自动调差，不发起第三方资金交易。",
+  "integrity_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+}

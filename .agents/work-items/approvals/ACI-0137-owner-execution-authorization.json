@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0137-EXEC-20260908",
+  "work_item_id": "ACI-0137",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-08T19:14:00+08:00",
+  "authorization_source": "direct project-owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "授权继续实施 ACI-0137",
+  "scope": "实施 REL-01 切片 2：纸质连续性流程与限量真实试点监控看板配置。只限 development/test 与无患者数据。不授权第 13.1 节试点启动签字、D-07、真实患者试点、push 或部署。",
+  "authorized_actions": [
+    "从 delivery/dlv00-clean-baseline@857408d 建立干净隔离候选分支",
+    "新增纸质连续性文档、试点监控配置、ADR-026 与质量门禁",
+    "用合成标识验证禁止启动试点、禁止真实身份入看板、禁止纸质自动过账",
+    "提交本地隔离候选并生成自验证证据"
+  ],
+  "not_authorized": [
+    "不启动限量真实试点或使用真实患者数据",
+    "不关闭 D-06A、D-06B、D-07 或第 13.1 节",
+    "不把本切片称为 CONTROLLED_PILOT_READY、E2E-VERIFIED 或 PRODUCTION-READY",
+    "不做试点启动签字最终接受、merge、push origin 或 deploy",
+    "实施者不得对自己的高风险候选做最终验收"
+  ],
+  "final_acceptance_gate": "纸质连续性与监控配置须由非实施者独立复核，并由项目所有者完成人类门禁「试点启动签字」后才能视为进入受控真实试点。本实施授权不等于该签字。",
+  "integrity_sha256": "a0137e0100000000000000000000000000000000000000000000000000000001"
+}

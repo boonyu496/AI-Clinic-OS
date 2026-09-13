@@ -1,0 +1,174 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "b1d5f9a1-3e47-5678-bac2-6f7d9e103185",
+  "work_item_id": "ACI-0131",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinic-operations-board",
+  "consumer": [
+    "orchestrator",
+    "verification-release"
+  ],
+  "correlation_id": "9b3d6e7f-1c25-5456-f8a0-4d5b7c9e1f63",
+  "causation_id": "8a2c5d6e-0b14-5345-e7f9-3c4a6b8d0e52",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0131-owner-execution-authorization.json",
+        "integrity_sha256": "5e0d46a843a34a96257e4019e6cfc0991637440c9cde63882c373697b3ef0923",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者下达「继续执行ACI-0131」；development/test 今日任务板投影，不授权真实生产连接。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "1d5e2b8c4f7a0d3e6b9c2f5a8d1e4b7c0f3a6d9e2b5c8f1a4d7e0b3c6f9a2d50"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0131-owner-execution-authorization.json",
+      "integrity_sha256": "5e0d46a843a34a96257e4019e6cfc0991637440c9cde63882c373697b3ef0923",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0131.json",
+      "integrity_sha256": "a970960eaaaee2308b346c48f1d8da30fda20712c6f8d6e2456a69196ba987b0",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0131-self-validation.md",
+      "integrity_sha256": "d5f6a07265ba419ec8e13c4ee84d30504432324bb22c9a243eb4c717ea884351",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0131-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "today_board_projection_minimal_ref_tests",
+          "bucket_aggregation_waiting_sign_charge_dispense_exception_tests",
+          "not_second_source_of_truth_tests",
+          "doctor_nurse_admin_ai_permission_tests",
+          "audit_fail_closed_tests",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "candidate": {
+    "branch": "cursor/aci-0131-today-board",
+    "base_commit": "494a9ae190ca9b1860ce2ad0559b190e78faa0fe",
+    "commit": "8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2",
+    "tree": "082fad88855f0c89e93c965ec4eb0929fa356481",
+    "worktree": "C:/Temp/aci0131-today-board"
+  },
+  "summary": "ACI-0131 已在隔离基线 494a9ae 实现今日任务板投影。按营业日聚合待接诊、待签病历、待签方、待收费、待发药与异常的最小引用；不是第二事实源。全量测试 Integration 530 + Doctor Web 26、typecheck、ESLint、触碰文件 Prettier、build 通过；交由 antigravity@host 独立复核。不是 INTEGRATION-VERIFIED。",
+  "artifacts": [
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0131.json",
+      "integrity_sha256": "a970960eaaaee2308b346c48f1d8da30fda20712c6f8d6e2456a69196ba987b0",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0131-owner-execution-authorization.json",
+      "integrity_sha256": "5e0d46a843a34a96257e4019e6cfc0991637440c9cde63882c373697b3ef0923",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0131-self-validation.md",
+      "integrity_sha256": "d5f6a07265ba419ec8e13c4ee84d30504432324bb22c9a243eb4c717ea884351",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "git://cursor/aci-0131-today-board@8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2/docs/adr/ADR-020-TODAY-TASK-BOARD-PROJECTION.md",
+      "integrity_sha256": "19db477a67099db2b4a405061ba745a8078f7d6d1481409a4d21d7538f476000",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ADR-020 今日任务板投影口径",
+    "GET /v1/ops/today-board",
+    "TODAY_BOARD_READ 审计",
+    "迁移 0017 ops_today_task_projection"
+  ],
+  "validation_summary": {
+    "targeted_tests": "today-board domain/routes + authorization + unconfigured provider + doctor-web App.test PASS",
+    "full_tests": "Integration 530 tests PASS, 2 skipped; Doctor Web 26 tests PASS",
+    "typecheck": "PASS",
+    "eslint": "PASS",
+    "touched_file_prettier": "PASS",
+    "build": "PASS",
+    "dependency_audit": "NOT_RUN_NO_LOCKFILE_CHANGE"
+  },
+  "risk_and_fallback": "真实 Medplum/ERPNext 合成联调环境仍 NOT_PROVISIONED；任务板未配置时 503 fail-closed 并保持首页安全空态，不编造待办，不把投影提升为权威记录。未 merge、未 push、未部署。实施者未自我验收。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "由独立验证主体 antigravity@host 对提交 8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2 逐文件复核并签署 ValidationReport",
+      "确认投影只保存最小引用且不是第二临床或经营事实源",
+      "确认六类聚合、关闭项排除、医生/护士/管理员可读、AI 403、审计失败 503",
+      "确认未把合成投影提升为 INTEGRATION-VERIFIED 或 E2E 验证"
+    ],
+    "blocked_by": [
+      "GATE-ACI0131-INDEPENDENT-REVIEW",
+      "真实 Medplum/ERPNext 合成联调环境 NOT_PROVISIONED"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0131-owner-execution-authorization.json",
+        "integrity_sha256": "5e0d46a843a34a96257e4019e6cfc0991637440c9cde63882c373697b3ef0923",
+        "classification": "NO_PATIENT_DATA"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/cursor@host",
+      "integrity_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/antigravity@host",
+      "integrity_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/project_owner@ai-clinic-os",
+      "integrity_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED",
+    "attestation": "实施主体为 cursor@host，预定验证主体为 antigravity@host。实施者只出具自验证证据，未对自身高风险候选签发 ValidationReport 或最终验收。"
+  },
+  "integrity_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+}

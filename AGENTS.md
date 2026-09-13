@@ -132,6 +132,7 @@ These rules apply to the entire repository. They are enforcement rules, not opti
 ## Documentation and ADRs
 
 - Keep documentation synchronized with material code changes: architecture and ownership in `docs/01-*`/`docs/02-*`; FHIR and ERP models in `docs/03-*`/`docs/04-*`; integration/API changes in `docs/05-*`; knowledge/evidence in `docs/06-*`/`docs/08-*`; safety in `docs/07-*`; permissions/audit in `docs/09-*`/`docs/10-*`; testing/deployment in `docs/16-*`/`docs/15-*`.
+- Cloud synthetic-test SSH, host split, and operator paths live in `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md` (`DRAFT`, not production). Any AI MUST read it before logging into or changing `82.156.85.60` or `154.8.237.187`. Private keys MUST NOT be committed.
 - An ADR is required for a new top-level service or database, a new message/search/graph/orchestration platform, a data-ownership change, a new direct platform connection, a tenant-model change, a breaking API, or a change to prescription confirmation, patient matching, audio retention, or knowledge isolation.
 - ADRs state context, decision, alternatives, data-ownership impact, security impact, clinical-safety impact, operational cost, migration, and rollback.
 
@@ -145,7 +146,7 @@ These rules apply to the entire repository. They are enforcement rules, not opti
 
 ## 多 AI 轮流开发（在岗锁与协作）
 
-- 本项目由多个 AI 工具轮流开发（`copilot@host`、`codex@host`、`codex@vm`、`antigravity@host`、`cline@host`），共用同一份工作树。协作总纲为 `docs/governance/MULTI-AI-COLLABORATION-PROTOCOL.md`，所有工具专属指令文件只作入口指针，不重复定义规则。
+- 本项目由多个 AI 工具轮流开发（`copilot@host`、`codex@host`、`codex@vm`、`antigravity@host`），共用同一份工作树。协作总纲为 `docs/governance/MULTI-AI-COLLABORATION-PROTOCOL.md`，所有工具专属指令文件只作入口指针，不重复定义规则。
 - **一次只有一个 AI 在岗。** 开工前 MUST 读取根目录 `AI-ONDUTY.md`：状态为 `FREE`（或已按总纲第 2.1 节接管过期锁）才能修改代码；状态为 `ACTIVE` 且非本身份时，只做只读分析或停止，不并行修改同一工作树。
 - 上岗后在 `AI-ONDUTY.md` 填写统一身份（`工具@主机`）、当前主线任务、允许修改路径、起始 SHA，并把状态改为 `ACTIVE`；离岗时改回 `FREE` 并写清下一步。
 - 当前该做什么只能来自唯一真相链（`AI-ONDUTY.md` → 受控工单与交接 → `NEXT-TASK-ROADMAP.md` → 交付计划），任务须映射到交付计划工作包，MUST NOT 自行发明范围。

@@ -4,26 +4,40 @@
   --clinic-font-sans:
     "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
 
-  --clinic-color-primary-600: #176b6d;
-  --clinic-color-primary-500: #1f7a7c;
-  --clinic-color-primary-100: #dff2f1;
-  --clinic-color-primary-50: #f1f9f8;
+  --clinic-color-primary-600: #057d78;
+  --clinic-color-primary-500: #06948e;
+  --clinic-color-primary-100: #c6f1ef;
+  --clinic-color-primary-50: #f0fcfa;
 
-  --clinic-color-text-primary: #172126;
-  --clinic-color-text-secondary: #526067;
-  --clinic-color-text-muted: #7a878d;
-  --clinic-color-border: #dde3e6;
-  --clinic-color-background: #f6f8f9;
+  --clinic-color-text-primary: #102a43;
+  --clinic-color-text-secondary: #5d7284;
+  --clinic-color-text-muted: #526685;
+  --clinic-color-border: #d1dee5;
+  --clinic-color-background: #f2fafa;
   --clinic-color-surface: #ffffff;
-  --clinic-color-surface-subtle: #f9fbfb;
+  --clinic-color-surface-subtle: #f0fcfa;
 
-  --clinic-color-success: #1f7a4d;
-  --clinic-color-warning: #a76a12;
-  --clinic-color-danger: #b43a3a;
-  --clinic-color-info: #356ea8;
+  --clinic-color-success: #087a5a;
+  --clinic-color-warning: #a85a00;
+  --clinic-color-danger: #b51d2b;
+  --clinic-color-info: #3159a5;
 
-  --clinic-color-ai-background: #f4f1fa;
-  --clinic-color-ai-border: #ded5f0;
+  --clinic-color-ai-background: #f3eeff;
+  --clinic-color-ai-border: #d9d0fa;
+  --clinic-color-ai-text: #4830c8;
+
+  --clinic-color-sidebar: #06404a;
+  --clinic-color-sidebar-text: #d7eeee;
+  --clinic-color-sidebar-muted: #afcfd0;
+  --clinic-color-sidebar-active: #c6f1ef;
+  --clinic-color-sidebar-active-text: #056b70;
+  --clinic-color-brand-mark: #a8ece6;
+  --clinic-color-brand-mark-text: #063f49;
+
+  --clinic-color-success-soft: #e2f5ec;
+  --clinic-color-warning-soft: #fff2de;
+  --clinic-color-danger-soft: #fde9ea;
+  --clinic-color-info-soft: #edf3ff;
 
   --clinic-space-1: 4px;
   --clinic-space-2: 8px;
@@ -36,7 +50,7 @@
   --clinic-space-12: 48px;
 
   --clinic-radius-control: 8px;
-  --clinic-radius-card: 12px;
+  --clinic-radius-card: 10px;
   --clinic-radius-overlay: 16px;
   --clinic-radius-pill: 999px;
 
@@ -50,9 +64,40 @@
   --clinic-line-height-section: 26px;
   --clinic-font-size-title: 24px;
   --clinic-line-height-title: 32px;
-  --clinic-font-size-display: 28px;
+  --clinic-font-size-display: 26px;
   --clinic-line-height-display: 36px;
 
-  --clinic-shadow-overlay: 0 16px 48px rgb(23 33 38 / 16%);
-  --clinic-focus-ring: 0 0 0 3px rgb(31 122 124 / 22%);
+  --clinic-shadow-card: 0 2px 10px rgb(28 43 59 / 6%);
+  --clinic-shadow-overlay: 0 12px 32px rgb(31 41 56 / 8%);
+  --clinic-focus-ring: 0 0 0 3px rgb(5 125 120 / 22%);
+}
+
+html[data-font-scale="large"] {
+  --clinic-font-size-caption: 13px;
+  --clinic-line-height-caption: 20px;
+  --clinic-font-size-body: 16px;
+  --clinic-line-height-body: 24px;
+  --clinic-font-size-body-large: 18px;
+  --clinic-line-height-body-large: 26px;
+  --clinic-font-size-section: 20px;
+  --clinic-line-height-section: 28px;
+  --clinic-font-size-title: 26px;
+  --clinic-line-height-title: 34px;
+  --clinic-font-size-display: 28px;
+  --clinic-line-height-display: 38px;
+}
+
+html[data-font-scale="xlarge"] {
+  --clinic-font-size-caption: 14px;
+  --clinic-line-height-caption: 22px;
+  --clinic-font-size-body: 18px;
+  --clinic-line-height-body: 26px;
+  --clinic-font-size-body-large: 20px;
+  --clinic-line-height-body-large: 28px;
+  --clinic-font-size-section: 22px;
+  --clinic-line-height-section: 30px;
+  --clinic-font-size-title: 28px;
+  --clinic-line-height-title: 36px;
+  --clinic-font-size-display: 32px;
+  --clinic-line-height-display: 42px;
 }

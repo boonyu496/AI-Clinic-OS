@@ -1,0 +1,173 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-013501",
+  "work_item_id": "ACI-0135",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0135-migration-reconcile-rollback@9f48cf6e6fd45b2b2ddcb40d70b180f991c0fbfa (feat cb37abc7250952cfb37baa66edb12fcae562e88d) reviewed in C:/Temp/aci0135-migration-lab (tree ec22237753279bfeeb11add459059a7f431220ad, parent 00b8de3e108577eec0226e73233da7a41119bb82)",
+  "commands": [
+    "git -C C:/Temp/aci0135-migration-lab rev-parse HEAD (9f48cf6e6fd45b2b2ddcb40d70b180f991c0fbfa)",
+    "git -C C:/Temp/aci0135-migration-lab rev-parse \"HEAD^{tree}\" (ec22237753279bfeeb11add459059a7f431220ad)",
+    "git -C C:/Temp/aci0135-migration-lab merge-base --is-ancestor 00b8de3e108577eec0226e73233da7a41119bb82 HEAD (PASS)",
+    "git -C C:/Temp/aci0135-migration-lab diff --check 00b8de3e108577eec0226e73233da7a41119bb82 HEAD (PASS, 0 warnings 0 errors)",
+    "git -C C:/Temp/aci0135-migration-lab diff-tree --no-commit-id --name-only -r HEAD (18 files, all strictly within allowed_paths)",
+    "SHA256 readback of work-item refs, human gate, owner execution authorization, AgentOutput, ADR-024, and self-validation evidence",
+    "line-by-line review of all candidate files: ADR-024 minimal migration reconcile and rollback lab, migration-policy.json, compose.migration-lab.yml internal network without host ports, run-migration-lab.mjs forward/idempotent/rollback/checksum/reconcile, docs/15, docs/16, package.json scripts, agent-governance workflow",
+    "corepack pnpm test:migration-lab (node scripts/migration-lab/run-migration-lab.mjs --self-test: PASS)",
+    "node scripts/migration-lab/run-migration-lab.mjs (Actual synthetic migration lab executed on Docker: 18 files applied, idempotent replay verified, intentional failure table rolled back and not recorded in ledger, checksum tamper fail-closed, synthetic PENDING mapping reported as OPEN_GAP, autoRepair=false, realDataMigration=STOP_UNTIL_D06A, cleanup: 0 leftover containers / 0 volumes)",
+    "docker ps -a --filter name=aci0135 (0 leftover containers)",
+    "corepack pnpm -r --if-present run typecheck (4 projects, exit 0)",
+    "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+    "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ infra/ scripts/ (100% matched, exit 0)",
+    "corepack pnpm -r --if-present run test (Integration 85 passed / 3 skipped, 558 passed / 2 skipped; Doctor Web 3 files / 26 passed; total 584 passed / 2 skipped, exit 0)",
+    "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs (PASS)",
+    "corepack pnpm validate:deployment-security (PASS)",
+    "corepack pnpm test:recovery-drill (PASS)",
+    "node .agents/scripts/check-governance.mjs (PASS)",
+    "node .agents/scripts/check-work-items.mjs (PASS)",
+    "node .agents/scripts/check-handoffs.mjs (PASS)"
+  ],
+  "results": [
+    {
+      "command": "git -C C:/Temp/aci0135-migration-lab rev-parse HEAD (9f48cf6, tree ec22237, parent 00b8de3, 18 files)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0135-migration-reconcile-rollback@9f48cf6e6fd45b2b2ddcb40d70b180f991c0fbfa/scripts/migration-lab/run-migration-lab.mjs",
+        "integrity_sha256": "45b3da711ca78001349ecb0f09c2795e879655cc4623b03f94f69923732ed089"
+      }
+    },
+    {
+      "command": "SHA256 readback: human gate, task request, agent output, owner execution authorization, ADR-024, and self-validation evidence MATCH recorded bytes exactly",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0135.json",
+        "integrity_sha256": "bee191a3104bfc3240e3d6c7bf88fbf6a3f5ef8ed1dcb7337e20504ea946f2f3"
+      }
+    },
+    {
+      "command": "line-by-line review: ADR-024 冻结前滚只追加、校验和冲突 fail-closed、事务回滚不残留、对账只报告缺口且 autoRepair=false、单位换算为运行时许可表不入库、真实数据迁移 STOP_UNTIL_D06A；compose.migration-lab.yml 使用内部网络无宿主端口暴露；run-migration-lab.mjs 内存生成密码与临时项目，完整覆盖 18 迁移应用、幂等重放、除零故意失败事务回滚与账本排他校验",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0135-migration-reconcile-rollback@9f48cf6e6fd45b2b2ddcb40d70b180f991c0fbfa/docs/adr/ADR-024-MINIMAL-MIGRATION-RECONCILE-AND-ROLLBACK.md",
+        "integrity_sha256": "2dff6e46d13387ee29ce2cc5b296fda6e8bc6aef9b1be51667f1b0cff6db4f9e"
+      }
+    },
+    {
+      "command": "corepack pnpm test:migration-lab (node scripts/migration-lab/run-migration-lab.mjs --self-test: PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0135-migration-reconcile-rollback@9f48cf6e6fd45b2b2ddcb40d70b180f991c0fbfa/scripts/migration-lab/migration-policy.json",
+        "integrity_sha256": "efbc1c962aba382efdaff021732ad8c278f5653d72805c1fdc3a2cafe51a4315"
+      }
+    },
+    {
+      "command": "node scripts/migration-lab/run-migration-lab.mjs (Actual synthetic migration lab executed on Docker: 18 files applied, idempotent replay, intentional failure rolled back, checksum mismatch fail-closed, synthetic reconcile OPEN_GAP reported, autoRepair=false, 0 leftover containers)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0135-migration-reconcile-rollback@9f48cf6e6fd45b2b2ddcb40d70b180f991c0fbfa/infra/evidence/ACI-0135-synthetic-migration-lab-20260908.json",
+        "integrity_sha256": "67769bf56151e1c719200e3b352ddd351516571687f670892897b3db011869e8"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (4 projects Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0135-migration-reconcile-rollback@9f48cf6e6fd45b2b2ddcb40d70b180f991c0fbfa/package.json",
+        "integrity_sha256": "0569a71324c13d6da5fa72a41580f126e01301df906c90f076dd3f0ceaa85b02"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0135-migration-reconcile-rollback@9f48cf6e6fd45b2b2ddcb40d70b180f991c0fbfa/scripts/migration-lab/compose.migration-lab.yml",
+        "integrity_sha256": "dc05f3b45c69e97223655253ff6243944c7cc232bf5fbc0d38bbf20a75fddead"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ infra/ scripts/ (100% matched, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0135-migration-reconcile-rollback@9f48cf6e6fd45b2b2ddcb40d70b180f991c0fbfa/docs/15-DEPLOYMENT.md",
+        "integrity_sha256": "65f7825359302468d74a8e6454ce390629820d02bb1d471b5dbae2d113b744ab"
+      }
+    },
+    {
+      "command": "workspace tests: Integration 85 passed / 3 skipped files (558 passed / 2 skipped), Doctor Web 3 files / 26 passed, total 584 passed / 2 skipped, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0135-migration-reconcile-rollback@9f48cf6e6fd45b2b2ddcb40d70b180f991c0fbfa/docs/16-TEST-STRATEGY.md",
+        "integrity_sha256": "519f59aba726eb38ccfc59926e3a0ed85ad0d592f5ee55f83ce763206e24b27f"
+      }
+    },
+    {
+      "command": "workspace build: services/integration tsc Done; apps/doctor-web vite build Done, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0135-migration-reconcile-rollback@9f48cf6e6fd45b2b2ddcb40d70b180f991c0fbfa/package.json",
+        "integrity_sha256": "0569a71324c13d6da5fa72a41580f126e01301df906c90f076dd3f0ceaa85b02"
+      }
+    },
+    {
+      "command": "git diff --check 00b8de3 9f48cf6 (PASS); ancestor check PASS; governance scripts PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0135.json",
+        "integrity_sha256": "40fd55b12de975c8e0cac0d11651ac57c6535e5faca4bc14feacca98c8a51b11"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 cursor@host；独立复核主体为 antigravity@host；最终审批主体为 project_owner@ai-clinic-os。三方主体完全分离，严格遵守 AGENTS.md 与 MULTI-AI-COLLABORATION-PROTOCOL 第 5 节高风险独立审查要求。实施者未做自我验收。",
+    "范围与路径边界：候选相对基线 00b8de3e108577eec0226e73233da7a41119bb82 修改 18 个文件，全部严格落在 ACI-0135 allowed_paths 内。未改写已共享的 0001-0018 迁移，未回填 0004/0005，未引入任何外部 npm 依赖，lockfile 未变。",
+    "迁移/对账/回滚契约：严格遵从 ADR-024，最小工具位于 scripts/migration-lab/；前滚只追加，未应用文件在事务中执行并记录校验和，已应用且匹配则跳过，校验和不一致立即 CHECKSUM_MISMATCH / STOP_NO_WRITE；故意失败 SQL 验证未提交事务回滚，失败表不残留且不记入账本；对账只报告缺口，严禁自动修复或制造第二套账；单位换算保持运行时许可表，不写入 SQL；真实数据迁移在 D-06A 签字前保持 STOP_UNTIL_D06A。",
+    "网络与容器安全：compose.migration-lab.yml 使用内部隔离网络（internal: true），杜绝任何宿主端口暴露；临时凭据在内存生成，演练结束后完整执行 down --volumes --remove-orphans，实测 0 残留容器与临时卷。",
+    "实际 Docker 隔离验证：在本地 Docker Desktop 环境实际运行 run-migration-lab.mjs，创建隔离临时 PostgreSQL 17 容器，成功前滚 18 个共享迁移；幂等重放验证账本条目不变；故意失败事务除零验证表未残留且账本未增；校验和篡改验证失败关闭；合成 PENDING 映射正确报告为 OPEN_GAP 且 autoRepair=false；全套试验全绿通过。",
+    "自动化门禁验证：隔离工作树全量 584 项测试（Integration 558 passed / 2 skipped, Doctor Web 26 passed）、全仓 typecheck、ESLint、Prettier、生产构建、敏感日志扫描及迁移自测试验全部全绿通过。"
+  ],
+  "unverified_items": [
+    "真实 Medplum/ERPNext/OIDC 生产服务与生产数据未连接（NOT_PROVISIONED），本切片不构成真实平台 INTEGRATION-VERIFIED 或 E2E-VERIFIED。",
+    "D-06A 真实患者、药品、库存或欠款盘点迁移尚未发生，真实数据迁移仍受停止条件限制。",
+    "真实 Medplum 与 ERPNext 跨系统对账尚未联调，未关闭 D-06B。",
+    "生产环境单位换算行与生产 cutover 切换窗口未在本演练范围。",
+    "依赖项审计中存在 10 项来自 fastify 依赖链中 fast-uri 的基线既有漏洞公告，属于上游既有依赖，本候选未改动依赖树。",
+    "本独立复核报告为质量与安全验证证据，不构成自动 push origin 或 deploy。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0135.json",
+      "integrity_sha256": "bee191a3104bfc3240e3d6c7bf88fbf6a3f5ef8ed1dcb7337e20504ea946f2f3"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0135.json",
+      "integrity_sha256": "40fd55b12de975c8e0cac0d11651ac57c6535e5faca4bc14feacca98c8a51b11"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0135-owner-execution-authorization.json",
+      "integrity_sha256": "bd369c78280139d5201b547133bcfe7037bcbfd4816d636f3e5c33c016c0c2e4"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0135-self-validation.md",
+      "integrity_sha256": "c48eac83712ca2b1f7910a6dd0e4fea522340a390f97fa32d1b625c03c48bf64"
+    },
+    {
+      "uri": "git://cursor/aci-0135-migration-reconcile-rollback@9f48cf6e6fd45b2b2ddcb40d70b180f991c0fbfa/docs/adr/ADR-024-MINIMAL-MIGRATION-RECONCILE-AND-ROLLBACK.md",
+      "integrity_sha256": "2dff6e46d13387ee29ce2cc5b296fda6e8bc6aef9b1be51667f1b0cff6db4f9e"
+    },
+    {
+      "uri": "git://cursor/aci-0135-migration-reconcile-rollback@9f48cf6e6fd45b2b2ddcb40d70b180f991c0fbfa/infra/evidence/ACI-0135-synthetic-migration-lab-20260908.json",
+      "integrity_sha256": "67769bf56151e1c719200e3b352ddd351516571687f670892897b3db011869e8"
+    }
+  ],
+  "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

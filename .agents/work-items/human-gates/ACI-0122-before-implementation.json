@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0122-D04-RULE-LICENSE",
+  "work_item_id": "ACI-0122",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Cursor task to go on duty and execute ACI-0122",
+  "owner_instruction_summary": "上岗执行aci0122",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "required_evidence": [
+    "交付队列人类门禁：规则数据许可确认（D-04 类）",
+    "前置 ACI-0121 已 ACCEPTED 并已合入交付基线 bcd3afe",
+    "干净隔离基线 bcd3afe325b354fb182ac6fd572b040a1f7b3b2a",
+    "三主体分离：implementation cursor@host，validation antigravity@host，approval project_owner@ai-clinic-os"
+  ],
+  "d04_bound": {
+    "authorized_rule_source": "FIRST_PARTY_CLINIC_AUTHORED_VERSIONED_SNAPSHOT",
+    "commercial_licensed_knowledge": false,
+    "synthetic_test_only": true,
+    "fail_closed_without_pack": true
+  },
+  "note": "本门禁授权受控确定性 Safety Engine 规则层与第一方版本化规则快照，不授权商业药典、处方签方、发药、ERP 换算、push 或生产部署。",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0122-owner-d04-rule-license-authorization.json",
+    "integrity_sha256": "775bae83b3b35f603b3b565cc4c456c5d806dc430837de0c75a845869c80bc51"
+  },
+  "integrity_sha256": "0aca4a88ea904d2294b3d17c594ab14946d9e95e6041c64ba4107655afd5ae9e"
+}

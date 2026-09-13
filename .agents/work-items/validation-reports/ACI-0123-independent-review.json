@@ -1,0 +1,152 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-012301",
+  "work_item_id": "ACI-0123",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0123-prescription-sign@2524b702239a88228812588038b31d25b3e6034f reviewed in C:/Temp/aci0123-review-2524b70 (tree 3491cf40f7bd0082a348c04ef9ab95a0cb6016ed, parent 92cc74c8228d67fa5759be4c23743c4ce14b8195, implementation 86dd62c2a4df57f91e69a34e4efcd7b301e2adc5)",
+  "commands": [
+    "git worktree add --detach C:/Temp/aci0123-review-2524b70 2524b702239a88228812588038b31d25b3e6034f",
+    "git log -2 --stat 92cc74c8228d67fa5759be4c23743c4ce14b8195 2524b702239a88228812588038b31d25b3e6034f (36 files, +3334/-19)",
+    "git merge-base --is-ancestor 92cc74c8228d67fa5759be4c23743c4ce14b8195 2524b702239a88228812588038b31d25b3e6034f",
+    "git diff --check 92cc74c8228d67fa5759be4c23743c4ce14b8195 2524b702239a88228812588038b31d25b3e6034f",
+    "SHA256 readback of work-item refs, human gates, ADR-012, AgentOutput artifacts, and candidate code/test/contract files (100% MATCH)",
+    "line-by-line review of all 36 modified files; scan for credentials, bypass paths, AI auto-sign; confirm no lockfile/package.json/0004-0005 changes",
+    "corepack pnpm -r --if-present run typecheck",
+    "corepack pnpm exec eslint .",
+    "corepack pnpm exec prettier --check services/ apps/ docs/ packages/",
+    "corepack pnpm -r --if-present run test (integration 62 files / 432 passed / 2 skipped; doctor-web 3 files / 23 passed, total 455 passed)",
+    "corepack pnpm -r --if-present run build",
+    "corepack pnpm audit --prod --audit-level=high (documented FAIL: 10 existing fast-uri advisories, inherited and not introduced by candidate)",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs"
+  ],
+  "results": [
+    {
+      "command": "git worktree add --detach C:/Temp/aci0123-review-2524b70 2524b702239a88228812588038b31d25b3e6034f (HEAD 2524b70, tree 3491cf4, parent 92cc74c, 36 files +3334/-19)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0123-prescription-sign@2524b702239a88228812588038b31d25b3e6034f/services/integration/src/domain/prescription.ts",
+        "integrity_sha256": "4a2a33bed8f6d2e34d3f61ba2fbb6aaf5c6742d0f626d5e69f5d16a4b17a47f7"
+      }
+    },
+    {
+      "command": "SHA256 readback: AgentOutput listed artifacts 4/4 MATCH; work-item task_request/human_gate/agent_output/approval refs MATCH; commit-id string SHA256 d2eab7...; candidate files independently verified",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0123.json",
+        "integrity_sha256": "c0ae1830f276528d1696aba2c58eb83ce0d74572464511b13c3019afb22da51d"
+      }
+    },
+    {
+      "command": "line-by-line review: ADR-012 prescription draft state machine; PUT save never signs; POST prescription-sign restricted to DOCTOR+PHYSICIAN; nurse/admin/AI signing blocked (403); BLOCKED cannot sign; ABSTAINED requires SAFETY_INCOMPLETE_ACKNOWLEDGED; audit failure fail-closes with 503; Medplum sync writes formal MedicationRequest with idempotency replay; Doctor Web UI clearly separates draft vs sign action",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0123-prescription-sign@2524b702239a88228812588038b31d25b3e6034f/services/integration/src/routes/prescriptions.ts",
+        "integrity_sha256": "6c09d194cedd3c510a26312eb544b454289ec0682b3712fc726c1f5bef3be293"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (packages/ui, services/integration, apps/doctor-web all Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0123-prescription-sign@2524b702239a88228812588038b31d25b3e6034f/services/integration/src/database/prescription-draft-repository.ts",
+        "integrity_sha256": "0327e5b84887c6e7edf4eeaaa6c95cefad8d5e44a6d2166f62b308e9a1e4314c"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0123-prescription-sign@2524b702239a88228812588038b31d25b3e6034f/services/integration/src/domain/authorization-actions.ts",
+        "integrity_sha256": "63314c80d5fce2efdae279114a2bc0164b19e7c1a6dd14714277999e32b8344c"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ (100% matched files use Prettier style, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0123-prescription-sign@2524b702239a88228812588038b31d25b3e6034f/docs/adr/ADR-012-PRESCRIPTION-DRAFT-AND-EXPLICIT-SIGN.md",
+        "integrity_sha256": "51b30542fd31697cea87442bde2874276eabd95f6dfba1a42090bbbe1f9eef91"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run test (integration 62 files / 432 passed / 2 skipped; doctor-web 3 files / 23 passed, total 455 passed, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0123-prescription-sign@2524b702239a88228812588038b31d25b3e6034f/services/integration/src/routes/prescriptions.test.ts",
+        "integrity_sha256": "be13403b7f71c5a76527182a238d1dda3afebbd375496654ea715d087fda9db4"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0123-prescription-sign@2524b702239a88228812588038b31d25b3e6034f/services/integration/migrations/0016_create_prescription_draft.sql",
+        "integrity_sha256": "17840cf8c9f3a5b832ccaeb86e94603ccd9a2d6d0d25bdd52c2bd7a99896e546"
+      }
+    },
+    {
+      "command": "git diff --check 92cc74c 2524b70 (no whitespace/syntax errors, exit 0); ancestor check PASS; no package.json/lockfile changes; governance three checks PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0123.json",
+        "integrity_sha256": "961b9fb01493a140567b5b3651841b36ec86ce1aa42281782e0808cdbb3a16b4"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 cursor@host；本轮独立复核主体为 antigravity@host（未参与实施）；审批主体为 project_owner@ai-clinic-os。实施者与复核者均严禁自做最终验收，严格遵循 MULTI-AI-COLLABORATION-PROTOCOL 第 5 节与 AGENTS.md 约束。",
+    "处方草稿工作层状态机：prescription_draft 表以 tenant_id、clinic_id、encounter_id 隔离，属于工作层状态机（DRAFT / DRAFT_AI_GENERATED / SIGNED / DECLINED），不是第二套正式处方事实；正式事实在显式签方后写入 Medplum MedicationRequest。",
+    "PUT 保存永不签方：PUT /v1/encounters/:encounterId/prescription-draft 仅执行草稿持久化；保存操作重置安全结果（safety_overall_outcome=NULL 等），杜绝利用旧安全通过结论绕过修改后草稿的安全检查。",
+    "严格权限控制：护士可读写处方草稿（PRESCRIPTION_DRAFT_READ/WRITE），但签方（FORMAL_PRESCRIPTION_SIGN）与拒绝（PRESCRIPTION_DRAFT_DECLINE）严格限制为 DOCTOR 角色且具备 PHYSICIAN 资质；护士、诊所管理员单独角色或 AI 尝试签方统一拒绝 403 PRESCRIPTION_SIGN_FORBIDDEN 并输出精确拒绝文案；不存在任何 AI 自动签方路径。",
+    "安全引擎强制门禁：evaluatePrescriptionSignGate 强制要求绑定与当前草稿 contentHash 一致的 Safety Engine 结果；BLOCKED 结果绝对不可签署，禁止知情覆盖；ABSTAINED 结果（含生产空规则包）签署必须显式提供关闭理由 SAFETY_INCOMPLETE_ACKNOWLEDGED 及说明文本，且签署明确标明不代表安全通过。",
+    "审计闭环与失败关闭：签方与拒绝签署均写入 append-only 临床审计（ATTEMPTED -> SUCCEEDED/FAILED）；审计写入失败时立即抛出 503 PRESCRIPTION_AUDIT_FAILED fail-closed，绝不返回已签方结果；支持通过 Idempotency-Key 重放已签方结果，避免重复创建 MedicationRequest。",
+    "医生工作台 UI：PrescriptionPanel 明确呈现草稿、AI 候选、已签署与已拒绝状态文案；主按钮为「签署正式处方」，提示「保存不会签方。只有『签署正式处方』会生成正式处方。护士或 AI 不能签署」；提供知情弃答确认输入。",
+    "范围与依赖边界：36 个变更文件完全在工单 allowed_paths 内；未修改 package.json、pnpm-lock.yaml；未修改 0004/0005 共享迁移；不包含正式打印（属于 ACI-0124/D-05）、发药、ERP 库存扣减或商业药典导入。"
+  ],
+  "unverified_items": [
+    "生产规则包目前为空，ABSTAINED 知情确认签方是空规则包下的受控手工出口，尚未接入权威外部药学数据库。",
+    "真实 PostgreSQL 迁移 0016 与真实外部 Medplum 服务联调未在隔离环境中完成（使用 mock/in-memory 适配器验证）。",
+    "全仓运行 corepack pnpm audit --prod --audit-level=high 存在 10 项既有 fast-uri 间接依赖公告，未由本候选引入或扩大。",
+    "正式处方打印（ACI-0124 / D-05）、发药与库存扣减属于后续工单范围，本候选未包含。",
+    "本报告仅作为独立验证证据，不构成将 2524b70 合入 delivery/dlv00-clean-baseline、远程 push、部署或生产使用的授权。最终人工验收与合入授权须由项目所有者批准。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0123.json",
+      "integrity_sha256": "c0ae1830f276528d1696aba2c58eb83ce0d74572464511b13c3019afb22da51d"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0123.json",
+      "integrity_sha256": "961b9fb01493a140567b5b3651841b36ec86ce1aa42281782e0808cdbb3a16b4"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0123-owner-signing-copy-authorization.json",
+      "integrity_sha256": "244e1c9e690bb1cd59207a2d0e486ffee75e5e08f890cae1f5d6fa3f1926baf4"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0123-before-implementation.json",
+      "integrity_sha256": "d03e89d5ee4f7a093a19260bb03d2d4b54e78ad2c7041ed33f0bdce0118eb828"
+    },
+    {
+      "uri": "repo://docs/adr/ADR-012-PRESCRIPTION-DRAFT-AND-EXPLICIT-SIGN.md",
+      "integrity_sha256": "51b30542fd31697cea87442bde2874276eabd95f6dfba1a42090bbbe1f9eef91"
+    },
+    {
+      "uri": "git://local/cursor/aci-0123-prescription-sign@2524b702239a88228812588038b31d25b3e6034f",
+      "integrity_sha256": "d2eab7758919b034889906b1c9dfc5908aebce98392885449971adf9eaa73bc9"
+    }
+  ],
+  "integrity_sha256": "14448401cb337542025dcdc36c413bda758701c581dfdcdf4d18c3435696ba00"
+}

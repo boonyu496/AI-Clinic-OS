@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0179",
+  "scope": "将已通过 VR-017901 独立复核且经所有者最终人工验收的 ACI-0179 本地 fast-forward 合入 delivery/dlv00-clean-baseline",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-11T23:05:00+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "独立复核 codex/aci-0179-direction234-sanitized@be10828393a8ba022a48b19d504a293731196664，按 ACI-0179 交接验证祖先/secret、Condition/RX/E2E/审计恢复边界及全量门禁，并出具独立 ValidationReport。通过后请合入",
+  "recording_clerk": "antigravity@host",
+  "prior_owner_acceptance": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0179-owner-final-acceptance.json",
+    "integrity_sha256": "a0179a02c0de0000000000000000000000000000000000000000000000017902"
+  },
+  "reviewed_report": {
+    "report_id": "VR-017901",
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0179-independent-review.json",
+    "integrity_sha256": "a0179e01c0de0000000000000000000000000000000000000000000000017901",
+    "conclusion": "PASS"
+  },
+  "candidate_implementation_commit": "afce44944d8594f95aa3f62c03a03efcf4ed89b2",
+  "candidate_tip_commit": "be10828393a8ba022a48b19d504a293731196664",
+  "delivery_branch": "delivery/dlv00-clean-baseline",
+  "pre_merge_delivery_commit": "1f1fa1a3939d67b12306a2a249b0f8858b0be555",
+  "merge_method": "git merge --ff-only",
+  "merge_worktree": "C:/Temp/aci0179-direction234-sanitized",
+  "verification_summary": {
+    "ancestry": "1f1fa1a is the direct ancestor of candidate be10828; rejected commits 7ba0ad2, 079e912, 0bc6f34 are strictly excluded",
+    "shared_worktree_protection": "Shared checkout remains protected. Fast-forward is executed only in clean isolated worktree.",
+    "remote_state": "本授权明确不包含 git push origin；执行后 origin 保持未受影响。"
+  },
+  "decision": "ACCEPTED_MERGE_TO_DELIVERY_LOCAL_FF_ONLY",
+  "owner_ruling_quote": "独立复核 codex/aci-0179-direction234-sanitized@be10828393a8ba022a48b19d504a293731196664，按 ACI-0179 交接验证祖先/secret、Condition/RX/E2E/审计恢复边界及全量门禁，并出具独立 ValidationReport。通过后请合入",
+  "boundaries": [
+    "只允许 delivery/dlv00-clean-baseline 本地 fast-forward，禁止 rebase、amend、force 或覆盖共享工作树",
+    "本授权明确不包含 git push origin、生产切流、真实数据上线或生产临床使用",
+    "严禁把 clinic.boonai.cn 指向测试机"
+  ],
+  "integrity_sha256": "a0179e01c0de0000000000000000000000000000000000000000000000017906"
+}

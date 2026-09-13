@@ -1,0 +1,88 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0127",
+  "title": "ACI-0127 发药库存扣减状态机与 ERPNext 过账 seam",
+  "construction_phase": "SAFETY",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "dispense-financial-reconciliation",
+  "objective": "按已批准的领取并执行指令实现 DISP-01 ACI-0127：已核验处方的 ERP 库存扣减、部分发药/退药/撤销未发剩余/失败补偿，以及同一幂等键协调 ERPNext 与 MedicationDispense。",
+  "non_goals": [
+    "不连接真实 ERPNext/Marley 或真实 Medplum 生产环境",
+    "不实现标签打印、收费、换批次或盘点调整",
+    "不默认允许负库存，不让 AI 或单独管理员扣库",
+    "不 merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/dispens*.ts",
+    "services/integration/src/domain/stock-posting*.ts",
+    "services/integration/src/domain/authorization*.ts",
+    "services/integration/src/domain/clinical-safety-regression.suite.test.ts",
+    "services/integration/src/domain/inventory*.ts",
+    "services/integration/src/routes/dispens*.ts",
+    "services/integration/src/routes/stock-posting*.ts",
+    "services/integration/src/ports/**",
+    "services/integration/src/adapters/dispensing/**",
+    "services/integration/src/adapters/erpnext/**",
+    "services/integration/src/adapters/reliability/**",
+    "services/integration/src/app.ts",
+    "apps/doctor-web/src/**",
+    "docs/adr/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "未核验或未签署处方扣库",
+    "超时后盲目重复扣减或把未知结果标为成功",
+    "直接修改库存余额或默认负库存",
+    "AI 或单独管理员发药/扣库/退药",
+    "实施者对自己的高风险候选做最终验收"
+  ],
+  "acceptance_criteria": [
+    "仅已核验 SIGNED 处方可扣库；未核验/未签署/AI/管理员失败关闭",
+    "同一幂等键协调 ERP 与 FHIR；超时先查询，不得二次扣减",
+    "部分发药、退药、撤销剩余与失败补偿有显式状态和审计",
+    "负库存与过期/隔离/召回阻断；审计失败 fail-closed",
+    "由非实施者出具独立 ValidationReport 后方可提交所有者验收"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0127-owner-final-acceptance.json",
+    "integrity_sha256": "9e91566182bfdc439493ceefeb91fb6ec4743d56a4afb5008ab011efd2e51ec7"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0127.json",
+    "integrity_sha256": "07044448b53a2c6de46b2934432b437485c73104a379c46f09a6e0013ae484a4"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0127-owner-execution-authorization.json",
+    "integrity_sha256": "e231490275a0438915f83cbb090774befee9db6c095e842b8bad53a6c828d01e"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0127.json",
+    "integrity_sha256": "2caf0d29279ae7e6ae767de23d458343c2f55f567ec0ec0b48181f029e3c82c1"
+  },
+  "dependencies": [
+    "ACI-0126"
+  ],
+  "notes": "已通过 VR-012701 独立复核（PASS）并获项目所有者最终人工验收与合入授权；候选 exact commit 98e6699a0731b57dc7c3179aa2b938b72101561f（tree 0b8d46b3d8b568cf329227ef6fef4d9496db0510）已本地 ff-only 合入 delivery/dlv00-clean-baseline。未 push origin，未部署。",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0127-independent-review.json",
+    "integrity_sha256": "b294819ee10c4e8d999d681f8d5133b6361aff0dbe2c5122af5b303a1154febf"
+  },
+  "integrity_sha256": "d53f13ff1cf28e92ae4525853d5b7b9537870ee417fc7a588ad1652ea31c500f"
+}

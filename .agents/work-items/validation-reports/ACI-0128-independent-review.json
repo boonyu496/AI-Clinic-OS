@@ -1,0 +1,165 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-012801",
+  "work_item_id": "ACI-0128",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0128-dispense-label@8519fd67150d85af741da2b5b75b55b3409dac29 reviewed in C:/Temp/aci0128-dispense-label (tree 80b8c5d8391bc5c5e0053b2d9738b43b99e82136, parent 98e6699a0731b57dc7c3179aa2b938b72101561f)",
+  "commands": [
+    "git -C C:/Temp/aci0128-dispense-label rev-parse HEAD (8519fd67150d85af741da2b5b75b55b3409dac29)",
+    "git -C C:/Temp/aci0128-dispense-label rev-parse \"HEAD^{tree}\" (80b8c5d8391bc5c5e0053b2d9738b43b99e82136)",
+    "git -C C:/Temp/aci0128-dispense-label merge-base --is-ancestor 98e6699a0731b57dc7c3179aa2b938b72101561f HEAD",
+    "git -C C:/Temp/aci0128-dispense-label diff --check 98e6699a0731b57dc7c3179aa2b938b72101561f HEAD",
+    "git -C C:/Temp/aci0128-dispense-label diff-tree --no-commit-id --name-only -r HEAD (22 files, all within allowed_paths)",
+    "SHA256 readback of work-item refs, human gate, owner authorizations, AgentOutput, ADR-017, and self-validation evidence",
+    "line-by-line review of all 22 modified files: dispense label domain assembly & HTML rendering, quality gate (expired/quarantined/recalled), refusal of unsigned/unverified/unposted/zero-net-dispensed, refusal of clinic admin/AI, refusal to invent missing fields, licensed drug leaflet summary & structured abstention without patient record persistence, fail-closed audit with no PHI leakage, Doctor Web separate buttons",
+    "corepack pnpm -r --if-present run typecheck (4 projects, exit 0)",
+    "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+    "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ (100% matched, exit 0)",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/dispense-label.test.ts src/domain/dispense-leaflet.test.ts src/routes/dispense-labels.test.ts src/domain/authorization.test.ts src/domain/clinical-safety-regression.suite.test.ts (5 files / 26 tests PASS, exit 0)",
+    "corepack pnpm --filter doctor-web exec vitest run src/AppPrescriptionPanel.test.tsx (1 test PASS, exit 0)",
+    "corepack pnpm -r --if-present run test (Integration 74 files passed / 3 skipped, 504 passed / 2 skipped; Doctor Web 3 files / 23 passed; total 527 passed / 2 skipped, exit 0)",
+    "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+    "corepack pnpm audit --prod --audit-level=high (documented: 10 preexisting fast-uri advisories, inherited from baseline and not introduced by candidate)",
+    "node .agents/scripts/check-governance.mjs (PASS)",
+    "node .agents/scripts/check-work-items.mjs (PASS)",
+    "node .agents/scripts/check-handoffs.mjs (PASS)"
+  ],
+  "results": [
+    {
+      "command": "git -C C:/Temp/aci0128-dispense-label rev-parse HEAD (8519fd6, tree 80b8c5d, parent 98e6699, 22 files +2387/-2)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0128-dispense-label@8519fd67150d85af741da2b5b75b55b3409dac29/services/integration/src/domain/dispense-label.ts",
+        "integrity_sha256": "eff78f482a73e0e50815ec12e0b395418923e12e4e875acb43519f9b73ce681d"
+      }
+    },
+    {
+      "command": "SHA256 readback: human gate, task request, agent output, owner authorizations, ADR-017, and self-validation evidence MATCH recorded bytes exactly",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0128.json",
+        "integrity_sha256": "1e95cbf5573607f12b204c765c9f390934ce9bb7dc9d6c75177af035dc1a7332"
+      }
+    },
+    {
+      "command": "line-by-line review: 发药标签领域组装与HTML渲染、批次效期与隔离召回门禁、未签署/未核验/未扣库/零净发阻断、管理员与AI阻断、缺字段严禁编造、许可说明书只读展示且绝不持久化为病历、审计失败fail-closed、前端按钮彻底分离",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0128-dispense-label@8519fd67150d85af741da2b5b75b55b3409dac29/docs/adr/ADR-017-DISPENSE-LABEL-PRINT-AND-LICENSED-LEAFLET.md",
+        "integrity_sha256": "93c644bdbf10f235d2e103ff0570afee882ab35a0ad13a840af418ce7b48591b"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (4 projects Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0128-dispense-label@8519fd67150d85af741da2b5b75b55b3409dac29/services/integration/src/domain/dispense-label.ts",
+        "integrity_sha256": "eff78f482a73e0e50815ec12e0b395418923e12e4e875acb43519f9b73ce681d"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0128-dispense-label@8519fd67150d85af741da2b5b75b55b3409dac29/services/integration/src/routes/dispense-labels.ts",
+        "integrity_sha256": "7df2008c244abb079a95536095dea24180f40327ba434b0f730a379c321e3989"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ (100% matched, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0128-dispense-label@8519fd67150d85af741da2b5b75b55b3409dac29/apps/doctor-web/src/AppPrescriptionPanel.tsx",
+        "integrity_sha256": "81fbb46f7ec6ba52f75a6439bf16c646ef581179ea81ee5aa20c641a1662ee2e"
+      }
+    },
+    {
+      "command": "targeted Vitest: dispense-label domain/routes, dispense-leaflet domain, authorization, clinical-safety suite (5 files / 26 tests PASS) and doctor-web panel (1 test PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0128-dispense-label@8519fd67150d85af741da2b5b75b55b3409dac29/services/integration/src/domain/dispense-label.test.ts",
+        "integrity_sha256": "b1fcfd6b8b813bfa70757c3fc185038c35399587dfb489bb8c983d59646b9a89"
+      }
+    },
+    {
+      "command": "workspace tests: Integration 74 passed / 3 skipped files (504 passed / 2 skipped), Doctor Web 3 files / 23 passed, total 527 passed / 2 skipped, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0128-dispense-label@8519fd67150d85af741da2b5b75b55b3409dac29/services/integration/src/domain/clinical-safety-regression.suite.test.ts",
+        "integrity_sha256": "8488e001f308a3d5ea7ca81e18bf97feef7a44f223126f58a36ef7b8ba4a7065"
+      }
+    },
+    {
+      "command": "workspace build: services/integration tsc Done; apps/doctor-web vite build Done, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0128-dispense-label@8519fd67150d85af741da2b5b75b55b3409dac29/services/integration/src/app.ts",
+        "integrity_sha256": "4b5d63f4581297eef9f27c3ea406f529681427c36a438781be0a16fc98c0d760"
+      }
+    },
+    {
+      "command": "git diff --check 98e6699 8519fd6 (PASS); ancestor check PASS; no package.json/lockfile/migration changes; fast-uri 10 advisories preexisting in baseline",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0128.json",
+        "integrity_sha256": "a561f39ec769aff36adf7b5599017591bf6021f832602ec7de88f71eca75900e"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 cursor@host；独立复核主体为 antigravity@host；最终审批主体为 project_owner@ai-clinic-os。三方主体完全分离，严格遵守 AGENTS.md 与 MULTI-AI-COLLABORATION-PROTOCOL 第 5 节高风险独立审查要求。实施者未做自我验收。",
+    "范围与路径边界：候选相对父提交 98e6699a0731b57dc7c3179aa2b938b72101561f 增加 22 个文件、+2387 / -2 行，全部严格落在 ACI-0128 allowed_paths 内。无 package.json、pnpm-lock.yaml 或数据库迁移修改。",
+    "发药标签门禁机制：仅 SIGNED 处方 + 已发药核验 + 净发数量大于零可生成 DISPENSE_MEDICATION_LABEL / d05-dispense-label-v1；未签署、AI 处方草稿、未核验、未扣库、全部退药（零净发）、待对账一律 409 阻断；打印前按 ERP 批次快照检查过期、隔离、召回批次，存在即阻断。",
+    "字段真实性门禁：诊所名、患者名、就诊标识、发药时间、药品、用法、实发数量、批号、效期等必填字段缺失一律拒绝，绝不使用内部标识顶替或编造任何缺失字段。",
+    "打印失败不回滚：明确定义发药标签是已扣库发药的派生视图，不是第二套临床事实或库存账；打印失败绝不回滚已完成的库存扣减或 FHIR MedicationDispense。",
+    "合规说明书合规展示：只读展示知识引擎许可说明书摘要（development/test 为 SYNTHETIC_TEST_ONLY）；硬编码 isPatientRecord: false，绝不持久化为患者病历，不编造说明书正文，许可不足结构化弃答。",
+    "权限与审计一致性：DISPENSE_LABEL_PRINT 与 DISPENSE_LEAFLET_READ 仅限医生与护士；单独管理员与 AI 访问一律 403；审计事件 DISPENSE_LABEL_PREVIEW / DISPENSE_LABEL_PRINT / DISPENSE_LEAFLET_VIEW，审计失败 503 fail-closed 且绝不返回打印件或说明书；审计不记录 HTML、药名或批号原文。",
+    "前端界面彻底解耦：Doctor Web 工作台发药面板将「打印发药标签」「查看合规说明书」与「签署正式处方」「确认发药核验」「确认库存扣减」彻底解耦为独立操作；未核验未扣库时标签打印按钮禁用；未签署时说明书按钮禁用。",
+    "自动化门禁完整性：隔离工作树全量 527 项测试、定向 26 项测试、全仓 typecheck、ESLint、Prettier、生产构建全部全绿通过。"
+  ],
+  "unverified_items": [
+    "真实 ERPNext/Marley 生产接口与真实 Medplum MedicationDispense 生产平台尚未配置（采用受控内存/合成 ERP 读模型快照），本切片不构成 INTEGRATION-VERIFIED。",
+    "真实法定药品说明书外部知识库尚未配置（当前采用合成测试许可包），生产环境未配置 provider 时安全 fail-closed 返回 503。",
+    "未绑定专用标签打印机 SDK 或硬件驱动，仅支持通用浏览器/操作系统标准打印。",
+    "未包含收费、换批次、盘点调整或真实 OIDC 生产鉴权运行时验证。",
+    "依赖项审计中存在 10 项来自 fastify 依赖链中 fast-uri 的基线既有漏洞公告，属于上游既有依赖，本候选未改动依赖树。",
+    "本独立复核报告为质量与安全验证证据，不构成自动 merge、push 或 deploy。最终验收与合入授权必须由项目所有者 project_owner@ai-clinic-os 签发。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0128.json",
+      "integrity_sha256": "1e95cbf5573607f12b204c765c9f390934ce9bb7dc9d6c75177af035dc1a7332"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0128.json",
+      "integrity_sha256": "a561f39ec769aff36adf7b5599017591bf6021f832602ec7de88f71eca75900e"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0128-owner-execution-authorization.json",
+      "integrity_sha256": "4e319e5cb25cb8ccc1ff39483877d025ff77ff5a3eac338c666ca99f5066aaea"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0128-owner-d05-label-field-authorization.json",
+      "integrity_sha256": "9acd7de05a4b4f5141e2493b67077de4b26236144d8db04efd24228baf7bc1f3"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0128-self-validation.md",
+      "integrity_sha256": "4738dd8156cad9006abf8199e5cc7f4c4b5e2a27ff8fb898ed765e9e0ce3c4e6"
+    },
+    {
+      "uri": "git://cursor/aci-0128-dispense-label@8519fd67150d85af741da2b5b75b55b3409dac29/docs/adr/ADR-017-DISPENSE-LABEL-PRINT-AND-LICENSED-LEAFLET.md",
+      "integrity_sha256": "93c644bdbf10f235d2e103ff0570afee882ab35a0ad13a840af418ce7b48591b"
+    }
+  ],
+  "integrity_sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+}

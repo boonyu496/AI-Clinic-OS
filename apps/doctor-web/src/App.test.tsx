@@ -44,7 +44,7 @@ describe("Doctor Web patient slice", () => {
 
     render(<App />);
 
-    expect(await screen.findByText("● 临床平台就绪")).toBeInTheDocument();
+    expect(await screen.findByText("● 临床平台连接正常")).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: "早上好，陈医生" }),
     ).toBeInTheDocument();
@@ -149,7 +149,7 @@ describe("Doctor Web patient slice", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     render(<App />);
-    await screen.findByText("● 临床平台就绪");
+    await screen.findByText("● 临床平台连接正常");
     fireEvent.click(screen.getByRole("button", { name: "＋ 直接接诊" }));
     fireEvent.change(screen.getByLabelText("姓名"), {
       target: { value: "张三" },
@@ -253,7 +253,7 @@ describe("Doctor Web patient slice", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     render(<App />);
-    await screen.findByText("● 临床平台就绪");
+    await screen.findByText("● 临床平台连接正常");
     fireEvent.click(screen.getByRole("button", { name: "＋ 直接接诊" }));
     fireEvent.change(screen.getByLabelText("姓名"), {
       target: { value: "李四" },
@@ -590,7 +590,7 @@ describe("Doctor Web patient slice", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     render(<App />);
-    await screen.findByText("● 临床平台就绪");
+    await screen.findByText("● 临床平台连接正常");
     fireEvent.click(screen.getByRole("button", { name: "＋ 直接接诊" }));
     fireEvent.change(screen.getByLabelText("姓名"), {
       target: { value: "张三" },
@@ -1044,7 +1044,7 @@ describe("Drug Catalog page", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     render(<App />);
-    await screen.findByText("● 临床平台就绪");
+    await screen.findByText("● 临床平台连接正常");
     fireEvent.click(screen.getByRole("button", { name: "药品" }));
 
     expect(
@@ -1092,7 +1092,9 @@ describe("Drug Catalog page", () => {
       `/api/v1/drugs/${catalogItem.id}/inventory-status`,
     );
     expect(
-      screen.queryByRole("button", { name: /发药|预留|入库|出库|调整库存/ }),
+      screen.queryByRole("button", {
+        name: /^(发药|预留|入库|出库|调整库存)$/,
+      }),
     ).not.toBeInTheDocument();
   });
 
@@ -1116,7 +1118,7 @@ describe("Drug Catalog page", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     render(<App />);
-    await screen.findByText("● 临床平台就绪");
+    await screen.findByText("● 临床平台连接正常");
     fireEvent.click(screen.getByRole("button", { name: "药品" }));
 
     expect(await screen.findByText("药品目录暂不可用")).toBeInTheDocument();
@@ -1147,8 +1149,8 @@ describe("Billing Contract Shell page", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     render(<App />);
-    await screen.findByText("● 临床平台就绪");
-    fireEvent.click(screen.getByRole("button", { name: "收支" }));
+    await screen.findByText("● 临床平台连接正常");
+    fireEvent.click(screen.getByRole("button", { name: "收费发药" }));
 
     expect(
       await screen.findByRole("region", { name: "经营收费" }),
@@ -1241,8 +1243,8 @@ describe("Clinic Admin read-only page", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     render(<App />);
-    await screen.findByText("● 临床平台就绪");
-    fireEvent.click(screen.getByRole("button", { name: "诊所管理" }));
+    await screen.findByText("● 临床平台连接正常");
+    fireEvent.click(screen.getByRole("button", { name: "诊所设置" }));
 
     expect(
       await screen.findByRole("heading", { name: "诊所管理" }),
@@ -1313,8 +1315,8 @@ describe("Clinic Admin read-only page", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     render(<App />);
-    await screen.findByText("● 临床平台就绪");
-    fireEvent.click(screen.getByRole("button", { name: "诊所管理" }));
+    await screen.findByText("● 临床平台连接正常");
+    fireEvent.click(screen.getByRole("button", { name: "诊所设置" }));
 
     expect(await screen.findByText("诊所资料尚未配置")).toBeInTheDocument();
     expect(screen.getByText("工作人员名单暂不可用")).toBeInTheDocument();

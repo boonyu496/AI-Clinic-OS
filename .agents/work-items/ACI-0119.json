@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0119",
   "title": "ACI-0119 手工说话人标注、转写修订与 AI working layer 病历草稿",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -56,11 +56,11 @@
   ],
   "safe_default": "MANUAL_WORKFLOW",
   "implementation_principal": "cursor@host",
-  "validation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/human-gates/ACI-0119-before-implementation.json",
-    "integrity_sha256": "ed081eb303839cbaee6953996e8446d5ecc59ef66e3b29641340f3edd5402418"
+    "uri": "repo://.agents/work-items/approvals/ACI-0119-owner-final-acceptance.json",
+    "integrity_sha256": "359701eec9c500bc5ea6a51700a8a8c7bf5f738531e06f32ceb92e6497434dbd"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0119.json",
@@ -71,10 +71,14 @@
     "integrity_sha256": "9a649c65d6bb3bb739be01022f5daf1b519dd39e6276b6a68af51e05739466e0"
   },
   "dependencies": ["ACI-0118"],
-  "notes": "项目所有者于 2026-09-07 指令“领取 ACI-0119开始执行”。实施 cursor@host 已在隔离工作树产出 exact commit c2a38f8506a3a3822289277f0ddbd472c3d920e4（tree f96a5aa2）。等待非实施者 codex@host 独立复核。真实 Provider/运行时 ASR/LLM 与 D-03 继续锁闭。未 merge/push/deploy。",
-  "integrity_sha256": "4c89682c828b79c3b4fc754a065b0529bca96d29f822fb0085036e9272a51fce",
+  "notes": "项目所有者于 2026-09-07 依据 VR-011901（PASS）最终人工验收 ACI-0119，并授权本地 ff-only 合入 delivery/dlv00-clean-baseline。真实 Provider 与运行时 ASR/LLM 保持锁闭。未经明确授权不得 push、deploy。",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0119.json",
     "integrity_sha256": "5adca2f704b7200fcca4b2a849cb2cd8e1b5fbc8a9d5072dfdbf5b97341f189b"
-  }
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0119-independent-review.json",
+    "integrity_sha256": "0d36ff6d8bb948ce5b108f267625a8489bb7a69bb3a1f3982772c0024c1bbf0e"
+  },
+  "integrity_sha256": "3eb9d3ea2abcda31e8056a0a57499bf2b49176c1d8ce018115cabf75eec9e373"
 }

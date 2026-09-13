@@ -1,0 +1,136 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "c4e81b2a-9d70-4f13-a6c5-1e8b0d4f7a92",
+  "work_item_id": "ACI-0123",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "integration",
+  "correlation_id": "a1f06d3c-5b84-4e27-9c10-8d2a7e6b4f51",
+  "causation_id": "e9b27c14-3a58-4d06-b2f1-7c0e5a9d8b36",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0123-owner-signing-copy-authorization.json",
+        "integrity_sha256": "244e1c9e690bb1cd59207a2d0e486ffee75e5e08f890cae1f5d6fa3f1926baf4",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者书面指令「请继续领取执行ACIACI-0123」，并确认签方 UI 文案与拒绝理由关闭清单。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "d56f56c872f412a1e533a92409899d1a9cf50d6793fa0a7e0ef89f15f4314d1e"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0123-owner-signing-copy-authorization.json",
+      "integrity_sha256": "244e1c9e690bb1cd59207a2d0e486ffee75e5e08f890cae1f5d6fa3f1926baf4",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0123-before-implementation.json",
+      "integrity_sha256": "d03e89d5ee4f7a093a19260bb03d2d4b54e78ad2c7041ed33f0bdce0118eb828",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://docs/adr/ADR-012-PRESCRIPTION-DRAFT-AND-EXPLICIT-SIGN.md",
+      "integrity_sha256": "51b30542fd31697cea87442bde2874276eabd95f6dfba1a42090bbbe1f9eef91",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0123-SIGNING-COPY-AND-REFUSAL-REASONS",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "signing_ui_copy_decision",
+          "prescription_sign_domain_tests",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "在隔离干净基线 92cc74c8228d67fa5759be4c23743c4ce14b8195 上实现 RX-01 ACI-0123：处方草稿状态机 + 医生显式签方；护士/AI/无医师资格拒签负向全覆盖。",
+  "non_goals": [
+    "不实现正式打印或 D-05 打印字段清单",
+    "不实现发药、ERP 换算或库存扣减",
+    "不允许覆盖 Safety Engine BLOCKED 结果",
+    "不直接推送交付分支、不部署生产"
+  ],
+  "allowed_paths": [
+    "services/integration/migrations/**",
+    "services/integration/src/domain/prescription*.ts",
+    "services/integration/src/domain/authorization*.ts",
+    "services/integration/src/ports/prescription*.ts",
+    "services/integration/src/ports/clinical-gateway*.ts",
+    "services/integration/src/ports/clinical-record-audit-repository.ts",
+    "services/integration/src/adapters/medplum/**",
+    "services/integration/src/database/prescription*.ts",
+    "services/integration/src/database/migration-numbering.test.ts",
+    "services/integration/src/routes/prescription*.ts",
+    "services/integration/src/app.ts",
+    "services/integration/src/server.ts",
+    "apps/doctor-web/src/**",
+    "docs/adr/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止用普通保存、安全检查或 AI 输出把草稿转为正式处方",
+    "禁止护士、单独管理员或 AI 签方",
+    "禁止覆盖 Safety Engine BLOCKED 结果",
+    "禁止把 ABSTAINED 签署宣传为安全通过",
+    "禁止实施者自我验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0123-owner-signing-copy-authorization.json",
+      "integrity_sha256": "244e1c9e690bb1cd59207a2d0e486ffee75e5e08f890cae1f5d6fa3f1926baf4",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "ADR-012 冻结处方草稿状态机与显式签方",
+    "prescription_draft 工作层表与签方门禁",
+    "GET/PUT 草稿、evaluate、prescription-sign、decline API",
+    "医生工作台签方 UI；护士/AI 不能签方"
+  ],
+  "acceptance_criteria": [
+    "PUT 保存永不签方；仅 POST prescription-sign 可签方",
+    "护士可写草稿但签方 403；无医师资格/管理员 403；不存在 AI 签方路径",
+    "BLOCKED 不可覆盖；ABSTAINED 须 SAFETY_INCOMPLETE_ACKNOWLEDGED",
+    "审计失败 503 且不返回已签方结果；正式 MedicationRequest 未配置 503",
+    "全量类型检查、代码规范、测试套件与构建通过",
+    "由非 cursor@host 的独立主体出具 ValidationReport；实施者不得最终验收"
+  ],
+  "fallback": "安全检查缺失、阻断或弃答未确认时不得签方；手工病历与草稿保存保持可用。空规则包只能 ABSTAINED，签署不代表安全通过。",
+  "integrity_sha256": "cb89e4baeeaa648b9c85d4d0d37879addd03a697d566eaa59a26016258e6c0f9"
+}

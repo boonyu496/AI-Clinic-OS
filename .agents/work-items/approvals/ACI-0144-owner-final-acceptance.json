@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0144",
+  "scope": "ACI-0144 本机合成联调（loopback HTTPS 员工 OIDC + Medplum 实验室）independent review VR-014401 PASS 后的项目所有者最终人工验收（candidate c3df34883f594ee9e0968943ee9de73f42b9a941，tree 360e35535edff97885ca422f5b4b7eb78425d0ab）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-09T08:00:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "领取 ACI-0144 独立复核，如果复核没有问题，接受并授权合入",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 是独立复核主体，本文件忠实记录项目所有者的明确书面验收决定；验收权属于 project_owner@ai-clinic-os。实施主体为 cursor@host，三方主体分离成立。",
+  "candidate_base_commit": "33714c2d385fa5889041e749b82d3c87b243ffda",
+  "candidate_implementation_commit": "c3df34883f594ee9e0968943ee9de73f42b9a941",
+  "candidate_implementation_tree": "360e35535edff97885ca422f5b4b7eb78425d0ab",
+  "candidate_worktree": "C:/Temp/aci0144-synthetic-lab",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-014401",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0144-independent-review.json",
+      "integrity_sha256": "d23c30e5c80b8f4ef8295949f8674f9d44c4f2e4719ffe427ff7b6fe017c8795",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 对 cursor@host 提交的 exact candidate c3df348 签发 VR-014401 PASS。实施 cursor@host、复核 antigravity@host、审批 project_owner@ai-clinic-os 三主体严格分离成立。",
+    "functional_evidence": "Dex (v2.41.1) 叠加 Caddy loopback (:8443) 成功提供 HTTPS discovery 与 JWKS；password grant 成功换取合成 id_token 并通过 OidcVerifiedIdentityResolver 验证；HTTP issuer 被安全拒绝；Medplum 5.1.29 容器 4 项 clinical-records live 测试保持通过；Doctor Web 35 项测试全绿；全仓 typecheck/eslint/prettier/build/sensitive-log-scan/domain-tests 全部通过。",
+    "evidence_level": "仅接受 TESTED / ISOLATED_SYNTHETIC_LAB / independent ValidationReport PASS；不提升为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。",
+    "repository_state": "本指令同时授权将候选 c3df348 经治理闭环后本地 ff-only 合入 delivery/dlv00-clean-baseline，不授权 push origin、部署、真实 IdP 连接或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "如果复核没有问题，接受并授权合入",
+  "boundaries": [
+    "合入源仅限干净 c3df348 及后续治理提交，严格保持 allowed_paths 范围",
+    "仅限本机 loopback HTTPS 员工 OIDC 与合成 Medplum 实验室",
+    "禁止连接或部署云服务器，禁止修改 clinic-preview.boonai.cn",
+    "证书与 .env.integration-lab 严格不入库",
+    "ERPNext/Marley 仍为 NOT_PROVISIONED",
+    "真实生产 OIDC、Medplum 与 ERPNext 仍未开通，不得声称真实平台 INTEGRATION-VERIFIED",
+    "浏览器 Doctor Web 真实登录 E2E 尚未执行",
+    "本验收不构成 git push origin、部署、第 13.1 节试点或第 13.2 节正式上线授权"
+  ],
+  "integrity_sha256": "0144c001c0de0000000000000000000000000000000000000000000000000001"
+}

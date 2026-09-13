@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0dfbf362-c31c-484b-8947-d6beb121edac",
+  "work_item_id": "ACI-0134",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "iam-audit",
+  "consumer": ["orchestrator", "verification-release"],
+  "correlation_id": "1bfbc85b-a300-4cf6-89ef-62430c41968e",
+  "causation_id": "c4905cdd-08e8-4c8a-ae71-ce57ee6df68c",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0134-owner-execution-authorization.json",
+        "integrity_sha256": "5341c00505aa706f7ad9bb23b9447418a259d7cc258c5c9a25a49a356d875365",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者下达「请上岗执行ACI-0134」；只授权 development/test 与无患者数据恢复实验室。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0134a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec013401"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0134-owner-execution-authorization.json",
+      "integrity_sha256": "5341c00505aa706f7ad9bb23b9447418a259d7cc258c5c9a25a49a356d875365",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0134.json",
+      "integrity_sha256": "aa94fe946cd1def96caaab3ac5e6b31bc37a0d0dc599458ad6c19840fce09903",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0134-self-validation.md",
+      "integrity_sha256": "fce54e39f9a819d2b2f342c96488912af1c61a690a3f204cb873e699b423900f",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "git://codex/aci-0134-tls-backup-recovery@2520f2cf090dd480a6701d793f32d5d4c9eb1fe0/infra/evidence/ACI-0134-loopback-port-scan-20260908.json",
+      "integrity_sha256": "5dd0b189feeae14fc335f89877560bc0ebf06572546fbc9bbbf3fb23972afe8d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "git://codex/aci-0134-tls-backup-recovery@2520f2cf090dd480a6701d793f32d5d4c9eb1fe0/infra/evidence/ACI-0134-recovery-drill-blocked-20260908.json",
+      "integrity_sha256": "1751fc9f3376338891b69b5ba806b4fdee65c12b5ac2512cff88cab08a729ca6",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "git://codex/aci-0134-tls-backup-recovery@00b8de3e108577eec0226e73233da7a41119bb82/infra/evidence/ACI-0134-synthetic-recovery-drill-20260908.json",
+      "integrity_sha256": "1ebfbdaa27f76a0ac0b048f60a7c7283a922c83fe03e9fa2800735648732cec9",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "git://codex/aci-0134-tls-backup-recovery@00b8de3e108577eec0226e73233da7a41119bb82/infra/evidence/ACI-0134-port-exposure-response-20260908.json",
+      "integrity_sha256": "409e557c27bfbc3dc9651dcfcb786a9934eb7e372ac013ceac71bf3b39294b04",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0134-RECOVERY-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER_AND_SECURITY_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "tls_and_secret_policy_static_gate",
+          "loopback_port_scan",
+          "isolated_postgres_backup_restore",
+          "backup_integrity_and_exact_data_match",
+          "measured_rpo_rto",
+          "cleanup_attestation",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "candidate": {
+    "branch": "codex/aci-0134-tls-backup-recovery",
+    "base_commit": "1fcf5138b4052f7afe09be7cc3a3ad9286570f44",
+    "commit": "00b8de3e108577eec0226e73233da7a41119bb82",
+    "tree": "68d7729b38c0bcc39aecdd0fda9455fafd084e3f",
+    "worktree": "C:/Temp/aci0134-tls-backup"
+  },
+  "summary": "ACI-0134 在干净隔离基线实现了可机检 TLS/secret 生命周期、loopback 端口收敛与扫描器、以及 pg_dump 加密隔离恢复脚本。实际 Docker 合成演练完成：3 条记录精确恢复，RPO 0.925 秒、RTO 4.083 秒，恢复资源清理为零残留。启动 Docker 暴露的旧 ACI-0139 全接口端口已按 STOP_NO_WRITE 停止并复扫关闭。候选待非实施者独立复核，不是生产恢复或生产就绪。",
+  "artifacts": [
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0134.json",
+      "integrity_sha256": "aa94fe946cd1def96caaab3ac5e6b31bc37a0d0dc599458ad6c19840fce09903",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0134-self-validation.md",
+      "integrity_sha256": "fce54e39f9a819d2b2f342c96488912af1c61a690a3f204cb873e699b423900f",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "git://codex/aci-0134-tls-backup-recovery@00b8de3e108577eec0226e73233da7a41119bb82/docs/adr/ADR-023-TLS-SECRET-LIFECYCLE-AND-RECOVERY-DRILL.md",
+      "integrity_sha256": "867a190383d7df5350efd77894acdc6295fe3ec231622b56bb17d65a0a8b46fb",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "git://codex/aci-0134-tls-backup-recovery@00b8de3e108577eec0226e73233da7a41119bb82/infra/evidence/ACI-0134-synthetic-recovery-drill-20260908.json",
+      "integrity_sha256": "1ebfbdaa27f76a0ac0b048f60a7c7283a922c83fe03e9fa2800735648732cec9",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "git://codex/aci-0134-tls-backup-recovery@00b8de3e108577eec0226e73233da7a41119bb82/infra/evidence/ACI-0134-port-exposure-response-20260908.json",
+      "integrity_sha256": "409e557c27bfbc3dc9651dcfcb786a9934eb7e372ac013ceac71bf3b39294b04",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ADR-023 TLS、Secret 生命周期与隔离恢复演练",
+    "TLS/secret/recovery machine-readable baseline",
+    "loopback-only Compose 与受限端口扫描门禁",
+    "pg_dump + AES-256-GCM + isolated pg_restore recovery lab"
+  ],
+  "validation_summary": {
+    "deployment_security": "PASS",
+    "recovery_self_test": "PASS",
+    "loopback_port_scan": "PASS after STOP_NO_WRITE response; 11 scanned, 0 open, 0 prohibited",
+    "actual_recovery_drill": "PASS; 3 exact rows; RPO 0.925 seconds; RTO 4.083 seconds; cleanup 0 containers / 0 volumes / 0 temp directories",
+    "full_tests": "Integration 558 PASS / 2 skipped; Doctor Web 26 PASS",
+    "typecheck": "PASS",
+    "eslint": "PASS",
+    "touched_file_prettier": "PASS",
+    "build": "PASS",
+    "full_verify": "FAIL at existing fast-uri dependency audit; 8 high / 2 moderate",
+    "full_format_check": "FAIL on 9 inherited ACI-0122/0123/0124 governance files"
+  },
+  "risk_and_fallback": "任何证书、secret、端口、备份完整性、恢复一致性、RPO/RTO 或清理门禁失败均 STOP_NO_WRITE；诊所继续手工连续性流程，恢复后须授权人员对账。当前无真实平台、证书、KMS 或生产网络证据；未 merge、未 push、未部署。",
+  "handoff": {
+    "next_agents": ["iam-audit", "verification-release"],
+    "acceptance_conditions": [
+      "由非 codex@host/codex@vm 独立复核 exact candidate 00b8de3e108577eec0226e73233da7a41119bb82 及实际恢复证据",
+      "独立确认 encrypted backup、完整性、源/恢复哈希一致、RPO≤900、RTO≤14400 以及容器/卷/临时文件清理",
+      "独立确认旧 ACI-0139 全接口容器已停止，候选 Compose 仅 loopback，旧容器在重建前不得重启",
+      "复核既有 fast-uri 与历史格式失败边界，不把它们误报为本候选全绿",
+      "最后由项目所有者/安全责任人接受恢复结果"
+    ],
+    "blocked_by": [
+      "GATE-ACI0134-INDEPENDENT-REVIEW",
+      "Existing fast-uri dependency advisories remain a separate release blocker",
+      "GATE-ACI0134-RECOVERY-ACCEPTANCE"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0134-owner-execution-authorization.json",
+        "integrity_sha256": "5341c00505aa706f7ad9bb23b9447418a259d7cc258c5c9a25a49a356d875365",
+        "classification": "NO_PATIENT_DATA"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/codex@host",
+      "integrity_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/antigravity@host",
+      "integrity_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/project_owner@ai-clinic-os",
+      "integrity_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED",
+    "attestation": "实施者 codex@host 已完成实际合成恢复并只生成自验证证据；独立 ValidationReport 尚未完成，实施者未自我验收。"
+  },
+  "integrity_sha256": "a0134e0100000000000000000000000000000000000000000000000000000005"
+}

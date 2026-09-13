@@ -1,0 +1,166 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-012001",
+  "work_item_id": "ACI-0120",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "antigravity/aci-0120-audio-retention-privacy@3cb9c7debe8f3bbefc90248f6328fb4f5a55565f reviewed in C:/Temp/aci0120-review-3cb9c7d (tree 9e4bfc4945cc172cf5502773f39cfe159783bc4f, parent c2a38f8506a3a3822289277f0ddbd472c3d920e4)",
+  "commands": [
+    "git worktree add --detach C:/Temp/aci0120-review-3cb9c7d 3cb9c7debe8f3bbefc90248f6328fb4f5a55565f",
+    "git log -1 --stat c2a38f8506a3a3822289277f0ddbd472c3d920e4 3cb9c7debe8f3bbefc90248f6328fb4f5a55565f (17 files, +992/-11)",
+    "git merge-base --is-ancestor c2a38f8506a3a3822289277f0ddbd472c3d920e4 3cb9c7debe8f3bbefc90248f6328fb4f5a55565f",
+    "git diff --check c2a38f8506a3a3822289277f0ddbd472c3d920e4 3cb9c7debe8f3bbefc90248f6328fb4f5a55565f",
+    "SHA256 readback of work-item refs, AgentOutput listed artifacts, commit-id string, and 11 code/contract files",
+    "line-by-line review of all 17 modified files; scan for credentials, network calls, SDKs, logging of audio/transcript/patient identifiers; confirm no lockfile/migration/app.ts/server.ts changes",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/clinical-scribe.test.ts src/application/clinical-scribe-application-service.test.ts src/routes/clinical-scribe.test.ts",
+    "corepack pnpm --filter doctor-web exec vitest run src/AppClinicalScribePanel.test.tsx",
+    "corepack pnpm -r --if-present run typecheck",
+    "corepack pnpm exec eslint .",
+    "corepack pnpm exec prettier --check .",
+    "corepack pnpm -r --if-present run test",
+    "corepack pnpm -r --if-present run build",
+    "corepack pnpm audit --prod --audit-level=high (documented FAIL: existing fast-uri advisories, not introduced by candidate)",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs"
+  ],
+  "results": [
+    {
+      "command": "git worktree add --detach C:/Temp/aci0120-review-3cb9c7d 3cb9c7debe8f3bbefc90248f6328fb4f5a55565f (HEAD 3cb9c7d, tree 9e4bfc4, parent c2a38f8, 17 files +992/-11)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0120-audio-retention-privacy@3cb9c7debe8f3bbefc90248f6328fb4f5a55565f/services/integration/src/domain/clinical-scribe.ts",
+        "integrity_sha256": "7d33e37e4b3a4df3c1d0e7bf1ad4ad596b3bebfabf1980e3aaec4d711acc7168"
+      }
+    },
+    {
+      "command": "SHA256 readback: AgentOutput listed artifacts 2/2 MATCH; work-item task_request/human_gate/agent_output refs MATCH; work-item self-hash excl integrity+newline MATCH; commit-id string SHA256 5f41fc98...; 11 code/contract file hashes independently computed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0120.json",
+        "integrity_sha256": "1f9b6d881c080cf708e93796efee052d9a954844aef06894a678951f34fc0070"
+      }
+    },
+    {
+      "command": "line-by-line review: 24h/7d retention bounds, canDeleteSessionAudio guards, deleteSessionAudio CLINICAL_SCRIBE_CONTROL + DOCTOR/PHYSICIAN, consent-withdrawal cascade, expiry claim/delete, MANUAL_WORKFLOW_ONLY degradation, publicSession omits patient/storage refs, no secrets/network/SDK",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0120-audio-retention-privacy@3cb9c7debe8f3bbefc90248f6328fb4f5a55565f/services/integration/src/application/clinical-scribe-application-service.ts",
+        "integrity_sha256": "76804c1d14fd4dbaa70022d78bdcc09798313a561f121278dd29d697ae5ec3e0"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/clinical-scribe.test.ts src/application/clinical-scribe-application-service.test.ts src/routes/clinical-scribe.test.ts (3 files / 33 passed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0120-audio-retention-privacy@3cb9c7debe8f3bbefc90248f6328fb4f5a55565f/services/integration/src/application/clinical-scribe-application-service.test.ts",
+        "integrity_sha256": "07d1b3600e16eae160cfc7ad1fff6e220da442dcdf7edf322c164d33e5733054"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter doctor-web exec vitest run src/AppClinicalScribePanel.test.tsx (1 file / 6 passed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0120-audio-retention-privacy@3cb9c7debe8f3bbefc90248f6328fb4f5a55565f/apps/doctor-web/src/AppClinicalScribePanel.test.tsx",
+        "integrity_sha256": "d606a60730629c42906192a832e42402308f4e7d6c9c79419d892aec2084f9d2"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (packages/ui, services/integration, apps/doctor-web all Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0120-audio-retention-privacy@3cb9c7debe8f3bbefc90248f6328fb4f5a55565f/apps/doctor-web/src/AppClinicalScribePanel.tsx",
+        "integrity_sha256": "1327ac18fd419d248b926c43b224a202df449eb644004687cf755ea68b2bf9da"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint . (exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0120-audio-retention-privacy@3cb9c7debe8f3bbefc90248f6328fb4f5a55565f/services/integration/src/routes/clinical-scribe.ts",
+        "integrity_sha256": "0a1fa8f947ce102900e4320eb697d9dc45d4f81db7824d051cd0ca9127b8c58e"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run test (integration 55 files / 382 passed / 2 skipped; doctor-web 2 files / 22 passed, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0120-audio-retention-privacy@3cb9c7debe8f3bbefc90248f6328fb4f5a55565f/services/integration/src/routes/clinical-scribe.test.ts",
+        "integrity_sha256": "359be6bcfd8eebf218b81c174c68a970dc53f48b3032414bd8f75c53159d3f48"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check . (All matched files use Prettier code style, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0120-audio-retention-privacy@3cb9c7debe8f3bbefc90248f6328fb4f5a55565f/docs/05-INTEGRATION-CONTRACT.md",
+        "integrity_sha256": "2369950f003b4f1a0f054e15dbcda18117ae90faa7ab9d80940235111c5cdf48"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/antigravity/aci-0120-audio-retention-privacy@3cb9c7debe8f3bbefc90248f6328fb4f5a55565f/apps/doctor-web/src/api/clinic-api.ts",
+        "integrity_sha256": "60a31f1da7ff8c3fd17cd4db0417527b58e98353a065b3eb294bd449deb94d17"
+      }
+    },
+    {
+      "command": "git diff --check c2a38f8 3cb9c7d (no whitespace or conflict-marker errors, exit 0); ancestor check PASS; no package.json/lockfile/migration/app.ts/server.ts changes; sensitive pattern scan (0 violations); governance three checks PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0120.json",
+        "integrity_sha256": "9714c765488baa4a135e09ac26905aa187e8a554ff0dcec873c37028907838b2"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 antigravity@host；本轮独立复核主体为 cursor@host（未参与实施）；审批主体为 project_owner@ai-clinic-os。实施者与复核者均严禁自做最终验收。",
+    "音频保留：默认 expiresAt = startedAt + 24h；calculateRecordingExpiry 将自定义值夹紧到 1h..7d；startSession 使用 recordingExpiry 默认 24h；isAudioRetentionExpired 在到期时刻（含）判定过期。",
+    "医生主动销毁：POST .../delete-audio 绑定 CLINICAL_SCRIBE_CONTROL，并要求当前诊所激活 DOCTOR 角色与 PHYSICIAN 资格；仅 STOPPED 或 CONSENT_WITHDRAWN 允许删除，RECORDING/PAUSED 返回 409 AUDIO_DELETION_NOT_ALLOWED；已 DELETED 幂等返回当前会话；删除失败置 DELETION_PENDING 并 503。",
+    "撤回同意级联删除：transitionSession 在 CONSENT_WITHDRAWN 且存储未删除时物理删除容器并写 STORAGE_DELETED；失败则 DELETION_PENDING + CLINICAL_SCRIBE_DELETION_PENDING。",
+    "到期回收：deleteExpiredSessions 经 claimExpiredSessions 抢占后删除容器；成功 STORAGE_DELETED，失败 STORAGE_DELETE_FAILED（SYSTEM actor）。应用方法与测试存在；生产调度器/路由仍未装配（ADR-009 已声明）。",
+    "断网/服务异常降级：getCapability 在同意材料或存储不可用时返回 mode=MANUAL_WORKFLOW_ONLY 且 manualDraftAllowed=true；Doctor Web 在 capability 降级或请求失败时展示手工模式横幅。问诊录音面板与病历草稿保存相互独立，录音失败不阻断手工病历。",
+    "权限与审计：公开 DTO 不返回 patientId 或 storageObjectRef；审计复用 clinical_scribe_audit_event 的 STORAGE_DELETED / STORAGE_DELETE_FAILED / SESSION_EXPIRED；普通日志扫描未见音频字节、转写正文或患者明文。",
+    "范围与依赖：17 个差异路径均在工单 allowed_paths 内；未改 package.json/lockfile、migrations、app.ts 或 server.ts；未引入外部 SDK、URL、凭据或网络调用。D-03 与运行时 ASR/LLM 保持锁闭。"
+  ],
+  "unverified_items": [
+    "D-03 尚未提供经批准的 ASR/LLM Provider 或本地方案；真实 Provider、真实音频、对象存储/KMS、IAM/OIDC、浏览器麦克风 E2E、第三方集成与生产运行均未验证。",
+    "deleteExpiredSessions 仅作为应用服务方法存在并通过单元/应用测试；无生产调度器或受保护管理路由。docs/05-INTEGRATION-CONTRACT.md ACI-0120 节写有定时回收任务，相对运行时装配属于过述，不得解读为已部署的保留作业。",
+    "CONSENT_WITHDRAWN 且 storageState=DELETION_PENDING 时，UI 不展示销毁音频重试按钮（该按钮仅 STOPPED）；API 允许重试，失败路径依赖人工对账。",
+    "候选提交内 HANDOFF-INDEX.md 仍写 READY_FOR_IMPLEMENTATION，与工单/交接 AWAITING_VALIDATION 不一致；check-handoffs 不校验索引状态句，本复核在共享根更正索引。",
+    "AgentOutput 未逐文件列出代码产物哈希（仅列出 task-request 与 approval）；复核已对 11 个代码/契约文件独立计算 SHA256。",
+    "docs/16-TEST-STRATEGY.md 未更新（不在本工单 allowed_paths）。",
+    "corepack pnpm audit --prod --audit-level=high FAIL：10 vulnerabilities（2 moderate / 8 high），均为既有 Fastify 间接依赖 fast-uri 公告；本候选未修改依赖树。",
+    "本报告仅作为独立验证证据，不构成将 3cb9c7d 合入 delivery/dlv00-clean-baseline、远程 push、部署或生产使用的授权。最终验收须由项目所有者批准。",
+    "本报告 integrity_sha256 由复核主体按排除 integrity_sha256 后 JSON.stringify(obj, null, 2) + newline 的 SHA256 计算。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0120.json",
+      "integrity_sha256": "1f9b6d881c080cf708e93796efee052d9a954844aef06894a678951f34fc0070"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0120.json",
+      "integrity_sha256": "9714c765488baa4a135e09ac26905aa187e8a554ff0dcec873c37028907838b2"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0120-owner-retention-policy-authorization.json",
+      "integrity_sha256": "f12180914a16882e11fddbdc6b465d8fa5b52c40cae53fc358115b32b4545215"
+    },
+    {
+      "uri": "git://local/antigravity/aci-0120-audio-retention-privacy@3cb9c7debe8f3bbefc90248f6328fb4f5a55565f",
+      "integrity_sha256": "5f41fc98b0f13dacdf8356feed23e16f0863e05ff93d769e441f7f193f16e23e"
+    }
+  ],
+  "integrity_sha256": "cfd2f2206ecf91bd6b7cb026b3e430a850933f56093cfa243a815b65113119ba"
+}

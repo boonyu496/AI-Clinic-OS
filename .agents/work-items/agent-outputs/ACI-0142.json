@@ -1,0 +1,175 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "7d2e5f08-8c69-4a31-b4d5-2c8e0f5a1379",
+  "work_item_id": "ACI-0142",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "iam-audit",
+  "consumer": [
+    "orchestrator",
+    "verification-release"
+  ],
+  "correlation_id": "5b9d3f02-7c58-4e10-b2d4-0f6a8c3e9157",
+  "causation_id": "4a8c2e91-6b47-4d0f-a1c3-9e5f7b2d8046",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0142-owner-execution-authorization.json",
+        "integrity_sha256": "f2602faed2c7ea877a9be30a43fb1a929bce1f6d3e8c74f6ad979aebcd2bbd1e",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者下达「开始继续执行SECSEC-01」；development/test 审计覆盖汇总与敏感日志扫描门禁，不授权生产安全签字。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0142a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec014201"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0142-owner-execution-authorization.json",
+      "integrity_sha256": "f2602faed2c7ea877a9be30a43fb1a929bce1f6d3e8c74f6ad979aebcd2bbd1e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0142.json",
+      "integrity_sha256": "8010df3484c1fc88fb146803595048ea71b7eab9b71df7611214f31839f64dc3",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0142-self-validation.md",
+      "integrity_sha256": "9c78a40a37ea55a0fb2cfe78856397f101129d945e6e762d9e5e6008ad9cb5e1",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0142-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "audit_coverage_catalog_matches_implemented_events",
+          "sensitive_log_scan_gate_fails_on_phi_fixture",
+          "operational_log_redaction_paths_and_best_effort",
+          "chk06_chk10_leftovers_have_owner_and_stop",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "candidate": {
+    "branch": "cursor/aci-0142-audit-coverage-log-scan",
+    "base_commit": "ae15e79fc5e28021c34614619938c10a1411b6d3",
+    "commit": "1fcf5138b4052f7afe09be7cc3a3ad9286570f44",
+    "tree": "44414bc7dd24d224894b6a36e6eddec9196d6302",
+    "worktree": "C:/Temp/aci0142-audit-coverage"
+  },
+  "summary": "ACI-0142 已在隔离基线 ae15e79 实现 SEC-01 第一切片：可测试审计覆盖目录、脱敏运营日志与敏感日志扫描门禁。队列原稿 ACI-0133 已占用，本实现工单为 ACI-0142。Integration 558 + Doctor Web 26、typecheck、ESLint、触碰文件 Prettier、build 与 scan:sensitive-logs 通过。交由 antigravity@host 独立复核。不是 INTEGRATION-VERIFIED，未关闭 TLS/备份/端口扫描。",
+  "artifacts": [
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0142.json",
+      "integrity_sha256": "8010df3484c1fc88fb146803595048ea71b7eab9b71df7611214f31839f64dc3",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0142-owner-execution-authorization.json",
+      "integrity_sha256": "f2602faed2c7ea877a9be30a43fb1a929bce1f6d3e8c74f6ad979aebcd2bbd1e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0142-self-validation.md",
+      "integrity_sha256": "9c78a40a37ea55a0fb2cfe78856397f101129d945e6e762d9e5e6008ad9cb5e1",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "git://cursor/aci-0142-audit-coverage-log-scan@1fcf5138b4052f7afe09be7cc3a3ad9286570f44/docs/adr/ADR-022-AUDIT-COVERAGE-AND-SENSITIVE-LOG-SCAN.md",
+      "integrity_sha256": "2c5bc42ef70d2e2310f312e4fb8ebf54d4c67aff5020a9779b3dddca88237ba0",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ADR-022 审计覆盖汇总与敏感日志扫描门禁",
+    "AUDIT_COVERAGE_CATALOG 与 CHK_LEFTOVERS",
+    "pnpm scan:sensitive-logs CI 门禁",
+    "Pino redaction + best-effort 运营日志"
+  ],
+  "validation_summary": {
+    "targeted_tests": "audit-coverage-catalog + sensitive-log-redaction + operational-logger 9 passed",
+    "full_tests": "Integration 558 tests PASS, 2 skipped; Doctor Web 26 tests PASS",
+    "typecheck": "PASS",
+    "eslint": "PASS",
+    "touched_file_prettier": "PASS",
+    "scan_sensitive_logs": "PASS",
+    "build": "PASS",
+    "dependency_audit": "NOT_RUN_NO_LOCKFILE_CHANGE"
+  },
+  "risk_and_fallback": "运营日志失败忽略，不阻断诊疗；审计失败仍 503 fail-closed。审计查询/导出仍禁止。TLS/备份/端口扫描留给 ACI-0134。未 merge、未 push、未部署。实施者未自我验收。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "由独立验证主体 antigravity@host 对提交 1fcf5138b4052f7afe09be7cc3a3ad9286570f44 逐文件复核并签署 ValidationReport",
+      "确认覆盖目录不是第二套审计存储且缺口有 owner/停止条件",
+      "确认敏感日志扫描对合成 PHI 夹具失败、对当前生产源通过",
+      "确认运营日志脱敏且不得替代审计 fail-closed",
+      "确认未把本切片提升为 INTEGRATION-VERIFIED 或关闭 TLS/备份/端口扫描"
+    ],
+    "blocked_by": [
+      "GATE-ACI0142-INDEPENDENT-REVIEW",
+      "真实 Medplum/ERPNext/OIDC 与端口扫描/备份演练环境 NOT_PROVISIONED"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0142-owner-execution-authorization.json",
+        "integrity_sha256": "f2602faed2c7ea877a9be30a43fb1a929bce1f6d3e8c74f6ad979aebcd2bbd1e",
+        "classification": "NO_PATIENT_DATA"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/cursor@host",
+      "integrity_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/antigravity@host",
+      "integrity_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/project_owner@ai-clinic-os",
+      "integrity_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED",
+    "attestation": "实施主体为 cursor@host，预定验证主体为 antigravity@host。实施者只出具自验证证据，未对自身高风险候选签发 ValidationReport 或最终验收。"
+  },
+  "integrity_sha256": "a0142e01c0de0000000000000000000000000000000000000000000000000005"
+}

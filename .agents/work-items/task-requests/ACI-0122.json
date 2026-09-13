@@ -1,0 +1,138 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "5a1c9e2b-6d4f-4b80-9c12-3e7a8f0d1b45",
+  "work_item_id": "ACI-0122",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "integration",
+  "correlation_id": "2f8d4c6a-1b9e-4d70-a3c5-8e1f2a4b6c90",
+  "causation_id": "9b3e7d1a-4c2f-48a0-b5d6-7e8f9a0b1c23",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0122-owner-d04-rule-license-authorization.json",
+        "integrity_sha256": "775bae83b3b35f603b3b565cc4c456c5d806dc430837de0c75a845869c80bc51",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者书面指令「上岗执行aci0122」，并签署 D-04 第一方规则快照许可。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "cc987b71ed5bb203f549de79fe6e39f4234c976d9c23c3f99c947c480bce7913"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0122-owner-d04-rule-license-authorization.json",
+      "integrity_sha256": "775bae83b3b35f603b3b565cc4c456c5d806dc430837de0c75a845869c80bc51",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0122-before-implementation.json",
+      "integrity_sha256": "d91138580dc5a59fe8fba59bab85b8ce3881d12d9bff4dd391bd6e5457fb80ef",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://docs/adr/ADR-011-DETERMINISTIC-SAFETY-ENGINE-AND-D04-RULE-LICENSE.md",
+      "integrity_sha256": "f04de40accf0880a86ecbadce7d37cdaf2d738f70e086391d7db3176502b17dc",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/adr/ADR-006-WP-MVP-01A-LOCAL-DRUG-CATALOG-READ-MODEL.md",
+      "integrity_sha256": "8a46013f64f4998906fd5ac8e274f91ed52942a5c71db3d3c4591d92aba848ba",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0122-D04-RULE-LICENSE",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "d04_rule_license_decision",
+          "safety_engine_domain_tests",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "在隔离干净基线 bcd3afe325b354fb182ac6fd572b040a1f7b3b2a 上实现 RX-01 ACI-0122：确定性 Safety Engine 规则层（过敏/禁忌/相互作用/重复/剂量/年龄/妊娠/肝肾/途径/频次/疗程/专业权限/红旗），规则数据仅使用第一方版本化快照与合成测试夹具。",
+  "non_goals": [
+    "不实现处方草稿状态机或医生显式签方",
+    "不引入商业许可药典或 LLM 规则",
+    "不实现 ERP 单位换算、发药或库存扣减",
+    "不直接推送交付分支、不部署生产"
+  ],
+  "allowed_paths": [
+    "services/integration/migrations/**",
+    "services/integration/src/domain/prescription-safety*.ts",
+    "services/integration/src/domain/authorization*.ts",
+    "services/integration/src/ports/prescription-safety*.ts",
+    "services/integration/src/ports/safety-rule-pack*.ts",
+    "services/integration/src/adapters/safety/**",
+    "services/integration/src/database/prescription-safety*.ts",
+    "services/integration/src/database/migration-numbering.test.ts",
+    "services/integration/src/routes/prescription-safety*.ts",
+    "services/integration/src/app.ts",
+    "services/integration/src/server.ts",
+    "docs/adr/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止引入商业许可 DDI/禁忌/剂量数据库或其版权文本",
+    "禁止用 LLM 生成或替代确定性安全规则",
+    "禁止实现处方签方、发药或 ERP 换算",
+    "禁止把空过敏结果解释为无已知过敏或把空规则包当作 PASS",
+    "禁止实施者自我验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0122-owner-d04-rule-license-authorization.json",
+      "integrity_sha256": "775bae83b3b35f603b3b565cc4c456c5d806dc430837de0c75a845869c80bc51",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "ADR-011 冻结 D-04 第一方版本化规则快照许可",
+    "确定性 Safety Engine 领域评估与合成夹具固定场景测试",
+    "规则数据 adapter 与评估审计迁移/端口",
+    "POST /v1/prescription-safety/evaluate 医师-only 评估 API，不签方"
+  ],
+  "acceptance_criteria": [
+    "规则包缺失或检查族 NOT_COVERED 时整体不得 PASS",
+    "过敏未建立不得视为无已知过敏；全项检查族均有失败关闭行为",
+    "剂量单位不一致弃答且不做换算；护士/非医师不得评估",
+    "评估不创建处方或签方；审计失败 503 且不返回结果",
+    "全量类型检查、代码规范、测试套件与构建通过",
+    "由非 cursor@host 的独立主体出具 ValidationReport；实施者不得最终验收"
+  ],
+  "fallback": "若规则包缺失、覆盖不足或患者安全上下文未建立，评估返回 ABSTAINED/BLOCKED 并保持手工病历与后续手工处方路径可用；不得猜测通过。",
+  "integrity_sha256": "87bacbba89041d23a303813c6e759f7c6f6d3131e0131dcc2b44ee87e4ae298a"
+}

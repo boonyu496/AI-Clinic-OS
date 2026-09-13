@@ -1,0 +1,162 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-012201",
+  "work_item_id": "ACI-0122",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0122-safety-engine@92cc74c8228d67fa5759be4c23743c4ce14b8195 reviewed in C:/Temp/aci0122-review-92cc74c (tree c41ea1f5030ab5a7647ca55fb93384eba09f9c9d, parent bcd3afe325b354fb182ac6fd572b040a1f7b3b2a)",
+  "commands": [
+    "git worktree add --detach C:/Temp/aci0122-review-92cc74c 92cc74c8228d67fa5759be4c23743c4ce14b8195",
+    "git log -2 --stat bcd3afe325b354fb182ac6fd572b040a1f7b3b2a 92cc74c8228d67fa5759be4c23743c4ce14b8195 (30 files, +2825/-7)",
+    "git merge-base --is-ancestor bcd3afe325b354fb182ac6fd572b040a1f7b3b2a 92cc74c8228d67fa5759be4c23743c4ce14b8195",
+    "git diff --check bcd3afe325b354fb182ac6fd572b040a1f7b3b2a 92cc74c8228d67fa5759be4c23743c4ce14b8195",
+    "SHA256 readback of work-item refs, human gates, ADR-011, AgentOutput artifacts, and 16 code/contract files (100% MATCH)",
+    "line-by-line review of all 30 modified files; scan for credentials, commercial DDI text, LLM prompts; confirm no lockfile/package.json/0004-0005 changes",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/prescription-safety.test.ts src/adapters/safety/local-safety-rule-pack-provider.test.ts src/routes/prescription-safety.test.ts src/database/migration-numbering.test.ts",
+    "corepack pnpm -r --if-present run typecheck",
+    "corepack pnpm exec eslint .",
+    "corepack pnpm exec prettier --check services/ apps/ docs/ packages/",
+    "corepack pnpm -r --if-present run test",
+    "corepack pnpm -r --if-present run build",
+    "corepack pnpm audit --prod --audit-level=high (documented FAIL: existing fast-uri advisories, not introduced by candidate)",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs"
+  ],
+  "results": [
+    {
+      "command": "git worktree add --detach C:/Temp/aci0122-review-92cc74c 92cc74c8228d67fa5759be4c23743c4ce14b8195 (HEAD 92cc74c, tree c41ea1f, parent bcd3afe, 30 files +2825/-7)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0122-safety-engine@92cc74c8228d67fa5759be4c23743c4ce14b8195/services/integration/src/domain/prescription-safety.ts",
+        "integrity_sha256": "ef9cda1ce0d865a9cfb5e9a6ad5f3fb5d7814964acd23e23093f80a9cb0018c2"
+      }
+    },
+    {
+      "command": "SHA256 readback: AgentOutput listed artifacts 4/4 MATCH; work-item task_request/human_gate/agent_output/approval refs MATCH; commit-id string SHA256 f796fc...; 16 code/contract files independently verified",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0122.json",
+        "integrity_sha256": "c8b0aeaed66f8e1b3ea008705773c177dace6c3021dfb11d1d915aca49c73737"
+      }
+    },
+    {
+      "command": "line-by-line review: ADR-011 first-party rule license; 14 safety check kinds implemented deterministically without LLM; empty rule pack defaults to ABSTAIN for all checks; unknown allergy/pregnancy/renal status fails closed with ABSTAIN; route POST /v1/prescription-safety/evaluate restricted to DOCTOR+PHYSICIAN; audit repository fails closed with 503; no prescriptions or signing",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0122-safety-engine@92cc74c8228d67fa5759be4c23743c4ce14b8195/services/integration/src/routes/prescription-safety.ts",
+        "integrity_sha256": "a43720bb6edc3b554ab252e3285155054159cbfded50c049c059f1c6e990fdd3"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/prescription-safety.test.ts src/adapters/safety/local-safety-rule-pack-provider.test.ts src/routes/prescription-safety.test.ts src/database/migration-numbering.test.ts (4 files / 25 passed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0122-safety-engine@92cc74c8228d67fa5759be4c23743c4ce14b8195/services/integration/src/domain/prescription-safety.test.ts",
+        "integrity_sha256": "a2f4ec0ce9f907dbb15ac335b41a69e465cf8934fdad9da032da56452422d5c3"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (packages/ui, services/integration, apps/doctor-web all Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0122-safety-engine@92cc74c8228d67fa5759be4c23743c4ce14b8195/services/integration/src/adapters/safety/safety-rule-packs.ts",
+        "integrity_sha256": "57edce90742a058b76a214e636f09bcdadaae9c0e50fdf8a8f9049eb1f0fda00"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint . (exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0122-safety-engine@92cc74c8228d67fa5759be4c23743c4ce14b8195/services/integration/src/domain/authorization-actions.ts",
+        "integrity_sha256": "884185ad10655128d176501d0c9bf56d5fa960076e84435b7b8efb8370475108"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ (all application and documentation files use Prettier code style, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0122-safety-engine@92cc74c8228d67fa5759be4c23743c4ce14b8195/docs/07-AI-CLINICAL-SAFETY.md",
+        "integrity_sha256": "9ec1425ecf728693eb7e53c8b0c31ab2edd2db8c10b4a268bd65b924afd32b13"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run test (integration 60 files / 416 passed / 2 skipped; doctor-web 2 files / 22 passed, total 438 passed, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0122-safety-engine@92cc74c8228d67fa5759be4c23743c4ce14b8195/services/integration/src/routes/prescription-safety.test.ts",
+        "integrity_sha256": "a1ec769b163922a60bea7942a104f858826e90418da233edb76a76a6cd006a79"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0122-safety-engine@92cc74c8228d67fa5759be4c23743c4ce14b8195/services/integration/migrations/0015_create_prescription_safety_evaluation_audit.sql",
+        "integrity_sha256": "159365bd17fb9a0c4066d45bfa8dae31550e97f0ccdb6aa2a78914bf40dc3127"
+      }
+    },
+    {
+      "command": "git diff --check bcd3afe 92cc74c (no whitespace or conflict-marker errors, exit 0); ancestor check PASS; no package.json/lockfile changes; governance three checks PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0122.json",
+        "integrity_sha256": "2717b7bf33c619114a40df56f142cfb810900fe258532366854b759dbb5f0ea0"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 cursor@host；本轮独立复核主体为 antigravity@host（未参与实施）；审批主体为 project_owner@ai-clinic-os。实施者与复核者均严禁自做最终验收，严格遵循 MULTI-AI-COLLABORATION-PROTOCOL 第 5 节与 AGENTS.md 约束。",
+    "确定性 Safety Engine：覆盖宪法规定的全部 14 项检查族（ALLERGY, CONTRAINDICATION, INTERACTION, DUPLICATE_THERAPY, DOSE, AGE, PREGNANCY_LACTATION, HEPATIC, RENAL, ROUTE, FREQUENCY, DURATION, PROFESSIONAL_AUTHORITY, RED_FLAG）；纯算法规则逻辑，绝不交由 LLM Prompt。",
+    "D-04 规则数据许可与快照边界：ADR-011 明确 P0 仅授权诊所第一方版本化规则快照，商业 DDI/药典与 LLM 规则未获授权；合成夹具严格标记 SYNTHETIC_TEST_ONLY，不得冒充临床药典；禁止将患者数据作为共享知识持久化。",
+    "失败关闭（Fail-closed）与弃答（Abstention）：空规则包所有检查族标记 NOT_COVERED，整体结果结构化返回 ABSTAINED，严禁把空规则包冒充为 PASS；过敏、妊娠、肝肾等临床上下文缺失时不假定安全，均返回 ABSTAIN；任何一项检查为 BLOCK 则整体 BLOCKED。",
+    "严格剂量与单位语义：剂量比较使用十进制字符串（Decimal），单位必须与候选完全一致，不一致时拒绝换算并弃答；换算集中留待 ACI-0125 处理。",
+    "权限与审计边界：评估动作 PRESCRIPTION_SAFETY_EVALUATE 严格限制为 DOCTOR 角色且必须具备 PHYSICIAN 医师资格，护士/管理员/AI 均拒绝 403；迁移 0015 创建最小化审计表，仅存引用标识、规则版本/哈希与结果哈希，零临床明文；审计写入失败时接口 503 且不返回评估结果。",
+    "范围与依赖：30 个差异文件完全在工单 allowed_paths 内；未修改 package.json、pnpm-lock.yaml；未引入外部 SDK、URL、凭据或网络调用；不包含处方签方、发药或 ERP 换算。"
+  ],
+  "unverified_items": [
+    "生产规则包目前为空，合成测试夹具仅用于验证引擎行为，不构成实际临床药典正确性。",
+    "真实 PostgreSQL 迁移 0015 未在外部独立数据库执行。",
+    "全仓 prettier --check . 存在既有 29 个 .agents/ 治理文档警告；全部 27 个应用源码、测试与文档契约文件 100% Prettier 匹配。",
+    "corepack pnpm audit --prod --audit-level=high 存在既有 10 项 fast-uri 间接依赖安全公告，未由本候选引入或扩大。",
+    "ACI-0123 处方草稿状态机与显式签方尚未实现，本候选不包含处方签署或发药。",
+    "本报告仅作为独立验证证据，不构成将 92cc74c 合入 delivery/dlv00-clean-baseline、远程 push、部署或生产使用的授权。最终验收须由项目所有者批准。",
+    "本报告 integrity_sha256 由复核主体按排除 integrity_sha256 后 JSON.stringify(obj, null, 2) + newline 的 SHA256 计算。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0122.json",
+      "integrity_sha256": "c8b0aeaed66f8e1b3ea008705773c177dace6c3021dfb11d1d915aca49c73737"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0122.json",
+      "integrity_sha256": "2717b7bf33c619114a40df56f142cfb810900fe258532366854b759dbb5f0ea0"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0122-owner-d04-rule-license-authorization.json",
+      "integrity_sha256": "775bae83b3b35f603b3b565cc4c456c5d806dc430837de0c75a845869c80bc51"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0122-before-implementation.json",
+      "integrity_sha256": "d91138580dc5a59fe8fba59bab85b8ce3881d12d9bff4dd391bd6e5457fb80ef"
+    },
+    {
+      "uri": "repo://docs/adr/ADR-011-DETERMINISTIC-SAFETY-ENGINE-AND-D04-RULE-LICENSE.md",
+      "integrity_sha256": "f04de40accf0880a86ecbadce7d37cdaf2d738f70e086391d7db3176502b17dc"
+    },
+    {
+      "uri": "git://local/cursor/aci-0122-safety-engine@92cc74c8228d67fa5759be4c23743c4ce14b8195",
+      "integrity_sha256": "f796fc387e97eddee94c66ff67c8880d93a3cd0a997523641e7f351a89829df1"
+    }
+  ],
+  "integrity_sha256": "277421a91a0d12baa3c203c1ec1e84bb9a534a6cb68374bc599ce6012db236ce"
+}

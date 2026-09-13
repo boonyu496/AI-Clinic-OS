@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0122",
+  "title": "ACI-0122 确定性 Safety Engine 规则层",
+  "construction_phase": "SAFETY",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "在隔离干净基线 bcd3afe 上实现 RX-01 ACI-0122：确定性 Safety Engine 规则层，规则数据仅使用第一方版本化快照与合成测试夹具。",
+  "non_goals": [
+    "不实现处方草稿状态机或医生显式签方",
+    "不引入商业许可药典或 LLM 规则",
+    "不实现 ERP 单位换算、发药或库存扣减",
+    "不直接推送交付分支、不部署生产"
+  ],
+  "allowed_paths": [
+    "services/integration/migrations/**",
+    "services/integration/src/domain/prescription-safety*.ts",
+    "services/integration/src/domain/authorization*.ts",
+    "services/integration/src/ports/prescription-safety*.ts",
+    "services/integration/src/ports/safety-rule-pack*.ts",
+    "services/integration/src/adapters/safety/**",
+    "services/integration/src/database/prescription-safety*.ts",
+    "services/integration/src/database/migration-numbering.test.ts",
+    "services/integration/src/routes/prescription-safety*.ts",
+    "services/integration/src/app.ts",
+    "services/integration/src/server.ts",
+    "docs/adr/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止引入商业许可 DDI/禁忌/剂量数据库或其版权文本",
+    "禁止用 LLM 生成或替代确定性安全规则",
+    "禁止实现处方签方、发药或 ERP 换算",
+    "禁止把空过敏结果解释为无已知过敏或把空规则包当作 PASS",
+    "禁止实施者对自己的高风险候选做最终验收"
+  ],
+  "acceptance_criteria": [
+    "规则包缺失或检查族 NOT_COVERED 时整体不得 PASS",
+    "过敏未建立不得视为无已知过敏；全项检查族均有失败关闭行为",
+    "剂量单位不一致弃答且不做换算；护士/非医师不得评估",
+    "评估不创建处方或签方；审计失败 503 且不返回结果",
+    "全量类型检查、代码规范、测试套件与构建通过",
+    "由 antigravity@host 独立复核；实施者不得最终验收"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0122-owner-final-acceptance.json",
+    "integrity_sha256": "6b64d1271a9783b84a0a40ca086307340a64cffc4add1dfb6888fe327a48e48e"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0122.json",
+    "integrity_sha256": "2717b7bf33c619114a40df56f142cfb810900fe258532366854b759dbb5f0ea0"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0122-owner-d04-rule-license-authorization.json",
+    "integrity_sha256": "775bae83b3b35f603b3b565cc4c456c5d806dc430837de0c75a845869c80bc51"
+  },
+  "dependencies": [
+    "ACI-0121"
+  ],
+  "notes": "项目所有者于 2026-09-07 依据 VR-012201（PASS）最终人工验收 ACI-0122，并授权本地 ff-only 合入 delivery/dlv00-clean-baseline@92cc74c。生产规则包仍为空、未连接真实平台、未部署生产。未经明确授权不得 push、deploy。",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0122.json",
+    "integrity_sha256": "c8b0aeaed66f8e1b3ea008705773c177dace6c3021dfb11d1d915aca49c73737"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0122-independent-review.json",
+    "integrity_sha256": "55a586b3d03bad7e3cf7134d3e9753eb350ba40d4ccaed2b9894bda3015bf271"
+  },
+  "integrity_sha256": "dd21f776a6753611d94a30eb23b38eec4a14f6fa491630cc1ff731bd038cd3a7"
+}

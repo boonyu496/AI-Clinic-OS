@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "approval_id": "ACI-0129-OWNER-PRICE-SOURCE-AUTHORIZATION",
+  "work_item_id": "ACI-0129",
+  "gate_id": "GATE-ACI0129-PRICE-SOURCE",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-08T10:34:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation plus AGENTS.md / ADR-004 / delivery plan OPS-01",
+  "owner_instruction_summary": "上岗领取执行ACI-0129",
+  "decision": "PRICE_SOURCE_BOUND_TO_ERPNEXT_ITEM_PRICE",
+  "implementation_authorization_scope": "SYNTHETIC_DEVELOPMENT_TEST_ONLY",
+  "price_source_contract": {
+    "contractVersion": "aci0129-erpnext-item-price-v1",
+    "authoritativeSource": "ERPNEXT_MARLEY_ITEM_PRICE",
+    "snapshotAt": "CHARGE_CREATE",
+    "callerSuppliedUnitPrice": "FORBIDDEN",
+    "localPriceList": "FORBIDDEN",
+    "binaryFloatingPoint": "FORBIDDEN",
+    "automaticRounding": "FORBIDDEN",
+    "missingInactiveCurrencyMismatchOrInexactMinor": "PRICE_SOURCE_NOT_ESTABLISHED",
+    "productionRows": "NOT_SUPPLIED",
+    "syntheticRows": "OWNER_APPROVED_FOR_AUTOMATED_TESTS_ONLY"
+  },
+  "note": "项目所有者指令执行 ACI-0129，且宪章已规定 ERPNext/Marley 是价格唯一事实来源。本文件把队列人类门禁「价目来源确认」绑定为 Item Price 快照契约。真实生产价目行仍未提供；合成价目仅用于 development/test，不得伪称为诊所真实收费标准。",
+  "integrity_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+}

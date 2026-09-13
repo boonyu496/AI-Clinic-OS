@@ -1,0 +1,113 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "74075191-88f2-494a-ba65-e9cb14c4149e",
+  "work_item_id": "ACI-0120",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "scribe-retention",
+  "consumer": ["orchestrator", "verification-release"],
+  "correlation_id": "0a56fe73-6dc2-4ff5-b9f1-d1445107e3a9",
+  "causation_id": "8c772719-7977-4b7f-b67f-444c15da08d1",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "contract",
+        "uri": "repo://.agents/CONTRACTS.md",
+        "integrity_sha256": "8ff265a645e3696e667233505d496b28633933157cdaa6073efc5ebfd96b1687",
+        "classification": "NO_PATIENT_DATA",
+        "note": "建设期范围证明；无真实临床写入或真实音频采集授权。"
+      },
+      "issuer": "ConstructionGovernance",
+      "policy_version": "2.1.0",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "scope_hash": "2222222222222222222222222222222222222222222222222222222222222222"
+    }
+  },
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0120.json",
+      "integrity_sha256": "9714c765488baa4a135e09ac26905aa187e8a554ff0dcec873c37028907838b2",
+      "kind": "contract",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0120-owner-retention-policy-authorization.json",
+      "integrity_sha256": "f12180914a16882e11fddbdc6b465d8fa5b52c40cae53fc358115b32b4545215",
+      "kind": "approval_record",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate_id": "owner_authorization",
+        "kind": "HUMAN_APPROVAL",
+        "decision": "APPROVED",
+        "approver": "project_owner@ai-clinic-os"
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0120 音频删除与保留策略、断网离线降级与隐私审查已在隔离工作树完整实现并通过全量门禁：1) 落实 24 小时默认音频保留期（上限 7 天，超期自动物理删除并审计 SESSION_EXPIRED）；2) 提供 POST /delete-audio 路由与前端“立即销毁音频”操作，受 CLINICAL_SCRIBE_CONTROL 鉴权且仅允许已结束录音执行物理删除，幂等安全并产生 STORAGE_DELETED 审计；3) 离线与服务异常显式降级为 MANUAL_WORKFLOW，绝不阻断接诊；4) 零日志泄露零明文音频，全量 404 项测试通过，lint/format/typecheck/build 全绿。准备交由 cursor@host 独立复审。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0120.json",
+      "integrity_sha256": "9714c765488baa4a135e09ac26905aa187e8a554ff0dcec873c37028907838b2",
+      "kind": "contract",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0120-owner-retention-policy-authorization.json",
+      "integrity_sha256": "f12180914a16882e11fddbdc6b465d8fa5b52c40cae53fc358115b32b4545215",
+      "kind": "approval_record",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "POST /v1/encounters/:encounterId/clinical-scribe/sessions/:sessionId/delete-audio 主动物理销毁音频端点",
+    "GET /v1/encounters/:encounterId/clinical-scribe/capability 降级模式标记 (mode=MANUAL_WORKFLOW_ONLY, manualDraftAllowed=true)",
+    "ClinicalScribeApplicationService.deleteSessionAudio 领域应用方法与审计记录",
+    "DoctorWeb ClinicalScribePanel 立即销毁音频操作与离线降级横幅"
+  ],
+  "risk_and_fallback": "外部真实 Provider 与运行时 ASR 保持锁闭状态（D-03 门禁封锁）；未配置知情同意或加密存储时一律结构化降级为 MANUAL_WORKFLOW；任何存储删除失败均记录 DELETION_PENDING 状态与审计，保留人工对账能力。",
+  "handoff": {
+    "next_agents": ["validation"],
+    "acceptance_conditions": [
+      "由独立验证主体 cursor@host 执行代码复核并签署 ValidationReport",
+      "确认实现主体 antigravity@host 与验证主体 cursor@host 严格主体分离",
+      "确认 D-03 外部 Provider 继续保持安全锁闭，无凭据/网络泄露"
+    ],
+    "blocked_by": []
+  },
+  "approval_status": {
+    "state": "APPROVED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "uri": "repo://.agents/work-items/approvals/ACI-0120-owner-retention-policy-authorization.json",
+        "integrity_sha256": "f12180914a16882e11fddbdc6b465d8fa5b52c40cae53fc358115b32b4545215"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/antigravity@host",
+      "integrity_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/cursor@host",
+      "integrity_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "attestation": "实施主体为 antigravity@host，验证主体为 cursor@host。实施者未对自身候选签发验证报告，主体分离严格满足 MULTI-AI-COLLABORATION-PROTOCOL 第 5 节与 AGENTS.md 约束。"
+  }
+}

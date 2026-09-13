@@ -1,0 +1,129 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "7e14a45a-0146-4116-8016-45a0146e0010",
+  "work_item_id": "ACI-0146",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "dispense-financial-reconciliation",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "7e14a45a-0146-4116-8016-45a0146e0002",
+  "causation_id": "7e14a45a-0146-4116-8016-45a0146e0001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0146-erpnext-stock-live-local-only.json",
+        "integrity_sha256": "69bfb71e671c10ffb8e267c18f481f79f6592428e4f41a4f0a6dda3c97b61336",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者确认执行 ACI-0146 本机合成 ERPNext 库存过账切片。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0146a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec014601"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0146-self-validation.md",
+      "integrity_sha256": "ede054deec8a1ff2e1c4db6637ad1cd75cb0bc2f130d3e2f9682a2c9d146a6ca",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者自证：真实本机合成 ERPNext REST 扣减、重放、对账、退回、冲突和负库存拒绝通过；不是独立复核。"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0146-owner-execution-authorization.json",
+      "integrity_sha256": "da15284748c1fac4394ddcbb918af289f2417df734494a12074d01f968afcfc8",
+      "classification": "NO_PATIENT_DATA",
+      "note": "项目所有者授权执行本机合成库存过账切片。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "PENDING_RECONCILIATION",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0146-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "claim_status": "AWAITING_VALIDATION",
+  "summary": "已在隔离工作树实现 ERPNext REST inventory writer 与可重放合成 fixture；真实 loopback ERPNext 已证明批次库存 30→27→30、重复 identity 防重、只读对账、payload 冲突和负库存拒绝。production server 未装配，未 merge、push 或 deploy。",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0146-self-validation.md",
+      "integrity_sha256": "ede054deec8a1ff2e1c4db6637ad1cd75cb0bc2f130d3e2f9682a2c9d146a6ca",
+      "classification": "NO_PATIENT_DATA",
+      "note": "命令、结果、权限和证据等级；不含密钥或患者数据。"
+    }
+  ],
+  "contracts_produced": [
+    "ErpNextInventoryWriter@aci0127-stock-posting-v1",
+    "SyntheticErpNextStockPostingLab@ACI-0146"
+  ],
+  "risk_and_fallback": "REST timeout 或无法确认 submit 时返回 UNKNOWN，并依靠 queryMovement 对账；同键异载荷失败关闭。实验室 fixture 不是生产 migration，未做并发压测或真实数据迁移。没有受控凭据和 clinic/company/warehouse 映射时保持 writer 未装配。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "由非 codex@host 的独立主体针对 exact candidate SHA 复核 adapter、唯一索引、权限、live 测试与证据等级",
+      "不得把合成实验室结果提升为 E2E-VERIFIED 或 PRODUCTION-READY"
+    ],
+    "blocked_by": [
+      "独立复核与项目所有者最终验收尚未执行",
+      "production server wiring、真实凭据与 clinic/company/warehouse 映射未授权",
+      "并发竞态、网络故障注入和真实 ERP migration 未验证"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0146-owner-execution-authorization.json",
+        "integrity_sha256": "da15284748c1fac4394ddcbb918af289f2417df734494a12074d01f968afcfc8",
+        "classification": "NO_PATIENT_DATA",
+        "note": "执行授权已签发；最终验收仍需独立复核与项目所有者决定。"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/codex-host",
+      "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "classification": "NO_PATIENT_DATA",
+      "note": "codex@host 实施 ACI-0146。"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/unassigned-reviewer",
+      "integrity_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "独立复核尚未指派，实施者不得验收。"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "classification": "NO_PATIENT_DATA",
+      "note": "project_owner@ai-clinic-os 已授权执行，尚未最终验收。"
+    },
+    "separation_status": "DECLARED_SEPARATE"
+  },
+  "integrity_sha256": "a0146e01c0de0000000000000000000000000000000000000000000000000005"
+}

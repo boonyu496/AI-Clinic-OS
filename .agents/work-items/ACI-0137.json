@@ -1,0 +1,78 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0137",
+  "title": "ACI-0137 纸质连续性流程与限量真实试点监控看板",
+  "construction_phase": "RELEASE_PREP",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "建立纸质连续性流程与限量真实试点监控看板配置，并证明在第 13.1 节签字前不得启动真实试点。",
+  "non_goals": [
+    "不启动限量真实试点，不使用真实患者数据",
+    "不关闭 D-06A、D-06B、D-07 或第 13.1 节",
+    "不实施 ACI-0138 上线/回退决策包",
+    "不 merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    "docs/18-PAPER-CONTINUITY.md",
+    "docs/19-PILOT-MONITOR.md",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "docs/adr/ADR-026-PAPER-CONTINUITY-AND-PILOT-MONITOR.md",
+    "docs/adr/ADR-INDEX.md",
+    "infra/operations/pilot-monitor/**",
+    "package.json",
+    ".github/workflows/agent-governance.yml",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止启动真实试点或写入真实患者",
+    "禁止纸质记录自动过账到 Medplum/ERP",
+    "禁止把凭据或真实身份写入源码、证据或普通日志",
+    "禁止把本切片标为 CONTROLLED_PILOT_READY",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "纸质单据 ID 与监控信号 ID 可机检且出现在对应文档",
+    "缺少第 13.1 节或 D-07 签字时启动试点失败关闭",
+    "看板拒绝真实身份；纸质自动过账失败关闭；恢复后只读对账",
+    "format/lint/typecheck/test/build/治理与新增门禁通过；不得声称 CONTROLLED_PILOT_READY",
+    "由非 cursor@host 主体出具独立 ValidationReport，之后再由人类决定是否签署试点启动"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0137-owner-final-acceptance.json",
+    "integrity_sha256": "bbb15b87377e63eeb16f3ed05ecfd7c02d89120bef0e38d0d84a372fb82fd6c5"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0137.json",
+    "integrity_sha256": "ba1367cc528742d991518dd30e9b27eea4bef2c5b3af8b9d712773aa54896fc7"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0137.json",
+    "integrity_sha256": "a94e606f08d4133da8b6cd7148f10f0e4eaf3d326bf5551690f4b6d624107c29"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0137-owner-execution-authorization.json",
+    "integrity_sha256": "84a97db51de64c1cc6bceb1eeaa3fa13d61d18d47b50e333c9cbfb73af1b6f37"
+  },
+  "dependencies": ["ACI-0136"],
+  "notes": "隔离候选 exact commit 4d345db06efbe69ea91456c66e4c6d3b948308a7（feat aa8b659515954aa2dd489a2985d2fe0c5302b2bf，tree 24e610e9fc9bf33161cf632e23f87700fe7e9854）。已通过 VR-013701 独立复核，经项目所有者最终人工验收并接受试点配置判定，已本地 ff-only 合入 delivery/dlv00-clean-baseline。未签署第 13.1 节真实试点启动，未 push origin，未部署。",
+  "integrity_sha256": "a0137e0100000000000000000000000000000000000000000000000000000006",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0137-independent-review.json",
+    "integrity_sha256": "95728a3006817d8fbe786378c493e0cdf7ebfde5e81ff3bdb62cdaf54f94dcfa"
+  }
+}

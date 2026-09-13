@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0125",
+  "scope": "ACI-0125 ERP 批次效期 FEFO 读模型与 Item 级单位换算 independent review VR-012501 PASS 后的项目所有者最终人工验收（exact commit 6d55ac6576702130e9bda859f093c86ee5604032）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-07T22:44:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "审查通过。批准授权，并告诉我下一步做什么",
+  "recording_clerk": "cursor@host",
+  "recording_clerk_note": "cursor@host 是独立复核主体，本文件仅忠实记录项目所有者的明确书面验收决定；验收权属于 project_owner@ai-clinic-os，非由实施者或复核者自行决定。",
+  "candidate_base_commit": "01989bc8fac9446cb4b76e6fa89848d896609b45",
+  "candidate_commit": "6d55ac6576702130e9bda859f093c86ee5604032",
+  "candidate_tree": "64874cd8c6ddf64bd94a4c9beda9a637a6c3f75f",
+  "candidate_worktree": "C:/Temp/aci0125-review-6d55ac6",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-012501",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0125-independent-review.json",
+      "integrity_sha256": "b8be14dd8f0ffb1dbf0bb3ef4bc8b124e1ced2b8ce81e3b131e009debd9ac827",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "cursor@host 对 codex@vm 提交的 exact commit 6d55ac6 签发 VR-012501 PASS。实施 codex@vm、复核 cursor@host、审批 project_owner@ai-clinic-os 三主体严格分离成立。",
+    "functional_evidence": "ERP 批次 FEFO 只读预览与 Item 级盒/板/片直接 Decimal 换算：无全局包装比例；禁止链式换算与跨 Item 复用；映射缺失/冲突/过期失败关闭且零分配；FEFO 排除过期/隔离/召回/零量/单位不一致；GET 只读不预留不扣库不发药；跨租户先行拒绝；未配置 ERP 显式 503；不回退 LOCAL_MVP。隔离工作树全量 490 项测试、typecheck、ESLint、触碰路径 Prettier、build 通过。",
+    "evidence_level": "仅接受 TESTED / independent ValidationReport PASS；不提升为 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。",
+    "repository_state": "候选位于隔离分支 codex/aci-0125-erp-fefo@6d55ac6；本指令同时授权本地 ff-only 合入 delivery/dlv00-clean-baseline，不授权 push origin、部署或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "审查通过。批准授权",
+  "boundaries": [
+    "ERPNext/Marley 仍是批次、效期、库位和数量唯一事实源；Integration 不持久化库存余额",
+    "盒、板、片是 Item 级单位标签，不是全局固定包装比例；真实生产换算行仍未授权",
+    "只允许来源单位直接换算到基础库存单位，禁止链式推导、名称推断、跨 Item 复用、二进制浮点和自动舍入",
+    "映射缺失、冲突、未生效或过期必须 UNIT_CONVERSION_NOT_ESTABLISHED 且零分配",
+    "过期、隔离、召回、零量或基础单位不一致批次不得进入正常 FEFO 候选",
+    "本切片不包含发药、预留、库存扣减、收费、护士发药权限或 SOLO 自助发药",
+    "合成测试比例不得写入生产或宣称为诊所真实药品数据",
+    "既有 fast-uri 间接依赖公告仍须独立工单处理",
+    "本验收不构成 git push origin、部署、上线或生产临床使用授权"
+  ],
+  "integrity_sha256": "2edd2b6518a31b47b2168c9a2df7f46fa81ed9a64e4c206e2f9c21a0c5f8974b"
+}

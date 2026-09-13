@@ -1,0 +1,158 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-014201",
+  "work_item_id": "ACI-0142",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0142-audit-coverage-log-scan@1fcf5138b4052f7afe09be7cc3a3ad9286570f44 reviewed in C:/Temp/aci0142-audit-coverage (tree 44414bc7dd24d224894b6a36e6eddec9196d6302, parent ae15e79fc5e28021c34614619938c10a1411b6d3)",
+  "commands": [
+    "git -C C:/Temp/aci0142-audit-coverage rev-parse HEAD (1fcf5138b4052f7afe09be7cc3a3ad9286570f44)",
+    "git -C C:/Temp/aci0142-audit-coverage rev-parse \"HEAD^{tree}\" (44414bc7dd24d224894b6a36e6eddec9196d6302)",
+    "git -C C:/Temp/aci0142-audit-coverage merge-base --is-ancestor ae15e79fc5e28021c34614619938c10a1411b6d3 HEAD",
+    "git -C C:/Temp/aci0142-audit-coverage diff --check ae15e79 HEAD",
+    "git -C C:/Temp/aci0142-audit-coverage diff-tree --no-commit-id --name-only -r HEAD (17 files, all strictly within allowed_paths)",
+    "SHA256 readback of work-item refs, human gate, owner authorizations, AgentOutput, ADR-022, and self-validation evidence",
+    "line-by-line review of all 17 modified files: ADR-022 audit coverage and sensitive log scan gate, AUDIT_COVERAGE_CATALOG and CHK_LEFTOVERS in audit-coverage-catalog.ts, sensitive log redaction rules in sensitive-log-redaction.ts, best-effort structured operational logging in operational-logger.ts and Fastify onRequest/onResponse hooks, pnpm scan:sensitive-logs gate in check-sensitive-logs.mjs, workflow integration, and tests",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs (SENSITIVE_LOG_SCAN_SELFTEST=PASS, SENSITIVE_LOG_SCAN=PASS)",
+    "corepack pnpm -r --if-present run typecheck (4 projects, exit 0)",
+    "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+    "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ (100% matched, exit 0)",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/audit-coverage-catalog.test.ts src/domain/sensitive-log-redaction.test.ts src/observability/operational-logger.test.ts (3 files / 9 passed, exit 0)",
+    "corepack pnpm -r --if-present run test (Integration 85 passed / 3 skipped, 558 passed / 2 skipped; Doctor Web 3 files / 26 passed; total 584 passed / 2 skipped, exit 0)",
+    "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+    "node .agents/scripts/check-governance.mjs (PASS)",
+    "node .agents/scripts/check-work-items.mjs (PASS)",
+    "node .agents/scripts/check-handoffs.mjs (PASS)"
+  ],
+  "results": [
+    {
+      "command": "git -C C:/Temp/aci0142-audit-coverage rev-parse HEAD (1fcf513, tree 44414bc, parent ae15e79, 17 files)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0142-audit-coverage-log-scan@1fcf5138b4052f7afe09be7cc3a3ad9286570f44/services/integration/src/domain/audit-coverage-catalog.ts",
+        "integrity_sha256": "5b8794275ec0948465673238e8e0f50d29ad808246385e655ed698efff316a74"
+      }
+    },
+    {
+      "command": "SHA256 readback: human gate, task request, agent output, owner execution authorization, ADR-022, and self-validation evidence MATCH recorded bytes exactly",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0142.json",
+        "integrity_sha256": "fa6691271fe5cfb40dd3e38464e5ae9e775b84aedf4d50cdd02fa7aeb472c6de"
+      }
+    },
+    {
+      "command": "line-by-line review: 覆盖目录列出既有敏感读写审计事件与fail-closed测试(缺口带owner与停止条件,不新开状态机)、运营日志best-effort绝不替代审计fail-closed也绝不阻断诊疗、普通日志Pino脱敏覆盖auth/cookie/token/password/DATABASE_URL且意外错误脱敏不输出raw stack、扫描门禁check-sensitive-logs.mjs对合成PHI夹具失败且生产源通过、CHK-06/10中审计覆盖与敏感日志扫描遗留由本切片关闭、TLS/备份/端口扫描仍保留给ACI-0134、迁移回滚保留给ACI-0135",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0142-audit-coverage-log-scan@1fcf5138b4052f7afe09be7cc3a3ad9286570f44/docs/adr/ADR-022-AUDIT-COVERAGE-AND-SENSITIVE-LOG-SCAN.md",
+        "integrity_sha256": "2c5bc42ef70d2e2310f312e4fb8ebf54d4c67aff5020a9779b3dddca88237ba0"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs (SENSITIVE_LOG_SCAN_SELFTEST=PASS, SENSITIVE_LOG_SCAN=PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0142-audit-coverage-log-scan@1fcf5138b4052f7afe09be7cc3a3ad9286570f44/.agents/scripts/check-sensitive-logs.mjs",
+        "integrity_sha256": "0887b308686dfc210b61e7e9035c14b55ed2f472e4d7e971cff22717e45924ac"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (4 projects Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0142-audit-coverage-log-scan@1fcf5138b4052f7afe09be7cc3a3ad9286570f44/services/integration/src/domain/audit-coverage-catalog.ts",
+        "integrity_sha256": "5b8794275ec0948465673238e8e0f50d29ad808246385e655ed698efff316a74"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0142-audit-coverage-log-scan@1fcf5138b4052f7afe09be7cc3a3ad9286570f44/services/integration/src/observability/operational-logger.ts",
+        "integrity_sha256": "3df8f58cf2902f4ec2f969cd9cce520420ba94c1d868878c79dd2b9a1f5bcf0f"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ (100% matched, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0142-audit-coverage-log-scan@1fcf5138b4052f7afe09be7cc3a3ad9286570f44/services/integration/src/observability/redacting-logger-options.ts",
+        "integrity_sha256": "893c52a0a2df337cf4682054ff46c039fb2be167d3835e5d3fa9bcda15a31a90"
+      }
+    },
+    {
+      "command": "workspace tests: Integration 85 passed / 3 skipped files (558 passed / 2 skipped), Doctor Web 3 files / 26 passed, total 584 passed / 2 skipped, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0142-audit-coverage-log-scan@1fcf5138b4052f7afe09be7cc3a3ad9286570f44/services/integration/src/domain/audit-coverage-catalog.test.ts",
+        "integrity_sha256": "af319bd752cb0735740fc927ce20dcf6bf61605f6396fa8d5786a4ea2775f0a3"
+      }
+    },
+    {
+      "command": "workspace build: services/integration tsc Done; apps/doctor-web vite build Done, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0142-audit-coverage-log-scan@1fcf5138b4052f7afe09be7cc3a3ad9286570f44/services/integration/src/app.ts",
+        "integrity_sha256": "d0be643031f82f9d854ce6992be7e174092b509bc0a86b16040e34c9c22e43ba"
+      }
+    },
+    {
+      "command": "git diff --check ae15e79 1fcf513 (PASS); ancestor check PASS; governance scripts PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0142.json",
+        "integrity_sha256": "8010df3484c1fc88fb146803595048ea71b7eab9b71df7611214f31839f64dc3"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 cursor@host；独立复核主体为 antigravity@host；最终审批主体为 project_owner@ai-clinic-os。三方主体完全分离，严格遵守 AGENTS.md 与 MULTI-AI-COLLABORATION-PROTOCOL 第 5 节高风险独立审查要求。实施者未做自我验收。",
+    "范围与路径边界：候选相对父提交 ae15e79fc5e28021c34614619938c10a1411b6d3 修改 17 个文件，全部严格落在 ACI-0142 allowed_paths 内。未引入任何外部 npm 依赖，lockfile 未变。",
+    "可测试审计覆盖目录：严格遵从 ADR-022，AUDIT_COVERAGE_CATALOG 汇总全部 12 个既有敏感操作家族（IAM, WORKSPACE, ENCOUNTER, PATIENT_MATCH, CLINICAL_READ, CLINICAL_WRITE, SCRIBE, AI, RX, DISPENSE, BILLING, OPS），所有已实现事件均严格关联到第一方代码与 fail-closed 测试用例；明确审计导出未实现的缺口（AUDIT_QUERY_OR_EXPORT，GAP_DOCUMENTED），并绑定停止条件（不得提供审计查询/导出 API，直到存在对查询自身的 append-only 审计与权限门禁）。覆盖目录是证据索引，不是第二套审计事实源。",
+    "运营日志与审计严格隔离：运营日志定义于 operational-logger.ts，采用 best-effort 语义（捕获并忽略 logger 故障），绝不因日志异常阻断诊疗，也绝不替代审计系统；高风险业务动作仍强制在审计写入失败时 503 fail-closed 并回退。",
+    "普通日志脱敏机制：redacting-logger-options.ts 声明 Pino redaction 路径（authorization, cookie, access_token, refresh_token, client_secret, password, DATABASE_URL 等）；sensitive-log-redaction.ts 提供正则脱敏（Bearer token, JWT, 数据库连接串口令, 中国身份证号等）；app.ts 错误处理中间件对意外错误做脱敏净化且不记录 raw stack。",
+    "敏感日志扫描门禁：.agents/scripts/check-sensitive-logs.mjs 扫描 apps/、services/、packages/ 生产代码，严格禁止 console.log/info/debug、请求体 JSON.stringify、明文连接串口令与 Bearer JWT 字面量；具备 --self-test 自测试验，验证其在含合成 PHI 的脏夹具上必定报错失败，在干净源上稳定通过；已整合至 package.json 的 scan:sensitive-logs、verify 脚本及 GitHub Actions 工作流。",
+    "CHK 遗留关闭与留存边界：本切片关闭 CHK-06/10 中属于审计覆盖汇总与普通日志脱敏的遗留项；明确将 TLS/备份/端口扫描（ACI-0134）与迁移回滚工具（ACI-0135）作为 open 项留存，未越权声明关闭。",
+    "自动化门禁验证：隔离工作树全量 584 项测试（Integration 558 passed / 2 skipped, Doctor Web 26 passed）、全仓 typecheck、ESLint、Prettier、生产构建全部全绿通过。"
+  ],
+  "unverified_items": [
+    "真实 Medplum/ERPNext/OIDC 生产服务未连接（NOT_PROVISIONED），本切片不构成 INTEGRATION-VERIFIED 或 E2E-VERIFIED。",
+    "TLS 证书生命周期、备份恢复演练与端口扫描属于 ACI-0134 范围，本报告不证明其已完成。",
+    "数据库迁移回滚与对账工具属于 ACI-0135 范围，本报告不证明其已完成。",
+    "依赖项审计中存在 10 项来自 fastify 依赖链中 fast-uri 的基线既有漏洞公告，属于上游既有依赖，本候选未改动依赖树。",
+    "本独立复核报告为质量与安全验证证据，不构成自动 push origin 或 deploy。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0142.json",
+      "integrity_sha256": "fa6691271fe5cfb40dd3e38464e5ae9e775b84aedf4d50cdd02fa7aeb472c6de"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0142.json",
+      "integrity_sha256": "8010df3484c1fc88fb146803595048ea71b7eab9b71df7611214f31839f64dc3"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0142-owner-execution-authorization.json",
+      "integrity_sha256": "f2602faed2c7ea877a9be30a43fb1a929bce1f6d3e8c74f6ad979aebcd2bbd1e"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0142-self-validation.md",
+      "integrity_sha256": "9c78a40a37ea55a0fb2cfe78856397f101129d945e6e762d9e5e6008ad9cb5e1"
+    },
+    {
+      "uri": "git://cursor/aci-0142-audit-coverage-log-scan@1fcf5138b4052f7afe09be7cc3a3ad9286570f44/docs/adr/ADR-022-AUDIT-COVERAGE-AND-SENSITIVE-LOG-SCAN.md",
+      "integrity_sha256": "2c5bc42ef70d2e2310f312e4fb8ebf54d4c67aff5020a9779b3dddca88237ba0"
+    }
+  ],
+  "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

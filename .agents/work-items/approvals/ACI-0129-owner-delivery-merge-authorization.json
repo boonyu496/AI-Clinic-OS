@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0129",
+  "scope": "将已通过 VR-012901 独立复核且经所有者最终验收的 exact commit 4605a6807e85df71ad117913817217fa80159ee5 本地 fast-forward 合入 delivery/dlv00-clean-baseline",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-08T11:06:59+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "请对ACI-0129进行复审，并且我批准授权，并告诉我下一步做什么",
+  "recording_clerk": "antigravity@host",
+  "prior_owner_acceptance": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0129-owner-final-acceptance.json",
+    "integrity_sha256": "fe994c810931f75ba0a8b10857e208760df327009f198499f3ef14edd139bc12"
+  },
+  "reviewed_report": {
+    "report_id": "VR-012901",
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0129-independent-review.json",
+    "integrity_sha256": "3936aa22d2b4af52a7848019240656af0a4e11b870c97a445698144f27dbc23b",
+    "conclusion": "PASS"
+  },
+  "candidate_commit": "4605a6807e85df71ad117913817217fa80159ee5",
+  "candidate_tree": "6a4d62e0a38556d94f5577aa09944d1664c42c27",
+  "delivery_branch": "delivery/dlv00-clean-baseline",
+  "pre_merge_delivery_commit": "8519fd67150d85af741da2b5b75b55b3409dac29",
+  "merge_method": "git merge --ff-only",
+  "merge_worktree": "C:/Temp/aci0139-delivery-merge",
+  "verification_summary": {
+    "ancestry": "8519fd6 is the ancestor of 4605a68; merge-base equals pre-merge delivery tip; delivery has zero commits absent from candidate and candidate has exactly one commit absent from delivery.",
+    "shared_worktree_protection": "Shared checkout remains worktree-uncommitted-20260906-cursor. Fast-forward is executed only in the clean isolated delivery worktree C:/Temp/aci0139-delivery-merge.",
+    "post_merge_ref": "delivery/dlv00-clean-baseline = 4605a6807e85df71ad117913817217fa80159ee5",
+    "exact_tree": "提交 tree 与合入后 delivery tree 均为 6a4d62e0a38556d94f5577aa09944d1664c42c27。",
+    "remote_state": "本授权和执行均未 push；执行后 origin/delivery/dlv00-clean-baseline 仍为 65f707a89388a2a7befee52eb69dc8322e484236。"
+  },
+  "decision": "ACCEPTED_MERGE_TO_DELIVERY_LOCAL_FF_ONLY",
+  "owner_ruling_quote": "请对ACI-0129进行复审，并且我批准授权，并告诉我下一步做什么",
+  "boundaries": [
+    "只允许 delivery/dlv00-clean-baseline 本地 fast-forward，禁止 rebase、amend、force 或覆盖共享工作树",
+    "本授权明确不包含 git push origin、部署、上线或生产临床使用",
+    "不得夹带其他未经独立复核和审批的改动",
+    "合入后证据等级仍为 TESTED / independent ValidationReport PASS，不得提升为 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY",
+    "作废/退款/日结（ACI-0130）属于后续工单；真实 ERP/Medplum 生产环境与既有 fast-uri 公告另行处理"
+  ],
+  "integrity_sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+}

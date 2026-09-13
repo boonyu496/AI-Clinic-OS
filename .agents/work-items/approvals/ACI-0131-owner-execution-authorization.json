@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "approval_id": "ACI-0131-OWNER-EXECUTION-AUTHORIZATION",
+  "work_item_id": "ACI-0131",
+  "scope": "继续执行 OPS-01 ACI-0131：今日任务板投影（待接诊/待签/待收/待发/异常聚合）。工作视图只保存最小引用，不是第二临床或经营事实源。不授权真实生产连接、自动随访、merge、push 或生产启用。",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-08T12:13:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "继续执行ACI-0131",
+  "recording_clerk": "cursor@host",
+  "recording_clerk_note": "cursor@host 按所有者书面指令领取实施。交付队列人类门禁为「无」。本授权把任务板绑定为租户/诊所范围的只读工作投影：待接诊、待签病历、待签方、待收费、待发药与异常聚合；只保存 encounter/patient/source 最小引用，禁止复制病历正文、处方行、金额或库存数量。实施者不得自我最终验收；独立复核须由 antigravity@host 完成。",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "decision": "EXECUTION_AUTHORIZED",
+  "baseline_sha": "494a9ae190ca9b1860ce2ad0559b190e78faa0fe",
+  "isolated_worktree": "C:/Temp/aci0131-today-board",
+  "isolated_branch": "cursor/aci-0131-today-board",
+  "today_board_contract_version": "aci0131-today-board-v1",
+  "boundaries": [
+    "任务板是工作视图投影，不是第二套患者记录、账本或库存事实",
+    "投影行只保存 tenant/clinic、营业日、任务种类、来源系统/标识、encounter/patient 引用与可选异常码",
+    "禁止把病历正文、处方行、金额、药品名或库存数量写入投影表或审计",
+    "本切片不新增临床或财务状态机；待随访不在本垂直结果内",
+    "医生、护士与诊所管理员可读取；AI 禁止",
+    "读取审计失败 fail-closed",
+    "本切片不是真实 Medplum/ERP 生产连接；合成投影不是 INTEGRATION-VERIFIED",
+    "实施 cursor@host 不得自我最终验收；独立复核须由 antigravity@host 完成",
+    "本授权不是 push、部署或生产使用授权"
+  ],
+  "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

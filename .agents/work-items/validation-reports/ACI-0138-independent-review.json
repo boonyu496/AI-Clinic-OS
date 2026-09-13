@@ -1,0 +1,184 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-013801",
+  "work_item_id": "ACI-0138",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0138-go-live-rollback-pack@482a75a4bd56760e2ee16351f727d69eb0640de7 (feat 1d5c071a58040cc6843a2758b00f44f9a409a506) reviewed in C:/Temp/aci0138-go-live-decision (tree 9a5fa2a33a07a354c68a7dd79852e5a6be124310, parent 4d345db06efbe69ea91456c66e4c6d3b948308a7)",
+  "commands": [
+    "git -C C:/Temp/aci0138-go-live-decision rev-parse HEAD (482a75a4bd56760e2ee16351f727d69eb0640de7)",
+    "git -C C:/Temp/aci0138-go-live-decision rev-parse \"HEAD^{tree}\" (9a5fa2a33a07a354c68a7dd79852e5a6be124310)",
+    "git -C C:/Temp/aci0138-go-live-decision merge-base --is-ancestor 4d345db06efbe69ea91456c66e4c6d3b948308a7 HEAD (PASS)",
+    "git -C C:/Temp/aci0138-go-live-decision diff-tree --no-commit-id --name-only -r 4d345db06efbe69ea91456c66e4c6d3b948308a7 HEAD (19 files, all strictly within allowed_paths)",
+    "git -C C:/Temp/aci0138-go-live-decision diff --check 4d345db06efbe69ea91456c66e4c6d3b948308a7 HEAD (trailing 2-spaces intentional for hard break in docs/20:3-4; prettier check 100% matched)",
+    "SHA256 readback of work-item refs, human gate, owner execution authorization, AgentOutput, ADR-027, and self-validation evidence",
+    "line-by-line review of all candidate files: ADR-027 go-live and rollback decision pack, docs/20-GO-LIVE-ROLLBACK.md, go-live-decision-policy.json, run-go-live-decision.mjs, package.json scripts, agent-governance workflow, docs/15, docs/16, docs/README, ADR-INDEX",
+    "corepack pnpm test:go-live-decision (node infra/operations/go-live-decision/run-go-live-decision.mjs --self-test: PASS, 13 go-live criteria, 5 rollback actions, 12 blocked items, go_live_forbidden, production_ready_forbidden, rollback drill)",
+    "node infra/operations/go-live-decision/run-go-live-decision.mjs (Actual execution with evidence emission: PASS, wrote ACI-0138-go-live-rollback-decision.json)",
+    "corepack pnpm -r --if-present run typecheck (4 projects, exit 0)",
+    "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+    "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ infra/ scripts/ testing/ (100% matched, exit 0)",
+    "corepack pnpm -r --if-present run test (Integration 85 passed / 3 skipped, 558 passed / 2 skipped; Doctor Web 3 files / 26 passed; total 584 passed / 2 skipped, exit 0)",
+    "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test; node .agents/scripts/check-sensitive-logs.mjs (PASS)",
+    "corepack pnpm validate:deployment-security (PASS)",
+    "corepack pnpm test:recovery-drill (PASS)",
+    "corepack pnpm test:migration-lab (PASS)",
+    "corepack pnpm test:p0-rehearsal (PASS)",
+    "corepack pnpm test:pilot-monitor (PASS)",
+    "node .agents/scripts/check-governance.mjs (PASS)",
+    "node .agents/scripts/check-work-items.mjs (PASS)",
+    "node .agents/scripts/check-handoffs.mjs (PASS)"
+  ],
+  "results": [
+    {
+      "command": "git -C C:/Temp/aci0138-go-live-decision rev-parse HEAD (482a75a, tree 9a5fa2a, parent 4d345db, 19 files)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0138-go-live-rollback-pack@482a75a4bd56760e2ee16351f727d69eb0640de7/infra/operations/go-live-decision/run-go-live-decision.mjs",
+        "integrity_sha256": "554549f9ee49c0585da96aaf64d13a3c9fe1ef43847c1eddd5e2dc49fb0fd6e0"
+      }
+    },
+    {
+      "command": "SHA256 readback: human gate, task request, agent output, owner execution authorization, ADR-027, and self-validation evidence MATCH recorded bytes exactly",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0138.json",
+        "integrity_sha256": "593a4d934ce789c04ba478b6feafb107bb7661d908526664c357f865eea32c84"
+      }
+    },
+    {
+      "command": "line-by-line review: ADR-027 明确上线与回退决策包独立成文（docs/20-GO-LIVE-ROLLBACK.md）；正式上线默认禁止（goLiveAuthorized=false）；缺少第 13.2 节三方正式上线签字时启动上线返回 GO_LIVE_FORBIDDEN；自标 PRODUCTION-READY 失败关闭（PRODUCTION_READY_FORBIDDEN）；回退执行 5 项动作（RB-STOP-WRITE, RB-PAPER, RB-READ-ONLY, RB-NO-SILENT-OVERWRITE, RB-NO-AUTO-DEPLOY）；不引入运行时发布器；证据上限严格止步于 TESTED",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0138-go-live-rollback-pack@482a75a4bd56760e2ee16351f727d69eb0640de7/docs/adr/ADR-027-GO-LIVE-AND-ROLLBACK-DECISION-PACK.md",
+        "integrity_sha256": "98d531a1963e29be56d0eabe9d5d103b50ce1f9f36de8397f8e5edde65093504"
+      }
+    },
+    {
+      "command": "corepack pnpm test:go-live-decision (node infra/operations/go-live-decision/run-go-live-decision.mjs --self-test: PASS, 13 criteria, 5 rollback actions, 12 blocked items, go_live_forbidden, production_ready_forbidden, rollback drill)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0138-go-live-rollback-pack@482a75a4bd56760e2ee16351f727d69eb0640de7/infra/operations/go-live-decision/go-live-decision-policy.json",
+        "integrity_sha256": "7ac07e19398e361ea6ab0ce42a9a893cf584d5d5f651c90681400dad33d6aff2"
+      }
+    },
+    {
+      "command": "node infra/operations/go-live-decision/run-go-live-decision.mjs (Actual execution with evidence emission: PASS, wrote ACI-0138-go-live-rollback-decision.json)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0138-go-live-rollback-pack@482a75a4bd56760e2ee16351f727d69eb0640de7/infra/operations/go-live-decision/evidence/ACI-0138-go-live-rollback-decision.json",
+        "integrity_sha256": "0727d0e7ba53d61ef9c5dc9ac6913eaf0a1b01afd4a2d9f5c654c9c7954c5e97"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (4 projects Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0138-go-live-rollback-pack@482a75a4bd56760e2ee16351f727d69eb0640de7/package.json",
+        "integrity_sha256": "084769736e4fbb3a9ba0027f31c5ee23ee18bb9d1e1c15f91eefbc14f82637cf"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0138-go-live-rollback-pack@482a75a4bd56760e2ee16351f727d69eb0640de7/docs/20-GO-LIVE-ROLLBACK.md",
+        "integrity_sha256": "6e89190c5b93ce147ef89e4a01bf756e3bfa0773697d6e40d5ec59321a7defb9"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ infra/ scripts/ testing/ (100% matched, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0138-go-live-rollback-pack@482a75a4bd56760e2ee16351f727d69eb0640de7/docs/20-GO-LIVE-ROLLBACK.md",
+        "integrity_sha256": "6e89190c5b93ce147ef89e4a01bf756e3bfa0773697d6e40d5ec59321a7defb9"
+      }
+    },
+    {
+      "command": "workspace tests: Integration 85 passed / 3 skipped files (558 passed / 2 skipped), Doctor Web 3 files / 26 passed, total 584 passed / 2 skipped, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0138-go-live-rollback-pack@482a75a4bd56760e2ee16351f727d69eb0640de7/package.json",
+        "integrity_sha256": "084769736e4fbb3a9ba0027f31c5ee23ee18bb9d1e1c15f91eefbc14f82637cf"
+      }
+    },
+    {
+      "command": "workspace build: services/integration tsc Done; apps/doctor-web vite build Done, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0138-go-live-rollback-pack@482a75a4bd56760e2ee16351f727d69eb0640de7/package.json",
+        "integrity_sha256": "084769736e4fbb3a9ba0027f31c5ee23ee18bb9d1e1c15f91eefbc14f82637cf"
+      }
+    },
+    {
+      "command": "validate:deployment-security; test:recovery-drill; test:migration-lab; test:p0-rehearsal; test:pilot-monitor; test:go-live-decision (ALL 6 GATES PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0138-go-live-rollback-pack@482a75a4bd56760e2ee16351f727d69eb0640de7/.github/workflows/agent-governance.yml",
+        "integrity_sha256": "2c48b7468132049e6d15a9b9a67a036bf6a337da0a47f4fcdd701192e59174ea"
+      }
+    },
+    {
+      "command": "governance checks: check-governance (13 agents, 5 schemas PASS), check-work-items (PASS), check-handoffs (PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0138.json",
+        "integrity_sha256": "771a84b87c0caf678de51786cf943f9ddd825429828f5759048ecad9ca75ce13"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 cursor@host；独立复核主体为 antigravity@host；最终审批主体为 project_owner@ai-clinic-os。三方主体完全独立分离，严格符合 AGENTS.md 与 MULTI-AI-COLLABORATION-PROTOCOL 第 5 节高风险变更独立审查要求。实施者未进行自我验收。",
+    "范围与路径边界：候选相对基线 4d345db06efbe69ea91456c66e4c6d3b948308a7 修改 19 个文件，全部严格落在 ACI-0138 allowed_paths 内。未修改既有领域业务逻辑，未引入任何外部 npm 依赖，lockfile 保持未变。",
+    "上线与回退决策包：ADR-027 明确决策包独立成文（docs/20-GO-LIVE-ROLLBACK.md），第 13.2 节将正式上线定为人类决策而非脚本按钮；冻结 13 项上线条件（含 3 项观察周期、7 项转生产齐备条件、3 项三方签字）与 5 项回退动作；正式上线默认禁止（goLiveAuthorized=false）；缺少三方正式签字时启动上线返回 GO_LIVE_FORBIDDEN；自标 PRODUCTION-READY 返回 PRODUCTION_READY_FORBIDDEN 并失败关闭；回退动作执行先停写、切纸质、只读对账、禁止静默覆盖、禁止自动部署；不新增运行时发布器。",
+    "证据上限与门禁保护：证据上限严格标注为 TESTED，不得声称 CONTROLLED_PILOT_READY、INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。第 13.2 节正式上线签字、第 13.1 节试点启动签字、D-06A、D-06B、D-07 与真实平台仍保持未签署/未关闭。",
+    "自动化门禁验证：隔离工作树全量 584 项自动化测试（Integration 558 passed / 2 skipped, Doctor Web 26 passed）、全仓 typecheck、ESLint、Prettier、生产构建、敏感日志扫描、部署安全、恢复演练、迁移实验室、合成全流程彩排、试点监控及上线回退决策门禁全绿通过。"
+  ],
+  "unverified_items": [
+    "真实 Medplum/ERPNext/OIDC 生产服务与生产数据未连接（NOT_PROVISIONED），本切片不构成真实平台 INTEGRATION-VERIFIED 或 E2E-VERIFIED。",
+    "第 13.2 节正式生产上线签字尚未签署（NOT_SIGNED），生产环境仍处于未授权状态（goLiveAuthorized=false），严禁标记 PRODUCTION-READY 或自动部署。",
+    "第 13.1 节试点启动清单尚未签署（NOT_SIGNED），真实试点严禁启动。",
+    "D-06A 真实患者、药品、库存或欠款盘点迁移尚未发生，真实数据迁移仍受停止条件限制。",
+    "D-06B 设备型号（打印机/标签机/扫码枪）尚未关闭，本切片不含真实硬件浏览器 E2E 驱动测试。",
+    "D-07 试点人员与观察安排尚未关闭。",
+    "依赖项审计中存在 10 项来自 fastify 依赖链中 fast-uri 的基线既有漏洞公告，属于上游既有依赖，本候选未改动依赖树。",
+    "本独立复核报告为质量与安全验证证据，不构成自动 push origin 或 deploy。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0138.json",
+      "integrity_sha256": "593a4d934ce789c04ba478b6feafb107bb7661d908526664c357f865eea32c84"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0138.json",
+      "integrity_sha256": "771a84b87c0caf678de51786cf943f9ddd825429828f5759048ecad9ca75ce13"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0138-owner-execution-authorization.json",
+      "integrity_sha256": "a4e64402aebfe79d286f7565d1b4be59e1e6dbf6dd8fc5d0f48e437daa84383b"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0138-self-validation.md",
+      "integrity_sha256": "cfa3e06aace5b40b5111042c6f6d5d445c2af0f17e0ea62163a70af0b0da2e3d"
+    },
+    {
+      "uri": "git://cursor/aci-0138-go-live-rollback-pack@482a75a4bd56760e2ee16351f727d69eb0640de7/docs/adr/ADR-027-GO-LIVE-AND-ROLLBACK-DECISION-PACK.md",
+      "integrity_sha256": "98d531a1963e29be56d0eabe9d5d103b50ce1f9f36de8397f8e5edde65093504"
+    },
+    {
+      "uri": "git://cursor/aci-0138-go-live-rollback-pack@482a75a4bd56760e2ee16351f727d69eb0640de7/infra/operations/go-live-decision/evidence/ACI-0138-go-live-rollback-decision.json",
+      "integrity_sha256": "0727d0e7ba53d61ef9c5dc9ac6913eaf0a1b01afd4a2d9f5c654c9c7954c5e97"
+    }
+  ],
+  "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

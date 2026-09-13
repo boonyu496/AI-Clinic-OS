@@ -1,0 +1,166 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-011901",
+  "work_item_id": "ACI-0119",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0119-speaker-label-note-draft@c2a38f8506a3a3822289277f0ddbd472c3d920e4 reviewed in C:/Temp/aci0119-review-c2a38f8 (tree f96a5aa2cf29ffec5caebce31648eba39390a00b, parent 65f707a89388a2a7befee52eb69dc8322e484236)",
+  "commands": [
+    "git worktree add --detach C:/Temp/aci0119-review-c2a38f8 c2a38f8506a3a3822289277f0ddbd472c3d920e4",
+    "git log -1 --stat 65f707a89388a2a7befee52eb69dc8322e484236 c2a38f8506a3a3822289277f0ddbd472c3d920e4 (24 files, +2729/-3)",
+    "git merge-base --is-ancestor 65f707a89388a2a7befee52eb69dc8322e484236 c2a38f8506a3a3822289277f0ddbd472c3d920e4",
+    "git diff --check 65f707a89388a2a7befee52eb69dc8322e484236 c2a38f8506a3a3822289277f0ddbd472c3d920e4",
+    "SHA256 readback of 10 AgentOutput code/contract artifacts, 4 repo evidence items, and commit-id string (14/14 MATCH)",
+    "line-by-line review of all 24 modified files; scan for credentials, network calls, SDKs; confirm no synthetic fake in server.ts",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/clinical-scribe-transcript.test.ts src/adapters/scribe/scribe-note-draft-generator.test.ts src/database/clinical-scribe-transcript-repository.test.ts src/application/clinical-scribe-transcript-application-service.test.ts src/routes/clinical-scribe.test.ts",
+    "corepack pnpm --filter doctor-web exec vitest run src/AppClinicalScribePanel.test.tsx",
+    "corepack pnpm -r --if-present run typecheck",
+    "corepack pnpm exec eslint .",
+    "corepack pnpm exec prettier --check .",
+    "corepack pnpm -r --if-present run test",
+    "corepack pnpm -r --if-present run build",
+    "corepack pnpm audit --prod --audit-level=high (documented FAIL: existing fast-uri advisories, not introduced by candidate)",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs"
+  ],
+  "results": [
+    {
+      "command": "git worktree add --detach C:/Temp/aci0119-review-c2a38f8 c2a38f8506a3a3822289277f0ddbd472c3d920e4 (HEAD c2a38f8, tree f96a5aa, parent 65f707a, 24 files +2729/-3)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0119-speaker-label-note-draft@c2a38f8506a3a3822289277f0ddbd472c3d920e4/services/integration/src/domain/clinical-scribe-transcript.ts",
+        "integrity_sha256": "ee8e381bcf747ae897abcbc7f42451c29e371c9e476a2f3b5ed8ec386989993a"
+      }
+    },
+    {
+      "command": "SHA256 readback of 10 AgentOutput artifacts + 4 repo evidence items + commit-id string SHA256 vs isolated c2a38f8 bytes (14/14 MATCH)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0119.json",
+        "integrity_sha256": "5adca2f704b7200fcca4b2a849cb2cd8e1b5fbc8a9d5072dfdbf5b97341f189b"
+      }
+    },
+    {
+      "command": "line-by-line review: default UNKNOWN speaker, clinician manual labeling, span revisions preserve originalText/uncertainty, runtime-locked seam with manual fallback, SYNTHETIC_TEST_ONLY fake, migration 0013, routes and panel UI",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0119-speaker-label-note-draft@c2a38f8506a3a3822289277f0ddbd472c3d920e4/services/integration/src/application/clinical-scribe-transcript-application-service.ts",
+        "integrity_sha256": "b85d573fe964bee37b0e4941621b53496d297041435cc5ff663e37b9a2a7f5ef"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/clinical-scribe-transcript.test.ts src/adapters/scribe/scribe-note-draft-generator.test.ts src/database/clinical-scribe-transcript-repository.test.ts src/application/clinical-scribe-transcript-application-service.test.ts src/routes/clinical-scribe.test.ts (5 files / 20 passed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0119-speaker-label-note-draft@c2a38f8506a3a3822289277f0ddbd472c3d920e4/services/integration/src/adapters/scribe/scribe-note-draft-generator.test.ts",
+        "integrity_sha256": "a80436d4f9bfbe1bf0caec10a40237728f328f60b45789fcf2767123992bfe60"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter doctor-web exec vitest run src/AppClinicalScribePanel.test.tsx (1 file / 4 passed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0119-speaker-label-note-draft@c2a38f8506a3a3822289277f0ddbd472c3d920e4/apps/doctor-web/src/AppClinicalScribePanel.test.tsx",
+        "integrity_sha256": "36724a87c126ec037c80a24f0a20cb95df5057b56f8749a460b6164f9f72db1a"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (packages/ui, services/integration, apps/doctor-web all Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0119-self-validation.md",
+        "integrity_sha256": "5ba4ed9b44a4f450d1b38d6f3839990947423c2896538e80a389adc909375a82"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint . (exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0119-speaker-label-note-draft@c2a38f8506a3a3822289277f0ddbd472c3d920e4/services/integration/src/adapters/scribe/runtime-locked-scribe-note-draft-generator.ts",
+        "integrity_sha256": "46ba7443a50c78914a9c392016b1bbbe4f82e5d63482873aa5a0509d5821ffc8"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run test (integration 55 passed / 3 skipped files, 374 passed / 2 skipped tests; doctor-web 2 files / 20 passed, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0119.json",
+        "integrity_sha256": "5adca2f704b7200fcca4b2a849cb2cd8e1b5fbc8a9d5072dfdbf5b97341f189b"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check . (All matched files use Prettier code style, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0119-speaker-label-note-draft@c2a38f8506a3a3822289277f0ddbd472c3d920e4/docs/05-INTEGRATION-CONTRACT.md",
+        "integrity_sha256": "2d84207c34b26d8a633ed0697d8bda80ec05a265821ef9f8ee44b2a2b3f5828c"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0119-speaker-label-note-draft@c2a38f8506a3a3822289277f0ddbd472c3d920e4/services/integration/src/adapters/scribe/synthetic-fake-scribe-note-draft-generator.ts",
+        "integrity_sha256": "77ed49d2361df037df9cc29f508a68d70d873af16505470b1f20cf7150268f52"
+      }
+    },
+    {
+      "command": "git diff --check 65f707a c2a38f8 (no whitespace or conflict-marker errors, exit 0); ancestor check PASS; no package.json/lockfile changes; sensitive pattern scan (0 violations)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0119.json",
+        "integrity_sha256": "d4457faec3c444b5a7c2c3b8f789e9a51f2a14fff7ef965b9d84341074271533"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 cursor@host；本轮独立复核主体为 antigravity@host（未参与实施）；审批主体为 project_owner@ai-clinic-os。实施者与复核者均严禁自做最终验收。",
+    "手工说话人标注：默认 speaker 固定为 UNKNOWN，禁止自动识别说话人；仅授权医生可标注为 DOCTOR、PATIENT 或 UNKNOWN；标注更新记录 speakerLabeledByClinician=true 与乐观版本号。",
+    "转写 span 修订：修订仅更新 revisedText，严格保留 originalText、时间戳范围（startMs/endMs）、ASR 置信度和 uncertainty 状态；空字符串修订被拒绝。",
+    "AI working layer 病历草稿：草稿 formalState 固定为 DRAFT_AI_GENERATED，draftOnly=true；禁止包含 DIAGNOSIS、ASSESSMENT、PLAN、PRESCRIPTION、MEDICATION、DOSE、TREATMENT、RECOMMENDATION 等正式临床决定字段；所有字段必须引用当前转写内的原文 spanId 并保留 uncertainty 标识；通用页面保存不得转换为正式病历。",
+    "确定性锁闭与降级：默认草稿生成器为 RuntimeLockedScribeNoteDraftGenerator，直接抛出 NOTE_DRAFT_GENERATOR_UNAVAILABLE 并声明 manualWorkflowRequired=true；无网络调用、无外部 SDK、无凭据；SyntheticFakeScribeNoteDraftGenerator 标记 SYNTHETIC_TEST_ONLY，未装配至 server.ts。",
+    "权限与审计：转写读取复用 CLINICAL_SCRIBE_READ，标注、修订、转写生成及草稿生成复用 CLINICAL_SCRIBE_CONTROL；严格校验 tenantId、clinicId、encounterId 范围以及 DOCTOR 角色与 PHYSICIAN 执业资格；审计写入 clinical_scribe_audit_event，仅记录标识、引用哈希与操作类型，不保存转写正文或草稿正文。",
+    "文档对齐：docs/05-INTEGRATION-CONTRACT.md、docs/09-RBAC-PERMISSIONS.md、docs/10-AUDIT-SPEC.md 与 docs/16-TEST-STRATEGY.md 已同步更新转写、手工标注、span 修订与 working-layer 草稿契约。"
+  ],
+  "unverified_items": [
+    "D-03 尚未提供经批准的 ASR/LLM Provider 或本地方案、数据处理地点与协议、模型用途、二次使用禁令、保留删除、费用与降级书面决定；GATE-ACI0119-RUNTIME-PROVIDER 保持锁闭。",
+    "真实 ASR/LLM Provider adapter、真实音频、真实对象存储/KMS、真实生产 IAM/OIDC、浏览器麦克风流式 E2E、第三方集成与生产运行均未验证。",
+    "corepack pnpm audit --prod --audit-level=high FAIL：10 vulnerabilities（2 moderate / 8 high），均为既有 Fastify 间接依赖 fast-uri 公告；本候选未修改依赖树。",
+    "ACI-0117 运行时录音仍锁闭（GATE-ACI0117-RUNTIME-RECORDING）。",
+    "本报告仅作为独立验证证据，不构成将 c2a38f8 合入 delivery/dlv00-clean-baseline、远程 push、部署或生产使用的授权。最终验收须由项目所有者批准。",
+    "本报告 integrity_sha256 由复核主体按排除 integrity_sha256 后 JSON.stringify(obj, null, 2) 的 SHA256 计算。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0119.json",
+      "integrity_sha256": "5adca2f704b7200fcca4b2a849cb2cd8e1b5fbc8a9d5072dfdbf5b97341f189b"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0119.json",
+      "integrity_sha256": "d4457faec3c444b5a7c2c3b8f789e9a51f2a14fff7ef965b9d84341074271533"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0119-before-implementation.json",
+      "integrity_sha256": "ed081eb303839cbaee6953996e8446d5ecc59ef66e3b29641340f3edd5402418"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0119-owner-controlled-implementation-authorization.json",
+      "integrity_sha256": "9a649c65d6bb3bb739be01022f5daf1b519dd39e6276b6a68af51e05739466e0"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0119-self-validation.md",
+      "integrity_sha256": "5ba4ed9b44a4f450d1b38d6f3839990947423c2896538e80a389adc909375a82"
+    }
+  ],
+  "integrity_sha256": "3bb1a0bc0781696b378b334df3ac3ae996079c7cae3a23db1f51b38731e3e2c0"
+}

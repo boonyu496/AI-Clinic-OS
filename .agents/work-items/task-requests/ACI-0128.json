@@ -1,0 +1,171 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "a4c8e1d2-7b5f-4a90-9c3e-1f6d8a2b4c70",
+  "work_item_id": "ACI-0128",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "dispense-financial-reconciliation",
+  "correlation_id": "b5d9f2e3-8c60-4b01-ad4f-2a7e9b3c5d81",
+  "causation_id": "c6e0a3f4-9d71-4c12-be50-3b8f0c4d6e92",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0128-owner-execution-authorization.json",
+        "integrity_sha256": "4e319e5cb25cb8ccc1ff39483877d025ff77ff5a3eac338c666ca99f5066aaea",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者下达「请上岗领取并执行 ACI-0128」；授权 development/test 发药标签与说明书展示，不授权真实生产连接。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "7c1e9a4b8d2f6e0c5a3b9d1f4e8c2a6b0d5f9e3c7a1b4d8f2e6c0a5b9d3f7e10"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0128-owner-execution-authorization.json",
+      "integrity_sha256": "4e319e5cb25cb8ccc1ff39483877d025ff77ff5a3eac338c666ca99f5066aaea",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0128-owner-d05-label-field-authorization.json",
+      "integrity_sha256": "9acd7de05a4b4f5141e2493b67077de4b26236144d8db04efd24228baf7bc1f3",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0128-before-implementation.json",
+      "integrity_sha256": "11aa5b8b35efa1ecfb3089cdf186a688e499255b57ad28fa47992a87da4c5fab",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0127-owner-final-acceptance.json",
+      "integrity_sha256": "9e91566182bfdc439493ceefeb91fb6ec4743d56a4afb5008ab011efd2e51ec7",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0127.json",
+      "integrity_sha256": "d178d2c7ec5820ec857575b7c629c878275548aee0f7506b8a3d0ef66e3643cb",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md",
+      "integrity_sha256": "d4e35f37c0d266059f9f55516d4168f440ef250170a5cceffbdbcea9b885ed4f",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0128-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "dispense_label_print_tests",
+          "expired_quarantine_recall_block_tests",
+          "licensed_leaflet_abstention_tests",
+          "admin_ai_denial_tests",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "从 delivery/dlv00-clean-baseline@98e6699a0731b57dc7c3179aa2b938b72101561f 的干净隔离工作树实现 ACI-0128：已核验且已扣库发药的用药标签打印、合规说明书只读展示，以及打印前对过期/隔离/召回/零净发数量的阻断。",
+  "non_goals": [
+    "不连接真实 ERPNext/Marley 或真实 Medplum 生产环境",
+    "不把内存/合成 ERP 快照标为 INTEGRATION-VERIFIED",
+    "不实现收费、换批次、盘点调整或专用标签机 SDK",
+    "不把说明书摘要写入患者病历或整篇再分发未授权版权文本",
+    "不让 AI 或单独管理员打印标签",
+    "不 merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/dispens*.ts",
+    "services/integration/src/domain/authorization*.ts",
+    "services/integration/src/domain/clinical-safety-regression.suite.test.ts",
+    "services/integration/src/domain/inventory*.ts",
+    "services/integration/src/domain/stock-posting*.ts",
+    "services/integration/src/domain/prescription-print.ts",
+    "services/integration/src/routes/dispens*.ts",
+    "services/integration/src/ports/**",
+    "services/integration/src/adapters/knowledge/**",
+    "services/integration/src/adapters/dispensing/**",
+    "services/integration/src/adapters/erpnext/**",
+    "services/integration/src/app.ts",
+    "apps/doctor-web/src/**",
+    "docs/adr/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止未签署、未核验、未扣库、零净发、待对账或过期/隔离/召回批次打印标签",
+    "禁止缺字段时编造诊所名、患者名、批号、效期或说明书正文",
+    "禁止把说明书持久化为患者病历",
+    "禁止在审计失败时返回打印件或说明书",
+    "禁止默认负库存、收费、专用打印 SDK 或连接真实生产 ERP",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0128-owner-execution-authorization.json",
+      "integrity_sha256": "4e319e5cb25cb8ccc1ff39483877d025ff77ff5a3eac338c666ca99f5066aaea",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0127.json",
+      "integrity_sha256": "d178d2c7ec5820ec857575b7c629c878275548aee0f7506b8a3d0ef66e3643cb",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "ADR-017：发药标签字段清单、打印门禁与说明书知识层边界",
+    "GET/POST /v1/encounters/:encounterId/dispense-labels",
+    "GET /v1/encounters/:encounterId/dispense-leaflets",
+    "DISPENSE_LABEL_PREVIEW / DISPENSE_LABEL_PRINT / DISPENSE_LEAFLET_VIEW 审计；过期/隔离/召回/零净发阻断"
+  ],
+  "acceptance_criteria": [
+    "仅已核验且净发数量大于零的 SIGNED 处方可打印标签；未签署/未核验/未扣库/AI/管理员失败关闭",
+    "过期、隔离、召回批次与零净发/待对账不得打印",
+    "缺必填字段拒绝且不编造批号、效期、诊所名或患者名",
+    "说明书只读、许可不足弃答、isPatientRecord=false，不得写入病历",
+    "打印失败不回滚库存过账；审计失败 503 且不返回 HTML/说明书",
+    "自动化、typecheck、ESLint、触碰文件 Prettier、build 与治理三检通过；不得声称 INTEGRATION-VERIFIED",
+    "由非 cursor@host 主体出具独立 ValidationReport 后方可提交所有者验收"
+  ],
+  "fallback": "签方、核验、批次质量、净发数量、权限、审计或说明书许可无法确认时停止打印/展示；不编造标签字段或说明书正文，继续现有手工发药流程。",
+  "integrity_sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+}

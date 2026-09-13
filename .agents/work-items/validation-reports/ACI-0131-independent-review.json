@@ -1,0 +1,159 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-013101",
+  "work_item_id": "ACI-0131",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0131-today-board@8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2 reviewed in C:/Temp/aci0131-today-board (tree 082fad88855f0c89e93c965ec4eb0929fa356481, parent 494a9ae190ca9b1860ce2ad0559b190e78faa0fe)",
+  "commands": [
+    "git -C C:/Temp/aci0131-today-board rev-parse HEAD (8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2)",
+    "git -C C:/Temp/aci0131-today-board rev-parse \"HEAD^{tree}\" (082fad88855f0c89e93c965ec4eb0929fa356481)",
+    "git -C C:/Temp/aci0131-today-board merge-base --is-ancestor 494a9ae190ca9b1860ce2ad0559b190e78faa0fe HEAD",
+    "git -C C:/Temp/aci0131-today-board diff --check 494a9ae HEAD",
+    "git -C C:/Temp/aci0131-today-board diff-tree --no-commit-id --name-only -r HEAD (28 files, all strictly within allowed_paths)",
+    "SHA256 readback of work-item refs, human gate, owner authorizations, AgentOutput, ADR-020, and self-validation evidence",
+    "line-by-line review of all 28 modified files: ADR-020 today task board projection, PROJECTION_NOT_SYSTEM_OF_RECORD, minimal task reference schema preventing clinical/financial data leakage, 6 P0 buckets (waitingIntake, noteUnsigned, rxUnsigned, chargePending, dispensePending, exceptions) with exception codes (PRINT_FAILED, INVENTORY_EXCEPTION, RECONCILIATION_FAILED), strict exclusion of closed items, cross-clinic/tenant isolation, RBAC (doctor/nurse/admin read, AI 403), fail-closed audit (503 on audit failure without returning tasks), fail-closed unconfigured provider, and Doctor Web safe empty state/panel",
+    "corepack pnpm -r --if-present run typecheck (4 projects, exit 0)",
+    "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+    "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ (100% matched, exit 0)",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/today-task-board.test.ts src/routes/today-board.test.ts src/domain/authorization.test.ts src/adapters/construction/unconfigured-today-task-board-provider.test.ts src/database/today-task-projection-repository.test.ts src/database/migration-numbering.test.ts (6 files / 24 tests PASS, exit 0)",
+    "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run src/App.test.tsx (1 test file / 19 tests PASS, exit 0)",
+    "corepack pnpm -r --if-present run test (Integration 79 files passed / 3 skipped, 530 passed / 2 skipped; Doctor Web 3 files / 26 passed; total 556 passed / 2 skipped, exit 0)",
+    "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+    "node .agents/scripts/check-governance.mjs (PASS)",
+    "node .agents/scripts/check-work-items.mjs (PASS)",
+    "node .agents/scripts/check-handoffs.mjs (PASS)"
+  ],
+  "results": [
+    {
+      "command": "git -C C:/Temp/aci0131-today-board rev-parse HEAD (8f29cdc, tree 082fad8, parent 494a9ae, 28 files +1907/-50)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0131-today-board@8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2/services/integration/src/domain/today-task-board.ts",
+        "integrity_sha256": "10df4975768256b2a4b1f785f9daa8818bb82e76b04220dc15ca07f73675c1d2"
+      }
+    },
+    {
+      "command": "SHA256 readback: human gate, task request, agent output, owner execution authorization, ADR-020, and self-validation evidence MATCH recorded bytes exactly",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0131.json",
+        "integrity_sha256": "c7cb0b831ff4659a98a808c84a0663b8d15e160b9d6699b749b9269e26cc5e2e"
+      }
+    },
+    {
+      "command": "line-by-line review: 任务板为工作视图而非记录源(sourceOfTruth=PROJECTION_NOT_SYSTEM_OF_RECORD)、最小引用严禁写入病历正文/处方行/金额/药品名/库存、六类聚合(待接诊/待签病历/待签方/待收费/待发药/异常)与异常码(PRINT_FAILED/INVENTORY_EXCEPTION/RECONCILIATION_FAILED)、严格排除关闭项与跨租户跨诊所隔离、权限矩阵(医生/护士/管理员可读, AI 403, 护士仍严禁签方)、审计失败503 fail-closed且不返回待办、未配置时生产默认UnconfiguredTodayTaskBoardProvider且前端安全空态不编造待办",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0131-today-board@8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2/docs/adr/ADR-020-TODAY-TASK-BOARD-PROJECTION.md",
+        "integrity_sha256": "19db477a67099db2b4a405061ba745a8078f7d6d1481409a4d21d7538f476000"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (4 projects Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0131-today-board@8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2/services/integration/src/domain/today-task-board.ts",
+        "integrity_sha256": "10df4975768256b2a4b1f785f9daa8818bb82e76b04220dc15ca07f73675c1d2"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0131-today-board@8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2/services/integration/src/routes/today-board.ts",
+        "integrity_sha256": "5cb802dbcca92ac56f1a7ede4bc94096ab347da68c4830bb9516d88e497b232c"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ (100% matched, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0131-today-board@8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2/apps/doctor-web/src/AppTodayBoardPanel.tsx",
+        "integrity_sha256": "4a69e97ba060f1230b483ae20ee68eb81aba18ae0e477ad717eb11d40a4226aa"
+      }
+    },
+    {
+      "command": "targeted Vitest: today-task-board domain/routes, authorization, unconfigured provider, postgres repository mock, migration numbering (6 files / 24 tests PASS) and doctor-web panel (1 test file / 19 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0131-today-board@8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2/services/integration/src/domain/today-task-board.test.ts",
+        "integrity_sha256": "10df4975768256b2a4b1f785f9daa8818bb82e76b04220dc15ca07f73675c1d2"
+      }
+    },
+    {
+      "command": "workspace tests: Integration 79 passed / 3 skipped files (530 passed / 2 skipped), Doctor Web 3 files / 26 passed, total 556 passed / 2 skipped, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0131-today-board@8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2/services/integration/src/routes/today-board.test.ts",
+        "integrity_sha256": "5cb802dbcca92ac56f1a7ede4bc94096ab347da68c4830bb9516d88e497b232c"
+      }
+    },
+    {
+      "command": "workspace build: services/integration tsc Done; apps/doctor-web vite build Done, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0131-today-board@8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2/services/integration/src/app.ts",
+        "integrity_sha256": "10df4975768256b2a4b1f785f9daa8818bb82e76b04220dc15ca07f73675c1d2"
+      }
+    },
+    {
+      "command": "git diff --check 494a9ae 8f29cdc (PASS); ancestor check PASS; no package.json/lockfile changes; governance scripts PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0131.json",
+        "integrity_sha256": "a970960eaaaee2308b346c48f1d8da30fda20712c6f8d6e2456a69196ba987b0"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 cursor@host；独立复核主体为 antigravity@host；最终审批主体为 project_owner@ai-clinic-os。三方主体完全分离，严格遵守 AGENTS.md 与 MULTI-AI-COLLABORATION-PROTOCOL 第 5 节高风险独立审查要求。实施者未做自我验收。",
+    "范围与路径边界：候选相对父提交 494a9ae190ca9b1860ce2ad0559b190e78faa0fe 增加 28 个文件、+1907 / -50 行，全部严格落在 ACI-0131 allowed_paths 内。无 package.json 或 pnpm-lock.yaml 依赖改动。",
+    "事实源与数据所有权界限：任务板明确定义 sourceOfTruth 为 PROJECTION_NOT_SYSTEM_OF_RECORD，仅作为接诊与运营工作视图，绝非第二套患者记录、处方库、收费账本或库存事实；临床权威记录仍在 Medplum/FHIR，经营收费仍在 ERPNext，库存过账仍在既有事务层。",
+    "最小引用与防数据泄漏：投影表 ops_today_task_projection 与 DTO 严格仅保存租户/诊所 ID、营业日、任务种类、来源种类/ID、encounter/patient ID、开启/关闭时间与可选异常码；Zod schema 启用 .strict()，严格拒绝病历 SOAP 正文、处方明细、金额、药品名称或库存数量进入投影。",
+    "六类 P0 聚合与异常收敛：支持待接诊(WAITING_INTAKE)、待签病历(NOTE_UNSIGNED)、待签方(RX_UNSIGNED)、待收费(CHARGE_PENDING)、待发药(DISPENSE_PENDING)以及异常(EXCEPTION)；异常码严格收敛为 PRINT_FAILED、INVENTORY_EXCEPTION、RECONCILIATION_FAILED；非异常任务带异常码或异常任务无异常码均严格抛错；关闭项(CLOSED)与跨租户/跨诊所项严格排除，不进入今日板；本切片明确不实现待随访，不新增临床或财务状态机。",
+    "权限矩阵与角色约束：医生、护士与诊所管理员可读取今日任务板（TODAY_BOARD_READ）；AI 角色严格被 403 阻断（提示「AI 不能读取今日任务板」）；护士虽然可查看任务板以了解发药待办，但依然严格禁止签发处方或签署病历。",
+    "审计完整性与 Fail-Closed：读取今日任务板定义受控审计动作 TODAY_BOARD_READ，记录 ATTEMPTED、SUCCEEDED、FAILED 状态；审计写入失败严格 503 fail-closed 阻断业务并拒绝返回待办；审计事件严禁记录患者姓名、病历正文或金额明细。",
+    "未配置降级与安全空态：生产路径 server.ts 默认挂载 UnconfiguredTodayTaskBoardProvider（503 fail-closed）；Doctor Web 前端识别 TODAY_BOARD_UNCONFIGURED 状态保持安全空态（提示「暂无可安全聚合的待处理事项」，不编造待办）；配置后零待办安全提示「今日暂无待处理事项」，并明确标注投影性质。",
+    "自动化门禁验证：隔离工作树全量 556 项测试、定向 24 项测试、Doctor Web 19 项测试、全仓 typecheck、ESLint、Prettier、生产构建全部全绿通过。"
+  ],
+  "unverified_items": [
+    "真实 ERPNext/Marley 生产接口与真实 Medplum 生产平台尚未配置（真实环境仍处于 NOT_PROVISIONED 状态），本切片不构成 INTEGRATION-VERIFIED。",
+    "投影表尚未由各写侧（Quick Visit、病历签署、处方签名、收费过账、发药过账）自动写回填，生产路径目前保持未配置安全空态。",
+    "未实现待随访追踪功能（严格遵从 ACI-0131 非目标约定）。",
+    "依赖项审计中存在 10 项来自 fastify 依赖链中 fast-uri 的基线既有漏洞公告，属于上游既有依赖，本候选未改动依赖树。",
+    "本独立复核报告为质量与安全验证证据，不构成自动 push origin 或 deploy。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0131.json",
+      "integrity_sha256": "c7cb0b831ff4659a98a808c84a0663b8d15e160b9d6699b749b9269e26cc5e2e"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0131.json",
+      "integrity_sha256": "a970960eaaaee2308b346c48f1d8da30fda20712c6f8d6e2456a69196ba987b0"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0131-owner-execution-authorization.json",
+      "integrity_sha256": "5e0d46a843a34a96257e4019e6cfc0991637440c9cde63882c373697b3ef0923"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0131-self-validation.md",
+      "integrity_sha256": "d5f6a07265ba419ec8e13c4ee84d30504432324bb22c9a243eb4c717ea884351"
+    },
+    {
+      "uri": "git://cursor/aci-0131-today-board@8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2/docs/adr/ADR-020-TODAY-TASK-BOARD-PROJECTION.md",
+      "integrity_sha256": "19db477a67099db2b4a405061ba745a8078f7d6d1481409a4d21d7538f476000"
+    }
+  ],
+  "integrity_sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+}

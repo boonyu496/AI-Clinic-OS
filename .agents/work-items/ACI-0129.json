@@ -1,0 +1,87 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0129",
+  "title": "ACI-0129 收费单据与全额/部分付款欠款",
+  "construction_phase": "DOMAIN",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "dispense-financial-reconciliation",
+  "objective": "按已批准的领取并执行指令实现 OPS-01 ACI-0129：收费单据、全额/部分付款与欠款。价目快照来自 ERPNext Item Price；金额使用 Decimal/最小货币单位。",
+  "non_goals": [
+    "不连接真实 ERPNext/Marley 或真实 Medplum 生产环境",
+    "不把合成价目标为 INTEGRATION-VERIFIED",
+    "不实现作废、退款、冲正或日结",
+    "不发起微信/支付宝资金交易",
+    "不 merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/billing*.ts",
+    "services/integration/src/domain/authorization*.ts",
+    "services/integration/src/routes/billing*.ts",
+    "services/integration/src/ports/**",
+    "services/integration/src/adapters/billing/**",
+    "services/integration/src/adapters/erpnext/**",
+    "services/integration/src/adapters/construction/unconfigured-billing-provider*.ts",
+    "services/integration/src/app.ts",
+    "apps/doctor-web/src/**",
+    "docs/adr/**",
+    "docs/04-ERPNEXT-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "package.json",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "调用方自报单价或维护本地价目",
+    "二进制浮点金额或自动舍入",
+    "草稿收款、超收或未知付款结果标为成功",
+    "作废/退款/日结或发起第三方支付",
+    "实施者对自己的高风险候选做最终验收"
+  ],
+  "acceptance_criteria": [
+    "收费行单价来自 ERP Item Price 快照；缺价与非精确金额 fail-closed",
+    "仅 POSTED 可付款；全额/部分/欠款正确；禁止超收",
+    "CASH 与 EXTERNAL_CONFIRMED 以外的支付方式拒绝；AI 403",
+    "审计失败 fail-closed；作废/退款/日结不在本切片",
+    "由非实施者出具独立 ValidationReport 后方可提交所有者验收"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0129-owner-final-acceptance.json",
+    "integrity_sha256": "fe994c810931f75ba0a8b10857e208760df327009f198499f3ef14edd139bc12"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0129.json",
+    "integrity_sha256": "3d349466b76aaf40ec685688dcc921241b74e9ca14adee6701f2f7df5fa0096b"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0129-owner-execution-authorization.json",
+    "integrity_sha256": "97a9579298adbdd42158897135926e95c0e5a7081079bd60f2e734fde4d86758"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0129.json",
+    "integrity_sha256": "18f2a9a106f1a68e13ac2dd97cebb4c652ef2e5d3a137582eb4f6076d746c735"
+  },
+  "dependencies": [
+    "ACI-0125"
+  ],
+  "notes": "已通过 VR-012901 独立复核（PASS）并获项目所有者最终人工验收与合入授权；候选 exact commit 4605a6807e85df71ad117913817217fa80159ee5（tree 6a4d62e0a38556d94f5577aa09944d1664c42c27）已本地 ff-only 合入 delivery/dlv00-clean-baseline。未 push origin，未部署。",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0129-independent-review.json",
+    "integrity_sha256": "3936aa22d2b4af52a7848019240656af0a4e11b870c97a445698144f27dbc23b"
+  },
+  "integrity_sha256": "6666666666666666666666666666666666666666666666666666666666666666"
+}

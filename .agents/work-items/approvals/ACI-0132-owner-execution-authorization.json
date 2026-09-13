@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "approval_id": "ACI-0132-OWNER-EXECUTION-AUTHORIZATION",
+  "work_item_id": "ACI-0132",
+  "scope": "继续完成 OPS-01 ACI-0132：扫码/打印重试 + 设备映射 + 期初应收导入。设备清单绑定 DLV-00 第⑥项已登记的设备无关口径（操作系统/浏览器通用打印与 HID 键盘仿真扫码）。不授权绑定具体型号、厂商 SDK、关闭 D-06B、真实生产连接、merge、push 或生产启用。",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-08T12:46:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "继续完成ACI-0132",
+  "recording_clerk": "cursor@host",
+  "recording_clerk_note": "cursor@host 按所有者书面指令领取实施。交付队列人类门禁为「设备清单确认」。本授权把设备清单绑定为 `.agents/work-items/evidence/DLV00-DATA-DEVICE-INVENTORY.md`（2026-08-23 用户决策）：处方/收据/标签走 OS/浏览器通用打印，扫码枪走 HID 键盘仿真；禁止硬编码型号或私有 SDK。打印重试不得改写已签处方、库存或收费事实。扫码不得自动发药或收费。期初应收是历史欠款导入，不是普通就诊收费对 Item Price 的旁路，也不是第二套账。实施者不得自我最终验收；独立复核须由 antigravity@host 完成。本切片不关闭 D-06B。",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "decision": "EXECUTION_AUTHORIZED",
+  "baseline_sha": "8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2",
+  "isolated_worktree": "C:/Temp/aci0132-print-scan-ar",
+  "isolated_branch": "cursor/aci-0132-print-scan-opening-ar",
+  "device_inventory_bound": {
+    "evidenceUri": "repo://.agents/work-items/evidence/DLV00-DATA-DEVICE-INVENTORY.md",
+    "strategy": "device-agnostic",
+    "printChannel": "BROWSER_OS_PRINT",
+    "scanChannel": "HID_KEYBOARD_WEDGE",
+    "d06bRemainsOpen": true
+  },
+  "opening_receivable_bound": {
+    "origin": "OPENING_RECEIVABLE",
+    "notItemPriceBypass": true,
+    "notSecondLedger": true
+  },
+  "boundaries": [
+    "设备映射只登记逻辑角色到通用通道，不绑定厂商型号或私有 SDK",
+    "打印重试是操作日志，不得改写已签处方、库存过账或收费事实",
+    "扫码只做目录/批次查找候选，不得自动发药、收费或跳过规格批次核验",
+    "期初应收导入保留来源系统与来源标识，创建 POSTED+UNPAID 经营视图，不得绕过普通就诊收费的 ERP Item Price",
+    "本切片不新增临床或财务状态机；不关闭 D-06B",
+    "医生、护士可扫码与打印重试；设备映射写入仅诊所管理员；期初应收导入仅医生或诊所管理员；AI 禁止",
+    "审计失败 fail-closed",
+    "本切片不是真实打印机/扫码枪 E2E，也不是真实 Medplum/ERP 生产连接",
+    "实施 cursor@host 不得自我最终验收；独立复核须由 antigravity@host 完成",
+    "本授权不是 push、部署或生产使用授权"
+  ],
+  "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

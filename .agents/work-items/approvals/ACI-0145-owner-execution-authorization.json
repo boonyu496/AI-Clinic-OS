@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0145-EXEC-20260909",
+  "work_item_id": "ACI-0145",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-09T08:12:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation selecting path B after ACI-0144 ACCEPTED",
+  "owner_instruction_summary": "你说的下一步是做：开通 ERPNext/Marley 合成实验室",
+  "recording_clerk": "cursor@host",
+  "scope": "在本机隔离合成联调实验室按 third-party-reference/versions.yaml 锁定 tag 自建 Frappe/ERPNext/Marley 镜像，仅 loopback 与合成数据。不部署云服务器，不改 clinic-preview.boonai.cn。本切片不开通生产经营事实，不签署第 13.1/13.2 节。",
+  "authorized_actions": [
+    "建立 ACI-0145 受控工单、人类门禁、执行授权与交接",
+    "在隔离工作树按锁定 tag/commit 构建 ERPNext/Marley 自定义镜像并登记 digest",
+    "以 compose profile 叠加 MariaDB/Redis/ERP 到本机实验室，主机端口仅 127.0.0.1",
+    "合成站点 REST smoke 与 Integration live 探测；密钥不入库",
+    "更新部署文档与 loopback 端口策略"
+  ],
+  "not_authorized": [
+    "不使用主机 SSH 钥匙连接或部署任何云服务器",
+    "不修改 clinic-preview.boonai.cn、/opt/clinic-preview 或 www.boonai.cn",
+    "不写入真实员工/患者/库存/财务数据",
+    "不签署第 13.1/13.2 节，不启动真人试点，不标记 PRODUCTION-READY",
+    "不做最终验收、merge、push origin 或 production deploy"
+  ],
+  "final_acceptance_gate": "高风险经营事实平台联调；候选须由非 cursor@host 主体独立复核并签发 ValidationReport，再由项目所有者另行接受与合入。",
+  "integrity_sha256": "b462ad9a7f4f807decdcbcee7ebb11ea1e6ee527558f9f3b42964cb60a28c3b7"
+}

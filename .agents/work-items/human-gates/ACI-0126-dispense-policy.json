@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0126-DISPENSE-POLICY",
+  "work_item_id": "ACI-0126",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "PROJECT_OWNER_AND_CLINIC_RESPONSIBLE_PERSON",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "领取 ACI-0126 开始执行",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "implementation_authorization_scope": "DEVELOPMENT_TEST_DISPENSE_VERIFICATION_STATE_MACHINE_NO_STOCK_POSTING",
+  "approval_record": "repo://.agents/work-items/approvals/ACI-0126-owner-dispense-policy-authorization.json",
+  "execution_authorization_record": "repo://.agents/work-items/approvals/ACI-0126-owner-execution-authorization.json",
+  "required_decisions": [
+    "确认 SOLO 医生可在签方后以独立发药角色做二次核验，并写入 SELF_DISPENSE_VERIFIED。",
+    "确认护士可对已签署处方发药并写入 NURSE_DISPENSE_VERIFIED，但不得签方。",
+    "确认单独诊所管理员与 AI 不得发药，普通管理员设置不得打开该能力。",
+    "确认未签署、AI 草稿、已取消或缺范围处方一律不可发药。",
+    "确认过期/隔离/召回/数量不足必须阻断；禁止绕过二次核验的快捷路径。",
+    "确认 ACI-0126 只做核验状态机与幂等协调，库存扣减/部分发药/退药留给 ACI-0127。"
+  ],
+  "confirmed_fail_closed_contract": {
+    "contractVersion": "aci0126-dispense-policy-v1",
+    "soloSelfDispense": "ALLOWED_AFTER_SIGN_AND_EXPLICIT_SECOND_VERIFICATION",
+    "nurseDispense": "ALLOWED_ON_SIGNED_PRESCRIPTION_AFTER_EXPLICIT_SECOND_VERIFICATION",
+    "clinicAdminOnlyDispense": "FORBIDDEN",
+    "aiDispense": "FORBIDDEN",
+    "shortcutBypassVerification": "FORBIDDEN",
+    "soloAuditCode": "SELF_DISPENSE_VERIFIED",
+    "nurseAuditCode": "NURSE_DISPENSE_VERIFIED",
+    "negativeStock": "FORBIDDEN_P0_DEFAULT",
+    "stockDeduction": "DEFERRED_TO_ACI0127"
+  },
+  "note": "项目所有者已下达「领取 ACI-0126 开始执行」。本门禁授权 development/test 发药核验状态机与幂等协调；不授权真实 ERP 扣库、部分发药/退药、标签打印、merge、push 或生产启用。",
+  "integrity_sha256": "42d53c5e5e5656044165e3a385168b02dedae94feac4f6dbd277d74268236c53"
+}

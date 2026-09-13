@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0137-BEFORE-IMPLEMENTATION",
+  "work_item_id": "ACI-0137",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "授权继续实施 ACI-0137",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "implementation_authorization_scope": "SYNTHETIC_DEVELOPMENT_TEST_ONLY",
+  "required_evidence": [
+    "ACI-0136 已 ACCEPTED 并合入 delivery/dlv00-clean-baseline@857408d",
+    "纸质单据与监控信号可机检",
+    "缺少第 13.1 节签字或 D-07 时禁止启动试点",
+    "看板拒绝真实身份；纸质不得自动过账",
+    "implementation cursor@host；validation 必须由非 cursor@host 主体执行"
+  ],
+  "pilot_start_signoff_bound": {
+    "gateName": "试点启动签字",
+    "section": "13.1",
+    "implementationAuthorized": true,
+    "humanAcceptanceGranted": false,
+    "realPilotAuthorized": false
+  },
+  "note": "本门禁授权受控 development/test 实施；不授权真实试点启动、D-07 关闭、merge、push 或部署。",
+  "execution_authorization_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0137-owner-execution-authorization.json",
+    "integrity_sha256": "84a97db51de64c1cc6bceb1eeaa3fa13d61d18d47b50e333c9cbfb73af1b6f37"
+  },
+  "integrity_sha256": "a0137e0100000000000000000000000000000000000000000000000000000002"
+}

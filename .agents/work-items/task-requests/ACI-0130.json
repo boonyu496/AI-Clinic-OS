@@ -1,0 +1,167 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "4c8e1a2b-6d70-4f91-a3b5-9e0c2d4f6a18",
+  "work_item_id": "ACI-0130",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "dispense-financial-reconciliation",
+  "correlation_id": "5d9f2b3c-7e81-4012-b4c6-0f1d3e5a7b29",
+  "causation_id": "6e0a3c4d-8f92-4123-c5d7-1a2e4f6b8c30",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0130-owner-execution-authorization.json",
+        "integrity_sha256": "f28d576939c7959818b0481b534d5d53af009aa3f38ff90d4310bb3bd895a58b",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者下达「领取并执行ACI-0130」；授权 development/test 作废/退款/冲正与日结聚合，不授权真实生产连接。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "8c4e0a2b5d8f1e6c9a3b7d0f2e5c8a1d4b7e0c3f6a9d2b5e8c1f4a7d0b3e6c90"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0130-owner-execution-authorization.json",
+      "integrity_sha256": "f28d576939c7959818b0481b534d5d53af009aa3f38ff90d4310bb3bd895a58b",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0130-owner-daily-close-authorization.json",
+      "integrity_sha256": "a939d7e59182ebf932fa3101bdd1d61221518f6b3721ecd57a682632dae7f283",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0130-before-implementation.json",
+      "integrity_sha256": "cde3730fa01064e33112dd8c827739b42ba435f91703831d40e7b8a27930610e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0129-owner-final-acceptance.json",
+      "integrity_sha256": "fe994c810931f75ba0a8b10857e208760df327009f198499f3ef14edd139bc12",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0129.json",
+      "integrity_sha256": "9d5eb1b0bd5107c7f76ecd9d9cd6b6c249a296757b55635bc67f44860968dd73",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md",
+      "integrity_sha256": "d4e35f37c0d266059f9f55516d4168f440ef250170a5cceffbdbcea9b885ed4f",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0130-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "void_with_reason_no_hard_delete_tests",
+          "refund_cap_and_partial_refund_tests",
+          "daily_summary_variance_display_tests",
+          "nurse_admin_ai_permission_tests",
+          "audit_fail_closed_tests",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "从 delivery/dlv00-clean-baseline@4605a6807e85df71ad117913817217fa80159ee5 的干净隔离工作树实现 ACI-0130：作废、退款、冲正与日结聚合。日结显示已过账收费、实收、欠款、退款、按支付方式汇总和差异；差异只显示不自动调账；有业务历史的记录禁止硬删。",
+  "non_goals": [
+    "不连接真实 ERPNext/Marley 或真实 Medplum 生产环境",
+    "不把内存/合成收费标为 INTEGRATION-VERIFIED",
+    "不实现锁账盘点录入或自动改差异",
+    "不发起微信/支付宝资金交易",
+    "不让 AI 作废、退款、冲正或读取日结",
+    "不 merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/billing*.ts",
+    "services/integration/src/domain/authorization*.ts",
+    "services/integration/src/routes/billing*.ts",
+    "services/integration/src/ports/**",
+    "services/integration/src/adapters/billing/**",
+    "services/integration/src/adapters/erpnext/**",
+    "services/integration/src/adapters/construction/unconfigured-billing-provider*.ts",
+    "services/integration/src/app.ts",
+    "apps/doctor-web/src/**",
+    "docs/adr/**",
+    "docs/04-ERPNEXT-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止硬删除收费、付款或退款记录",
+    "禁止自动调整日结差异或把未知对账结果标为已平",
+    "禁止对仍有净收款的过账单直接作废",
+    "禁止退款超过净已收或发起第三方资金交易",
+    "禁止在审计失败时返回作废、退款或日结成功",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0130-owner-execution-authorization.json",
+      "integrity_sha256": "f28d576939c7959818b0481b534d5d53af009aa3f38ff90d4310bb3bd895a58b",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0129.json",
+      "integrity_sha256": "9d5eb1b0bd5107c7f76ecd9d9cd6b6c249a296757b55635bc67f44860968dd73",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "ADR-019：作废/退款/冲正与日结聚合口径",
+    "POST /v1/billing/charges/:id/void、POST /v1/billing/charges/:id/refunds、GET /v1/billing/daily-summary",
+    "BILLING_CHARGE_VOID / BILLING_REFUND_RECORD / BILLING_DAILY_SUMMARY_READ 审计"
+  ],
+  "acceptance_criteria": [
+    "作废须原因且保留原单；草稿或净收为零的过账单可作废；仍有净收款时须先退款",
+    "退款不得超过净已收；原付款记录保留；CASH 与 EXTERNAL_CONFIRMED 以外拒绝",
+    "日结聚合已过账收费、实收、欠款、退款、按支付方式汇总和差异；差异只显示不自动调账",
+    "医生与管理员可作废与读日结；医生/护士/管理员可退款；AI 403；审计失败 503 fail-closed",
+    "自动化、typecheck、ESLint、触碰文件 Prettier、build 与治理三检通过；不得声称 INTEGRATION-VERIFIED",
+    "由非 cursor@host 主体出具独立 ValidationReport 后方可提交所有者验收"
+  ],
+  "fallback": "作废、退款、冲正或日结口径无法确认时停止财务写侧；不硬删、不自动调差、不把未知结果标为已平，继续现有手工对账。",
+  "integrity_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+}

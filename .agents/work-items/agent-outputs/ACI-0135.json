@@ -1,0 +1,180 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "9b4e2d18-6f80-4a23-8c51-7e0d3a9b4625",
+  "work_item_id": "ACI-0135",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "integration",
+  "consumer": ["orchestrator", "verification-release"],
+  "correlation_id": "3f7c1a90-5e24-4b8d-9c16-0a4e7d2b9358",
+  "causation_id": "8e1a4c2b-7d93-4f01-9a6e-2c5b8d0f1743",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0135-owner-execution-authorization.json",
+        "integrity_sha256": "bd369c78280139d5201b547133bcfe7037bcbfd4816d636f3e5c33c016c0c2e4",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者下达「授权实施」；只授权 development/test 与无患者数据迁移实验室。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0135a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec013501"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0135-owner-execution-authorization.json",
+      "integrity_sha256": "bd369c78280139d5201b547133bcfe7037bcbfd4816d636f3e5c33c016c0c2e4",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0135.json",
+      "integrity_sha256": "40fd55b12de975c8e0cac0d11651ac57c6535e5faca4bc14feacca98c8a51b11",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0135-self-validation.md",
+      "integrity_sha256": "c48eac83712ca2b1f7910a6dd0e4fea522340a390f97fa32d1b625c03c48bf64",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "git://cursor/aci-0135-migration-reconcile-rollback@cb37abc7250952cfb37baa66edb12fcae562e88d/infra/evidence/ACI-0135-synthetic-migration-lab-20260908.json",
+      "integrity_sha256": "faf2448ab19b1b5125572ff1e6368fd6c5fc0fc1d5a48eae2b3d64c273e0fc6d",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0135-MIGRATION-ROLLBACK-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "frozen_0004_0005_and_0014_dose_profile",
+          "checksum_mismatch_fail_closed",
+          "isolated_postgres_forward_and_idempotent_replay",
+          "intentional_failure_transaction_rollback",
+          "reconciliation_report_without_auto_repair",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "candidate": {
+    "branch": "cursor/aci-0135-migration-reconcile-rollback",
+    "base_commit": "00b8de3e108577eec0226e73233da7a41119bb82",
+    "commit": "cb37abc7250952cfb37baa66edb12fcae562e88d",
+    "tree": "53d8eca623bdc8118e84f7318c483b6a6ae7cb30",
+    "worktree": "C:/Temp/aci0135-migration-lab"
+  },
+  "summary": "ACI-0135 在干净隔离基线实现了最小迁移/对账工具与合成回滚实验室。自测与 Docker 隔离 PostgreSQL 均通过：18 个共享迁移前滚、幂等重放、故意失败事务回滚、校验和冲突 fail-closed；对账只报告 OPEN_GAP，不自动修复。未改写 0001-0018。候选待非实施者独立复核，不是真实数据迁移或生产就绪。",
+  "artifacts": [
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0135.json",
+      "integrity_sha256": "40fd55b12de975c8e0cac0d11651ac57c6535e5faca4bc14feacca98c8a51b11",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0135-self-validation.md",
+      "integrity_sha256": "c48eac83712ca2b1f7910a6dd0e4fea522340a390f97fa32d1b625c03c48bf64",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "git://cursor/aci-0135-migration-reconcile-rollback@cb37abc7250952cfb37baa66edb12fcae562e88d/docs/adr/ADR-024-MINIMAL-MIGRATION-RECONCILE-AND-ROLLBACK.md",
+      "integrity_sha256": "2dff6e46d13387ee29ce2cc5b296fda6e8bc6aef9b1be51667f1b0cff6db4f9e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "git://cursor/aci-0135-migration-reconcile-rollback@cb37abc7250952cfb37baa66edb12fcae562e88d/scripts/migration-lab/run-migration-lab.mjs",
+      "integrity_sha256": "45b3da711ca78001349ecb0f09c2795e879655cc4623b03f94f69923732ed089",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "git://cursor/aci-0135-migration-reconcile-rollback@cb37abc7250952cfb37baa66edb12fcae562e88d/infra/evidence/ACI-0135-synthetic-migration-lab-20260908.json",
+      "integrity_sha256": "faf2448ab19b1b5125572ff1e6368fd6c5fc0fc1d5a48eae2b3d64c273e0fc6d",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ADR-024 最小迁移/对账工具与合成回滚验证",
+    "scripts/migration-lab forward/reconcile/rollback lab",
+    "pnpm test:migration-lab self-test gate"
+  ],
+  "validation_summary": {
+    "migration_self_test": "PASS",
+    "actual_migration_lab": "PASS; 18 files applied; idempotent replay; intentional failure rolled back; checksum mismatch fail-closed; cleanup 0 leftover aci0135 containers",
+    "full_tests": "Integration 558 PASS / 2 skipped; Doctor Web 26 PASS",
+    "typecheck": "PASS",
+    "eslint": "PASS",
+    "touched_file_prettier": "PASS",
+    "build": "PASS"
+  },
+  "risk_and_fallback": "任何校验和冲突、失败迁移残留、自动修复或真实数据写入均 STOP_NO_WRITE。D-06A 真实数据迁移仍停止。实施者未自我验收；未 merge、未 push、未部署。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "由非 cursor@host 独立复核 exact candidate cb37abc7250952cfb37baa66edb12fcae562e88d",
+      "独立重跑 self-test 与隔离 Docker 前滚/回滚/对账证据",
+      "确认未改写 0001-0018，对账 autoRepair=false",
+      "最后由项目所有者完成人类门禁「迁移回滚评审」"
+    ],
+    "blocked_by": [
+      "GATE-ACI0135-INDEPENDENT-REVIEW",
+      "GATE-ACI0135-MIGRATION-ROLLBACK-REVIEW"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0135-owner-execution-authorization.json",
+        "integrity_sha256": "bd369c78280139d5201b547133bcfe7037bcbfd4816d636f3e5c33c016c0c2e4",
+        "classification": "NO_PATIENT_DATA"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/cursor@host",
+      "integrity_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/antigravity@host",
+      "integrity_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/project_owner@ai-clinic-os",
+      "integrity_sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED",
+    "attestation": "实施者 cursor@host 已完成合成迁移实验室并只生成自验证证据；独立 ValidationReport 尚未完成，实施者未自我验收。"
+  },
+  "integrity_sha256": "a0135e0100000000000000000000000000000000000000000000000000000005"
+}

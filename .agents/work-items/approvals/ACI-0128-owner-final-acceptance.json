@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0128",
+  "scope": "ACI-0128 发药标签打印与合规说明书展示 independent review VR-012801 PASS 后的项目所有者最终人工验收（exact commit 8519fd67150d85af741da2b5b75b55b3409dac29）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-08T09:16:27+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "批准授权，并告诉我下一步做什么",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 是独立复核主体，本文件仅忠实记录项目所有者的明确书面验收决定；验收权属于 project_owner@ai-clinic-os，非由实施者或复核者自行决定。",
+  "candidate_base_commit": "98e6699a0731b57dc7c3179aa2b938b72101561f",
+  "candidate_commit": "8519fd67150d85af741da2b5b75b55b3409dac29",
+  "candidate_tree": "80b8c5d8391bc5c5e0053b2d9738b43b99e82136",
+  "candidate_worktree": "C:/Temp/aci0128-dispense-label",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-012801",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0128-independent-review.json",
+      "integrity_sha256": "07c762e441ef62e45938d103b82045ca731c8636562525f56475f47d7f5246b8",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 对 cursor@host 提交的 exact commit 8519fd6 签发 VR-012801 PASS。实施 cursor@host、复核 antigravity@host、审批 project_owner@ai-clinic-os 三主体严格分离成立。",
+    "functional_evidence": "发药标签打印与合规说明书展示：仅 SIGNED 处方且经二次发药核验、净发数量大于零方可打印发药标签；未签署、AI 处方草稿、已拒绝、未核验、未扣库、全部退药（零净发）、待对账一律 409 阻断；打印前按 ERP 批次快照检查过期、隔离、召回批次；必填字段缺失严格拒绝，严禁编造任何缺失字段；发药标签是已扣库发药的派生视图，打印失败不回滚库存过账；说明书摘要来自知识引擎许可摘要，硬编码 isPatientRecord: false，绝不持久化为患者病历，未许可药品结构化弃答；DISPENSE_LABEL_PRINT 与 DISPENSE_LEAFLET_READ 仅限医生与护士，单独管理员与 AI 403；审计失败 503 fail-closed；前端签方、核验、扣库、标签打印与说明书展示彻底解耦。隔离工作树全量 527 项测试、typecheck、ESLint、Prettier、build 通过。",
+    "evidence_level": "仅接受 TESTED / independent ValidationReport PASS；不提升为 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。",
+    "repository_state": "候选位于隔离分支 cursor/aci-0128-dispense-label@8519fd6；本指令同时授权本地 ff-only 合入 delivery/dlv00-clean-baseline，不授权 push origin、部署或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "批准授权，并告诉我下一步做什么",
+  "boundaries": [
+    "发药标签严格作为已扣库发药的派生视图，绝不作为第二套临床事实或库存账",
+    "说明书摘要属于知识层，硬编码 isPatientRecord: false，绝不持久化为患者病历，不编造正文",
+    "单独 CLINIC_ADMIN 与 AI 主体禁止打印发药标签或查阅说明书",
+    "护士有权打印标签与查看说明书，但严格禁止签署正式处方",
+    "过期、隔离、召回批次、未签署、未核验、未扣库或零净发数量绝对阻断标签打印",
+    "必填字段缺失拒绝打印，严禁编造诊所名、患者名、批号、效期或说明书",
+    "打印失败绝不回滚已完成的库存过账或 MedicationDispense",
+    "审计写入失败必须 fail-closed 抛出 503，不得假装成功",
+    "真实 ERPNext 合成联调环境仍 NOT_PROVISIONED，不得声称 INTEGRATION-VERIFIED",
+    "本验收不构成 git push origin、部署、上线或生产临床使用授权"
+  ],
+  "integrity_sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+}

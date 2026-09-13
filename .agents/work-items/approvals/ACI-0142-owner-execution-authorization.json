@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "approval_id": "ACI-0142-OWNER-EXECUTION-AUTHORIZATION",
+  "work_item_id": "ACI-0142",
+  "scope": "开始继续执行 SEC-01 第一切片：审计覆盖汇总与敏感日志扫描门禁。本授权覆盖 development/test 的覆盖目录、脱敏运营日志与 CI 扫描门禁。不授权 TLS/备份演练、端口扫描关闭、push origin、部署或生产安全签字。",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-08T14:00:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "开始继续执行SECSEC-01",
+  "recording_clerk": "cursor@host",
+  "recording_clerk_note": "cursor@host 按所有者书面指令领取 SEC-01。交付队列人类门禁为「安全审查签字」。因 ACI-0133 已用于 salvage 评估，本实现工单编号为 ACI-0142。本切片是汇总既有审计与 fail-closed 证据并加敏感日志扫描门禁，不是首次实现处方/发药/收费审计，也不是 TLS/备份/端口扫描（ACI-0134）或迁移回滚（ACI-0135）。实施者不得自我最终验收；独立复核须由 antigravity@host 完成。本授权不是生产安全签字、push 或部署授权。",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "decision": "EXECUTION_AUTHORIZED",
+  "baseline_sha": "ae15e79fc5e28021c34614619938c10a1411b6d3",
+  "isolated_worktree": "C:/Temp/aci0142-audit-coverage",
+  "isolated_branch": "cursor/aci-0142-audit-coverage-log-scan",
+  "id_remap": {
+    "queueDraftId": "ACI-0133",
+    "reason": "ACI-0133 already used for salvage/dec01-pc01 assessment",
+    "implementationId": "ACI-0142"
+  },
+  "boundaries": [
+    "只汇总既有敏感读写审计覆盖并登记缺口 owner/停止条件，不新开临床或财务状态机",
+    "普通日志必须脱敏；扫描门禁失败则 verify/CI 失败",
+    "运营日志 best-effort，不得替代审计写入，也不得因日志失败阻断诊疗",
+    "不关闭 CHK-06/CHK-10 中属于 TLS/备份/端口扫描/迁移回滚的项",
+    "不声称 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY",
+    "实施 cursor@host 不得自我最终验收；独立复核须由 antigravity@host 完成",
+    "本授权不是 push、部署或生产使用授权"
+  ],
+  "integrity_sha256": "a0142e01c0de0000000000000000000000000000000000000000000000000001"
+}

@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "8e4c1a27-6d90-4b15-9f32-7a0c5e8d4b16",
+  "work_item_id": "ACI-0124",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "integration",
+  "correlation_id": "c2a91f40-5e73-4d18-b6a4-9f1e0c8d7a25",
+  "causation_id": "4b7e2d19-8c06-4f31-a5d8-1e9b6c3a7024",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0124-owner-d05-print-field-authorization.json",
+        "integrity_sha256": "2a0a98c692275281e6bb53d59711be75d77a3fbc19f7da76c753267624659328",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者书面指令「领取ACI-0124开始执行」，并签署 D-05 正式处方打印字段清单。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "67f439e45e2aa4af641a4e23376457c55fc2668f0a37ca3b5e3706f694265966"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0124-owner-d05-print-field-authorization.json",
+      "integrity_sha256": "2a0a98c692275281e6bb53d59711be75d77a3fbc19f7da76c753267624659328",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0124-before-implementation.json",
+      "integrity_sha256": "33b8faa556bc1a24cc532f9a7c212204e265e52fe316cb6fca0cd225ea4c6a44",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://docs/adr/ADR-013-FORMAL-PRESCRIPTION-PRINT-AND-D05-FIELD-LIST.md",
+      "integrity_sha256": "95918c38a918145fb9a4640bb396a99e08e2b5937be9047d8951e13b53b8568c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0124-D05-PRINT-FIELDS",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "d05_print_field_list",
+          "clinical_safety_regression_suite",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "在隔离干净基线 2524b702239a88228812588038b31d25b3e6034f 上实现 RX-01 ACI-0124：固定临床安全回归套件 + 经 D-05 批准的正式门诊处方打印字段清单。",
+  "non_goals": [
+    "不实现发药制度、SOLO 自助发药或 ERP 库存扣减",
+    "不实现收费/退款权限、病历打印、标签或收据打印",
+    "不绑定专用打印机 SDK 或 D-06B 设备",
+    "不直接推送交付分支、不部署生产"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/prescription*.ts",
+    "services/integration/src/domain/authorization*.ts",
+    "services/integration/src/domain/clinical-safety-regression*.ts",
+    "services/integration/src/adapters/safety/safety-rule-packs.ts",
+    "services/integration/src/routes/prescription*.ts",
+    "services/integration/src/ports/clinical-record-audit-repository.ts",
+    "services/integration/src/app.ts",
+    "apps/doctor-web/src/**",
+    "docs/adr/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止把未签署处方、AI 草稿或已拒绝草稿打印成正式处方",
+    "禁止在缺字段时编造诊所名、患者名、性别、年龄、诊断或医师姓名",
+    "禁止把 ABSTAINED 签署打印为安全通过",
+    "禁止实施者自我验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0124-owner-d05-print-field-authorization.json",
+      "integrity_sha256": "2a0a98c692275281e6bb53d59711be75d77a3fbc19f7da76c753267624659328",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "ADR-013 冻结 D-05 正式门诊处方打印字段清单",
+    "GET/POST prescription-print 仅已签署可打印",
+    "固定临床安全回归套件",
+    "医生工作台正式打印按钮；未签署禁用"
+  ],
+  "acceptance_criteria": [
+    "未签署、AI 草稿、已拒绝或缺必填字段不得打印成正式处方",
+    "护士可打印已签署处方；管理员/AI 403；打印不是签方",
+    "ABSTAINED 打印必须标明签署不代表安全通过",
+    "打印审计失败 503 且不返回打印件；打印失败不回滚 MedicationRequest",
+    "固定临床安全回归套件覆盖过敏/妊娠/儿童/老人/肝肾/相互作用/重复/剂量/禁忌/红旗/弃答",
+    "由非 cursor@host 的独立主体出具 ValidationReport；实施者不得最终验收"
+  ],
+  "fallback": "诊所资料、患者姓名或必填打印字段缺失时拒绝打印，不得编造。打印失败保持已签署处方可用。发药与收费保持未实现。",
+  "integrity_sha256": "f6371460b6bea70e43f46037e28d35b2ba05ecde85166489a674aedda1687b2b"
+}

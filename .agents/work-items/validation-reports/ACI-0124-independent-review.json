@@ -1,0 +1,153 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-012401",
+  "work_item_id": "ACI-0124",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0124-prescription-print@01989bc8fac9446cb4b76e6fa89848d896609b45 reviewed in C:/Temp/aci0124-review-01989bc (tree 40574d96e24d8d5f48425c137b36dcbc9e81a3db, parent 2524b702239a88228812588038b31d25b3e6034f, implementation 8c988ebd292a3ab2ba9a4fc811231cca9458e0c0)",
+  "commands": [
+    "git worktree add --detach C:/Temp/aci0124-review-01989bc 01989bc8fac9446cb4b76e6fa89848d896609b45",
+    "git log -2 --stat 2524b702239a88228812588038b31d25b3e6034f 01989bc8fac9446cb4b76e6fa89848d896609b45 (29 files, +2121/-10)",
+    "git merge-base --is-ancestor 2524b702239a88228812588038b31d25b3e6034f 01989bc8fac9446cb4b76e6fa89848d896609b45",
+    "git diff --check 2524b702239a88228812588038b31d25b3e6034f 01989bc8fac9446cb4b76e6fa89848d896609b45",
+    "SHA256 readback of work-item refs, human gates, ADR-013, AgentOutput artifacts, and candidate code/test/contract files (100% MATCH)",
+    "line-by-line review of all 29 modified files; scan for credentials, bypass paths, AI auto-print/auto-sign; confirm no lockfile/package.json/0004-0005 changes",
+    "corepack pnpm -r --if-present run typecheck",
+    "corepack pnpm exec eslint .",
+    "corepack pnpm exec prettier --check services/ apps/ docs/ packages/",
+    "corepack pnpm -r --if-present run test (integration 64 passed / 3 skipped, 449 passed / 2 skipped; doctor-web 3 files / 23 passed, total 472 passed)",
+    "corepack pnpm -r --if-present run build",
+    "corepack pnpm audit --prod --audit-level=high (documented FAIL: 10 existing fast-uri advisories, inherited and not introduced by candidate)",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs"
+  ],
+  "results": [
+    {
+      "command": "git worktree add --detach C:/Temp/aci0124-review-01989bc 01989bc8fac9446cb4b76e6fa89848d896609b45 (HEAD 01989bc, tree 40574d9, parent 2524b70, 29 files +2121/-10)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0124-prescription-print@01989bc8fac9446cb4b76e6fa89848d896609b45/services/integration/src/domain/prescription-print.ts",
+        "integrity_sha256": "32da2a7d1ee7349095534b76e677a0cbdf790c122f5f8a58dcb02e9a4c4bf60e"
+      }
+    },
+    {
+      "command": "SHA256 readback: AgentOutput listed artifacts 4/4 MATCH; work-item task_request/human_gate/agent_output/approval refs MATCH; commit-id string SHA256 901a48...; candidate files independently verified",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0124.json",
+        "integrity_sha256": "9c6b3e16ae86d792776bce79e3d511f223847fdf4b0b6af5969de6f95b1620c5"
+      }
+    },
+    {
+      "command": "line-by-line review: ADR-013 formal prescription print; only SIGNED drafts can print; DRAFT/AI/DECLINED/SAFETY_BLOCKED rejected; missing required fields rejected without fabricating clinic/patient/doctor names; unregistered fields clearly marked; ABSTAINED banner states '签署不代表安全通过'; nurse allowed to print signed rx, admin/AI rejected (403); print audit failure fail-closed (503); print failure does not rollback signed state; fixed clinical safety suite covers 12 required areas",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0124-prescription-print@01989bc8fac9446cb4b76e6fa89848d896609b45/services/integration/src/domain/clinical-safety-regression.suite.test.ts",
+        "integrity_sha256": "714b1f2e873ff6582c98c12c82fefda8fea01c6995c6875fabe214fd08004540"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (packages/ui, services/integration, apps/doctor-web all Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0124-prescription-print@01989bc8fac9446cb4b76e6fa89848d896609b45/services/integration/src/domain/authorization-actions.ts",
+        "integrity_sha256": "7e88d4d43aad0c7fc3b266948fe96502800118da611721485aeaf71b066ca8c9"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0124-prescription-print@01989bc8fac9446cb4b76e6fa89848d896609b45/services/integration/src/routes/prescriptions.ts",
+        "integrity_sha256": "268e7dee3d9b5b2e3963aff981bb42300608a8bced49c4a391764011c6fdd2ad"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ (100% matched files use Prettier style, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0124-prescription-print@01989bc8fac9446cb4b76e6fa89848d896609b45/docs/adr/ADR-013-FORMAL-PRESCRIPTION-PRINT-AND-D05-FIELD-LIST.md",
+        "integrity_sha256": "95918c38a918145fb9a4640bb396a99e08e2b5937be9047d8951e13b53b8568c"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run test (integration 64 passed / 3 skipped, 449 passed / 2 skipped; doctor-web 3 files / 23 passed, total 472 passed, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0124-prescription-print@01989bc8fac9446cb4b76e6fa89848d896609b45/services/integration/src/routes/prescriptions.test.ts",
+        "integrity_sha256": "af3444626746b807c7e65acd6a85329a1ea3e7eb2212176e0a73bf93b505710e"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0124-prescription-print@01989bc8fac9446cb4b76e6fa89848d896609b45/apps/doctor-web/src/AppPrescriptionPanel.tsx",
+        "integrity_sha256": "22ec06c2677fdf3ab3bad2de73d1af52ac3b52897d53b848cac2a4dc0ffd1c3e"
+      }
+    },
+    {
+      "command": "git diff --check 2524b70 01989bc (no whitespace/syntax errors, exit 0); ancestor check PASS; no package.json/lockfile changes; governance three checks PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0124.json",
+        "integrity_sha256": "ec9cd777f221e3137c2fc9267f8955896ad4ac202f2712d0ae7924aa6244b524"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 cursor@host；本轮独立复核主体为 antigravity@host（未参与实施）；审批主体为 project_owner@ai-clinic-os。实施者与复核者均严禁自做最终验收，严格遵循 MULTI-AI-COLLABORATION-PROTOCOL 第 5 节与 AGENTS.md 约束。",
+    "门诊正式处方打印契约：打印件是已签署 Medplum MedicationRequest 的只读派生视图，严格使用 d05-rx-print-v1 字段清单与 FORMAL_OUTPATIENT_PRESCRIPTION 文档类型，不形成第二套正式处方事实。",
+    "严格打印门禁：evaluatePrescriptionPrintGate 强制仅允许 status === 'SIGNED' 且具备 medicationRequestIds 的处方打印；DRAFT、DRAFT_AI_GENERATED、DECLINED 以及 boundSafety 为 BLOCKED 的处方坚决拒绝（409），彻底防止草稿当正式件打印。",
+    "必填字段缺失失败关闭：诊所显示名、患者显示名、接诊标识、开具时间、医师资格标签、电子签署声明、药品清单（名称/剂量/单位/途径/频次/疗程）、内容哈希等必填字段缺失时立即拒绝打印（409 MISSING_REQUIRED_PRINT_FIELD），系统坚决不编造诊所名、患者名、性别、年龄、诊断或医师姓名；未登记性别/年龄/病历号/医师姓名时严格输出显式「未登记…」文案。",
+    "安全横幅与弃答真实性：PASS 打印「已完成安全检查（仅供参考，不替代医师判断）」；ABSTAINED（含生产空规则包）打印「安全检查未完成或规则不足。签署不代表安全通过。」，严禁将知情签方宣传为安全通过。",
+    "权限分工防线：FORMAL_PRESCRIPTION_PRINT 权限分配给 DOCTOR 与 NURSE，允许护士打印已由医生签署的正式处方；单独 CLINIC_ADMIN 角色与 AI 尝试打印统一拦截（403 PRESCRIPTION_ACCESS_FORBIDDEN / 诊所管理员不能打印正式处方）；护士依然严禁签方，权限防线清晰。",
+    "审计闭环与容错边界：处方打印预览（PRESCRIPTION_PRINT_PREVIEW）与正式打印（PRESCRIPTION_PRINT ATTEMPTED -> SUCCEEDED/FAILED）均写入 append-only 临床审计；审计写入失败时以 503 PRESCRIPTION_AUDIT_FAILED fail-closed 阻断，不返回打印件；打印失败不回滚已签署的 MedicationRequest 事实。",
+    "固定临床安全回归套件：clinical-safety-regression.suite.test.ts 全面覆盖过敏、禁忌、相互作用、重复用药、剂量超标、儿童、老年人、妊娠/哺乳期、肝肾功能损害、危急红旗、规则不足弃答，以及证明 AI 草稿与未签署草稿无法打印/签方/发药（12 类核心安全场景）。",
+    "范围与依赖边界：29 个变更文件完全在工单 allowed_paths 内；未修改 package.json、pnpm-lock.yaml；未修改 0001-0016 既有迁移；未实现发药、SOLO 自助发药、ERP 库存扣减、收费/退款权限或商业药典导入。"
+  ],
+  "unverified_items": [
+    "生产规则包目前为空，ABSTAINED 知情确认签方的打印件明确标明不代表安全通过，尚未接入权威外部药学数据库。",
+    "真实外部物理打印机联调与驱动未在隔离环境中测试（采用标准 HTML/CSS 打印渲染与浏览器 window.print 接口）。",
+    "全仓运行 corepack pnpm audit --prod --audit-level=high 存在 10 项既有 fast-uri 间接依赖公告，未由本候选引入或扩大。",
+    "发药与库存扣减（ACI-0125/0126）、收费（ACI-0129）属于后续工单范围，本候选未包含。",
+    "本报告仅作为独立验证证据，不构成将 01989bc 合入 delivery/dlv00-clean-baseline、远程 push、部署或生产使用的授权。最终人工验收与合入授权须由项目所有者批准。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0124.json",
+      "integrity_sha256": "9c6b3e16ae86d792776bce79e3d511f223847fdf4b0b6af5969de6f95b1620c5"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0124.json",
+      "integrity_sha256": "ec9cd777f221e3137c2fc9267f8955896ad4ac202f2712d0ae7924aa6244b524"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0124-owner-d05-print-field-authorization.json",
+      "integrity_sha256": "2a0a98c692275281e6bb53d59711be75d77a3fbc19f7da76c753267624659328"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0124-before-implementation.json",
+      "integrity_sha256": "33b8faa556bc1a24cc532f9a7c212204e265e52fe316cb6fca0cd225ea4c6a44"
+    },
+    {
+      "uri": "repo://docs/adr/ADR-013-FORMAL-PRESCRIPTION-PRINT-AND-D05-FIELD-LIST.md",
+      "integrity_sha256": "95918c38a918145fb9a4640bb396a99e08e2b5937be9047d8951e13b53b8568c"
+    },
+    {
+      "uri": "git://local/cursor/aci-0124-prescription-print@01989bc8fac9446cb4b76e6fa89848d896609b45",
+      "integrity_sha256": "901a48f7fd096deecd0c38e80761690752486227fb0cd58d2189b8f47caeb9c5"
+    }
+  ],
+  "integrity_sha256": "cadc890a8a63299250cda98a3b2c0e87f3bff5f8c71d4089fbd1b6995c627ffc"
+}

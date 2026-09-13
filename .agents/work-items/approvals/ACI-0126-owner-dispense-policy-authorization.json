@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "approval_id": "ACI-0126-OWNER-DISPENSE-POLICY-AUTHORIZATION",
+  "work_item_id": "ACI-0126",
+  "scope": "仅批准 ACI-0126 development/test 发药核验制度：SOLO 医生签方后二次核验自助发药，以及护士对已签署处方发药。不授权库存扣减、部分发药/退药、标签打印、收费、merge、push 或生产启用。",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-07T22:50:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "批准 ACI-0126 的发药制度",
+  "recording_clerk": "cursor@host",
+  "recording_clerk_note": "cursor@host 只记录所有者批准，并按交付计划 §7.3、AGENTS.md 与安全红线解释为 fail-closed 发药核验契约；记录者不是审批主体，也不把本批准当作开始写业务代码、扣库存或生产启用的授权。",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "decision": "POLICY_AUTHORIZED_IMPLEMENTATION_NOT_STARTED",
+  "dispense_policy_decision": {
+    "contractVersion": "aci0126-dispense-policy-v1",
+    "source": [
+      "AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md §7.3",
+      "AGENTS.md SOLO and L5 rules",
+      ".clinerules/03-safety-red-lines.md"
+    ],
+    "soloSelfDispense": "ALLOWED_AFTER_SIGN_AND_EXPLICIT_SECOND_VERIFICATION",
+    "nurseDispense": "ALLOWED_ON_SIGNED_PRESCRIPTION_AFTER_EXPLICIT_SECOND_VERIFICATION",
+    "clinicAdminOnlyDispense": "FORBIDDEN",
+    "aiDispense": "FORBIDDEN",
+    "unsignedOrAiDraftDispense": "FORBIDDEN",
+    "shortcutBypassVerification": "FORBIDDEN",
+    "sharedVerificationSteps": [
+      "READ_SIGNED_UNCANCELLED_IN_SCOPE_PRESCRIPTION",
+      "CONFIRM_PATIENT_DRUG_STRENGTH_FORM_QUANTITY_DIRECTIONS",
+      "USE_ERP_FEFO_RECOMMENDATION_AND_BLOCK_EXPIRED_QUARANTINED_RECALLED_INSUFFICIENT",
+      "EXPLICIT_SECOND_CONFIRM_BATCH_EXPIRY_ACTUAL_QUANTITY_PATIENT"
+    ],
+    "soloAuditCode": "SELF_DISPENSE_VERIFIED",
+    "nurseAuditCode": "NURSE_DISPENSE_VERIFIED",
+    "featureFlagCannotDisable": [
+      "second_verification",
+      "clinical_audit",
+      "tenant_isolation",
+      "server_side_authorization",
+      "signed_prescription_gate"
+    ],
+    "negativeStock": "FORBIDDEN_P0_DEFAULT",
+    "ordinaryAdminCannotEnable": true,
+    "softwareCannotReplaceLegalQualification": true,
+    "stockDeductionAndPartialReturn": "DEFERRED_TO_ACI0127",
+    "labelPrint": "DEFERRED_TO_ACI0128",
+    "billing": "DEFERRED_TO_ACI0129",
+    "productionEnablement": "NOT_AUTHORIZED"
+  },
+  "role_matrix": {
+    "DOCTOR": "可对已签署处方执行 SOLO 自助发药；必须在签方角色之后另做发药角色二次核验；不能把签方当作发药。",
+    "NURSE": "可对已签署处方发药并写入 NURSE_DISPENSE_VERIFIED；禁止签方、签署病历或诊断。",
+    "CLINIC_ADMIN_WITHOUT_CLINICAL_ROLE": "禁止发药；禁止用普通管理员开关打开自助发药。docs/09-RBAC 草稿中管理员“允许发药”对本门禁不生效。",
+    "AI": "禁止发药、禁止核验、禁止把草稿当已发药。"
+  },
+  "boundaries": [
+    "本批准只关闭队列人类门禁“自助发药制度确认”，不构成领取后立即实施、扣库存、merge、push 或 deploy 的授权",
+    "医生自己拿药不是绕过药房流程：必须依次完成签方角色和发药角色，两次动作、两份审计",
+    "SOLO 与护士发药共用同一套核验规则，不得建立绕过核验的快捷路径",
+    "未签署、已取消、AI 草稿、BLOCKED 或缺患者/Encounter 范围的处方一律不可发药",
+    "过期、隔离、召回或数量不足批次必须阻断；FEFO 只是推荐，不得自动发出",
+    "审计写入失败必须 fail-closed，不得把发药标为成功",
+    "真实 ERP 库存事务、部分发药/退药/撤销属于 ACI-0127；标签打印属于 ACI-0128",
+    "合成测试不得宣称为诊所真实发药或真实库存扣减"
+  ],
+  "integrity_sha256": "942c5e32b0497d4d8f9221eaa0ed1c43afbbf3f49fdd1a5c3c062a3966d960d3"
+}

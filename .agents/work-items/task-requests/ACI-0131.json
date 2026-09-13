@@ -1,0 +1,174 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "8a2c5d6e-0b14-5345-e7f9-3c4a6b8d0e52",
+  "work_item_id": "ACI-0131",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "clinic-operations-board",
+  "correlation_id": "9b3d6e7f-1c25-5456-f8a0-4d5b7c9e1f63",
+  "causation_id": "a0c4e8f0-2d36-5567-a9b1-5e6c8d0f2074",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0131-owner-execution-authorization.json",
+        "integrity_sha256": "5e0d46a843a34a96257e4019e6cfc0991637440c9cde63882c373697b3ef0923",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者下达「继续执行ACI-0131」；授权 development/test 今日任务板投影，不授权真实生产连接。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "1d5e2b8c4f7a0d3e6b9c2f5a8d1e4b7c0f3a6d9e2b5c8f1a4d7e0b3c6f9a2d50"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0131-owner-execution-authorization.json",
+      "integrity_sha256": "5e0d46a843a34a96257e4019e6cfc0991637440c9cde63882c373697b3ef0923",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0131-before-implementation.json",
+      "integrity_sha256": "ecb97fad8c21802ae010e594f03980bfeaf1634f0ad86bd2f87dc101f3b915ca",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0126.json",
+      "integrity_sha256": "1a6ad6160aff20fc8143972e4a121f37ed54631d1a7636d37d66aa5b4b7910e5",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0129.json",
+      "integrity_sha256": "9d5eb1b0bd5107c7f76ecd9d9cd6b6c249a296757b55635bc67f44860968dd73",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0130.json",
+      "integrity_sha256": "ad81d1324f3459c9d03b0d222f30ffad68ff0bbf667ce7eaa04ab27435917b1f",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md",
+      "integrity_sha256": "d4e35f37c0d266059f9f55516d4168f440ef250170a5cceffbdbcea9b885ed4f",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0131-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "today_board_projection_minimal_ref_tests",
+          "bucket_aggregation_waiting_sign_charge_dispense_exception_tests",
+          "not_second_source_of_truth_tests",
+          "doctor_nurse_admin_ai_permission_tests",
+          "audit_fail_closed_tests",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "从 delivery/dlv00-clean-baseline@494a9ae190ca9b1860ce2ad0559b190e78faa0fe 的干净隔离工作树实现 ACI-0131：今日任务板投影。按租户/诊所/营业日聚合待接诊、待签病历、待签方、待收费、待发药与异常；只保存最小引用，不是第二事实源。",
+  "non_goals": [
+    "不连接真实 ERPNext/Marley 或真实 Medplum 生产环境",
+    "不把投影表标为临床、收费或库存系统的记录源",
+    "不实现待随访",
+    "不新增临床或财务状态机",
+    "不让 AI 读取任务板",
+    "不 merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    "services/integration/migrations/**",
+    "services/integration/src/domain/today-task-board*.ts",
+    "services/integration/src/domain/authorization*.ts",
+    "services/integration/src/routes/today-board*.ts",
+    "services/integration/src/ports/**",
+    "services/integration/src/adapters/today-board/**",
+    "services/integration/src/adapters/construction/unconfigured-today-task-board*.ts",
+    "services/integration/src/database/**",
+    "services/integration/src/app.ts",
+    "services/integration/src/server.ts",
+    "apps/doctor-web/src/**",
+    "docs/adr/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止把任务板当作第二套患者记录、账本或库存事实",
+    "禁止向投影表或审计写入病历正文、处方行、金额、药品名或库存数量",
+    "禁止新增临床或财务状态机",
+    "禁止实现待随访或自动关闭临床任务",
+    "禁止在审计失败时返回任务板成功结果",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0131-owner-execution-authorization.json",
+      "integrity_sha256": "5e0d46a843a34a96257e4019e6cfc0991637440c9cde63882c373697b3ef0923",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0126.json",
+      "integrity_sha256": "1a6ad6160aff20fc8143972e4a121f37ed54631d1a7636d37d66aa5b4b7910e5",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0129.json",
+      "integrity_sha256": "9d5eb1b0bd5107c7f76ecd9d9cd6b6c249a296757b55635bc67f44860968dd73",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "ADR-020：今日任务板投影口径",
+    "GET /v1/ops/today-board",
+    "TODAY_BOARD_READ 审计",
+    "迁移 0017 ops_today_task_projection"
+  ],
+  "acceptance_criteria": [
+    "任务板按营业日聚合待接诊、待签病历、待签方、待收费、待发药与异常；只保存最小引用",
+    "投影不是第二临床或经营事实源；关闭项不进入今日板；跨租户/诊所隔离",
+    "医生、护士与管理员可读取；AI 403；审计失败 503 fail-closed",
+    "自动化、typecheck、ESLint、触碰文件 Prettier、build 与治理三检通过；不得声称 INTEGRATION-VERIFIED",
+    "由非 cursor@host 主体出具独立 ValidationReport 后方可提交所有者验收"
+  ],
+  "fallback": "任务板来源未配置时 503 fail-closed 并保持首页安全空态；不编造待办，不把投影提升为权威记录。",
+  "integrity_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+}

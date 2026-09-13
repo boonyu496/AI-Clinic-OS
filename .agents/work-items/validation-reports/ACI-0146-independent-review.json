@@ -1,0 +1,127 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-014601",
+  "work_item_id": "ACI-0146",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "codex/aci-0146-erpnext-stock-posting candidate 4bf6765d1955ab87f75f1a1419abfdd402ae137a reviewed in worktree C:/Temp/aci0146-erpnext-stock-posting; implementation commit bbde70435d1530305e25d7ade6dd9b2ffa1e7065; parent delivery/dlv00-clean-baseline@32939270fe30da40d15c997a730e0648cd672515",
+  "commands": [
+    "git -C C:/Temp/aci0146-erpnext-stock-posting rev-parse HEAD (4bf6765d1955ab87f75f1a1419abfdd402ae137a)",
+    "git -C C:/Temp/aci0146-erpnext-stock-posting merge-base --is-ancestor 32939270fe30da40d15c997a730e0648cd672515 4bf6765d1955ab87f75f1a1419abfdd402ae137a: PASS",
+    "git diff --check 3293927 4bf6765: 0 whitespace errors",
+    "docker ps -a: 3 erpnext synthetic lab containers healthy (ai-clinic-os-erpnext-lab-erpnext-1, ai-clinic-os-erpnext-lab-mariadb-1, ai-clinic-os-erpnext-lab-erpnext-redis-1)",
+    "curl.exe -s -H \"Host: lab.localhost\" http://127.0.0.1:8104/api/method/frappe.ping: HTTP 200 {\"message\":\"pong\"}",
+    "docker exec ai-clinic-os-erpnext-lab-erpnext-1 bench --site lab.localhost execute \"exec(open('/tmp/bootstrap-aci0146-lab.py').read(), globals())\": ACI0146_ERP_FIXTURE_READY company=AI Clinic Synthetic warehouse=Stores - ACS quantity=30.0",
+    "ACI0146_LIVE_ERPNEXT=true vitest run src/testing/live/aci0146-erpnext-stock-posting.live.test.ts: 1 passed (716ms; 30->27->30, replay idempotent doc=1, IDEMPOTENCY_CONFLICT rejected, NEGATIVE_STOCK_FORBIDDEN rejected)",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/adapters/erpnext/erpnext-rest-inventory-writer.test.ts: 9 passed",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/routes/stock-posting.test.ts: 9 passed",
+    "corepack pnpm --filter @ai-clinic/doctor-web test: 5 files / 35 passed",
+    "corepack pnpm --filter @ai-clinic/integration test: 91 files / 613 passed",
+    "corepack pnpm -r --if-present run typecheck: 4 projects Done, exit 0",
+    "corepack pnpm exec eslint .: 0 errors, 0 warnings",
+    "corepack pnpm exec prettier --check candidate files: 100% matched",
+    "corepack pnpm -r --if-present run build: 4 projects Done, exit 0",
+    "corepack pnpm scan:sensitive-logs: PASS",
+    "validate:deployment-security, test:recovery-drill, test:migration-lab, test:p0-rehearsal, test:pilot-monitor, test:go-live-decision: all PASS",
+    "node .agents/scripts/check-governance.mjs, check-work-items.mjs, check-handoffs.mjs: all PASS",
+    "line-by-line review of erpnext-rest-inventory-writer.ts, erpnext-inventory-writer.ts, stock-posting.ts, bootstrap-aci0146-lab.py, aci0146-erpnext-stock-posting.live.test.ts"
+  ],
+  "results": [
+    {
+      "command": "git ancestry & path scope: 3293927 ancestor of 4bf6765; candidate files within allowed_paths; git diff --check PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://codex/aci-0146-erpnext-stock-posting@4bf6765d1955ab87f75f1a1419abfdd402ae137a/services/integration/src/adapters/erpnext/erpnext-rest-inventory-writer.ts",
+        "integrity_sha256": "1d70f9b6951b33f4ae758021be0193229ddbae2f1d6fee4460ea09f939aed331"
+      }
+    },
+    {
+      "command": "Deterministic idempotency & payload hashing: erpNextMovementOperationHash uses tenantId/clinicId/sourceEventId/idempotencyKey; erpNextMovementPayloadHash verifies sorted lines and operation",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://codex/aci-0146-erpnext-stock-posting@4bf6765d1955ab87f75f1a1419abfdd402ae137a/services/integration/src/adapters/erpnext/erpnext-rest-inventory-writer.ts",
+        "integrity_sha256": "1d70f9b6951b33f4ae758021be0193229ddbae2f1d6fee4460ea09f939aed331"
+      }
+    },
+    {
+      "command": "Stock movement operations & docstatus verification: DEDUCT maps to Material Issue, RETURN maps to Material Receipt; POSTED returned only after Stock Entry docstatus=1 confirmation",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://codex/aci-0146-erpnext-stock-posting@4bf6765d1955ab87f75f1a1419abfdd402ae137a/services/integration/src/adapters/erpnext/erpnext-rest-inventory-writer.ts",
+        "integrity_sha256": "1d70f9b6951b33f4ae758021be0193229ddbae2f1d6fee4460ea09f939aed331"
+      }
+    },
+    {
+      "command": "Live synthetic ERPNext integration test: batch balance deducts 30->27, idempotent replay confirms 27 with 1 document, returns 27->30, payload alteration rejected with IDEMPOTENCY_CONFLICT, negative stock rejected",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://codex/aci-0146-erpnext-stock-posting@4bf6765d1955ab87f75f1a1419abfdd402ae137a/services/integration/src/testing/live/aci0146-erpnext-stock-posting.live.test.ts",
+        "integrity_sha256": "d417bae4a1e3ec8bad27c164ed663d3c84c65ce185e9bc3400a970cef5f8908b"
+      }
+    },
+    {
+      "command": "Quality gates: unit & route tests PASS (18 tests); integration tests PASS (613 tests); doctor-web tests PASS (35 tests); typecheck PASS; eslint PASS; build PASS; sensitive log scan PASS; drills PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://codex/aci-0146-erpnext-stock-posting@4bf6765d1955ab87f75f1a1419abfdd402ae137a/services/integration/src/routes/stock-posting.test.ts",
+        "integrity_sha256": "3e216c42843af881ae9687987a96c8d4f4376860c514c9ab265f3a96f8770020"
+      }
+    },
+    {
+      "command": "Secret protection & error hygiene: API secret derived and untracked; credentials gitignored; ERP server exception traces never leak into ordinary logs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://codex/aci-0146-erpnext-stock-posting@4bf6765d1955ab87f75f1a1419abfdd402ae137a/infra/docker/erpnext-lab/bootstrap-aci0146-lab.py",
+        "integrity_sha256": "99be02a131b4bf3fdbb615e76000e52f74508c3fd3153feefbc12ff601b7b542"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 codex@host；独立复核主体为 antigravity@host；最终审批主体为 project_owner@ai-clinic-os。实施者未做自我最终验收，主体分离严格成立。",
+    "复核对象为 exact candidate 4bf6765d1955ab87f75f1a1419abfdd402ae137a（包含实现提交 bbde70435d1530305e25d7ade6dd9b2ffa1e7065），父提交为 delivery/dlv00-clean-baseline@32939270fe30da40d15c997a730e0648cd672515。",
+    "路径与范围：修改与新增文件严格落在 allowed_paths 范围内，未越界修改任何无关代码。",
+    "事实源与数据所有权：ERPNext / Stock Ledger 为库存唯一事实源，未直接修改库存余额，所有增减均通过 submitted Stock Entry 真实过账。",
+    "幂等性与失败关闭：通过 custom_ai_clinic_operation_hash 与 custom_ai_clinic_payload_hash 保证同键幂等重放不重复生成单据，同键异载荷抛出 IDEMPOTENCY_CONFLICT，超卖抛出 NEGATIVE_STOCK_FORBIDDEN。",
+    "超时与对账：网络超时或未确认提交稳定返回 UNKNOWN，并通过 queryMovement 支持只读幂等对账。",
+    "临床安全与合规：未跳过既有处方签署、发药核验、FEFO 规则；不持久化患者敏感数据（PHI）至 ERPNext 库存凭单。"
+  ],
+  "unverified_items": [
+    "production server 未装配（当前未连接生产环境）。",
+    "真实生产凭据、真实 clinic/company/warehouse 映射未配置。",
+    "并发网络压测与硬件断网等网络故障注入未执行。",
+    "真实生产环境 ERP migration 未执行（当前使用本机合成环境 fixture 模拟）。",
+    "浏览器 Doctor Web 真实登录与完整端到端业务流未执行。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0146.json",
+      "integrity_sha256": "3a63bf6ae3608c9c2cb369d19e2137b6e057fb93d8594db87d0af586cb8a085f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0146-self-validation.md",
+      "integrity_sha256": "ede054deec8a1ff2e1c4db6637ad1cd75cb0bc2f130d3e2f9682a2c9d146a6ca"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0146.json",
+      "integrity_sha256": "e1894bffccecbcde2dcf0f6042f023381a95fb63f0372d2f4f30822317496561"
+    },
+    {
+      "uri": "git://codex/aci-0146-erpnext-stock-posting@4bf6765d1955ab87f75f1a1419abfdd402ae137a/services/integration/src/adapters/erpnext/erpnext-rest-inventory-writer.ts",
+      "integrity_sha256": "1d70f9b6951b33f4ae758021be0193229ddbae2f1d6fee4460ea09f939aed331"
+    },
+    {
+      "uri": "git://codex/aci-0146-erpnext-stock-posting@4bf6765d1955ab87f75f1a1419abfdd402ae137a/services/integration/src/testing/live/aci0146-erpnext-stock-posting.live.test.ts",
+      "integrity_sha256": "d417bae4a1e3ec8bad27c164ed663d3c84c65ce185e9bc3400a970cef5f8908b"
+    }
+  ],
+  "integrity_sha256": "0146b001c0de0000000000000000000000000000000000000000000000000001"
+}

@@ -1,0 +1,162 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "c97915cf-d6d2-4937-9f0c-4de8ddfb8c8e",
+  "work_item_id": "ACI-0126",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "dispense-financial-reconciliation",
+  "consumer": ["orchestrator", "verification-release"],
+  "correlation_id": "aaef4303-ecf8-457f-b9a3-5d76fa2c3073",
+  "causation_id": "43c18628-7dba-4465-8df1-9b080d0103c2",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0126-owner-execution-authorization.json",
+        "integrity_sha256": "ba781669115c5db019a6bab3273a0b0fee8c28967e9c24c61f089d6cab9c2098",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者下达「领取 ACI-0126 开始执行」；development/test 发药核验，不授权扣库存或生产启用。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "58c61aae04f738e11e888d73d5ff13d7318ac964b885644752c7b107f1508704"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0126-owner-execution-authorization.json",
+      "integrity_sha256": "ba781669115c5db019a6bab3273a0b0fee8c28967e9c24c61f089d6cab9c2098",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0126.implementation-authorized.json",
+      "integrity_sha256": "dbf892cdeb65464b8d586d460378ef9d24e0047dafe188ec751bee32a9312a26",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0126-self-validation.md",
+      "integrity_sha256": "a46bc1db20156be1d18c05e16b0b34d03208db94257cd209df1658fb150f0380",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0126-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "dispense_state_machine_tests",
+          "solo_and_nurse_verification_tests",
+          "unsigned_ai_admin_denial_tests",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "candidate": {
+    "branch": "cursor/aci-0126-dispense-verify",
+    "base_commit": "6d55ac6576702130e9bda859f093c86ee5604032",
+    "commit": "c68b3bb0c1462517210de2a42e7fb76995cf3157",
+    "tree": "afced747c514956f0da4b70857f113e6b38b0600",
+    "worktree": "C:/Temp/aci0126-dispense-verify"
+  },
+  "summary": "ACI-0126 已在隔离基线 6d55ac6 实现 SIGNED 处方发药核验状态机、SOLO SELF_DISPENSE_VERIFIED、护士 NURSE_DISPENSE_VERIFIED、幂等协调与独立 UI 二次确认。不扣库存。全量测试 Integration 479 + Doctor Web 23、typecheck、ESLint、触碰文件 Prettier、build 通过；交由 antigravity@host 独立复核。",
+  "artifacts": [
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0126.implementation-authorized.json",
+      "integrity_sha256": "dbf892cdeb65464b8d586d460378ef9d24e0047dafe188ec751bee32a9312a26",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0126-owner-execution-authorization.json",
+      "integrity_sha256": "ba781669115c5db019a6bab3273a0b0fee8c28967e9c24c61f089d6cab9c2098",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0126-self-validation.md",
+      "integrity_sha256": "a46bc1db20156be1d18c05e16b0b34d03208db94257cd209df1658fb150f0380",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "git://cursor/aci-0126-dispense-verify@c68b3bb0c1462517210de2a42e7fb76995cf3157/docs/adr/ADR-015-DISPENSE-VERIFICATION-AND-SOLO-NURSE-SECOND-CHECK.md",
+      "integrity_sha256": "c2af94b36b0aca75d5e2cd203a0571bf6521013007b025259afb2f35bd4cf4aa",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ADR-015 发药核验状态机与 SOLO/护士二次核验",
+    "DISPENSE_VERIFY 权限",
+    "GET/POST /v1/encounters/:encounterId/dispense-verification",
+    "SELF_DISPENSE_VERIFIED / NURSE_DISPENSE_VERIFIED 审计与 DEFERRED_TO_ACI0127 库存状态"
+  ],
+  "validation_summary": {
+    "targeted_tests": "4 files / 26 tests PASS",
+    "full_tests": "Integration 479 tests PASS, 2 skipped; Doctor Web 23 tests PASS",
+    "typecheck": "PASS",
+    "eslint": "PASS",
+    "touched_file_prettier": "PASS",
+    "build": "PASS",
+    "services_apps_docs_packages_prettier": "PASS",
+    "dependency_audit": "FAIL_PREEXISTING_FAST_URI_8_HIGH_2_MODERATE"
+  },
+  "risk_and_fallback": "真实 ERP 写侧与核验表均未配置；任何签方状态、二次确认、FEFO/批次质量、范围、权限或审计无法确认时停止核验，不扣库、不把签方当发药。未 merge、未 push、未部署。实施者未自我验收。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "由独立验证主体 antigravity@host 对提交 c68b3bb0c1462517210de2a42e7fb76995cf3157 逐文件复核并签署 ValidationReport",
+      "确认签方与发药核验分离，SOLO/护士审计码正确，管理员/AI 不能发药",
+      "确认过期/隔离/召回/不足失败关闭，且库存未被改写",
+      "确认未把合成测试提升为真实 ERP 扣库或 E2E 验证"
+    ],
+    "blocked_by": [
+      "GATE-ACI0126-INDEPENDENT-REVIEW",
+      "真实 ERPNext 库存写侧 NOT_PROVISIONED",
+      "ACI-0127 库存扣减尚未开始"
+    ]
+  },
+  "approval_status": {
+    "state": "DEVELOPMENT_TEST_GRANTED_STOCK_POSTING_BLOCKED",
+    "safe_default_active": true,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0126-owner-execution-authorization.json",
+        "integrity_sha256": "ba781669115c5db019a6bab3273a0b0fee8c28967e9c24c61f089d6cab9c2098",
+        "classification": "NO_PATIENT_DATA"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/cursor@host",
+      "integrity_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/antigravity@host",
+      "integrity_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "attestation": "实施主体为 cursor@host，预定验证主体为 antigravity@host。实施者只出具自验证证据，未对自身高风险候选签发 ValidationReport 或最终验收。"
+  },
+  "integrity_sha256": "f640ca5770387236aae3b3c13f9a346867edc29db9aac273f29765ce344f0096"
+}

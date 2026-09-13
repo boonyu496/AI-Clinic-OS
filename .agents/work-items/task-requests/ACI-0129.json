@@ -1,0 +1,168 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "7e2a9c4f-1b58-4d03-a6e1-9c8f0b2d5a71",
+  "work_item_id": "ACI-0129",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "dispense-financial-reconciliation",
+  "correlation_id": "8f3b0d5e-2c69-4e14-b7f2-0d9a1c3e6b82",
+  "causation_id": "9a4c1e6f-3d70-4f25-c803-1e0b2d4f7c93",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0129-owner-execution-authorization.json",
+        "integrity_sha256": "97a9579298adbdd42158897135926e95c0e5a7081079bd60f2e734fde4d86758",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者下达「上岗领取执行ACI-0129」；授权 development/test 收费单据与付款/欠款，不授权真实生产连接。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "6b2d8e1c4a7f0d3b9e5c1a8f2d6b0c4e7a1d5f9b3c8e0a6d2f4b7c1e9a3d5f80"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0129-owner-execution-authorization.json",
+      "integrity_sha256": "97a9579298adbdd42158897135926e95c0e5a7081079bd60f2e734fde4d86758",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0129-owner-price-source-authorization.json",
+      "integrity_sha256": "de2db5fc391a9ed11254482f9d29b5efc6a7a0019a89beb595e1f8adcd3d9437",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0129-before-implementation.json",
+      "integrity_sha256": "2c80614e66000883d72ecf86b517c21e9fa627471e96357dde7d4e3dea444ec0",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0128-owner-final-acceptance.json",
+      "integrity_sha256": "7784a03f5702392c40d5fd62fbb3956d46e0d10e576409800b5f0d43a711c426",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0125.json",
+      "integrity_sha256": "884b550e2fa650840ea57ec9bbd12e8ed37c548a8c009f4f7e99ca770ef3fb91",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md",
+      "integrity_sha256": "d4e35f37c0d266059f9f55516d4168f440ef250170a5cceffbdbcea9b885ed4f",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0129-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "billing_charge_create_post_tests",
+          "full_partial_payment_outstanding_tests",
+          "price_source_fail_closed_tests",
+          "decimal_minor_unit_tests",
+          "admin_ai_denial_tests",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "从 delivery/dlv00-clean-baseline@8519fd67150d85af741da2b5b75b55b3409dac29 的干净隔离工作树实现 ACI-0129：收费单据、全额/部分付款与欠款，金额使用 Decimal/最小货币单位，价目快照来自 ERPNext Item Price。",
+  "non_goals": [
+    "不连接真实 ERPNext/Marley 或真实 Medplum 生产环境",
+    "不把内存/合成价目标为 INTEGRATION-VERIFIED",
+    "不实现作废、退款、冲正或日结（ACI-0130）",
+    "不发起微信/支付宝资金交易",
+    "不让 AI 创建收费单、过账或登记付款",
+    "不 merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/billing*.ts",
+    "services/integration/src/domain/authorization*.ts",
+    "services/integration/src/routes/billing*.ts",
+    "services/integration/src/ports/**",
+    "services/integration/src/adapters/billing/**",
+    "services/integration/src/adapters/erpnext/**",
+    "services/integration/src/adapters/construction/unconfigured-billing-provider*.ts",
+    "services/integration/src/app.ts",
+    "apps/doctor-web/src/**",
+    "docs/adr/**",
+    "docs/04-ERPNEXT-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止调用方自报单价或维护第二套本地价目",
+    "禁止二进制浮点金额或自动舍入",
+    "禁止对草稿收费单收款、超收或把未知付款结果标为成功",
+    "禁止实现作废/退款/日结或发起第三方支付",
+    "禁止在审计失败时返回过账或付款成功",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0129-owner-execution-authorization.json",
+      "integrity_sha256": "97a9579298adbdd42158897135926e95c0e5a7081079bd60f2e734fde4d86758",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0125.json",
+      "integrity_sha256": "884b550e2fa650840ea57ec9bbd12e8ed37c548a8c009f4f7e99ca770ef3fb91",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "ADR-018：ERP Item Price 价目快照、收费单据与付款/欠款状态机",
+    "GET/POST /v1/billing/charges 与 POST /v1/billing/charges/:id/post|/payments",
+    "BILLING_CHARGE_CREATE / BILLING_CHARGE_POST / BILLING_PAYMENT_RECORD 审计；缺价与非精确金额阻断"
+  ],
+  "acceptance_criteria": [
+    "收费行单价来自 ERP Item Price 快照；调用方自报价拒绝；缺价/停用/币种不一致/无法精确到最小货币单位 fail-closed",
+    "仅 POSTED 收费单可登记付款；全额、部分付款与欠款正确；禁止超收",
+    "金额为整数最小货币单位；数量为十进制字符串；禁止二进制浮点与自动舍入",
+    "P0 支付方式仅 CASH 与 EXTERNAL_CONFIRMED；不发起第三方资金交易",
+    "作废/退款/日结保持不在本切片范围；AI 403；审计失败 503 fail-closed",
+    "自动化、typecheck、ESLint、触碰文件 Prettier、build 与治理三检通过；不得声称 INTEGRATION-VERIFIED",
+    "由非 cursor@host 主体出具独立 ValidationReport 后方可提交所有者验收"
+  ],
+  "fallback": "价目、金额精度、权限或审计无法确认时停止收费/付款；不编造单价或把未知结果标为已收，继续现有手工收费流程。",
+  "integrity_sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+}

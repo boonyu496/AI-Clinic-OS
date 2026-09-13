@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0147-ERPNEXT-BILLING-LIVE-LOCAL-ONLY",
+  "work_item_id": "ACI-0147",
+  "state": "GRANTED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_EXECUTION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner confirmation in the current Cursor conversation",
+  "owner_instruction_summary": "请执行ACI-0147",
+  "task_establishment_authorized": true,
+  "execution_authorized": true,
+  "required_evidence": [
+    "ERPNext unique operation reference prevents duplicate Sales Invoice or Payment Entry creation for one idempotency identity",
+    "submitted Sales Invoice and allocated Payment Entry mutate only synthetic receivables and are queryable by exact tenant/clinic scope",
+    "timeout-after-success is resolved by query without a second financial mutation",
+    "overpay, malformed/cross-scope response and missing fixture fail closed",
+    "implementation candidate receives independent review by a principal other than cursor@host"
+  ],
+  "note": "This gate authorizes only the local loopback synthetic ERPNext billing-writing slice. It is not production ERP authorization, clinic release, merge, push or deploy approval.",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0147-owner-execution-authorization.json",
+    "integrity_sha256": "01c3b22e2c52be096d16396079dc85d5fc2190d339eaf60eab2224e7d84443d7"
+  },
+  "integrity_sha256": "a0147e01c0de0000000000000000000000000000000000000000000000000002"
+}

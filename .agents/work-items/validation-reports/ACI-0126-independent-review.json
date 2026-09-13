@@ -1,0 +1,163 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-012601",
+  "work_item_id": "ACI-0126",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0126-dispense-verify@c68b3bb0c1462517210de2a42e7fb76995cf3157 reviewed in C:/Temp/aci0126-dispense-verify (tree afced747c514956f0da4b70857f113e6b38b0600, parent 6d55ac6576702130e9bda859f093c86ee5604032)",
+  "commands": [
+    "git -C C:/Temp/aci0126-dispense-verify rev-parse HEAD (c68b3bb0c1462517210de2a42e7fb76995cf3157)",
+    "git -C C:/Temp/aci0126-dispense-verify rev-parse HEAD^{tree} (afced747c514956f0da4b70857f113e6b38b0600)",
+    "git -C C:/Temp/aci0126-dispense-verify merge-base --is-ancestor 6d55ac6576702130e9bda859f093c86ee5604032 c68b3bb0c1462517210de2a42e7fb76995cf3157",
+    "git -C C:/Temp/aci0126-dispense-verify diff --check 6d55ac6576702130e9bda859f093c86ee5604032 c68b3bb0c1462517210de2a42e7fb76995cf3157",
+    "git -C C:/Temp/aci0126-dispense-verify diff-tree --no-commit-id --name-only -r c68b3bb0c1462517210de2a42e7fb76995cf3157 (20 files, all within allowed_paths)",
+    "SHA256 readback of work-item refs, human gate, owner authorizations, AgentOutput, ADR-015, and self-validation evidence",
+    "line-by-line review of all 20 modified files: dispense state machine, SOLO/nurse second verification, audit fail-closed, deferred stock posting, separated UI buttons",
+    "corepack pnpm -r --if-present run typecheck (4 projects, exit 0)",
+    "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+    "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ (100% matched, exit 0)",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/dispensing.test.ts src/domain/authorization.test.ts src/routes/dispensing.test.ts src/domain/clinical-safety-regression.suite.test.ts (4 files / 26 tests PASS, exit 0)",
+    "corepack pnpm --filter doctor-web exec vitest run src/AppPrescriptionPanel.test.tsx (1 test PASS, exit 0)",
+    "corepack pnpm -r --if-present run test (Integration 69 files passed / 3 skipped, 479 passed / 2 skipped; Doctor Web 3 files / 23 passed; total 502 passed / 2 skipped, exit 0)",
+    "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+    "corepack pnpm audit --prod --audit-level=high (documented: 10 preexisting fast-uri advisories, inherited from baseline and not introduced by candidate)",
+    "node .agents/scripts/check-governance.mjs (PASS)",
+    "node .agents/scripts/check-work-items.mjs (PASS)",
+    "node .agents/scripts/check-handoffs.mjs (PASS)"
+  ],
+  "results": [
+    {
+      "command": "git -C C:/Temp/aci0126-dispense-verify rev-parse HEAD (c68b3bb, tree afced74, parent 6d55ac6, 20 files +2266/-4)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0126-dispense-verify@c68b3bb0c1462517210de2a42e7fb76995cf3157/services/integration/src/domain/dispensing.ts",
+        "integrity_sha256": "f158a0fd05beae61b9ee86eb34d9e1081746199f346d79edd965ebe090f22b86"
+      }
+    },
+    {
+      "command": "SHA256 readback: human gate, task request, agent output, owner authorization, ADR-015, and self-validation evidence MATCH recorded bytes exactly",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0126.json",
+        "integrity_sha256": "d01dbe24742a25988e347c16c691400fada9098f5c592febff1cc6da944aea64"
+      }
+    },
+    {
+      "command": "line-by-line review: SIGNED处方发药核验状态机、SOLO医生SELF_DISPENSE_VERIFIED与护士NURSE_DISPENSE_VERIFIED、单独管理员/AI发药403、FEFO效期排除、审计失败fail-closed、stockPostingStatus恒为DEFERRED_TO_ACI0127且stockMutated为false、前端签方与发药独立按钮",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0126-dispense-verify@c68b3bb0c1462517210de2a42e7fb76995cf3157/docs/adr/ADR-015-DISPENSE-VERIFICATION-AND-SOLO-NURSE-SECOND-CHECK.md",
+        "integrity_sha256": "c2af94b36b0aca75d5e2cd203a0571bf6521013007b025259afb2f35bd4cf4aa"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (4 projects Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0126-dispense-verify@c68b3bb0c1462517210de2a42e7fb76995cf3157/services/integration/src/ports/dispense-verification-repository.ts",
+        "integrity_sha256": "5eaf6b7dc13d278de77cd872c4afe3b454787d94db7ac656c1df66bb0bd191ba"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0126-dispense-verify@c68b3bb0c1462517210de2a42e7fb76995cf3157/services/integration/src/routes/dispensing.ts",
+        "integrity_sha256": "063ed368dbeb2e2cd926798d50e303d7c515cf102d25450813825adffe86a394"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ (100% matched, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0126-dispense-verify@c68b3bb0c1462517210de2a42e7fb76995cf3157/apps/doctor-web/src/AppPrescriptionPanel.tsx",
+        "integrity_sha256": "db605c00efa18ff842daafe4f124628cb3634cdfabdb0e179ce56871c46a27eb"
+      }
+    },
+    {
+      "command": "targeted Vitest: dispensing domain/routes, authorization, clinical-safety suite (4 files / 26 tests PASS) and doctor-web panel (1 test PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0126-dispense-verify@c68b3bb0c1462517210de2a42e7fb76995cf3157/services/integration/src/domain/dispensing.test.ts",
+        "integrity_sha256": "ae83415a9cb3c5fbe298e35baa7ec2bf2f4638b724cbac68fb5c0cb0f1262170"
+      }
+    },
+    {
+      "command": "workspace tests: Integration 69 passed / 3 skipped files (479 passed / 2 skipped), Doctor Web 3 files / 23 passed, total 502 passed / 2 skipped, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0126-dispense-verify@c68b3bb0c1462517210de2a42e7fb76995cf3157/services/integration/src/domain/clinical-safety-regression.suite.test.ts",
+        "integrity_sha256": "d34959b4bf9a13ac67b688ee7f738bd7738274282b14951372143d59ee344d42"
+      }
+    },
+    {
+      "command": "workspace build: services/integration tsc Done; apps/doctor-web vite build Done, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0126-dispense-verify@c68b3bb0c1462517210de2a42e7fb76995cf3157/services/integration/src/app.ts",
+        "integrity_sha256": "a113c19b68424c7a4f89c561ea2794a703f404b386ef0328e7e7c5ef833a6bcf"
+      }
+    },
+    {
+      "command": "git diff --check 6d55ac6 c68b3bb (PASS); ancestor check PASS; no package.json/lockfile/migration changes; fast-uri 10 advisories preexisting in baseline",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0126.implementation-authorized.json",
+        "integrity_sha256": "dbf892cdeb65464b8d586d460378ef9d24e0047dafe188ec751bee32a9312a26"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 cursor@host；独立复核主体为 antigravity@host；最终审批主体为 project_owner@ai-clinic-os。三方主体完全分离，严格遵守 AGENTS.md 与 MULTI-AI-COLLABORATION-PROTOCOL 第 5 节高风险独立审查要求。实施者未做自我验收。",
+    "范围与路径边界：候选相对父提交 6d55ac6576702130e9bda859f093c86ee5604032 增加 20 个文件、+2266 / -4 行，全部严格落在 ACI-0126 allowed_paths 内。无 package.json、pnpm-lock.yaml 或数据库迁移修改。",
+    "发药核验状态机：已签署 SIGNED 处方进入 READY_TO_VERIFY，核验成功进入 VERIFIED_AWAITING_STOCK_POSTING；草稿 DRAFT、AI 处方草稿 DRAFT_AI_GENERATED、已拒绝 DECLINED 均严格阻断，返回 NOT_READY 及对应错误码。",
+    "二次核验与角色隔离：必须显式提交 secondVerificationAcknowledged: true 及核验行数据。医生核验生成 SELF_DISPENSE_VERIFIED 审计记录；护士核验生成 NURSE_DISPENSE_VERIFIED 审计记录；护士无 FORMAL_PRESCRIPTION_SIGN 权限不能签方；单独 CLINIC_ADMIN 及 AI 主体发药一律返回 403 DISPENSE_ACCESS_FORBIDDEN。",
+    "ERP 库存与 FEFO 边界：复用 ACI-0125 FEFO 只读模型，批次过期、隔离、召回、库存不足或单位换算未建立时失败关闭；本次发药核验 stockPostingStatus 固定为 DEFERRED_TO_ACI0127，stockMutated 固定为 false，绝对未调用 ERP 写接口，未改写库存余额，不允许负库存。",
+    "审计一致性与幂等：DISPENSE_VERIFY 审计记录使用 HMAC operationId 贯通 ATTEMPTED / SUCCEEDED / FAILED 状态；审计写入失败触发 503 DISPENSE_AUDIT_FAILED 且核验失败关闭；支持 Idempotency-Key 重放已核验记录，内容哈希不一致返回 409 IDEMPOTENCY_KEY_REUSE。",
+    "前端界面分离：Doctor Web PrescriptionPanel 将「确认发药核验」与「签署正式处方」做成独立分离的操作按钮，未签署时发药按钮禁用，且必须勾选「我已二次核对患者、药品、批次、效期和实发数量」复选框后方可触发核验。",
+    "自动化门禁完整性：候选工作树中定向 26 项测试、全量 502 项测试、全仓 typecheck、ESLint、Prettier、生产构建均全绿通过。"
+  ],
+  "unverified_items": [
+    "真实 ERPNext/Marley 接口与库存过账写侧尚未接入，库存扣减与过账明确推迟至 ACI-0127。",
+    "未验证 PostgreSQL 正式发药核验持久化表（当前开发测试环境采用工作层内存仓储），未配置仓储时安全返回 503。",
+    "未进行真实 OIDC 生产鉴权运行时、浏览器端真实 E2E 渲染、部分发药/退药/撤销或生产部署验证。",
+    "全项目 pnpm audit 存在 10 项来自 fastify 间接依赖 fast-uri 的既有漏洞公告，属于基线既有依赖，本候选未改动依赖树。",
+    "本独立复核报告为质量与安全验证证据，不构成自动 merge、push 或 deploy。最终验收与合入授权须由项目所有者 project_owner@ai-clinic-os 签署。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0126.json",
+      "integrity_sha256": "d01dbe24742a25988e347c16c691400fada9098f5c592febff1cc6da944aea64"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0126.implementation-authorized.json",
+      "integrity_sha256": "dbf892cdeb65464b8d586d460378ef9d24e0047dafe188ec751bee32a9312a26"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0126-owner-execution-authorization.json",
+      "integrity_sha256": "ba781669115c5db019a6bab3273a0b0fee8c28967e9c24c61f089d6cab9c2098"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0126-dispense-policy.json",
+      "integrity_sha256": "224cd22fbb60b69c49a85ffe5ebbc911a65d8c40c6c8e543afe13fbbd2baeafb"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0126-self-validation.md",
+      "integrity_sha256": "a46bc1db20156be1d18c05e16b0b34d03208db94257cd209df1658fb150f0380"
+    },
+    {
+      "uri": "git://cursor/aci-0126-dispense-verify@c68b3bb0c1462517210de2a42e7fb76995cf3157/docs/adr/ADR-015-DISPENSE-VERIFICATION-AND-SOLO-NURSE-SECOND-CHECK.md",
+      "integrity_sha256": "c2af94b36b0aca75d5e2cd203a0571bf6521013007b025259afb2f35bd4cf4aa"
+    }
+  ],
+  "integrity_sha256": "cd15485292a3fb322be9667dc18e923d5bb1f552eb6ba311d33234bb097b5683"
+}

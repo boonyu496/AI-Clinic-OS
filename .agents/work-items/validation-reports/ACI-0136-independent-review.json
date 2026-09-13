@@ -1,0 +1,180 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-013601",
+  "work_item_id": "ACI-0136",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0136-synthetic-rehearsal-training@857408d645d7e8e9bd93f812212c92ba173d5b44 (feat c55cab4587c8de28537838789b4767413060653c) reviewed in C:/Temp/aci0136-rehearsal-lab (tree 683ea1d57f7a00c3924608fd2dd49f51cbcf0c94, parent 9f48cf6e6fd45b2b2ddcb40d70b180f991c0fbfa)",
+  "commands": [
+    "git -C C:/Temp/aci0136-rehearsal-lab rev-parse HEAD (857408d645d7e8e9bd93f812212c92ba173d5b44)",
+    "git -C C:/Temp/aci0136-rehearsal-lab rev-parse \"HEAD^{tree}\" (683ea1d57f7a00c3924608fd2dd49f51cbcf0c94)",
+    "git -C C:/Temp/aci0136-rehearsal-lab merge-base --is-ancestor 9f48cf6e6fd45b2b2ddcb40d70b180f991c0fbfa HEAD (PASS)",
+    "git -C C:/Temp/aci0136-rehearsal-lab diff-tree --no-commit-id --name-only -r 9f48cf6e6fd45b2b2ddcb40d70b180f991c0fbfa HEAD (18 files, all strictly within allowed_paths)",
+    "git -C C:/Temp/aci0136-rehearsal-lab diff --check 9f48cf6e6fd45b2b2ddcb40d70b180f991c0fbfa HEAD (2 markdown trailing spaces intentional for hard break in docs/17:3-4; prettier check 100% matched)",
+    "SHA256 readback of work-item refs, human gate, owner execution authorization, AgentOutput, ADR-025, and self-validation evidence",
+    "line-by-line review of all candidate files: ADR-025 synthetic P0 rehearsal and clinic training, docs/17-CLINIC-TRAINING.md, p0-rehearsal-policy.json, run-p0-rehearsal.mjs, package.json scripts, agent-governance workflow, docs/16, docs/README, ADR-INDEX",
+    "corepack pnpm test:p0-rehearsal (node testing/rehearsal/run-p0-rehearsal.mjs --self-test: PASS, solo 16 steps, micro ok, degraded ok, forbidden 10 blocked)",
+    "node testing/rehearsal/run-p0-rehearsal.mjs (Actual synthetic execution with evidence emission: PASS)",
+    "corepack pnpm -r --if-present run typecheck (4 projects, exit 0)",
+    "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+    "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ infra/ scripts/ testing/ (100% matched, exit 0)",
+    "corepack pnpm -r --if-present run test (Integration 85 passed / 3 skipped, 558 passed / 2 skipped; Doctor Web 3 files / 26 passed; total 584 passed / 2 skipped, exit 0)",
+    "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test; node .agents/scripts/check-sensitive-logs.mjs (PASS)",
+    "corepack pnpm validate:deployment-security (PASS)",
+    "corepack pnpm test:recovery-drill (PASS)",
+    "corepack pnpm test:migration-lab (PASS)",
+    "node .agents/scripts/check-governance.mjs (PASS)",
+    "node .agents/scripts/check-work-items.mjs (PASS)",
+    "node .agents/scripts/check-handoffs.mjs (PASS)"
+  ],
+  "results": [
+    {
+      "command": "git -C C:/Temp/aci0136-rehearsal-lab rev-parse HEAD (857408d, tree 683ea1d, parent 9f48cf6, 18 files)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0136-synthetic-rehearsal-training@857408d645d7e8e9bd93f812212c92ba173d5b44/testing/rehearsal/run-p0-rehearsal.mjs",
+        "integrity_sha256": "b8191996f14212ae95c7a5702b1843d27ac795a13bfd310efced178739e95e5c"
+      }
+    },
+    {
+      "command": "SHA256 readback: human gate, task request, agent output, owner execution authorization, ADR-025, and self-validation evidence MATCH recorded bytes exactly",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0136.json",
+        "integrity_sha256": "d2bac1f05a47791212dd486a183de892ccc0301f8737ec3193a24d6a0192eddf"
+      }
+    },
+    {
+      "command": "line-by-line review: ADR-025 明确合成彩排位置为 testing/rehearsal/、夹具分类为 SYNTHETIC_TEST_ONLY（禁止真实身份证/大陆手机号形态）、覆盖 12 领域文件校验、培训文档（docs/17）包含全部步骤 ID（SOLO 16 步、MICRO 3 步、降级 3 步）、禁止动作 10 项严密阻断（AI/护士签方、自动合并、过期发药、负库存等）；无越界代码或外部依赖引入",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0136-synthetic-rehearsal-training@857408d645d7e8e9bd93f812212c92ba173d5b44/docs/adr/ADR-025-SYNTHETIC-P0-REHEARSAL-AND-CLINIC-TRAINING.md",
+        "integrity_sha256": "df51426bf686b24b65c2a7beb8ea37257136884ba8f9da8e4d7073ac96a5e42e"
+      }
+    },
+    {
+      "command": "corepack pnpm test:p0-rehearsal (node testing/rehearsal/run-p0-rehearsal.mjs --self-test: PASS, solo 16, micro ok, degraded ok, forbidden 10 blocked)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0136-synthetic-rehearsal-training@857408d645d7e8e9bd93f812212c92ba173d5b44/testing/rehearsal/p0-rehearsal-policy.json",
+        "integrity_sha256": "25aa85b7c7b6ff2f067d01306b4d36006093844f23b7ff9c88219dfc97ee2e74"
+      }
+    },
+    {
+      "command": "node testing/rehearsal/run-p0-rehearsal.mjs (Actual synthetic execution with evidence emission: PASS, wrote ACI-0136-synthetic-p0-rehearsal.json)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0136-synthetic-rehearsal-training@857408d645d7e8e9bd93f812212c92ba173d5b44/testing/rehearsal/evidence/ACI-0136-synthetic-p0-rehearsal.json",
+        "integrity_sha256": "65c59e2494480d995ed724df50abd3478e9631dd24861672166e4be0c97514cb"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (4 projects Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0136-synthetic-rehearsal-training@857408d645d7e8e9bd93f812212c92ba173d5b44/package.json",
+        "integrity_sha256": "9b15805aa11f44059a4563a3c94895fa43b1c618fc266657989932152fb6a5ca"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0136-synthetic-rehearsal-training@857408d645d7e8e9bd93f812212c92ba173d5b44/docs/17-CLINIC-TRAINING.md",
+        "integrity_sha256": "2daeec709dbca2d69fa498dd56a5bf2eaefd0c71a39945cc8c5e03940173fe73"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ infra/ scripts/ testing/ (100% matched, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0136-synthetic-rehearsal-training@857408d645d7e8e9bd93f812212c92ba173d5b44/docs/16-TEST-STRATEGY.md",
+        "integrity_sha256": "81f7f90e96030c6a8fb731c3c9e61df3f790fb052a5146c8273760447385f9eb"
+      }
+    },
+    {
+      "command": "workspace tests: Integration 85 passed / 3 skipped files (558 passed / 2 skipped), Doctor Web 3 files / 26 passed, total 584 passed / 2 skipped, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0136-synthetic-rehearsal-training@857408d645d7e8e9bd93f812212c92ba173d5b44/package.json",
+        "integrity_sha256": "9b15805aa11f44059a4563a3c94895fa43b1c618fc266657989932152fb6a5ca"
+      }
+    },
+    {
+      "command": "workspace build: services/integration tsc Done; apps/doctor-web vite build Done, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0136-synthetic-rehearsal-training@857408d645d7e8e9bd93f812212c92ba173d5b44/package.json",
+        "integrity_sha256": "9b15805aa11f44059a4563a3c94895fa43b1c618fc266657989932152fb6a5ca"
+      }
+    },
+    {
+      "command": "validate:deployment-security; test:recovery-drill; test:migration-lab; test:p0-rehearsal (ALL 4 GATES PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0136-synthetic-rehearsal-training@857408d645d7e8e9bd93f812212c92ba173d5b44/.github/workflows/agent-governance.yml",
+        "integrity_sha256": "633c5e00fb30836526ba698e82ef6e9b8b28f7fb900d86a8bf83bf4489a24cbf"
+      }
+    },
+    {
+      "command": "governance checks: check-governance (13 agents, 5 schemas PASS), check-work-items (PASS), check-handoffs (PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0136.json",
+        "integrity_sha256": "d3992f0117484d65e3cff2c41124bd61fec4a7aee1a6123167f550eb8abc7975"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 cursor@host；独立复核主体为 antigravity@host；最终审批主体为 project_owner@ai-clinic-os。三方主体完全独立分离，严格符合 AGENTS.md 与 MULTI-AI-COLLABORATION-PROTOCOL 第 5 节高风险变更独立审查要求。实施者未进行自我验收。",
+    "范围与路径边界：候选相对基线 9f48cf6e6fd45b2b2ddcb40d70b180f991c0fbfa 修改 18 个文件，全部严格落在 ACI-0136 allowed_paths 内。未修改既有领域业务逻辑，未引入任何外部 npm 依赖，lockfile 保持未变。",
+    "合成彩排与培训契约：严格遵从 ADR-025，彩排编排位于 testing/rehearsal/；夹具严格限定为 SYNTHETIC_TEST_ONLY，具有 syn- 前缀患者号与 SYN- 前缀手机号，含正则表达式防范真实身份与大陆手机号形态；覆盖门禁验证 12 个既有关键领域与测试文件存在；测试证明 SOLO 16 步（登录、字号、患者搜索、人工确认、Quick Visit、体征过敏、手工病历、医生确认、安全检查、显式签方、计费扣费、自助发药、库存扣减、标签打印、打印重试、日结）、MICRO 3 步（护士体征、医生签方、护士发药）、降级 3 步（ASR不可用转手工、打印失败重试不回退事实、AI试图签方报错）；10 项禁止动作严密阻断（AI签病历/签方/发药、护士签方、管理员签方、自动合并患者、跳过人工确认、负库存、过期批次发药、真实身份形态）。",
+    "培训文档与同源步骤：docs/17-CLINIC-TRAINING.md 与 p0-rehearsal-policy.json 中的全部步骤 ID 一一对应，明确告知员工操作规范与绝对禁止行为，防止培训与代码脱节。",
+    "自动化门禁验证：隔离工作树全量 584 项自动化测试（Integration 558 passed / 2 skipped, Doctor Web 26 passed）、全仓 typecheck、ESLint、Prettier、生产构建、敏感日志扫描、部署安全、恢复演练、迁移实验室及合成全流程彩排全绿通过。"
+  ],
+  "unverified_items": [
+    "真实 Medplum/ERPNext/OIDC 生产服务与生产数据未连接（NOT_PROVISIONED），本切片不构成真实平台 INTEGRATION-VERIFIED 或 E2E-VERIFIED。",
+    "D-06A 真实患者、药品、库存或欠款盘点迁移尚未发生，真实数据迁移仍受停止条件限制。",
+    "D-06B 设备型号（打印机/标签机/扫码枪）尚未关闭，本切片不含真实硬件浏览器 E2E 驱动测试。",
+    "D-07 试点人员与观察安排尚未关闭，本切片不构成 ACI-0137 真实试点开启。",
+    "依赖项审计中存在 10 项来自 fastify 依赖链中 fast-uri 的基线既有漏洞公告，属于上游既有依赖，本候选未改动依赖树。",
+    "本独立复核报告为质量与安全验证证据，不构成自动 push origin 或 deploy。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0136.json",
+      "integrity_sha256": "d2bac1f05a47791212dd486a183de892ccc0301f8737ec3193a24d6a0192eddf"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0136.json",
+      "integrity_sha256": "d3992f0117484d65e3cff2c41124bd61fec4a7aee1a6123167f550eb8abc7975"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0136-owner-execution-authorization.json",
+      "integrity_sha256": "4c49968189c8310a4706a0d8070b89bb0f2b362e4d9671bc585cb0ad82cdf975"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0136-self-validation.md",
+      "integrity_sha256": "d8bc3a97e0f386cd367105024fa84f4f19933c0c1ee2d86a01f8504826e1caed"
+    },
+    {
+      "uri": "git://cursor/aci-0136-synthetic-rehearsal-training@857408d645d7e8e9bd93f812212c92ba173d5b44/docs/adr/ADR-025-SYNTHETIC-P0-REHEARSAL-AND-CLINIC-TRAINING.md",
+      "integrity_sha256": "df51426bf686b24b65c2a7beb8ea37257136884ba8f9da8e4d7073ac96a5e42e"
+    },
+    {
+      "uri": "git://cursor/aci-0136-synthetic-rehearsal-training@857408d645d7e8e9bd93f812212c92ba173d5b44/testing/rehearsal/evidence/ACI-0136-synthetic-p0-rehearsal.json",
+      "integrity_sha256": "65c59e2494480d995ed724df50abd3478e9631dd24861672166e4be0c97514cb"
+    }
+  ],
+  "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

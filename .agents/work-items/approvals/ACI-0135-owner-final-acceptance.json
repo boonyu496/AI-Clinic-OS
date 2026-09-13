@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0135",
+  "scope": "ACI-0135 最小迁移/对账工具与回滚验证 independent review VR-013501 PASS 后的项目所有者最终人工验收与迁移回滚评审接受（exact commit 9f48cf6e6fd45b2b2ddcb40d70b180f991c0fbfa）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-08T17:00:00+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "请对ACI-0135进行复审，并且我批准授权，并告诉我下一步做什么",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 是独立复核主体，本文件仅忠实记录项目所有者的明确书面验收决定；验收权属于 project_owner@ai-clinic-os，非由实施者或复核者自行决定。",
+  "candidate_base_commit": "00b8de3e108577eec0226e73233da7a41119bb82",
+  "candidate_commit": "9f48cf6e6fd45b2b2ddcb40d70b180f991c0fbfa",
+  "candidate_tree": "ec22237753279bfeeb11add459059a7f431220ad",
+  "candidate_worktree": "C:/Temp/aci0135-migration-lab",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-013501",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0135-independent-review.json",
+      "integrity_sha256": "296b0ec2ff2e7f7941a8821cb789c351abe7897de52677963b7464ed5b9e7cc3",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 对 cursor@host 提交的 exact commit 9f48cf6 签发 VR-013501 PASS。实施 cursor@host、复核 antigravity@host、审批 project_owner@ai-clinic-os 三主体严格分离成立。",
+    "functional_evidence": "最小迁移/对账工具与合成回滚验证：ADR-024 明确前滚只追加、校验和冲突 fail-closed、故意失败未提交事务回滚（失败表不残留且不进账本）、工作层对账报告缺口且绝不自动修复（autoRepair=false）、单位换算保持运行时许可表不入库、真实数据迁移 STOP_UNTIL_D06A；compose.migration-lab.yml 使用内部网络无宿主端口暴露；run-migration-lab.mjs 在本地 Docker 环境实际执行真实合成 PostgreSQL 17 隔离前滚、幂等重放、故意失败回滚、校验和篡改失败关闭与缺口对账，完全清理临时容器与卷（0 残留）。隔离工作树全量 584 项测试、typecheck、ESLint、Prettier、build 通过。",
+    "evidence_level": "接受 TESTED / ISOLATED_MIGRATION_LAB / independent ValidationReport PASS / OWNER_ACCEPTED；不提升为真实平台 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。",
+    "repository_state": "候选位于隔离分支 cursor/aci-0135-migration-reconcile-rollback@9f48cf6；本指令同时授权本地 ff-only 合入 delivery/dlv00-clean-baseline，不授权 push origin、部署或生产使用。"
+  },
+  "human_gate_acceptance": {
+    "gate_name": "迁移回滚评审",
+    "status": "ACCEPTED",
+    "synthetic_forward_and_replay": true,
+    "synthetic_transaction_rollback": true,
+    "checksum_fail_closed": true,
+    "open_gap_reported_no_auto_repair": true,
+    "real_data_migration_stopped": true,
+    "cleanup_complete": true
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "请对ACI-0135进行复审，并且我批准授权，并告诉我下一步做什么",
+  "boundaries": [
+    "未改写已共享的 0001-0018 迁移，未回填 0004/0005，0014 仍为剂量规格",
+    "工作层对账仅报告缺口，严禁自动修复、合并或覆盖跨系统映射",
+    "单位换算严格保持运行时许可表，禁止作为 SQL 迁移入库",
+    "本工具验证的是开发/测试合成事务回滚，不是生产 cutover 回退或 DOWN 脚本",
+    "真实患者、药品、库存与欠款数据迁移在 D-06A 签字前保持 STOP_UNTIL_D06A 停止",
+    "真实 Medplum/ERPNext/OIDC 生产环境仍处于 NOT_PROVISIONED，不得声称 INTEGRATION-VERIFIED",
+    "本验收不构成 git push origin、部署、上线或生产临床使用授权"
+  ],
+  "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

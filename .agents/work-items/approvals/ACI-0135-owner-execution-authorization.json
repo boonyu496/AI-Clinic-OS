@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0135-EXEC-20260908",
+  "work_item_id": "ACI-0135",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-08T16:38:00+08:00",
+  "authorization_source": "direct project-owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "授权实施",
+  "scope": "实施 MIG-01 最小迁移/对账工具与合成隔离回滚验证。只限 development/test 与无患者数据。不授权真实数据迁移、D-06A 盘点、最终迁移回滚评审接受、push 或部署。",
+  "authorized_actions": [
+    "从 delivery/dlv00-clean-baseline@00b8de3 建立干净隔离候选分支",
+    "新增 scripts/migration-lab 工具、迁移文档、ADR 与质量门禁",
+    "在无患者数据的隔离 PostgreSQL 上验证前滚、幂等、校验和失败关闭、事务回滚与工作层对账报告",
+    "提交本地隔离候选并生成自验证证据"
+  ],
+  "not_authorized": [
+    "不连接、导出或迁移真实患者、Medplum、ERPNext/Marley、OIDC 或生产数据",
+    "不改写已共享的 0001-0018 迁移，不回填 0004/0005",
+    "不自动修复、合并或覆盖跨系统映射差异",
+    "不把合成实验室结果称为生产迁移或 INTEGRATION-VERIFIED",
+    "不做迁移回滚评审最终接受、merge、push origin 或 deploy",
+    "实施者不得对自己的高风险候选做最终验收"
+  ],
+  "final_acceptance_gate": "合成前滚/回滚/对账证据须由非实施者独立复核，并由项目所有者完成人类门禁「迁移回滚评审」。",
+  "integrity_sha256": "a0135e0100000000000000000000000000000000000000000000000000000001"
+}

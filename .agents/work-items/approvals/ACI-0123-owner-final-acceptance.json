@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0123",
+  "scope": "ACI-0123 处方草稿状态机与医生显式签方 independent review VR-012301 PASS 后的项目所有者最终人工验收（exact commit 2524b702239a88228812588038b31d25b3e6034f）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-07T20:00:00+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "批准ACI-0123人工验收并授权合入delivery",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 是独立复核主体，本文件仅忠实记录项目所有者的明确书面验收决定；验收权属于 project_owner@ai-clinic-os，非由实施者或复核者自行决定。",
+  "candidate_base_commit": "92cc74c8228d67fa5759be4c23743c4ce14b8195",
+  "candidate_commit": "2524b702239a88228812588038b31d25b3e6034f",
+  "candidate_tree": "3491cf40f7bd0082a348c04ef9ab95a0cb6016ed",
+  "candidate_worktree": "C:/Temp/aci0123-review-2524b70",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-012301",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0123-independent-review.json",
+      "integrity_sha256": "f12d6d3fb090980fd2e91bddfb481624ff625a914dd90c556329dc2264e834f6",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 对 cursor@host 提交的 exact commit 2524b70 签发 VR-012301 PASS。实施 cursor@host、复核 antigravity@host、审批 project_owner@ai-clinic-os 三主体严格分离成立。",
+    "functional_evidence": "处方草稿状态机与医生显式签方：PUT 保存永不签方；仅 DOCTOR+PHYSICIAN 可签方/拒绝；护士/管理员/AI 签方 403；BLOCKED 不可覆盖；ABSTAINED 须知情确认；审计失败 503 fail-closed；Medplum 幂等同步正式 MedicationRequest；UI 明确区分草稿与签方操作。全量 455 项测试通过，typecheck、ESLint、Prettier、build 全绿。",
+    "evidence_level": "仅接受 TESTED / independent ValidationReport PASS；不提升为 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。",
+    "repository_state": "候选位于隔离分支 cursor/aci-0123-prescription-sign@2524b70；本指令同时授权本地 ff-only 合入 delivery/dlv00-clean-baseline，不授权 push origin、部署或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "批准ACI-0123人工验收并授权合入delivery",
+  "boundaries": [
+    "工作层草稿表不是第二套正式处方，正式临床事实在签方后写入 Medplum MedicationRequest",
+    "护士与管理员无处方签方权限，AI 严禁签方，普通保存绝不签方",
+    "BLOCKED 结果绝对不可覆盖，ABSTAINED 知情签署明确不代表安全通过",
+    "未连接真实 Medplum 外部服务、未在外部 PostgreSQL 实跑 0016 迁移、未跑浏览器 E2E",
+    "正式打印属于 ACI-0124 (D-05)，发药与库存扣减属于后续工作包，本切片不包含",
+    "既有 fast-uri 间接依赖公告仍须独立工单处理",
+    "本验收不构成 git push origin、部署、上线或生产临床使用授权"
+  ],
+  "integrity_sha256": "ae045f97fe26e1dc689443f99bb5d3a70d97a58bc7bbfe6f2d1a4b262e70cdb1"
+}

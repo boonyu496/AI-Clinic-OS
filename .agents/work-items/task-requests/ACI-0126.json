@@ -1,0 +1,153 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "f58267aa-0dc4-4758-a0b3-2da07a548bdc",
+  "work_item_id": "ACI-0126",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "dispense-financial-reconciliation",
+  "correlation_id": "92038b0a-84d0-4f24-be2c-85cc4995a3e8",
+  "causation_id": "ab959f3e-e3ca-4944-91da-53d937f24214",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0126-owner-dispense-policy-authorization.json",
+        "integrity_sha256": "a40ac5d0b4575bcbcd9d83003669e12292678f963bf3c9f007ff2b37ff636cfa",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者批准 ACI-0126 development/test 发药核验制度；本 TaskRequest 只建单，不授权开始写业务代码。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "58c61aae04f738e11e888d73d5ff13d7318ac964b885644752c7b107f1508704"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0126-owner-dispense-policy-authorization.json",
+      "integrity_sha256": "a40ac5d0b4575bcbcd9d83003669e12292678f963bf3c9f007ff2b37ff636cfa",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0126-dispense-policy.json",
+      "integrity_sha256": "2132426eb6810a0e2af5ee003f941de2406853d0a9fedec70f230bd9ee25c3b3",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md",
+      "integrity_sha256": "d4e35f37c0d266059f9f55516d4168f440ef250170a5cceffbdbcea9b885ed4f",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0125.json",
+      "integrity_sha256": "884b550e2fa650840ea57ec9bbd12e8ed37c548a8c009f4f7e99ca770ef3fb91",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0126-CLAIM-AND-EXECUTE",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "owner_claim_and_execute_instruction",
+          "clean_exact_sha",
+          "dispense_policy_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0126-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "dispense_state_machine_tests",
+          "solo_and_nurse_verification_tests",
+          "unsigned_ai_admin_denial_tests",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "建立并领取 DISP-01 的 ACI-0126 受控任务，冻结 SOLO 自助二次核验与护士发药的 fail-closed 制度。当前只完成治理建单和人类门禁落盘；所有者另发领取并开始执行指令后，才签发 superseding TaskRequest 开放发药核验状态机与幂等协调的业务代码路径。",
+  "non_goals": [
+    "当前批次不修改 dispensing domain、authorization、routes、Doctor Web、database 或 migration 业务代码",
+    "不连接真实 ERPNext/Marley，不扣库存、不预留、不创建 MedicationDispense 生产事实",
+    "不实现部分发药、退药、撤销、失败补偿、标签打印或收费",
+    "不把签方当作发药，不让 AI、单独管理员或未签署处方进入发药",
+    "不 merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0126.json",
+    ".agents/work-items/task-requests/ACI-0126.json",
+    ".agents/work-items/human-gates/ACI-0126-dispense-policy.json",
+    ".agents/work-items/approvals/ACI-0126-owner-dispense-policy-authorization.json",
+    ".agents/work-items/handoffs/ACI-0126.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止在所有者另发领取并开始执行指令前修改发药、权限、库存写侧或 Doctor Web 业务代码",
+    "禁止建立绕过二次核验的快捷发药路径",
+    "禁止护士/管理员/AI 签方，禁止 AI 发药，禁止单独管理员发药",
+    "禁止对未签署、AI 草稿、已取消或过期/隔离/召回批次执行正常发药",
+    "禁止在审计失败时把发药标为成功",
+    "禁止实施者对自己的高风险候选做最终验收"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0126-owner-dispense-policy-authorization.json",
+      "integrity_sha256": "a40ac5d0b4575bcbcd9d83003669e12292678f963bf3c9f007ff2b37ff636cfa",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0126-dispense-policy.json",
+      "integrity_sha256": "2132426eb6810a0e2af5ee003f941de2406853d0a9fedec70f230bd9ee25c3b3",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "当前批次：ACI-0126 WorkItem、TaskRequest、发药制度人类门禁、所有者批准记录与 Task Handoff",
+    "领取执行后的 superseding TaskRequest：发药核验状态机、SOLO/护士权限、SELF_DISPENSE_VERIFIED 与 NURSE_DISPENSE_VERIFIED 审计、幂等协调契约",
+    "领取执行后的受控实现不得包含 ACI-0127 的 ERP 扣库/部分发药/退药，除非所有者另行扩大范围"
+  ],
+  "acceptance_criteria": [
+    "发药制度门禁已按交付计划 §7.3 落盘：SOLO 签方后二次核验、护士已签署处方发药、管理员/AI 禁止发药",
+    "本批次未修改发药或库存业务代码",
+    "后续实施必须仅允许 SIGNED 未取消且范围内处方进入核验；未签署/AI 草稿/已取消失败关闭",
+    "SOLO 与护士共用核验步骤，审计码分别为 SELF_DISPENSE_VERIFIED 与 NURSE_DISPENSE_VERIFIED",
+    "过期/隔离/召回/数量不足必须阻断；默认禁止负库存",
+    "审计失败 fail-closed；全量自动化与非实施者独立复核后才可提交所有者验收"
+  ],
+  "fallback": "未另发领取并开始执行指令前保持 STOP_NO_WRITE：不发药、不扣库、不开放新权限。现有手工流程不受影响。",
+  "integrity_sha256": "048ac8bdc90aa80b7d3811f65b585ea3a145eb0534b8722b79c005b660828771"
+}

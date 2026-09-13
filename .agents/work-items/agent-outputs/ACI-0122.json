@@ -1,0 +1,143 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "6c2d8e4f-1a5b-4c90-8d3e-7f6a5b4c3d21",
+  "work_item_id": "ACI-0122",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "integration",
+  "consumer": [
+    "orchestrator",
+    "verification-release"
+  ],
+  "correlation_id": "2f8d4c6a-1b9e-4d70-a3c5-8e1f2a4b6c90",
+  "causation_id": "5a1c9e2b-6d4f-4b80-9c12-3e7a8f0d1b45",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0122-owner-d04-rule-license-authorization.json",
+        "integrity_sha256": "775bae83b3b35f603b3b565cc4c456c5d806dc430837de0c75a845869c80bc51",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者书面指令「上岗执行aci0122」。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "cc987b71ed5bb203f549de79fe6e39f4234c976d9c23c3f99c947c480bce7913"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0122-owner-d04-rule-license-authorization.json",
+      "integrity_sha256": "775bae83b3b35f603b3b565cc4c456c5d806dc430837de0c75a845869c80bc51",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0122.json",
+      "integrity_sha256": "2717b7bf33c619114a40df56f142cfb810900fe258532366854b759dbb5f0ea0",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://docs/adr/ADR-011-DETERMINISTIC-SAFETY-ENGINE-AND-D04-RULE-LICENSE.md",
+      "integrity_sha256": "f04de40accf0880a86ecbadce7d37cdaf2d738f70e086391d7db3176502b17dc",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0122-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "d04_rule_license_decision",
+          "safety_engine_domain_tests",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0122 已在隔离基线 bcd3afe 实现确定性 Safety Engine：第一方空规则包默认全族弃答；合成夹具覆盖过敏/禁忌/相互作用/重复/剂量/年龄/妊娠/肝肾/途径/频次/疗程/专业权限/红旗；POST /v1/prescription-safety/evaluate 仅医师可评估且不签方。全量测试 416+22、typecheck/lint/prettier/build 通过。交由 antigravity@host 独立复核。",
+  "artifacts": [
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0122.json",
+      "integrity_sha256": "2717b7bf33c619114a40df56f142cfb810900fe258532366854b759dbb5f0ea0",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0122-owner-d04-rule-license-authorization.json",
+      "integrity_sha256": "775bae83b3b35f603b3b565cc4c456c5d806dc430837de0c75a845869c80bc51",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0122-before-implementation.json",
+      "integrity_sha256": "d91138580dc5a59fe8fba59bab85b8ce3881d12d9bff4dd391bd6e5457fb80ef",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://docs/adr/ADR-011-DETERMINISTIC-SAFETY-ENGINE-AND-D04-RULE-LICENSE.md",
+      "integrity_sha256": "f04de40accf0880a86ecbadce7d37cdaf2d738f70e086391d7db3176502b17dc",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ADR-011 D-04 第一方版本化规则快照许可",
+    "POST /v1/prescription-safety/evaluate 确定性评估契约",
+    "0015 prescription_safety_evaluation_audit 最小化审计表"
+  ],
+  "risk_and_fallback": "空规则包或上下文不足时 ABSTAINED/BLOCKED，不得 PASS。不把合成夹具当作商业药典。未实现签方。未 push、未部署。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "由独立验证主体 antigravity@host 执行代码复核并签署 ValidationReport",
+      "确认实现主体 cursor@host 与验证主体 antigravity@host 严格主体分离",
+      "确认未引入商业药典、LLM 规则、处方签方或发药"
+    ],
+    "blocked_by": []
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0122-owner-d04-rule-license-authorization.json",
+        "integrity_sha256": "775bae83b3b35f603b3b565cc4c456c5d806dc430837de0c75a845869c80bc51",
+        "classification": "NO_PATIENT_DATA"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/cursor@host",
+      "integrity_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/antigravity@host",
+      "integrity_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "attestation": "实施主体为 cursor@host，验证主体为 antigravity@host。实施者未对自身候选签发验证报告，主体分离严格满足 MULTI-AI-COLLABORATION-PROTOCOL 第 5 节与 AGENTS.md 约束。"
+  },
+  "integrity_sha256": "7fb5eabe01fcbdafa544557484a3b06fbb4c16df72e7ec5f9f4e66b087acb22e"
+}

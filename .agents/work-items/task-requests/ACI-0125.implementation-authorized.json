@@ -1,0 +1,148 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "77a5fde1-36e4-42a8-9b8f-5178681358d6",
+  "work_item_id": "ACI-0125",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "dispense-financial-reconciliation",
+  "correlation_id": "8bf3bd84-198d-4477-a19e-b57989dcaab7",
+  "causation_id": "bf560acc-e864-4b02-8395-cd7a3cff71f4",
+  "supersedes": "repo://.agents/work-items/task-requests/ACI-0125.json",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0125-owner-unit-conversion-authorization.json",
+        "integrity_sha256": "ad6e7cd66f184755cbfde86fb77312270b680bd709c0e21e4ef7dfbe142fd28c",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者批准 ACI-0125 development/test 的 Item 级盒/板/片换算契约和两组相异 SYNTHETIC_TEST_ONLY 比例；真实生产行仍被阻断。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "b5e6531f06a55c89197e304c843ead4c38574886ed48bff747dff92fa2c3251e"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0125-owner-unit-conversion-authorization.json",
+      "integrity_sha256": "ad6e7cd66f184755cbfde86fb77312270b680bd709c0e21e4ef7dfbe142fd28c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0125-unit-conversion-table.json",
+      "integrity_sha256": "28ee6f9684555db96de6501c72cf96885ebc6d5c7317a61192d2df24012e1402",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0125-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "inventory_read_model_tests",
+          "fefo_and_quality_block_tests",
+          "unit_conversion_tests",
+          "independent_validation_report"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0125-PRODUCTION-UOM-ROWS",
+        "when": "BEFORE_PRODUCTION_USE",
+        "approver_role": "PHARMACY_OPERATIONS_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "erp_item_scoped_production_rows",
+          "erpnext_contract_validation",
+          "precision_and_unit-splitting_policy"
+        ]
+      }
+    ]
+  },
+  "objective": "从 delivery/dlv00-clean-baseline@01989bc8fac9446cb4b76e6fa89848d896609b45 的干净隔离工作树实现 ACI-0125：经验证的 ERPNext 批次读 seam、诊所本地日期 FEFO 只读预览，以及 tenant/clinic/ERP Item 范围内 purchase/dispense 来源单位直接到基础库存单位的精确 Decimal 换算。",
+  "non_goals": [
+    "不连接或写入真实 ERPNext/Marley，不把合成比例作为生产数据",
+    "不实现发药、部分发药、退药、预留、库存扣减、收费或标签打印",
+    "不新增护士发药权限或批准 SOLO 自助发药",
+    "不 merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    "services/integration/src/adapters/erpnext/**",
+    "services/integration/src/domain/inventory*.ts",
+    "services/integration/src/ports/erpnext*.ts",
+    "services/integration/src/routes/inventory*.ts",
+    "services/integration/src/app.ts",
+    "docs/04-ERPNEXT-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/adr/**",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止使用全局固定盒/板/片比例、链式换算、单位名称推断、跨 Item 比例复用、二进制浮点或隐式舍入",
+    "禁止在映射缺失/冲突/未生效/过期、Item 不匹配或快照无效时返回可发药或库存足够结论",
+    "禁止让过期、隔离、召回、零数量或基础单位不一致批次进入正常 FEFO 候选",
+    "禁止回退到 LOCAL_MVP 快照并伪称 ERP 事实",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0125-owner-unit-conversion-authorization.json",
+      "integrity_sha256": "ad6e7cd66f184755cbfde86fb77312270b680bd709c0e21e4ef7dfbe142fd28c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0125-unit-conversion-table.json",
+      "integrity_sha256": "28ee6f9684555db96de6501c72cf96885ebc6d5c7317a61192d2df24012e1402",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "ADR-014：ERP 批次 FEFO 与 Item 级单位换算契约",
+    "经 schema 与 tenant/clinic/Item scope 验证的 ERPNext inventory reader port/adapter",
+    "GET /v1/inventory/erp-items/:erpItemCode/fefo-preview 只读路由",
+    "Item 级 purchase/dispense 到 baseStockUnit 的直接精确 Decimal 换算",
+    "覆盖相异盒/板/片比例、失败关闭、质量排除、FEFO、跨范围与 Provider 降级的自动化测试"
+  ],
+  "acceptance_criteria": [
+    "两个合成 Item 使用不同盒/板/片比例，证明不存在全局包装比例或跨 Item 复用",
+    "单位换算只做 sourceUnit 到 baseStockUnit 的直接精确十进制换算；不自动舍入",
+    "缺失、重复冲突、跨 Item、未生效或过期映射返回 UNIT_CONVERSION_NOT_ESTABLISHED，零分配",
+    "FEFO 按诊所本地日期排除已过期、隔离、召回、零量和基础单位不一致批次，并有确定性 tie-breaker",
+    "ERP 响应按不可信输入验证且绑定 tenant/clinic/Item；未配置、无效或过期显式失败",
+    "读路由复用服务端 INVENTORY_STATUS_READ 授权并在跨范围时先于诊所资料/ERP 读取拒绝",
+    "自动化、typecheck、ESLint、触碰文件 Prettier、build 与治理三检通过；全仓基线门禁失败必须如实记录",
+    "由非 codex@vm 主体出具独立 ValidationReport 后方可提交所有者验收"
+  ],
+  "fallback": "任何单位比例、诊所时区、ERP Reader、快照有效性、范围或权限无法确认时停止 FEFO 预览；不预留、不扣库、不发药，继续现有手工流程。",
+  "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

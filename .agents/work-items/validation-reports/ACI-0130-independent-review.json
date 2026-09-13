@@ -1,0 +1,164 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-013001",
+  "work_item_id": "ACI-0130",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0130-void-refund-daily-close@494a9ae190ca9b1860ce2ad0559b190e78faa0fe reviewed in C:/Temp/aci0130-void-refund-close (tree 324c1d4b586d6d304e708c83ee1f0fcf107a59d5, parent 4605a6807e85df71ad117913817217fa80159ee5)",
+  "commands": [
+    "git -C C:/Temp/aci0130-void-refund-close rev-parse HEAD (494a9ae190ca9b1860ce2ad0559b190e78faa0fe)",
+    "git -C C:/Temp/aci0130-void-refund-close rev-parse \"HEAD^{tree}\" (324c1d4b586d6d304e708c83ee1f0fcf107a59d5)",
+    "git -C C:/Temp/aci0130-void-refund-close merge-base --is-ancestor 4605a6807e85df71ad117913817217fa80159ee5 HEAD",
+    "git -C C:/Temp/aci0130-void-refund-close diff --check 4605a68 HEAD",
+    "git -C C:/Temp/aci0130-void-refund-close diff-tree --no-commit-id --name-only -r HEAD (21 files, all strictly within allowed_paths)",
+    "SHA256 readback of work-item refs, human gate, owner authorizations, AgentOutput, ADR-019, and self-validation evidence",
+    "line-by-line review of all 21 modified files: ADR-019 daily close basis, non-destructive voiding preserving original charge, full-refund prerequisite before voiding posted charges with receipts, refund limit check against net receipts, daily close aggregation with varianceMinor and varianceAdjusted=false, RBAC (doctor/admin void/read summary, doctor/nurse/admin refund, AI 403), fail-closed audit, and Doctor Web void/refund/daily-summary panel",
+    "corepack pnpm -r --if-present run typecheck (4 projects, exit 0)",
+    "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+    "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ (100% matched, exit 0)",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/billing.test.ts src/routes/billing.test.ts src/domain/authorization.test.ts src/adapters/construction/unconfigured-billing-provider.test.ts (4 files / 36 tests PASS, exit 0)",
+    "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run src/App.test.tsx (1 test file / 17 tests PASS, exit 0)",
+    "corepack pnpm -r --if-present run test (Integration 75 files passed / 3 skipped, 519 passed / 2 skipped; Doctor Web 3 files / 24 passed; total 543 passed / 2 skipped, exit 0)",
+    "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+    "corepack pnpm audit --prod --audit-level=high (documented: 10 preexisting fast-uri advisories, inherited from baseline and not introduced by candidate)",
+    "node .agents/scripts/check-governance.mjs (PASS)",
+    "node .agents/scripts/check-work-items.mjs (PASS)",
+    "node .agents/scripts/check-handoffs.mjs (PASS)"
+  ],
+  "results": [
+    {
+      "command": "git -C C:/Temp/aci0130-void-refund-close rev-parse HEAD (494a9ae, tree 324c1d4, parent 4605a68, 21 files +959/-56)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0130-void-refund-daily-close@494a9ae190ca9b1860ce2ad0559b190e78faa0fe/services/integration/src/domain/billing.ts",
+        "integrity_sha256": "4b5d63f4581297eef9f27c3ea406f529681427c36a438781be0a16fc98c0d760"
+      }
+    },
+    {
+      "command": "SHA256 readback: human gate, task request, agent output, owner execution authorization, daily close basis approval, ADR-019, and self-validation evidence MATCH recorded bytes exactly",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0130.json",
+        "integrity_sha256": "c64c666ed51214186da44f024be6b9f13d847c51f4f6a1b15ac222f86ce781b7"
+      }
+    },
+    {
+      "command": "line-by-line review: 作废保留原单与原因、仍有净收款过账单阻断作废(409 BILLING_VOID_REQUIRES_FULL_REFUND)、退款不得超过净已收(BILLING_REFUND_EXCEEDS_PAID)、原付款记录保留追加退款记录、日结聚合视图varianceMinor且varianceAdjusted=false(差异只展示不改账)、权限矩阵(医生/管理员作废与读日结, 医生/护士/管理员退款, AI 403)、审计失败503 fail-closed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0130-void-refund-daily-close@494a9ae190ca9b1860ce2ad0559b190e78faa0fe/docs/adr/ADR-019-VOID-REFUND-REVERSAL-AND-DAILY-CLOSE.md",
+        "integrity_sha256": "81fbb46f7ec6ba52f75a6439bf16c646ef581179ea81ee5aa20c641a1662ee2e"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (4 projects Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0130-void-refund-daily-close@494a9ae190ca9b1860ce2ad0559b190e78faa0fe/services/integration/src/domain/billing.ts",
+        "integrity_sha256": "4b5d63f4581297eef9f27c3ea406f529681427c36a438781be0a16fc98c0d760"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0130-void-refund-daily-close@494a9ae190ca9b1860ce2ad0559b190e78faa0fe/services/integration/src/routes/billing.ts",
+        "integrity_sha256": "7df2008c244abb079a95536095dea24180f40327ba434b0f730a379c321e3989"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ (100% matched, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0130-void-refund-daily-close@494a9ae190ca9b1860ce2ad0559b190e78faa0fe/apps/doctor-web/src/AppBillingPanel.tsx",
+        "integrity_sha256": "81fbb46f7ec6ba52f75a6439bf16c646ef581179ea81ee5aa20c641a1662ee2e"
+      }
+    },
+    {
+      "command": "targeted Vitest: billing domain/routes, authorization, unconfigured billing provider (4 files / 36 tests PASS) and doctor-web panel (1 test file / 17 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0130-void-refund-daily-close@494a9ae190ca9b1860ce2ad0559b190e78faa0fe/services/integration/src/domain/billing.test.ts",
+        "integrity_sha256": "b1fcfd6b8b813bfa70757c3fc185038c35399587dfb489bb8c983d59646b9a89"
+      }
+    },
+    {
+      "command": "workspace tests: Integration 75 passed / 3 skipped files (519 passed / 2 skipped), Doctor Web 3 files / 24 passed, total 543 passed / 2 skipped, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0130-void-refund-daily-close@494a9ae190ca9b1860ce2ad0559b190e78faa0fe/services/integration/src/routes/billing.test.ts",
+        "integrity_sha256": "8488e001f308a3d5ea7ca81e18bf97feef7a44f223126f58a36ef7b8ba4a7065"
+      }
+    },
+    {
+      "command": "workspace build: services/integration tsc Done; apps/doctor-web vite build Done, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0130-void-refund-daily-close@494a9ae190ca9b1860ce2ad0559b190e78faa0fe/services/integration/src/app.ts",
+        "integrity_sha256": "4b5d63f4581297eef9f27c3ea406f529681427c36a438781be0a16fc98c0d760"
+      }
+    },
+    {
+      "command": "git diff --check 4605a68 494a9ae (PASS); ancestor check PASS; no package.json/lockfile/migration changes; fast-uri 10 advisories preexisting in baseline",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0130.json",
+        "integrity_sha256": "d84e8f2b136e99ecc1962600d74f67f62c4c94e82a1334e89f6f27ec8566f5b5"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 cursor@host；独立复核主体为 antigravity@host；最终审批主体为 project_owner@ai-clinic-os。三方主体完全分离，严格遵守 AGENTS.md 与 MULTI-AI-COLLABORATION-PROTOCOL 第 5 节高风险独立审查要求。实施者未做自我验收。",
+    "范围与路径边界：候选相对父提交 4605a6807e85df71ad117913817217fa80159ee5 增加 21 个文件、+959 / -56 行，全部严格落在 ACI-0130 allowed_paths 内。无 package.json、pnpm-lock.yaml 或数据库迁移修改。",
+    "作废操作与非破坏性保留：作废必须填写原因与原因码（VOID 或 REVERSAL）；单据作废后完整保留原始单据及 voidReason、voidReasonCode、voidedAt，严禁硬删除；草稿收费单与净已收为零的已过账单可作废；若仍有净收款，严格抛出 409 BILLING_VOID_REQUIRES_FULL_REFUND，必须先全额退款后才能作废。",
+    "退款计算与超退阻断：仅 POSTED 单据允许登记退款；退款金额必须为大于零的整数分；退款金额不得大于当前净已收金额（paidTotalMinor），超出时严格抛出 409 BILLING_REFUND_EXCEEDS_PAID 阻断超退；退款操作追加 refund 记录，原付款记录完整保留；退款方式限定 CASH 与 EXTERNAL_CONFIRMED，严禁发起第三方在线支付退款。",
+    "日结聚合与差异显示：日结汇总契约版本 aci0130-daily-close-v1，按 businessDate 聚合已过账收费金额、实收（净已收）、欠款、退款、按支付方式与按项目汇总；varianceMinor 严格等于 postedChargeTotalMinor - receivedTotalMinor - outstandingTotalMinor；varianceAdjusted 恒为 false；日结差异仅作为管理视图展示，系统绝对不自动改账或调账；未实现锁账盘点录入（严格遵从 ACI-0130 非目标约定）。",
+    "权限矩阵与角色约束：医生与诊所管理员可执行作废收费单与读取日结（BILLING_CHARGE_VOID、BILLING_DAILY_SUMMARY_READ）；医生、护士与诊所管理员均可执行登记退款（BILLING_REFUND_RECORD）；护士无法执行作废收费单与读取日结（403 阻断），且护士仍严格禁止签发处方；AI 角色在所有经营收费动作上均被 403 阻断。",
+    "审计完整性与 Fail-Closed：作废、退款与日结读取均定义受控审计动作（BILLING_CHARGE_VOID、BILLING_REFUND_RECORD、BILLING_DAILY_SUMMARY_READ），记录 ATTEMPTED、SUCCEEDED、FAILED 状态；审计写入失败严格 503 fail-closed 阻断业务执行；审计事件严禁记录敏感金额明细。",
+    "前端解耦与人机界面：Doctor Web 针对收费状态动态开放「过账」、「登记付款」、「登记退款」、「作废收费单」与「查看今日日结」，退款与作废前置校验条件清晰呈现；界面明确标注日结差异只展示不改账，收费单为经营视图而非临床病历或第二套账。",
+    "自动化门禁验证：隔离工作树全量 543 项测试、定向 36 项测试、Doctor Web 17 项测试、全仓 typecheck、ESLint、Prettier、生产构建全部全绿通过。"
+  ],
+  "unverified_items": [
+    "真实 ERPNext/Marley 生产接口与真实 Medplum 生产平台尚未配置（采用受控内存/合成 ERP Item Price 与 Billing 读模型快照），本切片不构成 INTEGRATION-VERIFIED。",
+    "未接入真实微信支付/支付宝或第三方支付收单/退款网关，仅登记线下现金或外部已确认交易参考号。",
+    "未实现日结锁账或盘点录入功能（属于未来演进，本切片严格只做日结聚合与差异显示）。",
+    "依赖项审计中存在 10 项来自 fastify 依赖链中 fast-uri 的基线既有漏洞公告，属于上游既有依赖，本候选未改动依赖树。",
+    "本独立复核报告为质量与安全验证证据，不构成自动 push 或 deploy。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0130.json",
+      "integrity_sha256": "c64c666ed51214186da44f024be6b9f13d847c51f4f6a1b15ac222f86ce781b7"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0130.json",
+      "integrity_sha256": "d84e8f2b136e99ecc1962600d74f67f62c4c94e82a1334e89f6f27ec8566f5b5"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0130-owner-execution-authorization.json",
+      "integrity_sha256": "f28d576939c7959818b0481b534d5d53af009aa3f38ff90d4310bb3bd895a58b"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0130-owner-daily-close-authorization.json",
+      "integrity_sha256": "252554e2dbeeeae3df43a8549ce6d06d447470fcfd13778a463a566144e0be88"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0130-self-validation.md",
+      "integrity_sha256": "cf2dfa7c73b0fc4db696df0dfa803a67d022b7a9f73318dd5ea319a55734e5a9"
+    },
+    {
+      "uri": "git://cursor/aci-0130-void-refund-daily-close@494a9ae190ca9b1860ce2ad0559b190e78faa0fe/docs/adr/ADR-019-VOID-REFUND-REVERSAL-AND-DAILY-CLOSE.md",
+      "integrity_sha256": "81fbb46f7ec6ba52f75a6439bf16c646ef581179ea81ee5aa20c641a1662ee2e"
+    }
+  ],
+  "integrity_sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+}

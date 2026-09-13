@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0130",
+  "scope": "ACI-0130 作废退款冲正与日结聚合 independent review VR-013001 PASS 后的项目所有者最终人工验收（exact commit 494a9ae190ca9b1860ce2ad0559b190e78faa0fe）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-08T12:01:23+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "请对ACI-0130进行复审，并且我批准授权，并告诉我下一步做什么",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 是独立复核主体，本文件仅忠实记录项目所有者的明确书面验收决定；验收权属于 project_owner@ai-clinic-os，非由实施者或复核者自行决定。",
+  "candidate_base_commit": "4605a6807e85df71ad117913817217fa80159ee5",
+  "candidate_commit": "494a9ae190ca9b1860ce2ad0559b190e78faa0fe",
+  "candidate_tree": "324c1d4b586d6d304e708c83ee1f0fcf107a59d5",
+  "candidate_worktree": "C:/Temp/aci0130-void-refund-close",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-013001",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0130-independent-review.json",
+      "integrity_sha256": "31f071f364f7c28ffd7a31882f0ff3dca1f6e5305712cfb4f086241e53717c37",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 对 cursor@host 提交的 exact commit 494a9ae 签发 VR-013001 PASS。实施 cursor@host、复核 antigravity@host、审批 project_owner@ai-clinic-os 三主体严格分离成立。",
+    "functional_evidence": "作废退款冲正与日结聚合：作废须原因与原因码，草稿或净已收为零的过账单可作废，仍有净收款时严格阻断并要求先退款，保留原始单据禁止硬删；退款不得超过净已收，保留原付款记录追加退款记录，限定 CASH 与 EXTERNAL_CONFIRMED 且严禁第三方资金交易；日结按 businessDate 聚合已过账收费、实收、欠款、退款、按支付方式与按项目汇总，差异 varianceMinor 只展示不自动改账（varianceAdjusted 恒为 false）；权限矩阵（医生与管理员可作废与读日结，医生、护士与管理员可退款，AI 403 阻断，护士仍不能签方）；审计失败 503 fail-closed 阻断业务执行。隔离工作树全量 543 项测试、typecheck、ESLint、Prettier、build 通过。",
+    "evidence_level": "仅接受 TESTED / independent ValidationReport PASS；不提升为 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。",
+    "repository_state": "候选位于隔离分支 cursor/aci-0130-void-refund-daily-close@494a9ae；本指令同时授权本地 ff-only 合入 delivery/dlv00-clean-baseline，不授权 push origin、部署或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "请对ACI-0130进行复审，并且我批准授权，并告诉我下一步做什么",
+  "boundaries": [
+    "收费单据是经营记录视图，绝非第二套账或财务报表，严禁硬删除收费、付款或退款记录",
+    "作废必须提供原因并保留原单，草稿或净收为零时方可作废，仍有净收款时严禁直接作废",
+    "退款金额严禁超出当前净已收金额，原付款记录必须完整保留，严禁发起微信/支付宝第三方资金交易",
+    "日结汇总契约版本为 aci0130-daily-close-v1，日结差异只展示，系统严禁自动调账，严禁把未知对账结果标为已平",
+    "医生与管理员可作废与读日结，医生/护士/管理员可办理退款，护士严禁作废或读日结，AI 严格禁止参与经营收费操作，护士仍严禁签发处方",
+    "作废、退款与日结读取审计失败必须 fail-closed 抛出 503",
+    "真实 ERPNext 合成联调环境仍 NOT_PROVISIONED，不得声称 INTEGRATION-VERIFIED",
+    "本验收不构成 git push origin、部署、上线或生产临床使用授权"
+  ],
+  "integrity_sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+}

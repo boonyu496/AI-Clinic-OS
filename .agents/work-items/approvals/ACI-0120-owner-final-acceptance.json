@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0120",
+  "scope": "ACI-0120 音频删除与保留策略、断网离线降级与隐私审查 independent review VR-012001 PASS 后的项目所有者最终人工验收（exact commit 3cb9c7debe8f3bbefc90248f6328fb4f5a55565f）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-07T16:05:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "授权批准",
+  "recording_clerk": "cursor@host",
+  "recording_clerk_note": "cursor@host 是独立复核主体，本文件仅忠实记录项目所有者的明确书面验收决定；验收权属于 project_owner@ai-clinic-os，非由实施者或复核者自行决定。",
+  "candidate_base_commit": "c2a38f8506a3a3822289277f0ddbd472c3d920e4",
+  "candidate_commit": "3cb9c7debe8f3bbefc90248f6328fb4f5a55565f",
+  "candidate_tree": "9e4bfc4945cc172cf5502773f39cfe159783bc4f",
+  "candidate_worktree": "C:/Temp/aci0120-audio-retention",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-012001",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0120-independent-review.json",
+      "integrity_sha256": "0d1edbc1c074b0df020690cef21b15acb83b028d2065e58375c58da633efe8d9",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "cursor@host 对 antigravity@host 提交的 exact commit 3cb9c7d 签发 VR-012001 PASS。实施 antigravity@host、复核 cursor@host、审批 project_owner@ai-clinic-os 三主体严格分离成立。",
+    "functional_evidence": "默认 24 小时音频保留、医生主动 POST /delete-audio、撤回同意级联物理删除、到期 deleteExpiredSessions、capability MANUAL_WORKFLOW_ONLY 与前端手工降级横幅均有测试覆盖；公开 DTO 不返回 patient/storage 标识；全量测试 382 integration + 22 doctor-web passed，typecheck、ESLint、Prettier、build PASS。",
+    "evidence_level": "仅接受 TESTED / independent ValidationReport PASS；不提升为 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。",
+    "repository_state": "候选位于隔离分支 antigravity/aci-0120-audio-retention-privacy@3cb9c7d；本指令同时授权本地 ff-only 合入 delivery/dlv00-clean-baseline，不授权 push origin、部署或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "授权批准",
+  "boundaries": [
+    "Medplum/FHIR 继续作为正式临床事实唯一源；本候选音频为临时非临床事实，不形成第二套病历系统",
+    "D-03 尚未批准，真实 Provider、网络调用与运行时 ASR/LLM 保持锁闭",
+    "真实 IAM/OIDC、对象存储/KMS、浏览器麦克风 E2E、Provider integration 与部署未验证",
+    "到期回收应用方法已验收，生产调度器仍未装配，不得解读为已部署保留作业",
+    "既有 fast-uri 依赖公告仍须独立工单处理，不混入本验收",
+    "本验收不构成 git push origin、部署、上线或生产临床使用授权"
+  ],
+  "integrity_sha256": "e2a21c9e8200f779b93e28aab3d60d90fd71d43c75c948fe8a6f7f44930c56f6"
+}

@@ -17,6 +17,7 @@
 | [09-RBAC-PERMISSIONS.md](./09-RBAC-PERMISSIONS.md)                                               | BASELINE | Stage 02 服务端权限基线                                  |
 | [10-AUDIT-SPEC.md](./10-AUDIT-SPEC.md)                                                           | BASELINE | 审计事件最小字段                                         |
 | [15-DEPLOYMENT.md](./15-DEPLOYMENT.md)                                                           | DRAFT    | 本地开发与未来部署边界                                   |
+| [15-SYNTHETIC-CLOUD-TEST-HOSTS.md](./15-SYNTHETIC-CLOUD-TEST-HOSTS.md)                             | DRAFT    | 两台合成测试云主机：登录、分工、维护（非生产）           |
 | [16-TEST-STRATEGY.md](./16-TEST-STRATEGY.md)                                                     | BASELINE | 分层测试与安全回归                                       |
 | [governance/MULTI-AI-COLLABORATION-PROTOCOL.md](./governance/MULTI-AI-COLLABORATION-PROTOCOL.md) | BASELINE | 多 AI 轮流开发总纲（在岗锁、防脱轨、评审分级、归档规范） |
 | [governance/HANDOFF-PROTOCOL.md](./governance/HANDOFF-PROTOCOL.md)                               | BASELINE | 三层交接协议与执行 AI 身份                               |

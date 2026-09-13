@@ -1,0 +1,132 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "6b7c8d9e-0f1a-4b2c-8d3e-4f5a6b7c8d9e",
+  "work_item_id": "ACI-0121",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "integration",
+  "consumer": ["orchestrator", "verification-release"],
+  "correlation_id": "9c4d2e18-5a67-4b80-8f31-2d9e7c6a5b40",
+  "causation_id": "3e8f1c2a-7b4d-4a91-9e2c-6f0d8a1b3c45",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0121-owner-execution-authorization.json",
+        "integrity_sha256": "39aa6c9dca98b3c280e135cda6611a9f76816fe74ae2452a14ac6703a573e28a",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者书面指令「请继续执行 ACI-0121」。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "c3d4e5f6a7b8091c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b50"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0121-owner-execution-authorization.json",
+      "integrity_sha256": "39aa6c9dca98b3c280e135cda6611a9f76816fe74ae2452a14ac6703a573e28a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0121.json",
+      "integrity_sha256": "7bafcf279018b5e2ea2aff6df4abcc19f2bd5f887b07acf8af3d49c0be68e962",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://docs/adr/ADR-010-DRUG-DOSE-MODEL-AND-MIGRATION-REMAP.md",
+      "integrity_sha256": "a0de84ced493e22362955648de1e6b2bc4416e0b719cf4f9faf54f6088de4418",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0121-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "migration_remap_decision",
+          "drug_dose_domain_tests",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0121 已在隔离基线 3cb9c7d 实现：冻结共享 0004/0005，新增 0014 drug_dose_profile 空表与十进制临床剂量规格读模型；GET /v1/drugs 可附带只读 doseProfile。未改写共享迁移，未实现签方/Safety Engine/ERP 换算。全量测试 392+22、typecheck/lint/prettier/build 与治理三检通过。交由 antigravity@host 独立复核。",
+  "artifacts": [
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0121.json",
+      "integrity_sha256": "7bafcf279018b5e2ea2aff6df4abcc19f2bd5f887b07acf8af3d49c0be68e962",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_record",
+      "uri": "repo://.agents/work-items/approvals/ACI-0121-owner-execution-authorization.json",
+      "integrity_sha256": "39aa6c9dca98b3c280e135cda6611a9f76816fe74ae2452a14ac6703a573e28a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0121-before-implementation.json",
+      "integrity_sha256": "5aae1f41d338d484bfdd7779d0f749a1ef1b41ce7765141ce999fdeaec614aea",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ADR-010 0004/0005 冻结与 0014 剂量规格重排",
+    "GET /v1/drugs 与 GET /v1/drugs/:drugId 可选只读 doseProfile",
+    "drug_dose_profile tenant/clinic 空表迁移"
+  ],
+  "risk_and_fallback": "缺失剂量规格时省略字段；不完整规格失败关闭。不把 LOCAL_MVP 当作 ERP 事实源。未 push、未部署。",
+  "handoff": {
+    "next_agents": ["validation"],
+    "acceptance_conditions": [
+      "由独立验证主体 antigravity@host 执行代码复核并签署 ValidationReport",
+      "确认实现主体 cursor@host 与验证主体 antigravity@host 严格主体分离",
+      "确认 0004/0005 未被改写，且未引入处方签方或 Safety Engine"
+    ],
+    "blocked_by": []
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0121-owner-execution-authorization.json",
+        "integrity_sha256": "39aa6c9dca98b3c280e135cda6611a9f76816fe74ae2452a14ac6703a573e28a",
+        "classification": "NO_PATIENT_DATA"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/cursor@host",
+      "integrity_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/antigravity@host",
+      "integrity_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "attestation": "实施主体为 cursor@host，验证主体为 antigravity@host。实施者未对自身候选签发验证报告，主体分离严格满足 MULTI-AI-COLLABORATION-PROTOCOL 第 5 节与 AGENTS.md 约束。"
+  },
+  "integrity_sha256": "4839cf73dec524ff772088c13ba6cd4f3a7f9812b8906a2d6c26875cbe33970e"
+}

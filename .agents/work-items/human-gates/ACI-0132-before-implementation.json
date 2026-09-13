@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0132-BEFORE-IMPLEMENTATION",
+  "work_item_id": "ACI-0132",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Cursor task to continue completing ACI-0132",
+  "owner_instruction_summary": "继续完成ACI-0132",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "implementation_authorization_scope": "SYNTHETIC_DEVELOPMENT_TEST_ONLY",
+  "required_evidence": [
+    "交付队列人类门禁：设备清单确认。所有者书面指令「继续完成ACI-0132」授权 development/test 实施。",
+    "设备清单绑定 `.agents/work-items/evidence/DLV00-DATA-DEVICE-INVENTORY.md`：设备无关；OS/浏览器通用打印；HID 键盘仿真扫码。不发明诊所型号，不关闭 D-06B。",
+    "前置 ACI-0130 已 ACCEPTED；ACI-0131 已合入交付基线 8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2。",
+    "三主体分离：implementation cursor@host，validation antigravity@host，approval project_owner@ai-clinic-os"
+  ],
+  "device_inventory_bound": {
+    "evidenceUri": "repo://.agents/work-items/evidence/DLV00-DATA-DEVICE-INVENTORY.md",
+    "strategy": "device-agnostic",
+    "printChannel": "BROWSER_OS_PRINT",
+    "scanChannel": "HID_KEYBOARD_WEDGE",
+    "vendorSdkForbidden": true,
+    "d06bRemainsOpen": true,
+    "newStateMachineCap": 0
+  },
+  "opening_receivable_bound": {
+    "origin": "OPENING_RECEIVABLE",
+    "notItemPriceBypass": true,
+    "notSecondLedger": true
+  },
+  "note": "本门禁授权受控设备映射、打印/扫码重试与期初应收导入，不授权绑定具体打印机/扫码枪型号、厂商 SDK、自动发药收费、关闭 D-06B、真实生产连接、push 或生产部署。",
+  "execution_authorization_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0132-owner-execution-authorization.json",
+    "integrity_sha256": "aae4b8378bcbeb3d3b9ca154ca5222833cb6129ebdb1a7d13c351669d9a1a4a2"
+  },
+  "integrity_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+}

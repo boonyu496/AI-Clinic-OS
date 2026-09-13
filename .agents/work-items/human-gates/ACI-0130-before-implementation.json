@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0130-DAILY-CLOSE-BASIS",
+  "work_item_id": "ACI-0130",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Cursor task to claim and execute ACI-0130",
+  "owner_instruction_summary": "领取并执行ACI-0130",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "implementation_authorization_scope": "SYNTHETIC_DEVELOPMENT_TEST_ONLY",
+  "required_evidence": [
+    "交付队列人类门禁：日结口径确认。交付计划 §7.4 已规定日结显示已过账收费、实收、欠款、退款、按支付方式汇总和差异；结账后冲正/补正，禁止硬删。",
+    "前置 ACI-0129 已 ACCEPTED 并已合入交付基线 4605a6807e85df71ad117913817217fa80159ee5。",
+    "三主体分离：implementation cursor@host，validation antigravity@host，approval project_owner@ai-clinic-os"
+  ],
+  "daily_close_bound": {
+    "contractVersion": "aci0130-daily-close-v1",
+    "authoritativeSource": "ERPNEXT_MARLEY_OPERATIONAL_FACTS",
+    "hardDelete": false,
+    "autoAdjustVariance": false,
+    "countedCashLock": false,
+    "wechatAlipayCapture": false,
+    "voidRefundReversal": true
+  },
+  "note": "本门禁授权受控作废/退款/冲正与日结聚合显示，不授权真实 ERP 生产连接、锁账盘点、自动调差、发起第三方支付、push 或生产部署。",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0130-owner-daily-close-authorization.json",
+    "integrity_sha256": "a939d7e59182ebf932fa3101bdd1d61221518f6b3721ecd57a682632dae7f283"
+  },
+  "execution_authorization_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0130-owner-execution-authorization.json",
+    "integrity_sha256": "f28d576939c7959818b0481b534d5d53af009aa3f38ff90d4310bb3bd895a58b"
+  },
+  "integrity_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+}

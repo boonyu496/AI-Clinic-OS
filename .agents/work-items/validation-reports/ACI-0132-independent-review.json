@@ -1,0 +1,150 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-013201",
+  "work_item_id": "ACI-0132",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0132-print-scan-opening-ar@ae15e79fc5e28021c34614619938c10a1411b6d3 reviewed in C:/Temp/aci0132-print-scan-ar (tree 168c4ba357ef590b4eed36c16d9c86700fc1850f, parent 8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2)",
+  "commands": [
+    "git -C C:/Temp/aci0132-print-scan-ar rev-parse HEAD (ae15e79fc5e28021c34614619938c10a1411b6d3)",
+    "git -C C:/Temp/aci0132-print-scan-ar rev-parse \"HEAD^{tree}\" (168c4ba357ef590b4eed36c16d9c86700fc1850f)",
+    "git -C C:/Temp/aci0132-print-scan-ar merge-base --is-ancestor 8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2 HEAD",
+    "git -C C:/Temp/aci0132-print-scan-ar diff --check 8f29cdc HEAD",
+    "git -C C:/Temp/aci0132-print-scan-ar diff-tree --no-commit-id --name-only -r HEAD (34 files, all strictly within allowed_paths)",
+    "SHA256 readback of work-item refs, human gate, owner authorizations, AgentOutput, ADR-021, and self-validation evidence",
+    "line-by-line review of all 34 modified files: ADR-021 device-agnostic print/scan and opening AR import, migration 0018, clinic device mapping only registering generic OS/browser print and HID wedge without vendor SDKs, print job retry not mutating signed prescription/stock/billing facts, barcode scan only returning lookup candidates without auto dispense or charge, opening AR idempotent import with sourceSystem/sourceReferenceId and not bypassing Item Price for regular visits, RBAC matrix (doctor/nurse/admin permissions, AI 403, nurse cannot sign rx), fail-closed audit on all new actions, fail-closed unconfigured provider, and Doctor Web decoupled panels",
+    "corepack pnpm -r --if-present run typecheck (4 projects, exit 0)",
+    "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+    "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ (100% matched, exit 0)",
+    "corepack pnpm -C services/integration test (Integration 82 files passed / 3 skipped, 549 passed / 2 skipped, exit 0)",
+    "corepack pnpm -C apps/doctor-web test (Doctor Web 3 files / 26 passed, exit 0)",
+    "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+    "node .agents/scripts/check-governance.mjs (PASS)",
+    "node .agents/scripts/check-work-items.mjs (PASS)",
+    "node .agents/scripts/check-handoffs.mjs (PASS)"
+  ],
+  "results": [
+    {
+      "command": "git -C C:/Temp/aci0132-print-scan-ar rev-parse HEAD (ae15e79, tree 168c4ba, parent 8f29cdc, 34 files +2444/-9)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0132-print-scan-opening-ar@ae15e79fc5e28021c34614619938c10a1411b6d3/services/integration/src/domain/clinic-ops-devices.ts",
+        "integrity_sha256": "4307a505b3e2a0914902d1f70ffea426f8d87680be4061a9cb3ff2f2be52dc2f"
+      }
+    },
+    {
+      "command": "SHA256 readback: human gate, task request, agent output, owner execution authorization, ADR-021, and self-validation evidence MATCH recorded bytes exactly",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0132.json",
+        "integrity_sha256": "918d7073b3e2b95051b0b0e3ed50941ce4057ef1da3c8773e4716b4edb91a893"
+      }
+    },
+    {
+      "command": "line-by-line review: 设备映射只登记逻辑角色到OS/浏览器打印与HID扫码(拒绝厂商SDK与私有驱动)、打印重试为操作追踪绝不改写已签处方/库存/收费、扫码仅返回录入候选绝不自动发药或划价扣费、期初应收导入幂等绑定来源标识且普通就诊收费仍强制校验Item Price、权限矩阵(医生/护士扫码与重试打印, 管理员配置设备与导入期初应收, AI 403, 护士仍严禁签方)、审计失败503 fail-closed、未配置时生产默认UnconfiguredClinicOpsDeviceProvider且前端安全空态",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0132-print-scan-opening-ar@ae15e79fc5e28021c34614619938c10a1411b6d3/docs/adr/ADR-021-DEVICE-AGNOSTIC-PRINT-SCAN-AND-OPENING-AR.md",
+        "integrity_sha256": "b5c9f3f4d29b0f6919825852513eb74f2f1814987421f1e13e71d2d372e36fa1"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (4 projects Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0132-print-scan-opening-ar@ae15e79fc5e28021c34614619938c10a1411b6d3/services/integration/src/domain/clinic-ops-devices.ts",
+        "integrity_sha256": "4307a505b3e2a0914902d1f70ffea426f8d87680be4061a9cb3ff2f2be52dc2f"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0132-print-scan-opening-ar@ae15e79fc5e28021c34614619938c10a1411b6d3/services/integration/src/routes/clinic-ops-devices.ts",
+        "integrity_sha256": "806a8e84dc248e353597dbe2080a224f3ce37fcba5cead07b51b3a3224b75a13"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ (100% matched, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0132-print-scan-opening-ar@ae15e79fc5e28021c34614619938c10a1411b6d3/apps/doctor-web/src/AppOpsDevicesPanel.tsx",
+        "integrity_sha256": "9b1c7dc4a6825dfa14ca664cfa99d519b782979201997d91dfb858e722cfa6bf"
+      }
+    },
+    {
+      "command": "workspace tests: Integration 82 passed / 3 skipped files (549 passed / 2 skipped), Doctor Web 3 files / 26 passed, total 575 passed / 2 skipped, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0132-print-scan-opening-ar@ae15e79fc5e28021c34614619938c10a1411b6d3/services/integration/src/routes/clinic-ops-devices.test.ts",
+        "integrity_sha256": "f51634b86bb3cb48b8cf97dd5f7a016b80300a7b4587c6b541300976193e6206"
+      }
+    },
+    {
+      "command": "workspace build: services/integration tsc Done; apps/doctor-web vite build Done, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0132-print-scan-opening-ar@ae15e79fc5e28021c34614619938c10a1411b6d3/services/integration/src/app.ts",
+        "integrity_sha256": "959e13a948aeef283296c6a6f44d8b5c9dcfe933d6b04f7a2688009b027d1420"
+      }
+    },
+    {
+      "command": "git diff --check 8f29cdc ae15e79 (PASS); ancestor check PASS; no package.json/lockfile changes; governance scripts PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0132.json",
+        "integrity_sha256": "93a918552646da0ffdfe3bff26e7cb770eebb3e6eb5728175c2e7842e9f17aeb"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 cursor@host；独立复核主体为 antigravity@host；最终审批主体为 project_owner@ai-clinic-os。三方主体完全分离，严格遵守 AGENTS.md 与 MULTI-AI-COLLABORATION-PROTOCOL 第 5 节高风险独立审查要求。实施者未做自我验收。",
+    "范围与路径边界：候选相对父提交 8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2 增加 34 个文件、+2444 / -9 行，全部严格落在 ACI-0132 allowed_paths 内。无 package.json 或 pnpm-lock.yaml 依赖改动。",
+    "设备无关映射边界：严格遵从 ADR-021，诊所设备映射（ops_clinic_device_map）只登记逻辑角色（A4_REPORT、LABEL、RECEIPT、BARCODE_SCANNER）与通道传输类型（BROWSER_PRINT_DIALOG、HID_KEYBOARD_EMULATION），绝不硬编码设备型号，严禁引入厂商私有 SDK 或硬件驱动。",
+    "打印重试与事实源隔离：打印失败重试记录于 ops_print_attempt，属于物理输出操作日志，绝不改写已签发处方、库存扣减过账或已过账收费等既有权威事实。",
+    "扫码录入防自动化越权：HID 扫码通过 POST /v1/ops/barcode-scans 仅返回检索匹配候选（如患者、就诊、处方、发药单、商品代码），严格禁止扫码直接触发自动发药或自动扣款收费。",
+    "期初应收导入边界：POST /v1/billing/opening-receivables 导入历史欠款（POSTED+UNPAID），要求严格的来源系统标识与来源单号以保证幂等重入；该接口仅限期初历史数据迁移，绝不是普通就诊收费对 Item Price 权威价目的旁路，也绝非第二套账本。",
+    "权限矩阵与角色约束：医生与护士可执行打印重试与扫码检索；仅诊所管理员可配置设备映射与导入期初应收（医生/护士 403）；AI 角色全端点 403 严格阻断；护士仍严格禁止签发处方或签署病历。",
+    "审计完整性与 Fail-Closed：设备映射读写、打印任务与重试、扫码尝试以及期初应收导入均纳入审计系统；审计写入失败严格 503 fail-closed 阻断业务并回退；审计事件绝不记录敏感患者明细。",
+    "未配置降级与安全空态：生产路径 server.ts 默认挂载 UnconfiguredClinicOpsDeviceProvider（503 fail-closed）；Doctor Web 前端识别未配置状态展示提示，不编造打印成功或扫码命中。",
+    "自动化门禁验证：隔离工作树全量 575 项测试（Integration 549 passed / 2 skipped, Doctor Web 26 passed）、全仓 typecheck、ESLint、Prettier、生产构建全部全绿通过。"
+  ],
+  "unverified_items": [
+    "真实物理打印机/扫码枪设备与真实 Medplum/ERPNext 生产平台尚未配置（真实环境仍处于 NOT_PROVISIONED 状态），本切片不构成 INTEGRATION-VERIFIED 或 E2E-VERIFIED。",
+    "未关闭 D-06B 设备与集成门禁。",
+    "依赖项审计中存在 10 项来自 fastify 依赖链中 fast-uri 的基线既有漏洞公告，属于上游既有依赖，本候选未改动依赖树。",
+    "本独立复核报告为质量与安全验证证据，不构成自动 push origin 或 deploy。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0132.json",
+      "integrity_sha256": "918d7073b3e2b95051b0b0e3ed50941ce4057ef1da3c8773e4716b4edb91a893"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0132.json",
+      "integrity_sha256": "93a918552646da0ffdfe3bff26e7cb770eebb3e6eb5728175c2e7842e9f17aeb"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0132-owner-execution-authorization.json",
+      "integrity_sha256": "aae4b8378bcbeb3d3b9ca154ca5222833cb6129ebdb1a7d13c351669d9a1a4a2"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0132-self-validation.md",
+      "integrity_sha256": "4ffbd81b3835b6d751131359c37f79ae67d1dcd408b742027a6c6a32a151b2e5"
+    },
+    {
+      "uri": "git://cursor/aci-0132-print-scan-opening-ar@ae15e79fc5e28021c34614619938c10a1411b6d3/docs/adr/ADR-021-DEVICE-AGNOSTIC-PRINT-SCAN-AND-OPENING-AR.md",
+      "integrity_sha256": "b5c9f3f4d29b0f6919825852513eb74f2f1814987421f1e13e71d2d372e36fa1"
+    }
+  ],
+  "integrity_sha256": "44a061893d05ffe25d8f4d12ac88bce692725e9cd9d880e96db01c26fcd6b11a"
+}

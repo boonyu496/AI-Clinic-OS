@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "work_item_id": "ACI-0124",
+  "scope": "ACI-0124 正式门诊处方打印与固定临床安全回归套件 independent review VR-012401 PASS 后的项目所有者最终人工验收（exact commit 01989bc8fac9446cb4b76e6fa89848d896609b45）",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-07T20:54:32+08:00",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "批准ACI-0124人工验收并授权合入delivery",
+  "recording_clerk": "antigravity@host",
+  "recording_clerk_note": "antigravity@host 是独立复核主体，本文件仅忠实记录项目所有者的明确书面验收决定；验收权属于 project_owner@ai-clinic-os，非由实施者或复核者自行决定。",
+  "candidate_base_commit": "2524b702239a88228812588038b31d25b3e6034f",
+  "candidate_commit": "01989bc8fac9446cb4b76e6fa89848d896609b45",
+  "candidate_tree": "40574d96e24d8d5f48425c137b36dcbc9e81a3db",
+  "candidate_worktree": "C:/Temp/aci0124-review-01989bc",
+  "reviewed_reports": [
+    {
+      "report_id": "VR-012401",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0124-independent-review.json",
+      "integrity_sha256": "2d0b614d6e1c0d48ac9843fff8a41ac9e8f26d525dad71f8f54be2e7d125e585",
+      "conclusion": "PASS"
+    }
+  ],
+  "verification_summary": {
+    "independent_validation": "antigravity@host 对 cursor@host 提交的 exact commit 01989bc 签发 VR-012401 PASS。实施 cursor@host、复核 antigravity@host、审批 project_owner@ai-clinic-os 三主体严格分离成立。",
+    "functional_evidence": "正式门诊处方打印与固定临床安全回归套件：派生视图不形成第二病历；仅 SIGNED 可打印；DRAFT/AI/DECLINED/BLOCKED 坚决拒绝；必填字段缺失失败关闭且不编造信息；未登记项目显式标明；ABSTAINED 打印标明签署不代表安全通过；允许护士打印已签署处方但护士无签方权；管理员/AI 打印 403；打印审计失败 503 fail-closed；固定临床安全套件覆盖 12 类场景。全量 472 项测试通过，typecheck、ESLint、Prettier、build 全绿。",
+    "evidence_level": "仅接受 TESTED / independent ValidationReport PASS；不提升为 INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。",
+    "repository_state": "候选位于隔离分支 cursor/aci-0124-prescription-print@01989bc；本指令同时授权本地 ff-only 合入 delivery/dlv00-clean-baseline，不授权 push origin、部署或生产使用。"
+  },
+  "decision": "ACCEPTED",
+  "owner_ruling_quote": "批准ACI-0124人工验收并授权合入delivery",
+  "boundaries": [
+    "打印件是 Medplum MedicationRequest 的派生视图，不持久化为第二套正式处方事实",
+    "未签署处方、AI 草稿或缺少必填字段严禁打印成正式处方",
+    "系统坚决不编造诊所名、患者名、性别、年龄、诊断或医师姓名",
+    "ABSTAINED 规则不足签方打印件明确标明不代表安全通过，禁止宣传为安全通过",
+    "护士允许打印已签署处方但严禁签方，管理员与 AI 严禁打印",
+    "打印失败不回滚已签署处方事实；审计写入失败 503 fail-closed",
+    "发药与库存扣减（ACI-0125/0126）、收费（ACI-0129）属于后续工作包，本切片不包含",
+    "既有 fast-uri 间接依赖公告仍须独立工单处理",
+    "本验收不构成 git push origin、部署、上线或生产临床使用授权"
+  ],
+  "integrity_sha256": "f9d77b0e86bba90bf1d69a79401e426fe5ffd9f2918920a48a784f0fc44e29cf"
+}

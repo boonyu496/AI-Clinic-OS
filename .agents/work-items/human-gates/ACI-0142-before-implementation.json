@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0142-BEFORE-IMPLEMENTATION",
+  "work_item_id": "ACI-0142",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Cursor task to continue executing SEC-01",
+  "owner_instruction_summary": "开始继续执行SECSEC-01",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "implementation_authorization_scope": "SYNTHETIC_DEVELOPMENT_TEST_ONLY",
+  "required_evidence": [
+    "交付队列人类门禁：安全审查签字。所有者书面指令「开始继续执行SECSEC-01」授权 development/test 实施覆盖汇总与日志扫描门禁，不构成生产安全签字。",
+    "编号更正：队列原稿 ACI-0133 已用于 salvage 评估；本实现工单为 ACI-0142。",
+    "前置 OPS-01（ACI-0129~ACI-0132）已 ACCEPTED 并合入 delivery/dlv00-clean-baseline@ae15e79。",
+    "三主体分离：implementation cursor@host，validation antigravity@host，approval project_owner@ai-clinic-os"
+  ],
+  "security_review_bound": {
+    "gateName": "安全审查签字",
+    "thisSlice": "audit-coverage-catalog-and-sensitive-log-scan",
+    "productionSecuritySignOff": false,
+    "tlsBackupPortScanDeferredTo": "ACI-0134",
+    "migrationRollbackDeferredTo": "ACI-0135"
+  },
+  "note": "本门禁授权受控审计覆盖汇总、脱敏运营日志与敏感日志扫描门禁，不授权关闭 TLS/备份/端口扫描遗留、真实生产连接、push 或生产部署。最终验收前仍须独立 ValidationReport。",
+  "execution_authorization_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0142-owner-execution-authorization.json",
+    "integrity_sha256": "f2602faed2c7ea877a9be30a43fb1a929bce1f6d3e8c74f6ad979aebcd2bbd1e"
+  },
+  "integrity_sha256": "a0142e01c0de0000000000000000000000000000000000000000000000000002"
+}

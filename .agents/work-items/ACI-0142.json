@@ -1,0 +1,82 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0142",
+  "title": "ACI-0142 审计覆盖汇总与敏感日志扫描门禁",
+  "construction_phase": "SAFETY",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "iam-audit",
+  "objective": "按已批准的继续执行 SEC-01 指令实现 ACI-0142：汇总既有敏感读写审计覆盖并登记缺口；加入脱敏运营日志与敏感日志扫描门禁；关闭 CHK-06/CHK-10 中属于审计覆盖与普通日志脱敏的遗留。",
+  "non_goals": [
+    "不新开临床或财务状态机",
+    "不实施 TLS/secret、备份恢复或端口扫描",
+    "不实施迁移回滚工具",
+    "不连接真实 Medplum/ERP 生产环境",
+    "不把运营日志当作审计事实源",
+    "不 merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/audit-coverage-catalog*.ts",
+    "services/integration/src/domain/sensitive-log-redaction*.ts",
+    "services/integration/src/observability/**",
+    "services/integration/src/app.ts",
+    "services/integration/src/server.ts",
+    ".agents/scripts/check-sensitive-logs.mjs",
+    "package.json",
+    ".github/workflows/agent-governance.yml",
+    "docs/adr/**",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "把运营日志当作审计或第二套患者记录",
+    "普通日志写入病历正文、证件号、令牌、处方原文或转写",
+    "用日志失败阻断诊疗",
+    "弱化既有审计 fail-closed 测试",
+    "声称生产安全签字或 INTEGRATION-VERIFIED",
+    "实施者对自己的高风险候选做最终验收"
+  ],
+  "acceptance_criteria": [
+    "覆盖目录列出既有敏感读写审计事件、仓储与 fail-closed 测试，缺口有 owner 与停止条件",
+    "敏感日志扫描在含合成 PHI/secret 的夹具上失败，在当前第一方生产源上通过",
+    "运营日志脱敏且 best-effort；审计失败仍 503 fail-closed",
+    "由非实施者出具独立 ValidationReport 后方可提交所有者验收"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0142-owner-final-acceptance.json",
+    "integrity_sha256": "3dc4f49025e062843d81ab6d8408dd07cd0ae859f94e8781e245edabfcaa8aa0"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0142.json",
+    "integrity_sha256": "8010df3484c1fc88fb146803595048ea71b7eab9b71df7611214f31839f64dc3"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0142-owner-execution-authorization.json",
+    "integrity_sha256": "f2602faed2c7ea877a9be30a43fb1a929bce1f6d3e8c74f6ad979aebcd2bbd1e"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0142.json",
+    "integrity_sha256": "fa6691271fe5cfb40dd3e38464e5ae9e775b84aedf4d50cdd02fa7aeb472c6de"
+  },
+  "dependencies": ["ACI-0132"],
+  "notes": "隔离候选 exact commit 1fcf5138b4052f7afe09be7cc3a3ad9286570f44（tree 44414bc7dd24d224894b6a36e6eddec9196d6302）。队列原稿编号 ACI-0133 已用于 salvage 评估。未 push origin，未部署。实施者未自我验收。",
+  "integrity_sha256": "a0142e01c0de0000000000000000000000000000000000000000000000000004",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0142-independent-review.json",
+    "integrity_sha256": "d1c51720d6ccf4f676c4483323d1b3d5b3b303365246aef0086f6526bf0cf478"
+  }
+}

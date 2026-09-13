@@ -1,0 +1,136 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "f06d1ca7-49c4-4c15-b20f-a15014300001",
+  "work_item_id": "ACI-0143",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "iam-audit",
+  "correlation_id": "cfe31d68-e819-4816-bbdd-a15014300002",
+  "causation_id": "f3da1f6b-dc64-4bc0-8450-a15014300003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-execution-authorization.json",
+        "integrity_sha256": "a0143e0100000000000000000000000000000000000000000000000000000001",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者授权执行路线图修复、受控工单和当前基线员工登录代码包重整。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0143a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec01a0d17c0de5ec014301"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-execution-authorization.json",
+      "integrity_sha256": "a0143e0100000000000000000000000000000000000000000000000000000001",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0143-before-implementation.json",
+      "integrity_sha256": "a0143e0100000000000000000000000000000000000000000000000000000002",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0143-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "migration_and_repository_tests",
+          "identity_scope_and_session_revocation_negative_tests",
+          "browser_oidc_pkce_tests",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "从 delivery/dlv00-clean-baseline@482a75a 的干净隔离工作树修复过期路线图，并把历史 ACI-0108 的员工身份生命周期能力选择性重整到当前基线，补齐生产持久身份装配与 Doctor Web 员工 OIDC PKCE 登录代码包。",
+  "non_goals": [
+    "不连接真实 OIDC、Medplum、ERPNext/Marley 或真实数据",
+    "不新增患者账号、自助注册、患者门户或 /patient 路由",
+    "不实现 provider-specific 管理后台、短信或邮件发送",
+    "不签署试点/上线门禁，不 merge、push 或 deploy"
+  ],
+  "allowed_paths": [
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**",
+    "services/integration/migrations/0019*.sql",
+    "services/integration/migrations/0020*.sql",
+    "services/integration/src/adapters/construction/*identity*.ts",
+    "services/integration/src/adapters/oidc/**",
+    "services/integration/src/database/*identity*.ts",
+    "services/integration/src/domain/authorization*.ts",
+    "services/integration/src/domain/*identity*.ts",
+    "services/integration/src/ports/*identity*.ts",
+    "services/integration/src/ports/workspace-access-audit-repository.ts",
+    "services/integration/src/routes/staff-identity*.ts",
+    "services/integration/src/app.ts",
+    "services/integration/src/app.authentication-audit.test.ts",
+    "services/integration/src/config.ts",
+    "services/integration/src/config.test.ts",
+    "services/integration/src/database/workspace-access-audit-repository.ts",
+    "services/integration/src/routes/doctor-workspace.test.ts",
+    "services/integration/src/server.ts",
+    "apps/doctor-web/src/auth/**",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/App.tsx",
+    "apps/doctor-web/src/App.test.tsx",
+    "apps/doctor-web/src/main.tsx",
+    "apps/doctor-web/src/styles.css",
+    "apps/doctor-web/src/vite-env.d.ts",
+    ".env.example",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止信任前端、请求 header 或 IdP group 提供的角色/tenant/clinic/资格",
+    "禁止把访问令牌、刷新令牌、TOTP 明文密钥或邀请原始 token 写入持久浏览器存储、源码、证据或日志",
+    "禁止改写、删除或重编号既有 0001-0018 迁移",
+    "禁止审计失败时放行身份生命周期写入",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0143-owner-execution-authorization.json",
+      "integrity_sha256": "a0143e0100000000000000000000000000000000000000000000000000000001",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "当前化 NEXT-TASK-ROADMAP 与 ACI-0143 治理记录",
+    "0019/0020 员工身份生命周期与跨范围约束迁移",
+    "持久身份域、邀请、会话撤销、TOTP MFA 和审计失败关闭实现",
+    "Doctor Web OIDC Authorization Code + PKCE 登录、callback、退出与 bearer 注入",
+    "自验证证据与待独立复核 exact candidate"
+  ],
+  "acceptance_criteria": [
+    "路线图不再声称仓库无提交/远程，并固定当前基线与真实阻塞",
+    "production_verified 在数据库和 OIDC 配置齐全时装配持久身份域；缺项时继续失败关闭",
+    "邀请单次使用、tenant/clinic 作用域、会话撤销即时生效、MFA 默认关闭且仅服务端开关",
+    "身份生命周期写入与审计同事务，审计失败回滚",
+    "Doctor Web 使用 OIDC Authorization Code + PKCE；访问令牌仅内存保存并通过 Authorization bearer 调用后端",
+    "跨诊所、停用/过期身份、撤销会话、CSRF state、callback error 和未配置状态负向测试通过",
+    "format/lint/typecheck/test/build/治理与敏感日志扫描通过；不得声称真实 IdP E2E 或 PRODUCTION_READY",
+    "由非 codex@host 主体出具独立 ValidationReport 后才能提交所有者接受"
+  ],
+  "fallback": "身份配置、持久仓储、会话或审计任一缺失时 production_verified 保持失败关闭；Doctor Web 显示登录不可用或重新登录，手工诊疗流程不得伪造身份结果。",
+  "integrity_sha256": "a0143e0100000000000000000000000000000000000000000000000000000003"
+}

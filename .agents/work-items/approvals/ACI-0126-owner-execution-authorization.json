@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "approval_id": "ACI-0126-OWNER-EXECUTION-AUTHORIZATION",
+  "work_item_id": "ACI-0126",
+  "scope": "领取并执行 DISP-01 ACI-0126：按已批准的 aci0126-dispense-policy-v1 实现发药核验状态机、SOLO 二次核验、护士发药权限与幂等协调。不授权 ERP 库存扣减、部分发药/退药、标签打印、收费、merge、push 或生产启用。",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-07T23:05:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "领取 ACI-0126 开始执行",
+  "recording_clerk": "cursor@host",
+  "recording_clerk_note": "cursor@host 按所有者书面指令领取实施。实施者不得自我最终验收；独立复核须由 antigravity@host 完成。本授权不是扣库存、merge、push 或生产启用授权。",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "decision": "EXECUTION_AUTHORIZED",
+  "baseline_sha": "6d55ac6576702130e9bda859f093c86ee5604032",
+  "isolated_worktree": "C:/Temp/aci0126-dispense-verify",
+  "isolated_branch": "cursor/aci-0126-dispense-verify",
+  "dispense_policy_contract": "aci0126-dispense-policy-v1",
+  "boundaries": [
+    "仅 SIGNED 未取消且范围内处方可进入发药核验",
+    "SOLO 医生必须在签方后另做发药二次核验并产生 SELF_DISPENSE_VERIFIED",
+    "护士可发已签署处方并产生 NURSE_DISPENSE_VERIFIED，但不得签方",
+    "单独 CLINIC_ADMIN 与 AI 发药禁止；普通管理员设置不得打开该能力",
+    "过期/隔离/召回/数量不足必须阻断；负库存 P0 默认禁止",
+    "审计失败 fail-closed；不得把签方、保存或安全检查当作发药",
+    "本切片不扣库存、不部分发药、不退药、不打印标签",
+    "实施 cursor@host 不得自我最终验收；独立复核须由 antigravity@host 完成",
+    "本授权不是 push、部署或生产临床使用授权"
+  ],
+  "integrity_sha256": "97321f0bc3e4fac43efef9d01af947a66bab8260c089098ec9558f9a934bd221"
+}

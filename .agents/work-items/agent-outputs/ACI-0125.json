@@ -1,0 +1,171 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "6ddf2084-469e-428f-80ce-17eddcf2bae3",
+  "work_item_id": "ACI-0125",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "dispense-financial-reconciliation",
+  "consumer": ["orchestrator", "verification-release"],
+  "correlation_id": "8bf3bd84-198d-4477-a19e-b57989dcaab7",
+  "causation_id": "77a5fde1-36e4-42a8-9b8f-5178681358d6",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0125-owner-unit-conversion-authorization.json",
+        "integrity_sha256": "ad6e7cd66f184755cbfde86fb77312270b680bd709c0e21e4ef7dfbe142fd28c",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者批准 development/test 的 Item 级盒/板/片直接换算和 SYNTHETIC_TEST_ONLY 验收行；生产换算行未授权。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "b5e6531f06a55c89197e304c843ead4c38574886ed48bff747dff92fa2c3251e"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0125-owner-unit-conversion-authorization.json",
+      "integrity_sha256": "ad6e7cd66f184755cbfde86fb77312270b680bd709c0e21e4ef7dfbe142fd28c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0125.implementation-authorized.json",
+      "integrity_sha256": "9926b89ded284f707bcb84f126151d517ea5bd22e88a57eeaed301d7c106d6dc",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0125-self-validation.md",
+      "integrity_sha256": "b5c71918a79c7c37d8eb3dbcd721574c18b1fd6d3e0f6e132ca9da25a453a58c",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0125-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "inventory_read_model_tests",
+          "fefo_and_quality_block_tests",
+          "unit_conversion_tests",
+          "independent_validation_report"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0125-PRODUCTION-UOM-ROWS",
+        "when": "BEFORE_PRODUCTION_USE",
+        "approver_role": "PHARMACY_OPERATIONS_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "erp_item_scoped_production_rows",
+          "erpnext_contract_validation"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "candidate": {
+    "branch": "codex/aci-0125-erp-fefo",
+    "base_commit": "01989bc8fac9446cb4b76e6fa89848d896609b45",
+    "commit": "6d55ac6576702130e9bda859f093c86ee5604032",
+    "worktree": "C:/Temp/aci0125-erp-fefo"
+  },
+  "summary": "ACI-0125 已在隔离基线 01989bc 实现 ERPNext 批次读 seam、Item 级精确盒/板/片等单位换算、诊所本地日期 FEFO 只读预览与受保护 API。两个合成 Item 使用不同包装比例；缺失/冲突/过期/跨 Item 失败关闭。全量测试 Integration 467 + Doctor Web 23、typecheck、ESLint、触碰文件 Prettier、build 通过；交由 antigravity@host 独立复核。",
+  "artifacts": [
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0125.implementation-authorized.json",
+      "integrity_sha256": "9926b89ded284f707bcb84f126151d517ea5bd22e88a57eeaed301d7c106d6dc",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0125-owner-unit-conversion-authorization.json",
+      "integrity_sha256": "ad6e7cd66f184755cbfde86fb77312270b680bd709c0e21e4ef7dfbe142fd28c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0125-self-validation.md",
+      "integrity_sha256": "b5c71918a79c7c37d8eb3dbcd721574c18b1fd6d3e0f6e132ca9da25a453a58c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "git://codex/aci-0125-erp-fefo@6d55ac6576702130e9bda859f093c86ee5604032/docs/adr/ADR-014-ERP-BATCH-FEFO-AND-ITEM-SCOPED-UNIT-CONVERSION.md",
+      "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ADR-014 ERP 批次 FEFO 与 Item 级单位换算",
+    "ErpNextInventoryReader + ValidatedErpNextInventoryReader",
+    "GET /v1/inventory/erp-items/:erpItemCode/fefo-preview",
+    "UNIT_CONVERSION_NOT_ESTABLISHED fail-closed outcome"
+  ],
+  "validation_summary": {
+    "targeted_tests": "3 files / 18 tests PASS",
+    "full_tests": "Integration 467 tests PASS, 2 skipped; Doctor Web 23 tests PASS",
+    "typecheck": "PASS",
+    "eslint": "PASS",
+    "touched_file_prettier": "PASS",
+    "build": "PASS",
+    "full_repo_prettier": "FAIL_PREEXISTING_9_GOVERNANCE_FILES",
+    "dependency_audit": "FAIL_PREEXISTING_FAST_URI_8_HIGH_2_MODERATE"
+  },
+  "risk_and_fallback": "真实 ERP transport 与生产单位换算行均未配置；任何映射、快照、诊所时区、scope 或权限无法确认时停止预览，不预留、不扣库、不发药。未 merge、未 push、未部署。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "由独立验证主体 antigravity@host 对提交 6d55ac6576702130e9bda859f093c86ee5604032 逐文件复核并签署 ValidationReport",
+      "确认 Item 级直接换算不存在全局盒/板/片比例或链式推断",
+      "确认所有不确定与不安全批次均失败关闭且路由只读",
+      "确认未把合成测试提升为真实 ERPNext 集成验证"
+    ],
+    "blocked_by": [
+      "GATE-ACI0125-INDEPENDENT-REVIEW",
+      "真实 ERPNext 合成环境 NOT_PROVISIONED",
+      "生产单位换算行未提供"
+    ]
+  },
+  "approval_status": {
+    "state": "DEVELOPMENT_TEST_GRANTED_PRODUCTION_ROWS_BLOCKED",
+    "safe_default_active": true,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0125-owner-unit-conversion-authorization.json",
+        "integrity_sha256": "ad6e7cd66f184755cbfde86fb77312270b680bd709c0e21e4ef7dfbe142fd28c",
+        "classification": "NO_PATIENT_DATA"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/codex@vm",
+      "integrity_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "construction://principals/antigravity@host",
+      "integrity_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "attestation": "实施主体为 codex@vm，预定验证主体为 antigravity@host。实施者只出具自验证证据，未对自身高风险候选签发 ValidationReport 或最终验收。"
+  },
+  "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

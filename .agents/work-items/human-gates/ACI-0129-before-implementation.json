@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0129-PRICE-SOURCE",
+  "work_item_id": "ACI-0129",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Cursor task to claim and execute ACI-0129",
+  "owner_instruction_summary": "上岗领取执行ACI-0129",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "implementation_authorization_scope": "SYNTHETIC_DEVELOPMENT_TEST_ONLY",
+  "required_evidence": [
+    "交付队列人类门禁：价目来源确认。宪章与 ADR-004 已规定 ERPNext/Marley 是价格唯一事实来源；本门禁禁止本地价目、调用方自报价和二进制浮点。",
+    "前置 ACI-0125 已 ACCEPTED 并已合入交付基线；ACI-0128 已 ACCEPTED，业务主线进入 OPS-01。",
+    "干净隔离基线 8519fd67150d85af741da2b5b75b55b3409dac29",
+    "三主体分离：implementation cursor@host，validation antigravity@host，approval project_owner@ai-clinic-os"
+  ],
+  "price_source_bound": {
+    "contractVersion": "aci0129-erpnext-item-price-v1",
+    "authoritativeSource": "ERPNEXT_MARLEY_ITEM_PRICE",
+    "callerSuppliedUnitPrice": false,
+    "localPriceList": false,
+    "wechatAlipayCapture": false,
+    "voidRefundDailyClose": false
+  },
+  "note": "本门禁授权受控收费单据与付款/欠款，不授权真实 ERP 生产连接、作废/退款/日结、发起第三方支付、push 或生产部署。",
+  "approval_record_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0129-owner-price-source-authorization.json",
+    "integrity_sha256": "de2db5fc391a9ed11254482f9d29b5efc6a7a0019a89beb595e1f8adcd3d9437"
+  },
+  "execution_authorization_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0129-owner-execution-authorization.json",
+    "integrity_sha256": "97a9579298adbdd42158897135926e95c0e5a7081079bd60f2e734fde4d86758"
+  },
+  "integrity_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+}

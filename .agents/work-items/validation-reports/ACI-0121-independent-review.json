@@ -1,0 +1,161 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-012101",
+  "work_item_id": "ACI-0121",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0121-drug-dose-model@bcd3afe325b354fb182ac6fd572b040a1f7b3b2a reviewed in C:/Temp/aci0121-review-bcd3afe (tree 1d4fe8fabbf46b9c724fc04bf97d5a56e991e2fe, parent 3cb9c7debe8f3bbefc90248f6328fb4f5a55565f)",
+  "commands": [
+    "git worktree add --detach C:/Temp/aci0121-review-bcd3afe bcd3afe325b354fb182ac6fd572b040a1f7b3b2a",
+    "git log -1 --stat 3cb9c7debe8f3bbefc90248f6328fb4f5a55565f bcd3afe325b354fb182ac6fd572b040a1f7b3b2a (21 files, +905/-29)",
+    "git merge-base --is-ancestor 3cb9c7debe8f3bbefc90248f6328fb4f5a55565f bcd3afe325b354fb182ac6fd572b040a1f7b3b2a",
+    "git diff --check 3cb9c7debe8f3bbefc90248f6328fb4f5a55565f bcd3afe325b354fb182ac6fd572b040a1f7b3b2a",
+    "SHA256 readback of work-item refs, human gates, ADR-010, AgentOutput artifacts, and 12 code/contract files",
+    "line-by-line review of all 21 modified files; scan for credentials, network calls, SDKs, floating-point units; confirm no lockfile/package.json/0004-0005/app.ts/server.ts changes",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/drug-dose.test.ts src/database/migration-numbering.test.ts src/database/local-drug-catalog-provider.test.ts src/routes/drug-catalog.test.ts",
+    "corepack pnpm -r --if-present run typecheck",
+    "corepack pnpm exec eslint .",
+    "corepack pnpm exec prettier --check .",
+    "corepack pnpm -r --if-present run test",
+    "corepack pnpm -r --if-present run build",
+    "corepack pnpm audit --prod --audit-level=high (documented FAIL: existing fast-uri advisories, not introduced by candidate)",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs"
+  ],
+  "results": [
+    {
+      "command": "git worktree add --detach C:/Temp/aci0121-review-bcd3afe bcd3afe325b354fb182ac6fd572b040a1f7b3b2a (HEAD bcd3afe, tree 1d4fe8f, parent 3cb9c7d, 21 files +905/-29)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0121-drug-dose-model@bcd3afe325b354fb182ac6fd572b040a1f7b3b2a/services/integration/src/domain/drug-dose.ts",
+        "integrity_sha256": "da5be6d551ed22e6cc88fd82a98279600313a57001599890d9b5a611048b2ae1"
+      }
+    },
+    {
+      "command": "SHA256 readback: AgentOutput listed artifacts 3/3 MATCH; work-item task_request/human_gate/agent_output/approval refs MATCH; commit-id string SHA256 f7ea6fe...; 12 code/contract files independently verified",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0121.json",
+        "integrity_sha256": "91a7376a40d89ad1862e26e4d85f729d33a126fc9e58910b5be7e5a0df2fe4e4"
+      }
+    },
+    {
+      "command": "line-by-line review: 0004/0005 frozen; 0014 empty dose profile table with tenant/clinic scope; canonicalizeDecimalAmount strips trailing zeros and rejects floats; whitelist units; optionalDoseProfile omits absent and fails closed on incomplete; no write APIs, no prescriptions, no Safety Engine, no ERP conversion",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0121-drug-dose-model@bcd3afe325b354fb182ac6fd572b040a1f7b3b2a/services/integration/src/database/local-drug-catalog-provider.ts",
+        "integrity_sha256": "02e11e53c265f541568a6d6ee3a5d8decd369ae62b334db76a23422741585d1a"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/drug-dose.test.ts src/database/migration-numbering.test.ts src/database/local-drug-catalog-provider.test.ts src/routes/drug-catalog.test.ts (4 files / 19 passed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0121-drug-dose-model@bcd3afe325b354fb182ac6fd572b040a1f7b3b2a/services/integration/src/domain/drug-dose.test.ts",
+        "integrity_sha256": "ff3d3dad85b16b65f9f7ef28a7a8f219cfc5257671b9345194a17de06e981bea"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (packages/ui, services/integration, apps/doctor-web all Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0121-drug-dose-model@bcd3afe325b354fb182ac6fd572b040a1f7b3b2a/apps/doctor-web/src/api/clinic-api.ts",
+        "integrity_sha256": "2dfc65e3b344aa6e78a308be05792beeb1239df021aade780aa439e0966b6eda"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint . (exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0121-drug-dose-model@bcd3afe325b354fb182ac6fd572b040a1f7b3b2a/services/integration/src/domain/drug-catalog.ts",
+        "integrity_sha256": "dbab891511450e28e98b58f4df8f7ab6649b4624c0a746d54876cf76fa2f4f5b"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run test (integration 57 files / 392 passed / 2 skipped; doctor-web 2 files / 22 passed, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0121-drug-dose-model@bcd3afe325b354fb182ac6fd572b040a1f7b3b2a/services/integration/src/routes/drug-catalog.test.ts",
+        "integrity_sha256": "4c588b0060fc30065ee57929b490d5d98c214f0fd14bacbe01b80f9769b4922f"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check . (All matched files use Prettier code style, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0121-drug-dose-model@bcd3afe325b354fb182ac6fd572b040a1f7b3b2a/docs/05-INTEGRATION-CONTRACT.md",
+        "integrity_sha256": "c5a3599da37b526fe7422824fa26e9219088771c0ec3fb5b094ca660d691d6d0"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://local/cursor/aci-0121-drug-dose-model@bcd3afe325b354fb182ac6fd572b040a1f7b3b2a/services/integration/migrations/0014_create_drug_dose_profile.sql",
+        "integrity_sha256": "03c602a4e961cb8329efce180c409022fde9e444ed77d942acf44f9ecad72af2"
+      }
+    },
+    {
+      "command": "git diff --check 3cb9c7d bcd3afe (no whitespace or conflict-marker errors, exit 0); ancestor check PASS; no package.json/lockfile/app.ts/server.ts changes; sensitive pattern scan (0 violations); governance three checks PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0121.json",
+        "integrity_sha256": "7bafcf279018b5e2ea2aff6df4abcc19f2bd5f887b07acf8af3d49c0be68e962"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 cursor@host；本轮独立复核主体为 antigravity@host（未参与实施）；审批主体为 project_owner@ai-clinic-os。实施者与复核者均严禁自做最终验收，严格遵循 MULTI-AI-COLLABORATION-PROTOCOL 第 5 节与 AGENTS.md 约束。",
+    "编号与迁移冻结：共享迁移 0004_create_drug_catalog_item.sql 与 0005_create_inventory_status_snapshot.sql 保持原状未改写；新空表由 0014_create_drug_dose_profile.sql 承载，外键引用 drug_catalog_item(id)，具备 (tenant_id, clinic_id, drug_catalog_item_id) 唯一约束与数值/单位 CHECK 校验。",
+    "剂量规格模型：规格采用十进制数字字符串（PostgreSQL NUMERIC(18, 6) 存储），禁止二进制浮点（如 1e-3 或 number 类型）；仅允许临床已知强度单位（mg、mcg、g、mL、IU、unit）与发药单位（tablet、capsule、drop、puff、mL、patch、unit），严禁发明 UNKNOWN_UNIT；规格缺失时在读模型中省略 doseProfile，存在不完整规格时拒绝猜测并失败关闭（fail-closed）。",
+    "读模型扩展与边界收敛：GET /v1/drugs 与 GET /v1/drugs/:drugId 可选返回只读 doseProfile；未新增任何写接口；未引入处方草稿、签方状态机、Safety Engine 或 ERP 单位换算。",
+    "前端对齐：Doctor Web 在 clinic-api.ts 中声明 DrugDoseProfile 接口并扩展 DrugCatalogItem；工作台详情页尚未展示剂量规格，留待后续切片渲染。",
+    "范围与依赖：21 个变更文件完全在工单 allowed_paths 内；未修改 package.json、pnpm-lock.yaml、app.ts 或 server.ts；未引入外部网络调用、SDK 或新依赖。"
+  ],
+  "unverified_items": [
+    "真实 PostgreSQL 迁移应用未在外部独立数据库执行（当前处于单元/应用/领域测试验证阶段）。",
+    "剂量规格表 drug_dose_profile 初始为空，目前尚无管理员录入或维护界面/API（需后续工单支持）。",
+    "Doctor Web 尚未在患者接诊面板或药品详情中展示 doseProfile（仅有 API 类型定义）。",
+    "ACI-0123 处方草稿与显式签方、ACI-0125 ERP 换算与发药核销尚未实现。",
+    "corepack pnpm audit --prod --audit-level=high 存在既有 10 项 fast-uri 间接依赖安全公告，未由本候选引入或扩大。",
+    "本报告仅作为独立验证证据，不构成将 bcd3afe 合入 delivery/dlv00-clean-baseline、远程 push、部署或生产使用的授权。最终验收须由项目所有者批准。",
+    "本报告 integrity_sha256 由复核主体按排除 integrity_sha256 后 JSON.stringify(obj, null, 2) + newline 的 SHA256 计算。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0121.json",
+      "integrity_sha256": "91a7376a40d89ad1862e26e4d85f729d33a126fc9e58910b5be7e5a0df2fe4e4"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0121.json",
+      "integrity_sha256": "7bafcf279018b5e2ea2aff6df4abcc19f2bd5f887b07acf8af3d49c0be68e962"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0121-owner-execution-authorization.json",
+      "integrity_sha256": "39aa6c9dca98b3c280e135cda6611a9f76816fe74ae2452a14ac6703a573e28a"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0121-before-implementation.json",
+      "integrity_sha256": "5aae1f41d338d484bfdd7779d0f749a1ef1b41ce7765141ce999fdeaec614aea"
+    },
+    {
+      "uri": "repo://docs/adr/ADR-010-DRUG-DOSE-MODEL-AND-MIGRATION-REMAP.md",
+      "integrity_sha256": "a0de84ced493e22362955648de1e6b2bc4416e0b719cf4f9faf54f6088de4418"
+    },
+    {
+      "uri": "git://local/cursor/aci-0121-drug-dose-model@bcd3afe325b354fb182ac6fd572b040a1f7b3b2a",
+      "integrity_sha256": "f7ea6fe7f8c6474e5732c3eeba09672dc61ad79f33ba8500bfd4a466b8d59b6a"
+    }
+  ],
+  "integrity_sha256": "431ae523c3579bff14438ed56a3a715edcb6f68aa96e4debb3f2b122dcfdf36f"
+}

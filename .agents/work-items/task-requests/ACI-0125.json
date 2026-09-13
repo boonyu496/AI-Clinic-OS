@@ -1,0 +1,169 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "bf560acc-e864-4b02-8395-cd7a3cff71f4",
+  "work_item_id": "ACI-0125",
+  "message_type": "TASK_REQUEST",
+  "producer": "requirements-governance",
+  "consumer": "dispense-financial-reconciliation",
+  "correlation_id": "8bf3bd84-198d-4477-a19e-b57989dcaab7",
+  "causation_id": "9c89ce06-9e1b-4026-975c-c3a0aa579572",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0125-unit-conversion-table.json",
+        "integrity_sha256": "98d06f4f1854dffb3407a68c2b53a5234fba05864b67b7fa3744d924334a1638",
+        "classification": "NO_PATIENT_DATA",
+        "note": "只证明项目所有者已授权领取并建立 ACI-0125；具体单位换算表仍为 AWAITING_OWNER_DECISION，不授权业务实现。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "32764f3dccc1805fe009ac305a27f0a0b69833783d4bf60baece398d6c5108ea"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ERPNext/Marley 是经营事实唯一来源；数量禁止二进制浮点；药品单位换算必须显式、集中、可测。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md",
+      "integrity_sha256": "7425647f1f03368e86df9994f93675c158837b4838d34483da9d449e040e4976",
+      "classification": "NO_PATIENT_DATA",
+      "note": "DISP-01 要求 ERP 批次/效期/FEFO、过期/隔离/召回阻断与单位换算测试。"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/DLV00-SUB-WORK-ITEM-QUEUE.md",
+      "integrity_sha256": "d4e35f37c0d266059f9f55516d4168f440ef250170a5cceffbdbcea9b885ed4f",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0125 队列槽要求 ERP 批次/效期/FEFO 读模型与采购/库存/发药单位换算集中化，实施前人类门禁为单位换算表确认。"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0121.json",
+      "integrity_sha256": "03f1f2b0e7d4f9542da1b8c2b433e7006800992dbc08a1bfea6949b3c6ef231d",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0125 的前置 ACI-0121 已 ACCEPTED；其明确把采购/库存/发药单位换算留给 ACI-0125。"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0125-unit-conversion-table.json",
+      "integrity_sha256": "98d06f4f1854dffb3407a68c2b53a5234fba05864b67b7fa3744d924334a1638",
+      "classification": "NO_PATIENT_DATA",
+      "note": "任务建立已授权；换算表语义、精度、舍入与合成条目尚待批准。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0125-UNIT-CONVERSION-TABLE",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER_AND_PHARMACY_OPERATIONS_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "versioned_unit_conversion_contract",
+          "approved_synthetic_conversion_rows",
+          "precision_and_rounding_policy",
+          "clean_exact_sha"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0125-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "inventory_read_model_tests",
+          "fefo_and_quality_block_tests",
+          "unit_conversion_tests",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "建立并领取 DISP-01 的 ACI-0125 受控任务，先冻结 ERP 批次/效期/FEFO 读模型与采购/库存/发药单位换算的安全边界。当前只完成治理建单和前置人类门禁登记；单位换算表、精度/舍入政策与合成验收条目获批后，才签发 superseding TaskRequest 开放业务代码路径。",
+  "non_goals": [
+    "当前批次不修改 ERP adapter、inventory domain、route、database、migration 或 Doctor Web 业务代码",
+    "不连接真实 ERPNext/Marley，不读写真实库存、药品、价格、患者或处方数据",
+    "不实现发药核验、部分发药、退药、撤销、库存扣减、收费或标签打印",
+    "不根据单位名称、药品名称或常识猜测包装比例",
+    "不直接合入交付分支，不 push origin，不 deploy"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0125.json",
+    ".agents/work-items/task-requests/ACI-0125.json",
+    ".agents/work-items/human-gates/ACI-0125-unit-conversion-table.json",
+    ".agents/work-items/handoffs/ACI-0125.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止在 GATE-ACI0125-UNIT-CONVERSION-TABLE 获批前修改 ERP、库存、FEFO、单位换算或发药业务代码",
+    "禁止使用二进制浮点、隐式舍入、链式换算、跨药品比例复用或名称推断",
+    "禁止把本地快照、合成测试数据或缓存标记为 ERP 事实",
+    "禁止在换算缺失、冲突或过期时返回可发药、可扣库或库存足够结论",
+    "禁止使用过期、隔离、召回或数量不足批次作为正常 FEFO 候选",
+    "禁止前端、非 Integration 服务或本地表持有 ERP 特权凭据或绕过 tenant/clinic 服务端范围",
+    "禁止实施者对自己的高风险候选做最终验收"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://AGENTS.md",
+      "integrity_sha256": "22a30f6257c7894595ccbf8bb4105594de9d3043ec8adc3e679443f99c9f1675",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/04-ERPNEXT-DATA-MODEL.md",
+      "integrity_sha256": "efa6eca8a7ccd2b1547ad0d04632194de33c7a292afc8931fee3e135b572bfc5",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0125-unit-conversion-table.json",
+      "integrity_sha256": "98d06f4f1854dffb3407a68c2b53a5234fba05864b67b7fa3744d924334a1638",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://docs/16-TEST-STRATEGY.md",
+      "integrity_sha256": "27eb7bf3940a7fd1cd736a78d707e27f931e966d6d7c593541e2758c9fa90339",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "当前批次：ACI-0125 WorkItem、TaskRequest、单位换算表前置门禁、Task Handoff 与长期交接记录",
+    "门禁解除后的 superseding TaskRequest：冻结版本、item-scoped 单位映射、十进制精度、舍入、冲突与失效语义",
+    "门禁解除后的受控实现：ERPNext 读 adapter/port、批次/效期/质量状态读模型、确定性 FEFO 预览和集中单位换算 domain",
+    "覆盖多批次/库位、同效期稳定排序、过期/隔离/召回排除、缺失/冲突换算、十进制精度、跨范围拒绝与 provider 降级的自动化测试",
+    "由非 codex@vm 的独立主体逐文件复核并出具 ValidationReport"
+  ],
+  "acceptance_criteria": [
+    "实施前必须有版本化、tenant/clinic/ERP Item 范围的单位换算表、精度/舍入政策与合成验收条目批准记录；本次通用领取指令不满足该门禁",
+    "批次读模型保留 ERP Item、Warehouse/Location、Batch、expiryDate、qualityStatus、可用数量、单位、源版本与 sourceUpdatedAt，不成为第二库存事实源",
+    "FEFO 只对未过期、未隔离、未召回且有正可用量的批次按效期排序；同效期必须有确定性 tie-breaker，但读预览不预留、不扣库、不发药",
+    "单位换算因子使用精确十进制字符串并集中化；不允许二进制浮点、链式换算、名称推断、跨 Item 复用或未批准舍入",
+    "换算映射缺失、冲突、过期、非正或无法精确表示时结构化返回 UNIT_CONVERSION_NOT_ESTABLISHED，不返回可发药结论",
+    "ERP provider 响应按不可信输入验证；未配置、超时、验证失败或过期时显式降级，不回退到 LOCAL_MVP 并伪称 ERP 事实",
+    "所有读取由服务端强制 tenant/clinic/action 授权并携带 correlation_id；普通日志不记录患者或完整处方数据",
+    "全量自动化、typecheck、ESLint、Prettier、build 与治理三检通过，并由非实施主体完成独立复核"
+  ],
+  "fallback": "单位换算表、精度/舍入政策、ERP 读模型响应或授权任一未建立时保持 STOP_NO_WRITE：不做换算、不返回可发药结论、不预留、不扣库；现有处方与手工工作流不受影响。",
+  "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

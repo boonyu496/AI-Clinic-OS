@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0131-BEFORE-IMPLEMENTATION",
+  "work_item_id": "ACI-0131",
+  "state": "IMPLEMENTATION_AUTHORIZED",
+  "approver_role": "PROJECT_OWNER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "decision_boundary": "BEFORE_IMPLEMENTATION",
+  "safe_default": "STOP_NO_WRITE",
+  "authorization_source": "direct project-owner instruction in the current Cursor task to continue executing ACI-0131",
+  "owner_instruction_summary": "继续执行ACI-0131",
+  "task_establishment_authorized": true,
+  "implementation_authorized": true,
+  "implementation_authorization_scope": "SYNTHETIC_DEVELOPMENT_TEST_ONLY",
+  "required_evidence": [
+    "交付队列人类门禁：无。所有者书面指令「继续执行ACI-0131」授权 development/test 实施。",
+    "前置 ACI-0126 与 ACI-0129 已 ACCEPTED；ACI-0130 已合入交付基线 494a9ae190ca9b1860ce2ad0559b190e78faa0fe。",
+    "三主体分离：implementation cursor@host，validation antigravity@host，approval project_owner@ai-clinic-os"
+  ],
+  "today_board_bound": {
+    "contractVersion": "aci0131-today-board-v1",
+    "workViewOnly": true,
+    "secondSourceOfTruth": false,
+    "minimalRefsOnly": true,
+    "followUpOutOfScope": true,
+    "newStateMachineCap": 0
+  },
+  "note": "本门禁授权受控今日任务板投影，不授权把投影当作第二临床/经营事实源、自动随访、真实生产连接、push 或生产部署。",
+  "execution_authorization_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0131-owner-execution-authorization.json",
+    "integrity_sha256": "5e0d46a843a34a96257e4019e6cfc0991637440c9cde63882c373697b3ef0923"
+  },
+  "integrity_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+}

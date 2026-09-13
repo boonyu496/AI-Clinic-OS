@@ -1,0 +1,84 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0146",
+  "title": "ACI-0146 本机合成 ERPNext 库存过账与对账 live 联调",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "dispense-financial-reconciliation",
+  "objective": "复用 ACI-0127 既有库存过账领域编排，实现 ErpNextInventoryWriter 的锁定版本 REST adapter，并在本机 loopback 合成 ERPNext 证明唯一幂等写入、扣减、退回和查询对账。",
+  "non_goals": [
+    "不修改处方签署、发药核验或 FEFO 领域规则",
+    "不实现收费、付款、退款或日结 adapter",
+    "不连接真实或生产 ERPNext/Marley",
+    "不写入真实患者、库存或财务数据",
+    "不 merge、push origin、deploy 或标记 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "services/integration/src/adapters/erpnext/**",
+    "services/integration/src/ports/erpnext-inventory-writer.ts",
+    "services/integration/src/testing/live/**",
+    "services/integration/src/routes/stock-posting*.ts",
+    "infra/docker/erpnext-lab/**",
+    "infra/docker/erpnext-lab.env.example",
+    "docs/04-ERPNEXT-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/15-DEPLOYMENT.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止使用备注文本或进程内缓存冒充 ERP 唯一幂等约束",
+    "禁止返回 POSTED 而未核对 ERP Stock Entry docstatus=1",
+    "禁止记录 API secret、会话 cookie、ERP exc 栈或真实经营数据",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "same scoped operation identity cannot create two ERP Stock Entry documents and payload mismatch is rejected",
+    "submitted Material Issue and Material Receipt are returned as POSTED with an ERP document id",
+    "queryMovement resolves an existing submitted document without mutating stock",
+    "HTTP timeout or unconfirmed submit returns UNKNOWN and never reports POSTED without a submitted ERP document",
+    "local synthetic live test proves batch balance deduct then restore and exact-scope reconciliation",
+    "all secrets remain untracked and ordinary errors/logs omit ERP stack traces and credentials",
+    "candidate remains AWAITING_VALIDATION pending independent review by a non-codex@host principal"
+  ],
+  "safe_default": "PENDING_RECONCILIATION",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0146-owner-final-acceptance.json",
+    "integrity_sha256": "5b12296e36e00e918fc391943a2512dffce1d8ec93e2b1d181794cf10912be39"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0146.json",
+    "integrity_sha256": "e1894bffccecbcde2dcf0f6042f023381a95fb63f0372d2f4f30822317496561"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0146-owner-execution-authorization.json",
+    "integrity_sha256": "da15284748c1fac4394ddcbb918af289f2417df734494a12074d01f968afcfc8"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0146.json",
+    "integrity_sha256": "3a63bf6ae3608c9c2cb369d19e2137b6e057fb93d8594db87d0af586cb8a085f"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0146-independent-review.json",
+    "integrity_sha256": "ebdcf007fe008478de6c5f513c73a4f65b16cb4e265dd5d34cb28c70b3772fb4"
+  },
+  "delivery_merge_authorization_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0146-owner-delivery-merge-authorization.json",
+    "integrity_sha256": "6dec46ddb864d2f4b1553e2ae8e4c813aebc6839bebb7f69155f5165516d41f2"
+  },
+  "dependencies": ["ACI-0127", "ACI-0145"],
+  "notes": "隔离候选由 codex@host 实施完成；antigravity@host 独立复核签发 VR-014601 PASS；项目所有者最终人工验收并授权合入 delivery/dlv00-clean-baseline。ERPNext 仍是库存唯一事实源。未 push、未部署。",
+  "integrity_sha256": "a0146e01c0de0000000000000000000000000000000000000000000000000003"
+}

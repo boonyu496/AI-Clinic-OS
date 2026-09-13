@@ -1,0 +1,182 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-013701",
+  "work_item_id": "ACI-0137",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cursor/aci-0137-paper-continuity-pilot-monitor@4d345db06efbe69ea91456c66e4c6d3b948308a7 (feat aa8b659515954aa2dd489a2985d2fe0c5302b2bf) reviewed in C:/Temp/aci0137-pilot-continuity (tree 24e610e9fc9bf33161cf632e23f87700fe7e9854, parent 857408d645d7e8e9bd93f812212c92ba173d5b44)",
+  "commands": [
+    "git -C C:/Temp/aci0137-pilot-continuity rev-parse HEAD (4d345db06efbe69ea91456c66e4c6d3b948308a7)",
+    "git -C C:/Temp/aci0137-pilot-continuity rev-parse \"HEAD^{tree}\" (24e610e9fc9bf33161cf632e23f87700fe7e9854)",
+    "git -C C:/Temp/aci0137-pilot-continuity merge-base --is-ancestor 857408d645d7e8e9bd93f812212c92ba173d5b44 HEAD (PASS)",
+    "git -C C:/Temp/aci0137-pilot-continuity diff-tree --no-commit-id --name-only -r 857408d645d7e8e9bd93f812212c92ba173d5b44 HEAD (20 files, all strictly within allowed_paths)",
+    "git -C C:/Temp/aci0137-pilot-continuity diff --check 857408d645d7e8e9bd93f812212c92ba173d5b44 HEAD (trailing 2-spaces intentional for hard break in docs/18:3-4 and docs/19:3-4; prettier check 100% matched)",
+    "SHA256 readback of work-item refs, human gate, owner execution authorization, AgentOutput, ADR-026, and self-validation evidence",
+    "line-by-line review of all candidate files: ADR-026 paper continuity and pilot monitor, docs/18-PAPER-CONTINUITY.md, docs/19-PILOT-MONITOR.md, pilot-monitor-policy.json, run-pilot-monitor.mjs, package.json scripts, agent-governance workflow, docs/15, docs/16, docs/README, ADR-INDEX",
+    "corepack pnpm test:pilot-monitor (node infra/operations/pilot-monitor/run-pilot-monitor.mjs --self-test: PASS, 5 paper forms, 15 signals, 5 section 13.1 blocked, pilot start forbidden, real identity rejected, auto-post rejected)",
+    "node infra/operations/pilot-monitor/run-pilot-monitor.mjs (Actual synthetic execution with evidence emission: PASS, wrote ACI-0137-paper-continuity-pilot-monitor.json)",
+    "corepack pnpm -r --if-present run typecheck (4 projects, exit 0)",
+    "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+    "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ infra/ scripts/ testing/ (100% matched, exit 0)",
+    "corepack pnpm -r --if-present run test (Integration 85 passed / 3 skipped, 558 passed / 2 skipped; Doctor Web 3 files / 26 passed; total 584 passed / 2 skipped, exit 0)",
+    "corepack pnpm -r --if-present run build (integration tsc Done; doctor-web vite build Done, exit 0)",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test; node .agents/scripts/check-sensitive-logs.mjs (PASS)",
+    "corepack pnpm validate:deployment-security (PASS)",
+    "corepack pnpm test:recovery-drill (PASS)",
+    "corepack pnpm test:migration-lab (PASS)",
+    "corepack pnpm test:p0-rehearsal (PASS)",
+    "node .agents/scripts/check-governance.mjs (PASS)",
+    "node .agents/scripts/check-work-items.mjs (PASS)",
+    "node .agents/scripts/check-handoffs.mjs (PASS)"
+  ],
+  "results": [
+    {
+      "command": "git -C C:/Temp/aci0137-pilot-continuity rev-parse HEAD (4d345db, tree 24e610e, parent 857408d, 20 files)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0137-paper-continuity-pilot-monitor@4d345db06efbe69ea91456c66e4c6d3b948308a7/infra/operations/pilot-monitor/run-pilot-monitor.mjs",
+        "integrity_sha256": "59ac935d3b4d85334134ff0102be1e7a90cf65eeb6a2885635232268dd19de5d"
+      }
+    },
+    {
+      "command": "SHA256 readback: human gate, task request, agent output, owner execution authorization, ADR-026, and self-validation evidence MATCH recorded bytes exactly",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0137.json",
+        "integrity_sha256": "a94e606f08d4133da8b6cd7148f10f0e4eaf3d326bf5551690f4b6d624107c29"
+      }
+    },
+    {
+      "command": "line-by-line review: ADR-026 明确纸质流程（docs/18）与限量试点监控看板（docs/19）；全量载荷限定为 SYNTHETIC_TEST_ONLY；纸质单据 5 项（PAPER-VISIT/RX/CHARGE/DISPENSE/RECONCILE）恢复后只读人工对账禁止静默覆盖；监控信号 15 项全部可机检；第 13.1 节与 D-07 未签字时启动试点返回 PILOT_START_FORBIDDEN；真实身份证/大陆手机号形态入看板被正则阻断；纸质记录禁止自动过账到正式系统；证据上限严格止步于 TESTED",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0137-paper-continuity-pilot-monitor@4d345db06efbe69ea91456c66e4c6d3b948308a7/docs/adr/ADR-026-PAPER-CONTINUITY-AND-PILOT-MONITOR.md",
+        "integrity_sha256": "c920fde436339941b31013f5cba2e36dbf0c8672fcfba90618c713f6039d11ce"
+      }
+    },
+    {
+      "command": "corepack pnpm test:pilot-monitor (node infra/operations/pilot-monitor/run-pilot-monitor.mjs --self-test: PASS, 5 forms, 15 signals, 5 blocked items, pilot_start_forbidden, real identity rejected, auto-post rejected)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0137-paper-continuity-pilot-monitor@4d345db06efbe69ea91456c66e4c6d3b948308a7/infra/operations/pilot-monitor/pilot-monitor-policy.json",
+        "integrity_sha256": "5f841c1c33722ab79578490a0f14ac61b57f1405a28412e5790f3ae45544fa52"
+      }
+    },
+    {
+      "command": "node infra/operations/pilot-monitor/run-pilot-monitor.mjs (Actual execution with evidence emission: PASS, wrote ACI-0137-paper-continuity-pilot-monitor.json)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0137-paper-continuity-pilot-monitor@4d345db06efbe69ea91456c66e4c6d3b948308a7/infra/operations/pilot-monitor/evidence/ACI-0137-paper-continuity-pilot-monitor.json",
+        "integrity_sha256": "e35226ac027067fd1a8521328c517f3b06a40708e035784394ddbfc9e01ddc5e"
+      }
+    },
+    {
+      "command": "corepack pnpm -r --if-present run typecheck (4 projects Done, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0137-paper-continuity-pilot-monitor@4d345db06efbe69ea91456c66e4c6d3b948308a7/package.json",
+        "integrity_sha256": "236f08a9fbc7492c3093ca2d9894e24efd226a27e0251fb78a5e3fecde0b1fe9"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint . (0 errors 0 warnings, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0137-paper-continuity-pilot-monitor@4d345db06efbe69ea91456c66e4c6d3b948308a7/docs/18-PAPER-CONTINUITY.md",
+        "integrity_sha256": "f7a9a06e486e47ab291cc0d1791edd897befe7da819a951b82bbf374d908568d"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check services/ apps/ docs/ packages/ infra/ scripts/ testing/ (100% matched, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0137-paper-continuity-pilot-monitor@4d345db06efbe69ea91456c66e4c6d3b948308a7/docs/19-PILOT-MONITOR.md",
+        "integrity_sha256": "b0927ae7fabdb5ea16540011dfd18dd56bb785833574b8cce2c925e56c60d8e8"
+      }
+    },
+    {
+      "command": "workspace tests: Integration 85 passed / 3 skipped files (558 passed / 2 skipped), Doctor Web 3 files / 26 passed, total 584 passed / 2 skipped, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0137-paper-continuity-pilot-monitor@4d345db06efbe69ea91456c66e4c6d3b948308a7/package.json",
+        "integrity_sha256": "236f08a9fbc7492c3093ca2d9894e24efd226a27e0251fb78a5e3fecde0b1fe9"
+      }
+    },
+    {
+      "command": "workspace build: services/integration tsc Done; apps/doctor-web vite build Done, exit 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0137-paper-continuity-pilot-monitor@4d345db06efbe69ea91456c66e4c6d3b948308a7/package.json",
+        "integrity_sha256": "236f08a9fbc7492c3093ca2d9894e24efd226a27e0251fb78a5e3fecde0b1fe9"
+      }
+    },
+    {
+      "command": "validate:deployment-security; test:recovery-drill; test:migration-lab; test:p0-rehearsal; test:pilot-monitor (ALL 5 GATES PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "git://cursor/aci-0137-paper-continuity-pilot-monitor@4d345db06efbe69ea91456c66e4c6d3b948308a7/.github/workflows/agent-governance.yml",
+        "integrity_sha256": "3d01665e71465e9c063cf4eb47796d1945d8b8e05b7ee9c43d789ca730a4b791"
+      }
+    },
+    {
+      "command": "governance checks: check-governance (13 agents, 5 schemas PASS), check-work-items (PASS), check-handoffs (PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/task-requests/ACI-0137.json",
+        "integrity_sha256": "ba1367cc528742d991518dd30e9b27eea4bef2c5b3af8b9d712773aa54896fc7"
+      }
+    }
+  ],
+  "coverage": [
+    "职责分离：实施主体为 cursor@host；独立复核主体为 antigravity@host；最终审批主体为 project_owner@ai-clinic-os。三方主体完全独立分离，严格符合 AGENTS.md 与 MULTI-AI-COLLABORATION-PROTOCOL 第 5 节高风险变更独立审查要求。实施者未进行自我验收。",
+    "范围与路径边界：候选相对基线 857408d645d7e8e9bd93f812212c92ba173d5b44 修改 20 个文件，全部严格落在 ACI-0137 allowed_paths 内。未修改既有领域业务逻辑，未引入任何外部 npm 依赖，lockfile 保持未变。",
+    "纸质连续性流程：docs/18-PAPER-CONTINUITY.md 明确系统写失败、审计失败或对账中切入纸质；定义 5 种标准单据（PAPER-VISIT/RX/CHARGE/DISPENSE/RECONCILE），系统恢复后保持只读，对账完成前禁止业务写入；自动 last-write-wins 严禁静默覆盖正式事实；纸质处方仍须经确定性安全检查与医生显式签方，AI 与护士严禁签方；库存遵循 ERP 事务，默认禁止负库存与过期批次发药。",
+    "限量真实试点监控看板：docs/19-PILOT-MONITOR.md 与 infra/operations/pilot-monitor 建立最小运行信号表（15 个信号），载荷严格限制为 SYNTHETIC_TEST_ONLY，身份证号或手机号形态输入被正则严密拦截；当缺少第 13.1 节签字或 D-07 签字时，启动试点返回 PILOT_START_FORBIDDEN；未授权人员禁止将纸质记录自动过账到正式系统；恢复后保留人工对账要求。",
+    "证据上限与门禁保护：证据上限严格标注为 TESTED，不得声称 CONTROLLED_PILOT_READY、INTEGRATION-VERIFIED、E2E-VERIFIED 或 PRODUCTION-READY。第 13.1 节试点启动签字、D-06A、D-06B、D-07 与真实平台仍保持未签署/未关闭。",
+    "自动化门禁验证：隔离工作树全量 584 项自动化测试（Integration 558 passed / 2 skipped, Doctor Web 26 passed）、全仓 typecheck、ESLint、Prettier、生产构建、敏感日志扫描、部署安全、恢复演练、迁移实验室、合成全流程彩排及试点监控自测全绿通过。"
+  ],
+  "unverified_items": [
+    "真实 Medplum/ERPNext/OIDC 生产服务与生产数据未连接（NOT_PROVISIONED），本切片不构成真实平台 INTEGRATION-VERIFIED 或 E2E-VERIFIED。",
+    "D-06A 真实患者、药品、库存或欠款盘点迁移尚未发生，真实数据迁移仍受停止条件限制。",
+    "D-06B 设备型号（打印机/标签机/扫码枪）尚未关闭，本切片不含真实硬件浏览器 E2E 驱动测试。",
+    "D-07 试点人员与观察安排尚未关闭，第 13.1 节试点启动清单尚未完成最终签字，严禁启动真实试点。",
+    "依赖项审计中存在 10 项来自 fastify 依赖链中 fast-uri 的基线既有漏洞公告，属于上游既有依赖，本候选未改动依赖树。",
+    "本独立复核报告为质量与安全验证证据，不构成自动 push origin 或 deploy。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0137.json",
+      "integrity_sha256": "a94e606f08d4133da8b6cd7148f10f0e4eaf3d326bf5551690f4b6d624107c29"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0137.json",
+      "integrity_sha256": "ba1367cc528742d991518dd30e9b27eea4bef2c5b3af8b9d712773aa54896fc7"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0137-owner-execution-authorization.json",
+      "integrity_sha256": "84a97db51de64c1cc6bceb1eeaa3fa13d61d18d47b50e333c9cbfb73af1b6f37"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0137-self-validation.md",
+      "integrity_sha256": "42f0465c5f84a09350e10fc00408da3c5dedf6319482ca59ace2a9e8ee833460"
+    },
+    {
+      "uri": "git://cursor/aci-0137-paper-continuity-pilot-monitor@4d345db06efbe69ea91456c66e4c6d3b948308a7/docs/adr/ADR-026-PAPER-CONTINUITY-AND-PILOT-MONITOR.md",
+      "integrity_sha256": "c920fde436339941b31013f5cba2e36dbf0c8672fcfba90618c713f6039d11ce"
+    },
+    {
+      "uri": "git://cursor/aci-0137-paper-continuity-pilot-monitor@4d345db06efbe69ea91456c66e4c6d3b948308a7/infra/operations/pilot-monitor/evidence/ACI-0137-paper-continuity-pilot-monitor.json",
+      "integrity_sha256": "e35226ac027067fd1a8521328c517f3b06a40708e035784394ddbfc9e01ddc5e"
+    }
+  ],
+  "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

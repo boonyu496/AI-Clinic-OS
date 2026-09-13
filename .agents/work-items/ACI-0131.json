@@ -1,0 +1,87 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0131",
+  "title": "ACI-0131 今日任务板投影",
+  "construction_phase": "DOMAIN",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinic-operations-board",
+  "objective": "按已批准的继续执行指令实现 OPS-01 ACI-0131：今日任务板投影。按租户/诊所/营业日聚合待接诊、待签病历、待签方、待收费、待发药与异常；只保存最小引用，不是第二事实源。",
+  "non_goals": [
+    "不连接真实 ERPNext/Marley 或真实 Medplum 生产环境",
+    "不把投影表标为临床、收费或库存系统的记录源",
+    "不实现待随访",
+    "不新增临床或财务状态机",
+    "不 merge、push origin 或 deploy"
+  ],
+  "allowed_paths": [
+    "services/integration/migrations/**",
+    "services/integration/src/domain/today-task-board*.ts",
+    "services/integration/src/domain/authorization*.ts",
+    "services/integration/src/routes/today-board*.ts",
+    "services/integration/src/ports/**",
+    "services/integration/src/adapters/today-board/**",
+    "services/integration/src/adapters/construction/unconfigured-today-task-board*.ts",
+    "services/integration/src/database/**",
+    "services/integration/src/app.ts",
+    "services/integration/src/server.ts",
+    "apps/doctor-web/src/**",
+    "docs/adr/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "把任务板当作第二套患者记录、账本或库存事实",
+    "向投影表或审计写入病历正文、处方行、金额、药品名或库存数量",
+    "新增临床或财务状态机",
+    "实现待随访",
+    "实施者对自己的高风险候选做最终验收"
+  ],
+  "acceptance_criteria": [
+    "任务板按营业日聚合待接诊、待签病历、待签方、待收费、待发药与异常；只保存最小引用",
+    "投影不是第二临床或经营事实源；关闭项不进入今日板；跨租户/诊所隔离",
+    "医生、护士与管理员可读取；AI 403；审计失败 503 fail-closed",
+    "由非实施者出具独立 ValidationReport 后方可提交所有者验收"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0131-before-implementation.json",
+    "integrity_sha256": "ecb97fad8c21802ae010e594f03980bfeaf1634f0ad86bd2f87dc101f3b915ca"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0131.json",
+    "integrity_sha256": "a970960eaaaee2308b346c48f1d8da30fda20712c6f8d6e2456a69196ba987b0"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0131-owner-execution-authorization.json",
+    "integrity_sha256": "5e0d46a843a34a96257e4019e6cfc0991637440c9cde63882c373697b3ef0923"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0131.json",
+    "integrity_sha256": "c7cb0b831ff4659a98a808c84a0663b8d15e160b9d6699b749b9269e26cc5e2e"
+  },
+  "dependencies": [
+    "ACI-0126",
+    "ACI-0129"
+  ],
+  "notes": "已通过 VR-013101 独立复核（PASS）并获项目所有者最终人工验收与合入授权；候选 exact commit 8f29cdc7b1b980ec31615cac1d4f7fd2a5e5eca2（tree 082fad88855f0c89e93c965ec4eb0929fa356481）已本地 ff-only 合入 delivery/dlv00-clean-baseline。未 push origin，未部署。",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0131-independent-review.json",
+    "integrity_sha256": "63c187461f72aec3ca2affedf5aaf7e6f0929c1930e95d71182cabf898b16d5a"
+  },
+  "integrity_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+}

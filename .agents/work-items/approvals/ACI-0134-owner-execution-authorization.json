@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0134-EXEC-20260908",
+  "work_item_id": "ACI-0134",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-08T15:03:20+08:00",
+  "authorization_source": "direct project-owner instruction in the current Codex task",
+  "owner_instruction_summary": "请上岗执行ACI-0134",
+  "scope": "建立并测试 TLS/secret 生命周期与端口门禁；实现合成隔离备份恢复演练并记录 RPO/RTO。只限 development/test 与无患者数据实验室。",
+  "authorized_actions": [
+    "从 delivery/dlv00-clean-baseline@1fcf513 建立干净隔离候选分支",
+    "修改 infra/**、部署/测试文档、ADR 与质量门禁",
+    "运行 loopback 端口扫描和不含患者数据的本机合成恢复实验室",
+    "提交本地隔离候选并生成阻塞或自验证证据"
+  ],
+  "not_authorized": [
+    "不连接或迁移真实患者、Medplum、ERPNext/Marley、OIDC 或生产数据",
+    "不生成、提交或打印真实证书、私钥、token、数据库口令或备份密钥",
+    "不把合成实验室结果称为生产恢复验证",
+    "不做恢复结果最终接受、生产安全签字、merge、push origin 或 deploy",
+    "实施者不得对自己的高风险候选做最终验收"
+  ],
+  "final_acceptance_gate": "恢复演练实际执行、无 secret 证据、RPO/RTO 结果与清理结果须由非实施者复核，并由项目所有者/安全责任人接受。",
+  "integrity_sha256": "a0134e0100000000000000000000000000000000000000000000000000000001"
+}

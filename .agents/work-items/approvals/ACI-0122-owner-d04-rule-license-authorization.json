@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "PROJECT_OWNER_APPROVAL",
+  "approval_id": "ACI-0122-OWNER-D04-RULE-LICENSE-AUTHORIZATION",
+  "work_item_id": "ACI-0122",
+  "scope": "领取并执行 RX-01 ACI-0122：确定性 Safety Engine 规则层；同时签署 D-04 类规则数据许可。",
+  "approved_by": "AI Clinic OS project owner",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-07T17:10:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "上岗执行aci0122",
+  "recording_clerk": "cursor@host",
+  "recording_clerk_note": "cursor@host 仅按所有者书面指令落盘 D-04 许可边界与实施授权，不是审批主体。",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "decision": "EXECUTION_AUTHORIZED",
+  "d04_decision": {
+    "authorized_rule_source": "FIRST_PARTY_CLINIC_AUTHORED_VERSIONED_SNAPSHOT",
+    "catalog_identity_source": "LOCAL_MVP_DRUG_CATALOG_ADR006",
+    "commercial_licensed_ddi_or_dose_database": "NOT_AUTHORIZED",
+    "llm_generated_rules": "FORBIDDEN",
+    "patient_data_as_shared_knowledge": "FORBIDDEN",
+    "synthetic_test_fixtures": "AUTHORIZED_TEST_ONLY",
+    "versioning": "rulePackId + rulePackVersion + contentHash",
+    "update_frequency": "MANUAL_SNAPSHOT_REPLACEMENT_ONLY",
+    "clinical_maintainer": "project_owner@ai-clinic-os as interim P0 clinical safety owner until a clinic pharmacist is designated",
+    "empty_or_missing_pack": "FAIL_CLOSED_ABSTAIN_NEVER_PASS",
+    "unit_conversion": "NOT_IN_SCOPE_DEFER_ACI0125"
+  },
+  "boundaries": [
+    "禁止引入商业许可药品相互作用/禁忌/剂量数据库或其版权文本",
+    "禁止用 LLM 生成或替代确定性安全规则",
+    "禁止把患者数据写入共享知识、embedding 或规则包",
+    "禁止把空过敏结果解释为无已知过敏",
+    "禁止实现处方草稿状态机、医生签方、发药或 ERP 换算",
+    "规则包缺失、覆盖声明为 NOT_COVERED 或上下文不足时必须结构化弃答，不得返回 PASS",
+    "实施 cursor@host 不得自我最终验收；独立复核须由 antigravity@host 完成",
+    "本授权不是 push、部署、生产临床使用或商业知识许可授权"
+  ],
+  "integrity_sha256": "e2fddad462aa5d564ca36f9a4057e9af930f87173eb4fc752bffadfc6494f7c9"
+}
