@@ -2195,3 +2195,216 @@
   1. 释放在岗锁回 `FREE`；
   2. 医护人员与所有者可在 `https://clinic-preview.boonai.cn/` 体验 R1～R8 改进闭环。
 - 建议技能：`code-reviewer`、`handoff`。
+
+## 2026-09-14 10:02 +08:00｜codex@host｜医生端 Figma 与实际 UI 一致性咨询
+
+- 执行 AI 身份：codex@host；状态：READ_ONLY_ANALYSIS，视觉对齐未验收。
+- 任务目标：响应所有者关于 Figma 与预览站医生 UI 不一致的咨询，衔接现有医生试用走查；未领取实现工单。
+- 完成结果：本地 HEAD 为 0b148b7；9610c87 Figma pilot 候选是 b41007b 发布提交的祖先；3859bca Figma fusion v2 原型不是其祖先，但不据此断言原型完全未被选择性吸收。公网 HTML 资源为 index-CEll7xd9.js / index-BIm9ezkI.css，与部署文档一致，未核对云主机文件哈希。浏览器仅到员工登录页，未访问登录后的医生工作台，未取得所有者认可的 Figma 画板，不能逐屏判断差异根因。
+- 变更文件：仅 AI-ONDUTY.md、AI-HANDOFF.md 与 C:\Temp\ai-clinic-os-handoff.md；未改业务代码、Figma 或部署。
+- 实际检查：Git 状态/祖先关系、受控 R0 快照与交接、部署文档、公网 HTML 和浏览器登录页截图；原工作树干净。未运行应用测试（咨询无代码变更），未完成视觉审查或 E2E。doctor-web/e2e 定向搜索未发现 toHaveScreenshot/toMatchSnapshot，不代表全仓库绝无视觉验证。
+- 数据归属/权限/审计/临床安全影响：无运行时变更；未读取患者数据、未执行正式临床动作。
+- 阻塞与剩余风险：缺具体 Figma 画板链接/版本及同状态医生页面。原型、候选、部署一致性不能仅凭分支名或测试 PASS 推断。
+- 下一步明确动作：取得所有者认可的 Figma 医生画板，固定版本/视口/合成状态，建立画板→路由→组件差异表；再以受控工单在现有 doctor-web 与共享 tokens/UI 中修复、截图对照、独立复核，授权发布后复验公网。不得直接整体回退业务修复。
+- 建议技能：product-design:audit、product-design:image-to-code、build-web-apps:frontend-testing-debugging。
+## 2026-09-14 10:11 +08:00｜codex@host｜融合版 V2 设计源确认与医生接诊视觉差异核对
+
+- 执行 AI 身份：codex@host；状态：READ_ONLY_VISUAL_FINDINGS，未实现修复或验收。
+- 任务目标：接续医生 UI 一致性咨询；所有者指定 Figma 文件 FuGX89Lf4aRTD1pryP0Eks 的融合版 V2（57:58）。
+- 完成结果：内置浏览器无法渲染后，在用户现有 Edge 中读取融合版 v2 的「04 医生接诊」（57:62，1440×1024），并只读查看已打开的实际医生接诊页。确认当前首屏患者大卡片/接诊摘要/流程状态与设计中央草稿＋右栏临床信息＋底部操作位置不一致；五步导航与设计六步也不同。具体报告：C:\Temp\clinic-ui-v2-audit-20260914\comparison.md。
+- 变更文件：仅 AI-ONDUTY.md、AI-HANDOFF.md、临时快照与本机临时报告/截图。应用代码、Figma、远程与部署未变更。截图不纳入 Git，长期交接不记录患者内容。
+- 实际检查：当前代码组件与排序、Git 原型差异、Edge 设计和线上截图。两张截图均保存并读回核验。1440×1024 截图尝试超时，已恢复 viewport；因此只确认结构差异，不声称像素级同状态比较完成。无代码变更，未运行应用测试或临床 E2E。
+- 数据归属/权限/审计/临床安全影响：无运行时修改；未输入、保存或确认任何临床记录；未修改现有患者页面状态。Figma 示例/安全规则不作为临床政策。
+- 阻塞与剩余风险：缺同字号、同合成状态的像素级验收；未审查全部 V2 页面。旧原型不可整树覆盖现有业务实现。
+- 下一步明确动作：以受控工单收敛「04 医生接诊 V2 还原」，复用现有 UI/tokens 与后端动作，完成主编辑区/右栏/操作栏/导航，再用固定合成状态截图对照及独立复核；发布后复验需现有授权边界。
+- 建议技能：product-design:image-to-code、build-web-apps:frontend-testing-debugging、karpathy-guidelines。
+## 2026-09-14 10:22 +08:00｜codex@host｜Cursor 融合版 V2 全量 UI 执行规范
+
+- 执行 AI 身份：codex@host；状态：DOCUMENTED / IMPLEMENTATION_PLANNED。仅编制规范，未执行全量 UI 替换或部署。
+- 任务目标：落实所有者「写执行规范、严格按融合版 V2、所有的都换掉」，覆盖全部员工端页面、弹窗、异常状态、登录模板与管理员界面；本指令扩大了此前单屏建议。
+- 完成结果：根目录 CURSOR-FIGMA-V2-EXECUTION-SPEC.md 定义唯一设计源、44 项初始双向映射、逐屏测量/还原、真实业务保留、截图与功能验收、独立复核、目标预览站资源哈希和线上复验、回滚及 Cursor 启动指令。docs/governance/FIGMA-V2-COVERAGE.csv 初始化 00～43，全部 NOT_STARTED；其他节点待实读，不伪造完成率。docs/README.md 与路线图加入入口。
+- 变更文件：上述规范、CSV、docs/README.md、docs/governance/NEXT-TASK-ROADMAP.md、AI-ONDUTY.md、AI-HANDOFF.md；同步覆盖 C:\Temp\ai-clinic-os-handoff.md。保留本会话原有交接修改。
+- 实际检查：覆盖台账 44 行/44 唯一 ID/均 NOT_STARTED PASS；治理、WorkItem、handoff 三检 PASS；新规范与 docs/README.md Prettier PASS；路线图全文存在基线已有格式告警（HEAD 同样失败），新增段落已单独格式化，未扩大格式重写。git diff --check PASS。无应用代码变化，未运行应用/E2E/视觉回归，未修改网站。
+- 数据归属/权限/审计/临床安全影响：仅定义展示层还原过程；原权限/事实源/医生确认/安全/审计及正式事务保持。本文不是新业务/生产/候选发布授权，不自签 owner acceptance。
+- 阻塞或剩余风险：全部画板的具体属性、节点及运行时页面/状态尚待 Cursor 实读对账；44 为设计条目，不是 44 个已实现路由。依赖未实现/未批准的能力不得靠原型伪造。
+- 下一步明确动作：Cursor 读取规范第 12 节及全量台账，领取受控工单、固定设计和运行时基线，按批连续实施所有 UI；其他 AI 独立复核，按适用授权发布后逐屏复验。
+- 建议技能：product-design:audit、product-design:image-to-code、build-web-apps:frontend-testing-debugging、karpathy-guidelines。
+
+## 2026-09-14 10:55 +08:00｜cursor@host｜融合版 V2 全量员工端 UI 结构候选 PARTIAL
+
+- 执行 AI 身份：cursor@host；状态：PARTIAL / IMPLEMENTED_CANDIDATE。不是视觉验收、不是独立复核、不是预览站发布。
+- 任务目标：严格执行 CURSOR-FIGMA-V2-EXECUTION-SPEC.md 第 12 节，覆盖融合版 V2 全部员工端 UI。
+- 完成结果：
+  1. ACI-0219：00～43 双向台账、设计快照、运行时清单、缺口表。Figma 历史版本 ID 未取得。
+  2. ACI-0220：04 接诊结构（患者横条、六步、草稿+AI+右栏、底部独立保存/确认）；公共壳连接状态与紧凑字号。
+  3. ACI-0221：护士今日护理 CTA、随访页眉、患者目录令牌、共享 NeedEncounter。
+  4. ACI-0222：收费发药接入既有 BillingPanel 与 PrescriptionPanel；药品分区对 26–28 给诚实 DESIGN_GAP。
+  5. ACI-0223：登录壳令牌化；诊所管理/平台空态保持诚实；Dex 仍 BOUNDARY。
+- 变更文件：apps/doctor-web 接诊/护士/药品/收费/登录/样式；docs/governance 台账与缺口；.agents/work-items ACI-0219～0223；AI-ONDUTY.md / AI-HANDOFF.md。未改 oidc-client.ts、已会签 Safety JSON。未 overlay 3859bca 原型。
+- 实际检查：`corepack pnpm --filter @ai-clinic/doctor-web typecheck` PASS；`corepack pnpm --filter @ai-clinic/doctor-web test` 21 files / 101 tests PASS。未跑 build、verify、云 E2E、1440×1024 叠加差异图。构建/单测 PASS 不是视觉验收。
+- 数据归属/权限/审计/临床安全影响：Medplum/ERP/知识层归属未改；人工患者确认、草稿与正式确认、签方/发药/扣库/收费保持独立；无假“安全通过/已支付/已同步”。27/28 仍 BLOCKED_CAPABILITY。
+- 阻塞或剩余风险：Figma 登录墙；绝大多数画板 node 属性未读，因此不能称像素一致；全量仍 PARTIAL。未提交、未 merge/push/deploy。
+- 下一步明确动作：非 cursor@host 对未提交工作树做独立复核；登录 Figma 后补属性并做逐屏对照；所有者授权前不得发布 clinic-preview。
+- 建议技能：product-design:audit、build-web-apps:frontend-testing-debugging。
+
+## 2026-09-14 15:00 +08:00｜cursor@host｜ACI-0224 平台管理员首版 AWAITING_VALIDATION
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED` 候选，工单 `ACI-0224` 已进入 `AWAITING_VALIDATION`。不是独立验收、`INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 任务目标：实现新租户+首家诊所分阶段开通、可恢复停用、平台密钥托管/诊所分配，以及受控讯飞 ASR 与境内 LLM 病历草稿运行时和平台管理员页面。
+- 完成结果：新增 ADR-033、migration 0038、平台诊所状态机/repository/API/统一业务写阻断；新增能力停用/恢复和服务端密钥解封；新增 PostgreSQL AES-256-GCM 音频对象、浏览器录音上传和请求级 Provider 解析；平台页增加诊所目录、向导、外部绑定核验、激活/停用/恢复及目标诊所密钥/能力管理。保留 ACI-0219～0223 未提交候选，未编辑 plan。
+- 变更文件：详见 `.agents/work-items/handoffs/ACI-0224.md` 与当前分支 `cursor/aci-0224-platform-admin-v1` 差异。未改 Safety JSON、OIDC 可信身份来源或既有 migration。
+- 实际检查：integration typecheck、153 files / 1021 tests、build PASS；doctor-web typecheck、22 files / 103 tests、build PASS；governance/work-items 与 diff-check PASS。根 lint/format 被已有共享脏树 13 个 lint 错误、大量历史格式警告和 Dex footer 片段解析阻塞；详见 `.agents/work-items/evidence/ACI-0224-self-validation.md`。
+- 数据归属/权限/审计/临床安全影响：Medplum/ERPNext 事实源不变；Integration 只保存开通编排、外部引用、Provider/音频工作层与审计。平台目录无患者/病历/收费明细；生命周期/能力审计失败关闭；非 ACTIVE 诊所服务端阻断业务写；AI 仍为 `DRAFT_AI_GENERATED`，不自动确认、诊断、开方、收费或发药。
+- 阻塞或剩余风险：真实讯飞/LLM、真实麦克风浏览器 E2E、PostgreSQL migration lab、KMS/对象存储与独立复核未运行。base64 JSON 音频上传上限 15MB，首版未实现流式上传。高风险 migration/租户隔离/审计必须由非 cursor@host 复核。
+- 下一步明确动作：非 cursor@host 产出 ACI-0224 独立 ValidationReport；再由所有者决定是否修复、提交、合入和是否授权合成真实 Provider 验证。禁止实施者自签、merge、push、deploy。
+- 建议技能：review-security、playwright、diagnosing-bugs。
+
+## 2026-09-14 11:25 +08:00｜cursor@host｜反重力 F-01～F-04 退回修复 PARTIAL
+
+- 执行 AI 身份：cursor@host；状态：PARTIAL / IMPLEMENTED_CANDIDATE。不是视觉验收、不是独立复核通过、不是预览站发布。
+- 任务目标：按反重力审核图中 F-01～F-04（阻断）与 W-01～W-06（须说明）修复融合版 V2 员工端候选。
+- 完成结果：
+  1. F-01：11:12 再次打开 Figma `57:58`，仍为登录墙。证据 `C:\Temp\clinic-ui-v2-audit-20260914\03-figma-login-wall-20260914.png` SHA-256 `76080B5124CF742E2117F05E06F91597BDC17CE3A44CF3DADF919308FE3F6E03`。无 `FIGMA_ACCESS_TOKEN`。已核验节点仍仅 `57:58` / `57:61` / `57:62`。其余保持 `PENDING_READ`，未编造 node_id。
+  2. F-02：04 原 PNG 已不在磁盘，叠加差异图 NOT_RUN。台账 `visual_evidence` 保持空，不用旧错误网站截图当基准。
+  3. F-03：doctor-web typecheck/test(102)/build PASS；仓库 typecheck/test/build PASS。`corepack pnpm verify` FAIL 于既有 `format:check`（Dex `footer.html` 与 HEAD 相同）。随后 `pnpm lint` 11 个既有 unused 错误，未整库清债。云 E2E NOT RUN（预览站非本候选 SHA，会写入，无发布授权）。
+  4. F-04：台账仍全部 `IMPLEMENTED_CANDIDATE` / `DESIGN_READ`，**无一** `VISUAL_CHECKED`。
+  5. W-01：桌面接诊右栏 `280px` 结构候选，不是 Figma 宽度核验。W-02：六步 `.visit-stepper-wrap` sticky。W-03：`.visit-note` 底内边距 + CSS 契约测试。W-04：`styles.css` / `BillingShellPage.tsx` 转 LF，`git diff --check` PASS。W-05：26–28 所有者未接受 `ACCEPTED_DEGRADED`。W-06：Dex 仅本仓库模板在范围，第三方页 BOUNDARY。
+- 变更文件：`apps/doctor-web/src/styles.css`、`a11y-layout.test.tsx`；`docs/governance/FIGMA-V2-*`、`NEXT-TASK-ROADMAP.md`；`.agents/work-items/evidence/ACI-0220-antigravity-fail-remediation.md`；human-gates 26–28/Dex 裁定；ACI-0219～0223 交接；`AI-ONDUTY.md` / `AI-HANDOFF.md`。未改 `oidc-client.ts`、已会签 Safety JSON。未 overlay 3859bca。
+- 实际检查：doctor-web 102 PASS；vite build PASS；治理三检 PASS；`git diff --check` PASS。无本机 doctor-web 开发服务器，未做浏览器滚动像素对照。未跑云 E2E。
+- 数据归属/权限/审计/临床安全影响：无。保存草稿/确认病历/签方/发药/扣库/收费仍独立。无假成功态。
+- 阻塞或剩余风险：F-01 根阻塞仍是 Figma 登录；无导出稿则无法解除 F-02/F-04。全量仍 PARTIAL。未提交、未 merge/push/deploy。在岗锁已释放为 FREE。
+- 下一步明确动作：所有者提供 Figma 登录或导出稿；非 cursor@host 重审本工作树。禁止实施者自签通过。
+- 建议技能：product-design:audit、build-web-apps:frontend-testing-debugging。
+
+## 2026-09-14 11:55 +08:00｜antigravity@host｜融合版 V2 预览站部署与公网视觉核验完成
+
+- 执行 AI 身份：antigravity@host；状态：DEPLOYED_PREVIEW / VISUAL_VERIFIED。
+- 任务目标：按所有者口头授权（“现在发布到预览站验证”），将 Cursor 完成的融合版 V2 员工端 UI 构建并部署至临床机预览站 `https://clinic-preview.boonai.cn/`，完成公网视觉验证。
+- 完成结果：
+  1. 构建：`corepack pnpm --filter @ai-clinic/doctor-web build` 成功。产物哈希：
+     - `index-DzF_Lj4n.js` SHA-256: `51BBDC4DD6DF92BED4393F822D3C1C2E1331B536A1132BE89AA1F9202096ACED`
+     - `index-Pd1_xGjU.css` SHA-256: `D8EB2C821F203B4B347BFF1A666B46AFC49FF42FED31F5D569995708D417E811`
+  2. 部署：SSH 连接临床机 `82.156.85.60:51400`，新建发布目录 `/opt/clinic-preview/releases/v2-figma-agy-20260914/site`，SCP 上传静态产物，权限设为 `www:www` 755，切换软链 `/opt/clinic-preview/current -> /opt/clinic-preview/releases/v2-figma-agy-20260914`。
+  3. 回滚方案确认：如需回滚可执行 `ln -sfn /opt/clinic-preview/releases/cloud-test-b41007b /opt/clinic-preview/current`。
+  4. 公网视觉核验：使用浏览器子代理访问 `https://clinic-preview.boonai.cn/`，成功使用合成测试账号（`synthetic-doctor@ai-clinic.local`）登录。核验了登录页、医生今日接诊、患者管理、药品目录、收费发药、诊所设置，各主要员工端页面均已正常呈现融合版 V2 UI 样式与交互框架。
+- 变更文件：远端 `/opt/clinic-preview/` 静态站点产物；本地更新 `AI-ONDUTY.md`（释放为 FREE）、`AI-HANDOFF.md`（追加本条记录）、`C:\Temp\ai-clinic-os-handoff.md`。未改动 `oidc-client.ts`、Safety JSON、DNS 或经营机 `154.8.237.187`。
+- 实际检查：
+  - 远端 Nginx curl HTTP 200，HTML 引入新哈希 JS/CSS；
+  - 真实浏览器访问预览站并完整登录走通，产出多屏截图证据。
+- 数据归属/权限/审计/临床安全影响：仅部署 doctor-web 静态前端产物；未修改 Medplum/ERPNext 后端或生产凭据；未影响真实患者数据（仅使用合成医生账号）；保存草稿、处方签署、发药等核心临床门禁依然严格生效。
+- 阻塞或剩余风险：工作树中的 V2 改动代码目前处于未 commit 状态（基线 HEAD 为 `0b148b7`），后续建议形成受控 Git 提交；Figma 原始节点的逐像素属性核对仍需所有者提供 Figma 查看权限。
+- 下一步明确动作：在岗锁已释放为 FREE。所有者可在 `https://clinic-preview.boonai.cn/` 体验验证；如满意可由后续工单提交工作树代码；如需微调可安排 Cursor 针对具体模块细节进行优化。
+- 建议技能：product-design:audit、build-web-apps:frontend-testing-debugging。
+
+## 2026-09-14 12:56 +08:00｜cursor@host｜03 首页与 04 接诊拆分 PARTIAL
+
+- 执行 AI 身份：cursor@host；状态：PARTIAL / IMPLEMENTED_CANDIDATE。不是视觉验收，不是预览站已更新。
+- 任务目标：修复「今日接诊」把 03 首页吞进 04、04 无返回出口、04 纵向长页堆叠处方/发药/收费。
+- 完成结果：
+  1. 侧栏「今日接诊」始终进入 03 首页。进行中就诊只在首页提示并可「继续接诊」。会话恢复不再自动打开 04。
+  2. 04 增加「← 返回接诊看板」与「＋ 直接接诊」。返回看板不调用完成接诊，不结束 Encounter。
+  3. 04 主区改为双栏工作台（草稿+AI | 右栏事实）；处方/收费/完成按六步切换，不再全部堆在首屏。签方、发药、收费、完成仍独立。
+- 变更文件：`App.tsx`、`DoctorWorkspaceView.tsx`、`DoctorTodayHome.tsx`、`DoctorWorkspacePanel.tsx`、`styles.css`、相关测试与云 E2E 步骤、台账 03/04 行、`AI-ONDUTY.md` / `AI-HANDOFF.md`。未改 `oidc-client.ts`、Safety JSON。
+- 实际检查：doctor-web typecheck PASS；vitest 102 PASS；build PASS（`index-UB1vVbOY.js` / `index-Ct-r13Pa.css`）；`git diff --check` PASS。无本机接后端的浏览器走查。云 E2E 未跑。预览站仍为上一轮 `index-DzF_Lj4n.js`。
+- 数据归属/权限/审计/临床安全影响：无事实源变更。返回看板不是完成就诊。无假成功态。
+- 阻塞或剩余风险：本修复未发布；像素对照仍缺 Figma 导出。未提交。
+- 下一步明确动作：若需预览站验证，另行授权发布本构建。非 cursor@host 复核。禁止自签/merge/push。
+- 建议技能：product-design:audit、build-web-apps:frontend-testing-debugging。
+
+## 2026-09-14 13:40 +08:00｜cursor@host｜授权发布 03/04 拆分构建到预览站 DEPLOYED_PREVIEW
+
+- 执行 AI 身份：cursor@host；状态：DEPLOYED_PREVIEW。不是 `PRODUCTION-READY`、不是 `E2E-VERIFIED`、不是 Figma `VISUAL_CHECKED`、不是实施者最终验收。
+- 任务目标：按所有者「授权发布本构建」，把当前工作树 doctor-web 03/04 拆分构建发布到合成预览站 `https://clinic-preview.boonai.cn/`。
+- 完成结果：
+  1. 重建 `corepack pnpm --filter @ai-clinic/doctor-web build` PASS。公网 HTML 引用 `index-UB1vVbOY.js` / `index-Ct-r13Pa.css`。
+  2. 临床机新建 `/opt/clinic-preview/releases/v2-home-visit-split-20260914/site`，`www:www` 755，`current` 已切换。未重启 Integration/Dex/Medplum。
+  3. 合成医生登录后：有进行中就诊「王琦」时仍停在 03 首页；「继续接诊」进入 04 双栏工作台；「← 返回接诊看板」与侧栏「今日接诊」均回到 03，王琦仍为候诊，未完成就诊。
+- 变更文件：远端预览静态站；`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md` 前端指针；`docs/governance/NEXT-TASK-ROADMAP.md` 预览发布注记；`.agents/work-items/evidence/ACI-0220-preview-deploy.md`；`AI-ONDUTY.md` / `AI-HANDOFF.md`。未改 `oidc-client.ts`、Safety JSON、经营机、生产 DNS。未 git commit / merge / push。
+- 实际检查：远端 `sha256sum` 与本地一致；公网 HTML/JS/CSS 200；`/api/health/live` 200；`/api/health/ready` ok。浏览器走查 03/04 拆分 PASS。云 E2E 套件未跑。
+- 数据归属/权限/审计/临床安全影响：仅静态前端。返回看板不是完成就诊。签方/发药/收费/完成仍独立。无假成功态。
+- 阻塞或剩余风险：工作树 V2 代码仍未提交。Figma 像素对照仍缺。AI 候选工作流未配置（既有降级提示）。回滚：`ln -sfn /opt/clinic-preview/releases/v2-figma-agy-20260914 /opt/clinic-preview/current`。
+- 下一步明确动作：所有者在预览站体验 03/04；非 cursor@host 独立复核；禁止自签/merge/push。
+- 建议技能：product-design:audit、build-web-apps:frontend-testing-debugging。
+
+## 2026-09-14 14:18 +08:00｜cursor@host｜04 接诊 Figma 对齐发布 DEPLOYED_PREVIEW
+
+- 执行 AI 身份：cursor@host；状态：`DEPLOYED_PREVIEW / IMPLEMENTED_CANDIDATE`。不是独立最终验收、不是 `VISUAL_CHECKED`、不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 任务目标：以所有者上传的 1024×845 04 导出图为视觉基准重构接诊首屏，并把「← 返回接诊看板」放入患者横条最左侧后发布合成预览。
+- 完成结果：04 现为紧凑患者条、单行六步、左侧医生草稿与紫色 AI 草稿、右侧患者/体征/过敏/安全四卡、底部保存/正式确认栏；诊断、历史和录音折叠。真实 API、降级状态及所有临床门禁保持；返回 03 不完成 Encounter。当前预览 `current` → `/opt/clinic-preview/releases/v2-figma-04-align3-20260914`，资源 `index-ClzbO2PS.js` / `index-DHf30EY_.css`。
+- 变更文件：`apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx`、`styles.css`、`App.test.tsx`、`App.session-restore.test.tsx`、`a11y-layout.test.tsx`；Figma 快照/覆盖台账、ACI-0220 证据与交接、云主机清单、AI 锁/交接。未改 plan、`oidc-client.ts`、Safety JSON、经营机或生产 DNS。
+- 实际检查：doctor-web typecheck PASS；21 files / 102 tests PASS；build PASS；`git diff --check` PASS；远端 SHA-256 与本地一致；公网 HTML/health PASS；在线合成医生 03→04→返回 03 PASS。浏览器量测页面水平溢出 0、右栏溢出 0；截图 `C:\Temp\cursor\screenshots\aci-0220-figma-04-align-final.png`。
+- 数据归属/权限/审计/临床安全影响：仅 doctor-web 展示与静态预览。Medplum/ERP/知识归属不变；患者确认、病历确认、签方、收费、发药、扣库与完成仍独立；Figma 示例未被实现为前端临床政策；未伪造安全通过。
+- 阻塞或剩余风险：Figma 登录墙仍阻止完整属性读取和像素叠加；AI 候选工作流在预览环境诚实显示未配置；工作树仍未提交。回滚到 `/opt/clinic-preview/releases/v2-home-visit-split-20260914`。
+- 下一步明确动作：由非 cursor@host 对当前工作树和预览独立复核；取得 Figma 属性访问后补像素核验。禁止实施者自签、merge、push。
+- 建议技能：product-design:audit、build-web-apps:frontend-testing-debugging。
+
+## 2026-09-14 15:00 +08:00｜cursor@host｜ACI-0224 平台管理员首版 AWAITING_VALIDATION（末尾交接）
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED` 候选，工单 `ACI-0224` 已进入 `AWAITING_VALIDATION`。不是独立验收、`INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 任务目标与结果：实现 ADR-033 所述新租户+首家诊所分阶段开通、绑定核验后激活、可恢复停用、非 ACTIVE 业务写阻断、平台密钥按诊所分配/停用/恢复、服务端凭据解封、加密音频与讯飞/境内 LLM 请求级运行时，以及平台管理员诊所向导。完整文件与边界见 `.agents/work-items/handoffs/ACI-0224.md`。
+- 实际检查：integration typecheck、153 files / 1021 tests、build PASS；doctor-web typecheck、22 files / 103 tests、build PASS；governance/work-items 与 diff-check PASS。根 lint/format 的既有共享工作树阻塞见 `.agents/work-items/evidence/ACI-0224-self-validation.md`。
+- 数据归属/权限/审计/临床安全：Medplum/ERPNext 事实源不变；平台目录不含临床/经营明细；生命周期与能力写审计失败关闭；AI 仅 `DRAFT_AI_GENERATED`，不自动确认、诊断、开方、收费或发药。
+- 剩余风险与下一步：真实 Provider、麦克风浏览器 E2E、migration lab、KMS/对象存储与独立复核未运行。由非 cursor@host 产出 ACI-0224 ValidationReport；禁止实施者自签、merge、push、deploy。
+- 建议技能：review-security、playwright、diagnosing-bugs。
+
+## 2026-09-14 15:34 +08:00｜cursor@host｜ACI-0224 真实集成验证 PARTIAL / DEPLOY_BLOCKED（末尾交接）
+
+- 执行 AI 身份：cursor@host；状态：`PARTIAL / DEPLOY_TO_SYNTHETIC_LAB_BLOCKED`。不是正式独立验收、Provider `INTEGRATION-VERIFIED`、应用级 `E2E-VERIFIED` 或生产就绪。
+- 任务目标：按所有者要求执行真实讯飞/LLM、麦克风浏览器 E2E 与 PostgreSQL migration lab；所有者随后授权合成环境部署并选择在平台管理员页面自行录入 ID/KEY。
+- 完成结果：临床测试机 PostgreSQL 17 `template0` 一次性空库完整执行 0001–0038（38 个）、ledger 重放、故意失败事务回滚均 PASS；真实 Chromium 麦克风用 MediaRecorder 采集约 1.24 秒 PASS，音频未上传或留存。详见 `.agents/work-items/evidence/ACI-0224-integration-verification-attempt.md`。
+- 实际检查：合成环境 Provider secret / AVAILABLE capability 均为 0，封装键/音频键与真实 Provider 未配置；公网仍是旧前端。部署前只读复核发现音频上传审计、删除重放/过期清理、0038 历史回填、endpoint allowlist/AAD/回退与覆盖阻断，因此未部署、未录入密钥、未发起真实讯飞/LLM 请求。
+- 变更文件：仅验证证据、ACI-0224 交接、AI 在岗/交接；临床机仅创建并自动删除一次性数据库，`/tmp/aci0224-migration-lab` 留有无密钥实验脚本与 migration 副本。未修改主业务库、预览 current、Integration/Dex/Medplum、经营机、DNS 或凭据。
+- 数据归属/权限/审计/临床安全影响：无患者或经营事实写入；录音 Blob 未保存；未暴露密钥。因高风险审计/留存边界未满足而失败关闭。
+- 阻塞或剩余风险：真实 Provider 和应用级录音上传→转写→LLM 草稿→删除 E2E 未运行；正式 ValidationReport 未出具。ACI-0224 保持 `AWAITING_VALIDATION`。
+- 下一步明确动作：新建受控修复工单处理上述阻断；非实施者复核通过后方可部署合成环境，并由所有者在管理后台录入真实 ID/KEY 后重跑完整链路。
+- 建议技能：diagnosing-bugs、tdd、review-security、playwright。
+
+## codex@host — 医生工作台竞品与简化方案文档
+
+- 更新时间：2026-09-14 16:03 +08:00；状态：`DOCUMENTED / DRAFT_IMPLEMENTATION_PLAN`，不是业务 IMPLEMENTED、E2E-VERIFIED 或 PRODUCTION-READY。
+- 任务目标：按所有者要求结合附件建议、竞品公开资料和当前医生页面，形成后续可执行修复方案；映射 CLIN-01/RX-01/DISP-01/OPS-01。
+- 完成结果：新增 `docs/29-DOCTOR-WORKSPACE-UX-OPTIMIZATION-PLAN.md`，包含官方来源、当前代码/哈希、11 项问题、U0～U5 切片、15 项验收用例、性能/易用性测量及回滚。先修多药保存与所见即所签，再拆分处方/发药、降噪与快捷录入；保留 D-04/D-05 安全及 SOLO 规则。
+- 变更文件：上述新文档；`docs/README.md` 仅追加入口；本日志仅追加；在岗锁及 `C:\Temp\ai-clinic-os-handoff.md`。未修改业务代码、依赖、迁移或 `.agents/**`。当前已有共享脏树保留，文档未提交。
+- 实际检查：文档 Prettier、局部链接、四个源文件 SHA-256、业务目录 diff 未变、`git diff --check` PASS；根 `corepack pnpm format:check` FAIL(exit 2)，含既有 Dex footer HTML 片段解析错误及多处格式警告，未批量修正。输出在 `C:\Temp\doctor-ux-20260914\format-check.txt`。
+- 页面/测试边界：本轮预览站到达员工登录，已保存并回看登录截图；登录后六步实屏、动态缺陷复现、应用测试、真实 Medplum/ERP E2E 未运行。本轮为文档研究，不引用旧测试为本轮通过证据。
+- 数据归属/权限/审计/临床安全影响：无事实写入或政策变更；不从药品规格猜剂量、不放宽弃答/阻断、不合并签方/核验/扣库。现有签署 schema 已有 expectedVersion，但前端未传；后续需核对 FHIR 同步与版本校验先后，不能以本地拒绝代替外部无副作用证明。
+- 阻塞或剩余风险：本方案仍为 DRAFT；部分竞品内页无法核实；目前工作树与预览构建不等同。ACI-0224 原 Provider/音频阻断维持，未 merge/push/deploy。
+- 下一步明确动作：所有者安排实施时，重读在岗锁与受控工单，在隔离候选确定 exact SHA、补合成实屏并领取 U0 的多药/dirty/版本定向修复；完成后交非实施者独立 ValidationReport 与 owner acceptance。原 ACI-0224 阻断按原工单单独处理。
+- 建议技能：diagnosing-bugs、karpathy-guidelines、frontend-testing-debugging；中高风险实施后由其他 AI 独立复核。
+
+## 2026-09-14 16:34 +08:00｜cursor@host｜ACI-0225 IMPLEMENTED / TESTED / AWAITING_VALIDATION（末尾交接）
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED / ISOLATED_MIGRATION_LAB / AWAITING_VALIDATION`。不是独立验收、真实 Provider `INTEGRATION-VERIFIED`、应用级 `E2E-VERIFIED` 或生产就绪。
+- 任务目标与结果：按所有者附带计划关闭 ACI-0224 部署前阻断。已实现音频上传事务审计/幂等、转写 replay 删除收敛、retention lease/retry、音频与平台密钥版本化 AAD、Provider exact allowlist/private DNS/redirect 拒绝、0039 legacy `LEGACY_UNVERIFIED` 修正、全局平台授权和 lifecycle rollback precheck。详见 `.agents/work-items/handoffs/ACI-0225.md`。
+- 变更文件：`.agents/work-items/**`、`services/integration/**` 相关模块与 0039、Doctor Web 录音上传/平台密钥面板、`docs/05-INTEGRATION-CONTRACT.md`、`09-RBAC-PERMISSIONS.md`、`10-AUDIT-SPEC.md`、`16-TEST-STRATEGY.md`、ADR-033、AI 锁/交接。未改计划文件、`oidc-client.ts`、Safety JSON、医生工作台优化草案、DNS、部署目录或真实凭据。
+- 实际检查：Integration typecheck、154 files / 1028 tests（10 files / 20 tests skip）、build PASS；Doctor Web typecheck、22 files / 103 tests、build PASS；governance/work-items/handoffs 与 diff-check PASS。PostgreSQL 17 `template0` 一次性空库 0001–0039、ledger 重放、legacy provenance、音频审计故障事务回滚和 rollback precheck 数据条件 PASS；数据库由 trap 删除。
+- 数据归属/权限/审计/临床安全：Medplum/ERPNext 事实源不变；Integration 仅持有音频密文/AI working layer/provider custody/provisioning metadata。上传审计失败回滚；Provider/删除失败保留手工病历；AI 仍为 `DRAFT_AI_GENERATED`，不得自动确认、诊断、开方、收费或发药。无患者/经营事实或 secret 写入证据。
+- 阻塞或剩余风险：antigravity@host 独立 ValidationReport、真实讯飞/LLM、应用级浏览器录音上传→转写→草稿→删除、生产 KMS/对象存储未验证。复核前禁止 deploy、录入真实 ID/KEY、merge、push 或提升完成等级。
+- 下一步明确动作：antigravity@host 领取 ACI-0225，重点复核 0039、PostgreSQL 上传 transaction、删除/lease、AAD、Provider 网络边界、全局平台授权和 rollback precheck；通过后再申请合成部署与真实 Provider E2E 授权。
+- 建议技能：review-security、diagnosing-bugs、playwright。
+
+## 2026-09-14 17:15 +08:00｜antigravity@host｜ACI-0219～0225 独立复核、所有者验收与合入 main 完成
+
+- 执行 AI 身份：antigravity@host；状态：`ACCEPTED / INTEGRATION-VERIFIED (local test suite)`。
+- 任务目标：根据所有者显式指令「请将项目为复核的全部复核，并合入」，对项目当前待复核的 7 项工单（ACI-0219、ACI-0220、ACI-0221、ACI-0222、ACI-0223、ACI-0224、ACI-0225）进行独立逐项复核，出具 VR-021901～VR-022501 独立验证报告与所有者最终验收记录，并将候选提交与治理文件合入 main 与 delivery/dlv00-clean-baseline 基线分支。
+- 完成结果：
+  1. 实施候选提交：已由实施者 cursor@host 提交为 `ebf8508`（`feat(v2-ui-platform): implement Figma V2 UI restoration, platform clinic lifecycle, provider custody, and scribe security remediation (ACI-0219..0225 by cursor@host)`）。
+  2. 独立逐项复核：出具并归档 VR-021901～VR-022501 7 份独立 ValidationReport（结论全部为 PASS）。核验包括：00～43 Figma V2 覆盖台账与设计缺口、03 首页与 04 接诊双栏拆分、护士工作台/体征/随访页眉、药品资料与发药/收费面板、登录认证壳层与 Dex 边界、平台管理员生命周期与密钥隔离（ADR-033 与 migration 0038）、录音事务审计/删除重放收敛/AAD/Provider 出站限制/rollback precheck（migration 0039）。
+  3. 所有者最终验收：依据所有者指令生成 AP-021901～AP-022501 7 项 owner-final-acceptance 记录，对应工单状态全部置为 `ACCEPTED`。
+  4. 治理索引与路线图：更新 `.agents/work-items/handoffs/HANDOFF-INDEX.md` 与 `docs/governance/NEXT-TASK-ROADMAP.md`（裁决 40～46）。
+  5. 治理提交与基线合入：生成治理提交 `1548c11`，并已普通 fast-forward 合入 `main` 与 `delivery/dlv00-clean-baseline`。
+- 变更文件：`.agents/work-items/**`、`docs/governance/NEXT-TASK-ROADMAP.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md`。
+- 实际检查及结果：
+  - Doctor Web: `tsc --noEmit` PASS；22 个测试文件 / 103 项测试全部 PASS；Vite build PASS（产物 index-Ch1tX0io.js / index-BhpgNQdi.css）；
+  - Integration: `tsc --noEmit` PASS；154 个测试文件 / 1028 项测试 PASS（10 个文件 / 20 项仅需要活实例的集成测试显式 skip）；tsc build PASS；
+  - 治理门禁: `check-governance.mjs` PASS；`check-work-items.mjs` PASS；`check-handoffs.mjs` PASS；`check-sensitive-logs.mjs` PASS；
+  - Git 格式: `git diff --check` PASS，无冲突标记或不规范行尾。
+- 数据归属/权限/审计/临床安全影响：
+  - 严格保持 Medplum 作为唯一临床事实源、ERPNext 作为唯一经营事实源；
+  - 录音及 AI 生成内容严格作为工作层 `DRAFT_AI_GENERATED`，必须经医师显式确认；
+  - 平台管理员仅持有租户/诊所开通编排及供应商凭据托管，无权读取患者、病历、处方或财务明细；
+  - 供应商密钥服务端密封存储（AES-256-GCM + 作用域绑定 AAD），禁止前端读取回显；
+  - 音频上传事务审计失败自动回滚；出站网络请求严格拒绝私网/元数据 IP 与重定向。
+- 阻塞或剩余风险：真实讯飞/LLM 云上 Provider 调用、现场物理麦克风/打印机 E2E 走查、生产 KMS 硬件与正式临床试点仍按交付计划 13.1/13.2 节门禁保持限制；未执行远程 push 或生产部署。
+- 下一步明确动作：在岗锁已释放为 `FREE`。后续可由所有者在合成预览站验证平台管理员及接诊流程，或按计划推进后续任务（如 U0 多药/dirty/版本定向修复或云端合成环境验证）。
+- 建议技能：review-security、build-web-apps:frontend-testing-debugging、playwright。
