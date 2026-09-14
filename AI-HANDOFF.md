@@ -2140,3 +2140,58 @@
 - 阻塞或剩余风险：真实 ASR、许可知识、打印与 live Provider 仍 WITHHELD。知识目录查看事件尚未写入 append-only 审计。预览站未部署本候选。统一复核未开始。
 - 下一步明确动作：非 `cursor@host` 统一复核 ACI-0209～0218。R1–R8 软件候选已齐；真实试点仍 WITHHELD。平台管理员页面继续后置。禁止自我验收、merge、push、deploy。
 - 建议技能：`karpathy-guidelines`、`tdd`。
+
+## 2026-09-14 09:48 +08:00｜antigravity@host｜ACI-0209～0218 统一独立复核通过、合入基线、推送 GitHub 并完成云测试预览站部署
+
+- 执行 AI 身份：`antigravity@host`（独立复核人与发布人，与实施者 `cursor@host` 严格主体分离）。
+- 状态：`ACCEPTED / INTEGRATION-VERIFIED (Preview Deploy)`
+- 任务目标：响应所有者指令「请对ACI-0209～0218进行复核，复核完成以后执行 merge、push、部署」，统一独立复核 ACI-0209～0218、出具验收工件、合入基线、推送远程并完成北京合成云测试预览站部署。
+- 完成结果：
+  1. 独立复核与工单闭环：
+     - ACI-0209（R0 候选保护与基线固定）：出具 `VR-020901 PASS`，确认干净起点与 UI 候选归档；
+     - ACI-0210（R1 治理 D-03 平台密钥修正与 ADR-031）：出具 `VR-021001 PASS`，确认单一入口规则一致；
+     - ACI-0211（R1 运行时平台管理员密钥 API 与脱敏状态）：出具 `VR-021101 PASS`，确认平台与诊所管理员边界隔离；
+     - ACI-0212（R2 会话与接诊恢复）：出具 `VR-021201 PASS`，确认 HttpOnly Cookie 恢复机制与并发 Encounter 保护；
+     - ACI-0213（R3 处方安全事实快照）：出具 `VR-021301 PASS`，确认快照绑定与已会签规则包 byte-identical；
+     - ACI-0214（R4 快速处方录入）：出具 `VR-021401 PASS`，确认中文目录检索与紧凑用法卡片；
+     - ACI-0215（R5 临床-ERP 显式映射）：出具 `VR-021501 PASS`，确认人工确认门禁与缺失阻断；
+     - ACI-0216（R6 ERP FEFO 发药与库存阻断）：出具 `VR-021601 PASS`，确认批次分配密封与三动作分离；
+     - ACI-0217（R7 医生端效率/中文化/收费摘要）：出具 `VR-021701 PASS`，确认直接接诊提效、锚点导航与收费摘要；
+     - ACI-0218（R8 知识出处与全流程契约）：出具 `VR-021801 PASS`，确认来源结构化展开与全流程契约；
+     - 出具所有者最终验收文件 `AP-020901`～`AP-021801`，10 项工单状态全部置为 `ACCEPTED`。
+  2. 自动化验证与质量门禁：
+     - Doctor Web 测试：21 文件 101 测试全部 PASS；
+     - Integration 测试：150 文件 1015 测试全部 PASS；
+     - 前后双端 TypeScript 编译（`tsc --noEmit`）零错误；
+     - 治理四检（`check-governance.mjs`、`check-work-items.mjs`、`check-handoffs.mjs`、`check-sensitive-logs.mjs`）全部 PASS；
+     - `git diff --check` 空白与换行符检查 PASS。
+  3. 代码合入与远程推送：
+     - 候选实施代码提交为 `a200616`（`feat(doctor-pilot): implement R1-R8 doctor pilot candidate suite (ACI-0211..0218) (by cursor@host)`）；
+     - 独立复核与最终验收提交为 `b41007b`（`docs(governance): record independent review and owner final acceptance for ACI-0209..0218 (by antigravity@host)`）；
+     - 本地快进同步 `main` 与 `delivery/dlv00-clean-baseline`；
+     - 成功推送 `main`、`delivery/dlv00-clean-baseline`、`cursor/aci-0209-doctor-pilot-r0` 到 GitHub `origin`。
+  4. 云端部署与上线验证（`82.156.85.60` 临床机）：
+     - 前端编译并发布至 `/opt/clinic-preview/releases/cloud-test-b41007b`，更新 `/opt/clinic-preview/current` 软链接；
+     - 后端源码同步解压至 `/opt/clinic-os/`（`.aci-source-sha` 更新为 `b41007b`），保全宿主凭据；
+     - 重新构建并重启 `clinic-os-cloud-test-integration-1` 容器，自动执行数据库迁移 0032～0037；
+     - 端点核验全部 200 OK：
+       - `https://clinic-preview.boonai.cn/api/health/live` -> 200 OK (v0.2.0)
+       - `https://clinic-preview.boonai.cn/api/health/ready` -> 200 OK (7 项子系统全部 configured/ok)
+       - `https://clinic-preview.boonai.cn/dex/.well-known/openid-configuration` -> 200 OK
+       - `https://clinic-preview.boonai.cn/` -> 200 OK（成功加载最新 `index-CEll7xd9.js` 与 `index-BIm9ezkI.css`）。
+- 变更文件：
+  - 核心代码：`apps/doctor-web/**`、`services/integration/**`、migrations 0032～0037
+  - 架构与治理：ADR-031、ADR-032、`docs/05|07|09|10|15|16|28`、`NEXT-TASK-ROADMAP.md`、`HANDOFF-INDEX.md`
+  - 工单管理：ACI-0209～ACI-0218 的 validation-reports、approvals、handoffs
+- 影响评估：
+  - 严格保持 Medplum（临床）与 ERPNext（运营）双事实源边界；
+  - 平台管理员密钥与诊所管理边界隔离；
+  - 会话与当前接诊具备刷新保护；
+  - 处方安全引擎 `clinic-p0-core-v1.json` 哈希严格一致，未降级；
+  - 临床-ERP 映射与 FEFO 批次分配具备严格阻断与审计；
+  - 部署仅限北京合成云测试主机 `82.156.85.60`，不切生产 DNS，非真实患者切流。
+- 阻塞与风险：生产真实硬件走查与正式试点按 D-07 门禁保持 WITHHELD。
+- 下一步明确动作：
+  1. 释放在岗锁回 `FREE`；
+  2. 医护人员与所有者可在 `https://clinic-preview.boonai.cn/` 体验 R1～R8 改进闭环。
+- 建议技能：`code-reviewer`、`handoff`。
