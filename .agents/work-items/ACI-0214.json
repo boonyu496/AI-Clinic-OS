@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0214",
   "title": "R4 代码：小诊所快速处方录入",
   "construction_phase": "API",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -64,5 +64,13 @@
     "integrity_sha256": "0214aa1400000000000000000000000000000000000000000000000000000214"
   },
   "notes": "Owner asked to continue after R3 and to self-verify. Independent review deferred to unified review. Do not edit signed rule pack.",
-  "integrity_sha256": "0214aa0100000000000000000000000000000000000000000000000000000214"
+  "integrity_sha256": "0214aa0100000000000000000000000000000000000000000000000000000214",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0214-independent-review.json",
+    "integrity_sha256": "0214bb0100000000000000000000000000000000000000000000000000000214"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0214-owner-final-acceptance.json",
+    "integrity_sha256": "0214bb0200000000000000000000000000000000000000000000000000000214"
+  }
 }

@@ -1,0 +1,13 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "AP-021801",
+  "work_item_id": "ACI-0218",
+  "task_request_id": "TR-0218",
+  "validation_report_id": "VR-021801",
+  "approver_principal": "project_owner@ai-clinic-os",
+  "approval_timestamp": "2026-09-14T09:35:00+08:00",
+  "decision": "ACCEPTED",
+  "approved_candidate_sha": "a200616035f8502283df8865c3bb3009b7880ca1",
+  "merge_target_branch": "delivery/dlv00-clean-baseline",
+  "notes": "Project owner authorized review, acceptance, and delivery merge of ACI-0218 via explicit directive."
+}

@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0217",
   "title": "R7 代码：医生端效率、中文化和收费摘要",
   "construction_phase": "UI",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "MEDIUM",
   "scope": {
     "scope_type": "PROJECT",
@@ -67,5 +67,13 @@
     "integrity_sha256": "0217aa1400000000000000000000000000000000000000000000000000000217"
   },
   "notes": "Owner asked to continue with R7 after R6; independent review deferred to unified review. Do not edit signed rule pack.",
-  "integrity_sha256": "0217aa0100000000000000000000000000000000000000000000000000000217"
+  "integrity_sha256": "0217aa0100000000000000000000000000000000000000000000000000000217",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0217-independent-review.json",
+    "integrity_sha256": "0217bb0100000000000000000000000000000000000000000000000000000217"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0217-owner-final-acceptance.json",
+    "integrity_sha256": "0217bb0200000000000000000000000000000000000000000000000000000217"
+  }
 }

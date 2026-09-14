@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0215",
   "title": "R5 代码：临床药品与 ERP 商品显式映射",
   "construction_phase": "API",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -65,5 +65,13 @@
     "integrity_sha256": "0215aa1400000000000000000000000000000000000000000000000000000215"
   },
   "notes": "Owner asked to continue after R4; independent review deferred to unified review. Do not edit signed rule pack.",
-  "integrity_sha256": "0215aa0100000000000000000000000000000000000000000000000000000215"
+  "integrity_sha256": "0215aa0100000000000000000000000000000000000000000000000000000215",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0215-independent-review.json",
+    "integrity_sha256": "0215bb0100000000000000000000000000000000000000000000000000000215"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0215-owner-final-acceptance.json",
+    "integrity_sha256": "0215bb0200000000000000000000000000000000000000000000000000000215"
+  }
 }

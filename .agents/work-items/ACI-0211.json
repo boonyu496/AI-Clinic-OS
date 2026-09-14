@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0211",
   "title": "R1 代码：平台管理员密钥 API、讯飞 ASR 与可切换大模型",
   "construction_phase": "API",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -62,5 +62,13 @@
     "integrity_sha256": "0211aa1400000000000000000000000000000000000000000000000000000211"
   },
   "notes": "Owner deferred independent review to a unified review. ASR=iFlytek LFASR. LLM is vendor-selectable, not Spark. Default runtime remains locked.",
-  "integrity_sha256": "0211aa0100000000000000000000000000000000000000000000000000000211"
+  "integrity_sha256": "0211aa0100000000000000000000000000000000000000000000000000000211",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0211-independent-review.json",
+    "integrity_sha256": "0211bb0100000000000000000000000000000000000000000000000000000211"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0211-owner-final-acceptance.json",
+    "integrity_sha256": "0211bb0200000000000000000000000000000000000000000000000000000211"
+  }
 }

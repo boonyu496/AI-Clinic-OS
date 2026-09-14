@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0213",
   "title": "R3 代码：可复现的处方安全事实快照",
   "construction_phase": "API",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -63,5 +63,13 @@
     "integrity_sha256": "0213aa1400000000000000000000000000000000000000000000000000000213"
   },
   "notes": "Owner asked to continue docs/28 after R2. Independent review deferred to unified review. Do not edit signed rule pack.",
-  "integrity_sha256": "0213aa0100000000000000000000000000000000000000000000000000000213"
+  "integrity_sha256": "0213aa0100000000000000000000000000000000000000000000000000000213",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0213-independent-review.json",
+    "integrity_sha256": "0213bb0100000000000000000000000000000000000000000000000000000213"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0213-owner-final-acceptance.json",
+    "integrity_sha256": "0213bb0200000000000000000000000000000000000000000000000000000213"
+  }
 }

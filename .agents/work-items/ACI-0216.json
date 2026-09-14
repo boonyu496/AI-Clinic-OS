@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0216",
   "title": "R6 代码：ERP FEFO 发药候选与库存阻断",
   "construction_phase": "API",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -66,5 +66,13 @@
     "integrity_sha256": "0216aa1400000000000000000000000000000000000000000000000000000216"
   },
   "notes": "Owner asked to continue after R5; independent review deferred to unified review. Do not edit signed rule pack.",
-  "integrity_sha256": "0216aa0100000000000000000000000000000000000000000000000000000216"
+  "integrity_sha256": "0216aa0100000000000000000000000000000000000000000000000000000216",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0216-independent-review.json",
+    "integrity_sha256": "0216bb0100000000000000000000000000000000000000000000000000000216"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0216-owner-final-acceptance.json",
+    "integrity_sha256": "0216bb0200000000000000000000000000000000000000000000000000000216"
+  }
 }

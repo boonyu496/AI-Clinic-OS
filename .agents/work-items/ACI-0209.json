@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0209",
   "title": "R0 保护 Cursor 医生端候选并建立试用修复工单",
   "construction_phase": "GOVERNANCE",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "MODERATE",
   "scope": {
     "scope_type": "PROJECT",
@@ -61,5 +61,13 @@
     "integrity_sha256": "0209aa1400000000000000000000000000000000000000000000000000000209"
   },
   "notes": "R0 archive only. Independent review must be a non-cursor@host principal.",
-  "integrity_sha256": "0209aa0100000000000000000000000000000000000000000000000000000209"
+  "integrity_sha256": "0209aa0100000000000000000000000000000000000000000000000000000209",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0209-independent-review.json",
+    "integrity_sha256": "0209bb0100000000000000000000000000000000000000000000000000000209"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0209-owner-final-acceptance.json",
+    "integrity_sha256": "0209bb0200000000000000000000000000000000000000000000000000000209"
+  }
 }

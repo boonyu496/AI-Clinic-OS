@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0210",
   "title": "R1 治理：D-03 平台管理员密钥修正与跨诊所能力 ADR",
   "construction_phase": "GOVERNANCE",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -64,5 +64,13 @@
     "integrity_sha256": "0210aa1400000000000000000000000000000000000000000000000000000210"
   },
   "notes": "Governance slice only. ADR-031 stays Proposed. Independent review must be a non-cursor@host principal.",
-  "integrity_sha256": "0210aa0100000000000000000000000000000000000000000000000000000210"
+  "integrity_sha256": "0210aa0100000000000000000000000000000000000000000000000000000210",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0210-independent-review.json",
+    "integrity_sha256": "0210bb0100000000000000000000000000000000000000000000000000000210"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0210-owner-final-acceptance.json",
+    "integrity_sha256": "0210bb0200000000000000000000000000000000000000000000000000000210"
+  }
 }

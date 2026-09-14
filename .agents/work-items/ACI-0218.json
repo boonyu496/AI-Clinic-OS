@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0218",
   "title": "R8 代码：知识来源清单、证据展开与合成验收契约",
   "construction_phase": "API",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -66,5 +66,13 @@
     "integrity_sha256": "0218aa1400000000000000000000000000000000000000000000000000000218"
   },
   "notes": "Owner asked to continue with R8 after R7; independent review deferred to unified review. Do not edit signed rule pack. Do not call live vendors.",
-  "integrity_sha256": "0218aa0100000000000000000000000000000000000000000000000000000218"
+  "integrity_sha256": "0218aa0100000000000000000000000000000000000000000000000000000218",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0218-independent-review.json",
+    "integrity_sha256": "0218bb0100000000000000000000000000000000000000000000000000000218"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0218-owner-final-acceptance.json",
+    "integrity_sha256": "0218bb0200000000000000000000000000000000000000000000000000000218"
+  }
 }
