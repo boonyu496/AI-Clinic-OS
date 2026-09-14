@@ -951,6 +951,34 @@ describe("evaluateAuthorization", () => {
         resourceScope: scope,
       }),
     ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+    expect(
+      evaluateAuthorization({
+        principal: platformAdmin,
+        action: "STAFF_SESSION_CREATE",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: platformAdmin,
+        action: "STAFF_SESSION_SELF_REVOKE",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: platformAdmin,
+        action: "STAFF_SESSION_REVOKE",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+    expect(
+      evaluateAuthorization({
+        principal: platformAdmin,
+        action: "PATIENT_SEARCH",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
     expect(clinicRoles).toContain("PLATFORM_ADMIN");
     expect(staffRoles).not.toContain("PLATFORM_ADMIN");
   });

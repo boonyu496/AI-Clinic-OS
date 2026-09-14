@@ -125,7 +125,7 @@ ACI-0224 / ADR-033 增加平台运营动作：
 
 ## ACI-0212 会话恢复
 
-- `STAFF_SESSION_CREATE` 仍要求已验证 OIDC 主体。成功后服务器设置 HttpOnly 恢复 cookie。
+- `STAFF_SESSION_CREATE` 与 `STAFF_SESSION_SELF_REVOKE` 允许当前 tenant/clinic 的 active `DOCTOR`、`NURSE`、`CLINIC_ADMIN` 或 `PLATFORM_ADMIN`。成功后服务器设置 HttpOnly 恢复 cookie。平台管理员可进入自己的工作台，仍不得创建诊所员工邀请、代管他人会话、读取患者或签署处方。
 - `GET /v1/staff-identity/sessions/current` 可用恢复 cookie 重建 principal；不得凭浏览器自报角色或 localStorage 令牌进入工作台。
 - 过期、撤销、MFA 未完成或诊所范围不匹配必须退出临床页。Cookie 不是临床读取授权的额外扩大。
 

@@ -484,12 +484,12 @@ export const authorizationActionCatalog: Record<
   },
   [authorizationActionIds.STAFF_SESSION_CREATE]: {
     resourceKind: "STAFF_IDENTITY",
-    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN", "PLATFORM_ADMIN"],
     requiredQualification: null,
   },
   [authorizationActionIds.STAFF_SESSION_SELF_REVOKE]: {
     resourceKind: "STAFF_IDENTITY",
-    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN", "PLATFORM_ADMIN"],
     requiredQualification: null,
   },
   [authorizationActionIds.STAFF_SESSION_REVOKE]: {

@@ -41,7 +41,7 @@ const headers = {
 };
 
 function principal(
-  role: "DOCTOR" | "NURSE" | "CLINIC_ADMIN",
+  role: "DOCTOR" | "NURSE" | "CLINIC_ADMIN" | "PLATFORM_ADMIN",
   id = `${role.toLowerCase()}-1`,
 ): AuthenticatedPrincipal {
   const scope = { tenantId: "tenant-a", clinicId: "clinic-a" };
@@ -58,7 +58,7 @@ function principal(
 }
 
 function resolverFor(
-  role: "DOCTOR" | "NURSE" | "CLINIC_ADMIN",
+  role: "DOCTOR" | "NURSE" | "CLINIC_ADMIN" | "PLATFORM_ADMIN",
 ): PrincipalResolver {
   return { resolve: vi.fn().mockResolvedValue(principal(role)) };
 }
@@ -614,6 +614,29 @@ describe("staff identity lifecycle API", () => {
     });
     expect(current.statusCode).toBe(200);
     expect(current.json().data.workspaceRole).toBe("NURSE");
+  });
+
+  it("returns PLATFORM_ADMIN workspaceRole for a platform-admin-only session", async () => {
+    const app = buildStaffApp({
+      principalResolver: resolverFor("PLATFORM_ADMIN"),
+    });
+
+    const issued = await app.inject({
+      method: "POST",
+      url: "/v1/staff-identity/sessions",
+      headers,
+    });
+    expect(issued.statusCode).toBe(200);
+    expect(issued.json().data.workspaceRole).toBe("PLATFORM_ADMIN");
+    expect(issued.json().data).not.toHaveProperty("sessionToken");
+
+    const current = await app.inject({
+      method: "GET",
+      url: "/v1/staff-identity/sessions/current",
+      headers,
+    });
+    expect(current.statusCode).toBe(200);
+    expect(current.json().data.workspaceRole).toBe("PLATFORM_ADMIN");
   });
 
   it("returns operatorDisplayName from the identity domain and does not invent a name", async () => {

@@ -82,9 +82,11 @@ Nginx：`/www/server/panel/vhost/nginx/clinic-preview.boonai.cn.conf`（`/api/`�
 
 - `/opt/clinic-os/.env.cloud-test`
 - `/root/aci0162-cloud-test-login.txt`（合成医生邮箱与口令）
+- `/root/aci0224-cloud-test-platform-admin-login.txt`（合成平台管理员邮箱与口令）
 - Dex 配置 `/opt/clinic-os/infra/docker/dex.cloud-test.yaml`（含 bcrypt，容器需能读，当前 0644）
 
-合成登录邮箱：`synthetic-doctor@ai-clinic.local`（口令只在上述 login 文件）。
+合成登录邮箱：`synthetic-doctor@ai-clinic.local`（口令只在医生 login 文件）。
+合成平台管理员邮箱：`synthetic-platform-admin@ai-clinic.local`（口令只在平台管理员 login 文件）。该账号只有 `PLATFORM_ADMIN`，没有医生/护士/诊所管理员角色，也没有医师资格。公网站关闭本地角色切换，必须用这个独立账号进入平台工作台。开通脚本：`infra/docker/cloud-test/provision-synthetic-platform-admin-on-cvm.sh`。2026-09-14 所有者授权后已重建临床机 Integration 镜像并应用 `0038`/`0039`。`GET /v1/platform-admin/tenants` 与诊所目录现为 200。既有 `tenant-local`/`clinic-local` 回填为 `ACTIVE` + `LEGACY_UNVERIFIED`，能力分配前须平台管理员核验绑定；这是 0039 的预期，不是账号失败。
 
 日常维护：
 

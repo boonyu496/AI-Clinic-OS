@@ -2448,3 +2448,102 @@
   - 释放在岗锁为 `FREE`；
   - 后续可按计划开展后续优化（如 `docs/29-DOCTOR-WORKSPACE-UX-OPTIMIZATION-PLAN.md` 规划的 U0 多药/dirty/版本定向修复）或云端全链路联调。
 - 建议技能：review-security、frontend-testing-debugging、playwright。
+
+## 2026-09-14 18:12 +08:00｜cursor@host｜合成预览站平台管理员登录查询（只读）
+
+- 执行 AI 身份：cursor@host；状态：只读核对，未改代码、未部署、未写入身份或 Dex。在岗锁保持 `FREE`。
+- 任务目标：回答所有者「平台管理员怎么进、账号密码是多少」。
+- 完成结果：临床测试机 Dex 仅有 `synthetic-doctor@ai-clinic.local`；Integration `identity_role_assignment` 仅 1 条 `DOCTOR`/`ACTIVE`。**没有**独立平台管理员 Dex 用户，也没有 `PLATFORM_ADMIN` 角色行。公网站 `PROD` 构建关闭本地角色切换。该医生账号登录后进入医生工作台，不能当平台管理员。口令仍只在主机 `/root/aci0162-cloud-test-login.txt`，本记录不回显。
+- 变更文件：本交接与 `C:\Temp\ai-clinic-os-handoff.md` 快照。
+- 实际检查：SSH 临床机列出 Dex `email/username/userID`；`psql` 统计 `identity_role_assignment`；对照 `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、`install-on-cvm.sh` 种子与 `authorizePlatformRequest`。
+- 数据归属/权限/审计/临床安全：未改 Medplum/ERPNext/密钥；平台管理员仍须独立全局 `PLATFORM_ADMIN`，不得用医生账号或请求头提权。
+- 阻塞或剩余风险：要进平台工作台需另做授权运维：Dex 独立用户 + 仅 `PLATFORM_ADMIN` 身份行（不得叠医生角色，否则工作台优先级仍是医生）。
+- 下一步明确动作：所有者若授权开通合成平台管理员，再写受控工单并改 Dex/身份种子；未授权前不创建账号。
+- 建议技能：review-security。
+
+## 2026-09-14 18:28 +08:00｜cursor@host｜合成平台管理员账号已开通（预览站，待独立复核）
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED`（本机授权单测 + 预览站 API 会话核对）。不是浏览器 E2E、不是 Integration 镜像全量重建、不是 `PRODUCTION-READY`，实施者不得自签。
+- 任务目标：按所有者授权开通「只有平台管理员、没有医生角色」的合成账号，使其能进入 `https://clinic-preview.boonai.cn/` 平台工作台。
+- 完成结果：
+  1. 预览站 Dex 新增 `synthetic-platform-admin@ai-clinic.local`（userID `synthetic-platform-admin-001`），医生账号未改。
+  2. Integration 身份行：独立 user/membership，仅 `PLATFORM_ADMIN`/`ACTIVE`，医师资格 0。
+  3. 口令只写主机 `/root/aci0224-cloud-test-platform-admin-login.txt`（0600），聊天/git/交接不回显。
+  4. API：`POST /v1/staff-identity/sessions` → `workspaceRole=PLATFORM_ADMIN`；`GET /v1/workspaces/platform-admin` 200；`GET /v1/workspaces/doctor` 403；`GET /v1/platform-admin/clinics` 200。
+  5. 为让该角色能建会话，目录 `STAFF_SESSION_CREATE` / `STAFF_SESSION_SELF_REVOKE` 增加 `PLATFORM_ADMIN`；运行容器已 `docker cp` 对应 `authorization-actions.js` 并重启。预览库原 `identity_role_assignment_role_check` 不含 `PLATFORM_ADMIN`（迁移账本停在 0037），已按 0038 同款 CHECK 扩列，便于落角色行；完整 0038/0039 未应用。
+- 变更文件：`services/integration/src/domain/authorization-actions.ts` 与对应测试、`docs/05-INTEGRATION-CONTRACT.md`、`docs/09-RBAC-PERMISSIONS.md`、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、`infra/docker/cloud-test/provision-synthetic-platform-admin-on-cvm.sh`、`install-on-cvm.sh`、本交接与在岗锁。
+- 实际检查：Integration `authorization.test.ts` + `staff-identity.test.ts` 2 files / 41 tests PASS；预览站 password-grant + session + workspace/clinic API 如上。未跑 Doctor Web 浏览器登录、未重建 Integration 镜像、未跑全量 154 files。
+- 数据归属/权限/审计/临床安全：未改 Medplum/ERPNext/生产 DNS；平台账号无医师资格、不能进医生骨架；密钥不回显。会话授权扩大仅限自己的 staff session，不授予患者/签方/代管会话。
+- 阻塞或剩余风险：HIGH 身份/授权补丁待其他 AI 独立复核。运行 Integration 镜像仍为 0037 时代码，`GET /v1/platform-admin/tenants` 现 404。容器若按旧镜像 `--force-recreate` 且未重建，会丢掉 `docker cp` 的会话补丁。预览库 CHECK 扩列尚未记入 `integration_schema_migration`，后续跑 0038 的 DROP/ADD 仍应可重入。
+- 下一步明确动作：所有者用上述邮箱登录预览站；口令读主机 login 文件。需要租户开通 API 时再授权重建 Integration 镜像并应用 0038/0039。本补丁交非 cursor@host 复核。
+- 建议技能：review-security。
+
+## 2026-09-14 18:36 +08:00｜cursor@host｜预览站 Integration 已重建并应用 0038/0039
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED`（预览站镜像重建 + 迁移账本 + API 核对）。不是浏览器 E2E、不是 `PRODUCTION-READY`，实施者不得自签。
+- 任务目标：按所有者「授权继续」，重建合成预览站 Integration，应用 `0038`/`0039`，打通平台管理员租户开通 API。
+- 完成结果：
+  1. 已把含会话授权补丁与 0038/0039 的 `services/integration` 同步到 `/opt/clinic-os`（SQL 已 LF 化；Windows CRLF 曾导致 `0001` 校验和失败，已纠正）。
+  2. `clinic-os-cloud-test-integration:latest` 重建并 `--force-recreate`。迁移账本现含 `0037`/`0038`/`0039`。
+  3. 公网 `/api/health/live` 与 `/api/health/ready` 为 ok；`clinicalPlatform`/`identityRuntime`/`erpPlatform`/`clinicErpHttp`/`clinicalWriteStores`/`patientConfirmation`/`todayBoard` 仍为 ok/configured/production_verified。
+  4. 平台管理员 API：session `PLATFORM_ADMIN`；平台骨架 200；医生骨架 403；`GET /v1/platform-admin/clinics` 200；`GET /v1/platform-admin/tenants` 200。
+  5. `platform_clinic_registry`：`tenant-local`/`clinic-local` 为 `ACTIVE` + `LEGACY_UNVERIFIED`（0039 预期）。身份行仍为医生 1 条 `DOCTOR`、平台管理员 1 条 `PLATFORM_ADMIN`。
+- 变更文件：主机 `/opt/clinic-os/services/integration/**` 与 Integration 镜像；仓库 `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、本交接与在岗锁。未改 `.env.cloud-test`、Dex 口令、生产 DNS、`oidc-client.ts`、Safety JSON。
+- 实际检查：镜像 build/tsc 成功；迁移校验和 0001–0037 与账本一致后 0038/0039 应用；上述 API 与 health。未跑本机全量 Integration 测试、未跑浏览器登录。
+- 数据归属/权限/审计/临床安全：Medplum/ERPNext 事实源不变。0039 使既有诊所绑定标为未核验，能力分配前须平台管理员核验；未录入真实供应商密钥。AI 仍为 `DRAFT_AI_GENERATED`。
+- 阻塞或剩余风险：HIGH 身份/授权/迁移补丁仍待其他 AI 独立复核。能力分配在 `LEGACY_UNVERIFIED` 下会 409，需先走绑定核验。未做浏览器端到端。
+- 下一步明确动作：所有者用 `synthetic-platform-admin@ai-clinic.local` 登录后可看租户/诊所目录；给诊所分配讯飞/LLM 前先核验绑定。本补丁交非 cursor@host 复核。
+- 建议技能：review-security。
+
+## 2026-09-14 18:39 +08:00｜cursor@host｜所有者询问云端部署与复核范围（只读）
+
+- 执行 AI 身份：cursor@host；状态：只读说明。在岗锁保持 `FREE`。
+- 任务目标：回答「部署到云端没？现在需要复核什么？」
+- 完成结果：合成预览站 `https://clinic-preview.boonai.cn/` 已部署（前端 `c9fc64d` + Integration 0038/0039 重建）。**没有**改 `clinic.boonai.cn`。ACI-0219～0225 已独立复核并 ACCEPTED。当前待其他 AI 复核的是 cursor@host 后续补丁：平台管理员会话授权、合成平台管理员账号、预览库 0038/0039 与未提交工作树文件。未跑浏览器平台管理员 E2E，未录入真实讯飞/LLM 密钥。
+- 变更文件：本交接与 `C:\Temp\ai-clinic-os-handoff.md`。
+- 下一步明确动作：由非 cursor@host 独立复核上述补丁；所有者可先用平台管理员账号登录预览站。
+- 建议技能：review-security。
+
+## 2026-09-14 18:45 +08:00｜antigravity@host｜平台管理员会话授权扩展与合成开通补丁独立复核通过并合入交付基线
+
+- 执行 AI 身份：`antigravity@host`（独立复核人，与实施者 `cursor@host` 严格主体分离）。
+- 状态：`ACCEPTED / INTEGRATION-VERIFIED (synthetic preview host)`。
+- 任务目标：响应项目所有者指令“请对cusor最后做的补丁进行复核，并且确认是否需要合入以及部署”，对 cursor@host 完成的平台管理员会话授权扩展、测试用例、CVM 账号初始化脚本及相关文档补丁实施严格独立复核与合流确认。
+- 复核结果与确认结论：
+  1. **代码与安全性复核（PASS）**：
+     - `services/integration/src/domain/authorization-actions.ts`：仅为 `STAFF_SESSION_CREATE` 与 `STAFF_SESSION_SELF_REVOKE` 增加了 `PLATFORM_ADMIN` 角色，确保平台管理员仅可建立和注销属于自身的会话；`STAFF_SESSION_REVOKE`（撤销他人会话）依然严格限定于 `CLINIC_ADMIN`；
+     - 权限隔离与反向防护测试：`authorization.test.ts` 严格断言了平台管理员执行 `PATIENT_SEARCH`（临床患者检索）与 `STAFF_SESSION_REVOKE` 均直接 `DENY`，确保无临床特权越权与数据泄露；
+     - 会话接口测试：`staff-identity.test.ts` 完整覆盖了平台管理员单独签发与查询会话，验证正确返回 `workspaceRole: "PLATFORM_ADMIN"` 且不暴露 sessionToken；
+     - 凭据安全：`infra/docker/cloud-test/provision-synthetic-platform-admin-on-cvm.sh` 脚本使用强随机熵（40位），采用 bcrypt 12 rounds 加密，口令写入主机 0600 权限文件 `/root/aci0224-cloud-test-platform-admin-login.txt`，未在控制台或日志回显，未提交至 git；
+  2. **质量门禁与测试验证（PASS）**：
+     - 定向测试：`authorization.test.ts` + `staff-identity.test.ts` 41 项测试全部 PASS；
+     - 全仓类型检查：Integration 与 Doctor Web `tsc --noEmit` 均为 0 错误；
+     - 治理门禁四检：`check-governance`、`check-work-items`、`check-handoffs`、`check-sensitive-logs` 均 100% PASS；
+     - 格式检查：`git diff --check` 完全干净。
+  3. **关于合入与部署的最终裁决**：
+     - **必须合入**：已将补丁代码合并提交至本地 `main` 与 `delivery/dlv00-clean-baseline`，确保代码仓库与运行实例完全一致，消除代码漂移；
+     - **无需重复部署**：云测试机预览站（82.156.85.60）Integration 容器已由实施者在 18:36 重建并应用 0038/0039 迁移，公网 `/api/health/live` 与 `/api/health/ready` 实测全部就绪；前端 Doctor Web 静态产物无代码变动，当前部署包 `v2-main-c9fc64d-20260914` 已内置平台工作台组件；生产环境（154.8.237.187 / clinic.boonai.cn）按交付计划严格锁定，禁止上线。
+- 变更文件：
+  - `services/integration/src/domain/authorization-actions.ts`
+  - `services/integration/src/domain/authorization.test.ts`
+  - `services/integration/src/routes/staff-identity.test.ts`
+  - `infra/docker/cloud-test/provision-synthetic-platform-admin-on-cvm.sh`
+  - `infra/docker/cloud-test/install-on-cvm.sh`
+  - `docs/05-INTEGRATION-CONTRACT.md`
+  - `docs/09-RBAC-PERMISSIONS.md`
+  - `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 数据归属/权限/审计/临床安全影响：
+  - 严格保持 Medplum 与 ERPNext 双事实源隔离；
+  - 平台管理员仅能管理租户/诊所生命周期及供应商密钥托管，无权查看任何患者、病历、处方或财务明细；
+  - 严格保持“实施者(cursor@host) ≠ 独立复核者(antigravity@host)”主体分离。
+- 阻塞或剩余风险：
+  - 真实讯飞/境内 LLM 凭据需由管理员在后台录入后联调；
+  - 生产环境 DNS 与部署仍严格锁定。
+- 下一步明确动作：
+  1. 释放在岗锁回 `FREE`；
+  2. 所有者可在预览站（`https://clinic-preview.boonai.cn/`）使用平台管理员账号（密码位于主机 `/root/aci0224-cloud-test-platform-admin-login.txt`）体验平台控制台；
+  3. 后续工作可按计划推进。
+- 建议技能：`review-security`、`handoff`。

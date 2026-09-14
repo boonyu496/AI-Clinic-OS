@@ -175,4 +175,6 @@ python3 "${ROOT}/infra/docker/cloud-test/patch-preview-nginx.py"
 nginx -t
 nginx -s reload
 
+bash "${ROOT}/infra/docker/cloud-test/provision-synthetic-platform-admin-on-cvm.sh"
+
 echo "ACI0162_COMPOSE_UP"
