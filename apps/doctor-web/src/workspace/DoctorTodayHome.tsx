@@ -138,6 +138,7 @@ export function DoctorTodayHome({
   onOpenQuickVisit,
   onResumeVisit,
   operatorLabel,
+  inProgressVisitName,
 }: {
   todayBoard: TodayBoardViewState;
   onOpenQuickVisit: () => void;
@@ -146,6 +147,7 @@ export function DoctorTodayHome({
     encounter: EncounterSummary,
   ) => void;
   operatorLabel?: string;
+  inProgressVisitName?: string;
 }) {
   const inventory = useInventoryReminders();
   const waiting = countOf(todayBoard, "waitingIntake") ?? 0;
@@ -240,6 +242,12 @@ export function DoctorTodayHome({
           ) : null}
         </div>
       </div>
+      {inProgressVisitName ? (
+        <p className="home-in-progress" role="status">
+          有进行中就诊：{inProgressVisitName}
+          。可从下方继续接诊，或新开直接接诊。返回看板不会结束当前就诊。
+        </p>
+      ) : null}
 
       <section className="kpi-grid" aria-label="今日概览">
         <article className="kpi-card">

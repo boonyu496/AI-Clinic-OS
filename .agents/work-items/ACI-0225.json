@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0225",
+  "title": "平台管理员与临床录音部署阻断安全修复",
+  "construction_phase": "SAFETY",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration-architecture",
+  "objective": "修复 ACI-0224 的音频上传审计、删除与留存重试、AES-GCM scope 绑定、Provider 出站、legacy lifecycle provenance 和平台 control scope 阻断，使候选具备重新独立复核的条件。",
+  "non_goals": [
+    "不部署或录入真实供应商凭据",
+    "不修改患者、处方、发药、收费或医生工作台 UX",
+    "不新增可关闭审计、生命周期 guard、租户隔离或医生确认的开关",
+    "不 merge、push、deploy 或自我最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/adr/ADR-033-PLATFORM-TENANT-CLINIC-LIFECYCLE-AND-PROVIDER-RUNTIME.md",
+    "services/integration/**",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/AppClinicalScribePanel.tsx",
+    "apps/doctor-web/src/**/*.test.ts*"
+  ],
+  "forbidden_actions": [
+    "禁止在日志、错误或证据中写入密钥、音频、长转写或患者对象",
+    "禁止削弱审计、授权、生命周期写阻断或医生确认",
+    "禁止修改已会签 Safety JSON 或医生工作台优化计划",
+    "禁止实施者自签、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "Audio upload is idempotent and ciphertext write rolls back when append-only audit fails",
+    "Transcript replay reconciles audio deletion without a second ASR call and persists DELETED or DELETION_PENDING",
+    "Retention starts automatically and safely leases expired or pending deletion work for retry",
+    "Audio and provider secret AES-GCM authentication binds ciphertext to immutable tenant and resource scope",
+    "Provider runtime rejects redirects, private or metadata endpoints, and endpoints outside server-controlled policy",
+    "Legacy migration rows are explicitly unverified without interrupting existing ACTIVE clinic writes",
+    "Platform operations authorize from a trusted global PLATFORM_ADMIN principal rather than target scope headers",
+    "Relevant route, database, migration, frontend, governance, typecheck, test and build checks pass"
+  ],
+  "safe_default": "MANUAL_WORKFLOW",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0225-platform-scribe-security-remediation.json",
+    "integrity_sha256": "0225aa1100000000000000000000000000000000000000000000000000000225"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0225.json",
+    "integrity_sha256": "0225aa1300000000000000000000000000000000000000000000000000000225"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0225-owner-execution-authorization.json",
+    "integrity_sha256": "0225aa1200000000000000000000000000000000000000000000000000000225"
+  },
+  "notes": "Maps to SCRIBE-01 and CHK-06. Implemented and locally tested by cursor@host; PostgreSQL 17 isolated 0001-0039 lab passed. Existing legacy clinics remain ACTIVE but explicitly unverified. Awaiting independent antigravity@host review; no deploy, merge, push, or real credentials.",
+  "integrity_sha256": "0225aa0100000000000000000000000000000000000000000000000000000225",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0225.json",
+    "integrity_sha256": "0225aa1400000000000000000000000000000000000000000000000000000225"
+  }
+}

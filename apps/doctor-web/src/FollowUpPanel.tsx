@@ -173,6 +173,16 @@ export function FollowUpPanel({
   }
 
   return (
+    <section aria-label="随访任务" className="follow-up-page">
+      <header className="page-heading">
+        <div>
+          <p className="eyebrow">随访</p>
+          <h2>随访任务</h2>
+          <p>
+            仅记录员工待办，不发送患者消息，也不会自动产生诊断、处方或治疗建议。
+          </p>
+        </div>
+      </header>
     <Card
       className="follow-up-panel"
       title="员工随访"
@@ -298,5 +308,6 @@ export function FollowUpPanel({
         </ol>
       )}
     </Card>
+    </section>
   );
 }

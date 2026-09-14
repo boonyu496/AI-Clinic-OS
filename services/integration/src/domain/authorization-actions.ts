@@ -95,6 +95,9 @@ export const authorizationActionIds = {
   PROVIDER_SECRET_PLATFORM_MANAGE: "PROVIDER_SECRET_PLATFORM_MANAGE",
   PROVIDER_CAPABILITY_STATUS_READ: "PROVIDER_CAPABILITY_STATUS_READ",
   CLINIC_CAPABILITY_ASSIGN: "CLINIC_CAPABILITY_ASSIGN",
+  PLATFORM_TENANT_PROVISION: "PLATFORM_TENANT_PROVISION",
+  PLATFORM_CLINIC_DIRECTORY_READ: "PLATFORM_CLINIC_DIRECTORY_READ",
+  PLATFORM_CLINIC_LIFECYCLE_MANAGE: "PLATFORM_CLINIC_LIFECYCLE_MANAGE",
   SCRIBE_CONSENT_MATERIAL_REGISTER: "SCRIBE_CONSENT_MATERIAL_REGISTER",
   DISPLAY_PREFERENCES_READ: "DISPLAY_PREFERENCES_READ",
   DISPLAY_PREFERENCES_WRITE: "DISPLAY_PREFERENCES_WRITE",
@@ -128,6 +131,7 @@ export const authorizationActionCatalog: Record<
       | "CLINIC_WORKSPACE_CAPABILITY_SCOPE"
       | "STAFF_IDENTITY"
       | "SCRIBE_RUNTIME"
+      | "PLATFORM_OPERATIONS"
       | "DISPLAY_PREFERENCES"
       | "PRESCRIPTION_SAFETY"
       | "PRESCRIPTION"
@@ -514,7 +518,7 @@ export const authorizationActionCatalog: Record<
     requiredQualification: null,
   },
   [authorizationActionIds.PROVIDER_SECRET_PLATFORM_MANAGE]: {
-    resourceKind: "SCRIBE_RUNTIME",
+    resourceKind: "PLATFORM_OPERATIONS",
     allowedRoles: ["PLATFORM_ADMIN"],
     requiredQualification: null,
   },
@@ -524,7 +528,22 @@ export const authorizationActionCatalog: Record<
     requiredQualification: null,
   },
   [authorizationActionIds.CLINIC_CAPABILITY_ASSIGN]: {
-    resourceKind: "SCRIBE_RUNTIME",
+    resourceKind: "PLATFORM_OPERATIONS",
+    allowedRoles: ["PLATFORM_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.PLATFORM_TENANT_PROVISION]: {
+    resourceKind: "PLATFORM_OPERATIONS",
+    allowedRoles: ["PLATFORM_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.PLATFORM_CLINIC_DIRECTORY_READ]: {
+    resourceKind: "PLATFORM_OPERATIONS",
+    allowedRoles: ["PLATFORM_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.PLATFORM_CLINIC_LIFECYCLE_MANAGE]: {
+    resourceKind: "PLATFORM_OPERATIONS",
     allowedRoles: ["PLATFORM_ADMIN"],
     requiredQualification: null,
   },

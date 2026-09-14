@@ -95,7 +95,7 @@ export function ClinicAdminPage() {
 
   return (
     <section aria-labelledby="clinic-admin-title" className="clinic-admin-page">
-      <header className="clinic-admin-page__header">
+      <header className="page-heading">
         <div>
           <p className="eyebrow">诊所设置</p>
           <h2 id="clinic-admin-title">诊所管理</h2>

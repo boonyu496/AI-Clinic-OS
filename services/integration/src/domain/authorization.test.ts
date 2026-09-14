@@ -106,6 +106,9 @@ describe("authorization action catalog", () => {
       "PROVIDER_SECRET_PLATFORM_MANAGE",
       "PROVIDER_CAPABILITY_STATUS_READ",
       "CLINIC_CAPABILITY_ASSIGN",
+      "PLATFORM_TENANT_PROVISION",
+      "PLATFORM_CLINIC_DIRECTORY_READ",
+      "PLATFORM_CLINIC_LIFECYCLE_MANAGE",
       "SCRIBE_CONSENT_MATERIAL_REGISTER",
       "DISPLAY_PREFERENCES_READ",
       "DISPLAY_PREFERENCES_WRITE",
@@ -317,7 +320,7 @@ describe("authorization action catalog", () => {
       requiredQualification: null,
     });
     expect(authorizationActionCatalog.PROVIDER_SECRET_PLATFORM_MANAGE).toEqual({
-      resourceKind: "SCRIBE_RUNTIME",
+      resourceKind: "PLATFORM_OPERATIONS",
       allowedRoles: ["PLATFORM_ADMIN"],
       requiredQualification: null,
     });
@@ -327,7 +330,7 @@ describe("authorization action catalog", () => {
       requiredQualification: null,
     });
     expect(authorizationActionCatalog.CLINIC_CAPABILITY_ASSIGN).toEqual({
-      resourceKind: "SCRIBE_RUNTIME",
+      resourceKind: "PLATFORM_OPERATIONS",
       allowedRoles: ["PLATFORM_ADMIN"],
       requiredQualification: null,
     });

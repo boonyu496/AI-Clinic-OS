@@ -1,10 +1,18 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PlatformProviderSecretsPanel } from "./AppPlatformProviderSecretsPanel";
 
 const api = vi.hoisted(() => ({
-  getPlatformClinics: vi.fn(),
+  getPlatformClinicCapabilityStatus: vi.fn(),
   putPlatformProviderSecret: vi.fn(),
+  assignPlatformClinicCapability: vi.fn(),
+  setPlatformClinicCapabilityEnabled: vi.fn(),
 }));
 
 vi.mock("./api/clinic-api", () => api);
@@ -16,26 +24,24 @@ afterEach(() => {
 
 describe("PlatformProviderSecretsPanel", () => {
   it("submits iFlytek ASR and DeepSeek LLM separately and clears secrets", async () => {
-    api.getPlatformClinics.mockResolvedValue([
-      {
-        tenantId: "tenant-a",
-        clinicId: "clinic-a",
-        asr: {
-          kind: "ASR_TRANSCRIPTION",
-          state: "UNAVAILABLE",
-          vendorDisplayName: null,
-          version: null,
-          updatedAt: null,
-        },
-        llm: {
-          kind: "LLM_NOTE_DRAFT",
-          state: "UNAVAILABLE",
-          vendorDisplayName: null,
-          version: null,
-          updatedAt: null,
-        },
+    api.getPlatformClinicCapabilityStatus.mockResolvedValue({
+      asrConfigured: false,
+      llmConfigured: false,
+      asr: {
+        kind: "ASR_TRANSCRIPTION",
+        state: "UNAVAILABLE",
+        vendorDisplayName: null,
+        version: null,
+        updatedAt: null,
       },
-    ]);
+      llm: {
+        kind: "LLM_NOTE_DRAFT",
+        state: "UNAVAILABLE",
+        vendorDisplayName: null,
+        version: null,
+        updatedAt: null,
+      },
+    });
     api.putPlatformProviderSecret.mockResolvedValue({
       kind: "ASR_TRANSCRIPTION",
       vendor: "IFLYTEK",
@@ -44,7 +50,28 @@ describe("PlatformProviderSecretsPanel", () => {
       assigned: true,
       displayName: "科大讯飞 录音文件转写",
     });
-    render(<PlatformProviderSecretsPanel />);
+    render(
+      <PlatformProviderSecretsPanel
+        selectedClinic={{
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          tenantDisplayName: "测试租户",
+          clinicDisplayName: "测试诊所",
+          timezone: "Asia/Shanghai",
+          status: "ACTIVE",
+          statusVersion: 4,
+          binding: {
+            medplumOrganizationRef: "Organization/test",
+            erpCompanyRef: "TEST",
+            verifiedAt: "2026-09-14T00:00:00.000Z",
+            provenance: "PLATFORM_VERIFIED",
+          },
+          suspensionReason: null,
+          createdAt: "2026-09-14T00:00:00.000Z",
+          updatedAt: "2026-09-14T00:00:00.000Z",
+        }}
+      />,
+    );
     expect(await screen.findByText(/clinic-a/)).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText("AppID"), {
@@ -65,6 +92,8 @@ describe("PlatformProviderSecretsPanel", () => {
         apiKey: "synthetic-iflytek-key",
         apiSecret: "synthetic-iflytek-secret",
         processingRegion: "CN",
+        targetTenantId: "tenant-a",
+        assignClinicId: "clinic-a",
       });
     });
     expect(screen.getByLabelText("APISecret")).toHaveValue("");
@@ -83,6 +112,8 @@ describe("PlatformProviderSecretsPanel", () => {
         apiKey: "synthetic-deepseek-key",
         processingRegion: "CN",
         endpoint: "https://api.deepseek.com/v1",
+        targetTenantId: "tenant-a",
+        assignClinicId: "clinic-a",
       });
     });
     expect(screen.getByLabelText("API Key")).toHaveValue("");

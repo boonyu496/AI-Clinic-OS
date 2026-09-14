@@ -9,6 +9,7 @@ import {
   type InventoryStatusSnapshot,
 } from "../api/clinic-api";
 import { errorMessage, formatDateTime } from "../workspace/ui-helpers";
+import { CapabilityGapPanel } from "../workspace/CapabilityGapPanel";
 
 function drugStatusLabel(status: DrugCatalogItem["status"]): string {
   return (
@@ -60,6 +61,9 @@ function inventoryStatusTone(
 
 export function DrugCatalogPage() {
   const [query, setQuery] = useState("");
+  const [section, setSection] = useState<
+    "catalog" | "locations" | "purchasing" | "stock-moves"
+  >("catalog");
   const [drugs, setDrugs] = useState<DrugCatalogItem[]>([]);
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
   const [error, setError] = useState<string>();
@@ -182,6 +186,55 @@ export function DrugCatalogPage() {
         <StatusBadge tone="neutral">仅查看</StatusBadge>
       </header>
 
+      <div aria-label="药品分区" className="drug-subnav" role="group">
+        {(
+          [
+            ["catalog", "药品资料", "目录与规格"],
+            ["locations", "库位管理", "能力缺口"],
+            ["purchasing", "采购收货", "能力缺口"],
+            ["stock-moves", "库存事务", "能力缺口"],
+          ] as const
+        ).map(([id, label, detail]) => (
+          <button
+            aria-label={label}
+            aria-pressed={section === id}
+            className={
+              section === id
+                ? "drug-subnav__item drug-subnav__item--active"
+                : "drug-subnav__item"
+            }
+            key={id}
+            onClick={() => setSection(id)}
+            type="button"
+          >
+            <strong>{label}</strong>
+            <span aria-hidden="true">{detail}</span>
+          </button>
+        ))}
+      </div>
+
+      {section === "locations" ? (
+        <CapabilityGapPanel
+          blockedAction="打开库位维护"
+          lede="设计有独立库位页。当前诊所库存位置仍以 ERPNext 为事实源，本应用没有独立库位写入界面。"
+          title="库位管理"
+        />
+      ) : section === "purchasing" ? (
+        <CapabilityGapPanel
+          blockedAction="打开采购收货"
+          lede="设计有采购入库页。采购、收货和批次仍须在 ERP 可审计事务中完成。"
+          title="采购收货"
+        />
+      ) : section === "stock-moves" ? (
+        <CapabilityGapPanel
+          blockedAction="打开库存事务"
+          lede="设计有库存事务页。本应用不得直接改库存余额；发药扣库走独立发药核验后的 ERP 过账。"
+          title="库存事务"
+        />
+      ) : null}
+
+      {section === "catalog" ? (
+        <>
       <form
         aria-label="药品搜索"
         className="drug-search"
@@ -461,6 +514,8 @@ export function DrugCatalogPage() {
           )}
         </Card>
       </section>
+        </>
+      ) : null}
     </section>
   );
 }

@@ -1,0 +1,88 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0223a223-0223-40223-b0223-0223a2230010",
+  "work_item_id": "ACI-0223",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "iam-audit",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0223a223-0223-40223-90223-0223a2230002",
+  "causation_id": "0223a223-0223-40223-80223-0223a2230001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0223-figma-v2.json",
+        "integrity_sha256": "0223aa1100000000000000000000000000000000000000000000000000000223",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0223aa1100000000000000000000000000000000000000000000000000000223"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0223-self-validation.md",
+      "integrity_sha256": "0223aa1700000000000000000000000000000000000000000000000000000223",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI-0223-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "Tokenized staff login shell; clinic admin and platform admin remain honest read-only/unconfigured. Dex remains BOUNDARY. Doctor-web 101 tests PASS. Not visual acceptance.",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/auth/StaffAuthShell.tsx",
+      "integrity_sha256": "0223aa1800000000000000000000000000000000000000000000000000000223",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "AdminAuthV2Chrome@ACI-0223"
+  ],
+  "risk_and_fallback": "Do not treat unit PASS as visual PASS. Do not merge, push, or deploy. Independent review required.",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "non-cursor@host review of bound SHA"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not yet issued",
+      "Figma login wall for remaining node properties"
+    ]
+  },
+  "approval_status": {
+    "state": "PENDING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "integrity_sha256": "0223aa1400000000000000000000000000000000000000000000000000000223"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0220-V2-DOCTOR-VISIT",
+  "work_item_id": "ACI-0220",
+  "decision": "OWNER_FIGMA_V2_LOCAL_UI_AUTHORIZED",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-14T10:23:00+08:00",
+  "authorization_source": "Owner chat: execute CURSOR-FIGMA-V2-EXECUTION-SPEC.md section 12 for all staff UI",
+  "owner_instruction_summary": "Restore all staff-side fusion V2 UI locally with proportionate verification. Independent review required. No self-acceptance, merge, push, or preview deploy without separate authorization.",
+  "scope": "按已核验的融合版 V2 公共壳与 04 医生接诊结构还原员工端顶栏/侧栏/字号及接诊主工作区：紧凑患者横条、中央医生草稿、独立 AI 候选、右侧临床信息、底部病历操作与六步呈现。复用现有保存/确认/签方/收费/发药动作，不得合并正式事务。",
+  "constraints": [
+    "do not edit clinic-p0-core-v1.json",
+    "do not edit oidc-client.ts",
+    "do not overlay old prototype tree",
+    "do not fake success states",
+    "implementer must not final-accept, merge, push, or deploy"
+  ],
+  "integrity_sha256": "0220aa1100000000000000000000000000000000000000000000000000000220"
+}

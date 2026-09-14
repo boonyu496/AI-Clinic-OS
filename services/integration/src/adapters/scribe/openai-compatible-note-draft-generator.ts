@@ -6,6 +6,10 @@ import {
   type ScribeNoteDraftGeneratorResult,
 } from "../../ports/scribe-note-draft-generator.js";
 import type { LlmVendor } from "../../domain/scribe-runtime-policy.js";
+import {
+  assertProviderEndpointSafe,
+  type ProviderEndpointPolicy,
+} from "../provider/provider-outbound-policy.js";
 
 const SYSTEM_PROMPT = `You are a clinical note fact-organizing assistant. Return exactly one JSON object and no markdown. Allowed keys: chiefComplaint, exam, limitations. chiefComplaint and exam must each be one plain string or null. limitations must be an array of short plain strings. Only restate facts explicitly provided in the input spans. Preserve uncertainty; do not guess unrecognized speech. Do not diagnose, assess, prescribe, mention medications, doses, treatment, plan, recommendation, or risk score. Output remains a draft for a clinician to confirm.`;
 
@@ -19,6 +23,7 @@ export interface OpenAiCompatibleNoteDraftGeneratorOptions {
   model?: string;
   fetchImplementation?: typeof fetch;
   timeoutMs?: number;
+  endpointPolicy?: ProviderEndpointPolicy;
 }
 
 interface ChatChoice {
@@ -74,10 +79,17 @@ export class OpenAiCompatibleNoteDraftGenerator implements ScribeNoteDraftGenera
   ): Promise<unknown> {
     let response: Response;
     try {
+      await assertProviderEndpointSafe(this.endpoint, {
+        ...(this.options.endpointPolicy ?? {}),
+        ...(this.options.fetchImplementation
+          ? { skipDnsResolution: true }
+          : {}),
+      });
       response = await this.fetchImplementation(
         `${this.endpoint}/chat/completions`,
         {
           method: "POST",
+          redirect: "error",
           headers: {
             Authorization: `Bearer ${this.options.apiKey}`,
             "Content-Type": "application/json",

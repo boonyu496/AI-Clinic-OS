@@ -39,4 +39,20 @@
 | [governance/D02-PRODUCTION-DESIGN-DRAFT.md](./governance/D02-PRODUCTION-DESIGN-DRAFT.md)                 | DRAFT      | D-02 运维模型已冻结；部署与 DNS 仍锁闭                                           |
 | [ADR-INDEX.md](./adr/ADR-INDEX.md)                                                                       | PROPOSED   | Stage 02 决策治理索引                                                            |
 
+## 所有者指定的融合版 V2 全量 UI 还原
+
+| 文档                                                              | 状态    | 说明                                                                                                                      |
+| ----------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------- |
+| [Cursor 融合版 V2 执行规范](../CURSOR-FIGMA-V2-EXECUTION-SPEC.md) | PLANNED | 2026-09-14 所有者指定全部员工端 UI 还原；设计读取、真实功能保留、逐屏验收、独立复核与预览站发布契约，不是已实现或发布证明 |
+| [融合版 V2 覆盖台账](./governance/FIGMA-V2-COVERAGE.csv)          | DRAFT   | 00～43 双向映射；节点属性未全部实读；不得把盘点条目数当已完成页面数                       |
+| [融合版 V2 设计快照](./governance/FIGMA-V2-DESIGN-SNAPSHOT.md)     | DRAFT   | 本轮实际读取证据；Figma 版本 ID 未取得；04 截图哈希已记录                         |
+| [融合版 V2 运行时清单](./governance/FIGMA-V2-RUNTIME-INVENTORY.md) | DRAFT   | 员工端路由/导航/对话框/认证状态盘点；不是视觉验收                                 |
+| [融合版 V2 能力缺口](./governance/FIGMA-V2-GAPS.md)               | DRAFT   | 设计有而能力缺、第三方边界与读取阻塞；不得与样式未完成混为一谈                   |
+
 Doctor Workspace、TCM、Pharmacy、Patient MiniApp 的详细产品规格会在对应 P0/P1 切片开始前创建，避免先写无实现约束的空文档。
+
+## 医生工作台优化设计输入
+
+| 文档 | 状态 | 说明 |
+| --- | --- | --- |
+| [医生工作台 UI、接诊动线与处方简化优化方案](./29-DOCTOR-WORKSPACE-UX-OPTIMIZATION-PLAN.md) | DRAFT | 2026-09-14 所有者要求的竞品与当前代码研究；U0～U5 执行切片、数据/签署一致性、处方发药分区和验收矩阵；不是实施或发布证明，不覆盖现行临床门禁与 V2 设计来源 |

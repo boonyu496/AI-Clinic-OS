@@ -1,0 +1,12 @@
+{
+  "schema_version": "2.0.0",
+  "gate_id": "GATE-FIGMA-V2-26-28-DEGRADED",
+  "work_item_id": "ACI-0222",
+  "decision": "PENDING_OWNER",
+  "question": "Whether frames 26 location, 27 purchasing, and 28 stock-move may be accepted as ACCEPTED_DEGRADED honest gap panels instead of dedicated first-party ERP posting UIs.",
+  "current_runtime": "CapabilityGapPanel on DrugCatalogPage subnav. ERPNext remains system of record. App does not update stock balances.",
+  "safe_default": "BLOCKED_CAPABILITY",
+  "owner_acceptance": false,
+  "notes": "Independent review W-05. Do not treat gap panels as capability complete. Owner has not recorded acceptance of this degradation.",
+  "integrity_sha256": "0222aa1900000000000000000000000000000000000000000000000000000222"
+}

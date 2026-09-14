@@ -1,0 +1,66 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0219",
+  "title": "融合版 V2 全量 UI 设计读取与双向覆盖台账",
+  "construction_phase": "GOVERNANCE",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "实读融合版 V2 设计源并完成设计-运行时双向映射台账、设计快照与能力缺口表。不把 44 条盘点当成已实现页面，不伪造未读取节点属性。",
+  "non_goals": [
+    "不覆盖现有业务实现为静态仿站",
+    "不 merge/push/deploy",
+    "不自我最终验收",
+    "不改 oidc-client.ts 或已会签 Safety JSON"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/README.md",
+    "docs/governance/**",
+    "CURSOR-FIGMA-V2-EXECUTION-SPEC.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "apps/doctor-web/**",
+    "packages/design-tokens/**",
+    "packages/ui/**",
+    "infra/docker/cloud-test/dex-web/**"
+  ],
+  "forbidden_actions": [
+    "禁止实施者自我最终验收、merge、push 或 deploy",
+    "禁止修改 clinic-p0-core-v1.json",
+    "禁止修改 oidc-client.ts",
+    "禁止用静态仿站或假成功替代真实功能"
+  ],
+  "acceptance_criteria": [
+    "coverage CSV maps every observed frame to runtime entry or explicit DESIGN_GAP/BOUNDARY",
+    "design snapshot records file key, known node IDs, read time, and export hash",
+    "runtime inventory lists role nav, dialogs, auth states, and Dex boundary",
+    "unreadable Figma properties are recorded as blockers not guessed"
+  ],
+  "safe_default": "READ_ONLY",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0219.json",
+    "integrity_sha256": "0219aa1300000000000000000000000000000000000000000000000000000219"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0219-owner-execution-authorization.json",
+    "integrity_sha256": "0219aa1200000000000000000000000000000000000000000000000000000219"
+  },
+  "notes": "Owner directed full staff V2 UI restoration via CURSOR-FIGMA-V2-EXECUTION-SPEC.md section 12. Local reversible UI only.",
+  "integrity_sha256": "0219aa0100000000000000000000000000000000000000000000000000000219",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0219-figma-v2.json",
+    "integrity_sha256": "0219aa1100000000000000000000000000000000000000000000000000000219"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0219.json",
+    "integrity_sha256": "0219aa1400000000000000000000000000000000000000000000000000000219"
+  }
+}

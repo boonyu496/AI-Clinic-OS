@@ -123,7 +123,7 @@ export function AppointmentBookingDialog({
       <section className="quick-visit-dialog">
         <header className="dialog-header">
           <div>
-            <p className="eyebrow">Staff scheduling</p>
+            <p className="eyebrow">员工预约</p>
             <h2 id="appointment-booking-title">预约患者</h2>
           </div>
           <Button aria-label="关闭预约患者" onClick={onClose} variant="quiet">

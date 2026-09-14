@@ -75,7 +75,7 @@ ssh -i "C:\Users\陈雨\Downloads\os.pem" -p 22 -o IdentitiesOnly=yes root@154.8
 ## 临床机上已部署（ACI-0162，`TESTED`）
 
 源码树：`/opt/clinic-os`（compose：`infra/docker/compose.cloud-test.yml`）。
-前端：`/opt/clinic-preview/current` → `/opt/clinic-preview/releases/cloud-test-b41007b`（ACI-0209～0218 医生试用 R0～R8 修复切片，2026-09-14）。资源 `index-CEll7xd9.js` / `index-BIm9ezkI.css`。Dex 登录页使用 `infra/docker/cloud-test/dex-web` 中文模板。回滚静态页可把 `current` 指回 `cloud-test-figma-ui-20260913-2`、`cloud-test-figma-ui-20260913`、`cloud-test-32fd665-oidc`、`cloud-test-3b2aaa5-oidc`、`cloud-test-aci0174` 或 `cloud-test-c1d6dd5`。Dex 回滚：恢复 `dex.cloud-test.yaml.bak-figma-login-20260913` 与 `compose.cloud-test.yml.bak-figma-login-20260913` 后 `docker compose ... up -d --no-deps dex`。
+前端：`/opt/clinic-preview/current` → `/opt/clinic-preview/releases/v2-figma-04-align3-20260914`（ACI-0220 04 接诊 Figma 构图对齐，2026-09-14 所有者授权预览发布）。Nginx `root` 为 `/opt/clinic-preview/current/site`。资源 `index-ClzbO2PS.js` / `index-DHf30EY_.css`。Dex 登录页使用 `infra/docker/cloud-test/dex-web` 中文模板。回滚静态页可把 `current` 指回 `v2-home-visit-split-20260914`（本轮前一稳定预览）、`v2-figma-agy-20260914`、`cloud-test-b41007b`，或更早的 `cloud-test-figma-ui-20260913-2`、`cloud-test-figma-ui-20260913`、`cloud-test-32fd665-oidc`、`cloud-test-3b2aaa5-oidc`、`cloud-test-aci0174`、`cloud-test-c1d6dd5`。Dex 回滚：恢复 `dex.cloud-test.yaml.bak-figma-login-20260913` 与 `compose.cloud-test.yml.bak-figma-login-20260913` 后 `docker compose ... up -d --no-deps dex`。
 Nginx：`/www/server/panel/vhost/nginx/clinic-preview.boonai.cn.conf`（`/api/`、`/dex/` 反代到回环）。
 
 未跟踪密钥（mode 600，可读不可打印到 git）：

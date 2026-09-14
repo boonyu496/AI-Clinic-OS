@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { RuntimeLockedAsrBatchTranscriptionProvider } from "../adapters/asr/runtime-locked-asr-batch-transcription-provider.js";
 import { ValidatedAsrBatchTranscriptionProvider } from "../adapters/asr/validated-asr-batch-transcription-provider.js";
 import { RuntimeLockedScribeNoteDraftGenerator } from "../adapters/scribe/runtime-locked-scribe-note-draft-generator.js";
+import type { ClinicalScribeSession } from "../domain/clinical-scribe.js";
 import {
   ClinicalScribeTranscriptDomainError,
   createTranscriptFromAsrResult,
@@ -29,6 +30,7 @@ import {
   ScribeNoteDraftGeneratorError,
   type ScribeNoteDraftGenerator,
 } from "../ports/scribe-note-draft-generator.js";
+import type { ClinicalScribeProviderRuntime } from "./clinical-scribe-provider-runtime.js";
 
 interface ServiceDependencies {
   clinicalGateway: ClinicalGateway;
@@ -37,6 +39,7 @@ interface ServiceDependencies {
   audioStorage?: ClinicalScribeAudioStorage;
   asrProvider?: AsrBatchTranscriptionProvider;
   noteDraftGenerator?: ScribeNoteDraftGenerator;
+  providerRuntime?: ClinicalScribeProviderRuntime;
   now?: () => Date;
   newId?: () => string;
 }
@@ -120,7 +123,31 @@ export class ClinicalScribeTranscriptApplicationService {
   ): Promise<{ transcript: ScribeTranscript; replayed: boolean }> {
     const session = await this.requireStoppedSession(input);
     try {
-      const result = await this.asr.transcribeBatch({
+      const existing =
+        await this.dependencies.transcriptRepository.findBySession(input);
+      if (existing) {
+        await this.finalizeAudioAfterTranscript(input, session);
+        return { transcript: existing, replayed: true };
+      }
+      if (session.storageState === "DELETED") {
+        throw new AppError(
+          409,
+          "CLINICAL_SCRIBE_AUDIO_UNAVAILABLE",
+          "音频已删除，无法生成转写；请继续手工记录。",
+          false,
+        );
+      }
+      const asr = this.dependencies.providerRuntime
+        ? await this.dependencies.providerRuntime.resolveAsr({
+            context: input.context,
+            encounterId: input.encounterId,
+            sessionId: input.sessionId,
+            storageObjectRef: session.storageObjectRef,
+            actorId: input.actor.id,
+            correlationId: input.correlationId,
+          })
+        : this.asr;
+      const result = await asr.transcribeBatch({
         tenantId: input.context.tenantId,
         clinicId: input.context.clinicId,
         encounterId: input.encounterId,
@@ -143,24 +170,7 @@ export class ClinicalScribeTranscriptApplicationService {
         ...input,
         transcript,
       });
-      if (!created.replayed && this.dependencies.audioStorage) {
-        try {
-          await this.dependencies.audioStorage.deleteSessionContainer({
-            context: input.context,
-            encounterId: input.encounterId,
-            sessionId: session.id,
-            storageObjectRef: session.storageObjectRef,
-          });
-        } catch (error) {
-          throw new AppError(
-            503,
-            "CLINICAL_SCRIBE_STORAGE_DELETE_FAILED",
-            "转写已保存，但原始录音删除失败，已进入人工处置。请继续手工病历。",
-            true,
-            { cause: error },
-          );
-        }
-      }
+      await this.finalizeAudioAfterTranscript(input, session);
       return created;
     } catch (error) {
       throw domainError(error);
@@ -232,7 +242,14 @@ export class ClinicalScribeTranscriptApplicationService {
     await this.requireReadableSession(input);
     const transcript = await this.requireTranscript(input);
     try {
-      const generated = await this.generator.generate({
+      const generator = this.dependencies.providerRuntime
+        ? await this.dependencies.providerRuntime.resolveNoteDraft({
+            context: input.context,
+            actorId: input.actor.id,
+            correlationId: input.correlationId,
+          })
+        : this.generator;
+      const generated = await generator.generate({
         tenantId: input.context.tenantId,
         clinicId: input.context.clinicId,
         encounterId: input.encounterId,
@@ -315,15 +332,55 @@ export class ClinicalScribeTranscriptApplicationService {
         false,
       );
     }
-    if (session.storageState === "DELETED") {
+    return session;
+  }
+
+  private async finalizeAudioAfterTranscript(
+    input: TranscriptRequestIdentity,
+    session: ClinicalScribeSession,
+  ): Promise<void> {
+    if (!this.dependencies.audioStorage || session.storageState === "DELETED") {
+      return;
+    }
+    try {
+      await this.dependencies.audioStorage.deleteSessionContainer({
+        context: input.context,
+        encounterId: input.encounterId,
+        sessionId: session.id,
+        storageObjectRef: session.storageObjectRef,
+      });
+      await this.dependencies.sessionRepository.updateStorageState({
+        context: input.context,
+        encounterId: input.encounterId,
+        sessionId: session.id,
+        actor: input.actor,
+        correlationId: input.correlationId,
+        state: "DELETED",
+        occurredAt: this.now().toISOString(),
+      });
+    } catch (error) {
+      try {
+        await this.dependencies.sessionRepository.updateStorageState({
+          context: input.context,
+          encounterId: input.encounterId,
+          sessionId: session.id,
+          actor: input.actor,
+          correlationId: input.correlationId,
+          state: "DELETION_PENDING",
+          failureCode: "CLINICAL_SCRIBE_POST_TRANSCRIPT_DELETE_FAILED",
+          occurredAt: this.now().toISOString(),
+        });
+      } catch {
+        // The original deletion failure remains the actionable error.
+      }
       throw new AppError(
-        409,
-        "CLINICAL_SCRIBE_AUDIO_UNAVAILABLE",
-        "音频已删除，无法生成转写；请继续手工记录。",
-        false,
+        503,
+        "CLINICAL_SCRIBE_STORAGE_DELETE_FAILED",
+        "转写已保存，但原始录音删除失败，已进入重试处置。请继续手工病历。",
+        true,
+        { cause: error },
       );
     }
-    return session;
   }
 
   private async requireTranscript(input: TranscriptRequestIdentity) {

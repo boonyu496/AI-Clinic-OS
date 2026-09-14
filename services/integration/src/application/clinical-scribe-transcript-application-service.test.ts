@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { SyntheticFakeAsrBatchTranscriptionProvider } from "../adapters/asr/synthetic-fake-asr-batch-transcription-provider.js";
 import { FixedClinicalScribeConsentMaterialProvider } from "../adapters/construction/fixed-clinical-scribe-consent-material.js";
 import { InMemoryClinicalScribeRepository } from "../adapters/construction/in-memory-clinical-scribe-repository.js";
@@ -220,9 +220,10 @@ describe("ClinicalScribeTranscriptApplicationService", () => {
   it("fails closed to manual handling when delete-after-transcript fails", async () => {
     const { sessionRepository, storage } = await stoppedSession();
     storage.failDelete = true;
+    const transcribeBatch = vi.fn().mockResolvedValue(asrResult);
     const { service } = transcriptService({
       sessionRepository,
-      asr: new SyntheticFakeAsrBatchTranscriptionProvider(asrResult),
+      asr: { transcribeBatch },
       audioStorage: storage,
     });
     await expect(
@@ -238,6 +239,26 @@ describe("ClinicalScribeTranscriptApplicationService", () => {
       code: "CLINICAL_SCRIBE_STORAGE_DELETE_FAILED",
     });
     expect(storage.containerCount()).toBe(1);
+    expect(transcribeBatch).toHaveBeenCalledTimes(1);
+    await expect(
+      sessionRepository.readCurrentSession(identity),
+    ).resolves.toMatchObject({ storageState: "DELETION_PENDING" });
+
+    storage.failDelete = false;
+    await expect(
+      service.transcribeStoppedSession({
+        ...identity,
+        sessionId: "session-1",
+        idempotencyKey: "transcribe-delete-fail",
+        durationMs: 4_000,
+        contentType: "audio/wav",
+      }),
+    ).resolves.toMatchObject({ replayed: true });
+    expect(transcribeBatch).toHaveBeenCalledTimes(1);
+    expect(storage.containerCount()).toBe(0);
+    await expect(
+      sessionRepository.readCurrentSession(identity),
+    ).resolves.toMatchObject({ storageState: "DELETED" });
   });
 
   it("labels, revises, and generates a DRAFT_AI_GENERATED working-layer note", async () => {

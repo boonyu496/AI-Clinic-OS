@@ -1,10 +1,11 @@
-import { Button, Card } from "@ai-clinic/ui";
+import { Card } from "@ai-clinic/ui";
 import { FollowUpPanel } from "../FollowUpPanel";
 import { useTodayTaskBoard } from "../AppTodayBoardPanel";
 import { PrescriptionPanel } from "../AppPrescriptionPanel";
 import { DoctorWorkspacePanel } from "../pages/DoctorWorkspacePanel";
 import type { EncounterSummary, PatientCandidate } from "../api/clinic-api";
 import { DoctorTodayHome } from "./DoctorTodayHome";
+import { NeedEncounter } from "./NeedEncounter";
 import { PatientDirectoryPage } from "./PatientDirectoryPage";
 import type { WorkspaceNavItem } from "./workspace-model";
 
@@ -13,20 +14,27 @@ export function DoctorWorkspaceView({
   activeVisit,
   appointmentRefreshToken: _appointmentRefreshToken,
   onOpenAppointmentBooking: _onOpenAppointmentBooking,
+  onLeaveVisit,
   onOpenQuickVisit,
   onResumeVisit,
   operatorLabel,
+  visitWorkspaceOpen,
 }: {
   activeNav: WorkspaceNavItem;
-  activeVisit?: { encounter: EncounterSummary } | undefined;
+  activeVisit?: {
+    patient: PatientCandidate;
+    encounter: EncounterSummary;
+  };
   appointmentRefreshToken: number;
   onOpenAppointmentBooking: () => void;
+  onLeaveVisit: () => void;
   onOpenQuickVisit: () => void;
   onResumeVisit: (
     patient: PatientCandidate,
     encounter: EncounterSummary,
   ) => void;
   operatorLabel?: string;
+  visitWorkspaceOpen: boolean;
 }) {
   const todayBoard = useTodayTaskBoard(
     activeNav === "今日接诊" || activeNav === "接诊看板",
@@ -66,11 +74,25 @@ export function DoctorWorkspaceView({
     return <PatientDirectoryPage onOpenQuickVisit={onOpenQuickVisit} onStartVisit={onResumeVisit} />;
   }
 
-  if (activeVisit && (activeNav === "病历采集" || activeNav === "今日接诊")) {
+  if (activeVisit && activeNav === "病历采集") {
     return (
       <DoctorWorkspacePanel
         encounter={activeVisit.encounter}
         key={activeVisit.encounter.id}
+        onLeaveVisit={onLeaveVisit}
+        onOpenQuickVisit={onOpenQuickVisit}
+        {...(operatorLabel ? { operatorLabel } : {})}
+      />
+    );
+  }
+
+  if (activeVisit && visitWorkspaceOpen && activeNav === "今日接诊") {
+    return (
+      <DoctorWorkspacePanel
+        encounter={activeVisit.encounter}
+        key={activeVisit.encounter.id}
+        onLeaveVisit={onLeaveVisit}
+        onOpenQuickVisit={onOpenQuickVisit}
         {...(operatorLabel ? { operatorLabel } : {})}
       />
     );
@@ -91,33 +113,10 @@ export function DoctorWorkspaceView({
           onOpenQuickVisit={onOpenQuickVisit}
           onResumeVisit={onResumeVisit}
           todayBoard={todayBoard}
+          {...(activeVisit?.patient.displayName
+            ? { inProgressVisitName: activeVisit.patient.displayName }
+            : {})}
           {...(operatorLabel ? { operatorLabel } : {})}
         />
-  );
-}
-
-function NeedEncounter({
-  action,
-  onOpenQuickVisit,
-  title,
-}: {
-  action: string;
-  onOpenQuickVisit: () => void;
-  title: string;
-}) {
-  return (
-    <section className="dashboard-grid">
-      <Card title={title}>
-        <div className="empty-state">
-          <strong>需要先确认患者并直接接诊</strong>
-          <p>
-            {action}绑定当前 Encounter。系统不会在没有人工确认的患者时猜测对象。
-          </p>
-          <Button onClick={onOpenQuickVisit} variant="primary">
-            ＋ 直接接诊
-          </Button>
-        </div>
-      </Card>
-    </section>
   );
 }

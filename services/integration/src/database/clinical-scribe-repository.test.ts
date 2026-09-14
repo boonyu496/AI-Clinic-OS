@@ -131,6 +131,7 @@ describe("PostgresClinicalScribeRepository", () => {
       ...row,
       status: "STOPPED" as const,
       storage_state: "DELETION_PENDING" as const,
+      prior_storage_state: "READY" as const,
       version: 2,
       stopped_at: new Date("2026-09-07T10:00:01.000Z"),
       updated_at: new Date("2026-09-07T10:00:01.000Z"),

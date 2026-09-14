@@ -9,22 +9,29 @@
 
 ## 当前未关闭 WorkItem
 
-| Task ID  | WorkItem 状态       | 当前治理结论                                                                                                                       |
-| -------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| ACI-0209 | ACCEPTED            | VR-020901 PASS（antigravity@host）；R0 保护 Cursor 医生端候选；所有者最终验收并授权合入                                            |
-| ACI-0210 | ACCEPTED            | VR-021001 PASS（antigravity@host）；R1 治理：D-03 密钥改 PLATFORM_ADMIN；ADR-031 已接受；所有者最终验收并授权合入                  |
-| ACI-0211 | ACCEPTED            | VR-021101 PASS（antigravity@host）；R1 运行时：平台管理员密钥 API、讯飞 ASR 与大模型可切换；所有者最终验收并授权合入               |
-| ACI-0212 | ACCEPTED            | VR-021201 PASS（antigravity@host）；R2：HttpOnly 会话恢复与进行中 Encounter 恢复；所有者最终验收并授权合入                          |
-| ACI-0213 | ACCEPTED            | VR-021301 PASS（antigravity@host）；R3：可复现处方安全事实快照；复用已会签 clinic.p0.core v1；所有者最终验收并授权合入             |
-| ACI-0214 | ACCEPTED            | VR-021401 PASS（antigravity@host）；R4：快速处方录入；中文目录检索 + 完整用法；所有者最终验收并授权合入                             |
-| ACI-0215 | ACCEPTED            | VR-021501 PASS（antigravity@host）；R5：临床目录与 ERP 商品显式映射；所有者最终验收并授权合入                                       |
-| ACI-0216 | ACCEPTED            | VR-021601 PASS（antigravity@host）；R6：ERP FEFO 发药候选与库存阻断；所有者最终验收并授权合入                                       |
-| ACI-0217 | ACCEPTED            | VR-021701 PASS（antigravity@host）；R7：医生端效率、中文化和收费摘要；所有者最终验收并授权合入                                     |
-| ACI-0218 | ACCEPTED            | VR-021801 PASS（antigravity@host）；R8：知识来源清单、证据展开与合成验收契约；所有者最终验收并授权合入                             |
-| ACI-0208 | ACCEPTED            | VR-020801 PASS（antigravity@host）；演示收费过账与演示药 FEFO 预览；所有者最终验收并合入交付基线                                   |
-| ACI-0198 | ACCEPTED            | VR-019801 PASS（antigravity@host）；T-01 软件切片候选；成都生产 Dex 装配仍 WITHHELD；所有者最终验收并合入交付基线                  |
-| ACI-0199 | ACCEPTED            | VR-019901 PASS（antigravity@host）；T-02 软件切片候选；真实 ASR / 生产告知全文仍 WITHHELD；所有者最终验收并合入交付基线            |
-| ACI-0200 | ACCEPTED            | VR-020001 PASS（antigravity@host）；T-03 软件切片候选；已会签 v1 JSON 未改；儿科/妊娠/肝肾未写入弃答；所有者最终验收并合入交付基线 |
+| Task ID  | WorkItem 状态            | 当前治理结论                                                                                                                       |
+| -------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| ACI-0209 | ACCEPTED                 | VR-020901 PASS（antigravity@host）；R0 保护 Cursor 医生端候选；所有者最终验收并授权合入                                            |
+| ACI-0210 | ACCEPTED                 | VR-021001 PASS（antigravity@host）；R1 治理：D-03 密钥改 PLATFORM_ADMIN；ADR-031 已接受；所有者最终验收并授权合入                  |
+| ACI-0211 | ACCEPTED                 | VR-021101 PASS（antigravity@host）；R1 运行时：平台管理员密钥 API、讯飞 ASR 与大模型可切换；所有者最终验收并授权合入               |
+| ACI-0212 | ACCEPTED                 | VR-021201 PASS（antigravity@host）；R2：HttpOnly 会话恢复与进行中 Encounter 恢复；所有者最终验收并授权合入                         |
+| ACI-0213 | ACCEPTED                 | VR-021301 PASS（antigravity@host）；R3：可复现处方安全事实快照；复用已会签 clinic.p0.core v1；所有者最终验收并授权合入             |
+| ACI-0214 | ACCEPTED                 | VR-021401 PASS（antigravity@host）；R4：快速处方录入；中文目录检索 + 完整用法；所有者最终验收并授权合入                            |
+| ACI-0215 | ACCEPTED                 | VR-021501 PASS（antigravity@host）；R5：临床目录与 ERP 商品显式映射；所有者最终验收并授权合入                                      |
+| ACI-0216 | ACCEPTED                 | VR-021601 PASS（antigravity@host）；R6：ERP FEFO 发药候选与库存阻断；所有者最终验收并授权合入                                      |
+| ACI-0217 | ACCEPTED                 | VR-021701 PASS（antigravity@host）；R7：医生端效率、中文化和收费摘要；所有者最终验收并授权合入                                     |
+| ACI-0218 | ACCEPTED                 | VR-021801 PASS（antigravity@host）；R8：知识来源清单、证据展开与合成验收契约；所有者最终验收并授权合入                             |
+| ACI-0219 | AWAITING_VALIDATION      | cursor@host 融合版 V2 盘点候选；F-01 登录墙复测仍失败（SHA-256 76080B51…）；待非 cursor@host 重审                                  |
+| ACI-0220 | AWAITING_VALIDATION      | cursor@host 03/04 已拆开：今日接诊始终首页；04 可返回且不结束就诊；双栏切面。102 tests PASS；预览站未发本构建                      |
+| ACI-0221 | AWAITING_VALIDATION      | cursor@host 患者/护士/预约/随访结构候选；102 tests PASS；不是视觉验收                                                              |
+| ACI-0222 | AWAITING_VALIDATION      | cursor@host 药品/收费发药；26–28 仍 BLOCKED_CAPABILITY（W-05 未接受降级）                                                          |
+| ACI-0223 | AWAITING_VALIDATION      | cursor@host 登录/管理壳层；Dex 模板在范围、第三方页 BOUNDARY（W-06）                                                               |
+| ACI-0224 | AWAITING_VALIDATION      | cursor@host 平台诊所开通/停用、密钥分配、讯飞/LLM 运行时与管理员 UI；本地测试通过，待独立复核                                      |
+| ACI-0225 | AWAITING_VALIDATION      | cursor@host 已完成音频审计/留存、AAD/Provider 出站、legacy lifecycle 与平台 control scope 修复及自验；待 antigravity@host 独立复核 |
+| ACI-0208 | ACCEPTED                 | VR-020801 PASS（antigravity@host）；演示收费过账与演示药 FEFO 预览；所有者最终验收并合入交付基线                                   |
+| ACI-0198 | ACCEPTED                 | VR-019801 PASS（antigravity@host）；T-01 软件切片候选；成都生产 Dex 装配仍 WITHHELD；所有者最终验收并合入交付基线                  |
+| ACI-0199 | ACCEPTED                 | VR-019901 PASS（antigravity@host）；T-02 软件切片候选；真实 ASR / 生产告知全文仍 WITHHELD；所有者最终验收并合入交付基线            |
+| ACI-0200 | ACCEPTED                 | VR-020001 PASS（antigravity@host）；T-03 软件切片候选；已会签 v1 JSON 未改；儿科/妊娠/肝肾未写入弃答；所有者最终验收并合入交付基线 |
 
 | ACI-0201 | AWAITING_VALIDATION | cursor@host T-04 软件切片候选；生产监控通道仍 WITHHELD；待非 cursor@host 独立复核。 |
 

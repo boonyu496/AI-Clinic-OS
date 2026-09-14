@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0224-PLATFORM-ADMIN-V1",
+  "work_item_id": "ACI-0224",
+  "decision": "APPROVED",
+  "approver": "project_owner@ai-clinic-os",
+  "decided_at": "2026-09-14T14:37:00+08:00",
+  "authorization_source": "Owner chat: implement the attached platform administrator v1 plan.",
+  "scope": "Local implementation and proportionate tests for staged tenant/clinic provisioning, reversible suspension, provider secret assignment, and controlled ASR/LLM runtime wiring.",
+  "constraints": [
+    "No production deployment, merge, or push",
+    "No secret or patient data in repository evidence",
+    "No automatic clinical confirmation, prescribing, dispensing, or billing",
+    "Independent non-cursor@host review required"
+  ],
+  "classification": "NO_PATIENT_DATA",
+  "integrity_sha256": "0224aa1100000000000000000000000000000000000000000000000000000224"
+}

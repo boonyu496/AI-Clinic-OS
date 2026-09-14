@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0224",
+  "title": "平台管理员首版纵向切片",
+  "construction_phase": "P0",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration-architecture",
+  "objective": "实现新租户与首家诊所分阶段开通、可恢复停用、平台密钥托管与按诊所分配，并接通受控讯飞 ASR 和境内 LLM 病历草稿运行时。",
+  "non_goals": [
+    "不让平台管理员读取患者、病历、处方、录音或收费明细",
+    "不自动创建 Medplum 或 ERPNext 租户",
+    "不硬删除诊所或历史记录",
+    "不 merge、push、deploy 或自我最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/**",
+    "services/integration/**",
+    "apps/doctor-web/**",
+    "packages/ui/**",
+    "packages/design-tokens/**"
+  ],
+  "forbidden_actions": [
+    "禁止通过 GET、日志、错误或浏览器存储暴露供应商密钥",
+    "禁止削弱租户隔离、审计或医生确认",
+    "禁止修改已会签安全规则",
+    "禁止实施者自签、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "Platform operator can create a tenant and primary clinic in PENDING_CONFIGURATION with idempotency and audit",
+    "External Medplum and ERP references must be recorded before explicit activation",
+    "ACTIVE clinics can be reversibly suspended and restored without deleting history",
+    "Provider secrets are server-sealed and explicitly assigned to a selected clinic without secret readback",
+    "Assigned Iflytek and mainland-compatible LLM credentials can be resolved only inside the server runtime",
+    "Provider failures preserve manual charting and AI output remains DRAFT_AI_GENERATED",
+    "Platform administrator UI exposes lifecycle and capability state without patient or financial detail",
+    "Relevant frontend, integration, governance, typecheck and build checks pass"
+  ],
+  "safe_default": "MANUAL_WORKFLOW",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0224-platform-admin-v1.json",
+    "integrity_sha256": "0224aa1100000000000000000000000000000000000000000000000000000224"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0224.json",
+    "integrity_sha256": "0224aa1300000000000000000000000000000000000000000000000000000224"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0224-owner-execution-authorization.json",
+    "integrity_sha256": "0224aa1200000000000000000000000000000000000000000000000000000224"
+  },
+  "notes": "Owner selected staged activation after Medplum/ERP binding verification and reversible suspension with retained read/audit access.",
+  "integrity_sha256": "0224aa0100000000000000000000000000000000000000000000000000000224",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0224.json",
+    "integrity_sha256": "0224aa1400000000000000000000000000000000000000000000000000000224"
+  }
+}

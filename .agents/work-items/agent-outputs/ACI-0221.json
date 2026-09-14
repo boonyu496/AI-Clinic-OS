@@ -1,0 +1,88 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0221a221-0221-40221-b0221-0221a2210010",
+  "work_item_id": "ACI-0221",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "doctor-workspace",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0221a221-0221-40221-90221-0221a2210002",
+  "causation_id": "0221a221-0221-40221-80221-0221a2210001",
+  "risk_level": "MEDIUM",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0221-figma-v2.json",
+        "integrity_sha256": "0221aa1100000000000000000000000000000000000000000000000000000221",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0221aa1100000000000000000000000000000000000000000000000000000221"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0221-self-validation.md",
+      "integrity_sha256": "0221aa1700000000000000000000000000000000000000000000000000000221",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI-0221-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "Restored nurse desk CTAs, follow-up heading, shared NeedEncounter, and patient-directory tokens. Human match confirmation unchanged. Doctor-web 101 tests PASS. Not visual acceptance.",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/workspace/NurseWorkspaceView.tsx",
+      "integrity_sha256": "0221aa1800000000000000000000000000000000000000000000000000000221",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "NursePatientFollowUpV2Layout@ACI-0221"
+  ],
+  "risk_and_fallback": "Do not treat unit PASS as visual PASS. Do not merge, push, or deploy. Independent review required.",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "non-cursor@host review of bound SHA"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not yet issued",
+      "Figma login wall for remaining node properties"
+    ]
+  },
+  "approval_status": {
+    "state": "PENDING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "integrity_sha256": "0221aa1400000000000000000000000000000000000000000000000000000221"
+}

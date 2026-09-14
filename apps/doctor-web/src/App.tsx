@@ -62,6 +62,7 @@ export function App({
     patient: PatientCandidate;
     encounter: EncounterSummary;
   }>();
+  const [visitWorkspaceOpen, setVisitWorkspaceOpen] = useState(false);
   const resolvedOperatorLabel =
     operatorLabel ??
     (identitySource === "OIDC_SESSION"
@@ -99,6 +100,7 @@ export function App({
           patient: toVisitPatient(workspace.patient),
           encounter: workspace.currentEncounter,
         });
+        setVisitWorkspaceOpen(false);
         setActiveNav("今日接诊");
       })
       .catch(() => undefined);
@@ -114,6 +116,18 @@ export function App({
 
   function changeRoleNav(item: WorkspaceNavItem) {
     setActiveNav(item);
+    if (item === "今日接诊") {
+      setVisitWorkspaceOpen(false);
+    }
+  }
+
+  function openVisitWorkspace(
+    patient: PatientCandidate,
+    encounter: EncounterSummary,
+  ) {
+    setActiveVisit({ patient, encounter });
+    setVisitWorkspaceOpen(true);
+    setActiveNav("今日接诊");
   }
 
   const body =
@@ -152,14 +166,13 @@ export function App({
     ) : (
       <DoctorWorkspaceView
         activeNav={activeNav}
-        activeVisit={activeVisit}
         appointmentRefreshToken={appointmentRefreshToken}
+        onLeaveVisit={() => setVisitWorkspaceOpen(false)}
         onOpenAppointmentBooking={() => setAppointmentBookingOpen(true)}
         onOpenQuickVisit={() => setQuickVisitOpen(true)}
-        onResumeVisit={(patient, encounter) => {
-          setActiveVisit({ patient, encounter });
-          setActiveNav("今日接诊");
-        }}
+        onResumeVisit={openVisitWorkspace}
+        visitWorkspaceOpen={visitWorkspaceOpen}
+        {...(activeVisit ? { activeVisit } : {})}
         {...(resolvedOperatorLabel
           ? { operatorLabel: resolvedOperatorLabel }
           : {})}
@@ -191,10 +204,13 @@ export function App({
           onStarted={(patient, encounter) => {
             setActiveVisit({ patient, encounter });
             if (workspaceRole === "NURSE") {
+              setVisitWorkspaceOpen(false);
               setActiveNav("生命体征");
             } else if (activeNav === "收费发药" || activeNav === "药品") {
+              setVisitWorkspaceOpen(false);
               setActiveNav("收费发药");
             } else {
+              setVisitWorkspaceOpen(true);
               setActiveNav("今日接诊");
             }
           }}

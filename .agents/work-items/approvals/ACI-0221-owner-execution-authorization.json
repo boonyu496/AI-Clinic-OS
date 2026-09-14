@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI-0221-EXEC-20260914",
+  "work_item_id": "ACI-0221",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-14T10:23:00+08:00",
+  "authorization_source": "Owner chat 2026-09-14 10:23: execute CURSOR-FIGMA-V2-EXECUTION-SPEC.md section 12",
+  "owner_instruction_summary": "Continuous local staff V2 UI implementation and proportionate verification. New candidate merge/push/preview deploy requires later explicit authorization.",
+  "scope": "ACI-0221 local UI only.",
+  "authorized_actions": [
+    "read Figma fusion V2",
+    "complete coverage ledger",
+    "implement staff UI against existing business contracts",
+    "run local tests and browser checks"
+  ],
+  "not_authorized": [
+    "editing clinic-p0-core-v1.json",
+    "editing oidc-client.ts",
+    "implementer final acceptance",
+    "merge",
+    "push",
+    "preview or production deploy"
+  ],
+  "final_acceptance_gate": "Independent review by a non-cursor@host principal. This authorization is not PRODUCTION-READY.",
+  "integrity_sha256": "0221aa1200000000000000000000000000000000000000000000000000000221"
+}

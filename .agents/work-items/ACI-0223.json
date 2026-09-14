@@ -1,0 +1,67 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0223",
+  "title": "融合版 V2 管理员设置认证状态与全局残留还原候选",
+  "construction_phase": "UI",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "iam-audit",
+  "objective": "按融合版 V2 还原诊所管理、员工权限、价格服务、设置、AI/录音设置、连接状态、平台管理员、登录/MFA/激活外观及全局空态错误降级。Dex 第三方页登记边界。",
+  "non_goals": [
+    "不绕过平台管理员权限",
+    "不把 Dex 未控制页称为已重设计",
+    "不 merge/push/deploy",
+    "不自我最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/README.md",
+    "docs/governance/**",
+    "CURSOR-FIGMA-V2-EXECUTION-SPEC.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "apps/doctor-web/**",
+    "packages/design-tokens/**",
+    "packages/ui/**",
+    "infra/docker/cloud-test/dex-web/**"
+  ],
+  "forbidden_actions": [
+    "禁止实施者自我最终验收、merge、push 或 deploy",
+    "禁止修改 clinic-p0-core-v1.json",
+    "禁止修改 oidc-client.ts",
+    "禁止用静态仿站或假成功替代真实功能"
+  ],
+  "acceptance_criteria": [
+    "admin and settings pages use V2 chrome without new privileged writes",
+    "auth states keep real unconfigured/error/MFA behavior",
+    "Dex templates listed as controlled or BOUNDARY",
+    "global empty error degraded states use verified components"
+  ],
+  "safe_default": "MANUAL_WORKFLOW",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0223-figma-v2.json",
+    "integrity_sha256": "0223aa1100000000000000000000000000000000000000000000000000000223"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0223.json",
+    "integrity_sha256": "0223aa1300000000000000000000000000000000000000000000000000000223"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0223-owner-execution-authorization.json",
+    "integrity_sha256": "0223aa1200000000000000000000000000000000000000000000000000000223"
+  },
+  "notes": "Owner directed full staff V2 UI restoration via CURSOR-FIGMA-V2-EXECUTION-SPEC.md section 12. Local reversible UI only.",
+  "integrity_sha256": "0223aa0100000000000000000000000000000000000000000000000000000223",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0223.json",
+    "integrity_sha256": "0223aa1400000000000000000000000000000000000000000000000000000223"
+  }
+}

@@ -134,7 +134,7 @@ test.describe("Cloud Live Clinic Full E2E Workflow", () => {
 
     // 断言正式病历确认成功
     await expect(
-      page.getByRole("heading", { name: "手工病历（已确认）" }),
+      page.getByRole("heading", { name: "医生草稿（已确认）" }),
     ).toBeVisible({ timeout: 10_000 });
     await expect(page.getByText("已医生确认（正式病历）")).toBeVisible();
 
@@ -145,9 +145,11 @@ test.describe("Cloud Live Clinic Full E2E Workflow", () => {
     await expect(confirmDiagBtn).toBeVisible();
     page.once("dialog", (confirmation) => confirmation.accept());
     await confirmDiagBtn.click();
-    await expect(
-      page.getByText("已记录本接诊确认诊断"),
-    ).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText("已记录本接诊确认诊断")).toBeVisible({
+      timeout: 10_000,
+    });
+
+    await page.getByRole("button", { name: /^处方签署/ }).click();
 
     // 6. 处方录入：从本诊所目录检索，不手填英文内部编码。
     // 云上目录若无带 clinicalCode 的条目，保存会失败关闭，不能再填 PARACETAMOL。
@@ -247,6 +249,7 @@ test.describe("Cloud Live Clinic Full E2E Workflow", () => {
     });
 
     // 7. 真实收费创建、过账与全额现金结清
+    await page.getByRole("button", { name: /^收费/ }).click();
     await page.getByRole("button", { name: "办理接诊收费 / 查看单据" }).click();
     await expect(page.getByText("经营收费来源已就绪")).toBeVisible();
     const createChargeBtn = page.getByRole("button", { name: "创建收费单" });
@@ -277,7 +280,8 @@ test.describe("Cloud Live Clinic Full E2E Workflow", () => {
     await expect(page.getByText("发药已核验，ERP 库存已扣减")).toBeVisible();
 
     // 8. 显式接诊完成（Encounter Complete）
-    const completeBtn = page.getByRole("button", { name: /完成接诊|接诊完成/ });
+    await page.getByRole("button", { name: /^完成就诊/ }).click();
+    const completeBtn = page.getByRole("button", { name: "完成接诊" });
     await expect(completeBtn).toBeEnabled();
     page.once("dialog", (confirmation) => confirmation.accept());
     await completeBtn.click();

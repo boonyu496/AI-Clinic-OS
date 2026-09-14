@@ -19,7 +19,6 @@ import {
   saveEncounterNoteDraft,
   type AiDraft,
   type AiDraftCandidate,
-  type ClinicalHistoryAvailability,
   type ClinicalHistorySection,
   type ClinicalHistoryView,
   type CompletedEncounter,
@@ -177,14 +176,13 @@ function AiAssistant({
     <section className="ai-assistant" aria-labelledby="ai-assistant-title">
       <div className="ai-assistant__header">
         <div>
-          <p className="eyebrow">AI 辅助整理 · 仅候选</p>
-          <h2 id="ai-assistant-title">AI 病历整理候选</h2>
+          <p className="eyebrow">AI 辅助整理 · 仅供候选</p>
+          <h2 id="ai-assistant-title">AI 草稿 · 待医生审阅</h2>
         </div>
         <StatusBadge tone="warning">仅候选 · 不会自动写入病历</StatusBadge>
       </div>
       <p className="ai-assistant__guidance">
-        仅可提交合成测试数据。AI
-        只整理已提供的事实，不提供诊断、处方、治疗或剂量建议。请审核后再显式应用到手工病历草稿。
+        基于患者陈述与已提供的事实生成，仅供参考；请医生判断后采纳。
       </p>
       <label>
         合成测试叙述
@@ -285,7 +283,7 @@ function AiAssistant({
               type="button"
               variant="secondary"
             >
-              拒绝候选
+              拒绝
             </Button>
             <Button
               disabled={!applicable || working}
@@ -293,7 +291,7 @@ function AiAssistant({
               type="button"
               variant="primary"
             >
-              显式应用到病历草稿
+              采纳到草稿
             </Button>
           </div>
         </div>
@@ -315,6 +313,8 @@ function displayStateFromNote(
   return formalState ?? "blocked";
 }
 
+type VisitDraftTab = "chief" | "hpi" | "exam" | "dx" | "plan";
+
 function ManualNoteDraft({
   encounter,
   onWorkflowState,
@@ -324,6 +324,7 @@ function ManualNoteDraft({
   onWorkflowState: (state: DraftWorkflowState) => void;
   onFormalState: (state: NoteFormalDisplayState) => void;
 }) {
+  const [draftTab, setDraftTab] = useState<VisitDraftTab>("chief");
   const [subjective, setSubjective] = useState("");
   const [objective, setObjective] = useState("");
   const [assessment, setAssessment] = useState("");
@@ -548,131 +549,179 @@ function ManualNoteDraft({
 
   const noteTitle =
     formalState === "confirmed"
-      ? "手工病历（已确认）"
+      ? "医生草稿（已确认）"
       : formalState === "entered_in_error"
-        ? "手工病历（已作废）"
-        : "手工病历（草稿）";
+        ? "医生草稿（已作废）"
+        : "医生草稿";
   const noteBadge =
     formalState === "confirmed"
       ? "已医生确认（正式病历）"
       : formalState === "entered_in_error"
         ? "已作废"
         : "仅草稿 · 保存不会成为正式病历";
+  const draftTabs: Array<{ id: VisitDraftTab; label: string }> = [
+    { id: "chief", label: "主诉" },
+    { id: "hpi", label: "现病史" },
+    { id: "exam", label: "查体" },
+    { id: "dx", label: "诊断" },
+    { id: "plan", label: "处置" },
+  ];
+  const confirmBlockedReason =
+    draftLoadState !== "ready"
+      ? "请先成功恢复当前接诊草稿，再确认正式病历。"
+      : savedVersion === undefined || dirty || !hasContent
+        ? "无法确认正式病历：请先保存当前医生草稿。"
+        : undefined;
 
   return (
-    <section className="manual-note" aria-labelledby="manual-note-title">
-      <div className="manual-note__header">
-        <div>
-          <p className="eyebrow">手工病历</p>
-          <h2 id="manual-note-title">{noteTitle}</h2>
+    <>
+      <section
+        className="manual-note visit-note"
+        aria-labelledby="manual-note-title"
+        id="visit-section-intake"
+      >
+        <div className="manual-note__header">
+          <div>
+            <h2 id="manual-note-title">{noteTitle}</h2>
+            <p>请根据患者情况完成病历，必要时可参考右侧信息与 AI 草稿。</p>
+          </div>
+          <StatusBadge
+            tone={
+              formalState === "confirmed"
+                ? "success"
+                : formalState === "entered_in_error"
+                  ? "danger"
+                  : "warning"
+            }
+          >
+            {noteBadge}
+          </StatusBadge>
         </div>
-        <StatusBadge
-          tone={
-            formalState === "confirmed"
-              ? "success"
-              : formalState === "entered_in_error"
-                ? "danger"
-                : "warning"
-          }
+        <form
+          className="manual-note__form"
+          id="visit-note-form"
+          onSubmit={saveDraft}
         >
-          {noteBadge}
-        </StatusBadge>
-      </div>
-      <p className="manual-note__guidance">
-        {readOnly
-          ? "本接诊病历已完成医生显式确认，已写入正式临床记录。保存不会再次成为确认动作。补正与作废不在当前切片范围内。"
-          : "仅记录医护人员手工输入内容。保存病历草稿不会成为正式病历。确认正式病历是单独动作，由医生本人完成。补正与作废不在当前切片范围内。"}
-      </p>
+          <div
+            className="visit-note__tabs"
+            role="tablist"
+            aria-label="病历段落"
+          >
+            {draftTabs.map((tab) => (
+              <button
+                aria-selected={draftTab === tab.id}
+                className={
+                  draftTab === tab.id
+                    ? "visit-note__tab visit-note__tab--active"
+                    : "visit-note__tab"
+                }
+                key={tab.id}
+                onClick={() => setDraftTab(tab.id)}
+                role="tab"
+                type="button"
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+          <label hidden={draftTab !== "chief" && draftTab !== "hpi"}>
+            {draftTab === "hpi"
+              ? "现病史（与主诉同一草稿段落）"
+              : "主诉与现病史"}
+            <textarea
+              disabled={fieldsDisabled}
+              name="subjective"
+              onChange={(event) => {
+                setSubjective(event.target.value);
+                markUnsaved();
+              }}
+              placeholder="由医护人员手工记录"
+              rows={8}
+              value={subjective}
+            />
+          </label>
+          <label hidden={draftTab !== "exam"}>
+            查体 / 客观检查
+            <textarea
+              disabled={fieldsDisabled}
+              name="objective"
+              onChange={(event) => {
+                setObjective(event.target.value);
+                markUnsaved();
+              }}
+              rows={8}
+              value={objective}
+            />
+          </label>
+          <label hidden={draftTab !== "dx"}>
+            诊断评估（草稿，非正式诊断确认）
+            <textarea
+              disabled={fieldsDisabled}
+              name="assessment"
+              onChange={(event) => {
+                setAssessment(event.target.value);
+                markUnsaved();
+              }}
+              rows={8}
+              value={assessment}
+            />
+          </label>
+          <label hidden={draftTab !== "plan"}>
+            处置计划
+            <textarea
+              disabled={fieldsDisabled}
+              name="plan"
+              onChange={(event) => {
+                setPlan(event.target.value);
+                markUnsaved();
+              }}
+              rows={8}
+              value={plan}
+            />
+          </label>
+          {error && (
+            <div className="form-error" role="alert">
+              {error}
+            </div>
+          )}
+          {draftLoadState === "loading" && (
+            <div className="note-saved" role="status">
+              正在恢复当前接诊的病历草稿…
+            </div>
+          )}
+          {savedVersion && draftLoadState === "ready" && !readOnly && (
+            <div className="note-saved" role="status">
+              当前草稿版本：{savedVersion}
+              。保存时将执行版本校验，避免覆盖他人更新。保存不会成为正式病历。
+            </div>
+          )}
+          {readOnly && savedVersion && (
+            <div className="note-saved" role="status">
+              正式病历已确认
+              {formalState === "confirmed" && "（本接诊）"}
+              。当前版本：{savedVersion}。
+            </div>
+          )}
+        </form>
+      </section>
       {!readOnly && (
         <AiAssistant encounter={encounter} onApply={applyAiCandidate} />
       )}
-      <form className="manual-note__form" onSubmit={saveDraft}>
-        <label>
-          主诉与现病史
-          <textarea
-            disabled={fieldsDisabled}
-            name="subjective"
-            onChange={(event) => {
-              setSubjective(event.target.value);
-              markUnsaved();
-            }}
-            placeholder="由医护人员手工记录"
-            rows={4}
-            value={subjective}
-          />
-        </label>
-        <label>
-          客观检查
-          <textarea
-            disabled={fieldsDisabled}
-            name="objective"
-            onChange={(event) => {
-              setObjective(event.target.value);
-              markUnsaved();
-            }}
-            rows={3}
-            value={objective}
-          />
-        </label>
-        <label>
-          临床评估
-          <textarea
-            disabled={fieldsDisabled}
-            name="assessment"
-            onChange={(event) => {
-              setAssessment(event.target.value);
-              markUnsaved();
-            }}
-            rows={3}
-            value={assessment}
-          />
-        </label>
-        <label>
-          处置计划
-          <textarea
-            disabled={fieldsDisabled}
-            name="plan"
-            onChange={(event) => {
-              setPlan(event.target.value);
-              markUnsaved();
-            }}
-            rows={3}
-            value={plan}
-          />
-        </label>
-        {error && (
-          <div className="form-error" role="alert">
-            {error}
-          </div>
-        )}
-        {draftLoadState === "loading" && (
-          <div className="note-saved" role="status">
-            正在恢复当前接诊的病历草稿…
-          </div>
-        )}
-        {savedVersion && draftLoadState === "ready" && !readOnly && (
-          <div className="note-saved" role="status">
-            当前草稿版本：{savedVersion}
-            。保存时将执行版本校验，避免覆盖他人更新。保存不会成为正式病历。
-          </div>
-        )}
-        {readOnly && savedVersion && (
-          <div className="note-saved" role="status">
-            正式病历已确认
-            {formalState === "confirmed" && "（本接诊）"}
-            。当前版本：{savedVersion}。
-          </div>
-        )}
-        <div className="manual-note__actions">
-          {!readOnly && (
-            <>
+      <div className="visit-action-bar">
+        {!readOnly ? (
+          <>
+            <div className="visit-action-bar__save">
               <Button
                 disabled={working || draftLoadState !== "ready" || !hasContent}
+                form="visit-note-form"
                 type="submit"
-                variant="primary"
+                variant="secondary"
               >
-                {workingKind === "save" ? "正在保存草稿…" : "保存病历草稿"}
+                {workingKind === "save" ? "正在保存草稿…" : "保存医生草稿"}
               </Button>
+              <span>将当前内容保存为草稿，稍后可继续编辑。</span>
+            </div>
+            <div className="visit-action-bar__confirm">
               <Button
                 disabled={
                   working ||
@@ -683,22 +732,23 @@ function ManualNoteDraft({
                 }
                 onClick={confirmFormalNote}
                 type="button"
-                variant="secondary"
+                variant="primary"
               >
                 {workingKind === "confirm"
                   ? "正在确认正式病历…"
                   : "确认正式病历"}
               </Button>
-            </>
-          )}
-          <span>
-            {readOnly
-              ? "补正与作废不在当前切片范围内。"
-              : "保存不会成为正式病历。补正与作废不在当前切片范围内。"}
-          </span>
-        </div>
-      </form>
-    </section>
+              <span>
+                {confirmBlockedReason ??
+                  "请确认内容准确；正式确认是独立临床动作。"}
+              </span>
+            </div>
+          </>
+        ) : (
+          <span>正式病历已确认。补正与作废不在当前切片范围内。</span>
+        )}
+      </div>
+    </>
   );
 }
 function patientAge(birthDate: string | undefined): string {
@@ -715,10 +765,38 @@ function patientAge(birthDate: string | undefined): string {
   return `${age} 岁`;
 }
 
+function clinicTime(value: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "时间未记录";
+  return new Intl.DateTimeFormat("zh-CN", {
+    timeZone: "Asia/Shanghai",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(date);
+}
+
 function identityConfirmationLabel(
   status: PatientSafetyProfile["identityConfirmation"],
 ): string {
   return status === "recorded" ? "已记录（本接诊）" : "未记录";
+}
+
+function clinicalSectionChip(
+  state: "loading" | "ready" | "error",
+  section: ClinicalHistorySection | undefined,
+  emptyLabel: string,
+): string {
+  if (state === "loading") return "读取中";
+  if (state === "error" || !section) return "来源不可用";
+  if (section.availability === "NOT_AVAILABLE") return "来源不可用";
+  if (
+    section.availability === "NO_CONFIRMED_RECORD" ||
+    section.items.length === 0
+  ) {
+    return emptyLabel;
+  }
+  return section.items.map((item) => item.summary).join("；");
 }
 
 function identityConfirmationNotice(
@@ -753,69 +831,6 @@ function draftWorkflowLabel(state: DraftWorkflowState): string {
       error: "草稿读取或保存失败",
     } as Record<DraftWorkflowState, string>
   )[state];
-}
-
-function clinicalHistoryAvailabilityLabel(
-  availability: ClinicalHistoryAvailability,
-): string {
-  return (
-    {
-      CONFIRMED_FACT: "已确认事实",
-      NO_CONFIRMED_RECORD: "未建立已确认记录",
-      NOT_AVAILABLE: "来源不可用",
-      PARTIAL_DATA: "部分数据可用",
-    } as Record<ClinicalHistoryAvailability, string>
-  )[availability];
-}
-
-function clinicalHistoryAvailabilityTone(
-  availability: ClinicalHistoryAvailability,
-): "success" | "warning" | "neutral" {
-  if (availability === "CONFIRMED_FACT") return "success";
-  if (availability === "NO_CONFIRMED_RECORD") return "neutral";
-  return "warning";
-}
-
-function ClinicalHistorySectionView({
-  title,
-  emptyMeaning,
-  section,
-}: {
-  title: string;
-  emptyMeaning: string;
-  section: ClinicalHistorySection;
-}) {
-  return (
-    <section className="clinical-history-section" aria-label={title}>
-      <header className="clinical-history-section__header">
-        <h3>{title}</h3>
-        <StatusBadge
-          tone={clinicalHistoryAvailabilityTone(section.availability)}
-        >
-          {clinicalHistoryAvailabilityLabel(section.availability)}
-        </StatusBadge>
-      </header>
-      {section.availability === "NO_CONFIRMED_RECORD" ? (
-        <p>{emptyMeaning}</p>
-      ) : section.availability === "NOT_AVAILABLE" ? (
-        <p>该段临床事实暂时无法读取，未当作无记录。</p>
-      ) : section.items.length === 0 ? (
-        <p>存在未确认记录，当前不展示为已确认事实。</p>
-      ) : (
-        <ul>
-          {section.items.map((item) => (
-            <li key={item.id}>
-              <strong>{item.summary}</strong>
-              <span>
-                {item.statusLabel}
-                {item.recordedAt ? ` · ${formatDateTime(item.recordedAt)}` : ""}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
-  );
 }
 
 const COMMON_DIAGNOSES = [
@@ -1097,12 +1112,19 @@ function EncounterDiagnosisPanel({
   );
 }
 
+type VisitWorkspaceStage =
+  "intake" | "note" | "rx" | "billing" | "dispense" | "complete";
+
 export function DoctorWorkspacePanel({
   encounter,
   operatorLabel,
+  onLeaveVisit,
+  onOpenQuickVisit,
 }: {
   encounter: EncounterSummary;
   operatorLabel?: string;
+  onLeaveVisit?: () => void;
+  onOpenQuickVisit?: () => void;
 }) {
   const [workspace, setWorkspace] = useState<DoctorWorkspace>();
   const [workspaceState, setWorkspaceState] = useState<
@@ -1131,6 +1153,7 @@ export function DoctorWorkspacePanel({
   >("idle");
   const [completionError, setCompletionError] = useState<string>();
   const [showBillingPanel, setShowBillingPanel] = useState(false);
+  const [visitStage, setVisitStage] = useState<VisitWorkspaceStage>("note");
   const completionKeys = useRef(new Map<string, string>());
 
   useEffect(() => {
@@ -1149,6 +1172,8 @@ export function DoctorWorkspacePanel({
     setCompletedEncounter(undefined);
     setCompletionState("idle");
     setCompletionError(undefined);
+    setShowBillingPanel(false);
+    setVisitStage("note");
     completionKeys.current.clear();
 
     void getDoctorWorkspace(encounter.id)
@@ -1319,8 +1344,10 @@ export function DoctorWorkspacePanel({
     },
   ];
 
+  const chartingOpen = visitStage === "intake" || visitStage === "note";
+
   return (
-    <section aria-label="医生工作台" className="doctor-workspace">
+    <section aria-label="医生工作台" className="doctor-workspace visit-screen">
       {workspaceState === "loading" && (
         <section className="workspace-loading" role="status">
           正在加载当前患者、接诊信息与历史记录…
@@ -1339,15 +1366,30 @@ export function DoctorWorkspacePanel({
         <>
           <section
             aria-labelledby="patient-safety-header-title"
-            className="patient-safety-header"
+            className="visit-patient-strip"
           >
-            <div className="patient-safety-header__title">
-              <div>
-                <p className="eyebrow">患者安全信息</p>
-                <h2 id="patient-safety-header-title">
-                  {workspace.patient.displayName}
-                </h2>
-              </div>
+            {onLeaveVisit ? (
+              <Button
+                className="visit-patient-strip__back"
+                onClick={onLeaveVisit}
+                type="button"
+                variant="secondary"
+              >
+                ← 返回接诊看板
+              </Button>
+            ) : null}
+            <div className="visit-patient-strip__identity">
+              <span aria-hidden="true" className="visit-patient-strip__avatar">
+                患
+              </span>
+              <h2 id="patient-safety-header-title">
+                {workspace.patient.displayName}
+              </h2>
+              <span>
+                {genderLabel(workspace.patient.gender)}{" "}
+                {patientAge(workspace.patient.birthDate)}
+              </span>
+              <span>{workspace.patient.patientNumber ?? "患者号未记录"}</span>
               <StatusBadge
                 tone={
                   workspace.patient.identityConfirmation === "recorded"
@@ -1355,44 +1397,44 @@ export function DoctorWorkspacePanel({
                     : "warning"
                 }
               >
-                {`身份确认记录：${identityConfirmationLabel(workspace.patient.identityConfirmation)}`}
+                {workspace.patient.identityConfirmation === "recorded"
+                  ? "✓ 身份已人工确认"
+                  : "身份待人工确认"}
               </StatusBadge>
+              <StatusBadge
+                tone={
+                  clinicalHistory?.allergies.availability === "CONFIRMED_FACT"
+                    ? "success"
+                    : "warning"
+                }
+              >
+                {`过敏史：${clinicalSectionChip(
+                  clinicalHistoryState,
+                  clinicalHistory?.allergies,
+                  "未建立",
+                )}`}
+              </StatusBadge>
+              <span className="visually-hidden">
+                {identityConfirmationNotice(
+                  workspace.patient.identityConfirmation,
+                )}
+              </span>
             </div>
-            <dl className="patient-safety-header__details">
-              <div>
-                <dt>患者标识</dt>
-                <dd>{workspace.patient.patientNumber ?? "未记录"}</dd>
-              </div>
-              <div>
-                <dt>性别</dt>
-                <dd>{genderLabel(workspace.patient.gender)}</dd>
-              </div>
-              <div>
-                <dt>出生日期 / 年龄</dt>
-                <dd>
-                  {workspace.patient.birthDate ?? "未记录"} ·{" "}
-                  {patientAge(workspace.patient.birthDate)}
-                </dd>
-              </div>
-            </dl>
-            <details className="visit-tech-details">
-              <summary>技术详情</summary>
-              <dl>
-                <div>
-                  <dt>诊所内部标识</dt>
-                  <dd>{workspace.clinicId}</dd>
-                </div>
-                <div>
-                  <dt>本次就诊内部标识</dt>
-                  <dd>{workspace.currentEncounter.id}</dd>
-                </div>
-              </dl>
-            </details>
-            <p className="patient-safety-header__notice">
-              {identityConfirmationNotice(
-                workspace.patient.identityConfirmation,
-              )}
-            </p>
+            <div className="visit-patient-strip__visit">
+              <span>本次就诊</span>
+              <strong>
+                {clinicTime(workspace.currentEncounter.startedAt)} · 接诊中
+              </strong>
+              {onOpenQuickVisit ? (
+                <button
+                  className="visit-patient-strip__quick"
+                  onClick={onOpenQuickVisit}
+                  type="button"
+                >
+                  ＋ 直接接诊
+                </button>
+              ) : null}
+            </div>
           </section>
           <div className="visit-stepper-wrap">
             <ol className="visit-stepper" aria-label="接诊流程">
@@ -1400,8 +1442,9 @@ export function DoctorWorkspacePanel({
                 [
                   {
                     id: "visit-section-intake",
+                    stage: "intake" as const,
                     label: "问诊",
-                    detail: "病历草稿",
+                    detail: "收集主诉与病史",
                     tone:
                       draftWorkflowState === "saved"
                         ? ("success" as const)
@@ -1410,31 +1453,38 @@ export function DoctorWorkspacePanel({
                           : ("neutral" as const),
                   },
                   {
-                    id: "visit-section-diagnosis",
-                    label: "诊断",
-                    detail: "临床诊断",
-                    tone: diagnosisWorkflowTone(
-                      currentConfirmedConditions.length > 0
-                        ? "confirmed"
-                        : "not-recorded",
-                    ),
+                    id: "visit-note-form",
+                    stage: "note" as const,
+                    label: "病历确认",
+                    detail: "完善病历与判断",
+                    tone: noteFormalDisplayTone(noteFormalState),
                   },
                   {
                     id: "visit-section-rx",
-                    label: "处方/发药",
-                    detail: "医生确认",
+                    stage: "rx" as const,
+                    label: "处方签署",
+                    detail: "开具处方并签署",
                     tone: prescriptionWorkflowTone(prescriptionWorkflowState),
                   },
                   {
                     id: "visit-section-billing",
+                    stage: "billing" as const,
                     label: "收费",
-                    detail: "经营过账",
+                    detail: "完成收费过账",
                     tone: operationalWorkflowTone(billingWorkflowState),
                   },
                   {
+                    id: "visit-section-dispense",
+                    stage: "dispense" as const,
+                    label: "发药",
+                    detail: "核对批次后发药",
+                    tone: operationalWorkflowTone(dispenseWorkflowState),
+                  },
+                  {
                     id: "visit-section-complete",
-                    label: "完成",
-                    detail: completedEncounter ? "已结束" : "待结束",
+                    stage: "complete" as const,
+                    label: "完成就诊",
+                    detail: "结束本次就诊",
                     tone: completedEncounter
                       ? ("success" as const)
                       : ("neutral" as const),
@@ -1442,20 +1492,23 @@ export function DoctorWorkspacePanel({
                 ] as const
               ).map((step, index) => (
                 <li
-                  className={`visit-stepper__item visit-stepper__item--${step.tone}`}
+                  className={`visit-stepper__item visit-stepper__item--${step.tone}${
+                    visitStage === step.stage
+                      ? " visit-stepper__item--current"
+                      : ""
+                  }`}
                   key={step.label}
                 >
                   <button
+                    aria-current={
+                      visitStage === step.stage ? "step" : undefined
+                    }
                     className="visit-stepper__button"
-                    onClick={() => {
-                      document
-                        .getElementById(step.id)
-                        ?.scrollIntoView({ behavior: "smooth", block: "start" });
-                    }}
+                    onClick={() => setVisitStage(step.stage)}
                     type="button"
                   >
                     <span aria-hidden="true" className="visit-stepper__index">
-                      {index + 1}
+                      {index === 0 ? "✓" : index + 1}
                     </span>
                     <span>
                       <span>{step.label}</span>
@@ -1465,40 +1518,9 @@ export function DoctorWorkspacePanel({
                 </li>
               ))}
             </ol>
-          </div>
-
-          <section className="workspace-grid">
-            <Card className="visit-card" title="当前接诊">
-              <dl className="workspace-summary">
-                <div>
-                  <dt>状态</dt>
-                  <dd>
-                    {encounterStatusLabel(workspace.currentEncounter.status)}
-                  </dd>
-                </div>
-                <div>
-                  <dt>开始时间</dt>
-                  <dd>
-                    {formatDateTime(workspace.currentEncounter.startedAt)}
-                  </dd>
-                </div>
-                <div>
-                  <dt>接诊类型</dt>
-                  <dd>门诊直接接诊</dd>
-                </div>
-                <div>
-                  <dt>当前操作身份</dt>
-                  <dd>{operatorLabel ?? "正在从服务器确认"}</dd>
-                </div>
-                <div>
-                  <dt>病历草稿</dt>
-                  <dd>{draftWorkflowLabel(draftWorkflowState)}</dd>
-                </div>
-              </dl>
-            </Card>
-
-            <Card title="诊疗流程状态" id="visit-section-complete">
-              <ul className="workflow-list">
+            <details className="visit-workflow-details">
+              <summary>查看完整流程状态</summary>
+              <ul className="workflow-list visit-task-status">
                 {taskRows.map((task) => (
                   <li key={task.label}>
                     <span>{task.label}</span>
@@ -1506,166 +1528,292 @@ export function DoctorWorkspacePanel({
                   </li>
                 ))}
               </ul>
-              <div className="ai-assistant__actions">
-                <Button
-                  disabled={
-                    workspaceState !== "ready" ||
-                    completionState === "working" ||
-                    completionState === "completed"
-                  }
-                  onClick={() => void finishEncounter()}
-                  type="button"
-                  variant="primary"
-                >
-                  {completionState === "working"
-                    ? "正在完成接诊…"
-                    : completionState === "completed"
-                      ? "接诊已完成"
-                      : "完成接诊"}
-                </Button>
-              </div>
-              {completionError && (
-                <div className="form-error" role="alert">
-                  {completionError}
-                </div>
-              )}
-            </Card>
-          </section>
-
-          <Card className="encounter-history-card" title="历史就诊记录">
-            {workspace.history.length === 0 ? (
-              <div className="empty-state empty-state--compact">
-                <span aria-hidden="true" className="empty-check">
-                  ·
-                </span>
-                <strong>暂无既往就诊记录</strong>
-                <p>当前患者范围内未返回其他就诊记录。</p>
-              </div>
-            ) : (
-              <ol className="encounter-history-list">
-                {workspace.history.map((item) => (
-                  <li key={item.id}>
-                    <div>
-                      <strong>{formatDateTime(item.startedAt)}</strong>
-                      <span>
-                        {encounterStatusLabel(item.status)} ·{" "}
-                        {item.encounterType ?? "类型未记录"}
-                      </span>
-                    </div>
-                    <div className="encounter-history-list__meta">
-                      <details className="visit-tech-details">
-                        <summary>技术详情</summary>
-                        <span>{item.id}</span>
-                      </details>
-                      <span>
-                        工作层草稿：
-                        {item.draftStatus === "draft-present"
-                          ? "存在（非正式病历）"
-                          : "未发现"}
-                      </span>
-                      {item.clinicianDisplay && (
-                        <span>{item.clinicianDisplay}</span>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            )}
-          </Card>
-
-          <ClinicalScribePanel encounterId={workspace.currentEncounter.id} />
-
-          <Card className="clinical-history-card" title="确认临床事实">
-            {clinicalHistoryState === "loading" && (
-              <p role="status">正在读取已确认过敏、病史与生命体征…</p>
-            )}
-            {clinicalHistoryState === "error" && (
-              <p role="alert">
-                临床历史不可用：{clinicalHistoryError}
-                。未将其解释为无过敏或无疾病。
-              </p>
-            )}
-            {clinicalHistoryState === "ready" && clinicalHistory && (
-              <>
-                <p>
-                  状态：
-                  <StatusBadge
-                    tone={clinicalHistoryAvailabilityTone(
-                      clinicalHistory.overallAvailability,
-                    )}
-                  >
-                    {clinicalHistoryAvailabilityLabel(
-                      clinicalHistory.overallAvailability,
-                    )}
-                  </StatusBadge>
-                  空结果不是无已知过敏，也不是无疾病。
-                </p>
-                <ClinicalHistorySectionView
-                  title="过敏与不耐受"
-                  emptyMeaning="未建立已确认过敏记录。这不是无已知过敏。"
-                  section={clinicalHistory.allergies}
-                />
-                <ClinicalHistorySectionView
-                  title="已确认病史"
-                  emptyMeaning="未建立已确认病史。这不是无疾病。"
-                  section={clinicalHistory.conditions}
-                />
-                <ClinicalHistorySectionView
-                  title="生命体征"
-                  emptyMeaning="未建立已确认生命体征记录。"
-                  section={clinicalHistory.vitalSigns}
-                />
-              </>
-            )}
-          </Card>
+            </details>
+          </div>
         </>
       )}
 
-      <Card className="manual-note-card" id="visit-section-intake" title="当前接诊病历">
-        <ManualNoteDraft
-          encounter={encounter}
-          onFormalState={setNoteFormalState}
-          onWorkflowState={setDraftWorkflowState}
-        />
-      </Card>
-      <Card className="encounter-diagnosis-card" id="visit-section-diagnosis" title="当前接诊临床诊断">
-        <EncounterDiagnosisPanel
-          encounterId={encounter.id}
-          currentConfirmedConditions={currentConfirmedConditions}
-          onConditionConfirmed={reloadClinicalHistory}
-        />
-      </Card>
-      <Card className="prescription-card" id="visit-section-rx" title="当前接诊处方">
-        <PrescriptionPanel
-          encounterId={encounter.id}
-          confirmedConditionCodes={confirmedConditionCodes}
-          onDispenseState={setDispenseWorkflowState}
-          onWorkflowState={setPrescriptionWorkflowState}
-        />
-      </Card>
-      <Card className="encounter-billing-card" id="visit-section-billing" title="当前接诊收费">
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginBottom: "0.75rem",
-          }}
-        >
-          <p style={{ margin: 0, color: "var(--color-text-muted, #666)" }}>
-            门诊服务项目与就诊结算。可录入服务项目、过账收费单并记录现金/外部支付结果。
-          </p>
-          <Button onClick={() => setShowBillingPanel((prev) => !prev)}>
-            {showBillingPanel ? "收起收费面板" : "办理接诊收费 / 查看单据"}
-          </Button>
-        </div>
-        {showBillingPanel && (
-          <BillingPanel
-            encounterId={encounter.id}
-            onBillingStateChange={setBillingWorkflowState}
+      <div className="visit-workspace">
+        <div className="visit-charting-slot" hidden={!chartingOpen}>
+          <ManualNoteDraft
+            encounter={encounter}
+            onFormalState={setNoteFormalState}
+            onWorkflowState={setDraftWorkflowState}
           />
+        </div>
+        <div
+          className="visit-stage-slot"
+          hidden={visitStage !== "rx" && visitStage !== "dispense"}
+          id="visit-section-rx"
+        >
+          <Card className="prescription-card" title="当前接诊处方">
+            <div id="visit-section-dispense">
+              <PrescriptionPanel
+                encounterId={encounter.id}
+                confirmedConditionCodes={confirmedConditionCodes}
+                onDispenseState={setDispenseWorkflowState}
+                onWorkflowState={setPrescriptionWorkflowState}
+              />
+            </div>
+          </Card>
+        </div>
+        <div
+          className="visit-stage-slot"
+          hidden={visitStage !== "billing"}
+          id="visit-section-billing"
+        >
+          <Card className="encounter-billing-card" title="当前接诊收费">
+            <div className="visit-billing-toolbar">
+              <p>
+                门诊服务项目与就诊结算。收费过账和付款是独立动作，不会因为进入本步而自动完成。
+              </p>
+              <Button onClick={() => setShowBillingPanel((prev) => !prev)}>
+                {showBillingPanel ? "收起收费面板" : "办理接诊收费 / 查看单据"}
+              </Button>
+            </div>
+            {showBillingPanel && (
+              <BillingPanel
+                encounterId={encounter.id}
+                onBillingStateChange={setBillingWorkflowState}
+              />
+            )}
+          </Card>
+        </div>
+        <div
+          className="visit-stage-slot"
+          hidden={visitStage !== "complete"}
+          id="visit-section-complete"
+        >
+          <Card title="完成就诊">
+            <p>
+              完成接诊会把当前就诊更新为已完成，并重新核验身份、正式病历、诊断、处方、收费、发药与库存。返回看板不会执行这一动作。
+            </p>
+            <div className="ai-assistant__actions">
+              <Button
+                disabled={
+                  workspaceState !== "ready" ||
+                  completionState === "working" ||
+                  completionState === "completed"
+                }
+                onClick={() => void finishEncounter()}
+                type="button"
+                variant="primary"
+              >
+                {completionState === "working"
+                  ? "正在完成接诊…"
+                  : completionState === "completed"
+                    ? "接诊已完成"
+                    : "完成接诊"}
+              </Button>
+            </div>
+            {completionError && (
+              <div className="form-error" role="alert">
+                {completionError}
+              </div>
+            )}
+          </Card>
+        </div>
+        {workspaceState === "ready" && workspace && (
+          <aside className="visit-rail" aria-label="患者与安全信息">
+            <section className="visit-rail__card">
+              <header>
+                <h3>患者信息</h3>
+                <span className="visit-rail__meta">当前接诊</span>
+              </header>
+              <dl>
+                <div>
+                  <dt>姓名</dt>
+                  <dd>{workspace.patient.displayName}</dd>
+                </div>
+                <div>
+                  <dt>性别 / 年龄</dt>
+                  <dd>
+                    {genderLabel(workspace.patient.gender)} ·{" "}
+                    {patientAge(workspace.patient.birthDate)}
+                  </dd>
+                </div>
+                <div>
+                  <dt>患者号</dt>
+                  <dd>{workspace.patient.patientNumber ?? "未记录"}</dd>
+                </div>
+                <div>
+                  <dt>出生日期</dt>
+                  <dd>{workspace.patient.birthDate ?? "未记录"}</dd>
+                </div>
+                <div>
+                  <dt>联系方式</dt>
+                  <dd>当前工作区未提供</dd>
+                </div>
+              </dl>
+            </section>
+            <section className="visit-rail__card">
+              <header>
+                <h3>生命体征</h3>
+                <span className="visit-rail__meta">
+                  {clinicalHistory?.vitalSigns.items[0]?.recordedAt
+                    ? `${clinicTime(clinicalHistory.vitalSigns.items[0].recordedAt)} 测量`
+                    : "尚无已确认测量"}
+                </span>
+              </header>
+              {clinicalHistoryState === "ready" &&
+              clinicalHistory?.vitalSigns.items.length ? (
+                <dl className="visit-vitals-grid">
+                  {clinicalHistory.vitalSigns.items.slice(0, 4).map((item) => (
+                    <div key={item.id}>
+                      <dt>{item.statusLabel || "已确认体征"}</dt>
+                      <dd>{item.summary}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : clinicalHistoryState === "ready" ? (
+                <p>未建立已确认生命体征记录。</p>
+              ) : clinicalHistoryState === "loading" ? (
+                <p role="status">正在读取生命体征…</p>
+              ) : (
+                <p role="alert">生命体征来源不可用，未当作正常。</p>
+              )}
+            </section>
+            <section className="visit-rail__card visit-rail__card--warning">
+              <header>
+                <h3>过敏史</h3>
+                <StatusBadge
+                  tone={
+                    clinicalHistory?.allergies.availability === "CONFIRMED_FACT"
+                      ? "success"
+                      : "warning"
+                  }
+                >
+                  {clinicalHistory?.allergies.availability === "CONFIRMED_FACT"
+                    ? "已确认"
+                    : "未建立"}
+                </StatusBadge>
+              </header>
+              {clinicalHistoryState === "ready" &&
+              clinicalHistory?.allergies.items.length ? (
+                <ul className="visit-rail__fact-list">
+                  {clinicalHistory.allergies.items.map((item) => (
+                    <li key={item.id}>{item.summary}</li>
+                  ))}
+                </ul>
+              ) : clinicalHistoryState === "ready" ? (
+                <p>未建立已确认过敏记录。这不是无已知过敏。</p>
+              ) : clinicalHistoryState === "error" ? (
+                <p role="alert">
+                  临床历史不可用：{clinicalHistoryError}
+                  。未将其解释为无过敏。
+                </p>
+              ) : (
+                <p role="status">正在读取过敏史…</p>
+              )}
+            </section>
+            <section className="visit-rail__card visit-rail__card--safety">
+              <header>
+                <h3>临床安全引擎</h3>
+                <span className="visit-rail__meta">依据已确认事实</span>
+              </header>
+              <ul className="visit-safety-list">
+                <li className="visit-safety-list__danger">
+                  <strong>过敏史</strong>
+                  <span>
+                    {clinicalSectionChip(
+                      clinicalHistoryState,
+                      clinicalHistory?.allergies,
+                      "未建立已确认记录",
+                    )}
+                  </span>
+                </li>
+                <li className="visit-safety-list__warning">
+                  <strong>患者病史</strong>
+                  <span>
+                    {clinicalSectionChip(
+                      clinicalHistoryState,
+                      clinicalHistory?.conditions,
+                      "未建立已确认记录",
+                    )}
+                  </span>
+                </li>
+                <li>
+                  <strong>药物相互作用</strong>
+                  <span>
+                    {prescriptionWorkflowState === "none"
+                      ? "待处方步骤检查"
+                      : prescriptionWorkflowLabel(prescriptionWorkflowState)}
+                  </span>
+                </li>
+                <li>
+                  <strong>处方剂量</strong>
+                  <span>待处方步骤运行确定性安全检查</span>
+                </li>
+              </ul>
+              <p className="visit-safety-footnote">
+                未评估或来源不完整时不会显示“安全通过”。
+              </p>
+            </section>
+            <details className="visit-rail__extras">
+              <summary>诊断、历史与录音工具</summary>
+              <section
+                className="visit-rail__card"
+                id="visit-section-diagnosis"
+              >
+                <header>
+                  <h3>当前接诊临床诊断</h3>
+                </header>
+                <EncounterDiagnosisPanel
+                  encounterId={encounter.id}
+                  currentConfirmedConditions={currentConfirmedConditions}
+                  onConditionConfirmed={reloadClinicalHistory}
+                />
+              </section>
+              <section className="visit-rail__card">
+                <header>
+                  <h3>历史就诊记录</h3>
+                </header>
+                {workspace.history.length === 0 ? (
+                  <div className="empty-state empty-state--compact">
+                    <span aria-hidden="true" className="empty-check">
+                      ·
+                    </span>
+                    <strong>暂无既往就诊记录</strong>
+                    <p>当前患者范围内未返回其他就诊记录。</p>
+                  </div>
+                ) : (
+                  <ol className="encounter-history-list">
+                    {workspace.history.map((item) => (
+                      <li key={item.id}>
+                        <div>
+                          <strong>{formatDateTime(item.startedAt)}</strong>
+                          <span>
+                            {encounterStatusLabel(item.status)} ·{" "}
+                            {item.encounterType ?? "类型未记录"}
+                          </span>
+                        </div>
+                        <div className="encounter-history-list__meta">
+                          <details className="visit-tech-details">
+                            <summary>技术详情</summary>
+                            <span>{item.id}</span>
+                          </details>
+                          <span>
+                            工作层草稿：
+                            {item.draftStatus === "draft-present"
+                              ? "存在（非正式病历）"
+                              : "未发现"}
+                          </span>
+                          {item.clinicianDisplay && (
+                            <span>{item.clinicianDisplay}</span>
+                          )}
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </section>
+              <ClinicalScribePanel
+                encounterId={workspace.currentEncounter.id}
+              />
+            </details>
+          </aside>
         )}
-      </Card>
+      </div>
     </section>
   );
 }

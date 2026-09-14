@@ -35,6 +35,7 @@ import type { ScribeWorkingNoteDraft } from "../ports/clinical-scribe-transcript
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
 import type { ScribeNoteDraftGenerator } from "../ports/scribe-note-draft-generator.js";
+import type { ClinicalScribeProviderRuntime } from "../application/clinical-scribe-provider-runtime.js";
 
 const encounterParamsSchema = z.object({ encounterId: patientIdSchema });
 const sessionParamsSchema = z.object({
@@ -51,6 +52,22 @@ const transcribeBodySchema = z.object({
     .trim()
     .regex(/^audio\/[A-Za-z0-9.+-]{1,64}$/),
 });
+const audioUploadBodySchema = z
+  .object({
+    contentType: z
+      .string()
+      .trim()
+      .regex(/^audio\/[A-Za-z0-9.+-]{1,64}$/),
+    fileName: z.string().trim().min(1).max(128),
+    base64: z
+      .string()
+      .min(4)
+      .max(21_000_000)
+      .regex(
+        /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/u,
+      ),
+  })
+  .strict();
 const speakerBodySchema = z.object({
   speaker: z.enum(["DOCTOR", "PATIENT", "UNKNOWN"]),
   expectedVersion: z.number().int().positive(),
@@ -74,6 +91,7 @@ export interface ClinicalScribeRouteOptions {
   clinicalScribeTranscriptRepository?: ClinicalScribeTranscriptRepository;
   asrBatchTranscriptionProvider?: AsrBatchTranscriptionProvider;
   scribeNoteDraftGenerator?: ScribeNoteDraftGenerator;
+  clinicalScribeProviderRuntime?: ClinicalScribeProviderRuntime;
   principalResolver?: PrincipalResolver;
   authorizationService: AuthorizationService;
 }
@@ -174,6 +192,9 @@ function serviceFrom(options: ClinicalScribeRouteOptions) {
     ...(options.clinicalScribeAudioStorage
       ? { audioStorage: options.clinicalScribeAudioStorage }
       : {}),
+    ...(options.clinicalScribeProviderRuntime
+      ? { providerRuntime: options.clinicalScribeProviderRuntime }
+      : {}),
   });
 }
 
@@ -202,6 +223,9 @@ function transcriptServiceFrom(options: ClinicalScribeRouteOptions) {
       : {}),
     ...(options.clinicalScribeAudioStorage
       ? { audioStorage: options.clinicalScribeAudioStorage }
+      : {}),
+    ...(options.clinicalScribeProviderRuntime
+      ? { providerRuntime: options.clinicalScribeProviderRuntime }
       : {}),
   });
 }
@@ -348,6 +372,47 @@ export function registerClinicalScribeRoutes(
       return {
         data: {
           session: publicSession(result.session),
+          replayed: result.replayed,
+        },
+        correlationId: request.id,
+      };
+    },
+  );
+
+  app.post(
+    "/v1/encounters/:encounterId/clinical-scribe/sessions/:sessionId/audio",
+    async (request) => {
+      const params = sessionParamsSchema.parse(request.params);
+      const body = audioUploadBodySchema.parse(request.body);
+      const authorized = await authorizedRequest(
+        request,
+        options,
+        authorizationActionIds.CLINICAL_SCRIBE_CONTROL,
+      );
+      const bytes = Buffer.from(body.base64, "base64");
+      if (bytes.length === 0 || bytes.length > 15_000_000) {
+        throw new AppError(
+          413,
+          "CLINICAL_SCRIBE_AUDIO_SIZE_INVALID",
+          "录音文件为空或超过 15MB 限制。",
+          false,
+        );
+      }
+      const result = await authorized.service.uploadSessionAudio({
+        context: authorized.context,
+        encounterId: params.encounterId,
+        sessionId: params.sessionId,
+        actor: authorized.actor,
+        correlationId: request.id,
+        idempotencyKey: idempotencyKeyFrom(request),
+        bytes,
+        contentType: body.contentType,
+        fileName: body.fileName,
+      });
+      return {
+        data: {
+          uploaded: true,
+          byteLength: bytes.length,
           replayed: result.replayed,
         },
         correlationId: request.id,

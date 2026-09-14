@@ -1,0 +1,91 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0224a224-0224-40224-b0224-0224a2240010",
+  "work_item_id": "ACI-0224",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "integration-architecture",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0224a224-0224-40224-90224-0224a2240002",
+  "causation_id": "0224a224-0224-40224-80224-0224a2240001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0224-platform-admin-v1.json",
+        "integrity_sha256": "0224aa1100000000000000000000000000000000000000000000000000000224",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0224aa1100000000000000000000000000000000000000000000000000000224"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0224-self-validation.md",
+      "integrity_sha256": "0224aa1700000000000000000000000000000000000000000000000000000224",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI-0224-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "Staged tenant/primary-clinic provisioning, reversible suspension, centralized operational write guard, target-clinic provider secret assignment, server-only credential resolution, encrypted audio persistence, controlled Iflytek/LLM runtime wiring, and platform administrator UI are implemented with local tests.",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/routes/platform-admin.ts",
+      "integrity_sha256": "0224aa1800000000000000000000000000000000000000000000000000000224",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/workspace/PlatformClinicDirectoryPanel.tsx",
+      "integrity_sha256": "0224aa1900000000000000000000000000000000000000000000000000000224",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "PlatformClinicLifecycle@ADR-033",
+    "CustodiedClinicalScribeProviderRuntime@ACI-0224"
+  ],
+  "risk_and_fallback": "Non-ACTIVE clinics remain server-blocked for business writes. Provider/audio failures return manual-workflow degradation. Real provider, microphone browser E2E, migration lab and independent review remain pending.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "non-cursor@host review of migration, tenant authorization, audit rollback and provider secret boundaries",
+      "all governance continuity checks pass"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not yet issued",
+      "real provider and browser microphone verification not authorized or performed"
+    ]
+  },
+  "approval_status": {
+    "state": "PENDING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "integrity_sha256": "0224aa1400000000000000000000000000000000000000000000000000000224"
+}

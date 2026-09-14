@@ -1,0 +1,66 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0221",
+  "title": "融合版 V2 患者护士预约随访界面还原候选",
+  "construction_phase": "UI",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "doctor-workspace",
+  "objective": "按融合版 V2 还原患者检索/建档/档案、护士工作台、生命体征、预约到诊与随访界面，复用现有匹配确认与护理动作。",
+  "non_goals": [
+    "不自动合并患者",
+    "不让护士确认病历或签方",
+    "不 merge/push/deploy",
+    "不自我最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/README.md",
+    "docs/governance/**",
+    "CURSOR-FIGMA-V2-EXECUTION-SPEC.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "apps/doctor-web/**",
+    "packages/design-tokens/**",
+    "packages/ui/**",
+    "infra/docker/cloud-test/dex-web/**"
+  ],
+  "forbidden_actions": [
+    "禁止实施者自我最终验收、merge、push 或 deploy",
+    "禁止修改 clinic-p0-core-v1.json",
+    "禁止修改 oidc-client.ts",
+    "禁止用静态仿站或假成功替代真实功能"
+  ],
+  "acceptance_criteria": [
+    "patient directory keeps human match confirmation",
+    "nurse views cannot confirm notes or prescriptions",
+    "appointment remains optional and is not required to start Encounter",
+    "missing Figma properties stay blocked rather than guessed"
+  ],
+  "safe_default": "MANUAL_WORKFLOW",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0221.json",
+    "integrity_sha256": "0221aa1300000000000000000000000000000000000000000000000000000221"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0221-owner-execution-authorization.json",
+    "integrity_sha256": "0221aa1200000000000000000000000000000000000000000000000000000221"
+  },
+  "notes": "Owner directed full staff V2 UI restoration via CURSOR-FIGMA-V2-EXECUTION-SPEC.md section 12. Local reversible UI only.",
+  "integrity_sha256": "0221aa0100000000000000000000000000000000000000000000000000000221",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0221-figma-v2.json",
+    "integrity_sha256": "0221aa1100000000000000000000000000000000000000000000000000000221"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0221.json",
+    "integrity_sha256": "0221aa1400000000000000000000000000000000000000000000000000000221"
+  }
+}

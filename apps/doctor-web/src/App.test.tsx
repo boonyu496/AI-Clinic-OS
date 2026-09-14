@@ -198,18 +198,22 @@ describe("Doctor Web patient slice", () => {
     vi.stubGlobal(
       "fetch",
       ignoreTodayBoard(
-        vi.fn().mockResolvedValue(
-          jsonResponse({
-            status: "ok",
-            checks: { clinicalPlatform: "ok" },
-          }),
+        vi.fn((url: string) =>
+          Promise.resolve(
+            url.includes("/platform-admin/tenants")
+              ? jsonResponse({ data: { clinics: [] } })
+              : jsonResponse({
+                  status: "ok",
+                  checks: { clinicalPlatform: "ok" },
+                }),
+          ),
         ),
       ),
     );
 
     render(<App />);
 
-    expect(await screen.findByText("● 临床平台就绪")).toBeInTheDocument();
+    expect(await screen.findByText("● 临床平台连接正常")).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: "早上好，医生" }),
     ).toBeInTheDocument();
@@ -335,7 +339,7 @@ describe("Doctor Web patient slice", () => {
     vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     render(<App />);
-    await screen.findByText("● 临床平台就绪");
+    await screen.findByText("● 临床平台连接正常");
     fireEvent.click(screen.getByRole("button", { name: "＋ 直接接诊" }));
     fireEvent.change(screen.getByLabelText("姓名"), {
       target: { value: "张三" },
@@ -350,7 +354,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "确认并接诊" }));
 
     expect(
-      await screen.findByRole("heading", { name: "手工病历（草稿）" }),
+      await screen.findByRole("heading", { name: "医生草稿" }),
     ).toBeInTheDocument();
     expect(screen.queryByText("已进入接诊")).not.toBeInTheDocument();
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(10));
@@ -463,7 +467,7 @@ describe("Doctor Web patient slice", () => {
     vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     render(<App />);
-    await screen.findByText("● 临床平台就绪");
+    await screen.findByText("● 临床平台连接正常");
     fireEvent.click(screen.getByRole("button", { name: "＋ 直接接诊" }));
     fireEvent.change(screen.getByLabelText("姓名"), {
       target: { value: "李四" },
@@ -477,10 +481,12 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "创建新患者并接诊" }));
 
     expect(
-      await screen.findByRole("heading", { name: "手工病历（草稿）" }),
+      await screen.findByRole("heading", { name: "医生草稿" }),
     ).toBeInTheDocument();
     expect(screen.queryByText("已进入接诊")).not.toBeInTheDocument();
-    expect(screen.queryByRole("dialog", { name: "直接接诊" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("dialog", { name: "直接接诊" }),
+    ).not.toBeInTheDocument();
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(11));
     const patientRequest = fetchMock.mock.calls[2];
     expect(patientRequest?.[0]).toBe("/api/v1/patients");
@@ -542,10 +548,12 @@ describe("Doctor Web patient slice", () => {
     expect(
       await screen.findByRole("heading", { name: "张三" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("MRN-7")).toBeInTheDocument();
-    expect(screen.getByText("身份确认记录：未记录")).toBeInTheDocument();
+    expect(screen.getAllByText("MRN-7").length).toBeGreaterThan(0);
+    expect(screen.getByText("身份待人工确认")).toBeInTheDocument();
     expect(screen.queryByText("当前诊所")).not.toBeInTheDocument();
-    expect(screen.queryByText("Encounter/encounter-history")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("Encounter/encounter-history"),
+    ).not.toBeInTheDocument();
     fireEvent.click(screen.getAllByText("技术详情")[0]!);
     expect(screen.getByText("encounter-history")).toBeInTheDocument();
     expect(
@@ -565,13 +573,11 @@ describe("Doctor Web patient slice", () => {
     expect(
       screen.queryByText("Not available / Pending implementation"),
     ).not.toBeInTheDocument();
-    expect(screen.getByText("确认临床事实")).toBeInTheDocument();
+    expect(screen.getByText("临床安全引擎")).toBeInTheDocument();
     expect(
       screen.getByText("未建立已确认过敏记录。这不是无已知过敏。"),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText("未建立已确认病史。这不是无疾病。"),
-    ).toBeInTheDocument();
+    expect(screen.getAllByText("未建立已确认记录").length).toBeGreaterThan(0);
   });
 
   it("shows a confirmed diagnosis only for a Condition bound to the active encounter", async () => {
@@ -630,9 +636,7 @@ describe("Doctor Web patient slice", () => {
 
     render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
 
-    expect(
-      await screen.findByText("已记录本接诊确认诊断"),
-    ).toBeInTheDocument();
+    expect(await screen.findByText("已记录本接诊确认诊断")).toBeInTheDocument();
     expect(screen.getAllByText("合成高血压诊断")).toHaveLength(2);
   });
 
@@ -727,17 +731,13 @@ describe("Doctor Web patient slice", () => {
 
     render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
 
-    expect(
-      await screen.findByText("接诊临床诊断签署"),
-    ).toBeInTheDocument();
+    expect(await screen.findByText("接诊临床诊断签署")).toBeInTheDocument();
     const confirmButton = screen.getByRole("button", {
       name: "确认签署当前诊断",
     });
     fireEvent.click(confirmButton);
 
-    expect(
-      await screen.findByText("已记录本接诊确认诊断"),
-    ).toBeInTheDocument();
+    expect(await screen.findByText("已记录本接诊确认诊断")).toBeInTheDocument();
   });
 
   it("shows recorded identity confirmation for this encounter without exposing a receipt id", async () => {
@@ -772,9 +772,7 @@ describe("Doctor Web patient slice", () => {
       />,
     );
 
-    expect(
-      await screen.findByText("身份确认记录：已记录（本接诊）"),
-    ).toBeInTheDocument();
+    expect(await screen.findByText("✓ 身份已人工确认")).toBeInTheDocument();
     expect(
       screen.getByText(
         "当前数据来自受范围保护的临床来源；本接诊已通过服务端人工确认门禁。确认回执不是 Patient 临床事实。",
@@ -783,7 +781,7 @@ describe("Doctor Web patient slice", () => {
     expect(
       screen.getByText("已记录（本接诊）；确认回执不是 Patient 临床事实"),
     ).toBeInTheDocument();
-    expect(screen.queryByText("身份确认记录：未记录")).not.toBeInTheDocument();
+    expect(screen.queryByText("身份待人工确认")).not.toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(
       /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i,
     );
@@ -1061,7 +1059,7 @@ describe("Doctor Web patient slice", () => {
     vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     render(<App />);
-    await screen.findByText("● 临床平台就绪");
+    await screen.findByText("● 临床平台连接正常");
     fireEvent.click(screen.getByRole("button", { name: "＋ 直接接诊" }));
     fireEvent.change(screen.getByLabelText("姓名"), {
       target: { value: "张三" },
@@ -1070,7 +1068,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(await screen.findByRole("button", { name: "确认并接诊" }));
 
     expect(
-      await screen.findByRole("heading", { name: "手工病历（草稿）" }),
+      await screen.findByRole("heading", { name: "医生草稿" }),
     ).toBeInTheDocument();
     await waitFor(() =>
       expect(screen.getByLabelText("主诉与现病史")).not.toBeDisabled(),
@@ -1078,7 +1076,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.change(screen.getByLabelText("主诉与现病史"), {
       target: { value: "咳嗽两天" },
     });
-    fireEvent.click(screen.getByRole("button", { name: "保存病历草稿" }));
+    fireEvent.click(screen.getByRole("button", { name: "保存医生草稿" }));
 
     expect(await screen.findByText(/当前草稿版本：1/)).toBeInTheDocument();
     const noteRequest = fetchMock.mock.calls[10];
@@ -1094,7 +1092,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.change(screen.getByLabelText("主诉与现病史"), {
       target: { value: "咳嗽明显好转" },
     });
-    fireEvent.click(screen.getByRole("button", { name: "保存病历草稿" }));
+    fireEvent.click(screen.getByRole("button", { name: "保存医生草稿" }));
     expect(await screen.findByText(/当前草稿版本：2/)).toBeInTheDocument();
     const updateRequest = fetchMock.mock.calls[11];
     expect(updateRequest?.[1]).toMatchObject({
@@ -1190,9 +1188,7 @@ describe("Doctor Web patient slice", () => {
     );
     expect(screen.getByText("尚未保存可确认的草稿")).toBeInTheDocument();
 
-    expect(
-      screen.getByRole("button", { name: "确认正式病历" }),
-    ).toBeDisabled();
+    expect(screen.getByRole("button", { name: "确认正式病历" })).toBeDisabled();
     expect(
       fetchMock.mock.calls.some(([url]) =>
         String(url).includes("/note-confirm"),
@@ -1202,7 +1198,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.change(screen.getByLabelText("主诉与现病史"), {
       target: { value: "咳嗽两天" },
     });
-    fireEvent.click(screen.getByRole("button", { name: "保存病历草稿" }));
+    fireEvent.click(screen.getByRole("button", { name: "保存医生草稿" }));
     expect(await screen.findByText(/当前草稿版本：1/)).toBeInTheDocument();
     expect(
       screen.getByText("草稿未确认；保存不会成为正式病历"),
@@ -1217,7 +1213,7 @@ describe("Doctor Web patient slice", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "确认正式病历" }));
     expect(
-      await screen.findByRole("heading", { name: "手工病历（已确认）" }),
+      await screen.findByRole("heading", { name: "医生草稿（已确认）" }),
     ).toBeInTheDocument();
     expect(screen.getByText("已医生确认（正式病历）")).toBeInTheDocument();
     expect(screen.getByText("已医生确认（本接诊）")).toBeInTheDocument();
@@ -1225,7 +1221,7 @@ describe("Doctor Web patient slice", () => {
       screen.queryByRole("button", { name: "确认正式病历" }),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "保存病历草稿" }),
+      screen.queryByRole("button", { name: "保存医生草稿" }),
     ).not.toBeInTheDocument();
     expect(screen.getByLabelText("主诉与现病史")).toBeDisabled();
 
@@ -1293,7 +1289,7 @@ describe("Doctor Web patient slice", () => {
 
     render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
     expect(
-      await screen.findByRole("heading", { name: "手工病历（已确认）" }),
+      await screen.findByRole("heading", { name: "医生草稿（已确认）" }),
     ).toBeInTheDocument();
     expect(screen.getByText("已医生确认（正式病历）")).toBeInTheDocument();
     expect(screen.getByText("已医生确认（本接诊）")).toBeInTheDocument();
@@ -1303,7 +1299,7 @@ describe("Doctor Web patient slice", () => {
       screen.queryByRole("button", { name: "确认正式病历" }),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "保存病历草稿" }),
+      screen.queryByRole("button", { name: "保存医生草稿" }),
     ).not.toBeInTheDocument();
     expect(
       fetchMock.mock.calls.some(([url]) =>
@@ -1374,8 +1370,11 @@ describe("Doctor Web patient slice", () => {
     vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
+    fireEvent.click(await screen.findByRole("button", { name: /^处方签署/ }));
     expect(await screen.findByText("已签署正式处方")).toBeInTheDocument();
-    expect(screen.getByText("已医生签署（本接诊）")).toBeInTheDocument();
+    expect(screen.getAllByText("已医生签署（本接诊）").length).toBeGreaterThan(
+      0,
+    );
     expect(
       fetchMock.mock.calls.some(
         ([url, init]) =>
@@ -1508,6 +1507,7 @@ describe("Doctor Web patient slice", () => {
     expect(
       screen.getByText("未完成；仅医生显式操作且服务端全部前置核验通过后更新"),
     ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /^完成就诊/ }));
     vi.spyOn(window, "confirm").mockReturnValue(true);
     fireEvent.click(screen.getByRole("button", { name: "完成接诊" }));
     expect(await screen.findByText(/已由医生显式完成/)).toBeInTheDocument();
@@ -1786,6 +1786,7 @@ describe("Doctor Web patient slice", () => {
 
     expect(await screen.findByText("尚未建立本接诊收费单")).toBeInTheDocument();
 
+    fireEvent.click(screen.getByRole("button", { name: /^收费/ }));
     // 展开收费面板
     fireEvent.click(
       screen.getByRole("button", { name: "办理接诊收费 / 查看单据" }),
@@ -1810,6 +1811,7 @@ describe("Doctor Web patient slice", () => {
     // 任务状态自动变绿为已结清
     expect(await screen.findByText("本接诊收费已结清")).toBeInTheDocument();
 
+    fireEvent.click(screen.getByRole("button", { name: /^完成就诊/ }));
     // 满足全部前置条件后完成接诊
     vi.spyOn(window, "confirm").mockReturnValue(true);
     fireEvent.click(screen.getByRole("button", { name: "完成接诊" }));
@@ -1905,7 +1907,7 @@ describe("Doctor Web patient slice", () => {
     );
 
     expect(
-      await screen.findByRole("heading", { name: "AI 病历整理候选" }),
+      await screen.findByRole("heading", { name: "AI 草稿 · 待医生审阅" }),
     ).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("合成测试叙述"), {
       target: {
@@ -1919,7 +1921,7 @@ describe("Doctor Web patient slice", () => {
     expect(screen.getByText("仅候选 · 不会自动写入病历")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "修改后接受" }));
     expect(await screen.findByText(/当前状态：MODIFIED/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "显式应用到病历草稿" }));
+    fireEvent.click(screen.getByRole("button", { name: "采纳到草稿" }));
 
     await waitFor(() =>
       expect(fetchMock).toHaveBeenCalledWith(
@@ -2074,7 +2076,7 @@ describe("Doctor Web patient slice", () => {
     ).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "接受候选" }));
     expect(await screen.findByText(/当前状态：ACCEPTED/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "显式应用到病历草稿" }));
+    fireEvent.click(screen.getByRole("button", { name: "采纳到草稿" }));
     await waitFor(() =>
       expect(fetchMock).toHaveBeenCalledWith(
         "/api/v1/encounters/encounter-current/ai-drafts/draft-refresh/apply-to-note-draft",
@@ -2191,7 +2193,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.change(screen.getByLabelText("主诉与现病史"), {
       target: { value: "Manual note remains available." },
     });
-    fireEvent.click(screen.getByRole("button", { name: "保存病历草稿" }));
+    fireEvent.click(screen.getByRole("button", { name: "保存医生草稿" }));
     await waitFor(() =>
       expect(fetchMock).toHaveBeenCalledWith(
         "/api/v1/encounters/encounter-current/note-draft",
@@ -2265,7 +2267,7 @@ describe("Drug Catalog page", () => {
     vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     render(<App />);
-    await screen.findByText("● 临床平台就绪");
+    await screen.findByText("● 临床平台连接正常");
     openWorkspaceNav("药品");
 
     expect(
@@ -2348,7 +2350,7 @@ describe("Drug Catalog page", () => {
     vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     render(<App />);
-    await screen.findByText("● 临床平台就绪");
+    await screen.findByText("● 临床平台连接正常");
     openWorkspaceNav("药品");
 
     expect(await screen.findByText("药品目录暂不可用")).toBeInTheDocument();
@@ -2466,7 +2468,7 @@ describe("Billing Contract Shell page", () => {
     vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     render(<App />);
-    await screen.findByText("● 临床平台就绪");
+    await screen.findByText("● 临床平台连接正常");
     openWorkspaceNav("收支");
 
     expect(
@@ -2594,7 +2596,7 @@ describe("Billing Contract Shell page", () => {
     vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     render(<App />);
-    await screen.findByText("● 临床平台就绪");
+    await screen.findByText("● 临床平台连接正常");
     openWorkspaceNav("收支");
 
     expect(await screen.findByText("经营收费来源已就绪")).toBeInTheDocument();
@@ -2683,7 +2685,7 @@ describe("Clinic Admin read-only page", () => {
     vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     render(<App />);
-    await screen.findByText("● 临床平台就绪");
+    await screen.findByText("● 临床平台连接正常");
     openWorkspaceNav("诊所管理");
 
     expect(
@@ -2755,7 +2757,7 @@ describe("Clinic Admin read-only page", () => {
     vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
     render(<App />);
-    await screen.findByText("● 临床平台就绪");
+    await screen.findByText("● 临床平台连接正常");
     openWorkspaceNav("诊所管理");
 
     expect(await screen.findByText("诊所资料尚未配置")).toBeInTheDocument();
@@ -3010,9 +3012,7 @@ describe("Today task board", () => {
     expect(
       screen.getAllByRole("button", { name: /继续接诊 张三/ }).length,
     ).toBeGreaterThan(0);
-    expect(
-      await screen.findByText("打印失败"),
-    ).toBeInTheDocument();
+    expect(await screen.findByText("打印失败")).toBeInTheDocument();
     expect(screen.getByText("待随访")).toBeInTheDocument();
     expect(screen.getByText("工作视图，不是病历事实源")).toBeInTheDocument();
     expect(screen.queryByText("主诉发热")).not.toBeInTheDocument();
@@ -3157,18 +3157,62 @@ describe("Today task board", () => {
     vi.stubGlobal("fetch", ignoreDeviceMap(fetchMock));
 
     render(<App />);
-    expect(await screen.findByText("张三")).toBeInTheDocument();
+    expect(
+      (await screen.findAllByRole("button", { name: /继续接诊 张三/ })).length,
+    ).toBeGreaterThan(0);
+    expect(
+      screen.getByRole("button", { name: "＋ 直接接诊" }),
+    ).toBeInTheDocument();
+    fireEvent.click(
+      screen.getAllByRole("button", { name: /继续接诊 张三/ })[0]!,
+    );
+    expect(
+      await screen.findByRole("heading", { name: "张三" }),
+    ).toBeInTheDocument();
     expect(
       screen.queryByRole("dialog", { name: "直接接诊" }),
     ).not.toBeInTheDocument();
     expect(await screen.findByText("问诊")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "诊断临床诊断" })).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /处方\/发药/ }),
+      screen.getByRole("button", { name: /^病历确认/ }),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /^处方签署/ }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /^收费完成收费过账/ }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^发药/ })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /^完成就诊/ }),
+    ).toBeInTheDocument();
+    const returnToBoard = screen.getByRole("button", {
+      name: "← 返回接诊看板",
+    });
+    expect(returnToBoard.closest(".visit-patient-strip")).not.toBeNull();
+    expect(
+      screen.getByRole("heading", { name: "患者信息" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "生命体征" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "过敏史" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "临床安全引擎" }),
+    ).toBeInTheDocument();
+    expect(document.querySelector(".visit-action-bar")).not.toBeNull();
+    expect(document.querySelector(".visit-workflow-details")).not.toBeNull();
     expect(screen.queryByText("pat-1")).not.toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "开始接诊 张三" }),
+    ).not.toBeInTheDocument();
+    fireEvent.click(returnToBoard);
+    expect(
+      await screen.findByRole("button", { name: "＋ 直接接诊" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("今日患者")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "完成接诊" }),
     ).not.toBeInTheDocument();
   });
 });
@@ -3220,7 +3264,7 @@ describe("four-role workspace shell", () => {
     );
 
     render(<App />);
-    expect(await screen.findByText("● 临床平台就绪")).toBeInTheDocument();
+    expect(await screen.findByText("● 临床平台连接正常")).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "今日接诊" }),
     ).toBeInTheDocument();
@@ -3273,9 +3317,9 @@ describe("four-role workspace shell", () => {
 
     rerender(<App workspaceRole="PLATFORM_ADMIN" />);
     expect(
-      await screen.findByRole("heading", { name: "服务就绪探针" }),
+      await screen.findByRole("heading", { name: "诊所管理" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("不包含")).toBeInTheDocument();
+    expect(screen.getByText("不含患者数据")).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "＋ 直接接诊" }),
     ).not.toBeInTheDocument();

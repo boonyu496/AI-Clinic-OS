@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI-0224-EXEC-20260914",
+  "work_item_id": "ACI-0224",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-14T14:37:00+08:00",
+  "authorization_source": "Owner accepted and ordered implementation of the attached platform administrator v1 plan.",
+  "owner_instruction_summary": "Implement all plan todos without editing the plan file.",
+  "scope": "ACI-0224 local implementation and testing.",
+  "authorized_actions": [
+    "create staged tenant and primary clinic provisioning software",
+    "implement reversible clinic suspension and restoration",
+    "implement platform provider secret and clinic capability management",
+    "wire controlled Iflytek ASR and mainland-compatible LLM draft runtime",
+    "implement platform administrator UI",
+    "run local tests"
+  ],
+  "not_authorized": [
+    "production or preview deployment",
+    "merge or push",
+    "real patient data",
+    "implementer final acceptance"
+  ],
+  "final_acceptance_gate": "Independent review by a non-cursor@host principal.",
+  "integrity_sha256": "0224aa1200000000000000000000000000000000000000000000000000000224"
+}

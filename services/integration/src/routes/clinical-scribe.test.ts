@@ -355,6 +355,44 @@ async function startAndStop(app: ReturnType<typeof buildApp>) {
 }
 
 describe("ACI-0119 transcript and working-layer draft routes", () => {
+  it("requires and replays a stable idempotency key for audited audio upload", async () => {
+    const storage = new InMemoryEncryptedClinicalScribeStorage();
+    const app = appWith({ consentMaterial: material, storage });
+    const sessionId = await startAndStop(app);
+    const request = {
+      method: "POST" as const,
+      url: `/v1/encounters/encounter-1/clinical-scribe/sessions/${sessionId}/audio`,
+      payload: {
+        contentType: "audio/webm",
+        fileName: "session.webm",
+        base64: Buffer.from([1, 2, 3]).toString("base64"),
+      },
+    };
+    const missingKey = await app.inject({
+      ...request,
+      headers: {
+        "x-tenant-id": "tenant-a",
+        "x-clinic-id": "clinic-a",
+      },
+    });
+    expect(missingKey.statusCode).toBe(400);
+
+    const first = await app.inject({
+      ...request,
+      headers: { ...headers, "idempotency-key": "audio-upload-0001" },
+    });
+    expect(first.statusCode).toBe(200);
+    expect(first.json().data.replayed).toBe(false);
+    const replay = await app.inject({
+      ...request,
+      headers: { ...headers, "idempotency-key": "audio-upload-0001" },
+    });
+    expect(replay.statusCode).toBe(200);
+    expect(replay.json().data.replayed).toBe(true);
+    expect(storage.uploadAuditEvents).toHaveLength(1);
+    await app.close();
+  });
+
   it("fails closed to MANUAL_WORKFLOW when runtime ASR is locked", async () => {
     const transcripts = new InMemoryClinicalScribeTranscriptRepository();
     const app = appWith({ consentMaterial: material, transcripts });

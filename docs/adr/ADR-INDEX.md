@@ -45,6 +45,7 @@
 | [ADR-030](./ADR-030-INVENTORY-EXPIRY-REMINDERS.md) | Inventory Expiry Reminders | `AGENTS.md`、交付计划 §7.4、ADR-016、ACI-0184 | `Accepted — ACI-0184 overlay candidate` | 项目所有者（已领取继续下一阶段）；候选仍需其他 AI 独立复审 |
 | [ADR-031](./ADR-031-PLATFORM-ADMIN-PROVIDER-SECRETS-AND-CLINIC-CAPABILITY.md) | Platform Admin Provider Secrets / Clinic Capability | D-03 2026-09-13 修正、ADR-002、ACI-0199、ACI-0210、ACI-0211 | `Accepted — ACI-0211 development/test implementation only` | 项目所有者已授权实施；独立复核延后到统一复核；不得标生产就绪 |
 | [ADR-032](./ADR-032-CLINICAL-DRUG-ERP-ITEM-MAPPING.md) | Clinical Drug / ERP Item Mapping | DR-09、ADR-004、ADR-006、ACI-0215 | `Accepted — ACI-0215 development/test implementation only` | 项目所有者已授权实施；独立复核延后到统一复核；不得标生产就绪 |
+| [ADR-033](./ADR-033-PLATFORM-TENANT-CLINIC-LIFECYCLE-AND-PROVIDER-RUNTIME.md) | Platform Tenant/Clinic Lifecycle and Provider Runtime | ADR-002、ADR-009、ADR-031、ACI-0224 | `Accepted — ACI-0224 local implementation only` | 项目所有者已授权实施；租户隔离/迁移/审计需非实施者独立复核 |
 
 ## Acceptance Protocol
 

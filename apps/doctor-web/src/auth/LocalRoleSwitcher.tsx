@@ -15,7 +15,7 @@ export function LocalRoleSwitcher({
       aria-labelledby="local-role-switcher-title"
       className="local-role-switcher"
     >
-      <p className="eyebrow">Local walkthrough</p>
+      <p className="eyebrow">本地走查</p>
       <h2 id="local-role-switcher-title">工作台角色切换（仅开发/演练）</h2>
       <p>
         这不是员工登录，也不会签发访问令牌或服务器会话。选择角色只用于走查对应工作台外壳。

@@ -1,0 +1,88 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0219a219-0219-40219-b0219-0219a2190010",
+  "work_item_id": "ACI-0219",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "requirements-governance",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0219a219-0219-40219-90219-0219a2190002",
+  "causation_id": "0219a219-0219-40219-80219-0219a2190001",
+  "risk_level": "MEDIUM",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0219-figma-v2.json",
+        "integrity_sha256": "0219aa1100000000000000000000000000000000000000000000000000000219",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0219aa1100000000000000000000000000000000000000000000000000000219"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0219-self-validation.md",
+      "integrity_sha256": "0219aa1700000000000000000000000000000000000000000000000000000219",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI-0219-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "Completed fusion V2 design-runtime inventory, coverage CSV, snapshot, runtime list and gaps. Figma login wall blocked unread node properties. Not visual acceptance.",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://docs/governance/FIGMA-V2-COVERAGE.csv",
+      "integrity_sha256": "0219aa1800000000000000000000000000000000000000000000000000000219",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "FigmaV2CoverageLedger@ACI-0219"
+  ],
+  "risk_and_fallback": "Do not treat unit PASS as visual PASS. Do not merge, push, or deploy. Independent review required.",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "non-cursor@host review of bound SHA"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not yet issued",
+      "Figma login wall for remaining node properties"
+    ]
+  },
+  "approval_status": {
+    "state": "PENDING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "integrity_sha256": "0219aa1400000000000000000000000000000000000000000000000000000219"
+}

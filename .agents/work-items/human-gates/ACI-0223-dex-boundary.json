@@ -1,0 +1,14 @@
+{
+  "schema_version": "2.0.0",
+  "gate_id": "GATE-FIGMA-V2-DEX-BOUNDARY",
+  "work_item_id": "ACI-0223",
+  "decision": "IN_SCOPE_TEMPLATES_ONLY",
+  "source": "CURSOR-FIGMA-V2-EXECUTION-SPEC.md sections 2 and 10.4",
+  "in_scope": "infra/docker/cloud-test/dex-web/templates login appearance",
+  "boundary": "Live identity-provider connector page and Dex admin that this app does not control",
+  "claim_forbidden": "Must not claim the entire IdP is redesigned",
+  "owner_acceptance": true,
+  "owner_acceptance_source": "Owner-directed execution spec section 12 pasted 2026-09-14; Dex listed as staff login plus BOUNDARY for third-party pages",
+  "notes": "Independent review W-06. Templates in this repo may be restyled. Uncontrolled Dex UI remains BOUNDARY.",
+  "integrity_sha256": "0223aa1900000000000000000000000000000000000000000000000000000223"
+}

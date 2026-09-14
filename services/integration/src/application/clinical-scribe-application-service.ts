@@ -76,6 +76,14 @@ export interface DeleteSessionAudioInput extends ClinicalScribeRequestIdentity {
   sessionId: string;
 }
 
+export interface UploadSessionAudioInput extends ClinicalScribeRequestIdentity {
+  sessionId: string;
+  idempotencyKey: string;
+  bytes: Uint8Array;
+  contentType: string;
+  fileName: string;
+}
+
 export interface DeleteExpiredClinicalScribeSessionsInput {
   correlationId: string;
   limit?: number;
@@ -332,6 +340,44 @@ export class ClinicalScribeApplicationService {
       );
     }
     return session;
+  }
+
+  async uploadSessionAudio(
+    input: UploadSessionAudioInput,
+  ): Promise<{ replayed: boolean }> {
+    const session = await this.readCurrentSession(input);
+    if (!session || session.id !== input.sessionId) {
+      throw new AppError(
+        404,
+        "CLINICAL_SCRIBE_SESSION_NOT_FOUND",
+        "未找到当前录音会话。",
+        false,
+      );
+    }
+    if (session.status !== "STOPPED") {
+      throw new AppError(
+        409,
+        "CLINICAL_SCRIBE_SESSION_NOT_STOPPED",
+        "停止录音后才能上传音频。",
+        false,
+      );
+    }
+    try {
+      return await this.storage().writeSessionAudio({
+        context: input.context,
+        encounterId: input.encounterId,
+        sessionId: input.sessionId,
+        storageObjectRef: session.storageObjectRef,
+        actor: input.actor,
+        correlationId: input.correlationId,
+        idempotencyKey: input.idempotencyKey,
+        bytes: input.bytes,
+        contentType: input.contentType,
+        fileName: input.fileName,
+      });
+    } catch (error) {
+      throw domainError(error);
+    }
   }
 
   async transitionSession(

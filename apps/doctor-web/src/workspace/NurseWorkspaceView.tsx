@@ -9,6 +9,7 @@ import {
 } from "../AppTodayBoardPanel";
 import { InventoryRemindersPanel } from "../AppInventoryRemindersPanel";
 import type { EncounterSummary } from "../api/clinic-api";
+import { NeedEncounter } from "./NeedEncounter";
 import { NurseVitalsPanel } from "./NurseVitalsPanel";
 import type { WorkspaceNavItem } from "./workspace-model";
 
@@ -32,7 +33,7 @@ export function NurseWorkspaceView({
       <section aria-label="处方发药复核">
         <header className="page-heading">
           <div>
-            <p className="eyebrow">Nurse verification</p>
+            <p className="eyebrow">护士核验</p>
             <h2>处方发药复核</h2>
             <p>发药是独立于签方的第二次核验。护士不能签署病历、诊断或处方。</p>
           </div>
@@ -74,38 +75,36 @@ export function NurseWorkspaceView({
           </p>
         </div>
       </header>
+      <div className="nurse-cta-row">
+        <div className="nurse-cta nurse-cta--primary">
+          <div>
+            <strong>直接接诊</strong>
+            <p>确认患者后立即创建 Encounter，不要求先有预约。</p>
+          </div>
+          <Button onClick={onOpenQuickVisit} variant="primary">
+            ＋ 直接接诊
+          </Button>
+        </div>
+        <div className="nurse-cta">
+          <div>
+            <strong>预约到诊</strong>
+            <p>已到诊只进入候诊队列，不会自动创建 Encounter。</p>
+          </div>
+          <Button onClick={onOpenAppointmentBooking} type="button">
+            ＋ 预约患者
+          </Button>
+        </div>
+      </div>
       <AppointmentQueuePanel
         onBook={onOpenAppointmentBooking}
         onDirectVisit={onOpenQuickVisit}
         refreshToken={appointmentRefreshToken}
       />
-      <TodayBoardMetrics state={todayBoard} />
-      <TodayBoardQueue state={todayBoard} />
+      <div className="home-pending-grid">
+        <TodayBoardMetrics state={todayBoard} />
+        <TodayBoardQueue state={todayBoard} />
+      </div>
       <InventoryRemindersPanel />
-    </section>
-  );
-}
-
-function NeedEncounter({
-  action,
-  onOpenQuickVisit,
-  title,
-}: {
-  action: string;
-  onOpenQuickVisit: () => void;
-  title: string;
-}) {
-  return (
-    <section className="dashboard-grid">
-      <Card title={title}>
-        <div className="empty-state">
-          <strong>需要先确认患者并直接接诊</strong>
-          <p>{action}绑定当前 Encounter，不会猜测患者身份。</p>
-          <Button onClick={onOpenQuickVisit} variant="primary">
-            ＋ 直接接诊
-          </Button>
-        </div>
-      </Card>
     </section>
   );
 }

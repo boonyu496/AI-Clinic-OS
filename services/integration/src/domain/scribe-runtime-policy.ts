@@ -1,4 +1,5 @@
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
+import { isIP } from "node:net";
 
 export const providerSecretKinds = [
   "ASR_TRANSCRIPTION",
@@ -48,8 +49,7 @@ export interface LlmCredentialPayload {
 }
 
 export type ProviderCredentialPayload =
-  | IflytekAsrCredentialPayload
-  | LlmCredentialPayload;
+  IflytekAsrCredentialPayload | LlmCredentialPayload;
 
 export type ProviderSecretEvaluation =
   | {
@@ -63,10 +63,47 @@ export type ProviderSecretEvaluation =
     }
   | { outcome: "REJECTED"; reason: ProviderSecretRejectionReason };
 
-const OVERSEAS_HOST =
-  /(?:^|\.)(?:openai\.com|anthropic\.com|googleapis\.com|google\.com|amazonaws\.com|azure\.com|microsoft\.com|cloudflare\.com)$/iu;
-
 const CREDENTIAL_FIELD = /^[\x21-\x7E]{8,256}$/;
+const OFFICIAL_HOSTS = new Set(["raasr.xfyun.cn", "api.deepseek.com"]);
+
+export interface ProviderEndpointPolicy {
+  allowedCustomHosts?: readonly string[];
+  allowTestHosts?: boolean;
+}
+
+function isTestHost(hostname: string): boolean {
+  return (
+    hostname === "localhost" ||
+    hostname.endsWith(".example.test") ||
+    hostname.endsWith(".local")
+  );
+}
+
+export function isProviderEndpointAllowed(
+  endpoint: string,
+  policy: ProviderEndpointPolicy = {},
+): boolean {
+  let url: URL;
+  try {
+    url = new URL(endpoint);
+  } catch {
+    return false;
+  }
+  const hostname = url.hostname.toLowerCase();
+  const testHost = policy.allowTestHosts && isTestHost(hostname);
+  if (
+    url.username ||
+    url.password ||
+    isIP(hostname) !== 0 ||
+    (url.protocol !== "https:" && !(testHost && url.protocol === "http:"))
+  ) {
+    return false;
+  }
+  if (OFFICIAL_HOSTS.has(hostname) || testHost) return true;
+  return (policy.allowedCustomHosts ?? []).some(
+    (allowed) => allowed.toLowerCase() === hostname,
+  );
+}
 
 export function displayNameForVendor(
   kind: ProviderSecretKind,
@@ -84,16 +121,19 @@ export function displayNameForVendor(
   return vendor;
 }
 
-export function evaluatePlatformProviderSecret(input: {
-  kind: string;
-  vendor: string;
-  processingRegion: string;
-  endpoint?: string;
-  appId?: string;
-  apiKey?: string;
-  apiSecret?: string;
-  model?: string;
-}): ProviderSecretEvaluation {
+export function evaluatePlatformProviderSecret(
+  input: {
+    kind: string;
+    vendor: string;
+    processingRegion: string;
+    endpoint?: string;
+    appId?: string;
+    apiKey?: string;
+    apiSecret?: string;
+    model?: string;
+  },
+  endpointPolicy: ProviderEndpointPolicy = {},
+): ProviderSecretEvaluation {
   if (!providerSecretKinds.includes(input.kind as ProviderSecretKind)) {
     return { outcome: "REJECTED", reason: "UNKNOWN_KIND" };
   }
@@ -102,18 +142,21 @@ export function evaluatePlatformProviderSecret(input: {
   }
   const kind = input.kind as ProviderSecretKind;
   if (kind === "ASR_TRANSCRIPTION") {
-    return evaluateIflytekAsrSecret(input);
+    return evaluateIflytekAsrSecret(input, endpointPolicy);
   }
-  return evaluateLlmSecret(input);
+  return evaluateLlmSecret(input, endpointPolicy);
 }
 
-function evaluateIflytekAsrSecret(input: {
-  vendor: string;
-  endpoint?: string;
-  appId?: string;
-  apiKey?: string;
-  apiSecret?: string;
-}): ProviderSecretEvaluation {
+function evaluateIflytekAsrSecret(
+  input: {
+    vendor: string;
+    endpoint?: string;
+    appId?: string;
+    apiKey?: string;
+    apiSecret?: string;
+  },
+  endpointPolicy: ProviderEndpointPolicy,
+): ProviderSecretEvaluation {
   if (!asrVendors.includes(input.vendor as AsrVendor)) {
     return { outcome: "REJECTED", reason: "KIND_VENDOR_MISMATCH" };
   }
@@ -128,7 +171,7 @@ function evaluateIflytekAsrSecret(input: {
     return { outcome: "REJECTED", reason: "SECRET_MISSING" };
   }
   const endpoint = (input.endpoint ?? IFLYTEK_LFASR_DEFAULT_ENDPOINT).trim();
-  if (!isDomesticOrTestEndpoint(endpoint)) {
+  if (!isProviderEndpointAllowed(endpoint, endpointPolicy)) {
     return { outcome: "REJECTED", reason: "OVERSEAS_PROCESSING_FORBIDDEN" };
   }
   return {
@@ -142,12 +185,15 @@ function evaluateIflytekAsrSecret(input: {
   };
 }
 
-function evaluateLlmSecret(input: {
-  vendor: string;
-  endpoint?: string;
-  apiKey?: string;
-  model?: string;
-}): ProviderSecretEvaluation {
+function evaluateLlmSecret(
+  input: {
+    vendor: string;
+    endpoint?: string;
+    apiKey?: string;
+    model?: string;
+  },
+  endpointPolicy: ProviderEndpointPolicy,
+): ProviderSecretEvaluation {
   if (!llmVendors.includes(input.vendor as LlmVendor)) {
     return { outcome: "REJECTED", reason: "KIND_VENDOR_MISMATCH" };
   }
@@ -163,7 +209,7 @@ function evaluateLlmSecret(input: {
   if (!endpoint) {
     return { outcome: "REJECTED", reason: "ENDPOINT_REQUIRED" };
   }
-  if (!isDomesticOrTestEndpoint(endpoint)) {
+  if (!isProviderEndpointAllowed(endpoint, endpointPolicy)) {
     return { outcome: "REJECTED", reason: "OVERSEAS_PROCESSING_FORBIDDEN" };
   }
   const model = input.model?.trim();
@@ -251,45 +297,35 @@ export function parseProviderCredentialPayload(
 }
 
 export function isDomesticOrTestEndpoint(endpoint: string): boolean {
-  let hostname: string;
-  try {
-    hostname = new URL(endpoint).hostname.toLowerCase();
-  } catch {
-    return false;
-  }
-  if (
-    hostname === "localhost" ||
-    hostname.endsWith(".example.test") ||
-    hostname.endsWith(".local")
-  ) {
-    return true;
-  }
-  if (isIflytekDomesticHost(hostname) || isDeepSeekHost(hostname)) {
-    return true;
-  }
-  if (OVERSEAS_HOST.test(hostname) && !hostname.endsWith(".cn")) {
-    return false;
-  }
-  return hostname.endsWith(".cn") || hostname.endsWith(".com.cn");
-}
-
-function isDeepSeekHost(hostname: string): boolean {
-  return hostname === "deepseek.com" || hostname.endsWith(".deepseek.com");
-}
-
-function isIflytekDomesticHost(hostname: string): boolean {
-  return (
-    hostname === "xfyun.cn" ||
-    hostname.endsWith(".xfyun.cn") ||
-    hostname === "xf-yun.com" ||
-    hostname.endsWith(".xf-yun.com")
-  );
+  return isProviderEndpointAllowed(endpoint, { allowTestHosts: true });
 }
 
 export interface SealedProviderSecret {
   ciphertext: Buffer;
   iv: Buffer;
   authTag: Buffer;
+}
+
+export interface ProviderSecretEncryptionContext {
+  tenantId: string;
+  kind: ProviderSecretKind;
+  vendor: ProviderVendor;
+  version: number;
+  encryptionContextVersion: 1;
+}
+
+function providerSecretAad(context: ProviderSecretEncryptionContext): Buffer {
+  return Buffer.from(
+    [
+      "platform-provider-secret",
+      context.tenantId,
+      context.kind,
+      context.vendor,
+      context.version,
+      `v${context.encryptionContextVersion}`,
+    ].join(":"),
+    "utf8",
+  );
 }
 
 function wrappingKey(keyHex: string): Buffer {
@@ -303,9 +339,11 @@ function wrappingKey(keyHex: string): Buffer {
 export function sealProviderSecret(
   secret: string,
   keyHex: string,
+  context: ProviderSecretEncryptionContext,
 ): SealedProviderSecret {
   const iv = randomBytes(12);
   const cipher = createCipheriv("aes-256-gcm", wrappingKey(keyHex), iv);
+  cipher.setAAD(providerSecretAad(context));
   const ciphertext = Buffer.concat([
     cipher.update(secret, "utf8"),
     cipher.final(),
@@ -316,12 +354,14 @@ export function sealProviderSecret(
 export function openProviderSecret(
   sealed: SealedProviderSecret,
   keyHex: string,
+  context: ProviderSecretEncryptionContext,
 ): string {
   const decipher = createDecipheriv(
     "aes-256-gcm",
     wrappingKey(keyHex),
     sealed.iv,
   );
+  decipher.setAAD(providerSecretAad(context));
   decipher.setAuthTag(sealed.authTag);
   return Buffer.concat([
     decipher.update(sealed.ciphertext),

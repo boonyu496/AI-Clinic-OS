@@ -1,0 +1,67 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0222",
+  "title": "融合版 V2 药品库存收费发药界面还原候选",
+  "construction_phase": "UI",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "dispense-financial-reconciliation",
+  "objective": "按融合版 V2 还原药品资料、库存、采购、库位、事务、收费、收款退款、发药退药、打印与日结对账界面。签方、发药核验、库存扣减、收费过账保持独立。",
+  "non_goals": [
+    "不合并签方发药扣库收费",
+    "不直接改库存余额",
+    "不 merge/push/deploy",
+    "不自我最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/README.md",
+    "docs/governance/**",
+    "CURSOR-FIGMA-V2-EXECUTION-SPEC.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "apps/doctor-web/**",
+    "packages/design-tokens/**",
+    "packages/ui/**",
+    "infra/docker/cloud-test/dex-web/**"
+  ],
+  "forbidden_actions": [
+    "禁止实施者自我最终验收、merge、push 或 deploy",
+    "禁止修改 clinic-p0-core-v1.json",
+    "禁止修改 oidc-client.ts",
+    "禁止用静态仿站或假成功替代真实功能"
+  ],
+  "acceptance_criteria": [
+    "dispense verification remains separate from signing and stock posting",
+    "billing pages do not invent paid or synced success",
+    "expired or quarantined stock cannot appear as normally dispensable",
+    "print entry preserves D-05 fields"
+  ],
+  "safe_default": "MANUAL_WORKFLOW",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0222-figma-v2.json",
+    "integrity_sha256": "0222aa1100000000000000000000000000000000000000000000000000000222"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0222.json",
+    "integrity_sha256": "0222aa1300000000000000000000000000000000000000000000000000000222"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0222-owner-execution-authorization.json",
+    "integrity_sha256": "0222aa1200000000000000000000000000000000000000000000000000000222"
+  },
+  "notes": "Owner directed full staff V2 UI restoration via CURSOR-FIGMA-V2-EXECUTION-SPEC.md section 12. Local reversible UI only.",
+  "integrity_sha256": "0222aa0100000000000000000000000000000000000000000000000000000222",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0222.json",
+    "integrity_sha256": "0222aa1400000000000000000000000000000000000000000000000000000222"
+  }
+}

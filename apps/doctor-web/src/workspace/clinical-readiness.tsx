@@ -50,7 +50,7 @@ export function FoundationStatus({
   if (state === "ready") {
     return (
       <StatusBadge className={className} tone="success">
-        ● 临床平台就绪
+        ● 临床平台连接正常
       </StatusBadge>
     );
   }

@@ -4,6 +4,7 @@ import { buildApp } from "../app.js";
 import type { AuthenticatedPrincipal } from "../domain/authorization.js";
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
+import { InMemoryPlatformClinicRegistry } from "../adapters/construction/in-memory-platform-clinic-registry.js";
 
 const apps: ReturnType<typeof buildApp>[] = [];
 const wrappingKeyHex = "a".repeat(64);
@@ -26,9 +27,7 @@ function platformAdminPrincipal(
   };
 }
 
-function resolverFor(
-  principal: AuthenticatedPrincipal,
-): PrincipalResolver {
+function resolverFor(principal: AuthenticatedPrincipal): PrincipalResolver {
   return { resolve: vi.fn().mockResolvedValue(principal) };
 }
 
@@ -57,6 +56,7 @@ describe("Platform Admin provider secrets", () => {
         apiKey: "synthetic-iflytek-key",
         apiSecret: "synthetic-iflytek-secret",
         processingRegion: "CN",
+        targetTenantId: "tenant-a",
         assignClinicId: "clinic-a",
       },
     });
@@ -68,7 +68,9 @@ describe("Platform Admin provider secrets", () => {
       assigned: true,
       displayName: "科大讯飞 录音文件转写",
     });
-    expect(JSON.stringify(asr.json())).not.toContain("synthetic-iflytek-secret");
+    expect(JSON.stringify(asr.json())).not.toContain(
+      "synthetic-iflytek-secret",
+    );
 
     const llm = await app.inject({
       method: "POST",
@@ -79,8 +81,9 @@ describe("Platform Admin provider secrets", () => {
         vendor: "DEEPSEEK",
         apiKey: "synthetic-deepseek-key",
         processingRegion: "CN",
-        endpoint: "https://llm.example.cn/v1",
+        endpoint: "https://api.deepseek.com/v1",
         model: "deepseek-chat",
+        targetTenantId: "tenant-a",
         assignClinicId: "clinic-a",
       },
     });
@@ -128,6 +131,8 @@ describe("Platform Admin provider secrets", () => {
         apiKey: "synthetic-iflytek-key",
         apiSecret: "synthetic-iflytek-secret",
         processingRegion: "CN",
+        targetTenantId: "tenant-a",
+        assignClinicId: "clinic-a",
       },
     });
     expect(denied.statusCode).toBe(403);
@@ -148,6 +153,8 @@ describe("Platform Admin provider secrets", () => {
         vendor: "DEEPSEEK",
         apiKey: "synthetic-deepseek-key",
         processingRegion: "CN",
+        targetTenantId: "tenant-a",
+        assignClinicId: "clinic-a",
       },
     });
     expect(officialDeepSeek.statusCode).toBe(200);
@@ -171,11 +178,15 @@ describe("Platform Admin provider secrets", () => {
         apiKey: "synthetic-openai-key",
         processingRegion: "CN",
         endpoint: "https://api.openai.com/v1",
+        targetTenantId: "tenant-a",
+        assignClinicId: "clinic-a",
       },
     });
     expect(overseas.statusCode).toBe(409);
     expect(overseas.json().error.code).toBe("OVERSEAS_PROCESSING_FORBIDDEN");
-    expect(JSON.stringify(overseas.json())).not.toContain("synthetic-openai-key");
+    expect(JSON.stringify(overseas.json())).not.toContain(
+      "synthetic-openai-key",
+    );
 
     const mismatched = await app.inject({
       method: "POST",
@@ -188,6 +199,8 @@ describe("Platform Admin provider secrets", () => {
         apiKey: "synthetic-iflytek-key",
         apiSecret: "synthetic-iflytek-secret",
         processingRegion: "CN",
+        targetTenantId: "tenant-a",
+        assignClinicId: "clinic-a",
       },
     });
     expect(mismatched.statusCode).toBe(409);
@@ -214,6 +227,7 @@ describe("Platform Admin provider secrets", () => {
         apiKey: "synthetic-iflytek-key",
         apiSecret: "synthetic-iflytek-secret",
         processingRegion: "CN",
+        targetTenantId: "tenant-a",
         assignClinicId: "clinic-a",
       },
     });
@@ -246,5 +260,118 @@ describe("Platform Admin provider secrets", () => {
     expect(response.statusCode).toBe(403);
     expect(response.json().error.code).toBe("CLINICAL_ACCESS_FORBIDDEN");
     expect(search).not.toHaveBeenCalled();
+  });
+
+  it("provisions, verifies, activates, suspends and restores a clinic without trusting target scope headers", async () => {
+    const registry = new InMemoryPlatformClinicRegistry();
+    const app = buildApp({
+      principalResolver: resolverFor(platformAdminPrincipal()),
+      providerSecretCustody: new InMemoryProviderSecretCustody(),
+      providerSecretWrappingKeyHex: wrappingKeyHex,
+      platformClinicRegistry: registry,
+    });
+    apps.push(app);
+
+    const created = await app.inject({
+      method: "POST",
+      url: "/v1/platform-admin/tenants",
+      headers: { ...headers, "idempotency-key": "create-tenant-b" },
+      payload: {
+        tenantId: "tenant-b",
+        clinicId: "clinic-b",
+        tenantDisplayName: "合成租户 B",
+        clinicDisplayName: "合成诊所 B",
+        timezone: "Asia/Shanghai",
+      },
+    });
+    expect(created.statusCode).toBe(200);
+    expect(created.json().data.clinic.status).toBe("PENDING_CONFIGURATION");
+
+    const bound = await app.inject({
+      method: "POST",
+      url: "/v1/platform-admin/tenants/tenant-b/clinics/clinic-b/bindings",
+      headers,
+      payload: {
+        medplumOrganizationRef: "Organization/synthetic-b",
+        erpCompanyRef: "SYNTHETIC-B",
+        expectedVersion: 1,
+      },
+    });
+    expect(bound.statusCode).toBe(200);
+
+    const verified = await app.inject({
+      method: "POST",
+      url: "/v1/platform-admin/tenants/tenant-b/clinics/clinic-b/bindings/verify",
+      headers,
+      payload: {
+        expectedVersion: 2,
+        verificationNote: "synthetic binding check passed",
+      },
+    });
+    expect(verified.statusCode).toBe(200);
+    expect(verified.json().data.clinic.binding).toMatchObject({
+      provenance: "PLATFORM_VERIFIED",
+    });
+
+    const activated = await app.inject({
+      method: "POST",
+      url: "/v1/platform-admin/tenants/tenant-b/clinics/clinic-b/activate",
+      headers,
+      payload: { expectedVersion: 3, reason: "initial activation" },
+    });
+    expect(activated.json().data.clinic.status).toBe("ACTIVE");
+
+    const suspended = await app.inject({
+      method: "POST",
+      url: "/v1/platform-admin/tenants/tenant-b/clinics/clinic-b/suspend",
+      headers,
+      payload: { expectedVersion: 4, reason: "owner requested suspension" },
+    });
+    expect(suspended.json().data.clinic.status).toBe("SUSPENDED");
+
+    const restored = await app.inject({
+      method: "POST",
+      url: "/v1/platform-admin/tenants/tenant-b/clinics/clinic-b/restore",
+      headers,
+      payload: { expectedVersion: 5, reason: "owner approved restoration" },
+    });
+    expect(restored.json().data.clinic.status).toBe("ACTIVE");
+    expect(registry.auditEvents).toEqual([
+      "TENANT_PRIMARY_CLINIC_CREATED",
+      "CLINIC_EXTERNAL_BINDINGS_RECORDED",
+      "CLINIC_EXTERNAL_BINDINGS_VERIFIED",
+      "CLINIC_ACTIVATE",
+      "CLINIC_SUSPEND",
+      "CLINIC_RESTORE",
+    ]);
+  });
+
+  it("does not let forged scope headers activate an inactive platform role", async () => {
+    const app = buildApp({
+      principalResolver: resolverFor(
+        platformAdminPrincipal({
+          roleAssignments: [
+            {
+              role: "PLATFORM_ADMIN",
+              tenantId: "tenant-b",
+              clinicId: "clinic-b",
+              active: false,
+            },
+          ],
+        }),
+      ),
+      platformClinicRegistry: new InMemoryPlatformClinicRegistry(),
+    });
+    apps.push(app);
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/platform-admin/tenants",
+      headers: {
+        "x-tenant-id": "tenant-b",
+        "x-clinic-id": "clinic-b",
+      },
+    });
+    expect(response.statusCode).toBe(403);
+    expect(response.json().error.code).toBe("PLATFORM_ADMIN_ACCESS_FORBIDDEN");
   });
 });

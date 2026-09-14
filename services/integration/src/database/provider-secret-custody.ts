@@ -1,5 +1,9 @@
 import { createHash, randomUUID } from "node:crypto";
-import { sealProviderSecret } from "../domain/scribe-runtime-policy.js";
+import {
+  openProviderSecret,
+  parseProviderCredentialPayload,
+  sealProviderSecret,
+} from "../domain/scribe-runtime-policy.js";
 import type {
   AssignClinicCapabilityInput,
   ClinicCapabilityStatusView,
@@ -12,6 +16,7 @@ import type {
 import {
   ProviderSecretAuditWriteError,
   ProviderSecretConflictError,
+  ProviderCredentialUnavailableError,
 } from "../ports/provider-secret-custody.js";
 import type {
   SqlExecutor,
@@ -25,6 +30,7 @@ interface CapabilityJoinRow {
   version: number | null;
   updated_at: Date | string | null;
   platform_status: string | null;
+  encryption_context_version: number | null;
 }
 
 function asIso(value: Date | string | null | undefined): string | null {
@@ -45,10 +51,22 @@ function viewFromRow(
       updatedAt: null,
     };
   }
-  if (row.capability_status === "DISABLED" || row.platform_status !== "ACTIVE") {
+  if (
+    row.capability_status === "DISABLED" ||
+    row.platform_status !== "ACTIVE"
+  ) {
     return {
       kind,
       state: "DISABLED",
+      vendorDisplayName: row.display_name,
+      version: row.version,
+      updatedAt: asIso(row.updated_at),
+    };
+  }
+  if (row.encryption_context_version !== 1) {
+    return {
+      kind,
+      state: "DEGRADED",
       vendorDisplayName: row.display_name,
       version: row.version,
       updatedAt: asIso(row.updated_at),
@@ -97,10 +115,92 @@ export class PostgresProviderSecretCustody implements ProviderSecretCustody {
       : status.llmConfigured;
   }
 
+  async resolveAssignedCredential(input: {
+    tenantId: string;
+    clinicId: string;
+    kind: PutPlatformProviderSecretInput["kind"];
+    wrappingKeyHex: string;
+    actorId: string;
+    correlationId: string;
+  }) {
+    return this.database.transaction(async (transaction: SqlExecutor) => {
+      const result = await transaction.query<{
+        vendor: PutPlatformProviderSecretInput["vendor"];
+        version: number;
+        encryption_context_version: number;
+        secret_ciphertext: Buffer;
+        secret_iv: Buffer;
+        secret_auth_tag: Buffer;
+      }>(
+        `SELECT platform.vendor, platform.version,
+              platform.encryption_context_version,
+              platform.secret_ciphertext, platform.secret_iv,
+              platform.secret_auth_tag
+         FROM clinic_provider_capability assignment
+         JOIN platform_provider_secret platform
+           ON platform.id = assignment.platform_secret_id
+        WHERE assignment.tenant_id = $1 AND assignment.clinic_id = $2
+          AND assignment.secret_kind = $3
+          AND assignment.status = 'AVAILABLE'
+          AND platform.status = 'ACTIVE'
+          AND platform.tenant_id = assignment.tenant_id`,
+        [input.tenantId, input.clinicId, input.kind],
+      );
+      const row = result.rows[0];
+      if (!row) {
+        throw new ProviderCredentialUnavailableError(
+          "PROVIDER_CREDENTIAL_NOT_ASSIGNED",
+        );
+      }
+      let payload;
+      try {
+        if (row.encryption_context_version !== 1) {
+          throw new Error("Provider secret encryption context is obsolete");
+        }
+        const raw = openProviderSecret(
+          {
+            ciphertext: row.secret_ciphertext,
+            iv: row.secret_iv,
+            authTag: row.secret_auth_tag,
+          },
+          input.wrappingKeyHex,
+          {
+            tenantId: input.tenantId,
+            kind: input.kind,
+            vendor: row.vendor,
+            version: row.version,
+            encryptionContextVersion: 1,
+          },
+        );
+        payload = parseProviderCredentialPayload(raw);
+        if (!payload || payload.vendor !== row.vendor) {
+          throw new Error("Provider credential payload mismatch");
+        }
+      } catch {
+        throw new ProviderCredentialUnavailableError(
+          "PROVIDER_CREDENTIAL_UNSEAL_FAILED",
+        );
+      }
+      await this.writeAudit(transaction, {
+        tenantId: input.tenantId,
+        clinicId: input.clinicId,
+        eventType: "PROVIDER_SECRET_RUNTIME_RESOLVED",
+        actorId: input.actorId,
+        subjectRef: `${input.kind}:${row.version}`,
+        correlationId: input.correlationId,
+      });
+      return {
+        kind: input.kind,
+        vendor: row.vendor,
+        version: row.version,
+        payload,
+      };
+    });
+  }
+
   async putPlatformSecret(
     input: PutPlatformProviderSecretInput,
   ): Promise<PutProviderSecretResult> {
-    const sealed = sealProviderSecret(input.payload, input.wrappingKeyHex);
     return this.database.transaction(async (transaction: SqlExecutor) => {
       const current = await transaction.query<{
         id: string;
@@ -113,18 +213,26 @@ export class PostgresProviderSecretCustody implements ProviderSecretCustody {
       );
       const version = (current.rows[0]?.version ?? 0) + 1;
       const secretId = current.rows[0]?.id ?? randomUUID();
+      const sealed = sealProviderSecret(input.payload, input.wrappingKeyHex, {
+        tenantId: input.tenantId,
+        kind: input.kind,
+        vendor: input.vendor,
+        version,
+        encryptionContextVersion: 1,
+      });
       await transaction.query(
         `INSERT INTO platform_provider_secret (
            id, tenant_id, secret_kind, vendor, display_name, processing_region,
            secret_ciphertext, secret_iv, secret_auth_tag, version, status,
-           actor_id, correlation_id
-         ) VALUES ($1, $2, $3, $4, $5, 'CN', $6, $7, $8, $9, 'ACTIVE', $10, $11)
+           actor_id, correlation_id, encryption_context_version
+         ) VALUES ($1, $2, $3, $4, $5, 'CN', $6, $7, $8, $9, 'ACTIVE', $10, $11, 1)
          ON CONFLICT (tenant_id, secret_kind) DO UPDATE SET
            vendor = EXCLUDED.vendor,
            display_name = EXCLUDED.display_name,
            secret_ciphertext = EXCLUDED.secret_ciphertext,
            secret_iv = EXCLUDED.secret_iv,
            secret_auth_tag = EXCLUDED.secret_auth_tag,
+           encryption_context_version = 1,
            version = EXCLUDED.version,
            status = 'ACTIVE',
            actor_id = EXCLUDED.actor_id,
@@ -229,6 +337,46 @@ export class PostgresProviderSecretCustody implements ProviderSecretCustody {
     });
   }
 
+  async setClinicCapabilityEnabled(
+    input: AssignClinicCapabilityInput & { enabled: boolean },
+  ): Promise<ClinicCapabilityStatusView> {
+    return this.database.transaction(async (transaction: SqlExecutor) => {
+      const updated = await transaction.query(
+        `UPDATE clinic_provider_capability
+            SET status = $4, actor_id = $5, correlation_id = $6,
+                assigned_at = CURRENT_TIMESTAMP
+          WHERE tenant_id = $1 AND clinic_id = $2 AND secret_kind = $3
+          RETURNING platform_secret_id`,
+        [
+          input.tenantId,
+          input.clinicId,
+          input.kind,
+          input.enabled ? "AVAILABLE" : "DISABLED",
+          input.actorId,
+          input.correlationId,
+        ],
+      );
+      if (!updated.rows[0]) {
+        throw new ProviderSecretConflictError("CLINIC_CAPABILITY_NOT_ASSIGNED");
+      }
+      await this.writeAudit(transaction, {
+        tenantId: input.tenantId,
+        clinicId: input.clinicId,
+        eventType: input.enabled
+          ? "CLINIC_CAPABILITY_RESTORED"
+          : "CLINIC_CAPABILITY_DISABLED",
+        actorId: input.actorId,
+        subjectRef: input.kind,
+        correlationId: input.correlationId,
+      });
+      const rows = await this.loadCapabilityRows(input, transaction);
+      return viewFromRow(
+        input.kind,
+        rows.find((row) => row.secret_kind === input.kind),
+      );
+    });
+  }
+
   async listPlatformClinics(input: {
     tenantId: string;
     clinicIds: readonly string[];
@@ -278,7 +426,8 @@ export class PostgresProviderSecretCustody implements ProviderSecretCustody {
          platform.display_name,
          platform.version,
          platform.created_at AS updated_at,
-         platform.status AS platform_status
+         platform.status AS platform_status,
+         platform.encryption_context_version
        FROM (VALUES ('ASR_TRANSCRIPTION'), ('LLM_NOTE_DRAFT')) AS kind(secret_kind)
        LEFT JOIN clinic_provider_capability assignment
          ON assignment.tenant_id = $1

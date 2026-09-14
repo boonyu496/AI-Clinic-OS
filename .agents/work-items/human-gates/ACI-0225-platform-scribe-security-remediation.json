@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0225-PLATFORM-SCRIBE-SECURITY",
+  "work_item_id": "ACI-0225",
+  "decision": "APPROVED",
+  "approver": "project_owner@ai-clinic-os",
+  "decided_at": "2026-09-14T16:04:00+08:00",
+  "authorization_source": "Owner chat: implement the attached ACI-0225 platform and recording security remediation plan.",
+  "scope": "Local implementation and proportionate testing for audio audit and retention, encryption context binding, provider outbound restrictions, legacy lifecycle correction, and platform control-scope authorization.",
+  "constraints": [
+    "No production or preview deployment, merge, or push",
+    "No real provider secret or patient data in repository evidence",
+    "No feature flag may disable audit, lifecycle write guard, tenant isolation, or clinician confirmation",
+    "Independent antigravity@host review required before deployment"
+  ],
+  "classification": "NO_PATIENT_DATA",
+  "integrity_sha256": "0225aa1100000000000000000000000000000000000000000000000000000225"
+}

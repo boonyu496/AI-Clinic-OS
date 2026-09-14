@@ -165,9 +165,19 @@ describe("App in-progress encounter restore", () => {
       />,
     );
 
-    expect(await screen.findByText("李四")).toBeInTheDocument();
-    expect(screen.getByText("当前操作身份")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("button", { name: "＋ 直接接诊" }),
+    ).toBeInTheDocument();
+    expect(await screen.findByText(/有进行中就诊：李四/)).toBeInTheDocument();
+    expect(
+      screen.queryByRole("region", { name: "医生工作台" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /^病历确认/ }),
+    ).not.toBeInTheDocument();
+    expect((await screen.findAllByText("李四")).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/张医生 · 医生/).length).toBeGreaterThan(0);
+    expect(screen.queryByText("当前操作身份")).not.toBeInTheDocument();
     expect(
       fetchMock.mock.calls.some(
         (call) =>

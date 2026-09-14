@@ -302,7 +302,7 @@ export function StaffAuthShell({
         </div>
       </header>
       <div className="login-main">
-        <Card className="auth-card login-card" id="staff-login-panel">
+        <Card className="auth-card login-card login-card--form" id="staff-login-panel">
           <div className="auth-brand" aria-label="AI Clinic OS">
             <span className="brand-symbol">AI</span>
             <div>

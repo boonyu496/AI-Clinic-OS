@@ -47,6 +47,10 @@ ACI-0199 诊所管理转写运行时使用独立 append-only `clinic_scribe_runt
 
 ACI-0211 平台密钥审计：`PROVIDER_SECRET_CONFIGURED` 的 actor_role 必须是 `PLATFORM_ADMIN`。同一表追加 `CLINIC_CAPABILITY_ASSIGNED` 与 `PLATFORM_CLINIC_DIRECTORY_VIEWED`。记录租户/诊所、kind、version、结果与引用哈希；不得保存 secret bytes、测试输入或患者对象。审计失败时写操作必须回滚并 503。平台管理员查看诊所目录不是临床敏感读，但仍须记录 `PLATFORM_CLINIC_DIRECTORY_VIEWED` 且不得带患者标识。
 
+ACI-0224 平台诊所生命周期使用 append-only `platform_clinic_lifecycle_audit_event`，事件至少包括 `TENANT_PRIMARY_CLINIC_CREATED`、`CLINIC_EXTERNAL_BINDINGS_RECORDED`、`CLINIC_EXTERNAL_BINDINGS_VERIFIED`、`CLINIC_ACTIVATE`、`CLINIC_SUSPEND`、`CLINIC_RESTORE` 与 `PLATFORM_CLINIC_DIRECTORY_VIEWED`。停用/恢复原因和核验说明只保存哈希引用，不写密钥、外部凭据、患者或经营明细。能力停用/恢复继续写 `clinic_scribe_runtime_audit_event` 的 `CLINIC_CAPABILITY_DISABLED` / `CLINIC_CAPABILITY_RESTORED`；运行时解封只写 `PROVIDER_SECRET_RUNTIME_RESOLVED` 的 kind/version 引用，不写 secret bytes。任一必需审计失败时事务回滚并 503。
+
+ACI-0225 追加 `SESSION_AUDIO_UPLOADED`、`STORAGE_DELETE_RETRY_CLAIMED` 与 `CLINIC_LEGACY_BACKFILLED`。音频上传密文更新和成功审计必须同一 transaction；失败不得留下未审计音频。删除失败先写 `DELETION_PENDING`，后续 worker claim/retry 仍只记录稳定 failure code、汇总计数与 correlation ID。0039 把 0038 legacy 行改为 `LEGACY_UNVERIFIED`、清空伪造核验时间并追加迁移审计；不得把迁移回填表示成人工核验。
+
 ACI-0212 会话恢复：`SESSION_ISSUED` 与 `SELF_LOGOUT` 既有身份生命周期审计保持 append-only。恢复 cookie 只保存令牌哈希。普通日志不得记录 Cookie 值、access token 或 refresh token。
 
 ACI-0213 处方安全事实快照：草稿评估仍写既有处方安全评估审计（`requestHash` 为草稿 content hash，`resultHash` 为评估结果 hash）。快照只作为签方证据绑定在 `prescription_draft`；审计不得写入过敏物质、出生日期原文、诊断编码列表、快照 JSON 或评估 findings 正文。安全审计失败必须 `503 PRESCRIPTION_SAFETY_AUDIT_FAILED` 且不绑定可用于签方的结果。

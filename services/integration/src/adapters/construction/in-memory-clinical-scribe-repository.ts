@@ -253,8 +253,9 @@ export class InMemoryClinicalScribeRepository implements ClinicalScribeRepositor
     const due = [...this.sessions.values()]
       .filter(
         (session) =>
-          session.storageState === "READY" &&
-          session.expiresAt <= input.occurredAt,
+          (session.storageState === "READY" &&
+            session.expiresAt <= input.occurredAt) ||
+          session.storageState === "DELETION_PENDING",
       )
       .sort((left, right) => left.expiresAt.localeCompare(right.expiresAt))
       .slice(0, input.limit);

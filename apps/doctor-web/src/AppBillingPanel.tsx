@@ -61,10 +61,12 @@ function todayDate(): string {
 export function BillingPanel({
   encounterId,
   onBillingStateChange,
+  embedded = false,
 }: {
   encounterId?: string | undefined;
   onBillingStateChange?:
     ((state: BillingWorkflowDisplayState) => void) | undefined;
+  embedded?: boolean;
 }) {
   const [state, setState] = useState<
     "loading" | "unconfigured" | "configured" | "error"
@@ -149,7 +151,18 @@ export function BillingPanel({
     charge && charge.status === "POSTED" && charge.paidTotalMinor > 0;
 
   return (
-    <section aria-label="经营收费" className="billing-shell-page">
+    <section
+      aria-label={embedded ? "收费单据" : "经营收费"}
+      className={embedded ? "billing-embedded" : "billing-shell-page"}
+    >
+      {embedded ? (
+        <header className="billing-card__header">
+          <h3>收费单据</h3>
+          <StatusBadge tone={state === "configured" ? "success" : "neutral"}>
+            {state === "configured" ? "收费单据" : "仅查看"}
+          </StatusBadge>
+        </header>
+      ) : (
       <header className="page-heading">
         <div>
           <p className="eyebrow">经营信息参考</p>
@@ -164,6 +177,7 @@ export function BillingPanel({
           {state === "configured" ? "收费单据" : "仅查看"}
         </StatusBadge>
       </header>
+      )}
 
       <Card title="经营收费来源状态">
         <div className="empty-state empty-state--compact">

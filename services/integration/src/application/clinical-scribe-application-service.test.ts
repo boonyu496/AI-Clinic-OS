@@ -236,6 +236,51 @@ describe("ClinicalScribeApplicationService", () => {
     });
   });
 
+  it("fails closed on upload audit failure and replays a successful upload", async () => {
+    const { storage, service } = fixture();
+    const started = await service.startSession({
+      ...identity,
+      idempotencyKey: "start-key-0001",
+      consent,
+    });
+    await service.transitionSession({
+      ...identity,
+      sessionId: started.session.id,
+      action: "STOP",
+      expectedVersion: 1,
+      idempotencyKey: "stop-key-0001",
+    });
+    const before = Buffer.from(
+      storage.inspectEncryptedContainer(started.session.storageObjectRef)
+        .ciphertext,
+    );
+    const upload = {
+      ...identity,
+      sessionId: started.session.id,
+      idempotencyKey: "audio-upload-key-0001",
+      bytes: new Uint8Array([1, 2, 3]),
+      contentType: "audio/webm",
+      fileName: "session.webm",
+    };
+    storage.failAudit = true;
+    await expect(service.uploadSessionAudio(upload)).rejects.toMatchObject({
+      statusCode: 503,
+      code: "CLINICAL_SCRIBE_AUDIT_UNAVAILABLE",
+    });
+    expect(
+      storage.inspectEncryptedContainer(started.session.storageObjectRef)
+        .ciphertext,
+    ).toEqual(before);
+    storage.failAudit = false;
+    await expect(service.uploadSessionAudio(upload)).resolves.toEqual({
+      replayed: false,
+    });
+    await expect(service.uploadSessionAudio(upload)).resolves.toEqual({
+      replayed: true,
+    });
+    expect(storage.uploadAuditEvents).toHaveLength(1);
+  });
+
   it("deletes the encrypted container when consent is withdrawn", async () => {
     const { repository, storage, service } = fixture();
     const started = await service.startSession({
@@ -347,6 +392,10 @@ describe("ClinicalScribeApplicationService", () => {
         failureCode: "CLINICAL_SCRIBE_RETENTION_DELETE_FAILED",
       }),
     );
+    storage.failDelete = false;
+    await expect(
+      service.deleteExpiredSessions({ correlationId: "retention-run-3" }),
+    ).resolves.toEqual({ claimed: 1, deleted: 1, pending: 0 });
   });
 
   it("rejects active audio deletion while recording is active", async () => {

@@ -620,7 +620,9 @@ function parseWorkspaceRole(value: unknown): StaffWorkspaceRole | null {
   );
 }
 
-export async function createStaffSession(mfaCode?: string): Promise<StaffSessionView> {
+export async function createStaffSession(
+  mfaCode?: string,
+): Promise<StaffSessionView> {
   const response = await apiRequest<{
     data: {
       sessionId: string;
@@ -782,10 +784,7 @@ export async function getDrug(drugId: string): Promise<DrugCatalogItem> {
 }
 
 export type DrugErpMappingOutcome =
-  | "UNIQUE"
-  | "NOT_MAPPED"
-  | "INACTIVE"
-  | "AMBIGUOUS";
+  "UNIQUE" | "NOT_MAPPED" | "INACTIVE" | "AMBIGUOUS";
 
 export interface DrugErpMapping {
   id: string;
@@ -835,13 +834,7 @@ export async function confirmClinicDrugErpMapping(input: {
   specification: string;
   baseStockUnit: string;
   dispensingUnit:
-    | "tablet"
-    | "capsule"
-    | "drop"
-    | "puff"
-    | "mL"
-    | "patch"
-    | "unit";
+    "tablet" | "capsule" | "drop" | "puff" | "mL" | "patch" | "unit";
   unitConversionVersion: string;
   humanConfirmedUniqueMapping: true;
 }): Promise<DrugErpMapping> {
@@ -1131,12 +1124,10 @@ export async function getWorkspaceCapabilityScope(): Promise<WorkspaceCapability
 }
 
 export type ClinicProviderSecretKind = "ASR_TRANSCRIPTION" | "LLM_NOTE_DRAFT";
-export type PlatformProviderVendor = "IFLYTEK" | "DEEPSEEK" | "OPENAI_COMPATIBLE";
+export type PlatformProviderVendor =
+  "IFLYTEK" | "DEEPSEEK" | "OPENAI_COMPATIBLE";
 export type ClinicCapabilityState =
-  | "AVAILABLE"
-  | "UNAVAILABLE"
-  | "DEGRADED"
-  | "DISABLED";
+  "AVAILABLE" | "UNAVAILABLE" | "DEGRADED" | "DISABLED";
 
 export interface ClinicCapabilityStatusView {
   kind: ClinicProviderSecretKind;
@@ -1144,6 +1135,29 @@ export interface ClinicCapabilityStatusView {
   vendorDisplayName: string | null;
   version: number | null;
   updatedAt: string | null;
+}
+
+export type PlatformClinicStatus =
+  "PENDING_CONFIGURATION" | "ACTIVE" | "SUSPENDED";
+
+export interface PlatformClinicRecord {
+  tenantId: string;
+  clinicId: string;
+  tenantDisplayName: string;
+  clinicDisplayName: string;
+  timezone: string;
+  status: PlatformClinicStatus;
+  statusVersion: number;
+  binding: {
+    medplumOrganizationRef: string | null;
+    erpCompanyRef: string | null;
+    verifiedAt: string | null;
+    provenance:
+      "PLATFORM_MANAGED_UNVERIFIED" | "PLATFORM_VERIFIED" | "LEGACY_UNVERIFIED";
+  };
+  suspensionReason: string | null;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface ClinicScribeRuntimeStatus {
@@ -1172,7 +1186,8 @@ export async function putPlatformProviderSecret(input: {
   apiKey?: string;
   apiSecret?: string;
   model?: string;
-  assignClinicId?: string;
+  targetTenantId: string;
+  assignClinicId: string;
 }): Promise<{
   kind: ClinicProviderSecretKind;
   vendor: PlatformProviderVendor;
@@ -1217,6 +1232,165 @@ export async function getPlatformClinics(): Promise<
     };
   }>("/v1/platform-admin/clinics");
   return response.data.clinics;
+}
+
+export async function getPlatformTenantClinics(): Promise<
+  PlatformClinicRecord[]
+> {
+  const response = await apiRequest<{
+    data: { clinics: PlatformClinicRecord[] };
+  }>("/v1/platform-admin/tenants");
+  return response.data.clinics;
+}
+
+export async function createPlatformTenantClinic(input: {
+  tenantId: string;
+  clinicId: string;
+  tenantDisplayName: string;
+  clinicDisplayName: string;
+  timezone: string;
+  idempotencyKey: string;
+}): Promise<{ clinic: PlatformClinicRecord; replayed: boolean }> {
+  const response = await apiRequest<{
+    data: { clinic: PlatformClinicRecord; replayed: boolean };
+  }>("/v1/platform-admin/tenants", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": input.idempotencyKey,
+    },
+    body: JSON.stringify({
+      tenantId: input.tenantId,
+      clinicId: input.clinicId,
+      tenantDisplayName: input.tenantDisplayName,
+      clinicDisplayName: input.clinicDisplayName,
+      timezone: input.timezone,
+    }),
+  });
+  return response.data;
+}
+
+export async function bindPlatformClinicExternalSystems(input: {
+  tenantId: string;
+  clinicId: string;
+  medplumOrganizationRef: string;
+  erpCompanyRef: string;
+  expectedVersion: number;
+}): Promise<PlatformClinicRecord> {
+  const response = await apiRequest<{
+    data: { clinic: PlatformClinicRecord };
+  }>(
+    `/v1/platform-admin/tenants/${encodeURIComponent(input.tenantId)}/clinics/${encodeURIComponent(input.clinicId)}/bindings`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        medplumOrganizationRef: input.medplumOrganizationRef,
+        erpCompanyRef: input.erpCompanyRef,
+        expectedVersion: input.expectedVersion,
+      }),
+    },
+  );
+  return response.data.clinic;
+}
+
+export async function verifyPlatformClinicBindings(input: {
+  tenantId: string;
+  clinicId: string;
+  expectedVersion: number;
+  verificationNote: string;
+}): Promise<PlatformClinicRecord> {
+  const response = await apiRequest<{
+    data: { clinic: PlatformClinicRecord };
+  }>(
+    `/v1/platform-admin/tenants/${encodeURIComponent(input.tenantId)}/clinics/${encodeURIComponent(input.clinicId)}/bindings/verify`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        expectedVersion: input.expectedVersion,
+        verificationNote: input.verificationNote,
+      }),
+    },
+  );
+  return response.data.clinic;
+}
+
+export async function transitionPlatformClinic(input: {
+  tenantId: string;
+  clinicId: string;
+  transition: "activate" | "suspend" | "restore";
+  expectedVersion: number;
+  reason: string;
+}): Promise<PlatformClinicRecord> {
+  const response = await apiRequest<{
+    data: { clinic: PlatformClinicRecord };
+  }>(
+    `/v1/platform-admin/tenants/${encodeURIComponent(input.tenantId)}/clinics/${encodeURIComponent(input.clinicId)}/${input.transition}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        expectedVersion: input.expectedVersion,
+        reason: input.reason,
+      }),
+    },
+  );
+  return response.data.clinic;
+}
+
+export async function assignPlatformClinicCapability(input: {
+  tenantId: string;
+  clinicId: string;
+  kind: ClinicProviderSecretKind;
+}): Promise<ClinicCapabilityStatusView> {
+  const response = await apiRequest<{
+    data: ClinicCapabilityStatusView;
+  }>(
+    `/v1/platform-admin/tenants/${encodeURIComponent(input.tenantId)}/clinics/${encodeURIComponent(input.clinicId)}/capabilities`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kind: input.kind }),
+    },
+  );
+  return response.data;
+}
+
+export async function getPlatformClinicCapabilityStatus(input: {
+  tenantId: string;
+  clinicId: string;
+}): Promise<{
+  asrConfigured: boolean;
+  llmConfigured: boolean;
+  asr: ClinicCapabilityStatusView;
+  llm: ClinicCapabilityStatusView;
+}> {
+  const response = await apiRequest<{
+    data: {
+      asrConfigured: boolean;
+      llmConfigured: boolean;
+      asr: ClinicCapabilityStatusView;
+      llm: ClinicCapabilityStatusView;
+    };
+  }>(
+    `/v1/platform-admin/tenants/${encodeURIComponent(input.tenantId)}/clinics/${encodeURIComponent(input.clinicId)}/capabilities`,
+  );
+  return response.data;
+}
+
+export async function setPlatformClinicCapabilityEnabled(input: {
+  tenantId: string;
+  clinicId: string;
+  kind: ClinicProviderSecretKind;
+  enabled: boolean;
+}): Promise<ClinicCapabilityStatusView> {
+  const operation = input.enabled ? "restore" : "disable";
+  const response = await apiRequest<{ data: ClinicCapabilityStatusView }>(
+    `/v1/platform-admin/tenants/${encodeURIComponent(input.tenantId)}/clinics/${encodeURIComponent(input.clinicId)}/capabilities/${input.kind}/${operation}`,
+    { method: "POST" },
+  );
+  return response.data;
 }
 
 export async function registerClinicScribeConsentMaterial(input: {
@@ -1433,6 +1607,44 @@ export async function deleteClinicalScribeAudio(input: {
     },
   );
   return response.data.session;
+}
+
+export async function uploadClinicalScribeAudio(input: {
+  encounterId: string;
+  sessionId: string;
+  blob: Blob;
+  fileName: string;
+  idempotencyKey: string;
+}): Promise<void> {
+  const base64 = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.addEventListener("load", () => {
+      const result = String(reader.result);
+      const separator = result.indexOf(",");
+      if (separator < 0) {
+        reject(new Error("录音编码失败。"));
+        return;
+      }
+      resolve(result.slice(separator + 1));
+    });
+    reader.addEventListener("error", () => reject(new Error("录音读取失败。")));
+    reader.readAsDataURL(input.blob);
+  });
+  await apiRequest(
+    `/v1/encounters/${encodeURIComponent(input.encounterId)}/clinical-scribe/sessions/${encodeURIComponent(input.sessionId)}/audio`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": input.idempotencyKey,
+      },
+      body: JSON.stringify({
+        contentType: input.blob.type || "audio/webm",
+        fileName: input.fileName,
+        base64,
+      }),
+    },
+  );
 }
 
 export async function getClinicalScribeTranscript(
@@ -2065,13 +2277,7 @@ export interface PrescriptionLineInput {
   durationDays: string;
   totalQuantity: string;
   dispensingUnit:
-    | "tablet"
-    | "capsule"
-    | "drop"
-    | "puff"
-    | "mL"
-    | "patch"
-    | "unit";
+    "tablet" | "capsule" | "drop" | "puff" | "mL" | "patch" | "unit";
   dispensingUnitLabel?: string;
 }
 

@@ -1,5 +1,8 @@
 import type { FastifyRequest } from "fastify";
-import type { AuthorizationAction } from "../domain/authorization-actions.js";
+import {
+  authorizationActionDefinition,
+  type AuthorizationAction,
+} from "../domain/authorization-actions.js";
 import type {
   AuthenticatedPrincipal,
   ResourceScope,
@@ -66,4 +69,43 @@ export async function authorizeProtectedRequest(
     throw new AppError(403, input.forbiddenCode, input.forbiddenMessage, false);
   }
   return { principal, scope };
+}
+
+export async function authorizePlatformRequest(
+  request: FastifyRequest,
+  options: AuthorizationGuardOptions,
+  input: {
+    action: AuthorizationAction;
+    identityUnconfiguredCode: string;
+    identityUnconfiguredMessage: string;
+    authorizationUnconfiguredCode: string;
+    authorizationUnconfiguredMessage: string;
+    forbiddenCode: string;
+    forbiddenMessage: string;
+  },
+): Promise<{ principal: AuthenticatedPrincipal }> {
+  if (
+    authorizationActionDefinition(input.action).resourceKind !==
+    "PLATFORM_OPERATIONS"
+  ) {
+    throw new AppError(403, input.forbiddenCode, input.forbiddenMessage, false);
+  }
+  const principalResolver = requireConfigured(
+    options.principalResolver,
+    input.identityUnconfiguredCode,
+    input.identityUnconfiguredMessage,
+  );
+  requireConfigured(
+    options.authorizationService,
+    input.authorizationUnconfiguredCode,
+    input.authorizationUnconfiguredMessage,
+  );
+  const principal = await principalResolver.resolve(request);
+  const activePlatformRole = principal.roleAssignments.some(
+    (assignment) => assignment.active && assignment.role === "PLATFORM_ADMIN",
+  );
+  if (!activePlatformRole) {
+    throw new AppError(403, input.forbiddenCode, input.forbiddenMessage, false);
+  }
+  return { principal };
 }

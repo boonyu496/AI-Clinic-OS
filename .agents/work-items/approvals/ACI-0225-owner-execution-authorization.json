@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI-0225-EXEC-20260914",
+  "work_item_id": "ACI-0225",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-14T16:04:00+08:00",
+  "authorization_source": "Owner accepted and ordered implementation of the attached ACI-0225 remediation plan.",
+  "owner_instruction_summary": "Implement all existing plan todos, do not edit the plan, then hand off to Antigravity for review.",
+  "scope": "ACI-0225 local implementation, tests, and isolated PostgreSQL migration lab.",
+  "authorized_actions": [
+    "repair clinical scribe audio upload audit and retention reconciliation",
+    "bind provider secrets and audio ciphertext to authenticated encryption context",
+    "restrict provider outbound endpoints and redirects",
+    "correct legacy lifecycle provenance and platform control-scope authorization",
+    "run local tests and an isolated PostgreSQL migration lab"
+  ],
+  "not_authorized": [
+    "production or preview deployment",
+    "merge or push",
+    "real patient data or real provider secrets",
+    "implementer final acceptance"
+  ],
+  "final_acceptance_gate": "Independent review by antigravity@host.",
+  "integrity_sha256": "0225aa1200000000000000000000000000000000000000000000000000000225"
+}

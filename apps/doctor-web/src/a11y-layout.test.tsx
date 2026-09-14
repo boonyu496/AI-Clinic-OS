@@ -125,6 +125,24 @@ describe("Doctor Web accessibility layout contract", () => {
     expect(styles).toContain("white-space: normal");
   });
 
+  it("keeps the V2 visit stepper and note actions sticky so scroll does not cover them", () => {
+    expect(styles).toMatch(/\.visit-stepper-wrap\s*\{[^}]*position:\s*sticky/m);
+    expect(styles).toMatch(/\.visit-action-bar\s*\{[^}]*position:\s*sticky/m);
+    expect(styles).toMatch(/\.visit-action-bar\s*\{[^}]*bottom:\s*0/m);
+    expect(styles).toMatch(/\.visit-action-bar\s*\{[^}]*grid-area:\s*footer/m);
+    expect(styles).toContain(
+      "grid-template-columns: minmax(0, 2.2fr) minmax(280px, 1fr)",
+    );
+    expect(styles).toMatch(
+      /\.visit-patient-strip\s*\{[^}]*grid-template-columns:\s*auto minmax\(0, 1fr\) auto/m,
+    );
+    expect(styles).toContain(".visit-vitals-grid");
+    expect(styles).toContain(".visit-safety-list");
+    expect(styles).toContain(".visit-rail__extras");
+    expect(styles).toMatch(/\.visit-screen\s*\{[^}]*overflow:\s*hidden/m);
+    expect(styles).toMatch(/\.visit-workspace\s*\{[^}]*overflow:\s*hidden/m);
+  });
+
   it.each(FONT_TIERS)(
     "applies the $px px tier without clipping visit, suggestion or prescription surfaces",
     (tier) => {

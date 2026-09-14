@@ -3,6 +3,9 @@ import { PlatformProviderSecretsPanel } from "../AppPlatformProviderSecretsPanel
 import type { ClinicalReadiness } from "./ui-helpers";
 import type { WorkspaceNavItem } from "./workspace-model";
 import { FoundationStatus } from "./clinical-readiness";
+import { useState } from "react";
+import type { PlatformClinicRecord } from "../api/clinic-api";
+import { PlatformClinicDirectoryPanel } from "./PlatformClinicDirectoryPanel";
 
 export function PlatformAdminWorkspaceView({
   activeNav,
@@ -11,21 +14,34 @@ export function PlatformAdminWorkspaceView({
   activeNav: WorkspaceNavItem;
   readiness: ClinicalReadiness;
 }) {
+  const [selectedClinic, setSelectedClinic] = useState<PlatformClinicRecord>();
+  if (activeNav === "诊所管理") {
+    return (
+      <PlatformClinicDirectoryPanel
+        {...(selectedClinic ? { selectedClinic } : {})}
+        onSelectClinic={setSelectedClinic}
+      />
+    );
+  }
   if (activeNav === "密钥与能力") {
-    return <PlatformProviderSecretsPanel />;
+    return (
+      <PlatformProviderSecretsPanel
+        {...(selectedClinic ? { selectedClinic } : {})}
+      />
+    );
   }
   if (activeNav === "审计追踪") {
     return (
       <section aria-label="只读审计追踪">
         <header className="page-heading">
           <div>
-            <p className="eyebrow">Read-only audit</p>
+            <p className="eyebrow">只读审计</p>
             <h2>只读审计追踪日志扫描</h2>
             <p>
               平台管理员不得查看患者病历或签发处方。审计访问本身必须可审计。
             </p>
           </div>
-          <StatusBadge tone="neutral">PROTECTED_SHELL</StatusBadge>
+          <StatusBadge tone="neutral">受保护外壳</StatusBadge>
         </header>
         <Card title="审计扫描">
           <div className="empty-state empty-state--compact">
@@ -44,11 +60,11 @@ export function PlatformAdminWorkspaceView({
       <section aria-label="系统备份状态">
         <header className="page-heading">
           <div>
-            <p className="eyebrow">Backup status</p>
+            <p className="eyebrow">备份状态</p>
             <h2>系统备份状态</h2>
             <p>备份状态不是临床记录，也不是经营对账结果。</p>
           </div>
-          <StatusBadge tone="neutral">NOT_SYSTEM_OF_RECORD</StatusBadge>
+          <StatusBadge tone="neutral">非事实源</StatusBadge>
         </header>
         <Card title="备份读取">
           <div className="empty-state empty-state--compact">
@@ -64,7 +80,7 @@ export function PlatformAdminWorkspaceView({
     <section aria-label="服务就绪探针">
       <header className="page-heading">
         <div>
-          <p className="eyebrow">Platform probe</p>
+          <p className="eyebrow">平台探针</p>
           <h2>服务就绪探针</h2>
           <p>
             只报告工作台能否继续手工流程。就绪不等于生产可用，也不包含患者数据。

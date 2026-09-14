@@ -8,6 +8,12 @@
 
 本路线图只给出推荐顺序。执行者仍须按 AI-ONDUTY.md → 受控工单与 Task Handoff → 本文件 → 交付计划的真相链重新核对。
 
+## 2026-09-14 所有者新增方向：融合版 V2 全量 UI 还原
+
+所有者已明确要求以 Figma「融合版 v2」替换全部员工端 UI，并要求编写 Cursor 执行规范。执行入口为根目录 [CURSOR-FIGMA-V2-EXECUTION-SPEC.md](../../CURSOR-FIGMA-V2-EXECUTION-SPEC.md)，全量台账为 [FIGMA-V2-COVERAGE.csv](./FIGMA-V2-COVERAGE.csv)。本条取代上一轮「只先核对/还原 04 医生接诊」的范围建议；旧计划中的管理员视觉后置不得用于排除本次全量范围。
+
+当前已登记 ACI-0219～0223 受控工单。ACI-0219～0223 均为本地 UI 结构候选（`AWAITING_VALIDATION`）。全量状态持续 `PARTIAL`：独立复核为 PARTIAL CANDIDATE 退回。F-01 登录墙仍阻塞 42 个 `PENDING_READ` node；F-02 叠加差异图 NOT_RUN（04 PNG 已不在磁盘）；F-04 不得升到 `VISUAL_CHECKED`。2026-09-14 所有者授权将 03/04 拆分构建发布到合成预览站 `https://clinic-preview.boonai.cn/`（`index-UB1vVbOY.js` / `index-Ct-r13Pa.css`，release `v2-home-visit-split-20260914`）。这是 `DEPLOYED_PREVIEW`，不是像素验收、不是 `PRODUCTION-READY`、不是实施者最终验收。下方旧任务裁决保留为既有记录，不能覆盖本次所有者的新 UI 范围要求。
+
 ## 当前裁决
 
 1. ACI-0183、ACI-0184 已独立复核、所有者最终验收并本地 fast-forward 合入 ce43494。

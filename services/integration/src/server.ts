@@ -3,6 +3,7 @@ import { Pool } from "pg";
 import { DeepSeekProviderAdapter } from "./adapters/deepseek/deepseek-provider-adapter.js";
 import { createMedplumClinicalGateway } from "./adapters/medplum/medplum-clinical-gateway.js";
 import { AiDraftApplicationService } from "./application/ai-draft-application-service.js";
+import { ClinicalScribeApplicationService } from "./application/clinical-scribe-application-service.js";
 import { ClinicalWriteReconciler } from "./application/clinical-write-reconciler.js";
 import { FixedDevelopmentPrincipalResolver } from "./adapters/construction/fixed-principal-resolver.js";
 import { IdentityDomainPrincipalResolver } from "./adapters/construction/identity-domain-principal-resolver.js";
@@ -44,6 +45,11 @@ import { PostgresFollowUpAuditRepository } from "./database/follow-up-audit-repo
 import { PostgresInventoryReminderAuditRepository } from "./database/inventory-reminder-audit-repository.js";
 import { AuditedPrincipalResolver } from "./adapters/construction/audited-principal-resolver.js";
 import { selectRuntimeResolver } from "./runtime-resolver-selection.js";
+import { PostgresPlatformClinicRegistry } from "./database/platform-clinic-registry.js";
+import { PostgresClinicalScribeRepository } from "./database/clinical-scribe-repository.js";
+import { PostgresClinicalScribeTranscriptRepository } from "./database/clinical-scribe-transcript-repository.js";
+import { PostgresClinicalScribeAudioStorage } from "./database/clinical-scribe-audio-storage.js";
+import { CustodiedClinicalScribeProviderRuntime } from "./application/clinical-scribe-provider-runtime.js";
 
 const environment = parseEnvironment(process.env);
 const clinicalGateway =
@@ -97,6 +103,46 @@ const providerSecretCustody = databaseDependencies
 const scribeConsentMaterialStore = databaseDependencies
   ? new PostgresScribeConsentMaterialStore(databaseDependencies.database)
   : undefined;
+const platformClinicRegistry = databaseDependencies
+  ? new PostgresPlatformClinicRegistry(databaseDependencies.database)
+  : undefined;
+const clinicalScribeRepository = databaseDependencies
+  ? new PostgresClinicalScribeRepository(databaseDependencies.database)
+  : undefined;
+const clinicalScribeTranscriptRepository = databaseDependencies
+  ? new PostgresClinicalScribeTranscriptRepository(
+      databaseDependencies.database,
+    )
+  : undefined;
+const clinicalScribeAudioStorage =
+  databaseDependencies && environment.SCRIBE_AUDIO_ENCRYPTION_KEY_HEX
+    ? new PostgresClinicalScribeAudioStorage(
+        databaseDependencies.database,
+        environment.SCRIBE_AUDIO_ENCRYPTION_KEY_HEX,
+      )
+    : undefined;
+const clinicalScribeProviderRuntime =
+  providerSecretCustody &&
+  clinicalScribeAudioStorage &&
+  environment.PROVIDER_SECRET_ENCRYPTION_KEY_HEX
+    ? new CustodiedClinicalScribeProviderRuntime({
+        custody: providerSecretCustody,
+        audioStorage: clinicalScribeAudioStorage,
+        wrappingKeyHex: environment.PROVIDER_SECRET_ENCRYPTION_KEY_HEX,
+        endpointPolicy: {
+          allowedCustomHosts: environment.SCRIBE_PROVIDER_ALLOWED_HOSTS,
+          allowTestHosts: environment.SCRIBE_PROVIDER_TEST_ENDPOINTS_ENABLED,
+        },
+      })
+    : undefined;
+const clinicalScribeRetentionService =
+  clinicalGateway && clinicalScribeRepository && clinicalScribeAudioStorage
+    ? new ClinicalScribeApplicationService({
+        clinicalGateway,
+        repository: clinicalScribeRepository,
+        audioStorage: clinicalScribeAudioStorage,
+      })
+    : undefined;
 
 const encounterAccessAuditRepository = databaseDependencies
   ? new PostgresEncounterAccessAuditRepository(databaseDependencies.database)
@@ -342,13 +388,23 @@ const app = buildApp({
           environment.PROVIDER_SECRET_ENCRYPTION_KEY_HEX,
       }
     : {}),
+  providerAllowedHosts: environment.SCRIBE_PROVIDER_ALLOWED_HOSTS,
+  providerTestEndpointsEnabled:
+    environment.SCRIBE_PROVIDER_TEST_ENDPOINTS_ENABLED,
   ...(providerSecretCustody ? { providerSecretCustody } : {}),
+  ...(platformClinicRegistry ? { platformClinicRegistry } : {}),
   ...(scribeConsentMaterialStore
     ? {
         scribeConsentMaterialStore,
         clinicalScribeConsentMaterialProvider: scribeConsentMaterialStore,
       }
     : {}),
+  ...(clinicalScribeRepository ? { clinicalScribeRepository } : {}),
+  ...(clinicalScribeTranscriptRepository
+    ? { clinicalScribeTranscriptRepository }
+    : {}),
+  ...(clinicalScribeAudioStorage ? { clinicalScribeAudioStorage } : {}),
+  ...(clinicalScribeProviderRuntime ? { clinicalScribeProviderRuntime } : {}),
   mfaEnforcementEnabled: environment.MFA_ENFORCEMENT_ENABLED,
   ...(workspaceAccessAuditRepository ? { workspaceAccessAuditRepository } : {}),
   ...(encounterAccessAuditRepository ? { encounterAccessAuditRepository } : {}),
@@ -400,6 +456,8 @@ const clinicalWriteReconciler =
     : undefined;
 let reconciliationTimer: ReturnType<typeof setInterval> | undefined;
 let reconciliationRunning = false;
+let scribeRetentionTimer: ReturnType<typeof setInterval> | undefined;
+let scribeRetentionRunning = false;
 
 async function reconcileClinicalWrites(): Promise<void> {
   if (!clinicalWriteReconciler || reconciliationRunning) return;
@@ -442,9 +500,48 @@ if (clinicalWriteReconciler) {
   });
 }
 
+async function reconcileClinicalScribeRetention(): Promise<void> {
+  if (!clinicalScribeRetentionService || scribeRetentionRunning) return;
+  scribeRetentionRunning = true;
+  const correlationId = randomUUID();
+  try {
+    const result = await clinicalScribeRetentionService.deleteExpiredSessions({
+      correlationId,
+      limit: 50,
+    });
+    if (result.claimed > 0 || result.pending > 0) {
+      app.log[result.pending > 0 ? "warn" : "info"](
+        { correlationId, ...result },
+        "Clinical scribe retention reconciliation completed",
+      );
+    }
+  } catch (error) {
+    app.log.error(
+      {
+        correlationId,
+        errorCode: "CLINICAL_SCRIBE_RETENTION_RECONCILIATION_FAILED",
+      },
+      "Clinical scribe retention reconciliation failed",
+    );
+  } finally {
+    scribeRetentionRunning = false;
+  }
+}
+
+if (clinicalScribeRetentionService) {
+  app.addHook("onReady", async () => {
+    void reconcileClinicalScribeRetention();
+    scribeRetentionTimer = setInterval(() => {
+      void reconcileClinicalScribeRetention();
+    }, 5 * 60_000);
+    scribeRetentionTimer.unref();
+  });
+}
+
 if (databaseDependencies) {
   app.addHook("onClose", async () => {
     if (reconciliationTimer) clearInterval(reconciliationTimer);
+    if (scribeRetentionTimer) clearInterval(scribeRetentionTimer);
     await databaseDependencies.pool.end();
   });
 }

@@ -25,19 +25,22 @@ describe("evaluatePlatformProviderSecret", () => {
       endpoint: "https://raasr.xfyun.cn",
     });
 
-    const llm = evaluatePlatformProviderSecret({
-      kind: "LLM_NOTE_DRAFT",
-      vendor: "DEEPSEEK",
-      apiKey: "synthetic-llm-key",
-      processingRegion: "CN",
-      endpoint: "https://llm.example.cn/v1",
-      model: "deepseek-chat",
-    });
+    const llm = evaluatePlatformProviderSecret(
+      {
+        kind: "LLM_NOTE_DRAFT",
+        vendor: "OPENAI_COMPATIBLE",
+        apiKey: "synthetic-llm-key",
+        processingRegion: "CN",
+        endpoint: "https://llm.example.cn/v1",
+        model: "domestic-chat",
+      },
+      { allowedCustomHosts: ["llm.example.cn"] },
+    );
     expect(llm).toMatchObject({
       outcome: "ACCEPTABLE",
       kind: "LLM_NOTE_DRAFT",
-      vendor: "DEEPSEEK",
-      displayName: "DeepSeek",
+      vendor: "OPENAI_COMPATIBLE",
+      displayName: "境内 OpenAI 兼容大模型",
     });
   });
 
@@ -122,10 +125,10 @@ describe("evaluatePlatformProviderSecret", () => {
       outcome: "REJECTED",
       reason: "OVERSEAS_PROCESSING_FORBIDDEN",
     });
-    expect(isDomesticOrTestEndpoint("https://raasr.xfyun.cn/v2/api/upload")).toBe(
-      true,
-    );
-    expect(isDomesticOrTestEndpoint("https://llm.example.cn/v1")).toBe(true);
+    expect(
+      isDomesticOrTestEndpoint("https://raasr.xfyun.cn/v2/api/upload"),
+    ).toBe(true);
+    expect(isDomesticOrTestEndpoint("https://llm.example.cn/v1")).toBe(false);
     expect(isDomesticOrTestEndpoint("https://api.deepseek.com/v1")).toBe(true);
     expect(isDomesticOrTestEndpoint("https://api.openai.com/v1")).toBe(false);
   });
@@ -134,10 +137,25 @@ describe("evaluatePlatformProviderSecret", () => {
 describe("sealProviderSecret", () => {
   it("round-trips without storing plaintext beside ciphertext", () => {
     const keyHex = "a".repeat(64);
-    const sealed = sealProviderSecret("synthetic-asr-key-1", keyHex);
+    const context = {
+      tenantId: "tenant-a",
+      kind: "ASR_TRANSCRIPTION" as const,
+      vendor: "IFLYTEK" as const,
+      version: 1,
+      encryptionContextVersion: 1 as const,
+    };
+    const sealed = sealProviderSecret("synthetic-asr-key-1", keyHex, context);
     expect(sealed.ciphertext.includes(Buffer.from("synthetic-asr-key-1"))).toBe(
       false,
     );
-    expect(openProviderSecret(sealed, keyHex)).toBe("synthetic-asr-key-1");
+    expect(openProviderSecret(sealed, keyHex, context)).toBe(
+      "synthetic-asr-key-1",
+    );
+    expect(() =>
+      openProviderSecret(sealed, keyHex, {
+        ...context,
+        tenantId: "tenant-b",
+      }),
+    ).toThrow();
   });
 });

@@ -43,6 +43,7 @@ interface ClinicalScribeSessionRow {
   stopped_at: Date | null;
   consent_withdrawn_at: Date | null;
   expires_at: Date;
+  prior_storage_state?: RecordingStorageState;
 }
 
 const RETURNING_COLUMNS = `
@@ -461,7 +462,14 @@ export class PostgresClinicalScribeRepository implements ClinicalScribeRepositor
       });
       const updated = await transaction.query<ClinicalScribeSessionRow>(
         `UPDATE clinical_scribe_session
-            SET storage_state = $5, updated_at = $6
+            SET storage_state = $5,
+                deletion_claimed_at = NULL,
+                deletion_retry_after = CASE
+                  WHEN $5 = 'DELETION_PENDING'
+                    THEN $6::timestamptz + INTERVAL '5 minutes'
+                  ELSE NULL
+                END,
+                updated_at = $6
           WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3
             AND id = $4
           RETURNING ${RETURNING_COLUMNS}`,
@@ -486,9 +494,14 @@ export class PostgresClinicalScribeRepository implements ClinicalScribeRepositor
     return this.database.transaction(async (transaction) => {
       const claimed = await transaction.query<ClinicalScribeSessionRow>(
         `WITH due AS (
-           SELECT id AS claimed_id
+           SELECT id AS claimed_id, storage_state AS prior_storage_state
              FROM clinical_scribe_session
-            WHERE storage_state = 'READY' AND expires_at <= $1
+            WHERE (
+              storage_state = 'READY' AND expires_at <= $1
+            ) OR (
+              storage_state = 'DELETION_PENDING'
+              AND (deletion_retry_after IS NULL OR deletion_retry_after <= $1)
+            )
             ORDER BY expires_at, id
             LIMIT $2
             FOR UPDATE SKIP LOCKED
@@ -499,12 +512,14 @@ export class PostgresClinicalScribeRepository implements ClinicalScribeRepositor
                   ELSE 'STOPPED'
                 END,
                 storage_state = 'DELETION_PENDING',
+                deletion_claimed_at = $1,
+                deletion_retry_after = $1::timestamptz + INTERVAL '5 minutes',
                 version = version + 1,
                 updated_at = $1,
                 stopped_at = COALESCE(stopped_at, $1)
            FROM due
           WHERE session.id = due.claimed_id
-          RETURNING ${RETURNING_COLUMNS}`,
+          RETURNING ${RETURNING_COLUMNS}, due.prior_storage_state`,
         [input.occurredAt, input.limit],
       );
       for (const row of claimed.rows) {
@@ -513,7 +528,10 @@ export class PostgresClinicalScribeRepository implements ClinicalScribeRepositor
           clinicId: row.clinic_id,
           encounterId: row.encounter_id,
           sessionId: row.id,
-          eventType: "SESSION_EXPIRED",
+          eventType:
+            row.prior_storage_state === "READY"
+              ? "SESSION_EXPIRED"
+              : "STORAGE_DELETE_RETRY_CLAIMED",
           outcome: "SUCCEEDED",
           actorId: input.actor.id,
           actorRole: input.actor.role,

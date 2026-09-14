@@ -96,6 +96,22 @@
 - `GET /v1/platform-admin/clinics`：运营健康目录（启停、能力状态、密钥版本）。禁止患者、病历、处方、录音或收费明细字段。
 - 未配置或 Provider 失败时，医生端 capability 继续 fail-closed 为手工病历。不得把本切片标为已接通真实 ASR/LLM 或 `PRODUCTION-READY`。
 
+## ACI-0224 / ADR-033 平台诊所生命周期与 Provider 运行时
+
+- `GET /v1/platform-admin/tenants` 与 `POST /v1/platform-admin/tenants`：平台管理员读取运营目录，或以 `Idempotency-Key` 创建 `PENDING_CONFIGURATION` 的新租户和首家诊所。目标 tenant/clinic 来自受验证 body，不作为授权来源。
+- `POST /v1/platform-admin/tenants/:tenantId/clinics/:clinicId/bindings` 与 `/bindings/verify`：登记 Medplum Organization 与 ERPNext Company 引用，并由平台管理员追加核验说明。未核验不得激活。
+- `/activate`、`/suspend`、`/restore` 要求 `expectedVersion` 和原因；状态为 `PENDING_CONFIGURATION -> ACTIVE <-> SUSPENDED`，禁止硬删除。非 ACTIVE 诊所的业务写入统一返回 `423 CLINIC_NOT_OPERATIONAL`，合规只读与审计仍可用。
+- `/capabilities` 支持读取、按引用分配、停用和恢复 ASR/LLM 能力。平台密钥写入可指定 `targetTenantId` 与 `assignClinicId`，但明文只在服务端运行时短暂解封。
+- 录音停止后，浏览器将音频写入独立 AES-256-GCM 加密对象；讯飞 LFASR 与境内兼容 LLM 按当前 tenant/clinic 动态解析分配。无分配、解封失败、音频缺失或 Provider 失败均显式降级为手工病历；AI 结果仍为 `DRAFT_AI_GENERATED`。
+
+### ACI-0225 部署阻断修复
+
+- `POST .../sessions/:sessionId/audio` 强制 `Idempotency-Key`；服务端在同一 PostgreSQL transaction 内锁定 session、写密文并追加 `SESSION_AUDIO_UPLOADED`。审计失败不得留下新的密文。
+- 转写已落库后的首次请求和 replay 都执行音频删除收敛；成功写 `DELETED`，失败写 `DELETION_PENDING`。已有 transcript 的 replay 不得再次调用 ASR。启动时及每 5 分钟运行 retention worker；claim 使用数据库 lease。
+- 音频 AES-GCM AAD 固定绑定 tenant/clinic/Encounter/session/object-ref/context-version；平台密钥 AAD 固定绑定 tenant/kind/vendor/version/context-version。scope、版本或密文被改动时解封失败关闭。
+- Provider endpoint 由服务端策略决定：生产默认仅讯飞 `raasr.xfyun.cn` 与 DeepSeek `api.deepseek.com`；兼容 endpoint 必须精确命中服务端 allowlist。运行时拒绝 literal/private/link-local/metadata 解析，HTTP redirect 固定禁止。测试主机仅在 development/test 显式开关下允许。
+- 平台动作只由服务端可信、有效的全局 `PLATFORM_ADMIN` principal 授权；目标 tenant/clinic 来自 URL/body，`x-tenant-id` 与 `x-clinic-id` 不能授予平台权限。平台密钥 body 必须显式给出 `targetTenantId` 和 `assignClinicId`。
+
 ## 同步状态
 
 ```text

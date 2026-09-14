@@ -1,0 +1,87 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0219a0219-0219-40219-80219-0219a02190001",
+  "work_item_id": "ACI-0219",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "requirements-governance",
+  "correlation_id": "0219a0219-0219-40219-90219-0219a02190002",
+  "causation_id": "0219a0219-0219-40219-a0219-0219a02190003",
+  "risk_level": "MEDIUM",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0219-figma-v2.json",
+        "integrity_sha256": "0219aa1100000000000000000000000000000000000000000000000000000219",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner pasted CURSOR-FIGMA-V2-EXECUTION-SPEC.md section 12 and ordered continuous staff V2 UI restoration."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0219aa1100000000000000000000000000000000000000000000000000000219"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0219-owner-execution-authorization.json",
+      "integrity_sha256": "0219aa1200000000000000000000000000000000000000000000000000000219",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0219-V2-INVENTORY",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_OR_REJECT",
+        "evidence_kinds": [
+          "owner_chat_authorization"
+        ]
+      }
+    ]
+  },
+  "objective": "实读融合版 V2 设计源并完成设计-运行时双向映射台账、设计快照与能力缺口表。不把 44 条盘点当成已实现页面，不伪造未读取节点属性。",
+  "non_goals": [
+    "不覆盖现有业务实现为静态仿站",
+    "不 merge/push/deploy",
+    "不自我最终验收",
+    "不改 oidc-client.ts 或已会签 Safety JSON"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/README.md",
+    "docs/governance/**",
+    "CURSOR-FIGMA-V2-EXECUTION-SPEC.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "apps/doctor-web/**",
+    "packages/design-tokens/**",
+    "packages/ui/**",
+    "infra/docker/cloud-test/dex-web/**"
+  ],
+  "forbidden_actions": [
+    "禁止实施者自我最终验收、merge、push 或 deploy",
+    "禁止修改 clinic-p0-core-v1.json",
+    "禁止修改 oidc-client.ts",
+    "禁止用静态仿站或假成功替代真实功能"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0219-owner-execution-authorization.json",
+      "integrity_sha256": "0219aa1200000000000000000000000000000000000000000000000000000219",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "integrity_sha256": "0219aa1300000000000000000000000000000000000000000000000000000219"
+}

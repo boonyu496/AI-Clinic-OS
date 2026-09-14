@@ -144,6 +144,23 @@ const environmentSchema = z
         .regex(/^[a-fA-F0-9]{64}$/u)
         .optional(),
     ),
+    SCRIBE_AUDIO_ENCRYPTION_KEY_HEX: z.preprocess(
+      emptyToUndefined,
+      z
+        .string()
+        .regex(/^[a-fA-F0-9]{64}$/u)
+        .optional(),
+    ),
+    SCRIBE_PROVIDER_ALLOWED_HOSTS: z
+      .string()
+      .default("")
+      .transform((value) =>
+        value
+          .split(",")
+          .map((host) => host.trim().toLowerCase())
+          .filter(Boolean),
+      ),
+    SCRIBE_PROVIDER_TEST_ENDPOINTS_ENABLED: serverBooleanFlag,
     DEVELOPMENT_CLINICIAN_ID: optionalString,
     DEVELOPMENT_TENANT_ID: optionalString,
     DEVELOPMENT_CLINIC_ID: optionalString,
@@ -341,6 +358,16 @@ const environmentSchema = z
           message: "AI_SYNTHETIC_PROVIDER_ENABLED requires DEEPSEEK_API_KEY.",
         });
       }
+    }
+    if (
+      value.SCRIBE_PROVIDER_TEST_ENDPOINTS_ENABLED &&
+      value.NODE_ENV === "production"
+    ) {
+      context.addIssue({
+        code: "custom",
+        message:
+          "SCRIBE_PROVIDER_TEST_ENDPOINTS_ENABLED is forbidden in production.",
+      });
     }
     if (value.DEVELOPMENT_CLINICAL_WRITES) {
       if (value.NODE_ENV !== "development") {

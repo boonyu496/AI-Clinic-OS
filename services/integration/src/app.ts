@@ -63,6 +63,8 @@ import type { WorkspaceCapabilityScopeReader } from "./ports/workspace-capabilit
 import type { DisplayPreferencesRepository } from "./ports/display-preferences-repository.js";
 import type { AppointmentAuditRepository } from "./ports/appointment-audit-repository.js";
 import type { FollowUpAuditRepository } from "./ports/follow-up-audit-repository.js";
+import type { PlatformClinicRegistry } from "./ports/platform-clinic-registry.js";
+import type { ClinicalScribeProviderRuntime } from "./application/clinical-scribe-provider-runtime.js";
 import { registerAiDraftRoutes } from "./routes/ai-drafts.js";
 import { registerBillingRoutes } from "./routes/billing.js";
 import { registerClinicOpsDeviceRoutes } from "./routes/clinic-ops-devices.js";
@@ -108,10 +110,13 @@ export interface BuildAppOptions {
   providerSecretCustody?: ProviderSecretCustody;
   scribeConsentMaterialStore?: ScribeConsentMaterialStore;
   providerSecretWrappingKeyHex?: string;
+  providerAllowedHosts?: readonly string[];
+  providerTestEndpointsEnabled?: boolean;
   clinicalScribeAudioStorage?: ClinicalScribeAudioStorage;
   clinicalScribeTranscriptRepository?: ClinicalScribeTranscriptRepository;
   asrBatchTranscriptionProvider?: AsrBatchTranscriptionProvider;
   scribeNoteDraftGenerator?: ScribeNoteDraftGenerator;
+  clinicalScribeProviderRuntime?: ClinicalScribeProviderRuntime;
   encounterNoteRepository?: EncounterNoteRepository;
   prescriptionDraftRepository?: PrescriptionDraftRepository;
   dispenseVerificationRepository?: DispenseVerificationRepository;
@@ -165,6 +170,7 @@ export interface BuildAppOptions {
   runtimeResolverMode?: string;
   protectedTrafficReady?: boolean;
   clinicErpHttpRuntime?: "configured" | "unconfigured";
+  platformClinicRegistry?: PlatformClinicRegistry;
 }
 
 function erpPlatformCheck(
@@ -243,6 +249,32 @@ export function buildApp(options: BuildAppOptions = {}) {
   app.addHook("onSend", async (request, reply, payload) => {
     reply.header("x-correlation-id", request.id);
     return payload;
+  });
+
+  app.addHook("preHandler", async (request) => {
+    if (
+      !options.platformClinicRegistry ||
+      !requiresOperationalClinic(request)
+    ) {
+      return;
+    }
+    const tenantId = firstHeader(request.headers["x-tenant-id"]);
+    const clinicId = firstHeader(request.headers["x-clinic-id"]);
+    if (!tenantId || !clinicId) return;
+    const clinic = await options.platformClinicRegistry.find({
+      tenantId,
+      clinicId,
+    });
+    if (!clinic || clinic.status !== "ACTIVE") {
+      throw new AppError(
+        423,
+        "CLINIC_NOT_OPERATIONAL",
+        clinic?.status === "SUSPENDED"
+          ? "诊所已停用，业务写入已阻断；仍可执行合规只读操作。"
+          : "诊所尚未完成外部系统绑定与激活，业务写入已阻断。",
+        false,
+      );
+    }
   });
 
   if (logger) {
@@ -524,6 +556,11 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     ...(options.scribeNoteDraftGenerator
       ? { scribeNoteDraftGenerator: options.scribeNoteDraftGenerator }
+      : {}),
+    ...(options.clinicalScribeProviderRuntime
+      ? {
+          clinicalScribeProviderRuntime: options.clinicalScribeProviderRuntime,
+        }
       : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
@@ -880,6 +917,15 @@ export function buildApp(options: BuildAppOptions = {}) {
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
       : {}),
+    ...(options.platformClinicRegistry
+      ? { platformClinicRegistry: options.platformClinicRegistry }
+      : {}),
+    ...(options.providerAllowedHosts
+      ? { providerAllowedHosts: options.providerAllowedHosts }
+      : {}),
+    ...(options.providerTestEndpointsEnabled
+      ? { providerTestEndpointsEnabled: true }
+      : {}),
     authorizationService,
   });
   registerDoctorWorkspaceRoutes(app, {
@@ -986,4 +1032,36 @@ export function buildApp(options: BuildAppOptions = {}) {
   });
 
   return app;
+}
+
+function firstHeader(value: string | string[] | undefined): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+function requiresOperationalClinic(request: {
+  method: string;
+  url: string;
+  body?: unknown;
+}): boolean {
+  if (["GET", "HEAD", "OPTIONS"].includes(request.method)) return false;
+  if (
+    request.url.startsWith("/v1/platform-admin/") ||
+    request.url.startsWith("/v1/staff-identity/sessions") ||
+    request.url === "/v1/staff-identity/clinics/onboard" ||
+    request.url.endsWith("/delete-audio")
+  ) {
+    return false;
+  }
+  if (
+    request.url.includes("/clinical-scribe/") &&
+    request.url.endsWith("/actions") &&
+    typeof request.body === "object" &&
+    request.body !== null &&
+    ["STOP", "WITHDRAW_CONSENT"].includes(
+      String((request.body as Record<string, unknown>).action),
+    )
+  ) {
+    return false;
+  }
+  return true;
 }

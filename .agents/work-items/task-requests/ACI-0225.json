@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0225a022-5022-4502-8502-250225022501",
+  "work_item_id": "ACI-0225",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration-architecture",
+  "correlation_id": "0225a022-5022-4502-9502-250225022502",
+  "causation_id": "0225a022-5022-4502-a502-250225022503",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0225-platform-scribe-security-remediation.json",
+        "integrity_sha256": "0225aa1100000000000000000000000000000000000000000000000000000225",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0225aa1100000000000000000000000000000000000000000000000000000225"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0225-owner-execution-authorization.json",
+      "integrity_sha256": "0225aa1200000000000000000000000000000000000000000000000000000225",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0225-PLATFORM-SCRIBE-SECURITY",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_OR_REJECT",
+        "evidence_kinds": ["owner_chat_authorization"]
+      }
+    ]
+  },
+  "objective": "Close ACI-0224 deployment blockers by making audio upload auditable and idempotent, reconciling deletion and retention, binding ciphertext to scope, restricting provider egress, correcting legacy lifecycle provenance, and authorizing platform operations from a trusted global principal.",
+  "non_goals": [
+    "No provider deployment or real credential entry",
+    "No patient, prescription, dispensing, billing, or doctor-workspace UX changes",
+    "No audit, lifecycle guard, tenant isolation, or clinician-confirmation bypass",
+    "No merge, push, deployment, or implementer final acceptance"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/adr/ADR-033-PLATFORM-TENANT-CLINIC-LIFECYCLE-AND-PROVIDER-RUNTIME.md",
+    "services/integration/**",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/AppClinicalScribePanel.tsx",
+    "apps/doctor-web/src/**/*.test.ts*"
+  ],
+  "forbidden_actions": [
+    "Do not expose provider secrets, audio, transcripts, or patient data in logs or evidence",
+    "Do not add a feature flag that disables audit, lifecycle enforcement, authorization, or confirmation",
+    "Do not edit signed safety rules or the doctor workspace optimization plan",
+    "Do not merge, push, deploy, or self-approve"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0225-owner-execution-authorization.json",
+      "integrity_sha256": "0225aa1200000000000000000000000000000000000000000000000000000225",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "integrity_sha256": "0225aa1300000000000000000000000000000000000000000000000000000225"
+}

@@ -43,6 +43,7 @@ describe("OpenAI-compatible note draft generator", () => {
       endpoint: "https://llm.example.cn/v1",
       model: "deepseek-chat",
       fetchImplementation: fetchImplementation as unknown as typeof fetch,
+      endpointPolicy: { allowedCustomHosts: ["llm.example.cn"] },
     });
     const result = await generator.generate(input);
     expect(result).toMatchObject({
@@ -59,6 +60,9 @@ describe("OpenAI-compatible note draft generator", () => {
     expect(String(fetchImplementation.mock.calls[0]?.[0])).toBe(
       "https://llm.example.cn/v1/chat/completions",
     );
+    expect(fetchImplementation.mock.calls[0]?.[1]).toMatchObject({
+      redirect: "error",
+    });
   });
 
   it("rejects diagnostic output and keeps the manual workflow", async () => {
@@ -66,6 +70,7 @@ describe("OpenAI-compatible note draft generator", () => {
       vendor: "OPENAI_COMPATIBLE",
       apiKey: "synthetic-llm-key",
       endpoint: "https://llm.example.cn/v1",
+      endpointPolicy: { allowedCustomHosts: ["llm.example.cn"] },
       fetchImplementation: vi.fn().mockResolvedValue({
         ok: true,
         json: async () => ({

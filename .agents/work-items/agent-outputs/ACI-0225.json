@@ -1,0 +1,89 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0225a225-0225-40225-b0225-0225a2250010",
+  "work_item_id": "ACI-0225",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "integration-architecture",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0225a225-0225-40225-90225-0225a2250002",
+  "causation_id": "0225a225-0225-40225-80225-0225a2250001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0225-platform-scribe-security-remediation.json",
+        "integrity_sha256": "0225aa1100000000000000000000000000000000000000000000000000000225",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0225aa1100000000000000000000000000000000000000000000000000000225"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0225-self-validation.md",
+      "integrity_sha256": "0225aa1700000000000000000000000000000000000000000000000000000225",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI-0225-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_diff",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "Audio upload audit and idempotency, deletion/retention convergence, versioned AES-GCM AAD, provider outbound restrictions, legacy provenance correction, global platform authorization, and lifecycle rollback precheck are implemented and locally tested.",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/migrations/0039_platform_scribe_security_remediation.sql",
+      "integrity_sha256": "0225aa1800000000000000000000000000000000000000000000000000000225",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/routes/authorization-guard.ts",
+      "integrity_sha256": "0225aa1900000000000000000000000000000000000000000000000000000225",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "AuditedClinicalScribeAudioUpload@ACI-0225",
+    "VersionedProviderAndAudioAAD@ACI-0225",
+    "GlobalPlatformOperationsAuthorization@ACI-0225"
+  ],
+  "risk_and_fallback": "Manual charting remains available. Existing legacy clinics stay ACTIVE but unverified. Rollback to an app without lifecycle guards is blocked when any registry row is non-ACTIVE. No deployment or real provider execution was performed.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "antigravity@host independently reviews transaction, migration, AAD, endpoint and authorization boundaries",
+      "all governance continuity checks pass"
+    ],
+    "blocked_by": ["independent ValidationReport not yet issued"]
+  },
+  "approval_status": {
+    "state": "PENDING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "integrity_sha256": "0225aa1400000000000000000000000000000000000000000000000000000225"
+}

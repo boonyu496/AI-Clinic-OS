@@ -48,6 +48,7 @@ export const clinicOperationsNav = [
 ] as const;
 export const nurseNav = ["候诊排队", "生命体征", "发药复核", "随访"] as const;
 export const platformAdminNav = [
+  "诊所管理",
   "服务就绪",
   "密钥与能力",
   "审计追踪",

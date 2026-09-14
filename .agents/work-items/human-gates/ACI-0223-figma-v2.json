@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0223-V2-ADMIN-AUTH",
+  "work_item_id": "ACI-0223",
+  "decision": "OWNER_FIGMA_V2_LOCAL_UI_AUTHORIZED",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-14T10:23:00+08:00",
+  "authorization_source": "Owner chat: execute CURSOR-FIGMA-V2-EXECUTION-SPEC.md section 12 for all staff UI",
+  "owner_instruction_summary": "Restore all staff-side fusion V2 UI locally with proportionate verification. Independent review required. No self-acceptance, merge, push, or preview deploy without separate authorization.",
+  "scope": "按融合版 V2 还原诊所管理、员工权限、价格服务、设置、AI/录音设置、连接状态、平台管理员、登录/MFA/激活外观及全局空态错误降级。Dex 第三方页登记边界。",
+  "constraints": [
+    "do not edit clinic-p0-core-v1.json",
+    "do not edit oidc-client.ts",
+    "do not overlay old prototype tree",
+    "do not fake success states",
+    "implementer must not final-accept, merge, push, or deploy"
+  ],
+  "integrity_sha256": "0223aa1100000000000000000000000000000000000000000000000000000223"
+}

@@ -1,4 +1,5 @@
 import type {
+  ProviderCredentialPayload,
   ProviderSecretKind,
   ProviderVendor,
 } from "../domain/scribe-runtime-policy.js";
@@ -18,11 +19,15 @@ export class ProviderSecretConflictError extends Error {
   }
 }
 
+export class ProviderCredentialUnavailableError extends Error {
+  constructor(readonly code: string) {
+    super(code);
+    this.name = "ProviderCredentialUnavailableError";
+  }
+}
+
 export type ClinicCapabilityState =
-  | "AVAILABLE"
-  | "UNAVAILABLE"
-  | "DEGRADED"
-  | "DISABLED";
+  "AVAILABLE" | "UNAVAILABLE" | "DEGRADED" | "DISABLED";
 
 export interface ClinicCapabilityStatusView {
   kind: ProviderSecretKind;
@@ -65,6 +70,13 @@ export interface PutProviderSecretResult {
   assigned: boolean;
 }
 
+export interface ResolvedProviderCredential {
+  kind: ProviderSecretKind;
+  vendor: ProviderVendor;
+  version: number;
+  payload: ProviderCredentialPayload;
+}
+
 export interface PlatformClinicDirectoryEntry {
   tenantId: string;
   clinicId: string;
@@ -78,11 +90,22 @@ export interface ProviderSecretCustody {
     scope: IdentityScope,
     kind: ProviderSecretKind,
   ): Promise<boolean>;
+  resolveAssignedCredential(input: {
+    tenantId: string;
+    clinicId: string;
+    kind: ProviderSecretKind;
+    wrappingKeyHex: string;
+    actorId: string;
+    correlationId: string;
+  }): Promise<ResolvedProviderCredential>;
   putPlatformSecret(
     input: PutPlatformProviderSecretInput,
   ): Promise<PutProviderSecretResult>;
   assignClinicCapability(
     input: AssignClinicCapabilityInput,
+  ): Promise<ClinicCapabilityStatusView>;
+  setClinicCapabilityEnabled(
+    input: AssignClinicCapabilityInput & { enabled: boolean },
   ): Promise<ClinicCapabilityStatusView>;
   listPlatformClinics(input: {
     tenantId: string;

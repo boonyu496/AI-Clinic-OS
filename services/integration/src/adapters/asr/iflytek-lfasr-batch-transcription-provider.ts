@@ -11,6 +11,10 @@ import {
   IFLYTEK_LFASR_MEDICAL_DOMAIN,
   type IflytekAsrCredentialPayload,
 } from "../../domain/scribe-runtime-policy.js";
+import {
+  assertProviderEndpointSafe,
+  type ProviderEndpointPolicy,
+} from "../provider/provider-outbound-policy.js";
 
 export interface IflytekAudioBytes {
   bytes: Uint8Array;
@@ -21,10 +25,13 @@ export interface IflytekLfasrBatchTranscriptionProviderOptions {
   credentials: IflytekAsrCredentialPayload;
   endpoint?: string;
   fetchImplementation?: typeof fetch;
-  loadAudio?: (storageObjectRef: string) => Promise<IflytekAudioBytes | undefined>;
+  loadAudio?: (
+    storageObjectRef: string,
+  ) => Promise<IflytekAudioBytes | undefined>;
   sleep?: (ms: number) => Promise<void>;
   nowSeconds?: () => number;
   maxPolls?: number;
+  endpointPolicy?: ProviderEndpointPolicy;
 }
 
 interface LfasrApiResponse {
@@ -88,7 +95,7 @@ export function parseIflytekLfasrOrderResult(
       endMs: Math.max(endMs, startMs + 1),
       text,
       confidence,
-        uncertainty: iflytekUncertainty(confidence),
+      uncertainty: iflytekUncertainty(confidence),
     });
   }
   if (segments.length === 0) {
@@ -105,12 +112,14 @@ function extractLattice(value: unknown): unknown[] {
   return [];
 }
 
-function normalizeJson1Best(item: unknown): {
-  bg: string;
-  ed: string;
-  words: string[];
-  scores: number[];
-} | undefined {
+function normalizeJson1Best(item: unknown):
+  | {
+      bg: string;
+      ed: string;
+      words: string[];
+      scores: number[];
+    }
+  | undefined {
   if (!item || typeof item !== "object") return undefined;
   const record = item as Record<string, unknown>;
   let best = record.json_1best;
@@ -172,14 +181,18 @@ export class IflytekLfasrBatchTranscriptionProvider implements AsrBatchTranscrip
   private readonly nowSeconds: () => number;
   private readonly maxPolls: number;
 
-  constructor(private readonly options: IflytekLfasrBatchTranscriptionProviderOptions) {
+  constructor(
+    private readonly options: IflytekLfasrBatchTranscriptionProviderOptions,
+  ) {
     this.fetchImplementation = options.fetchImplementation ?? fetch;
     this.endpoint = (
       options.endpoint ?? IFLYTEK_LFASR_DEFAULT_ENDPOINT
     ).replace(/\/$/u, "");
     this.sleep =
-      options.sleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
-    this.nowSeconds = options.nowSeconds ?? (() => Math.floor(Date.now() / 1000));
+      options.sleep ??
+      ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
+    this.nowSeconds =
+      options.nowSeconds ?? (() => Math.floor(Date.now() / 1000));
     this.maxPolls = options.maxPolls ?? 8;
   }
 
@@ -225,7 +238,10 @@ export class IflytekLfasrBatchTranscriptionProvider implements AsrBatchTranscrip
     const query = this.authQuery();
     query.set("fileName", audio.fileName);
     query.set("fileSize", String(audio.bytes.byteLength));
-    query.set("duration", String(Math.max(1, Math.round(input.durationMs / 1000))));
+    query.set(
+      "duration",
+      String(Math.max(1, Math.round(input.durationMs / 1000))),
+    );
     query.set("language", "cn");
     query.set("pd", IFLYTEK_LFASR_MEDICAL_DOMAIN);
     const body = new FormData();
@@ -272,8 +288,15 @@ export class IflytekLfasrBatchTranscriptionProvider implements AsrBatchTranscrip
   ): Promise<LfasrApiResponse> {
     let response: Response;
     try {
+      await assertProviderEndpointSafe(url, {
+        ...(this.options.endpointPolicy ?? {}),
+        ...(this.options.fetchImplementation
+          ? { skipDnsResolution: true }
+          : {}),
+      });
       response = await this.fetchImplementation(url, {
         ...init,
+        redirect: "error",
         signal: AbortSignal.timeout(15_000),
       });
     } catch (error) {

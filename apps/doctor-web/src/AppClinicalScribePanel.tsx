@@ -10,6 +10,7 @@ import {
   startClinicalScribeSession,
   transcribeClinicalScribeSession,
   transitionClinicalScribeSession,
+  uploadClinicalScribeAudio,
   type ClinicalScribeAction,
   type ClinicalScribeCapability,
   type ClinicalScribeNoteDraft,
@@ -62,6 +63,13 @@ export function ClinicalScribePanel({ encounterId }: { encounterId: string }) {
   const [busy, setBusy] = useState(false);
   const startRequestKey = useRef(requestKey("clinical-scribe-start"));
   const actionRequestKeys = useRef(new Map<string, string>());
+  const audioUploadRequestKeys = useRef(new Map<string, string>());
+  const recorderRef = useRef<MediaRecorder | undefined>(undefined);
+  const streamRef = useRef<MediaStream | undefined>(undefined);
+  const audioChunksRef = useRef<Blob[]>([]);
+  const recordingStartedAtRef = useRef<number | undefined>(undefined);
+  const [recordedDurationMs, setRecordedDurationMs] = useState(1_000);
+  const [audioUploaded, setAudioUploaded] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -74,6 +82,8 @@ export function ClinicalScribePanel({ encounterId }: { encounterId: string }) {
     setConfirmed(false);
     startRequestKey.current = requestKey("clinical-scribe-start");
     actionRequestKeys.current.clear();
+    audioUploadRequestKeys.current.clear();
+    setAudioUploaded(false);
 
     void getClinicalScribeCapability(encounterId)
       .then(async (nextCapability) => {
@@ -106,6 +116,8 @@ export function ClinicalScribePanel({ encounterId }: { encounterId: string }) {
 
     return () => {
       active = false;
+      recorderRef.current?.stop();
+      streamRef.current?.getTracks().forEach((track) => track.stop());
     };
   }, [encounterId]);
 
@@ -113,7 +125,11 @@ export function ClinicalScribePanel({ encounterId }: { encounterId: string }) {
     if (!capability || capability.state !== "READY" || !confirmed) return;
     setBusy(true);
     setError(undefined);
+    let stream: MediaStream | undefined;
     try {
+      if (navigator.mediaDevices?.getUserMedia && "MediaRecorder" in window) {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      }
       const next = await startClinicalScribeSession({
         encounterId,
         idempotencyKey: startRequestKey.current,
@@ -126,9 +142,24 @@ export function ClinicalScribePanel({ encounterId }: { encounterId: string }) {
           explicitlyConfirmed: true,
         },
       });
+      if (stream) {
+        const recorder = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+          ? new MediaRecorder(stream, { mimeType: "audio/webm;codecs=opus" })
+          : new MediaRecorder(stream);
+        audioChunksRef.current = [];
+        recorder.addEventListener("dataavailable", (event) => {
+          if (event.data.size > 0) audioChunksRef.current.push(event.data);
+        });
+        recorder.start(1_000);
+        recorderRef.current = recorder;
+        streamRef.current = stream;
+        recordingStartedAtRef.current = Date.now();
+      }
       setSession(next);
+      setAudioUploaded(false);
       setConfirmed(false);
     } catch (requestError) {
+      stream?.getTracks().forEach((track) => track.stop());
       setError(errorText(requestError));
     } finally {
       setBusy(false);
@@ -155,6 +186,28 @@ export function ClinicalScribePanel({ encounterId }: { encounterId: string }) {
       });
       actionRequestKeys.current.delete(logicalAction);
       setSession(next);
+      if (action === "PAUSE") recorderRef.current?.pause();
+      if (action === "RESUME") recorderRef.current?.resume();
+      if (action === "STOP" && recorderRef.current) {
+        const recording = await stopBrowserRecording();
+        const uploadKey =
+          audioUploadRequestKeys.current.get(next.id) ??
+          requestKey("clinical-scribe-audio-upload");
+        audioUploadRequestKeys.current.set(next.id, uploadKey);
+        await uploadClinicalScribeAudio({
+          encounterId,
+          sessionId: next.id,
+          blob: recording.blob,
+          fileName: `${next.id}.webm`,
+          idempotencyKey: uploadKey,
+        });
+        audioUploadRequestKeys.current.delete(next.id);
+        setRecordedDurationMs(recording.durationMs);
+        setAudioUploaded(true);
+      }
+      if (action === "WITHDRAW_CONSENT") {
+        discardBrowserRecording();
+      }
       if (next.status === "STOPPED") {
         try {
           setTranscript(
@@ -180,8 +233,8 @@ export function ClinicalScribePanel({ encounterId }: { encounterId: string }) {
         encounterId,
         sessionId: session.id,
         idempotencyKey: requestKey("clinical-scribe-transcribe"),
-        durationMs: 1_000,
-        contentType: "audio/wav",
+        durationMs: recordedDurationMs,
+        contentType: "audio/webm",
       });
       setTranscript(next);
     } catch (requestError) {
@@ -189,6 +242,44 @@ export function ClinicalScribePanel({ encounterId }: { encounterId: string }) {
     } finally {
       setBusy(false);
     }
+  }
+
+  async function stopBrowserRecording(): Promise<{
+    blob: Blob;
+    durationMs: number;
+  }> {
+    const recorder = recorderRef.current;
+    if (!recorder) {
+      throw new Error("浏览器未采集到录音，无法上传转写。");
+    }
+    const stopped = new Promise<void>((resolve) => {
+      recorder.addEventListener("stop", () => resolve(), { once: true });
+    });
+    recorder.stop();
+    await stopped;
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    const blob = new Blob(audioChunksRef.current, {
+      type: recorder.mimeType.split(";")[0] || "audio/webm",
+    });
+    recorderRef.current = undefined;
+    streamRef.current = undefined;
+    return {
+      blob,
+      durationMs: Math.max(
+        1_000,
+        Date.now() - (recordingStartedAtRef.current ?? Date.now()),
+      ),
+    };
+  }
+
+  function discardBrowserRecording(): void {
+    const recorder = recorderRef.current;
+    if (recorder && recorder.state !== "inactive") recorder.stop();
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    recorderRef.current = undefined;
+    streamRef.current = undefined;
+    audioChunksRef.current = [];
+    setAudioUploaded(false);
   }
 
   async function labelSpeaker(
@@ -253,7 +344,7 @@ export function ClinicalScribePanel({ encounterId }: { encounterId: string }) {
     <section aria-labelledby="clinical-scribe-title" className="scribe-card">
       <header className="scribe-card__header">
         <div>
-          <p className="eyebrow">Recording safety</p>
+          <p className="eyebrow">录音安全</p>
           <h2 id="clinical-scribe-title">问诊录音</h2>
         </div>
         <strong className="scribe-card__state" role="status">
@@ -445,6 +536,13 @@ export function ClinicalScribePanel({ encounterId }: { encounterId: string }) {
               生成转写
             </Button>
           )}
+          {session.status === "STOPPED" &&
+            !audioUploaded &&
+            session.storageState !== "DELETED" && (
+              <p className="scribe-card__alert" role="status">
+                浏览器尚未上传可转写音频；请继续手工病历。
+              </p>
+            )}
           {transcript && (
             <div className="scribe-transcript">
               <h3>转写原文</h3>

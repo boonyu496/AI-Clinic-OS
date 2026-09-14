@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0220",
+  "title": "融合版 V2 公共壳层与医生接诊还原候选",
+  "construction_phase": "UI",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "doctor-workspace",
+  "objective": "按已核验的融合版 V2 公共壳与 04 医生接诊结构还原员工端顶栏/侧栏/字号及接诊主工作区：紧凑患者横条、中央医生草稿、独立 AI 候选、右侧临床信息、底部病历操作与六步呈现。复用现有保存/确认/签方/收费/发药动作，不得合并正式事务。",
+  "non_goals": [
+    "不删除系统重建静态仿站",
+    "不改临床确认前置条件",
+    "不改 oidc-client.ts 或已会签 Safety JSON",
+    "不 merge/push/deploy",
+    "不自我最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/README.md",
+    "docs/governance/**",
+    "CURSOR-FIGMA-V2-EXECUTION-SPEC.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "apps/doctor-web/**",
+    "packages/design-tokens/**",
+    "packages/ui/**",
+    "infra/docker/cloud-test/dex-web/**"
+  ],
+  "forbidden_actions": [
+    "禁止实施者自我最终验收、merge、push 或 deploy",
+    "禁止修改 clinic-p0-core-v1.json",
+    "禁止修改 oidc-client.ts",
+    "禁止用静态仿站或假成功替代真实功能"
+  ],
+  "acceptance_criteria": [
+    "doctor visit first screen shows compact patient strip, draft editor, AI candidate, right rail, and footer actions",
+    "visual six steps do not merge sign, dispense, stock, or charge",
+    "save draft and confirm note remain independent existing APIs",
+    "font-scale compact control remains keyboard accessible",
+    "no fake AI-available or safety-pass success without evidence"
+  ],
+  "safe_default": "MANUAL_WORKFLOW",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0220-figma-v2.json",
+    "integrity_sha256": "0220aa1100000000000000000000000000000000000000000000000000000220"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0220.json",
+    "integrity_sha256": "0220aa1300000000000000000000000000000000000000000000000000000220"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0220-owner-execution-authorization.json",
+    "integrity_sha256": "0220aa1200000000000000000000000000000000000000000000000000000220"
+  },
+  "notes": "Owner directed full staff V2 UI restoration via CURSOR-FIGMA-V2-EXECUTION-SPEC.md section 12. Local reversible UI only.",
+  "integrity_sha256": "0220aa0100000000000000000000000000000000000000000000000000000220",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0220.json",
+    "integrity_sha256": "0220aa1400000000000000000000000000000000000000000000000000000220"
+  }
+}

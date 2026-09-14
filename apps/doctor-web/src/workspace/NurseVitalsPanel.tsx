@@ -9,6 +9,7 @@ import {
   type VitalSignWriteInput,
 } from "../api/clinic-api";
 import { errorMessage } from "./ui-helpers";
+import { NeedEncounter } from "./NeedEncounter";
 
 const vitalKinds = [
   { id: "8310-5", label: "体温", unit: "Cel", unitLabel: "°C" },
@@ -168,7 +169,7 @@ export function NurseVitalsPanel({
     <section aria-label="生命体征采集录入">
       <header className="page-heading">
         <div>
-          <p className="eyebrow">Nurse charting</p>
+          <p className="eyebrow">护士记录</p>
           <h2>生命体征采集录入</h2>
           <p>
             写入走既有 Encounter
@@ -177,17 +178,11 @@ export function NurseVitalsPanel({
         </div>
       </header>
       {!encounter ? (
-        <section className="dashboard-grid">
-          <Card title="生命体征">
-            <div className="empty-state">
-              <strong>需要先确认患者并直接接诊</strong>
-              <p>录入生命体征绑定当前 Encounter，不会猜测患者身份。</p>
-              <Button onClick={onOpenQuickVisit} variant="primary">
-                ＋ 直接接诊
-              </Button>
-            </div>
-          </Card>
-        </section>
+        <NeedEncounter
+          action="录入生命体征"
+          onOpenQuickVisit={onOpenQuickVisit}
+          title="生命体征"
+        />
       ) : (
         <div className="dashboard-grid">
           <Card title="录入生命体征">
