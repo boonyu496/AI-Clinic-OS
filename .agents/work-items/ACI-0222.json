@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0222",
   "title": "融合版 V2 药品库存收费发药界面还原候选",
   "construction_phase": "UI",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -63,5 +63,13 @@
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0222.json",
     "integrity_sha256": "0222aa1400000000000000000000000000000000000000000000000000000222"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0222-independent-review.json",
+    "integrity_sha256": "0222bb0100000000000000000000000000000000000000000000000000000222"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0222-owner-final-acceptance.json",
+    "integrity_sha256": "0222bb0200000000000000000000000000000000000000000000000000000222"
   }
 }

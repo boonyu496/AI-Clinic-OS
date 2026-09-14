@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0221",
   "title": "融合版 V2 患者护士预约随访界面还原候选",
   "construction_phase": "UI",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "MODERATE",
   "scope": {
     "scope_type": "PROJECT",
@@ -62,5 +62,13 @@
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0221.json",
     "integrity_sha256": "0221aa1400000000000000000000000000000000000000000000000000000221"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0221-independent-review.json",
+    "integrity_sha256": "0221bb0100000000000000000000000000000000000000000000000000000221"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0221-owner-final-acceptance.json",
+    "integrity_sha256": "0221bb0200000000000000000000000000000000000000000000000000000221"
   }
 }

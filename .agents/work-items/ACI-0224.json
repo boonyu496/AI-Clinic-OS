@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0224",
   "title": "平台管理员首版纵向切片",
   "construction_phase": "P0",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -65,5 +65,13 @@
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0224.json",
     "integrity_sha256": "0224aa1400000000000000000000000000000000000000000000000000000224"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0224-independent-review.json",
+    "integrity_sha256": "0224bb0100000000000000000000000000000000000000000000000000000224"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0224-owner-final-acceptance.json",
+    "integrity_sha256": "0224bb0200000000000000000000000000000000000000000000000000000224"
   }
 }

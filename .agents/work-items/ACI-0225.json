@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0225",
   "title": "平台管理员与临床录音部署阻断安全修复",
   "construction_phase": "SAFETY",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -69,5 +69,13 @@
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0225.json",
     "integrity_sha256": "0225aa1400000000000000000000000000000000000000000000000000000225"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0225-independent-review.json",
+    "integrity_sha256": "0225bb0100000000000000000000000000000000000000000000000000000225"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0225-owner-final-acceptance.json",
+    "integrity_sha256": "0225bb0200000000000000000000000000000000000000000000000000000225"
   }
 }

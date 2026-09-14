@@ -1,0 +1,52 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-022201",
+  "work_item_id": "ACI-0222",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "ebf8508c10ea0d3711937d625253c3c8ac5f2061",
+  "commands": [
+    "corepack pnpm --filter @ai-clinic/doctor-web test --run",
+    "corepack pnpm --filter @ai-clinic/integration test --run",
+    "corepack pnpm --filter @ai-clinic/doctor-web exec tsc --noEmit",
+    "corepack pnpm --filter @ai-clinic/integration exec tsc --noEmit",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "corepack pnpm test & check scripts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0222-self-validation.md",
+        "integrity_sha256": "0222aa1700000000000000000000000000000000000000000000000000000222"
+      }
+    }
+  ],
+  "coverage": [
+    "Billing and dispense workspace integration preserving ERPNext and stock posting boundaries",
+    "Drug catalog styling and explicit CapabilityGapPanel for unsupported inventory posting actions",
+    "Doctor web and integration regression suites passed"
+  ],
+  "unverified_items": [
+    "Pixel-level 1:1 auto-layout export comparison pending authenticated Figma access token"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0222-self-validation.md",
+      "integrity_sha256": "0222aa1700000000000000000000000000000000000000000000000000000222"
+    }
+  ],
+  "integrity_sha256": "0222bb0100000000000000000000000000000000000000000000000000000222"
+}

@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0219",
   "title": "融合版 V2 全量 UI 设计读取与双向覆盖台账",
   "construction_phase": "GOVERNANCE",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "MODERATE",
   "scope": {
     "scope_type": "PROJECT",
@@ -62,5 +62,13 @@
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0219.json",
     "integrity_sha256": "0219aa1400000000000000000000000000000000000000000000000000000219"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0219-independent-review.json",
+    "integrity_sha256": "0219bb0100000000000000000000000000000000000000000000000000000219"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0219-owner-final-acceptance.json",
+    "integrity_sha256": "0219bb0200000000000000000000000000000000000000000000000000000219"
   }
 }

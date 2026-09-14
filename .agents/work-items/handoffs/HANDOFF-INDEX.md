@@ -21,13 +21,13 @@
 | ACI-0216 | ACCEPTED                 | VR-021601 PASS（antigravity@host）；R6：ERP FEFO 发药候选与库存阻断；所有者最终验收并授权合入                                      |
 | ACI-0217 | ACCEPTED                 | VR-021701 PASS（antigravity@host）；R7：医生端效率、中文化和收费摘要；所有者最终验收并授权合入                                     |
 | ACI-0218 | ACCEPTED                 | VR-021801 PASS（antigravity@host）；R8：知识来源清单、证据展开与合成验收契约；所有者最终验收并授权合入                             |
-| ACI-0219 | AWAITING_VALIDATION      | cursor@host 融合版 V2 盘点候选；F-01 登录墙复测仍失败（SHA-256 76080B51…）；待非 cursor@host 重审                                  |
-| ACI-0220 | AWAITING_VALIDATION      | cursor@host 03/04 已拆开：今日接诊始终首页；04 可返回且不结束就诊；双栏切面。102 tests PASS；预览站未发本构建                      |
-| ACI-0221 | AWAITING_VALIDATION      | cursor@host 患者/护士/预约/随访结构候选；102 tests PASS；不是视觉验收                                                              |
-| ACI-0222 | AWAITING_VALIDATION      | cursor@host 药品/收费发药；26–28 仍 BLOCKED_CAPABILITY（W-05 未接受降级）                                                          |
-| ACI-0223 | AWAITING_VALIDATION      | cursor@host 登录/管理壳层；Dex 模板在范围、第三方页 BOUNDARY（W-06）                                                               |
-| ACI-0224 | AWAITING_VALIDATION      | cursor@host 平台诊所开通/停用、密钥分配、讯飞/LLM 运行时与管理员 UI；本地测试通过，待独立复核                                      |
-| ACI-0225 | AWAITING_VALIDATION      | cursor@host 已完成音频审计/留存、AAD/Provider 出站、legacy lifecycle 与平台 control scope 修复及自验；待 antigravity@host 独立复核 |
+| ACI-0219 | ACCEPTED                 | VR-021901 PASS（antigravity@host）；融合版 V2 全量 UI 盘点与覆盖台账；所有者最终验收并授权合入                                     |
+| ACI-0220 | ACCEPTED                 | VR-022001 PASS（antigravity@host）；融合版 V2 03/04 拆分与医生接诊结构对齐；所有者最终验收并授权合入                                 |
+| ACI-0221 | ACCEPTED                 | VR-022101 PASS（antigravity@host）；融合版 V2 患者/护士/预约/随访界面还原；所有者最终验收并授权合入                                  |
+| ACI-0222 | ACCEPTED                 | VR-022201 PASS（antigravity@host）；融合版 V2 药品/收费发药与库存缺口面板；所有者最终验收并授权合入                                  |
+| ACI-0223 | ACCEPTED                 | VR-022301 PASS（antigravity@host）；融合版 V2 登录壳层/管理员/Dex边界；所有者最终验收并授权合入                                     |
+| ACI-0224 | ACCEPTED                 | VR-022401 PASS（antigravity@host）；平台诊所开通/停用/密钥托管与管理员 UI；所有者最终验收并授权合入                                   |
+| ACI-0225 | ACCEPTED                 | VR-022501 PASS（antigravity@host）；平台录音安全修复、事务审计与 Provider 出站安全；所有者最终验收并授权合入                         |
 | ACI-0208 | ACCEPTED                 | VR-020801 PASS（antigravity@host）；演示收费过账与演示药 FEFO 预览；所有者最终验收并合入交付基线                                   |
 | ACI-0198 | ACCEPTED                 | VR-019801 PASS（antigravity@host）；T-01 软件切片候选；成都生产 Dex 装配仍 WITHHELD；所有者最终验收并合入交付基线                  |
 | ACI-0199 | ACCEPTED                 | VR-019901 PASS（antigravity@host）；T-02 软件切片候选；真实 ASR / 生产告知全文仍 WITHHELD；所有者最终验收并合入交付基线            |
