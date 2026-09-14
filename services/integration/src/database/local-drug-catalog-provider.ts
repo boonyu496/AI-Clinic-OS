@@ -29,6 +29,7 @@ interface DrugCatalogItemRow {
   specification: string | null;
   dosage_form: string | null;
   category: string | null;
+  clinical_code: string | null;
   base_stock_unit: string;
   status: DrugCatalogStatus;
   source_system: "LOCAL_MVP";
@@ -47,6 +48,7 @@ const SELECT_COLUMNS = `
   drug_catalog_item.specification,
   drug_catalog_item.dosage_form,
   drug_catalog_item.category,
+  drug_catalog_item.clinical_code,
   drug_catalog_item.base_stock_unit,
   drug_catalog_item.status,
   drug_catalog_item.source_system,
@@ -90,6 +92,7 @@ function toDrugCatalogItem(row: DrugCatalogItemRow): DrugCatalogItem {
     ...(row.specification ? { specification: row.specification } : {}),
     ...(row.dosage_form ? { dosageForm: row.dosage_form } : {}),
     ...(row.category ? { category: row.category } : {}),
+    ...(row.clinical_code ? { clinicalCode: row.clinical_code } : {}),
     baseStockUnit: row.base_stock_unit,
     status: row.status,
     sourceSystem: row.source_system,

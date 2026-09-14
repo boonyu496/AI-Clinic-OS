@@ -11,20 +11,28 @@ import {
   dispenseUiCopy,
   evaluateDispenseReadiness,
   evaluateDispenseVerification,
+  fefoAllocationIdentityFromPreview,
   type DispenseLineConfirmation,
   type DispenseVerificationInput,
 } from "./dispensing.js";
 
 const line: PrescriptionLineInput = {
   lineId: "line-1",
+  catalogItemId: "8faa5868-e2ad-4e1a-95b9-85c6f4e0c101",
   drugCode: "SYNTH-DRUG-A",
   drugDisplayName: "合成阿莫西林",
   allergenCodes: [],
   doseAmount: "500",
   doseUnit: "mg",
+  doseUnitLabel: "毫克",
   route: "oral",
+  routeLabel: "口服",
   frequency: "tid",
+  frequencyLabel: "每日三次",
   durationDays: "5",
+  totalQuantity: "10",
+  dispensingUnit: "tablet",
+  dispensingUnitLabel: "片",
 };
 
 function signedDraft(
@@ -99,6 +107,15 @@ function snapshot(
 function confirmation(
   overrides: Partial<DispenseLineConfirmation> = {},
 ): DispenseVerificationInput {
+  const fefo = buildDispenseFefoPreview({
+    snapshot: snapshot(),
+    requestedQuantity: "10",
+    requestedUnit: "片",
+    evaluatedAt: "2026-09-06T16:30:00.000Z",
+    asOfDate: "2026-09-07",
+  });
+  const identity = fefoAllocationIdentityFromPreview(fefo);
+  if (!identity) throw new Error("expected unique FEFO identity");
   return {
     confirmedPatientId: "patient-7",
     secondVerificationAcknowledged: true,
@@ -113,6 +130,7 @@ function confirmation(
         selectedBatchId: "batch-safe",
         selectedExpiryDate: "2026-12-01",
         actualBaseQuantity: "10",
+        fefoAllocationIdentity: identity,
         ...overrides,
       },
     ],
@@ -277,5 +295,34 @@ describe("dispense verification gate", () => {
         fefoByLineId: fefoMap(),
       }),
     ).toMatchObject({ allowed: false, code: "QUANTITY_MISMATCH" });
+  });
+
+  it("rejects a stale FEFO snapshot identity even when batch fields still match", () => {
+    const current = confirmation();
+    const identity = current.lines[0]!.fefoAllocationIdentity;
+    expect(
+      evaluateDispenseVerification({
+        draft: signedDraft(),
+        confirmation: confirmation({
+          fefoAllocationIdentity: {
+            ...identity,
+            sourceVersion: "erp-synthetic-v0",
+          },
+        }),
+        fefoByLineId: fefoMap(),
+      }),
+    ).toMatchObject({ allowed: false, code: "FEFO_SNAPSHOT_STALE" });
+    expect(
+      evaluateDispenseVerification({
+        draft: signedDraft(),
+        confirmation: confirmation({
+          fefoAllocationIdentity: {
+            ...identity,
+            warehouseCode: "WH-OTHER",
+          },
+        }),
+        fefoByLineId: fefoMap(),
+      }),
+    ).toMatchObject({ allowed: false, code: "FEFO_ALLOCATION_MISMATCH" });
   });
 });

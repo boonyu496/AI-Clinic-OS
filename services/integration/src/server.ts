@@ -7,6 +7,7 @@ import { ClinicalWriteReconciler } from "./application/clinical-write-reconciler
 import { FixedDevelopmentPrincipalResolver } from "./adapters/construction/fixed-principal-resolver.js";
 import { IdentityDomainPrincipalResolver } from "./adapters/construction/identity-domain-principal-resolver.js";
 import { ImplicitWorkspaceCapabilityScopeReader } from "./adapters/construction/implicit-workspace-capability-scope-reader.js";
+import { CookieResumePrincipalResolver } from "./adapters/construction/cookie-resume-principal-resolver.js";
 import { StaffIdentityPolicyPrincipalResolver } from "./adapters/construction/staff-identity-policy-principal-resolver.js";
 import { UnconfiguredBillingProvider } from "./adapters/construction/unconfigured-billing-provider.js";
 import { UnconfiguredClinicOpsDeviceProvider } from "./adapters/construction/unconfigured-clinic-ops-device-provider.js";
@@ -236,14 +237,26 @@ const runtimeSelection = selectRuntimeResolver({
 
 // 认证成功必须写入审计：组合根用审计装饰器包装运行时解析器；
 // 审计仓储不可用时生产受保护流量保持 fail-closed（不就绪）。
-const staffPolicyPrincipalResolver =
-  runtimeSelection.principalResolver && staffIdentityRepository
-    ? new StaffIdentityPolicyPrincipalResolver(
+const authenticatedResolver =
+  runtimeSelection.principalResolver &&
+  staffIdentityRepository &&
+  productionIdentityDomainRepository
+    ? new CookieResumePrincipalResolver(
         runtimeSelection.principalResolver,
         staffIdentityRepository,
+        productionIdentityDomainRepository,
         { mfaEnforcementEnabled: environment.MFA_ENFORCEMENT_ENABLED },
       )
     : runtimeSelection.principalResolver;
+
+const staffPolicyPrincipalResolver =
+  authenticatedResolver && staffIdentityRepository
+    ? new StaffIdentityPolicyPrincipalResolver(
+        authenticatedResolver,
+        staffIdentityRepository,
+        { mfaEnforcementEnabled: environment.MFA_ENFORCEMENT_ENABLED },
+      )
+    : authenticatedResolver;
 const principalResolver =
   staffPolicyPrincipalResolver && workspaceAccessAuditRepository
     ? new AuditedPrincipalResolver(
@@ -356,6 +369,10 @@ const app = buildApp({
           clinicalWriteRuntime.prescriptionDraftRepository,
         drugCatalogReader: clinicalWriteRuntime.drugCatalogReader,
         inventoryStatusReader: clinicalWriteRuntime.inventoryStatusReader,
+        clinicalDrugErpMappingRepository:
+          clinicalWriteRuntime.clinicalDrugErpMappingRepository,
+        knowledgeSourceCatalogRepository:
+          clinicalWriteRuntime.knowledgeSourceCatalogRepository,
       }
     : {}),
   ...(patientConfirmationRuntime

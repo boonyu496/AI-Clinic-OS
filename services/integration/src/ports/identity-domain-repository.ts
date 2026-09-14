@@ -58,4 +58,9 @@ export interface IdentityDomainRepository {
     subject: string;
     at?: Date;
   }): Promise<IdentityDomainSnapshot | undefined>;
+
+  findByUserId(input: {
+    userId: string;
+    at?: Date;
+  }): Promise<IdentityDomainSnapshot | undefined>;
 }

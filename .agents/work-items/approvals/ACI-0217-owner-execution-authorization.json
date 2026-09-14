@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0217-EXEC-20260914",
+  "work_item_id": "ACI-0217",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-14T08:39:00+08:00",
+  "authorization_source": "Owner chat 2026-09-14 08:39: 继续下一产品包是 R7",
+  "owner_instruction_summary": "Implement R7 after R6 candidate. Independent review remains deferred to unified review. Platform-admin page still deferred.",
+  "scope": "ACI-0217 on branch cursor/aci-0209-doctor-pilot-r0. Development/test only.",
+  "authorized_actions": [
+    "shorten the SOLO doctor home and visit path",
+    "hide implementation identifiers from ordinary views",
+    "show server operator display name and role",
+    "show clinic-readable billing summary from ERP snapshots",
+    "self-verify with automated tests and browser walkthrough when available"
+  ],
+  "not_authorized": [
+    "editing clinic-p0-core-v1.json",
+    "merging sign, dispense verify, stock posting, charge posting, or payment",
+    "guessing insurance attributes not present in ERP",
+    "merge, push, deploy, or implementer final acceptance"
+  ],
+  "final_acceptance_gate": "Independent review deferred to unified review by a non-cursor@host principal. This authorization is not PRODUCTION-READY.",
+  "integrity_sha256": "0217aa1200000000000000000000000000000000000000000000000000000217"
+}

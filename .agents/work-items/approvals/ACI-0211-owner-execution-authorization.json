@@ -4,17 +4,24 @@
   "work_item_id": "ACI-0211",
   "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
   "approval_principal": "project_owner@ai-clinic-os",
-  "approved_at": "2026-09-13T22:46:00+08:00",
-  "authorization_source": "docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md R1 sequencing",
-  "owner_instruction_summary": "R1 code migration is scheduled after governance correction; not authorized to start in this session.",
-  "scope": "Create the blocked R1 code ticket only. Do not implement routes, migrations or UI in ACI-0211 until ACI-0210 clears independent review and ADR-031 is accepted.",
-  "authorized_actions": ["create the blocked ACI-0211 work item and handoff"],
-  "not_authorized": [
-    "changing PROVIDER_SECRET_MANAGE runtime authorization",
-    "moving /v1/clinic-admin/provider-secrets in this session",
-    "collecting provider keys",
-    "merge, push, deploy, or implementer final acceptance"
+  "approved_at": "2026-09-13T23:16:00+08:00",
+  "authorization_source": "Owner chat 2026-09-13 evening: continue ACI-0211; unified review later; iFlytek ASR; LLM not necessarily iFlytek",
+  "owner_instruction_summary": "Migrate provider secrets to PLATFORM_ADMIN, adapt iFlytek speech-to-text, keep LLM vendor selectable (DeepSeek or other).",
+  "scope": "ACI-0211 runtime implementation on branch cursor/aci-0209-doctor-pilot-r0. Development/test only.",
+  "authorized_actions": [
+    "split authorization actions",
+    "add platform-admin secret and capability APIs",
+    "fail-close clinic-admin secret writes",
+    "add iFlytek LFASR adapter behind existing ASR port",
+    "add OpenAI-compatible LLM adapter behind existing note-draft port",
+    "update clinic desensitized status and platform admin UI"
   ],
-  "final_acceptance_gate": "ACI-0211 must remain BLOCKED until a non-cursor@host reviewer clears ACI-0210 and the owner accepts ADR-031.",
+  "not_authorized": [
+    "live iFlytek or DeepSeek account connection",
+    "collecting real keys into git or chat",
+    "merge, push, deploy, or implementer final acceptance",
+    "granting PLATFORM_ADMIN patient reads"
+  ],
+  "final_acceptance_gate": "Independent review deferred to unified review by a non-cursor@host principal. This authorization is not PRODUCTION-READY.",
   "integrity_sha256": "0211aa1200000000000000000000000000000000000000000000000000000211"
 }

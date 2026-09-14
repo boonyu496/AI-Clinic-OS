@@ -84,6 +84,7 @@ export interface RegisterStaffSessionInput {
   clinicId: string;
   subjectId: string;
   identitySessionHash: string;
+  resumeTokenHash?: string;
   expiresAt: Date;
   mfaVerifiedAt: Date | null;
   correlationId: string;
@@ -149,6 +150,12 @@ export interface StaffIdentityLifecycleRepository {
     tenantId: string;
     clinicId: string;
     identitySessionHash: string;
+  }): Promise<StaffSessionRecord | undefined>;
+
+  findSessionByResumeTokenHash(input: {
+    tenantId: string;
+    clinicId: string;
+    resumeTokenHash: string;
   }): Promise<StaffSessionRecord | undefined>;
 
   findSessionById(input: {

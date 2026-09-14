@@ -43,6 +43,11 @@ export interface AuthenticatedPrincipal {
   authenticationIssuer?: string;
   authenticationSessionId?: string;
   authenticationExpiresAt?: Date;
+  /**
+   * Optional reviewed staff display name from the identity domain.
+   * Presentation only: never used as an authorization, role, or qualification input.
+   */
+  displayName?: string;
   roleAssignments: readonly RoleAssignment[];
   clinicMemberships: readonly ClinicMembership[];
   clinicalQualifications: readonly ClinicalQualification[];

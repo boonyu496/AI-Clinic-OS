@@ -5,15 +5,16 @@ import type {
   PrescriptionDraft,
   PrescriptionLineInput,
 } from "./prescription.js";
-import {
-  prescriptionFrequencies,
-  prescriptionRoutes,
-  type SafetyOverallOutcome,
-} from "./prescription-safety.js";
+import type { SafetyOverallOutcome } from "./prescription-safety.js";
+
+export {
+  prescriptionFrequencyLabels,
+  prescriptionRouteLabels,
+} from "./prescription-usage.js";
 
 export const prescriptionPrintDocumentKind =
   "FORMAL_OUTPATIENT_PRESCRIPTION" as const;
-export const prescriptionPrintFieldListVersion = "d05-rx-print-v1" as const;
+export const prescriptionPrintFieldListVersion = "d05-rx-print-v2" as const;
 
 export const prescriptionPrintCopy = {
   documentTitle: "门诊正式处方",
@@ -38,44 +39,6 @@ export const prescriptionPrintCopy = {
   prescriberQualificationLabel: "执业医师",
 } as const;
 
-export const prescriptionRouteLabels: Record<
-  (typeof prescriptionRoutes)[number],
-  string
-> = {
-  oral: "口服",
-  iv: "静脉注射",
-  im: "肌肉注射",
-  sc: "皮下注射",
-  topical: "外用",
-  inhale: "吸入",
-  rectal: "直肠给药",
-};
-
-export const prescriptionFrequencyLabels: Record<
-  (typeof prescriptionFrequencies)[number],
-  string
-> = {
-  once: "一次",
-  bid: "每日两次",
-  tid: "每日三次",
-  qid: "每日四次",
-  qhs: "每晚一次",
-  prn: "必要时",
-  q8h: "每8小时一次",
-};
-
-for (const route of prescriptionRoutes) {
-  if (!prescriptionRouteLabels[route]) {
-    throw new Error(`missing print label for route ${route}`);
-  }
-}
-
-for (const frequency of prescriptionFrequencies) {
-  if (!prescriptionFrequencyLabels[frequency]) {
-    throw new Error(`missing print label for frequency ${frequency}`);
-  }
-}
-
 export type PrescriptionPrintDenyCode =
   | "NOT_SIGNED"
   | "AI_DRAFT_NOT_SIGNED"
@@ -97,9 +60,12 @@ export interface FormalPrescriptionPrintLine {
   drugDisplayName: string;
   doseAmount: string;
   doseUnit: string;
+  doseUnitLabel: string;
   routeLabel: string;
   frequencyLabel: string;
   durationDays: string;
+  totalQuantity: string;
+  dispensingUnitLabel: string;
 }
 
 export interface FormalPrescriptionPrintDocument {
@@ -199,10 +165,31 @@ export function evaluatePrescriptionPrintGate(
     if (!line.doseAmount.trim())
       missingFields.push(`lines[${index}].doseAmount`);
     if (!line.doseUnit) missingFields.push(`lines[${index}].doseUnit`);
+    if (!line.doseUnitLabel?.trim()) {
+      missingFields.push(`lines[${index}].doseUnitLabel`);
+    }
     if (!line.route) missingFields.push(`lines[${index}].routeLabel`);
+    if (!line.routeLabel?.trim()) {
+      missingFields.push(`lines[${index}].routeLabel`);
+    }
     if (!line.frequency) missingFields.push(`lines[${index}].frequencyLabel`);
+    if (!line.frequencyLabel?.trim()) {
+      missingFields.push(`lines[${index}].frequencyLabel`);
+    }
     if (!line.durationDays.trim()) {
       missingFields.push(`lines[${index}].durationDays`);
+    }
+    if (!line.totalQuantity?.trim()) {
+      missingFields.push(`lines[${index}].totalQuantity`);
+    }
+    if (!line.dispensingUnit) {
+      missingFields.push(`lines[${index}].dispensingUnit`);
+    }
+    if (!line.dispensingUnitLabel?.trim()) {
+      missingFields.push(`lines[${index}].dispensingUnitLabel`);
+    }
+    if (!line.catalogItemId?.trim()) {
+      missingFields.push(`lines[${index}].catalogItemId`);
     }
   }
   if (missingFields.length > 0) return missing(missingFields);
@@ -236,7 +223,7 @@ export function patientAgeDisplay(
   return prescriptionPrintCopy.unregisteredAge;
 }
 
-function ageYearsAt(
+export function ageYearsAt(
   birthDate: string,
   issuedAt: Date,
   timeZone?: string,
@@ -352,9 +339,12 @@ function toPrintLine(line: PrescriptionLineInput): FormalPrescriptionPrintLine {
     drugDisplayName: line.drugDisplayName,
     doseAmount: line.doseAmount,
     doseUnit: line.doseUnit,
-    routeLabel: prescriptionRouteLabels[line.route],
-    frequencyLabel: prescriptionFrequencyLabels[line.frequency],
+    doseUnitLabel: line.doseUnitLabel,
+    routeLabel: line.routeLabel,
+    frequencyLabel: line.frequencyLabel,
     durationDays: line.durationDays,
+    totalQuantity: line.totalQuantity,
+    dispensingUnitLabel: line.dispensingUnitLabel,
   };
 }
 
@@ -388,10 +378,11 @@ export function renderFormalPrescriptionPrintHtml(
     .map(
       (line) => `<tr>
 <td>${escapeHtml(line.drugDisplayName)}</td>
-<td>${escapeHtml(`${line.doseAmount} ${line.doseUnit}`)}</td>
+<td>${escapeHtml(`${line.doseAmount} ${line.doseUnitLabel}`)}</td>
 <td>${escapeHtml(line.routeLabel)}</td>
 <td>${escapeHtml(line.frequencyLabel)}</td>
 <td>${escapeHtml(`${line.durationDays} 天`)}</td>
+<td>${escapeHtml(`${line.totalQuantity} ${line.dispensingUnitLabel}`)}</td>
 </tr>`,
     )
     .join("");
@@ -434,7 +425,7 @@ ${optionalClinic}
 </section>
 <p class="banner" role="status">${escapeHtml(document.safetyBanner)}</p>
 <table>
-<thead><tr><th>药品</th><th>剂量</th><th>途径</th><th>频次</th><th>疗程</th></tr></thead>
+<thead><tr><th>药品</th><th>剂量</th><th>途径</th><th>频次</th><th>疗程</th><th>总量</th></tr></thead>
 <tbody>${lines}</tbody>
 </table>
 <p>${escapeHtml(document.electronicSignatureStatement)}</p>

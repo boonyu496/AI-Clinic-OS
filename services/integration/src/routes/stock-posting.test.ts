@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { seededSynthDrugErpMapping } from "../adapters/construction/in-memory-clinical-drug-erp-mapping-repository.js";
 import { InMemoryDispenseVerificationRepository } from "../adapters/dispensing/in-memory-dispense-verification-repository.js";
 import { InMemoryErpNextInventoryWriter } from "../adapters/erpnext/in-memory-erpnext-inventory-writer.js";
 import { InMemoryStockPostingRepository } from "../adapters/reliability/in-memory-stock-posting-repository.js";
@@ -31,15 +32,35 @@ const headers = {
 
 const line: PrescriptionLineInput = {
   lineId: "line-1",
+  catalogItemId: "8faa5868-e2ad-4e1a-95b9-85c6f4e0c101",
   drugCode: "SYNTH-DRUG-A",
   drugDisplayName: "合成阿莫西林",
   allergenCodes: [],
   doseAmount: "500",
   doseUnit: "mg",
+  doseUnitLabel: "毫克",
   route: "oral",
+  routeLabel: "口服",
   frequency: "tid",
+  frequencyLabel: "每日三次",
   durationDays: "5",
+  totalQuantity: "10",
+  dispensingUnit: "tablet",
+  dispensingUnitLabel: "片",
 };
+
+const synthFefoIdentity = {
+  sourceVersion: "erp-synthetic-v1",
+  validUntil: "2026-09-06T16:35:00.000Z",
+  asOfDate: "2026-09-07",
+  batchId: "batch-safe",
+  batchNumber: "LOT-SAFE",
+  warehouseCode: "WH-A",
+  expiryDate: "2026-12-01",
+  allocatedBaseQuantity: "10",
+  baseStockUnit: "片",
+  conversionTableVersion: "synthetic-uom-v1",
+} as const;
 
 const confirmation = {
   confirmedPatientId: "patient-7",
@@ -55,6 +76,7 @@ const confirmation = {
       selectedBatchId: "batch-safe",
       selectedExpiryDate: "2026-12-01",
       actualBaseQuantity: "10",
+      fefoAllocationIdentity: synthFefoIdentity,
     },
   ],
 };
@@ -70,6 +92,7 @@ const fullDeduct = {
       selectedBatchId: "batch-safe",
       selectedExpiryDate: "2026-12-01",
       actualBaseQuantity: "10",
+      fefoAllocationIdentity: synthFefoIdentity,
     },
   ],
 };
@@ -205,6 +228,7 @@ async function verifiedApp(overrides: Parameters<typeof buildApp>[0] = {}) {
     },
     clinicalAuditOperationKey: "test-audit-key",
     inventoryBatchNow: () => new Date("2026-09-06T16:30:00.000Z"),
+    clinicalDrugErpMappingRepository: seededSynthDrugErpMapping(),
     ...overrides,
   });
   apps.push(created);
@@ -276,6 +300,29 @@ describe("stock posting API", () => {
     });
     expect(writer.balances.get("SYNTH-DRUG-A:batch-safe")).toBe("20");
     expect(records.map((item) => item.action)).toContain("DISPENSE_STOCK_POST");
+  });
+
+  it("rejects posting when the live FEFO snapshot version changed", async () => {
+    const reader = {
+      readBatchInventory: vi
+        .fn()
+        .mockResolvedValueOnce(snapshot())
+        .mockResolvedValueOnce({
+          ...snapshot(),
+          sourceVersion: "erp-synthetic-v2",
+        }),
+    } satisfies ErpNextInventoryReader;
+    const app = await verifiedApp({ erpNextInventoryReader: reader });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers,
+      payload: fullDeduct,
+    });
+    expect(response.statusCode).toBe(409);
+    expect(response.json()).toMatchObject({
+      error: { code: "FEFO_SNAPSHOT_STALE" },
+    });
   });
 
   it("replays the same idempotency key without a second ERP write", async () => {
@@ -376,7 +423,16 @@ describe("stock posting API", () => {
         postingKind: "PARTIAL",
         reasonCode: "PARTIAL_SUPPLY",
         acknowledged: true,
-        lines: [{ ...fullDeduct.lines[0], actualBaseQuantity: "4" }],
+        lines: [
+          {
+            ...fullDeduct.lines[0],
+            actualBaseQuantity: "4",
+            fefoAllocationIdentity: {
+              ...synthFefoIdentity,
+              allocatedBaseQuantity: "4",
+            },
+          },
+        ],
       },
     });
     expect(partial.statusCode).toBe(200);
@@ -392,7 +448,16 @@ describe("stock posting API", () => {
         relatedPostingId: postingId,
         reasonCode: "DISPENSE_ERROR",
         acknowledged: true,
-        lines: [{ ...fullDeduct.lines[0], actualBaseQuantity: "4" }],
+        lines: [
+          {
+            ...fullDeduct.lines[0],
+            actualBaseQuantity: "4",
+            fefoAllocationIdentity: {
+              ...synthFefoIdentity,
+              allocatedBaseQuantity: "4",
+            },
+          },
+        ],
       },
     });
     expect(returned.statusCode).toBe(200);
@@ -447,6 +512,7 @@ describe("stock posting API", () => {
         }),
       } as ClinicProfileReadPort,
       inventoryBatchNow: () => new Date("2026-09-06T16:30:00.000Z"),
+    clinicalDrugErpMappingRepository: seededSynthDrugErpMapping(),
       principalResolver: {
         resolve: vi.fn().mockResolvedValue(
           doctorPrincipal({
@@ -533,6 +599,7 @@ describe("stock posting API", () => {
         }),
       } as ClinicProfileReadPort,
       inventoryBatchNow: () => new Date("2026-09-06T16:30:00.000Z"),
+    clinicalDrugErpMappingRepository: seededSynthDrugErpMapping(),
     });
     apps.push(unverified);
     const missing = await unverified.inject({

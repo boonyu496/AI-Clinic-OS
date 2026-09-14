@@ -289,12 +289,13 @@ export class PostgresStaffIdentityLifecycleRepository implements StaffIdentityLi
       const result = await transaction.query<Record<string, unknown>>(
         `INSERT INTO staff_session (
           id, tenant_id, clinic_id, subject_id, identity_session_hash,
-          expires_at, mfa_verified_at
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7)
+          resume_token_hash, expires_at, mfa_verified_at
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
         ON CONFLICT (tenant_id, clinic_id, identity_session_hash)
         DO UPDATE SET
           expires_at = EXCLUDED.expires_at,
-          mfa_verified_at = EXCLUDED.mfa_verified_at
+          mfa_verified_at = EXCLUDED.mfa_verified_at,
+          resume_token_hash = EXCLUDED.resume_token_hash
         RETURNING *`,
         [
           randomUUID(),
@@ -302,6 +303,7 @@ export class PostgresStaffIdentityLifecycleRepository implements StaffIdentityLi
           input.clinicId,
           input.subjectId,
           input.identitySessionHash,
+          input.resumeTokenHash ?? null,
           input.expiresAt.toISOString(),
           input.mfaVerifiedAt?.toISOString() ?? null,
         ],
@@ -335,6 +337,20 @@ export class PostgresStaffIdentityLifecycleRepository implements StaffIdentityLi
       `SELECT * FROM staff_session
        WHERE tenant_id = $1 AND clinic_id = $2 AND identity_session_hash = $3`,
       [input.tenantId, input.clinicId, input.identitySessionHash],
+    );
+    const row = result.rows[0] as Record<string, unknown> | undefined;
+    return row ? mapSession(row) : undefined;
+  }
+
+  async findSessionByResumeTokenHash(input: {
+    tenantId: string;
+    clinicId: string;
+    resumeTokenHash: string;
+  }): Promise<StaffSessionRecord | undefined> {
+    const result = await this.database.query(
+      `SELECT * FROM staff_session
+       WHERE tenant_id = $1 AND clinic_id = $2 AND resume_token_hash = $3`,
+      [input.tenantId, input.clinicId, input.resumeTokenHash],
     );
     const row = result.rows[0] as Record<string, unknown> | undefined;
     return row ? mapSession(row) : undefined;

@@ -70,14 +70,21 @@ function baselineInput(
 
 const printLine: PrescriptionLineInput = {
   lineId: "line-1",
+  catalogItemId: "8faa5868-e2ad-4e1a-95b9-85c6f4e0c101",
   drugCode: "AMOX",
   drugDisplayName: "阿莫西林",
   allergenCodes: [],
   doseAmount: "500",
   doseUnit: "mg",
+  doseUnitLabel: "毫克",
   route: "oral",
+  routeLabel: "口服",
   frequency: "tid",
+  frequencyLabel: "每日三次",
   durationDays: "5",
+  totalQuantity: "21",
+  dispensingUnit: "capsule",
+  dispensingUnitLabel: "胶囊",
 };
 
 function signedDraft(): PrescriptionDraft {
@@ -419,6 +426,18 @@ describe("fixed clinical-safety regression suite", () => {
               selectedBatchId: "batch-safe",
               selectedExpiryDate: "2026-12-01",
               actualBaseQuantity: "10",
+              fefoAllocationIdentity: {
+                sourceVersion: "erp-synthetic-v1",
+                validUntil: "2026-09-06T16:35:00.000Z",
+                asOfDate: "2026-09-07",
+                batchId: "batch-safe",
+                batchNumber: "LOT-SAFE",
+                warehouseCode: "WH-A",
+                expiryDate: "2026-12-01",
+                allocatedBaseQuantity: "10",
+                baseStockUnit: "片",
+                conversionTableVersion: "synthetic-uom-v1",
+              },
             },
           ],
         },

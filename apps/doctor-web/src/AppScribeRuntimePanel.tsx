@@ -3,15 +3,20 @@ import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import {
   ClinicApiError,
   getClinicScribeRuntime,
-  putClinicProviderSecret,
   registerClinicScribeConsentMaterial,
-  type ClinicProviderSecretKind,
+  type ClinicCapabilityStatusView,
   type ClinicScribeRuntimeStatus,
 } from "./api/clinic-api";
 import { errorMessage } from "./workspace/ui-helpers";
 
-function configuredLabel(value: boolean): string {
-  return value ? "已配置" : "未配置";
+function capabilityLabel(view?: ClinicCapabilityStatusView): string {
+  if (!view) return "未配置";
+  if (view.state === "AVAILABLE") {
+    return view.vendorDisplayName ?? "已配置";
+  }
+  if (view.state === "DISABLED") return "已停用";
+  if (view.state === "DEGRADED") return "降级";
+  return "未配置";
 }
 
 export function ScribeRuntimePanel() {
@@ -20,10 +25,6 @@ export function ScribeRuntimePanel() {
   );
   const [status, setStatus] = useState<ClinicScribeRuntimeStatus>();
   const [error, setError] = useState<string>();
-  const [kind, setKind] =
-    useState<ClinicProviderSecretKind>("ASR_TRANSCRIPTION");
-  const [secret, setSecret] = useState("");
-  const [endpoint, setEndpoint] = useState("");
   const [consentVersion, setConsentVersion] = useState("");
   const [consentText, setConsentText] = useState("");
   const [doctorConfirmed, setDoctorConfirmed] = useState(false);
@@ -45,26 +46,6 @@ export function ScribeRuntimePanel() {
   useEffect(() => {
     void load();
   }, []);
-
-  async function onSubmitSecret(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setBusy(true);
-    setError(undefined);
-    try {
-      await putClinicProviderSecret({
-        kind,
-        secret,
-        processingRegion: "CN",
-        ...(endpoint.trim() ? { endpoint: endpoint.trim() } : {}),
-      });
-      setSecret("");
-      await load();
-    } catch (requestError) {
-      setError(errorMessage(requestError));
-    } finally {
-      setBusy(false);
-    }
-  }
 
   async function onSubmitConsent(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -104,29 +85,29 @@ export function ScribeRuntimePanel() {
         <div className="clinic-admin-unavailable" role="alert">
           <strong>转写运行时暂不可用</strong>
           <span>{error}</span>
-          <span>未配置密钥或告知全文前，录音保持关闭，请继续手工病历。</span>
+          <span>未分配能力或未批准告知全文前，录音保持关闭，请继续手工病历。</span>
         </div>
       )}
       {state === "ready" && status && (
         <>
           <dl className="clinic-admin-details">
             <div>
-              <dt>语音转写密钥</dt>
+              <dt>语音转写</dt>
               <dd>
                 <StatusBadge
                   tone={status.asrConfigured ? "success" : "warning"}
                 >
-                  {configuredLabel(status.asrConfigured)}
+                  {capabilityLabel(status.asr)}
                 </StatusBadge>
               </dd>
             </div>
             <div>
-              <dt>病历草稿密钥</dt>
+              <dt>病历草稿大模型</dt>
               <dd>
                 <StatusBadge
                   tone={status.llmConfigured ? "success" : "neutral"}
                 >
-                  {configuredLabel(status.llmConfigured)}
+                  {capabilityLabel(status.llm)}
                 </StatusBadge>
               </dd>
             </div>
@@ -156,48 +137,8 @@ export function ScribeRuntimePanel() {
             </div>
           </dl>
           <p className="clinic-admin-notice">
-            密钥只交服务器保管。页面只显示已配置或未配置，提交后立即清空输入。不要把密钥写入浏览器存储、日志或
-            Git。境内处理地固定为 CN。系统不会代写患者告知全文。
+            诊所只能看到能力是否可用和供应商显示名。语音转写与大模型密钥由平台管理员配置，不能在此提交或测试密钥。
           </p>
-          <form className="clinic-admin-scribe-form" onSubmit={onSubmitSecret}>
-            <label>
-              密钥种类
-              <select
-                value={kind}
-                onChange={(event) =>
-                  setKind(event.target.value as ClinicProviderSecretKind)
-                }
-              >
-                <option value="ASR_TRANSCRIPTION">语音转写</option>
-                <option value="LLM_NOTE_DRAFT">病历草稿</option>
-              </select>
-            </label>
-            <label>
-              境内服务端点（可选）
-              <input
-                type="url"
-                value={endpoint}
-                onChange={(event) => setEndpoint(event.target.value)}
-                placeholder="https://asr.example.cn"
-                autoComplete="off"
-              />
-            </label>
-            <label>
-              密钥
-              <input
-                type="password"
-                name="provider-secret"
-                value={secret}
-                onChange={(event) => setSecret(event.target.value)}
-                autoComplete="off"
-                minLength={8}
-                required
-              />
-            </label>
-            <Button type="submit" disabled={busy || secret.length < 8}>
-              交服务器保管
-            </Button>
-          </form>
           <form className="clinic-admin-scribe-form" onSubmit={onSubmitConsent}>
             <label>
               告知版本

@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0218a218-0218-4218-8218-0218a2180001",
+  "work_item_id": "ACI-0218",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "iam-audit",
+  "correlation_id": "0218a218-0218-4218-9218-0218a2180002",
+  "causation_id": "0218a218-0218-4218-a218-0218a2180003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0218-r8-voice-knowledge.json",
+        "integrity_sha256": "0218aa1100000000000000000000000000000000000000000000000000000218",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner asked to continue with R8 after R7; unified review later."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0218aa1100000000000000000000000000000000000000000000000000000218"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0218-owner-execution-authorization.json",
+      "integrity_sha256": "0218aa1200000000000000000000000000000000000000000000000000000218",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0218-R8-VOICE-KNOWLEDGE",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_OR_REJECT",
+        "evidence_kinds": ["owner_chat_authorization"]
+      }
+    ]
+  },
+  "objective": "Close R8 software gaps that do not require live vendors: knowledge source catalog with provenance and abstention, one-click source expansion, ASR uncertainty fail-closed, and synthetic P0 contract tests. Manual charting, prescribing, billing, and dispensing remain available when ASR or knowledge is unavailable.",
+  "non_goals": [
+    "Do not call real ASR, LLM, print, or commercial knowledge providers",
+    "Do not copy unauthorized pharmacopeia or generate Safety rules from an LLM",
+    "Do not edit clinic.p0.core v1 JSON",
+    "Do not persist patient data as knowledge chunks",
+    "Do not merge, push or deploy",
+    "Do not claim E2E-VERIFIED, PRODUCTION-READY, or CONTROLLED_PILOT_READY"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "apps/doctor-web/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md",
+    "docs/governance/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Do not mutate the signed rule pack",
+    "Do not auto-confirm formal clinical or billing acts",
+    "Do not perform final acceptance, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0218-owner-execution-authorization.json",
+      "integrity_sha256": "0218aa1200000000000000000000000000000000000000000000000000000218",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "integrity_sha256": "0218aa1300000000000000000000000000000000000000000000000000000218"
+}

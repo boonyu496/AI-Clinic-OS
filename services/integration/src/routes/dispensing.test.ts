@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { InMemoryDispenseVerificationRepository } from "../adapters/dispensing/in-memory-dispense-verification-repository.js";
+import { seededSynthDrugErpMapping } from "../adapters/construction/in-memory-clinical-drug-erp-mapping-repository.js";
 import { buildApp } from "../app.js";
 import type { AuthenticatedPrincipal } from "../domain/authorization.js";
 import { dispenseUiCopy } from "../domain/dispensing.js";
@@ -29,15 +30,35 @@ const headers = {
 
 const line: PrescriptionLineInput = {
   lineId: "line-1",
+  catalogItemId: "8faa5868-e2ad-4e1a-95b9-85c6f4e0c101",
   drugCode: "SYNTH-DRUG-A",
   drugDisplayName: "合成阿莫西林",
   allergenCodes: [],
   doseAmount: "500",
   doseUnit: "mg",
+  doseUnitLabel: "毫克",
   route: "oral",
+  routeLabel: "口服",
   frequency: "tid",
+  frequencyLabel: "每日三次",
   durationDays: "5",
+  totalQuantity: "10",
+  dispensingUnit: "tablet",
+  dispensingUnitLabel: "片",
 };
+
+const synthFefoIdentity = {
+  sourceVersion: "erp-synthetic-v1",
+  validUntil: "2026-09-06T16:35:00.000Z",
+  asOfDate: "2026-09-07",
+  batchId: "batch-safe",
+  batchNumber: "LOT-SAFE",
+  warehouseCode: "WH-A",
+  expiryDate: "2026-12-01",
+  allocatedBaseQuantity: "10",
+  baseStockUnit: "片",
+  conversionTableVersion: "synthetic-uom-v1",
+} as const;
 
 const confirmation = {
   confirmedPatientId: "patient-7",
@@ -53,6 +74,7 @@ const confirmation = {
       selectedBatchId: "batch-safe",
       selectedExpiryDate: "2026-12-01",
       actualBaseQuantity: "10",
+      fefoAllocationIdentity: synthFefoIdentity,
     },
   ],
 };
@@ -239,6 +261,7 @@ async function appWith(overrides: Parameters<typeof buildApp>[0] = {}) {
     clinicalRecordAuditRepository: auditRepo(),
     clinicalAuditOperationKey: "test-audit-key",
     inventoryBatchNow: () => new Date("2026-09-06T16:30:00.000Z"),
+    clinicalDrugErpMappingRepository: seededSynthDrugErpMapping(),
     ...overrides,
   });
   apps.push(created);
@@ -482,5 +505,128 @@ describe("dispense verification API", () => {
         },
       },
     });
+  });
+
+  it("stamps the unique mapping version and does not accept a mismatched ERP code", async () => {
+    const reader = inventoryReader();
+    const app = await appWith({ erpNextInventoryReader: reader });
+    const matched = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers,
+      payload: confirmation,
+    });
+    expect(matched.statusCode).toBe(200);
+    expect(matched.json().data.verification.lines[0]).toMatchObject({
+      erpItemCode: "SYNTH-DRUG-A",
+      mappingId: "map-synth-amox",
+      mappingVersion: 1,
+    });
+    expect(reader.readBatchInventory).toHaveBeenCalledWith(
+      expect.objectContaining({ erpItemCode: "SYNTH-DRUG-A" }),
+    );
+
+    const mismatchApp = await appWith({ erpNextInventoryReader: reader });
+    const mismatched = await mismatchApp.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers,
+      payload: {
+        ...confirmation,
+        lines: [
+          {
+            ...confirmation.lines[0],
+            erpItemCode: "PARACETAMOL",
+          },
+        ],
+      },
+    });
+    expect(mismatched.statusCode).toBe(409);
+    expect(mismatched.json()).toMatchObject({
+      error: { code: "DRUG_ERP_MAPPING_MISMATCH" },
+    });
+  });
+
+  it("fails closed without an ACTIVE mapping and does not query ERP inventory", async () => {
+    const { InMemoryClinicalDrugErpMappingRepository } = await import(
+      "../adapters/construction/in-memory-clinical-drug-erp-mapping-repository.js"
+    );
+    const reader = inventoryReader();
+    const app = await appWith({
+      erpNextInventoryReader: reader,
+      clinicalDrugErpMappingRepository:
+        new InMemoryClinicalDrugErpMappingRepository(),
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers,
+      payload: confirmation,
+    });
+    expect(response.statusCode).toBe(409);
+    expect(response.json()).toMatchObject({
+      error: { code: "DRUG_ERP_MAPPING_NOT_ESTABLISHED" },
+    });
+    expect(reader.readBatchInventory).not.toHaveBeenCalled();
+  });
+
+  it("returns FEFO preview on GET after a unique mapping without requiring INVENTORY_STATUS_READ", async () => {
+    const reader = inventoryReader();
+    const app = await appWith({
+      erpNextInventoryReader: reader,
+      principalResolver: principalOf(nursePrincipal()),
+    });
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers,
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data.fefoPreview).toMatchObject({
+      outcome: "READY",
+      lines: [
+        {
+          lineId: "line-1",
+          mappingOutcome: "UNIQUE",
+          requestedQuantity: "10",
+          requestedUnit: "片",
+          recommendedIdentity: synthFefoIdentity,
+          block: null,
+        },
+      ],
+    });
+    expect(
+      response.json().data.fefoPreview.lines[0].preview.allocations[0],
+    ).toMatchObject({
+      batchId: "batch-safe",
+      expiryDate: "2026-12-01",
+      allocatedBaseQuantity: "10",
+      availableBaseQuantity: "30",
+    });
+    expect(reader.readBatchInventory).toHaveBeenCalled();
+  });
+
+  it("does not query ERP on GET when the catalog item is unmapped", async () => {
+    const { InMemoryClinicalDrugErpMappingRepository } = await import(
+      "../adapters/construction/in-memory-clinical-drug-erp-mapping-repository.js"
+    );
+    const reader = inventoryReader();
+    const app = await appWith({
+      erpNextInventoryReader: reader,
+      clinicalDrugErpMappingRepository:
+        new InMemoryClinicalDrugErpMappingRepository(),
+    });
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers,
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data.fefoPreview.lines[0]).toMatchObject({
+      mappingOutcome: "NOT_MAPPED",
+      preview: null,
+      block: { code: "DRUG_ERP_MAPPING_NOT_ESTABLISHED" },
+    });
+    expect(reader.readBatchInventory).not.toHaveBeenCalled();
   });
 });

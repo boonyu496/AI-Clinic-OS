@@ -1,12 +1,14 @@
 import {
-  evaluateProviderSecretSubmission,
   sealProviderSecret,
   type ProviderSecretKind,
 } from "../../domain/scribe-runtime-policy.js";
 import type {
+  AssignClinicCapabilityInput,
+  ClinicCapabilityStatusView,
+  PlatformClinicDirectoryEntry,
   ProviderSecretCustody,
   ProviderSecretStatus,
-  PutProviderSecretInput,
+  PutPlatformProviderSecretInput,
   PutProviderSecretResult,
 } from "../../ports/provider-secret-custody.js";
 import {
@@ -14,20 +16,36 @@ import {
   ProviderSecretConflictError,
 } from "../../ports/provider-secret-custody.js";
 
-interface StoredSecret {
+interface StoredPlatformSecret {
   version: number;
-  configured: true;
+  displayName: string;
+  status: "ACTIVE" | "DISABLED";
+  updatedAt: string;
+}
+
+interface StoredAssignment {
+  status: "AVAILABLE" | "DISABLED";
 }
 
 /**
- * Test-only custody. Plaintext is discarded after the domain accepts the
- * submission; this adapter never returns secret material.
+ * Test-only custody. Credential JSON is sealed then discarded; this adapter
+ * never returns secret material.
  */
 export class InMemoryProviderSecretCustody implements ProviderSecretCustody {
-  readonly secrets = new Map<string, StoredSecret>();
+  readonly platformSecrets = new Map<string, StoredPlatformSecret>();
+  readonly assignments = new Map<string, StoredAssignment>();
+  readonly directoryViews: string[] = [];
   failNextAudit = false;
 
-  private key(tenantId: string, clinicId: string, kind: string): string {
+  private platformKey(tenantId: string, kind: string): string {
+    return `${tenantId}\u0000${kind}`;
+  }
+
+  private assignmentKey(
+    tenantId: string,
+    clinicId: string,
+    kind: string,
+  ): string {
     return `${tenantId}\u0000${clinicId}\u0000${kind}`;
   }
 
@@ -35,19 +53,32 @@ export class InMemoryProviderSecretCustody implements ProviderSecretCustody {
     scope: { tenantId: string; clinicId: string },
     kind: ProviderSecretKind = "ASR_TRANSCRIPTION",
   ): void {
-    this.secrets.set(this.key(scope.tenantId, scope.clinicId, kind), {
+    this.platformSecrets.set(this.platformKey(scope.tenantId, kind), {
       version: 1,
-      configured: true,
+      displayName:
+        kind === "ASR_TRANSCRIPTION"
+          ? "科大讯飞 录音文件转写"
+          : "DeepSeek",
+      status: "ACTIVE",
+      updatedAt: "2026-09-13T15:00:00.000Z",
     });
+    this.assignments.set(
+      this.assignmentKey(scope.tenantId, scope.clinicId, kind),
+      { status: "AVAILABLE" },
+    );
   }
 
   async getStatus(scope: {
     tenantId: string;
     clinicId: string;
   }): Promise<ProviderSecretStatus> {
+    const asr = this.viewFor(scope, "ASR_TRANSCRIPTION");
+    const llm = this.viewFor(scope, "LLM_NOTE_DRAFT");
     return {
-      asrConfigured: await this.hasConfiguredSecret(scope, "ASR_TRANSCRIPTION"),
-      llmConfigured: await this.hasConfiguredSecret(scope, "LLM_NOTE_DRAFT"),
+      asrConfigured: asr.state === "AVAILABLE",
+      llmConfigured: llm.state === "AVAILABLE",
+      asr,
+      llm,
     };
   }
 
@@ -55,28 +86,112 @@ export class InMemoryProviderSecretCustody implements ProviderSecretCustody {
     scope: { tenantId: string; clinicId: string },
     kind: ProviderSecretKind,
   ): Promise<boolean> {
-    return this.secrets.has(this.key(scope.tenantId, scope.clinicId, kind));
+    return this.viewFor(scope, kind).state === "AVAILABLE";
   }
 
-  async putSecret(
-    input: PutProviderSecretInput,
+  async putPlatformSecret(
+    input: PutPlatformProviderSecretInput,
   ): Promise<PutProviderSecretResult> {
-    const evaluation = evaluateProviderSecretSubmission({
-      kind: input.kind,
-      secret: input.secret,
-      processingRegion: "CN",
-    });
-    if (evaluation.outcome !== "ACCEPTABLE") {
-      throw new ProviderSecretConflictError(evaluation.reason);
-    }
-    sealProviderSecret(input.secret, input.wrappingKeyHex);
+    sealProviderSecret(input.payload, input.wrappingKeyHex);
     if (this.failNextAudit) {
       this.failNextAudit = false;
       throw new ProviderSecretAuditWriteError();
     }
-    const mapKey = this.key(input.tenantId, input.clinicId, evaluation.kind);
-    const version = (this.secrets.get(mapKey)?.version ?? 0) + 1;
-    this.secrets.set(mapKey, { version, configured: true });
-    return { kind: evaluation.kind, configured: true, version };
+    const mapKey = this.platformKey(input.tenantId, input.kind);
+    const version = (this.platformSecrets.get(mapKey)?.version ?? 0) + 1;
+    this.platformSecrets.set(mapKey, {
+      version,
+      displayName: input.displayName,
+      status: "ACTIVE",
+      updatedAt: "2026-09-13T15:20:00.000Z",
+    });
+    let assigned = false;
+    if (input.assignClinicId) {
+      this.assignments.set(
+        this.assignmentKey(input.tenantId, input.assignClinicId, input.kind),
+        { status: "AVAILABLE" },
+      );
+      assigned = true;
+    }
+    return { kind: input.kind, configured: true, version, assigned };
+  }
+
+  async assignClinicCapability(
+    input: AssignClinicCapabilityInput,
+  ): Promise<ClinicCapabilityStatusView> {
+    if (this.failNextAudit) {
+      this.failNextAudit = false;
+      throw new ProviderSecretAuditWriteError();
+    }
+    const platform = this.platformSecrets.get(
+      this.platformKey(input.tenantId, input.kind),
+    );
+    if (!platform || platform.status !== "ACTIVE") {
+      throw new ProviderSecretConflictError("PLATFORM_SECRET_NOT_CONFIGURED");
+    }
+    this.assignments.set(
+      this.assignmentKey(input.tenantId, input.clinicId, input.kind),
+      { status: "AVAILABLE" },
+    );
+    return this.viewFor(input, input.kind);
+  }
+
+  async listPlatformClinics(input: {
+    tenantId: string;
+    clinicIds: readonly string[];
+    actorId: string;
+    correlationId: string;
+  }): Promise<PlatformClinicDirectoryEntry[]> {
+    if (this.failNextAudit) {
+      this.failNextAudit = false;
+      throw new ProviderSecretAuditWriteError();
+    }
+    this.directoryViews.push(input.correlationId);
+    return input.clinicIds.map((clinicId) => {
+      const scope = { tenantId: input.tenantId, clinicId };
+      return {
+        tenantId: input.tenantId,
+        clinicId,
+        asr: this.viewFor(scope, "ASR_TRANSCRIPTION"),
+        llm: this.viewFor(scope, "LLM_NOTE_DRAFT"),
+      };
+    });
+  }
+
+  private viewFor(
+    scope: { tenantId: string; clinicId: string },
+    kind: ProviderSecretKind,
+  ): ClinicCapabilityStatusView {
+    const platform = this.platformSecrets.get(
+      this.platformKey(scope.tenantId, kind),
+    );
+    const assignment = this.assignments.get(
+      this.assignmentKey(scope.tenantId, scope.clinicId, kind),
+    );
+    if (!assignment) {
+      return {
+        kind,
+        state: "UNAVAILABLE",
+        vendorDisplayName: null,
+        version: null,
+        updatedAt: null,
+      };
+    }
+    if (assignment.status === "DISABLED" || platform?.status !== "ACTIVE") {
+      return {
+        kind,
+        state: "DISABLED",
+        vendorDisplayName: platform?.displayName ?? null,
+        version: platform?.version ?? null,
+        updatedAt: platform?.updatedAt ?? null,
+      };
+    }
+    return {
+      kind,
+      state: "AVAILABLE",
+      vendorDisplayName: platform.displayName,
+      version: platform.version,
+      updatedAt: platform.updatedAt,
+    };
   }
 }

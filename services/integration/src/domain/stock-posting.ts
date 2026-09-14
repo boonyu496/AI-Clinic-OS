@@ -4,6 +4,7 @@ import type {
   DispenseLineConfirmation,
   DispenseVerificationRecord,
 } from "./dispensing.js";
+import { fefoAllocationIdentitySchema } from "./dispensing.js";
 import {
   addDecimalStrings,
   compareDecimalStrings,
@@ -78,6 +79,8 @@ export const stockPostingUiCopy = {
   quantityExceedsPosted: "退药数量超过该次已扣减净额。",
   lineMismatch: "过账药品行与已核验处方行不一致。",
   batchMismatch: "过账批次与已核验批次不一致。",
+  snapshotStale: "库存快照已更新，请刷新 FEFO 预览后再过账。",
+  allocationMismatch: "过账 FEFO 分配与核验盖章不一致。",
   acknowledgementRequired: "必须显式确认库存过账。核验不能代替扣库。",
   reasonRequired: "部分发药、退药或撤销必须选择原因。",
   relatedPostingRequired: "退药必须关联一次已成功的扣减记录。",
@@ -97,6 +100,7 @@ export const stockPostingLineSchema = z.strictObject({
   selectedBatchId: scopedBatchId,
   selectedExpiryDate: isoDate,
   actualBaseQuantity: positiveInventoryDecimalStringSchema,
+  fefoAllocationIdentity: fefoAllocationIdentitySchema,
 });
 
 export type StockPostingLine = z.infer<typeof stockPostingLineSchema>;
@@ -146,6 +150,7 @@ export type StockPostingDenyCode =
   | "QUANTITY_EXCEEDS_POSTED"
   | "LINE_IDENTITY_MISMATCH"
   | "BATCH_MISMATCH"
+  | "FEFO_ALLOCATION_MISMATCH"
   | "MISSING_ACKNOWLEDGEMENT"
   | "REASON_REQUIRED"
   | "RELATED_POSTING_REQUIRED"
@@ -522,6 +527,22 @@ export function evaluateStockPosting(input: {
         allowed: false,
         code: "BATCH_MISMATCH",
         message: stockPostingUiCopy.batchMismatch,
+      };
+    }
+    if (
+      signed.fefoAllocationIdentity.sourceVersion !==
+        line.fefoAllocationIdentity.sourceVersion ||
+      signed.fefoAllocationIdentity.batchId !==
+        line.fefoAllocationIdentity.batchId ||
+      signed.fefoAllocationIdentity.warehouseCode !==
+        line.fefoAllocationIdentity.warehouseCode ||
+      line.fefoAllocationIdentity.batchId !== line.selectedBatchId ||
+      line.fefoAllocationIdentity.expiryDate !== line.selectedExpiryDate
+    ) {
+      return {
+        allowed: false,
+        code: "FEFO_ALLOCATION_MISMATCH",
+        message: stockPostingUiCopy.allocationMismatch,
       };
     }
     const ledgerLine = lineById(ledger.lines, line.lineId);

@@ -13,13 +13,14 @@ import type { PrincipalResolver } from "../ports/principal-resolver.js";
 import type { StaffRosterViewReader } from "../ports/staff-roster-view-reader.js";
 import type { WorkspaceCapabilityScopeReader } from "../ports/workspace-capability-scope-reader.js";
 import type { ProviderSecretCustody } from "../ports/provider-secret-custody.js";
-import {
-  ProviderSecretAuditWriteError,
-  ProviderSecretConflictError,
-} from "../ports/provider-secret-custody.js";
 import type { ScribeConsentMaterialStore } from "../ports/clinical-scribe-consent-material.js";
-import { evaluateProviderSecretSubmission } from "../domain/scribe-runtime-policy.js";
 import { z } from "zod";
+import {
+  confirmClinicalDrugErpMappingSchema,
+  publicClinicalDrugErpMapping,
+} from "../domain/clinical-drug-erp-mapping.js";
+import type { DrugCatalogReader } from "../ports/drug-catalog-reader.js";
+import type { ClinicalDrugErpMappingRepository } from "../ports/clinical-drug-erp-mapping-repository.js";
 
 export interface ClinicAdminRouteOptions {
   clinicProfileReadPort?: ClinicProfileReadPort;
@@ -30,6 +31,8 @@ export interface ClinicAdminRouteOptions {
   providerSecretWrappingKeyHex?: string;
   principalResolver?: PrincipalResolver;
   authorizationService?: AuthorizationService;
+  drugCatalogReader?: DrugCatalogReader;
+  clinicalDrugErpMappingRepository?: ClinicalDrugErpMappingRepository;
   now?: () => Date;
 }
 
@@ -98,15 +101,6 @@ async function resolveAuthorizedActor(
   return { context, principal };
 }
 
-const providerSecretBodySchema = z
-  .object({
-    kind: z.enum(["ASR_TRANSCRIPTION", "LLM_NOTE_DRAFT"]),
-    secret: z.string().min(8).max(256),
-    processingRegion: z.literal("CN"),
-    endpoint: z.string().url().max(2048).optional(),
-  })
-  .strict();
-
 const consentMaterialBodySchema = z
   .object({
     version: z.string().min(1).max(96),
@@ -115,19 +109,54 @@ const consentMaterialBodySchema = z
   })
   .strict();
 
-function mapSecretError(error: unknown): never {
-  if (error instanceof ProviderSecretAuditWriteError) {
-    throw new AppError(
-      503,
-      "AUDIT_WRITE_FAILED",
-      "转写密钥审计写入失败，操作已回滚。",
-      true,
-    );
-  }
-  if (error instanceof ProviderSecretConflictError) {
-    throw new AppError(409, error.message, "转写密钥提交被拒绝。", false);
-  }
-  throw error;
+async function rejectClinicProviderSecretWrite(
+  request: FastifyRequest,
+  options: ClinicAdminRouteOptions,
+): Promise<never> {
+  requireConfigured(
+    options.principalResolver,
+    "CLINIC_ADMIN_IDENTITY_UNCONFIGURED",
+    "诊所管理身份校验尚未配置，系统不会访问管理信息来源。",
+  );
+  await options.principalResolver?.resolve(request);
+  throw new AppError(
+    403,
+    "PROVIDER_SECRET_CLINIC_WRITE_FORBIDDEN",
+    "诊所管理员不能配置供应商密钥。请使用平台管理员工作台。",
+    false,
+  );
+}
+
+async function readCapabilityStatus(
+  request: FastifyRequest,
+  options: ClinicAdminRouteOptions,
+) {
+  const context = await resolveAuthorizedContext(
+    request,
+    options,
+    authorizationActionIds.PROVIDER_CAPABILITY_STATUS_READ,
+  );
+  const custody = requireConfigured(
+    options.providerSecretCustody,
+    "PROVIDER_SECRET_CUSTODY_UNCONFIGURED",
+    "转写密钥代管尚未配置。",
+  );
+  const secrets = await custody.getStatus(context);
+  const material = options.scribeConsentMaterialStore
+    ? await options.scribeConsentMaterialStore.getApprovedMaterial(context)
+    : undefined;
+  return {
+    data: {
+      asrConfigured: secrets.asrConfigured,
+      llmConfigured: secrets.llmConfigured,
+      asr: secrets.asr,
+      llm: secrets.llm,
+      consentApproved: Boolean(material),
+      processingRegion: "CN",
+      runtimeLocked: !(secrets.asrConfigured && material),
+    },
+    correlationId: request.id,
+  };
 }
 
 async function resolveAuthorizedContext(
@@ -189,79 +218,15 @@ export function registerClinicAdminRoutes(
   });
 
   app.get("/v1/clinic-admin/scribe-runtime", async (request) => {
-    const context = await resolveAuthorizedContext(
-      request,
-      options,
-      authorizationActionIds.PROVIDER_SECRET_MANAGE,
-    );
-    const custody = requireConfigured(
-      options.providerSecretCustody,
-      "PROVIDER_SECRET_CUSTODY_UNCONFIGURED",
-      "转写密钥代管尚未配置。",
-    );
-    const secrets = await custody.getStatus(context);
-    const material = options.scribeConsentMaterialStore
-      ? await options.scribeConsentMaterialStore.getApprovedMaterial(context)
-      : undefined;
-    return {
-      data: {
-        asrConfigured: secrets.asrConfigured,
-        llmConfigured: secrets.llmConfigured,
-        consentApproved: Boolean(material),
-        processingRegion: "CN",
-        runtimeLocked: !(secrets.asrConfigured && material),
-      },
-      correlationId: request.id,
-    };
+    return readCapabilityStatus(request, options);
+  });
+
+  app.get("/v1/clinic-admin/provider-capability-status", async (request) => {
+    return readCapabilityStatus(request, options);
   });
 
   app.post("/v1/clinic-admin/provider-secrets", async (request) => {
-    const { context, principal } = await resolveAuthorizedActor(
-      request,
-      options,
-      authorizationActionIds.PROVIDER_SECRET_MANAGE,
-    );
-    const body = providerSecretBodySchema.parse(request.body);
-    const evaluation = evaluateProviderSecretSubmission({
-      kind: body.kind,
-      secret: body.secret,
-      processingRegion: body.processingRegion,
-      ...(body.endpoint ? { endpoint: body.endpoint } : {}),
-    });
-    if (evaluation.outcome !== "ACCEPTABLE") {
-      throw new AppError(409, evaluation.reason, "转写密钥提交被拒绝。", false);
-    }
-    const wrappingKeyHex = requireConfigured(
-      options.providerSecretWrappingKeyHex,
-      "PROVIDER_SECRET_WRAPPING_KEY_UNCONFIGURED",
-      "服务器封装密钥尚未配置，无法保管转写密钥。",
-    );
-    const custody = requireConfigured(
-      options.providerSecretCustody,
-      "PROVIDER_SECRET_CUSTODY_UNCONFIGURED",
-      "转写密钥代管尚未配置。",
-    );
-    try {
-      const stored = await custody.putSecret({
-        tenantId: context.tenantId,
-        clinicId: context.clinicId,
-        kind: evaluation.kind,
-        secret: body.secret,
-        actorId: principal.id,
-        correlationId: request.id,
-        wrappingKeyHex,
-      });
-      return {
-        data: {
-          kind: stored.kind,
-          configured: true,
-          version: stored.version,
-        },
-        correlationId: request.id,
-      };
-    } catch (error) {
-      throw mapSecretError(error);
-    }
+    await rejectClinicProviderSecretWrite(request, options);
   });
 
   app.post("/v1/clinic-admin/scribe-consent-material", async (request) => {
@@ -294,4 +259,119 @@ export function registerClinicAdminRoutes(
       correlationId: request.id,
     };
   });
+
+  app.get("/v1/clinic-admin/drug-erp-mappings", async (request) => {
+    const { context } = await resolveAuthorizedActor(
+      request,
+      options,
+      authorizationActionIds.CLINIC_ADMIN_WORKSPACE_READ,
+    );
+    const repository = requireConfigured(
+      options.clinicalDrugErpMappingRepository,
+      "DRUG_ERP_MAPPING_UNCONFIGURED",
+      "临床药品与 ERP 商品映射尚未配置。",
+    );
+    const mappings = await repository.listForClinic(context);
+    return {
+      data: {
+        mappings: mappings.map(publicClinicalDrugErpMapping),
+      },
+      correlationId: request.id,
+    };
+  });
+
+  app.put("/v1/clinic-admin/drug-erp-mappings", async (request) => {
+    const { context, principal } = await resolveAuthorizedActor(
+      request,
+      options,
+      authorizationActionIds.CLINICAL_DRUG_ERP_MAPPING_WRITE,
+    );
+    const body = confirmClinicalDrugErpMappingSchema.parse(request.body ?? {});
+    const catalogReader = requireConfigured(
+      options.drugCatalogReader,
+      "DRUG_CATALOG_UNCONFIGURED",
+      "药品目录读取服务尚未配置，不能确认映射。",
+    );
+    const repository = requireConfigured(
+      options.clinicalDrugErpMappingRepository,
+      "DRUG_ERP_MAPPING_UNCONFIGURED",
+      "临床药品与 ERP 商品映射尚未配置。",
+    );
+    const catalogItem = await catalogReader.findById(
+      context,
+      body.catalogItemId,
+    );
+    if (!catalogItem || catalogItem.status !== "ACTIVE") {
+      throw new AppError(
+        409,
+        "DRUG_NOT_FOUND",
+        "当前诊所目录中没有该启用药品，不能确认映射。",
+        false,
+      );
+    }
+    try {
+      const mapping = await repository.confirm({
+        ...body,
+        scope: context,
+        actorId: principal.id,
+        actorRole: "CLINIC_ADMIN",
+        correlationId: request.id,
+        now: options.now?.() ?? new Date(),
+      });
+      return {
+        data: { mapping: publicClinicalDrugErpMapping(mapping) },
+        correlationId: request.id,
+      };
+    } catch (error) {
+      if (error instanceof AppError) throw error;
+      throw new AppError(
+        503,
+        "DRUG_ERP_MAPPING_AUDIT_FAILED",
+        "药品映射审计写入失败，映射未保存。",
+        true,
+      );
+    }
+  });
+
+  app.post(
+    "/v1/clinic-admin/drug-erp-mappings/:mappingId/deactivate",
+    async (request) => {
+      const { context, principal } = await resolveAuthorizedActor(
+        request,
+        options,
+        authorizationActionIds.CLINICAL_DRUG_ERP_MAPPING_WRITE,
+      );
+      const mappingId = z
+        .string()
+        .uuid()
+        .parse((request.params as { mappingId?: unknown }).mappingId);
+      const repository = requireConfigured(
+        options.clinicalDrugErpMappingRepository,
+        "DRUG_ERP_MAPPING_UNCONFIGURED",
+        "临床药品与 ERP 商品映射尚未配置。",
+      );
+      try {
+        const mapping = await repository.deactivate({
+          scope: context,
+          mappingId,
+          actorId: principal.id,
+          actorRole: "CLINIC_ADMIN",
+          correlationId: request.id,
+          now: options.now?.() ?? new Date(),
+        });
+        return {
+          data: { mapping: publicClinicalDrugErpMapping(mapping) },
+          correlationId: request.id,
+        };
+      } catch (error) {
+        if (error instanceof AppError) throw error;
+        throw new AppError(
+          503,
+          "DRUG_ERP_MAPPING_AUDIT_FAILED",
+          "药品映射审计写入失败，映射未停用。",
+          true,
+        );
+      }
+    },
+  );
 }

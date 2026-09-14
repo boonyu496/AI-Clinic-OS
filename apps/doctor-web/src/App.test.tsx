@@ -20,6 +20,9 @@ function ignoreDeviceMap(
   mock: (url: string, init?: RequestInit) => ReturnType<typeof fetch>,
 ) {
   return (url: string, init?: RequestInit) => {
+    if (String(url).includes("/v1/clinic-admin/drug-erp-mappings")) {
+      return Promise.resolve(jsonResponse({ data: { mappings: [] } }));
+    }
     if (
       String(url).includes("/api/v1/clinic-admin/scribe-runtime") ||
       String(url).includes("/api/scribe/custody")
@@ -35,6 +38,22 @@ function ignoreDeviceMap(
             consentMaterialConfirmedAt: null,
             processingRegion: "CN",
             runtimeReady: true,
+          },
+        }),
+      );
+    }
+    if (String(url).includes("/v1/knowledge/sources")) {
+      return Promise.resolve(
+        jsonResponse({
+          data: {
+            state: "not-configured",
+            sources: [],
+            abstention: {
+              code: "KNOWLEDGE_SOURCE_NOT_CONFIGURED",
+              message:
+                "本诊所尚未登记可展示的知识来源。系统不会编造药典、卫健委指南或说明书正文。请继续手工病历和开方。",
+            },
+            isPatientRecord: false,
           },
         }),
       );
@@ -100,6 +119,22 @@ function ignoreTodayBoard(
           },
           false,
         ),
+      );
+    }
+    if (String(url).includes("/v1/knowledge/sources")) {
+      return Promise.resolve(
+        jsonResponse({
+          data: {
+            state: "not-configured",
+            sources: [],
+            abstention: {
+              code: "KNOWLEDGE_SOURCE_NOT_CONFIGURED",
+              message:
+                "本诊所尚未登记可展示的知识来源。系统不会编造药典、卫健委指南或说明书正文。请继续手工病历和开方。",
+            },
+            isPatientRecord: false,
+          },
+        }),
       );
     }
     return mock(url, init);
@@ -176,7 +211,7 @@ describe("Doctor Web patient slice", () => {
 
     expect(await screen.findByText("● 临床平台就绪")).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "早上好，陈医生" }),
+      screen.getByRole("heading", { name: "早上好，医生" }),
     ).toBeInTheDocument();
   });
 
@@ -314,7 +349,10 @@ describe("Doctor Web patient slice", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
     fireEvent.click(screen.getByRole("button", { name: "确认并接诊" }));
 
-    expect(await screen.findByText("已进入接诊")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "手工病历（草稿）" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("已进入接诊")).not.toBeInTheDocument();
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(10));
     const confirmationRequest = fetchMock.mock.calls[2];
     expect(confirmationRequest?.[0]).toBe("/api/v1/patients/patient-1/confirm");
@@ -438,7 +476,11 @@ describe("Doctor Web patient slice", () => {
     expect(await screen.findByText("未找到历史患者")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "创建新患者并接诊" }));
 
-    expect(await screen.findByText("已进入接诊")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "手工病历（草稿）" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("已进入接诊")).not.toBeInTheDocument();
+    expect(screen.queryByRole("dialog", { name: "直接接诊" })).not.toBeInTheDocument();
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(11));
     const patientRequest = fetchMock.mock.calls[2];
     expect(patientRequest?.[0]).toBe("/api/v1/patients");
@@ -502,7 +544,10 @@ describe("Doctor Web patient slice", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("MRN-7")).toBeInTheDocument();
     expect(screen.getByText("身份确认记录：未记录")).toBeInTheDocument();
-    expect(screen.getByText("Encounter/encounter-history")).toBeInTheDocument();
+    expect(screen.queryByText("当前诊所")).not.toBeInTheDocument();
+    expect(screen.queryByText("Encounter/encounter-history")).not.toBeInTheDocument();
+    fireEvent.click(screen.getAllByText("技术详情")[0]!);
+    expect(screen.getByText("encounter-history")).toBeInTheDocument();
     expect(
       screen.getByText("工作层草稿：存在（非正式病历）"),
     ).toBeInTheDocument();
@@ -586,7 +631,7 @@ describe("Doctor Web patient slice", () => {
     render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
 
     expect(
-      await screen.findByText("已记录本接诊确认诊断（FHIR Condition）"),
+      await screen.findByText("已记录本接诊确认诊断"),
     ).toBeInTheDocument();
     expect(screen.getAllByText("合成高血压诊断")).toHaveLength(2);
   });
@@ -683,7 +728,7 @@ describe("Doctor Web patient slice", () => {
     render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
 
     expect(
-      await screen.findByText("接诊临床诊断（FHIR Condition 签署）"),
+      await screen.findByText("接诊临床诊断签署"),
     ).toBeInTheDocument();
     const confirmButton = screen.getByRole("button", {
       name: "确认签署当前诊断",
@@ -691,7 +736,7 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(confirmButton);
 
     expect(
-      await screen.findByText("已记录本接诊确认诊断（FHIR Condition）"),
+      await screen.findByText("已记录本接诊确认诊断"),
     ).toBeInTheDocument();
   });
 
@@ -1023,7 +1068,6 @@ describe("Doctor Web patient slice", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "搜索历史患者" }));
     fireEvent.click(await screen.findByRole("button", { name: "确认并接诊" }));
-    fireEvent.click(await screen.findByRole("button", { name: "返回工作台" }));
 
     expect(
       await screen.findByRole("heading", { name: "手工病历（草稿）" }),
@@ -1146,12 +1190,9 @@ describe("Doctor Web patient slice", () => {
     );
     expect(screen.getByText("尚未保存可确认的草稿")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "确认正式病历" }));
     expect(
-      await screen.findByText(
-        "请先保存病历草稿，再确认正式病历。保存不会成为正式病历。",
-      ),
-    ).toBeInTheDocument();
+      screen.getByRole("button", { name: "确认正式病历" }),
+    ).toBeDisabled();
     expect(
       fetchMock.mock.calls.some(([url]) =>
         String(url).includes("/note-confirm"),
@@ -1499,11 +1540,24 @@ describe("Doctor Web patient slice", () => {
       refundedTotalMinor: number;
       outstandingMinor: number;
       lines: Array<{
+        lineId: string;
         serviceItemId: string;
+        serviceCodeSnapshot: string;
+        serviceNameSnapshot: string;
+        erpItemCode: string;
+        priceListVersion: string;
+        priceSource: string;
         quantityDecimal: string;
         unitAmountMinor: number;
-        totalAmountMinor: number;
+        lineAmountMinor: number;
       }>;
+      payments?: Array<{
+        paymentId: string;
+        method: "CASH" | "EXTERNAL_CONFIRMED";
+        amountMinor: number;
+        receivedAt: string;
+      }>;
+      refunds?: unknown[];
     }
     let currentCharge: TestCharge | null = null;
 
@@ -1600,12 +1654,20 @@ describe("Doctor Web patient slice", () => {
           outstandingMinor: 3000,
           lines: [
             {
+              lineId: "line-consultation",
               serviceItemId: "item-consultation",
+              serviceCodeSnapshot: "CONSULT-01",
+              serviceNameSnapshot: "普通门诊诊查费",
+              erpItemCode: "CONSULT-01",
+              priceListVersion: "v1",
+              priceSource: "ERPNEXT_ITEM_PRICE",
               quantityDecimal: "1",
               unitAmountMinor: 3000,
-              totalAmountMinor: 3000,
+              lineAmountMinor: 3000,
             },
           ],
+          payments: [],
+          refunds: [],
         };
         billingStatusState = "DRAFT";
         return Promise.resolve(
@@ -1627,9 +1689,17 @@ describe("Doctor Web patient slice", () => {
         currentCharge = {
           ...currentCharge!,
           status: "POSTED",
-          settlementStatus: "SETTLED",
+          settlementStatus: "PAID",
           paidTotalMinor: 3000,
           outstandingMinor: 0,
+          payments: [
+            {
+              paymentId: "pay-1",
+              method: "CASH",
+              amountMinor: 3000,
+              receivedAt: "2026-08-22T00:30:00.000Z",
+            },
+          ],
         };
         billingStatusState = "PAID";
         return Promise.resolve(
@@ -1724,7 +1794,7 @@ describe("Doctor Web patient slice", () => {
 
     // 创建收费单
     fireEvent.click(screen.getByRole("button", { name: "创建收费单" }));
-    expect(await screen.findByText(/状态 DRAFT/)).toBeInTheDocument();
+    expect(await screen.findByText(/状态 草稿未过账/)).toBeInTheDocument();
 
     // 过账收费单
     fireEvent.click(screen.getByRole("button", { name: "过账收费单" }));
@@ -2323,7 +2393,20 @@ describe("Billing Contract Shell page", () => {
               refundedTotalMinor: 0,
               outstandingMinor: 3000,
               businessDate: "2026-09-11",
-              lines: [],
+              lines: [
+                {
+                  lineId: "line-1",
+                  serviceItemId: "consultation",
+                  serviceCodeSnapshot: "CONSULT",
+                  serviceNameSnapshot: "普通门诊",
+                  erpItemCode: "ERP-CONSULT",
+                  priceListVersion: "v1",
+                  priceSource: "ERPNEXT_ITEM_PRICE",
+                  quantityDecimal: "1",
+                  unitAmountMinor: 3000,
+                  lineAmountMinor: 3000,
+                },
+              ],
               payments: [],
               refunds: [],
             },
@@ -2338,6 +2421,9 @@ describe("Billing Contract Shell page", () => {
     await screen.findByText("经营收费来源已就绪");
     fireEvent.click(screen.getByRole("button", { name: "创建收费单" }));
     await screen.findByText(/欠款 ¥30.00/);
+    expect(screen.getByText("普通门诊")).toBeInTheDocument();
+    expect(screen.getByText(/草稿未过账/)).toBeInTheDocument();
+    expect(screen.queryByText("consultation")).not.toBeInTheDocument();
 
     const createCall = fetchMock.mock.calls.find(
       ([url, init]) =>
@@ -2598,7 +2684,7 @@ describe("Clinic Admin read-only page", () => {
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
-    openWorkspaceNav("诊所管理"); 
+    openWorkspaceNav("诊所管理");
 
     expect(
       await screen.findByRole("heading", { name: "诊所管理" }),
@@ -2670,7 +2756,7 @@ describe("Clinic Admin read-only page", () => {
 
     render(<App />);
     await screen.findByText("● 临床平台就绪");
-    openWorkspaceNav("诊所管理"); 
+    openWorkspaceNav("诊所管理");
 
     expect(await screen.findByText("诊所资料尚未配置")).toBeInTheDocument();
     expect(screen.getByText("工作人员名单暂不可用")).toBeInTheDocument();
@@ -2708,9 +2794,7 @@ describe("Today task board", () => {
     render(<App />);
     expect(await screen.findByText("待确认病历")).toBeInTheDocument();
     expect(screen.getAllByText("未配置").length).toBeGreaterThan(0);
-    expect(
-      await screen.findByText("今天还没有接诊记录"),
-    ).toBeInTheDocument();
+    expect(await screen.findByText("今天还没有接诊记录")).toBeInTheDocument();
   });
 
   it("renders aggregated open work without clinical or financial bodies", async () => {
@@ -2913,7 +2997,9 @@ describe("Today task board", () => {
     render(<App />);
     expect(await screen.findByText("今日患者")).toBeInTheDocument();
     expect(screen.getAllByText("1 人").length).toBeGreaterThan(0);
-    expect((await screen.findAllByText("待确认病历")).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("待确认病历")).length).toBeGreaterThan(
+      0,
+    );
     expect(screen.getByText("1 份")).toBeInTheDocument();
     expect((await screen.findAllByText("张三")).length).toBeGreaterThan(0);
     expect(screen.queryByText("pat-1")).not.toBeInTheDocument();
@@ -2922,18 +3008,13 @@ describe("Today task board", () => {
       screen.getByRole("button", { name: "＋ 直接接诊" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "继续接诊 →" }),
-    ).toBeInTheDocument();
+      screen.getAllByRole("button", { name: /继续接诊 张三/ }).length,
+    ).toBeGreaterThan(0);
     expect(
-      screen.getByRole("button", { name: "开始接诊 张三" }),
-    ).toBeInTheDocument();
-    expect(
-      await screen.findByText("打印失败 · 接诊 enc-1"),
+      await screen.findByText("打印失败"),
     ).toBeInTheDocument();
     expect(screen.getByText("待随访")).toBeInTheDocument();
-    expect(
-      screen.getByText("工作视图，不是病历事实源"),
-    ).toBeInTheDocument();
+    expect(screen.getByText("工作视图，不是病历事实源")).toBeInTheDocument();
     expect(screen.queryByText("主诉发热")).not.toBeInTheDocument();
     expect(screen.queryByText("¥30.00")).not.toBeInTheDocument();
     expect(
@@ -3077,14 +3158,18 @@ describe("Today task board", () => {
 
     render(<App />);
     expect(await screen.findByText("张三")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "开始接诊 张三" }));
-
     expect(
       screen.queryByRole("dialog", { name: "直接接诊" }),
     ).not.toBeInTheDocument();
     expect(await screen.findByText("问诊")).toBeInTheDocument();
-    expect(await screen.findByText("张三")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "诊断临床诊断" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /处方\/发药/ }),
+    ).toBeInTheDocument();
     expect(screen.queryByText("pat-1")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "开始接诊 张三" }),
+    ).not.toBeInTheDocument();
   });
 });
 
@@ -3136,7 +3221,9 @@ describe("four-role workspace shell", () => {
 
     render(<App />);
     expect(await screen.findByText("● 临床平台就绪")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "今日接诊" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "今日接诊" }),
+    ).toBeInTheDocument();
     expect(document.querySelector(".nav-icon")).not.toBeNull();
     expect(document.querySelector(".nav-dot")).toBeNull();
     expect(
@@ -3171,7 +3258,7 @@ describe("four-role workspace shell", () => {
     );
 
     const { rerender } = render(<App workspaceRole="NURSE" />);
-    expect(await screen.findByText("早上好，值班护士")).toBeInTheDocument();
+    expect(await screen.findByText("早上好，护士")).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "候诊排队" }),
     ).toBeInTheDocument();

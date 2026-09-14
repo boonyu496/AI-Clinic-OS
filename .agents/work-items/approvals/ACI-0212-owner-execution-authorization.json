@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0212-EXEC-20260913",
+  "work_item_id": "ACI-0212",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T23:55:00+08:00",
+  "authorization_source": "Owner chat 2026-09-13 23:55: continue docs/28 after ACI-0211; defer platform-admin page",
+  "owner_instruction_summary": "Implement R2 protected session resume and current encounter restore. Platform-admin page later.",
+  "scope": "ACI-0212 on branch cursor/aci-0209-doctor-pilot-r0. Development/test only.",
+  "authorized_actions": [
+    "issue HttpOnly SameSite staff session resume cookies",
+    "restore workspace from GET /v1/staff-identity/sessions/current without retyping password",
+    "restore or offer selection of the doctor's in-progress Encounter from the server today-board",
+    "show server-derived operator role and clinic instead of 未记录"
+  ],
+  "not_authorized": [
+    "storing tokens or PHI in localStorage",
+    "platform-admin page completion",
+    "merge, push, deploy, or implementer final acceptance",
+    "live ASR/LLM connection"
+  ],
+  "final_acceptance_gate": "Independent review deferred to unified review by a non-cursor@host principal. This authorization is not PRODUCTION-READY.",
+  "integrity_sha256": "0212aa1200000000000000000000000000000000000000000000000000000212"
+}

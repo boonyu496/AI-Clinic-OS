@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0214-R4-QUICK-PRESCRIPTION",
+  "work_item_id": "ACI-0214",
+  "decision": "OWNER_R4_QUICK_PRESCRIPTION_AUTHORIZED_UNIFIED_REVIEW_LATER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-14T00:35:00+08:00",
+  "authorization_source": "Owner chat: 继续领取下一项，一定要自我验证 after ACI-0213 R3 candidate",
+  "owner_instruction_summary": "Continue docs/28. Next package is R4 quick prescription. Self-verify. Keep platform-admin page deferred. Unified review later.",
+  "scope": "Catalog search plus complete usage card. No hidden oral/once/1 defaults. Reuse GET /v1/drugs.",
+  "constraints": [
+    "do not edit clinic-p0-core-v1.json",
+    "do not add a static frontend drug table",
+    "implementer must self-verify with tests; must not merge, push, deploy, or implementer-final-accept"
+  ],
+  "integrity_sha256": "0214aa1100000000000000000000000000000000000000000000000000000214"
+}

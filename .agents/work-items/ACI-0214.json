@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0214",
+  "title": "R4 代码：小诊所快速处方录入",
+  "construction_phase": "API",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "iam-audit",
+  "objective": "医生用中文/拼音/商品名检索本诊所药品目录并在紧凑卡片确认完整用法；禁止隐藏 oral/once/1日 默认值进入正式处方。",
+  "non_goals": [
+    "不建立临床药品与 ERP 商品映射（属 R5）",
+    "不手填批次效期 FEFO（属 R6）",
+    "不改 clinic.p0.core v1 JSON",
+    "不 merge/push/deploy，不自我最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "apps/doctor-web/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md",
+    "docs/governance/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止实施者自我最终验收、merge、push 或 deploy",
+    "禁止修改 clinic-p0-core-v1.json",
+    "禁止新增前端静态药表"
+  ],
+  "acceptance_criteria": [
+    "doctor searches clinic catalog by Chinese name, pinyin in search_terms, or brand name via GET /v1/drugs",
+    "selecting a catalog item fills display name and catalog clinicalCode; English codes are not typed",
+    "route, frequency, duration, total quantity and units have no silent oral/once/1 defaults",
+    "missing usage fields cannot be saved or signed",
+    "changing any line field invalidates bound safety",
+    "print and sign summary use the same Chinese usage labels"
+  ],
+  "safe_default": "FAIL_CLOSED_INCOMPLETE_USAGE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0214-r4-quick-prescription.json",
+    "integrity_sha256": "0214aa1100000000000000000000000000000000000000000000000000000214"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0214.json",
+    "integrity_sha256": "0214aa1300000000000000000000000000000000000000000000000000000214"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0214-owner-execution-authorization.json",
+    "integrity_sha256": "0214aa1200000000000000000000000000000000000000000000000000000214"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0214.json",
+    "integrity_sha256": "0214aa1400000000000000000000000000000000000000000000000000000214"
+  },
+  "notes": "Owner asked to continue after R3 and to self-verify. Independent review deferred to unified review. Do not edit signed rule pack.",
+  "integrity_sha256": "0214aa0100000000000000000000000000000000000000000000000000000214"
+}

@@ -23,7 +23,7 @@
 | 用户与机构设置               |  限定  |       禁止       |              允许              |
 | 本人界面字体档位             |  允许  |       允许       |              允许              |
 
-`PLATFORM_ADMIN` 不是上表日常临床角色。ACI-0109 仅允许其读取平台管理员空骨架；默认不得查看患者临床内容，不得自授医师资格，也不得通过员工邀请创建该角色。ACI-0210 / ADR-031 允许其管理供应商密钥引用、查看诊所目录与能力健康、并把能力按引用分配给指定 tenant/clinic；**仍禁止**读取患者、病历、处方、录音或收费明细。该运行时拆分属于 ACI-0211，在 ADR-031 被接受前不得实施。
+`PLATFORM_ADMIN` 不是上表日常临床角色。ACI-0109 仅允许其读取平台管理员空骨架；默认不得查看患者临床内容，不得自授医师资格，也不得通过员工邀请创建该角色。ACI-0210 / ADR-031 允许其管理供应商密钥引用、查看诊所目录与能力健康、并把能力按引用分配给指定 tenant/clinic；**仍禁止**读取患者、病历、处方、录音或收费明细。ACI-0211 已实施该运行时拆分（候选，待统一复核）。
 
 SOLO 模式允许 DOCTOR 完成全部 P0 日常操作；这不意味着医生确认权限可以委托给非医师角色。上表「发药/库存/采购入库/盘点」草稿曾允许单独管理员发药；ACI-0126 发药核验对该动作取更严解释：单独 `CLINIC_ADMIN` 禁止。
 
@@ -58,22 +58,25 @@ Doctor Web（ACI-0156）把 P0 界面拆成四个工作台外壳：医生接诊�
 
 ## ACI-0123 处方草稿与签方权限
 
-- `PRESCRIPTION_DRAFT_READ` / `PRESCRIPTION_DRAFT_WRITE`：同范围 `DOCTOR` 或 `NURSE`。护士可维护草稿，不能签方。
-- `PRESCRIPTION_SAFETY_EVALUATE`、`FORMAL_PRESCRIPTION_SIGN`、`PRESCRIPTION_DRAFT_DECLINE`：仅同范围 `DOCTOR + PHYSICIAN`。护士、单独管理员、无医师资格或 AI 默认拒绝。
+- `PRESCRIPTION_DRAFT_READ` / `PRESCRIPTION_DRAFT_WRITE`：同范围 `DOCTOR` 或 `NURSE`。护士可维护草稿，不能签方。ACI-0214：写草稿须绑定本诊所目录项；目录检索仍走既有 `DRUG_CATALOG_READ`。不得用前端药表或手填英文内部编码绕过目录。
+- `PRESCRIPTION_SAFETY_EVALUATE`、`FORMAL_PRESCRIPTION_SIGN`、`PRESCRIPTION_DRAFT_DECLINE`：仅同范围 `DOCTOR + PHYSICIAN`。护士、单独管理员、无医师资格或 AI 默认拒绝。ACI-0213 草稿评估只读取服务端临床事实快照，调用方不能提交过敏/年龄/妊娠等 `patientContext`。缺少目录绑定或完整用法时签方门为 `DRAFT_INCOMPLETE`。
 - `FORMAL_PRESCRIPTION_PRINT`：同范围 `DOCTOR` 或 `NURSE` 可打印已签署正式处方；单独 `CLINIC_ADMIN` 与 AI 默认拒绝。打印不是签方。
-- `DISPENSE_VERIFY`：同范围 `DOCTOR` 或 `NURSE` 可对已签署处方做发药二次核验，并在核验后执行库存扣减、部分发药、退药与撤销未发剩余。SOLO 医生成功核验写入 `SELF_DISPENSE_VERIFIED`；护士写入 `NURSE_DISPENSE_VERIFIED`。单独 `CLINIC_ADMIN` 与 AI 默认拒绝；普通管理员设置不得打开该能力。签方、保存、安全检查或核验不能代替库存过账。护士仍不得签方。
+- `DISPENSE_VERIFY`：同范围 `DOCTOR` 或 `NURSE` 可对已签署处方做发药二次核验，读取 Encounter 范围 FEFO 预览，并在核验后执行库存扣减、部分发药、退药与撤销未发剩余。SOLO 医生成功核验写入 `SELF_DISPENSE_VERIFIED`；护士写入 `NURSE_DISPENSE_VERIFIED`。单独 `CLINIC_ADMIN` 与 AI 默认拒绝；普通管理员设置不得打开该能力。签方、保存、安全检查或核验不能代替库存过账。护士仍不得签方。ACI-0216 不把护士纳入 `INVENTORY_STATUS_READ`；发药 FEFO 只经本动作。
 - `DISPENSE_LABEL_PRINT`：同范围 `DOCTOR` 或 `NURSE` 可打印已核验且净发数量大于零的发药标签；单独管理员与 AI 默认拒绝。打印不是签方、核验或扣库。
 - `DISPENSE_LEAFLET_READ`：同范围 `DOCTOR` 或 `NURSE` 可查看许可说明书摘要；单独管理员与 AI 默认拒绝。说明书不是患者病历。
+- `KNOWLEDGE_SOURCE_READ`：同范围 `DOCTOR` 或 `NURSE` 可读取本诊所知识来源清单与出处字段。单独 `CLINIC_ADMIN` 与 AI 默认拒绝，避免把诊所管理后台当成临床知识目录。该授权不授予写知识、签方、发药或复制药典正文。
 - `BILLING_SERVICE_ITEM_READ` / `BILLING_CHARGE_CREATE` / `BILLING_CHARGE_READ` / `BILLING_CHARGE_POST` / `BILLING_PAYMENT_RECORD` / `BILLING_REFUND_RECORD`：同范围 `DOCTOR`、`NURSE` 或 `CLINIC_ADMIN` 可读取价目、创建收费单、过账、登记现金或外部已确认付款，以及在净已收范围内退款。AI 默认拒绝。护士可收款和退款，仍不得签方，也不得作废收费单或读取日结。
 - `BILLING_CHARGE_VOID` / `BILLING_DAILY_SUMMARY_READ`：同范围 `DOCTOR` 或 `CLINIC_ADMIN` 可对草稿或净已收为零的过账单作废，并读取日结聚合。护士与 AI 默认拒绝。日结差异只显示，不得作为改账授权。
 - `TODAY_BOARD_READ`：同范围 `DOCTOR`、`NURSE` 或 `CLINIC_ADMIN` 可读取今日任务板工作视图，含 ACI-0183 读取时叠加的待随访引用。AI 默认拒绝。读取授权不得把投影或随访叠加提升为病历、收费、库存或 Task 事实源；护士仍不得签方。叠加失败不得扩大授权面。
 - `INVENTORY_REMINDER_READ`：同范围 `DOCTOR`、`NURSE` 或 `CLINIC_ADMIN` 可读取只读库存效期提醒。AI 默认拒绝。不得扩大医生专用的 `INVENTORY_STATUS_READ`。该授权不授予发药、签方或 Safety Engine 覆盖。
 - `DEVICE_MAP_READ`：同范围 `DOCTOR`、`NURSE` 或 `CLINIC_ADMIN` 可读取设备角色到通用打印/HID 通道的映射。AI 默认拒绝。
 - `DEVICE_MAP_WRITE`：仅同范围 `CLINIC_ADMIN` 可写入设备映射。医生、护士与 AI 默认拒绝。不得登记厂商 SDK 或具体型号。
+- `CLINICAL_DRUG_ERP_MAPPING_READ`：同范围 `DOCTOR`、`NURSE` 或 `CLINIC_ADMIN` 可读取本诊所临床药品与 ERP 商品映射结果。AI 默认拒绝。跨诊所映射视为不存在。
+- `CLINICAL_DRUG_ERP_MAPPING_WRITE`：仅同范围 `CLINIC_ADMIN` 可确认或停用映射。必须人工确认，不得按药名自动绑定。写映射不授予签方或发药。平台管理员映射页后置。ACI-0215：`DRUG_CATALOG_READ` 同时允许同范围 `CLINIC_ADMIN` 检索目录以便确认映射，仍不得签方。
 - `PRINT_RETRY` / `BARCODE_SCAN`：同范围 `DOCTOR` 或 `NURSE` 可记录/重试打印并提交 HID 扫码查找。单独管理员与 AI 默认拒绝。打印重试不是签方；扫码不是发药或收费。
 - `BILLING_OPENING_RECEIVABLE_IMPORT`：同范围 `DOCTOR` 或 `CLINIC_ADMIN` 可导入期初应收。护士与 AI 默认拒绝。该授权不得用于绕过普通就诊收费的 ERP Item Price。
 - `DISPLAY_PREFERENCES_READ` / `DISPLAY_PREFERENCES_WRITE`：同范围 `DOCTOR`、`NURSE` 或 `CLINIC_ADMIN` 可读取或更新本人界面字体档位。AI 默认拒绝。不得读写其他 principal，不得把该偏好提升为患者、病历或打印模板事实。
-- `PLATFORM_ADMIN_WORKSPACE_READ`：仅 `PLATFORM_ADMIN` 可读取平台管理员工作台。ACI-0210 将其产品范围扩为诊所目录、能力状态、密钥版本/轮换状态和诊所能力分配；仍不授予患者临床内容读取，不得自授医师资格。单独医生、护士、诊所管理员与 AI 默认拒绝。运行时扩面属于 ACI-0211。
+- `PLATFORM_ADMIN_WORKSPACE_READ`：仅 `PLATFORM_ADMIN` 可读取平台管理员工作台。产品范围含诊所目录、能力状态、密钥版本/轮换状态和诊所能力分配；仍不授予患者临床内容读取，不得自授医师资格。单独医生、护士、诊所管理员与 AI 默认拒绝。
 - `CLINIC_ADMIN_WORKSPACE_READ`：仅同范围 `CLINIC_ADMIN` 可读取诊所管理员空骨架。该授权不授予签病历、诊断或处方。
 - `NURSE_WORKSPACE_READ`：仅同范围 `NURSE` 可读取护士空骨架；进入空骨架不要求 `REGISTERED_NURSE`。护士仍不得签诊断、正式病历或处方。
 - 医生空骨架复用既有 `DOCTOR_WORKSPACE_READ`（同范围 `DOCTOR + PHYSICIAN`）。护士、诊所管理员、平台系统管理员与无医师资格医生默认拒绝。
@@ -97,22 +100,28 @@ Doctor Web（ACI-0156）把 P0 界面拆成四个工作台外壳：医生接诊�
 
 ## ACI-0199 录音/转写运行时权限
 
-- `PROVIDER_SECRET_MANAGE`（ACI-0199 运行时仍有效，**治理上已作废**）：当前代码仍只允许当前 tenant/clinic 的 active `CLINIC_ADMIN` 配置或查看境内 ASR/LLM 密钥代管状态。护士、无管理员岗位的医生、跨范围或调用方自报身份默认拒绝。成功响应与 GET 状态不得回显密钥。
+- `PROVIDER_SECRET_MANAGE`：已退役。`allowedRoles` 为空，任何角色默认拒绝。
 - `SCRIBE_CONSENT_MATERIAL_REGISTER` 仅允许同范围 `DOCTOR + PHYSICIAN` 登记已批准告知全文。诊所管理员不能代签。
-- 配密钥或登记告知不等于录音已启用：问诊录音仍须服务端核对密钥、批准材料、加密存储与运行时 ASR。Feature flag 不得关闭这些门禁。
+- 配密钥或登记告知不等于录音已启用：问诊录音仍须服务端核对已分配能力、批准材料、加密存储与运行时 ASR。Feature flag 不得关闭这些门禁。
 
-## ACI-0210 Provider 密钥所有权（治理；运行时待 ACI-0211）
+## ACI-0211 Provider 密钥所有权（运行时候选）
 
-2026-09-13 所有者修正覆盖 ACI-0193/ACI-0199 的“诊所管理员管密钥”口径。下列动作是目标契约，**不是**当前 Integration 已实现行为。
+2026-09-13 所有者修正：供应商密钥只由平台管理员配置。ACI-0211 已把运行时拆分如下；独立复核延后到统一复核，不得自我最终验收。
 
-- `PROVIDER_SECRET_PLATFORM_MANAGE`：仅 `PLATFORM_ADMIN` 可提交、轮换、停用和测试供应商密钥。`CLINIC_ADMIN`、医生、护士、跨 tenant/clinic、AI 与客户端自报角色默认拒绝。响应不得回显密钥。
+- `PROVIDER_SECRET_PLATFORM_MANAGE`：仅 `PLATFORM_ADMIN` 可提交供应商密钥。语音转写供应商固定为科大讯飞；大模型供应商为 `DEEPSEEK` 或 `OPENAI_COMPATIBLE`，二者不得混用。`CLINIC_ADMIN`、医生、护士、跨 tenant/clinic、AI 与客户端自报角色默认拒绝。响应不得回显密钥。
 - `PROVIDER_CAPABILITY_STATUS_READ`：仅本诊所 active `CLINIC_ADMIN` 可读取脱敏能力状态（`AVAILABLE / UNAVAILABLE / DEGRADED / DISABLED`、供应商显示名、版本、更新时间）。不得返回密钥、密钥片段或测试材料。
 - `CLINIC_CAPABILITY_ASSIGN`：仅 `PLATFORM_ADMIN` 可按引用把已配置能力分配给指定 tenant/clinic。不得复制明文。医生端只消费分配结果。
-- 旧 `PROVIDER_SECRET_MANAGE` 在 ACI-0211 必须从诊所管理员收回；旧 `POST /v1/clinic-admin/provider-secrets` 必须稳定拒绝，不能作为兼容后门。
+- 旧 `POST /v1/clinic-admin/provider-secrets` 稳定拒绝 `403 PROVIDER_SECRET_CLINIC_WRITE_FORBIDDEN`。
 - `PLATFORM_ADMIN` 获得密钥管理权不等于获得 `ENCOUNTER` / `PATIENT` / 收费明细读取权。跨诊所页面只显示运营健康。
 - Feature flag 不得把密钥写权限交回诊所管理员，也不得关闭审计失败关闭。
 
-本节核心权限与 [ADR-008](./adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md) 已获临床安全批准；新增的 care relationship 与 correction 权限细节来自 [ADR-008 补充 01](./adr/ADR-008-ADDENDUM-01-CORRECTION-AND-CARE-RELATIONSHIP.md)，当前仍待临床安全批准和独立复核。真实身份系统和 care relationship 仍未集成验证。密钥所有权以 [ADR-031](./adr/ADR-031-PLATFORM-ADMIN-PROVIDER-SECRETS-AND-CLINIC-CAPABILITY.md) 为准，该 ADR 仍为 `Proposed`。
+## ACI-0212 会话恢复
+
+- `STAFF_SESSION_CREATE` 仍要求已验证 OIDC 主体。成功后服务器设置 HttpOnly 恢复 cookie。
+- `GET /v1/staff-identity/sessions/current` 可用恢复 cookie 重建 principal；不得凭浏览器自报角色或 localStorage 令牌进入工作台。
+- 过期、撤销、MFA 未完成或诊所范围不匹配必须退出临床页。Cookie 不是临床读取授权的额外扩大。
+
+本节核心权限与 [ADR-008](./adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md) 已获临床安全批准；新增的 care relationship 与 correction 权限细节来自 [ADR-008 补充 01](./adr/ADR-008-ADDENDUM-01-CORRECTION-AND-CARE-RELATIONSHIP.md)，当前仍待临床安全批准和独立复核。真实身份系统和 care relationship 仍未集成验证。密钥所有权以 [ADR-031](./adr/ADR-031-PLATFORM-ADMIN-PROVIDER-SECRETS-AND-CLINIC-CAPABILITY.md) 为准。该 ADR 已获所有者授权实施 ACI-0211 开发/测试范围；独立复核延后到统一复核，不得写成 `PRODUCTION-READY` 或 Accepted 生产决策。
 
 ## ACI-0178 接诊完成权限
 

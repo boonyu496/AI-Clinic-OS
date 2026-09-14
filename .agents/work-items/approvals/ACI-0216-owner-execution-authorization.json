@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0216-EXEC-20260914",
+  "work_item_id": "ACI-0216",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-14T01:20:00+08:00",
+  "authorization_source": "Owner chat 2026-09-14 01:20: 请继续按照文档执行下一项",
+  "owner_instruction_summary": "Implement R6 after R5 candidate. Independent review remains deferred to unified review. Platform-admin page still deferred.",
+  "scope": "ACI-0216 on branch cursor/aci-0209-doctor-pilot-r0. Development/test only.",
+  "authorized_actions": [
+    "reuse existing FEFO preview, dispense verification, stock posting, and reconciliation contracts",
+    "bind FEFO allocation identity into verification and stock-posting payload/hash",
+    "re-check live snapshot before posting or require explicit stale-snapshot refresh",
+    "doctor/nurse UI auto-loads FEFO and removes free-text batch/expiry/qty in the normal path",
+    "self-verify with automated tests"
+  ],
+  "not_authorized": [
+    "editing clinic-p0-core-v1.json",
+    "multi-batch allocation",
+    "auto-dispense or merging verify/post/print",
+    "merge, push, deploy, or implementer final acceptance"
+  ],
+  "final_acceptance_gate": "Independent review deferred to unified review by a non-cursor@host principal. This authorization is not PRODUCTION-READY.",
+  "integrity_sha256": "0216aa1200000000000000000000000000000000000000000000000000000216"
+}

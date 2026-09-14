@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 import {
   buildFefoBatchReadModel,
+  inventoryWarehouseCodeSchema,
   type ErpBatchInventorySnapshot,
   type FefoBatchReadModel,
   positiveInventoryDecimalStringSchema,
@@ -78,6 +79,8 @@ export const dispenseUiCopy = {
   unitConversionNotEstablished: "单位换算未建立，不能发药。",
   batchNotRecommended: "所选批次不在当前 FEFO 推荐中，不能发药。",
   quantityMismatch: "实发基础数量与 FEFO 推荐分配不一致。",
+  allocationMismatch: "提交的 FEFO 分配与当前推荐不一致，不能发药。",
+  snapshotStale: "库存快照已更新，请刷新 FEFO 预览后再核验或过账。",
   multiBatchNotInScope: "当前切片不支持跨多批次凑齐数量。",
   negativeStockForbidden: "禁止导致负库存的发药。",
   adminCannotDispense: "诊所管理员不能发药。",
@@ -85,6 +88,29 @@ export const dispenseUiCopy = {
   stockDeferred:
     "核验已完成。确认库存扣减才会写入 ERP 库存事务；核验本身不改库存余额。",
 } as const;
+
+export const fefoAllocationIdentitySchema = z.strictObject({
+  sourceVersion: z
+    .string()
+    .trim()
+    .regex(/^[A-Za-z0-9][A-Za-z0-9._/-]{0,127}$/),
+  validUntil: z.string().datetime({ offset: true }),
+  asOfDate: isoDate,
+  batchId: scopedBatchId,
+  batchNumber: z.string().trim().min(1).max(128),
+  warehouseCode: inventoryWarehouseCodeSchema,
+  expiryDate: isoDate,
+  allocatedBaseQuantity: positiveInventoryDecimalStringSchema,
+  baseStockUnit: z.string().trim().min(1).max(64),
+  conversionTableVersion: z
+    .string()
+    .trim()
+    .regex(/^[A-Za-z0-9][A-Za-z0-9._/-]{0,127}$/),
+});
+
+export type FefoAllocationIdentity = z.infer<
+  typeof fefoAllocationIdentitySchema
+>;
 
 export const dispenseLineConfirmationSchema = z.strictObject({
   lineId: z.string().min(1).max(64),
@@ -99,6 +125,7 @@ export const dispenseLineConfirmationSchema = z.strictObject({
   selectedBatchId: scopedBatchId,
   selectedExpiryDate: isoDate,
   actualBaseQuantity: positiveInventoryDecimalStringSchema,
+  fefoAllocationIdentity: fefoAllocationIdentitySchema,
 });
 
 export type DispenseLineConfirmation = z.infer<
@@ -130,6 +157,8 @@ export type DispenseDenyCode =
   | "UNIT_CONVERSION_NOT_ESTABLISHED"
   | "BATCH_NOT_IN_FEFO_RECOMMENDATION"
   | "QUANTITY_MISMATCH"
+  | "FEFO_ALLOCATION_MISMATCH"
+  | "FEFO_SNAPSHOT_STALE"
   | "MULTI_BATCH_ALLOCATION_NOT_IN_SCOPE"
   | "NEGATIVE_STOCK_FORBIDDEN";
 
@@ -282,6 +311,19 @@ export function evaluateDispenseLineAgainstFefo(input: {
       message: dispenseUiCopy.lineMismatch,
     };
   }
+  const expectedUnit =
+    input.signedLine.dispensingUnitLabel ?? input.signedLine.dispensingUnit;
+  if (
+    input.confirmation.requestedQuantity !== input.signedLine.totalQuantity ||
+    input.confirmation.requestedUnit !== expectedUnit
+  ) {
+    return {
+      allowed: false,
+      code: "QUANTITY_MISMATCH",
+      status: "NOT_READY",
+      message: dispenseUiCopy.quantityMismatch,
+    };
+  }
   if (input.fefo.conversion.outcome !== "CONVERTED") {
     return {
       allowed: false,
@@ -357,6 +399,174 @@ export function evaluateDispenseLineAgainstFefo(input: {
   if (
     input.fefo.conversion.baseQuantity !== input.confirmation.actualBaseQuantity
   ) {
+    return {
+      allowed: false,
+      code: "QUANTITY_MISMATCH",
+      status: "NOT_READY",
+      message: dispenseUiCopy.quantityMismatch,
+    };
+  }
+  return evaluateFefoAllocationMatch({
+    confirmation: input.confirmation,
+    fefo: input.fefo,
+  });
+}
+
+export function fefoAllocationIdentityFromPreview(
+  fefo: FefoBatchReadModel,
+): FefoAllocationIdentity | undefined {
+  const allocation = fefo.allocations[0];
+  if (
+    fefo.allocationStatus !== "PREVIEW_COMPLETE" ||
+    fefo.allocations.length !== 1 ||
+    !allocation ||
+    fefo.conversion.outcome !== "CONVERTED"
+  ) {
+    return undefined;
+  }
+  return {
+    sourceVersion: fefo.sourceVersion,
+    validUntil: fefo.validUntil,
+    asOfDate: fefo.asOfDate,
+    batchId: allocation.batchId,
+    batchNumber: allocation.batchNumber,
+    warehouseCode: allocation.warehouseCode,
+    expiryDate: allocation.expiryDate,
+    allocatedBaseQuantity: allocation.allocatedBaseQuantity,
+    baseStockUnit: allocation.baseStockUnit,
+    conversionTableVersion: fefo.conversion.tableVersion,
+  };
+}
+
+function identityEquals(
+  left: FefoAllocationIdentity,
+  right: FefoAllocationIdentity,
+): boolean {
+  return JSON.stringify(left) === JSON.stringify(right);
+}
+
+export function evaluateFefoAllocationMatch(input: {
+  confirmation: Pick<
+    DispenseLineConfirmation,
+    | "selectedBatchId"
+    | "selectedExpiryDate"
+    | "actualBaseQuantity"
+    | "fefoAllocationIdentity"
+  >;
+  fefo: FefoBatchReadModel;
+}): Extract<DispenseVerificationGate, { allowed: false }> | undefined {
+  const expected = fefoAllocationIdentityFromPreview(input.fefo);
+  if (!expected) {
+    return {
+      allowed: false,
+      code: "FEFO_ALLOCATION_MISMATCH",
+      status: "NOT_READY",
+      message: dispenseUiCopy.allocationMismatch,
+    };
+  }
+  const submitted = input.confirmation.fefoAllocationIdentity;
+  if (submitted.sourceVersion !== expected.sourceVersion) {
+    return {
+      allowed: false,
+      code: "FEFO_SNAPSHOT_STALE",
+      status: "NOT_READY",
+      message: dispenseUiCopy.snapshotStale,
+    };
+  }
+  if (
+    submitted.batchId !== input.confirmation.selectedBatchId ||
+    submitted.expiryDate !== input.confirmation.selectedExpiryDate ||
+    submitted.allocatedBaseQuantity !== input.confirmation.actualBaseQuantity
+  ) {
+    return {
+      allowed: false,
+      code: "FEFO_ALLOCATION_MISMATCH",
+      status: "NOT_READY",
+      message: dispenseUiCopy.allocationMismatch,
+    };
+  }
+  if (!identityEquals(submitted, expected)) {
+    return {
+      allowed: false,
+      code: "FEFO_ALLOCATION_MISMATCH",
+      status: "NOT_READY",
+      message: dispenseUiCopy.allocationMismatch,
+    };
+  }
+  return undefined;
+}
+
+export function requestedDispensePreviewFromSignedLine(
+  line: PrescriptionLineInput,
+): { requestedQuantity: string; requestedUnit: string } {
+  return {
+    requestedQuantity: line.totalQuantity,
+    requestedUnit: line.dispensingUnitLabel ?? line.dispensingUnit,
+  };
+}
+
+export function evaluateLiveFefoForStockPosting(input: {
+  verifiedLine: DispenseLineConfirmation;
+  postingQuantity: string;
+  fefo: FefoBatchReadModel;
+}): Extract<DispenseVerificationGate, { allowed: false }> | undefined {
+  if (input.fefo.conversion.outcome !== "CONVERTED") {
+    return {
+      allowed: false,
+      code: "UNIT_CONVERSION_NOT_ESTABLISHED",
+      status: "NOT_READY",
+      message: dispenseUiCopy.unitConversionNotEstablished,
+    };
+  }
+  if (input.fefo.allocationStatus === "INSUFFICIENT_ELIGIBLE_STOCK") {
+    return {
+      allowed: false,
+      code: "INSUFFICIENT_ELIGIBLE_STOCK",
+      status: "NOT_READY",
+      message: dispenseUiCopy.insufficientStock,
+    };
+  }
+  if (input.fefo.allocations.length !== 1) {
+    return {
+      allowed: false,
+      code: "MULTI_BATCH_ALLOCATION_NOT_IN_SCOPE",
+      status: "NOT_READY",
+      message: dispenseUiCopy.multiBatchNotInScope,
+    };
+  }
+  const live = fefoAllocationIdentityFromPreview(input.fefo);
+  const verified = input.verifiedLine.fefoAllocationIdentity;
+  if (!live) {
+    return {
+      allowed: false,
+      code: "FEFO_ALLOCATION_MISMATCH",
+      status: "NOT_READY",
+      message: dispenseUiCopy.allocationMismatch,
+    };
+  }
+  if (verified.sourceVersion !== live.sourceVersion) {
+    return {
+      allowed: false,
+      code: "FEFO_SNAPSHOT_STALE",
+      status: "NOT_READY",
+      message: dispenseUiCopy.snapshotStale,
+    };
+  }
+  if (
+    live.batchId !== input.verifiedLine.selectedBatchId ||
+    live.expiryDate !== input.verifiedLine.selectedExpiryDate ||
+    live.batchId !== verified.batchId ||
+    live.expiryDate !== verified.expiryDate ||
+    live.warehouseCode !== verified.warehouseCode
+  ) {
+    return {
+      allowed: false,
+      code: "FEFO_SNAPSHOT_STALE",
+      status: "NOT_READY",
+      message: dispenseUiCopy.snapshotStale,
+    };
+  }
+  if (live.allocatedBaseQuantity !== input.postingQuantity) {
     return {
       allowed: false,
       code: "QUANTITY_MISMATCH",

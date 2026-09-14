@@ -8,7 +8,8 @@ import type {
 } from "../domain/authorization.js";
 import {
   buildDispenseFefoPreview,
-  evaluateDispenseLineAgainstFefo,
+  evaluateLiveFefoForStockPosting,
+  fefoAllocationIdentityFromPreview,
   type DispenseLineConfirmation,
 } from "../domain/dispensing.js";
 import {
@@ -228,6 +229,17 @@ function throwGate(
 }
 
 function mapInventoryReadError(error: unknown): never {
+  if (
+    error instanceof Error &&
+    error.message === "INVALID_OR_STALE_ERP_INVENTORY_SNAPSHOT"
+  ) {
+    throw new AppError(
+      409,
+      "FEFO_SNAPSHOT_STALE",
+      stockPostingUiCopy.snapshotStale,
+      false,
+    );
+  }
   if (error instanceof ErpNextInventoryReadError) {
     if (error.code === "ERPNEXT_INVENTORY_INVALID_RESPONSE") {
       throw new AppError(
@@ -302,28 +314,14 @@ async function assertLiveFefo(
       evaluatedAt: clock.evaluatedAt,
       asOfDate: clock.asOfDate,
     });
-    const confirmation: DispenseLineConfirmation = {
-      ...verificationLine,
-      actualBaseQuantity: postingQuantity,
-    };
-    const deny = evaluateDispenseLineAgainstFefo({
-      signedLine: {
-        lineId: verificationLine.lineId,
-        drugCode: verificationLine.drugCode,
-        drugDisplayName: verificationLine.drugDisplayName,
-        allergenCodes: [],
-        doseAmount: "1",
-        doseUnit: "mg",
-        route: "oral",
-        frequency: "once",
-        durationDays: "1",
-      },
-      confirmation,
+    const deny = evaluateLiveFefoForStockPosting({
+      verifiedLine: verificationLine,
+      postingQuantity,
       fefo,
     });
     if (deny) throw new AppError(409, deny.code, deny.message, false);
-    const allocation = fefo.allocations[0];
-    if (!allocation) {
+    const live = fefoAllocationIdentityFromPreview(fefo);
+    if (!live) {
       throw new AppError(
         409,
         "INSUFFICIENT_ELIGIBLE_STOCK",
@@ -332,8 +330,8 @@ async function assertLiveFefo(
       );
     }
     return {
-      warehouseCode: allocation.warehouseCode,
-      baseStockUnit: allocation.baseStockUnit,
+      warehouseCode: live.warehouseCode,
+      baseStockUnit: live.baseStockUnit,
     };
   } catch (error) {
     if (error instanceof AppError) throw error;

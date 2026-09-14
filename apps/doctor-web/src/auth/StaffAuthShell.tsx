@@ -5,13 +5,16 @@ import { LocalRoleSwitcher } from "./LocalRoleSwitcher";
 import { isLocalRoleSwitcherEnabled } from "../workspace/local-role-switcher";
 import {
   isClinicWorkspaceRole,
+  staffOperatorLabel,
   type ClinicWorkspaceRole,
 } from "../workspace/workspace-model";
 import {
   ClinicApiError,
   createStaffSession,
+  getCurrentStaffSession,
   revokeCurrentStaffSession,
   setClinicApiAccessToken,
+  type StaffSessionView,
 } from "../api/clinic-api";
 import {
   clearOidcTransaction,
@@ -25,12 +28,14 @@ import {
 
 type AuthState =
   | "unconfigured"
+  | "restoring"
   | "signed_out"
   | "redirecting"
   | "exchanging"
   | "mfa_required"
   | "authenticated"
   | "signing_out"
+  | "unavailable"
   | "error";
 
 export interface StaffAuthShellProps {
@@ -59,13 +64,17 @@ export function StaffAuthShell({
   );
   const [state, setState] = useState<AuthState>(() => {
     if (!oidcConfig) return "unconfigured";
-    return isCallbackLocation() ? "exchanging" : "signed_out";
+    if (isCallbackLocation()) return "exchanging";
+    return "restoring";
   });
   const [message, setMessage] = useState<string>();
   const [mfaCode, setMfaCode] = useState("");
   const [walkthroughRole, setWalkthroughRole] = useState<ClinicWorkspaceRole>();
   const [sessionRole, setSessionRole] = useState<ClinicWorkspaceRole>();
+  const [operatorLabel, setOperatorLabel] = useState<string>();
+  const [sessionClinicId, setSessionClinicId] = useState<string>();
   const callbackStarted = useRef(false);
+  const restoreStarted = useRef(false);
   const localSwitcherEnabled =
     allowLocalRoleSwitcher ?? isLocalRoleSwitcherEnabled();
 
@@ -86,6 +95,24 @@ export function StaffAuthShell({
     return true;
   }
 
+  function applyStaffSession(session: StaffSessionView): boolean {
+    if (!enterResolvedWorkspace(session.workspaceRole)) {
+      return false;
+    }
+    if (isClinicWorkspaceRole(session.workspaceRole)) {
+      setOperatorLabel(
+        staffOperatorLabel({
+          workspaceRole: session.workspaceRole,
+          ...(session.operatorDisplayName
+            ? { displayName: session.operatorDisplayName }
+            : {}),
+        }),
+      );
+      setSessionClinicId(session.clinicId);
+    }
+    return true;
+  }
+
   async function establishServerSession(
     token: StaffAccessToken,
     challengeCode?: string,
@@ -93,7 +120,7 @@ export function StaffAuthShell({
     setClinicApiAccessToken(token.accessToken, token.expiresAt);
     try {
       const session = await createStaffSession(challengeCode);
-      if (!enterResolvedWorkspace(session.workspaceRole)) {
+      if (!applyStaffSession(session)) {
         return;
       }
       if (isCallbackLocation()) {
@@ -130,6 +157,46 @@ export function StaffAuthShell({
       });
   }, [oidcConfig]);
 
+  useEffect(() => {
+    if (
+      !oidcConfig ||
+      isCallbackLocation() ||
+      restoreStarted.current ||
+      state !== "restoring"
+    ) {
+      return;
+    }
+    restoreStarted.current = true;
+    void getCurrentStaffSession()
+      .then((session) => {
+        applyStaffSession(session);
+      })
+      .catch((error: unknown) => {
+        if (
+          error instanceof ClinicApiError &&
+          [
+            "AUTHENTICATION_REQUIRED",
+            "SESSION_NOT_FOUND",
+            "SESSION_EXPIRED",
+            "SESSION_REVOKED",
+            "SESSION_SCOPE_MISMATCH",
+            "MFA_REQUIRED",
+            "MFA_SESSION_CHALLENGE_REQUIRED",
+          ].includes(error.code)
+        ) {
+          setMessage(
+            error.code === "SESSION_EXPIRED" || error.code === "SESSION_REVOKED"
+              ? error.message
+              : undefined,
+          );
+          setState("signed_out");
+          return;
+        }
+        setMessage(authErrorMessage(error));
+        setState("unavailable");
+      });
+  }, [oidcConfig, state]);
+
   async function startLogin() {
     if (!oidcConfig) return;
     setMessage(undefined);
@@ -148,7 +215,7 @@ export function StaffAuthShell({
     setMessage(undefined);
     try {
       const session = await createStaffSession(mfaCode);
-      if (!enterResolvedWorkspace(session.workspaceRole)) {
+      if (!applyStaffSession(session)) {
         return;
       }
       setMfaCode("");
@@ -211,6 +278,8 @@ export function StaffAuthShell({
         <App
           identitySource="OIDC_SESSION"
           onLogout={() => void logout()}
+          {...(operatorLabel ? { operatorLabel } : {})}
+          {...(sessionClinicId ? { sessionClinicId } : {})}
           signingOut={state === "signing_out"}
           workspaceRole={sessionRole}
         />
@@ -234,90 +303,108 @@ export function StaffAuthShell({
       </header>
       <div className="login-main">
         <Card className="auth-card login-card" id="staff-login-panel">
-        <div className="auth-brand" aria-label="AI Clinic OS">
-          <span className="brand-symbol">AI</span>
-          <div>
-            <strong>Clinic OS</strong>
-            <span>诊所员工工作台</span>
+          <div className="auth-brand" aria-label="AI Clinic OS">
+            <span className="brand-symbol">AI</span>
+            <div>
+              <strong>Clinic OS</strong>
+              <span>诊所员工工作台</span>
+            </div>
           </div>
-        </div>
 
-        {state === "unconfigured" ? (
-          <section aria-labelledby="login-unavailable-title">
-            <StatusBadge tone="warning">登录未配置</StatusBadge>
-            <h1 id="login-unavailable-title">员工登录暂不可用</h1>
-            <p>
-              当前浏览器没有完整的 OIDC Authorization Code + PKCE
-              配置。系统不会使用模拟员工身份或访问令牌进入诊疗工作台。
-            </p>
-            <p className="auth-hint">
-              请联系管理员完成身份提供方与回调地址配置。
-            </p>
-            {localSwitcherEnabled && (
-              <LocalRoleSwitcher onSelect={setWalkthroughRole} />
-            )}
-          </section>
-        ) : state === "mfa_required" ? (
-          <form
-            className="auth-form"
-            onSubmit={(event) => void completeMfa(event)}
-          >
-            <StatusBadge tone="warning">需要二次验证</StatusBadge>
-            <h1>输入动态验证码</h1>
-            <p>{message ?? "请输入认证器中当前显示的 6 位 TOTP 验证码。"}</p>
-            <label>
-              6 位验证码
-              <input
-                autoComplete="one-time-code"
-                inputMode="numeric"
-                maxLength={6}
-                onChange={(event) =>
-                  setMfaCode(event.target.value.replace(/\D/gu, ""))
-                }
-                pattern="[0-9]{6}"
-                required
-                value={mfaCode}
-              />
-            </label>
-            <Button
-              disabled={mfaCode.length !== 6}
-              type="submit"
-              variant="primary"
+          {state === "unconfigured" ? (
+            <section aria-labelledby="login-unavailable-title">
+              <StatusBadge tone="warning">登录未配置</StatusBadge>
+              <h1 id="login-unavailable-title">员工登录暂不可用</h1>
+              <p>
+                当前浏览器没有完整的 OIDC Authorization Code + PKCE
+                配置。系统不会使用模拟员工身份或访问令牌进入诊疗工作台。
+              </p>
+              <p className="auth-hint">
+                请联系管理员完成身份提供方与回调地址配置。
+              </p>
+              {localSwitcherEnabled && (
+                <LocalRoleSwitcher onSelect={setWalkthroughRole} />
+              )}
+            </section>
+          ) : state === "mfa_required" ? (
+            <form
+              className="auth-form"
+              onSubmit={(event) => void completeMfa(event)}
             >
-              验证并进入工作台
-            </Button>
-          </form>
-        ) : state === "exchanging" || state === "redirecting" ? (
-          <section aria-live="polite">
-            <StatusBadge tone="neutral">正在验证</StatusBadge>
-            <h1>正在建立员工会话</h1>
-            <p>正在校验登录回调并建立受审计的服务器会话，请稍候。</p>
-          </section>
-        ) : state === "error" ? (
-          <section aria-labelledby="login-error-title">
-            <StatusBadge tone="danger">登录失败</StatusBadge>
-            <h1 id="login-error-title">未进入诊疗工作台</h1>
-            <p role="alert">{message}</p>
-            <Button onClick={() => void startLogin()} variant="primary">
-              重新登录
-            </Button>
-          </section>
-        ) : (
-          <section aria-labelledby="staff-login-title">
-            <StatusBadge tone="neutral">仅限诊所员工</StatusBadge>
-            <h1 id="staff-login-title">员工安全登录</h1>
-            <p>
-              使用诊所员工账号登录。角色、诊所范围和执业资格仅由服务器确定。
-            </p>
-            <Button onClick={() => void startLogin()} variant="primary">
-              使用员工账号登录
-            </Button>
-            {localSwitcherEnabled && (
-              <LocalRoleSwitcher onSelect={setWalkthroughRole} />
-            )}
-          </section>
-        )}
-      </Card>
+              <StatusBadge tone="warning">需要二次验证</StatusBadge>
+              <h1>输入动态验证码</h1>
+              <p>{message ?? "请输入认证器中当前显示的 6 位 TOTP 验证码。"}</p>
+              <label>
+                6 位验证码
+                <input
+                  autoComplete="one-time-code"
+                  inputMode="numeric"
+                  maxLength={6}
+                  onChange={(event) =>
+                    setMfaCode(event.target.value.replace(/\D/gu, ""))
+                  }
+                  pattern="[0-9]{6}"
+                  required
+                  value={mfaCode}
+                />
+              </label>
+              <Button
+                disabled={mfaCode.length !== 6}
+                type="submit"
+                variant="primary"
+              >
+                验证并进入工作台
+              </Button>
+            </form>
+          ) : state === "exchanging" || state === "redirecting" ? (
+            <section aria-live="polite">
+              <StatusBadge tone="neutral">正在验证</StatusBadge>
+              <h1>正在建立员工会话</h1>
+              <p>正在校验登录回调并建立受审计的服务器会话，请稍候。</p>
+            </section>
+          ) : state === "restoring" ? (
+            <section aria-live="polite">
+              <StatusBadge tone="neutral">正在恢复</StatusBadge>
+              <h1>正在恢复员工会话</h1>
+              <p>正在从服务器确认当前会话，请稍候。</p>
+            </section>
+          ) : state === "unavailable" ? (
+            <section aria-labelledby="identity-unavailable-title">
+              <StatusBadge tone="warning">身份服务不可用</StatusBadge>
+              <h1 id="identity-unavailable-title">无法确认员工会话</h1>
+              <p role="alert">
+                {message ?? "身份服务暂时不可用。系统不会猜测登录状态。"}
+              </p>
+              <Button onClick={() => void startLogin()} variant="primary">
+                重新登录
+              </Button>
+            </section>
+          ) : state === "error" ? (
+            <section aria-labelledby="login-error-title">
+              <StatusBadge tone="danger">登录失败</StatusBadge>
+              <h1 id="login-error-title">未进入诊疗工作台</h1>
+              <p role="alert">{message}</p>
+              <Button onClick={() => void startLogin()} variant="primary">
+                重新登录
+              </Button>
+            </section>
+          ) : (
+            <section aria-labelledby="staff-login-title">
+              <StatusBadge tone="neutral">仅限诊所员工</StatusBadge>
+              <h1 id="staff-login-title">员工安全登录</h1>
+              <p>
+                使用诊所员工账号登录。角色、诊所范围和执业资格仅由服务器确定。
+              </p>
+              {message && <p role="alert">{message}</p>}
+              <Button onClick={() => void startLogin()} variant="primary">
+                使用员工账号登录
+              </Button>
+              {localSwitcherEnabled && (
+                <LocalRoleSwitcher onSelect={setWalkthroughRole} />
+              )}
+            </section>
+          )}
+        </Card>
       </div>
     </main>
   );

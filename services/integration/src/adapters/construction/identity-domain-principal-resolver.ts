@@ -164,36 +164,47 @@ export class IdentityDomainPrincipalResolver implements PrincipalResolver {
     }
 
     const identity = verification;
-
     const snapshot = await this.identityDomainRepository.findByVerifiedIdentity(
       {
         issuer: identity.issuer,
         subject: identity.subject,
       },
     );
-
-    if (!snapshot || !isActiveUser(snapshot.user)) {
+    const principal = principalFromIdentitySnapshot(snapshot, now);
+    if (!principal) {
       throw authenticationRequired();
     }
-
-    const activeMemberships = membershipsById(snapshot, now);
-
     return {
-      id: snapshot.user.userId,
+      ...principal,
       authenticationIssuer: identity.issuer,
       authenticationSessionId: identity.sessionId,
       authenticationExpiresAt: identity.expiresAt,
-      roleAssignments: toAuthorizedRoleAssignments(
-        snapshot,
-        activeMemberships,
-        now,
-      ),
-      clinicMemberships: toAuthorizedMemberships(activeMemberships),
-      clinicalQualifications: toAuthorizedQualifications(
-        snapshot,
-        activeMemberships,
-        now,
-      ),
     };
   }
+}
+
+export function principalFromIdentitySnapshot(
+  snapshot: IdentityDomainSnapshot | undefined,
+  now: Date,
+): AuthenticatedPrincipal | undefined {
+  if (!snapshot || !isActiveUser(snapshot.user)) {
+    return undefined;
+  }
+  const activeMemberships = membershipsById(snapshot, now);
+  const displayName = snapshot.user.displayName?.trim();
+  return {
+    id: snapshot.user.userId,
+    ...(displayName ? { displayName } : {}),
+    roleAssignments: toAuthorizedRoleAssignments(
+      snapshot,
+      activeMemberships,
+      now,
+    ),
+    clinicMemberships: toAuthorizedMemberships(activeMemberships),
+    clinicalQualifications: toAuthorizedQualifications(
+      snapshot,
+      activeMemberships,
+      now,
+    ),
+  };
 }

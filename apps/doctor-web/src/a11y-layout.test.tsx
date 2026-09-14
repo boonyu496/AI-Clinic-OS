@@ -25,10 +25,10 @@ function LayoutFixture() {
       <article className="visit-card patient-candidate">
         <div>
           <strong>
-            张三 接诊卡片：特大号 22px 下长姓名与 Direct Encounter
+            张三 接诊卡片：特大号 22px 下长姓名与直接接诊
             摘要必须完整换行，不能从中间折断
           </strong>
-          <span>Quick Visit · 过敏未建立 · 当前操作身份未记录</span>
+          <span>直接接诊 · 过敏未建立 · 当前操作身份姓名未建立</span>
         </div>
         <button className="clinic-button clinic-button--primary" type="button">
           确认使用此患者

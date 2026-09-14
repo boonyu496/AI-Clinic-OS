@@ -177,7 +177,7 @@ function AiAssistant({
     <section className="ai-assistant" aria-labelledby="ai-assistant-title">
       <div className="ai-assistant__header">
         <div>
-          <p className="eyebrow">AI Assistant · synthetic validation only</p>
+          <p className="eyebrow">AI 辅助整理 · 仅候选</p>
           <h2 id="ai-assistant-title">AI 病历整理候选</h2>
         </div>
         <StatusBadge tone="warning">仅候选 · 不会自动写入病历</StatusBadge>
@@ -563,7 +563,7 @@ function ManualNoteDraft({
     <section className="manual-note" aria-labelledby="manual-note-title">
       <div className="manual-note__header">
         <div>
-          <p className="eyebrow">Manual documentation</p>
+          <p className="eyebrow">手工病历</p>
           <h2 id="manual-note-title">{noteTitle}</h2>
         </div>
         <StatusBadge
@@ -580,8 +580,8 @@ function ManualNoteDraft({
       </div>
       <p className="manual-note__guidance">
         {readOnly
-          ? "本接诊病历已完成医生显式确认，服务端会写入 FHIR DocumentReference。保存不会再次成为确认动作。补正与作废不在当前切片范围内。"
-          : "仅记录医护人员手工输入内容。保存病历草稿不会成为正式病历。确认正式病历是单独动作，由服务端写入 FHIR DocumentReference。补正与作废不在当前切片范围内。"}
+          ? "本接诊病历已完成医生显式确认，已写入正式临床记录。保存不会再次成为确认动作。补正与作废不在当前切片范围内。"
+          : "仅记录医护人员手工输入内容。保存病历草稿不会成为正式病历。确认正式病历是单独动作，由医生本人完成。补正与作废不在当前切片范围内。"}
       </p>
       {!readOnly && (
         <AiAssistant encounter={encounter} onApply={applyAiCandidate} />
@@ -674,7 +674,13 @@ function ManualNoteDraft({
                 {workingKind === "save" ? "正在保存草稿…" : "保存病历草稿"}
               </Button>
               <Button
-                disabled={working || draftLoadState !== "ready"}
+                disabled={
+                  working ||
+                  draftLoadState !== "ready" ||
+                  savedVersion === undefined ||
+                  dirty ||
+                  !hasContent
+                }
                 onClick={confirmFormalNote}
                 type="button"
                 variant="secondary"
@@ -861,7 +867,7 @@ function EncounterDiagnosisPanel({
 
     if (
       !window.confirm(
-        `确定将【${display} (${code})】作为当前接诊的正式临床诊断签署并确认？签署后将作为法定事实写入 Medplum FHIR Condition。`,
+        `确定将【${display} (${code})】作为当前接诊的正式临床诊断签署并确认？签署后将作为法定事实写入临床记录。`,
       )
     ) {
       return;
@@ -903,7 +909,7 @@ function EncounterDiagnosisPanel({
           <p className="eyebrow" style={{ margin: 0 }}>
             Clinical Assessment
           </p>
-          <h3 style={{ margin: 0 }}>接诊临床诊断（FHIR Condition 签署）</h3>
+          <h3 style={{ margin: 0 }}>接诊临床诊断签署</h3>
         </div>
         <StatusBadge
           tone={currentConfirmedConditions.length > 0 ? "success" : "warning"}
@@ -1093,8 +1099,10 @@ function EncounterDiagnosisPanel({
 
 export function DoctorWorkspacePanel({
   encounter,
+  operatorLabel,
 }: {
   encounter: EncounterSummary;
+  operatorLabel?: string;
 }) {
   const [workspace, setWorkspace] = useState<DoctorWorkspace>();
   const [workspaceState, setWorkspaceState] = useState<
@@ -1213,7 +1221,7 @@ export function DoctorWorkspacePanel({
   async function finishEncounter() {
     if (
       !window.confirm(
-        "完成接诊会把当前 FHIR Encounter 显式更新为 finished。系统将重新核验身份、正式病历、诊断、处方、收费、发药与库存状态；未满足时不会完成。是否继续？",
+        "完成接诊会把当前就诊记录更新为已完成。系统将重新核验身份、正式病历、诊断、处方、收费、发药与库存状态；未满足时不会完成。是否继续？",
       )
     ) {
       return;
@@ -1261,7 +1269,7 @@ export function DoctorWorkspacePanel({
     },
     {
       label: "接诊已开始",
-      detail: "已开始（当前 Encounter）",
+      detail: "本次就诊已开始",
       tone: "success" as const,
     },
     {
@@ -1335,7 +1343,7 @@ export function DoctorWorkspacePanel({
           >
             <div className="patient-safety-header__title">
               <div>
-                <p className="eyebrow">Patient Safety Header</p>
+                <p className="eyebrow">患者安全信息</p>
                 <h2 id="patient-safety-header-title">
                   {workspace.patient.displayName}
                 </h2>
@@ -1366,15 +1374,20 @@ export function DoctorWorkspacePanel({
                   {patientAge(workspace.patient.birthDate)}
                 </dd>
               </div>
-              <div>
-                <dt>当前诊所</dt>
-                <dd>{workspace.clinicId}</dd>
-              </div>
-              <div>
-                <dt>当前 Encounter</dt>
-                <dd>Encounter/{workspace.currentEncounter.id}</dd>
-              </div>
             </dl>
+            <details className="visit-tech-details">
+              <summary>技术详情</summary>
+              <dl>
+                <div>
+                  <dt>诊所内部标识</dt>
+                  <dd>{workspace.clinicId}</dd>
+                </div>
+                <div>
+                  <dt>本次就诊内部标识</dt>
+                  <dd>{workspace.currentEncounter.id}</dd>
+                </div>
+              </dl>
+            </details>
             <p className="patient-safety-header__notice">
               {identityConfirmationNotice(
                 workspace.patient.identityConfirmation,
@@ -1386,6 +1399,7 @@ export function DoctorWorkspacePanel({
               {(
                 [
                   {
+                    id: "visit-section-intake",
                     label: "问诊",
                     detail: "病历草稿",
                     tone:
@@ -1396,21 +1410,29 @@ export function DoctorWorkspacePanel({
                           : ("neutral" as const),
                   },
                   {
-                    label: "检查",
-                    detail: "生命体征",
-                    tone: "neutral" as const,
+                    id: "visit-section-diagnosis",
+                    label: "诊断",
+                    detail: "临床诊断",
+                    tone: diagnosisWorkflowTone(
+                      currentConfirmedConditions.length > 0
+                        ? "confirmed"
+                        : "not-recorded",
+                    ),
                   },
                   {
-                    label: "处方",
+                    id: "visit-section-rx",
+                    label: "处方/发药",
                     detail: "医生确认",
                     tone: prescriptionWorkflowTone(prescriptionWorkflowState),
                   },
                   {
+                    id: "visit-section-billing",
                     label: "收费",
                     detail: "经营过账",
                     tone: operationalWorkflowTone(billingWorkflowState),
                   },
                   {
+                    id: "visit-section-complete",
                     label: "完成",
                     detail: completedEncounter ? "已结束" : "待结束",
                     tone: completedEncounter
@@ -1423,13 +1445,23 @@ export function DoctorWorkspacePanel({
                   className={`visit-stepper__item visit-stepper__item--${step.tone}`}
                   key={step.label}
                 >
-                  <span aria-hidden="true" className="visit-stepper__index">
-                    {index + 1}
-                  </span>
-                  <div>
-                    <span>{step.label}</span>
-                    <span>{step.detail}</span>
-                  </div>
+                  <button
+                    className="visit-stepper__button"
+                    onClick={() => {
+                      document
+                        .getElementById(step.id)
+                        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }}
+                    type="button"
+                  >
+                    <span aria-hidden="true" className="visit-stepper__index">
+                      {index + 1}
+                    </span>
+                    <span>
+                      <span>{step.label}</span>
+                      <span>{step.detail}</span>
+                    </span>
+                  </button>
                 </li>
               ))}
             </ol>
@@ -1452,11 +1484,11 @@ export function DoctorWorkspacePanel({
                 </div>
                 <div>
                   <dt>接诊类型</dt>
-                  <dd>门诊 Direct Encounter</dd>
+                  <dd>门诊直接接诊</dd>
                 </div>
                 <div>
                   <dt>当前操作身份</dt>
-                  <dd>未记录</dd>
+                  <dd>{operatorLabel ?? "正在从服务器确认"}</dd>
                 </div>
                 <div>
                   <dt>病历草稿</dt>
@@ -1465,7 +1497,7 @@ export function DoctorWorkspacePanel({
               </dl>
             </Card>
 
-            <Card title="诊疗流程状态">
+            <Card title="诊疗流程状态" id="visit-section-complete">
               <ul className="workflow-list">
                 {taskRows.map((task) => (
                   <li key={task.label}>
@@ -1507,7 +1539,7 @@ export function DoctorWorkspacePanel({
                   ·
                 </span>
                 <strong>暂无既往就诊记录</strong>
-                <p>当前患者范围内未返回其他 Encounter。</p>
+                <p>当前患者范围内未返回其他就诊记录。</p>
               </div>
             ) : (
               <ol className="encounter-history-list">
@@ -1521,7 +1553,10 @@ export function DoctorWorkspacePanel({
                       </span>
                     </div>
                     <div className="encounter-history-list__meta">
-                      <span>Encounter/{item.id}</span>
+                      <details className="visit-tech-details">
+                        <summary>技术详情</summary>
+                        <span>{item.id}</span>
+                      </details>
                       <span>
                         工作层草稿：
                         {item.draftStatus === "draft-present"
@@ -1586,21 +1621,21 @@ export function DoctorWorkspacePanel({
         </>
       )}
 
-      <Card className="manual-note-card" title="当前接诊病历">
+      <Card className="manual-note-card" id="visit-section-intake" title="当前接诊病历">
         <ManualNoteDraft
           encounter={encounter}
           onFormalState={setNoteFormalState}
           onWorkflowState={setDraftWorkflowState}
         />
       </Card>
-      <Card className="encounter-diagnosis-card" title="当前接诊临床诊断">
+      <Card className="encounter-diagnosis-card" id="visit-section-diagnosis" title="当前接诊临床诊断">
         <EncounterDiagnosisPanel
           encounterId={encounter.id}
           currentConfirmedConditions={currentConfirmedConditions}
           onConditionConfirmed={reloadClinicalHistory}
         />
       </Card>
-      <Card className="prescription-card" title="当前接诊处方">
+      <Card className="prescription-card" id="visit-section-rx" title="当前接诊处方">
         <PrescriptionPanel
           encounterId={encounter.id}
           confirmedConditionCodes={confirmedConditionCodes}
@@ -1608,7 +1643,7 @@ export function DoctorWorkspacePanel({
           onWorkflowState={setPrescriptionWorkflowState}
         />
       </Card>
-      <Card className="encounter-billing-card" title="当前接诊收费">
+      <Card className="encounter-billing-card" id="visit-section-billing" title="当前接诊收费">
         <div
           style={{
             display: "flex",

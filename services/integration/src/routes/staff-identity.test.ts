@@ -18,7 +18,13 @@ import type {
 import { StaffIdentityAuditWriteError } from "../ports/staff-identity-lifecycle-repository.js";
 import type { WorkspaceAccessAuditRepository } from "../ports/workspace-access-audit-repository.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
+import { CookieResumePrincipalResolver } from "../adapters/construction/cookie-resume-principal-resolver.js";
+import { InMemoryIdentityDomainRepository } from "../adapters/construction/in-memory-identity-domain-repository.js";
 import {
+  syntheticClinicMembership,
+  syntheticIdentityDomainSnapshot,
+  syntheticRoleAssignment,
+  syntheticUser,
   syntheticVerifiedIdentity,
   SyntheticVerifiedIdentityResolver,
 } from "../testing/synthetic-identity-fixtures.js";
@@ -73,6 +79,7 @@ function inMemoryRepository(): StaffIdentityLifecycleRepository & {
 } {
   const invitations = new Map<string, StaffInvitationRecord>();
   const sessions = new Map<string, StaffSessionRecord>();
+  const resumeHashes = new Map<string, string>();
   let totp: StaffTotpRecord | undefined;
 
   return {
@@ -135,6 +142,9 @@ function inMemoryRepository(): StaffIdentityLifecycleRepository & {
         revokedBy: null,
       };
       sessions.set(record.id, record);
+      if (input.resumeTokenHash) {
+        resumeHashes.set(input.resumeTokenHash, record.id);
+      }
 
       return record;
     },
@@ -145,6 +155,14 @@ function inMemoryRepository(): StaffIdentityLifecycleRepository & {
           session.clinicId === input.clinicId &&
           session.identitySessionHash === input.identitySessionHash,
       );
+    },
+    async findSessionByResumeTokenHash(input) {
+      const sessionId = resumeHashes.get(input.resumeTokenHash);
+      const session = sessionId ? sessions.get(sessionId) : undefined;
+      return session?.tenantId === input.tenantId &&
+        session.clinicId === input.clinicId
+        ? session
+        : undefined;
     },
     async findSessionById(input) {
       const session = sessions.get(input.id);
@@ -466,6 +484,12 @@ describe("staff identity lifecycle API", () => {
       headers,
     });
     expect(issued.statusCode).toBe(200);
+    expect(String(issued.headers["set-cookie"] ?? "")).toContain(
+      "clinic_staff_session=",
+    );
+    expect(JSON.stringify(issued.json())).not.toContain(
+      "clinic_staff_session=",
+    );
 
     const current = await app.inject({
       method: "GET",
@@ -476,6 +500,99 @@ describe("staff identity lifecycle API", () => {
     expect(current.json().data.status).toBe("ACTIVE");
     expect(current.json().data.workspaceRole).toBe("CLINIC_ADMIN");
     expect(issued.json().data.workspaceRole).toBe("CLINIC_ADMIN");
+  });
+
+  it("restores GET current from the HttpOnly cookie without a bearer", async () => {
+    const repository = inMemoryRepository();
+    const oidcResolver = resolverFor("CLINIC_ADMIN");
+    const cookieResume = new CookieResumePrincipalResolver(
+      {
+        resolve: vi
+          .fn()
+          .mockRejectedValue(
+            new AppError(401, "AUTHENTICATION_REQUIRED", "需要有效身份认证。"),
+          ),
+      },
+      repository,
+      new InMemoryIdentityDomainRepository([
+        syntheticIdentityDomainSnapshot({
+          user: syntheticUser({ userId: "clinic_admin-1" }),
+          clinicMemberships: [
+            syntheticClinicMembership({
+              userId: "clinic_admin-1",
+              tenantId: "tenant-a",
+              clinicId: "clinic-a",
+            }),
+          ],
+          roleAssignments: [
+            syntheticRoleAssignment({
+              tenantId: "tenant-a",
+              clinicId: "clinic-a",
+              role: "CLINIC_ADMIN",
+            }),
+          ],
+        }),
+      ]),
+      { mfaEnforcementEnabled: false, clock: () => FIXED_NOW },
+    );
+    const app = buildStaffApp({
+      staffIdentityRepository: repository,
+      principalResolver: cookieResume,
+      staffSessionBootstrapPrincipalResolver: oidcResolver,
+    });
+
+    const issued = await app.inject({
+      method: "POST",
+      url: "/v1/staff-identity/sessions",
+      headers,
+    });
+    expect(issued.statusCode).toBe(200);
+    const cookieHeader = String(issued.headers["set-cookie"] ?? "");
+    const cookieMatch = cookieHeader.match(/clinic_staff_session=([^;]+)/u);
+    expect(cookieMatch?.[1]).toBeTruthy();
+
+    const restored = await app.inject({
+      method: "GET",
+      url: "/v1/staff-identity/sessions/current",
+      headers: {
+        ...headers,
+        cookie: `clinic_staff_session=${cookieMatch?.[1]}`,
+      },
+    });
+    expect(restored.statusCode).toBe(200);
+    expect(restored.json().data).toMatchObject({
+      status: "ACTIVE",
+      workspaceRole: "CLINIC_ADMIN",
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+    });
+    expect(JSON.stringify(restored.json())).not.toContain(
+      cookieMatch?.[1] ?? "missing",
+    );
+
+    const revoked = await app.inject({
+      method: "POST",
+      url: "/v1/staff-identity/sessions/current/revoke",
+      headers: {
+        ...headers,
+        cookie: `clinic_staff_session=${cookieMatch?.[1]}`,
+      },
+    });
+    expect(revoked.statusCode).toBe(200);
+    expect(String(revoked.headers["set-cookie"] ?? "")).toContain("Max-Age=0");
+
+    const afterRevoke = await app.inject({
+      method: "GET",
+      url: "/v1/staff-identity/sessions/current",
+      headers: {
+        ...headers,
+        cookie: `clinic_staff_session=${cookieMatch?.[1]}`,
+      },
+    });
+    expect(afterRevoke.statusCode).toBe(401);
+    expect(afterRevoke.json()).toMatchObject({
+      error: { code: "SESSION_REVOKED" },
+    });
   });
 
   it("returns NURSE workspaceRole for a nurse session and does not default to DOCTOR", async () => {
@@ -497,6 +614,33 @@ describe("staff identity lifecycle API", () => {
     });
     expect(current.statusCode).toBe(200);
     expect(current.json().data.workspaceRole).toBe("NURSE");
+  });
+
+  it("returns operatorDisplayName from the identity domain and does not invent a name", async () => {
+    const named = principal("DOCTOR");
+    named.displayName = "张医生";
+    const app = buildStaffApp({
+      principalResolver: { resolve: vi.fn().mockResolvedValue(named) },
+    });
+
+    const issued = await app.inject({
+      method: "POST",
+      url: "/v1/staff-identity/sessions",
+      headers,
+    });
+    expect(issued.statusCode).toBe(200);
+    expect(issued.json().data.operatorDisplayName).toBe("张医生");
+    expect(issued.json().data.workspaceRole).toBe("DOCTOR");
+
+    const unnamed = await buildStaffApp({
+      principalResolver: resolverFor("DOCTOR"),
+    }).inject({
+      method: "POST",
+      url: "/v1/staff-identity/sessions",
+      headers,
+    });
+    expect(unnamed.statusCode).toBe(200);
+    expect(unnamed.json().data).not.toHaveProperty("operatorDisplayName");
   });
 
   it("fails session creation closed when MFA is enabled without a confirmed enrollment", async () => {

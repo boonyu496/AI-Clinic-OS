@@ -149,6 +149,19 @@ export class PostgresIdentityDomainRepository implements IdentityDomainRepositor
     return result.rows[0] ? user(result.rows[0]) : undefined;
   }
 
+  async findByUserId(input: {
+    userId: string;
+    at?: Date;
+  }): Promise<IdentityDomainSnapshot | undefined> {
+    const result = await this.database.query<Record<string, unknown>>(
+      "SELECT * FROM identity_user WHERE id = $1",
+      [input.userId],
+    );
+    const foundUser = result.rows[0] ? user(result.rows[0]) : undefined;
+    if (!foundUser) return undefined;
+    return this.composeSnapshot(foundUser, input.at ?? new Date());
+  }
+
   async findClinicMemberships(
     input: ScopedIdentityLookup & { userId: string },
   ): Promise<readonly ClinicMembership[]> {
@@ -201,7 +214,13 @@ export class PostgresIdentityDomainRepository implements IdentityDomainRepositor
   }): Promise<IdentityDomainSnapshot | undefined> {
     const foundUser = await this.findUserByVerifiedIdentity(input);
     if (!foundUser) return undefined;
-    const at = input.at ?? new Date();
+    return this.composeSnapshot(foundUser, input.at ?? new Date());
+  }
+
+  private async composeSnapshot(
+    foundUser: User,
+    at: Date,
+  ): Promise<IdentityDomainSnapshot> {
     const memberships = await this.findClinicMemberships({
       userId: foundUser.userId,
       at,

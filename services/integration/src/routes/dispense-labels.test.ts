@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { seededSynthDrugErpMapping } from "../adapters/construction/in-memory-clinical-drug-erp-mapping-repository.js";
 import { InMemoryDispenseVerificationRepository } from "../adapters/dispensing/in-memory-dispense-verification-repository.js";
 import { InMemoryErpNextInventoryWriter } from "../adapters/erpnext/in-memory-erpnext-inventory-writer.js";
 import { SyntheticLicensedDrugLeafletProvider } from "../adapters/knowledge/synthetic-licensed-drug-leaflet-provider.js";
@@ -33,14 +34,21 @@ const headers = {
 
 const line: PrescriptionLineInput = {
   lineId: "line-1",
+  catalogItemId: "8faa5868-e2ad-4e1a-95b9-85c6f4e0c101",
   drugCode: "SYNTH-DRUG-A",
   drugDisplayName: "合成阿莫西林",
   allergenCodes: [],
   doseAmount: "500",
   doseUnit: "mg",
+  doseUnitLabel: "毫克",
   route: "oral",
+  routeLabel: "口服",
   frequency: "tid",
+  frequencyLabel: "每日三次",
   durationDays: "5",
+  totalQuantity: "10",
+  dispensingUnit: "tablet",
+  dispensingUnitLabel: "片",
 };
 
 const confirmation = {
@@ -57,6 +65,18 @@ const confirmation = {
       selectedBatchId: "batch-safe",
       selectedExpiryDate: "2026-12-01",
       actualBaseQuantity: "10",
+      fefoAllocationIdentity: {
+        sourceVersion: "erp-synthetic-v1",
+        validUntil: "2026-09-06T16:35:00.000Z",
+        asOfDate: "2026-09-07",
+        batchId: "batch-safe",
+        batchNumber: "LOT-SAFE",
+        warehouseCode: "WH-A",
+        expiryDate: "2026-12-01",
+        allocatedBaseQuantity: "10",
+        baseStockUnit: "片",
+        conversionTableVersion: "synthetic-uom-v1",
+      },
     },
   ],
 };
@@ -72,6 +92,18 @@ const fullDeduct = {
       selectedBatchId: "batch-safe",
       selectedExpiryDate: "2026-12-01",
       actualBaseQuantity: "10",
+      fefoAllocationIdentity: {
+        sourceVersion: "erp-synthetic-v1",
+        validUntil: "2026-09-06T16:35:00.000Z",
+        asOfDate: "2026-09-07",
+        batchId: "batch-safe",
+        batchNumber: "LOT-SAFE",
+        warehouseCode: "WH-A",
+        expiryDate: "2026-12-01",
+        allocatedBaseQuantity: "10",
+        baseStockUnit: "片",
+        conversionTableVersion: "synthetic-uom-v1",
+      },
     },
   ],
 };
@@ -227,6 +259,7 @@ async function postedApp(overrides: Parameters<typeof buildApp>[0] = {}) {
     },
     clinicalAuditOperationKey: "test-audit-key",
     inventoryBatchNow: () => new Date("2026-09-06T16:30:00.000Z"),
+    clinicalDrugErpMappingRepository: seededSynthDrugErpMapping(),
     ...overrides,
   });
   apps.push(created);
@@ -307,6 +340,7 @@ describe("dispense label and leaflet API", () => {
       clinicalRecordAuditRepository: { append: vi.fn(async () => undefined) },
       clinicalAuditOperationKey: "test-audit-key",
       inventoryBatchNow: () => new Date("2026-09-06T16:30:00.000Z"),
+    clinicalDrugErpMappingRepository: seededSynthDrugErpMapping(),
     });
     apps.push(unverified);
     const missing = await unverified.inject({
@@ -346,6 +380,7 @@ describe("dispense label and leaflet API", () => {
       clinicalRecordAuditRepository: { append: vi.fn(async () => undefined) },
       clinicalAuditOperationKey: "test-audit-key",
       inventoryBatchNow: () => new Date("2026-09-06T16:30:00.000Z"),
+    clinicalDrugErpMappingRepository: seededSynthDrugErpMapping(),
     });
     apps.push(seed);
     expect(
@@ -402,6 +437,7 @@ describe("dispense label and leaflet API", () => {
       clinicalRecordAuditRepository: { append: vi.fn(async () => undefined) },
       clinicalAuditOperationKey: "test-audit-key",
       inventoryBatchNow: () => new Date("2026-09-06T16:30:00.000Z"),
+    clinicalDrugErpMappingRepository: seededSynthDrugErpMapping(),
     });
     apps.push(expired);
     const expiredResponse = await expired.inject({
@@ -479,6 +515,7 @@ describe("dispense label and leaflet API", () => {
       clinicalRecordAuditRepository: { append: vi.fn(async () => undefined) },
       clinicalAuditOperationKey: "test-audit-key",
       inventoryBatchNow: () => new Date("2026-09-06T16:30:00.000Z"),
+    clinicalDrugErpMappingRepository: seededSynthDrugErpMapping(),
     });
     apps.push(doctorSeed);
     expect(
@@ -541,6 +578,7 @@ describe("dispense label and leaflet API", () => {
       clinicalRecordAuditRepository: { append: vi.fn(async () => undefined) },
       clinicalAuditOperationKey: "test-audit-key",
       inventoryBatchNow: () => new Date("2026-09-06T16:30:00.000Z"),
+    clinicalDrugErpMappingRepository: seededSynthDrugErpMapping(),
     });
     apps.push(adminApp);
     const adminPrint = await adminApp.inject({

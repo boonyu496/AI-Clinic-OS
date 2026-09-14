@@ -126,6 +126,18 @@ export const AUDIT_COVERAGE_CATALOG: readonly AuditCoverageEntry[] = [
       "services/integration/src/database/clinical-scribe-transcript-repository.test.ts",
   },
   {
+    family: "KNOWLEDGE",
+    event: "KNOWLEDGE_SOURCE_CATALOG_VIEWED",
+    status: "GAP_DOCUMENTED",
+    sourceFiles: [
+      "services/integration/src/routes/knowledge-sources.ts",
+    ],
+    failClosedEvidence: "documented-gap",
+    owner: "project_owner@ai-clinic-os",
+    stopCondition:
+      "Clinic-scoped knowledge catalog GET stays an informational read: add an append-only view event before claiming audit coverage, and never fail-closed-block charting, prescribing, billing, or dispensing if that write fails.",
+  },
+  {
     family: "AI",
     event: "AI_RUN_CREATED",
     status: "IMPLEMENTED",
@@ -239,6 +251,17 @@ export const AUDIT_COVERAGE_CATALOG: readonly AuditCoverageEntry[] = [
       "services/integration/src/routes/clinic-ops-devices.test.ts",
   },
   {
+    family: "OPS",
+    event: "CLINICAL_DRUG_ERP_MAPPING_WRITE",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/ports/clinical-drug-erp-mapping-repository.ts",
+      "services/integration/src/routes/clinical-drug-erp-mapping.test.ts",
+    ],
+    failClosedEvidence:
+      "services/integration/src/routes/clinical-drug-erp-mapping.test.ts",
+  },
+  {
     family: "DISPLAY",
     event: "DISPLAY_PREFERENCE_UPDATED",
     status: "IMPLEMENTED",
@@ -303,6 +326,7 @@ export const REQUIRED_AUDIT_FAMILIES = [
   "CLINICAL_READ",
   "CLINICAL_WRITE",
   "SCRIBE",
+  "KNOWLEDGE",
   "AI",
   "RX",
   "DISPENSE",

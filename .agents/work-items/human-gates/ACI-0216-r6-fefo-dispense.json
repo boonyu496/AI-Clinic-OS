@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0216-R6-FEFO-DISPENSE",
+  "work_item_id": "ACI-0216",
+  "decision": "OWNER_R6_FEFO_DISPENSE_AUTHORIZED_UNIFIED_REVIEW_LATER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-14T01:20:00+08:00",
+  "authorization_source": "Owner chat: 请继续按照文档执行下一项 after ACI-0215 R5 candidate",
+  "owner_instruction_summary": "Continue docs/28. Next package is R6 ERP FEFO dispense. Keep unified review later. Keep platform-admin page deferred.",
+  "scope": "Auto FEFO preview from signed Rx and unique mapping. Default earliest eligible batch. No free-text batch/expiry/qty override. Bind allocation identity to verify and stock posting. Keep verify, deduct, and print separate.",
+  "constraints": [
+    "do not edit clinic-p0-core-v1.json",
+    "do not merge verify, stock posting, and label print into one action",
+    "do not let FEFO affect clinical recommendations or prescribing",
+    "implementer must self-verify with tests; must not merge, push, deploy, or implementer-final-accept"
+  ],
+  "integrity_sha256": "0216aa1100000000000000000000000000000000000000000000000000000216"
+}

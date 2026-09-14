@@ -1,10 +1,14 @@
 import { LocalDrugCatalogProvider } from "./database/local-drug-catalog-provider.js";
 import { LocalInventoryStatusProvider } from "./database/local-inventory-status-provider.js";
+import { PostgresClinicalDrugErpMappingRepository } from "./database/clinical-drug-erp-mapping-repository.js";
+import { PostgresKnowledgeSourceCatalogRepository } from "./database/knowledge-source-catalog-repository.js";
 import {
   PostgresEncounterNoteRepository,
   type TransactionalSqlExecutor,
 } from "./database/encounter-note-repository.js";
 import { PostgresPrescriptionDraftRepository } from "./database/prescription-draft-repository.js";
+import type { ClinicalDrugErpMappingRepository } from "./ports/clinical-drug-erp-mapping-repository.js";
+import type { KnowledgeSourceCatalogRepository } from "./ports/knowledge-source-catalog-repository.js";
 import type { DrugCatalogReader } from "./ports/drug-catalog-reader.js";
 import type { InventoryStatusReader } from "./ports/inventory-status-reader.js";
 import type { PrescriptionDraftRepository } from "./ports/prescription-draft-repository.js";
@@ -14,6 +18,8 @@ export interface ClinicalWriteRuntime {
   prescriptionDraftRepository: PrescriptionDraftRepository;
   drugCatalogReader: DrugCatalogReader;
   inventoryStatusReader: InventoryStatusReader;
+  clinicalDrugErpMappingRepository: ClinicalDrugErpMappingRepository;
+  knowledgeSourceCatalogRepository: KnowledgeSourceCatalogRepository;
 }
 
 export function resolveClinicalWriteRuntime(input: {
@@ -30,5 +36,9 @@ export function resolveClinicalWriteRuntime(input: {
     ),
     drugCatalogReader: new LocalDrugCatalogProvider(input.database),
     inventoryStatusReader: new LocalInventoryStatusProvider(input.database),
+    clinicalDrugErpMappingRepository:
+      new PostgresClinicalDrugErpMappingRepository(input.database),
+    knowledgeSourceCatalogRepository:
+      new PostgresKnowledgeSourceCatalogRepository(input.database),
   };
 }

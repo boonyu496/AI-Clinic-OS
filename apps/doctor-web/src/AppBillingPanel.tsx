@@ -26,6 +26,30 @@ function formatMinor(amountMinor: number, currency: string): string {
   return currency === "CNY" ? `¥${major}` : `${currency} ${major}`;
 }
 
+function chargeStatusLabel(status: BillingCharge["status"]): string {
+  return {
+    DRAFT: "草稿未过账",
+    POSTED: "已过账",
+    VOIDED: "已作废",
+  }[status];
+}
+
+function settlementStatusLabel(
+  status: BillingCharge["settlementStatus"],
+): string {
+  return {
+    DRAFT_UNPOSTED: "未过账",
+    UNPAID: "未收款",
+    PARTIALLY_PAID: "部分收款",
+    PAID: "已结清",
+    VOIDED: "已作废",
+  }[status];
+}
+
+function paymentMethodLabel(method: "CASH" | "EXTERNAL_CONFIRMED"): string {
+  return method === "CASH" ? "现金" : "外部已确认";
+}
+
 function newKey(): string {
   return crypto.randomUUID();
 }
@@ -234,8 +258,59 @@ export function BillingPanel({
                 欠款 {formatMinor(charge.outstandingMinor, charge.currency)}
               </p>
               <p>
-                状态 {charge.status} / {charge.settlementStatus}
+                状态 {chargeStatusLabel(charge.status)} · 结算{" "}
+                {settlementStatusLabel(charge.settlementStatus)}
               </p>
+              {(charge.lines ?? []).length > 0 ? (
+                <table className="billing-summary-table">
+                  <caption>收费项目</caption>
+                  <thead>
+                    <tr>
+                      <th>名称</th>
+                      <th>单价</th>
+                      <th>数量</th>
+                      <th>小计</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(charge.lines ?? []).map((line) => (
+                      <tr key={line.lineId}>
+                        <td>{line.serviceNameSnapshot}</td>
+                        <td>
+                          {formatMinor(line.unitAmountMinor, charge.currency)}
+                        </td>
+                        <td>{line.quantityDecimal}</td>
+                        <td>
+                          {formatMinor(line.lineAmountMinor, charge.currency)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : null}
+              {(charge.payments ?? []).length > 0 ? (
+                <p>
+                  付款方式：
+                  {(charge.payments ?? [])
+                    .map((payment) => paymentMethodLabel(payment.method))
+                    .join("、")}
+                </p>
+              ) : (
+                <p>付款方式：尚未收款</p>
+              )}
+              <details className="visit-tech-details">
+                <summary>技术详情</summary>
+                <p>收费单 {charge.id}</p>
+                {charge.encounterId ? (
+                  <p>就诊内部标识 {charge.encounterId}</p>
+                ) : null}
+                {(charge.lines ?? []).map((line) => (
+                  <p key={`${line.lineId}-ids`}>
+                    {line.serviceNameSnapshot} · 项目{" "}
+                    {line.serviceItemId} · ERP {line.erpItemCode}
+                  </p>
+                ))}
+              </details>
               {charge.voidReason && <p>作废原因 {charge.voidReason}</p>}
               {charge.status === "DRAFT" && (
                 <Button
@@ -501,7 +576,7 @@ export function BillingPanel({
 
       <p className="billing-shell-page__notice">
         {encounterId
-          ? `当前收费单将绑定 Encounter/${encounterId}。切换工作台后可按本接诊恢复收费状态。 `
+          ? "当前收费单绑定本次就诊。切换工作台后可按本接诊恢复收费状态。 "
           : ""}
         {state === "configured"
           ? "收费是经营记录，不是临床记录、处方或发药确认。单价不得手填；作废与退款保留原单，日结差异只显示。"

@@ -1,0 +1,85 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0217a217-0217-4217-8217-0217a2170001",
+  "work_item_id": "ACI-0217",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "iam-audit",
+  "correlation_id": "0217a217-0217-4217-9217-0217a2170002",
+  "causation_id": "0217a217-0217-4217-a217-0217a2170003",
+  "risk_level": "MEDIUM",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0217-r7-doctor-ux.json",
+        "integrity_sha256": "0217aa1100000000000000000000000000000000000000000000000000000217",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner asked to continue with R7 after R6; unified review later."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0217aa1100000000000000000000000000000000000000000000000000000217"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0217-owner-execution-authorization.json",
+      "integrity_sha256": "0217aa1200000000000000000000000000000000000000000000000000000217",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0217-R7-DOCTOR-UX",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_OR_REJECT",
+        "evidence_kinds": ["owner_chat_authorization"]
+      }
+    ]
+  },
+  "objective": "Shorten the SOLO doctor visit path, replace English implementation copy, hide UUIDs from ordinary views, show server operator name and role, and present a clinic-readable billing summary without merging independent clinical or billing actions.",
+  "non_goals": [
+    "Do not merge sign, dispense verify, stock posting, charge posting, or payment",
+    "Do not guess 医保/自费",
+    "Do not edit clinic.p0.core v1 JSON",
+    "Do not merge, push or deploy",
+    "Do not implement R8 voice/knowledge verification"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "apps/doctor-web/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md",
+    "docs/governance/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Do not mutate the signed rule pack",
+    "Do not merge independent formal actions",
+    "Do not perform final acceptance, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0217-owner-execution-authorization.json",
+      "integrity_sha256": "0217aa1200000000000000000000000000000000000000000000000000000217",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "integrity_sha256": "0217aa1300000000000000000000000000000000000000000000000000000217"
+}

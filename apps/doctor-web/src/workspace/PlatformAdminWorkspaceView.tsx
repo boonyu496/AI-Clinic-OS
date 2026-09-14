@@ -1,4 +1,5 @@
 import { Card, StatusBadge } from "@ai-clinic/ui";
+import { PlatformProviderSecretsPanel } from "../AppPlatformProviderSecretsPanel";
 import type { ClinicalReadiness } from "./ui-helpers";
 import type { WorkspaceNavItem } from "./workspace-model";
 import { FoundationStatus } from "./clinical-readiness";
@@ -10,6 +11,9 @@ export function PlatformAdminWorkspaceView({
   activeNav: WorkspaceNavItem;
   readiness: ClinicalReadiness;
 }) {
+  if (activeNav === "密钥与能力") {
+    return <PlatformProviderSecretsPanel />;
+  }
   if (activeNav === "审计追踪") {
     return (
       <section aria-label="只读审计追踪">

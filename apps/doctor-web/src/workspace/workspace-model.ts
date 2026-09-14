@@ -47,7 +47,12 @@ export const clinicOperationsNav = [
   "收支",
 ] as const;
 export const nurseNav = ["候诊排队", "生命体征", "发药复核", "随访"] as const;
-export const platformAdminNav = ["服务就绪", "审计追踪", "备份状态"] as const;
+export const platformAdminNav = [
+  "服务就绪",
+  "密钥与能力",
+  "审计追踪",
+  "备份状态",
+] as const;
 
 export type WorkspaceNavItem =
   | (typeof doctorHomeNav)[number]
@@ -66,22 +71,30 @@ export function workspaceRoleLabel(role: ClinicWorkspaceRole): string {
   }[role];
 }
 
-export function workspaceGreeting(role: ClinicWorkspaceRole): string {
-  return {
-    DOCTOR: "早上好，陈医生",
-    NURSE: "早上好，值班护士",
-    CLINIC_ADMIN: "早上好，诊所管理员",
-    PLATFORM_ADMIN: "早上好，平台管理员",
-  }[role];
+export function workspaceGreeting(
+  role: ClinicWorkspaceRole,
+  operatorLabel?: string,
+): string {
+  const name = operatorLabel?.split(" · ")[0]?.trim();
+  if (name && name !== "姓名未建立") {
+    return `早上好，${name}`;
+  }
+  return `早上好，${workspaceRoleLabel(role)}`;
 }
 
 export function workspaceUserChip(role: ClinicWorkspaceRole): string {
-  return {
-    DOCTOR: "陈医生",
-    NURSE: "值班护士",
-    CLINIC_ADMIN: "诊所管理员",
-    PLATFORM_ADMIN: "平台管理员",
-  }[role];
+  return workspaceRoleLabel(role);
+}
+
+export function staffOperatorLabel(input: {
+  workspaceRole: ClinicWorkspaceRole;
+  displayName?: string;
+}): string {
+  const roleLabel = workspaceRoleLabel(input.workspaceRole);
+  const displayName = input.displayName?.trim();
+  return displayName
+    ? `${displayName} · ${roleLabel}`
+    : `姓名未建立 · ${roleLabel}`;
 }
 
 export function navigationFor(

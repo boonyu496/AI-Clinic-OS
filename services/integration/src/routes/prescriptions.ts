@@ -10,11 +10,16 @@ import type {
 import {
   idempotencyKeySchema,
   requestContextSchema,
+  type RequestContext,
 } from "../domain/patient.js";
+import {
+  bindCatalogItemToPrescriptionLine,
+  PrescriptionCatalogBindError,
+} from "../domain/prescription-usage.js";
 import {
   evaluatePrescriptionSignGate,
   prescriptionDeclineInputSchema,
-  prescriptionDraftInputSchema,
+  prescriptionDraftWriteSchema,
   prescriptionSignInputSchema,
   prescriptionUiCopy,
   safetyResultHash,
@@ -28,8 +33,12 @@ import {
 } from "../domain/prescription-print.js";
 import {
   evaluatePrescriptionSafety,
-  patientSafetyContextSchema,
 } from "../domain/prescription-safety.js";
+import {
+  applySafetyFactSnapshot,
+  assembleSafetyFactSnapshot,
+  type SafetyFactSnapshot,
+} from "../domain/safety-fact-snapshot.js";
 import { AppError } from "../errors.js";
 import type { AuthorizationService } from "../ports/authorization-service.js";
 import type { ClinicProfileReadPort } from "../ports/clinic-profile-read-port.js";
@@ -38,6 +47,8 @@ import type {
   ClinicalRecordAuditRepository,
 } from "../ports/clinical-record-audit-repository.js";
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
+import type { ClinicalRecordGateway } from "../ports/clinical-record-gateway.js";
+import type { DrugCatalogReader } from "../ports/drug-catalog-reader.js";
 import type { PrescriptionDraftRepository } from "../ports/prescription-draft-repository.js";
 import type { PrescriptionSafetyAuditRepository } from "../ports/prescription-safety-audit-repository.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
@@ -45,6 +56,7 @@ import type { SafetyRulePackProvider } from "../ports/safety-rule-pack-provider.
 
 export interface PrescriptionRouteOptions {
   clinicalGateway?: ClinicalGateway;
+  clinicalRecordGateway?: ClinicalRecordGateway;
   prescriptionDraftRepository?: PrescriptionDraftRepository;
   principalResolver?: PrincipalResolver;
   authorizationService?: AuthorizationService;
@@ -53,12 +65,15 @@ export interface PrescriptionRouteOptions {
   safetyRulePackProvider?: SafetyRulePackProvider;
   prescriptionSafetyAuditRepository?: PrescriptionSafetyAuditRepository;
   clinicProfileReadPort?: ClinicProfileReadPort;
+  drugCatalogReader?: DrugCatalogReader;
+  now?: () => Date;
 }
 
 const evaluateBodySchema = z.strictObject({
-  patientContext: patientSafetyContextSchema,
   expectedVersion: z.number().int().min(1).optional(),
 });
+
+const DEFAULT_CLINIC_TIMEZONE = "Asia/Shanghai";
 
 function firstHeader(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
@@ -230,6 +245,86 @@ function failureCodeOf(error: unknown): string {
   return error instanceof AppError ? error.code : "PRESCRIPTION_SIGN_FAILED";
 }
 
+async function clinicTimeZone(
+  port: ClinicProfileReadPort | undefined,
+  context: RequestContext,
+): Promise<string> {
+  if (!port) {
+    return DEFAULT_CLINIC_TIMEZONE;
+  }
+  const result = await port.read(context);
+  return result.profile?.timezone || DEFAULT_CLINIC_TIMEZONE;
+}
+
+async function captureSafetyFactSnapshot(input: {
+  clinicalGateway: ClinicalGateway;
+  clinicalRecordGateway: ClinicalRecordGateway;
+  clinicProfileReadPort?: ClinicProfileReadPort;
+  context: RequestContext;
+  encounterId: string;
+  patientId: string;
+  capturedAt: Date;
+}): Promise<SafetyFactSnapshot> {
+  const [workspace, allergies, conditions, timeZone] = await Promise.all([
+    input.clinicalGateway.getDoctorWorkspace(
+      input.context,
+      input.encounterId,
+    ),
+    input.clinicalRecordGateway.listAllergies(input.context, input.patientId),
+    input.clinicalRecordGateway.listConditions(input.context, input.patientId),
+    clinicTimeZone(input.clinicProfileReadPort, input.context),
+  ]);
+  if (workspace.patient.id !== input.patientId) {
+    throw new AppError(
+      409,
+      "PRESCRIPTION_PATIENT_SCOPE_MISMATCH",
+      "工作台患者与当前接诊患者不一致，不能评估处方安全。",
+      false,
+    );
+  }
+  return assembleSafetyFactSnapshot({
+    capturedAt: input.capturedAt.toISOString(),
+    timeZone,
+    patientId: input.patientId,
+    encounterId: input.encounterId,
+    allergies,
+    conditions,
+    ...(workspace.patient.birthDate
+      ? { birthDate: workspace.patient.birthDate }
+      : {}),
+  });
+}
+
+async function stampPrescriptionDraftLines(input: {
+  context: ResourceScope;
+  body: unknown;
+  drugCatalogReader?: DrugCatalogReader;
+}) {
+  const parsed = prescriptionDraftWriteSchema.parse(input.body);
+  const catalogReader = requireConfigured(
+    input.drugCatalogReader,
+    "DRUG_CATALOG_UNCONFIGURED",
+    "药品目录尚未配置，不能保存处方。",
+  );
+  const lines = [];
+  for (const line of parsed.lines) {
+    const catalog = await catalogReader.findById(
+      input.context,
+      line.catalogItemId,
+    );
+    try {
+      const usage = bindCatalogItemToPrescriptionLine({ line, catalog });
+      lines.push({ ...line, ...usage });
+    } catch (error) {
+      if (error instanceof PrescriptionCatalogBindError) {
+        throw new AppError(409, error.code, error.message, false);
+      }
+      throw error;
+    }
+  }
+  return { ...parsed, lines };
+}
+
 export function registerPrescriptionRoutes(
   app: FastifyInstance,
   options: PrescriptionRouteOptions,
@@ -307,13 +402,20 @@ export function registerPrescriptionRoutes(
       context,
     );
     const encounter = await gateway.getEncounter(context, currentEncounterId);
+    const draft = await stampPrescriptionDraftLines({
+      context,
+      body: request.body,
+      ...(options.drugCatalogReader
+        ? { drugCatalogReader: options.drugCatalogReader }
+        : {}),
+    });
     const saved = await repository.saveDraft({
       context,
       encounterId: encounter.id,
       patientId: encounter.patientId,
       authorId: principal.id,
       idempotencyKey: idempotencyKey(request),
-      draft: prescriptionDraftInputSchema.parse(request.body),
+      draft,
       correlationId: request.id,
     });
     return { data: { prescription: saved }, correlationId: request.id };
@@ -354,6 +456,11 @@ export function registerPrescriptionRoutes(
         "PRESCRIPTION_SAFETY_AUDIT_UNCONFIGURED",
         "处方安全评估审计尚未配置。",
       );
+      const clinicalRecordGateway = requireConfigured(
+        options.clinicalRecordGateway,
+        "CLINICAL_HISTORY_UNCONFIGURED",
+        "临床事实读取尚未配置，不能生成处方安全快照。",
+      );
       const principal = await resolver.resolve(request);
       requireAllowed(
         authorizationService,
@@ -375,17 +482,32 @@ export function registerPrescriptionRoutes(
           false,
         );
       }
-      const body = evaluateBodySchema.parse(request.body);
+      const body = evaluateBodySchema.parse(request.body ?? {});
+      const capturedAt = options.now?.() ?? new Date();
+      const snapshot = await captureSafetyFactSnapshot({
+        clinicalGateway: gateway,
+        clinicalRecordGateway,
+        context,
+        encounterId: encounter.id,
+        patientId: encounter.patientId,
+        capturedAt,
+        ...(options.clinicProfileReadPort
+          ? { clinicProfileReadPort: options.clinicProfileReadPort }
+          : {}),
+      });
       const pack = await rulePackProvider.getActivePack(context);
-      const evaluation = evaluatePrescriptionSafety(
-        {
-          patientId: encounter.patientId,
-          encounterId: encounter.id,
-          actorQualification: "PHYSICIAN",
-          patientContext: body.patientContext,
-          lines: toSafetyLines(draft.lines),
-        },
-        pack,
+      const evaluation = applySafetyFactSnapshot(
+        evaluatePrescriptionSafety(
+          {
+            patientId: encounter.patientId,
+            encounterId: encounter.id,
+            actorQualification: "PHYSICIAN",
+            patientContext: snapshot.patientContext,
+            lines: toSafetyLines(draft.lines),
+          },
+          pack,
+        ),
+        snapshot,
       );
       try {
         await safetyAudit.recordEvaluation({
@@ -426,7 +548,9 @@ export function registerPrescriptionRoutes(
           rulePackId: evaluation.rulePackId,
           rulePackVersion: evaluation.rulePackVersion,
           rulePackContentHash: evaluation.rulePackContentHash,
-          evaluatedAt: new Date().toISOString(),
+          evaluatedAt: capturedAt.toISOString(),
+          snapshotHash: snapshot.inputHash,
+          snapshot,
         },
         correlationId: request.id,
       });
@@ -434,6 +558,7 @@ export function registerPrescriptionRoutes(
         data: {
           prescription: bound,
           evaluation,
+          snapshot,
           draftOnly: bound.status !== "SIGNED",
         },
         correlationId: request.id,
@@ -494,6 +619,7 @@ export function registerPrescriptionRoutes(
       const gate = evaluatePrescriptionSignGate({
         status: existing.status,
         contentHash: existing.provenance.contentHash,
+        lines: existing.lines,
         ...(existing.boundSafety ? { boundSafety: existing.boundSafety } : {}),
         ...(sign.acknowledgmentCode
           ? { acknowledgmentCode: sign.acknowledgmentCode }
@@ -504,6 +630,32 @@ export function registerPrescriptionRoutes(
       });
       if (!gate.allowed) {
         throw new AppError(409, gate.code, gate.message, false);
+      }
+      if (existing.boundSafety?.snapshotHash) {
+        const clinicalRecordGateway = requireConfigured(
+          options.clinicalRecordGateway,
+          "CLINICAL_HISTORY_UNCONFIGURED",
+          "临床事实读取尚未配置，不能核验处方安全快照。",
+        );
+        const liveSnapshot = await captureSafetyFactSnapshot({
+          clinicalGateway: gateway,
+          clinicalRecordGateway,
+          context,
+          encounterId: encounter.id,
+          patientId: encounter.patientId,
+          capturedAt: options.now?.() ?? new Date(),
+          ...(options.clinicProfileReadPort
+            ? { clinicProfileReadPort: options.clinicProfileReadPort }
+            : {}),
+        });
+        if (liveSnapshot.inputHash !== existing.boundSafety.snapshotHash) {
+          throw new AppError(
+            409,
+            "SAFETY_EVALUATION_MISSING_OR_STALE",
+            "相关患者事实已变化，必须重新运行安全检查。",
+            false,
+          );
+        }
       }
     }
     const syncFormalMedicationRequest = signedReplay

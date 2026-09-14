@@ -1,0 +1,95 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0213a213-0213-4213-8213-0213a2130001",
+  "work_item_id": "ACI-0213",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "iam-audit",
+  "correlation_id": "0213a213-0213-4213-9213-0213a2130002",
+  "causation_id": "0213a213-0213-4213-a213-0213a2130003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0213-r3-safety-snapshot.json",
+        "integrity_sha256": "0213aa1100000000000000000000000000000000000000000000000000000213",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner asked to continue docs/28 after R2."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0213aa1100000000000000000000000000000000000000000000000000000213"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0213-owner-execution-authorization.json",
+      "integrity_sha256": "0213aa1200000000000000000000000000000000000000000000000000000213",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0213-R3-SAFETY-SNAPSHOT",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_OR_REJECT",
+        "evidence_kinds": ["owner_chat_authorization"]
+      }
+    ]
+  },
+  "objective": "Build a server-owned, time-fixed prescription safety fact snapshot from Medplum-backed clinical facts. Age comes from birthDate. Incomplete families abstain. Do not treat prescription-page dropdowns as confirmed facts. Reuse signed clinic.p0.core v1 without editing it.",
+  "non_goals": [
+    "Do not edit clinic-p0-core-v1.json",
+    "Do not invent pregnancy/hepatic/renal facts from gender or age",
+    "Do not merge, push or deploy"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "apps/doctor-web/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md",
+    "docs/governance/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Do not mutate the signed rule pack",
+    "Do not perform final acceptance, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0213-owner-execution-authorization.json",
+      "integrity_sha256": "0213aa1200000000000000000000000000000000000000000000000000000213",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "server safety fact snapshot domain",
+    "draft evaluate ignores client patientContext",
+    "Doctor Web family status UI without fake PASS copy"
+  ],
+  "acceptance_criteria": [
+    "age is computed from Patient birthDate at capture time",
+    "client-supplied patientContext cannot create NKA or PASS",
+    "incomplete families do not display 核心安全规则已覆盖",
+    "snapshot hash is bound to draft content hash"
+  ],
+  "fallback": "Keep fail-closed abstention when facts are missing. Manual charting and explicit doctor sign with incomplete-ack remain available.",
+  "integrity_sha256": "0213aa1300000000000000000000000000000000000000000000000000000213"
+}

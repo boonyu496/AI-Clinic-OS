@@ -20,6 +20,11 @@ describe("licensed drug leaflet view", () => {
       expect(view.licenseKind).toBe("SYNTHETIC_TEST_ONLY");
       expect(view.isPatientRecord).toBe(false);
       expect(view.sourceDocumentId).toBe("synth-leaflet-amox-v1");
+      expect(view.publisher).toBe(
+        "AI Clinic OS first-party synthetic leaflet pack",
+      );
+      expect(view.archiveReference).toBe("synth-leaflet-amox-v1");
+      expect(view.reviewer).toBe("synthetic-reviewer");
     }
     expect(leafletIsNotPatientRecord(view)).toBe(true);
   });

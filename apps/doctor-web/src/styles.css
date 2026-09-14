@@ -1562,9 +1562,9 @@ h2 {
   min-height: 8rem;
 }
 
-.clinic-admin-scribe-form__check {
-  align-items: start;
-  grid-template-columns: auto 1fr;
+.drug-erp-mapping-status {
+  color: var(--clinic-color-text-secondary);
+  font-size: var(--clinic-font-size-caption);
 }
 
 @media (max-width: 1180px) {
@@ -2314,6 +2314,14 @@ h2 {
   min-width: var(--clinic-touch-min);
 }
 
+.prescription-usage-card {
+  display: grid;
+  gap: var(--clinic-space-3);
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .prescription-lines {
   min-width: 0;
   overflow-x: auto;
@@ -2658,19 +2666,41 @@ h2 {
 .visit-stepper {
   align-items: stretch;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   list-style: none;
   margin: 0;
-  min-width: 960px;
+  min-width: 0;
   padding: 0;
 }
 
 .visit-stepper__item {
+  align-items: stretch;
+  display: flex;
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+.visit-stepper__button {
   align-items: flex-start;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: inherit;
+  cursor: pointer;
   display: flex;
   flex: 1;
   gap: 9px;
+  min-height: var(--clinic-touch-min, 44px);
   min-width: 0;
+  padding: 6px;
+  text-align: left;
+}
+
+.visit-stepper__button:focus-visible {
+  border-color: var(--clinic-color-primary, #056b70);
+  outline: 2px solid var(--clinic-color-primary, #056b70);
+  outline-offset: 2px;
 }
 
 .visit-stepper__index {
@@ -2707,16 +2737,47 @@ h2 {
   color: var(--clinic-color-danger);
 }
 
-.visit-stepper__item div {
+.visit-stepper__button > span:last-child {
   display: grid;
   gap: 4px;
   min-width: 0;
 }
 
-.visit-stepper__item div > span:first-child {
+.visit-stepper__button > span:last-child > span:first-child {
   color: var(--clinic-color-text-primary);
   font-size: calc(14px * var(--font-scale));
   font-weight: 700;
+}
+
+#visit-section-intake,
+#visit-section-diagnosis,
+#visit-section-rx,
+#visit-section-billing,
+#visit-section-complete {
+  scroll-margin-top: 88px;
+}
+
+.visit-tech-details {
+  margin-top: 8px;
+}
+
+.visit-tech-details summary {
+  cursor: pointer;
+  min-height: var(--clinic-touch-min, 44px);
+  padding: 8px 0;
+}
+
+.billing-summary-table {
+  border-collapse: collapse;
+  margin: 8px 0;
+  width: 100%;
+}
+
+.billing-summary-table th,
+.billing-summary-table td {
+  border-bottom: 1px solid var(--clinic-color-border);
+  padding: 8px 6px;
+  text-align: left;
 }
 
 .workspace-stage {

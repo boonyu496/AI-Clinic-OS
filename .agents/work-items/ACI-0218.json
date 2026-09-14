@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0218",
+  "title": "R8 代码：知识来源清单、证据展开与合成验收契约",
+  "construction_phase": "API",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "iam-audit",
+  "objective": "建立诊所范围知识来源清单与出处字段；医生可一键展开来源与适用范围；来源缺失/过期/冲突时弃答而不编造药典。说明书摘要展示出处。ASR 低置信度与歧义失败关闭。合成 P0 契约测试覆盖全流程步骤清单。ASR/知识不可用时不阻断手工病历、开方、收费和发药。",
+  "non_goals": [
+    "不调用真实 ASR/LLM/打印/商业知识供应商",
+    "不复制未授权药典正文，不用 LLM 生成可执行安全规则",
+    "不改 clinic.p0.core v1 JSON",
+    "不把患者数据写入知识库",
+    "不 merge/push/deploy，不自我最终验收",
+    "不宣称 E2E-VERIFIED 或 CONTROLLED_PILOT_READY"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "apps/doctor-web/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md",
+    "docs/governance/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止实施者自我最终验收、merge、push 或 deploy",
+    "禁止修改 clinic-p0-core-v1.json",
+    "禁止自动确认正式病历、签方、发药或收费"
+  ],
+  "acceptance_criteria": [
+    "GET knowledge sources returns provenance fields or an explicit not-configured/stale/conflict/insufficient abstention",
+    "ordinary doctor view can expand publisher, version/date, license, applicability, link or archive, page, and reviewer in one interaction",
+    "empty or unlicensed catalog does not invent pharmacopeia or official guideline text",
+    "ASR segments with confidence below 0.2 are AMBIGUOUS and below 0.6 are LOW_CONFIDENCE",
+    "knowledge or ASR unavailability does not disable manual charting, prescribing, billing, or dispensing",
+    "synthetic P0 contract test enumerates the full visit path without claiming live cloud verification"
+  ],
+  "safe_default": "ABSTAIN_NO_INVENTED_KNOWLEDGE_KEEP_MANUAL_WORKFLOW",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0218-r8-voice-knowledge.json",
+    "integrity_sha256": "0218aa1100000000000000000000000000000000000000000000000000000218"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0218.json",
+    "integrity_sha256": "0218aa1300000000000000000000000000000000000000000000000000000218"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0218-owner-execution-authorization.json",
+    "integrity_sha256": "0218aa1200000000000000000000000000000000000000000000000000000218"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0218.json",
+    "integrity_sha256": "0218aa1400000000000000000000000000000000000000000000000000000218"
+  },
+  "notes": "Owner asked to continue with R8 after R7; independent review deferred to unified review. Do not edit signed rule pack. Do not call live vendors.",
+  "integrity_sha256": "0218aa0100000000000000000000000000000000000000000000000000000218"
+}

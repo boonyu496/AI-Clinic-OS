@@ -58,6 +58,23 @@ describe("IdentityDomainPrincipalResolver", () => {
     });
   });
 
+  it("projects a reviewed identity display name for staff presentation only", async () => {
+    const resolver = resolverFor(
+      syntheticIdentityDomainSnapshot({
+        user: {
+          ...syntheticIdentityDomainSnapshot().user,
+          displayName: "张医生",
+        },
+      }),
+    );
+
+    await expect(resolver.resolve({})).resolves.toMatchObject({
+      id: "synthetic-user-1",
+      displayName: "张医生",
+      roleAssignments: [{ role: "DOCTOR" }],
+    });
+  });
+
   it("ignores client-provided role, qualification, and scope input", async () => {
     const resolver = resolverFor();
 

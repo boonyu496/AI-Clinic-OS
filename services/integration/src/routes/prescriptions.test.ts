@@ -11,10 +11,12 @@ import {
 import { prescriptionPrintCopy } from "../domain/prescription-print.js";
 import type { ClinicProfileReadPort } from "../ports/clinic-profile-read-port.js";
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
+import type { ClinicalRecordGateway } from "../ports/clinical-record-gateway.js";
 import type {
   ClinicalRecordAuditInput,
   ClinicalRecordAuditRepository,
 } from "../ports/clinical-record-audit-repository.js";
+import type { DrugCatalogReader } from "../ports/drug-catalog-reader.js";
 import type { PrescriptionDraftRepository } from "../ports/prescription-draft-repository.js";
 import type { PrescriptionSafetyAuditRepository } from "../ports/prescription-safety-audit-repository.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
@@ -29,14 +31,21 @@ const headers = {
 
 const line: PrescriptionLineInput = {
   lineId: "line-1",
+  catalogItemId: "8faa5868-e2ad-4e1a-95b9-85c6f4e0c101",
   drugCode: "AMOX",
   drugDisplayName: "阿莫西林",
   allergenCodes: [],
   doseAmount: "500",
   doseUnit: "mg",
+  doseUnitLabel: "毫克",
   route: "oral",
+  routeLabel: "口服",
   frequency: "tid",
+  frequencyLabel: "每日三次",
   durationDays: "5",
+  totalQuantity: "21",
+  dispensingUnit: "capsule",
+  dispensingUnitLabel: "胶囊",
 };
 
 afterEach(async () => {
@@ -56,7 +65,22 @@ function gateway(): ClinicalGateway {
       status: "in-progress",
       startedAt: "2026-08-13T00:00:00.000Z",
     }),
-    getDoctorWorkspace: vi.fn(),
+    getDoctorWorkspace: vi.fn().mockResolvedValue({
+      patient: {
+        id: "patient-7",
+        displayName: "张三",
+        birthDate: "1990-01-15",
+        identityConfirmation: "recorded",
+      },
+      currentEncounter: {
+        id: "encounter-7",
+        patientId: "patient-7",
+        status: "in-progress",
+        startedAt: "2026-08-13T00:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    }),
     syncFormalMedicationRequest: vi.fn().mockResolvedValue({
       medicationRequestIds: ["mr-1"],
     }),
@@ -163,15 +187,74 @@ function passedSafety() {
   };
 }
 
+function recordGateway(
+  overrides: Partial<ClinicalRecordGateway> = {},
+): ClinicalRecordGateway {
+  return {
+    assertPatientScope: vi.fn().mockResolvedValue(undefined),
+    assertEncounterScope: vi.fn().mockResolvedValue({ patientId: "patient-7" }),
+    assertCareRelationship: vi.fn().mockResolvedValue(undefined),
+    listVitalSigns: vi.fn().mockResolvedValue([]),
+    readVitalSign: vi.fn(),
+    createVitalSign: vi.fn(),
+    correctVitalSign: vi.fn(),
+    listAllergies: vi.fn().mockResolvedValue([]),
+    listConditions: vi.fn().mockResolvedValue([]),
+    createCondition: vi.fn(),
+    readAllergy: vi.fn(),
+    createAllergy: vi.fn(),
+    verifyAllergy: vi.fn(),
+    correctAllergy: vi.fn(),
+    findVitalSignByIdempotencyReference: vi.fn(),
+    findConditionByIdempotencyReference: vi.fn(),
+    findAllergyByIdempotencyReference: vi.fn(),
+    ...overrides,
+  };
+}
+
+function catalogItem(overrides: Record<string, unknown> = {}) {
+  return {
+    id: line.catalogItemId,
+    name: "阿莫西林胶囊",
+    specification: "0.25 g × 24 粒",
+    baseStockUnit: "盒",
+    status: "ACTIVE" as const,
+    sourceSystem: "LOCAL_MVP" as const,
+    createdAt: "2026-08-21T00:00:00.000Z",
+    updatedAt: "2026-08-21T01:00:00.000Z",
+    clinicalCode: "AMOX",
+    ...overrides,
+  };
+}
+
+function catalogReader(
+  overrides: Partial<{
+    search: ReturnType<typeof vi.fn>;
+    findById: ReturnType<typeof vi.fn>;
+  }> = {},
+): DrugCatalogReader & {
+  search: ReturnType<typeof vi.fn>;
+  findById: ReturnType<typeof vi.fn>;
+} {
+  return {
+    search: vi.fn().mockResolvedValue([catalogItem()]),
+    findById: vi.fn().mockResolvedValue(catalogItem()),
+    ...overrides,
+  };
+}
+
 async function appWith(overrides: Parameters<typeof buildApp>[0] = {}) {
   const created = buildApp({
     clinicalGateway: gateway(),
+    clinicalRecordGateway: recordGateway(),
     prescriptionDraftRepository: repository(),
     principalResolver: doctor,
     clinicalRecordAuditRepository: auditRepo(),
     clinicalAuditOperationKey: "test-audit-key",
     safetyRulePackProvider: emptyPack,
     prescriptionSafetyAuditRepository: safetyAudit,
+    drugCatalogReader: catalogReader(),
+    now: () => new Date("2026-09-14T00:00:00.000Z"),
     ...overrides,
   });
   apps.push(created);
@@ -226,6 +309,68 @@ describe("prescription draft and sign API", () => {
       },
     });
     expect(repo.signDraft).not.toHaveBeenCalled();
+  });
+
+  it("fails closed when the drug catalog is unconfigured", async () => {
+    const app = await appWith({ drugCatalogReader: undefined });
+    const response = await app.inject({
+      method: "PUT",
+      url: "/v1/encounters/encounter-7/prescription-draft",
+      headers,
+      payload: { lines: [line] },
+    });
+    expect(response.statusCode).toBe(503);
+    expect(response.json()).toMatchObject({
+      error: { code: "DRUG_CATALOG_UNCONFIGURED" },
+    });
+  });
+
+  it("stamps clinic catalog names and Chinese usage labels on save", async () => {
+    const repo = repository();
+    const app = await appWith({ prescriptionDraftRepository: repo });
+    const response = await app.inject({
+      method: "PUT",
+      url: "/v1/encounters/encounter-7/prescription-draft",
+      headers,
+      payload: { lines: [{ ...line, drugDisplayName: "客户端乱填" }] },
+    });
+    expect(response.statusCode).toBe(200);
+    expect(repo.saveDraft).toHaveBeenCalledWith(
+      expect.objectContaining({
+        draft: expect.objectContaining({
+          lines: [
+            expect.objectContaining({
+              drugDisplayName: "阿莫西林胶囊 0.25 g × 24 粒",
+              drugCode: "AMOX",
+              routeLabel: "口服",
+              frequencyLabel: "每日三次",
+              doseUnitLabel: "毫克",
+              dispensingUnitLabel: "胶囊",
+            }),
+          ],
+        }),
+      }),
+    );
+  });
+
+  it("does not invent a clinical code for catalog items that have none", async () => {
+    const app = await appWith({
+      drugCatalogReader: catalogReader({
+        findById: vi.fn().mockResolvedValue(
+          catalogItem({ clinicalCode: undefined }),
+        ),
+      }),
+    });
+    const response = await app.inject({
+      method: "PUT",
+      url: "/v1/encounters/encounter-7/prescription-draft",
+      headers,
+      payload: { lines: [line] },
+    });
+    expect(response.statusCode).toBe(409);
+    expect(response.json().error.code).toBe(
+      "DRUG_CLINICAL_CODE_NOT_ESTABLISHED",
+    );
   });
 
   it("rejects a doctor without physician qualification and an admin from signing", async () => {
@@ -609,5 +754,145 @@ describe("prescription draft and sign API", () => {
     expect(response.statusCode).toBe(503);
     expect(response.json().error.code).toBe("PRESCRIPTION_AUDIT_FAILED");
     expect(response.json().data).toBeUndefined();
+  });
+});
+
+describe("prescription draft evaluate snapshot", () => {
+  it("rejects client-supplied patientContext", async () => {
+    const app = await appWith();
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/prescription-draft/evaluate",
+      headers,
+      payload: {
+        patientContext: {
+          allergyEstablishment: "NO_KNOWN_ALLERGY",
+          allergies: [],
+          pregnancyLactation: "NOT_PREGNANT_OR_LACTATING",
+          hepaticFunction: "NORMAL",
+          renalFunction: "NORMAL",
+          conditionEstablishment: "ESTABLISHED",
+          conditionCodes: [],
+          currentMedicationCodes: [],
+          redFlagEstablishment: "ESTABLISHED",
+          redFlagCodes: [],
+        },
+      },
+    });
+    expect(response.statusCode).toBe(400);
+  });
+
+  it("builds age from birthDate and never treats empty allergy history as NKA", async () => {
+    const bindSafety = vi.fn(async (input) =>
+      draft({
+        boundSafety: input.boundSafety,
+        signGate: {
+          allowed: false,
+          code: "SAFETY_INCOMPLETE_ACK_REQUIRED",
+          message: prescriptionUiCopy.abstainAckRequired,
+        },
+      }),
+    );
+    const app = await appWith({
+      prescriptionDraftRepository: repository({ bindSafety }),
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/prescription-draft/evaluate",
+      headers,
+      payload: {},
+    });
+    expect(response.statusCode).toBe(200);
+    const body = response.json();
+    expect(body.data.snapshot.ageYears).toBe(36);
+    expect(body.data.snapshot.patientContext.allergyEstablishment).toBe(
+      "NOT_ESTABLISHED",
+    );
+    expect(body.data.evaluation.overallOutcome).toBe("ABSTAINED");
+    expect(body.data.snapshot.coverageComplete).toBe(false);
+    expect(body.data.snapshot.incompleteFamilies).toEqual(
+      expect.arrayContaining(["ALLERGY", "CURRENT_MEDICATION"]),
+    );
+    expect(bindSafety.mock.calls[0]?.[0].boundSafety.snapshotHash).toBe(
+      body.data.snapshot.inputHash,
+    );
+  });
+
+  it("keeps confirmed NKA distinct from an empty allergy list", async () => {
+    const app = await appWith({
+      clinicalRecordGateway: recordGateway({
+        listAllergies: vi.fn().mockResolvedValue([
+          {
+            id: "nka-1",
+            version: "1",
+            clinicalStatus: "active",
+            verificationStatus: "confirmed",
+            code: [{ system: "http://snomed.info/sct", code: "716186003" }],
+            recordedDate: "2026-09-05T09:00:00.000Z",
+            recorderReference: "PractitionerRole/role-1",
+            noKnownAllergy: true,
+          },
+        ]),
+      }),
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/prescription-draft/evaluate",
+      headers,
+      payload: {},
+    });
+    expect(response.statusCode).toBe(200);
+    expect(
+      response.json().data.snapshot.patientContext.allergyEstablishment,
+    ).toBe("NO_KNOWN_ALLERGY");
+    expect(
+      response.json().data.snapshot.families.find(
+        (item: { id: string }) => item.id === "ALLERGY",
+      ).status,
+    ).toBe("CONFIRMED");
+  });
+
+  it("fails closed when clinical facts cannot be loaded", async () => {
+    const app = await appWith({
+      clinicalRecordGateway: undefined,
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/prescription-draft/evaluate",
+      headers,
+      payload: {},
+    });
+    expect(response.statusCode).toBe(503);
+    expect(response.json().error.code).toBe("CLINICAL_HISTORY_UNCONFIGURED");
+  });
+
+  it("rejects signing when the bound snapshot no longer matches live facts", async () => {
+    const app = await appWith({
+      prescriptionDraftRepository: repository({
+        findDraft: vi.fn().mockResolvedValue(
+          draft({
+            boundSafety: {
+              ...passedSafety(),
+              snapshotHash: "c".repeat(64),
+            },
+            signGate: {
+              allowed: true,
+              code: "READY_TO_SIGN",
+              message: prescriptionUiCopy.signConfirmPrompt,
+            },
+          }),
+        ),
+      }),
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/prescription-sign",
+      headers,
+      payload: {},
+    });
+    expect(response.statusCode).toBe(409);
+    expect(response.json().error.code).toBe(
+      "SAFETY_EVALUATION_MISSING_OR_STALE",
+    );
   });
 });

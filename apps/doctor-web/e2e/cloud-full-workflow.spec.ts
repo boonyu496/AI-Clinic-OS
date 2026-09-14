@@ -101,12 +101,7 @@ test.describe("Cloud Live Clinic Full E2E Workflow", () => {
     if (!encounterId)
       throw new Error("Cloud E2E encounter creation returned no id.");
 
-    // 确认接诊成功并返回工作台
-    const returnBtn = dialog.getByRole("button", { name: "返回工作台" });
-    await expect(returnBtn).toBeVisible({ timeout: 10_000 });
-    await returnBtn.click();
-
-    // 4. 验证医生接诊工作台装配与身份确认回执
+    // 建档成功后直接进入接诊工作区，不再经过成功弹层
     await expect(
       page.getByRole("heading", { name: "当前接诊病历" }),
     ).toBeVisible({ timeout: 10_000 });
@@ -151,20 +146,24 @@ test.describe("Cloud Live Clinic Full E2E Workflow", () => {
     page.once("dialog", (confirmation) => confirmation.accept());
     await confirmDiagBtn.click();
     await expect(
-      page.getByText("已记录本接诊确认诊断（FHIR Condition）"),
+      page.getByText("已记录本接诊确认诊断"),
     ).toBeVisible({ timeout: 10_000 });
 
-    // 6. 处方录入与医生显式签署
-    const drugCodeInput = page.getByLabel("药品编码", { exact: true });
-    await expect(drugCodeInput).toBeVisible();
-    await drugCodeInput.fill("PARACETAMOL");
-    await page.getByLabel("药品名称").fill("对乙酰氨基酚片");
-    await page.getByLabel("剂量").fill("500");
-    await page.getByLabel("过敏状态").selectOption("NO_KNOWN_ALLERGY");
-    await page.getByLabel("年龄（岁）").fill("30");
-    await page
-      .getByLabel("妊娠/哺乳")
-      .selectOption("NOT_PREGNANT_OR_LACTATING");
+    // 6. 处方录入：从本诊所目录检索，不手填英文内部编码。
+    // 云上目录若无带 clinicalCode 的条目，保存会失败关闭，不能再填 PARACETAMOL。
+    const catalogSearch = page.getByLabel("检索本诊所药品目录");
+    await expect(catalogSearch).toBeVisible();
+    await catalogSearch.fill("对乙酰氨基酚");
+    const catalogOption = page.getByRole("option").first();
+    await expect(catalogOption).toBeVisible({ timeout: 10_000 });
+    await catalogOption.click();
+    await page.getByLabel("单次剂量").fill("500");
+    await page.getByLabel("剂量单位").selectOption("mg");
+    await page.getByLabel("给药途径").selectOption("oral");
+    await page.getByLabel("频次").selectOption("tid");
+    await page.getByLabel("疗程（日）").fill("3");
+    await page.getByLabel("总量").fill("12");
+    await page.getByLabel("发药单位").selectOption("tablet");
 
     const saveRxBtn = page.getByRole("button", { name: "保存处方草稿" });
     await expect(saveRxBtn).toBeEnabled();
@@ -191,11 +190,27 @@ test.describe("Cloud Live Clinic Full E2E Workflow", () => {
 
     // 6.1 独立发药核验与 ERP 库存扣减
     await page.getByLabel("核验患者标识").fill(patientId);
-    await page.getByLabel("ERP 药品编码").fill("ACI0146-SYNTH-DRUG");
-    await page.getByLabel("请发数量").fill("1");
-    await page.getByLabel("核验批次").fill("ACI0146-SYNTH-BATCH");
-    await page.getByLabel("核验效期").fill("2027-12-31");
-    await page.getByLabel("实发基础数量").fill("1");
+    const mapped = page.getByText(/已映射 ERP 商品/);
+    const unmapped = page.getByText(/尚未建立本诊所 ERP 商品映射/);
+    await expect(mapped.or(unmapped)).toBeVisible({ timeout: 10_000 });
+    if (await unmapped.isVisible()) {
+      await expect(
+        page.getByRole("button", { name: "确认发药核验" }),
+      ).toBeDisabled();
+      throw new Error(
+        "Cloud E2E stopped: catalog item has no ACTIVE clinical-ERP mapping. Clinic admin must confirm the mapping; typing ACI0146-SYNTH-DRUG is no longer a valid path.",
+      );
+    }
+    const fefoReady = page.getByText(/推荐批次/);
+    const fefoBlocked = page.getByRole("alert");
+    await expect(fefoReady.or(fefoBlocked)).toBeVisible({ timeout: 15_000 });
+    if (await fefoBlocked.isVisible()) {
+      throw new Error(
+        `Cloud E2E stopped: FEFO preview blocked. ${await fefoBlocked.textContent()} Batch/expiry/qty typing is no longer a valid path.`,
+      );
+    }
+    await expect(page.getByLabel("请发数量")).toHaveCount(0);
+    await expect(page.getByLabel("核验批次")).toHaveCount(0);
     await page
       .getByLabel("我已二次核对患者、药品、批次、效期和实发数量")
       .check();

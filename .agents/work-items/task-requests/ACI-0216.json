@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0216a216-0216-4216-8216-0216a2160001",
+  "work_item_id": "ACI-0216",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "iam-audit",
+  "correlation_id": "0216a216-0216-4216-9216-0216a2160002",
+  "causation_id": "0216a216-0216-4216-a216-0216a2160003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0216-r6-fefo-dispense.json",
+        "integrity_sha256": "0216aa1100000000000000000000000000000000000000000000000000000216",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner asked to continue after R5; unified review later."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0216aa1100000000000000000000000000000000000000000000000000000216"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0216-owner-execution-authorization.json",
+      "integrity_sha256": "0216aa1200000000000000000000000000000000000000000000000000000216",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0216-R6-FEFO-DISPENSE",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_OR_REJECT",
+        "evidence_kinds": ["owner_chat_authorization"]
+      }
+    ]
+  },
+  "objective": "Show ERP FEFO candidates on the dispense page from the signed prescription and unique mapping. Default the earliest eligible batch. Bind allocation identity. Fail closed for expired, quarantined, recalled, insufficient, missing conversion, stale snapshot, or ERP unavailability. Do not let clinicians type inventory master data.",
+  "non_goals": [
+    "Do not support multi-batch allocation",
+    "Do not merge verify, stock posting, and label print",
+    "Do not let FEFO change prescribing or Safety Engine output",
+    "Do not edit clinic.p0.core v1 JSON",
+    "Do not merge, push or deploy"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "apps/doctor-web/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md",
+    "docs/adr/**",
+    "docs/governance/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Do not mutate the signed rule pack",
+    "Do not auto-dispense or skip second verification",
+    "Do not perform final acceptance, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0216-owner-execution-authorization.json",
+      "integrity_sha256": "0216aa1200000000000000000000000000000000000000000000000000000216",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "integrity_sha256": "0216aa1300000000000000000000000000000000000000000000000000000216"
+}

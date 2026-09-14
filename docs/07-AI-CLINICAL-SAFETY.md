@@ -18,7 +18,7 @@
 1. AI 不能签署病历、诊断或正式处方，不能自动发药。
 2. AI 病历默认为 `DRAFT_AI_GENERATED`，逐项保留来源与不确定性。
 3. Patient Matching 只排序候选，不自动合并或串联身份。
-4. Safety Engine 是独立确定性规则层，不把过敏、禁忌、相互作用、重复用药、年龄、妊娠、肝肾功能、剂量和红旗症状检查交给 LLM 单独决定。ACI-0122 在 Integration 领域层实现该引擎；ACI-0155 加载第一方版本化 P0 核心规则快照（D-04 `FIRST_PARTY_CLINIC_AUTHORED`，`clinic.p0.core` v1）。ACI-0200 把生产针脚锁在本诊所医生已会签的 `clinic.p0.core` v1 hash `fe32095a…`：禁止原地改写同一 version；新 version 必须新 contentHash 并再请本诊所医生会签，不得要求医院药事会。已会签 JSON 正文不得在本切片修改。目录外药品必须 `DRUG_NOT_COVERED` 弃答；儿科、妊娠/哺乳、肝肾功能受损但该药品未写入对应规则时必须结构化弃答（`PEDIATRIC_RULE_UNWRITTEN` / `PREGNANCY_RULE_UNWRITTEN` / `HEPATIC_RULE_UNWRITTEN` / `RENAL_RULE_UNWRITTEN`），不得视为通过。已写入规则的 BLOCK 仍优先。商业药典与 LLM 规则未授权。空过敏状态不得解释为无已知过敏。评估结果不是签方，也不能自动生成 MedicationRequest。本针脚与未写入弃答不是上线，也不勾选 T-03 完成。
+4. Safety Engine 是独立确定性规则层，不把过敏、禁忌、相互作用、重复用药、年龄、妊娠、肝肾功能、剂量和红旗症状检查交给 LLM 单独决定。ACI-0122 在 Integration 领域层实现该引擎；ACI-0155 加载第一方版本化 P0 核心规则快照（D-04 `FIRST_PARTY_CLINIC_AUTHORED`，`clinic.p0.core` v1）。ACI-0200 把生产针脚锁在本诊所医生已会签的 `clinic.p0.core` v1 hash `fe32095a…`：禁止原地改写同一 version；新 version 必须新 contentHash 并再请本诊所医生会签，不得要求医院药事会。已会签 JSON 正文不得在本切片修改。目录外药品必须 `DRUG_NOT_COVERED` 弃答；儿科、妊娠/哺乳、肝肾功能受损但该药品未写入对应规则时必须结构化弃答（`PEDIATRIC_RULE_UNWRITTEN` / `PREGNANCY_RULE_UNWRITTEN` / `HEPATIC_RULE_UNWRITTEN` / `RENAL_RULE_UNWRITTEN`），不得视为通过。已写入规则的 BLOCK 仍优先。商业药典与 LLM 规则未授权。空过敏状态不得解释为无已知过敏。ACI-0213：签方路径的患者事实必须来自服务端时间点快照；年龄从 Patient `birthDate` 计算；处方页下拉框不能伪造成已确认事实；缺失/冲突检查族只能 `ABSTAINED` 或 `BLOCKED`，不得显示「核心安全规则已覆盖」。评估结果不是签方，也不能自动生成 MedicationRequest。本针脚与未写入弃答不是上线，也不勾选 T-03 完成。
 5. 没有足够证据、患者信息不足、来源冲突或超出权限时必须拒答/要求补充信息。
 6. AI 故障不能阻塞正常人工诊疗。
 

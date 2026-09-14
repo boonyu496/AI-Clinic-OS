@@ -1995,3 +1995,148 @@
 - 阻塞或剩余风险：文档契约与运行时暂时不一致，这是有意窗口。DR-02～DR-19 / R2～R8 未开始。ADR-031 未被所有者接受。
 - 下一步明确动作：非 `cursor@host` 独立复核 ACI-0209 与 ACI-0210。所有者接受 ADR-031 后才能领取 ACI-0211。随后按计划 R2 会话恢复。禁止自我验收、merge、push、deploy。
 - 建议技能：`codebase-design`、`domain-modeling`、`karpathy-guidelines`。
+
+## 2026-09-13 23:40 +08:00｜cursor@host｜ACI-0211 密钥迁徙候选
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`IMPLEMENTED_CANDIDATE` / `AWAITING_VALIDATION`。**不是**独立复核、**不是**真实 ASR/LLM 已接通、**不是** `PRODUCTION-READY`。未 merge、未 push、未部署。
+- 任务目标：继续 ACI-0211。语音转文字用科大讯飞；大模型不绑定讯飞，可随后选 DeepSeek 或其他境内兼容接口。所有者要求独立复核放到最后统一复核。
+- 完成结果：供应商密钥写入口迁到 `POST /v1/platform-admin/provider-secrets`；旧 `POST /v1/clinic-admin/provider-secrets` 稳定 `403 PROVIDER_SECRET_CLINIC_WRITE_FORBIDDEN`；诊所只读脱敏能力状态；讯飞 LFASR 适配器在现有 ASR port 后方（无音频读取则 fail-closed）；大模型用 OpenAI 兼容适配器，官方 `api.deepseek.com` 拒绝。默认运行时仍 RuntimeLocked。
+- 变更文件：`services/integration` 授权/代管/0032 迁移/platform-admin 路由/讯飞与 OpenAI 兼容适配器；`apps/doctor-web` 诊所密钥表单移除、平台「密钥与能力」页；决策包第 6 节供应商附注；ADR-031 开发/测试接受；docs 05/09/10/16；`.agents/work-items/ACI-0211*`。
+- 实际检查：Integration 定向 7+3 个测试文件通过；Doctor Web 两个面板测试通过；两边 `tsc --noEmit` 通过；`git diff --check` 通过。未跑真实讯飞/DeepSeek、Postgres 迁移、完整套件、E2E。
+- 数据归属/权限/审计/临床安全影响：密钥仅 PLATFORM_ADMIN 可写；平台管理员仍不能搜患者。审计失败 503 回滚。AI/ASR 未配置时继续手工病历。语音与大模型供应商已拆开，没有把 LLM 写成讯飞星火。
+- 阻塞或剩余风险：加密录音没有读取端口，真实转写上传还做不了。大模型必须境内 endpoint。统一复核未开始。
+- 下一步明确动作：购买讯飞「录音文件转写（标准版）」；大模型另选境内网关。禁止自我验收、merge、push、deploy。
+- 建议技能：`karpathy-guidelines`、`tdd`。
+
+## 2026-09-13 23:52 +08:00｜cursor@host｜ACI-0211 DeepSeek 官方 API 口径修正
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`IMPLEMENTED_CANDIDATE` / `AWAITING_VALIDATION`。**不是**独立复核、**不是**真实 ASR/LLM 已接通、**不是** `PRODUCTION-READY`。未 merge、未 push、未部署。
+- 任务目标：按所有者强调，DeepSeek 不属于境外；允许官方 `https://api.deepseek.com`。同时说明平台管理员登录界面与方式。
+- 完成结果：从境外主机黑名单移除 `deepseek.com`；`vendor=DEEPSEEK` 默认 `https://api.deepseek.com/v1`；官方地址验收通过。`openai.com` 等境外主机仍 `409 OVERSEAS_PROCESSING_FORBIDDEN`。平台「密钥与能力」文案同步。预览登录仍是员工 OIDC/Dex，当前合成账号是医生，不是平台管理员；本候选未部署到预览。
+- 变更文件：`services/integration/src/domain/scribe-runtime-policy.ts` 及测试；`services/integration/src/routes/platform-admin.test.ts`；`apps/doctor-web/src/AppPlatformProviderSecretsPanel.tsx` 及测试；决策包第 6 节、`docs/05`、ADR-031、`.agents/work-items/ACI-0211*`。
+- 实际检查：Integration `scribe-runtime-policy` + `platform-admin` 8 tests PASS；Doctor Web 面板测试 PASS；两边 `tsc --noEmit` PASS。未跑真实 DeepSeek HTTP、Postgres 迁移、完整套件、E2E。
+- 数据归属/权限/审计/临床安全影响：处理地区仍记 `CN`。密钥仍仅 `PLATFORM_ADMIN` 可写。默认运行时仍 RuntimeLocked，填密钥不等于接通真实大模型。
+- 阻塞或剩余风险：预览静态包没有「密钥与能力」页；合成登录账号是医生；本地角色切换不能签发令牌。没有音频读取端口。统一复核未开始。
+- 下一步明确动作：若要在服务器上真正保管密钥，需部署本候选并准备仅含 `PLATFORM_ADMIN`、不含医生角色的账号。禁止自我验收、merge、push、deploy。
+- 建议技能：`karpathy-guidelines`、`tdd`。
+
+## 2026-09-14 00:20 +08:00｜cursor@host｜ACI-0212 R2 会话与接诊恢复候选
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`IMPLEMENTED_CANDIDATE` / `AWAITING_VALIDATION`。**不是**独立复核、**不是**真实 Dex 硬刷新 E2E、**不是** `PRODUCTION-READY`。未 merge、未 push、未部署。
+- 任务目标：所有者确认 ACI-0211 运行时候选可继续，按 `docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md` 做 R2（DR-02 / DR-15）；平台管理员页面后置。
+- 完成结果：
+  1. `POST /v1/staff-identity/sessions` 设置 HttpOnly `clinic_staff_session` 恢复 cookie；响应不回显 token。migration 0033 存令牌哈希。
+  2. Bearer 401 后 `CookieResumePrincipalResolver` 用 cookie 哈希 + 身份快照重建 principal；过期/撤销/MFA/范围不匹配失败关闭。
+  3. Doctor Web 启动 GET current；撤销会话回到登录并显示原因；单今日板 Encounter 自动恢复且不 POST 新建；多个接诊留在今日板。
+  4. 「当前操作身份」显示服务器角色 · clinicId，不再写死「未记录」。
+- 变更文件：`services/integration` 会话 cookie/0033/CookieResume/staff-identity；`apps/doctor-web` StaffAuthShell/App/工作台；`docs/05|09|10|16|28`；`.agents/work-items/ACI-0212*`。未改 `oidc-client.ts`。未做平台管理员页。
+- 实际检查：Integration 定向 33 tests PASS；Doctor Web App/auth 恢复 44 tests PASS；两边 `tsc --noEmit` PASS；`git diff --check` PASS。未跑真实 Dex 硬刷新、Postgres 0033、完整套件、独立 ValidationReport。
+- 数据归属/权限/审计/临床安全影响：恢复 cookie 只存不透明令牌哈希。临床事实仍来自 today-board/workspace，浏览器不是 Encounter 源。令牌与病历不进 localStorage/sessionStorage。未改签方、发药、患者匹配。
+- 阻塞或剩余风险：预览站仍是旧静态包。操作者姓名没有独立 Identity displayName，只用角色 + clinicId。Cookie 恢复仍依赖现有 `x-tenant-id` / `x-clinic-id` 请求头。统一复核未开始。
+- 下一步明确动作：非 `cursor@host` 独立复核 ACI-0212（可与 0209/0210/0211 统一复核）。下一修复包是 R3 安全事实快照，须另开工单。平台管理员页面继续后置。禁止自我验收、merge、push、deploy。
+- 建议技能：`karpathy-guidelines`、`tdd`。
+
+## 2026-09-14 00:40 +08:00｜cursor@host｜ACI-0213 R3 处方安全事实快照候选
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`IMPLEMENTED_CANDIDATE` / `AWAITING_VALIDATION`。**不是**独立复核、**不是**真实 Medplum 快照 E2E、**不是** `PRODUCTION-READY`。未 merge、未 push、未部署。
+- 任务目标：所有者指令「请继续领取下一项」。按 `docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md` 领取 R3（DR-03～DR-06）。平台管理员页面后置。不改已会签 `clinic.p0.core` v1 JSON。
+- 完成结果：
+  1. 草稿评估从 Patient `birthDate`、已确认过敏/诊断组装只读 snapshot；客户端 `patientContext` 返回 400。
+  2. 空过敏史是未建立，不是 NKA；NKA 与活动过敏冲突时失败关闭。
+  3. 不完整检查族强制 `ABSTAINED`（`BLOCKED` 保持阻断）；处方页去掉临时下拉框，未完整时不得显示「核心安全规则已覆盖」。
+  4. snapshot `inputHash` 绑定草稿；现场事实变化后签方 `409 SAFETY_EVALUATION_MISSING_OR_STALE`。migration 0034 持久化快照 JSON/hash。
+- 变更文件：`services/integration` 快照领域/0034/草稿评估与仓储；`apps/doctor-web` 处方面板与 API；`docs/05|07|09|10|16|28`；`.agents/work-items/ACI-0213*`。未改 `clinic-p0-core-v1.json`、`oidc-client.ts`。
+- 实际检查：Integration 定向 48 + 已会签规则包 12 tests PASS；Doctor Web `AppPrescriptionPanel` 5 tests PASS；两边 `tsc --noEmit` PASS；`git diff --check` PASS；`validate:work-items` / `validate:handoffs` PASS。未跑真实 Medplum、Postgres 0034、完整套件、云 E2E、独立 ValidationReport。未做浏览器实机预览（预览站仍是旧包）。
+- 数据归属/权限/审计/临床安全影响：患者事实仍属 Medplum。快照是签方证据。空过敏不得当 NKA。妊娠/肝肾/红旗/当前用药无已确认事实时保持未建立，签方须 `SAFETY_INCOMPLETE_ACKNOWLEDGED`。审计不写快照正文。未改规则包、签方资格或发药。
+- 阻塞或剩余风险：当前用药没有 list API，故当前用药族会一直未建立，完整 PASS 文案在真实诊所几乎不会出现，直到后续有在用药事实源。预览站未部署本候选。统一复核未开始。
+- 下一步明确动作：非 `cursor@host` 统一复核 ACI-0209～0213。下一修复包是 R4 快速处方，须另开工单。平台管理员页面继续后置。禁止自我验收、merge、push、deploy。
+- 建议技能：`karpathy-guidelines`、`tdd`。
+
+## 2026-09-14 01:00 +08:00｜cursor@host｜ACI-0214 R4 快速处方录入候选
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`IMPLEMENTED_CANDIDATE` / `AWAITING_VALIDATION`。**不是**独立复核、**不是**云目录回填 E2E、**不是** `PRODUCTION-READY`。未 merge、未 push、未部署。
+- 任务目标：所有者指令「继续领取下一项，一定要自我验证」。按 `docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md` 领取 R4（DR-07 / DR-08）。平台管理员页面后置。不改已会签 `clinic.p0.core` v1 JSON。
+- 完成结果：
+  1. 处方页用 `GET /v1/drugs` 按中文名/拼音/`search_terms`/商品名检索本诊所目录，不再手填英文内部编码。
+  2. 紧凑用法卡片：剂量、单位、途径、频次、疗程、总量、发药单位均为空「请选择」，无隐藏 `oral/once/1` 默认值；不完整不能保存。
+  3. 服务端按目录 `clinicalCode` 盖章显示名与中文标签；空编码、目录外、停用 `409`；目录未配置 `503`。migration 0035 增加可空 `clinical_code`。
+  4. 打印候选 `d05-rx-print-v2` 含总量与发药单位；D-05 冻结的 v1 口径未改写。
+- 变更文件：`services/integration` 用法领域/0035/目录绑定/处方路由与打印；`apps/doctor-web` 处方面板/API/e2e；`docs/05|09|10|16|28`；`.agents/work-items/ACI-0214*`。未改 `clinic-p0-core-v1.json`、`oidc-client.ts`。未做 R5 映射。
+- 实际检查：Integration 定向 114 + 安全引擎 23 tests PASS；Doctor Web `AppPrescriptionPanel`/`a11y-layout` 13 tests PASS；两边 `tsc --noEmit` PASS；`git diff --check` PASS。未跑 Postgres 0035、云目录回填、完整套件、云 E2E、独立 ValidationReport。未做浏览器实机预览（预览站仍是旧包）。
+- 数据归属/权限/审计/临床安全影响：临床药品仍来自本诊所目录读模型；ERP 商品映射属 R5。盖章标签进入草稿 hash，改用法会使旧安全评估失效。空过敏/安全快照口径未改。审计不写药名剂量。未改签方资格或发药。
+- 阻塞或剩余风险：真实目录行若未回填 `clinical_code` 则不能开方（诚实失败关闭，不猜测英文码）。云 E2E 依赖带临床编码的目录条目。`d05-rx-print-v2` 待本诊所医生确认。统一复核未开始。
+- 下一步明确动作：非 `cursor@host` 统一复核 ACI-0209～0214。下一修复包是 R5 临床-ERP 映射，须另开工单。平台管理员页面继续后置。禁止自我验收、merge、push、deploy。
+- 建议技能：`karpathy-guidelines`、`tdd`。
+
+## 2026-09-14 01:20 +08:00｜cursor@host｜ACI-0215 R5 临床-ERP 映射候选
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`IMPLEMENTED_CANDIDATE` / `AWAITING_VALIDATION`。**不是**独立复核、**不是**云映射回填 E2E、**不是** `PRODUCTION-READY`。未 merge、未 push、未部署。
+- 任务目标：所有者指令「请继续下一项，最后统一复核」。按 `docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md` 领取 R5（DR-09）。平台管理员页面后置。不改已会签 `clinic.p0.core` v1 JSON。
+- 完成结果：
+  1. 本诊所唯一 ACTIVE 映射只读展示 ERP 商品、规格、发药单位；处方页去掉手填「ERP 药品编码」。
+  2. 无映射 / 停用 / 歧义 / 跨诊所 / 编码不一致时库存发药 `409`，且不查询 ERP 库存。病历与签方仍可用。
+  3. 诊所管理员人工确认（`humanConfirmedUniqueMapping: true`）；医生护士不能写映射，也不能借此签方。ADR-032 记录所有权。
+  4. 发药核验盖章 `mappingId` / `mappingVersion`。migration `0036_clinical_drug_erp_item_mapping.sql`。不实现 FEFO 选批。
+- 变更文件：`services/integration` 映射领域/0036/发药绑定/诊所管理路由；`apps/doctor-web` 处方面板、诊所管理映射表单、e2e；`docs/05|09|10|16|28`、ADR-032；`.agents/work-items/ACI-0215*`。未改 `clinic-p0-core-v1.json`、`oidc-client.ts`。
+- 实际检查：Integration 定向 95 tests PASS；Doctor Web 处方面板/映射表单 8 tests PASS；两边 `tsc --noEmit` PASS；`git diff --check` PASS。未跑 Postgres 0036、云 ACTIVE 映射回填、完整套件、云 E2E、独立 ValidationReport。未做浏览器实机预览（预览站仍是旧包）。
+- 数据归属/权限/审计/临床安全影响：ERPNext 仍是商品/库存事实源。映射是诊所经营配置，不是第二套药典。写映射有 append-only 审计，失败 503。未改签方资格、Safety Engine 或规则包。
+- 阻塞或剩余风险：云合成发药在没有 ACTIVE 映射时失败关闭是正确行为，不要按药名猜 `ACI0146-SYNTH-DRUG`。R6 FEFO 仍未做。统一复核未开始。
+- 下一步明确动作：非 `cursor@host` 统一复核 ACI-0209～0215。下一修复包是 R6 FEFO 发药，须另开工单。平台管理员页面继续后置。禁止自我验收、merge、push、deploy。
+- 建议技能：`karpathy-guidelines`、`tdd`。
+
+## 2026-09-14 01:45 +08:00｜cursor@host｜ACI-0216 R6 FEFO 发药候选
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`IMPLEMENTED_CANDIDATE` / `AWAITING_VALIDATION`。**不是**独立复核、**不是**真实 ERP 批次 E2E、**不是** `PRODUCTION-READY`。未 merge、未 push、未部署。
+- 任务目标：所有者指令「请继续按照文档执行下一项」。按 `docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md` 领取 R6（DR-10）。平台管理员页面后置。不改已会签 `clinic.p0.core` v1 JSON。
+- 完成结果：
+  1. 已签处方 + UNIQUE 映射后，`GET /v1/encounters/:id/dispense-verification` 自动返回 FEFO 推荐批次、效期、可用量、分配量；默认最早有效期可用批次。护士走 `DISPENSE_VERIFY`，不扩大 `INVENTORY_STATUS_READ`。
+  2. 核验与过账 payload/hash 绑定 `fefoAllocationIdentity`。过账前重读 live 快照，`sourceVersion` 变化 `409 FEFO_SNAPSHOT_STALE`。
+  3. 过期 / 隔离 / 召回 / 不足 / 换算缺失 / ERP 不可用失败关闭。处方页去掉批次、效期、库存主数据手填。核验、扣库、打印标签仍分离。
+  4. FEFO 不影响开方或 Safety Engine。未改已会签规则包。
+- 变更文件：`services/integration` 发药/过账领域与路由、FEFO identity；`apps/doctor-web` 处方面板/API/e2e；`docs/05|09|10|16|28`、ADR-032 未关闭项；`.agents/work-items/ACI-0216*`。未改 `clinic-p0-core-v1.json`、`oidc-client.ts`。
+- 实际检查：Integration 定向 14 files / 93 tests PASS；Doctor Web `AppPrescriptionPanel` 8 tests PASS；两边 `tsc --noEmit` PASS；`git diff --check` PASS；`validate:work-items` / `validate:handoffs` PASS。未跑真实 ERP HTTP、完整套件、云 E2E、独立 ValidationReport。未做浏览器实机预览（预览站仍是旧包）。
+- 数据归属/权限/审计/临床安全影响：批次、效期、库存数量仍来自 ERPNext。allocation identity 进入 payload hash；审计仍不得写批号或数量原文。护士发药 FEFO 只经 `DISPENSE_VERIFY`。未改签方资格、Safety Engine 或规则包。
+- 阻塞或剩余风险：云合成发药在没有 UNIQUE 映射或没有可用 FEFO 批次时失败关闭是正确行为，不要手填 `ACI0146-SYNTH-BATCH`。部分发药仍可填本次扣减基础数量（操作数量，不是 ERP 主数据）。统一复核未开始。
+- 下一步明确动作：非 `cursor@host` 统一复核 ACI-0209～0216。下一修复包是 R7 医生端效率、中文化和收费摘要，须另开工单。平台管理员页面继续后置。禁止自我验收、merge、push、deploy。
+- 建议技能：`karpathy-guidelines`、`tdd`。
+
+## 2026-09-14 09:05 +08:00｜cursor@host｜ACI-0217 R7 医生端效率/中文化/收费摘要候选
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`IMPLEMENTED_CANDIDATE` / `AWAITING_VALIDATION`。**不是**独立复核、**不是**浏览器实机 E2E、**不是** `PRODUCTION-READY`。未 merge、未 push、未部署。
+- 任务目标：所有者指令「继续下一产品包是 R7」。按 `docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md` 领取 R7（DR-11～DR-18）。平台管理员页面后置。不改已会签 `clinic.p0.core` v1 JSON。
+- 完成结果：
+  1. 首页主入口为「＋ 直接接诊」与「继续接诊」（含患者姓名与阶段）；确认患者并创建 Encounter 后直进工作区，去掉成功蒙层/返回工作台。
+  2. 五步定位可点击滚到问诊、诊断、处方/发药、收费、完成。普通视图隐藏 Encounter UUID / clinic-local / 内部编码，放进「技术详情」。
+  3. 会话在身份域已有 `displayName` 时返回 `operatorDisplayName`；UI 显示「姓名 · 角色」，缺姓名时「姓名未建立 · 角色」，不写死陈医生。
+  4. 「确认正式病历」仅在草稿已保存、有版本且未改时启用。收费列表展示中文名称、单价、数量、小计、付款方式和欠款；Item ID 进详情。不猜测医保/自费。未合并签方、发药核验、库存过账、收费过账或付款。
+- 变更文件：`services/integration` 会话 `operatorDisplayName`；`apps/doctor-web` 首页/工作区/收费/文案；`docs/05|16|28`、路线图；`.agents/work-items/ACI-0217*`。未改 `clinic-p0-core-v1.json`、`oidc-client.ts`。
+- 实际检查：Integration 定向 2 files / 31 tests PASS；Doctor Web 定向 54 + 13 tests PASS；两边 `tsc --noEmit` PASS；`git diff --check` PASS；`validate:work-items` / `validate:handoffs` PASS。未跑完整套件、云 E2E、独立 ValidationReport。未做接后端的浏览器实机走查（本机无 integration `:3001`，预览站仍是旧包）。
+- 数据归属/权限/审计/临床安全影响：`operatorDisplayName` 只用于展示，不参与授权。临床事实仍属 Medplum，收费价目仍属 ERP。病历确认仍是独立正式动作。未改 Safety Engine 或已会签规则包。
+- 阻塞或剩余风险：身份域若无审阅过的 `displayName`，界面诚实显示「姓名未建立」。预览站未部署本候选。统一复核未开始。
+- 下一步明确动作：非 `cursor@host` 统一复核 ACI-0209～0217。下一产品包是 R8 语音/知识/全流程验收，须另开工单。平台管理员页面继续后置。禁止自我验收、merge、push、deploy。
+- 建议技能：`karpathy-guidelines`、`tdd`。
+
+## 2026-09-14 09:25 +08:00｜cursor@host｜ACI-0218 R8 知识来源与合成验收契约候选
+
+- 执行 AI 身份：`cursor@host`
+- 状态：`IMPLEMENTED_CANDIDATE` / `AWAITING_VALIDATION`。**不是**独立复核、**不是**真实 ASR/知识 E2E、**不是** `PRODUCTION-READY`。未 merge、未 push、未部署。
+- 任务目标：所有者指令「请继续做下一产品包是 R8」。按 `docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md` 领取 R8（DR-19 软件切片）。不接真实供应商。不改已会签 `clinic.p0.core` v1 JSON。
+- 完成结果：
+  1. `GET /v1/knowledge/sources` 返回诊所范围出处清单；空目录/过期/冲突/出处不足/未接线为 HTTP 200 结构化弃答，不编造药典或指南正文。`KNOWLEDGE_SOURCE_READ` 仅医生/护士；诊所管理员 403。migration `0037` 只存 provenance，不存正文。
+  2. 医生首页知识来源可一键展开发布机构、版本、许可、适用范围、存档、页码、复核人。许可说明书摘要展示同一出处字段。
+  3. 讯飞转写 confidence `<0.2` 为 `AMBIGUOUS`，`<0.6` 为 `LOW_CONFIDENCE`。
+  4. 合成 P0 契约测试核对 `cloud-full-workflow.spec.ts` 仍覆盖直接接诊→正式病历→诊断→安全检查→签方→发药核验→库存扣减→收费→完成接诊。知识 GET 审计记为文档缺口，不得 fail-closed 阻断接诊。
+- 变更文件：`services/integration` 知识清单域/0037/路由、ASR 不确定度、说明书 provenance；`apps/doctor-web` 首页知识面板与说明书展开；`docs/05|09|10|16|28`、路线图；`.agents/work-items/ACI-0218*`。未改 `clinic-p0-core-v1.json`、`oidc-client.ts`。
+- 实际检查：Integration 定向 9 files / 40 tests PASS；Doctor Web 定向 5 files / 55 tests PASS；两边 `tsc --noEmit` PASS；`git diff --check` PASS；`validate:work-items` / `validate:handoffs` PASS。未跑完整套件、Postgres 0037、云 E2E、独立 ValidationReport。未接真实 ASR/知识供应商。未做接后端的浏览器实机走查（本机无 integration `:3001`，预览站仍是旧包）。
+- 数据归属/权限/审计/临床安全影响：知识清单属知识层，不是患者病历，也不是第二套药典。临床事实仍属 Medplum。知识读取失败不得阻断手工病历/开方/收费/发药。未改 Safety Engine 或已会签规则包。未接通录音。
+- 阻塞或剩余风险：真实 ASR、许可知识、打印与 live Provider 仍 WITHHELD。知识目录查看事件尚未写入 append-only 审计。预览站未部署本候选。统一复核未开始。
+- 下一步明确动作：非 `cursor@host` 统一复核 ACI-0209～0218。R1–R8 软件候选已齐；真实试点仍 WITHHELD。平台管理员页面继续后置。禁止自我验收、merge、push、deploy。
+- 建议技能：`karpathy-guidelines`、`tdd`。

@@ -4,6 +4,8 @@ import {
   confirmPatient,
   registerPatient,
   searchPatients,
+  startEncounter,
+  type EncounterSummary,
   type PatientCandidate,
   type PatientRegistrationInput,
   type PatientSearchInput,
@@ -38,8 +40,13 @@ function parseDirectorySearch(raw: string): PatientSearchInput | undefined {
 
 export function PatientDirectoryPage({
   onOpenQuickVisit,
+  onStartVisit,
 }: {
   onOpenQuickVisit: () => void;
+  onStartVisit?: (
+    patient: PatientCandidate,
+    encounter: EncounterSummary,
+  ) => void;
 }) {
   const readiness = useClinicalReadiness();
   const available = readiness === "ready";
@@ -53,6 +60,7 @@ export function PatientDirectoryPage({
   const [searched, setSearched] = useState(false);
   const [selectedId, setSelectedId] = useState<string>();
   const [confirmedId, setConfirmedId] = useState<string>();
+  const [confirmationId, setConfirmationId] = useState<string>();
   const [createdPatient, setCreatedPatient] = useState<PatientCandidate>();
   const [working, setWorking] = useState(false);
   const [error, setError] = useState<string>();
@@ -76,6 +84,7 @@ export function PatientDirectoryPage({
       setSearched(true);
       setSelectedId(undefined);
       setConfirmedId(undefined);
+      setConfirmationId(undefined);
     } catch (requestError) {
       setError(errorMessage(requestError));
     } finally {
@@ -88,7 +97,7 @@ export function PatientDirectoryPage({
     setWorking(true);
     setError(undefined);
     try {
-      await confirmPatient(
+      const confirmation = await confirmPatient(
         selected.id,
         getStableKey(
           idempotencyKeys.current,
@@ -97,6 +106,36 @@ export function PatientDirectoryPage({
         ),
       );
       setConfirmedId(selected.id);
+      setConfirmationId(confirmation.id);
+    } catch (requestError) {
+      setError(errorMessage(requestError));
+    } finally {
+      setWorking(false);
+    }
+  }
+
+  async function startVisitForConfirmed() {
+    if (!selected || confirmedId !== selected.id || !confirmationId) {
+      onOpenQuickVisit();
+      return;
+    }
+    if (!onStartVisit) {
+      onOpenQuickVisit();
+      return;
+    }
+    setWorking(true);
+    setError(undefined);
+    try {
+      const encounter = await startEncounter(
+        selected.id,
+        confirmationId,
+        getStableKey(
+          idempotencyKeys.current,
+          "encounter",
+          `directory-encounter:${selected.id}`,
+        ),
+      );
+      onStartVisit(selected, encounter);
     } catch (requestError) {
       setError(errorMessage(requestError));
     } finally {
@@ -543,14 +582,14 @@ export function PatientDirectoryPage({
 
           <section className="patient-qv-hint">
             <strong>身份确认后</strong>
-            <p>可直接创建 Quick Visit，不要求先有预约。</p>
+            <p>可直接创建本次就诊，不要求先有预约。</p>
             <Button
-              disabled={confirmedId === undefined}
-              onClick={onOpenQuickVisit}
+              disabled={confirmedId === undefined || working}
+              onClick={() => void startVisitForConfirmed()}
               type="button"
               variant="secondary"
             >
-              打开直接接诊
+              直接接诊
             </Button>
           </section>
         </div>
@@ -612,11 +651,12 @@ export function PatientDirectoryPage({
                 <h3>下一步</h3>
                 <p>确认身份后可直接创建 Encounter，不要求先有预约。</p>
                 <Button
-                  onClick={onOpenQuickVisit}
+                  disabled={working}
+                  onClick={() => void startVisitForConfirmed()}
                   type="button"
                   variant="primary"
                 >
-                  为此患者开始接诊
+                  直接接诊
                 </Button>
               </section>
               <section className="patient-block-note">

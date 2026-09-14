@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0216",
+  "title": "R6 代码：ERP FEFO 发药候选与库存阻断",
+  "construction_phase": "API",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "iam-audit",
+  "objective": "已签处方在唯一映射后自动展示 ERP FEFO 推荐批次、效期、可用量和分配量；默认最早有效期可用批次。核验与过账绑定 allocation identity。过期/隔离/召回/不足/换算缺失/快照过期/ERP 不可用失败关闭。普通流程不得手填批次、效期或库存数量。",
+  "non_goals": [
+    "不支持跨多批次凑齐",
+    "不合并核验、扣库与打印标签",
+    "不让 FEFO 影响临床推荐或开方",
+    "不改 clinic.p0.core v1 JSON",
+    "不 merge/push/deploy，不自我最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "apps/doctor-web/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md",
+    "docs/adr/**",
+    "docs/governance/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止实施者自我最终验收、merge、push 或 deploy",
+    "禁止修改 clinic-p0-core-v1.json",
+    "禁止自动发药或跳过二次核验"
+  ],
+  "acceptance_criteria": [
+    "signed Rx plus unique mapping auto-loads FEFO preview with recommended batch, expiry, available qty and allocated qty",
+    "default selection is the earliest eligible FEFO batch; doctor/nurse still second-check and explicitly confirm",
+    "expired, quarantined, recalled, insufficient, missing conversion, stale snapshot, or ERP unavailable fail closed with a blocking reason",
+    "batch number, expiry and stock quantity come from ERP; normal path has no free-text override",
+    "FEFO allocation identity is bound into verification and stock-posting payload/hash; posting re-checks the live snapshot or returns an explicit stale conflict",
+    "verify, stock deduct and label print remain separate actions; FEFO does not change prescribing"
+  ],
+  "safe_default": "FAIL_CLOSED_NO_FREE_TEXT_INVENTORY_MASTER_DATA",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0216-r6-fefo-dispense.json",
+    "integrity_sha256": "0216aa1100000000000000000000000000000000000000000000000000000216"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0216.json",
+    "integrity_sha256": "0216aa1300000000000000000000000000000000000000000000000000000216"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0216-owner-execution-authorization.json",
+    "integrity_sha256": "0216aa1200000000000000000000000000000000000000000000000000000216"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0216.json",
+    "integrity_sha256": "0216aa1400000000000000000000000000000000000000000000000000000216"
+  },
+  "notes": "Owner asked to continue after R5; independent review deferred to unified review. Do not edit signed rule pack.",
+  "integrity_sha256": "0216aa0100000000000000000000000000000000000000000000000000000216"
+}

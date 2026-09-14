@@ -6,6 +6,19 @@ import {
   type StockPostingRecord,
 } from "./stock-posting.js";
 
+const synthFefoIdentity = {
+  sourceVersion: "erp-synthetic-v1",
+  validUntil: "2026-09-06T16:35:00.000Z",
+  asOfDate: "2026-09-07",
+  batchId: "batch-safe",
+  batchNumber: "LOT-SAFE",
+  warehouseCode: "WH-A",
+  expiryDate: "2026-12-01",
+  allocatedBaseQuantity: "10",
+  baseStockUnit: "片",
+  conversionTableVersion: "synthetic-uom-v1",
+} as const;
+
 const verification: DispenseVerificationRecord = {
   id: "verify-1",
   encounterId: "encounter-7",
@@ -26,6 +39,7 @@ const verification: DispenseVerificationRecord = {
       selectedBatchId: "batch-safe",
       selectedExpiryDate: "2026-12-01",
       actualBaseQuantity: "10",
+      fefoAllocationIdentity: synthFefoIdentity,
     },
   ],
   payloadHash: "abc",
@@ -40,6 +54,7 @@ const deductLine = {
   selectedBatchId: "batch-safe",
   selectedExpiryDate: "2026-12-01",
   actualBaseQuantity: "10",
+  fefoAllocationIdentity: synthFefoIdentity,
 };
 
 function posting(
@@ -100,7 +115,16 @@ describe("stock posting state machine", () => {
       postingKind: "PARTIAL",
       status: "PARTIALLY_DISPENSED",
       reasonCode: "PARTIAL_SUPPLY",
-      lines: [{ ...deductLine, actualBaseQuantity: "4" }],
+      lines: [
+        {
+          ...deductLine,
+          actualBaseQuantity: "4",
+          fefoAllocationIdentity: {
+            ...synthFefoIdentity,
+            allocatedBaseQuantity: "4",
+          },
+        },
+      ],
     });
     expect(
       evaluateStockPosting({
@@ -109,7 +133,16 @@ describe("stock posting state machine", () => {
         command: {
           operation: "DEDUCT",
           postingKind: "PARTIAL",
-          lines: [{ ...deductLine, actualBaseQuantity: "6" }],
+          lines: [
+            {
+              ...deductLine,
+              actualBaseQuantity: "6",
+              fefoAllocationIdentity: {
+                ...synthFefoIdentity,
+                allocatedBaseQuantity: "6",
+              },
+            },
+          ],
           reasonCode: "PARTIAL_SUPPLY",
           acknowledged: true,
         },

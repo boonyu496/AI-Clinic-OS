@@ -43,7 +43,8 @@
 | [ADR-028](./ADR-028-FIRST-PARTY-P0-CORE-SAFETY-RULE-PACK.md) | First-party P0 Core Safety Rule Pack | `AGENTS.md`、ADR-011、D-04、ACI-0155 | `Accepted — ACI-0155 development/test scope only` | 项目所有者（已通过 ACI-0155 立项指令）；候选仍需其他 AI 独立复审 |
 | [ADR-029](./ADR-029-DURABLE-PATIENT-CONFIRMATION-RECEIPT.md) | Durable Patient Confirmation Receipt | ADR-007、`AGENTS.md`、ACI-0168 | `Accepted — ACI-0168 candidate; independent review still required` | 项目所有者（已通过进入下一项任务指令）；候选仍需其他 AI 独立复审 |
 | [ADR-030](./ADR-030-INVENTORY-EXPIRY-REMINDERS.md) | Inventory Expiry Reminders | `AGENTS.md`、交付计划 §7.4、ADR-016、ACI-0184 | `Accepted — ACI-0184 overlay candidate` | 项目所有者（已领取继续下一阶段）；候选仍需其他 AI 独立复审 |
-| [ADR-031](./ADR-031-PLATFORM-ADMIN-PROVIDER-SECRETS-AND-CLINIC-CAPABILITY.md) | Platform Admin Provider Secrets / Clinic Capability | D-03 2026-09-13 修正、ADR-002、ACI-0199、ACI-0210 | `Proposed — ACI-0210 governance candidate` | 项目所有者；接受前不得开始 ACI-0211 代码迁移；候选仍需非实施者独立复审 |
+| [ADR-031](./ADR-031-PLATFORM-ADMIN-PROVIDER-SECRETS-AND-CLINIC-CAPABILITY.md) | Platform Admin Provider Secrets / Clinic Capability | D-03 2026-09-13 修正、ADR-002、ACI-0199、ACI-0210、ACI-0211 | `Accepted — ACI-0211 development/test implementation only` | 项目所有者已授权实施；独立复核延后到统一复核；不得标生产就绪 |
+| [ADR-032](./ADR-032-CLINICAL-DRUG-ERP-ITEM-MAPPING.md) | Clinical Drug / ERP Item Mapping | DR-09、ADR-004、ADR-006、ACI-0215 | `Accepted — ACI-0215 development/test implementation only` | 项目所有者已授权实施；独立复核延后到统一复核；不得标生产就绪 |
 
 ## Acceptance Protocol
 

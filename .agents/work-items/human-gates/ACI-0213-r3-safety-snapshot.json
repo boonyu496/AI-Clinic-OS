@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0213-R3-SAFETY-SNAPSHOT",
+  "work_item_id": "ACI-0213",
+  "decision": "OWNER_R3_SAFETY_SNAPSHOT_AUTHORIZED_UNIFIED_REVIEW_LATER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-14T00:18:00+08:00",
+  "authorization_source": "Owner chat: 请继续领取下一项 after ACI-0212 R2 candidate",
+  "owner_instruction_summary": "Continue docs/28. Next package is R3 reproducible prescription safety fact snapshot. Keep platform-admin page deferred. Unified review later.",
+  "scope": "Server-owned evaluation snapshot from Medplum-backed facts; age from birthDate; bind snapshot to draft hash; stop prescription-page dropdowns from fabricating confirmed safety facts.",
+  "constraints": [
+    "do not edit clinic-p0-core-v1.json",
+    "do not treat unestablished allergy as NKA",
+    "do not merge, push, deploy, or implementer-final-accept"
+  ],
+  "integrity_sha256": "0213aa1100000000000000000000000000000000000000000000000000000213"
+}

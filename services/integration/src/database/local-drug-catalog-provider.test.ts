@@ -13,6 +13,7 @@ function row(overrides: Record<string, unknown> = {}) {
     specification: "0.25 g × 24 粒",
     dosage_form: "胶囊剂",
     category: "抗感染药",
+    clinical_code: null,
     base_stock_unit: "盒",
     status: "ACTIVE" as const,
     source_system: "LOCAL_MVP" as const,
@@ -130,6 +131,17 @@ describe("LocalDrugCatalogProvider", () => {
     );
 
     expect(item?.doseProfile).toBeUndefined();
+  });
+
+  it("returns clinicalCode only when the catalog row has one", async () => {
+    const db = database([{ rows: [row({ clinical_code: "AMOX" })] }]);
+    const provider = new LocalDrugCatalogProvider(db);
+    await expect(
+      provider.findById(
+        { tenantId: "tenant-a", clinicId: "clinic-a" },
+        "8faa5868-e2ad-4e1a-95b9-85c6f4e0c101",
+      ),
+    ).resolves.toMatchObject({ clinicalCode: "AMOX" });
   });
 
   it("fails closed when a stored dose profile is incomplete", async () => {

@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0215-R5-CLINICAL-ERP-MAPPING",
+  "work_item_id": "ACI-0215",
+  "decision": "OWNER_R5_CLINICAL_ERP_MAPPING_AUTHORIZED_UNIFIED_REVIEW_LATER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-14T00:57:00+08:00",
+  "authorization_source": "Owner chat: 请继续下一项，最后统一复核 after ACI-0214 R4 candidate",
+  "owner_instruction_summary": "Continue docs/28. Next package is R5 clinical-ERP mapping. Keep unified review later. Keep platform-admin page deferred.",
+  "scope": "Explicit tenant/clinic catalog-to-ERP-item mapping. Doctor read-only. No name-similarity auto-bind. No inventory success without unique ACTIVE mapping.",
+  "constraints": [
+    "do not edit clinic-p0-core-v1.json",
+    "do not implement FEFO candidate picking (R6)",
+    "implementer must self-verify with tests; must not merge, push, deploy, or implementer-final-accept"
+  ],
+  "integrity_sha256": "0215aa1100000000000000000000000000000000000000000000000000000215"
+}

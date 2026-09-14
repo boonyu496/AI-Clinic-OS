@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0214-EXEC-20260914",
+  "work_item_id": "ACI-0214",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-14T00:35:00+08:00",
+  "authorization_source": "Owner chat 2026-09-14 00:35: 继续领取下一项，一定要自我验证",
+  "owner_instruction_summary": "Implement R4 after R3 candidate. Self-verify. Platform-admin page still deferred.",
+  "scope": "ACI-0214 on branch cursor/aci-0209-doctor-pilot-r0. Development/test only.",
+  "authorized_actions": [
+    "reuse GET /v1/drugs for Chinese/pinyin/brand search",
+    "require complete usage fields without silent defaults",
+    "stamp Chinese usage labels onto prescription lines and print",
+    "self-verify with automated tests"
+  ],
+  "not_authorized": [
+    "editing clinic-p0-core-v1.json",
+    "ERP clinical-drug mapping",
+    "merge, push, deploy, or implementer final acceptance"
+  ],
+  "final_acceptance_gate": "Independent review deferred to unified review by a non-cursor@host principal. This authorization is not PRODUCTION-READY.",
+  "integrity_sha256": "0214aa1200000000000000000000000000000000000000000000000000000214"
+}

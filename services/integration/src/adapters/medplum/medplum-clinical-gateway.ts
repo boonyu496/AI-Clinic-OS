@@ -2294,9 +2294,19 @@ export class MedplumClinicalGateway
           },
           dosageInstruction: [
             {
-              text: `${line.doseAmount} ${line.doseUnit} ${line.route} ${line.frequency} ${line.durationDays}d`,
-              route: { text: line.route },
-              timing: { code: { text: line.frequency } },
+              text: [
+                `${line.doseAmount}${line.doseUnitLabel ?? line.doseUnit}`,
+                line.routeLabel ?? line.route,
+                line.frequencyLabel ?? line.frequency,
+                `共 ${line.durationDays} 天`,
+                line.totalQuantity
+                  ? `总量 ${line.totalQuantity}${line.dispensingUnitLabel ?? ""}`.trim()
+                  : undefined,
+              ]
+                .filter(Boolean)
+                .join(" "),
+              route: { text: line.routeLabel ?? line.route },
+              timing: { code: { text: line.frequencyLabel ?? line.frequency } },
             },
           ],
           identifier: [

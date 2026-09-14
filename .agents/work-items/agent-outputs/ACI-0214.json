@@ -1,0 +1,118 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0214a214-0214-4214-b214-0214a2140010",
+  "work_item_id": "ACI-0214",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "iam-audit",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0214a214-0214-4214-9214-0214a2140002",
+  "causation_id": "0214a214-0214-4214-8214-0214a2140001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0214-r4-quick-prescription.json",
+        "integrity_sha256": "0214aa1100000000000000000000000000000000000000000000000000000214",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner asked to continue after R3 and to self-verify."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0214aa1100000000000000000000000000000000000000000000000000000214"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0214-self-validation.md",
+      "integrity_sha256": "0214aa1700000000000000000000000000000000000000000000000000000214",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0214-UNIFIED-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0214 lets doctors search the clinic catalog by Chinese name, pinyin in search_terms, or brand, then confirm complete usage without hidden oral/once/1 defaults. Server stamps clinicalCode and Chinese labels. Empty clinical codes and out-of-catalog items fail closed. Print candidate is d05-rx-print-v2. R5 mapping is out of scope. Signed clinic.p0.core v1 JSON is unchanged. Not production-ready.",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/prescription-usage.ts",
+      "integrity_sha256": "0214aa1800000000000000000000000000000000000000000000000000000214",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "PrescriptionCatalogBind@ACI-0214",
+    "PrescriptionUsageLabels@ACI-0214",
+    "FormalPrescriptionPrintV2@ACI-0214"
+  ],
+  "risk_and_fallback": "Cloud catalog rows without clinical_code cannot be prescribed until backfilled. Do not guess English codes from Chinese names. Incomplete usage cannot save or sign. D-05 freeze of d05-rx-print-v1 is unchanged; v2 is a runtime candidate pending clinic confirmation.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-cursor@host reviewer confirms doctors cannot type English internal drug codes on the Rx page",
+      "reviewer confirms route/frequency/duration have no silent oral/once/1 defaults",
+      "reviewer confirms out-of-catalog and missing clinicalCode fail closed"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not yet issued",
+      "unified review deferred by owner",
+      "no cloud catalog clinicalCode backfill or E2E"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/approvals/ACI-0214-owner-execution-authorization.json",
+        "integrity_sha256": "0214aa1200000000000000000000000000000000000000000000000000000214",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Runtime implementation only; not cloud catalog backfill, merge or production."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "9de3d5f4038314341b5d082ebdacb3a5a2a0821c2f4c0b3c9809b50edc61c319",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "693b9c8f0fe6389dc251fdd04d421b3e69d4fb3f3aa1fe550d3106a01b4801f9",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "f15585ad5c758ecff78e8538b2dd99c1bd4a9d4b4045ce5da1f602b26a79570e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0214aa1400000000000000000000000000000000000000000000000000000214"
+}

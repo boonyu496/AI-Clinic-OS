@@ -106,7 +106,7 @@ export function diagnosisWorkflowLabel(
   return (
     {
       loading: "正在读取本接诊诊断状态",
-      confirmed: "已记录本接诊确认诊断（FHIR Condition）",
+      confirmed: "已记录本接诊确认诊断",
       "not-recorded": "本接诊未记录确认诊断；不代表无疾病",
       partial: "诊断资料不完整；未视为本接诊已确认",
       unavailable: "诊断状态暂不可用；未视为已确认",

@@ -1,0 +1,85 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0215a215-0215-4215-8215-0215a2150001",
+  "work_item_id": "ACI-0215",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "iam-audit",
+  "correlation_id": "0215a215-0215-4215-9215-0215a2150002",
+  "causation_id": "0215a215-0215-4215-a215-0215a2150003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0215-r5-clinical-erp-mapping.json",
+        "integrity_sha256": "0215aa1100000000000000000000000000000000000000000000000000000215",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner asked to continue after R4; unified review later."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0215aa1100000000000000000000000000000000000000000000000000000215"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0215-owner-execution-authorization.json",
+      "integrity_sha256": "0215aa1200000000000000000000000000000000000000000000000000000215",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0215-R5-CLINICAL-ERP-MAPPING",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_OR_REJECT",
+        "evidence_kinds": ["owner_chat_authorization"]
+      }
+    ]
+  },
+  "objective": "Bind clinic catalog drugs to ERP items through explicit, versioned, tenant/clinic-scoped mappings. Doctors read the unique mapping. Inventory dispense fails closed without it.",
+  "non_goals": [
+    "Do not auto-bind by name or pinyin",
+    "Do not implement FEFO picking (R6)",
+    "Do not edit clinic-p0-core-v1.json",
+    "Do not merge, push or deploy"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "apps/doctor-web/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md",
+    "docs/adr/**",
+    "docs/governance/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "Do not mutate the signed rule pack",
+    "Do not auto-bind ERP items by string similarity",
+    "Do not perform final acceptance, merge, push or deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0215-owner-execution-authorization.json",
+      "integrity_sha256": "0215aa1200000000000000000000000000000000000000000000000000000215",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "integrity_sha256": "0215aa1300000000000000000000000000000000000000000000000000000215"
+}

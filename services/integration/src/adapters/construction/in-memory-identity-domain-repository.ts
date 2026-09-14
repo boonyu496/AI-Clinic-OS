@@ -346,6 +346,19 @@ export class InMemoryIdentityDomainRepository implements IdentityDomainRepositor
     });
   }
 
+  async findByUserId(input: {
+    userId: string;
+    at?: Date;
+  }): Promise<IdentityDomainSnapshot | undefined> {
+    const snapshot = this.findSnapshotByUserId(input.userId);
+    if (!snapshot) return undefined;
+    return this.findByVerifiedIdentity({
+      issuer: snapshot.user.issuer,
+      subject: snapshot.user.subject,
+      ...(input.at ? { at: input.at } : {}),
+    });
+  }
+
   private findSnapshotByUserId(
     userId: string,
   ): IdentityDomainSnapshot | undefined {

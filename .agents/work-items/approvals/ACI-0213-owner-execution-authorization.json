@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0213-EXEC-20260914",
+  "work_item_id": "ACI-0213",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-14T00:18:00+08:00",
+  "authorization_source": "Owner chat 2026-09-14 00:18: 请继续领取下一项",
+  "owner_instruction_summary": "Implement R3 safety fact snapshot after R2 candidate. Platform-admin page still deferred.",
+  "scope": "ACI-0213 on branch cursor/aci-0209-doctor-pilot-r0. Development/test only.",
+  "authorized_actions": [
+    "generate a read-only time-fixed evaluation snapshot from clinical facts",
+    "compute age from Patient birthDate",
+    "bind snapshot hash to prescription draft content hash",
+    "replace prescription-page safety dropdowns with server family status"
+  ],
+  "not_authorized": [
+    "editing clinic-p0-core-v1.json",
+    "treating unestablished allergy as NKA",
+    "merge, push, deploy, or implementer final acceptance"
+  ],
+  "final_acceptance_gate": "Independent review deferred to unified review by a non-cursor@host principal. This authorization is not PRODUCTION-READY.",
+  "integrity_sha256": "0213aa1200000000000000000000000000000000000000000000000000000213"
+}

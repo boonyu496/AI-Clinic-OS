@@ -71,7 +71,10 @@ describe("authorization action catalog", () => {
       "DISPENSE_VERIFY",
       "DISPENSE_LABEL_PRINT",
       "DISPENSE_LEAFLET_READ",
+      "KNOWLEDGE_SOURCE_READ",
       "DRUG_CATALOG_READ",
+      "CLINICAL_DRUG_ERP_MAPPING_READ",
+      "CLINICAL_DRUG_ERP_MAPPING_WRITE",
       "INVENTORY_STATUS_READ",
       "INVENTORY_REMINDER_READ",
       "BILLING_SERVICE_ITEM_READ",
@@ -100,6 +103,9 @@ describe("authorization action catalog", () => {
       "CLINIC_ONBOARD",
       "CREDENTIAL_ROTATE",
       "PROVIDER_SECRET_MANAGE",
+      "PROVIDER_SECRET_PLATFORM_MANAGE",
+      "PROVIDER_CAPABILITY_STATUS_READ",
+      "CLINIC_CAPABILITY_ASSIGN",
       "SCRIBE_CONSENT_MATERIAL_REGISTER",
       "DISPLAY_PREFERENCES_READ",
       "DISPLAY_PREFERENCES_WRITE",
@@ -206,6 +212,11 @@ describe("authorization action catalog", () => {
       allowedRoles: ["DOCTOR", "NURSE"],
       requiredQualification: null,
     });
+    expect(authorizationActionCatalog.KNOWLEDGE_SOURCE_READ).toEqual({
+      resourceKind: "KNOWLEDGE_SOURCE",
+      allowedRoles: ["DOCTOR", "NURSE"],
+      requiredQualification: null,
+    });
     expect(authorizationActionCatalog.VITAL_SIGN_WRITE).toEqual({
       resourceKind: "OBSERVATION",
       allowedRoles: ["DOCTOR", "NURSE"],
@@ -213,7 +224,17 @@ describe("authorization action catalog", () => {
     });
     expect(authorizationActionCatalog.DRUG_CATALOG_READ).toEqual({
       resourceKind: "DRUG_CATALOG",
-      allowedRoles: ["DOCTOR"],
+      allowedRoles: ["DOCTOR", "CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.CLINICAL_DRUG_ERP_MAPPING_READ).toEqual({
+      resourceKind: "CLINICAL_ERP_MAPPING",
+      allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.CLINICAL_DRUG_ERP_MAPPING_WRITE).toEqual({
+      resourceKind: "CLINICAL_ERP_MAPPING",
+      allowedRoles: ["CLINIC_ADMIN"],
       requiredQualification: null,
     });
     expect(authorizationActionCatalog.INVENTORY_STATUS_READ).toEqual({
@@ -292,7 +313,22 @@ describe("authorization action catalog", () => {
     });
     expect(authorizationActionCatalog.PROVIDER_SECRET_MANAGE).toEqual({
       resourceKind: "SCRIBE_RUNTIME",
+      allowedRoles: [],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.PROVIDER_SECRET_PLATFORM_MANAGE).toEqual({
+      resourceKind: "SCRIBE_RUNTIME",
+      allowedRoles: ["PLATFORM_ADMIN"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.PROVIDER_CAPABILITY_STATUS_READ).toEqual({
+      resourceKind: "SCRIBE_RUNTIME",
       allowedRoles: ["CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.CLINIC_CAPABILITY_ASSIGN).toEqual({
+      resourceKind: "SCRIBE_RUNTIME",
+      allowedRoles: ["PLATFORM_ADMIN"],
       requiredQualification: null,
     });
     expect(authorizationActionCatalog.SCRIBE_CONSENT_MATERIAL_REGISTER).toEqual(
@@ -331,9 +367,13 @@ describe("authorization action catalog", () => {
 });
 
 describe("evaluateAuthorization", () => {
-  it("allows clinic admin to manage provider secrets and a physician to register consent material", () => {
+  it("lets platform admin manage secrets and clinic admin read desensitized capability status only", () => {
     const clinicAdmin = doctorPrincipal({
       roleAssignments: [{ role: "CLINIC_ADMIN", ...scope, active: true }],
+      clinicalQualifications: [],
+    });
+    const platformAdmin = doctorPrincipal({
+      roleAssignments: [{ role: "PLATFORM_ADMIN", ...scope, active: true }],
       clinicalQualifications: [],
     });
     const nurse = doctorPrincipal({
@@ -346,11 +386,46 @@ describe("evaluateAuthorization", () => {
         action: "PROVIDER_SECRET_MANAGE",
         resourceScope: scope,
       }),
+    ).toMatchObject({ outcome: "DENY" });
+    expect(
+      evaluateAuthorization({
+        principal: clinicAdmin,
+        action: "PROVIDER_SECRET_PLATFORM_MANAGE",
+        resourceScope: scope,
+      }),
+    ).toMatchObject({ outcome: "DENY" });
+    expect(
+      evaluateAuthorization({
+        principal: clinicAdmin,
+        action: "PROVIDER_CAPABILITY_STATUS_READ",
+        resourceScope: scope,
+      }),
     ).toEqual({ outcome: "ALLOW" });
     expect(
       evaluateAuthorization({
+        principal: platformAdmin,
+        action: "PROVIDER_SECRET_PLATFORM_MANAGE",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: platformAdmin,
+        action: "CLINIC_CAPABILITY_ASSIGN",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: platformAdmin,
+        action: "PATIENT_SEARCH",
+        resourceScope: scope,
+      }),
+    ).toMatchObject({ outcome: "DENY" });
+    expect(
+      evaluateAuthorization({
         principal: nurse,
-        action: "PROVIDER_SECRET_MANAGE",
+        action: "PROVIDER_SECRET_PLATFORM_MANAGE",
         resourceScope: scope,
       }),
     ).toMatchObject({ outcome: "DENY" });
@@ -497,6 +572,53 @@ describe("evaluateAuthorization", () => {
     ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
   });
 
+  it("lets clinic staff read drug ERP mappings and only clinic admin write them", () => {
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal(),
+        action: "CLINICAL_DRUG_ERP_MAPPING_READ",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({
+          roleAssignments: [{ role: "NURSE", ...scope, active: true }],
+          clinicalQualifications: [],
+        }),
+        action: "CLINICAL_DRUG_ERP_MAPPING_READ",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal(),
+        action: "CLINICAL_DRUG_ERP_MAPPING_WRITE",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({
+          roleAssignments: [{ role: "CLINIC_ADMIN", ...scope, active: true }],
+          clinicalQualifications: [],
+        }),
+        action: "CLINICAL_DRUG_ERP_MAPPING_WRITE",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({
+          roleAssignments: [{ role: "CLINIC_ADMIN", ...scope, active: true }],
+          clinicalQualifications: [],
+        }),
+        action: "FORMAL_PRESCRIPTION_SIGN",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+  });
+
   it("allows a doctor or nurse to print dispense labels and denies clinic admin", () => {
     expect(
       evaluateAuthorization({
@@ -536,6 +658,38 @@ describe("evaluateAuthorization", () => {
           clinicalQualifications: [],
         },
         action: "DISPENSE_LEAFLET_READ",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+  });
+
+  it("allows a doctor or nurse to read the clinic knowledge catalog and denies clinic admin", () => {
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal(),
+        action: "KNOWLEDGE_SOURCE_READ",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({
+          roleAssignments: [{ role: "NURSE", ...scope, active: true }],
+          clinicalQualifications: [
+            { type: "REGISTERED_NURSE", ...scope, active: true },
+          ],
+        }),
+        action: "KNOWLEDGE_SOURCE_READ",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({
+          roleAssignments: [{ role: "CLINIC_ADMIN", ...scope, active: true }],
+          clinicalQualifications: [],
+        }),
+        action: "KNOWLEDGE_SOURCE_READ",
         resourceScope: scope,
       }),
     ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });

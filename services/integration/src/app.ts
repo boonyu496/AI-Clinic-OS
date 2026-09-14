@@ -36,11 +36,13 @@ import type { ClinicalScribeRepository } from "./ports/clinical-scribe-repositor
 import type { ClinicalScribeTranscriptRepository } from "./ports/clinical-scribe-transcript-repository.js";
 import type { AsrBatchTranscriptionProvider } from "./ports/asr-batch-transcription-provider.js";
 import type { ScribeNoteDraftGenerator } from "./ports/scribe-note-draft-generator.js";
+import type { ClinicalDrugErpMappingRepository } from "./ports/clinical-drug-erp-mapping-repository.js";
 import type { DrugCatalogReader } from "./ports/drug-catalog-reader.js";
 import type { DispenseVerificationRepository } from "./ports/dispense-verification-repository.js";
 import type { EncounterAccessAuditRepository } from "./ports/encounter-access-audit-repository.js";
 import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
 import type { ErpNextInventoryReader } from "./ports/erpnext-inventory-reader.js";
+import type { KnowledgeSourceCatalogRepository } from "./ports/knowledge-source-catalog-repository.js";
 import type { LicensedDrugLeafletProvider } from "./ports/licensed-drug-leaflet-provider.js";
 import type { ErpNextBillingWriter } from "./ports/erpnext-billing-writer.js";
 import type { ErpNextInventoryWriter } from "./ports/erpnext-inventory-writer.js";
@@ -67,11 +69,13 @@ import { registerClinicOpsDeviceRoutes } from "./routes/clinic-ops-devices.js";
 import { registerTodayBoardRoutes } from "./routes/today-board.js";
 import { registerInventoryReminderRoutes } from "./routes/inventory-reminders.js";
 import { registerClinicAdminRoutes } from "./routes/clinic-admin.js";
+import { registerPlatformAdminRoutes } from "./routes/platform-admin.js";
 import { registerClinicalNoteRoutes } from "./routes/clinical-notes.js";
 import { registerClinicalRecordRoutes } from "./routes/clinical-records.js";
 import { registerClinicalScribeRoutes } from "./routes/clinical-scribe.js";
 import { registerDoctorWorkspaceRoutes } from "./routes/doctor-workspace.js";
 import { registerDrugCatalogRoutes } from "./routes/drug-catalog.js";
+import { registerKnowledgeSourceRoutes } from "./routes/knowledge-sources.js";
 import { registerEncounterRoutes } from "./routes/encounters.js";
 import { registerInventoryBatchRoutes } from "./routes/inventory-batches.js";
 import { registerInventoryStatusRoutes } from "./routes/inventory-status.js";
@@ -127,6 +131,8 @@ export interface BuildAppOptions {
   encounterAccessAuditRepository?: EncounterAccessAuditRepository;
   workspaceAccessAuditRepository?: WorkspaceAccessAuditRepository;
   drugCatalogReader?: DrugCatalogReader;
+  clinicalDrugErpMappingRepository?: ClinicalDrugErpMappingRepository;
+  knowledgeSourceCatalogRepository?: KnowledgeSourceCatalogRepository;
   inventoryStatusReader?: InventoryStatusReader;
   erpNextInventoryReader?: ErpNextInventoryReader;
   inventoryReminderErpItemCodes?: readonly string[];
@@ -546,9 +552,28 @@ export function buildApp(options: BuildAppOptions = {}) {
     ...(options.drugCatalogReader
       ? { drugCatalogReader: options.drugCatalogReader }
       : {}),
+    ...(options.clinicalDrugErpMappingRepository
+      ? {
+          clinicalDrugErpMappingRepository:
+            options.clinicalDrugErpMappingRepository,
+        }
+      : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
       : {}),
+    authorizationService,
+  });
+  registerKnowledgeSourceRoutes(app, {
+    ...(options.knowledgeSourceCatalogRepository
+      ? {
+          knowledgeSourceCatalogRepository:
+            options.knowledgeSourceCatalogRepository,
+        }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    ...(options.now ? { now: options.now } : {}),
     authorizationService,
   });
   registerPrescriptionSafetyRoutes(app, {
@@ -597,6 +622,13 @@ export function buildApp(options: BuildAppOptions = {}) {
     ...(options.clinicProfileReadPort
       ? { clinicProfileReadPort: options.clinicProfileReadPort }
       : {}),
+    ...(options.clinicalRecordGateway
+      ? { clinicalRecordGateway: options.clinicalRecordGateway }
+      : {}),
+    ...(options.drugCatalogReader
+      ? { drugCatalogReader: options.drugCatalogReader }
+      : {}),
+    ...(options.now ? { now: options.now } : {}),
   });
   registerInventoryStatusRoutes(app, {
     ...(options.drugCatalogReader
@@ -653,6 +685,12 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     ...(options.clinicProfileReadPort
       ? { clinicProfileReadPort: options.clinicProfileReadPort }
+      : {}),
+    ...(options.clinicalDrugErpMappingRepository
+      ? {
+          clinicalDrugErpMappingRepository:
+            options.clinicalDrugErpMappingRepository,
+        }
       : {}),
     ...(options.inventoryBatchNow ? { now: options.inventoryBatchNow } : {}),
   });
@@ -821,6 +859,27 @@ export function buildApp(options: BuildAppOptions = {}) {
       ? { principalResolver: options.principalResolver }
       : {}),
     ...(options.now ? { now: options.now } : {}),
+    ...(options.drugCatalogReader
+      ? { drugCatalogReader: options.drugCatalogReader }
+      : {}),
+    ...(options.clinicalDrugErpMappingRepository
+      ? {
+          clinicalDrugErpMappingRepository:
+            options.clinicalDrugErpMappingRepository,
+        }
+      : {}),
+    authorizationService,
+  });
+  registerPlatformAdminRoutes(app, {
+    ...(options.providerSecretCustody
+      ? { providerSecretCustody: options.providerSecretCustody }
+      : {}),
+    ...(options.providerSecretWrappingKeyHex
+      ? { providerSecretWrappingKeyHex: options.providerSecretWrappingKeyHex }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
     authorizationService,
   });
   registerDoctorWorkspaceRoutes(app, {

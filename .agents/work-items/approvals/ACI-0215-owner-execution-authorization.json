@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0215-EXEC-20260914",
+  "work_item_id": "ACI-0215",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-14T00:57:00+08:00",
+  "authorization_source": "Owner chat 2026-09-14 00:57: 请继续下一项，最后统一复核",
+  "owner_instruction_summary": "Implement R5 after R4 candidate. Independent review remains deferred to unified review. Platform-admin page still deferred.",
+  "scope": "ACI-0215 on branch cursor/aci-0209-doctor-pilot-r0. Development/test only.",
+  "authorized_actions": [
+    "add tenant/clinic clinical-drug to ERP-item mapping with version and audit",
+    "CLINIC_ADMIN explicit confirm/deactivate; doctor/nurse read-only resolve",
+    "bind unique ACTIVE mapping into dispense verification; fail closed otherwise",
+    "self-verify with automated tests"
+  ],
+  "not_authorized": [
+    "editing clinic-p0-core-v1.json",
+    "name-similarity auto-bind",
+    "FEFO batch picking",
+    "merge, push, deploy, or implementer final acceptance"
+  ],
+  "final_acceptance_gate": "Independent review deferred to unified review by a non-cursor@host principal. This authorization is not PRODUCTION-READY.",
+  "integrity_sha256": "0215aa1200000000000000000000000000000000000000000000000000000215"
+}

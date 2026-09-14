@@ -25,6 +25,14 @@ export interface LicensedDrugLeafletSummary {
   sourceName: string;
   sourceVersion: string;
   sourceDocumentId: string;
+  publisher: string;
+  publicationDate: string | null;
+  applicability: string;
+  sourceUrl: string | null;
+  archiveReference: string | null;
+  chapter: string | null;
+  pageOrParagraph: string | null;
+  reviewer: string | null;
   retrievedAt: string;
   usageSummary: string;
   contraindicationSummary: string;

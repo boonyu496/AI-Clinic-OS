@@ -33,10 +33,6 @@ export function QuickVisit({
   const [searched, setSearched] = useState(false);
   const [working, setWorking] = useState(false);
   const [error, setError] = useState<string>();
-  const [started, setStarted] = useState<{
-    patient: PatientCandidate;
-    encounter: EncounterSummary;
-  }>();
   const idempotencyKeys = useRef(new Map<string, string>());
 
   useEffect(() => {
@@ -96,8 +92,8 @@ export function QuickVisit({
           `encounter:${patient.id}`,
         ),
       );
-      setStarted({ patient, encounter });
       onStarted(patient, encounter);
+      onClose();
     } catch (requestError) {
       setError(errorMessage(requestError));
     } finally {
@@ -143,8 +139,8 @@ export function QuickVisit({
           `encounter:${patient.id}`,
         ),
       );
-      setStarted({ patient, encounter });
       onStarted(patient, encounter);
+      onClose();
     } catch (requestError) {
       setError(errorMessage(requestError));
     } finally {
@@ -162,7 +158,7 @@ export function QuickVisit({
       <section className="quick-visit-dialog">
         <header className="dialog-header">
           <div>
-            <p className="eyebrow">Quick Visit</p>
+            <p className="eyebrow">无需预约</p>
             <h2 id="quick-visit-title">直接接诊</h2>
           </div>
           <Button aria-label="关闭直接接诊" onClick={onClose} variant="quiet">
@@ -177,17 +173,6 @@ export function QuickVisit({
               Patient / Encounter 写入保持关闭，不会保存数据。请先配置并验证
               Medplum。
             </span>
-          </div>
-        ) : started ? (
-          <div className="visit-success" role="status">
-            <span aria-hidden="true">✓</span>
-            <strong>已进入接诊</strong>
-            <p>
-              {started.patient.displayName} · Encounter/{started.encounter.id}
-            </p>
-            <Button onClick={onClose} variant="primary">
-              返回工作台
-            </Button>
           </div>
         ) : (
           <>

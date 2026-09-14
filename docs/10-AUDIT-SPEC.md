@@ -45,13 +45,19 @@ ACI-0120 录音主动销毁端点（`/delete-audio`）复用 `STORAGE_DELETED` �
 
 ACI-0199 诊所管理转写运行时使用独立 append-only `clinic_scribe_runtime_audit_event`。事件为 `PROVIDER_SECRET_CONFIGURED` 与 `SCRIBE_CONSENT_MATERIAL_REGISTERED`。只保存 actor/role、tenant、clinic、密钥种类或告知版本、correlation ID 与引用哈希；不得保存密钥明文、封装密钥、告知全文、音频、转写或患者对象。密钥审计失败必须回滚配置并 503 失败关闭。
 
-ACI-0210 规定后续平台密钥审计（ACI-0211 实施）：在同一或后继 append-only 表追加 `PROVIDER_SECRET_ROTATED`、`PROVIDER_SECRET_DISABLED`、`PROVIDER_SECRET_TESTED` 与 `CLINIC_CAPABILITY_ASSIGNED`。actor 必须是 `PLATFORM_ADMIN`。记录租户/诊所（若为分配）、kind、version、结果与引用哈希；不得保存 secret bytes、测试输入或患者对象。审计失败时写操作必须回滚并 503。平台管理员查看诊所目录不是临床敏感读，但仍须记录 `PLATFORM_CLINIC_DIRECTORY_VIEWED` 且不得带患者标识。
+ACI-0211 平台密钥审计：`PROVIDER_SECRET_CONFIGURED` 的 actor_role 必须是 `PLATFORM_ADMIN`。同一表追加 `CLINIC_CAPABILITY_ASSIGNED` 与 `PLATFORM_CLINIC_DIRECTORY_VIEWED`。记录租户/诊所、kind、version、结果与引用哈希；不得保存 secret bytes、测试输入或患者对象。审计失败时写操作必须回滚并 503。平台管理员查看诊所目录不是临床敏感读，但仍须记录 `PLATFORM_CLINIC_DIRECTORY_VIEWED` 且不得带患者标识。
+
+ACI-0212 会话恢复：`SESSION_ISSUED` 与 `SELF_LOGOUT` 既有身份生命周期审计保持 append-only。恢复 cookie 只保存令牌哈希。普通日志不得记录 Cookie 值、access token 或 refresh token。
+
+ACI-0213 处方安全事实快照：草稿评估仍写既有处方安全评估审计（`requestHash` 为草稿 content hash，`resultHash` 为评估结果 hash）。快照只作为签方证据绑定在 `prescription_draft`；审计不得写入过敏物质、出生日期原文、诊断编码列表、快照 JSON 或评估 findings 正文。安全审计失败必须 `503 PRESCRIPTION_SAFETY_AUDIT_FAILED` 且不绑定可用于签方的结果。
+
+ACI-0214 快速处方录入：保存草稿仍不单独新增审计事件；目录检索走既有药品目录读取授权。服务端盖章的药品显示名、用法标签与 `catalogItemId` 进入草稿 JSON/`contentHash`，因此改任一用法字段会使旧安全评估失效。审计仍不得写入药名、剂量或目录原文。签方、拒绝与打印审计口径不变。目录未配置或绑定失败不得保存可签方草稿。
 
 ACI-0123 处方签方与拒绝签署复用 append-only `clinical_write_audit_event`，事件为 `PRESCRIPTION_SIGN` 与 `PRESCRIPTION_DECLINE`。记录 actor、role、tenant、clinic、patient、encounter、`MedicationRequest` 标识（若已同步）、correlation ID、幂等引用哈希与结果；不得写入药名、剂量、安全评估正文、拒绝说明原文或 FHIR JSON。签方或拒绝的审计失败必须 503 失败关闭，且不得向客户端返回已签方结果。
 
 ACI-0124 正式处方预览与打印追加 `PRESCRIPTION_PRINT_PREVIEW` 与 `PRESCRIPTION_PRINT`。记录 actor、role、tenant、clinic、patient、encounter、`MedicationRequest` 标识与结果；不得写入打印 HTML、药名、剂量或患者姓名。审计失败必须 503 失败关闭，且不得返回打印件。打印失败不回滚已签署处方。
 
-ACI-0126 发药核验追加 `DISPENSE_VERIFY`。记录 actor、role、tenant、clinic、patient、encounter、`MedicationRequest` 标识、幂等引用与结果；医生成功对应业务码 `SELF_DISPENSE_VERIFIED`，护士对应 `NURSE_DISPENSE_VERIFIED`。不得写入药名、剂量、批次号原文或库存余额。审计失败必须 503 失败关闭，且不得返回核验成功。本事件不是库存扣减或 `MedicationDispense` 事实。
+ACI-0126 发药核验追加 `DISPENSE_VERIFY`。记录 actor、role、tenant、clinic、patient、encounter、`MedicationRequest` 标识、幂等引用与结果；医生成功对应业务码 `SELF_DISPENSE_VERIFIED`，护士对应 `NURSE_DISPENSE_VERIFIED`。不得写入药名、剂量、批次号原文或库存余额。审计失败必须 503 失败关闭，且不得返回核验成功。本事件不是库存扣减或 `MedicationDispense` 事实。ACI-0216 把 FEFO allocation identity 盖章进核验 payload hash；审计仍不得写批号或数量原文。
 
 ACI-0127 库存过账追加 `DISPENSE_STOCK_POST`、`DISPENSE_STOCK_RETURN` 与 `DISPENSE_STOCK_CANCEL`。记录 actor、role、tenant、clinic、patient、encounter、`MedicationDispense` 标识（若已同步）、幂等引用、source event 与结果。不得写入药名、批次号原文、数量余额或 ERP JSON。未知外部结果记录 `OUTCOME_UNKNOWN` 并保持 `PENDING_RECONCILIATION`。审计失败必须 503 失败关闭，且不得把扣库/退药标为成功。
 
@@ -70,6 +76,10 @@ ADR-008 补充 01 要求 patient-level 读取事件保存经服务端验证的 c
 库存效期提醒读取使用 `INVENTORY_REMINDER_READ`。事件记录 actor、role、tenant、clinic、营业日、correlation ID 与操作结果；不得记录数量、药品名、批次号或库位正文。审计未配置或写入失败时必须 `503` fail-closed，严禁返回提醒列表。
 
 设备映射、打印重试与扫码使用 `DEVICE_MAP_READ`、`DEVICE_MAP_WRITE`、`PRINT_RETRY` 与 `BARCODE_SCAN`。事件记录 actor、role、tenant、clinic、可选 job/scan 标识、correlation ID 与操作结果；不得记录条码原文、药品名、金额或打印 HTML。审计未配置或写入失败时必须 `503` fail-closed。
+
+ACI-0215 临床药品与 ERP 商品映射确认/停用使用 `CLINICAL_DRUG_ERP_MAPPING_WRITE`。事件记录 actor、role、tenant、clinic、mapping 标识、目录药品 ID、ERP 商品编码、mapping version、correlation ID 与结果；不得记录药名长文本、处方或患者对象。审计失败必须 `503` fail-closed，且不得保存或停用映射。医生只读解析不另开敏感审计。已核验发药记录保留当时 mapping version。
+
+ACI-0218 `GET /v1/knowledge/sources` 是诊所范围知识出处只读。当前覆盖记为 `KNOWLEDGE_SOURCE_CATALOG_VIEWED` 文档缺口：尚未写入 append-only 查看事件。不得把该 GET 做成审计失败即阻断接诊的 fail-closed 路径。不得记录药典/指南正文、患者对象或来源全文。许可说明书读取仍走既有 `DISPENSE_LEAFLET_VIEW` 失败关闭。
 
 期初应收导入使用 `BILLING_OPENING_RECEIVABLE_IMPORT`。事件记录 actor、role、tenant、clinic、charge 标识、correlation ID 与操作结果；不得记录金额原文、来源系统自由文本以外的患者姓名或欠款明细。审计失败必须 `503` fail-closed，严禁返回成功导入结果。
 
@@ -91,7 +101,7 @@ ACI-0198 身份开通与密钥轮换复用 `authentication_audit_event`，事件
 
 状态：development/test 覆盖目录。可测试源见 `services/integration/src/domain/audit-coverage-catalog.ts`。本目录是覆盖证据，不是第二套审计存储。不得把本段解读为 `INTEGRATION-VERIFIED` 或生产安全签字。
 
-- 已实现家族：IAM、工作区/接诊读取、患者确认、生命体征/过敏/历史、病历草稿与确认、录音/转写、AI 草稿、签方/打印、发药核验/过账/标签、收费/日结、任务板、设备映射/扫码、员工显示偏好。
+- 已实现家族：IAM、工作区/接诊读取、患者确认、生命体征/过敏/历史、病历草稿与确认、录音/转写、AI 草稿、签方/打印、发药核验/过账/标签、收费/日结、任务板、设备映射/扫码、临床-ERP 药品映射、员工显示偏好。
 - 缺口：`AUDIT_QUERY_OR_EXPORT` 尚未实现。在落地前不得提供审计查询/导出 API。
 - 普通日志：Pino redaction + `pnpm scan:sensitive-logs`。运营日志失败不得阻断诊疗，也不得替代审计 fail-closed。
 - CHK-06/CHK-10：本切片关闭审计覆盖汇总与敏感日志扫描遗留。TLS/备份/端口扫描仍为 ACI-0134；迁移回滚仍为 ACI-0135。

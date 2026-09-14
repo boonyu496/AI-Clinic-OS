@@ -99,7 +99,7 @@ function NeedEncounter({
     <section className="dashboard-grid">
       <Card title={title}>
         <div className="empty-state">
-          <strong>需要先确认患者并开始接诊</strong>
+          <strong>需要先确认患者并直接接诊</strong>
           <p>{action}绑定当前 Encounter，不会猜测患者身份。</p>
           <Button onClick={onOpenQuickVisit} variant="primary">
             ＋ 直接接诊

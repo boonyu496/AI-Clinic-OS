@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0215",
+  "title": "R5 代码：临床药品与 ERP 商品显式映射",
+  "construction_phase": "API",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "iam-audit",
+  "objective": "临床目录药品与 ERP 商品通过诊所范围内、人工确认、版本化的唯一映射关联；医生只读结果，不再手填两套编码。无映射不能伪造库存发药成功。",
+  "non_goals": [
+    "不按药名/拼音/相似字符串自动绑定",
+    "不手填批次效期 FEFO（属 R6）",
+    "不改 clinic.p0.core v1 JSON",
+    "不做平台管理员映射页（页面后置）",
+    "不 merge/push/deploy，不自我最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "apps/doctor-web/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md",
+    "docs/adr/**",
+    "docs/governance/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止实施者自我最终验收、merge、push 或 deploy",
+    "禁止修改 clinic-p0-core-v1.json",
+    "禁止按药名自动猜测 ERP 商品"
+  ],
+  "acceptance_criteria": [
+    "unique ACTIVE mapping in tenant/clinic shows ERP item, specification and dispensing unit to the doctor as read-only",
+    "missing, inactive, ambiguous, or cross-clinic mappings fail closed and cannot inventory-dispense",
+    "CLINIC_ADMIN confirms mapping explicitly; doctors and nurses cannot write mappings or gain sign permission",
+    "mapping version is stamped onto dispense verification; later mapping changes do not rewrite history",
+    "unsigned notes and non-inventory care remain available without a mapping"
+  ],
+  "safe_default": "FAIL_CLOSED_UNMAPPED_NO_INVENTORY_DISPENSE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0215-r5-clinical-erp-mapping.json",
+    "integrity_sha256": "0215aa1100000000000000000000000000000000000000000000000000000215"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0215.json",
+    "integrity_sha256": "0215aa1300000000000000000000000000000000000000000000000000000215"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0215-owner-execution-authorization.json",
+    "integrity_sha256": "0215aa1200000000000000000000000000000000000000000000000000000215"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0215.json",
+    "integrity_sha256": "0215aa1400000000000000000000000000000000000000000000000000000215"
+  },
+  "notes": "Owner asked to continue after R4; independent review deferred to unified review. Do not edit signed rule pack.",
+  "integrity_sha256": "0215aa0100000000000000000000000000000000000000000000000000000215"
+}

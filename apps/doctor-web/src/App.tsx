@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 import { AppointmentBookingDialog } from "./AppointmentBookingDialog";
-import type { EncounterSummary, PatientCandidate } from "./api/clinic-api";
+import {
+  getDoctorWorkspace,
+  getTodayTaskBoard,
+  type EncounterSummary,
+  type PatientCandidate,
+} from "./api/clinic-api";
 import { ClinicAdminWorkspaceView } from "./workspace/ClinicAdminWorkspaceView";
 import {
   FoundationStatus,
@@ -15,11 +20,14 @@ import { WorkspaceChrome } from "./workspace/WorkspaceChrome";
 import {
   defaultNavFor,
   defaultPerspective,
+  staffOperatorLabel,
   type ClinicWorkspaceRole,
   type IdentitySource,
   type SoloPerspective,
   type WorkspaceNavItem,
 } from "./workspace/workspace-model";
+import { uniqueInProgressEncounterIds } from "./workspace/in-progress-encounter";
+import { toVisitPatient } from "./workspace/today-board-visit-headers";
 
 export { DoctorWorkspacePanel } from "./pages/DoctorWorkspacePanel";
 export { FoundationStatus, useClinicalReadiness };
@@ -29,6 +37,8 @@ export interface AppProps {
   signingOut?: boolean;
   workspaceRole?: ClinicWorkspaceRole;
   identitySource?: IdentitySource;
+  operatorLabel?: string;
+  sessionClinicId?: string;
 }
 
 export function App({
@@ -36,6 +46,7 @@ export function App({
   signingOut = false,
   workspaceRole = "DOCTOR",
   identitySource = "OIDC_SESSION",
+  operatorLabel,
 }: AppProps = {}) {
   const readiness = useClinicalReadiness();
   const [quickVisitOpen, setQuickVisitOpen] = useState(false);
@@ -51,12 +62,50 @@ export function App({
     patient: PatientCandidate;
     encounter: EncounterSummary;
   }>();
+  const resolvedOperatorLabel =
+    operatorLabel ??
+    (identitySource === "OIDC_SESSION"
+      ? staffOperatorLabel({ workspaceRole })
+      : undefined);
 
   useEffect(() => {
     const next = defaultPerspective(workspaceRole);
     setPerspective(next);
     setActiveNav(defaultNavFor(workspaceRole, next));
   }, [workspaceRole]);
+
+  useEffect(() => {
+    if (
+      identitySource !== "OIDC_SESSION" ||
+      workspaceRole !== "DOCTOR" ||
+      activeVisit
+    ) {
+      return;
+    }
+    let cancelled = false;
+    void getTodayTaskBoard()
+      .then(async (board) => {
+        const ids = uniqueInProgressEncounterIds(board);
+        if (ids.length !== 1) return;
+        const workspace = await getDoctorWorkspace(ids[0]!);
+        if (
+          cancelled ||
+          !workspace?.patient?.id ||
+          !workspace.currentEncounter?.id
+        ) {
+          return;
+        }
+        setActiveVisit({
+          patient: toVisitPatient(workspace.patient),
+          encounter: workspace.currentEncounter,
+        });
+        setActiveNav("今日接诊");
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [activeVisit, identitySource, workspaceRole]);
 
   function changePerspective(next: SoloPerspective) {
     setPerspective(next);
@@ -111,6 +160,9 @@ export function App({
           setActiveVisit({ patient, encounter });
           setActiveNav("今日接诊");
         }}
+        {...(resolvedOperatorLabel
+          ? { operatorLabel: resolvedOperatorLabel }
+          : {})}
       />
     );
 
@@ -122,6 +174,9 @@ export function App({
         onLogout={onLogout}
         onNavigate={changeRoleNav}
         onPerspective={changePerspective}
+        {...(resolvedOperatorLabel
+          ? { operatorLabel: resolvedOperatorLabel }
+          : {})}
         perspective={perspective}
         readiness={readiness}
         role={workspaceRole}

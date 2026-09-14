@@ -1,0 +1,67 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0213",
+  "title": "R3 代码：可复现的处方安全事实快照",
+  "construction_phase": "API",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "iam-audit",
+  "objective": "用药安全检查使用服务端、时间点固定的患者事实快照；年龄从出生日期计算；缺失不得显示核心规则已覆盖；快照与草稿 hash 绑定。",
+  "non_goals": [
+    "不原地改 clinic.p0.core v1 JSON",
+    "不把处方页下拉框当作已确认临床事实",
+    "不把未建立过敏当成 NKA",
+    "不 merge/push/deploy，不自我最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "apps/doctor-web/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md",
+    "docs/governance/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止实施者自我最终验收、merge、push 或 deploy",
+    "禁止修改 clinic-p0-core-v1.json"
+  ],
+  "acceptance_criteria": [
+    "draft evaluate builds snapshot from Medplum-backed clinical facts and birthDate, not client patientContext",
+    "empty allergy history is NOT_ESTABLISHED, never NKA",
+    "incomplete families abstain and UI does not show 核心安全规则已覆盖",
+    "draft content hash and snapshot hash are bound; fact or draft change invalidates old evaluation",
+    "signed draft GET returns the stored snapshot"
+  ],
+  "safe_default": "FAIL_CLOSED_ABSTAIN",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0213-r3-safety-snapshot.json",
+    "integrity_sha256": "0213aa1100000000000000000000000000000000000000000000000000000213"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0213.json",
+    "integrity_sha256": "0213aa1300000000000000000000000000000000000000000000000000000213"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0213-owner-execution-authorization.json",
+    "integrity_sha256": "0213aa1200000000000000000000000000000000000000000000000000000213"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0213.json",
+    "integrity_sha256": "0213aa1400000000000000000000000000000000000000000000000000000213"
+  },
+  "notes": "Owner asked to continue docs/28 after R2. Independent review deferred to unified review. Do not edit signed rule pack.",
+  "integrity_sha256": "0213aa0100000000000000000000000000000000000000000000000000000213"
+}

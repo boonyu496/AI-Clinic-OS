@@ -12,8 +12,15 @@
 | Task ID  | WorkItem 状态       | 当前治理结论                                                                                                                       |
 | -------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | ACI-0209 | AWAITING_VALIDATION | cursor@host R0：UI 候选 `9610c87`；干净起点 `270aa1e`；待非 cursor@host 独立复核                                                   |
-| ACI-0210 | AWAITING_VALIDATION | cursor@host R1 治理：D-03 密钥改 PLATFORM_ADMIN；ADR-031 Proposed；待非 cursor@host 独立复核                                       |
-| ACI-0211 | BLOCKED             | R1 密钥运行时；待 ACI-0210 独立复核且所有者接受 ADR-031                                                                            |
+| ACI-0210 | AWAITING_VALIDATION | cursor@host R1 治理：D-03 密钥改 PLATFORM_ADMIN；ADR-031 已授权 ACI-0211 开发/测试；独立复核延后统一复核                       |
+| ACI-0211 | AWAITING_VALIDATION | cursor@host R1 运行时：平台管理员密钥 API；讯飞 ASR；大模型可切换；旧诊所写入口 403；独立复核延后统一复核                     |
+| ACI-0212 | AWAITING_VALIDATION | cursor@host R2：HttpOnly 会话恢复与进行中 Encounter 恢复；平台管理员页面后置；独立复核延后统一复核 |
+| ACI-0213 | AWAITING_VALIDATION | cursor@host R3：可复现处方安全事实快照；复用已会签 clinic.p0.core v1；独立复核延后统一复核 |
+| ACI-0214 | AWAITING_VALIDATION | cursor@host R4：快速处方录入；中文目录检索 + 完整用法；独立复核延后统一复核 |
+| ACI-0215 | AWAITING_VALIDATION | cursor@host R5：临床目录与 ERP 商品显式映射；独立复核延后统一复核 |
+| ACI-0216 | AWAITING_VALIDATION | cursor@host R6：ERP FEFO 发药候选与库存阻断；独立复核延后统一复核 |
+| ACI-0217 | AWAITING_VALIDATION | cursor@host R7：医生端效率、中文化和收费摘要；独立复核延后统一复核 |
+| ACI-0218 | AWAITING_VALIDATION | cursor@host R8：知识来源清单、证据展开与合成验收契约；不接真实供应商；独立复核延后统一复核 |
 | ACI-0208 | ACCEPTED            | VR-020801 PASS（antigravity@host）；演示收费过账与演示药 FEFO 预览；所有者最终验收并合入交付基线                                   |
 | ACI-0198 | ACCEPTED            | VR-019801 PASS（antigravity@host）；T-01 软件切片候选；成都生产 Dex 装配仍 WITHHELD；所有者最终验收并合入交付基线                  |
 | ACI-0199 | ACCEPTED            | VR-019901 PASS（antigravity@host）；T-02 软件切片候选；真实 ASR / 生产告知全文仍 WITHHELD；所有者最终验收并合入交付基线            |

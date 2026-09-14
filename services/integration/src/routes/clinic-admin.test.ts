@@ -266,6 +266,7 @@ describe("Clinic Admin read-only API", () => {
 });
 
 const wrappingKeyHex = "a".repeat(64);
+const headersScope = { tenantId: "tenant-a", clinicId: "clinic-a" };
 const syntheticConsentText =
   "SYNTHETIC_TEST_ONLY：本文本仅用于诊所管理路由契约测试，不是患者告知全文，不得用于真实问诊录音。";
 
@@ -341,12 +342,15 @@ describe("Clinic Admin scribe runtime custody", () => {
       },
     });
     expect(response.statusCode).toBe(403);
+    expect(response.json().error.code).toBe(
+      "PROVIDER_SECRET_CLINIC_WRITE_FORBIDDEN",
+    );
     expect(JSON.stringify(response.json())).not.toContain(
       "synthetic-asr-key-never-echo",
     );
   });
 
-  it("stores a domestic ASR secret without echoing it and reports configured status", async () => {
+  it("fails closed on the retired clinic-admin secret write path", async () => {
     const custody = new InMemoryProviderSecretCustody();
     const store = new InMemoryScribeConsentMaterialStore();
     const app = buildApp({
@@ -367,17 +371,15 @@ describe("Clinic Admin scribe runtime custody", () => {
         endpoint: "https://asr.tencentcloudapi.com.cn",
       },
     });
-    expect(configured.statusCode).toBe(200);
-    expect(configured.json()).toEqual({
-      data: {
-        kind: "ASR_TRANSCRIPTION",
-        configured: true,
-        version: 1,
-      },
-      correlationId: "clinic-admin-1",
-    });
+    expect(configured.statusCode).toBe(403);
+    expect(configured.json().error.code).toBe(
+      "PROVIDER_SECRET_CLINIC_WRITE_FORBIDDEN",
+    );
     expect(JSON.stringify(configured.json())).not.toContain(
       "synthetic-asr-key-never-echo",
+    );
+    expect(await custody.hasConfiguredSecret(headersScope, "ASR_TRANSCRIPTION")).toBe(
+      false,
     );
 
     const status = await app.inject({
@@ -386,19 +388,18 @@ describe("Clinic Admin scribe runtime custody", () => {
       headers,
     });
     expect(status.statusCode).toBe(200);
-    expect(status.json().data).toEqual({
-      asrConfigured: true,
+    expect(status.json().data).toMatchObject({
+      asrConfigured: false,
       llmConfigured: false,
+      asr: { state: "UNAVAILABLE", vendorDisplayName: null },
+      llm: { state: "UNAVAILABLE", vendorDisplayName: null },
       consentApproved: false,
       processingRegion: "CN",
       runtimeLocked: true,
     });
-    expect(JSON.stringify(status.json())).not.toContain(
-      "synthetic-asr-key-never-echo",
-    );
   });
 
-  it("rejects overseas processing endpoints and missing wrapping keys", async () => {
+  it("does not process wrapping keys or overseas hosts on the retired write path", async () => {
     const custody = new InMemoryProviderSecretCustody();
     const withoutKey = buildApp({
       principalResolver: clinicAdmin,
@@ -415,9 +416,9 @@ describe("Clinic Admin scribe runtime custody", () => {
         processingRegion: "CN",
       },
     });
-    expect(missingKey.statusCode).toBe(503);
+    expect(missingKey.statusCode).toBe(403);
     expect(missingKey.json().error.code).toBe(
-      "PROVIDER_SECRET_WRAPPING_KEY_UNCONFIGURED",
+      "PROVIDER_SECRET_CLINIC_WRITE_FORBIDDEN",
     );
 
     const withKey = buildApp({
@@ -437,8 +438,10 @@ describe("Clinic Admin scribe runtime custody", () => {
         endpoint: "https://api.openai.com/v1/audio",
       },
     });
-    expect(overseas.statusCode).toBe(409);
-    expect(overseas.json().error.code).toBe("OVERSEAS_PROCESSING_FORBIDDEN");
+    expect(overseas.statusCode).toBe(403);
+    expect(overseas.json().error.code).toBe(
+      "PROVIDER_SECRET_CLINIC_WRITE_FORBIDDEN",
+    );
     expect(JSON.stringify(overseas.json())).not.toContain(
       "synthetic-asr-key-never-echo",
     );

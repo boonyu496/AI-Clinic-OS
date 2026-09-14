@@ -4,6 +4,7 @@ import {
   prescriptionContentHash,
   prescriptionDeclineInputSchema,
   prescriptionDraftInputSchema,
+  prescriptionDraftWriteSchema,
   prescriptionSignInputSchema,
   prescriptionUiCopy,
   statusUiLabel,
@@ -12,14 +13,21 @@ import {
 
 const line: PrescriptionLineInput = {
   lineId: "line-1",
+  catalogItemId: "8faa5868-e2ad-4e1a-95b9-85c6f4e0c101",
   drugCode: "AMOX",
   drugDisplayName: "阿莫西林",
   allergenCodes: [],
   doseAmount: "500",
   doseUnit: "mg",
+  doseUnitLabel: "毫克",
   route: "oral",
+  routeLabel: "口服",
   frequency: "tid",
+  frequencyLabel: "每日三次",
   durationDays: "5",
+  totalQuantity: "21",
+  dispensingUnit: "capsule",
+  dispensingUnitLabel: "胶囊",
 };
 
 const boundPass = {
@@ -33,11 +41,16 @@ const boundPass = {
 };
 
 describe("prescription draft domain", () => {
-  it("rejects empty lines and unknown units", () => {
+  it("rejects empty lines, missing catalog bind and unknown units", () => {
     expect(() => prescriptionDraftInputSchema.parse({ lines: [] })).toThrow();
     expect(() =>
       prescriptionDraftInputSchema.parse({
         lines: [{ ...line, doseUnit: "UNKNOWN_UNIT" }],
+      }),
+    ).toThrow();
+    expect(() =>
+      prescriptionDraftWriteSchema.parse({
+        lines: [{ ...line, catalogItemId: undefined, totalQuantity: undefined }],
       }),
     ).toThrow();
   });

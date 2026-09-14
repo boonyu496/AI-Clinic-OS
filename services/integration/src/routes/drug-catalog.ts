@@ -9,12 +9,19 @@ import type {
 import { drugCatalogSearchSchema } from "../domain/drug-catalog.js";
 import { requestContextSchema } from "../domain/patient.js";
 import { AppError } from "../errors.js";
+import {
+  clinicalDrugErpMappingUiCopy,
+  publicClinicalDrugErpMapping,
+  resolveClinicalDrugErpMapping,
+} from "../domain/clinical-drug-erp-mapping.js";
 import type { AuthorizationService } from "../ports/authorization-service.js";
+import type { ClinicalDrugErpMappingRepository } from "../ports/clinical-drug-erp-mapping-repository.js";
 import type { DrugCatalogReader } from "../ports/drug-catalog-reader.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
 
 export interface DrugCatalogRouteOptions {
   drugCatalogReader?: DrugCatalogReader;
+  clinicalDrugErpMappingRepository?: ClinicalDrugErpMappingRepository;
   principalResolver?: PrincipalResolver;
   authorizationService?: AuthorizationService;
 }
@@ -48,6 +55,10 @@ function requireAllowed(
   principal: AuthenticatedPrincipal,
   action: AuthorizationAction,
   resourceScope: ResourceScope,
+  denial: { code: string; message: string } = {
+    code: "DRUG_CATALOG_ACCESS_FORBIDDEN",
+    message: "无权读取当前诊所的药品目录。",
+  },
 ): void {
   const decision = authorizationService.authorize({
     principal,
@@ -56,12 +67,7 @@ function requireAllowed(
   });
 
   if (decision.outcome === "DENY") {
-    throw new AppError(
-      403,
-      "DRUG_CATALOG_ACCESS_FORBIDDEN",
-      "无权读取当前诊所的药品目录。",
-      false,
-    );
+    throw new AppError(403, denial.code, denial.message, false);
   }
 }
 
@@ -138,5 +144,56 @@ export function registerDrugCatalogRoutes(
     }
 
     return { data: { drug }, correlationId: request.id };
+  });
+
+  app.get("/v1/drugs/:drugId/erp-item-mapping", async (request) => {
+    const context = requestContext(request);
+    const currentDrugId = drugId(request);
+    const resolver = requireConfigured(
+      options.principalResolver,
+      "DRUG_ERP_MAPPING_IDENTITY_UNCONFIGURED",
+      "药品映射身份校验尚未配置。",
+    );
+    const authorizationService = requireConfigured(
+      options.authorizationService,
+      "DRUG_ERP_MAPPING_AUTHORIZATION_UNCONFIGURED",
+      "药品映射授权服务尚未配置。",
+    );
+    const mappingRepository = requireConfigured(
+      options.clinicalDrugErpMappingRepository,
+      "DRUG_ERP_MAPPING_UNCONFIGURED",
+      "临床药品与 ERP 商品映射尚未配置。",
+    );
+    const principal = await resolver.resolve(request);
+    requireAllowed(
+      authorizationService,
+      principal,
+      authorizationActionIds.CLINICAL_DRUG_ERP_MAPPING_READ,
+      context,
+      {
+        code: "DRUG_ERP_MAPPING_ACCESS_FORBIDDEN",
+        message: "无权读取当前诊所的药品映射。",
+      },
+    );
+    const rows = await mappingRepository.listForCatalogItem(
+      context,
+      currentDrugId,
+    );
+    const resolution = resolveClinicalDrugErpMapping({
+      catalogItemId: currentDrugId,
+      rows,
+    });
+    return {
+      data: {
+        outcome: resolution.outcome,
+        mapping:
+          resolution.outcome === "UNIQUE" && resolution.mapping
+            ? publicClinicalDrugErpMapping(resolution.mapping)
+            : null,
+        uiCopy: clinicalDrugErpMappingUiCopy,
+        message: resolution.message,
+      },
+      correlationId: request.id,
+    };
   });
 }

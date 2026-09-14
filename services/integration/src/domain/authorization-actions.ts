@@ -59,7 +59,10 @@ export const authorizationActionIds = {
   DISPENSE_VERIFY: "DISPENSE_VERIFY",
   DISPENSE_LABEL_PRINT: "DISPENSE_LABEL_PRINT",
   DISPENSE_LEAFLET_READ: "DISPENSE_LEAFLET_READ",
+  KNOWLEDGE_SOURCE_READ: "KNOWLEDGE_SOURCE_READ",
   DRUG_CATALOG_READ: "DRUG_CATALOG_READ",
+  CLINICAL_DRUG_ERP_MAPPING_READ: "CLINICAL_DRUG_ERP_MAPPING_READ",
+  CLINICAL_DRUG_ERP_MAPPING_WRITE: "CLINICAL_DRUG_ERP_MAPPING_WRITE",
   INVENTORY_STATUS_READ: "INVENTORY_STATUS_READ",
   INVENTORY_REMINDER_READ: "INVENTORY_REMINDER_READ",
   BILLING_SERVICE_ITEM_READ: "BILLING_SERVICE_ITEM_READ",
@@ -89,6 +92,9 @@ export const authorizationActionIds = {
   CLINIC_ONBOARD: "CLINIC_ONBOARD",
   CREDENTIAL_ROTATE: "CREDENTIAL_ROTATE",
   PROVIDER_SECRET_MANAGE: "PROVIDER_SECRET_MANAGE",
+  PROVIDER_SECRET_PLATFORM_MANAGE: "PROVIDER_SECRET_PLATFORM_MANAGE",
+  PROVIDER_CAPABILITY_STATUS_READ: "PROVIDER_CAPABILITY_STATUS_READ",
+  CLINIC_CAPABILITY_ASSIGN: "CLINIC_CAPABILITY_ASSIGN",
   SCRIBE_CONSENT_MATERIAL_REGISTER: "SCRIBE_CONSENT_MATERIAL_REGISTER",
   DISPLAY_PREFERENCES_READ: "DISPLAY_PREFERENCES_READ",
   DISPLAY_PREFERENCES_WRITE: "DISPLAY_PREFERENCES_WRITE",
@@ -111,6 +117,7 @@ export const authorizationActionCatalog: Record<
       | "OBSERVATION"
       | "ALLERGY_INTOLERANCE"
       | "DRUG_CATALOG"
+      | "CLINICAL_ERP_MAPPING"
       | "INVENTORY_STATUS"
       | "INVENTORY_REMINDER"
       | "BILLING"
@@ -125,6 +132,7 @@ export const authorizationActionCatalog: Record<
       | "PRESCRIPTION_SAFETY"
       | "PRESCRIPTION"
       | "DISPENSE"
+      | "KNOWLEDGE_SOURCE"
       | "INTERNAL_WORKSPACE";
     allowedRoles: readonly ClinicRole[];
     requiredQualification: ClinicalQualificationType | null;
@@ -345,9 +353,24 @@ export const authorizationActionCatalog: Record<
     allowedRoles: ["DOCTOR", "NURSE"],
     requiredQualification: null,
   },
+  [authorizationActionIds.KNOWLEDGE_SOURCE_READ]: {
+    resourceKind: "KNOWLEDGE_SOURCE",
+    allowedRoles: ["DOCTOR", "NURSE"],
+    requiredQualification: null,
+  },
   [authorizationActionIds.DRUG_CATALOG_READ]: {
     resourceKind: "DRUG_CATALOG",
-    allowedRoles: ["DOCTOR"],
+    allowedRoles: ["DOCTOR", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.CLINICAL_DRUG_ERP_MAPPING_READ]: {
+    resourceKind: "CLINICAL_ERP_MAPPING",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.CLINICAL_DRUG_ERP_MAPPING_WRITE]: {
+    resourceKind: "CLINICAL_ERP_MAPPING",
+    allowedRoles: ["CLINIC_ADMIN"],
     requiredQualification: null,
   },
   [authorizationActionIds.INVENTORY_STATUS_READ]: {
@@ -487,7 +510,22 @@ export const authorizationActionCatalog: Record<
   },
   [authorizationActionIds.PROVIDER_SECRET_MANAGE]: {
     resourceKind: "SCRIBE_RUNTIME",
+    allowedRoles: [],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.PROVIDER_SECRET_PLATFORM_MANAGE]: {
+    resourceKind: "SCRIBE_RUNTIME",
+    allowedRoles: ["PLATFORM_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.PROVIDER_CAPABILITY_STATUS_READ]: {
+    resourceKind: "SCRIBE_RUNTIME",
     allowedRoles: ["CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.CLINIC_CAPABILITY_ASSIGN]: {
+    resourceKind: "SCRIBE_RUNTIME",
+    allowedRoles: ["PLATFORM_ADMIN"],
     requiredQualification: null,
   },
   [authorizationActionIds.SCRIBE_CONSENT_MATERIAL_REGISTER]: {

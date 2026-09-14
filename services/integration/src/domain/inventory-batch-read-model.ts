@@ -311,6 +311,7 @@ export interface FefoAllocationPreview {
   locationCode: string | null;
   expiryDate: string;
   allocatedBaseQuantity: string;
+  availableBaseQuantity: string;
   baseStockUnit: string;
 }
 
@@ -427,6 +428,7 @@ export function buildFefoBatchReadModel(input: {
       locationCode: batch.locationCode,
       expiryDate: batch.expiryDate,
       allocatedBaseQuantity: allocated,
+      availableBaseQuantity: batch.availableBaseQuantity,
       baseStockUnit: batch.baseStockUnit,
     });
     remaining = subtractDecimalStrings(remaining, allocated);

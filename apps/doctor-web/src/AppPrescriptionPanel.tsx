@@ -1,5 +1,5 @@
 import { Button, StatusBadge } from "@ai-clinic/ui";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   ClinicApiError,
   confirmDispenseVerification,
@@ -10,21 +10,34 @@ import {
   getStockPostings,
   postStockDeduction,
   savePrescriptionDraft,
+  searchDrugs,
   signPrescription,
   printPrescription,
   printDispenseLabel,
   getDispenseLeaflets,
+  getDrugErpItemMapping,
+  type DispenseFefoPreview,
   type DispenseVerification,
+  type DrugCatalogItem,
+  type DrugErpMappingReadResult,
   type PrescriptionDraft,
   type PrescriptionLineInput,
   type PrescriptionSafetyEvaluationSummary,
   type PrescriptionUiCopy,
+  type SafetyFactSnapshotSummary,
   type StockPosting,
 } from "./api/clinic-api";
 import {
   type DispenseWorkflowDisplayState,
   type PrescriptionWorkflowDisplayState,
 } from "./workspace/ui-helpers";
+import {
+  dispensingUnitOptions,
+  doseUnitOptions,
+  prescriptionFrequencyOptions,
+  prescriptionRouteOptions,
+  usageOptionLabel,
+} from "./workspace/prescription-usage-copy";
 
 const fallbackCopy: PrescriptionUiCopy = {
   draftStatus: "处方草稿（非正式处方）",
@@ -66,18 +79,99 @@ function requestKey(prefix: string): string {
   return `${prefix}:${globalThis.crypto.randomUUID()}`;
 }
 
-function emptyLine(): PrescriptionLineInput {
+const fefoExclusionCopy: Record<string, string> = {
+  EXPIRED: "过期",
+  QUARANTINED: "隔离",
+  RECALLED: "召回",
+  NO_AVAILABLE_QUANTITY: "无可用量",
+  BASE_UNIT_MISMATCH: "基础单位不一致",
+};
+
+function fefoPostingLine(
+  lineId: string,
+  erpItemCode: string,
+  identity: {
+    batchId: string;
+    expiryDate: string;
+    allocatedBaseQuantity: string;
+    sourceVersion: string;
+    validUntil: string;
+    asOfDate: string;
+    batchNumber: string;
+    warehouseCode: string;
+    baseStockUnit: string;
+    conversionTableVersion: string;
+  },
+  quantity: string,
+) {
+  return {
+    lineId,
+    erpItemCode,
+    selectedBatchId: identity.batchId,
+    selectedExpiryDate: identity.expiryDate,
+    actualBaseQuantity: quantity,
+    fefoAllocationIdentity: {
+      ...identity,
+      allocatedBaseQuantity: quantity,
+    },
+  };
+}
+
+type PrescriptionLineDraft = {
+  lineId: string;
+  catalogItemId: string;
+  drugCode: string;
+  drugDisplayName: string;
+  allergenCodes: string[];
+  doseAmount: string;
+  doseUnit: "" | PrescriptionLineInput["doseUnit"];
+  route: "" | PrescriptionLineInput["route"];
+  frequency: "" | PrescriptionLineInput["frequency"];
+  durationDays: string;
+  totalQuantity: string;
+  dispensingUnit: "" | PrescriptionLineInput["dispensingUnit"];
+  doseUnitLabel?: string;
+  routeLabel?: string;
+  frequencyLabel?: string;
+  dispensingUnitLabel?: string;
+};
+
+function emptyLine(): PrescriptionLineDraft {
   return {
     lineId: requestKey("line"),
+    catalogItemId: "",
     drugCode: "",
     drugDisplayName: "",
     allergenCodes: [],
-    doseAmount: "1",
-    doseUnit: "mg",
-    route: "oral",
-    frequency: "once",
-    durationDays: "1",
+    doseAmount: "",
+    doseUnit: "",
+    route: "",
+    frequency: "",
+    durationDays: "",
+    totalQuantity: "",
+    dispensingUnit: "",
   };
+}
+
+function lineIsComplete(
+  line: PrescriptionLineDraft,
+): line is PrescriptionLineInput {
+  return Boolean(
+    line.catalogItemId &&
+      line.drugCode &&
+      line.drugDisplayName &&
+      line.doseAmount.trim() &&
+      line.doseUnit &&
+      line.route &&
+      line.frequency &&
+      line.durationDays.trim() &&
+      line.totalQuantity.trim() &&
+      line.dispensingUnit,
+  );
+}
+
+function catalogDisplayName(drug: DrugCatalogItem): string {
+  return [drug.name, drug.specification].filter(Boolean).join(" ");
 }
 
 function statusTone(
@@ -118,7 +212,6 @@ function dispenseDisplayState(
 
 export function PrescriptionPanel({
   encounterId,
-  confirmedConditionCodes,
   onDispenseState,
   onWorkflowState,
 }: {
@@ -132,14 +225,19 @@ export function PrescriptionPanel({
   const [verification, setVerification] = useState<DispenseVerification | null>(
     null,
   );
-  const [line, setLine] = useState<PrescriptionLineInput>(emptyLine());
+  const [line, setLine] = useState<PrescriptionLineDraft>(emptyLine());
+  const [catalogQuery, setCatalogQuery] = useState("");
+  const [catalogSuggestions, setCatalogSuggestions] = useState<
+    DrugCatalogItem[]
+  >([]);
+  const [catalogSuggestOpen, setCatalogSuggestOpen] = useState(false);
+  const [selectedCatalog, setSelectedCatalog] = useState<DrugCatalogItem>();
+  const catalogSuggestGen = useRef(0);
+  const catalogListboxId = useId();
   const [ackText, setAckText] = useState("");
   const [patientConfirmId, setPatientConfirmId] = useState("");
-  const [batchId, setBatchId] = useState("");
-  const [expiryDate, setExpiryDate] = useState("");
-  const [actualQuantity, setActualQuantity] = useState("");
-  const [requestedQuantity, setRequestedQuantity] = useState("");
-  const [erpItemCode, setErpItemCode] = useState("");
+  const [fefoPreview, setFefoPreview] = useState<DispenseFefoPreview>();
+  const [mapping, setMapping] = useState<DrugErpMappingReadResult>();
   const [secondCheck, setSecondCheck] = useState(false);
   const [postingAck, setPostingAck] = useState(false);
   const [postingQuantity, setPostingQuantity] = useState("");
@@ -147,23 +245,15 @@ export function PrescriptionPanel({
   const [stockStatus, setStockStatus] = useState<
     DispenseVerification["stockPostingStatus"] | undefined
   >();
-  const [leafletSummary, setLeafletSummary] = useState<string>();
+  const [leafletView, setLeafletView] = useState<{
+    message: string;
+    provenance: Array<{ label: string; value: string }>;
+  }>();
   const [error, setError] = useState<string>();
   const [working, setWorking] = useState(false);
   const [evaluation, setEvaluation] =
     useState<PrescriptionSafetyEvaluationSummary>();
-  const [allergyEstablishment, setAllergyEstablishment] = useState<
-    "NOT_ESTABLISHED" | "NO_KNOWN_ALLERGY" | "HAS_ALLERGIES"
-  >("NOT_ESTABLISHED");
-  const [allergyCodes, setAllergyCodes] = useState("");
-  const [ageYears, setAgeYears] = useState("");
-  const [pregnancyLactation, setPregnancyLactation] = useState<
-    "NOT_ESTABLISHED" | "NOT_PREGNANT_OR_LACTATING" | "PREGNANT" | "LACTATING"
-  >("NOT_ESTABLISHED");
-  const [redFlagEstablishment, setRedFlagEstablishment] = useState<
-    "NOT_ESTABLISHED" | "ESTABLISHED"
-  >("NOT_ESTABLISHED");
-  const [redFlagCodes, setRedFlagCodes] = useState("");
+  const [snapshot, setSnapshot] = useState<SafetyFactSnapshotSummary>();
 
   useEffect(() => {
     let active = true;
@@ -177,8 +267,17 @@ export function PrescriptionPanel({
         onWorkflowState?.(prescriptionDisplayState(result.prescription));
         if (result.prescription?.lines[0]) {
           setLine(result.prescription.lines[0]);
-          setErpItemCode(result.prescription.lines[0].drugCode);
+          setCatalogQuery(result.prescription.lines[0].drugDisplayName);
           setPatientConfirmId(result.prescription.patientId);
+        }
+        if (result.prescription?.boundSafety?.snapshot) {
+          setSnapshot(result.prescription.boundSafety.snapshot);
+        }
+        if (result.prescription?.boundSafety) {
+          setEvaluation({
+            overallOutcome: result.prescription.boundSafety.overallOutcome,
+            findings: [],
+          });
         }
         if (result.prescription?.status === "SIGNED") {
           void getDispenseVerification(encounterId)
@@ -194,6 +293,9 @@ export function PrescriptionPanel({
               );
               if (dispense.uiCopy.verifyAction) {
                 setCopy({ ...fallbackCopy, ...dispense.uiCopy });
+              }
+              if (dispense.fefoPreview) {
+                setFefoPreview(dispense.fefoPreview);
               }
               if (dispense.verification) {
                 void getStockPostings(encounterId)
@@ -236,8 +338,102 @@ export function PrescriptionPanel({
     };
   }, [encounterId, onDispenseState, onWorkflowState]);
 
+  useEffect(() => {
+    const q = catalogQuery.trim();
+    if (q.length < 1) {
+      setCatalogSuggestions([]);
+      setCatalogSuggestOpen(false);
+      return;
+    }
+    const gen = ++catalogSuggestGen.current;
+    const timer = window.setTimeout(() => {
+      void searchDrugs(q)
+        .then((items) => {
+          if (gen !== catalogSuggestGen.current) return;
+          setCatalogSuggestions(items);
+          setCatalogSuggestOpen(items.length > 0);
+        })
+        .catch(() => {
+          if (gen !== catalogSuggestGen.current) return;
+          setCatalogSuggestions([]);
+          setCatalogSuggestOpen(false);
+        });
+    }, 280);
+    return () => window.clearTimeout(timer);
+  }, [catalogQuery]);
+
   const signed = draft?.status === "SIGNED";
   const ui = draft?.uiCopy ?? copy;
+  const usageComplete = lineIsComplete(line);
+  const mappedErpItemCode =
+    mapping?.outcome === "UNIQUE" ? mapping.mapping?.erpItemCode : undefined;
+  const mappingReady = mapping?.outcome === "UNIQUE" && Boolean(mappedErpItemCode);
+  const fefoLine = fefoPreview?.lines[0];
+  const fefoIdentity = fefoLine?.recommendedIdentity ?? null;
+  const fefoReady = Boolean(fefoIdentity) && !fefoLine?.block;
+
+  useEffect(() => {
+    const catalogItemId = line.catalogItemId || selectedCatalog?.id;
+    if (!catalogItemId) {
+      setMapping(undefined);
+      return;
+    }
+    let active = true;
+    void getDrugErpItemMapping(catalogItemId)
+      .then((result) => {
+        if (!active) return;
+        setMapping(result);
+      })
+      .catch(() => {
+        if (!active) return;
+        setMapping({
+          outcome: "NOT_MAPPED",
+          mapping: null,
+          message:
+            "当前临床药品尚未建立本诊所 ERP 商品映射，不能做库存发药。仍可保存病历和签署处方。",
+        });
+      });
+    return () => {
+      active = false;
+    };
+  }, [line.catalogItemId, selectedCatalog?.id]);
+
+  function pickCatalogItem(drug: DrugCatalogItem) {
+    catalogSuggestGen.current += 1;
+    setCatalogSuggestOpen(false);
+    setCatalogSuggestions([]);
+    setCatalogQuery(catalogDisplayName(drug));
+    if (!drug.clinicalCode) {
+      setSelectedCatalog(drug);
+      setError("该目录药品尚未建立临床安全编码，不能猜测英文编码。");
+      setLine((current) => ({
+        ...current,
+        catalogItemId: "",
+        drugCode: "",
+        drugDisplayName: "",
+      }));
+      return;
+    }
+    setError(undefined);
+    setSelectedCatalog(drug);
+    setLine((current) => ({
+      ...current,
+      catalogItemId: drug.id,
+      drugCode: drug.clinicalCode ?? "",
+      drugDisplayName: catalogDisplayName(drug),
+    }));
+  }
+
+  function applyCatalogDoseProfile() {
+    if (!selectedCatalog?.doseProfile) return;
+    setLine((current) => ({
+      ...current,
+      doseAmount: selectedCatalog.doseProfile?.strengthAmount ?? current.doseAmount,
+      doseUnit: selectedCatalog.doseProfile?.strengthUnit ?? current.doseUnit,
+      dispensingUnit:
+        selectedCatalog.doseProfile?.dispensingUnit ?? current.dispensingUnit,
+    }));
+  }
 
   async function run<T>(work: () => Promise<T>): Promise<T | undefined> {
     setWorking(true);
@@ -284,11 +480,11 @@ export function PrescriptionPanel({
             <thead>
               <tr>
                 <th scope="col">药品</th>
-                <th scope="col">编码</th>
                 <th scope="col">剂量</th>
                 <th scope="col">途径</th>
                 <th scope="col">频次</th>
                 <th scope="col">疗程</th>
+                <th scope="col">总量</th>
                 <th scope="col">操作</th>
               </tr>
             </thead>
@@ -296,18 +492,39 @@ export function PrescriptionPanel({
               {draft.lines.map((item) => (
                 <tr key={item.lineId}>
                   <td>{item.drugDisplayName || "未填写药品名称"}</td>
-                  <td>{item.drugCode || "未填写编码"}</td>
                   <td>
-                    {item.doseAmount} {item.doseUnit}
+                    {item.doseAmount}{" "}
+                    {item.doseUnitLabel ||
+                      usageOptionLabel(doseUnitOptions, item.doseUnit)}
                   </td>
-                  <td>{item.route}</td>
-                  <td>{item.frequency}</td>
+                  <td>
+                    {item.routeLabel ||
+                      usageOptionLabel(prescriptionRouteOptions, item.route)}
+                  </td>
+                  <td>
+                    {item.frequencyLabel ||
+                      usageOptionLabel(
+                        prescriptionFrequencyOptions,
+                        item.frequency,
+                      )}
+                  </td>
                   <td>{item.durationDays} 日</td>
+                  <td>
+                    {item.totalQuantity}{" "}
+                    {item.dispensingUnitLabel ||
+                      usageOptionLabel(
+                        dispensingUnitOptions,
+                        item.dispensingUnit,
+                      )}
+                  </td>
                   <td>
                     <Button
                       className="prescription-lines__action"
                       disabled={signed || working}
-                      onClick={() => setLine(item)}
+                      onClick={() => {
+                        setLine(item);
+                        setCatalogQuery(item.drugDisplayName);
+                      }}
                       type="button"
                     >
                       编辑此行
@@ -319,118 +536,228 @@ export function PrescriptionPanel({
           </table>
         </div>
       ) : null}
-      <label>
-        药品编码
-        <input
-          value={line.drugCode}
-          disabled={signed || working}
-          onChange={(event) =>
-            setLine({ ...line, drugCode: event.target.value })
-          }
-        />
-      </label>
-      <label>
-        药品名称
-        <input
-          value={line.drugDisplayName}
-          disabled={signed || working}
-          onChange={(event) =>
-            setLine({ ...line, drugDisplayName: event.target.value })
-          }
-        />
-      </label>
-      <label>
-        剂量
-        <input
-          value={line.doseAmount}
-          disabled={signed || working}
-          onChange={(event) =>
-            setLine({ ...line, doseAmount: event.target.value })
-          }
-        />
-      </label>
-      <fieldset>
-        <legend>安全检查上下文</legend>
-        <p>
-          要通过核心规则检查，须由医生确认过敏状态；不得把未建立当作无过敏。
+      <div className="drug-search">
+        <label className="drug-search__field">
+          检索本诊所药品目录
+          <input
+            aria-autocomplete="list"
+            aria-controls={catalogListboxId}
+            aria-expanded={catalogSuggestOpen}
+            autoComplete="off"
+            disabled={signed || working}
+            onChange={(event) => {
+              setCatalogQuery(event.target.value);
+              setLine((current) => ({
+                ...current,
+                catalogItemId: "",
+                drugCode: "",
+                drugDisplayName: "",
+              }));
+              setSelectedCatalog(undefined);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                setCatalogSuggestOpen(false);
+              }
+            }}
+            placeholder="中文名、拼音或商品名，例如：阿莫西林"
+            role="combobox"
+            type="search"
+            value={catalogQuery}
+          />
+          {catalogSuggestOpen && catalogSuggestions.length > 0 ? (
+            <ul
+              className="drug-search__suggestions"
+              id={catalogListboxId}
+              role="listbox"
+            >
+              {catalogSuggestions.map((drug) => (
+                <li key={drug.id} role="presentation">
+                  <button
+                    className="drug-search__suggestion"
+                    disabled={signed || working}
+                    onClick={() => pickCatalogItem(drug)}
+                    role="option"
+                    type="button"
+                  >
+                    <strong>
+                      {drug.name}
+                      {drug.genericName ? ` / ${drug.genericName}` : ""}
+                    </strong>
+                    <span>
+                      {drug.specification ?? "规格未记录"} ·{" "}
+                      {drug.dosageForm ?? "剂型未记录"} ·{" "}
+                      {drug.brandName ?? "无商品名"}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </label>
+      </div>
+      {line.drugDisplayName ? (
+        <p role="status">已选药品：{line.drugDisplayName}</p>
+      ) : (
+        <p>请从本诊所目录选择药品。不能手填英文内部编码。</p>
+      )}
+      {mapping ? (
+        <p role="status" className="drug-erp-mapping-status">
+          {mapping.outcome === "UNIQUE" && mapping.mapping
+            ? `已映射 ERP 商品 ${mapping.mapping.erpItemCode} · ${mapping.mapping.specification} · 发药单位 ${mapping.mapping.dispensingUnit} · 映射版本 ${mapping.mapping.mappingVersion}`
+            : mapping.message}
         </p>
+      ) : null}
+      {selectedCatalog?.doseProfile ? (
+        <Button
+          disabled={signed || working}
+          onClick={applyCatalogDoseProfile}
+          type="button"
+        >
+          按目录规格填入剂量单位
+        </Button>
+      ) : null}
+      <div className="prescription-usage-card">
         <label>
-          过敏状态
-          <select
-            value={allergyEstablishment}
-            disabled={signed || working}
-            onChange={(event) =>
-              setAllergyEstablishment(
-                event.target.value as typeof allergyEstablishment,
-              )
-            }
-          >
-            <option value="NOT_ESTABLISHED">未建立</option>
-            <option value="NO_KNOWN_ALLERGY">无已知过敏</option>
-            <option value="HAS_ALLERGIES">有过敏</option>
-          </select>
-        </label>
-        <label>
-          过敏编码（逗号分隔）
+          单次剂量
           <input
-            value={allergyCodes}
-            disabled={
-              signed || working || allergyEstablishment !== "HAS_ALLERGIES"
+            value={line.doseAmount}
+            disabled={signed || working}
+            inputMode="decimal"
+            onChange={(event) =>
+              setLine({ ...line, doseAmount: event.target.value })
             }
-            onChange={(event) => setAllergyCodes(event.target.value)}
           />
         </label>
         <label>
-          年龄（岁）
-          <input
-            value={ageYears}
-            disabled={signed || working}
-            inputMode="numeric"
-            onChange={(event) => setAgeYears(event.target.value)}
-          />
-        </label>
-        <label>
-          妊娠/哺乳
+          剂量单位
           <select
-            value={pregnancyLactation}
+            value={line.doseUnit}
             disabled={signed || working}
             onChange={(event) =>
-              setPregnancyLactation(
-                event.target.value as typeof pregnancyLactation,
-              )
+              setLine({
+                ...line,
+                doseUnit: event.target.value as PrescriptionLineDraft["doseUnit"],
+              })
             }
           >
-            <option value="NOT_ESTABLISHED">未建立</option>
-            <option value="NOT_PREGNANT_OR_LACTATING">非妊娠非哺乳</option>
-            <option value="PREGNANT">妊娠</option>
-            <option value="LACTATING">哺乳</option>
+            <option value="">请选择</option>
+            {doseUnitOptions.map((item) => (
+              <option key={item.value} value={item.value}>
+                {item.label}
+              </option>
+            ))}
           </select>
         </label>
         <label>
-          红旗状态
+          给药途径
           <select
-            value={redFlagEstablishment}
+            value={line.route}
             disabled={signed || working}
             onChange={(event) =>
-              setRedFlagEstablishment(
-                event.target.value as typeof redFlagEstablishment,
-              )
+              setLine({
+                ...line,
+                route: event.target.value as PrescriptionLineDraft["route"],
+              })
             }
           >
-            <option value="NOT_ESTABLISHED">未建立</option>
-            <option value="ESTABLISHED">已建立</option>
+            <option value="">请选择</option>
+            {prescriptionRouteOptions.map((item) => (
+              <option key={item.value} value={item.value}>
+                {item.label}
+              </option>
+            ))}
           </select>
         </label>
         <label>
-          红旗编码（逗号分隔，如 SEVERE_BRADYCARDIA、SHOCK）
-          <input
-            value={redFlagCodes}
-            disabled={
-              signed || working || redFlagEstablishment !== "ESTABLISHED"
+          频次
+          <select
+            value={line.frequency}
+            disabled={signed || working}
+            onChange={(event) =>
+              setLine({
+                ...line,
+                frequency: event.target
+                  .value as PrescriptionLineDraft["frequency"],
+              })
             }
-            onChange={(event) => setRedFlagCodes(event.target.value)}
+          >
+            <option value="">请选择</option>
+            {prescriptionFrequencyOptions.map((item) => (
+              <option key={item.value} value={item.value}>
+                {item.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          疗程（日）
+          <input
+            value={line.durationDays}
+            disabled={signed || working}
+            inputMode="decimal"
+            onChange={(event) =>
+              setLine({ ...line, durationDays: event.target.value })
+            }
           />
         </label>
+        <label>
+          总量
+          <input
+            value={line.totalQuantity}
+            disabled={signed || working}
+            inputMode="decimal"
+            onChange={(event) =>
+              setLine({ ...line, totalQuantity: event.target.value })
+            }
+          />
+        </label>
+        <label>
+          发药单位
+          <select
+            value={line.dispensingUnit}
+            disabled={signed || working}
+            onChange={(event) =>
+              setLine({
+                ...line,
+                dispensingUnit: event.target
+                  .value as PrescriptionLineDraft["dispensingUnit"],
+              })
+            }
+          >
+            <option value="">请选择</option>
+            {dispensingUnitOptions.map((item) => (
+              <option key={item.value} value={item.value}>
+                {item.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <fieldset>
+        <legend>安全检查事实快照</legend>
+        <p>
+          年龄、过敏、妊娠/哺乳、肝肾功能、诊断、当前用药和红旗均来自服务端临床事实，不能在处方页临时勾选。空过敏史不是无已知过敏。
+        </p>
+        {snapshot ? (
+          <div>
+            <p>
+              采集时间 {snapshot.capturedAt}
+              {snapshot.ageYears !== undefined
+                ? `。按出生日期计算年龄 ${snapshot.ageYears} 岁。`
+                : "。年龄未建立。"}
+            </p>
+            <ul>
+              {snapshot.families.map((family) => (
+                <li key={family.id}>
+                  {family.label}：{family.statusLabel}。{family.detail}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <p>运行安全检查后显示当时使用的事实快照。</p>
+        )}
       </fieldset>
       {evaluation ? (
         <div
@@ -441,10 +768,11 @@ export function PrescriptionPanel({
           }
         >
           <p>
-            {evaluation.overallOutcome === "PASS"
-              ? (ui.evaluationPass ?? fallbackCopy.evaluationPass)
-              : evaluation.overallOutcome === "BLOCKED"
-                ? (ui.evaluationBlocked ?? fallbackCopy.evaluationBlocked)
+            {evaluation.overallOutcome === "BLOCKED"
+              ? (ui.evaluationBlocked ?? fallbackCopy.evaluationBlocked)
+              : evaluation.overallOutcome === "PASS" &&
+                  snapshot?.coverageComplete
+                ? (ui.evaluationPass ?? fallbackCopy.evaluationPass)
                 : evaluation.findings.some(
                       (item) => item.code === "DRUG_NOT_COVERED",
                     )
@@ -482,9 +810,15 @@ export function PrescriptionPanel({
       {error ? <p role="alert">{error}</p> : null}
       <div className="prescription-panel__actions">
         <Button
-          disabled={signed || working}
+          disabled={signed || working || !usageComplete}
           onClick={() =>
             void run(async () => {
+              if (!lineIsComplete(line)) {
+                throw new ClinicApiError(
+                  "PRESCRIPTION_LINE_INCOMPLETE",
+                  "请先选择目录药品并填写完整用法。",
+                );
+              }
               const saved = await savePrescriptionDraft(
                 encounterId,
                 [{ ...line, allergenCodes: line.allergenCodes ?? [] }],
@@ -505,47 +839,16 @@ export function PrescriptionPanel({
               const evaluated = await evaluatePrescriptionDraft(
                 encounterId,
                 requestKey("rx-eval"),
-                {
-                  allergyEstablishment,
-                  allergies:
-                    allergyEstablishment === "HAS_ALLERGIES"
-                      ? allergyCodes
-                          .split(",")
-                          .map((code) => code.trim())
-                          .filter(Boolean)
-                          .map((substanceCode) => ({
-                            substanceCode,
-                            clinicalStatus: "active" as const,
-                          }))
-                      : [],
-                  ...(ageYears.trim()
-                    ? { ageYears: Number(ageYears.trim()) }
-                    : {}),
-                  pregnancyLactation,
-                  hepaticFunction: "NOT_ESTABLISHED",
-                  renalFunction: "NOT_ESTABLISHED",
-                  conditionEstablishment:
-                    confirmedConditionCodes &&
-                    confirmedConditionCodes.length > 0
-                      ? "ESTABLISHED"
-                      : "NOT_ESTABLISHED",
-                  conditionCodes: confirmedConditionCodes ?? [],
-                  currentMedicationCodes: [],
-                  redFlagEstablishment,
-                  redFlagCodes:
-                    redFlagEstablishment === "ESTABLISHED"
-                      ? redFlagCodes
-                          .split(",")
-                          .map((code) => code.trim())
-                          .filter(Boolean)
-                      : [],
-                },
+                draft?.version,
               );
               setDraft(evaluated.prescription);
               onWorkflowState?.(
                 prescriptionDisplayState(evaluated.prescription),
               );
               setEvaluation(evaluated.evaluation);
+              if (evaluated.snapshot) {
+                setSnapshot(evaluated.snapshot);
+              }
             })
           }
         >
@@ -616,9 +919,10 @@ export function PrescriptionPanel({
           {ui.printAction}
         </Button>
         <Button
-          disabled={!signed || working || Boolean(verification) || !secondCheck}
+          disabled={!signed || working || Boolean(verification) || !secondCheck || !mappingReady || !fefoReady}
           onClick={() =>
             void run(async () => {
+              if (!fefoIdentity || !mappedErpItemCode) return;
               const confirmed = await confirmDispenseVerification(
                 encounterId,
                 {
@@ -629,12 +933,13 @@ export function PrescriptionPanel({
                       lineId: line.lineId,
                       drugCode: line.drugCode,
                       drugDisplayName: line.drugDisplayName,
-                      erpItemCode: erpItemCode || line.drugCode,
-                      requestedQuantity: requestedQuantity,
-                      requestedUnit: "片",
-                      selectedBatchId: batchId,
-                      selectedExpiryDate: expiryDate,
-                      actualBaseQuantity: actualQuantity,
+                      erpItemCode: mappedErpItemCode,
+                      requestedQuantity: fefoLine?.requestedQuantity ?? line.totalQuantity,
+                      requestedUnit: fefoLine?.requestedUnit ?? line.dispensingUnitLabel ?? "片",
+                      selectedBatchId: fefoIdentity.batchId,
+                      selectedExpiryDate: fefoIdentity.expiryDate,
+                      actualBaseQuantity: fefoIdentity.allocatedBaseQuantity,
+                      fefoAllocationIdentity: fefoIdentity,
                     },
                   ],
                 },
@@ -663,46 +968,55 @@ export function PrescriptionPanel({
           onChange={(event) => setPatientConfirmId(event.target.value)}
         />
       </label>
-      <label>
-        ERP 药品编码
-        <input
-          value={erpItemCode}
-          disabled={!signed || working || Boolean(verification)}
-          onChange={(event) => setErpItemCode(event.target.value)}
-        />
-      </label>
-      <label>
-        请发数量
-        <input
-          value={requestedQuantity}
-          disabled={!signed || working || Boolean(verification)}
-          onChange={(event) => setRequestedQuantity(event.target.value)}
-        />
-      </label>
-      <label>
-        核验批次
-        <input
-          value={batchId}
-          disabled={!signed || working || Boolean(verification)}
-          onChange={(event) => setBatchId(event.target.value)}
-        />
-      </label>
-      <label>
-        核验效期
-        <input
-          value={expiryDate}
-          disabled={!signed || working || Boolean(verification)}
-          onChange={(event) => setExpiryDate(event.target.value)}
-        />
-      </label>
-      <label>
-        实发基础数量
-        <input
-          value={actualQuantity}
-          disabled={!signed || working || Boolean(verification)}
-          onChange={(event) => setActualQuantity(event.target.value)}
-        />
-      </label>
+      {mapping?.outcome === "UNIQUE" && mapping.mapping ? (
+        <p role="status">
+          已映射 ERP 商品 {mapping.mapping.erpItemCode}
+        </p>
+      ) : null}
+      {signed ? (
+        <section aria-labelledby="fefo-preview-title">
+          <h4 id="fefo-preview-title">ERP FEFO 发药候选</h4>
+          {fefoIdentity ? (
+            <p role="status">
+              推荐批次 {fefoIdentity.batchNumber} · 效期{" "}
+              {fefoIdentity.expiryDate} · 可用{" "}
+              {fefoLine?.preview?.allocations[0]?.availableBaseQuantity ??
+                fefoIdentity.allocatedBaseQuantity}{" "}
+              {fefoIdentity.baseStockUnit} · 分配{" "}
+              {fefoIdentity.allocatedBaseQuantity} {fefoIdentity.baseStockUnit}{" "}
+              · 库位 {fefoIdentity.warehouseCode}
+            </p>
+          ) : (
+            <p>尚未生成可用的 FEFO 推荐批次。</p>
+          )}
+          <p>批次、效期和库存数量来自 ERP，普通流程不能手填覆盖。</p>
+          {fefoLine?.preview?.excludedBatches.length ? (
+            <p>
+              已排除：
+              {fefoLine.preview.excludedBatches
+                .map(
+                  (item) =>
+                    `${item.batchId}（${fefoExclusionCopy[item.reason] ?? item.reason}）`,
+                )
+                .join("、")}
+            </p>
+          ) : null}
+          {fefoLine?.block ? (
+            <p role="alert">{fefoLine.block.message}</p>
+          ) : null}
+          <Button
+            disabled={!signed || working || Boolean(verification)}
+            onClick={() =>
+              void run(async () => {
+                const dispense = await getDispenseVerification(encounterId);
+                if (dispense.fefoPreview) setFefoPreview(dispense.fefoPreview);
+              })
+            }
+          >
+            刷新批次预览
+          </Button>
+        </section>
+      ) : null}
       <label>
         <input
           type="checkbox"
@@ -723,7 +1037,7 @@ export function PrescriptionPanel({
       <label>
         本次扣减基础数量
         <input
-          value={postingQuantity || actualQuantity}
+          value={postingQuantity || fefoIdentity?.allocatedBaseQuantity || ""}
           disabled={!verification || working}
           onChange={(event) => setPostingQuantity(event.target.value)}
         />
@@ -739,9 +1053,10 @@ export function PrescriptionPanel({
       </label>
       <div>
         <Button
-          disabled={!verification || working || !postingAck}
+          disabled={!verification || working || !postingAck || !fefoIdentity}
           onClick={() =>
             void run(async () => {
+              if (!fefoIdentity) return;
               const result = await postStockDeduction(
                 encounterId,
                 {
@@ -749,13 +1064,12 @@ export function PrescriptionPanel({
                   postingKind: "FULL",
                   acknowledged: true,
                   lines: [
-                    {
-                      lineId: line.lineId,
-                      erpItemCode: erpItemCode || line.drugCode,
-                      selectedBatchId: batchId,
-                      selectedExpiryDate: expiryDate,
-                      actualBaseQuantity: actualQuantity,
-                    },
+                    fefoPostingLine(
+                      line.lineId,
+                      mappedErpItemCode ?? "",
+                      fefoIdentity,
+                      fefoIdentity.allocatedBaseQuantity,
+                    ),
                   ],
                 },
                 requestKey("rx-stock-full"),
@@ -771,9 +1085,10 @@ export function PrescriptionPanel({
           {ui.postAction ?? "确认库存扣减"}
         </Button>
         <Button
-          disabled={!verification || working || !postingAck}
+          disabled={!verification || working || !postingAck || !fefoIdentity}
           onClick={() =>
             void run(async () => {
+              if (!fefoIdentity) return;
               const result = await postStockDeduction(
                 encounterId,
                 {
@@ -782,13 +1097,12 @@ export function PrescriptionPanel({
                   reasonCode: "PARTIAL_SUPPLY",
                   acknowledged: true,
                   lines: [
-                    {
-                      lineId: line.lineId,
-                      erpItemCode: erpItemCode || line.drugCode,
-                      selectedBatchId: batchId,
-                      selectedExpiryDate: expiryDate,
-                      actualBaseQuantity: postingQuantity || actualQuantity,
-                    },
+                    fefoPostingLine(
+                      line.lineId,
+                      mappedErpItemCode ?? "",
+                      fefoIdentity,
+                      postingQuantity || fefoIdentity.allocatedBaseQuantity,
+                    ),
                   ],
                 },
                 requestKey("rx-stock-partial"),
@@ -804,10 +1118,10 @@ export function PrescriptionPanel({
           部分发药扣减
         </Button>
         <Button
-          disabled={!verification || working || !postingAck || !latestPosting}
+          disabled={!verification || working || !postingAck || !latestPosting || !fefoIdentity}
           onClick={() =>
             void run(async () => {
-              if (!latestPosting) return;
+              if (!latestPosting || !fefoIdentity) return;
               const result = await postStockDeduction(
                 encounterId,
                 {
@@ -816,13 +1130,12 @@ export function PrescriptionPanel({
                   reasonCode: "DISPENSE_ERROR",
                   acknowledged: true,
                   lines: [
-                    {
-                      lineId: line.lineId,
-                      erpItemCode: erpItemCode || line.drugCode,
-                      selectedBatchId: batchId,
-                      selectedExpiryDate: expiryDate,
-                      actualBaseQuantity: postingQuantity || actualQuantity,
-                    },
+                    fefoPostingLine(
+                      line.lineId,
+                      mappedErpItemCode ?? "",
+                      fefoIdentity,
+                      postingQuantity || fefoIdentity.allocatedBaseQuantity,
+                    ),
                   ],
                 },
                 requestKey("rx-stock-return"),
@@ -838,9 +1151,10 @@ export function PrescriptionPanel({
           退药入库
         </Button>
         <Button
-          disabled={!verification || working || !postingAck}
+          disabled={!verification || working || !postingAck || !fefoIdentity}
           onClick={() =>
             void run(async () => {
+              if (!fefoIdentity) return;
               const result = await postStockDeduction(
                 encounterId,
                 {
@@ -848,13 +1162,12 @@ export function PrescriptionPanel({
                   reasonCode: "PATIENT_UNAVAILABLE",
                   acknowledged: true,
                   lines: [
-                    {
-                      lineId: line.lineId,
-                      erpItemCode: erpItemCode || line.drugCode,
-                      selectedBatchId: batchId,
-                      selectedExpiryDate: expiryDate,
-                      actualBaseQuantity: actualQuantity,
-                    },
+                    fefoPostingLine(
+                      line.lineId,
+                      mappedErpItemCode ?? "",
+                      fefoIdentity,
+                      fefoIdentity.allocatedBaseQuantity,
+                    ),
                   ],
                 },
                 requestKey("rx-stock-cancel"),
@@ -912,21 +1225,51 @@ export function PrescriptionPanel({
               const result = await getDispenseLeaflets(encounterId);
               const first = result.leaflets[0];
               if (!first?.available) {
-                setLeafletSummary(
-                  first?.message ?? "当前药品没有已授权的说明书摘要。",
-                );
+                setLeafletView({
+                  message:
+                    first?.message ?? "当前药品没有已授权的说明书摘要。",
+                  provenance: [],
+                });
                 return;
               }
-              setLeafletSummary(
-                `${first.title}。${first.usageSummary ?? ""} ${first.contraindicationSummary ?? ""} 说明书摘要属于知识层，不是患者病历。`,
-              );
+              setLeafletView({
+                message: `${first.title}。${first.usageSummary ?? ""} ${first.contraindicationSummary ?? ""} 说明书摘要属于知识层，不是患者病历。`,
+                provenance: [
+                  ["发布机构", first.publisher],
+                  ["版本", first.sourceVersion],
+                  ["适用范围", first.applicability],
+                  ["发布日期", first.publicationDate],
+                  ["存档", first.archiveReference ?? first.sourceUrl],
+                  ["章节/页码", [first.chapter, first.pageOrParagraph].filter(Boolean).join(" / ")],
+                  ["复核人", first.reviewer],
+                ]
+                  .filter((entry): entry is [string, string] => Boolean(entry[1]))
+                  .map(([label, value]) => ({ label, value })),
+              });
             })
           }
         >
           {ui.leafletAction ?? "查看合规说明书"}
         </Button>
       </div>
-      {leafletSummary ? <p role="status">{leafletSummary}</p> : null}
+      {leafletView ? (
+        <div role="status">
+          <p>{leafletView.message}</p>
+          {leafletView.provenance.length > 0 ? (
+            <details className="visit-tech-details">
+              <summary>来源与适用范围</summary>
+              <dl>
+                {leafletView.provenance.map((item) => (
+                  <div key={item.label}>
+                    <dt>{item.label}</dt>
+                    <dd>{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
+          ) : null}
+        </div>
+      ) : null}
     </section>
   );
 }

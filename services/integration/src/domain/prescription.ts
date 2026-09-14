@@ -1,12 +1,17 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
-import { clinicalStrengthUnits, decimalAmountSchema } from "./drug-dose.js";
+import {
+  clinicalDispensingUnits,
+  clinicalStrengthUnits,
+  decimalAmountSchema,
+} from "./drug-dose.js";
 import {
   prescriptionFrequencies,
   prescriptionRoutes,
   type PrescriptionSafetyEvaluation,
   type SafetyOverallOutcome,
 } from "./prescription-safety.js";
+import type { SafetyFactSnapshot } from "./safety-fact-snapshot.js";
 
 export const prescriptionDraftStatuses = [
   "DRAFT",
@@ -69,8 +74,9 @@ export const prescriptionUiCopy = {
   previewAction: "预览正式处方",
 } as const;
 
-export const prescriptionLineInputSchema = z.object({
+export const prescriptionLineWriteSchema = z.object({
   lineId: z.string().min(1).max(64),
+  catalogItemId: z.string().uuid(),
   drugCode: z.string().min(1).max(64),
   drugDisplayName: z.string().min(1).max(256),
   allergenCodes: z.array(z.string().min(1).max(64)).default([]),
@@ -79,9 +85,30 @@ export const prescriptionLineInputSchema = z.object({
   route: z.enum(prescriptionRoutes),
   frequency: z.enum(prescriptionFrequencies),
   durationDays: decimalAmountSchema,
+  totalQuantity: decimalAmountSchema,
+  dispensingUnit: z.enum(clinicalDispensingUnits),
+});
+
+export type PrescriptionLineWrite = z.infer<typeof prescriptionLineWriteSchema>;
+
+export const prescriptionLineInputSchema = prescriptionLineWriteSchema.extend({
+  doseUnitLabel: z.string().trim().min(1).max(32),
+  routeLabel: z.string().trim().min(1).max(32),
+  frequencyLabel: z.string().trim().min(1).max(32),
+  dispensingUnitLabel: z.string().trim().min(1).max(32),
 });
 
 export type PrescriptionLineInput = z.infer<typeof prescriptionLineInputSchema>;
+
+export const prescriptionDraftWriteSchema = z.strictObject({
+  lines: z.array(prescriptionLineWriteSchema).min(1).max(20),
+  sourceType: z.enum(prescriptionSourceTypes).default("manual"),
+  expectedVersion: z.number().int().min(1).optional(),
+});
+
+export type PrescriptionDraftWrite = z.infer<
+  typeof prescriptionDraftWriteSchema
+>;
 
 export const prescriptionDraftInputSchema = z.strictObject({
   lines: z.array(prescriptionLineInputSchema).min(1).max(20),
@@ -129,6 +156,8 @@ export interface BoundSafetyEvaluation {
   rulePackVersion: string;
   rulePackContentHash: string;
   evaluatedAt: string;
+  snapshotHash?: string;
+  snapshot?: SafetyFactSnapshot;
 }
 
 export interface PrescriptionDraftProvenance {
@@ -209,6 +238,7 @@ export function evaluatePrescriptionSignGate(input: {
   boundSafety?: BoundSafetyEvaluation;
   acknowledgmentCode?: PrescriptionSignAcknowledgmentCode;
   acknowledgmentText?: string;
+  lines?: readonly PrescriptionLineInput[];
 }): PrescriptionSignGate {
   if (input.status === "SIGNED") {
     return {
@@ -222,6 +252,20 @@ export function evaluatePrescriptionSignGate(input: {
       allowed: false,
       code: "ALREADY_DECLINED",
       message: "医生已拒绝签署，请先保存新的处方草稿。",
+    };
+  }
+
+  if (
+    input.lines &&
+    (input.lines.length === 0 ||
+      input.lines.some(
+        (line) => !prescriptionLineInputSchema.safeParse(line).success,
+      ))
+  ) {
+    return {
+      allowed: false,
+      code: "DRAFT_INCOMPLETE",
+      message: "处方行缺少目录绑定或完整用法，不能签署。",
     };
   }
 

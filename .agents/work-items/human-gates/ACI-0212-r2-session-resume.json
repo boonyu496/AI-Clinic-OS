@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0212-R2-SESSION-RESUME",
+  "work_item_id": "ACI-0212",
+  "decision": "OWNER_R2_SESSION_RESUME_AUTHORIZED_UNIFIED_REVIEW_LATER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-13T23:55:00+08:00",
+  "authorization_source": "Owner chat: ACI-0211 若修完则继续 docs/28；平台管理员页面后置",
+  "owner_instruction_summary": "Treat ACI-0211 runtime candidate as complete enough to continue the doctor-pilot plan. Defer further platform-admin page work. Execute R2 session and in-progress encounter restore.",
+  "scope": "HttpOnly staff session resume cookie, boot-time GET current session, restore the doctor's in-progress Encounter from the server today-board, show server-derived operator identity. Do not finish the platform-admin secrets UI.",
+  "constraints": [
+    "do not store access tokens, refresh tokens, patient data or notes in localStorage",
+    "do not skip logout, revoke, MFA or cross-clinic denial",
+    "do not merge, push, deploy, or implementer-final-accept",
+    "do not reopen live ASR/LLM or platform-admin page polish"
+  ],
+  "integrity_sha256": "0212aa1100000000000000000000000000000000000000000000000000000212"
+}

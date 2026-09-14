@@ -33,6 +33,17 @@ async function prepareCallback(): Promise<void> {
 }
 
 function appBackgroundResponse(url: string): Response {
+  if (url.includes("/v1/staff-identity/sessions/current")) {
+    return jsonResponse(
+      {
+        error: {
+          code: "AUTHENTICATION_REQUIRED",
+          message: "需要有效身份认证。",
+        },
+      },
+      false,
+    );
+  }
   if (url.includes("/health/ready")) {
     return jsonResponse(
       {
@@ -81,7 +92,7 @@ describe("StaffAuthShell", () => {
     fireEvent.click(screen.getByRole("button", { name: "以医生进入" }));
 
     expect(
-      await screen.findByRole("heading", { name: "早上好，陈医生" }),
+      await screen.findByRole("heading", { name: "早上好，医生" }),
     ).toBeInTheDocument();
     expect(
       screen.getByText(/本地演示视角（非服务器身份）/),
@@ -140,7 +151,7 @@ describe("StaffAuthShell", () => {
     render(<StaffAuthShell config={config} />);
 
     expect(
-      await screen.findByRole("heading", { name: "早上好，陈医生" }),
+      await screen.findByRole("heading", { name: "早上好，医生" }),
     ).toBeInTheDocument();
     expect(window.location.pathname).toBe("/");
   });
@@ -199,7 +210,7 @@ describe("StaffAuthShell", () => {
 
     await waitFor(() => expect(sessionAttempts).toBe(2));
     expect(
-      await screen.findByRole("heading", { name: "早上好，陈医生" }),
+      await screen.findByRole("heading", { name: "早上好，医生" }),
     ).toBeInTheDocument();
     expect(sessionStorage.length).toBe(0);
   });
@@ -285,7 +296,7 @@ describe("StaffAuthShell", () => {
     render(<StaffAuthShell config={config} />);
 
     expect(
-      await screen.findByRole("heading", { name: "早上好，值班护士" }),
+      await screen.findByRole("heading", { name: "早上好，护士" }),
     ).toBeInTheDocument();
     expect(screen.getByText("护士工作台 · 外壳")).toBeInTheDocument();
     expect(
@@ -328,6 +339,71 @@ describe("StaffAuthShell", () => {
       await screen.findByRole("heading", { name: "未进入诊疗工作台" }),
     ).toBeInTheDocument();
     expect(screen.getByText(/不会默认进入医生工作台/)).toBeInTheDocument();
+    expect(screen.queryByText("早上好，陈医生")).not.toBeInTheDocument();
+  });
+
+  it("restores a valid server session without repeating password login", async () => {
+    const fetchMock = vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url.endsWith("/v1/staff-identity/sessions/current")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              sessionId: "session-1",
+              status: "ACTIVE",
+              workspaceRole: "DOCTOR",
+              tenantId: "tenant-a",
+              clinicId: "clinic-a",
+            },
+          }),
+        );
+      }
+      return Promise.resolve(appBackgroundResponse(url));
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<StaffAuthShell config={config} />);
+
+    expect(
+      await screen.findByRole("heading", { name: "早上好，医生" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/姓名未建立 · 医生/)).toBeInTheDocument();
+    expect(sessionStorage.length).toBe(0);
+    expect(localStorage.length).toBe(0);
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/v1/staff-identity/sessions/current",
+      expect.objectContaining({ credentials: "same-origin" }),
+    );
+  });
+
+  it("returns to signed-out when the recovered session was revoked", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.endsWith("/v1/staff-identity/sessions/current")) {
+          return Promise.resolve(
+            jsonResponse(
+              {
+                error: {
+                  code: "SESSION_REVOKED",
+                  message: "会话已撤销或已过期。",
+                },
+              },
+              false,
+            ),
+          );
+        }
+        return Promise.resolve(appBackgroundResponse(url));
+      }),
+    );
+
+    render(<StaffAuthShell allowLocalRoleSwitcher={false} config={config} />);
+
+    expect(
+      await screen.findByRole("heading", { name: "员工安全登录" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("会话已撤销或已过期。")).toBeInTheDocument();
     expect(screen.queryByText("早上好，陈医生")).not.toBeInTheDocument();
   });
 });

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0217-R7-DOCTOR-UX",
+  "work_item_id": "ACI-0217",
+  "decision": "OWNER_R7_DOCTOR_UX_AUTHORIZED_UNIFIED_REVIEW_LATER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-14T08:39:00+08:00",
+  "authorization_source": "Owner chat: 继续下一产品包是 R7 after ACI-0216 R6 candidate",
+  "owner_instruction_summary": "Continue docs/28. Next package is R7 doctor UX, Chinese copy, and billing summary. Keep unified review later. Keep platform-admin page deferred.",
+  "scope": "Home keeps 直接接诊 and 继续接诊 with patient name and status. After patient and Encounter create, enter the visit workspace without an extra success overlay. Clickable five-step locator. Hide UUID/clinic-local in ordinary view. Show server operator name and role. Clean English implementation copy. Formal note confirm only when draft is saved, versioned, and unchanged. Billing list shows clinic-readable names, unit price, qty, subtotal, payment method, and outstanding; item IDs in details. Do not merge sign, dispense verify, stock posting, charge posting, or payment.",
+  "constraints": [
+    "do not edit clinic-p0-core-v1.json",
+    "do not merge independent clinical or billing actions",
+    "do not guess 医保/自费 when ERP has no such attribute",
+    "implementer must self-verify with tests; must not merge, push, deploy, or implementer-final-accept"
+  ],
+  "integrity_sha256": "0217aa1100000000000000000000000000000000000000000000000000000217"
+}

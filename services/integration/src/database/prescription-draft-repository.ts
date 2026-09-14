@@ -6,6 +6,7 @@ import type {
   PrescriptionDraftStatus,
   PrescriptionSourceType,
 } from "../domain/prescription.js";
+import type { SafetyFactSnapshot } from "../domain/safety-fact-snapshot.js";
 import {
   evaluatePrescriptionSignGate,
   prescriptionContentHash,
@@ -44,6 +45,8 @@ interface PrescriptionDraftRow {
   safety_rule_pack_version: string | null;
   safety_rule_pack_content_hash: string | null;
   safety_evaluated_at: Date | string | null;
+  safety_snapshot_hash: string | null;
+  safety_snapshot_json: SafetyFactSnapshot | string | null;
   signed_at: Date | string | null;
   signed_by: string | null;
   medication_request_ids: string[] | string | null;
@@ -58,6 +61,7 @@ const RETURNING_COLUMNS = `
   content_hash, source_type, original_ai_snapshot_hash, safety_overall_outcome,
   safety_content_hash, safety_result_hash, safety_rule_pack_id,
   safety_rule_pack_version, safety_rule_pack_content_hash, safety_evaluated_at,
+  safety_snapshot_hash, safety_snapshot_json,
   signed_at, signed_by, medication_request_ids, decline_reason_code,
   decline_reason_detail, idempotency_key_hash, updated_at`;
 
@@ -95,6 +99,12 @@ function boundSafetyFromRow(
     rulePackVersion: row.safety_rule_pack_version,
     rulePackContentHash: row.safety_rule_pack_content_hash,
     evaluatedAt: asIso(row.safety_evaluated_at),
+    ...(row.safety_snapshot_hash
+      ? { snapshotHash: row.safety_snapshot_hash }
+      : {}),
+    ...(row.safety_snapshot_json
+      ? { snapshot: parseJson<SafetyFactSnapshot>(row.safety_snapshot_json) }
+      : {}),
   };
 }
 
@@ -135,6 +145,7 @@ function toDraft(row: PrescriptionDraftRow): PrescriptionDraft {
     signGate: evaluatePrescriptionSignGate({
       status: row.status,
       contentHash: row.content_hash,
+      lines,
       ...(boundSafety ? { boundSafety } : {}),
     }),
     updatedAt: asIso(row.updated_at),
@@ -214,6 +225,7 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
                safety_content_hash = NULL, safety_result_hash = NULL,
                safety_rule_pack_id = NULL, safety_rule_pack_version = NULL,
                safety_rule_pack_content_hash = NULL, safety_evaluated_at = NULL,
+               safety_snapshot_hash = NULL, safety_snapshot_json = NULL,
                decline_reason_code = NULL, decline_reason_detail = NULL,
                sign_acknowledgment_code = NULL, sign_acknowledgment_text = NULL,
                idempotency_key_hash = $11, last_correlation_id = $12,
@@ -297,7 +309,9 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
          SET safety_overall_outcome = $4, safety_content_hash = $5,
              safety_result_hash = $6, safety_rule_pack_id = $7,
              safety_rule_pack_version = $8, safety_rule_pack_content_hash = $9,
-             safety_evaluated_at = $10::timestamptz, last_correlation_id = $11,
+             safety_evaluated_at = $10::timestamptz,
+             safety_snapshot_hash = $11, safety_snapshot_json = $12::jsonb,
+             last_correlation_id = $13,
              updated_at = CURRENT_TIMESTAMP
          WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3
          RETURNING ${RETURNING_COLUMNS}`,
@@ -312,6 +326,10 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
           input.boundSafety.rulePackVersion,
           input.boundSafety.rulePackContentHash,
           input.boundSafety.evaluatedAt,
+          input.boundSafety.snapshotHash ?? null,
+          input.boundSafety.snapshot
+            ? JSON.stringify(input.boundSafety.snapshot)
+            : null,
           input.correlationId,
         ],
       );
@@ -340,6 +358,7 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
       const gate = evaluatePrescriptionSignGate({
         status: existing.status,
         contentHash: existing.content_hash,
+        lines: parseJson<PrescriptionLineInput[]>(existing.lines_json),
         ...(boundSafety ? { boundSafety } : {}),
         ...(input.sign.acknowledgmentCode
           ? { acknowledgmentCode: input.sign.acknowledgmentCode }

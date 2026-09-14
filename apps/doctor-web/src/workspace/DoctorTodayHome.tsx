@@ -14,6 +14,8 @@ import {
   useInventoryReminders,
 } from "../AppInventoryRemindersPanel";
 import { errorMessage } from "./ui-helpers";
+import { workspaceGreeting } from "./workspace-model";
+import { KnowledgeSourcesPanel } from "./KnowledgeSourcesPanel";
 import {
   toVisitPatient,
   useTodayBoardVisitHeaders,
@@ -90,25 +92,16 @@ function tableRows(state: TodayBoardViewState): Array<{
       rows.push({
         item,
         stage: stageCopy[bucket],
-        action:
-          bucket === "waitingIntake"
-            ? "开始接诊 →"
-            : bucket === "followUp"
-              ? "查看记录 →"
-              : bucket === "chargePending" || bucket === "dispensePending"
-                ? "查看 →"
-                : "继续接诊 →",
+        action: "继续接诊 →",
         risk:
           bucket === "exceptions"
             ? {
                 label: item.exceptionCode
-                  ? `${
-                      {
-                        PRINT_FAILED: "打印失败",
-                        INVENTORY_EXCEPTION: "库存异常",
-                        RECONCILIATION_FAILED: "对账失败",
-                      }[item.exceptionCode]
-                    } · 接诊 ${item.encounterId}`
+                  ? {
+                      PRINT_FAILED: "打印失败",
+                      INVENTORY_EXCEPTION: "库存异常",
+                      RECONCILIATION_FAILED: "对账失败",
+                    }[item.exceptionCode]
                   : "需人工处理",
                 tone: "danger",
               }
@@ -144,6 +137,7 @@ export function DoctorTodayHome({
   todayBoard,
   onOpenQuickVisit,
   onResumeVisit,
+  operatorLabel,
 }: {
   todayBoard: TodayBoardViewState;
   onOpenQuickVisit: () => void;
@@ -151,6 +145,7 @@ export function DoctorTodayHome({
     patient: PatientCandidate,
     encounter: EncounterSummary,
   ) => void;
+  operatorLabel?: string;
 }) {
   const inventory = useInventoryReminders();
   const waiting = countOf(todayBoard, "waitingIntake") ?? 0;
@@ -211,7 +206,7 @@ export function DoctorTodayHome({
     <section className="doctor-home" aria-label="今日接诊">
       <div className="home-hero">
         <div>
-          <h1>早上好，陈医生</h1>
+          <h1>{workspaceGreeting("DOCTOR", operatorLabel)}</h1>
           <p>
             {todayBoard.status === "ready" && (patients ?? 0) > 0
               ? `今天还有 ${String(patients)} 位患者待处理，优先完成身份确认与过敏史补录。`
@@ -230,12 +225,17 @@ export function DoctorTodayHome({
           </button>
           {primaryRow ? (
             <button
+              aria-label={`继续接诊 ${visitHeaderLabel(visitHeaders[primaryRow.item.encounterId])} · ${primaryRow.stage}`}
               className="start-visit-cta"
               disabled={Boolean(resumingId)}
               onClick={() => void resumeItem(primaryRow.item)}
               type="button"
             >
-              {primaryRow.action}
+              <strong>继续接诊</strong>
+              <small>
+                {visitHeaderLabel(visitHeaders[primaryRow.item.encounterId])} ·{" "}
+                {primaryRow.stage}
+              </small>
             </button>
           ) : null}
         </div>
@@ -359,7 +359,7 @@ export function DoctorTodayHome({
                       <td>{formatUpdatedAt(row.item.openedAt)}</td>
                       <td>
                         <button
-                          aria-label={`${row.action.replace(" →", "")} ${patientName}`}
+                          aria-label={`继续接诊 ${patientName} · ${row.stage}`}
                           className="table-link"
                           disabled={resumingId === row.item.id}
                           onClick={() => void resumeItem(row.item)}
@@ -379,14 +379,13 @@ export function DoctorTodayHome({
             <span aria-hidden="true">ⓘ</span>
             <span>
               患者身份和过敏史必须由工作人员确认；系统不会依据姓名或手机号自动合并患者。
-              <small>
-                Quick Visit 可直接创建 Encounter，不依赖预约流程。
-              </small>
+              <small>直接接诊可创建本次就诊，不依赖预约。</small>
             </span>
           </p>
         </article>
 
         <aside className="home-aside">
+          <KnowledgeSourcesPanel />
           <article className="ai-summary-card">
             <h2>✦ AI 交班摘要 · 仅供参考</h2>
             <p>
@@ -396,7 +395,7 @@ export function DoctorTodayHome({
             </p>
             <div className="ai-summary-card__evidence">
               <strong>工作视图，不是病历事实源</strong>
-              <span>来源与版本可在一键内查看。签署与发药仍走正式路径。</span>
+              <span>签署与发药仍走正式路径。AI 不能代替医生确认。</span>
             </div>
             {primaryRow ? (
               <button

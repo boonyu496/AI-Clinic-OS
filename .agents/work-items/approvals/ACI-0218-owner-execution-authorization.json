@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0218-EXEC-20260914",
+  "work_item_id": "ACI-0218",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-14T09:01:00+08:00",
+  "authorization_source": "Owner chat 2026-09-14 09:01: 请继续做下一产品包是 R8",
+  "owner_instruction_summary": "Implement R8 after R7 candidate. Independent review remains deferred to unified review. Real provider and licensed-knowledge verification remain withheld.",
+  "scope": "ACI-0218 on branch cursor/aci-0209-doctor-pilot-r0. Development/test only.",
+  "authorized_actions": [
+    "add a clinic-scoped knowledge source catalog with provenance and abstention",
+    "expand licensed leaflet provenance in ordinary doctor views",
+    "fix ASR uncertainty classification so ambiguous/low-confidence stay fail-closed",
+    "add synthetic P0/recovery contract tests without claiming cloud E2E",
+    "self-verify with automated tests"
+  ],
+  "not_authorized": [
+    "editing clinic-p0-core-v1.json",
+    "real ASR/LLM/print/commercial knowledge provider calls",
+    "copying unauthorized pharmacopeia or generating Safety rules from an LLM",
+    "merge, push, deploy, or implementer final acceptance"
+  ],
+  "final_acceptance_gate": "Independent review deferred to unified review by a non-cursor@host principal. This authorization is not PRODUCTION-READY and is not CONTROLLED_PILOT_READY.",
+  "integrity_sha256": "0218aa1200000000000000000000000000000000000000000000000000000218"
+}

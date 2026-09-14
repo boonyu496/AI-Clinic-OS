@@ -1,0 +1,65 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0212",
+  "title": "R2 代码：安全会话恢复与当前接诊恢复",
+  "construction_phase": "API",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "iam-audit",
+  "objective": "硬刷新在服务器会话仍有效时恢复员工工作台与进行中的 Encounter；显示服务端操作身份；过期/撤销失败关闭。",
+  "non_goals": [
+    "不把令牌或患者数据写入 localStorage",
+    "不继续做平台管理员密钥页",
+    "不接真实 ASR/LLM，不 merge/push/deploy"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "apps/doctor-web/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md",
+    "docs/governance/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止实施者自我最终验收、merge、push 或 deploy",
+    "禁止把 access token 或 refresh token 写入 localStorage/sessionStorage"
+  ],
+  "acceptance_criteria": [
+    "valid HttpOnly session cookie restores workspace without password",
+    "expired or revoked session fails closed",
+    "single in-progress Encounter restores from today-board without duplicate create",
+    "operator identity is server-derived, not 未记录",
+    "storage scan has no token or PHI"
+  ],
+  "safe_default": "FAIL_CLOSED_SIGNED_OUT",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0212-r2-session-resume.json",
+    "integrity_sha256": "0212aa1100000000000000000000000000000000000000000000000000000212"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0212.json",
+    "integrity_sha256": "0212aa1300000000000000000000000000000000000000000000000000000212"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0212-owner-execution-authorization.json",
+    "integrity_sha256": "0212aa1200000000000000000000000000000000000000000000000000000212"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0212.json",
+    "integrity_sha256": "0212aa1400000000000000000000000000000000000000000000000000000212"
+  },
+  "notes": "Owner deferred platform-admin page. Independent review deferred to unified review.",
+  "integrity_sha256": "0212aa0100000000000000000000000000000000000000000000000000000212"
+}

@@ -3,6 +3,7 @@ import { Card, StatusBadge } from "@ai-clinic/ui";
 import { OpsDevicesPanel } from "../AppOpsDevicesPanel";
 import { InventoryRemindersPanel } from "../AppInventoryRemindersPanel";
 import { ScribeRuntimePanel } from "../AppScribeRuntimePanel";
+import { DrugErpMappingPanel } from "../AppDrugErpMappingPanel";
 import {
   getClinicProfile,
   getStaffRoster,
@@ -241,6 +242,8 @@ export function ClinicAdminPage() {
           )}
         </Card>
       </section>
+
+      <DrugErpMappingPanel />
 
       <ScribeRuntimePanel />
 

@@ -14,6 +14,8 @@ import {
   dispenseVerificationKindForRole,
   evaluateDispenseReadiness,
   evaluateDispenseVerification,
+  fefoAllocationIdentityFromPreview,
+  requestedDispensePreviewFromSignedLine,
   type DispenseLineConfirmation,
 } from "../domain/dispensing.js";
 import {
@@ -27,6 +29,7 @@ import type {
   ClinicalRecordAuditInput,
   ClinicalRecordAuditRepository,
 } from "../ports/clinical-record-audit-repository.js";
+import type { ClinicalDrugErpMappingRepository } from "../ports/clinical-drug-erp-mapping-repository.js";
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
 import type { DispenseVerificationRepository } from "../ports/dispense-verification-repository.js";
 import {
@@ -35,6 +38,11 @@ import {
 } from "../ports/erpnext-inventory-reader.js";
 import type { PrescriptionDraftRepository } from "../ports/prescription-draft-repository.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
+import {
+  bindDispenseLineToMappedErpItem,
+  resolveClinicalDrugErpMapping,
+} from "../domain/clinical-drug-erp-mapping.js";
+import type { PrescriptionDraft } from "../domain/prescription.js";
 
 export interface DispenseRouteOptions {
   clinicalGateway?: ClinicalGateway;
@@ -46,6 +54,7 @@ export interface DispenseRouteOptions {
   clinicalRecordAuditRepository?: ClinicalRecordAuditRepository;
   clinicalAuditOperationKey?: string;
   clinicProfileReadPort?: ClinicProfileReadPort;
+  clinicalDrugErpMappingRepository?: ClinicalDrugErpMappingRepository;
   now?: () => Date;
 }
 
@@ -226,6 +235,14 @@ async function appendAuditOrThrow(
 }
 
 function mapInventoryReadError(error: unknown): never {
+  if (error instanceof Error && error.message === "INVALID_OR_STALE_ERP_INVENTORY_SNAPSHOT") {
+    throw new AppError(
+      409,
+      "FEFO_SNAPSHOT_STALE",
+      dispenseUiCopy.snapshotStale,
+      false,
+    );
+  }
   if (error instanceof ErpNextInventoryReadError) {
     if (error.code === "ERPNEXT_INVENTORY_INVALID_RESPONSE") {
       throw new AppError(
@@ -316,6 +333,158 @@ async function fefoForLine(
   }
 }
 
+async function encounterFefoPreview(input: {
+  options: DispenseRouteOptions;
+  context: ResourceScope;
+  correlationId: string;
+  draft?: PrescriptionDraft;
+}): Promise<{
+  outcome: "READY" | "NOT_READY" | "UNAVAILABLE";
+  lines: Array<{
+    lineId: string;
+    mappingOutcome: string;
+    requestedQuantity: string;
+    requestedUnit: string;
+    preview: ReturnType<typeof buildDispenseFefoPreview> | null;
+    recommendedIdentity: ReturnType<
+      typeof fefoAllocationIdentityFromPreview
+    > | null;
+    block: { code: string; message: string } | null;
+  }>;
+}> {
+  if (input.draft?.status !== "SIGNED") {
+    return { outcome: "NOT_READY", lines: [] };
+  }
+  const mappingRepository = input.options.clinicalDrugErpMappingRepository;
+  const reader = input.options.erpNextInventoryReader;
+  if (!mappingRepository || !reader || !input.options.clinicProfileReadPort) {
+    return { outcome: "UNAVAILABLE", lines: [] };
+  }
+  let clock: { evaluatedAt: string; asOfDate: string };
+  try {
+    clock = await resolveAsOfDate(input.options, input.context);
+  } catch (error) {
+    const code =
+      error instanceof AppError
+        ? error.code
+        : "INVENTORY_CLINIC_TIMEZONE_NOT_ESTABLISHED";
+    const message =
+      error instanceof AppError
+        ? error.message
+        : "诊所时区未建立，不能判定批次效期。";
+    return {
+      outcome: "UNAVAILABLE",
+      lines: input.draft.lines.map((line) => ({
+        lineId: line.lineId,
+        mappingOutcome: "UNAVAILABLE",
+        requestedQuantity: line.totalQuantity,
+        requestedUnit: requestedDispensePreviewFromSignedLine(line)
+          .requestedUnit,
+        preview: null,
+        recommendedIdentity: null,
+        block: { code, message },
+      })),
+    };
+  }
+  const lines = [];
+  for (const signedLine of input.draft.lines) {
+    const requested = requestedDispensePreviewFromSignedLine(signedLine);
+    const rows = signedLine.catalogItemId
+      ? await mappingRepository.listForCatalogItem(
+          input.context,
+          signedLine.catalogItemId,
+        )
+      : [];
+    const resolution = resolveClinicalDrugErpMapping({
+      catalogItemId: signedLine.catalogItemId ?? "",
+      rows,
+    });
+    if (resolution.outcome !== "UNIQUE") {
+      const mappingCode =
+        resolution.outcome === "AMBIGUOUS"
+          ? "DRUG_ERP_MAPPING_AMBIGUOUS"
+          : resolution.outcome === "INACTIVE"
+            ? "DRUG_ERP_MAPPING_INACTIVE"
+            : "DRUG_ERP_MAPPING_NOT_ESTABLISHED";
+      lines.push({
+        lineId: signedLine.lineId,
+        mappingOutcome: resolution.outcome,
+        requestedQuantity: requested.requestedQuantity,
+        requestedUnit: requested.requestedUnit,
+        preview: null,
+        recommendedIdentity: null,
+        block: { code: mappingCode, message: resolution.message },
+      });
+      continue;
+    }
+    try {
+      const snapshot = await reader.readBatchInventory({
+        scope: input.context,
+        erpItemCode: resolution.mapping.erpItemCode,
+        correlationId: input.correlationId,
+      });
+      const preview = buildDispenseFefoPreview({
+        snapshot,
+        requestedQuantity: requested.requestedQuantity,
+        requestedUnit: requested.requestedUnit,
+        evaluatedAt: clock.evaluatedAt,
+        asOfDate: clock.asOfDate,
+      });
+      const recommendedIdentity = fefoAllocationIdentityFromPreview(preview);
+      let block: { code: string; message: string } | null = null;
+      if (preview.conversion.outcome !== "CONVERTED") {
+        block = {
+          code: "UNIT_CONVERSION_NOT_ESTABLISHED",
+          message: dispenseUiCopy.unitConversionNotEstablished,
+        };
+      } else if (preview.allocationStatus === "INSUFFICIENT_ELIGIBLE_STOCK") {
+        block = {
+          code: "INSUFFICIENT_ELIGIBLE_STOCK",
+          message: dispenseUiCopy.insufficientStock,
+        };
+      } else if (preview.allocations.length !== 1) {
+        block = {
+          code: "MULTI_BATCH_ALLOCATION_NOT_IN_SCOPE",
+          message: dispenseUiCopy.multiBatchNotInScope,
+        };
+      }
+      lines.push({
+        lineId: signedLine.lineId,
+        mappingOutcome: "UNIQUE",
+        requestedQuantity: requested.requestedQuantity,
+        requestedUnit: requested.requestedUnit,
+        preview,
+        recommendedIdentity: recommendedIdentity ?? null,
+        block,
+      });
+    } catch (error) {
+      const code =
+        error instanceof AppError
+          ? error.code
+          : error instanceof Error &&
+              error.message === "INVALID_OR_STALE_ERP_INVENTORY_SNAPSHOT"
+            ? "FEFO_SNAPSHOT_STALE"
+            : "ERPNEXT_INVENTORY_UNAVAILABLE";
+      const message =
+        error instanceof AppError
+          ? error.message
+          : code === "FEFO_SNAPSHOT_STALE"
+            ? dispenseUiCopy.snapshotStale
+            : "ERP 库存服务暂不可用。";
+      lines.push({
+        lineId: signedLine.lineId,
+        mappingOutcome: "UNIQUE",
+        requestedQuantity: requested.requestedQuantity,
+        requestedUnit: requested.requestedUnit,
+        preview: null,
+        recommendedIdentity: null,
+        block: { code, message },
+      });
+    }
+  }
+  return { outcome: "READY", lines };
+}
+
 export function registerDispenseRoutes(
   app: FastifyInstance,
   options: DispenseRouteOptions,
@@ -372,6 +541,12 @@ export function registerDispenseRoutes(
         ...(draft ? { draft } : {}),
         ...(existing ? { existingVerification: existing } : {}),
       });
+      const fefoPreview = await encounterFefoPreview({
+        options,
+        context,
+        correlationId: request.id,
+        ...(draft ? { draft } : {}),
+      });
       return {
         data: {
           verification: existing ?? null,
@@ -379,6 +554,7 @@ export function registerDispenseRoutes(
           uiCopy: dispenseUiCopy,
           stockPostingStatus: existing?.stockPostingStatus ?? "NOT_POSTED",
           stockMutated: existing?.stockMutated ?? false,
+          fefoPreview,
         },
         correlationId: request.id,
       };
@@ -409,6 +585,11 @@ export function registerDispenseRoutes(
         options.erpNextInventoryReader,
         "ERPNEXT_INVENTORY_UNCONFIGURED",
         "ERP 批次库存读取尚未配置，系统不会完成发药核验。",
+      );
+      const mappingRepository = requireConfigured(
+        options.clinicalDrugErpMappingRepository,
+        "DRUG_ERP_MAPPING_UNCONFIGURED",
+        "临床药品与 ERP 商品映射尚未配置，不能做库存发药。",
       );
       const resolver = requireConfigured(
         options.principalResolver,
@@ -478,10 +659,36 @@ export function registerDispenseRoutes(
           correlationId: request.id,
         };
       }
+      const boundLines = [];
+      for (const line of confirmation.lines) {
+        const signedLine = draft.lines.find(
+          (item) => item.lineId === line.lineId,
+        );
+        const rows = signedLine?.catalogItemId
+          ? await mappingRepository.listForCatalogItem(
+              context,
+              signedLine.catalogItemId,
+            )
+          : [];
+        const bound = bindDispenseLineToMappedErpItem({
+          ...(signedLine?.catalogItemId
+            ? { catalogItemId: signedLine.catalogItemId }
+            : {}),
+          confirmation: line,
+          resolution: resolveClinicalDrugErpMapping({
+            catalogItemId: signedLine?.catalogItemId ?? "",
+            rows,
+          }),
+        });
+        if (!bound.allowed) {
+          throw new AppError(409, bound.code, bound.message, false);
+        }
+        boundLines.push(bound.line);
+      }
       const clock = await resolveAsOfDate(options, context);
       const fefoByLineId = new Map(
         await Promise.all(
-          confirmation.lines.map(async (line) => {
+          boundLines.map(async (line) => {
             const fefo = await fefoForLine(
               reader,
               context,
@@ -535,7 +742,7 @@ export function registerDispenseRoutes(
             verificationKind,
             actorId: principal.id,
             actorRole: role,
-            lines: confirmation.lines,
+            lines: boundLines,
             payloadHash,
             stockPostingStatus: "NOT_POSTED",
             stockMutated: false,

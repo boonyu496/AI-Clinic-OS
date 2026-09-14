@@ -36,7 +36,7 @@ export function DispenseWorkspaceView({
       <section className="dashboard-grid">
         <Card title="发药复核">
           <div className="empty-state">
-            <strong>需要先确认患者并开始接诊</strong>
+            <strong>需要先确认患者并直接接诊</strong>
             <p>发药复核绑定当前 Encounter，不会猜测发药对象。</p>
             <Button onClick={onOpenQuickVisit} variant="primary">
               ＋ 直接接诊

@@ -1,8 +1,8 @@
 # 医生端诊所试用修复计划
 
-状态：`PLANNED / OWNER-DIRECTED / R0_AND_R1_GOVERNANCE_CANDIDATE / PILOT_WITHHELD`
+状态：`PLANNED / OWNER-DIRECTED / R1_RUNTIME_CANDIDATE / R2_RUNTIME_CANDIDATE / R3_RUNTIME_CANDIDATE / R4_RUNTIME_CANDIDATE / R5_RUNTIME_CANDIDATE / R6_RUNTIME_CANDIDATE / R7_RUNTIME_CANDIDATE / R8_RUNTIME_CANDIDATE / PILOT_WITHHELD`
 
-R0 与 R1 治理已形成 ACI-0209 / ACI-0210 候选，停在 `AWAITING_VALIDATION`。R1 运行时代码为 ACI-0211 `BLOCKED`。不得把本节提升为已实现密钥迁移、真实试点或 `PRODUCTION-READY`。
+R0 与 R1 治理已形成 ACI-0209 / ACI-0210 候选。R1 运行时代码 ACI-0211 为实施候选，停在 `AWAITING_VALIDATION`。R2 运行时代码 ACI-0212 为实施候选，停在 `AWAITING_VALIDATION`。R3 运行时代码 ACI-0213 为实施候选，停在 `AWAITING_VALIDATION`。R4 运行时代码 ACI-0214 为实施候选，停在 `AWAITING_VALIDATION`。R5 运行时代码 ACI-0215 为实施候选，停在 `AWAITING_VALIDATION`。R6 运行时代码 ACI-0216 为实施候选，停在 `AWAITING_VALIDATION`。R7 运行时代码 ACI-0217 为实施候选，停在 `AWAITING_VALIDATION`。R8 运行时代码 ACI-0218 为实施候选，停在 `AWAITING_VALIDATION`。所有者要求平台管理员页面后置。独立复核由所有者安排最后统一复核。不得把本节提升为真实试点或 `PRODUCTION-READY`。
 
 制定日期：2026-09-13
 
@@ -205,6 +205,8 @@ R0 的完成证据是：干净、可归因的起始 SHA；现有 UI 候选去向
 - 映射变更有 append-only 审计和版本；已经签署/发药的历史仍指向当时版本。
 - 无映射时仍允许医生保存病历和进行不依赖库存的手工处置，但不能伪造库存发药成功。
 
+当前运行时候选：ACI-0215 `R5_RUNTIME_CANDIDATE`。独立复核延后统一复核。不是 `PRODUCTION-READY`。云合成路径若目录药品没有 ACTIVE 映射，发药核验失败关闭是正确行为。
+
 ## 10. 修复包 R6：ERP FEFO 发药候选与库存阻断
 
 预计：3–5 天。风险：高。依赖：R5。
@@ -228,6 +230,8 @@ R0 的完成证据是：干净、可归因的起始 SHA；现有 UI 候选去向
 - ERP timeout-after-success、重复提交和结果未知不会二次扣库，能进入只读对账。
 - FEFO 仅影响发药分配，不影响临床推荐或医生处方选择。
 
+当前运行时候选：ACI-0216 `R6_RUNTIME_CANDIDATE`。独立复核延后统一复核。不是 `PRODUCTION-READY`。云合成路径若 FEFO 阻断或映射缺失，发药失败关闭是正确行为。
+
 ## 11. 修复包 R7：医生端效率、中文化和收费摘要
 
 预计：2–4 天。风险：中。依赖：R2、R4、R6。
@@ -250,6 +254,8 @@ R0 的完成证据是：干净、可归因的起始 SHA；现有 UI 候选去向
 - 16/19/22px、200% 缩放、320px 宽、键盘和触控走查无关键控件遮挡或截断。
 - 页面普通视图不出现 UUID、内部合成名称或英文流程术语。
 - UI 简化不合并签方、发药核验、库存过账、收费过账和付款这些独立动作。
+
+当前运行时候选：ACI-0217 `R7_RUNTIME_CANDIDATE`。独立复核延后统一复核。不是 `PRODUCTION-READY`。
 
 ## 12. 修复包 R8：语音、知识、安全来源和试用验收
 
@@ -275,6 +281,8 @@ R0 的完成证据是：干净、可归因的起始 SHA；现有 UI 候选去向
 - 固定安全病例必须覆盖 R3 清单；固定经营病例覆盖全额/部分付款、退款、作废、库存不足、部分发药和退药。
 - 刷新、重新登录、Provider 断开、Medplum/ERP timeout-after-success、重复提交、审计失败和网络中断均需恢复测试。
 - 由独立 AI 产出 exact-SHA ValidationReport，再由项目所有者决定是否接受。实现 AI 不得自我验收。
+
+当前运行时候选：ACI-0218 `R8_RUNTIME_CANDIDATE`。独立复核延后统一复核。不是 `PRODUCTION-READY`。真实 ASR、许可知识、打印与 live Provider 仍 WITHHELD。
 
 ## 13. 推荐执行顺序
 

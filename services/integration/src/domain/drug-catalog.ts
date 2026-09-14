@@ -23,6 +23,7 @@ export interface DrugCatalogItem {
   specification?: string;
   dosageForm?: string;
   category?: string;
+  clinicalCode?: string;
   baseStockUnit: string;
   status: DrugCatalogStatus;
   sourceSystem: DrugCatalogSourceSystem;
@@ -39,6 +40,7 @@ export const drugCatalogItemSchema = z.object({
   specification: optionalText,
   dosageForm: optionalText,
   category: optionalText,
+  clinicalCode: optionalText,
   baseStockUnit: z.string().trim().min(1).max(64),
   status: z.enum(drugCatalogStatuses),
   sourceSystem: z.literal(localDrugCatalogSourceSystem),

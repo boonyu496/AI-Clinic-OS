@@ -233,6 +233,7 @@ export interface DrugCatalogItem {
   specification?: string;
   dosageForm?: string;
   category?: string;
+  clinicalCode?: string;
   baseStockUnit: string;
   status: "ACTIVE" | "INACTIVE" | "ARCHIVED";
   sourceSystem: "LOCAL_MVP";
@@ -528,8 +529,9 @@ const clinicId = import.meta.env.VITE_CLINIC_ID || "clinic-local";
 let staffAccessToken: { value: string; expiresAt: number } | undefined;
 
 /**
- * Keeps the staff bearer in module memory only. It is deliberately never
- * written to localStorage or sessionStorage; a page reload requires login.
+ * Keeps the staff bearer in module memory only as a short-lived bootstrap
+ * after the OIDC callback. Hard refresh resumes from the HttpOnly session
+ * cookie; this value is never written to localStorage or sessionStorage.
  */
 export function setClinicApiAccessToken(
   value: string | undefined,
@@ -574,6 +576,7 @@ async function apiRequest<T>(
   options: RequestInit = {},
 ): Promise<T> {
   const response = await fetch(`/api${path}`, {
+    credentials: "same-origin",
     ...options,
     headers: {
       Accept: "application/json",
@@ -617,26 +620,62 @@ function parseWorkspaceRole(value: unknown): StaffWorkspaceRole | null {
   );
 }
 
-export async function createStaffSession(mfaCode?: string): Promise<{
-  sessionId: string;
-  expiresAt: string;
-  workspaceRole: StaffWorkspaceRole | null;
-}> {
+export async function createStaffSession(mfaCode?: string): Promise<StaffSessionView> {
   const response = await apiRequest<{
     data: {
       sessionId: string;
       expiresAt: string;
       workspaceRole?: unknown;
+      tenantId?: unknown;
+      clinicId?: unknown;
     };
   }>("/v1/staff-identity/sessions", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(mfaCode ? { mfaCode } : {}),
   });
+  return parseStaffSessionView(response.data);
+}
+
+export async function getCurrentStaffSession(): Promise<StaffSessionView> {
+  const response = await apiRequest<{
+    data: {
+      sessionId: string;
+      expiresAt?: string;
+      status?: string;
+      workspaceRole?: unknown;
+      tenantId?: unknown;
+      clinicId?: unknown;
+    };
+  }>("/v1/staff-identity/sessions/current");
+  return parseStaffSessionView(response.data);
+}
+
+export interface StaffSessionView {
+  sessionId: string;
+  workspaceRole: StaffWorkspaceRole | null;
+  tenantId: string;
+  clinicId: string;
+  operatorDisplayName?: string;
+}
+
+function parseStaffSessionView(data: {
+  sessionId: string;
+  workspaceRole?: unknown;
+  tenantId?: unknown;
+  clinicId?: unknown;
+  operatorDisplayName?: unknown;
+}): StaffSessionView {
+  const operatorDisplayName =
+    typeof data.operatorDisplayName === "string"
+      ? data.operatorDisplayName.trim()
+      : "";
   return {
-    sessionId: response.data.sessionId,
-    expiresAt: response.data.expiresAt,
-    workspaceRole: parseWorkspaceRole(response.data.workspaceRole),
+    sessionId: data.sessionId,
+    workspaceRole: parseWorkspaceRole(data.workspaceRole),
+    tenantId: typeof data.tenantId === "string" ? data.tenantId : tenantId,
+    clinicId: typeof data.clinicId === "string" ? data.clinicId : clinicId,
+    ...(operatorDisplayName ? { operatorDisplayName } : {}),
   };
 }
 
@@ -740,6 +779,91 @@ export async function getDrug(drugId: string): Promise<DrugCatalogItem> {
     `/v1/drugs/${encodeURIComponent(drugId)}`,
   );
   return response.data.drug;
+}
+
+export type DrugErpMappingOutcome =
+  | "UNIQUE"
+  | "NOT_MAPPED"
+  | "INACTIVE"
+  | "AMBIGUOUS";
+
+export interface DrugErpMapping {
+  id: string;
+  catalogItemId: string;
+  erpItemCode: string;
+  specification: string;
+  baseStockUnit: string;
+  dispensingUnit: string;
+  unitConversionVersion: string;
+  status: "ACTIVE" | "INACTIVE";
+  mappingVersion: number;
+  confirmedAt: string;
+}
+
+export interface DrugErpMappingReadResult {
+  outcome: DrugErpMappingOutcome;
+  mapping: DrugErpMapping | null;
+  message: string;
+}
+
+export async function getDrugErpItemMapping(
+  drugId: string,
+): Promise<DrugErpMappingReadResult> {
+  const response = await apiRequest<{ data: DrugErpMappingReadResult }>(
+    `/v1/drugs/${encodeURIComponent(drugId)}/erp-item-mapping`,
+  );
+  return response.data;
+}
+
+export async function listClinicDrugErpMappings(): Promise<DrugErpMapping[]> {
+  const response = await apiRequest<{ data: { mappings: DrugErpMapping[] } }>(
+    "/v1/clinic-admin/drug-erp-mappings",
+  );
+  const mappings = response.data.mappings;
+  if (!Array.isArray(mappings)) {
+    throw new ClinicApiError(
+      "DRUG_ERP_MAPPING_UNAVAILABLE",
+      "药品映射列表无效，未展示任何映射。",
+    );
+  }
+  return mappings;
+}
+
+export async function confirmClinicDrugErpMapping(input: {
+  catalogItemId: string;
+  erpItemCode: string;
+  specification: string;
+  baseStockUnit: string;
+  dispensingUnit:
+    | "tablet"
+    | "capsule"
+    | "drop"
+    | "puff"
+    | "mL"
+    | "patch"
+    | "unit";
+  unitConversionVersion: string;
+  humanConfirmedUniqueMapping: true;
+}): Promise<DrugErpMapping> {
+  const response = await apiRequest<{ data: { mapping: DrugErpMapping } }>(
+    "/v1/clinic-admin/drug-erp-mappings",
+    {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    },
+  );
+  return response.data.mapping;
+}
+
+export async function deactivateClinicDrugErpMapping(
+  mappingId: string,
+): Promise<DrugErpMapping> {
+  const response = await apiRequest<{ data: { mapping: DrugErpMapping } }>(
+    `/v1/clinic-admin/drug-erp-mappings/${encodeURIComponent(mappingId)}/deactivate`,
+    { method: "POST" },
+  );
+  return response.data.mapping;
 }
 
 export async function getInventoryStatus(
@@ -1007,10 +1131,26 @@ export async function getWorkspaceCapabilityScope(): Promise<WorkspaceCapability
 }
 
 export type ClinicProviderSecretKind = "ASR_TRANSCRIPTION" | "LLM_NOTE_DRAFT";
+export type PlatformProviderVendor = "IFLYTEK" | "DEEPSEEK" | "OPENAI_COMPATIBLE";
+export type ClinicCapabilityState =
+  | "AVAILABLE"
+  | "UNAVAILABLE"
+  | "DEGRADED"
+  | "DISABLED";
+
+export interface ClinicCapabilityStatusView {
+  kind: ClinicProviderSecretKind;
+  state: ClinicCapabilityState;
+  vendorDisplayName: string | null;
+  version: number | null;
+  updatedAt: string | null;
+}
 
 export interface ClinicScribeRuntimeStatus {
   asrConfigured: boolean;
   llmConfigured: boolean;
+  asr: ClinicCapabilityStatusView;
+  llm: ClinicCapabilityStatusView;
   consentApproved: boolean;
   processingRegion: "CN";
   runtimeLocked: boolean;
@@ -1023,28 +1163,60 @@ export async function getClinicScribeRuntime(): Promise<ClinicScribeRuntimeStatu
   return response.data;
 }
 
-export async function putClinicProviderSecret(input: {
+export async function putPlatformProviderSecret(input: {
   kind: ClinicProviderSecretKind;
-  secret: string;
+  vendor: PlatformProviderVendor;
   processingRegion: "CN";
   endpoint?: string;
+  appId?: string;
+  apiKey?: string;
+  apiSecret?: string;
+  model?: string;
+  assignClinicId?: string;
 }): Promise<{
   kind: ClinicProviderSecretKind;
+  vendor: PlatformProviderVendor;
   configured: true;
   version: number;
+  assigned: boolean;
+  displayName: string;
 }> {
   const response = await apiRequest<{
     data: {
       kind: ClinicProviderSecretKind;
+      vendor: PlatformProviderVendor;
       configured: true;
       version: number;
+      assigned: boolean;
+      displayName: string;
     };
-  }>("/v1/clinic-admin/provider-secrets", {
+  }>("/v1/platform-admin/provider-secrets", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(input),
   });
   return response.data;
+}
+
+export async function getPlatformClinics(): Promise<
+  Array<{
+    tenantId: string;
+    clinicId: string;
+    asr: ClinicCapabilityStatusView;
+    llm: ClinicCapabilityStatusView;
+  }>
+> {
+  const response = await apiRequest<{
+    data: {
+      clinics: Array<{
+        tenantId: string;
+        clinicId: string;
+        asr: ClinicCapabilityStatusView;
+        llm: ClinicCapabilityStatusView;
+      }>;
+    };
+  }>("/v1/platform-admin/clinics");
+  return response.data.clinics;
 }
 
 export async function registerClinicScribeConsentMaterial(input: {
@@ -1879,14 +2051,28 @@ export async function completeEncounter(
 
 export interface PrescriptionLineInput {
   lineId: string;
+  catalogItemId: string;
   drugCode: string;
   drugDisplayName: string;
   allergenCodes: string[];
   doseAmount: string;
   doseUnit: "mg" | "mcg" | "g" | "mL" | "IU" | "unit";
+  doseUnitLabel?: string;
   route: "oral" | "iv" | "im" | "sc" | "topical" | "inhale" | "rectal";
+  routeLabel?: string;
   frequency: "once" | "bid" | "tid" | "qid" | "qhs" | "prn" | "q8h";
+  frequencyLabel?: string;
   durationDays: string;
+  totalQuantity: string;
+  dispensingUnit:
+    | "tablet"
+    | "capsule"
+    | "drop"
+    | "puff"
+    | "mL"
+    | "patch"
+    | "unit";
+  dispensingUnitLabel?: string;
 }
 
 export interface PrescriptionUiCopy {
@@ -1919,6 +2105,50 @@ export interface PrescriptionUiCopy {
   leafletAction?: string;
 }
 
+export interface FefoAllocationIdentity {
+  sourceVersion: string;
+  validUntil: string;
+  asOfDate: string;
+  batchId: string;
+  batchNumber: string;
+  warehouseCode: string;
+  expiryDate: string;
+  allocatedBaseQuantity: string;
+  baseStockUnit: string;
+  conversionTableVersion: string;
+}
+
+export interface FefoAllocationPreview {
+  batchId: string;
+  batchNumber: string;
+  warehouseCode: string;
+  locationCode: string | null;
+  expiryDate: string;
+  allocatedBaseQuantity: string;
+  availableBaseQuantity: string;
+  baseStockUnit: string;
+}
+
+export interface FefoPreviewLine {
+  lineId: string;
+  mappingOutcome: string;
+  requestedQuantity: string;
+  requestedUnit: string;
+  preview: {
+    allocationStatus: string;
+    allocations: FefoAllocationPreview[];
+    excludedBatches: Array<{ batchId: string; reason: string }>;
+    remainingBaseQuantity: string | null;
+  } | null;
+  recommendedIdentity: FefoAllocationIdentity | null;
+  block: { code: string; message: string } | null;
+}
+
+export interface DispenseFefoPreview {
+  outcome: "READY" | "NOT_READY" | "UNAVAILABLE";
+  lines: FefoPreviewLine[];
+}
+
 export interface DispenseLineConfirmation {
   lineId: string;
   drugCode: string;
@@ -1929,6 +2159,7 @@ export interface DispenseLineConfirmation {
   selectedBatchId: string;
   selectedExpiryDate: string;
   actualBaseQuantity: string;
+  fefoAllocationIdentity: FefoAllocationIdentity;
 }
 
 export interface DispenseVerification {
@@ -1955,12 +2186,14 @@ export async function getDispenseVerification(encounterId: string): Promise<{
   verification: DispenseVerification | null;
   uiCopy: PrescriptionUiCopy;
   gate: { allowed: boolean; code: string; message: string };
+  fefoPreview?: DispenseFefoPreview;
 }> {
   const response = await apiRequest<{
     data: {
       verification: DispenseVerification | null;
       uiCopy: PrescriptionUiCopy;
       gate: { allowed: boolean; code: string; message: string };
+      fefoPreview?: DispenseFefoPreview;
     };
   }>(`/v1/encounters/${encodeURIComponent(encounterId)}/dispense-verification`);
   return response.data;
@@ -2029,6 +2262,7 @@ export async function postStockDeduction(
       selectedBatchId: string;
       selectedExpiryDate: string;
       actualBaseQuantity: string;
+      fefoAllocationIdentity: FefoAllocationIdentity;
     }>;
   },
   idempotencyKey: string,
@@ -2068,6 +2302,25 @@ export interface PrescriptionSafetyEvaluationSummary {
   findings: PrescriptionSafetyFinding[];
 }
 
+export interface SafetyFactFamilySummary {
+  id: string;
+  label: string;
+  status: "CONFIRMED" | "NOT_ESTABLISHED" | "CONFLICT" | "EXPIRED";
+  statusLabel: string;
+  detail: string;
+}
+
+export interface SafetyFactSnapshotSummary {
+  capturedAt: string;
+  timeZone: string;
+  birthDate?: string;
+  ageYears?: number;
+  families: SafetyFactFamilySummary[];
+  incompleteFamilies: string[];
+  coverageComplete: boolean;
+  inputHash: string;
+}
+
 export interface PrescriptionDraft {
   id: string;
   encounterId: string;
@@ -2076,7 +2329,10 @@ export interface PrescriptionDraft {
   version: number;
   lines: PrescriptionLineInput[];
   signGate: { allowed: boolean; code: string; message: string };
-  boundSafety?: { overallOutcome: "PASS" | "BLOCKED" | "ABSTAINED" };
+  boundSafety?: {
+    overallOutcome: "PASS" | "BLOCKED" | "ABSTAINED";
+    snapshot?: SafetyFactSnapshotSummary;
+  };
   uiCopy: PrescriptionUiCopy;
   updatedAt: string;
 }
@@ -2116,35 +2372,17 @@ export async function savePrescriptionDraft(
 export async function evaluatePrescriptionDraft(
   encounterId: string,
   idempotencyKey: string,
-  patientContext?: {
-    allergyEstablishment:
-      "NOT_ESTABLISHED" | "NO_KNOWN_ALLERGY" | "HAS_ALLERGIES";
-    allergies: Array<{
-      substanceCode: string;
-      clinicalStatus: "active" | "inactive";
-    }>;
-    ageYears?: number;
-    pregnancyLactation:
-      | "NOT_ESTABLISHED"
-      | "NOT_PREGNANT_OR_LACTATING"
-      | "PREGNANT"
-      | "LACTATING";
-    hepaticFunction: "NOT_ESTABLISHED" | "NORMAL" | "IMPAIRED";
-    renalFunction: "NOT_ESTABLISHED" | "NORMAL" | "IMPAIRED";
-    conditionEstablishment: "NOT_ESTABLISHED" | "ESTABLISHED";
-    conditionCodes: string[];
-    currentMedicationCodes: string[];
-    redFlagEstablishment: "NOT_ESTABLISHED" | "ESTABLISHED";
-    redFlagCodes: string[];
-  },
+  expectedVersion?: number,
 ): Promise<{
   prescription: PrescriptionDraft;
   evaluation?: PrescriptionSafetyEvaluationSummary;
+  snapshot?: SafetyFactSnapshotSummary;
 }> {
   const response = await apiRequest<{
     data: {
       prescription: PrescriptionDraft;
       evaluation?: PrescriptionSafetyEvaluationSummary;
+      snapshot?: SafetyFactSnapshotSummary;
     };
   }>(
     `/v1/encounters/${encodeURIComponent(encounterId)}/prescription-draft/evaluate`,
@@ -2154,20 +2392,9 @@ export async function evaluatePrescriptionDraft(
         "Content-Type": "application/json",
         "Idempotency-Key": idempotencyKey,
       },
-      body: JSON.stringify({
-        patientContext: patientContext ?? {
-          allergyEstablishment: "NOT_ESTABLISHED",
-          allergies: [],
-          pregnancyLactation: "NOT_ESTABLISHED",
-          hepaticFunction: "NOT_ESTABLISHED",
-          renalFunction: "NOT_ESTABLISHED",
-          conditionEstablishment: "NOT_ESTABLISHED",
-          conditionCodes: [],
-          currentMedicationCodes: [],
-          redFlagEstablishment: "NOT_ESTABLISHED",
-          redFlagCodes: [],
-        },
-      }),
+      body: JSON.stringify(
+        expectedVersion !== undefined ? { expectedVersion } : {},
+      ),
     },
   );
   return response.data;
@@ -2257,6 +2484,15 @@ export async function getDispenseLeaflets(encounterId: string): Promise<{
     usageSummary?: string;
     contraindicationSummary?: string;
     cautionSummary?: string;
+    publisher?: string;
+    publicationDate?: string | null;
+    applicability?: string;
+    sourceVersion?: string;
+    archiveReference?: string | null;
+    sourceUrl?: string | null;
+    chapter?: string | null;
+    pageOrParagraph?: string | null;
+    reviewer?: string | null;
     message?: string;
     isPatientRecord: false;
   }>;
@@ -2270,12 +2506,60 @@ export async function getDispenseLeaflets(encounterId: string): Promise<{
         usageSummary?: string;
         contraindicationSummary?: string;
         cautionSummary?: string;
+        publisher?: string;
+        publicationDate?: string | null;
+        applicability?: string;
+        sourceVersion?: string;
+        archiveReference?: string | null;
+        sourceUrl?: string | null;
+        chapter?: string | null;
+        pageOrParagraph?: string | null;
+        reviewer?: string | null;
         message?: string;
         isPatientRecord: false;
       }>;
       isPatientRecord: false;
     };
   }>(`/v1/encounters/${encodeURIComponent(encounterId)}/dispense-leaflets`);
+  return response.data;
+}
+
+export interface KnowledgeSource {
+  id: string;
+  knowledgeDomain: string;
+  sourceKind: string;
+  title: string;
+  publisher: string;
+  version: string;
+  publicationDate: string | null;
+  applicability: string;
+  licenseKind: string;
+  sourceUrl: string | null;
+  archiveReference: string | null;
+  chapter: string | null;
+  pageOrParagraph: string | null;
+  reviewer: string | null;
+  documentStatus: string;
+  isPatientRecord: false;
+}
+
+export interface KnowledgeSourceCatalogView {
+  state:
+    | "ready"
+    | "not-configured"
+    | "stale"
+    | "conflict"
+    | "insufficient"
+    | "unavailable";
+  sources: KnowledgeSource[];
+  abstention: { code: string; message: string } | null;
+  isPatientRecord: false;
+}
+
+export async function getKnowledgeSources(): Promise<KnowledgeSourceCatalogView> {
+  const response = await apiRequest<{ data: KnowledgeSourceCatalogView }>(
+    "/v1/knowledge/sources",
+  );
   return response.data;
 }
 

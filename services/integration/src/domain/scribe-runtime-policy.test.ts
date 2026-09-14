@@ -1,38 +1,120 @@
 import { describe, expect, it } from "vitest";
 import {
+  evaluatePlatformProviderSecret,
   evaluateProviderSecretSubmission,
   isDomesticOrTestEndpoint,
   openProviderSecret,
   sealProviderSecret,
 } from "./scribe-runtime-policy.js";
 
-describe("evaluateProviderSecretSubmission", () => {
-  it("accepts a domestic ASR key without echoing the secret", () => {
-    const result = evaluateProviderSecretSubmission({
+describe("evaluatePlatformProviderSecret", () => {
+  it("accepts iFlytek ASR credentials and keeps DeepSeek LLM on a domestic endpoint", () => {
+    const asr = evaluatePlatformProviderSecret({
       kind: "ASR_TRANSCRIPTION",
-      secret: "synthetic-asr-key-1",
+      vendor: "IFLYTEK",
+      appId: "synthetic-app",
+      apiKey: "synthetic-api-key",
+      apiSecret: "synthetic-api-secret",
       processingRegion: "CN",
     });
-    expect(result).toEqual({
+    expect(asr).toMatchObject({
       outcome: "ACCEPTABLE",
       kind: "ASR_TRANSCRIPTION",
+      vendor: "IFLYTEK",
+      displayName: "科大讯飞 录音文件转写",
+      endpoint: "https://raasr.xfyun.cn",
+    });
+
+    const llm = evaluatePlatformProviderSecret({
+      kind: "LLM_NOTE_DRAFT",
+      vendor: "DEEPSEEK",
+      apiKey: "synthetic-llm-key",
       processingRegion: "CN",
+      endpoint: "https://llm.example.cn/v1",
+      model: "deepseek-chat",
+    });
+    expect(llm).toMatchObject({
+      outcome: "ACCEPTABLE",
+      kind: "LLM_NOTE_DRAFT",
+      vendor: "DEEPSEEK",
+      displayName: "DeepSeek",
     });
   });
 
-  it("rejects overseas endpoints and non-CN regions", () => {
+  it("does not treat iFlytek as the LLM vendor and accepts official DeepSeek", () => {
     expect(
-      evaluateProviderSecretSubmission({
-        kind: "ASR_TRANSCRIPTION",
-        secret: "synthetic-asr-key-1",
-        processingRegion: "US",
-        endpoint: "https://api.openai.com/v1/audio",
+      evaluatePlatformProviderSecret({
+        kind: "LLM_NOTE_DRAFT",
+        vendor: "IFLYTEK",
+        appId: "synthetic-app",
+        apiKey: "synthetic-api-key",
+        apiSecret: "synthetic-api-secret",
+        processingRegion: "CN",
       }),
-    ).toEqual({ outcome: "REJECTED", reason: "PROCESSING_REGION_REQUIRED" });
+    ).toEqual({ outcome: "REJECTED", reason: "KIND_VENDOR_MISMATCH" });
+    expect(
+      evaluatePlatformProviderSecret({
+        kind: "ASR_TRANSCRIPTION",
+        vendor: "DEEPSEEK",
+        apiKey: "synthetic-llm-key",
+        processingRegion: "CN",
+        endpoint: "https://llm.example.cn/v1",
+      }),
+    ).toEqual({ outcome: "REJECTED", reason: "KIND_VENDOR_MISMATCH" });
+    expect(
+      evaluatePlatformProviderSecret({
+        kind: "LLM_NOTE_DRAFT",
+        vendor: "DEEPSEEK",
+        apiKey: "synthetic-llm-key",
+        processingRegion: "CN",
+        endpoint: "https://api.deepseek.com/v1",
+      }),
+    ).toMatchObject({
+      outcome: "ACCEPTABLE",
+      vendor: "DEEPSEEK",
+      endpoint: "https://api.deepseek.com/v1",
+    });
+    expect(
+      evaluatePlatformProviderSecret({
+        kind: "LLM_NOTE_DRAFT",
+        vendor: "DEEPSEEK",
+        apiKey: "synthetic-llm-key",
+        processingRegion: "CN",
+      }),
+    ).toMatchObject({
+      outcome: "ACCEPTABLE",
+      vendor: "DEEPSEEK",
+      endpoint: "https://api.deepseek.com/v1",
+    });
+    expect(
+      evaluatePlatformProviderSecret({
+        kind: "LLM_NOTE_DRAFT",
+        vendor: "OPENAI_COMPATIBLE",
+        apiKey: "synthetic-llm-key",
+        processingRegion: "CN",
+        endpoint: "https://api.openai.com/v1",
+      }),
+    ).toEqual({
+      outcome: "REJECTED",
+      reason: "OVERSEAS_PROCESSING_FORBIDDEN",
+    });
+  });
+
+  it("rejects retired clinic-admin secret strings and overseas ASR hosts", () => {
     expect(
       evaluateProviderSecretSubmission({
         kind: "ASR_TRANSCRIPTION",
         secret: "synthetic-asr-key-1",
+        processingRegion: "CN",
+      }),
+    ).toEqual({ outcome: "REJECTED", reason: "SECRET_MISSING" });
+    expect(
+      evaluatePlatformProviderSecret({
+        kind: "ASR_TRANSCRIPTION",
+        vendor: "IFLYTEK",
+        appId: "synthetic-app",
+        apiKey: "synthetic-api-key",
+        apiSecret: "synthetic-api-secret",
         processingRegion: "CN",
         endpoint: "https://api.openai.com/v1/audio",
       }),
@@ -40,11 +122,12 @@ describe("evaluateProviderSecretSubmission", () => {
       outcome: "REJECTED",
       reason: "OVERSEAS_PROCESSING_FORBIDDEN",
     });
-    expect(isDomesticOrTestEndpoint("https://asr.example.test/v1")).toBe(true);
-    expect(isDomesticOrTestEndpoint("https://asr.aliyuncs.com")).toBe(false);
-    expect(isDomesticOrTestEndpoint("https://asr.tencentcloudapi.com.cn")).toBe(
+    expect(isDomesticOrTestEndpoint("https://raasr.xfyun.cn/v2/api/upload")).toBe(
       true,
     );
+    expect(isDomesticOrTestEndpoint("https://llm.example.cn/v1")).toBe(true);
+    expect(isDomesticOrTestEndpoint("https://api.deepseek.com/v1")).toBe(true);
+    expect(isDomesticOrTestEndpoint("https://api.openai.com/v1")).toBe(false);
   });
 });
 

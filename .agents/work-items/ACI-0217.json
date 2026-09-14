@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0217",
+  "title": "R7 代码：医生端效率、中文化和收费摘要",
+  "construction_phase": "UI",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "MEDIUM",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "iam-audit",
+  "objective": "首页只保留直接接诊和继续接诊；建档后直进工作区；五步可点击定位；普通视图隐藏 UUID 与内部编码；显示服务端姓名和角色；清理英文实现文案；正式病历确认仅在草稿已保存且未改时启用；收费列表展示中文名称、单价、数量、小计、付款方式和欠款。",
+  "non_goals": [
+    "不合并签方、发药核验、库存过账、收费过账或付款",
+    "不猜测医保/自费",
+    "不改 clinic.p0.core v1 JSON",
+    "不 merge/push/deploy，不自我最终验收",
+    "不做 R8 真实语音/知识验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "services/integration/**",
+    "apps/doctor-web/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/28-DOCTOR-PILOT-REMEDIATION-PLAN.md",
+    "docs/governance/**",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止实施者自我最终验收、merge、push 或 deploy",
+    "禁止修改 clinic-p0-core-v1.json",
+    "禁止合并独立正式动作"
+  ],
+  "acceptance_criteria": [
+    "home primary actions are 直接接诊 and 继续接诊; continue shows patient name and status",
+    "creating a patient and Encounter enters the visit workspace without an extra success overlay or return-home step",
+    "five-step locator is clickable to intake, diagnosis, prescription/dispense, billing, and complete; usable at 22px and 320px",
+    "ordinary view hides Encounter UUID, clinic-local, and internal codes in a technical-details control",
+    "current operator shows server display name and role, not 未记录 or a hardcoded 陈医生",
+    "English implementation copy such as PATIENT SAFETY HEADER, MANUAL DOCUMENTATION, Direct Encounter, and Quick Visit is removed from ordinary doctor views",
+    "formal note confirm is enabled only when a draft is saved, versioned, and unchanged",
+    "billing list shows clinic-readable name, unit price, quantity, subtotal, payment method, and outstanding; item IDs stay in details; insurance is shown only if ERP provides it"
+  ],
+  "safe_default": "KEEP_INDEPENDENT_FORMAL_ACTIONS_HIDE_IMPLEMENTATION_IDS",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0217-r7-doctor-ux.json",
+    "integrity_sha256": "0217aa1100000000000000000000000000000000000000000000000000000217"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0217.json",
+    "integrity_sha256": "0217aa1300000000000000000000000000000000000000000000000000000217"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0217-owner-execution-authorization.json",
+    "integrity_sha256": "0217aa1200000000000000000000000000000000000000000000000000000217"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0217.json",
+    "integrity_sha256": "0217aa1400000000000000000000000000000000000000000000000000000217"
+  },
+  "notes": "Owner asked to continue with R7 after R6; independent review deferred to unified review. Do not edit signed rule pack.",
+  "integrity_sha256": "0217aa0100000000000000000000000000000000000000000000000000000217"
+}

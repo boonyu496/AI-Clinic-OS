@@ -16,14 +16,21 @@ import {
 
 const line: PrescriptionLineInput = {
   lineId: "line-1",
+  catalogItemId: "8faa5868-e2ad-4e1a-95b9-85c6f4e0c101",
   drugCode: "AMOX",
   drugDisplayName: "阿莫西林",
   allergenCodes: [],
   doseAmount: "500",
   doseUnit: "mg",
+  doseUnitLabel: "毫克",
   route: "oral",
+  routeLabel: "口服",
   frequency: "tid",
+  frequencyLabel: "每日三次",
   durationDays: "5",
+  totalQuantity: "21",
+  dispensingUnit: "capsule",
+  dispensingUnitLabel: "胶囊",
 };
 
 function signedDraft(
@@ -182,7 +189,7 @@ describe("formal prescription print gate", () => {
     expect(document.safetyBanner).not.toContain("仅供参考");
   });
 
-  it("assembles the D-05 v1 field list and HTML without inventing diagnosis or price", () => {
+  it("assembles the D-05 v2 field list and HTML without inventing diagnosis or price", () => {
     const document = assembleFormalPrescriptionPrintOrThrow(printInput());
     expect(document.fieldListVersion).toBe(prescriptionPrintFieldListVersion);
     expect(document.documentTitle).toBe("门诊正式处方");
@@ -192,13 +199,18 @@ describe("formal prescription print gate", () => {
     expect(document.lines[0]).toMatchObject({
       drugDisplayName: "阿莫西林",
       doseAmount: "500",
+      doseUnitLabel: "毫克",
       routeLabel: "口服",
       frequencyLabel: "每日三次",
+      totalQuantity: "21",
+      dispensingUnitLabel: "胶囊",
     });
     expect("clinicalDiagnosis" in document).toBe(false);
     const html = renderFormalPrescriptionPrintHtml(document);
     expect(html).toContain("门诊正式处方");
     expect(html).toContain("阿莫西林");
+    expect(html).toContain("21 胶囊");
+    expect(html).toContain("毫克");
     expect(html).not.toContain("诊断");
     expect(html).not.toContain("金额");
   });

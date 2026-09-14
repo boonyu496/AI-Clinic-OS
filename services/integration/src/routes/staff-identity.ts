@@ -24,6 +24,13 @@ import {
   type ClinicOnboardingStaffMember,
 } from "../domain/identity-access.js";
 import { resolveClinicWorkspaceRole } from "../domain/workspace-role.js";
+import {
+  issueStaffSessionResumeToken,
+  hashStaffSessionResumeToken,
+  readStaffSessionCookie,
+  requestUsesHttps,
+  serializeStaffSessionCookie,
+} from "../domain/staff-session-cookie.js";
 import { AppError } from "../errors.js";
 import type { AuthorizationService } from "../ports/authorization-service.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
@@ -126,8 +133,46 @@ function requestContext(request: FastifyRequest): ResourceScope {
 function sessionWorkspacePayload(
   principal: AuthenticatedPrincipal,
   context: ResourceScope,
-): { workspaceRole: ReturnType<typeof resolveClinicWorkspaceRole> } {
-  return { workspaceRole: resolveClinicWorkspaceRole(principal, context) };
+): {
+  workspaceRole: ReturnType<typeof resolveClinicWorkspaceRole>;
+  tenantId: string;
+  clinicId: string;
+  operatorDisplayName?: string;
+} {
+  const operatorDisplayName = principal.displayName?.trim();
+  return {
+    workspaceRole: resolveClinicWorkspaceRole(principal, context),
+    tenantId: context.tenantId,
+    clinicId: context.clinicId,
+    ...(operatorDisplayName ? { operatorDisplayName } : {}),
+  };
+}
+
+async function findCurrentStaffSession(
+  request: FastifyRequest,
+  principal: AuthenticatedPrincipal,
+  context: ResourceScope,
+  repository: StaffIdentityLifecycleRepository,
+) {
+  const cookieToken = readStaffSessionCookie(request.headers.cookie);
+  if (cookieToken) {
+    const byCookie = await repository.findSessionByResumeTokenHash({
+      tenantId: context.tenantId,
+      clinicId: context.clinicId,
+      resumeTokenHash: hashStaffSessionResumeToken(cookieToken),
+    });
+    if (byCookie && byCookie.subjectId === principal.id) {
+      return byCookie;
+    }
+  }
+  if (principal.authenticationIssuer && principal.authenticationSessionId) {
+    return repository.findSessionByIdentitySessionHash({
+      tenantId: context.tenantId,
+      clinicId: context.clinicId,
+      identitySessionHash: principalSessionHash(principal),
+    });
+  }
+  return undefined;
 }
 
 function principalSessionHash(principal: AuthenticatedPrincipal): string {
@@ -487,7 +532,7 @@ export function registerStaffIdentityRoutes(
     };
   });
 
-  app.post("/v1/staff-identity/sessions", async (request) => {
+  app.post("/v1/staff-identity/sessions", async (request, reply) => {
     const { context, principal } = await resolveAuthorizedContext(
       request,
       options,
@@ -568,6 +613,7 @@ export function registerStaffIdentityRoutes(
       principal.authenticationExpiresAt.getTime() < maximumExpiry.getTime()
         ? principal.authenticationExpiresAt
         : maximumExpiry;
+    const resume = issueStaffSessionResumeToken();
     let session;
     try {
       session = await repository.registerSession({
@@ -575,6 +621,7 @@ export function registerStaffIdentityRoutes(
         clinicId: context.clinicId,
         subjectId: principal.id,
         identitySessionHash: principalSessionHash(principal),
+        resumeTokenHash: resume.tokenHash,
         expiresAt,
         mfaVerifiedAt,
         correlationId: request.id,
@@ -590,6 +637,15 @@ export function registerStaffIdentityRoutes(
       }
       throw error;
     }
+    reply.header(
+      "Set-Cookie",
+      serializeStaffSessionCookie({
+        token: resume.token,
+        expiresAt: session.expiresAt,
+        secure: requestUsesHttps(request),
+        now: issuedAt,
+      }),
+    );
     return {
       data: {
         sessionId: session.id,
@@ -611,11 +667,12 @@ export function registerStaffIdentityRoutes(
       "STAFF_IDENTITY_REPOSITORY_UNCONFIGURED",
       "员工身份数据源尚未配置。",
     );
-    const session = await repository.findSessionByIdentitySessionHash({
-      tenantId: context.tenantId,
-      clinicId: context.clinicId,
-      identitySessionHash: principalSessionHash(principal),
-    });
+    const session = await findCurrentStaffSession(
+      request,
+      principal,
+      context,
+      repository,
+    );
     if (!session || session.subjectId !== principal.id) {
       throw new AppError(
         401,
@@ -705,57 +762,69 @@ export function registerStaffIdentityRoutes(
     };
   });
 
-  app.post("/v1/staff-identity/sessions/current/revoke", async (request) => {
-    const { context, principal } = await resolveAuthorizedContext(
-      request,
-      options,
-      authorizationActionIds.STAFF_SESSION_SELF_REVOKE,
-    );
-    const repository = requireConfigured(
-      options.staffIdentityRepository,
-      "STAFF_IDENTITY_REPOSITORY_UNCONFIGURED",
-      "员工身份数据源尚未配置。",
-    );
-    const session = await repository.findSessionByIdentitySessionHash({
-      tenantId: context.tenantId,
-      clinicId: context.clinicId,
-      identitySessionHash: principalSessionHash(principal),
-    });
-    if (!session || session.subjectId !== principal.id) {
-      throw new AppError(
-        401,
-        "SESSION_NOT_FOUND",
-        "当前会话不存在或不属于当前员工。",
-        false,
+  app.post(
+    "/v1/staff-identity/sessions/current/revoke",
+    async (request, reply) => {
+      const { context, principal } = await resolveAuthorizedContext(
+        request,
+        options,
+        authorizationActionIds.STAFF_SESSION_SELF_REVOKE,
       );
-    }
-    let revoked;
-    try {
-      revoked = await repository.revokeSessionWithAudit({
-        sessionId: session.id,
-        tenantId: context.tenantId,
-        clinicId: context.clinicId,
-        revokedAt: (options.now ?? (() => new Date()))(),
-        reason: "SELF_LOGOUT",
-        revokedBy: principal.id,
-        correlationId: request.id,
-      });
-    } catch (error) {
-      if (error instanceof StaffIdentityAuditWriteError) {
+      const repository = requireConfigured(
+        options.staffIdentityRepository,
+        "STAFF_IDENTITY_REPOSITORY_UNCONFIGURED",
+        "员工身份数据源尚未配置。",
+      );
+      const session = await findCurrentStaffSession(
+        request,
+        principal,
+        context,
+        repository,
+      );
+      if (!session || session.subjectId !== principal.id) {
         throw new AppError(
-          503,
-          "AUDIT_WRITE_FAILED",
-          "退出审计写入失败，会话未撤销；请重试或联系管理员。",
-          true,
+          401,
+          "SESSION_NOT_FOUND",
+          "当前会话不存在或不属于当前员工。",
+          false,
         );
       }
-      throw error;
-    }
-    return {
-      data: { sessionId: revoked.id, status: "REVOKED" as const },
-      correlationId: request.id,
-    };
-  });
+      let revoked;
+      try {
+        revoked = await repository.revokeSessionWithAudit({
+          sessionId: session.id,
+          tenantId: context.tenantId,
+          clinicId: context.clinicId,
+          revokedAt: (options.now ?? (() => new Date()))(),
+          reason: "SELF_LOGOUT",
+          revokedBy: principal.id,
+          correlationId: request.id,
+        });
+      } catch (error) {
+        if (error instanceof StaffIdentityAuditWriteError) {
+          throw new AppError(
+            503,
+            "AUDIT_WRITE_FAILED",
+            "退出审计写入失败，会话未撤销；请重试或联系管理员。",
+            true,
+          );
+        }
+        throw error;
+      }
+      reply.header(
+        "Set-Cookie",
+        serializeStaffSessionCookie({
+          token: null,
+          expiresAt: (options.now ?? (() => new Date()))(),
+          secure: requestUsesHttps(request),
+        }),
+      );
+      return {
+        data: { sessionId: revoked.id, status: "REVOKED" as const },
+        correlationId: request.id,
+      };
+    },
+  );
 
   app.post("/v1/staff-identity/clinics/onboard", async (request) => {
     const context = requestContext(request);

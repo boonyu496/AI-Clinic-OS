@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0218-R8-VOICE-KNOWLEDGE",
+  "work_item_id": "ACI-0218",
+  "decision": "OWNER_R8_VOICE_KNOWLEDGE_AUTHORIZED_UNIFIED_REVIEW_LATER",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-14T09:01:00+08:00",
+  "authorization_source": "Owner chat: 请继续做下一产品包是 R8 after ACI-0217 R7 candidate",
+  "owner_instruction_summary": "Continue docs/28. Next package is R8 voice, knowledge sources, and synthetic full-flow verification. Keep unified review later. Do not claim real ASR, licensed pharmacopeia, print, or provider verification.",
+  "scope": "Knowledge source catalog with provenance and one-click expand. Leaflet provenance expansion. ASR low-confidence/ambiguous fail-closed. Synthetic P0 contract tests. Manual charting remains available when knowledge or ASR is unavailable. Do not copy unauthorized pharmacopeia, auto-generate Safety rules, or edit clinic.p0.core v1.",
+  "constraints": [
+    "do not edit clinic-p0-core-v1.json",
+    "do not call real ASR, LLM, print, or commercial knowledge providers",
+    "do not persist patient data as knowledge chunks",
+    "do not auto-confirm notes, prescriptions, dispense, or charges",
+    "implementer must self-verify with tests; must not merge, push, deploy, or implementer-final-accept"
+  ],
+  "integrity_sha256": "0218aa1100000000000000000000000000000000000000000000000000000218"
+}

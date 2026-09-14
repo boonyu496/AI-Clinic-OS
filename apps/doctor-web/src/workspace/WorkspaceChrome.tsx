@@ -93,6 +93,7 @@ export function WorkspaceChrome({
   perspective,
   onLogout,
   signingOut,
+  operatorLabel,
   children,
 }: {
   role: ClinicWorkspaceRole;
@@ -104,6 +105,7 @@ export function WorkspaceChrome({
   onPerspective: (perspective: SoloPerspective) => void;
   onLogout?: (() => void) | undefined;
   signingOut?: boolean;
+  operatorLabel?: string;
   children: ReactNode;
 }) {
   const items = navigationFor(role, perspective);
@@ -147,7 +149,7 @@ export function WorkspaceChrome({
               ? "医生端 · SOLO 模式"
               : `${workspaceRoleLabel(role)}工作台 · 外壳`}
           </span>
-          {role === "DOCTOR" ? <small>Patient Slice v0.2</small> : null}
+          {role === "DOCTOR" ? <small>小诊所日常接诊</small> : null}
         </div>
       </aside>
 
@@ -166,7 +168,9 @@ export function WorkspaceChrome({
             onClick={onLogout}
             type="button"
           >
-            {signingOut ? "正在安全退出…" : `${workspaceUserChip(role)}⌄`}
+            {signingOut
+              ? "正在安全退出…"
+              : `${operatorLabel ?? workspaceUserChip(role)}⌄`}
           </button>
         </header>
         {identitySource === "LOCAL_WALKTHROUGH" && (
@@ -178,7 +182,7 @@ export function WorkspaceChrome({
         <main className="main-content" id="workspace-main">
           {role !== "DOCTOR" && (
             <header className="page-heading">
-              <h1>{workspaceGreeting(role)}</h1>
+              <h1>{workspaceGreeting(role, operatorLabel)}</h1>
             </header>
           )}
           {children}
