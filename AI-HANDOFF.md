@@ -2408,3 +2408,43 @@
 - 阻塞或剩余风险：真实讯飞/LLM 云上 Provider 调用、现场物理麦克风/打印机 E2E 走查、生产 KMS 硬件与正式临床试点仍按交付计划 13.1/13.2 节门禁保持限制；未执行远程 push 或生产部署。
 - 下一步明确动作：在岗锁已释放为 `FREE`。后续可由所有者在合成预览站验证平台管理员及接诊流程，或按计划推进后续任务（如 U0 多药/dirty/版本定向修复或云端合成环境验证）。
 - 建议技能：review-security、build-web-apps:frontend-testing-debugging、playwright。
+
+## 2026-09-14 18:08 +08:00｜antigravity@host｜合成预览站部署与端到端体验验证完成
+
+- 执行 AI 身份：antigravity@host；状态：`TESTED / INTEGRATION-VERIFIED (synthetic preview host & e2e browser walkthrough)`。
+- 任务目标：响应所有者显式指令「执行发布至合成预览站 https://clinic-preview.boonai.cn/ 体验验证」，将包含 ACI-0219～0225 完整复核与合入成果的最新前端静态产物构建并部署至临床测试机预览站（82.156.85.60:51400），通过公网 HTTP/API 检查与 Playwright 驱动真实浏览器子代理执行端到端接诊体验验证。
+- 完成结果：
+  1. 前端静态构建：`@ai-clinic/doctor-web build` 成功，生成资源 `index-Ch1tX0io.js` (AA634F5559...) 与 `index-BhpgNQdi.css` (D8908BAD64...)；
+  2. 部署与切换：在临床测试机创建 `/opt/clinic-preview/releases/v2-main-c9fc64d-20260914/site`，SCP 上传静态产物，设置 `chown -R www:www` 与 `chmod -R 755`，原子切换软链 `/opt/clinic-preview/current`；
+  3. 公网及健康检查：
+     - `https://clinic-preview.boonai.cn/` 返回 HTTP 200，HTML 正常引用最新资源；
+     - `/api/health/live` 返回 `{"service":"clinic-integration","status":"ok","version":"0.2.0",...}`；
+     - `/api/health/ready` 返回全部就绪状态（`clinicalPlatform`、`identityRuntime`、`erpPlatform`、`clinicalWriteStores`、`patientConfirmation`、`todayBoard` 全部为 ok/configured/production_verified）；
+  4. 浏览器真实端到端走查与录屏：
+     - 访问 `https://clinic-preview.boonai.cn/` 并以合成医生凭据成功登录；
+     - 走查 03 门诊看板与快速接诊（今日就诊、直接接诊入口）；
+     - 验证患者检索与人工确认门禁（`quick_visit_patient_search`，确认前禁止自动合流）；
+     - 进入接诊创建 Encounter，填报主诉/现病史并保存草稿版本 1；
+     - 体验并验证医师显式确认正式病历流程（`确认正式病历`），状态成功流转为 `正式病历已确认 （本接诊）。当前版本：1`；
+     - 体验步骤 3 处方签署流程，验证诊所药品目录检索及 Safety Engine 事实快照确定性安全检查机制（过敏、禁忌、配伍禁忌均由服务端事实驱动）；
+     - 生成完整会话录屏视频 `preview_e2e_walkthrough_1789377446860.webp` 及系列实屏截图。
+- 变更文件：
+  - `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`（更新当前前端 release 软链指针至 `v2-main-c9fc64d-20260914`）；
+  - `AI-ONDUTY.md`（释放在岗锁为 `FREE`）；
+  - `AI-HANDOFF.md`（追加本次部署与公网体验验证记录）；
+  - `C:\Temp\ai-clinic-os-handoff.md`（同步更新快照）。
+- 实际检查及结果：
+  - 远端目录与权限：`/opt/clinic-preview/current` 软链目标验证无误，Nginx 服务正常；
+  - 公网 curl Header/Body/Health 检查全部 PASS；
+  - 真实浏览器子代理走查全部 PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 仅发布静态前端产物至受控合成预览站点；未修改生产 DNS；未接入未经授权的网络；未处理真实患者数据；
+  - 坚持 Medplum/ERPNext 数据单一事实源、医师显式确认、草稿隔离与确定性安全检查规则。
+- 阻塞或剩余风险：
+  - 生产环境真实部署与真实硬件设备接入按交付计划保持锁定；
+  - 现场物理打印机/真实物理麦克风外设需待物理环境联调；
+  - 真实 LLM/讯飞云端 API 需由管理员在后台配置凭据后联调。
+- 下一步明确动作：
+  - 释放在岗锁为 `FREE`；
+  - 后续可按计划开展后续优化（如 `docs/29-DOCTOR-WORKSPACE-UX-OPTIMIZATION-PLAN.md` 规划的 U0 多药/dirty/版本定向修复）或云端全链路联调。
+- 建议技能：review-security、frontend-testing-debugging、playwright。
