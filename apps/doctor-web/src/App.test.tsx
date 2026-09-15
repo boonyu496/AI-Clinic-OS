@@ -3408,6 +3408,69 @@ describe("Today task board", () => {
     expect(confirm).toHaveBeenCalledWith(prompt);
     expect(onOpenQuickVisit).not.toHaveBeenCalled();
   });
+
+  it("binds V4 visit chrome to real facts instead of decorative demo content", async () => {
+    const fetchMock = workspaceAndNoteFetch({
+      patient: {
+        id: "patient-7",
+        displayName: "张三",
+        gender: "male",
+        birthDate: "1980-02-03",
+        patientNumber: "MRN-7",
+        identityConfirmation: "recorded",
+      },
+      currentEncounter: {
+        id: "encounter-current",
+        patientId: "patient-7",
+        status: "in-progress",
+        startedAt: "2026-08-19T01:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    });
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
+
+    render(
+      <DoctorWorkspacePanel
+        encounter={{
+          id: "encounter-current",
+          patientId: "patient-7",
+          status: "in-progress",
+          startedAt: "2026-08-19T01:00:00.000Z",
+        }}
+      />,
+    );
+
+    expect(await screen.findByText("未建立已确认生命体征")).toBeInTheDocument();
+    expect(screen.queryByText("132/85")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("盐酸氨溴索口服溶液 (100ml:0.3g)"),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText("全部检测通过 (3/3)")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("云端实时同步 · 草稿就绪"),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getAllByText("未评估或未完成，不会显示安全通过").length,
+    ).toBeGreaterThan(0);
+    expect(screen.getByLabelText("查体 / 客观检查")).toBeInTheDocument();
+    expect(
+      screen.getByLabelText("诊断评估（草稿，非正式诊断确认）"),
+    ).toBeInTheDocument();
+
+    await waitFor(() =>
+      expect(screen.getByLabelText("查体 / 客观检查")).not.toBeDisabled(),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "＋ 一键填常规阴性" }));
+    expect(screen.getByLabelText("查体 / 客观检查")).toHaveValue(
+      "咽部充血(-)，双肺呼吸音清，未闻及干湿性啰音，心律齐，腹软无压痛。",
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "前往处方开立" }));
+    expect(screen.getByText("当前接诊处方")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "前往药品目录检索" }));
+    expect(screen.getByLabelText("检索本诊所药品目录")).toBeInTheDocument();
+  });
 });
 
 describe("Doctor Web login and patient-search accessibility", () => {

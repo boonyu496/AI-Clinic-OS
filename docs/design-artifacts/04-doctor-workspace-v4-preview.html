@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>医生工作台 V4 纯净黄金版 · 高对比度满幅设计预览</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0b1320;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+    header {
+      width: 100%;
+      max-width: 1920px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      background: #152238;
+      padding: 14px 24px;
+      border-radius: 10px;
+      border: 1px solid #283953;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    h1 { font-size: 17px; font-weight: 700; color: #38bdf8; display: flex; align-items: center; gap: 10px; }
+    .badge {
+      background: #065f46;
+      color: #34d399;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .badge-dark {
+      background: #042f2e;
+      color: #2dd4bf;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      border: 1px solid #14b8a6;
+    }
+    .actions { display: flex; gap: 12px; }
+    button {
+      background: #057d78;
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button:hover { background: #046561; transform: translateY(-1px); }
+    button.secondary {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #475569;
+    }
+    button.secondary:hover { background: #334155; }
+    .canvas-container {
+      width: 100%;
+      max-width: 1920px;
+      background: #E2EBEA;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.45);
+      border: 1.5px solid #24354d;
+    }
+    svg { display: block; width: 100%; height: auto; }
+    .specs-grid {
+      width: 100%;
+      max-width: 1920px;
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .spec-card {
+      background: #152238;
+      padding: 16px 20px;
+      border-radius: 10px;
+      border: 1px solid #283953;
+    }
+    .spec-title { font-size: 13px; font-weight: 700; color: #38bdf8; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .spec-val { font-size: 14px; font-weight: 700; color: #f1f5f9; }
+    .spec-desc { font-size: 12px; color: #94a3b8; margin-top: 5px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>04 医生接诊 · V4 纯净黄金版 <span class="badge-dark">深墨青重心沉稳版</span> <span class="badge">1920 宽屏满幅无空隙</span></h1>
+      <p style="font-size: 13px; color: #94a3b8; margin-top: 6px;">
+        左侧 220px 深墨青重力导航栏（彻底告别左轻飘浮）· #E2EBEA 温润青灰底色 · 纯白卡片分区分色 · 处方三维大检查闭环 · 独立收费流转
+      </p>
+    </div>
+    <div class="actions">
+      <button class="secondary" onclick="navigator.clipboard.readText().then(t=>alert('剪贴板已载入最新矢量 SVG，可直接在 Figma 中按 Ctrl+V 粘贴！'))">已复制到系统剪贴板 (可直接在 Figma 按 Ctrl+V)</button>
+      <button onclick="window.open('04-doctor-workspace-v4-golden.svg')">查看原始矢量 SVG</button>
+    </div>
+  </header>
+
+  <main class="canvas-container">
+    <object data="04-doctor-workspace-v4-golden.svg?v=20260915_1551" type="image/svg+xml" style="width: 100%; display: block;"></object>
+  </main>
+
+  <footer class="specs-grid">
+    <div class="spec-card">
+      <div class="spec-title"><span>🛡️</span> 左侧主导航栏（视觉稳重）</div>
+      <div class="spec-val">深墨青黑渐变 (#061D22 ~ #020D10)</div>
+      <div class="spec-desc">加宽至 220px，配高饱和翡翠发光激活态与医生在线状态卡，稳稳压住左侧视觉重心，彻底告别左轻飘浮。</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-title"><span>🎨</span> 全局对比度与分区分色</div>
+      <div class="spec-val">#E2EBEA 底色 + 纯白立体实体卡</div>
+      <div class="spec-desc">主病历输入与处方表格边界坚挺，右侧 AI录音(紫)、AI推荐(绿)、历史处方(琥珀)色彩独立鲜明。</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-title"><span>✅</span> 处方用药三大维度大检查</div>
+      <div class="spec-val">配伍冲突 · 用量疗程 · 药房库存</div>
+      <div class="spec-desc">全绿终审通过面板，规避青霉素过敏，抗生素疗程合规，药房 24盒/48盒 实时在库保障，绝不假拦截。</div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-title"><span>🚀</span> 临床高效交互与解耦</div>
+      <div class="spec-val">病历处方同屏联动 + 独立收费流转</div>
+      <div class="spec-desc">开方抬头即见诊断，AI用药一键注入左侧；接诊完毕单键流转，收费发药解耦为独立看板，各司其职。</div>
+    </div>
+  </footer>
+</body>
+</html>

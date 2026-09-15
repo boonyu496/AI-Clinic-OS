@@ -34,6 +34,7 @@ import {
   type DispenseWorkflowDisplayState,
   type PrescriptionWorkflowDisplayState,
 } from "./workspace/ui-helpers";
+import type { PrescriptionSafetyView } from "./workspace/visit-v4-status";
 import {
   frequentCatalogPins,
   mergeCopiedHistoryLines,
@@ -375,6 +376,7 @@ export function PrescriptionPanel({
   onContinueToBilling,
   onDirtyChange,
   onDispenseState,
+  onSafetyChange,
   onWorkflowState,
 }: {
   encounterId: string;
@@ -383,6 +385,7 @@ export function PrescriptionPanel({
   onContinueToBilling?: () => void;
   onDirtyChange?: (dirty: boolean) => void;
   onDispenseState?: (state: DispenseWorkflowDisplayState) => void;
+  onSafetyChange?: (state: PrescriptionSafetyView) => void;
   onWorkflowState?: (state: PrescriptionWorkflowDisplayState) => void;
 }) {
   return (
@@ -393,6 +396,7 @@ export function PrescriptionPanel({
       {...(onContinueToBilling ? { onContinueToBilling } : {})}
       {...(onDirtyChange ? { onDirtyChange } : {})}
       {...(onDispenseState ? { onDispenseState } : {})}
+      {...(onSafetyChange ? { onSafetyChange } : {})}
       {...(onWorkflowState ? { onWorkflowState } : {})}
     />
   );
@@ -405,6 +409,7 @@ function PrescriptionWorkspace({
   onContinueToBilling,
   onDirtyChange,
   onDispenseState,
+  onSafetyChange,
   onWorkflowState,
 }: {
   encounterId: string;
@@ -413,6 +418,7 @@ function PrescriptionWorkspace({
   onContinueToBilling?: () => void;
   onDirtyChange?: (state: boolean) => void;
   onDispenseState?: (state: DispenseWorkflowDisplayState) => void;
+  onSafetyChange?: (state: PrescriptionSafetyView) => void;
   onWorkflowState?: (state: PrescriptionWorkflowDisplayState) => void;
 }) {
   const isPrescribe = mode === "prescribe";
@@ -673,6 +679,15 @@ function PrescriptionWorkspace({
   useEffect(() => {
     onDirtyChange?.(isPrescribe && dirty && !signed);
   }, [dirty, isPrescribe, onDirtyChange, signed]);
+
+  useEffect(() => {
+    onSafetyChange?.({
+      ...(evaluation ? { evaluation } : {}),
+      ...(snapshot ? { snapshot } : {}),
+      unavailable: safetyUnavailable,
+      dirty,
+    });
+  }, [dirty, evaluation, onSafetyChange, safetyUnavailable, snapshot]);
   const frequentPins = frequentCatalogPins(historySources);
   const canSave =
     !signed &&
@@ -1137,7 +1152,11 @@ function PrescriptionWorkspace({
       ) : null}
       {isPrescribe && !signed ? (
         <>
-          <section className="prescription-reuse" aria-label="常用药与历史复用">
+          <section
+            className="prescription-reuse"
+            aria-label="常用药与历史复用"
+            id="visit-prescription-reuse"
+          >
             <p>
               常用药只填药品身份。历史复制生成待审核草稿。受控诊所模板尚未启用，不会自动配治疗套餐。
             </p>
@@ -1196,7 +1215,7 @@ function PrescriptionWorkspace({
             </p>
             {reuseSourceLabel ? <p role="status">{reuseSourceLabel}</p> : null}
           </section>
-          <div className="drug-search">
+          <div className="drug-search" id="visit-drug-search">
             <label className="drug-search__field">
               检索本诊所药品目录
               <input
