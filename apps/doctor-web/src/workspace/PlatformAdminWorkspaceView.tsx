@@ -1,10 +1,13 @@
 import { Card, StatusBadge } from "@ai-clinic/ui";
+import { useEffect, useState } from "react";
 import { PlatformProviderSecretsPanel } from "../AppPlatformProviderSecretsPanel";
+import {
+  getPlatformTenantClinics,
+  type PlatformClinicRecord,
+} from "../api/clinic-api";
 import type { ClinicalReadiness } from "./ui-helpers";
 import type { WorkspaceNavItem } from "./workspace-model";
 import { FoundationStatus } from "./clinical-readiness";
-import { useState } from "react";
-import type { PlatformClinicRecord } from "../api/clinic-api";
 import { PlatformClinicDirectoryPanel } from "./PlatformClinicDirectoryPanel";
 
 export function PlatformAdminWorkspaceView({
@@ -15,6 +18,32 @@ export function PlatformAdminWorkspaceView({
   readiness: ClinicalReadiness;
 }) {
   const [selectedClinic, setSelectedClinic] = useState<PlatformClinicRecord>();
+
+  useEffect(() => {
+    let cancelled = false;
+    void getPlatformTenantClinics()
+      .then((clinics) => {
+        if (cancelled || clinics.length === 0) return;
+        setSelectedClinic((current) => {
+          if (current) {
+            const refreshed = clinics.find(
+              (clinic) =>
+                clinic.tenantId === current.tenantId &&
+                clinic.clinicId === current.clinicId,
+            );
+            if (refreshed) return refreshed;
+          }
+          return clinics[0];
+        });
+      })
+      .catch(() => {
+        // Directory and secrets panels surface the same clinic-catalog error.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   if (activeNav === "诊所管理") {
     return (
       <PlatformClinicDirectoryPanel
@@ -27,6 +56,7 @@ export function PlatformAdminWorkspaceView({
     return (
       <PlatformProviderSecretsPanel
         {...(selectedClinic ? { selectedClinic } : {})}
+        onClinicChange={setSelectedClinic}
       />
     );
   }

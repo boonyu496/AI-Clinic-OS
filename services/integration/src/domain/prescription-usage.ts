@@ -1,10 +1,8 @@
 import { z } from "zod";
 import type { DrugCatalogItem } from "./drug-catalog.js";
-import {
-  clinicalDispensingUnits,
-  clinicalStrengthUnits,
-  type ClinicalDispensingUnit,
-  type ClinicalStrengthUnit,
+import type {
+  ClinicalDispensingUnit,
+  ClinicalStrengthUnit,
 } from "./drug-dose.js";
 import {
   prescriptionFrequencies,
@@ -37,14 +35,15 @@ export const prescriptionFrequencyLabels: Record<
   q8h: "每8小时一次",
 };
 
-export const clinicalStrengthUnitLabels: Record<ClinicalStrengthUnit, string> = {
-  mg: "毫克",
-  mcg: "微克",
-  g: "克",
-  mL: "毫升",
-  IU: "国际单位",
-  unit: "单位",
-};
+export const clinicalStrengthUnitLabels: Record<ClinicalStrengthUnit, string> =
+  {
+    mg: "毫克",
+    mcg: "微克",
+    g: "克",
+    mL: "毫升",
+    IU: "国际单位",
+    unit: "单位",
+  };
 
 export const clinicalDispensingUnitLabels: Record<
   ClinicalDispensingUnit,
@@ -176,7 +175,6 @@ export function bindCatalogItemToPrescriptionLine(input: {
 }
 
 export function catalogPrefillFromDoseProfile(catalog: DrugCatalogItem): {
-  doseAmount?: string;
   doseUnit?: ClinicalStrengthUnit;
   dispensingUnit?: ClinicalDispensingUnit;
 } {
@@ -184,7 +182,6 @@ export function catalogPrefillFromDoseProfile(catalog: DrugCatalogItem): {
     return {};
   }
   return {
-    doseAmount: catalog.doseProfile.strengthAmount,
     doseUnit: catalog.doseProfile.strengthUnit,
     dispensingUnit: catalog.doseProfile.dispensingUnit,
   };

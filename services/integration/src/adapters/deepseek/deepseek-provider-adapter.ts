@@ -27,6 +27,14 @@ export interface DeepSeekProviderAdapterOptions {
   fetchImplementation?: typeof fetch;
 }
 
+export function deepSeekChatCompletionsUrl(baseUrl: string): string {
+  const normalized = baseUrl.trim().replace(/\/+$/u, "");
+  if (normalized.endsWith("/chat/completions")) {
+    return normalized;
+  }
+  return `${normalized}/chat/completions`;
+}
+
 export class DeepSeekProviderAdapter implements AiProvider {
   private readonly fetchImplementation: typeof fetch;
 
@@ -41,7 +49,7 @@ export class DeepSeekProviderAdapter implements AiProvider {
     let response: Response;
     try {
       response = await this.fetchImplementation(
-        new URL("/chat/completions", this.options.baseUrl),
+        deepSeekChatCompletionsUrl(this.options.baseUrl),
         {
           method: "POST",
           headers: {

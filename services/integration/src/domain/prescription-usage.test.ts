@@ -92,7 +92,7 @@ describe("prescription usage", () => {
     ).toThrow(/已停用或归档/);
   });
 
-  it("prefills dose units from catalog only when a dose profile exists", () => {
+  it("prefills only catalog units from a dose profile and never copies strength into doseAmount", () => {
     expect(catalogPrefillFromDoseProfile(catalog())).toEqual({});
     expect(
       catalogPrefillFromDoseProfile(
@@ -105,7 +105,6 @@ describe("prescription usage", () => {
         }),
       ),
     ).toEqual({
-      doseAmount: "250",
       doseUnit: "mg",
       dispensingUnit: "capsule",
     });

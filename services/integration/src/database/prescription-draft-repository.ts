@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import type {
   BoundSafetyEvaluation,
+  PrescriptionCopiedFrom,
   PrescriptionDraft,
   PrescriptionLineInput,
   PrescriptionDraftStatus,
@@ -38,6 +39,7 @@ interface PrescriptionDraftRow {
   content_hash: string;
   source_type: PrescriptionSourceType;
   original_ai_snapshot_hash: string | null;
+  copied_from_json: PrescriptionCopiedFrom | string | null;
   safety_overall_outcome: BoundSafetyEvaluation["overallOutcome"] | null;
   safety_content_hash: string | null;
   safety_result_hash: string | null;
@@ -58,7 +60,7 @@ interface PrescriptionDraftRow {
 
 const RETURNING_COLUMNS = `
   id, encounter_id, patient_id, status, version, author_id, lines_json,
-  content_hash, source_type, original_ai_snapshot_hash, safety_overall_outcome,
+  content_hash, source_type, original_ai_snapshot_hash, copied_from_json, safety_overall_outcome,
   safety_content_hash, safety_result_hash, safety_rule_pack_id,
   safety_rule_pack_version, safety_rule_pack_content_hash, safety_evaluated_at,
   safety_snapshot_hash, safety_snapshot_json,
@@ -129,6 +131,11 @@ function toDraft(row: PrescriptionDraftRow): PrescriptionDraft {
       updatedAt: asIso(row.updated_at),
       ...(row.original_ai_snapshot_hash
         ? { originalAiSnapshotHash: row.original_ai_snapshot_hash }
+        : {}),
+      ...(row.copied_from_json
+        ? {
+            copiedFrom: parseJson<PrescriptionCopiedFrom>(row.copied_from_json),
+          }
         : {}),
     },
     ...(boundSafety ? { boundSafety } : {}),
@@ -217,6 +224,10 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
         const nextOriginalAiSnapshotHash =
           current.original_ai_snapshot_hash ??
           (sourceType === "AI_GENERATED" ? contentHash : null);
+        const copiedFromSpecified = draft.copiedFrom !== undefined;
+        const copiedFromJson = draft.copiedFrom
+          ? JSON.stringify(draft.copiedFrom)
+          : null;
         const updated = await tx.query<PrescriptionDraftRow>(
           `UPDATE prescription_draft
            SET patient_id = $4, status = $5, version = version + 1, author_id = $6,
@@ -229,6 +240,7 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
                decline_reason_code = NULL, decline_reason_detail = NULL,
                sign_acknowledgment_code = NULL, sign_acknowledgment_text = NULL,
                idempotency_key_hash = $11, last_correlation_id = $12,
+               copied_from_json = CASE WHEN $14 THEN $13::jsonb ELSE copied_from_json END,
                updated_at = CURRENT_TIMESTAMP
            WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3
            RETURNING ${RETURNING_COLUMNS}`,
@@ -245,6 +257,8 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
             nextOriginalAiSnapshotHash,
             idempotencyHash,
             input.correlationId,
+            copiedFromJson,
+            copiedFromSpecified,
           ],
         );
         return toDraft(updated.rows[0]!);
@@ -254,9 +268,10 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
         `INSERT INTO prescription_draft (
            id, tenant_id, clinic_id, encounter_id, patient_id, status, version,
            author_id, lines_json, content_hash, source_type,
-           original_ai_snapshot_hash, idempotency_key_hash, last_correlation_id
+           original_ai_snapshot_hash, idempotency_key_hash, last_correlation_id,
+           copied_from_json
          ) VALUES (
-           $1, $2, $3, $4, $5, $6, 1, $7, $8::jsonb, $9, $10, $11, $12, $13
+           $1, $2, $3, $4, $5, $6, 1, $7, $8::jsonb, $9, $10, $11, $12, $13, $14::jsonb
          )
          RETURNING ${RETURNING_COLUMNS}`,
         [
@@ -273,6 +288,7 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
           sourceType === "AI_GENERATED" ? contentHash : null,
           idempotencyHash,
           input.correlationId,
+          draft.copiedFrom ? JSON.stringify(draft.copiedFrom) : null,
         ],
       );
       return toDraft(created.rows[0]!);

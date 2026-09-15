@@ -313,8 +313,26 @@ export function buildApp(options: BuildAppOptions = {}) {
     }
 
     if (error instanceof AppError) {
+      const cause =
+        error.cause !== undefined
+          ? sanitizeUnexpectedError(error.cause)
+          : undefined;
+      const causeCode =
+        error.cause &&
+        typeof error.cause === "object" &&
+        "code" in error.cause &&
+        typeof error.cause.code === "string"
+          ? error.cause.code
+          : undefined;
       request.log.warn(
-        { correlationId: request.id, errorCode: error.code },
+        {
+          correlationId: request.id,
+          errorCode: error.code,
+          ...(cause
+            ? { causeName: cause.errorName, causeMessage: cause.errorMessage }
+            : {}),
+          ...(causeCode ? { causeCode } : {}),
+        },
         "Handled application error",
       );
       await reply.status(error.statusCode).send({

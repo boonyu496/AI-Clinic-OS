@@ -45,3 +45,4 @@ secrets/
 tmp/
 temp/
 *.tmp
+.cursor/

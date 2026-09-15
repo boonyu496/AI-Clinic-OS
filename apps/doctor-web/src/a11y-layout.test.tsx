@@ -139,6 +139,28 @@ describe("Doctor Web accessibility layout contract", () => {
     expect(styles).toContain(".visit-vitals-grid");
     expect(styles).toContain(".visit-safety-list");
     expect(styles).toContain(".visit-rail__extras");
+    expect(styles).toContain(".visit-scribe-jump");
+    expect(styles).toContain(".scribe-capture-hint");
+    expect(styles).toContain(".scribe-timer");
+    expect(styles).toContain(".scribe-record-controls");
+    expect(styles).toContain(".scribe-record-action");
+    expect(styles).toContain(".scribe-card__toolbar");
+    expect(styles).toContain(".scribe-capture-stage");
+    expect(styles).toMatch(
+      /@media \(max-width: 480px\)[\s\S]*\.scribe-record-action/,
+    );
+    expect(styles).toMatch(
+      /@media \(min-width: 481px\)[\s\S]*\.scribe-card--desktop-hidden/,
+    );
+    expect(styles).toMatch(
+      /\.visit-workspace\s*\{[\s\S]*grid-template-areas:\s*"ai rail"/,
+    );
+    expect(styles).toMatch(
+      /@media \(max-width: 960px\)[\s\S]*grid-template-areas:\s*"ai"/,
+    );
+    expect(styles).toMatch(
+      /@media \(max-width: 480px\)[\s\S]*grid-template-areas:\s*"ai"/,
+    );
     expect(styles).toMatch(/\.visit-screen\s*\{[^}]*overflow:\s*hidden/m);
     expect(styles).toMatch(/\.visit-workspace\s*\{[^}]*overflow:\s*hidden/m);
   });

@@ -50,6 +50,7 @@ import { PostgresClinicalScribeRepository } from "./database/clinical-scribe-rep
 import { PostgresClinicalScribeTranscriptRepository } from "./database/clinical-scribe-transcript-repository.js";
 import { PostgresClinicalScribeAudioStorage } from "./database/clinical-scribe-audio-storage.js";
 import { CustodiedClinicalScribeProviderRuntime } from "./application/clinical-scribe-provider-runtime.js";
+import { CustodiedStructuredAiProvider } from "./application/custodied-structured-ai-provider.js";
 
 const environment = parseEnvironment(process.env);
 const clinicalGateway =
@@ -129,6 +130,7 @@ const clinicalScribeProviderRuntime =
         custody: providerSecretCustody,
         audioStorage: clinicalScribeAudioStorage,
         wrappingKeyHex: environment.PROVIDER_SECRET_ENCRYPTION_KEY_HEX,
+        timeoutMs: environment.AI_PROVIDER_TIMEOUT_MS,
         endpointPolicy: {
           allowedCustomHosts: environment.SCRIBE_PROVIDER_ALLOWED_HOSTS,
           allowTestHosts: environment.SCRIBE_PROVIDER_TEST_ENDPOINTS_ENABLED,
@@ -193,32 +195,47 @@ const constructionNoteDependencies =
       }
     : undefined;
 
-const aiDraftDependencies =
-  environment.DEVELOPMENT_CLINICAL_WRITES &&
-  clinicalWriteRuntime &&
-  databaseDependencies &&
-  environment.AI_SYNTHETIC_PROVIDER_ENABLED &&
-  environment.DEEPSEEK_API_KEY
-    ? (() => {
-        const repository = new PostgresAiDraftRepository(
-          databaseDependencies.database,
-          clinicalWriteRuntime.encounterNoteRepository,
-        );
-        const provider = new DeepSeekProviderAdapter({
-          apiKey: environment.DEEPSEEK_API_KEY,
-          baseUrl: environment.DEEPSEEK_BASE_URL,
-          timeoutMs: environment.AI_PROVIDER_TIMEOUT_MS,
-        });
-        return {
-          repository,
-          applicationService: new AiDraftApplicationService({
-            provider,
-            repository,
-            atomicApplyPort: repository,
-            model: environment.DEEPSEEK_MODEL,
-          }),
-        };
-      })()
+const aiDraftRepository =
+  clinicalWriteRuntime && databaseDependencies
+    ? new PostgresAiDraftRepository(
+        databaseDependencies.database,
+        clinicalWriteRuntime.encounterNoteRepository,
+      )
+    : undefined;
+const syntheticAiProvider =
+  environment.AI_SYNTHETIC_PROVIDER_ENABLED && environment.DEEPSEEK_API_KEY
+    ? new DeepSeekProviderAdapter({
+        apiKey: environment.DEEPSEEK_API_KEY,
+        baseUrl: environment.DEEPSEEK_BASE_URL,
+        timeoutMs: environment.AI_PROVIDER_TIMEOUT_MS,
+      })
+    : undefined;
+const custodiedAiProvider =
+  providerSecretCustody && environment.PROVIDER_SECRET_ENCRYPTION_KEY_HEX
+    ? new CustodiedStructuredAiProvider({
+        custody: providerSecretCustody,
+        wrappingKeyHex: environment.PROVIDER_SECRET_ENCRYPTION_KEY_HEX,
+        timeoutMs: environment.AI_PROVIDER_TIMEOUT_MS,
+        endpointPolicy: {
+          allowedCustomHosts: environment.SCRIBE_PROVIDER_ALLOWED_HOSTS,
+          allowTestHosts: environment.SCRIBE_PROVIDER_TEST_ENDPOINTS_ENABLED,
+        },
+      })
+    : undefined;
+const aiDraftApplicationService =
+  aiDraftRepository && (syntheticAiProvider || custodiedAiProvider)
+    ? new AiDraftApplicationService({
+        repository: aiDraftRepository,
+        atomicApplyPort: aiDraftRepository,
+        ...(syntheticAiProvider
+          ? {
+              provider: syntheticAiProvider,
+              model: environment.DEEPSEEK_MODEL,
+            }
+          : {
+              resolveProvider: (input) => custodiedAiProvider!.resolve(input),
+            }),
+      })
     : undefined;
 
 const billingProvider = new UnconfiguredBillingProvider();
@@ -439,12 +456,8 @@ const app = buildApp({
           patientConfirmationRuntime.patientConfirmationAuditRepository,
       }
     : {}),
-  ...(aiDraftDependencies
-    ? {
-        aiDraftRepository: aiDraftDependencies.repository,
-        aiDraftApplicationService: aiDraftDependencies.applicationService,
-      }
-    : {}),
+  ...(aiDraftRepository ? { aiDraftRepository } : {}),
+  ...(aiDraftApplicationService ? { aiDraftApplicationService } : {}),
 });
 
 const clinicalWriteReconciler =
@@ -515,7 +528,7 @@ async function reconcileClinicalScribeRetention(): Promise<void> {
         "Clinical scribe retention reconciliation completed",
       );
     }
-  } catch (error) {
+  } catch {
     app.log.error(
       {
         correlationId,

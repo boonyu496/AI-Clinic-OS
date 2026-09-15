@@ -36,6 +36,7 @@ export class CustodiedClinicalScribeProviderRuntime implements ClinicalScribePro
       audioStorage: ClinicalScribeAudioStorage;
       fetchImplementation?: typeof fetch;
       endpointPolicy?: ProviderEndpointPolicy;
+      timeoutMs?: number;
     },
   ) {}
 
@@ -116,6 +117,9 @@ export class CustodiedClinicalScribeProviderRuntime implements ClinicalScribePro
           : {}),
         ...(this.dependencies.fetchImplementation
           ? { fetchImplementation: this.dependencies.fetchImplementation }
+          : {}),
+        ...(this.dependencies.timeoutMs
+          ? { timeoutMs: this.dependencies.timeoutMs }
           : {}),
         ...(credential.payload.model
           ? { model: credential.payload.model }

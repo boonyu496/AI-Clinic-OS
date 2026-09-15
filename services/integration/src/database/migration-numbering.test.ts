@@ -28,7 +28,10 @@ describe("integration migration numbering", () => {
       "0015_create_prescription_safety_evaluation_audit.sql",
     );
     expect(names.filter((name) => name.includes("prescription_draft"))).toEqual(
-      ["0016_create_prescription_draft.sql"],
+      [
+        "0016_create_prescription_draft.sql",
+        "0041_prescription_draft_copied_from.sql",
+      ],
     );
     expect(names).toContain("0017_create_ops_today_task_projection.sql");
     expect(names).toContain("0022_create_billing_charge_and_stock_posting.sql");

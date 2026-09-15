@@ -61,9 +61,34 @@ describe("PostgresClinicalScribeRepository", () => {
     expect(db.query.mock.calls[0]?.[0]).toContain(
       "tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3",
     );
+    expect(db.query.mock.calls[0]?.[0]).toContain(
+      "WHEN status IN ('RECORDING', 'PAUSED') THEN 0",
+    );
     expect(db.query.mock.calls[1]?.[0]).toContain(
       "INSERT INTO clinical_scribe_audit_event",
     );
+  });
+
+  it("looks up a named session without writing a current-session view audit", async () => {
+    const db = database([{ rows: [row] }]);
+    const repository = new PostgresClinicalScribeRepository(db);
+    await expect(
+      repository.findScopedSession({
+        context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+        encounterId: "enc-1",
+        sessionId: row.id,
+        actor: { id: "doctor-1", role: "DOCTOR" },
+        correlationId: "corr-1",
+      }),
+    ).resolves.toMatchObject({ id: row.id, patientId: "patient-1" });
+    expect(db.query).toHaveBeenCalledTimes(1);
+    expect(db.query.mock.calls[0]?.[0]).toContain("AND id = $4");
+    expect(db.query.mock.calls[0]?.[1]).toEqual([
+      "tenant-a",
+      "clinic-a",
+      "enc-1",
+      row.id,
+    ]);
   });
 
   it("fails the transactional start when append-only audit fails", async () => {
@@ -124,6 +149,44 @@ describe("PostgresClinicalScribeRepository", () => {
       code: "CLINICAL_SCRIBE_VERSION_CONFLICT",
     });
     expect(db.query).toHaveBeenCalledTimes(2);
+  });
+
+  it("casts reused pause-update placeholders so Postgres can type $5 and $7", async () => {
+    const pausedRow = {
+      ...row,
+      status: "PAUSED" as const,
+      version: 2,
+      updated_at: new Date("2026-09-06T10:05:00.000Z"),
+    };
+    const db = database([
+      { rows: [] },
+      { rows: [row] },
+      { rows: [pausedRow] },
+      { rows: [] },
+    ]);
+    const repository = new PostgresClinicalScribeRepository(db);
+    await expect(
+      repository.transitionSession({
+        context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+        encounterId: "enc-1",
+        sessionId: row.id,
+        actor: { id: "doctor-1", role: "DOCTOR" },
+        action: "PAUSE",
+        expectedVersion: 1,
+        idempotencyKey: "pause-key-0001",
+        correlationId: "corr-1",
+        occurredAt: "2026-09-06T10:05:00.000Z",
+      }),
+    ).resolves.toMatchObject({
+      replayed: false,
+      session: { status: "PAUSED", version: 2 },
+    });
+    const updateSql = String(db.query.mock.calls[2]?.[0]);
+    expect(updateSql).toContain("status = $5::varchar");
+    expect(updateSql).toContain("storage_state = $6::varchar");
+    expect(updateSql).toContain("updated_at = $7::timestamptz");
+    expect(updateSql).toContain("$5::varchar = 'STOPPED'");
+    expect(updateSql).toContain("$5::varchar = 'CONSENT_WITHDRAWN'");
   });
 
   it("claims expired containers with a locked batch and appends system audit", async () => {

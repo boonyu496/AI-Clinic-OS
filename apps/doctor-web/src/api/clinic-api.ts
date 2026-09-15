@@ -1708,6 +1708,18 @@ export async function labelClinicalScribeSpeaker(input: {
   return response.data.transcript;
 }
 
+export async function getClinicalScribeNoteDraft(
+  encounterId: string,
+  sessionId: string,
+): Promise<ClinicalScribeNoteDraft | null> {
+  const response = await apiRequest<{
+    data: { noteDraft: ClinicalScribeNoteDraft | null };
+  }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/clinical-scribe/sessions/${encodeURIComponent(sessionId)}/note-draft`,
+  );
+  return response.data.noteDraft;
+}
+
 export async function generateClinicalScribeNoteDraft(input: {
   encounterId: string;
   sessionId: string;
@@ -2527,6 +2539,12 @@ export interface SafetyFactSnapshotSummary {
   inputHash: string;
 }
 
+export interface PrescriptionCopiedFrom {
+  encounterId: string;
+  prescriptionId: string;
+  version: number;
+}
+
 export interface PrescriptionDraft {
   id: string;
   encounterId: string;
@@ -2538,6 +2556,9 @@ export interface PrescriptionDraft {
   boundSafety?: {
     overallOutcome: "PASS" | "BLOCKED" | "ABSTAINED";
     snapshot?: SafetyFactSnapshotSummary;
+  };
+  provenance?: {
+    copiedFrom?: PrescriptionCopiedFrom;
   };
   uiCopy: PrescriptionUiCopy;
   updatedAt: string;
@@ -2560,7 +2581,10 @@ export async function savePrescriptionDraft(
   encounterId: string,
   lines: PrescriptionLineInput[],
   idempotencyKey: string,
-  expectedVersion?: number,
+  options?: {
+    expectedVersion?: number;
+    copiedFrom?: PrescriptionCopiedFrom | null;
+  },
 ): Promise<PrescriptionDraft> {
   const response = await apiRequest<{
     data: { prescription: PrescriptionDraft };
@@ -2570,7 +2594,15 @@ export async function savePrescriptionDraft(
       "Content-Type": "application/json",
       "Idempotency-Key": idempotencyKey,
     },
-    body: JSON.stringify({ lines, expectedVersion }),
+    body: JSON.stringify({
+      lines,
+      ...(options?.expectedVersion !== undefined
+        ? { expectedVersion: options.expectedVersion }
+        : {}),
+      ...(options && "copiedFrom" in options
+        ? { copiedFrom: options.copiedFrom }
+        : {}),
+    }),
   });
   return response.data.prescription;
 }
@@ -2613,6 +2645,7 @@ export async function signPrescription(
     acknowledgmentCode: "SAFETY_INCOMPLETE_ACKNOWLEDGED";
     acknowledgmentText: string;
   },
+  expectedVersion?: number,
 ): Promise<PrescriptionDraft> {
   const response = await apiRequest<{
     data: { prescription: PrescriptionDraft };
@@ -2622,7 +2655,10 @@ export async function signPrescription(
       "Content-Type": "application/json",
       "Idempotency-Key": idempotencyKey,
     },
-    body: JSON.stringify(acknowledgment ?? {}),
+    body: JSON.stringify({
+      ...(acknowledgment ?? {}),
+      ...(expectedVersion !== undefined ? { expectedVersion } : {}),
+    }),
   });
   return response.data.prescription;
 }

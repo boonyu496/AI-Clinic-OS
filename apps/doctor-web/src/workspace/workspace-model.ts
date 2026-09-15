@@ -100,8 +100,9 @@ export function staffOperatorLabel(input: {
 
 export function navigationFor(
   role: ClinicWorkspaceRole,
-  _perspective: SoloPerspective,
+  perspective: SoloPerspective,
 ): readonly WorkspaceNavItem[] {
+  void perspective;
   if (role === "NURSE") return nurseNav;
   if (role === "CLINIC_ADMIN") return clinicOperationsNav;
   if (role === "PLATFORM_ADMIN") return platformAdminNav;

@@ -67,9 +67,11 @@ function fixture(
   options: {
     materialConfigured?: boolean;
     providerSecretCustody?: InMemoryProviderSecretCustody;
+    sessionIds?: string[];
   } = {},
 ) {
   let clock = now;
+  const ids = [...(options.sessionIds ?? ["session-1"])];
   const repository = new InMemoryClinicalScribeRepository();
   const storage = new InMemoryEncryptedClinicalScribeStorage();
   const service = new ClinicalScribeApplicationService({
@@ -83,7 +85,7 @@ function fixture(
       ? { providerSecretCustody: options.providerSecretCustody }
       : {}),
     now: () => clock,
-    newId: () => "session-1",
+    newId: () => ids.shift() ?? "session-overflow",
   });
   return {
     repository,
@@ -189,6 +191,50 @@ describe("ClinicalScribeApplicationService", () => {
     expect(replay.replayed).toBe(true);
     expect(replay.session.id).toBe(first.session.id);
     expect(storage.containerCount()).toBe(1);
+  });
+
+  it("allows a new recording after the current visit session has stopped", async () => {
+    const { service } = fixture({ sessionIds: ["session-1", "session-2"] });
+    const first = await service.startSession({
+      ...identity,
+      idempotencyKey: "start-key-0001",
+      consent,
+    });
+    await service.transitionSession({
+      ...identity,
+      sessionId: first.session.id,
+      action: "STOP",
+      expectedVersion: 1,
+      idempotencyKey: "stop-key-0001",
+    });
+    const second = await service.startSession({
+      ...identity,
+      idempotencyKey: "start-key-0002",
+      consent,
+    });
+    expect(second).toMatchObject({
+      replayed: false,
+      session: { id: "session-2", status: "RECORDING" },
+    });
+  });
+
+  it("rejects a second start while a recording is still open", async () => {
+    const { service } = fixture({ sessionIds: ["session-1", "session-2"] });
+    await service.startSession({
+      ...identity,
+      idempotencyKey: "start-key-0001",
+      consent,
+    });
+    await expect(
+      service.startSession({
+        ...identity,
+        idempotencyKey: "start-key-0002",
+        consent,
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 409,
+      code: "CLINICAL_SCRIBE_SESSION_EXISTS",
+    });
   });
 
   it("removes the allocated container when transactional audit fails", async () => {

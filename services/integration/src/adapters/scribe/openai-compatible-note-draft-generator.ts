@@ -1,3 +1,5 @@
+import { AppError } from "../../errors.js";
+import type { LlmVendor } from "../../domain/scribe-runtime-policy.js";
 import {
   ScribeNoteDraftGeneratorError,
   type ScribeNoteDraftGenerator,
@@ -5,13 +7,13 @@ import {
   type ScribeNoteDraftGeneratorInput,
   type ScribeNoteDraftGeneratorResult,
 } from "../../ports/scribe-note-draft-generator.js";
-import type { LlmVendor } from "../../domain/scribe-runtime-policy.js";
+import { deepSeekChatCompletionsUrl } from "../deepseek/deepseek-provider-adapter.js";
 import {
   assertProviderEndpointSafe,
   type ProviderEndpointPolicy,
 } from "../provider/provider-outbound-policy.js";
 
-const SYSTEM_PROMPT = `You are a clinical note fact-organizing assistant. Return exactly one JSON object and no markdown. Allowed keys: chiefComplaint, exam, limitations. chiefComplaint and exam must each be one plain string or null. limitations must be an array of short plain strings. Only restate facts explicitly provided in the input spans. Preserve uncertainty; do not guess unrecognized speech. Do not diagnose, assess, prescribe, mention medications, doses, treatment, plan, recommendation, or risk score. Output remains a draft for a clinician to confirm.`;
+const SYSTEM_PROMPT = `You are a clinical note fact-organizing assistant. Return exactly one JSON object and no markdown. Example: {"chiefComplaint":"cough for two days","exam":null,"limitations":[]}. Allowed keys: chiefComplaint, exam, limitations. chiefComplaint and exam must each be one plain string or null. limitations must be an array of short plain strings. Only restate facts explicitly provided in the input spans. Preserve uncertainty; do not guess unrecognized speech. Do not diagnose, assess, prescribe, mention medications, doses, treatment, plan, recommendation, or risk score. Output remains a draft for a clinician to confirm.`;
 
 const PROHIBITED =
   /诊断|处方|用药|剂量|治疗方案|建议用药|risk score|prescribe|diagnosis/iu;
@@ -77,7 +79,6 @@ export class OpenAiCompatibleNoteDraftGenerator implements ScribeNoteDraftGenera
     correlationId: string,
     userContent: string,
   ): Promise<unknown> {
-    let response: Response;
     try {
       await assertProviderEndpointSafe(this.endpoint, {
         ...(this.options.endpointPolicy ?? {}),
@@ -85,46 +86,42 @@ export class OpenAiCompatibleNoteDraftGenerator implements ScribeNoteDraftGenera
           ? { skipDnsResolution: true }
           : {}),
       });
-      response = await this.fetchImplementation(
-        `${this.endpoint}/chat/completions`,
-        {
-          method: "POST",
-          redirect: "error",
-          headers: {
-            Authorization: `Bearer ${this.options.apiKey}`,
-            "Content-Type": "application/json",
-            "X-Client-Request-Id": correlationId,
-          },
-          body: JSON.stringify({
-            model: this.model,
-            temperature: 0.1,
-            messages: [
-              { role: "system", content: SYSTEM_PROMPT },
-              {
-                role: "user",
-                content: `Spans:\n${userContent}\nReturn JSON only.`,
-              },
-            ],
-          }),
-          signal: AbortSignal.timeout(this.timeoutMs),
-        },
-      );
     } catch (error) {
-      if (error instanceof DOMException && error.name === "TimeoutError") {
-        throw new ScribeNoteDraftGeneratorError(
-          "NOTE_DRAFT_GENERATOR_UNAVAILABLE",
-          true,
-        );
+      if (error instanceof AppError) {
+        throw error;
       }
       throw new ScribeNoteDraftGeneratorError(
         "NOTE_DRAFT_GENERATOR_UNAVAILABLE",
         true,
+        "LLM_TRANSPORT",
+      );
+    }
+    const messages = [
+      { role: "system", content: SYSTEM_PROMPT },
+      {
+        role: "user",
+        content: `Spans:\n${userContent}\nReturn JSON only.`,
+      },
+    ];
+    let response: Response | undefined;
+    for (const body of this.chatAttempts(messages)) {
+      response = await this.postChat(correlationId, body);
+      if (response.ok || response.status !== 400) {
+        break;
+      }
+    }
+    if (!response) {
+      throw new ScribeNoteDraftGeneratorError(
+        "NOTE_DRAFT_GENERATOR_UNAVAILABLE",
+        true,
+        "LLM_TRANSPORT",
       );
     }
     if (!response.ok) {
       throw new ScribeNoteDraftGeneratorError(
         "NOTE_DRAFT_GENERATOR_UNAVAILABLE",
         response.status >= 500,
+        await llmHttpDetail(response),
       );
     }
     let body: ChatResponse;
@@ -134,6 +131,7 @@ export class OpenAiCompatibleNoteDraftGenerator implements ScribeNoteDraftGenera
       throw new ScribeNoteDraftGeneratorError(
         "NOTE_DRAFT_GENERATOR_INVALID_OUTPUT",
         false,
+        "LLM_BODY_NOT_JSON",
       );
     }
     const content = body.choices?.[0]?.message?.content;
@@ -141,22 +139,140 @@ export class OpenAiCompatibleNoteDraftGenerator implements ScribeNoteDraftGenera
       throw new ScribeNoteDraftGeneratorError(
         "NOTE_DRAFT_GENERATOR_INVALID_OUTPUT",
         false,
+        "LLM_EMPTY_CONTENT",
       );
     }
-    if (PROHIBITED.test(content)) {
-      throw new ScribeNoteDraftGeneratorError(
-        "NOTE_DRAFT_GENERATOR_INVALID_OUTPUT",
-        false,
-      );
-    }
+    let parsed: unknown;
     try {
-      return JSON.parse(content) as unknown;
+      parsed = parseModelJson(content);
     } catch {
       throw new ScribeNoteDraftGeneratorError(
         "NOTE_DRAFT_GENERATOR_INVALID_OUTPUT",
         false,
+        "LLM_CONTENT_NOT_JSON",
       );
     }
+    if (PROHIBITED.test(JSON.stringify(parsed))) {
+      throw new ScribeNoteDraftGeneratorError(
+        "NOTE_DRAFT_GENERATOR_INVALID_OUTPUT",
+        false,
+        "LLM_PROHIBITED_OUTPUT",
+      );
+    }
+    return parsed;
+  }
+
+  private chatAttempts(
+    messages: Array<{ role: string; content: string }>,
+  ): Record<string, unknown>[] {
+    const jsonObject = { type: "json_object" };
+    const attempts: Record<string, unknown>[] = [];
+    if (this.options.vendor === "DEEPSEEK") {
+      attempts.push({
+        model: this.model,
+        messages,
+        response_format: jsonObject,
+        thinking: { type: "disabled" },
+      });
+    }
+    attempts.push({
+      model: this.model,
+      temperature: 0.1,
+      response_format: jsonObject,
+      messages,
+    });
+    attempts.push({
+      model: this.model,
+      temperature: 0.1,
+      messages,
+    });
+    attempts.push({
+      model: this.model,
+      messages,
+    });
+    const fallbackModel = defaultModel(this.options.vendor);
+    if (this.model !== fallbackModel) {
+      attempts.push({
+        model: fallbackModel,
+        messages,
+      });
+    }
+    return attempts;
+  }
+
+  private async postChat(
+    correlationId: string,
+    body: Record<string, unknown>,
+  ): Promise<Response> {
+    try {
+      return await this.fetchImplementation(
+        deepSeekChatCompletionsUrl(this.endpoint),
+        {
+          method: "POST",
+          redirect: "error",
+          headers: {
+            Authorization: `Bearer ${this.options.apiKey}`,
+            "Content-Type": "application/json",
+            "X-Client-Request-Id": correlationId,
+          },
+          body: JSON.stringify(body),
+          signal: AbortSignal.timeout(this.timeoutMs),
+        },
+      );
+    } catch (error) {
+      if (error instanceof AppError) {
+        throw error;
+      }
+      if (error instanceof ScribeNoteDraftGeneratorError) {
+        throw error;
+      }
+      if (error instanceof DOMException && error.name === "TimeoutError") {
+        throw new ScribeNoteDraftGeneratorError(
+          "NOTE_DRAFT_GENERATOR_UNAVAILABLE",
+          true,
+          "LLM_TIMEOUT",
+        );
+      }
+      throw new ScribeNoteDraftGeneratorError(
+        "NOTE_DRAFT_GENERATOR_UNAVAILABLE",
+        true,
+        "LLM_TRANSPORT",
+      );
+    }
+  }
+}
+
+async function llmHttpDetail(response: Response): Promise<string> {
+  const fallback = `LLM_HTTP_${response.status}`;
+  try {
+    const payload = (await response.json()) as {
+      error?: { code?: unknown; type?: unknown };
+    };
+    const code = payload.error?.code ?? payload.error?.type;
+    if (typeof code === "string" && /^[a-zA-Z0-9_.-]{1,80}$/u.test(code)) {
+      return `${fallback}_${code}`;
+    }
+  } catch {
+    /* Keep the status-only code; never attach provider body text. */
+  }
+  return fallback;
+}
+
+function parseModelJson(content: string): unknown {
+  const trimmed = content.trim();
+  try {
+    return JSON.parse(trimmed) as unknown;
+  } catch {
+    const fenced = /```(?:json)?\s*([\s\S]*?)```/iu.exec(trimmed);
+    if (fenced?.[1]) {
+      return JSON.parse(fenced[1].trim()) as unknown;
+    }
+    const start = trimmed.indexOf("{");
+    const end = trimmed.lastIndexOf("}");
+    if (start >= 0 && end > start) {
+      return JSON.parse(trimmed.slice(start, end + 1)) as unknown;
+    }
+    throw new SyntaxError("LLM_CONTENT_NOT_JSON");
   }
 }
 

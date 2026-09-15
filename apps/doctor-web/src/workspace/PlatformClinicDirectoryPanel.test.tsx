@@ -38,6 +38,7 @@ describe("PlatformClinicDirectoryPanel", () => {
         medplumOrganizationRef: null,
         erpCompanyRef: null,
         verifiedAt: null,
+        provenance: "PLATFORM_MANAGED_UNVERIFIED" as const,
       },
       suspensionReason: null,
       createdAt: "2026-09-14T00:00:00.000Z",
@@ -74,5 +75,63 @@ describe("PlatformClinicDirectoryPanel", () => {
       ),
     );
     expect(onSelectClinic).toHaveBeenCalledWith(clinic);
+  });
+
+  it("lets an active legacy clinic verify bindings without deactivating", async () => {
+    const clinic = {
+      tenantId: "tenant-local",
+      clinicId: "clinic-local",
+      tenantDisplayName: "本地租户",
+      clinicDisplayName: "本地诊所",
+      timezone: "Asia/Shanghai",
+      status: "ACTIVE" as const,
+      statusVersion: 5,
+      binding: {
+        medplumOrganizationRef: "legacy:unverified:medplum:clinic-local",
+        erpCompanyRef: "legacy:unverified:erp:clinic-local",
+        verifiedAt: null,
+        provenance: "LEGACY_UNVERIFIED" as const,
+      },
+      suspensionReason: null,
+      createdAt: "2026-09-14T00:00:00.000Z",
+      updatedAt: "2026-09-14T00:00:00.000Z",
+    };
+    api.getPlatformTenantClinics.mockResolvedValue([clinic]);
+    api.verifyPlatformClinicBindings.mockResolvedValue({
+      ...clinic,
+      statusVersion: 6,
+      binding: {
+        ...clinic.binding,
+        verifiedAt: "2026-09-14T10:00:00.000Z",
+        provenance: "PLATFORM_VERIFIED",
+      },
+    });
+    const onSelectClinic = vi.fn();
+    render(
+      <PlatformClinicDirectoryPanel
+        selectedClinic={clinic}
+        onSelectClinic={onSelectClinic}
+      />,
+    );
+
+    expect(await screen.findByText("历史导入未核验")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "确认绑定已核验" }),
+    ).toBeEnabled();
+
+    fireEvent.change(screen.getByLabelText("操作原因或核验说明"), {
+      target: { value: "existing synthetic clinic bindings confirmed" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "确认绑定已核验" }));
+
+    await waitFor(() =>
+      expect(api.verifyPlatformClinicBindings).toHaveBeenCalledWith({
+        tenantId: "tenant-local",
+        clinicId: "clinic-local",
+        expectedVersion: 5,
+        verificationNote: "existing synthetic clinic bindings confirmed",
+      }),
+    );
+    expect(api.transitionPlatformClinic).not.toHaveBeenCalled();
   });
 });

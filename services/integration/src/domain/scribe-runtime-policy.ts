@@ -41,6 +41,13 @@ export interface IflytekAsrCredentialPayload {
   apiSecret: string;
 }
 
+/** LFASR signa uses the console 接口密钥 (ifasr_new secretkey). APISecret is a fallback only. */
+export function iflytekSignaSecret(
+  payload: Pick<IflytekAsrCredentialPayload, "apiKey" | "apiSecret">,
+): string {
+  return payload.apiKey.trim() || payload.apiSecret.trim();
+}
+
 export interface LlmCredentialPayload {
   vendor: LlmVendor;
   apiKey: string;
@@ -163,11 +170,8 @@ function evaluateIflytekAsrSecret(
   const appId = input.appId?.trim() ?? "";
   const apiKey = input.apiKey?.trim() ?? "";
   const apiSecret = input.apiSecret?.trim() ?? "";
-  if (
-    !CREDENTIAL_FIELD.test(appId) ||
-    !CREDENTIAL_FIELD.test(apiKey) ||
-    !CREDENTIAL_FIELD.test(apiSecret)
-  ) {
+  const signaSecret = iflytekSignaSecret({ apiKey, apiSecret });
+  if (!CREDENTIAL_FIELD.test(appId) || !CREDENTIAL_FIELD.test(signaSecret)) {
     return { outcome: "REJECTED", reason: "SECRET_MISSING" };
   }
   const endpoint = (input.endpoint ?? IFLYTEK_LFASR_DEFAULT_ENDPOINT).trim();
@@ -181,7 +185,12 @@ function evaluateIflytekAsrSecret(
     processingRegion: domesticProcessingRegion,
     endpoint,
     displayName: IFLYTEK_LFASR_DISPLAY_NAME,
-    payload: { vendor: "IFLYTEK", appId, apiKey, apiSecret },
+    payload: {
+      vendor: "IFLYTEK",
+      appId,
+      apiKey: apiKey || signaSecret,
+      apiSecret: signaSecret,
+    },
   };
 }
 
@@ -230,7 +239,7 @@ function evaluateLlmSecret(
 }
 
 /** Clinic-admin single-string secrets are retired. Always reject. */
-export function evaluateProviderSecretSubmission(_input: {
+export function evaluateProviderSecretSubmission(input: {
   kind: string;
   secret: string;
   processingRegion: string;
@@ -242,6 +251,7 @@ export function evaluateProviderSecretSubmission(_input: {
       processingRegion: DomesticProcessingRegion;
     }
   | { outcome: "REJECTED"; reason: ProviderSecretRejectionReason } {
+  void input;
   return { outcome: "REJECTED", reason: "SECRET_MISSING" };
 }
 
@@ -263,18 +273,17 @@ export function parseProviderCredentialPayload(
   if (!parsed || typeof parsed !== "object") return undefined;
   const record = parsed as Record<string, unknown>;
   if (record.vendor === "IFLYTEK") {
-    if (
-      typeof record.appId !== "string" ||
-      typeof record.apiKey !== "string" ||
-      typeof record.apiSecret !== "string"
-    ) {
-      return undefined;
-    }
+    if (typeof record.appId !== "string") return undefined;
+    const apiKey = typeof record.apiKey === "string" ? record.apiKey : "";
+    const apiSecret =
+      typeof record.apiSecret === "string" ? record.apiSecret : "";
+    const signaSecret = iflytekSignaSecret({ apiKey, apiSecret });
+    if (!signaSecret) return undefined;
     return {
       vendor: "IFLYTEK",
       appId: record.appId,
-      apiKey: record.apiKey,
-      apiSecret: record.apiSecret,
+      apiKey: apiKey || signaSecret,
+      apiSecret: signaSecret,
     };
   }
   if (record.vendor === "DEEPSEEK" || record.vendor === "OPENAI_COMPATIBLE") {

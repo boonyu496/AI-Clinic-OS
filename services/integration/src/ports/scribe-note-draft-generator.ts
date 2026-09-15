@@ -43,6 +43,7 @@ export class ScribeNoteDraftGeneratorError extends Error {
   constructor(
     readonly code: ScribeNoteDraftGeneratorErrorCode,
     readonly retryable: boolean,
+    readonly detailCode?: string,
   ) {
     super("病历草稿生成不可用，请继续手工记录。");
     this.name = "ScribeNoteDraftGeneratorError";

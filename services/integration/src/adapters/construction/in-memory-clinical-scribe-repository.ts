@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import {
+  isOpenRecordingSession,
   nextRecordingStatus,
   type ClinicalScribeSession,
 } from "../../domain/clinical-scribe.js";
@@ -10,6 +11,7 @@ import type {
   ClinicalScribeStartLookupInput,
   CreateClinicalScribeSessionInput,
   ReadClinicalScribeSessionInput,
+  ReadNamedClinicalScribeSessionInput,
   TransitionClinicalScribeSessionInput,
   UpdateClinicalScribeStorageStateInput,
 } from "../../ports/clinical-scribe-repository.js";
@@ -61,6 +63,20 @@ function clone(session: ClinicalScribeSession): ClinicalScribeSession {
   return structuredClone(session);
 }
 
+function currentSessionRank(session: ClinicalScribeSession): number {
+  if (isOpenRecordingSession(session.status)) return 0;
+  return 1;
+}
+
+function scopedSessions(
+  sessions: Iterable<ClinicalScribeSession>,
+  input: { context?: { tenantId: string; clinicId: string }; encounterId: string },
+): ClinicalScribeSession[] {
+  return [...sessions].filter(
+    (session) => scopeKey(session) === scopeKey(input),
+  );
+}
+
 export class InMemoryClinicalScribeRepository implements ClinicalScribeRepository {
   readonly auditEvents: ClinicalScribeAuditEvent[] = [];
   failAudit = false;
@@ -85,14 +101,14 @@ export class InMemoryClinicalScribeRepository implements ClinicalScribeRepositor
       const replay = this.sessions.get(replayId);
       if (replay) return { session: clone(replay), replayed: true };
     }
-    const existing = [...this.sessions.values()].find(
-      (session) => scopeKey(session) === scopeKey(input),
+    const existing = scopedSessions(this.sessions.values(), input).find((session) =>
+      isOpenRecordingSession(session.status),
     );
     if (existing) {
       throw new AppError(
         409,
         "CLINICAL_SCRIBE_SESSION_EXISTS",
-        "当前就诊已存在录音会话。",
+        "当前就诊已有进行中的录音，请先停止后再开始新的录音。",
         false,
       );
     }
@@ -131,9 +147,13 @@ export class InMemoryClinicalScribeRepository implements ClinicalScribeRepositor
   async readCurrentSession(
     input: ReadClinicalScribeSessionInput,
   ): Promise<ClinicalScribeSession | undefined> {
-    const session = [...this.sessions.values()].find(
-      (candidate) => scopeKey(candidate) === scopeKey(input),
-    );
+    const session = scopedSessions(this.sessions.values(), input).sort(
+      (left, right) => {
+        const rank = currentSessionRank(left) - currentSessionRank(right);
+        if (rank !== 0) return rank;
+        return right.startedAt.localeCompare(left.startedAt);
+      },
+    )[0];
     if (!session) return undefined;
     this.appendAudit({
       action: "SESSION_VIEWED",
@@ -145,6 +165,14 @@ export class InMemoryClinicalScribeRepository implements ClinicalScribeRepositor
       actorId: input.actor.id,
       correlationId: input.correlationId,
     });
+    return clone(session);
+  }
+
+  async findScopedSession(
+    input: ReadNamedClinicalScribeSessionInput,
+  ): Promise<ClinicalScribeSession | undefined> {
+    const session = this.sessions.get(input.sessionId);
+    if (!session || scopeKey(session) !== scopeKey(input)) return undefined;
     return clone(session);
   }
 

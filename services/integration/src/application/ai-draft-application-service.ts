@@ -9,6 +9,8 @@ import type {
 import type { NoteDraftInput } from "../domain/clinical-note.js";
 import { AiProviderFailure, type AiProvider } from "../ports/ai-provider.js";
 import type { RequestContext } from "../domain/patient.js";
+import { ProviderCredentialUnavailableError } from "../ports/provider-secret-custody.js";
+import type { ResolvedStructuredAiProvider } from "./custodied-structured-ai-provider.js";
 
 export interface GenerateAiDraftCommand {
   context: RequestContext;
@@ -21,10 +23,15 @@ export interface GenerateAiDraftCommand {
 }
 
 export interface AiDraftApplicationServiceOptions {
-  provider: AiProvider;
+  provider?: AiProvider;
+  resolveProvider?: (input: {
+    context: RequestContext;
+    actorId: string;
+    correlationId: string;
+  }) => Promise<ResolvedStructuredAiProvider>;
   repository: AiDraftRepository;
   atomicApplyPort?: AtomicApplyReviewedAiDraftPort;
-  model: string;
+  model?: string;
 }
 
 export interface ApplyReviewedAiDraftCommand {
@@ -99,6 +106,40 @@ function toApplicationError(error: AiProviderFailure): AppError {
 export class AiDraftApplicationService {
   constructor(private readonly options: AiDraftApplicationServiceOptions) {}
 
+  private async resolveRuntime(command: GenerateAiDraftCommand): Promise<{
+    provider: AiProvider;
+    model: string;
+  }> {
+    if (this.options.resolveProvider) {
+      try {
+        return await this.options.resolveProvider({
+          context: command.context,
+          actorId: command.doctorId,
+          correlationId: command.correlationId,
+        });
+      } catch (error) {
+        if (error instanceof ProviderCredentialUnavailableError) {
+          throw new AppError(
+            503,
+            "AI_PROVIDER_UNCONFIGURED",
+            "AI 助手未配置，仍可继续使用手工病历草稿。",
+            false,
+          );
+        }
+        throw error;
+      }
+    }
+    if (!this.options.provider || !this.options.model) {
+      throw new AppError(
+        503,
+        "AI_PROVIDER_UNCONFIGURED",
+        "AI 助手未配置，仍可继续使用手工病历草稿。",
+        false,
+      );
+    }
+    return { provider: this.options.provider, model: this.options.model };
+  }
+
   async applyReviewedAiDraftToNoteDraft(
     command: ApplyReviewedAiDraftCommand,
   ): Promise<AtomicApplyReviewedAiDraftResult> {
@@ -125,6 +166,7 @@ export class AiDraftApplicationService {
   }
 
   async generate(command: GenerateAiDraftCommand): Promise<AiDraft> {
+    const runtime = await this.resolveRuntime(command);
     const requestHash = hash(
       JSON.stringify({
         purpose: "synthetic-ai-note-draft-v1",
@@ -136,7 +178,7 @@ export class AiDraftApplicationService {
       encounterId: command.encounterId,
       patientId: command.patientId,
       doctorId: command.doctorId,
-      model: this.options.model,
+      model: runtime.model,
       promptVersion: "ai-note-structuring-v1",
       requestHash,
       idempotencyKey: command.idempotencyKey,
@@ -164,10 +206,10 @@ export class AiDraftApplicationService {
     }
 
     try {
-      const generated = await this.options.provider.generateStructuredDraft({
+      const generated = await runtime.provider.generateStructuredDraft({
         runId: run.id,
         syntheticNarrative: command.input.syntheticNarrative,
-        model: this.options.model,
+        model: runtime.model,
         promptVersion: "ai-note-structuring-v1",
         correlationId: command.correlationId,
       });

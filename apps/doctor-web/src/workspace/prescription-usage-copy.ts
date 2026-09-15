@@ -43,3 +43,67 @@ export function usageOptionLabel(
 ): string {
   return options.find((item) => item.value === value)?.label ?? value ?? "";
 }
+
+export function fixedDailyAdministrations(
+  frequency: string,
+): number | undefined {
+  switch (frequency) {
+    case "once":
+    case "qhs":
+      return 1;
+    case "bid":
+      return 2;
+    case "tid":
+    case "q8h":
+      return 3;
+    case "qid":
+      return 4;
+    default:
+      return undefined;
+  }
+}
+
+function parsePositiveDecimal(
+  value: string,
+): { digits: bigint; scale: number } | undefined {
+  const match = value.trim().match(/^(\d+)(?:\.(\d{1,4}))?$/);
+  if (!match?.[1]) return undefined;
+  const fraction = match[2] ?? "";
+  const digits = BigInt(`${match[1]}${fraction}`);
+  if (digits <= 0n) return undefined;
+  return { digits, scale: fraction.length };
+}
+
+function formatDecimal(digits: bigint, scale: number): string {
+  if (scale === 0) return digits.toString();
+  const padded = digits.toString().padStart(scale + 1, "0");
+  const whole = padded.slice(0, -scale);
+  const fraction = padded.slice(-scale).replace(/0+$/, "");
+  return fraction ? `${whole}.${fraction}` : whole;
+}
+
+export function suggestedDispenseTotal(input: {
+  doseAmount: string;
+  doseUnit: string;
+  frequency: string;
+  durationDays: string;
+  dispensingUnit: string;
+}): { quantity: string; unitLabel: string } | undefined {
+  if (!input.doseUnit || input.doseUnit !== input.dispensingUnit) {
+    return undefined;
+  }
+  const times = fixedDailyAdministrations(input.frequency);
+  if (times === undefined) return undefined;
+  const dose = parsePositiveDecimal(input.doseAmount);
+  const days = parsePositiveDecimal(input.durationDays);
+  if (!dose || !days) return undefined;
+  const quantity = formatDecimal(
+    dose.digits * days.digits * BigInt(times),
+    dose.scale + days.scale,
+  );
+  const unitLabel = usageOptionLabel(
+    dispensingUnitOptions,
+    input.dispensingUnit,
+  );
+  return { quantity, unitLabel };
+}

@@ -1,6 +1,6 @@
 import { DrugCatalogPage } from "../pages/DrugCatalogPage";
 import { BillingShellPage } from "./BillingShellPage";
-import { PrescriptionPanel } from "../AppPrescriptionPanel";
+import { DispensePanel } from "../AppPrescriptionPanel";
 import { Card } from "@ai-clinic/ui";
 import type { EncounterSummary } from "../api/clinic-api";
 import { NeedEncounter } from "./NeedEncounter";
@@ -35,7 +35,7 @@ export function DispenseWorkspaceView({
           </div>
         </header>
         <Card title="当前接诊发药">
-          <PrescriptionPanel encounterId={activeVisit.encounter.id} />
+          <DispensePanel encounterId={activeVisit.encounter.id} />
         </Card>
       </section>
     ) : (

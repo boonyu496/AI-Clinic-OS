@@ -353,12 +353,123 @@ describe("prescription draft and sign API", () => {
     );
   });
 
+  it("persists a signed same-patient copy source on save", async () => {
+    const repo = repository({
+      findDraft: vi.fn(async (input) => {
+        if (input.encounterId === "encounter-old") {
+          return draft({
+            id: "rx-old",
+            encounterId: "encounter-old",
+            status: "SIGNED",
+            version: 3,
+          });
+        }
+        return draft();
+      }),
+    });
+    const app = await appWith({ prescriptionDraftRepository: repo });
+    const copiedFrom = {
+      encounterId: "encounter-old",
+      prescriptionId: "rx-old",
+      version: 3,
+    };
+    const response = await app.inject({
+      method: "PUT",
+      url: "/v1/encounters/encounter-7/prescription-draft",
+      headers,
+      payload: { lines: [line], copiedFrom },
+    });
+    expect(response.statusCode).toBe(200);
+    expect(repo.saveDraft).toHaveBeenCalledWith(
+      expect.objectContaining({
+        draft: expect.objectContaining({ copiedFrom }),
+      }),
+    );
+  });
+
+  it("rejects an unsigned copy source", async () => {
+    const app = await appWith({
+      prescriptionDraftRepository: repository({
+        findDraft: vi.fn().mockResolvedValue(
+          draft({
+            id: "rx-old",
+            encounterId: "encounter-old",
+            status: "DRAFT",
+            version: 1,
+          }),
+        ),
+      }),
+    });
+    const response = await app.inject({
+      method: "PUT",
+      url: "/v1/encounters/encounter-7/prescription-draft",
+      headers,
+      payload: {
+        lines: [line],
+        copiedFrom: {
+          encounterId: "encounter-old",
+          prescriptionId: "rx-old",
+          version: 1,
+        },
+      },
+    });
+    expect(response.statusCode).toBe(409);
+    expect(response.json().error.code).toBe("PRESCRIPTION_COPY_SOURCE_INVALID");
+  });
+
+  it("clears copy provenance when copiedFrom is null", async () => {
+    const repo = repository();
+    const app = await appWith({ prescriptionDraftRepository: repo });
+    const response = await app.inject({
+      method: "PUT",
+      url: "/v1/encounters/encounter-7/prescription-draft",
+      headers,
+      payload: { lines: [line], copiedFrom: null },
+    });
+    expect(response.statusCode).toBe(200);
+    expect(repo.saveDraft).toHaveBeenCalledWith(
+      expect.objectContaining({
+        draft: expect.objectContaining({ copiedFrom: null }),
+      }),
+    );
+    expect(repo.findDraft).not.toHaveBeenCalled();
+  });
+
+  it("returns persisted copy provenance on GET", async () => {
+    const copiedFrom = {
+      encounterId: "encounter-old",
+      prescriptionId: "rx-old",
+      version: 3,
+    };
+    const current = draft();
+    const app = await appWith({
+      prescriptionDraftRepository: repository({
+        findDraft: vi.fn().mockResolvedValue({
+          ...current,
+          provenance: { ...current.provenance, copiedFrom },
+        }),
+      }),
+    });
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/prescription-draft",
+      headers: {
+        "x-tenant-id": "tenant-a",
+        "x-clinic-id": "clinic-a",
+      },
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data.prescription.provenance.copiedFrom).toEqual(
+      copiedFrom,
+    );
+  });
+
   it("does not invent a clinical code for catalog items that have none", async () => {
     const app = await appWith({
       drugCatalogReader: catalogReader({
-        findById: vi.fn().mockResolvedValue(
-          catalogItem({ clinicalCode: undefined }),
-        ),
+        findById: vi
+          .fn()
+          .mockResolvedValue(catalogItem({ clinicalCode: undefined })),
       }),
     });
     const response = await app.inject({
@@ -445,6 +556,32 @@ describe("prescription draft and sign API", () => {
     });
     expect(response.statusCode).toBe(409);
     expect(response.json().error.code).toBe("SAFETY_BLOCKED_NO_OVERRIDE");
+    expect(clinicalGateway.syncFormalMedicationRequest).not.toHaveBeenCalled();
+    expect(repo.signDraft).not.toHaveBeenCalled();
+  });
+
+  it("rejects a stale expectedVersion before writing a formal MedicationRequest", async () => {
+    const repo = repository({
+      findDraft: vi.fn().mockResolvedValue(
+        draft({
+          version: 2,
+          boundSafety: passedSafety(),
+        }),
+      ),
+    });
+    const clinicalGateway = gateway();
+    const app = await appWith({
+      prescriptionDraftRepository: repo,
+      clinicalGateway,
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/prescription-sign",
+      headers,
+      payload: { expectedVersion: 1 },
+    });
+    expect(response.statusCode).toBe(409);
+    expect(response.json().error.code).toBe("PRESCRIPTION_VERSION_CONFLICT");
     expect(clinicalGateway.syncFormalMedicationRequest).not.toHaveBeenCalled();
     expect(repo.signDraft).not.toHaveBeenCalled();
   });
@@ -846,9 +983,11 @@ describe("prescription draft evaluate snapshot", () => {
       response.json().data.snapshot.patientContext.allergyEstablishment,
     ).toBe("NO_KNOWN_ALLERGY");
     expect(
-      response.json().data.snapshot.families.find(
-        (item: { id: string }) => item.id === "ALLERGY",
-      ).status,
+      response
+        .json()
+        .data.snapshot.families.find(
+          (item: { id: string }) => item.id === "ALLERGY",
+        ).status,
     ).toBe("CONFIRMED");
   });
 

@@ -4,6 +4,7 @@ import {
   evaluateCredentialRotation,
   evaluateQualificationActivation,
   expectedQualificationForRole,
+  type ClinicOnboardingPlan,
 } from "../../domain/identity-access.js";
 import type {
   IdentityOnboardingRepository,
@@ -64,7 +65,7 @@ export class InMemoryIdentityOnboardingRepository implements IdentityOnboardingR
   }
 
   async onboardClinic(input: {
-    plan: import("../../domain/identity-access.js").ClinicOnboardingPlan;
+    plan: ClinicOnboardingPlan;
     actorId: string;
     correlationId: string;
     at: Date;

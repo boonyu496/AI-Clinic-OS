@@ -17,6 +17,7 @@ import {
   PrescriptionCatalogBindError,
 } from "../domain/prescription-usage.js";
 import {
+  copiedFromRejection,
   evaluatePrescriptionSignGate,
   prescriptionDeclineInputSchema,
   prescriptionDraftWriteSchema,
@@ -31,9 +32,7 @@ import {
   PrescriptionPrintDeniedError,
   renderFormalPrescriptionPrintHtml,
 } from "../domain/prescription-print.js";
-import {
-  evaluatePrescriptionSafety,
-} from "../domain/prescription-safety.js";
+import { evaluatePrescriptionSafety } from "../domain/prescription-safety.js";
 import {
   applySafetyFactSnapshot,
   assembleSafetyFactSnapshot,
@@ -266,10 +265,7 @@ async function captureSafetyFactSnapshot(input: {
   capturedAt: Date;
 }): Promise<SafetyFactSnapshot> {
   const [workspace, allergies, conditions, timeZone] = await Promise.all([
-    input.clinicalGateway.getDoctorWorkspace(
-      input.context,
-      input.encounterId,
-    ),
+    input.clinicalGateway.getDoctorWorkspace(input.context, input.encounterId),
     input.clinicalRecordGateway.listAllergies(input.context, input.patientId),
     input.clinicalRecordGateway.listConditions(input.context, input.patientId),
     clinicTimeZone(input.clinicProfileReadPort, input.context),
@@ -409,6 +405,21 @@ export function registerPrescriptionRoutes(
         ? { drugCatalogReader: options.drugCatalogReader }
         : {}),
     });
+    if (draft.copiedFrom) {
+      const source = await repository.findDraft({
+        context,
+        encounterId: draft.copiedFrom.encounterId,
+        patientId: encounter.patientId,
+      });
+      const rejection = copiedFromRejection({
+        currentEncounterId: encounter.id,
+        copiedFrom: draft.copiedFrom,
+        source,
+      });
+      if (rejection) {
+        throw new AppError(409, rejection.code, rejection.message, false);
+      }
+    }
     const saved = await repository.saveDraft({
       context,
       encounterId: encounter.id,
@@ -615,6 +626,18 @@ export function registerPrescriptionRoutes(
       );
     }
     const signedReplay = existing.status === "SIGNED";
+    if (
+      !signedReplay &&
+      sign.expectedVersion !== undefined &&
+      sign.expectedVersion !== existing.version
+    ) {
+      throw new AppError(
+        409,
+        "PRESCRIPTION_VERSION_CONFLICT",
+        "处方草稿版本冲突，请刷新后重新审阅。",
+        false,
+      );
+    }
     if (!signedReplay) {
       const gate = evaluatePrescriptionSignGate({
         status: existing.status,

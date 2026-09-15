@@ -1,5 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import {
+  canRecordPlatformClinicBindings,
+  canVerifyPlatformClinicBindings,
   nextPlatformClinicStatus,
   type PlatformClinicRecord,
   type PlatformClinicBindingProvenance,
@@ -203,7 +205,7 @@ export class PostgresPlatformClinicRegistry implements PlatformClinicRegistry {
     return this.database.transaction(async (transaction) => {
       const current = toRecord(await this.locked(transaction, input));
       this.assertVersion(current, input.expectedVersion);
-      if (current.status !== "PENDING_CONFIGURATION") {
+      if (!canRecordPlatformClinicBindings(current)) {
         throw new PlatformClinicRegistryConflictError(
           "CLINIC_BINDING_STATE_INVALID",
         );
@@ -213,7 +215,7 @@ export class PostgresPlatformClinicRegistry implements PlatformClinicRegistry {
             SET medplum_organization_ref = $3, erp_company_ref = $4,
                 bindings_verified_at = NULL,
                 binding_provenance = 'PLATFORM_MANAGED_UNVERIFIED',
-                status_version = status_version + 1,
+                status_version = clinic.status_version + 1,
                 updated_at = CURRENT_TIMESTAMP
            FROM platform_tenant_registry tenant
           WHERE clinic.tenant_id = tenant.tenant_id
@@ -249,11 +251,7 @@ export class PostgresPlatformClinicRegistry implements PlatformClinicRegistry {
     return this.database.transaction(async (transaction) => {
       const current = toRecord(await this.locked(transaction, input));
       this.assertVersion(current, input.expectedVersion);
-      if (
-        current.status !== "PENDING_CONFIGURATION" ||
-        !current.binding.medplumOrganizationRef ||
-        !current.binding.erpCompanyRef
-      ) {
+      if (!canVerifyPlatformClinicBindings(current)) {
         throw new PlatformClinicRegistryConflictError(
           "CLINIC_EXTERNAL_BINDINGS_INCOMPLETE",
         );
@@ -262,7 +260,7 @@ export class PostgresPlatformClinicRegistry implements PlatformClinicRegistry {
         `UPDATE platform_clinic_registry clinic
             SET bindings_verified_at = CURRENT_TIMESTAMP,
                 binding_provenance = 'PLATFORM_VERIFIED',
-                status_version = status_version + 1,
+                status_version = clinic.status_version + 1,
                 updated_at = CURRENT_TIMESTAMP
            FROM platform_tenant_registry tenant
           WHERE clinic.tenant_id = tenant.tenant_id
@@ -315,7 +313,7 @@ export class PostgresPlatformClinicRegistry implements PlatformClinicRegistry {
       const updated = await transaction.query<RegistryRow>(
         `UPDATE platform_clinic_registry clinic
             SET status = $3, suspension_reason = $4,
-                status_version = status_version + 1,
+                status_version = clinic.status_version + 1,
                 updated_at = CURRENT_TIMESTAMP
            FROM platform_tenant_registry tenant
           WHERE clinic.tenant_id = tenant.tenant_id

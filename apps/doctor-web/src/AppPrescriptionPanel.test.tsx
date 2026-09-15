@@ -1,6 +1,13 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { PrescriptionPanel } from "./AppPrescriptionPanel";
+import { DispensePanel, PrescriptionPanel } from "./AppPrescriptionPanel";
+import { MIXED_COPY_SOURCE_MESSAGE } from "./workspace/prescription-reuse";
 
 afterEach(() => {
   cleanup();
@@ -46,18 +53,23 @@ describe("PrescriptionPanel", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "保存处方草稿" })).toBeDisabled();
     expect(
-      screen.getByRole("button", { name: "签署正式处方" }),
+      screen.queryByRole("button", { name: "签署正式处方" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "审阅并签署" }),
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "打印正式处方" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "确认发药核验" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "确认库存扣减" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "打印发药标签" })).toBeDisabled();
     expect(
-      screen.getByRole("button", { name: "查看合规说明书" }),
-    ).toBeDisabled();
+      screen.queryByRole("button", { name: "确认发药核验" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "确认库存扣减" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "打印发药标签" }),
+    ).not.toBeInTheDocument();
     expect(screen.getByText(/护士或 AI 不能签署/)).toBeInTheDocument();
-    expect(screen.getByText(/签署不会发药/)).toBeInTheDocument();
-    expect(screen.getByText(/核验不会扣库存/)).toBeInTheDocument();
+    expect(screen.queryByText(/签署不会发药/)).not.toBeInTheDocument();
     expect(screen.queryByLabelText("药品编码")).not.toBeInTheDocument();
     expect(screen.getByLabelText("给药途径")).toHaveDisplayValue("请选择");
     expect(screen.getByLabelText("频次")).toHaveDisplayValue("请选择");
@@ -274,7 +286,9 @@ describe("PrescriptionPanel", () => {
     fireEvent.change(screen.getByLabelText("检索本诊所药品目录"), {
       target: { value: "阿莫西林" },
     });
-    fireEvent.click(await screen.findByRole("option", { name: /阿莫西林胶囊/ }));
+    fireEvent.click(
+      await screen.findByRole("option", { name: /阿莫西林胶囊/ }),
+    );
     fireEvent.change(screen.getByLabelText("单次剂量"), {
       target: { value: "500" },
     });
@@ -336,11 +350,16 @@ describe("PrescriptionPanel", () => {
     ).toBe(false);
 
     await waitFor(() => {
-      expect(
-        screen.getByRole("button", { name: "签署正式处方" }),
-      ).toBeEnabled();
+      expect(screen.getByRole("button", { name: "审阅并签署" })).toBeEnabled();
     });
-    screen.getByRole("button", { name: "签署正式处方" }).click();
+    expect(
+      screen.queryByRole("button", { name: "签署正式处方" }),
+    ).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "审阅并签署" }));
+    expect(
+      await screen.findByRole("heading", { name: "审阅正式处方" }),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "签署正式处方" }));
     expect(await screen.findByText("已签署正式处方")).toBeInTheDocument();
     const signCall = fetchMock.mock.calls.find(
       ([url, init]) =>
@@ -355,6 +374,9 @@ describe("PrescriptionPanel", () => {
       headers: expect.objectContaining({
         "Idempotency-Key": expect.stringMatching(/^rx-sign:/),
       }),
+    });
+    expect(JSON.parse(String((signCall?.[1] as RequestInit).body))).toEqual({
+      expectedVersion: 1,
     });
   });
 
@@ -483,16 +505,18 @@ describe("PrescriptionPanel", () => {
       name: "运行安全检查",
     });
     evaluateButton.click();
-    expect(await screen.findByText("过敏：未建立。过敏史未建立。")).toBeInTheDocument();
     expect(
-      screen.queryByText(/核心安全规则已覆盖/),
-    ).not.toBeInTheDocument();
+      (await screen.findAllByText("过敏：未建立。过敏史未建立。")).length,
+    ).toBeGreaterThan(0);
+    expect(screen.queryByText(/核心安全规则已覆盖/)).not.toBeInTheDocument();
     const evaluateCall = fetchMock.mock.calls.find(([url]) =>
       String(url).includes("/prescription-draft/evaluate"),
     );
-    expect(JSON.parse(String((evaluateCall?.[1] as RequestInit).body))).toEqual({
-      expectedVersion: 1,
-    });
+    expect(JSON.parse(String((evaluateCall?.[1] as RequestInit).body))).toEqual(
+      {
+        expectedVersion: 1,
+      },
+    );
   });
 
   it("searches the clinic catalog in Chinese and never types an English drug code", async () => {
@@ -550,7 +574,9 @@ describe("PrescriptionPanel", () => {
     });
     vi.stubGlobal("fetch", fetchMock);
     render(<PrescriptionPanel encounterId="encounter-7" />);
-    expect(await screen.findByText("处方草稿（非正式处方）")).toBeInTheDocument();
+    expect(
+      await screen.findByText("处方草稿（非正式处方）"),
+    ).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("检索本诊所药品目录"), {
       target: { value: "amxl" },
     });
@@ -564,8 +590,8 @@ describe("PrescriptionPanel", () => {
     fireEvent.click(await screen.findByRole("option", { name: /阿莫仙/ }));
     expect(screen.getByText(/已选药品：阿莫西林胶囊/)).toBeInTheDocument();
     expect(
-      await screen.findByText(/尚未建立本诊所 ERP 商品映射/),
-    ).toBeInTheDocument();
+      screen.queryByText(/尚未建立本诊所 ERP 商品映射/),
+    ).not.toBeInTheDocument();
     expect(screen.queryByLabelText("药品编码")).not.toBeInTheDocument();
     expect(screen.queryByLabelText("ERP 药品编码")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "保存处方草稿" })).toBeDisabled();
@@ -697,7 +723,7 @@ describe("PrescriptionPanel", () => {
       };
     });
     vi.stubGlobal("fetch", fetchMock);
-    render(<PrescriptionPanel encounterId="encounter-7" />);
+    render(<DispensePanel encounterId="encounter-7" />);
     expect(
       await screen.findByText(/已映射 ERP 商品 ACI0146-SYNTH-DRUG ·/),
     ).toBeInTheDocument();
@@ -709,7 +735,9 @@ describe("PrescriptionPanel", () => {
     expect(
       await screen.findByText(/推荐批次 LOT-SAFE · 效期 2026-12-01/),
     ).toBeInTheDocument();
-    expect(screen.getByText(/已排除：batch-expired（过期）/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/已排除：batch-expired（过期）/),
+    ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "确认发药核验" })).toBeDisabled();
     fireEvent.click(
       screen.getByLabelText("我已二次核对患者、药品、批次、效期和实发数量"),
@@ -749,7 +777,11 @@ describe("PrescriptionPanel", () => {
           json: async () => ({
             data: {
               verification: null,
-              gate: { allowed: true, code: "READY_TO_VERIFY", message: "可核验" },
+              gate: {
+                allowed: true,
+                code: "READY_TO_VERIFY",
+                message: "可核验",
+              },
               uiCopy: { verifyAction: "确认发药核验" },
               fefoPreview: {
                 outcome: "READY",
@@ -808,8 +840,10 @@ describe("PrescriptionPanel", () => {
       };
     });
     vi.stubGlobal("fetch", fetchMock);
-    render(<PrescriptionPanel encounterId="encounter-7" />);
-    expect(await screen.findByText("合格库存不足，不能发药。")).toBeInTheDocument();
+    render(<DispensePanel encounterId="encounter-7" />);
+    expect(
+      await screen.findByText("合格库存不足，不能发药。"),
+    ).toBeInTheDocument();
     expect(screen.queryByLabelText("核验批次")).not.toBeInTheDocument();
     fireEvent.click(
       screen.getByLabelText("我已二次核对患者、药品、批次、效期和实发数量"),
@@ -895,7 +929,7 @@ describe("PrescriptionPanel", () => {
       };
     });
     vi.stubGlobal("fetch", fetchMock);
-    render(<PrescriptionPanel encounterId="encounter-7" />);
+    render(<DispensePanel encounterId="encounter-7" />);
     const leafletButton = await screen.findByRole("button", {
       name: "查看合规说明书",
     });
@@ -910,5 +944,1393 @@ describe("PrescriptionPanel", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("synth-leaflet-amox-v1")).toBeInTheDocument();
     expect(screen.getByText("synthetic-reviewer")).toBeInTheDocument();
+  });
+
+  it("saves every prescription line when the middle row is edited", async () => {
+    const uiCopy = {
+      draftStatus: "处方草稿（非正式处方）",
+      saveAction: "保存处方草稿",
+      evaluateAction: "运行安全检查",
+      signAction: "签署正式处方",
+      declineAction: "拒绝签署",
+      signConfirmPrompt: "签署后将成为正式处方医嘱。",
+      printAction: "打印正式处方",
+      previewAction: "预览正式处方",
+    };
+    const lines = [
+      {
+        lineId: "line-1",
+        catalogItemId: "cat-1",
+        drugCode: "AMOX",
+        drugDisplayName: "阿莫西林胶囊",
+        allergenCodes: [],
+        doseAmount: "500",
+        doseUnit: "mg" as const,
+        route: "oral" as const,
+        frequency: "tid" as const,
+        durationDays: "5",
+        totalQuantity: "21",
+        dispensingUnit: "capsule" as const,
+      },
+      {
+        lineId: "line-2",
+        catalogItemId: "cat-2",
+        drugCode: "PARA",
+        drugDisplayName: "对乙酰氨基酚片",
+        allergenCodes: [],
+        doseAmount: "500",
+        doseUnit: "mg" as const,
+        route: "oral" as const,
+        frequency: "tid" as const,
+        durationDays: "3",
+        totalQuantity: "12",
+        dispensingUnit: "tablet" as const,
+      },
+      {
+        lineId: "line-3",
+        catalogItemId: "cat-3",
+        drugCode: "DEXT",
+        drugDisplayName: "右美沙芬口服液",
+        allergenCodes: [],
+        doseAmount: "10",
+        doseUnit: "mL" as const,
+        route: "oral" as const,
+        frequency: "tid" as const,
+        durationDays: "5",
+        totalQuantity: "100",
+        dispensingUnit: "mL" as const,
+      },
+    ];
+    const fetchMock = vi.fn(async (input: RequestInfo, init?: RequestInit) => {
+      const url = String(input);
+      if (url.includes("/prescription-draft") && init?.method === "PUT") {
+        return {
+          ok: true,
+          json: async () => ({
+            data: {
+              prescription: {
+                id: "rx-1",
+                encounterId: "encounter-7",
+                patientId: "pat-1",
+                status: "DRAFT",
+                version: 2,
+                lines: JSON.parse(String(init.body)).lines,
+                signGate: {
+                  allowed: false,
+                  code: "SAFETY_EVALUATION_MISSING_OR_STALE",
+                  message: "必须先对当前草稿版本完成安全检查。",
+                },
+                uiCopy,
+                updatedAt: "2026-09-15T00:00:00.000Z",
+              },
+            },
+          }),
+        };
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          data: {
+            prescription: {
+              id: "rx-1",
+              encounterId: "encounter-7",
+              patientId: "pat-1",
+              status: "DRAFT",
+              version: 1,
+              lines,
+              signGate: {
+                allowed: true,
+                code: "READY",
+                message: "可以签署。",
+              },
+              uiCopy,
+              updatedAt: "2026-09-15T00:00:00.000Z",
+            },
+            uiCopy,
+          },
+        }),
+      };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<PrescriptionPanel encounterId="encounter-7" />);
+    expect(await screen.findByText("对乙酰氨基酚片")).toBeInTheDocument();
+    const firstEditButton = screen.getAllByRole("button", {
+      name: "编辑此行",
+    })[0];
+    if (!firstEditButton) {
+      throw new Error("missing edit-line control");
+    }
+    fireEvent.click(firstEditButton);
+    fireEvent.change(screen.getByLabelText("单次剂量"), {
+      target: { value: "250" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "保存处方草稿" }));
+    await waitFor(() => {
+      expect(
+        fetchMock.mock.calls.some(
+          ([requestUrl, requestInit]) =>
+            String(requestUrl).includes("/prescription-draft") &&
+            (requestInit as RequestInit | undefined)?.method === "PUT",
+        ),
+      ).toBe(true);
+    });
+    const saveCall = fetchMock.mock.calls.find(
+      ([requestUrl, requestInit]) =>
+        String(requestUrl).includes("/prescription-draft") &&
+        (requestInit as RequestInit | undefined)?.method === "PUT",
+    );
+    expect(JSON.parse(String((saveCall?.[1] as RequestInit).body))).toEqual(
+      expect.objectContaining({
+        expectedVersion: 1,
+        lines: [
+          expect.objectContaining({
+            lineId: "line-1",
+            drugCode: "AMOX",
+            doseAmount: "500",
+          }),
+          expect.objectContaining({
+            lineId: "line-2",
+            drugCode: "PARA",
+            doseAmount: "250",
+          }),
+          expect.objectContaining({
+            lineId: "line-3",
+            drugCode: "DEXT",
+            doseAmount: "10",
+          }),
+        ],
+      }),
+    );
+  });
+
+  it("blocks sign and evaluate while local dose edits are unsaved", async () => {
+    const uiCopy = {
+      draftStatus: "处方草稿（非正式处方）",
+      saveAction: "保存处方草稿",
+      evaluateAction: "运行安全检查",
+      signAction: "签署正式处方",
+      declineAction: "拒绝签署",
+      signConfirmPrompt: "签署后将成为正式处方医嘱。",
+      printAction: "打印正式处方",
+      previewAction: "预览正式处方",
+    };
+    const fetchMock = vi.fn(async (input: RequestInfo, init?: RequestInit) => {
+      void input;
+      void init;
+      return {
+        ok: true,
+        json: async () => ({
+          data: {
+            prescription: {
+              id: "rx-1",
+              encounterId: "encounter-7",
+              patientId: "pat-1",
+              status: "DRAFT",
+              version: 1,
+              lines: [
+                {
+                  lineId: "line-1",
+                  catalogItemId: "cat-1",
+                  drugCode: "AMOX",
+                  drugDisplayName: "阿莫西林胶囊",
+                  allergenCodes: [],
+                  doseAmount: "500",
+                  doseUnit: "mg",
+                  route: "oral",
+                  frequency: "tid",
+                  durationDays: "5",
+                  totalQuantity: "21",
+                  dispensingUnit: "capsule",
+                },
+              ],
+              signGate: {
+                allowed: true,
+                code: "READY",
+                message: "可以签署。",
+              },
+              uiCopy,
+              updatedAt: "2026-09-15T00:00:00.000Z",
+            },
+            uiCopy,
+          },
+        }),
+      };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<PrescriptionPanel encounterId="encounter-7" />);
+    expect(await screen.findByText("阿莫西林胶囊")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "审阅并签署" })).toBeEnabled();
+    expect(
+      screen.queryByRole("button", { name: "签署正式处方" }),
+    ).not.toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("单次剂量"), {
+      target: { value: "250" },
+    });
+    expect(
+      screen.getByText("有未保存修改。须先保存当前药品行后才能检查或签署。"),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "审阅并签署" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "运行安全检查" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "审阅并签署" }));
+    expect(
+      fetchMock.mock.calls.some(
+        ([url, init]) =>
+          String(url).includes("/prescription-sign") &&
+          (init as RequestInit | undefined)?.method === "POST",
+      ),
+    ).toBe(false);
+  });
+
+  it("clears treatment fields when the selected catalog item changes", async () => {
+    const uiCopy = {
+      draftStatus: "处方草稿（非正式处方）",
+      saveAction: "保存处方草稿",
+      evaluateAction: "运行安全检查",
+      signAction: "签署正式处方",
+      declineAction: "拒绝签署",
+      signConfirmPrompt: "签署后将成为正式处方医嘱。",
+      printAction: "打印正式处方",
+      previewAction: "预览正式处方",
+    };
+    const fetchMock = vi.fn(async (input: RequestInfo) => {
+      const url = String(input);
+      if (url.includes("/v1/drugs")) {
+        return {
+          ok: true,
+          json: async () => ({
+            data: {
+              drugs: [
+                {
+                  id: "cat-2",
+                  name: "对乙酰氨基酚片",
+                  specification: "0.5 g × 12 片",
+                  dosageForm: "片剂",
+                  baseStockUnit: "盒",
+                  status: "ACTIVE",
+                  sourceSystem: "LOCAL_MVP",
+                  createdAt: "2026-08-21T00:00:00.000Z",
+                  updatedAt: "2026-08-21T01:00:00.000Z",
+                  clinicalCode: "PARA",
+                },
+              ],
+            },
+          }),
+        };
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          data: {
+            prescription: {
+              id: "rx-1",
+              encounterId: "encounter-7",
+              patientId: "pat-1",
+              status: "DRAFT",
+              version: 1,
+              lines: [
+                {
+                  lineId: "line-1",
+                  catalogItemId: "cat-1",
+                  drugCode: "AMOX",
+                  drugDisplayName: "阿莫西林胶囊",
+                  allergenCodes: [],
+                  doseAmount: "500",
+                  doseUnit: "mg",
+                  route: "oral",
+                  frequency: "tid",
+                  durationDays: "5",
+                  totalQuantity: "21",
+                  dispensingUnit: "capsule",
+                },
+              ],
+              signGate: {
+                allowed: true,
+                code: "READY",
+                message: "可以签署。",
+              },
+              uiCopy,
+              updatedAt: "2026-09-15T00:00:00.000Z",
+            },
+            uiCopy,
+          },
+        }),
+      };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<PrescriptionPanel encounterId="encounter-7" />);
+    expect(await screen.findByDisplayValue("500")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("检索本诊所药品目录"), {
+      target: { value: "对乙酰氨基酚" },
+    });
+    fireEvent.click(
+      await screen.findByRole("option", { name: /对乙酰氨基酚片/ }),
+    );
+    expect(screen.getByLabelText("单次剂量")).toHaveValue("");
+    expect(screen.getByLabelText("给药途径")).toHaveDisplayValue("请选择");
+    expect(screen.getByLabelText("频次")).toHaveDisplayValue("请选择");
+    expect(screen.getByLabelText("疗程（日）")).toHaveValue("");
+    expect(
+      screen.getByText("已选药品：对乙酰氨基酚片 0.5 g × 12 片"),
+    ).toBeInTheDocument();
+  });
+
+  it("fills catalog units without copying strength into the patient dose", async () => {
+    const uiCopy = {
+      draftStatus: "处方草稿（非正式处方）",
+      saveAction: "保存处方草稿",
+      evaluateAction: "运行安全检查",
+      signAction: "签署正式处方",
+      declineAction: "拒绝签署",
+      signConfirmPrompt: "签署后将成为正式处方医嘱。",
+      printAction: "打印正式处方",
+      previewAction: "预览正式处方",
+    };
+    const fetchMock = vi.fn(async (input: RequestInfo) => {
+      const url = String(input);
+      if (url.includes("/v1/drugs")) {
+        return {
+          ok: true,
+          json: async () => ({
+            data: {
+              drugs: [
+                {
+                  id: "cat-1",
+                  name: "阿莫西林胶囊",
+                  specification: "0.25 g × 24 粒",
+                  dosageForm: "胶囊剂",
+                  baseStockUnit: "盒",
+                  status: "ACTIVE",
+                  sourceSystem: "LOCAL_MVP",
+                  createdAt: "2026-08-21T00:00:00.000Z",
+                  updatedAt: "2026-08-21T01:00:00.000Z",
+                  clinicalCode: "AMOX",
+                  doseProfile: {
+                    strengthAmount: "250",
+                    strengthUnit: "mg",
+                    dispensingUnit: "capsule",
+                  },
+                },
+              ],
+            },
+          }),
+        };
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          data: { prescription: null, uiCopy },
+        }),
+      };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<PrescriptionPanel encounterId="encounter-7" />);
+    fireEvent.change(await screen.findByLabelText("检索本诊所药品目录"), {
+      target: { value: "阿莫西林" },
+    });
+    fireEvent.click(
+      await screen.findByRole("option", { name: /阿莫西林胶囊/ }),
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: "按目录规格填入剂量单位" }),
+    );
+    expect(screen.getByLabelText("单次剂量")).toHaveValue("");
+    expect(screen.getByLabelText("剂量单位")).toHaveValue("mg");
+    expect(screen.getByLabelText("发药单位")).toHaveValue("capsule");
+  });
+
+  it("does not expose dispense posting controls on the prescribe surface", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          data: {
+            prescription: {
+              id: "rx-1",
+              encounterId: "encounter-7",
+              patientId: "pat-1",
+              status: "SIGNED",
+              version: 2,
+              lines: [],
+              uiCopy: {
+                signedStatus: "已签署正式处方",
+                signAction: "签署正式处方",
+                printAction: "打印正式处方",
+              },
+            },
+            uiCopy: {
+              signedStatus: "已签署正式处方",
+              signAction: "签署正式处方",
+              printAction: "打印正式处方",
+            },
+          },
+        }),
+      }),
+    );
+    render(<PrescriptionPanel encounterId="encounter-7" />);
+    expect(await screen.findByText("已签署正式处方")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "确认发药核验" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "确认库存扣减" }),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("核验患者标识")).not.toBeInTheDocument();
+    expect(screen.getByText(/请到发药步骤核验/)).toBeInTheDocument();
+  });
+
+  it("does not expose prescribing or signing controls on the dispense surface", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          data: {
+            prescription: null,
+            uiCopy: {
+              draftStatus: "处方草稿（非正式处方）",
+              signAction: "签署正式处方",
+              saveAction: "保存处方草稿",
+            },
+          },
+        }),
+      }),
+    );
+    render(<DispensePanel encounterId="encounter-7" />);
+    expect(
+      await screen.findByText(/尚未签署正式处方，不能发药/),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "签署正式处方" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "保存处方草稿" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByLabelText("检索本诊所药品目录"),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "确认发药核验" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("hides abstention acknowledgment until safety is incomplete", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          data: {
+            prescription: null,
+            uiCopy: {
+              draftStatus: "处方草稿（非正式处方）",
+              saveAction: "保存处方草稿",
+              evaluateAction: "运行安全检查",
+              signAction: "签署正式处方",
+              printAction: "打印正式处方",
+            },
+          },
+        }),
+      }),
+    );
+    render(<PrescriptionPanel encounterId="encounter-7" />);
+    expect(await screen.findByText("尚未检查当前处方")).toBeInTheDocument();
+    expect(
+      screen.queryByLabelText("已知晓检查未完成（仅弃答时签方需要）"),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "覆盖安全检查" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("saves then evaluates from one primary action without signing", async () => {
+    const uiCopy = {
+      draftStatus: "处方草稿（非正式处方）",
+      saveAction: "保存处方草稿",
+      evaluateAction: "运行安全检查",
+      signAction: "签署正式处方",
+      declineAction: "拒绝签署",
+      printAction: "打印正式处方",
+    };
+    const draft = {
+      id: "rx-1",
+      encounterId: "encounter-7",
+      patientId: "pat-1",
+      status: "DRAFT" as const,
+      version: 1,
+      lines: [
+        {
+          lineId: "line-1",
+          catalogItemId: "cat-1",
+          drugCode: "AMOX",
+          drugDisplayName: "阿莫西林胶囊",
+          allergenCodes: [],
+          doseAmount: "500",
+          doseUnit: "mg",
+          route: "oral",
+          frequency: "tid",
+          durationDays: "5",
+          totalQuantity: "21",
+          dispensingUnit: "capsule",
+        },
+      ],
+      signGate: {
+        allowed: true,
+        code: "READY",
+        message: "可以签署。",
+      },
+      uiCopy,
+      updatedAt: "2026-09-15T00:00:00.000Z",
+    };
+    const fetchMock = vi.fn(async (input: RequestInfo, init?: RequestInit) => {
+      const url = String(input);
+      const method = init?.method ?? "GET";
+      if (url.includes("/prescription-draft/evaluate")) {
+        return {
+          ok: true,
+          json: async () => ({
+            data: {
+              prescription: { ...draft, version: 2 },
+              evaluation: {
+                overallOutcome: "PASS",
+                findings: [],
+              },
+              snapshot: {
+                capturedAt: "2026-09-15T00:00:00.000Z",
+                timeZone: "Asia/Shanghai",
+                ageYears: 40,
+                families: [],
+                incompleteFamilies: [],
+                coverageComplete: true,
+                inputHash: "b".repeat(64),
+              },
+            },
+          }),
+        };
+      }
+      if (url.includes("/prescription-draft") && method === "PUT") {
+        return {
+          ok: true,
+          json: async () => ({ data: { prescription: draft } }),
+        };
+      }
+      return {
+        ok: true,
+        json: async () => ({ data: { prescription: draft, uiCopy } }),
+      };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<PrescriptionPanel encounterId="encounter-7" />);
+    fireEvent.click(await screen.findByRole("button", { name: "保存并检查" }));
+    await waitFor(() => {
+      expect(
+        fetchMock.mock.calls.some(
+          ([url, init]) =>
+            String(url).includes("/prescription-draft") &&
+            (init as RequestInit | undefined)?.method === "PUT",
+        ),
+      ).toBe(true);
+    });
+    await waitFor(() => {
+      expect(
+        fetchMock.mock.calls.some((call) =>
+          String(call[0]).includes("/prescription-draft/evaluate"),
+        ),
+      ).toBe(true);
+    });
+    expect(
+      await screen.findByText("已覆盖的规则未发现阻断项"),
+    ).toBeInTheDocument();
+    expect(
+      fetchMock.mock.calls.some(
+        ([url, init]) =>
+          String(url).includes("/prescription-sign") &&
+          (init as RequestInit | undefined)?.method === "POST",
+      ),
+    ).toBe(false);
+  });
+
+  it("disables sign when safety is blocked and does not offer an override", async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo) => {
+      const url = String(input);
+      if (url.includes("/prescription-draft/evaluate")) {
+        return {
+          ok: true,
+          json: async () => ({
+            data: {
+              prescription: {
+                id: "rx-1",
+                encounterId: "encounter-7",
+                patientId: "pat-1",
+                status: "DRAFT",
+                version: 2,
+                lines: [],
+                signGate: {
+                  allowed: false,
+                  code: "SAFETY_BLOCKED",
+                  message: "安全检查已阻断，不能签署。",
+                },
+                uiCopy: {
+                  blockedCannotSign:
+                    "安全检查已阻断，不能签署。当前不允许覆盖阻断结果。",
+                  evaluationBlocked: "安全检查已阻断，不能签署。",
+                  signAction: "签署正式处方",
+                  evaluateAction: "运行安全检查",
+                },
+              },
+              evaluation: {
+                overallOutcome: "BLOCKED",
+                findings: [
+                  {
+                    checkKind: "ALLERGY",
+                    outcome: "BLOCK",
+                    code: "ALLERGY_CONTRAINDICATION",
+                    message: "与已记录过敏冲突。",
+                    drugCodes: ["AMOX"],
+                    lineIds: ["line-1"],
+                  },
+                ],
+              },
+            },
+          }),
+        };
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          data: {
+            prescription: {
+              id: "rx-1",
+              encounterId: "encounter-7",
+              patientId: "pat-1",
+              status: "DRAFT",
+              version: 1,
+              lines: [],
+              signGate: {
+                allowed: false,
+                code: "SAFETY_EVALUATION_MISSING_OR_STALE",
+                message: "必须先对当前草稿版本完成安全检查。",
+              },
+              uiCopy: {
+                signAction: "签署正式处方",
+                evaluateAction: "运行安全检查",
+                blockedCannotSign:
+                  "安全检查已阻断，不能签署。当前不允许覆盖阻断结果。",
+              },
+            },
+            uiCopy: {},
+          },
+        }),
+      };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<PrescriptionPanel encounterId="encounter-7" />);
+    fireEvent.click(
+      await screen.findByRole("button", { name: "运行安全检查" }),
+    );
+    expect(await screen.findByText("与已记录过敏冲突。")).toBeInTheDocument();
+    expect(
+      screen.getByText("安全检查已阻断，不能签署。当前不允许覆盖阻断结果。"),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "审阅并签署" })).toBeDisabled();
+    expect(
+      screen.queryByRole("button", { name: "签署正式处方" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "覆盖安全检查" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("shows a visible unavailable state when safety evaluation returns 503", async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo) => {
+      const url = String(input);
+      if (url.includes("/prescription-draft/evaluate")) {
+        return {
+          ok: false,
+          json: async () => ({
+            error: {
+              code: "PRESCRIPTION_SAFETY_AUDIT_FAILED",
+              message: "安全检查审计写入失败。",
+            },
+          }),
+        };
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          data: {
+            prescription: {
+              id: "rx-1",
+              encounterId: "encounter-7",
+              patientId: "pat-1",
+              status: "DRAFT",
+              version: 1,
+              lines: [],
+              signGate: {
+                allowed: false,
+                code: "SAFETY_EVALUATION_MISSING_OR_STALE",
+                message: "必须先对当前草稿版本完成安全检查。",
+              },
+              uiCopy: {
+                evaluateAction: "运行安全检查",
+                signAction: "签署正式处方",
+              },
+            },
+            uiCopy: {},
+          },
+        }),
+      };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<PrescriptionPanel encounterId="encounter-7" />);
+    fireEvent.click(
+      await screen.findByRole("button", { name: "运行安全检查" }),
+    );
+    expect(await screen.findByText("暂时无法完成处方检查")).toBeInTheDocument();
+    expect(screen.getByText("安全检查审计写入失败。")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "审阅并签署" })).toBeDisabled();
+    expect(
+      screen.queryByRole("button", { name: "签署正式处方" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("moves catalog highlight with arrow keys and selects only the active option on Enter", async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo) => {
+      const url = String(input);
+      if (url.includes("/v1/drugs")) {
+        return {
+          ok: true,
+          json: async () => ({
+            data: {
+              drugs: [
+                {
+                  id: "cat-025",
+                  name: "阿莫西林胶囊",
+                  specification: "0.25 g × 24 粒",
+                  dosageForm: "胶囊剂",
+                  brandName: "阿莫仙",
+                  baseStockUnit: "盒",
+                  status: "ACTIVE",
+                  sourceSystem: "LOCAL_MVP",
+                  createdAt: "2026-08-21T00:00:00.000Z",
+                  updatedAt: "2026-08-21T01:00:00.000Z",
+                  clinicalCode: "AMOX25",
+                },
+                {
+                  id: "cat-050",
+                  name: "阿莫西林胶囊",
+                  specification: "0.5 g × 12 粒",
+                  dosageForm: "胶囊剂",
+                  brandName: "阿莫仙",
+                  baseStockUnit: "盒",
+                  status: "ACTIVE",
+                  sourceSystem: "LOCAL_MVP",
+                  createdAt: "2026-08-21T00:00:00.000Z",
+                  updatedAt: "2026-08-21T01:00:00.000Z",
+                  clinicalCode: "AMOX50",
+                },
+              ],
+            },
+          }),
+        };
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          data: {
+            prescription: null,
+            uiCopy: {
+              draftStatus: "处方草稿（非正式处方）",
+              saveAction: "保存处方草稿",
+              signAction: "签署正式处方",
+            },
+          },
+        }),
+      };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<PrescriptionPanel encounterId="encounter-7" />);
+    const search = await screen.findByLabelText("检索本诊所药品目录");
+    fireEvent.change(search, { target: { value: "阿莫西林" } });
+    const first = await screen.findByRole("option", { name: /0.25 g/ });
+    expect(first).toHaveAttribute("aria-selected", "true");
+    fireEvent.keyDown(search, { key: "ArrowDown" });
+    expect(screen.getByRole("option", { name: /0.5 g/ })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    fireEvent.keyDown(search, { key: "Enter" });
+    expect(
+      screen.getByText("已选药品：阿莫西林胶囊 0.5 g × 12 粒"),
+    ).toBeInTheDocument();
+  });
+
+  it("does not select a catalog item while IME is composing", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo) => {
+        const url = String(input);
+        if (url.includes("/v1/drugs")) {
+          return {
+            ok: true,
+            json: async () => ({
+              data: {
+                drugs: [
+                  {
+                    id: "cat-1",
+                    name: "阿莫西林胶囊",
+                    specification: "0.25 g × 24 粒",
+                    baseStockUnit: "盒",
+                    status: "ACTIVE",
+                    sourceSystem: "LOCAL_MVP",
+                    createdAt: "2026-08-21T00:00:00.000Z",
+                    updatedAt: "2026-08-21T01:00:00.000Z",
+                    clinicalCode: "AMOX",
+                  },
+                ],
+              },
+            }),
+          };
+        }
+        return {
+          ok: true,
+          json: async () => ({
+            data: {
+              prescription: null,
+              uiCopy: {
+                draftStatus: "处方草稿（非正式处方）",
+                signAction: "签署正式处方",
+              },
+            },
+          }),
+        };
+      }),
+    );
+    render(<PrescriptionPanel encounterId="encounter-7" />);
+    const search = await screen.findByLabelText("检索本诊所药品目录");
+    fireEvent.change(search, { target: { value: "阿莫" } });
+    await screen.findByRole("option", { name: /阿莫西林胶囊/ });
+    fireEvent.keyDown(search, { key: "Enter", isComposing: true });
+    expect(screen.queryByText(/已选药品：/)).not.toBeInTheDocument();
+  });
+
+  it("does not sign or invent a drug when Enter is pressed with no catalog matches", async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo) => {
+      const url = String(input);
+      if (url.includes("/v1/drugs")) {
+        return { ok: true, json: async () => ({ data: { drugs: [] } }) };
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          data: {
+            prescription: null,
+            uiCopy: {
+              draftStatus: "处方草稿（非正式处方）",
+              signAction: "签署正式处方",
+            },
+          },
+        }),
+      };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<PrescriptionPanel encounterId="encounter-7" />);
+    const search = await screen.findByLabelText("检索本诊所药品目录");
+    fireEvent.change(search, { target: { value: "不存在的药" } });
+    expect(await screen.findByText(/未找到本诊所目录药品/)).toBeInTheDocument();
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    fireEvent.keyDown(search, { key: "Enter" });
+    expect(
+      fetchMock.mock.calls.some((call) =>
+        String(call[0]).includes("/prescription-sign"),
+      ),
+    ).toBe(false);
+  });
+
+  it("ignores a stale catalog response after the query has changed", async () => {
+    let resolveStale: ((value: unknown) => void) | undefined;
+    const fetchMock = vi.fn(async (input: RequestInfo) => {
+      const query = new URL(
+        String(input),
+        "https://clinic.local",
+      ).searchParams.get("q");
+      if (query === "a") {
+        return new Promise((resolve) => {
+          resolveStale = resolve;
+        });
+      }
+      if (query === "amxl") {
+        return {
+          ok: true,
+          json: async () => ({
+            data: {
+              drugs: [
+                {
+                  id: "cat-1",
+                  name: "阿莫西林胶囊",
+                  specification: "0.25 g × 24 粒",
+                  baseStockUnit: "盒",
+                  status: "ACTIVE",
+                  sourceSystem: "LOCAL_MVP",
+                  createdAt: "2026-08-21T00:00:00.000Z",
+                  updatedAt: "2026-08-21T01:00:00.000Z",
+                  clinicalCode: "AMOX",
+                },
+              ],
+            },
+          }),
+        };
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          data: {
+            prescription: null,
+            uiCopy: { draftStatus: "处方草稿（非正式处方）" },
+          },
+        }),
+      };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<PrescriptionPanel encounterId="encounter-7" />);
+    const search = await screen.findByLabelText("检索本诊所药品目录");
+    fireEvent.change(search, { target: { value: "a" } });
+    await waitFor(() => expect(resolveStale).toBeTypeOf("function"));
+    fireEvent.change(search, { target: { value: "amxl" } });
+    expect(
+      await screen.findByRole("option", { name: /阿莫西林胶囊/ }),
+    ).toBeInTheDocument();
+    resolveStale?.({
+      ok: true,
+      json: async () => ({
+        data: {
+          drugs: [
+            {
+              id: "stale",
+              name: "过期候选",
+              specification: "不应展示",
+              baseStockUnit: "盒",
+              status: "ACTIVE",
+              sourceSystem: "LOCAL_MVP",
+              createdAt: "2026-08-21T00:00:00.000Z",
+              updatedAt: "2026-08-21T01:00:00.000Z",
+              clinicalCode: "STALE",
+            },
+          ],
+        },
+      }),
+    });
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("option", { name: /过期候选/ }),
+      ).not.toBeInTheDocument();
+    });
+    expect(
+      screen.getByRole("option", { name: /阿莫西林胶囊/ }),
+    ).toBeInTheDocument();
+  });
+
+  it("ignores a stale catalog response after the query is cleared", async () => {
+    let resolveStale: ((value: unknown) => void) | undefined;
+    const fetchMock = vi.fn(async (input: RequestInfo) => {
+      const query = new URL(
+        String(input),
+        "https://clinic.local",
+      ).searchParams.get("q");
+      if (query === "amxl") {
+        return new Promise((resolve) => {
+          resolveStale = resolve;
+        });
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          data: {
+            prescription: null,
+            uiCopy: { draftStatus: "处方草稿（非正式处方）" },
+          },
+        }),
+      };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<PrescriptionPanel encounterId="encounter-7" />);
+    const search = await screen.findByLabelText("检索本诊所药品目录");
+    fireEvent.change(search, { target: { value: "amxl" } });
+    await waitFor(() => expect(resolveStale).toBeTypeOf("function"));
+    fireEvent.change(search, { target: { value: "" } });
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    resolveStale?.({
+      ok: true,
+      json: async () => ({
+        data: {
+          drugs: [
+            {
+              id: "stale",
+              name: "过期候选",
+              specification: "不应展示",
+              baseStockUnit: "盒",
+              status: "ACTIVE",
+              sourceSystem: "LOCAL_MVP",
+              createdAt: "2026-08-21T00:00:00.000Z",
+              updatedAt: "2026-08-21T01:00:00.000Z",
+              clinicalCode: "STALE",
+            },
+          ],
+        },
+      }),
+    });
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("option", { name: /过期候选/ }),
+      ).not.toBeInTheDocument();
+    });
+  });
+
+  it("offers a confirmable total only when dose and dispensing units match a fixed frequency", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          data: {
+            prescription: null,
+            uiCopy: {
+              draftStatus: "处方草稿（非正式处方）",
+              saveAction: "保存处方草稿",
+              signAction: "签署正式处方",
+            },
+          },
+        }),
+      }),
+    );
+    render(<PrescriptionPanel encounterId="encounter-7" />);
+    await screen.findByText("处方草稿（非正式处方）");
+    fireEvent.change(screen.getByLabelText("单次剂量"), {
+      target: { value: "1" },
+    });
+    fireEvent.change(screen.getByLabelText("剂量单位"), {
+      target: { value: "mL" },
+    });
+    fireEvent.change(screen.getByLabelText("频次"), {
+      target: { value: "bid" },
+    });
+    fireEvent.change(screen.getByLabelText("疗程（日）"), {
+      target: { value: "5" },
+    });
+    fireEvent.change(screen.getByLabelText("发药单位"), {
+      target: { value: "mL" },
+    });
+    expect(screen.getByText(/总量可为 10 毫升/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "采用建议总量" }));
+    expect(screen.getByLabelText("总量")).toHaveValue("10");
+    fireEvent.change(screen.getByLabelText("剂量单位"), {
+      target: { value: "mg" },
+    });
+    fireEvent.change(screen.getByLabelText("发药单位"), {
+      target: { value: "capsule" },
+    });
+    expect(
+      screen.queryByRole("button", { name: "采用建议总量" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("copies a signed historical prescription into a new unsigned draft and does not sign", async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo, init?: RequestInit) => {
+      const url = String(input);
+      const method = init?.method ?? "GET";
+      if (
+        url.includes("/encounters/encounter-7/prescription-draft") &&
+        method === "PUT"
+      ) {
+        const body = JSON.parse(String(init?.body));
+        return {
+          ok: true,
+          json: async () => ({
+            data: {
+              prescription: {
+                id: "rx-new",
+                encounterId: "encounter-7",
+                patientId: "patient-7",
+                status: "DRAFT",
+                version: 1,
+                lines: body.lines,
+                provenance: body.copiedFrom
+                  ? { copiedFrom: body.copiedFrom }
+                  : undefined,
+                signGate: {
+                  allowed: false,
+                  code: "SAFETY_EVALUATION_MISSING_OR_STALE",
+                  message: "必须先对当前草稿版本完成安全检查。",
+                },
+                uiCopy: {
+                  draftStatus: "处方草稿（非正式处方）",
+                  saveAction: "保存处方草稿",
+                },
+                updatedAt: "2026-09-15T00:00:00.000Z",
+              },
+            },
+          }),
+        };
+      }
+      if (url.includes("/encounters/encounter-old-b/prescription-draft")) {
+        return {
+          ok: true,
+          json: async () => ({
+            data: {
+              prescription: {
+                id: "rx-old-b",
+                encounterId: "encounter-old-b",
+                patientId: "patient-7",
+                status: "SIGNED",
+                version: 1,
+                lines: [
+                  {
+                    lineId: "old-b-line",
+                    catalogItemId: "drug-para",
+                    drugCode: "PARA",
+                    drugDisplayName: "对乙酰氨基酚片",
+                    allergenCodes: [],
+                    doseAmount: "1",
+                    doseUnit: "tablet",
+                    route: "oral",
+                    frequency: "tid",
+                    durationDays: "3",
+                    totalQuantity: "9",
+                    dispensingUnit: "tablet",
+                  },
+                ],
+                signGate: {
+                  allowed: false,
+                  code: "ALREADY_SIGNED",
+                  message: "已签署",
+                },
+              },
+              uiCopy: {},
+            },
+          }),
+        };
+      }
+      if (url.includes("/encounters/encounter-old/prescription-draft")) {
+        return {
+          ok: true,
+          json: async () => ({
+            data: {
+              prescription: {
+                id: "rx-old",
+                encounterId: "encounter-old",
+                patientId: "patient-7",
+                status: "SIGNED",
+                version: 4,
+                lines: [
+                  {
+                    lineId: "old-line-1",
+                    catalogItemId: "drug-amox",
+                    drugCode: "AMXL",
+                    drugDisplayName: "阿莫西林胶囊 0.25 g",
+                    allergenCodes: ["PENICILLIN"],
+                    doseAmount: "1",
+                    doseUnit: "unit",
+                    route: "oral",
+                    frequency: "tid",
+                    durationDays: "5",
+                    totalQuantity: "15",
+                    dispensingUnit: "capsule",
+                  },
+                ],
+                signGate: {
+                  allowed: false,
+                  code: "ALREADY_SIGNED",
+                  message: "已签署",
+                },
+              },
+              uiCopy: { draftStatus: "处方草稿（非正式处方）" },
+            },
+          }),
+        };
+      }
+      if (url.includes("/encounters/encounter-unsigned/prescription-draft")) {
+        return {
+          ok: true,
+          json: async () => ({
+            data: {
+              prescription: {
+                id: "rx-draft",
+                status: "DRAFT",
+                version: 1,
+                lines: [
+                  {
+                    lineId: "draft-line",
+                    catalogItemId: "drug-hidden",
+                    drugCode: "HID",
+                    drugDisplayName: "不应出现的草稿药",
+                    allergenCodes: [],
+                    doseAmount: "1",
+                    doseUnit: "unit",
+                    route: "oral",
+                    frequency: "once",
+                    durationDays: "1",
+                    totalQuantity: "1",
+                    dispensingUnit: "tablet",
+                  },
+                ],
+              },
+              uiCopy: {},
+            },
+          }),
+        };
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          data: {
+            prescription: null,
+            uiCopy: {
+              draftStatus: "处方草稿（非正式处方）",
+              saveAction: "保存处方草稿",
+              signAction: "签署正式处方",
+            },
+          },
+        }),
+      };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(
+      <PrescriptionPanel
+        encounterId="encounter-7"
+        patientHistory={[
+          {
+            id: "encounter-old",
+            status: "finished",
+            startedAt: "2026-08-18T01:00:00.000Z",
+            draftStatus: "no-working-draft",
+          },
+          {
+            id: "encounter-old-b",
+            status: "finished",
+            startedAt: "2026-08-16T01:00:00.000Z",
+            draftStatus: "no-working-draft",
+          },
+          {
+            id: "encounter-unsigned",
+            status: "finished",
+            startedAt: "2026-08-17T01:00:00.000Z",
+            draftStatus: "draft-present",
+          },
+        ]}
+      />,
+    );
+
+    expect(
+      await screen.findByRole("button", { name: "阿莫西林胶囊 0.25 g" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "对乙酰氨基酚片" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("不应出现的草稿药")).not.toBeInTheDocument();
+    expect(screen.getByText(/受控诊所处方模板尚未发布/)).toBeInTheDocument();
+    const copyButtons = screen.getAllByRole("button", {
+      name: "复制为待审核草稿",
+    });
+    expect(copyButtons).toHaveLength(2);
+    fireEvent.click(copyButtons[0]!);
+    expect(screen.getByLabelText("单次剂量")).toHaveValue("1");
+    expect(screen.getByLabelText("疗程（日）")).toHaveValue("5");
+    expect(
+      screen.getByText(/来源就诊 encounter-old，处方 rx-old，版本 4/),
+    ).toBeInTheDocument();
+    fireEvent.click(copyButtons[1]!);
+    expect(screen.getByText(MIXED_COPY_SOURCE_MESSAGE)).toBeInTheDocument();
+    expect(
+      screen.queryByDisplayValue("对乙酰氨基酚片"),
+    ).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "保存处方草稿" }));
+    await waitFor(() => {
+      const saveCall = fetchMock.mock.calls.find(
+        ([requestUrl, requestInit]) =>
+          String(requestUrl).includes(
+            "/encounters/encounter-7/prescription-draft",
+          ) && (requestInit as RequestInit | undefined)?.method === "PUT",
+      );
+      expect(JSON.parse(String((saveCall?.[1] as RequestInit).body))).toEqual(
+        expect.objectContaining({
+          copiedFrom: {
+            encounterId: "encounter-old",
+            prescriptionId: "rx-old",
+            version: 4,
+          },
+        }),
+      );
+    });
+    fireEvent.click(
+      screen.getByRole("button", { name: "阿莫西林胶囊 0.25 g" }),
+    );
+    expect(screen.getByLabelText("单次剂量")).toHaveValue("");
+    expect(screen.getByLabelText("疗程（日）")).toHaveValue("");
+    expect(
+      fetchMock.mock.calls.some(([url]) =>
+        String(url).includes("/prescription-sign"),
+      ),
+    ).toBe(false);
+  });
+
+  it("restores copied-from provenance from the saved working-layer draft", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          data: {
+            prescription: {
+              id: "rx-new",
+              encounterId: "encounter-7",
+              patientId: "patient-7",
+              status: "DRAFT",
+              version: 1,
+              lines: [
+                {
+                  lineId: "line-1",
+                  catalogItemId: "drug-amox",
+                  drugCode: "AMXL",
+                  drugDisplayName: "阿莫西林胶囊 0.25 g",
+                  allergenCodes: [],
+                  doseAmount: "1",
+                  doseUnit: "unit",
+                  route: "oral",
+                  frequency: "tid",
+                  durationDays: "5",
+                  totalQuantity: "15",
+                  dispensingUnit: "capsule",
+                },
+              ],
+              provenance: {
+                copiedFrom: {
+                  encounterId: "encounter-old",
+                  prescriptionId: "rx-old",
+                  version: 4,
+                },
+              },
+              signGate: {
+                allowed: false,
+                code: "SAFETY_EVALUATION_MISSING_OR_STALE",
+                message: "必须先对当前草稿版本完成安全检查。",
+              },
+              uiCopy: {
+                draftStatus: "处方草稿（非正式处方）",
+                saveAction: "保存处方草稿",
+              },
+              updatedAt: "2026-09-15T00:00:00.000Z",
+            },
+            uiCopy: { draftStatus: "处方草稿（非正式处方）" },
+          },
+        }),
+      }),
+    );
+    render(<PrescriptionPanel encounterId="encounter-7" />);
+    expect(
+      await screen.findByText(
+        /本草稿复制自已签署处方（来源就诊 encounter-old，处方 rx-old，版本 4）/,
+      ),
+    ).toBeInTheDocument();
   });
 });

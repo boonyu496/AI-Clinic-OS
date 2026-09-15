@@ -31,6 +31,7 @@ import {
   type ScribeNoteDraftGenerator,
 } from "../ports/scribe-note-draft-generator.js";
 import type { ClinicalScribeProviderRuntime } from "./clinical-scribe-provider-runtime.js";
+import { wavDurationMs } from "../adapters/asr/wav-audio.js";
 
 interface ServiceDependencies {
   clinicalGateway: ClinicalGateway;
@@ -76,13 +77,23 @@ function domainError(error: unknown): AppError {
     });
   }
   if (error instanceof AsrBatchTranscriptionError) {
+    const nestedCause =
+      error.cause &&
+      typeof error.cause === "object" &&
+      "code" in error.cause
+        ? error.cause
+        : error;
     return new AppError(503, error.code, error.message, error.retryable, {
-      cause: error,
+      cause: nestedCause,
     });
   }
   if (error instanceof ScribeNoteDraftGeneratorError) {
     return new AppError(503, error.code, error.message, error.retryable, {
-      cause: error,
+      cause: error.detailCode
+        ? Object.assign(new Error(error.detailCode), {
+            code: error.detailCode,
+          })
+        : error,
     });
   }
   return error instanceof AppError
@@ -147,12 +158,13 @@ export class ClinicalScribeTranscriptApplicationService {
             correlationId: input.correlationId,
           })
         : this.asr;
+      const durationMs = await this.resolveAudioDurationMs(input, session);
       const result = await asr.transcribeBatch({
         tenantId: input.context.tenantId,
         clinicId: input.context.clinicId,
         encounterId: input.encounterId,
         storageObjectRef: session.storageObjectRef,
-        durationMs: input.durationMs,
+        durationMs,
         contentType: input.contentType,
         correlationId: input.correlationId,
       });
@@ -301,9 +313,10 @@ export class ClinicalScribeTranscriptApplicationService {
       input.context,
       input.encounterId,
     );
-    const session =
-      await this.dependencies.sessionRepository.readCurrentSession(input);
-    if (!session || session.id !== input.sessionId) {
+    const session = await this.dependencies.sessionRepository.findScopedSession(
+      input,
+    );
+    if (!session) {
       throw new AppError(
         404,
         "CLINICAL_SCRIBE_SESSION_NOT_FOUND",
@@ -395,5 +408,30 @@ export class ClinicalScribeTranscriptApplicationService {
       );
     }
     return transcript;
+  }
+
+  private async resolveAudioDurationMs(
+    input: TranscriptRequestIdentity & { durationMs: number },
+    session: ClinicalScribeSession,
+  ): Promise<number> {
+    const fallback = Math.max(1, input.durationMs);
+    if (!this.dependencies.audioStorage) return fallback;
+    try {
+      const audio = await this.dependencies.audioStorage.readSessionAudio({
+        context: input.context,
+        encounterId: input.encounterId,
+        sessionId: session.id,
+        storageObjectRef: session.storageObjectRef,
+      });
+      return wavDurationMs(audio.bytes) ?? fallback;
+    } catch (error) {
+      if (
+        error instanceof AppError &&
+        error.code === "CLINICAL_SCRIBE_AUDIO_UNAVAILABLE"
+      ) {
+        return fallback;
+      }
+      throw error;
+    }
   }
 }

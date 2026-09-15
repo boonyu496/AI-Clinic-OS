@@ -1,4 +1,6 @@
 import {
+  canRecordPlatformClinicBindings,
+  canVerifyPlatformClinicBindings,
   nextPlatformClinicStatus,
   type PlatformClinicRecord,
 } from "../../domain/platform-clinic-lifecycle.js";
@@ -95,7 +97,7 @@ export class InMemoryPlatformClinicRegistry implements PlatformClinicRegistry {
     expectedVersion: number;
   }): Promise<PlatformClinicRecord> {
     const current = this.requireCurrent(input);
-    if (current.status !== "PENDING_CONFIGURATION") {
+    if (!canRecordPlatformClinicBindings(current)) {
       throw new PlatformClinicRegistryConflictError(
         "CLINIC_BINDING_STATE_INVALID",
       );
@@ -120,11 +122,7 @@ export class InMemoryPlatformClinicRegistry implements PlatformClinicRegistry {
   }): Promise<PlatformClinicRecord> {
     const current = this.requireCurrent(input);
     this.assertVersion(current, input.expectedVersion);
-    if (
-      current.status !== "PENDING_CONFIGURATION" ||
-      !current.binding.medplumOrganizationRef ||
-      !current.binding.erpCompanyRef
-    ) {
+    if (!canVerifyPlatformClinicBindings(current)) {
       throw new PlatformClinicRegistryConflictError(
         "CLINIC_EXTERNAL_BINDINGS_INCOMPLETE",
       );

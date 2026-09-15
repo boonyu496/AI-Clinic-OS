@@ -98,6 +98,46 @@ describe("Platform Admin provider secrets", () => {
     expect(JSON.stringify(llm.json())).not.toContain("synthetic-deepseek-key");
   });
 
+  it("lets platform admin store iFlytek ASR with AppID and 接口密钥 only", async () => {
+    const custody = new InMemoryProviderSecretCustody();
+    const app = buildApp({
+      principalResolver: resolverFor(platformAdminPrincipal()),
+      providerSecretCustody: custody,
+      providerSecretWrappingKeyHex: wrappingKeyHex,
+    });
+    apps.push(app);
+
+    const asr = await app.inject({
+      method: "POST",
+      url: "/v1/platform-admin/provider-secrets",
+      headers,
+      payload: {
+        kind: "ASR_TRANSCRIPTION",
+        vendor: "IFLYTEK",
+        appId: "synthetic1",
+        apiKey: "synthetic-iflytek-key",
+        processingRegion: "CN",
+        targetTenantId: "tenant-a",
+        assignClinicId: "clinic-a",
+      },
+    });
+    expect(asr.statusCode).toBe(200);
+    expect(asr.json().data).toMatchObject({
+      kind: "ASR_TRANSCRIPTION",
+      vendor: "IFLYTEK",
+      configured: true,
+      assigned: true,
+      displayName: "科大讯飞 录音文件转写",
+    });
+    expect(JSON.stringify(asr.json())).not.toContain("synthetic-iflytek-key");
+    expect(
+      await custody.hasConfiguredSecret(
+        { tenantId: "tenant-a", clinicId: "clinic-a" },
+        "ASR_TRANSCRIPTION",
+      ),
+    ).toBe(true);
+  });
+
   it("rejects clinic admin, overseas OpenAI hosts and iFlytek-as-LLM on the platform write path", async () => {
     const custody = new InMemoryProviderSecretCustody();
     const clinicAdminApp = buildApp({
@@ -373,5 +413,51 @@ describe("Platform Admin provider secrets", () => {
     });
     expect(response.statusCode).toBe(403);
     expect(response.json().error.code).toBe("PLATFORM_ADMIN_ACCESS_FORBIDDEN");
+  });
+
+  it("lets a platform admin verify an active legacy clinic without deactivating it", async () => {
+    const registry = new InMemoryPlatformClinicRegistry();
+    const created = await registry.createTenantWithPrimaryClinic({
+      tenantId: "tenant-legacy",
+      clinicId: "clinic-legacy",
+      tenantDisplayName: "既有租户",
+      clinicDisplayName: "既有诊所",
+      timezone: "Asia/Shanghai",
+      idempotencyKey: "legacy-seed",
+      actorId: "platform-admin-1",
+      correlationId: "legacy-seed",
+    });
+    const bound = await registry.bindExternalSystems({
+      tenantId: "tenant-legacy",
+      clinicId: "clinic-legacy",
+      medplumOrganizationRef: "legacy:unverified:medplum:clinic-legacy",
+      erpCompanyRef: "legacy:unverified:erp:clinic-legacy",
+      expectedVersion: created.clinic.statusVersion,
+    });
+    const seeded = [...registry.clinics.values()][0]!;
+    seeded.status = "ACTIVE";
+    seeded.binding.provenance = "LEGACY_UNVERIFIED";
+    seeded.binding.verifiedAt = null;
+
+    const app = buildApp({
+      principalResolver: resolverFor(platformAdminPrincipal()),
+      platformClinicRegistry: registry,
+    });
+    apps.push(app);
+
+    const verified = await app.inject({
+      method: "POST",
+      url: "/v1/platform-admin/tenants/tenant-legacy/clinics/clinic-legacy/bindings/verify",
+      headers,
+      payload: {
+        expectedVersion: bound.statusVersion,
+        verificationNote: "existing synthetic clinic bindings confirmed",
+      },
+    });
+    expect(verified.statusCode).toBe(200);
+    expect(verified.json().data.clinic).toMatchObject({
+      status: "ACTIVE",
+      binding: { provenance: "PLATFORM_VERIFIED" },
+    });
   });
 });

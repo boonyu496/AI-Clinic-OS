@@ -20,10 +20,7 @@ import {
   IdentityOnboardingAuditWriteError,
   IdentityOnboardingConflictError,
 } from "../ports/identity-onboarding-repository.js";
-import type {
-  SqlExecutor,
-  TransactionalSqlExecutor,
-} from "./encounter-note-repository.js";
+import type { TransactionalSqlExecutor } from "./encounter-note-repository.js";
 import { PostgresWorkspaceAccessAuditRepository } from "./workspace-access-audit-repository.js";
 
 export class PostgresIdentityOnboardingRepository implements IdentityOnboardingRepository {

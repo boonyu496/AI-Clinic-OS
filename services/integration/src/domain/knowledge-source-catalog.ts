@@ -15,7 +15,8 @@ export const knowledgeDocumentStatuses = [
   "REVOKED",
 ] as const;
 
-export type KnowledgeDocumentStatus = (typeof knowledgeDocumentStatuses)[number];
+export type KnowledgeDocumentStatus =
+  (typeof knowledgeDocumentStatuses)[number];
 
 export const knowledgeLicenseKinds = [
   "SYNTHETIC_TEST_ONLY",
@@ -32,8 +33,7 @@ export const knowledgeSourceCatalogCopy = {
     "已登记来源均已过期或被替代。新的建议不得默认引用，系统不会编造替代正文。",
   conflict:
     "同一知识域存在互相冲突的现行来源。系统并列展示出处，不融合成唯一结论。",
-  insufficient:
-    "来源缺少发布机构、版本、许可或适用范围，证据不足，予以弃答。",
+  insufficient: "来源缺少发布机构、版本、许可或适用范围，证据不足，予以弃答。",
   unavailable: "知识来源清单暂不可用。手工病历、开方、收费和发药仍可继续。",
   notPatientRecord: "知识来源属于知识层，不是患者病历。",
   noBodyCopied: "清单只保存出处元数据，不保存未授权全文。",
@@ -91,11 +91,11 @@ export interface KnowledgeSourceCatalogView {
 function hasRequiredProvenance(source: KnowledgeSourceRecord): boolean {
   return Boolean(
     source.publisher.trim() &&
-      source.title.trim() &&
-      source.version.trim() &&
-      source.applicability.trim() &&
-      source.licenseKind &&
-      (source.sourceUrl?.trim() || source.archiveReference?.trim()),
+    source.title.trim() &&
+    source.version.trim() &&
+    source.applicability.trim() &&
+    source.licenseKind &&
+    (source.sourceUrl?.trim() || source.archiveReference?.trim()),
   );
 }
 
@@ -105,7 +105,10 @@ export function isCurrentKnowledgeSource(
 ): boolean {
   if (source.documentStatus !== "PUBLISHED") return false;
   if (source.licenseKind === "NOT_LICENSED_FOR_REDISTRIBUTION") return false;
-  if (source.expiryDate && new Date(source.expiryDate).getTime() <= now.getTime()) {
+  if (
+    source.expiryDate &&
+    new Date(source.expiryDate).getTime() <= now.getTime()
+  ) {
     return false;
   }
   return true;
@@ -128,7 +131,9 @@ export function evaluateKnowledgeSourceCatalog(
     };
   }
 
-  const current = scoped.filter((record) => isCurrentKnowledgeSource(record, now));
+  const current = scoped.filter((record) =>
+    isCurrentKnowledgeSource(record, now),
+  );
   if (current.length === 0) {
     return {
       state: "stale",
@@ -182,10 +187,11 @@ export function evaluateKnowledgeSourceCatalog(
   };
 }
 
-export function publicKnowledgeSource(source: KnowledgeSourceRecord): Omit<
-  KnowledgeSourceRecord,
-  "tenantId" | "clinicId"
-> {
-  const { tenantId: _tenantId, clinicId: _clinicId, ...visible } = source;
+export function publicKnowledgeSource(
+  source: KnowledgeSourceRecord,
+): Omit<KnowledgeSourceRecord, "tenantId" | "clinicId"> {
+  const { tenantId, clinicId, ...visible } = source;
+  void tenantId;
+  void clinicId;
   return visible;
 }

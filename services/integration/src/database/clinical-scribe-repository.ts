@@ -13,6 +13,7 @@ import type {
   ClinicalScribeStartLookupInput,
   CreateClinicalScribeSessionInput,
   ReadClinicalScribeSessionInput,
+  ReadNamedClinicalScribeSessionInput,
   TransitionClinicalScribeSessionInput,
   UpdateClinicalScribeStorageStateInput,
 } from "../ports/clinical-scribe-repository.js";
@@ -182,26 +183,54 @@ async function appendAudit(
   );
 }
 
+function isUniqueViolation(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    (error as { code?: string }).code === "23505"
+  );
+}
+
 async function findSession(
   database: SqlExecutor,
   input: {
     context: { tenantId: string; clinicId: string };
     encounterId: string;
   },
-  options: { sessionId?: string; forUpdate?: boolean } = {},
+  options: {
+    sessionId?: string;
+    forUpdate?: boolean;
+    openOnly?: boolean;
+  } = {},
 ): Promise<ClinicalScribeSessionRow | undefined> {
   const values: unknown[] = [
     input.context.tenantId,
     input.context.clinicId,
     input.encounterId,
   ];
-  const sessionFilter = options.sessionId
-    ? ` AND id = $${values.push(options.sessionId)}`
-    : "";
+  const filters: string[] = [];
+  if (options.sessionId) {
+    filters.push(`AND id = $${values.push(options.sessionId)}`);
+  }
+  if (options.openOnly) {
+    filters.push(`AND status IN ('RECORDING', 'PAUSED')`);
+  }
+  const ordering = options.sessionId
+    ? ""
+    : `ORDER BY
+        CASE
+          WHEN status IN ('RECORDING', 'PAUSED') THEN 0
+          ELSE 1
+        END,
+        started_at DESC
+      LIMIT 1`;
   const result = await database.query<ClinicalScribeSessionRow>(
     `SELECT ${RETURNING_COLUMNS}
        FROM clinical_scribe_session
-      WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3${sessionFilter}
+      WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3
+        ${filters.join(" ")}
+      ${ordering}
       ${options.forUpdate ? "FOR UPDATE" : ""}`,
     values,
   );
@@ -246,16 +275,19 @@ export class PostgresClinicalScribeRepository implements ClinicalScribeRepositor
       }
       const existing = await findSession(transaction, input, {
         forUpdate: true,
+        openOnly: true,
       });
       if (existing) {
         throw new AppError(
           409,
           "CLINICAL_SCRIBE_SESSION_EXISTS",
-          "当前就诊已存在录音会话。",
+          "当前就诊已有进行中的录音，请先停止后再开始新的录音。",
           false,
         );
       }
-      const inserted = await transaction.query<ClinicalScribeSessionRow>(
+      let inserted;
+      try {
+        inserted = await transaction.query<ClinicalScribeSessionRow>(
         `INSERT INTO clinical_scribe_session (
           id, tenant_id, clinic_id, encounter_id, patient_id, actor_id,
           actor_role, status, storage_state, storage_object_ref,
@@ -283,7 +315,18 @@ export class PostgresClinicalScribeRepository implements ClinicalScribeRepositor
           input.startedAt,
           input.expiresAt,
         ],
-      );
+        );
+      } catch (error) {
+        if (isUniqueViolation(error)) {
+          throw new AppError(
+            409,
+            "CLINICAL_SCRIBE_SESSION_EXISTS",
+            "当前就诊已有进行中的录音，请先停止后再开始新的录音。",
+            false,
+          );
+        }
+        throw error;
+      }
       await appendAudit(transaction, {
         tenantId: input.context.tenantId,
         clinicId: input.context.clinicId,
@@ -321,6 +364,15 @@ export class PostgresClinicalScribeRepository implements ClinicalScribeRepositor
       });
       return toSession(row);
     });
+  }
+
+  async findScopedSession(
+    input: ReadNamedClinicalScribeSessionInput,
+  ): Promise<ClinicalScribeSession | undefined> {
+    const row = await findSession(this.database, input, {
+      sessionId: input.sessionId,
+    });
+    return row ? toSession(row) : undefined;
   }
 
   async transitionSession(
@@ -382,11 +434,15 @@ export class PostgresClinicalScribeRepository implements ClinicalScribeRepositor
           : current.storage_state;
       const updated = await transaction.query<ClinicalScribeSessionRow>(
         `UPDATE clinical_scribe_session
-            SET status = $5, storage_state = $6, version = version + 1,
-                updated_at = $7,
-                stopped_at = CASE WHEN $5 = 'STOPPED' THEN $7 ELSE stopped_at END,
+            SET status = $5::varchar, storage_state = $6::varchar,
+                version = version + 1,
+                updated_at = $7::timestamptz,
+                stopped_at = CASE
+                  WHEN $5::varchar = 'STOPPED' THEN $7::timestamptz
+                  ELSE stopped_at
+                END,
                 consent_withdrawn_at = CASE
-                  WHEN $5 = 'CONSENT_WITHDRAWN' THEN $7
+                  WHEN $5::varchar = 'CONSENT_WITHDRAWN' THEN $7::timestamptz
                   ELSE consent_withdrawn_at
                 END
           WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3
@@ -462,14 +518,14 @@ export class PostgresClinicalScribeRepository implements ClinicalScribeRepositor
       });
       const updated = await transaction.query<ClinicalScribeSessionRow>(
         `UPDATE clinical_scribe_session
-            SET storage_state = $5,
+            SET storage_state = $5::varchar,
                 deletion_claimed_at = NULL,
                 deletion_retry_after = CASE
-                  WHEN $5 = 'DELETION_PENDING'
+                  WHEN $5::varchar = 'DELETION_PENDING'
                     THEN $6::timestamptz + INTERVAL '5 minutes'
                   ELSE NULL
                 END,
-                updated_at = $6
+                updated_at = $6::timestamptz
           WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3
             AND id = $4
           RETURNING ${RETURNING_COLUMNS}`,
@@ -497,10 +553,13 @@ export class PostgresClinicalScribeRepository implements ClinicalScribeRepositor
            SELECT id AS claimed_id, storage_state AS prior_storage_state
              FROM clinical_scribe_session
             WHERE (
-              storage_state = 'READY' AND expires_at <= $1
+              storage_state = 'READY' AND expires_at <= $1::timestamptz
             ) OR (
               storage_state = 'DELETION_PENDING'
-              AND (deletion_retry_after IS NULL OR deletion_retry_after <= $1)
+              AND (
+                deletion_retry_after IS NULL
+                OR deletion_retry_after <= $1::timestamptz
+              )
             )
             ORDER BY expires_at, id
             LIMIT $2
@@ -512,11 +571,11 @@ export class PostgresClinicalScribeRepository implements ClinicalScribeRepositor
                   ELSE 'STOPPED'
                 END,
                 storage_state = 'DELETION_PENDING',
-                deletion_claimed_at = $1,
+                deletion_claimed_at = $1::timestamptz,
                 deletion_retry_after = $1::timestamptz + INTERVAL '5 minutes',
                 version = version + 1,
-                updated_at = $1,
-                stopped_at = COALESCE(stopped_at, $1)
+                updated_at = $1::timestamptz,
+                stopped_at = COALESCE(stopped_at, $1::timestamptz)
            FROM due
           WHERE session.id = due.claimed_id
           RETURNING ${RETURNING_COLUMNS}, due.prior_storage_state`,

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   evaluatePlatformProviderSecret,
   evaluateProviderSecretSubmission,
+  iflytekSignaSecret,
   isDomesticOrTestEndpoint,
   openProviderSecret,
   sealProviderSecret,
@@ -23,6 +24,40 @@ describe("evaluatePlatformProviderSecret", () => {
       vendor: "IFLYTEK",
       displayName: "科大讯飞 录音文件转写",
       endpoint: "https://raasr.xfyun.cn",
+    });
+    if (asr.outcome === "ACCEPTABLE" && asr.payload.vendor === "IFLYTEK") {
+      expect(asr.payload.apiKey).toBe("synthetic-api-key");
+      expect(asr.payload.apiSecret).toBe("synthetic-api-key");
+    }
+    expect(
+      iflytekSignaSecret({
+        apiKey: "synthetic-api-key",
+        apiSecret: "",
+      }),
+    ).toBe("synthetic-api-key");
+    expect(
+      iflytekSignaSecret({
+        apiKey: "synthetic-api-key",
+        apiSecret: "synthetic-webapi-secret",
+      }),
+    ).toBe("synthetic-api-key");
+
+    expect(
+      evaluatePlatformProviderSecret({
+        kind: "ASR_TRANSCRIPTION",
+        vendor: "IFLYTEK",
+        appId: "synthetic-app",
+        apiKey: "synthetic-api-key",
+        processingRegion: "CN",
+      }),
+    ).toMatchObject({
+      outcome: "ACCEPTABLE",
+      payload: {
+        vendor: "IFLYTEK",
+        appId: "synthetic-app",
+        apiKey: "synthetic-api-key",
+        apiSecret: "synthetic-api-key",
+      },
     });
 
     const llm = evaluatePlatformProviderSecret(

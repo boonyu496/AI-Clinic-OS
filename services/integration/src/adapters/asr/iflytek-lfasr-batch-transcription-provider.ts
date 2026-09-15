@@ -9,12 +9,14 @@ import {
 import {
   IFLYTEK_LFASR_DEFAULT_ENDPOINT,
   IFLYTEK_LFASR_MEDICAL_DOMAIN,
+  iflytekSignaSecret,
   type IflytekAsrCredentialPayload,
 } from "../../domain/scribe-runtime-policy.js";
 import {
   assertProviderEndpointSafe,
   type ProviderEndpointPolicy,
 } from "../provider/provider-outbound-policy.js";
+import { wavDurationMs } from "./wav-audio.js";
 
 export interface IflytekAudioBytes {
   bytes: Uint8Array;
@@ -40,7 +42,7 @@ interface LfasrApiResponse {
   content?: {
     orderId?: string;
     orderResult?: string;
-    orderInfo?: { status?: number };
+    orderInfo?: { status?: number; failType?: number };
   };
 }
 
@@ -69,7 +71,11 @@ export function parseIflytekLfasrOrderResult(
   try {
     parsed = JSON.parse(orderResult) as unknown;
   } catch {
-    throw new AsrBatchTranscriptionError("ASR_INVALID_RESPONSE", false);
+    throw new AsrBatchTranscriptionError("ASR_INVALID_RESPONSE", false, {
+      cause: Object.assign(new Error("iflytek-order-result"), {
+        code: "unparseable-order-result",
+      }),
+    });
   }
   const lattice = extractLattice(parsed);
   const segments: AsrBatchTranscriptionSegment[] = [];
@@ -99,7 +105,11 @@ export function parseIflytekLfasrOrderResult(
     });
   }
   if (segments.length === 0) {
-    throw new AsrBatchTranscriptionError("ASR_INVALID_RESPONSE", false);
+    throw new AsrBatchTranscriptionError("ASR_INVALID_RESPONSE", false, {
+      cause: Object.assign(new Error("iflytek-order-result"), {
+        code: "empty-segments",
+      }),
+    });
   }
   return segments;
 }
@@ -107,8 +117,12 @@ export function parseIflytekLfasrOrderResult(
 function extractLattice(value: unknown): unknown[] {
   if (!value || typeof value !== "object") return [];
   const record = value as Record<string, unknown>;
-  if (Array.isArray(record.lattice)) return record.lattice;
-  if (Array.isArray(record.lattice2)) return record.lattice2;
+  if (Array.isArray(record.lattice) && record.lattice.length > 0) {
+    return record.lattice;
+  }
+  if (Array.isArray(record.lattice2) && record.lattice2.length > 0) {
+    return record.lattice2;
+  }
   return [];
 }
 
@@ -171,7 +185,7 @@ function normalizeJson1Best(item: unknown):
 function toMilliseconds(value: string): number {
   const numeric = Number(value);
   if (!Number.isFinite(numeric) || numeric < 0) return 0;
-  return Math.round(numeric * 10);
+  return Math.round(numeric);
 }
 
 export class IflytekLfasrBatchTranscriptionProvider implements AsrBatchTranscriptionProvider {
@@ -193,7 +207,7 @@ export class IflytekLfasrBatchTranscriptionProvider implements AsrBatchTranscrip
       ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
     this.nowSeconds =
       options.nowSeconds ?? (() => Math.floor(Date.now() / 1000));
-    this.maxPolls = options.maxPolls ?? 8;
+    this.maxPolls = options.maxPolls ?? 90;
   }
 
   async transcribeBatch(
@@ -206,14 +220,15 @@ export class IflytekLfasrBatchTranscriptionProvider implements AsrBatchTranscrip
     if (!audio?.bytes.length) {
       throw new AsrBatchTranscriptionError("ASR_UNAVAILABLE", false);
     }
-    const orderId = await this.upload(input, audio);
+    const durationMs = wavDurationMs(audio.bytes) ?? input.durationMs;
+    const orderId = await this.upload({ ...input, durationMs }, audio);
     const orderResult = await this.pollResult(orderId);
     return {
       provider: "IFLYTEK",
       model: "lfasr-medical",
       modelVersion: "v2",
       language: input.languageHint ?? "zh-CN",
-      segments: parseIflytekLfasrOrderResult(orderResult, input.durationMs),
+      segments: parseIflytekLfasrOrderResult(orderResult, durationMs),
     };
   }
 
@@ -221,7 +236,7 @@ export class IflytekLfasrBatchTranscriptionProvider implements AsrBatchTranscrip
     const ts = String(this.nowSeconds());
     const signa = createIflytekLfasrSigna(
       this.options.credentials.appId,
-      this.options.credentials.apiSecret,
+      iflytekSignaSecret(this.options.credentials),
       ts,
     );
     return new URLSearchParams({
@@ -238,42 +253,55 @@ export class IflytekLfasrBatchTranscriptionProvider implements AsrBatchTranscrip
     const query = this.authQuery();
     query.set("fileName", audio.fileName);
     query.set("fileSize", String(audio.bytes.byteLength));
-    query.set(
-      "duration",
-      String(Math.max(1, Math.round(input.durationMs / 1000))),
-    );
+    query.set("duration", String(Math.max(1, input.durationMs)));
     query.set("language", "cn");
     query.set("pd", IFLYTEK_LFASR_MEDICAL_DOMAIN);
-    const body = new FormData();
-    body.append(
-      "file",
-      new Blob([audio.bytes], { type: input.contentType }),
-      audio.fileName,
-    );
+    if (audio.fileName.toLowerCase().endsWith(".wav")) {
+      query.set("standardWav", "1");
+    }
     const response = await this.request(
       `${this.endpoint}/v2/api/upload?${query.toString()}`,
-      { method: "POST", body },
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/octet-stream" },
+        body: Buffer.from(audio.bytes),
+      },
     );
     const orderId = response.content?.orderId;
     if (!orderId) {
-      throw new AsrBatchTranscriptionError("ASR_INVALID_RESPONSE", false);
+      throw new AsrBatchTranscriptionError("ASR_INVALID_RESPONSE", false, {
+        cause: Object.assign(new Error("iflytek-upload"), {
+          code: "missing-order-id",
+        }),
+      });
     }
     return orderId;
   }
 
   private async pollResult(orderId: string): Promise<string> {
     for (let attempt = 0; attempt < this.maxPolls; attempt += 1) {
-      if (attempt > 0) await this.sleep(200);
+      if (attempt > 0) await this.sleep(2_000);
       const query = this.authQuery();
       query.set("orderId", orderId);
       query.set("resultType", "transfer");
       const response = await this.request(
         `${this.endpoint}/v2/api/getResult?${query.toString()}`,
-        { method: "POST" },
+        { method: "GET" },
       );
       const status = response.content?.orderInfo?.status;
-      if (status === 4 && response.content?.orderResult) {
-        return response.content.orderResult;
+      const failType = response.content?.orderInfo?.failType;
+      if (status === 4) {
+        if (failType && failType !== 0) {
+          throw new AsrBatchTranscriptionError("ASR_REJECTED", false, {
+            cause: Object.assign(new Error("iflytek-failed"), {
+              code: `failType:${failType}`,
+            }),
+          });
+        }
+        if (response.content?.orderResult) {
+          return response.content.orderResult;
+        }
+        throw new AsrBatchTranscriptionError("ASR_INVALID_RESPONSE", false);
       }
       if (status === -1) {
         throw new AsrBatchTranscriptionError("ASR_REJECTED", false);
@@ -318,7 +346,11 @@ export class IflytekLfasrBatchTranscriptionProvider implements AsrBatchTranscrip
       throw new AsrBatchTranscriptionError("ASR_INVALID_RESPONSE", false);
     }
     if (payload.code && payload.code !== "000000") {
-      throw new AsrBatchTranscriptionError("ASR_REJECTED", false);
+      throw new AsrBatchTranscriptionError("ASR_REJECTED", false, {
+        cause: Object.assign(new Error("iflytek-rejected"), {
+          code: String(payload.code),
+        }),
+      });
     }
     return payload;
   }

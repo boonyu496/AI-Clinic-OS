@@ -142,7 +142,7 @@ describe("ACI-0118 batch transcription seam", () => {
       await expect(provider.transcribeBatch(input)).rejects.toMatchObject({
         code,
         retryable,
-        message: "批量转写不可用，请继续手工记录。",
+        message: "语音转写不可用，请继续手工记录。",
         manualWorkflowRequired: true,
       });
     },
@@ -158,7 +158,7 @@ describe("ACI-0118 batch transcription seam", () => {
     await expect(provider.transcribeBatch(input)).rejects.toMatchObject({
       code: "ASR_UNAVAILABLE",
       retryable: true,
-      message: "批量转写不可用，请继续手工记录。",
+      message: "语音转写不可用，请继续手工记录。",
     });
   });
 

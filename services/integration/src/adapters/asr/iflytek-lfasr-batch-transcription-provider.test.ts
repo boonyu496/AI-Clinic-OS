@@ -24,7 +24,7 @@ const orderResult = JSON.stringify({
       json_1best: JSON.stringify({
         st: {
           bg: "0",
-          ed: "150",
+          ed: "1500",
           rt: [{ ws: [{ cw: [{ w: "患者陈述合成测试内容。", wc: "0.96" }] }] }],
         },
       }),
@@ -44,6 +44,31 @@ describe("Iflytek LFASR batch transcription", () => {
         endMs: 1_500,
         text: "患者陈述合成测试内容。",
         confidence: 0.96,
+        uncertainty: "NONE",
+      },
+    ]);
+  });
+
+  it("keeps official millisecond sentence timestamps instead of treating them as 10ms frames", () => {
+    const official = JSON.stringify({
+      lattice: [
+        {
+          json_1best: JSON.stringify({
+            st: {
+              bg: "50",
+              ed: "1840",
+              rt: [{ ws: [{ cw: [{ w: "这是一条测试音频。", wc: "1.0" }] }] }],
+            },
+          }),
+        },
+      ],
+    });
+    expect(parseIflytekLfasrOrderResult(official, 2_000)).toEqual([
+      {
+        startMs: 50,
+        endMs: 1_840,
+        text: "这是一条测试音频。",
+        confidence: 1,
         uncertainty: "NONE",
       },
     ]);
@@ -70,12 +95,17 @@ describe("Iflytek LFASR batch transcription", () => {
           },
         }),
       });
+    const expectedSigna = createIflytekLfasrSigna(
+      "synthetic1",
+      "synthetic-api-key",
+      "1700000000",
+    );
     const provider = new IflytekLfasrBatchTranscriptionProvider({
       credentials: {
         vendor: "IFLYTEK",
         appId: "synthetic1",
         apiKey: "synthetic-api-key",
-        apiSecret: "synthetic-api-secret",
+        apiSecret: "",
       },
       fetchImplementation: fetchImplementation as unknown as typeof fetch,
       loadAudio: async () => ({
@@ -91,6 +121,19 @@ describe("Iflytek LFASR batch transcription", () => {
     expect(result.segments[0]?.text).toBe("患者陈述合成测试内容。");
     const urls = fetchImplementation.mock.calls.map((call) => String(call[0]));
     expect(urls[0]).toContain("raasr.xfyun.cn");
+    expect(urls[0]).toContain("/v2/api/upload");
+    expect(urls[0]).toContain("appId=");
+    expect(urls[0]).toContain("standardWav=1");
+    expect(urls[0]).toContain("duration=4000");
+    expect(urls[0]).toContain(`signa=${encodeURIComponent(expectedSigna)}`);
+    expect(urls[1]).toContain("/v2/api/getResult");
+    expect(fetchImplementation.mock.calls[0]?.[1]).toMatchObject({
+      method: "POST",
+      headers: { "Content-Type": "application/octet-stream" },
+    });
+    expect(fetchImplementation.mock.calls[1]?.[1]).toMatchObject({
+      method: "GET",
+    });
     expect(urls.join("\n")).not.toContain("synthetic-api-secret");
   });
 
@@ -104,7 +147,7 @@ describe("Iflytek LFASR batch transcription", () => {
           json_1best: JSON.stringify({
             st: {
               bg: "0",
-              ed: "80",
+              ed: "800",
               rt: [{ ws: [{ cw: [{ w: "含糊", wc: "0.12" }] }] }],
             },
           }),
@@ -114,6 +157,16 @@ describe("Iflytek LFASR batch transcription", () => {
     expect(parseIflytekLfasrOrderResult(lattice, 1_000)[0]?.uncertainty).toBe(
       "AMBIGUOUS",
     );
+  });
+
+  it("keeps a nested empty-segments code when the lattice has no usable text", async () => {
+    await expect(
+      async () =>
+        parseIflytekLfasrOrderResult(JSON.stringify({ lattice: [] }), 1_000),
+    ).rejects.toMatchObject({
+      code: "ASR_INVALID_RESPONSE",
+      cause: { code: "empty-segments" },
+    });
   });
 
   it("fails closed without an audio loader", async () => {

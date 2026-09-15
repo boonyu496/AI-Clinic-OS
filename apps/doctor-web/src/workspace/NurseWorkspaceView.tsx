@@ -1,7 +1,7 @@
 import { Button, Card } from "@ai-clinic/ui";
 import { AppointmentQueuePanel } from "../AppointmentQueuePanel";
 import { FollowUpPanel } from "../FollowUpPanel";
-import { PrescriptionPanel } from "../AppPrescriptionPanel";
+import { DispensePanel } from "../AppPrescriptionPanel";
 import {
   TodayBoardMetrics,
   TodayBoardQueue,
@@ -39,7 +39,7 @@ export function NurseWorkspaceView({
           </div>
         </header>
         <Card title="发药核验">
-          <PrescriptionPanel encounterId={activeVisit.encounter.id} />
+          <DispensePanel encounterId={activeVisit.encounter.id} />
         </Card>
       </section>
     ) : (

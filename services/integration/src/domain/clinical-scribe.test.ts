@@ -5,6 +5,7 @@ import {
   ClinicalScribeDomainError,
   consentMaterialContentHash,
   isAudioRetentionExpired,
+  isOpenRecordingSession,
   nextRecordingStatus,
   recordingExpiry,
   validateApprovedConsentMaterial,
@@ -93,6 +94,13 @@ describe("clinical scribe consent contract", () => {
 });
 
 describe("clinical scribe recording state", () => {
+  it("treats only recording and paused sessions as open", () => {
+    expect(isOpenRecordingSession("RECORDING")).toBe(true);
+    expect(isOpenRecordingSession("PAUSED")).toBe(true);
+    expect(isOpenRecordingSession("STOPPED")).toBe(false);
+    expect(isOpenRecordingSession("CONSENT_WITHDRAWN")).toBe(false);
+  });
+
   it("allows only the explicit safe transition graph", () => {
     expect(nextRecordingStatus("RECORDING", "PAUSE")).toBe("PAUSED");
     expect(nextRecordingStatus("PAUSED", "RESUME")).toBe("RECORDING");

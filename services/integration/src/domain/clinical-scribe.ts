@@ -212,6 +212,12 @@ export function isAudioRetentionExpired(
   return new Date(session.expiresAt) <= now;
 }
 
+export function isOpenRecordingSession(
+  status: RecordingSessionStatus,
+): boolean {
+  return status === "RECORDING" || status === "PAUSED";
+}
+
 export function canDeleteSessionAudio(
   session: Pick<ClinicalScribeSession, "status" | "storageState">,
 ): {

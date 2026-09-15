@@ -18,6 +18,32 @@ function statusLabel(status: PlatformClinicRecord["status"]): string {
   }[status];
 }
 
+function canManageUnverifiedBindings(clinic: PlatformClinicRecord): boolean {
+  return (
+    clinic.status === "PENDING_CONFIGURATION" ||
+    (clinic.status === "ACTIVE" &&
+      clinic.binding.provenance !== "PLATFORM_VERIFIED")
+  );
+}
+
+function canVerifyBindings(clinic: PlatformClinicRecord): boolean {
+  return Boolean(
+    canManageUnverifiedBindings(clinic) &&
+      clinic.binding.medplumOrganizationRef &&
+      clinic.binding.erpCompanyRef,
+  );
+}
+
+function bindingVerificationLabel(clinic: PlatformClinicRecord): string {
+  if (clinic.binding.provenance === "PLATFORM_VERIFIED") {
+    return "已由平台管理员核验";
+  }
+  if (clinic.binding.provenance === "LEGACY_UNVERIFIED") {
+    return "历史导入未核验";
+  }
+  return "待核验";
+}
+
 export function PlatformClinicDirectoryPanel({
   selectedClinic,
   onSelectClinic,
@@ -34,7 +60,9 @@ export function PlatformClinicDirectoryPanel({
   const [clinicName, setClinicName] = useState("");
   const [medplumRef, setMedplumRef] = useState("");
   const [erpRef, setErpRef] = useState("");
-  const [reason, setReason] = useState("");
+  const [reason, setReason] = useState(
+    "确认当前诊所已有的 Medplum 与 ERP 绑定可用于保管供应商密钥。",
+  );
   const createKey = useRef(`platform-clinic:${crypto.randomUUID()}`);
 
   async function load() {
@@ -57,6 +85,17 @@ export function PlatformClinicDirectoryPanel({
   useEffect(() => {
     void load();
   }, []);
+
+  useEffect(() => {
+    if (!selectedClinic) return;
+    setMedplumRef(selectedClinic.binding.medplumOrganizationRef ?? "");
+    setErpRef(selectedClinic.binding.erpCompanyRef ?? "");
+  }, [
+    selectedClinic?.tenantId,
+    selectedClinic?.clinicId,
+    selectedClinic?.binding.medplumOrganizationRef,
+    selectedClinic?.binding.erpCompanyRef,
+  ]);
 
   async function create(event: FormEvent) {
     event.preventDefault();
@@ -151,7 +190,7 @@ export function PlatformClinicDirectoryPanel({
           <h2>诊所管理</h2>
           <p>
             开通先进入待配置；Medplum 与 ERPNext
-            引用经人工核验后才能激活。停用可恢复且不删除历史。
+            引用经人工核验后才能激活。已运行但未核验的诊所可在不停用的前提下补核验，核验后才能保管供应商密钥。停用可恢复且不删除历史。
           </p>
         </div>
         <StatusBadge tone="neutral">不含患者数据</StatusBadge>
@@ -246,15 +285,18 @@ export function PlatformClinicDirectoryPanel({
             </div>
             <div>
               <dt>绑定核验</dt>
-              <dd>
-                {selectedClinic.binding.verifiedAt
-                  ? "已由平台管理员核验"
-                  : "待核验"}
-              </dd>
+              <dd>{bindingVerificationLabel(selectedClinic)}</dd>
             </div>
           </dl>
 
-          {selectedClinic.status === "PENDING_CONFIGURATION" && (
+          {selectedClinic.status === "ACTIVE" &&
+            selectedClinic.binding.provenance !== "PLATFORM_VERIFIED" && (
+              <p className="scribe-card__alert" role="status">
+                该诊所仍在运行，但绑定尚未由平台核验，密钥页无法保管供应商密钥。确认下方引用后填写核验说明即可核验，无需先停用。
+              </p>
+            )}
+
+          {canManageUnverifiedBindings(selectedClinic) && (
             <div className="clinic-admin-scribe-form">
               <label>
                 Medplum Organization 引用
@@ -292,19 +334,16 @@ export function PlatformClinicDirectoryPanel({
             />
           </label>
           <div className="platform-clinic-actions">
-            {selectedClinic.status === "PENDING_CONFIGURATION" &&
-              selectedClinic.binding.medplumOrganizationRef &&
-              selectedClinic.binding.erpCompanyRef &&
-              !selectedClinic.binding.verifiedAt && (
-                <Button
-                  disabled={busy || reason.trim().length < 8}
-                  onClick={() => void verify()}
-                  type="button"
-                  variant="secondary"
-                >
-                  确认绑定已核验
-                </Button>
-              )}
+            {canVerifyBindings(selectedClinic) && (
+              <Button
+                disabled={busy || reason.trim().length < 8}
+                onClick={() => void verify()}
+                type="button"
+                variant="secondary"
+              >
+                确认绑定已核验
+              </Button>
+            )}
             {selectedClinic.status === "PENDING_CONFIGURATION" &&
               selectedClinic.binding.verifiedAt && (
                 <Button

@@ -100,10 +100,21 @@ export const prescriptionLineInputSchema = prescriptionLineWriteSchema.extend({
 
 export type PrescriptionLineInput = z.infer<typeof prescriptionLineInputSchema>;
 
+export const prescriptionCopiedFromSchema = z.strictObject({
+  encounterId: z.string().trim().min(1).max(128),
+  prescriptionId: z.string().trim().min(1).max(128),
+  version: z.number().int().min(1),
+});
+
+export type PrescriptionCopiedFrom = z.infer<
+  typeof prescriptionCopiedFromSchema
+>;
+
 export const prescriptionDraftWriteSchema = z.strictObject({
   lines: z.array(prescriptionLineWriteSchema).min(1).max(20),
   sourceType: z.enum(prescriptionSourceTypes).default("manual"),
   expectedVersion: z.number().int().min(1).optional(),
+  copiedFrom: prescriptionCopiedFromSchema.nullable().optional(),
 });
 
 export type PrescriptionDraftWrite = z.infer<
@@ -114,6 +125,7 @@ export const prescriptionDraftInputSchema = z.strictObject({
   lines: z.array(prescriptionLineInputSchema).min(1).max(20),
   sourceType: z.enum(prescriptionSourceTypes).default("manual"),
   expectedVersion: z.number().int().min(1).optional(),
+  copiedFrom: prescriptionCopiedFromSchema.nullable().optional(),
 });
 
 export type PrescriptionDraftInput = z.infer<
@@ -166,6 +178,7 @@ export interface PrescriptionDraftProvenance {
   contentHash: string;
   updatedAt: string;
   originalAiSnapshotHash?: string;
+  copiedFrom?: PrescriptionCopiedFrom;
 }
 
 export interface PrescriptionDraft {
@@ -203,6 +216,38 @@ export type PrescriptionSignGate =
       code: PrescriptionSignDenyCode;
       message: string;
     };
+
+export function copiedFromRejection(input: {
+  currentEncounterId: string;
+  copiedFrom: PrescriptionCopiedFrom;
+  source:
+    | Pick<PrescriptionDraft, "id" | "encounterId" | "status" | "version">
+    | undefined;
+}): { code: "PRESCRIPTION_COPY_SOURCE_INVALID"; message: string } | undefined {
+  if (input.copiedFrom.encounterId === input.currentEncounterId) {
+    return {
+      code: "PRESCRIPTION_COPY_SOURCE_INVALID",
+      message: "不能把当前就诊的处方当作历史来源保存。",
+    };
+  }
+  if (!input.source || input.source.status !== "SIGNED") {
+    return {
+      code: "PRESCRIPTION_COPY_SOURCE_INVALID",
+      message: "只能把本患者已签署处方记为复制来源。",
+    };
+  }
+  if (
+    input.source.encounterId !== input.copiedFrom.encounterId ||
+    input.source.id !== input.copiedFrom.prescriptionId ||
+    input.source.version !== input.copiedFrom.version
+  ) {
+    return {
+      code: "PRESCRIPTION_COPY_SOURCE_INVALID",
+      message: "复制来源与已签署处方不一致。",
+    };
+  }
+  return undefined;
+}
 
 export function prescriptionContentHash(
   lines: readonly PrescriptionLineInput[],

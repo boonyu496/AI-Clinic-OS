@@ -38,6 +38,10 @@ export interface ReadClinicalScribeSessionInput {
   correlationId: string;
 }
 
+export interface ReadNamedClinicalScribeSessionInput extends ReadClinicalScribeSessionInput {
+  sessionId: string;
+}
+
 export interface TransitionClinicalScribeSessionInput extends ReadClinicalScribeSessionInput {
   sessionId: string;
   action: RecordingTransitionAction;
@@ -73,6 +77,9 @@ export interface ClinicalScribeRepository {
   ): Promise<{ session: ClinicalScribeSession; replayed: boolean }>;
   readCurrentSession(
     input: ReadClinicalScribeSessionInput,
+  ): Promise<ClinicalScribeSession | undefined>;
+  findScopedSession(
+    input: ReadNamedClinicalScribeSessionInput,
   ): Promise<ClinicalScribeSession | undefined>;
   transitionSession(
     input: TransitionClinicalScribeSessionInput,

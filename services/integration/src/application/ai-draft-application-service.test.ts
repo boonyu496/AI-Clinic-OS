@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { AiDraftApplicationService } from "./ai-draft-application-service.js";
 import { AiProviderFailure } from "../ports/ai-provider.js";
+import { ProviderCredentialUnavailableError } from "../ports/provider-secret-custody.js";
 
 const context = { tenantId: "tenant-synthetic", clinicId: "clinic-synthetic" };
 const candidate = {
@@ -124,4 +125,27 @@ describe("AiDraftApplicationService", () => {
       );
     },
   );
+
+  it("does not create a run when the clinic LLM assignment is missing", async () => {
+    const repository = {
+      createRun: vi.fn(),
+      completeRunAndCreateDraft: vi.fn(),
+      failRun: vi.fn(),
+      findDraftByRun: vi.fn(),
+    };
+    const service = new AiDraftApplicationService({
+      repository: repository as never,
+      resolveProvider: async () => {
+        throw new ProviderCredentialUnavailableError(
+          "PROVIDER_CREDENTIAL_NOT_ASSIGNED",
+        );
+      },
+    });
+
+    await expect(service.generate(command())).rejects.toMatchObject({
+      statusCode: 503,
+      code: "AI_PROVIDER_UNCONFIGURED",
+    });
+    expect(repository.createRun).not.toHaveBeenCalled();
+  });
 });

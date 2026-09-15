@@ -343,7 +343,7 @@ describe("StaffAuthShell", () => {
   });
 
   it("restores a valid server session without repeating password login", async () => {
-    const fetchMock = vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
+    const fetchMock = vi.fn((input: RequestInfo | URL) => {
       const url = String(input);
       if (url.endsWith("/v1/staff-identity/sessions/current")) {
         return Promise.resolve(

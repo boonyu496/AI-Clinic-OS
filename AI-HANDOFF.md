@@ -2547,3 +2547,487 @@
   2. 所有者可在预览站（`https://clinic-preview.boonai.cn/`）使用平台管理员账号（密码位于主机 `/root/aci0224-cloud-test-platform-admin-login.txt`）体验平台控制台；
   3. 后续工作可按计划推进。
 - 建议技能：`review-security`、`handoff`。
+
+## 2026-09-14 19:12 +08:00｜cursor@host｜密钥页保存按钮无法点亮（预览站已发，待独立复核）
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED / DEPLOYED_PREVIEW`。不是浏览器登录保存 E2E、不是独立验收、不是 `PRODUCTION-READY`。实施者不得自签。
+- 任务目标：修复平台管理员「密钥与能力」填完表后保存按钮仍禁用。
+- 完成结果：
+  1. 根因：保存要求诊所 `ACTIVE` + `PLATFORM_VERIFIED`；预览 `clinic-local` 为 `ACTIVE` + `LEGACY_UNVERIFIED`；核验按钮原先只出现在待配置；直达密钥页时未自动选诊所。讯飞还要求 APISecret ≥ 8。
+  2. 服务端允许运行中未核验诊所补登记/核验绑定，已核验诊所仍不可借此改写绑定。密钥保存仍 409 除非已核验。
+  3. 「诊所管理」对运行中未核验诊所显示核验入口；密钥页展示禁用原因并自动选中目录中的第一家诊所。
+  4. 预览前端 `current` → `/opt/clinic-preview/releases/v2-secret-save-enable-20260914`，资源 `index-C4X2HnzQ.js` / `index-BhpgNQdi.css`。Integration 运行容器已 docker cp 生命周期 JS；源码已写入 `/opt/clinic-os`。未改 `.env.cloud-test`、生产 DNS、经营机。
+- 变更文件：`apps/doctor-web/src/AppPlatformProviderSecretsPanel.tsx` 及其测试；`PlatformAdminWorkspaceView.tsx` 及新测试；`PlatformClinicDirectoryPanel.tsx` 及其测试；`services/integration` 生命周期与 registry；`docs/05-INTEGRATION-CONTRACT.md`、`docs/09-RBAC-PERMISSIONS.md`、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`。未提交 git。
+- 实际检查：doctor-web 3 文件 / 6 测试 PASS；integration lifecycle + platform-admin 2 文件 / 10 测试 PASS；doctor-web / integration build PASS；`git diff --check` 干净；公网 HTML 引用新 JS；health live/ready ok；平台管理员 tenants API 200，诊所仍 `ACTIVE|LEGACY_UNVERIFIED`（未代为核验）。未跑浏览器登录后点保存。
+- 数据归属/权限/审计/临床安全：未把未核验诊所改成可直接保管密钥。核验仍是平台管理员显式动作并写审计。密钥提交后页面清空，不回显。
+- 阻塞或剩余风险：HIGH（诊所生命周期/密钥门禁）待非 cursor@host 复核。Integration 补丁在运行容器内，旧镜像 force-recreate 会丢，除非用已更新的 `/opt/clinic-os` 重建。未录入真实讯飞/LLM。AppID 须是讯飞控制台值，不是登录邮箱。
+- 下一步明确动作：所有者硬刷新后先到「诊所管理」填写核验说明并点「确认绑定已核验」，再回「密钥与能力」填满三项讯飞字段（含 APISecret）后保存。交其他 AI 复核。
+- 建议技能：review-security。
+
+## 2026-09-14 19:28 +08:00｜cursor@host｜密钥页仍无法保存：核验接口 500 与页内核验
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED / DEPLOYED_PREVIEW`。不是浏览器点保存 E2E、不是独立验收、不是 `PRODUCTION-READY`。
+- 任务目标：所有者填完讯飞密钥后仍无法保存。
+- 完成结果：
+  1. 密钥页增加「确认绑定已核验」（预填说明）；诊所管理核验按钮默认可点。
+  2. 预览 `POST .../bindings/verify` 原为 500：`UPDATE ... FROM tenant` 时 `status_version` 列歧义。已改为 `clinic.status_version`。
+  3. 正式核验接口 200 后预览 `clinic-local` 为 `ACTIVE` + `PLATFORM_VERIFIED` v2，并写生命周期审计。
+  4. 前端 `current` → `/opt/clinic-preview/releases/v2-secret-inline-verify-20260914`，资源 `index-Dfhyq-A9.js` / `index-BhpgNQdi.css`。
+- 变更文件：密钥页/诊所目录/工作台及测试；`platform-clinic-registry.ts`；`docs/05-INTEGRATION-CONTRACT.md`、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`。未提交 git。
+- 实际检查：doctor-web 3 文件 / 7 测试 PASS；integration build PASS；verify API 200；health live/ready ok。未跑浏览器填密钥后点保管。
+- 数据归属/权限/审计/临床安全：仍须核验后才能保管密钥；本次核验走正式接口与审计。密钥不回显。
+- 阻塞或剩余风险：HIGH，待非 cursor@host 复核。容器内 JS 补丁，旧镜像 recreate 会丢。所有者须硬刷新并重新填写密钥后保存。
+- 下一步明确动作：所有者 Ctrl+F5 后在密钥页保存。交其他 AI 复核。
+- 建议技能：review-security。
+
+## 2026-09-14 19:40 +08:00｜cursor@host｜预览站封装密钥未配置导致保管失败
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / DEPLOYED_PREVIEW`。不是浏览器保管 E2E、不是独立验收、不是 `PRODUCTION-READY`。实施者不得自签。
+- 任务目标：所有者保存讯飞/大模型密钥时仍报「服务器封装密钥尚未配置，无法保管供应商密钥。」
+- 完成结果：
+  1. 根因：保存已到达 Integration，但 `PROVIDER_SECRET_ENCRYPTION_KEY_HEX` 未注入容器；`requireWrappingKey` 返回 503 `PROVIDER_SECRET_WRAPPING_KEY_UNCONFIGURED`。compose 原先不传递该变量。
+  2. `compose.cloud-test.yml` 现把 `PROVIDER_SECRET_ENCRYPTION_KEY_HEX` 与 `SCRIBE_AUDIO_ENCRYPTION_KEY_HEX` 传入 Integration。`cloud-test.env.example` 与 `install-on-cvm.sh` 增加空占位/主机生成（64 hex）。未把供应商密钥写入 env。
+  3. 预览主机 `/opt/clinic-os/.env.cloud-test` 已生成封装密钥（mode 600）；Integration `--force-recreate` 后容器内两密钥均为 64 字符。未打印、未入库。
+  4. recreate 前备份并还原了容器内 `platform-clinic-registry.js` / lifecycle / in-memory JS 补丁。`clinic-local` 仍为 `ACTIVE`、已核验、v2。
+  5. 公网 `/api/health/live` 与 `/api/health/ready` 为 ok。
+- 变更文件：`infra/docker/compose.cloud-test.yml`、`infra/docker/cloud-test.env.example`、`infra/docker/cloud-test/install-on-cvm.sh`、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`。未提交 git。主机 compose 备份：`compose.cloud-test.yml.bak-wrapping-20260914`。
+- 实际检查：主机生成结果只报 `generated` 与 `chars=64`；clinic registry `clinic-local|ACTIVE|verified=yes|v2`；health live/ready ok。未用真实供应商密钥做浏览器保存 E2E。
+- 数据归属/权限/审计/临床安全：封装密钥只在服务器侧；供应商密钥仍须平台管理员显式保管，不回显。未改生产 DNS / 经营机。录音对象密钥一并生成，避免后续录音路径同样 fail-closed。
+- 阻塞或剩余风险：HIGH（密钥保管路径）待非 cursor@host 复核。旧镜像再次 recreate 仍须还原 JS 或从已补丁源码重建。密码框刷新后会空，须重填。
+- 下一步明确动作：所有者 Ctrl+F5 后重新填写讯飞三项与大模型 API Key 再点保管。交其他 AI 复核。
+- 建议技能：review-security。
+
+## 2026-09-14 20:12 +08:00｜cursor@host｜医生端 AI 候选接到保管密钥，并打通预览录音告知
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED / DEPLOYED_PREVIEW`。不是浏览器点「生成 AI 候选」或真实讯飞转写 E2E，不是独立验收，不是 `PRODUCTION-READY`。
+- 任务目标：医生工作台红字「AI 候选工作流尚未配置」，并打通 AI 与语音转文字。
+- 完成结果：
+  1. 根因：`GET .../ai-drafts/pending` 只在本地 `AI_SYNTHETIC_PROVIDER_ENABLED`+环境 `DEEPSEEK_API_KEY` 时装配仓储。预览是 `production_verified`，密钥已在平台保管，但医生端 AI 候选没用这条路径。
+  2. 现：有数据库和病历草稿运行时就装配 AI 候选仓储；生成时从诊所已分配的 `LLM_NOTE_DRAFT` 解封 DeepSeek（或本地仍走合成开关）。不把供应商密钥写入 env。
+  3. DeepSeek chat URL 保留保管记录里的 `/v1` 路径。
+  4. 预览库讯飞 ASR 与 DeepSeek LLM 均为 ACTIVE 并已分配 `clinic-local`。用合成医生正式接口登记了告知全文 `preview-scribe-consent-v1`（未打印口令/密钥）。
+  5. 前端 `current` → `/opt/clinic-preview/releases/v2-custodied-ai-20260914`，资源 `index-DQuATbw2.js`。加载 pending 时 `AI_DRAFT_WORKFLOW_UNCONFIGURED` 不再当成阻断红字。
+- 变更文件：`server.ts`、`ai-draft-application-service.ts` 及测试、`custodied-structured-ai-provider.ts` 及测试、`deepseek-provider-adapter.ts` 及测试、`ai-drafts.test.ts`、`DoctorWorkspacePanel.tsx`、`App.test.tsx`、`docs/05-INTEGRATION-CONTRACT.md`、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`。未提交 git。
+- 实际检查：integration 4 文件 / 21 测试 PASS；doctor-web 新恢复用例 PASS；`git diff --check` 干净；容器 `custodied=true` `resolveProvider=true`；consent 登记 200；health ready ok。未跑浏览器真实 DeepSeek/讯飞往返。
+- 数据归属/权限/审计/临床安全：AI 仍是工作层候选，须医生审核后才能进病历草稿。录音告知由本诊所医生账号经正式接口登记，不是平台管理员代签。未改生产 DNS / 经营机。叙述仍须 `Synthetic test only:` 前缀。
+- 阻塞或剩余风险：HIGH。待非 cursor@host 复核。真实供应商调用是否成功取决于讯飞/DeepSeek 账号本身。旧镜像 recreate 须带上本次 dist。
+- 下一步明确动作：所有者 Ctrl+F5 后在接诊页生成 AI 候选；录音在「诊断、历史与录音工具」里开始。交其他 AI 复核。
+- 建议技能：review-security。
+
+## 2026-09-14 20:15 +08:00｜cursor@host｜预览站 Nginx 500：发布目录权限 700
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / DEPLOYED_PREVIEW`。不是浏览器 E2E，不是独立验收。
+- 任务目标：`https://clinic-preview.boonai.cn/` 显示 Nginx `500 Internal Server Error`。
+- 完成结果：
+  1. 根因：上次前端发布脚本带了 `umask 077`，把 `/opt/clinic-preview/releases/v2-custodied-ai-20260914` 建成 `drwx------`（root 700）。Nginx 以 `www` 运行，无法进入该目录，首页 500。站点文件本身在，Integration `:3001` 仍 200。
+  2. 已把该 release `chown www:www`、目录 `755`、文件 `644`，与上一版 `v2-secret-inline-verify-20260914` 一致。回环 HTTPS 现为 200 并返回 Doctor Web `index.html`。
+- 变更文件：`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`。未改应用代码、未改生产 DNS。
+- 实际检查：`loopback_https=200`；`api_live` 此前已 200。未再跑浏览器登录。
+- 数据归属/权限/审计/临床安全：仅静态发布目录权限，无临床写路径变化。
+- 阻塞或剩余风险：后续发布禁止对静态目录使用 `umask 077`。
+- 下一步明确动作：所有者刷新预览站。交其他 AI 复核此前 AI/录音接线。
+- 建议技能：review-security。
+
+## 2026-09-14 20:20 +08:00｜cursor@host｜说明接诊页录音入口与 DeepSeek 职责（只读）
+
+- 执行 AI 身份：cursor@host；状态：分析说明，无代码改动。
+- 任务目标：回答是否应有开始录音、声音是否走浏览器、DeepSeek 是否按数据库判断并抓取转写重点。
+- 完成结果：录音入口已在右侧折叠「诊断、历史与录音工具」的「问诊录音」里，须勾选告知后点「开始录音」。采集走浏览器 `getUserMedia`/`MediaRecorder`。DeepSeek 只做 L1 事实整理（手写合成叙述或转写片段），不做库内诊断；过敏/相互作用走 Safety Engine；转写供应商是讯飞。
+- 变更文件：无应用代码。
+- 下一步明确动作：若要把「开始录音」放到病历主栏，需所有者明确指令后再改 UI。
+- 建议技能：无。
+
+## 2026-09-14 20:40 +08:00｜cursor@host｜录音中红字「录音服务依赖暂不可用」：暂停/停止 Postgres 42P08
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED / DEPLOYED_PREVIEW`。不是浏览器点暂停/停止/转写 E2E，不是独立验收，不是 `PRODUCTION-READY`。实施者不得自签。
+- 任务目标：问诊录音已是「录音中」，但红字「录音服务依赖暂不可用。」
+- 完成结果：
+  1. 根因：`POST .../clinical-scribe/sessions/:id/actions`（暂停/停止/撤回）的会话 UPDATE 把 `$5` 既赋给 `varchar` 状态列，又与 `'STOPPED'` 字面量比较，Postgres 报 `42P08 inconsistent types deduced for parameter $5`。开始录音是 INSERT，没有这段 CASE，所以能进「录音中」。未知错误被包成 `503 CLINICAL_SCRIBE_DEPENDENCY_UNAVAILABLE`。
+  2. 已为会话 UPDATE / 存储状态 UPDATE / 过期认领 SQL 的复用占位符加上 `::varchar` / `::timestamptz`。AppError 日志现在带脱敏 `causeName`/`causeMessage`/`causeCode`，仍不把堆栈或患者正文给客户端。
+  3. 预览 Integration：`docker cp` 后 **`docker restart` 同一容器**（未 force-recreate）。`clinic-local` 仍 `ACTIVE|verified=yes|v2`。会话仍 `RECORDING` v1，便于所有者直接再点暂停。
+- 变更文件：`clinical-scribe-repository.ts` 及测试、`app.ts`、`docs/05-INTEGRATION-CONTRACT.md`、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`。未提交 git。未改生产 DNS / 经营机。
+- 实际检查：integration 2 文件 / 19 测试 PASS；`git diff --check` 干净；修复前 node-pg 同句 UPDATE 报 42P08，修复后带转型 UPDATE 在事务内成功并 ROLLBACK；health live/ready 回环与公网 200。未跑浏览器登录后点暂停，也未跑讯飞转写。
+- 数据归属/权限/审计/临床安全：未放宽医生确认、租户隔离或手工病历。暂停失败不再误报成「依赖不可用」；真实供应商失败仍应保持手工病历。
+- 阻塞或剩余风险：HIGH 路径（录音控制）待非 cursor@host 复核。旧镜像 recreate 会丢容器内 JS，须带上本次 dist。停止后上传/转写是否成功取决于讯飞保管密钥与账号本身。
+- 下一步明确动作：所有者刷新接诊页后对当前录音点「暂停」或「停止」。交其他 AI 复核。
+- 建议技能：review-security。
+
+## 2026-09-14 21:00 +08:00｜cursor@host｜亲自打转写：讯飞 26610 AppID 非法
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED / VERIFIED_PREVIEW_CALL`。不是讯飞账号开通证明，不是浏览器点「生成转写」E2E，不是 `PRODUCTION-READY`。实施者不得自签。
+- 任务目标：停止录音后红字「批量转写不可用」；按所有者要求先自己跑一次。
+- 完成结果：
+  1. 预览会话 `STOPPED`+音频已上传（约 258KB）。Integration 已装配保管讯飞运行时。
+  2. 我在容器内用保管密钥对同一音频调用转写：讯飞 HTTP 200，业务码先是 `26601 no appId info`（查询参数误用 `appId`），改为官方小写 `appid` 且音频体改为 `application/octet-stream` 后变为 `26610 appId illegal`。保管字段形态正确（AppID hex8、Key/Secret hex32），不是空字段、不是 webm 容器抢先失败。
+  3. 密码模式拿 Dex token 调医生 HTTP 会 `401 SESSION_NOT_FOUND`（没有浏览器 OIDC 会话），故验证走同进程 Provider，不打印密钥/音频/转写正文。
+- 变更文件：讯飞 adapter 与测试、`asr-batch-transcription-provider.ts`、`docs/05`、`docs/15`。未提交 git。
+- 实际检查：adapter 4 测试 PASS；health 200；两次真实讯飞 upload 探针（4 字节）+ 一次保管音频转写。未跑浏览器登录。
+- 数据归属/权限/审计/临床安全：失败仍只给医生 `ASR_REJECTED` 通用文案并保持手工病历。未把讯飞原文回显到前端。
+- 阻塞或剩余风险：当前保管的 AppID 未被讯飞承认为「录音文件转写」应用。须在讯飞开放平台用**同一 AppID** 开通标准版录音文件转写（不要用听写/实时转写），约 5 分钟后再点「生成转写」。HIGH，待非 cursor@host 复核代码改动。
+- 下一步明确动作：所有者核对讯飞控制台应用与密钥后重新保管；再点生成转写。
+- 建议技能：review-security。
+
+## 2026-09-14 21:18 +08:00｜cursor@host｜讯飞录音文件转写不再要求 APISecret
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED / DEPLOYED_PREVIEW`。不是浏览器登录保管 E2E，不是讯飞账号开通证明，不是 `PRODUCTION-READY`。实施者不得自签。
+- 任务目标：官方 ifasr_new 录音文件转写没有 APISecret，平台密钥页三项必填导致无法保存。
+- 完成结果：
+  1. 页面只需 AppID + 接口密钥（至少 8 字符）；APISecret 改为可选并说明可留空。提交时未填则不传该字段。
+  2. 服务端接受无 `apiSecret` 的讯飞保管；HMAC `signa` 优先用接口密钥（官方 secretkey），APISecret 仅作回退。
+  3. 预览前端 `current` → `/opt/clinic-preview/releases/v2-iflytek-optional-secret-20260914`，资源 `index-DIqrSSdh.js` / `index-BhpgNQdi.css`。Integration `clinic-os-cloud-test-integration-1` 已 docker cp 策略与 LFASR adapter 后 **restart 同一容器**。未改 `.env.cloud-test`、生产 DNS、经营机。
+- 变更文件：`AppPlatformProviderSecretsPanel.tsx` 及测试；`scribe-runtime-policy.ts` 及测试；`iflytek-lfasr-batch-transcription-provider.ts` 及测试；`platform-admin.test.ts`；`docs/05-INTEGRATION-CONTRACT.md`、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`。未提交 git。
+- 实际检查：integration 3 文件 / 16 测试 PASS；doctor-web 密钥面板 4 测试 PASS；health live/ready ok；公开 `index-DIqrSSdh.js` 200 且含「接口密钥」。未跑浏览器登录点保管。
+- 数据归属/权限/审计/临床安全：密钥仍只由平台管理员保管、响应不回显明文；ASR 失败仍保持手工病历。未放宽医生确认或租户隔离。
+- 阻塞或剩余风险：若 AppID 未开通「录音文件转写（标准版）」，保存成功后转写仍可能 `26610`。HIGH，待非 cursor@host 复核。
+- 下一步明确动作：所有者硬刷新「密钥与能力」，只填 AppID 与接口密钥后保管；再在已停止会话上点「生成转写」。交其他 AI 复核。
+- 建议技能：review-security。
+
+## 2026-09-14 21:48 +08:00｜cursor@host｜转写红字与同一就诊只能录一次
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED / DEPLOYED_PREVIEW`。不是浏览器点「生成转写」E2E，不是独立验收，不是 `PRODUCTION-READY`。实施者不得自签。
+- 任务目标：点击转写后红字「批量转写不可用」；同一患者/就诊只能录音一次。
+- 完成结果：
+  1. 根因 A：浏览器上传 `audio/webm`，讯飞 LFASR 支持列表不含 WebM；刷新后客户端默认时长 1 秒也会把合法片段判成 `ASR_INVALID_RESPONSE`。鉴权参数改为官方示例 `appId`。
+  2. 根因 B：`UNIQUE (tenant, clinic, encounter)` 加上 UI 只在无会话时显示「开始录音」，停止后无法再录。
+  3. 停止后浏览器解码并转成 16kHz/16bit/单声道 WAV 再上传；转写时长优先读 WAV 头。迁移 `0040` 只对 `RECORDING`/`PAUSED` 保持互斥；已停止会话可「再录一段」，仍须重新勾选告知。
+  4. 预览前端 `current` → `/opt/clinic-preview/releases/v2-scribe-wav-repeat-20260914`，资源 `index-CB9Wwx6l.js` / `index-BhpgNQdi.css`。Integration 已 docker cp（含 `wav-audio.js` 与 `0040`）后 **restart 同一容器**，启动时已应用 `0040`。未改 `.env.cloud-test`、生产 DNS、经营机。
+- 变更文件：讯飞 adapter、`wav-audio.ts`、录音仓储/领域、转写应用服务、`0040_clinical_scribe_repeat_sessions.sql`、`AppClinicalScribePanel.tsx`、`browser-pcm-wav.ts` 及测试；`docs/05-INTEGRATION-CONTRACT.md`、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`。未提交 git。
+- 实际检查：integration 9 文件 / 78 测试 PASS；doctor-web 2 文件 / 10 测试 PASS；doctor-web / integration build PASS；`git diff --check` 干净；预览 HTML 引用新 JS；`0040` 已写入 schema；部分唯一索引 `clinical_scribe_open_session_per_encounter_idx` 存在；health live/ready 与公网 HTTPS 200。未跑浏览器麦克风转写 E2E。
+- 数据归属/权限/审计/临床安全：每次新录音仍须显式告知；进行中会话仍互斥。ASR 失败仍保持手工病历，不回显供应商原文。未放宽医生确认或租户隔离。
+- 阻塞或剩余风险：旧会话里的 WebM 不能转写，须「再录一段」。若 AppID 未开通录音文件转写标准版，仍可能被讯飞拒绝。HIGH，待非 cursor@host 复核。旧镜像 force-recreate 会丢容器内 JS，须带上本次 dist 与 `0040`。
+- 下一步明确动作：所有者 Ctrl+F5 后对当前就诊点「再录一段」，停止后再点「生成转写」。交其他 AI 复核。
+- 建议技能：review-security。
+
+## 2026-09-14 22:12 +08:00｜cursor@host｜转写「批量」文案与毫秒解析，预览已跑通
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED / DEPLOYED_PREVIEW`。实施者已在预览医生工作台点「生成转写」得到 200 与转写原文。不是独立复核，不是 `E2E-VERIFIED` 全链路，不是 `PRODUCTION-READY`。实施者不得自签。
+- 任务目标：所有者问「怎么会变成批量了？」并要求自己完整复核跑通后再交验收。
+- 完成结果：
+  1. 「批量」不是产品能力，是讯飞录音文件转写（工程接口名 batch/LFASR）泄漏到医生红字。医生文案改为「语音转写不可用，请继续手工记录。」
+  2. 上次 WAV 已上传仍失败：官方句子时间戳是毫秒，代码按 10ms 帧乘了 10，短录音全部被丢掉 → `ASR_INVALID_RESPONSE`。upload `duration` 曾按秒，易触发讯飞时长不一致。
+  3. 现按官方毫秒上传与解析；失败码可落到 `failType:N` / `empty-segments` 等嵌套 cause，不回显转写正文或密钥。
+  4. Integration `clinic-os-cloud-test-integration-1` docker cp + **restart 同一容器**。源码同步 `/opt/clinic-os`。未改前端 release（红字来自 API）。未改 `.env.cloud-test`、生产 DNS、经营机。
+- 变更文件：`iflytek-lfasr-batch-transcription-provider.ts` 及测试、`asr-batch-transcription-provider.ts` 及测试、`clinical-scribe-transcript-application-service.ts` 及测试、`AppClinicalScribePanel.test.tsx`、`docs/05-INTEGRATION-CONTRACT.md`、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`。未提交 git。
+- 实际检查：integration 上述 3 文件 31 测 PASS；doctor-web 面板 8 测 PASS；`tsc` build PASS；health ready；容器内对会话 `9b5b7821` 保管 WAV 探针 `{ok:true, header:RIFF, durationMs:5760, segmentCount:1}`；预览 `POST .../transcript` 约 2.3s **200**；会话现 `STOPPED|DELETED`（转写成功后销毁音频，属既定策略）。
+- 数据归属/权限/审计/临床安全：转写仍是工作层，说话人默认未知，需医生标注。失败仍保持手工病历。未放宽医生确认、租户隔离或把供应商原文写入普通日志。
+- 阻塞或剩余风险：旧 WebM 会话仍不能转写。HIGH，待非 cursor@host 复核。禁止 integration `--force-recreate`（会丢容器内 JS）。本就诊音频已删除，再验须「再录一段」。
+- 下一步明确动作：所有者 Ctrl+F5 打开王琦该次就诊看「转写原文」；若要再走一遍：再录一段 → 停止 → 生成转写。交其他 AI 复核。
+- 建议技能：review-security。
+
+## 2026-09-14 22:30 +08:00｜cursor@host｜转写后说话人标注与病历草稿找不到会话
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED / DEPLOYED_PREVIEW`。实施者已在预览把说话人标成「患者」（POST speaker 200）。生成草稿不再 404，但 LLM 仍 503 `NOTE_DRAFT_GENERATOR_UNAVAILABLE`（保持手工病历）。不是独立复核，不是 `PRODUCTION-READY`。
+- 任务目标：点「患者」不显示；点「生成病历草稿」报「未找到当前录音会话」。
+- 完成结果：
+  1. 标注/修订/草稿原先用 encounter「当前会话」指针，再和路径里的 `sessionId` 比对。转写成功后音频 DELETED，或同一就诊留有更早 STOPPED+READY 录音时，当前会话不是转写所在会话 → 404，下拉框选「患者」无法保存。
+  2. 现按路径 `sessionId` + 租户/诊所/就诊查找 `findScopedSession`。当前会话改为优先进行中，否则最近一次（含已销毁音频的转写会话）。
+  3. 转写成功后前端把本地 `storageState` 标为已销毁。预览前端 `v2-scribe-label-draft-20260914`（`index-CcHnJZmb.js`）。Integration docker cp + restart 同一容器。
+- 变更文件：转写应用服务与测试、录音仓储端口/Postgres/内存实现与测试、`AppClinicalScribePanel.tsx` 及测试、`docs/05-INTEGRATION-CONTRACT.md`、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`。未提交 git。
+- 实际检查：integration 14 测 PASS；doctor-web 面板 9 测 PASS；build PASS；health live；预览 `POST .../speaker` **200** 且下拉显示「患者」；`POST .../note-draft` 不再 404，当前 503 草稿生成器不可用。
+- 数据归属/权限/审计/临床安全：草稿仍是 `DRAFT_AI_GENERATED` 工作层。LLM 失败保持手工病历。未放宽确认或租户隔离。
+- 阻塞或剩余风险：病历草稿 LLM 调用仍不可用（需另查保管密钥/出站策略）。HIGH，待非 cursor@host 复核。禁止 `--force-recreate`。
+- 下一步明确动作：所有者 Ctrl+F5 后打开王琦该次就诊：说话人应能保存为「患者」；生成草稿若仍红字应是「病历草稿生成不可用」而非找不到会话。交其他 AI 复核 LLM 草稿。
+- 建议技能：review-security。
+
+## 2026-09-14 22:35 +08:00｜cursor@host｜手机 H5 采集声音可行性（只分析）
+
+- 执行 AI 身份：cursor@host；状态：分析完成，无代码。不是已实现手机端，不是 `PRODUCTION-READY`。
+- 任务目标：转写不准，能否用手机 H5 专门采集。
+- 完成结果：不准主要是电脑麦距离/环境/说话重叠，不是缺手机 App。现有医生 Web 已是 H5，手机浏览器可走同一同意与转写 API。独立采集页需要就诊配对，属新产品面。患者手机录音会改同意与身份模型，不是 P0。微信内置浏览器常拦麦克风。
+- 变更文件：仅交接。未改业务代码、未部署。
+- 实际检查：只读 `AppClinicalScribePanel`、`browser-pcm-wav`、ADR-009、apps 目录（仅 doctor-web）。
+- 数据归属/权限/审计/临床安全：任何采集端仍须医生显式同意、Encounter 范围、加密上传、转写后删除。未建议患者端绕过医生控制。
+- 阻塞或剩余风险：未在真机验证预览站麦克风。
+- 下一步明确动作：等所有者决定是「手机打开现有医生站」还是做独立采集页。
+- 建议技能：无。
+
+## 2026-09-14 22:56 +08:00｜cursor@host｜手机打不开开始录音：提到接诊首屏
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED / DEPLOYED_PREVIEW`。实施者已在预览 390px 视口看到「问诊录音」和「再录一段」，不必打开侧栏折叠项。不是真机麦克风 E2E，不是独立复核，不是 `PRODUCTION-READY`。实施者不得自签。
+- 任务目标：先用现有医生站在手机录音，但打开接诊后找不到「开始录音」。
+- 完成结果：
+  1. 录音原先在折叠「诊断、历史与录音工具」里，窄屏还排在病历/AI 后面，手机滑不到。
+  2. 「问诊录音」提到接诊主栏第一块；步骤条下有「问诊录音」定位钮；诊断折叠改为「诊断与历史」。
+  3. 窄屏顶栏收成横条，接诊页改为整页滚动，避免录音卡在底部小窗里。
+  4. 预览 `current` → `/opt/clinic-preview/releases/v2-scribe-mobile-start2-20260914`，资源 `index-Dt9OZzzV.js` / `index-BJqt2I2B.css`。未改 Integration、`.env`、生产 DNS、经营机。
+- 变更文件：`DoctorWorkspacePanel.tsx`、`styles.css`、`a11y-layout.test.tsx`、`App.test.tsx`、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`。未提交 git。
+- 实际检查：doctor-web 3 文件 50 测 PASS；build PASS；预览 HTML/JS/CSS 200；浏览器 390px 打开王琦就诊：可见「问诊录音」，下滑可见「再录一段」（该次已录过，故不是「开始录音」）。未在真机麦克风验证。
+- 数据归属/权限/审计/临床安全：仍须勾选告知后才可开始/再录。未放宽医生确认或租户隔离。微信内置浏览器仍可能拦麦克风。
+- 阻塞或剩余风险：窄屏步骤条文字仍然挤。真机 Safari/Chrome 未测。HIGH 布局改动待非 cursor@host 复核。
+- 下一步明确动作：所有者手机 Chrome/Safari 打开 `https://clinic-preview.boonai.cn/` 硬刷新后进入接诊；新录音勾选告知后点「开始录音」，已录过的点「再录一段」。不要用微信内置浏览器。
+- 建议技能：无。
+
+## 2026-09-14 23:32 +08:00｜cursor@host｜病历草稿生成不可用（DeepSeek V4 400）
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED / DEPLOYED_PREVIEW`。实施者已在预览对已停止会话点「生成病历草稿」，得到 `DRAFT_AI_GENERATED` 工作层主诉。不是独立复核，不是 `PRODUCTION-READY`。实施者不得自签。
+- 任务目标：手机截图仍报「病历草稿生成不可用，请继续手工记录。」
+- 完成结果：
+  1. 根因：诊所保管模型为 DeepSeek V4（thinking 默认开启）。生成器按 V3 发送 `temperature` + `response_format=json_object`，供应商 HTTP 400，表现为 `NOTE_DRAFT_GENERATOR_UNAVAILABLE` / `LLM_HTTP_400`。
+  2. 现对 DeepSeek 先关闭 thinking；仍 400 时去掉 json_object/temperature，必要时回退 `deepseek-chat`。`deepSeekChatCompletionsUrl` 若 endpoint 已含 `/chat/completions` 不再拼接。
+  3. Integration `clinic-os-cloud-test-integration-1` docker cp 生成器与 DeepSeek URL helper 后 **restart 同一容器**。未发新前端（仍 `v2-scribe-note-draft-20260914`）。未改 `.env.cloud-test`、生产 DNS、经营机。
+- 变更文件：`openai-compatible-note-draft-generator.ts` 及测试、`deepseek-provider-adapter.ts` 及测试、`docs/05-INTEGRATION-CONTRACT.md`、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`。未提交 git。允许路径外曾改 `deepseek-provider-adapter`（已写入锁文件心跳）。
+- 实际检查：integration 生成器/DeepSeek/runtime 16 测 PASS；integration `tsc` build PASS。容器探针：vendor DEEPSEEK、endpoint `api.deepseek.com/v1`、合成中英文 spans 均 `{ok:true, formalState:DRAFT_AI_GENERATED, draftOnly:true}`。预览医生工作台点击「生成病历草稿」出现工作层主诉，无红字。未跑全量 CI。
+- 数据归属/权限/审计/临床安全：草稿仍是 `DRAFT_AI_GENERATED` 工作层，未自动确认正式病历。失败仍保持手工病历。未放宽租户隔离、权限或审计。日志只记 HTTP 状态/安全错误码，不回显供应商正文或密钥。
+- 阻塞或剩余风险：当前主诉被整理成英文（模型语言习惯），未改提示词强制跟转写语种。含「诊断/处方/用药」的模型输出仍会 fail-closed。HIGH，待非 cursor@host 复核。禁止 `--force-recreate`。
+- 下一步明确动作：所有者硬刷新后打开该次就诊再点「生成病历草稿」；红字应消失，草稿仍须医生确认后才入正式病历。交其他 AI 复核。
+- 建议技能：review-security。
+
+## 2026-09-14 23:48 +08:00｜cursor@host｜录音草稿自动进入主诉，手机与电脑共用同一次就诊
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED / DEPLOYED_PREVIEW`。实施者已在预览打开同一次就诊，看到主诉草稿已填入，且文案说明尚未确认正式病历。不是独立复核，不是 `PRODUCTION-READY`。实施者不得自签。
+- 任务目标：AI 草稿怎么用；手机 H5 如何同步到电脑，尽量自动、少操作。
+- 完成结果：
+  1. 手机和电脑是同一套医生站、同一账号、同一次就诊，没有单独「同步 App」。数据在服务器。
+  2. 打开就诊时读取已有问诊录音工作层草稿；若主诉/查体仍为空，自动写入 Encounter Note Draft（仍是未确认医生草稿），不覆盖医生已写内容，不自动点「确认正式病历」。
+  3. 预览前端 `current` → `/opt/clinic-preview/releases/v2-scribe-draft-adopt-20260914`（`index-CVkmpNZ-.js` / `index-BJqt2I2B.css`）。未改 Integration 容器、`.env`、生产 DNS、经营机。
+- 变更文件：`working-note-facts.ts` 及测试、`AppClinicalScribePanel.tsx` 及测试、`clinic-api.ts`（GET 工作层草稿）、`DoctorWorkspacePanel.tsx`、`docs/05-INTEGRATION-CONTRACT.md`、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`。未提交 git。
+- 实际检查：doctor-web 全量 25 文件 / 117 测 PASS；`tsc` + vite build PASS。预览新 JS 已加载；打开已有录音就诊后主诉文本框有工作层内容，状态为「尚未确认正式病历」。未跑电脑与手机双机同时在线热更新。
+- 数据归属/权限/审计/临床安全：自动填入的是医生草稿，不是正式病历。确认正式病历仍须医生另点。未放宽租户隔离。未把工作层草稿写成诊断/处方。
+- 阻塞或剩余风险：电脑若已打开该页，需刷新或重新进入接诊才能看到手机刚生成的内容。医生已手写的主诉不会被覆盖。HIGH 待非 cursor@host 复核。
+- 下一步明确动作：所有者手机硬刷新生成草稿后，电脑硬刷新打开同一次「继续接诊」，核对应出现在主诉里；核对后点「确认正式病历」。交其他 AI 复核。
+- 建议技能：review-security。
+
+## 2026-09-15 00:13 +08:00｜codex@host｜统一医生工作台、语音 AI 与处方简化方案
+
+- 执行 AI 身份：codex@host；状态：`DOCUMENTED / REVIEWED`。本轮只修订实施方案，不是业务代码已实现、最新晚间修复独立验收或 `PRODUCTION-READY`。
+- 任务目标：结合平台管理员讯飞 ASR/DeepSeek LLM 已在合成预览跑通的最新事实，审核并统一医生工作台、接诊动线、语音转写、AI 草稿确认、手机录音采集与处方简化方案。
+- 完成结果：
+  1. 文档不再把 ASR/LLM 记为当前阻塞；明确 ACI-0224/0225 在 `ebf8508` 的独立 PASS 与 2026-09-14 晚间追加修复的实施者预览证据边界。
+  2. 按所有者截图确定 PC 端保留紫色“AI 草稿”区域作为唯一 AI 主卡，标题区加入“开始录音”；正常路径收敛为“开始录音 → 结束录音并生成草稿 → 确认采用”，合成测试输入移出普通医生页面。
+  3. 手机端目标改为单一录音采集模式，只保留患者/Encounter 核对、开始、暂停/继续、结束并上传、上传状态与再录一段；转写复核和 AI 内容确认回 PC 完成。
+  4. 补充 PC/手机同步、管理员配置状态、危险删除动作、代码落点、阶段 G0/U-A、A16～A21 验收和可量化减操作目标。
+- 变更文件：`docs/29-DOCTOR-WORKSPACE-UX-OPTIMIZATION-PLAN.md`；`AI-ONDUTY.md`；本条仅追加 `AI-HANDOFF.md`；覆盖 `C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：读取当前代码结构、源文件 SHA-256、ACI-0224/0225 ValidationReport 和长期交接；回看所有者 PC 截图与当前预览登录边界截图；目标文档及在岗锁 Prettier 检查 PASS；目标文件 `git diff --check` PASS；本地 Markdown 链接扫描无缺失。未运行应用测试，因为没有修改业务代码。
+- 数据归属/权限/审计/临床安全影响：数据归属不变；手机仍是员工端，不新增患者入口；AI 内容只确认进入可编辑病历草稿，正式病历仍须医生明确确认；保留告知、音频生命周期、租户/诊所/Encounter 范围、审计、幂等和手工降级要求。
+- 阻塞或剩余风险：当前修订浏览器未取得已登录医生会话；2026-09-14 晚间语音、DeepSeek、移动布局和自动带入修复仍需非 `cursor@host` 独立复核；PC 自动发现手机新草稿、紫色卡片合并和手机单一采集页均是待实施目标。
+- 下一步明确动作：先执行方案 G0，对晚间追加修复做非实施者独立复核并补同一构建登录后 PC/390px 实屏；之后按受控工单先处理 U0 处方一致性，再执行 U-A 紫色 AI 主卡与手机采集模式。
+- 建议技能：`product-design:audit`；实现阶段补 `build-web-apps:frontend-testing-debugging` 与 `build-web-apps:react-best-practices`。
+
+## 2026-09-15 00:38 +08:00｜cursor@host｜U0 多药保存与所见即所签
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED`。不是独立复核，不是真实 Medplum 并发联调，不是 `INTEGRATION-VERIFIED` / `E2E-VERIFIED` / `PRODUCTION-READY`。实施者不得自签。G0 未做（晚间录音修复的实施者不能自审）。
+- 任务目标：所有者要求按 `docs/29-DOCTOR-WORKSPACE-UX-OPTIMIZATION-PLAN.md` 开始执行；Codex 并行设计 UI。按方案先做 U0（F02/F03/F04/F08），不做 U-A 视觉重构。
+- 完成结果：
+  1. 处方编辑层维护完整 `lines[]` 与稳定 `lineId`；保存提交全部完整行，编辑中间行不再用单行覆盖其余药品。
+  2. 可见内容与上次成功保存不同即 dirty：显示「有未保存修改」，禁用检查/签署/拒绝；签署请求带 `expectedVersion`。
+  3. 「按目录规格填入剂量单位」只带入单位，不再把规格含量写入单次剂量；换药清空用法与旧安全结论。
+  4. 服务端在同步正式 `MedicationRequest` 之前比对 `expectedVersion`，冲突 `409 PRESCRIPTION_VERSION_CONFLICT` 且不调用 FHIR 同步。
+- 变更文件：`apps/doctor-web/src/AppPrescriptionPanel.tsx` 及测试；`apps/doctor-web/src/api/clinic-api.ts`（仅签署入参）；`services/integration/src/routes/prescriptions.ts` 及测试；`services/integration/src/domain/prescription-usage.ts` 及测试；`docs/05-INTEGRATION-CONTRACT.md`。未提交 git。未改录音/工作台布局、`.env`、生产 DNS、经营机。工作树中既有未提交 SCRIBE 改动保留未覆盖。
+- 实际检查：doctor-web `AppPrescriptionPanel.test.tsx` 13 测 PASS；integration `prescriptions.test.ts` + `prescription-usage.test.ts` 26 测 PASS；目标文件 Prettier 与 `git diff --check` PASS。未跑全量 CI、真实 Medplum、签方/发药 E2E、浏览器实屏。
+- 数据归属/权限/审计/临床安全：正式处方仍归 Medplum；保存仍只写工作层草稿；签署仍须医生资格与服务端门禁。未放宽确认、租户隔离或负库存。未把规格含量当成患者剂量。
+- 阻塞或剩余风险：同一版本的两个并发签署仍可能在版本预检通过后各自调用 FHIR（幂等键不同）；完整 claim/lock 需另开切片。G0 仍待非 cursor@host。无正式 ACI 工单（`.agents` 本轮排除）。HIGH，待其他 AI 复核。
+- 下一步明确动作：非 cursor@host 复核本 U0 候选；并行由其他 AI 做 G0。Codex 完成 UI 设计后领取 U-A。不要把本切片标为可发布。
+- 建议技能：review-security；`build-web-apps:frontend-testing-debugging`。
+
+## 2026-09-15 01:00 +08:00｜cursor@host｜U-A 语音/AI 单入口与按钮层级
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED`。不是独立复核，不是预览部署，不是浏览器实屏，不是 `INTEGRATION-VERIFIED` / `E2E-VERIFIED` / `PRODUCTION-READY`。实施者不得自签。G0 未做。
+- 任务目标：按 `docs/29-DOCTOR-WORKSPACE-UX-OPTIMIZATION-PLAN.md` 执行 U-A（F12/F14/F15，F13 窄屏采集收敛）。不做 F16 管理员密钥层级，不自动确认正式病历。
+- 完成结果：
+  1. 日常医生工作台只保留一张紫色「AI 辅助病历」卡（真实问诊录音）；合成「生成 AI 候选」迁到 `SyntheticAiDraftTool`，日常页不再挂载。
+  2. 主路径为开始录音 → 结束录音并生成草稿（STOP + 转写 + 工作层草稿）→ 确认采用到病历草稿。打开就诊不再自动写入 SOAP。
+  3. 问诊/病历阶段外隐藏该卡但仍保持挂载，录音可继续。480px 只保留采集主区（SOAP、侧栏、步骤条、转写与采用按钮隐藏）。
+  4. 告知勾选、音频销毁/撤回同意、租户范围与手工降级未放宽。
+- 变更文件：`AppClinicalScribePanel.tsx` 及测试；`DoctorWorkspacePanel.tsx`；`SyntheticAiDraftTool.tsx` 及测试；`App.test.tsx`；`a11y-layout.test.tsx`；`styles.css`；`docs/05-INTEGRATION-CONTRACT.md`。未提交 git。未改 Integration、`.env`、生产 DNS、经营机。
+- 实际检查：doctor-web `AppClinicalScribePanel.test.tsx`、`a11y-layout.test.tsx`、`SyntheticAiDraftTool.test.tsx`、`App.test.tsx` 共 4 文件 / 55 测 PASS；目标文件 Prettier 与 `git diff --check` PASS。未跑全量 CI、未部署预览、未做登录后实屏或真机麦克风。
+- 数据归属/权限/审计/临床安全：工作层草稿仍是 `DRAFT_AI_GENERATED`；确认采用只写入可编辑 Encounter Note Draft；正式病历仍须医生另点确认。Medplum 仍是正式病历 SoT。ASR/LLM 失败仍保持手工病历。未放宽告知、租户隔离或审计。
+- 阻塞或剩余风险：手机仍是同一员工端的窄屏收敛，不是独立采集路由。PC 打开已有草稿仍须点「确认采用」才会进 SOAP（相对晚间自动带入是有意收紧）。HIGH，待非 cursor@host 复核。
+- 下一步明确动作：非 cursor@host 复核 U0 与本 U-A；其他 AI 做 G0。不要把本切片标为可发布。需要预览时另开部署切片。
+- 建议技能：review-security；`build-web-apps:frontend-testing-debugging`。
+
+## 2026-09-15 01:18 +08:00｜cursor@host｜U1 处方与发药拆分
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED`。不是独立复核，不是预览部署，不是浏览器实屏，不是 `INTEGRATION-VERIFIED` / `E2E-VERIFIED` / `PRODUCTION-READY`。实施者不得自签。G0 未做。无正式 ACI 工单（`.agents` 本轮排除）。
+- 任务目标：按 `docs/29-DOCTOR-WORKSPACE-UX-OPTIMIZATION-PLAN.md` 执行 U1（F01/F06，A01）。处方步骤与独立「处方签署」无发药核验/批次过账控件；发药步骤、独立发药入口与护士发药复核无开方编辑/签署。不改签署/核验/扣库服务端契约，不做 U2 视觉降噪，不自动扣库。
+- 完成结果：
+  1. `PrescriptionPanel` 只开方（检索、用法、安全检查、保存/签署/拒绝/打印）；已签署后提示去发药步骤，不展示 ERP 映射、FEFO、核验、扣库、标签与说明书。
+  2. 新增 `DispensePanel`：未签署只提示先签方；已签署只读明细 + 核验/FEFO/过账/标签/说明书。无目录检索与签署。
+  3. 接诊步骤③/⑤分别挂载两组件并保持挂载（步骤条发药状态仍可更新）；非当前步骤槽位 `hidden` + `aria-hidden` + `inert`。独立处方入口仍用 `PrescriptionPanel`；发药复核、护士发药、收费壳发药用 `DispensePanel`。
+  4. 诊断确认文案去掉 Condition/Medplum；契约注明页面隐藏不是授权边界。
+- 变更文件：`AppPrescriptionPanel.tsx` 及测试；`DoctorWorkspacePanel.tsx`；`DoctorWorkspaceView.tsx`；`DispenseWorkspaceView.tsx`；`NurseWorkspaceView.tsx`；`BillingShellPage.tsx`；`App.test.tsx`；`docs/05-INTEGRATION-CONTRACT.md`。未提交 git。未改 Integration、`.env`、生产 DNS、经营机。既有未提交 SCRIBE/U0/U-A 改动未覆盖。
+- 实际检查：doctor-web `AppPrescriptionPanel.test.tsx` + `App.test.tsx` 共 48 测 PASS；`tsc --noEmit` PASS；目标文件 Prettier 与 `git diff --check` PASS。未跑全量 CI、未部署预览、未做登录后实屏或签方/发药 E2E。
+- 数据归属/权限/审计/临床安全：正式处方仍归 Medplum；库存仍只经 ERP 可审计过账。签署仍须医师资格与服务端门禁；核验与扣库仍是独立 POST。前端隐藏不是授权。未自动扣库，未把护士路径接到签署。
+- 阻塞或剩余风险：HIGH。两面板同时挂载时，无障碍树依赖 `inert`/`aria-hidden`；jsdom 下 `getByLabelText` 仍可能看见隐藏检索框，产品以角色查询与实屏为准。U0/U-A/G0 复核仍未做。
+- 下一步明确动作：非 cursor@host 复核本 U1；其他 AI 做 G0。不要开始 U2，除非所有者另领。不要把本切片标为可发布。
+- 建议技能：review-security；`build-web-apps:frontend-testing-debugging`。
+
+## 2026-09-15 01:35 +08:00｜cursor@host｜U2 处方笺与安全降噪
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED`。不是独立复核，不是预览部署，不是浏览器实屏，不是 `INTEGRATION-VERIFIED` / `E2E-VERIFIED` / `PRODUCTION-READY`。实施者不得自签。G0 未做。无正式 ACI 工单（`.agents` 本轮排除）。
+- 任务目标：所有者要求继续下一项优化。按 `docs/29-DOCTOR-WORKSPACE-UX-OPTIMIZATION-PLAN.md` 执行 U2（F05/F06，A06）。紧凑处方行、单主操作、安全状态矩阵、详情与审阅。不改 Safety Engine 规则，不新增覆盖，不做 U3 键盘 / U4 动线 / U5 模板。
+- 完成结果：
+  1. 处方明细改为药品 + 用法摘要；只展开当前行完整用法（四列两行栅格）。已签署后隐藏检索与编辑。
+  2. 安全条按未检查 / 未保存 / 通过 / 阻断 / 弃答或事实缺失 / 503 不可用展示文字+徽标。过敏等缺项留在主条；快照哈希进详情。弃答知情输入仅在需要时出现。阻断无覆盖按钮。
+  3. 「保存并检查」编排保存后评估，不签署。「审阅并签署」展开审阅区；实际签方仍是「签署正式处方」。已签署且在接诊步骤时「去收费」切到收费步。
+- 变更文件：`AppPrescriptionPanel.tsx` 及测试；`DoctorWorkspacePanel.tsx`；`styles.css`；`docs/05-INTEGRATION-CONTRACT.md`。未提交 git。未改 Integration、`.env`、生产 DNS、经营机。既有未提交 SCRIBE/U0/U-A/U1 改动未覆盖。
+- 实际检查：doctor-web `AppPrescriptionPanel.test.tsx` + `App.test.tsx` 共 52 测 PASS；`tsc --noEmit` PASS；目标文件 Prettier 与 `git diff --check` PASS。未跑全量 CI、未部署预览、未做登录后实屏或签方 E2E。
+- 数据归属/权限/审计/临床安全：正式处方仍归 Medplum。评估/签署仍走既有服务端门禁与审计。前端不把不完整 PASS 显示为已覆盖，不覆盖 BLOCKED，503 时不开放签署。页面文案不是授权。
+- 阻塞或剩余风险：HIGH。未做全状态实屏。U3 键盘导航未做。G0/U0/U-A/U1 复核仍待非 cursor@host。
+- 下一步明确动作：非 cursor@host 复核本 U2（及积压的 U0/U-A/U1/G0）。不要开始 U3，除非所有者另领。不要把本切片标为可发布。
+- 建议技能：review-security；`build-web-apps:frontend-testing-debugging`。
+
+## 2026-09-15 01:42 +08:00｜cursor@host｜U3 键盘与确定性录入
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED`。不是独立复核，不是预览部署，不是浏览器实屏，不是 `INTEGRATION-VERIFIED` / `E2E-VERIFIED` / `PRODUCTION-READY`。实施者不得自签。G0 未做。无正式 ACI 工单（`.agents` 本轮排除）。
+- 任务目标：所有者要求继续下一项优化。按 `docs/29-DOCTOR-WORKSPACE-UX-OPTIMIZATION-PLAN.md` 执行 U3（F07，A07）。combobox 键盘/IME、乱序查询、空结果与可确定总量建议。不自动填剂量/频次/疗程，不在浏览器派生拼音或药品编码，不做 U4/U5。
+- 完成结果：
+  1. 目录检索支持方向键移动活动项、Enter 只选择当前项、Escape 关闭；IME 组字中的 Enter 不选药。无候选时 Enter 不签方、不编造药品。
+  2. 查询世代号忽略晚到响应；空结果与检索失败有明确文案。
+  3. 仅当单次量与发药单位相同且频次为固定每日次数时给出总量建议，须点「采用建议总量」才写入；mg 对胶囊等无法换算时不建议。
+- 变更文件：`AppPrescriptionPanel.tsx` 及测试；`prescription-usage-copy.ts` 及测试；`styles.css`；`docs/05-INTEGRATION-CONTRACT.md`。未提交 git。未改 Integration、`.env`、生产 DNS、经营机。既有未提交 SCRIBE/U0/U-A/U1/U2 改动未覆盖。
+- 实际检查：doctor-web `AppPrescriptionPanel.test.tsx` + `prescription-usage-copy.test.ts` + `App.test.tsx` 共 61 测 PASS；`tsc --noEmit` PASS；目标文件 Prettier 与 `git diff --check` PASS。未跑全量 CI、未部署预览、未做登录后实屏或键盘无障碍实测。
+- 数据归属/权限/审计/临床安全：检索仍走既有 `GET /v1/drugs` 与 `search_terms`；前端不发明药品编码。总量建议不是治疗方案，不改 Safety Engine、签署或扣库。Enter 不能签方。
+- 阻塞或剩余风险：HIGH。首码覆盖仍依赖目录 `search_terms` 维护，本轮未改目录数据。U4 未做。G0/U0/U-A/U1/U2 复核仍待非 cursor@host。
+- 下一步明确动作：非 cursor@host 复核本 U3（及积压复核）。不要开始 U4，除非所有者另领。不要把本切片标为可发布。
+- 建议技能：review-security；`build-web-apps:frontend-testing-debugging`。
+
+## 2026-09-15 01:57 +08:00｜cursor@host｜U4 接诊动线收敛
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED`。不是独立复核，不是预览部署，不是浏览器实屏，不是 `INTEGRATION-VERIFIED` / `E2E-VERIFIED` / `PRODUCTION-READY`。实施者不得自签。G0 未做。无正式 ACI 工单（`.agents` 本轮排除）。
+- 任务目标：所有者要求「继续修」。按 `docs/29-DOCTOR-WORKSPACE-UX-OPTIMIZATION-PLAN.md` 执行 U4（F09/F10/F11，A12 显示层）。四工作区导航、收费直达、患者上下文层级、完成阻断定位。不发明无药/无费用跳过，不改完成服务端门禁，不做 U5。
+- 完成结果：
+  1. 步骤条收敛为病历与诊断 / 处方 / 收费与发药 / 完成；六个业务里程碑仍在「查看完整流程状态」。收费与发药用子页签切换，进入收费即挂载结算内容。
+  2. 患者条常驻身份、过敏史待核实/已确认事实、诊断待确认/已确认诊断；侧栏去掉重复人口学，诊断确认移到病历工作区。
+  3. 完成页按工作台已读状态预览阻断并定位到对应工作区；有阻断时禁用「完成接诊」。拒绝签署不表示免收费；无费用须先有契约中的明确结算状态。预览不是授权，完成仍走 `POST /complete`。
+- 变更文件：`DoctorWorkspacePanel.tsx`；`workspace/visit-workspace.ts` 及测试；`App.test.tsx`；`styles.css`；`docs/05-INTEGRATION-CONTRACT.md`。未提交 git。未改 Integration、`.env`、生产 DNS、经营机。既有未提交 SCRIBE/U0/U-A/U1/U2/U3 改动未覆盖。
+- 实际检查：doctor-web `App.test.tsx` + `visit-workspace.test.ts` + `a11y-layout.test.tsx` + `AppPrescriptionPanel.test.tsx` + `App.session-restore.test.tsx` + `AppClinicalScribePanel.test.tsx` 共 6 文件 / 88 测 PASS；`tsc --noEmit` PASS；目标文件 Prettier 与 `git diff --check` PASS。未跑全量 CI、未部署预览、未做登录后实屏或医生走查。
+- 数据归属/权限/审计/临床安全：完成仍只经服务端核验后更新 Encounter。前端阻断预览不能跳过收费或发药。未放宽签署、确认、租户隔离或库存过账。页面隐藏不是授权。
+- 阻塞或剩余风险：HIGH。四工作区尚未经医生确认比六步更易用。无费用/外配若缺服务端状态仍只阻断，未新开契约切片。G0 与 U0～U3 复核仍待非 cursor@host。
+- 下一步明确动作：非 cursor@host 复核本 U4（及积压的 U0～U3/G0）。不要开始 U5，除非所有者另领。不要把本切片标为可发布。
+- 建议技能：review-security；`build-web-apps:frontend-testing-debugging`。
+
+## 2026-09-15 08:16 +08:00｜cursor@host｜U5/F16/A14 收口（docs/29 剩余实现）
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED`。不是独立复核，不是预览部署，不是浏览器实屏，不是 `INTEGRATION-VERIFIED` / `E2E-VERIFIED` / `PRODUCTION-READY`。实施者不得自签。G0 未做。无正式 ACI 工单（`.agents` 本轮排除）。
+- 任务目标：所有者要求一次性完成 `docs/29-DOCTOR-WORKSPACE-UX-OPTIMIZATION-PLAN.md` 剩余实现并统一复核。本轮做 U5（本患者历史复制/常用药身份）、F16（管理员三步层级）、A14（离开未保存确认）。不发明诊所共享模板、治疗套餐、新表、自动签署或长期浏览器草稿。
+- 完成结果：
+  1. U5：只读 `GET` 本患者历史 Encounter 的已签署处方草稿；「复制为待审核草稿」生成新 `lineId`、不带旧签名/旧检查；常用药只填目录身份；未发布共享模板有诚实说明。未签署历史不展示。
+  2. F16：平台密钥页按「核验诊所 → 保管配置 → 分配或停用能力」分步展示。保管与分配仍是独立 POST，停用不删除已保管配置，密钥不回显。
+  3. A14：病历或处方草稿脏时，「返回接诊看板」须确认；`beforeunload` 提示刷新离开。不写入长期浏览器存储。工作区内切页签不弹确认。
+- 变更文件：`AppPrescriptionPanel.tsx` 及测试；`workspace/prescription-reuse.ts` 及测试；`DoctorWorkspacePanel.tsx`；`App.test.tsx`；`AppPlatformProviderSecretsPanel.tsx` 及测试；`styles.css`；`docs/05-INTEGRATION-CONTRACT.md`；`docs/29-DOCTOR-WORKSPACE-UX-OPTIMIZATION-PLAN.md` §11。未提交 git。未改 Integration、`.env`、生产 DNS、经营机。既有未提交 SCRIBE/U0～U4 改动未覆盖。
+- 实际检查：doctor-web `AppPrescriptionPanel.test.tsx` + `prescription-reuse.test.ts` + `AppPlatformProviderSecretsPanel.test.tsx` + `App.test.tsx` 共 4 文件 / 68 测 PASS；回归 `a11y-layout.test.tsx` + `visit-workspace.test.ts` + `App.session-restore.test.tsx` + `AppClinicalScribePanel.test.tsx` 共 4 文件 / 30 测 PASS；合计 8 文件 / 98 测 PASS。`tsc --noEmit` PASS；目标文件 Prettier 与 `git diff --check` PASS。未跑全量 CI、未部署预览。本地 Vite 未在跑，未做登录后实屏。
+- 数据归属/权限/审计/临床安全：历史复用只读既有处方草稿 GET，复制后仍是当前就诊工作层草稿，须重新保存、安全检查与显式签方。常用药不是临床建议。未放宽签署、发药、扣库、租户隔离。管理员 UI 不改变密钥 API 授权。离开确认不是自动保存。
+- 阻塞或剩余风险：HIGH。受控诊所共享模板仍未发布。G0 与 U0～U5/F16/A14 须由非 cursor@host 独立复核加登录后实屏。所有者统一复核前不得标为可发布。
+- 下一步明确动作：所有者按 docs/29 第 9～11 节统一复核本工作树。G0 仍须非 cursor@host。不要提交，除非所有者明确要求。不要开新表或内置治疗套餐。
+- 建议技能：review-security；`build-web-apps:frontend-testing-debugging`。
+
+## 2026-09-15 08:32 +08:00｜cursor@host｜docs/29 缺口自检与可实现项补齐
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED`。这是实施者对照文档的自检与缺口修补，不是独立复核，不是 G0，不是 `INTEGRATION-VERIFIED` / `E2E-VERIFIED` / `PRODUCTION-READY`。实施者不得自签。
+- 任务目标：所有者询问 docs/29 是否已全部优化完；未完则继续。对照 F01–F16、U0–U5、U-A、A01–A21 后，补上仍能在现有契约内落地的缺口。
+- 完成结果：
+  1. 自检结论：U0～U5、U-A、F01–F16 的代码候选已齐；G0、共享模板/持久收藏、连通性测试 API、无费用契约路径不能也不应在本工作树发明。
+  2. 本轮补丁：录音中/暂停显示计时；窗口聚焦与页面可见时闲置拉取同一 Encounter 录音与草稿；接诊中「＋ 直接接诊」脏草稿须确认；开始录音前须勾选「已核对当前患者」。
+- 变更文件：`AppClinicalScribePanel.tsx` 及测试；`DoctorWorkspacePanel.tsx`；`App.test.tsx`；`a11y-layout.test.tsx`；`styles.css`；`docs/29` §11。未提交 git。未改 Integration、`.env`、生产 DNS。
+- 实际检查：`tsc --noEmit` PASS；`AppClinicalScribePanel.test.tsx` 15 PASS；连同 `App.test.tsx` + `a11y-layout.test.tsx` 共 3 文件 / 59 测 PASS。Prettier 与 `git diff --check` PASS。未跑全量 CI、未登录后实屏。
+- 数据归属/权限/审计/临床安全：核对当前患者不是静默绑定或替代身份确认。切回拉取不覆盖正在进行的本地录音，不把 AI 草稿自动写成正式病历。未放宽签署、发药、扣库。
+- 阻塞或剩余风险：HIGH。G0 仍须非 cursor@host。手机仍是 480px CSS 采集收敛，不是独立路由。共享模板未发布。第 10 节计时/实屏未测。
+- 下一步明确动作：所有者统一复核。G0 由其他 AI 做登录后实屏。不要发布。不要开新表。
+- 建议技能：review-security；`build-web-apps:frontend-testing-debugging`。
+
+## 2026-09-15 08:44 +08:00｜cursor@host｜Figma 239-283 录音修正版 UI（仅手机采集与 PC 录音按钮）
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED`。不是独立复核，不是像素级 Figma 核验，不是 `E2E-VERIFIED` / `PRODUCTION-READY`。
+- 任务目标：所有者要求把「医生工作台 AI 录音修正版」Figma 原型 `node-id=239-283` 加上来；**只改手机端 UI 和 PC 端录音按钮位置，其他不改**。
+- 设计读取：内置浏览器打开原型与 embed 均为 Figma 登录墙（Continue with Google / email）。无 `FIGMA_ACCESS_TOKEN`、无 Figma MCP。未能读取 `239:283` 的 Auto Layout/间距。PC 标题区依据所有者已提供的紫色 AI 卡截图 `C:\Temp\codex-clipboard-f1b6d9e0-384e-4bd1-bd12-b80411751dfb.png` 与 `docs/29` §5.3；手机采集依据同一节 390/480 目标，不是该 node 的像素导出。
+- 完成结果：
+  1. PC：接诊内紫色 AI 卡标题行右侧固定录音控件（徽标 + 开始/结束录音），不再被白底 scribe 左边框盖掉。
+  2. 手机 ≤480px：隐藏侧栏、步骤条、病历/处方/收费、转写与采用；大号录音按钮与计时；保留患者名与返回。未改处方、收费、发药、管理员页。
+- 变更文件：`AppClinicalScribePanel.tsx` 及测试；`styles.css`；`a11y-layout.test.tsx`。未提交 git。
+- 实际检查：`tsc --noEmit` PASS；`AppClinicalScribePanel.test.tsx` + `a11y-layout.test.tsx` 共 23 测 PASS；Prettier 与 `git diff --check` PASS。未登录后实屏，未对照 Figma 叠加图。
+- 数据归属/权限/审计/临床安全：未改告知、签署、采用边界。录音仍须显式告知；采用仍不是正式病历。
+- 阻塞或剩余风险：HIGH。`239:283` 像素未读。手机仍是 CSS 收敛，不是独立路由。若登录 Figma 后发现按钮字号/间距与画板不符，需按导出图再修这一处。
+- 下一步明确动作：所有者登录 Figma 后可用导出图复核这两处。G0 仍须非 cursor@host。不要把本轮标为设计已像素还原。
+- 建议技能：`build-web-apps:frontend-testing-debugging`。
+
+## 2026-09-15 09:06 +08:00｜cursor@host｜Figma 239:283 MCP 贴齐录音 UI
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED`。不是独立复核，不是登录后实屏，不是 `E2E-VERIFIED` / `PRODUCTION-READY`。实施者不得自签。G0 未做。
+- 任务目标：Figma 插件已连通后，按 `FuGX89Lf4aRTD1pryP0Eks` node `239:283` 贴齐 UI；**只改手机采集与 PC 录音按钮位置**。
+- 设计读取：`get_design_context` + `get_screenshot` + `get_metadata` 已读整板。交付口径：PC 不新增录音主卡，只在原紫色 AI 卡底部按钮区加入「开始录音」；手机为四态采集页（未开始 / 录音中 / 上传处理 / 已发送）。
+- 完成结果：
+  1. PC：录音主按钮从标题栏移到紫色卡底部工具条；暂停/结束/采用同排。未改处方、收费、发药、工作台其余布局。
+  2. 手机 ≤480px：采集页顶栏「录音采集」、患者核对卡、Figma 导出图形（闲置圆标 / 波形 / 处理环 / 已发送勾）、大按钮「开始录音 / 暂停 / 结束并上传 / 完成 / 再录一段 / 返回电脑端」。处理中为不确定进度条，不伪造百分比。
+- 变更文件：`AppClinicalScribePanel.tsx` 及测试；`DoctorWorkspacePanel.tsx`；`styles.css`；`a11y-layout.test.tsx`；`assets/figma/scribe-capture-marks.tsx`；`docs/29` §11。未提交 git。
+- 实际检查：doctor-web `tsc --noEmit` PASS；`AppClinicalScribePanel.test.tsx` + `a11y-layout.test.tsx` 23 PASS；`App.test.tsx` 36 PASS；Prettier 与 `git diff --check` PASS。未跑全量 CI。本地无登录后浏览器实屏。
+- 数据归属/权限/审计/临床安全：告知勾选与核对当前患者仍是开始录音前置。采用仍只进工作层草稿。手机「完成 / 返回电脑端」走既有离开确认。未放宽签署、发药、扣库。
+- 阻塞或剩余风险：HIGH。手机仍是 480px CSS 收敛，不是独立路由。Figma 画板中的「生成 AI 候选」未迁回医生日常卡（仍在合成工具）。G0 仍须非 cursor@host。
+- 下一步明确动作：所有者用 390 与桌面视口对照 `239:283`。不要发布。不要把本轮标为像素级验收通过。
+- 建议技能：`build-web-apps:frontend-testing-debugging`。
+
+## 2026-09-15 10:13 +08:00｜codex@vm｜docs/29 医生工作台 UX 独立复核（G0 未通过）
+
+- 执行 AI 身份：codex@vm；状态：`INDEPENDENT_REVIEW_FAIL / LOCAL_TESTED_ONLY`。本轮只读审查业务代码，未修改、清理、提交、合并、推送或部署。
+- 任务目标：复核 `docs/29-DOCTOR-WORKSPACE-UX-OPTIMIZATION-PLAN.md` 优化候选，检查 UI 覆盖、A01-A21 逻辑与现有验证边界。
+- 完成结果：UI 候选的大部分结构、四工作区、多行处方、AI 听写、390px 采集态、收费/发药阻断已进入代码；但 G0 不通过。发现 4 个关键缺口：处方正式签署按钮不依赖整方审阅面板，可绕过“审阅并签署”；药品检索清空后未使在途请求失效，旧响应可重新显示；历史处方复制来源只留在本地 label，未随新草稿持久化；听写草稿重试每次生成新 idempotency key，timeout-after-success 不能稳定重放同一操作。诊所共享模板/持久收藏、专用连接测试 API、无收费/院外发药完成合同仍未实现，文档已明确其边界。
+- 变更文件：仅 `AI-ONDUTY.md`、本条 `AI-HANDOFF.md` 追加与 `C:\Temp\ai-clinic-os-handoff.md` 快照；业务代码零修改。
+- 实际检查：在 `C:\Temp\codex-vm-clinic-validation\20260915-0938-docs29-g0` 对当前 dirty-tree 字节快照验证：doctor-web 29 files / 158 tests PASS、`tsc --noEmit` PASS、production build PASS；integration 156 files PASS + 10 live files SKIP、1053 tests PASS + 20 SKIP，typecheck/build PASS；`git diff --check` PASS（仅 CRLF warning）。定向 ESLint FAIL：17 errors。内置浏览器已检查本地桌面及 390px 登录阻断页、云预览登录入口；无可复用登录会话，因此未取得登录后 Doctor Workspace 桌面/390px 实屏。Figma `239:283` 当前连接要求重新认证，未能本轮重取截图。
+- 数据归属/权限/审计/临床安全：未改变 Medplum/ERPNext 所有权、权限或审计。mock/in-memory PASS 不能证明真实 OIDC、Medplum、ERPNext、provider、两标签页并发、跨设备刷新或生产安全；正式处方审阅绕过属于高风险临床确认缺口。
+- 阻塞或剩余风险：候选位于 `main` 上的共享 dirty checkout，HEAD `2204c5f628a15998dd48757bc0a7561a9a79fa09`，且分支领先 origin/main 5 个提交；不得据此合并/推送/发布。10 个 live 集成文件因环境变量缺失而跳过。
+- 下一步明确动作：实施者先修复上述 4 个逻辑缺口并清零当前 lint；随后由非实施者在受控候选上重跑全量门禁，并使用真实合成 OIDC/Medplum/ERPNext/provider 完成处方并发、timeout recovery、跨设备听写、桌面与 390px 登录后实屏复核。完成前保持 `AWAITING_FIX_AND_REVALIDATION`。
+- 建议技能：`product-design:audit`、`computer-use:computer-use`。
+
+## 2026-09-15 10:42 +08:00｜cursor@host｜修复 docs/29 复核四项阻断并清零 ESLint
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED`。不是独立复核，不是登录后实屏，不是 `INTEGRATION-VERIFIED` / `E2E-VERIFIED` / `PRODUCTION-READY`。实施者不得自签。G0 未做。验收结论仍待非实施者重验。
+- 任务目标：按 `docs/29` 与 codex@vm 10:13 复核，修复 A04/A07/A15/A18 并清零 ESLint。
+- 完成结果：
+  1. A04：`签署正式处方` 只出现在整方审阅区；动作栏仅保留 `审阅并签署`。
+  2. A07：目录检索清空或离开处方页时递增 generation，晚到响应不再写回候选。
+  3. A15：工作层草稿新增 `copied_from_json`（迁移 `0041`）；`PUT` 可选 `copiedFrom`，`GET` 经 `provenance.copiedFrom` 回传；省略字段保留已存来源；非法来源 `409 PRESCRIPTION_COPY_SOURCE_INVALID`。
+  4. A18：同一录音会话的转写 / note-draft 重试复用首次 Idempotency-Key。
+  5. ESLint 17 errors 已清零（含脏树既有 unused/type-import/`exhaustive-deps` 注释）。
+- 变更文件：`AppPrescriptionPanel.tsx` 及测试；`AppClinicalScribePanel.tsx` 及测试；`clinic-api.ts`；`prescription-reuse.ts` 及测试；`prescriptions.ts` 及测试；`prescription.ts`；`prescription-copied-from.test.ts`；`prescription-draft-repository.ts`；`0041_prescription_draft_copied_from.sql`；lint 清零涉及 `StaffAuthShell.test.tsx`、`DoctorWorkspacePanel.tsx`、`DoctorWorkspaceView.tsx`、`workspace-model.ts`、identity-onboarding 仓储、`knowledge-source-catalog.ts`、`prescription-usage.ts`、`scribe-runtime-policy.ts`、`server.ts`；`docs/05`、`docs/29` §11。未提交 git。
+- 实际检查：`corepack pnpm lint` PASS；doctor-web `tsc --noEmit` PASS、29 files / 163 tests PASS；integration 定向 `prescriptions` + `prescription-copied-from` + `prescription-usage` + `scribe-runtime-policy` + `knowledge-source-catalog` 5 files / 42 tests PASS；integration `tsc --noEmit` PASS；Prettier 已写相关文件；`git diff --check` PASS（仅既有 CRLF warning）。未跑全量 integration live、未跑 production build、无登录后浏览器实屏。
+- 数据归属/权限/审计/临床安全：复制来源只挂在工作层草稿，不是第二套正式处方，也不是诊所共享模板。来源按当前 `patient_id` 查找已签署处方。签署仍须服务端 `expectedVersion` 与安全门禁。听写/草稿仍是 `DRAFT_AI_GENERATED`。未放宽发药、扣库、无费用完成。
+- 阻塞或剩余风险：HIGH。HEAD 仍为 `2204c5f628a15998dd48757bc0a7561a9a79fa09` 上的共享 dirty main，领先 origin/main 5 个提交。不得合并/推送/发布。G0、两标签页并发、timeout-after-success 实网、跨设备听写仍缺。
+- 下一步明确动作：非 `cursor@host` 重跑 lint/CI，并在真实合成 OIDC/Medplum/ERPNext/provider 完成登录后桌面与 390px G0。完成前保持 `AWAITING_FIX_AND_REVALIDATION`。
+- 建议技能：`build-web-apps:frontend-testing-debugging`。
+
+## 2026-09-15 11:04 +08:00｜codex@vm｜docs/29 Cursor 修复独立重验（仍未通过）
+
+- 执行 AI 身份：codex@vm；状态：`INDEPENDENT_REVIEW_FAIL / AWAITING_FIX_AND_REVALIDATION`。业务代码只读，未修改、清理、提交、合并、推送或部署。
+- 任务目标：重新复核 cursor@host 10:42 对 A04/A07/A15/A18 与 ESLint 的修复，并复查当前 UI/G0 证据。
+- 完成结果：A04 整方审阅门控修复成立；A07 清空/离开检索 generation 修复成立；ESLint 清零成立。A15 已新增当前患者已签处方的单一 `copiedFrom` 持久化与服务端校验，但 UI 允许连续合并多个历史处方而只保留最后一个标量来源，且 `COALESCE` 无清除语义，来源可能不完整或陈旧。A18 只在同一次 React 挂载内用 `useRef(Map)` 复用 key；卸载/刷新后丢失，审计探针复现同一 session 生成不同 note-draft key，仍不满足 timeout-after-success 的同操作恢复。
+- 变更文件：仅 `AI-ONDUTY.md`、本条 `AI-HANDOFF.md` 与 `C:\Temp\ai-clinic-os-handoff.md`；审计探针只写在隔离快照 `C:\Temp\codex-vm-clinic-validation\20260915-1048-docs29-recheck`，不在仓库业务代码中。
+- 实际检查：隔离快照使用 Node 24.19.0 / pnpm 11.19.0。根 ESLint PASS；doctor-web 29 files / 163 tests PASS，但 `tsc --noEmit` FAIL（`AppPrescriptionPanel.test.tsx:1172`，TS2493），故正式 production build 不通过；单独 Vite bundle 69 modules PASS。integration 全量 156 files PASS、10 SKIP、1 FAIL；1059 tests PASS、20 SKIP，失败为 `migration-numbering.test.ts` 未纳入 `0041_prescription_draft_copied_from.sql`。integration typecheck/build PASS；migration-lab self-test PASS；目标文件 Prettier PASS。自增审计探针 1 FAIL，证实 remount 后 note-draft idempotency key 改变。
+- 实屏步骤：本轮重新采集本地当前候选桌面与 390×844 两态；两者均正确 fail-closed 显示“员工登录暂不可用”，布局无明显横向裁切。但没有可用 OIDC 配置/会话，无法进入 Doctor Workspace，因此登录后处方审阅、历史复用、PC 紫色 AI 卡和手机四态采集均未形成 G0 实屏证据；截图只在本任务内联展示，浏览器接口未返回可引用本地文件。
+- 数据归属/权限/审计/临床安全：`copied_from_json` 位于工作层草稿，服务端按当前 patient 查已签处方，未形成第二正式处方库；Medplum/ERPNext 所有权、正式签署和发药门禁未见放宽。新增迁移仍未经过真实 PostgreSQL 执行验证；mock/in-memory PASS 不是 live 集成。
+- 阻塞或剩余风险：HIGH。共享 dirty main HEAD 仍为 `2204c5f628a15998dd48757bc0a7561a9a79fa09`，领先 origin/main 5；不得合并、推送或发布。除上述门禁/逻辑缺口外，真实 OIDC/Medplum/ERPNext/provider、两标签页、跨设备与登录后桌面/390px 仍未验证。
+- 下一步明确动作：实施者修复新增测试类型、同步 migration-numbering 回归；把 A18 恢复键改为跨 remount 可稳定重放或在服务端先按 session 查询既有产物；A15 应禁止混合多个历史来源或改为可表达全部来源，并提供明确清除/重置语义。之后由非实施者重新跑全量门禁与登录后 G0。
+- 建议技能：`product-design:audit`、`computer-use:computer-use`。
+
+## 2026-09-15 11:20 +08:00｜cursor@host｜二次复核阻断修复（TS / 迁移编号 / A18 remount / A15 来源语义）
+
+- 执行 AI 身份：cursor@host；状态：`IMPLEMENTED / TESTED`。不是独立复核，不是登录后实屏，不是 `INTEGRATION-VERIFIED` / `E2E-VERIFIED` / `PRODUCTION-READY`。实施者不得自签。G0 未做。
+- 任务目标：按 codex@vm 11:04 二次复核，修复 doctor-web TS2493、migration-numbering 未纳入 0041、A18 跨 remount 幂等、A15 多来源/清除语义。
+- 完成结果：
+  1. 签署脏数据测试 mock 补上 `fetch` 参数类型，`tsc --noEmit` 与 production build 通过。
+  2. `migration-numbering.test.ts` 将 `0041_prescription_draft_copied_from.sql` 纳入 `prescription_draft` 文件清单。
+  3. A18：转写/病历草稿 Idempotency-Key 按 `clinical-scribe-{kind}:{sessionId}` 稳定派生，不再写入 `useRef`；刷新或重新挂载后仍是同一键。
+  4. A15：禁止把第二份历史处方合并进已有复制来源；清空全部药品行时清除来源；`PUT copiedFrom: null` 明确写空，省略字段仍保留已存来源。
+- 变更文件：`AppPrescriptionPanel.tsx` 及测试；`AppClinicalScribePanel.tsx` 及测试；`clinical-scribe/artifact-idempotency.ts` 及测试；`clinic-api.ts`；`prescription-reuse.ts` 及测试；`prescription.ts`；`prescription-draft-repository.ts`；`prescriptions.test.ts`；`migration-numbering.test.ts`；`docs/05`、`docs/29` §11。未提交 git。
+- 实际检查：`corepack pnpm lint` PASS；doctor-web `tsc --noEmit` PASS、production build PASS（70 modules）、30 files / 166 tests PASS；integration 全量 157 files PASS、10 SKIP，1061 tests PASS、20 SKIP；integration `tsc --noEmit` PASS；`git diff --check` PASS（仅既有 CRLF warning）。未跑 live PostgreSQL 迁移，无登录后实屏。
+- 数据归属/权限/审计/临床安全：复制溯源仍只在工作层草稿；一份草稿一个来源；听写/草稿键稳定重放，不新签、不发药。未放宽无费用完成或共享模板。
+- 阻塞或剩余风险：HIGH。共享 dirty main，HEAD `2204c5f628a15998dd48757bc0a7561a9a79fa09`。0041 尚未在真实 PostgreSQL 执行。G0 登录后桌面/390px、OIDC/Medplum/ERPNext/provider 仍缺。
+- 下一步明确动作：非 `cursor@host` 重跑全量门禁与登录后 G0。不要合并、推送或发布。完成前保持 `AWAITING_FIX_AND_REVALIDATION`。
+- 建议技能：`build-web-apps:frontend-testing-debugging`。
+
+## 2026-09-15 11:45 +08:00｜antigravity@host｜docs/29 四项二次阻断独立复核与全量本地门禁验证
+
+- 执行 AI 身份：antigravity@host；状态：`REVIEW_PASSED_LOCAL_TESTS_ONLY / IMPLEMENTED / TESTED`。独立复核业务代码只读，未修改、清理、提交、合并、推送或部署。未做 G0，不是 `INTEGRATION-VERIFIED` / `E2E-VERIFIED` / `PRODUCTION-READY`。实施者不得自签。
+- 任务目标：受控独立复核 cursor@host 11:20 针对 docs/29 四项二次阻断的修复（TS2493/build、migration-numbering 0041、A18 remount 稳定幂等键、A15 来源语义与清除），重跑全仓库全量本地门禁并复查 UI/G0 边界。
+- 复核结论：
+  1. TypeScript / production build：`apps/doctor-web/src/AppPrescriptionPanel.test.tsx` 针对 fetch mock 的参数补全了类型断言，doctor-web `tsc --noEmit` 通过，production build（70 modules）顺利通过，TS2493 已解除。
+  2. migration-numbering：`services/integration/src/database/migration-numbering.test.ts` 已补上 `0041_prescription_draft_copied_from.sql`，集成测试 157 文件全过。
+  3. A18 跨 remount 稳定键：引入独立模块 `clinical-scribe/artifact-idempotency.ts`，基于 `sessionId` 纯函数派生 `clinical-scribe-${kind}:${sessionId}`；转写与草稿生成重试均调用此逻辑，组件卸载或刷新后键保持稳定，符合 timeout-after-success 重放规范。
+  4. A15 来源语义：`AppPrescriptionPanel.tsx` 在 `copyHistorySource` 中增加互斥检查，已有复制来源时禁止连续合并第二份已签处方；清空药品行时清除来源与标签；草稿保存传 `copiedFrom: copiedFrom ?? null`，后端 SQL 使用 `CASE WHEN $14 THEN $13::jsonb ELSE copied_from_json END`，明确支持写空与省略保留语义。
+- 实际检查：
+  1. 静态代码检查：`corepack pnpm lint` PASS（0 error / 0 warning）。
+  2. doctor-web 前端：`tsc --noEmit` PASS；全量测试 30 files / 166 tests PASS；生产构建 `vite build` PASS（70 modules transformed）。
+  3. integration 后端：`tsc --noEmit` PASS；全量测试 157 files passed、10 skipped（live 依赖测试），1061 tests passed、20 skipped；生产构建 `tsc -p tsconfig.json` PASS。
+  4. UI 与可达性：`a11y-layout.test.tsx` 8 tests PASS；检查 480px 移动端 CSS 收敛与桌面端紫色 AI 卡样式定义。
+- 数据归属/权限/审计/临床安全：未放宽 Medplum/ERPNext 事实归属、未放宽医生人工审方签署与发药扣库边界；复制来源只存在于工作层草稿；AI 转写与病历草稿继续保持 DRAFT 属性。
+- 阻塞或剩余风险：HIGH。工作树仍处于 shared dirty main（HEAD `2204c5f628a15998dd48757bc0a7561a9a79fa09`），领先 origin/main 5 个提交，严禁合并、推送或发布；`0041` 迁移未在真实 PostgreSQL 运行；当前环境无真实 OIDC/Medplum/ERPNext 凭据，未登录状态下 UI 保持 Fail-Closed（显示“员工登录暂不可用”），无法进入登录后的接诊台桌面/390px 采集态，G0 验收仍未完成。
+- 下一步明确动作：在具有真实或合成 OIDC/Medplum/ERPNext/外部 provider 的受控预发/沙箱环境中执行迁移并完成登录后实屏 G0 验证。不得自作主张合并或宣称已就绪。
+- 建议技能：`build-web-apps:frontend-testing-debugging`、`product-design:audit`。

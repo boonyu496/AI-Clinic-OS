@@ -7,7 +7,10 @@ import { InMemoryEncryptedClinicalScribeStorage } from "../adapters/construction
 import { RuntimeLockedScribeNoteDraftGenerator } from "../adapters/scribe/runtime-locked-scribe-note-draft-generator.js";
 import { SyntheticFakeScribeNoteDraftGenerator } from "../adapters/scribe/synthetic-fake-scribe-note-draft-generator.js";
 import { consentMaterialContentHash } from "../domain/clinical-scribe.js";
-import type { AsrBatchTranscriptionResult } from "../ports/asr-batch-transcription-provider.js";
+import {
+  AsrBatchTranscriptionError,
+  type AsrBatchTranscriptionResult,
+} from "../ports/asr-batch-transcription-provider.js";
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
 import { ClinicalScribeApplicationService } from "./clinical-scribe-application-service.js";
 import { ClinicalScribeTranscriptApplicationService } from "./clinical-scribe-transcript-application-service.js";
@@ -167,6 +170,38 @@ describe("ClinicalScribeTranscriptApplicationService", () => {
     expect(transcripts.auditEvents).toEqual([]);
   });
 
+  it("keeps nested iFlytek cause codes on ASR failures for operator logs", async () => {
+    const { sessionRepository, storage } = await stoppedSession();
+    const { service } = transcriptService({
+      sessionRepository,
+      audioStorage: storage,
+      asr: {
+        async transcribeBatch() {
+          throw new AsrBatchTranscriptionError("ASR_REJECTED", false, {
+            cause: Object.assign(new Error("iflytek-rejected"), {
+              code: "26610",
+            }),
+          });
+        },
+      },
+    });
+    await expect(
+      service.transcribeStoppedSession({
+        ...identity,
+        sessionId: "session-1",
+        idempotencyKey: "transcribe-nested-cause",
+        durationMs: 4_000,
+        contentType: "audio/wav",
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      code: "ASR_REJECTED",
+      message: "语音转写不可用，请继续手工记录。",
+      cause: { code: "26610" },
+    });
+    expect(storage.containerCount()).toBe(1);
+  });
+
   it("ingests synthetic ASR with UNKNOWN speakers and preserves uncertainty", async () => {
     const { sessionRepository, storage } = await stoppedSession();
     expect(storage.containerCount()).toBe(1);
@@ -312,6 +347,71 @@ describe("ClinicalScribeTranscriptApplicationService", () => {
     expect(transcripts.auditEvents.map((event) => event.action)).toContain(
       "NOTE_DRAFT_GENERATED",
     );
+  });
+
+  it("keeps speaker labels and note drafts on the transcribed session after audio deletion and a newer recording", async () => {
+    const { sessionRepository, storage } = await stoppedSession();
+    const { service } = transcriptService({
+      sessionRepository,
+      audioStorage: storage,
+      asr: new SyntheticFakeAsrBatchTranscriptionProvider(asrResult),
+      generator: new SyntheticFakeScribeNoteDraftGenerator(),
+    });
+    const ingested = await service.transcribeStoppedSession({
+      ...identity,
+      sessionId: "session-1",
+      idempotencyKey: "transcribe-1",
+      durationMs: 4_000,
+      contentType: "audio/wav",
+    });
+    await expect(
+      sessionRepository.readCurrentSession(identity),
+    ).resolves.toMatchObject({ id: "session-1", storageState: "DELETED" });
+
+    const later = new ClinicalScribeApplicationService({
+      clinicalGateway: gateway(),
+      repository: sessionRepository,
+      consentMaterialProvider: new FixedClinicalScribeConsentMaterialProvider(
+        material,
+      ),
+      audioStorage: storage,
+      now: () => new Date("2026-09-07T02:10:00.000Z"),
+      newId: () => "session-2",
+    });
+    await later.startSession({
+      ...identity,
+      idempotencyKey: "start-key-0002",
+      consent,
+    });
+    await later.transitionSession({
+      ...identity,
+      sessionId: "session-2",
+      action: "STOP",
+      expectedVersion: 1,
+      idempotencyKey: "stop-key-0002",
+    });
+    await expect(
+      sessionRepository.readCurrentSession(identity),
+    ).resolves.toMatchObject({ id: "session-2", status: "STOPPED" });
+
+    const labeled = await service.labelSpeaker({
+      ...identity,
+      sessionId: "session-1",
+      spanId: ingested.transcript.spans[0]!.id,
+      speaker: "PATIENT",
+      expectedVersion: 1,
+    });
+    expect(labeled.spans[0]?.speaker).toBe("PATIENT");
+    const generated = await service.generateNoteDraft({
+      ...identity,
+      sessionId: "session-1",
+      idempotencyKey: "draft-after-repeat",
+    });
+    expect(generated.draft).toMatchObject({
+      sessionId: "session-1",
+      formalState: "DRAFT_AI_GENERATED",
+      draftOnly: true,
+    });
   });
 
   it("does not invent a draft when the generator is runtime-locked", async () => {

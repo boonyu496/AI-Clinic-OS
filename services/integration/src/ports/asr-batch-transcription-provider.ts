@@ -43,8 +43,9 @@ export class AsrBatchTranscriptionError extends Error {
   constructor(
     readonly code: AsrBatchTranscriptionErrorCode,
     readonly retryable: boolean,
+    options?: ErrorOptions,
   ) {
-    super("批量转写不可用，请继续手工记录。");
+    super("语音转写不可用，请继续手工记录。", options);
     this.name = "AsrBatchTranscriptionError";
   }
 }

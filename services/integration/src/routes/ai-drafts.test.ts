@@ -234,6 +234,25 @@ describe("AI Draft routes", () => {
     }
   });
 
+  it("restores an empty pending candidate without the generate workflow", async () => {
+    const { app, aiDraftRepository } = createApp({
+      aiDraftApplicationService: undefined,
+    });
+    try {
+      aiDraftRepository.findLatestPendingDraft.mockResolvedValueOnce(null);
+      const response = await app.inject({
+        method: "GET",
+        url: "/v1/encounters/encounter-synthetic/ai-drafts/pending",
+        headers: scopeHeaders,
+      });
+
+      expect(response.statusCode).toBe(200);
+      expect(response.json().data.draft).toBeNull();
+    } finally {
+      await app.close();
+    }
+  });
+
   it("returns an empty pending recovery result when this encounter has no candidate", async () => {
     const { app, aiDraftRepository, noteRepository } = createApp();
     aiDraftRepository.findLatestPendingDraft.mockResolvedValue(undefined);

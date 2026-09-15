@@ -12,8 +12,6 @@ import type { WorkspaceNavItem } from "./workspace-model";
 export function DoctorWorkspaceView({
   activeNav,
   activeVisit,
-  appointmentRefreshToken: _appointmentRefreshToken,
-  onOpenAppointmentBooking: _onOpenAppointmentBooking,
   onLeaveVisit,
   onOpenQuickVisit,
   onResumeVisit,
@@ -71,7 +69,12 @@ export function DoctorWorkspaceView({
   }
 
   if (activeNav === "患者") {
-    return <PatientDirectoryPage onOpenQuickVisit={onOpenQuickVisit} onStartVisit={onResumeVisit} />;
+    return (
+      <PatientDirectoryPage
+        onOpenQuickVisit={onOpenQuickVisit}
+        onStartVisit={onResumeVisit}
+      />
+    );
   }
 
   if (activeVisit && activeNav === "病历采集") {
@@ -109,14 +112,14 @@ export function DoctorWorkspaceView({
   }
 
   return (
-        <DoctorTodayHome
-          onOpenQuickVisit={onOpenQuickVisit}
-          onResumeVisit={onResumeVisit}
-          todayBoard={todayBoard}
-          {...(activeVisit?.patient.displayName
-            ? { inProgressVisitName: activeVisit.patient.displayName }
-            : {})}
-          {...(operatorLabel ? { operatorLabel } : {})}
-        />
+    <DoctorTodayHome
+      onOpenQuickVisit={onOpenQuickVisit}
+      onResumeVisit={onResumeVisit}
+      todayBoard={todayBoard}
+      {...(activeVisit?.patient.displayName
+        ? { inProgressVisitName: activeVisit.patient.displayName }
+        : {})}
+      {...(operatorLabel ? { operatorLabel } : {})}
+    />
   );
 }

@@ -32,6 +32,26 @@ export interface PlatformClinicRecord {
 
 export type PlatformClinicTransition = "ACTIVATE" | "SUSPEND" | "RESTORE";
 
+export function canRecordPlatformClinicBindings(
+  clinic: Pick<PlatformClinicRecord, "status" | "binding">,
+): boolean {
+  if (clinic.status === "PENDING_CONFIGURATION") return true;
+  return (
+    clinic.status === "ACTIVE" &&
+    clinic.binding.provenance !== "PLATFORM_VERIFIED"
+  );
+}
+
+export function canVerifyPlatformClinicBindings(
+  clinic: Pick<PlatformClinicRecord, "status" | "binding">,
+): boolean {
+  return Boolean(
+    canRecordPlatformClinicBindings(clinic) &&
+      clinic.binding.medplumOrganizationRef &&
+      clinic.binding.erpCompanyRef,
+  );
+}
+
 export function nextPlatformClinicStatus(
   current: PlatformClinicStatus,
   transition: PlatformClinicTransition,

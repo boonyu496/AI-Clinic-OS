@@ -1278,7 +1278,8 @@ h2 {
 }
 
 .drug-search__suggestion:hover,
-.drug-search__suggestion:focus-visible {
+.drug-search__suggestion:focus-visible,
+.drug-search__suggestion[aria-selected="true"] {
   background: var(--clinic-color-primary-50);
   box-shadow: var(--clinic-focus-ring);
   outline: none;
@@ -2380,9 +2381,62 @@ h2 {
 .prescription-usage-card {
   display: grid;
   gap: var(--clinic-space-3);
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .prescription-usage-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.prescription-usage-summary,
+.prescription-line-summary,
+.prescription-total-suggestion {
+  color: var(--clinic-color-text-secondary);
+  margin: 0;
+}
+
+.prescription-total-suggestion {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--clinic-space-3);
+}
+
+.prescription-safety,
+.prescription-review {
+  background: var(--clinic-color-surface-subtle);
+  border: 1px solid var(--clinic-color-border);
+  border-radius: var(--clinic-radius-card);
+  display: grid;
+  gap: var(--clinic-space-3);
+  min-width: 0;
+  padding: var(--clinic-space-4);
+}
+
+.prescription-safety__summary {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--clinic-space-3);
+}
+
+.prescription-safety__summary p,
+.prescription-safety p,
+.prescription-review p {
+  margin: 0;
+}
+
+.prescription-safety__details {
+  min-width: 0;
+}
+
+.prescription-safety__details summary {
+  cursor: pointer;
+  font-weight: 600;
 }
 
 .prescription-lines {
@@ -2393,7 +2447,7 @@ h2 {
 .prescription-lines__table {
   border-collapse: collapse;
   min-width: 100%;
-  width: max-content;
+  width: 100%;
 }
 
 .prescription-lines__table th,
@@ -2863,11 +2917,11 @@ h2 {
   flex: 1;
   gap: var(--clinic-space-4);
   grid-template-areas:
-    "note rail"
     "ai rail"
+    "note rail"
     "footer footer";
   grid-template-columns: minmax(0, 2.2fr) minmax(280px, 1fr);
-  grid-template-rows: minmax(220px, 1fr) minmax(180px, 0.9fr) auto;
+  grid-template-rows: minmax(160px, auto) minmax(220px, 1fr) auto;
   min-height: 0;
   min-width: 0;
   overflow: hidden;
@@ -2974,6 +3028,91 @@ h2 {
   min-width: 0;
   overflow: auto;
   padding-right: 2px;
+}
+
+.scribe-capture-hint {
+  display: none;
+}
+
+.scribe-capture-chrome,
+.scribe-capture-patient,
+.scribe-capture-stage,
+.scribe-copy-mobile,
+.scribe-capture-leave,
+.scribe-capture-complete {
+  display: none;
+}
+
+.scribe-timer {
+  align-items: center;
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  min-height: var(--clinic-touch-min);
+}
+
+.scribe-record-controls {
+  align-items: center;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--clinic-space-2);
+}
+
+.scribe-card__toolbar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--clinic-space-2);
+}
+
+.visit-workspace > .ai-assistant.scribe-card {
+  background: var(--clinic-color-ai-background);
+  border: 1px solid var(--clinic-color-ai-border);
+}
+
+.visit-workspace > .ai-assistant .ai-assistant__header {
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--clinic-space-3);
+}
+
+.visit-workspace > .ai-assistant .ai-assistant__actions {
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.visit-workspace > .ai-assistant .scribe-record-controls {
+  flex-shrink: 0;
+}
+
+.visit-workspace > .ai-assistant .scribe-record-action {
+  white-space: nowrap;
+}
+
+@media (min-width: 481px) {
+  .scribe-card--desktop-hidden {
+    display: none;
+  }
+}
+
+.scribe-danger {
+  margin-top: var(--clinic-space-3);
+}
+
+.scribe-danger summary,
+.scribe-transcript summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.scribe-danger .clinic-button,
+.scribe-danger button {
+  margin-top: var(--clinic-space-2);
+}
+
+.visit-scribe-jump {
+  display: none;
 }
 
 .visit-rail__card {
@@ -3143,6 +3282,79 @@ h2 {
   margin: 0;
 }
 
+.visit-settlement-tabs {
+  margin-bottom: var(--clinic-space-3);
+}
+
+.visit-diagnosis-card {
+  margin-top: var(--clinic-space-4);
+}
+
+.visit-completion-blockers {
+  display: grid;
+  gap: var(--clinic-space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.visit-completion-blockers li {
+  align-items: flex-start;
+  background: var(--clinic-color-surface-subtle);
+  border: 1px solid var(--clinic-color-border);
+  border-radius: var(--clinic-radius-card);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--clinic-space-3);
+  justify-content: space-between;
+  padding: var(--clinic-space-3);
+}
+
+.visit-completion-blockers span {
+  flex: 1 1 16rem;
+}
+
+.prescription-reuse {
+  display: grid;
+  gap: var(--clinic-space-3);
+  margin-bottom: var(--clinic-space-4);
+}
+
+.prescription-reuse p,
+.prescription-reuse strong {
+  margin: 0;
+}
+
+.prescription-reuse ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--clinic-space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.prescription-reuse__history li {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--clinic-space-2);
+  justify-content: space-between;
+  width: 100%;
+}
+
+.platform-admin-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--clinic-space-3);
+  margin: 0 0 var(--clinic-space-4);
+  padding-left: var(--clinic-space-5);
+}
+
+.platform-admin-danger-note {
+  color: var(--clinic-color-text-secondary);
+}
+
 .font-scale-control--compact .font-scale-control__current,
 .font-scale-control--compact .font-scale-control__shortcut-hint {
   position: absolute;
@@ -3155,15 +3367,54 @@ h2 {
 }
 
 @media (max-width: 960px) {
+  .app-shell:has(.visit-screen) {
+    grid-template-columns: 1fr;
+  }
+
+  .app-shell:has(.visit-screen) .side-nav {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--clinic-space-2);
+    min-height: 0;
+    padding: var(--clinic-space-2) var(--clinic-space-3);
+  }
+
+  .app-shell:has(.visit-screen) .brand-mark,
+  .app-shell:has(.visit-screen) .foundation-label {
+    display: none;
+  }
+
+  .app-shell:has(.visit-screen) .side-nav nav {
+    display: flex;
+    flex: 1;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .workspace-pane:has(.visit-screen) {
+    height: auto;
+    min-height: 100vh;
+    overflow: auto;
+  }
+
+  .main-content:has(.visit-screen) {
+    overflow: auto;
+  }
+
+  .visit-screen {
+    overflow: auto;
+  }
+
   .visit-workspace {
+    flex: none;
     grid-template-areas:
-      "note"
       "ai"
+      "note"
       "rail"
       "footer";
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
-    overflow: auto;
+    overflow: visible;
   }
 
   .visit-action-bar {
@@ -3185,8 +3436,366 @@ h2 {
   }
 
   .visit-stage-slot:not([hidden]) {
-    grid-column: 1;
+    grid-area: note;
+    grid-column: auto;
     grid-row: auto;
+  }
+
+  .visit-scribe-jump {
+    align-items: center;
+    background: var(
+      --clinic-color-primary-50,
+      var(--clinic-color-surface-subtle)
+    );
+    border: 1px solid
+      var(--clinic-color-primary-100, var(--clinic-color-border));
+    border-radius: var(--clinic-radius-control);
+    color: var(--clinic-color-primary-600);
+    cursor: pointer;
+    display: inline-flex;
+    font: inherit;
+    font-size: var(--clinic-font-size-caption);
+    font-weight: 700;
+    justify-content: center;
+    min-height: var(--clinic-touch-min);
+    padding: 0 var(--clinic-space-3);
+    width: 100%;
+  }
+
+  .scribe-card {
+    gap: var(--clinic-space-3);
+    padding: var(--clinic-space-4);
+  }
+
+  .scribe-consent__text {
+    max-height: 8rem;
+    overflow: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-shell:has(.visit-screen) .side-nav {
+    display: none;
+  }
+
+  .app-shell:has(.visit-screen) .utility-bar__clock {
+    display: none;
+  }
+
+  .visit-stepper-wrap,
+  .visit-patient-strip,
+  .visit-patient-strip__quick,
+  .visit-patient-strip__avatar,
+  .visit-patient-strip__flags,
+  .ai-assistant__guidance,
+  .ai-assistant__status,
+  .ai-assistant__actions,
+  .scribe-card__state,
+  .scribe-session dl,
+  .scribe-note-draft,
+  .scribe-consent__fields,
+  .scribe-copy-desktop,
+  .scribe-timer--toolbar {
+    display: none;
+  }
+
+  .scribe-card__title-pc {
+    border: 0;
+    clip-path: inset(50%);
+    height: var(--clinic-space-1);
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: var(--clinic-space-1);
+  }
+
+  .visit-workspace {
+    grid-template-areas: "ai";
+    min-height: calc(100dvh - 4rem);
+  }
+
+  .visit-note,
+  .visit-charting-slot,
+  .visit-rail,
+  .visit-action-bar,
+  .visit-scribe-jump,
+  .visit-stage-slot,
+  .visit-stepper,
+  .scribe-transcript,
+  .ai-assistant__adopt {
+    display: none;
+  }
+
+  .visit-workspace > .ai-assistant.scribe-card,
+  .visit-workspace > .ai-assistant.scribe-card.scribe-card--desktop-hidden,
+  .visit-workspace > .ai-assistant.scribe-card[hidden] {
+    align-content: start;
+    background: var(--clinic-color-surface);
+    border: 0;
+    display: grid !important;
+    justify-items: stretch;
+    min-height: 100%;
+    padding: 0 0 var(--clinic-space-4);
+    text-align: center;
+  }
+
+  .visit-workspace > .ai-assistant .ai-assistant__header {
+    align-items: center;
+    background: var(--clinic-color-surface);
+    border-bottom: 1px solid var(--clinic-color-border);
+    flex-direction: row;
+    justify-content: space-between;
+    padding: var(--clinic-space-4);
+    width: 100%;
+  }
+
+  .scribe-capture-chrome {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .scribe-capture-chrome__title {
+    color: var(--clinic-color-text-primary);
+    font-size: var(--clinic-font-size-section);
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .scribe-capture-patient {
+    background: var(--clinic-color-surface-subtle);
+    border: 1px solid var(--clinic-color-border);
+    border-radius: var(--clinic-radius-card);
+    display: grid;
+    gap: var(--clinic-space-2);
+    justify-items: start;
+    margin: var(--clinic-space-4);
+    padding: var(--clinic-space-4);
+    text-align: start;
+  }
+
+  .scribe-capture-patient__name {
+    color: var(--clinic-color-text-primary);
+    font-size: var(--clinic-font-size-section);
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .scribe-capture-patient__meta {
+    color: var(--clinic-color-text-secondary);
+    font-size: var(--clinic-font-size-caption);
+    margin: 0;
+  }
+
+  .scribe-capture-patient__checked {
+    color: var(--clinic-color-success);
+    font-size: var(--clinic-font-size-caption);
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .scribe-capture-patient__pending {
+    color: var(--clinic-color-warning);
+    font-size: var(--clinic-font-size-caption);
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .scribe-capture-stage {
+    align-items: center;
+    display: grid;
+    gap: var(--clinic-space-3);
+    justify-items: center;
+    padding: var(--clinic-space-6) var(--clinic-space-4);
+  }
+
+  .scribe-capture-stage__title {
+    color: var(--clinic-color-text-primary);
+    font-size: var(--clinic-font-size-section);
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .scribe-capture-stage__hint {
+    color: var(--clinic-color-text-secondary);
+    font-size: var(--clinic-font-size-caption);
+    margin: 0;
+  }
+
+  .scribe-capture-mark {
+    display: grid;
+    position: relative;
+  }
+
+  .scribe-capture-mark--idle {
+    height: calc(152px * var(--font-scale));
+    width: calc(152px * var(--font-scale));
+  }
+
+  .scribe-capture-mark--idle .scribe-capture-mark__ring {
+    height: calc(152px * var(--font-scale));
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: calc(152px * var(--font-scale));
+  }
+
+  .scribe-capture-mark--idle .scribe-capture-mark__inner {
+    height: calc(68px * var(--font-scale));
+    left: calc(42px * var(--font-scale));
+    position: absolute;
+    top: calc(42px * var(--font-scale));
+    width: calc(68px * var(--font-scale));
+  }
+
+  .scribe-capture-mark--idle .scribe-capture-mark__glyph {
+    height: calc(20px * var(--font-scale));
+    left: calc(66px * var(--font-scale));
+    position: absolute;
+    top: calc(66px * var(--font-scale));
+    width: calc(20px * var(--font-scale));
+  }
+
+  .scribe-capture-mark--processing {
+    height: calc(140px * var(--font-scale));
+    width: calc(140px * var(--font-scale));
+  }
+
+  .scribe-capture-mark--processing .scribe-capture-mark__ring {
+    height: calc(140px * var(--font-scale));
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: calc(140px * var(--font-scale));
+  }
+
+  .scribe-capture-mark--processing .scribe-capture-mark__spinner {
+    animation: scribe-capture-spin 1s linear infinite;
+    height: calc(68px * var(--font-scale));
+    left: calc(36px * var(--font-scale));
+    position: absolute;
+    top: calc(36px * var(--font-scale));
+    width: calc(68px * var(--font-scale));
+  }
+
+  .scribe-capture-mark--sent {
+    height: calc(144px * var(--font-scale));
+    width: calc(144px * var(--font-scale));
+  }
+
+  .scribe-capture-mark--sent .scribe-capture-mark__ring {
+    height: calc(144px * var(--font-scale));
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: calc(144px * var(--font-scale));
+  }
+
+  .scribe-capture-mark__check {
+    color: var(--clinic-color-success);
+    font-size: calc(46px * var(--font-scale));
+    font-weight: 700;
+    left: 0;
+    line-height: calc(144px * var(--font-scale));
+    position: absolute;
+    text-align: center;
+    top: 0;
+    width: calc(144px * var(--font-scale));
+  }
+
+  .scribe-capture-wave {
+    display: block;
+    height: calc(68px * var(--font-scale));
+    width: calc(300px * var(--font-scale));
+  }
+
+  .scribe-timer--capture {
+    color: var(--clinic-color-text-primary);
+    display: inline-flex;
+    font-size: calc(42px * var(--font-scale));
+    font-weight: 700;
+    line-height: calc(51px * var(--font-scale));
+    min-height: calc(51px * var(--font-scale));
+  }
+
+  .scribe-capture-progress {
+    background: var(--clinic-color-primary-100);
+    border-radius: var(--clinic-radius-pill);
+    height: var(--clinic-space-3);
+    overflow: hidden;
+    width: min(100%, calc(350px * var(--font-scale)));
+  }
+
+  .scribe-capture-progress__bar {
+    animation: scribe-capture-indeterminate 1.4s ease-in-out infinite;
+    background: var(--clinic-color-info);
+    display: block;
+    height: var(--clinic-space-3);
+    width: 40%;
+  }
+
+  .scribe-record-controls {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .scribe-card__toolbar {
+    padding: 0 var(--clinic-space-4);
+    width: 100%;
+  }
+
+  .scribe-record-action,
+  .scribe-capture-leave,
+  .scribe-capture-complete,
+  .scribe-card__toolbar .clinic-button {
+    border-radius: var(--clinic-radius-card);
+    min-height: calc(54px * var(--font-scale));
+    width: min(100%, calc(350px * var(--font-scale)));
+  }
+
+  .scribe-copy-mobile,
+  .scribe-capture-leave,
+  .scribe-capture-complete {
+    display: inline-flex;
+  }
+
+  .scribe-record-action--stop {
+    background: var(--clinic-color-danger);
+    border-color: var(--clinic-color-danger);
+    color: var(--clinic-color-surface);
+  }
+
+  .scribe-session__actions {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .scribe-capture-hint {
+    color: var(--clinic-color-text-muted);
+    display: block;
+    font-size: var(--clinic-font-size-caption);
+    margin: 0 var(--clinic-space-4);
+  }
+
+  .scribe-consent {
+    margin: 0 var(--clinic-space-4);
+    text-align: start;
+  }
+}
+
+@keyframes scribe-capture-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scribe-capture-indeterminate {
+  0% {
+    transform: translateX(-40%);
+  }
+  100% {
+    transform: translateX(250%);
   }
 }
 

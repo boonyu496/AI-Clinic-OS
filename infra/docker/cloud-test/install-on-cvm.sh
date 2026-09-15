@@ -51,6 +51,21 @@ EOF
   chmod 600 "${ENV_FILE}"
 fi
 
+ensure_hex64_env() {
+  local name="$1"
+  if grep -qE "^${name}=[a-fA-F0-9]{64}$" "${ENV_FILE}"; then
+    return 0
+  fi
+  grep -vE "^${name}=" "${ENV_FILE}" > "${ENV_FILE}.next" || true
+  printf '%s=%s\n' "${name}" "$(openssl rand -hex 32)" >> "${ENV_FILE}.next"
+  mv "${ENV_FILE}.next" "${ENV_FILE}"
+  chmod 600 "${ENV_FILE}"
+}
+
+# Platform-admin custody and ambient audio objects fail closed without these.
+ensure_hex64_env PROVIDER_SECRET_ENCRYPTION_KEY_HEX
+ensure_hex64_env SCRIBE_AUDIO_ENCRYPTION_KEY_HEX
+
 DEX_PASSWORD="$(rand)"
 export DEX_PASSWORD
 DEX_HASH="$(python3 -c 'import bcrypt,os; print(bcrypt.hashpw(os.environ["DEX_PASSWORD"].encode(), bcrypt.gensalt(rounds=10)).decode())')"

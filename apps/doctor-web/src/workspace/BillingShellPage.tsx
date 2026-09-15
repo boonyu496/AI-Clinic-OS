@@ -1,6 +1,6 @@
 import { StatusBadge } from "@ai-clinic/ui";
 import { BillingPanel } from "../AppBillingPanel";
-import { PrescriptionPanel } from "../AppPrescriptionPanel";
+import { DispensePanel } from "../AppPrescriptionPanel";
 import { NeedEncounter } from "./NeedEncounter";
 
 export function BillingShellPage({
@@ -74,7 +74,7 @@ export function BillingShellPage({
               <p className="billing-card__lede">
                 发药核验不能代替签方。库存只经 ERP 可审计事务变化。
               </p>
-              <PrescriptionPanel encounterId={encounterId} />
+              <DispensePanel encounterId={encounterId} />
             </section>
           ) : (
             <NeedEncounter

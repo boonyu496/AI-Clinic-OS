@@ -119,7 +119,7 @@ ACI-0224 / ADR-033 增加平台运营动作：
 
 - `PLATFORM_TENANT_PROVISION`：仅服务端可信身份中的 active 全局 `PLATFORM_ADMIN` 可创建新租户与首家诊所，初态固定为 `PENDING_CONFIGURATION`。
 - `PLATFORM_CLINIC_DIRECTORY_READ`：仅平台管理员读取不含患者、病历、处方、录音正文或收费明细的运营目录。
-- `PLATFORM_CLINIC_LIFECYCLE_MANAGE`：仅平台管理员登记/核验外部引用并执行激活、停用、恢复。目标 tenant/clinic 参数不能作为权限证明。
+- `PLATFORM_CLINIC_LIFECYCLE_MANAGE`：仅平台管理员登记/核验外部引用并执行激活、停用、恢复。目标 tenant/clinic 参数不能作为权限证明。已运行但未核验（含 `LEGACY_UNVERIFIED`）的诊所可在保持 `ACTIVE` 时补核验；不得把未核验诊所的密钥保存按钮做成仅前端可点、服务端仍 409 的假通路。
 - `PENDING_CONFIGURATION` 或 `SUSPENDED` 诊所的临床、库存、财务和一般运营写入由服务端统一阻断；前端隐藏按钮不构成安全边界。
 - ACI-0225：`PLATFORM_OPERATIONS` 使用独立 `authorizePlatformRequest`。它不要求目标诊所 membership，也不读取 `x-tenant-id` / `x-clinic-id` 作为授权输入；URL/body 只标识目标资源。无 active `PLATFORM_ADMIN`、身份解析失败或授权组件未配置均失败关闭。该全局角色仍不获得任何患者、Encounter、收费或库存明细权限。
 

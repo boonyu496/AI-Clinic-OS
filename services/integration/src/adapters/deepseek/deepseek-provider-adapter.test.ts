@@ -1,5 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import { DeepSeekProviderAdapter } from "./deepseek-provider-adapter.js";
+import {
+  DeepSeekProviderAdapter,
+  deepSeekChatCompletionsUrl,
+} from "./deepseek-provider-adapter.js";
 
 function createAdapter(fetchImplementation: typeof fetch) {
   return new DeepSeekProviderAdapter({
@@ -58,6 +61,48 @@ describe("DeepSeekProviderAdapter", () => {
     expect(String(init?.body)).toContain(
       '"response_format":{"type":"json_object"}',
     );
+    expect(String(fetchImplementation.mock.calls[0]?.[0])).toBe(
+      "https://api.deepseek.example/chat/completions",
+    );
+  });
+
+  it("keeps an OpenAI-compatible /v1 base path when calling chat completions", async () => {
+    const fetchImplementation = vi.fn<typeof fetch>().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          choices: [
+            {
+              finish_reason: "stop",
+              message: {
+                content: JSON.stringify({
+                  schemaVersion: "ai-note-draft-v1",
+                  subjective: "Reports cough for two days.",
+                  objective: null,
+                  limitations: ["No medication information was provided."],
+                }),
+              },
+            },
+          ],
+        }),
+        { status: 200 },
+      ),
+    );
+    const adapter = new DeepSeekProviderAdapter({
+      apiKey: "synthetic-test-key-not-a-real-secret",
+      baseUrl: "https://api.deepseek.com/v1",
+      timeoutMs: 5_000,
+      fetchImplementation,
+    });
+    await adapter.generateStructuredDraft(request);
+    expect(String(fetchImplementation.mock.calls[0]?.[0])).toBe(
+      "https://api.deepseek.com/v1/chat/completions",
+    );
+  });
+
+  it("does not append chat/completions twice when the stored endpoint is already the chat URL", () => {
+    expect(
+      deepSeekChatCompletionsUrl("https://api.deepseek.com/v1/chat/completions"),
+    ).toBe("https://api.deepseek.com/v1/chat/completions");
   });
 
   it("normalizes an omitted null objective field without accepting additional fields", async () => {
