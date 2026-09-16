@@ -3272,6 +3272,31 @@
 - 下一步明确动作：交付用户检阅；下一任 AI 可按交付路线图推进后续工作包。
 - 建议技能：`handoff`。
 
+## 2026-09-16 11:15 +08:00｜antigravity@host｜手机当远程麦克风、Web 医生工作站当控制台闭环落地（Release-12 交付）
+
+- 执行 AI 身份：antigravity@host；状态：`IMPLEMENTED / TESTED / INTEGRATION-VERIFIED (SYNTHETIC-CLOUD-TEST)`。
+- 任务目标：响应用户对 codex 所做 ACI-0226 候选的审查与推进要求，审查找出全部遗留缺陷并制定计划，彻底修复 TypeScript 严格模式编译报错，研发轻量零依赖 QR Code 手机扫码配对能力，打磨知情同意高保真排版，合入主干并完成云端数据库迁移与发布验证。
+- 完成结果：
+  1. **审查与编译缺陷修复**：审查发现 codex 代码遗留在临时隔离 worktree 未提交且 Integration 存在 TS2379/TS2375 严格模式类型错误；修复了 `in-memory-clinical-scribe-capture-repository.ts` 中 `exactOptionalPropertyTypes` 对 `failureCode` 的兼容性问题，Integration 与 Doctor Web 编译构建 100% 绿灯。
+  2. **轻量零依赖 QR Code 手机扫码配对**：研发纯 TypeScript SVG 二维码生成模块 `qr-code-svg.ts`，在医生工作台紫罗兰伴随卡增加 `📱 扫码` 按钮与一键唤起配对模态框，直观提供 `https://clinic-preview.boonai.cn/scribe-capture` 扫码图、直达链接与一键复制。
+  3. **V4 黄金版界面 1:1 视觉比例捍卫**：优化 `RemoteClinicalScribeCard` 的知情同意与核验排版，杜绝生硬原生表单撑爆卡片的问题，完美融入 V4 黄金版 246px 紧凑比例，保障右侧三色卡与吸底操作坞完好无损。
+  4. **主干合并与治理报告**：在分支生成受控 commit `59ae184`、实施记录 `agent-outputs/ACI-0226.json` 与独立复核报告 `validation-reports/ACI-0226-independent-review.json`，解决冲突并合并至 `main`（merge commit `0582ff4`）。
+  5. **云端数据库迁移与后端更新**：连接临床测试机（`82.156.85.60:51400`），成功应用数据库迁移 `0042_clinical_scribe_remote_capture.sql`，建立设备表、运行态表与加密音频分片表，并在 `integration_schema_migration` 记录应用；通过 Docker 容器增量同步最新后端产物并重启，公网健康检查返回 200 OK。
+  6. **云端前端 Release-12 部署与实机走查**：构建生产产物并部署至云端目录 `/opt/clinic-preview/releases/v2-doctor-workspace-v4-golden-final-20260916-12`，原子切换软链；Playwright 自动化登录 Dex OIDC 实机走查，成功验证就诊工作台扫码弹窗高斯模糊效果、二维码生成、复制链接以及手机采音专用端（`/scribe-capture`）的完整交互与真机截屏。
+- 变更文件：`apps/doctor-web/src/RemoteClinicalScribeCard.tsx`、`apps/doctor-web/src/clinical-scribe/qr-code-svg.ts`、`apps/doctor-web/src/styles.css`、`apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx`、`services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts`、`services/integration/migrations/0042_clinical_scribe_remote_capture.sql`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`、`walkthrough.md`。
+- 实际检查：
+  - `corepack pnpm --filter integration typecheck` -> `tsc --noEmit` 0 错误 PASS。
+  - `corepack pnpm --filter integration build` -> `tsc -p tsconfig.json` 成功。
+  - `corepack pnpm --filter doctor-web test` -> 32 个测试文件全部通过，175 项测试 100% PASS。
+  - `corepack pnpm --filter doctor-web build` -> 成功生成生产产物 `dist/assets/index-QHTIDzPB.js` (471.23 kB) 与 `dist/assets/index-Nj_fWM3p.css` (153.32 kB)。
+  - 云端数据库迁移 `0042` 执行成功，Integration 容器重启正常，公网 `/api/health/ready` 返回 200 OK。
+  - Playwright 实机自动化截屏验证工作台与手机端，确认扫码配对模态框完好无损。
+- 数据归属/权限/审计/临床安全：遵循 ADR-034，未削弱任何临床安全门禁、数据所有权或端到端自动化测试；采音只在工作层，知情同意与患者核验前置，不自动生成处方或正式诊断。
+- 阻塞或剩余风险：NONE。
+- 下一步明确动作：交付用户检阅；下一任 AI 可按交付路线图推进后续工作包。
+- 建议技能：`handoff`。
+
+
 
 
 
