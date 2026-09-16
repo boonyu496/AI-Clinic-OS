@@ -4,7 +4,7 @@
   "work_item_id": "ACI-0227",
   "message_type": "TASK_REQUEST",
   "producer": "orchestrator",
-  "consumer": "integration-architecture",
+  "consumer": "integration",
   "correlation_id": "0227a022-6022-4602-9602-260227022702",
   "causation_id": "0227a022-6022-4602-a602-260227022703",
   "risk_level": "HIGH",
@@ -12,6 +12,117 @@
   "scope": {
     "scope_type": "PROJECT",
     "tenant_id": "GLOBAL",
-    "clinic_id": "GLOBAL"
-  }
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0227-owner-execution-authorization.json",
+        "integrity_sha256": "29da847ba022724896b1abcef4940d9b78b3965cb2c1a1f678dd0077fe1b11b6",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者 2026-09-16 授权隔离候选冻结与 R1-R8 返修；不接受 ADR-035，不授权 L4/合并/发布。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0227-owner-execution-authorization.json",
+      "integrity_sha256": "99e3f33b1ded1cd4e130c71a92ffa5ad34e84540ebcf5d5e059b4a803bf6ab3d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0227-owner-execution-authorization.json",
+      "integrity_sha256": "29da847ba022724896b1abcef4940d9b78b3965cb2c1a1f678dd0077fe1b11b6",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
+      "integrity_sha256": "bb8c6d50e4a05dd46c2bf39ee2bd3680f64bf366f27a92027b3c94a55dc3655e",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0227-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "在不改写已会签 clinic.p0.core v1 的前提下，返修 ACI-0227：中药并行安全规则候选包必须 fail-closed（缺规则/空族/伪造哈希不得 PASS），0048 绑定 tenant/clinic，采集脚手架保持 dry-run，并保持 ADR-035 为 Proposed。不实现 L4 API。",
+  "non_goals": [
+    "不接受或实施 L4 用药候选 API/UI",
+    "不把 clinic.p0.tcm-core 钉扎为生产规则包或宣称已会签",
+    "不填充知识库、不 live 采集 NMPA、不 clone 上游 GitHub 正文入库",
+    "不 merge、push、deploy、使用真实患者或由实施者最终验收",
+    "不猜选未经维护人裁定的临床剂量阈值"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitignore",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/README.md",
+    "docs/implementation_plan.md",
+    "docs/adr/**",
+    "services/integration/migrations/0048_knowledge_reference_catalog.sql",
+    "services/integration/resources/safety/clinic-p0-tcm-core-v1.json",
+    "services/integration/src/adapters/safety/**",
+    "services/integration/src/domain/**",
+    "services/integration/src/database/migration-numbering.test.ts",
+    "tools/knowledge-ingestion/**"
+  ],
+  "forbidden_actions": [
+    "禁止改写已会签 clinic.p0.core v1 JSON 或生产钉扎",
+    "禁止把未审核知识行标为现行临床知识或安全通过",
+    "禁止实现 L4/L5 自动推荐、签方、发药",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://docs/07-AI-CLINICAL-SAFETY.md",
+      "integrity_sha256": "3ca36d016aa7d6d6416eea0492676b3efa361c18769fd1b23a53533d6b87201d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/implementation_plan.md",
+      "integrity_sha256": "990fa5d69768be6249a375427fab8d2518fa01489adb33ce46805adcb1d45d1e",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "隔离候选新 exact SHA",
+    "中药规则包完整性与负例测试",
+    "0048 tenant/clinic 隔离约束",
+    "Proposed ADR-035 完整 L4 安全契约说明"
+  ],
+  "acceptance_criteria": [
+    "目录内缺剂量规则与异常量必须 ABSTAIN，不得 PASS",
+    "同物异名重复 BLOCK；配伍组成员不得当作同一药品",
+    "零剂量/非法剂量被 Schema 拒绝；COVERED 空族与伪造哈希失败关闭",
+    "0048 release/子行/audit 绑定 tenant_id 与 clinic_id",
+    "TaskRequest 通过自身 Schema 且引用真实内容哈希",
+    "ADR-035 仍为 Proposed，无 L4 路由"
+  ],
+  "fallback": "规则包缺失、哈希不符、适用性未写入或患者上下文不足时必须 ABSTAINED/BLOCKED，保持手工知情签方路径可用，不得猜测通过。",
+  "integrity_sha256": "65fc7d0005571d4383952e7f3906beb645b5678e7075d08900345c78d521c0b8"
 }

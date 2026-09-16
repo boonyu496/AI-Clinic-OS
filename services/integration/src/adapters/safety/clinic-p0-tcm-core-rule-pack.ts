@@ -1,7 +1,11 @@
-import { hashCanonicalJson } from "./safety-rule-packs.js";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { hashCanonicalJson } from "../../domain/canonical-json-hash.js";
 import {
+  parseValidatedTcmSafetyRulePack,
   tcmSafetyCheckKinds,
-  tcmSafetyRulePackSchema,
+  TcmSafetyRulePackIntegrityError,
   type TcmSafetyRulePack,
 } from "../../domain/tcm-prescription-safety.js";
 
@@ -18,7 +22,7 @@ import {
 export const clinicP0TcmCoreRulePackId = "clinic.p0.tcm-core";
 export const clinicP0TcmCoreRulePackVersion = "1";
 export const clinicP0TcmCoreV1ContentHash =
-  "57b9a710961c46dcfb44d758478040dbb9ba24570cdfb28d18b0e0101941b192";
+  "1f65c96a768a6a46b6e32c7fd1ba5393b977e895cf74829f0cce450b6c2fd57c";
 
 function covered(): TcmSafetyRulePack["coverage"] {
   return Object.fromEntries(
@@ -29,7 +33,7 @@ function covered(): TcmSafetyRulePack["coverage"] {
 function withTcmContentHash(
   pack: Omit<TcmSafetyRulePack, "contentHash">,
 ): TcmSafetyRulePack {
-  return tcmSafetyRulePackSchema.parse({
+  return parseValidatedTcmSafetyRulePack({
     ...pack,
     contentHash: hashCanonicalJson(pack),
   });
@@ -55,7 +59,20 @@ function fear(
 }
 
 export function createClinicP0TcmCoreRulePack(): TcmSafetyRulePack {
-  const herbAliasGroups = [
+  const sameSubstanceAliasGroups = [
+    {
+      canonicalCode: "puxiao",
+      canonicalName: "朴硝",
+      aliases: [{ herbCode: "mangxiao", name: "芒硝" }],
+    },
+    {
+      canonicalCode: "guangui",
+      canonicalName: "官桂",
+      aliases: [{ herbCode: "rougui", name: "肉桂" }],
+    },
+  ];
+
+  const incompatibilityIdentityGroups = [
     {
       canonicalCode: "wutou",
       canonicalName: "乌头",
@@ -233,12 +250,56 @@ export function createClinicP0TcmCoreRulePack(): TcmSafetyRulePack {
       ...nineteenFearRules.flatMap((rule) => [rule.herbCodeA, rule.herbCodeB]),
       ...pregnancyForbiddenHerbs.map((rule) => rule.herbCode),
       ...toxicHerbs.map((rule) => rule.herbCode),
-      ...herbAliasGroups.flatMap((group) => [
+      ...sameSubstanceAliasGroups.flatMap((group) => [
+        group.canonicalCode,
+        ...group.aliases.map((alias) => alias.herbCode),
+      ]),
+      ...incompatibilityIdentityGroups.flatMap((group) => [
         group.canonicalCode,
         ...group.aliases.map((alias) => alias.herbCode),
       ]),
     ]),
   ].sort((left, right) => left.localeCompare(right));
+
+  const doseCodes = new Set(herbDoseRanges.map((rule) => rule.herbCode));
+  const toxicCodes = new Set(toxicHerbs.map((rule) => rule.herbCode));
+  const pregnancyCodes = new Set(
+    pregnancyForbiddenHerbs.map((rule) => rule.herbCode),
+  );
+  const sameSubstanceCanonical = new Map<string, string>();
+  for (const group of sameSubstanceAliasGroups) {
+    sameSubstanceCanonical.set(group.canonicalCode, group.canonicalCode);
+    for (const alias of group.aliases) {
+      sameSubstanceCanonical.set(alias.herbCode, group.canonicalCode);
+    }
+  }
+
+  const listedFor = (codes: Set<string>, herbCode: string): boolean => {
+    const identity = sameSubstanceCanonical.get(herbCode) ?? herbCode;
+    if (codes.has(herbCode) || codes.has(identity)) return true;
+    for (const listed of codes) {
+      if ((sameSubstanceCanonical.get(listed) ?? listed) === identity) {
+        return true;
+      }
+    }
+    return false;
+  };
+
+  const herbFamilyApplicability = coreHerbCodes.map((herbCode) => {
+    const doseListed = listedFor(doseCodes, herbCode);
+    const toxicListed = listedFor(toxicCodes, herbCode);
+    const pregnancyListed = listedFor(pregnancyCodes, herbCode);
+    return {
+      herbCode,
+      TCM_DOSE_RANGE: doseListed ? ("RULE" as const) : ("UNWRITTEN" as const),
+      TCM_TOXIC_HERB: toxicListed
+        ? ("RULE" as const)
+        : ("NOT_APPLICABLE" as const),
+      TCM_PREGNANCY_FORBIDDEN: pregnancyListed
+        ? ("RULE" as const)
+        : ("UNWRITTEN" as const),
+    };
+  });
 
   return withTcmContentHash({
     rulePackId: clinicP0TcmCoreRulePackId,
@@ -246,13 +307,63 @@ export function createClinicP0TcmCoreRulePack(): TcmSafetyRulePack {
     license: "FIRST_PARTY_CLINIC_AUTHORED",
     coverage: covered(),
     coreHerbCodes,
-    herbAliasGroups,
+    sameSubstanceAliasGroups,
+    incompatibilityIdentityGroups,
+    herbFamilyApplicability,
     eighteenIncompatibleRules,
     nineteenFearRules,
     pregnancyForbiddenHerbs,
     toxicHerbs,
     herbDoseRanges,
   });
+}
+
+export function clinicP0TcmCoreRulePackPath(): string {
+  return join(
+    dirname(fileURLToPath(import.meta.url)),
+    "../../../resources/safety",
+    "clinic-p0-tcm-core-v1.json",
+  );
+}
+
+export function loadCandidateClinicP0TcmCoreRulePack(options?: {
+  filePath?: string;
+  expectedContentHash?: string;
+}): TcmSafetyRulePack {
+  const filePath = options?.filePath ?? clinicP0TcmCoreRulePackPath();
+  let text: string;
+  try {
+    text = readFileSync(filePath, "utf8");
+  } catch {
+    throw new TcmSafetyRulePackIntegrityError(
+      "未找到中药安全规则候选包，已失败关闭。",
+    );
+  }
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    throw new TcmSafetyRulePackIntegrityError(
+      "中药安全规则候选包 JSON 无法解析，已拒绝加载。",
+    );
+  }
+  const parsed = parseValidatedTcmSafetyRulePack(raw);
+  const expected =
+    options?.expectedContentHash ?? clinicP0TcmCoreV1ContentHash;
+  if (parsed.contentHash !== expected) {
+    throw new TcmSafetyRulePackIntegrityError(
+      "中药安全规则候选包内容哈希与候选指纹不符，已拒绝加载。",
+    );
+  }
+  if (
+    parsed.rulePackId !== clinicP0TcmCoreRulePackId ||
+    parsed.rulePackVersion !== clinicP0TcmCoreRulePackVersion
+  ) {
+    throw new TcmSafetyRulePackIntegrityError(
+      "中药安全规则候选包标识或版本与锁定版本不符，已拒绝加载。",
+    );
+  }
+  return parsed;
 }
 
 export function clinicP0TcmCoreCandidatePin() {

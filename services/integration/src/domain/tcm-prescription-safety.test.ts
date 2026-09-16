@@ -1,11 +1,18 @@
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { createClinicP0TcmCoreRulePack } from "../adapters/safety/clinic-p0-tcm-core-rule-pack.js";
-import { createClinicP0CoreRulePack } from "../adapters/safety/clinic-p0-core-rule-pack.js";
-import { productionSignedClinicP0CorePin } from "./safety-rule-pack-governance.js";
+import { hashCanonicalJson } from "./canonical-json-hash.js";
 import {
   evaluateTcmPrescriptionSafety,
+  parseValidatedTcmSafetyRulePack,
+  tcmPrescriptionSafetyInputSchema,
   tcmSafetyCheckKinds,
+  TcmSafetyRulePackIntegrityError,
+  tcmSafetyRulePackSchema,
   type TcmPrescriptionSafetyInput,
+  type TcmSafetyRulePack,
 } from "./tcm-prescription-safety.js";
 
 const pack = createClinicP0TcmCoreRulePack();
@@ -29,6 +36,17 @@ function input(
     herbs: [herb("line-1", "gancao", "甘草")],
     ...overrides,
   };
+}
+
+function payloadWithoutHash(
+  value: TcmSafetyRulePack,
+): Omit<TcmSafetyRulePack, "contentHash"> {
+  const { contentHash: _contentHash, ...payload } = value;
+  return payload;
+}
+
+function clonePack(): TcmSafetyRulePack {
+  return structuredClone(pack);
 }
 
 describe("evaluateTcmPrescriptionSafety", () => {
@@ -245,13 +263,183 @@ describe("evaluateTcmPrescriptionSafety", () => {
     );
   });
 
-  it("does not mutate or replace the signed western clinic.p0.core pin", () => {
-    const western = createClinicP0CoreRulePack();
-    expect(western.rulePackId).toBe("clinic.p0.core");
-    expect(western.contentHash).toBe(
-      productionSignedClinicP0CorePin.contentHash,
+  it("abstains when a catalog herb has no written dose rule, including abnormal amounts", () => {
+    const result = evaluateTcmPrescriptionSafety(
+      input({ herbs: [herb("line-1", "banxia", "半夏", "999")] }),
+      pack,
     );
-    expect(pack.rulePackId).toBe("clinic.p0.tcm-core");
-    expect(pack.contentHash).not.toBe(western.contentHash);
+    expect(result.overallOutcome).toBe("ABSTAINED");
+    expect(result.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "TCM_DOSE_RANGE",
+          outcome: "ABSTAIN",
+          code: "TCM_DOSE_RULE_UNWRITTEN",
+        }),
+      ]),
+    );
+    expect(result.findings).not.toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "TCM_DOSE_RANGE",
+          outcome: "PASS",
+        }),
+      ]),
+    );
+  });
+
+  it("blocks same-substance aliases as duplicates and does not treat incompatibility members as one drug", () => {
+    const aliases = evaluateTcmPrescriptionSafety(
+      input({
+        herbs: [
+          herb("line-1", "guangui", "官桂", "1"),
+          herb("line-2", "rougui", "肉桂", "1"),
+        ],
+      }),
+      pack,
+    );
+    expect(aliases.overallOutcome).toBe("BLOCKED");
+    expect(aliases.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "TCM_DUPLICATE_HERB",
+          outcome: "BLOCK",
+          code: "TCM_DUPLICATE_HERB_IN_PRESCRIPTION",
+        }),
+      ]),
+    );
+
+    const differentHerbs = evaluateTcmPrescriptionSafety(
+      input({
+        herbs: [
+          herb("line-1", "fuzi", "附子", "9"),
+          herb("line-2", "chuanwu", "川乌", "3"),
+        ],
+      }),
+      pack,
+    );
+    expect(differentHerbs.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "TCM_DUPLICATE_HERB",
+          outcome: "PASS",
+          code: "TCM_NO_DUPLICATE_HERB",
+        }),
+      ]),
+    );
+  });
+
+  it("rejects zero, negative, and non-decimal doses in the input schema", () => {
+    expect(() =>
+      tcmPrescriptionSafetyInputSchema.parse(input({ herbs: [herb("line-1", "chansu", "蟾酥", "0")] })),
+    ).toThrow();
+    expect(() =>
+      tcmPrescriptionSafetyInputSchema.parse(
+        input({ herbs: [herb("line-1", "chansu", "蟾酥", "0.0")] }),
+      ),
+    ).toThrow();
+    expect(() =>
+      tcmPrescriptionSafetyInputSchema.parse(
+        input({ herbs: [herb("line-1", "chansu", "蟾酥", "-1")] }),
+      ),
+    ).toThrow();
+    expect(() =>
+      tcmPrescriptionSafetyInputSchema.parse(
+        input({ herbs: [herb("line-1", "chansu", "蟾酥", "1e-2")] }),
+      ),
+    ).toThrow();
+  });
+
+  it("rejects inverted dose ranges in the rule schema", () => {
+    expect(() =>
+      tcmSafetyRulePackSchema.parse({
+        ...payloadWithoutHash(pack),
+        contentHash: pack.contentHash,
+        herbDoseRanges: [
+          ...pack.herbDoseRanges,
+          { herbCode: "gancao-dup", minDoseG: "10", maxDoseG: "2", unit: "g" },
+        ],
+      }),
+    ).toThrow();
+  });
+});
+
+describe("TCM rule pack integrity", () => {
+  it("recomputes the committed snapshot hash and compares the full structure", () => {
+    const snapshotPath = join(
+      dirname(fileURLToPath(import.meta.url)),
+      "../../resources/safety/clinic-p0-tcm-core-v1.json",
+    );
+    const raw = JSON.parse(readFileSync(snapshotPath, "utf8")) as unknown;
+    const parsed = parseValidatedTcmSafetyRulePack(raw);
+    expect(parsed).toEqual(pack);
+    expect(parsed.contentHash).toBe(
+      hashCanonicalJson(payloadWithoutHash(parsed)),
+    );
+  });
+
+  it("fail-closes empty COVERED families and forged or stale content hashes", () => {
+    const emptied = clonePack();
+    emptied.eighteenIncompatibleRules = [];
+    expect(() => parseValidatedTcmSafetyRulePack(emptied)).toThrow(
+      TcmSafetyRulePackIntegrityError,
+    );
+
+    const forged = clonePack();
+    forged.contentHash = "0".repeat(64);
+    expect(() => evaluateTcmPrescriptionSafety(input(), forged)).toThrow(
+      TcmSafetyRulePackIntegrityError,
+    );
+
+    const tampered = clonePack();
+    tampered.toxicHerbs = tampered.toxicHerbs.map((rule, index) =>
+      index === 0 ? { ...rule, maxDoseG: "999" } : rule,
+    );
+    expect(() => parseValidatedTcmSafetyRulePack(tampered)).toThrow(
+      TcmSafetyRulePackIntegrityError,
+    );
+  });
+
+  it("blocks cumulative same-substance dose against the canonical range", () => {
+    const syntheticPayload = payloadWithoutHash(pack);
+    const withDose = {
+      ...syntheticPayload,
+      herbDoseRanges: [
+        ...syntheticPayload.herbDoseRanges,
+        { herbCode: "guangui", minDoseG: "1", maxDoseG: "10", unit: "g" as const },
+      ],
+      herbFamilyApplicability: syntheticPayload.herbFamilyApplicability.map(
+        (row) =>
+          row.herbCode === "guangui" || row.herbCode === "rougui"
+            ? { ...row, TCM_DOSE_RANGE: "RULE" as const }
+            : row,
+      ),
+    };
+    const synthetic = parseValidatedTcmSafetyRulePack({
+      ...withDose,
+      contentHash: hashCanonicalJson(withDose),
+    });
+    const result = evaluateTcmPrescriptionSafety(
+      input({
+        herbs: [
+          herb("line-1", "guangui", "官桂", "6"),
+          herb("line-2", "rougui", "肉桂", "6"),
+        ],
+      }),
+      synthetic,
+    );
+    expect(result.overallOutcome).toBe("BLOCKED");
+    expect(result.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "TCM_DOSE_RANGE",
+          code: "TCM_DOSE_OUT_OF_RANGE",
+        }),
+        expect.objectContaining({
+          checkKind: "TCM_DUPLICATE_HERB",
+          code: "TCM_DUPLICATE_HERB_IN_PRESCRIPTION",
+        }),
+      ]),
+    );
   });
 });

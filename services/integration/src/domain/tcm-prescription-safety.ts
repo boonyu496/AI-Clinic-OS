@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { canonicalizeDecimalAmount } from "./drug-dose.js";
+import { hashCanonicalJson } from "./canonical-json-hash.js";
+import { decimalAmountSchema } from "./drug-dose.js";
 
 /**
  * TCM prescription safety engine.
@@ -15,6 +16,15 @@ import { canonicalizeDecimalAmount } from "./drug-dose.js";
 
 export const tcmSafetyEngineVersion = "tcm-safety-engine-v1";
 
+export class TcmSafetyRulePackIntegrityError extends Error {
+  readonly code = "TCM_SAFETY_RULE_PACK_INTEGRITY_FAILED" as const;
+
+  constructor(message: string) {
+    super(message);
+    this.name = "TcmSafetyRulePackIntegrityError";
+  }
+}
+
 export const tcmSafetyCheckKinds = [
   "TCM_CATALOG",
   "TCM_EIGHTEEN_INCOMPATIBLES",
@@ -27,6 +37,15 @@ export const tcmSafetyCheckKinds = [
 ] as const;
 
 export type TcmSafetyCheckKind = (typeof tcmSafetyCheckKinds)[number];
+
+export const tcmHerbFamilyApplicabilityStates = [
+  "RULE",
+  "NOT_APPLICABLE",
+  "UNWRITTEN",
+] as const;
+
+export type TcmHerbFamilyApplicabilityState =
+  (typeof tcmHerbFamilyApplicabilityStates)[number];
 
 export const tcmSafetyFindingOutcomes = ["PASS", "BLOCK", "ABSTAIN"] as const;
 export type TcmSafetyFindingOutcome = (typeof tcmSafetyFindingOutcomes)[number];
@@ -51,6 +70,30 @@ const tcmCoverageSchema = z.object({
   TCM_PROFESSIONAL_AUTHORITY: z.enum(["COVERED", "NOT_COVERED"]),
 });
 
+const aliasMemberSchema = z.object({
+  herbCode: herbCodeSchema,
+  name: z.string().min(1),
+});
+
+const identityGroupSchema = z.object({
+  canonicalCode: herbCodeSchema,
+  canonicalName: z.string().min(1),
+  aliases: z.array(aliasMemberSchema),
+});
+
+const herbDoseRangeSchema = z
+  .object({
+    herbCode: herbCodeSchema,
+    minDoseG: decimalAmountSchema.optional(),
+    maxDoseG: decimalAmountSchema,
+    unit: z.literal("g"),
+  })
+  .refine(
+    (rule) =>
+      rule.minDoseG === undefined || Number(rule.minDoseG) <= Number(rule.maxDoseG),
+    "中药剂量规则下限不得大于上限。",
+  );
+
 export const tcmSafetyRulePackSchema = z.object({
   rulePackId: z.string().min(1).max(128),
   rulePackVersion: z.string().min(1).max(64),
@@ -58,16 +101,14 @@ export const tcmSafetyRulePackSchema = z.object({
   contentHash: z.string().regex(/^[a-f0-9]{64}$/),
   coverage: tcmCoverageSchema,
   coreHerbCodes: z.array(herbCodeSchema),
-  herbAliasGroups: z.array(
+  sameSubstanceAliasGroups: z.array(identityGroupSchema),
+  incompatibilityIdentityGroups: z.array(identityGroupSchema),
+  herbFamilyApplicability: z.array(
     z.object({
-      canonicalCode: herbCodeSchema,
-      canonicalName: z.string().min(1),
-      aliases: z.array(
-        z.object({
-          herbCode: herbCodeSchema,
-          name: z.string().min(1),
-        }),
-      ),
+      herbCode: herbCodeSchema,
+      TCM_DOSE_RANGE: z.enum(tcmHerbFamilyApplicabilityStates),
+      TCM_TOXIC_HERB: z.enum(tcmHerbFamilyApplicabilityStates),
+      TCM_PREGNANCY_FORBIDDEN: z.enum(tcmHerbFamilyApplicabilityStates),
     }),
   ),
   eighteenIncompatibleRules: z.array(
@@ -99,17 +140,10 @@ export const tcmSafetyRulePackSchema = z.object({
       herbCode: herbCodeSchema,
       name: z.string().min(1),
       toxicity: z.enum(["GREATLY_TOXIC", "TOXIC", "SLIGHTLY_TOXIC"]),
-      maxDoseG: z.string().transform(canonicalizeDecimalAmount),
+      maxDoseG: decimalAmountSchema,
     }),
   ),
-  herbDoseRanges: z.array(
-    z.object({
-      herbCode: herbCodeSchema,
-      minDoseG: z.string().transform(canonicalizeDecimalAmount).optional(),
-      maxDoseG: z.string().transform(canonicalizeDecimalAmount),
-      unit: z.literal("g"),
-    }),
-  ),
+  herbDoseRanges: z.array(herbDoseRangeSchema),
 });
 
 export type TcmSafetyRulePack = z.infer<typeof tcmSafetyRulePackSchema>;
@@ -118,7 +152,7 @@ export const tcmPrescriptionHerbLineSchema = z.object({
   lineId: z.string().min(1).max(64),
   herbCode: herbCodeSchema,
   herbName: z.string().min(1),
-  amountG: z.string().transform(canonicalizeDecimalAmount).optional(),
+  amountG: decimalAmountSchema.optional(),
 });
 
 export type TcmPrescriptionHerbLine = z.infer<
@@ -170,6 +204,14 @@ interface FindingDraft {
   lineIds?: string[];
 }
 
+const PER_HERB_FAMILIES = [
+  "TCM_DOSE_RANGE",
+  "TCM_TOXIC_HERB",
+  "TCM_PREGNANCY_FORBIDDEN",
+] as const;
+
+type PerHerbFamily = (typeof PER_HERB_FAMILIES)[number];
+
 function finding(draft: FindingDraft): TcmSafetyFinding {
   return {
     checkKind: draft.checkKind,
@@ -202,19 +244,43 @@ function pairKey(left: string, right: string): string {
   return left < right ? `${left}|${right}` : `${right}|${left}`;
 }
 
-function canonicalHerbCode(
+function resolveGroupCanonical(
   herbCode: string,
-  pack: TcmSafetyRulePack,
+  groups: TcmSafetyRulePack["sameSubstanceAliasGroups"],
 ): string {
-  for (const group of pack.herbAliasGroups) {
-    if (group.canonicalCode === herbCode) {
-      return group.canonicalCode;
-    }
+  for (const group of groups) {
+    if (group.canonicalCode === herbCode) return group.canonicalCode;
     if (group.aliases.some((alias) => alias.herbCode === herbCode)) {
       return group.canonicalCode;
     }
   }
   return herbCode;
+}
+
+function sameSubstanceCode(
+  herbCode: string,
+  pack: TcmSafetyRulePack,
+): string {
+  return resolveGroupCanonical(herbCode, pack.sameSubstanceAliasGroups);
+}
+
+function incompatibilityCode(
+  herbCode: string,
+  pack: TcmSafetyRulePack,
+): string {
+  return resolveGroupCanonical(herbCode, pack.incompatibilityIdentityGroups);
+}
+
+function applicabilityFor(
+  herbCode: string,
+  pack: TcmSafetyRulePack,
+) {
+  const exact = pack.herbFamilyApplicability.find(
+    (row) => row.herbCode === herbCode,
+  );
+  if (exact) return exact;
+  const canonical = sameSubstanceCode(herbCode, pack);
+  return pack.herbFamilyApplicability.find((row) => row.herbCode === canonical);
 }
 
 function toxicityLabel(
@@ -225,12 +291,176 @@ function toxicityLabel(
   return "小毒";
 }
 
+function packPayloadForHash(
+  pack: TcmSafetyRulePack,
+): Omit<TcmSafetyRulePack, "contentHash"> {
+  const { contentHash: _contentHash, ...payload } = pack;
+  return payload;
+}
+
+function assertUniqueCodes(codes: string[], label: string): void {
+  if (new Set(codes).size !== codes.length) {
+    throw new TcmSafetyRulePackIntegrityError(
+      `${label} 含重复编码，规则包已拒绝。`,
+    );
+  }
+}
+
+function assertCoveredFamilyHasRules(
+  pack: TcmSafetyRulePack,
+  kind: TcmSafetyCheckKind,
+  rules: unknown[],
+  label: string,
+): void {
+  if (pack.coverage[kind] === "COVERED" && rules.length === 0) {
+    throw new TcmSafetyRulePackIntegrityError(
+      `规则包声明覆盖${label}，但规则内容为空，已失败关闭。`,
+    );
+  }
+}
+
+function ruleExists(
+  herbCode: string,
+  codes: string[],
+  pack: TcmSafetyRulePack,
+): boolean {
+  const identity = sameSubstanceCode(herbCode, pack);
+  return codes.some(
+    (code) => code === herbCode || sameSubstanceCode(code, pack) === identity,
+  );
+}
+
+function assertApplicabilityConsistency(pack: TcmSafetyRulePack): void {
+  const applicabilityCodes = pack.herbFamilyApplicability.map(
+    (row) => row.herbCode,
+  );
+  assertUniqueCodes(applicabilityCodes, "herbFamilyApplicability");
+  const core = new Set(pack.coreHerbCodes);
+  for (const code of pack.coreHerbCodes) {
+    if (!applicabilityCodes.includes(code)) {
+      throw new TcmSafetyRulePackIntegrityError(
+        `核心目录中药「${code}」缺少逐族适用性声明，已失败关闭。`,
+      );
+    }
+  }
+  for (const row of pack.herbFamilyApplicability) {
+    if (!core.has(row.herbCode)) {
+      throw new TcmSafetyRulePackIntegrityError(
+        `适用性声明含目录外中药「${row.herbCode}」，已失败关闭。`,
+      );
+    }
+  }
+
+  const doseCodes = pack.herbDoseRanges.map((rule) => rule.herbCode);
+  const toxicCodes = pack.toxicHerbs.map((rule) => rule.herbCode);
+  const pregnancyCodes = pack.pregnancyForbiddenHerbs.map(
+    (rule) => rule.herbCode,
+  );
+  assertUniqueCodes(doseCodes, "herbDoseRanges");
+  assertUniqueCodes(toxicCodes, "toxicHerbs");
+  assertUniqueCodes(pregnancyCodes, "pregnancyForbiddenHerbs");
+
+  const familyRules: Record<PerHerbFamily, string[]> = {
+    TCM_DOSE_RANGE: doseCodes,
+    TCM_TOXIC_HERB: toxicCodes,
+    TCM_PREGNANCY_FORBIDDEN: pregnancyCodes,
+  };
+
+  for (const row of pack.herbFamilyApplicability) {
+    for (const family of PER_HERB_FAMILIES) {
+      const exists = ruleExists(row.herbCode, familyRules[family], pack);
+      if (row[family] === "RULE" && !exists) {
+        throw new TcmSafetyRulePackIntegrityError(
+          `中药「${row.herbCode}」声明 ${family} 为 RULE，但未写入对应规则。`,
+        );
+      }
+      if (row[family] !== "RULE" && exists) {
+        throw new TcmSafetyRulePackIntegrityError(
+          `中药「${row.herbCode}」的 ${family} 适用性与已写入规则冲突。`,
+        );
+      }
+    }
+  }
+
+  for (const group of pack.sameSubstanceAliasGroups) {
+    const members = [group.canonicalCode, ...group.aliases.map((item) => item.herbCode)];
+    const rows = members.map((code) =>
+      pack.herbFamilyApplicability.find((row) => row.herbCode === code),
+    );
+    if (rows.some((row) => row === undefined)) continue;
+    const first = rows[0];
+    if (first === undefined) continue;
+    for (const row of rows.slice(1)) {
+      if (row === undefined) continue;
+      for (const family of PER_HERB_FAMILIES) {
+        if (row[family] !== first[family]) {
+          throw new TcmSafetyRulePackIntegrityError(
+            `同物异名组「${group.canonicalCode}」的 ${family} 适用性不一致。`,
+          );
+        }
+      }
+    }
+  }
+}
+
+export function parseValidatedTcmSafetyRulePack(
+  raw: unknown,
+): TcmSafetyRulePack {
+  const parsed = tcmSafetyRulePackSchema.parse(raw);
+  const recomputed = hashCanonicalJson(packPayloadForHash(parsed));
+  if (recomputed !== parsed.contentHash) {
+    throw new TcmSafetyRulePackIntegrityError(
+      "中药安全规则包内容哈希与正文不一致，已拒绝加载。",
+    );
+  }
+
+  assertUniqueCodes(parsed.coreHerbCodes, "coreHerbCodes");
+  assertCoveredFamilyHasRules(
+    parsed,
+    "TCM_CATALOG",
+    parsed.coreHerbCodes,
+    "核心目录",
+  );
+  assertCoveredFamilyHasRules(
+    parsed,
+    "TCM_EIGHTEEN_INCOMPATIBLES",
+    parsed.eighteenIncompatibleRules,
+    "十八反",
+  );
+  assertCoveredFamilyHasRules(
+    parsed,
+    "TCM_NINETEEN_FEARS",
+    parsed.nineteenFearRules,
+    "十九畏",
+  );
+  assertCoveredFamilyHasRules(
+    parsed,
+    "TCM_PREGNANCY_FORBIDDEN",
+    parsed.pregnancyForbiddenHerbs,
+    "妊娠禁忌",
+  );
+  assertCoveredFamilyHasRules(
+    parsed,
+    "TCM_TOXIC_HERB",
+    parsed.toxicHerbs,
+    "毒性药材",
+  );
+  assertCoveredFamilyHasRules(
+    parsed,
+    "TCM_DOSE_RANGE",
+    parsed.herbDoseRanges,
+    "剂量范围",
+  );
+  assertApplicabilityConsistency(parsed);
+  return parsed;
+}
+
 export function evaluateTcmPrescriptionSafety(
   rawInput: unknown,
   rawPack: unknown,
 ): TcmPrescriptionSafetyEvaluation {
   const input = tcmPrescriptionSafetyInputSchema.parse(rawInput);
-  const pack = tcmSafetyRulePackSchema.parse(rawPack);
+  const pack = parseValidatedTcmSafetyRulePack(rawPack);
   const findings: TcmSafetyFinding[] = [];
 
   for (const kind of tcmSafetyCheckKinds) {
@@ -271,7 +501,7 @@ function evaluateCoveredKind(
     case "TCM_DOSE_RANGE":
       return evaluateTcmDoseRange(input, pack);
     case "TCM_DUPLICATE_HERB":
-      return evaluateDuplicateHerb(input);
+      return evaluateDuplicateHerb(input, pack);
     case "TCM_PROFESSIONAL_AUTHORITY":
       return evaluateTcmAuthority(input);
   }
@@ -281,17 +511,6 @@ function evaluateTcmCatalog(
   input: TcmPrescriptionSafetyInput,
   pack: TcmSafetyRulePack,
 ): TcmSafetyFinding[] {
-  if (pack.coreHerbCodes.length === 0) {
-    return [
-      finding({
-        checkKind: "TCM_CATALOG",
-        outcome: "ABSTAIN",
-        code: "TCM_CATALOG_EMPTY",
-        message: "规则包声明覆盖目录，但核心中药目录为空，不能视为已通过。",
-      }),
-    ];
-  }
-
   const allowed = new Set(pack.coreHerbCodes);
   const uncovered = input.herbs.filter((herb) => !allowed.has(herb.herbCode));
   if (uncovered.length > 0) {
@@ -322,17 +541,14 @@ function evaluateEighteenIncompatibles(
   pack: TcmSafetyRulePack,
 ): TcmSafetyFinding[] {
   const present = new Map(
-    input.herbs.map((herb) => [
-      canonicalHerbCode(herb.herbCode, pack),
-      herb,
-    ]),
+    input.herbs.map((herb) => [incompatibilityCode(herb.herbCode, pack), herb]),
   );
   const blocked: TcmSafetyFinding[] = [];
   const seen = new Set<string>();
 
   for (const rule of pack.eighteenIncompatibleRules) {
-    const codeA = canonicalHerbCode(rule.herbCodeA, pack);
-    const codeB = canonicalHerbCode(rule.herbCodeB, pack);
+    const codeA = incompatibilityCode(rule.herbCodeA, pack);
+    const codeB = incompatibilityCode(rule.herbCodeB, pack);
     const key = pairKey(codeA, codeB);
     if (seen.has(key)) continue;
     if (present.has(codeA) && present.has(codeB)) {
@@ -347,8 +563,8 @@ function evaluateEighteenIncompatibles(
           lineIds: input.herbs
             .filter(
               (herb) =>
-                canonicalHerbCode(herb.herbCode, pack) === codeA ||
-                canonicalHerbCode(herb.herbCode, pack) === codeB,
+                incompatibilityCode(herb.herbCode, pack) === codeA ||
+                incompatibilityCode(herb.herbCode, pack) === codeB,
             )
             .map((herb) => herb.lineId),
         }),
@@ -372,17 +588,14 @@ function evaluateNineteenFears(
   pack: TcmSafetyRulePack,
 ): TcmSafetyFinding[] {
   const present = new Map(
-    input.herbs.map((herb) => [
-      canonicalHerbCode(herb.herbCode, pack),
-      herb,
-    ]),
+    input.herbs.map((herb) => [incompatibilityCode(herb.herbCode, pack), herb]),
   );
   const blocked: TcmSafetyFinding[] = [];
   const seen = new Set<string>();
 
   for (const rule of pack.nineteenFearRules) {
-    const codeA = canonicalHerbCode(rule.herbCodeA, pack);
-    const codeB = canonicalHerbCode(rule.herbCodeB, pack);
+    const codeA = incompatibilityCode(rule.herbCodeA, pack);
+    const codeB = incompatibilityCode(rule.herbCodeB, pack);
     const key = pairKey(codeA, codeB);
     if (seen.has(key)) continue;
     if (present.has(codeA) && present.has(codeB)) {
@@ -397,8 +610,8 @@ function evaluateNineteenFears(
           lineIds: input.herbs
             .filter(
               (herb) =>
-                canonicalHerbCode(herb.herbCode, pack) === codeA ||
-                canonicalHerbCode(herb.herbCode, pack) === codeB,
+                incompatibilityCode(herb.herbCode, pack) === codeA ||
+                incompatibilityCode(herb.herbCode, pack) === codeB,
             )
             .map((herb) => herb.lineId),
         }),
@@ -417,17 +630,12 @@ function evaluateNineteenFears(
   ];
 }
 
-function pregnancyRuleForHerb(
-  herbCode: string,
-  pack: TcmSafetyRulePack,
-) {
-  const exact = pack.pregnancyForbiddenHerbs.find(
-    (rule) => rule.herbCode === herbCode,
-  );
-  if (exact) return exact;
-  const canonical = canonicalHerbCode(herbCode, pack);
+function pregnancyRuleForHerb(herbCode: string, pack: TcmSafetyRulePack) {
+  const identity = sameSubstanceCode(herbCode, pack);
   return pack.pregnancyForbiddenHerbs.find(
-    (rule) => canonicalHerbCode(rule.herbCode, pack) === canonical,
+    (rule) =>
+      rule.herbCode === herbCode ||
+      sameSubstanceCode(rule.herbCode, pack) === identity,
   );
 }
 
@@ -435,15 +643,6 @@ function evaluateTcmPregnancy(
   input: TcmPrescriptionSafetyInput,
   pack: TcmSafetyRulePack,
 ): TcmSafetyFinding[] {
-  const applicable: Array<{
-    herb: TcmPrescriptionHerbLine;
-    rule: TcmSafetyRulePack["pregnancyForbiddenHerbs"][number];
-  }> = [];
-  for (const herb of input.herbs) {
-    const rule = pregnancyRuleForHerb(herb.herbCode, pack);
-    if (rule) applicable.push({ herb, rule });
-  }
-
   if (input.pregnancyLactation === "NOT_ESTABLISHED") {
     return [
       finding({
@@ -470,9 +669,27 @@ function evaluateTcmPregnancy(
     ];
   }
 
-  const blocked: TcmSafetyFinding[] = [];
-  for (const { herb, rule } of applicable) {
-    blocked.push(
+  const findings: TcmSafetyFinding[] = [];
+  for (const herb of input.herbs) {
+    const applicability =
+      applicabilityFor(herb.herbCode, pack)?.TCM_PREGNANCY_FORBIDDEN ??
+      "UNWRITTEN";
+    if (applicability === "NOT_APPLICABLE") continue;
+    const rule = pregnancyRuleForHerb(herb.herbCode, pack);
+    if (applicability === "UNWRITTEN" || !rule) {
+      findings.push(
+        finding({
+          checkKind: "TCM_PREGNANCY_FORBIDDEN",
+          outcome: "ABSTAIN",
+          code: "TCM_PREGNANCY_RULE_UNWRITTEN",
+          message: "妊娠或哺乳场景未写入该中药规则，不能视为已通过。",
+          herbCodes: [herb.herbCode],
+          lineIds: [herb.lineId],
+        }),
+      );
+      continue;
+    }
+    findings.push(
       finding({
         checkKind: "TCM_PREGNANCY_FORBIDDEN",
         outcome: "BLOCK",
@@ -489,26 +706,24 @@ function evaluateTcmPregnancy(
       }),
     );
   }
-  if (blocked.length > 0) return blocked;
+  if (findings.length > 0) return findings;
 
   return [
     finding({
       checkKind: "TCM_PREGNANCY_FORBIDDEN",
-      outcome: "ABSTAIN",
-      code: "TCM_PREGNANCY_RULE_UNWRITTEN",
-      message: "妊娠或哺乳场景未写入该中药规则，不能视为已通过。",
-      herbCodes: input.herbs.map((herb) => herb.herbCode),
-      lineIds: input.herbs.map((herb) => herb.lineId),
+      outcome: "PASS",
+      code: "TCM_PREGNANCY_NO_RESTRICTED_HERB",
+      message: "妊娠/哺乳场景下未触发已写入的禁忌或慎用中药。",
     }),
   ];
 }
 
 function toxicRuleForHerb(herbCode: string, pack: TcmSafetyRulePack) {
-  const exact = pack.toxicHerbs.find((rule) => rule.herbCode === herbCode);
-  if (exact) return exact;
-  const canonical = canonicalHerbCode(herbCode, pack);
+  const identity = sameSubstanceCode(herbCode, pack);
   return pack.toxicHerbs.find(
-    (rule) => canonicalHerbCode(rule.herbCode, pack) === canonical,
+    (rule) =>
+      rule.herbCode === herbCode ||
+      sameSubstanceCode(rule.herbCode, pack) === identity,
   );
 }
 
@@ -516,14 +731,29 @@ function evaluateToxicHerb(
   input: TcmPrescriptionSafetyInput,
   pack: TcmSafetyRulePack,
 ): TcmSafetyFinding[] {
-  const blocked: TcmSafetyFinding[] = [];
+  const findings: TcmSafetyFinding[] = [];
 
   for (const herb of input.herbs) {
+    const applicability =
+      applicabilityFor(herb.herbCode, pack)?.TCM_TOXIC_HERB ?? "UNWRITTEN";
+    if (applicability === "NOT_APPLICABLE") continue;
     const rule = toxicRuleForHerb(herb.herbCode, pack);
-    if (!rule) continue;
+    if (applicability === "UNWRITTEN" || !rule) {
+      findings.push(
+        finding({
+          checkKind: "TCM_TOXIC_HERB",
+          outcome: "ABSTAIN",
+          code: "TCM_TOXICITY_UNWRITTEN",
+          message: `中药「${herb.herbName}」未写入毒性分类，不能视为已通过。`,
+          herbCodes: [herb.herbCode],
+          lineIds: [herb.lineId],
+        }),
+      );
+      continue;
+    }
 
     if (herb.amountG === undefined) {
-      blocked.push(
+      findings.push(
         finding({
           checkKind: "TCM_TOXIC_HERB",
           outcome: "BLOCK",
@@ -537,7 +767,7 @@ function evaluateToxicHerb(
     }
 
     if (Number(herb.amountG) > Number(rule.maxDoseG)) {
-      blocked.push(
+      findings.push(
         finding({
           checkKind: "TCM_TOXIC_HERB",
           outcome: "BLOCK",
@@ -550,7 +780,7 @@ function evaluateToxicHerb(
     }
   }
 
-  if (blocked.length > 0) return blocked;
+  if (findings.length > 0) return findings;
   return [
     finding({
       checkKind: "TCM_TOXIC_HERB",
@@ -562,11 +792,11 @@ function evaluateToxicHerb(
 }
 
 function doseRuleForHerb(herbCode: string, pack: TcmSafetyRulePack) {
-  const exact = pack.herbDoseRanges.find((rule) => rule.herbCode === herbCode);
-  if (exact) return exact;
-  const canonical = canonicalHerbCode(herbCode, pack);
+  const identity = sameSubstanceCode(herbCode, pack);
   return pack.herbDoseRanges.find(
-    (rule) => canonicalHerbCode(rule.herbCode, pack) === canonical,
+    (rule) =>
+      rule.herbCode === herbCode ||
+      sameSubstanceCode(rule.herbCode, pack) === identity,
   );
 }
 
@@ -575,6 +805,10 @@ function evaluateTcmDoseRange(
   pack: TcmSafetyRulePack,
 ): TcmSafetyFinding[] {
   const findings: TcmSafetyFinding[] = [];
+  const totals = new Map<
+    string,
+    { amount: number; herbCodes: string[]; lineIds: string[]; name: string }
+  >();
 
   for (const herb of input.herbs) {
     if (herb.amountG === undefined) {
@@ -591,21 +825,65 @@ function evaluateTcmDoseRange(
       continue;
     }
 
-    const rule = doseRuleForHerb(herb.herbCode, pack);
-    if (!rule) continue;
+    const applicability =
+      applicabilityFor(herb.herbCode, pack)?.TCM_DOSE_RANGE ?? "UNWRITTEN";
+    if (applicability === "NOT_APPLICABLE") continue;
+    if (applicability === "UNWRITTEN") {
+      findings.push(
+        finding({
+          checkKind: "TCM_DOSE_RANGE",
+          outcome: "ABSTAIN",
+          code: "TCM_DOSE_RULE_UNWRITTEN",
+          message: `中药「${herb.herbName}」未写入剂量规则，不能视为已通过。`,
+          herbCodes: [herb.herbCode],
+          lineIds: [herb.lineId],
+        }),
+      );
+      continue;
+    }
 
-    const amount = Number(herb.amountG);
+    const identity = sameSubstanceCode(herb.herbCode, pack);
+    const existing = totals.get(identity);
+    if (existing) {
+      existing.amount += Number(herb.amountG);
+      existing.herbCodes.push(herb.herbCode);
+      existing.lineIds.push(herb.lineId);
+    } else {
+      totals.set(identity, {
+        amount: Number(herb.amountG),
+        herbCodes: [herb.herbCode],
+        lineIds: [herb.lineId],
+        name: herb.herbName,
+      });
+    }
+  }
+
+  for (const [identity, total] of totals) {
+    const rule = doseRuleForHerb(identity, pack);
+    if (!rule) {
+      findings.push(
+        finding({
+          checkKind: "TCM_DOSE_RANGE",
+          outcome: "ABSTAIN",
+          code: "TCM_DOSE_RULE_UNWRITTEN",
+          message: `中药「${total.name}」未写入剂量规则，不能视为已通过。`,
+          herbCodes: total.herbCodes,
+          lineIds: total.lineIds,
+        }),
+      );
+      continue;
+    }
     const belowMin =
-      rule.minDoseG !== undefined && amount < Number(rule.minDoseG);
-    if (belowMin || amount > Number(rule.maxDoseG)) {
+      rule.minDoseG !== undefined && total.amount < Number(rule.minDoseG);
+    if (belowMin || total.amount > Number(rule.maxDoseG)) {
       findings.push(
         finding({
           checkKind: "TCM_DOSE_RANGE",
           outcome: "BLOCK",
           code: "TCM_DOSE_OUT_OF_RANGE",
-          message: `中药「${herb.herbName}」用量 ${herb.amountG}g 超出常用范围${rule.minDoseG !== undefined ? ` ${rule.minDoseG}-` : " ≤"}${rule.maxDoseG}g。`,
-          herbCodes: [herb.herbCode],
-          lineIds: [herb.lineId],
+          message: `中药「${total.name}」用量 ${total.amount}g 超出常用范围${rule.minDoseG !== undefined ? ` ${rule.minDoseG}-` : " ≤"}${rule.maxDoseG}g。`,
+          herbCodes: total.herbCodes,
+          lineIds: total.lineIds,
         }),
       );
     }
@@ -617,38 +895,45 @@ function evaluateTcmDoseRange(
       checkKind: "TCM_DOSE_RANGE",
       outcome: "PASS",
       code: "TCM_DOSE_WITHIN_RANGE",
-      message: "中药剂量在已覆盖规则范围内，或该药品无剂量上下限。",
+      message: "中药剂量在已写入规则范围内。",
     }),
   ];
 }
 
 function evaluateDuplicateHerb(
   input: TcmPrescriptionSafetyInput,
+  pack: TcmSafetyRulePack,
 ): TcmSafetyFinding[] {
-  const counts = new Map<string, { name: string; lineIds: string[] }>();
+  const counts = new Map<
+    string,
+    { name: string; herbCodes: string[]; lineIds: string[] }
+  >();
 
   for (const herb of input.herbs) {
-    const existing = counts.get(herb.herbCode);
+    const identity = sameSubstanceCode(herb.herbCode, pack);
+    const existing = counts.get(identity);
     if (existing) {
       existing.lineIds.push(herb.lineId);
+      existing.herbCodes.push(herb.herbCode);
     } else {
-      counts.set(herb.herbCode, {
+      counts.set(identity, {
         name: herb.herbName,
+        herbCodes: [herb.herbCode],
         lineIds: [herb.lineId],
       });
     }
   }
 
   const duplicates: TcmSafetyFinding[] = [];
-  for (const [herbCode, value] of counts) {
+  for (const [identity, value] of counts) {
     if (value.lineIds.length > 1) {
       duplicates.push(
         finding({
           checkKind: "TCM_DUPLICATE_HERB",
           outcome: "BLOCK",
           code: "TCM_DUPLICATE_HERB_IN_PRESCRIPTION",
-          message: `同一处方中重复出现「${value.name}」${value.lineIds.length}次。`,
-          herbCodes: [herbCode],
+          message: `同一处方中同物异名或重复出现「${value.name}」${value.lineIds.length}次。`,
+          herbCodes: [...new Set([identity, ...value.herbCodes])],
           lineIds: value.lineIds,
         }),
       );
@@ -661,7 +946,7 @@ function evaluateDuplicateHerb(
       checkKind: "TCM_DUPLICATE_HERB",
       outcome: "PASS",
       code: "TCM_NO_DUPLICATE_HERB",
-      message: "未发现重复中药。",
+      message: "未发现同物异名或重复中药。",
     }),
   ];
 }

@@ -10,7 +10,7 @@
     "tenant_id": "GLOBAL",
     "clinic_id": "GLOBAL"
   },
-  "owner_agent": "integration-architecture",
+  "owner_agent": "integration",
   "objective": "在不改写已会签 clinic.p0.core v1 的前提下，落地中药并行安全规则候选包、空的知识参考表与 GitHub/NMPA 采集脚手架，并提交 Proposed ADR-035。不实现 L4 API。",
   "non_goals": [
     "不接受或实施 L4 用药候选 API/UI",
@@ -42,12 +42,12 @@
     "禁止实施者自签、merge、push、deploy 或使用真实患者数据"
   ],
   "acceptance_criteria": [
-    "TCM safety engine blocks 十八反/十九畏/妊娠禁忌/毒性超量 and abstains when pregnancy is not established or unwritten",
-    "clinic.p0.tcm-core v1 hash matches committed JSON and is not production-pinned",
-    "Migration 0048 creates empty knowledge reference tables without pgvector or a second clinical record store",
-    "NMPA script defaults to dry-run and refuses live fetch without --accept-public-query",
-    "ADR-035 remains Proposed and no L4 route is added",
-    "Candidate is an isolated commit from base e8cfc76 with no unrelated dirty-tree files"
+    "目录内缺剂量规则与异常量必须 ABSTAIN，不得 PASS",
+    "同物异名重复 BLOCK；配伍组成员不得当作同一药品",
+    "零剂量/非法剂量被 Schema 拒绝；COVERED 空族与伪造哈希失败关闭",
+    "0048 release/子行/audit 绑定 tenant_id 与 clinic_id",
+    "TaskRequest 通过自身 Schema 且引用真实内容哈希",
+    "ADR-035 仍为 Proposed，无 L4 路由"
   ],
   "safe_default": "MANUAL_WORKFLOW",
   "implementation_principal": "cursor@host",
@@ -55,20 +55,20 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
     "uri": "repo://.agents/work-items/human-gates/ACI-0227-owner-execution-authorization.json",
-    "integrity_sha256": "0227aa1100000000000000000000000000000000000000000000000000000227"
+    "integrity_sha256": "29da847ba022724896b1abcef4940d9b78b3965cb2c1a1f678dd0077fe1b11b6"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0227.json",
-    "integrity_sha256": "0227aa1300000000000000000000000000000000000000000000000000000227"
+    "integrity_sha256": "7a8b0ced960049fe6d0621cbeac98ae14b9848bc7d16a2746db13c9c0d05692d"
   },
   "implementation_approval_record": {
     "uri": "repo://.agents/work-items/approvals/ACI-0227-owner-execution-authorization.json",
-    "integrity_sha256": "0227aa1200000000000000000000000000000000000000000000000000000227"
+    "integrity_sha256": "99e3f33b1ded1cd4e130c71a92ffa5ad34e84540ebcf5d5e059b4a803bf6ab3d"
   },
-  "notes": "Owner authorized 2026-09-16: GitHub import, NMPA public-query Python collection, safety rules first, ADR-035 only after infrastructure. Isolated candidate from e8cfc76. Migration 0048 skips 0043-0047 which remain uncommitted on the shared dirty tree.",
-  "integrity_sha256": "0227aa0100000000000000000000000000000000000000000000000000000227",
+  "notes": "Owner authorized 2026-09-16. Remediates independent review R1-R8 on isolated candidate from e8cfc76. Migration 0048 still skips 0043-0047 on the shared dirty tree. PLATFORM_PUBLIC_CANDIDATE reserved scope is not an accepted tenant-model ADR.",
+  "integrity_sha256": "154c2060e2e8484fa958ba60896886ca9246898338b23afc73574d3bda0da9bd",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0227.json",
-    "integrity_sha256": "0227aa1400000000000000000000000000000000000000000000000000000227"
+    "integrity_sha256": "a0ca3548e4df8954ffe5267f80e0e94ae4355bd810ba437064e3ce177100c1be"
   }
 }

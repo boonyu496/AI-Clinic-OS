@@ -8,9 +8,14 @@ import {
   clinicP0TcmCoreRulePackVersion,
   clinicP0TcmCoreV1ContentHash,
   createClinicP0TcmCoreRulePack,
+  loadCandidateClinicP0TcmCoreRulePack,
 } from "./clinic-p0-tcm-core-rule-pack.js";
 import { productionSignedClinicP0CorePin } from "../../domain/safety-rule-pack-governance.js";
-import { tcmSafetyRulePackSchema } from "../../domain/tcm-prescription-safety.js";
+import { hashCanonicalJson } from "../../domain/canonical-json-hash.js";
+import {
+  parseValidatedTcmSafetyRulePack,
+  TcmSafetyRulePackIntegrityError,
+} from "../../domain/tcm-prescription-safety.js";
 
 function candidatePath(): string {
   return join(
@@ -40,13 +45,24 @@ describe("clinic P0 TCM core rule pack candidate", () => {
     expect(pack.nineteenFearRules).toHaveLength(9);
   });
 
-  it("matches the committed JSON snapshot hash", () => {
+  it("matches the committed JSON snapshot after recomputing the full payload hash", () => {
     const raw = JSON.parse(readFileSync(candidatePath(), "utf8")) as unknown;
-    const parsed = tcmSafetyRulePackSchema.parse(raw);
-    expect(parsed.contentHash).toBe(pack.contentHash);
-    expect(parsed.rulePackId).toBe("clinic.p0.tcm-core");
-    expect(parsed.eighteenIncompatibleRules).toEqual(
-      pack.eighteenIncompatibleRules,
+    const parsed = parseValidatedTcmSafetyRulePack(raw);
+    expect(parsed).toEqual(pack);
+    const { contentHash, ...payload } = parsed;
+    expect(hashCanonicalJson(payload)).toBe(contentHash);
+    expect(loadCandidateClinicP0TcmCoreRulePack().contentHash).toBe(
+      clinicP0TcmCoreV1ContentHash,
+    );
+  });
+
+  it("rejects a forged candidate JSON hash", () => {
+    const raw = JSON.parse(readFileSync(candidatePath(), "utf8")) as {
+      contentHash: string;
+    };
+    raw.contentHash = "0".repeat(64);
+    expect(() => parseValidatedTcmSafetyRulePack(raw)).toThrow(
+      TcmSafetyRulePackIntegrityError,
     );
   });
 });

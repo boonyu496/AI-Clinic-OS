@@ -4,6 +4,6 @@
   "approval_kind": "OWNER_EXECUTION_AUTHORIZATION",
   "issuer": "project_owner@ai-clinic-os",
   "authorized_at": "2026-09-16T14:21:00Z",
-  "summary": "Owner authorized isolated candidate freeze for exact SHA review. Not merge, push, deploy, ADR-035 acceptance, or L4 implementation.",
-  "integrity_sha256": "0227aa1200000000000000000000000000000000000000000000000000000227"
+  "summary": "Owner authorized isolated candidate freeze and R1-R8 remediation for exact SHA review. Not merge, push, deploy, ADR-035 acceptance, or L4 implementation.",
+  "integrity_sha256": "8eefb23a44bb9aab919898128ec6d521b1f9997a9b810e36a9853720da9f4948"
 }

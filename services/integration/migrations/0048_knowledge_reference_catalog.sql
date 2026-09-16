@@ -5,9 +5,16 @@
 -- pgvector embeddings and clinic_medical_profile belong to later phases.
 -- Formal acupuncture/moxibustion acts remain Medplum Procedure resources.
 -- Rollback before shared-environment acceptance only: DROP the tables below.
+-- 0048 has not been applied to a shared environment; this candidate revises
+-- the file in place to bind tenant_id/clinic_id on release, child rows, and
+-- audit. PLATFORM_PUBLIC_CANDIDATE uses reserved ten_platform_public /
+-- cli_platform_public and is not an accepted tenant-model ADR.
 
 CREATE TABLE knowledge_ingestion_release (
-  id UUID PRIMARY KEY,
+  id UUID NOT NULL,
+  tenant_id VARCHAR(132) NOT NULL,
+  clinic_id VARCHAR(132) NOT NULL,
+  visibility VARCHAR(32) NOT NULL,
   dataset_id VARCHAR(64) NOT NULL,
   source_kind VARCHAR(32) NOT NULL,
   title VARCHAR(256) NOT NULL,
@@ -24,6 +31,11 @@ CREATE TABLE knowledge_ingestion_release (
   imported_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
   reviewed_by VARCHAR(128),
   reviewed_at TIMESTAMPTZ,
+  PRIMARY KEY (id),
+  CONSTRAINT knowledge_ingestion_release_identity_unique
+    UNIQUE (id, tenant_id, clinic_id),
+  CONSTRAINT knowledge_ingestion_release_sha_unique
+    UNIQUE (tenant_id, clinic_id, content_sha256),
   CONSTRAINT knowledge_ingestion_release_source_check
     CHECK (source_kind IN (
       'OFFICIAL',
@@ -49,18 +61,40 @@ CREATE TABLE knowledge_ingestion_release (
       'PUBLIC_DOMAIN',
       'NMPA_PUBLIC_QUERY'
     )),
-  CONSTRAINT knowledge_ingestion_release_sha_unique UNIQUE (content_sha256)
+  CONSTRAINT knowledge_ingestion_release_visibility_check
+    CHECK (visibility IN ('CLINIC_SCOPED', 'PLATFORM_PUBLIC_CANDIDATE')),
+  CONSTRAINT knowledge_ingestion_release_visibility_scope_check
+    CHECK (
+      (
+        visibility = 'CLINIC_SCOPED'
+        AND tenant_id <> 'ten_platform_public'
+        AND clinic_id <> 'cli_platform_public'
+      )
+      OR (
+        visibility = 'PLATFORM_PUBLIC_CANDIDATE'
+        AND tenant_id = 'ten_platform_public'
+        AND clinic_id = 'cli_platform_public'
+      )
+    ),
+  CONSTRAINT knowledge_ingestion_release_internal_not_public_check
+    CHECK (NOT (
+      visibility = 'PLATFORM_PUBLIC_CANDIDATE'
+      AND source_kind = 'INTERNAL'
+    ))
 );
 
 CREATE UNIQUE INDEX knowledge_ingestion_one_active_dataset_idx
-  ON knowledge_ingestion_release (dataset_id)
+  ON knowledge_ingestion_release (tenant_id, clinic_id, dataset_id)
   WHERE status = 'ACTIVE';
+
+CREATE INDEX knowledge_ingestion_release_scope_idx
+  ON knowledge_ingestion_release (tenant_id, clinic_id, dataset_id);
 
 CREATE TABLE knowledge_reference_drug (
   id UUID PRIMARY KEY,
-  release_id UUID NOT NULL REFERENCES knowledge_ingestion_release (id),
-  tenant_id VARCHAR(132),
-  clinic_id VARCHAR(132),
+  release_id UUID NOT NULL,
+  tenant_id VARCHAR(132) NOT NULL,
+  clinic_id VARCHAR(132) NOT NULL,
   drug_type VARCHAR(32) NOT NULL,
   generic_name VARCHAR(256) NOT NULL,
   pinyin VARCHAR(256),
@@ -85,21 +119,19 @@ CREATE TABLE knowledge_reference_drug (
     CHECK (drug_type IN ('WESTERN', 'TCM_PATENT', 'TCM_HERB')),
   CONSTRAINT knowledge_reference_drug_review_check
     CHECK (review_status IN ('DRAFT', 'APPROVED', 'REJECTED')),
-  CONSTRAINT knowledge_reference_drug_scope_check
-    CHECK (
-      (tenant_id IS NULL AND clinic_id IS NULL)
-      OR (tenant_id IS NOT NULL AND clinic_id IS NOT NULL)
-    )
+  CONSTRAINT knowledge_reference_drug_release_scope_fk
+    FOREIGN KEY (release_id, tenant_id, clinic_id)
+    REFERENCES knowledge_ingestion_release (id, tenant_id, clinic_id)
 );
 
 CREATE INDEX knowledge_reference_drug_name_idx
-  ON knowledge_reference_drug (release_id, generic_name);
+  ON knowledge_reference_drug (tenant_id, clinic_id, release_id, generic_name);
 
 CREATE TABLE knowledge_tcm_formula (
   id UUID PRIMARY KEY,
-  release_id UUID NOT NULL REFERENCES knowledge_ingestion_release (id),
-  tenant_id VARCHAR(132),
-  clinic_id VARCHAR(132),
+  release_id UUID NOT NULL,
+  tenant_id VARCHAR(132) NOT NULL,
+  clinic_id VARCHAR(132) NOT NULL,
   formula_name VARCHAR(128) NOT NULL,
   formula_pinyin VARCHAR(128),
   aliases JSONB,
@@ -117,19 +149,25 @@ CREATE TABLE knowledge_tcm_formula (
     CHECK (source_type IN ('CLASSIC', 'OFFICIAL', 'SCHOOL', 'CLINIC')),
   CONSTRAINT knowledge_tcm_formula_review_check
     CHECK (review_status IN ('DRAFT', 'APPROVED', 'REJECTED')),
-  CONSTRAINT knowledge_tcm_formula_scope_check
-    CHECK (
-      (tenant_id IS NULL AND clinic_id IS NULL)
-      OR (tenant_id IS NOT NULL AND clinic_id IS NOT NULL)
-    )
+  CONSTRAINT knowledge_tcm_formula_clinic_not_public_check
+    CHECK (NOT (
+      source_type = 'CLINIC'
+      AND tenant_id = 'ten_platform_public'
+      AND clinic_id = 'cli_platform_public'
+    )),
+  CONSTRAINT knowledge_tcm_formula_release_scope_fk
+    FOREIGN KEY (release_id, tenant_id, clinic_id)
+    REFERENCES knowledge_ingestion_release (id, tenant_id, clinic_id)
 );
 
 CREATE INDEX knowledge_tcm_formula_name_idx
-  ON knowledge_tcm_formula (release_id, formula_name);
+  ON knowledge_tcm_formula (tenant_id, clinic_id, release_id, formula_name);
 
 CREATE TABLE knowledge_classic_text (
   id UUID PRIMARY KEY,
-  release_id UUID NOT NULL REFERENCES knowledge_ingestion_release (id),
+  release_id UUID NOT NULL,
+  tenant_id VARCHAR(132) NOT NULL,
+  clinic_id VARCHAR(132) NOT NULL,
   book_title VARCHAR(128) NOT NULL,
   book_author VARCHAR(64),
   book_dynasty VARCHAR(32),
@@ -151,15 +189,26 @@ CREATE TABLE knowledge_classic_text (
       'MODERN_INTERPRETATION'
     )),
   CONSTRAINT knowledge_classic_text_review_check
-    CHECK (review_status IN ('DRAFT', 'APPROVED', 'REJECTED'))
+    CHECK (review_status IN ('DRAFT', 'APPROVED', 'REJECTED')),
+  CONSTRAINT knowledge_classic_text_release_scope_fk
+    FOREIGN KEY (release_id, tenant_id, clinic_id)
+    REFERENCES knowledge_ingestion_release (id, tenant_id, clinic_id)
 );
 
 CREATE INDEX knowledge_classic_text_book_idx
-  ON knowledge_classic_text (release_id, book_title, chapter_number);
+  ON knowledge_classic_text (
+    tenant_id,
+    clinic_id,
+    release_id,
+    book_title,
+    chapter_number
+  );
 
 CREATE TABLE knowledge_tcm_diagnosis_code (
   id UUID PRIMARY KEY,
-  release_id UUID NOT NULL REFERENCES knowledge_ingestion_release (id),
+  release_id UUID NOT NULL,
+  tenant_id VARCHAR(132) NOT NULL,
+  clinic_id VARCHAR(132) NOT NULL,
   code_system VARCHAR(64) NOT NULL DEFAULT 'urn:cn:gb-t-15657:2021',
   code VARCHAR(16) NOT NULL,
   display VARCHAR(256) NOT NULL,
@@ -174,12 +223,17 @@ CREATE TABLE knowledge_tcm_diagnosis_code (
   CONSTRAINT knowledge_tcm_diagnosis_review_check
     CHECK (review_status IN ('DRAFT', 'APPROVED', 'REJECTED')),
   CONSTRAINT knowledge_tcm_diagnosis_code_unique
-    UNIQUE (release_id, code_system, code)
+    UNIQUE (tenant_id, clinic_id, release_id, code_system, code),
+  CONSTRAINT knowledge_tcm_diagnosis_release_scope_fk
+    FOREIGN KEY (release_id, tenant_id, clinic_id)
+    REFERENCES knowledge_ingestion_release (id, tenant_id, clinic_id)
 );
 
 CREATE TABLE knowledge_acupoint (
   id UUID PRIMARY KEY,
-  release_id UUID NOT NULL REFERENCES knowledge_ingestion_release (id),
+  release_id UUID NOT NULL,
+  tenant_id VARCHAR(132) NOT NULL,
+  clinic_id VARCHAR(132) NOT NULL,
   code VARCHAR(16) NOT NULL,
   chinese_name VARCHAR(32) NOT NULL,
   pinyin VARCHAR(64),
@@ -192,11 +246,17 @@ CREATE TABLE knowledge_acupoint (
   created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT knowledge_acupoint_review_check
     CHECK (review_status IN ('DRAFT', 'APPROVED', 'REJECTED')),
-  CONSTRAINT knowledge_acupoint_code_unique UNIQUE (release_id, code)
+  CONSTRAINT knowledge_acupoint_code_unique
+    UNIQUE (tenant_id, clinic_id, release_id, code),
+  CONSTRAINT knowledge_acupoint_release_scope_fk
+    FOREIGN KEY (release_id, tenant_id, clinic_id)
+    REFERENCES knowledge_ingestion_release (id, tenant_id, clinic_id)
 );
 
 CREATE TABLE knowledge_ingestion_audit (
   id UUID PRIMARY KEY,
+  tenant_id VARCHAR(132) NOT NULL,
+  clinic_id VARCHAR(132) NOT NULL,
   event_type VARCHAR(64) NOT NULL,
   release_id UUID,
   actor_id VARCHAR(128) NOT NULL,
@@ -220,8 +280,8 @@ CREATE TABLE knowledge_ingestion_audit (
     ))
 );
 
-CREATE INDEX knowledge_ingestion_audit_recorded_idx
-  ON knowledge_ingestion_audit (recorded_at, event_type);
+CREATE INDEX knowledge_ingestion_audit_scope_idx
+  ON knowledge_ingestion_audit (tenant_id, clinic_id, recorded_at, event_type);
 
 -- Rollback before shared-environment acceptance only:
 -- DROP TABLE knowledge_ingestion_audit;

@@ -1,5 +1,7 @@
 # 用药推荐与知识数据库 — 完整实施计划
 
+状态：`DRAFT`。本文件不是 L4 授权，不是知识库已填充。下列分层必须分开：本切片已做（WP-1.1/1.2/1.3 候选）、本切片明确未做、未来须另批准。临床剂量/禁慎用阈值以已提交候选 JSON 为准，计划草稿中的示例值不得覆盖候选，也不得由实施者猜选。
+
 ---
 
 ## 一、数据从哪里来：全部数据源清单
@@ -389,9 +391,12 @@ CREATE TABLE knowledge.acupoint (
 );
 ```
 
-### 5.2 针灸/艾灸治疗记录
+### 5.2 针灸/艾灸治疗记录（已否决）
+
+> **已否决，不得实施：** 临床事实只保留 Medplum `Procedure` 建模，不创建第二套 `clinical.acupuncture_record`。下列 SQL 仅作反例。
 
 ```sql
+-- REJECTED EXAMPLE. Do not implement.
 CREATE TABLE clinical.acupuncture_record (
   id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   tenant_id       UUID NOT NULL,
@@ -480,6 +485,8 @@ export const tcmSafetyCheckKinds = [
 ```
 
 ### 6.2 十八反/十九畏规则数据（第一批，公开知识）
+
+> 下列 JSON 是计划草稿示例，**不是**候选规则包正文。现行候选以 `services/integration/resources/safety/clinic-p0-tcm-core-v1.json` 为准：`rulePackVersion` 为 `"1"`，全蝎编码为 `quanxie`（不是 `quantian`）。马钱子极量草稿写过 `"0.9"`，候选包为 `"0.6"`；临床阈值须由具备资格的维护人按版本化来源裁定，实施者不得猜选。
 
 ```json
 {
@@ -611,7 +618,10 @@ interface KnowledgeProfile {
 
 ### 8.1 诊所医学类型配置
 
+> `platform.clinic_medical_profile` **不是 Phase 1 交付物**，须另批准。西药生产规则包 ID 是 `clinic.p0.core` v1，不存在 `clinic.p0.western-core.v1`。
+
 ```sql
+-- DEFERRED. Not in Phase 1. Do not treat as authorized schema.
 -- 诊所医学能力配置（Platform Admin 维护）
 CREATE TABLE platform.clinic_medical_profile (
   clinic_id       UUID PRIMARY KEY REFERENCES platform.clinic(id),
@@ -629,7 +639,7 @@ CREATE TABLE platform.clinic_medical_profile (
   
   -- 启用的安全规则包
   safety_rule_packs JSONB NOT NULL DEFAULT '[]',
-  -- ["clinic.p0.western-core.v1", "clinic.p0.tcm-core.v1"]
+  -- ["clinic.p0.core", "clinic.p0.tcm-core"]
   
   -- 知识检索配置
   knowledge_profile_id VARCHAR(64),
@@ -655,7 +665,7 @@ western_clinic:
     - KB-OFFICIAL-CLINICAL
     - KB-PHARMACOPOEIA-CN
   safety_rule_packs:
-    - clinic.p0.western-core.v1
+    - clinic.p0.core
   diagnosis_systems:
     - "urn:ai-clinic:nhc-icd10-clinical:2.0"
 
@@ -669,7 +679,7 @@ tcm_clinic:
     - KB-PHARMACOPOEIA-CN       # 药典一部（中药卷）
     - KB-CLINIC-INTERNAL
   safety_rule_packs:
-    - clinic.p0.tcm-core.v1
+    - clinic.p0.tcm-core
   diagnosis_systems:
     - "urn:cn:gb-t-15657:2021"  # 中医病证编码
 
@@ -685,9 +695,9 @@ integrated_clinic:
     - KB-TCM-CLASSICS
     - KB-CLINIC-INTERNAL
   safety_rule_packs:
-    - clinic.p0.western-core.v1
-    - clinic.p0.tcm-core.v1
-    - clinic.p0.cross-check.v1  # 中西药交叉检查
+    - clinic.p0.core
+    - clinic.p0.tcm-core
+    - clinic.p0.cross-check  # 中西药交叉检查；尚未授权实现
   diagnosis_systems:
     - "urn:ai-clinic:nhc-icd10-clinical:2.0"
     - "urn:cn:gb-t-15657:2021"
@@ -713,10 +723,10 @@ integrated_clinic:
   - 单元测试 + 临床安全回归测试
 
 工作包 1.3：数据库 Schema
-  - 创建 knowledge schema 迁移
-  - drug_catalog / tcm_formula / classic_text / acupoint 表
-  - tcm_diagnosis_code 表
-  - clinic_medical_profile 表
+  - 创建 knowledge 参考表迁移（本切片为 0048，空表）
+  - drug / tcm_formula / classic_text / acupoint / tcm_diagnosis_code 参考表
+  - 不包含 clinic_medical_profile（延后，须另批准）
+  - 不创建第二套针灸临床记录表
 ```
 
 ### Phase 2：知识库填充（4-6 周）

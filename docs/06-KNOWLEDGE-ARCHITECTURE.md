@@ -46,7 +46,8 @@ Integration 迁移 `0048_knowledge_reference_catalog.sql` 增加平台知识参�
 约束：
 
 - 行默认 `review_status=DRAFT`；未审核不得当现行知识。
-- 诊所自有叠加必须同时有 `tenant_id` 与 `clinic_id`；平台参考行两者为空。
+- 发布批次、子行与导入审计均必须有 `tenant_id` 与 `clinic_id`。诊所资料使用 `CLINIC_SCOPED`；平台公共参考候选仅允许保留标识 `ten_platform_public` / `cli_platform_public`（`PLATFORM_PUBLIC_CANDIDATE`），且 `INTERNAL` / 诊所自拟方不得进入该作用域。该保留标识不是已接受的 tenant-model ADR，也不授权跨诊所任意读取。
+- ACTIVE dataset 与 content hash 唯一性绑定 `(tenant_id, clinic_id)`，两个诊所可以各自发布同一 dataset/同一内容哈希。
 - 不把患者语料写入这些表。不在本阶段加 pgvector。针灸/艾灸正式操作仍属 Medplum Procedure，不建第二套临床记录表。
 - 采集脚手架在 `tools/knowledge-ingestion/`。GitHub 克隆与 NMPA 原始页在 `data/raw/`，不进 git。
 - 中药安全规则是第一方并行包 `clinic.p0.tcm-core` v1，**不是**已会签 `clinic.p0.core` v1 的原地改写，生产钉扎仍只有西药包。
