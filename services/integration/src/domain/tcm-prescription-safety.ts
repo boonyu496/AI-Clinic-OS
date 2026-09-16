@@ -287,8 +287,9 @@ function toxicityLabel(
 function packPayloadForHash(
   pack: TcmSafetyRulePack,
 ): Omit<TcmSafetyRulePack, "contentHash"> {
-  const { contentHash: _contentHash, ...payload } = pack;
-  return payload;
+  return Object.fromEntries(
+    Object.entries(pack).filter(([key]) => key !== "contentHash"),
+  ) as Omit<TcmSafetyRulePack, "contentHash">;
 }
 
 function assertUniqueCodes(codes: string[], label: string): void {

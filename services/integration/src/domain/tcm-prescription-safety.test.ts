@@ -41,8 +41,9 @@ function input(
 function payloadWithoutHash(
   value: TcmSafetyRulePack,
 ): Omit<TcmSafetyRulePack, "contentHash"> {
-  const { contentHash: _contentHash, ...payload } = value;
-  return payload;
+  return Object.fromEntries(
+    Object.entries(value).filter(([key]) => key !== "contentHash"),
+  ) as Omit<TcmSafetyRulePack, "contentHash">;
 }
 
 function clonePack(): TcmSafetyRulePack {

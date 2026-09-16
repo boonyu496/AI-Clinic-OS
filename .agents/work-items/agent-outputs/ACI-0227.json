@@ -3,31 +3,23 @@
   "work_item_id": "ACI-0227",
   "implementation_principal": "cursor@host",
   "status": "AWAITING_VALIDATION",
-  "candidate_summary": "Knowledge Phase 1 remediates r3 C1: Prettier and diff --check formatting only; hashes refreshed. Isolated from shared dirty tree.",
+  "candidate_summary": "Knowledge Phase 1 remediates r4 C2: omit unused _contentHash bindings without changing pack body hash or clinical rules. Isolated from shared dirty tree.",
   "base_sha": "e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12",
-  "previous_candidate_sha": "35ac505c3cbde190a7487d7fa4b7a7880da13dc8",
+  "previous_candidate_sha": "f2f4bd0b40ffb533af872ccfcf8d2cbbd91770e0",
   "changed_paths": [
     ".agents/work-items/ACI-0227.json",
     ".agents/work-items/agent-outputs/ACI-0227.json",
     ".agents/work-items/handoffs/ACI-0227.md",
     ".agents/work-items/handoffs/HANDOFF-INDEX.md",
-    ".agents/work-items/task-requests/ACI-0227.json",
-    "AI-HANDOFF.md",
-    "docs/README.md",
-    "docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
-    "docs/implementation_plan.md",
-    "services/integration/src/adapters/safety/clinic-p0-tcm-core-rule-pack.ts",
-    "services/integration/src/domain/clinical-safety-regression.suite.test.ts",
-    "services/integration/src/domain/knowledge-reference-scope.ts",
     "services/integration/src/domain/tcm-prescription-safety.test.ts",
-    "services/integration/src/domain/tcm-prescription-safety.ts",
-    "tools/knowledge-ingestion/schemas/drug-catalog.schema.json"
+    "services/integration/src/domain/tcm-prescription-safety.ts"
   ],
   "verification_commands": [
+    "corepack pnpm exec eslint services/integration/src/domain/tcm-prescription-safety.ts services/integration/src/domain/tcm-prescription-safety.test.ts",
     "corepack pnpm exec prettier --check <candidate md/json/ts>",
     "git diff --check e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12",
-    "corepack pnpm exec vitest run src/domain/tcm-prescription-safety.test.ts src/adapters/safety/clinic-p0-tcm-core-rule-pack.test.ts src/domain/knowledge-reference-scope.test.ts src/domain/clinical-safety-regression.suite.test.ts src/database/migration-numbering.test.ts",
+    "corepack pnpm exec vitest run src/domain/tcm-prescription-safety.test.ts src/adapters/safety/clinic-p0-tcm-core-rule-pack.test.ts src/domain/knowledge-reference-scope.test.ts src/domain/clinical-safety-regression.suite.test.ts src/database/migration-numbering.test.ts src/domain/prescription-safety.test.ts src/adapters/safety/clinic-p0-core-rule-pack.test.ts src/adapters/safety/local-safety-rule-pack-provider.test.ts",
     "corepack pnpm exec tsc --noEmit"
   ],
-  "integrity_sha256": "555f6c4afbdd1578051f8c232cb247a990220d6b278242fd59c80f4149d0181f"
+  "integrity_sha256": "b92c21bd13bbec38954666fb5ccba81dde8d6e4ff146017d1c260e6a9d24941a"
 }
