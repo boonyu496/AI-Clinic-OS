@@ -1,0 +1,9 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0228",
+  "gate_kind": "OWNER_EXECUTION_AUTHORIZATION",
+  "issuer": "project_owner@ai-clinic-os",
+  "authorized_at": "2026-09-16T16:16:00Z",
+  "summary": "Owner authorized Knowledge Phase 2 from docs/implementation_plan.md, starting with WP-2.1 western identity fixture staging as DRAFT. Does not accept ADR-035 or authorize L4, live NMPA, GitHub clone, 794-row official fill, merge, push, or deploy.",
+  "integrity_sha256": "abe73c7bc45de79b80912895bb1a2fb3323942608aae19abe5c845006d2e301f"
+}

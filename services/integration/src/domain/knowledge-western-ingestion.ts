@@ -1,0 +1,430 @@
+import { hashCanonicalJson } from "./canonical-json-hash.js";
+import {
+  evaluateKnowledgeChildScope,
+  evaluateKnowledgeContentUniqueness,
+  evaluateKnowledgeReleaseScope,
+} from "./knowledge-reference-scope.js";
+
+export const westernKnowledgeIngestionCopy = {
+  notPatientRecord: "知识参考行不是患者病历，也不是 ERP 库存或正式处方。",
+  draftOnly:
+    "导入批次保持 DRAFT 且 STAGED。须诊所医生审核后才能 APPROVED 或 ACTIVE。",
+  liveRefused: "本切片拒绝 live NMPA、NEDL PDF 与 GitHub clone 入库。",
+} as const;
+
+export const westernKnowledgeDrugTypes = ["WESTERN", "TCM_PATENT"] as const;
+export type WesternKnowledgeDrugType =
+  (typeof westernKnowledgeDrugTypes)[number];
+
+export const westernKnowledgeDataSources = [
+  "NEDL_SYNTHETIC",
+  "NMPA_PUBLIC_QUERY_FIXTURE",
+  "YUANYANYAO_FIXTURE",
+  "NEDL_NMPA_MERGED_FIXTURE",
+] as const;
+export type WesternKnowledgeDataSource =
+  (typeof westernKnowledgeDataSources)[number];
+
+export const westernKnowledgeLicenseKinds = [
+  "SYNTHETIC_TEST_ONLY",
+  "OPEN_SOURCE",
+  "NMPA_PUBLIC_QUERY",
+  "PUBLIC_DOMAIN",
+] as const;
+export type WesternKnowledgeLicenseKind =
+  (typeof westernKnowledgeLicenseKinds)[number];
+
+export type KnowledgeWesternIngestionFailureCode =
+  | "KNOWLEDGE_SCOPE_REQUIRED"
+  | "KNOWLEDGE_PUBLIC_MODEL_NOT_AUTHORIZED"
+  | "KNOWLEDGE_CHILD_SCOPE_REQUIRED"
+  | "KNOWLEDGE_CROSS_SCOPE_REFERENCE"
+  | "KNOWLEDGE_CONTENT_HASH_CONFLICT"
+  | "KNOWLEDGE_EMPTY_RELEASE"
+  | "KNOWLEDGE_REVIEW_NOT_AUTHORIZED"
+  | "KNOWLEDGE_ACTIVATION_NOT_AUTHORIZED"
+  | "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED"
+  | "KNOWLEDGE_COPYRIGHTED_PROSE_FORBIDDEN"
+  | "KNOWLEDGE_TCM_HERB_NOT_IN_WP21"
+  | "KNOWLEDGE_ROW_INVALID";
+
+export interface WesternKnowledgeDrugInput {
+  id: string;
+  drugType: string;
+  genericName: string;
+  pinyin?: string | null;
+  aliases?: string[] | null;
+  approvalNumber?: string | null;
+  atcCode?: string | null;
+  nedlCode?: string | null;
+  dosageForm?: string | null;
+  strength?: string | null;
+  manufacturer?: string | null;
+  dataSource: string;
+  indications?: string | null;
+  labelProse?: string | null;
+}
+
+export interface KnowledgeIngestionAuditRecord {
+  id: string;
+  tenantId: string;
+  clinicId: string;
+  eventType: "KNOWLEDGE_RELEASE_IMPORTED" | "KNOWLEDGE_RELEASE_IMPORT_FAILED";
+  releaseId: string | null;
+  actorId: string;
+  actorRole: string;
+  correlationId: string;
+  datasetId: string;
+  contentSha256: string | null;
+  rowCount: number;
+  failureCode: KnowledgeWesternIngestionFailureCode | null;
+  recordedAt: string;
+}
+
+export interface KnowledgeReferenceReleaseRecord {
+  id: string;
+  tenantId: string;
+  clinicId: string;
+  datasetId: string;
+  sourceKind: string;
+  title: string;
+  publisher: string;
+  versionLabel: string;
+  licenseKind: WesternKnowledgeLicenseKind;
+  sourceUrl: string | null;
+  sourceRevision: string | null;
+  contentSha256: string;
+  rowCount: number;
+  status: "STAGED";
+  reviewStatus: "DRAFT";
+  importedBy: string;
+  importedAt: string;
+  isPatientRecord: false;
+}
+
+export interface KnowledgeReferenceDrugRecord {
+  id: string;
+  releaseId: string;
+  tenantId: string;
+  clinicId: string;
+  drugType: WesternKnowledgeDrugType;
+  genericName: string;
+  pinyin: string | null;
+  aliases: string[] | null;
+  approvalNumber: string | null;
+  atcCode: string | null;
+  nedlCode: string | null;
+  dosageForm: string | null;
+  strength: string | null;
+  manufacturer: string | null;
+  dataSource: WesternKnowledgeDataSource;
+  reviewStatus: "DRAFT";
+  isPatientRecord: false;
+}
+
+export interface StageWesternKnowledgeCommand {
+  releaseId: string;
+  auditId: string;
+  tenantId?: string;
+  clinicId?: string;
+  visibility?: string;
+  datasetId: string;
+  sourceKind: string;
+  title: string;
+  publisher: string;
+  versionLabel: string;
+  licenseKind: WesternKnowledgeLicenseKind;
+  sourceUrl?: string | null;
+  sourceRevision?: string | null;
+  actorId: string;
+  actorRole: string;
+  correlationId: string;
+  importedAt: string;
+  requestedReviewStatus?: string;
+  requestedReleaseStatus?: string;
+  liveNmpa?: boolean;
+  liveNedlPdf?: boolean;
+  githubClone?: boolean;
+  drugs: WesternKnowledgeDrugInput[];
+  existingContent: Array<{
+    tenantId: string;
+    clinicId: string;
+    contentSha256: string;
+  }>;
+}
+
+export type StageWesternKnowledgeResult =
+  | {
+      ok: true;
+      release: KnowledgeReferenceReleaseRecord;
+      drugs: KnowledgeReferenceDrugRecord[];
+      audit: KnowledgeIngestionAuditRecord;
+    }
+  | {
+      ok: false;
+      code: KnowledgeWesternIngestionFailureCode;
+      message: string;
+      audit: KnowledgeIngestionAuditRecord;
+    };
+
+function failed(
+  command: StageWesternKnowledgeCommand,
+  code: KnowledgeWesternIngestionFailureCode,
+  message: string,
+  extras?: { contentSha256?: string; rowCount?: number },
+): StageWesternKnowledgeResult {
+  return {
+    ok: false,
+    code,
+    message,
+    audit: {
+      id: command.auditId,
+      tenantId: command.tenantId ?? "",
+      clinicId: command.clinicId ?? "",
+      eventType: "KNOWLEDGE_RELEASE_IMPORT_FAILED",
+      releaseId: null,
+      actorId: command.actorId,
+      actorRole: command.actorRole,
+      correlationId: command.correlationId,
+      datasetId: command.datasetId,
+      contentSha256: extras?.contentSha256 ?? null,
+      rowCount: extras?.rowCount ?? 0,
+      failureCode: code,
+      recordedAt: command.importedAt,
+    },
+  };
+}
+
+function identityFields(drug: WesternKnowledgeDrugInput) {
+  return {
+    drugType: drug.drugType,
+    genericName: drug.genericName.trim(),
+    pinyin: drug.pinyin ?? null,
+    aliases: drug.aliases ?? null,
+    approvalNumber: drug.approvalNumber ?? null,
+    atcCode: drug.atcCode ?? null,
+    nedlCode: drug.nedlCode ?? null,
+    dosageForm: drug.dosageForm ?? null,
+    strength: drug.strength ?? null,
+    manufacturer: drug.manufacturer ?? null,
+    dataSource: drug.dataSource,
+  };
+}
+
+export function hashWesternKnowledgeContent(input: {
+  datasetId: string;
+  sourceKind: string;
+  licenseKind: string;
+  drugs: WesternKnowledgeDrugInput[];
+}): string {
+  return hashCanonicalJson({
+    datasetId: input.datasetId,
+    sourceKind: input.sourceKind,
+    licenseKind: input.licenseKind,
+    drugs: input.drugs
+      .map(identityFields)
+      .sort((left, right) =>
+        left.genericName.localeCompare(right.genericName, "zh"),
+      ),
+  });
+}
+
+export function stageWesternKnowledgeRelease(
+  command: StageWesternKnowledgeCommand,
+): StageWesternKnowledgeResult {
+  if (command.liveNmpa || command.liveNedlPdf || command.githubClone) {
+    return failed(
+      command,
+      "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
+      westernKnowledgeIngestionCopy.liveRefused,
+    );
+  }
+
+  if (
+    command.requestedReviewStatus &&
+    command.requestedReviewStatus !== "DRAFT"
+  ) {
+    return failed(
+      command,
+      "KNOWLEDGE_REVIEW_NOT_AUTHORIZED",
+      westernKnowledgeIngestionCopy.draftOnly,
+    );
+  }
+
+  if (
+    command.requestedReleaseStatus &&
+    command.requestedReleaseStatus !== "STAGED"
+  ) {
+    return failed(
+      command,
+      "KNOWLEDGE_ACTIVATION_NOT_AUTHORIZED",
+      westernKnowledgeIngestionCopy.draftOnly,
+    );
+  }
+
+  const scope = evaluateKnowledgeReleaseScope({
+    ...(command.tenantId ? { tenantId: command.tenantId } : {}),
+    ...(command.clinicId ? { clinicId: command.clinicId } : {}),
+    visibility: command.visibility ?? "CLINIC_SCOPED",
+    sourceKind: command.sourceKind,
+  });
+  if (!scope.ok) {
+    return failed(
+      command,
+      scope.code as KnowledgeWesternIngestionFailureCode,
+      scope.message,
+    );
+  }
+
+  const tenantId = command.tenantId;
+  const clinicId = command.clinicId;
+  if (!tenantId || !clinicId) {
+    return failed(
+      command,
+      "KNOWLEDGE_SCOPE_REQUIRED",
+      "知识发布批次必须绑定 tenant_id 与 clinic_id，不得使用空隔离。",
+    );
+  }
+
+  if (command.drugs.length === 0) {
+    return failed(command, "KNOWLEDGE_EMPTY_RELEASE", "西药导入批次不得为空。");
+  }
+
+  for (const drug of command.drugs) {
+    const child = evaluateKnowledgeChildScope({
+      release: { tenantId, clinicId },
+      tenantId,
+      clinicId,
+    });
+    if (!child.ok) {
+      return failed(
+        command,
+        child.code as KnowledgeWesternIngestionFailureCode,
+        child.message,
+      );
+    }
+    if (!drug.genericName?.trim()) {
+      return failed(command, "KNOWLEDGE_ROW_INVALID", "药品通用名不得为空。");
+    }
+    if (drug.drugType === "TCM_HERB") {
+      return failed(
+        command,
+        "KNOWLEDGE_TCM_HERB_NOT_IN_WP21",
+        "中药饮片导入属于工作包 2.2，本切片不得写入。",
+      );
+    }
+    if (
+      !westernKnowledgeDrugTypes.includes(
+        drug.drugType as WesternKnowledgeDrugType,
+      )
+    ) {
+      return failed(
+        command,
+        "KNOWLEDGE_ROW_INVALID",
+        "本切片只接受 WESTERN 或 TCM_PATENT 身份行。",
+      );
+    }
+    if (
+      !westernKnowledgeDataSources.includes(
+        drug.dataSource as WesternKnowledgeDataSource,
+      )
+    ) {
+      return failed(
+        command,
+        "KNOWLEDGE_ROW_INVALID",
+        "本切片只接受合成/夹具数据源，不得把 live 采集标成已导入。",
+      );
+    }
+    if (drug.indications?.trim() || drug.labelProse?.trim()) {
+      return failed(
+        command,
+        "KNOWLEDGE_COPYRIGHTED_PROSE_FORBIDDEN",
+        "本切片只导入身份字段，不得写入说明书或版权正文。",
+      );
+    }
+  }
+
+  const contentSha256 = hashWesternKnowledgeContent({
+    datasetId: command.datasetId,
+    sourceKind: command.sourceKind,
+    licenseKind: command.licenseKind,
+    drugs: command.drugs,
+  });
+  const uniqueness = evaluateKnowledgeContentUniqueness({
+    existing: command.existingContent,
+    next: {
+      tenantId,
+      clinicId,
+      contentSha256,
+    },
+  });
+  if (!uniqueness.ok) {
+    return failed(
+      command,
+      uniqueness.code as KnowledgeWesternIngestionFailureCode,
+      uniqueness.message,
+      { contentSha256, rowCount: command.drugs.length },
+    );
+  }
+
+  const release: KnowledgeReferenceReleaseRecord = {
+    id: command.releaseId,
+    tenantId,
+    clinicId,
+    datasetId: command.datasetId,
+    sourceKind: command.sourceKind,
+    title: command.title,
+    publisher: command.publisher,
+    versionLabel: command.versionLabel,
+    licenseKind: command.licenseKind,
+    sourceUrl: command.sourceUrl ?? null,
+    sourceRevision: command.sourceRevision ?? null,
+    contentSha256,
+    rowCount: command.drugs.length,
+    status: "STAGED",
+    reviewStatus: "DRAFT",
+    importedBy: command.actorId,
+    importedAt: command.importedAt,
+    isPatientRecord: false,
+  };
+  const drugs: KnowledgeReferenceDrugRecord[] = command.drugs.map((drug) => ({
+    id: drug.id,
+    releaseId: command.releaseId,
+    tenantId,
+    clinicId,
+    drugType: drug.drugType as WesternKnowledgeDrugType,
+    genericName: drug.genericName.trim(),
+    pinyin: drug.pinyin ?? null,
+    aliases: drug.aliases ?? null,
+    approvalNumber: drug.approvalNumber ?? null,
+    atcCode: drug.atcCode ?? null,
+    nedlCode: drug.nedlCode ?? null,
+    dosageForm: drug.dosageForm ?? null,
+    strength: drug.strength ?? null,
+    manufacturer: drug.manufacturer ?? null,
+    dataSource: drug.dataSource as WesternKnowledgeDataSource,
+    reviewStatus: "DRAFT",
+    isPatientRecord: false,
+  }));
+
+  return {
+    ok: true,
+    release,
+    drugs,
+    audit: {
+      id: command.auditId,
+      tenantId,
+      clinicId,
+      eventType: "KNOWLEDGE_RELEASE_IMPORTED",
+      releaseId: command.releaseId,
+      actorId: command.actorId,
+      actorRole: command.actorRole,
+      correlationId: command.correlationId,
+      datasetId: command.datasetId,
+      contentSha256,
+      rowCount: drugs.length,
+      failureCode: null,
+      recordedAt: command.importedAt,
+    },
+  };
+}

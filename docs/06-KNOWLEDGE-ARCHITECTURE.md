@@ -34,7 +34,9 @@ P0 使用 PostgreSQL + pgvector + 对象存储，采用 metadata filter、关键
 
 ## 用药知识参考目录（Phase 1 基础设施）
 
-状态：`DRAFT` 表结构已建，表为空。不是知识库已填充，不是 L4，不是生产启用。
+状态：`DRAFT` 表结构已建。WP-2.1 只提供合成 NEDL/NMPA/yuanyanyao 身份夹具的
+DRAFT/STAGED 导入路径，不是 794 种基药已入库，不是 live NMPA，不是 GitHub
+克隆正文，不是 L4，不是生产启用。
 
 Integration 迁移 `0048_knowledge_reference_catalog.sql` 增加平台知识参考层：
 

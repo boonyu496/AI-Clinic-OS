@@ -1,7 +1,9 @@
 # Knowledge ingestion tools
 
-Phase 1 scaffold for clinic knowledge **reference** data. This directory is not
-the Knowledge Engine runtime, not a patient record, and not an L4 recommender.
+Phase 1 scaffold plus Phase 2 WP-2.1 fixture staging for clinic knowledge
+**reference** data. This directory is not the Knowledge Engine runtime, not a
+patient record, and not an L4 recommender. WP-2.1 does not load 794 official
+NEDL rows, live NMPA product pages, or GitHub clone bodies.
 
 Owner decisions recorded 2026-09-16:
 
@@ -33,6 +35,7 @@ tools/knowledge-ingestion/
 ├── scripts/
 │   ├── scrape_nmpa.py           # public NMPA query collector (dry-run default)
 │   ├── import_github.py         # clone/record GitHub sources (no clone default)
+│   ├── import_western_reference.py  # WP-2.1 NEDL/NMPA/yuanyanyao identity merge
 │   └── build_safety_rules.py    # pointer to the first-party TCM pack
 └── data/                        # git-ignored raw downloads
 ```
@@ -41,6 +44,7 @@ tools/knowledge-ingestion/
 
 ```bash
 python tools/knowledge-ingestion/scripts/scrape_nmpa.py
+python tools/knowledge-ingestion/scripts/import_western_reference.py
 python tools/knowledge-ingestion/scripts/import_github.py --list
 python tools/knowledge-ingestion/scripts/build_safety_rules.py
 python tools/knowledge-ingestion/scripts/test_ingestion_scaffold.py
@@ -51,7 +55,11 @@ offline/dry-run against `fixtures/nmpa-public-sample.json`. Delay defaults to
 2 seconds. HTTP 403/412/429 stops the run.
 
 GitHub clone requires `--clone` and writes into `data/raw/github/` which is
-git-ignored. Import into Postgres is Phase 2.
+git-ignored. WP-2.1 `import_western_reference.py` merges synthetic NEDL/NMPA/
+yuanyanyao identity fixtures into a DRAFT/STAGED payload. Live NEDL PDF, live
+NMPA product extract, and yuanyanyao clone flags fail closed. Domain staging
+lives in Integration and still requires tenant/clinic scope; rows stay DRAFT.
+WP-2.2 TCM import and WP-2.3 doctor review UI are not in this slice.
 
 ## Safety rule source of truth
 

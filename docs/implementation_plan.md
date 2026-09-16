@@ -910,8 +910,12 @@ integrated_clinic:
 ```text
 工作包 2.1：西药知识导入
   - 基本药物目录 794 种 → drug_catalog
+    （当前软件切片：合成 NEDL 夹具身份行 → knowledge_reference_drug，DRAFT/STAGED；
+     不是 794 种官方目录已入库）
   - NMPA 药品注册信息采集（先采集基药范围）
+    （当前软件切片：与 NMPA 公开字段夹具按通用名合并；live 产品页仍拒绝）
   - yuanyanyao 药品说明书导入（有结构化的品种）
+    （当前软件切片：身份字段夹具，不复制说明书正文，不 clone GitHub）
 
 工作包 2.2：中医知识导入
   - tcm-db SQLite → drug_catalog (中药) + tcm_formula (方剂)

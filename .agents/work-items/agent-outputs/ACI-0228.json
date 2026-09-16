@@ -1,0 +1,40 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0228",
+  "implementation_principal": "cursor@host",
+  "status": "AWAITING_VALIDATION",
+  "candidate_summary": "Knowledge Phase 2 WP-2.1 stages synthetic NEDL/NMPA/yuanyanyao identity fixtures as DRAFT/STAGED clinic-scoped reference rows. Isolated from shared dirty tree. Not 794 official rows, not live NMPA, not GitHub clone, not L4.",
+  "base_sha": "e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12",
+  "previous_candidate_sha": "60ff8703d5aafd07d50c84afb74a81d4858c6424",
+  "changed_paths": [
+    ".agents/work-items/ACI-0228.json",
+    ".agents/work-items/agent-outputs/ACI-0228.json",
+    ".agents/work-items/approvals/ACI-0228-owner-execution-authorization.json",
+    ".agents/work-items/handoffs/ACI-0228.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/human-gates/ACI-0228-owner-execution-authorization.json",
+    ".agents/work-items/task-requests/ACI-0228.json",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/implementation_plan.md",
+    "services/integration/src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts",
+    "services/integration/src/database/knowledge-reference-catalog-repository.test.ts",
+    "services/integration/src/database/knowledge-reference-catalog-repository.ts",
+    "services/integration/src/domain/knowledge-western-ingestion.test.ts",
+    "services/integration/src/domain/knowledge-western-ingestion.ts",
+    "services/integration/src/ports/knowledge-reference-catalog-repository.ts",
+    "tools/knowledge-ingestion/README.md",
+    "tools/knowledge-ingestion/fixtures/nedl-sample.json",
+    "tools/knowledge-ingestion/fixtures/yuanyanyao-sample.json",
+    "tools/knowledge-ingestion/scripts/import_western_reference.py",
+    "tools/knowledge-ingestion/scripts/test_ingestion_scaffold.py"
+  ],
+  "verification_commands": [
+    "python tools/knowledge-ingestion/scripts/test_ingestion_scaffold.py",
+    "eslint WP-2.1 TypeScript files",
+    "prettier --check WP-2.1 md/json/ts",
+    "git diff --check 60ff870",
+    "vitest run knowledge-western-ingestion and knowledge-reference-catalog-repository tests",
+    "tsc --noEmit"
+  ],
+  "integrity_sha256": "82655a58444f77a007c0f0c18b36dc48470386bf122fb22bc3d276a16749433f"
+}
