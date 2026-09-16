@@ -331,7 +331,9 @@ describe("evaluateTcmPrescriptionSafety", () => {
 
   it("rejects zero, negative, and non-decimal doses in the input schema", () => {
     expect(() =>
-      tcmPrescriptionSafetyInputSchema.parse(input({ herbs: [herb("line-1", "chansu", "蟾酥", "0")] })),
+      tcmPrescriptionSafetyInputSchema.parse(
+        input({ herbs: [herb("line-1", "chansu", "蟾酥", "0")] }),
+      ),
     ).toThrow();
     expect(() =>
       tcmPrescriptionSafetyInputSchema.parse(
@@ -406,7 +408,12 @@ describe("TCM rule pack integrity", () => {
       ...syntheticPayload,
       herbDoseRanges: [
         ...syntheticPayload.herbDoseRanges,
-        { herbCode: "guangui", minDoseG: "1", maxDoseG: "10", unit: "g" as const },
+        {
+          herbCode: "guangui",
+          minDoseG: "1",
+          maxDoseG: "10",
+          unit: "g" as const,
+        },
       ],
       herbFamilyApplicability: syntheticPayload.herbFamilyApplicability.map(
         (row) =>

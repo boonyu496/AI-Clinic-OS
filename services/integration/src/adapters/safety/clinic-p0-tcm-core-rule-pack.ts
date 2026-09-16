@@ -348,8 +348,7 @@ export function loadCandidateClinicP0TcmCoreRulePack(options?: {
     );
   }
   const parsed = parseValidatedTcmSafetyRulePack(raw);
-  const expected =
-    options?.expectedContentHash ?? clinicP0TcmCoreV1ContentHash;
+  const expected = options?.expectedContentHash ?? clinicP0TcmCoreV1ContentHash;
   if (parsed.contentHash !== expected) {
     throw new TcmSafetyRulePackIntegrityError(
       "中药安全规则候选包内容哈希与候选指纹不符，已拒绝加载。",

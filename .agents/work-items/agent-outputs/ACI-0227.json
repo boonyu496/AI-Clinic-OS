@@ -3,23 +3,31 @@
   "work_item_id": "ACI-0227",
   "implementation_principal": "cursor@host",
   "status": "AWAITING_VALIDATION",
-  "candidate_summary": "Knowledge Phase 1 remediates r2 B1-B4: WorkItem schema-compliant, clinic-scoped 0048 only, no enableable public tenant branch, Task handoff changelog restored. Isolated from shared dirty tree.",
+  "candidate_summary": "Knowledge Phase 1 remediates r3 C1: Prettier and diff --check formatting only; hashes refreshed. Isolated from shared dirty tree.",
   "base_sha": "e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12",
-  "previous_candidate_sha": "7faaa079fe5c92be73ecf442553e79b8f9a21034",
+  "previous_candidate_sha": "35ac505c3cbde190a7487d7fa4b7a7880da13dc8",
   "changed_paths": [
     ".agents/work-items/ACI-0227.json",
     ".agents/work-items/agent-outputs/ACI-0227.json",
     ".agents/work-items/handoffs/ACI-0227.md",
-    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
-    "services/integration/migrations/0048_knowledge_reference_catalog.sql",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/task-requests/ACI-0227.json",
+    "AI-HANDOFF.md",
+    "docs/README.md",
+    "docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
+    "docs/implementation_plan.md",
+    "services/integration/src/adapters/safety/clinic-p0-tcm-core-rule-pack.ts",
+    "services/integration/src/domain/clinical-safety-regression.suite.test.ts",
     "services/integration/src/domain/knowledge-reference-scope.ts",
-    "services/integration/src/domain/knowledge-reference-scope.test.ts"
+    "services/integration/src/domain/tcm-prescription-safety.test.ts",
+    "services/integration/src/domain/tcm-prescription-safety.ts",
+    "tools/knowledge-ingestion/schemas/drug-catalog.schema.json"
   ],
   "verification_commands": [
-    "corepack pnpm exec vitest run src/domain/knowledge-reference-scope.test.ts src/domain/tcm-prescription-safety.test.ts src/adapters/safety/clinic-p0-tcm-core-rule-pack.test.ts src/domain/clinical-safety-regression.suite.test.ts src/database/migration-numbering.test.ts",
-    "corepack pnpm exec tsc --noEmit",
-    "python tools/knowledge-ingestion/scripts/test_ingestion_scaffold.py",
-    "node .agents/scripts/check-handoffs.mjs"
+    "corepack pnpm exec prettier --check <candidate md/json/ts>",
+    "git diff --check e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12",
+    "corepack pnpm exec vitest run src/domain/tcm-prescription-safety.test.ts src/adapters/safety/clinic-p0-tcm-core-rule-pack.test.ts src/domain/knowledge-reference-scope.test.ts src/domain/clinical-safety-regression.suite.test.ts src/database/migration-numbering.test.ts",
+    "corepack pnpm exec tsc --noEmit"
   ],
-  "integrity_sha256": "2fad38afc7cc75f7172101dc9f14bd9e335e90a1eb1457dca68ca7adbddbd3fd"
+  "integrity_sha256": "555f6c4afbdd1578051f8c232cb247a990220d6b278242fd59c80f4149d0181f"
 }

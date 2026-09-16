@@ -43,7 +43,7 @@
     {
       "kind": "spec",
       "uri": "repo://docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
-      "integrity_sha256": "bb8c6d50e4a05dd46c2bf39ee2bd3680f64bf366f27a92027b3c94a55dc3655e",
+      "integrity_sha256": "5e33a114a9aa8aacd3024cc217225bfeabbbfdf75b57b116a9eef1e1ea476ff1",
       "classification": "NO_PATIENT_DATA"
     }
   ],
@@ -105,7 +105,7 @@
     {
       "kind": "spec",
       "uri": "repo://docs/implementation_plan.md",
-      "integrity_sha256": "990fa5d69768be6249a375427fab8d2518fa01489adb33ce46805adcb1d45d1e",
+      "integrity_sha256": "e6dfc52adbbe137f637bb0a60af805e8bfe76e7f3ae1c51cbfff3ed8ccdc4281",
       "classification": "NO_PATIENT_DATA"
     }
   ],
@@ -124,5 +124,5 @@
     "ADR-035 仍为 Proposed，无 L4 路由"
   ],
   "fallback": "规则包缺失、哈希不符、适用性未写入或患者上下文不足时必须 ABSTAINED/BLOCKED，保持手工知情签方路径可用，不得猜测通过。",
-  "integrity_sha256": "65fc7d0005571d4383952e7f3906beb645b5678e7075d08900345c78d521c0b8"
+  "integrity_sha256": "407ad235d32808af16f0afc655584d512d6e97b760c83f2fe7b603db017c988c"
 }

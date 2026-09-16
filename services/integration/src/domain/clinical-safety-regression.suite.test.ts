@@ -535,7 +535,12 @@ describe("fixed TCM clinical-safety regression", () => {
         actorQualification: "PHYSICIAN",
         pregnancyLactation: "NOT_PREGNANT_OR_LACTATING",
         herbs: [
-          { lineId: "a", herbCode: "maqianzi", herbName: "马钱子", amountG: "2" },
+          {
+            lineId: "a",
+            herbCode: "maqianzi",
+            herbName: "马钱子",
+            amountG: "2",
+          },
         ],
       },
       tcmPack,

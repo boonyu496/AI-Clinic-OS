@@ -9,8 +9,7 @@ export interface KnowledgeScope {
 }
 
 export type KnowledgeScopeDecision =
-  | { ok: true }
-  | { ok: false; code: string; message: string };
+  { ok: true } | { ok: false; code: string; message: string };
 
 function rejected(code: string, message: string): KnowledgeScopeDecision {
   return { ok: false, code, message };
@@ -22,10 +21,7 @@ export function evaluateKnowledgeReleaseScope(input: {
   visibility?: string;
   sourceKind?: string;
 }): KnowledgeScopeDecision {
-  if (
-    input.visibility !== undefined &&
-    input.visibility !== "CLINIC_SCOPED"
-  ) {
+  if (input.visibility !== undefined && input.visibility !== "CLINIC_SCOPED") {
     return rejected(
       "KNOWLEDGE_PUBLIC_MODEL_NOT_AUTHORIZED",
       "平台公共知识租户模型尚未被接受的 ADR 授权，本切片不得启用、发布或跨诊所消费。",
@@ -71,7 +67,12 @@ export function evaluateKnowledgeDatasetUniqueness(input: {
     datasetId: string;
     status: string;
   }>;
-  next: { tenantId: string; clinicId: string; datasetId: string; status: string };
+  next: {
+    tenantId: string;
+    clinicId: string;
+    datasetId: string;
+    status: string;
+  };
 }): KnowledgeScopeDecision {
   if (input.next.status !== "ACTIVE") return { ok: true };
   const conflict = input.existing.some(

@@ -3,7 +3,13 @@
   "title": "KnowledgeReferenceDrug",
   "type": "object",
   "additionalProperties": false,
-  "required": ["drugType", "genericName", "dataSource", "reviewStatus", "licenseKind"],
+  "required": [
+    "drugType",
+    "genericName",
+    "dataSource",
+    "reviewStatus",
+    "licenseKind"
+  ],
   "properties": {
     "drugType": { "enum": ["WESTERN", "TCM_PATENT", "TCM_HERB"] },
     "genericName": { "type": "string", "minLength": 1, "maxLength": 256 },

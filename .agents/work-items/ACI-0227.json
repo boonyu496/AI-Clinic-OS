@@ -59,11 +59,11 @@
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0227.json",
-    "integrity_sha256": "7a8b0ced960049fe6d0621cbeac98ae14b9848bc7d16a2746db13c9c0d05692d"
+    "integrity_sha256": "d034ef17e890feb0218610b22aef07349eef8bb17908c013c7c959c25783d708"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0227.json",
-    "integrity_sha256": "c4dd2e3df757afb671a0409b7bb2d76a14d51c10b51634797deed6523f5385f8"
+    "integrity_sha256": "16e29ce12b4f79607314acecc2a9e9b7bbb5b9227bc7ee25ec98f56092b62752"
   },
-  "integrity_sha256": "c83b4c35a8dc3467afd3d4806a815797baa9add22900e8c65577fdcda5db4ff8"
+  "integrity_sha256": "4c7e54e88cf13fe8a7148a4e658f54c4ba5a3eb835577eefa9adae7b2e9615e0"
 }

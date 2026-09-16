@@ -13,7 +13,7 @@
 | [05-INTEGRATION-CONTRACT.md](./05-INTEGRATION-CONTRACT.md)                                               | BASELINE   | 同步信封、幂等与失败语义                                                         |
 | [06-KNOWLEDGE-ARCHITECTURE.md](./06-KNOWLEDGE-ARCHITECTURE.md)                                           | BASELINE   | 知识域隔离与摄取边界                                                             |
 | [07-AI-CLINICAL-SAFETY.md](./07-AI-CLINICAL-SAFETY.md)                                                   | BASELINE   | AI 行为红线                                                                      |
-| [implementation_plan.md](./implementation_plan.md)                                                       | DRAFT      | 用药知识数据源与 Phase 1–4 计划；不是 L4 已授权，不是知识库已填充                 |
+| [implementation_plan.md](./implementation_plan.md)                                                       | DRAFT      | 用药知识数据源与 Phase 1–4 计划；不是 L4 已授权，不是知识库已填充                |
 | [08-EVIDENCE-POLICY.md](./08-EVIDENCE-POLICY.md)                                                         | BASELINE   | 证据可追溯规则                                                                   |
 | [09-RBAC-PERMISSIONS.md](./09-RBAC-PERMISSIONS.md)                                                       | BASELINE   | Stage 02 服务端权限基线                                                          |
 | [10-AUDIT-SPEC.md](./10-AUDIT-SPEC.md)                                                                   | BASELINE   | 审计事件最小字段                                                                 |

@@ -90,7 +90,8 @@ const herbDoseRangeSchema = z
   })
   .refine(
     (rule) =>
-      rule.minDoseG === undefined || Number(rule.minDoseG) <= Number(rule.maxDoseG),
+      rule.minDoseG === undefined ||
+      Number(rule.minDoseG) <= Number(rule.maxDoseG),
     "中药剂量规则下限不得大于上限。",
   );
 
@@ -232,9 +233,7 @@ function notCovered(kind: TcmSafetyCheckKind): TcmSafetyFinding {
   });
 }
 
-function overallOutcome(
-  findings: TcmSafetyFinding[],
-): TcmSafetyOverallOutcome {
+function overallOutcome(findings: TcmSafetyFinding[]): TcmSafetyOverallOutcome {
   if (findings.some((item) => item.outcome === "BLOCK")) return "BLOCKED";
   if (findings.some((item) => item.outcome === "ABSTAIN")) return "ABSTAINED";
   return "PASS";
@@ -257,10 +256,7 @@ function resolveGroupCanonical(
   return herbCode;
 }
 
-function sameSubstanceCode(
-  herbCode: string,
-  pack: TcmSafetyRulePack,
-): string {
+function sameSubstanceCode(herbCode: string, pack: TcmSafetyRulePack): string {
   return resolveGroupCanonical(herbCode, pack.sameSubstanceAliasGroups);
 }
 
@@ -271,10 +267,7 @@ function incompatibilityCode(
   return resolveGroupCanonical(herbCode, pack.incompatibilityIdentityGroups);
 }
 
-function applicabilityFor(
-  herbCode: string,
-  pack: TcmSafetyRulePack,
-) {
+function applicabilityFor(herbCode: string, pack: TcmSafetyRulePack) {
   const exact = pack.herbFamilyApplicability.find(
     (row) => row.herbCode === herbCode,
   );
@@ -383,7 +376,10 @@ function assertApplicabilityConsistency(pack: TcmSafetyRulePack): void {
   }
 
   for (const group of pack.sameSubstanceAliasGroups) {
-    const members = [group.canonicalCode, ...group.aliases.map((item) => item.herbCode)];
+    const members = [
+      group.canonicalCode,
+      ...group.aliases.map((item) => item.herbCode),
+    ];
     const rows = members.map((code) =>
       pack.herbFamilyApplicability.find((row) => row.herbCode === code),
     );
