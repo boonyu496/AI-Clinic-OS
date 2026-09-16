@@ -16,6 +16,7 @@
 | [08-EVIDENCE-POLICY.md](./08-EVIDENCE-POLICY.md)                                                         | BASELINE   | 证据可追溯规则                                                                   |
 | [09-RBAC-PERMISSIONS.md](./09-RBAC-PERMISSIONS.md)                                                       | BASELINE   | Stage 02 服务端权限基线                                                          |
 | [10-AUDIT-SPEC.md](./10-AUDIT-SPEC.md)                                                                   | BASELINE   | 审计事件最小字段                                                                 |
+| [ADR-034 远程 H5 临床录音采集](./adr/ADR-034-REMOTE-H5-CLINICAL-SCRIBE-CAPTURE.md)                       | DRAFT      | ACI-0226 已授权实施；候选须 exact SHA 独立复核与 Android Edge 真机验收           |
 | [15-DEPLOYMENT.md](./15-DEPLOYMENT.md)                                                                   | DRAFT      | 本地开发与未来部署边界                                                           |
 | [15-SYNTHETIC-CLOUD-TEST-HOSTS.md](./15-SYNTHETIC-CLOUD-TEST-HOSTS.md)                                   | DRAFT      | 两台合成测试云主机登录/维护入口；不是生产                                        |
 | [16-TEST-STRATEGY.md](./16-TEST-STRATEGY.md)                                                             | BASELINE   | 分层测试与安全回归                                                               |
@@ -41,20 +42,19 @@
 
 ## 所有者指定的融合版 V2 全量 UI 还原
 
-| 文档                                                              | 状态    | 说明                                                                                                                      |
-| ----------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------- |
-| [Cursor 融合版 V2 执行规范](../CURSOR-FIGMA-V2-EXECUTION-SPEC.md) | PLANNED | 2026-09-14 所有者指定全部员工端 UI 还原；设计读取、真实功能保留、逐屏验收、独立复核与预览站发布契约，不是已实现或发布证明 |
-| [融合版 V2 覆盖台账](./governance/FIGMA-V2-COVERAGE.csv)          | DRAFT   | 00～43 双向映射；节点属性未全部实读；不得把盘点条目数当已完成页面数                       |
-| [融合版 V2 设计快照](./governance/FIGMA-V2-DESIGN-SNAPSHOT.md)     | DRAFT   | 本轮实际读取证据；Figma 版本 ID 未取得；04 截图哈希已记录                         |
-| [融合版 V2 运行时清单](./governance/FIGMA-V2-RUNTIME-INVENTORY.md) | DRAFT   | 员工端路由/导航/对话框/认证状态盘点；不是视觉验收                                 |
-| [融合版 V2 能力缺口](./governance/FIGMA-V2-GAPS.md)               | DRAFT   | 设计有而能力缺、第三方边界与读取阻塞；不得与样式未完成混为一谈                   |
+| 文档                                                               | 状态    | 说明                                                                                                                      |
+| ------------------------------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------- |
+| [Cursor 融合版 V2 执行规范](../CURSOR-FIGMA-V2-EXECUTION-SPEC.md)  | PLANNED | 2026-09-14 所有者指定全部员工端 UI 还原；设计读取、真实功能保留、逐屏验收、独立复核与预览站发布契约，不是已实现或发布证明 |
+| [融合版 V2 覆盖台账](./governance/FIGMA-V2-COVERAGE.csv)           | DRAFT   | 00～43 双向映射；节点属性未全部实读；不得把盘点条目数当已完成页面数                                                       |
+| [融合版 V2 设计快照](./governance/FIGMA-V2-DESIGN-SNAPSHOT.md)     | DRAFT   | 本轮实际读取证据；Figma 版本 ID 未取得；04 截图哈希已记录                                                                 |
+| [融合版 V2 运行时清单](./governance/FIGMA-V2-RUNTIME-INVENTORY.md) | DRAFT   | 员工端路由/导航/对话框/认证状态盘点；不是视觉验收                                                                         |
+| [融合版 V2 能力缺口](./governance/FIGMA-V2-GAPS.md)                | DRAFT   | 设计有而能力缺、第三方边界与读取阻塞；不得与样式未完成混为一谈                                                            |
 
 Doctor Workspace、TCM、Pharmacy、Patient MiniApp 的详细产品规格会在对应 P0/P1 切片开始前创建，避免先写无实现约束的空文档。
 
 ## 医生工作台优化设计输入
 
-| 文档 | 状态 | 说明 |
-| --- | --- | --- |
-| [医生工作台 UI、接诊动线与处方简化优化方案](./29-DOCTOR-WORKSPACE-UX-OPTIMIZATION-PLAN.md) | DRAFT | 2026-09-14 所有者要求的竞品与当前代码研究；U0～U5 执行切片、数据/签署一致性、处方发药分区和验收矩阵；不是实施或发布证明，不覆盖现行临床门禁与 V2 设计来源 |
-| [医生工作台临床实操走查与病历处方一体化重构方案](./30-DOCTOR-WORKSPACE-CLINICAL-WALKTHROUGH-AND-UX-REVISION.md) | DRAFT | 2026-09-15 医生视角全流程实测走查；SOAP Tab 割裂/处方孤岛深度剖析、黄金双栏一体化重构布局与极速开方设计 |
-
+| 文档                                                                                                            | 状态  | 说明                                                                                                                                                      |
+| --------------------------------------------------------------------------------------------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [医生工作台 UI、接诊动线与处方简化优化方案](./29-DOCTOR-WORKSPACE-UX-OPTIMIZATION-PLAN.md)                      | DRAFT | 2026-09-14 所有者要求的竞品与当前代码研究；U0～U5 执行切片、数据/签署一致性、处方发药分区和验收矩阵；不是实施或发布证明，不覆盖现行临床门禁与 V2 设计来源 |
+| [医生工作台临床实操走查与病历处方一体化重构方案](./30-DOCTOR-WORKSPACE-CLINICAL-WALKTHROUGH-AND-UX-REVISION.md) | DRAFT | 2026-09-15 医生视角全流程实测走查；SOAP Tab 割裂/处方孤岛深度剖析、黄金双栏一体化重构布局与极速开方设计                                                   |

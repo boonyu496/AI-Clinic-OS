@@ -6,17 +6,41 @@ export interface ScribeWorkingNoteFacts {
 }
 
 export function scribeFieldLabel(field: string): string {
-  if (field === "CHIEF_COMPLAINT") return "主诉";
-  if (field === "EXAM") return "查体";
-  return field;
+  return (
+    (
+      {
+        CHIEF_COMPLAINT: "主诉",
+        HISTORY_OF_PRESENT_ILLNESS: "现病史",
+        PAST_MEDICAL_HISTORY: "既往史",
+        ALLERGY: "过敏史",
+        MEDICATION_HISTORY: "用药史",
+        EXAM: "查体",
+      } as Record<string, string>
+    )[field] ?? field
+  );
 }
 
 export function scribeWorkingFactsFromDraft(
   draft: ClinicalScribeNoteDraft,
 ): ScribeWorkingNoteFacts {
-  const subjective = draft.fields
-    .find((field) => field.field === "CHIEF_COMPLAINT")
-    ?.text.trim();
+  const subjectiveFields = draft.fields.filter((field) =>
+    [
+      "CHIEF_COMPLAINT",
+      "HISTORY_OF_PRESENT_ILLNESS",
+      "PAST_MEDICAL_HISTORY",
+      "ALLERGY",
+      "MEDICATION_HISTORY",
+    ].includes(field.field),
+  );
+  const subjective =
+    subjectiveFields.length === 1 &&
+    subjectiveFields[0]?.field === "CHIEF_COMPLAINT"
+      ? subjectiveFields[0].text.trim()
+      : subjectiveFields
+          .map(
+            (field) => `${scribeFieldLabel(field.field)}：${field.text.trim()}`,
+          )
+          .join("\n");
   const objective = draft.fields
     .find((field) => field.field === "EXAM")
     ?.text.trim();
@@ -50,7 +74,8 @@ export function mergeScribeFactsIntoNote(
   return {
     subjective,
     objective,
-    changed: subjective !== current.subjective || objective !== current.objective,
+    changed:
+      subjective !== current.subjective || objective !== current.objective,
     filledFromScribe,
   };
 }

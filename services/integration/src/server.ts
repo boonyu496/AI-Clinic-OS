@@ -47,6 +47,7 @@ import { AuditedPrincipalResolver } from "./adapters/construction/audited-princi
 import { selectRuntimeResolver } from "./runtime-resolver-selection.js";
 import { PostgresPlatformClinicRegistry } from "./database/platform-clinic-registry.js";
 import { PostgresClinicalScribeRepository } from "./database/clinical-scribe-repository.js";
+import { PostgresClinicalScribeCaptureRepository } from "./database/clinical-scribe-capture-repository.js";
 import { PostgresClinicalScribeTranscriptRepository } from "./database/clinical-scribe-transcript-repository.js";
 import { PostgresClinicalScribeAudioStorage } from "./database/clinical-scribe-audio-storage.js";
 import { CustodiedClinicalScribeProviderRuntime } from "./application/clinical-scribe-provider-runtime.js";
@@ -110,6 +111,13 @@ const platformClinicRegistry = databaseDependencies
 const clinicalScribeRepository = databaseDependencies
   ? new PostgresClinicalScribeRepository(databaseDependencies.database)
   : undefined;
+const clinicalScribeCaptureRepository =
+  databaseDependencies && environment.SCRIBE_AUDIO_ENCRYPTION_KEY_HEX
+    ? new PostgresClinicalScribeCaptureRepository(
+        databaseDependencies.database,
+        environment.SCRIBE_AUDIO_ENCRYPTION_KEY_HEX,
+      )
+    : undefined;
 const clinicalScribeTranscriptRepository = databaseDependencies
   ? new PostgresClinicalScribeTranscriptRepository(
       databaseDependencies.database,
@@ -417,6 +425,9 @@ const app = buildApp({
       }
     : {}),
   ...(clinicalScribeRepository ? { clinicalScribeRepository } : {}),
+  ...(clinicalScribeCaptureRepository
+    ? { clinicalScribeCaptureRepository }
+    : {}),
   ...(clinicalScribeTranscriptRepository
     ? { clinicalScribeTranscriptRepository }
     : {}),

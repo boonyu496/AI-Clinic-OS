@@ -376,6 +376,37 @@ describe("StaffAuthShell", () => {
     );
   });
 
+  it("restores an authenticated doctor directly into the dedicated capture page", async () => {
+    window.history.replaceState({}, "", "/scribe-capture");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.endsWith("/v1/staff-identity/sessions/current")) {
+          return Promise.resolve(
+            jsonResponse({
+              data: {
+                sessionId: "session-1",
+                status: "ACTIVE",
+                workspaceRole: "DOCTOR",
+                tenantId: "tenant-a",
+                clinicId: "clinic-a",
+              },
+            }),
+          );
+        }
+        return Promise.resolve(appBackgroundResponse(url));
+      }),
+    );
+
+    render(<StaffAuthShell config={config} />);
+
+    expect(
+      await screen.findByRole("heading", { name: "手机采音端" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByLabelText("医生工作台")).not.toBeInTheDocument();
+  });
+
   it("returns to signed-out when the recovered session was revoked", async () => {
     vi.stubGlobal(
       "fetch",

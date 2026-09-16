@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import { App } from "../App";
+import { ClinicalScribeCapturePage } from "../ClinicalScribeCapturePage";
 import { LocalRoleSwitcher } from "./LocalRoleSwitcher";
 import { isLocalRoleSwitcherEnabled } from "../workspace/local-role-switcher";
 import {
@@ -37,6 +38,24 @@ type AuthState =
   | "signing_out"
   | "unavailable"
   | "error";
+
+const AUTH_RETURN_PATH_KEY = "ai-clinic-auth-return-path";
+
+function requestedPath(): "/" | "/scribe-capture" {
+  return window.location.pathname === "/scribe-capture"
+    ? "/scribe-capture"
+    : "/";
+}
+
+function restoreRequestedPath(): void {
+  const saved = window.sessionStorage.getItem(AUTH_RETURN_PATH_KEY);
+  window.sessionStorage.removeItem(AUTH_RETURN_PATH_KEY);
+  window.history.replaceState(
+    {},
+    document.title,
+    saved === "/scribe-capture" ? "/scribe-capture" : "/",
+  );
+}
 
 export interface StaffAuthShellProps {
   config?: StaffOidcConfig | null;
@@ -124,7 +143,7 @@ export function StaffAuthShell({
         return;
       }
       if (isCallbackLocation()) {
-        window.history.replaceState({}, document.title, "/");
+        restoreRequestedPath();
       }
     } catch (error) {
       if (
@@ -202,6 +221,7 @@ export function StaffAuthShell({
     setMessage(undefined);
     setState("redirecting");
     try {
+      window.sessionStorage.setItem(AUTH_RETURN_PATH_KEY, requestedPath());
       const authorizationUrl = await createAuthorizationUrl(oidcConfig);
       window.location.assign(authorizationUrl);
     } catch (error) {
@@ -219,7 +239,7 @@ export function StaffAuthShell({
         return;
       }
       setMfaCode("");
-      window.history.replaceState({}, document.title, "/");
+      restoreRequestedPath();
     } catch (error) {
       const retryableMfaFailure =
         error instanceof ClinicApiError &&
@@ -258,6 +278,13 @@ export function StaffAuthShell({
   }
 
   if (walkthroughRole) {
+    if (requestedPath() === "/scribe-capture" && walkthroughRole === "DOCTOR") {
+      return (
+        <ClinicalScribeCapturePage
+          onLogout={() => setWalkthroughRole(undefined)}
+        />
+      );
+    }
     return (
       <App
         identitySource="LOCAL_WALKTHROUGH"
@@ -268,6 +295,23 @@ export function StaffAuthShell({
   }
 
   if ((state === "authenticated" || state === "signing_out") && sessionRole) {
+    if (requestedPath() === "/scribe-capture") {
+      if (sessionRole !== "DOCTOR") {
+        return (
+          <main className="login-shell auth-page">
+            <Card className="auth-card login-card login-card--form">
+              <StatusBadge tone="danger">无采音权限</StatusBadge>
+              <h1>仅医生可启用问诊采音设备</h1>
+              <p>当前服务器身份不具备医生角色，系统未启用麦克风。</p>
+              <Button onClick={() => void logout()} variant="secondary">
+                退出登录
+              </Button>
+            </Card>
+          </main>
+        );
+      }
+      return <ClinicalScribeCapturePage onLogout={() => void logout()} />;
+    }
     return (
       <>
         {message && (
@@ -302,7 +346,10 @@ export function StaffAuthShell({
         </div>
       </header>
       <div className="login-main">
-        <Card className="auth-card login-card login-card--form" id="staff-login-panel">
+        <Card
+          className="auth-card login-card login-card--form"
+          id="staff-login-panel"
+        >
           <div className="auth-brand" aria-label="AI Clinic OS">
             <span className="brand-symbol">AI</span>
             <div>

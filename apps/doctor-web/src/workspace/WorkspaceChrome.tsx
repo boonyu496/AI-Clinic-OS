@@ -116,16 +116,49 @@ export function WorkspaceChrome({
         跳到主内容
       </a>
       <aside className="side-nav">
-        <div className="brand-mark" aria-label="AI Clinic OS">
-          <span className="brand-symbol">AI</span>
-          <span>
-            <strong>Clinic OS</strong>
-            <small>小诊所工作台</small>
+        <div className="brand-mark v4-brand-mark" aria-label="AI Clinic OS">
+          <span className="brand-symbol v4-brand-symbol" aria-hidden="true">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M10 4V16M4 10H16"
+                stroke="white"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
+          <span className="v4-brand-text">
+            <strong>AI Clinic OS</strong>
+            <small>全科门诊智能系统</small>
           </span>
         </div>
+
         <nav aria-label="主导航">
           {items.map((item) => {
             const Icon = iconForNavItem(item);
+            const badge =
+              item === "今日接诊"
+                ? "接诊中"
+                : item === "收费发药"
+                  ? "独立页"
+                  : undefined;
+            const displayLabel =
+              item === "患者"
+                ? "患者档案"
+                : item === "药品"
+                  ? "药品与库存"
+                  : item === "收费发药"
+                    ? "收费与发药"
+                    : item === "诊所设置"
+                      ? "门诊设置"
+                      : item;
             return (
               <button
                 className={
@@ -134,47 +167,72 @@ export function WorkspaceChrome({
                 key={item}
                 onClick={() => onNavigate(item)}
                 type="button"
+                aria-label={item}
               >
                 <span aria-hidden="true" className="nav-icon-wrap">
                   <Icon />
                 </span>
-                {item}
+                <span className="nav-item-label">{displayLabel}</span>
+                {badge && (
+                  <span aria-hidden="true" className="nav-item-badge">
+                    {badge}
+                  </span>
+                )}
               </button>
             );
           })}
         </nav>
-        <div className="foundation-label">
-          <span>
-            {role === "DOCTOR"
-              ? "医生端 · SOLO 模式"
-              : `${workspaceRoleLabel(role)}工作台 · 外壳`}
-          </span>
-          {role === "DOCTOR" ? <small>小诊所日常接诊</small> : null}
+        <div className="foundation-label v4-foundation-label">
+          <div className="v4-foundation-indicator">
+            <span className="v4-status-dot-pulse" aria-hidden="true" />
+            <span>FHIR + ERP 双擎在线</span>
+          </div>
+          <small>AI Clinic OS · V4 纯净黄金版</small>
+          {role !== "DOCTOR" && (
+            <span className="visually-hidden">
+              {`${workspaceRoleLabel(role)}工作台 · 外壳`}
+            </span>
+          )}
         </div>
       </aside>
 
       <div className="workspace-pane">
         <header className="utility-bar">
-          <FoundationStatus className="utility-status" state={readiness} />
-          <FontScaleControl
-            persistToServer={Boolean(onLogout)}
-            variant="compact"
-          />
-          <ClinicClock />
-          <button
-            aria-label={onLogout ? "退出登录" : "当前用户"}
-            className="user-chip"
-            disabled={!onLogout || signingOut}
-            onClick={onLogout}
-            type="button"
-          >
-            {signingOut
-              ? "正在安全退出…"
-              : `${operatorLabel ?? workspaceUserChip(role)}⌄`}
-          </button>
+          <div className="v4-utility-status-cluster">
+            <FoundationStatus className="utility-status" state={readiness} />
+            <span className="v4-utility-subtitle" aria-hidden="true">
+              |&nbsp;&nbsp;AI 辅助临床决策系统已就绪（L3级实时辅助）
+            </span>
+          </div>
+          <div className="v4-utility-controls-right">
+            <ClinicClock />
+            <FontScaleControl
+              persistToServer={Boolean(onLogout)}
+              variant="compact"
+            />
+            <button
+              aria-label={onLogout ? "退出登录" : "当前用户"}
+              className="user-chip v4-header-doctor-chip"
+              disabled={!onLogout || signingOut}
+              onClick={onLogout}
+              type="button"
+            >
+              <span className="v4-header-doctor-avatar" aria-hidden="true">
+                陈
+              </span>
+              <span className="v4-header-doctor-name">
+                {signingOut
+                  ? "正在安全退出…"
+                  : `${operatorLabel ?? (role === "DOCTOR" ? "陈医生 · 主治" : workspaceUserChip(role))} ⌄`}
+              </span>
+            </button>
+          </div>
         </header>
         {identitySource === "LOCAL_WALKTHROUGH" && (
-          <p className="local-walkthrough-banner local-walkthrough-banner--chrome" role="status">
+          <p
+            className="local-walkthrough-banner local-walkthrough-banner--chrome"
+            role="status"
+          >
             本地演示视角（非服务器身份）。不会签发令牌、不会建立员工会话，也不能授予签方或发药权限。
           </p>
         )}
