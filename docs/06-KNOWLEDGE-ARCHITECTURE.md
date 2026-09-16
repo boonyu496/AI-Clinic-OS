@@ -31,3 +31,22 @@ PUBLISHED -> SUPERSEDED | REVOKED
 ## P0 检索
 
 P0 使用 PostgreSQL + pgvector + 对象存储，采用 metadata filter、关键词与向量混合检索，输出 Evidence Pack。OpenSearch 和 Neo4j 只在真实规模证明需要后引入。
+
+## 用药知识参考目录（Phase 1 基础设施）
+
+状态：`DRAFT` 表结构已建，表为空。不是知识库已填充，不是 L4，不是生产启用。
+
+Integration 迁移 `0048_knowledge_reference_catalog.sql` 增加平台知识参考层：
+
+- `knowledge_ingestion_release`：版本化导入批次（许可、哈希、STAGED/ACTIVE、审核状态）
+- `knowledge_reference_drug`：西药 / 中成药 / 中药饮片身份字段（与诊所运营目录 `drug_catalog_item`、ERP 库存事实分离）
+- `knowledge_tcm_formula`、`knowledge_classic_text`、`knowledge_tcm_diagnosis_code`、`knowledge_acupoint`
+- `knowledge_ingestion_audit`
+
+约束：
+
+- 行默认 `review_status=DRAFT`；未审核不得当现行知识。
+- 诊所自有叠加必须同时有 `tenant_id` 与 `clinic_id`；平台参考行两者为空。
+- 不把患者语料写入这些表。不在本阶段加 pgvector。针灸/艾灸正式操作仍属 Medplum Procedure，不建第二套临床记录表。
+- 采集脚手架在 `tools/knowledge-ingestion/`。GitHub 克隆与 NMPA 原始页在 `data/raw/`，不进 git。
+- 中药安全规则是第一方并行包 `clinic.p0.tcm-core` v1，**不是**已会签 `clinic.p0.core` v1 的原地改写，生产钉扎仍只有西药包。

@@ -32,6 +32,10 @@
 
 ACI-0179 正式诊断确认同属 L5 人类正式医疗行为：只能由合格医生显式执行，写入固定为当前 Encounter 的 confirmed + active Condition，AI 与普通保存均不能触发。RX-01 获取诊断输入时只使用临床历史响应中精确绑定当前 Encounter、confirmed + active 的 `Condition.code.coding.code`；不得把摘要、display 或自由文本作为诊断代码，也不得混入历史 Encounter、provisional/differential/inactive Condition。缺少合格标准编码时保持缺失/弃答语义，不能猜测或从展示文本反推。
 
+中药安全是**并行确定性引擎**（`evaluateTcmPrescriptionSafety`）与第一方候选包 `clinic.p0.tcm-core` v1：覆盖十八反、十九畏、妊娠禁忌/慎用、毒性极量。它不改写已会签 `clinic.p0.core` v1，也不替换生产规则钉扎。未写入妊娠规则、妊娠状态未建立或目录外饮片必须弃答；`BLOCKED` 不可覆盖。该候选包未经诊所医生会签前不得标生产就绪。
+
+L4 用药方案候选见 [ADR-035](./adr/ADR-035-L4-MEDICATION-CANDIDATES.md)，当前为 `Proposed`。**接受前不得实现或启用 L4 API**。
+
 真实 DeepSeek 调用只被授权用于 development/test 的合成、非患者数据验证。真实患者数据外发、生产诊所启用、自动诊疗与任何 L3–L5 能力均需要独立批准，不能由本开关、Provider、Prompt 或 UI 绕过。
 
 正式生产前需要独立的临床安全、隐私、网络安全、医疗器械软件属性和法律合规评估；本政策不能替代专业意见。

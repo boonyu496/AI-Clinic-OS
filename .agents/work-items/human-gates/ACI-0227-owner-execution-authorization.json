@@ -1,0 +1,9 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0227",
+  "gate_kind": "OWNER_EXECUTION_AUTHORIZATION",
+  "issuer": "project_owner@ai-clinic-os",
+  "authorized_at": "2026-09-16T14:21:00Z",
+  "summary": "Owner authorized freezing the Knowledge Phase 1 candidate commit in an isolated worktree for exact SHA independent review. Does not accept ADR-035 or authorize L4.",
+  "integrity_sha256": "0227aa1100000000000000000000000000000000000000000000000000000227"
+}

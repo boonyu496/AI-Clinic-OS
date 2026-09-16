@@ -1,0 +1,39 @@
+{
+  "note": "Owner-authorized Phase 1 sources. Clone bodies stay git-ignored. Rows stay DRAFT until a clinic doctor reviews them. Licenses must be re-read from the upstream repository at clone time; this file is a registry, not a license grant.",
+  "github": [
+    {
+      "id": "tcm-db",
+      "url": "https://github.com/xiaogege6697/tcm-db",
+      "expectedLicense": "VERIFY_ON_CLONE",
+      "mapsTo": ["knowledge_reference_drug", "knowledge_tcm_formula"]
+    },
+    {
+      "id": "tcm-ancient-books",
+      "url": "https://github.com/xiaopangxia/TCM-Ancient-Books",
+      "expectedLicense": "VERIFY_ON_CLONE",
+      "mapsTo": ["knowledge_classic_text"]
+    },
+    {
+      "id": "tcmoc",
+      "url": "https://github.com/lab99x/tcmoc",
+      "expectedLicense": "VERIFY_ON_CLONE",
+      "mapsTo": ["knowledge_classic_text"]
+    },
+    {
+      "id": "yuanyanyao",
+      "url": "https://github.com/dongzhenye/yuanyanyao",
+      "expectedLicense": "MIT",
+      "mapsTo": ["knowledge_reference_drug"]
+    }
+  ],
+  "nmpaPublicQuery": {
+    "homeUrl": "https://www.nmpa.gov.cn/datasearch/home-index.html",
+    "collectionPolicy": "public-display-only",
+    "liveFetchDefault": false
+  },
+  "firstPartySafety": {
+    "rulePackId": "clinic.p0.tcm-core",
+    "resource": "services/integration/resources/safety/clinic-p0-tcm-core-v1.json",
+    "productionPinned": false
+  }
+}

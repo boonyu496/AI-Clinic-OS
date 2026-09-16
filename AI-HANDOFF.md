@@ -3296,6 +3296,23 @@
 - 下一步明确动作：交付用户检阅；下一任 AI 可按交付路线图推进后续工作包。
 - 建议技能：`handoff`。
 
+## 2026-09-16 22:32 GMT+8｜cursor@host｜ACI-0227 Knowledge Phase 1 候选冻结
+
+- 更新时间与状态：`AWAITING_VALIDATION`。不是独立验收、不是 ADR-035 接受、不是 L4、不是生产。
+- 任务目标：所有者授权后，在隔离工作树从 base `e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12` 冻结 Phase 1 候选，供非实施者 exact SHA 复核。
+- 完成结果：WP-1.2 中药并行安全引擎与 `clinic.p0.tcm-core` v1；WP-1.3 迁移 `0048` 空表；WP-1.1 采集脚手架；ADR-035 `Proposed`。未混入共享脏树 0043–0047 / 诊断目录 / doctor-web。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0227.json`。
+- 实际执行的检查及结果（隔离树）：
+  - vitest 7 files / 53 PASS
+  - `tsc --noEmit` PASS
+  - Python ingestion scaffold 4 PASS
+  - 未跑全量 `pnpm verify`；未迁移真实库；未 live NMPA；未 clone GitHub；未部署
+- 数据归属/权限/审计/临床安全：知识参考层不是病历；生产仍只加载已会签西药包；L4 未授权。
+- 阻塞或剩余风险：须非 cursor@host 按本提交 SHA 复核。0048 与脏树未提交的 0043–0047 并存时不得改号。
+- 下一步明确动作：codex@host 或其他非实施者按 candidate SHA 出 ValidationReport。
+- 建议技能：handoff。
+
+
 
 
 

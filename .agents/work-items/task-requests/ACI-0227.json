@@ -1,0 +1,17 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0227a022-6022-4602-8602-260227022701",
+  "work_item_id": "ACI-0227",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration-architecture",
+  "correlation_id": "0227a022-6022-4602-9602-260227022702",
+  "causation_id": "0227a022-6022-4602-a602-260227022703",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  }
+}

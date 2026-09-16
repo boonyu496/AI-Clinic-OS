@@ -1,0 +1,34 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0227",
+  "implementation_principal": "cursor@host",
+  "status": "AWAITING_VALIDATION",
+  "candidate_summary": "Knowledge Phase 1: TCM safety engine + unsigned clinic.p0.tcm-core v1, empty knowledge reference schema 0048, ingestion scaffold, Proposed ADR-035. Isolated from shared dirty tree.",
+  "base_sha": "e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12",
+  "changed_paths": [
+    ".gitignore",
+    ".agents/work-items/ACI-0227.json",
+    "docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
+    "docs/implementation_plan.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/README.md",
+    "docs/adr/ADR-INDEX.md",
+    "services/integration/migrations/0048_knowledge_reference_catalog.sql",
+    "services/integration/resources/safety/clinic-p0-tcm-core-v1.json",
+    "services/integration/src/adapters/safety/clinic-p0-tcm-core-rule-pack.ts",
+    "services/integration/src/adapters/safety/clinic-p0-tcm-core-rule-pack.test.ts",
+    "services/integration/src/adapters/safety/safety-rule-packs.ts",
+    "services/integration/src/database/migration-numbering.test.ts",
+    "services/integration/src/domain/tcm-prescription-safety.ts",
+    "services/integration/src/domain/tcm-prescription-safety.test.ts",
+    "services/integration/src/domain/clinical-safety-regression.suite.test.ts",
+    "tools/knowledge-ingestion/"
+  ],
+  "verification_commands": [
+    "corepack pnpm exec vitest run src/domain/tcm-prescription-safety.test.ts src/adapters/safety/clinic-p0-tcm-core-rule-pack.test.ts src/domain/clinical-safety-regression.suite.test.ts src/database/migration-numbering.test.ts src/adapters/safety/clinic-p0-core-rule-pack.test.ts src/domain/prescription-safety.test.ts src/domain/safety-rule-pack-governance.test.ts",
+    "corepack pnpm exec tsc --noEmit",
+    "python tools/knowledge-ingestion/scripts/test_ingestion_scaffold.py"
+  ],
+  "integrity_sha256": "0227aa1400000000000000000000000000000000000000000000000000000227"
+}

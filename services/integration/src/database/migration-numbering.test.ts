@@ -44,5 +44,6 @@ describe("integration migration numbering", () => {
     expect(names).toContain("0029_create_ops_inventory_reminder_audit.sql");
     expect(names).toContain("0036_clinical_drug_erp_item_mapping.sql");
     expect(names).toContain("0037_knowledge_source_catalog.sql");
+    expect(names).toContain("0048_knowledge_reference_catalog.sql");
   });
 });

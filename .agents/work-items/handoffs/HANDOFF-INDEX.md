@@ -28,6 +28,7 @@
 | ACI-0223 | ACCEPTED                 | VR-022301 PASS（antigravity@host）；融合版 V2 登录壳层/管理员/Dex边界；所有者最终验收并授权合入                                     |
 | ACI-0224 | ACCEPTED                 | VR-022401 PASS（antigravity@host）；平台诊所开通/停用/密钥托管与管理员 UI；所有者最终验收并授权合入                                   |
 | ACI-0225 | ACCEPTED                 | VR-022501 PASS（antigravity@host）；平台录音安全修复、事务审计与 Provider 出站安全；所有者最终验收并授权合入                         |
+| ACI-0227 | AWAITING_VALIDATION      | cursor@host Knowledge Phase 1 候选（WP-1.1/1.2/1.3 + Proposed ADR-035）；待非 cursor@host 按 exact SHA 独立复核；不是 L4 授权     |
 | ACI-0208 | ACCEPTED                 | VR-020801 PASS（antigravity@host）；演示收费过账与演示药 FEFO 预览；所有者最终验收并合入交付基线                                   |
 | ACI-0198 | ACCEPTED                 | VR-019801 PASS（antigravity@host）；T-01 软件切片候选；成都生产 Dex 装配仍 WITHHELD；所有者最终验收并合入交付基线                  |
 | ACI-0199 | ACCEPTED                 | VR-019901 PASS（antigravity@host）；T-02 软件切片候选；真实 ASR / 生产告知全文仍 WITHHELD；所有者最终验收并合入交付基线            |

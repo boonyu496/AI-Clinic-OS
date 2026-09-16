@@ -1,0 +1,74 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0227",
+  "title": "用药知识 Phase 1 数据基础设施（先安全规则）",
+  "construction_phase": "SAFETY",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration-architecture",
+  "objective": "在不改写已会签 clinic.p0.core v1 的前提下，落地中药并行安全规则候选包、空的知识参考表与 GitHub/NMPA 采集脚手架，并提交 Proposed ADR-035。不实现 L4 API。",
+  "non_goals": [
+    "不接受或实施 L4 用药候选 API/UI",
+    "不把 clinic.p0.tcm-core 钉扎为生产规则包或宣称已会签",
+    "不填充知识库、不 live 采集 NMPA、不 clone 上游 GitHub 正文入库",
+    "不 merge、push、deploy、使用真实患者或由实施者最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitignore",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/README.md",
+    "docs/implementation_plan.md",
+    "docs/adr/**",
+    "services/integration/migrations/0048_knowledge_reference_catalog.sql",
+    "services/integration/resources/safety/clinic-p0-tcm-core-v1.json",
+    "services/integration/src/adapters/safety/**",
+    "services/integration/src/domain/**",
+    "services/integration/src/database/migration-numbering.test.ts",
+    "tools/knowledge-ingestion/**"
+  ],
+  "forbidden_actions": [
+    "禁止改写已会签 clinic.p0.core v1 JSON 或生产钉扎",
+    "禁止把未审核知识行标为现行临床知识或安全通过",
+    "禁止实现 L4/L5 自动推荐、签方、发药",
+    "禁止实施者自签、merge、push、deploy 或使用真实患者数据"
+  ],
+  "acceptance_criteria": [
+    "TCM safety engine blocks 十八反/十九畏/妊娠禁忌/毒性超量 and abstains when pregnancy is not established or unwritten",
+    "clinic.p0.tcm-core v1 hash matches committed JSON and is not production-pinned",
+    "Migration 0048 creates empty knowledge reference tables without pgvector or a second clinical record store",
+    "NMPA script defaults to dry-run and refuses live fetch without --accept-public-query",
+    "ADR-035 remains Proposed and no L4 route is added",
+    "Candidate is an isolated commit from base e8cfc76 with no unrelated dirty-tree files"
+  ],
+  "safe_default": "MANUAL_WORKFLOW",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0227-owner-execution-authorization.json",
+    "integrity_sha256": "0227aa1100000000000000000000000000000000000000000000000000000227"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0227.json",
+    "integrity_sha256": "0227aa1300000000000000000000000000000000000000000000000000000227"
+  },
+  "implementation_approval_record": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0227-owner-execution-authorization.json",
+    "integrity_sha256": "0227aa1200000000000000000000000000000000000000000000000000000227"
+  },
+  "notes": "Owner authorized 2026-09-16: GitHub import, NMPA public-query Python collection, safety rules first, ADR-035 only after infrastructure. Isolated candidate from e8cfc76. Migration 0048 skips 0043-0047 which remain uncommitted on the shared dirty tree.",
+  "integrity_sha256": "0227aa0100000000000000000000000000000000000000000000000000000227",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0227.json",
+    "integrity_sha256": "0227aa1400000000000000000000000000000000000000000000000000000227"
+  }
+}

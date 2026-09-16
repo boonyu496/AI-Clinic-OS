@@ -13,10 +13,12 @@
 | [05-INTEGRATION-CONTRACT.md](./05-INTEGRATION-CONTRACT.md)                                               | BASELINE   | 同步信封、幂等与失败语义                                                         |
 | [06-KNOWLEDGE-ARCHITECTURE.md](./06-KNOWLEDGE-ARCHITECTURE.md)                                           | BASELINE   | 知识域隔离与摄取边界                                                             |
 | [07-AI-CLINICAL-SAFETY.md](./07-AI-CLINICAL-SAFETY.md)                                                   | BASELINE   | AI 行为红线                                                                      |
+| [implementation_plan.md](./implementation_plan.md)                                                       | DRAFT      | 用药知识数据源与 Phase 1–4 计划；不是 L4 已授权，不是知识库已填充                 |
 | [08-EVIDENCE-POLICY.md](./08-EVIDENCE-POLICY.md)                                                         | BASELINE   | 证据可追溯规则                                                                   |
 | [09-RBAC-PERMISSIONS.md](./09-RBAC-PERMISSIONS.md)                                                       | BASELINE   | Stage 02 服务端权限基线                                                          |
 | [10-AUDIT-SPEC.md](./10-AUDIT-SPEC.md)                                                                   | BASELINE   | 审计事件最小字段                                                                 |
 | [ADR-034 远程 H5 临床录音采集](./adr/ADR-034-REMOTE-H5-CLINICAL-SCRIBE-CAPTURE.md)                       | DRAFT      | ACI-0226 已授权实施；候选须 exact SHA 独立复核与 Android Edge 真机验收           |
+| [ADR-035 L4 用药方案候选](./adr/ADR-035-L4-MEDICATION-CANDIDATES.md)                                     | Proposed   | Phase 1 基础设施完成后提交；未接受、未实现、未授权 L4 API                        |
 | [15-DEPLOYMENT.md](./15-DEPLOYMENT.md)                                                                   | DRAFT      | 本地开发与未来部署边界                                                           |
 | [15-SYNTHETIC-CLOUD-TEST-HOSTS.md](./15-SYNTHETIC-CLOUD-TEST-HOSTS.md)                                   | DRAFT      | 两台合成测试云主机登录/维护入口；不是生产                                        |
 | [16-TEST-STRATEGY.md](./16-TEST-STRATEGY.md)                                                             | BASELINE   | 分层测试与安全回归                                                               |
