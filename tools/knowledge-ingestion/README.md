@@ -35,7 +35,7 @@ tools/knowledge-ingestion/
 ├── scripts/
 │   ├── scrape_nmpa.py           # public NMPA query collector (dry-run default)
 │   ├── import_github.py         # clone/record GitHub sources (no clone default)
-│   ├── import_western_reference.py  # WP-2.1 NEDL/NMPA/yuanyanyao identity merge
+│   ├── import_western_reference.py  # WP-2.1 identity merge (not the persist path)
 │   └── build_safety_rules.py    # pointer to the first-party TCM pack
 └── data/                        # git-ignored raw downloads
 ```
@@ -45,6 +45,12 @@ tools/knowledge-ingestion/
 ```bash
 python tools/knowledge-ingestion/scripts/scrape_nmpa.py
 python tools/knowledge-ingestion/scripts/import_western_reference.py
+# persist the merged JSON through Integration (requires DATABASE_URL):
+# pnpm --filter @ai-clinic/integration exec tsx src/database/stage-western-knowledge.ts \
+#   --payload tools/knowledge-ingestion/data/processed/western-reference-draft.json \
+#   --tenant-id ten_a --clinic-id cli_a --actor-id importer@host \
+#   --actor-role PLATFORM_ADMIN --correlation-id corr-wp21 \
+#   --release-id <uuid> --audit-id <uuid>
 python tools/knowledge-ingestion/scripts/import_github.py --list
 python tools/knowledge-ingestion/scripts/build_safety_rules.py
 python tools/knowledge-ingestion/scripts/test_ingestion_scaffold.py
@@ -56,10 +62,14 @@ offline/dry-run against `fixtures/nmpa-public-sample.json`. Delay defaults to
 
 GitHub clone requires `--clone` and writes into `data/raw/github/` which is
 git-ignored. WP-2.1 `import_western_reference.py` merges synthetic NEDL/NMPA/
-yuanyanyao identity fixtures into a DRAFT/STAGED payload. Live NEDL PDF, live
-NMPA product extract, and yuanyanyao clone flags fail closed. Domain staging
-lives in Integration and still requires tenant/clinic scope; rows stay DRAFT.
-WP-2.2 TCM import and WP-2.3 doctor review UI are not in this slice.
+yuanyanyao identity fixtures into a DRAFT/STAGED payload with stable ids and
+`persistStatus=NOT_PERSISTED`. Same-name NMPA rows and `TCM_HERB` fail closed
+with no output file. Persist is
+`services/integration/src/database/stage-western-knowledge.ts`, which calls
+`importWesternKnowledgeFixtures` and writes release + drugs + success audit in
+one transaction. Live NEDL PDF, live NMPA product extract, and yuanyanyao clone
+flags fail closed. Rows stay DRAFT. WP-2.2 TCM import and WP-2.3 doctor review
+UI are not in this slice.
 
 ## Safety rule source of truth
 

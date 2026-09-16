@@ -1,10 +1,14 @@
-import type {
-  KnowledgeIngestionAuditRecord,
-  KnowledgeReferenceDrugRecord,
-  KnowledgeReferenceReleaseRecord,
+import {
+  KnowledgeContentHashConflictError,
+  type KnowledgeIngestionAuditRecord,
+  type KnowledgeReferenceDrugRecord,
+  type KnowledgeReferenceReleaseRecord,
 } from "../domain/knowledge-western-ingestion.js";
 import type { KnowledgeReferenceCatalogRepository } from "../ports/knowledge-reference-catalog-repository.js";
-import type { SqlExecutor } from "./encounter-note-repository.js";
+import type {
+  SqlExecutor,
+  TransactionalSqlExecutor,
+} from "./encounter-note-repository.js";
 
 export const insertKnowledgeReleaseSql = `
 INSERT INTO knowledge_ingestion_release (
@@ -51,8 +55,86 @@ SELECT id, tenant_id, clinic_id, event_type, release_id, actor_id, actor_role,
   FROM knowledge_ingestion_audit
  WHERE tenant_id = $1 AND clinic_id = $2`.trim();
 
+function isUniqueViolation(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    (error as { code?: string }).code === "23505"
+  );
+}
+
+async function insertRelease(
+  sql: SqlExecutor,
+  release: KnowledgeReferenceReleaseRecord,
+): Promise<void> {
+  await sql.query(insertKnowledgeReleaseSql, [
+    release.id,
+    release.tenantId,
+    release.clinicId,
+    release.datasetId,
+    release.sourceKind,
+    release.title,
+    release.publisher,
+    release.versionLabel,
+    release.licenseKind,
+    release.sourceUrl,
+    release.sourceRevision,
+    release.contentSha256,
+    release.rowCount,
+    release.status,
+    release.reviewStatus,
+    release.importedBy,
+    release.importedAt,
+  ]);
+}
+
+async function insertDrug(
+  sql: SqlExecutor,
+  drug: KnowledgeReferenceDrugRecord,
+): Promise<void> {
+  await sql.query(insertKnowledgeDrugSql, [
+    drug.id,
+    drug.releaseId,
+    drug.tenantId,
+    drug.clinicId,
+    drug.drugType,
+    drug.genericName,
+    drug.pinyin,
+    drug.aliases ? JSON.stringify(drug.aliases) : null,
+    drug.approvalNumber,
+    drug.atcCode,
+    drug.nedlCode,
+    drug.dosageForm,
+    drug.strength,
+    drug.manufacturer,
+    drug.dataSource,
+    drug.reviewStatus,
+  ]);
+}
+
+async function insertAudit(
+  sql: SqlExecutor,
+  audit: KnowledgeIngestionAuditRecord,
+): Promise<void> {
+  await sql.query(insertKnowledgeAuditSql, [
+    audit.id,
+    audit.tenantId,
+    audit.clinicId,
+    audit.eventType,
+    audit.releaseId,
+    audit.actorId,
+    audit.actorRole,
+    audit.correlationId,
+    audit.datasetId,
+    audit.contentSha256,
+    audit.rowCount,
+    audit.failureCode,
+  ]);
+}
+
 export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeReferenceCatalogRepository {
-  constructor(private readonly sql: SqlExecutor) {}
+  constructor(private readonly sql: TransactionalSqlExecutor) {}
 
   async listReleaseContent(scope: {
     tenantId: string;
@@ -77,63 +159,24 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
     drugs: KnowledgeReferenceDrugRecord[];
     audit: KnowledgeIngestionAuditRecord;
   }): Promise<void> {
-    await this.sql.query(insertKnowledgeReleaseSql, [
-      input.release.id,
-      input.release.tenantId,
-      input.release.clinicId,
-      input.release.datasetId,
-      input.release.sourceKind,
-      input.release.title,
-      input.release.publisher,
-      input.release.versionLabel,
-      input.release.licenseKind,
-      input.release.sourceUrl,
-      input.release.sourceRevision,
-      input.release.contentSha256,
-      input.release.rowCount,
-      input.release.status,
-      input.release.reviewStatus,
-      input.release.importedBy,
-      input.release.importedAt,
-    ]);
-    for (const drug of input.drugs) {
-      await this.sql.query(insertKnowledgeDrugSql, [
-        drug.id,
-        drug.releaseId,
-        drug.tenantId,
-        drug.clinicId,
-        drug.drugType,
-        drug.genericName,
-        drug.pinyin,
-        drug.aliases ? JSON.stringify(drug.aliases) : null,
-        drug.approvalNumber,
-        drug.atcCode,
-        drug.nedlCode,
-        drug.dosageForm,
-        drug.strength,
-        drug.manufacturer,
-        drug.dataSource,
-        drug.reviewStatus,
-      ]);
+    try {
+      await this.sql.transaction(async (transaction) => {
+        await insertRelease(transaction, input.release);
+        for (const drug of input.drugs) {
+          await insertDrug(transaction, drug);
+        }
+        await insertAudit(transaction, input.audit);
+      });
+    } catch (error) {
+      if (isUniqueViolation(error)) {
+        throw new KnowledgeContentHashConflictError();
+      }
+      throw error;
     }
-    await this.persistAudit(input.audit);
   }
 
   async persistAudit(audit: KnowledgeIngestionAuditRecord): Promise<void> {
-    await this.sql.query(insertKnowledgeAuditSql, [
-      audit.id,
-      audit.tenantId,
-      audit.clinicId,
-      audit.eventType,
-      audit.releaseId,
-      audit.actorId,
-      audit.actorRole,
-      audit.correlationId,
-      audit.datasetId,
-      audit.contentSha256,
-      audit.rowCount,
-      audit.failureCode,
-    ]);
+    await insertAudit(this.sql, audit);
   }
 
   async listDrugs(scope: {

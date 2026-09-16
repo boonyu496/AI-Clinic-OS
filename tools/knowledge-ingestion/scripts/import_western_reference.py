@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Merge NEDL / NMPA / yuanyanyao identity fixtures into a DRAFT payload.
 
-Default is dry-run against synthetic fixtures. This script does not download
+Default is offline against synthetic fixtures. This script does not download
 the official NEDL PDF, does not live-query NMPA product pages, does not clone
-GitHub, and does not write Postgres or copyrighted label prose.
+GitHub, and does not write Postgres or copyrighted label prose. Persist into
+knowledge_reference_drug is the Integration import entry, not this merger.
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +20,14 @@ DEFAULT_NEDL = ROOT / "fixtures" / "nedl-sample.json"
 DEFAULT_NMPA = ROOT / "fixtures" / "nmpa-public-sample.json"
 DEFAULT_YUANYANYAO = ROOT / "fixtures" / "yuanyanyao-sample.json"
 DEFAULT_OUTPUT = ROOT / "data" / "processed" / "western-reference-draft.json"
+ALLOWED_DRUG_TYPES = {"WESTERN", "TCM_PATENT"}
+IDENTITY_PROSE_KEYS = ("indications", "labelProse", "functions", "originalText")
+
+
+class MergeError(Exception):
+    def __init__(self, code: str, message: str) -> None:
+        super().__init__(message)
+        self.code = code
 
 
 def parse_args() -> argparse.Namespace:
@@ -35,31 +45,108 @@ def parse_args() -> argparse.Namespace:
 def load_fixture(path: Path) -> dict:
     payload = json.loads(path.read_text(encoding="utf-8"))
     if payload.get("licenseKind") != "SYNTHETIC_TEST_ONLY":
-        raise SystemExit(f"{path} must be marked SYNTHETIC_TEST_ONLY")
-    if payload.get("reviewStatus") == "APPROVED":
-        raise SystemExit(f"{path} must not arrive pre-approved")
+        raise MergeError(
+            "KNOWLEDGE_ROW_INVALID",
+            f"{path} must be marked SYNTHETIC_TEST_ONLY",
+        )
+    if payload.get("reviewStatus") in {"APPROVED", "PUBLISHED"}:
+        raise MergeError(
+            "KNOWLEDGE_REVIEW_NOT_AUTHORIZED",
+            f"{path} must not arrive pre-approved",
+        )
     return payload
 
 
-def index_by_name(items: list[dict]) -> dict[str, dict]:
-    indexed: dict[str, dict] = {}
+def identity_tuple(item: dict) -> tuple[str, str, str]:
+    return (
+        str(item.get("genericName") or "").strip(),
+        str(item.get("approvalNumber") or "").strip(),
+        str(item.get("nedlCode") or "").strip(),
+    )
+
+
+def group_by_generic_name(items: list[dict], source: str) -> dict[str, list[dict]]:
+    grouped: dict[str, list[dict]] = defaultdict(list)
+    seen_exact: set[tuple[str, str, str]] = set()
     for item in items:
         name = str(item.get("genericName") or "").strip()
-        if name:
-            indexed[name] = item
-    return indexed
+        if not name:
+            raise MergeError(
+                "KNOWLEDGE_ROW_INVALID",
+                f"{source} row missing genericName",
+            )
+        for key in IDENTITY_PROSE_KEYS:
+            if str(item.get(key) or "").strip():
+                raise MergeError(
+                    "KNOWLEDGE_COPYRIGHTED_PROSE_FORBIDDEN",
+                    f"{source} row for {name} contains non-identity prose",
+                )
+        exact = identity_tuple(item)
+        if exact in seen_exact:
+            raise MergeError(
+                "KNOWLEDGE_AMBIGUOUS_IDENTITY",
+                f"{source} repeats identity {exact}",
+            )
+        seen_exact.add(exact)
+        grouped[name].append(item)
+    for name, matches in grouped.items():
+        if len(matches) > 1:
+            raise MergeError(
+                "KNOWLEDGE_AMBIGUOUS_IDENTITY",
+                f"{source} has {len(matches)} rows named {name}; refusing silent overwrite",
+            )
+    return grouped
+
+
+def unique_match(
+    grouped: dict[str, list[dict]],
+    name: str,
+    source: str,
+    nedl_approval: str,
+) -> dict | None:
+    matches = grouped.get(name, [])
+    if not matches:
+        return None
+    if len(matches) != 1:
+        raise MergeError(
+            "KNOWLEDGE_AMBIGUOUS_IDENTITY",
+            f"{source} has {len(matches)} rows named {name}; refusing to guess a registration number",
+        )
+    match = matches[0]
+    match_approval = str(match.get("approvalNumber") or "").strip()
+    if nedl_approval and match_approval and nedl_approval != match_approval:
+        raise MergeError(
+            "KNOWLEDGE_AMBIGUOUS_IDENTITY",
+            f"{source} approval {match_approval} conflicts with NEDL {nedl_approval} for {name}",
+        )
+    return match
 
 
 def merge_rows(nedl: dict, nmpa: dict, yuanyanyao: dict) -> list[dict]:
-    nmpa_by_name = index_by_name(nmpa.get("items") or [])
-    yyy_by_name = index_by_name(yuanyanyao.get("items") or [])
+    nmpa_by_name = group_by_generic_name(nmpa.get("items") or [], "NMPA")
+    yyy_by_name = group_by_generic_name(yuanyanyao.get("items") or [], "yuanyanyao")
     rows = []
     for item in nedl.get("items") or []:
         name = str(item.get("genericName") or "").strip()
         if not name:
-            raise SystemExit("NEDL fixture row missing genericName")
-        nmpa_row = nmpa_by_name.get(name, {})
-        yyy_row = yyy_by_name.get(name, {})
+            raise MergeError("KNOWLEDGE_ROW_INVALID", "NEDL fixture row missing genericName")
+        drug_type = str(item.get("drugType") or "")
+        if drug_type == "TCM_HERB":
+            raise MergeError(
+                "KNOWLEDGE_TCM_HERB_NOT_IN_WP21",
+                "中药饮片导入属于工作包 2.2，本切片不得写入。",
+            )
+        if drug_type not in ALLOWED_DRUG_TYPES:
+            raise MergeError(
+                "KNOWLEDGE_ROW_INVALID",
+                f"NEDL drugType {drug_type} is not allowed in WP-2.1",
+            )
+        nedl_code = str(item.get("nedlCode") or "").strip()
+        if not nedl_code:
+            raise MergeError("KNOWLEDGE_ROW_INVALID", f"NEDL row {name} missing nedlCode")
+        nedl_approval = str(item.get("approvalNumber") or "").strip()
+        nmpa_row = unique_match(nmpa_by_name, name, "NMPA", nedl_approval) or {}
+        yyy_row = unique_match(yyy_by_name, name, "yuanyanyao", nedl_approval) or {}
         sources = ["NEDL_SYNTHETIC"]
         if nmpa_row:
             sources.append("NMPA_PUBLIC_QUERY_FIXTURE")
@@ -70,12 +157,14 @@ def merge_rows(nedl: dict, nmpa: dict, yuanyanyao: dict) -> list[dict]:
         )
         rows.append(
             {
-                "drugType": item["drugType"],
+                "id": f"drug:nedl:{nedl_code}",
+                "drugType": drug_type,
                 "genericName": name,
                 "pinyin": yyy_row.get("pinyin"),
                 "approvalNumber": nmpa_row.get("approvalNumber")
-                or yyy_row.get("approvalNumber"),
-                "nedlCode": item.get("nedlCode"),
+                or yyy_row.get("approvalNumber")
+                or item.get("approvalNumber"),
+                "nedlCode": nedl_code,
                 "dosageForm": item.get("dosageForm") or nmpa_row.get("dosageForm"),
                 "strength": item.get("strength") or nmpa_row.get("strength"),
                 "manufacturer": nmpa_row.get("manufacturer")
@@ -85,6 +174,8 @@ def merge_rows(nedl: dict, nmpa: dict, yuanyanyao: dict) -> list[dict]:
                 "licenseKind": "SYNTHETIC_TEST_ONLY",
             }
         )
+    if not rows:
+        raise MergeError("KNOWLEDGE_EMPTY_RELEASE", "西药导入批次不得为空。")
     return rows
 
 
@@ -92,23 +183,27 @@ def main() -> int:
     args = parse_args()
     if args.live_nedl_pdf or args.live_nmpa or args.clone_yuanyanyao:
         print(
-            "Refusing live NEDL PDF, live NMPA product extract, or GitHub clone in WP-2.1.",
+            "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED: Refusing live NEDL PDF, live NMPA product extract, or GitHub clone in WP-2.1.",
             file=sys.stderr,
         )
         return 2
-    nedl = load_fixture(args.nedl)
-    nmpa = load_fixture(args.nmpa)
-    yuanyanyao = load_fixture(args.yuanyanyao)
-    rows = merge_rows(nedl, nmpa, yuanyanyao)
+    try:
+        nedl = load_fixture(args.nedl)
+        nmpa = load_fixture(args.nmpa)
+        yuanyanyao = load_fixture(args.yuanyanyao)
+        rows = merge_rows(nedl, nmpa, yuanyanyao)
+    except MergeError as error:
+        print(f"{error.code}: {error}", file=sys.stderr)
+        return 2
     payload = {
         "datasetId": nedl.get("datasetId", "nedl-2026-synthetic"),
         "sourceKind": "SYNTHETIC_TEST_ONLY",
         "licenseKind": "SYNTHETIC_TEST_ONLY",
         "reviewStatus": "DRAFT",
         "releaseStatus": "STAGED",
-        "dryRun": True,
+        "persistStatus": "NOT_PERSISTED",
         "isPatientRecord": False,
-        "note": "Identity fields only. Not 794 official NEDL rows, not live NMPA, not a clone.",
+        "note": "Identity fields only. Persist via Integration import entry. Not 794 official NEDL rows.",
         "items": rows,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -116,7 +211,7 @@ def main() -> int:
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"wrote {args.output} reviewStatus=DRAFT rows={len(rows)}")
+    print(f"wrote {args.output} reviewStatus=DRAFT persistStatus=NOT_PERSISTED rows={len(rows)}")
     return 0
 
 

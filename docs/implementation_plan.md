@@ -913,7 +913,8 @@ integrated_clinic:
     （当前软件切片：合成 NEDL 夹具身份行 → knowledge_reference_drug，DRAFT/STAGED；
      不是 794 种官方目录已入库）
   - NMPA 药品注册信息采集（先采集基药范围）
-    （当前软件切片：与 NMPA 公开字段夹具按通用名合并；live 产品页仍拒绝）
+    （当前软件切片：与 NMPA 公开字段夹具按唯一身份合并；同名多批准号与
+     TCM_HERB 失败关闭；live 产品页仍拒绝）
   - yuanyanyao 药品说明书导入（有结构化的品种）
     （当前软件切片：身份字段夹具，不复制说明书正文，不 clone GitHub）
 

@@ -143,6 +143,12 @@ describe("stageWesternKnowledgeRelease", () => {
       ],
       [
         command({
+          drugs: [western, { ...western, id: "drug-west-2" }],
+        }),
+        "KNOWLEDGE_AMBIGUOUS_IDENTITY",
+      ],
+      [
+        command({
           drugs: [{ ...western, indications: "用于合成测试的说明书正文" }],
         }),
         "KNOWLEDGE_COPYRIGHTED_PROSE_FORBIDDEN",

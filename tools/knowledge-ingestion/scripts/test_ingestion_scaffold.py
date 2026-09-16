@@ -70,7 +70,7 @@ class IngestionScaffoldTests(unittest.TestCase):
                 text=True,
             )
             payload = json.loads(output.read_text(encoding="utf-8"))
-            self.assertTrue(payload["dryRun"])
+            self.assertEqual(payload["persistStatus"], "NOT_PERSISTED")
             self.assertEqual(payload["reviewStatus"], "DRAFT")
             self.assertEqual(payload["releaseStatus"], "STAGED")
             self.assertFalse(payload["isPatientRecord"])
@@ -81,6 +81,7 @@ class IngestionScaffoldTests(unittest.TestCase):
                 for item in payload["items"]
                 if item["genericName"] == "合成示范西药"
             )
+            self.assertEqual(western["id"], "drug:nedl:SYN-001")
             self.assertEqual(western["approvalNumber"], "国药准字H00000000")
             self.assertEqual(western["dataSource"], "NEDL_NMPA_MERGED_FIXTURE")
             self.assertNotIn("indications", western)
@@ -95,6 +96,82 @@ class IngestionScaffoldTests(unittest.TestCase):
             )
             self.assertEqual(completed.returncode, 2, flag)
             self.assertIn("Refusing live", completed.stderr)
+
+    def test_western_herb_fixture_fails_closed_without_output(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            nedl = Path(tmp) / "nedl.json"
+            output = Path(tmp) / "out.json"
+            nedl.write_text(
+                json.dumps(
+                    {
+                        "licenseKind": "SYNTHETIC_TEST_ONLY",
+                        "datasetId": "nedl-2026-synthetic",
+                        "items": [
+                            {
+                                "nedlCode": "SYN-H",
+                                "genericName": "合成示范饮片",
+                                "drugType": "TCM_HERB",
+                            }
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "import_western_reference.py"),
+                    "--nedl",
+                    str(nedl),
+                    "--output",
+                    str(output),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(completed.returncode, 2)
+            self.assertIn("KNOWLEDGE_TCM_HERB_NOT_IN_WP21", completed.stderr)
+            self.assertFalse(output.exists())
+
+    def test_western_ambiguous_nmpa_name_fails_closed_without_output(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            nmpa = Path(tmp) / "nmpa.json"
+            output = Path(tmp) / "out.json"
+            nmpa.write_text(
+                json.dumps(
+                    {
+                        "licenseKind": "SYNTHETIC_TEST_ONLY",
+                        "items": [
+                            {
+                                "approvalNumber": "国药准字H00000000",
+                                "genericName": "合成示范西药",
+                            },
+                            {
+                                "approvalNumber": "国药准字H11111111",
+                                "genericName": "合成示范西药",
+                            },
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "import_western_reference.py"),
+                    "--nmpa",
+                    str(nmpa),
+                    "--output",
+                    str(output),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(completed.returncode, 2)
+            self.assertIn("KNOWLEDGE_AMBIGUOUS_IDENTITY", completed.stderr)
+            self.assertFalse(output.exists())
 
     def test_safety_builder_reads_unsigned_tcm_pack(self) -> None:
         completed = subprocess.run(

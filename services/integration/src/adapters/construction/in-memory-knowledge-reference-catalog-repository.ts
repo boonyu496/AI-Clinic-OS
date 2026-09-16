@@ -1,7 +1,9 @@
-import type {
-  KnowledgeIngestionAuditRecord,
-  KnowledgeReferenceDrugRecord,
-  KnowledgeReferenceReleaseRecord,
+import {
+  KnowledgeContentHashConflictError,
+  KnowledgeImportPersistError,
+  type KnowledgeIngestionAuditRecord,
+  type KnowledgeReferenceDrugRecord,
+  type KnowledgeReferenceReleaseRecord,
 } from "../../domain/knowledge-western-ingestion.js";
 import type { KnowledgeReferenceCatalogRepository } from "../../ports/knowledge-reference-catalog-repository.js";
 
@@ -30,6 +32,8 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
   readonly releases: KnowledgeReferenceReleaseRecord[] = [];
   readonly drugs: KnowledgeReferenceDrugRecord[] = [];
   readonly audits: KnowledgeIngestionAuditRecord[] = [];
+  failNextDrugId: string | null = null;
+  failNextSuccessAudit = false;
 
   async listReleaseContent(scope: {
     tenantId: string;
@@ -55,9 +59,43 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
     drugs: KnowledgeReferenceDrugRecord[];
     audit: KnowledgeIngestionAuditRecord;
   }): Promise<void> {
-    this.releases.push(cloneRelease(input.release));
-    this.drugs.push(...input.drugs.map(cloneDrug));
-    this.audits.push(cloneAudit(input.audit));
+    const duplicate = this.releases.some(
+      (release) =>
+        release.tenantId === input.release.tenantId &&
+        release.clinicId === input.release.clinicId &&
+        release.contentSha256 === input.release.contentSha256,
+    );
+    if (duplicate) {
+      throw new KnowledgeContentHashConflictError();
+    }
+
+    const releaseSnapshot = this.releases.map(cloneRelease);
+    const drugSnapshot = this.drugs.map(cloneDrug);
+    const auditSnapshot = this.audits.map(cloneAudit);
+    try {
+      this.releases.push(cloneRelease(input.release));
+      for (const drug of input.drugs) {
+        if (this.failNextDrugId && drug.id === this.failNextDrugId) {
+          this.failNextDrugId = null;
+          throw new KnowledgeImportPersistError(
+            "synthetic mid-drug persist failure",
+          );
+        }
+        this.drugs.push(cloneDrug(drug));
+      }
+      if (this.failNextSuccessAudit) {
+        this.failNextSuccessAudit = false;
+        throw new KnowledgeImportPersistError(
+          "synthetic success-audit persist failure",
+        );
+      }
+      this.audits.push(cloneAudit(input.audit));
+    } catch (error) {
+      this.releases.splice(0, this.releases.length, ...releaseSnapshot);
+      this.drugs.splice(0, this.drugs.length, ...drugSnapshot);
+      this.audits.splice(0, this.audits.length, ...auditSnapshot);
+      throw error;
+    }
   }
 
   async persistAudit(audit: KnowledgeIngestionAuditRecord): Promise<void> {

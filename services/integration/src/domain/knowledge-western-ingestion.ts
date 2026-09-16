@@ -5,11 +5,30 @@ import {
   evaluateKnowledgeReleaseScope,
 } from "./knowledge-reference-scope.js";
 
+export class KnowledgeContentHashConflictError extends Error {
+  readonly code = "KNOWLEDGE_CONTENT_HASH_CONFLICT" as const;
+
+  constructor(message = "同一租户与诊所下内容哈希必须唯一。") {
+    super(message);
+    this.name = "KnowledgeContentHashConflictError";
+  }
+}
+
+export class KnowledgeImportPersistError extends Error {
+  readonly code = "KNOWLEDGE_IMPORT_PERSIST_FAILED" as const;
+
+  constructor(message: string) {
+    super(message);
+    this.name = "KnowledgeImportPersistError";
+  }
+}
+
 export const westernKnowledgeIngestionCopy = {
   notPatientRecord: "知识参考行不是患者病历，也不是 ERP 库存或正式处方。",
   draftOnly:
     "导入批次保持 DRAFT 且 STAGED。须诊所医生审核后才能 APPROVED 或 ACTIVE。",
   liveRefused: "本切片拒绝 live NMPA、NEDL PDF 与 GitHub clone 入库。",
+  ambiguousIdentity: "同一通用名对应多个身份时必须失败关闭，不得静默覆盖。",
 } as const;
 
 export const westernKnowledgeDrugTypes = ["WESTERN", "TCM_PATENT"] as const;
@@ -46,6 +65,7 @@ export type KnowledgeWesternIngestionFailureCode =
   | "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED"
   | "KNOWLEDGE_COPYRIGHTED_PROSE_FORBIDDEN"
   | "KNOWLEDGE_TCM_HERB_NOT_IN_WP21"
+  | "KNOWLEDGE_AMBIGUOUS_IDENTITY"
   | "KNOWLEDGE_ROW_INVALID";
 
 export interface WesternKnowledgeDrugInput {
@@ -290,6 +310,7 @@ export function stageWesternKnowledgeRelease(
     return failed(command, "KNOWLEDGE_EMPTY_RELEASE", "西药导入批次不得为空。");
   }
 
+  const seenGenericNames = new Set<string>();
   for (const drug of command.drugs) {
     const child = evaluateKnowledgeChildScope({
       release: { tenantId, clinicId },
@@ -306,6 +327,15 @@ export function stageWesternKnowledgeRelease(
     if (!drug.genericName?.trim()) {
       return failed(command, "KNOWLEDGE_ROW_INVALID", "药品通用名不得为空。");
     }
+    const genericName = drug.genericName.trim();
+    if (seenGenericNames.has(genericName)) {
+      return failed(
+        command,
+        "KNOWLEDGE_AMBIGUOUS_IDENTITY",
+        westernKnowledgeIngestionCopy.ambiguousIdentity,
+      );
+    }
+    seenGenericNames.add(genericName);
     if (drug.drugType === "TCM_HERB") {
       return failed(
         command,
