@@ -46,8 +46,8 @@
     "同物异名重复 BLOCK；配伍组成员不得当作同一药品",
     "零剂量/非法剂量被 Schema 拒绝；COVERED 空族与伪造哈希失败关闭",
     "0048 release/子行/audit 绑定 tenant_id 与 clinic_id",
-    "TaskRequest 通过自身 Schema 且引用真实内容哈希",
-    "ADR-035 仍为 Proposed，无 L4 路由"
+    "WorkItem 与 TaskRequest 通过自身 Schema 且引用真实内容哈希",
+    "ADR-035 仍为 Proposed，无 L4 路由，无未接受公共租户启用路径"
   ],
   "safe_default": "MANUAL_WORKFLOW",
   "implementation_principal": "cursor@host",
@@ -61,14 +61,9 @@
     "uri": "repo://.agents/work-items/task-requests/ACI-0227.json",
     "integrity_sha256": "7a8b0ced960049fe6d0621cbeac98ae14b9848bc7d16a2746db13c9c0d05692d"
   },
-  "implementation_approval_record": {
-    "uri": "repo://.agents/work-items/approvals/ACI-0227-owner-execution-authorization.json",
-    "integrity_sha256": "99e3f33b1ded1cd4e130c71a92ffa5ad34e84540ebcf5d5e059b4a803bf6ab3d"
-  },
-  "notes": "Owner authorized 2026-09-16. Remediates independent review R1-R8 on isolated candidate from e8cfc76. Migration 0048 still skips 0043-0047 on the shared dirty tree. PLATFORM_PUBLIC_CANDIDATE reserved scope is not an accepted tenant-model ADR.",
-  "integrity_sha256": "154c2060e2e8484fa958ba60896886ca9246898338b23afc73574d3bda0da9bd",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0227.json",
-    "integrity_sha256": "a0ca3548e4df8954ffe5267f80e0e94ae4355bd810ba437064e3ce177100c1be"
-  }
+    "integrity_sha256": "c4dd2e3df757afb671a0409b7bb2d76a14d51c10b51634797deed6523f5385f8"
+  },
+  "integrity_sha256": "c83b4c35a8dc3467afd3d4806a815797baa9add22900e8c65577fdcda5db4ff8"
 }

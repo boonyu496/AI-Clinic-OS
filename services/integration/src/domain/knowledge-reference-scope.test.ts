@@ -7,8 +7,6 @@ import {
   evaluateKnowledgeContentUniqueness,
   evaluateKnowledgeDatasetUniqueness,
   evaluateKnowledgeReleaseScope,
-  PLATFORM_PUBLIC_CLINIC_ID,
-  PLATFORM_PUBLIC_TENANT_ID,
 } from "./knowledge-reference-scope.js";
 
 const migrationPath = join(
@@ -19,20 +17,18 @@ const migrationPath = join(
 describe("knowledge reference scope", () => {
   const sql = readFileSync(migrationPath, "utf8");
 
-  it("binds release, children, and audit to tenant/clinic in 0048", () => {
+  it("binds release, children, and audit to tenant/clinic and has no public tenant branch", () => {
     expect(sql).toContain("tenant_id VARCHAR(132) NOT NULL");
     expect(sql).toContain("clinic_id VARCHAR(132) NOT NULL");
-    expect(sql).toContain(
-      "UNIQUE (tenant_id, clinic_id, content_sha256)",
-    );
+    expect(sql).toContain("UNIQUE (tenant_id, clinic_id, content_sha256)");
     expect(sql).toContain(
       "ON knowledge_ingestion_release (tenant_id, clinic_id, dataset_id)",
     );
     expect(sql).toContain("knowledge_ingestion_audit_scope_idx");
-    expect(sql).toContain("knowledge_tcm_formula_clinic_not_public_check");
-    expect(sql).not.toMatch(
-      /CREATE TABLE knowledge_ingestion_release \([\s\S]*tenant_id VARCHAR\(132\),/,
-    );
+    expect(sql).not.toContain("PLATFORM_PUBLIC_CANDIDATE");
+    expect(sql).not.toContain("ten_platform_public");
+    expect(sql).not.toContain("cli_platform_public");
+    expect(sql).not.toContain("visibility VARCHAR");
   });
 
   it("allows two clinics to publish the same dataset and content hash", () => {
@@ -71,7 +67,7 @@ describe("knowledge reference scope", () => {
     expect(content).toEqual({ ok: true });
   });
 
-  it("rejects missing scope, cross-scope child refs, and clinic/internal public rows", () => {
+  it("rejects missing scope, cross-scope child refs, and unauthorized public visibility", () => {
     expect(
       evaluateKnowledgeReleaseScope({
         visibility: "CLINIC_SCOPED",
@@ -84,7 +80,6 @@ describe("knowledge reference scope", () => {
         release: {
           tenantId: "ten_a",
           clinicId: "cli_a",
-          visibility: "CLINIC_SCOPED",
         },
         tenantId: "ten_b",
         clinicId: "cli_b",
@@ -93,24 +88,23 @@ describe("knowledge reference scope", () => {
 
     expect(
       evaluateKnowledgeReleaseScope({
-        tenantId: PLATFORM_PUBLIC_TENANT_ID,
-        clinicId: PLATFORM_PUBLIC_CLINIC_ID,
+        tenantId: "ten_platform_public",
+        clinicId: "cli_platform_public",
         visibility: "PLATFORM_PUBLIC_CANDIDATE",
-        sourceKind: "INTERNAL",
+        sourceKind: "OFFICIAL",
       }),
-    ).toMatchObject({ ok: false, code: "KNOWLEDGE_INTERNAL_NOT_PUBLIC" });
+    ).toMatchObject({
+      ok: false,
+      code: "KNOWLEDGE_PUBLIC_MODEL_NOT_AUTHORIZED",
+    });
 
     expect(
-      evaluateKnowledgeChildScope({
-        release: {
-          tenantId: PLATFORM_PUBLIC_TENANT_ID,
-          clinicId: PLATFORM_PUBLIC_CLINIC_ID,
-          visibility: "PLATFORM_PUBLIC_CANDIDATE",
-        },
-        tenantId: PLATFORM_PUBLIC_TENANT_ID,
-        clinicId: PLATFORM_PUBLIC_CLINIC_ID,
-        sourceType: "CLINIC",
+      evaluateKnowledgeReleaseScope({
+        tenantId: "ten_a",
+        clinicId: "cli_a",
+        visibility: "CLINIC_SCOPED",
+        sourceKind: "OFFICIAL",
       }),
-    ).toMatchObject({ ok: false, code: "KNOWLEDGE_CLINIC_FORMULA_NOT_PUBLIC" });
+    ).toEqual({ ok: true });
   });
 });

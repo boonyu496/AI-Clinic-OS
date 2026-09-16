@@ -3,24 +3,23 @@
   "work_item_id": "ACI-0227",
   "implementation_principal": "cursor@host",
   "status": "AWAITING_VALIDATION",
-  "candidate_summary": "Knowledge Phase 1 remediates R1-R8: TCM fail-closed dose/alias/zero/hash/coverage, scoped 0048, schema-valid TaskRequest, Proposed ADR-035 contract, plan conflict annotations. Isolated from shared dirty tree.",
+  "candidate_summary": "Knowledge Phase 1 remediates r2 B1-B4: WorkItem schema-compliant, clinic-scoped 0048 only, no enableable public tenant branch, Task handoff changelog restored. Isolated from shared dirty tree.",
   "base_sha": "e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12",
-  "previous_candidate_sha": "bba7d5b87a01be46904d824c39a84355dd49ae4c",
+  "previous_candidate_sha": "7faaa079fe5c92be73ecf442553e79b8f9a21034",
   "changed_paths": [
-    ".agents/work-items/**",
+    ".agents/work-items/ACI-0227.json",
+    ".agents/work-items/agent-outputs/ACI-0227.json",
+    ".agents/work-items/handoffs/ACI-0227.md",
     "docs/06-KNOWLEDGE-ARCHITECTURE.md",
-    "docs/07-AI-CLINICAL-SAFETY.md",
-    "docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
-    "docs/implementation_plan.md",
     "services/integration/migrations/0048_knowledge_reference_catalog.sql",
-    "services/integration/resources/safety/clinic-p0-tcm-core-v1.json",
-    "services/integration/src/adapters/safety/**",
-    "services/integration/src/domain/**"
+    "services/integration/src/domain/knowledge-reference-scope.ts",
+    "services/integration/src/domain/knowledge-reference-scope.test.ts"
   ],
   "verification_commands": [
-    "corepack pnpm exec vitest run src/domain/tcm-prescription-safety.test.ts src/adapters/safety/clinic-p0-tcm-core-rule-pack.test.ts src/domain/clinical-safety-regression.suite.test.ts src/database/migration-numbering.test.ts src/adapters/safety/clinic-p0-core-rule-pack.test.ts src/domain/prescription-safety.test.ts src/domain/safety-rule-pack-governance.test.ts src/domain/knowledge-reference-scope.test.ts",
+    "corepack pnpm exec vitest run src/domain/knowledge-reference-scope.test.ts src/domain/tcm-prescription-safety.test.ts src/adapters/safety/clinic-p0-tcm-core-rule-pack.test.ts src/domain/clinical-safety-regression.suite.test.ts src/database/migration-numbering.test.ts",
     "corepack pnpm exec tsc --noEmit",
-    "python tools/knowledge-ingestion/scripts/test_ingestion_scaffold.py"
+    "python tools/knowledge-ingestion/scripts/test_ingestion_scaffold.py",
+    "node .agents/scripts/check-handoffs.mjs"
   ],
-  "integrity_sha256": "46241d72b570dcbfd1477a017c8b020b7d0690661dde242b9ce63df339850a52"
+  "integrity_sha256": "2fad38afc7cc75f7172101dc9f14bd9e335e90a1eb1457dca68ca7adbddbd3fd"
 }

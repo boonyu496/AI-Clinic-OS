@@ -7,14 +7,14 @@
 -- Rollback before shared-environment acceptance only: DROP the tables below.
 -- 0048 has not been applied to a shared environment; this candidate revises
 -- the file in place to bind tenant_id/clinic_id on release, child rows, and
--- audit. PLATFORM_PUBLIC_CANDIDATE uses reserved ten_platform_public /
--- cli_platform_public and is not an accepted tenant-model ADR.
+-- audit. This slice is clinic-scoped only. A platform-public knowledge
+-- tenant model is pending an accepted tenant-model ADR and is not an
+-- insertable, ACTIVE, or cross-clinic consumption path in this schema.
 
 CREATE TABLE knowledge_ingestion_release (
   id UUID NOT NULL,
   tenant_id VARCHAR(132) NOT NULL,
   clinic_id VARCHAR(132) NOT NULL,
-  visibility VARCHAR(32) NOT NULL,
   dataset_id VARCHAR(64) NOT NULL,
   source_kind VARCHAR(32) NOT NULL,
   title VARCHAR(256) NOT NULL,
@@ -60,26 +60,6 @@ CREATE TABLE knowledge_ingestion_release (
       'OPEN_SOURCE',
       'PUBLIC_DOMAIN',
       'NMPA_PUBLIC_QUERY'
-    )),
-  CONSTRAINT knowledge_ingestion_release_visibility_check
-    CHECK (visibility IN ('CLINIC_SCOPED', 'PLATFORM_PUBLIC_CANDIDATE')),
-  CONSTRAINT knowledge_ingestion_release_visibility_scope_check
-    CHECK (
-      (
-        visibility = 'CLINIC_SCOPED'
-        AND tenant_id <> 'ten_platform_public'
-        AND clinic_id <> 'cli_platform_public'
-      )
-      OR (
-        visibility = 'PLATFORM_PUBLIC_CANDIDATE'
-        AND tenant_id = 'ten_platform_public'
-        AND clinic_id = 'cli_platform_public'
-      )
-    ),
-  CONSTRAINT knowledge_ingestion_release_internal_not_public_check
-    CHECK (NOT (
-      visibility = 'PLATFORM_PUBLIC_CANDIDATE'
-      AND source_kind = 'INTERNAL'
     ))
 );
 
@@ -149,12 +129,6 @@ CREATE TABLE knowledge_tcm_formula (
     CHECK (source_type IN ('CLASSIC', 'OFFICIAL', 'SCHOOL', 'CLINIC')),
   CONSTRAINT knowledge_tcm_formula_review_check
     CHECK (review_status IN ('DRAFT', 'APPROVED', 'REJECTED')),
-  CONSTRAINT knowledge_tcm_formula_clinic_not_public_check
-    CHECK (NOT (
-      source_type = 'CLINIC'
-      AND tenant_id = 'ten_platform_public'
-      AND clinic_id = 'cli_platform_public'
-    )),
   CONSTRAINT knowledge_tcm_formula_release_scope_fk
     FOREIGN KEY (release_id, tenant_id, clinic_id)
     REFERENCES knowledge_ingestion_release (id, tenant_id, clinic_id)
