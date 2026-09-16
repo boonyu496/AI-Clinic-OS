@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI-0226-EXEC-20260916",
+  "work_item_id": "ACI-0226",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-16T10:07:39+08:00",
+  "authorization_source": "Owner explicitly requested implementation of the attached remote H5 clinical scribe capture plan.",
+  "owner_instruction_summary": "Implement the complete plan in an isolated worktree while preserving the dirty shared main checkout.",
+  "scope": "ACI-0226 local implementation, migration, documentation, automated tests, and synthetic browser verification.",
+  "authorized_actions": [
+    "add the authenticated /scribe-capture Android Edge H5 flow",
+    "add remote capture coordination, encrypted chunk upload, finalize, ASR, and draft orchestration",
+    "replace the doctor workspace fake scribe controls with real remote state and safe draft adoption",
+    "add migration 0042, contracts, audit events, documentation, and tests"
+  ],
+  "not_authorized": [
+    "production or preview deployment",
+    "merge or push",
+    "real patient audio or real provider credentials",
+    "implementer final acceptance"
+  ],
+  "final_acceptance_gate": "Independent review by a non-implementer at the exact candidate SHA.",
+  "integrity_sha256": "0226aa1200000000000000000000000000000000000000000000000000000226"
+}

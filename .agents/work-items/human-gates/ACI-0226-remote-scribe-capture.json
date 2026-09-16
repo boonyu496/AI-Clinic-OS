@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-ACI0226-REMOTE-SCRIBE-CAPTURE",
+  "work_item_id": "ACI-0226",
+  "decision": "APPROVED",
+  "approver": "project_owner@ai-clinic-os",
+  "decided_at": "2026-09-16T10:07:39+08:00",
+  "authorization_source": "Owner chat: PLEASE IMPLEMENT THIS PLAN — 医生工作台远程 H5 录音采集计划。",
+  "scope": "在隔离工作树中实现 Android Edge 专用采音 H5、数据库协调状态、加密音频分片、远程命令、转写与 DRAFT_AI_GENERATED 草稿，以及医生工作台安全采纳；执行本地测试并交付独立复核。",
+  "constraints": [
+    "No production or preview deployment, merge, or push",
+    "No real patient recording, real patient data, or real provider credentials",
+    "No automatic formal diagnosis, note confirmation, prescription, billing, or dispensing",
+    "No audio or patient narrative in device commands, ordinary logs, or evidence",
+    "Independent non-implementer review at exact candidate SHA is required"
+  ],
+  "classification": "NO_PATIENT_DATA",
+  "integrity_sha256": "0226aa1100000000000000000000000000000000000000000000000000000226"
+}

@@ -33,6 +33,7 @@ import type { ClinicalScribeConsentMaterialProvider } from "./ports/clinical-scr
 import type { ScribeConsentMaterialStore } from "./ports/clinical-scribe-consent-material.js";
 import type { ProviderSecretCustody } from "./ports/provider-secret-custody.js";
 import type { ClinicalScribeRepository } from "./ports/clinical-scribe-repository.js";
+import type { ClinicalScribeCaptureRepository } from "./ports/clinical-scribe-capture-repository.js";
 import type { ClinicalScribeTranscriptRepository } from "./ports/clinical-scribe-transcript-repository.js";
 import type { AsrBatchTranscriptionProvider } from "./ports/asr-batch-transcription-provider.js";
 import type { ScribeNoteDraftGenerator } from "./ports/scribe-note-draft-generator.js";
@@ -106,6 +107,7 @@ export interface BuildAppOptions {
   clinicalAuditOperationKey?: string;
   clinicalWriteIntentRepository?: ClinicalWriteIntentRepository;
   clinicalScribeRepository?: ClinicalScribeRepository;
+  clinicalScribeCaptureRepository?: ClinicalScribeCaptureRepository;
   clinicalScribeConsentMaterialProvider?: ClinicalScribeConsentMaterialProvider;
   providerSecretCustody?: ProviderSecretCustody;
   scribeConsentMaterialStore?: ScribeConsentMaterialStore;
@@ -548,6 +550,12 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     ...(options.clinicalScribeRepository
       ? { clinicalScribeRepository: options.clinicalScribeRepository }
+      : {}),
+    ...(options.clinicalScribeCaptureRepository
+      ? {
+          clinicalScribeCaptureRepository:
+            options.clinicalScribeCaptureRepository,
+        }
       : {}),
     ...(options.clinicalScribeConsentMaterialProvider
       ? {

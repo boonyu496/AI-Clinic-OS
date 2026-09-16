@@ -1,0 +1,85 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0226a022-6022-4602-8602-260226022601",
+  "work_item_id": "ACI-0226",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration-architecture",
+  "correlation_id": "0226a022-6022-4602-9602-260226022602",
+  "causation_id": "0226a022-6022-4602-a602-260226022603",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0226-remote-scribe-capture.json",
+        "integrity_sha256": "0226aa1100000000000000000000000000000000000000000000000000000226",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0226aa1100000000000000000000000000000000000000000000000000000226"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0226-owner-execution-authorization.json",
+      "integrity_sha256": "0226aa1200000000000000000000000000000000000000000000000000000226",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0226-REMOTE-SCRIBE-CAPTURE",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_OR_REJECT",
+        "evidence_kinds": ["owner_chat_authorization"]
+      }
+    ]
+  },
+  "objective": "Implement a remotely coordinated Android Edge H5 capture device that streams encrypted 15-second audio chunks to the existing clinical-scribe draft pipeline while preserving explicit consent, clinician confirmation, manual fallback, tenant isolation, and audit.",
+  "non_goals": [
+    "No background or lock-screen recording guarantee for pure H5",
+    "No AI diagnosis, treatment, prescription, formal note confirmation, billing, or dispensing",
+    "No WebSocket dependency or long-lived browser audio persistence",
+    "No merge, push, deployment, real patient recording, or implementer final acceptance"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/README.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/adr/ADR-034-REMOTE-H5-CLINICAL-SCRIBE-CAPTURE.md",
+    "services/integration/**",
+    "apps/doctor-web/**"
+  ],
+  "forbidden_actions": [
+    "Do not expose secrets, audio, transcripts, or patient narrative in logs, commands, or evidence",
+    "Do not weaken consent, clinician confirmation, tenant scope, audit, encryption, or manual workflow",
+    "Do not add a background-recording promise that browsers cannot enforce",
+    "Do not merge, push, deploy, use real patient data, or self-approve"
+  ],
+  "inputs": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0226-owner-execution-authorization.json",
+      "integrity_sha256": "0226aa1200000000000000000000000000000000000000000000000000000226",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "integrity_sha256": "0226aa1300000000000000000000000000000000000000000000000000000226"
+}

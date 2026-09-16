@@ -36,6 +36,9 @@ import type { ClinicalGateway } from "../ports/clinical-gateway.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
 import type { ScribeNoteDraftGenerator } from "../ports/scribe-note-draft-generator.js";
 import type { ClinicalScribeProviderRuntime } from "../application/clinical-scribe-provider-runtime.js";
+import { ClinicalScribeCaptureCoordinator } from "../application/clinical-scribe-capture-coordinator.js";
+import type { ClinicalScribeCaptureRepository } from "../ports/clinical-scribe-capture-repository.js";
+import { CAPTURE_MAX_ACTIVE_MS } from "../domain/clinical-scribe-capture.js";
 
 const encounterParamsSchema = z.object({ encounterId: patientIdSchema });
 const sessionParamsSchema = z.object({
@@ -44,7 +47,49 @@ const sessionParamsSchema = z.object({
 });
 const startBodySchema = z.object({
   consent: recordingConsentAttestationSchema,
+  captureDeviceId: z.string().uuid().optional(),
 });
+const captureDeviceParamsSchema = z.object({ deviceId: z.string().uuid() });
+const captureChunkParamsSchema = z.object({
+  encounterId: patientIdSchema,
+  sessionId: recordingSessionIdSchema,
+  sequence: z.coerce.number().int().nonnegative(),
+});
+const captureHeartbeatBodySchema = z
+  .object({
+    acknowledgement: z
+      .object({
+        commandVersion: z.number().int().positive(),
+        state: z.enum([
+          "RECORDING",
+          "PAUSED",
+          "UPLOADING",
+          "INTERRUPTED",
+          "FAILED",
+          "CONSENT_WITHDRAWN",
+        ]),
+        activeRecordingMs: z.number().int().min(0).max(1_800_000),
+      })
+      .optional(),
+  })
+  .strict();
+const captureChunkBodySchema = z
+  .object({
+    deviceId: z.string().uuid(),
+    durationMs: z.number().int().positive().max(20_000),
+    contentSha256: z.string().regex(/^[a-fA-F0-9]{64}$/),
+    base64: z
+      .string()
+      .min(4)
+      .max(1_500_000)
+      .regex(
+        /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/u,
+      ),
+  })
+  .strict();
+const captureFinalizeBodySchema = z
+  .object({ deviceId: z.string().uuid() })
+  .strict();
 const transcribeBodySchema = z.object({
   durationMs: z.number().int().positive(),
   contentType: z
@@ -85,6 +130,7 @@ const spanParamsSchema = z.object({
 export interface ClinicalScribeRouteOptions {
   clinicalGateway?: ClinicalGateway;
   clinicalScribeRepository?: ClinicalScribeRepository;
+  clinicalScribeCaptureRepository?: ClinicalScribeCaptureRepository;
   clinicalScribeConsentMaterialProvider?: ClinicalScribeConsentMaterialProvider;
   providerSecretCustody?: ProviderSecretCustody;
   clinicalScribeAudioStorage?: ClinicalScribeAudioStorage;
@@ -230,6 +276,28 @@ function transcriptServiceFrom(options: ClinicalScribeRouteOptions) {
   });
 }
 
+function captureCoordinatorFrom(options: ClinicalScribeRouteOptions) {
+  const repository = requireConfigured(
+    options.clinicalScribeCaptureRepository,
+    "CLINICAL_SCRIBE_CAPTURE_UNCONFIGURED",
+    "远程采音协调尚未配置。",
+  );
+  return new ClinicalScribeCaptureCoordinator({
+    repository,
+    ...(options.clinicalScribeRepository
+      ? { sessionRepository: options.clinicalScribeRepository }
+      : {}),
+    ...(options.clinicalScribeAudioStorage
+      ? { audioStorage: options.clinicalScribeAudioStorage }
+      : {}),
+    ...(options.clinicalGateway &&
+    options.clinicalScribeRepository &&
+    options.clinicalScribeTranscriptRepository
+      ? { transcriptService: transcriptServiceFrom(options) }
+      : {}),
+  });
+}
+
 async function authorizedRequest(
   request: FastifyRequest,
   options: ClinicalScribeRouteOptions,
@@ -308,10 +376,119 @@ function publicDraft(draft: ScribeWorkingNoteDraft) {
   };
 }
 
+function publicCaptureRun(
+  run: Awaited<ReturnType<ClinicalScribeCaptureCoordinator["readRun"]>>,
+) {
+  if (!run) return null;
+  return {
+    sessionId: run.sessionId,
+    encounterId: run.encounterId,
+    deviceId: run.deviceId,
+    state: run.state,
+    activeRecordingMs: run.activeRecordingMs,
+    lastHeartbeatAt: run.lastHeartbeatAt,
+    commandVersion: run.commandVersion,
+    acknowledgedCommandVersion: run.acknowledgedCommandVersion,
+    commandIssuedAt: run.commandIssuedAt,
+    ...(run.failureCode ? { failureCode: run.failureCode } : {}),
+  };
+}
+
 export function registerClinicalScribeRoutes(
   app: FastifyInstance,
   options: ClinicalScribeRouteOptions,
 ): void {
+  app.post("/v1/clinical-scribe/capture-devices/arm", async (request) => {
+    const body = captureDeviceParamsSchema.parse(request.body);
+    const authorized = await authorizedRequest(
+      request,
+      options,
+      authorizationActionIds.CLINICAL_SCRIBE_CONTROL,
+    );
+    const device = await captureCoordinatorFrom(options).armDevice({
+      context: authorized.context,
+      actor: authorized.actor,
+      correlationId: request.id,
+      deviceId: body.deviceId,
+    });
+    return { data: { device }, correlationId: request.id };
+  });
+
+  app.get("/v1/clinical-scribe/capture-devices/current", async (request) => {
+    const authorized = await authorizedRequest(
+      request,
+      options,
+      authorizationActionIds.CLINICAL_SCRIBE_READ,
+    );
+    const device = await captureCoordinatorFrom(options).readDevice({
+      context: authorized.context,
+      actor: authorized.actor,
+      correlationId: request.id,
+    });
+    return { data: { device: device ?? null }, correlationId: request.id };
+  });
+
+  app.post(
+    "/v1/clinical-scribe/capture-devices/:deviceId/heartbeat",
+    async (request) => {
+      const params = captureDeviceParamsSchema.parse(request.params);
+      const body = captureHeartbeatBodySchema.parse(request.body ?? {});
+      const authorized = await authorizedRequest(
+        request,
+        options,
+        authorizationActionIds.CLINICAL_SCRIBE_CONTROL,
+      );
+      const coordinator = captureCoordinatorFrom(options);
+      const result = await coordinator.heartbeat({
+        context: authorized.context,
+        actor: authorized.actor,
+        correlationId: request.id,
+        deviceId: params.deviceId,
+        ...(body.acknowledgement
+          ? { acknowledgement: body.acknowledgement }
+          : {}),
+      });
+      if (
+        result.run?.state === "RECORDING" &&
+        result.run.activeRecordingMs >= CAPTURE_MAX_ACTIVE_MS
+      ) {
+        const session = await authorized.service.readCurrentSession({
+          context: authorized.context,
+          encounterId: result.run.encounterId,
+          actor: authorized.actor,
+          correlationId: request.id,
+        });
+        if (
+          session?.id === result.run.sessionId &&
+          session.status === "RECORDING"
+        ) {
+          await authorized.service.transitionSession({
+            context: authorized.context,
+            encounterId: result.run.encounterId,
+            sessionId: result.run.sessionId,
+            actor: authorized.actor,
+            correlationId: request.id,
+            idempotencyKey: `capture-limit:${result.run.sessionId}`,
+            action: "STOP",
+            expectedVersion: session.version,
+          });
+          result.run = (
+            await coordinator.queueCommand({
+              context: authorized.context,
+              actor: authorized.actor,
+              correlationId: request.id,
+              encounterId: result.run.encounterId,
+              sessionId: result.run.sessionId,
+              action: "STOP",
+              idempotencyKey: `capture-limit:${result.run.sessionId}`,
+            })
+          ).run;
+        }
+      }
+      return { data: result, correlationId: request.id };
+    },
+  );
+
   app.get(
     "/v1/encounters/:encounterId/clinical-scribe/capability",
     async (request) => {
@@ -344,8 +521,21 @@ export function registerClinicalScribeRoutes(
         actor: authorized.actor,
         correlationId: request.id,
       });
+      const capture =
+        session && options.clinicalScribeCaptureRepository
+          ? await captureCoordinatorFrom(options).readRun({
+              context: authorized.context,
+              encounterId: params.encounterId,
+              sessionId: session.id,
+              actor: authorized.actor,
+              correlationId: request.id,
+            })
+          : undefined;
       return {
-        data: { session: session ? publicSession(session) : null },
+        data: {
+          session: session ? publicSession(session) : null,
+          capture: publicCaptureRun(capture),
+        },
         correlationId: request.id,
       };
     },
@@ -361,17 +551,67 @@ export function registerClinicalScribeRoutes(
         options,
         authorizationActionIds.CLINICAL_SCRIBE_CONTROL,
       );
+      if (options.clinicalScribeCaptureRepository && !body.captureDeviceId) {
+        throw new AppError(
+          400,
+          "CAPTURE_DEVICE_REQUIRED",
+          "请先在手机端启用采音设备。",
+          false,
+        );
+      }
+      if (body.captureDeviceId) {
+        const device = await captureCoordinatorFrom(options).readDevice({
+          context: authorized.context,
+          actor: authorized.actor,
+          correlationId: request.id,
+          deviceId: body.captureDeviceId,
+        });
+        if (!device || device.state !== "READY")
+          throw new AppError(
+            409,
+            "CAPTURE_DEVICE_OFFLINE",
+            "采音设备未就绪。",
+            false,
+          );
+      }
+      const startIdempotencyKey = idempotencyKeyFrom(request);
       const result = await authorized.service.startSession({
         context: authorized.context,
         encounterId: params.encounterId,
         actor: authorized.actor,
         correlationId: request.id,
-        idempotencyKey: idempotencyKeyFrom(request),
+        idempotencyKey: startIdempotencyKey,
         consent: body.consent,
       });
+      let capture;
+      if (body.captureDeviceId) {
+        try {
+          capture = await captureCoordinatorFrom(options).bindRun({
+            context: authorized.context,
+            actor: authorized.actor,
+            correlationId: request.id,
+            encounterId: params.encounterId,
+            sessionId: result.session.id,
+            deviceId: body.captureDeviceId,
+          });
+        } catch (error) {
+          await authorized.service.transitionSession({
+            context: authorized.context,
+            encounterId: params.encounterId,
+            sessionId: result.session.id,
+            actor: authorized.actor,
+            correlationId: request.id,
+            idempotencyKey: `capture-bind-compensate:${startIdempotencyKey}`,
+            action: "STOP",
+            expectedVersion: result.session.version,
+          });
+          throw error;
+        }
+      }
       return {
         data: {
           session: publicSession(result.session),
+          capture: capture ? publicCaptureRun(capture) : null,
           replayed: result.replayed,
         },
         correlationId: request.id,
@@ -420,6 +660,29 @@ export function registerClinicalScribeRoutes(
     },
   );
 
+  app.get(
+    "/v1/encounters/:encounterId/clinical-scribe/sessions/:sessionId/capture",
+    async (request) => {
+      const params = sessionParamsSchema.parse(request.params);
+      const authorized = await authorizedRequest(
+        request,
+        options,
+        authorizationActionIds.CLINICAL_SCRIBE_READ,
+      );
+      const capture = await captureCoordinatorFrom(options).readRun({
+        context: authorized.context,
+        actor: authorized.actor,
+        correlationId: request.id,
+        encounterId: params.encounterId,
+        sessionId: params.sessionId,
+      });
+      return {
+        data: { capture: publicCaptureRun(capture) },
+        correlationId: request.id,
+      };
+    },
+  );
+
   app.post(
     "/v1/encounters/:encounterId/clinical-scribe/sessions/:sessionId/actions",
     async (request) => {
@@ -430,19 +693,119 @@ export function registerClinicalScribeRoutes(
         options,
         authorizationActionIds.CLINICAL_SCRIBE_CONTROL,
       );
-      const result = await authorized.service.transitionSession({
-        context: authorized.context,
-        encounterId: params.encounterId,
-        sessionId: params.sessionId,
-        actor: authorized.actor,
-        correlationId: request.id,
-        idempotencyKey: idempotencyKeyFrom(request),
-        action: body.action,
-        expectedVersion: body.expectedVersion,
-      });
+      const actionIdempotencyKey = idempotencyKeyFrom(request);
+      const currentCapture = options.clinicalScribeCaptureRepository
+        ? await captureCoordinatorFrom(options).readRun({
+            context: authorized.context,
+            actor: authorized.actor,
+            correlationId: request.id,
+            encounterId: params.encounterId,
+            sessionId: params.sessionId,
+          })
+        : undefined;
+      const interruptedResume =
+        body.action === "RESUME" && currentCapture?.state === "INTERRUPTED";
+      const result = interruptedResume
+        ? {
+            session: await authorized.service.readCurrentSession({
+              context: authorized.context,
+              encounterId: params.encounterId,
+              actor: authorized.actor,
+              correlationId: request.id,
+            }),
+            replayed: false,
+          }
+        : await authorized.service.transitionSession({
+            context: authorized.context,
+            encounterId: params.encounterId,
+            sessionId: params.sessionId,
+            actor: authorized.actor,
+            correlationId: request.id,
+            idempotencyKey: actionIdempotencyKey,
+            action: body.action,
+            expectedVersion: body.expectedVersion,
+          });
+      if (!result.session || result.session.id !== params.sessionId) {
+        throw new AppError(
+          404,
+          "CLINICAL_SCRIBE_SESSION_NOT_FOUND",
+          "未找到当前录音会话。",
+          false,
+        );
+      }
+      const capture = options.clinicalScribeCaptureRepository
+        ? await captureCoordinatorFrom(options).queueCommand({
+            context: authorized.context,
+            actor: authorized.actor,
+            correlationId: request.id,
+            encounterId: params.encounterId,
+            sessionId: params.sessionId,
+            action: body.action,
+            idempotencyKey: actionIdempotencyKey,
+          })
+        : undefined;
       return {
         data: {
           session: publicSession(result.session),
+          capture: capture ? publicCaptureRun(capture.run) : null,
+          replayed: result.replayed,
+        },
+        correlationId: request.id,
+      };
+    },
+  );
+
+  app.put(
+    "/v1/encounters/:encounterId/clinical-scribe/sessions/:sessionId/audio-chunks/:sequence",
+    async (request) => {
+      const params = captureChunkParamsSchema.parse(request.params);
+      const body = captureChunkBodySchema.parse(request.body);
+      const authorized = await authorizedRequest(
+        request,
+        options,
+        authorizationActionIds.CLINICAL_SCRIBE_CONTROL,
+      );
+      const bytes = Buffer.from(body.base64, "base64");
+      const result = await captureCoordinatorFrom(options).writeChunk({
+        context: authorized.context,
+        actor: authorized.actor,
+        correlationId: request.id,
+        encounterId: params.encounterId,
+        sessionId: params.sessionId,
+        deviceId: body.deviceId,
+        sequence: params.sequence,
+        durationMs: body.durationMs,
+        contentSha256: body.contentSha256,
+        bytes,
+      });
+      return {
+        data: { uploaded: true, replayed: result.replayed },
+        correlationId: request.id,
+      };
+    },
+  );
+
+  app.post(
+    "/v1/encounters/:encounterId/clinical-scribe/sessions/:sessionId/audio/finalize",
+    async (request) => {
+      const params = sessionParamsSchema.parse(request.params);
+      const body = captureFinalizeBodySchema.parse(request.body);
+      const authorized = await authorizedRequest(
+        request,
+        options,
+        authorizationActionIds.CLINICAL_SCRIBE_CONTROL,
+      );
+      const result = await captureCoordinatorFrom(options).finalize({
+        context: authorized.context,
+        actor: authorized.actor,
+        correlationId: request.id,
+        encounterId: params.encounterId,
+        sessionId: params.sessionId,
+        deviceId: body.deviceId,
+      });
+      return {
+        data: {
+          capture: publicCaptureRun(result.run),
           replayed: result.replayed,
         },
         correlationId: request.id,

@@ -186,6 +186,17 @@ Patient 路由要求 `x-tenant-id`、`x-clinic-id`；Patient 建档、人工确�
 
 当前端点仍是开发契约，Medplum 运行时验证和认证网关完成前不得公开到生产网络。受保护临床端点仅接受由服务端可信 principal 导出的决策：当前最小策略要求目标资源范围内的有效 `CLINICIAN` 角色分配、有效诊所成员关系和有效临床资格同时存在。`x-tenant-id`、`x-clinic-id`、浏览器状态或前端权限标记均不能作为授权依据；未知动作和任一属性缺失或不匹配均默认拒绝。
 
+## ACI-0226 / ADR-034 远程 H5 采音契约
+
+- `POST /v1/clinical-scribe/capture-devices/arm` 只接受服务器可信的同范围 `DOCTOR + PHYSICIAN`，登记一个 UUID 设备标识；同一 tenant/clinic/doctor 仅允许一个未撤销设备。响应只有设备 ID、`READY|BUSY|OFFLINE|REVOKED` 和心跳时间，不含患者正文。
+- `GET /v1/clinical-scribe/capture-devices/current` 返回当前医生设备最小状态。`POST /v1/clinical-scribe/capture-devices/:deviceId/heartbeat` 每秒续租并确认命令版本；命令只含动作和不透明 Encounter/session ID。重复确认不得回退活动时长，页面隐藏或连续三次失败由手机本地暂停，恢复后仅响应新的明确 `RESUME` 或 `STOP`。
+- 既有 session 创建请求在远程协调运行时必须携带 `captureDeviceId`。设备需为同范围 `READY`，Encounter、当前批准同意材料和 `DOCTOR + PHYSICIAN` 门禁保持不变。会话建立后先为 `STARTING`；手机确认前电脑不得显示 `RECORDING`。
+- 既有 actions 仍要求 `expectedVersion` 与 `Idempotency-Key`，但 `PAUSE|RESUME|STOP|WITHDRAW_CONSENT` 会排入版本化远程命令。`INTERRUPTED` 恢复时临床 session 可保持 `RECORDING`，服务端仅排入新 `RESUME`，不得伪造一次无效临床状态跃迁。
+- `PUT /v1/encounters/:encounterId/clinical-scribe/sessions/:sessionId/audio-chunks/:sequence` 接受 `deviceId`、时长、SHA-256 和 base64 PCM/WAV。每片上限 1MiB，总量 64MiB；服务端验证 16kHz、16-bit、单声道、序号、哈希与 scope，并用绑定 tenant/clinic/Encounter/session/device/sequence/version 的 AES-256-GCM AAD 保存。
+- `POST .../audio/finalize` 仅在手机确认 `UPLOADING` 后执行。服务端先验证从 0 开始且连续的全部分片、活动时长不超过 30 分钟，再封存完整 WAV。缺片、篡改或越限返回 `CAPTURE_AUDIO_INCOMPLETE` / `CAPTURE_LIMIT_REACHED`，不得调用 ASR 或生成草稿。
+- 处理状态依次为 `TRANSCRIBING → DRAFTING → DRAFT_READY`。同一 session 的音频封存、转写和草稿键稳定派生；重试复用既有 transcript/draft，不二次调用 ASR。短分片在完整 WAV 封存后删除；既有转写后音频删除收敛与 24 小时上限继续适用。
+- 草稿字段闭集为主诉、现病史、既往史、过敏史、用药史和查体。响应保留来源片段和不确定性，不允许诊断、处方或治疗计划。Doctor Web 只把医生显式采纳的内容安全合并到空白病历草稿字段，仍不得自动确认正式病历。
+
 ## ACI-0114 端点（部分实现候选）
 
 本节核心契约已获临床安全负责人批准。当前隔离分支已实现下列五个既有端点；业务代码候选仍须独立复核和真实 Medplum/OIDC/PostgreSQL 验证。更正与 care relationship 的精确补充已形成候选，见 [ADR-008 补充 01](./adr/ADR-008-ADDENDUM-01-CORRECTION-AND-CARE-RELATIONSHIP.md)，但在临床安全批准与独立复核前仍为 `STOP_NO_WRITE`。

@@ -118,8 +118,20 @@ export function WorkspaceChrome({
       <aside className="side-nav">
         <div className="brand-mark v4-brand-mark" aria-label="AI Clinic OS">
           <span className="brand-symbol v4-brand-symbol" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M10 4V16M4 10H16" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M10 4V16M4 10H16"
+                stroke="white"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
           </span>
           <span className="v4-brand-text">
@@ -217,7 +229,10 @@ export function WorkspaceChrome({
           </div>
         </header>
         {identitySource === "LOCAL_WALKTHROUGH" && (
-          <p className="local-walkthrough-banner local-walkthrough-banner--chrome" role="status">
+          <p
+            className="local-walkthrough-banner local-walkthrough-banner--chrome"
+            role="status"
+          >
             本地演示视角（非服务器身份）。不会签发令牌、不会建立员工会话，也不能授予签方或发药权限。
           </p>
         )}

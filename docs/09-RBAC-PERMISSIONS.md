@@ -104,6 +104,13 @@ Doctor Web（ACI-0156）把 P0 界面拆成四个工作台外壳：医生接诊�
 - `SCRIBE_CONSENT_MATERIAL_REGISTER` 仅允许同范围 `DOCTOR + PHYSICIAN` 登记已批准告知全文。诊所管理员不能代签。
 - 配密钥或登记告知不等于录音已启用：问诊录音仍须服务端核对已分配能力、批准材料、加密存储与运行时 ASR。Feature flag 不得关闭这些门禁。
 
+## ACI-0226 远程采音设备权限
+
+- `/scribe-capture`、设备待命、心跳、命令确认、分片上传和 finalize 全部复用 `CLINICAL_SCRIBE_READ/CONTROL`，要求可信 principal 在精确 tenant/clinic 中同时具有 active `DOCTOR`、active membership 和 `PHYSICIAN`。NURSE、CLINIC_ADMIN、PLATFORM_ADMIN、AI、跨诊所或浏览器自报角色默认拒绝。
+- 设备 ID 不是权限凭据。每次读取或写入必须同时匹配 tenant、clinic、doctor、Encounter、session 和 device；同一医生的另一设备不能接管进行中会话。
+- 手机页面不获得患者姓名、病历正文、转写或草稿。电脑端完成本次患者核对和版本化录音同意；手机的首次麦克风授权不能代替每次同意。
+- 录音拒绝、撤回、断线、Provider 故障或手机页面被系统回收不得撤销手工病历权限，也不得授予自动诊断、病历确认、签方、收费或发药权限。
+
 ## ACI-0211 Provider 密钥所有权（运行时候选）
 
 2026-09-13 所有者修正：供应商密钥只由平台管理员配置。ACI-0211 已把运行时拆分如下；独立复核延后到统一复核，不得自我最终验收。

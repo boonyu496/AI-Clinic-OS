@@ -127,6 +127,47 @@ export interface ClinicalScribeSession {
   };
 }
 
+export interface CaptureDeviceView {
+  id: string;
+  state: "READY" | "BUSY" | "OFFLINE" | "REVOKED";
+  lastHeartbeatAt: string;
+}
+
+export interface CaptureCommandView {
+  version: number;
+  action: "START" | "PAUSE" | "RESUME" | "STOP" | "WITHDRAW_CONSENT";
+  encounterId: string;
+  sessionId: string;
+}
+
+export interface CaptureRunView {
+  sessionId: string;
+  encounterId: string;
+  deviceId: string;
+  state:
+    | "STARTING"
+    | "RECORDING"
+    | "PAUSED"
+    | "UPLOADING"
+    | "TRANSCRIBING"
+    | "DRAFTING"
+    | "DRAFT_READY"
+    | "INTERRUPTED"
+    | "FAILED"
+    | "CONSENT_WITHDRAWN";
+  activeRecordingMs: number;
+  lastHeartbeatAt: string;
+  commandVersion: number;
+  acknowledgedCommandVersion: number;
+  commandIssuedAt: string;
+  command?: CaptureCommandView;
+  failureCode?:
+    | "CAPTURE_DEVICE_OFFLINE"
+    | "CAPTURE_COMMAND_TIMEOUT"
+    | "CAPTURE_AUDIO_INCOMPLETE"
+    | "CAPTURE_LIMIT_REACHED";
+}
+
 export type ClinicalScribeSpeaker = "DOCTOR" | "PATIENT" | "UNKNOWN";
 
 export interface ClinicalScribeTranscriptSpan {
@@ -1540,6 +1581,85 @@ export async function getClinicalScribeSession(
   return response.data.session;
 }
 
+export async function getClinicalScribeSessionState(
+  encounterId: string,
+): Promise<{
+  session: ClinicalScribeSession | null;
+  capture: CaptureRunView | null;
+}> {
+  const response = await apiRequest<{
+    data: {
+      session: ClinicalScribeSession | null;
+      capture: CaptureRunView | null;
+    };
+  }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/clinical-scribe/session`,
+  );
+  return response.data;
+}
+
+export async function armClinicalScribeCaptureDevice(
+  deviceId: string,
+): Promise<CaptureDeviceView> {
+  const response = await apiRequest<{ data: { device: CaptureDeviceView } }>(
+    "/v1/clinical-scribe/capture-devices/arm",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ deviceId }),
+    },
+  );
+  return response.data.device;
+}
+
+export async function getCurrentClinicalScribeCaptureDevice(): Promise<CaptureDeviceView | null> {
+  const response = await apiRequest<{
+    data: { device: CaptureDeviceView | null };
+  }>("/v1/clinical-scribe/capture-devices/current");
+  return response.data.device;
+}
+
+export async function getClinicalScribeCaptureRun(
+  encounterId: string,
+  sessionId: string,
+): Promise<CaptureRunView | null> {
+  const response = await apiRequest<{
+    data: { capture: CaptureRunView | null };
+  }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/clinical-scribe/sessions/${encodeURIComponent(sessionId)}/capture`,
+  );
+  return response.data.capture;
+}
+
+export async function heartbeatClinicalScribeCaptureDevice(input: {
+  deviceId: string;
+  acknowledgement?: {
+    commandVersion: number;
+    state:
+      | "RECORDING"
+      | "PAUSED"
+      | "UPLOADING"
+      | "INTERRUPTED"
+      | "FAILED"
+      | "CONSENT_WITHDRAWN";
+    activeRecordingMs: number;
+  };
+}): Promise<{ device: CaptureDeviceView; run?: CaptureRunView }> {
+  const response = await apiRequest<{
+    data: { device: CaptureDeviceView; run?: CaptureRunView };
+  }>(
+    `/v1/clinical-scribe/capture-devices/${encodeURIComponent(input.deviceId)}/heartbeat`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(
+        input.acknowledgement ? { acknowledgement: input.acknowledgement } : {},
+      ),
+    },
+  );
+  return response.data;
+}
+
 export async function startClinicalScribeSession(input: {
   encounterId: string;
   idempotencyKey: string;
@@ -1551,6 +1671,7 @@ export async function startClinicalScribeSession(input: {
     confirmedAt: string;
     explicitlyConfirmed: true;
   };
+  captureDeviceId?: string;
 }): Promise<ClinicalScribeSession> {
   const response = await apiRequest<{
     data: { session: ClinicalScribeSession; replayed: boolean };
@@ -1562,10 +1683,70 @@ export async function startClinicalScribeSession(input: {
         "Content-Type": "application/json",
         "Idempotency-Key": input.idempotencyKey,
       },
-      body: JSON.stringify({ consent: input.consent }),
+      body: JSON.stringify({
+        consent: input.consent,
+        ...(input.captureDeviceId
+          ? { captureDeviceId: input.captureDeviceId }
+          : {}),
+      }),
     },
   );
   return response.data.session;
+}
+
+async function blobBase64(blob: Blob): Promise<string> {
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.addEventListener("load", () => {
+      const result = String(reader.result);
+      const separator = result.indexOf(",");
+      if (separator < 0) reject(new Error("录音编码失败。"));
+      else resolve(result.slice(separator + 1));
+    });
+    reader.addEventListener("error", () => reject(new Error("录音读取失败。")));
+    reader.readAsDataURL(blob);
+  });
+}
+
+export async function uploadClinicalScribeAudioChunk(input: {
+  encounterId: string;
+  sessionId: string;
+  deviceId: string;
+  sequence: number;
+  durationMs: number;
+  contentSha256: string;
+  blob: Blob;
+}): Promise<void> {
+  const base64 = await blobBase64(input.blob);
+  await apiRequest(
+    `/v1/encounters/${encodeURIComponent(input.encounterId)}/clinical-scribe/sessions/${encodeURIComponent(input.sessionId)}/audio-chunks/${input.sequence}`,
+    {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        deviceId: input.deviceId,
+        durationMs: input.durationMs,
+        contentSha256: input.contentSha256,
+        base64,
+      }),
+    },
+  );
+}
+
+export async function finalizeClinicalScribeCapture(input: {
+  encounterId: string;
+  sessionId: string;
+  deviceId: string;
+}): Promise<CaptureRunView> {
+  const response = await apiRequest<{ data: { capture: CaptureRunView } }>(
+    `/v1/encounters/${encodeURIComponent(input.encounterId)}/clinical-scribe/sessions/${encodeURIComponent(input.sessionId)}/audio/finalize`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ deviceId: input.deviceId }),
+    },
+  );
+  return response.data.capture;
 }
 
 export async function transitionClinicalScribeSession(input: {

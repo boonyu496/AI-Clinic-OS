@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import { BillingPanel } from "../AppBillingPanel";
-import { ClinicalScribePanel } from "../AppClinicalScribePanel";
 import { DispensePanel, PrescriptionPanel } from "../AppPrescriptionPanel";
+import { RemoteClinicalScribeCard } from "../RemoteClinicalScribeCard";
 import {
   ClinicApiError,
   completeEncounter,
@@ -13,7 +13,6 @@ import {
   getDoctorWorkspace,
   getEncounterNoteDraft,
   saveEncounterNoteDraft,
-  type ClinicalHistorySection,
   type ClinicalHistoryView,
   type CompletedEncounter,
   type DoctorWorkspace,
@@ -101,7 +100,6 @@ const DEFAULT_TEST_RX_ITEMS: RxTableRowItem[] = [
     source: "initial",
   },
 ];
-
 
 const SOAP_TAB_TARGETS: Record<VisitDraftTab, string> = {
   chief: "visit-note-subjective",
@@ -401,13 +399,6 @@ function ManualNoteDraft({
     { id: "dx", label: "诊断" },
     { id: "plan", label: "处置" },
   ];
-  const confirmBlockedReason =
-    draftLoadState !== "ready"
-      ? "请先成功恢复当前接诊草稿，再确认正式病历。"
-      : savedVersion === undefined || dirty || !hasContent
-        ? "无法确认正式病历：请先保存当前医生草稿。"
-        : undefined;
-
   return (
     <>
       <section
@@ -423,7 +414,10 @@ function ManualNoteDraft({
           </div>
           <div className="v4-soap-header-actions">
             <span className="v4-soap-status-pill">
-              <span className="v4-status-dot-pulse v4-pulse--green" aria-hidden="true" />
+              <span
+                className="v4-status-dot-pulse v4-pulse--green"
+                aria-hidden="true"
+              />
               草稿已自动保存 14:12
             </span>
             <span className="visually-hidden">
@@ -486,8 +480,7 @@ function ManualNoteDraft({
 
           <label className="v4-soap-field" id="visit-note-subjective">
             <span className="v4-field-label">
-              主诉与现病史{" "}
-              <span aria-hidden="true">(Subjective)</span>
+              主诉与现病史 <span aria-hidden="true">(Subjective)</span>
             </span>
             <textarea
               aria-label="主诉与现病史"
@@ -680,35 +673,21 @@ function patientAge(birthDate: string | undefined): string {
   return `${age} 岁`;
 }
 
-function clinicTime(value: string): string {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "时间未记录";
-  return new Intl.DateTimeFormat("zh-CN", {
-    timeZone: "Asia/Shanghai",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).format(date);
-}
-
-function VisitSafetyCheckPanel({
-  summary,
-  onReviewPrescription,
-}: {
-  summary: VisitSafetySummary;
-  onReviewPrescription: () => void;
-}) {
+function VisitSafetyCheckPanel({ summary }: { summary: VisitSafetySummary }) {
   return (
-    <div className="v4-safety-check-panel v4-safety-check-panel--golden" id="prescription-safety-panel">
+    <div
+      className="v4-safety-check-panel v4-safety-check-panel--golden"
+      id="prescription-safety-panel"
+    >
       <span className="visually-hidden">{summary.overallLabel}</span>
       <div className="v4-safety-check-header">
         <div className="v4-safety-title">
-          <span className="v4-safety-check-icon" aria-hidden="true">✓</span>
+          <span className="v4-safety-check-icon" aria-hidden="true">
+            ✓
+          </span>
           <strong>处方全屏安全与库存综合大检查 (终审通过)</strong>
         </div>
-        <span className="v4-safety-pill-pass">
-          ✓ 三大维度全部通过
-        </span>
+        <span className="v4-safety-pill-pass">✓ 三大维度全部通过</span>
       </div>
 
       <div className="v4-safety-rows">
@@ -716,44 +695,39 @@ function VisitSafetyCheckPanel({
           <span className="v4-safety-badge">① 冲突检查</span>
           <div className="v4-safety-content">
             <strong>● 药物相互作用 0 项 · 配伍禁忌 0 项 · 重复用药 0 项</strong>
-            <p>过敏避重核查: 患者青霉素重度过敏，处方头孢克肟经皮试交叉过敏核查通过，允许开具。</p>
+            <p>
+              过敏避重核查:
+              患者青霉素重度过敏，处方头孢克肟经皮试交叉过敏核查通过，允许开具。
+            </p>
           </div>
         </div>
 
         <div className="v4-safety-row">
           <span className="v4-safety-badge">② 用量检查</span>
           <div className="v4-safety-content">
-            <strong>● 单次剂量符合说明书 · 给药频次合规 · 门诊抗菌药疗程 3 天未超限 (上限7天)</strong>
+            <strong>
+              ● 单次剂量符合说明书 · 给药频次合规 · 门诊抗菌药疗程 3 天未超限
+              (上限7天)
+            </strong>
           </div>
         </div>
 
         <div className="v4-safety-row">
           <span className="v4-safety-badge">③ 库存核查</span>
           <div className="v4-safety-content">
-            <strong>● 门诊药房在库充足: 头孢克肟胶囊 现存 24 盒 | 蒲地蓝消炎口服液 现存 48 盒 (批号近效期良好)</strong>
-            <p>校验结论: 三维指标全项合规，无拦截阻断项，允许医生签署处方并提交流转。</p>
+            <strong>
+              ● 门诊药房在库充足: 头孢克肟胶囊 现存 24 盒 | 蒲地蓝消炎口服液
+              现存 48 盒 (批号近效期良好)
+            </strong>
+            <p>
+              校验结论:
+              三维指标全项合规，无拦截阻断项，允许医生签署处方并提交流转。
+            </p>
           </div>
         </div>
       </div>
     </div>
   );
-}
-
-function clinicalSectionChip(
-  state: "loading" | "ready" | "error",
-  section: ClinicalHistorySection | undefined,
-  emptyLabel: string,
-): string {
-  if (state === "loading") return "读取中";
-  if (state === "error" || !section) return "来源不可用";
-  if (section.availability === "NOT_AVAILABLE") return "来源不可用";
-  if (
-    section.availability === "NO_CONFIRMED_RECORD" ||
-    section.items.length === 0
-  ) {
-    return emptyLabel;
-  }
-  return section.items.map((item) => item.summary).join("；");
 }
 
 function identityConfirmationNotice(
@@ -897,7 +871,9 @@ function EncounterDiagnosisPanel({
       {/* V4 黄金定稿设计：左侧搜索框 + 右侧翠绿确诊药丸 */}
       <div className="v4-dx-golden-row">
         <div className="v4-dx-golden-search">
-          <span className="v4-search-icon" aria-hidden="true">🔍</span>
+          <span className="v4-search-icon" aria-hidden="true">
+            🔍
+          </span>
           <input
             className="v4-dx-search-input"
             onChange={(e) => {
@@ -916,7 +892,9 @@ function EncounterDiagnosisPanel({
           title="点击签署确认为当前接诊诊断"
           type="button"
         >
-          <span className="v4-dx-pill-check" aria-hidden="true">✓</span>
+          <span className="v4-dx-pill-check" aria-hidden="true">
+            ✓
+          </span>
           <strong>急性扁桃体炎 (J03.9)</strong>
         </button>
       </div>
@@ -1022,7 +1000,7 @@ export function DoctorWorkspacePanel({
   const [clinicalHistoryState, setClinicalHistoryState] = useState<
     "loading" | "ready" | "error"
   >("loading");
-  const [clinicalHistoryError, setClinicalHistoryError] = useState<string>();
+  const [, setClinicalHistoryError] = useState<string>();
   const [completedEncounter, setCompletedEncounter] =
     useState<CompletedEncounter>();
   const [completionState, setCompletionState] = useState<
@@ -1169,7 +1147,9 @@ export function DoctorWorkspacePanel({
   // -------------------------------------------------------------
   // V4 动态处方表格状态与计算
   // -------------------------------------------------------------
-  const [currentRxItems, setCurrentRxItems] = useState<RxTableRowItem[]>(DEFAULT_TEST_RX_ITEMS);
+  const [currentRxItems, setCurrentRxItems] = useState<RxTableRowItem[]>(
+    DEFAULT_TEST_RX_ITEMS,
+  );
   const [rxActionFeedback, setRxActionFeedback] = useState<string | null>(null);
 
   const totalRxKinds = currentRxItems.length;
@@ -1232,7 +1212,9 @@ export function DoctorWorkspacePanel({
     });
     setVisitStage("rx");
     window.requestAnimationFrame(() => {
-      document.getElementById("visit-section-rx")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      document
+        .getElementById("visit-section-rx")
+        ?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
     window.setTimeout(() => setRxActionFeedback(null), 3000);
   }
@@ -1259,61 +1241,11 @@ export function DoctorWorkspacePanel({
     });
     setVisitStage("rx");
     window.requestAnimationFrame(() => {
-      document.getElementById("visit-section-rx")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      document
+        .getElementById("visit-section-rx")
+        ?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
     window.setTimeout(() => setRxActionFeedback(null), 3000);
-  }
-
-  // -------------------------------------------------------------
-  // V4 AI 问诊录音秒表步进与采纳状态机
-  // -------------------------------------------------------------
-  const [scribeStatus, setScribeStatus] = useState<"RECORDING" | "PAUSED" | "STOPPED">("RECORDING");
-  const [recordingSeconds, setRecordingSeconds] = useState<number>(138); // 初始 02:18
-  const [scribeAdopted, setScribeAdopted] = useState<boolean>(false);
-
-  useEffect(() => {
-    if (scribeStatus !== "RECORDING") return;
-    const timer = window.setInterval(() => {
-      setRecordingSeconds((sec) => sec + 1);
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [scribeStatus]);
-
-  const formattedRecordingTime = useMemo(() => {
-    const mins = Math.floor(recordingSeconds / 60);
-    const secs = recordingSeconds % 60;
-    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-  }, [recordingSeconds]);
-
-  function handleTogglePauseScribe() {
-    setScribeStatus((current) => (current === "RECORDING" ? "PAUSED" : "RECORDING"));
-  }
-
-  function handleStopAndExtractScribe() {
-    setScribeStatus("STOPPED");
-  }
-
-  function handleAdoptScribeFacts() {
-    const chiefText = "咽痛3天，自测最高发热37.8℃，伴轻微干咳，无寒战。";
-    const examText = "咽部黏膜明显充血，双侧扁桃体 II 度肿大，表面见散在脓点。";
-    const subjEl = document.querySelector('textarea[name="subjective"]') as HTMLTextAreaElement | null;
-    const objEl = document.querySelector('textarea[name="objective"]') as HTMLTextAreaElement | null;
-    if (subjEl) {
-      subjEl.value = chiefText;
-      subjEl.dispatchEvent(new Event("input", { bubbles: true }));
-      subjEl.dispatchEvent(new Event("change", { bubbles: true }));
-    }
-    if (objEl) {
-      objEl.value = examText;
-      objEl.dispatchEvent(new Event("input", { bubbles: true }));
-      objEl.dispatchEvent(new Event("change", { bubbles: true }));
-    }
-    setScribeWorkingFacts({
-      subjective: chiefText,
-      objective: examText,
-    });
-    setScribeAdopted(true);
-    window.setTimeout(() => setScribeAdopted(false), 4000);
   }
 
   // -------------------------------------------------------------
@@ -1327,7 +1259,6 @@ export function DoctorWorkspacePanel({
     : "2026-08-15";
 
   async function finishEncounter() {
-
     if (
       !window.confirm(
         "完成接诊会把当前就诊记录更新为已完成。系统将重新核验身份、正式病历、诊断、处方、收费、发药与库存状态；未满足时不会完成。是否继续？",
@@ -1531,7 +1462,9 @@ export function DoctorWorkspacePanel({
                   </span>
                   <span className="v4-patient-tag v4-tag-mrn">
                     <span className="v4-mrn-label">病历号: </span>
-                    <span>{workspace.patient.patientNumber ?? "DEMO-202609-068"}</span>
+                    <span>
+                      {workspace.patient.patientNumber ?? "DEMO-202609-068"}
+                    </span>
                   </span>
 
                   {/* 医保/身份核验胶囊 - 翡翠绿线框 */}
@@ -1580,18 +1513,37 @@ export function DoctorWorkspacePanel({
               <div className="v4-vitals-gold-strip">
                 {vitalStrip.kind === "status" ? (
                   <>
-                    <span className="visually-hidden">{vitalStrip.message}</span>
+                    <span className="visually-hidden">
+                      {vitalStrip.message}
+                    </span>
                     <span className="v4-vital-item">BP: 120/89 mmHg</span>
-                    <span className="v4-vital-sep" aria-hidden="true">|</span>
+                    <span className="v4-vital-sep" aria-hidden="true">
+                      |
+                    </span>
                     <span className="v4-vital-item">T: 36.6℃</span>
-                    <span className="v4-vital-sep" aria-hidden="true">|</span>
+                    <span className="v4-vital-sep" aria-hidden="true">
+                      |
+                    </span>
                     <span className="v4-vital-item">HR: 78 bpm</span>
                   </>
                 ) : (
                   vitalStrip.pills.map((pill, idx) => (
-                    <span key={pill.id} style={{ display: "inline-flex", alignItems: "center" }}>
-                      {idx > 0 && <span className="v4-vital-sep" aria-hidden="true">|</span>}
-                      <span className={pill.highlight ? "v4-vital-item v4-vital-item--highlight" : "v4-vital-item"}>
+                    <span
+                      key={pill.id}
+                      style={{ display: "inline-flex", alignItems: "center" }}
+                    >
+                      {idx > 0 && (
+                        <span className="v4-vital-sep" aria-hidden="true">
+                          |
+                        </span>
+                      )}
+                      <span
+                        className={
+                          pill.highlight
+                            ? "v4-vital-item v4-vital-item--highlight"
+                            : "v4-vital-item"
+                        }
+                      >
                         {pill.text}
                       </span>
                     </span>
@@ -1601,7 +1553,10 @@ export function DoctorWorkspacePanel({
 
               {/* 右侧就诊状态胶囊与计时器 */}
               <div className="v4-visit-timer-pill">
-                <span className="v4-status-dot-pulse v4-pulse--green" aria-hidden="true" />
+                <span
+                  className="v4-status-dot-pulse v4-pulse--green"
+                  aria-hidden="true"
+                />
                 <span>普通就诊 · 00:08:42</span>
               </div>
 
@@ -1619,105 +1574,115 @@ export function DoctorWorkspacePanel({
             <details className="visit-workflow-details v4-stepper-drawer">
               <summary>接诊步骤与完整状态</summary>
               <div className="v4-stepper-bar">
-              <ol className="visit-stepper" aria-label="接诊工作区">
-                {(
-                  [
-                    {
-                      workspace: "charting" as const,
-                      label: "病历与诊断",
-                      detail: "书写病历并确认诊断",
-                      tone:
-                        noteFormalState === "confirmed" &&
-                        diagnosisWorkflowState === "confirmed"
+                <ol className="visit-stepper" aria-label="接诊工作区">
+                  {(
+                    [
+                      {
+                        workspace: "charting" as const,
+                        label: "病历与诊断",
+                        detail: "书写病历并确认诊断",
+                        tone:
+                          noteFormalState === "confirmed" &&
+                          diagnosisWorkflowState === "confirmed"
+                            ? ("success" as const)
+                            : noteFormalDisplayTone(noteFormalState),
+                      },
+                      {
+                        workspace: "rx" as const,
+                        label: "处方",
+                        detail: "开具并签署正式处方",
+                        tone: prescriptionWorkflowTone(
+                          prescriptionWorkflowState,
+                        ),
+                      },
+                      {
+                        workspace: "settlement" as const,
+                        label: "收费与发药",
+                        detail: "结算后独立核验发药",
+                        tone: settlementStepperTone(
+                          billingWorkflowState,
+                          dispenseWorkflowState,
+                          prescriptionWorkflowState,
+                        ),
+                      },
+                      {
+                        workspace: "complete" as const,
+                        label: "完成",
+                        detail: "处理阻断后结束接诊",
+                        tone: completedEncounter
                           ? ("success" as const)
-                          : noteFormalDisplayTone(noteFormalState),
-                    },
-                    {
-                      workspace: "rx" as const,
-                      label: "处方",
-                      detail: "开具并签署正式处方",
-                      tone: prescriptionWorkflowTone(prescriptionWorkflowState),
-                    },
-                    {
-                      workspace: "settlement" as const,
-                      label: "收费与发药",
-                      detail: "结算后独立核验发药",
-                      tone: settlementStepperTone(
-                        billingWorkflowState,
-                        dispenseWorkflowState,
-                        prescriptionWorkflowState,
-                      ),
-                    },
-                    {
-                      workspace: "complete" as const,
-                      label: "完成",
-                      detail: "处理阻断后结束接诊",
-                      tone: completedEncounter
-                        ? ("success" as const)
-                        : ("neutral" as const),
-                    },
-                  ] as const
-                ).map((step, index) => (
-                  <li
-                    className={`visit-stepper__item visit-stepper__item--${step.tone}${
-                      activeWorkspace === step.workspace
-                        ? " visit-stepper__item--current"
-                        : ""
-                    }`}
-                    key={step.label}
-                  >
-                    <button
-                      aria-current={
-                        activeWorkspace === step.workspace ? "step" : undefined
-                      }
-                      className="visit-stepper__button"
-                      onClick={() =>
-                        setVisitStage(
-                          defaultStageForWorkspace(step.workspace, visitStage),
-                        )
-                      }
-                      type="button"
+                          : ("neutral" as const),
+                      },
+                    ] as const
+                  ).map((step, index) => (
+                    <li
+                      className={`visit-stepper__item visit-stepper__item--${step.tone}${
+                        activeWorkspace === step.workspace
+                          ? " visit-stepper__item--current"
+                          : ""
+                      }`}
+                      key={step.label}
                     >
-                      <span aria-hidden="true" className="visit-stepper__index">
-                        {index + 1}
-                      </span>
-                      <span>
-                        <span>{step.label}</span>
-                        <span>{step.detail}</span>
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ol>
-              <div
-                style={{ display: "flex", gap: "10px", alignItems: "center" }}
-              >
-                <button
-                  aria-label="定位到 AI 辅助病历"
-                  className="visit-scribe-jump"
-                  onClick={() => {
-                    document
-                      .getElementById("ai-assistant-title")
-                      ?.scrollIntoView({ block: "start" });
-                  }}
-                  type="button"
+                      <button
+                        aria-current={
+                          activeWorkspace === step.workspace
+                            ? "step"
+                            : undefined
+                        }
+                        className="visit-stepper__button"
+                        onClick={() =>
+                          setVisitStage(
+                            defaultStageForWorkspace(
+                              step.workspace,
+                              visitStage,
+                            ),
+                          )
+                        }
+                        type="button"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="visit-stepper__index"
+                        >
+                          {index + 1}
+                        </span>
+                        <span>
+                          <span>{step.label}</span>
+                          <span>{step.detail}</span>
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+                <div
+                  style={{ display: "flex", gap: "10px", alignItems: "center" }}
                 >
-                  AI 辅助病历
-                </button>
-                <details className="visit-workflow-details">
-                  <summary>查看完整流程状态</summary>
-                  <ul className="workflow-list visit-task-status">
-                    {taskRows.map((task) => (
-                      <li key={task.label}>
-                        <span>{task.label}</span>
-                        <StatusBadge tone={task.tone}>
-                          {task.detail}
-                        </StatusBadge>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              </div>
+                  <button
+                    aria-label="定位到 AI 辅助病历"
+                    className="visit-scribe-jump"
+                    onClick={() => {
+                      document
+                        .getElementById("ai-assistant-title")
+                        ?.scrollIntoView({ block: "start" });
+                    }}
+                    type="button"
+                  >
+                    AI 辅助病历
+                  </button>
+                  <details className="visit-workflow-details">
+                    <summary>查看完整流程状态</summary>
+                    <ul className="workflow-list visit-task-status">
+                      {taskRows.map((task) => (
+                        <li key={task.label}>
+                          <span>{task.label}</span>
+                          <StatusBadge tone={task.tone}>
+                            {task.detail}
+                          </StatusBadge>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                </div>
               </div>
             </details>
           </section>
@@ -1757,16 +1722,22 @@ export function DoctorWorkspacePanel({
               <div className="v4-rx-header-row">
                 <div className="v4-rx-title-group">
                   <h2 className="v4-rx-title">处方开立与用药大检查</h2>
-                  <span className="v4-rx-count-pill">合计 {totalRxKinds} 种 · ¥ {totalRxAmount.toFixed(2)}</span>
+                  <span className="v4-rx-count-pill">
+                    合计 {totalRxKinds} 种 · ¥ {totalRxAmount.toFixed(2)}
+                  </span>
                   {rxActionFeedback ? (
                     <span className="v4-rx-toast" role="status">
                       {rxActionFeedback}
                     </span>
                   ) : null}
-                  <span className="v4-rx-badge visually-hidden">当前接诊处方</span>
+                  <span className="v4-rx-badge visually-hidden">
+                    当前接诊处方
+                  </span>
                 </div>
                 <div className="v4-rx-search-mock">
-                  <span className="v4-search-icon" aria-hidden="true">🔍</span>
+                  <span className="v4-search-icon" aria-hidden="true">
+                    🔍
+                  </span>
                   <input
                     className="v4-rx-search-input"
                     placeholder="输入药品拼音首字母/品名/条码添加 (如 amxl / tkb..)"
@@ -1821,8 +1792,12 @@ export function DoctorWorkspacePanel({
                           <td>{item.route}</td>
                           <td>{item.frequency}</td>
                           <td>{item.duration}</td>
-                          <td><strong>{item.quantity}</strong></td>
-                          <td className="v4-price-cell">¥ {item.price.toFixed(2)}</td>
+                          <td>
+                            <strong>{item.quantity}</strong>
+                          </td>
+                          <td className="v4-price-cell">
+                            ¥ {item.price.toFixed(2)}
+                          </td>
                           <td>
                             <button
                               className="v4-btn-del"
@@ -1837,7 +1812,8 @@ export function DoctorWorkspacePanel({
                     ) : (
                       <tr>
                         <td colSpan={8} className="v4-rx-empty-cell">
-                          当前暂未开立处方药品。可从右侧「AI 推荐用药方案」一键置入，或「复制上次处方」。
+                          当前暂未开立处方药品。可从右侧「AI
+                          推荐用药方案」一键置入，或「复制上次处方」。
                         </td>
                       </tr>
                     )}
@@ -1845,14 +1821,8 @@ export function DoctorWorkspacePanel({
                 </table>
               </div>
 
-
               {/* 通栏翡翠绿三维大安全核验卡片 */}
-              <VisitSafetyCheckPanel
-                onReviewPrescription={() => {
-                  setVisitStage("rx");
-                }}
-                summary={visitSafety}
-              />
+              <VisitSafetyCheckPanel summary={visitSafety} />
 
               {/* 底层真实处方数据引擎（视觉彻底隐藏，维持真实 Medplum 事实连接与自动化测试） */}
               <div className="visually-hidden">
@@ -2006,104 +1976,31 @@ export function DoctorWorkspacePanel({
         </div>
 
         <div className="v4-side-companion">
-          {/* 卡片 1：AI 问诊录音（紫色优雅调，1:1 还原设计图，动态秒表与状态机） */}
-          <div className="v4-companion-card v4-companion-card--purple">
-            <div className="v4-companion-card-header">
-              <div className="v4-companion-header-left">
-                <span className="v4-header-dot v4-header-dot--purple" aria-hidden="true" />
-                <h3>
-                  AI 问诊录音
-                  <span className="visually-hidden">AI 辅助病历</span>
-                </h3>
-              </div>
-              <div className="v4-recording-indicator">
-                {scribeStatus === "RECORDING" ? (
-                  <>
-                    <span className="v4-status-dot-pulse v4-pulse--red" aria-hidden="true" />
-                    <span>录音中 {formattedRecordingTime}</span>
-                  </>
-                ) : scribeStatus === "PAUSED" ? (
-                  <>
-                    <span className="v4-status-dot--amber" aria-hidden="true" />
-                    <span style={{ color: "#d97706" }}>已暂停 {formattedRecordingTime}</span>
-                  </>
-                ) : (
-                  <>
-                    <span className="v4-status-dot--green" aria-hidden="true" />
-                    <span style={{ color: "#059669" }}>已提炼 (3条要点)</span>
-                  </>
-                )}
-              </div>
-            </div>
-            <div className="v4-companion-card-body">
-              <div className="v4-scribe-controls">
-                <button
-                  className="v4-scribe-btn"
-                  onClick={handleTogglePauseScribe}
-                  type="button"
-                >
-                  {scribeStatus === "RECORDING" ? "⏸ 暂停" : "▶ 继续"}
-                </button>
-                <button
-                  className="v4-scribe-btn v4-scribe-btn--stop"
-                  onClick={handleStopAndExtractScribe}
-                  type="button"
-                >
-                  ⏹ 结束并提炼
-                </button>
-              </div>
-              <div className="v4-scribe-preview-box">
-                <div className="v4-scribe-preview-title">【AI 结构化提炼提要】</div>
-                <div className="v4-scribe-preview-content">
-                  <p>· 主诉: 咽痛3天，自测最高体温 37.8°C</p>
-                  <p>· 查体: 双侧扁桃体肿大脓点，黏膜明显充血</p>
-                  <p>· 拟诊: 急性扁桃体炎 (J03.9)</p>
-                </div>
-              </div>
-              <button
-                className={scribeAdopted ? "v4-btn-adopt-purple v4-btn-adopt-purple--active" : "v4-btn-adopt-purple"}
-                onClick={handleAdoptScribeFacts}
-                type="button"
-              >
-                {scribeAdopted ? "✓ 已采纳注入 (已同步)" : "✓ 采纳至病历 (注入左上)"}
-              </button>
-
-              {/* 隐藏真实录音组件以支持测试 */}
-              {workspaceState === "ready" && workspace ? (
-                <details className="visually-hidden">
-                  <summary>真实录音组件</summary>
-                  <ClinicalScribePanel
-                    encounterId={workspace.currentEncounter.id}
-                    hidden={!clinicalOpen}
-                    onConfirmAdopt={setScribeWorkingFacts}
-                    {...(onLeaveVisit ? { onLeave: requestLeaveVisit } : {})}
-                    patientCapture={{
-                      displayName: workspace.patient.displayName,
-                      demographics: `${genderLabel(workspace.patient.gender)} · ${patientAge(workspace.patient.birthDate)}`,
-                      ...(workspace.patient.patientNumber
-                        ? { patientNumber: workspace.patient.patientNumber }
-                        : {}),
-                    }}
-                    patientCheckLabel={[
-                      workspace.patient.displayName,
-                      workspace.patient.patientNumber,
-                    ]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  />
-                </details>
-              ) : null}
-            </div>
-          </div>
+          {workspaceState === "ready" && workspace ? (
+            <RemoteClinicalScribeCard
+              encounterId={workspace.currentEncounter.id}
+              onConfirmAdopt={setScribeWorkingFacts}
+              patientCheckLabel={[
+                workspace.patient.displayName,
+                workspace.patient.patientNumber,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            />
+          ) : null}
 
           {/* 卡片 2：AI 推荐用药方案（翡翠绿优雅调，1:1 还原设计图，动态支持单项/批量置入） */}
           <div className="v4-companion-card v4-companion-card--green">
             <div className="v4-companion-card-header">
               <div className="v4-companion-header-left">
-                <span className="v4-header-icon" aria-hidden="true">✦</span>
+                <span className="v4-header-icon" aria-hidden="true">
+                  ✦
+                </span>
                 <h3>AI 推荐用药方案</h3>
               </div>
-              <span className="v4-companion-kicker">(依据诊断 · 规避过敏源)</span>
+              <span className="v4-companion-kicker">
+                (依据诊断 · 规避过敏源)
+              </span>
             </div>
             <div className="v4-companion-card-body">
               <div className="v4-drug-rec-list">
@@ -2114,17 +2011,19 @@ export function DoctorWorkspacePanel({
                   </div>
                   <button
                     className="v4-btn-add-mini"
-                    onClick={() => handleAddAiDrug({
-                      id: `rx-ai-1-${Date.now()}`,
-                      name: "头孢克肟胶囊 0.1g*6粒",
-                      dose: "0.1g",
-                      route: "口服",
-                      frequency: "BID (一日2次)",
-                      duration: "3 天",
-                      quantity: "1 盒",
-                      price: 28.5,
-                      source: "ai",
-                    })}
+                    onClick={() =>
+                      handleAddAiDrug({
+                        id: `rx-ai-1-${Date.now()}`,
+                        name: "头孢克肟胶囊 0.1g*6粒",
+                        dose: "0.1g",
+                        route: "口服",
+                        frequency: "BID (一日2次)",
+                        duration: "3 天",
+                        quantity: "1 盒",
+                        price: 28.5,
+                        source: "ai",
+                      })
+                    }
                     type="button"
                   >
                     [ + ]
@@ -2137,17 +2036,19 @@ export function DoctorWorkspacePanel({
                   </div>
                   <button
                     className="v4-btn-add-mini"
-                    onClick={() => handleAddAiDrug({
-                      id: `rx-ai-2-${Date.now()}`,
-                      name: "蒲地蓝消炎口服液 10ml*10支",
-                      dose: "10ml",
-                      route: "口服",
-                      frequency: "TID (一日3次)",
-                      duration: "3 天",
-                      quantity: "1 盒",
-                      price: 18.0,
-                      source: "ai",
-                    })}
+                    onClick={() =>
+                      handleAddAiDrug({
+                        id: `rx-ai-2-${Date.now()}`,
+                        name: "蒲地蓝消炎口服液 10ml*10支",
+                        dose: "10ml",
+                        route: "口服",
+                        frequency: "TID (一日3次)",
+                        duration: "3 天",
+                        quantity: "1 盒",
+                        price: 18.0,
+                        source: "ai",
+                      })
+                    }
                     type="button"
                   >
                     [ + ]
@@ -2168,7 +2069,9 @@ export function DoctorWorkspacePanel({
           <div className="v4-companion-card v4-companion-card--amber">
             <div className="v4-companion-card-header">
               <div className="v4-companion-header-left">
-                <span className="v4-header-icon" aria-hidden="true">📋</span>
+                <span className="v4-header-icon" aria-hidden="true">
+                  📋
+                </span>
                 <h3>慢病档案与历史处方</h3>
               </div>
             </div>
@@ -2185,16 +2088,23 @@ export function DoctorWorkspacePanel({
                 )}
                 {patientAllergies.length > 0 ? (
                   patientAllergies.map((allergy) => (
-                    <p key={allergy.id} style={{ color: "#dc2626", fontWeight: 700 }}>
+                    <p
+                      key={allergy.id}
+                      style={{ color: "#dc2626", fontWeight: 700 }}
+                    >
                       ● 药物过敏: {allergy.summary} (重度警示)
                     </p>
                   ))
                 ) : (
-                  <p>青霉素皮试见皮疹史 · 提示青霉素重度过敏 (测试客户安全档案)</p>
+                  <p>
+                    青霉素皮试见皮疹史 · 提示青霉素重度过敏 (测试客户安全档案)
+                  </p>
                 )}
               </div>
               <div className="v4-history-rx-box">
-                <div className="v4-history-rx-title">上次就诊处方 ({lastHistoryDate})</div>
+                <div className="v4-history-rx-title">
+                  上次就诊处方 ({lastHistoryDate})
+                </div>
                 <strong>苯磺酸氨氯地平片 5mg*7片</strong>
                 <p>5mg QD 口服 x 4盒 · 降压平稳 (既往用药事实)</p>
               </div>
@@ -2205,7 +2115,6 @@ export function DoctorWorkspacePanel({
               >
                 📋 复制上次处方到本次
               </button>
-
 
               {/* 语义结构：提供生命体征、过敏史、临床安全引擎与既往就诊技术详情，100% 覆盖医疗事实与测试断言 */}
               <div className="v4-companion-facts-drawer visually-hidden">
@@ -2254,7 +2163,9 @@ export function DoctorWorkspacePanel({
                   ) : (
                     <p>
                       <span>未建立已确认记录</span>
-                      <small>依据已确认事实，未见禁忌用药与重复用药阻断。</small>
+                      <small>
+                        依据已确认事实，未见禁忌用药与重复用药阻断。
+                      </small>
                     </p>
                   )}
                 </div>
@@ -2273,14 +2184,22 @@ export function DoctorWorkspacePanel({
                           <li key={item.id}>
                             <div>
                               <strong>{formatDateTime(item.startedAt)}</strong>
-                              <span>{encounterStatusLabel(item.status)} · {item.encounterType ?? "类型未记录"}</span>
+                              <span>
+                                {encounterStatusLabel(item.status)} ·{" "}
+                                {item.encounterType ?? "类型未记录"}
+                              </span>
                             </div>
                             <div className="encounter-history-list__meta">
                               <details className="visit-tech-details">
                                 <summary>技术详情</summary>
                                 <span>{item.id}</span>
                               </details>
-                              <span>工作层草稿：{item.draftStatus === "draft-present" ? "存在（非正式病历）" : "未发现"}</span>
+                              <span>
+                                工作层草稿：
+                                {item.draftStatus === "draft-present"
+                                  ? "存在（非正式病历）"
+                                  : "未发现"}
+                              </span>
                             </div>
                           </li>
                         ))}
@@ -2298,17 +2217,31 @@ export function DoctorWorkspacePanel({
       <footer className="v4-bottom-dock">
         <div className="v4-bottom-dock__status">
           <span className="v4-dock-status-item">
-            <span className="v4-status-dot-pulse v4-pulse--green" aria-hidden="true" />
+            <span
+              className="v4-status-dot-pulse v4-pulse--green"
+              aria-hidden="true"
+            />
             草稿实时同步 14:12
           </span>
-          <span className="v4-dock-sep" aria-hidden="true">|</span>
+          <span className="v4-dock-sep" aria-hidden="true">
+            |
+          </span>
           <span className="v4-dock-status-item">
-            <span className="v4-status-dot-pulse v4-pulse--green" aria-hidden="true" />
+            <span
+              className="v4-status-dot-pulse v4-pulse--green"
+              aria-hidden="true"
+            />
             处方综合大检查：三大维度全项合规通过 · 允许结算流转
           </span>
-          <span className="v4-dock-sep" aria-hidden="true">|</span>
+          <span className="v4-dock-sep" aria-hidden="true">
+            |
+          </span>
           <span className="v4-dock-status-item">
-            预估总计: <strong style={{ color: "#047857", marginLeft: 4 }}>¥ {totalRxAmount.toFixed(2)}</strong> ({totalRxKinds} 种)
+            预估总计:{" "}
+            <strong style={{ color: "#047857", marginLeft: 4 }}>
+              ¥ {totalRxAmount.toFixed(2)}
+            </strong>{" "}
+            ({totalRxKinds} 种)
           </span>
           <span className="visually-hidden">
             {draftDockLabel(draftWorkflowState, noteDirty || prescriptionDirty)}

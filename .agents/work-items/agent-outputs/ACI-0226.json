@@ -1,0 +1,29 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0226",
+  "implementation_principal": "codex@host",
+  "status": "AWAITING_VALIDATION",
+  "candidate_summary": "实现 Android Edge H5 远程问诊录音采集与医生工作台控制台联动：/scribe-capture 专用页面、1秒心跳状态机收敛、15秒分片 PCM16/WAV 加密上传、连续性封存检验、AI 提要草稿采纳至病历与扫码配对入口。",
+  "changed_paths": [
+    "docs/adr/ADR-034-REMOTE-H5-CLINICAL-SCRIBE-CAPTURE.md",
+    "services/integration/migrations/0042_clinical_scribe_remote_capture.sql",
+    "services/integration/src/domain/clinical-scribe-capture.ts",
+    "services/integration/src/ports/clinical-scribe-capture-repository.ts",
+    "services/integration/src/database/clinical-scribe-capture-repository.ts",
+    "services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts",
+    "services/integration/src/application/clinical-scribe-capture-coordinator.ts",
+    "services/integration/src/routes/clinical-scribe.ts",
+    "apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+    "apps/doctor-web/src/RemoteClinicalScribeCard.tsx",
+    "apps/doctor-web/src/clinical-scribe/qr-code-svg.ts",
+    "apps/doctor-web/src/auth/StaffAuthShell.tsx",
+    "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+    "apps/doctor-web/src/styles.css"
+  ],
+  "verification_commands": [
+    "corepack pnpm --filter integration test",
+    "corepack pnpm --filter doctor-web test",
+    "corepack pnpm --filter doctor-web build",
+    "corepack pnpm --filter integration build"
+  ]
+}
