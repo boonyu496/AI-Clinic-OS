@@ -4754,7 +4754,7 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 执行 AI 身份：cursor@host
 - 更新时间与状态：2026-09-17 18:52 GMT+8；工单 ACI-0232 为 AWAITING_VALIDATION。证据等级最多 TESTED（假仓储/合成提出器）。不是独立复核，不是 INTEGRATION-VERIFIED / E2E-VERIFIED / PRODUCTION-READY。未 merge/push/deploy。
 - 任务目标：所有者以 project_owner@ai-clinic-os 接受 ADR-035 软件切片后，在隔离候选 `candidate/knowledge-phase3-wp32`（基线 WP-3.1 tip `d22a52c`）实现 WP-3.2 L4 用药候选。
-- 完成结果：显式医师请求 `POST /v1/encounters/:id/medication-candidates`；最多 4 条 `draftOnly`；诊断门；`assembleSafetyFactSnapshot`；Safety Engine 先评；Evidence Pack；中西药混合无跨药种包弃答；中药引擎 PASS 不得构成 L4 通过；合成提出器默认；OpenAI 兼容适配器存在但未接线；生成审计 fail-closed；点选写入处方草稿且 BLOCKED 不可点选；硬编码「AI 推荐用药方案」保留并标注演示占位。冻结 SHA 见同分支后续 governance pin 提交。
+- 完成结果：显式医师请求 `POST /v1/encounters/:id/medication-candidates`；最多 4 条 `draftOnly`；诊断门；`assembleSafetyFactSnapshot`；Safety Engine 先评；Evidence Pack；中西药混合无跨药种包弃答；中药引擎 PASS 不得构成 L4 通过；合成提出器默认；OpenAI 兼容适配器存在但未接线；生成审计 fail-closed；点选写入处方草稿且 BLOCKED 不可点选；硬编码「AI 推荐用药方案」保留并标注演示占位。代码冻结 SHA `70a185a12d966e20f17e767531d19fce01ac2999`。
 - 变更文件：见 `.agents/work-items/agent-outputs/ACI-0232.json`。
 - 实际执行的检查及结果：
   - Integration `medication-candidates` 领域+路由、`authorization`、`audit-coverage`、`clinical-safety-regression` PASS。
