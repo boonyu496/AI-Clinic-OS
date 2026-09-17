@@ -2,20 +2,24 @@ import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
 import { Pool } from "pg";
-import { importWesternKnowledgeMergedFile } from "../domain/knowledge-western-import-entry.js";
+import {
+  importWesternKnowledgeMergedFile,
+  resolveWesternKnowledgeImportAuthority,
+} from "../domain/knowledge-western-import-entry.js";
+import { isKnowledgeCatalogUuid } from "../domain/knowledge-western-ingestion.js";
+import type { KnowledgeReferenceCatalogRepository } from "../ports/knowledge-reference-catalog-repository.js";
 import { PostgresSqlDatabase } from "./encounter-note-repository.js";
 import { PostgresKnowledgeReferenceCatalogRepository } from "./knowledge-reference-catalog-repository.js";
 
 export interface StageWesternKnowledgeCliArgs {
   payload: string;
-  tenantId: string;
-  clinicId: string;
-  actorId: string;
-  actorRole: string;
   correlationId: string;
   releaseId: string;
   auditId: string;
   importedAt: string;
+  claimedTenantId?: string;
+  claimedClinicId?: string;
+  claimedActorId?: string;
 }
 
 function readFlag(argv: string[], name: string): string {
@@ -24,6 +28,15 @@ function readFlag(argv: string[], name: string): string {
     throw new Error(`缺少 ${name}`);
   }
   return argv[index + 1]!;
+}
+
+function optionalFlag(argv: string[], name: string): string | undefined {
+  const index = argv.indexOf(name);
+  if (index < 0) return undefined;
+  if (!argv[index + 1]) {
+    throw new Error(`缺少 ${name}`);
+  }
+  return argv[index + 1];
 }
 
 export function parseStageWesternKnowledgeArgs(
@@ -36,40 +49,68 @@ export function parseStageWesternKnowledgeArgs(
   ) {
     throw new Error("KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED");
   }
+  if (argv.includes("--actor-role")) {
+    throw new Error("KNOWLEDGE_ACTOR_NOT_AUTHORIZED: 命令行角色不得作为授权。");
+  }
+  const releaseId = readFlag(argv, "--release-id");
+  const auditId = readFlag(argv, "--audit-id");
+  if (!isKnowledgeCatalogUuid(releaseId) || !isKnowledgeCatalogUuid(auditId)) {
+    throw new Error(
+      "KNOWLEDGE_ROW_INVALID: releaseId 与 auditId 必须是 UUID。",
+    );
+  }
+  const claimedTenantId = optionalFlag(argv, "--tenant-id");
+  const claimedClinicId = optionalFlag(argv, "--clinic-id");
+  const claimedActorId = optionalFlag(argv, "--actor-id");
   return {
     payload: readFlag(argv, "--payload"),
-    tenantId: readFlag(argv, "--tenant-id"),
-    clinicId: readFlag(argv, "--clinic-id"),
-    actorId: readFlag(argv, "--actor-id"),
-    actorRole: readFlag(argv, "--actor-role"),
     correlationId: readFlag(argv, "--correlation-id"),
-    releaseId: readFlag(argv, "--release-id"),
-    auditId: readFlag(argv, "--audit-id"),
+    releaseId,
+    auditId,
     importedAt: new Date().toISOString(),
+    ...(claimedTenantId ? { claimedTenantId } : {}),
+    ...(claimedClinicId ? { claimedClinicId } : {}),
+    ...(claimedActorId ? { claimedActorId } : {}),
   };
 }
 
 export async function stageWesternKnowledgeFromCli(
   args: StageWesternKnowledgeCliArgs,
   env: NodeJS.ProcessEnv = process.env,
+  dependencies: {
+    repository?: KnowledgeReferenceCatalogRepository;
+  } = {},
 ): Promise<{ ok: boolean; message: string }> {
-  const databaseUrl = env.DATABASE_URL?.trim();
-  if (!databaseUrl) {
-    return {
-      ok: false,
-      message: "KNOWLEDGE_ROW_INVALID: DATABASE_URL is required to persist.",
-    };
+  const authority = resolveWesternKnowledgeImportAuthority({
+    env,
+    ...(args.claimedTenantId ? { claimedTenantId: args.claimedTenantId } : {}),
+    ...(args.claimedClinicId ? { claimedClinicId: args.claimedClinicId } : {}),
+    ...(args.claimedActorId ? { claimedActorId: args.claimedActorId } : {}),
+  });
+  if (!authority.ok) {
+    return { ok: false, message: `${authority.code}: ${authority.message}` };
   }
-  const pool = new Pool({ connectionString: databaseUrl });
-  try {
-    const repository = new PostgresKnowledgeReferenceCatalogRepository(
+  let repository = dependencies.repository;
+  let pool: Pool | undefined;
+  if (!repository) {
+    const databaseUrl = env.DATABASE_URL?.trim();
+    if (!databaseUrl) {
+      return {
+        ok: false,
+        message: "KNOWLEDGE_ROW_INVALID: DATABASE_URL is required to persist.",
+      };
+    }
+    pool = new Pool({ connectionString: databaseUrl });
+    repository = new PostgresKnowledgeReferenceCatalogRepository(
       new PostgresSqlDatabase(pool),
     );
+  }
+  try {
     const result = await importWesternKnowledgeMergedFile({
-      tenantId: args.tenantId,
-      clinicId: args.clinicId,
-      actorId: args.actorId,
-      actorRole: args.actorRole,
+      tenantId: authority.tenantId,
+      clinicId: authority.clinicId,
+      actorId: authority.actorId,
+      actorRole: authority.actorRole,
       correlationId: args.correlationId,
       releaseId: args.releaseId,
       auditId: args.auditId,
@@ -86,7 +127,7 @@ export async function stageWesternKnowledgeFromCli(
       message: `staged release=${result.release.id} reviewStatus=DRAFT status=STAGED rows=${result.drugs.length}`,
     };
   } finally {
-    await pool.end();
+    await pool?.end();
   }
 }
 

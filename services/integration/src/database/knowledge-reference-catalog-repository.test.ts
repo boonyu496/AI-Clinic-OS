@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   KnowledgeContentHashConflictError,
+  KnowledgeIdentityConflictError,
   KnowledgeImportPersistError,
 } from "../domain/knowledge-western-ingestion.js";
 import type {
@@ -119,6 +120,14 @@ function createFakeKnowledgeDatabase(
     values: readonly unknown[],
   ): Promise<{ rows: unknown[] }> => {
     if (text === insertKnowledgeReleaseSql) {
+      const duplicateId = working.releases.some((row) => row.id === values[0]);
+      if (duplicateId) {
+        const error = new Error("duplicate release id");
+        (error as { code?: string; constraint?: string }).code = "23505";
+        (error as { constraint?: string }).constraint =
+          "knowledge_ingestion_release_pkey";
+        throw error;
+      }
       const duplicate = working.releases.some(
         (row) =>
           row.tenant_id === values[1] &&
@@ -127,7 +136,9 @@ function createFakeKnowledgeDatabase(
       );
       if (duplicate) {
         const error = new Error("duplicate content hash");
-        (error as { code?: string }).code = "23505";
+        (error as { code?: string; constraint?: string }).code = "23505";
+        (error as { constraint?: string }).constraint =
+          "knowledge_ingestion_release_sha_unique";
         throw error;
       }
       working.releases.push({
@@ -141,6 +152,13 @@ function createFakeKnowledgeDatabase(
       return { rows: [] };
     }
     if (text === insertKnowledgeDrugSql) {
+      if (working.drugs.some((row) => row.id === values[0])) {
+        const error = new Error("duplicate drug id");
+        (error as { code?: string; constraint?: string }).code = "23505";
+        (error as { constraint?: string }).constraint =
+          "knowledge_reference_drug_pkey";
+        throw error;
+      }
       const nextIndex = working.drugs.length;
       if (
         options.failOnDrugIndex !== undefined &&
@@ -160,6 +178,13 @@ function createFakeKnowledgeDatabase(
       return { rows: [] };
     }
     if (text === insertKnowledgeAuditSql) {
+      if (working.audits.some((row) => row.id === values[0])) {
+        const error = new Error("duplicate audit id");
+        (error as { code?: string; constraint?: string }).code = "23505";
+        (error as { constraint?: string }).constraint =
+          "knowledge_ingestion_audit_pkey";
+        throw error;
+      }
       if (
         options.failOnSuccessAudit &&
         values[3] === "KNOWLEDGE_RELEASE_IMPORTED"
@@ -377,5 +402,43 @@ describe("PostgresKnowledgeReferenceCatalogRepository", () => {
         (audit) => audit.event_type === "KNOWLEDGE_RELEASE_IMPORTED",
       ),
     ).toBe(true);
+  });
+
+  it("maps primary-key unique violations separately from content-hash conflicts", async () => {
+    const database = createFakeKnowledgeDatabase();
+    const repository = new PostgresKnowledgeReferenceCatalogRepository(
+      database,
+    );
+    await repository.saveStagedRelease({ release, drugs, audit: successAudit });
+
+    await expect(
+      repository.saveStagedRelease({
+        release: { ...release, contentSha256: "c".repeat(64) },
+        drugs: drugs.map((drug) => ({
+          ...drug,
+          id: `${drug.id}-e`,
+        })),
+        audit: { ...successAudit, id: "aud-pk", contentSha256: "c".repeat(64) },
+      }),
+    ).rejects.toBeInstanceOf(KnowledgeIdentityConflictError);
+
+    await expect(
+      repository.saveStagedRelease({
+        release: { ...release, id: "rel-hash" },
+        drugs: drugs.map((drug) => ({
+          ...drug,
+          id: `${drug.id}-f`,
+          releaseId: "rel-hash",
+        })),
+        audit: {
+          ...successAudit,
+          id: "aud-hash",
+          releaseId: "rel-hash",
+        },
+      }),
+    ).rejects.toBeInstanceOf(KnowledgeContentHashConflictError);
+
+    expect(database.store.releases).toHaveLength(1);
+    expect(database.store.drugs).toHaveLength(2);
   });
 });

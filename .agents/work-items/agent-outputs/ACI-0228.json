@@ -3,9 +3,9 @@
   "work_item_id": "ACI-0228",
   "implementation_principal": "cursor@host",
   "status": "AWAITING_VALIDATION",
-  "candidate_summary": "C1-C3 remediation of ee4e411: synthetic fixtures merge through importWesternKnowledgeFixtures into knowledge_reference_drug; release+drugs+success audit in one transaction; TCM_HERB and ambiguous same-name matches fail closed. Not 794 official rows, not live NMPA, not GitHub clone, not L4.",
+  "candidate_summary": "R2 remediation of c97d1a5: deterministic UUID drug ids matching 0048, fail-closed cross-source/NEDL identity conflicts, synthetic-only persist with env-bound importer identity, and 23505 mapped by constraint name. Not 794 official rows, not live NMPA, not GitHub clone, not L4.",
   "base_sha": "e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12",
-  "previous_candidate_sha": "ee4e41169e91010f8139bae849f46678521a851f",
+  "previous_candidate_sha": "c97d1a5317dad031c2d6863cf763915ad837a55f",
   "changed_paths": [
     ".agents/work-items/ACI-0228.json",
     ".agents/work-items/agent-outputs/ACI-0228.json",
@@ -13,15 +13,12 @@
     ".agents/work-items/handoffs/HANDOFF-INDEX.md",
     ".agents/work-items/task-requests/ACI-0228.json",
     "docs/06-KNOWLEDGE-ARCHITECTURE.md",
-    "docs/implementation_plan.md",
-    "services/integration/src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts",
     "services/integration/src/database/knowledge-reference-catalog-repository.test.ts",
     "services/integration/src/database/knowledge-reference-catalog-repository.ts",
     "services/integration/src/database/stage-western-knowledge.test.ts",
     "services/integration/src/database/stage-western-knowledge.ts",
     "services/integration/src/domain/knowledge-western-import-entry.test.ts",
     "services/integration/src/domain/knowledge-western-import-entry.ts",
-    "services/integration/src/domain/knowledge-western-ingestion.test.ts",
     "services/integration/src/domain/knowledge-western-ingestion.ts",
     "tools/knowledge-ingestion/README.md",
     "tools/knowledge-ingestion/scripts/import_western_reference.py",
@@ -31,9 +28,9 @@
     "python tools/knowledge-ingestion/scripts/test_ingestion_scaffold.py",
     "eslint WP-2.1 TypeScript files",
     "prettier --write WP-2.1 md/json/ts",
-    "vitest run knowledge-western-* and knowledge-reference-catalog-repository and stage-western-knowledge tests",
+    "vitest run knowledge-western-* knowledge-reference-catalog-repository and stage-western-knowledge tests",
     "vitest run (integration full suite)",
     "tsc --noEmit"
   ],
-  "integrity_sha256": "aef49a87579de9a8b17c852b197baf185a3554674fc3b546b28d4821a112fc75"
+  "integrity_sha256": "135db7c33c789761bf6a8da1a9856f7ba5468ca75b6956f6b6f11fda1211a9e3"
 }

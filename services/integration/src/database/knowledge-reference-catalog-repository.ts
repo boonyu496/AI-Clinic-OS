@@ -1,5 +1,6 @@
 import {
   KnowledgeContentHashConflictError,
+  KnowledgeIdentityConflictError,
   type KnowledgeIngestionAuditRecord,
   type KnowledgeReferenceDrugRecord,
   type KnowledgeReferenceReleaseRecord,
@@ -61,6 +62,29 @@ function isUniqueViolation(error: unknown): boolean {
     error !== null &&
     "code" in error &&
     (error as { code?: string }).code === "23505"
+  );
+}
+
+function uniqueViolationConstraint(error: unknown): string | undefined {
+  if (!isUniqueViolation(error)) {
+    return undefined;
+  }
+  const constraint = (error as { constraint?: string }).constraint;
+  return typeof constraint === "string" ? constraint : undefined;
+}
+
+function mapUniqueViolation(error: unknown): Error {
+  if (
+    uniqueViolationConstraint(error) ===
+    "knowledge_ingestion_release_sha_unique"
+  ) {
+    return new KnowledgeContentHashConflictError();
+  }
+  const constraint = uniqueViolationConstraint(error);
+  return new KnowledgeIdentityConflictError(
+    constraint
+      ? `唯一约束冲突: ${constraint}`
+      : "发布批次、药品或审计标识必须唯一。",
   );
 }
 
@@ -169,7 +193,7 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
       });
     } catch (error) {
       if (isUniqueViolation(error)) {
-        throw new KnowledgeContentHashConflictError();
+        throw mapUniqueViolation(error);
       }
       throw error;
     }

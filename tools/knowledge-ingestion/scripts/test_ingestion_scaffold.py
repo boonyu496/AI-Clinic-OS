@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -81,7 +82,8 @@ class IngestionScaffoldTests(unittest.TestCase):
                 for item in payload["items"]
                 if item["genericName"] == "合成示范西药"
             )
-            self.assertEqual(western["id"], "drug:nedl:SYN-001")
+            self.assertEqual(western["id"], "14a21d91-485b-531e-9988-5c37a0faa41b")
+            uuid.UUID(western["id"])
             self.assertEqual(western["approvalNumber"], "国药准字H00000000")
             self.assertEqual(western["dataSource"], "NEDL_NMPA_MERGED_FIXTURE")
             self.assertNotIn("indications", western)
@@ -163,6 +165,104 @@ class IngestionScaffoldTests(unittest.TestCase):
                     str(SCRIPTS / "import_western_reference.py"),
                     "--nmpa",
                     str(nmpa),
+                    "--output",
+                    str(output),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(completed.returncode, 2)
+            self.assertIn("KNOWLEDGE_AMBIGUOUS_IDENTITY", completed.stderr)
+            self.assertFalse(output.exists())
+
+    def test_western_cross_source_approval_conflict_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            nmpa = Path(tmp) / "nmpa.json"
+            yyy = Path(tmp) / "yyy.json"
+            output = Path(tmp) / "out.json"
+            nmpa.write_text(
+                json.dumps(
+                    {
+                        "licenseKind": "SYNTHETIC_TEST_ONLY",
+                        "items": [
+                            {
+                                "approvalNumber": "国药准字H00000000",
+                                "genericName": "合成示范西药",
+                            }
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            yyy.write_text(
+                json.dumps(
+                    {
+                        "licenseKind": "SYNTHETIC_TEST_ONLY",
+                        "items": [
+                            {
+                                "approvalNumber": "国药准字H99999999",
+                                "genericName": "合成示范西药",
+                                "pinyin": "hechengshifanxiyao",
+                            }
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            stale = {"persistStatus": "NOT_PERSISTED", "items": [{"genericName": "stale"}]}
+            output.write_text(json.dumps(stale), encoding="utf-8")
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "import_western_reference.py"),
+                    "--nmpa",
+                    str(nmpa),
+                    "--yuanyanyao",
+                    str(yyy),
+                    "--output",
+                    str(output),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(completed.returncode, 2)
+            self.assertIn("KNOWLEDGE_AMBIGUOUS_IDENTITY", completed.stderr)
+            self.assertFalse(output.exists())
+
+    def test_western_nedl_duplicate_name_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            nedl = Path(tmp) / "nedl.json"
+            output = Path(tmp) / "out.json"
+            nedl.write_text(
+                json.dumps(
+                    {
+                        "licenseKind": "SYNTHETIC_TEST_ONLY",
+                        "datasetId": "nedl-2026-synthetic",
+                        "items": [
+                            {
+                                "nedlCode": "SYN-001",
+                                "genericName": "合成示范西药",
+                                "drugType": "WESTERN",
+                            },
+                            {
+                                "nedlCode": "SYN-001b",
+                                "genericName": "合成示范西药",
+                                "drugType": "WESTERN",
+                            },
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "import_western_reference.py"),
+                    "--nedl",
+                    str(nedl),
                     "--output",
                     str(output),
                 ],

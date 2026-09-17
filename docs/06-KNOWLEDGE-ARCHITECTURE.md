@@ -35,11 +35,13 @@ P0 使用 PostgreSQL + pgvector + 对象存储，采用 metadata filter、关键
 ## 用药知识参考目录（Phase 1 基础设施）
 
 状态：`DRAFT` 表结构已建。WP-2.1 只提供合成 NEDL/NMPA/yuanyanyao 身份夹具的
-DRAFT/STAGED 导入路径：Python 合并身份行，Integration
-`importWesternKnowledgeFixtures` / `stage-western-knowledge` 在同一事务写入
-`knowledge_ingestion_release`、`knowledge_reference_drug` 与成功审计。不是 794 种
-基药已入库，不是 live NMPA，不是 GitHub 克隆正文，不是 L4，不是生产启用。
-同名歧义匹配与 `TCM_HERB` 必须在夹具入口失败关闭。
+DRAFT/STAGED 导入路径：Python 合并身份行并生成可复现 UUID，Integration
+`importWesternKnowledgeFixtures` / `stage-western-knowledge` 仅接受
+`SYNTHETIC_TEST_ONLY` 且 `persistStatus=NOT_PERSISTED` 的夹具，并用环境中的
+可信执行身份写入 `knowledge_ingestion_release`、`knowledge_reference_drug`
+与成功审计（同一事务）。不是 794 种基药已入库，不是 live NMPA，不是 GitHub
+克隆正文，不是 L4，不是生产启用。同名歧义匹配、跨来源批准号冲突与 `TCM_HERB`
+必须在夹具入口失败关闭。
 
 Integration 迁移 `0048_knowledge_reference_catalog.sql` 增加平台知识参考层：
 

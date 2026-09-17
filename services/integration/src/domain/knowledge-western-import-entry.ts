@@ -1,9 +1,13 @@
 import type { KnowledgeReferenceCatalogRepository } from "../ports/knowledge-reference-catalog-repository.js";
 import {
   KnowledgeContentHashConflictError,
+  KnowledgeIdentityConflictError,
   KnowledgeImportPersistError,
+  isKnowledgeCatalogUuid,
   stageWesternKnowledgeRelease,
   westernKnowledgeDrugTypes,
+  westernKnowledgeFixtureImporterRole,
+  westernKnowledgeSyntheticDatasetId,
   type KnowledgeWesternIngestionFailureCode,
   type StageWesternKnowledgeResult,
   type WesternKnowledgeDrugInput,
@@ -16,6 +20,8 @@ export interface MergedWesternKnowledgePayload {
   licenseKind: WesternKnowledgeLicenseKind;
   reviewStatus?: string;
   releaseStatus?: string;
+  persistStatus?: string;
+  isPatientRecord?: boolean;
   items: Array<Record<string, unknown>>;
 }
 
@@ -39,6 +45,101 @@ function asTrimmedString(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
+export function resolveWesternKnowledgeImportAuthority(input: {
+  env: NodeJS.ProcessEnv;
+  claimedTenantId?: string;
+  claimedClinicId?: string;
+  claimedActorId?: string;
+  claimedActorRole?: string;
+}):
+  | {
+      ok: true;
+      tenantId: string;
+      clinicId: string;
+      actorId: string;
+      actorRole: typeof westernKnowledgeFixtureImporterRole;
+    }
+  | { ok: false; code: KnowledgeWesternIngestionFailureCode; message: string } {
+  if (input.claimedActorRole) {
+    return {
+      ok: false,
+      code: "KNOWLEDGE_ACTOR_NOT_AUTHORIZED",
+      message: "命令行角色不得作为知识导入授权。",
+    };
+  }
+  const tenantId = input.env.KNOWLEDGE_WP21_TENANT_ID?.trim() ?? "";
+  const clinicId = input.env.KNOWLEDGE_WP21_CLINIC_ID?.trim() ?? "";
+  const actorId = input.env.KNOWLEDGE_WP21_ACTOR_ID?.trim() ?? "";
+  if (!tenantId || !clinicId || !actorId) {
+    return {
+      ok: false,
+      code: "KNOWLEDGE_ACTOR_NOT_AUTHORIZED",
+      message: "WP-2.1 入库必须使用环境中的可信执行身份与允许诊所范围。",
+    };
+  }
+  if (input.claimedTenantId && input.claimedTenantId !== tenantId) {
+    return {
+      ok: false,
+      code: "KNOWLEDGE_ACTOR_NOT_AUTHORIZED",
+      message: "声明的租户与可信允许范围不一致。",
+    };
+  }
+  if (input.claimedClinicId && input.claimedClinicId !== clinicId) {
+    return {
+      ok: false,
+      code: "KNOWLEDGE_ACTOR_NOT_AUTHORIZED",
+      message: "声明的诊所与可信允许范围不一致。",
+    };
+  }
+  if (input.claimedActorId && input.claimedActorId !== actorId) {
+    return {
+      ok: false,
+      code: "KNOWLEDGE_ACTOR_NOT_AUTHORIZED",
+      message: "声明的操作者与可信执行身份不一致。",
+    };
+  }
+  return {
+    ok: true,
+    tenantId,
+    clinicId,
+    actorId,
+    actorRole: westernKnowledgeFixtureImporterRole,
+  };
+}
+
+function syntheticPayloadFailure(
+  payload: MergedWesternKnowledgePayload,
+): { code: KnowledgeWesternIngestionFailureCode; message: string } | null {
+  if (
+    payload.sourceKind !== "SYNTHETIC_TEST_ONLY" ||
+    payload.licenseKind !== "SYNTHETIC_TEST_ONLY"
+  ) {
+    return {
+      code: "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
+      message: "持久化入口只接受 SYNTHETIC_TEST_ONLY 合成夹具。",
+    };
+  }
+  if (payload.datasetId !== westernKnowledgeSyntheticDatasetId) {
+    return {
+      code: "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
+      message: "持久化入口只接受 nedl-2026-synthetic 数据集。",
+    };
+  }
+  if (payload.persistStatus !== "NOT_PERSISTED") {
+    return {
+      code: "KNOWLEDGE_ROW_INVALID",
+      message: "拒绝已持久化或缺少 persistStatus 的陈旧 payload。",
+    };
+  }
+  if (payload.isPatientRecord) {
+    return {
+      code: "KNOWLEDGE_ROW_INVALID",
+      message: "知识参考导入不得声明为患者病历。",
+    };
+  }
+  return null;
+}
+
 export function drugsFromMergedPayload(
   payload: MergedWesternKnowledgePayload,
 ):
@@ -50,6 +151,10 @@ export function drugsFromMergedPayload(
       code: "KNOWLEDGE_REVIEW_NOT_AUTHORIZED",
       message: "合并结果必须保持 DRAFT。",
     };
+  }
+  const syntheticFailure = syntheticPayloadFailure(payload);
+  if (syntheticFailure) {
+    return { ok: false, ...syntheticFailure };
   }
   if (payload.releaseStatus && payload.releaseStatus !== "STAGED") {
     return {
@@ -76,6 +181,13 @@ export function drugsFromMergedPayload(
         ok: false,
         code: "KNOWLEDGE_TCM_HERB_NOT_IN_WP21",
         message: "中药饮片导入属于工作包 2.2，本切片不得写入。",
+      };
+    }
+    if (!isKnowledgeCatalogUuid(id)) {
+      return {
+        ok: false,
+        code: "KNOWLEDGE_ROW_INVALID",
+        message: "药品 id 必须是 0048 合同 UUID。",
       };
     }
     if (
@@ -136,6 +248,63 @@ export function drugsFromMergedPayload(
 export async function importWesternKnowledgeFixtures(
   request: WesternKnowledgeImportRequest,
 ): Promise<StageWesternKnowledgeResult> {
+  if (request.actorRole !== westernKnowledgeFixtureImporterRole) {
+    const result: StageWesternKnowledgeResult = {
+      ok: false,
+      code: "KNOWLEDGE_ACTOR_NOT_AUTHORIZED",
+      message: "WP-2.1 入库只记录可信夹具导入身份，不接受自填角色。",
+      audit: {
+        id: request.auditId,
+        tenantId: request.tenantId,
+        clinicId: request.clinicId,
+        eventType: "KNOWLEDGE_RELEASE_IMPORT_FAILED",
+        releaseId: null,
+        actorId: request.actorId,
+        actorRole: request.actorRole,
+        correlationId: request.correlationId,
+        datasetId: request.payload.datasetId,
+        contentSha256: null,
+        rowCount: 0,
+        failureCode: "KNOWLEDGE_ACTOR_NOT_AUTHORIZED",
+        recordedAt: request.importedAt,
+      },
+    };
+    if (result.audit.tenantId && result.audit.clinicId) {
+      await request.repository.persistAudit(result.audit);
+    }
+    return result;
+  }
+  if (
+    !isKnowledgeCatalogUuid(request.releaseId) ||
+    !isKnowledgeCatalogUuid(request.auditId)
+  ) {
+    const result: StageWesternKnowledgeResult = {
+      ok: false,
+      code: "KNOWLEDGE_ROW_INVALID",
+      message: "releaseId 与 auditId 必须是 0048 合同 UUID。",
+      audit: {
+        id: isKnowledgeCatalogUuid(request.auditId)
+          ? request.auditId
+          : "00000000-0000-4000-8000-000000000000",
+        tenantId: request.tenantId,
+        clinicId: request.clinicId,
+        eventType: "KNOWLEDGE_RELEASE_IMPORT_FAILED",
+        releaseId: null,
+        actorId: request.actorId,
+        actorRole: request.actorRole,
+        correlationId: request.correlationId,
+        datasetId: request.payload.datasetId,
+        contentSha256: null,
+        rowCount: 0,
+        failureCode: "KNOWLEDGE_ROW_INVALID",
+        recordedAt: request.importedAt,
+      },
+    };
+    if (result.audit.tenantId && result.audit.clinicId) {
+      await request.repository.persistAudit(result.audit);
+    }
+    return result;
+  }
   const parsed = drugsFromMergedPayload(request.payload);
   const baseCommand = {
     releaseId: request.releaseId,
@@ -215,7 +384,9 @@ export async function importWesternKnowledgeFixtures(
     const code: KnowledgeWesternIngestionFailureCode =
       error instanceof KnowledgeContentHashConflictError
         ? "KNOWLEDGE_CONTENT_HASH_CONFLICT"
-        : "KNOWLEDGE_ROW_INVALID";
+        : error instanceof KnowledgeIdentityConflictError
+          ? "KNOWLEDGE_ID_CONFLICT"
+          : "KNOWLEDGE_ROW_INVALID";
     const audit = {
       id: request.auditId,
       tenantId: request.tenantId,
@@ -242,6 +413,14 @@ export async function importWesternKnowledgeFixtures(
       return {
         ok: false,
         code: "KNOWLEDGE_CONTENT_HASH_CONFLICT",
+        message: error.message,
+        audit,
+      };
+    }
+    if (error instanceof KnowledgeIdentityConflictError) {
+      return {
+        ok: false,
+        code: "KNOWLEDGE_ID_CONFLICT",
         message: error.message,
         audit,
       };
@@ -274,6 +453,12 @@ export async function importWesternKnowledgeMergedFile(
       : {}),
     ...(typeof raw.releaseStatus === "string"
       ? { releaseStatus: raw.releaseStatus }
+      : {}),
+    ...(typeof raw.persistStatus === "string"
+      ? { persistStatus: raw.persistStatus }
+      : {}),
+    ...(typeof raw.isPatientRecord === "boolean"
+      ? { isPatientRecord: raw.isPatientRecord }
       : {}),
   };
   return importWesternKnowledgeFixtures({

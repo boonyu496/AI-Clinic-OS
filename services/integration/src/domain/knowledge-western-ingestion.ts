@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { hashCanonicalJson } from "./canonical-json-hash.js";
 import {
   evaluateKnowledgeChildScope,
@@ -14,6 +15,15 @@ export class KnowledgeContentHashConflictError extends Error {
   }
 }
 
+export class KnowledgeIdentityConflictError extends Error {
+  readonly code = "KNOWLEDGE_ID_CONFLICT" as const;
+
+  constructor(message = "发布批次、药品或审计标识必须唯一。") {
+    super(message);
+    this.name = "KnowledgeIdentityConflictError";
+  }
+}
+
 export class KnowledgeImportPersistError extends Error {
   readonly code = "KNOWLEDGE_IMPORT_PERSIST_FAILED" as const;
 
@@ -21,6 +31,38 @@ export class KnowledgeImportPersistError extends Error {
     super(message);
     this.name = "KnowledgeImportPersistError";
   }
+}
+
+export const westernKnowledgeDrugIdNamespace =
+  "3d1c6f2a-0b71-5e4a-9f33-7c8e2a91d014";
+export const westernKnowledgeSyntheticDatasetId = "nedl-2026-synthetic";
+export const westernKnowledgeFixtureImporterRole =
+  "KNOWLEDGE_FIXTURE_IMPORTER" as const;
+const catalogUuidPattern =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+function uuidToBytes(value: string): Buffer {
+  return Buffer.from(value.replaceAll("-", ""), "hex");
+}
+
+function uuidV5(namespace: string, name: string): string {
+  const digest = createHash("sha1")
+    .update(uuidToBytes(namespace))
+    .update(name)
+    .digest()
+    .subarray(0, 16);
+  digest[6] = (digest[6]! & 0x0f) | 0x50;
+  digest[8] = (digest[8]! & 0x3f) | 0x80;
+  const hex = digest.toString("hex");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
+}
+
+export function isKnowledgeCatalogUuid(value: string): boolean {
+  return catalogUuidPattern.test(value);
+}
+
+export function stableWesternKnowledgeDrugId(nedlCode: string): string {
+  return uuidV5(westernKnowledgeDrugIdNamespace, `nedl:${nedlCode}`);
 }
 
 export const westernKnowledgeIngestionCopy = {
@@ -66,6 +108,8 @@ export type KnowledgeWesternIngestionFailureCode =
   | "KNOWLEDGE_COPYRIGHTED_PROSE_FORBIDDEN"
   | "KNOWLEDGE_TCM_HERB_NOT_IN_WP21"
   | "KNOWLEDGE_AMBIGUOUS_IDENTITY"
+  | "KNOWLEDGE_ID_CONFLICT"
+  | "KNOWLEDGE_ACTOR_NOT_AUTHORIZED"
   | "KNOWLEDGE_ROW_INVALID";
 
 export interface WesternKnowledgeDrugInput {

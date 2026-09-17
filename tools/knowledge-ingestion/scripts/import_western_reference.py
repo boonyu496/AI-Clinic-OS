@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import uuid
 from collections import defaultdict
 from pathlib import Path
 
@@ -22,6 +23,8 @@ DEFAULT_YUANYANYAO = ROOT / "fixtures" / "yuanyanyao-sample.json"
 DEFAULT_OUTPUT = ROOT / "data" / "processed" / "western-reference-draft.json"
 ALLOWED_DRUG_TYPES = {"WESTERN", "TCM_PATENT"}
 IDENTITY_PROSE_KEYS = ("indications", "labelProse", "functions", "originalText")
+CROSS_IDENTITY_FIELDS = ("approvalNumber", "dosageForm", "strength")
+WP21_DRUG_NAMESPACE = uuid.UUID("3d1c6f2a-0b71-5e4a-9f33-7c8e2a91d014")
 
 
 class MergeError(Exception):
@@ -55,6 +58,28 @@ def load_fixture(path: Path) -> dict:
             f"{path} must not arrive pre-approved",
         )
     return payload
+
+
+def stable_drug_id(nedl_code: str) -> str:
+    return str(uuid.uuid5(WP21_DRUG_NAMESPACE, f"nedl:{nedl_code}"))
+
+
+def conflict_identity_fields(
+    left: dict,
+    right: dict,
+    left_source: str,
+    right_source: str,
+    name: str,
+) -> None:
+    for field in CROSS_IDENTITY_FIELDS:
+        left_value = str(left.get(field) or "").strip()
+        right_value = str(right.get(field) or "").strip()
+        if left_value and right_value and left_value != right_value:
+            raise MergeError(
+                "KNOWLEDGE_AMBIGUOUS_IDENTITY",
+                f"{left_source}/{right_source} {field} conflict for {name}: "
+                f"{left_value} vs {right_value}",
+            )
 
 
 def identity_tuple(item: dict) -> tuple[str, str, str]:
@@ -123,10 +148,11 @@ def unique_match(
 
 
 def merge_rows(nedl: dict, nmpa: dict, yuanyanyao: dict) -> list[dict]:
+    nedl_by_name = group_by_generic_name(nedl.get("items") or [], "NEDL")
     nmpa_by_name = group_by_generic_name(nmpa.get("items") or [], "NMPA")
     yyy_by_name = group_by_generic_name(yuanyanyao.get("items") or [], "yuanyanyao")
     rows = []
-    for item in nedl.get("items") or []:
+    for item in (match[0] for match in nedl_by_name.values()):
         name = str(item.get("genericName") or "").strip()
         if not name:
             raise MergeError("KNOWLEDGE_ROW_INVALID", "NEDL fixture row missing genericName")
@@ -147,6 +173,12 @@ def merge_rows(nedl: dict, nmpa: dict, yuanyanyao: dict) -> list[dict]:
         nedl_approval = str(item.get("approvalNumber") or "").strip()
         nmpa_row = unique_match(nmpa_by_name, name, "NMPA", nedl_approval) or {}
         yyy_row = unique_match(yyy_by_name, name, "yuanyanyao", nedl_approval) or {}
+        if nmpa_row:
+            conflict_identity_fields(item, nmpa_row, "NEDL", "NMPA", name)
+        if yyy_row:
+            conflict_identity_fields(item, yyy_row, "NEDL", "yuanyanyao", name)
+        if nmpa_row and yyy_row:
+            conflict_identity_fields(nmpa_row, yyy_row, "NMPA", "yuanyanyao", name)
         sources = ["NEDL_SYNTHETIC"]
         if nmpa_row:
             sources.append("NMPA_PUBLIC_QUERY_FIXTURE")
@@ -157,7 +189,7 @@ def merge_rows(nedl: dict, nmpa: dict, yuanyanyao: dict) -> list[dict]:
         )
         rows.append(
             {
-                "id": f"drug:nedl:{nedl_code}",
+                "id": stable_drug_id(nedl_code),
                 "drugType": drug_type,
                 "genericName": name,
                 "pinyin": yyy_row.get("pinyin"),
@@ -193,6 +225,8 @@ def main() -> int:
         yuanyanyao = load_fixture(args.yuanyanyao)
         rows = merge_rows(nedl, nmpa, yuanyanyao)
     except MergeError as error:
+        if args.output.exists():
+            args.output.unlink()
         print(f"{error.code}: {error}", file=sys.stderr)
         return 2
     payload = {
