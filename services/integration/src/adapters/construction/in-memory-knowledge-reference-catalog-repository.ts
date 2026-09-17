@@ -6,6 +6,13 @@ import {
   type KnowledgeReferenceDrugRecord,
   type KnowledgeReferenceReleaseRecord,
 } from "../../domain/knowledge-western-ingestion.js";
+import type {
+  KnowledgeAcupointRecord,
+  KnowledgeClassicTextRecord,
+  KnowledgeHerbRecord,
+  KnowledgeTcmDiagnosisCodeRecord,
+  KnowledgeTcmFormulaRecord,
+} from "../../domain/knowledge-tcm-ingestion.js";
 import type { KnowledgeReferenceCatalogRepository } from "../../ports/knowledge-reference-catalog-repository.js";
 
 function cloneRelease(
@@ -32,6 +39,11 @@ function cloneAudit(
 export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeReferenceCatalogRepository {
   readonly releases: KnowledgeReferenceReleaseRecord[] = [];
   readonly drugs: KnowledgeReferenceDrugRecord[] = [];
+  readonly herbs: KnowledgeHerbRecord[] = [];
+  readonly formulas: KnowledgeTcmFormulaRecord[] = [];
+  readonly classicTexts: KnowledgeClassicTextRecord[] = [];
+  readonly diagnosisCodes: KnowledgeTcmDiagnosisCodeRecord[] = [];
+  readonly acupoints: KnowledgeAcupointRecord[] = [];
   readonly audits: KnowledgeIngestionAuditRecord[] = [];
   failNextDrugId: string | null = null;
   failNextSuccessAudit = false;
@@ -57,9 +69,20 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
 
   async saveStagedRelease(input: {
     release: KnowledgeReferenceReleaseRecord;
-    drugs: KnowledgeReferenceDrugRecord[];
+    drugs?: KnowledgeReferenceDrugRecord[];
+    herbs?: KnowledgeHerbRecord[];
+    formulas?: KnowledgeTcmFormulaRecord[];
+    classicTexts?: KnowledgeClassicTextRecord[];
+    diagnosisCodes?: KnowledgeTcmDiagnosisCodeRecord[];
+    acupoints?: KnowledgeAcupointRecord[];
     audit: KnowledgeIngestionAuditRecord;
   }): Promise<void> {
+    const drugs = input.drugs ?? [];
+    const herbs = input.herbs ?? [];
+    const formulas = input.formulas ?? [];
+    const classicTexts = input.classicTexts ?? [];
+    const diagnosisCodes = input.diagnosisCodes ?? [];
+    const acupoints = input.acupoints ?? [];
     const duplicate = this.releases.some(
       (release) =>
         release.tenantId === input.release.tenantId &&
@@ -75,8 +98,13 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
       );
     }
     if (
-      input.drugs.some((drug) =>
+      drugs.some((drug) =>
         this.drugs.some((existing) => existing.id === drug.id),
+      ) ||
+      herbs.some(
+        (herb) =>
+          this.herbs.some((existing) => existing.id === herb.id) ||
+          this.drugs.some((existing) => existing.id === herb.id),
       )
     ) {
       throw new KnowledgeIdentityConflictError(
@@ -86,10 +114,15 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
 
     const releaseSnapshot = this.releases.map(cloneRelease);
     const drugSnapshot = this.drugs.map(cloneDrug);
+    const herbSnapshot = this.herbs.map((row) => ({ ...row }));
+    const formulaSnapshot = this.formulas.map((row) => ({ ...row }));
+    const classicSnapshot = this.classicTexts.map((row) => ({ ...row }));
+    const diagnosisSnapshot = this.diagnosisCodes.map((row) => ({ ...row }));
+    const acupointSnapshot = this.acupoints.map((row) => ({ ...row }));
     const auditSnapshot = this.audits.map(cloneAudit);
     try {
       this.releases.push(cloneRelease(input.release));
-      for (const drug of input.drugs) {
+      for (const drug of drugs) {
         if (this.failNextDrugId && drug.id === this.failNextDrugId) {
           this.failNextDrugId = null;
           throw new KnowledgeImportPersistError(
@@ -98,6 +131,11 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
         }
         this.drugs.push(cloneDrug(drug));
       }
+      this.herbs.push(...herbs.map((row) => ({ ...row })));
+      this.formulas.push(...formulas.map((row) => ({ ...row })));
+      this.classicTexts.push(...classicTexts.map((row) => ({ ...row })));
+      this.diagnosisCodes.push(...diagnosisCodes.map((row) => ({ ...row })));
+      this.acupoints.push(...acupoints.map((row) => ({ ...row })));
       if (this.failNextSuccessAudit) {
         this.failNextSuccessAudit = false;
         throw new KnowledgeImportPersistError(
@@ -108,6 +146,15 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
     } catch (error) {
       this.releases.splice(0, this.releases.length, ...releaseSnapshot);
       this.drugs.splice(0, this.drugs.length, ...drugSnapshot);
+      this.herbs.splice(0, this.herbs.length, ...herbSnapshot);
+      this.formulas.splice(0, this.formulas.length, ...formulaSnapshot);
+      this.classicTexts.splice(0, this.classicTexts.length, ...classicSnapshot);
+      this.diagnosisCodes.splice(
+        0,
+        this.diagnosisCodes.length,
+        ...diagnosisSnapshot,
+      );
+      this.acupoints.splice(0, this.acupoints.length, ...acupointSnapshot);
       this.audits.splice(0, this.audits.length, ...auditSnapshot);
       throw error;
     }

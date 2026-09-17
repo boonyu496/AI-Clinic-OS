@@ -893,6 +893,163 @@ class IngestionScaffoldTests(unittest.TestCase):
             self.assertEqual(missing_foreign.returncode, 2)
             self.assertTrue(foreign.exists())
 
+    def test_tcm_reference_dry_run_stays_draft(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "tcm.json"
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "import_tcm_reference.py"),
+                    "--output",
+                    str(output),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            payload = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(payload["persistStatus"], "NOT_PERSISTED")
+            self.assertEqual(payload["reviewStatus"], "DRAFT")
+            self.assertEqual(payload["releaseStatus"], "STAGED")
+            self.assertFalse(payload["isPatientRecord"])
+            self.assertEqual(payload["herbs"][0]["herbCode"], "HERB-001")
+            self.assertEqual(
+                payload["herbs"][0]["sourceIdentityId"],
+                "ce531346-d544-558e-b177-befc4ebf56e7",
+            )
+            self.assertEqual(payload["formulas"][0]["formulaCode"], "FORM-001")
+            self.assertEqual(
+                payload["formulas"][0]["composition"][0]["herbCode"],
+                "HERB-001",
+            )
+            self.assertEqual(payload["classicTexts"][0]["originalText"], "合成示范原文，非古籍全文。")
+            self.assertEqual(payload["diagnosisCodes"][0]["code"], "DX-001")
+            self.assertEqual(payload["acupoints"][0]["code"], "AP-001")
+            self.assertNotIn("indications", payload["herbs"][0])
+            self.assertIn("wrote", completed.stdout)
+
+    def test_tcm_live_clone_flags_keep_existing_custom_output(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "notes.json"
+            original = b'{"ownerNote":"KEEP"}'
+            output.write_bytes(original)
+            for flag in (
+                "--clone-tcm-db",
+                "--clone-ancient-books",
+                "--clone-tcmoc",
+                "--live-gbt15657",
+            ):
+                completed = subprocess.run(
+                    [
+                        sys.executable,
+                        str(SCRIPTS / "import_tcm_reference.py"),
+                        flag,
+                        "--output",
+                        str(output),
+                    ],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(completed.returncode, 2, flag)
+                self.assertIn("Refusing live", completed.stderr)
+                self.assertEqual(output.read_bytes(), original, flag)
+
+    def test_tcm_formula_unmapped_herb_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            formulas = Path(tmp) / "formulas.json"
+            output = Path(tmp) / "out.json"
+            formulas.write_text(
+                json.dumps(
+                    {
+                        "licenseKind": "SYNTHETIC_TEST_ONLY",
+                        "items": [
+                            {
+                                "formulaCode": "FORM-X",
+                                "formulaName": "未映射方",
+                                "sourceType": "CLASSIC",
+                                "composition": [
+                                    {"herbCode": "HERB-MISSING", "role": "JUN"}
+                                ],
+                            }
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "import_tcm_reference.py"),
+                    "--formulas",
+                    str(formulas),
+                    "--output",
+                    str(output),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(completed.returncode, 2)
+            self.assertIn("KNOWLEDGE_AMBIGUOUS_IDENTITY", completed.stderr)
+            self.assertFalse(output.exists())
+
+    def test_tcm_classic_prose_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            classics = Path(tmp) / "classics.json"
+            output = Path(tmp) / "out.json"
+            classics.write_text(
+                json.dumps(
+                    {
+                        "licenseKind": "SYNTHETIC_TEST_ONLY",
+                        "items": [
+                            {
+                                "textCode": "TEXT-X",
+                                "bookTitle": "黄帝内经",
+                                "chapterTitle": "素问",
+                                "contentLayer": "CLASSIC_ORIGINAL",
+                                "originalText": "昔在黄帝，生而神灵。",
+                            }
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "import_tcm_reference.py"),
+                    "--classics",
+                    str(classics),
+                    "--output",
+                    str(output),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(completed.returncode, 2)
+            self.assertIn("KNOWLEDGE_COPYRIGHTED_PROSE_FORBIDDEN", completed.stderr)
+            self.assertFalse(output.exists())
+
+    def test_tcm_success_refuses_existing_custom_output(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "private-notes.json"
+            original = b'{"ownerNote":"KEEP-TCM"}'
+            output.write_bytes(original)
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "import_tcm_reference.py"),
+                    "--output",
+                    str(output),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(completed.returncode, 2)
+            self.assertIn("KNOWLEDGE_ROW_INVALID", completed.stderr)
+            self.assertEqual(output.read_bytes(), original)
+
     def test_safety_builder_reads_unsigned_tcm_pack(self) -> None:
         completed = subprocess.run(
             [sys.executable, str(SCRIPTS / "build_safety_rules.py")],

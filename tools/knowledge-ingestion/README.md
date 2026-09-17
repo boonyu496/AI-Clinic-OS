@@ -1,9 +1,11 @@
 # Knowledge ingestion tools
 
-Phase 1 scaffold plus Phase 2 WP-2.1 fixture staging for clinic knowledge
+Phase 1 scaffold plus Phase 2 WP-2.1/WP-2.2 fixture staging for clinic
 **reference** data. This directory is not the Knowledge Engine runtime, not a
 patient record, and not an L4 recommender. WP-2.1 does not load 794 official
-NEDL rows, live NMPA product pages, or GitHub clone bodies.
+NEDL rows, live NMPA product pages, or GitHub clone bodies. WP-2.2 does not
+clone tcm-db / TCM-Ancient-Books / TCMOC, does not live-fetch GB/T 15657, and
+does not copy classic-book prose.
 
 Owner decisions recorded 2026-09-16:
 
@@ -36,6 +38,7 @@ tools/knowledge-ingestion/
 │   ├── scrape_nmpa.py           # public NMPA query collector (dry-run default)
 │   ├── import_github.py         # clone/record GitHub sources (no clone default)
 │   ├── import_western_reference.py  # WP-2.1 identity merge (not the persist path)
+│   ├── import_tcm_reference.py      # WP-2.2 identity merge (not the persist path)
 │   └── build_safety_rules.py    # pointer to the first-party TCM pack
 └── data/                        # git-ignored raw downloads
 ```
@@ -45,12 +48,17 @@ tools/knowledge-ingestion/
 ```bash
 python tools/knowledge-ingestion/scripts/scrape_nmpa.py
 python tools/knowledge-ingestion/scripts/import_western_reference.py
+python tools/knowledge-ingestion/scripts/import_tcm_reference.py
 # persist the merged JSON through Integration (requires DATABASE_URL and
-# allowlisted KNOWLEDGE_WP21_TENANT_ID / CLINIC_ID / ACTOR_ID; see
-# fixtures/wp21-import-allowlist.json). Env matching is not IAM.
+# allowlisted KNOWLEDGE_WP21_* or KNOWLEDGE_WP22_* identities; see
+# fixtures/wp21-import-allowlist.json and wp22-import-allowlist.json).
+# Env matching is not IAM.
 # pnpm --filter @ai-clinic/integration exec tsx src/database/stage-western-knowledge.ts \
 #   --payload tools/knowledge-ingestion/data/processed/western-reference-draft.json \
 #   --correlation-id corr-wp21 --release-id <uuid> --audit-id <uuid>
+# pnpm --filter @ai-clinic/integration exec tsx src/database/stage-tcm-knowledge.ts \
+#   --payload tools/knowledge-ingestion/data/processed/tcm-reference-draft.json \
+#   --correlation-id corr-wp22 --release-id <uuid> --audit-id <uuid>
 python tools/knowledge-ingestion/scripts/import_github.py --list
 python tools/knowledge-ingestion/scripts/build_safety_rules.py
 python tools/knowledge-ingestion/scripts/test_ingestion_scaffold.py
@@ -75,7 +83,13 @@ same default path and uses a unique temp file. Persist is
 `importWesternKnowledgeFixtures` using the WP-2.1 allowlisted importer identity
 (not CLI roles) and writes release + drugs + success audit in one transaction. Live NEDL PDF, live
 NMPA product extract, and yuanyanyao clone flags fail closed. Rows stay DRAFT.
-WP-2.2 TCM import and WP-2.3 doctor review UI are not in this slice.
+WP-2.2 `import_tcm_reference.py` merges synthetic herb/formula/classic/
+diagnosis/acupoint identity fixtures by explicit codes in
+`fixtures/wp22-import-allowlist.json`. Name matching is not identity.
+Formula composition must reference a herbCode present in the same payload.
+Classic originalText may only be the synthetic marker. Persist is
+`services/integration/src/database/stage-tcm-knowledge.ts`. Live clone and
+GB/T fetch flags fail closed. WP-2.3 doctor review UI is not in this slice.
 
 ## Safety rule source of truth
 

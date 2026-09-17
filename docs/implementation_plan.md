@@ -920,9 +920,15 @@ integrated_clinic:
 
 工作包 2.2：中医知识导入
   - tcm-db SQLite → drug_catalog (中药) + tcm_formula (方剂)
+    （当前软件切片：合成 tcm-db 饮片/方剂身份夹具 → knowledge_reference_drug
+     TCM_HERB + knowledge_tcm_formula，DRAFT/STAGED；不 clone SQLite）
   - TCM-Ancient-Books → classic_text（黄帝内经/伤寒论/金匮要略优先）
+    （当前软件切片：古籍身份条目，originalText 仅合成示范标记，不是全文古籍）
   - GB/T 15657-2021 → tcm_diagnosis_code
+    （当前软件切片：合成编码系统 urn:ai-clinic:synthetic-gbt-15657:test，
+     不是国家标准全文）
   - 穴位标准数据 → acupoint
+    （当前软件切片：合成穴位编码夹具，不写部位/主治正文）
 
 工作包 2.3：数据审核流程
   - 诊所医生审核界面（简化版）

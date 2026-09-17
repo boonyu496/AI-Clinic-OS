@@ -1,0 +1,15 @@
+{
+  "licenseKind": "SYNTHETIC_TEST_ONLY",
+  "datasetId": "tcm-2026-synthetic",
+  "reviewStatus": "DRAFT",
+  "items": [
+    {
+      "formulaCode": "FORM-001",
+      "formulaName": "合成示范方",
+      "formulaPinyin": "hechengshifanfang",
+      "sourceType": "CLASSIC",
+      "sourceBook": "合成示范典籍",
+      "composition": [{ "herbCode": "HERB-001", "role": "JUN" }]
+    }
+  ]
+}

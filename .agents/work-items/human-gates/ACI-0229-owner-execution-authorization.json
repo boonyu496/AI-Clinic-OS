@@ -1,0 +1,9 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0229",
+  "gate_kind": "OWNER_EXECUTION_AUTHORIZATION",
+  "issuer": "project_owner@ai-clinic-os",
+  "authorized_at": "2026-09-16T16:16:00Z",
+  "summary": "Owner authorized Knowledge Phase 2 from docs/implementation_plan.md. This slice is WP-2.2 synthetic TCM fixture DRAFT staging only. Does not accept ADR-035 or authorize L4, live GitHub clone, official GB/T text, WP-2.3 review promotion, merge, push, or deploy.",
+  "integrity_sha256": "bd6f9f1d7b0e57fa8a1f909c60060aba372e5b8f3b2d878c62a9e578174a8b34"
+}

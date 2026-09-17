@@ -3,6 +3,13 @@ import type {
   KnowledgeReferenceDrugRecord,
   KnowledgeReferenceReleaseRecord,
 } from "../domain/knowledge-western-ingestion.js";
+import type {
+  KnowledgeAcupointRecord,
+  KnowledgeClassicTextRecord,
+  KnowledgeHerbRecord,
+  KnowledgeTcmDiagnosisCodeRecord,
+  KnowledgeTcmFormulaRecord,
+} from "../domain/knowledge-tcm-ingestion.js";
 
 export interface KnowledgeReferenceCatalogRepository {
   listReleaseContent(scope: {
@@ -13,7 +20,12 @@ export interface KnowledgeReferenceCatalogRepository {
   >;
   saveStagedRelease(input: {
     release: KnowledgeReferenceReleaseRecord;
-    drugs: KnowledgeReferenceDrugRecord[];
+    drugs?: KnowledgeReferenceDrugRecord[];
+    herbs?: KnowledgeHerbRecord[];
+    formulas?: KnowledgeTcmFormulaRecord[];
+    classicTexts?: KnowledgeClassicTextRecord[];
+    diagnosisCodes?: KnowledgeTcmDiagnosisCodeRecord[];
+    acupoints?: KnowledgeAcupointRecord[];
     audit: KnowledgeIngestionAuditRecord;
   }): Promise<void>;
   persistAudit(audit: KnowledgeIngestionAuditRecord): Promise<void>;

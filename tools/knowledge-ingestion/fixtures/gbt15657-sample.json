@@ -1,0 +1,14 @@
+{
+  "licenseKind": "SYNTHETIC_TEST_ONLY",
+  "datasetId": "tcm-2026-synthetic",
+  "reviewStatus": "DRAFT",
+  "items": [
+    {
+      "code": "DX-001",
+      "display": "合成示范病",
+      "codeType": "DISEASE",
+      "codeSystem": "urn:ai-clinic:synthetic-gbt-15657:test",
+      "categoryLevel": 1
+    }
+  ]
+}

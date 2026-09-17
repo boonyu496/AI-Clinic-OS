@@ -1,0 +1,14 @@
+{
+  "licenseKind": "SYNTHETIC_TEST_ONLY",
+  "datasetId": "tcm-2026-synthetic",
+  "reviewStatus": "DRAFT",
+  "items": [
+    {
+      "code": "AP-001",
+      "chineseName": "合成示范穴",
+      "pinyin": "hechengshifanxue",
+      "meridianCode": "SYN",
+      "meridianName": "合成经"
+    }
+  ]
+}

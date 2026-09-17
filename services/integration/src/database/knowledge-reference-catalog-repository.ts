@@ -5,6 +5,13 @@ import {
   type KnowledgeReferenceDrugRecord,
   type KnowledgeReferenceReleaseRecord,
 } from "../domain/knowledge-western-ingestion.js";
+import type {
+  KnowledgeAcupointRecord,
+  KnowledgeClassicTextRecord,
+  KnowledgeHerbRecord,
+  KnowledgeTcmDiagnosisCodeRecord,
+  KnowledgeTcmFormulaRecord,
+} from "../domain/knowledge-tcm-ingestion.js";
 import type { KnowledgeReferenceCatalogRepository } from "../ports/knowledge-reference-catalog-repository.js";
 import type {
   SqlExecutor,
@@ -24,9 +31,49 @@ export const insertKnowledgeDrugSql = `
 INSERT INTO knowledge_reference_drug (
   id, release_id, tenant_id, clinic_id, drug_type, generic_name, pinyin,
   aliases, approval_number, atc_code, nedl_code, dosage_form, strength,
-  manufacturer, data_source, review_status
+  manufacturer, tcm_category, tcm_nature, tcm_flavor, tcm_meridians,
+  tcm_toxicity, data_source, review_status
 ) VALUES (
-  $1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9, $10, $11, $12, $13, $14, $15, $16
+  $1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9, $10, $11, $12, $13, $14, $15,
+  $16, $17::jsonb, $18::jsonb, $19, $20, $21
+)`.trim();
+
+export const insertKnowledgeFormulaSql = `
+INSERT INTO knowledge_tcm_formula (
+  id, release_id, tenant_id, clinic_id, formula_name, formula_pinyin, aliases,
+  source_type, source_book, source_chapter, composition, functions,
+  indications, tcm_pattern, copyright_status, review_status
+) VALUES (
+  $1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11::jsonb, $12, $13, $14,
+  $15, $16
+)`.trim();
+
+export const insertKnowledgeClassicTextSql = `
+INSERT INTO knowledge_classic_text (
+  id, release_id, tenant_id, clinic_id, book_title, book_author, book_dynasty,
+  chapter_title, chapter_number, content_layer, original_text, related_diseases,
+  related_patterns, related_formulas, related_herbs, copyright_status,
+  review_status
+) VALUES (
+  $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12::jsonb, $13::jsonb,
+  $14::jsonb, $15::jsonb, $16, $17
+)`.trim();
+
+export const insertKnowledgeDiagnosisSql = `
+INSERT INTO knowledge_tcm_diagnosis_code (
+  id, release_id, tenant_id, clinic_id, code_system, code, display, code_type,
+  parent_code, category_level, icd10_mappings, review_status
+) VALUES (
+  $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11::jsonb, $12
+)`.trim();
+
+export const insertKnowledgeAcupointSql = `
+INSERT INTO knowledge_acupoint (
+  id, release_id, tenant_id, clinic_id, code, chinese_name, pinyin,
+  meridian_code, meridian_name, location, indications, contraindications,
+  review_status
+) VALUES (
+  $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11::jsonb, $12::jsonb, $13
 )`.trim();
 
 export const insertKnowledgeAuditSql = `
@@ -132,6 +179,11 @@ async function insertDrug(
     drug.dosageForm,
     drug.strength,
     drug.manufacturer,
+    null,
+    null,
+    null,
+    null,
+    null,
     drug.dataSource,
     drug.reviewStatus,
   ]);
@@ -180,14 +232,124 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
 
   async saveStagedRelease(input: {
     release: KnowledgeReferenceReleaseRecord;
-    drugs: KnowledgeReferenceDrugRecord[];
+    drugs?: KnowledgeReferenceDrugRecord[];
+    herbs?: KnowledgeHerbRecord[];
+    formulas?: KnowledgeTcmFormulaRecord[];
+    classicTexts?: KnowledgeClassicTextRecord[];
+    diagnosisCodes?: KnowledgeTcmDiagnosisCodeRecord[];
+    acupoints?: KnowledgeAcupointRecord[];
     audit: KnowledgeIngestionAuditRecord;
   }): Promise<void> {
+    const drugs = input.drugs ?? [];
+    const herbs = input.herbs ?? [];
+    const formulas = input.formulas ?? [];
+    const classicTexts = input.classicTexts ?? [];
+    const diagnosisCodes = input.diagnosisCodes ?? [];
+    const acupoints = input.acupoints ?? [];
     try {
       await this.sql.transaction(async (transaction) => {
         await insertRelease(transaction, input.release);
-        for (const drug of input.drugs) {
+        for (const drug of drugs) {
           await insertDrug(transaction, drug);
+        }
+        for (const herb of herbs) {
+          await transaction.query(insertKnowledgeDrugSql, [
+            herb.id,
+            herb.releaseId,
+            herb.tenantId,
+            herb.clinicId,
+            herb.drugType,
+            herb.genericName,
+            herb.pinyin,
+            herb.aliases ? JSON.stringify(herb.aliases) : null,
+            null,
+            null,
+            herb.nedlCode,
+            null,
+            null,
+            null,
+            herb.tcmCategory,
+            herb.tcmNature,
+            herb.tcmFlavor ? JSON.stringify(herb.tcmFlavor) : null,
+            herb.tcmMeridians ? JSON.stringify(herb.tcmMeridians) : null,
+            herb.tcmToxicity,
+            herb.dataSource,
+            herb.reviewStatus,
+          ]);
+        }
+        for (const formula of formulas) {
+          await transaction.query(insertKnowledgeFormulaSql, [
+            formula.id,
+            formula.releaseId,
+            formula.tenantId,
+            formula.clinicId,
+            formula.formulaName,
+            formula.formulaPinyin,
+            JSON.stringify(formula.aliases),
+            formula.sourceType,
+            formula.sourceBook,
+            formula.sourceChapter,
+            JSON.stringify(formula.composition),
+            formula.functions,
+            formula.indications,
+            formula.tcmPattern,
+            formula.copyrightStatus,
+            formula.reviewStatus,
+          ]);
+        }
+        for (const text of classicTexts) {
+          await transaction.query(insertKnowledgeClassicTextSql, [
+            text.id,
+            text.releaseId,
+            text.tenantId,
+            text.clinicId,
+            text.bookTitle,
+            text.bookAuthor,
+            text.bookDynasty,
+            text.chapterTitle,
+            text.chapterNumber,
+            text.contentLayer,
+            text.originalText,
+            null,
+            null,
+            null,
+            null,
+            text.copyrightStatus,
+            text.reviewStatus,
+          ]);
+        }
+        for (const diagnosis of diagnosisCodes) {
+          await transaction.query(insertKnowledgeDiagnosisSql, [
+            diagnosis.id,
+            diagnosis.releaseId,
+            diagnosis.tenantId,
+            diagnosis.clinicId,
+            diagnosis.codeSystem,
+            diagnosis.code,
+            diagnosis.display,
+            diagnosis.codeType,
+            diagnosis.parentCode,
+            diagnosis.categoryLevel,
+            null,
+            diagnosis.reviewStatus,
+          ]);
+        }
+        for (const point of acupoints) {
+          await transaction.query(insertKnowledgeAcupointSql, [
+            point.id,
+            point.releaseId,
+            point.tenantId,
+            point.clinicId,
+            point.code,
+            point.chineseName,
+            point.pinyin,
+            point.meridianCode,
+            point.meridianName,
+            point.location,
+            null,
+            null,
+            point.reviewStatus,
+          ]);
         }
         await insertAudit(transaction, input.audit);
       });
