@@ -140,9 +140,32 @@ export const AUDIT_COVERAGE_CATALOG: readonly AuditCoverageEntry[] = [
     event: "KNOWLEDGE_RELEASE_REVIEWED",
     status: "IMPLEMENTED",
     sourceFiles: [
+      "services/integration/src/domain/knowledge-western-ingestion.ts",
+      "services/integration/migrations/0049_knowledge_release_review_audit.sql",
+    ],
+    failClosedEvidence:
+      "services/integration/src/routes/knowledge-releases.test.ts",
+  },
+  {
+    family: "KNOWLEDGE",
+    event: "KNOWLEDGE_RELEASE_APPROVED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
       "services/integration/src/domain/knowledge-review.ts",
-      "services/integration/src/domain/knowledge-review-entry.ts",
-      "services/integration/src/routes/knowledge-releases.ts",
+      "services/integration/src/routes/knowledge-releases.test.ts",
+      "services/integration/migrations/0050_knowledge_release_review_decision_audit.sql",
+    ],
+    failClosedEvidence:
+      "services/integration/src/routes/knowledge-releases.test.ts",
+  },
+  {
+    family: "KNOWLEDGE",
+    event: "KNOWLEDGE_RELEASE_REJECTED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/domain/knowledge-review.ts",
+      "services/integration/src/routes/knowledge-releases.test.ts",
+      "services/integration/migrations/0050_knowledge_release_review_decision_audit.sql",
     ],
     failClosedEvidence:
       "services/integration/src/routes/knowledge-releases.test.ts",

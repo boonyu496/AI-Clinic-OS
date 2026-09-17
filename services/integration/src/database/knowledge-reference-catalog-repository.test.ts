@@ -3,10 +3,12 @@ import {
   KnowledgeContentHashConflictError,
   KnowledgeIdentityConflictError,
   KnowledgeImportPersistError,
+  KnowledgeWriteOutcomeUnknownError,
 } from "../domain/knowledge-western-ingestion.js";
-import type {
-  SqlExecutor,
-  TransactionalSqlExecutor,
+import {
+  SqlTransactionCommitUnknownError,
+  type SqlExecutor,
+  type TransactionalSqlExecutor,
 } from "./encounter-note-repository.js";
 import {
   PostgresKnowledgeReferenceCatalogRepository,
@@ -440,5 +442,31 @@ describe("PostgresKnowledgeReferenceCatalogRepository", () => {
 
     expect(database.store.releases).toHaveLength(1);
     expect(database.store.drugs).toHaveLength(2);
+  });
+
+  it("maps COMMIT-ack loss on review writes to KnowledgeWriteOutcomeUnknownError", async () => {
+    const database: TransactionalSqlExecutor = {
+      query: async () => ({ rows: [] }),
+      transaction: async () => {
+        throw new SqlTransactionCommitUnknownError(new Error("ack lost"));
+      },
+    };
+    const repository = new PostgresKnowledgeReferenceCatalogRepository(
+      database,
+    );
+    await expect(
+      repository.saveReviewedRelease({
+        release: {
+          ...release,
+          reviewStatus: "APPROVED",
+          reviewedBy: "doctor-1",
+          reviewedAt: "2026-09-17T12:00:00.000Z",
+        },
+        audit: {
+          ...successAudit,
+          eventType: "KNOWLEDGE_RELEASE_APPROVED",
+        },
+      }),
+    ).rejects.toBeInstanceOf(KnowledgeWriteOutcomeUnknownError);
   });
 });

@@ -52,7 +52,30 @@ describe("reviewKnowledgeRelease", () => {
     expect(result.release.reviewStatus).toBe("APPROVED");
     expect(result.release.status).toBe("STAGED");
     expect(result.release.reviewedBy).toBe("doctor-1");
-    expect(result.audit.eventType).toBe("KNOWLEDGE_RELEASE_REVIEWED");
+    expect(result.audit.eventType).toBe("KNOWLEDGE_RELEASE_APPROVED");
+  });
+
+  it("rejects a staged DRAFT without publishing and records REJECTED", () => {
+    const result = reviewKnowledgeRelease({
+      release: stagedDraft(),
+      identityRows: [
+        { kind: "drug", code: "SYN-001", displayName: "合成示范西药" },
+      ],
+      tenantId: "ten_a",
+      clinicId: "cli_a",
+      actorId: "doctor-1",
+      actorRole: "DOCTOR",
+      correlationId: "corr-wp23",
+      auditId: AUDIT_ID,
+      reviewedAt: "2026-09-17T12:00:00.000Z",
+      decision: "REJECT",
+    });
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.release.reviewStatus).toBe("REJECTED");
+    expect(result.release.status).toBe("STAGED");
+    expect(result.audit.eventType).toBe("KNOWLEDGE_RELEASE_REJECTED");
+    expect(result.audit.failureCode).toBeNull();
   });
 
   it("rejects the importer as reviewer and keeps DRAFT", () => {

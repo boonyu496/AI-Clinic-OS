@@ -209,7 +209,10 @@ export function reviewKnowledgeRelease(
       id: command.auditId,
       tenantId: command.tenantId,
       clinicId: command.clinicId,
-      eventType: "KNOWLEDGE_RELEASE_REVIEWED",
+      eventType:
+        command.decision === "APPROVE"
+          ? "KNOWLEDGE_RELEASE_APPROVED"
+          : "KNOWLEDGE_RELEASE_REJECTED",
       releaseId: command.release.id,
       actorId: command.actorId,
       actorRole: command.actorRole,

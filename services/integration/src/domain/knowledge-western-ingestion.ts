@@ -33,6 +33,27 @@ export class KnowledgeImportPersistError extends Error {
   }
 }
 
+export class KnowledgeWriteOutcomeUnknownError extends Error {
+  readonly code = "KNOWLEDGE_WRITE_OUTCOME_UNKNOWN" as const;
+
+  constructor(message = "知识写入提交结果无法确认。") {
+    super(message);
+    this.name = "KnowledgeWriteOutcomeUnknownError";
+  }
+}
+
+export function isKnowledgeWriteOutcomeUnknownError(
+  error: unknown,
+): error is KnowledgeWriteOutcomeUnknownError {
+  return (
+    error instanceof KnowledgeWriteOutcomeUnknownError ||
+    (typeof error === "object" &&
+      error !== null &&
+      "code" in error &&
+      (error as { code?: string }).code === "KNOWLEDGE_WRITE_OUTCOME_UNKNOWN")
+  );
+}
+
 export const westernKnowledgeDrugIdNamespace =
   "3d1c6f2a-0b71-5e4a-9f33-7c8e2a91d014";
 export const westernKnowledgeSyntheticDatasetId = "nedl-2026-synthetic";
@@ -219,7 +240,11 @@ export type KnowledgeWesternIngestionFailureCode =
   | "KNOWLEDGE_ACTOR_NOT_AUTHORIZED"
   | "KNOWLEDGE_ROW_INVALID"
   | "KNOWLEDGE_ACTIVE_DATASET_CONFLICT"
-  | "KNOWLEDGE_REVIEW_STATE_INVALID";
+  | "KNOWLEDGE_REVIEW_STATE_INVALID"
+  | "KNOWLEDGE_REVIEW_AUDIT_FAILED"
+  | "KNOWLEDGE_PUBLISH_AUDIT_FAILED"
+  | "KNOWLEDGE_REVIEW_OUTCOME_UNKNOWN"
+  | "KNOWLEDGE_PUBLISH_OUTCOME_UNKNOWN";
 
 export interface WesternKnowledgeDrugInput {
   id: string;
@@ -246,6 +271,8 @@ export interface KnowledgeIngestionAuditRecord {
     | "KNOWLEDGE_RELEASE_IMPORTED"
     | "KNOWLEDGE_RELEASE_IMPORT_FAILED"
     | "KNOWLEDGE_RELEASE_REVIEWED"
+    | "KNOWLEDGE_RELEASE_APPROVED"
+    | "KNOWLEDGE_RELEASE_REJECTED"
     | "KNOWLEDGE_RELEASE_REVIEW_FAILED"
     | "KNOWLEDGE_RELEASE_ACTIVATED"
     | "KNOWLEDGE_RELEASE_ACTIVATE_FAILED";

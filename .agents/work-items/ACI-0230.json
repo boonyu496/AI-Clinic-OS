@@ -43,7 +43,9 @@
     "发布必须第二次显式动作且仅 APPROVED+STAGED，导入者/护士不得审核或发布",
     "空批次、跨诊所、ACTIVE dataset 冲突与审计失败必须失败关闭",
     "WorkItem 与 TaskRequest 通过自身 Schema 且引用真实内容哈希",
-    "ADR-035 仍为 Proposed，无 L4 路由；GET /v1/knowledge/sources 不投影 ACTIVE 参考行"
+    "ADR-035 仍为 Proposed，无 L4 路由；GET /v1/knowledge/sources 不投影 ACTIVE 参考行",
+    "APPROVE 与 REJECT 必须写入可凭不可变审计独立还原的相反结论",
+    "COMMIT 回执丢失不得声称未改变批次状态，须只读核对或返回 OUTCOME_UNKNOWN"
   ],
   "safe_default": "MANUAL_WORKFLOW",
   "implementation_principal": "cursor@host",
@@ -55,11 +57,11 @@
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0230.json",
-    "integrity_sha256": "d9e52b8fdadadfd5e1b62bf231cabaf6000ed29b1c263fac04cd4ee5befb87e9"
+    "integrity_sha256": "f8e9bfa9301e1ad309a8200d5e6095bdd4d24df28c2f7b9bc96602b07ef444b9"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0230.json",
-    "integrity_sha256": "48ea4253136103afdef3123e0dfb971973407617bffd3452eba0253199185738"
+    "integrity_sha256": "f2c26562a998bf540b8ff750ff64171f0a3ba5fd1ea686caa5b7fb31f86c4653"
   },
-  "integrity_sha256": "fa040883ec1aab236c2dd0686e1c31b652d184d4821c6522593a0c6c892ca776"
+  "integrity_sha256": "9e7414cc45fbc70f7dcb8b6cfbefffe9c134a46ef35a9e4ac5faf4f05e939452"
 }

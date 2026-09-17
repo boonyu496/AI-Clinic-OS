@@ -3328,4 +3328,20 @@
 - 下一步明确动作：codex@host 或其他非实施者按 candidate SHA 出 ValidationReport。不得 merge/push/deploy。
 - 建议技能：handoff。
 
+## 2026-09-17 14:40 GMT+8｜cursor@host｜ACI-0230 R1/R2 审核审计与 COMMIT 不明返修
+
+- 更新时间与状态：`AWAITING_VALIDATION`。不是独立验收、不是 ADR-035 接受、不是 L4、不是生产。
+- 任务目标：按 ACI-0230 独立复核 FAIL（`5cf5c89`）一次修复 R1/R2。
+- 完成结果：APPROVE/REJECT 分别写入 `KNOWLEDGE_RELEASE_APPROVED`/`KNOWLEDGE_RELEASE_REJECTED`（0050 加法 CHECK，不改写 0048/0049）。COMMIT 回执丢失时按 auditId/releaseId 只读核对，确认则返回成功，否则 `OUTCOME_UNKNOWN`，不得声称未改变，不得用同一 auditId 补失败事件。明确审计插入失败仍 503 且状态不变。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0230.json`。
+- 实际执行的检查及结果（隔离树）：
+  - Integration 定向 Vitest 6 files / 45 PASS
+  - Integration `tsc --noEmit` PASS
+  - 切片 ESLint PASS、切片 Prettier PASS；`validate:work-items` PASS
+  - 未跑全量 `pnpm verify`、真库、E2E、浏览器走查、部署
+- 数据归属/权限/审计/临床安全：知识参考层不是病历；诊所 ACTIVE 不是平台公共知识，不是 L4。审核决定进入不可变审计。COMMIT 不明 fail-closed 为 UNKNOWN 而非假失败。
+- 阻塞或剩余风险：须非 cursor@host 按本提交 SHA 复核 R1/R2。真 PostgreSQL 0048/0049/0050 仍缺证。ACI-0228/0229 人类门禁未合入。COMMIT 不明未在真库复现。
+- 下一步明确动作：非实施者独立复核新 SHA。不得 merge/push/deploy。
+- 建议技能：handoff。
+
 

@@ -2,6 +2,7 @@ import {
   KnowledgeContentHashConflictError,
   KnowledgeIdentityConflictError,
   KnowledgeImportPersistError,
+  KnowledgeWriteOutcomeUnknownError,
   type KnowledgeIngestionAuditRecord,
   type KnowledgeReferenceDrugRecord,
   type KnowledgeReferenceReleaseRecord,
@@ -76,6 +77,7 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
   readonly audits: KnowledgeIngestionAuditRecord[] = [];
   failNextDrugId: string | null = null;
   failNextSuccessAudit = false;
+  failNextCommitAck = false;
 
   async listReleaseContent(scope: {
     tenantId: string;
@@ -379,6 +381,10 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
       if (row.releaseId === input.release.id) row.reviewStatus = nextStatus;
     }
     this.audits.push(cloneAudit(input.audit));
+    if (this.failNextCommitAck) {
+      this.failNextCommitAck = false;
+      throw new KnowledgeWriteOutcomeUnknownError();
+    }
   }
 
   async savePublishedRelease(input: {
@@ -394,12 +400,22 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
     if (index < 0) {
       throw new KnowledgeIdentityConflictError("发布批次不存在。");
     }
+    if (this.failNextSuccessAudit) {
+      this.failNextSuccessAudit = false;
+      throw new KnowledgeImportPersistError(
+        "synthetic publish-audit persist failure",
+      );
+    }
     this.releases[index] = {
       ...this.releases[index]!,
       status: input.release.status,
       reviewStatus: input.release.reviewStatus,
     };
     this.audits.push(cloneAudit(input.audit));
+    if (this.failNextCommitAck) {
+      this.failNextCommitAck = false;
+      throw new KnowledgeWriteOutcomeUnknownError();
+    }
   }
 
   async listDrugs(scope: {

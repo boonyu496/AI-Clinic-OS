@@ -103,7 +103,7 @@
     {
       "kind": "spec",
       "uri": "repo://docs/06-KNOWLEDGE-ARCHITECTURE.md",
-      "integrity_sha256": "90db0389963453ff4b91e2b65dfd45c2e650258c0b81d68c193d05c60e94cc5b",
+      "integrity_sha256": "23544250758199a5c549949b3ff6fb99bfaaf761bf811f4bc171b119ad530100",
       "classification": "NO_PATIENT_DATA"
     },
     {
@@ -131,8 +131,10 @@
     "导入者、护士、无医师资格不得审核或发布",
     "空批次、跨诊所、已有 ACTIVE dataset 冲突必须失败关闭",
     "审核/发布审计失败不得改变批次状态",
-    "ADR-035 仍为 Proposed，无 L4 路由；GET /v1/knowledge/sources 不投影 ACTIVE 参考行"
+    "ADR-035 仍为 Proposed，无 L4 路由；GET /v1/knowledge/sources 不投影 ACTIVE 参考行",
+    "APPROVE 与 REJECT 必须写入可凭不可变审计独立还原的相反结论",
+    "COMMIT 回执丢失不得声称未改变批次状态，须只读核对或返回 OUTCOME_UNKNOWN"
   ],
   "fallback": "审核或发布失败时保持手工开方路径可用，不得把未审核知识当作已审核安全通过。",
-  "integrity_sha256": "9a0a3a0b414b5a032e950da25d79597d0b02dd697f5aa736def20624d1fbdfea"
+  "integrity_sha256": "f8e9bfa9301e1ad309a8200d5e6095bdd4d24df28c2f7b9bc96602b07ef444b9"
 }

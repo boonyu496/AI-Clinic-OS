@@ -1,6 +1,7 @@
 import {
   KnowledgeContentHashConflictError,
   KnowledgeIdentityConflictError,
+  KnowledgeWriteOutcomeUnknownError,
   type KnowledgeIngestionAuditRecord,
   type KnowledgeReferenceDrugRecord,
   type KnowledgeReferenceReleaseRecord,
@@ -17,9 +18,10 @@ import type {
   KnowledgeReviewReleaseRecord,
 } from "../domain/knowledge-review.js";
 import type { KnowledgeReferenceCatalogRepository } from "../ports/knowledge-reference-catalog-repository.js";
-import type {
-  SqlExecutor,
-  TransactionalSqlExecutor,
+import {
+  SqlTransactionCommitUnknownError,
+  type SqlExecutor,
+  type TransactionalSqlExecutor,
 } from "./encounter-note-repository.js";
 
 export const insertKnowledgeReleaseSql = `
@@ -163,6 +165,30 @@ function uniqueViolationConstraint(error: unknown): string | undefined {
   }
   const constraint = (error as { constraint?: string }).constraint;
   return typeof constraint === "string" ? constraint : undefined;
+}
+
+function isCommitOutcomeUnknown(error: unknown): boolean {
+  return (
+    error instanceof SqlTransactionCommitUnknownError ||
+    (typeof error === "object" &&
+      error !== null &&
+      "code" in error &&
+      (error as { code?: string }).code === "SQL_COMMIT_OUTCOME_UNKNOWN")
+  );
+}
+
+async function runKnowledgeWriteTransaction<T>(
+  sql: TransactionalSqlExecutor,
+  work: (transaction: SqlExecutor) => Promise<T>,
+): Promise<T> {
+  try {
+    return await sql.transaction(work);
+  } catch (error) {
+    if (isCommitOutcomeUnknown(error)) {
+      throw new KnowledgeWriteOutcomeUnknownError();
+    }
+    throw error;
+  }
 }
 
 function mapUniqueViolation(error: unknown): Error {
@@ -587,7 +613,7 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
     release: KnowledgeReviewReleaseRecord;
     audit: KnowledgeIngestionAuditRecord;
   }): Promise<void> {
-    await this.sql.transaction(async (transaction) => {
+    await runKnowledgeWriteTransaction(this.sql, async (transaction) => {
       const updated = await transaction.query(updateKnowledgeReleaseReviewSql, [
         input.release.reviewStatus,
         input.release.reviewedBy,
@@ -615,7 +641,7 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
     release: KnowledgeReviewReleaseRecord;
     audit: KnowledgeIngestionAuditRecord;
   }): Promise<void> {
-    await this.sql.transaction(async (transaction) => {
+    await runKnowledgeWriteTransaction(this.sql, async (transaction) => {
       const updated = await transaction.query(
         updateKnowledgeReleasePublishSql,
         [input.release.id, input.release.tenantId, input.release.clinicId],

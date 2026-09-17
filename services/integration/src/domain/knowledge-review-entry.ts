@@ -4,8 +4,146 @@ import {
   type KnowledgeReviewDecision,
   type KnowledgeReviewResult,
 } from "./knowledge-review.js";
-import { isKnowledgeCatalogUuid } from "./knowledge-western-ingestion.js";
+import {
+  isKnowledgeCatalogUuid,
+  isKnowledgeWriteOutcomeUnknownError,
+  type KnowledgeIngestionAuditRecord,
+  type KnowledgeWesternIngestionFailureCode,
+} from "./knowledge-western-ingestion.js";
 import type { KnowledgeReferenceCatalogRepository } from "../ports/knowledge-reference-catalog-repository.js";
+
+const reviewUnknownMessage =
+  "知识审核提交结果无法确认，请按原 auditId 核对批次状态，不要换新键盲重试。手工病历和开方仍可用。";
+const publishUnknownMessage =
+  "知识发布提交结果无法确认，请按原 auditId 核对批次状态，不要换新键盲重试。手工病历和开方仍可用。";
+const reviewUnchangedMessage =
+  "知识审核审计写入失败，未改变批次状态。手工病历和开方仍可用。";
+const publishUnchangedMessage =
+  "知识发布审计写入失败，未改变批次状态。手工病历和开方仍可用。";
+
+function unknownResult(
+  staged: Extract<KnowledgeReviewResult, { ok: true }>,
+  code:
+    "KNOWLEDGE_REVIEW_OUTCOME_UNKNOWN" | "KNOWLEDGE_PUBLISH_OUTCOME_UNKNOWN",
+  message: string,
+): Extract<KnowledgeReviewResult, { ok: false }> {
+  return {
+    ok: false,
+    code,
+    message,
+    audit: staged.audit,
+  };
+}
+
+function auditFailedResult(
+  staged: Extract<KnowledgeReviewResult, { ok: true }>,
+  eventType:
+    "KNOWLEDGE_RELEASE_REVIEW_FAILED" | "KNOWLEDGE_RELEASE_ACTIVATE_FAILED",
+  code: "KNOWLEDGE_REVIEW_AUDIT_FAILED" | "KNOWLEDGE_PUBLISH_AUDIT_FAILED",
+  message: string,
+): Extract<KnowledgeReviewResult, { ok: false }> {
+  return {
+    ok: false,
+    code,
+    message,
+    audit: {
+      ...staged.audit,
+      eventType,
+      failureCode: code,
+      contentSha256: null,
+      rowCount: 0,
+    },
+  };
+}
+
+async function confirmStagedWrite(
+  repository: KnowledgeReferenceCatalogRepository,
+  staged: Extract<KnowledgeReviewResult, { ok: true }>,
+): Promise<boolean> {
+  const current = await repository.getRelease({
+    tenantId: staged.release.tenantId,
+    clinicId: staged.release.clinicId,
+    releaseId: staged.release.id,
+  });
+  const audits = await repository.listAudits({
+    tenantId: staged.release.tenantId,
+    clinicId: staged.release.clinicId,
+  });
+  const confirmed = audits.find((row) => row.id === staged.audit.id);
+  return (
+    current !== null &&
+    current.status === staged.release.status &&
+    current.reviewStatus === staged.release.reviewStatus &&
+    confirmed !== undefined &&
+    confirmed.eventType === staged.audit.eventType &&
+    confirmed.failureCode === null &&
+    confirmed.actorId === staged.audit.actorId &&
+    confirmed.releaseId === staged.audit.releaseId
+  );
+}
+
+async function persistOrReconcile(input: {
+  repository: KnowledgeReferenceCatalogRepository;
+  staged: Extract<KnowledgeReviewResult, { ok: true }>;
+  save: () => Promise<void>;
+  failedEvent:
+    "KNOWLEDGE_RELEASE_REVIEW_FAILED" | "KNOWLEDGE_RELEASE_ACTIVATE_FAILED";
+  auditFailedCode:
+    "KNOWLEDGE_REVIEW_AUDIT_FAILED" | "KNOWLEDGE_PUBLISH_AUDIT_FAILED";
+  unknownCode:
+    "KNOWLEDGE_REVIEW_OUTCOME_UNKNOWN" | "KNOWLEDGE_PUBLISH_OUTCOME_UNKNOWN";
+  unchangedMessage: string;
+  unknownMessage: string;
+}): Promise<KnowledgeReviewResult> {
+  try {
+    await input.save();
+    return input.staged;
+  } catch (error) {
+    if (isKnowledgeWriteOutcomeUnknownError(error)) {
+      if (await confirmStagedWrite(input.repository, input.staged)) {
+        return input.staged;
+      }
+      return unknownResult(
+        input.staged,
+        input.unknownCode,
+        input.unknownMessage,
+      );
+    }
+    const failureAudit: KnowledgeIngestionAuditRecord = {
+      ...input.staged.audit,
+      eventType: input.failedEvent,
+      failureCode:
+        input.auditFailedCode as KnowledgeWesternIngestionFailureCode,
+      contentSha256: null,
+      rowCount: 0,
+    };
+    try {
+      await input.repository.persistAudit(failureAudit);
+    } catch {
+      if (await confirmStagedWrite(input.repository, input.staged)) {
+        return input.staged;
+      }
+      return unknownResult(
+        input.staged,
+        input.unknownCode,
+        input.unknownMessage,
+      );
+    }
+    if (await confirmStagedWrite(input.repository, input.staged)) {
+      return unknownResult(
+        input.staged,
+        input.unknownCode,
+        input.unknownMessage,
+      );
+    }
+    return auditFailedResult(
+      input.staged,
+      input.failedEvent,
+      input.auditFailedCode,
+      input.unchangedMessage,
+    );
+  }
+}
 
 export async function reviewClinicKnowledgeRelease(input: {
   tenantId: string;
@@ -94,22 +232,20 @@ export async function reviewClinicKnowledgeRelease(input: {
     await input.repository.persistAudit(staged.audit);
     return staged;
   }
-  try {
-    await input.repository.saveReviewedRelease({
-      release: staged.release,
-      audit: staged.audit,
-    });
-  } catch {
-    await input.repository.persistAudit({
-      ...staged.audit,
-      eventType: "KNOWLEDGE_RELEASE_REVIEW_FAILED",
-      failureCode: "KNOWLEDGE_ROW_INVALID",
-      contentSha256: null,
-      rowCount: 0,
-    });
-    throw new Error("KNOWLEDGE_ROW_INVALID");
-  }
-  return staged;
+  return persistOrReconcile({
+    repository: input.repository,
+    staged,
+    save: () =>
+      input.repository.saveReviewedRelease({
+        release: staged.release,
+        audit: staged.audit,
+      }),
+    failedEvent: "KNOWLEDGE_RELEASE_REVIEW_FAILED",
+    auditFailedCode: "KNOWLEDGE_REVIEW_AUDIT_FAILED",
+    unknownCode: "KNOWLEDGE_REVIEW_OUTCOME_UNKNOWN",
+    unchangedMessage: reviewUnchangedMessage,
+    unknownMessage: reviewUnknownMessage,
+  });
 }
 
 export async function publishClinicKnowledgeRelease(input: {
@@ -171,20 +307,18 @@ export async function publishClinicKnowledgeRelease(input: {
     await input.repository.persistAudit(staged.audit);
     return staged;
   }
-  try {
-    await input.repository.savePublishedRelease({
-      release: staged.release,
-      audit: staged.audit,
-    });
-  } catch {
-    await input.repository.persistAudit({
-      ...staged.audit,
-      eventType: "KNOWLEDGE_RELEASE_ACTIVATE_FAILED",
-      failureCode: "KNOWLEDGE_ROW_INVALID",
-      contentSha256: null,
-      rowCount: 0,
-    });
-    throw new Error("KNOWLEDGE_ROW_INVALID");
-  }
-  return staged;
+  return persistOrReconcile({
+    repository: input.repository,
+    staged,
+    save: () =>
+      input.repository.savePublishedRelease({
+        release: staged.release,
+        audit: staged.audit,
+      }),
+    failedEvent: "KNOWLEDGE_RELEASE_ACTIVATE_FAILED",
+    auditFailedCode: "KNOWLEDGE_PUBLISH_AUDIT_FAILED",
+    unknownCode: "KNOWLEDGE_PUBLISH_OUTCOME_UNKNOWN",
+    unchangedMessage: publishUnchangedMessage,
+    unknownMessage: publishUnknownMessage,
+  });
 }

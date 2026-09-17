@@ -46,5 +46,6 @@ describe("integration migration numbering", () => {
     expect(names).toContain("0037_knowledge_source_catalog.sql");
     expect(names).toContain("0048_knowledge_reference_catalog.sql");
     expect(names).toContain("0049_knowledge_release_review_audit.sql");
+    expect(names).toContain("0050_knowledge_release_review_decision_audit.sql");
   });
 });

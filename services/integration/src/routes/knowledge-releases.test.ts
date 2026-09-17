@@ -147,7 +147,7 @@ describe("knowledge release review API", () => {
     });
     expect(
       repository.audits.some(
-        (row) => row.eventType === "KNOWLEDGE_RELEASE_REVIEWED",
+        (row) => row.eventType === "KNOWLEDGE_RELEASE_APPROVED",
       ),
     ).toBe(true);
     expect(
@@ -155,6 +155,123 @@ describe("knowledge release review API", () => {
         (row) => row.eventType === "KNOWLEDGE_RELEASE_ACTIVATED",
       ),
     ).toBe(true);
+  });
+
+  it("persists opposite review decisions as reconstructable audit events", async () => {
+    const repository = await seededRepo();
+    const rejectReleaseId = "aaaaaaaa-1111-4111-8111-111111111112";
+    const rejectAuditId = "bbbbbbbb-2222-4222-8222-222222222223";
+    await repository.saveStagedRelease({
+      release: {
+        id: rejectReleaseId,
+        tenantId: "ten_a",
+        clinicId: "cli_a",
+        datasetId: "nedl-2026-synthetic-reject",
+        sourceKind: "SYNTHETIC_TEST_ONLY",
+        title: "合成拒绝夹具",
+        publisher: "synthetic",
+        versionLabel: "wp23-reject",
+        licenseKind: "SYNTHETIC_TEST_ONLY",
+        sourceUrl: null,
+        sourceRevision: null,
+        contentSha256: "c".repeat(64),
+        rowCount: 1,
+        status: "STAGED",
+        reviewStatus: "DRAFT",
+        importedBy: "importer@host",
+        importedAt: "2026-09-17T00:00:00.000Z",
+        isPatientRecord: false,
+      },
+      drugs: [
+        {
+          id: "eeeeeeee-5555-4555-8555-555555555556",
+          releaseId: rejectReleaseId,
+          tenantId: "ten_a",
+          clinicId: "cli_a",
+          drugType: "WESTERN",
+          genericName: "合成拒绝西药",
+          pinyin: null,
+          aliases: null,
+          approvalNumber: null,
+          atcCode: null,
+          nedlCode: "SYN-REJECT",
+          dosageForm: "片剂",
+          strength: "0.25g",
+          manufacturer: null,
+          dataSource: "NEDL_SYNTHETIC",
+          reviewStatus: "DRAFT",
+          isPatientRecord: false,
+        },
+      ],
+      audit: {
+        id: "cccccccc-3333-4333-8333-333333333334",
+        tenantId: "ten_a",
+        clinicId: "cli_a",
+        eventType: "KNOWLEDGE_RELEASE_IMPORTED",
+        releaseId: rejectReleaseId,
+        actorId: "importer@host",
+        actorRole: "KNOWLEDGE_FIXTURE_IMPORTER",
+        correlationId: "corr-import-reject",
+        datasetId: "nedl-2026-synthetic-reject",
+        contentSha256: "c".repeat(64),
+        rowCount: 1,
+        failureCode: null,
+        recordedAt: "2026-09-17T00:00:00.000Z",
+      },
+    });
+    const app = buildApp({
+      principalResolver: principal("DOCTOR"),
+      knowledgeReferenceCatalogRepository: repository,
+    });
+    apps.push(app);
+
+    const approved = await app.inject({
+      method: "POST",
+      url: `/v1/knowledge/releases/${RELEASE_ID}/review`,
+      headers,
+      payload: { decision: "APPROVE", auditId: REVIEW_AUDIT },
+    });
+    const rejected = await app.inject({
+      method: "POST",
+      url: `/v1/knowledge/releases/${rejectReleaseId}/review`,
+      headers,
+      payload: { decision: "REJECT", auditId: rejectAuditId },
+    });
+    expect(approved.statusCode).toBe(200);
+    expect(rejected.statusCode).toBe(200);
+
+    const approveAudit = repository.audits.find(
+      (row) => row.id === REVIEW_AUDIT,
+    );
+    const rejectAudit = repository.audits.find(
+      (row) => row.id === rejectAuditId,
+    );
+    expect(approveAudit).toMatchObject({
+      eventType: "KNOWLEDGE_RELEASE_APPROVED",
+      actorId: "doctor-1",
+      clinicId: "cli_a",
+      tenantId: "ten_a",
+      releaseId: RELEASE_ID,
+      failureCode: null,
+    });
+    expect(rejectAudit).toMatchObject({
+      eventType: "KNOWLEDGE_RELEASE_REJECTED",
+      actorId: "doctor-1",
+      clinicId: "cli_a",
+      tenantId: "ten_a",
+      releaseId: rejectReleaseId,
+      failureCode: null,
+    });
+    expect(approveAudit?.correlationId.length).toBeGreaterThan(0);
+    expect(rejectAudit?.correlationId.length).toBeGreaterThan(0);
+    expect(approveAudit?.eventType).not.toBe(rejectAudit?.eventType);
+    expect(
+      repository.releases.find((row) => row.id === RELEASE_ID)?.reviewStatus,
+    ).toBe("APPROVED");
+    expect(
+      repository.releases.find((row) => row.id === rejectReleaseId)
+        ?.reviewStatus,
+    ).toBe("REJECTED");
   });
 
   it("refuses nurse review and draft publish", async () => {
@@ -304,6 +421,110 @@ describe("knowledge release review API", () => {
     });
     expect(failed.statusCode).toBe(503);
     expect(failed.json().error.code).toBe("KNOWLEDGE_REVIEW_AUDIT_FAILED");
+    expect(failed.json().error.message).toContain("未改变批次状态");
     expect(persistRepo.releases[0]?.reviewStatus).toBe("DRAFT");
+    expect(
+      persistRepo.audits.some(
+        (row) =>
+          row.id === REVIEW_AUDIT &&
+          row.eventType === "KNOWLEDGE_RELEASE_APPROVED",
+      ),
+    ).toBe(false);
+    expect(
+      persistRepo.audits.some(
+        (row) =>
+          row.id === REVIEW_AUDIT &&
+          row.eventType === "KNOWLEDGE_RELEASE_REVIEW_FAILED",
+      ),
+    ).toBe(true);
+  });
+
+  it("reconciles review COMMIT-ack loss without claiming unchanged or appending failure", async () => {
+    const repository = await seededRepo();
+    repository.failNextCommitAck = true;
+    const app = buildApp({
+      principalResolver: principal("DOCTOR"),
+      knowledgeReferenceCatalogRepository: repository,
+    });
+    apps.push(app);
+    const reviewed = await app.inject({
+      method: "POST",
+      url: `/v1/knowledge/releases/${RELEASE_ID}/review`,
+      headers,
+      payload: { decision: "APPROVE", auditId: REVIEW_AUDIT },
+    });
+    expect(reviewed.statusCode).toBe(200);
+    expect(reviewed.json().data.release.reviewStatus).toBe("APPROVED");
+    expect(repository.releases[0]?.reviewStatus).toBe("APPROVED");
+    expect(
+      repository.audits
+        .filter((row) => row.id === REVIEW_AUDIT)
+        .map((row) => row.eventType),
+    ).toEqual(["KNOWLEDGE_RELEASE_APPROVED"]);
+  });
+
+  it("reconciles publish COMMIT-ack loss without claiming unchanged or appending failure", async () => {
+    const repository = await seededRepo();
+    const app = buildApp({
+      principalResolver: principal("DOCTOR"),
+      knowledgeReferenceCatalogRepository: repository,
+    });
+    apps.push(app);
+    const reviewed = await app.inject({
+      method: "POST",
+      url: `/v1/knowledge/releases/${RELEASE_ID}/review`,
+      headers,
+      payload: { decision: "APPROVE", auditId: REVIEW_AUDIT },
+    });
+    expect(reviewed.statusCode).toBe(200);
+    repository.failNextCommitAck = true;
+    const published = await app.inject({
+      method: "POST",
+      url: `/v1/knowledge/releases/${RELEASE_ID}/publish`,
+      headers,
+      payload: { auditId: PUBLISH_AUDIT },
+    });
+    expect(published.statusCode).toBe(200);
+    expect(published.json().data.release.status).toBe("ACTIVE");
+    expect(repository.releases[0]?.status).toBe("ACTIVE");
+    expect(
+      repository.audits
+        .filter((row) => row.id === PUBLISH_AUDIT)
+        .map((row) => row.eventType),
+    ).toEqual(["KNOWLEDGE_RELEASE_ACTIVATED"]);
+  });
+
+  it("fails closed on publish audit insert without activating the release", async () => {
+    const repository = await seededRepo();
+    const app = buildApp({
+      principalResolver: principal("DOCTOR"),
+      knowledgeReferenceCatalogRepository: repository,
+    });
+    apps.push(app);
+    const reviewed = await app.inject({
+      method: "POST",
+      url: `/v1/knowledge/releases/${RELEASE_ID}/review`,
+      headers,
+      payload: { decision: "APPROVE", auditId: REVIEW_AUDIT },
+    });
+    expect(reviewed.statusCode).toBe(200);
+    repository.failNextSuccessAudit = true;
+    const failed = await app.inject({
+      method: "POST",
+      url: `/v1/knowledge/releases/${RELEASE_ID}/publish`,
+      headers,
+      payload: { auditId: PUBLISH_AUDIT },
+    });
+    expect(failed.statusCode).toBe(503);
+    expect(failed.json().error.code).toBe("KNOWLEDGE_PUBLISH_AUDIT_FAILED");
+    expect(failed.json().error.message).toContain("未改变批次状态");
+    expect(repository.releases[0]?.status).toBe("STAGED");
+    expect(
+      repository.audits.some(
+        (row) =>
+          row.id === PUBLISH_AUDIT &&
+          row.eventType === "KNOWLEDGE_RELEASE_ACTIVATED",
+      ),
+    ).toBe(false);
   });
 });

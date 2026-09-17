@@ -6,6 +6,7 @@ import type {
   AuthorizationAction,
   ResourceScope,
 } from "../domain/authorization.js";
+import type { KnowledgeReviewResult } from "../domain/knowledge-review.js";
 import {
   publishClinicKnowledgeRelease,
   reviewClinicKnowledgeRelease,
@@ -74,6 +75,27 @@ function requireAllowed(
       false,
     );
   }
+}
+
+function knowledgeWriteHttpError(
+  result: Extract<KnowledgeReviewResult, { ok: false }>,
+): AppError {
+  if (
+    result.code === "KNOWLEDGE_REVIEW_NOT_AUTHORIZED" ||
+    result.code === "KNOWLEDGE_ACTIVATION_NOT_AUTHORIZED" ||
+    result.code === "KNOWLEDGE_CROSS_SCOPE_REFERENCE"
+  ) {
+    return new AppError(403, result.code, result.message, false);
+  }
+  if (
+    result.code === "KNOWLEDGE_REVIEW_AUDIT_FAILED" ||
+    result.code === "KNOWLEDGE_PUBLISH_AUDIT_FAILED" ||
+    result.code === "KNOWLEDGE_REVIEW_OUTCOME_UNKNOWN" ||
+    result.code === "KNOWLEDGE_PUBLISH_OUTCOME_UNKNOWN"
+  ) {
+    return new AppError(503, result.code, result.message, false);
+  }
+  return new AppError(409, result.code, result.message, false);
 }
 
 function publicRelease(release: {
@@ -241,12 +263,7 @@ export function registerKnowledgeReleaseRoutes(
         repository,
       });
       if (!result.ok) {
-        const status =
-          result.code === "KNOWLEDGE_REVIEW_NOT_AUTHORIZED" ||
-          result.code === "KNOWLEDGE_CROSS_SCOPE_REFERENCE"
-            ? 403
-            : 409;
-        throw new AppError(status, result.code, result.message, false);
+        throw knowledgeWriteHttpError(result);
       }
       return {
         data: {
@@ -260,8 +277,8 @@ export function registerKnowledgeReleaseRoutes(
       if (error instanceof AppError) throw error;
       throw new AppError(
         503,
-        "KNOWLEDGE_REVIEW_AUDIT_FAILED",
-        "知识审核审计写入失败，未改变批次状态。手工病历和开方仍可用。",
+        "KNOWLEDGE_REVIEW_OUTCOME_UNKNOWN",
+        "知识审核提交结果无法确认，请按原 auditId 核对批次状态，不要换新键盲重试。手工病历和开方仍可用。",
         false,
       );
     }
@@ -305,12 +322,7 @@ export function registerKnowledgeReleaseRoutes(
         repository,
       });
       if (!result.ok) {
-        const status =
-          result.code === "KNOWLEDGE_ACTIVATION_NOT_AUTHORIZED" ||
-          result.code === "KNOWLEDGE_CROSS_SCOPE_REFERENCE"
-            ? 403
-            : 409;
-        throw new AppError(status, result.code, result.message, false);
+        throw knowledgeWriteHttpError(result);
       }
       return {
         data: {
@@ -324,8 +336,8 @@ export function registerKnowledgeReleaseRoutes(
       if (error instanceof AppError) throw error;
       throw new AppError(
         503,
-        "KNOWLEDGE_PUBLISH_AUDIT_FAILED",
-        "知识发布审计写入失败，未改变批次状态。手工病历和开方仍可用。",
+        "KNOWLEDGE_PUBLISH_OUTCOME_UNKNOWN",
+        "知识发布提交结果无法确认，请按原 auditId 核对批次状态，不要换新键盲重试。手工病历和开方仍可用。",
         false,
       );
     }
