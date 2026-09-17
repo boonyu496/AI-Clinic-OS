@@ -18,7 +18,7 @@
 | [09-RBAC-PERMISSIONS.md](./09-RBAC-PERMISSIONS.md)                                                       | BASELINE   | Stage 02 服务端权限基线                                                          |
 | [10-AUDIT-SPEC.md](./10-AUDIT-SPEC.md)                                                                   | BASELINE   | 审计事件最小字段                                                                 |
 | [ADR-034 远程 H5 临床录音采集](./adr/ADR-034-REMOTE-H5-CLINICAL-SCRIBE-CAPTURE.md)                       | DRAFT      | ACI-0226 已授权实施；候选须 exact SHA 独立复核与 Android Edge 真机验收           |
-| [ADR-035 L4 用药方案候选](./adr/ADR-035-L4-MEDICATION-CANDIDATES.md)                                     | Proposed   | Phase 1 基础设施完成后提交；未接受、未实现、未授权 L4 API                        |
+| [ADR-035 L4 用药方案候选](./adr/ADR-035-L4-MEDICATION-CANDIDATES.md)                                     | Accepted   | 2026-09-17 所有者接受**软件切片**（ACI-0232 / WP-3.2）；中药包未会签、跨药种包未授权、不得标生产就绪 |
 | [15-DEPLOYMENT.md](./15-DEPLOYMENT.md)                                                                   | DRAFT      | 本地开发与未来部署边界                                                           |
 | [15-SYNTHETIC-CLOUD-TEST-HOSTS.md](./15-SYNTHETIC-CLOUD-TEST-HOSTS.md)                                   | DRAFT      | 两台合成测试云主机登录/维护入口；不是生产                                        |
 | [16-TEST-STRATEGY.md](./16-TEST-STRATEGY.md)                                                             | BASELINE   | 分层测试与安全回归                                                               |

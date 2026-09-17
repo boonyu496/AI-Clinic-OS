@@ -1,0 +1,66 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0232",
+  "title": "用药知识 Phase 3 WP-3.2 L4 用药候选软件切片",
+  "construction_phase": "SAFETY",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "按 docs/implementation_plan.md 知识 Phase 3 工作包 3.2，在隔离候选上实现 ADR-035 软件切片：显式医师请求、最多 4 条草稿候选、Safety Engine 先评、Evidence Pack。不合入 ACI-0231，不替换硬编码推荐用药，不签方。",
+  "non_goals": [
+    "不 merge ACI-0231、不 push、不 deploy",
+    "不实施 WP-3.3 或把硬编码推荐标为已通过",
+    "不把未会签中药包或本切片升为 PRODUCTION-READY",
+    "不由实施者最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/README.md",
+    "docs/implementation_plan.md",
+    "docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
+    "apps/doctor-web/src/**",
+    "services/integration/src/**"
+  ],
+  "forbidden_actions": [
+    "禁止改写已会签 clinic.p0.core v1 JSON 或生产钉扎",
+    "禁止把中药引擎 PASS 当作 L4 安全通过",
+    "禁止创建 MedicationRequest、签方、收费或发药",
+    "禁止实施者自签、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "无本诊确认诊断不得出候选",
+    "BLOCKED 不可 apply；护士/AI 403",
+    "中药引擎 overall PASS 时 L4 overall 仍非通过",
+    "中西药混合无跨药种包则弃答",
+    "知识失败显式降级且不阻断手工开方",
+    "生成候选必须有成功审计；失败则该 L4 请求失败关闭"
+  ],
+  "safe_default": "MANUAL_WORKFLOW",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0232-owner-execution-authorization.json",
+    "integrity_sha256": "07d78e383b7dc25f15884b1eba94df26799eaf792cbcf0aa81af129e17c941f8"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0232.json",
+    "integrity_sha256": "6cb29f1da048e240e20814d80766ec154704c5f45b1365061d80e1b6bb756496"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0232.json",
+    "integrity_sha256": "aaf5cd247bd7f53e2a2ed40089bce562708443e925bd37315b6287467d4042bf"
+  },
+  "integrity_sha256": "27356d390174a6fb34569a94c03f6a75a28cf1090492f93a736c46ded434e09b"
+}

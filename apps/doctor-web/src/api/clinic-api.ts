@@ -3131,6 +3131,55 @@ export async function searchClinicKnowledge(
   return response.data;
 }
 
+export interface MedicationCandidateView {
+  state: "ready" | "abstained" | "degraded";
+  draftOnly: true;
+  formalState: "blocked";
+  isL4: true;
+  assistanceOnly: true;
+  knowledgeDegraded: boolean;
+  abstention: { code: string; message: string } | null;
+  candidates: Array<{
+    candidateId: string;
+    kind: "WESTERN_DRUG" | "TCM_HERB" | "TCM_FORMULA";
+    displayName: string;
+    selectable: boolean;
+    draftOnly: true;
+    formalState: "blocked";
+    safety: { l4Overall: string; l4SafetyPassed: boolean };
+    evidence: Array<{ displayLabel?: string; sourceType?: string }>;
+  }>;
+}
+
+export async function requestMedicationCandidates(
+  encounterId: string,
+): Promise<MedicationCandidateView> {
+  const response = await apiRequest<{ data: MedicationCandidateView }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/medication-candidates`,
+    { method: "POST" },
+  );
+  return response.data;
+}
+
+export async function applyMedicationCandidate(
+  encounterId: string,
+  candidateId: string,
+): Promise<{ signed: boolean; draftOnly: true; formalState: "blocked" }> {
+  const response = await apiRequest<{
+    data: { signed: boolean; draftOnly: true; formalState: "blocked" };
+  }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/medication-candidates/${encodeURIComponent(candidateId)}/apply`,
+    {
+      method: "POST",
+      headers: {
+        "Idempotency-Key":
+          globalThis.crypto?.randomUUID?.() ?? `l4-apply-${Date.now()}`,
+      },
+    },
+  );
+  return response.data;
+}
+
 export type DisplayFontScale = "standard" | "large" | "extra-large";
 
 export interface DisplayPreferences {

@@ -91,6 +91,8 @@ ACI-0230 知识参考批次审核/发布写入 `knowledge_ingestion_audit`：新
 
 ACI-0231 `POST /v1/knowledge/search` 是诊所范围 L0 知识检索。当前覆盖记为 `KNOWLEDGE_RETRIEVAL_VIEWED` 文档缺口：尚未写入 append-only 查看事件。不得把该检索做成审计失败即阻断接诊的 fail-closed 路径。不得记录检索词全文、古籍原文、说明书正文或患者对象。索引写入不是正式临床动作；缺少 embedding 提供方时关键词检索仍可用。
 
+ACI-0232 `POST /v1/encounters/:encounterId/medication-candidates` 是 L4 用药候选生成。成功必须写入 `L4_MEDICATION_CANDIDATE_GENERATED`；审计失败 `503` fail-closed 且不返回候选。事件记录 actor、role、tenant、clinic、encounter、correlation ID、规则包/提出器版本与输入输出哈希；不得记录处方全文、剂量猜测、长证据原文或患者对象。点选写入草稿不是签方。L4 结果查看事件 `L4_MEDICATION_CANDIDATE_VIEWED` 为文档缺口，不得因该缺口阻断手工开方。
+
 期初应收导入使用 `BILLING_OPENING_RECEIVABLE_IMPORT`。事件记录 actor、role、tenant、clinic、charge 标识、correlation ID 与操作结果；不得记录金额原文、来源系统自由文本以外的患者姓名或欠款明细。审计失败必须 `503` fail-closed，严禁返回成功导入结果。
 
 ACI-0110 显示偏好更新使用 `DISPLAY_PREFERENCE_UPDATED`。事件记录 actor、role、tenant、clinic、principal 标识、字体档位、版本、correlation ID 与引用哈希；不得记录患者标识、病历、打印正文或原始幂等键。读取默认档位不审计。更新时偏好行与审计必须同事务写入；审计失败 `503` 且不得保存新档位。这不是临床或财务正式动作。

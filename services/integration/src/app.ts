@@ -47,6 +47,11 @@ import type { KnowledgeSourceCatalogRepository } from "./ports/knowledge-source-
 import type { KnowledgeReferenceCatalogRepository } from "./ports/knowledge-reference-catalog-repository.js";
 import type { KnowledgeRetrievalChunkRepository } from "./ports/knowledge-retrieval-chunk-repository.js";
 import type { KnowledgeEmbeddingProvider } from "./ports/knowledge-embedding-provider.js";
+import type { MedicationCandidateProposer } from "./ports/medication-candidate-proposer.js";
+import type {
+  MedicationCandidateAuditRepository,
+  MedicationCandidateRunRepository,
+} from "./ports/medication-candidate-audit-repository.js";
 import type { LicensedDrugLeafletProvider } from "./ports/licensed-drug-leaflet-provider.js";
 import type { ErpNextBillingWriter } from "./ports/erpnext-billing-writer.js";
 import type { ErpNextInventoryWriter } from "./ports/erpnext-inventory-writer.js";
@@ -84,6 +89,7 @@ import { registerDrugCatalogRoutes } from "./routes/drug-catalog.js";
 import { registerKnowledgeSourceRoutes } from "./routes/knowledge-sources.js";
 import { registerKnowledgeReleaseRoutes } from "./routes/knowledge-releases.js";
 import { registerKnowledgeRetrievalRoutes } from "./routes/knowledge-retrieval.js";
+import { registerMedicationCandidateRoutes } from "./routes/medication-candidates.js";
 import { registerEncounterRoutes } from "./routes/encounters.js";
 import { registerInventoryBatchRoutes } from "./routes/inventory-batches.js";
 import { registerInventoryStatusRoutes } from "./routes/inventory-status.js";
@@ -148,6 +154,9 @@ export interface BuildAppOptions {
   knowledgeReferenceCatalogRepository?: KnowledgeReferenceCatalogRepository;
   knowledgeRetrievalChunkRepository?: KnowledgeRetrievalChunkRepository;
   knowledgeEmbeddingProvider?: KnowledgeEmbeddingProvider;
+  medicationCandidateProposer?: MedicationCandidateProposer;
+  medicationCandidateRunRepository?: MedicationCandidateRunRepository;
+  medicationCandidateAuditRepository?: MedicationCandidateAuditRepository;
   inventoryStatusReader?: InventoryStatusReader;
   erpNextInventoryReader?: ErpNextInventoryReader;
   inventoryReminderErpItemCodes?: readonly string[];
@@ -680,6 +689,63 @@ export function buildApp(options: BuildAppOptions = {}) {
       ? { principalResolver: options.principalResolver }
       : {}),
     authorizationService,
+  });
+  registerMedicationCandidateRoutes(app, {
+    ...(options.clinicalGateway
+      ? { clinicalGateway: options.clinicalGateway }
+      : {}),
+    ...(options.clinicalRecordGateway
+      ? { clinicalRecordGateway: options.clinicalRecordGateway }
+      : {}),
+    ...(options.clinicProfileReadPort
+      ? { clinicProfileReadPort: options.clinicProfileReadPort }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    authorizationService,
+    ...(options.safetyRulePackProvider
+      ? { safetyRulePackProvider: options.safetyRulePackProvider }
+      : {}),
+    ...(options.knowledgeReferenceCatalogRepository
+      ? {
+          knowledgeReferenceCatalogRepository:
+            options.knowledgeReferenceCatalogRepository,
+        }
+      : {}),
+    ...(options.knowledgeRetrievalChunkRepository
+      ? {
+          knowledgeRetrievalChunkRepository:
+            options.knowledgeRetrievalChunkRepository,
+        }
+      : {}),
+    ...(options.knowledgeEmbeddingProvider
+      ? { knowledgeEmbeddingProvider: options.knowledgeEmbeddingProvider }
+      : {}),
+    ...(options.medicationCandidateProposer
+      ? {
+          medicationCandidateProposer: options.medicationCandidateProposer,
+        }
+      : {}),
+    ...(options.medicationCandidateRunRepository
+      ? {
+          medicationCandidateRunRepository:
+            options.medicationCandidateRunRepository,
+        }
+      : {}),
+    ...(options.medicationCandidateAuditRepository
+      ? {
+          medicationCandidateAuditRepository:
+            options.medicationCandidateAuditRepository,
+        }
+      : {}),
+    ...(options.prescriptionDraftRepository
+      ? { prescriptionDraftRepository: options.prescriptionDraftRepository }
+      : {}),
+    ...(options.drugCatalogReader
+      ? { drugCatalogReader: options.drugCatalogReader }
+      : {}),
+    ...(options.now ? { now: options.now } : {}),
   });
   registerPrescriptionSafetyRoutes(app, {
     ...(options.safetyRulePackProvider

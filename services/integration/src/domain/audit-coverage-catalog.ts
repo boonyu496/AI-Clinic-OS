@@ -201,6 +201,27 @@ export const AUDIT_COVERAGE_CATALOG: readonly AuditCoverageEntry[] = [
       "services/integration/src/database/ai-draft-repository.atomic-apply.test.ts",
   },
   {
+    family: "AI",
+    event: "L4_MEDICATION_CANDIDATE_GENERATED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/routes/medication-candidates.ts",
+      "services/integration/src/adapters/medication-candidates/in-memory-medication-candidate-audit-repository.ts",
+    ],
+    failClosedEvidence:
+      "services/integration/src/routes/medication-candidates.test.ts",
+  },
+  {
+    family: "AI",
+    event: "L4_MEDICATION_CANDIDATE_VIEWED",
+    status: "GAP_DOCUMENTED",
+    sourceFiles: ["services/integration/src/routes/medication-candidates.ts"],
+    failClosedEvidence: "documented-gap",
+    owner: "project_owner@ai-clinic-os",
+    stopCondition:
+      "L4 candidate generation already fail-closes on write audit; viewing the returned pack is informational. Do not fail-closed-block charting or manual prescribing if a view event is later added.",
+  },
+  {
     family: "RX",
     event: "PRESCRIPTION_SIGN",
     status: "IMPLEMENTED",

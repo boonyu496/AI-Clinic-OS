@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0232",
+  "implementation_principal": "cursor@host",
+  "status": "AWAITING_VALIDATION",
+  "candidate_summary": "WP-3.2 L4 medication-candidate software slice: explicit physician request, max 4 draft-only candidates, Safety Engine first, Evidence Pack, synthetic proposer default, unwired LLM adapter, fail-closed generation audit. ADR-035 Accepted as software slice only. Hardcoded demo card kept. Not PRODUCTION-READY.",
+  "base_sha": "d22a52c740c55cc0e3ac7ae9368a9b03a5b086f5",
+  "code_sha": "d22a52c740c55cc0e3ac7ae9368a9b03a5b086f5",
+  "changed_paths": [
+    ".agents/work-items/ACI-0232.json",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+    "apps/doctor-web/src/workspace/MedicationCandidatesPanel.tsx",
+    "docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
+    "services/integration/src/domain/medication-candidates.ts",
+    "services/integration/src/routes/medication-candidates.ts"
+  ],
+  "verification_commands": [
+    "vitest run medication-candidates.test.ts medication-candidates.test.ts authorization.test.ts audit-coverage-catalog.test.ts clinical-safety-regression.suite.test.ts",
+    "vitest run MedicationCandidatesPanel.test.tsx",
+    "tsc --noEmit integration and doctor-web"
+  ],
+  "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

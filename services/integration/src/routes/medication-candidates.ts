@@ -1,0 +1,503 @@
+import { randomUUID } from "node:crypto";
+import type { FastifyInstance, FastifyRequest } from "fastify";
+import { createClinicP0TcmCoreRulePack } from "../adapters/safety/clinic-p0-tcm-core-rule-pack.js";
+import { SyntheticMedicationCandidateProposer } from "../adapters/medication-candidates/synthetic-medication-candidate-proposer.js";
+import { InMemoryMedicationCandidateRunRepository } from "../adapters/medication-candidates/in-memory-medication-candidate-run-repository.js";
+import { authorizationActionIds } from "../domain/authorization-actions.js";
+import type {
+  AuthenticatedPrincipal,
+  AuthorizationAction,
+  ResourceScope,
+} from "../domain/authorization.js";
+import {
+  assembleMedicationCandidateResult,
+  candidateIsSelectableForDraft,
+  diagnosisQueryText,
+  emptyMedicationCandidateResult,
+  encounterConfirmedDiagnoses,
+  medicationCandidateAbstention,
+  type MedicationCandidateResult,
+} from "../domain/medication-candidates.js";
+import {
+  idempotencyKeySchema,
+  requestContextSchema,
+  type RequestContext,
+} from "../domain/patient.js";
+import {
+  bindCatalogItemToPrescriptionLine,
+  catalogPrefillFromDoseProfile,
+  PrescriptionCatalogBindError,
+  prescriptionFrequencyLabels,
+  prescriptionRouteLabels,
+  clinicalDispensingUnitLabels,
+  clinicalStrengthUnitLabels,
+} from "../domain/prescription-usage.js";
+import { assembleSafetyFactSnapshot } from "../domain/safety-fact-snapshot.js";
+import { searchClinicPublishedKnowledge } from "../domain/knowledge-retrieval-entry.js";
+import { AppError } from "../errors.js";
+import type { AuthorizationService } from "../ports/authorization-service.js";
+import type { ClinicProfileReadPort } from "../ports/clinic-profile-read-port.js";
+import type { ClinicalGateway } from "../ports/clinical-gateway.js";
+import type { ClinicalRecordGateway } from "../ports/clinical-record-gateway.js";
+import type { DrugCatalogReader } from "../ports/drug-catalog-reader.js";
+import type { KnowledgeEmbeddingProvider } from "../ports/knowledge-embedding-provider.js";
+import type { KnowledgeReferenceCatalogRepository } from "../ports/knowledge-reference-catalog-repository.js";
+import type { KnowledgeRetrievalChunkRepository } from "../ports/knowledge-retrieval-chunk-repository.js";
+import type {
+  MedicationCandidateAuditRepository,
+  MedicationCandidateRunRepository,
+} from "../ports/medication-candidate-audit-repository.js";
+import type { MedicationCandidateProposer } from "../ports/medication-candidate-proposer.js";
+import type { PrescriptionDraftRepository } from "../ports/prescription-draft-repository.js";
+import type { PrincipalResolver } from "../ports/principal-resolver.js";
+import type { SafetyRulePackProvider } from "../ports/safety-rule-pack-provider.js";
+
+export interface MedicationCandidateRouteOptions {
+  clinicalGateway?: ClinicalGateway;
+  clinicalRecordGateway?: ClinicalRecordGateway;
+  clinicProfileReadPort?: ClinicProfileReadPort;
+  principalResolver?: PrincipalResolver;
+  authorizationService?: AuthorizationService;
+  safetyRulePackProvider?: SafetyRulePackProvider;
+  knowledgeReferenceCatalogRepository?: KnowledgeReferenceCatalogRepository;
+  knowledgeRetrievalChunkRepository?: KnowledgeRetrievalChunkRepository;
+  knowledgeEmbeddingProvider?: KnowledgeEmbeddingProvider;
+  medicationCandidateProposer?: MedicationCandidateProposer;
+  medicationCandidateRunRepository?: MedicationCandidateRunRepository;
+  medicationCandidateAuditRepository?: MedicationCandidateAuditRepository;
+  prescriptionDraftRepository?: PrescriptionDraftRepository;
+  drugCatalogReader?: DrugCatalogReader;
+  now?: () => Date;
+}
+
+const DEFAULT_CLINIC_TIMEZONE = "Asia/Shanghai";
+const defaultProposer = new SyntheticMedicationCandidateProposer();
+const defaultRuns = new InMemoryMedicationCandidateRunRepository();
+
+function firstHeader(value: string | string[] | undefined): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+function requestContext(request: FastifyRequest) {
+  return requestContextSchema.parse({
+    tenantId: firstHeader(request.headers["x-tenant-id"]),
+    clinicId: firstHeader(request.headers["x-clinic-id"]),
+  });
+}
+
+function encounterId(request: FastifyRequest): string {
+  const value = (request.params as { encounterId?: string }).encounterId;
+  if (!value) {
+    throw new AppError(400, "VALIDATION_ERROR", "缺少就诊标识。", false);
+  }
+  return value;
+}
+
+function candidateIdParam(request: FastifyRequest): string {
+  const value = (request.params as { candidateId?: string }).candidateId;
+  if (!value) {
+    throw new AppError(400, "VALIDATION_ERROR", "缺少用药候选标识。", false);
+  }
+  return value;
+}
+
+function idempotencyKey(request: FastifyRequest): string {
+  return idempotencyKeySchema.parse(
+    firstHeader(request.headers["idempotency-key"]),
+  );
+}
+
+function requireConfigured<T>(
+  value: T | undefined,
+  code: string,
+  message: string,
+): T {
+  if (!value) {
+    throw new AppError(503, code, message, false);
+  }
+  return value;
+}
+
+function requireAllowed(
+  authorizationService: AuthorizationService,
+  principal: AuthenticatedPrincipal,
+  action: AuthorizationAction,
+  resourceScope: ResourceScope,
+): void {
+  const decision = authorizationService.authorize({
+    principal,
+    action,
+    resourceScope,
+  });
+  if (decision.outcome === "DENY") {
+    throw new AppError(
+      403,
+      "MEDICATION_CANDIDATE_ACCESS_FORBIDDEN",
+      "无权请求或点选用药候选。护士、管理员和 AI 不能绕过医师确认。",
+      false,
+    );
+  }
+}
+
+function auditActor(
+  principal: AuthenticatedPrincipal,
+  context: ResourceScope,
+): { actorRole: string } {
+  const assignment = principal.roleAssignments.find(
+    (item) =>
+      item.active &&
+      item.tenantId === context.tenantId &&
+      item.clinicId === context.clinicId,
+  );
+  return { actorRole: assignment?.role ?? "UNKNOWN" };
+}
+
+async function clinicTimeZone(
+  port: ClinicProfileReadPort | undefined,
+  context: RequestContext,
+): Promise<string> {
+  if (!port) {
+    return DEFAULT_CLINIC_TIMEZONE;
+  }
+  const result = await port.read(context);
+  return result.profile?.timezone || DEFAULT_CLINIC_TIMEZONE;
+}
+
+export function registerMedicationCandidateRoutes(
+  app: FastifyInstance,
+  options: MedicationCandidateRouteOptions,
+): void {
+  const proposer = options.medicationCandidateProposer ?? defaultProposer;
+  const runs = options.medicationCandidateRunRepository ?? defaultRuns;
+
+  app.post(
+    "/v1/encounters/:encounterId/medication-candidates",
+    async (request) => {
+      const context = requestContext(request);
+      const currentEncounterId = encounterId(request);
+      const gateway = requireConfigured(
+        options.clinicalGateway,
+        "CLINICAL_PLATFORM_UNCONFIGURED",
+        "临床数据平台尚未配置。手工开方仍可用。",
+      );
+      const clinicalRecordGateway = requireConfigured(
+        options.clinicalRecordGateway,
+        "CLINICAL_HISTORY_UNCONFIGURED",
+        "临床事实读取尚未配置，不能生成用药候选。手工开方仍可用。",
+      );
+      const resolver = requireConfigured(
+        options.principalResolver,
+        "MEDICATION_CANDIDATE_IDENTITY_UNCONFIGURED",
+        "用药候选身份校验尚未配置。",
+      );
+      const authorizationService = requireConfigured(
+        options.authorizationService,
+        "MEDICATION_CANDIDATE_AUTHORIZATION_UNCONFIGURED",
+        "用药候选授权服务尚未配置。",
+      );
+      const audit = requireConfigured(
+        options.medicationCandidateAuditRepository,
+        "L4_MEDICATION_CANDIDATE_AUDIT_UNCONFIGURED",
+        "L4 用药候选审计尚未配置，系统不会生成候选。",
+      );
+      const principal = await resolver.resolve(request);
+      requireAllowed(
+        authorizationService,
+        principal,
+        authorizationActionIds.MEDICATION_CANDIDATE_REQUEST,
+        context,
+      );
+      const encounter = await gateway.getEncounter(context, currentEncounterId);
+      const capturedAt = options.now?.() ?? new Date();
+      const [workspace, allergies, conditions, timeZone] = await Promise.all([
+        gateway.getDoctorWorkspace(context, encounter.id),
+        clinicalRecordGateway.listAllergies(context, encounter.patientId),
+        clinicalRecordGateway.listConditions(context, encounter.patientId),
+        clinicTimeZone(options.clinicProfileReadPort, context),
+      ]);
+      if (workspace.patient.id !== encounter.patientId) {
+        throw new AppError(
+          409,
+          "MEDICATION_CANDIDATE_PATIENT_SCOPE_MISMATCH",
+          "工作台患者与当前接诊患者不一致，不能生成用药候选。",
+          false,
+        );
+      }
+      const snapshot = assembleSafetyFactSnapshot({
+        capturedAt: capturedAt.toISOString(),
+        timeZone,
+        patientId: encounter.patientId,
+        encounterId: encounter.id,
+        allergies,
+        conditions,
+        ...(workspace.patient.birthDate
+          ? { birthDate: workspace.patient.birthDate }
+          : {}),
+      });
+      const diagnoses = encounterConfirmedDiagnoses(conditions, encounter.id);
+
+      let result: MedicationCandidateResult;
+      if (diagnoses.length === 0) {
+        result = emptyMedicationCandidateResult({
+          snapshotHash: snapshot.inputHash,
+          inputHash: snapshot.inputHash,
+          abstention: medicationCandidateAbstention("NO_CONFIRMED_DIAGNOSIS"),
+          proposerId: proposer.id,
+          proposerVersion: proposer.version,
+        });
+      } else if (!options.safetyRulePackProvider) {
+        result = emptyMedicationCandidateResult({
+          snapshotHash: snapshot.inputHash,
+          inputHash: snapshot.inputHash,
+          abstention: medicationCandidateAbstention(
+            "SAFETY_ENGINE_UNAVAILABLE",
+          ),
+          proposerId: proposer.id,
+          proposerVersion: proposer.version,
+        });
+      } else if (!options.knowledgeReferenceCatalogRepository) {
+        result = emptyMedicationCandidateResult({
+          snapshotHash: snapshot.inputHash,
+          inputHash: snapshot.inputHash,
+          abstention: medicationCandidateAbstention("KNOWLEDGE_UNAVAILABLE"),
+          knowledgeDegraded: true,
+          proposerId: proposer.id,
+          proposerVersion: proposer.version,
+        });
+      } else {
+        try {
+          const evidence = await searchClinicPublishedKnowledge({
+            tenantId: context.tenantId,
+            clinicId: context.clinicId,
+            query: diagnosisQueryText(diagnoses) || "用药",
+            catalog: options.knowledgeReferenceCatalogRepository,
+            ...(options.knowledgeRetrievalChunkRepository
+              ? {
+                  chunkRepository: options.knowledgeRetrievalChunkRepository,
+                }
+              : {}),
+            ...(options.knowledgeEmbeddingProvider
+              ? { embeddingProvider: options.knowledgeEmbeddingProvider }
+              : {}),
+          });
+          const catalogItems = options.drugCatalogReader
+            ? await options.drugCatalogReader.search({ scope: context })
+            : [];
+          const proposed = await proposer.propose({
+            tenantId: context.tenantId,
+            clinicId: context.clinicId,
+            encounterId: encounter.id,
+            diagnoses,
+            evidence,
+            catalogItems,
+          });
+          const westernPack =
+            await options.safetyRulePackProvider.getActivePack(context);
+          const tcmPack = createClinicP0TcmCoreRulePack();
+          result = assembleMedicationCandidateResult({
+            snapshot,
+            diagnoses,
+            proposed,
+            westernPack,
+            tcmPack,
+            patientId: encounter.patientId,
+            encounterId: encounter.id,
+            proposerId: proposer.id,
+            proposerVersion: proposer.version,
+          });
+        } catch {
+          result = emptyMedicationCandidateResult({
+            snapshotHash: snapshot.inputHash,
+            inputHash: snapshot.inputHash,
+            abstention: medicationCandidateAbstention("KNOWLEDGE_UNAVAILABLE"),
+            knowledgeDegraded: true,
+            proposerId: proposer.id,
+            proposerVersion: proposer.version,
+          });
+        }
+      }
+
+      try {
+        await audit.recordGeneration({
+          event: "L4_MEDICATION_CANDIDATE_GENERATED",
+          tenantId: context.tenantId,
+          clinicId: context.clinicId,
+          patientId: encounter.patientId,
+          encounterId: encounter.id,
+          actorId: principal.id,
+          actorRole: auditActor(principal, context).actorRole,
+          correlationId: request.id,
+          proposerId: result.proposer.id,
+          proposerVersion: result.proposer.version,
+          promptVersion: result.promptVersion,
+          snapshotHash: result.snapshotHash,
+          inputHash: result.inputHash,
+          outputHash: result.outputHash,
+          candidateCount: result.candidates.length,
+          abstentionCode: result.abstention?.code ?? null,
+          knowledgeDegraded: result.knowledgeDegraded,
+        });
+      } catch {
+        throw new AppError(
+          503,
+          "L4_MEDICATION_CANDIDATE_AUDIT_FAILED",
+          "L4 用药候选审计写入失败，未返回候选。手工开方仍可用。",
+          true,
+        );
+      }
+
+      await runs.save({
+        runId: randomUUID(),
+        tenantId: context.tenantId,
+        clinicId: context.clinicId,
+        encounterId: encounter.id,
+        patientId: encounter.patientId,
+        createdAt: capturedAt.toISOString(),
+        candidates: result.candidates,
+      });
+
+      return { data: result!, correlationId: request.id };
+    },
+  );
+
+  app.post(
+    "/v1/encounters/:encounterId/medication-candidates/:candidateId/apply",
+    async (request) => {
+      const context = requestContext(request);
+      const currentEncounterId = encounterId(request);
+      const candidateId = candidateIdParam(request);
+      const gateway = requireConfigured(
+        options.clinicalGateway,
+        "CLINICAL_PLATFORM_UNCONFIGURED",
+        "临床数据平台尚未配置。",
+      );
+      const repository = requireConfigured(
+        options.prescriptionDraftRepository,
+        "PRESCRIPTION_WORKFLOW_UNCONFIGURED",
+        "处方草稿工作流尚未配置。",
+      );
+      const catalogReader = requireConfigured(
+        options.drugCatalogReader,
+        "DRUG_CATALOG_UNCONFIGURED",
+        "药品目录尚未配置，不能把候选写入处方草稿。",
+      );
+      const resolver = requireConfigured(
+        options.principalResolver,
+        "MEDICATION_CANDIDATE_IDENTITY_UNCONFIGURED",
+        "用药候选身份校验尚未配置。",
+      );
+      const authorizationService = requireConfigured(
+        options.authorizationService,
+        "MEDICATION_CANDIDATE_AUTHORIZATION_UNCONFIGURED",
+        "用药候选授权服务尚未配置。",
+      );
+      const principal = await resolver.resolve(request);
+      requireAllowed(
+        authorizationService,
+        principal,
+        authorizationActionIds.MEDICATION_CANDIDATE_REQUEST,
+        context,
+      );
+      const encounter = await gateway.getEncounter(context, currentEncounterId);
+      const candidate = await runs.findCandidate({
+        tenantId: context.tenantId,
+        clinicId: context.clinicId,
+        encounterId: encounter.id,
+        candidateId,
+      });
+      if (!candidate) {
+        throw new AppError(
+          404,
+          "MEDICATION_CANDIDATE_NOT_FOUND",
+          "未找到可点选的用药候选。请重新显式请求。",
+          false,
+        );
+      }
+      if (!candidateIsSelectableForDraft(candidate)) {
+        throw new AppError(
+          409,
+          "MEDICATION_CANDIDATE_BLOCKED",
+          "安全检查已阻断，不能把该候选写入处方草稿。",
+          false,
+        );
+      }
+      if (!candidate.catalogItemId) {
+        throw new AppError(
+          409,
+          "MEDICATION_CANDIDATE_CATALOG_UNBOUND",
+          "该候选尚未绑定本诊所药品目录，不能写入处方草稿。请手工开方。",
+          false,
+        );
+      }
+      const catalog = await catalogReader.findById(
+        context,
+        candidate.catalogItemId,
+      );
+      const prefill = catalog ? catalogPrefillFromDoseProfile(catalog) : {};
+      const doseUnit = prefill.doseUnit ?? "mg";
+      const dispensingUnit = prefill.dispensingUnit ?? "tablet";
+      const draftLine = {
+        lineId: `l4-${candidate.candidateId}`.slice(0, 64),
+        catalogItemId: candidate.catalogItemId,
+        drugCode: catalog?.clinicalCode ?? candidate.code,
+        drugDisplayName: catalog?.name ?? candidate.displayName,
+        allergenCodes: [] as string[],
+        doseAmount: catalog?.doseProfile?.strengthAmount ?? "1",
+        doseUnit,
+        route: "oral" as const,
+        frequency: "bid" as const,
+        durationDays: "3",
+        totalQuantity: "1",
+        dispensingUnit,
+        doseUnitLabel: clinicalStrengthUnitLabels[doseUnit],
+        routeLabel: prescriptionRouteLabels.oral,
+        frequencyLabel: prescriptionFrequencyLabels.bid,
+        dispensingUnitLabel: clinicalDispensingUnitLabels[dispensingUnit],
+      };
+      try {
+        bindCatalogItemToPrescriptionLine({
+          line: draftLine,
+          catalog,
+        });
+      } catch (error) {
+        if (error instanceof PrescriptionCatalogBindError) {
+          throw new AppError(409, error.code, error.message, false);
+        }
+        throw error;
+      }
+      const existing = await repository.findDraft({
+        context,
+        encounterId: encounter.id,
+        patientId: encounter.patientId,
+      });
+      const lines = [
+        ...(existing?.lines ?? []).filter(
+          (line) => line.lineId !== draftLine.lineId,
+        ),
+        draftLine,
+      ];
+      const saved = await repository.saveDraft({
+        context,
+        encounterId: encounter.id,
+        patientId: encounter.patientId,
+        authorId: principal.id,
+        idempotencyKey: idempotencyKey(request),
+        draft: {
+          lines,
+          sourceType: "AI_GENERATED",
+          ...(existing ? { expectedVersion: existing.version } : {}),
+        },
+        correlationId: request.id,
+      });
+      return {
+        data: {
+          prescription: saved,
+          draftOnly: true,
+          formalState: "blocked" as const,
+          signed: false,
+        },
+        correlationId: request.id,
+      };
+    },
+  );
+}

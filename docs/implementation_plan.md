@@ -951,10 +951,12 @@ integrated_clinic:
      不是 L4，不是患者向量，不是 OpenSearch/Neo4j）
 
 工作包 3.2：L4 用药候选推荐
-  - 候选推荐 API（需要 ADR 批准 L4 授权）
-  - LLM 结构化输出（MedicationCandidate / TCMFormulaCandidate）
-  - Safety Engine 自动评估
-  - 证据追溯链
+  - 候选推荐 API（ADR-035 已接受为软件切片；ACI-0232）
+  - 默认合成确定性提出器；可选 LLM 适配器生产不接线
+  - Safety Engine 先评（西药 clinic.p0.core v1；中药 tcm-core 未会签）
+  - Evidence Pack 溯源；draftOnly；不签方
+    （当前软件切片：显式医师请求、最多 4 条、跨药种无规则包则弃答。
+     不是 PRODUCTION-READY，不替换硬编码推荐用药）
 
 工作包 3.3：前端替换
   - 用真实知识检索结果替换硬编码假数据

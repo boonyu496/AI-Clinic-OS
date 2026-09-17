@@ -1,0 +1,503 @@
+import { hashCanonicalJson } from "./canonical-json-hash.js";
+import {
+  isConfirmedConditionFact,
+  type ConditionDto,
+} from "./clinical-history.js";
+import type { DrugCatalogItem } from "./drug-catalog.js";
+import type { KnowledgeEvidencePackItem } from "./knowledge-retrieval.js";
+import {
+  evaluatePrescriptionSafety,
+  type PatientSafetyContext,
+  type PrescriptionSafetyEvaluation,
+  type SafetyOverallOutcome,
+  type SafetyRulePack,
+} from "./prescription-safety.js";
+import { safetyEngineVersion } from "./prescription-safety.js";
+import type { SafetyFactSnapshot } from "./safety-fact-snapshot.js";
+import {
+  evaluateTcmPrescriptionSafety,
+  tcmSafetyEngineVersion,
+  type TcmPrescriptionSafetyEvaluation,
+  type TcmSafetyOverallOutcome,
+  type TcmSafetyRulePack,
+} from "./tcm-prescription-safety.js";
+
+export const l4MedicationCandidateMax = 4;
+export const l4SoftwareSliceId = "aci-0232-wp32-software-slice";
+export const l4SyntheticProposerVersion = "synthetic-medication-proposer-v1";
+export const l4PromptVersion = "l4-medication-candidate-name-only-v1";
+
+export const medicationCandidateKinds = [
+  "WESTERN_DRUG",
+  "TCM_HERB",
+  "TCM_FORMULA",
+] as const;
+
+export type MedicationCandidateKind = (typeof medicationCandidateKinds)[number];
+
+export const medicationCandidateAbstentionCodes = [
+  "NO_CONFIRMED_DIAGNOSIS",
+  "INSUFFICIENT_EVIDENCE",
+  "CROSS_FORMULARY_UNAVAILABLE",
+  "KNOWLEDGE_UNAVAILABLE",
+  "SAFETY_ENGINE_UNAVAILABLE",
+] as const;
+
+export type MedicationCandidateAbstentionCode =
+  (typeof medicationCandidateAbstentionCodes)[number];
+
+export interface ProposedMedicationCandidate {
+  candidateId: string;
+  kind: MedicationCandidateKind;
+  code: string;
+  displayName: string;
+  evidence: KnowledgeEvidencePackItem[];
+  catalogItemId?: string;
+  catalogBoundUsage?: {
+    doseAmount: string;
+    doseUnit: "mg" | "mcg" | "g" | "mL" | "IU" | "unit";
+    route: "oral" | "iv" | "im" | "sc" | "topical" | "inhale" | "rectal";
+    frequency: "once" | "bid" | "tid" | "qid" | "qhs" | "prn" | "q8h";
+    durationDays: string;
+  };
+}
+
+export interface MedicationCandidateSafetySummary {
+  engineVersion: string;
+  rulePackId: string;
+  rulePackVersion: string;
+  rulePackContentHash: string;
+  rulePackProductionPinned: boolean;
+  engineOverall: SafetyOverallOutcome | TcmSafetyOverallOutcome;
+  l4Overall: SafetyOverallOutcome;
+  l4SafetyPassed: boolean;
+  findings: Array<{ checkKind: string; outcome: string; code: string }>;
+}
+
+export interface MedicationCandidateItem {
+  candidateId: string;
+  kind: MedicationCandidateKind;
+  code: string;
+  displayName: string;
+  catalogItemId: string | null;
+  evidence: KnowledgeEvidencePackItem[];
+  safety: MedicationCandidateSafetySummary;
+  selectable: boolean;
+  draftOnly: true;
+  formalState: "blocked";
+  isL4: true;
+  assistanceOnly: true;
+}
+
+export interface MedicationCandidateAbstention {
+  code: MedicationCandidateAbstentionCode;
+  message: string;
+}
+
+export interface MedicationCandidateResult {
+  state: "ready" | "abstained" | "degraded";
+  draftOnly: true;
+  formalState: "blocked";
+  isL4: true;
+  assistanceOnly: true;
+  tcmPackProductionPinned: false;
+  softwareSliceId: typeof l4SoftwareSliceId;
+  proposer: {
+    id: string;
+    version: string;
+    liveLlm: false;
+  };
+  promptVersion: typeof l4PromptVersion;
+  snapshotHash: string;
+  inputHash: string;
+  outputHash: string;
+  candidates: MedicationCandidateItem[];
+  abstention: MedicationCandidateAbstention | null;
+  knowledgeDegraded: boolean;
+}
+
+const ABSTENTION_MESSAGES: Record<MedicationCandidateAbstentionCode, string> = {
+  NO_CONFIRMED_DIAGNOSIS:
+    "当前接诊没有已确认诊断，不能生成用药候选。请先确认诊断，或继续手工开方。",
+  INSUFFICIENT_EVIDENCE:
+    "现行已审核知识不足以提出用药候选。系统不会编造药名。请继续手工开方。",
+  CROSS_FORMULARY_UNAVAILABLE:
+    "中西药并用缺少跨药种安全规则包，不能输出 L4 安全通过。请分别手工开方或等待跨药种规则授权。",
+  KNOWLEDGE_UNAVAILABLE:
+    "知识检索暂不可用，未生成用药候选。手工开方、签方、收费和发药仍可继续。",
+  SAFETY_ENGINE_UNAVAILABLE:
+    "安全规则引擎暂不可用，未生成用药候选。手工开方仍可继续。",
+};
+
+export function encounterConfirmedDiagnoses(
+  conditions: readonly ConditionDto[],
+  encounterId: string,
+): ConditionDto[] {
+  return conditions.filter(
+    (item) =>
+      isConfirmedConditionFact(item) && item.encounterId === encounterId,
+  );
+}
+
+export function diagnosisQueryText(diagnoses: readonly ConditionDto[]): string {
+  return diagnoses
+    .flatMap((item) =>
+      item.code.map((coding) =>
+        [coding.display, coding.code].filter(Boolean).join(" "),
+      ),
+    )
+    .filter((part) => part.trim().length > 0)
+    .join(" ")
+    .trim();
+}
+
+export function isWesternCandidateKind(kind: MedicationCandidateKind): boolean {
+  return kind === "WESTERN_DRUG";
+}
+
+export function isTcmCandidateKind(kind: MedicationCandidateKind): boolean {
+  return kind === "TCM_HERB" || kind === "TCM_FORMULA";
+}
+
+export function isMixedFormulary(
+  proposed: readonly Pick<ProposedMedicationCandidate, "kind">[],
+): boolean {
+  return (
+    proposed.some((item) => isWesternCandidateKind(item.kind)) &&
+    proposed.some((item) => isTcmCandidateKind(item.kind))
+  );
+}
+
+export function medicationCandidateAbstention(
+  code: MedicationCandidateAbstentionCode,
+): MedicationCandidateAbstention {
+  return { code, message: ABSTENTION_MESSAGES[code] };
+}
+
+export function emptyMedicationCandidateResult(input: {
+  snapshotHash: string;
+  inputHash: string;
+  abstention: MedicationCandidateAbstention;
+  knowledgeDegraded?: boolean;
+  proposerId?: string;
+  proposerVersion?: string;
+}): MedicationCandidateResult {
+  const result: MedicationCandidateResult = {
+    state: input.knowledgeDegraded ? "degraded" : "abstained",
+    draftOnly: true,
+    formalState: "blocked",
+    isL4: true,
+    assistanceOnly: true,
+    tcmPackProductionPinned: false,
+    softwareSliceId: l4SoftwareSliceId,
+    proposer: {
+      id: input.proposerId ?? l4SyntheticProposerVersion,
+      version: input.proposerVersion ?? l4SyntheticProposerVersion,
+      liveLlm: false,
+    },
+    promptVersion: l4PromptVersion,
+    snapshotHash: input.snapshotHash,
+    inputHash: input.inputHash,
+    outputHash: "",
+    candidates: [],
+    abstention: input.abstention,
+    knowledgeDegraded: input.knowledgeDegraded === true,
+  };
+  return {
+    ...result,
+    outputHash: hashCanonicalJson(resultWithoutOutputHash(result)),
+  };
+}
+
+function resultWithoutOutputHash(
+  result: MedicationCandidateResult,
+): Omit<MedicationCandidateResult, "outputHash"> {
+  const { outputHash: _outputHash, ...rest } = result;
+  void _outputHash;
+  return rest;
+}
+
+export function capMedicationCandidates<T>(items: readonly T[]): T[] {
+  return items.slice(0, l4MedicationCandidateMax);
+}
+
+export function l4OutcomeForWestern(engineOverall: SafetyOverallOutcome): {
+  l4Overall: SafetyOverallOutcome;
+  l4SafetyPassed: boolean;
+  selectable: boolean;
+} {
+  return {
+    l4Overall: engineOverall,
+    l4SafetyPassed: engineOverall === "PASS",
+    selectable: engineOverall !== "BLOCKED",
+  };
+}
+
+export function l4OutcomeForTcm(engineOverall: TcmSafetyOverallOutcome): {
+  l4Overall: SafetyOverallOutcome;
+  l4SafetyPassed: false;
+  selectable: boolean;
+} {
+  if (engineOverall === "BLOCKED") {
+    return {
+      l4Overall: "BLOCKED",
+      l4SafetyPassed: false,
+      selectable: false,
+    };
+  }
+  return {
+    l4Overall: "ABSTAINED",
+    l4SafetyPassed: false,
+    selectable: true,
+  };
+}
+
+function westernSafetyLine(candidate: ProposedMedicationCandidate) {
+  return {
+    lineId: candidate.candidateId,
+    drugCode: candidate.code,
+    allergenCodes: [] as string[],
+    ...(candidate.catalogBoundUsage
+      ? {
+          doseAmount: candidate.catalogBoundUsage.doseAmount,
+          doseUnit: candidate.catalogBoundUsage.doseUnit,
+          route: candidate.catalogBoundUsage.route,
+          frequency: candidate.catalogBoundUsage.frequency,
+          durationDays: candidate.catalogBoundUsage.durationDays,
+        }
+      : {}),
+  };
+}
+
+function tcmSafetyHerb(candidate: ProposedMedicationCandidate) {
+  return {
+    lineId: candidate.candidateId,
+    herbCode: candidate.code,
+    herbName: candidate.displayName,
+    amountG: "9",
+  };
+}
+
+function findingSummary(
+  evaluation: PrescriptionSafetyEvaluation | TcmPrescriptionSafetyEvaluation,
+): Array<{ checkKind: string; outcome: string; code: string }> {
+  return evaluation.findings.map((item) => ({
+    checkKind: item.checkKind,
+    outcome: item.outcome,
+    code: item.code,
+  }));
+}
+
+export function evaluateProposedMedicationCandidate(input: {
+  candidate: ProposedMedicationCandidate;
+  patientId: string;
+  encounterId: string;
+  patientContext: PatientSafetyContext;
+  westernPack: SafetyRulePack;
+  tcmPack: TcmSafetyRulePack;
+}): MedicationCandidateItem {
+  if (isWesternCandidateKind(input.candidate.kind)) {
+    const evaluation = evaluatePrescriptionSafety(
+      {
+        patientId: input.patientId,
+        encounterId: input.encounterId,
+        actorQualification: "PHYSICIAN",
+        patientContext: input.patientContext,
+        lines: [westernSafetyLine(input.candidate)],
+      },
+      input.westernPack,
+    );
+    const outcome = l4OutcomeForWestern(evaluation.overallOutcome);
+    return {
+      candidateId: input.candidate.candidateId,
+      kind: input.candidate.kind,
+      code: input.candidate.code,
+      displayName: input.candidate.displayName,
+      catalogItemId: input.candidate.catalogItemId ?? null,
+      evidence: input.candidate.evidence,
+      safety: {
+        engineVersion: evaluation.engineVersion,
+        rulePackId: evaluation.rulePackId,
+        rulePackVersion: evaluation.rulePackVersion,
+        rulePackContentHash: evaluation.rulePackContentHash,
+        rulePackProductionPinned: true,
+        engineOverall: evaluation.overallOutcome,
+        l4Overall: outcome.l4Overall,
+        l4SafetyPassed: outcome.l4SafetyPassed,
+        findings: findingSummary(evaluation),
+      },
+      selectable: outcome.selectable,
+      draftOnly: true,
+      formalState: "blocked",
+      isL4: true,
+      assistanceOnly: true,
+    };
+  }
+
+  const evaluation = evaluateTcmPrescriptionSafety(
+    {
+      patientId: input.patientId,
+      encounterId: input.encounterId,
+      actorQualification: "PHYSICIAN",
+      pregnancyLactation: input.patientContext.pregnancyLactation,
+      herbs: [tcmSafetyHerb(input.candidate)],
+    },
+    input.tcmPack,
+  );
+  const outcome = l4OutcomeForTcm(evaluation.overallOutcome);
+  return {
+    candidateId: input.candidate.candidateId,
+    kind: input.candidate.kind,
+    code: input.candidate.code,
+    displayName: input.candidate.displayName,
+    catalogItemId: input.candidate.catalogItemId ?? null,
+    evidence: input.candidate.evidence,
+    safety: {
+      engineVersion: evaluation.engineVersion,
+      rulePackId: evaluation.rulePackId,
+      rulePackVersion: evaluation.rulePackVersion,
+      rulePackContentHash: evaluation.rulePackContentHash,
+      rulePackProductionPinned: false,
+      engineOverall: evaluation.overallOutcome,
+      l4Overall: outcome.l4Overall,
+      l4SafetyPassed: outcome.l4SafetyPassed,
+      findings: findingSummary(evaluation),
+    },
+    selectable: outcome.selectable,
+    draftOnly: true,
+    formalState: "blocked",
+    isL4: true,
+    assistanceOnly: true,
+  };
+}
+
+function optionalProposer(input: {
+  proposerId?: string;
+  proposerVersion?: string;
+}) {
+  return {
+    ...(input.proposerId ? { proposerId: input.proposerId } : {}),
+    ...(input.proposerVersion
+      ? { proposerVersion: input.proposerVersion }
+      : {}),
+  };
+}
+
+export function assembleMedicationCandidateResult(input: {
+  snapshot: SafetyFactSnapshot;
+  diagnoses: readonly ConditionDto[];
+  proposed: readonly ProposedMedicationCandidate[];
+  westernPack: SafetyRulePack;
+  tcmPack: TcmSafetyRulePack;
+  patientId: string;
+  encounterId: string;
+  proposerId?: string;
+  proposerVersion?: string;
+}): MedicationCandidateResult {
+  const inputHash = hashCanonicalJson({
+    snapshotHash: input.snapshot.inputHash,
+    diagnosisCodes: input.diagnoses.flatMap((item) =>
+      item.code.map((coding) => `${coding.system}|${coding.code}`),
+    ),
+    proposed: input.proposed.map((item) => ({
+      candidateId: item.candidateId,
+      kind: item.kind,
+      code: item.code,
+    })),
+    westernPackHash: input.westernPack.contentHash,
+    tcmPackHash: input.tcmPack.contentHash,
+    engineVersions: [safetyEngineVersion, tcmSafetyEngineVersion],
+  });
+
+  if (input.diagnoses.length === 0) {
+    return emptyMedicationCandidateResult({
+      snapshotHash: input.snapshot.inputHash,
+      inputHash,
+      abstention: medicationCandidateAbstention("NO_CONFIRMED_DIAGNOSIS"),
+      ...optionalProposer(input),
+    });
+  }
+
+  const capped = capMedicationCandidates(input.proposed);
+  if (capped.length === 0) {
+    return emptyMedicationCandidateResult({
+      snapshotHash: input.snapshot.inputHash,
+      inputHash,
+      abstention: medicationCandidateAbstention("INSUFFICIENT_EVIDENCE"),
+      ...optionalProposer(input),
+    });
+  }
+
+  if (isMixedFormulary(capped)) {
+    return emptyMedicationCandidateResult({
+      snapshotHash: input.snapshot.inputHash,
+      inputHash,
+      abstention: medicationCandidateAbstention("CROSS_FORMULARY_UNAVAILABLE"),
+      ...optionalProposer(input),
+    });
+  }
+
+  const candidates = capped.map((candidate) =>
+    evaluateProposedMedicationCandidate({
+      candidate,
+      patientId: input.patientId,
+      encounterId: input.encounterId,
+      patientContext: input.snapshot.patientContext,
+      westernPack: input.westernPack,
+      tcmPack: input.tcmPack,
+    }),
+  );
+
+  const result: MedicationCandidateResult = {
+    state: "ready",
+    draftOnly: true,
+    formalState: "blocked",
+    isL4: true,
+    assistanceOnly: true,
+    tcmPackProductionPinned: false,
+    softwareSliceId: l4SoftwareSliceId,
+    proposer: {
+      id: input.proposerId ?? l4SyntheticProposerVersion,
+      version: input.proposerVersion ?? l4SyntheticProposerVersion,
+      liveLlm: false,
+    },
+    promptVersion: l4PromptVersion,
+    snapshotHash: input.snapshot.inputHash,
+    inputHash,
+    outputHash: "",
+    candidates,
+    abstention: null,
+    knowledgeDegraded: false,
+  };
+  return {
+    ...result,
+    outputHash: hashCanonicalJson(resultWithoutOutputHash(result)),
+  };
+}
+
+export function bindCatalogToProposedCandidate(input: {
+  candidate: Omit<ProposedMedicationCandidate, "catalogItemId">;
+  catalogItems: readonly DrugCatalogItem[];
+}): ProposedMedicationCandidate {
+  const match = input.catalogItems.find(
+    (item) =>
+      item.status === "ACTIVE" &&
+      (item.clinicalCode === input.candidate.code ||
+        item.name === input.candidate.displayName ||
+        item.genericName === input.candidate.displayName),
+  );
+  return match
+    ? { ...input.candidate, catalogItemId: match.id }
+    : { ...input.candidate };
+}
+
+export function candidateIsSelectableForDraft(
+  candidate: MedicationCandidateItem,
+): boolean {
+  return (
+    candidate.selectable &&
+    candidate.safety.l4Overall !== "BLOCKED" &&
+    candidate.draftOnly === true &&
+    candidate.formalState === "blocked"
+  );
+}

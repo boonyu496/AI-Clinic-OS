@@ -3,6 +3,8 @@ import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import { BillingPanel } from "../AppBillingPanel";
 import { DispensePanel, PrescriptionPanel } from "../AppPrescriptionPanel";
 import { RemoteClinicalScribeCard } from "../RemoteClinicalScribeCard";
+import { MedicationCandidatesPanel } from "../workspace/MedicationCandidatesPanel";
+import { demoAiRecommendationDisclaimer } from "../workspace/medication-candidate-copy";
 import {
   ClinicApiError,
   completeEncounter,
@@ -1989,6 +1991,12 @@ export function DoctorWorkspacePanel({
             />
           ) : null}
 
+          {workspaceState === "ready" && workspace ? (
+            <MedicationCandidatesPanel
+              encounterId={workspace.currentEncounter.id}
+            />
+          ) : null}
+
           {/* 卡片 2：AI 推荐用药方案（翡翠绿优雅调，1:1 还原设计图，动态支持单项/批量置入） */}
           <div className="v4-companion-card v4-companion-card--green">
             <div className="v4-companion-card-header">
@@ -1999,7 +2007,7 @@ export function DoctorWorkspacePanel({
                 <h3>AI 推荐用药方案</h3>
               </div>
               <span className="v4-companion-kicker">
-                (依据诊断 · 规避过敏源)
+                {demoAiRecommendationDisclaimer}
               </span>
             </div>
             <div className="v4-companion-card-body">

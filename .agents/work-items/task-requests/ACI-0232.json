@@ -1,0 +1,140 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0232a031-1709-4a32-a232-170917182700",
+  "work_item_id": "ACI-0232",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "0232a031-1709-4a32-a232-170917182701",
+  "causation_id": "0232a031-1709-4a32-a232-170917182702",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0232-owner-execution-authorization.json",
+        "integrity_sha256": "07d78e383b7dc25f15884b1eba94df26799eaf792cbcf0aa81af129e17c941f8",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者 2026-09-17 以 project_owner@ai-clinic-os 接受 ADR-035 软件切片并授权立即实施 WP-3.2；不合入 ACI-0231、不 push/deploy、不把未会签中药包标生产就绪。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0232-owner-execution-authorization.json",
+      "integrity_sha256": "012eae9f4db738ea4f4bf0b3f5ae89c2cf950973e61e30d21b7737933263509c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0232-owner-execution-authorization.json",
+      "integrity_sha256": "07d78e383b7dc25f15884b1eba94df26799eaf792cbcf0aa81af129e17c941f8",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/implementation_plan.md",
+      "integrity_sha256": "faeba2ebf344cdef90d356b022cf33fa6071a143b0c086cd2238e862cc0d027e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
+      "integrity_sha256": "f76d88f0ca3c26194de0aaa0c14e03e8c6c0db2a89d8078df82cf7fb0c52d446",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0232-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "按 docs/implementation_plan.md 知识 Phase 3 工作包 3.2，在隔离候选上落地 ADR-035 软件切片：显式医师请求、最多 4 条草稿候选、Safety Engine 先评、Evidence Pack 溯源。默认合成确定性提出器；L4 生成审计 fail-closed。不签方、不替换硬编码推荐用药。",
+  "non_goals": [
+    "不 merge ACI-0231 入 main，不 push、deploy",
+    "不实施 WP-3.3 或把硬编码推荐用药标为已通过",
+    "不把未会签 clinic.p0.tcm-core 标为生产钉扎",
+    "不实现 clinic.p0.cross-check",
+    "不接线 live LLM 到生产默认路径",
+    "不由实施者最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/README.md",
+    "docs/implementation_plan.md",
+    "docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
+    "apps/doctor-web/src/**",
+    "services/integration/src/**"
+  ],
+  "forbidden_actions": [
+    "禁止改写已会签 clinic.p0.core v1 JSON 或生产钉扎",
+    "禁止把中药引擎 PASS 当作 L4 安全通过",
+    "禁止创建 MedicationRequest、签方、收费或发药",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://docs/07-AI-CLINICAL-SAFETY.md",
+      "integrity_sha256": "3f1b71e7988e1ccae8757339e225fc8bde919f312a4221a2fd463f737dd0a22d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
+      "integrity_sha256": "f76d88f0ca3c26194de0aaa0c14e03e8c6c0db2a89d8078df82cf7fb0c52d446",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/implementation_plan.md",
+      "integrity_sha256": "faeba2ebf344cdef90d356b022cf33fa6071a143b0c086cd2238e862cc0d027e",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "隔离候选新 exact SHA",
+    "POST medication-candidates 与 apply-to-draft",
+    "合成提出器与未接线 LLM 适配器",
+    "医生工作台独立请求卡片；硬编码推荐保留演示标注"
+  ],
+  "acceptance_criteria": [
+    "无本诊确认诊断不得出候选",
+    "BLOCKED 不可 apply；护士/AI 403",
+    "中药引擎 overall PASS 时 L4 overall 仍非通过",
+    "中西药混合无跨药种包则弃答",
+    "知识失败显式降级且不阻断手工开方",
+    "生成候选审计失败则该 L4 请求失败关闭",
+    "合成知识不得标成药品说明书",
+    "TaskRequest 通过自身 Schema 且引用真实内容哈希"
+  ],
+  "fallback": "L4/知识/LLM 失败时保持手工开方、签方、收费和发药可用。",
+  "integrity_sha256": "6cb29f1da048e240e20814d80766ec154704c5f45b1365061d80e1b6bb756496"
+}

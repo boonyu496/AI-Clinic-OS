@@ -4748,3 +4748,21 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：共享环境尚未应用 0051；生产默认未接线 live embedding；实施者不得验收自己的候选。
 - 下一步明确动作：非 cursor@host 对 ~0592fe1d5fa518b1762230c785fdae14006e7\ 按 R1-R6 负例与原回归独立复核；不得自签、merge、push、deploy。
 - 建议技能：handoff、独立复核七步法。
+
+## 2026-09-17 18:52 GMT+8 — cursor@host — ACI-0232 WP-3.2 L4 用药候选软件切片（AWAITING_VALIDATION）
+
+- 执行 AI 身份：cursor@host
+- 更新时间与状态：2026-09-17 18:52 GMT+8；工单 ACI-0232 为 AWAITING_VALIDATION。证据等级最多 TESTED（假仓储/合成提出器）。不是独立复核，不是 INTEGRATION-VERIFIED / E2E-VERIFIED / PRODUCTION-READY。未 merge/push/deploy。
+- 任务目标：所有者以 project_owner@ai-clinic-os 接受 ADR-035 软件切片后，在隔离候选 `candidate/knowledge-phase3-wp32`（基线 WP-3.1 tip `d22a52c`）实现 WP-3.2 L4 用药候选。
+- 完成结果：显式医师请求 `POST /v1/encounters/:id/medication-candidates`；最多 4 条 `draftOnly`；诊断门；`assembleSafetyFactSnapshot`；Safety Engine 先评；Evidence Pack；中西药混合无跨药种包弃答；中药引擎 PASS 不得构成 L4 通过；合成提出器默认；OpenAI 兼容适配器存在但未接线；生成审计 fail-closed；点选写入处方草稿且 BLOCKED 不可点选；硬编码「AI 推荐用药方案」保留并标注演示占位。冻结 SHA 见同分支后续 governance pin 提交。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0232.json`。
+- 实际执行的检查及结果：
+  - Integration `medication-candidates` 领域+路由、`authorization`、`audit-coverage`、`clinical-safety-regression` PASS。
+  - doctor-web `MedicationCandidatesPanel` PASS。
+  - integration 与 doctor-web `tsc --noEmit` PASS。
+  - `validate:work-items` / `validate:handoffs` PASS。
+  - 未运行：全量 pnpm verify、真库、live LLM、浏览器 E2E、push/deploy。UI 未做浏览器走查，以面板单测替代。
+- 数据归属/权限/审计/临床安全影响：候选不是 MedicationRequest、不签方、不收费、不发药。权限 `MEDICATION_CANDIDATE_REQUEST` 仅 DOCTOR+PHYSICIAN。L4 生成审计失败则请求失败关闭。`L4_MEDICATION_CANDIDATE_VIEWED` 为 GAP_DOCUMENTED。西药继续只用已会签 `clinic.p0.core` v1；未会签中药包不得生产钉扎。库存/价格不影响临床候选。
+- 阻塞或剩余风险：中药包未会签；`clinic.p0.cross-check` 未授权；WP-3.1 真库/E2E 与合入仍缺；L4 审计/run 为进程内内存适配器。实施者不得验收自己的候选。
+- 下一步明确动作：非 cursor@host 对冻结 SHA 按计划负例独立复核；不得自签、merge、push、deploy。
+- 建议技能：handoff、独立复核七步法。
