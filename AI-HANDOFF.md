@@ -4718,7 +4718,7 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 执行 AI 身份：`cursor@host`
 - 更新时间与状态：`IMPLEMENTED` 候选（实施者自验，不是独立复核）。未 merge/push/deploy，不是 `INTEGRATION-VERIFIED` / `E2E-VERIFIED` / `PRODUCTION-READY`。
 - 任务目标：按项目所有者指令开始执行知识 Phase 3 工作包 3.1（ACI-0231）：诊所范围混合知识检索与 Evidence Pack。
-- 完成结果：在隔离工作树 `D:\chengxu\clinic-os-phase3-wp31` 分支 `candidate/knowledge-phase3-wp31`（基线 `603ea19`）落地 L0 检索：只读本诊所 `ACTIVE+APPROVED` 身份行；关键词 + 可选向量；Knowledge Profile 权重与经典最多 2 条且排在官方之后；0051 JSONB embedding 索引；医师检索 API 与医生工作台「知识检索」。ADR-035 仍为 Proposed，无 L4 路由，未替换硬编码「推荐用药」，未写入患者 embedding。
+- 完成结果：在隔离工作树 `D:\chengxu\clinic-os-phase3-wp31` 分支 `candidate/knowledge-phase3-wp31`（基线 `603ea19`，候选 `24d024a319019e1eafdcc7b9b44463b4def36f20`）落地 L0 检索：只读本诊所 `ACTIVE+APPROVED` 身份行；关键词 + 可选向量；Knowledge Profile 权重与经典最多 2 条且排在官方之后；0051 JSONB embedding 索引；医师检索 API 与医生工作台「知识检索」。ADR-035 仍为 Proposed，无 L4 路由，未替换硬编码「推荐用药」，未写入患者 embedding。
 - 变更文件：见 `.agents/work-items/agent-outputs/ACI-0231.json`。
 - 实际执行的检查及结果：
   - `vitest` Integration：knowledge-retrieval / retrieval-entry / retrieval 路由 / authorization / audit-coverage / 0051 fake SQL / migration numbering / clinical-write-runtime / openai embedding adapter — PASS（retrieval 初测因哈希向量负余弦失败后已改为同一 identity 文本，随后 PASS）。
