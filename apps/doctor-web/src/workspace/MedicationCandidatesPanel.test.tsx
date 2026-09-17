@@ -6,11 +6,11 @@ import {
   waitFor,
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { MedicationCandidatesPanel } from "./MedicationCandidatesPanel";
 import {
-  demoAiRecommendationDisclaimer,
-  medicationCandidateCopy,
-} from "./medication-candidate-copy";
+  AcupunctureRecordUnavailableCard,
+  MedicationCandidatesPanel,
+} from "./MedicationCandidatesPanel";
+import { medicationCandidateCopy } from "./medication-candidate-copy";
 
 afterEach(() => {
   cleanup();
@@ -86,6 +86,8 @@ describe("MedicationCandidatesPanel", () => {
 
     render(<MedicationCandidatesPanel encounterId="encounter-7" />);
     expect(screen.getByText(medicationCandidateCopy.idle)).toBeInTheDocument();
+    expect(screen.queryByText("头孢克肟胶囊 0.1g*6粒")).not.toBeInTheDocument();
+    expect(screen.queryByText("已通过")).not.toBeInTheDocument();
     fireEvent.click(
       screen.getByRole("button", {
         name: medicationCandidateCopy.requestAction,
@@ -94,6 +96,7 @@ describe("MedicationCandidatesPanel", () => {
     await screen.findByText("对乙酰氨基酚");
     expect(screen.getByText("合成夹具（非官方出处）")).toBeInTheDocument();
     expect(screen.queryByText("药品说明书")).not.toBeInTheDocument();
+    expect(screen.getAllByText(/不是已通过/).length).toBeGreaterThan(0);
     expect(
       screen.getByRole("button", {
         name: medicationCandidateCopy.blockedAction,
@@ -150,10 +153,61 @@ describe("MedicationCandidatesPanel", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("keeps the hardcoded demo disclaimer distinct from L4 copy", () => {
-    expect(demoAiRecommendationDisclaimer).toContain("不是 L4");
-    expect(demoAiRecommendationDisclaimer).not.toBe(
-      medicationCandidateCopy.title,
+  it("labels TCM formula candidates without treating engine PASS as L4 pass", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: true,
+        json: async () => ({
+          data: {
+            state: "ready",
+            draftOnly: true,
+            formalState: "blocked",
+            knowledgeDegraded: false,
+            abstention: null,
+            candidates: [
+              {
+                candidateId: "l4-formula",
+                kind: "TCM_FORMULA",
+                displayName: "合成银翘散夹具",
+                selectable: true,
+                draftOnly: true,
+                formalState: "blocked",
+                safety: { l4Overall: "ABSTAINED", l4SafetyPassed: false },
+                evidence: [
+                  {
+                    displayLabel: "合成夹具（非官方出处）",
+                    sourceType: "SYNTHETIC_TEST_ONLY",
+                  },
+                ],
+              },
+            ],
+          },
+        }),
+      })),
     );
+    render(<MedicationCandidatesPanel encounterId="encounter-7" />);
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: medicationCandidateCopy.requestAction,
+      }),
+    );
+    await screen.findByText("合成银翘散夹具");
+    expect(screen.getByText(/中药方剂候选/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/引擎 PASS 不能构成 L4 安全通过/),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("已通过")).not.toBeInTheDocument();
+    expect(screen.queryByText("药品说明书")).not.toBeInTheDocument();
+  });
+});
+
+describe("AcupunctureRecordUnavailableCard", () => {
+  it("does not offer a second clinical acupuncture table", () => {
+    render(<AcupunctureRecordUnavailableCard />);
+    expect(
+      screen.getByText(medicationCandidateCopy.acupunctureUnavailable),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 });

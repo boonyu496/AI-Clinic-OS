@@ -6039,6 +6039,24 @@ button.drug-subnav__item {
   font-weight: 800;
 }
 
+.v4-safety-pill-pending {
+  background: #fef3c7;
+  color: #92400e;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: calc(11px * var(--font-scale));
+  font-weight: 800;
+}
+
+.v4-safety-pill-block {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: calc(11px * var(--font-scale));
+  font-weight: 800;
+}
+
 .v4-safety-rows {
   display: flex;
   flex-direction: column;

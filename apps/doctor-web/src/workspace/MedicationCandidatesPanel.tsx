@@ -4,13 +4,18 @@ import {
   requestMedicationCandidates,
   type MedicationCandidateView,
 } from "../api/clinic-api";
-import { medicationCandidateCopy } from "./medication-candidate-copy";
+import {
+  medicationCandidateCopy,
+  medicationCandidateKindLabel,
+} from "./medication-candidate-copy";
 import { errorMessage } from "./ui-helpers";
 
 export function MedicationCandidatesPanel({
   encounterId,
+  onDraftApplied,
 }: {
   encounterId: string;
+  onDraftApplied?: () => void;
 }) {
   const [result, setResult] = useState<MedicationCandidateView>();
   const [error, setError] = useState<string>();
@@ -57,6 +62,7 @@ export function MedicationCandidatesPanel({
           ? "异常：候选不得签方。"
           : "已写入处方草稿（非正式，须医生签署）。",
       );
+      onDraftApplied?.();
     } catch (requestError) {
       if (seq !== requestSeq.current) {
         return;
@@ -70,54 +76,100 @@ export function MedicationCandidatesPanel({
   }
 
   return (
-    <article className="ai-summary-card" aria-label="请求用药候选">
-      <h3>{medicationCandidateCopy.title}</h3>
-      <p>{medicationCandidateCopy.draftOnly}</p>
-      <p>
-        <button
-          type="button"
-          onClick={() => void requestCandidates()}
-          disabled={busy}
-        >
-          {medicationCandidateCopy.requestAction}
-        </button>
-      </p>
-      {error ? <p role="alert">{error}</p> : null}
-      {applyMessage ? <p role="status">{applyMessage}</p> : null}
-      {!result && !error ? (
-        <p role="status">{medicationCandidateCopy.idle}</p>
-      ) : null}
-      {result?.knowledgeDegraded ? (
-        <p role="status">{result.abstention?.message}</p>
-      ) : null}
-      {result?.abstention && !result.knowledgeDegraded ? (
-        <p role="status">{result.abstention.message}</p>
-      ) : null}
-      {result?.candidates.map((candidate) => (
-        <section key={candidate.candidateId}>
-          <p>
-            <strong>{candidate.displayName}</strong>
-            {candidate.safety.l4Overall === "BLOCKED" ? " · 已阻断" : null}
-            {candidate.kind !== "WESTERN_DRUG" ? (
-              <> · {medicationCandidateCopy.tcmNotL4Pass}</>
-            ) : null}
-          </p>
-          <p>
-            {candidate.evidence[0]?.displayLabel ??
-              candidate.evidence[0]?.sourceType ??
-              "无出处"}
-          </p>
+    <article
+      className="v4-companion-card v4-companion-card--green"
+      aria-label={medicationCandidateCopy.title}
+    >
+      <div className="v4-companion-card-header">
+        <div className="v4-companion-header-left">
+          <span className="v4-header-icon" aria-hidden="true">
+            ✦
+          </span>
+          <h3>{medicationCandidateCopy.title}</h3>
+        </div>
+        <span className="v4-companion-kicker">
+          {medicationCandidateCopy.kicker}
+        </span>
+      </div>
+      <div className="v4-companion-card-body">
+        <p>{medicationCandidateCopy.draftOnly}</p>
+        <p>
           <button
+            className="v4-btn-insert-green"
             type="button"
-            disabled={busy || !candidate.selectable}
-            onClick={() => void apply(candidate.candidateId)}
+            onClick={() => void requestCandidates()}
+            disabled={busy}
           >
-            {candidate.selectable
-              ? medicationCandidateCopy.applyAction
-              : medicationCandidateCopy.blockedAction}
+            {medicationCandidateCopy.requestAction}
           </button>
-        </section>
-      ))}
+        </p>
+        {error ? <p role="alert">{error}</p> : null}
+        {applyMessage ? <p role="status">{applyMessage}</p> : null}
+        {!result && !error ? (
+          <p role="status">{medicationCandidateCopy.idle}</p>
+        ) : null}
+        {result?.knowledgeDegraded ? (
+          <p role="status">{result.abstention?.message}</p>
+        ) : null}
+        {result?.abstention && !result.knowledgeDegraded ? (
+          <p role="status">{result.abstention.message}</p>
+        ) : null}
+        <div className="v4-drug-rec-list">
+          {result?.candidates.map((candidate) => (
+            <div className="v4-drug-rec-card" key={candidate.candidateId}>
+              <div className="v4-drug-rec-info">
+                <strong>{candidate.displayName}</strong>
+                <small>
+                  {medicationCandidateKindLabel(candidate.kind)}
+                  {" · "}
+                  {candidate.safety.l4Overall === "BLOCKED"
+                    ? medicationCandidateCopy.blockedAction
+                    : medicationCandidateCopy.notPassed}
+                  {candidate.kind !== "WESTERN_DRUG"
+                    ? ` · ${medicationCandidateCopy.tcmNotL4Pass}`
+                    : null}
+                  {candidate.kind === "TCM_FORMULA"
+                    ? ` · ${medicationCandidateCopy.formulaDraft}`
+                    : null}
+                </small>
+                <small>
+                  {candidate.evidence[0]?.displayLabel ??
+                    candidate.evidence[0]?.sourceType ??
+                    "无出处"}
+                </small>
+              </div>
+              <button
+                className="v4-btn-add-mini"
+                type="button"
+                disabled={busy || !candidate.selectable}
+                onClick={() => void apply(candidate.candidateId)}
+              >
+                {candidate.selectable
+                  ? medicationCandidateCopy.applyAction
+                  : medicationCandidateCopy.blockedAction}
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export function AcupunctureRecordUnavailableCard() {
+  return (
+    <article
+      className="v4-companion-card"
+      aria-label={medicationCandidateCopy.acupunctureTitle}
+    >
+      <div className="v4-companion-card-header">
+        <div className="v4-companion-header-left">
+          <h3>{medicationCandidateCopy.acupunctureTitle}</h3>
+        </div>
+      </div>
+      <div className="v4-companion-card-body">
+        <p role="status">{medicationCandidateCopy.acupunctureUnavailable}</p>
+      </div>
     </article>
   );
 }

@@ -956,12 +956,13 @@ integrated_clinic:
   - Safety Engine 先评（西药 clinic.p0.core v1；中药 tcm-core 未会签）
   - Evidence Pack 溯源；draftOnly；不签方
     （当前软件切片：显式医师请求、最多 4 条、跨药种无规则包则弃答。
-     不是 PRODUCTION-READY，不替换硬编码推荐用药）
+     不是 PRODUCTION-READY。WP-3.3 替换硬编码推荐卡片，仍不得标已通过）
 
 工作包 3.3：前端替换
-  - 用真实知识检索结果替换硬编码假数据
-  - 中药方剂处方 UI
-  - 针灸/艾灸记录 UI
+  - 用真实 L4 候选替换硬编码假数据（ACI-0233 软件切片）
+  - 中药方剂在 L4 卡中可区分并写入处方草稿；非正式、不签方
+  - 针灸/艾灸记录 UI：诚实不可用卡，正式操作仍属 Medplum Procedure
+    （当前软件切片：不标已通过；不建第二套针灸临床表；不是 PRODUCTION-READY）
 ```
 
 ### Phase 4：诊所差异化与完善（2-4 周）

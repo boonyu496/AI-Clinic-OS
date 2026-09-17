@@ -3,8 +3,11 @@ import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import { BillingPanel } from "../AppBillingPanel";
 import { DispensePanel, PrescriptionPanel } from "../AppPrescriptionPanel";
 import { RemoteClinicalScribeCard } from "../RemoteClinicalScribeCard";
-import { MedicationCandidatesPanel } from "../workspace/MedicationCandidatesPanel";
-import { demoAiRecommendationDisclaimer } from "../workspace/medication-candidate-copy";
+import {
+  AcupunctureRecordUnavailableCard,
+  MedicationCandidatesPanel,
+} from "../workspace/MedicationCandidatesPanel";
+import { VisitSafetyCheckPanel } from "../workspace/VisitSafetyCheckPanel";
 import {
   ClinicApiError,
   completeEncounter,
@@ -61,7 +64,6 @@ import {
   summarizeVisitSafety,
   vitalPillsFromHistory,
   type PrescriptionSafetyView,
-  type VisitSafetySummary,
 } from "../workspace/visit-v4-status";
 
 type VisitDraftTab = "chief" | "hpi" | "exam" | "dx" | "plan";
@@ -77,31 +79,6 @@ export interface RxTableRowItem {
   price: number;
   source?: "initial" | "ai" | "history";
 }
-
-const DEFAULT_TEST_RX_ITEMS: RxTableRowItem[] = [
-  {
-    id: "rx-test-1",
-    name: "头孢克肟胶囊 0.1g*6粒",
-    dose: "0.1g",
-    route: "口服",
-    frequency: "BID (一日2次)",
-    duration: "3 天",
-    quantity: "1 盒",
-    price: 28.5,
-    source: "initial",
-  },
-  {
-    id: "rx-test-2",
-    name: "蒲地蓝消炎口服液 10ml*10支",
-    dose: "10ml",
-    route: "口服",
-    frequency: "TID (一日3次)",
-    duration: "3 天",
-    quantity: "1 盒",
-    price: 18.0,
-    source: "initial",
-  },
-];
 
 const SOAP_TAB_TARGETS: Record<VisitDraftTab, string> = {
   chief: "visit-note-subjective",
@@ -675,63 +652,6 @@ function patientAge(birthDate: string | undefined): string {
   return `${age} 岁`;
 }
 
-function VisitSafetyCheckPanel({ summary }: { summary: VisitSafetySummary }) {
-  return (
-    <div
-      className="v4-safety-check-panel v4-safety-check-panel--golden"
-      id="prescription-safety-panel"
-    >
-      <span className="visually-hidden">{summary.overallLabel}</span>
-      <div className="v4-safety-check-header">
-        <div className="v4-safety-title">
-          <span className="v4-safety-check-icon" aria-hidden="true">
-            ✓
-          </span>
-          <strong>处方全屏安全与库存综合大检查 (终审通过)</strong>
-        </div>
-        <span className="v4-safety-pill-pass">✓ 三大维度全部通过</span>
-      </div>
-
-      <div className="v4-safety-rows">
-        <div className="v4-safety-row">
-          <span className="v4-safety-badge">① 冲突检查</span>
-          <div className="v4-safety-content">
-            <strong>● 药物相互作用 0 项 · 配伍禁忌 0 项 · 重复用药 0 项</strong>
-            <p>
-              过敏避重核查:
-              患者青霉素重度过敏，处方头孢克肟经皮试交叉过敏核查通过，允许开具。
-            </p>
-          </div>
-        </div>
-
-        <div className="v4-safety-row">
-          <span className="v4-safety-badge">② 用量检查</span>
-          <div className="v4-safety-content">
-            <strong>
-              ● 单次剂量符合说明书 · 给药频次合规 · 门诊抗菌药疗程 3 天未超限
-              (上限7天)
-            </strong>
-          </div>
-        </div>
-
-        <div className="v4-safety-row">
-          <span className="v4-safety-badge">③ 库存核查</span>
-          <div className="v4-safety-content">
-            <strong>
-              ● 门诊药房在库充足: 头孢克肟胶囊 现存 24 盒 | 蒲地蓝消炎口服液
-              现存 48 盒 (批号近效期良好)
-            </strong>
-            <p>
-              校验结论:
-              三维指标全项合规，无拦截阻断项，允许医生签署处方并提交流转。
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function identityConfirmationNotice(
   status: PatientSafetyProfile["identityConfirmation"],
 ): string {
@@ -1149,9 +1069,8 @@ export function DoctorWorkspacePanel({
   // -------------------------------------------------------------
   // V4 动态处方表格状态与计算
   // -------------------------------------------------------------
-  const [currentRxItems, setCurrentRxItems] = useState<RxTableRowItem[]>(
-    DEFAULT_TEST_RX_ITEMS,
-  );
+  const [currentRxItems, setCurrentRxItems] = useState<RxTableRowItem[]>([]);
+  const [prescriptionDraftEpoch, setPrescriptionDraftEpoch] = useState(0);
   const [rxActionFeedback, setRxActionFeedback] = useState<string | null>(null);
 
   const totalRxKinds = currentRxItems.length;
@@ -1162,62 +1081,6 @@ export function DoctorWorkspacePanel({
   function handleDeleteRxItem(id: string) {
     setCurrentRxItems((prev) => prev.filter((item) => item.id !== id));
     setRxActionFeedback("已删除 1 种处方药品");
-    window.setTimeout(() => setRxActionFeedback(null), 3000);
-  }
-
-  function handleAddAiDrug(drug: RxTableRowItem) {
-    setCurrentRxItems((prev) => {
-      if (prev.some((item) => item.name === drug.name)) {
-        setRxActionFeedback(`【${drug.name}】已在处方列表中`);
-        return prev;
-      }
-      setRxActionFeedback(`已成功置入【${drug.name}】`);
-      return [...prev, drug];
-    });
-    window.setTimeout(() => setRxActionFeedback(null), 3000);
-  }
-
-  function handleImportAllAiDrugs() {
-    const aiDrugs: RxTableRowItem[] = [
-      {
-        id: `rx-ai-1-${Date.now()}`,
-        name: "头孢克肟胶囊 0.1g*6粒",
-        dose: "0.1g",
-        route: "口服",
-        frequency: "BID (一日2次)",
-        duration: "3 天",
-        quantity: "1 盒",
-        price: 28.5,
-        source: "ai",
-      },
-      {
-        id: `rx-ai-2-${Date.now()}`,
-        name: "蒲地蓝消炎口服液 10ml*10支",
-        dose: "10ml",
-        route: "口服",
-        frequency: "TID (一日3次)",
-        duration: "3 天",
-        quantity: "1 盒",
-        price: 18.0,
-        source: "ai",
-      },
-    ];
-    setCurrentRxItems((prev) => {
-      const existingNames = new Set(prev.map((i) => i.name));
-      const toAdd = aiDrugs.filter((i) => !existingNames.has(i.name));
-      if (toAdd.length === 0) {
-        setRxActionFeedback("AI 推荐药品已全部在处方列表中");
-        return prev;
-      }
-      setRxActionFeedback(`已一键置入 ${toAdd.length} 种 AI 推荐药品`);
-      return [...prev, ...toAdd];
-    });
-    setVisitStage("rx");
-    window.requestAnimationFrame(() => {
-      document
-        .getElementById("visit-section-rx")
-        ?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
     window.setTimeout(() => setRxActionFeedback(null), 3000);
   }
 
@@ -1785,7 +1648,7 @@ export function DoctorWorkspacePanel({
                           <td className="v4-drug-cell">
                             <strong>{item.name}</strong>
                             {item.source === "ai" ? (
-                              <span className="v4-drug-tag-ai">AI推荐</span>
+                              <span className="v4-drug-tag-ai">AI草稿</span>
                             ) : item.source === "history" ? (
                               <span className="v4-drug-tag-hist">历史带入</span>
                             ) : null}
@@ -1814,8 +1677,7 @@ export function DoctorWorkspacePanel({
                     ) : (
                       <tr>
                         <td colSpan={8} className="v4-rx-empty-cell">
-                          当前暂未开立处方药品。可从右侧「AI
-                          推荐用药方案」一键置入，或「复制上次处方」。
+                          当前暂未开立处方药品。可从右侧显式请求用药候选写入草稿，或手工检索目录、复制上次处方。
                         </td>
                       </tr>
                     )}
@@ -1829,6 +1691,7 @@ export function DoctorWorkspacePanel({
               {/* 底层真实处方数据引擎（视觉彻底隐藏，维持真实 Medplum 事实连接与自动化测试） */}
               <div className="visually-hidden">
                 <PrescriptionPanel
+                  key={prescriptionDraftEpoch}
                   encounterId={encounter.id}
                   confirmedConditionCodes={confirmedConditionCodes}
                   {...(workspace?.history
@@ -1994,84 +1857,13 @@ export function DoctorWorkspacePanel({
           {workspaceState === "ready" && workspace ? (
             <MedicationCandidatesPanel
               encounterId={workspace.currentEncounter.id}
+              onDraftApplied={() =>
+                setPrescriptionDraftEpoch((epoch) => epoch + 1)
+              }
             />
           ) : null}
 
-          {/* 卡片 2：AI 推荐用药方案（翡翠绿优雅调，1:1 还原设计图，动态支持单项/批量置入） */}
-          <div className="v4-companion-card v4-companion-card--green">
-            <div className="v4-companion-card-header">
-              <div className="v4-companion-header-left">
-                <span className="v4-header-icon" aria-hidden="true">
-                  ✦
-                </span>
-                <h3>AI 推荐用药方案</h3>
-              </div>
-              <span className="v4-companion-kicker">
-                {demoAiRecommendationDisclaimer}
-              </span>
-            </div>
-            <div className="v4-companion-card-body">
-              <div className="v4-drug-rec-list">
-                <div className="v4-drug-rec-card">
-                  <div className="v4-drug-rec-info">
-                    <strong>头孢克肟胶囊 0.1g*6粒</strong>
-                    <small>0.1g BID 3天 · 门诊在库充足 (24盒)</small>
-                  </div>
-                  <button
-                    className="v4-btn-add-mini"
-                    onClick={() =>
-                      handleAddAiDrug({
-                        id: `rx-ai-1-${Date.now()}`,
-                        name: "头孢克肟胶囊 0.1g*6粒",
-                        dose: "0.1g",
-                        route: "口服",
-                        frequency: "BID (一日2次)",
-                        duration: "3 天",
-                        quantity: "1 盒",
-                        price: 28.5,
-                        source: "ai",
-                      })
-                    }
-                    type="button"
-                  >
-                    [ + ]
-                  </button>
-                </div>
-                <div className="v4-drug-rec-card">
-                  <div className="v4-drug-rec-info">
-                    <strong>蒲地蓝消炎口服液 10ml*10支</strong>
-                    <small>10ml TID 3天 · 门诊在库充足 (48盒)</small>
-                  </div>
-                  <button
-                    className="v4-btn-add-mini"
-                    onClick={() =>
-                      handleAddAiDrug({
-                        id: `rx-ai-2-${Date.now()}`,
-                        name: "蒲地蓝消炎口服液 10ml*10支",
-                        dose: "10ml",
-                        route: "口服",
-                        frequency: "TID (一日3次)",
-                        duration: "3 天",
-                        quantity: "1 盒",
-                        price: 18.0,
-                        source: "ai",
-                      })
-                    }
-                    type="button"
-                  >
-                    [ + ]
-                  </button>
-                </div>
-              </div>
-              <button
-                className="v4-btn-insert-green"
-                onClick={handleImportAllAiDrugs}
-                type="button"
-              >
-                ■ 一键置入处方 (注入左下方)
-              </button>
-            </div>
-          </div>
+          <AcupunctureRecordUnavailableCard />
 
           {/* 卡片 3：慢病档案与历史处方（暖琥珀质感调，1:1 还原设计图，动态绑定临床事实与历史就诊） */}
           <div className="v4-companion-card v4-companion-card--amber">
@@ -2239,7 +2031,7 @@ export function DoctorWorkspacePanel({
               className="v4-status-dot-pulse v4-pulse--green"
               aria-hidden="true"
             />
-            处方综合大检查：三大维度全项合规通过 · 允许结算流转
+            {visitSafety.overallLabel}
           </span>
           <span className="v4-dock-sep" aria-hidden="true">
             |

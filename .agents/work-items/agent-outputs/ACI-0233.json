@@ -1,0 +1,19 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0233",
+  "implementation_principal": "cursor@host",
+  "status": "AWAITING_VALIDATION",
+  "candidate_summary": "WP-3.3 frontend replacement software slice: L4 companion card replaces hardcoded 头孢克肟/蒲地蓝; VisitSafetyCheckPanel renders real summary; TCM_FORMULA labeled; acupuncture unavailable card. Not 已通过, not PRODUCTION-READY.",
+  "base_sha": "6de58b81b81293d6c35dc6be4a1173f6dc287db8",
+  "code_sha": "6de58b81b81293d6c35dc6be4a1173f6dc287db8",
+  "changed_paths": [
+    "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+    "apps/doctor-web/src/workspace/MedicationCandidatesPanel.tsx",
+    "docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md"
+  ],
+  "verification_commands": [
+    "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run src/workspace/MedicationCandidatesPanel.test.tsx src/workspace/VisitSafetyCheckPanel.test.tsx",
+    "corepack pnpm --filter @ai-clinic/doctor-web exec tsc --noEmit"
+  ],
+  "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

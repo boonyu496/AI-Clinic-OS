@@ -4766,3 +4766,20 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：中药包未会签；`clinic.p0.cross-check` 未授权；WP-3.1 真库/E2E 与合入仍缺；L4 审计/run 为进程内内存适配器。实施者不得验收自己的候选。
 - 下一步明确动作：非 cursor@host 对冻结 SHA 按计划负例独立复核；不得自签、merge、push、deploy。
 - 建议技能：handoff、独立复核七步法。
+
+## 2026-09-17 19:52 GMT+8 — cursor@host — ACI-0233 WP-3.3 前端替换软件切片（AWAITING_VALIDATION）
+
+- 执行 AI 身份：cursor@host
+- 更新时间与状态：2026-09-17 19:52 GMT+8；工单 ACI-0233 为 AWAITING_VALIDATION。证据等级最多 TESTED。不是独立复核，不是 INTEGRATION-VERIFIED / E2E-VERIFIED / PRODUCTION-READY。未 merge/push/deploy。
+- 任务目标：所有者指令「继续执行3.3」后，在隔离候选 `candidate/knowledge-phase3-wp33`（基线 WP-3.2 tip `6de58b8`）替换硬编码推荐假数据。
+- 完成结果：医生工作台绿色伴随卡改为显式请求 L4 用药候选；移除头孢克肟/蒲地蓝演示推荐与假处方种子；`VisitSafetyCheckPanel` 与吸底栏渲染真实 summary，不再宣称终审通过或伪造库存充足；方剂候选可区分且不得当作 L4 安全通过；针灸展示诚实不可用，不建第二套临床表。冻结 SHA 见后续 governance pin。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0233.json`。
+- 实际执行的检查及结果：
+  - doctor-web MedicationCandidatesPanel / VisitSafetyCheckPanel / visit-v4-status 10 PASS。
+  - doctor-web `tsc --noEmit` PASS。
+  - `validate:work-items` / `validate:handoffs` PASS。
+  - 未运行：全量 pnpm verify、真库、浏览器 E2E、push/deploy。UI 未做浏览器走查，以面板单测替代。
+- 数据归属/权限/审计/临床安全影响：点选仍只写处方草稿，不签方。L4 不得标已通过。库存不参与临床建议。针灸正式操作仍属 Medplum Procedure。
+- 阻塞或剩余风险：中药包未会签；跨药种规则包未授权；WP-3.1/3.2 人类门禁合入仍缺；视觉处方表仍是 Figma 外壳；针灸写路径未做。实施者不得验收自己的候选。
+- 下一步明确动作：非 cursor@host 对冻结 SHA 独立复核；不得自签、merge、push、deploy。
+- 建议技能：handoff、独立复核七步法。
