@@ -102,7 +102,7 @@
     {
       "kind": "spec",
       "uri": "repo://docs/06-KNOWLEDGE-ARCHITECTURE.md",
-      "integrity_sha256": "0206d120eee8550ab01b8dab08de49360f9c7b62e0707a4e3626a53d2291de81",
+      "integrity_sha256": "032872220856302e2f1d6241d01df829b8285faddd0f99a9ef9944e9f3b8be70",
       "classification": "NO_PATIENT_DATA"
     },
     {
@@ -133,5 +133,5 @@
     "ADR-035 仍为 Proposed，无 L4 路由"
   ],
   "fallback": "导入失败时保持手工开方路径可用，不得把 DRAFT 知识当作已审核安全通过。",
-  "integrity_sha256": "29e458fb55238950b41c0b8f9c9501703abb752527a73dfdb60dad7a4b5caee3"
+  "integrity_sha256": "7390142acf027792063288b35bef9dafc73d7b8a97b83bfa1ec491c88e48f9a6"
 }

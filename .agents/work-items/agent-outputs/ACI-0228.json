@@ -3,9 +3,9 @@
   "work_item_id": "ACI-0228",
   "implementation_principal": "cursor@host",
   "status": "AWAITING_VALIDATION",
-  "candidate_summary": "R4 remediation of 967b79c: explicit NEDL product links, persist-time fixture catalog integrity, and success-path output protection. Not 794 official rows, not live NMPA, not GitHub clone, not L4.",
+  "candidate_summary": "R5 remediation of c0376ba: success replace and failure cleanup require a canonical generated payload with valid identity drug rows, not four copyable marker fields. Not 794 official rows, not live NMPA, not GitHub clone, not L4.",
   "base_sha": "e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12",
-  "previous_candidate_sha": "967b79c6c03ffdc8e1e96702737943dd226e2539",
+  "previous_candidate_sha": "c0376ba72df5b049b8032b39098767d7daeffe38",
   "changed_paths": [
     ".agents/work-items/ACI-0228.json",
     ".agents/work-items/agent-outputs/ACI-0228.json",
@@ -13,21 +13,17 @@
     ".agents/work-items/handoffs/HANDOFF-INDEX.md",
     ".agents/work-items/task-requests/ACI-0228.json",
     "docs/06-KNOWLEDGE-ARCHITECTURE.md",
-    "services/integration/src/domain/knowledge-western-import-entry.test.ts",
-    "services/integration/src/domain/knowledge-western-import-entry.ts",
-    "services/integration/src/domain/knowledge-western-ingestion.ts",
     "tools/knowledge-ingestion/README.md",
-    "tools/knowledge-ingestion/fixtures/wp21-import-allowlist.json",
     "tools/knowledge-ingestion/scripts/import_western_reference.py",
     "tools/knowledge-ingestion/scripts/test_ingestion_scaffold.py"
   ],
   "verification_commands": [
     "python tools/knowledge-ingestion/scripts/test_ingestion_scaffold.py",
     "eslint WP-2.1 TypeScript files",
-    "prettier --write WP-2.1 md/json/ts",
+    "prettier --write WP-2.1 md/json",
     "vitest run knowledge-western-* and stage-western-knowledge tests",
     "vitest run (integration full suite)",
     "tsc --noEmit"
   ],
-  "integrity_sha256": "8c2b691fd4f4416b595815e509a2ee5baac2adc4c24a2664bac2dc8afcd8c57f"
+  "integrity_sha256": "5149b09df4185793eaa8acbd2b203e8c6e6cf1e0febe6ffbded62f62d3ddfbb7"
 }

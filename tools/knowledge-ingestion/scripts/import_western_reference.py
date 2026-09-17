@@ -28,6 +28,7 @@ DEFAULT_YUANYANYAO = ROOT / "fixtures" / "yuanyanyao-sample.json"
 DEFAULT_OUTPUT = ROOT / "data" / "processed" / "western-reference-draft.json"
 ALLOWLIST_PATH = ROOT / "fixtures" / "wp21-import-allowlist.json"
 ALLOWED_DRUG_TYPES = {"WESTERN", "TCM_PATENT"}
+GENERATED_DATA_SOURCES = {"NEDL_SYNTHETIC", "NEDL_NMPA_MERGED_FIXTURE"}
 IDENTITY_PROSE_KEYS = ("indications", "labelProse", "functions", "originalText")
 CROSS_IDENTITY_FIELDS = ("approvalNumber", "dosageForm", "strength")
 WP21_DRUG_NAMESPACE = uuid.UUID("3d1c6f2a-0b71-5e4a-9f33-7c8e2a91d014")
@@ -313,6 +314,55 @@ def merge_rows(
     return rows
 
 
+def is_canonical_generated_item(item: object) -> bool:
+    if not isinstance(item, dict):
+        return False
+    generic_name = str(item.get("genericName") or "").strip()
+    nedl_code = str(item.get("nedlCode") or "").strip()
+    drug_type = str(item.get("drugType") or "").strip()
+    data_source = str(item.get("dataSource") or "").strip()
+    if not generic_name or not nedl_code:
+        return False
+    if drug_type not in ALLOWED_DRUG_TYPES:
+        return False
+    if data_source not in GENERATED_DATA_SOURCES:
+        return False
+    if item.get("reviewStatus") != "DRAFT":
+        return False
+    if item.get("licenseKind") != "SYNTHETIC_TEST_ONLY":
+        return False
+    try:
+        identity = uuid.UUID(str(item.get("sourceIdentityId") or ""))
+    except (ValueError, TypeError):
+        return False
+    return identity == uuid.UUID(stable_source_identity_id(nedl_code))
+
+
+def is_canonical_generated_payload(payload: object) -> bool:
+    if not isinstance(payload, dict):
+        return False
+    if payload.get("generatedBy") != GENERATED_BY:
+        return False
+    if payload.get("persistStatus") != "NOT_PERSISTED":
+        return False
+    if payload.get("licenseKind") != "SYNTHETIC_TEST_ONLY":
+        return False
+    if payload.get("datasetId") != "nedl-2026-synthetic":
+        return False
+    if payload.get("sourceKind") != "SYNTHETIC_TEST_ONLY":
+        return False
+    if payload.get("reviewStatus") != "DRAFT":
+        return False
+    if payload.get("releaseStatus") != "STAGED":
+        return False
+    if payload.get("isPatientRecord") is not False:
+        return False
+    items = payload.get("items")
+    if not isinstance(items, list) or not items:
+        return False
+    return all(is_canonical_generated_item(item) for item in items)
+
+
 def is_confirmed_generated_artifact(path: Path) -> bool:
     if not path.is_file():
         return False
@@ -320,13 +370,7 @@ def is_confirmed_generated_artifact(path: Path) -> bool:
         payload = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError, UnicodeDecodeError):
         return False
-    return (
-        isinstance(payload, dict)
-        and payload.get("generatedBy") == GENERATED_BY
-        and payload.get("persistStatus") == "NOT_PERSISTED"
-        and payload.get("licenseKind") == "SYNTHETIC_TEST_ONLY"
-        and payload.get("datasetId") == "nedl-2026-synthetic"
-    )
+    return is_canonical_generated_payload(payload)
 
 
 def discard_stale_generated_output(path: Path) -> None:

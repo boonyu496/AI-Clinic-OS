@@ -67,9 +67,10 @@ yuanyanyao identity fixtures only through `productLinks` in
 identity. Persist accepts only catalog rows from that allowlist, not a
 self-filled `generatedBy` label. Persist row IDs are assigned per
 tenant/clinic/release. Duplicate NEDL codes, cross-source mapped-product
-conflicts, and `TCM_HERB` fail closed. Failure only deletes a confirmed
-generated artifact; success refuses to overwrite a non-generated `--output`
-path and uses a unique temp file. Persist is
+conflicts, and `TCM_HERB` fail closed. Failure only deletes a canonical
+generated artifact whose `items` are valid WP-2.1 identity rows; four copied
+marker fields are not enough. Success refuses to overwrite any other
+`--output` and uses a unique temp file. Persist is
 `services/integration/src/database/stage-western-knowledge.ts`, which calls
 `importWesternKnowledgeFixtures` using the WP-2.1 allowlisted importer identity
 (not CLI roles) and writes release + drugs + success audit in one transaction. Live NEDL PDF, live

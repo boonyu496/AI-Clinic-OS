@@ -13,6 +13,54 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
+GENERATED_BY = "tools/knowledge-ingestion/scripts/import_western_reference.py"
+WP21_DRUG_NAMESPACE = uuid.UUID("3d1c6f2a-0b71-5e4a-9f33-7c8e2a91d014")
+
+
+def source_identity_id(nedl_code: str) -> str:
+    return str(uuid.uuid5(WP21_DRUG_NAMESPACE, f"nedl:{nedl_code}"))
+
+
+def canonical_generated_payload(
+    generic_name: str = "陈旧合成西药",
+    nedl_code: str = "SYN-STALE",
+) -> dict:
+    return {
+        "datasetId": "nedl-2026-synthetic",
+        "sourceKind": "SYNTHETIC_TEST_ONLY",
+        "licenseKind": "SYNTHETIC_TEST_ONLY",
+        "reviewStatus": "DRAFT",
+        "releaseStatus": "STAGED",
+        "persistStatus": "NOT_PERSISTED",
+        "generatedBy": GENERATED_BY,
+        "isPatientRecord": False,
+        "note": "stale generated artifact",
+        "items": [
+            {
+                "sourceIdentityId": source_identity_id(nedl_code),
+                "drugType": "WESTERN",
+                "genericName": generic_name,
+                "nedlCode": nedl_code,
+                "dataSource": "NEDL_SYNTHETIC",
+                "reviewStatus": "DRAFT",
+                "licenseKind": "SYNTHETIC_TEST_ONLY",
+            }
+        ],
+    }
+
+
+def four_marker_foreign_bytes() -> bytes:
+    return json.dumps(
+        {
+            "generatedBy": GENERATED_BY,
+            "persistStatus": "NOT_PERSISTED",
+            "licenseKind": "SYNTHETIC_TEST_ONLY",
+            "datasetId": "nedl-2026-synthetic",
+            "items": [{"ownerNote": "KEEP"}],
+        },
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).encode("utf-8")
 
 
 class IngestionScaffoldTests(unittest.TestCase):
@@ -100,15 +148,7 @@ class IngestionScaffoldTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             generated = Path(tmp) / "out.json"
             generated.write_text(
-                json.dumps(
-                    {
-                        "generatedBy": "tools/knowledge-ingestion/scripts/import_western_reference.py",
-                        "persistStatus": "NOT_PERSISTED",
-                        "licenseKind": "SYNTHETIC_TEST_ONLY",
-                        "datasetId": "nedl-2026-synthetic",
-                        "items": [{"genericName": "stale"}],
-                    }
-                ),
+                json.dumps(canonical_generated_payload()),
                 encoding="utf-8",
             )
             foreign = Path(tmp) / "notes.json"
@@ -129,15 +169,7 @@ class IngestionScaffoldTests(unittest.TestCase):
                 self.assertIn("Refusing live", completed.stderr)
                 self.assertFalse(generated.exists(), flag)
                 generated.write_text(
-                    json.dumps(
-                        {
-                            "generatedBy": "tools/knowledge-ingestion/scripts/import_western_reference.py",
-                            "persistStatus": "NOT_PERSISTED",
-                            "licenseKind": "SYNTHETIC_TEST_ONLY",
-                            "datasetId": "nedl-2026-synthetic",
-                            "items": [{"genericName": "stale"}],
-                        }
-                    ),
+                    json.dumps(canonical_generated_payload()),
                     encoding="utf-8",
                 )
             completed = subprocess.run(
@@ -512,6 +544,77 @@ class IngestionScaffoldTests(unittest.TestCase):
             self.assertEqual(stale_tmp.read_text(encoding="utf-8"), "KEEP-TMP")
             self.assertIn("wrote", completed.stdout)
 
+    def test_western_marker_only_foreign_output_keeps_original_bytes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "notes.json"
+            original = four_marker_foreign_bytes()
+            herb = Path(tmp) / "nedl.json"
+            herb.write_text(
+                json.dumps(
+                    {
+                        "licenseKind": "SYNTHETIC_TEST_ONLY",
+                        "datasetId": "nedl-2026-synthetic",
+                        "items": [
+                            {
+                                "nedlCode": "SYN-H",
+                                "genericName": "合成示范饮片",
+                                "drugType": "TCM_HERB",
+                            }
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            bad_json = Path(tmp) / "bad.json"
+            bad_json.write_text("{not-json", encoding="utf-8")
+            missing = Path(tmp) / "missing.json"
+            cases = [
+                [],
+                ["--live-nmpa"],
+                ["--nedl", str(herb)],
+                ["--nedl", str(bad_json)],
+                ["--nedl", str(missing)],
+            ]
+            for extra in cases:
+                output.write_bytes(original)
+                completed = subprocess.run(
+                    [
+                        sys.executable,
+                        str(SCRIPTS / "import_western_reference.py"),
+                        *extra,
+                        "--output",
+                        str(output),
+                    ],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(completed.returncode, 2, extra)
+                self.assertEqual(output.read_bytes(), original, extra)
+
+    def test_western_success_replaces_canonical_generated_artifact(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "out.json"
+            output.write_text(
+                json.dumps(canonical_generated_payload()),
+                encoding="utf-8",
+            )
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "import_western_reference.py"),
+                    "--output",
+                    str(output),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            payload = json.loads(output.read_text(encoding="utf-8"))
+            names = {item["genericName"] for item in payload["items"]}
+            self.assertEqual(names, {"合成示范西药", "合成示范中成药"})
+            self.assertIn("wrote", completed.stdout)
+
     def test_western_duplicate_nedl_code_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             nedl = Path(tmp) / "nedl.json"
@@ -558,13 +661,7 @@ class IngestionScaffoldTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             generated = Path(tmp) / "generated.json"
             foreign = Path(tmp) / "foreign.json"
-            marker = {
-                "generatedBy": "tools/knowledge-ingestion/scripts/import_western_reference.py",
-                "persistStatus": "NOT_PERSISTED",
-                "licenseKind": "SYNTHETIC_TEST_ONLY",
-                "datasetId": "nedl-2026-synthetic",
-                "items": [{"genericName": "stale"}],
-            }
+            marker = canonical_generated_payload()
             generated.write_text(json.dumps(marker), encoding="utf-8")
             foreign.write_text(json.dumps({"notes": "keep me"}), encoding="utf-8")
             herb = Path(tmp) / "nedl.json"
