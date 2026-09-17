@@ -12,8 +12,11 @@ release/tenant/clinic because 0048 drug.id is a global primary key.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
 import sys
+import tempfile
 import uuid
 from collections import defaultdict
 from pathlib import Path
@@ -23,6 +26,7 @@ DEFAULT_NEDL = ROOT / "fixtures" / "nedl-sample.json"
 DEFAULT_NMPA = ROOT / "fixtures" / "nmpa-public-sample.json"
 DEFAULT_YUANYANYAO = ROOT / "fixtures" / "yuanyanyao-sample.json"
 DEFAULT_OUTPUT = ROOT / "data" / "processed" / "western-reference-draft.json"
+ALLOWLIST_PATH = ROOT / "fixtures" / "wp21-import-allowlist.json"
 ALLOWED_DRUG_TYPES = {"WESTERN", "TCM_PATENT"}
 IDENTITY_PROSE_KEYS = ("indications", "labelProse", "functions", "originalText")
 CROSS_IDENTITY_FIELDS = ("approvalNumber", "dosageForm", "strength")
@@ -46,6 +50,57 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--live-nmpa", action="store_true")
     parser.add_argument("--clone-yuanyanyao", action="store_true")
     return parser.parse_args()
+
+
+def load_allowlist() -> dict:
+    return json.loads(ALLOWLIST_PATH.read_text(encoding="utf-8"))
+
+
+def product_links_by_nedl(allowlist: dict) -> dict[str, dict]:
+    links = {}
+    for link in allowlist.get("productLinks") or []:
+        code = str(link.get("nedlCode") or "").strip()
+        if not code:
+            raise MergeError("KNOWLEDGE_ROW_INVALID", "product link missing nedlCode")
+        links[code] = link
+    return links
+
+
+def maybe_verify_pinned_fixture(path: Path, key: str, allowlist: dict) -> None:
+    pinned = ((allowlist.get("fixtures") or {}).get(key) or {})
+    pinned_file = str(pinned.get("file") or "").strip()
+    pinned_hash = str(pinned.get("sha256") or "").strip()
+    if not pinned_file or not pinned_hash:
+        raise MergeError("KNOWLEDGE_ROW_INVALID", f"allowlist missing pinned {key} fixture")
+    default_path = (ROOT / "fixtures" / pinned_file).resolve()
+    if path.resolve() != default_path:
+        return
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if digest != pinned_hash:
+        raise MergeError(
+            "KNOWLEDGE_ROW_INVALID",
+            f"{path} is not the pinned WP-2.1 {key} fixture",
+        )
+
+
+def linked_sidecar(
+    candidate: dict | None,
+    mapped_approval: str,
+    source: str,
+    name: str,
+) -> dict | None:
+    if not candidate or not mapped_approval:
+        return None
+    approval = str(candidate.get("approvalNumber") or "").strip()
+    if approval == mapped_approval:
+        return candidate
+    if approval:
+        raise MergeError(
+            "KNOWLEDGE_AMBIGUOUS_IDENTITY",
+            f"{source} approval {approval} is not the mapped product "
+            f"{mapped_approval} for {name}",
+        )
+    return None
 
 
 def load_fixture(path: Path) -> dict:
@@ -83,15 +138,6 @@ def conflict_identity_fields(
                 f"{left_source}/{right_source} {field} conflict for {name}: "
                 f"{left_value} vs {right_value}",
             )
-
-
-def has_confirmed_identity_overlap(left: dict, right: dict) -> bool:
-    for field in CROSS_IDENTITY_FIELDS:
-        left_value = str(left.get(field) or "").strip()
-        right_value = str(right.get(field) or "").strip()
-        if left_value and right_value and left_value == right_value:
-            return True
-    return False
 
 
 def identity_tuple(item: dict) -> tuple[str, str, str]:
@@ -169,7 +215,13 @@ def same_name_row(
     return matches[0]
 
 
-def merge_rows(nedl: dict, nmpa: dict, yuanyanyao: dict) -> list[dict]:
+def merge_rows(
+    nedl: dict,
+    nmpa: dict,
+    yuanyanyao: dict,
+    product_links: dict[str, dict] | None = None,
+) -> list[dict]:
+    links = product_links if product_links is not None else product_links_by_nedl(load_allowlist())
     nedl_items = list(nedl.get("items") or [])
     assert_unique_nedl_codes(nedl_items)
     nedl_by_name = group_by_generic_name(nedl_items, "NEDL")
@@ -194,6 +246,12 @@ def merge_rows(nedl: dict, nmpa: dict, yuanyanyao: dict) -> list[dict]:
         nedl_code = str(item.get("nedlCode") or "").strip()
         if not nedl_code:
             raise MergeError("KNOWLEDGE_ROW_INVALID", f"NEDL row {name} missing nedlCode")
+        link = links.get(nedl_code)
+        if link and str(link.get("genericName") or "").strip() not in {"", name}:
+            raise MergeError(
+                "KNOWLEDGE_AMBIGUOUS_IDENTITY",
+                f"product link genericName {link.get('genericName')} does not match NEDL {name}",
+            )
         nmpa_candidate = same_name_row(nmpa_by_name, name, "NMPA")
         yyy_candidate = same_name_row(yyy_by_name, name, "yuanyanyao")
         if nmpa_candidate:
@@ -208,18 +266,21 @@ def merge_rows(nedl: dict, nmpa: dict, yuanyanyao: dict) -> list[dict]:
                 "yuanyanyao",
                 name,
             )
-        nmpa_row = (
-            nmpa_candidate
-            if nmpa_candidate and has_confirmed_identity_overlap(item, nmpa_candidate)
-            else None
-        )
-        yyy_anchors = [item] + ([nmpa_row] if nmpa_row else [])
-        yyy_row = (
-            yyy_candidate
-            if yyy_candidate
-            and any(has_confirmed_identity_overlap(anchor, yyy_candidate) for anchor in yyy_anchors)
-            else None
-        )
+        nmpa_row = None
+        yyy_row = None
+        if link:
+            nmpa_row = linked_sidecar(
+                nmpa_candidate,
+                str(link.get("nmpaApprovalNumber") or "").strip(),
+                "NMPA",
+                name,
+            )
+            yyy_row = linked_sidecar(
+                yyy_candidate,
+                str(link.get("yuanyanyaoApprovalNumber") or "").strip(),
+                "yuanyanyao",
+                name,
+            )
         sources = ["NEDL_SYNTHETIC"]
         if nmpa_row:
             sources.append("NMPA_PUBLIC_QUERY_FIXTURE")
@@ -274,13 +335,28 @@ def discard_stale_generated_output(path: Path) -> None:
 
 
 def write_payload_atomically(path: Path, payload: dict) -> None:
+    if path.exists() and not is_confirmed_generated_artifact(path):
+        raise MergeError(
+            "KNOWLEDGE_ROW_INVALID",
+            f"refusing to overwrite non-generated output {path}",
+        )
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(f"{path.name}.wp21-tmp")
-    tmp.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
+    fd, tmp_name = tempfile.mkstemp(
+        prefix=f".{path.name}.",
+        suffix=".wp21-tmp",
+        dir=str(path.parent),
     )
-    tmp.replace(path)
+    tmp = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+        os.replace(tmp, path)
+    except Exception:
+        try:
+            tmp.unlink(missing_ok=True)
+        except OSError:
+            pass
+        raise
 
 
 def fail_run(output: Path, code: str, message: str) -> int:
@@ -298,29 +374,38 @@ def main() -> int:
             "Refusing live NEDL PDF, live NMPA product extract, or GitHub clone in WP-2.1.",
         )
     try:
+        allowlist = load_allowlist()
+        maybe_verify_pinned_fixture(args.nedl, "nedl", allowlist)
+        maybe_verify_pinned_fixture(args.nmpa, "nmpa", allowlist)
+        maybe_verify_pinned_fixture(args.yuanyanyao, "yuanyanyao", allowlist)
         nedl = load_fixture(args.nedl)
         nmpa = load_fixture(args.nmpa)
         yuanyanyao = load_fixture(args.yuanyanyao)
-        rows = merge_rows(nedl, nmpa, yuanyanyao)
+        rows = merge_rows(
+            nedl,
+            nmpa,
+            yuanyanyao,
+            product_links_by_nedl(allowlist),
+        )
+        payload = {
+            "datasetId": nedl.get("datasetId", "nedl-2026-synthetic"),
+            "sourceKind": "SYNTHETIC_TEST_ONLY",
+            "licenseKind": "SYNTHETIC_TEST_ONLY",
+            "reviewStatus": "DRAFT",
+            "releaseStatus": "STAGED",
+            "persistStatus": "NOT_PERSISTED",
+            "generatedBy": GENERATED_BY,
+            "isPatientRecord": False,
+            "note": "Identity fields only. Persist via Integration import entry. Not 794 official NEDL rows. sourceIdentityId is NEDL identity, not the 0048 row primary key.",
+            "items": rows,
+        }
+        write_payload_atomically(args.output, payload)
     except MergeError as error:
         return fail_run(args.output, error.code, str(error))
     except FileNotFoundError as error:
         return fail_run(args.output, "KNOWLEDGE_ROW_INVALID", str(error))
     except (OSError, json.JSONDecodeError, UnicodeDecodeError) as error:
         return fail_run(args.output, "KNOWLEDGE_ROW_INVALID", str(error))
-    payload = {
-        "datasetId": nedl.get("datasetId", "nedl-2026-synthetic"),
-        "sourceKind": "SYNTHETIC_TEST_ONLY",
-        "licenseKind": "SYNTHETIC_TEST_ONLY",
-        "reviewStatus": "DRAFT",
-        "releaseStatus": "STAGED",
-        "persistStatus": "NOT_PERSISTED",
-        "generatedBy": GENERATED_BY,
-        "isPatientRecord": False,
-        "note": "Identity fields only. Persist via Integration import entry. Not 794 official NEDL rows. sourceIdentityId is NEDL identity, not the 0048 row primary key.",
-        "items": rows,
-    }
-    write_payload_atomically(args.output, payload)
     print(
         f"wrote {args.output} reviewStatus=DRAFT persistStatus=NOT_PERSISTED rows={len(rows)}"
     )

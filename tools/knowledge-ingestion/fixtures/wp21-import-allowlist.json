@@ -1,10 +1,32 @@
 {
   "schemaVersion": "wp21-v1",
-  "purpose": "Construction-time synthetic fixture importer identities for WP-2.1. Not clinical authorization, not IAM, and not a substitute for database credentials.",
+  "purpose": "Construction-time synthetic fixture importer identities and explicit NEDL→NMPA/yuanyanyao product links for WP-2.1. Not clinical authorization, not IAM, and not a substitute for database credentials.",
   "allowedTenantIds": ["ten_a"],
   "allowedClinicIds": ["cli_a", "cli_b"],
   "allowedActorIds": ["importer@host"],
   "allowedDatasetId": "nedl-2026-synthetic",
   "generatedBy": "tools/knowledge-ingestion/scripts/import_western_reference.py",
-  "note": "KNOWLEDGE_WP21_* process env must match this list. DATABASE_URL remains an independent least-privilege operator secret."
+  "fixtures": {
+    "nedl": {
+      "file": "nedl-sample.json",
+      "sha256": "8f1bce46229a33c131ca6a4a68e018b4a58cc7fa63864296a5e6f14aa23f0f59"
+    },
+    "nmpa": {
+      "file": "nmpa-public-sample.json",
+      "sha256": "01fa519f96dceb4e047851eda1e1eb5055ec7ed10cb3d0971a33c7df261288a4"
+    },
+    "yuanyanyao": {
+      "file": "yuanyanyao-sample.json",
+      "sha256": "6f421736f9f228764a9f00fe0032b8c384a1b1239138f1553478c252f197a6db"
+    }
+  },
+  "productLinks": [
+    {
+      "nedlCode": "SYN-001",
+      "genericName": "合成示范西药",
+      "nmpaApprovalNumber": "国药准字H00000000",
+      "yuanyanyaoApprovalNumber": "国药准字H00000000"
+    }
+  ],
+  "note": "KNOWLEDGE_WP21_* process env must match this list. DATABASE_URL remains an independent least-privilege operator secret. Name plus dosage form is not a product identity."
 }

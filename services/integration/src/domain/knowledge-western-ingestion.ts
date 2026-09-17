@@ -91,6 +91,87 @@ export const westernKnowledgeNedlAnchoredDataSources = [
   "NEDL_NMPA_MERGED_FIXTURE",
 ] as const;
 
+export interface WesternKnowledgeWp21CatalogRow {
+  nedlCode: string;
+  genericName: string;
+  drugType: string;
+  sourceIdentityId: string;
+  dataSource: (typeof westernKnowledgeNedlAnchoredDataSources)[number];
+  approvalNumber: string | null;
+  dosageForm: string | null;
+  strength: string | null;
+  manufacturer: string | null;
+  pinyin: string | null;
+}
+
+export const westernKnowledgeWp21Catalog: readonly WesternKnowledgeWp21CatalogRow[] =
+  [
+    {
+      nedlCode: "SYN-001",
+      genericName: "合成示范西药",
+      drugType: "WESTERN",
+      sourceIdentityId: "14a21d91-485b-531e-9988-5c37a0faa41b",
+      dataSource: "NEDL_NMPA_MERGED_FIXTURE",
+      approvalNumber: "国药准字H00000000",
+      dosageForm: "片剂",
+      strength: "0.25g",
+      manufacturer: "SYNTHETIC_TEST_ONLY",
+      pinyin: "hechengshifanxiyao",
+    },
+    {
+      nedlCode: "SYN-002",
+      genericName: "合成示范中成药",
+      drugType: "TCM_PATENT",
+      sourceIdentityId: "9b87ad87-27fd-50e4-870a-657146702897",
+      dataSource: "NEDL_SYNTHETIC",
+      approvalNumber: null,
+      dosageForm: "颗粒剂",
+      strength: null,
+      manufacturer: null,
+      pinyin: null,
+    },
+  ];
+
+export const westernKnowledgeWp21ProductLinks = [
+  {
+    nedlCode: "SYN-001",
+    genericName: "合成示范西药",
+    nmpaApprovalNumber: "国药准字H00000000",
+    yuanyanyaoApprovalNumber: "国药准字H00000000",
+  },
+] as const;
+
+function catalogField(value: string | null | undefined): string {
+  return value?.trim() ?? "";
+}
+
+export function findWesternKnowledgeWp21CatalogRow(input: {
+  nedlCode: string;
+  genericName: string;
+  drugType: string;
+  sourceIdentityId: string;
+  dataSource: string;
+  approvalNumber?: string | null;
+  dosageForm?: string | null;
+  strength?: string | null;
+  manufacturer?: string | null;
+  pinyin?: string | null;
+}): WesternKnowledgeWp21CatalogRow | undefined {
+  return westernKnowledgeWp21Catalog.find(
+    (row) =>
+      row.nedlCode === input.nedlCode &&
+      row.genericName === input.genericName &&
+      row.drugType === input.drugType &&
+      row.sourceIdentityId === input.sourceIdentityId &&
+      row.dataSource === input.dataSource &&
+      catalogField(row.approvalNumber) === catalogField(input.approvalNumber) &&
+      catalogField(row.dosageForm) === catalogField(input.dosageForm) &&
+      catalogField(row.strength) === catalogField(input.strength) &&
+      catalogField(row.manufacturer) === catalogField(input.manufacturer) &&
+      catalogField(row.pinyin) === catalogField(input.pinyin),
+  );
+}
+
 export const westernKnowledgeIngestionCopy = {
   notPatientRecord: "知识参考行不是患者病历，也不是 ERP 库存或正式处方。",
   draftOnly:

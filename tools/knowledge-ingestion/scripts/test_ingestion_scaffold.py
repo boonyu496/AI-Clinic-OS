@@ -399,6 +399,119 @@ class IngestionScaffoldTests(unittest.TestCase):
             self.assertIsNone(payload["items"][0].get("manufacturer"))
             self.assertIn("wrote", completed.stdout)
 
+    def test_western_same_form_different_approval_stays_unmerged(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            nedl = Path(tmp) / "nedl.json"
+            nmpa = Path(tmp) / "nmpa.json"
+            yyy = Path(tmp) / "yyy.json"
+            output = Path(tmp) / "out.json"
+            nedl.write_text(
+                json.dumps(
+                    {
+                        "licenseKind": "SYNTHETIC_TEST_ONLY",
+                        "datasetId": "nedl-2026-synthetic",
+                        "items": [
+                            {
+                                "nedlCode": "SYN-1",
+                                "genericName": "合成同名药",
+                                "drugType": "WESTERN",
+                                "dosageForm": "片剂",
+                            }
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            nmpa.write_text(
+                json.dumps(
+                    {
+                        "licenseKind": "SYNTHETIC_TEST_ONLY",
+                        "items": [
+                            {
+                                "genericName": "合成同名药",
+                                "dosageForm": "片剂",
+                                "approvalNumber": "国药准字HOTHER",
+                                "manufacturer": "另一个厂商",
+                            }
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            yyy.write_text(
+                json.dumps(
+                    {"licenseKind": "SYNTHETIC_TEST_ONLY", "items": []},
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "import_western_reference.py"),
+                    "--nedl",
+                    str(nedl),
+                    "--nmpa",
+                    str(nmpa),
+                    "--yuanyanyao",
+                    str(yyy),
+                    "--output",
+                    str(output),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            payload = json.loads(output.read_text(encoding="utf-8"))
+            row = payload["items"][0]
+            self.assertEqual(row["dataSource"], "NEDL_SYNTHETIC")
+            self.assertNotEqual(row.get("approvalNumber"), "国药准字HOTHER")
+            self.assertNotEqual(row.get("manufacturer"), "另一个厂商")
+            self.assertIn("wrote", completed.stdout)
+
+    def test_western_success_refuses_to_overwrite_non_generated_output(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "notes.json"
+            output.write_text("USER NOTES", encoding="utf-8")
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "import_western_reference.py"),
+                    "--output",
+                    str(output),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(completed.returncode, 2)
+            self.assertIn("KNOWLEDGE_ROW_INVALID", completed.stderr)
+            self.assertEqual(output.read_text(encoding="utf-8"), "USER NOTES")
+
+    def test_western_unique_temp_does_not_truncate_preexisting_tmp_name(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "out.json"
+            stale_tmp = Path(tmp) / "out.json.wp21-tmp"
+            stale_tmp.write_text("KEEP-TMP", encoding="utf-8")
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "import_western_reference.py"),
+                    "--output",
+                    str(output),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            payload = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(payload["generatedBy"], (
+                "tools/knowledge-ingestion/scripts/import_western_reference.py"
+            ))
+            self.assertEqual(stale_tmp.read_text(encoding="utf-8"), "KEEP-TMP")
+            self.assertIn("wrote", completed.stdout)
+
     def test_western_duplicate_nedl_code_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             nedl = Path(tmp) / "nedl.json"

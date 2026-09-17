@@ -3,6 +3,7 @@ import {
   KnowledgeContentHashConflictError,
   KnowledgeIdentityConflictError,
   KnowledgeImportPersistError,
+  findWesternKnowledgeWp21CatalogRow,
   isKnowledgeCatalogUuid,
   stableWesternKnowledgeDrugId,
   stageWesternKnowledgeRelease,
@@ -243,9 +244,15 @@ export function drugsFromMergedPayload(
       };
     }
     const sourceIdentityId = stableWesternKnowledgeDrugId(nedlCode);
-    const claimedIdentity =
-      asTrimmedString(item.sourceIdentityId) || asTrimmedString(item.id);
-    if (claimedIdentity && claimedIdentity !== sourceIdentityId) {
+    const claimedIdentity = asTrimmedString(item.sourceIdentityId);
+    if (!claimedIdentity) {
+      return {
+        ok: false,
+        code: "KNOWLEDGE_ROW_INVALID",
+        message: "导入行必须携带受控来源身份 sourceIdentityId。",
+      };
+    }
+    if (claimedIdentity !== sourceIdentityId) {
       return {
         ok: false,
         code: "KNOWLEDGE_ROW_INVALID",
@@ -293,6 +300,26 @@ export function drugsFromMergedPayload(
         ok: false,
         code: "KNOWLEDGE_COPYRIGHTED_PROSE_FORBIDDEN",
         message: "本切片只导入身份字段，不得写入说明书或版权正文。",
+      };
+    }
+    const catalogRow = findWesternKnowledgeWp21CatalogRow({
+      nedlCode,
+      genericName,
+      drugType,
+      sourceIdentityId,
+      dataSource,
+      approvalNumber: asTrimmedString(item.approvalNumber) || null,
+      dosageForm: asTrimmedString(item.dosageForm) || null,
+      strength: asTrimmedString(item.strength) || null,
+      manufacturer: asTrimmedString(item.manufacturer) || null,
+      pinyin: asTrimmedString(item.pinyin) || null,
+    });
+    if (!catalogRow) {
+      return {
+        ok: false,
+        code: "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
+        message:
+          "持久化入口只接受已登记合成夹具中的产品行，拒绝自填 generatedBy 的未登记药品。",
       };
     }
     drugs.push({
