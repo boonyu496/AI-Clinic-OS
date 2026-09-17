@@ -133,8 +133,9 @@
     "审核/发布审计失败不得改变批次状态",
     "ADR-035 仍为 Proposed，无 L4 路由；GET /v1/knowledge/sources 不投影 ACTIVE 参考行",
     "APPROVE 与 REJECT 必须写入可凭不可变审计独立还原的相反结论",
-    "COMMIT 回执丢失不得声称未改变批次状态，须只读核对或返回 OUTCOME_UNKNOWN"
+    "COMMIT 回执丢失不得声称未改变批次状态，须只读核对或返回 OUTCOME_UNKNOWN",
+    "Doctor Web 在 OUTCOME_UNKNOWN 或写后网络响应丢失时必须展示原 auditId、锁住新写入，确认未见提交或已对账前不得换新 UUID 盲重试"
   ],
   "fallback": "审核或发布失败时保持手工开方路径可用，不得把未审核知识当作已审核安全通过。",
-  "integrity_sha256": "f8e9bfa9301e1ad309a8200d5e6095bdd4d24df28c2f7b9bc96602b07ef444b9"
+  "integrity_sha256": "c7fc457bdbdb852d6a9f8d30a756ab9e13daa97627c5783f2002e47255b15db9"
 }

@@ -87,7 +87,7 @@ ACI-0215 临床药品与 ERP 商品映射确认/停用使用 `CLINICAL_DRUG_ERP_
 
 ACI-0218 `GET /v1/knowledge/sources` 是诊所范围知识出处只读。当前覆盖记为 `KNOWLEDGE_SOURCE_CATALOG_VIEWED` 文档缺口：尚未写入 append-only 查看事件。不得把该 GET 做成审计失败即阻断接诊的 fail-closed 路径。不得记录药典/指南正文、患者对象或来源全文。许可说明书读取仍走既有 `DISPENSE_LEAFLET_VIEW` 失败关闭。
 
-ACI-0230 知识参考批次审核/发布写入 `knowledge_ingestion_audit`：新写入成功分别为 `KNOWLEDGE_RELEASE_APPROVED`、`KNOWLEDGE_RELEASE_REJECTED` 与 `KNOWLEDGE_RELEASE_ACTIVATED`（0048/0049 历史 `KNOWLEDGE_RELEASE_REVIEWED` 仍合法，0050 起不再作为无结论成功事件使用）；失败为 `KNOWLEDGE_RELEASE_REVIEW_FAILED` 与 `KNOWLEDGE_RELEASE_ACTIVATE_FAILED`。事件记录 actor、role、tenant、clinic、release 标识、dataset、content hash、行数、correlation ID 与失败码；不得记录古籍原文、说明书正文或患者对象。明确审计插入失败必须 `503` fail-closed，且不得改变批次状态。`COMMIT` 已执行但回执丢失时返回 `KNOWLEDGE_REVIEW_OUTCOME_UNKNOWN` / `KNOWLEDGE_PUBLISH_OUTCOME_UNKNOWN`，用原 `auditId`/`releaseId` 只读核对，不得声称未改变，不得用同一 `auditId` 补失败事件。清单 GET 不是正式动作，不得因查看审计阻断接诊。
+ACI-0230 知识参考批次审核/发布写入 `knowledge_ingestion_audit`：新写入成功分别为 `KNOWLEDGE_RELEASE_APPROVED`、`KNOWLEDGE_RELEASE_REJECTED` 与 `KNOWLEDGE_RELEASE_ACTIVATED`（0048/0049 历史 `KNOWLEDGE_RELEASE_REVIEWED` 仍合法，0050 起不再作为无结论成功事件使用）；失败为 `KNOWLEDGE_RELEASE_REVIEW_FAILED` 与 `KNOWLEDGE_RELEASE_ACTIVATE_FAILED`。事件记录 actor、role、tenant、clinic、release 标识、dataset、content hash、行数、correlation ID 与失败码；不得记录古籍原文、说明书正文或患者对象。明确审计插入失败必须 `503` fail-closed，且不得改变批次状态。`COMMIT` 已执行但回执丢失时返回 `KNOWLEDGE_REVIEW_OUTCOME_UNKNOWN` / `KNOWLEDGE_PUBLISH_OUTCOME_UNKNOWN`，用原 `auditId`/`releaseId` 只读核对，不得声称未改变，不得用同一 `auditId` 补失败事件。Doctor Web 必须展示原操作 ID 并锁住新写入，不得在不明结果后换新键盲重试。清单 GET 不是正式动作，不得因查看审计阻断接诊。
 
 期初应收导入使用 `BILLING_OPENING_RECEIVABLE_IMPORT`。事件记录 actor、role、tenant、clinic、charge 标识、correlation ID 与操作结果；不得记录金额原文、来源系统自由文本以外的患者姓名或欠款明细。审计失败必须 `503` fail-closed，严禁返回成功导入结果。
 

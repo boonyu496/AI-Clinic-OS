@@ -8,6 +8,12 @@ import {
   type KnowledgeReleaseSummary,
 } from "../api/clinic-api";
 import { errorMessage } from "./ui-helpers";
+import {
+  isKnowledgeWriteOutcomeUnknown,
+  knowledgeWriteLanded,
+  knowledgeWriteUnknownMessage,
+  type KnowledgePendingWrite,
+} from "./knowledge-review-write";
 
 function lifecycleLabel(release: KnowledgeReleaseSummary): string {
   if (release.status === "ACTIVE") {
@@ -27,6 +33,8 @@ export function KnowledgeReviewPanel() {
   const [detail, setDetail] = useState<KnowledgeReleaseDetailView>();
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
+  const [pendingWrite, setPendingWrite] = useState<KnowledgePendingWrite>();
+  const [pendingNotSeen, setPendingNotSeen] = useState(false);
 
   async function refreshList() {
     const result = await listKnowledgeReleases();
@@ -56,7 +64,9 @@ export function KnowledgeReviewPanel() {
     try {
       const next = await getKnowledgeRelease(releaseId);
       setDetail(next);
-      setError(undefined);
+      if (!pendingWrite) {
+        setError(undefined);
+      }
     } catch (requestError) {
       setError(errorMessage(requestError));
     } finally {
@@ -64,31 +74,91 @@ export function KnowledgeReviewPanel() {
     }
   }
 
+  function captureUnknownWrite(
+    pending: KnowledgePendingWrite,
+    requestError: unknown,
+  ) {
+    setPendingWrite(pending);
+    setPendingNotSeen(false);
+    setError(
+      requestError instanceof Error &&
+        isKnowledgeWriteOutcomeUnknown(requestError)
+        ? knowledgeWriteUnknownMessage(pending.auditId)
+        : errorMessage(requestError),
+    );
+  }
+
   async function decide(decision: "APPROVE" | "REJECT") {
-    if (!detail) return;
+    if (!detail || pendingWrite) return;
+    const auditId = crypto.randomUUID();
     setBusy(true);
     try {
-      await reviewKnowledgeRelease(
-        detail.release.id,
-        decision,
-        crypto.randomUUID(),
-      );
+      await reviewKnowledgeRelease(detail.release.id, decision, auditId);
       await refreshList();
       await openRelease(detail.release.id);
     } catch (requestError) {
-      setError(errorMessage(requestError));
+      if (isKnowledgeWriteOutcomeUnknown(requestError)) {
+        captureUnknownWrite(
+          {
+            action: "REVIEW",
+            releaseId: detail.release.id,
+            auditId,
+            decision,
+          },
+          requestError,
+        );
+      } else {
+        setError(errorMessage(requestError));
+      }
     } finally {
       setBusy(false);
     }
   }
 
   async function publish() {
-    if (!detail) return;
+    if (!detail || pendingWrite) return;
+    const auditId = crypto.randomUUID();
     setBusy(true);
     try {
-      await publishKnowledgeRelease(detail.release.id, crypto.randomUUID());
+      await publishKnowledgeRelease(detail.release.id, auditId);
       await refreshList();
       await openRelease(detail.release.id);
+    } catch (requestError) {
+      if (isKnowledgeWriteOutcomeUnknown(requestError)) {
+        captureUnknownWrite(
+          {
+            action: "PUBLISH",
+            releaseId: detail.release.id,
+            auditId,
+          },
+          requestError,
+        );
+      } else {
+        setError(errorMessage(requestError));
+      }
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function reconcilePending() {
+    if (!pendingWrite) return;
+    setBusy(true);
+    try {
+      const next = await getKnowledgeRelease(pendingWrite.releaseId);
+      setDetail(next);
+      const listed = await listKnowledgeReleases();
+      setReleases(listed.releases);
+      if (knowledgeWriteLanded(pendingWrite, next.release)) {
+        setPendingWrite(undefined);
+        setPendingNotSeen(false);
+        setError(undefined);
+      } else {
+        setPendingNotSeen(true);
+        setError(
+          `只读核对仍未见操作 ID ${pendingWrite.auditId} 的提交。请人工处理；确认未见提交前不要换新操作 ID。手工病历和开方仍可用。`,
+        );
+      }
     } catch (requestError) {
       setError(errorMessage(requestError));
     } finally {
@@ -96,6 +166,17 @@ export function KnowledgeReviewPanel() {
     }
   }
 
+  function acknowledgeUnsubmitted() {
+    if (!pendingWrite || !pendingNotSeen) return;
+    const auditId = pendingWrite.auditId;
+    setPendingWrite(undefined);
+    setPendingNotSeen(false);
+    setError(
+      `已确认未见操作 ID ${auditId} 的提交，可以开始新的审核或发布。请自行留存该 ID 备查。`,
+    );
+  }
+
+  const writesLocked = Boolean(pendingWrite);
   const canReview =
     detail?.release.status === "STAGED" &&
     detail.release.reviewStatus === "DRAFT";
@@ -111,6 +192,29 @@ export function KnowledgeReviewPanel() {
         L4 用药候选。签署与发药仍走正式路径。
       </p>
       {error ? <p role="alert">{error}</p> : null}
+      {pendingWrite ? (
+        <p>
+          <button
+            type="button"
+            onClick={() => void reconcilePending()}
+            disabled={busy}
+          >
+            核对批次状态
+          </button>
+          {pendingNotSeen ? (
+            <>
+              {" "}
+              <button
+                type="button"
+                onClick={acknowledgeUnsubmitted}
+                disabled={busy}
+              >
+                确认未见提交后再操作
+              </button>
+            </>
+          ) : null}
+        </p>
+      ) : null}
       {!releases && !error ? (
         <p role="status">正在读取待审核知识批次…</p>
       ) : null}
@@ -150,21 +254,21 @@ export function KnowledgeReviewPanel() {
             <button
               type="button"
               onClick={() => void decide("APPROVE")}
-              disabled={busy || !canReview}
+              disabled={busy || writesLocked || !canReview}
             >
               审核通过
             </button>{" "}
             <button
               type="button"
               onClick={() => void decide("REJECT")}
-              disabled={busy || !canReview}
+              disabled={busy || writesLocked || !canReview}
             >
               审核拒绝
             </button>{" "}
             <button
               type="button"
               onClick={() => void publish()}
-              disabled={busy || !canPublish}
+              disabled={busy || writesLocked || !canPublish}
             >
               发布为本诊所参考
             </button>

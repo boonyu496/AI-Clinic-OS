@@ -3344,4 +3344,19 @@
 - 下一步明确动作：非实施者独立复核新 SHA。不得 merge/push/deploy。
 - 建议技能：handoff。
 
+## 2026-09-17 15:20 GMT+8｜cursor@host｜ACI-0230 r2 医生端原键保留与对账
+
+- 更新时间与状态：`AWAITING_VALIDATION`。不是独立验收、不是 ADR-035 接受、不是 L4、不是生产。
+- 任务目标：按 ACI-0230 第二轮 FAIL（`cd11fc1`）补医生端 UNKNOWN 恢复链路，并补齐 AgentOutput 含 `AI-HANDOFF.md`。
+- 完成结果：审核与发布在 `OUTCOME_UNKNOWN` 或写后网络响应丢失时保留并展示原操作 ID，锁住新写入；只读核对批次或人工确认未见提交后才允许新操作。明确审计失败仍可换新 ID。AgentOutput `changed_paths` 含 `AI-HANDOFF.md`。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0230.json`。
+- 实际执行的检查及结果（隔离树）：
+  - doctor-web KnowledgeReviewPanel 10 PASS；`tsc --noEmit` PASS
+  - 切片 ESLint/Prettier PASS
+  - 未跑全量 `pnpm verify`、真库、E2E、浏览器走查、部署
+- 数据归属/权限/审计/临床安全：知识参考层不是病历；诊所 ACTIVE 不是 L4。不明结果不得新键盲重试。
+- 阻塞或剩余风险：须非 cursor@host 按本提交 SHA 复核医生端负例。真 PostgreSQL 仍缺证。
+- 下一步明确动作：非实施者独立复核新 SHA。不得 merge/push/deploy。
+- 建议技能：handoff。
+
 
