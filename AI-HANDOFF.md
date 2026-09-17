@@ -4800,3 +4800,21 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：中药包未会签；跨药种规则包未授权；WP-3.1/3.2 人类门禁合入仍缺；隐藏 PrescriptionPanel 仍并存；针灸写路径未做。实施者不得验收自己的候选。
 - 下一步明确动作：非 cursor@host 对代码 SHA b2a6ed5ca92ac30b0af18b56c35f917d86db3691 独立复核；不得自签、merge、push、deploy。
 - 建议技能：handoff、独立复核七步法。
+
+## 2026-09-17 22:25 GMT+8 — cursor@host — ACI-0233 R2-1-R2-6 一次性返修（AWAITING_VALIDATION）
+
+- 执行 AI 身份：cursor@host
+- 更新时间与状态：2026-09-17 22:25 GMT+8；工单 ACI-0233 保持 AWAITING_VALIDATION。证据等级最多 TESTED。不是独立复核，不是 INTEGRATION-VERIFIED / E2E-VERIFIED / PRODUCTION-READY。未 merge/push/deploy。
+- 任务目标：按第二轮独立复核 FAIL R2-1–R2-6 在隔离候选一次性返修并冻结新 SHA。
+- 完成结果：最后一行删除失败关闭且不 PUT 空数组；删除结果不明显示待核实并用稳定操作键做 GET 核对；去掉假药品搜索，改为可见跳转处方签署；无已签处方不挂 Encounter 日期；BLOCKED/danger 去掉通过绿；局部修复 AI-HANDOFF 4769-4785 CRLF。代码冻结 SHA `fa4533761ca1403f24beed712e717326398f9171`。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0233.json`。
+- 实际执行的检查及结果：
+  - doctor-web 定向 8 文件 67 PASS。
+  - integration prescription+L4 4 文件 53 PASS。
+  - doctor-web / integration `tsc --noEmit` PASS。
+  - 切片 ESLint / Prettier PASS。
+  - 未运行：全量 pnpm verify、真库、浏览器 E2E、push/deploy。
+- 数据归属/权限/审计/临床安全影响：删除仍只写处方草稿，不签方。服务端 lines.min(1) 未放宽。AI 失败不阻断手工开方入口。
+- 阻塞或剩余风险：中药包未会签；隐藏 PrescriptionPanel 仍并存；未跑全套 doctor-web。实施者不得验收自己的候选。
+- 下一步明确动作：非 cursor@host 对冻结 SHA 按 R2-1–R2-6 独立复核；不得自签、merge、push、deploy。
+- 建议技能：handoff、独立复核七步法。

@@ -29,7 +29,8 @@
     "docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
     "apps/doctor-web/src/**",
     "services/integration/src/domain/medication-candidates.test.ts",
-    "services/integration/src/routes/medication-candidates.test.ts"
+    "services/integration/src/routes/medication-candidates.test.ts",
+    "services/integration/src/routes/prescriptions.test.ts"
   ],
   "forbidden_actions": [
     "禁止把 L4 候选标为已通过",
@@ -60,7 +61,7 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0233.json",
-    "integrity_sha256": "48d2a97e0108d3fee5b35777c7442ce91a826559da8e84830e3ec6c66159fec1"
+    "integrity_sha256": "13d0a8ab1de46c7d3c81d4292e3659c1029d7d4f5c0dfb700ed8e0a3e1293d04"
   },
-  "integrity_sha256": "84c6eb3a4c2feb77f337b3807ae2391933e1091c02a67387a16a67696ac4201c"
+  "integrity_sha256": "fe50387706695acc8c4bcce28dd2652b7033e78ca312a8cf89cde10a9997488e"
 }
