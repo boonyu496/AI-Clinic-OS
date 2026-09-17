@@ -1,0 +1,85 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-023003",
+  "work_item_id": "ACI-0230",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "a272c01a2c302615cd61d8e8d9dc886fccd813fd (parent cd11fc190c7e28ed39207e4fb61f67bdd588736a)",
+  "commands": [
+    "clean detached clone C:/Temp/clinic-aci0230-r3-a272c01, 11/11 changed_paths, diff --check, offline frozen install",
+    "Doctor Web KnowledgeReviewPanel test (10 tests), full Doctor Web test suite (33 files, 185 tests), typecheck, ESLint, Prettier",
+    "Integration targeted tests (6 files, 59 tests), typecheck, validate:work-items, validate:agent-governance",
+    "Round 3 independent adversarial probes: REJECT outcome unknown landing, reconcile network failure resiliency, 403 authorization non-locking",
+    "real PostgreSQL 0048/0049/0050 and full E2E"
+  ],
+  "results": [
+    {
+      "command": "clean detached clone C:/Temp/clinic-aci0230-r3-a272c01, 11/11 changed_paths, diff --check, offline frozen install",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0230-independent-review-r3.md",
+        "integrity_sha256": "430498896dc487771bfe2ad911622cb5bfb5335b1a2949c234e3b866bf06f3c5"
+      }
+    },
+    {
+      "command": "Doctor Web KnowledgeReviewPanel test (10 tests), full Doctor Web test suite (33 files, 185 tests), typecheck, ESLint, Prettier",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0230-independent-review-r3.md",
+        "integrity_sha256": "430498896dc487771bfe2ad911622cb5bfb5335b1a2949c234e3b866bf06f3c5"
+      }
+    },
+    {
+      "command": "Integration targeted tests (6 files, 59 tests), typecheck, validate:work-items, validate:agent-governance",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0230-independent-review-r3.md",
+        "integrity_sha256": "430498896dc487771bfe2ad911622cb5bfb5335b1a2949c234e3b866bf06f3c5"
+      }
+    },
+    {
+      "command": "Round 3 independent adversarial probes: REJECT outcome unknown landing, reconcile network failure resiliency, 403 authorization non-locking",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0230-independent-review-r3.md",
+        "integrity_sha256": "430498896dc487771bfe2ad911622cb5bfb5335b1a2949c234e3b866bf06f3c5"
+      }
+    },
+    {
+      "command": "real PostgreSQL 0048/0049/0050 and full E2E",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0230-independent-review-r3.md",
+        "integrity_sha256": "430498896dc487771bfe2ad911622cb5bfb5335b1a2949c234e3b866bf06f3c5"
+      }
+    }
+  ],
+  "coverage": [
+    "Doctor Web KnowledgeReviewPanel 10 tests: review/publish two-step lifecycle, OUTCOME_UNKNOWN auditId preservation, disabled retry, lost HTTP response handling, reconcile landing, unsubmitted human confirmation, explicit audit failure handling",
+    "Doctor Web full test suite: 33 files, 185 tests 100% PASS",
+    "Integration 6 targeted test files, 59 tests: review decisions (0050), COMMIT unknown outcome, transaction rollback/commit semantics, doctor role authorization",
+    "Independent adversarial probes: REJECT decision outcome unknown reconciliation, reconcile network error lock preservation, 403 actor rejection clean retry",
+    "AgentOutput changed_paths 11/11 match exact git diff including AI-HANDOFF.md"
+  ],
+  "unverified_items": [
+    "Real physical PostgreSQL 0048/0049/0050 migrations, physical commit-ack drop, PK conflicts and live concurrency",
+    "Physical multi-browser E2E against live Dex OIDC and live integration backend",
+    "Live clinical pilot, L4 medication recommendation, merge and production deployment"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0230-independent-review-r3.md",
+      "integrity_sha256": "430498896dc487771bfe2ad911622cb5bfb5335b1a2949c234e3b866bf06f3c5"
+    }
+  ],
+  "integrity_sha256": "e99427c25c4925f2ec4b458ad77291f596058ba8a51ddd47dcfbcb5c14325677"
+}

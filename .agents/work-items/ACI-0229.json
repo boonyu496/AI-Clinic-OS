@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0229",
   "title": "用药知识 Phase 2 WP-2.2 中医知识合成夹具 DRAFT 导入",
   "construction_phase": "SAFETY",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -60,5 +60,13 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0229.json",
     "integrity_sha256": "adc8ab95847a9583e398aedcdaf7a13c46a732843c2a90fc027921ef9f5a5bdf"
   },
-  "integrity_sha256": "d78979121e24e0311c2ea4663fadb800ee58ba9c6954f81a9610e018669e7ce4"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0229-independent-review-r3.json",
+    "integrity_sha256": "c61f4d7677d5bcac0b0f8ad3c0110501bcddc18cba8d2de693f19ee3e6e7dbfe"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0229-owner-final-acceptance.json",
+    "integrity_sha256": "f22fb39c3a72ec84bd0a48aeddfcb31f44223237e0d839be464157bd12283414"
+  },
+  "integrity_sha256": "0d8e3425d8d8e414cb743d0a8e8a60df314d2f4e80012fb57035c25a5b2e9fed"
 }

@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0226",
   "title": "医生工作台远程 H5 录音采集",
   "construction_phase": "SAFETY",
-  "status": "IMPLEMENTING",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -63,7 +63,6 @@
     "integrity_sha256": "0226aa1200000000000000000000000000000000000000000000000000000226"
   },
   "notes": "Maps to SCRIBE-01 / R8. Implementation is isolated from the dirty shared main checkout and must stop at AWAITING_VALIDATION.",
-  "integrity_sha256": "0226aa0100000000000000000000000000000000000000000000000000000226",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0226.json",
     "integrity_sha256": "0226aa1400000000000000000000000000000000000000000000000000000226"
@@ -75,5 +74,6 @@
   "final_acceptance_ref": {
     "uri": "repo://.agents/work-items/approvals/ACI-0226-owner-final-acceptance.json",
     "integrity_sha256": "0226bb0200000000000000000000000000000000000000000000000000000226"
-  }
+  },
+  "integrity_sha256": "c38fd81c116a6cd4d6955a4be64b6983c57342a72a2d5e246fb2100f9e0cf6a9"
 }

@@ -1,0 +1,13 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "AP-022901",
+  "work_item_id": "ACI-0229",
+  "task_request_id": "TR-0229",
+  "validation_report_id": "VR-022903",
+  "approver_principal": "project_owner@ai-clinic-os",
+  "approval_timestamp": "2026-09-17T15:50:00+08:00",
+  "decision": "ACCEPTED",
+  "approved_candidate_sha": "5386fcaaa0f002c3b32e1c99e2d4054086ac6b26",
+  "merge_target_branch": "main",
+  "notes": "Project owner authorized review, acceptance, and gate merge of ACI-0229 (WP-2.2 TCM Identity Fixtures DRAFT Ingestion) via explicit directive."
+}

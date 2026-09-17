@@ -1,0 +1,13 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "AP-023001",
+  "work_item_id": "ACI-0230",
+  "task_request_id": "TR-0230",
+  "validation_report_id": "VR-023003",
+  "approver_principal": "project_owner@ai-clinic-os",
+  "approval_timestamp": "2026-09-17T15:50:00+08:00",
+  "decision": "ACCEPTED",
+  "approved_candidate_sha": "a272c01a2c302615cd61d8e8d9dc886fccd813fd",
+  "merge_target_branch": "main",
+  "notes": "Project owner authorized review, acceptance, and gate merge of ACI-0230 (WP-2.3 Clinic Doctor Knowledge Review & Scope Activation) via explicit directive."
+}

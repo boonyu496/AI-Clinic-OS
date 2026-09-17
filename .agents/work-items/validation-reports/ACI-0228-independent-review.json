@@ -1,0 +1,102 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-022801",
+  "work_item_id": "ACI-0228",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "ee4e41169e91010f8139bae849f46678521a851f (parent 60ff8703d5aafd07d50c84afb74a81d4858c6424; base e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12)",
+  "commands": [
+    "detached exact SHA checkout and source call-site trace",
+    "offline frozen install and parent diff --check",
+    "targeted Integration Vitest 3 files/7 tests",
+    "Integration full Vitest 165 files/1096 tests",
+    "Integration typecheck, slice ESLint and Prettier",
+    "Python ingestion scaffold 6 tests and ambiguous-name/herb probe",
+    "check-work-items and check-handoffs"
+  ],
+  "results": [
+    {
+      "command": "detached exact SHA checkout and source call-site trace",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review.md",
+        "integrity_sha256": "2a3b5b71339b5123eb673ef74e04f7db34f86429ba17586975d4886a11bd888e"
+      }
+    },
+    {
+      "command": "offline frozen install and parent diff --check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review.md",
+        "integrity_sha256": "2a3b5b71339b5123eb673ef74e04f7db34f86429ba17586975d4886a11bd888e"
+      }
+    },
+    {
+      "command": "targeted Integration Vitest 3 files/7 tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review.md",
+        "integrity_sha256": "2a3b5b71339b5123eb673ef74e04f7db34f86429ba17586975d4886a11bd888e"
+      }
+    },
+    {
+      "command": "Integration full Vitest 165 files/1096 tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review.md",
+        "integrity_sha256": "2a3b5b71339b5123eb673ef74e04f7db34f86429ba17586975d4886a11bd888e"
+      }
+    },
+    {
+      "command": "Integration typecheck, slice ESLint and Prettier",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review.md",
+        "integrity_sha256": "2a3b5b71339b5123eb673ef74e04f7db34f86429ba17586975d4886a11bd888e"
+      }
+    },
+    {
+      "command": "Python ingestion scaffold 6 tests and ambiguous-name/herb probe",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review.md",
+        "integrity_sha256": "2a3b5b71339b5123eb673ef74e04f7db34f86429ba17586975d4886a11bd888e"
+      }
+    },
+    {
+      "command": "check-work-items and check-handoffs",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review.md",
+        "integrity_sha256": "2a3b5b71339b5123eb673ef74e04f7db34f86429ba17586975d4886a11bd888e"
+      }
+    }
+  ],
+  "coverage": [
+    "C1 no executable fixture-to-database path",
+    "C2 non-atomic release/drug/audit persistence",
+    "C3 ambiguous same-name merge and TCM_HERB ingress",
+    "DRAFT/STAGED unit path and scoped SQL mock"
+  ],
+  "unverified_items": [
+    "Real PostgreSQL migration, transaction, rollback, concurrency, and isolation",
+    "Full verify after pre-existing ACI-0226 handoff failure",
+    "Live source acquisition, clinical review, L4, browser E2E, merge and deployment"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review.md",
+      "integrity_sha256": "2a3b5b71339b5123eb673ef74e04f7db34f86429ba17586975d4886a11bd888e"
+    }
+  ],
+  "integrity_sha256": "e5cd2e9c3db857ff571d67c7be7b1e69f83aec3d8cd21238256b54eba3c71ee6"
+}

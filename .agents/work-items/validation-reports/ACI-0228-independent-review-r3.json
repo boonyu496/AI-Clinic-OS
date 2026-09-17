@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-022803",
+  "work_item_id": "ACI-0228",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "0c7ed0d0b2407a320698ae4354dc9499d8101a60 (previous FAIL c97d1a5317dad031c2d6863cf763915ad837a55f; Phase 1 parent 60ff8703d5aafd07d50c84afb74a81d4858c6424)",
+  "commands": [
+    "detached exact SHA, 16/16 changed paths, diff --check and offline frozen install",
+    "targeted Integration Vitest 5 files/26 tests",
+    "Integration full Vitest 167 files/1115 tests",
+    "Integration typecheck, slice ESLint/Prettier and Python 10 tests",
+    "three governance self hashes, eleven repo references and work-item check",
+    "cross-clinic/release ID, name-only merge, duplicate NEDL code, environment and payload spoof probes",
+    "check-handoffs",
+    "real PostgreSQL 0048 and full verify"
+  ],
+  "results": [
+    {
+      "command": "detached exact SHA, 16/16 changed paths, diff --check and offline frozen install",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r3.md",
+        "integrity_sha256": "224d66eb0884a3ec6fdc656b5f2877a7ad7e7519b0a7cc3dd7b21775a60a1e92"
+      }
+    },
+    {
+      "command": "targeted Integration Vitest 5 files/26 tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r3.md",
+        "integrity_sha256": "224d66eb0884a3ec6fdc656b5f2877a7ad7e7519b0a7cc3dd7b21775a60a1e92"
+      }
+    },
+    {
+      "command": "Integration full Vitest 167 files/1115 tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r3.md",
+        "integrity_sha256": "224d66eb0884a3ec6fdc656b5f2877a7ad7e7519b0a7cc3dd7b21775a60a1e92"
+      }
+    },
+    {
+      "command": "Integration typecheck, slice ESLint/Prettier and Python 10 tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r3.md",
+        "integrity_sha256": "224d66eb0884a3ec6fdc656b5f2877a7ad7e7519b0a7cc3dd7b21775a60a1e92"
+      }
+    },
+    {
+      "command": "three governance self hashes, eleven repo references and work-item check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r3.md",
+        "integrity_sha256": "224d66eb0884a3ec6fdc656b5f2877a7ad7e7519b0a7cc3dd7b21775a60a1e92"
+      }
+    },
+    {
+      "command": "cross-clinic/release ID, name-only merge, duplicate NEDL code, environment and payload spoof probes",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r3.md",
+        "integrity_sha256": "224d66eb0884a3ec6fdc656b5f2877a7ad7e7519b0a7cc3dd7b21775a60a1e92"
+      }
+    },
+    {
+      "command": "check-handoffs",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r3.md",
+        "integrity_sha256": "224d66eb0884a3ec6fdc656b5f2877a7ad7e7519b0a7cc3dd7b21775a60a1e92"
+      }
+    },
+    {
+      "command": "real PostgreSQL 0048 and full verify",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r3.md",
+        "integrity_sha256": "224d66eb0884a3ec6fdc656b5f2877a7ad7e7519b0a7cc3dd7b21775a60a1e92"
+      }
+    }
+  ],
+  "coverage": [
+    "R2 specific negatives close at software subcheck level",
+    "R3-1 global UUID primary key collision across releases or clinics",
+    "R3-2 name-only merge and duplicate NEDL code",
+    "R3-3 self-declared synthetic provenance and operator scope",
+    "R3-4 unsafe and incomplete stale-output cleanup"
+  ],
+  "unverified_items": [
+    "Real PostgreSQL 0048 migration, rollback, PK semantics, concurrency and clinic isolation",
+    "Full verify after pre-existing ACI-0226 handoff failure",
+    "Live acquisition, clinical review, L4, browser E2E, merge and deployment"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r3.md",
+      "integrity_sha256": "224d66eb0884a3ec6fdc656b5f2877a7ad7e7519b0a7cc3dd7b21775a60a1e92"
+    }
+  ],
+  "integrity_sha256": "637f226fa46b860b8832290bd4e492cf37978ec008bf75942d83f374e8969be2"
+}

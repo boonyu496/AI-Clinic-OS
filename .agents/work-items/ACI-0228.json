@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0228",
   "title": "用药知识 Phase 2 WP-2.1 西药身份夹具 DRAFT 导入",
   "construction_phase": "SAFETY",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -60,5 +60,13 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0228.json",
     "integrity_sha256": "020a7902ed3436f3b489375c515a0a7d39baf43fbe42060b88e4ff626f5ac84c"
   },
-  "integrity_sha256": "3e3842e96f3f6f32063ca5b562ee3e89846c39c14f07b18e6e3c4ba9949f679f"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r7.json",
+    "integrity_sha256": "12373b1c5b76daf5d5a89da329de2e7c0d1cd2a37b1ba97428b744d2e160a964"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0228-owner-final-acceptance.json",
+    "integrity_sha256": "9ea0babe1563666a051905dc8cb18383c613a34dd91ac39d8b883c72f0c8e30e"
+  },
+  "integrity_sha256": "4b70db9545d9c6e849834345e1dc683e372d0caa744ae39339abbcaf60113aa9"
 }

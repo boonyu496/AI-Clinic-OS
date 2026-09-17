@@ -141,7 +141,7 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
       console.error(result.message);
       return 2;
     }
-    console.log(result.message);
+    process.stdout.write(`${result.message}\n`);
     return 0;
   } catch (error) {
     console.error(error instanceof Error ? error.message : String(error));

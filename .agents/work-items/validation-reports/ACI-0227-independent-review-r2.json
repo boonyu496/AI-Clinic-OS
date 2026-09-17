@@ -1,0 +1,151 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-022702",
+  "work_item_id": "ACI-0227",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "7faaa079fe5c92be73ecf442553e79b8f9a21034 (base e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12; previous FAIL bba7d5b87a01be46904d824c39a84355dd49ae4c)",
+  "commands": [
+    "exact detached candidate/base and protected tracked diffs",
+    "offline frozen lockfile install --ignore-scripts",
+    "integration targeted vitest 8 files / 63 tests",
+    "integration tsc --noEmit",
+    "integration full vitest 163 files / 1092 tests",
+    "Python ingestion scaffold 4 tests",
+    "reviewer old negative probes and 69 declared-pair/member combinations",
+    "TaskRequest schema plus 10 refs and 5 normalized self hashes",
+    "WorkItem own schema",
+    "knowledge reserved scope and unaccepted public model review",
+    "corepack pnpm verify",
+    "docker info --format ServerVersion (isolated PostgreSQL availability check)"
+  ],
+  "results": [
+    {
+      "command": "exact detached candidate/base and protected tracked diffs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r2.md",
+        "integrity_sha256": "4cdb7c16e6ee7a12b418710bd2beedcee0761c00725b02b2969329219485091c"
+      }
+    },
+    {
+      "command": "offline frozen lockfile install --ignore-scripts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r2.md",
+        "integrity_sha256": "4cdb7c16e6ee7a12b418710bd2beedcee0761c00725b02b2969329219485091c"
+      }
+    },
+    {
+      "command": "integration targeted vitest 8 files / 63 tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r2.md",
+        "integrity_sha256": "4cdb7c16e6ee7a12b418710bd2beedcee0761c00725b02b2969329219485091c"
+      }
+    },
+    {
+      "command": "integration tsc --noEmit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r2.md",
+        "integrity_sha256": "4cdb7c16e6ee7a12b418710bd2beedcee0761c00725b02b2969329219485091c"
+      }
+    },
+    {
+      "command": "integration full vitest 163 files / 1092 tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r2.md",
+        "integrity_sha256": "4cdb7c16e6ee7a12b418710bd2beedcee0761c00725b02b2969329219485091c"
+      }
+    },
+    {
+      "command": "Python ingestion scaffold 4 tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r2.md",
+        "integrity_sha256": "4cdb7c16e6ee7a12b418710bd2beedcee0761c00725b02b2969329219485091c"
+      }
+    },
+    {
+      "command": "reviewer old negative probes and 69 declared-pair/member combinations",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r2.md",
+        "integrity_sha256": "4cdb7c16e6ee7a12b418710bd2beedcee0761c00725b02b2969329219485091c"
+      }
+    },
+    {
+      "command": "TaskRequest schema plus 10 refs and 5 normalized self hashes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r2.md",
+        "integrity_sha256": "4cdb7c16e6ee7a12b418710bd2beedcee0761c00725b02b2969329219485091c"
+      }
+    },
+    {
+      "command": "WorkItem own schema",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r2.md",
+        "integrity_sha256": "4cdb7c16e6ee7a12b418710bd2beedcee0761c00725b02b2969329219485091c"
+      }
+    },
+    {
+      "command": "knowledge reserved scope and unaccepted public model review",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r2.md",
+        "integrity_sha256": "4cdb7c16e6ee7a12b418710bd2beedcee0761c00725b02b2969329219485091c"
+      }
+    },
+    {
+      "command": "corepack pnpm verify",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r2.md",
+        "integrity_sha256": "4cdb7c16e6ee7a12b418710bd2beedcee0761c00725b02b2969329219485091c"
+      }
+    },
+    {
+      "command": "docker info --format ServerVersion (isolated PostgreSQL availability check)",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r2.md",
+        "integrity_sha256": "4cdb7c16e6ee7a12b418710bd2beedcee0761c00725b02b2969329219485091c"
+      }
+    }
+  ],
+  "coverage": [
+    "Original missing dose, alias duplicate, zero dose and forged/covered-empty pack counterexamples now abstain/block/reject; 69 declared pair/member cases yield expected pair blocks",
+    "Candidate unsigned hash 1f65c96a768a6a46b6e32c7fd1ba5393b977e895cf74829f0cce450b6c2fd57c recomputed and full snapshot checked by targeted suite; western production protections unchanged",
+    "TaskRequest 0 schema errors, 10 exact byte refs and 5 canonical self hashes PASS; WorkItem 1 additionalProperties schema error",
+    "0048 scoped NOT NULL fields and composite child FKs reviewed statically; unaccepted public branch and partial-reserved ID mismatch remain",
+    "ADR Proposed full L4 contract amended and plan rejected/deferred examples labelled; not clinical verification",
+    "Own ACI-0227 handoff missing update log plus inherited ACI-0226 missing handoff stop full verify"
+  ],
+  "unverified_items": [
+    "Real PostgreSQL migration/isolation/rollback BLOCKED: no postgres/psql command and Docker Linux engine pipe unavailable; no recovery or remote connection attempted",
+    "Clinical toxicity NOT_APPLICABLE provenance and dosage/contraindication accuracy NOT TESTED; physician sign-off and licensing/source verification pending",
+    "Existing 10 files/20 tests SKIPPED; full verify did not reach later security/dependency/format/lint/workspace tests/build gates",
+    "Live NMPA/HTTP fault simulation, GitHub clone, product import, Provider, browser E2E, deployment NOT TESTED",
+    "Owner approval for public tenant model, ADR-035 acceptance, L4 implementation, merge/push/deploy NOT granted by this review"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r2.md",
+      "integrity_sha256": "4cdb7c16e6ee7a12b418710bd2beedcee0761c00725b02b2969329219485091c"
+    }
+  ],
+  "integrity_sha256": "723741e707b332c6ee93154b1f93973d572c4f7705f0684a360c000302c8d22a"
+}

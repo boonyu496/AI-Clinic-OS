@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0230",
   "title": "用药知识 Phase 2 WP-2.3 诊所医生知识审核流程",
   "construction_phase": "SAFETY",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -64,5 +64,13 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0230.json",
     "integrity_sha256": "5c55f42d3bdceeb94a250d3c75b5fe995d1d5f9e4c260afeadf142a37508cd41"
   },
-  "integrity_sha256": "e97a4ddd726105379fdb7f1b8f595efed5d485f8306765a5a8ebf2ae0909d36a"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0230-independent-review-r3.json",
+    "integrity_sha256": "e99427c25c4925f2ec4b458ad77291f596058ba8a51ddd47dcfbcb5c14325677"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0230-owner-final-acceptance.json",
+    "integrity_sha256": "cf157937401b7387ee9a750bd44f3bf0bc1fdf438bf00d7233acbb597437f841"
+  },
+  "integrity_sha256": "d949c22693418cb1c2a86182507981002a7712683f179cc5393a88ecdbd8b659"
 }

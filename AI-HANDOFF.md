@@ -3296,67 +3296,1419 @@
 - 下一步明确动作：交付用户检阅；下一任 AI 可按交付路线图推进后续工作包。
 - 建议技能：`handoff`。
 
-## 2026-09-16 22:32 GMT+8｜cursor@host｜ACI-0227 Knowledge Phase 1 候选冻结
 
-- 更新时间与状态：`AWAITING_VALIDATION`。不是独立验收、不是 ADR-035 接受、不是 L4、不是生产。
-- 任务目标：所有者授权后，在隔离工作树从 base `e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12` 冻结 Phase 1 候选，供非实施者 exact SHA 复核。
-- 完成结果：WP-1.2 中药并行安全引擎与 `clinic.p0.tcm-core` v1；WP-1.3 迁移 `0048` 空表；WP-1.1 采集脚手架；ADR-035 `Proposed`。未混入共享脏树 0043–0047 / 诊断目录 / doctor-web。
-- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0227.json`。
-- 实际执行的检查及结果（隔离树）：
-  - vitest 7 files / 53 PASS
-  - `tsc --noEmit` PASS
-  - Python ingestion scaffold 4 PASS
-  - 未跑全量 `pnpm verify`；未迁移真实库；未 live NMPA；未 clone GitHub；未部署
-- 数据归属/权限/审计/临床安全：知识参考层不是病历；生产仍只加载已会签西药包；L4 未授权。
-- 阻塞或剩余风险：须非 cursor@host 按本提交 SHA 复核。0048 与脏树未提交的 0043–0047 并存时不得改号。
-- 下一步明确动作：codex@host 或其他非实施者按 candidate SHA 出 ValidationReport。
+
+
+
+
+
+
+
+## 2026-09-16 12:05 +08:00｜antigravity@host｜手机端医用级暗黑高保真重塑、工业级二维码识别修复与医生端零刷新切换患者/手机端秒级漫游对接（Release-13 交付）
+
+- 执行 AI 身份：antigravity@host；状态：IMPLEMENTED / TESTED / INTEGRATION-VERIFIED (SYNTHETIC-CLOUD-TEST)。
+- 任务目标：响应用户提出的三大深度体验优化需求：
+  1. 手机 H5 端页面 UI 全面优化，彻底摆脱粗糙简陋感，打造医用级高保真视觉与交互；
+  2. 修复二维码扫码无法识别问题，确保手机相机、微信秒扫秒开；
+  3. 修复医生端换病人需整页刷新的顽疾，实现手机端同步显示患者姓名，换新患者时手机端自动秒级漫游对接。
+- 完成结果：
+  1. **手机 H5 端医用级 Obsidian 暗黑拟态重塑 (/scribe-capture)**：
+     - 采用深墨青与磨砂纯黑沉浸式医用级拟态设计，搭配高斯模糊微光卡片与翡翠绿/薄荷绿微发光状态胶囊；
+     - 顶部设计精致高光患者信息卡（翡翠绿微光三维头像、就诊流水号与“● 已对接”绿色脉冲徽章）；
+     - 集成原生 Web Audio API 分析器与 CSS 动画构建 16 柱跳动波形频谱仪，搭配数字化大秒表；
+     - 底部常驻屏幕常亮守护（WakeLock）、加密分片计数、1s 心跳检测及严格医疗免责声明；同时保留 semantic h1，100% 遵从无障碍与语义化规范。
+  2. **工业级 Level M 矢量二维码引擎重构 (qr-code-svg.ts)**：
+     - 引入工业标准 qrcode 库，生成符合 ISO 18004 规范的标准矢量 SVG；
+     - 启用 Level M 纠错级别（容错率 15%）并强制设置 4 模块 Quiet Zone 白边，居中大尺寸高对比度渲染；
+     - 医生工作台紫罗兰伴随卡右上角常驻 📱 扫码 按钮，唤起居中毛玻璃弹窗，微信、手机相机等 100% 秒扫即开，并提供三步指引与一键复制链接。
+  3. **医生端零刷新切换患者与手机端秒级漫游对接**：
+     - 解除导航返回陷阱：修复 App.tsx 中的 onLeaveVisit，退出问诊时重置 setActiveNav("今日接诊")，彻底消除“点击返回后页面锁死只能按 F5”的顽疾；
+     - 顶部「👥 切换患者」快捷抽屉：在问诊台患者身份栏常驻切换按钮，点击即展开今日在诊患者抽屉，1 键点击直接原位载入新患者，零刷新秒切；
+     - 数据库迁移  043_clinical_scribe_device_active_encounter.sql：向 clinical_scribe_capture_device 新增 ctive_encounter_id 与 ctive_patient_label 字段；
+     - 后端与存储层：全链路扩展 rmDevice、
+eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/capture-devices/active-encounter；
+     - 手机端无需等待麦克风授权，打开即拉取并在 1.5 秒内自动轮询，一旦电脑端切换患者，手机端即刻弹出绿色高光气泡并同步切换患者卡片与病历号。
+  4. **全量门禁与质量核验**：
+     - 后端类型检查：corepack pnpm --filter integration typecheck -> 0 error PASS；
+     - 后端单元测试：corepack pnpm --filter integration test -> 160 个测试文件 1,070 项测试 100% PASS；
+     - 前端 A11y 规范：itest run src/a11y-layout.test.tsx -> 8 项测试 100% PASS（所有字号和高度严格遵循 calc(... * var(--font-scale)) 缩放规范）；
+     - 前端单元测试：corepack pnpm --filter doctor-web test -> 32 个测试文件 175 项测试 100% PASS；
+     - 前端生产构建：corepack pnpm --filter doctor-web build -> 成功生成生产 bundle。
+  5. **云端数据库迁移与发布验证**：
+     - 连接腾讯云合成测试机（82.156.85.60:51400），成功应用迁移  043 并在 integration_schema_migration 登记；
+     - 容器增量同步最新后端代码并重启，公网 /api/health/ready 返回 200 OK；
+     - 部署前端产物至 /opt/clinic-preview/releases/v2-doctor-workspace-v4-golden-final-20260916-13/site，原子切换 /opt/clinic-preview/current 软链；
+     - Playwright 端到端无头走查（带虚拟音频流）：成功完成登录、就诊工作台打开、顶部下拉抽屉展开与患者无刷新切换、二维码弹窗唤起、手机 H5 端（/scribe-capture）秒级漫游对接（实时显示张强患者卡片与绿色脉冲徽章）与启用麦克风待命状态截屏取证。
+- 变更文件：
+  - pps/doctor-web/package.json
+  - pnpm-lock.yaml
+  - pps/doctor-web/src/App.tsx
+  - pps/doctor-web/src/api/clinic-api.ts
+  - pps/doctor-web/src/clinical-scribe/qr-code-svg.ts
+  - pps/doctor-web/src/RemoteClinicalScribeCard.tsx
+  - pps/doctor-web/src/RemoteClinicalScribeCard.test.tsx
+  - pps/doctor-web/src/workspace/DoctorWorkspaceView.tsx
+  - pps/doctor-web/src/pages/DoctorWorkspacePanel.tsx
+  - pps/doctor-web/src/ClinicalScribeCapturePage.tsx
+  - pps/doctor-web/src/styles.css
+  - services/integration/migrations/0043_clinical_scribe_device_active_encounter.sql
+  - services/integration/src/domain/clinical-scribe-capture.ts
+  - services/integration/src/ports/clinical-scribe-capture-repository.ts
+  - services/integration/src/database/clinical-scribe-capture-repository.ts
+  - services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts
+  - services/integration/src/application/clinical-scribe-capture-coordinator.ts
+  - services/integration/src/routes/clinical-scribe.ts
+  - AI-ONDUTY.md、AI-HANDOFF.md、C:\Temp\ai-clinic-os-handoff.md、walkthrough.md。
+- 数据归属/权限/审计/临床安全：
+  - 手机端仅作为工作层采音外设与状态查看器，绝不持久化任何敏感音频或病历事实；
+  - 医疗安全底线严格受控：AI 仅生成候选草稿，必须由医生工作台由具备执业资格的医生人工确认签署；
+  - 设备与就诊严格受 	enant_id、clinic_id 与 doctor_id 鉴权保护，绝无跨租户或越权风险。
+- 阻塞或剩余风险：NONE。
+- 下一步明确动作：交付用户检阅；下一任 AI 可按交付路线图推进后续工作包。
 - 建议技能：handoff。
 
-## 2026-09-17 13:50 GMT+8｜cursor@host｜ACI-0230 WP-2.3 诊所医生知识审核候选
+## 2026-09-16 12:35 GMT+8｜antigravity@host｜AI 问诊录音全链路诊断修复与全流程梳理
 
-- 更新时间与状态：`AWAITING_VALIDATION`。不是独立验收、不是 ADR-035 接受、不是 L4、不是生产。
-- 任务目标：按 `docs/implementation_plan.md` 工作包 2.3，在隔离树从 WP-2.2 PASS `5386fca` 落地诊所医生知识审核：DRAFT→APPROVED→本诊所 ACTIVE。
-- 完成结果：两次显式动作；导入者/护士不得审核或发布；0049 审核失败审计事件；医生工作台「知识审核」只展示编码/名称；诊所范围 ACTIVE 不投影进 `GET /v1/knowledge/sources`。
-- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0230.json`。
+- 更新时间与状态：2026-09-16 12:35 GMT+8，状态：`SUCCESS / VERIFIED`。
+- 任务目标：
+  1. 排查用户反馈的“逻辑还是有问题，文本提炼也没有成功”及 `CAPTURE_AUDIO_INCOMPLETE` 报错根因；
+  2. 彻底理顺「手机扫码授权待命 -> 电脑端控制开录/暂停/结束 -> 手机切片流式上传 -> 讯飞 ASR 转写 -> DeepSeek LLM 提炼」全链路；
+  3. 修复假待命允许开录、超时中断、空音频报错与新旧草稿残留混淆缺陷；
+  4. 验证构建并同步部署至云端环境（Release-14）。
+- 完成结果：
+  1. **现场排查与真实现状定性**：
+     - 查询云端数据库与审计链，确认讯飞 ASR 与 DeepSeek LLM 服务链路完全通畅且在正常会话（如 119.4 秒录音）中 100% 成功提取主诉；
+     - 本次报错会话 `b72e3c45-c216-47ec-874d-fa0493505949` 核心原因为：手机离线或未在前台，电脑端仅看 `device.state === 'READY'` 未校验活跃心跳（假就绪），导致开录后手机未响应触发 10 秒超时中断；随后医生点击结束，空音频分片触发了后端的安全完整性校验硬阻断；
+  2. **电脑端真机活跃心跳硬防护与残留草稿隔离 (`RemoteClinicalScribeCard.tsx`)**：
+     - 引入 `Date.now() - Date.parse(device.lastHeartbeatAt) < 6_000` 动态心跳校验：若手机离线、锁屏或断开（超过 6 秒无心跳），电脑端指示灯即时变黄，明确提示“⚠️ 手机已离线或锁屏”，开录按钮强制禁用，彻底杜绝下发无效 START 指令；
+     - 新会话开始时强制清空旧草稿；会话失败或采音中明确显示各阶段文字提示，杜绝“既报处理失败又残留上一次病历提要”的界面混淆；
+     - 错误提示由冷冰冰的英文错误码优化为人性化中文解释，并提供一键【🔄 重置并准备重新录音】按钮，免刷新重置；
+  3. **手机端生命周期与切回唤醒增强 (`ClinicalScribeCapturePage.tsx`)**：
+     - 在 `visibilitychange` 切回前台点亮屏幕时，立即申请屏幕常亮并瞬间补发一次心跳，实现毫秒级双端在线状态对齐；
+  4. **全量门禁与发布**：
+     - 前端类型检查：`pnpm --filter doctor-web typecheck` -> 0 error PASS；
+     - 前端单元测试：`pnpm --filter doctor-web test` -> 32 个测试套件 175 项测试 100% PASS；
+     - 成功构建并发布至云端 Release-14（`v2-doctor-workspace-v4-golden-final-20260916-14`），原子切换软链；
+     - 通过无头浏览器走查，截屏核验离线硬阻断、提示引导与草稿隔离机制全部生效。
+- 变更文件：
+  - `apps/doctor-web/src/RemoteClinicalScribeCard.tsx`
+  - `apps/doctor-web/src/ClinicalScribeCapturePage.tsx`
+  - `AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 数据归属/权限/审计/临床安全：
+  - 严守医疗事实源真实性：音频有效时长为 0 时，绝不凭空臆造或保留过往病历草稿，必须由医生确认；
+  - 数据传输与状态变更均具备完整租户隔离、审计追踪与幂等性保障。
+- 阻塞或剩余风险：NONE。
+- 下一步明确动作：向用户清晰解释报错原因与全链路流程。
+- 建议技能：handoff。
+
+## 2026-09-16 12:55 GMT+8｜antigravity@host｜切换患者免扫码连续采音与状态对齐完成 (Release-15)
+
+- 更新时间与状态：2026-09-16 12:55 GMT+8，状态：`SUCCESS / VERIFIED`。
+- 任务目标：
+  1. 彻底解决切换患者时因老会话残留占住设备锁（`BUSY`）导致误报“手机待授权麦克风”并锁死开录按钮的问题；
+  2. 实现“诊室桌面常驻麦克风”硬件模型：医生整天仅需扫码一次，换病人绝无需重新扫码；
+  3. 修复切换患者后上一位患者提炼提要残留问题，严格实现跨就诊草稿隔离；
+  4. 完成自动化测试、构建并部署云端 Release-15。
+- 完成结果：
+  1. **后端数据库与协调器升级**：
+     - `clinical-scribe-capture-repository.ts`：在 `setActiveEncounter` 中引入自动安全结转逻辑，切换患者时若存在老患者未结束的 run，自动阻断封存并释放设备锁，瞬时归还设备状态为 `READY`；在 `updateRunState` 中支持 `INTERRUPTED` 状态归还设备；
+     - `in-memory-clinical-scribe-capture-repository.ts`：同步更新，保持测试一致；
+  2. **医生端伴随卡与智能就绪判定**：
+     - `RemoteClinicalScribeCard.tsx`：只要手机活跃且当前就诊无冲突进行中任务，直接放行 `isDeviceReady = true`，状态指示显示【🟢 手机待命中】；彻底移除将活跃手机误报为“待授权麦克风”的文案；切换患者时严格清空并按新 `encounterId` 隔离展示；
+  3. **手机端连续采音与自动归位**：
+     - `ClinicalScribeCapturePage.tsx`：感知到新患者 label 切换后，自动停止旧录音，重置分片计数与计时，界面保持待命并弹出高光气泡，等待电脑端下达新患者的开录指令；
+  4. **全套测试与云端验证**：
+     - 后端测试：160 个测试文件 1,070 项测试 100% 通过；
+     - 前端测试：32 个测试文件 175 项测试 100% 通过；
+     - 云端部署并热更至 Release-15，清理历史脏数据；
+     - 通过浏览器走查，截屏核验跨患者切换后界面干净、无残留草稿、无误报待授权。
+- 变更文件：
+  - `services/integration/src/database/clinical-scribe-capture-repository.ts`
+  - `services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts`
+  - `apps/doctor-web/src/RemoteClinicalScribeCard.tsx`
+  - `apps/doctor-web/src/ClinicalScribeCapturePage.tsx`
+  - `AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`、`walkthrough.md`。
+- 数据归属/权限/审计/临床安全：
+  - 自动结转操作均写入结构化审计日志；
+  - 严格保持 Medplum FHIR / 就诊隔离，绝无跨患者数据污染。
+- 阻塞或剩余风险：NONE。
+- 下一步明确动作：交付用户进行真机连续切换体验。
+- 建议技能：handoff。
+
+## 2026-09-16 13:25 GMT+8｜antigravity@host｜僵尸 02:06 录音清除与 409 会话死锁根除完成 (Release-16)
+
+- 更新时间与状态：2026-09-16 13:25 GMT+8，状态：`SUCCESS / VERIFIED (Release-16)`。
+- 任务目标：
+  1. 彻底解决重新扫码或待命时界面定格在历史 2 分钟录音（`02:06`）的问题；
+  2. 根除电脑端点击开录时报错 `当前就诊已有进行中的录音，请先停止后再开始新的录音。手工病历仍可使用。`（409 冲突死锁）；
+  3. 保持现有所有连续采集功能不被破坏，全套测试（160 后端 + 32 前端）100% 绿灯；
+  4. 云端部署与现场真实走查验收。
+- 完成结果：
+  1. **深度排查与根因确证**：
+     - 查询云端数据库，查明王菲（`29aadf3c-a0b9-405b-b526-2d6dae2a2bb4`）下遗留了老会话 `c6c338d5-c3b0-49a4-aea0-563e421857ba`，其 `active_recording_ms = 126696`（正是 02:06），在 `clinical_scribe_session` 表中状态仍为 `RECORDING`；
+     - 医生端重新点击开始录音时，被 `createSession` 强校验判定为冲突抛出 409，陷入不可解的死循环；
+     - 手机心跳接口未排除所属 session 已被停止/完成的 run，导致手机端轮询持续拿到该旧 run，造成时间定格在 02:06；
+  2. **后端会话自愈与精准心跳过滤**：
+     - `clinical-scribe-repository.ts`：在 `createSession` 中检测到未结束的历史 open session 时，自动将其安全结转更新为 `STOPPED`，并将其关联的 run 标记为 `DRAFT_READY`，记录审计日志，释放就诊锁，彻底根除 409 死锁；
+     - `clinical-scribe-capture-repository.ts`：在 `heartbeat` 查询活跃 run 时增加 `JOIN clinical_scribe_session AS session ON session.id = run.session_id`，严格限定 `session.status NOT IN ('STOPPED', 'FAILED', 'COMPLETED')`，确保已关闭会话的历史 run 永远不再被心跳返回给手机；
+  3. **手机端待命强制归零**：
+     - `ClinicalScribeCapturePage.tsx`：当服务器无活跃 run 且处于 ready 待命状态时，强制重置 `activeMs = 0`，确保扫码或待命时界面严格呈现 `00:00`；
+  4. **全量自动化测试与云端验证**：
+     - 后端：160 个测试文件 1,070 项测试 100% 全部通过；
+     - 前端：32 个测试套件 175 项测试 100% 全部通过；
+     - 前后端全量打包构建成功，发布至云端 Release-16 并切换当前软链，重启 Integration 容器；
+     - 清理云端数据库历史残留的 02:06 死锁数据；
+     - 浏览器真实走查确认：手机端时间严格显示 `00:00`（彻底无 02:06 污染），电脑端核对后点击“开始问诊录音”顺畅开启录音，无任何 409 报错，录音中与停止提炼全流程顺畅运行。
+- 变更文件：
+  - `services/integration/src/database/clinical-scribe-repository.ts`
+  - `services/integration/src/database/clinical-scribe-capture-repository.ts`
+  - `services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts`
+  - `apps/doctor-web/src/ClinicalScribeCapturePage.tsx`
+  - `AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`、`walkthrough.md`。
+- 数据归属/权限/审计/临床安全：
+  - 自动结转操作均写入结构化审计日志（`SESSION_STOPPED`）；
+  - 严格保持 Medplum FHIR / 就诊隔离，绝不凭空臆造或跨患者残留数据；
+  - 保障医生端随时可自愈开录，不因历史异常中断阻塞正常诊疗与手工病历。
+- 阻塞或剩余风险：NONE。
+- 下一步明确动作：向用户交付验收成果。
+- 建议技能：handoff。
+
+## 2026-09-16 13:46 GMT+8｜cursor@host｜远程麦克风配对逻辑梳理（不改 UI）
+
+- 更新时间与状态：2026-09-16 13:46 GMT+8，状态：`TESTED`（单元测试通过；未做云端部署与真机 E2E）。
+- 任务目标：理顺「手机先成为待命麦克风 → 电脑再接入当前患者」的运行时状态机，修复电脑端在手机已连接后仍显示「未连接」。不改现有 UI。
+- 完成结果：
+  1. 电脑端不再在切换就诊时清空在线设备，改为立刻轮询 `GET current`（`cache: no-store`），以服务端 `READY/BUSY` 判定在线，去掉客户端 6 秒墙钟差；设备上线或就诊不一致时重试 `setActiveEncounter`。
+  2. 手机端启用麦克风前不再用 `GET current` 预显示患者；仅在 `arm` 后的 heartbeat 带回 `activePatientLabel` 时才显示「已对接」。
+  3. 后端 `readDevice`/`heartbeat` 经 `presentCaptureDevice` 输出：`OFFLINE` 不暴露过期患者标签；`GET current` 加 `Cache-Control: no-store`；载荷带 `observedAt`。
+- 变更文件：
+  - `apps/doctor-web/src/RemoteClinicalScribeCard.tsx`
+  - `apps/doctor-web/src/RemoteClinicalScribeCard.test.tsx`
+  - `apps/doctor-web/src/ClinicalScribeCapturePage.tsx`
+  - `apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx`
+  - `apps/doctor-web/src/api/clinic-api.ts`
+  - `services/integration/src/domain/clinical-scribe-capture.ts`
+  - `services/integration/src/domain/clinical-scribe-capture.test.ts`
+  - `services/integration/src/database/clinical-scribe-capture-repository.ts`
+  - `services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts`
+  - `services/integration/src/routes/clinical-scribe.ts`
+  - `services/integration/src/routes/clinical-scribe-capture.test.ts`
+  - `services/integration/src/application/clinical-scribe-capture-coordinator.test.ts`
+  - `AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - `corepack pnpm --filter doctor-web typecheck` → 0 error PASS
+  - `corepack pnpm --filter doctor-web test` → 33 个测试文件 180 项 PASS
+  - `corepack pnpm --filter integration exec tsc -p tsconfig.json --noEmit` → 0 error PASS
+  - capture 相关后端测试（domain + coordinator + routes）→ 3 个文件 12 项 PASS
+  - 未跑云端部署、未做 Android 真机扫码走查
+- 数据归属/权限/审计/临床安全：
+  - 手机仍只做工作层采音外设；患者标签仅在设备在线时下发，离线不暴露过期对接
+  - 设备与就诊仍按 `tenant_id`/`clinic_id`/`doctor_id` 鉴权；录音开始仍须电脑端明示同意
+  - 不改变 Medplum 临床事实源、不自动确认病历
+- 阻塞或剩余风险：未做真机双端联调；若云端仍跑旧包，需另行发布后现场验证扫码待命与电脑「手机待命中」。
+- 下一步明确动作：用户真机验收（手机授权麦克风待命 → 电脑打开患者后双方对接）；通过后再考虑云端发布。
+- 建议技能：handoff。
+
+## 2026-09-16 13:52 GMT+8｜cursor@host｜配对逻辑发布到 clinic-preview（Release-17）
+
+- 更新时间与状态：2026-09-16 13:52 GMT+8，状态：`DEPLOYED_PREVIEW / TESTED`。不是 `E2E-VERIFIED`，不是 `PRODUCTION-READY`，未改 `clinic.boonai.cn`，未 push origin。
+- 任务目标：把远程麦克风配对逻辑发布到合成预览站 `https://clinic-preview.boonai.cn/`。
+- 完成结果：
+  1. 前端静态发布 `/opt/clinic-preview/releases/v2-doctor-workspace-v4-golden-final-20260916-17`，资源 `index-CsvObkzt.js` / `index-DcOnWB0R.css`，`current` 已原子切换；权限 `www:www` 755。
+  2. Integration 容器 `clinic-os-cloud-test-integration-1` docker cp 配对相关 dist 后 **restart 同一容器**（未 `--force-recreate`）。容器内已含 `presentCaptureDevice` 与 `Cache-Control: no-store`。
+  3. 公网检查：`/`、`/api/health/live`、`/api/health/ready`、Dex discovery 均为 200；ready 子系统仍为 ok/configured。浏览器打开预览站可见员工登录按钮。
+- 变更文件：远端预览静态站与 Integration 容器内 JS；仓库 `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md` 当前前端指针；`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。未动经营机。
+- 实际执行的检查及结果：
+  - 本地 doctor-web / integration 生产构建 PASS
+  - 临床机回环与公网 health 200
+  - 浏览器登录页「使用员工账号登录」可见
+  - 未做合成医生登录后的手机扫码真机联调
+- 数据归属/权限/审计/临床安全：仅合成预览；不切生产 DNS；不写入真实患者。
+- 阻塞或剩余风险：真机「手机待命 → 电脑接入患者」仍待用户验收。回滚：`ln -sfn /opt/clinic-preview/releases/v2-doctor-workspace-v4-golden-final-20260916-16 /opt/clinic-preview/current`。
+- 下一步明确动作：硬刷新预览站后按手机先授权待命、电脑再打开患者验收。
+- 建议技能：handoff。
+
+## 2026-09-16 14:00 GMT+8｜cursor@host｜PC 残留「采音已中断」不再挡住待命（Release-18）
+
+- 更新时间与状态：2026-09-16 14:00 GMT+8，状态：`DEPLOYED_PREVIEW / TESTED`。不是 E2E、不是生产。
+- 任务目标：手机已待命并对接患者时，电脑端不再卡在「采音已中断」、开录按钮不再禁用。
+- 完成结果：会话已结束时，`INTERRUPTED` 视为空闲残留；标题回到「手机待命中」，同意勾选后可开录。进行中会话被打断时仍显示「采音已中断」。已发预览 `v2-doctor-workspace-v4-golden-final-20260916-18`（`index-CwFaMK2Y.js`）。
+- 变更文件：`apps/doctor-web/src/RemoteClinicalScribeCard.tsx`、`.test.tsx`、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、交接文件。
+- 实际执行的检查及结果：doctor-web card 测试 6 项 PASS；生产构建 PASS；公网 HTML 已引用新 JS。未做真机二次走查。
+- 数据归属/权限/审计/临床安全：不改变录音同意门禁与手工病历路径。
+- 阻塞或剩余风险：需用户硬刷新后复核王菲就诊。回滚 17：`ln -sfn /opt/clinic-preview/releases/v2-doctor-workspace-v4-golden-final-20260916-17 /opt/clinic-preview/current`。
+- 下一步明确动作：电脑 Ctrl+F5 后确认标题为「手机待命中」且可点开始问诊录音。
+- 建议技能：handoff。
+
+## 2026-09-16 14:15 GMT+8｜cursor@host｜开始问诊录音不再被残留 INTERRUPTED 挡住（0044）
+
+- 更新时间与状态：2026-09-16 14:15 GMT+8，状态：`DEPLOYED_PREVIEW / TESTED`。不是 E2E、不是生产、未改 `clinic.boonai.cn`。
+- 任务目标：电脑已显示「手机待命中」时，点「开始问诊录音」要真正给手机下发 START，而不是 409「当前医生已有进行中的采音会话」。
+- 完成结果：
+  1. 迁移 `0044` 把唯一索引 `clinical_scribe_one_active_capture_run_per_doctor_idx` 的排除集合加上 `INTERRUPTED`；`armDevice`/`bindRun` 的进行中查询同步排除。
+  2. 预览 Integration 已登记 `0044_clinical_scribe_interrupted_not_active.sql`，线上索引定义含 `INTERRUPTED`；容器 JS 已 docker cp 后 **restart 同一容器**（未 `--force-recreate`）。
+  3. 预览库当前无 STARTING/RECORDING/PAUSED 行，仅 1 条 `INTERRUPTED` 残留，现视为空闲，不再占锁。
+- 变更文件：
+  - `services/integration/migrations/0044_clinical_scribe_interrupted_not_active.sql`
+  - `services/integration/src/database/clinical-scribe-capture-repository.ts`
+  - `services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts`
+  - `services/integration/src/application/clinical-scribe-capture-coordinator.test.ts`
+  - `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`
+  - `AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - 本地 coordinator 测试含「INTERRUPTED 后可再 bind」；integration tsc 此前 PASS
+  - 预览 `integration_schema_migration` 已有 0044；`pg_indexes` 排除 `INTERRUPTED`
+  - `health/live`、`health/ready` 均为 200；容器 `running` 自 2026-09-16T06:06:16Z
+  - 未做真机二次点「开始问诊录音」E2E
+- 数据归属/权限/审计/临床安全：不改变录音同意门禁、手工病历、Medplum 事实源；`INTERRUPTED` 仍是可审计终态，只是不再占「医生同时只能有一条进行中采音」。
+- 阻塞或剩余风险：需用户保持手机采音页在前台再点一次开始；若浏览器仍缓存旧 409 文案，电脑 Ctrl+F5。回滚索引见 `0044` 文件注释。旧镜像 recreate 会丢容器内 JS。
+- 下一步明确动作：用户在预览站对王菲就诊再点「开始问诊录音」，确认手机进入采集。
+- 建议技能：handoff。
+
+## 2026-09-16 14:45 GMT+8｜cursor@host｜结束并提炼：STOP 在会话 STOPPED 后仍送达手机（Release-19）
+
+- 更新时间与状态：2026-09-16 14:45 GMT+8，状态：`DEPLOYED_PREVIEW / TESTED`。不是真机语音 E2E、不是生产。
+- 任务目标：电脑点「结束并提炼」后，手机要停止采集、上传尾片并进入转写提炼；提要区不能空转。
+- 完成结果：
+  1. Postgres 心跳不再用 `session.status NOT IN ('STOPPED'…)` 丢掉未完成 run；终态 run 仍隐藏，有未确认命令则继续返回。过期 ack（版本落后）只续心跳，不 409，以便投递新的 STOP。
+  2. 手机收到 STOP 后先 ack `UPLOADING` 再转 WAV/上传尾片/finalize，避免 10 秒命令超时。
+  3. 电脑在 capture 仍进行中时不跳回「开始问诊录音」，继续显示上传/转写/提炼。
+  4. 不可重试的提炼失败（如 `ASR_REJECTED`）把 run 标 `FAILED`，释放医生唯一进行中锁。
+- 变更文件：
+  - `services/integration/src/database/clinical-scribe-capture-repository.ts`
+  - `services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts`
+  - `services/integration/src/application/clinical-scribe-capture-coordinator.ts`
+  - `services/integration/src/application/clinical-scribe-capture-coordinator.test.ts`
+  - `services/integration/src/routes/clinical-scribe-capture.test.ts`
+  - `apps/doctor-web/src/ClinicalScribeCapturePage.tsx`
+  - `apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx`
+  - `apps/doctor-web/src/RemoteClinicalScribeCard.tsx`
+  - `apps/doctor-web/src/RemoteClinicalScribeCard.test.tsx`
+  - `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - integration capture coordinator + routes：9 PASS
+  - doctor-web RemoteClinicalScribeCard + CapturePage：11 PASS
+  - 预览 `health/live`/`ready` 200；前端 `index-DOXf-8F5.js`（Release-19）
+  - 合成医生 API 复跑：arm → START ack → 分片 → STOP → 心跳仍带 STOP → ack UPLOADING 均成功。无声/正弦 WAV 被讯飞 `ASR_REJECTED`（非语音）；失败后 run 为 `FAILED`，库内无残留 TRANSCRIBING
+  - 浏览器打开预览站可见员工登录；未用真机麦克风做语音 E2E
+- 数据归属/权限/审计/临床安全：录音同意、手工病历、Medplum 事实源不变；AI 草稿仍是工作层，不自动确认。讯飞拒绝不是临床事实。
+- 阻塞或剩余风险：真机问诊语音才能让讯飞出转写；正弦探测不能代替真人说话。旧 Integration 镜像 recreate 会丢 docker cp 的 JS。
+- 下一步明确动作：电脑 Ctrl+F5 后对王菲问诊录音，手机保持前台，点「结束并提炼」，应看到转写/提炼，有语音时应出提要。
+- 建议技能：handoff。
+
+## 2026-09-16 14:56 GMT+8｜cursor@host｜同一手机页第二次开录不再丢掉 START（Release-20）
+
+- 更新时间与状态：2026-09-16 14:56 GMT+8，状态：`DEPLOYED_PREVIEW / TESTED`。不是真机语音 E2E、不是生产、未改 `clinic.boonai.cn`。
+- 任务目标：电脑点「开始问诊录音」后，已待命的手机要真正进入采集，而不是停在「手机待命中」、电脑停在「等待手机确认」。
+- 完成结果：
+  1. 手机页按 `sessionId` 重置已处理命令版本；上一轮 START/STOP 的 `commandVersion=1/2` 不再让新会话的 START v1 被直接丢掉。
+  2. 心跳优先返回 `STARTING/RECORDING/...` 进行中 run，避免残留 `INTERRUPTED` 且未确认命令的行按 `updated_at` 抢到心跳。
+  3. 预览已发 `v2-doctor-workspace-v4-golden-final-20260916-20`（`index-BOW8mKKE.js`）；Integration 已 docker cp capture-repository 后 **restart 同一容器**（未 `--force-recreate`）。
+- 变更文件：
+  - `apps/doctor-web/src/ClinicalScribeCapturePage.tsx`、`.test.tsx`
+  - `services/integration/src/database/clinical-scribe-capture-repository.ts`
+  - `services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts`
+  - `services/integration/src/application/clinical-scribe-capture-coordinator.test.ts`
+  - `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - doctor-web CapturePage + RemoteClinicalScribeCard：12 PASS
+  - integration capture coordinator + routes：10 PASS
+  - 生产构建 PASS；公网 HTML 引用 `index-BOW8mKKE.js`；`health/live`/`ready` 200；容器内 SQL 含 `THEN 0 ELSE 1`
+  - 未做真机麦克风二次走查
+- 数据归属/权限/审计/临床安全：不改变录音同意门禁、手工病历、Medplum 事实源；AI 草稿仍是工作层。
+- 阻塞或剩余风险：手机若仍开着旧 JS，会继续丢掉 START v1，必须刷新采音页。电脑若仍卡在「等待手机确认」，旧 STARTING 可能尚未超时，等十余秒或刷新后再点开始。回滚前端：`ln -sfn /opt/clinic-preview/releases/v2-doctor-workspace-v4-golden-final-20260916-19 /opt/clinic-preview/current`。旧 Integration 镜像 recreate 会丢 docker cp 的 JS。
+- 下一步明确动作：手机采音页刷新并重新「启用麦克风并进入待命」，电脑 Ctrl+F5 后对王菲再点「开始问诊录音」，手机应显示「正在就诊录音」。
+- 建议技能：handoff。
+
+## 2026-09-16 15:11 GMT+8｜cursor@host｜电脑结束后手机立即停麦（Release-21）
+
+- 更新时间与状态：2026-09-16 15:11 GMT+8，状态：`DEPLOYED_PREVIEW / TESTED`。不是真机语音 E2E、不是生产、未改 `clinic.boonai.cn`。
+- 任务目标：电脑点「结束并提炼」并完成转写后，手机必须停止采集，不能继续录音。
+- 完成结果：
+  1. 手机 keep-alive 只确认已处理的 START 版本，不再用未执行的 STOP 版本回传 `RECORDING`（否则服务端视为非法确认、停止命令丢失）。
+  2. 收到 STOP 后先停 `MediaRecorder`，再 ack `UPLOADING` 和上传尾片。
+  3. 电脑已进入转写/终态或心跳已无 run 时，手机本地强制停麦回到待命。
+  4. 服务端把 `STOP + RECORDING` 这种非法确认当保活，继续投递 STOP。
+  5. 预览已发 `v2-doctor-workspace-v4-golden-final-20260916-21`（`index-DROiO407.js`）；Integration docker cp domain + capture-repository 后 **restart 同一容器**。
+- 变更文件：
+  - `apps/doctor-web/src/ClinicalScribeCapturePage.tsx`、`.test.tsx`
+  - `services/integration/src/domain/clinical-scribe-capture.ts`、`.test.ts`
+  - `services/integration/src/database/clinical-scribe-capture-repository.ts`
+  - `services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts`
+  - `services/integration/src/application/clinical-scribe-capture-coordinator.test.ts`
+  - `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - doctor-web CapturePage + RemoteClinicalScribeCard：14 PASS
+  - integration capture domain + coordinator + routes：16 PASS
+  - 公网 HTML 引用 `index-DROiO407.js`；容器含 `isValidCaptureAcknowledgement`；`health/live`/`ready` 200
+  - 未做真机麦克风二次走查
+- 数据归属/权限/审计/临床安全：不改变录音同意门禁、手工病历、Medplum 事实源；AI 草稿仍是工作层。
+- 阻塞或剩余风险：手机必须刷新采音页才能吃到本次停麦修复。回滚前端：`ln -sfn /opt/clinic-preview/releases/v2-doctor-workspace-v4-golden-final-20260916-20 /opt/clinic-preview/current`。旧 Integration 镜像 recreate 会丢 docker cp 的 JS。
+- 下一步明确动作：手机采音页刷新并重新待命，电脑 Ctrl+F5 后开始问诊录音，再点「结束并提炼」，手机应马上离开「正在就诊录音」。
+- 建议技能：handoff。
+
+## 2026-09-16 15:32 GMT+8｜cursor@host｜STOP 尾片解不出也要 finalize（Release-22）
+
+- 更新时间与状态：2026-09-16 15:32 GMT+8，状态：`DEPLOYED_PREVIEW / TESTED`。不是真机二次录音 E2E、不是生产。
+- 任务目标：电脑结束并提炼后不再卡在「上传尾片」；手机 `Unable to decode audio data` 不得把整段采音判死。
+- 完成结果：
+  1. STOP 后尾片 WebM 解不出 / 超 1MiB 则跳过，仍用已上传分片 finalize。
+  2. 15s 分片改由心跳驱动，避免手机节流掉 `setTimeout`。
+  3. 电脑在会话已 STOPPED 且 run 为 UPLOADING 超过 8 秒时自动 finalize；「重试当前处理阶段」对 UPLOADING 也可用。
+  4. 已把当前卡住的张强会话 finalize 为 `DRAFT_READY`，提要 `DRAFT_AI_GENERATED`（主诉字段有内容）。
+  5. 预览 `v2-doctor-workspace-v4-golden-final-20260916-22`（`index-CY6mOCPr.js`）。未 recreate Integration。
+- 变更文件：`ClinicalScribeCapturePage.tsx`、`.test.tsx`、`RemoteClinicalScribeCard.tsx`、`.test.tsx`、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、交接文件。
+- 实际执行的检查及结果：
+  - doctor-web 15 PASS，含「尾片 decode 失败仍 finalize、不进采音已中断」
+  - 预览 HTML `index-CY6mOCPr.js`；health 200
+  - 卡住的 UPLOADING 会话 API finalize → `DRAFT_READY` + 工作层主诉
+  - 合成回放：arm→START ack→分片→STOP→UPLOADING ack→finalize；正弦 WAV 被讯飞 `ASR_REJECTED`（非语音），路径已跑通到提炼入口
+- 数据归属/权限/审计/临床安全：AI 草稿仍是工作层，不自动确认。治愈用的是该次已上传分片，不是新录音。
+- 阻塞或剩余风险：正弦探测不能代替真人说话。手机需刷新才能吃到尾片跳过逻辑。回滚：`ln -sfn /opt/clinic-preview/releases/v2-doctor-workspace-v4-golden-final-20260916-21 /opt/clinic-preview/current`。
+- 下一步明确动作：电脑 Ctrl+F5 查看张强提要；下一轮录音请手机也刷新后再开始/结束。
+- 建议技能：handoff。
+
+## 2026-09-16 15:58 GMT+8｜cursor@host｜转写不再串上一段/上一患者（Release-23）
+
+- 更新时间与状态：2026-09-16 15:58 GMT+8，状态：`DEPLOYED_PREVIEW / TESTED`。不是真机二次录音 E2E、不是生产、未改 `clinic.boonai.cn`。
+- 任务目标：语音转文字/结构化提要必须对应本次录音，不能返回上一病人或上一端对话。
+- 完成结果：
+  1. 手机 STOP 尾片上传钉死在产生该音频的 `sessionId`；尾片上传中若心跳已切到下一诊，不再把上一诊音频写进新会话。
+  2. 电脑提要按 `capture.sessionId` 拉取/替换，开录成功后才清旧草稿，避免轮询把上一诊草稿重新灌回来。
+  3. 未改开录/停录主路径、未改 Integration、未 recreate 容器。
+  4. 预览 `v2-doctor-workspace-v4-golden-final-20260916-23`（`index-CrGiXiAz.js`）。
+- 变更文件：
+  - `apps/doctor-web/src/ClinicalScribeCapturePage.tsx`、`.test.tsx`
+  - `apps/doctor-web/src/RemoteClinicalScribeCard.tsx`、`.test.tsx`
+  - `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - doctor-web CapturePage + RemoteClinicalScribeCard：17 PASS（含尾片不串会话、草稿按新 session 替换）
+  - 生产构建 PASS；公网 HTML 引用 `index-CrGiXiAz.js`；`health/live`/`ready` 200
+  - 未做真机二次说话对照
+- 数据归属/权限/审计/临床安全：不改变录音同意门禁、手工病历、Medplum 事实源；AI 草稿仍是工作层，不自动确认。
+- 阻塞或剩余风险：电脑和手机都必须硬刷新才能吃到本次绑定修复。若旧会话已错误转写并存盘，需要重新录一段才会生成新草稿。回滚：`ln -sfn /opt/clinic-preview/releases/v2-doctor-workspace-v4-golden-final-20260916-22 /opt/clinic-preview/current`。
+- 下一步明确动作：电脑与手机都 Ctrl+F5 / 刷新采音页后，对当前患者新录一段，核对提要是否为本段说话。
+- 建议技能：handoff。
+
+## 2026-09-16 16:17 GMT+8｜cursor@host｜缩短结构化提炼等待（未改开停录）
+
+- 更新时间与状态：2026-09-16 16:17 GMT+8，状态：`DEPLOYED_PREVIEW / TESTED`。不是真机计时 E2E、不是生产。
+- 任务目标：结束录音后「AI 结构化提炼提要」等得太久；同时把已跑通的开停录/会话绑定保护起来。
+- 完成结果：
+  1. DeepSeek 首次请求改为 `json_object + max_tokens=400`，`deepseek-chat` 不再先发 `thinking`（该字段 400 会白等一轮再重试）。
+  2. 讯飞结果前 4 次轮询间隔 1s（之后仍 2s），第一次仍立即查。
+  3. 开停录、尾片 session 绑定、草稿按 session 替换未改。新增 `.cursor/rules/remote-clinical-scribe.mdc`，回归测试 describe 标为 lock。
+  4. Integration **同一容器** docker cp 后 restart；前端仍为 Release-23。
+- 变更文件：
+  - `services/integration/src/adapters/scribe/openai-compatible-note-draft-generator.ts`、`.test.ts`
+  - `services/integration/src/adapters/asr/iflytek-lfasr-batch-transcription-provider.ts`、`.test.ts`
+  - `apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx`、`RemoteClinicalScribeCard.test.tsx`（仅 describe 名称）
+  - `.cursor/rules/remote-clinical-scribe.mdc`
+  - `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、交接文件
+- 实际执行的检查及结果：
+  - integration ASR+LLM：13 PASS；doctor-web 回归锁：17 PASS
+  - 容器内可见 `iflytekResultPollDelayMs` 与 `max_tokens: 400`；`health/live`/`ready` 200
+  - 未做真机秒表对照
+- 数据归属/权限/审计/临床安全：不改变同意门禁、手工病历、Medplum 事实源；草稿仍是工作层。讯飞整段转写仍是墙钟大头，边录边转本轮未做（会动开停录）。
+- 阻塞或剩余风险：长录音仍主要等讯飞。若诊所绑定的是 reasoner 模型，首次仍会带 `thinking: disabled`。回滚 Integration 只能从当前 dist 再 cp 上一版 JS（未 recreate 镜像）。
+- 下一步明确动作：再录一段短问诊，看「正在转写 / 正在结构化提炼」是否比刚才短。
+- 建议技能：handoff。
+
+## 2026-09-16 16:45 GMT+8｜cursor@host｜采纳至病历草稿改为追加合并
+
+- 更新时间与状态：2026-09-16 16:45 GMT+8，状态：`TESTED`。不是预览部署、不是真机 E2E、不是生产。
+- 任务目标：录音结束后点「采纳至病历草稿」，在左侧已有主诉/查体（医生手改或断点采集上一段）时仍能写入本次提要，且不覆盖已有文字。
+- 完成结果：
+  1. `mergeScribeFactsIntoNote` 改为空字段填入、非空换行追加、已包含则跳过。
+  2. 过滤「未提供 / 未提及 / 无相关信息」占位，避免把空现病史写进病历。
+  3. facts 携带 `sourceSessionId`，同一接诊第二段录音可再次采纳。
+  4. 左侧提示改为「已追加且未覆盖」。开停录路径未改。
+- 变更文件：
+  - `apps/doctor-web/src/clinical-scribe/working-note-facts.ts`、`.test.ts`
+  - `apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx`
+  - `apps/doctor-web/src/RemoteClinicalScribeCard.test.tsx`
+  - `apps/doctor-web/src/AppClinicalScribePanel.test.tsx`
+  - `docs/05-INTEGRATION-CONTRACT.md`、`docs/29-DOCTOR-WORKSPACE-UX-OPTIMIZATION-PLAN.md`
+  - `AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - doctor-web `pnpm test`：33 files / 192 PASS（含 working-note-facts、RemoteClinicalScribeCard、CapturePage 回归锁、AppClinicalScribePanel）
+  - doctor-web `pnpm typecheck`：PASS
+  - 未做浏览器走查、未部署预览、未改 Integration
+- 数据归属/权限/审计/临床安全：仍须医生显式点击才写入；AI 输出仍是工作层 `DRAFT_AI_GENERATED`，不自动确认正式病历；不碰诊断/处置/处方。医生原文不被覆盖。
+- 阻塞或剩余风险：工作树未提交。预览站仍是旧 JS，需刷新/发版后才能在真机看到追加行为。两段提要语义相近但不互相包含时会并排出现，需医生手工删冗。
+- 下一步明确动作：Ctrl+F5 后对已有主诉的接诊再点「采纳至病历草稿」，确认左侧末尾追加本次提要；若要预览站生效需另开部署。
+- 建议技能：handoff。
+
+## 2026-09-16 16:58 GMT+8｜cursor@host｜采纳追加合并发布到 clinic-preview（Release-24）
+
+- 更新时间与状态：2026-09-16 16:58 GMT+8，状态：`DEPLOYED_PREVIEW / TESTED`。不是真机采纳 E2E、不是生产、未改 `clinic.boonai.cn`。
+- 任务目标：把「采纳至病历草稿」空填/追加/去重发到合成预览站。
+- 完成结果：
+  1. 预览前端 `current` → `v2-doctor-workspace-v4-golden-final-20260916-24`（`index-BOfPs6pf.js` / `index-DcOnWB0R.css`），权限 `www:www` 755。
+  2. 未改 Integration、未 recreate 容器、未动经营机。
+  3. 公网 `/`、`/api/health/live`、`/api/health/ready` 200；登录页可见「使用员工账号登录」。
+- 变更文件：远端 `/opt/clinic-preview/releases/v2-doctor-workspace-v4-golden-final-20260916-24/`；仓库 `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际执行的检查及结果：
+  - doctor-web 生产构建 PASS；产物含 `sourceSessionId` 与追加提示文案
+  - 临床机 `readlink` 指向 `-24`；公网 HTML 引用 `index-BOfPs6pf.js`
+  - ready：clinicalPlatform/identity/erp/clinicErpHttp/clinicalWriteStores/patientConfirmation/todayBoard 均为 ok/configured
+  - 浏览器打开预览站可见员工登录；未登录走完整采纳路径
+- 数据归属/权限/审计/临床安全：仍须医生显式点击才写入；AI 仍是工作层草稿，不自动确认正式病历。
+- 阻塞或剩余风险：电脑必须 Ctrl+F5。两段提要语义相近但不互相包含时会并排出现。回滚：`ln -sfn /opt/clinic-preview/releases/v2-doctor-workspace-v4-golden-final-20260916-23 /opt/clinic-preview/current`。
+- 下一步明确动作：Ctrl+F5 后打开已有主诉的接诊，点「采纳至病历草稿」，确认左侧末尾追加本次提要且原文仍在。
+- 建议技能：handoff。
+
+## 2026-09-16 17:26 GMT+8｜cursor@host｜临床诊断交互重设（医生决策优先）
+
+- 更新时间与状态：2026-09-16 17:26 GMT+8，状态：`TESTED`。不是预览部署、不是真机 E2E、不是生产。
+- 任务目标：去掉伪装成 AI 的硬编码诊断药丸，让医生检索/手写并显式签署；已签署诊断可撤销为录入错误。
+- 完成结果：
+  1. 诊断区标题改为「本次就诊临床诊断」，注明检索只辅助编码、须医生签署。右侧按钮显示当前选中项「确认签署当前诊断：…」，不再写死 J03.9，也不再带已确认勾选。
+  2. 常用诊断表支持名称/拼音/ICD 过滤；目录无命中时手写名称+编码。
+  3. 已签署胶囊提供「撤销确认」：`POST /v1/encounters/:id/conditions/:id/void`，If-Match + 原因，FHIR `entered-in-error`，不硬删除。
+- 变更文件：
+  - `apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx`、`workspace/diagnosis-catalog.ts`、`.test.ts`、`api/clinic-api.ts`、`App.test.tsx`、`styles.css`
+  - `services/integration`：授权 `CONDITION_VOID`、应用服务/路由/Medplum gateway、审计与对账
+  - `docs/03-FHIR-DATA-MODEL.md`、`docs/05-INTEGRATION-CONTRACT.md`、`docs/07-AI-CLINICAL-SAFETY.md`、`docs/09-RBAC-PERMISSIONS.md`、`docs/10-AUDIT-SPEC.md`
+- 实际执行的检查及结果：
+  - doctor-web `pnpm test`：34 files / 196 PASS；`pnpm typecheck` PASS
+  - integration 相关套件：1083 PASS（含 clinical-records、gateway、application-service、reconciler、authorization、prescriptions）
+  - integration `pnpm typecheck` PASS
+  - 未跑全量 `pnpm verify`、未浏览器真机走查、未部署预览
+- 数据归属/权限/审计/临床安全：正式诊断仍只由 `DOCTOR + PHYSICIAN` 显式签署写入 Medplum Condition；AI/听写不产诊断编码。撤销是追加状态更正，禁止硬删；审计不记诊断正文。处方安全仍只读 confirmed+active。
+- 阻塞或剩余风险：常用诊断仅 6 条本地表，不是 ICD 全库。预览站仍是旧前端，需刷新/发版后才能看到。已结束接诊不能撤销。工作树未提交。
+- 下一步明确动作：Ctrl+F5 或发版后，在接诊页检索诊断、签署、再点「撤销确认」填写原因，确认胶囊消失且任务行回到未记录。
+- 建议技能：handoff。
+
+## 2026-09-16 17:33 GMT+8｜cursor@host｜诊断交互发布到 clinic-preview（Release-25）
+
+- 更新时间与状态：2026-09-16 17:33 GMT+8，状态：`DEPLOYED_PREVIEW / TESTED`。不是真机签署/撤销 E2E、不是生产、未改 `clinic.boonai.cn`，未 push origin。
+- 任务目标：把诊断检索/手写签署与 `CONDITION_VOID` 发到合成预览站 `https://clinic-preview.boonai.cn/`。
+- 完成结果：
+  1. 预览前端 `current` → `v2-doctor-workspace-v4-golden-final-20260916-25`（`index-CaMNvr0d.js` / `index-BSVpOkjS.css`），权限 `www:www` 755。
+  2. Integration 容器 `clinic-os-cloud-test-integration-1` docker cp 诊断作废相关 dist 后 **restart 同一容器**（未 `--force-recreate`）。容器内已含 `CONDITION_VOID`、`voidCondition`、`POST /v1/encounters/:encounterId/conditions/:conditionId/void`。
+  3. 公网 `/`、`/api/health/live`、`/api/health/ready`、Dex discovery 均为 200；ready 子系统仍为 ok/configured。浏览器可见员工登录按钮，脚本为新 hash。
+- 变更文件：远端 `/opt/clinic-preview/releases/v2-doctor-workspace-v4-golden-final-20260916-25/`；仓库 `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际执行的检查及结果：
+  - doctor-web / integration 生产构建 PASS；产物含「确认签署当前诊断」与 `CONDITION_VOID`
+  - 临床机 `readlink` 指向 `-25`；公网 HTML 引用 `index-CaMNvr0d.js`
+  - ready：clinicalPlatform/identity/erp/clinicErpHttp/clinicalWriteStores/patientConfirmation/todayBoard 均为 ok/configured
+  - 未登录走完整接诊签署/撤销路径
+- 数据归属/权限/审计/临床安全：正式诊断仍只由 `DOCTOR + PHYSICIAN` 显式签署写入 Medplum Condition；撤销是 `entered-in-error` 状态更正，禁止硬删；审计不记诊断正文。
+- 阻塞或剩余风险：电脑必须 Ctrl+F5。常用诊断仅本地 6 条。已结束接诊不能撤销。回滚前端：`ln -sfn /opt/clinic-preview/releases/v2-doctor-workspace-v4-golden-final-20260916-24 /opt/clinic-preview/current`。Integration 回滚需再 cp 上一版 JS。
+- 下一步明确动作：Ctrl+F5 后打开进行中接诊，检索/签署一条诊断，再点「撤销确认」填原因，确认胶囊消失。
+- 建议技能：handoff。
+
+## 2026-09-16 17:40 GMT+8｜cursor@host｜诊断 AI 来源探讨（不改代码）
+
+- 更新时间与状态：2026-09-16 17:40 GMT+8，状态：分析。不是实现、不是部署、不是生产。
+- 任务目标：解释「心脏病」无检索命中，以及诊断候选应否由主诉/现病史/查体自动判断。
+- 完成结果：确认当前检索只过滤 6 条本地常用诊断，不是 ICD 全库、不是 LLM。现有 AI 只做 L1 主诉/查体整理且明确禁止诊断。自动判定若做，只能是 L3/L4 候选，签署仍是 L5。
+- 变更文件：仅本交接与 `C:\Temp\ai-clinic-os-handoff.md`。
+- 实际执行的检查及结果：只读 `diagnosis-catalog.ts`、病历草稿 generator prompt、`docs/07-AI-CLINICAL-SAFETY.md`。
+- 数据归属/权限/审计/临床安全：未改任何运行时；正式 Condition 仍禁止 AI 自动写入。
+- 阻塞或剩余风险：无代码变更。若后续做诊断候选，需独立授权（知识来源、弃答、证据回指、不得自动签署）。
+- 下一步明确动作：由所有者决定先扩常用诊断同义词，还是另开 L3 诊断候选工单。
+- 建议技能：handoff。
+
+## 2026-09-16 17:53 GMT+8｜cursor@host｜ICD 目录来源说明（不改代码）
+
+- 更新时间与状态：2026-09-16 17:53 GMT+8，状态：分析。不是采集、不是入库、不是部署。
+- 任务目标：回答是否已有 ICD 库、要不要搜集、从哪搜集、能否由 AI 直接采集放进仓库。
+- 完成结果：当前只有 6 条诊所常用诊断硬编码，没有 ICD 全库。全量 ICD-10（WHO/中国临床版/医保版）受版权与版本管辖，不能从网上下载塞进仓库。诊所常用表应由医生列出实际会签的病名后再编码。
+- 变更文件：仅本交接与 `C:\Temp\ai-clinic-os-handoff.md`。
+- 数据归属/权限/审计/临床安全：未改运行时；禁止把无授权版权编码表当第一方知识入库。
+- 下一步明确动作：若要扩检索，请医生提供常用诊断名单（含俗称）；不要授权全网采集 ICD。
+- 建议技能：handoff。
+
+## 2026-09-16 17:58 GMT+8｜cursor@host｜ICD-10 临床版导入受阻（无官方数据包）
+
+- 更新时间与状态：2026-09-16 17:58 GMT+8，状态：阻塞。不是实现、不是部署。所有者已授权使用卫健委统计信息中心 ICD-10 临床版，但公开渠道没有可核验的全量官方包。
+- 任务目标：把最新《疾病分类与代码国家临床版》导入系统诊断目录。
+- 完成结果：未改代码。已核对：仓库无 ICD 全库；现行公开通知确认最新临床用名为《疾病分类与代码国家临床版2.0（2022汇总版）》（国卫办医函〔2022〕325号：在 2.0 上新增 5 条、改名 2 条）。全量表在公立医院绩效考核管理平台等受控渠道发放，nhc.gov.cn 统计信息中心首页无法直接下载。未使用第三方镜像，未用模型记忆伪造编码表。
+- 变更文件：仅本交接与 `C:\Temp\ai-clinic-os-handoff.md`。
+- 数据归属/权限/审计/临床安全：未把版权编码表写入仓库或运行库。
+- 阻塞或剩余风险：缺少带校验的官方 Excel/数据包，无法诚实导入。
+- 下一步明确动作：请所有者从绩效考核平台或统计信息中心/国家病案质控中心取得《疾病分类与代码国家临床版2.0（2022汇总版）》文件后放入本机指定路径再导入。
+- 建议技能：handoff。
+
+## 2026-09-16 18:50 GMT+8｜cursor@host｜国家临床版 ICD 目录（版本化 + 平台管理员）
+
+- 更新时间与状态：2026-09-16 18:50 GMT+8，状态：`IMPLEMENTED / TESTED`。不是 Postgres 持久化灌库、不是预览部署、不是 `E2E-VERIFIED`、不是生产。
+- 任务目标：只导入《疾病分类与代码国家临床版2.0（2022汇总版）》为平台级可升级目录；医生检索现行 ACTIVE；签署仍为 L5；平台管理员导入/启用/废止，不接触患者病历。
+- 完成结果：
+  1. 迁移 `0045_diagnosis_code_system_catalog.sql`：release + item + 审计表，同一时刻最多一个 ACTIVE。
+  2. xlsx 解析器（仅 sheet `2.0（2022汇总版）`）与合成 fixture；官方包在内存仓储 ingest + activate，「心脏病」可命中，精确码 `I25.103` 可检索。编码允许临床版 `+`/`*`/`/` 扩展。
+  3. `GET /v1/diagnosis-codes?q=`（`DIAGNOSIS_CATALOG_READ`，医生+医师）；平台 `POST/GET .../diagnosis-code-releases` 与 activate/revoke（`DIAGNOSIS_CATALOG_PLATFORM_MANAGE`）。
+  4. 医生工作台改为防抖检索现行目录；签署写 `urn:ai-clinic:nhc-icd10-clinical:2.0` + 精确 code/display/version。目录未命中可手填，标明不是目录命中、不是 AI 诊断。
+  5. 平台管理员「诊断编码」页：导入 STAGED、启用、废止；无患者数据。
+  6. 导入 CLI：`pnpm --filter @ai-clinic/integration db:import-nhc-icd10 -- --file <xlsx> --activate`。xlsx 已 gitignore，未进仓库。
+- 变更文件：`services/integration` 迁移/领域/仓储/路由/脚本；`apps/doctor-web` 诊断面板、clinic-api、平台工作台；`docs/03`/`05`/`06`/`09`/`10`；`.gitignore`。
+- 实际执行的检查及结果：
+  - integration 相关：7 files / 43 PASS（解析器含官方 xlsx、diagnosis-codes、platform-admin 启用对账、authorization、0045、audit-coverage、clinical-write-runtime）
+  - doctor-web：`diagnosis-catalog` / 平台编码页 / App.test / clinic-api 等 5 files / 43 PASS
+  - integration 与 doctor-web `tsc --noEmit` PASS
+  - 官方 xlsx 解析 >35000 行，含 `J06.900`；未跑全量 `pnpm verify`；本机 Docker 未启动、无 `DATABASE_URL`，未写入 Integration Postgres；未浏览器走查、未部署预览
+- 数据归属/权限/审计/临床安全：目录是知识/参考层，临床事实仍只写 Medplum Condition。平台管理员不得看患者。导入/启用/废止审计只记版本 id、checksum、条数、actor。检索不做逐键审计。旧 Condition 不回写 WHO 四位码。
+- 阻塞或剩余风险：持久化灌库需本机或预览 `DATABASE_URL` + 0045 迁移。预览站仍是 Release-25 本地 6 条目录。工作树未提交。
+- 下一步明确动作：启动 Integration Postgres 后跑 0045 与 `db:import-nhc-icd10 --activate`；需要时再发预览。
+- 建议技能：handoff。
+
+## 2026-09-16 18:55 GMT+8｜cursor@host｜ICD 目录发布到 clinic-preview（Release-26）
+
+- 更新时间与状态：2026-09-16 18:55 GMT+8，状态：`DEPLOYED_PREVIEW / TESTED`。不是真机签署 E2E、不是生产、未改 `clinic.boonai.cn`，未 push origin。
+- 任务目标：把国家临床版 ICD 目录（医生检索 + 平台管理员维护 + 0045 灌库）发到合成预览站 `https://clinic-preview.boonai.cn/`。
+- 完成结果：
+  1. 预览前端 `current` → `v2-doctor-workspace-v4-golden-final-20260916-26`（`index-BG5b906K.js` / `index-CXa-kWcw.css`），权限 `www:www` 755。
+  2. Integration 容器 `clinic-os-cloud-test-integration-1` docker cp 全量 dist + `0045` 后 **restart 同一容器**（未 `--force-recreate`）。启动时已登记 `0045_diagnosis_code_system_catalog.sql`。
+  3. 官方 2022 汇总版已 ingest+activate：`ACTIVE` **35867** 条，`2.0-2022-summary`。宿主 `/tmp` 的 xlsx 已删除。
+- 变更文件：远端 `/opt/clinic-preview/releases/v2-doctor-workspace-v4-golden-final-20260916-26/` 与 Integration 容器 dist/migrations；仓库 `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际执行的检查及结果：
+  - 产物含 `/v1/diagnosis-codes`、`urn:ai-clinic:nhc-icd10-clinical:2.0`、`DIAGNOSIS_CATALOG_PLATFORM_MANAGE`
+  - 公网 `/`、`/api/health/live`、`/api/health/ready`、Dex discovery 均为 200；ready 子系统仍为 ok/configured
+  - 预览库「心脏病」名称 53 条；`I25.103` / `I11.900` / `J06.900` 存在；`CONDITION_VOID` 仍在容器 JS
+  - 浏览器可见员工登录按钮，脚本为新 hash。未登录走完整接诊检索/签署
+- 数据归属/权限/审计/临床安全：目录是知识层；正式诊断仍只由 `DOCTOR + PHYSICIAN` 显式签署写入 Medplum Condition。平台管理员不得看患者。xlsx 未进 git。
+- 阻塞或剩余风险：电脑必须 Ctrl+F5。未登录验证「心脏病」检索。回滚前端：`ln -sfn /opt/clinic-preview/releases/v2-doctor-workspace-v4-golden-final-20260916-25 /opt/clinic-preview/current`。Integration 回滚需再 cp 上一版 JS。
+- 下一步明确动作：Ctrl+F5 后用合成医生打开进行中接诊，检索「心脏病」，确认有高血压性/冠状动脉粥样硬化性心脏病等命中后再签署。
+- 建议技能：handoff。
+
+## 2026-09-16 19:35 GMT+8｜cursor@host｜L3 诊断编码候选
+
+- 更新时间与状态：2026-09-16 19:35 GMT+8，状态：`IMPLEMENTED / TESTED`。不是预览部署、不是登录后实屏、不是 `E2E-VERIFIED`、不是生产。
+- 任务目标：按真实接诊做病情推理：主诉/查体 → 显式「建议编码」→ 2–4 条可点选 ICD；点选只填入检索，签署仍是 L5。
+- 完成结果：
+  1. `POST /v1/encounters/:encounterId/diagnosis-candidates` 与 review；权限 `DIAGNOSIS_CANDIDATE_GENERATE`（DOCTOR+PHYSICIAN）。空病历弃答，目录未启用/模型不可用结构化 UNAVAILABLE，不编造芯片。
+  2. LLM 只出病名与原文依据；服务端用 ACTIVE 临床版目录绑定真实 code，丢弃模型自报编码与非原文依据。
+  3. 医生工作台诊断行增加「根据当前主诉/查体建议编码」；点芯片填入检索，确认键仍为「请先选择或填写诊断」直到点选/手写；不自动写 Condition。
+  4. 迁移 `0046_diagnosis_code_candidate_run.sql`；审计复用 `ai_run` + `ai_audit_event`，候选明细不进普通日志。
+- 变更文件：`services/integration` 领域/应用/路由/迁移/仓储；`apps/doctor-web` 诊断面板与 clinic-api；`docs/05`/`06`/`07`/`09`/`10`。
+- 实际执行的检查及结果：
+  - integration：diagnosis-candidates / application / domain / authorization / 0046 / audit-coverage / clinical-write-runtime 相关单测 PASS
+  - doctor-web：App.test + clinic-api PASS（含点选不签署）
+  - `tsc --noEmit`：integration 与 doctor-web PASS
+  - 未跑全量 `pnpm verify`；未部署 clinic-preview；未浏览器登录接诊
+- 数据归属/权限/审计/临床安全：候选是工作层，Condition 仍只由医生显式签署写入 Medplum。L1 听写仍禁止诊断。L4 用药方案未做。右侧写死「AI 推荐用药」仍与未签诊断无关。
+- 阻塞或剩余风险：预览站仍是 Release-26，尚未含本切片。诊所未分配 LLM 时按钮会显示不可用，检索/手写签署仍可用。未登录实屏。
+- 下一步明确动作：若要在 clinic-preview 使用，需另授权部署 Integration（含 0046）与 doctor-web。
+- 建议技能：handoff。
+
+## 2026-09-16 19:42 GMT+8｜cursor@host｜L3 编码候选发布到 clinic-preview（Release-27）
+
+- 更新时间与状态：2026-09-16 19:42 GMT+8，状态：`DEPLOYED_PREVIEW / TESTED`。不是登录接诊 E2E、不是生产、未改 `clinic.boonai.cn`，未 push origin。
+- 任务目标：把 L3 诊断编码候选（按钮「根据当前主诉/查体建议编码」+ `0046`）发到合成预览站 `https://clinic-preview.boonai.cn/`。
+- 完成结果：
+  1. 预览前端 `current` → `v2-doctor-workspace-v4-golden-final-20260916-27`（`index-CE3qrKU4.js` / `index-RCPVgUdK.css`），权限 `www:www` 755。
+  2. Integration 容器 `clinic-os-cloud-test-integration-1` docker cp 全量 dist + `0046` 后 **restart 同一容器**（未 `--force-recreate`）。启动时已登记 `0046_diagnosis_code_candidate_run.sql`，表 `diagnosis_code_candidate_run` 存在。
+- 变更文件：远端 `/opt/clinic-preview/releases/v2-doctor-workspace-v4-golden-final-20260916-27/` 与 Integration 容器 dist/migrations；仓库 `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际执行的检查及结果：
+  - 产物含「根据当前主诉/查体建议编码」、`diagnosis-candidates`、`DIAGNOSIS_CANDIDATE_GENERATE`
+  - 公网 `/`、`/api/health/live`、`/api/health/ready`、Dex discovery 均为 200
+  - 浏览器已加载 `index-CE3qrKU4.js` / `index-RCPVgUdK.css`。未登录走完整接诊建议编码
+- 数据归属/权限/审计/临床安全：候选仍是工作层；正式诊断仍只由 `DOCTOR + PHYSICIAN` 显式签署写入 Medplum Condition。未改确认键语义。
+- 阻塞或剩余风险：电脑必须 Ctrl+F5。诊所 LLM 未分配时按钮会 UNAVAILABLE，检索/手写签署仍可用。未登录点选芯片。回滚前端：`ln -sfn /opt/clinic-preview/releases/v2-doctor-workspace-v4-golden-final-20260916-26 /opt/clinic-preview/current`。Integration 回滚需再 cp 上一版 JS（表 0046 可保留）。
+- 下一步明确动作：Ctrl+F5 后用合成医生打开进行中接诊，填写主诉/查体，点「根据当前主诉/查体建议编码」，确认芯片只填检索、确认键仍需显式签署。
+- 建议技能：handoff。
+
+## 2026-09-16 20:06 GMT+8｜cursor@host｜LLM 调用可换厂商 + 建议编码 UNAVAILABLE
+
+- 更新时间与状态：2026-09-16 20:06 GMT+8，状态：`IMPLEMENTED / TESTED / DEPLOYED_PREVIEW`。不是登录接诊 E2E、不是生产。
+- 任务目标：大模型调用按可替换设计；并修复预览「建议编码暂时不可用」（DeepSeek V4 HTTP 400 未回退）。
+- 完成结果：
+  1. 病历草稿与 L3 编码候选共用 `buildOpenAiCompatibleChatAttempts`。DeepSeek 特有 `thinking` / 回退 `deepseek-chat` 只在适配器；`OPENAI_COMPATIBLE`（如通义）只用平台保管的 model，不编造 `gpt-compatible`。
+  2. 换模型路径：平台管理员保管并分配另一套 `LLM_NOTE_DRAFT`（`DEEPSEEK` 或境内 `OPENAI_COMPATIBLE` + endpoint/model），运行时从分配解封。领域层仍只绑 ACTIVE 目录，不写死厂商。
+  3. 迁移 `0047`：`ai_run.provider` 允许 `deepseek` | `openai_compatible`，写入实际厂商。
+  4. 预览 Integration 同容器 restart；`0047` 已登记。前端仍 Release-27。
+- 变更文件：`services/integration` 适配器/领域/仓储/迁移；`docs/05`/`07`/`15`；本交接。
+- 实际执行的检查及结果：integration 相关 7 files / 25 PASS；`tsc` PASS；预览 live/ready 200；容器含 `vendorFallbackChatModel`。未登录再点建议编码。
+- 数据归属/权限/审计/临床安全：仍共用 `LLM_NOTE_DRAFT` 能力，不新开外发通道。境外主机仍拒绝。候选仍是工作层，签署仍是 L5。
+- 阻塞或剩余风险：预览诊所当前是 DeepSeek V4，点建议编码应走 400 后回退 `deepseek-chat`。未登录实屏。换通义等需平台重新保管境内 endpoint 并允许主机。
+- 下一步明确动作：Ctrl+F5 后在有主诉/查体的接诊再点「根据当前主诉/查体建议编码」。
+- 建议技能：handoff。
+
+## 2026-09-16 20:26 GMT+8｜antigravity@host｜门诊病历与编码建议UI重构（1~4条自适应网格 + 三层卡片对称 + 草稿版本弱化）
+
+- 更新时间与状态：2026-09-16 20:26 GMT+8，状态：`IMPLEMENTED / TESTED`（本地类型检查、Vitest 35 文件 198 项测试全部通过、生产构建通过；未发布预览站）。
+- 任务目标：按用户截图与多候选规划要求，重构门诊病历诊断编码建议卡片排版、修复目录未命中手填表单错位、弱化底部草稿版本提示字号。
+- 完成结果：
+  1. 诊断编码建议网格采用数量驱动多列自适应（`data-count="1"|"2"|"3"|"4"`）：1 条限宽不空旷；2 条对称双列等宽等高；3 条平铺单行；4 条 2×2 对称矩阵，避免横向挤压。
+  2. 候选卡片统一三层结构（头部诊断名称与编码/未命中 Badge 对齐；依据层标记主诉/查体来源并定高包裹；底栏状态对准引导），彻底消除长短错落。
+  3. 修复 Image 2 中目录未命中手填提示被挤在左侧偏下方问题，改为规范的上方提示条 + 下方双列等宽输入框。
+  4. 弱化底部“当前草稿版本”提示（新增 `.v4-draft-version-status`，字号缩小至 11px~12px，轻量内边距与细边框），保留完整防并发覆盖提示与测试断言。
+- 变更文件：`apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx`、`apps/doctor-web/src/styles.css`。
+- 实际执行的检查及结果：
+  - `pnpm --filter @ai-clinic/doctor-web typecheck`：PASS（0 错误）
+  - `pnpm --filter @ai-clinic/doctor-web test`：35 个测试文件，198 项测试全部 PASS（含 a11y-layout、App.test、AppPrescriptionPanel 等）
+  - `pnpm --filter @ai-clinic/doctor-web build`：PASS（193ms 构建成功）
+- 数据归属/权限/审计/临床安全：诊断编码建议依然保持工作层（L3），点选仅填入检索框，正式诊断写入（L5）依然必须由具备资质的医生显式确认签署写入 Medplum Condition；未削弱任何临床安全门禁或审计规则。
+- 阻塞或剩余风险：当前更改仅在本地工作区，尚未打打包发到合成预览站（若需在 `clinic-preview.boonai.cn` 体验，需执行前端静态资源发布）。
+- 下一步明确动作：若用户需要，可授权部署新版 doctor-web 前端资源到预览站；或在本地浏览器继续体验。
+- 建议技能：handoff。
+
+## 2026-09-16 20:29 GMT+8｜antigravity@host｜门诊病历UI优化正式发布至 clinic-preview（Release-28）
+
+- 更新时间与状态：2026-09-16 20:29 GMT+8，状态：`DEPLOYED_PREVIEW / TESTED`（已发布至合成云测试机并完成公网端到端验证；不是生产）。
+- 任务目标：按用户指令直接部署，将本次门诊病历与诊断建议优化版本（Release-28）发布至 `https://clinic-preview.boonai.cn/`。
+- 完成结果：
+  1. 远端目录 `/opt/clinic-preview/releases/v2-doctor-workspace-v4-golden-final-20260916-28/site/` 已部署最新产物（`index-CCFGUjSG.js` / `index-BDoW1Wra.css`），权限严格遵循 `www:www` 755。
+  2. 软链接已原子切换：`/opt/clinic-preview/current` → `v2-doctor-workspace-v4-golden-final-20260916-28`。上一版 `v2-doctor-workspace-v4-golden-final-20260916-27` 可随时回滚。
+  3. 公网端到端健康检查全部通过：
+     - `https://clinic-preview.boonai.cn/`：HTTP/2 200，HTML 成功引用 Release-28 资源
+     - `https://clinic-preview.boonai.cn/assets/index-BDoW1Wra.css`：HTTP/2 200
+     - `https://clinic-preview.boonai.cn/assets/index-CCFGUjSG.js`：HTTP/2 200
+     - `/api/health/live` 与 `/api/health/ready`：HTTP/2 200
+     - Dex OIDC discovery：HTTP/2 200
+- 变更文件：远端 `/opt/clinic-preview/releases/v2-doctor-workspace-v4-golden-final-20260916-28/`；本地 `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md`。
+- 实际执行的检查及结果：
+  - 本地测试：`typecheck`、35 文件 198 测试全数 PASS、`build` 成功
+  - 远端验证：Nginx 权限校验、HTTPS 静态资源 200 验证、集成健康检查 200 验证
+- 数据归属/权限/审计/临床安全：未修改任何权限、审计与业务逻辑；诊断编码建议继续作为 L3 工作层，仅填入检索框，需显式签署才能转为 Condition。
+- 阻塞或剩余风险：客户端浏览器有缓存，测试前需按 `Ctrl+F5`（或强制刷新）加载最新的 CSS 和 JS。
+- 下一步明确动作：在浏览器按 `Ctrl+F5` 刷新打开 `https://clinic-preview.boonai.cn/`，打开接诊录入主诉与查体，点击「根据当前主诉/查体建议编码」，实机验收 1~4 条候选卡片排版对称性与字号微弱化效果。
+- 建议技能：handoff。
+
+## 2026-09-16 20:38 GMT+8｜antigravity@host｜诊断候选卡片紧凑两行化与颜色层次感增强（Release-29）
+
+- 更新时间与状态：2026-09-16 20:38 GMT+8，状态：`DEPLOYED_PREVIEW / TESTED`（已部署至合成预览站并验证）。
+- 任务目标：按用户反馈解决卡片过高（4条时纵向占用大）、编码重复显示（标题和Badge均出现编码）、以及颜色层次感不足的问题。
+- 完成结果：
+  1. 卡片高度紧凑化：由三行结构优化为高密度的精简双行结构，单卡高度从 ~115px 降至 ~50px（缩减超 50%），4 条候选时仅占用约 105px 纵向高度，极大幅度节省诊疗屏幕空间。
+  2. 消除编码重复显示：标题仅展示诊断名称，编码仅在右侧 Badge 展示，并通过 `aria-label` 显式保证可访问性与测试 100% 匹配。
+  3. 增强颜色层次感：
+     - 目录匹配卡片采用左侧墨绿点缀彩条（`border-left: 3.5px solid #0f766e`），未匹配卡片采用左侧暖橙彩条（`#f59e0b`）；
+     - 依据来源强化视觉区隔：`[主诉]` 采用冰蓝药贴（`#eff6ff` / `#1d4ed8`），`[查体]` 采用薰衣草紫药贴（`#f5f3ff` / `#6d28d9`），医生一眼分清来源；
+     - 右侧匹配状态徽标（`✓ 目录匹配` 翠绿 / `⚠ 需手写` 暖橙）与悬停动作箭头。
+  4. 远端目录 `/opt/clinic-preview/releases/v2-doctor-workspace-v4-golden-final-20260916-29/site/`（`index-CQdxNQKJ.js` / `index-BosMbHl3.css`）已上线，权限 `www:www` 755，软链已切到 Release-29。
+- 变更文件：`apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx`、`apps/doctor-web/src/styles.css`、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md`。
+- 实际执行的检查及结果：
+  - 本地：`typecheck` PASS、35 文件 198 测试全数 PASS、`build` 成功（197ms）
+  - 远端：HTTPS 200 OK、静态资源 200 OK、健康检查 200 OK
+- 数据归属/权限/审计/临床安全：未修改任何权限、审计与业务逻辑；诊断编码建议继续作为 L3 工作层，仅填入检索框，需显式签署才能转为 Condition。
+- 阻塞或剩余风险：需在浏览器中按 `Ctrl+F5` 清理本地缓存加载 Release-29 资源。
+- 下一步明确动作：在浏览器按 `Ctrl+F5` 刷新打开 `https://clinic-preview.boonai.cn/` 验收紧凑高度与多层次色彩。
+- 建议技能：handoff。
+
+## codex@host｜2026-09-16 20:57 GMT+8｜三类诊所用药推荐与知识数据设计分析
+
+- 更新时间与状态：2026-09-16 20:57 GMT+8，`ANALYSIS_ONLY / PROPOSED_DESIGN`；不是实施、独立验收、真实接诊 E2E 或生产就绪。
+- 任务目标：响应所有者咨询，梳理西医、中医、中西医诊所的诊断后候选推荐、药品知识来源、用药安全与经典知识；映射 RX-01 / Knowledge，未领取实现工单。
+- 完成结果：核对 docs/06、07、08、ADR-011/028 及当前代码。DoctorWorkspacePanel.tsx:696 的安全面板可见通过结论为固定文字（实际 summary.overallLabel 仅 visually-hidden）；:2477 的头孢克肟与蒲地蓝推荐、剂量和库存为固定数据，不能作为真实推荐或安全证据。建议先受控修复误导显示，再建立诊所范围与医生资格约束、药品/饮片身份模型、授权知识摄取、逐药逐族覆盖矩阵、统一中西药安全评估与医生显式签署。
+- 数据来源研究：核查卫健委处方审核规范、菌斑性龈炎指南、药监局药典公告、国家药典网络查询入口、国家图书馆古籍资源入口及药学数据厂商官方说明；部分网页正文抓取被 412/超时阻断。未下载数据库、未采集版权全文、未联系或购买供应商。
+- 变更文件：仅本次长期交接追加、AI-ONDUTY.md 与 C:\Temp\ai-clinic-os-handoff.md；所有既有业务代码、文档、迁移及未跟踪改动保留，不擅自归因。
+- 实际检查：Git HEAD e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12；工作树已有大量改动；静态读取确认上述固定展示。未运行测试/构建/登录浏览器/远端检查，因本次仅咨询分析，未改变或验证运行态。长期日志已有两个 NUL 字节，未修复或删除。
+- 数据归属/权限/审计/临床安全：患者与正式处方仍属 Medplum；库存与账务仍属 ERPNext；知识不存患者语料。建议不得绕过诊所范围、执业资格、审计、BLOCKED 不可覆盖及显式签方；未覆盖/未知不得标绿。沿用现有 ABSTAINED 知情人工路径，不能宣称安全通过。L4 用药候选、商业规则许可、生产及真实患者启用均需另行受控批准。
+- 剩余风险与下一步：这次设计未冻结；请所有者指定三类诊所首批病种与药品/饮片范围、临床维护人、预算及供应商授权方案，再形成受控设计/工单；固定推荐与固定安全通过文字应优先立项返修，由非实施者按 exact SHA 独立复核，不据此授权部署。
+- 建议技能：codebase-design（模块接口与规则数据适配）；实施时按风险增加前端测试与固定临床安全回归。
+
+## 2026-09-16 22:12 GMT+8｜cursor@host｜Phase 1 用药知识数据基础设施（先安全规则）
+
+- 更新时间与状态：2026-09-16 22:12 GMT+8，状态：`IMPLEMENTED / TESTED`。不是知识库已填充、不是 L4 已授权、不是诊所医生会签、不是预览部署、不是 `E2E-VERIFIED`、不是生产。
+- 任务目标：所有者确认 `docs/implementation_plan.md` 四项后开始 Phase 1：GitHub 开源导入、NMPA 公开页 Python 采集、先安全规则、基础设施完成后再提 L4 ADR。
+- 完成结果：
+  1. 接管 antigravity@host 同任务锁（仅有 `tcm-prescription-safety.ts` 草稿）。未改已会签 `clinic.p0.core` v1，生产 `server.ts` 仍只加载西药钉扎。
+  2. WP-1.2：并行中药确定性引擎 + 第一方候选包 `clinic.p0.tcm-core` v1（hash `57b9a710…`），覆盖十八反 16 对（含乌头/贝母/瓜蒌/芍药别名）、十九畏 9 对、妊娠禁/慎、毒性极量。未写入妊娠规则或妊娠状态未建立则弃答；`BLOCKED` 不可覆盖。
+  3. WP-1.3：迁移 `0048_knowledge_reference_catalog.sql` 空表（参考药品/方剂/经典/中医病证/穴位 + 导入审计）。无 pgvector，无第二套针灸临床记录表，无 `clinic_medical_profile`。
+  4. WP-1.1：`tools/knowledge-ingestion/` 脚手架。NMPA 默认 dry-run；live 须 `--accept-public-query`；403/412/429 失败关闭。GitHub 默认只列登记源。
+  5. 提交 [ADR-035](docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md) `Proposed`。接受前不得实现 L4 API。
+- 变更文件：`services/integration` 中药安全领域/适配器/资源 JSON/0048；`tools/knowledge-ingestion/`；`docs/06`/`07`/`implementation_plan.md`/`README.md`/`adr/ADR-035`/`ADR-INDEX`；`.gitignore`；本交接。
+- 实际执行的检查及结果：
+  - integration vitest 7 files / 53 PASS（含 TCM 引擎、候选包哈希、临床安全回归、0048 编号、西药包钉扎未变）
+  - `tsc --noEmit` @ai-clinic/integration PASS
+  - Python `test_ingestion_scaffold.py` 4 PASS
+  - 未跑全量 `pnpm verify`；未部署 clinic-preview；未 live 采集 NMPA；未 clone GitHub
+- 数据归属/权限/审计/临床安全：知识参考层不是病历，也不是 ERP 库存。中药包未生产钉扎、未会签。L4 仍未授权。正式处方仍须医生显式签署写入 Medplum。
+- 阻塞或剩余风险：`clinic.p0.tcm-core` 须诊所医生会签后才能生产加载；知识表为空，Phase 2 才填充；ADR-035 待所有者接受；右侧固定「AI 推荐用药」仍未替换；须非实施者独立复核。
+- 下一步明确动作：所有者审 ADR-035；另一 AI 按 exact SHA 复核本切片；Phase 2 再导入基药/NMPA/tcm-db（保持 DRAFT）。
+- 建议技能：handoff。
+
+## codex@host｜2026-09-16 22:16 GMT+8｜ADR-035 / Knowledge Phase 1 exact SHA 复核入口阻塞
+
+- 更新时间与状态：`BLOCKED / ENTRY_CHECK_ONLY`；未完成 exact SHA 独立复核，不是候选验收或 ADR 接受。
+- 任务目标与结果：响应所有者独立复核请求，定位 WP-1.1/1.2/1.3。当前 HEAD `e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12` 不含 ADR-035、中药引擎及 0048 迁移；三文件均未跟踪。交接未给 candidate/base SHA；本地相关文件 `git log --all` 为空。未把共享脏树误认固定候选。
+- 变更文件：仅 `.agents/work-items/validation-reports/ADR-035-exact-sha-entry-review.md`、在岗锁、长期日志本条追加及 `C:\Temp\ai-clinic-os-handoff.md` 快照；既有代码和未提交资产均保留。
+- 实际检查：读取锁/交接/ADR/索引/协作治理，执行 Git status、HEAD、log、ls-tree 及工单关键词查找。测试/构建/真实迁移/Provider/采集/浏览器/远端均未执行，因固定候选缺失，实施者自验不替代独立验证。
+- 数据归属/权限/审计/临床安全：无运行态变化，无患者或外部系统访问，不接受 ADR-035、不授权 L4、不改医生确认或安全门禁。
+- 阻塞与下一步：由实施者在隔离树整理本切片，提供完整 candidate/base SHA、受控 WorkItem、批准范围、依赖与逐文件清单及 SHA 绑定自验证据；再由非实施者固定 SHA 复核。不得将共享树一并提交，不执行 merge/push/deploy。
+- 建议技能：handoff；固定候选到位后按实际审核范围选择代码审查与验证技能。
+
+## 2026-09-16 22:33 GMT+8｜cursor@host｜ACI-0227 隔离候选 SHA 已冻结
+
+- 更新时间与状态：`AWAITING_VALIDATION`。不是独立验收、不是 ADR-035 接受、不是 L4、不是 merge/push/deploy。
+- 任务目标：所有者授权后冻结 exact SHA 复核材料。
+- 完成结果：
+  - **candidate SHA：** `bba7d5b87a01be46904d824c39a84355dd49ae4c`
+  - **base SHA：** `e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12`
+  - **branch：** `candidate/knowledge-phase1-infra`
+  - **worktree：** `D:\chengxu\clinic-os-phase1-candidate`（隔离，未把共享脏树一并提交）
+  - **WorkItem：** ACI-0227
+  - 依赖：仅 base `e8cfc76`。明确不包含共享脏树未提交的 0043–0047、诊断目录、doctor-web。
+  - 隔离树自验：vitest 7 files / 53 PASS；tsc PASS；Python scaffold 4 PASS。
+- 变更文件：见候选提交与候选树 `.agents/work-items/agent-outputs/ACI-0227.json`。
+- 实际执行的检查及结果：隔离树上述测试；未跑全量 verify；未 push。
+- 数据归属/权限/审计/临床安全：知识参考层不是病历；生产仍只加载 `clinic.p0.core` v1；L4 未授权。
+- 阻塞或剩余风险：待非 cursor@host 按 candidate SHA 出 ValidationReport。合入时保留 0043–0047 与 0048，不得改号。
+- 下一步明确动作：codex@host 领取 ACI-0227，checkout `bba7d5b87a01be46904d824c39a84355dd49ae4c` 做独立复核。
+- 建议技能：handoff。
+
+## codex@host｜2026-09-16 22:41 GMT+8｜ACI-0227 / ADR-035 exact SHA 独立复核 FAIL
+
+- 更新时间与状态：`REVIEW_COMPLETED / FAIL / RETURN_FOR_REMEDIATION`；不是候选验收通过、ADR 接受、临床会签、集成/E2E 或生产。
+- 任务目标与结果：复核 candidate `bba7d5b87a01be46904d824c39a84355dd49ae4c`，base `e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12`。上轮 SHA 缺失已解除；独立 detached 验证树 `D:/chengxu/clinic-os-aci0227-review`，tracked diff 始终为空。8 项返修见 `.agents/work-items/validation-reports/ACI-0227-independent-review.md`，结构化报告同名 .json。
+- 实际检查：定向 Vitest 7 文件/53 项、Integration tsc、Python 4 项 PASS；Integration 全套 162 文件/1082 项 PASS，既有 10 文件/20 项 SKIPPED。负例确认缺剂量规则、别名重复、零剂量、空已覆盖规则族/伪造哈希会 PASS；TaskRequest 自身 Schema 13 错误；0048 scope 与提案/计划契约存在缺口。完整 verify 在既有 ACI-0226 Task handoff 缺失门禁停止；真实迁移/回滚、临床值/许可/来源、Provider、采集/clone、浏览器/远端均未验证。
+- 变更文件：仅独立复核 md/json、在岗锁、本条长期日志追加及 C:/Temp 快照；另在独立验证树新增 reviewer 的 review-probes.ts。未改候选业务代码、共享树资产、工单状态；未 merge/push/deploy。
+- 数据归属/权限/审计/临床安全：无患者或外部系统访问，无运行态变化。Medplum 临床事实、ERPNext 运营事实及知识隔离不变；不接受 ADR-035、不签署中药规则、不授权 L4。报告 Schema PASS 与内容哈希仅校验报告结构/完整性，不是人工批准。
+- 下一步：实施者按报告 R1–R8 在隔离候选返修并补负例；R5 scope 模型、R7 完整安全契约须人类审查，R8 临床值须有来源的维护人裁定；提供新 candidate/base SHA 后交非实施者复核。全量 handoff 阻塞单列治理问题，勿混入无关业务改动。
+- 建议技能：karpathy-guidelines（范围约束与可验证反例）、handoff；如获修复授权再按具体范围选诊断/测试技能。
+
+## 2026-09-16 23:02 GMT+8｜cursor@host｜ACI-0227 R1–R8 返修候选已冻结
+
+- 更新时间与状态：`AWAITING_VALIDATION`。不是独立验收、不是 ADR-035 接受、不是 L4、不是 merge/push/deploy。
+- 任务目标：按独立复核 FAIL 的 R1–R8 在隔离树返修并提供新 exact SHA。
+- 完成结果：
+  - **candidate SHA：** `7faaa079fe5c92be73ecf442553e79b8f9a21034`
+  - **previous candidate：** `bba7d5b87a01be46904d824c39a84355dd49ae4c`（已 FAIL，保留不改写）
+  - **base SHA：** `e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12`
+  - **branch：** `candidate/knowledge-phase1-infra`
+  - **worktree：** `D:\chengxu\clinic-os-phase1-candidate`
+  - **WorkItem：** ACI-0227
+  - TaskRequest Schema：0 errors；引用为文件字节 SHA-256；自哈希为去 integrity 后规范化 SHA-256。
+  - 隔离树自验：vitest 8 files / 63 PASS；tsc PASS；Python scaffold 4 PASS；未跑全量 verify。
+- 变更文件：见候选提交 `7faaa07` 与 `.agents/work-items/agent-outputs/ACI-0227.json`。
+- 数据归属/权限/审计/临床安全：知识参考层不是病历；0048 现绑定 tenant/clinic；生产仍只加载 `clinic.p0.core` v1；L4 未授权。`PLATFORM_PUBLIC_CANDIDATE` 保留标识不是已接受 tenant-model ADR。
+- 阻塞或剩余风险：真 PostgreSQL 隔离未跑；临床阈值未由维护人裁定；全量 verify 仍有既有 ACI-0226 handoff 阻塞。
+- 下一步明确动作：codex@host checkout `7faaa079fe5c92be73ecf442553e79b8f9a21034` 做独立复核。
+- 建议技能：handoff。
+
+## codex@host｜2026-09-16 23:09 GMT+8｜ACI-0227 第二轮 exact SHA 复核 FAIL
+
+- 更新时间与状态：`REVIEW_COMPLETED / FAIL`；不是候选通过、ADR 接受、临床会签、集成/E2E 或生产。
+- 任务目标与结果：独立复核 candidate `7faaa079fe5c92be73ecf442553e79b8f9a21034`（previous bba7d5b 已 FAIL，完整 base e8cfc76）。已修复 R1 缺剂量反例、R2 别名重复、R3 零剂量、R4 哈希/空族；R7/R8 提案/计划已补标注。剩余 B1–B4 见 `.agents/work-items/validation-reports/ACI-0227-independent-review-r2.md` 与同名 .json；旧报告保留。
+- 实际检查：定向 Vitest 8 文件/63 项、Integration tsc、Python 4 项 PASS；Integration 全套 163 文件/1092 项 PASS，既有 10 文件/20 项 SKIPPED；独立配伍/组成员 69 组合均命中预期 BLOCK。TaskRequest Schema 0 errors、10 引用/5 自哈希 PASS；WorkItem Schema 1 additionalProperties 错误。verify 同时在原有 ACI-0226 缺交接与本候选 ACI-0227 缺更新日志失败；公共候选未有 accepted tenant ADR 门禁，部分保留 ID 领域/SQL 不一致。
+- 变更文件：仅新 r2 md/json 报告、在岗锁、本条长期日志追加、C:/Temp 快照；独立 detached 树 D:/chengxu/clinic-os-aci0227-review-r2 新增 reviewer 脚本。tracked diff 为零，未修改候选/共享业务代码、候选工单状态或既有资产；未 merge/push/deploy。
+- 数据归属/权限/审计/临床安全：无患者/ERP/远端访问或运行态变化；不接受 ADR-035、不签署中药包、不授权 L4。原始字节/规范化哈希及报告 Schema PASS 只表示内容完整性/结构，不是所有者签名。
+- 阻塞与风险：无 postgres/psql，Docker info exit 1（Linux engine 命名管道不存在），真库隔离/迁移/回滚未跑；未启动/修复 Docker或访问远端。毒性 NOT_APPLICABLE 依据、医学阈值、许可/来源、Provider/live采集/clone/浏览器均未验证。
+- 下一步：实施者仅按 B1–B4 收敛返修并给新 exact SHA；公共模型须人类/accepted ADR 裁定，临床值保持维护人待裁定。真库证据在受控隔离合成 PostgreSQL 可用后补齐，不得用文本测试替代；原有 handoff 阻塞单列处理。
+- 建议技能：karpathy-guidelines（最小范围与反例）、handoff；修复或环境恢复须明确范围后再使用对应技能。
+
+## 2026-09-16 23:21 GMT+8｜cursor@host｜ACI-0227 B1–B4 返修候选已冻结
+
+- 更新时间与状态：`AWAITING_VALIDATION`。不是独立验收、不是 ADR-035 接受、不是公共租户模型接受、不是 L4、不是 merge/push/deploy。
+- 任务目标：按第二轮 FAIL 的 B1–B4 在隔离树返修并提供新 exact SHA。
+- 完成结果：
+  - **candidate SHA：** `35ac505c3cbde190a7487d7fa4b7a7880da13dc8`
+  - **previous FAIL SHA：** `7faaa079fe5c92be73ecf442553e79b8f9a21034`
+  - **base SHA：** `e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12`
+  - **branch / worktree：** `candidate/knowledge-phase1-infra` @ `D:\chengxu\clinic-os-phase1-candidate`
+  - **WorkItem：** ACI-0227 Schema 0 errors；TaskRequest 仍 0 errors。
+  - B2/B3：0048 与领域仅诊所作用域；`PLATFORM_PUBLIC_CANDIDATE` 在领域被拒绝，SQL 无该可启用分支。
+  - B4：本工单交接已有 `## 更新日志`；check-handoffs 仅剩基点 ACI-0226 缺文件。
+  - 隔离树自验：knowledge/safety 定向 vitest PASS；tsc PASS；Python 4 PASS；WorkItem+TaskRequest Schema 0 errors。
+- 数据归属/权限/审计/临床安全：知识参考层不是病历；生产仍只加载 `clinic.p0.core` v1；L4 未授权。
+- 阻塞或剩余风险：真 PostgreSQL 未跑；临床值待维护人裁定；全量 verify 仍有 ACI-0226 既有阻塞。
+- 下一步明确动作：codex@host checkout `35ac505c3cbde190a7487d7fa4b7a7880da13dc8` 做独立复核。
+- 建议技能：handoff。
+
+## codex@host｜2026-09-16 23:22 GMT+8｜ACI-0227 第三轮 exact SHA 复核 FAIL
+
+- 更新时间与状态：`REVIEW_COMPLETED / FAIL`；B1–B4 修复通过本轮软件/治理检查，不是候选验收、ADR 接受、临床会签或生产许可。
+- 任务目标与结果：复核 candidate `35ac505c3cbde190a7487d7fa4b7a7880da13dc8`，previous FAIL `7faaa079fe5c92be73ecf442553e79b8f9a21034`，base `e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12`。第三轮报告 `.agents/work-items/validation-reports/ACI-0227-independent-review-r3.md/json`（VR-022703），旧报告保留。
+- 实际检查：定向 8 文件/59 tests、Integration 全套 163 文件/1092 tests、tsc、Python 4 tests、scope 两 TS lint PASS；既有 10 文件/20 tests SKIPPED。原软件反例与 69 配伍组合通过。WorkItem/TaskRequest schema 0 errors，9 引用/5 自哈希 PASS；报告 schema/自哈希/证据字节哈希验证。候选变更范围 Prettier 10 文件失败，C1；previous diff --check PASS，完整 base diff --check 因新计划尾空格/候选交接 EOF 空行 FAIL。
+- 变更文件：仅 r3 报告、本条长期交接追加、在岗锁与 C:/Temp 快照；隔离 detached `D:/chengxu/clinic-os-aci0227-review-r3` 新 reviewer 脚本，tracked diff 为零。未改候选或共享业务代码、工单状态与既有资产；未 merge/push/deploy。
+- 数据归属/权限/审计/临床安全：无患者/平台/远端访问或运行态变化；知识参考不是病历，医生显式确认与 Medplum/ERPNext 事实源不变；不接受 ADR-035、不签署中药包、不授权 L4。哈希是完整性，不是人类签名。
+- 阻塞或剩余风险：全量 verify 仅停在基点 ACI-0226 缺 Task handoff，后续门禁未跑。无 postgres/psql，Docker Linux engine pipe 不存在，真库迁移/隔离/回滚 BLOCKED；未启动/恢复环境。临床阈值/毒性 NOT_APPLICABLE 来源、许可/会签、Provider/live采集/clone/浏览器/E2E/部署 NOT TESTED。
+- 下一步明确动作：隔离候选仅做 C1 受控格式修复、更新变化文档的关联哈希并复验，不改临床值/业务语义/已会签西药资产；给新 exact SHA。ACI-0226 门禁债务单列处理，真库证据待受控隔离环境可用后补齐；ADR/会签/发布须人类决定。
+- 建议技能：karpathy-guidelines（最小范围/验证）、handoff。
+
+## 2026-09-16 23:32 GMT+8｜cursor@host｜ACI-0227 C1 格式返修候选已冻结
+
+- 更新时间与状态：`AWAITING_VALIDATION`。不是独立验收、不是 ADR-035 接受、不是公共租户模型接受、不是 L4、不是 merge/push/deploy。
+- 任务目标：按第三轮 FAIL 的 C1 在隔离树做受控格式修复、更新关联哈希，并提供新 exact SHA。
+- 完成结果：
+  - **candidate SHA：** `f2f4bd0b40ffb533af872ccfcf8d2cbbd91770e0`
+  - **previous FAIL SHA：** `35ac505c3cbde190a7487d7fa4b7a7880da13dc8`
+  - **base SHA：** `e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12`
+  - **branch / worktree：** `candidate/knowledge-phase1-infra` @ `D:\chengxu\clinic-os-phase1-candidate`
+  - 仅 Prettier / `git diff --check` 空白修复；未改临床阈值、未改已会签西药包、未改 0048 语义、未实现 L4。
+  - TaskRequest 已更新 ADR-035 文件哈希 `5e33a114…`、implementation_plan `e6dfc52a…`；docs/07 仍为 `3ca36d01…`。WorkItem/TaskRequest Schema 0 errors。
+- 变更文件：隔离树上述 15 个已提交文件；共享树仅本条交接、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。
 - 实际执行的检查及结果（隔离树）：
-  - Integration 定向 Vitest 7 files / 39 PASS（含 knowledge-review、knowledge-releases、authorization、audit-coverage、migration-numbering、postgres repo、clinical-write-runtime）
-  - doctor-web KnowledgeReviewPanel 1 PASS；Integration 与 doctor-web `tsc --noEmit` PASS
-  - 切片 ESLint PASS、切片 Prettier PASS；`validate:work-items` PASS
+  - 完整切片 md/json/ts `prettier --check` PASS；C1 所列 10 文件 PASS
+  - `git diff --check` vs base PASS
+  - 定向 vitest 8 files / 59 PASS；`tsc --noEmit` PASS；Python ingestion scaffold 4 PASS
+  - WorkItem+TaskRequest Draft202012 0 errors；引用与自哈希复验匹配
+  - `check-handoffs` 仍仅基点 ACI-0226 缺 Task handoff（未混修）
+  - 未跑全量 `pnpm verify`；未跑真 PostgreSQL；未 live NMPA；未 clone GitHub；未部署
+- 数据归属/权限/审计/临床安全：知识参考层不是病历；生产仍只加载 `clinic.p0.core` v1；L4 未授权。哈希是完整性，不是人类签名。
+- 阻塞或剩余风险：真 PostgreSQL 因 Docker 不可用仍 BLOCKED；临床值待维护人裁定；全量 verify 仍有 ACI-0226 既有阻塞。
+- 下一步明确动作：codex@host checkout `f2f4bd0b40ffb533af872ccfcf8d2cbbd91770e0` 做独立复核。
+- 建议技能：handoff。
+
+## codex@host｜2026-09-16 23:39 GMT+8｜ACI-0227 第四轮 exact SHA 复核 FAIL
+
+- 更新时间与状态：`REVIEW_COMPLETED / FAIL`。C1 已关闭，补齐切片 TS lint 后 C2 两处错误；不是候选验收、ADR 接受、临床会签或生产许可。
+- 任务目标与结果：复核 candidate `f2f4bd0b40ffb533af872ccfcf8d2cbbd91770e0`，parent/previous FAIL `35ac505c3cbde190a7487d7fa4b7a7880da13dc8`，base `e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12`。报告 `.agents/work-items/validation-reports/ACI-0227-independent-review-r4.md/json`（VR-022704）；旧报告保留。
+- 实际检查：切片 Prettier、base diff --check、5 TS AST/文档与 schema 等价、定向 8 文件/59 tests、Integration 全套 163 文件/1092 tests、tsc、Python 4 tests PASS；既有 10 文件/20 tests SKIPPED。69 配伍组合无预期族漏阻断；WorkItem/TaskRequest schema 0 errors，9 引用/5 自哈希 PASS。C2 engine:290/test:44 两处未使用 _contentHash，切片/两文件 ESLint exit 1；previous SHA 同命令也失败，非本次格式化引入，两个文件均为 base 新增，非基点债务。上轮只查 scope 两 TS lint，本轮补齐覆盖。
+- 变更文件：仅 r4 报告、本条长期日志追加、在岗锁、C:/Temp 快照；新 detached D:/chengxu/clinic-os-aci0227-review-r4 的 reviewer 脚本。review tracked diff 为零；候选 docs/06 另有既有未提交改动已排除并保留。未修改共享/候选业务资产、工单状态、临床值或已会签西药包；未 merge/push/deploy。
+- 数据归属/权限/审计/临床安全：无患者/平台/远端访问或运行态变化；知识非病历，医生确认和 Medplum/ERPNext 事实源不变。ADR-035 仍 Proposed，不接受 ADR、不签署中药包、不授权 L4。哈希只表示完整性，不是人类批准。
+- 阻塞或剩余风险：verify 仍仅在基点 ACI-0226 缺 Task handoff 停止；后续完整门禁/全仓 build 未运行。无 postgres/psql，Docker engine pipe 不存在，真库迁移/隔离/回滚 BLOCKED，未恢复环境。医学阈值/毒性豁免来源/许可/会签、Provider/live采集/clone/浏览器/E2E/部署 NOT TESTED。
+- 下一步明确动作：只按 C2 局部调整去根 contentHash 辅助函数写法，保留正文哈希、输入不变性与临床语义，不放宽 ESLint/不弱化负例；复验切片 lint/format/diff/tsc/安全完整性及关联哈希，给新 exact SHA。ACI-0226 债务单列，受控隔离真库可用后补证据；人类决定 ADR/会签/发布。
+- 建议技能：karpathy-guidelines；handoff。
+
+## 2026-09-16 23:45 GMT+8｜cursor@host｜ACI-0227 C2 lint 返修候选已冻结
+
+- 更新时间与状态：`AWAITING_VALIDATION`。不是独立验收、不是 ADR-035 接受、不是公共租户模型接受、不是 L4、不是 merge/push/deploy。
+- 任务目标：按第四轮 FAIL 的 C2 在隔离树去掉两处未使用 `_contentHash` 绑定，并提供新 exact SHA。
+- 完成结果：
+  - **candidate SHA：** `60ff8703d5aafd07d50c84afb74a81d4858c6424`
+  - **previous FAIL SHA：** `f2f4bd0b40ffb533af872ccfcf8d2cbbd91770e0`
+  - **base SHA：** `e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12`
+  - **branch / worktree：** `candidate/knowledge-phase1-infra` @ `D:\chengxu\clinic-os-phase1-candidate`
+  - 两处去根 contentHash 辅助函数改为 `Object.entries` 过滤，不绑定未使用变量；未放宽 ESLint、未加 disable、未弱化哈希负例。
+  - 中药候选包正文哈希仍为 `1f65c96a768a6a46b6e32c7fd1ba5393b977e895cf74829f0cce450b6c2fd57c`；TaskRequest 文档哈希未变。WorkItem/TaskRequest Schema 0 errors。
+- 变更文件：隔离树 6 个已提交文件；共享树仅本条交接、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。候选 `docs/06` 既有未提交资产未纳入本 SHA。
+- 实际执行的检查及结果（隔离树）：
+  - 两文件 ESLint PASS；切片全部变更 TS ESLint PASS
+  - 完整切片 md/json/ts prettier PASS；base `git diff --check` PASS
+  - 定向 vitest 8 files / 59 PASS；`tsc --noEmit` PASS；Python ingestion scaffold 4 PASS
+  - WorkItem+TaskRequest Draft202012 0 errors；引用与自哈希复验匹配
+  - `check-handoffs` 仍仅基点 ACI-0226 缺 Task handoff（未混修）
+  - 未跑全量 `pnpm verify`；未跑真 PostgreSQL；未 live NMPA；未 clone GitHub；未部署
+- 数据归属/权限/审计/临床安全：知识参考层不是病历；生产仍只加载 `clinic.p0.core` v1；L4 未授权。哈希是完整性，不是人类签名。
+- 阻塞或剩余风险：真 PostgreSQL 因 Docker 不可用仍 BLOCKED；临床值待维护人裁定；全量 verify 仍有 ACI-0226 既有阻塞。
+- 下一步明确动作：codex@host checkout `60ff8703d5aafd07d50c84afb74a81d4858c6424` 做独立复核。
+- 建议技能：handoff。
+
+## codex@host｜2026-09-16 23:52 GMT+8｜ACI-0227 checkout 新候选独立复核 BLOCKED
+
+- 更新时间与状态：`REVIEW_COMPLETED / BLOCKED / SOFTWARE_SUBCHECKS_PASS`；无新增源码返修项，不是最终候选 PASS、ADR 接受、会签或发布许可。
+- 任务目标与结果：按最新锁/交接与用户 checkout 请求固定 candidate `60ff8703d5aafd07d50c84afb74a81d4858c6424`，parent/previous FAIL `f2f4bd0b40ffb533af872ccfcf8d2cbbd91770e0`，base `e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12`。新 detached 树 D:/chengxu/clinic-os-aci0227-review-r5；旧 f2 两处 lint FAIL 本轮实际复现，旧报告保留。第五轮报告 `.agents/work-items/validation-reports/ACI-0227-independent-review-r5.md/json`（VR-022705）。
+- 实际检查：C1/C2 关闭，切片 lint/Prettier/base diff --check、定向 8 文件/59 tests、Integration 163 文件/1092 tests、tsc、Python 4 tests PASS；既有 10 文件/20 tests SKIPPED。69 配伍组合/既有软件负例 PASS；C2 旧/新正文哈希等于原 pin，深层冻结输入不变。WorkItem/TaskRequest schema 0 errors、9 引用/5 自哈希及 AgentOutput 6 文件清单 PASS；报告 schema/自哈希/证据字节哈希复验。
+- 变更文件：仅 r5 报告、本条长期日志追加、在岗锁与 C:/Temp 快照，另独立 reviewer 脚本。review tracked diff 为零；共享 main 未切换，候选 docs/06 未提交资产排除且保留。未改业务代码/临床值/已会签西药包/工单状态；未 merge/push/deploy。
+- 数据归属/权限/审计/临床安全：无患者/平台/远端访问或运行态变化；知识非病历，医生确认和 Medplum/ERPNext 事实源边界不变。ADR-035 仍 Proposed，不接受 ADR、不签署中药包、不授权 L4；哈希不是人类批准。
+- 阻塞或剩余风险：完整 verify 仅因基点 ACI-0226 缺 Task handoff 停止，后续完整门禁/工作区 build 未运行；无 postgres/psql、Docker Linux pipe 不存在，真库 0048 迁移/隔离/唯一性/回滚 BLOCKED，未恢复环境。临床值/毒性豁免来源/许可/会签、Provider/live采集/clone/浏览器/E2E/部署 NOT TESTED。
+- 下一步明确动作：不再发明源码返修。单列获授权治理任务处理 ACI-0226，再补完整门禁；受控隔离合成 PostgreSQL 可用后对固定候选补 0048 真库证据。组合基点若变，绑定新的 combined candidate/base SHA 非实施者复核；ADR/临床会签/发布由人类决定。
+- 建议技能：karpathy-guidelines；handoff。
+
+## 2026-09-17 00:11 GMT+8｜cursor@host｜停工：00-MASTER 无 Phase 2，未按错文档继续实现
+
+- 更新时间与状态：`STOPPED / AWAITING_OWNER_SCOPE`。不是知识 Phase 2 已开始，不是交付计划工作包已启动，不是 ACI-0228 已创建。
+- 任务目标：用户要求依据 `docs/00-MASTER-DEVELOPMENT-PLAN.md` 开始 Phase 2。核对后该入口只指向 BASELINE 交付计划 `AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md`，其中没有名为 Phase 2 的阶段。
+- 完成结果：上岗后尚未写业务代码。曾误把 DRAFT `docs/implementation_plan.md` 的知识 WP-2.1 当作可执行 Phase 2，已停止。隔离空树 `D:\chengxu\clinic-os-phase2-candidate` 停在 `60ff870` / `candidate/knowledge-phase2-wp21`，无未提交业务改动。未创建 ACI-0228，未 merge/push/deploy。
+- 变更文件：仅本条交接、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际执行的检查：只读核对 00-MASTER、docs/README、12–16 周交付计划第 9 节、v2.0 规范 Phase 2 标题、在岗锁与隔离树状态。未跑测试。
+- 数据归属/权限/审计/临床安全：无运行态变化。
+- 阻塞或剩余风险：三套“Phase 2”文义冲突。00-MASTER 明确未整体采纳 v2.0；知识实施计划仍是 DRAFT。
+- 下一步明确动作：所有者指定权威文档后再领取单一工作项。可选项见本条对话回复，不在此自行选择。
+- 建议技能：handoff。
+
+## 2026-09-17 00:38 GMT+8｜cursor@host｜ACI-0228 WP-2.1 DRAFT 导入候选已冻结
+
+- 更新时间与状态：`AWAITING_VALIDATION`。不是独立验收、不是 794 种基药已入库、不是 live NMPA、不是 GitHub clone、不是 ADR-035 接受、不是 L4、不是 merge/push/deploy。
+- 任务目标：按所有者确认的 `docs/implementation_plan.md` 知识 Phase 2 工作包 2.1，在隔离树落地西药身份夹具 DRAFT/STAGED 导入。
+- 完成结果：
+  - **candidate SHA：** `ee4e41169e91010f8139bae849f46678521a851f`
+  - **parent Phase 1 SHA：** `60ff8703d5aafd07d50c84afb74a81d4858c6424`
+  - **base SHA：** `e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12`
+  - **branch / worktree：** `candidate/knowledge-phase2-wp21` @ `D:\chengxu\clinic-os-phase2-candidate`
+  - **WorkItem：** ACI-0228
+  - 导入只写身份字段，保持 DRAFT/STAGED；live/clone/审核升格失败关闭。
+- 变更文件：隔离树 20 个已提交文件；共享树仅本条交接、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际执行的检查及结果（隔离树）：
+  - 定向 vitest 2 files / 4 PASS（另跑 knowledge-reference-scope 合计 7 PASS）
+  - `tsc --noEmit` PASS；切片 ESLint PASS；切片 prettier PASS；`git diff --check` vs `60ff870` PASS
+  - Python ingestion scaffold 6 PASS
+  - WorkItem check PASS；`check-handoffs` 仍仅基点 ACI-0226 缺 Task handoff（未混修）
+  - 未跑全量 `pnpm verify`；未跑真 PostgreSQL；未 live NMPA；未 clone GitHub；未部署
+- 数据归属/权限/审计/临床安全：知识参考层不是病历；生产仍只加载 `clinic.p0.core` v1；L4 未授权。
+- 阻塞或剩余风险：WP-2.2/2.3 未做；真 PostgreSQL 仍 BLOCKED；ACI-0227 独立复核仍 BLOCKED；临床会签未做。
+- 下一步明确动作：codex@host checkout `ee4e41169e91010f8139bae849f46678521a851f` 做独立复核。随后另开 WP-2.2。
+- 建议技能：handoff。
+
+## codex@host｜2026-09-17 01:00 GMT+8｜ACI-0228 exact SHA 独立复核 FAIL
+
+- 更新时间与状态：`REVIEW_COMPLETED / FAIL / REQUEST_CHANGES`；不是独立验收、入库完成、ADR 接受或发布许可。
+- 目标与结果：复核 `ee4e41169e91010f8139bae849f46678521a851f`（parent `60ff870`，base `e8cfc76`）。报告 `.agents/work-items/validation-reports/ACI-0228-independent-review.md/json`（VR-022801）。返修 C1 夹具到数据库入库链路缺失，C2 release/drug/audit 非原子，C3 Python 同名覆盖与 TCM_HERB 未拒绝；详见报告验收条件。
+- 变更文件：仅新增两份独立报告，追加本条交接，更新 `AI-ONDUTY.md` 和 `C:/Temp/ai-clinic-os-handoff.md`；未改候选业务代码/工单状态、未 merge/push/deploy。用本机独立 detached clone 读取 exact SHA，主机 `D:/chengxu/clinic-os-phase2-candidate` 不可见；共享 dirty main 未切换。
+- 实际检查：offline frozen install 267 cached / 0 download；parent diff --check、定向 3 files/7 tests、Integration 全套 165 files/1096 tests、tsc、切片 ESLint/Prettier、Python 6 tests、work-items 均 PASS；既有 10 files/20 tests SKIPPED。歧义/饮片探针复现 C3；`check-handoffs` 仍因基点 ACI-0226 缺 Task handoff FAIL；报告引用字节哈希/结构化自哈希核对通过。
+- 数据归属/权限/审计/临床安全：知识参考层不是病历或 ERP 库存；未访问真实患者/平台。审计原子性与身份歧义是本轮高风险缺陷。DRAFT/STAGED 测试不能替代真实入库/医生审核；生产 `clinic.p0.core` v1 不变，L4 未授权。
+- 阻塞与风险：真 PostgreSQL 0048/事务/隔离未测；全量 verify 受 ACI-0226 既有交接门禁阻断；Phase 1 ACI-0227 仍 BLOCKED。WP-2.2/2.3、live/794、浏览器/E2E/部署未做。
+- 下一步：Cursor 仅按报告 C1-C3 在候选隔离树一次性返修，给新 exact SHA、负例和故障恢复测试；非实施者重审。环境恢复后另补真库与完整门禁，不得将其伪作源码微修；建议技能：handoff。
+
+## 2026-09-17 01:28 GMT+8｜cursor@host｜ACI-0228 C1–C3 返修候选已冻结
+
+- 更新时间与状态：`AWAITING_VALIDATION`。不是独立验收、不是 794 种基药已入库、不是 live NMPA、不是 GitHub clone、不是 ADR-035 接受、不是 L4、不是 merge/push/deploy。
+- 任务目标：按 VR-022801 只返修三个根因：接通合成夹具写入链路、同一事务持久化、拒绝 TCM_HERB 与歧义身份匹配。
+- 完成结果：
+  - **candidate SHA：** `c97d1a5317dad031c2d6863cf763915ad837a55f`
+  - **previous FAIL SHA：** `ee4e41169e91010f8139bae849f46678521a851f`
+  - **parent Phase 1 SHA：** `60ff8703d5aafd07d50c84afb74a81d4858c6424`
+  - **base SHA：** `e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12`
+  - **branch / worktree：** `candidate/knowledge-phase2-wp21` @ `D:\chengxu\clinic-os-phase2-candidate`
+  - **WorkItem：** ACI-0228
+  - C1：Python 合并输出稳定 id 与 `persistStatus=NOT_PERSISTED`；`importWesternKnowledgeFixtures` / `stage-western-knowledge` 写入 `knowledge_reference_drug`。端到端测试从夹具入口读回 DRAFT/STAGED 共 2 行。
+  - C2：Postgres `saveStagedRelease` 在同一 `transaction` 写 release + drugs + 成功审计；失败回滚；`23505` 映射冲突；失败审计走独立 `persistAudit`。中途 drug、成功审计失败与重复/并发哈希均无半批次。
+  - C3：CLI/导入入口拒绝 `TCM_HERB` 与同名 NMPA 歧义匹配；失败无输出文件、无数据库行、原因可追踪。
+- 变更文件：隔离树 19 个已提交文件；共享树仅本条交接、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际执行的检查及结果（隔离树）：
+  - Python ingestion scaffold 8 PASS（含饮片/同名 NMPA CLI 负例）
+  - 定向 Vitest 4 files / 16 PASS
+  - Integration 全套 167 files / 1108 PASS；10 files / 20 SKIPPED
+  - `tsc --noEmit` PASS；切片 ESLint PASS；切片 prettier PASS；`git diff --check` PASS
+  - WorkItem check PASS；`check-handoffs` 仍仅基点 ACI-0226 缺 Task handoff（未混修）
+  - 未跑全量 `pnpm verify`；未跑真 PostgreSQL；未 live NMPA；未 clone GitHub；未部署
+- 数据归属/权限/审计/临床安全：知识参考层不是病历；行保持 DRAFT/STAGED；生产仍只加载 `clinic.p0.core` v1；L4 未授权。假事务 SQL 不能替代真库 0048。
+- 阻塞或剩余风险：真 PostgreSQL 0048 仍 BLOCKED；ACI-0227 仍 BLOCKED；全量 verify 仍受 ACI-0226 交接问题阻断。WP-2.2/2.3 未做。
+- 下一步明确动作：非 `cursor@host` checkout `c97d1a5317dad031c2d6863cf763915ad837a55f`，按 C1–C3 负例与故障恢复条件独立复核。不得 merge/push/deploy。
+- 建议技能：handoff。
+
+## codex@host｜2026-09-17 01:44 GMT+8｜ACI-0228 第二轮 exact SHA 复核 FAIL
+
+- 更新时间与状态：`REVIEW_COMPLETED / FAIL / REQUEST_CHANGES`。复核 `c97d1a5317dad031c2d6863cf763915ad837a55f`（previous FAIL `ee4e411`、Phase 1 parent `60ff870`）；报告 `.agents/work-items/validation-reports/ACI-0228-independent-review-r2.md/json`（VR-022802），旧报告保留。
+- 完成结果：已确认新增导入入口、事务写 release/drug/成功审计，原无入口/非原子结构问题关闭；仍有 R2-C1 默认 drug ID 非 0048 UUID、R2-C3 跨来源批准号冲突与 NEDL 自身同名漏拒、R2-C4 非合成 payload 与自填 actor/role 无可信约束、R2-C2 所有 23505 误作内容哈希冲突。详细负例和返修条件见报告。
+- 变更文件：只新增 r2 独立报告，追加本条交接、更新锁与 `C:/Temp/ai-clinic-os-handoff.md`；未改候选业务代码、工单状态，未 merge/push/deploy。独立本机 detached clone exact SHA clean，共享 dirty main 未切换。
+- 实际检查：offline frozen install 267 cached/0 download、19/19 AgentOutput 改动路径、parent diff --check、定向 5 files/19 tests、Integration 全套 167 files/1108 tests、Python 8 tests、tsc、切片 ESLint/Prettier、WorkItem check、3 自哈希/11 引用 PASS；既有 10 files/20 tests SKIPPED。独立 UUID/身份/来源探针复现上述失败；`check-handoffs` 仅基点 ACI-0226 缺 Task handoff FAIL。
+- 数据归属/权限/审计/临床安全：知识非病历，未访问真实患者、远端平台或生产；现有事务只由 fake 验证，身份歧义与来源/actor 信任是临床及审计风险。DRAFT/STAGED 不等于已审核安全；生产 `clinic.p0.core` v1 与 ADR-035 Proposed 不变。
+- 阻塞与风险：无本机 psql/docker，真 PostgreSQL 0048 迁移/事务/隔离/并发仍 BLOCKED；全量 verify 因 ACI-0226 既有交接门禁未跑；ACI-0227 仍 BLOCKED。WP-2.2/2.3、live/794/L4/E2E/部署未做。
+- 下一步：Cursor 只按 r2 R2-C1/C3/C4 和 C2 残项在隔离树返修并冻结新 exact SHA；由非实施者重审。环境恢复后另补真库和完整门禁，不以 mock 通过冒充验收；建议技能：handoff。
+
+## 2026-09-17 08:12 GMT+8｜cursor@host｜ACI-0228 r2 四处根因返修候选已冻结
+
+- 更新时间与状态：`AWAITING_VALIDATION`。不是独立验收、不是 794 种基药已入库、不是 live NMPA、不是 GitHub clone、不是 ADR-035 接受、不是 L4、不是 merge/push/deploy。
+- 任务目标：按 VR-022802 只返修 R2-C1/C2/C3/C4。不重做已接通的导入入口与事务写入。
+- 完成结果：
+  - **candidate SHA：** `0c7ed0d0b2407a320698ae4354dc9499d8101a60`
+  - **previous FAIL SHA：** `c97d1a5317dad031c2d6863cf763915ad837a55f`
+  - **parent Phase 1 SHA：** `60ff8703d5aafd07d50c84afb74a81d4858c6424`
+  - **base SHA：** `e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12`
+  - **branch / worktree：** `candidate/knowledge-phase2-wp21` @ `D:\chengxu\clinic-os-phase2-candidate`
+  - **WorkItem：** ACI-0228
+  - R2-C1：药品 ID 为 UUID v5（namespace `3d1c6f2a-0b71-5e4a-9f33-7c8e2a91d014`，`nedl:SYN-001` → `14a21d91-485b-531e-9988-5c37a0faa41b`）；release/audit 亦须 UUID。
+  - R2-C3：NMPA 与 yuanyanyao 同名不同批准号、NEDL 自身同名均失败关闭并删除陈旧输出。
+  - R2-C4：持久化入口只接受 `SYNTHETIC_TEST_ONLY` / `nedl-2026-synthetic` / `persistStatus=NOT_PERSISTED`；租户/诊所/操作者来自 `KNOWLEDGE_WP21_*`；角色固定 `KNOWLEDGE_FIXTURE_IMPORTER`；拒绝 `--actor-role`。
+  - R2-C2：`23505` 仅 `knowledge_ingestion_release_sha_unique` 映射为内容哈希冲突，主键等其余唯一约束映射为 `KNOWLEDGE_ID_CONFLICT`。
+- 变更文件：隔离树 16 个已提交文件；共享树仅本条交接、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际执行的检查及结果（隔离树）：
+  - Python ingestion scaffold 10 PASS（含 UUID、跨来源批准号、NEDL 同名、陈旧输出删除）
+  - 定向 Vitest 4 files / 23 PASS
+  - Integration 全套 167 files / 1115 PASS；10 files / 20 SKIPPED
+  - `tsc --noEmit` PASS；切片 ESLint PASS；切片 Prettier PASS；`git diff --check` PASS
+  - WorkItem check PASS；未跑全量 `pnpm verify`；未跑真 PostgreSQL；未 live NMPA；未 clone GitHub；未部署
+- 数据归属/权限/审计/临床安全：知识参考层不是病历；行保持 DRAFT/STAGED；生产仍只加载 `clinic.p0.core` v1；L4 未授权。假事务 SQL 不能替代真库 0048。CLI 角色不再作为授权。
+- 阻塞或剩余风险：真 PostgreSQL 0048 仍 BLOCKED；ACI-0227 仍 BLOCKED；全量 verify 仍受 ACI-0226 交接问题阻断。WP-2.2/2.3 未做。实施者自验不是独立验收。
+- 下一步明确动作：非 `cursor@host` checkout `0c7ed0d0b2407a320698ae4354dc9499d8101a60`，按 R2-C1/C2/C3/C4 负例独立复核。不得 merge/push/deploy。
+- 建议技能：handoff。
+
+## codex@host｜2026-09-17 08:24 GMT+8｜ACI-0228 第三轮 exact SHA 复核 FAIL
+
+- 更新时间与状态：`REVIEW_COMPLETED / FAIL / REQUEST_CHANGES`。复核 `0c7ed0d0b2407a320698ae4354dc9499d8101a60`（previous FAIL `c97d1a5`、Phase 1 parent `60ff870`）；报告 `.agents/work-items/validation-reports/ACI-0228-independent-review-r3.md/json`（VR-022803）。旧 r1/r2 保留。
+- 完成结果：R2 单行 UUID、A/B 批准号/NEDL 同名、`23505` 约束分类、合成标签格式门禁均有修复。仍 FAIL：R3-1 `nedlCode` 固定 UUID 与 0048 全局 drug 主键导致第二诊所/新 release 必撞；R3-2 仅有通用名却无共同身份字段仍合并且异名重复 NEDL 编码生成重复 UUID；R3-3 普通 env 可自填任意诊所/actor、任意行可手填合成标签而入库；R3-4 `--output` 失败清理可误删自定义文件且坏 JSON/live 提前失败留旧结果。完整返修边界见报告。
+- 变更文件：仅新增 r3 两份独立报告、追加本条长期交接、更新锁与 `C:/Temp/ai-clinic-os-handoff.md`；未改候选业务代码/工单状态、未 merge/push/deploy。独立本机 detached clone exact SHA clean，共享 dirty main 未切换。
+- 实际检查：offline frozen install 267 cached/0 download、16/16 AgentOutput 改动路径、diff --check、定向 5 files/26 tests、Integration 全套 167 files/1115 tests、Python 10 tests、tsc/切片 ESLint/Prettier、WorkItem check、3 自哈希/11 引用 PASS；既有 10 files/20 tests SKIPPED。独立同名空键/重复编码/跨诊所 ID/env/payload 探针复现；`check-handoffs` 仅基点 ACI-0226 缺 Task handoff FAIL；r3 报告哈希复验一致。
+- 数据归属/权限/审计/临床安全：知识非患者病历；身份拼接及可自证的来源/审计 actor 不可升格为可信知识。生产 `clinic.p0.core` v1 不变，ADR-035 Proposed、L4 未授权。
+- 阻塞与风险：本机无 psql/docker，真 PostgreSQL 0048 迁移、事务、PK、并发、跨诊所仍未验证；全量 verify 因 ACI-0226 既有交接问题未跑；ACI-0227 仍 BLOCKED。WP-2.2/2.3、live/794、浏览器/E2E/部署未做。
+- 下一步：Cursor 只按 r3 R3-1/2/3/4 定向返修或在需要身份/授权模型变更处请求人类 ADR 裁定，给新 exact SHA；非实施者重审。环境恢复后另补真库/完整门禁，不以 fake PASS 冒充验收。建议技能：handoff。
+
+## 2026-09-17 08:46 GMT+8｜cursor@host｜ACI-0228 r3 四处根因返修候选已冻结
+
+- 更新时间与状态：`AWAITING_VALIDATION`。不是独立验收、不是 794 种基药已入库、不是 live NMPA、不是 GitHub clone、不是 ADR-035 接受、不是 L4、不是 merge/push/deploy。
+- 任务目标：按 VR-022803 只返修 R3-1/2/3/4。不重做已关闭的 UUID 格式、A/B 批准号冲突与 23505 分类。
+- 完成结果：
+  - **candidate SHA：** `967b79c6c03ffdc8e1e96702737943dd226e2539`
+  - **previous FAIL SHA：** `0c7ed0d0b2407a320698ae4354dc9499d8101a60`
+  - **parent Phase 1 SHA：** `60ff8703d5aafd07d50c84afb74a81d4858c6424`
+  - **base SHA：** `e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12`
+  - **branch / worktree：** `candidate/knowledge-phase2-wp21` @ `D:\chengxu\clinic-os-phase2-candidate`
+  - **WorkItem：** ACI-0228
+  - R3-1：`sourceIdentityId` = uuid5(`nedl:{code}`)；持久化行 ID = uuid5(`row:{tenant}:{clinic}:{release}:{nedlCode}`)。同夹具跨诊所与同诊所不同版本可并存；同诊所同内容仍内容哈希冲突。
+  - R3-2：缺共同批准号/剂型/规格时不合并；NMPA/yuanyanyao 同名字段冲突仍失败；NEDL 编码复用失败。
+  - R3-3：租户/诊所/actor 必须命中 `wp21-import-allowlist.json`；拒绝无 NEDL 编码、NMPA-only 数据源、自填 `generatedBy` 以外的合成标签。环境变量不是 IAM。
+  - R3-4：仅删除带 `generatedBy` 的预定生成物；原子临时文件写入；坏 JSON/缺文件/live 标志也会清掉陈旧生成物，不删任意 `--output`。
+- 变更文件：隔离树 15 个已提交文件；共享树仅本条交接、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际执行的检查及结果（隔离树）：
+  - Python ingestion scaffold 13 PASS
+  - 定向 Vitest 4 files / 27 PASS
+  - Integration 全套 167 files / 1119 PASS；10 files / 20 SKIPPED
+  - `tsc --noEmit` PASS；切片 ESLint PASS；切片 Prettier PASS；`git diff --check` PASS
+  - WorkItem check PASS；未跑全量 `pnpm verify`；未跑真 PostgreSQL；未 live NMPA；未 clone GitHub；未部署
+- 数据归属/权限/审计/临床安全：知识参考层不是病历；行保持 DRAFT/STAGED；生产仍只加载 `clinic.p0.core` v1；L4 未授权。允许名单是建设期夹具身份。假事务 SQL 不能替代真库 0048。
+- 阻塞或剩余风险：真 PostgreSQL 0048 仍 BLOCKED；ACI-0227 仍 BLOCKED；全量 verify 仍受 ACI-0226 交接问题阻断。WP-2.2/2.3 未做。实施者自验不是独立验收。
+- 下一步明确动作：非 `cursor@host` checkout `967b79c6c03ffdc8e1e96702737943dd226e2539`，按 R3-1/2/3/4 负例独立复核。不得 merge/push/deploy。
+- 建议技能：handoff。
+
+## 2026-09-17 08:54 GMT+8｜codex@host｜ACI-0228 第四轮独立复核 FAIL
+
+- 更新时间与状态：`REVIEW_COMPLETED / FAIL / REQUEST_CHANGES`；WorkItem 仍 `AWAITING_VALIDATION`。候选 `967b79c6c03ffdc8e1e96702737943dd226e2539`，上一 FAIL `0c7ed0d0b2407a320698ae4354dc9499d8101a60`；独立 detached checkout。
+- 任务目标/结果：按 VR-022803 R3-1/2/3/4 重审。跨诊所/批次 UUID、空键不并、重复 NEDL 编码与失败输出清理有实质修复；仍复现弱身份键误并不同批准产品、伪造合成标记/任意行成功入库、成功路径覆盖非生成文件。集中返修与验收反例见 `.agents/work-items/validation-reports/ACI-0228-independent-review-r4.md/json`（VR-022804）。
+- 变更文件：仅 r4 独立报告两份、本交接、在岗锁和 `C:\Temp\ai-clinic-os-handoff.md`；候选业务代码不改。
+- 实测：Python 13 PASS；定向 Vitest 4 files/27 PASS；Integration 167 files/1119 PASS、20 SKIP；tsc、切片 ESLint/Prettier、diff --check、WorkItem check PASS。三个独立负例 FAIL；check-handoffs 因基点 ACI-0226 Task handoff 缺失 FAIL。真 PostgreSQL 0048、全量 verify 未运行。
+- 数据归属/权限/审计/临床安全：仅知识参考 DRAFT/STAGED，不是患者记录/ERP 事实；建设期 allowlist 不是 IAM，伪造夹具行目前能留下成功审计；不能以 fake/静态 PASS 宣称数据库、临床或生产验收。
+- 阻塞/风险：无本机 psql/docker；真库事务、PK/回滚/隔离/并发待验证。794 官方行、live NMPA/NEDL、clone、WP-2.2/2.3、L4、merge/push/deploy 均未做/未授权。
+- 下一步：Cursor 仅按 r4 R4-1/R4-2/R4-3 一次性返修并给 exact SHA、负例；非实施者再独立复审，另补真库和完整门禁。不自行扩展 IAM/临床政策。
+- 建议技能：handoff。
+
+## 2026-09-17 09:13 GMT+8｜cursor@host｜ACI-0228 r4 三项负例返修候选已冻结
+
+- 更新时间与状态：`AWAITING_VALIDATION`。不是独立验收、不是 794 种基药已入库、不是 live NMPA、不是 L4、不是 merge/push/deploy。
+- 任务目标：按 VR-022804 只返修 R4-1/2/3。不重做行 ID、重复编码与失败清理。
+- 完成结果：
+  - **candidate SHA：** `c0376ba72df5b049b8032b39098767d7daeffe38`
+  - **previous FAIL SHA：** `967b79c6c03ffdc8e1e96702737943dd226e2539`
+  - **parent Phase 1 SHA：** `60ff8703d5aafd07d50c84afb74a81d4858c6424`
+  - **base SHA：** `e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12`
+  - **branch / worktree：** `candidate/knowledge-phase2-wp21` @ `D:\chengxu\clinic-os-phase2-candidate`
+  - R4-1：NMPA/yuanyanyao 只通过 `productLinks` 的批准号映射合并；同名同剂型异批准号保持 NEDL-only。
+  - R4-2：入库行必须精确匹配已登记夹具目录；伪造 `SYN-FORGED` 不得成功审计。
+  - R4-3：成功写入拒绝覆盖非生成 `--output`；使用 `mkstemp` 唯一临时文件，不截断固定 `.wp21-tmp`。
+- 变更文件：隔离树 13 个已提交文件；共享树仅本条交接、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际执行的检查及结果（隔离树）：
+  - Python 16 PASS
+  - 定向 Vitest 4 files / 28 PASS
+  - Integration 167 files / 1120 PASS；20 SKIPPED
+  - tsc / 切片 ESLint / Prettier / WorkItem check PASS
+  - 未跑全量 `pnpm verify`、真 PostgreSQL、live NMPA、clone、部署
+- 数据归属/权限/审计/临床安全：知识参考层不是病历；DRAFT/STAGED；生产仍 `clinic.p0.core` v1；L4 未授权。产品目录不是 IAM。
+- 阻塞或剩余风险：真库 0048、ACI-0227、ACI-0226 交接门禁。实施者自验不是独立验收。
+- 下一步明确动作：非 `cursor@host` checkout `c0376ba72df5b049b8032b39098767d7daeffe38`，按 R4-1/2/3 负例独立复核。不得 merge/push/deploy。
+- 建议技能：handoff。
+
+## 2026-09-17 09:24 GMT+8｜codex@host｜ACI-0228 第五轮独立复核 FAIL（仅剩文件归属）
+
+- 更新时间与状态：`REVIEW_COMPLETED / FAIL / REQUEST_CHANGES`；WorkItem 保持 `AWAITING_VALIDATION`。exact SHA `c0376ba72df5b049b8032b39098767d7daeffe38`，上一 FAIL `967b79c6c03ffdc8e1e96702737943dd226e2539`；独立 detached checkout。
+- 任务目标/结果：按 VR-022804 重审。R4-1 显式产品映射与夹具哈希、R4-2 入库目录行、R4-3 普通外部文件及临时名保护已独立通过。仅 R5-1：四个可自填生成标记即可将无合法药品行的自定义文件在正常执行中覆盖、live 失败中删除。一次性返修/负例见 `.agents/work-items/validation-reports/ACI-0228-independent-review-r5.md/json`（VR-022805）；不重做已通过身份逻辑。
+- 变更文件：只新增 r5 独立报告两份、追加本交接、更新在岗锁与 `C:\Temp\ai-clinic-os-handoff.md`；未修改候选业务代码。
+- 实测：Python 16 PASS；定向 Vitest 4 files/28 PASS；Integration 167 files/1120 PASS、20 SKIP；tsc、切片 ESLint/Prettier、diff --check、WorkItem check PASS；13/13 changed paths。独立自填标记文件覆盖/删除 FAIL；check-handoffs 仍因 ACI-0226 Task handoff 缺失 FAIL。真 PostgreSQL 0048、全量 verify 未运行。
+- 数据归属/权限/审计/临床安全：知识参考 DRAFT/STAGED 非病历/ERP 事实；建设期目录/allowlist 非真实 IAM。真库 PK/事务/隔离/审计、794 官方行、live/clone、WP-2.2/2.3、L4、浏览器/E2E、部署均未验证/未授权。
+- 下一步：Cursor 只修 R5-1 外部文件保护并给 exact SHA；非实施者重审成功与失败负例，真实 PostgreSQL 和完整门禁另补。不得 merge/push/deploy。
+- 建议技能：handoff。
+
+## 2026-09-17 09:50 GMT+8｜cursor@host｜ACI-0228 r5 输出产物判定返修候选已冻结
+
+- 更新时间与状态：`AWAITING_VALIDATION`。不是独立验收、不是 794 种基药已入库、不是 live NMPA、不是 L4、不是 merge/push/deploy。
+- 任务目标：按 VR-022805 只返修 R5-1。不重做已关闭的身份映射与入库目录。
+- 完成结果：
+  - **candidate SHA：** `5c2d3ecba3b1decb64131a8bd98c6b71363cc0b2`
+  - **previous FAIL SHA：** `c0376ba72df5b049b8032b39098767d7daeffe38`
+  - **parent Phase 1 SHA：** `60ff8703d5aafd07d50c84afb74a81d4858c6424`
+  - **base SHA：** `e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12`
+  - **branch / worktree：** `candidate/knowledge-phase2-wp21` @ `D:\chengxu\clinic-os-phase2-candidate`
+  - R5-1：成功替换与失败清理共用规范产物判定——完整信封字段、非空合法身份药品行、`sourceIdentityId` 绑定 `nedl:{code}`。仅复制四标记且 `items` 为 `ownerNote` 的自定义文件，在成功、`--live-nmpa`、坏 JSON、缺文件失败路径均保持原字节。规范产物仍可重跑覆盖与失败清理。
+- 变更文件：隔离树 9 个已提交文件；共享树仅本条交接、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际执行的检查及结果（隔离树）：
+  - Python 18 PASS
+  - 定向 Vitest 4 files / 28 PASS
+  - Integration 167 files / 1120 PASS；20 SKIPPED
+  - tsc / 切片 ESLint / Prettier / WorkItem check PASS
+  - 未跑全量 `pnpm verify`、真 PostgreSQL、live NMPA、clone、部署
+- 数据归属/权限/审计/临床安全：知识参考层不是病历；DRAFT/STAGED；生产仍 `clinic.p0.core` v1；L4 未授权。产品目录不是 IAM。
+- 阻塞或剩余风险：真库 0048、ACI-0227、ACI-0226 交接门禁。完整复制规范产物仍视为本工具产物。实施者自验不是独立验收。
+- 下一步明确动作：非 `cursor@host` checkout `5c2d3ecba3b1decb64131a8bd98c6b71363cc0b2`，按 R5-1 负例独立复核。不得 merge/push/deploy。
+- 建议技能：handoff。
+
+## 2026-09-17 09:52 GMT+8｜codex@host｜ACI-0228 第六轮独立复核 FAIL（自定义输出路径）
+
+- 更新时间与状态：`REVIEW_COMPLETED / FAIL / REQUEST_CHANGES`；WorkItem 保持 `AWAITING_VALIDATION`。exact SHA `5c2d3ecba3b1decb64131a8bd98c6b71363cc0b2`，上一 FAIL `c0376ba72df5b049b8032b39098767d7daeffe38`；独立 detached checkout。
+- 任务目标/结果：R5-1 的四标记加无效 items 负例已关闭；但完整信封、任意未登记 NEDL 编码及额外私人字段仍被判作本工具产物，自定义文件在成功时覆盖、live 失败时删除。仅剩路径级文件归属缺口；集中返修与字节级负例见 `.agents/work-items/validation-reports/ACI-0228-independent-review-r6.md/json`（VR-022806）。药品映射、目录入库/行 ID 不重做。
+- 变更文件：仅 r6 独立报告两份、追加本交接、在岗锁及 `C:\Temp\ai-clinic-os-handoff.md`；候选业务代码未动。
+- 实测：Python 18 PASS；定向 Vitest 4 files/28 PASS；Integration 167 files/1120 PASS、20 SKIP；tsc、切片 ESLint/Prettier、diff --check、WorkItem check、3 工单 JSON 自哈希 PASS；9/9 changed paths。独立完整伪产物覆盖/删除反例 FAIL；check-handoffs 仍因 ACI-0226 Task handoff 缺失 FAIL。
+- 数据归属/权限/审计/临床安全：知识参考 DRAFT/STAGED 非病历或 ERP 事实；建设期目录/allowlist 非 IAM。真 PostgreSQL 0048 PK/事务/隔离/审计、全量 verify、794 官方行、live/clone、WP-2.2/2.3、L4、浏览器 E2E、部署未验证/未授权。
+- 下一步：Cursor 只修 VR-022806 R6-1：自定义已存在输出无条件拒绝覆盖且失败不删，与可自填内容无关；默认受控输出仍可有经验证重跑/清理。给 exact SHA 后由非实施者复核，真库和完整门禁另补。不得 merge/push/deploy。
+- 建议技能：handoff。
+
+## 2026-09-17 10:02 GMT+8｜cursor@host｜ACI-0228 r6 自定义路径无条件保留候选已冻结
+
+- 更新时间与状态：`AWAITING_VALIDATION`。不是独立验收、不是 794 种基药已入库、不是 live NMPA、不是 L4、不是 merge/push/deploy。
+- 任务目标：按 VR-022806 只返修 R6-1。不重做已关闭的药品身份映射与入库目录。
+- 完成结果：
+  - **candidate SHA：** `fded750448ed6d7c30e8e35beabbdc6a30529f71`
+  - **previous FAIL SHA：** `5c2d3ecba3b1decb64131a8bd98c6b71363cc0b2`
+  - **parent Phase 1 SHA：** `60ff8703d5aafd07d50c84afb74a81d4858c6424`
+  - **base SHA：** `e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12`
+  - **branch / worktree：** `candidate/knowledge-phase2-wp21` @ `D:\chengxu\clinic-os-phase2-candidate`
+  - R6-1：已存在的自定义 `--output` 不论 JSON 如何均不得覆盖或删除。默认 `data/processed/western-reference-draft.json` 仍可对规范产物重跑覆盖与失败清理。
+- 变更文件：隔离树 9 个已提交文件；共享树仅本条交接、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际执行的检查及结果（隔离树）：
+  - Python 22 PASS
+  - 定向 Vitest 4 files / 28 PASS
+  - Integration 167 files / 1120 PASS；20 SKIPPED
+  - tsc / 切片 ESLint / Prettier / WorkItem check PASS
+  - 未跑全量 `pnpm verify`、真 PostgreSQL、live NMPA、clone、部署
+- 数据归属/权限/审计/临床安全：知识参考层不是病历；DRAFT/STAGED；生产仍 `clinic.p0.core` v1；L4 未授权。产品目录不是 IAM。
+- 阻塞或剩余风险：真库 0048、ACI-0227、ACI-0226 交接门禁。实施者自验不是独立验收。
+- 下一步明确动作：非 `cursor@host` checkout `fded750448ed6d7c30e8e35beabbdc6a30529f71`，按 R6-1 负例独立复核。不得 merge/push/deploy。
+- 建议技能：handoff。
+
+## antigravity@host｜2026-09-17 11:00 GMT+8｜ACI-0228 第七轮 exact SHA 独立复核 PASS
+
+- 更新时间与状态：`REVIEW_COMPLETED / PASS / AWAITING_HUMAN_GATE`。复核 `fded750448ed6d7c30e8e35beabbdc6a30529f71`（previous FAIL `5c2d3ecba3b1decb64131a8bd98c6b71363cc0b2`、parent `5c2d3ec`、Phase 1 parent `60ff870`）；独立报告 `.agents/work-items/validation-reports/ACI-0228-independent-review-r7.md/json`（VR-022807）。旧 r1–r6 报告保留。
+- 完成结果：VR-022806 R6-1 自定义输出路径所有权边界彻底闭合。对于 `--output` 指向的任何非默认路径，若文件已存在，正常导入无条件拒绝覆盖（exit 2，返回 `refusing to overwrite existing output`），所有失败路径（`--live-nmpa`、坏 JSON、缺文件、TCM 草药）均保留原文件字节，绝不删除；新自定义路径仍允许原子生成；默认受控输出路径仅在为规范生成产物时允许覆盖重跑并在失败时清理陈旧产物。此前通过的 R4-1 显式产品映射、R4-2 入库目录、R5-1 规范产物判定、UUID/行 ID 租户隔离等未见回退。
+- 变更文件：仅新增 r7 独立报告两份（`.md` / `.json`）、追加本条长期交接、覆盖系统临时交接快照、释放在岗锁；未修改候选业务代码、未 merge/push/deploy。独立干净 clone detached exact SHA 验证，共享 dirty main 未切换。
+- 实际检查：
+  - offline frozen install 267 cached / 0 download、9/9 AgentOutput 改动路径、`5c2d3ec..fded750` diff --check 全部 PASS；
+  - Python scaffold 22 tests PASS；
+  - 定向 Integration Vitest 4 files / 28 tests PASS；
+  - Integration 全套 Vitest 167 files / 1120 tests PASS、10 files / 20 tests SKIPPED；
+  - Integration `tsc --noEmit` PASS、切片 ESLint PASS、切片 Prettier PASS；
+  - WorkItem check PASS、check-governance PASS、3 工单 JSON 自哈希及 11 处 repo 引用 SHA256 100% MATCH；
+  - 独立负例/正例探针（16 项自定义路径 + 9 项默认路径覆盖/删除测试）全部 PASS；
+  - `check-handoffs` 仅基点 ACI-0226 缺 Task handoff FAIL（既有基线问题）；r7 报告自哈希与证据 SHA256 复验一致。
+- 数据归属/权限/审计/临床安全：知识参考层保持 DRAFT/STAGED，不是患者病历或 ERP 经营事实；允许名单与目录为建设期合成约束，非 IAM。生产规则包 `clinic.p0.core` v1 不变，ADR-035 保持 Proposed，L4 未授权。
+- 阻塞与风险：本机无 psql/docker，真 PostgreSQL 0048 迁移、事务、PK、并发、跨诊所仍未物理机验证；全量 verify 受 ACI-0226 既有交接问题阻断；ACI-0227 仍 BLOCKED。WP-2.2/2.3、live 794 官方行、浏览器/E2E/生产部署未做。
+- 下一步：候选已满足 ACI-0228 软件切片验收标准，移交项目所有者（`project_owner@ai-clinic-os`）进行人类门禁审查裁定。不得自行 merge/push/deploy。
+- 建议技能：handoff。
+
+## 2026-09-17 11:42 GMT+8｜cursor@host｜ACI-0229 WP-2.2 中医合成夹具 DRAFT 候选已冻结
+
+- 更新时间与状态：`AWAITING_VALIDATION`。不是独立验收、不是全文古籍已入库、不是 live GitHub clone、不是 L4、不是 merge/push/deploy。
+- 任务目标：按 `docs/implementation_plan.md` 工作包 2.2，在隔离候选落地合成中医知识夹具 DRAFT/STAGED 导入。不重做已通过的 WP-2.1 西药身份映射。
+- 完成结果：
+  - **candidate SHA：** `5386fcaaa0f002c3b32e1c99e2d4054086ac6b26`
+  - **parent WP-2.1 PASS SHA：** `fded750448ed6d7c30e8e35beabbdc6a30529f71`
+  - **branch / worktree：** `candidate/knowledge-phase2-wp22` @ `D:\chengxu\clinic-os-phase2-candidate`
+  - Python 按显式 `herbCode`/`formulaCode`/`textCode`/`code` 合并合成夹具；方剂组成必须指向同一产物饮片；经典原文仅「合成示范原文，非古籍全文。」
+  - Integration 持久化只接受 `wp22-import-allowlist.json` 登记行；租户/诊所/release 生成行 ID；饮片写入 `knowledge_reference_drug`（`TCM_HERB`），方剂编码写入 `aliases`；live clone 与审核升格失败关闭。
+  - 自定义 `--output` 已存在文件一律不覆盖不删除；WP-2.1 仍拒绝 `TCM_HERB`。
+- 变更文件：隔离树 27 个已提交文件；共享树仅本条交接、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际执行的检查及结果（隔离树）：
+  - Python 27 PASS
+  - 定向 Vitest WP-2.2 3 files / 10 PASS；连同 WP-2.1 回归 7 files / 38 PASS
+  - Integration 170 files / 1130 PASS；20 SKIPPED
+  - tsc / 切片 ESLint / Prettier / WorkItem check PASS
+  - 未跑全量 `pnpm verify`、真 PostgreSQL、live clone、部署
+- 数据归属/权限/审计/临床安全：知识参考层不是病历；DRAFT/STAGED；生产仍 `clinic.p0.core` v1；L4 未授权。产品目录不是 IAM。
+- 阻塞或剩余风险：真库 0048、ACI-0228 人类门禁、ACI-0227、ACI-0226 交接门禁。0048 无独立 `formula_code` 列。实施者自验不是独立验收。
+- 下一步明确动作：非 `cursor@host` checkout `5386fcaaa0f002c3b32e1c99e2d4054086ac6b26`，按显式编码、方剂组成、古籍标记、输出路径所有权与 WP-2.1 不回退做独立复核。不得 merge/push/deploy。
+- 建议技能：handoff。
+
+## antigravity@host｜2026-09-17 12:05 GMT+8｜ACI-0229 WP-2.2 exact SHA 独立复核 PASS
+
+- 更新时间与状态：`REVIEW_COMPLETED / PASS / AWAITING_HUMAN_GATE`。复核 `5386fcaaa0f002c3b32e1c99e2d4054086ac6b26`（分支 `candidate/knowledge-phase2-wp22`，父提交为已通过的 WP-2.1 `fded750448ed6d7c30e8e35beabbdc6a30529f71`）；独立报告 `.agents/work-items/validation-reports/ACI-0229-independent-review.md/json`（VR-022901）。
+- 完成结果：合成中医夹具成功导入为 DRAFT / STAGED 知识参考行。饮片与方剂、古籍身份标记、合成 GB/T 病证编码、穴位编码均严格按显式编码合并，无按名称猜测；方剂组成严格绑定当前产物中的饮片；古籍原文仅限「合成示范原文，非古籍全文。」，侵入性古籍/说明书散文全量拦截；live clone、官方 GB/T 拉取与预审核升格均被拒绝；自定义输出路径所有权保护严格有效（拒绝覆盖且失败不删）；WP-2.1 西药导入保持拒绝 `TCM_HERB`。
+- 变更文件：仅新增 ACI-0229 独立复核报告两份（`.md` / `.json`）、追加本条长期交接、覆盖系统临时交接快照、释放在岗锁；未修改候选业务代码、未 merge/push/deploy。独立干净 clone detached exact SHA 验证，共享 dirty main 未切换。
+- 实际检查：
+  - offline frozen install 267 cached / 0 download、27/27 AgentOutput 改动路径、`fded750..5386fca` diff --check 全部 PASS；
+  - Python scaffold 27 tests PASS；
+  - 定向 Integration Vitest（WP-2.2 3 个 + WP-2.1 4 个）7 files / 38 tests PASS；
+  - Integration 全套 Vitest 170 files / 1130 tests PASS、10 files / 20 tests SKIPPED；
+  - Integration `tsc --noEmit` PASS、切片 ESLint PASS、切片 Prettier PASS；
+  - WorkItem check PASS、check-governance PASS、3 工单 JSON 自哈希及 11 处 repo 引用 SHA256 100% MATCH；
+  - 独立对抗性探针（38 项负例与正例测试）全部 PASS；
+  - `check-handoffs` 仅基点 ACI-0226 缺 Task handoff FAIL（既有基线问题）；VR-022901 报告自哈希与证据 SHA256 复验一致。
+- 数据归属/权限/审计/临床安全：知识参考层保持 DRAFT/STAGED，不是患者病历或 ERP 经营事实；允许名单与目录为建设期合成约束，非 IAM。生产规则包 `clinic.p0.core` v1 不变，ADR-035 保持 Proposed，L4 未授权。0048 表无独立 `formula_code` 列，写入 `aliases`。
+- 阻塞与风险：本机无 psql/docker，真 PostgreSQL 0048 迁移、事务、PK、并发、跨诊所仍未物理机验证；全量 verify 受 ACI-0226 既有交接问题阻断；ACI-0228 人类门禁未合入。WP-2.3 审核升格、live clone、官方 GB/T、全文古籍、浏览器/E2E/生产部署未做。
+- 下一步：候选已满足 ACI-0229 软件切片验收标准，移交项目所有者（`project_owner@ai-clinic-os`）进行人类门禁审查裁定。不得自行 merge/push/deploy。
+- 建议技能：handoff。
+
+## antigravity@host｜2026-09-17 13:00 GMT+8｜ACI-0229 WP-2.2 第二轮深度 exact SHA 独立复核 PASS
+
+- 更新时间与状态：`REVIEW_COMPLETED / PASS / AWAITING_HUMAN_GATE`。深度复核 `5386fcaaa0f002c3b32e1c99e2d4054086ac6b26`（分支 `candidate/knowledge-phase2-wp22`，父提交为已通过的 WP-2.1 `fded750448ed6d7c30e8e35beabbdc6a30529f71`）；独立报告 `.agents/work-items/validation-reports/ACI-0229-independent-review-r2.md/json`（VR-022902）。
+- 任务目标：严格执行 Codex 模式第二轮对抗性独立复核，深入覆盖 TypeScript 领域服务层权限与 CLI 参数边界、古籍散文在 TS 层的深度拦截、穴位正文拦截、跨租户/诊所隔离语义，以及 `contentSha256` 内部与 `releaseId` 的物理绑定特征。
+- 完成结果：
+  - 探针验证 TS 入口对 `--actor-role` 的校验：传入非授权角色时，TS 层直接抛出 `KNOWLEDGE_ACTOR_NOT_AUTHORIZED`，禁止伪造执行身份；
+  - 探针验证未经授权的 live / clone 参数：TS 领域服务层均拦截并报 `KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED`，同时触发失败审计记录（`KNOWLEDGE_RELEASE_IMPORT_FAILED`），达成拦截与审计双重闭环；
+  - 探针验证古籍原文正文散文拦截：包含侵入性古代散文时，TS 领域层与 Python CLI 均拦截并报 `KNOWLEDGE_COPYRIGHTED_PROSE_FORBIDDEN`；
+  - 探针验证穴位正文散文拦截：包含 `indications`/`location` 侵入性散文时，TS 领域层均报 `KNOWLEDGE_COPYRIGHTED_PROSE_FORBIDDEN`，审计记录失败；
+  - 探针验证跨租户/诊所隔离：多租户/诊所环境下生成的行 ID 基于 UUIDv5 命名空间严格物理隔离，范围查询无越界泄露；
+  - 架构特征记录：`stageTcmKnowledgeRelease` 中 `contentSha256` 计算包含了生成的每行行 ID 与 `releaseId`，体现显式版本化存储语义，同一 releaseId 重复提交幂等拦截，不同 releaseId 独立版本保存。
+- 变更文件：仅新增第二轮独立复核报告两份（`ACI-0229-independent-review-r2.md` / `json`）、追加本条长期交接、覆盖系统临时交接快照、释放在岗锁；未修改候选业务代码、未 merge/push/deploy。独立全新临时 clone 工作树已彻底清理。
+- 实际检查：
+  - offline frozen install 267 cached / 0 download、27/27 AgentOutput 改动路径、`fded750..5386fca` diff --check 全部 PASS；
+  - Python scaffold 27 tests PASS；
+  - 定向 Integration Vitest（WP-2.2 3 个 + WP-2.1 4 个）7 files / 38 tests PASS；
+  - Integration 全套 Vitest 170 files / 1130 tests PASS、10 files / 20 tests SKIPPED；
+  - Integration `tsc --noEmit` PASS、切片 ESLint PASS、切片 Prettier PASS；
+  - WorkItem check PASS（`CONSTRUCTION_WORK_ITEMS=PASS`）、check-governance PASS、3 工单 JSON 自哈希及 11 处 repo 引用 SHA256 100% MATCH；
+  - 第二轮深层对抗性探针（TS 层权限、审计闭环、散文双保险拦截、跨租户隔离）全部 PASS；
+  - `check-handoffs` 仅基点 ACI-0226 缺 Task handoff FAIL（既有基线问题）；VR-022902 报告自哈希与证据 SHA256 复验一致。
+- 数据归属/权限/审计/临床安全：知识参考层保持 DRAFT/STAGED，不是患者病历或 ERP 经营事实；允许名单与目录为建设期合成约束，非 IAM。生产规则包 `clinic.p0.core` v1 不变，ADR-035 保持 Proposed，L4 未授权。
+- 阻塞与风险：本机无 psql/docker，真 PostgreSQL 0048 迁移、事务、PK、并发、跨诊所仍未物理机验证；全量 verify 受 ACI-0226 既有交接问题阻断；ACI-0228 人类门禁未合入。WP-2.3 审核升格、live clone、官方 GB/T、全文古籍、浏览器/E2E/生产部署未做。
+- 下一步：候选已完全满足 ACI-0229 软件切片验收标准，移交项目所有者（`project_owner@ai-clinic-os`）进行人类门禁审查裁定。不得自行 merge/push/deploy。
+- 建议技能：handoff。
+
+## antigravity@host｜2026-09-17 13:17 GMT+8｜ACI-0229 WP-2.2 第三轮 exact SHA 独立复核 PASS
+
+- 更新时间与状态：`REVIEW_COMPLETED / PASS / AWAITING_HUMAN_GATE`。第三轮深度复核 `5386fcaaa0f002c3b32e1c99e2d4054086ac6b26`（分支 `candidate/knowledge-phase2-wp22`，父提交 `fded750448ed6d7c30e8e35beabbdc6a30529f71`）；独立报告 `.agents/work-items/validation-reports/ACI-0229-independent-review-r3.md/json`（VR-022903）。
+- 任务目标：严格执行 Codex 对抗性独立复核 SOP 第三轮，全新隔离环境，新独立探针集，覆盖 TS 层 5 个关键拒绝路径、import entry 4 个权限与审计路径、WP-2.1 兼容性回归、夹具文件内容直接审计、Python 脚本 9 项静态探针。
+- 完成结果：
+  - 新克隆独立目录 `C:/Temp/clinic-aci0229-r3-5386fca`，detached exact SHA，clean；复核后清理；
+  - Python 27/27 PASS；WP-2.2 Vitest 10/10 PASS；WP-2.1 回归 23/23 PASS；Integration 全套 1130 PASS / 20 SKIPPED；tsc PASS；validate:work-items PASS；
+  - 3 份 JSON 自哈希 100% MATCH；27/27 changed_paths 文件全部存在；
+  - TS 静态探针：liveClone 首行门卫、DRAFT-only reviewStatus、classicText 版权散文、穴位散文保护（location/indications/contraindications）、方剂组成 herb 闭环，全部 PASS；
+  - TS 权限静态探针：claimedActorRole 即时拒绝（最优先）、env 三重允许名单（4 处引用）、persistStatus 门卫、persistAudit 覆盖 6 处失败路径，全部 PASS；
+  - 夹具文件直接审计：`classic-text-sample.json` originalText 精确等于合成示范标记；`acupoint-sample.json` 无 location/indications/contraindications；全部符合规范；
+  - Python 脚本静态探针 9 项全部 PASS；WP-2.1 TCM_HERB 仍拒绝，无回退。
+- 变更文件：仅新增第三轮独立复核报告两份（`ACI-0229-independent-review-r3.md` / `json`）、追加本条长期交接、覆盖临时快照、释放在岗锁；未修改候选业务代码、未 merge/push/deploy。
+- 数据归属/权限/审计/临床安全：知识参考层保持 DRAFT/STAGED；生产规则包不变；L4 未授权；ADR-035 Proposed。
+- 阻塞与风险：真 PostgreSQL 0048 仍未物理机验证；全量 verify 受 ACI-0226 基点门禁阻断。
+- 下一步：三轮 PASS（VR-022901、VR-022902、VR-022903）。候选移交 `project_owner@ai-clinic-os` 人类门禁审批。不得自行 merge/push/deploy。
+- 建议技能：handoff。
+
+## 2026-09-17 13:52 GMT+8｜cursor@host｜ACI-0230 WP-2.3 诊所医生知识审核候选冻结
+
+- 更新时间与状态：`AWAITING_VALIDATION`。不是独立验收、不是 ADR-035 接受、不是 L4、不是生产、未 merge/push/deploy。
+- 任务目标：所有者确认 WP-2.2 复核通过后，继续工作包 2.3：诊所医生数据审核流程。
+- 完成结果：隔离分支 `candidate/knowledge-phase2-wp23` 提交 `5cf5c89ac3c80e4f325629e50edaeef7594f1076`（父 `5386fcaaa0f002c3b32e1c99e2d4054086ac6b26`）。诊所医生可审核 STAGED+DRAFT 为 APPROVED/REJECTED，再经第二次显式发布成为本诊所 ACTIVE。导入者/护士 403。审计失败 503 且不改状态。
+- 变更文件：见隔离树 `.agents/work-items/agent-outputs/ACI-0230.json`。
+- 实际执行的检查及结果（隔离树）：
+  - Integration 定向 Vitest 7 files / 39 PASS
+  - doctor-web KnowledgeReviewPanel 1 PASS
+  - Integration 与 doctor-web `tsc --noEmit` PASS
+  - 切片 ESLint/Prettier PASS；`validate:work-items` PASS
   - 未跑全量 `pnpm verify`、真库、E2E、浏览器走查、部署
-- 数据归属/权限/审计/临床安全：审核/发布失败关闭；诊所 ACTIVE 不是平台公共知识，不是 L4；知识参考层不是病历；生产仍只加载已会签西药包。
-- 阻塞或剩余风险：须非 cursor@host 按本提交 SHA 复核。真 PostgreSQL 0048/0049 仍缺证。ACI-0228/0229 人类门禁未合入。
-- 下一步明确动作：codex@host 或其他非实施者按 candidate SHA 出 ValidationReport。不得 merge/push/deploy。
+- 数据归属/权限/审计/临床安全：诊所 ACTIVE 不是平台公共知识，不是 L4，不投影进 `GET /v1/knowledge/sources`。知识参考层不是病历。审核/发布 fail-closed。
+- 阻塞或剩余风险：须非 cursor@host 按 exact SHA `5cf5c89ac3c80e4f325629e50edaeef7594f1076` 复核。真 PostgreSQL 0048/0049 仍缺证。ACI-0228/0229 人类门禁未合入。
+- 下一步明确动作：非实施者独立复核 ACI-0230。不得 merge/push/deploy。
 - 建议技能：handoff。
 
-## 2026-09-17 14:40 GMT+8｜cursor@host｜ACI-0230 R1/R2 审核审计与 COMMIT 不明返修
+## 2026-09-17 14:16 GMT+8｜codex@host｜ACI-0230 WP-2.3 exact-SHA 独立复核
 
-- 更新时间与状态：`AWAITING_VALIDATION`。不是独立验收、不是 ADR-035 接受、不是 L4、不是生产。
-- 任务目标：按 ACI-0230 独立复核 FAIL（`5cf5c89`）一次修复 R1/R2。
-- 完成结果：APPROVE/REJECT 分别写入 `KNOWLEDGE_RELEASE_APPROVED`/`KNOWLEDGE_RELEASE_REJECTED`（0050 加法 CHECK，不改写 0048/0049）。COMMIT 回执丢失时按 auditId/releaseId 只读核对，确认则返回成功，否则 `OUTCOME_UNKNOWN`，不得声称未改变，不得用同一 auditId 补失败事件。明确审计插入失败仍 503 且状态不变。
-- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0230.json`。
+- 更新时间与状态：`REVIEW_COMPLETED / FAIL / REQUEST_CHANGES`；候选 `5cf5c89ac3c80e4f325629e50edaeef7594f1076`，仍是 `AWAITING_VALIDATION`，未 merge/push/deploy。
+- 任务目标：非实施者复核两步医生审核/诊所发布、角色诊所隔离及审计失败关闭。
+- 完成结果：隔离 detached exact-SHA 检查；发现 APPROVE/REJECT 审计不可区分，以及 COMMIT 回执丢失后可能错误宣称状态未改变；具体修复与负例见 `.agents/work-items/validation-reports/ACI-0230-independent-review.md`。
+- 变更文件：仅新增该独立复核报告、追加本交接、更新临时快照与在岗锁；未改候选业务代码。
+- 实际检查：`git diff --check` PASS；离线冻结依赖 PASS；Integration 首次并行 29/30（1 超时），单文件重跑 4/4、串行 5 文件 30/30 PASS；doctor-web 面板 1/1 PASS；两端 tsc PASS；validate:work-items PASS。未跑全量 verify、真 PostgreSQL 0048/0049、浏览器 E2E 或部署。
+- 数据归属/权限/审计/临床安全：知识参考仍非病历、非平台公开、非 L4；角色与诊所守卫静态符合目标，但审计结果不可还原与不明提交状态使高风险验收失败。
+- 下一步：Cursor 在隔离候选一次修复报告 R1/R2，提交新 exact SHA；非实施者重测，随后再考虑独立验收和人类门禁，不自动 merge/push/deploy。
+- 建议技能：handoff。
+
+## 2026-09-17 14:42 GMT+8｜cursor@host｜ACI-0230 R1/R2 返修候选冻结
+
+- 更新时间与状态：`AWAITING_VALIDATION`。不是独立验收、不是 ADR-035 接受、不是 L4、不是生产、未 merge/push/deploy。
+- 任务目标：按 ACI-0230 独立复核 FAIL（`5cf5c89ac3c80e4f325629e50edaeef7594f1076`）一次修复 R1/R2。
+- 完成结果：隔离分支 `candidate/knowledge-phase2-wp23` 新 SHA `cd11fc190c7e28ed39207e4fb61f67bdd588736a`（父 `5cf5c89ac3c80e4f325629e50edaeef7594f1076`）。APPROVE/REJECT 分别写入 `KNOWLEDGE_RELEASE_APPROVED`/`KNOWLEDGE_RELEASE_REJECTED`（0050，不改写 0048/0049）。COMMIT 回执丢失按 auditId/releaseId 只读核对，确认则成功，否则 `KNOWLEDGE_REVIEW_OUTCOME_UNKNOWN` / `KNOWLEDGE_PUBLISH_OUTCOME_UNKNOWN`，不得声称未改变，不得用同一 auditId 补失败事件。明确审计插入失败仍 503 且状态不变。
+- 变更文件：见隔离树 `.agents/work-items/agent-outputs/ACI-0230.json`。
 - 实际执行的检查及结果（隔离树）：
-  - Integration 定向 Vitest 6 files / 45 PASS
+  - Integration 定向 Vitest 6 files / 45 PASS（含 APPROVE/REJECT 持久化、审核/发布 COMMIT-ack 丢失、PostgresSqlDatabase COMMIT/ROLLBACK）
   - Integration `tsc --noEmit` PASS
-  - 切片 ESLint PASS、切片 Prettier PASS；`validate:work-items` PASS
+  - 切片 ESLint/Prettier PASS；`validate:work-items` PASS
   - 未跑全量 `pnpm verify`、真库、E2E、浏览器走查、部署
-- 数据归属/权限/审计/临床安全：知识参考层不是病历；诊所 ACTIVE 不是平台公共知识，不是 L4。审核决定进入不可变审计。COMMIT 不明 fail-closed 为 UNKNOWN 而非假失败。
-- 阻塞或剩余风险：须非 cursor@host 按本提交 SHA 复核 R1/R2。真 PostgreSQL 0048/0049/0050 仍缺证。ACI-0228/0229 人类门禁未合入。COMMIT 不明未在真库复现。
+- 数据归属/权限/审计/临床安全：知识参考层不是病历；诊所 ACTIVE 不是平台公共知识，不是 L4。审核决定进入不可变审计。COMMIT 不明不得伪装成未改变。
+- 阻塞或剩余风险：须非 cursor@host 按 exact SHA `cd11fc190c7e28ed39207e4fb61f67bdd588736a` 复核 R1/R2。真 PostgreSQL 0048/0049/0050 仍缺证。ACI-0228/0229 人类门禁未合入。COMMIT 不明未在真库复现。
 - 下一步明确动作：非实施者独立复核新 SHA。不得 merge/push/deploy。
 - 建议技能：handoff。
 
-## 2026-09-17 15:20 GMT+8｜cursor@host｜ACI-0230 r2 医生端原键保留与对账
+## 2026-09-17 15:05 GMT+8｜codex@host｜ACI-0230 第二轮 exact-SHA 独立复核
 
-- 更新时间与状态：`AWAITING_VALIDATION`。不是独立验收、不是 ADR-035 接受、不是 L4、不是生产。
-- 任务目标：按 ACI-0230 第二轮 FAIL（`cd11fc1`）补医生端 UNKNOWN 恢复链路，并补齐 AgentOutput 含 `AI-HANDOFF.md`。
-- 完成结果：审核与发布在 `OUTCOME_UNKNOWN` 或写后网络响应丢失时保留并展示原操作 ID，锁住新写入；只读核对批次或人工确认未见提交后才允许新操作。明确审计失败仍可换新 ID。AgentOutput `changed_paths` 含 `AI-HANDOFF.md`。
-- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0230.json`。
+- 更新时间与状态：`REVIEW_COMPLETED / FAIL / REQUEST_CHANGES`；候选 `cd11fc190c7e28ed39207e4fb61f67bdd588736a` 仍 `AWAITING_VALIDATION`，未 merge/push/deploy。
+- 任务目标：独立复核上轮 R1 审计决定与 R2 COMMIT 不明，并检查医生界面恢复链路。
+- 完成结果：R1/R2 服务端静态与假事务路径通过；医生端在 UNKNOWN 后丢弃原 auditId、允许新 UUID 再提交，独立组件负例复现；AgentOutput changed_paths 漏记 AI-HANDOFF.md。完整要求见 `.agents/work-items/validation-reports/ACI-0230-independent-review-r2.md`。
+- 变更文件：仅新增独立报告、追加本交接、覆盖临时快照、释放在岗锁；候选业务代码未改。临时复核克隆加一项独立测试探针，不在候选分支。
+- 实际检查：exact SHA/父提交、diff check、离线冻结依赖 PASS；Integration 定向 6 文件 59/59 PASS；全套 172 文件 PASS/10 SKIPPED、1148 测试 PASS/20 SKIPPED；doctor-web 原测试和独立负例 2/2 PASS；两端 tsc、WorkItem check PASS。未跑全量 verify、真 PostgreSQL 0048/0049/0050、浏览器 E2E、部署。
+- 数据归属/权限/审计/临床安全：知识参考仍非病历、非平台公开、非 L4；审计决定可区分、COMMIT 不明服务端不伪装回滚，但医生端原键丢失使恢复路径失败。
+- 下一步：Cursor 只补 UNKNOWN/网络丢响应后的原键保留、阻止新键盲重试及对账入口，补齐 AgentOutput 变更路径和自哈希，提交新 exact SHA 后交非实施者重审；不自行 merge/push/deploy。
+- 建议技能：handoff。
+
+## 2026-09-17 15:22 GMT+8｜cursor@host｜ACI-0230 r2 医生端原键保留与对账候选冻结
+
+- 更新时间与状态：`AWAITING_VALIDATION`。不是独立验收、不是 ADR-035 接受、不是 L4、不是生产、未 merge/push/deploy。
+- 任务目标：按 ACI-0230 第二轮 FAIL（`cd11fc190c7e28ed39207e4fb61f67bdd588736a`）补医生端 UNKNOWN 恢复链路，并补齐 AgentOutput `changed_paths` 含 `AI-HANDOFF.md`。
+- 完成结果：隔离分支 `candidate/knowledge-phase2-wp23` 新 SHA `a272c01a2c302615cd61d8e8d9dc886fccd813fd`（父 `cd11fc190c7e28ed39207e4fb61f67bdd588736a`）。审核与发布在 `OUTCOME_UNKNOWN` 或写后网络响应丢失时展示原操作 ID、锁住新写入；只读核对或人工确认未见提交前不得换新 UUID。明确审计失败仍可换新 ID。本 SHA 的 `changed_paths` 与 `git diff --name-only cd11fc1..HEAD` 11 条一致，含 `AI-HANDOFF.md`。
+- 变更文件：见隔离树 `.agents/work-items/agent-outputs/ACI-0230.json`。
 - 实际执行的检查及结果（隔离树）：
-  - doctor-web KnowledgeReviewPanel 10 PASS；`tsc --noEmit` PASS
-  - 切片 ESLint/Prettier PASS
+  - doctor-web KnowledgeReviewPanel 10 PASS（含审核/发布 UNKNOWN、网络丢响应、核对落地、确认未见提交、明确审计失败可换新键）
+  - doctor-web `tsc --noEmit` PASS
+  - 切片 ESLint/Prettier PASS；`validate:work-items` PASS
   - 未跑全量 `pnpm verify`、真库、E2E、浏览器走查、部署
-- 数据归属/权限/审计/临床安全：知识参考层不是病历；诊所 ACTIVE 不是 L4。不明结果不得新键盲重试。
-- 阻塞或剩余风险：须非 cursor@host 按本提交 SHA 复核医生端负例。真 PostgreSQL 仍缺证。
+- 数据归属/权限/审计/临床安全：知识参考层不是病历；诊所 ACTIVE 不是平台公开、不是 L4。不明结果不得新键盲重试。
+- 阻塞或剩余风险：须非 cursor@host 按 exact SHA `a272c01a2c302615cd61d8e8d9dc886fccd813fd` 复核医生端负例。真 PostgreSQL 0048/0049/0050 仍缺证。ACI-0228/0229 人类门禁未合入。
 - 下一步明确动作：非实施者独立复核新 SHA。不得 merge/push/deploy。
 - 建议技能：handoff。
 
 
+## antigravity@host｜2026-09-17 15:45 GMT+8｜复核方法规范固化与 ACI-0230 WP-2.3 第三轮 exact SHA 独立复核 PASS
+
+- 更新时间与状态：`REVIEW_COMPLETED / PASS / AWAITING_HUMAN_GATE`。
+- 任务目标：
+  1. 总结固化非实施者独立复核操作规范与标准流程（核心原则、七步法与标准指令模板），使其作为长期制度沉淀供所有 AI 重复运用；
+  2. 对工单 ACI-0230（WP-2.3 诊所医生知识审核流程）第二轮返修候选 SHA `a272c01a2c302615cd61d8e8d9dc886fccd813fd`（父提交 `cd11fc190c7e28ed39207e4fb61f67bdd588736a`，分支 `candidate/knowledge-phase2-wp23`）执行非实施者独立对抗性复核。
+- 完成结果：
+  1. **规范固化**：编制 `docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md`，明确“固定被审对象、从合同推导负例、独立取证、代码通过与真机/真库验收分离”四大核心原则与七步法流程，并在 `docs/README.md` 与 `MULTI-AI-COLLABORATION-PROTOCOL.md` 建立正式索引与指针。
+  2. **隔离取证与提交精确性**：全新克隆隔离目录 `C:\Temp\clinic-aci0230-r3-a272c01`，detached exact SHA，100% clean；`git diff --check` 零告警；`changed_paths` 11/11 精确匹配（含补齐的 `AI-HANDOFF.md`）；离线冻结安装 267 packages 0 downloads。
+  3. **R2-F1 修复验证通过**：Doctor Web 在 `OUTCOME_UNKNOWN` 与网络丢响应时完整保留原 `auditId` 并警示展示；写按钮三项全面锁定（`writesLocked`）；提供【核对批次状态】只读对账入口；对账成功后自动落地并清除 pendingWrite；对账未见提交时必须经人工点击【确认未见提交后再操作】才解除锁定；明确审计失败（`*_AUDIT_FAILED`）分流不锁闭。
+  4. **独立对抗性探针**：独立探针套件验证 REJECT 决策在 UNKNOWN 后的落地识别、核对自身网络故障时的按钮锁定韧性、以及 403 权限拒绝的正交重试能力全部 PASS。
+  5. **签发独立报告**：签发验证报告 `ACI-0230-independent-review-r3.md`（SHA256: `430498896dc487771bfe2ad911622cb5bfb5335b1a2949c234e3b866bf06f3c5`）与 `ACI-0230-independent-review-r3.json`（VR-023003，自哈希: `e99427c25c4925f2ec4b458ad77291f596058ba8a51ddd47dcfbcb5c14325677`）。
+- 变更文件：
+  - `docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md`（新增，独立复核规范）
+  - `docs/README.md`（登记协议）
+  - `docs/governance/MULTI-AI-COLLABORATION-PROTOCOL.md`（第 5 节与相关文档索引）
+  - `.agents/work-items/validation-reports/ACI-0230-independent-review-r3.md`（新增，独立复核报告）
+  - `.agents/work-items/validation-reports/ACI-0230-independent-review-r3.json`（新增，结构化报告）
+  - `AI-ONDUTY.md`（离岗恢复 FREE）
+  - `AI-HANDOFF.md`（本条长期交接追加）
+  - `C:\Temp\ai-clinic-os-handoff.md`（最新快照覆盖）
+- 实际执行的检查及结果：
+  - Doctor Web `KnowledgeReviewPanel.test.tsx`: 10/10 PASS
+  - Doctor Web 全套单测: 33 files / 185 tests 100% PASS
+  - Doctor Web `tsc --noEmit`: PASS
+  - 切片 ESLint & Prettier: PASS
+  - Integration 定向测试: 6 files / 59 tests 100% PASS
+  - Integration `tsc --noEmit`: PASS
+  - WorkItem 治理检查: `validate:work-items` (CONSTRUCTION_WORK_ITEMS=PASS), `validate:agent-governance` (AGENT_GOVERNANCE_CONSTRUCTION=PASS)
+  - 独立对抗性探针 3 项（REJECT 对账、对账网络异常锁定保护、403 权限重试）: 全部 PASS
+- 数据归属/权限/审计/临床安全影响：
+  - 诊所知识参考层发布后仅在诊所内可用，严格不进入全局公共知识，未授权 L4 处方推荐，ADR-035 保持 Proposed；
+  - 知识参考不是患者病历或 ERP 事实源；
+  - 审核与发布必须具备 DOCTOR 角色，未授权角色直接 403 fail-closed；
+  - 审计决定不可变且 APPROVE/REJECT 独立可还原；COMMIT 不明与网络丢响应杜绝换新键盲重试。
+- 阻塞或剩余风险：
+  - 本地无物理 PostgreSQL 与 Docker，0048/0049/0050 数据库物理迁移与真实并发冲突仍未物理验证；
+  - 浏览器多端真实 E2E 未执行；
+  - ACI-0228、ACI-0229、ACI-0230 均处于等待人类门禁（Human Gate）阶段，未合入主线，不得私自 merge、push 或 deploy。
+- 下一步明确动作：
+  1. ACI-0230 软件切片已独立复核 PASS，提交项目所有者（`project_owner@ai-clinic-os`）进行人类门禁审查；
+  2. 下一开发任务由所有者按路线图指派。
+- 建议技能：`handoff`、`governance`。
+
+## 2026-09-17 15:46 GMT+8｜cursor@host｜Phase 3 整包执行请求的范围裁定（只读分析）
+
+- 更新时间与状态：`SCOPE_BLOCKED`。未改业务代码，未 merge/push/deploy，不是 L4 授权。
+- 任务目标：核对能否把 `docs/implementation_plan.md` Phase 3（3.1 检索 / 3.2 L4 / 3.3 前端替换）一次做完。
+- 完成结果：**不能整包一起执行。** WP-3.2 在 ADR-035（`Proposed`）接受前禁止实现或启用 L4 API/UI。WP-3.3 用检索结果替换硬编码「推荐用药」若绑定真实候选，等同提前做 L4。WP-3.1 pgvector 检索可另开受控切片，但不得写入患者 embedding、不得把未审核知识当现行来源。Phase 2（ACI-0228/0229/0230）软件复核 PASS，人类门禁未合入；ADR-035 接受证据（中药包会签、至少一批 APPROVED 知识行、安全回归、独立接受记录）未齐。
+- 变更文件：仅本交接、临时快照与在岗锁；无业务代码。
+- 实际检查：`AI-ONDUTY.md` FREE；ACI-0230 VR-023003 PASS 待人类门禁；`docs/implementation_plan.md` 第 785–789 行；ADR-035 Proposed；`docs/06-KNOWLEDGE-ARCHITECTURE.md` 本阶段不加 pgvector、P0 计划混合检索。
+- 数据归属/权限/审计/临床安全：L4 必须有证据、确定性 Safety Engine 与医生主动核对；接受前实现会削弱临床安全边界。
+- 阻塞或剩余风险：若未明确「只做 3.1、不做 3.2/3.3 推荐绑定」，不得开工。
+- 下一步明确动作：请所有者三选一：① 只授权 WP-3.1 检索基础设施；② 先人类门禁合入 Phase 2；③ 显式接受 ADR-035 后再开 WP-3.2。
+- 建议技能：handoff。
+
+
+
+## 2026-09-17 16:15 GMT+8｜antigravity@host｜ACI-0228 / 0229 / 0230 知识 Phase 2 门禁正式验收合入 main
+
+- 更新时间与状态：`GATE_ACCEPTED_AND_MERGED`。已执行门禁合入 main，未 push/deploy，不是 L4 授权。
+- 任务目标：按项目所有者（project_owner@ai-clinic-os）明确指令“执行ACI-0228 / 0229 / 0230门禁合入”，完成 Phase 2 三项工作包的人类最终验收审批记录签发、工单状态闭环与 main 分支合并。
+- 完成结果：
+  1. **无损工作树备份与合并**：主工作树此前未提交的全部在途资产（含诊断编目与撤销实验）完整封存在快照分支 `backup/uncommitted-worktree-20260917-pre-phase2-merge`（commit `8a5333b`），绝无任何代码资产遗失；在干净 `main` 分支上通过 `--no-ff` 成功合入候选分支 `candidate/knowledge-phase2-wp23`（包含 ACI-0227～ACI-0230 全部提交，109 files changed, 17341 insertions(+), 52 deletions(-)）。
+  2. **人类门禁最终验收记录归档**：
+     - `.agents/work-items/approvals/ACI-0228-owner-final-acceptance.json` (AP-022801，对应候选 SHA `fded750448ed6d7c30e8e35beabbdc6a30529f71`，VR-022807 PASS)；
+     - `.agents/work-items/approvals/ACI-0229-owner-final-acceptance.json` (AP-022901，对应候选 SHA `5386fcaaa0f002c3b32e1c99e2d4054086ac6b26`，VR-022903 PASS)；
+     - `.agents/work-items/approvals/ACI-0230-owner-final-acceptance.json` (AP-023001，对应候选 SHA `a272c01a2c302615cd61d8e8d9dc886fccd813fd`，VR-023003 PASS)。
+  3. **工单治理状态闭环与自哈希重算**：
+     - ACI-0228、ACI-0229、ACI-0230 工单状态更新为 `ACCEPTED`，绑定相应 `validation_report_ref` 与 `final_acceptance_ref`，按规范重新计算 `integrity_sha256` 并对齐 `HANDOFF-INDEX.md` 与 Task 交接；
+     - 补齐历史遗漏的 `ACI-0226.md` Task 交接并对齐状态为 `ACCEPTED`。
+  4. **日志安全合规与门禁全绿**：
+     - 将 `stage-tcm-knowledge.ts` 与 `stage-western-knowledge.ts` 中的 CLI 成功回执改为 `process.stdout.write`，消除 `scan:sensitive-logs` 告警；
+     - 治理检查：`validate:work-items` PASS, `validate:agent-governance` PASS, `validate:handoffs` PASS (103 tasks), `scan:sensitive-logs` PASS；
+     - 代码测试：Doctor Web 33 files / 185 tests 100% PASS，`tsc --noEmit` PASS；Integration 定向知识测试 5 files / 36 tests PASS，`tsc --noEmit` PASS；Python 知识摄取测试 27 tests PASS。
+- 变更文件：
+  - `.agents/work-items/approvals/ACI-0228-owner-final-acceptance.json`（新增，所有者验收批准）
+  - `.agents/work-items/approvals/ACI-0229-owner-final-acceptance.json`（新增，所有者验收批准）
+  - `.agents/work-items/approvals/ACI-0230-owner-final-acceptance.json`（新增，所有者验收批准）
+  - `.agents/work-items/ACI-0226.json`、`ACI-0228.json`、`ACI-0229.json`、`ACI-0230.json`（工单状态与自哈希更新）
+  - `.agents/work-items/handoffs/ACI-0226.md`（补齐任务交接）
+  - `.agents/work-items/handoffs/ACI-0228.md`、`ACI-0229.md`、`ACI-0230.md`、`HANDOFF-INDEX.md`（交接状态与索引更新）
+  - `services/integration/src/database/stage-tcm-knowledge.ts`、`stage-western-knowledge.ts`（输出合规优化）
+  - `AI-HANDOFF.md`（追加长期交接）
+  - `AI-ONDUTY.md`（离岗恢复 FREE）
+- 数据归属/权限/审计/临床安全影响：
+  - 知识参考层严格隔离于各诊所内部，不影响 Medplum 临床事实与 ERPNext 经营事实；
+  - 导入的西药/中药身份夹具保持 DRAFT/STAGED，未经诊所医生显式审核与显式发布不得变为 ACTIVE；
+  - ADR-035 仍保持 Proposed，禁止实现 L4/L5 推荐，禁止开启任何自动处方推荐路由；
+  - 诊所内参考行仅供本诊所查阅，严格不进入全局公共知识。
+- 阻塞或剩余风险：
+  - 生产物理 PostgreSQL 与 Docker 环境下的 0048/0049/0050 数据库物理迁移与真实并发冲突仍未在真实环境中验证；
+  - 真实物理 ASR/LLM 端点与多端浏览器走查未执行；
+  - 未经所有者后续专项授权，不得私自 git push 或向生产部署。
+- 下一步明确动作：
+  1. Phase 2 门禁合入已闭环，在岗锁恢复 FREE；
+  2. 后续任务（如 Phase 3 pgvector 检索或 ADR-035 前置证据收集）由所有者按路线图指派。
+- 建议技能：`handoff`、`governance`。

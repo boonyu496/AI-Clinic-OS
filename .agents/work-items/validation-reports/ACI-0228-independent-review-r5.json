@@ -1,0 +1,65 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-022805",
+  "work_item_id": "ACI-0228",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "c0376ba72df5b049b8032b39098767d7daeffe38 (previous FAIL 967b79c6c03ffdc8e1e96702737943dd226e2539)",
+  "commands": [
+    "detached exact SHA, 13 changed paths, diff --check and offline frozen install",
+    "Python scaffold 16 tests, targeted Vitest 28 tests, full Integration Vitest 1120 tests",
+    "Integration tsc, scoped ESLint and Prettier, work-item and handoff checks",
+    "pinned fixture hash, weak join, forged catalog row, same-clinic two-release and marker-bearing foreign output probes",
+    "real PostgreSQL 0048 and full verify"
+  ],
+  "results": [
+    {
+      "command": "detached exact SHA, 13 changed paths, diff --check and offline frozen install",
+      "status": "PASS",
+      "evidence_ref": { "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r5.md", "integrity_sha256": "591e8eaeb7fa37854fb5c7093d7029b2eb2f0682311064da20a835fbcdcdf39f" }
+    },
+    {
+      "command": "Python scaffold 16 tests, targeted Vitest 28 tests, full Integration Vitest 1120 tests",
+      "status": "PASS",
+      "evidence_ref": { "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r5.md", "integrity_sha256": "591e8eaeb7fa37854fb5c7093d7029b2eb2f0682311064da20a835fbcdcdf39f" }
+    },
+    {
+      "command": "Integration tsc, scoped ESLint and Prettier, work-item and handoff checks",
+      "status": "FAIL",
+      "evidence_ref": { "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r5.md", "integrity_sha256": "591e8eaeb7fa37854fb5c7093d7029b2eb2f0682311064da20a835fbcdcdf39f" }
+    },
+    {
+      "command": "pinned fixture hash, weak join, forged catalog row, same-clinic two-release and marker-bearing foreign output probes",
+      "status": "FAIL",
+      "evidence_ref": { "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r5.md", "integrity_sha256": "591e8eaeb7fa37854fb5c7093d7029b2eb2f0682311064da20a835fbcdcdf39f" }
+    },
+    {
+      "command": "real PostgreSQL 0048 and full verify",
+      "status": "NOT_RUN",
+      "evidence_ref": { "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r5.md", "integrity_sha256": "591e8eaeb7fa37854fb5c7093d7029b2eb2f0682311064da20a835fbcdcdf39f" }
+    }
+  ],
+  "coverage": [
+    "R4-1 explicit product links and pinned fixture hashes close weak-key false join",
+    "R4-2 strict catalog row admission closes forged drug success audit",
+    "R4-3 ordinary foreign file and fixed temp protected, marker-bearing foreign file still overwritten/deleted"
+  ],
+  "unverified_items": [
+    "Real PostgreSQL 0048 migration, PK, rollback, concurrency, clinic isolation and audit persistence",
+    "Full verify after existing ACI-0226 handoff failure",
+    "Live sources, clinical review, L4, browser E2E, merge and deployment"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    { "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r5.md", "integrity_sha256": "591e8eaeb7fa37854fb5c7093d7029b2eb2f0682311064da20a835fbcdcdf39f" }
+  ],
+  "integrity_sha256": "dd753f4ca2a78c823081697a84b1d576c3204f8890d803d10598aa86d5f21a29"
+}
