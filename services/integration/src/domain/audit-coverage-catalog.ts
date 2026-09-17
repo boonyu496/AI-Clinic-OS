@@ -183,6 +183,16 @@ export const AUDIT_COVERAGE_CATALOG: readonly AuditCoverageEntry[] = [
       "services/integration/src/routes/knowledge-releases.test.ts",
   },
   {
+    family: "KNOWLEDGE",
+    event: "KNOWLEDGE_RETRIEVAL_VIEWED",
+    status: "GAP_DOCUMENTED",
+    sourceFiles: ["services/integration/src/routes/knowledge-retrieval.ts"],
+    failClosedEvidence: "documented-gap",
+    owner: "project_owner@ai-clinic-os",
+    stopCondition:
+      "Clinic-scoped knowledge search stays an informational L0 read: add an append-only view event before claiming audit coverage, and never fail-closed-block charting, prescribing, billing, or dispensing if that write fails.",
+  },
+  {
     family: "AI",
     event: "AI_RUN_CREATED",
     status: "IMPLEMENTED",

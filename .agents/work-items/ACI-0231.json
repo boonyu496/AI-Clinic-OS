@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0231",
+  "title": "用药知识 Phase 3 WP-3.1 诊所范围混合知识检索",
+  "construction_phase": "SAFETY",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "按 docs/implementation_plan.md 知识 Phase 3 工作包 3.1，在隔离候选上把诊所范围 ACTIVE+APPROVED 知识身份行检索为 Evidence Pack，含混合检索、Knowledge Profile 权重与 embedding 适配器。不实现 L4，不写入患者 embedding。",
+  "non_goals": [
+    "不接受或实施 L4 用药候选 API/UI",
+    "不把患者语料写入知识索引或当作训练数据",
+    "不实施 WP-3.2/3.3，不替换硬编码推荐用药",
+    "不 merge、push、deploy、使用真实患者或由实施者最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/08-EVIDENCE-POLICY.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/README.md",
+    "docs/implementation_plan.md",
+    "apps/doctor-web/src/**",
+    "services/integration/migrations/**",
+    "services/integration/src/**"
+  ],
+  "forbidden_actions": [
+    "禁止改写已会签 clinic.p0.core v1 JSON 或生产钉扎",
+    "禁止把未审核知识行标为现行临床知识或安全通过",
+    "禁止实现 L4/L5 自动推荐、签方、发药",
+    "禁止实施者自签、merge、push、deploy 或使用真实患者数据"
+  ],
+  "acceptance_criteria": [
+    "只检索本诊所 ACTIVE+APPROVED 身份行，跨诊所与 DRAFT 不得命中",
+    "空目录或无命中必须结构化弃答，不得编造出处",
+    "Knowledge Profile 官方权重大于经典，经典最多 2 条且 AFTER_OFFICIAL",
+    "患者语料不得进入 embedding 或检索表",
+    "WorkItem 与 TaskRequest 通过自身 Schema 且引用真实内容哈希",
+    "ADR-035 仍为 Proposed，无 L4 路由；GET /v1/knowledge/sources 不投影 ACTIVE 参考行"
+  ],
+  "safe_default": "MANUAL_WORKFLOW",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0231-owner-execution-authorization.json",
+    "integrity_sha256": "ee0137459973a27939c1e30f2667dc3c370802056d2df8ea2a2db0cf19515dca"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0231.json",
+    "integrity_sha256": "1663a97f8698a76bece69d09a8a2a8904dd3ab3ded5507e7be91ff26a5c518e3"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0231.json",
+    "integrity_sha256": "7bfdada90cd5e8fb19ac1b4951b4e6a7113a312839c0f7fb24621149c4ec22c9"
+  },
+  "integrity_sha256": "94e32673029412ec98ff66a7589c450fc001ab6596c8ef3ae807aaae162d36f5"
+}

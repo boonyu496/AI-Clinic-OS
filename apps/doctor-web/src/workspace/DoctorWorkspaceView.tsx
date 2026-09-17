@@ -8,6 +8,7 @@ import { DoctorTodayHome } from "./DoctorTodayHome";
 import { NeedEncounter } from "./NeedEncounter";
 import { PatientDirectoryPage } from "./PatientDirectoryPage";
 import { KnowledgeReviewPanel } from "./KnowledgeReviewPanel";
+import { KnowledgeRetrievalPanel } from "./KnowledgeRetrievalPanel";
 import type { WorkspaceNavItem } from "./workspace-model";
 
 export function DoctorWorkspaceView({
@@ -104,6 +105,10 @@ export function DoctorWorkspaceView({
 
   if (activeNav === "知识审核") {
     return <KnowledgeReviewPanel />;
+  }
+
+  if (activeNav === "知识检索") {
+    return <KnowledgeRetrievalPanel />;
   }
 
   if (activeNav === "病历采集") {

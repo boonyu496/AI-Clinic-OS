@@ -3074,6 +3074,62 @@ export async function publishKnowledgeRelease(
   return response.data.release;
 }
 
+export interface KnowledgeEvidencePackItem {
+  evidenceId: string;
+  chunkId: string;
+  knowledgeDomain: string;
+  sourceType: string;
+  title: string;
+  version: string;
+  displayLabel: string;
+  snippet: string;
+  code: string;
+  identityKind: KnowledgeReviewIdentityRow["kind"];
+  releaseId: string;
+  contentSha256: string;
+  originalSource: string;
+  keywordScore: number;
+  vectorScore: number | null;
+  weightedScore: number;
+  isL4Candidate: false;
+  assistanceOnly: true;
+}
+
+export interface KnowledgeSearchView {
+  state: "ready" | "empty" | "insufficient";
+  profile: { profileId: string; name: string };
+  items: KnowledgeEvidencePackItem[];
+  abstention: { code: string; message: string } | null;
+  retrievalMode: "HYBRID" | "KEYWORD_ONLY";
+  embedding: {
+    available: boolean;
+    model: string | null;
+    syntheticTestOnly: boolean;
+  };
+  isPatientRecord: false;
+  isL4: false;
+  assistanceOnly: true;
+}
+
+export async function searchClinicKnowledge(
+  query: string,
+  options?: { domain?: string; profileId?: string },
+): Promise<KnowledgeSearchView> {
+  const response = await apiRequest<{ data: KnowledgeSearchView }>(
+    "/v1/knowledge/search",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        query,
+        ...(options?.domain ? { domain: options.domain } : {}),
+        ...(options?.profileId ? { profileId: options.profileId } : {}),
+      }),
+    },
+  );
+  return response.data;
+}
+
 export type DisplayFontScale = "standard" | "large" | "extra-large";
 
 export interface DisplayPreferences {

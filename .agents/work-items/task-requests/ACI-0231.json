@@ -1,0 +1,147 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0231a031-1709-4a31-a231-170917162500",
+  "work_item_id": "ACI-0231",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "0231a031-1709-4a31-a231-170917162501",
+  "causation_id": "0231a031-1709-4a31-a231-170917162502",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0231-owner-execution-authorization.json",
+        "integrity_sha256": "ee0137459973a27939c1e30f2667dc3c370802056d2df8ea2a2db0cf19515dca",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者 2026-09-17 确认 ACI-0228/0229/0230 已合入后执行知识 Phase 3 工作包 3.1；不接受 ADR-035，不授权 L4、患者 embedding、合并或发布。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0231-owner-execution-authorization.json",
+      "integrity_sha256": "0376f54903fa9f8ba0136dc0229cba76e2794d48a198a65618cc1281302d136c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0231-owner-execution-authorization.json",
+      "integrity_sha256": "ee0137459973a27939c1e30f2667dc3c370802056d2df8ea2a2db0cf19515dca",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/implementation_plan.md",
+      "integrity_sha256": "9352feb5fbe3135e86f8361d71ade206a71fe03969fb7e4b11730fae54940ea8",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
+      "integrity_sha256": "5e33a114a9aa8aacd3024cc217225bfeabbbfdf75b57b116a9eef1e1ea476ff1",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0231-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "按 docs/implementation_plan.md 知识 Phase 3 工作包 3.1，在隔离候选上落地诊所范围 ACTIVE+APPROVED 知识身份行的混合检索（关键词 + 可选向量 + metadata filter）、Knowledge Profile 权重与 Evidence Pack。保持 tenant/clinic 隔离。不实现 L4，不写入患者 embedding，不替换硬编码推荐用药。",
+  "non_goals": [
+    "不接受或实施 L4 用药候选 API/UI",
+    "不把患者语料、病历或身份号码写入知识索引或当作训练数据",
+    "不实施 WP-3.2 L4 或 WP-3.3 替换硬编码推荐用药",
+    "不引入 OpenSearch/Neo4j/Kafka",
+    "不 merge、push、deploy、使用真实患者或由实施者最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/08-EVIDENCE-POLICY.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/README.md",
+    "docs/implementation_plan.md",
+    "apps/doctor-web/src/**",
+    "services/integration/migrations/**",
+    "services/integration/src/**"
+  ],
+  "forbidden_actions": [
+    "禁止改写已会签 clinic.p0.core v1 JSON 或生产钉扎",
+    "禁止把未审核知识行标为现行临床知识或安全通过",
+    "禁止实现 L4/L5 自动推荐、签方、发药",
+    "禁止把患者记录向量化或写入公共知识库",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://docs/06-KNOWLEDGE-ARCHITECTURE.md",
+      "integrity_sha256": "2a360e55785dd869b91dbe6fd4e45317f0a1d6938aef772bbedd7f24a931ab20",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/07-AI-CLINICAL-SAFETY.md",
+      "integrity_sha256": "d0a2dbf7544d0d8e8b6d31cd621039b9470c99c828fd89e2390c6389522dd810",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/08-EVIDENCE-POLICY.md",
+      "integrity_sha256": "d9f83ad99c5a9f64d35c5dfdc8fa895a064de327a4b66115c41bdf4018519e24",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/implementation_plan.md",
+      "integrity_sha256": "9352feb5fbe3135e86f8361d71ade206a71fe03969fb7e4b11730fae54940ea8",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "隔离候选新 exact SHA",
+    "诊所范围混合检索与 Evidence Pack",
+    "Knowledge Profile 权重与经典展示规则",
+    "embedding 适配器与 0051 检索索引",
+    "医生工作台知识检索（非 L4）"
+  ],
+  "acceptance_criteria": [
+    "只检索本诊所 ACTIVE+APPROVED 身份行，跨诊所与 DRAFT/STAGED 不得命中",
+    "空目录或无命中必须结构化弃答，不得编造出处或 L4 候选",
+    "Knowledge Profile 官方权重大于经典，经典最多 2 条且 AFTER_OFFICIAL",
+    "患者语料不得进入 embedding 或检索表",
+    "TaskRequest 通过自身 Schema 且引用真实内容哈希",
+    "ADR-035 仍为 Proposed，无 L4 路由；GET /v1/knowledge/sources 不投影 ACTIVE 参考行"
+  ],
+  "fallback": "检索或向量失败时保持手工病历和开方可用，不得把检索结果当作已审核用药推荐。",
+  "integrity_sha256": "1663a97f8698a76bece69d09a8a2a8904dd3ab3ded5507e7be91ff26a5c518e3"
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0231",
+  "approval_kind": "OWNER_EXECUTION_AUTHORIZATION",
+  "issuer": "project_owner@ai-clinic-os",
+  "authorized_at": "2026-09-17T08:10:00Z",
+  "summary": "Owner authorized isolated WP-3.1 clinic-scoped hybrid knowledge retrieval for Knowledge Phase 3. Not merge, push, deploy, ADR-035 acceptance, L4, or patient embeddings.",
+  "integrity_sha256": "0376f54903fa9f8ba0136dc0229cba76e2794d48a198a65618cc1281302d136c"
+}

@@ -945,6 +945,9 @@ integrated_clinic:
   - 知识条目 embedding 生成
   - 混合检索（向量 + 关键词 + metadata filter）
   - Knowledge Profile 权重机制
+    （当前软件切片 ACI-0231：诊所范围 ACTIVE+APPROVED 身份行 L0 检索与
+     Evidence Pack；测试用确定性哈希 embedding；0051 JSONB 索引。
+     不是 L4，不是患者向量，不是 OpenSearch/Neo4j）
 
 工作包 3.2：L4 用药候选推荐
   - 候选推荐 API（需要 ADR 批准 L4 授权）

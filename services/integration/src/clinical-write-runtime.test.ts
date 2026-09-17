@@ -4,6 +4,7 @@ import { LocalInventoryStatusProvider } from "./database/local-inventory-status-
 import { PostgresClinicalDrugErpMappingRepository } from "./database/clinical-drug-erp-mapping-repository.js";
 import { PostgresKnowledgeSourceCatalogRepository } from "./database/knowledge-source-catalog-repository.js";
 import { PostgresKnowledgeReferenceCatalogRepository } from "./database/knowledge-reference-catalog-repository.js";
+import { PostgresKnowledgeRetrievalChunkRepository } from "./database/knowledge-retrieval-chunk-repository.js";
 import { PostgresEncounterNoteRepository } from "./database/encounter-note-repository.js";
 import { PostgresPrescriptionDraftRepository } from "./database/prescription-draft-repository.js";
 import { resolveClinicalWriteRuntime } from "./clinical-write-runtime.js";
@@ -43,6 +44,9 @@ describe("resolveClinicalWriteRuntime", () => {
     );
     expect(runtime?.knowledgeReferenceCatalogRepository).toBeInstanceOf(
       PostgresKnowledgeReferenceCatalogRepository,
+    );
+    expect(runtime?.knowledgeRetrievalChunkRepository).toBeInstanceOf(
+      PostgresKnowledgeRetrievalChunkRepository,
     );
     expect(runtime).not.toHaveProperty("patientConfirmationGate");
     expect(runtime).not.toHaveProperty("principalResolver");

@@ -4712,3 +4712,21 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   1. Phase 2 门禁合入已闭环，在岗锁恢复 FREE；
   2. 后续任务（如 Phase 3 pgvector 检索或 ADR-035 前置证据收集）由所有者按路线图指派。
 - 建议技能：`handoff`、`governance`。
+
+## 2026-09-17 16:40 GMT+8 — cursor@host
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：`IMPLEMENTED` 候选（实施者自验，不是独立复核）。未 merge/push/deploy，不是 `INTEGRATION-VERIFIED` / `E2E-VERIFIED` / `PRODUCTION-READY`。
+- 任务目标：按项目所有者指令开始执行知识 Phase 3 工作包 3.1（ACI-0231）：诊所范围混合知识检索与 Evidence Pack。
+- 完成结果：在隔离工作树 `D:\chengxu\clinic-os-phase3-wp31` 分支 `candidate/knowledge-phase3-wp31`（基线 `603ea19`）落地 L0 检索：只读本诊所 `ACTIVE+APPROVED` 身份行；关键词 + 可选向量；Knowledge Profile 权重与经典最多 2 条且排在官方之后；0051 JSONB embedding 索引；医师检索 API 与医生工作台「知识检索」。ADR-035 仍为 Proposed，无 L4 路由，未替换硬编码「推荐用药」，未写入患者 embedding。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0231.json`。
+- 实际执行的检查及结果：
+  - `vitest` Integration：knowledge-retrieval / retrieval-entry / retrieval 路由 / authorization / audit-coverage / 0051 fake SQL / migration numbering / clinical-write-runtime / openai embedding adapter — PASS（retrieval 初测因哈希向量负余弦失败后已改为同一 identity 文本，随后 PASS）。
+  - `vitest` doctor-web `KnowledgeRetrievalPanel.test.tsx` — PASS。
+  - `tsc --noEmit` `@ai-clinic/integration` 与 `@ai-clinic/doctor-web` — PASS。
+  - ESLint 本切片 TypeScript — PASS。
+  - 未运行：全量 `pnpm verify`、真 PostgreSQL 0048–0051 migrate、E2E、浏览器走查、push/deploy。
+- 数据归属/权限/审计/临床安全影响：临床事实仍归 Medplum，经营事实仍归 ERPNext；知识引擎仍不是第二套病历。检索只读诊所范围已发布身份，`KNOWLEDGE_RETRIEVAL_READ/INDEX` 仅 DOCTOR+PHYSICIAN。`KNOWLEDGE_RETRIEVAL_VIEWED` 记为文档缺口，不得因查看审计阻断接诊。输出固定 `isL4=false`、`assistanceOnly=true`。
+- 阻塞或剩余风险：共享环境尚未应用 0051；live embedding 提供方未接线（关键词降级）；独立复核未做。
+- 下一步明确动作：非 cursor@host 对冻结 SHA 做独立复核；不得自签、merge、push、deploy。
+- 建议技能：`handoff`、独立复核七步法。

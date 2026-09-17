@@ -1,14 +1,13 @@
 # AI On-Duty Lock
 
 - status: FREE
-- principal: antigravity@host
-- claimed_at: 2026-09-17T15:50:00+08:00
-- last_activity_at: 2026-09-17T16:15:00+08:00
+- principal: cursor@host
+- claimed_at: 2026-09-17T16:12:00+08:00
+- last_activity_at: 2026-09-17T16:45:00+08:00
 - current_task: none
 - allowed_paths: none
-- initial_sha: e8cfc76
-- result_pointer: candidate/knowledge-phase2-wp23 merged into main; AP-022801, AP-022901, AP-023001 accepted
-- remaining_risks: NONE for Phase 2; PostgreSQL 0048-0050 real DB migration pending; ADR-035 Proposed
-- next_action: Handed off to user review; next AI can pick up from roadmap
-- next_claimable_task: next package from roadmap or user guidance
-
+- initial_sha: 603ea19650e0406e286462f901a9cc9a615a804a
+- result_pointer: candidate/knowledge-phase3-wp31 in D:\chengxu\clinic-os-phase3-wp31; ACI-0231 AWAITING_VALIDATION; see AI-HANDOFF.md 2026-09-17 16:40
+- remaining_risks: ADR-035 Proposed; 0048-0051 live Postgres migrate pending; independent review pending; no L4
+- next_action: non-cursor@host independent review of ACI-0231
+- next_claimable_task: independent review of ACI-0231 WP-3.1 candidate

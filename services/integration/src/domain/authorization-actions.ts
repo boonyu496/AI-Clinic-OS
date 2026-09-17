@@ -63,6 +63,8 @@ export const authorizationActionIds = {
   KNOWLEDGE_RELEASE_READ: "KNOWLEDGE_RELEASE_READ",
   KNOWLEDGE_RELEASE_REVIEW: "KNOWLEDGE_RELEASE_REVIEW",
   KNOWLEDGE_RELEASE_PUBLISH: "KNOWLEDGE_RELEASE_PUBLISH",
+  KNOWLEDGE_RETRIEVAL_READ: "KNOWLEDGE_RETRIEVAL_READ",
+  KNOWLEDGE_RETRIEVAL_INDEX: "KNOWLEDGE_RETRIEVAL_INDEX",
   DRUG_CATALOG_READ: "DRUG_CATALOG_READ",
   CLINICAL_DRUG_ERP_MAPPING_READ: "CLINICAL_DRUG_ERP_MAPPING_READ",
   CLINICAL_DRUG_ERP_MAPPING_WRITE: "CLINICAL_DRUG_ERP_MAPPING_WRITE",
@@ -377,6 +379,16 @@ export const authorizationActionCatalog: Record<
     requiredQualification: "PHYSICIAN",
   },
   [authorizationActionIds.KNOWLEDGE_RELEASE_PUBLISH]: {
+    resourceKind: "KNOWLEDGE_REFERENCE",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
+  },
+  [authorizationActionIds.KNOWLEDGE_RETRIEVAL_READ]: {
+    resourceKind: "KNOWLEDGE_REFERENCE",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
+  },
+  [authorizationActionIds.KNOWLEDGE_RETRIEVAL_INDEX]: {
     resourceKind: "KNOWLEDGE_REFERENCE",
     allowedRoles: ["DOCTOR"],
     requiredQualification: "PHYSICIAN",

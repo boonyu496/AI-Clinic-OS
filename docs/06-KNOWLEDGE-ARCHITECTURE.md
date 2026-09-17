@@ -61,6 +61,8 @@ Integration `importTcmKnowledgeFixtures` / `stage-tcm-knowledge` 再按
 
 WP-2.3 诊所医生审核把已导入的本诊所批次从 `DRAFT` 审核为 `APPROVED` 或 `REJECTED`，再经第二次显式发布把 `APPROVED + STAGED` 标为诊所范围 `ACTIVE`。计划用语 `PUBLISHED` 映射为 0048 `status=ACTIVE` 且 `review_status=APPROVED`。这不是平台公共知识租户，不是 L4，也不写入 `GET /v1/knowledge/sources`。导入者不得审核或发布自己导入的批次；护士与诊所管理员不得审核。SOLO 医生可在审核通过后由同一医师资格主体执行第二次发布。空批次与已有 ACTIVE dataset 冲突失败关闭。迁移 `0049_knowledge_release_review_audit.sql` 仅为审核失败事件补 CHECK；`0050_knowledge_release_review_decision_audit.sql` 增加 `KNOWLEDGE_RELEASE_APPROVED` / `KNOWLEDGE_RELEASE_REJECTED`，均不改写 0048 表结构。
 
+WP-3.1 在同一诊所范围知识参考层提供 L0 混合检索：只读取 `ACTIVE + APPROVED` 身份行，按 Knowledge Profile 域权重与经典展示规则输出 Evidence Pack。embedding 由适配器生成；测试使用确定性哈希向量（`SYNTHETIC_TEST_ONLY`）。Integration 迁移 `0051_knowledge_retrieval_chunk.sql` 以 JSONB 保存诊所范围 identity embedding，以便无 pgvector 的主机仍能迁移；余弦在应用层计算。ivfflat/pgvector 索引留待主机具备扩展后再做加法迁移，不是 OpenSearch/Neo4j。不得把患者语料、病历或身份号码写入检索表或当作训练数据。不得把检索结果标为 L4 用药候选。`GET /v1/knowledge/sources` 仍只返回出处目录，不自动投影 ACTIVE 参考行。
+
 Integration 迁移 `0048_knowledge_reference_catalog.sql` 增加平台知识参考层：
 
 - `knowledge_ingestion_release`：版本化导入批次（许可、哈希、STAGED/ACTIVE、审核状态）
@@ -75,6 +77,6 @@ Integration 迁移 `0048_knowledge_reference_catalog.sql` 增加平台知识参�
 - ACTIVE dataset 与 content hash 唯一性绑定 `(tenant_id, clinic_id)`，两个诊所可以各自发布同一 dataset/同一内容哈希。`knowledge_reference_drug.id` 仍是全局主键，因此同一来源药在不同诊所或不同 release 必须使用不同行 ID；`nedl_code` 保留可追溯来源身份。
 - WP-2.1 夹具导入允许名单见 `tools/knowledge-ingestion/fixtures/wp21-import-allowlist.json`，含 fixture 内容哈希与 NEDL→NMPA/yuanyanyao 产品映射。`KNOWLEDGE_WP21_TENANT_ID` / `CLINIC_ID` / `ACTOR_ID` 只能与该名单一致，不能把任意进程环境当作已验证授权。入库还须核对已登记产品行。`DATABASE_URL` 是独立的最小权限操作凭据，本切片不把它伪装成 IAM。
 - WP-2.2 夹具导入允许名单见 `tools/knowledge-ingestion/fixtures/wp22-import-allowlist.json`。`KNOWLEDGE_WP22_TENANT_ID` / `CLINIC_ID` / `ACTOR_ID` 只能与该名单一致。中药饮片写入 `knowledge_reference_drug`（`drug_type=TCM_HERB`，`nedl_code` 保存显式 `herbCode`）；方剂显式编码写入 `knowledge_tcm_formula.aliases`。WP-2.1 西药入口仍拒绝 `TCM_HERB`。
-- 不把患者语料写入这些表。不在本阶段加 pgvector。针灸/艾灸正式操作仍属 Medplum Procedure，不建第二套临床记录表。
+- 不把患者语料写入这些表。WP-3.1 只为已发布身份行建立诊所范围检索索引，不把患者记录向量化。针灸/艾灸正式操作仍属 Medplum Procedure，不建第二套临床记录表。
 - 采集脚手架在 `tools/knowledge-ingestion/`。GitHub 克隆与 NMPA 原始页在 `data/raw/`，不进 git。
 - 中药安全规则是第一方并行包 `clinic.p0.tcm-core` v1，**不是**已会签 `clinic.p0.core` v1 的原地改写，生产钉扎仍只有西药包。

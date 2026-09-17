@@ -459,6 +459,8 @@ const app = buildApp({
           clinicalWriteRuntime.knowledgeSourceCatalogRepository,
         knowledgeReferenceCatalogRepository:
           clinicalWriteRuntime.knowledgeReferenceCatalogRepository,
+        knowledgeRetrievalChunkRepository:
+          clinicalWriteRuntime.knowledgeRetrievalChunkRepository,
       }
     : {}),
   ...(patientConfirmationRuntime

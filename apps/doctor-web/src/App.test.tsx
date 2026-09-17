@@ -57,6 +57,34 @@ function ignoreDeviceMap(
     if (String(url).includes("/clinical-scribe/")) {
       return Promise.resolve(jsonResponse({ data: { session: null } }));
     }
+    if (String(url).includes("/v1/knowledge/search")) {
+      return Promise.resolve(
+        jsonResponse({
+          data: {
+            state: "empty",
+            profile: {
+              profileId: "clinic.p0.combined-default.v1",
+              name: "中西医结合诊所默认",
+            },
+            items: [],
+            abstention: {
+              code: "EMPTY_PUBLISHED_KNOWLEDGE",
+              message:
+                "本诊所还没有已审核发布的知识参考。请先完成知识审核，或继续手工病历和开方。",
+            },
+            retrievalMode: "KEYWORD_ONLY",
+            embedding: {
+              available: false,
+              model: null,
+              syntheticTestOnly: false,
+            },
+            isPatientRecord: false,
+            isL4: false,
+            assistanceOnly: true,
+          },
+        }),
+      );
+    }
     if (String(url).includes("/v1/knowledge/sources")) {
       return Promise.resolve(
         jsonResponse({
@@ -145,6 +173,34 @@ function ignoreTodayBoard(
           },
           false,
         ),
+      );
+    }
+    if (String(url).includes("/v1/knowledge/search")) {
+      return Promise.resolve(
+        jsonResponse({
+          data: {
+            state: "empty",
+            profile: {
+              profileId: "clinic.p0.combined-default.v1",
+              name: "中西医结合诊所默认",
+            },
+            items: [],
+            abstention: {
+              code: "EMPTY_PUBLISHED_KNOWLEDGE",
+              message:
+                "本诊所还没有已审核发布的知识参考。请先完成知识审核，或继续手工病历和开方。",
+            },
+            retrievalMode: "KEYWORD_ONLY",
+            embedding: {
+              available: false,
+              model: null,
+              syntheticTestOnly: false,
+            },
+            isPatientRecord: false,
+            isL4: false,
+            assistanceOnly: true,
+          },
+        }),
       );
     }
     if (String(url).includes("/v1/knowledge/sources")) {
