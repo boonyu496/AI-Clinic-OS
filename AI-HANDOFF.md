@@ -4783,3 +4783,20 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：中药包未会签；跨药种规则包未授权；WP-3.1/3.2 人类门禁合入仍缺；视觉处方表仍是 Figma 外壳；针灸写路径未做。实施者不得验收自己的候选。
 - 下一步明确动作：非 cursor@host 对冻结 SHA 独立复核；不得自签、merge、push、deploy。
 - 建议技能：handoff、独立复核七步法。
+
+## 2026-09-17 21:25 GMT+8 — cursor@host — ACI-0233 F1-F6 一次性返修（AWAITING_VALIDATION）
+
+- 执行 AI 身份：cursor@host
+- 更新时间与状态：2026-09-17 21:25 GMT+8；工单 ACI-0233 保持 AWAITING_VALIDATION。证据等级最多 TESTED。不是独立复核，不是 INTEGRATION-VERIFIED / E2E-VERIFIED / PRODUCTION-READY。未 merge/push/deploy。
+- 任务目标：按独立复核 FAIL F1–F6 在隔离候选一次性返修并冻结新 SHA。
+- 完成结果：移除虚构慢病/过敏/氨氯地平历史处方并禁用无真实历史时的复制；可见处方表读写正式草稿；UI 对矛盾 BLOCKED/缺字段失败关闭且点击不 POST；安全面板与吸底栏按 tone 着色，同步回执来自草稿或显示未确认同步；接诊切换清空 L4 结果；补 AI-ONDUTY.md 到 changed_paths 并局部清理上一交接段 CRLF。代码冻结 SHA `b2a6ed5ca92ac30b0af18b56c35f917d86db3691`。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0233.json`。
+- 实际执行的检查及结果：
+  - doctor-web vitest 42 文件 / 211 PASS。
+  - doctor-web tsc --noEmit PASS。
+  - integration medication-candidates 2 文件 / 19 PASS。
+  - 未运行：全量 pnpm verify、真库、浏览器 E2E、push/deploy。
+- 数据归属/权限/审计/临床安全影响：点选仍只写处方草稿，不签方。L4 不得标已通过。缺失事实保持未建立，不能解释为无过敏或未见阻断。
+- 阻塞或剩余风险：中药包未会签；跨药种规则包未授权；WP-3.1/3.2 人类门禁合入仍缺；隐藏 PrescriptionPanel 仍并存；针灸写路径未做。实施者不得验收自己的候选。
+- 下一步明确动作：非 cursor@host 对代码 SHA b2a6ed5ca92ac30b0af18b56c35f917d86db3691 独立复核；不得自签、merge、push、deploy。
+- 建议技能：handoff、独立复核七步法。

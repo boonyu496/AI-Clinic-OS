@@ -27,7 +27,9 @@
     "docs/README.md",
     "docs/implementation_plan.md",
     "docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
-    "apps/doctor-web/src/**"
+    "apps/doctor-web/src/**",
+    "services/integration/src/domain/medication-candidates.test.ts",
+    "services/integration/src/routes/medication-candidates.test.ts"
   ],
   "forbidden_actions": [
     "禁止把 L4 候选标为已通过",
@@ -38,7 +40,8 @@
   "acceptance_criteria": [
     "工作台不再展示硬编码头孢克肟/蒲地蓝推荐",
     "L4 卡片不出现已通过绿标",
-    "BLOCKED 不可 apply",
+    "BLOCKED 或字段不完整时 UI 与服务端均不可 apply",
+    "工作台不展示虚构慢病/过敏/历史处方；可见处方表与正式草稿同源",
     "TCM_FORMULA 可区分且不得当作 L4 安全通过",
     "安全核验面板渲染真实 summary，不伪造库存通过",
     "针灸卡不提供第二套临床表写路径"
@@ -57,7 +60,7 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0233.json",
-    "integrity_sha256": "e9850ef482b11c5b284ac40dd5cd558591a36b3893a622e1cd726db3aa85214f"
+    "integrity_sha256": "48d2a97e0108d3fee5b35777c7442ce91a826559da8e84830e3ec6c66159fec1"
   },
-  "integrity_sha256": "7c247f58828d1633c66e0ed826b4b376a36eed24d7ce51a17e2ef431deaa6ed0"
+  "integrity_sha256": "84c6eb3a4c2feb77f337b3807ae2391933e1091c02a67387a16a67696ac4201c"
 }

@@ -3,9 +3,9 @@
   "work_item_id": "ACI-0233",
   "implementation_principal": "cursor@host",
   "status": "AWAITING_VALIDATION",
-  "candidate_summary": "WP-3.3 frontend replacement software slice: L4 companion card replaces hardcoded 头孢克肟/蒲地蓝; VisitSafetyCheckPanel renders real summary; TCM_FORMULA labeled; acupuncture unavailable card. Code SHA 7c5afaacfdea9ffe8bbeffc75b9e18a91ae72b20. Not 已通过, not PRODUCTION-READY.",
+  "candidate_summary": "WP-3.3 F1-F6 repair after independent FAIL: remove fabricated 高血压/青霉素/氨氯地平 chrome; visible Rx table reads/writes formal prescription draft; UI fail-closes contradictory BLOCKED apply; safety tone mapped; encounter switch invalidates L4 results; handoff CRLF and AI-ONDUTY.md path fixed. Code SHA b2a6ed5ca92ac30b0af18b56c35f917d86db3691. Not 已通过, not PRODUCTION-READY.",
   "base_sha": "6de58b81b81293d6c35dc6be4a1173f6dc287db8",
-  "code_sha": "7c5afaacfdea9ffe8bbeffc75b9e18a91ae72b20",
+  "code_sha": "b2a6ed5ca92ac30b0af18b56c35f917d86db3691",
   "changed_paths": [
     ".agents/work-items/ACI-0233.json",
     ".agents/work-items/agent-outputs/ACI-0233.json",
@@ -14,23 +14,41 @@
     ".agents/work-items/handoffs/HANDOFF-INDEX.md",
     ".agents/work-items/human-gates/ACI-0233-owner-execution-authorization.json",
     ".agents/work-items/task-requests/ACI-0233.json",
+    ".agents/work-items/validation-reports/ACI-0233-independent-review.md",
     "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "apps/doctor-web/src/App.test.tsx",
     "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
     "apps/doctor-web/src/styles.css",
     "apps/doctor-web/src/workspace/MedicationCandidatesPanel.test.tsx",
     "apps/doctor-web/src/workspace/MedicationCandidatesPanel.tsx",
+    "apps/doctor-web/src/workspace/VisiblePrescriptionDraftTable.test.tsx",
+    "apps/doctor-web/src/workspace/VisiblePrescriptionDraftTable.tsx",
+    "apps/doctor-web/src/workspace/VisitHistoryCompanionCard.test.tsx",
+    "apps/doctor-web/src/workspace/VisitHistoryCompanionCard.tsx",
     "apps/doctor-web/src/workspace/VisitSafetyCheckPanel.test.tsx",
     "apps/doctor-web/src/workspace/VisitSafetyCheckPanel.tsx",
+    "apps/doctor-web/src/workspace/candidate-apply-gate.test.ts",
+    "apps/doctor-web/src/workspace/candidate-apply-gate.ts",
     "apps/doctor-web/src/workspace/medication-candidate-copy.ts",
+    "apps/doctor-web/src/workspace/visible-prescription-draft.test.ts",
+    "apps/doctor-web/src/workspace/visible-prescription-draft.ts",
+    "apps/doctor-web/src/workspace/visit-fact-copy.test.ts",
+    "apps/doctor-web/src/workspace/visit-fact-copy.ts",
+    "apps/doctor-web/src/workspace/visit-safety-tone.test.ts",
+    "apps/doctor-web/src/workspace/visit-safety-tone.ts",
     "docs/05-INTEGRATION-CONTRACT.md",
     "docs/07-AI-CLINICAL-SAFETY.md",
     "docs/README.md",
     "docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
-    "docs/implementation_plan.md"
+    "docs/implementation_plan.md",
+    "services/integration/src/domain/medication-candidates.test.ts",
+    "services/integration/src/routes/medication-candidates.test.ts"
   ],
   "verification_commands": [
-    "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run src/workspace/MedicationCandidatesPanel.test.tsx src/workspace/VisitSafetyCheckPanel.test.tsx src/workspace/visit-v4-status.test.ts",
-    "corepack pnpm --filter @ai-clinic/doctor-web exec tsc --noEmit"
+    "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run",
+    "corepack pnpm --filter @ai-clinic/doctor-web exec tsc --noEmit",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/medication-candidates.test.ts src/routes/medication-candidates.test.ts"
   ],
-  "integrity_sha256": "e9850ef482b11c5b284ac40dd5cd558591a36b3893a622e1cd726db3aa85214f"
+  "integrity_sha256": "48d2a97e0108d3fee5b35777c7442ce91a826559da8e84830e3ec6c66159fec1"
 }
