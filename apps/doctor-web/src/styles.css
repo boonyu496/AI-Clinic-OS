@@ -5268,13 +5268,13 @@ button.drug-subnav__item {
   cursor: not-allowed;
 }
 
-/* 三维全绿大安全核验面板 */
+/* 安全核验面板默认按未完成/警告渲染，通过态由 --success 显式授予 */
 .v4-safety-check-panel {
-  background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
-  border: 1.5px solid #a7f3d0;
+  background: #fffbeb;
+  border: 1.5px solid #fcd34d;
   border-radius: 14px;
   padding: 20px 24px;
-  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.08);
+  box-shadow: 0 4px 16px rgba(217, 119, 6, 0.08);
 }
 
 .v4-safety-check-header {
@@ -5290,11 +5290,11 @@ button.drug-subnav__item {
   gap: 10px;
   font-size: calc(16px * var(--font-scale));
   font-weight: 800;
-  color: #065f46;
+  color: #92400e;
 }
 
 .v4-safety-badge {
-  background: #10b981;
+  background: #64748b;
   color: #ffffff;
   font-size: calc(12px * var(--font-scale));
   font-weight: 700;
@@ -5990,14 +5990,45 @@ button.drug-subnav__item {
   font-size: calc(13px * var(--font-scale)) !important;
 }
 
-/* 5. 通栏翡翠绿三维大安全核验面板 */
-.v4-safety-check-panel--golden {
+/* 5. 通栏安全核验面板：按 overallTone 着色，未知/阻断不得涂绿 */
+.v4-safety-check-panel--golden,
+.v4-safety-check-panel--success {
   background: #f0fdf4 !important;
   border: 1.5px solid #86efac !important;
   border-radius: 10px !important;
   padding: 16px 20px !important;
   margin-top: 14px !important;
   box-shadow: 0 2px 10px rgba(16, 185, 129, 0.06) !important;
+}
+
+.v4-safety-check-panel--warning {
+  background: #fffbeb !important;
+  border: 1.5px solid #fcd34d !important;
+  border-radius: 10px !important;
+  padding: 16px 20px !important;
+  margin-top: 14px !important;
+  box-shadow: 0 2px 10px rgba(217, 119, 6, 0.06) !important;
+}
+
+.v4-safety-check-panel--danger {
+  background: #fef2f2 !important;
+  border: 1.5px solid #fca5a5 !important;
+  border-radius: 10px !important;
+  padding: 16px 20px !important;
+  margin-top: 14px !important;
+  box-shadow: 0 2px 10px rgba(220, 38, 38, 0.08) !important;
+}
+
+.v4-safety-check-panel--success .v4-safety-title {
+  color: #065f46 !important;
+}
+
+.v4-safety-check-panel--warning .v4-safety-title {
+  color: #92400e !important;
+}
+
+.v4-safety-check-panel--danger .v4-safety-title {
+  color: #991b1b !important;
 }
 
 .v4-safety-check-header {
@@ -6013,7 +6044,7 @@ button.drug-subnav__item {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #065f46;
+  color: #92400e;
   font-size: calc(14px * var(--font-scale));
 }
 
@@ -6023,11 +6054,23 @@ button.drug-subnav__item {
   justify-content: center;
   width: calc(20px * var(--font-scale));
   min-height: calc(20px * var(--font-scale));
-  background: #10b981;
+  background: #d97706;
   color: #ffffff;
   border-radius: 999px;
   font-weight: 800;
   font-size: calc(12px * var(--font-scale));
+}
+
+.v4-safety-check-icon--success {
+  background: #10b981 !important;
+}
+
+.v4-safety-check-icon--warning {
+  background: #d97706 !important;
+}
+
+.v4-safety-check-icon--danger {
+  background: #dc2626 !important;
 }
 
 .v4-safety-pill-pass {
@@ -6252,6 +6295,12 @@ button.drug-subnav__item {
   color: #dc2626 !important;
 }
 
+.v4-pill--allergy-pending {
+  background: #fffbeb !important;
+  border: 1.5px solid #fcd34d !important;
+  color: #92400e !important;
+}
+
 .v4-vitals-gold-strip {
   display: inline-flex !important;
   align-items: center !important;
@@ -6294,6 +6343,16 @@ button.drug-subnav__item {
 .v4-pulse--green {
   background: #10b981 !important;
   box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.3) !important;
+}
+
+.v4-pulse--warning {
+  background: #d97706 !important;
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.3) !important;
+}
+
+.v4-pulse--danger {
+  background: #dc2626 !important;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.3) !important;
 }
 
 .v4-stepper-drawer summary {
@@ -7251,6 +7310,20 @@ button.drug-subnav__item {
   align-items: center !important;
 }
 
+.v4-pill--allergy-pending {
+  height: calc(30px * var(--font-scale)) !important;
+  padding: 0 10px !important;
+  border-radius: 6px !important;
+  background: #fffbeb !important;
+  border: 1.5px solid #fcd34d !important;
+  color: #92400e !important;
+  font-size: calc(12px * var(--font-scale)) !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
 .v4-vitals-gold-strip {
   height: calc(30px * var(--font-scale)) !important;
   padding: 0 12px !important;
@@ -7959,7 +8032,9 @@ button.drug-subnav__item {
   width: min(100%, 480px) !important;
   background: #ffffff !important;
   border-radius: 12px !important;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
   border: 1px solid #cbd5e1 !important;
   overflow: hidden !important;
   animation: qrModalIn 0.2s ease-out !important;
@@ -8123,4 +8198,3 @@ button.drug-subnav__item {
   border: 1px solid #fca5a5 !important;
   color: #b91c1c !important;
 }
-

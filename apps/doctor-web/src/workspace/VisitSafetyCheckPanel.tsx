@@ -1,10 +1,9 @@
-import type { VisitSafetySummary, VisitSafetyTone } from "./visit-v4-status";
-
-function toneClass(tone: VisitSafetyTone): string {
-  if (tone === "success") return "v4-safety-pill-pass";
-  if (tone === "danger") return "v4-safety-pill-block";
-  return "v4-safety-pill-pending";
-}
+import type { VisitSafetySummary } from "./visit-v4-status";
+import {
+  visitSafetyIconClass,
+  visitSafetyPanelClass,
+  visitSafetyPillClass,
+} from "./visit-safety-tone";
 
 export function VisitSafetyCheckPanel({
   summary,
@@ -13,17 +12,21 @@ export function VisitSafetyCheckPanel({
 }) {
   return (
     <div
-      className="v4-safety-check-panel v4-safety-check-panel--golden"
+      className={visitSafetyPanelClass(summary.overallTone)}
       id="prescription-safety-panel"
+      data-safety-tone={summary.overallTone}
     >
       <div className="v4-safety-check-header">
         <div className="v4-safety-title">
-          <span className="v4-safety-check-icon" aria-hidden="true">
+          <span
+            className={visitSafetyIconClass(summary.overallTone)}
+            aria-hidden="true"
+          >
             {summary.overallTone === "success" ? "✓" : "!"}
           </span>
           <strong>处方安全与库存核验</strong>
         </div>
-        <span className={toneClass(summary.overallTone)}>
+        <span className={visitSafetyPillClass(summary.overallTone)}>
           {summary.overallLabel}
         </span>
       </div>

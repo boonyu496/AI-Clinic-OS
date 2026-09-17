@@ -430,6 +430,9 @@ describe("Doctor Web patient slice", () => {
       )
       .mockResolvedValueOnce(
         jsonResponse({ data: { prescription: null, uiCopy: {} } }),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse({ data: { prescription: null, uiCopy: {} } }),
       );
     vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
@@ -452,7 +455,7 @@ describe("Doctor Web patient slice", () => {
       await screen.findByRole("heading", { name: "医生草稿" }),
     ).toBeInTheDocument();
     expect(screen.queryByText("已进入接诊")).not.toBeInTheDocument();
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(10));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(11));
     const confirmationRequest = fetchMock.mock.calls[2];
     expect(confirmationRequest?.[0]).toBe("/api/v1/patients/patient-1/confirm");
     const encounterRequest = fetchMock.mock.calls[3];
@@ -560,6 +563,9 @@ describe("Doctor Web patient slice", () => {
       )
       .mockResolvedValueOnce(
         jsonResponse({ data: { prescription: null, uiCopy: {} } }),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse({ data: { prescription: null, uiCopy: {} } }),
       );
     vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
@@ -584,7 +590,7 @@ describe("Doctor Web patient slice", () => {
     expect(
       screen.queryByRole("dialog", { name: "直接接诊" }),
     ).not.toBeInTheDocument();
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(11));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(12));
     const patientRequest = fetchMock.mock.calls[2];
     expect(patientRequest?.[0]).toBe("/api/v1/patients");
     expect(patientRequest?.[1]).toMatchObject({
@@ -1140,6 +1146,9 @@ describe("Doctor Web patient slice", () => {
         jsonResponse({ data: { prescription: null, uiCopy: {} } }),
       )
       .mockResolvedValueOnce(
+        jsonResponse({ data: { prescription: null, uiCopy: {} } }),
+      )
+      .mockResolvedValueOnce(
         jsonResponse({
           data: {
             note: {
@@ -1190,9 +1199,12 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "保存医生草稿" }));
 
     expect(await screen.findByText(/当前草稿版本：1/)).toBeInTheDocument();
-    const noteRequest = fetchMock.mock.calls[10];
-    expect(noteRequest?.[0]).toBe("/api/v1/encounters/encounter-1/note-draft");
-    expect(noteRequest?.[1]).toMatchObject({
+    const notePuts = fetchMock.mock.calls.filter(
+      (call) =>
+        String(call[0]).includes("/note-draft") && call[1]?.method === "PUT",
+    );
+    expect(notePuts[0]?.[0]).toBe("/api/v1/encounters/encounter-1/note-draft");
+    expect(notePuts[0]?.[1]).toMatchObject({
       method: "PUT",
       headers: expect.objectContaining({
         "Idempotency-Key": expect.stringMatching(/^note-draft-/),
@@ -1205,8 +1217,11 @@ describe("Doctor Web patient slice", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "保存医生草稿" }));
     expect(await screen.findByText(/当前草稿版本：2/)).toBeInTheDocument();
-    const updateRequest = fetchMock.mock.calls[11];
-    expect(updateRequest?.[1]).toMatchObject({
+    const updatePuts = fetchMock.mock.calls.filter(
+      (call) =>
+        String(call[0]).includes("/note-draft") && call[1]?.method === "PUT",
+    );
+    expect(updatePuts[1]?.[1]).toMatchObject({
       body: JSON.stringify({ subjective: "咳嗽明显好转", expectedVersion: 1 }),
     });
     expect(

@@ -1,9 +1,10 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   applyMedicationCandidate,
   requestMedicationCandidates,
   type MedicationCandidateView,
 } from "../api/clinic-api";
+import { candidateMayApplyToDraft } from "./candidate-apply-gate";
 import {
   medicationCandidateCopy,
   medicationCandidateKindLabel,
@@ -22,27 +23,47 @@ export function MedicationCandidatesPanel({
   const [busy, setBusy] = useState(false);
   const [applyMessage, setApplyMessage] = useState<string>();
   const requestSeq = useRef(0);
+  const activeEncounter = useRef(encounterId);
+  activeEncounter.current = encounterId;
+
+  useEffect(() => {
+    requestSeq.current += 1;
+    setResult(undefined);
+    setError(undefined);
+    setApplyMessage(undefined);
+    setBusy(false);
+  }, [encounterId]);
 
   async function requestCandidates() {
     const seq = (requestSeq.current += 1);
+    const scopedEncounter = encounterId;
     setBusy(true);
     setError(undefined);
     setApplyMessage(undefined);
     setResult(undefined);
     try {
-      const next = await requestMedicationCandidates(encounterId);
-      if (seq !== requestSeq.current) {
+      const next = await requestMedicationCandidates(scopedEncounter);
+      if (
+        seq !== requestSeq.current ||
+        activeEncounter.current !== scopedEncounter
+      ) {
         return;
       }
       setResult(next);
     } catch (requestError) {
-      if (seq !== requestSeq.current) {
+      if (
+        seq !== requestSeq.current ||
+        activeEncounter.current !== scopedEncounter
+      ) {
         return;
       }
       setResult(undefined);
       setError(errorMessage(requestError));
     } finally {
-      if (seq === requestSeq.current) {
+      if (
+        seq === requestSeq.current &&
+        activeEncounter.current === scopedEncounter
+      ) {
         setBusy(false);
       }
     }
@@ -50,11 +71,25 @@ export function MedicationCandidatesPanel({
 
   async function apply(candidateId: string) {
     const seq = requestSeq.current;
+    const scopedEncounter = encounterId;
+    const candidate = result?.candidates.find(
+      (item) => item.candidateId === candidateId,
+    );
+    if (!candidateMayApplyToDraft(candidate)) {
+      setError("该候选不可写入草稿。已阻断或字段不完整时不会发起点选。");
+      return;
+    }
     setBusy(true);
     setApplyMessage(undefined);
     try {
-      const applied = await applyMedicationCandidate(encounterId, candidateId);
-      if (seq !== requestSeq.current) {
+      const applied = await applyMedicationCandidate(
+        scopedEncounter,
+        candidateId,
+      );
+      if (
+        seq !== requestSeq.current ||
+        activeEncounter.current !== scopedEncounter
+      ) {
         return;
       }
       setApplyMessage(
@@ -64,12 +99,18 @@ export function MedicationCandidatesPanel({
       );
       onDraftApplied?.();
     } catch (requestError) {
-      if (seq !== requestSeq.current) {
+      if (
+        seq !== requestSeq.current ||
+        activeEncounter.current !== scopedEncounter
+      ) {
         return;
       }
       setError(errorMessage(requestError));
     } finally {
-      if (seq === requestSeq.current) {
+      if (
+        seq === requestSeq.current &&
+        activeEncounter.current === scopedEncounter
+      ) {
         setBusy(false);
       }
     }
@@ -115,41 +156,44 @@ export function MedicationCandidatesPanel({
           <p role="status">{result.abstention.message}</p>
         ) : null}
         <div className="v4-drug-rec-list">
-          {result?.candidates.map((candidate) => (
-            <div className="v4-drug-rec-card" key={candidate.candidateId}>
-              <div className="v4-drug-rec-info">
-                <strong>{candidate.displayName}</strong>
-                <small>
-                  {medicationCandidateKindLabel(candidate.kind)}
-                  {" · "}
-                  {candidate.safety.l4Overall === "BLOCKED"
-                    ? medicationCandidateCopy.blockedAction
-                    : medicationCandidateCopy.notPassed}
-                  {candidate.kind !== "WESTERN_DRUG"
-                    ? ` · ${medicationCandidateCopy.tcmNotL4Pass}`
-                    : null}
-                  {candidate.kind === "TCM_FORMULA"
-                    ? ` · ${medicationCandidateCopy.formulaDraft}`
-                    : null}
-                </small>
-                <small>
-                  {candidate.evidence[0]?.displayLabel ??
-                    candidate.evidence[0]?.sourceType ??
-                    "无出处"}
-                </small>
+          {result?.candidates.map((candidate) => {
+            const mayApply = candidateMayApplyToDraft(candidate);
+            return (
+              <div className="v4-drug-rec-card" key={candidate.candidateId}>
+                <div className="v4-drug-rec-info">
+                  <strong>{candidate.displayName}</strong>
+                  <small>
+                    {medicationCandidateKindLabel(candidate.kind)}
+                    {" · "}
+                    {candidate.safety.l4Overall === "BLOCKED" || !mayApply
+                      ? medicationCandidateCopy.blockedAction
+                      : medicationCandidateCopy.notPassed}
+                    {candidate.kind !== "WESTERN_DRUG"
+                      ? ` · ${medicationCandidateCopy.tcmNotL4Pass}`
+                      : null}
+                    {candidate.kind === "TCM_FORMULA"
+                      ? ` · ${medicationCandidateCopy.formulaDraft}`
+                      : null}
+                  </small>
+                  <small>
+                    {candidate.evidence[0]?.displayLabel ??
+                      candidate.evidence[0]?.sourceType ??
+                      "无出处"}
+                  </small>
+                </div>
+                <button
+                  className="v4-btn-add-mini"
+                  type="button"
+                  disabled={busy || !mayApply}
+                  onClick={() => void apply(candidate.candidateId)}
+                >
+                  {mayApply
+                    ? medicationCandidateCopy.applyAction
+                    : medicationCandidateCopy.blockedAction}
+                </button>
               </div>
-              <button
-                className="v4-btn-add-mini"
-                type="button"
-                disabled={busy || !candidate.selectable}
-                onClick={() => void apply(candidate.candidateId)}
-              >
-                {candidate.selectable
-                  ? medicationCandidateCopy.applyAction
-                  : medicationCandidateCopy.blockedAction}
-              </button>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </article>

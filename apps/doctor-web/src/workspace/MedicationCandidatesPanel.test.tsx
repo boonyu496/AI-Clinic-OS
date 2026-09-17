@@ -211,3 +211,166 @@ describe("AcupunctureRecordUnavailableCard", () => {
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 });
+
+describe("MedicationCandidatesPanel fail-closed apply", () => {
+  it("does not POST apply for contradictory BLOCKED + selectable responses", async () => {
+    const fetchMock = vi.fn(async (url: string) => {
+      if (String(url).includes("/apply")) {
+        throw new Error("contradictory BLOCKED must not be applied");
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          data: {
+            state: "ready",
+            draftOnly: true,
+            formalState: "blocked",
+            knowledgeDegraded: false,
+            abstention: null,
+            candidates: [
+              {
+                candidateId: "l4-contradiction",
+                kind: "WESTERN_DRUG",
+                displayName: "阿莫西林",
+                selectable: true,
+                draftOnly: true,
+                formalState: "blocked",
+                safety: { l4Overall: "BLOCKED", l4SafetyPassed: false },
+                evidence: [],
+              },
+            ],
+          },
+        }),
+      };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<MedicationCandidatesPanel encounterId="encounter-7" />);
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: medicationCandidateCopy.requestAction,
+      }),
+    );
+    await screen.findByText("阿莫西林");
+    const applyButton = screen.getByRole("button", {
+      name: medicationCandidateCopy.blockedAction,
+    });
+    expect(applyButton).toBeDisabled();
+    fireEvent.click(applyButton);
+    expect(
+      fetchMock.mock.calls.some((call) => String(call[0]).includes("/apply")),
+    ).toBe(false);
+  });
+
+  it("fail-closes missing safety fields and does not POST apply", async () => {
+    const fetchMock = vi.fn(async (url: string) => {
+      if (String(url).includes("/apply")) {
+        throw new Error("incomplete candidate must not be applied");
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          data: {
+            state: "ready",
+            draftOnly: true,
+            formalState: "blocked",
+            knowledgeDegraded: false,
+            abstention: null,
+            candidates: [
+              {
+                candidateId: "l4-incomplete",
+                kind: "WESTERN_DRUG",
+                displayName: "布洛芬",
+                selectable: true,
+                draftOnly: true,
+                formalState: "blocked",
+                safety: {},
+                evidence: [],
+              },
+            ],
+          },
+        }),
+      };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<MedicationCandidatesPanel encounterId="encounter-7" />);
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: medicationCandidateCopy.requestAction,
+      }),
+    );
+    await screen.findByText("布洛芬");
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: medicationCandidateCopy.blockedAction,
+      }),
+    );
+    expect(
+      fetchMock.mock.calls.some((call) => String(call[0]).includes("/apply")),
+    ).toBe(false);
+  });
+
+  it("clears previous encounter candidates and ignores a late response", async () => {
+    let resolveFirst: ((value: unknown) => void) | undefined;
+    const firstResponse = new Promise((resolve) => {
+      resolveFirst = resolve;
+    });
+    const fetchMock = vi.fn(async (url: string) => {
+      if (String(url).includes("encounter-a")) {
+        await firstResponse;
+        return {
+          ok: true,
+          json: async () => ({
+            data: {
+              state: "ready",
+              draftOnly: true,
+              formalState: "blocked",
+              knowledgeDegraded: false,
+              abstention: null,
+              candidates: [
+                {
+                  candidateId: "l4-old",
+                  kind: "WESTERN_DRUG",
+                  displayName: "旧接诊药",
+                  selectable: true,
+                  draftOnly: true,
+                  formalState: "blocked",
+                  safety: { l4Overall: "ABSTAINED", l4SafetyPassed: false },
+                  evidence: [],
+                },
+              ],
+            },
+          }),
+        };
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          data: {
+            state: "ready",
+            draftOnly: true,
+            formalState: "blocked",
+            knowledgeDegraded: false,
+            abstention: null,
+            candidates: [],
+          },
+        }),
+      };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const { rerender } = render(
+      <MedicationCandidatesPanel encounterId="encounter-a" />,
+    );
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: medicationCandidateCopy.requestAction,
+      }),
+    );
+    rerender(<MedicationCandidatesPanel encounterId="encounter-b" />);
+    expect(screen.queryByText("旧接诊药")).not.toBeInTheDocument();
+    expect(screen.getByText(medicationCandidateCopy.idle)).toBeInTheDocument();
+    resolveFirst?.({});
+    await waitFor(() => {
+      expect(screen.queryByText("旧接诊药")).not.toBeInTheDocument();
+    });
+  });
+});

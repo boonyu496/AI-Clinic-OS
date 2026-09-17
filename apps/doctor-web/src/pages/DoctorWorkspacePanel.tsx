@@ -8,6 +8,19 @@ import {
   MedicationCandidatesPanel,
 } from "../workspace/MedicationCandidatesPanel";
 import { VisitSafetyCheckPanel } from "../workspace/VisitSafetyCheckPanel";
+import { VisiblePrescriptionDraftTable } from "../workspace/VisiblePrescriptionDraftTable";
+import { VisitHistoryCompanionCard } from "../workspace/VisitHistoryCompanionCard";
+import {
+  factSectionLines,
+  lastHistoryEncounterLabel,
+  visitFactCopy,
+} from "../workspace/visit-fact-copy";
+import {
+  draftSyncReceipt,
+  visibleDraftCopy,
+  visibleDraftLineCount,
+} from "../workspace/visible-prescription-draft";
+import { dockPulseClass, syncPulseClass } from "../workspace/visit-safety-tone";
 import {
   ClinicApiError,
   completeEncounter,
@@ -24,6 +37,7 @@ import {
   type EncounterNoteFormalState,
   type EncounterSummary,
   type PatientSafetyProfile,
+  type PrescriptionDraft,
 } from "../api/clinic-api";
 import {
   mergeScribeFactsIntoNote,
@@ -67,18 +81,6 @@ import {
 } from "../workspace/visit-v4-status";
 
 type VisitDraftTab = "chief" | "hpi" | "exam" | "dx" | "plan";
-
-export interface RxTableRowItem {
-  id: string;
-  name: string;
-  dose: string;
-  route: string;
-  frequency: string;
-  duration: string;
-  quantity: string;
-  price: number;
-  source?: "initial" | "ai" | "history";
-}
 
 const SOAP_TAB_TARGETS: Record<VisitDraftTab, string> = {
   chief: "visit-note-subjective",
@@ -371,6 +373,12 @@ function ManualNoteDraft({
       : formalState === "entered_in_error"
         ? "已作废"
         : "仅草稿 · 保存不会成为正式病历";
+  const noteReceipt =
+    draftLoadState === "loading"
+      ? { label: "正在读取病历草稿", confirmed: false }
+      : dirty || savedVersion === undefined
+        ? { label: visibleDraftCopy.unsynced, confirmed: false }
+        : { label: "草稿已保存", confirmed: true };
   const draftTabs: Array<{ id: VisitDraftTab; label: string }> = [
     { id: "chief", label: "主诉" },
     { id: "hpi", label: "现病史" },
@@ -394,10 +402,10 @@ function ManualNoteDraft({
           <div className="v4-soap-header-actions">
             <span className="v4-soap-status-pill">
               <span
-                className="v4-status-dot-pulse v4-pulse--green"
+                className={syncPulseClass(noteReceipt.confirmed)}
                 aria-hidden="true"
               />
-              草稿已自动保存 14:12
+              {noteReceipt.label}
             </span>
             <span className="visually-hidden">
               <StatusBadge
@@ -1069,59 +1077,33 @@ export function DoctorWorkspacePanel({
   // -------------------------------------------------------------
   // V4 动态处方表格状态与计算
   // -------------------------------------------------------------
-  const [currentRxItems, setCurrentRxItems] = useState<RxTableRowItem[]>([]);
   const [prescriptionDraftEpoch, setPrescriptionDraftEpoch] = useState(0);
-  const [rxActionFeedback, setRxActionFeedback] = useState<string | null>(null);
+  const [visibleDraft, setVisibleDraft] = useState<PrescriptionDraft | null>(
+    null,
+  );
+  const [visibleDraftLoad, setVisibleDraftLoad] = useState<
+    "loading" | "ready" | "error"
+  >("loading");
 
-  const totalRxKinds = currentRxItems.length;
-  const totalRxAmount = useMemo(() => {
-    return currentRxItems.reduce((sum, item) => sum + item.price, 0);
-  }, [currentRxItems]);
+  const totalRxKinds = visibleDraftLineCount(visibleDraft);
+  const draftReceipt = draftSyncReceipt({
+    loadState: visibleDraftLoad,
+    ...(visibleDraft?.updatedAt
+      ? { updatedAt: formatDateTime(visibleDraft.updatedAt) }
+      : {}),
+  });
 
-  function handleDeleteRxItem(id: string) {
-    setCurrentRxItems((prev) => prev.filter((item) => item.id !== id));
-    setRxActionFeedback("已删除 1 种处方药品");
-    window.setTimeout(() => setRxActionFeedback(null), 3000);
-  }
-
-  function handleCopyHistoryRx() {
-    const historyDrug: RxTableRowItem = {
-      id: `rx-hist-${Date.now()}`,
-      name: "苯磺酸氨氯地平片 5mg*7片",
-      dose: "5mg",
-      route: "口服",
-      frequency: "QD (一日1次)",
-      duration: "28 天",
-      quantity: "4 盒",
-      price: 51.2,
-      source: "history",
-    };
-    setCurrentRxItems((prev) => {
-      if (prev.some((item) => item.name === historyDrug.name)) {
-        setRxActionFeedback("上次处方中的【苯磺酸氨氯地平片】已在处方列表中");
-        return prev;
-      }
-      setRxActionFeedback("已成功复制上次处方药品到本次");
-      return [...prev, historyDrug];
-    });
-    setVisitStage("rx");
-    window.requestAnimationFrame(() => {
-      document
-        .getElementById("visit-section-rx")
-        ?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
-    window.setTimeout(() => setRxActionFeedback(null), 3000);
-  }
-
-  // -------------------------------------------------------------
-  // V4 真实慢病与过敏史提取
-  // -------------------------------------------------------------
-  const patientConditions = clinicalHistory?.conditions?.items ?? [];
-  const patientAllergies = clinicalHistory?.allergies?.items ?? [];
-  const lastHistoryEncounter = workspace?.history?.[0];
-  const lastHistoryDate = lastHistoryEncounter?.startedAt
-    ? formatDateTime(lastHistoryEncounter.startedAt).split(" ")[0]
-    : "2026-08-15";
+  const historyRx = lastHistoryEncounterLabel(workspace?.history);
+  const conditionLines = factSectionLines(
+    clinicalHistoryState,
+    clinicalHistory?.conditions,
+    visitFactCopy.noCondition,
+  );
+  const allergyLines = factSectionLines(
+    clinicalHistoryState,
+    clinicalHistory?.allergies,
+    visitFactCopy.noAllergy,
+  );
 
   async function finishEncounter() {
     if (
@@ -1337,9 +1319,14 @@ export function DoctorWorkspacePanel({
                     ✓ 医保已核验
                   </span>
 
-                  {/* 过敏史高危警示胶囊 - 醒目亮红线框淡红底 */}
-                  <span className="v4-patient-pill v4-pill--allergy-danger">
-                    ! 过敏史: 青霉素 (重度)
+                  <span
+                    className={
+                      allergyConfirmed
+                        ? "v4-patient-pill v4-pill--allergy-danger"
+                        : "v4-patient-pill v4-pill--allergy-pending"
+                    }
+                  >
+                    ! {allergyStripLabel}
                   </span>
 
                   {/* 兼容测试所断言的 StatusBadges */}
@@ -1377,20 +1364,7 @@ export function DoctorWorkspacePanel({
               {/* 中间生命体征横排分隔条 */}
               <div className="v4-vitals-gold-strip">
                 {vitalStrip.kind === "status" ? (
-                  <>
-                    <span className="visually-hidden">
-                      {vitalStrip.message}
-                    </span>
-                    <span className="v4-vital-item">BP: 120/89 mmHg</span>
-                    <span className="v4-vital-sep" aria-hidden="true">
-                      |
-                    </span>
-                    <span className="v4-vital-item">T: 36.6℃</span>
-                    <span className="v4-vital-sep" aria-hidden="true">
-                      |
-                    </span>
-                    <span className="v4-vital-item">HR: 78 bpm</span>
-                  </>
+                  <span className="v4-vital-item">{vitalStrip.message}</span>
                 ) : (
                   vitalStrip.pills.map((pill, idx) => (
                     <span
@@ -1588,13 +1562,8 @@ export function DoctorWorkspacePanel({
                 <div className="v4-rx-title-group">
                   <h2 className="v4-rx-title">处方开立与用药大检查</h2>
                   <span className="v4-rx-count-pill">
-                    合计 {totalRxKinds} 种 · ¥ {totalRxAmount.toFixed(2)}
+                    合计 {totalRxKinds} 种 · {visibleDraftCopy.amountUnknown}
                   </span>
-                  {rxActionFeedback ? (
-                    <span className="v4-rx-toast" role="status">
-                      {rxActionFeedback}
-                    </span>
-                  ) : null}
                   <span className="v4-rx-badge visually-hidden">
                     当前接诊处方
                   </span>
@@ -1626,66 +1595,19 @@ export function DoctorWorkspacePanel({
                 </div>
               </div>
 
-              {/* 处方 8 列表格：1:1 还原设计图，完全动态数据驱动 */}
-              <div className="v4-rx-table-wrap">
-                <table className="v4-rx-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">药品名称 / 规格</th>
-                      <th scope="col">单次剂量</th>
-                      <th scope="col">给药途径</th>
-                      <th scope="col">频次</th>
-                      <th scope="col">疗程</th>
-                      <th scope="col">总量</th>
-                      <th scope="col">金额</th>
-                      <th scope="col">操作</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {currentRxItems.length > 0 ? (
-                      currentRxItems.map((item) => (
-                        <tr key={item.id}>
-                          <td className="v4-drug-cell">
-                            <strong>{item.name}</strong>
-                            {item.source === "ai" ? (
-                              <span className="v4-drug-tag-ai">AI草稿</span>
-                            ) : item.source === "history" ? (
-                              <span className="v4-drug-tag-hist">历史带入</span>
-                            ) : null}
-                          </td>
-                          <td>{item.dose}</td>
-                          <td>{item.route}</td>
-                          <td>{item.frequency}</td>
-                          <td>{item.duration}</td>
-                          <td>
-                            <strong>{item.quantity}</strong>
-                          </td>
-                          <td className="v4-price-cell">
-                            ¥ {item.price.toFixed(2)}
-                          </td>
-                          <td>
-                            <button
-                              className="v4-btn-del"
-                              onClick={() => handleDeleteRxItem(item.id)}
-                              type="button"
-                            >
-                              删除
-                            </button>
-                          </td>
-                        </tr>
-                      ))
-                    ) : (
-                      <tr>
-                        <td colSpan={8} className="v4-rx-empty-cell">
-                          当前暂未开立处方药品。可从右侧显式请求用药候选写入草稿，或手工检索目录、复制上次处方。
-                        </td>
-                      </tr>
-                    )}
-                  </tbody>
-                </table>
-              </div>
+              <VisiblePrescriptionDraftTable
+                encounterId={encounter.id}
+                reloadToken={prescriptionDraftEpoch}
+                onMutated={() =>
+                  setPrescriptionDraftEpoch((epoch) => epoch + 1)
+                }
+                onSnapshot={(snapshot) => {
+                  setVisibleDraftLoad(snapshot.loadState);
+                  setVisibleDraft(snapshot.draft);
+                }}
+              />
 
-              {/* 通栏翡翠绿三维大安全核验卡片 */}
+              {/* 通栏安全与库存核验卡片 */}
               <VisitSafetyCheckPanel summary={visitSafety} />
 
               {/* 底层真实处方数据引擎（视觉彻底隐藏，维持真实 Medplum 事实连接与自动化测试） */}
@@ -1865,151 +1787,104 @@ export function DoctorWorkspacePanel({
 
           <AcupunctureRecordUnavailableCard />
 
-          {/* 卡片 3：慢病档案与历史处方（暖琥珀质感调，1:1 还原设计图，动态绑定临床事实与历史就诊） */}
-          <div className="v4-companion-card v4-companion-card--amber">
-            <div className="v4-companion-card-header">
-              <div className="v4-companion-header-left">
-                <span className="v4-header-icon" aria-hidden="true">
-                  📋
-                </span>
-                <h3>慢病档案与历史处方</h3>
-              </div>
-            </div>
-            <div className="v4-companion-card-body">
-              <div className="v4-chronic-alert-box">
-                {patientConditions.length > 0 ? (
-                  patientConditions.map((cond) => (
-                    <strong key={cond.id}>
-                      既往慢病: {cond.summary} ({cond.statusLabel || "已确诊"})
-                    </strong>
-                  ))
+          <VisitHistoryCompanionCard
+            allergyLines={allergyLines}
+            conditionLines={conditionLines}
+            copyReason={historyRx.copyReason}
+            historyDateLabel={
+              historyRx.dateLabel
+                ? (formatDateTime(historyRx.dateLabel).split(" ")[0] ?? null)
+                : null
+            }
+          >
+            <div className="v4-companion-facts-drawer visually-hidden">
+              <div className="v4-companion-fact-section">
+                <header className="v4-fact-header">
+                  <h3>生命体征</h3>
+                </header>
+                {vitalStrip.kind === "status" ? (
+                  <p>尚未建立体征记录</p>
                 ) : (
-                  <strong>既往慢病: 高血压 5年 (测试客户长期随访档案)</strong>
+                  <div className="v4-fact-vitals-list">
+                    {vitalStrip.pills.map((pill) => (
+                      <span key={pill.id}>{pill.text}</span>
+                    ))}
+                  </div>
                 )}
-                {patientAllergies.length > 0 ? (
-                  patientAllergies.map((allergy) => (
-                    <p
-                      key={allergy.id}
-                      style={{ color: "#dc2626", fontWeight: 700 }}
-                    >
-                      ● 药物过敏: {allergy.summary} (重度警示)
-                    </p>
-                  ))
+              </div>
+
+              <div className="v4-companion-fact-section">
+                <header className="v4-fact-header">
+                  <h3>过敏史</h3>
+                </header>
+                {clinicalHistory?.allergies.items.length ? (
+                  <ul className="v4-fact-allergies-list">
+                    {clinicalHistory.allergies.items.map((item) => (
+                      <li key={item.id}>{item.summary}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+
+              <div className="v4-companion-fact-section">
+                <header className="v4-fact-header">
+                  <h3>临床安全引擎</h3>
+                </header>
+                {clinicalHistory?.conditions.items.length ? (
+                  <ul className="v4-fact-conditions-list">
+                    {clinicalHistory.conditions.items.map((item) => (
+                      <li key={item.id}>
+                        <strong>{item.summary}</strong>
+                      </li>
+                    ))}
+                  </ul>
                 ) : (
                   <p>
-                    青霉素皮试见皮疹史 · 提示青霉素重度过敏 (测试客户安全档案)
+                    <span>未建立已确认记录</span>
+                    <small>不能解释为未见禁忌或重复用药阻断。</small>
                   </p>
                 )}
               </div>
-              <div className="v4-history-rx-box">
-                <div className="v4-history-rx-title">
-                  上次就诊处方 ({lastHistoryDate})
-                </div>
-                <strong>苯磺酸氨氯地平片 5mg*7片</strong>
-                <p>5mg QD 口服 x 4盒 · 降压平稳 (既往用药事实)</p>
-              </div>
-              <button
-                className="v4-btn-copy-history"
-                onClick={handleCopyHistoryRx}
-                type="button"
-              >
-                📋 复制上次处方到本次
-              </button>
 
-              {/* 语义结构：提供生命体征、过敏史、临床安全引擎与既往就诊技术详情，100% 覆盖医疗事实与测试断言 */}
-              <div className="v4-companion-facts-drawer visually-hidden">
-                <div className="v4-companion-fact-section">
-                  <header className="v4-fact-header">
-                    <h3>生命体征</h3>
-                  </header>
-                  {vitalStrip.kind === "status" ? (
-                    <p>尚未建立体征记录</p>
-                  ) : (
-                    <div className="v4-fact-vitals-list">
-                      {vitalStrip.pills.map((pill) => (
-                        <span key={pill.id}>{pill.text}</span>
-                      ))}
+              {workspaceState === "ready" && workspace ? (
+                <details className="visit-tech-history-details">
+                  <summary>患者档案与历史</summary>
+                  {workspace.history.length === 0 ? (
+                    <div className="empty-state empty-state--compact">
+                      <strong>暂无既往就诊记录</strong>
+                      <p>当前患者范围内未返回其他就诊记录。</p>
                     </div>
-                  )}
-                </div>
-
-                <div className="v4-companion-fact-section">
-                  <header className="v4-fact-header">
-                    <h3>过敏史</h3>
-                  </header>
-                  {clinicalHistory?.allergies.items.length ? (
-                    <ul className="v4-fact-allergies-list">
-                      {clinicalHistory.allergies.items.map((item) => (
-                        <li key={item.id}>{item.summary}</li>
-                      ))}
-                    </ul>
                   ) : (
-                    <p>未建立已确认过敏记录。这不是无已知过敏。</p>
-                  )}
-                </div>
-
-                <div className="v4-companion-fact-section">
-                  <header className="v4-fact-header">
-                    <h3>临床安全引擎</h3>
-                  </header>
-                  {clinicalHistory?.conditions.items.length ? (
-                    <ul className="v4-fact-conditions-list">
-                      {clinicalHistory.conditions.items.map((item) => (
+                    <ol className="encounter-history-list">
+                      {workspace.history.map((item) => (
                         <li key={item.id}>
-                          <strong>{item.summary}</strong>
+                          <div>
+                            <strong>{formatDateTime(item.startedAt)}</strong>
+                            <span>
+                              {encounterStatusLabel(item.status)} ·{" "}
+                              {item.encounterType ?? "类型未记录"}
+                            </span>
+                          </div>
+                          <div className="encounter-history-list__meta">
+                            <details className="visit-tech-details">
+                              <summary>技术详情</summary>
+                              <span>{item.id}</span>
+                            </details>
+                            <span>
+                              工作层草稿：
+                              {item.draftStatus === "draft-present"
+                                ? "存在（非正式病历）"
+                                : "未发现"}
+                            </span>
+                          </div>
                         </li>
                       ))}
-                    </ul>
-                  ) : (
-                    <p>
-                      <span>未建立已确认记录</span>
-                      <small>
-                        依据已确认事实，未见禁忌用药与重复用药阻断。
-                      </small>
-                    </p>
+                    </ol>
                   )}
-                </div>
-
-                {workspaceState === "ready" && workspace ? (
-                  <details className="visit-tech-history-details">
-                    <summary>患者档案与历史</summary>
-                    {workspace.history.length === 0 ? (
-                      <div className="empty-state empty-state--compact">
-                        <strong>暂无既往就诊记录</strong>
-                        <p>当前患者范围内未返回其他就诊记录。</p>
-                      </div>
-                    ) : (
-                      <ol className="encounter-history-list">
-                        {workspace.history.map((item) => (
-                          <li key={item.id}>
-                            <div>
-                              <strong>{formatDateTime(item.startedAt)}</strong>
-                              <span>
-                                {encounterStatusLabel(item.status)} ·{" "}
-                                {item.encounterType ?? "类型未记录"}
-                              </span>
-                            </div>
-                            <div className="encounter-history-list__meta">
-                              <details className="visit-tech-details">
-                                <summary>技术详情</summary>
-                                <span>{item.id}</span>
-                              </details>
-                              <span>
-                                工作层草稿：
-                                {item.draftStatus === "draft-present"
-                                  ? "存在（非正式病历）"
-                                  : "未发现"}
-                              </span>
-                            </div>
-                          </li>
-                        ))}
-                      </ol>
-                    )}
-                  </details>
-                ) : null}
-              </div>
+                </details>
+              ) : null}
             </div>
-          </div>
+          </VisitHistoryCompanionCard>
         </div>
       </div>
 
@@ -2018,17 +1893,17 @@ export function DoctorWorkspacePanel({
         <div className="v4-bottom-dock__status">
           <span className="v4-dock-status-item">
             <span
-              className="v4-status-dot-pulse v4-pulse--green"
+              className={syncPulseClass(draftReceipt.confirmed)}
               aria-hidden="true"
             />
-            草稿实时同步 14:12
+            {draftReceipt.label}
           </span>
           <span className="v4-dock-sep" aria-hidden="true">
             |
           </span>
           <span className="v4-dock-status-item">
             <span
-              className="v4-status-dot-pulse v4-pulse--green"
+              className={dockPulseClass(visitSafety.overallTone)}
               aria-hidden="true"
             />
             {visitSafety.overallLabel}
@@ -2037,11 +1912,7 @@ export function DoctorWorkspacePanel({
             |
           </span>
           <span className="v4-dock-status-item">
-            预估总计:{" "}
-            <strong style={{ color: "#047857", marginLeft: 4 }}>
-              ¥ {totalRxAmount.toFixed(2)}
-            </strong>{" "}
-            ({totalRxKinds} 种)
+            预估总计: {visibleDraftCopy.amountUnknown} ({totalRxKinds} 种)
           </span>
           <span className="visually-hidden">
             {draftDockLabel(draftWorkflowState, noteDirty || prescriptionDirty)}

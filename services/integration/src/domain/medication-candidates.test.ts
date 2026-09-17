@@ -6,10 +6,12 @@ import type { AllergyDto } from "./clinical-records.js";
 import type { KnowledgeEvidencePackItem } from "./knowledge-retrieval.js";
 import {
   assembleMedicationCandidateResult,
+  candidateIsSelectableForDraft,
   capMedicationCandidates,
   encounterConfirmedDiagnoses,
   l4OutcomeForTcm,
   l4OutcomeForWestern,
+  type MedicationCandidateItem,
   type ProposedMedicationCandidate,
 } from "./medication-candidates.js";
 import { assembleSafetyFactSnapshot } from "./safety-fact-snapshot.js";
@@ -288,5 +290,33 @@ describe("medication candidate domain", () => {
       l4SafetyPassed: true,
       selectable: true,
     });
+  });
+
+  it("rejects contradictory selectable+BLOCKED candidates before draft write", () => {
+    const contradictory: MedicationCandidateItem = {
+      candidateId: "l4:contradiction",
+      kind: "WESTERN_DRUG",
+      code: "AMOXICILLIN",
+      displayName: "阿莫西林",
+      catalogItemId: "cat-1",
+      evidence: [],
+      safety: {
+        engineVersion: "1",
+        rulePackId: "p0",
+        rulePackVersion: "1",
+        rulePackContentHash: "a".repeat(64),
+        rulePackProductionPinned: false,
+        engineOverall: "BLOCKED",
+        l4Overall: "BLOCKED",
+        l4SafetyPassed: false,
+        findings: [],
+      },
+      selectable: true,
+      draftOnly: true,
+      formalState: "blocked",
+      isL4: true,
+      assistanceOnly: true,
+    };
+    expect(candidateIsSelectableForDraft(contradictory)).toBe(false);
   });
 });

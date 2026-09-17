@@ -355,6 +355,64 @@ describe("medication candidate API", () => {
     expect(drafts.signDraft).not.toHaveBeenCalled();
   });
 
+  it("rejects a stored selectable+BLOCKED contradiction without writing a draft", async () => {
+    const runs = new InMemoryMedicationCandidateRunRepository();
+    const drafts: PrescriptionDraftRepository = {
+      findDraft: vi.fn().mockResolvedValue(undefined),
+      saveDraft: vi.fn(),
+      bindSafety: vi.fn(),
+      signDraft: vi.fn(),
+      declineDraft: vi.fn(),
+    };
+    await runs.save({
+      runId: "run-contradiction",
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      encounterId: "encounter-7",
+      patientId: "patient-7",
+      createdAt: "2026-09-17T00:00:00.000Z",
+      candidates: [
+        {
+          candidateId: "l4:contradiction",
+          kind: "WESTERN_DRUG",
+          code: "AMOXICILLIN",
+          displayName: "阿莫西林",
+          catalogItemId: CATALOG_ID,
+          evidence: [],
+          safety: {
+            engineVersion: "1",
+            rulePackId: "p0",
+            rulePackVersion: "1",
+            rulePackContentHash: "a".repeat(64),
+            rulePackProductionPinned: false,
+            engineOverall: "BLOCKED",
+            l4Overall: "BLOCKED",
+            l4SafetyPassed: false,
+            findings: [],
+          },
+          selectable: true,
+          draftOnly: true,
+          formalState: "blocked",
+          isL4: true,
+          assistanceOnly: true,
+        },
+      ],
+    });
+    const app = await appWith({
+      medicationCandidateRunRepository: runs,
+      prescriptionDraftRepository: drafts,
+    });
+    const applied = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates/l4:contradiction/apply",
+      headers: { ...headers, "idempotency-key": "l4-apply-contradiction" },
+    });
+    expect(applied.statusCode).toBe(409);
+    expect(applied.json().error.code).toBe("MEDICATION_CANDIDATE_BLOCKED");
+    expect(drafts.saveDraft).not.toHaveBeenCalled();
+    expect(drafts.signDraft).not.toHaveBeenCalled();
+  });
+
   it("writes a non-blocked western candidate into the prescription draft only", async () => {
     const runs = new InMemoryMedicationCandidateRunRepository();
     const saved = {
