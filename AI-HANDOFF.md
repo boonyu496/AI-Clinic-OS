@@ -4772,7 +4772,7 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 执行 AI 身份：cursor@host
 - 更新时间与状态：2026-09-17 19:52 GMT+8；工单 ACI-0233 为 AWAITING_VALIDATION。证据等级最多 TESTED。不是独立复核，不是 INTEGRATION-VERIFIED / E2E-VERIFIED / PRODUCTION-READY。未 merge/push/deploy。
 - 任务目标：所有者指令「继续执行3.3」后，在隔离候选 `candidate/knowledge-phase3-wp33`（基线 WP-3.2 tip `6de58b8`）替换硬编码推荐假数据。
-- 完成结果：医生工作台绿色伴随卡改为显式请求 L4 用药候选；移除头孢克肟/蒲地蓝演示推荐与假处方种子；`VisitSafetyCheckPanel` 与吸底栏渲染真实 summary，不再宣称终审通过或伪造库存充足；方剂候选可区分且不得当作 L4 安全通过；针灸展示诚实不可用，不建第二套临床表。冻结 SHA 见后续 governance pin。
+- 完成结果：医生工作台绿色伴随卡改为显式请求 L4 用药候选；移除头孢克肟/蒲地蓝演示推荐与假处方种子；`VisitSafetyCheckPanel` 与吸底栏渲染真实 summary，不再宣称终审通过或伪造库存充足；方剂候选可区分且不得当作 L4 安全通过；针灸展示诚实不可用，不建第二套临床表。代码冻结 SHA `7c5afaacfdea9ffe8bbeffc75b9e18a91ae72b20`。
 - 变更文件：见 `.agents/work-items/agent-outputs/ACI-0233.json`。
 - 实际执行的检查及结果：
   - doctor-web MedicationCandidatesPanel / VisitSafetyCheckPanel / visit-v4-status 10 PASS。
