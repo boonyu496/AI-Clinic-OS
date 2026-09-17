@@ -33,7 +33,7 @@
 | ACI-0228 | ACCEPTED            | VR-022807 PASS（antigravity@host）；西药身份夹具 DRAFT/STAGED 导入；所有者最终验收 AP-022801 并合入 main；ADR-035 保持 Proposed                                                      |
 | ACI-0229 | ACCEPTED            | VR-022903 PASS（antigravity@host）；中医身份夹具 DRAFT/STAGED 导入；所有者最终验收 AP-022901 并合入 main；ADR-035 保持 Proposed                                                      |
 | ACI-0230 | ACCEPTED            | VR-023003 PASS（antigravity@host）；诊所医生知识审核与范围激活；所有者最终验收 AP-023001 并合入 main；诊所内参考不外溢                                                                 |
-| ACI-0231 | AWAITING_VALIDATION | cursor@host 完成 Knowledge Phase 3 WP-3.1 诊所范围混合检索候选；待非 cursor@host 对新 exact SHA 独立复核；不是 L4 授权、不是患者向量库 |
+| ACI-0231 | AWAITING_VALIDATION | cursor@host 已按 Codex FAIL 返修 R1–R7（代码 SHA `1760592fe1d5fa518b1762230c785fdae14006e7`）；待非 cursor@host 对新 exact SHA 独立复核；不是 L4 授权、不是患者向量库 |
 
 | ACI-0208 | ACCEPTED | VR-020801 PASS（antigravity@host）；演示收费过账与演示药 FEFO 预览；所有者最终验收并合入交付基线 |
 | ACI-0198 | ACCEPTED | VR-019801 PASS（antigravity@host）；T-01 软件切片候选；成都生产 Dex 装配仍 WITHHELD；所有者最终验收并合入交付基线 |

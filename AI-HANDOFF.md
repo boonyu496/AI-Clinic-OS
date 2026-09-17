@@ -4730,3 +4730,21 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：共享环境尚未应用 0051；live embedding 提供方未接线（关键词降级）；独立复核未做。
 - 下一步明确动作：非 cursor@host 对冻结 SHA 做独立复核；不得自签、merge、push、deploy。
 - 建议技能：`handoff`、独立复核七步法。
+\n
+
+## 2026-09-17 17:52 GMT+8 — cursor@host
+
+- 执行 AI 身份：\cursor@host- 更新时间与状态：ACI-0231 WP-3.1 R1-R7 返修候选已冻结代码 SHA ~0592fe1d5fa518b1762230c785fdae14006e7\。工单保持 \AWAITING_VALIDATION\。实施者自验，不是独立复核、不是 \INTEGRATION-VERIFIED\ / \E2E-VERIFIED\ / \PRODUCTION-READY\。未 merge/push/deploy，不是 L4 授权。
+- 任务目标：用户授权接手 codex@host 中断的 ACI-0231 返修，在隔离候选逐项关闭独立复核 R1-R7。
+- 完成结果：只检索 ACTIVE 批次中的 APPROVED 子行；合成/开放/未核验来源映射 KB-SYNTHETIC-TEST，不得显示药品说明书/药典；向量门槛 0.35；患者/手机号查询不进入 embedding；提供方失败回退关键词；embedding index 必须完整唯一；检索失败或改词清除旧出处；交接行末空白已处理。Codex FAIL 报告已收入候选 \.agents/work-items/validation-reports/ACI-0231-independent-review.md\。
+- 变更文件：见 \.agents/work-items/agent-outputs/ACI-0231.json\。
+- 实际执行的检查及结果：
+  - Integration 定向 vitest 9 文件 / 38 PASS（含 R1-R5 负例与审核清单仍展示 DRAFT）。
+  - doctor-web KnowledgeRetrievalPanel + KnowledgeReviewPanel 13 PASS（含成功后失败/改词清除旧出处）。
+  - \	sc --noEmit\ integration 与 doctor-web PASS。
+  - \git diff --check 24d024a\ 工作树 PASS。
+  - 未运行：全量 pnpm verify、真 PostgreSQL 0048-0051、live embedding、浏览器 E2E、push/deploy。
+- 数据归属/权限/审计/临床安全影响：知识参考仍非病历、非 ERP、非平台公共知识、非 L4。检索只读诊所范围已发布且子行 APPROVED 的身份。查询隐私门控防止证件/手机号进入向量适配器。\KNOWLEDGE_RETRIEVAL_VIEWED\ 仍为文档缺口，不得因查看审计阻断接诊。
+- 阻塞或剩余风险：共享环境尚未应用 0051；生产默认未接线 live embedding；实施者不得验收自己的候选。
+- 下一步明确动作：非 cursor@host 对 ~0592fe1d5fa518b1762230c785fdae14006e7\ 按 R1-R6 负例与原回归独立复核；不得自签、merge、push、deploy。
+- 建议技能：handoff、独立复核七步法。
