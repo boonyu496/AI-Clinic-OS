@@ -7,7 +7,11 @@ export const medicationCandidateCopy = {
   blockedAction: "已阻断，不可点选",
   draftOnly: "仅草稿，不是正式处方，不能代替签方。",
   tcmNotL4Pass: "中药规则包尚未会签。引擎 PASS 不能构成 L4 安全通过。",
-  formulaDraft: "方剂候选写入整方草稿，非正式处方，须医生签署。",
+  formulaDraft:
+    "方剂候选按目录身份写入单行草稿，不是整方组成编辑器，非正式处方，须医生签署。",
+  manualEntryAction: "前往手工开方（处方签署）",
+  manualEntryHint:
+    "知识或用药候选不可用时，请到处方签署页手工开方。AI 失败不阻断手工路径。",
   westernKind: "西药候选",
   herbKind: "中药饮片候选",
   formulaKind: "中药方剂候选",

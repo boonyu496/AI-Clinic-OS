@@ -62,9 +62,22 @@ describe("visit fact copy", () => {
         },
       ]),
     ).toEqual({
-      dateLabel: "2026-08-15T00:00:00.000Z",
+      dateLabel: null,
       copyEnabled: false,
       copyReason: visitFactCopy.copyDisabled,
     });
+    expect(
+      lastHistoryEncounterLabel(
+        [
+          {
+            id: "enc-old",
+            status: "finished",
+            startedAt: "2026-08-15T00:00:00.000Z",
+            draftStatus: "no-working-draft",
+          },
+        ],
+        { signedAt: "2026-08-16T00:00:00.000Z" },
+      ).dateLabel,
+    ).toBe("2026-08-16T00:00:00.000Z");
   });
 });

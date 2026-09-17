@@ -17,6 +17,7 @@ export function DoctorWorkspaceView({
   onLeaveVisit,
   onOpenQuickVisit,
   onResumeVisit,
+  onOpenManualPrescription,
   operatorLabel,
   visitWorkspaceOpen,
 }: {
@@ -29,6 +30,7 @@ export function DoctorWorkspaceView({
   onOpenAppointmentBooking: () => void;
   onLeaveVisit: () => void;
   onOpenQuickVisit: () => void;
+  onOpenManualPrescription: () => void;
   onResumeVisit: (
     patient: PatientCandidate,
     encounter: EncounterSummary,
@@ -86,6 +88,7 @@ export function DoctorWorkspaceView({
         key={activeVisit.encounter.id}
         onLeaveVisit={onLeaveVisit}
         onOpenQuickVisit={onOpenQuickVisit}
+        onOpenManualPrescription={onOpenManualPrescription}
         {...(operatorLabel ? { operatorLabel } : {})}
       />
     );
@@ -98,6 +101,7 @@ export function DoctorWorkspaceView({
         key={activeVisit.encounter.id}
         onLeaveVisit={onLeaveVisit}
         onOpenQuickVisit={onOpenQuickVisit}
+        onOpenManualPrescription={onOpenManualPrescription}
         {...(operatorLabel ? { operatorLabel } : {})}
       />
     );

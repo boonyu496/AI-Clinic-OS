@@ -3523,6 +3523,7 @@ describe("Today task board", () => {
     });
     vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
+    const onOpenManualPrescription = vi.fn();
     render(
       <DoctorWorkspacePanel
         encounter={{
@@ -3531,6 +3532,7 @@ describe("Today task board", () => {
           status: "in-progress",
           startedAt: "2026-08-19T01:00:00.000Z",
         }}
+        onOpenManualPrescription={onOpenManualPrescription}
       />,
     );
 
@@ -3561,8 +3563,18 @@ describe("Today task board", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "前往处方开立" }));
     expect(screen.getByText("当前接诊处方")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "前往药品目录检索" }));
-    expect(screen.getByLabelText("检索本诊所药品目录")).toBeInTheDocument();
+    expect(
+      screen.queryByPlaceholderText(/输入药品拼音首字母/),
+    ).not.toBeInTheDocument();
+    const manualButtons = screen.getAllByRole("button", {
+      name: "前往手工开方（处方签署）",
+    });
+    const manual = manualButtons[0];
+    if (!manual) {
+      throw new Error("missing visible manual prescription entry");
+    }
+    fireEvent.click(manual);
+    expect(onOpenManualPrescription).toHaveBeenCalledTimes(1);
   });
 });
 

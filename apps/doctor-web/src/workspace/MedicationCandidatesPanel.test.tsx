@@ -199,6 +199,93 @@ describe("MedicationCandidatesPanel", () => {
     ).toBeInTheDocument();
     expect(screen.queryByText("已通过")).not.toBeInTheDocument();
     expect(screen.queryByText("药品说明书")).not.toBeInTheDocument();
+    expect(screen.getByText(/不是整方组成编辑器/)).toBeInTheDocument();
+    expect(screen.queryByText(/写入整方草稿/)).not.toBeInTheDocument();
+  });
+
+  it("keeps a visible manual prescription entry after L4 request failure", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: false,
+        json: async () => ({
+          error: {
+            code: "KNOWLEDGE_UNAVAILABLE",
+            message: "知识检索不可用。",
+          },
+        }),
+      })),
+    );
+    const onOpenManualPrescription = vi.fn();
+    render(
+      <MedicationCandidatesPanel
+        encounterId="encounter-7"
+        onOpenManualPrescription={onOpenManualPrescription}
+      />,
+    );
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: medicationCandidateCopy.requestAction,
+      }),
+    );
+    expect(await screen.findByText("知识检索不可用。")).toBeInTheDocument();
+    const manual = screen.getByRole("button", {
+      name: medicationCandidateCopy.manualEntryAction,
+    });
+    expect(manual).not.toBeDisabled();
+    fireEvent.click(manual);
+    expect(onOpenManualPrescription).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not paint BLOCKED candidates with pass-green chrome", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: true,
+        json: async () => ({
+          data: {
+            state: "ready",
+            draftOnly: true,
+            formalState: "blocked",
+            knowledgeDegraded: false,
+            abstention: null,
+            candidates: [
+              {
+                candidateId: "l4-blocked",
+                kind: "WESTERN_DRUG",
+                displayName: "阿莫西林",
+                selectable: false,
+                draftOnly: true,
+                formalState: "blocked",
+                safety: { l4Overall: "BLOCKED", l4SafetyPassed: false },
+                evidence: [],
+              },
+            ],
+          },
+        }),
+      })),
+    );
+    const { container } = render(
+      <MedicationCandidatesPanel encounterId="encounter-7" />,
+    );
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: medicationCandidateCopy.requestAction,
+      }),
+    );
+    await screen.findByText("阿莫西林");
+    expect(container.querySelector(".v4-companion-card--green")).toBeNull();
+    expect(
+      container.querySelector(".v4-companion-card--assist"),
+    ).not.toBeNull();
+    expect(
+      container.querySelector(".v4-drug-rec-card--blocked"),
+    ).not.toBeNull();
+    expect(
+      screen.getByRole("button", {
+        name: medicationCandidateCopy.blockedAction,
+      }).className,
+    ).toContain("v4-btn-add-mini--blocked");
   });
 });
 

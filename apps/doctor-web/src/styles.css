@@ -6037,7 +6037,19 @@ button.drug-subnav__item {
   justify-content: space-between;
   margin-bottom: 12px;
   padding-bottom: 8px;
-  border-bottom: 1px solid #bbf7d0;
+  border-bottom: 1px solid #fde68a;
+}
+
+.v4-safety-check-panel--success .v4-safety-check-header {
+  border-bottom-color: #bbf7d0;
+}
+
+.v4-safety-check-panel--warning .v4-safety-check-header {
+  border-bottom-color: #fde68a;
+}
+
+.v4-safety-check-panel--danger .v4-safety-check-header {
+  border-bottom-color: #fca5a5;
 }
 
 .v4-safety-title {
@@ -6488,6 +6500,21 @@ button.drug-subnav__item {
   border-radius: 8px !important;
   padding: 2px 8px !important;
   width: min(100%, 420px) !important;
+}
+
+.v4-rx-manual-entry {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  max-width: 420px;
+}
+
+.v4-rx-manual-entry p {
+  margin: 0;
+  font-size: calc(12px * var(--font-scale));
+  color: #475569;
+  text-align: right;
 }
 
 .v4-rx-search-input {
@@ -7600,6 +7627,103 @@ button.drug-subnav__item {
 
 .v4-btn-insert-green:hover {
   filter: brightness(1.08) !important;
+}
+
+.v4-companion-card--assist {
+  background: #ffffff !important;
+  border: 1.6px solid #94a3b8 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+}
+
+.v4-companion-card--assist .v4-companion-card-header {
+  height: calc(42px * var(--font-scale)) !important;
+  background: #f8fafc !important;
+  border-bottom: 1px solid #cbd5e1 !important;
+  padding: 0 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.v4-companion-card--assist .v4-companion-header-left h3 {
+  color: #334155 !important;
+  font-size: calc(14px * var(--font-scale)) !important;
+  font-weight: 800 !important;
+  margin: 0 !important;
+}
+
+.v4-companion-card--assist .v4-companion-card-body {
+  padding: 12px 14px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+.v4-drug-rec-card {
+  background: #fff7ed !important;
+  border: 1.2px solid #fdba74 !important;
+  border-radius: 7px !important;
+  padding: 8px 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.v4-drug-rec-card--blocked {
+  background: #fef2f2 !important;
+  border: 1.2px solid #fecaca !important;
+}
+
+.v4-drug-rec-info small {
+  color: #9a3412 !important;
+}
+
+.v4-drug-rec-card--blocked .v4-drug-rec-info small {
+  color: #991b1b !important;
+}
+
+.v4-btn-add-mini {
+  min-width: 46px !important;
+  height: calc(32px * var(--font-scale)) !important;
+  background: #334155 !important;
+  color: #ffffff !important;
+  font-size: calc(12px * var(--font-scale)) !important;
+  font-weight: 800 !important;
+  border-radius: 6px !important;
+  border: none !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 4px 8px !important;
+}
+
+.v4-btn-add-mini--blocked,
+.v4-btn-add-mini:disabled {
+  background: #e2e8f0 !important;
+  color: #475569 !important;
+  border: 1px solid #94a3b8 !important;
+  cursor: not-allowed !important;
+}
+
+.v4-btn-manual-rx {
+  width: 100%;
+  min-height: calc(36px * var(--font-scale));
+  background: #ffffff;
+  color: #1e293b;
+  border: 1.5px solid #64748b;
+  border-radius: 7px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.v4-btn-manual-rx:disabled {
+  color: #64748b;
+  border-color: #cbd5e1;
+  cursor: not-allowed;
 }
 
 /* AI 伴随卡片 3：慢病档案与历史处方 (暖琥珀高保真) */

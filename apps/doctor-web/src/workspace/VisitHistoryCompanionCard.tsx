@@ -34,10 +34,12 @@ export function VisitHistoryCompanionCard({
           ))}
         </div>
         <div className="v4-history-rx-box">
-          <div className="v4-history-rx-title">
-            上次就诊处方 ({historyDateLabel ?? "未建立"})
-          </div>
-          <p>{visitFactCopy.noHistoryRx}</p>
+          <div className="v4-history-rx-title">上次就诊处方</div>
+          {historyDateLabel ? (
+            <p>已核实签署日期：{historyDateLabel}</p>
+          ) : (
+            <p>{visitFactCopy.noHistoryRx}</p>
+          )}
         </div>
         <button
           className="v4-btn-copy-history"

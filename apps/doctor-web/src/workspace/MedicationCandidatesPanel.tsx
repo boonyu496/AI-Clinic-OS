@@ -14,9 +14,11 @@ import { errorMessage } from "./ui-helpers";
 export function MedicationCandidatesPanel({
   encounterId,
   onDraftApplied,
+  onOpenManualPrescription,
 }: {
   encounterId: string;
   onDraftApplied?: () => void;
+  onOpenManualPrescription?: () => void;
 }) {
   const [result, setResult] = useState<MedicationCandidateView>();
   const [error, setError] = useState<string>();
@@ -118,7 +120,7 @@ export function MedicationCandidatesPanel({
 
   return (
     <article
-      className="v4-companion-card v4-companion-card--green"
+      className="v4-companion-card v4-companion-card--assist"
       aria-label={medicationCandidateCopy.title}
     >
       <div className="v4-companion-card-header">
@@ -159,7 +161,14 @@ export function MedicationCandidatesPanel({
           {result?.candidates.map((candidate) => {
             const mayApply = candidateMayApplyToDraft(candidate);
             return (
-              <div className="v4-drug-rec-card" key={candidate.candidateId}>
+              <div
+                className={
+                  mayApply
+                    ? "v4-drug-rec-card"
+                    : "v4-drug-rec-card v4-drug-rec-card--blocked"
+                }
+                key={candidate.candidateId}
+              >
                 <div className="v4-drug-rec-info">
                   <strong>{candidate.displayName}</strong>
                   <small>
@@ -182,7 +191,11 @@ export function MedicationCandidatesPanel({
                   </small>
                 </div>
                 <button
-                  className="v4-btn-add-mini"
+                  className={
+                    mayApply
+                      ? "v4-btn-add-mini"
+                      : "v4-btn-add-mini v4-btn-add-mini--blocked"
+                  }
                   type="button"
                   disabled={busy || !mayApply}
                   onClick={() => void apply(candidate.candidateId)}
@@ -195,6 +208,15 @@ export function MedicationCandidatesPanel({
             );
           })}
         </div>
+        <p>{medicationCandidateCopy.manualEntryHint}</p>
+        <button
+          className="v4-btn-manual-rx"
+          type="button"
+          onClick={() => onOpenManualPrescription?.()}
+          disabled={!onOpenManualPrescription}
+        >
+          {medicationCandidateCopy.manualEntryAction}
+        </button>
       </div>
     </article>
   );

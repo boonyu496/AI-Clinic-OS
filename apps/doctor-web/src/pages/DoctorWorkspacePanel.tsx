@@ -905,11 +905,13 @@ export function DoctorWorkspacePanel({
   encounter,
   onLeaveVisit,
   onOpenQuickVisit,
+  onOpenManualPrescription,
 }: {
   encounter: EncounterSummary;
   operatorLabel?: string;
   onLeaveVisit?: () => void;
   onOpenQuickVisit?: () => void;
+  onOpenManualPrescription?: () => void;
 }) {
   const [workspace, setWorkspace] = useState<DoctorWorkspace>();
   const [workspaceState, setWorkspaceState] = useState<
@@ -1082,7 +1084,7 @@ export function DoctorWorkspacePanel({
     null,
   );
   const [visibleDraftLoad, setVisibleDraftLoad] = useState<
-    "loading" | "ready" | "error"
+    "loading" | "ready" | "error" | "unverifiable"
   >("loading");
 
   const totalRxKinds = visibleDraftLineCount(visibleDraft);
@@ -1568,29 +1570,15 @@ export function DoctorWorkspacePanel({
                     当前接诊处方
                   </span>
                 </div>
-                <div className="v4-rx-search-mock">
-                  <span className="v4-search-icon" aria-hidden="true">
-                    🔍
-                  </span>
-                  <input
-                    className="v4-rx-search-input"
-                    placeholder="输入药品拼音首字母/品名/条码添加 (如 amxl / tkb..)"
-                    type="search"
-                  />
+                <div className="v4-rx-manual-entry">
+                  <p>{visibleDraftCopy.manualEntryHint}</p>
                   <Button
-                    className="v4-btn-search-trigger visually-hidden"
-                    onClick={() => {
-                      setVisitStage("rx");
-                      window.requestAnimationFrame(() => {
-                        document
-                          .getElementById("visit-drug-search")
-                          ?.scrollIntoView({ block: "nearest" });
-                      });
-                    }}
+                    onClick={() => onOpenManualPrescription?.()}
                     type="button"
                     variant="secondary"
+                    disabled={!onOpenManualPrescription}
                   >
-                    前往药品目录检索
+                    {visibleDraftCopy.manualEntryAction}
                   </Button>
                 </div>
               </div>
@@ -1782,6 +1770,9 @@ export function DoctorWorkspacePanel({
               onDraftApplied={() =>
                 setPrescriptionDraftEpoch((epoch) => epoch + 1)
               }
+              {...(onOpenManualPrescription
+                ? { onOpenManualPrescription }
+                : {})}
             />
           ) : null}
 
@@ -1791,11 +1782,7 @@ export function DoctorWorkspacePanel({
             allergyLines={allergyLines}
             conditionLines={conditionLines}
             copyReason={historyRx.copyReason}
-            historyDateLabel={
-              historyRx.dateLabel
-                ? (formatDateTime(historyRx.dateLabel).split(" ")[0] ?? null)
-                : null
-            }
+            historyDateLabel={historyRx.dateLabel}
           >
             <div className="v4-companion-facts-drawer visually-hidden">
               <div className="v4-companion-fact-section">

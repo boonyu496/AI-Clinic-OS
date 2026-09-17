@@ -28,11 +28,11 @@ export function factSectionLines(
 }
 
 export function lastHistoryEncounterLabel(
-  history: WorkspaceHistoryItem[] | undefined,
+  _history: WorkspaceHistoryItem[] | undefined,
+  signedPrescription?: { signedAt: string } | null,
 ): { dateLabel: string | null; copyEnabled: false; copyReason: string } {
-  const latest = history?.[0];
   return {
-    dateLabel: latest?.startedAt ?? null,
+    dateLabel: signedPrescription?.signedAt ?? null,
     copyEnabled: false,
     copyReason: visitFactCopy.copyDisabled,
   };

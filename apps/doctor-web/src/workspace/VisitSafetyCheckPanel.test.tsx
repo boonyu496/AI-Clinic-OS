@@ -93,6 +93,13 @@ describe("VisitSafetyCheckPanel", () => {
     expect(panel?.className).toContain("v4-safety-check-panel--danger");
     expect(panel?.className).not.toContain("v4-safety-check-panel--success");
     expect(screen.queryByText("14:12")).not.toBeInTheDocument();
+    const header = panel?.querySelector(".v4-safety-check-header");
+    expect(header?.parentElement?.className).toContain(
+      "v4-safety-check-panel--danger",
+    );
+    expect(header?.parentElement?.className).not.toContain(
+      "v4-safety-check-panel--success",
+    );
   });
 
   it("uses success chrome only when the summary tone is success", () => {

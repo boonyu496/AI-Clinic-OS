@@ -20,6 +20,7 @@ describe("VisitHistoryCompanionCard", () => {
     expect(screen.getByText(/未建立已确认慢病记录/)).toBeInTheDocument();
     expect(screen.getByText(visitFactCopy.noAllergy)).toBeInTheDocument();
     expect(screen.getByText(visitFactCopy.noHistoryRx)).toBeInTheDocument();
+    expect(screen.queryByText(/上次就诊处方 \(/)).not.toBeInTheDocument();
     expect(screen.queryByText(/高血压 5年/)).not.toBeInTheDocument();
     expect(screen.queryByText(/青霉素/)).not.toBeInTheDocument();
     expect(screen.queryByText(/氨氯地平/)).not.toBeInTheDocument();
@@ -35,12 +36,13 @@ describe("VisitHistoryCompanionCard", () => {
         allergyLines={["青霉素过敏 (已确认)"]}
         conditionLines={["2型糖尿病 (已确认)"]}
         copyReason={visitFactCopy.copyDisabled}
-        historyDateLabel="2026-08-15"
+        historyDateLabel={null}
       />,
     );
     expect(screen.getByText(/2型糖尿病/)).toBeInTheDocument();
     expect(screen.getByText(/青霉素过敏/)).toBeInTheDocument();
-    expect(screen.getByText(/2026-08-15/)).toBeInTheDocument();
+    expect(screen.queryByText(/2026-08-15/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/上次就诊处方 \(/)).not.toBeInTheDocument();
     expect(screen.getByText(visitFactCopy.noHistoryRx)).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: /复制上次处方到本次/ }),

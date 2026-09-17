@@ -311,6 +311,20 @@ describe("prescription draft and sign API", () => {
     expect(repo.signDraft).not.toHaveBeenCalled();
   });
 
+  it("rejects saving a draft with zero lines at the route contract", async () => {
+    const app = await appWith();
+    const response = await app.inject({
+      method: "PUT",
+      url: "/v1/encounters/encounter-7/prescription-draft",
+      headers,
+      payload: { lines: [] },
+    });
+    expect(response.statusCode).toBe(400);
+    expect(response.json()).toMatchObject({
+      error: { code: "VALIDATION_ERROR" },
+    });
+  });
+
   it("fails closed when the drug catalog is unconfigured", async () => {
     const app = await appWith({ drugCatalogReader: undefined });
     const response = await app.inject({
