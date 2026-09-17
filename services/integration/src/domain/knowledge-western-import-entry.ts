@@ -4,10 +4,15 @@ import {
   KnowledgeIdentityConflictError,
   KnowledgeImportPersistError,
   isKnowledgeCatalogUuid,
+  stableWesternKnowledgeDrugId,
   stageWesternKnowledgeRelease,
+  westernKnowledgeDrugRowId,
   westernKnowledgeDrugTypes,
   westernKnowledgeFixtureImporterRole,
+  westernKnowledgeGeneratedBy,
+  westernKnowledgeNedlAnchoredDataSources,
   westernKnowledgeSyntheticDatasetId,
+  westernKnowledgeWp21Allowlist,
   type KnowledgeWesternIngestionFailureCode,
   type StageWesternKnowledgeResult,
   type WesternKnowledgeDrugInput,
@@ -21,6 +26,7 @@ export interface MergedWesternKnowledgePayload {
   reviewStatus?: string;
   releaseStatus?: string;
   persistStatus?: string;
+  generatedBy?: string;
   isPatientRecord?: boolean;
   items: Array<Record<string, unknown>>;
 }
@@ -95,14 +101,52 @@ export function resolveWesternKnowledgeImportAuthority(input: {
     return {
       ok: false,
       code: "KNOWLEDGE_ACTOR_NOT_AUTHORIZED",
-      message: "声明的操作者与可信执行身份不一致。",
+      message: "声明的操作者与夹具导入允许身份不一致。",
+    };
+  }
+  return authorizeWesternKnowledgeImportScope({
+    tenantId,
+    clinicId,
+    actorId,
+  });
+}
+
+export function authorizeWesternKnowledgeImportScope(input: {
+  tenantId: string;
+  clinicId: string;
+  actorId: string;
+}):
+  | {
+      ok: true;
+      tenantId: string;
+      clinicId: string;
+      actorId: string;
+      actorRole: typeof westernKnowledgeFixtureImporterRole;
+    }
+  | { ok: false; code: KnowledgeWesternIngestionFailureCode; message: string } {
+  if (
+    !(westernKnowledgeWp21Allowlist.tenantIds as readonly string[]).includes(
+      input.tenantId,
+    ) ||
+    !(westernKnowledgeWp21Allowlist.clinicIds as readonly string[]).includes(
+      input.clinicId,
+    ) ||
+    !(westernKnowledgeWp21Allowlist.actorIds as readonly string[]).includes(
+      input.actorId,
+    )
+  ) {
+    return {
+      ok: false,
+      code: "KNOWLEDGE_ACTOR_NOT_AUTHORIZED",
+      message:
+        "WP-2.1 只接受已登记的合成夹具导入租户/诊所/操作者，进程环境不得自填任意身份。",
     };
   }
   return {
     ok: true,
-    tenantId,
-    clinicId,
-    actorId,
+    tenantId: input.tenantId,
+    clinicId: input.clinicId,
+    actorId: input.actorId,
     actorRole: westernKnowledgeFixtureImporterRole,
   };
 }
@@ -137,11 +181,18 @@ function syntheticPayloadFailure(
       message: "知识参考导入不得声明为患者病历。",
     };
   }
+  if (payload.generatedBy !== westernKnowledgeGeneratedBy) {
+    return {
+      code: "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
+      message: "持久化入口只接受受控 Python 合并器生成的夹具产物。",
+    };
+  }
   return null;
 }
 
 export function drugsFromMergedPayload(
   payload: MergedWesternKnowledgePayload,
+  scope: { tenantId: string; clinicId: string; releaseId: string },
 ):
   | { ok: true; drugs: WesternKnowledgeDrugInput[] }
   | { ok: false; code: KnowledgeWesternIngestionFailureCode; message: string } {
@@ -165,15 +216,16 @@ export function drugsFromMergedPayload(
   }
   const drugs: WesternKnowledgeDrugInput[] = [];
   const seenNames = new Map<string, string>();
+  const seenNedlCodes = new Map<string, string>();
   for (const item of payload.items) {
     const genericName = asTrimmedString(item.genericName);
     const drugType = asTrimmedString(item.drugType);
-    const id = asTrimmedString(item.id);
-    if (!genericName || !id) {
+    const nedlCode = asTrimmedString(item.nedlCode);
+    if (!genericName) {
       return {
         ok: false,
         code: "KNOWLEDGE_ROW_INVALID",
-        message: "导入行必须有稳定 id 与 genericName。",
+        message: "导入行必须有 genericName。",
       };
     }
     if (drugType === "TCM_HERB") {
@@ -183,11 +235,22 @@ export function drugsFromMergedPayload(
         message: "中药饮片导入属于工作包 2.2，本切片不得写入。",
       };
     }
-    if (!isKnowledgeCatalogUuid(id)) {
+    if (!nedlCode) {
       return {
         ok: false,
         code: "KNOWLEDGE_ROW_INVALID",
-        message: "药品 id 必须是 0048 合同 UUID。",
+        message: "导入行必须有 NEDL 来源编码，拒绝无来源身份的合成标签行。",
+      };
+    }
+    const sourceIdentityId = stableWesternKnowledgeDrugId(nedlCode);
+    const claimedIdentity =
+      asTrimmedString(item.sourceIdentityId) || asTrimmedString(item.id);
+    if (claimedIdentity && claimedIdentity !== sourceIdentityId) {
+      return {
+        ok: false,
+        code: "KNOWLEDGE_ROW_INVALID",
+        message:
+          "调用者填写的药品 ID 必须等于 NEDL 来源身份，持久化行 ID 由批次作用域生成。",
       };
     }
     if (
@@ -202,26 +265,29 @@ export function drugsFromMergedPayload(
       };
     }
     const dataSource = asTrimmedString(item.dataSource);
-    if (!dataSource) {
+    if (
+      !westernKnowledgeNedlAnchoredDataSources.includes(
+        dataSource as (typeof westernKnowledgeNedlAnchoredDataSources)[number],
+      )
+    ) {
       return {
         ok: false,
-        code: "KNOWLEDGE_ROW_INVALID",
-        message: "导入行必须有 dataSource。",
+        code: "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
+        message:
+          "持久化行必须锚定 NEDL 合成来源，拒绝 NMPA-only 或自填非 NEDL 数据源。",
       };
     }
-    const previous = seenNames.get(genericName);
-    const identityKey = [
-      asTrimmedString(item.approvalNumber),
-      asTrimmedString(item.nedlCode),
-    ].join("|");
-    if (previous) {
+    const previousName = seenNames.get(genericName);
+    const previousCode = seenNedlCodes.get(nedlCode);
+    if (previousName || previousCode) {
       return {
         ok: false,
         code: "KNOWLEDGE_AMBIGUOUS_IDENTITY",
-        message: `通用名 ${genericName} 对应多个身份，拒绝静默覆盖。`,
+        message: `通用名或 NEDL 编码重复，拒绝静默覆盖：${genericName}/${nedlCode}。`,
       };
     }
-    seenNames.set(genericName, identityKey);
+    seenNames.set(genericName, nedlCode);
+    seenNedlCodes.set(nedlCode, genericName);
     if (asTrimmedString(item.indications) || asTrimmedString(item.labelProse)) {
       return {
         ok: false,
@@ -230,12 +296,17 @@ export function drugsFromMergedPayload(
       };
     }
     drugs.push({
-      id,
+      id: westernKnowledgeDrugRowId({
+        tenantId: scope.tenantId,
+        clinicId: scope.clinicId,
+        releaseId: scope.releaseId,
+        nedlCode,
+      }),
       drugType,
       genericName,
       pinyin: asTrimmedString(item.pinyin) || null,
       approvalNumber: asTrimmedString(item.approvalNumber) || null,
-      nedlCode: asTrimmedString(item.nedlCode) || null,
+      nedlCode,
       dosageForm: asTrimmedString(item.dosageForm) || null,
       strength: asTrimmedString(item.strength) || null,
       manufacturer: asTrimmedString(item.manufacturer) || null,
@@ -248,6 +319,35 @@ export function drugsFromMergedPayload(
 export async function importWesternKnowledgeFixtures(
   request: WesternKnowledgeImportRequest,
 ): Promise<StageWesternKnowledgeResult> {
+  const scope = authorizeWesternKnowledgeImportScope({
+    tenantId: request.tenantId,
+    clinicId: request.clinicId,
+    actorId: request.actorId,
+  });
+  if (!scope.ok) {
+    return {
+      ok: false,
+      code: scope.code,
+      message: scope.message,
+      audit: {
+        id: isKnowledgeCatalogUuid(request.auditId)
+          ? request.auditId
+          : "00000000-0000-4000-8000-000000000000",
+        tenantId: "",
+        clinicId: "",
+        eventType: "KNOWLEDGE_RELEASE_IMPORT_FAILED",
+        releaseId: null,
+        actorId: "",
+        actorRole: westernKnowledgeFixtureImporterRole,
+        correlationId: request.correlationId,
+        datasetId: request.payload.datasetId,
+        contentSha256: null,
+        rowCount: 0,
+        failureCode: scope.code,
+        recordedAt: request.importedAt,
+      },
+    };
+  }
   if (request.actorRole !== westernKnowledgeFixtureImporterRole) {
     const result: StageWesternKnowledgeResult = {
       ok: false,
@@ -305,7 +405,11 @@ export async function importWesternKnowledgeFixtures(
     }
     return result;
   }
-  const parsed = drugsFromMergedPayload(request.payload);
+  const parsed = drugsFromMergedPayload(request.payload, {
+    tenantId: scope.tenantId,
+    clinicId: scope.clinicId,
+    releaseId: request.releaseId,
+  });
   const baseCommand = {
     releaseId: request.releaseId,
     auditId: request.auditId,
@@ -459,6 +563,9 @@ export async function importWesternKnowledgeMergedFile(
       : {}),
     ...(typeof raw.isPatientRecord === "boolean"
       ? { isPatientRecord: raw.isPatientRecord }
+      : {}),
+    ...(typeof raw.generatedBy === "string"
+      ? { generatedBy: raw.generatedBy }
       : {}),
   };
   return importWesternKnowledgeFixtures({

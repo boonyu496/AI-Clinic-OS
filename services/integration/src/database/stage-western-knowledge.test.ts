@@ -119,4 +119,27 @@ describe("stageWesternKnowledgeFromCli", () => {
       actorRole: "KNOWLEDGE_FIXTURE_IMPORTER",
     });
   });
+
+  it("rejects allowlist-spoofed env identities without persisting", async () => {
+    const repository = new InMemoryKnowledgeReferenceCatalogRepository();
+    const result = await stageWesternKnowledgeFromCli(
+      {
+        payload: "missing.json",
+        correlationId: "corr-wp21",
+        releaseId: RELEASE_ID,
+        auditId: AUDIT_ID,
+        importedAt: "2026-09-17T00:00:00.000Z",
+      },
+      {
+        KNOWLEDGE_WP21_TENANT_ID: "ten_a",
+        KNOWLEDGE_WP21_CLINIC_ID: "cli_a",
+        KNOWLEDGE_WP21_ACTOR_ID: "someone-else",
+      },
+      { repository },
+    );
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("KNOWLEDGE_ACTOR_NOT_AUTHORIZED");
+    expect(repository.drugs).toEqual([]);
+    expect(repository.audits).toEqual([]);
+  });
 });

@@ -65,6 +65,32 @@ export function stableWesternKnowledgeDrugId(nedlCode: string): string {
   return uuidV5(westernKnowledgeDrugIdNamespace, `nedl:${nedlCode}`);
 }
 
+export function westernKnowledgeDrugRowId(input: {
+  tenantId: string;
+  clinicId: string;
+  releaseId: string;
+  nedlCode: string;
+}): string {
+  return uuidV5(
+    westernKnowledgeDrugIdNamespace,
+    `row:${input.tenantId}:${input.clinicId}:${input.releaseId}:${input.nedlCode}`,
+  );
+}
+
+export const westernKnowledgeGeneratedBy =
+  "tools/knowledge-ingestion/scripts/import_western_reference.py";
+
+export const westernKnowledgeWp21Allowlist = {
+  tenantIds: ["ten_a"],
+  clinicIds: ["cli_a", "cli_b"],
+  actorIds: ["importer@host"],
+} as const;
+
+export const westernKnowledgeNedlAnchoredDataSources = [
+  "NEDL_SYNTHETIC",
+  "NEDL_NMPA_MERGED_FIXTURE",
+] as const;
+
 export const westernKnowledgeIngestionCopy = {
   notPatientRecord: "知识参考行不是患者病历，也不是 ERP 库存或正式处方。",
   draftOnly:

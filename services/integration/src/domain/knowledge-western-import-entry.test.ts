@@ -13,7 +13,9 @@ import {
 import {
   KnowledgeImportPersistError,
   stableWesternKnowledgeDrugId,
+  westernKnowledgeDrugRowId,
   westernKnowledgeFixtureImporterRole,
+  westernKnowledgeGeneratedBy,
 } from "./knowledge-western-ingestion.js";
 
 const repoRoot = path.resolve(
@@ -44,6 +46,19 @@ const AUDIT_ID_2 = "33333333-3333-4333-8333-333333333333";
 const SYN_001 = stableWesternKnowledgeDrugId("SYN-001");
 const SYN_002 = stableWesternKnowledgeDrugId("SYN-002");
 
+function persistRowId(
+  nedlCode: string,
+  clinicId = "cli_a",
+  releaseId = RELEASE_ID,
+): string {
+  return westernKnowledgeDrugRowId({
+    tenantId: "ten_a",
+    clinicId,
+    releaseId,
+    nedlCode,
+  });
+}
+
 function mergedPayload(
   items: Array<Record<string, unknown>>,
 ): MergedWesternKnowledgePayload {
@@ -54,6 +69,7 @@ function mergedPayload(
     reviewStatus: "DRAFT",
     releaseStatus: "STAGED",
     persistStatus: "NOT_PERSISTED",
+    generatedBy: westernKnowledgeGeneratedBy,
     isPatientRecord: false,
     items,
   };
@@ -116,6 +132,10 @@ describe("importWesternKnowledgeFixtures", () => {
       releaseId: RELEASE_ID,
     });
     expect(persisted).toHaveLength(2);
+    expect(persisted.map((row) => row.id).sort()).toEqual(
+      ["SYN-001", "SYN-002"].map((code) => persistRowId(code)).sort(),
+    );
+    expect(persisted.every((row) => row.id !== SYN_001)).toBe(true);
     expect(persisted.every((row) => row.reviewStatus === "DRAFT")).toBe(true);
     expect(persisted.every((row) => row.isPatientRecord === false)).toBe(true);
     expect(persisted.map((row) => row.genericName).sort()).toEqual([
@@ -160,16 +180,18 @@ describe("importWesternKnowledgeFixtures", () => {
         repository,
         mergedPayload([
           {
-            id: SYN_001,
+            sourceIdentityId: SYN_001,
             genericName: "合成示范西药",
             drugType: "WESTERN",
+            nedlCode: "SYN-001",
             approvalNumber: "国药准字H00000000",
             dataSource: "NEDL_NMPA_MERGED_FIXTURE",
           },
           {
-            id: SYN_002,
+            sourceIdentityId: stableWesternKnowledgeDrugId("SYN-001b"),
             genericName: "合成示范西药",
             drugType: "WESTERN",
+            nedlCode: "SYN-001b",
             approvalNumber: "国药准字H11111111",
             dataSource: "NEDL_NMPA_MERGED_FIXTURE",
           },
@@ -202,7 +224,7 @@ describe("importWesternKnowledgeFixtures", () => {
 
   it("restores no half-batch after a mid-drug persist failure and records a failure audit", async () => {
     const repository = new InMemoryKnowledgeReferenceCatalogRepository();
-    repository.failNextDrugId = SYN_002;
+    repository.failNextDrugId = persistRowId("SYN-002");
     const payload = JSON.parse(
       await readFile(
         path.join(ingestionRoot, "fixtures", "nedl-sample.json"),
@@ -215,7 +237,9 @@ describe("importWesternKnowledgeFixtures", () => {
         mergedPayload(
           payload.items.map((item) => ({
             ...item,
-            id: stableWesternKnowledgeDrugId(String(item.nedlCode)),
+            sourceIdentityId: stableWesternKnowledgeDrugId(
+              String(item.nedlCode),
+            ),
             dataSource: "NEDL_SYNTHETIC",
           })),
         ),
@@ -241,7 +265,7 @@ describe("importWesternKnowledgeFixtures", () => {
         repository,
         mergedPayload([
           {
-            id: SYN_001,
+            sourceIdentityId: SYN_001,
             genericName: "合成示范西药",
             drugType: "WESTERN",
             nedlCode: "SYN-001",
@@ -264,7 +288,7 @@ describe("importWesternKnowledgeFixtures", () => {
     const repository = new InMemoryKnowledgeReferenceCatalogRepository();
     const payload = mergedPayload([
       {
-        id: SYN_001,
+        sourceIdentityId: SYN_001,
         genericName: "合成示范西药",
         drugType: "WESTERN",
         nedlCode: "SYN-001",
@@ -321,9 +345,10 @@ describe("importWesternKnowledgeFixtures", () => {
         repository,
         mergedPayload([
           {
-            id: SYN_001,
+            sourceIdentityId: SYN_001,
             genericName: "合成示范西药",
             drugType: "WESTERN",
+            nedlCode: "SYN-001",
             dataSource: "NEDL_SYNTHETIC",
           },
         ]),
@@ -339,9 +364,138 @@ describe("importWesternKnowledgeFixtures", () => {
     expect(repository.releases).toEqual([]);
   });
 
-  it("uses catalog UUID drug ids that match the Python merger", async () => {
+  it("keeps the committed WP-2.1 allowlist aligned with domain constants", async () => {
+    const raw = JSON.parse(
+      await readFile(
+        path.join(ingestionRoot, "fixtures", "wp21-import-allowlist.json"),
+        "utf8",
+      ),
+    ) as {
+      allowedTenantIds: string[];
+      allowedClinicIds: string[];
+      allowedActorIds: string[];
+      generatedBy: string;
+    };
+    expect(raw.allowedTenantIds).toEqual(["ten_a"]);
+    expect(raw.allowedClinicIds).toEqual(["cli_a", "cli_b"]);
+    expect(raw.allowedActorIds).toEqual(["importer@host"]);
+    expect(raw.generatedBy).toBe(westernKnowledgeGeneratedBy);
+  });
+
+  it("uses catalog UUID source identities that match the Python merger", async () => {
     expect(SYN_001).toBe("14a21d91-485b-531e-9988-5c37a0faa41b");
     expect(SYN_002).toBe("9b87ad87-27fd-50e4-870a-657146702897");
+    expect(persistRowId("SYN-001")).not.toBe(SYN_001);
+    expect(persistRowId("SYN-001", "cli_b")).not.toBe(persistRowId("SYN-001"));
+  });
+
+  it("assigns different persist row ids across clinics and releases for the same NEDL code", async () => {
+    const repository = new InMemoryKnowledgeReferenceCatalogRepository();
+    const payload = mergedPayload([
+      {
+        sourceIdentityId: SYN_001,
+        genericName: "合成示范西药",
+        drugType: "WESTERN",
+        nedlCode: "SYN-001",
+        dosageForm: "片剂",
+        strength: "0.25g",
+        dataSource: "NEDL_SYNTHETIC",
+      },
+    ]);
+    const first = await importWesternKnowledgeFixtures(
+      importRequest(repository, payload),
+    );
+    const secondClinic = await importWesternKnowledgeFixtures({
+      ...importRequest(repository, payload, {
+        releaseId: RELEASE_ID_2,
+        auditId: AUDIT_ID_2,
+      }),
+      clinicId: "cli_b",
+    });
+    expect(first.ok).toBe(true);
+    expect(secondClinic.ok).toBe(true);
+    if (!first.ok || !secondClinic.ok) return;
+    expect(first.drugs[0]?.id).toBe(persistRowId("SYN-001"));
+    expect(secondClinic.drugs[0]?.id).toBe(
+      persistRowId("SYN-001", "cli_b", RELEASE_ID_2),
+    );
+    expect(first.drugs[0]?.id).not.toBe(secondClinic.drugs[0]?.id);
+    expect(first.drugs[0]?.nedlCode).toBe("SYN-001");
+    expect(repository.drugs).toHaveLength(2);
+
+    const laterReleaseId = "55555555-5555-4555-8555-555555555555";
+    const laterAuditId = "66666666-6666-4666-8666-666666666666";
+    const versioned = await importWesternKnowledgeFixtures(
+      importRequest(
+        repository,
+        mergedPayload([
+          {
+            sourceIdentityId: SYN_001,
+            genericName: "合成示范西药",
+            drugType: "WESTERN",
+            nedlCode: "SYN-001",
+            dosageForm: "片剂",
+            strength: "0.5g",
+            dataSource: "NEDL_SYNTHETIC",
+          },
+        ]),
+        { releaseId: laterReleaseId, auditId: laterAuditId },
+      ),
+    );
+    expect(versioned.ok).toBe(true);
+    if (!versioned.ok) return;
+    expect(versioned.drugs[0]?.id).toBe(
+      persistRowId("SYN-001", "cli_a", laterReleaseId),
+    );
+    expect(versioned.drugs[0]?.id).not.toBe(first.drugs[0]?.id);
+    expect(repository.drugs).toHaveLength(3);
+  });
+
+  it("rejects missing NEDL identity, NMPA-only rows, and allowlist-spoofed actors", async () => {
+    const repository = new InMemoryKnowledgeReferenceCatalogRepository();
+    const nmpaOnly = await importWesternKnowledgeFixtures(
+      importRequest(
+        repository,
+        mergedPayload([
+          {
+            id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+            genericName: "合成示范西药",
+            drugType: "WESTERN",
+            dataSource: "NMPA_PUBLIC_QUERY_FIXTURE",
+          },
+        ]),
+      ),
+    );
+    expect(nmpaOnly).toMatchObject({
+      ok: false,
+      code: "KNOWLEDGE_ROW_INVALID",
+    });
+
+    const spoofedActor = await importWesternKnowledgeFixtures({
+      ...importRequest(
+        repository,
+        mergedPayload([
+          {
+            sourceIdentityId: SYN_001,
+            genericName: "合成示范西药",
+            drugType: "WESTERN",
+            nedlCode: "SYN-001",
+            dataSource: "NEDL_SYNTHETIC",
+          },
+        ]),
+        { auditId: AUDIT_ID_2 },
+      ),
+      actorId: "someone-else",
+    });
+    expect(spoofedActor).toMatchObject({
+      ok: false,
+      code: "KNOWLEDGE_ACTOR_NOT_AUTHORIZED",
+    });
+    expect(repository.drugs).toEqual([]);
+    expect(repository.releases).toEqual([]);
+    expect(
+      repository.audits.every((audit) => audit.actorId !== "someone-else"),
+    ).toBe(true);
   });
 });
 

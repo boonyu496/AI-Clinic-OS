@@ -1,5 +1,6 @@
 import {
   KnowledgeContentHashConflictError,
+  KnowledgeIdentityConflictError,
   KnowledgeImportPersistError,
   type KnowledgeIngestionAuditRecord,
   type KnowledgeReferenceDrugRecord,
@@ -67,6 +68,20 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
     );
     if (duplicate) {
       throw new KnowledgeContentHashConflictError();
+    }
+    if (this.releases.some((release) => release.id === input.release.id)) {
+      throw new KnowledgeIdentityConflictError(
+        "唯一约束冲突: knowledge_ingestion_release_pkey",
+      );
+    }
+    if (
+      input.drugs.some((drug) =>
+        this.drugs.some((existing) => existing.id === drug.id),
+      )
+    ) {
+      throw new KnowledgeIdentityConflictError(
+        "唯一约束冲突: knowledge_reference_drug_pkey",
+      );
     }
 
     const releaseSnapshot = this.releases.map(cloneRelease);

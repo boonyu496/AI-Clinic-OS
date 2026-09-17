@@ -35,13 +35,16 @@ P0 使用 PostgreSQL + pgvector + 对象存储，采用 metadata filter、关键
 ## 用药知识参考目录（Phase 1 基础设施）
 
 状态：`DRAFT` 表结构已建。WP-2.1 只提供合成 NEDL/NMPA/yuanyanyao 身份夹具的
-DRAFT/STAGED 导入路径：Python 合并身份行并生成可复现 UUID，Integration
-`importWesternKnowledgeFixtures` / `stage-western-knowledge` 仅接受
-`SYNTHETIC_TEST_ONLY` 且 `persistStatus=NOT_PERSISTED` 的夹具，并用环境中的
-可信执行身份写入 `knowledge_ingestion_release`、`knowledge_reference_drug`
-与成功审计（同一事务）。不是 794 种基药已入库，不是 live NMPA，不是 GitHub
-克隆正文，不是 L4，不是生产启用。同名歧义匹配、跨来源批准号冲突与 `TCM_HERB`
-必须在夹具入口失败关闭。
+DRAFT/STAGED 导入路径：Python 合并身份行并生成可复现的 **来源身份** UUID
+（`nedl:{code}`）；Integration `importWesternKnowledgeFixtures` /
+`stage-western-knowledge` 再按 `tenant/clinic/release/nedlCode` 生成 **批次行 ID**，
+以符合 0048 `knowledge_reference_drug.id` 全局主键。入口只接受受控合并器
+`generatedBy` 标记、`SYNTHETIC_TEST_ONLY`、`persistStatus=NOT_PERSISTED` 且锚定
+NEDL 编码的夹具；租户/诊所/操作者必须命中已登记的 WP-2.1 夹具导入允许名单，
+进程环境变量不是独立授权证明。不是 794 种基药已入库，不是 live NMPA，不是 GitHub
+克隆正文，不是 L4，不是生产启用。同名但缺少共同批准号/剂型/规格时不得猜测合并；
+NEDL 编码复用、跨来源字段冲突与 `TCM_HERB` 必须失败关闭。失败时只删除带生成标记的
+预定产物，不得删除任意 `--output` 路径。
 
 Integration 迁移 `0048_knowledge_reference_catalog.sql` 增加平台知识参考层：
 
@@ -54,7 +57,8 @@ Integration 迁移 `0048_knowledge_reference_catalog.sql` 增加平台知识参�
 
 - 行默认 `review_status=DRAFT`；未审核不得当现行知识。
 - 发布批次、子行与导入审计均必须有 `tenant_id` 与 `clinic_id`。本切片只实现诊所作用域知识行。平台公共参考租户模型须另以被接受的 tenant-model ADR 批准后才能设计启用、ACTIVE 发布或跨诊所消费路径；本迁移不得插入或激活该类行。
-- ACTIVE dataset 与 content hash 唯一性绑定 `(tenant_id, clinic_id)`，两个诊所可以各自发布同一 dataset/同一内容哈希。
+- ACTIVE dataset 与 content hash 唯一性绑定 `(tenant_id, clinic_id)`，两个诊所可以各自发布同一 dataset/同一内容哈希。`knowledge_reference_drug.id` 仍是全局主键，因此同一来源药在不同诊所或不同 release 必须使用不同行 ID；`nedl_code` 保留可追溯来源身份。
+- WP-2.1 夹具导入允许名单见 `tools/knowledge-ingestion/fixtures/wp21-import-allowlist.json`。`KNOWLEDGE_WP21_TENANT_ID` / `CLINIC_ID` / `ACTOR_ID` 只能与该名单一致，不能把任意进程环境当作已验证授权。`DATABASE_URL` 是独立的最小权限操作凭据，本切片不把它伪装成 IAM。
 - 不把患者语料写入这些表。不在本阶段加 pgvector。针灸/艾灸正式操作仍属 Medplum Procedure，不建第二套临床记录表。
 - 采集脚手架在 `tools/knowledge-ingestion/`。GitHub 克隆与 NMPA 原始页在 `data/raw/`，不进 git。
 - 中药安全规则是第一方并行包 `clinic.p0.tcm-core` v1，**不是**已会签 `clinic.p0.core` v1 的原地改写，生产钉扎仍只有西药包。

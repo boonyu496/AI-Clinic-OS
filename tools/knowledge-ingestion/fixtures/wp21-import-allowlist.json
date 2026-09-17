@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "wp21-v1",
+  "purpose": "Construction-time synthetic fixture importer identities for WP-2.1. Not clinical authorization, not IAM, and not a substitute for database credentials.",
+  "allowedTenantIds": ["ten_a"],
+  "allowedClinicIds": ["cli_a", "cli_b"],
+  "allowedActorIds": ["importer@host"],
+  "allowedDatasetId": "nedl-2026-synthetic",
+  "generatedBy": "tools/knowledge-ingestion/scripts/import_western_reference.py",
+  "note": "KNOWLEDGE_WP21_* process env must match this list. DATABASE_URL remains an independent least-privilege operator secret."
+}

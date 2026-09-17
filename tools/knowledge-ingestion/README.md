@@ -45,8 +45,9 @@ tools/knowledge-ingestion/
 ```bash
 python tools/knowledge-ingestion/scripts/scrape_nmpa.py
 python tools/knowledge-ingestion/scripts/import_western_reference.py
-# persist the merged JSON through Integration (requires DATABASE_URL and trusted env):
-# KNOWLEDGE_WP21_TENANT_ID / KNOWLEDGE_WP21_CLINIC_ID / KNOWLEDGE_WP21_ACTOR_ID
+# persist the merged JSON through Integration (requires DATABASE_URL and
+# allowlisted KNOWLEDGE_WP21_TENANT_ID / CLINIC_ID / ACTOR_ID; see
+# fixtures/wp21-import-allowlist.json). Env matching is not IAM.
 # pnpm --filter @ai-clinic/integration exec tsx src/database/stage-western-knowledge.ts \
 #   --payload tools/knowledge-ingestion/data/processed/western-reference-draft.json \
 #   --correlation-id corr-wp21 --release-id <uuid> --audit-id <uuid>
@@ -61,12 +62,15 @@ offline/dry-run against `fixtures/nmpa-public-sample.json`. Delay defaults to
 
 GitHub clone requires `--clone` and writes into `data/raw/github/` which is
 git-ignored. WP-2.1 `import_western_reference.py` merges synthetic NEDL/NMPA/
-yuanyanyao identity fixtures into a DRAFT/STAGED payload with stable ids and
-`persistStatus=NOT_PERSISTED`. Same-name NMPA rows, NEDL same-name rows, cross-source
-approval conflicts, and `TCM_HERB` fail closed with no output file. Persist is
+yuanyanyao identity fixtures into a DRAFT/STAGED payload with NEDL source-identity
+UUIDs, `generatedBy`, and `persistStatus=NOT_PERSISTED`. Persist row IDs are assigned
+per tenant/clinic/release. Same-name NMPA rows, NEDL same-name rows, duplicate NEDL
+codes, name-only matches without a shared identity key, cross-source identity
+conflicts, and `TCM_HERB` fail closed. Failure only deletes a confirmed generated
+artifact, not an arbitrary `--output` path. Persist is
 `services/integration/src/database/stage-western-knowledge.ts`, which calls
-`importWesternKnowledgeFixtures` using trusted env identity (not CLI roles) and
-writes release + drugs + success audit in one transaction. Live NEDL PDF, live
+`importWesternKnowledgeFixtures` using the WP-2.1 allowlisted importer identity
+(not CLI roles) and writes release + drugs + success audit in one transaction. Live NEDL PDF, live
 NMPA product extract, and yuanyanyao clone flags fail closed. Rows stay DRAFT.
 WP-2.2 TCM import and WP-2.3 doctor review UI are not in this slice.
 
