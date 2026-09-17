@@ -32,6 +32,7 @@ function iconForNavItem(item: WorkspaceNavItem): ComponentType {
       return NavPatientIcon;
     case "L4 安全处方":
     case "药品":
+    case "知识审核":
       return NavDrugIcon;
     case "收费发药":
     case "发药复核":

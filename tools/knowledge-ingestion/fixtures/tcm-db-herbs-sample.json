@@ -1,0 +1,18 @@
+{
+  "licenseKind": "SYNTHETIC_TEST_ONLY",
+  "datasetId": "tcm-2026-synthetic",
+  "reviewStatus": "DRAFT",
+  "items": [
+    {
+      "herbCode": "HERB-001",
+      "genericName": "合成示范饮片",
+      "drugType": "TCM_HERB",
+      "pinyin": "hechengshifanyinpian",
+      "tcmCategory": "解表药",
+      "tcmNature": "温",
+      "tcmFlavor": ["辛"],
+      "tcmMeridians": ["肺"],
+      "tcmToxicity": "无毒"
+    }
+  ]
+}

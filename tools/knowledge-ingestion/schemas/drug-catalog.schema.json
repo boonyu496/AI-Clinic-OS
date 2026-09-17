@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KnowledgeReferenceDrug",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "drugType",
+    "genericName",
+    "dataSource",
+    "reviewStatus",
+    "licenseKind"
+  ],
+  "properties": {
+    "drugType": { "enum": ["WESTERN", "TCM_PATENT", "TCM_HERB"] },
+    "genericName": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "pinyin": { "type": ["string", "null"] },
+    "approvalNumber": { "type": ["string", "null"] },
+    "dataSource": { "type": "string", "minLength": 1 },
+    "licenseKind": {
+      "enum": [
+        "SYNTHETIC_TEST_ONLY",
+        "FIRST_PARTY_CLINIC_AUTHORED",
+        "OPEN_SOURCE",
+        "PUBLIC_DOMAIN",
+        "NMPA_PUBLIC_QUERY",
+        "NOT_LICENSED_FOR_REDISTRIBUTION"
+      ]
+    },
+    "reviewStatus": { "enum": ["DRAFT", "APPROVED", "REJECTED"] }
+  }
+}

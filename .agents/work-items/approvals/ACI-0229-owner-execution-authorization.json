@@ -1,0 +1,9 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0229",
+  "approval_kind": "OWNER_EXECUTION_AUTHORIZATION",
+  "issuer": "project_owner@ai-clinic-os",
+  "authorized_at": "2026-09-16T16:16:00Z",
+  "summary": "Owner authorized isolated WP-2.2 DRAFT staging for Knowledge Phase 2. Not merge, push, deploy, ADR-035 acceptance, L4, live GitHub clone, or official GB/T fill.",
+  "integrity_sha256": "5bc21b0f2d306de2342165a78422fccafa3ef2bc137537cbf02cff27e9b0eb96"
+}

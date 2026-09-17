@@ -65,6 +65,7 @@ Doctor Web（ACI-0156）把 P0 界面拆成四个工作台外壳：医生接诊�
 - `DISPENSE_LABEL_PRINT`：同范围 `DOCTOR` 或 `NURSE` 可打印已核验且净发数量大于零的发药标签；单独管理员与 AI 默认拒绝。打印不是签方、核验或扣库。
 - `DISPENSE_LEAFLET_READ`：同范围 `DOCTOR` 或 `NURSE` 可查看许可说明书摘要；单独管理员与 AI 默认拒绝。说明书不是患者病历。
 - `KNOWLEDGE_SOURCE_READ`：同范围 `DOCTOR` 或 `NURSE` 可读取本诊所知识来源清单与出处字段。单独 `CLINIC_ADMIN` 与 AI 默认拒绝，避免把诊所管理后台当成临床知识目录。该授权不授予写知识、签方、发药或复制药典正文。
+- `KNOWLEDGE_RELEASE_READ` / `KNOWLEDGE_RELEASE_REVIEW` / `KNOWLEDGE_RELEASE_PUBLISH`：仅同范围 `DOCTOR + PHYSICIAN` 可读取、审核或把本诊所知识参考批次发布为诊所范围 `ACTIVE`。护士、单独管理员与 AI 默认拒绝。导入者不得审核或发布自己导入的批次。审核与发布是两个显式动作，不得从 `DRAFT` 直接 `ACTIVE`。该授权不授予 L4 推荐、签方、发药或平台公共知识发布。
 - `BILLING_SERVICE_ITEM_READ` / `BILLING_CHARGE_CREATE` / `BILLING_CHARGE_READ` / `BILLING_CHARGE_POST` / `BILLING_PAYMENT_RECORD` / `BILLING_REFUND_RECORD`：同范围 `DOCTOR`、`NURSE` 或 `CLINIC_ADMIN` 可读取价目、创建收费单、过账、登记现金或外部已确认付款，以及在净已收范围内退款。AI 默认拒绝。护士可收款和退款，仍不得签方，也不得作废收费单或读取日结。
 - `BILLING_CHARGE_VOID` / `BILLING_DAILY_SUMMARY_READ`：同范围 `DOCTOR` 或 `CLINIC_ADMIN` 可对草稿或净已收为零的过账单作废，并读取日结聚合。护士与 AI 默认拒绝。日结差异只显示，不得作为改账授权。
 - `TODAY_BOARD_READ`：同范围 `DOCTOR`、`NURSE` 或 `CLINIC_ADMIN` 可读取今日任务板工作视图，含 ACI-0183 读取时叠加的待随访引用。AI 默认拒绝。读取授权不得把投影或随访叠加提升为病历、收费、库存或 Task 事实源；护士仍不得签方。叠加失败不得扩大授权面。

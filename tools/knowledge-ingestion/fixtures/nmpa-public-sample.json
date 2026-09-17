@@ -1,0 +1,13 @@
+{
+  "licenseKind": "SYNTHETIC_TEST_ONLY",
+  "note": "Synthetic public-query shape only. Not a real NMPA extract and not for clinical use.",
+  "items": [
+    {
+      "approvalNumber": "国药准字H00000000",
+      "genericName": "合成示范西药",
+      "dosageForm": "片剂",
+      "strength": "0.25g",
+      "manufacturer": "SYNTHETIC_TEST_ONLY"
+    }
+  ]
+}

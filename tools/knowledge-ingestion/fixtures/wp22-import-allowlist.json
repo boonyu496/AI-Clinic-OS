@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "wp22-v1",
+  "purpose": "Construction-time synthetic TCM fixture identities for WP-2.2. Not clinical authorization, not IAM, and not a GitHub license grant.",
+  "allowedTenantIds": ["ten_a"],
+  "allowedClinicIds": ["cli_a", "cli_b"],
+  "allowedActorIds": ["importer@host"],
+  "allowedDatasetId": "tcm-2026-synthetic",
+  "generatedBy": "tools/knowledge-ingestion/scripts/import_tcm_reference.py",
+  "fixtures": {
+    "herbs": {
+      "file": "tcm-db-herbs-sample.json",
+      "sha256": "4465d4ebfa968be2f74bf73ba4192f46889dca93eba5b1914bd1153e61f18ed4"
+    },
+    "formulas": {
+      "file": "tcm-db-formulas-sample.json",
+      "sha256": "50e2e499fcfb2d415eeacd12656b52e20a996e031bb759d6c9fb0181edbbf1d0"
+    },
+    "classics": {
+      "file": "classic-text-sample.json",
+      "sha256": "dc1e86964683b3eee768a0913a1298265a74881052baf75598c982ceaf06dd94"
+    },
+    "diagnosis": {
+      "file": "gbt15657-sample.json",
+      "sha256": "440aa980e3f3d120ecd0da07ab9c52a6c46e1eb6959c3155bddd7439d62d1514"
+    },
+    "acupoints": {
+      "file": "acupoint-sample.json",
+      "sha256": "d516f1c666c69e6823bb70280d0523e507ba638e18ac7004d404fed3f8da262f"
+    }
+  },
+  "catalog": {
+    "herbs": [{ "herbCode": "HERB-001", "genericName": "合成示范饮片" }],
+    "formulas": [
+      {
+        "formulaCode": "FORM-001",
+        "formulaName": "合成示范方",
+        "herbCodes": ["HERB-001"]
+      }
+    ],
+    "classicTexts": [{ "textCode": "TEXT-001", "bookTitle": "合成示范内经" }],
+    "diagnosisCodes": [{ "code": "DX-001", "display": "合成示范病" }],
+    "acupoints": [{ "code": "AP-001", "chineseName": "合成示范穴" }]
+  },
+  "note": "KNOWLEDGE_WP22_* process env must match this list. DATABASE_URL remains an independent least-privilege operator secret. Name-only matching is not a product identity. Live GitHub clone is refused."
+}

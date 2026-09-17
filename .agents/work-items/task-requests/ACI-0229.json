@@ -1,0 +1,137 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0229a029-1609-4029-a029-160917000001",
+  "work_item_id": "ACI-0229",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "0229a029-1609-4029-a029-160917000002",
+  "causation_id": "0229a029-1609-4029-a029-160917000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0229-owner-execution-authorization.json",
+        "integrity_sha256": "215eac6eaf17bb2ff72d1aab4c91736e91faa102909499523464f68160c0d0d7",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者 2026-09-16 确认按 docs/implementation_plan.md 执行知识 Phase 2，本切片仅 WP-2.2 合成中医夹具 DRAFT 导入；不接受 ADR-035，不授权 L4/live GitHub clone/官方 GB/T 全文/审核升格/合并/发布。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "8c1f0d2a9b7e4c6f11a0d5e3b8c94720f6a1d4e9c2b70a5f3d8e1c6b4a0927f5"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0229-owner-execution-authorization.json",
+      "integrity_sha256": "2e1f469e13d931101c155ecfc101171baae73efedec5e38b2b0bfb23192189ab",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0229-owner-execution-authorization.json",
+      "integrity_sha256": "215eac6eaf17bb2ff72d1aab4c91736e91faa102909499523464f68160c0d0d7",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/implementation_plan.md",
+      "integrity_sha256": "17ac9e1ed9610213adb550ccbfffbe6d9bf7de27f6ad89da41eb41e074401f73",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
+      "integrity_sha256": "5e33a114a9aa8aacd3024cc217225bfeabbbfdf75b57b116a9eef1e1ea476ff1",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0229-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "按 docs/implementation_plan.md 知识 Phase 2 工作包 2.2，在隔离候选上落地合成中医知识夹具（tcm-db 饮片/方剂身份、古籍身份标记、合成 GB/T 病证编码、穴位编码）导入为 DRAFT/STAGED 0048 知识参考行。保持 tenant/clinic 隔离与导入审计。不实现 L4，不 clone GitHub，不审核升格。",
+  "non_goals": [
+    "不接受或实施 L4 用药候选 API/UI",
+    "不 clone tcm-db/TCM-Ancient-Books/TCMOC，不写入古籍全文，不 live 拉取 GB/T 15657",
+    "不实施 WP-2.3 医生审核界面，不重做已通过的 WP-2.1 西药身份映射",
+    "不把 DRAFT 行标为 APPROVED/ACTIVE/PUBLISHED 或现行临床知识",
+    "不 merge、push、deploy、使用真实患者或由实施者最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/README.md",
+    "docs/implementation_plan.md",
+    "tools/knowledge-ingestion/**",
+    "services/integration/src/domain/**",
+    "services/integration/src/ports/**",
+    "services/integration/src/adapters/construction/**",
+    "services/integration/src/database/**"
+  ],
+  "forbidden_actions": [
+    "禁止改写已会签 clinic.p0.core v1 JSON 或生产钉扎",
+    "禁止把未审核知识行标为现行临床知识或安全通过",
+    "禁止实现 L4/L5 自动推荐、签方、发药",
+    "禁止 live GitHub clone 或官方 GB/T 全文入库",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://docs/06-KNOWLEDGE-ARCHITECTURE.md",
+      "integrity_sha256": "f04d786db58e2728c01a0ec06d278d52ef4d55230921a2105f9fb34d8cd6629f",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/07-AI-CLINICAL-SAFETY.md",
+      "integrity_sha256": "3ca36d016aa7d6d6416eea0492676b3efa361c18769fd1b23a53533d6b87201d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/implementation_plan.md",
+      "integrity_sha256": "17ac9e1ed9610213adb550ccbfffbe6d9bf7de27f6ad89da41eb41e074401f73",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "隔离候选新 exact SHA",
+    "WP-2.2 合成中医夹具 DRAFT/STAGED 导入路径与负例",
+    "租户/诊所隔离与导入审计",
+    "live clone/古籍全文/审核升格失败关闭"
+  ],
+  "acceptance_criteria": [
+    "合成饮片/方剂/古籍身份/病证编码/穴位夹具导入后 review_status=DRAFT 且 release status=STAGED",
+    "缺 tenant/clinic、空批次、重复内容哈希、未登记编码、方剂引用本批次不存在的饮片必须失败关闭",
+    "live GitHub clone 与 GB/T 拉取标志必须拒绝",
+    "不得写入古籍全文，不得按名称合并，不得自动 APPROVED 或 ACTIVE",
+    "TaskRequest 通过自身 Schema 且引用真实内容哈希",
+    "ADR-035 仍为 Proposed，无 L4 路由；WP-2.1 TCM_HERB 拒绝保持不变"
+  ],
+  "fallback": "导入失败时保持手工开方路径可用，不得把 DRAFT 知识当作已审核安全通过。",
+  "integrity_sha256": "96b91f01962ab8f3526cd7d2513a45dd8af257fd3a9b271e64c9091768bd839f"
+}

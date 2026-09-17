@@ -46,6 +46,8 @@
 | [ADR-031](./ADR-031-PLATFORM-ADMIN-PROVIDER-SECRETS-AND-CLINIC-CAPABILITY.md) | Platform Admin Provider Secrets / Clinic Capability | D-03 2026-09-13 修正、ADR-002、ACI-0199、ACI-0210、ACI-0211 | `Accepted — ACI-0211 development/test implementation only` | 项目所有者已授权实施；独立复核延后到统一复核；不得标生产就绪 |
 | [ADR-032](./ADR-032-CLINICAL-DRUG-ERP-ITEM-MAPPING.md) | Clinical Drug / ERP Item Mapping | DR-09、ADR-004、ADR-006、ACI-0215 | `Accepted — ACI-0215 development/test implementation only` | 项目所有者已授权实施；独立复核延后到统一复核；不得标生产就绪 |
 | [ADR-033](./ADR-033-PLATFORM-TENANT-CLINIC-LIFECYCLE-AND-PROVIDER-RUNTIME.md) | Platform Tenant/Clinic Lifecycle and Provider Runtime | ADR-002、ADR-009、ADR-031、ACI-0224 | `Accepted — ACI-0224 local implementation only` | 项目所有者已授权实施；租户隔离/迁移/审计需非实施者独立复核 |
+| [ADR-034](./ADR-034-REMOTE-H5-CLINICAL-SCRIBE-CAPTURE.md) | Remote H5 Clinical Scribe Capture | ACI-0226、SCRIBE-01 | `Accepted for implementation; independent review still required` | 项目所有者；候选须 exact SHA 独立复核与 Android Edge 真机验收 |
+| [ADR-035](./ADR-035-L4-MEDICATION-CANDIDATES.md) | L4 Medication Candidates | `docs/07-*`、ADR-011、ADR-028、Knowledge Phase 1 | `Proposed — not accepted, not implemented` | 项目所有者 + 诊所执业医师；接受前不得实现 L4 API |
 
 ## Acceptance Protocol
 

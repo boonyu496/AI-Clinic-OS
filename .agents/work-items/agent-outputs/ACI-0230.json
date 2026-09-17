@@ -1,0 +1,30 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0230",
+  "implementation_principal": "cursor@host",
+  "status": "AWAITING_VALIDATION",
+  "candidate_summary": "WP-2.3 r2 UI remediation: keep original auditId after OUTCOME_UNKNOWN or lost HTTP response; lock new writes; read-only reconcile or human confirm-not-seen. AgentOutput changed_paths includes AI-HANDOFF.md. Clinic-scoped ACTIVE is not L4.",
+  "base_sha": "5386fcaaa0f002c3b32e1c99e2d4054086ac6b26",
+  "previous_candidate_sha": "cd11fc190c7e28ed39207e4fb61f67bdd588736a",
+  "changed_paths": [
+    ".agents/work-items/ACI-0230.json",
+    ".agents/work-items/agent-outputs/ACI-0230.json",
+    ".agents/work-items/handoffs/ACI-0230.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/task-requests/ACI-0230.json",
+    "AI-HANDOFF.md",
+    "apps/doctor-web/src/workspace/KnowledgeReviewPanel.test.tsx",
+    "apps/doctor-web/src/workspace/KnowledgeReviewPanel.tsx",
+    "apps/doctor-web/src/workspace/knowledge-review-write.ts",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/10-AUDIT-SPEC.md"
+  ],
+  "verification_commands": [
+    "eslint KnowledgeReviewPanel and knowledge-review-write",
+    "prettier --write doctor-web review files and docs",
+    "vitest run KnowledgeReviewPanel.test.tsx",
+    "tsc --noEmit",
+    "validate:work-items"
+  ],
+  "integrity_sha256": "5c55f42d3bdceeb94a250d3c75b5fe995d1d5f9e4c260afeadf142a37508cd41"
+}

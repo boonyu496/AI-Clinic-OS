@@ -73,6 +73,17 @@ function ignoreDeviceMap(
         }),
       );
     }
+    if (String(url).includes("/v1/knowledge/releases")) {
+      return Promise.resolve(
+        jsonResponse({
+          data: {
+            releases: [],
+            isPatientRecord: false,
+            isL4: false,
+          },
+        }),
+      );
+    }
     if (
       String(url).includes("/v1/ops/device-map") ||
       String(url).includes("/v1/ops/print-jobs")
@@ -148,6 +159,17 @@ function ignoreTodayBoard(
                 "本诊所尚未登记可展示的知识来源。系统不会编造药典、卫健委指南或说明书正文。请继续手工病历和开方。",
             },
             isPatientRecord: false,
+          },
+        }),
+      );
+    }
+    if (String(url).includes("/v1/knowledge/releases")) {
+      return Promise.resolve(
+        jsonResponse({
+          data: {
+            releases: [],
+            isPatientRecord: false,
+            isL4: false,
           },
         }),
       );

@@ -26,6 +26,10 @@ blob-report/
 playwright/.cache/
 
 
+# Knowledge ingestion raw dumps (NMPA/GitHub clones) must not enter source control.
+tools/knowledge-ingestion/data/raw/
+tools/knowledge-ingestion/data/processed/*.json
+
 # Local historical backups are reference-only and must not enter controlled source.
 .aci0103-backend-backup/
 .aci0103-frontend-backup/

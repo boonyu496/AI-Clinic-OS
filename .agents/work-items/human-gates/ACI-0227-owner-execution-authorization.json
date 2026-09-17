@@ -1,0 +1,9 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0227",
+  "gate_kind": "OWNER_EXECUTION_AUTHORIZATION",
+  "issuer": "project_owner@ai-clinic-os",
+  "authorized_at": "2026-09-16T14:21:00Z",
+  "summary": "Owner authorized freezing then remediating the Knowledge Phase 1 candidate in an isolated worktree for exact SHA independent review. Does not accept ADR-035 or authorize L4, merge, push, or deploy.",
+  "integrity_sha256": "acd5b17b4e1ab183d70695aef55e71fdd7f36aec6eb6af46cd1f42b119cf9d05"
+}

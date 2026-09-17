@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0230a030-1709-4030-a030-170917000001",
+  "work_item_id": "ACI-0230",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "0230a030-1709-4030-a030-170917000002",
+  "causation_id": "0230a030-1709-4030-a030-170917000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0230-owner-execution-authorization.json",
+        "integrity_sha256": "224fdd9ae75173b4922b6a7131e628c14edc6017aac276560ba8b47724dd9261",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者 2026-09-16 确认按 docs/implementation_plan.md 执行知识 Phase 2，本切片仅 WP-2.3 诊所医生审核/发布；不接受 ADR-035，不授权 L4/live GitHub clone/平台公共知识/合并/发布。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "7b2e91c04a6d8f13e5c0a9b47d16f82e0c3a5b91d4e7f60a8c1d2b3e5f7094a6"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0230-owner-execution-authorization.json",
+      "integrity_sha256": "d71dde711a74f669ab16fcc1e03863be74dc4ef78539f57cee3d6110a845ebed",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0230-owner-execution-authorization.json",
+      "integrity_sha256": "224fdd9ae75173b4922b6a7131e628c14edc6017aac276560ba8b47724dd9261",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/implementation_plan.md",
+      "integrity_sha256": "386f056fba56fe36c6af8934539cd2ef004ced34baf32c900e4a1aaf123ffa0c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
+      "integrity_sha256": "5e33a114a9aa8aacd3024cc217225bfeabbbfdf75b57b116a9eef1e1ea476ff1",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0230-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "按 docs/implementation_plan.md 知识 Phase 2 工作包 2.3，在隔离候选上落地诊所医生知识审核：DRAFT 审核为 APPROVED 或 REJECTED，再经第二次显式发布成为本诊所 ACTIVE 参考。保持 tenant/clinic 隔离与审核/发布审计失败关闭。不实现 L4，不 live clone，不平台公共知识租户。",
+  "non_goals": [
+    "不接受或实施 L4 用药候选 API/UI",
+    "不 clone tcm-db/TCM-Ancient-Books/TCMOC，不写入古籍全文",
+    "不重做已通过的 WP-2.1/WP-2.2 导入身份",
+    "不把 ACTIVE 诊所参考投影进 GET /v1/knowledge/sources",
+    "不 merge、push、deploy、使用真实患者或由实施者最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/README.md",
+    "docs/implementation_plan.md",
+    "apps/doctor-web/src/**",
+    "services/integration/migrations/**",
+    "services/integration/src/**"
+  ],
+  "forbidden_actions": [
+    "禁止改写已会签 clinic.p0.core v1 JSON 或生产钉扎",
+    "禁止把未审核知识行标为现行临床知识或安全通过",
+    "禁止实现 L4/L5 自动推荐、签方、发药",
+    "禁止平台公共知识租户或把诊所 ACTIVE 当成公开药典",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://docs/06-KNOWLEDGE-ARCHITECTURE.md",
+      "integrity_sha256": "23544250758199a5c549949b3ff6fb99bfaaf761bf811f4bc171b119ad530100",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/07-AI-CLINICAL-SAFETY.md",
+      "integrity_sha256": "3ca36d016aa7d6d6416eea0492676b3efa361c18769fd1b23a53533d6b87201d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/implementation_plan.md",
+      "integrity_sha256": "386f056fba56fe36c6af8934539cd2ef004ced34baf32c900e4a1aaf123ffa0c",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "隔离候选新 exact SHA",
+    "WP-2.3 诊所医生审核/发布路径与负例",
+    "租户/诊所隔离与审核发布审计失败关闭",
+    "DRAFT 直接发布与导入者审核失败关闭"
+  ],
+  "acceptance_criteria": [
+    "诊所医生可对 STAGED+DRAFT 批次审核为 APPROVED 或 REJECTED，批次仍为 STAGED",
+    "第二次显式发布把 APPROVED+STAGED 标为诊所范围 ACTIVE，不得从 DRAFT 直接发布",
+    "导入者、护士、无医师资格不得审核或发布",
+    "空批次、跨诊所、已有 ACTIVE dataset 冲突必须失败关闭",
+    "审核/发布审计失败不得改变批次状态",
+    "ADR-035 仍为 Proposed，无 L4 路由；GET /v1/knowledge/sources 不投影 ACTIVE 参考行",
+    "APPROVE 与 REJECT 必须写入可凭不可变审计独立还原的相反结论",
+    "COMMIT 回执丢失不得声称未改变批次状态，须只读核对或返回 OUTCOME_UNKNOWN",
+    "Doctor Web 在 OUTCOME_UNKNOWN 或写后网络响应丢失时必须展示原 auditId、锁住新写入，确认未见提交或已对账前不得换新 UUID 盲重试"
+  ],
+  "fallback": "审核或发布失败时保持手工开方路径可用，不得把未审核知识当作已审核安全通过。",
+  "integrity_sha256": "c7fc457bdbdb852d6a9f8d30a756ab9e13daa97627c5783f2002e47255b15db9"
+}

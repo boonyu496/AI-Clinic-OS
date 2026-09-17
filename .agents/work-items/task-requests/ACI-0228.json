@@ -1,0 +1,137 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0228a028-1609-4028-a028-160917000001",
+  "work_item_id": "ACI-0228",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "0228a028-1609-4028-a028-160917000002",
+  "causation_id": "0228a028-1609-4028-a028-160917000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0228-owner-execution-authorization.json",
+        "integrity_sha256": "636997998ed7ff84528b7e2c77aec1497db6c35816b3e3dd199d40f1ae4563a6",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者 2026-09-17 确认按 docs/implementation_plan.md 执行知识 Phase 2，本切片仅 WP-2.1 合成夹具 DRAFT 导入；不接受 ADR-035，不授权 L4/live NMPA/GitHub clone/合并/发布。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0228-owner-execution-authorization.json",
+      "integrity_sha256": "a9e07c43caff99c84e396f27bb6e7ad7fb32fe5806c7ef49b21a998162f49593",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0228-owner-execution-authorization.json",
+      "integrity_sha256": "636997998ed7ff84528b7e2c77aec1497db6c35816b3e3dd199d40f1ae4563a6",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/implementation_plan.md",
+      "integrity_sha256": "b11d7c59fd55319a63ee800d2d6efe9e5b7c8014a57d0646592ca6f4b4093799",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
+      "integrity_sha256": "5e33a114a9aa8aacd3024cc217225bfeabbbfdf75b57b116a9eef1e1ea476ff1",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0228-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "按 docs/implementation_plan.md 知识 Phase 2 工作包 2.1，在隔离候选上落地西药身份夹具（合成 NEDL + NMPA 公开字段 + yuanyanyao 身份）导入为 DRAFT/STAGED knowledge_reference_drug。保持 tenant/clinic 隔离与导入审计。不实现 L4，不 live 采集，不 clone GitHub，不审核升格。",
+  "non_goals": [
+    "不接受或实施 L4 用药候选 API/UI",
+    "不导入 794 种官方基药正文，不 live NMPA 产品页，不 clone yuanyanyao/tcm-db",
+    "不实施 WP-2.2 中医导入或 WP-2.3 医生审核界面",
+    "不把 DRAFT 行标为 APPROVED/ACTIVE/PUBLISHED 或现行临床知识",
+    "不 merge、push、deploy、使用真实患者或由实施者最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/README.md",
+    "docs/implementation_plan.md",
+    "tools/knowledge-ingestion/**",
+    "services/integration/src/domain/**",
+    "services/integration/src/ports/**",
+    "services/integration/src/adapters/construction/**",
+    "services/integration/src/database/**"
+  ],
+  "forbidden_actions": [
+    "禁止改写已会签 clinic.p0.core v1 JSON 或生产钉扎",
+    "禁止把未审核知识行标为现行临床知识或安全通过",
+    "禁止实现 L4/L5 自动推荐、签方、发药",
+    "禁止 live NMPA/NEDL PDF 或 GitHub clone 入库",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://docs/06-KNOWLEDGE-ARCHITECTURE.md",
+      "integrity_sha256": "8716877adb5fcee459ce46bf4d9bb6e3dceb101e89cd781ee8627344c2b8a76e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/07-AI-CLINICAL-SAFETY.md",
+      "integrity_sha256": "3ca36d016aa7d6d6416eea0492676b3efa361c18769fd1b23a53533d6b87201d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/implementation_plan.md",
+      "integrity_sha256": "b11d7c59fd55319a63ee800d2d6efe9e5b7c8014a57d0646592ca6f4b4093799",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "隔离候选新 exact SHA",
+    "WP-2.1 合成夹具 DRAFT/STAGED 导入路径与负例",
+    "租户/诊所隔离与导入审计",
+    "live/clone/审核升格失败关闭"
+  ],
+  "acceptance_criteria": [
+    "合成 NEDL/NMPA/yuanyanyao 身份夹具导入后 review_status=DRAFT 且 release status=STAGED",
+    "缺 tenant/clinic、空批次、重复内容哈希必须失败关闭",
+    "live NMPA/NEDL PDF 与 GitHub clone 标志必须拒绝",
+    "不得写入说明书正文，不得导入 TCM_HERB，不得自动 APPROVED 或 ACTIVE",
+    "TaskRequest 通过自身 Schema 且引用真实内容哈希",
+    "ADR-035 仍为 Proposed，无 L4 路由"
+  ],
+  "fallback": "导入失败时保持手工开方路径可用，不得把 DRAFT 知识当作已审核安全通过。",
+  "integrity_sha256": "e3cc1f3832c0dbcddf0df5d9cdceb9fb6cb50fab2b690b1120fe6a36f6f47ef7"
+}

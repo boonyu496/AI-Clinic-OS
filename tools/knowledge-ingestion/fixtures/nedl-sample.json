@@ -1,0 +1,20 @@
+{
+  "licenseKind": "SYNTHETIC_TEST_ONLY",
+  "datasetId": "nedl-2026-synthetic",
+  "note": "Synthetic NEDL identity rows only. Not the 2026 official catalog and not for clinical use.",
+  "items": [
+    {
+      "nedlCode": "SYN-001",
+      "genericName": "合成示范西药",
+      "drugType": "WESTERN",
+      "dosageForm": "片剂",
+      "strength": "0.25g"
+    },
+    {
+      "nedlCode": "SYN-002",
+      "genericName": "合成示范中成药",
+      "drugType": "TCM_PATENT",
+      "dosageForm": "颗粒剂"
+    }
+  ]
+}

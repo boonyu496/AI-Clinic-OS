@@ -146,6 +146,15 @@ function toDraft(row: EncounterNoteRow): EncounterNoteDraft {
   };
 }
 
+export class SqlTransactionCommitUnknownError extends Error {
+  readonly code = "SQL_COMMIT_OUTCOME_UNKNOWN" as const;
+
+  constructor(cause?: unknown) {
+    super("数据库提交结果无法确认。", { cause });
+    this.name = "SqlTransactionCommitUnknownError";
+  }
+}
+
 export class PostgresSqlDatabase implements TransactionalSqlExecutor {
   constructor(private readonly pool: Pool) {}
 
@@ -161,8 +170,11 @@ export class PostgresSqlDatabase implements TransactionalSqlExecutor {
     work: (transaction: SqlExecutor) => Promise<T>,
   ): Promise<T> {
     const client = await this.pool.connect();
+    let began = false;
+    let commitAttempted = false;
     try {
       await client.query("BEGIN");
+      began = true;
       const transaction: SqlExecutor = {
         query: async <Row>(text: string, values: readonly unknown[]) => {
           const result = await client.query(text, [...values]);
@@ -170,10 +182,20 @@ export class PostgresSqlDatabase implements TransactionalSqlExecutor {
         },
       };
       const result = await work(transaction);
+      commitAttempted = true;
       await client.query("COMMIT");
       return result;
     } catch (error) {
-      await client.query("ROLLBACK");
+      if (commitAttempted) {
+        throw new SqlTransactionCommitUnknownError(error);
+      }
+      if (began) {
+        try {
+          await client.query("ROLLBACK");
+        } catch {
+          // Keep the original in-transaction error.
+        }
+      }
       throw error;
     } finally {
       client.release();

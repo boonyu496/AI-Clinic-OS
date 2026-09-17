@@ -1,0 +1,145 @@
+import { mkdtemp, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { InMemoryKnowledgeReferenceCatalogRepository } from "../adapters/construction/in-memory-knowledge-reference-catalog-repository.js";
+import {
+  parseStageWesternKnowledgeArgs,
+  stageWesternKnowledgeFromCli,
+} from "./stage-western-knowledge.js";
+
+const RELEASE_ID = "11111111-1111-4111-8111-111111111111";
+const AUDIT_ID = "22222222-2222-4222-8222-222222222222";
+
+const trustedEnv = {
+  KNOWLEDGE_WP21_TENANT_ID: "ten_a",
+  KNOWLEDGE_WP21_CLINIC_ID: "cli_a",
+  KNOWLEDGE_WP21_ACTOR_ID: "importer@host",
+};
+
+describe("parseStageWesternKnowledgeArgs", () => {
+  it("refuses live flags, CLI roles, and non-UUID ids", () => {
+    expect(() =>
+      parseStageWesternKnowledgeArgs(["--live-nmpa", "--payload", "x.json"]),
+    ).toThrow(/KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED/);
+    expect(() =>
+      parseStageWesternKnowledgeArgs(["--actor-role", "PLATFORM_ADMIN"]),
+    ).toThrow(/KNOWLEDGE_ACTOR_NOT_AUTHORIZED/);
+    expect(() =>
+      parseStageWesternKnowledgeArgs([
+        "--payload",
+        "western.json",
+        "--correlation-id",
+        "corr-wp21",
+        "--release-id",
+        "rel-1",
+        "--audit-id",
+        AUDIT_ID,
+      ]),
+    ).toThrow(/UUID/);
+  });
+
+  it("accepts UUID persist metadata without treating CLI as authorization", () => {
+    expect(
+      parseStageWesternKnowledgeArgs([
+        "--payload",
+        "western.json",
+        "--correlation-id",
+        "corr-wp21",
+        "--release-id",
+        RELEASE_ID,
+        "--audit-id",
+        AUDIT_ID,
+      ]),
+    ).toMatchObject({
+      payload: "western.json",
+      releaseId: RELEASE_ID,
+      auditId: AUDIT_ID,
+    });
+  });
+});
+
+describe("stageWesternKnowledgeFromCli", () => {
+  it("fails closed without trusted env identity and does not persist", async () => {
+    const repository = new InMemoryKnowledgeReferenceCatalogRepository();
+    const result = await stageWesternKnowledgeFromCli(
+      {
+        payload: "missing.json",
+        correlationId: "corr-wp21",
+        releaseId: RELEASE_ID,
+        auditId: AUDIT_ID,
+        importedAt: "2026-09-17T00:00:00.000Z",
+      },
+      {},
+      { repository },
+    );
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("KNOWLEDGE_ACTOR_NOT_AUTHORIZED");
+    expect(repository.drugs).toEqual([]);
+  });
+
+  it("rejects a non-synthetic payload from the file entry with a failure audit", async () => {
+    const tempDir = await mkdtemp(path.join(tmpdir(), "wp21-cli-"));
+    const payload = path.join(tempDir, "live.json");
+    await writeFile(
+      payload,
+      JSON.stringify({
+        datasetId: "unverified-live",
+        sourceKind: "NMPA_PUBLIC_QUERY",
+        licenseKind: "NMPA_PUBLIC_QUERY",
+        persistStatus: "NOT_PERSISTED",
+        items: [
+          {
+            id: "14a21d91-485b-531e-9988-5c37a0faa41b",
+            genericName: "合成示范西药",
+            drugType: "WESTERN",
+            dataSource: "NEDL_SYNTHETIC",
+          },
+        ],
+      }),
+    );
+    const repository = new InMemoryKnowledgeReferenceCatalogRepository();
+    const result = await stageWesternKnowledgeFromCli(
+      {
+        payload,
+        correlationId: "corr-wp21",
+        releaseId: RELEASE_ID,
+        auditId: AUDIT_ID,
+        importedAt: "2026-09-17T00:00:00.000Z",
+      },
+      trustedEnv,
+      { repository },
+    );
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED");
+    expect(repository.drugs).toEqual([]);
+    expect(repository.releases).toEqual([]);
+    expect(repository.audits[0]).toMatchObject({
+      eventType: "KNOWLEDGE_RELEASE_IMPORT_FAILED",
+      actorRole: "KNOWLEDGE_FIXTURE_IMPORTER",
+    });
+  });
+
+  it("rejects allowlist-spoofed env identities without persisting", async () => {
+    const repository = new InMemoryKnowledgeReferenceCatalogRepository();
+    const result = await stageWesternKnowledgeFromCli(
+      {
+        payload: "missing.json",
+        correlationId: "corr-wp21",
+        releaseId: RELEASE_ID,
+        auditId: AUDIT_ID,
+        importedAt: "2026-09-17T00:00:00.000Z",
+      },
+      {
+        KNOWLEDGE_WP21_TENANT_ID: "ten_a",
+        KNOWLEDGE_WP21_CLINIC_ID: "cli_a",
+        KNOWLEDGE_WP21_ACTOR_ID: "someone-else",
+      },
+      { repository },
+    );
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("KNOWLEDGE_ACTOR_NOT_AUTHORIZED");
+    expect(repository.drugs).toEqual([]);
+    expect(repository.audits).toEqual([]);
+  });
+});

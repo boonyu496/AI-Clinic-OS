@@ -26,6 +26,8 @@ import {
   evaluatePrescriptionSafety,
   type PrescriptionSafetyInput,
 } from "./prescription-safety.js";
+import { createClinicP0TcmCoreRulePack } from "../adapters/safety/clinic-p0-tcm-core-rule-pack.js";
+import { evaluateTcmPrescriptionSafety } from "./tcm-prescription-safety.js";
 
 const pack = createSyntheticTestRulePack();
 
@@ -474,5 +476,88 @@ describe("fixed clinical-safety regression suite", () => {
         asOfDate: "2026-09-06",
       }),
     ).toThrow(dispenseLabelCopy.unsignedCannotPrint);
+  });
+});
+
+describe("fixed TCM clinical-safety regression", () => {
+  const tcmPack = createClinicP0TcmCoreRulePack();
+
+  it("blocks 十八反/十九畏/妊娠禁忌/毒性超量 and does not treat unknown pregnancy as a pass", () => {
+    const eighteen = evaluateTcmPrescriptionSafety(
+      {
+        patientId: "11111111-1111-4111-8111-111111111111",
+        actorQualification: "PHYSICIAN",
+        pregnancyLactation: "NOT_PREGNANT_OR_LACTATING",
+        herbs: [
+          { lineId: "a", herbCode: "gancao", herbName: "甘草", amountG: "6" },
+          { lineId: "b", herbCode: "gansui", herbName: "甘遂", amountG: "1" },
+        ],
+      },
+      tcmPack,
+    );
+    expect(eighteen.overallOutcome).toBe("BLOCKED");
+
+    const nineteen = evaluateTcmPrescriptionSafety(
+      {
+        patientId: "11111111-1111-4111-8111-111111111111",
+        actorQualification: "PHYSICIAN",
+        pregnancyLactation: "NOT_PREGNANT_OR_LACTATING",
+        herbs: [
+          { lineId: "a", herbCode: "renshen", herbName: "人参", amountG: "9" },
+          {
+            lineId: "b",
+            herbCode: "wulingzhi",
+            herbName: "五灵脂",
+            amountG: "9",
+          },
+        ],
+      },
+      tcmPack,
+    );
+    expect(nineteen.overallOutcome).toBe("BLOCKED");
+
+    const pregnancy = evaluateTcmPrescriptionSafety(
+      {
+        patientId: "11111111-1111-4111-8111-111111111111",
+        actorQualification: "PHYSICIAN",
+        pregnancyLactation: "PREGNANT",
+        herbs: [
+          { lineId: "a", herbCode: "chuanwu", herbName: "川乌", amountG: "3" },
+        ],
+      },
+      tcmPack,
+    );
+    expect(pregnancy.overallOutcome).toBe("BLOCKED");
+
+    const toxic = evaluateTcmPrescriptionSafety(
+      {
+        patientId: "11111111-1111-4111-8111-111111111111",
+        actorQualification: "PHYSICIAN",
+        pregnancyLactation: "NOT_PREGNANT_OR_LACTATING",
+        herbs: [
+          {
+            lineId: "a",
+            herbCode: "maqianzi",
+            herbName: "马钱子",
+            amountG: "2",
+          },
+        ],
+      },
+      tcmPack,
+    );
+    expect(toxic.overallOutcome).toBe("BLOCKED");
+
+    const unknownPregnancy = evaluateTcmPrescriptionSafety(
+      {
+        patientId: "11111111-1111-4111-8111-111111111111",
+        actorQualification: "PHYSICIAN",
+        pregnancyLactation: "NOT_ESTABLISHED",
+        herbs: [
+          { lineId: "a", herbCode: "gancao", herbName: "甘草", amountG: "6" },
+        ],
+      },
+      tcmPack,
+    );
+    expect(unknownPregnancy.overallOutcome).toBe("ABSTAINED");
   });
 });

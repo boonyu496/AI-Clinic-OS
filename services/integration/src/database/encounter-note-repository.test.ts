@@ -4,6 +4,8 @@ import type { AppError } from "../errors.js";
 import type { SaveEncounterNoteDraftInput } from "../ports/encounter-note-repository.js";
 import {
   PostgresEncounterNoteRepository,
+  PostgresSqlDatabase,
+  SqlTransactionCommitUnknownError,
   type SqlExecutor,
   type TransactionalSqlExecutor,
 } from "./encounter-note-repository.js";
@@ -668,5 +670,47 @@ describe("PostgresEncounterNoteRepository", () => {
     expect(revisions[0].revisionNo).toBe(0);
     expect(revisions[1].revisionNo).toBe(1);
     expect(revisions[1].predecessorRevisionId).toBe("rev-0");
+  });
+});
+
+describe("PostgresSqlDatabase.transaction", () => {
+  it("rolls back in-transaction failures without attempting COMMIT", async () => {
+    const query = vi.fn(async (sql: string) => {
+      if (sql === "BEGIN" || sql === "ROLLBACK") return { rows: [] };
+      throw new Error("unexpected");
+    });
+    const client = { query, release: vi.fn() };
+    const database = new PostgresSqlDatabase({
+      connect: async () => client,
+    } as never);
+    await expect(
+      database.transaction(async () => {
+        throw new Error("boom");
+      }),
+    ).rejects.toThrow("boom");
+    expect(query.mock.calls.map((call) => call[0])).toEqual([
+      "BEGIN",
+      "ROLLBACK",
+    ]);
+    expect(client.release).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not ROLLBACK after COMMIT throws and reports unknown outcome", async () => {
+    const query = vi.fn(async (sql: string) => {
+      if (sql === "COMMIT") throw new Error("ack lost");
+      return { rows: [] };
+    });
+    const client = { query, release: vi.fn() };
+    const database = new PostgresSqlDatabase({
+      connect: async () => client,
+    } as never);
+    await expect(database.transaction(async () => "ok")).rejects.toBeInstanceOf(
+      SqlTransactionCommitUnknownError,
+    );
+    expect(query.mock.calls.map((call) => call[0])).toEqual([
+      "BEGIN",
+      "COMMIT",
+    ]);
+    expect(client.release).toHaveBeenCalledTimes(1);
   });
 });

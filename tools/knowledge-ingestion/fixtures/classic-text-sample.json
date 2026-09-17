@@ -1,0 +1,17 @@
+{
+  "licenseKind": "SYNTHETIC_TEST_ONLY",
+  "datasetId": "tcm-2026-synthetic",
+  "reviewStatus": "DRAFT",
+  "items": [
+    {
+      "textCode": "TEXT-001",
+      "bookTitle": "合成示范内经",
+      "bookAuthor": "SYNTHETIC",
+      "bookDynasty": "合成",
+      "chapterTitle": "合成示范篇",
+      "chapterNumber": 1,
+      "contentLayer": "CLASSIC_ORIGINAL",
+      "originalText": "合成示范原文，非古籍全文。"
+    }
+  ]
+}

@@ -129,13 +129,58 @@ export const AUDIT_COVERAGE_CATALOG: readonly AuditCoverageEntry[] = [
     family: "KNOWLEDGE",
     event: "KNOWLEDGE_SOURCE_CATALOG_VIEWED",
     status: "GAP_DOCUMENTED",
-    sourceFiles: [
-      "services/integration/src/routes/knowledge-sources.ts",
-    ],
+    sourceFiles: ["services/integration/src/routes/knowledge-sources.ts"],
     failClosedEvidence: "documented-gap",
     owner: "project_owner@ai-clinic-os",
     stopCondition:
       "Clinic-scoped knowledge catalog GET stays an informational read: add an append-only view event before claiming audit coverage, and never fail-closed-block charting, prescribing, billing, or dispensing if that write fails.",
+  },
+  {
+    family: "KNOWLEDGE",
+    event: "KNOWLEDGE_RELEASE_REVIEWED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/domain/knowledge-western-ingestion.ts",
+      "services/integration/migrations/0049_knowledge_release_review_audit.sql",
+    ],
+    failClosedEvidence:
+      "services/integration/src/routes/knowledge-releases.test.ts",
+  },
+  {
+    family: "KNOWLEDGE",
+    event: "KNOWLEDGE_RELEASE_APPROVED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/domain/knowledge-review.ts",
+      "services/integration/src/routes/knowledge-releases.test.ts",
+      "services/integration/migrations/0050_knowledge_release_review_decision_audit.sql",
+    ],
+    failClosedEvidence:
+      "services/integration/src/routes/knowledge-releases.test.ts",
+  },
+  {
+    family: "KNOWLEDGE",
+    event: "KNOWLEDGE_RELEASE_REJECTED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/domain/knowledge-review.ts",
+      "services/integration/src/routes/knowledge-releases.test.ts",
+      "services/integration/migrations/0050_knowledge_release_review_decision_audit.sql",
+    ],
+    failClosedEvidence:
+      "services/integration/src/routes/knowledge-releases.test.ts",
+  },
+  {
+    family: "KNOWLEDGE",
+    event: "KNOWLEDGE_RELEASE_ACTIVATED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/domain/knowledge-review.ts",
+      "services/integration/src/domain/knowledge-review-entry.ts",
+      "services/integration/src/routes/knowledge-releases.ts",
+    ],
+    failClosedEvidence:
+      "services/integration/src/routes/knowledge-releases.test.ts",
   },
   {
     family: "AI",
