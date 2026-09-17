@@ -4712,3 +4712,70 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   1. Phase 2 门禁合入已闭环，在岗锁恢复 FREE；
   2. 后续任务（如 Phase 3 pgvector 检索或 ADR-035 前置证据收集）由所有者按路线图指派。
 - 建议技能：`handoff`、`governance`。
+
+## 2026-09-17 17:05 GMT+8 — codex@host
+
+- 更新时间与状态：ACI-0231 WP-3.1 exact-SHA 独立复核 **FAIL / REQUEST_CHANGES**；工单保持 `AWAITING_VALIDATION`，无独立验收、merge/push/deploy。
+- 任务目标：复核 `24d024a319019e1eafdcc7b9b44463b4def36f20`（交接 tip `e45fb739e7ef9c9f288dc5512cd030730e8c8b12`）诊所范围 L0 知识检索候选。
+- 完成结果：隔离克隆 `C:\Temp\clinic-aci0231-review-e45` 独立复现 DRAFT 子项可检出、合成来源被标为官方、极低向量相似度 ready、embedding 故障不降级、自由文本流入 provider、响应索引重复被接受、失败后 UI 残留上次出处；一次性返修要求见 `.agents/work-items/validation-reports/ACI-0231-independent-review.md`。
+- 变更文件：上述独立复核报告、`AI-HANDOFF.md`、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`；候选业务代码未改。临时负例探针仅在隔离复核克隆。
+- 实际检查：原定向 Integration 9 文件/36 PASS；独立 Integration 6/6 缺陷复现；doctor-web 原测试与独立探针 3/3 缺陷复现；两端 tsc PASS；WorkItem、handoffs、agent-governance PASS。tip diff check 报一处交接行末空白。未跑全量 verify、真 PostgreSQL 0048–0051、live provider、浏览器 E2E、部署。
+- 数据归属/权限/审计/临床安全影响：诊所范围/医师鉴权/L0 标记静态检查通过；来源误标和未审核子项破坏证据可信度。查询自由文本外送属未来接线后的隐私风险，当前 server 未接线 live embedding；知识参考仍非病历、非平台公开、非 L4。无正式临床写入或审计状态变更。
+- 下一步明确动作：cursor@host 在隔离候选逐项修复 R1–R7，补所有负例与原回归，冻结新 exact SHA 交非实施者重审；不得自行验收、merge/push/deploy。
+- 建议技能：`handoff`、独立复核七步法。
+\n
+
+## 2026-09-17 17:52 GMT+8 — cursor@host
+
+- 执行 AI 身份：\cursor@host- 更新时间与状态：ACI-0231 WP-3.1 R1-R7 返修候选已冻结代码 SHA ~0592fe1d5fa518b1762230c785fdae14006e7\。工单保持 \AWAITING_VALIDATION\。实施者自验，不是独立复核、不是 \INTEGRATION-VERIFIED\ / \E2E-VERIFIED\ / \PRODUCTION-READY\。未 merge/push/deploy，不是 L4 授权。
+- 任务目标：用户授权接手 codex@host 中断的 ACI-0231 返修，在隔离候选逐项关闭独立复核 R1-R7。
+- 完成结果：只检索 ACTIVE 批次中的 APPROVED 子行；合成/开放/未核验来源映射 KB-SYNTHETIC-TEST，不得显示药品说明书/药典；向量门槛 0.35；患者/手机号查询不进入 embedding；提供方失败回退关键词；embedding index 必须完整唯一；检索失败或改词清除旧出处；交接行末空白已处理。Codex FAIL 报告已收入候选 \.agents/work-items/validation-reports/ACI-0231-independent-review.md\。
+- 变更文件：见 \.agents/work-items/agent-outputs/ACI-0231.json\。
+- 实际执行的检查及结果：
+  - Integration 定向 vitest 9 文件 / 38 PASS（含 R1-R5 负例与审核清单仍展示 DRAFT）。
+  - doctor-web KnowledgeRetrievalPanel + KnowledgeReviewPanel 13 PASS（含成功后失败/改词清除旧出处）。
+  - \	sc --noEmit\ integration 与 doctor-web PASS。
+  - \git diff --check 24d024a\ 工作树 PASS。
+  - 未运行：全量 pnpm verify、真 PostgreSQL 0048-0051、live embedding、浏览器 E2E、push/deploy。
+- 数据归属/权限/审计/临床安全影响：知识参考仍非病历、非 ERP、非平台公共知识、非 L4。检索只读诊所范围已发布且子行 APPROVED 的身份。查询隐私门控防止证件/手机号进入向量适配器。\KNOWLEDGE_RETRIEVAL_VIEWED\ 仍为文档缺口，不得因查看审计阻断接诊。
+- 阻塞或剩余风险：共享环境尚未应用 0051；生产默认未接线 live embedding；实施者不得验收自己的候选。
+- 下一步明确动作：非 cursor@host 对 ~0592fe1d5fa518b1762230c785fdae14006e7\ 按 R1-R6 负例与原回归独立复核；不得自签、merge、push、deploy。
+- 建议技能：handoff、独立复核七步法。
+
+## 2026-09-17 18:15 GMT+8｜antigravity@host｜ACI-0231 WP-3.1 第二轮独立复核 PASS（R1–R7 逐项关闭）
+
+- 更新时间与状态：`REVIEW_COMPLETED / PASS / AWAITING_HUMAN_GATE`。工单保持 `AWAITING_VALIDATION`，非实施者独立复核完成，未 merge/push/deploy，不是 L4 授权。
+- 任务目标：对 ACI-0231（WP-3.1 诊所范围混合知识检索）实施者 cursor@host 提交的新候选 SHA `1760592fe1d5fa518b1762230c785fdae14006e7`（tip `d22a52c740c55cc0e3ac7ae9368a9b03a5b086f5`，基底 `24d024a319019e1eafdcc7b9b44463b4def36f20`，分支 `candidate/knowledge-phase3-wp31`）按 R1–R7 要求执行独立对抗性复核。
+- 完成结果：
+  1. **隔离复核取证**：在隔离环境 `C:\Temp\clinic-aci0231-r2-1760592` 进行全新克隆，工作树 100% clean；离线冻结依赖安装（267 packages 0 download）通过；`git diff --check 24d024a` 零空白告警；`changed_paths` 30/30 路径与实际 git diff 双向 100% 精确一致。
+  2. **R1–R7 逐项关闭核实**：
+     - **R1 CLOSED**：`listPublishedKnowledgeIdentities` 严格过滤 `release.status === 'ACTIVE' && release.reviewStatus === 'APPROVED'`，子行限定 `reviewStatus: 'APPROVED'`；探针实测 ACTIVE 批次内的 DRAFT/REJECTED 子行绝对无法被检出；审核清单保持全量子行可见。
+     - **R2 CLOSED**：非官方来源严格映射为 `KB-SYNTHETIC-TEST`，前端展示为「合成夹具（非官方出处）」或「非官方参考（未核验）」，严禁标为官方说明书/药典；Evidence Pack 保留真实 `sourceType`。
+     - **R3 CLOSED**：门槛 `MIN_KNOWLEDGE_VECTOR_SCORE = 0.35`；纯向量相似度低于 0.35 时探针实测严格 fail-closed 产生 `insufficient` 状态并返回 `INSUFFICIENT_EVIDENCE` 结构化弃答，绝不推送弱相关噪声。
+     - **R4 CLOSED**：`PATIENT_CONTEXT_QUERY` 识别患者/病历/身份证/手机号，阻断向量生成，零调用外部 provider；provider 报错异常被 `embedKnowledgeTexts` 捕获并降级为 `KEYWORD_ONLY`。
+     - **R5 CLOSED**：`orderValidatedEmbeddings` 强制校验 payload 长度、index 范围 `[0, length-1]`、重复 index 拦截、稀疏缺失拦截与有限浮点数值校验。
+     - **R6 CLOSED**：`KnowledgeRetrievalPanel.tsx` 在改词、输入为空、或检索失败时立即清空历史结果与出处，结合 `searchSeq` 竞态守卫杜绝幽灵出处残留。
+     - **R7 CLOSED**：代码格式与提交差异检查通过。
+  3. **实际执行的检查及结果**：
+     - 集成端定向单测 9 文件 / 50 测试 100% PASS；
+     - 医生端知识检索与审核面板 2 文件 / 13 测试 100% PASS；
+     - 医生端全套单测 34 文件 / 188 测试 100% PASS；
+     - 两端 `tsc --noEmit` 零类型错误 PASS；
+     - 四项治理检查（`check-work-items`、`check-governance`、`check-handoffs`、`check-sensitive-logs`）全部 PASS；
+     - 独立对抗性探针 4 项（R1 子行门禁、R2 来源标签、R3 0.34 向量弃答、R4 隐私阻断）全部 PASS。
+  4. **签发独立复核报告**：
+     - Markdown: `.agents/work-items/validation-reports/ACI-0231-independent-review-r2.md` (SHA256: `fda6d77d1312c4246c1923d2a8f6b6f16c386259fb0d7bde3427d0103b1d9713`)；
+     - JSON: `.agents/work-items/validation-reports/ACI-0231-independent-review-r2.json` (VR-023102，自哈希: `cca105f2750643156832aed5992dbcb5d8cbffc77dfc1c129463dd072cf3d029`)。
+- 数据归属/权限/审计/临床安全影响：
+  - 检索只读诊所范围已发布且子行 APPROVED 的知识参考，属于 L0 辅助检索，不是 L4 用药推荐，ADR-035 保持 Proposed；
+  - 知识参考不是患者病历，不是 ERP 事实源，不属于平台全局公共知识；
+  - 手机号、身份证号等 PII 受到正则隐私门控阻断，绝不送往外部向量提供方；
+  - 检索失败或证据不足时显式返回结构化弃答，系统绝不编造任何出处。
+- 阻塞或剩余风险：
+  - 真实物理 PostgreSQL 17 下的 `0051_knowledge_retrieval_chunk.sql` 物理迁移与 pgvector 真实扩展尚未在物理容器验证；
+  - 真实外部 OpenAI 兼容向量提供方 API 端点及真实多端浏览器 E2E 走查未执行；
+  - 候选工单状态保持 `AWAITING_VALIDATION`，未经人类门禁授权不得 merge/push/deploy。
+- 下一步明确动作：
+  1. 提交项目所有者（`project_owner@ai-clinic-os`）进行人类门禁审查；
+  2. 待项目所有者明确签发门禁合入授权后方可合入 `main`。
+- 建议技能：`handoff`、`governance`。

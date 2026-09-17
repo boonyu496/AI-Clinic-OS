@@ -1,0 +1,97 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-023102",
+  "work_item_id": "ACI-0231",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "1760592fe1d5fa518b1762230c785fdae14006e7 (tip d22a52c740c55cc0e3ac7ae9368a9b03a5b086f5, base 24d024a319019e1eafdcc7b9b44463b4def36f20)",
+  "commands": [
+    "clean isolated clone C:/Temp/clinic-aci0231-r2-1760592, 30/30 changed_paths exact match, git diff --check 24d024a clean, offline frozen install",
+    "Integration targeted test suite (9 files, 50 tests), typecheck tsc --noEmit",
+    "Doctor Web KnowledgeRetrievalPanel and KnowledgeReviewPanel tests (13 tests), full test suite (34 files, 188 tests), typecheck tsc --noEmit",
+    "Governance validations: check-work-items, check-governance, check-handoffs (104 tasks), check-sensitive-logs",
+    "Round 2 independent adversarial probes: R1 ACTIVE+APPROVED child gate, R2 non-official source labeling, R3 vector-only <0.35 abstention, R4 PII privacy embedding blocker",
+    "real PostgreSQL 0048-0051 physical migrations, live provider endpoints, browser E2E"
+  ],
+  "results": [
+    {
+      "command": "clean isolated clone C:/Temp/clinic-aci0231-r2-1760592, 30/30 changed_paths exact match, git diff --check 24d024a clean, offline frozen install",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0231-independent-review-r2.md",
+        "integrity_sha256": "fda6d77d1312c4246c1923d2a8f6b6f16c386259fb0d7bde3427d0103b1d9713"
+      }
+    },
+    {
+      "command": "Integration targeted test suite (9 files, 50 tests), typecheck tsc --noEmit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0231-independent-review-r2.md",
+        "integrity_sha256": "fda6d77d1312c4246c1923d2a8f6b6f16c386259fb0d7bde3427d0103b1d9713"
+      }
+    },
+    {
+      "command": "Doctor Web KnowledgeRetrievalPanel and KnowledgeReviewPanel tests (13 tests), full test suite (34 files, 188 tests), typecheck tsc --noEmit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0231-independent-review-r2.md",
+        "integrity_sha256": "fda6d77d1312c4246c1923d2a8f6b6f16c386259fb0d7bde3427d0103b1d9713"
+      }
+    },
+    {
+      "command": "Governance validations: check-work-items, check-governance, check-handoffs (104 tasks), check-sensitive-logs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0231-independent-review-r2.md",
+        "integrity_sha256": "fda6d77d1312c4246c1923d2a8f6b6f16c386259fb0d7bde3427d0103b1d9713"
+      }
+    },
+    {
+      "command": "Round 2 independent adversarial probes: R1 ACTIVE+APPROVED child gate, R2 non-official source labeling, R3 vector-only <0.35 abstention, R4 PII privacy embedding blocker",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0231-independent-review-r2.md",
+        "integrity_sha256": "fda6d77d1312c4246c1923d2a8f6b6f16c386259fb0d7bde3427d0103b1d9713"
+      }
+    },
+    {
+      "command": "real PostgreSQL 0048-0051 physical migrations, live provider endpoints, browser E2E",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0231-independent-review-r2.md",
+        "integrity_sha256": "fda6d77d1312c4246c1923d2a8f6b6f16c386259fb0d7bde3427d0103b1d9713"
+      }
+    }
+  ],
+  "coverage": [
+    "R1 CLOSED: listPublishedKnowledgeIdentities filters release.status===ACTIVE and child reviewStatus===APPROVED; DRAFT/REJECTED children never returned in retrieval; review panel keeps full list",
+    "R2 CLOSED: resolveKnowledgeDomain maps non-official sources to KB-SYNTHETIC-TEST; displayLabel mapped to non-official references; Evidence Pack preserves sourceKind without official claims",
+    "R3 CLOSED: MIN_KNOWLEDGE_VECTOR_SCORE = 0.35; vector-only similarity below 0.35 fails closed to INSUFFICIENT_EVIDENCE structured abstention; no weak noise pushed",
+    "R4 CLOSED: PATIENT_CONTEXT_QUERY detects patient/history/phone/ID cards; zero embedding provider calls; provider failure cleanly degrades to KEYWORD_ONLY",
+    "R5 CLOSED: orderValidatedEmbeddings validates payload length, index range, duplicate indices, sparsity, and finite number floats",
+    "R6 CLOSED: KnowledgeRetrievalPanel clears previous results immediately on query change, empty input, and request failures; searchSeq race guard",
+    "R7 CLOSED: git diff --check 24d024a clean; changed_paths 30/30 matches git diff exactly",
+    "Integration 9 files 50 tests PASS, Doctor Web 34 files 188 tests 100% PASS, both tsc --noEmit PASS, all 4 governance scripts PASS"
+  ],
+  "unverified_items": [
+    "Physical PostgreSQL 17 migrations (0048-0051) and live pgvector index performance in real DB container",
+    "Live external OpenAI-compatible embedding provider endpoint integration and real network latency",
+    "Multi-browser real user E2E testing, L4 recommendation (ADR-035 Proposed), merge and production deployment"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0231-independent-review-r2.md",
+      "integrity_sha256": "fda6d77d1312c4246c1923d2a8f6b6f16c386259fb0d7bde3427d0103b1d9713"
+    }
+  ],
+  "integrity_sha256": "cca105f2750643156832aed5992dbcb5d8cbffc77dfc1c129463dd072cf3d029"
+}

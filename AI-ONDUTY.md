@@ -1,14 +1,13 @@
 # AI On-Duty Lock
 
 - status: FREE
-- principal: antigravity@host
-- claimed_at: 2026-09-17T15:50:00+08:00
-- last_activity_at: 2026-09-17T16:15:00+08:00
+- principal: none
+- claimed_at: none
+- last_activity_at: 2026-09-17T18:15:00+08:00
 - current_task: none
 - allowed_paths: none
-- initial_sha: e8cfc76
-- result_pointer: candidate/knowledge-phase2-wp23 merged into main; AP-022801, AP-022901, AP-023001 accepted
-- remaining_risks: NONE for Phase 2; PostgreSQL 0048-0050 real DB migration pending; ADR-035 Proposed
-- next_action: Handed off to user review; next AI can pick up from roadmap
-- next_claimable_task: next package from roadmap or user guidance
-
+- initial_sha: 603ea19650e0406e286462f901a9cc9a615a804a
+- result_pointer: VR-023102 PASS (ACI-0231-independent-review-r2.md / json); candidate SHA 1760592fe1d5fa518b1762230c785fdae14006e7 (tip d22a52c740c55cc0e3ac7ae9368a9b03a5b086f5); AWAITING_HUMAN_GATE
+- remaining_risks: 0051 physical DB and live embedding pending; no L4; awaiting human gate approval
+- next_action: human owner review and authorization for ACI-0231 merge
+- next_claimable_task: ACI-0231 human gate merge authorization, or next task per roadmap
