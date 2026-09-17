@@ -42,6 +42,7 @@ export interface KnowledgeReviewIdentityRow {
   kind: "drug" | "herb" | "formula" | "classic" | "diagnosis" | "acupoint";
   code: string;
   displayName: string;
+  reviewStatus?: KnowledgeReviewStatus;
 }
 
 export interface ReviewKnowledgeReleaseCommand {

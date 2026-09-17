@@ -30,4 +30,39 @@ describe("OpenAiCompatibleKnowledgeEmbeddingProvider", () => {
       /维度或数值无法校验/,
     );
   });
+
+  it("rejects duplicate, missing, or out-of-range embedding indexes", async () => {
+    const fetchImpl = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        data: [
+          { index: 0, embedding: [1, 0, 0, 0, 0, 0, 0, 0] },
+          { index: 0, embedding: [0, 1, 0, 0, 0, 0, 0, 0] },
+        ],
+      }),
+    });
+    const provider = new OpenAiCompatibleKnowledgeEmbeddingProvider({
+      baseUrl: "https://example.invalid/v1",
+      apiKey: "test-key",
+      model: "text-embedding-3-small",
+      dimension: 8,
+      fetchImpl: fetchImpl as unknown as typeof fetch,
+    });
+    await expect(provider.embed(["alpha", "beta"])).rejects.toThrow(
+      /index 无法校验/,
+    );
+
+    fetchImpl.mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        data: [
+          { index: 0, embedding: [1, 0, 0, 0, 0, 0, 0, 0] },
+          { index: 2, embedding: [0, 1, 0, 0, 0, 0, 0, 0] },
+        ],
+      }),
+    });
+    await expect(provider.embed(["alpha", "beta"])).rejects.toThrow(
+      /index 无法校验/,
+    );
+  });
 });

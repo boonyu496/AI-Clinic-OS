@@ -320,7 +320,12 @@ describe("knowledge release review API", () => {
     });
     expect(detail.statusCode).toBe(200);
     expect(detail.json().data.identityRows).toEqual([
-      { kind: "drug", code: "SYN-001", displayName: "合成示范西药" },
+      {
+        kind: "drug",
+        code: "SYN-001",
+        displayName: "合成示范西药",
+        reviewStatus: "DRAFT",
+      },
     ]);
     expect(
       (detail.json().data.identityRows[0] as { originalText?: string })

@@ -24,6 +24,7 @@ export interface KnowledgeRetrievalChunk {
   contentSha256: string;
   documentVersion: string;
   originalSource: string;
+  sourceKind: string;
   embedding: number[] | null;
   embeddingModel: string | null;
   isPatientRecord: false;
@@ -89,6 +90,30 @@ export interface PublishedKnowledgeIdentity {
 }
 
 const KEYWORD_VECTOR_BLEND = { keyword: 0.4, vector: 0.6 } as const;
+export const MIN_KNOWLEDGE_VECTOR_SCORE = 0.35;
+const PATIENT_CONTEXT_QUERY =
+  /患者|病历|就诊|身份证|手机号|1[3-9]\d{9}|\d{17}[\dXx]|\d{11,}/u;
+
+export function isApprovedPublishedIdentity(
+  identity: KnowledgeReviewIdentityRow,
+): boolean {
+  return identity.reviewStatus === "APPROVED";
+}
+
+export function knowledgeQueryMayEmbed(query: string): boolean {
+  const trimmed = query.trim();
+  if (!trimmed) {
+    return false;
+  }
+  return !PATIENT_CONTEXT_QUERY.test(trimmed);
+}
+
+function hasRetrievalEvidence(keyword: number, vector: number | null): boolean {
+  if (keyword > 0) {
+    return true;
+  }
+  return vector !== null && vector >= MIN_KNOWLEDGE_VECTOR_SCORE;
+}
 
 export function identityEmbeddingText(input: {
   identityKind: KnowledgeIdentityKind;
@@ -134,6 +159,7 @@ export function mapPublishedIdentityToChunk(
     contentSha256: published.contentSha256,
     documentVersion: published.versionLabel,
     originalSource: published.publisher || published.title,
+    sourceKind: published.sourceKind,
     embedding,
     embeddingModel,
     isPatientRecord: false,
@@ -210,10 +236,14 @@ function toEvidenceItem(
     evidenceId: chunk.evidenceId,
     chunkId: chunk.chunkId,
     knowledgeDomain: chunk.knowledgeDomain,
-    sourceType: chunk.knowledgeDomain,
+    sourceType: chunk.sourceKind,
     title: chunk.displayName,
     version: chunk.documentVersion,
-    displayLabel: domainDisplayLabel(chunk.knowledgeDomain, profile),
+    displayLabel: domainDisplayLabel(
+      chunk.knowledgeDomain,
+      profile,
+      chunk.sourceKind,
+    ),
     snippet: chunk.snippet,
     code: chunk.code,
     identityKind: chunk.identityKind,
@@ -296,6 +326,9 @@ export function retrieveKnowledge(input: {
       input.queryEmbedding && chunk.embedding
         ? cosineSimilarity(input.queryEmbedding, chunk.embedding)
         : null;
+    if (!hasRetrievalEvidence(keyword, vector)) {
+      continue;
+    }
     const weighted =
       hybridBaseScore(keyword, vector) *
       (profile.domainWeights[chunk.knowledgeDomain] ?? 0);

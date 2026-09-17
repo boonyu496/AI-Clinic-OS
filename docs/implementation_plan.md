@@ -749,6 +749,7 @@ interface KnowledgeProfile {
     "KB-TCM-CLASSICS": 0.3; // 经典古籍：低权重，体现但不喧宾夺主
     "KB-TCM-SCHOOL": 0.2; // 流派知识：更低权重
     "KB-CLINIC-INTERNAL": 0.8; // 诊所内部知识
+    "KB-SYNTHETIC-TEST": 0.1; // 合成/未核验来源：可检索但不得当官方说明书
   };
 
   // 显示规则

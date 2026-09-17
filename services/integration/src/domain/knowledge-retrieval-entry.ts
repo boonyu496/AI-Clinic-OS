@@ -7,6 +7,8 @@ import {
 import {
   emptyPublishedKnowledgeResult,
   identityEmbeddingText,
+  isApprovedPublishedIdentity,
+  knowledgeQueryMayEmbed,
   mapPublishedIdentityToChunk,
   retrieveKnowledge,
   type KnowledgeRetrievalChunk,
@@ -37,8 +39,12 @@ export async function listPublishedKnowledgeIdentities(
       tenantId: scope.tenantId,
       clinicId: scope.clinicId,
       releaseId: release.id,
+      reviewStatus: "APPROVED",
     });
     for (const identity of identityRows) {
+      if (!isApprovedPublishedIdentity(identity)) {
+        continue;
+      }
       published.push({
         tenantId: release.tenantId,
         clinicId: release.clinicId,
@@ -101,7 +107,8 @@ export async function buildPublishedRetrievalChunks(input: {
   if (missing.length === 0) {
     return chunks;
   }
-  const vectors = await input.embeddingProvider.embed(
+  const vectors = await embedKnowledgeTexts(
+    input.embeddingProvider,
     missing.map((chunk) =>
       identityEmbeddingText({
         identityKind: chunk.identityKind,
@@ -110,6 +117,9 @@ export async function buildPublishedRetrievalChunks(input: {
       }),
     ),
   );
+  if (!vectors) {
+    return chunks;
+  }
   const byEvidence = new Map(
     missing.map((chunk, index) => [chunk.evidenceId, vectors[index] ?? null]),
   );
@@ -176,9 +186,11 @@ export async function searchClinicPublishedKnowledge(input: {
     return emptyPublishedKnowledgeResult(profile);
   }
   let queryEmbedding: number[] | null = null;
-  if (input.embeddingProvider) {
-    const [vector] = await input.embeddingProvider.embed([input.query.trim()]);
-    queryEmbedding = vector ?? null;
+  if (input.embeddingProvider && knowledgeQueryMayEmbed(input.query)) {
+    const vectors = await embedKnowledgeTexts(input.embeddingProvider, [
+      input.query.trim(),
+    ]);
+    queryEmbedding = vectors?.[0] ?? null;
   }
   return retrieveKnowledge({
     query: input.query,
@@ -226,4 +238,18 @@ export async function indexClinicPublishedKnowledge(input: {
     chunks,
   });
   return { indexed: chunks.length, isPatientRecord: false, isL4: false };
+}
+
+async function embedKnowledgeTexts(
+  provider: KnowledgeEmbeddingProvider,
+  texts: readonly string[],
+): Promise<number[][] | null> {
+  if (texts.length === 0) {
+    return [];
+  }
+  try {
+    return await provider.embed(texts);
+  } catch {
+    return null;
+  }
 }

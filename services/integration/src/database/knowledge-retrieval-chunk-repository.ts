@@ -17,6 +17,7 @@ interface ChunkRow {
   content_sha256: string;
   document_version: string;
   original_source: string;
+  source_kind?: string;
   embedding_json: number[] | null;
   embedding_model: string | null;
   is_patient_record: boolean;
@@ -72,6 +73,7 @@ function mapRow(row: ChunkRow): KnowledgeRetrievalChunk | null {
     contentSha256: row.content_sha256,
     documentVersion: row.document_version,
     originalSource: row.original_source,
+    sourceKind: row.source_kind || "UNKNOWN",
     embedding: Array.isArray(row.embedding_json) ? row.embedding_json : null,
     embeddingModel: row.embedding_model,
     isPatientRecord: false,

@@ -13,6 +13,7 @@ import type {
 import type {
   KnowledgeReviewIdentityRow,
   KnowledgeReviewReleaseRecord,
+  KnowledgeReviewStatus,
 } from "../domain/knowledge-review.js";
 
 export interface KnowledgeReferenceCatalogRepository {
@@ -46,6 +47,7 @@ export interface KnowledgeReferenceCatalogRepository {
     tenantId: string;
     clinicId: string;
     releaseId: string;
+    reviewStatus?: KnowledgeReviewStatus;
   }): Promise<KnowledgeReviewIdentityRow[]>;
   listActiveDatasets(scope: { tenantId: string; clinicId: string }): Promise<
     Array<{

@@ -61,7 +61,7 @@ Integration `importTcmKnowledgeFixtures` / `stage-tcm-knowledge` 再按
 
 WP-2.3 诊所医生审核把已导入的本诊所批次从 `DRAFT` 审核为 `APPROVED` 或 `REJECTED`，再经第二次显式发布把 `APPROVED + STAGED` 标为诊所范围 `ACTIVE`。计划用语 `PUBLISHED` 映射为 0048 `status=ACTIVE` 且 `review_status=APPROVED`。这不是平台公共知识租户，不是 L4，也不写入 `GET /v1/knowledge/sources`。导入者不得审核或发布自己导入的批次；护士与诊所管理员不得审核。SOLO 医生可在审核通过后由同一医师资格主体执行第二次发布。空批次与已有 ACTIVE dataset 冲突失败关闭。迁移 `0049_knowledge_release_review_audit.sql` 仅为审核失败事件补 CHECK；`0050_knowledge_release_review_decision_audit.sql` 增加 `KNOWLEDGE_RELEASE_APPROVED` / `KNOWLEDGE_RELEASE_REJECTED`，均不改写 0048 表结构。
 
-WP-3.1 在同一诊所范围知识参考层提供 L0 混合检索：只读取 `ACTIVE + APPROVED` 身份行，按 Knowledge Profile 域权重与经典展示规则输出 Evidence Pack。embedding 由适配器生成；测试使用确定性哈希向量（`SYNTHETIC_TEST_ONLY`）。Integration 迁移 `0051_knowledge_retrieval_chunk.sql` 以 JSONB 保存诊所范围 identity embedding，以便无 pgvector 的主机仍能迁移；余弦在应用层计算。ivfflat/pgvector 索引留待主机具备扩展后再做加法迁移，不是 OpenSearch/Neo4j。不得把患者语料、病历或身份号码写入检索表或当作训练数据。不得把检索结果标为 L4 用药候选。`GET /v1/knowledge/sources` 仍只返回出处目录，不自动投影 ACTIVE 参考行。
+WP-3.1 在同一诊所范围知识参考层提供 L0 混合检索：只读取 `ACTIVE + APPROVED` 批次中的 **APPROVED 子行**，按 Knowledge Profile 域权重与经典展示规则输出 Evidence Pack。`sourceKind` 必须保留在证据包中；`SYNTHETIC_TEST_ONLY` / 开放来源 / 非 `OFFICIAL` 映射为检索域 `KB-SYNTHETIC-TEST`（权重 0.1），标签为「合成夹具（非官方出处）」或「非官方参考（未核验）」，不得标成药品说明书或药典。embedding 由适配器生成；测试使用确定性哈希向量（`SYNTHETIC_TEST_ONLY`）。提供方失败或查询含患者/证件/手机号时不得外送向量请求，回退关键词或结构化弃答。向量-only 弱相似不得 `ready`。Integration 迁移 `0051_knowledge_retrieval_chunk.sql` 以 JSONB 保存诊所范围 identity embedding，以便无 pgvector 的主机仍能迁移；余弦在应用层计算。ivfflat/pgvector 索引留待主机具备扩展后再做加法迁移，不是 OpenSearch/Neo4j。不得把患者语料、病历或身份号码写入检索表或当作训练数据。不得把检索结果标为 L4 用药候选。`GET /v1/knowledge/sources` 仍只返回出处目录，不自动投影 ACTIVE 参考行。
 
 Integration 迁移 `0048_knowledge_reference_catalog.sql` 增加平台知识参考层：
 

@@ -16,6 +16,7 @@ import type {
 import type {
   KnowledgeReviewIdentityRow,
   KnowledgeReviewReleaseRecord,
+  KnowledgeReviewStatus,
 } from "../domain/knowledge-review.js";
 import type { KnowledgeReferenceCatalogRepository } from "../ports/knowledge-reference-catalog-repository.js";
 import {
@@ -252,6 +253,20 @@ function mapReleaseRow(row: ReleaseRow): KnowledgeReviewReleaseRecord {
     reviewedAt: iso(row.reviewed_at),
     isPatientRecord: false,
   };
+}
+
+export function identityListQuery(scope: {
+  tenantId: string;
+  clinicId: string;
+  releaseId: string;
+  reviewStatus?: KnowledgeReviewStatus;
+}): { filter: string; params: string[] } {
+  const params = [scope.tenantId, scope.clinicId, scope.releaseId];
+  if (!scope.reviewStatus) {
+    return { filter: "", params };
+  }
+  params.push(scope.reviewStatus);
+  return { filter: " AND review_status = $4", params };
 }
 
 async function insertRelease(
@@ -512,47 +527,54 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
     tenantId: string;
     clinicId: string;
     releaseId: string;
+    reviewStatus?: KnowledgeReviewStatus;
   }): Promise<KnowledgeReviewIdentityRow[]> {
+    const { filter, params } = identityListQuery(scope);
     const drugs = await this.sql.query<{
       drug_type: string;
       generic_name: string;
       nedl_code: string | null;
+      review_status: KnowledgeReviewStatus;
     }>(
-      `SELECT drug_type, generic_name, nedl_code FROM knowledge_reference_drug
-        WHERE tenant_id = $1 AND clinic_id = $2 AND release_id = $3`,
-      [scope.tenantId, scope.clinicId, scope.releaseId],
+      `SELECT drug_type, generic_name, nedl_code, review_status FROM knowledge_reference_drug
+        WHERE tenant_id = $1 AND clinic_id = $2 AND release_id = $3${filter}`,
+      params,
     );
     const formulas = await this.sql.query<{
       formula_name: string;
       aliases: string[] | null;
+      review_status: KnowledgeReviewStatus;
     }>(
-      `SELECT formula_name, aliases FROM knowledge_tcm_formula
-        WHERE tenant_id = $1 AND clinic_id = $2 AND release_id = $3`,
-      [scope.tenantId, scope.clinicId, scope.releaseId],
+      `SELECT formula_name, aliases, review_status FROM knowledge_tcm_formula
+        WHERE tenant_id = $1 AND clinic_id = $2 AND release_id = $3${filter}`,
+      params,
     );
     const classics = await this.sql.query<{
       book_title: string;
       chapter_title: string;
+      review_status: KnowledgeReviewStatus;
     }>(
-      `SELECT book_title, chapter_title FROM knowledge_classic_text
-        WHERE tenant_id = $1 AND clinic_id = $2 AND release_id = $3`,
-      [scope.tenantId, scope.clinicId, scope.releaseId],
+      `SELECT book_title, chapter_title, review_status FROM knowledge_classic_text
+        WHERE tenant_id = $1 AND clinic_id = $2 AND release_id = $3${filter}`,
+      params,
     );
     const diagnoses = await this.sql.query<{
       code: string;
       display: string;
+      review_status: KnowledgeReviewStatus;
     }>(
-      `SELECT code, display FROM knowledge_tcm_diagnosis_code
-        WHERE tenant_id = $1 AND clinic_id = $2 AND release_id = $3`,
-      [scope.tenantId, scope.clinicId, scope.releaseId],
+      `SELECT code, display, review_status FROM knowledge_tcm_diagnosis_code
+        WHERE tenant_id = $1 AND clinic_id = $2 AND release_id = $3${filter}`,
+      params,
     );
     const points = await this.sql.query<{
       code: string;
       chinese_name: string;
+      review_status: KnowledgeReviewStatus;
     }>(
-      `SELECT code, chinese_name FROM knowledge_acupoint
-        WHERE tenant_id = $1 AND clinic_id = $2 AND release_id = $3`,
-      [scope.tenantId, scope.clinicId, scope.releaseId],
+      `SELECT code, chinese_name, review_status FROM knowledge_acupoint
+        WHERE tenant_id = $1 AND clinic_id = $2 AND release_id = $3${filter}`,
+      params,
     );
     return [
       ...drugs.rows.map((row) => ({
@@ -560,26 +582,31 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
           row.drug_type === "TCM_HERB" ? ("herb" as const) : ("drug" as const),
         code: row.nedl_code ?? row.generic_name,
         displayName: row.generic_name,
+        reviewStatus: row.review_status,
       })),
       ...formulas.rows.map((row) => ({
         kind: "formula" as const,
         code: row.aliases?.[0] ?? row.formula_name,
         displayName: row.formula_name,
+        reviewStatus: row.review_status,
       })),
       ...classics.rows.map((row) => ({
         kind: "classic" as const,
         code: row.chapter_title,
         displayName: row.book_title,
+        reviewStatus: row.review_status,
       })),
       ...diagnoses.rows.map((row) => ({
         kind: "diagnosis" as const,
         code: row.code,
         displayName: row.display,
+        reviewStatus: row.review_status,
       })),
       ...points.rows.map((row) => ({
         kind: "acupoint" as const,
         code: row.code,
         displayName: row.chinese_name,
+        reviewStatus: row.review_status,
       })),
     ];
   }

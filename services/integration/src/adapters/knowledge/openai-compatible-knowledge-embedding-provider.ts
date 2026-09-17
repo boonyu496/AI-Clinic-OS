@@ -57,7 +57,7 @@ export class OpenAiCompatibleKnowledgeEmbeddingProvider implements KnowledgeEmbe
       });
       if (!response.ok) {
         throw new KnowledgeEmbeddingConfigurationError(
-          "知识向量提供方返回失败，已降级为仅关键词检索。",
+          "知识向量提供方返回失败。",
         );
       }
       const payload = (await response.json()) as {
@@ -71,26 +71,55 @@ export class OpenAiCompatibleKnowledgeEmbeddingProvider implements KnowledgeEmbe
           "知识向量提供方响应无法校验。",
         );
       }
-      return payload.data
-        .slice()
-        .sort((left, right) => (left.index ?? 0) - (right.index ?? 0))
-        .map((row) => {
-          const embedding = row.embedding;
-          if (
-            !Array.isArray(embedding) ||
-            embedding.length !== this.dimension ||
-            embedding.some(
-              (value) => typeof value !== "number" || !Number.isFinite(value),
-            )
-          ) {
-            throw new KnowledgeEmbeddingConfigurationError(
-              "知识向量维度或数值无法校验。",
-            );
-          }
-          return embedding as number[];
-        });
+      return orderValidatedEmbeddings(
+        payload.data,
+        texts.length,
+        this.dimension,
+      );
     } finally {
       clearTimeout(timer);
     }
   }
+}
+
+function orderValidatedEmbeddings(
+  data: Array<{ embedding?: unknown; index?: number }>,
+  expectedLength: number,
+  dimension: number,
+): number[][] {
+  const ordered: Array<number[] | undefined> = Array.from({
+    length: expectedLength,
+  });
+  for (const row of data) {
+    if (
+      typeof row.index !== "number" ||
+      !Number.isInteger(row.index) ||
+      row.index < 0 ||
+      row.index >= expectedLength ||
+      ordered[row.index] !== undefined
+    ) {
+      throw new KnowledgeEmbeddingConfigurationError(
+        "知识向量提供方 index 无法校验。",
+      );
+    }
+    const embedding = row.embedding;
+    if (
+      !Array.isArray(embedding) ||
+      embedding.length !== dimension ||
+      embedding.some(
+        (value) => typeof value !== "number" || !Number.isFinite(value),
+      )
+    ) {
+      throw new KnowledgeEmbeddingConfigurationError(
+        "知识向量维度或数值无法校验。",
+      );
+    }
+    ordered[row.index] = embedding as number[];
+  }
+  if (ordered.some((row) => row === undefined)) {
+    throw new KnowledgeEmbeddingConfigurationError(
+      "知识向量提供方 index 无法校验。",
+    );
+  }
+  return ordered as number[][];
 }

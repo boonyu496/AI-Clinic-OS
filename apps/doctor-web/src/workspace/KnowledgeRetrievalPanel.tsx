@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   searchClinicKnowledge,
   type KnowledgeSearchView,
@@ -10,22 +10,40 @@ export function KnowledgeRetrievalPanel() {
   const [result, setResult] = useState<KnowledgeSearchView>();
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
+  const searchSeq = useRef(0);
+
+  function clearCurrentResults() {
+    setResult(undefined);
+    setError(undefined);
+  }
 
   async function search() {
     const trimmed = query.trim();
+    const seq = (searchSeq.current += 1);
     if (!trimmed) {
+      setResult(undefined);
       setError("请输入检索词。系统不会编造知识出处。");
       return;
     }
     setBusy(true);
+    setResult(undefined);
+    setError(undefined);
     try {
       const next = await searchClinicKnowledge(trimmed);
+      if (seq !== searchSeq.current) {
+        return;
+      }
       setResult(next);
-      setError(undefined);
     } catch (requestError) {
+      if (seq !== searchSeq.current) {
+        return;
+      }
+      setResult(undefined);
       setError(errorMessage(requestError));
     } finally {
-      setBusy(false);
+      if (seq === searchSeq.current) {
+        setBusy(false);
+      }
     }
   }
 
@@ -42,7 +60,10 @@ export function KnowledgeRetrievalPanel() {
           检索词
           <input
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              clearCurrentResults();
+            }}
             disabled={busy}
           />
         </label>{" "}

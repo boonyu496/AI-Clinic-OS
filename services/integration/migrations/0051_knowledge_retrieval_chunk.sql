@@ -54,7 +54,8 @@ CREATE TABLE knowledge_retrieval_chunk (
       'KB-TCM-OFFICIAL',
       'KB-TCM-CLASSICS',
       'KB-TCM-SCHOOL',
-      'KB-CLINIC-INTERNAL'
+      'KB-CLINIC-INTERNAL',
+      'KB-SYNTHETIC-TEST'
     )),
   CONSTRAINT knowledge_retrieval_chunk_release_fk
     FOREIGN KEY (release_id, tenant_id, clinic_id)

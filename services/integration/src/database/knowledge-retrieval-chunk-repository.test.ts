@@ -23,6 +23,7 @@ const chunk: KnowledgeRetrievalChunk = {
   contentSha256: "a".repeat(64),
   documentVersion: "wp21-v1",
   originalSource: "synthetic",
+  sourceKind: "SYNTHETIC_TEST_ONLY",
   embedding: [0.1, 0.2],
   embeddingModel: "synthetic-hash-v1",
   isPatientRecord: false,
