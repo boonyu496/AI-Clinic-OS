@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 import uuid
+from contextlib import contextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,6 +62,33 @@ def four_marker_foreign_bytes() -> bytes:
         ensure_ascii=False,
         separators=(",", ":"),
     ).encode("utf-8")
+
+
+def unlisted_shaped_foreign_bytes() -> bytes:
+    payload = canonical_generated_payload("私人备注药", "SYN-UNLISTED")
+    payload["privateNote"] = "do-not-touch"
+    payload["items"][0]["ownerNote"] = "KEEP"
+    return json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode(
+        "utf-8"
+    )
+
+
+@contextmanager
+def isolated_default_output(contents: bytes | None = None):
+    default = ROOT / "data" / "processed" / "western-reference-draft.json"
+    default.parent.mkdir(parents=True, exist_ok=True)
+    backup = default.read_bytes() if default.is_file() else None
+    try:
+        if contents is None:
+            default.unlink(missing_ok=True)
+        else:
+            default.write_bytes(contents)
+        yield default
+    finally:
+        if backup is None:
+            default.unlink(missing_ok=True)
+        else:
+            default.write_bytes(backup)
 
 
 class IngestionScaffoldTests(unittest.TestCase):
@@ -147,10 +175,8 @@ class IngestionScaffoldTests(unittest.TestCase):
     def test_western_live_flags_are_refused(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             generated = Path(tmp) / "out.json"
-            generated.write_text(
-                json.dumps(canonical_generated_payload()),
-                encoding="utf-8",
-            )
+            original = json.dumps(canonical_generated_payload()).encode("utf-8")
+            generated.write_bytes(original)
             foreign = Path(tmp) / "notes.json"
             foreign.write_text(json.dumps({"notes": "keep"}), encoding="utf-8")
             for flag in ("--live-nedl-pdf", "--live-nmpa", "--clone-yuanyanyao"):
@@ -167,11 +193,7 @@ class IngestionScaffoldTests(unittest.TestCase):
                 )
                 self.assertEqual(completed.returncode, 2, flag)
                 self.assertIn("Refusing live", completed.stderr)
-                self.assertFalse(generated.exists(), flag)
-                generated.write_text(
-                    json.dumps(canonical_generated_payload()),
-                    encoding="utf-8",
-                )
+                self.assertEqual(generated.read_bytes(), original, flag)
             completed = subprocess.run(
                 [
                     sys.executable,
@@ -592,13 +614,11 @@ class IngestionScaffoldTests(unittest.TestCase):
                 self.assertEqual(completed.returncode, 2, extra)
                 self.assertEqual(output.read_bytes(), original, extra)
 
-    def test_western_success_replaces_canonical_generated_artifact(self) -> None:
+    def test_western_success_refuses_existing_custom_output(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "out.json"
-            output.write_text(
-                json.dumps(canonical_generated_payload()),
-                encoding="utf-8",
-            )
+            original = json.dumps(canonical_generated_payload()).encode("utf-8")
+            output.write_bytes(original)
             completed = subprocess.run(
                 [
                     sys.executable,
@@ -606,14 +626,126 @@ class IngestionScaffoldTests(unittest.TestCase):
                     "--output",
                     str(output),
                 ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(completed.returncode, 2)
+            self.assertIn("KNOWLEDGE_ROW_INVALID", completed.stderr)
+            self.assertEqual(output.read_bytes(), original)
+
+    def test_western_custom_unlisted_shaped_file_keeps_original_bytes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "private-notes.json"
+            original = unlisted_shaped_foreign_bytes()
+            herb = Path(tmp) / "nedl.json"
+            herb.write_text(
+                json.dumps(
+                    {
+                        "licenseKind": "SYNTHETIC_TEST_ONLY",
+                        "datasetId": "nedl-2026-synthetic",
+                        "items": [
+                            {
+                                "nedlCode": "SYN-H",
+                                "genericName": "合成示范饮片",
+                                "drugType": "TCM_HERB",
+                            }
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            bad_json = Path(tmp) / "bad.json"
+            bad_json.write_text("{not-json", encoding="utf-8")
+            missing = Path(tmp) / "missing.json"
+            cases = [
+                [],
+                ["--live-nmpa"],
+                ["--nedl", str(herb)],
+                ["--nedl", str(bad_json)],
+                ["--nedl", str(missing)],
+            ]
+            for extra in cases:
+                output.write_bytes(original)
+                completed = subprocess.run(
+                    [
+                        sys.executable,
+                        str(SCRIPTS / "import_western_reference.py"),
+                        *extra,
+                        "--output",
+                        str(output),
+                    ],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(completed.returncode, 2, extra)
+                self.assertEqual(output.read_bytes(), original, extra)
+
+    def test_western_default_output_replaces_canonical_generated_artifact(self) -> None:
+        original = json.dumps(canonical_generated_payload()).encode("utf-8")
+        with isolated_default_output(original) as default:
+            completed = subprocess.run(
+                [sys.executable, str(SCRIPTS / "import_western_reference.py")],
                 check=True,
                 capture_output=True,
                 text=True,
             )
-            payload = json.loads(output.read_text(encoding="utf-8"))
+            payload = json.loads(default.read_text(encoding="utf-8"))
             names = {item["genericName"] for item in payload["items"]}
             self.assertEqual(names, {"合成示范西药", "合成示范中成药"})
             self.assertIn("wrote", completed.stdout)
+
+    def test_western_default_output_discards_canonical_on_live_flag(self) -> None:
+        original = json.dumps(canonical_generated_payload()).encode("utf-8")
+        with isolated_default_output(original) as default:
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "import_western_reference.py"),
+                    "--live-nmpa",
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(completed.returncode, 2)
+            self.assertIn("Refusing live", completed.stderr)
+            self.assertFalse(default.exists())
+
+    def test_western_default_output_discards_canonical_on_fixture_failure(self) -> None:
+        original = json.dumps(canonical_generated_payload()).encode("utf-8")
+        with tempfile.TemporaryDirectory() as tmp:
+            herb = Path(tmp) / "nedl.json"
+            herb.write_text(
+                json.dumps(
+                    {
+                        "licenseKind": "SYNTHETIC_TEST_ONLY",
+                        "datasetId": "nedl-2026-synthetic",
+                        "items": [
+                            {
+                                "nedlCode": "SYN-H",
+                                "genericName": "合成示范饮片",
+                                "drugType": "TCM_HERB",
+                            }
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            with isolated_default_output(original) as default:
+                completed = subprocess.run(
+                    [
+                        sys.executable,
+                        str(SCRIPTS / "import_western_reference.py"),
+                        "--nedl",
+                        str(herb),
+                    ],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(completed.returncode, 2)
+                self.assertIn("KNOWLEDGE_TCM_HERB_NOT_IN_WP21", completed.stderr)
+                self.assertFalse(default.exists())
 
     def test_western_duplicate_nedl_code_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -695,7 +827,11 @@ class IngestionScaffoldTests(unittest.TestCase):
                 text=True,
             )
             self.assertEqual(herb_fail.returncode, 2)
-            self.assertFalse(generated.exists())
+            self.assertTrue(generated.exists())
+            self.assertEqual(
+                json.loads(generated.read_text(encoding="utf-8"))["items"][0]["nedlCode"],
+                "SYN-STALE",
+            )
             foreign_fail = subprocess.run(
                 [
                     sys.executable,
@@ -726,7 +862,7 @@ class IngestionScaffoldTests(unittest.TestCase):
                 text=True,
             )
             self.assertEqual(decode_fail.returncode, 2)
-            self.assertFalse(generated.exists())
+            self.assertTrue(generated.exists())
             generated.write_text(json.dumps(marker), encoding="utf-8")
             missing_fail = subprocess.run(
                 [
@@ -741,7 +877,7 @@ class IngestionScaffoldTests(unittest.TestCase):
                 text=True,
             )
             self.assertEqual(missing_fail.returncode, 2)
-            self.assertFalse(generated.exists())
+            self.assertTrue(generated.exists())
             missing_foreign = subprocess.run(
                 [
                     sys.executable,

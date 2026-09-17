@@ -373,16 +373,29 @@ def is_confirmed_generated_artifact(path: Path) -> bool:
     return is_canonical_generated_payload(payload)
 
 
+def is_default_controlled_output(path: Path) -> bool:
+    try:
+        return path.resolve() == DEFAULT_OUTPUT.resolve()
+    except OSError:
+        return False
+
+
+def may_replace_or_discard_output(path: Path) -> bool:
+    if not is_default_controlled_output(path):
+        return False
+    return is_confirmed_generated_artifact(path)
+
+
 def discard_stale_generated_output(path: Path) -> None:
-    if is_confirmed_generated_artifact(path):
+    if may_replace_or_discard_output(path):
         path.unlink()
 
 
 def write_payload_atomically(path: Path, payload: dict) -> None:
-    if path.exists() and not is_confirmed_generated_artifact(path):
+    if path.exists() and not may_replace_or_discard_output(path):
         raise MergeError(
             "KNOWLEDGE_ROW_INVALID",
-            f"refusing to overwrite non-generated output {path}",
+            f"refusing to overwrite existing output {path}",
         )
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp_name = tempfile.mkstemp(
