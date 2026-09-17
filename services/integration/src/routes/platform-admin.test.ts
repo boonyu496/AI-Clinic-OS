@@ -5,6 +5,8 @@ import type { AuthenticatedPrincipal } from "../domain/authorization.js";
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
 import { InMemoryPlatformClinicRegistry } from "../adapters/construction/in-memory-platform-clinic-registry.js";
+import { InMemoryDiagnosisCodeCatalogRepository } from "../adapters/construction/in-memory-diagnosis-code-catalog-repository.js";
+import { buildSyntheticNhcIcd10Workbook } from "../adapters/diagnosis-code-catalog/nhc-icd10-clinical-workbook.js";
 
 const apps: ReturnType<typeof buildApp>[] = [];
 const wrappingKeyHex = "a".repeat(64);
@@ -459,5 +461,135 @@ describe("Platform Admin provider secrets", () => {
       status: "ACTIVE",
       binding: { provenance: "PLATFORM_VERIFIED" },
     });
+  });
+});
+
+describe("Platform Admin diagnosis code catalog", () => {
+  it("imports a staged workbook, activates it, and supersedes the previous active release", async () => {
+    const catalog = new InMemoryDiagnosisCodeCatalogRepository();
+    const app = buildApp({
+      principalResolver: resolverFor(platformAdminPrincipal()),
+      diagnosisCodeCatalogRepository: catalog,
+    });
+    apps.push(app);
+
+    const first = await app.inject({
+      method: "POST",
+      url: "/v1/platform-admin/diagnosis-code-releases",
+      headers,
+      payload: {
+        sourceFilename: "synthetic-a.xlsx",
+        workbookBase64: buildSyntheticNhcIcd10Workbook([
+          { code: "M10.900", display: "痛风" },
+        ]).toString("base64"),
+      },
+    });
+    expect(first.statusCode).toBe(200);
+    const firstId = first.json().data.release.id as string;
+    const activated = await app.inject({
+      method: "POST",
+      url: `/v1/platform-admin/diagnosis-code-releases/${firstId}/activate`,
+      headers,
+    });
+    expect(activated.statusCode).toBe(200);
+    expect(activated.json().data.release.status).toBe("ACTIVE");
+
+    const second = await app.inject({
+      method: "POST",
+      url: "/v1/platform-admin/diagnosis-code-releases",
+      headers,
+      payload: {
+        sourceFilename: "synthetic-b.xlsx",
+        versionLabel: "2.0-2022-summary-b",
+        workbookBase64: buildSyntheticNhcIcd10Workbook([
+          { code: "I25.103", display: "冠状动脉粥样硬化性心脏病" },
+        ]).toString("base64"),
+      },
+    });
+    const secondId = second.json().data.release.id as string;
+    const next = await app.inject({
+      method: "POST",
+      url: `/v1/platform-admin/diagnosis-code-releases/${secondId}/activate`,
+      headers,
+    });
+    expect(next.statusCode).toBe(200);
+    const listed = await app.inject({
+      method: "GET",
+      url: "/v1/platform-admin/diagnosis-code-releases",
+      headers,
+    });
+    const releases = listed.json().data.releases as Array<{
+      id: string;
+      status: string;
+    }>;
+    expect(releases.find((row) => row.id === firstId)?.status).toBe(
+      "SUPERSEDED",
+    );
+    expect(releases.find((row) => row.id === secondId)?.status).toBe("ACTIVE");
+    expect(
+      catalog.audit.map((event) => event.eventType),
+    ).toContain("DIAGNOSIS_CODE_RELEASE_SUPERSEDED");
+
+    const doctorApp = buildApp({
+      principalResolver: resolverFor({
+        id: "doctor-1",
+        roleAssignments: [
+          {
+            role: "DOCTOR",
+            tenantId: "tenant-a",
+            clinicId: "clinic-a",
+            active: true,
+          },
+        ],
+        clinicMemberships: [
+          { tenantId: "tenant-a", clinicId: "clinic-a", active: true },
+        ],
+        clinicalQualifications: [
+          {
+            type: "PHYSICIAN",
+            tenantId: "tenant-a",
+            clinicId: "clinic-a",
+            active: true,
+          },
+        ],
+      }),
+      diagnosisCodeCatalogRepository: catalog,
+    });
+    apps.push(doctorApp);
+    const heart = await doctorApp.inject({
+      method: "GET",
+      url: "/v1/diagnosis-codes?q=" + encodeURIComponent("心脏病"),
+      headers,
+    });
+    expect(
+      heart.json().data.catalog.items.map((item: { code: string }) => item.code),
+    ).toEqual(["I25.103"]);
+    const gout = await doctorApp.inject({
+      method: "GET",
+      url: "/v1/diagnosis-codes?q=" + encodeURIComponent("痛风"),
+      headers,
+    });
+    expect(gout.json().data.catalog.items).toEqual([]);
+  });
+
+  it("rejects clinic admin from importing a diagnosis codebook", async () => {
+    const scope = { tenantId: "tenant-a", clinicId: "clinic-a" };
+    const app = buildApp({
+      principalResolver: resolverFor({
+        id: "clinic-admin-1",
+        roleAssignments: [{ role: "CLINIC_ADMIN", ...scope, active: true }],
+        clinicMemberships: [{ ...scope, active: true }],
+        clinicalQualifications: [],
+      }),
+      diagnosisCodeCatalogRepository:
+        new InMemoryDiagnosisCodeCatalogRepository(),
+    });
+    apps.push(app);
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/platform-admin/diagnosis-code-releases",
+      headers,
+    });
+    expect(response.statusCode).toBe(403);
   });
 });

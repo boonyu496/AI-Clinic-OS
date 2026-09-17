@@ -4,6 +4,8 @@ import {
   CAPTURE_MAX_ACTIVE_MS,
   captureDeviceState,
   captureStateForAcknowledgement,
+  isValidCaptureAcknowledgement,
+  presentCaptureDevice,
   validateCaptureChunk,
   validateCaptureProgress,
   validateCompleteCapture,
@@ -20,11 +22,31 @@ describe("clinical scribe capture domain", () => {
     ).toBe("OFFLINE");
   });
 
+  it("does not expose a patient dock on an offline device", () => {
+    expect(
+      presentCaptureDevice({
+        id: "device-1",
+        storedState: "READY",
+        lastHeartbeatAt: "2026-09-16T00:00:00.000Z",
+        now: new Date("2026-09-16T00:00:10.000Z"),
+        activeEncounterId: "encounter-a",
+        activePatientLabel: "患者甲",
+      }),
+    ).toEqual({
+      id: "device-1",
+      state: "OFFLINE",
+      lastHeartbeatAt: "2026-09-16T00:00:00.000Z",
+      observedAt: "2026-09-16T00:00:10.000Z",
+    });
+  });
+
   it("accepts only command-compatible acknowledgements", () => {
     expect(captureStateForAcknowledgement("START", "RECORDING")).toBe(
       "RECORDING",
     );
     expect(() => captureStateForAcknowledgement("START", "PAUSED")).toThrow();
+    expect(isValidCaptureAcknowledgement("STOP", "RECORDING")).toBe(false);
+    expect(isValidCaptureAcknowledgement("STOP", "UPLOADING")).toBe(true);
   });
 
   it("rejects duration rollback and the thirty minute limit", () => {

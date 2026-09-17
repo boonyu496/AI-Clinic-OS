@@ -84,6 +84,7 @@ export function DoctorWorkspaceView({
         key={activeVisit.encounter.id}
         onLeaveVisit={onLeaveVisit}
         onOpenQuickVisit={onOpenQuickVisit}
+        onSelectPatient={onResumeVisit}
         {...(operatorLabel ? { operatorLabel } : {})}
       />
     );
@@ -96,6 +97,7 @@ export function DoctorWorkspaceView({
         key={activeVisit.encounter.id}
         onLeaveVisit={onLeaveVisit}
         onOpenQuickVisit={onOpenQuickVisit}
+        onSelectPatient={onResumeVisit}
         {...(operatorLabel ? { operatorLabel } : {})}
       />
     );

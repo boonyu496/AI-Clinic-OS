@@ -12,6 +12,7 @@ import type {
   AllergyRecordInput,
   AllergyVerificationInput,
   ClinicalActor,
+  ConditionVoidInput,
   VitalSignCorrectionInput,
   VitalSignInput,
 } from "../domain/clinical-records.js";
@@ -343,6 +344,127 @@ export class ClinicalRecordApplicationService {
           },
           idempotencyReference: intent.idempotencyReference,
         }),
+    );
+  }
+
+  async voidCondition(input: {
+    context: RequestContext;
+    encounterId: string;
+    conditionId: string;
+    expectedVersion: string;
+    actor: ClinicalActor;
+    correlationId: string;
+    idempotencyKey: string;
+    correction: ConditionVoidInput;
+  }): Promise<ConditionDto> {
+    if (input.actor.role !== "DOCTOR") {
+      throw new AppError(
+        403,
+        "PERMISSION_DENIED",
+        "只有具备医师资格的医生可以撤销已签署诊断。",
+        false,
+      );
+    }
+    const encounter = await this.dependencies.gateway.assertEncounterScope(
+      input.context,
+      input.encounterId,
+    );
+    const current = await this.dependencies.gateway.readCondition(
+      input.context,
+      encounter.patientId,
+      input.conditionId,
+    );
+    if (current.encounterId !== input.encounterId) {
+      throw new AppError(
+        404,
+        "CLINICAL_RESOURCE_NOT_FOUND",
+        "未找到当前接诊范围内的诊断记录。",
+        false,
+      );
+    }
+    if (current.verificationStatus === "entered-in-error") {
+      throw new AppError(
+        409,
+        "CLINICAL_STATE_CONFLICT",
+        "该诊断已作废，不能再次撤销。",
+        false,
+      );
+    }
+    if (
+      current.verificationStatus !== "confirmed" ||
+      current.clinicalStatus !== "active"
+    ) {
+      throw new AppError(
+        409,
+        "CLINICAL_STATE_CONFLICT",
+        "只能撤销本接诊已确认的正式诊断。",
+        false,
+      );
+    }
+    if (current.version !== input.expectedVersion) {
+      throw new AppError(
+        409,
+        "CLINICAL_VERSION_CONFLICT",
+        "诊断记录已被更新，请刷新后再处理。",
+        false,
+      );
+    }
+
+    const previousVersion = current.version;
+    const previousResourceHash = sha256(JSON.stringify(current));
+    const reasonCode = input.correction.reasonCode;
+    const reasonTextHash = input.correction.reasonText
+      ? sha256(input.correction.reasonText)
+      : undefined;
+    const operation: ClinicalWriteOperation = "CONDITION_VOID";
+    const intent = await this.beginWrite({
+      context: input.context,
+      operation,
+      patientId: encounter.patientId,
+      encounterId: input.encounterId,
+      actor: input.actor,
+      correlationId: input.correlationId,
+      idempotencyKey: input.idempotencyKey,
+      previousVersion,
+      previousResourceHash,
+      reasonCode,
+      ...(reasonTextHash ? { reasonTextHash } : {}),
+      payload: {
+        conditionId: input.conditionId,
+        expectedVersion: input.expectedVersion,
+        correction: input.correction,
+      },
+    });
+    if (intent.status === "SUCCEEDED") {
+      return this.readSuccessfulConditionReplay(
+        input.context,
+        encounter.patientId,
+        intent,
+      );
+    }
+    ensureFreshIntent(intent);
+
+    return this.executeWrite(
+      intent,
+      input.correlationId,
+      "CONDITION_VOIDED",
+      () =>
+        this.dependencies.gateway.voidCondition({
+          context: input.context,
+          patientId: encounter.patientId,
+          encounterId: input.encounterId,
+          conditionId: input.conditionId,
+          actor: input.actor,
+          correction: input.correction,
+          idempotencyReference: intent.idempotencyReference,
+          expectedVersion: input.expectedVersion,
+        }),
+      {
+        previousVersion,
+        previousResourceHash,
+        reasonCode,
+        ...(reasonTextHash ? { reasonTextHash } : {}),
+      },
     );
   }
 
@@ -790,7 +912,8 @@ export class ClinicalRecordApplicationService {
           eventType === "VITAL_SIGN_RECORDED" ||
           eventType === "VITAL_SIGN_CORRECTED"
             ? "Observation"
-            : eventType === "CONDITION_CONFIRMED"
+            : eventType === "CONDITION_CONFIRMED" ||
+                eventType === "CONDITION_VOIDED"
               ? "Condition"
               : "AllergyIntolerance",
         resourceId: result.id,
@@ -842,6 +965,19 @@ export class ClinicalRecordApplicationService {
   ) {
     if (!intent.resourceId) throw outcomeUnknown();
     return this.dependencies.gateway.readAllergy(
+      context,
+      patientId,
+      intent.resourceId,
+    );
+  }
+
+  private readSuccessfulConditionReplay(
+    context: RequestContext,
+    patientId: string,
+    intent: ClinicalWriteIntent,
+  ) {
+    if (!intent.resourceId) throw outcomeUnknown();
+    return this.dependencies.gateway.readCondition(
       context,
       patientId,
       intent.resourceId,

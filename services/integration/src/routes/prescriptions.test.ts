@@ -201,6 +201,8 @@ function recordGateway(
     listAllergies: vi.fn().mockResolvedValue([]),
     listConditions: vi.fn().mockResolvedValue([]),
     createCondition: vi.fn(),
+    readCondition: vi.fn(),
+    voidCondition: vi.fn(),
     readAllergy: vi.fn(),
     createAllergy: vi.fn(),
     verifyAllergy: vi.fn(),

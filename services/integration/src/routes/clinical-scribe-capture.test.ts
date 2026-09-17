@@ -131,6 +131,14 @@ describe("ACI-0226 remote clinical scribe capture", () => {
     });
     expect(armed.statusCode).toBe(200);
     expect(armed.json().data.device.state).toBe("READY");
+    const current = await app.inject({
+      method: "GET",
+      url: "/v1/clinical-scribe/capture-devices/current",
+      headers,
+    });
+    expect(current.statusCode).toBe(200);
+    expect(current.headers["cache-control"]).toBe("no-store");
+    expect(current.json().data.device.state).toBe("READY");
 
     const started = await app.inject({
       method: "POST",
@@ -226,6 +234,31 @@ describe("ACI-0226 remote clinical scribe capture", () => {
       payload: { action: "STOP", expectedVersion: session.version },
     });
     expect(stopped.statusCode).toBe(200);
+    const pendingStop = await app.inject({
+      method: "POST",
+      url: `/v1/clinical-scribe/capture-devices/${deviceId}/heartbeat`,
+      headers,
+    });
+    expect(pendingStop.statusCode).toBe(200);
+    expect(pendingStop.json().data.run.command).toMatchObject({
+      action: "STOP",
+    });
+    const staleRecordingAck = await app.inject({
+      method: "POST",
+      url: `/v1/clinical-scribe/capture-devices/${deviceId}/heartbeat`,
+      headers,
+      payload: {
+        acknowledgement: {
+          commandVersion: 2,
+          state: "RECORDING",
+          activeRecordingMs: 1_000,
+        },
+      },
+    });
+    expect(staleRecordingAck.statusCode).toBe(200);
+    expect(staleRecordingAck.json().data.run.command).toMatchObject({
+      action: "STOP",
+    });
     const stopAck = await app.inject({
       method: "POST",
       url: `/v1/clinical-scribe/capture-devices/${deviceId}/heartbeat`,

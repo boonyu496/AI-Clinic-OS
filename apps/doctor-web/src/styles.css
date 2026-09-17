@@ -888,6 +888,30 @@ h2 {
   padding: var(--clinic-space-3);
 }
 
+/* 当前草稿版本微状态提示（字号缩小，弱化视觉占用） */
+.v4-draft-version-status {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 6px !important;
+  color: #64748b !important;
+  font-size: calc(11px * var(--font-scale)) !important;
+  line-height: 1.4 !important;
+  padding: 4px 10px !important;
+  margin-top: 8px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+.v4-draft-version-dot {
+  display: inline-block !important;
+  color: #10b981 !important;
+  font-size: calc(9px * var(--font-scale)) !important;
+  line-height: 1 !important;
+}
+
 .doctor-workspace {
   display: grid;
   gap: var(--clinic-space-4);
@@ -3373,6 +3397,32 @@ h2 {
   color: var(--clinic-color-text-secondary);
 }
 
+.clinic-admin-form {
+  display: grid;
+  gap: var(--clinic-space-3);
+  max-width: 32rem;
+}
+
+.clinic-admin-form label {
+  display: grid;
+  gap: var(--clinic-space-1);
+}
+
+.platform-diagnosis-releases {
+  display: grid;
+  gap: var(--clinic-space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.platform-diagnosis-releases li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--clinic-space-3);
+  justify-content: space-between;
+}
+
 .font-scale-control--compact .font-scale-control__current,
 .font-scale-control--compact .font-scale-control__shortcut-hint {
   position: absolute;
@@ -5580,6 +5630,62 @@ button.drug-subnav__item {
   color: #1e293b;
 }
 
+.v4-dx-hint {
+  margin: 4px 0 0;
+  color: #64748b;
+  font-size: calc(12px * var(--font-scale));
+  font-weight: 500;
+}
+
+.v4-dx-void {
+  border: 1px solid #94a3b8;
+  background: #ffffff;
+  color: #334155;
+  border-radius: 999px;
+  padding: 2px 8px;
+  cursor: pointer;
+  font-size: calc(12px * var(--font-scale));
+}
+
+.v4-dx-void:hover,
+.v4-dx-void:focus-visible {
+  border-color: #0f766e;
+  color: #0f766e;
+}
+
+.v4-dx-suggestions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 8;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  max-height: 220px;
+  overflow: auto;
+}
+
+.v4-dx-suggestions button {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #1e293b;
+}
+
+.v4-dx-suggestions button[aria-selected="true"],
+.v4-dx-suggestions button:hover {
+  background: #f0fdf4;
+}
+
 .v4-dx-chips {
   display: flex;
   flex-wrap: wrap;
@@ -5602,7 +5708,6 @@ button.drug-subnav__item {
 }
 
 .v4-dx-form,
-.v4-dx-custom,
 .v4-dx-mode {
   display: flex;
   flex-wrap: wrap;
@@ -5610,8 +5715,7 @@ button.drug-subnav__item {
   align-items: end;
 }
 
-.v4-dx-search,
-.v4-dx-custom label {
+.v4-dx-search {
   display: flex;
   flex: 1 1 220px;
   flex-direction: column;
@@ -5620,14 +5724,77 @@ button.drug-subnav__item {
   color: #475569;
 }
 
-.v4-dx-search select,
-.v4-dx-custom input {
+.v4-dx-search select {
   min-height: var(--clinic-touch-min);
   padding: 0 10px;
   border: 1.5px solid #e2e8f0;
   border-radius: 8px;
   background: #ffffff;
   font: inherit;
+}
+
+/* 目录未命中手填区域 (上下结构，告别挤在左侧的排版问题) */
+.v4-dx-custom {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  padding: 12px 14px !important;
+  margin-top: 6px !important;
+}
+
+.v4-dx-custom-banner {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.v4-dx-custom-banner .v4-dx-hint {
+  margin: 0 !important;
+  color: #475569 !important;
+  font-size: calc(12px * var(--font-scale)) !important;
+  line-height: 1.4 !important;
+}
+
+.v4-dx-custom-fields {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+@media (max-width: 640px) {
+  .v4-dx-custom-fields {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.v4-dx-custom-fields label {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  font-size: calc(12px * var(--font-scale)) !important;
+  font-weight: 600 !important;
+  color: #334155 !important;
+}
+
+.v4-dx-custom-fields input {
+  min-height: calc(36px * var(--font-scale)) !important;
+  padding: 0 10px !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 6px !important;
+  background: #ffffff !important;
+  font: inherit !important;
+  font-size: calc(13px * var(--font-scale)) !important;
+  color: #1e293b !important;
+  transition: all 0.2s ease !important;
+}
+
+.v4-dx-custom-fields input:focus {
+  outline: none !important;
+  border-color: #0f766e !important;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15) !important;
 }
 
 .v4-rx-card {
@@ -6285,7 +6452,299 @@ button.drug-subnav__item {
   padding: 4px 0;
 }
 
-/* 2. 本次就诊临床诊断 (ICD-10 自动编码) - 单行黄金排版 */
+/* 2. 本次就诊临床诊断 (ICD-10 自动编码) - 自适应候选网格 (支持 1~4 条) */
+.v4-dx-candidates {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 6px;
+}
+
+.v4-dx-suggest {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1.5px solid #0f766e;
+  color: #0f766e;
+  border-radius: 8px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-size: calc(13px * var(--font-scale));
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(15, 118, 110, 0.08);
+  transition: all 0.2s ease;
+}
+
+.v4-dx-suggest:hover:not(:disabled) {
+  background: #f0fdfa;
+  border-color: #0d9488;
+  box-shadow: 0 2px 6px rgba(15, 118, 110, 0.15);
+}
+
+.v4-dx-suggest:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #94a3b8;
+}
+
+/* 候选卡片网格容器：紧凑流式自适应 (支持 1~4 条) */
+.v4-dx-candidate-chips,
+.v4-dx-candidate-grid {
+  display: grid !important;
+  gap: 8px !important;
+  margin: 4px 0 2px !important;
+  padding: 0 !important;
+  list-style: none !important;
+  align-items: stretch !important;
+}
+
+/* 数量驱动的网格列数自适应 */
+.v4-dx-candidate-grid[data-count="1"] {
+  grid-template-columns: minmax(0, 520px) !important;
+}
+
+.v4-dx-candidate-grid[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+.v4-dx-candidate-grid[data-count="3"] {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+}
+
+.v4-dx-candidate-grid[data-count="4"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+@media (min-width: 1440px) {
+  .v4-dx-candidate-grid[data-count="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 860px) {
+  .v4-dx-candidate-grid[data-count="2"],
+  .v4-dx-candidate-grid[data-count="3"],
+  .v4-dx-candidate-grid[data-count="4"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.v4-dx-candidate-grid > li {
+  display: flex !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 极简紧凑两行卡片 (高度缩减 50%+) */
+.v4-dx-candidate-card {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  text-align: left !important;
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 8px !important;
+  padding: 6px 10px !important;
+  cursor: pointer !important;
+  font-size: calc(12px * var(--font-scale)) !important;
+  color: #1e293b !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-sizing: border-box !important;
+  min-height: calc(48px * var(--font-scale)) !important;
+}
+
+/* 目录匹配卡片：左侧墨绿点缀与细腻边框 */
+.v4-dx-candidate-card--bound {
+  border-left: 3.5px solid #0f766e !important;
+  background: #ffffff !important;
+}
+
+.v4-dx-candidate-card--bound:hover,
+.v4-dx-candidate-card--bound:focus-visible {
+  border-color: #0f766e !important;
+  border-left-color: #0d9488 !important;
+  background: #f0fdf9 !important;
+  box-shadow: 0 3px 8px rgba(15, 118, 110, 0.12) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* 目录未匹配卡片：左侧暖橙点缀 */
+.v4-dx-candidate-card--unbound {
+  border-left: 3.5px solid #f59e0b !important;
+  background: #fffdfa !important;
+}
+
+.v4-dx-candidate-card--unbound:hover,
+.v4-dx-candidate-card--unbound:focus-visible {
+  border-color: #f59e0b !important;
+  border-left-color: #d97706 !important;
+  background: #fffbeb !important;
+  box-shadow: 0 3px 8px rgba(245, 158, 11, 0.12) !important;
+  transform: translateY(-1px) !important;
+}
+
+.v4-dx-candidate-card:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.25) !important;
+}
+
+/* 第一行：标题群组与编码 Badge */
+.v4-dx-card-toprow {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  min-height: calc(20px * var(--font-scale)) !important;
+}
+
+.v4-dx-card-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+}
+
+.v4-dx-card-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  flex-shrink: 0 !important;
+}
+
+/* 来源药贴：主诉(冰蓝) vs 查体(薰衣草紫) */
+.v4-dx-source-tag {
+  flex-shrink: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 1px 5px !important;
+  border-radius: 4px !important;
+  font-size: calc(10.5px * var(--font-scale)) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+}
+
+.v4-dx-source-tag--subjective {
+  background: #eff6ff !important;
+  border: 1px solid #bfdbfe !important;
+  color: #1d4ed8 !important;
+}
+
+.v4-dx-source-tag--objective {
+  background: #f5f3ff !important;
+  border: 1px solid #ddd6fe !important;
+  color: #6d28d9 !important;
+}
+
+.v4-dx-source-tag--unknown {
+  background: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #475569 !important;
+}
+
+.v4-dx-card-title {
+  font-size: calc(13px * var(--font-scale)) !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  line-height: 1.3 !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+
+/* 临床编码徽标：精致高对比度 Monospace */
+.v4-dx-code-badge {
+  flex-shrink: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 1px 6px !important;
+  border-radius: 4px !important;
+  background: #ecfdf5 !important;
+  border: 1px solid #6ee7b7 !important;
+  color: #065f46 !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  font-size: calc(11px * var(--font-scale)) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.3 !important;
+}
+
+.v4-dx-unbound-badge {
+  flex-shrink: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 1px 6px !important;
+  border-radius: 4px !important;
+  background: #fffbeb !important;
+  border: 1px solid #fde68a !important;
+  color: #b45309 !important;
+  font-size: calc(10.5px * var(--font-scale)) !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+}
+
+.v4-dx-action-arrow {
+  font-size: calc(12px * var(--font-scale)) !important;
+  color: #94a3b8 !important;
+  transition: color 0.15s ease, transform 0.15s ease !important;
+}
+
+.v4-dx-candidate-card:hover .v4-dx-action-arrow {
+  color: #0f766e !important;
+  transform: translateX(1px) !important;
+}
+
+/* 第二行：依据引述与状态 */
+.v4-dx-card-botrow {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  min-height: calc(16px * var(--font-scale)) !important;
+  line-height: 1.3 !important;
+}
+
+.v4-dx-evidence-quote {
+  flex: 1 !important;
+  color: #64748b !important;
+  font-size: calc(11.5px * var(--font-scale)) !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+
+.v4-dx-match-pill {
+  flex-shrink: 0 !important;
+  font-size: calc(10.5px * var(--font-scale)) !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+}
+
+.v4-dx-match-pill.bound {
+  color: #059669 !important;
+}
+
+.v4-dx-match-pill.unbound {
+  color: #d97706 !important;
+}
+
+.v4-dx-action-hint {
+  flex-shrink: 0 !important;
+  color: #0f766e !important;
+  font-weight: 600 !important;
+  opacity: 0.75 !important;
+  transition: opacity 0.2s ease, transform 0.2s ease !important;
+}
+
+.v4-dx-candidate-card:hover .v4-dx-action-hint {
+  opacity: 1 !important;
+  transform: translateX(2px) !important;
+}
+
 .v4-dx-golden-row {
   display: flex !important;
   align-items: center !important;
@@ -6297,6 +6756,7 @@ button.drug-subnav__item {
   flex: 1 !important;
   display: flex !important;
   align-items: center !important;
+  position: relative !important;
   background: #f8fafc !important;
   border: 1.5px solid #cbd5e1 !important;
   border-radius: 8px !important;
@@ -6324,14 +6784,19 @@ button.drug-subnav__item {
   display: inline-flex !important;
   align-items: center !important;
   gap: 6px !important;
-  background: #ecfdf5 !important;
-  border: 1.5px solid #10b981 !important;
-  color: #065f46 !important;
+  background: #f8fafc !important;
+  border: 1.5px solid #0f766e !important;
+  color: #134e4a !important;
   border-radius: 8px !important;
   padding: 8px 16px !important;
   cursor: pointer !important;
   font-size: calc(13px * var(--font-scale)) !important;
   transition: all 0.2s ease !important;
+}
+
+.v4-dx-golden-pill:disabled {
+  cursor: not-allowed !important;
+  opacity: 0.65 !important;
 }
 
 .v4-dx-golden-pill:hover {
@@ -7771,80 +8236,625 @@ button.drug-subnav__item {
   box-shadow: 0 2px 8px rgba(5, 150, 105, 0.4) !important;
 }
 
-.scribe-capture-page {
-  min-height: 100dvh;
-  display: grid;
-  align-content: start;
-  justify-items: center;
-  gap: var(--space-5);
-  padding: var(--space-5);
-  background:
-    radial-gradient(
-      circle at top,
-      color-mix(in srgb, var(--color-primary-100) 72%, transparent),
-      transparent 42%
-    ),
-    var(--color-surface-subtle);
+/* ============================================================
+   就诊工作台患者快捷切换下拉组件
+   ============================================================ */
+.v4-patient-quick-switcher-wrapper {
+  position: relative;
+  display: inline-block;
 }
 
-.scribe-capture-header {
-  width: min(100%, 34rem);
-  display: grid;
-  grid-template-columns: auto 1fr auto;
+.v4-patient-switcher-btn {
+  font-size: calc(12px * var(--font-scale)) !important;
+  padding: 4px 12px !important;
+  min-height: calc(28px * var(--font-scale)) !important;
+  border-radius: 9999px !important;
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #334155 !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: 4px;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
-.scribe-capture-header div {
-  display: grid;
+.v4-patient-switcher-btn:hover {
+  background: #f8fafc !important;
+  border-color: #94a3b8 !important;
 }
 
-.scribe-capture-header small {
-  color: var(--color-text-muted);
+.v4-patient-switcher-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 1000;
+  width: 290px;
+  max-height: 380px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow:
+    0 10px 25px -5px rgba(0, 0, 0, 0.12),
+    0 8px 10px -6px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: v4-switcher-fade-in 0.15s ease-out;
 }
 
-.scribe-capture-card {
-  width: min(100%, 34rem);
-  display: grid;
-  gap: var(--space-4);
-  padding: clamp(var(--space-5), 7vw, var(--space-8));
+@keyframes v4-switcher-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.scribe-capture-card h1,
-.scribe-capture-card p,
-.scribe-capture-card ul {
-  margin: 0;
+.v4-patient-switcher-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: calc(11px * var(--font-scale));
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
-.scribe-capture-timer {
-  padding: var(--space-5);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface-subtle);
-  font-size: clamp(2.75rem, 16vw, 5rem);
-  font-variant-numeric: tabular-nums;
-  font-weight: 750;
-  line-height: 1;
+.v4-patient-switcher-close {
+  background: none;
+  border: none;
+  font-size: calc(14px * var(--font-scale));
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.v4-patient-switcher-close:hover {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.v4-patient-switcher-list {
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.v4-patient-switcher-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.v4-patient-switcher-item:hover {
+  background: #f1f5f9;
+}
+
+.v4-patient-switcher-item--active {
+  background: #eff6ff !important;
+  border-color: #bfdbfe !important;
+}
+
+.v4-patient-switcher-avatar {
+  width: calc(28px * var(--font-scale));
+  min-height: calc(28px * var(--font-scale));
+  border-radius: 50%;
+  background: #e0e7ff;
+  color: #3730a3;
+  font-weight: 700;
+  font-size: calc(13px * var(--font-scale));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.v4-patient-switcher-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.v4-patient-switcher-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: calc(13px * var(--font-scale));
+  color: #1e293b;
+}
+
+.v4-patient-switcher-cur-badge {
+  font-size: calc(10px * var(--font-scale));
+  background: #2563eb;
+  color: #ffffff;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.v4-patient-switcher-meta {
+  font-size: calc(11px * var(--font-scale));
+  color: #64748b;
+  margin-top: 1px;
+}
+
+.v4-patient-switcher-empty {
+  padding: 20px;
   text-align: center;
-  letter-spacing: -0.05em;
+  font-size: calc(12px * var(--font-scale));
+  color: #94a3b8;
 }
 
-.scribe-capture-message {
-  padding: var(--space-3);
-  border: 1px solid var(--color-warning-300);
-  border-radius: var(--radius-md);
-  background: var(--color-warning-50);
+/* ============================================================
+   H5 手机采音麦克风专用高保真暗黑拟态界面 (/scribe-capture)
+   ============================================================ */
+.h5-scribe-page {
+  min-height: 100dvh;
+  background: #080e14;
+  background-image:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(16, 185, 129, 0.15) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(139, 92, 246, 0.1) 0%,
+      transparent 50%
+    );
+  color: #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  box-sizing: border-box;
 }
 
-.scribe-capture-guidance {
-  display: grid;
-  gap: var(--space-1);
-  padding: var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--color-primary-50);
+.h5-scribe-header {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(18, 28, 38, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  margin-bottom: 14px;
 }
 
-.scribe-capture-card li + li {
-  margin-top: var(--space-2);
+.h5-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.h5-brand-logo {
+  width: calc(32px * var(--font-scale));
+  min-height: calc(32px * var(--font-scale));
+  border-radius: 8px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: calc(14px * var(--font-scale));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.4);
+}
+
+.h5-brand-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.h5-brand-title {
+  margin: 0;
+  font-size: calc(14px * var(--font-scale));
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.h5-brand-sub {
+  font-size: calc(11px * var(--font-scale));
+  color: #94a3b8;
+}
+
+.h5-btn-logout {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  font-size: calc(12px * var(--font-scale));
+  padding: 5px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.h5-btn-logout:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+/* 顶部动态通知气泡 (换人提醒) */
+.h5-toast-sync {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.2) 0%,
+    rgba(5, 150, 105, 0.2) 100%
+  );
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: calc(12px * var(--font-scale));
+  color: #34d399;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  animation: h5-slide-down 0.25s ease-out;
+}
+
+@keyframes h5-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 手机端患者对接卡片 */
+.h5-patient-card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(18, 28, 38, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.h5-patient-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(80px * var(--font-scale));
+  min-height: calc(80px * var(--font-scale));
+  background: radial-gradient(
+    circle at 100% 0%,
+    rgba(16, 185, 129, 0.15),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.h5-patient-avatar {
+  width: calc(48px * var(--font-scale));
+  min-height: calc(48px * var(--font-scale));
+  border-radius: 50%;
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  color: #ffffff;
+  font-size: calc(20px * var(--font-scale));
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.4);
+}
+
+.h5-patient-avatar--waiting {
+  background: linear-gradient(135deg, #475569 0%, #334155 100%);
+  box-shadow: none;
+  font-size: calc(18px * var(--font-scale));
+}
+
+.h5-patient-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.h5-patient-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.h5-patient-name {
+  font-size: calc(19px * var(--font-scale));
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+}
+
+.h5-patient-sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #34d399;
+  font-size: calc(10.5px * var(--font-scale));
+  padding: 2px 7px;
+  border-radius: 9999px;
+  font-weight: 600;
+}
+
+.h5-patient-meta {
+  font-size: calc(12px * var(--font-scale));
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 核心录音与声波频谱仪交互大卡 */
+.h5-visualizer-card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(15, 23, 32, 0.9);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  margin-bottom: 14px;
+}
+
+/* 状态药丸徽章 */
+.h5-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: calc(13px * var(--font-scale));
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.h5-status-pill--ready {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34d399;
+}
+
+.h5-status-pill--recording {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #f87171;
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.25);
+}
+
+.h5-status-pill--paused {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fbbf24;
+}
+
+.h5-status-pill--processing {
+  background: rgba(139, 92, 246, 0.15);
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  color: #c084fc;
+}
+
+.h5-status-dot {
+  width: calc(8px * var(--font-scale));
+  min-height: calc(8px * var(--font-scale));
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.h5-pulse {
+  animation: h5-pulse-anim 1.5s infinite;
+}
+
+@keyframes h5-pulse-anim {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 currentColor;
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px transparent;
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* 数字化大秒表 */
+.h5-timer-display {
+  font-size: 3.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #ffffff;
+  margin-bottom: 20px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.h5-timer-display--recording {
+  color: #f87171;
+  text-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+}
+
+/* 麦克风声波频谱仪 (16 根跳动柱) */
+.h5-audio-visualizer {
+  width: 100%;
+  max-width: 280px;
+  min-height: calc(48px * var(--font-scale));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+.h5-wave-bar {
+  width: 4px;
+  background: #334155;
+  border-radius: 9999px;
+  min-height: 6px;
+  transition: height 0.08s ease;
+}
+
+.h5-wave-bar--active {
+  background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+}
+
+.h5-wave-bar--recording {
+  background: linear-gradient(180deg, #f87171 0%, #dc2626 100%);
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+}
+
+/* 引导说明框 */
+.h5-guidance-box {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: calc(12.5px * var(--font-scale));
+  line-height: 1.5;
+  color: #94a3b8;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.h5-guidance-box strong {
+  color: #e2e8f0;
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* 主操作按钮 */
+.h5-btn-action {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 14px;
+  font-size: calc(16px * var(--font-scale));
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.h5-btn-action--primary {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);
+}
+
+.h5-btn-action--primary:active {
+  transform: scale(0.98);
+}
+
+.h5-btn-action--secondary {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #e2e8f0;
+  font-size: calc(13.5px * var(--font-scale));
+  padding: 9px 16px;
+  border-radius: 10px;
+}
+
+/* 状态与指标底栏 */
+.h5-info-footer {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.h5-pills-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.h5-pill-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+  padding: 4px 10px;
+  font-size: calc(11px * var(--font-scale));
+  color: #94a3b8;
+}
+
+.h5-pill-stat--green {
+  color: #34d399;
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+.h5-safety-notice {
+  text-align: center;
+  font-size: calc(11px * var(--font-scale));
+  color: #64748b;
+  margin-top: 6px;
+  line-height: 1.4;
 }
 
 .remote-scribe-consent {
@@ -7941,7 +8951,9 @@ button.drug-subnav__item {
   width: min(100%, 480px) !important;
   background: #ffffff !important;
   border-radius: 12px !important;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
   border: 1px solid #cbd5e1 !important;
   overflow: hidden !important;
   animation: qrModalIn 0.2s ease-out !important;
@@ -8105,4 +9117,3 @@ button.drug-subnav__item {
   border: 1px solid #fca5a5 !important;
   color: #b91c1c !important;
 }
-

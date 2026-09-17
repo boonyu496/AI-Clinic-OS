@@ -12,6 +12,10 @@ import {
   assertProviderEndpointSafe,
   type ProviderEndpointPolicy,
 } from "../provider/provider-outbound-policy.js";
+import {
+  buildOpenAiCompatibleChatAttempts,
+  defaultOpenAiCompatibleModel,
+} from "./openai-compatible-chat-attempts.js";
 
 const SYSTEM_PROMPT = `You are a clinical note fact-organizing assistant. Return exactly one JSON object and no markdown. Example: {"chiefComplaint":"cough for two days","exam":null,"limitations":[]}. Allowed keys: chiefComplaint, exam, limitations. chiefComplaint and exam must each be one plain string or null. limitations must be an array of short plain strings. Only restate facts explicitly provided in the input spans. Preserve uncertainty; do not guess unrecognized speech. Do not diagnose, assess, prescribe, mention medications, doses, treatment, plan, recommendation, or risk score. Output remains a draft for a clinician to confirm.`;
 
@@ -48,7 +52,7 @@ export class OpenAiCompatibleNoteDraftGenerator implements ScribeNoteDraftGenera
   ) {
     this.fetchImplementation = options.fetchImplementation ?? fetch;
     this.endpoint = options.endpoint.replace(/\/$/u, "");
-    this.model = options.model ?? defaultModel(options.vendor);
+    this.model = options.model ?? defaultOpenAiCompatibleModel(options.vendor);
     this.timeoutMs = options.timeoutMs ?? 20_000;
   }
 
@@ -165,39 +169,12 @@ export class OpenAiCompatibleNoteDraftGenerator implements ScribeNoteDraftGenera
   private chatAttempts(
     messages: Array<{ role: string; content: string }>,
   ): Record<string, unknown>[] {
-    const jsonObject = { type: "json_object" };
-    const attempts: Record<string, unknown>[] = [];
-    if (this.options.vendor === "DEEPSEEK") {
-      attempts.push({
-        model: this.model,
-        messages,
-        response_format: jsonObject,
-        thinking: { type: "disabled" },
-      });
-    }
-    attempts.push({
-      model: this.model,
-      temperature: 0.1,
-      response_format: jsonObject,
-      messages,
-    });
-    attempts.push({
-      model: this.model,
-      temperature: 0.1,
-      messages,
-    });
-    attempts.push({
+    return buildOpenAiCompatibleChatAttempts({
+      vendor: this.options.vendor,
       model: this.model,
       messages,
+      maxTokens: 400,
     });
-    const fallbackModel = defaultModel(this.options.vendor);
-    if (this.model !== fallbackModel) {
-      attempts.push({
-        model: fallbackModel,
-        messages,
-      });
-    }
-    return attempts;
   }
 
   private async postChat(
@@ -274,10 +251,6 @@ function parseModelJson(content: string): unknown {
     }
     throw new SyntaxError("LLM_CONTENT_NOT_JSON");
   }
-}
-
-function defaultModel(vendor: LlmVendor): string {
-  return vendor === "DEEPSEEK" ? "deepseek-chat" : "gpt-compatible";
 }
 
 export function mapLlmFields(

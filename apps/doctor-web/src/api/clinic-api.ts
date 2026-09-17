@@ -68,6 +68,7 @@ export interface ClinicalHistoryFact {
   statusLabel: string;
   verificationStatus?: string;
   clinicalStatus?: string;
+  version?: string;
   coding?: Array<{ system: string; code: string; display?: string }>;
 }
 
@@ -131,6 +132,9 @@ export interface CaptureDeviceView {
   id: string;
   state: "READY" | "BUSY" | "OFFLINE" | "REVOKED";
   lastHeartbeatAt: string;
+  observedAt?: string;
+  activeEncounterId?: string;
+  activePatientLabel?: string;
 }
 
 export interface CaptureCommandView {
@@ -817,6 +821,101 @@ export async function searchDrugs(query?: string): Promise<DrugCatalogItem[]> {
   return response.data.drugs;
 }
 
+export interface DiagnosisCodeCatalogItem {
+  code: string;
+  display: string;
+  system?: string;
+  version?: string;
+}
+
+export interface DiagnosisCodeSearchResult {
+  availability: "READY" | "NOT_CONFIGURED" | "UNAVAILABLE";
+  message: string;
+  items: DiagnosisCodeCatalogItem[];
+}
+
+export async function searchDiagnosisCodes(
+  query: string,
+): Promise<DiagnosisCodeSearchResult> {
+  const search = new URLSearchParams();
+  search.set("q", query);
+  const response = await apiRequest<{
+    data: {
+      catalog: {
+        availability: "READY" | "NOT_CONFIGURED" | "UNAVAILABLE";
+        message: string;
+        items: DiagnosisCodeCatalogItem[];
+      };
+    };
+  }>(`/v1/diagnosis-codes?${search.toString()}`);
+  return {
+    availability: response.data.catalog.availability,
+    message: response.data.catalog.message,
+    items: response.data.catalog.items,
+  };
+}
+
+export interface DiagnosisCodeCandidateItem {
+  id: string;
+  name: string;
+  evidenceQuote: string;
+  evidenceField: "subjective" | "objective";
+  catalogBound: boolean;
+  code?: string;
+  display?: string;
+  system?: string;
+  version?: string;
+  unboundReason?: string;
+}
+
+export interface DiagnosisCodeCandidateResult {
+  draftOnly: true;
+  formalState: "blocked";
+  outcome: "READY" | "ABSTAINED" | "UNAVAILABLE";
+  message: string;
+  runId: string;
+  redFlagWarning?: string;
+  items: DiagnosisCodeCandidateItem[];
+}
+
+export async function generateDiagnosisCodeCandidates(
+  encounterId: string,
+  input: { subjective?: string; objective?: string },
+): Promise<DiagnosisCodeCandidateResult> {
+  const response = await apiRequest<{
+    data: { candidates: DiagnosisCodeCandidateResult };
+  }>(`/v1/encounters/${encodeURIComponent(encounterId)}/diagnosis-candidates`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": `dx-cand-${encounterId}-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`,
+    },
+    body: JSON.stringify({
+      subjective: input.subjective ?? "",
+      objective: input.objective ?? "",
+    }),
+  });
+  return response.data.candidates;
+}
+
+export async function reviewDiagnosisCodeCandidate(
+  encounterId: string,
+  runId: string,
+  input: { action: "ACCEPTED" | "IGNORED"; candidateIndex: number },
+): Promise<void> {
+  await apiRequest(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/diagnosis-candidates/${encodeURIComponent(runId)}/review`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": `dx-cand-review-${runId}-${input.action}-${input.candidateIndex}`,
+      },
+      body: JSON.stringify(input),
+    },
+  );
+}
+
 export async function getDrug(drugId: string): Promise<DrugCatalogItem> {
   const response = await apiRequest<{ data: { drug: DrugCatalogItem } }>(
     `/v1/drugs/${encodeURIComponent(drugId)}`,
@@ -1275,6 +1374,72 @@ export async function getPlatformClinics(): Promise<
   return response.data.clinics;
 }
 
+export type DiagnosisCodeReleaseStatus =
+  "STAGED" | "ACTIVE" | "SUPERSEDED" | "REVOKED";
+
+export interface DiagnosisCodeReleaseView {
+  id: string;
+  publisher: string;
+  title: string;
+  versionLabel: string;
+  codingSystem: string;
+  codingVersion: string;
+  sourceFilename: string;
+  contentSha256: string;
+  rowCount: number;
+  status: DiagnosisCodeReleaseStatus;
+  importedAt: string;
+  activatedAt: string | null;
+}
+
+export async function getDiagnosisCodeReleases(): Promise<
+  DiagnosisCodeReleaseView[]
+> {
+  const response = await apiRequest<{
+    data: { releases: DiagnosisCodeReleaseView[] };
+  }>("/v1/platform-admin/diagnosis-code-releases");
+  return response.data.releases;
+}
+
+export async function importDiagnosisCodeRelease(input: {
+  sourceFilename: string;
+  workbookBase64: string;
+  versionLabel?: string;
+}): Promise<DiagnosisCodeReleaseView> {
+  const response = await apiRequest<{
+    data: { release: DiagnosisCodeReleaseView };
+  }>("/v1/platform-admin/diagnosis-code-releases", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  return response.data.release;
+}
+
+export async function activateDiagnosisCodeRelease(
+  releaseId: string,
+): Promise<DiagnosisCodeReleaseView> {
+  const response = await apiRequest<{
+    data: { release: DiagnosisCodeReleaseView };
+  }>(
+    `/v1/platform-admin/diagnosis-code-releases/${encodeURIComponent(releaseId)}/activate`,
+    { method: "POST" },
+  );
+  return response.data.release;
+}
+
+export async function revokeDiagnosisCodeRelease(
+  releaseId: string,
+): Promise<DiagnosisCodeReleaseView> {
+  const response = await apiRequest<{
+    data: { release: DiagnosisCodeReleaseView };
+  }>(
+    `/v1/platform-admin/diagnosis-code-releases/${encodeURIComponent(releaseId)}/revoke`,
+    { method: "POST" },
+  );
+  return response.data.release;
+}
+
 export async function getPlatformTenantClinics(): Promise<
   PlatformClinicRecord[]
 > {
@@ -1515,7 +1680,12 @@ export async function getClinicalHistory(
 }
 
 export interface ConfirmConditionInput {
-  code: Array<{ system: string; code: string; display?: string }>;
+  code: Array<{
+    system: string;
+    code: string;
+    display?: string;
+    version?: string;
+  }>;
   note?: string;
 }
 
@@ -1556,6 +1726,54 @@ export async function confirmEncounterCondition(
     summary: display || "未命名诊断",
     ...(item.recordedDate ? { recordedAt: item.recordedDate } : {}),
     statusLabel: item.verificationStatus === "confirmed" ? "已确认" : "待确认",
+    version: item.version,
+  };
+}
+
+export async function voidEncounterCondition(
+  encounterId: string,
+  conditionId: string,
+  input: {
+    expectedVersion: string;
+    reasonCode: "DATA_ENTRY_ERROR" | "OTHER";
+    reasonText: string;
+  },
+): Promise<ClinicalHistoryFact> {
+  const response = await apiRequest<{
+    data: {
+      item: {
+        id: string;
+        version: string;
+        encounterId?: string;
+        verificationStatus: string;
+        clinicalStatus?: string;
+        code: Array<{ system: string; code: string; display?: string }>;
+        recordedDate?: string;
+      };
+    };
+  }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/conditions/${encodeURIComponent(conditionId)}/void`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": `cond-void-${encounterId}-${conditionId}-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`,
+        "If-Match": `W/"${input.expectedVersion}"`,
+      },
+      body: JSON.stringify({
+        reasonCode: input.reasonCode,
+        reasonText: input.reasonText,
+      }),
+    },
+  );
+  const item = response.data.item;
+  const display = item.code.map((c) => c.display || c.code).join(", ");
+  return {
+    id: item.id,
+    summary: display || "未命名诊断",
+    ...(item.recordedDate ? { recordedAt: item.recordedDate } : {}),
+    statusLabel: "已作废",
+    version: item.version,
   };
 }
 
@@ -1615,7 +1833,21 @@ export async function armClinicalScribeCaptureDevice(
 export async function getCurrentClinicalScribeCaptureDevice(): Promise<CaptureDeviceView | null> {
   const response = await apiRequest<{
     data: { device: CaptureDeviceView | null };
-  }>("/v1/clinical-scribe/capture-devices/current");
+  }>("/v1/clinical-scribe/capture-devices/current", { cache: "no-store" });
+  return response.data.device;
+}
+
+export async function setActiveClinicalScribeEncounter(input: {
+  encounterId?: string;
+  patientLabel?: string;
+}): Promise<CaptureDeviceView | null> {
+  const response = await apiRequest<{
+    data: { device: CaptureDeviceView | null };
+  }>("/v1/clinical-scribe/capture-devices/active-encounter", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
   return response.data.device;
 }
 
@@ -1946,6 +2178,7 @@ interface RawClinicalHistory {
       recordedDate?: string;
       verificationStatus: string;
       clinicalStatus?: string;
+      version?: string;
       code: RawCoded[];
     }>;
   };
@@ -2005,6 +2238,7 @@ function toClinicalHistoryView(raw: RawClinicalHistory): ClinicalHistoryView {
         ...(item.encounterId ? { encounterId: item.encounterId } : {}),
         verificationStatus: item.verificationStatus,
         ...(item.clinicalStatus ? { clinicalStatus: item.clinicalStatus } : {}),
+        ...(item.version ? { version: item.version } : {}),
         coding: item.code,
       })),
     },

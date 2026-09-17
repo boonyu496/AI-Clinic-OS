@@ -6,6 +6,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "db:migrate": "tsx src/database/migrate.ts",
+    "db:import-nhc-icd10": "tsx src/scripts/import-nhc-icd10-clinical-workbook.ts",
     "db:precheck-lifecycle-rollback": "tsx src/database/assert-lifecycle-rollback-safe.ts",
     "dev": "tsx watch src/server.ts",
     "start": "node dist/server.js",

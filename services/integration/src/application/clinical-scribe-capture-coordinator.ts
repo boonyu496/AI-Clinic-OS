@@ -76,6 +76,15 @@ export class ClinicalScribeCaptureCoordinator {
     });
   }
 
+  setActiveEncounter(
+    input: Identity & { encounterId?: string; patientLabel?: string },
+  ) {
+    return this.dependencies.repository.setActiveEncounter({
+      ...input,
+      occurredAt: this.now().toISOString(),
+    });
+  }
+
   bindRun(
     input: Identity & {
       encounterId: string;
@@ -302,7 +311,10 @@ export class ClinicalScribeCaptureCoordinator {
       try {
         await this.dependencies.repository.updateRunState({
           ...identity,
-          state: failureCode ? "FAILED" : processingState,
+          state:
+            failureCode || mapped.retryable === false
+              ? "FAILED"
+              : processingState,
           ...(failureCode ? { failureCode } : {}),
           auditEvent: "CAPTURE_FAILED",
         });

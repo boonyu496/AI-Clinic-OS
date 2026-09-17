@@ -1,0 +1,179 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-022703",
+  "work_item_id": "ACI-0227",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "35ac505c3cbde190a7487d7fa4b7a7880da13dc8 (base e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12; previous FAIL 7faaa079fe5c92be73ecf442553e79b8f9a21034)",
+  "commands": [
+    "exact detached SHA/base/protected diffs",
+    "offline frozen install --ignore-scripts",
+    "targeted Integration Vitest 8 files/59 tests",
+    "Integration tsc --noEmit",
+    "Integration full Vitest 163 files/1092 tests",
+    "Python offline scaffold 4 tests",
+    "reviewer counterexamples/public visibility/scope/69 declared pairs",
+    "WorkItem and TaskRequest schema;9 byte refs;5 canonical self hashes",
+    "ESLint changed scope TS files",
+    "Prettier candidate changed md/json/ts files",
+    "git diff --check previous..candidate",
+    "git diff --check base..candidate",
+    "corepack pnpm verify",
+    "Docker ServerVersion availability",
+    "real PostgreSQL migration/isolation/rollback"
+  ],
+  "results": [
+    {
+      "command": "exact detached SHA/base/protected diffs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r3.md",
+        "integrity_sha256": "720b76587ac5add2f4b376ba328864bca979feec20acc75d5bb39c48ee266a2c"
+      }
+    },
+    {
+      "command": "offline frozen install --ignore-scripts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r3.md",
+        "integrity_sha256": "720b76587ac5add2f4b376ba328864bca979feec20acc75d5bb39c48ee266a2c"
+      }
+    },
+    {
+      "command": "targeted Integration Vitest 8 files/59 tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r3.md",
+        "integrity_sha256": "720b76587ac5add2f4b376ba328864bca979feec20acc75d5bb39c48ee266a2c"
+      }
+    },
+    {
+      "command": "Integration tsc --noEmit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r3.md",
+        "integrity_sha256": "720b76587ac5add2f4b376ba328864bca979feec20acc75d5bb39c48ee266a2c"
+      }
+    },
+    {
+      "command": "Integration full Vitest 163 files/1092 tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r3.md",
+        "integrity_sha256": "720b76587ac5add2f4b376ba328864bca979feec20acc75d5bb39c48ee266a2c"
+      }
+    },
+    {
+      "command": "Python offline scaffold 4 tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r3.md",
+        "integrity_sha256": "720b76587ac5add2f4b376ba328864bca979feec20acc75d5bb39c48ee266a2c"
+      }
+    },
+    {
+      "command": "reviewer counterexamples/public visibility/scope/69 declared pairs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r3.md",
+        "integrity_sha256": "720b76587ac5add2f4b376ba328864bca979feec20acc75d5bb39c48ee266a2c"
+      }
+    },
+    {
+      "command": "WorkItem and TaskRequest schema;9 byte refs;5 canonical self hashes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r3.md",
+        "integrity_sha256": "720b76587ac5add2f4b376ba328864bca979feec20acc75d5bb39c48ee266a2c"
+      }
+    },
+    {
+      "command": "ESLint changed scope TS files",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r3.md",
+        "integrity_sha256": "720b76587ac5add2f4b376ba328864bca979feec20acc75d5bb39c48ee266a2c"
+      }
+    },
+    {
+      "command": "Prettier candidate changed md/json/ts files",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r3.md",
+        "integrity_sha256": "720b76587ac5add2f4b376ba328864bca979feec20acc75d5bb39c48ee266a2c"
+      }
+    },
+    {
+      "command": "git diff --check previous..candidate",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r3.md",
+        "integrity_sha256": "720b76587ac5add2f4b376ba328864bca979feec20acc75d5bb39c48ee266a2c"
+      }
+    },
+    {
+      "command": "git diff --check base..candidate",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r3.md",
+        "integrity_sha256": "720b76587ac5add2f4b376ba328864bca979feec20acc75d5bb39c48ee266a2c"
+      }
+    },
+    {
+      "command": "corepack pnpm verify",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r3.md",
+        "integrity_sha256": "720b76587ac5add2f4b376ba328864bca979feec20acc75d5bb39c48ee266a2c"
+      }
+    },
+    {
+      "command": "Docker ServerVersion availability",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r3.md",
+        "integrity_sha256": "720b76587ac5add2f4b376ba328864bca979feec20acc75d5bb39c48ee266a2c"
+      }
+    },
+    {
+      "command": "real PostgreSQL migration/isolation/rollback",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r3.md",
+        "integrity_sha256": "720b76587ac5add2f4b376ba328864bca979feec20acc75d5bb39c48ee266a2c"
+      }
+    }
+  ],
+  "coverage": [
+    "B1-B4 software/governance repair verified; public visibility rejected; clinic scope no public interpretation",
+    "Original missing dose/alias duplicate/zero/forged or rehashed-empty pack counterexamples closed;69 declared pair-member combinations hit expected checkKind blocks",
+    "Scoped release/children/audit SQL reviewed statically; cross-tenant/clinic child function rejects mismatches",
+    "WorkItem and TaskRequest own schema 0 errors;9 actual byte refs and5 canonical self hashes PASS",
+    "ADR remains Proposed; western signed assets/server/routes/doctor-web protected;TCM candidate body unchanged from previous SHA",
+    "New C1 formatting fails in10 changed files including7 new files;previous diff whitespace PASS but complete slice whitespace FAIL",
+    "Full verify stops only on inherited ACI-0226 missing handoff;own ACI-0227 handoff gate closed"
+  ],
+  "unverified_items": [
+    "Real PostgreSQL migration/isolation/rollback BLOCKED: no postgres/psql and Docker Linux pipe unavailable;no recovery or remote connection attempted",
+    "Clinical thresholds/toxicity applicability provenance/licensing/physician sign-off NOT TESTED",
+    "Existing10 files/20 tests skipped;later verify gates and complete workspace checks/build not reached",
+    "Live NMPA/provider/GitHub clone/product import/browser E2E/deployment NOT TESTED",
+    "No owner acceptance/ADR acceptance/public tenant authorization/L4/merge/push/deploy inferred"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r3.md",
+      "integrity_sha256": "720b76587ac5add2f4b376ba328864bca979feec20acc75d5bb39c48ee266a2c"
+    }
+  ],
+  "integrity_sha256": "545e1a0e30ddab78dcec21425988ba89f6bb7c64243e295a28431352167c374a"
+}

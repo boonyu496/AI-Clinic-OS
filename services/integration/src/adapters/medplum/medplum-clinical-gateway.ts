@@ -44,6 +44,7 @@ import type {
   AllergyRecordInput,
   AllergyVerificationInput,
   ClinicalActor,
+  ConditionVoidInput,
   VitalSignCorrectionInput,
   VitalSignDto,
   VitalSignInput,
@@ -157,9 +158,14 @@ export interface MedplumTransport {
   searchConditions(
     query: Record<string, string | number>,
   ): Promise<IdentifiedCondition[]>;
+  readCondition(id: string): Promise<IdentifiedCondition>;
   conditionalCreateCondition(
     condition: Condition,
     query: string,
+  ): Promise<IdentifiedCondition>;
+  updateCondition(
+    condition: IdentifiedCondition,
+    version: string,
   ): Promise<IdentifiedCondition>;
   readAllergy(id: string): Promise<IdentifiedAllergy>;
   conditionalCreateAllergy(
@@ -345,12 +351,27 @@ class AuthenticatedMedplumTransport implements MedplumTransport {
     return [...(await this.client.searchResources("Condition", query))];
   }
 
+  async readCondition(id: string): Promise<IdentifiedCondition> {
+    await this.authenticate();
+    return this.client.readResource("Condition", id);
+  }
+
   async conditionalCreateCondition(
     condition: Condition,
     query: string,
   ): Promise<IdentifiedCondition> {
     await this.authenticate();
     return this.client.createResourceIfNoneExist(condition, query);
+  }
+
+  async updateCondition(
+    condition: IdentifiedCondition,
+    version: string,
+  ): Promise<IdentifiedCondition> {
+    await this.authenticate();
+    return this.client.updateResource(condition, {
+      headers: { "If-Match": `W/\"${version}\"` },
+    });
   }
 
   async readAllergy(id: string): Promise<IdentifiedAllergy> {
@@ -946,13 +967,20 @@ function toConditionDto(condition: IdentifiedCondition): ConditionDto {
   );
   const coding = condition.code?.coding
     ?.filter(
-      (item): item is { system: string; code: string; display?: string } =>
-        Boolean(item.system && item.code),
+      (
+        item,
+      ): item is {
+        system: string;
+        code: string;
+        display?: string;
+        version?: string;
+      } => Boolean(item.system && item.code),
     )
     .map((item) => ({
       system: item.system,
       code: item.code,
       ...(item.display ? { display: item.display } : {}),
+      ...(item.version ? { version: item.version } : {}),
     }));
   if (
     !patientId ||
@@ -2865,6 +2893,7 @@ export class MedplumClinicalGateway
           system: item.system,
           code: item.code,
           ...(item.display ? { display: item.display } : {}),
+          ...(item.version ? { version: item.version } : {}),
         })),
       },
       subject: { reference: `Patient/${input.patientId}` },
@@ -2908,13 +2937,155 @@ export class MedplumClinicalGateway
         returnedCoding?.some(
           (returned) =>
             returned.system === requested.system &&
-            returned.code === requested.code,
+            returned.code === requested.code &&
+            (requested.version == null ||
+              returned.version === requested.version),
         ),
       )
     ) {
       return invalidClinicalResponse();
     }
     return toConditionDto(created);
+  }
+
+  async readCondition(
+    context: RequestContext,
+    patientId: string,
+    resourceId: string,
+  ): Promise<ConditionDto> {
+    const condition = await this.readConditionWithScope(
+      context,
+      patientId,
+      resourceId,
+    );
+    return toConditionDto(condition);
+  }
+
+  async voidCondition(input: {
+    context: RequestContext;
+    patientId: string;
+    encounterId: string;
+    conditionId: string;
+    actor: ClinicalActor;
+    correction: ConditionVoidInput;
+    idempotencyReference: string;
+    expectedVersion: string;
+  }): Promise<ConditionDto> {
+    const current = await this.readConditionWithScope(
+      input.context,
+      input.patientId,
+      input.conditionId,
+    );
+    if (
+      referenceId(current.encounter?.reference, "Encounter") !==
+      input.encounterId
+    ) {
+      throw new AppError(
+        404,
+        "CLINICAL_RESOURCE_NOT_FOUND",
+        "未找到当前接诊范围内的诊断记录。",
+        false,
+      );
+    }
+    const currentVerification = codingCode(
+      current.verificationStatus?.coding,
+      CONDITION_VERIFICATION_STATUS_SYSTEM,
+    );
+    const currentClinical = codingCode(
+      current.clinicalStatus?.coding,
+      CONDITION_CLINICAL_STATUS_SYSTEM,
+    );
+    if (currentVerification === "entered-in-error") {
+      throw new AppError(
+        409,
+        "CLINICAL_STATE_CONFLICT",
+        "该诊断已作废，不能再次撤销。",
+        false,
+      );
+    }
+    if (currentVerification !== "confirmed" || currentClinical !== "active") {
+      throw new AppError(
+        409,
+        "CLINICAL_STATE_CONFLICT",
+        "只能撤销本接诊已确认的正式诊断。",
+        false,
+      );
+    }
+    if (resourceVersion(current) !== input.expectedVersion) {
+      throw new AppError(
+        409,
+        "CLINICAL_VERSION_CONFLICT",
+        "诊断记录已被更新，请刷新后再处理。",
+        false,
+      );
+    }
+
+    const reasonNoteText = input.correction.reasonText
+      ? `${input.correction.reasonCode}: ${input.correction.reasonText}`
+      : input.correction.reasonCode;
+    const { clinicalStatus: _clinicalStatus, ...withoutClinicalStatus } =
+      current;
+    void _clinicalStatus;
+    const updated: IdentifiedCondition = {
+      ...withoutClinicalStatus,
+      meta: {
+        ...current.meta,
+        tag: [
+          ...(current.meta?.tag ?? []),
+          {
+            system: REQUEST_TAG_SYSTEM,
+            code: input.idempotencyReference,
+          },
+        ],
+      },
+      verificationStatus: {
+        coding: [
+          {
+            system: CONDITION_VERIFICATION_STATUS_SYSTEM,
+            code: "entered-in-error",
+          },
+        ],
+      },
+      note: [...(current.note ?? []), { text: reasonNoteText }],
+    };
+
+    try {
+      const result = await this.fromMedplum(() =>
+        this.transport.updateCondition(updated, input.expectedVersion),
+      );
+      if (
+        !hasScope(result, input.context) ||
+        referenceId(result.subject?.reference, "Patient") !== input.patientId ||
+        referenceId(result.encounter?.reference, "Encounter") !==
+          input.encounterId ||
+        codingCode(
+          result.verificationStatus?.coding,
+          CONDITION_VERIFICATION_STATUS_SYSTEM,
+        ) !== "entered-in-error" ||
+        Boolean(
+          codingCode(
+            result.clinicalStatus?.coding,
+            CONDITION_CLINICAL_STATUS_SYSTEM,
+          ),
+        )
+      ) {
+        return invalidClinicalResponse();
+      }
+      return toConditionDto(result);
+    } catch (error) {
+      if (
+        isMedplumVersionConflict(error) ||
+        (error instanceof AppError && isMedplumVersionConflict(error.cause))
+      ) {
+        throw new AppError(
+          409,
+          "CLINICAL_VERSION_CONFLICT",
+          "诊断记录已被更新，请刷新后再处理。",
+          false,
+        );
+      }
+      throw error;
+    }
   }
 
   async readAllergy(
@@ -3303,6 +3474,44 @@ export class MedplumClinicalGateway
     );
     if (scoped.length > 1) return invalidClinicalResponse();
     return scoped[0] ? toAllergyDto(scoped[0]) : undefined;
+  }
+
+  private async readConditionWithScope(
+    context: RequestContext,
+    patientId: string,
+    conditionId: string,
+  ): Promise<IdentifiedCondition> {
+    let condition: IdentifiedCondition;
+    try {
+      condition = await this.fromMedplum(() =>
+        this.transport.readCondition(conditionId),
+      );
+    } catch (error) {
+      if (
+        isMedplumNotFound(error) ||
+        (error instanceof AppError && isMedplumNotFound(error.cause))
+      ) {
+        throw new AppError(
+          404,
+          "CLINICAL_RESOURCE_NOT_FOUND",
+          "未找到当前诊所范围内的诊断记录。",
+          false,
+        );
+      }
+      throw error;
+    }
+    if (
+      !hasScope(condition, context) ||
+      referenceId(condition.subject?.reference, "Patient") !== patientId
+    ) {
+      throw new AppError(
+        404,
+        "CLINICAL_RESOURCE_NOT_FOUND",
+        "未找到当前诊所范围内的诊断记录。",
+        false,
+      );
+    }
+    return condition;
   }
 
   private async readAllergyWithScope(

@@ -9,6 +9,7 @@ export type ClinicalWriteOperation =
   | "ALLERGY_CONFIRM_NKA"
   | "ALLERGY_CORRECT"
   | "CONDITION_CONFIRM"
+  | "CONDITION_VOID"
   | "ENCOUNTER_COMPLETE";
 
 export type ClinicalWriteEvent =
@@ -20,6 +21,7 @@ export type ClinicalWriteEvent =
   | "ALLERGY_NKA_CONFIRMED"
   | "ALLERGY_CORRECTED"
   | "CONDITION_CONFIRMED"
+  | "CONDITION_VOIDED"
   | "ENCOUNTER_COMPLETED"
   | "CLINICAL_WRITE_RECONCILED";
 

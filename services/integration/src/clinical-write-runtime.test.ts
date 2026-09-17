@@ -3,6 +3,8 @@ import { LocalDrugCatalogProvider } from "./database/local-drug-catalog-provider
 import { LocalInventoryStatusProvider } from "./database/local-inventory-status-provider.js";
 import { PostgresClinicalDrugErpMappingRepository } from "./database/clinical-drug-erp-mapping-repository.js";
 import { PostgresKnowledgeSourceCatalogRepository } from "./database/knowledge-source-catalog-repository.js";
+import { PostgresDiagnosisCodeCatalogRepository } from "./database/diagnosis-code-catalog-repository.js";
+import { PostgresDiagnosisCodeCandidateRunRepository } from "./database/diagnosis-code-candidate-run-repository.js";
 import { PostgresEncounterNoteRepository } from "./database/encounter-note-repository.js";
 import { PostgresPrescriptionDraftRepository } from "./database/prescription-draft-repository.js";
 import { resolveClinicalWriteRuntime } from "./clinical-write-runtime.js";
@@ -39,6 +41,12 @@ describe("resolveClinicalWriteRuntime", () => {
     );
     expect(runtime?.knowledgeSourceCatalogRepository).toBeInstanceOf(
       PostgresKnowledgeSourceCatalogRepository,
+    );
+    expect(runtime?.diagnosisCodeCatalogRepository).toBeInstanceOf(
+      PostgresDiagnosisCodeCatalogRepository,
+    );
+    expect(runtime?.diagnosisCodeCandidateRunRepository).toBeInstanceOf(
+      PostgresDiagnosisCodeCandidateRunRepository,
     );
     expect(runtime).not.toHaveProperty("patientConfirmationGate");
     expect(runtime).not.toHaveProperty("principalResolver");

@@ -153,6 +153,49 @@ describe("ClinicalWriteReconciler", () => {
     expect(recordSuccess).not.toHaveBeenCalled();
   });
 
+  it("reconciles a voided Condition without querying AllergyIntolerance", async () => {
+    const findConditionByIdempotencyReference = vi.fn().mockResolvedValue({
+      id: "condition-1",
+      version: "3",
+      encounterId: "encounter-1",
+      verificationStatus: "entered-in-error",
+      code: [{ system: "http://hl7.org/fhir/sid/icd-10", code: "I10" }],
+    });
+    const findAllergyByIdempotencyReference = vi.fn();
+    const recordSuccess = vi.fn().mockResolvedValue(undefined);
+    const reconciler = new ClinicalWriteReconciler(
+      {
+        findConditionByIdempotencyReference,
+        findAllergyByIdempotencyReference,
+      } as never,
+      {
+        listOutstanding: vi.fn().mockResolvedValue([
+          {
+            intentId: "intent-condition-void",
+            context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+            operation: "CONDITION_VOID",
+            patientId: "patient-1",
+            encounterId: "encounter-1",
+            idempotencyReference: "e".repeat(64),
+          },
+        ]),
+        recordSuccess,
+      } as never,
+    );
+    await expect(
+      reconciler.reconcileOutstanding("reconcile-condition-void"),
+    ).resolves.toEqual({ examined: 1, reconciled: 1, failed: 0 });
+    expect(findAllergyByIdempotencyReference).not.toHaveBeenCalled();
+    expect(recordSuccess).toHaveBeenCalledWith(
+      expect.objectContaining({
+        intentId: "intent-condition-void",
+        resourceType: "Condition",
+        resourceId: "condition-1",
+        resourceVersion: "3",
+      }),
+    );
+  });
+
   it("reconciles an Encounter completion without issuing another update", async () => {
     const findCompletedEncounterByIdempotencyReference = vi
       .fn()

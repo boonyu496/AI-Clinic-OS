@@ -83,10 +83,19 @@ export interface UpdateCaptureRunStateInput extends ReadCaptureRunInput {
     | "CAPTURE_FAILED";
 }
 
+export interface SetActiveEncounterInput extends CaptureIdentity {
+  encounterId?: string;
+  patientLabel?: string;
+  occurredAt: string;
+}
+
 export interface ClinicalScribeCaptureRepository {
   armDevice(input: ArmCaptureDeviceInput): Promise<CaptureDeviceView>;
   readDevice(
     input: ReadCaptureDeviceInput,
+  ): Promise<CaptureDeviceView | undefined>;
+  setActiveEncounter(
+    input: SetActiveEncounterInput,
   ): Promise<CaptureDeviceView | undefined>;
   bindRun(input: BindCaptureRunInput): Promise<CaptureRunView>;
   readRun(input: ReadCaptureRunInput): Promise<CaptureRunView | undefined>;

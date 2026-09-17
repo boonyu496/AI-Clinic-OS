@@ -129,6 +129,9 @@ ACI-0224 / ADR-033 增加平台运营动作：
 - `PLATFORM_CLINIC_LIFECYCLE_MANAGE`：仅平台管理员登记/核验外部引用并执行激活、停用、恢复。目标 tenant/clinic 参数不能作为权限证明。已运行但未核验（含 `LEGACY_UNVERIFIED`）的诊所可在保持 `ACTIVE` 时补核验；不得把未核验诊所的密钥保存按钮做成仅前端可点、服务端仍 409 的假通路。
 - `PENDING_CONFIGURATION` 或 `SUSPENDED` 诊所的临床、库存、财务和一般运营写入由服务端统一阻断；前端隐藏按钮不构成安全边界。
 - ACI-0225：`PLATFORM_OPERATIONS` 使用独立 `authorizePlatformRequest`。它不要求目标诊所 membership，也不读取 `x-tenant-id` / `x-clinic-id` 作为授权输入；URL/body 只标识目标资源。无 active `PLATFORM_ADMIN`、身份解析失败或授权组件未配置均失败关闭。该全局角色仍不获得任何患者、Encounter、收费或库存明细权限。
+- `DIAGNOSIS_CATALOG_PLATFORM_MANAGE`：仅 `PLATFORM_ADMIN` 可导入、列出、启用或废止国家临床版诊断编码版本。不得读取患者、病历、处方或录音；不得把编码正文提供给普通角色下载。诊所管理员不能上传国家编码表。
+- `DIAGNOSIS_CATALOG_READ`：仅同范围 `DOCTOR + PHYSICIAN` 检索当前 `ACTIVE` 版本。护士、诊所管理员、平台管理员与 AI 默认拒绝。空结果或未启用版本不得编造编码。
+- `DIAGNOSIS_CANDIDATE_GENERATE`：仅同范围 `DOCTOR + PHYSICIAN` 可请求或记录本接诊编码候选。护士、诊所管理员、平台管理员与 AI 默认拒绝。该权限不能签署 Condition。
 
 ## ACI-0212 会话恢复
 
@@ -148,6 +151,7 @@ ACI-0224 / ADR-033 增加平台运营动作：
 - `CONDITION_CONFIRM` 仅允许精确 tenant/clinic、Patient、当前 Encounter 范围内具有有效 `DOCTOR` 岗位、`PHYSICIAN` 资格、active membership 与服务端可信 `PractitionerRole/*` 绑定的医生本人执行。
 - 护士、诊所管理员、平台管理员、AI、跨范围、资格过期或缺少 PractitionerRole 的主体默认拒绝。SOLO 模式不放宽此边界。
 - 客户端不能授权、代签或选择较低确认状态；服务端固定正式资源为 active + confirmed，并重新核验 Encounter/Patient scope。前端隐藏按钮、展示状态或调用方提交的 actor/scope 字段均不能代替服务端授权。
+- `CONDITION_VOID` 使用同一权限边界：仅当前 `in-progress` Encounter 的 confirmed + active Condition 可由该医生标记为 `entered-in-error`。护士、管理员、AI 与已结束接诊默认拒绝。撤销必须携带 `If-Match` 与原因，不能硬删除或静默改写编码。
 
 ## ACI-0181 员工预约权限
 

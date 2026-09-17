@@ -36,6 +36,9 @@ export interface CaptureDeviceView {
   id: string;
   state: CaptureDeviceState;
   lastHeartbeatAt: string;
+  observedAt?: string;
+  activeEncounterId?: string;
+  activePatientLabel?: string;
 }
 
 export interface CaptureCommandView {
@@ -77,6 +80,34 @@ export function captureDeviceState(
     : stored;
 }
 
+export function presentCaptureDevice(input: {
+  id: string;
+  storedState: Exclude<CaptureDeviceState, "OFFLINE">;
+  lastHeartbeatAt: string;
+  now: Date;
+  activeEncounterId?: string;
+  activePatientLabel?: string;
+}): CaptureDeviceView {
+  const state = captureDeviceState(
+    input.storedState,
+    input.lastHeartbeatAt,
+    input.now,
+  );
+  const dockingLive = state === "READY" || state === "BUSY";
+  return {
+    id: input.id,
+    state,
+    lastHeartbeatAt: input.lastHeartbeatAt,
+    observedAt: input.now.toISOString(),
+    ...(dockingLive && input.activeEncounterId
+      ? { activeEncounterId: input.activeEncounterId }
+      : {}),
+    ...(dockingLive && input.activePatientLabel
+      ? { activePatientLabel: input.activePatientLabel }
+      : {}),
+  };
+}
+
 export function captureConnectionIsUnstable(
   lastHeartbeatAt: string,
   now: Date,
@@ -86,18 +117,29 @@ export function captureConnectionIsUnstable(
   );
 }
 
+const ACKNOWLEDGEMENT_STATES: Record<
+  CaptureCommandAction,
+  readonly CaptureRunState[]
+> = {
+  START: ["RECORDING", "INTERRUPTED", "FAILED"],
+  PAUSE: ["PAUSED", "INTERRUPTED", "FAILED"],
+  RESUME: ["RECORDING", "INTERRUPTED", "FAILED"],
+  STOP: ["UPLOADING", "FAILED"],
+  WITHDRAW_CONSENT: ["CONSENT_WITHDRAWN"],
+};
+
+export function isValidCaptureAcknowledgement(
+  action: CaptureCommandAction,
+  actualState: CaptureRunState,
+): boolean {
+  return ACKNOWLEDGEMENT_STATES[action].includes(actualState);
+}
+
 export function captureStateForAcknowledgement(
   action: CaptureCommandAction,
   actualState: CaptureRunState,
 ): CaptureRunState {
-  const allowed: Record<CaptureCommandAction, readonly CaptureRunState[]> = {
-    START: ["RECORDING", "INTERRUPTED", "FAILED"],
-    PAUSE: ["PAUSED", "INTERRUPTED", "FAILED"],
-    RESUME: ["RECORDING", "INTERRUPTED", "FAILED"],
-    STOP: ["UPLOADING", "FAILED"],
-    WITHDRAW_CONSENT: ["CONSENT_WITHDRAWN"],
-  };
-  if (!allowed[action].includes(actualState)) {
+  if (!isValidCaptureAcknowledgement(action, actualState)) {
     throw new Error(`Invalid ${action} acknowledgement: ${actualState}`);
   }
   return actualState;

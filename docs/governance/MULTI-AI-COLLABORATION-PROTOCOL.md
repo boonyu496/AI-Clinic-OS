@@ -96,7 +96,7 @@
 落地方式：
 
 - 实施 AI 在离岗时把 Task 状态置为 `AWAITING_REVIEW`，并在锁文件"下一个可领取任务"写明"由其他 AI 复审 ACI-XXXX"。
-- 审查 AI 上岗后领取该复审任务，产出 `.agents/work-items/validation-reports/` 下的独立报告，**不修改被审代码**（发现问题则记录并退回，或另开修复 Task）。
+- 审查 AI 上岗后领取该复审任务，**严格遵循 [`INDEPENDENT-REVIEW-PROTOCOL.md`](./INDEPENDENT-REVIEW-PROTOCOL.md) 七步法**执行隔离复核，产出 `.agents/work-items/validation-reports/` 下的独立报告，**不修改被审代码**（发现问题则记录并退回，或另开修复 Task）。
 - 这样既满足医疗项目对高风险变更的独立验证要求，又不会为一次改错别字也强行拉一个审查 AI。
 
 ## 6. 交接文档规范（三层，各司其职）
@@ -176,6 +176,7 @@
 
 - 宪法：[`AGENTS.md`](../../AGENTS.md)
 - 在岗锁：[`AI-ONDUTY.md`](../../AI-ONDUTY.md)
+- 独立复核协议规范：[`INDEPENDENT-REVIEW-PROTOCOL.md`](./INDEPENDENT-REVIEW-PROTOCOL.md)
 - 交接协议细则：[`HANDOFF-PROTOCOL.md`](./HANDOFF-PROTOCOL.md)
 - 任务执行协议：[`TASK-EXECUTION-PROTOCOL.md`](./TASK-EXECUTION-PROTOCOL.md)
 - 下一步路线图：[`NEXT-TASK-ROADMAP.md`](./NEXT-TASK-ROADMAP.md)

@@ -414,7 +414,8 @@ export function registerClinicalScribeRoutes(
     return { data: { device }, correlationId: request.id };
   });
 
-  app.get("/v1/clinical-scribe/capture-devices/current", async (request) => {
+  app.get("/v1/clinical-scribe/capture-devices/current", async (request, reply) => {
+    reply.header("Cache-Control", "no-store");
     const authorized = await authorizedRequest(
       request,
       options,
@@ -427,6 +428,36 @@ export function registerClinicalScribeRoutes(
     });
     return { data: { device: device ?? null }, correlationId: request.id };
   });
+
+  const captureActiveEncounterBodySchema = z.object({
+    encounterId: z.string().optional(),
+    patientLabel: z.string().optional(),
+  });
+
+  app.post(
+    "/v1/clinical-scribe/capture-devices/active-encounter",
+    async (request) => {
+      const body = captureActiveEncounterBodySchema.parse(request.body ?? {});
+      const authorized = await authorizedRequest(
+        request,
+        options,
+        authorizationActionIds.CLINICAL_SCRIBE_CONTROL,
+      );
+      const coordinator = captureCoordinatorFrom(options);
+      const device = await coordinator.setActiveEncounter({
+        context: authorized.context,
+        actor: authorized.actor,
+        correlationId: request.id,
+        ...(body.encounterId !== undefined
+          ? { encounterId: body.encounterId }
+          : {}),
+        ...(body.patientLabel !== undefined
+          ? { patientLabel: body.patientLabel }
+          : {}),
+      });
+      return { data: { device: device ?? null }, correlationId: request.id };
+    },
+  );
 
   app.post(
     "/v1/clinical-scribe/capture-devices/:deviceId/heartbeat",

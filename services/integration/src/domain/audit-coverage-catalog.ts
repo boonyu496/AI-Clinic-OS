@@ -138,6 +138,71 @@ export const AUDIT_COVERAGE_CATALOG: readonly AuditCoverageEntry[] = [
       "Clinic-scoped knowledge catalog GET stays an informational read: add an append-only view event before claiming audit coverage, and never fail-closed-block charting, prescribing, billing, or dispensing if that write fails.",
   },
   {
+    family: "KNOWLEDGE",
+    event: "DIAGNOSIS_CODE_RELEASE_IMPORTED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/database/diagnosis-code-catalog-repository.ts",
+      "services/integration/src/routes/platform-admin.ts",
+    ],
+    failClosedEvidence:
+      "services/integration/src/routes/platform-admin.test.ts",
+  },
+  {
+    family: "KNOWLEDGE",
+    event: "DIAGNOSIS_CODE_RELEASE_ACTIVATED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/database/diagnosis-code-catalog-repository.ts",
+      "services/integration/src/routes/platform-admin.ts",
+    ],
+    failClosedEvidence:
+      "services/integration/src/routes/platform-admin.test.ts",
+  },
+  {
+    family: "KNOWLEDGE",
+    event: "DIAGNOSIS_CODE_RELEASE_SUPERSEDED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/database/diagnosis-code-catalog-repository.ts",
+    ],
+    failClosedEvidence:
+      "services/integration/src/routes/platform-admin.test.ts",
+  },
+  {
+    family: "KNOWLEDGE",
+    event: "DIAGNOSIS_CODE_RELEASE_REVOKED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/database/diagnosis-code-catalog-repository.ts",
+      "services/integration/src/routes/platform-admin.ts",
+    ],
+    failClosedEvidence:
+      "services/integration/src/routes/platform-admin.test.ts",
+  },
+  {
+    family: "AI",
+    event: "DIAGNOSIS_CANDIDATE_GENERATED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/database/diagnosis-code-candidate-run-repository.ts",
+      "services/integration/src/routes/diagnosis-candidates.ts",
+    ],
+    failClosedEvidence:
+      "services/integration/src/application/diagnosis-code-candidate-application.test.ts",
+  },
+  {
+    family: "AI",
+    event: "DIAGNOSIS_CANDIDATE_ACCEPTED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/database/diagnosis-code-candidate-run-repository.ts",
+      "services/integration/src/routes/diagnosis-candidates.ts",
+    ],
+    failClosedEvidence:
+      "services/integration/src/routes/diagnosis-candidates.test.ts",
+  },
+  {
     family: "AI",
     event: "AI_RUN_CREATED",
     status: "IMPLEMENTED",

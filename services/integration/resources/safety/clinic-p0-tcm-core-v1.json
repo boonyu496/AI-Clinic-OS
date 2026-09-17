@@ -1,0 +1,528 @@
+{
+  "rulePackId": "clinic.p0.tcm-core",
+  "rulePackVersion": "1",
+  "license": "FIRST_PARTY_CLINIC_AUTHORED",
+  "contentHash": "57b9a710961c46dcfb44d758478040dbb9ba24570cdfb28d18b0e0101941b192",
+  "coverage": {
+    "TCM_CATALOG": "COVERED",
+    "TCM_EIGHTEEN_INCOMPATIBLES": "COVERED",
+    "TCM_NINETEEN_FEARS": "COVERED",
+    "TCM_PREGNANCY_FORBIDDEN": "COVERED",
+    "TCM_TOXIC_HERB": "COVERED",
+    "TCM_DOSE_RANGE": "COVERED",
+    "TCM_DUPLICATE_HERB": "COVERED",
+    "TCM_PROFESSIONAL_AUTHORITY": "COVERED"
+  },
+  "coreHerbCodes": [
+    "badou",
+    "baiji",
+    "bailian",
+    "baishao",
+    "banmao",
+    "banxia",
+    "beimu",
+    "beishashen",
+    "caowu",
+    "chansu",
+    "chishao",
+    "chishizhi",
+    "chuanbeimu",
+    "chuanwu",
+    "dahuang",
+    "daji",
+    "danshen",
+    "dingxiang",
+    "ezhu",
+    "fuzi",
+    "gancao",
+    "gansui",
+    "gualou",
+    "gualoupi",
+    "gualouren",
+    "guangui",
+    "haizao",
+    "honghua",
+    "kushen",
+    "langdu",
+    "lilu",
+    "liuhuang",
+    "mangxiao",
+    "maqianzi",
+    "mituoseng",
+    "nanshashen",
+    "pishuang",
+    "puxiao",
+    "qianniuzi",
+    "quanxie",
+    "renshen",
+    "rougui",
+    "sanleng",
+    "shaoyao",
+    "shashen",
+    "shexiang",
+    "shuiyin",
+    "taoren",
+    "tianhuafen",
+    "wugong",
+    "wulingzhi",
+    "wutou",
+    "xijiao",
+    "xixin",
+    "xuanshen",
+    "yaxiao",
+    "yuanhua",
+    "yujin",
+    "zhebeimu"
+  ],
+  "herbAliasGroups": [
+    {
+      "canonicalCode": "wutou",
+      "canonicalName": "乌头",
+      "aliases": [
+        {
+          "herbCode": "chuanwu",
+          "name": "川乌"
+        },
+        {
+          "herbCode": "caowu",
+          "name": "草乌"
+        },
+        {
+          "herbCode": "fuzi",
+          "name": "附子"
+        }
+      ]
+    },
+    {
+      "canonicalCode": "beimu",
+      "canonicalName": "贝母",
+      "aliases": [
+        {
+          "herbCode": "chuanbeimu",
+          "name": "川贝母"
+        },
+        {
+          "herbCode": "zhebeimu",
+          "name": "浙贝母"
+        }
+      ]
+    },
+    {
+      "canonicalCode": "gualou",
+      "canonicalName": "瓜蒌",
+      "aliases": [
+        {
+          "herbCode": "gualoupi",
+          "name": "瓜蒌皮"
+        },
+        {
+          "herbCode": "gualouren",
+          "name": "瓜蒌仁"
+        },
+        {
+          "herbCode": "tianhuafen",
+          "name": "天花粉"
+        }
+      ]
+    },
+    {
+      "canonicalCode": "shaoyao",
+      "canonicalName": "芍药",
+      "aliases": [
+        {
+          "herbCode": "baishao",
+          "name": "白芍"
+        },
+        {
+          "herbCode": "chishao",
+          "name": "赤芍"
+        }
+      ]
+    },
+    {
+      "canonicalCode": "shashen",
+      "canonicalName": "沙参",
+      "aliases": [
+        {
+          "herbCode": "beishashen",
+          "name": "北沙参"
+        },
+        {
+          "herbCode": "nanshashen",
+          "name": "南沙参"
+        }
+      ]
+    },
+    {
+      "canonicalCode": "puxiao",
+      "canonicalName": "朴硝",
+      "aliases": [
+        {
+          "herbCode": "mangxiao",
+          "name": "芒硝"
+        }
+      ]
+    },
+    {
+      "canonicalCode": "guangui",
+      "canonicalName": "官桂",
+      "aliases": [
+        {
+          "herbCode": "rougui",
+          "name": "肉桂"
+        }
+      ]
+    }
+  ],
+  "eighteenIncompatibleRules": [
+    {
+      "herbCodeA": "gancao",
+      "herbCodeB": "gansui",
+      "nameA": "甘草",
+      "nameB": "甘遂",
+      "group": "甘草组"
+    },
+    {
+      "herbCodeA": "gancao",
+      "herbCodeB": "daji",
+      "nameA": "甘草",
+      "nameB": "大戟",
+      "group": "甘草组"
+    },
+    {
+      "herbCodeA": "gancao",
+      "herbCodeB": "haizao",
+      "nameA": "甘草",
+      "nameB": "海藻",
+      "group": "甘草组"
+    },
+    {
+      "herbCodeA": "gancao",
+      "herbCodeB": "yuanhua",
+      "nameA": "甘草",
+      "nameB": "芫花",
+      "group": "甘草组"
+    },
+    {
+      "herbCodeA": "wutou",
+      "herbCodeB": "beimu",
+      "nameA": "乌头",
+      "nameB": "贝母",
+      "group": "乌头组"
+    },
+    {
+      "herbCodeA": "wutou",
+      "herbCodeB": "gualou",
+      "nameA": "乌头",
+      "nameB": "瓜蒌",
+      "group": "乌头组"
+    },
+    {
+      "herbCodeA": "wutou",
+      "herbCodeB": "banxia",
+      "nameA": "乌头",
+      "nameB": "半夏",
+      "group": "乌头组"
+    },
+    {
+      "herbCodeA": "wutou",
+      "herbCodeB": "bailian",
+      "nameA": "乌头",
+      "nameB": "白蔹",
+      "group": "乌头组"
+    },
+    {
+      "herbCodeA": "wutou",
+      "herbCodeB": "baiji",
+      "nameA": "乌头",
+      "nameB": "白及",
+      "group": "乌头组"
+    },
+    {
+      "herbCodeA": "lilu",
+      "herbCodeB": "renshen",
+      "nameA": "藜芦",
+      "nameB": "人参",
+      "group": "藜芦组"
+    },
+    {
+      "herbCodeA": "lilu",
+      "herbCodeB": "shashen",
+      "nameA": "藜芦",
+      "nameB": "沙参",
+      "group": "藜芦组"
+    },
+    {
+      "herbCodeA": "lilu",
+      "herbCodeB": "danshen",
+      "nameA": "藜芦",
+      "nameB": "丹参",
+      "group": "藜芦组"
+    },
+    {
+      "herbCodeA": "lilu",
+      "herbCodeB": "xuanshen",
+      "nameA": "藜芦",
+      "nameB": "玄参",
+      "group": "藜芦组"
+    },
+    {
+      "herbCodeA": "lilu",
+      "herbCodeB": "kushen",
+      "nameA": "藜芦",
+      "nameB": "苦参",
+      "group": "藜芦组"
+    },
+    {
+      "herbCodeA": "lilu",
+      "herbCodeB": "xixin",
+      "nameA": "藜芦",
+      "nameB": "细辛",
+      "group": "藜芦组"
+    },
+    {
+      "herbCodeA": "lilu",
+      "herbCodeB": "shaoyao",
+      "nameA": "藜芦",
+      "nameB": "芍药",
+      "group": "藜芦组"
+    }
+  ],
+  "nineteenFearRules": [
+    {
+      "herbCodeA": "liuhuang",
+      "herbCodeB": "puxiao",
+      "nameA": "硫黄",
+      "nameB": "朴硝"
+    },
+    {
+      "herbCodeA": "shuiyin",
+      "herbCodeB": "pishuang",
+      "nameA": "水银",
+      "nameB": "砒霜"
+    },
+    {
+      "herbCodeA": "langdu",
+      "herbCodeB": "mituoseng",
+      "nameA": "狼毒",
+      "nameB": "密陀僧"
+    },
+    {
+      "herbCodeA": "badou",
+      "herbCodeB": "qianniuzi",
+      "nameA": "巴豆",
+      "nameB": "牵牛子"
+    },
+    {
+      "herbCodeA": "dingxiang",
+      "herbCodeB": "yujin",
+      "nameA": "丁香",
+      "nameB": "郁金"
+    },
+    {
+      "herbCodeA": "chuanwu",
+      "herbCodeB": "xijiao",
+      "nameA": "川乌",
+      "nameB": "犀角"
+    },
+    {
+      "herbCodeA": "yaxiao",
+      "herbCodeB": "sanleng",
+      "nameA": "牙硝",
+      "nameB": "三棱"
+    },
+    {
+      "herbCodeA": "guangui",
+      "herbCodeB": "chishizhi",
+      "nameA": "官桂",
+      "nameB": "赤石脂"
+    },
+    {
+      "herbCodeA": "renshen",
+      "herbCodeB": "wulingzhi",
+      "nameA": "人参",
+      "nameB": "五灵脂"
+    }
+  ],
+  "pregnancyForbiddenHerbs": [
+    {
+      "herbCode": "banxia",
+      "name": "半夏",
+      "level": "FORBIDDEN"
+    },
+    {
+      "herbCode": "fuzi",
+      "name": "附子",
+      "level": "FORBIDDEN"
+    },
+    {
+      "herbCode": "chuanwu",
+      "name": "川乌",
+      "level": "FORBIDDEN"
+    },
+    {
+      "herbCode": "caowu",
+      "name": "草乌",
+      "level": "FORBIDDEN"
+    },
+    {
+      "herbCode": "shexiang",
+      "name": "麝香",
+      "level": "FORBIDDEN"
+    },
+    {
+      "herbCode": "sanleng",
+      "name": "三棱",
+      "level": "FORBIDDEN"
+    },
+    {
+      "herbCode": "ezhu",
+      "name": "莪术",
+      "level": "FORBIDDEN"
+    },
+    {
+      "herbCode": "yuanhua",
+      "name": "芫花",
+      "level": "FORBIDDEN"
+    },
+    {
+      "herbCode": "gansui",
+      "name": "甘遂",
+      "level": "FORBIDDEN"
+    },
+    {
+      "herbCode": "badou",
+      "name": "巴豆",
+      "level": "FORBIDDEN"
+    },
+    {
+      "herbCode": "banmao",
+      "name": "斑蝥",
+      "level": "FORBIDDEN"
+    },
+    {
+      "herbCode": "maqianzi",
+      "name": "马钱子",
+      "level": "FORBIDDEN"
+    },
+    {
+      "herbCode": "dahuang",
+      "name": "大黄",
+      "level": "CAUTION"
+    },
+    {
+      "herbCode": "mangxiao",
+      "name": "芒硝",
+      "level": "CAUTION"
+    },
+    {
+      "herbCode": "taoren",
+      "name": "桃仁",
+      "level": "CAUTION"
+    },
+    {
+      "herbCode": "honghua",
+      "name": "红花",
+      "level": "CAUTION"
+    }
+  ],
+  "toxicHerbs": [
+    {
+      "herbCode": "fuzi",
+      "name": "附子",
+      "toxicity": "TOXIC",
+      "maxDoseG": "15"
+    },
+    {
+      "herbCode": "chuanwu",
+      "name": "川乌",
+      "toxicity": "TOXIC",
+      "maxDoseG": "3"
+    },
+    {
+      "herbCode": "caowu",
+      "name": "草乌",
+      "toxicity": "TOXIC",
+      "maxDoseG": "3"
+    },
+    {
+      "herbCode": "banmao",
+      "name": "斑蝥",
+      "toxicity": "GREATLY_TOXIC",
+      "maxDoseG": "0.06"
+    },
+    {
+      "herbCode": "maqianzi",
+      "name": "马钱子",
+      "toxicity": "GREATLY_TOXIC",
+      "maxDoseG": "0.6"
+    },
+    {
+      "herbCode": "chansu",
+      "name": "蟾酥",
+      "toxicity": "TOXIC",
+      "maxDoseG": "0.03"
+    },
+    {
+      "herbCode": "quanxie",
+      "name": "全蝎",
+      "toxicity": "TOXIC",
+      "maxDoseG": "5"
+    },
+    {
+      "herbCode": "wugong",
+      "name": "蜈蚣",
+      "toxicity": "TOXIC",
+      "maxDoseG": "3"
+    }
+  ],
+  "herbDoseRanges": [
+    {
+      "herbCode": "gancao",
+      "minDoseG": "2",
+      "maxDoseG": "10",
+      "unit": "g"
+    },
+    {
+      "herbCode": "fuzi",
+      "minDoseG": "3",
+      "maxDoseG": "15",
+      "unit": "g"
+    },
+    {
+      "herbCode": "chuanwu",
+      "maxDoseG": "3",
+      "unit": "g"
+    },
+    {
+      "herbCode": "caowu",
+      "maxDoseG": "3",
+      "unit": "g"
+    },
+    {
+      "herbCode": "banmao",
+      "maxDoseG": "0.06",
+      "unit": "g"
+    },
+    {
+      "herbCode": "maqianzi",
+      "maxDoseG": "0.6",
+      "unit": "g"
+    },
+    {
+      "herbCode": "chansu",
+      "maxDoseG": "0.03",
+      "unit": "g"
+    },
+    {
+      "herbCode": "quanxie",
+      "maxDoseG": "5",
+      "unit": "g"
+    },
+    {
+      "herbCode": "wugong",
+      "maxDoseG": "3",
+      "unit": "g"
+    }
+  ]
+}

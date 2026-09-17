@@ -188,6 +188,12 @@ function toMilliseconds(value: string): number {
   return Math.round(numeric);
 }
 
+export function iflytekResultPollDelayMs(attempt: number): number {
+  if (attempt <= 0) return 0;
+  if (attempt <= 4) return 1_000;
+  return 2_000;
+}
+
 export class IflytekLfasrBatchTranscriptionProvider implements AsrBatchTranscriptionProvider {
   private readonly fetchImplementation: typeof fetch;
   private readonly endpoint: string;
@@ -280,7 +286,7 @@ export class IflytekLfasrBatchTranscriptionProvider implements AsrBatchTranscrip
 
   private async pollResult(orderId: string): Promise<string> {
     for (let attempt = 0; attempt < this.maxPolls; attempt += 1) {
-      if (attempt > 0) await this.sleep(2_000);
+      if (attempt > 0) await this.sleep(iflytekResultPollDelayMs(attempt));
       const query = this.authQuery();
       query.set("orderId", orderId);
       query.set("resultType", "transfer");

@@ -1,0 +1,61 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-022806",
+  "work_item_id": "ACI-0228",
+  "risk_level": "HIGH",
+  "scope": { "scope_type": "PROJECT", "tenant_id": "GLOBAL", "clinic_id": "GLOBAL" },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "5c2d3ecba3b1decb64131a8bd98c6b71363cc0b2 (previous FAIL c0376ba72df5b049b8032b39098767d7daeffe38)",
+  "commands": [
+    "detached exact SHA, 9 changed paths, diff --check and offline frozen install",
+    "Python scaffold 18 tests, targeted Vitest 28 tests, full Integration Vitest 1120 tests",
+    "Integration tsc, scoped ESLint and Prettier, work-item and handoff checks, three governance self hashes",
+    "independent full-envelope unlisted row and owner note custom output overwrite/deletion probes",
+    "real PostgreSQL 0048 and full verify"
+  ],
+  "results": [
+    {
+      "command": "detached exact SHA, 9 changed paths, diff --check and offline frozen install",
+      "status": "PASS",
+      "evidence_ref": { "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r6.md", "integrity_sha256": "4876f7d4332ed1c6e412c842f28d57d5949789f8929215a06cf11ac16a117d58" }
+    },
+    {
+      "command": "Python scaffold 18 tests, targeted Vitest 28 tests, full Integration Vitest 1120 tests",
+      "status": "PASS",
+      "evidence_ref": { "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r6.md", "integrity_sha256": "4876f7d4332ed1c6e412c842f28d57d5949789f8929215a06cf11ac16a117d58" }
+    },
+    {
+      "command": "Integration tsc, scoped ESLint and Prettier, work-item and handoff checks, three governance self hashes",
+      "status": "FAIL",
+      "evidence_ref": { "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r6.md", "integrity_sha256": "4876f7d4332ed1c6e412c842f28d57d5949789f8929215a06cf11ac16a117d58" }
+    },
+    {
+      "command": "independent full-envelope unlisted row and owner note custom output overwrite/deletion probes",
+      "status": "FAIL",
+      "evidence_ref": { "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r6.md", "integrity_sha256": "4876f7d4332ed1c6e412c842f28d57d5949789f8929215a06cf11ac16a117d58" }
+    },
+    {
+      "command": "real PostgreSQL 0048 and full verify",
+      "status": "NOT_RUN",
+      "evidence_ref": { "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r6.md", "integrity_sha256": "4876f7d4332ed1c6e412c842f28d57d5949789f8929215a06cf11ac16a117d58" }
+    }
+  ],
+  "coverage": [
+    "R5-1 invalid items marker-only foreign files are preserved",
+    "R6-1 full-envelope foreign custom output with unlisted NEDL code and owner note is still overwritten or deleted",
+    "R4-1 and R4-2 product identity and catalog admission unchanged"
+  ],
+  "unverified_items": [
+    "Real PostgreSQL 0048 migration, PK, rollback, concurrency, clinic isolation and audit persistence",
+    "Full verify after existing ACI-0226 handoff failure",
+    "Live sources, clinical review, L4, browser E2E, merge and deployment"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    { "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r6.md", "integrity_sha256": "4876f7d4332ed1c6e412c842f28d57d5949789f8929215a06cf11ac16a117d58" }
+  ],
+  "integrity_sha256": "ee0ef1e7a1ed897079dbcadc9744646602a756dc5a442475c3cfcba1278ba0d8"
+}

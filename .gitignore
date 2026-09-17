@@ -26,6 +26,15 @@ blob-report/
 playwright/.cache/
 
 
+# Copyrighted NHC ICD-10 clinical workbooks must not enter source control.
+*临床版*.xlsx
+*临床版*.xls
+*临床版*.rar
+
+# Knowledge ingestion raw dumps (NMPA/GitHub clones) must not enter source control.
+tools/knowledge-ingestion/data/raw/
+tools/knowledge-ingestion/data/processed/*.json
+
 # Local historical backups are reference-only and must not enter controlled source.
 .aci0103-backend-backup/
 .aci0103-frontend-backup/

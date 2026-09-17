@@ -8,6 +8,7 @@ import type {
   AllergyRecordInput,
   AllergyVerificationInput,
   ClinicalActor,
+  ConditionVoidInput,
   VitalSignCorrectionInput,
   VitalSignDto,
   VitalSignInput,
@@ -66,6 +67,21 @@ export interface ClinicalRecordGateway {
     actor: ClinicalActor;
     condition: ConditionRecordInput;
     idempotencyReference: string;
+  }): Promise<ConditionDto>;
+  readCondition(
+    context: RequestContext,
+    patientId: string,
+    resourceId: string,
+  ): Promise<ConditionDto>;
+  voidCondition(input: {
+    context: RequestContext;
+    patientId: string;
+    encounterId: string;
+    conditionId: string;
+    actor: ClinicalActor;
+    correction: ConditionVoidInput;
+    idempotencyReference: string;
+    expectedVersion: string;
   }): Promise<ConditionDto>;
   readAllergy(
     context: RequestContext,

@@ -24,6 +24,16 @@ function gateway(
     correctVitalSign: vi.fn().mockResolvedValue({ id: "obs-1", version: "2" }),
     listAllergies: vi.fn().mockResolvedValue([]),
     listConditions: vi.fn().mockResolvedValue([]),
+    createCondition: vi.fn().mockResolvedValue({
+      id: "condition-1",
+      version: "1",
+      encounterId: "encounter-1",
+      verificationStatus: "confirmed",
+      clinicalStatus: "active",
+      code: [{ system: "http://hl7.org/fhir/sid/icd-10", code: "I10" }],
+    }),
+    readCondition: vi.fn(),
+    voidCondition: vi.fn(),
     readAllergy: vi.fn(),
     createAllergy: vi.fn().mockResolvedValue({ id: "allergy-1", version: "1" }),
     verifyAllergy: vi.fn().mockResolvedValue({ id: "allergy-1", version: "2" }),
@@ -713,6 +723,54 @@ describe("ClinicalRecordApplicationService", () => {
     expect(recordSuccess).toHaveBeenCalledWith(
       expect.objectContaining({
         eventType: "CONDITION_CONFIRMED",
+        resourceType: "Condition",
+      }),
+    );
+  });
+
+  it("records a condition void as entered-in-error without deleting the Condition", async () => {
+    const recordSuccess = vi.fn().mockResolvedValue(undefined);
+    const voidCondition = vi.fn().mockResolvedValue({
+      id: "condition-1",
+      version: "2",
+      encounterId: "encounter-1",
+      verificationStatus: "entered-in-error",
+      code: [{ system: "http://hl7.org/fhir/sid/icd-10", code: "I10" }],
+    });
+    const service = new ClinicalRecordApplicationService({
+      gateway: gateway({
+        readCondition: vi.fn().mockResolvedValue({
+          id: "condition-1",
+          version: "1",
+          encounterId: "encounter-1",
+          clinicalStatus: "active",
+          verificationStatus: "confirmed",
+          code: [{ system: "http://hl7.org/fhir/sid/icd-10", code: "I10" }],
+        }),
+        voidCondition,
+      }),
+      accessAuditRepository: { recordRead: vi.fn() },
+      writeIntentRepository: intentRepository({ recordSuccess }),
+    });
+
+    await service.voidCondition({
+      context,
+      encounterId: "encounter-1",
+      conditionId: "condition-1",
+      expectedVersion: "1",
+      actor,
+      correlationId: "corr-condition-void",
+      idempotencyKey: "idem-condition-void",
+      correction: {
+        reasonCode: "DATA_ENTRY_ERROR",
+        reasonText: "诊断选择错误",
+      },
+    });
+
+    expect(voidCondition).toHaveBeenCalledTimes(1);
+    expect(recordSuccess).toHaveBeenCalledWith(
+      expect.objectContaining({
+        eventType: "CONDITION_VOIDED",
         resourceType: "Condition",
       }),
     );

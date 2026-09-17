@@ -1,5 +1,6 @@
 import { IflytekLfasrBatchTranscriptionProvider } from "../adapters/asr/iflytek-lfasr-batch-transcription-provider.js";
 import { OpenAiCompatibleNoteDraftGenerator } from "../adapters/scribe/openai-compatible-note-draft-generator.js";
+import { OpenAiCompatibleDiagnosisCandidateGenerator } from "../adapters/scribe/openai-compatible-diagnosis-candidate-generator.js";
 import type { ProviderEndpointPolicy } from "../adapters/provider/provider-outbound-policy.js";
 import type { RequestContext } from "../domain/patient.js";
 import { isProviderEndpointAllowed } from "../domain/scribe-runtime-policy.js";
@@ -11,6 +12,7 @@ import {
   type ProviderSecretCustody,
 } from "../ports/provider-secret-custody.js";
 import type { ScribeNoteDraftGenerator } from "../ports/scribe-note-draft-generator.js";
+import type { DiagnosisCodeCandidateGenerator } from "../ports/diagnosis-code-candidate-generator.js";
 
 export interface ClinicalScribeProviderRuntime {
   resolveAsr(input: {
@@ -26,6 +28,11 @@ export interface ClinicalScribeProviderRuntime {
     actorId: string;
     correlationId: string;
   }): Promise<ScribeNoteDraftGenerator>;
+  resolveDiagnosisCandidate?(input: {
+    context: RequestContext;
+    actorId: string;
+    correlationId: string;
+  }): Promise<DiagnosisCodeCandidateGenerator>;
 }
 
 export class CustodiedClinicalScribeProviderRuntime implements ClinicalScribeProviderRuntime {
@@ -127,6 +134,53 @@ export class CustodiedClinicalScribeProviderRuntime implements ClinicalScribePro
       });
     } catch (error) {
       throw this.unavailable(error, "NOTE_DRAFT_RUNTIME_UNAVAILABLE");
+    }
+  }
+
+  async resolveDiagnosisCandidate(input: {
+    context: RequestContext;
+    actorId: string;
+    correlationId: string;
+  }): Promise<DiagnosisCodeCandidateGenerator> {
+    try {
+      const credential =
+        await this.dependencies.custody.resolveAssignedCredential({
+          ...input.context,
+          kind: "LLM_NOTE_DRAFT",
+          wrappingKeyHex: this.dependencies.wrappingKeyHex,
+          actorId: input.actorId,
+          correlationId: input.correlationId,
+        });
+      if (credential.payload.vendor === "IFLYTEK") {
+        throw new Error("LLM provider assignment is not an LLM credential");
+      }
+      if (
+        !isProviderEndpointAllowed(
+          credential.payload.endpoint,
+          this.dependencies.endpointPolicy,
+        )
+      ) {
+        throw new Error("LLM provider endpoint is forbidden");
+      }
+      return new OpenAiCompatibleDiagnosisCandidateGenerator({
+        vendor: credential.payload.vendor,
+        apiKey: credential.payload.apiKey,
+        endpoint: credential.payload.endpoint,
+        ...(this.dependencies.endpointPolicy
+          ? { endpointPolicy: this.dependencies.endpointPolicy }
+          : {}),
+        ...(this.dependencies.fetchImplementation
+          ? { fetchImplementation: this.dependencies.fetchImplementation }
+          : {}),
+        ...(this.dependencies.timeoutMs
+          ? { timeoutMs: this.dependencies.timeoutMs }
+          : {}),
+        ...(credential.payload.model
+          ? { model: credential.payload.model }
+          : {}),
+      });
+    } catch (error) {
+      throw this.unavailable(error, "DIAGNOSIS_CANDIDATE_UNAVAILABLE");
     }
   }
 

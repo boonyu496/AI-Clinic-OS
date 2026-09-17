@@ -1,0 +1,134 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-022701",
+  "work_item_id": "ACI-0227",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "bba7d5b87a01be46904d824c39a84355dd49ae4c (base e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12)",
+  "commands": [
+    "git detached worktree / exact candidate-base / tracked diff checks",
+    "corepack pnpm install --offline --frozen-lockfile --ignore-scripts",
+    "integration: targeted vitest 7 files / 53 tests",
+    "integration: corepack pnpm exec tsc --noEmit",
+    "integration: corepack pnpm exec vitest run",
+    "python tools/knowledge-ingestion/scripts/test_ingestion_scaffold.py",
+    "corepack pnpm verify",
+    "reviewer tsx review-probes.ts (synthetic negative inputs; no candidate edits)",
+    "Draft202012Validator: candidate ACI-0227 TaskRequest against candidate task-request.schema.json",
+    "static 0048 tenant/clinic and ADR/plan contract review"
+  ],
+  "results": [
+    {
+      "command": "git detached worktree / exact candidate-base / tracked diff checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review.md",
+        "integrity_sha256": "aebdc5b94f7c875a72f04e9076560b96dfea7839954e60f704a8c83be0db4c40"
+      }
+    },
+    {
+      "command": "corepack pnpm install --offline --frozen-lockfile --ignore-scripts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review.md",
+        "integrity_sha256": "aebdc5b94f7c875a72f04e9076560b96dfea7839954e60f704a8c83be0db4c40"
+      }
+    },
+    {
+      "command": "integration: targeted vitest 7 files / 53 tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review.md",
+        "integrity_sha256": "aebdc5b94f7c875a72f04e9076560b96dfea7839954e60f704a8c83be0db4c40"
+      }
+    },
+    {
+      "command": "integration: corepack pnpm exec tsc --noEmit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review.md",
+        "integrity_sha256": "aebdc5b94f7c875a72f04e9076560b96dfea7839954e60f704a8c83be0db4c40"
+      }
+    },
+    {
+      "command": "integration: corepack pnpm exec vitest run",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review.md",
+        "integrity_sha256": "aebdc5b94f7c875a72f04e9076560b96dfea7839954e60f704a8c83be0db4c40"
+      }
+    },
+    {
+      "command": "python tools/knowledge-ingestion/scripts/test_ingestion_scaffold.py",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review.md",
+        "integrity_sha256": "aebdc5b94f7c875a72f04e9076560b96dfea7839954e60f704a8c83be0db4c40"
+      }
+    },
+    {
+      "command": "corepack pnpm verify",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review.md",
+        "integrity_sha256": "aebdc5b94f7c875a72f04e9076560b96dfea7839954e60f704a8c83be0db4c40"
+      }
+    },
+    {
+      "command": "reviewer tsx review-probes.ts (synthetic negative inputs; no candidate edits)",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review.md",
+        "integrity_sha256": "aebdc5b94f7c875a72f04e9076560b96dfea7839954e60f704a8c83be0db4c40"
+      }
+    },
+    {
+      "command": "Draft202012Validator: candidate ACI-0227 TaskRequest against candidate task-request.schema.json",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review.md",
+        "integrity_sha256": "aebdc5b94f7c875a72f04e9076560b96dfea7839954e60f704a8c83be0db4c40"
+      }
+    },
+    {
+      "command": "static 0048 tenant/clinic and ADR/plan contract review",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review.md",
+        "integrity_sha256": "aebdc5b94f7c875a72f04e9076560b96dfea7839954e60f704a8c83be0db4c40"
+      }
+    }
+  ],
+  "coverage": [
+    "Exact candidate/base and isolated detached verification; protected western pack/pin/server/routes/doctor-web unchanged",
+    "Fixed western/TCM safety suite, 0048 filename, types and offline scaffold checks: 7/53, tsc, Python 4 PASS",
+    "Integration full existing suite: 162 files/1082 tests PASS, 10 files/20 tests already SKIPPED",
+    "R1-R4 dynamic counterexamples: unwritten dose PASS, alias duplicate PASS, zero dose PASS, covered-empty rule and forged hash PASS",
+    "R5 static release/audit scope isolation regression versus 0037; R6 TaskRequest 13 schema errors and placeholder reference hash",
+    "R7 Proposed ADR complete safety contract and R8 conflicting executable planning examples"
+  ],
+  "unverified_items": [
+    "Real database migration/rollback and dynamic cross-tenant tests; numbering test only proves filename presence",
+    "Existing skipped integration boundary tests (10 files/20 tests); full verify halted at inherited missing ACI-0226 handoff",
+    "After verify halt: sensitive-log scan, deployment/recovery gates, dependency audit, formatting, lint, full-workspace types/tests/build not reached",
+    "Clinical rules/thresholds/provenance, licensed sources and physician sign-off NOT TESTED; report is software/contract review only",
+    "Live NMPA/HTTP refusal simulation, GitHub clone/license verification, product-level import, Provider, browser E2E and deployment NOT TESTED",
+    "ADR-035 acceptance, L4 implementation, owner acceptance, merge/push/deploy and production use NOT AUTHORIZED by this review"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review.md",
+      "integrity_sha256": "aebdc5b94f7c875a72f04e9076560b96dfea7839954e60f704a8c83be0db4c40"
+    }
+  ],
+  "integrity_sha256": "5ce1ffa49d2a789f99f2ec411e560ed6463c0b3f9130033d47befcbabadcd259"
+}

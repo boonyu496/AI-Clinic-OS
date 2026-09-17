@@ -3,6 +3,7 @@ import { Pool } from "pg";
 import { DeepSeekProviderAdapter } from "./adapters/deepseek/deepseek-provider-adapter.js";
 import { createMedplumClinicalGateway } from "./adapters/medplum/medplum-clinical-gateway.js";
 import { AiDraftApplicationService } from "./application/ai-draft-application-service.js";
+import { DiagnosisCodeCandidateApplication } from "./application/diagnosis-code-candidate-application.js";
 import { ClinicalScribeApplicationService } from "./application/clinical-scribe-application-service.js";
 import { ClinicalWriteReconciler } from "./application/clinical-write-reconciler.js";
 import { FixedDevelopmentPrincipalResolver } from "./adapters/construction/fixed-principal-resolver.js";
@@ -343,6 +344,25 @@ const staffSessionBootstrapPrincipalResolver =
       )
     : runtimeSelection.principalResolver;
 
+const diagnosisCodeCandidateApplication = clinicalWriteRuntime
+  ? new DiagnosisCodeCandidateApplication({
+      catalog: clinicalWriteRuntime.diagnosisCodeCatalogRepository,
+      runs: clinicalWriteRuntime.diagnosisCodeCandidateRunRepository,
+      ...(clinicalScribeProviderRuntime?.resolveDiagnosisCandidate
+        ? {
+            resolveGenerator: (input) =>
+              clinicalScribeProviderRuntime.resolveDiagnosisCandidate!(input),
+          }
+        : {}),
+      ...(clinicalGateway
+        ? {
+            clinicalGateway,
+            clinicalRecordGateway: clinicalGateway as never,
+          }
+        : {}),
+    })
+  : undefined;
+
 const app = buildApp({
   logger: true,
   appointmentModuleEnabled: environment.APPOINTMENT_MODULE_ENABLED,
@@ -457,6 +477,8 @@ const app = buildApp({
           clinicalWriteRuntime.clinicalDrugErpMappingRepository,
         knowledgeSourceCatalogRepository:
           clinicalWriteRuntime.knowledgeSourceCatalogRepository,
+        diagnosisCodeCatalogRepository:
+          clinicalWriteRuntime.diagnosisCodeCatalogRepository,
       }
     : {}),
   ...(patientConfirmationRuntime
@@ -469,6 +491,9 @@ const app = buildApp({
     : {}),
   ...(aiDraftRepository ? { aiDraftRepository } : {}),
   ...(aiDraftApplicationService ? { aiDraftApplicationService } : {}),
+  ...(diagnosisCodeCandidateApplication
+    ? { diagnosisCodeCandidateApplication }
+    : {}),
 });
 
 const clinicalWriteReconciler =

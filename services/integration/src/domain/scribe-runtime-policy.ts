@@ -16,6 +16,18 @@ export type AsrVendor = (typeof asrVendors)[number];
 export type LlmVendor = (typeof llmVendors)[number];
 export type ProviderVendor = (typeof providerVendors)[number];
 
+export const aiRunProviderIds = ["deepseek", "openai_compatible"] as const;
+export type AiRunProviderId = (typeof aiRunProviderIds)[number];
+
+/** Persist the assigned LLM vendor, not a hardcoded DeepSeek label. */
+export function aiRunProviderId(vendor: string | undefined): AiRunProviderId {
+  const normalized = vendor?.trim().toLowerCase();
+  if (normalized === "openai_compatible") {
+    return "openai_compatible";
+  }
+  return "deepseek";
+}
+
 export const domesticProcessingRegion = "CN" as const;
 
 export type DomesticProcessingRegion = typeof domesticProcessingRegion;

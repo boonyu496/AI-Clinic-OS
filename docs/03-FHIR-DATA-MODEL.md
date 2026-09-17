@@ -44,15 +44,16 @@ receipt 是 Integration 的短期工作流门禁，不写入 FHIR Patient，也�
 
 临床历史只读视图从 Medplum 聚合当前患者的 `AllergyIntolerance`、`Condition` 与闭集终态 `Observation`。Integration 不保存这些临床正文；空 Condition 集合是“未建立已确认病史”，不是“无疾病”。
 
-ACI-0176 在上述只读投影中保留可选的 `Condition.encounter` 引用，仅用于判断已有的 confirmed + active Condition 是否精确绑定当前 Encounter。历史 Encounter 或缺少 Encounter 引用的 Condition 不得把当前接诊标记为已确认；读取不完整、不可用或空集合均保持失败关闭。ACI-0179 在独立受控契约中补入正式诊断确认写入，且不改变 ACI-0176 的只读、失败关闭语义。
+ACI-0176 在上述只读投影中保留可选的 `Condition.encounter` 引用，仅用于判断已有的 confirmed + active Condition 是否精确绑定当前 Encounter。历史 Encounter 或缺少 Encounter 引用的 Condition 不得把当前接诊标记为已确认；读取不完整、不可用或空集合均保持失败关闭。ACI-0179 在独立受控契约中补入正式诊断确认写入，且不改变 ACI-0176 的只读、失败关闭语义。现行诊断编码体系为第一方规范 URL `urn:ai-clinic:nhc-icd10-clinical:2.0`（国家卫生健康委统计信息中心《疾病分类与代码国家临床版2.0》），`Coding.version` 使用启用版本标签对应值（2022 汇总版为 `2022-summary`）。不得把临床版六位扩展码写成 WHO `http://hl7.org/fhir/sid/icd-10` 四位码。目录在 Integration Postgres 维护，不是 Medplum 第二事实源；已存在的旧 Condition 不回写。
 
 ## ACI-0179 正式诊断确认
 
 - 只有精确 tenant/clinic 范围内具备有效 `DOCTOR + PHYSICIAN`、active membership 与服务端可信 `PractitionerRole` 的医生，才能显式创建当前 Encounter 的正式 `Condition`；AI、护士、管理员和普通保存不得代签。
 - 正式写入固定为 `clinicalStatus=active`、`verificationStatus=confirmed`，调用方不能选择 provisional、differential、inactive 或其他状态。`subject`、`encounter` 与 `asserter` 分别绑定服务端已核验的 Patient、当前 Encounter 与 PractitionerRole。
-- `Condition.code.coding` 必须使用结构化 system/code/display；处方安全评估只接收当前 Encounter 中 confirmed + active Condition 的标准 `coding.code`，不得用摘要或展示文本冒充编码。
+- `Condition.code.coding` 必须使用结构化 system/code/display；现行签署使用 `urn:ai-clinic:nhc-icd10-clinical:2.0` 与目录给出的精确临床版 code/display，可选 `version`（如 `2022-summary`）。处方安全评估只接收当前 Encounter 中 confirmed + active Condition 的标准 `coding.code`，不得用摘要或展示文本冒充编码。已存在的 WHO ICD-10 四位码 Condition 不回写。
 - Medplum conditional create 使用 clinic scope 与散列幂等 tag。返回资源必须重新校验 scope、Patient、Encounter、asserter、幂等 tag、状态和全部请求 coding；不可信响应返回 `CLINICAL_PLATFORM_INVALID_RESPONSE`，不得记为成功。
 - durable intent、结果审计和 timeout-after-success 对账均以 `resource_type=Condition` 记录；恢复查询必须再次核验精确 Encounter，不能按 AllergyIntolerance 或患者级模糊命中恢复。
+- 医生可在同一 `in-progress` Encounter 内显式撤销误签诊断：服务端把该 Condition 更新为 `verificationStatus=entered-in-error` 并移除 `clinicalStatus`，强制 `If-Match` 与短原因；禁止硬删除。已作废记录不再计入本接诊确认诊断。已结束 Encounter、护士、AI 与非 confirmed+active 记录一律拒绝。
 
 ## AI 草稿
 

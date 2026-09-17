@@ -52,6 +52,21 @@ function gateway(): ClinicalRecordGateway {
     createCondition: vi
       .fn()
       .mockResolvedValue({ id: "condition-1", version: "1" }),
+    readCondition: vi.fn().mockResolvedValue({
+      id: "condition-1",
+      version: "1",
+      encounterId: "encounter-1",
+      verificationStatus: "confirmed",
+      clinicalStatus: "active",
+      code: [{ system: "http://hl7.org/fhir/sid/icd-10", code: "J06.9" }],
+    }),
+    voidCondition: vi.fn().mockResolvedValue({
+      id: "condition-1",
+      version: "2",
+      encounterId: "encounter-1",
+      verificationStatus: "entered-in-error",
+      code: [{ system: "http://hl7.org/fhir/sid/icd-10", code: "J06.9" }],
+    }),
     readAllergy: vi.fn().mockResolvedValue({
       id: "allergy-1",
       version: "1",
@@ -590,6 +605,62 @@ describe("ACI-0114 clinical record routes", () => {
             display: "急性上呼吸道感染",
           },
         ],
+      },
+    });
+    expect(response.statusCode).toBe(403);
+    expect(response.json().error.code).toBe("PERMISSION_DENIED");
+    await app.close();
+  });
+
+  it("allows a qualified physician doctor to void an encounter condition", async () => {
+    const voidMock = vi.fn().mockResolvedValue({
+      id: "cond-101",
+      version: "2",
+      encounterId: "encounter-1",
+      verificationStatus: "entered-in-error",
+      code: [
+        {
+          system: "http://hl7.org/fhir/sid/icd-10",
+          code: "J06.9",
+          display: "急性上呼吸道感染",
+        },
+      ],
+    });
+    const app = buildWith(principal("DOCTOR", "PHYSICIAN"), {
+      voidCondition: voidMock,
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-1/conditions/cond-101/void",
+      headers: {
+        ...headers,
+        "if-match": 'W/"1"',
+      },
+      payload: {
+        reasonCode: "DATA_ENTRY_ERROR",
+        reasonText: "诊断选择错误",
+      },
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data.item.verificationStatus).toBe(
+      "entered-in-error",
+    );
+    expect(voidMock).toHaveBeenCalledTimes(1);
+    await app.close();
+  });
+
+  it("denies a nurse from voiding encounter condition", async () => {
+    const app = buildWith(principal("NURSE", "REGISTERED_NURSE"));
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-1/conditions/cond-101/void",
+      headers: {
+        ...headers,
+        "if-match": 'W/"1"',
+      },
+      payload: {
+        reasonCode: "DATA_ENTRY_ERROR",
+        reasonText: "诊断选择错误",
       },
     });
     expect(response.statusCode).toBe(403);

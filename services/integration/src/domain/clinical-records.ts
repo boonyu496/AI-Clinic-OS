@@ -189,6 +189,15 @@ export const vitalSignCorrectionInputSchema = z.discriminatedUnion("action", [
     .superRefine(assertReasonTextConsistent),
 ]);
 
+export const conditionVoidInputSchema = z
+  .object({
+    ...baseCorrectionFields,
+  })
+  .strict()
+  .superRefine(assertReasonTextConsistent);
+
+export type ConditionVoidInput = z.infer<typeof conditionVoidInputSchema>;
+
 export const allergyCorrectionInputSchema = z.discriminatedUnion("action", [
   z
     .object({

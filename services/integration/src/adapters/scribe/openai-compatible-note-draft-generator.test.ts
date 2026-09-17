@@ -67,8 +67,12 @@ describe("OpenAI-compatible note draft generator", () => {
       JSON.parse(String(fetchImplementation.mock.calls[0]?.[1]?.body)),
     ).toMatchObject({
       response_format: { type: "json_object" },
-      thinking: { type: "disabled" },
+      temperature: 0.1,
+      max_tokens: 400,
     });
+    expect(
+      JSON.parse(String(fetchImplementation.mock.calls[0]?.[1]?.body)),
+    ).not.toHaveProperty("thinking");
   });
 
   it("accepts a markdown-fenced JSON object from the model", async () => {

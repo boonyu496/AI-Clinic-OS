@@ -14,6 +14,9 @@ import {
   ProviderSecretAuditWriteError,
   ProviderSecretConflictError,
 } from "../ports/provider-secret-custody.js";
+import { ingestDiagnosisCodeWorkbook } from "../application/diagnosis-code-catalog-application.js";
+import { publicDiagnosisCodeRelease } from "../domain/diagnosis-code-catalog.js";
+import type { DiagnosisCodeCatalogRepository } from "../ports/diagnosis-code-catalog-repository.js";
 import type { PlatformClinicRegistry } from "../ports/platform-clinic-registry.js";
 import {
   PlatformClinicRegistryAuditWriteError,
@@ -27,6 +30,7 @@ export interface PlatformAdminRouteOptions {
   principalResolver?: PrincipalResolver;
   authorizationService?: AuthorizationService;
   platformClinicRegistry?: PlatformClinicRegistry;
+  diagnosisCodeCatalogRepository?: DiagnosisCodeCatalogRepository;
   providerAllowedHosts?: readonly string[];
   providerTestEndpointsEnabled?: boolean;
 }
@@ -53,6 +57,18 @@ const platformClinicParamsSchema = z.object({
 });
 const capabilityParamsSchema = platformClinicParamsSchema.extend({
   kind: z.enum(["ASR_TRANSCRIPTION", "LLM_NOTE_DRAFT"]),
+});
+
+const importReleaseSchema = z
+  .object({
+    sourceFilename: z.string().trim().min(1).max(256),
+    versionLabel: z.string().trim().min(1).max(64).optional(),
+    workbookBase64: z.string().min(24).max(4_000_000),
+  })
+  .strict();
+
+const releaseIdSchema = z.object({
+  releaseId: z.string().uuid(),
 });
 
 const externalBindingsSchema = z
@@ -551,6 +567,91 @@ export function registerPlatformAdminRoutes(
       throw mapSecretError(error);
     }
   });
+
+  const catalogGuard = {
+    ...guard,
+    forbiddenCode: "DIAGNOSIS_CATALOG_PLATFORM_FORBIDDEN",
+    forbiddenMessage: "无权维护诊断编码目录。",
+  } as const;
+
+  app.get("/v1/platform-admin/diagnosis-code-releases", async (request) => {
+    await authorizePlatformRequest(request, options, {
+      action: authorizationActionIds.DIAGNOSIS_CATALOG_PLATFORM_MANAGE,
+      ...catalogGuard,
+    });
+    const releases = await requireDiagnosisCatalog(options).listReleases();
+    return {
+      data: { releases: releases.map(publicDiagnosisCodeRelease) },
+      correlationId: request.id,
+    };
+  });
+
+  app.post(
+    "/v1/platform-admin/diagnosis-code-releases",
+    { bodyLimit: 4 * 1024 * 1024 },
+    async (request) => {
+      const { principal } = await authorizePlatformRequest(request, options, {
+        action: authorizationActionIds.DIAGNOSIS_CATALOG_PLATFORM_MANAGE,
+        ...catalogGuard,
+      });
+      const body = importReleaseSchema.parse(request.body);
+      const workbook = Buffer.from(body.workbookBase64, "base64");
+      const release = await ingestDiagnosisCodeWorkbook({
+        repository: requireDiagnosisCatalog(options),
+        workbook,
+        sourceFilename: body.sourceFilename,
+        actorId: principal.id,
+        correlationId: request.id,
+        ...(body.versionLabel ? { versionLabel: body.versionLabel } : {}),
+      });
+      return {
+        data: { release: publicDiagnosisCodeRelease(release) },
+        correlationId: request.id,
+      };
+    },
+  );
+
+  app.post(
+    "/v1/platform-admin/diagnosis-code-releases/:releaseId/activate",
+    async (request) => {
+      const { principal } = await authorizePlatformRequest(request, options, {
+        action: authorizationActionIds.DIAGNOSIS_CATALOG_PLATFORM_MANAGE,
+        ...catalogGuard,
+      });
+      const params = releaseIdSchema.parse(request.params);
+      const release = await requireDiagnosisCatalog(options).activate({
+        releaseId: params.releaseId,
+        actorId: principal.id,
+        at: new Date().toISOString(),
+        correlationId: request.id,
+      });
+      return {
+        data: { release: publicDiagnosisCodeRelease(release) },
+        correlationId: request.id,
+      };
+    },
+  );
+
+  app.post(
+    "/v1/platform-admin/diagnosis-code-releases/:releaseId/revoke",
+    async (request) => {
+      const { principal } = await authorizePlatformRequest(request, options, {
+        action: authorizationActionIds.DIAGNOSIS_CATALOG_PLATFORM_MANAGE,
+        ...catalogGuard,
+      });
+      const params = releaseIdSchema.parse(request.params);
+      const release = await requireDiagnosisCatalog(options).revoke({
+        releaseId: params.releaseId,
+        actorId: principal.id,
+        at: new Date().toISOString(),
+        correlationId: request.id,
+      });
+      return {
+        data: { release: publicDiagnosisCodeRelease(release) },
+        correlationId: request.id,
+      };
+    },
+  );
 }
 
 function requireWrappingKey(options: PlatformAdminRouteOptions): string {
@@ -563,6 +664,20 @@ function requireWrappingKey(options: PlatformAdminRouteOptions): string {
     );
   }
   return options.providerSecretWrappingKeyHex;
+}
+
+function requireDiagnosisCatalog(
+  options: PlatformAdminRouteOptions,
+): DiagnosisCodeCatalogRepository {
+  if (!options.diagnosisCodeCatalogRepository) {
+    throw new AppError(
+      503,
+      "DIAGNOSIS_CODE_CATALOG_UNCONFIGURED",
+      "诊断编码目录尚未配置。",
+      false,
+    );
+  }
+  return options.diagnosisCodeCatalogRepository;
 }
 
 function requireCustody(

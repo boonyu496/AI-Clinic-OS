@@ -167,7 +167,10 @@ export function App({
       <DoctorWorkspaceView
         activeNav={activeNav}
         appointmentRefreshToken={appointmentRefreshToken}
-        onLeaveVisit={() => setVisitWorkspaceOpen(false)}
+        onLeaveVisit={() => {
+          setVisitWorkspaceOpen(false);
+          setActiveNav("今日接诊");
+        }}
         onOpenAppointmentBooking={() => setAppointmentBookingOpen(true)}
         onOpenQuickVisit={() => setQuickVisitOpen(true)}
         onResumeVisit={openVisitWorkspace}

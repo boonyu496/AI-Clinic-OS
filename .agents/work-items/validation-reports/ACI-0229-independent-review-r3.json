@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-022903",
+  "work_item_id": "ACI-0229",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "5386fcaaa0f002c3b32e1c99e2d4054086ac6b26 (parent fded750448ed6d7c30e8e35beabbdc6a30529f71)",
+  "commands": [
+    "clean detached clone C:/Temp/clinic-aci0229-r3-5386fca, 27/27 changed_paths, diff --check, offline frozen install",
+    "Python scaffold 27 tests, WP-2.2 targeted Vitest 10 tests, WP-2.1 regression Vitest 23 tests",
+    "Full Integration Vitest 170 passed 10 skipped (1130 PASS 20 SKIP), typecheck, validate:work-items",
+    "3 governance JSON self-hashes 100% MATCH, 27/27 changed_paths file existence confirmed",
+    "Round 3 independent adversarial static code probes: 5 ingestion rejection paths, 4 import-entry paths, WP-2.1 TCM_HERB regression, fixture content audit, 9 Python script probes",
+    "real PostgreSQL 0048 and full verify"
+  ],
+  "results": [
+    {
+      "command": "clean detached clone C:/Temp/clinic-aci0229-r3-5386fca, 27/27 changed_paths, diff --check, offline frozen install",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0229-independent-review-r3.md",
+        "integrity_sha256": "c1815482300cf1dbd7c2029405d13b82371f60cca23c351d6756fa89da715a86"
+      }
+    },
+    {
+      "command": "Python scaffold 27 tests, WP-2.2 targeted Vitest 10 tests, WP-2.1 regression Vitest 23 tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0229-independent-review-r3.md",
+        "integrity_sha256": "c1815482300cf1dbd7c2029405d13b82371f60cca23c351d6756fa89da715a86"
+      }
+    },
+    {
+      "command": "Full Integration Vitest 170 passed 10 skipped (1130 PASS 20 SKIP), typecheck, validate:work-items",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0229-independent-review-r3.md",
+        "integrity_sha256": "c1815482300cf1dbd7c2029405d13b82371f60cca23c351d6756fa89da715a86"
+      }
+    },
+    {
+      "command": "3 governance JSON self-hashes 100% MATCH, 27/27 changed_paths file existence confirmed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0229-independent-review-r3.md",
+        "integrity_sha256": "c1815482300cf1dbd7c2029405d13b82371f60cca23c351d6756fa89da715a86"
+      }
+    },
+    {
+      "command": "Round 3 independent adversarial static code probes: 5 ingestion rejection paths, 4 import-entry paths, WP-2.1 TCM_HERB regression, fixture content audit, 9 Python script probes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0229-independent-review-r3.md",
+        "integrity_sha256": "c1815482300cf1dbd7c2029405d13b82371f60cca23c351d6756fa89da715a86"
+      }
+    },
+    {
+      "command": "real PostgreSQL 0048 and full verify",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0229-independent-review-r3.md",
+        "integrity_sha256": "c1815482300cf1dbd7c2029405d13b82371f60cca23c351d6756fa89da715a86"
+      }
+    }
+  ],
+  "coverage": [
+    "Python 27 tests covering TCM import: herb code merging, formula composition closure, classic text marker, live flag refusal, output path protection",
+    "WP-2.2 Vitest: 10 targeted domain and CLI tests for TCM identity, catalog validation, actor authorization",
+    "WP-2.1 Vitest regression: 23 tests confirming western knowledge path unchanged including TCM_HERB refusal",
+    "Full Integration Vitest 1130 tests: zero regressions",
+    "TS static probe: liveClone gate, reviewStatus DRAFT enforcement, classicText prose guard, acupoint prose guard, formula herb composition closure",
+    "TS auth static probe: claimedActorRole immediate rejection, env-based allowlist triple-check, persistStatus gate, persistAudit on all failure paths",
+    "Python static probe: all live clone flags defined and rejected, synthetic marker literal, prose guard, composition closure, output path protection, persistStatus/generatedBy/isPatientRecord markers",
+    "Fixture content audit: classic text originalText = synthetic marker only, acupoints have no location/indications/contraindications fields",
+    "Governance self-hash audit: 3 JSON documents 100% MATCH"
+  ],
+  "unverified_items": [
+    "Real PostgreSQL 0048 migration, PK, rollback, concurrency, clinic isolation and audit persistence",
+    "Full pnpm verify after existing ACI-0226 handoff failure",
+    "Live sources, clinical review, L4, browser E2E, merge and deployment"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0229-independent-review-r3.md",
+      "integrity_sha256": "c1815482300cf1dbd7c2029405d13b82371f60cca23c351d6756fa89da715a86"
+    }
+  ],
+  "integrity_sha256": "c61f4d7677d5bcac0b0f8ad3c0110501bcddc18cba8d2de693f19ee3e6e7dbfe"
+}

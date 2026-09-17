@@ -1,9 +1,20 @@
 import type { ClinicalScribeNoteDraft } from "../api/clinic-api";
 
 export interface ScribeWorkingNoteFacts {
+  sourceSessionId?: string;
   subjective?: string;
   objective?: string;
 }
+
+const SUBJECTIVE_FIELDS = new Set<string>([
+  "CHIEF_COMPLAINT",
+  "HISTORY_OF_PRESENT_ILLNESS",
+  "PAST_MEDICAL_HISTORY",
+  "ALLERGY",
+  "MEDICATION_HISTORY",
+]);
+
+const PLACEHOLDER_SCRIBE_TEXTS = new Set(["未提供", "未提及", "无相关信息"]);
 
 export function scribeFieldLabel(field: string): string {
   return (
@@ -20,17 +31,33 @@ export function scribeFieldLabel(field: string): string {
   );
 }
 
+export function isUsableScribeText(text: string | undefined): text is string {
+  const trimmed = text?.trim() ?? "";
+  if (!trimmed) return false;
+  const normalized = trimmed.replace(/[。．.]+$/u, "");
+  return !PLACEHOLDER_SCRIBE_TEXTS.has(normalized);
+}
+
+function mergeSegment(current: string, incoming: string | undefined): string {
+  if (!isUsableScribeText(incoming)) {
+    return current;
+  }
+  const existing = current.trim();
+  if (!existing) {
+    return incoming.trim();
+  }
+  if (existing.includes(incoming.trim())) {
+    return current;
+  }
+  return `${existing}\n${incoming.trim()}`;
+}
+
 export function scribeWorkingFactsFromDraft(
   draft: ClinicalScribeNoteDraft,
 ): ScribeWorkingNoteFacts {
-  const subjectiveFields = draft.fields.filter((field) =>
-    [
-      "CHIEF_COMPLAINT",
-      "HISTORY_OF_PRESENT_ILLNESS",
-      "PAST_MEDICAL_HISTORY",
-      "ALLERGY",
-      "MEDICATION_HISTORY",
-    ].includes(field.field),
+  const subjectiveFields = draft.fields.filter(
+    (field) =>
+      SUBJECTIVE_FIELDS.has(field.field) && isUsableScribeText(field.text),
   );
   const subjective =
     subjectiveFields.length === 1 &&
@@ -41,10 +68,10 @@ export function scribeWorkingFactsFromDraft(
             (field) => `${scribeFieldLabel(field.field)}：${field.text.trim()}`,
           )
           .join("\n");
-  const objective = draft.fields
-    .find((field) => field.field === "EXAM")
-    ?.text.trim();
+  const examText = draft.fields.find((field) => field.field === "EXAM")?.text;
+  const objective = isUsableScribeText(examText) ? examText.trim() : undefined;
   return {
+    sourceSessionId: draft.sessionId,
     ...(subjective ? { subjective } : {}),
     ...(objective ? { objective } : {}),
   };
@@ -62,20 +89,14 @@ export function mergeScribeFactsIntoNote(
   changed: boolean;
   filledFromScribe: boolean;
 } {
-  const subjective = current.subjective.trim()
-    ? current.subjective
-    : (facts.subjective ?? current.subjective);
-  const objective = current.objective.trim()
-    ? current.objective
-    : (facts.objective ?? current.objective);
+  const subjective = mergeSegment(current.subjective, facts.subjective);
+  const objective = mergeSegment(current.objective, facts.objective);
   const filledFromScribe =
-    (!current.subjective.trim() && Boolean(facts.subjective)) ||
-    (!current.objective.trim() && Boolean(facts.objective));
+    subjective !== current.subjective || objective !== current.objective;
   return {
     subjective,
     objective,
-    changed:
-      subjective !== current.subjective || objective !== current.objective,
+    changed: filledFromScribe,
     filledFromScribe,
   };
 }

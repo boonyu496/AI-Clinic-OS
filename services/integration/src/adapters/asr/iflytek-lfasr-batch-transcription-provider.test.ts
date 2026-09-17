@@ -3,6 +3,7 @@ import { AsrBatchTranscriptionError } from "../../ports/asr-batch-transcription-
 import {
   IflytekLfasrBatchTranscriptionProvider,
   createIflytekLfasrSigna,
+  iflytekResultPollDelayMs,
   iflytekUncertainty,
   parseIflytekLfasrOrderResult,
 } from "./iflytek-lfasr-batch-transcription-provider.js";
@@ -181,5 +182,62 @@ describe("Iflytek LFASR batch transcription", () => {
     await expect(provider.transcribeBatch(input)).rejects.toBeInstanceOf(
       AsrBatchTranscriptionError,
     );
+  });
+
+  it("polls completed orders immediately then waits 1s before the next few checks", async () => {
+    expect(iflytekResultPollDelayMs(0)).toBe(0);
+    expect(iflytekResultPollDelayMs(1)).toBe(1_000);
+    expect(iflytekResultPollDelayMs(4)).toBe(1_000);
+    expect(iflytekResultPollDelayMs(5)).toBe(2_000);
+    const delays: number[] = [];
+    const pending = {
+      ok: true,
+      json: async () => ({
+        code: "000000",
+        content: { orderId: "order-synthetic-1", orderInfo: { status: 3 } },
+      }),
+    };
+    const done = {
+      ok: true,
+      json: async () => ({
+        code: "000000",
+        content: {
+          orderId: "order-synthetic-1",
+          orderInfo: { status: 4 },
+          orderResult,
+        },
+      }),
+    };
+    const fetchImplementation = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          code: "000000",
+          content: { orderId: "order-synthetic-1" },
+        }),
+      })
+      .mockResolvedValueOnce(pending)
+      .mockResolvedValueOnce(pending)
+      .mockResolvedValueOnce(done);
+    const provider = new IflytekLfasrBatchTranscriptionProvider({
+      credentials: {
+        vendor: "IFLYTEK",
+        appId: "synthetic1",
+        apiKey: "synthetic-api-key",
+        apiSecret: "",
+      },
+      fetchImplementation: fetchImplementation as unknown as typeof fetch,
+      loadAudio: async () => ({
+        bytes: new Uint8Array([1, 2, 3, 4]),
+        fileName: "synthetic.wav",
+      }),
+      sleep: async (ms) => {
+        delays.push(ms);
+      },
+      nowSeconds: () => 1_700_000_000,
+    });
+    await provider.transcribeBatch(input);
+    expect(delays).toEqual([1_000, 1_000]);
   });
 });

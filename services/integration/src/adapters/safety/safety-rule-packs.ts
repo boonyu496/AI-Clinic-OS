@@ -26,12 +26,16 @@ export function canonicalRulePackPayload(
   return JSON.stringify(sortValue(pack));
 }
 
+export function hashCanonicalJson(value: unknown): string {
+  return createHash("sha256")
+    .update(JSON.stringify(sortValue(value)))
+    .digest("hex");
+}
+
 export function hashRulePackPayload(
   pack: Omit<SafetyRulePack, "contentHash">,
 ): string {
-  return createHash("sha256")
-    .update(canonicalRulePackPayload(pack))
-    .digest("hex");
+  return hashCanonicalJson(pack);
 }
 
 export function withContentHash(

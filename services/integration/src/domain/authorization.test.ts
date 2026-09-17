@@ -59,6 +59,7 @@ describe("authorization action catalog", () => {
       "ALLERGY_VERIFY",
       "ALLERGY_CORRECT",
       "CONDITION_CONFIRM",
+      "CONDITION_VOID",
       "CLINICAL_HISTORY_READ",
       "CLINICAL_SCRIBE_READ",
       "CLINICAL_SCRIBE_CONTROL",
@@ -75,6 +76,8 @@ describe("authorization action catalog", () => {
       "DRUG_CATALOG_READ",
       "CLINICAL_DRUG_ERP_MAPPING_READ",
       "CLINICAL_DRUG_ERP_MAPPING_WRITE",
+      "DIAGNOSIS_CATALOG_READ",
+      "DIAGNOSIS_CANDIDATE_GENERATE",
       "INVENTORY_STATUS_READ",
       "INVENTORY_REMINDER_READ",
       "BILLING_SERVICE_ITEM_READ",
@@ -109,6 +112,7 @@ describe("authorization action catalog", () => {
       "PLATFORM_TENANT_PROVISION",
       "PLATFORM_CLINIC_DIRECTORY_READ",
       "PLATFORM_CLINIC_LIFECYCLE_MANAGE",
+      "DIAGNOSIS_CATALOG_PLATFORM_MANAGE",
       "SCRIBE_CONSENT_MATERIAL_REGISTER",
       "DISPLAY_PREFERENCES_READ",
       "DISPLAY_PREFERENCES_WRITE",
@@ -229,6 +233,16 @@ describe("authorization action catalog", () => {
       resourceKind: "DRUG_CATALOG",
       allowedRoles: ["DOCTOR", "CLINIC_ADMIN"],
       requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.DIAGNOSIS_CATALOG_READ).toEqual({
+      resourceKind: "DIAGNOSIS_CATALOG",
+      allowedRoles: ["DOCTOR"],
+      requiredQualification: "PHYSICIAN",
+    });
+    expect(authorizationActionCatalog.DIAGNOSIS_CANDIDATE_GENERATE).toEqual({
+      resourceKind: "ENCOUNTER",
+      allowedRoles: ["DOCTOR"],
+      requiredQualification: "PHYSICIAN",
     });
     expect(authorizationActionCatalog.CLINICAL_DRUG_ERP_MAPPING_READ).toEqual({
       resourceKind: "CLINICAL_ERP_MAPPING",

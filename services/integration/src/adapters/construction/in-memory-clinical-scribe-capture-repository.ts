@@ -1,9 +1,11 @@
 import { createHash } from "node:crypto";
 import {
-  captureDeviceState,
+  presentCaptureDevice,
   captureStateForAcknowledgement,
+  isValidCaptureAcknowledgement,
   validateCaptureChunk,
   validateCaptureProgress,
+  type CaptureDeviceState,
   type CaptureDeviceView,
   type CaptureRunView,
 } from "../../domain/clinical-scribe-capture.js";
@@ -17,6 +19,7 @@ import type {
   ReadCaptureChunksInput,
   ReadCaptureDeviceInput,
   ReadCaptureRunInput,
+  SetActiveEncounterInput,
   UpdateCaptureRunStateInput,
   WriteCaptureChunkInput,
 } from "../../ports/clinical-scribe-capture-repository.js";
@@ -26,6 +29,30 @@ function scope(input: {
   actor: { id: string };
 }): string {
   return `${input.context.tenantId}:${input.context.clinicId}:${input.actor.id}`;
+}
+
+function storedDeviceState(
+  state: CaptureDeviceView["state"],
+): Exclude<CaptureDeviceState, "OFFLINE"> {
+  return state === "BUSY" ? "BUSY" : state === "REVOKED" ? "REVOKED" : "READY";
+}
+
+function viewDevice(
+  device: CaptureDeviceView,
+  occurredAt: string,
+): CaptureDeviceView {
+  return presentCaptureDevice({
+    id: device.id,
+    storedState: storedDeviceState(device.state),
+    lastHeartbeatAt: device.lastHeartbeatAt,
+    now: new Date(occurredAt),
+    ...(device.activeEncounterId
+      ? { activeEncounterId: device.activeEncounterId }
+      : {}),
+    ...(device.activePatientLabel
+      ? { activePatientLabel: device.activePatientLabel }
+      : {}),
+  });
 }
 
 export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCaptureRepository {
@@ -57,7 +84,9 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
     const activeRun = [...this.runs.values()].find(
       (run) =>
         run.scope === owner &&
-        !["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN"].includes(run.state),
+        !["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN", "INTERRUPTED"].includes(
+          run.state,
+        ),
     );
     if (activeRun && activeRun.deviceId !== input.deviceId) {
       throw new AppError(
@@ -102,18 +131,43 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
             candidate.scope === owner && candidate.state !== "REVOKED",
         );
     if (!device || device.scope !== owner) return undefined;
-    return {
-      ...structuredClone(device),
-      state: captureDeviceState(
-        device.state === "BUSY"
-          ? "BUSY"
-          : device.state === "REVOKED"
-            ? "REVOKED"
-            : "READY",
-        device.lastHeartbeatAt,
-        new Date(input.occurredAt),
-      ),
-    };
+    return viewDevice(device, input.occurredAt);
+  }
+
+  async setActiveEncounter(
+    input: SetActiveEncounterInput,
+  ): Promise<CaptureDeviceView | undefined> {
+    const owner = scope(input);
+    const device = [...this.devices.values()].find(
+      (candidate) =>
+        candidate.scope === owner && candidate.state !== "REVOKED",
+    );
+    if (!device) return undefined;
+    if (input.encounterId !== undefined) {
+      device.activeEncounterId = input.encounterId;
+      // 切换就诊时，若存在老患者未结束的会话，自动安全阻断
+      for (const run of this.runs.values()) {
+        if (
+          run.scope === owner &&
+          run.encounterId !== input.encounterId &&
+          ["STARTING", "RECORDING", "PAUSED"].includes(run.state)
+        ) {
+          run.state = "INTERRUPTED";
+          run.failureCode = "CAPTURE_COMMAND_TIMEOUT";
+        }
+      }
+    } else {
+      delete device.activeEncounterId;
+    }
+    if (input.patientLabel !== undefined) {
+      device.activePatientLabel = input.patientLabel;
+    } else {
+      delete device.activePatientLabel;
+    }
+    if (device.state === "BUSY") {
+      device.state = "READY";
+    }
+    return viewDevice(device, input.occurredAt);
   }
 
   async bindRun(input: BindCaptureRunInput): Promise<CaptureRunView> {
@@ -138,7 +192,9 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
     const active = [...this.runs.values()].find(
       (run) =>
         run.scope === owner &&
-        !["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN"].includes(run.state),
+        !["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN", "INTERRUPTED"].includes(
+          run.state,
+        ),
     );
     if (active)
       throw new AppError(
@@ -251,63 +307,83 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
       ...device,
       lastHeartbeatAt: input.occurredAt,
     });
-    const run = [...this.runs.values()].find(
+    const matches = [...this.runs.values()].filter(
       (candidate) =>
         candidate.deviceId === input.deviceId &&
         candidate.scope === scope(input) &&
-        !["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN"].includes(
+        (!["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN", "INTERRUPTED"].includes(
+          candidate.state,
+        ) ||
+          candidate.commandVersion > candidate.acknowledgedCommandVersion),
+    );
+    const live = matches.filter(
+      (candidate) =>
+        !["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN", "INTERRUPTED"].includes(
           candidate.state,
         ),
     );
-    if (
-      run &&
-      input.acknowledgement &&
-      input.acknowledgement.commandVersion >= run.acknowledgedCommandVersion
-    ) {
-      if (
-        input.acknowledgement.commandVersion !== run.commandVersion ||
-        !run.command
-      )
+    const run = live.at(-1) ?? matches.at(-1);
+    if (run && input.acknowledgement) {
+      if (input.acknowledgement.commandVersion > run.commandVersion) {
         throw new AppError(
           409,
           "CAPTURE_COMMAND_VERSION_CONFLICT",
           "采音命令版本已更新。",
           false,
         );
-      validateCaptureProgress({
-        previousActiveMs: run.activeRecordingMs,
-        nextActiveMs: input.acknowledgement.activeRecordingMs,
-      });
-      const state =
-        input.acknowledgement.commandVersion > run.acknowledgedCommandVersion
-          ? captureStateForAcknowledgement(
-              run.command.action,
-              input.acknowledgement.state,
-            )
-          : ["INTERRUPTED", "FAILED"].includes(input.acknowledgement.state)
-            ? input.acknowledgement.state
-            : run.state;
-      const next = {
-        ...run,
-        state,
-        activeRecordingMs: input.acknowledgement.activeRecordingMs,
-        acknowledgedCommandVersion: run.commandVersion,
-        lastHeartbeatAt: input.occurredAt,
-      };
-      this.runs.set(run.sessionId, next);
-      Object.assign(run, next);
-      if (state === "INTERRUPTED") this.audit("CAPTURE_INTERRUPTED");
-      if (state === "CONSENT_WITHDRAWN") {
-        const currentDevice = this.devices.get(run.deviceId);
-        if (currentDevice)
-          this.devices.set(run.deviceId, { ...currentDevice, state: "READY" });
+      }
+      if (
+        input.acknowledgement.commandVersion === run.commandVersion &&
+        run.command &&
+        (input.acknowledgement.commandVersion <=
+          run.acknowledgedCommandVersion ||
+          isValidCaptureAcknowledgement(
+            run.command.action,
+            input.acknowledgement.state,
+          ))
+      ) {
+        validateCaptureProgress({
+          previousActiveMs: run.activeRecordingMs,
+          nextActiveMs: input.acknowledgement.activeRecordingMs,
+        });
+        const state =
+          input.acknowledgement.commandVersion > run.acknowledgedCommandVersion
+            ? captureStateForAcknowledgement(
+                run.command.action,
+                input.acknowledgement.state,
+              )
+            : ["INTERRUPTED", "FAILED"].includes(input.acknowledgement.state)
+              ? input.acknowledgement.state
+              : run.state;
+        const next = {
+          ...run,
+          state,
+          activeRecordingMs: input.acknowledgement.activeRecordingMs,
+          acknowledgedCommandVersion: run.commandVersion,
+          lastHeartbeatAt: input.occurredAt,
+        };
+        this.runs.set(run.sessionId, next);
+        Object.assign(run, next);
+        if (state === "INTERRUPTED") this.audit("CAPTURE_INTERRUPTED");
+        if (state === "CONSENT_WITHDRAWN") {
+          const currentDevice = this.devices.get(run.deviceId);
+          if (currentDevice)
+            this.devices.set(run.deviceId, { ...currentDevice, state: "READY" });
+        }
+      } else {
+        validateCaptureProgress({
+          previousActiveMs: run.activeRecordingMs,
+          nextActiveMs: input.acknowledgement.activeRecordingMs,
+        });
+        run.activeRecordingMs = input.acknowledgement.activeRecordingMs;
+        run.lastHeartbeatAt = input.occurredAt;
       }
     } else if (run) {
       run.lastHeartbeatAt = input.occurredAt;
     }
     const refreshed = this.devices.get(input.deviceId)!;
     return {
-      device: structuredClone(refreshed),
+      device: viewDevice(refreshed, input.occurredAt),
       ...(run ? { run: structuredClone(run) } : {}),
     };
   }
@@ -388,7 +464,11 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
       ...(input.failureCode ? { failureCode: input.failureCode } : {}),
     };
     this.runs.set(input.sessionId, next);
-    if (["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN"].includes(input.state)) {
+    if (
+      ["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN", "INTERRUPTED"].includes(
+        input.state,
+      )
+    ) {
       const device = this.devices.get(run.deviceId);
       if (device) this.devices.set(run.deviceId, { ...device, state: "READY" });
     }

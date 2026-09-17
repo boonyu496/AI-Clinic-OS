@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import Fastify from "fastify";
 import type { FastifyServerOptions } from "fastify";
 import type { AiDraftApplicationService } from "./application/ai-draft-application-service.js";
+import type { DiagnosisCodeCandidateApplication } from "./application/diagnosis-code-candidate-application.js";
 import {
   emitOperationalLog,
   sanitizeUnexpectedError,
@@ -39,6 +40,7 @@ import type { AsrBatchTranscriptionProvider } from "./ports/asr-batch-transcript
 import type { ScribeNoteDraftGenerator } from "./ports/scribe-note-draft-generator.js";
 import type { ClinicalDrugErpMappingRepository } from "./ports/clinical-drug-erp-mapping-repository.js";
 import type { DrugCatalogReader } from "./ports/drug-catalog-reader.js";
+import type { DiagnosisCodeCatalogRepository } from "./ports/diagnosis-code-catalog-repository.js";
 import type { DispenseVerificationRepository } from "./ports/dispense-verification-repository.js";
 import type { EncounterAccessAuditRepository } from "./ports/encounter-access-audit-repository.js";
 import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
@@ -78,6 +80,8 @@ import { registerClinicalRecordRoutes } from "./routes/clinical-records.js";
 import { registerClinicalScribeRoutes } from "./routes/clinical-scribe.js";
 import { registerDoctorWorkspaceRoutes } from "./routes/doctor-workspace.js";
 import { registerDrugCatalogRoutes } from "./routes/drug-catalog.js";
+import { registerDiagnosisCodeCatalogRoutes } from "./routes/diagnosis-codes.js";
+import { registerDiagnosisCandidateRoutes } from "./routes/diagnosis-candidates.js";
 import { registerKnowledgeSourceRoutes } from "./routes/knowledge-sources.js";
 import { registerEncounterRoutes } from "./routes/encounters.js";
 import { registerInventoryBatchRoutes } from "./routes/inventory-batches.js";
@@ -138,6 +142,8 @@ export interface BuildAppOptions {
   encounterAccessAuditRepository?: EncounterAccessAuditRepository;
   workspaceAccessAuditRepository?: WorkspaceAccessAuditRepository;
   drugCatalogReader?: DrugCatalogReader;
+  diagnosisCodeCatalogRepository?: DiagnosisCodeCatalogRepository;
+  diagnosisCodeCandidateApplication?: DiagnosisCodeCandidateApplication;
   clinicalDrugErpMappingRepository?: ClinicalDrugErpMappingRepository;
   knowledgeSourceCatalogRepository?: KnowledgeSourceCatalogRepository;
   inventoryStatusReader?: InventoryStatusReader;
@@ -626,6 +632,33 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     authorizationService,
   });
+  registerDiagnosisCodeCatalogRoutes(app, {
+    ...(options.diagnosisCodeCatalogRepository
+      ? {
+          diagnosisCodeCatalogRepository:
+            options.diagnosisCodeCatalogRepository,
+        }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    authorizationService,
+  });
+  registerDiagnosisCandidateRoutes(app, {
+    ...(options.diagnosisCodeCandidateApplication
+      ? {
+          diagnosisCodeCandidateApplication:
+            options.diagnosisCodeCandidateApplication,
+        }
+      : {}),
+    ...(options.clinicalGateway
+      ? { clinicalGateway: options.clinicalGateway }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    authorizationService,
+  });
   registerKnowledgeSourceRoutes(app, {
     ...(options.knowledgeSourceCatalogRepository
       ? {
@@ -945,6 +978,12 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     ...(options.platformClinicRegistry
       ? { platformClinicRegistry: options.platformClinicRegistry }
+      : {}),
+    ...(options.diagnosisCodeCatalogRepository
+      ? {
+          diagnosisCodeCatalogRepository:
+            options.diagnosisCodeCatalogRepository,
+        }
       : {}),
     ...(options.providerAllowedHosts
       ? { providerAllowedHosts: options.providerAllowedHosts }

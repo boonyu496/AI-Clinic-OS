@@ -646,6 +646,7 @@ describe("Doctor Web patient slice", () => {
                       encounterId: "encounter-current",
                       clinicalStatus: "active",
                       verificationStatus: "confirmed",
+                      version: "4",
                       code: [
                         {
                           system: "http://snomed.info/sct",
@@ -669,6 +670,13 @@ describe("Doctor Web patient slice", () => {
 
     expect(await screen.findByText("已记录本接诊确认诊断")).toBeInTheDocument();
     expect(screen.getAllByText("合成高血压诊断")).toHaveLength(2);
+    expect(screen.queryByText(/急性扁桃体炎/)).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", {
+        name: /请先选择或填写诊断|确认签署当前诊断/,
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "撤销确认" })).toBeEnabled();
   });
 
   it("allows a doctor to confirm an encounter condition and refreshes diagnosis state", async () => {
@@ -692,6 +700,26 @@ describe("Doctor Web patient slice", () => {
       if (url.includes("/workspace")) {
         return Promise.resolve(jsonResponse({ data: { workspace } }));
       }
+      if (url.includes("/v1/diagnosis-codes")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              catalog: {
+                availability: "READY",
+                message: "检索现行启用版本",
+                items: [
+                  {
+                    system: "urn:ai-clinic:nhc-icd10-clinical:2.0",
+                    version: "2022-summary",
+                    code: "J06.900",
+                    display: "急性上呼吸道感染",
+                  },
+                ],
+              },
+            },
+          }),
+        );
+      }
       if (url.includes("/conditions") && init?.method === "POST") {
         return Promise.resolve(
           jsonResponse({
@@ -704,8 +732,9 @@ describe("Doctor Web patient slice", () => {
                 clinicalStatus: "active",
                 code: [
                   {
-                    system: "http://hl7.org/fhir/sid/icd-10",
-                    code: "J06.9",
+                    system: "urn:ai-clinic:nhc-icd10-clinical:2.0",
+                    version: "2022-summary",
+                    code: "J06.900",
                     display: "急性上呼吸道感染",
                   },
                 ],
@@ -763,12 +792,337 @@ describe("Doctor Web patient slice", () => {
     render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
 
     expect(await screen.findByText("接诊临床诊断签署")).toBeInTheDocument();
-    const confirmButton = screen.getByRole("button", {
-      name: "确认签署当前诊断",
+    fireEvent.change(
+      screen.getByPlaceholderText("输入诊断名称或编码（如 心脏病 / J06.900）"),
+      { target: { value: "急性上呼吸道感染" } },
+    );
+    const confirmButton = await screen.findByRole("button", {
+      name: /确认签署当前诊断：急性上呼吸道感染/,
     });
     fireEvent.click(confirmButton);
 
     expect(await screen.findByText("已记录本接诊确认诊断")).toBeInTheDocument();
+  });
+
+  it("lets a doctor pick a coding candidate without signing until confirm", async () => {
+    let conditionPosts = 0;
+    const workspace = {
+      patient: {
+        id: "patient-7",
+        displayName: "张三",
+        identityConfirmation: "recorded" as const,
+      },
+      currentEncounter: {
+        id: "encounter-current",
+        patientId: "patient-7",
+        status: "in-progress" as const,
+        startedAt: "2026-08-19T01:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    };
+    const fetchMock = vi.fn((url: string, init?: RequestInit) => {
+      if (url.includes("/workspace")) {
+        return Promise.resolve(jsonResponse({ data: { workspace } }));
+      }
+      if (
+        String(url).includes("diagnosis-candidates") &&
+        !String(url).includes("/review")
+      ) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              candidates: {
+                draftOnly: true,
+                formalState: "blocked",
+                outcome: "READY",
+                message:
+                  "根据当前主诉/查体的编码候选。点选只填入检索，须医生签署后才写入病历。",
+                runId: "run-dx-1",
+                items: [
+                  {
+                    id: "0",
+                    name: "急性上呼吸道感染",
+                    evidenceQuote: "咳嗽3天",
+                    evidenceField: "subjective",
+                    catalogBound: true,
+                    code: "J06.900",
+                    display: "急性上呼吸道感染",
+                    system: "urn:ai-clinic:nhc-icd10-clinical:2.0",
+                    version: "2022-summary",
+                  },
+                ],
+              },
+            },
+          }),
+        );
+      }
+      if (String(url).includes("/review")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              recorded: true,
+              draftOnly: true,
+              formalState: "blocked",
+            },
+          }),
+        );
+      }
+      if (url.includes("/v1/diagnosis-codes")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              catalog: {
+                availability: "READY",
+                message: "检索现行启用版本",
+                items: [
+                  {
+                    system: "urn:ai-clinic:nhc-icd10-clinical:2.0",
+                    version: "2022-summary",
+                    code: "J06.900",
+                    display: "急性上呼吸道感染",
+                  },
+                ],
+              },
+            },
+          }),
+        );
+      }
+      if (url.includes("/conditions") && init?.method === "POST") {
+        conditionPosts += 1;
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              item: {
+                id: "condition-new",
+                version: "1",
+                encounterId: "encounter-current",
+                verificationStatus: "confirmed",
+                clinicalStatus: "active",
+                code: [
+                  {
+                    system: "urn:ai-clinic:nhc-icd10-clinical:2.0",
+                    version: "2022-summary",
+                    code: "J06.900",
+                    display: "急性上呼吸道感染",
+                  },
+                ],
+                recordedDate: "2026-09-11T12:00:00.000Z",
+              },
+            },
+          }),
+        );
+      }
+      if (url.includes("/clinical-history")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              history: {
+                ...emptyClinicalHistory(),
+                overallAvailability:
+                  conditionPosts > 0 ? "CONFIRMED_FACT" : "NO_CONFIRMED_RECORD",
+                conditions: {
+                  availability:
+                    conditionPosts > 0
+                      ? "CONFIRMED_FACT"
+                      : "NO_CONFIRMED_RECORD",
+                  items:
+                    conditionPosts > 0
+                      ? [
+                          {
+                            id: "condition-new",
+                            encounterId: "encounter-current",
+                            clinicalStatus: "active",
+                            verificationStatus: "confirmed",
+                            code: [
+                              {
+                                system: "urn:ai-clinic:nhc-icd10-clinical:2.0",
+                                code: "J06.900",
+                                display: "急性上呼吸道感染",
+                              },
+                            ],
+                          },
+                        ]
+                      : [],
+                },
+              },
+            },
+          }),
+        );
+      }
+      return Promise.resolve(jsonResponse({ data: { note: null } }));
+    });
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+
+    render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
+
+    expect(
+      await screen.findByRole("button", { name: "根据当前主诉/查体建议编码" }),
+    ).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: "请先选择或填写诊断" }),
+    ).toBeDisabled();
+
+    fireEvent.change(screen.getByLabelText("主诉与现病史"), {
+      target: { value: "咳嗽3天，发热" },
+    });
+    const suggest = screen.getByRole("button", {
+      name: "根据当前主诉/查体建议编码",
+    });
+    expect(suggest).toBeEnabled();
+    fireEvent.click(suggest);
+
+    const chip = await screen.findByRole("button", {
+      name: /急性上呼吸道感染 J06.900/,
+    });
+    fireEvent.click(chip);
+    expect(conditionPosts).toBe(0);
+    const confirmButton = await screen.findByRole("button", {
+      name: /确认签署当前诊断：急性上呼吸道感染/,
+    });
+    fireEvent.click(confirmButton);
+    expect(await screen.findByText("已记录本接诊确认诊断")).toBeInTheDocument();
+    expect(conditionPosts).toBe(1);
+  });
+
+  it("lets a doctor search the catalog and void a signed diagnosis as entered-in-error", async () => {
+    let historyRequested = 0;
+    const workspace = {
+      patient: {
+        id: "patient-7",
+        displayName: "张三",
+        identityConfirmation: "recorded" as const,
+      },
+      currentEncounter: {
+        id: "encounter-current",
+        patientId: "patient-7",
+        status: "in-progress" as const,
+        startedAt: "2026-08-19T01:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    };
+    const fetchMock = vi.fn((url: string, init?: RequestInit) => {
+      if (url.includes("/workspace")) {
+        return Promise.resolve(jsonResponse({ data: { workspace } }));
+      }
+      if (url.includes("/v1/diagnosis-codes")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              catalog: {
+                availability: "READY",
+                message: "检索现行启用版本",
+                items: [
+                  {
+                    system: "urn:ai-clinic:nhc-icd10-clinical:2.0",
+                    version: "2022-summary",
+                    code: "M10.900",
+                    display: "痛风",
+                  },
+                ],
+              },
+            },
+          }),
+        );
+      }
+      if (url.includes("/void") && init?.method === "POST") {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              item: {
+                id: "condition-current",
+                version: "5",
+                encounterId: "encounter-current",
+                verificationStatus: "entered-in-error",
+                code: [
+                  {
+                    system: "http://hl7.org/fhir/sid/icd-10",
+                    code: "J06.9",
+                    display: "急性上呼吸道感染",
+                  },
+                ],
+              },
+            },
+          }),
+        );
+      }
+      if (url.includes("/clinical-history")) {
+        historyRequested += 1;
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              history: {
+                ...emptyClinicalHistory(),
+                overallAvailability:
+                  historyRequested > 1
+                    ? "NO_CONFIRMED_RECORD"
+                    : "CONFIRMED_FACT",
+                conditions: {
+                  availability:
+                    historyRequested > 1
+                      ? "NO_CONFIRMED_RECORD"
+                      : "CONFIRMED_FACT",
+                  items:
+                    historyRequested > 1
+                      ? []
+                      : [
+                          {
+                            id: "condition-current",
+                            encounterId: "encounter-current",
+                            clinicalStatus: "active",
+                            verificationStatus: "confirmed",
+                            version: "4",
+                            code: [
+                              {
+                                system: "http://hl7.org/fhir/sid/icd-10",
+                                code: "J06.9",
+                                display: "急性上呼吸道感染",
+                              },
+                            ],
+                          },
+                        ],
+                },
+              },
+            },
+          }),
+        );
+      }
+      return Promise.resolve(jsonResponse({ data: { note: null } }));
+    });
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
+    vi.spyOn(window, "prompt").mockReturnValue("诊断选择错误");
+
+    render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
+
+    expect(await screen.findByText("已医生签署确认")).toBeInTheDocument();
+    fireEvent.change(
+      screen.getByPlaceholderText("输入诊断名称或编码（如 心脏病 / J06.900）"),
+      { target: { value: "痛风" } },
+    );
+    expect(
+      await screen.findByRole("button", { name: /确认签署当前诊断：痛风/ }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/急性扁桃体炎/)).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "撤销确认" }));
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledWith(
+        expect.stringContaining(
+          "/v1/encounters/encounter-current/conditions/condition-current/void",
+        ),
+        expect.objectContaining({
+          method: "POST",
+          headers: expect.objectContaining({
+            "If-Match": 'W/"4"',
+          }),
+        }),
+      );
+    });
+    expect(
+      await screen.findByText("本接诊未记录确认诊断；不代表无疾病"),
+    ).toBeInTheDocument();
   });
 
   it("shows recorded identity confirmation for this encounter without exposing a receipt id", async () => {

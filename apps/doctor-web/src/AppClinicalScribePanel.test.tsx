@@ -254,7 +254,10 @@ describe("ClinicalScribePanel", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("已发送到电脑端")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "确认采用到病历草稿" }));
-    expect(onConfirmAdopt).toHaveBeenCalledWith({ subjective: "头痛" });
+    expect(onConfirmAdopt).toHaveBeenCalledWith({
+      sourceSessionId: "session-1",
+      subjective: "头痛",
+    });
   });
 
   it("keeps manual charting available when transcription is locked", async () => {
@@ -525,7 +528,10 @@ describe("ClinicalScribePanel", () => {
     expect(await screen.findByText("主诉：头痛")).toBeInTheDocument();
     expect(onConfirmAdopt).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "确认采用到病历草稿" }));
-    expect(onConfirmAdopt).toHaveBeenCalledWith({ subjective: "头痛" });
+    expect(onConfirmAdopt).toHaveBeenCalledWith({
+      sourceSessionId: "session-1",
+      subjective: "头痛",
+    });
   });
 
   it("does not duplicate the manual-charting fallback when note draft generation is unavailable", async () => {

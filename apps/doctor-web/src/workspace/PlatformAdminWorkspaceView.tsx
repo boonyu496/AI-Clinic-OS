@@ -9,6 +9,7 @@ import type { ClinicalReadiness } from "./ui-helpers";
 import type { WorkspaceNavItem } from "./workspace-model";
 import { FoundationStatus } from "./clinical-readiness";
 import { PlatformClinicDirectoryPanel } from "./PlatformClinicDirectoryPanel";
+import { PlatformDiagnosisCodeCatalogPanel } from "./PlatformDiagnosisCodeCatalogPanel";
 
 export function PlatformAdminWorkspaceView({
   activeNav,
@@ -51,6 +52,9 @@ export function PlatformAdminWorkspaceView({
         onSelectClinic={setSelectedClinic}
       />
     );
+  }
+  if (activeNav === "诊断编码") {
+    return <PlatformDiagnosisCodeCatalogPanel />;
   }
   if (activeNav === "密钥与能力") {
     return (

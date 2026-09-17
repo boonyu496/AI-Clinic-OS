@@ -278,12 +278,28 @@ export class PostgresClinicalScribeRepository implements ClinicalScribeRepositor
         openOnly: true,
       });
       if (existing) {
-        throw new AppError(
-          409,
-          "CLINICAL_SCRIBE_SESSION_EXISTS",
-          "当前就诊已有进行中的录音，请先停止后再开始新的录音。",
-          false,
+        // 自动自愈：若当前就诊存在未结束的历史旧会话，自动安全结转为 STOPPED 并记录审计，释放就诊锁
+        await transaction.query(
+          `UPDATE clinical_scribe_session SET status = 'STOPPED', updated_at = $2::timestamptz WHERE id = $1`,
+          [existing.id, input.startedAt],
         );
+        await transaction.query(
+          `UPDATE clinical_scribe_capture_run
+              SET state = 'DRAFT_READY', updated_at = $2::timestamptz
+            WHERE session_id = $1 AND state NOT IN ('DRAFT_READY', 'FAILED', 'CONSENT_WITHDRAWN')`,
+          [existing.id, input.startedAt],
+        );
+        await appendAudit(transaction, {
+          tenantId: input.context.tenantId,
+          clinicId: input.context.clinicId,
+          encounterId: input.encounterId,
+          sessionId: existing.id,
+          eventType: "SESSION_STOPPED",
+          outcome: "SUCCEEDED",
+          actorId: input.actor.id,
+          actorRole: input.actor.role,
+          correlationId: input.correlationId,
+        });
       }
       let inserted;
       try {

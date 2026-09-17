@@ -33,6 +33,7 @@ describe("scribe working note facts", () => {
   it("maps working-layer fields into empty doctor draft segments", () => {
     expect(scribeFieldLabel("CHIEF_COMPLAINT")).toBe("主诉");
     expect(scribeWorkingFactsFromDraft(draft)).toEqual({
+      sourceSessionId: "session-1",
       subjective: "头痛、发热",
       objective: "咽红",
     });
@@ -49,17 +50,71 @@ describe("scribe working note facts", () => {
     });
   });
 
-  it("does not overwrite clinician-entered draft text", () => {
+  it("appends scribe facts without overwriting clinician-entered draft text", () => {
     expect(
       mergeScribeFactsIntoNote(
         { subjective: "医生已写主诉", objective: "" },
-        { subjective: "头痛、发热", objective: "咽红" },
+        {
+          sourceSessionId: "session-2",
+          subjective: "头痛、发热",
+          objective: "咽红",
+        },
       ),
     ).toMatchObject({
-      subjective: "医生已写主诉",
+      subjective: "医生已写主诉\n头痛、发热",
       objective: "咽红",
       changed: true,
       filledFromScribe: true,
+    });
+  });
+
+  it("does not append the same scribe segment twice", () => {
+    expect(
+      mergeScribeFactsIntoNote(
+        { subjective: "咳嗽不舒服\n鼻塞咽痛", objective: "咽红" },
+        {
+          sourceSessionId: "session-3",
+          subjective: "鼻塞咽痛",
+          objective: "咽红",
+        },
+      ),
+    ).toMatchObject({
+      subjective: "咳嗽不舒服\n鼻塞咽痛",
+      objective: "咽红",
+      changed: false,
+      filledFromScribe: false,
+    });
+  });
+
+  it("drops placeholder scribe fields such as 未提供", () => {
+    expect(
+      scribeWorkingFactsFromDraft({
+        ...draft,
+        sessionId: "session-placeholder",
+        fields: [
+          {
+            field: "CHIEF_COMPLAINT",
+            text: "鼻塞咽痛",
+            sourceSpanIds: ["span-1"],
+            uncertaintyPreserved: true,
+          },
+          {
+            field: "HISTORY_OF_PRESENT_ILLNESS",
+            text: "未提供",
+            sourceSpanIds: ["span-2"],
+            uncertaintyPreserved: true,
+          },
+          {
+            field: "EXAM",
+            text: "未提及。",
+            sourceSpanIds: ["span-3"],
+            uncertaintyPreserved: true,
+          },
+        ],
+      }),
+    ).toEqual({
+      sourceSessionId: "session-placeholder",
+      subjective: "鼻塞咽痛",
     });
   });
 });

@@ -117,7 +117,11 @@ ACI-0198 身份开通与密钥轮换复用 `authentication_audit_event`，事件
 保存 `ai_run_id`、model/provider/version、prompt version、knowledge snapshot、evidence IDs、rule version、input/output hash 和医生最终操作。不得仅保存最终文本而丢失生成条件。
 ACI-0178 接诊完成复用 `clinical_write_intent` / `clinical_write_audit_event`，记录 `ENCOUNTER_COMPLETION_WRITE_INTENT`、`ENCOUNTER_COMPLETED` 与必要的 `CLINICAL_WRITE_RECONCILED`。只保存 actor/role、tenant/clinic、patient/encounter 标识、correlation ID、散列幂等引用、FHIR version、结果和稳定失败码；不得保存病历、诊断、处方行、金额、库存数量或原始幂等键。intent 不可写时不得读取其余前置事实或更新 FHIR；结果未知必须保留为可对账状态。
 
-ACI-0179 正式诊断确认复用 `clinical_write_intent` / `clinical_write_audit_event`，事件为 `CONDITION_CONFIRM` / `CONDITION_CONFIRMED` 与必要的 `CLINICAL_WRITE_RECONCILED`，所有 intent、outcome 与恢复记录的 `resource_type` 必须为 `Condition`。仅记录 actor/role、tenant/clinic、patient/encounter、Condition 标识、correlation ID、散列幂等引用、结果和稳定失败码；不得记录诊断名称、编码列表、说明原文、FHIR JSON 或原始幂等键。intent 失败不得调用 Medplum；响应校验失败不得写成功 outcome；timeout-after-success 只能按相同幂等引用与精确 Encounter 对账。
+ACI-0179 正式诊断确认复用 `clinical_write_intent` / `clinical_write_audit_event`，事件为 `CONDITION_CONFIRM` / `CONDITION_CONFIRMED` 与必要的 `CLINICAL_WRITE_RECONCILED`，所有 intent、outcome 与恢复记录的 `resource_type` 必须为 `Condition`。仅记录 actor/role、tenant/clinic、patient/encounter、Condition 标识、correlation ID、散列幂等引用、结果和稳定失败码；不得记录诊断名称、编码列表、说明原文、FHIR JSON 或原始幂等键。intent 失败不得调用 Medplum；响应校验失败不得写成功 outcome；timeout-after-success 只能按相同幂等引用与精确 Encounter 对账。诊断撤销使用同一审计表，事件为 `CONDITION_VOID` / `CONDITION_VOIDED`，并记录 `reason_code` 与 `reason_text_hash`，仍不得写入诊断正文或撤销原因原文。
+
+国家临床版诊断编码目录的导入、启用、废止写入 `diagnosis_code_system_release_audit`（`DIAGNOSIS_CODE_RELEASE_IMPORTED` / `ACTIVATED` / `SUPERSEDED` / `REVOKED`），只记版本 id、checksum、条数、actor 与 correlation ID，不记患者、不记编码正文。医生检索现行目录不是敏感患者读，不做逐键审计。不得向普通角色提供「下载全部编码」。
+
+L3 诊断编码候选写入 `diagnosis_code_candidate_run` / `diagnosis_code_candidate_review`，并复用 `ai_run` 与 `ai_audit_event`（`DIAGNOSIS_CANDIDATE_GENERATED` / `DIAGNOSIS_CANDIDATE_ACCEPTED` / `DIAGNOSIS_CANDIDATE_IGNORED`）。只保存 actor、tenant/clinic、patient/encounter、run id、prompt version、输入输出哈希、目录版本 id、outcome 与选用序号/编码哈希；不得把主诉/查体原文或诊断名称写入普通日志。审计失败不得返回候选或选用成功。点选候选不是 Condition 签署，不得改写 `clinical_write_intent`。
 
 敏感日志扫描把第一方 `e2e` 测试纳入凭据回退专项规则：密码、secret、token 或 API key 环境变量不得带字符串字面量回退。测试账号凭据只能由运行时环境注入，缺失时认证型 E2E 必须显式跳过或失败关闭，不得把可用凭据提交到代码。
 

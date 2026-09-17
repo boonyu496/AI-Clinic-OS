@@ -1,14 +1,13 @@
 # AI On-Duty Lock
 
-- status: FREE
+- status: ACTIVE
 - principal: antigravity@host
-- claimed_at: 2026-09-16T11:02:15+08:00
-- last_activity_at: 2026-09-16T11:20:00+08:00
-- current_task: none
-- allowed_paths: none
-- initial_sha: 4766c39
-- result_pointer: Release-12 deployed on https://clinic-preview.boonai.cn (merge commit 0582ff4)
-- remaining_risks: NONE
-- next_action: Handed off to user review; next AI can pick up from roadmap
-- next_claimable_task: next package from roadmap or user guidance
-
+- claimed_at: 2026-09-17T15:52:00+08:00
+- last_activity_at: 2026-09-17T15:52:00+08:00
+- current_task: execute ACI-0228 / 0229 / 0230 human gate acceptance & merge
+- allowed_paths: .agents/work-items/**, AI-ONDUTY.md, AI-HANDOFF.md, docs/governance/**, docs/README.md, C:\Temp\*
+- initial_sha: a272c01a2c302615cd61d8e8d9dc886fccd813fd
+- last_principal: antigravity@host
+- remaining_risks: ACI-0228/0229/0230 门禁合入执行中。保持数据所有权与临床安全边界，不发布生产。
+- next_action: 登记所有者最终验收文件，更新工单状态至 ACCEPTED，执行分支合流与验证。
+- next_claimable_task: none

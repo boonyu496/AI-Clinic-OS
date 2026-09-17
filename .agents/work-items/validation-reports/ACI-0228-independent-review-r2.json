@@ -1,0 +1,111 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-022802",
+  "work_item_id": "ACI-0228",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "c97d1a5317dad031c2d6863cf763915ad837a55f (previous FAIL ee4e41169e91010f8139bae849f46678521a851f; Phase 1 parent 60ff8703d5aafd07d50c84afb74a81d4858c6424)",
+  "commands": [
+    "detached exact SHA and 19/19 changed paths",
+    "offline frozen install and parent diff whitespace",
+    "targeted Vitest 5 files/19 tests",
+    "Integration full Vitest 167 files/1108 tests",
+    "Integration typecheck, slice ESLint, Prettier and Python 8 tests",
+    "three governance self hashes, eleven repo references and work-item check",
+    "UUID, cross-source identity, NEDL duplicate and non-synthetic source probes",
+    "check-handoffs"
+  ],
+  "results": [
+    {
+      "command": "detached exact SHA and 19/19 changed paths",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r2.md",
+        "integrity_sha256": "8af11e9d4e58b3a1e304878d618d2789dc6c02541317af017b0ff90ba045a392"
+      }
+    },
+    {
+      "command": "offline frozen install and parent diff whitespace",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r2.md",
+        "integrity_sha256": "8af11e9d4e58b3a1e304878d618d2789dc6c02541317af017b0ff90ba045a392"
+      }
+    },
+    {
+      "command": "targeted Vitest 5 files/19 tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r2.md",
+        "integrity_sha256": "8af11e9d4e58b3a1e304878d618d2789dc6c02541317af017b0ff90ba045a392"
+      }
+    },
+    {
+      "command": "Integration full Vitest 167 files/1108 tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r2.md",
+        "integrity_sha256": "8af11e9d4e58b3a1e304878d618d2789dc6c02541317af017b0ff90ba045a392"
+      }
+    },
+    {
+      "command": "Integration typecheck, slice ESLint, Prettier and Python 8 tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r2.md",
+        "integrity_sha256": "8af11e9d4e58b3a1e304878d618d2789dc6c02541317af017b0ff90ba045a392"
+      }
+    },
+    {
+      "command": "three governance self hashes, eleven repo references and work-item check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r2.md",
+        "integrity_sha256": "8af11e9d4e58b3a1e304878d618d2789dc6c02541317af017b0ff90ba045a392"
+      }
+    },
+    {
+      "command": "UUID, cross-source identity, NEDL duplicate and non-synthetic source probes",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r2.md",
+        "integrity_sha256": "8af11e9d4e58b3a1e304878d618d2789dc6c02541317af017b0ff90ba045a392"
+      }
+    },
+    {
+      "command": "check-handoffs",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r2.md",
+        "integrity_sha256": "8af11e9d4e58b3a1e304878d618d2789dc6c02541317af017b0ff90ba045a392"
+      }
+    }
+  ],
+  "coverage": [
+    "C1 import entry exists but default drug id incompatible with UUID column",
+    "C2 transaction structure passes fake boundary tests; all 23505 errors misclassified",
+    "C3 cross-source approval conflict and duplicate NEDL names are not rejected in merger",
+    "C4 arbitrary non-synthetic source and caller-declared audit identity accepted"
+  ],
+  "unverified_items": [
+    "Real PostgreSQL 0048 migration, atomicity, uniqueness, concurrency and clinic isolation",
+    "Full verify after pre-existing ACI-0226 handoff failure",
+    "Live collection, clinical review, L4, browser E2E, merge and deployment"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r2.md",
+      "integrity_sha256": "8af11e9d4e58b3a1e304878d618d2789dc6c02541317af017b0ff90ba045a392"
+    }
+  ],
+  "integrity_sha256": "a8a9c08fc3c0e9bd9accfed07974064c2c0f2dabc14228b81db186f5a0981de7"
+}

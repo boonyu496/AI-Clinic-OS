@@ -7,6 +7,7 @@ import {
   allergyVerificationInputSchema,
   careEncounterIdSchema,
   type ClinicalActor,
+  conditionVoidInputSchema,
   parseIfMatchWeakEtag,
   vitalSignCorrectionInputSchema,
   vitalSignInputSchema,
@@ -32,6 +33,10 @@ import type { PrincipalResolver } from "../ports/principal-resolver.js";
 
 const encounterParamsSchema = z.object({
   encounterId: patientIdSchema,
+});
+const conditionVoidParamsSchema = z.object({
+  encounterId: patientIdSchema,
+  conditionId: patientIdSchema,
 });
 const patientParamsSchema = z.object({ patientId: patientIdSchema });
 const allergyParamsSchema = z.object({
@@ -295,6 +300,31 @@ export function registerClinicalRecordRoutes(
     });
     return { data: { item }, correlationId: request.id };
   });
+
+  app.post(
+    "/v1/encounters/:encounterId/conditions/:conditionId/void",
+    async (request) => {
+      const params = conditionVoidParamsSchema.parse(request.params);
+      const correction = conditionVoidInputSchema.parse(request.body);
+      const authorized = await authorizedRequest(
+        request,
+        options,
+        authorizationActionIds.CONDITION_VOID,
+        true,
+      );
+      const item = await authorized.service.voidCondition({
+        context: authorized.context,
+        encounterId: params.encounterId,
+        conditionId: params.conditionId,
+        expectedVersion: ifMatchFrom(request),
+        actor: authorized.actor,
+        correlationId: request.id,
+        idempotencyKey: idempotencyKeyFrom(request),
+        correction,
+      });
+      return { data: { item }, correlationId: request.id };
+    },
+  );
 
   app.post(
     "/v1/patients/:patientId/vital-signs/:observationId/corrections",

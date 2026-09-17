@@ -7,19 +7,27 @@ import {
   ClinicApiError,
   completeEncounter,
   confirmEncounterCondition,
+  voidEncounterCondition,
   confirmEncounterNote,
   getEncounterBillingStatus,
   getClinicalHistory,
   getDoctorWorkspace,
   getEncounterNoteDraft,
+  getTodayTaskBoard,
   saveEncounterNoteDraft,
+  searchDiagnosisCodes,
+  generateDiagnosisCodeCandidates,
+  reviewDiagnosisCodeCandidate,
   type ClinicalHistoryView,
   type CompletedEncounter,
+  type DiagnosisCodeCandidateItem,
   type DoctorWorkspace,
   type EncounterNoteFormalState,
   type EncounterSummary,
+  type PatientCandidate,
   type PatientSafetyProfile,
 } from "../api/clinic-api";
+import { toVisitPatient } from "../workspace/today-board-visit-headers";
 import {
   mergeScribeFactsIntoNote,
   type ScribeWorkingNoteFacts,
@@ -61,6 +69,10 @@ import {
   type PrescriptionSafetyView,
   type VisitSafetySummary,
 } from "../workspace/visit-v4-status";
+import {
+  NHC_ICD10_CLINICAL_SYSTEM,
+  type CatalogDiagnosis,
+} from "../workspace/diagnosis-catalog";
 
 type VisitDraftTab = "chief" | "hpi" | "exam" | "dx" | "plan";
 
@@ -133,7 +145,10 @@ function ManualNoteDraft({
   onFormalState: (state: NoteFormalDisplayState) => void;
   onDirtyChange?: (dirty: boolean) => void;
   aiWorkingFacts?: ScribeWorkingNoteFacts | undefined;
-  diagnosisSlot?: ReactNode;
+  diagnosisSlot?: (note: {
+    subjective: string;
+    objective: string;
+  }) => ReactNode;
 }) {
   const [draftTab, setDraftTab] = useState<VisitDraftTab>("chief");
   const [subjective, setSubjective] = useState("");
@@ -201,7 +216,7 @@ function ManualNoteDraft({
 
   useEffect(() => {
     if (!aiWorkingFacts || draftLoadState !== "ready" || readOnly) return;
-    const factsKey = `${aiWorkingFacts.subjective ?? ""}|${aiWorkingFacts.objective ?? ""}`;
+    const factsKey = `${aiWorkingFacts.sourceSessionId ?? ""}|${aiWorkingFacts.subjective ?? ""}|${aiWorkingFacts.objective ?? ""}`;
     if (adoptedFactsKey.current === factsKey) return;
     const merged = mergeScribeFactsIntoNote(
       { subjective, objective },
@@ -535,7 +550,7 @@ function ManualNoteDraft({
             </label>
           </div>
 
-          {diagnosisSlot}
+          {diagnosisSlot?.({ subjective, objective })}
 
           <details className="v4-soap-secondary-details visually-hidden">
             <summary className="v4-soap-secondary-summary">
@@ -594,17 +609,22 @@ function ManualNoteDraft({
           )}
           {scribeFilled && draftLoadState === "ready" && !readOnly && (
             <div className="note-saved" role="status">
-              已将 AI 草稿写入主诉/查体。请核对后确认正式病历；这不是自动入档。
+              已将本次录音提要追加到主诉/查体，未覆盖您已写内容。请核对后确认正式病历；这不是自动入档。
             </div>
           )}
           {savedVersion && draftLoadState === "ready" && !readOnly && (
-            <div className="note-saved" role="status">
-              当前草稿版本：{savedVersion}
-              。保存时将执行版本校验，避免覆盖他人更新。保存不会成为正式病历。
+            <div className="note-saved v4-draft-version-status" role="status">
+              <span className="v4-draft-version-dot" aria-hidden="true">
+                ●
+              </span>
+              <span>
+                当前草稿版本：{savedVersion}
+                。保存时将执行版本校验，避免覆盖他人更新。保存不会成为正式病历。
+              </span>
             </div>
           )}
           {readOnly && savedVersion && (
-            <div className="note-saved" role="status">
+            <div className="note-saved v4-draft-version-status" role="status">
               正式病历已确认
               {formalState === "confirmed" && "（本接诊）"}
               。当前版本：{savedVersion}。
@@ -764,19 +784,12 @@ function draftWorkflowLabel(state: DraftWorkflowState): string {
   )[state];
 }
 
-const COMMON_DIAGNOSES = [
-  { code: "J06.9", display: "急性上呼吸道感染" },
-  { code: "I10", display: "原发性高血压" },
-  { code: "E11.9", display: "2型糖尿病" },
-  { code: "M10.9", display: "痛风" },
-  { code: "K29.7", display: "胃炎" },
-  { code: "J20.9", display: "急性支气管炎" },
-];
-
 function EncounterDiagnosisPanel({
   encounterId,
   currentConfirmedConditions,
   onConditionConfirmed,
+  subjective,
+  objective,
 }: {
   encounterId: string;
   currentConfirmedConditions: Array<{
@@ -784,36 +797,187 @@ function EncounterDiagnosisPanel({
     summary: string;
     statusLabel: string;
     recordedAt?: string;
+    version?: string;
   }>;
   onConditionConfirmed: () => void;
+  subjective: string;
+  objective: string;
 }) {
-  const [selectedCode, setSelectedCode] = useState(
-    COMMON_DIAGNOSES[0]?.code ?? "J06.9",
-  );
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState<CatalogDiagnosis | undefined>();
+  const [matches, setMatches] = useState<CatalogDiagnosis[]>([]);
+  const [searching, setSearching] = useState(false);
+  const [catalogMessage, setCatalogMessage] = useState<string>();
   const [customDisplay, setCustomDisplay] = useState("");
   const [customCode, setCustomCode] = useState("");
-  const [isCustom, setIsCustom] = useState(false);
+  const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const [status, setStatus] = useState<"idle" | "saving" | "error" | "success">(
     "idle",
   );
   const [errorMessage, setErrorMessage] = useState<string | undefined>();
+  const [candidateStatus, setCandidateStatus] = useState<
+    "idle" | "loading" | "ready" | "error"
+  >("idle");
+  const [candidateMessage, setCandidateMessage] = useState<string>();
+  const [candidateWarning, setCandidateWarning] = useState<string>();
+  const [candidates, setCandidates] = useState<DiagnosisCodeCandidateItem[]>(
+    [],
+  );
+  const [candidateRunId, setCandidateRunId] = useState<string>();
+  const noteReady = Boolean(subjective.trim() || objective.trim());
+  const suggestGen = useRef(0);
+  const trimmedQuery = query.trim();
+  const noCatalogHit =
+    trimmedQuery.length > 0 && !searching && matches.length === 0 && !selected;
+  const pendingDiagnosis = noCatalogHit
+    ? {
+        code: customCode.trim(),
+        display: customDisplay.trim() || trimmedQuery,
+        system: NHC_ICD10_CLINICAL_SYSTEM,
+      }
+    : selected;
+
+  useEffect(() => {
+    const q = query.trim();
+    if (q.length < 1) {
+      suggestGen.current += 1;
+      setMatches([]);
+      setSearching(false);
+      setCatalogMessage(undefined);
+      return;
+    }
+    const gen = ++suggestGen.current;
+    setSearching(true);
+    const timer = window.setTimeout(() => {
+      void searchDiagnosisCodes(q)
+        .then((result) => {
+          if (gen !== suggestGen.current) return;
+          setMatches(result.items);
+          setCatalogMessage(result.message);
+          setSearching(false);
+          if (result.items[0]) {
+            setSelected((current) =>
+              current && result.items.some((item) => item.code === current.code)
+                ? current
+                : result.items[0],
+            );
+            return;
+          }
+          setSelected(undefined);
+          setCustomDisplay(q);
+        })
+        .catch((err: unknown) => {
+          if (gen !== suggestGen.current) return;
+          setMatches([]);
+          setSearching(false);
+          setSelected(undefined);
+          setCatalogMessage(
+            err instanceof Error
+              ? err.message
+              : "诊断编码目录暂不可用。可继续手写诊断并签署。",
+          );
+        });
+    }, 280);
+    return () => window.clearTimeout(timer);
+  }, [query]);
+
+  function handleQueryChange(value: string) {
+    setQuery(value);
+    setSuggestionsOpen(true);
+    if (value.trim().length === 0) {
+      setSelected(undefined);
+      setCustomCode("");
+      setCustomDisplay("");
+    }
+  }
+
+  function handlePick(item: CatalogDiagnosis) {
+    suggestGen.current += 1;
+    setSelected(item);
+    setQuery(item.display);
+    setMatches([item]);
+    setCustomCode("");
+    setCustomDisplay("");
+    setSearching(false);
+    setSuggestionsOpen(false);
+  }
+
+  async function handleSuggestCodes() {
+    if (!noteReady) {
+      setCandidateMessage("请先写主诉或查体");
+      return;
+    }
+    setCandidateStatus("loading");
+    setCandidateMessage(undefined);
+    setCandidateWarning(undefined);
+    setErrorMessage(undefined);
+    try {
+      const result = await generateDiagnosisCodeCandidates(encounterId, {
+        subjective,
+        objective,
+      });
+      setCandidateRunId(result.runId);
+      setCandidates(result.items);
+      setCandidateMessage(result.message);
+      setCandidateWarning(result.redFlagWarning);
+      setCandidateStatus("ready");
+    } catch (err) {
+      setCandidates([]);
+      setCandidateStatus("error");
+      setCandidateMessage(
+        err instanceof Error
+          ? err.message
+          : "编码候选暂时不可用。可继续检索或手写诊断并签署。",
+      );
+    }
+  }
+
+  function handlePickCandidate(
+    item: DiagnosisCodeCandidateItem,
+    index: number,
+  ) {
+    if (item.catalogBound && item.code) {
+      handlePick({
+        code: item.code,
+        display: item.display ?? item.name,
+        ...(item.system ? { system: item.system } : {}),
+        ...(item.version ? { version: item.version } : {}),
+      });
+    } else {
+      suggestGen.current += 1;
+      setSelected(undefined);
+      setQuery(item.name);
+      setMatches([]);
+      setCustomDisplay(item.name);
+      setCustomCode("");
+      setSearching(false);
+      setSuggestionsOpen(false);
+    }
+    if (candidateRunId) {
+      void reviewDiagnosisCodeCandidate(encounterId, candidateRunId, {
+        action: "ACCEPTED",
+        candidateIndex: index,
+      }).catch(() => {
+        setCandidateWarning(
+          "候选选用记录未写入。点选仍只填入检索，须你签署后才写入病历。",
+        );
+      });
+    }
+  }
 
   async function handleConfirm(e: React.FormEvent) {
     e.preventDefault();
-    const code = isCustom ? customCode.trim() : selectedCode;
-    const display = isCustom
-      ? customDisplay.trim()
-      : COMMON_DIAGNOSES.find((d) => d.code === selectedCode)?.display ||
-        selectedCode;
+    const code = pendingDiagnosis?.code.trim() ?? "";
+    const display = pendingDiagnosis?.display.trim() ?? "";
 
     if (!code || !display) {
-      setErrorMessage("请选择或输入诊断编码与诊断名称");
+      setErrorMessage("请选择目录诊断，或同时填写诊断名称与临床版编码");
       return;
     }
 
     if (
       !window.confirm(
-        `确定将【${display} (${code})】作为当前接诊的正式临床诊断签署并确认？签署后将作为法定事实写入临床记录。`,
+        `确定将【${display} (${code})】作为当前接诊的正式临床诊断签署并确认？签署后将作为法定事实写入临床记录。检索结果不是 AI 诊断。`,
       )
     ) {
       return;
@@ -825,13 +989,21 @@ function EncounterDiagnosisPanel({
       await confirmEncounterCondition(encounterId, {
         code: [
           {
-            system: "http://hl7.org/fhir/sid/icd-10",
+            system: pendingDiagnosis?.system ?? NHC_ICD10_CLINICAL_SYSTEM,
             code,
             display,
+            ...(pendingDiagnosis?.version
+              ? { version: pendingDiagnosis.version }
+              : {}),
           },
         ],
       });
       setStatus("success");
+      setQuery("");
+      setSelected(undefined);
+      setMatches([]);
+      setCustomCode("");
+      setCustomDisplay("");
       onConditionConfirmed();
     } catch (err) {
       setStatus("error");
@@ -839,13 +1011,57 @@ function EncounterDiagnosisPanel({
     }
   }
 
+  async function handleVoid(cond: {
+    id: string;
+    summary: string;
+    version?: string;
+  }) {
+    if (!cond.version) {
+      setErrorMessage("诊断版本不可用，请刷新后再撤销。");
+      return;
+    }
+    const reasonText = window.prompt(
+      `撤销【${cond.summary}】后将标记为录入错误并保留痕迹，不能物理删除。请填写撤销原因：`,
+      "诊断选择错误",
+    );
+    if (reasonText == null) {
+      return;
+    }
+    if (!reasonText.trim()) {
+      setErrorMessage("撤销确认必须填写原因。");
+      return;
+    }
+    setStatus("saving");
+    setErrorMessage(undefined);
+    try {
+      await voidEncounterCondition(encounterId, cond.id, {
+        expectedVersion: cond.version,
+        reasonCode: "DATA_ENTRY_ERROR",
+        reasonText: reasonText.trim(),
+      });
+      setStatus("idle");
+      onConditionConfirmed();
+    } catch (err) {
+      setStatus("error");
+      setErrorMessage(err instanceof Error ? err.message : "诊断撤销失败");
+    }
+  }
+
+  const confirmLabel = pendingDiagnosis?.code
+    ? `${status === "saving" ? "正在确认诊断…" : "确认签署当前诊断"}：${pendingDiagnosis.display} (${pendingDiagnosis.code})`
+    : "请先选择或填写诊断";
+
   return (
     <div className="v4-dx-inline" id="visit-section-diagnosis">
       <div className="v4-field-header-row">
         <h3 className="v4-dx-title">
-          本次就诊临床诊断 (ICD-10 自动编码)
+          本次就诊临床诊断
           <span className="visually-hidden">接诊临床诊断签署</span>
         </h3>
+        <p className="v4-dx-hint">
+          检索现行启用版本的编码与名称。命中结果只辅助编码，不是 AI
+          诊断，须医生签署后才写入病历。
+        </p>
         <span className="visually-hidden">
           <StatusBadge
             tone={currentConfirmedConditions.length > 0 ? "success" : "warning"}
@@ -863,77 +1079,176 @@ function EncounterDiagnosisPanel({
             <li key={cond.id}>
               <strong>{cond.summary}</strong>
               <span>已医生签署确认</span>
+              <button
+                className="v4-dx-void"
+                disabled={status === "saving"}
+                onClick={() => void handleVoid(cond)}
+                type="button"
+              >
+                撤销确认
+              </button>
             </li>
           ))}
         </ul>
       ) : null}
 
-      {/* V4 黄金定稿设计：左侧搜索框 + 右侧翠绿确诊药丸 */}
+      <div className="v4-dx-candidates">
+        <button
+          className="v4-dx-suggest"
+          disabled={
+            status === "saving" || candidateStatus === "loading" || !noteReady
+          }
+          onClick={() => void handleSuggestCodes()}
+          title={
+            noteReady
+              ? "根据当前主诉/查体建议编码，点选不是签署"
+              : "请先写主诉或查体"
+          }
+          type="button"
+        >
+          {candidateStatus === "loading"
+            ? "正在根据病历建议编码…"
+            : "根据当前主诉/查体建议编码"}
+        </button>
+        {candidateWarning ? (
+          <p className="v4-dx-hint" role="status">
+            {candidateWarning}
+          </p>
+        ) : null}
+        {candidateMessage ? (
+          <p className="v4-dx-hint">{candidateMessage}</p>
+        ) : null}
+        {candidates.length > 0 ? (
+          <ul
+            className="v4-dx-candidate-chips v4-dx-candidate-grid"
+            data-count={Math.min(candidates.length, 4)}
+          >
+            {candidates.map((item, index) => {
+              const titleText = item.display ?? item.name;
+              return (
+                <li key={`${item.name}-${item.code ?? "unbound"}-${index}`}>
+                  <button
+                    aria-label={item.code ? `${titleText} ${item.code}` : titleText}
+                    className={`v4-dx-candidate-card ${item.catalogBound ? "v4-dx-candidate-card--bound" : "v4-dx-candidate-card--unbound"}`}
+                    onClick={() => handlePickCandidate(item, index)}
+                    title={
+                      item.catalogBound && item.code
+                        ? `点击填入检索：${titleText} (${item.code})`
+                        : `点击按「${item.name}」检索编码或手写`
+                    }
+                    type="button"
+                  >
+                    <div className="v4-dx-card-toprow">
+                      <div className="v4-dx-card-left">
+                        <span
+                          className={`v4-dx-source-tag v4-dx-source-tag--${item.evidenceField ?? "unknown"}`}
+                        >
+                          {item.evidenceField === "subjective"
+                            ? "主诉"
+                            : item.evidenceField === "objective"
+                              ? "查体"
+                              : "依据"}
+                        </span>
+                        <strong className="v4-dx-card-title">{titleText}</strong>
+                      </div>
+                      <div className="v4-dx-card-right">
+                        {item.catalogBound && item.code ? (
+                          <span className="v4-dx-code-badge">{item.code}</span>
+                        ) : (
+                          <span className="v4-dx-unbound-badge">未收录</span>
+                        )}
+                        <span className="v4-dx-action-arrow" aria-hidden="true">
+                          ↵
+                        </span>
+                      </div>
+                    </div>
+                    <div className="v4-dx-card-botrow">
+                      <span
+                        className="v4-dx-evidence-quote"
+                        title={item.evidenceQuote}
+                      >
+                        依据：{item.evidenceQuote}
+                      </span>
+                      <span
+                        className={`v4-dx-match-pill ${item.catalogBound ? "bound" : "unbound"}`}
+                      >
+                        {item.catalogBound ? "✓ 目录匹配" : "⚠ 需手写"}
+                      </span>
+                    </div>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        ) : null}
+      </div>
+
       <div className="v4-dx-golden-row">
         <div className="v4-dx-golden-search">
           <span className="v4-search-icon" aria-hidden="true">
             🔍
           </span>
           <input
+            aria-autocomplete="list"
+            aria-controls="visit-diagnosis-suggestions"
+            aria-expanded={suggestionsOpen}
             className="v4-dx-search-input"
-            onChange={(e) => {
-              setCustomDisplay(e.target.value);
-              setIsCustom(true);
+            onBlur={() => {
+              window.setTimeout(() => setSuggestionsOpen(false), 120);
             }}
-            placeholder="输入诊断拼音首字母/编码 (如 jx... / J03.9)"
+            onChange={(e) => handleQueryChange(e.target.value)}
+            onFocus={() => setSuggestionsOpen(true)}
+            placeholder="输入诊断名称或编码（如 心脏病 / J06.900）"
+            role="combobox"
             type="search"
-            value={isCustom ? customDisplay : ""}
+            value={query}
           />
+          {suggestionsOpen && matches.length > 0 ? (
+            <ul
+              className="v4-dx-suggestions"
+              id="visit-diagnosis-suggestions"
+              role="listbox"
+            >
+              {matches.map((item) => (
+                <li key={item.code}>
+                  <button
+                    aria-selected={selected?.code === item.code}
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={() => handlePick(item)}
+                    role="option"
+                    type="button"
+                  >
+                    {item.display} ({item.code})
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
         <button
           className="v4-dx-golden-pill"
-          disabled={status === "saving"}
+          disabled={status === "saving" || !pendingDiagnosis?.code}
           onClick={(e) => void handleConfirm(e)}
-          title="点击签署确认为当前接诊诊断"
+          title="医生显式签署后才写入正式临床诊断"
           type="button"
         >
-          <span className="v4-dx-pill-check" aria-hidden="true">
-            ✓
-          </span>
-          <strong>急性扁桃体炎 (J03.9)</strong>
+          <strong>{confirmLabel}</strong>
         </button>
       </div>
 
-      {/* 隐藏兼容抽屉：保留原有测试按钮与自定义录入 */}
-      <details className="visually-hidden">
-        <summary>诊断录入高级与测试控制</summary>
-        <div className="v4-dx-mode">
-          <Button
-            onClick={() => setIsCustom(false)}
-            type="button"
-            variant={!isCustom ? "primary" : "secondary"}
-          >
-            常见门诊诊断
-          </Button>
-          <Button
-            onClick={() => setIsCustom(true)}
-            type="button"
-            variant={isCustom ? "primary" : "secondary"}
-          >
-            自定义 ICD-10 录入
-          </Button>
-        </div>
-        {!isCustom ? (
-          <label className="v4-dx-search">
-            选择常用诊断
-            <select
-              onChange={(e) => setSelectedCode(e.target.value)}
-              value={selectedCode}
-            >
-              {COMMON_DIAGNOSES.map((diag) => (
-                <option key={diag.code} value={diag.code}>
-                  {diag.display} (ICD-10: {diag.code})
-                </option>
-              ))}
-            </select>
-          </label>
-        ) : (
-          <div className="v4-dx-custom">
+      {catalogMessage ? <p className="v4-dx-hint">{catalogMessage}</p> : null}
+
+      {noCatalogHit ? (
+        <div className="v4-dx-custom">
+          <div className="v4-dx-custom-banner">
+            <span className="v4-dx-custom-icon" aria-hidden="true">
+              ℹ️
+            </span>
+            <p className="v4-dx-hint">
+              目录未命中。手填名称与编码不是目录命中，也不是 AI 诊断。
+            </p>
+          </div>
+          <div className="v4-dx-custom-fields">
             <label>
               诊断名称
               <input
@@ -944,29 +1259,23 @@ function EncounterDiagnosisPanel({
               />
             </label>
             <label>
-              ICD-10 编码
+              临床版编码
               <input
                 onChange={(e) => setCustomCode(e.target.value)}
-                placeholder="例如：K52.9"
+                placeholder="例如：J06.900"
                 type="text"
                 value={customCode}
               />
             </label>
           </div>
-        )}
-        {errorMessage ? (
-          <div className="form-error" role="alert">
-            {errorMessage}
-          </div>
-        ) : null}
-        <Button
-          disabled={status === "saving"}
-          onClick={(e) => void handleConfirm(e)}
-          type="button"
-        >
-          {status === "saving" ? "正在确认诊断…" : "确认签署当前诊断"}
-        </Button>
-      </details>
+        </div>
+      ) : null}
+
+      {errorMessage ? (
+        <div className="form-error" role="alert">
+          {errorMessage}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -975,12 +1284,26 @@ export function DoctorWorkspacePanel({
   encounter,
   onLeaveVisit,
   onOpenQuickVisit,
+  onSelectPatient,
 }: {
   encounter: EncounterSummary;
   operatorLabel?: string;
   onLeaveVisit?: () => void;
   onOpenQuickVisit?: () => void;
+  onSelectPatient?: (
+    patient: PatientCandidate,
+    encounter: EncounterSummary,
+  ) => void;
 }) {
+  const [showPatientSwitcher, setShowPatientSwitcher] = useState(false);
+  const [todayPatients, setTodayPatients] = useState<
+    Array<{
+      encounterId: string;
+      patientId: string;
+      patientName: string;
+      stageLabel: string;
+    }>
+  >([]);
   const [workspace, setWorkspace] = useState<DoctorWorkspace>();
   const [workspaceState, setWorkspaceState] = useState<
     "loading" | "ready" | "error"
@@ -1115,6 +1438,109 @@ export function DoctorWorkspacePanel({
       return;
     }
     onOpenQuickVisit?.();
+  }
+
+  useEffect(() => {
+    let cancelled = false;
+    void getTodayTaskBoard()
+      .then(async (board) => {
+        if (cancelled || !board) return;
+        const rawItems: Array<{
+          encounterId: string;
+          patientId: string;
+          stageLabel: string;
+        }> = [];
+        const stageMap: Record<string, string> = {
+          waitingIntake: "候诊待核对",
+          noteUnsigned: "待确认病历",
+          rxUnsigned: "待开方/签方",
+          chargePending: "待收费",
+          dispensePending: "待发药",
+          followUp: "待随访",
+          exceptions: "异常关注",
+        };
+        for (const [bucket, items] of Object.entries(board.buckets)) {
+          for (const item of items) {
+            rawItems.push({
+              encounterId: item.encounterId,
+              patientId: item.patientId,
+              stageLabel: stageMap[bucket] ?? "接诊中",
+            });
+          }
+        }
+        const seen = new Set<string>();
+        const uniqueItems = rawItems.filter((it) => {
+          if (seen.has(it.encounterId)) return false;
+          seen.add(it.encounterId);
+          return true;
+        });
+
+        const resolved = await Promise.allSettled(
+          uniqueItems.map(async (it) => {
+            try {
+              const ws = await getDoctorWorkspace(it.encounterId);
+              return {
+                ...it,
+                patientName:
+                  ws?.patient?.displayName || `患者 #${it.patientId.slice(-4)}`,
+              };
+            } catch {
+              return {
+                ...it,
+                patientName: `患者 #${it.patientId.slice(-4)}`,
+              };
+            }
+          }),
+        );
+        if (cancelled) return;
+        const list = resolved
+          .filter(
+            (
+              res,
+            ): res is PromiseFulfilledResult<{
+              encounterId: string;
+              patientId: string;
+              patientName: string;
+              stageLabel: string;
+            }> => res.status === "fulfilled",
+          )
+          .map((res) => res.value);
+        setTodayPatients(list);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [encounter.id]);
+
+  async function handleQuickSwitchPatient(item: {
+    encounterId: string;
+    patientId: string;
+  }) {
+    if (item.encounterId === encounter.id) {
+      setShowPatientSwitcher(false);
+      return;
+    }
+    if (
+      (noteDirty || prescriptionDirty) &&
+      !window.confirm(
+        "有未保存的病历或处方草稿。直接切换患者不会自动保存，是否继续？",
+      )
+    ) {
+      return;
+    }
+    setShowPatientSwitcher(false);
+    try {
+      const targetWorkspace = await getDoctorWorkspace(item.encounterId);
+      if (targetWorkspace?.patient && targetWorkspace.currentEncounter) {
+        onSelectPatient?.(
+          toVisitPatient(targetWorkspace.patient),
+          targetWorkspace.currentEncounter,
+        );
+      }
+    } catch {
+      // ignore
+    }
   }
 
   function reloadClinicalHistory() {
@@ -1446,6 +1872,63 @@ export function DoctorWorkspacePanel({
                     ← 返回看板
                   </Button>
                 ) : null}
+                {onSelectPatient && todayPatients.length > 0 ? (
+                  <div className="v4-patient-quick-switcher-wrapper">
+                    <Button
+                      aria-label="切换其他就诊患者"
+                      className="visit-patient-strip__back v4-patient-back-pill v4-patient-switcher-btn"
+                      onClick={() => setShowPatientSwitcher((prev) => !prev)}
+                      type="button"
+                      variant="secondary"
+                    >
+                      👥 切换患者 ▾
+                    </Button>
+                    {showPatientSwitcher && (
+                      <div className="v4-patient-switcher-popover" role="menu">
+                        <div className="v4-patient-switcher-header">
+                          <span>今日其他在诊患者</span>
+                          <button
+                            type="button"
+                            className="v4-patient-switcher-close"
+                            onClick={() => setShowPatientSwitcher(false)}
+                          >
+                            ✕
+                          </button>
+                        </div>
+                        <div className="v4-patient-switcher-list">
+                          {todayPatients.map((item) => (
+                            <button
+                              key={item.encounterId}
+                              className={`v4-patient-switcher-item ${item.encounterId === encounter.id ? "v4-patient-switcher-item--active" : ""}`}
+                              type="button"
+                              onClick={() =>
+                                void handleQuickSwitchPatient(item)
+                              }
+                            >
+                              <span className="v4-patient-switcher-avatar">
+                                {item.patientName.slice(0, 1)}
+                              </span>
+                              <div className="v4-patient-switcher-info">
+                                <div className="v4-patient-switcher-name">
+                                  <strong>{item.patientName}</strong>
+                                  {item.encounterId === encounter.id && (
+                                    <span className="v4-patient-switcher-cur-badge">
+                                      当前
+                                    </span>
+                                  )}
+                                </div>
+                                <div className="v4-patient-switcher-meta">
+                                  {item.stageLabel} · 流水号{" "}
+                                  {item.encounterId.slice(-6)}
+                                </div>
+                              </div>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ) : null}
                 <div className="visit-patient-strip__identity v4-patient-identity-gold">
                   <span
                     aria-hidden="true"
@@ -1695,12 +2178,14 @@ export function DoctorWorkspacePanel({
           <div className="visit-charting-slot" hidden={!clinicalOpen}>
             <ManualNoteDraft
               aiWorkingFacts={scribeWorkingFacts}
-              diagnosisSlot={
+              diagnosisSlot={(note) =>
                 workspaceState === "ready" && workspace ? (
                   <EncounterDiagnosisPanel
                     currentConfirmedConditions={currentConfirmedConditions}
                     encounterId={encounter.id}
+                    objective={note.objective}
                     onConditionConfirmed={reloadClinicalHistory}
+                    subjective={note.subjective}
                   />
                 ) : undefined
               }

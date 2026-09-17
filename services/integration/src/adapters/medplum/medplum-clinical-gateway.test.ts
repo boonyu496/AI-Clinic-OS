@@ -222,6 +222,49 @@ class FakeTransport implements MedplumTransport {
   }
 
   createdCondition: Condition | undefined;
+  conditionToRead: IdentifiedCondition = {
+    resourceType: "Condition",
+    id: "condition-1",
+    subject: { reference: "Patient/patient-1" },
+    encounter: { reference: "Encounter/encounter-1" },
+    clinicalStatus: {
+      coding: [
+        {
+          system: "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          code: "active",
+        },
+      ],
+    },
+    verificationStatus: {
+      coding: [
+        {
+          system: "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          code: "confirmed",
+        },
+      ],
+    },
+    code: {
+      coding: [
+        {
+          system: "http://hl7.org/fhir/sid/icd-10",
+          code: "J06.9",
+          display: "急性上呼吸道感染",
+        },
+      ],
+    },
+    meta: {
+      versionId: "1",
+      tag: [
+        {
+          system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+          code: "tenant-a:clinic-a",
+        },
+      ],
+    },
+  };
+  updatedCondition: IdentifiedCondition | undefined;
+  updateConditionVersion: string | undefined;
+  updateConditionError: unknown = undefined;
   async conditionalCreateCondition(
     condition: Condition,
   ): Promise<IdentifiedCondition> {
@@ -230,6 +273,25 @@ class FakeTransport implements MedplumTransport {
       ...condition,
       id: "condition-created",
       meta: { ...condition.meta, versionId: "1" },
+    };
+  }
+
+  async readCondition(): Promise<IdentifiedCondition> {
+    return this.conditionToRead;
+  }
+
+  async updateCondition(
+    condition: IdentifiedCondition,
+    version: string,
+  ): Promise<IdentifiedCondition> {
+    if (this.updateConditionError) {
+      throw this.updateConditionError;
+    }
+    this.updatedCondition = condition;
+    this.updateConditionVersion = version;
+    return {
+      ...condition,
+      meta: { ...condition.meta, versionId: String(Number(version) + 1) },
     };
   }
 
@@ -2122,6 +2184,35 @@ describe("Medplum clinical gateway", () => {
     expect(transport.createdCondition?.encounter?.reference).toBe(
       "Encounter/encounter-1",
     );
+  });
+
+  it("voids a confirmed Condition as entered-in-error without deleting it", async () => {
+    const transport = new FakeTransport();
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    const result = await gateway.voidCondition({
+      context,
+      patientId: "patient-1",
+      encounterId: "encounter-1",
+      conditionId: "condition-1",
+      actor: {
+        id: "doc-1",
+        role: "DOCTOR",
+        practitionerRoleReference: "PractitionerRole/role-1",
+      },
+      correction: {
+        reasonCode: "DATA_ENTRY_ERROR",
+        reasonText: "诊断选择错误",
+      },
+      idempotencyReference: "idem-cond-void-1",
+      expectedVersion: "1",
+    });
+    expect(result.verificationStatus).toBe("entered-in-error");
+    expect(result.clinicalStatus).toBeUndefined();
+    expect(transport.updateConditionVersion).toBe("1");
+    expect(transport.updatedCondition?.clinicalStatus).toBeUndefined();
+    expect(
+      transport.updatedCondition?.verificationStatus?.coding?.[0]?.code,
+    ).toBe("entered-in-error");
   });
 
   it.each([

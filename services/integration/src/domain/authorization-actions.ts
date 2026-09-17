@@ -47,6 +47,7 @@ export const authorizationActionIds = {
   ALLERGY_VERIFY: "ALLERGY_VERIFY",
   ALLERGY_CORRECT: "ALLERGY_CORRECT",
   CONDITION_CONFIRM: "CONDITION_CONFIRM",
+  CONDITION_VOID: "CONDITION_VOID",
   CLINICAL_HISTORY_READ: "CLINICAL_HISTORY_READ",
   CLINICAL_SCRIBE_READ: "CLINICAL_SCRIBE_READ",
   CLINICAL_SCRIBE_CONTROL: "CLINICAL_SCRIBE_CONTROL",
@@ -63,6 +64,8 @@ export const authorizationActionIds = {
   DRUG_CATALOG_READ: "DRUG_CATALOG_READ",
   CLINICAL_DRUG_ERP_MAPPING_READ: "CLINICAL_DRUG_ERP_MAPPING_READ",
   CLINICAL_DRUG_ERP_MAPPING_WRITE: "CLINICAL_DRUG_ERP_MAPPING_WRITE",
+  DIAGNOSIS_CATALOG_READ: "DIAGNOSIS_CATALOG_READ",
+  DIAGNOSIS_CANDIDATE_GENERATE: "DIAGNOSIS_CANDIDATE_GENERATE",
   INVENTORY_STATUS_READ: "INVENTORY_STATUS_READ",
   INVENTORY_REMINDER_READ: "INVENTORY_REMINDER_READ",
   BILLING_SERVICE_ITEM_READ: "BILLING_SERVICE_ITEM_READ",
@@ -98,6 +101,7 @@ export const authorizationActionIds = {
   PLATFORM_TENANT_PROVISION: "PLATFORM_TENANT_PROVISION",
   PLATFORM_CLINIC_DIRECTORY_READ: "PLATFORM_CLINIC_DIRECTORY_READ",
   PLATFORM_CLINIC_LIFECYCLE_MANAGE: "PLATFORM_CLINIC_LIFECYCLE_MANAGE",
+  DIAGNOSIS_CATALOG_PLATFORM_MANAGE: "DIAGNOSIS_CATALOG_PLATFORM_MANAGE",
   SCRIBE_CONSENT_MATERIAL_REGISTER: "SCRIBE_CONSENT_MATERIAL_REGISTER",
   DISPLAY_PREFERENCES_READ: "DISPLAY_PREFERENCES_READ",
   DISPLAY_PREFERENCES_WRITE: "DISPLAY_PREFERENCES_WRITE",
@@ -120,6 +124,7 @@ export const authorizationActionCatalog: Record<
       | "OBSERVATION"
       | "ALLERGY_INTOLERANCE"
       | "DRUG_CATALOG"
+      | "DIAGNOSIS_CATALOG"
       | "CLINICAL_ERP_MAPPING"
       | "INVENTORY_STATUS"
       | "INVENTORY_REMINDER"
@@ -297,6 +302,11 @@ export const authorizationActionCatalog: Record<
     allowedRoles: ["DOCTOR"],
     requiredQualification: "PHYSICIAN",
   },
+  [authorizationActionIds.CONDITION_VOID]: {
+    resourceKind: "ENCOUNTER",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
+  },
   [authorizationActionIds.CLINICAL_HISTORY_READ]: {
     resourceKind: "ENCOUNTER",
     allowedRoles: ["DOCTOR"],
@@ -376,6 +386,16 @@ export const authorizationActionCatalog: Record<
     resourceKind: "CLINICAL_ERP_MAPPING",
     allowedRoles: ["CLINIC_ADMIN"],
     requiredQualification: null,
+  },
+  [authorizationActionIds.DIAGNOSIS_CATALOG_READ]: {
+    resourceKind: "DIAGNOSIS_CATALOG",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
+  },
+  [authorizationActionIds.DIAGNOSIS_CANDIDATE_GENERATE]: {
+    resourceKind: "ENCOUNTER",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
   },
   [authorizationActionIds.INVENTORY_STATUS_READ]: {
     resourceKind: "INVENTORY_STATUS",
@@ -543,6 +563,11 @@ export const authorizationActionCatalog: Record<
     requiredQualification: null,
   },
   [authorizationActionIds.PLATFORM_CLINIC_LIFECYCLE_MANAGE]: {
+    resourceKind: "PLATFORM_OPERATIONS",
+    allowedRoles: ["PLATFORM_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.DIAGNOSIS_CATALOG_PLATFORM_MANAGE]: {
     resourceKind: "PLATFORM_OPERATIONS",
     allowedRoles: ["PLATFORM_ADMIN"],
     requiredQualification: null,

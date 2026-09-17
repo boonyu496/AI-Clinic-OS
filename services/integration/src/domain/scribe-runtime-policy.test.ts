@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  aiRunProviderId,
   evaluatePlatformProviderSecret,
   evaluateProviderSecretSubmission,
   iflytekSignaSecret,
@@ -7,6 +8,14 @@ import {
   openProviderSecret,
   sealProviderSecret,
 } from "./scribe-runtime-policy.js";
+
+describe("aiRunProviderId", () => {
+  it("stores the assigned vendor instead of assuming DeepSeek", () => {
+    expect(aiRunProviderId("DEEPSEEK")).toBe("deepseek");
+    expect(aiRunProviderId("OPENAI_COMPATIBLE")).toBe("openai_compatible");
+    expect(aiRunProviderId(undefined)).toBe("deepseek");
+  });
+});
 
 describe("evaluatePlatformProviderSecret", () => {
   it("accepts iFlytek ASR credentials and keeps DeepSeek LLM on a domestic endpoint", () => {

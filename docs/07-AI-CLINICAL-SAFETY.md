@@ -30,8 +30,12 @@
 
 当前仅实现 **L1 事实性病历整理候选** 的 synthetic-only 技术闭环，**RX-01 ACI-0122 确定性 Safety Engine 评估**，**ACI-0123 处方草稿与医生显式签方**，以及 **ACI-0124 正式门诊处方打印（D-05 `d05-rx-print-v1`）**。`AI_Run` 记录 provider/model/prompt version、hash、scope、correlation ID 与医生最终操作；L1 路径没有知识检索，知识快照与规则版本显式为 `not_applicable_l1`。处方安全评估使用独立规则包版本/哈希，不得与 L1 混称。L1 输出严格限制为 `subjective`、`objective` 与 `limitations`，不含 assessment、diagnosis、medication、dose、treatment、plan、prescription 或 recommendation。每份 AI 候选固定 `draftOnly=true`、`formalState=blocked`。Safety Engine 评估在独立评估接口上同样固定 `draftOnly=true`、`formalState=blocked`。正式签方只能由具备 PHYSICIAN 资格的医生通过显式 `prescription-sign` 完成；普通保存、安全检查、护士或 AI 都不能签方。`BLOCKED` 不可覆盖；`ABSTAINED` 签署必须知情确认且不得宣传为安全通过。正式打印只能针对已签署处方；AI 草稿与未签署草稿不能打印成正式处方，弃答签署必须打印「签署不代表安全通过」。
 
-ACI-0179 正式诊断确认同属 L5 人类正式医疗行为：只能由合格医生显式执行，写入固定为当前 Encounter 的 confirmed + active Condition，AI 与普通保存均不能触发。RX-01 获取诊断输入时只使用临床历史响应中精确绑定当前 Encounter、confirmed + active 的 `Condition.code.coding.code`；不得把摘要、display 或自由文本作为诊断代码，也不得混入历史 Encounter、provisional/differential/inactive Condition。缺少合格标准编码时保持缺失/弃答语义，不能猜测或从展示文本反推。
+ACI-0179 正式诊断确认同属 L5 人类正式医疗行为：只能由合格医生显式执行，写入固定为当前 Encounter 的 confirmed + active Condition，AI 与普通保存均不能触发。医生可随后显式撤销误签诊断，将其标记为 `entered-in-error` 并保留痕迹；撤销同样是 L5，不能由检索、听写或 AI 候选完成。RX-01 获取诊断输入时只使用临床历史响应中精确绑定当前 Encounter、confirmed + active 的 `Condition.code.coding.code`；不得把摘要、display 或自由文本作为诊断代码，也不得混入历史 Encounter、provisional/differential/inactive Condition。缺少合格标准编码时保持缺失/弃答语义，不能猜测或从展示文本反推。
 
-真实 DeepSeek 调用只被授权用于 development/test 的合成、非患者数据验证。真实患者数据外发、生产诊所启用、自动诊疗与任何 L3–L5 能力均需要独立批准，不能由本开关、Provider、Prompt 或 UI 绕过。
+本切片授权 **L3 诊断编码候选**（`POST /v1/encounters/:encounterId/diagnosis-candidates`）：仅在医生显式点击后，根据当前主诉/查体给出最多 4 条目录绑定编码建议。输出必须带原文依据，固定 `draftOnly=true`、`formalState=blocked`。点选只填入检索框，不能创建或修改 Condition，也不能写入病历 assessment。目录检索排序仍不是发病率或鉴别诊断。L1 听写草稿继续禁止诊断。L4 用药方案与任何自动签署仍需另批准；[ADR-035](./adr/ADR-035-L4-MEDICATION-CANDIDATES.md) 仅在 Phase 1 数据基础设施完成后作为 `Proposed` 提交，**接受前不得实现或启用 L4 API**。
+
+中药安全是**并行确定性引擎**（`evaluateTcmPrescriptionSafety`）与第一方候选包 `clinic.p0.tcm-core` v1：覆盖十八反、十九畏、妊娠禁忌/慎用、毒性极量。它不改写已会签 `clinic.p0.core` v1，也不替换生产规则钉扎。未写入妊娠规则、妊娠状态未建立或目录外饮片必须弃答；`BLOCKED` 不可覆盖。该候选包未经诊所医生会签前不得标生产就绪。
+
+L3 编码候选与 L1 病历草稿共用诊所已分配的 `LLM_NOTE_DRAFT`，不在领域层写死某一家模型。真实患者数据外发、生产诊所启用、自动诊疗与 **L4/L5** 能力均需要独立批准，不能由本开关、Provider、Prompt 或 UI 绕过。L3 编码候选在合成预览可用，仍不是生产启用。
 
 正式生产前需要独立的临床安全、隐私、网络安全、医疗器械软件属性和法律合规评估；本政策不能替代专业意见。

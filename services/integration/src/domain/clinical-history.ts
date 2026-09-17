@@ -26,6 +26,7 @@ export const conditionCodingSchema = z.object({
   system: z.string().trim().min(1),
   code: z.string().trim().min(1),
   display: z.string().trim().min(1).optional(),
+  version: z.string().trim().min(1).max(64).optional(),
 });
 
 export const conditionRecordInputSchema = z.object({
@@ -44,7 +45,12 @@ export interface ConditionDto {
   encounterId?: string;
   clinicalStatus?: ConditionClinicalStatus;
   verificationStatus: ConditionVerificationStatus;
-  code: Array<{ system: string; code: string; display?: string }>;
+  code: Array<{
+    system: string;
+    code: string;
+    display?: string;
+    version?: string;
+  }>;
   recordedDate?: string;
 }
 
