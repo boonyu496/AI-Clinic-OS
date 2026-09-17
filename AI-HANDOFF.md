@@ -4779,3 +4779,50 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   1. 提交项目所有者（`project_owner@ai-clinic-os`）进行人类门禁审查；
   2. 待项目所有者明确签发门禁合入授权后方可合入 `main`。
 - 建议技能：`handoff`、`governance`。
+
+## 2026-09-17 18:55 GMT+8 — cursor@host — ACI-0232 WP-3.2（隔离候选，AWAITING_VALIDATION）
+
+- 执行 AI 身份：cursor@host
+- 更新时间与状态：ACI-0232 AWAITING_VALIDATION；在岗锁 FREE。证据最多 TESTED。不是独立复核，不是 INTEGRATION-VERIFIED / E2E-VERIFIED / PRODUCTION-READY。未 merge/push/deploy。
+- 任务目标：所有者接受 ADR-035 软件切片后实现 WP-3.2 L4 用药候选。
+- 完成结果：实现已冻结在隔离工作树 `D:\chengxu\clinic-os-phase3-wp32` 分支 `candidate/knowledge-phase3-wp32`，代码 SHA `70a185a12d966e20f17e767531d19fce01ac2999`。共享脏树不是本切片实现根。完整交接见该隔离树 `AI-HANDOFF.md`。
+- 下一步明确动作：非 cursor@host 在隔离候选上独立复核；不得自签、merge、push、deploy。ACI-0231 人类门禁合入仍未做。
+- 建议技能：handoff、独立复核七步法。
+
+## 2026-09-17 19:25 GMT+8｜antigravity@host｜ACI-0232 WP-3.2 独立复核 PASS（VR-023201）
+
+- 更新时间与状态：`REVIEW_COMPLETED / PASS / AWAITING_HUMAN_GATE`。工单保持 `AWAITING_VALIDATION`，非实施者独立复核完成，未自签、未 merge、未 push、未 deploy，不是生产授权。
+- 任务目标：对 ACI-0232（Knowledge Phase 3 WP-3.2，L4 用药方案候选软件切片）实施者 cursor@host 提交的候选 SHA `70a185a12d966e20f17e767531d19fce01ac2999`（基底 `d22a52c740c55cc0e3ac7ae9368a9b03a5b086f5`，分支 `candidate/knowledge-phase3-wp32`）按独立复核协议执行完整对抗性复核。
+- 完成结果：
+  1. **隔离复核取证**：全新克隆至隔离目录 `C:\Temp\clinic-aci0232-review-70a185a` 检出 exact SHA `70a185a12d966e20f17e767531d19fce01ac2999`；离线冻结依赖安装通过；`changed_paths` 35/35 文件与 `agent-outputs/ACI-0232.json` 100% 精确一致。
+  2. **合同与宪法安全核验**：
+     - **权限与医师资质**：`MEDICATION_CANDIDATE_REQUEST` 严格限定角色 `DOCTOR` 且具备 `PHYSICIAN` 资质；护士、管理员及无医师资质人员 403 拒绝。
+     - **诊断前置门禁**：无本接诊已确认诊断时，强制结构化弃答 `NO_CONFIRMED_DIAGNOSIS`，绝不出候选。
+     - **确定性 Safety Engine 先行**：候选必须先跑安全引擎；西药走已会签 `clinic.p0.core` v1；中药走候选 `clinic.p0.tcm-core` v1。
+     - **中药包未会签隔离**：TCM 引擎即使返回 `PASS`，L4 层面依然严格判定 `l4SafetyPassed: false`、`l4Overall: "ABSTAINED"`、`rulePackProductionPinned: false`，绝不冒充生产通过。
+     - **跨药种中西药阻断**：缺少跨药种规则包时，检测到中西药混合推荐立刻结构化弃答 `CROSS_FORMULARY_UNAVAILABLE`。
+     - **仅入草稿不自动签方**：点选候选仅填入处方草稿行项目，绝对不创建 `MedicationRequest`，绝对不自动签署、收费或发药（`signed: false, draftOnly: true, formalState: "blocked"`）。
+     - **阻断项与未绑定项拒绝**：`BLOCKED` 候选前端置灰且后端 apply 阻断（409 `MEDICATION_CANDIDATE_BLOCKED`）；未绑定目录候选阻断（409 `MEDICATION_CANDIDATE_CATALOG_UNBOUND`）。
+     - **生成审计 Fail-Closed**：`audit.recordGeneration` 写入失败时，整个 L4 请求立刻以 503 `L4_MEDICATION_CANDIDATE_AUDIT_FAILED` 失败关闭，零候选输出。
+     - **演示卡片免责标注**：医生工作台原硬编码推荐卡片副标题已更新为 `demoAiRecommendationDisclaimer`（"演示占位，不是 L4 候选，未经 Safety Engine"），杜绝误导。
+     - **模型边界与降级保护**：默认使用确定性合成提出器；未接线 OpenAI 兼容提出器；知识或安全引擎故障时显式降级，绝不阻断手工接诊开方。
+  3. **对抗性探针实测**：6 项独立对抗性探针全部 PASS（无医师资质 403、患者 scope 不匹配 409、跨接诊诊断隔离、未绑定目录阻断 409、跨诊所隔离 403/404、候选上限 4 项截断）。
+  4. **全套自动化测试**：Integration 定向测试 5 文件 46 测试 100% PASS；Doctor Web 全套测试 35 文件 191 测试 100% PASS；双端 `tsc --noEmit` 0 错误 PASS；4 项治理脚本全部 PASS。
+  5. **签发独立复核报告**：
+     - Markdown: `.agents/work-items/validation-reports/ACI-0232-independent-review.md` (SHA256: `2051d03c9ca3b273671f9e2a34cd466d2f51c00dcfd4e406c0bd5c5cef5e3f02`)
+     - JSON: `.agents/work-items/validation-reports/ACI-0232-independent-review.json` (VR-023201，自哈希: `df705f5bfaa1b3dcf924479e34002d9751d332ff0e968eeef9581d14b3fc661d`)
+- 数据归属/权限/审计/临床安全影响：
+  - ADR-035 仅作为软件切片接受，不构成生产授权；
+  - 候选方案仅为草稿，必须由医生显式确认与手工签署，绝无自动处方与发药；
+  - 中药规则包未会签，L4 层面绝不标 PASS；
+  - 生成审计写入失败严格 Fail-Closed。
+- 阻塞或剩余风险：
+  - 真实物理 PostgreSQL 生产数据库迁移与物理并发测试未运行（当前为内存仓储适配器）；
+  - 真实外部大模型 API 端点联调未运行；
+  - 浏览器真实环境 E2E 未运行；
+  - 候选工单状态保持 `AWAITING_VALIDATION`，未经人类门禁授权不得 merge/push/deploy。
+- 下一步明确动作：
+  1. 提交项目所有者（`project_owner@ai-clinic-os`）进行人类门禁审查；
+  2. 待项目所有者明确签发门禁合入授权后方可合入。
+- 建议技能：`handoff`、`governance`。
+

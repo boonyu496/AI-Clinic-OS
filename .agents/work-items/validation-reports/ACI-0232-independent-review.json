@@ -1,0 +1,102 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-023201",
+  "work_item_id": "ACI-0232",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "70a185a12d966e20f17e767531d19fce01ac2999 (base d22a52c740c55cc0e3ac7ae9368a9b03a5b086f5)",
+  "commands": [
+    "clean isolated clone C:/Temp/clinic-aci0232-review-70a185a, 35/35 changed_paths exact match, git diff --check, offline frozen install",
+    "Integration targeted test suite (5 files, 46 tests), typecheck tsc --noEmit",
+    "Doctor Web full test suite (35 files, 191 tests) including MedicationCandidatesPanel, typecheck tsc --noEmit",
+    "Governance validations: check-work-items, check-agent-governance, check-handoffs (105 tasks), check-sensitive-logs",
+    "Independent adversarial probes: DOCTOR non-physician 403, patient mismatch 409, diagnosis scope gate, unbound catalog candidate 409, cross-clinic isolation, candidate max 4 capping",
+    "real PostgreSQL physical migrations, live LLM provider endpoints, browser E2E"
+  ],
+  "results": [
+    {
+      "command": "clean isolated clone C:/Temp/clinic-aci0232-review-70a185a, 35/35 changed_paths exact match, git diff --check, offline frozen install",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0232-independent-review.md",
+        "integrity_sha256": "2051d03c9ca3b273671f9e2a34cd466d2f51c00dcfd4e406c0bd5c5cef5e3f02"
+      }
+    },
+    {
+      "command": "Integration targeted test suite (5 files, 46 tests), typecheck tsc --noEmit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0232-independent-review.md",
+        "integrity_sha256": "2051d03c9ca3b273671f9e2a34cd466d2f51c00dcfd4e406c0bd5c5cef5e3f02"
+      }
+    },
+    {
+      "command": "Doctor Web full test suite (35 files, 191 tests) including MedicationCandidatesPanel, typecheck tsc --noEmit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0232-independent-review.md",
+        "integrity_sha256": "2051d03c9ca3b273671f9e2a34cd466d2f51c00dcfd4e406c0bd5c5cef5e3f02"
+      }
+    },
+    {
+      "command": "Governance validations: check-work-items, check-agent-governance, check-handoffs (105 tasks), check-sensitive-logs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0232-independent-review.md",
+        "integrity_sha256": "2051d03c9ca3b273671f9e2a34cd466d2f51c00dcfd4e406c0bd5c5cef5e3f02"
+      }
+    },
+    {
+      "command": "Independent adversarial probes: DOCTOR non-physician 403, patient mismatch 409, diagnosis scope gate, unbound catalog candidate 409, cross-clinic isolation, candidate max 4 capping",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0232-independent-review.md",
+        "integrity_sha256": "2051d03c9ca3b273671f9e2a34cd466d2f51c00dcfd4e406c0bd5c5cef5e3f02"
+      }
+    },
+    {
+      "command": "real PostgreSQL physical migrations, live LLM provider endpoints, browser E2E",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0232-independent-review.md",
+        "integrity_sha256": "2051d03c9ca3b273671f9e2a34cd466d2f51c00dcfd4e406c0bd5c5cef5e3f02"
+      }
+    }
+  ],
+  "coverage": [
+    "C1: MEDICATION_CANDIDATE_REQUEST action restricted to DOCTOR with PHYSICIAN qualification; nurse/admin/AI rejected with 403",
+    "C2: encounterConfirmedDiagnoses restricts candidates to confirmed diagnoses on the current encounter; abstains with NO_CONFIRMED_DIAGNOSIS otherwise",
+    "C3: Deterministic Safety Engine evaluated before returning candidates; Western rules evaluated against clinic.p0.core v1",
+    "C4: TCM engine overall PASS never counted as L4 safety pass (l4SafetyPassed: false, l4Overall: ABSTAINED, rulePackProductionPinned: false)",
+    "C5: Mixed formulary proposals without cross-check rule pack abstain with CROSS_FORMULARY_UNAVAILABLE",
+    "C6: Applying candidate fills prescription draft line items only; signed: false, formalState: blocked, draftOnly: true; no MedicationRequest, no auto-sign",
+    "C7: Safety BLOCKED candidates are not selectable and apply route returns 409 MEDICATION_CANDIDATE_BLOCKED",
+    "C8: Candidates not bound to clinic drug catalog return 409 MEDICATION_CANDIDATE_CATALOG_UNBOUND on apply",
+    "C9: Generation audit failure immediately fail-closes request with 503 L4_MEDICATION_CANDIDATE_AUDIT_FAILED",
+    "C10: Doctor workspace demo card explicitly labeled with demoAiRecommendationDisclaimer (not L4, not safety checked)",
+    "C11: Proposer defaults to deterministic SyntheticMedicationCandidateProposer; OpenAI-compatible proposer is un-wired and throws; knowledge or safety failure gracefully degrades without blocking manual prescribing",
+    "Integration 5 files 46 tests PASS, Doctor Web 35 files 191 tests 100% PASS, both tsc --noEmit PASS, all 4 governance scripts PASS"
+  ],
+  "unverified_items": [
+    "Real PostgreSQL physical migrations and production persistence for runs/audits (in-memory adapters used in software slice)",
+    "Live LLM provider network integration (OpenAI-compatible adapter un-wired in this software slice)",
+    "Multi-browser real user E2E walkthroughs against live Dex OIDC and live backend",
+    "Formal clinician co-signing of clinic.p0.tcm-core, authorization of clinic.p0.cross-check, merge, and production deployment"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0232-independent-review.md",
+      "integrity_sha256": "2051d03c9ca3b273671f9e2a34cd466d2f51c00dcfd4e406c0bd5c5cef5e3f02"
+    }
+  ],
+  "integrity_sha256": "df705f5bfaa1b3dcf924479e34002d9751d332ff0e968eeef9581d14b3fc661d"
+}
