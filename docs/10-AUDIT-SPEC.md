@@ -87,6 +87,8 @@ ACI-0215 临床药品与 ERP 商品映射确认/停用使用 `CLINICAL_DRUG_ERP_
 
 ACI-0218 `GET /v1/knowledge/sources` 是诊所范围知识出处只读。当前覆盖记为 `KNOWLEDGE_SOURCE_CATALOG_VIEWED` 文档缺口：尚未写入 append-only 查看事件。不得把该 GET 做成审计失败即阻断接诊的 fail-closed 路径。不得记录药典/指南正文、患者对象或来源全文。许可说明书读取仍走既有 `DISPENSE_LEAFLET_VIEW` 失败关闭。
 
+ACI-0230 知识参考批次审核/发布写入 `knowledge_ingestion_audit`：成功为 `KNOWLEDGE_RELEASE_REVIEWED` 与 `KNOWLEDGE_RELEASE_ACTIVATED`；失败为 `KNOWLEDGE_RELEASE_REVIEW_FAILED` 与 `KNOWLEDGE_RELEASE_ACTIVATE_FAILED`。事件记录 actor、role、tenant、clinic、release 标识、dataset、content hash、行数、correlation ID 与失败码；不得记录古籍原文、说明书正文或患者对象。审核或发布的审计写入失败必须 `503` fail-closed，且不得改变批次状态。清单 GET 不是正式动作，不得因查看审计阻断接诊。
+
 期初应收导入使用 `BILLING_OPENING_RECEIVABLE_IMPORT`。事件记录 actor、role、tenant、clinic、charge 标识、correlation ID 与操作结果；不得记录金额原文、来源系统自由文本以外的患者姓名或欠款明细。审计失败必须 `503` fail-closed，严禁返回成功导入结果。
 
 ACI-0110 显示偏好更新使用 `DISPLAY_PREFERENCE_UPDATED`。事件记录 actor、role、tenant、clinic、principal 标识、字体档位、版本、correlation ID 与引用哈希；不得记录患者标识、病历、打印正文或原始幂等键。读取默认档位不审计。更新时偏好行与审计必须同事务写入；审计失败 `503` 且不得保存新档位。这不是临床或财务正式动作。
@@ -107,7 +109,7 @@ ACI-0198 身份开通与密钥轮换复用 `authentication_audit_event`，事件
 
 状态：development/test 覆盖目录。可测试源见 `services/integration/src/domain/audit-coverage-catalog.ts`。本目录是覆盖证据，不是第二套审计存储。不得把本段解读为 `INTEGRATION-VERIFIED` 或生产安全签字。
 
-- 已实现家族：IAM、工作区/接诊读取、患者确认、生命体征/过敏/历史、病历草稿与确认、录音/转写、AI 草稿、签方/打印、发药核验/过账/标签、收费/日结、任务板、设备映射/扫码、临床-ERP 药品映射、员工显示偏好。
+- 已实现家族：IAM、工作区/接诊读取、患者确认、生命体征/过敏/历史、病历草稿与确认、录音/转写、AI 草稿、签方/打印、发药核验/过账/标签、收费/日结、任务板、设备映射/扫码、临床-ERP 药品映射、员工显示偏好、诊所知识参考审核/发布。
 - 缺口：`AUDIT_QUERY_OR_EXPORT` 尚未实现。在落地前不得提供审计查询/导出 API。
 - 普通日志：Pino redaction + `pnpm scan:sensitive-logs`。运营日志失败不得阻断诊疗，也不得替代审计 fail-closed。
 - CHK-06/CHK-10：本切片关闭审计覆盖汇总与敏感日志扫描遗留。TLS/备份/端口扫描仍为 ACI-0134；迁移回滚仍为 ACI-0135。

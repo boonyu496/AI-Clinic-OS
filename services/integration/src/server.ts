@@ -457,6 +457,8 @@ const app = buildApp({
           clinicalWriteRuntime.clinicalDrugErpMappingRepository,
         knowledgeSourceCatalogRepository:
           clinicalWriteRuntime.knowledgeSourceCatalogRepository,
+        knowledgeReferenceCatalogRepository:
+          clinicalWriteRuntime.knowledgeReferenceCatalogRepository,
       }
     : {}),
   ...(patientConfirmationRuntime

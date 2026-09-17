@@ -1,0 +1,9 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0230",
+  "gate_kind": "OWNER_EXECUTION_AUTHORIZATION",
+  "issuer": "project_owner@ai-clinic-os",
+  "authorized_at": "2026-09-16T16:16:00Z",
+  "summary": "Owner authorized Knowledge Phase 2 from docs/implementation_plan.md. This slice is WP-2.3 clinic-doctor review of already staged knowledge: DRAFT to APPROVED then clinic-scoped ACTIVE. Does not accept ADR-035 or authorize L4, live GitHub clone, official GB/T text, merge, push, or deploy.",
+  "integrity_sha256": "392f8064039f9c421cdbf8f60dfe179a9ab5f36d5cbf50fc7d24c27cbd22dcae"
+}

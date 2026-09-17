@@ -7,6 +7,7 @@ import type { EncounterSummary, PatientCandidate } from "../api/clinic-api";
 import { DoctorTodayHome } from "./DoctorTodayHome";
 import { NeedEncounter } from "./NeedEncounter";
 import { PatientDirectoryPage } from "./PatientDirectoryPage";
+import { KnowledgeReviewPanel } from "./KnowledgeReviewPanel";
 import type { WorkspaceNavItem } from "./workspace-model";
 
 export function DoctorWorkspaceView({
@@ -99,6 +100,10 @@ export function DoctorWorkspaceView({
         {...(operatorLabel ? { operatorLabel } : {})}
       />
     );
+  }
+
+  if (activeNav === "知识审核") {
+    return <KnowledgeReviewPanel />;
   }
 
   if (activeNav === "病历采集") {

@@ -3312,4 +3312,20 @@
 - 下一步明确动作：codex@host 或其他非实施者按 candidate SHA 出 ValidationReport。
 - 建议技能：handoff。
 
+## 2026-09-17 13:50 GMT+8｜cursor@host｜ACI-0230 WP-2.3 诊所医生知识审核候选
+
+- 更新时间与状态：`AWAITING_VALIDATION`。不是独立验收、不是 ADR-035 接受、不是 L4、不是生产。
+- 任务目标：按 `docs/implementation_plan.md` 工作包 2.3，在隔离树从 WP-2.2 PASS `5386fca` 落地诊所医生知识审核：DRAFT→APPROVED→本诊所 ACTIVE。
+- 完成结果：两次显式动作；导入者/护士不得审核或发布；0049 审核失败审计事件；医生工作台「知识审核」只展示编码/名称；诊所范围 ACTIVE 不投影进 `GET /v1/knowledge/sources`。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0230.json`。
+- 实际执行的检查及结果（隔离树）：
+  - Integration 定向 Vitest 7 files / 39 PASS（含 knowledge-review、knowledge-releases、authorization、audit-coverage、migration-numbering、postgres repo、clinical-write-runtime）
+  - doctor-web KnowledgeReviewPanel 1 PASS；Integration 与 doctor-web `tsc --noEmit` PASS
+  - 切片 ESLint PASS、切片 Prettier PASS；`validate:work-items` PASS
+  - 未跑全量 `pnpm verify`、真库、E2E、浏览器走查、部署
+- 数据归属/权限/审计/临床安全：审核/发布失败关闭；诊所 ACTIVE 不是平台公共知识，不是 L4；知识参考层不是病历；生产仍只加载已会签西药包。
+- 阻塞或剩余风险：须非 cursor@host 按本提交 SHA 复核。真 PostgreSQL 0048/0049 仍缺证。ACI-0228/0229 人类门禁未合入。
+- 下一步明确动作：codex@host 或其他非实施者按 candidate SHA 出 ValidationReport。不得 merge/push/deploy。
+- 建议技能：handoff。
+
 

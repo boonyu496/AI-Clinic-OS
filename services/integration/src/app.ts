@@ -44,6 +44,7 @@ import type { EncounterAccessAuditRepository } from "./ports/encounter-access-au
 import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
 import type { ErpNextInventoryReader } from "./ports/erpnext-inventory-reader.js";
 import type { KnowledgeSourceCatalogRepository } from "./ports/knowledge-source-catalog-repository.js";
+import type { KnowledgeReferenceCatalogRepository } from "./ports/knowledge-reference-catalog-repository.js";
 import type { LicensedDrugLeafletProvider } from "./ports/licensed-drug-leaflet-provider.js";
 import type { ErpNextBillingWriter } from "./ports/erpnext-billing-writer.js";
 import type { ErpNextInventoryWriter } from "./ports/erpnext-inventory-writer.js";
@@ -79,6 +80,7 @@ import { registerClinicalScribeRoutes } from "./routes/clinical-scribe.js";
 import { registerDoctorWorkspaceRoutes } from "./routes/doctor-workspace.js";
 import { registerDrugCatalogRoutes } from "./routes/drug-catalog.js";
 import { registerKnowledgeSourceRoutes } from "./routes/knowledge-sources.js";
+import { registerKnowledgeReleaseRoutes } from "./routes/knowledge-releases.js";
 import { registerEncounterRoutes } from "./routes/encounters.js";
 import { registerInventoryBatchRoutes } from "./routes/inventory-batches.js";
 import { registerInventoryStatusRoutes } from "./routes/inventory-status.js";
@@ -140,6 +142,7 @@ export interface BuildAppOptions {
   drugCatalogReader?: DrugCatalogReader;
   clinicalDrugErpMappingRepository?: ClinicalDrugErpMappingRepository;
   knowledgeSourceCatalogRepository?: KnowledgeSourceCatalogRepository;
+  knowledgeReferenceCatalogRepository?: KnowledgeReferenceCatalogRepository;
   inventoryStatusReader?: InventoryStatusReader;
   erpNextInventoryReader?: ErpNextInventoryReader;
   inventoryReminderErpItemCodes?: readonly string[];
@@ -631,6 +634,19 @@ export function buildApp(options: BuildAppOptions = {}) {
       ? {
           knowledgeSourceCatalogRepository:
             options.knowledgeSourceCatalogRepository,
+        }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    ...(options.now ? { now: options.now } : {}),
+    authorizationService,
+  });
+  registerKnowledgeReleaseRoutes(app, {
+    ...(options.knowledgeReferenceCatalogRepository
+      ? {
+          knowledgeReferenceCatalogRepository:
+            options.knowledgeReferenceCatalogRepository,
         }
       : {}),
     ...(options.principalResolver

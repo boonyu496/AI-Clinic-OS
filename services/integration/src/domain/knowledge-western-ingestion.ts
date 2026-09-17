@@ -217,7 +217,9 @@ export type KnowledgeWesternIngestionFailureCode =
   | "KNOWLEDGE_AMBIGUOUS_IDENTITY"
   | "KNOWLEDGE_ID_CONFLICT"
   | "KNOWLEDGE_ACTOR_NOT_AUTHORIZED"
-  | "KNOWLEDGE_ROW_INVALID";
+  | "KNOWLEDGE_ROW_INVALID"
+  | "KNOWLEDGE_ACTIVE_DATASET_CONFLICT"
+  | "KNOWLEDGE_REVIEW_STATE_INVALID";
 
 export interface WesternKnowledgeDrugInput {
   id: string;
@@ -240,7 +242,13 @@ export interface KnowledgeIngestionAuditRecord {
   id: string;
   tenantId: string;
   clinicId: string;
-  eventType: "KNOWLEDGE_RELEASE_IMPORTED" | "KNOWLEDGE_RELEASE_IMPORT_FAILED";
+  eventType:
+    | "KNOWLEDGE_RELEASE_IMPORTED"
+    | "KNOWLEDGE_RELEASE_IMPORT_FAILED"
+    | "KNOWLEDGE_RELEASE_REVIEWED"
+    | "KNOWLEDGE_RELEASE_REVIEW_FAILED"
+    | "KNOWLEDGE_RELEASE_ACTIVATED"
+    | "KNOWLEDGE_RELEASE_ACTIVATE_FAILED";
   releaseId: string | null;
   actorId: string;
   actorRole: string;
@@ -266,10 +274,12 @@ export interface KnowledgeReferenceReleaseRecord {
   sourceRevision: string | null;
   contentSha256: string;
   rowCount: number;
-  status: "STAGED";
-  reviewStatus: "DRAFT";
+  status: "STAGED" | "ACTIVE" | "SUPERSEDED" | "REVOKED";
+  reviewStatus: "DRAFT" | "APPROVED" | "REJECTED";
   importedBy: string;
   importedAt: string;
+  reviewedBy?: string | null;
+  reviewedAt?: string | null;
   isPatientRecord: false;
 }
 
@@ -289,7 +299,7 @@ export interface KnowledgeReferenceDrugRecord {
   strength: string | null;
   manufacturer: string | null;
   dataSource: WesternKnowledgeDataSource;
-  reviewStatus: "DRAFT";
+  reviewStatus: "DRAFT" | "APPROVED" | "REJECTED";
   isPatientRecord: false;
 }
 

@@ -82,6 +82,17 @@ function restoreFetch(encounters: string[]) {
         }),
       );
     }
+    if (path.includes("/v1/knowledge/releases")) {
+      return Promise.resolve(
+        jsonResponse({
+          data: {
+            releases: [],
+            isPatientRecord: false,
+            isL4: false,
+          },
+        }),
+      );
+    }
     if (path.includes("/workspace")) {
       const encounterId = encounters[0] ?? "enc-1";
       return Promise.resolve(

@@ -2986,6 +2986,94 @@ export async function getKnowledgeSources(): Promise<KnowledgeSourceCatalogView>
   return response.data;
 }
 
+export interface KnowledgeReleaseSummary {
+  id: string;
+  datasetId: string;
+  title: string;
+  sourceKind: string;
+  licenseKind: string;
+  rowCount: number;
+  status: string;
+  reviewStatus: string;
+  importedAt: string;
+  reviewedAt: string | null;
+  publishedClinicScoped: boolean;
+  isPatientRecord: false;
+  isL4: false;
+}
+
+export interface KnowledgeReviewIdentityRow {
+  kind: "drug" | "herb" | "formula" | "classic" | "diagnosis" | "acupoint";
+  code: string;
+  displayName: string;
+}
+
+export interface KnowledgeReleaseListView {
+  releases: KnowledgeReleaseSummary[];
+  isPatientRecord: false;
+  isL4: false;
+}
+
+export interface KnowledgeReleaseDetailView {
+  release: KnowledgeReleaseSummary;
+  identityRows: KnowledgeReviewIdentityRow[];
+  isPatientRecord: false;
+  isL4: false;
+}
+
+export async function listKnowledgeReleases(): Promise<KnowledgeReleaseListView> {
+  const response = await apiRequest<{ data: KnowledgeReleaseListView }>(
+    "/v1/knowledge/releases",
+  );
+  return response.data;
+}
+
+export async function getKnowledgeRelease(
+  releaseId: string,
+): Promise<KnowledgeReleaseDetailView> {
+  const response = await apiRequest<{ data: KnowledgeReleaseDetailView }>(
+    `/v1/knowledge/releases/${encodeURIComponent(releaseId)}`,
+  );
+  return response.data;
+}
+
+export async function reviewKnowledgeRelease(
+  releaseId: string,
+  decision: "APPROVE" | "REJECT",
+  auditId: string,
+): Promise<KnowledgeReleaseSummary> {
+  const response = await apiRequest<{
+    data: {
+      release: KnowledgeReleaseSummary;
+      isPatientRecord: false;
+      isL4: false;
+    };
+  }>(`/v1/knowledge/releases/${encodeURIComponent(releaseId)}/review`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ decision, auditId }),
+  });
+  return response.data.release;
+}
+
+export async function publishKnowledgeRelease(
+  releaseId: string,
+  auditId: string,
+): Promise<KnowledgeReleaseSummary> {
+  const response = await apiRequest<{
+    data: {
+      release: KnowledgeReleaseSummary;
+      isPatientRecord: false;
+      isL4: false;
+    };
+  }>(`/v1/knowledge/releases/${encodeURIComponent(releaseId)}/publish`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ auditId }),
+  });
+  return response.data.release;
+}
+
 export type DisplayFontScale = "standard" | "large" | "extra-large";
 
 export interface DisplayPreferences {

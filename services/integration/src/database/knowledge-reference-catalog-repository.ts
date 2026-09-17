@@ -12,6 +12,10 @@ import type {
   KnowledgeTcmDiagnosisCodeRecord,
   KnowledgeTcmFormulaRecord,
 } from "../domain/knowledge-tcm-ingestion.js";
+import type {
+  KnowledgeReviewIdentityRow,
+  KnowledgeReviewReleaseRecord,
+} from "../domain/knowledge-review.js";
 import type { KnowledgeReferenceCatalogRepository } from "../ports/knowledge-reference-catalog-repository.js";
 import type {
   SqlExecutor,
@@ -96,6 +100,47 @@ SELECT id, release_id, tenant_id, clinic_id, drug_type, generic_name, pinyin,
   FROM knowledge_reference_drug
  WHERE tenant_id = $1 AND clinic_id = $2 AND release_id = $3`.trim();
 
+export const listKnowledgeReleasesSql = `
+SELECT id, tenant_id, clinic_id, dataset_id, source_kind, title, publisher,
+       version_label, license_kind, content_sha256, row_count, status,
+       review_status, imported_by, imported_at, reviewed_by, reviewed_at
+  FROM knowledge_ingestion_release
+ WHERE tenant_id = $1 AND clinic_id = $2`.trim();
+
+export const getKnowledgeReleaseSql = `
+SELECT id, tenant_id, clinic_id, dataset_id, source_kind, title, publisher,
+       version_label, license_kind, content_sha256, row_count, status,
+       review_status, imported_by, imported_at, reviewed_by, reviewed_at
+  FROM knowledge_ingestion_release
+ WHERE tenant_id = $1 AND clinic_id = $2 AND id = $3`.trim();
+
+export const listKnowledgeActiveDatasetsSql = `
+SELECT tenant_id, clinic_id, dataset_id, status
+  FROM knowledge_ingestion_release
+ WHERE tenant_id = $1 AND clinic_id = $2 AND status = 'ACTIVE'`.trim();
+
+export const updateKnowledgeReleaseReviewSql = `
+UPDATE knowledge_ingestion_release
+   SET review_status = $1, reviewed_by = $2, reviewed_at = $3
+ WHERE id = $4 AND tenant_id = $5 AND clinic_id = $6
+   AND status = 'STAGED' AND review_status = 'DRAFT'
+ RETURNING id`.trim();
+
+export const updateKnowledgeReleasePublishSql = `
+UPDATE knowledge_ingestion_release
+   SET status = 'ACTIVE'
+ WHERE id = $1 AND tenant_id = $2 AND clinic_id = $3
+   AND status = 'STAGED' AND review_status = 'APPROVED'
+ RETURNING id`.trim();
+
+export const updateKnowledgeChildReviewSql = [
+  `UPDATE knowledge_reference_drug SET review_status = $1 WHERE release_id = $2 AND tenant_id = $3 AND clinic_id = $4`,
+  `UPDATE knowledge_tcm_formula SET review_status = $1 WHERE release_id = $2 AND tenant_id = $3 AND clinic_id = $4`,
+  `UPDATE knowledge_classic_text SET review_status = $1 WHERE release_id = $2 AND tenant_id = $3 AND clinic_id = $4`,
+  `UPDATE knowledge_tcm_diagnosis_code SET review_status = $1 WHERE release_id = $2 AND tenant_id = $3 AND clinic_id = $4`,
+  `UPDATE knowledge_acupoint SET review_status = $1 WHERE release_id = $2 AND tenant_id = $3 AND clinic_id = $4`,
+] as const;
+
 export const listKnowledgeAuditsSql = `
 SELECT id, tenant_id, clinic_id, event_type, release_id, actor_id, actor_role,
        correlation_id, dataset_id, content_sha256, row_count, failure_code,
@@ -133,6 +178,54 @@ function mapUniqueViolation(error: unknown): Error {
       ? `唯一约束冲突: ${constraint}`
       : "发布批次、药品或审计标识必须唯一。",
   );
+}
+
+interface ReleaseRow {
+  id: string;
+  tenant_id: string;
+  clinic_id: string;
+  dataset_id: string;
+  source_kind: string;
+  title: string;
+  publisher: string;
+  version_label: string;
+  license_kind: string;
+  content_sha256: string;
+  row_count: number;
+  status: KnowledgeReviewReleaseRecord["status"];
+  review_status: KnowledgeReviewReleaseRecord["reviewStatus"];
+  imported_by: string;
+  imported_at: Date | string;
+  reviewed_by: string | null;
+  reviewed_at: Date | string | null;
+}
+
+function iso(value: Date | string | null): string | null {
+  if (value == null) return null;
+  return typeof value === "string" ? value : value.toISOString();
+}
+
+function mapReleaseRow(row: ReleaseRow): KnowledgeReviewReleaseRecord {
+  return {
+    id: row.id,
+    tenantId: row.tenant_id,
+    clinicId: row.clinic_id,
+    datasetId: row.dataset_id,
+    sourceKind: row.source_kind,
+    title: row.title,
+    publisher: row.publisher,
+    versionLabel: row.version_label,
+    licenseKind: row.license_kind,
+    contentSha256: row.content_sha256,
+    rowCount: row.row_count,
+    status: row.status,
+    reviewStatus: row.review_status,
+    importedBy: row.imported_by,
+    importedAt: iso(row.imported_at) ?? "",
+    reviewedBy: row.reviewed_by,
+    reviewedAt: iso(row.reviewed_at),
+    isPatientRecord: false,
+  };
 }
 
 async function insertRelease(
@@ -365,6 +458,175 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
     await insertAudit(this.sql, audit);
   }
 
+  async listReleases(scope: {
+    tenantId: string;
+    clinicId: string;
+  }): Promise<KnowledgeReviewReleaseRecord[]> {
+    const result = await this.sql.query<ReleaseRow>(listKnowledgeReleasesSql, [
+      scope.tenantId,
+      scope.clinicId,
+    ]);
+    return result.rows.map(mapReleaseRow);
+  }
+
+  async getRelease(scope: {
+    tenantId: string;
+    clinicId: string;
+    releaseId: string;
+  }): Promise<KnowledgeReviewReleaseRecord | null> {
+    const result = await this.sql.query<ReleaseRow>(getKnowledgeReleaseSql, [
+      scope.tenantId,
+      scope.clinicId,
+      scope.releaseId,
+    ]);
+    return result.rows[0] ? mapReleaseRow(result.rows[0]) : null;
+  }
+
+  async listIdentityRows(scope: {
+    tenantId: string;
+    clinicId: string;
+    releaseId: string;
+  }): Promise<KnowledgeReviewIdentityRow[]> {
+    const drugs = await this.sql.query<{
+      drug_type: string;
+      generic_name: string;
+      nedl_code: string | null;
+    }>(
+      `SELECT drug_type, generic_name, nedl_code FROM knowledge_reference_drug
+        WHERE tenant_id = $1 AND clinic_id = $2 AND release_id = $3`,
+      [scope.tenantId, scope.clinicId, scope.releaseId],
+    );
+    const formulas = await this.sql.query<{
+      formula_name: string;
+      aliases: string[] | null;
+    }>(
+      `SELECT formula_name, aliases FROM knowledge_tcm_formula
+        WHERE tenant_id = $1 AND clinic_id = $2 AND release_id = $3`,
+      [scope.tenantId, scope.clinicId, scope.releaseId],
+    );
+    const classics = await this.sql.query<{
+      book_title: string;
+      chapter_title: string;
+    }>(
+      `SELECT book_title, chapter_title FROM knowledge_classic_text
+        WHERE tenant_id = $1 AND clinic_id = $2 AND release_id = $3`,
+      [scope.tenantId, scope.clinicId, scope.releaseId],
+    );
+    const diagnoses = await this.sql.query<{
+      code: string;
+      display: string;
+    }>(
+      `SELECT code, display FROM knowledge_tcm_diagnosis_code
+        WHERE tenant_id = $1 AND clinic_id = $2 AND release_id = $3`,
+      [scope.tenantId, scope.clinicId, scope.releaseId],
+    );
+    const points = await this.sql.query<{
+      code: string;
+      chinese_name: string;
+    }>(
+      `SELECT code, chinese_name FROM knowledge_acupoint
+        WHERE tenant_id = $1 AND clinic_id = $2 AND release_id = $3`,
+      [scope.tenantId, scope.clinicId, scope.releaseId],
+    );
+    return [
+      ...drugs.rows.map((row) => ({
+        kind:
+          row.drug_type === "TCM_HERB" ? ("herb" as const) : ("drug" as const),
+        code: row.nedl_code ?? row.generic_name,
+        displayName: row.generic_name,
+      })),
+      ...formulas.rows.map((row) => ({
+        kind: "formula" as const,
+        code: row.aliases?.[0] ?? row.formula_name,
+        displayName: row.formula_name,
+      })),
+      ...classics.rows.map((row) => ({
+        kind: "classic" as const,
+        code: row.chapter_title,
+        displayName: row.book_title,
+      })),
+      ...diagnoses.rows.map((row) => ({
+        kind: "diagnosis" as const,
+        code: row.code,
+        displayName: row.display,
+      })),
+      ...points.rows.map((row) => ({
+        kind: "acupoint" as const,
+        code: row.code,
+        displayName: row.chinese_name,
+      })),
+    ];
+  }
+
+  async listActiveDatasets(scope: {
+    tenantId: string;
+    clinicId: string;
+  }): Promise<
+    Array<{
+      tenantId: string;
+      clinicId: string;
+      datasetId: string;
+      status: string;
+    }>
+  > {
+    const result = await this.sql.query<{
+      tenant_id: string;
+      clinic_id: string;
+      dataset_id: string;
+      status: string;
+    }>(listKnowledgeActiveDatasetsSql, [scope.tenantId, scope.clinicId]);
+    return result.rows.map((row) => ({
+      tenantId: row.tenant_id,
+      clinicId: row.clinic_id,
+      datasetId: row.dataset_id,
+      status: row.status,
+    }));
+  }
+
+  async saveReviewedRelease(input: {
+    release: KnowledgeReviewReleaseRecord;
+    audit: KnowledgeIngestionAuditRecord;
+  }): Promise<void> {
+    await this.sql.transaction(async (transaction) => {
+      const updated = await transaction.query(updateKnowledgeReleaseReviewSql, [
+        input.release.reviewStatus,
+        input.release.reviewedBy,
+        input.release.reviewedAt,
+        input.release.id,
+        input.release.tenantId,
+        input.release.clinicId,
+      ]);
+      if (updated.rows.length !== 1) {
+        throw new KnowledgeIdentityConflictError("审核批次状态已变化。");
+      }
+      for (const sql of updateKnowledgeChildReviewSql) {
+        await transaction.query(sql, [
+          input.release.reviewStatus,
+          input.release.id,
+          input.release.tenantId,
+          input.release.clinicId,
+        ]);
+      }
+      await insertAudit(transaction, input.audit);
+    });
+  }
+
+  async savePublishedRelease(input: {
+    release: KnowledgeReviewReleaseRecord;
+    audit: KnowledgeIngestionAuditRecord;
+  }): Promise<void> {
+    await this.sql.transaction(async (transaction) => {
+      const updated = await transaction.query(
+        updateKnowledgeReleasePublishSql,
+        [input.release.id, input.release.tenantId, input.release.clinicId],
+      );
+      if (updated.rows.length !== 1) {
+        throw new KnowledgeIdentityConflictError("发布批次状态已变化。");
+      }
+      await insertAudit(transaction, input.audit);
+    });
+  }
+
   async listDrugs(scope: {
     tenantId: string;
     clinicId: string;
@@ -386,7 +648,7 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
       strength: string | null;
       manufacturer: string | null;
       data_source: KnowledgeReferenceDrugRecord["dataSource"];
-      review_status: "DRAFT";
+      review_status: KnowledgeReferenceDrugRecord["reviewStatus"];
     }>(listKnowledgeDrugsSql, [
       scope.tenantId,
       scope.clinicId,

@@ -201,7 +201,7 @@ export interface KnowledgeHerbRecord {
   tcmMeridians: string[] | null;
   tcmToxicity: string | null;
   dataSource: "TCM_DB_SYNTHETIC";
-  reviewStatus: "DRAFT";
+  reviewStatus: "DRAFT" | "APPROVED" | "REJECTED";
   isPatientRecord: false;
 }
 
@@ -222,7 +222,7 @@ export interface KnowledgeTcmFormulaRecord {
   indications: null;
   tcmPattern: null;
   copyrightStatus: "SYNTHETIC_TEST_ONLY";
-  reviewStatus: "DRAFT";
+  reviewStatus: "DRAFT" | "APPROVED" | "REJECTED";
 }
 
 export interface KnowledgeClassicTextRecord {
@@ -243,7 +243,7 @@ export interface KnowledgeClassicTextRecord {
   relatedFormulas: null;
   relatedHerbs: null;
   copyrightStatus: "SYNTHETIC_TEST_ONLY";
-  reviewStatus: "DRAFT";
+  reviewStatus: "DRAFT" | "APPROVED" | "REJECTED";
 }
 
 export interface KnowledgeTcmDiagnosisCodeRecord {
@@ -258,7 +258,7 @@ export interface KnowledgeTcmDiagnosisCodeRecord {
   parentCode: null;
   categoryLevel: number;
   icd10Mappings: null;
-  reviewStatus: "DRAFT";
+  reviewStatus: "DRAFT" | "APPROVED" | "REJECTED";
 }
 
 export interface KnowledgeAcupointRecord {
@@ -274,7 +274,7 @@ export interface KnowledgeAcupointRecord {
   location: null;
   indications: null;
   contraindications: null;
-  reviewStatus: "DRAFT";
+  reviewStatus: "DRAFT" | "APPROVED" | "REJECTED";
 }
 
 export type KnowledgeTcmIngestionFailureCode =

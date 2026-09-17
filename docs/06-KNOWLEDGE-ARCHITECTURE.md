@@ -59,6 +59,8 @@ Integration `importTcmKnowledgeFixtures` / `stage-tcm-knowledge` 再按
 「合成示范原文，非古籍全文。」。不是全文古籍入库，不是 live GitHub clone，
 不是 WP-2.3 审核升格，不是 L4。自定义 `--output` 规则与 WP-2.1 相同。
 
+WP-2.3 诊所医生审核把已导入的本诊所批次从 `DRAFT` 审核为 `APPROVED` 或 `REJECTED`，再经第二次显式发布把 `APPROVED + STAGED` 标为诊所范围 `ACTIVE`。计划用语 `PUBLISHED` 映射为 0048 `status=ACTIVE` 且 `review_status=APPROVED`。这不是平台公共知识租户，不是 L4，也不写入 `GET /v1/knowledge/sources`。导入者不得审核或发布自己导入的批次；护士与诊所管理员不得审核。SOLO 医生可在审核通过后由同一医师资格主体执行第二次发布。空批次与已有 ACTIVE dataset 冲突失败关闭。迁移 `0049_knowledge_release_review_audit.sql` 仅为审核失败事件补 CHECK，不改写 0048 表结构。
+
 Integration 迁移 `0048_knowledge_reference_catalog.sql` 增加平台知识参考层：
 
 - `knowledge_ingestion_release`：版本化导入批次（许可、哈希、STAGED/ACTIVE、审核状态）

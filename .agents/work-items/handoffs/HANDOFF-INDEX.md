@@ -31,6 +31,7 @@
 | ACI-0227 | AWAITING_VALIDATION | cursor@host 按 r4 C2 完成 unused binding 返修后的 Knowledge Phase 1 候选；待非 cursor@host 对新 exact SHA 独立复核；不是 L4 授权                |
 | ACI-0228 | AWAITING_VALIDATION | cursor@host 按 VR-022806 R6-1 自定义已存在输出无条件保留；R4-1/R4-2 已关闭；antigravity@host r7 PASS，待人类门禁；不是 794 行已入库、不是 L4    |
 | ACI-0229 | AWAITING_VALIDATION | cursor@host 知识 Phase 2 WP-2.2 合成中医夹具 DRAFT/STAGED 导入候选；待非 cursor@host exact SHA 独立复核；不是全文古籍、不是 live clone、不是 L4 |
+| ACI-0230 | AWAITING_VALIDATION | cursor@host 知识 Phase 2 WP-2.3 诊所医生审核/发布候选；待非 cursor@host exact SHA 独立复核；诊所范围 ACTIVE 不是平台公共知识、不是 L4 |
 
 | ACI-0208 | ACCEPTED | VR-020801 PASS（antigravity@host）；演示收费过账与演示药 FEFO 预览；所有者最终验收并合入交付基线 |
 | ACI-0198 | ACCEPTED | VR-019801 PASS（antigravity@host）；T-01 软件切片候选；成都生产 Dex 装配仍 WITHHELD；所有者最终验收并合入交付基线 |

@@ -10,6 +10,10 @@ import type {
   KnowledgeTcmDiagnosisCodeRecord,
   KnowledgeTcmFormulaRecord,
 } from "../domain/knowledge-tcm-ingestion.js";
+import type {
+  KnowledgeReviewIdentityRow,
+  KnowledgeReviewReleaseRecord,
+} from "../domain/knowledge-review.js";
 
 export interface KnowledgeReferenceCatalogRepository {
   listReleaseContent(scope: {
@@ -29,6 +33,36 @@ export interface KnowledgeReferenceCatalogRepository {
     audit: KnowledgeIngestionAuditRecord;
   }): Promise<void>;
   persistAudit(audit: KnowledgeIngestionAuditRecord): Promise<void>;
+  listReleases(scope: {
+    tenantId: string;
+    clinicId: string;
+  }): Promise<KnowledgeReviewReleaseRecord[]>;
+  getRelease(scope: {
+    tenantId: string;
+    clinicId: string;
+    releaseId: string;
+  }): Promise<KnowledgeReviewReleaseRecord | null>;
+  listIdentityRows(scope: {
+    tenantId: string;
+    clinicId: string;
+    releaseId: string;
+  }): Promise<KnowledgeReviewIdentityRow[]>;
+  listActiveDatasets(scope: { tenantId: string; clinicId: string }): Promise<
+    Array<{
+      tenantId: string;
+      clinicId: string;
+      datasetId: string;
+      status: string;
+    }>
+  >;
+  saveReviewedRelease(input: {
+    release: KnowledgeReviewReleaseRecord;
+    audit: KnowledgeIngestionAuditRecord;
+  }): Promise<void>;
+  savePublishedRelease(input: {
+    release: KnowledgeReviewReleaseRecord;
+    audit: KnowledgeIngestionAuditRecord;
+  }): Promise<void>;
   listDrugs(scope: {
     tenantId: string;
     clinicId: string;

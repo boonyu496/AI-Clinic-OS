@@ -30,6 +30,7 @@ export const doctorHomeNav = [
   "今日接诊",
   "患者",
   "药品",
+  "知识审核",
   "收费发药",
   "诊所设置",
 ] as const;

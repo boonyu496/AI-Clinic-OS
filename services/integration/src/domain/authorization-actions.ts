@@ -60,6 +60,9 @@ export const authorizationActionIds = {
   DISPENSE_LABEL_PRINT: "DISPENSE_LABEL_PRINT",
   DISPENSE_LEAFLET_READ: "DISPENSE_LEAFLET_READ",
   KNOWLEDGE_SOURCE_READ: "KNOWLEDGE_SOURCE_READ",
+  KNOWLEDGE_RELEASE_READ: "KNOWLEDGE_RELEASE_READ",
+  KNOWLEDGE_RELEASE_REVIEW: "KNOWLEDGE_RELEASE_REVIEW",
+  KNOWLEDGE_RELEASE_PUBLISH: "KNOWLEDGE_RELEASE_PUBLISH",
   DRUG_CATALOG_READ: "DRUG_CATALOG_READ",
   CLINICAL_DRUG_ERP_MAPPING_READ: "CLINICAL_DRUG_ERP_MAPPING_READ",
   CLINICAL_DRUG_ERP_MAPPING_WRITE: "CLINICAL_DRUG_ERP_MAPPING_WRITE",
@@ -137,6 +140,7 @@ export const authorizationActionCatalog: Record<
       | "PRESCRIPTION"
       | "DISPENSE"
       | "KNOWLEDGE_SOURCE"
+      | "KNOWLEDGE_REFERENCE"
       | "INTERNAL_WORKSPACE";
     allowedRoles: readonly ClinicRole[];
     requiredQualification: ClinicalQualificationType | null;
@@ -361,6 +365,21 @@ export const authorizationActionCatalog: Record<
     resourceKind: "KNOWLEDGE_SOURCE",
     allowedRoles: ["DOCTOR", "NURSE"],
     requiredQualification: null,
+  },
+  [authorizationActionIds.KNOWLEDGE_RELEASE_READ]: {
+    resourceKind: "KNOWLEDGE_REFERENCE",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
+  },
+  [authorizationActionIds.KNOWLEDGE_RELEASE_REVIEW]: {
+    resourceKind: "KNOWLEDGE_REFERENCE",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
+  },
+  [authorizationActionIds.KNOWLEDGE_RELEASE_PUBLISH]: {
+    resourceKind: "KNOWLEDGE_REFERENCE",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
   },
   [authorizationActionIds.DRUG_CATALOG_READ]: {
     resourceKind: "DRUG_CATALOG",
