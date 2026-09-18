@@ -5369,3 +5369,14 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   1. 非 cursor@host 对代码 SHA `ae50ffe0dc1d67b28bfcc52fcc087cb6d28d4489` 独立复核；
   2. 未获授权前严禁自签、merge、push 或 deploy。
 - 建议技能：`handoff`、`governance`、独立复核七步法。
+
+## 2026-09-18 19:19 GMT+8 — codex@host — ACI-0236 官方身份导入独立复核
+
+- 执行 AI 身份：`codex@host`（非实施者 `cursor@host`）。
+- 更新时间与状态：2026-09-18 19:19 GMT+8；**FAIL / REQUEST_CHANGES**，ACI-0236 仍 `AWAITING_VALIDATION`；代码 SHA `ae50ffe0dc1d67b28bfcc52fcc087cb6d28d4489`，治理 tip `142546a5a0e18d88208c9a41e9b6e921676019e4`。证据上限 `TESTED`，不是生产就绪。
+- 任务目标与结果：按独立复核七步法审查官方身份 DRAFT/STAGED 导入。复现未映射 NMPA 文号可作为官方侧车入库、提交结果不明误报为失败审计、官方来源 URL/版本未落库。一次性返修合同见 `.agents/work-items/validation-reports/ACI-0236-independent-review-ae50ffe.md`（VR-023601）。
+- 变更文件：复核报告、`.agents/work-items/handoffs/ACI-0236.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`；候选业务代码未改；独立探针已移除，隔离 worktree 已注销，但临时目录仍留安装依赖，递归清理遭策略拒绝。
+- 实际检查：隔离 exact SHA/父链与 changed_paths 31/31；Python 37 PASS；原定向 5 文件 30 PASS；相关回归含独立探针 6 文件 30 PASS（2 个探针复现缺陷）；Integration tsc、切片 ESLint/Prettier、治理三检、敏感日志自测/扫描 PASS。完整 diff check 在旧交接文档报行尾问题，代码/工具路径无报告。全量 pnpm verify、0058 真库迁移/持久化、真实来源和浏览器 E2E 均未跑。
+- 数据归属/权限/审计/临床安全影响：只读复核不改变运行态。知识参考仍属 Integration，非 Medplum 病历/处方或 ERP；现有正例固定 DRAFT/STAGED，但 NMPA 声明、审计不明态与来源追溯不足，不能通过验收。
+- 阻塞和下一步：实施者在受控隔离候选修复三项并提供新 SHA/父链、反例与自检；另一非实施者重审。不得自签、merge、push 或 deploy；真实 Postgres 仍 `UNVERIFIED`。
+- 建议技能：独立复核 SOP、治理流程；无专名可用技能。
