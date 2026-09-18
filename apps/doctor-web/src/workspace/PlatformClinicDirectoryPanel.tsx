@@ -2,6 +2,7 @@ import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   bindPlatformClinicExternalSystems,
+  ClinicApiError,
   createPlatformTenantClinic,
   getPlatformClinicMedicalProfile,
   getPlatformTenantClinics,
@@ -34,8 +35,8 @@ function canManageUnverifiedBindings(clinic: PlatformClinicRecord): boolean {
 function canVerifyBindings(clinic: PlatformClinicRecord): boolean {
   return Boolean(
     canManageUnverifiedBindings(clinic) &&
-      clinic.binding.medplumOrganizationRef &&
-      clinic.binding.erpCompanyRef,
+    clinic.binding.medplumOrganizationRef &&
+    clinic.binding.erpCompanyRef,
   );
 }
 
@@ -72,8 +73,12 @@ export function PlatformClinicDirectoryPanel({
   const medicalKey = useRef(`medical-profile:${crypto.randomUUID()}`);
   const [medicalProfile, setMedicalProfile] =
     useState<ClinicMedicalProfileView>();
-  const [medicineType, setMedicineType] =
-    useState<ClinicMedicineType>("INTEGRATED");
+  const [medicineType, setMedicineType] = useState<ClinicMedicineType | "">("");
+  const [profileScopeKey, setProfileScopeKey] = useState<string>();
+  const [profileLoadState, setProfileLoadState] = useState<
+    "idle" | "loading" | "ready" | "error"
+  >("idle");
+  const [writeLocked, setWriteLocked] = useState(false);
 
   async function load() {
     try {
@@ -110,8 +115,19 @@ export function PlatformClinicDirectoryPanel({
   useEffect(() => {
     if (!selectedClinic) {
       setMedicalProfile(undefined);
+      setMedicineType("");
+      setProfileScopeKey(undefined);
+      setProfileLoadState("idle");
+      setWriteLocked(false);
       return;
     }
+    const scopeKey = `${selectedClinic.tenantId}:${selectedClinic.clinicId}`;
+    setMedicalProfile(undefined);
+    setMedicineType("");
+    setProfileScopeKey(undefined);
+    setProfileLoadState("loading");
+    setWriteLocked(false);
+    medicalKey.current = `medical-profile:${scopeKey}:${crypto.randomUUID()}`;
     let cancelled = false;
     void getPlatformClinicMedicalProfile({
       tenantId: selectedClinic.tenantId,
@@ -120,12 +136,17 @@ export function PlatformClinicDirectoryPanel({
       .then((profile) => {
         if (cancelled) return;
         setMedicalProfile(profile);
-        if (profile.medicineType) {
-          setMedicineType(profile.medicineType);
-        }
+        setMedicineType(profile.medicineType ?? "");
+        setProfileScopeKey(scopeKey);
+        setProfileLoadState("ready");
       })
       .catch((requestError) => {
-        if (!cancelled) setError(errorMessage(requestError));
+        if (cancelled) return;
+        setMedicalProfile(undefined);
+        setMedicineType("");
+        setProfileScopeKey(undefined);
+        setProfileLoadState("error");
+        setError(errorMessage(requestError));
       });
     return () => {
       cancelled = true;
@@ -207,17 +228,38 @@ export function PlatformClinicDirectoryPanel({
 
   async function assignMedicineType() {
     if (!selectedClinic) return;
+    const scopeKey = `${selectedClinic.tenantId}:${selectedClinic.clinicId}`;
+    if (
+      profileLoadState !== "ready" ||
+      profileScopeKey !== scopeKey ||
+      !medicineType ||
+      writeLocked
+    ) {
+      return;
+    }
     await mutate(async () => {
-      const result = await putPlatformClinicMedicalProfile({
-        tenantId: selectedClinic.tenantId,
-        clinicId: selectedClinic.clinicId,
-        medicineType,
-        expectedVersion: medicalProfile?.version ?? 0,
-        idempotencyKey: medicalKey.current,
-      });
-      setMedicalProfile(result.profile);
-      if (!result.replayed) {
-        medicalKey.current = `medical-profile:${crypto.randomUUID()}`;
+      try {
+        const result = await putPlatformClinicMedicalProfile({
+          tenantId: selectedClinic.tenantId,
+          clinicId: selectedClinic.clinicId,
+          medicineType,
+          expectedVersion: medicalProfile?.version ?? 0,
+          idempotencyKey: medicalKey.current,
+        });
+        setMedicalProfile(result.profile);
+        setMedicineType(result.profile.medicineType ?? medicineType);
+        if (!result.replayed) {
+          medicalKey.current = `medical-profile:${scopeKey}:${crypto.randomUUID()}`;
+        }
+        setWriteLocked(false);
+      } catch (requestError) {
+        if (
+          requestError instanceof ClinicApiError &&
+          requestError.code === "CLINIC_MEDICAL_PROFILE_OUTCOME_UNKNOWN"
+        ) {
+          setWriteLocked(true);
+        }
+        throw requestError;
       }
     });
   }
@@ -342,9 +384,13 @@ export function PlatformClinicDirectoryPanel({
             <div>
               <dt>医学类型</dt>
               <dd>
-                {medicalProfile?.configured && medicalProfile.medicineType
-                  ? clinicMedicineTypeLabels[medicalProfile.medicineType]
-                  : "未配置"}
+                {profileLoadState === "loading"
+                  ? "读取中"
+                  : profileLoadState === "error"
+                    ? "读取失败"
+                    : medicalProfile?.configured && medicalProfile.medicineType
+                      ? clinicMedicineTypeLabels[medicalProfile.medicineType]
+                      : "未配置"}
               </dd>
             </div>
           </dl>
@@ -361,10 +407,17 @@ export function PlatformClinicDirectoryPanel({
               <select
                 aria-label="诊所医学类型"
                 value={medicineType}
+                disabled={
+                  profileLoadState !== "ready" ||
+                  profileScopeKey !==
+                    `${selectedClinic.tenantId}:${selectedClinic.clinicId}` ||
+                  writeLocked
+                }
                 onChange={(event) =>
-                  setMedicineType(event.target.value as ClinicMedicineType)
+                  setMedicineType(event.target.value as ClinicMedicineType | "")
                 }
               >
+                <option value="">请选择医学类型</option>
                 <option value="WESTERN">西医诊所</option>
                 <option value="TCM">中医诊所</option>
                 <option value="INTEGRATED">中西医结合诊所</option>
@@ -373,9 +426,24 @@ export function PlatformClinicDirectoryPanel({
             <p>
               处方模式、知识域、诊断编码与安全规则包由所选类型派生，不能在此发明规则包。中药包
               clinic.p0.tcm-core 仍未会签；跨药种 clinic.p0.cross-check
-              未授权，不会写入。
+              未授权，不会写入。未配置诊所必须明确选择，不会沿用上一诊所或默认中西医结合。
             </p>
-            <Button disabled={busy} type="submit">
+            {writeLocked ? (
+              <p className="clinic-admin-notice" role="alert">
+                上次保存结果无法确认。已锁定原操作键，确认前不能改类型或换新键。
+              </p>
+            ) : null}
+            <Button
+              disabled={
+                busy ||
+                writeLocked ||
+                !medicineType ||
+                profileLoadState !== "ready" ||
+                profileScopeKey !==
+                  `${selectedClinic.tenantId}:${selectedClinic.clinicId}`
+              }
+              type="submit"
+            >
               保存医学类型
             </Button>
           </form>

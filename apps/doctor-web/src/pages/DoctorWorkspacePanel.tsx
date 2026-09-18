@@ -1346,8 +1346,12 @@ export function DoctorWorkspacePanel({
                     currentConfirmedConditions={currentConfirmedConditions}
                     encounterId={encounter.id}
                     onConditionConfirmed={reloadClinicalHistory}
+                    profileStatus={medicalProfileState.status}
                     {...(medicalProfileState.profile
                       ? { medicalProfile: medicalProfileState.profile }
+                      : {})}
+                    {...(medicalProfileState.error
+                      ? { profileError: medicalProfileState.error }
                       : {})}
                   />
                 ) : undefined

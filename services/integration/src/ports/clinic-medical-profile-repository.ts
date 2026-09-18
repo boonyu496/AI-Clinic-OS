@@ -1,5 +1,6 @@
 import type {
   ClinicMedicalProfileAuditInput,
+  ClinicMedicalProfileOperationReceipt,
   ClinicMedicalProfileRecord,
   ClinicMedicalProfileScope,
   ClinicMedicineType,
@@ -19,6 +20,13 @@ export class ClinicMedicalProfileAuditWriteError extends Error {
   }
 }
 
+export class ClinicMedicalProfileOutcomeUnknownError extends Error {
+  constructor(message = "clinic medical profile write outcome unknown") {
+    super(message);
+    this.name = "ClinicMedicalProfileOutcomeUnknownError";
+  }
+}
+
 export class ClinicMedicalProfileClinicMissingError extends Error {
   constructor(message = "target clinic is not in the platform registry") {
     super(message);
@@ -26,17 +34,34 @@ export class ClinicMedicalProfileClinicMissingError extends Error {
   }
 }
 
+export class ClinicMedicalProfileIdempotencyConflictError extends Error {
+  constructor(message = "clinic medical profile idempotency payload conflict") {
+    super(message);
+    this.name = "ClinicMedicalProfileIdempotencyConflictError";
+  }
+}
+
+export interface ClinicMedicalProfileSaveInput {
+  record: ClinicMedicalProfileRecord;
+  previousVersion: number | null;
+  audit: ClinicMedicalProfileAuditInput;
+  expectedVersion: number;
+  clinicExists: boolean;
+  payloadHash: string;
+}
+
 export interface ClinicMedicalProfileRepository {
   find(
     scope: ClinicMedicalProfileScope,
   ): Promise<ClinicMedicalProfileRecord | null>;
-  saveWithAudit(input: {
-    record: ClinicMedicalProfileRecord;
-    previousVersion: number | null;
-    audit: ClinicMedicalProfileAuditInput;
-    expectedVersion: number;
-    clinicExists: boolean;
-  }): Promise<ClinicMedicalProfileRecord>;
+  findReceipt(input: {
+    scope: ClinicMedicalProfileScope;
+    actorId: string;
+    idempotencyKey: string;
+  }): Promise<ClinicMedicalProfileOperationReceipt | null>;
+  saveWithAudit(
+    input: ClinicMedicalProfileSaveInput,
+  ): Promise<ClinicMedicalProfileRecord>;
 }
 
 export interface UpsertClinicMedicalProfileInput {

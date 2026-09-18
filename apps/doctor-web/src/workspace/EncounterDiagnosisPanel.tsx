@@ -7,7 +7,9 @@ import {
 import {
   diagnosisCatalogFor,
   diagnosisPanelTitle,
+  diagnosisUnavailableReason,
   FHIR_ICD10_SYSTEM,
+  formalDiagnosisSigningEnabled,
 } from "./clinic-medical-profile";
 
 export function EncounterDiagnosisPanel({
@@ -15,6 +17,8 @@ export function EncounterDiagnosisPanel({
   currentConfirmedConditions,
   onConditionConfirmed,
   medicalProfile,
+  profileStatus = "ready",
+  profileError,
 }: {
   encounterId: string;
   currentConfirmedConditions: Array<{
@@ -25,11 +29,14 @@ export function EncounterDiagnosisPanel({
   }>;
   onConditionConfirmed: () => void;
   medicalProfile?: ClinicMedicalProfileView;
+  profileStatus?: "loading" | "ready" | "error";
+  profileError?: string;
 }) {
-  const catalog = diagnosisCatalogFor(medicalProfile);
-  const [selectedCode, setSelectedCode] = useState(
-    catalog[0]?.code ?? "J06.9",
-  );
+  const profileReady = profileStatus === "ready";
+  const catalog = profileReady ? diagnosisCatalogFor(medicalProfile) : [];
+  const signingEnabled =
+    profileReady && formalDiagnosisSigningEnabled(medicalProfile);
+  const [selectedCode, setSelectedCode] = useState(catalog[0]?.code ?? "");
   const [customDisplay, setCustomDisplay] = useState("");
   const [customCode, setCustomCode] = useState("");
   const [isCustom, setIsCustom] = useState(false);
@@ -39,16 +46,26 @@ export function EncounterDiagnosisPanel({
   const [errorMessage, setErrorMessage] = useState<string | undefined>();
 
   useEffect(() => {
-    setSelectedCode(catalog[0]?.code ?? "J06.9");
+    setSelectedCode(catalog[0]?.code ?? "");
     setIsCustom(false);
     setCustomCode("");
     setCustomDisplay("");
-  }, [medicalProfile?.medicineType, medicalProfile?.configured]);
+  }, [medicalProfile?.medicineType, medicalProfile?.configured, profileStatus]);
 
-  const selected = catalog.find((item) => item.code === selectedCode) ?? catalog[0];
+  const selected =
+    catalog.find((item) => item.code === selectedCode) ?? catalog[0];
 
   async function handleConfirm(e: React.FormEvent) {
     e.preventDefault();
+    if (!signingEnabled) {
+      setErrorMessage(
+        profileStatus === "error"
+          ? (profileError ?? "诊所医学类型读取失败，正式诊断签署已停用。")
+          : (diagnosisUnavailableReason(medicalProfile) ??
+              "正式诊断签署入口不可用。"),
+      );
+      return;
+    }
     const code = isCustom ? customCode.trim() : selectedCode;
     const display = isCustom
       ? customDisplay.trim()
@@ -90,16 +107,31 @@ export function EncounterDiagnosisPanel({
     }
   }
 
+  const unavailableReason =
+    profileStatus === "error"
+      ? (profileError ??
+        "诊所医学类型读取失败。未假定该诊所为西医 ICD-10。正式签署已停用，手工病历仍可用。")
+      : profileStatus === "loading"
+        ? "正在读取诊所医学类型。正式诊断签署暂不可用。"
+        : diagnosisUnavailableReason(medicalProfile);
+
   return (
     <div className="v4-dx-inline" id="visit-section-diagnosis">
-      {medicalProfile?.unconfiguredBanner ? (
+      {medicalProfile?.unconfiguredBanner && profileReady ? (
         <p className="clinic-admin-notice" role="status">
           {medicalProfile.unconfiguredBanner}
         </p>
       ) : null}
+      {!signingEnabled ? (
+        <p className="clinic-admin-notice" role="status">
+          {unavailableReason}
+        </p>
+      ) : null}
       <div className="v4-field-header-row">
         <h3 className="v4-dx-title">
-          {diagnosisPanelTitle(medicalProfile)}
+          {profileReady
+            ? diagnosisPanelTitle(medicalProfile)
+            : "本次就诊临床诊断"}
           <span className="visually-hidden">接诊临床诊断签署</span>
         </h3>
         <span className="visually-hidden">
@@ -135,25 +167,29 @@ export function EncounterDiagnosisPanel({
               setCustomDisplay(e.target.value);
               setIsCustom(true);
             }}
-            placeholder="输入诊断名称或编码"
+            placeholder="输入诊断名称或编码（手工连续性，不代替正式签署）"
             type="search"
             value={isCustom ? customDisplay : ""}
           />
         </div>
         <button
           className="v4-dx-golden-pill"
-          disabled={status === "saving"}
+          disabled={status === "saving" || !signingEnabled}
           onClick={(e) => void handleConfirm(e)}
-          title="点击签署确认为当前接诊诊断"
+          title={
+            signingEnabled
+              ? "点击签署确认为当前接诊诊断"
+              : "正式诊断签署入口不可用"
+          }
           type="button"
         >
           <span className="v4-dx-pill-check" aria-hidden="true">
             ✓
           </span>
           <strong>
-            {selected
+            {signingEnabled && selected
               ? `${selected.display} (${selected.code})`
-              : "确认诊断"}
+              : "正式签署不可用"}
           </strong>
         </button>
       </div>
@@ -182,6 +218,7 @@ export function EncounterDiagnosisPanel({
             <select
               onChange={(e) => setSelectedCode(e.target.value)}
               value={selectedCode}
+              disabled={!signingEnabled}
             >
               {catalog.map((diag) => (
                 <option key={`${diag.system}:${diag.code}`} value={diag.code}>
@@ -199,6 +236,7 @@ export function EncounterDiagnosisPanel({
                 placeholder="例如：急性胃肠炎"
                 type="text"
                 value={customDisplay}
+                disabled={!signingEnabled}
               />
             </label>
             <label>
@@ -208,6 +246,7 @@ export function EncounterDiagnosisPanel({
                 placeholder="例如：K52.9"
                 type="text"
                 value={customCode}
+                disabled={!signingEnabled}
               />
             </label>
           </div>
@@ -218,7 +257,7 @@ export function EncounterDiagnosisPanel({
           </div>
         ) : null}
         <Button
-          disabled={status === "saving"}
+          disabled={status === "saving" || !signingEnabled}
           onClick={(e) => void handleConfirm(e)}
           type="button"
         >

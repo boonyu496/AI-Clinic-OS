@@ -1248,6 +1248,39 @@ export async function putPlatformClinicMedicalProfile(input: {
   return response.data;
 }
 
+export async function getPlatformClinicMedicalProfileOperation(input: {
+  tenantId: string;
+  clinicId: string;
+  idempotencyKey: string;
+}): Promise<{
+  receipt: {
+    idempotencyKey: string;
+    payloadHash: string;
+    status: "SUCCEEDED" | "OUTCOME_UNKNOWN";
+    medicineType: ClinicMedicineType;
+    version: number;
+    createdAt: string;
+  };
+  profile: ClinicMedicalProfileView | null;
+}> {
+  const response = await apiRequest<{
+    data: {
+      receipt: {
+        idempotencyKey: string;
+        payloadHash: string;
+        status: "SUCCEEDED" | "OUTCOME_UNKNOWN";
+        medicineType: ClinicMedicineType;
+        version: number;
+        createdAt: string;
+      };
+      profile: ClinicMedicalProfileView | null;
+    };
+  }>(
+    `/v1/platform-admin/tenants/${encodeURIComponent(input.tenantId)}/clinics/${encodeURIComponent(input.clinicId)}/medical-profile/operations/${encodeURIComponent(input.idempotencyKey)}`,
+  );
+  return response.data;
+}
+
 export async function getStaffRoster(): Promise<StaffRosterView> {
   const response = await apiRequest<{ data: { staff: StaffRosterView } }>(
     "/v1/clinic-admin/staff",

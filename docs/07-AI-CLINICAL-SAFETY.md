@@ -38,7 +38,7 @@ L4 用药方案候选见 [ADR-035](./adr/ADR-035-L4-MEDICATION-CANDIDATES.md)，
 
 ACI-0231 / WP-3.1 增加诊所范围 **L0 知识检索**：只展示已审核发布知识参考的出处与身份片段，固定 `assistanceOnly=true`、`isL4=false`。子行必须 `APPROVED`；合成夹具不得显示为官方说明书。查询含患者上下文时不得进入 embedding。它不填写处方、不经过 Safety Engine 输出用药候选，也不得替换医生工作台硬编码「推荐用药」。检索失败必须结构化弃答并清除界面上次出处，且不得阻断手工病历、开方、收费或发药。
 
-ACI-0234 / WP-4.1 诊所医学类型只改变已启用的诊断编码系统、知识权重与 L4 处方模式过滤。它不放宽 Safety Engine、不签署中药包、不启用 `clinic.p0.cross-check`，也不能让 UI 隐藏替代服务端 `DIAGNOSIS_SYSTEM_NOT_ENABLED` / `RX_MODE_NOT_ENABLED`。未配置诊所保持既有 ICD-10 路径。中医病证编码本切片仅为合成夹具，不是正式国标导入。
+ACI-0234 / WP-4.1 诊所医学类型只改变已启用的诊断编码系统、知识权重与 L4 处方模式过滤。它不放宽 Safety Engine、不签署中药包、不启用 `clinic.p0.cross-check`，也不能让 UI 隐藏替代服务端 `DIAGNOSIS_SYSTEM_NOT_ENABLED` / `DIAGNOSIS_CODE_NOT_IN_CATALOG` / `DIAGNOSIS_CATALOG_UNAVAILABLE` / `RX_MODE_NOT_ENABLED`。未配置诊所保持既有受控 ICD-10 路径。GB/T 15657 系统可以出现在中医/中西医结合预设中，但正式目录未导入前该系统签署入口必须停用；合成夹具不得写成 Condition。`TCM_PATENT_RX` 未接线，不得把普通 `WESTERN_DRUG` 推断为中成药。
 
 真实 DeepSeek 调用只被授权用于 development/test 的合成、非患者数据验证。真实患者数据外发、生产诊所启用、自动诊疗与任何 L3–L5 能力均需要独立批准，不能由本开关、Provider、Prompt 或 UI 绕过。
 

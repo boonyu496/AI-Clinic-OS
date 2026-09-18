@@ -32,9 +32,7 @@ describe("clinic medical profile presets", () => {
         (pack) => pack.packId,
       ),
     ).not.toContain(UNAUTHORIZED_CROSS_CHECK_PACK_ID);
-    expect(
-      deriveClinicMedicalProfile("TCM").safetyRulePacks,
-    ).toEqual([
+    expect(deriveClinicMedicalProfile("TCM").safetyRulePacks).toEqual([
       {
         packId: UNSIGNED_TCM_SAFETY_PACK_ID,
         signed: false,
@@ -112,9 +110,11 @@ describe("clinic medical profile presets", () => {
     expect(() =>
       assertCandidateKindAllowed({ view: western, kind: "TCM_FORMULA" }),
     ).toThrow(/RX_MODE_NOT_ENABLED|未启用该处方模式/);
-    expect(
-      rxModeAllowsCandidateKind(western, "WESTERN_DRUG"),
-    ).toBe(true);
+    expect(rxModeAllowsCandidateKind(western, "WESTERN_DRUG")).toBe(true);
+    expect(rxModeAllowsCandidateKind(tcm, "WESTERN_DRUG")).toBe(false);
+    expect(() =>
+      assertCandidateKindAllowed({ view: tcm, kind: "WESTERN_DRUG" }),
+    ).toThrow(/RX_MODE_NOT_ENABLED|未启用该处方模式/);
   });
 
   it("binds knowledge profiles to medicine type and rejects client-invented profile ids", () => {
@@ -129,9 +129,9 @@ describe("clinic medical profile presets", () => {
       updatedAt: "2026-09-18T00:00:00.000Z",
       updatedBy: "platform-admin-1",
     });
-    expect(
-      resolveClinicKnowledgeProfile({ view: western }).profileId,
-    ).toBe("clinic.p0.western-default.v1");
+    expect(resolveClinicKnowledgeProfile({ view: western }).profileId).toBe(
+      "clinic.p0.western-default.v1",
+    );
     expect(
       resolveClinicKnowledgeProfile({ view: western }).domainWeights[
         "KB-TCM-CLASSICS"

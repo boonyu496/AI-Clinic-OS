@@ -7,14 +7,19 @@ import {
 export function useClinicMedicalProfile() {
   const [profile, setProfile] = useState<ClinicMedicalProfileView>();
   const [error, setError] = useState<string>();
+  const [status, setStatus] = useState<"loading" | "ready" | "error">(
+    "loading",
+  );
 
   useEffect(() => {
     let cancelled = false;
+    setStatus("loading");
     void getClinicMedicalProfile()
       .then((next) => {
         if (!cancelled) {
           setProfile(next);
           setError(undefined);
+          setStatus("ready");
         }
       })
       .catch((requestError: unknown) => {
@@ -25,11 +30,12 @@ export function useClinicMedicalProfile() {
             ? requestError.message
             : "诊所医学类型读取失败",
         );
+        setStatus("error");
       });
     return () => {
       cancelled = true;
     };
   }, []);
 
-  return { profile, error };
+  return { profile, error, status };
 }

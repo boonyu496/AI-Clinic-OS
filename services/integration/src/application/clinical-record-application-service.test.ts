@@ -737,6 +737,7 @@ describe("ClinicalRecordApplicationService", () => {
           updatedBy: "platform-admin-1",
         }),
         saveWithAudit: vi.fn(),
+        findReceipt: vi.fn(),
       },
     });
 
@@ -760,6 +761,74 @@ describe("ClinicalRecordApplicationService", () => {
         },
       }),
     ).rejects.toMatchObject({ code: "DIAGNOSIS_SYSTEM_NOT_ENABLED" });
+    expect(createCondition).not.toHaveBeenCalled();
+  });
+
+  it("rejects synthetic GB/T codes even when the clinic enables that system", async () => {
+    const createCondition = vi.fn();
+    const service = new ClinicalRecordApplicationService({
+      gateway: gateway({ createCondition }),
+      accessAuditRepository: { recordRead: vi.fn() },
+      writeIntentRepository: intentRepository(),
+      clinicMedicalProfileRepository: {
+        find: vi.fn().mockResolvedValue({
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          medicineType: "TCM",
+          version: 1,
+          lastIdempotencyKey: "key-1",
+          lastCorrelationId: "corr-1",
+          createdAt: "2026-09-18T00:00:00.000Z",
+          updatedAt: "2026-09-18T00:00:00.000Z",
+          updatedBy: "platform-admin-1",
+        }),
+        saveWithAudit: vi.fn(),
+        findReceipt: vi.fn(),
+      },
+    });
+
+    await expect(
+      service.confirmCondition({
+        context,
+        encounterId: "encounter-1",
+        actor,
+        correlationId: "corr-condition-syn",
+        idempotencyKey: "idem-condition-syn",
+        condition: {
+          encounterId: "encounter-1",
+          code: [
+            {
+              system: "urn:cn:gb-t-15657:2021",
+              code: "SYN-TCM-COLD",
+            },
+          ],
+          clinicalStatus: "active",
+          verificationStatus: "confirmed",
+        },
+      }),
+    ).rejects.toMatchObject({ code: "DIAGNOSIS_CODE_NOT_IN_CATALOG" });
+    expect(createCondition).not.toHaveBeenCalled();
+
+    await expect(
+      service.confirmCondition({
+        context,
+        encounterId: "encounter-1",
+        actor,
+        correlationId: "corr-condition-fake",
+        idempotencyKey: "idem-condition-fake",
+        condition: {
+          encounterId: "encounter-1",
+          code: [
+            {
+              system: "urn:cn:gb-t-15657:2021",
+              code: "NOT-A-REAL-GBT-CODE",
+            },
+          ],
+          clinicalStatus: "active",
+          verificationStatus: "confirmed",
+        },
+      }),
+    ).rejects.toMatchObject({ code: "DIAGNOSIS_CATALOG_UNAVAILABLE" });
     expect(createCondition).not.toHaveBeenCalled();
   });
 });

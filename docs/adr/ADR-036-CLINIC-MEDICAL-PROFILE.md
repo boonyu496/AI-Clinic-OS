@@ -15,13 +15,14 @@
 1. **表与主键：** Integration 拥有 `clinic_medical_profile`。主键为 `(tenant_id, clinic_id)`，外键指向 `platform_clinic_registry`。计划草稿中仅 `clinic_id UUID PK` 的 SQL **不得**使用。
 2. **唯一写入字段：** 平台管理员只提交冻结 `medicine_type`：`WESTERN | TCM | INTEGRATED`。`rx_modes`、`knowledge_domains`、`safety_rule_packs`、`knowledge_profile_id`、`diagnosis_systems` 由领域预设派生，请求体不得携带这些 JSON。
 3. **未配置诊所：** 不猜测中医病证系统。诊断仍走既有 `http://hl7.org/fhir/sid/icd-10`，并返回「医学类型未配置」横幅。L4/针灸展示保持当前行为。
-4. **诊断系统：** 西医允许 FHIR ICD-10 SID 与 `urn:ai-clinic:nhc-icd10-clinical:2.0`。中医允许 `urn:cn:gb-t-15657:2021`（本切片仅合成夹具，不是正式国标导入）。中西医结合两者都允许。服务端 `CONDITION_CONFIRM` 拒绝未启用系统，HTTP `409 DIAGNOSIS_SYSTEM_NOT_ENABLED`。UI 隐藏不是授权。
+4. **诊断系统：** 西医允许 FHIR ICD-10 SID 与 `urn:ai-clinic:nhc-icd10-clinical:2.0`。中医允许列出 `urn:cn:gb-t-15657:2021`，中西医结合两者都列出。这不是国标已导入。`CONDITION_CONFIRM` 必须校验 **system + code + 受控现行目录**；合成夹具系统为 `urn:ai-clinic:synthetic-gbt-15657:test`，不得写入正式 Condition。正式 GB/T 目录未就绪时该系统签署入口明确不可用（`DIAGNOSIS_CATALOG_UNAVAILABLE`），不得把 TCM 改回 ICD-10，也不得把 `SYN-*` 标成国标编码。UI 隐藏不是授权。
 5. **知识权重：** 西医 `clinic.p0.western-default.v1`（中医经典权重 0）；中医 `clinic.p0.tcm-default.v1`（西药说明书权重 0）；结合沿用 `clinic.p0.combined-default.v1`。已配置诊所忽略/拒绝客户端自报的其他 `profileId`。
 6. **安全包：** 西医绑定已会签 `clinic.p0.core`。中医列出未会签 `clinic.p0.tcm-core` 且 `signed=false`、`productionPinned=false`。`clinic.p0.cross-check` **未授权**，不得写入预设。L4 安全引擎检查不因本切片而放宽。
-7. **处方模式：** 已配置诊所按派生 `rx_modes` 过滤 L4 候选种类并隐藏针灸诚实不可用卡（西医）。未配置不隐藏。点选禁用模式 `409 RX_MODE_NOT_ENABLED`。
+7. **处方模式：** 已配置诊所按派生 `rx_modes` 过滤 L4 候选种类并隐藏针灸诚实不可用卡（西医）。`WESTERN_DRUG` 只在 `WESTERN_RX` 启用时放行。`TCM_PATENT_RX` 本切片未接线，不得凭药种类别推断中成药；TCM-only 必须拒绝普通西药候选的生成与 apply。未配置不隐藏。点选禁用模式 `409 RX_MODE_NOT_ENABLED`。
 8. **权限：** `CLINIC_MEDICAL_PROFILE_READ` 为同范围医生/护士/诊所管理员读取。`CLINIC_MEDICAL_PROFILE_MANAGE` 仅 `PLATFORM_ADMIN`，走 `authorizePlatformRequest`。诊所员工不能写。前端隐藏按钮不是安全边界。
-9. **审计：** 成功 PUT 必须写入 `CLINIC_MEDICAL_PROFILE_UPDATED`；审计失败 `503` fail-closed 且不保存。读取不 fail-closed。
-10. **明确不做：** WP-4.2 诊所医生改药品信息、诊所级规则扩展/会签、自有方剂录入；正式 GB/T 15657 导入；针灸 Procedure 写路径；merge/push/deploy；把未会签中药包或本切片标为 `PRODUCTION-READY`。
+9. **审计与回执：** 成功 PUT 必须写入 `CLINIC_MEDICAL_PROFILE_UPDATED` 以及按原幂等键保存的操作回执。已知事务内审计失败 `503 CLINIC_MEDICAL_PROFILE_AUDIT_FAILED` 且不保存。`COMMIT` 回执不明 `503 CLINIC_MEDICAL_PROFILE_OUTCOME_UNKNOWN`，不得宣称未保存或换新键盲重试。读取不 fail-closed。
+10. **首写锁：** 同一事务内先 `SELECT … FOR UPDATE` 平台目录父行，再读取 profile、核对 expectedVersion 与原操作回执；更新用受锁版本检查。不得把并发冲突说成审计失败。
+11. **明确不做：** WP-4.2 诊所医生改药品信息、诊所级规则扩展/会签、自有方剂录入；正式 GB/T 15657 导入；针灸 Procedure 写路径；merge/push/deploy；把未会签中药包或本切片标为 `PRODUCTION-READY`。
 
 ## 备选方案与取舍
 
@@ -38,6 +39,6 @@
 
 ## 迁移、回滚与验证
 
-- 迁移 `0052_clinic_medical_profile.sql`。共享环境接受前可 `DROP TABLE`。
+- 迁移 `0052_clinic_medical_profile.sql` 与 `0053_clinic_medical_profile_operation_receipt.sql`。共享环境接受前可 `DROP TABLE`。
 - 回滚：不接线仓储即全部诊所回到未配置 ICD-10 路径；手工开方不受影响。
-- 验证必须包含：未配置横幅 + ICD-10；西医拒绝 GB/T；TCM 拒绝 ICD-10；派生字段不可由客户端发明；审计失败不保存；中药包仍显示未会签。
+- 验证必须包含：未配置横幅 + 受控 ICD-10；西医拒绝 GB/T；合成码不能确认；TCM 目录未导入时签署关闭；TCM-only 拒绝 WESTERN_DRUG 生成/apply；派生字段不可由客户端发明；已知审计失败不保存；COMMIT 不明不得宣称未保存；中药包仍显示未会签。真实 PostgreSQL 首写交错在无 `TEST_DATABASE_URL` 时保持 `UNVERIFIED`。

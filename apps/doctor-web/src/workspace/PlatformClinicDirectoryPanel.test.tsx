@@ -217,4 +217,114 @@ describe("PlatformClinicDirectoryPanel", () => {
       screen.getAllByText("西医诊所").some((node) => node.tagName === "DD"),
     ).toBe(true);
   });
+
+  it("does not submit the previous clinic type or version after switching clinics", async () => {
+    const clinicA = {
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      tenantDisplayName: "租户A",
+      clinicDisplayName: "诊所A",
+      timezone: "Asia/Shanghai",
+      status: "ACTIVE" as const,
+      statusVersion: 5,
+      binding: {
+        medplumOrganizationRef: "Organization/a",
+        erpCompanyRef: "A",
+        verifiedAt: "2026-09-14T10:00:00.000Z",
+        provenance: "PLATFORM_VERIFIED" as const,
+      },
+      suspensionReason: null,
+      createdAt: "2026-09-14T00:00:00.000Z",
+      updatedAt: "2026-09-14T00:00:00.000Z",
+    };
+    const clinicB = {
+      ...clinicA,
+      clinicId: "clinic-b",
+      clinicDisplayName: "诊所B",
+    };
+    const westernProfile = {
+      configured: true as const,
+      medicineType: "WESTERN" as const,
+      rxModes: ["WESTERN_RX", "TCM_PATENT_RX"],
+      knowledgeDomains: [],
+      safetyRulePacks: [],
+      knowledgeProfileId: "clinic.p0.western-default.v1",
+      diagnosisSystems: ["http://hl7.org/fhir/sid/icd-10"],
+      unconfiguredBanner: null,
+      version: 7,
+      updatedAt: "2026-09-14T00:00:00.000Z",
+      updatedBy: "platform-admin-1",
+    };
+    let resolveA: (value: typeof westernProfile) => void;
+    const delayedA = new Promise<typeof westernProfile>((resolve) => {
+      resolveA = resolve;
+    });
+    api.getPlatformTenantClinics.mockResolvedValue([clinicA, clinicB]);
+    api.getPlatformClinicMedicalProfile.mockImplementation(
+      async (input: { clinicId: string }) => {
+        if (input.clinicId === "clinic-a") {
+          return delayedA;
+        }
+        return unconfiguredMedicalProfile;
+      },
+    );
+    const { rerender } = render(
+      <PlatformClinicDirectoryPanel
+        selectedClinic={clinicA}
+        onSelectClinic={vi.fn()}
+      />,
+    );
+    expect(screen.getByRole("button", { name: "保存医学类型" })).toBeDisabled();
+    rerender(
+      <PlatformClinicDirectoryPanel
+        selectedClinic={clinicB}
+        onSelectClinic={vi.fn()}
+      />,
+    );
+    expect(await screen.findByText("未配置")).toBeInTheDocument();
+    resolveA!(westernProfile);
+    await waitFor(() =>
+      expect(api.getPlatformClinicMedicalProfile).toHaveBeenCalledWith({
+        tenantId: "tenant-a",
+        clinicId: "clinic-b",
+      }),
+    );
+    expect(screen.getByLabelText("诊所医学类型")).toHaveValue("");
+    fireEvent.click(screen.getByRole("button", { name: "保存医学类型" }));
+    expect(api.putPlatformClinicMedicalProfile).not.toHaveBeenCalled();
+  });
+
+  it("keeps save disabled when the medical profile GET fails", async () => {
+    const clinic = {
+      tenantId: "tenant-local",
+      clinicId: "clinic-local",
+      tenantDisplayName: "本地租户",
+      clinicDisplayName: "本地诊所",
+      timezone: "Asia/Shanghai",
+      status: "ACTIVE" as const,
+      statusVersion: 5,
+      binding: {
+        medplumOrganizationRef: "Organization/local",
+        erpCompanyRef: "LOCAL",
+        verifiedAt: "2026-09-14T10:00:00.000Z",
+        provenance: "PLATFORM_VERIFIED" as const,
+      },
+      suspensionReason: null,
+      createdAt: "2026-09-14T00:00:00.000Z",
+      updatedAt: "2026-09-14T00:00:00.000Z",
+    };
+    api.getPlatformTenantClinics.mockResolvedValue([clinic]);
+    api.getPlatformClinicMedicalProfile.mockRejectedValue(
+      new Error("诊所医学类型读取失败"),
+    );
+    render(
+      <PlatformClinicDirectoryPanel
+        selectedClinic={clinic}
+        onSelectClinic={vi.fn()}
+      />,
+    );
+    expect(await screen.findByText("读取失败")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "保存医学类型" })).toBeDisabled();
+    expect(api.putPlatformClinicMedicalProfile).not.toHaveBeenCalled();
+  });
 });

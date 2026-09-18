@@ -60,7 +60,8 @@ describe("clinic medical profile routes", () => {
   it("returns the unconfigured ICD-10 banner before a platform admin assigns a type", async () => {
     const app = buildApp({
       principalResolver: resolverFor(doctorPrincipal()),
-      clinicMedicalProfileRepository: new InMemoryClinicMedicalProfileRepository(),
+      clinicMedicalProfileRepository:
+        new InMemoryClinicMedicalProfileRepository(),
     });
     apps.push(app);
     const response = await app.inject({
@@ -171,10 +172,100 @@ describe("clinic medical profile routes", () => {
     ).toBeNull();
   });
 
+  it("replays an older idempotency key after a later update and does not write again", async () => {
+    const repository = new InMemoryClinicMedicalProfileRepository();
+    const registry = new InMemoryPlatformClinicRegistry();
+    const app = buildApp({
+      principalResolver: resolverFor(platformAdminPrincipal()),
+      clinicMedicalProfileRepository: repository,
+      platformClinicRegistry: registry,
+    });
+    apps.push(app);
+    await provisionClinic(app);
+    const first = await app.inject({
+      method: "PUT",
+      url: "/v1/platform-admin/tenants/tenant-a/clinics/clinic-a/medical-profile",
+      headers: { ...headers, "idempotency-key": "assign-western-old" },
+      payload: { medicineType: "WESTERN", expectedVersion: 0 },
+    });
+    expect(first.statusCode).toBe(200);
+    const second = await app.inject({
+      method: "PUT",
+      url: "/v1/platform-admin/tenants/tenant-a/clinics/clinic-a/medical-profile",
+      headers: { ...headers, "idempotency-key": "assign-tcm-new" },
+      payload: { medicineType: "TCM", expectedVersion: 1 },
+    });
+    expect(second.statusCode).toBe(200);
+    expect(repository.audits).toHaveLength(2);
+    const replay = await app.inject({
+      method: "PUT",
+      url: "/v1/platform-admin/tenants/tenant-a/clinics/clinic-a/medical-profile",
+      headers: { ...headers, "idempotency-key": "assign-western-old" },
+      payload: { medicineType: "WESTERN", expectedVersion: 2 },
+    });
+    expect(replay.statusCode).toBe(200);
+    expect(replay.json().data.replayed).toBe(true);
+    expect(replay.json().data.profile.medicineType).toBe("WESTERN");
+    expect(replay.json().data.profile.version).toBe(1);
+    expect(repository.audits).toHaveLength(2);
+    const current = await repository.find({
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+    });
+    expect(current?.medicineType).toBe("TCM");
+    expect(current?.version).toBe(2);
+  });
+
+  it("does not call an unknown commit an audit failure or unsaved write", async () => {
+    const repository = new InMemoryClinicMedicalProfileRepository();
+    repository.persistUnknownWithoutWrite = true;
+    const registry = new InMemoryPlatformClinicRegistry();
+    const app = buildApp({
+      principalResolver: resolverFor(platformAdminPrincipal()),
+      clinicMedicalProfileRepository: repository,
+      platformClinicRegistry: registry,
+    });
+    apps.push(app);
+    await provisionClinic(app);
+    const response = await app.inject({
+      method: "PUT",
+      url: "/v1/platform-admin/tenants/tenant-a/clinics/clinic-a/medical-profile",
+      headers: { ...headers, "idempotency-key": "assign-unknown-1" },
+      payload: { medicineType: "WESTERN", expectedVersion: 0 },
+    });
+    expect(response.statusCode).toBe(503);
+    expect(response.json().error.code).toBe(
+      "CLINIC_MEDICAL_PROFILE_OUTCOME_UNKNOWN",
+    );
+    expect(response.json().error.message).not.toContain("未保存配置");
+    expect(
+      await repository.find({ tenantId: "tenant-a", clinicId: "clinic-a" }),
+    ).toBeNull();
+    const lookup = await app.inject({
+      method: "GET",
+      url: "/v1/platform-admin/tenants/tenant-a/clinics/clinic-a/medical-profile/operations/assign-unknown-1",
+      headers,
+    });
+    expect(lookup.statusCode).toBe(200);
+    expect(lookup.json().data.receipt.status).toBe("OUTCOME_UNKNOWN");
+    const retry = await app.inject({
+      method: "PUT",
+      url: "/v1/platform-admin/tenants/tenant-a/clinics/clinic-a/medical-profile",
+      headers: { ...headers, "idempotency-key": "assign-unknown-1" },
+      payload: { medicineType: "WESTERN", expectedVersion: 0 },
+    });
+    expect(retry.statusCode).toBe(503);
+    expect(retry.json().error.code).toBe(
+      "CLINIC_MEDICAL_PROFILE_OUTCOME_UNKNOWN",
+    );
+    expect(repository.audits).toHaveLength(0);
+  });
+
   it("rejects client-invented rx_modes JSON on the write body", async () => {
     const app = buildApp({
       principalResolver: resolverFor(platformAdminPrincipal()),
-      clinicMedicalProfileRepository: new InMemoryClinicMedicalProfileRepository(),
+      clinicMedicalProfileRepository:
+        new InMemoryClinicMedicalProfileRepository(),
       platformClinicRegistry: new InMemoryPlatformClinicRegistry(),
     });
     apps.push(app);

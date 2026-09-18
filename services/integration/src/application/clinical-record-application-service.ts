@@ -19,10 +19,10 @@ import { isNoKnownAllergyCoding } from "../domain/clinical-records.js";
 import { assertEffectiveTimeAllowed } from "../domain/clinical-records.js";
 import { AppError } from "../errors.js";
 import {
-  assertDiagnosisSystemAllowed,
   toClinicMedicalProfileView,
   unconfiguredClinicMedicalProfileView,
 } from "../domain/clinic-medical-profile.js";
+import { assertDiagnosisCodingAllowed } from "../domain/diagnosis-code-catalog.js";
 import type { ClinicalAccessAuditRepository } from "../ports/clinical-access-audit-repository.js";
 import type { ClinicMedicalProfileRepository } from "../ports/clinic-medical-profile-repository.js";
 import type { ClinicalRecordGateway } from "../ports/clinical-record-gateway.js";
@@ -316,9 +316,10 @@ export class ClinicalRecordApplicationService {
         )
       : unconfiguredClinicMedicalProfileView;
     for (const coding of input.condition.code) {
-      assertDiagnosisSystemAllowed({
+      assertDiagnosisCodingAllowed({
         view: medicalProfile,
         system: coding.system,
+        code: coding.code,
       });
     }
     const encounter = await this.dependencies.gateway.assertEncounterScope(

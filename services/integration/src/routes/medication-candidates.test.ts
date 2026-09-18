@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { InMemoryClinicMedicalProfileRepository } from "../adapters/construction/in-memory-clinic-medical-profile-repository.js";
 import { InMemoryKnowledgeReferenceCatalogRepository } from "../adapters/construction/in-memory-knowledge-reference-catalog-repository.js";
 import { InMemoryMedicationCandidateAuditRepository } from "../adapters/medication-candidates/in-memory-medication-candidate-audit-repository.js";
 import { InMemoryMedicationCandidateRunRepository } from "../adapters/medication-candidates/in-memory-medication-candidate-run-repository.js";
@@ -531,5 +532,92 @@ describe("medication candidate API", () => {
     expect(appSource).not.toContain(
       "openai-compatible-medication-candidate-proposer",
     );
+  });
+
+  it("rejects WESTERN_DRUG generation and forged apply for TCM-only clinics", async () => {
+    const repository = new InMemoryClinicMedicalProfileRepository();
+    repository.records.set("tenant-a:clinic-a", {
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      medicineType: "TCM",
+      version: 1,
+      lastIdempotencyKey: "seed-tcm",
+      lastCorrelationId: "corr-tcm",
+      createdAt: "2026-09-18T00:00:00.000Z",
+      updatedAt: "2026-09-18T00:00:00.000Z",
+      updatedBy: "platform-admin-1",
+    });
+    const runs = new InMemoryMedicationCandidateRunRepository();
+    const drafts: PrescriptionDraftRepository = {
+      findDraft: vi.fn().mockResolvedValue(undefined),
+      saveDraft: vi.fn(),
+      bindSafety: vi.fn(),
+      signDraft: vi.fn(),
+      declineDraft: vi.fn(),
+    };
+    await runs.save({
+      runId: "forged-western",
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      encounterId: "encounter-7",
+      patientId: "patient-7",
+      createdAt: "2026-09-18T00:00:00.000Z",
+      candidates: [
+        {
+          candidateId: "l4:forged-west",
+          kind: "WESTERN_DRUG",
+          code: "PARACETAMOL",
+          displayName: "对乙酰氨基酚",
+          catalogItemId: CATALOG_ID,
+          evidence: [],
+          safety: {
+            engineVersion: "1",
+            rulePackId: "p0",
+            rulePackVersion: "1",
+            rulePackContentHash: "a".repeat(64),
+            rulePackProductionPinned: true,
+            engineOverall: "PASS",
+            l4Overall: "CAUTION",
+            l4SafetyPassed: false,
+            findings: [],
+          },
+          selectable: true,
+          draftOnly: true,
+          formalState: "blocked",
+          isL4: true,
+          assistanceOnly: true,
+        },
+      ],
+    });
+    const app = await appWith({
+      clinicMedicalProfileRepository: repository,
+      medicationCandidateRunRepository: runs,
+      prescriptionDraftRepository: drafts,
+      medicationCandidateProposer: proposerOf([
+        {
+          candidateId: "l4:para-tcm",
+          kind: "WESTERN_DRUG",
+          code: "PARACETAMOL",
+          displayName: "对乙酰氨基酚",
+          catalogItemId: CATALOG_ID,
+          evidence: [],
+        },
+      ]),
+    });
+    const generated = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(generated.statusCode).toBe(200);
+    expect(generated.json().data.candidates).toEqual([]);
+    const applied = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates/l4:forged-west/apply",
+      headers: { ...headers, "idempotency-key": "l4-tcm-west-apply" },
+    });
+    expect(applied.statusCode).toBe(409);
+    expect(applied.json().error.code).toBe("RX_MODE_NOT_ENABLED");
+    expect(drafts.saveDraft).not.toHaveBeenCalled();
   });
 });

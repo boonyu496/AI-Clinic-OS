@@ -1,17 +1,28 @@
 import { describe, expect, it } from "vitest";
-import { clinicMedicalProfileResourceHash } from "../../domain/clinic-medical-profile.js";
+import {
+  clinicMedicalProfilePayloadHash,
+  clinicMedicalProfileResourceHash,
+} from "../../domain/clinic-medical-profile.js";
 import { InMemoryClinicMedicalProfileRepository } from "./in-memory-clinic-medical-profile-repository.js";
 import {
   ClinicMedicalProfileAuditWriteError,
   ClinicMedicalProfileClinicMissingError,
   ClinicMedicalProfileConflictError,
+  ClinicMedicalProfileIdempotencyConflictError,
+  ClinicMedicalProfileOutcomeUnknownError,
 } from "../../ports/clinic-medical-profile-repository.js";
 
-function record(overrides: { version?: number; key?: string } = {}) {
+function record(
+  overrides: {
+    version?: number;
+    key?: string;
+    medicineType?: "WESTERN" | "TCM";
+  } = {},
+) {
   return {
     tenantId: "tenant-a",
     clinicId: "clinic-a",
-    medicineType: "WESTERN" as const,
+    medicineType: overrides.medicineType ?? ("WESTERN" as const),
     version: overrides.version ?? 1,
     lastIdempotencyKey: overrides.key ?? "key-1",
     lastCorrelationId: "corr-1",
@@ -21,8 +32,7 @@ function record(overrides: { version?: number; key?: string } = {}) {
   };
 }
 
-function audit() {
-  const next = record();
+function audit(next = record()) {
   return {
     tenantId: next.tenantId,
     clinicId: next.clinicId,
@@ -37,7 +47,7 @@ function audit() {
 }
 
 describe("in-memory clinic medical profile repository", () => {
-  it("creates, replays the same idempotency key, and rejects stale versions", async () => {
+  it("creates, replays the original key after a later write, and rejects a different payload", async () => {
     const repository = new InMemoryClinicMedicalProfileRepository();
     const created = await repository.saveWithAudit({
       record: record(),
@@ -45,25 +55,40 @@ describe("in-memory clinic medical profile repository", () => {
       audit: audit(),
       expectedVersion: 0,
       clinicExists: true,
+      payloadHash: clinicMedicalProfilePayloadHash("WESTERN"),
     });
     expect(created.medicineType).toBe("WESTERN");
-    const replayed = await repository.saveWithAudit({
-      record: record({ key: "key-1" }),
-      previousVersion: 0,
-      audit: audit(),
-      expectedVersion: 0,
+    const updated = record({ version: 2, key: "key-2", medicineType: "TCM" });
+    await repository.saveWithAudit({
+      record: updated,
+      previousVersion: 1,
+      audit: audit(updated),
+      expectedVersion: 1,
       clinicExists: true,
+      payloadHash: clinicMedicalProfilePayloadHash("TCM"),
+    });
+    expect(repository.audits).toHaveLength(2);
+    const replayed = await repository.saveWithAudit({
+      record: record({ version: 3, key: "key-1" }),
+      previousVersion: 2,
+      audit: audit(record({ version: 3, key: "key-1" })),
+      expectedVersion: 2,
+      clinicExists: true,
+      payloadHash: clinicMedicalProfilePayloadHash("WESTERN"),
     });
     expect(replayed.version).toBe(1);
+    expect(replayed.medicineType).toBe("WESTERN");
+    expect(repository.audits).toHaveLength(2);
     await expect(
       repository.saveWithAudit({
-        record: record({ version: 2, key: "key-2" }),
-        previousVersion: 1,
-        audit: { ...audit(), version: 2 },
-        expectedVersion: 0,
+        record: record({ version: 3, key: "key-1", medicineType: "TCM" }),
+        previousVersion: 2,
+        audit: audit(record({ version: 3, key: "key-1", medicineType: "TCM" })),
+        expectedVersion: 2,
         clinicExists: true,
+        payloadHash: clinicMedicalProfilePayloadHash("TCM"),
       }),
-    ).rejects.toBeInstanceOf(ClinicMedicalProfileConflictError);
+    ).rejects.toBeInstanceOf(ClinicMedicalProfileIdempotencyConflictError);
   });
 
   it("does not persist when the clinic is missing or audit cannot be written", async () => {
@@ -75,6 +100,7 @@ describe("in-memory clinic medical profile repository", () => {
         audit: audit(),
         expectedVersion: 0,
         clinicExists: false,
+        payloadHash: clinicMedicalProfilePayloadHash("WESTERN"),
       }),
     ).rejects.toBeInstanceOf(ClinicMedicalProfileClinicMissingError);
     repository.failAudit = true;
@@ -85,8 +111,52 @@ describe("in-memory clinic medical profile repository", () => {
         audit: audit(),
         expectedVersion: 0,
         clinicExists: true,
+        payloadHash: clinicMedicalProfilePayloadHash("WESTERN"),
       }),
     ).rejects.toBeInstanceOf(ClinicMedicalProfileAuditWriteError);
-    expect(await repository.find({ tenantId: "tenant-a", clinicId: "clinic-a" })).toBeNull();
+    expect(
+      await repository.find({ tenantId: "tenant-a", clinicId: "clinic-a" }),
+    ).toBeNull();
+  });
+
+  it("classifies an unknown commit as outcome unknown and keeps the original key", async () => {
+    const repository = new InMemoryClinicMedicalProfileRepository();
+    repository.failCommitAfterWrite = true;
+    await expect(
+      repository.saveWithAudit({
+        record: record(),
+        previousVersion: null,
+        audit: audit(),
+        expectedVersion: 0,
+        clinicExists: true,
+        payloadHash: clinicMedicalProfilePayloadHash("WESTERN"),
+      }),
+    ).rejects.toBeInstanceOf(ClinicMedicalProfileOutcomeUnknownError);
+    const receipt = await repository.findReceipt({
+      scope: { tenantId: "tenant-a", clinicId: "clinic-a" },
+      actorId: "platform-admin-1",
+      idempotencyKey: "key-1",
+    });
+    expect(receipt?.status).toBe("SUCCEEDED");
+    repository.failCommitAfterWrite = false;
+    const replayed = await repository.saveWithAudit({
+      record: record({ version: 2, key: "key-1" }),
+      previousVersion: 1,
+      audit: audit(record({ version: 2, key: "key-1" })),
+      expectedVersion: 0,
+      clinicExists: true,
+      payloadHash: clinicMedicalProfilePayloadHash("WESTERN"),
+    });
+    expect(replayed.version).toBe(1);
+    await expect(
+      repository.saveWithAudit({
+        record: record({ version: 2, key: "key-2" }),
+        previousVersion: 1,
+        audit: audit(record({ version: 2, key: "key-2" })),
+        expectedVersion: 0,
+        clinicExists: true,
+        payloadHash: clinicMedicalProfilePayloadHash("WESTERN"),
+      }),
+    ).rejects.toBeInstanceOf(ClinicMedicalProfileConflictError);
   });
 });

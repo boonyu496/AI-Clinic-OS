@@ -23,8 +23,7 @@ export const clinicRxModes = [
 export type ClinicRxMode = (typeof clinicRxModes)[number];
 
 export const FHIR_ICD10_SYSTEM = "http://hl7.org/fhir/sid/icd-10";
-export const NHC_ICD10_CLINICAL_SYSTEM =
-  "urn:ai-clinic:nhc-icd10-clinical:2.0";
+export const NHC_ICD10_CLINICAL_SYSTEM = "urn:ai-clinic:nhc-icd10-clinical:2.0";
 export const TCM_GB_T_15657_SYSTEM = "urn:cn:gb-t-15657:2021";
 
 export const WESTERN_KNOWLEDGE_PROFILE_ID = "clinic.p0.western-default.v1";
@@ -263,10 +262,7 @@ export function rxModeAllowsCandidateKind(
     return true;
   }
   if (kind === "WESTERN_DRUG") {
-    return (
-      view.rxModes.includes("WESTERN_RX") ||
-      view.rxModes.includes("TCM_PATENT_RX")
-    );
+    return view.rxModes.includes("WESTERN_RX");
   }
   return view.rxModes.includes("TCM_HERBAL_RX");
 }
@@ -291,8 +287,7 @@ export function acupunctureUiEnabled(view: ClinicMedicalProfileView): boolean {
     return true;
   }
   return (
-    view.rxModes.includes("ACUPUNCTURE") ||
-    view.rxModes.includes("MOXIBUSTION")
+    view.rxModes.includes("ACUPUNCTURE") || view.rxModes.includes("MOXIBUSTION")
   );
 }
 
@@ -361,6 +356,14 @@ export function clinicMedicalProfileContainsUnauthorizedCrossCheck(
   return packs.some((pack) => pack.packId === UNAUTHORIZED_CROSS_CHECK_PACK_ID);
 }
 
+export function clinicMedicalProfilePayloadHash(
+  medicineType: ClinicMedicineType,
+): string {
+  return createHash("sha256")
+    .update(JSON.stringify({ medicineType }))
+    .digest("hex");
+}
+
 export function clinicMedicalProfileResourceHash(
   record: Pick<
     ClinicMedicalProfileRecord,
@@ -377,4 +380,26 @@ export function clinicMedicalProfileResourceHash(
       }),
     )
     .digest("hex");
+}
+
+export const clinicMedicalProfileOperationStatuses = [
+  "SUCCEEDED",
+  "OUTCOME_UNKNOWN",
+] as const;
+
+export type ClinicMedicalProfileOperationStatus =
+  (typeof clinicMedicalProfileOperationStatuses)[number];
+
+export interface ClinicMedicalProfileOperationReceipt {
+  tenantId: string;
+  clinicId: string;
+  actorId: string;
+  idempotencyKey: string;
+  payloadHash: string;
+  status: ClinicMedicalProfileOperationStatus;
+  medicineType: ClinicMedicineType;
+  version: number;
+  correlationId: string;
+  resourceHash: string;
+  createdAt: string;
 }

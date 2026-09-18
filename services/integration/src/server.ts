@@ -431,9 +431,7 @@ const app = buildApp({
     environment.SCRIBE_PROVIDER_TEST_ENDPOINTS_ENABLED,
   ...(providerSecretCustody ? { providerSecretCustody } : {}),
   ...(platformClinicRegistry ? { platformClinicRegistry } : {}),
-  ...(clinicMedicalProfileRepository
-    ? { clinicMedicalProfileRepository }
-    : {}),
+  ...(clinicMedicalProfileRepository ? { clinicMedicalProfileRepository } : {}),
   ...(scribeConsentMaterialStore
     ? {
         scribeConsentMaterialStore,

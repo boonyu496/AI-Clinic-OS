@@ -7,10 +7,12 @@ import type {
   ResourceScope,
 } from "../domain/authorization.js";
 import {
+  clinicMedicalProfilePayloadHash,
   clinicMedicalProfileResourceHash,
   clinicMedicineTypes,
   toClinicMedicalProfileView,
   unconfiguredClinicMedicalProfileView,
+  type ClinicMedicalProfileOperationReceipt,
   type ClinicMedicalProfileRecord,
   type ClinicMedicineType,
 } from "../domain/clinic-medical-profile.js";
@@ -22,6 +24,8 @@ import {
   ClinicMedicalProfileAuditWriteError,
   ClinicMedicalProfileClinicMissingError,
   ClinicMedicalProfileConflictError,
+  ClinicMedicalProfileIdempotencyConflictError,
+  ClinicMedicalProfileOutcomeUnknownError,
 } from "../ports/clinic-medical-profile-repository.js";
 import type { PlatformClinicRegistry } from "../ports/platform-clinic-registry.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
@@ -131,6 +135,22 @@ function mapWriteError(error: unknown): AppError {
       false,
     );
   }
+  if (error instanceof ClinicMedicalProfileIdempotencyConflictError) {
+    return new AppError(
+      409,
+      "CLINIC_MEDICAL_PROFILE_IDEMPOTENCY_CONFLICT",
+      "同一幂等键不能改为另一种医学类型。",
+      false,
+    );
+  }
+  if (error instanceof ClinicMedicalProfileOutcomeUnknownError) {
+    return new AppError(
+      503,
+      "CLINIC_MEDICAL_PROFILE_OUTCOME_UNKNOWN",
+      "诊所医学类型写入结果无法确认。不得把它记成审计失败或配置未落库。请用原幂等键核对回执，确认前不要改类型或换新键。",
+      true,
+    );
+  }
   if (error instanceof ClinicMedicalProfileAuditWriteError) {
     return new AppError(
       503,
@@ -148,6 +168,22 @@ function mapWriteError(error: unknown): AppError {
     "诊所医学类型审计暂时不可用，未保存配置。",
     true,
   );
+}
+
+function viewFromReceipt(
+  receipt: ClinicMedicalProfileOperationReceipt,
+): ReturnType<typeof toClinicMedicalProfileView> {
+  return toClinicMedicalProfileView({
+    tenantId: receipt.tenantId,
+    clinicId: receipt.clinicId,
+    medicineType: receipt.medicineType,
+    version: receipt.version,
+    lastIdempotencyKey: receipt.idempotencyKey,
+    lastCorrelationId: receipt.correlationId,
+    createdAt: receipt.createdAt,
+    updatedAt: receipt.createdAt,
+    updatedBy: receipt.actorId,
+  });
 }
 
 async function readView(
@@ -206,7 +242,12 @@ export function registerClinicMedicalProfileRoutes(
       context,
     );
     return {
-      data: { profile: await readView(options.clinicMedicalProfileRepository, context) },
+      data: {
+        profile: await readView(
+          options.clinicMedicalProfileRepository,
+          context,
+        ),
+      },
       correlationId: request.id,
     };
   });
@@ -225,6 +266,54 @@ export function registerClinicMedicalProfileRoutes(
             options.clinicMedicalProfileRepository,
             params,
           ),
+        },
+        correlationId: request.id,
+      };
+    },
+  );
+
+  app.get(
+    "/v1/platform-admin/tenants/:tenantId/clinics/:clinicId/medical-profile/operations/:idempotencyKey",
+    async (request) => {
+      const { principal } = await authorizePlatformRequest(request, options, {
+        action: authorizationActionIds.CLINIC_MEDICAL_PROFILE_MANAGE,
+        ...platformGuard,
+      });
+      const params = platformClinicParamsSchema
+        .extend({
+          idempotencyKey: z.string().min(8).max(128),
+        })
+        .parse(request.params);
+      const repository = requireConfigured(
+        options.clinicMedicalProfileRepository,
+        "CLINIC_MEDICAL_PROFILE_STORE_UNCONFIGURED",
+        "诊所医学类型仓储尚未配置。",
+      );
+      const receipt = await repository.findReceipt({
+        scope: { tenantId: params.tenantId, clinicId: params.clinicId },
+        actorId: principal.id,
+        idempotencyKey: params.idempotencyKey,
+      });
+      if (!receipt) {
+        throw new AppError(
+          404,
+          "CLINIC_MEDICAL_PROFILE_OPERATION_NOT_FOUND",
+          "未找到该幂等键的诊所医学类型操作回执。",
+          false,
+        );
+      }
+      return {
+        data: {
+          receipt: {
+            idempotencyKey: receipt.idempotencyKey,
+            payloadHash: receipt.payloadHash,
+            status: receipt.status,
+            medicineType: receipt.medicineType,
+            version: receipt.version,
+            createdAt: receipt.createdAt,
+          },
+          profile:
+            receipt.status === "SUCCEEDED" ? viewFromReceipt(receipt) : null,
         },
         correlationId: request.id,
       };
@@ -251,9 +340,14 @@ export function registerClinicMedicalProfileRoutes(
         "PLATFORM_CLINIC_REGISTRY_UNCONFIGURED",
         "平台诊所目录尚未配置，不能写入医学类型。",
       );
-      const existing = await repository.find(params);
-      if (existing && existing.lastIdempotencyKey === key) {
-        if (existing.medicineType !== body.medicineType) {
+      const payloadHash = clinicMedicalProfilePayloadHash(body.medicineType);
+      const existingReceipt = await repository.findReceipt({
+        scope: params,
+        actorId: principal.id,
+        idempotencyKey: key,
+      });
+      if (existingReceipt) {
+        if (existingReceipt.payloadHash !== payloadHash) {
           throw new AppError(
             409,
             "CLINIC_MEDICAL_PROFILE_IDEMPOTENCY_CONFLICT",
@@ -261,11 +355,23 @@ export function registerClinicMedicalProfileRoutes(
             false,
           );
         }
+        if (existingReceipt.status === "OUTCOME_UNKNOWN") {
+          throw new AppError(
+            503,
+            "CLINIC_MEDICAL_PROFILE_OUTCOME_UNKNOWN",
+            "诊所医学类型写入结果无法确认。不得把它记成审计失败或配置未落库。请用原幂等键核对回执，确认前不要改类型或换新键。",
+            true,
+          );
+        }
         return {
-          data: { profile: toClinicMedicalProfileView(existing), replayed: true },
+          data: {
+            profile: viewFromReceipt(existingReceipt),
+            replayed: true,
+          },
           correlationId: request.id,
         };
       }
+      const existing = await repository.find(params);
       const clinic = await registry.find(params);
       const now = new Date().toISOString();
       const record = nextRecord({
@@ -283,6 +389,7 @@ export function registerClinicMedicalProfileRoutes(
           previousVersion: existing?.version ?? null,
           expectedVersion: body.expectedVersion,
           clinicExists: Boolean(clinic),
+          payloadHash,
           audit: {
             tenantId: params.tenantId,
             clinicId: params.clinicId,

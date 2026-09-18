@@ -2,6 +2,11 @@ import type { ClinicMedicalProfileView } from "../api/clinic-api";
 
 export const FHIR_ICD10_SYSTEM = "http://hl7.org/fhir/sid/icd-10";
 export const TCM_GB_T_15657_SYSTEM = "urn:cn:gb-t-15657:2021";
+export const SYNTHETIC_GBT_15657_SYSTEM =
+  "urn:ai-clinic:synthetic-gbt-15657:test";
+
+export const gbtCatalogUnavailableBanner =
+  "GB/T 15657 正式病证目录尚未导入。该系统的正式诊断签署入口已停用。请使用纸质或手工病历保持连续性，系统不会把合成夹具写成法定诊断。";
 
 export const westernCommonDiagnoses = [
   { code: "J06.9", display: "急性上呼吸道感染", system: FHIR_ICD10_SYSTEM },
@@ -16,12 +21,14 @@ export const tcmSyntheticDiagnoses = [
   {
     code: "SYN-TCM-COLD",
     display: "感冒病（合成夹具，非正式国标导入）",
-    system: TCM_GB_T_15657_SYSTEM,
+    system: SYNTHETIC_GBT_15657_SYSTEM,
+    confirmable: false,
   },
   {
     code: "SYN-TCM-COUGH",
     display: "咳嗽病（合成夹具，非正式国标导入）",
-    system: TCM_GB_T_15657_SYSTEM,
+    system: SYNTHETIC_GBT_15657_SYSTEM,
+    confirmable: false,
   },
 ] as const;
 
@@ -44,20 +51,40 @@ export function diagnosisCatalogFor(
     ...item,
     label: `${item.display} (ICD-10: ${item.code})`,
   }));
-  const tcm = tcmSyntheticDiagnoses.map((item) => ({
-    ...item,
-    label: `${item.display} (${item.code})`,
-  }));
   if (!profile || !profile.configured) {
     return western;
   }
   if (profile.medicineType === "TCM") {
-    return tcm;
+    return [];
   }
   if (profile.medicineType === "WESTERN") {
     return western;
   }
-  return [...western, ...tcm];
+  return western;
+}
+
+export function formalDiagnosisSigningEnabled(
+  profile: ClinicMedicalProfileView | undefined,
+): boolean {
+  return diagnosisCatalogFor(profile).length > 0;
+}
+
+export function diagnosisUnavailableReason(
+  profile: ClinicMedicalProfileView | undefined,
+): string | null {
+  if (formalDiagnosisSigningEnabled(profile)) {
+    return null;
+  }
+  if (profile?.configured && profile.medicineType === "TCM") {
+    return gbtCatalogUnavailableBanner;
+  }
+  if (
+    profile?.configured &&
+    profile.diagnosisSystems.includes(TCM_GB_T_15657_SYSTEM)
+  ) {
+    return gbtCatalogUnavailableBanner;
+  }
+  return "当前没有可签署的受控诊断目录。请使用纸质或手工病历保持连续性。";
 }
 
 export function diagnosisPanelTitle(
@@ -67,12 +94,12 @@ export function diagnosisPanelTitle(
     return "本次就诊临床诊断 (ICD-10)";
   }
   if (profile.medicineType === "TCM") {
-    return "本次就诊临床诊断（中医病证合成夹具）";
+    return "本次就诊临床诊断（GB/T 正式目录未导入，签署入口已停用）";
   }
   if (profile.medicineType === "WESTERN") {
     return "本次就诊临床诊断 (ICD-10)";
   }
-  return "本次就诊临床诊断（中西医编码）";
+  return "本次就诊临床诊断（中西医编码；GB/T 签署未开放）";
 }
 
 export const clinicMedicineTypeLabels: Record<

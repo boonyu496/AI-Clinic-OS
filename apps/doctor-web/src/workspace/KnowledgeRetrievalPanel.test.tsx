@@ -16,6 +16,7 @@ vi.mock("./use-clinic-medical-profile", () => ({
       knowledgeProfileId: null,
     },
     error: undefined,
+    status: "ready",
   }),
 }));
 
