@@ -1,0 +1,95 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-023403",
+  "work_item_id": "ACI-0234",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "69226503c95d5105af29221ea7431f531f8bad78 (tip 615004348b2d8b44850bb02fa237252b5f84e4e0, base ead19cda00a321e9caa4fdc43975c45480d1cd37)",
+  "commands": [
+    "clean isolated clone C:/Temp/clinic-aci0234-review-6922, 22/22 changed_paths exact match, git diff --check, offline frozen install",
+    "Integration targeted test suite (11 files, 78 passed, 1 skipped), typecheck tsc --noEmit, encounter-note-repository (20 tests PASS)",
+    "Doctor Web targeted test suite (5 files, 53 passed), typecheck tsc --noEmit, TS/TSX slice eslint and prettier",
+    "Governance validations: check-governance, check-work-items, check-handoffs (107 tasks), check-sensitive-logs, ADR-036 prettier",
+    "Independent adversarial probes: OUTCOME_UNKNOWN clinic-scope gate blocks any new key/admin, original key conflict on modified payload, clinic isolation A/B, A->B->A server lock recovery with original key inspection, historical receipt isolation",
+    "physical PostgreSQL migration 0052/0053/0054 and physical 2-session first-write interleave, live browser E2E"
+  ],
+  "results": [
+    {
+      "command": "clean isolated clone C:/Temp/clinic-aci0234-review-6922, 22/22 changed_paths exact match, git diff --check, offline frozen install",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0234-independent-rereview-6922.md",
+        "integrity_sha256": "547cf3e7ba8a5f6eb6a4eb770ae7111341a10e625a61b2e107462cabeeac56f1"
+      }
+    },
+    {
+      "command": "Integration targeted test suite (11 files, 78 passed, 1 skipped), typecheck tsc --noEmit, encounter-note-repository (20 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0234-independent-rereview-6922.md",
+        "integrity_sha256": "547cf3e7ba8a5f6eb6a4eb770ae7111341a10e625a61b2e107462cabeeac56f1"
+      }
+    },
+    {
+      "command": "Doctor Web targeted test suite (5 files, 53 passed), typecheck tsc --noEmit, TS/TSX slice eslint and prettier",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0234-independent-rereview-6922.md",
+        "integrity_sha256": "547cf3e7ba8a5f6eb6a4eb770ae7111341a10e625a61b2e107462cabeeac56f1"
+      }
+    },
+    {
+      "command": "Governance validations: check-governance, check-work-items, check-handoffs (107 tasks), check-sensitive-logs, ADR-036 prettier",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0234-independent-rereview-6922.md",
+        "integrity_sha256": "547cf3e7ba8a5f6eb6a4eb770ae7111341a10e625a61b2e107462cabeeac56f1"
+      }
+    },
+    {
+      "command": "Independent adversarial probes: OUTCOME_UNKNOWN clinic-scope gate blocks any new key/admin, original key conflict on modified payload, clinic isolation A/B, A->B->A server lock recovery with original key inspection, historical receipt isolation",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0234-independent-rereview-6922.md",
+        "integrity_sha256": "547cf3e7ba8a5f6eb6a4eb770ae7111341a10e625a61b2e107462cabeeac56f1"
+      }
+    },
+    {
+      "command": "physical PostgreSQL migration 0052/0053/0054 and physical 2-session first-write interleave, live browser E2E",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0234-independent-rereview-6922.md",
+        "integrity_sha256": "547cf3e7ba8a5f6eb6a4eb770ae7111341a10e625a61b2e107462cabeeac56f1"
+      }
+    }
+  ],
+  "coverage": [
+    "P1-1: Migration 0054 clinic_medical_profile_write_intent durable pre-registration; primary key (tenant_id, clinic_id) enforces clinic-scope pending gate; blocks new key/admin after OUTCOME_UNKNOWN with 409 CLINIC_MEDICAL_PROFILE_WRITE_PENDING; zero-audit rollback on failure; gate kept when unknown receipt insert fails; no HTTP unlock",
+    "P1-2: Platform GET returns pendingWrite with original idempotencyKey; switching A->B->A and remounting restores server-side lock, keeps save disabled, renders original key, and provides read-only original key verification button",
+    "P1-3: isCurrentMedicalRequest verifies request-time scope and generation; clinic A delayed in-flight save is discarded when clinic B is loaded; clinic switch buttons disabled while busy",
+    "P2-4: Historical success receipt includes historical=true and currentProfile; UI renders current profile without treating historical receipt as current configuration; displays historical notice",
+    "P2-5: AgentOutput changed_paths includes docs/governance/NEXT-TASK-ROADMAP.md (22/22 exact match); ADR-036 Markdown Prettier PASS; TS/TSX slice ESLint and Prettier PASS; governance 4 checks all PASS"
+  ],
+  "unverified_items": [
+    "Physical PostgreSQL migrations 0052/0053/0054 and physical two-session first-write interleave without TEST_DATABASE_URL (marked UNVERIFIED, skipped 1 in unit harness)",
+    "Multi-browser real user E2E walkthroughs against live Dex OIDC and live integration backend",
+    "Formal clinical review and signing of clinic.p0.tcm-core and clinic.p0.cross-check rule packs",
+    "Self-acceptance, merge to main, push to origin, or production deployment"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0234-independent-rereview-6922.md",
+      "integrity_sha256": "547cf3e7ba8a5f6eb6a4eb770ae7111341a10e625a61b2e107462cabeeac56f1"
+    }
+  ],
+  "integrity_sha256": "9aea5b4ba2c278425a48e13b5683134e790c664b801c3d5cc471f3fbd24d8bd7"
+}

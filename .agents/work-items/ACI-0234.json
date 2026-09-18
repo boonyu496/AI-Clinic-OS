@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0234",
   "title": "Phase 4 WP-4.1 诊所医学类型软件切片",
   "construction_phase": "SAFETY",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -72,5 +72,13 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0234.json",
     "integrity_sha256": "9ae9426a213fee9353b1cea4afbe185bb54005ccb02b9315734c89f77c0f75f9"
   },
-  "integrity_sha256": "5404d897b660391456fd67e3cbe90a26918193c7408cee4c81ada52632197c3a"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0234-independent-review.json",
+    "integrity_sha256": "9aea5b4ba2c278425a48e13b5683134e790c664b801c3d5cc471f3fbd24d8bd7"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0234-owner-final-acceptance.json",
+    "integrity_sha256": "f91cc72103c330dfed030dacd8e7260ff0e510371a7c65b0c70c0d2f448b5c66"
+  },
+  "integrity_sha256": "54d4200675060c4a27b7b4401be7f6284bb23bf731c8ed5ae422d2458d114dfa"
 }

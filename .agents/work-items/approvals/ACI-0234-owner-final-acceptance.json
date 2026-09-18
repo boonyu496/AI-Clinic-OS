@@ -1,0 +1,13 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "AP-023401",
+  "work_item_id": "ACI-0234",
+  "task_request_id": "TR-0234",
+  "validation_report_id": "VR-023403",
+  "approver_principal": "project_owner@ai-clinic-os",
+  "approval_timestamp": "2026-09-18T12:56:54+08:00",
+  "decision": "ACCEPTED",
+  "approved_candidate_sha": "69226503c95d5105af29221ea7431f531f8bad78",
+  "merge_target_branch": "main",
+  "notes": "Project owner authorized review, acceptance, and gate merge of ACI-0234 (WP-4.1 Clinic Medical Profile Software Slice) via explicit directive."
+}

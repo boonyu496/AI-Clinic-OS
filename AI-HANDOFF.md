@@ -5125,3 +5125,73 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   2. 未获授权前严禁自签、merge、push 或 deploy；
   3. 不要开始 WP-4.2。
 - 建议技能：`handoff`、`governance`、独立复核七步法。
+
+## 2026-09-18 12:20 GMT+8 — antigravity@host — ACI-0234 第三轮独立复核（exact SHA 6922650）
+
+- 执行 AI 身份：`antigravity@host`（独立第三方复核，主体分离，非实施者 `cursor@host`）。
+- 更新时间与状态：2026-09-18 12:20 GMT+8；**AWAITING_VALIDATION**（复核裁决 **PASS**，报告编号 `VR-023403`，转入待人类门禁授权）。证据上限严格为 **`TESTED`**。真实 PostgreSQL 双首写交错 **`UNVERIFIED`**（因缺 `TEST_DATABASE_URL`）。不是 `INTEGRATION-VERIFIED`、不是 `E2E-VERIFIED`、不是 `PRODUCTION-READY`。未合入、未 push、未部署、未启动 WP-4.2。
+- 任务目标：对 ACI-0234 第二轮返修代码 SHA `69226503c95d5105af29221ea7431f531f8bad78`（治理 tip `615004348b2d8b44850bb02fa237252b5f84e4e0`）执行独立七步法与对抗探针复核。
+- 完成结果：
+  1. **P1-1（写意图与未决写门卫）**：迁移 0054 持久预登记，PRIMARY KEY (tenant_id, clinic_id)；OUTCOME_UNKNOWN 后同诊所换键、换类型或换管理员均被 409 拒绝；未知回执插入失败仍保持 IN_PROGRESS 拦截；普通 GET、配置吻合或点击不能解闸；调和仅凭事务/审计证据。
+  2. **P1-2（平台 GET 返回与原键核对）**：平台 GET 返回 `pendingWrite` 与原操作键；页面切 A→B→A 与重载均从服务端恢复锁定；提供“只读核对原键”按钮，展示历史回执并更新当前 profile。
+  3. **P1-3（跨 Scope 请求代次隔离）**：`isCurrentMedicalRequest` 校验 `selectedScopeRef` 与 `loadGeneration`，A 的晚到保存被安全丢弃，绝不污染 B 表单；busy 时切换按钮禁用。
+  4. **P2-4（历史成功回执与当前配置隔离）**：旧键历史成功回执携带 `historical=true` 与 `currentProfile`，页面正确提示历史回执状态并不污染当前配置。
+  5. **P2-5（清单与格式门禁）**：`changed_paths` 22 项完全吻合，包含 `docs/governance/NEXT-TASK-ROADMAP.md`；ADR-036 Markdown Prettier PASS；TS 切片 ESLint/Prettier PASS；tip 处治理四检全 PASS。
+  6. **复核裁决**：签发独立复核报告 `.agents/work-items/validation-reports/ACI-0234-independent-rereview-6922.md`（报告 ID `VR-023403`，裁决 PASS）及机器可读 JSON `ACI-0234-independent-review.json`。
+- 变更文件：仅复核报告 `ACI-0234-independent-rereview-6922.md`、`ACI-0234-independent-review.json`、`AI-HANDOFF.md`、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`；候选业务代码未作任何修改。独立探针在临时副本执行后已物理删除。
+- 实际执行的检查及结果：
+  - Integration 定向 11 文件 / 78 PASS / 1 skipped（PostgreSQL 物理交错 skipped）；
+  - doctor-web 定向 5 文件 / 53 PASS；
+  - 核心事务测试 `encounter-note-repository.test.ts` 20 PASS；
+  - 双端 `tsc --noEmit` PASS；
+  - 切片 TS/TSX ESLint 与 Prettier PASS；ADR-036 Markdown Prettier PASS；
+  - 治理 tip 处四检（check-governance, check-work-items, check-handoffs, check-sensitive-logs）全 PASS；
+  - 5 项独立对抗负例探针（后端 3 项、前端 2 项）全部 PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 正式 Condition 仍归属 Medplum/FHIR；
+  - 诊所医学类型配置、回执与未决写入意图归属 Integration 工作层；
+  - 未决写闸按 (tenant_id, clinic_id) 锁定，拒绝任何非法写绕过；
+  - UI 隐藏依然不是授权，GET 绝不解闸；
+  - 处方模式、知识域、诊断编码与安全规则包由类型严格派生，中药包未会签不写入。
+- 阻塞或剩余风险：
+  - 物理 PostgreSQL 双首写交错与真实迁移仍为 `UNVERIFIED`（缺少 TEST_DATABASE_URL 环境）；
+  - 浏览器多 Tab 真实走查与端到端集成未测；
+  - 中药包（TCM core package）与 cross-check 规则包未正式会签授权；
+  - 证据上限严格为 `TESTED`，绝对不可作为 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：
+  1. 等待项目所有者（Human Owner）审查复核报告 `VR-023403` 与候选代码；
+  2. 未获人类门禁明确授权前，严禁自签、严禁合入 main、严禁推送 origin、严禁部署、严禁启动 WP-4.2。
+- 建议技能：`handoff`、`governance`、人类门禁审批。
+
+## 2026-09-18 13:00 GMT+8 — antigravity@host — ACI-0234 人类门禁授权最终验收与合入 main
+
+- 执行 AI 身份：`antigravity@host`（执行合入与治理闭环，非候选实施者 `cursor@host`）。
+- 更新时间与状态：2026-09-18 13:00 GMT+8；**ACCEPTED**。工单 ACI-0234 已由项目所有者明确指令授权（AP-023401），状态流转为 ACCEPTED，并已合入 main。证据上限严格为 **`TESTED`**。真实 PostgreSQL 双首写交错 **`UNVERIFIED`**。不是 `INTEGRATION-VERIFIED`、不是 `E2E-VERIFIED`、不是 `PRODUCTION-READY`。未 push、未部署、未启动 WP-4.2。
+- 任务目标：依据项目所有者明确授权指令（“授权合入”），执行 ACI-0234（WP-4.1 诊所医学类型软件切片）的人类门禁最终验收归档、分支合并与治理闭环。
+- 完成结果：
+  1. 签署人类门禁最终验收审批：`.agents/work-items/approvals/ACI-0234-owner-final-acceptance.json`（编号 `AP-023401`，决定 `ACCEPTED`，批准代码 SHA `69226503c95d5105af29221ea7431f531f8bad78`）。
+  2. 提交独立复核报告：`.agents/work-items/validation-reports/ACI-0234-independent-rereview-6922.md`（`VR-023403`，PASS）与 `ACI-0234-independent-review.json`。
+  3. 更新工单 `.agents/work-items/ACI-0234.json`：状态置为 `ACCEPTED`，记录 `validation_report_ref` 与 `final_acceptance_ref`，重算自哈希 `integrity_sha256`。
+  4. 合并分支：通过 `git merge --no-ff` 将 `candidate/clinic-phase4-wp41` 治理 tip `615004348b2d8b44850bb02fa237252b5f84e4e0` 合入 `main`（合并提交 `d31b82e`）。
+  5. 更新 Task 交接 `.agents/work-items/handoffs/ACI-0234.md` 与索引 `HANDOFF-INDEX.md`，状态流转为 `ACCEPTED`。
+  6. 更新路线图 `docs/governance/NEXT-TASK-ROADMAP.md`：ACI-0234 标记为 ACCEPTED。
+- 实际执行的检查及结果：
+  - `node .agents/scripts/check-governance.mjs`：PASS（agents=13, schemas=5）；
+  - `node .agents/scripts/check-work-items.mjs`：PASS（CONTROLLED_WORK_ITEMS_AND_CI）；
+  - `node .agents/scripts/check-handoffs.mjs`：PASS（tasks=106）；
+  - `node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs`：PASS；
+  - Integration 定向 11 文件 / 78 PASS / 1 skipped；doctor-web 定向 5 文件 / 53 PASS；双端 `tsc --noEmit` PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 正式 Condition 临床事实仍完全由 Medplum/FHIR 保管；
+  - 诊所医学类型、操作回执与写意图由 Integration 运营层管理；
+  - (tenant_id, clinic_id) 意图表阻止并发冲突与未知后换键写；
+  - 未配置诊所保持默认西医 ICD-10，中药核心包未会签保持未钉扎。
+- 阻塞或剩余风险：
+  - 真实 PostgreSQL 物理交错仍为 `UNVERIFIED`；真实 E2E 未测；
+  - 证据上限为 `TESTED`，非生产就绪；
+  - 尚未推送到 GitHub（待所有者批准或在下一个推送周期执行）；
+  - 严禁擅自启动 WP-4.2。
+- 下一步明确动作：
+  1. 按交付路线图看板，下一待认领任务为 ACI-0210（R1 密钥治理）或后续工作包；
+  2. 保持在岗锁 FREE，等待下一轮任务领取。
+- 建议技能：`handoff`、`governance`。
