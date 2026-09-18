@@ -5711,4 +5711,84 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   3. 未经复核通过与所有者签发 AP-023801 前，严禁合入 main 分支。
 - 建议技能：`handoff`、`governance`、独立复核七步法。
 
+## 2026-09-18 23:22 GMT+8 — cursor@host — ACI-0238 独立复核 VR-023801（FAIL / REQUEST_CHANGES）
 
+- 执行 AI 身份：`cursor@host`（非实施者 `antigravity@host`）。
+- 更新时间与状态：2026-09-18 23:22 GMT+8；**FAIL / REQUEST_CHANGES**。被审代码 SHA `cc6270bb9334d558ac0c362c04f6720412653bab`，父提交 `23ed47ea956abdc4bafa166e42b5aa037975a893`。证据上限 mock/simulation。不是 `INTEGRATION-VERIFIED`、不是 `E2E-VERIFIED`、不是 `PRODUCTION-READY`。未合入、未 push、未部署。
+- 任务目标：按独立复核七步法复核 P1-B（ACI-0238）西药说明书结构化解析、医生审核发布与 L4 用法用量绑定。
+- 完成结果：签发 VR-023801。工单保持 `AWAITING_VALIDATION`。一次性返修见 `.agents/work-items/validation-reports/ACI-0238-independent-review.md`。
+- 变更文件：
+  - `.agents/work-items/validation-reports/ACI-0238-independent-review.md`
+  - `.agents/work-items/validation-reports/ACI-0238-independent-review.json`
+  - `.agents/work-items/ACI-0238.json`
+  - `.agents/work-items/handoffs/ACI-0238.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - 候选业务代码未修改
+- 实际执行的检查及结果：
+  - 隔离 `C:\Temp\clinic-aci0238-review-cc6270b`，`HEAD=cc6270bb`，父 `23ed47ea`，`git diff --check` PASS；changed_paths 13/13；
+  - 定向 4 文件 38 PASS；独立探针 6 FAIL / 1 PASS（护士 403）；
+  - 相关回归 16 PASS；全量 Integration 排除探针 192 files / 1291 tests PASS；
+  - `tsc --noEmit` PASS；改动 TS Prettier PASS；`mapDrugInstructionRow` ESLint `any` FAIL。
+- 数据归属/权限/审计/临床安全影响：说明书仍属知识参考层。当前 GET 生效说明书无身份校验；审核成功可在审计失败后保持 APPROVED；可向已 ACTIVE 批次追加说明书；L4 在缺疗程时写入伪造 3 天。不自动签方或发药。
+- 阻塞或剩余风险：P1-1 至 P1-5 失败关闭缺口；物理 Postgres 0059 UNVERIFIED。
+- 下一步明确动作：
+  1. 实施者按 VR-023801 一次性返修并提交新 exact SHA；
+  2. 非实施者对冻结 SHA 再审；
+  3. 未再审 PASS 前禁止 merge / push / deploy；
+  4. 释放在岗锁回 `FREE`。
+- 建议技能：`handoff`、独立复核七步法。
+
+## 2026-09-19 00:05 GMT+8 — antigravity@host — ACI-0238 按 VR-023801 一次性返修完成，冻结新候选 SHA
+
+- 执行 AI 身份：`antigravity@host`（实施者）。
+- 更新时间与状态：2026-09-19 00:05 GMT+8；`TESTED`。工单维持 `AWAITING_VALIDATION`。候选代码 SHA `30c358a55b085ab21123096fe512a3ef789461a7`，直接父提交 `79310c86dadc85ac5ec4e4354d60ddfac5c8b088`。证据上限 mock/simulation。不是 `INTEGRATION-VERIFIED`、不是 `E2E-VERIFIED`、不是 `PRODUCTION-READY`。未合入、未 push、未部署。
+- 任务目标：严格对照 VR-023801 独立复核裁决及一次性返修清单，彻底修复 P1-1 至 P2-6 全部阻断与合规项，建立失败关闭负例测试，更新契约文档与治理工件，冻结新 exact SHA 移交非实施者独立再审。
+- 完成结果：
+  1. **P1-1 修复**：`GET /v1/knowledge/drugs/:drugCode/instruction` 解析调用方主体，鉴权 `KNOWLEDGE_RELEASE_READ`（仅同范围 `DOCTOR + PHYSICIAN`），无主体/护士/平台管理员/跨诊所医生一律 403 拒绝。
+  2. **P1-2 修复**：说明书审核状态变更与成功审计在同一事务中完成；仓储与路由在审计持久化失败时回滚为 `DRAFT`，对外返回 503 `KNOWLEDGE_REVIEW_AUDIT_FAILED`，行保持 `DRAFT`。
+  3. **P1-3 修复**：审核端点与仓储强制绑定 URL `releaseId`（`instruction.releaseId === releaseId`，未命中报 404）；严格限制仅草稿可审（非草稿报 409 `KNOWLEDGE_DRUG_INSTRUCTION_NOT_DRAFT`）。
+  4. **P1-4 修复**：说明书导入端点强制校验批次状态为 `status === "STAGED" && reviewStatus === "DRAFT"`，已处于 `ACTIVE` 的生效批次禁止追加导入（409 `KNOWLEDGE_RELEASE_NOT_STAGED`）。
+  5. **P1-5 修复**：无生效说明书时生成候选显式标记 `instructionStatus: "NOT_ESTABLISHED"`；说明书缺 `minDurationDays` 时严禁伪造 `"3"` 天疗程；未建立疗程天数的西药候选点选写入处方草稿（`/apply`）端点拒绝写入（409）。
+  6. **P2-6 修复**：导入动作改用 `KNOWLEDGE_RELEASE_REVIEW` 写入鉴权；入参强制要求 UUID `auditId`；说明书审核增加导入者自审隔离拦截（`release.importedBy === principal.id` 报 403）；去除 `any`（定义 `KnowledgeDrugInstructionDbRow` 接口）；`pediatricDosage.allowed` 改为严格布尔比较；`findActiveDrugInstructionSql` 增加 `ORDER BY i.created_at DESC LIMIT 1`；`contentSha256` 真实计算；同步更新 `docs/05, 06, 07, 16` 与 `HANDOFF-INDEX.md`。
+- 变更文件（代码提交 `30c358a`）：
+  - `docs/05-INTEGRATION-CONTRACT.md`
+  - `docs/06-KNOWLEDGE-ARCHITECTURE.md`
+  - `docs/07-AI-CLINICAL-SAFETY.md`
+  - `docs/16-TEST-STRATEGY.md`
+  - `services/integration/src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts`
+  - `services/integration/src/adapters/medication-candidates/synthetic-medication-candidate-proposer.ts`
+  - `services/integration/src/database/knowledge-reference-catalog-repository.test.ts`
+  - `services/integration/src/database/knowledge-reference-catalog-repository.ts`
+  - `services/integration/src/domain/knowledge-drug-instruction.ts`
+  - `services/integration/src/domain/medication-candidates.ts`
+  - `services/integration/src/ports/knowledge-reference-catalog-repository.ts`
+  - `services/integration/src/routes/knowledge-drug-instructions.test.ts`
+  - `services/integration/src/routes/knowledge-drug-instructions.ts`
+  - `services/integration/src/routes/medication-candidates.test.ts`
+  - `services/integration/src/routes/medication-candidates.ts`
+- 实际执行的检查及结果：
+  - 定向负例与正向测试：`knowledge-drug-instructions.test.ts` 11 PASS，`medication-candidates.test.ts` 15 PASS，合计 26 PASS；
+  - 知识域回归测试：5 文件 36 PASS；
+  - 仓储与迁移测试：`knowledge-reference-catalog-repository.test.ts` 9 PASS；
+  - 全量 Integration 测试：192 files passed，1300 tests passed，25 skipped；
+  - 类型检查：`tsc --noEmit` 0 error；
+  - 代码规范：Prettier 检查通过，ESLint 0 warning 0 error；
+  - `git diff --check`：PASS（无多余空白或冲突符号）；
+  - 治理四检：`check-governance.mjs` PASS，`check-work-items.mjs` PASS，`check-handoffs.mjs` PASS (111 tasks)，`check-sensitive-logs.mjs` PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 说明书数据继续属于诊所范围知识参考层（`knowledge_reference_drug_instruction`），不写入 Medplum 患者病历；
+  - 严格保持多租户与诊所隔离 `(tenant_id, clinic_id)`；
+  - 权限控制：说明书审核与生效查询仅限 `DOCTOR + PHYSICIAN`，增加导入者自审隔离与导入写入鉴权；
+  - 审核与审计严格原子化事务，失败关闭为 DRAFT 并报警；
+  - L4 推荐继续遵循辅助性质，无生效说明书或缺疗程时拒绝伪造写入草稿，严禁自动签署或发药。
+- 阻塞或剩余风险：
+  - 本工单属于 HIGH 风险工单，实施者 `antigravity@host` 严禁自我最终验收，必须由非实施者（如 `cursor@host`）基于候选 exact SHA `30c358a55b085ab21123096fe512a3ef789461a7` 执行独立复核 VR-023802；
+  - 物理 Postgres 迁移 0059 与浏览器 E2E 仍为 `UNVERIFIED`；
+  - 证据上限为 `TESTED`，非 `PRODUCTION-READY`。
+- 下一步明确动作：
+  1. 释放 `AI-ONDUTY.md` 在岗锁回 `FREE`；
+  2. 移交非实施者独立复核（建议 `cursor@host`），基于候选 SHA `30c358a55b085ab21123096fe512a3ef789461a7` 开展 VR-023802 独立复核；
+  3. 未经复核通过并由所有者授权前，工单保持 `AWAITING_VALIDATION`，严禁合入 main、push 或部署。
+- 建议技能：`handoff`、独立复核七步法。

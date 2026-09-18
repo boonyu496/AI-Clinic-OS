@@ -60,5 +60,9 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0238.json",
     "integrity_sha256": "0238aa0500000000000000000000000000000000000000000000000000000238"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0238-independent-review.json",
+    "integrity_sha256": "08cc2c2e48a1e566a0bf163a58fdc5c065d806bd4ffdf4eb2f30e31c00a9a09a"
+  },
   "integrity_sha256": "0238aa0400000000000000000000000000000000000000000000000000000238"
 }

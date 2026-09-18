@@ -1,0 +1,104 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-023801",
+  "work_item_id": "ACI-0238",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cc6270bb9334d558ac0c362c04f6720412653bab (parent 23ed47ea956abdc4bafa166e42b5aa037975a893)",
+  "commands": [
+    "clean isolated tree C:/Temp/clinic-aci0238-review-cc6270b, exact SHA cc6270bb, parent 23ed47ea, git diff --check 23ed47ea..HEAD",
+    "corepack pnpm install --frozen-lockfile --offline",
+    "targeted integration tests (4 files, 38 passed) plus independent review probes (6 failed, 1 passed)",
+    "related knowledge-releases and knowledge-review regression (16 passed), tsc --noEmit, prettier, eslint",
+    "full integration tests excluding temporary probe (192 files, 1291 passed)",
+    "governance checks after writing this report",
+    "physical Postgres migration 0059 and browser E2E"
+  ],
+  "results": [
+    {
+      "command": "clean isolated tree C:/Temp/clinic-aci0238-review-cc6270b, exact SHA cc6270bb, parent 23ed47ea, git diff --check 23ed47ea..HEAD",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0238-independent-review.md",
+        "integrity_sha256": "9d7d41800f1f6173b7a12be8b97f4e00a3484a621c3508b8f09cb941294ba27e"
+      }
+    },
+    {
+      "command": "corepack pnpm install --frozen-lockfile --offline",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0238-independent-review.md",
+        "integrity_sha256": "9d7d41800f1f6173b7a12be8b97f4e00a3484a621c3508b8f09cb941294ba27e"
+      }
+    },
+    {
+      "command": "targeted integration tests (4 files, 38 passed) plus independent review probes (6 failed, 1 passed)",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0238-independent-review.md",
+        "integrity_sha256": "9d7d41800f1f6173b7a12be8b97f4e00a3484a621c3508b8f09cb941294ba27e"
+      }
+    },
+    {
+      "command": "related knowledge-releases and knowledge-review regression (16 passed), tsc --noEmit, prettier, eslint",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0238-independent-review.md",
+        "integrity_sha256": "9d7d41800f1f6173b7a12be8b97f4e00a3484a621c3508b8f09cb941294ba27e"
+      }
+    },
+    {
+      "command": "full integration tests excluding temporary probe (192 files, 1291 passed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0238-independent-review.md",
+        "integrity_sha256": "9d7d41800f1f6173b7a12be8b97f4e00a3484a621c3508b8f09cb941294ba27e"
+      }
+    },
+    {
+      "command": "governance checks after writing this report",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0238-independent-review.md",
+        "integrity_sha256": "9d7d41800f1f6173b7a12be8b97f4e00a3484a621c3508b8f09cb941294ba27e"
+      }
+    },
+    {
+      "command": "physical Postgres migration 0059 and browser E2E",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0238-independent-review.md",
+        "integrity_sha256": "9d7d41800f1f6173b7a12be8b97f4e00a3484a621c3508b8f09cb941294ba27e"
+      }
+    }
+  ],
+  "coverage": [
+    "P1-1: GET /v1/knowledge/drugs/:drugCode/instruction unauthenticated 200",
+    "P1-2: persistAudit failure leaves instruction APPROVED",
+    "P1-3: review URL releaseId not bound to instruction.releaseId",
+    "P1-4: import into ACTIVE release returns 201",
+    "P1-5: minDurationDays missing forges durationDays 3; no 出处未建立 marker",
+    "P2-6: READ-as-import, no idempotency, docs unsynced, mapDrugInstructionRow any"
+  ],
+  "unverified_items": [
+    "Physical Postgres migration 0059 apply and findActive SQL on a live database",
+    "Browser Playwright E2E and full-repo pnpm verify",
+    "Production deployment and GitHub push"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0238-independent-review.md",
+      "integrity_sha256": "9d7d41800f1f6173b7a12be8b97f4e00a3484a621c3508b8f09cb941294ba27e"
+    }
+  ],
+  "integrity_sha256": "08cc2c2e48a1e566a0bf163a58fdc5c065d806bd4ffdf4eb2f30e31c00a9a09a"
+}
