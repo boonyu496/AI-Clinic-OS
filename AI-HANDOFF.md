@@ -5654,4 +5654,61 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   3. 释放在岗锁回 `FREE`。
 - 建议技能：`handoff`、`governance`。
 
+## 2026-09-18 23:05 GMT+8 — antigravity@host — ACI-0238 P1-B 实施完成（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-18 23:05 GMT+8；**AWAITING_VALIDATION**。候选分支 `candidate/aci-0238-drug-instruction-review`，候选 SHA `cc6270bb9334d558ac0c362c04f6720412653bab`（基于 `main` merge commit `23ed47ea`）。证据上限 **`TESTED`**。未合入 main、未 push、未部署。
+- 任务目标：按照项目所有者明确批准的方案 A，实现 P1-B 西药说明书结构化解析、医生显式审核发布及 L4 用药候选用法用量绑定。
+- 完成结果：
+  1. 数据库加法迁移 0059 创建 `knowledge_reference_drug_instruction` 表，严格按 `(release_id, tenant_id, clinic_id)` 隔离；
+  2. 建立结构化领域模型 `StructuredDrugInstruction`（方案 A：适应证支持标准文本 + 可选 ICD-10 代码）及严格数据校验器；单次剂量强制正十进制数，单位/途径/频次严格白名单校验；
+  3. 仓储层（Postgres 与 InMemory）实现保存、批次查询、审核状态更新及只读有效说明书；只读查询必须联表检查批次 `ACTIVE + APPROVED` 且说明书 `APPROVED`，草稿绝不泄露；
+  4. 实现完整路由 API：`POST /v1/knowledge/releases/:releaseId/drug-instructions` 导入草稿；`POST /v1/knowledge/releases/:releaseId/drug-instructions/review` 显式审核（严格限定仅 `DOCTOR + PHYSICIAN` 可审核，护士与管理员审核直接 403 拦截）；`GET /v1/knowledge/drugs/:drugCode/instruction` 查询生效说明书；
+  5. 打通 L4 用药推荐：西药候选优先联动 `findActiveDrugInstruction` 注入真实标准成人剂量（doseAmount/doseUnit/route/frequency/durationDays）并绑定说明书出处证据；点选写入处方草稿时严格继承说明书用法用量，告别硬编码。
+- 变更文件：
+  - 候选代码（commit `cc6270b`）：
+    - `services/integration/migrations/0059_knowledge_reference_drug_instruction.sql` [NEW]
+    - `services/integration/src/domain/knowledge-drug-instruction.ts` [NEW]
+    - `services/integration/src/domain/knowledge-drug-instruction.test.ts` [NEW]
+    - `services/integration/src/ports/knowledge-reference-catalog-repository.ts`
+    - `services/integration/src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts`
+    - `services/integration/src/database/knowledge-reference-catalog-repository.ts`
+    - `services/integration/src/database/knowledge-reference-catalog-repository.test.ts`
+    - `services/integration/src/database/migration-numbering.test.ts`
+    - `services/integration/src/routes/knowledge-drug-instructions.ts` [NEW]
+    - `services/integration/src/routes/knowledge-drug-instructions.test.ts` [NEW]
+    - `services/integration/src/routes/medication-candidates.ts`
+    - `services/integration/src/routes/medication-candidates.test.ts`
+    - `services/integration/src/app.ts`
+  - 治理工件：
+    - `.agents/work-items/ACI-0238.json`
+    - `.agents/work-items/human-gates/ACI-0238-owner-execution-authorization.json` [NEW]
+    - `.agents/work-items/task-requests/ACI-0238.json` [NEW]
+    - `.agents/work-items/handoffs/ACI-0238.md` [NEW]
+    - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+    - `AI-HANDOFF.md`
+    - `AI-ONDUTY.md`
+- 实际执行的检查及结果：
+  - `pnpm --filter @ai-clinic/integration test`: 192 files / 1291 tests 全部 PASS；
+  - `pnpm test`: 全工作区全量测试全部 PASS；
+  - `pnpm run typecheck`: 4 个 workspace 项目 0 error；
+  - `prettier`: 格式化检查全部通过；
+  - `git diff --check`: 0 异常；
+  - 治理四检：`check-governance.mjs` PASS，`check-work-items.mjs` PASS，`check-handoffs.mjs` PASS (111 tasks)，`check-sensitive-logs.mjs` PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 西药说明书属于知识参考层（`knowledge_reference_drug_instruction`），不写入患者病历，不作为患者记录持久化；
+  - 严格保持多租户与诊所隔离 `(tenant_id, clinic_id)`；
+  - 权限控制：严格限定只有 `DOCTOR + PHYSICIAN` 执业医师可审核说明书；护士、管理员及 AI 严禁审核；
+  - 审核与发布过程完整记录不可篡改的 `KNOWLEDGE_RELEASE_APPROVED` 审计日志；
+  - 只有 `ACTIVE + APPROVED` 的说明书才能被检索和候选引用，未审核草稿对下游严格不可见；
+  - L4 推荐继续遵循辅助性质，候选仅写入处方草稿，不自动签名或发药。
+- 阻塞或剩余风险：
+  - 本工单属于 HIGH 风险工单，实施者 `antigravity@host` 严禁自我最终验收，必须由其他 AI（如 `cursor@host`）基于候选 exact SHA 进行独立复核；
+  - 当前证据上限为 `TESTED`，非 `PRODUCTION-READY`。
+- 下一步明确动作：
+  1. 释放在岗锁回 `FREE`；
+  2. 移交非实施者独立复核（建议 `cursor@host`），基于候选 SHA `cc6270bb9334d558ac0c362c04f6720412653bab` 出具 VR-023801 报告；
+  3. 未经复核通过与所有者签发 AP-023801 前，严禁合入 main 分支。
+- 建议技能：`handoff`、`governance`、独立复核七步法。
+
 

@@ -1,14 +1,14 @@
 # AI On-Duty Lock
 
-- status: ACTIVE
-- principal: antigravity@host
-- claimed_at: 2026-09-18T22:38:00+08:00
-- last_activity_at: 2026-09-18T22:38:00+08:00
-- current_task: ACI-0237 owner final acceptance AP-023701, merge to main, and plan P1-B
-- allowed_paths: .agents/work-items/**, AI-ONDUTY.md, AI-HANDOFF.md, docs/**, services/integration/**
-- initial_sha: b90337557747cc1d36f8dbed536e7a17fcae6e44
+- status: FREE
+- principal: none
+- claimed_at: none
+- last_activity_at: 2026-09-18T23:05:00+08:00
+- current_task: none
+- allowed_paths: none
+- initial_sha: 23ed47ea956abdc4bafa166e42b5aa037975a893
 - takeover_note: none
-- result_pointer: in-progress
-- remaining_risks: High-risk governance and clinical knowledge operations
-- next_action: record AP-023701, accept ACI-0237, merge candidate/aci-0237-safety-current-medication to main, then establish P1-B work item
-- next_claimable_task: none while ACTIVE
+- result_pointer: ACI-0238 AWAITING_VALIDATION, candidate branch candidate/aci-0238-drug-instruction-review, candidate commit cc6270bb9334d558ac0c362c04f6720412653bab
+- remaining_risks: High risk clinical knowledge parsing and review; requires strict independent review on candidate SHA, DOCTOR + PHYSICIAN qualification enforcement, and human gate acceptance before merge
+- next_action: 非实施者独立复核（建议 cursor@host）对 exact candidate SHA cc6270bb9334d558ac0c362c04f6720412653bab 执行隔离取证并签发 VR-023801 报告
+- next_claimable_task: ACI-0238 independent review (VR-023801)

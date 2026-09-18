@@ -1,0 +1,61 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0238a001-1809-4a38-a238-180918144700",
+  "work_item_id": "ACI-0238",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "0238a001-1809-4a38-a238-180918144701",
+  "causation_id": "0238a001-1809-4a38-a238-180918144702",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0238-owner-execution-authorization.json",
+        "integrity_sha256": "0238aa0100000000000000000000000000000000000000000000000000000238",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者批准 P1-B 西药说明书结构化解析与审核发布（执行方案 A）。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0238aa0100000000000000000000000000000000000000000000000000000238"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "document",
+      "uri": "repo://docs/implementation_plan.md",
+      "integrity_sha256": "0238aa0200000000000000000000000000000000000000000000000000000238",
+      "classification": "INTERNAL",
+      "note": "P1-B 实施方案 A"
+    }
+  ],
+  "intent": "P1-B 西药说明书结构化解析与审核发布",
+  "context": {
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "constraints": [
+    "说明书属于知识层，禁止写入患者病历或持久化患者语料",
+    "未经单独授权的第三方厂商版权正文不得入库，仅导入结构化临床字段与出处",
+    "必须经 DOCTOR + PHYSICIAN 人类医生显式审核 APPROVE 与发布 ACTIVE 才能供推荐使用",
+    "未审核或无说明书药品在用药推荐中必须结构化弃答，严禁编造剂量与用法",
+    "不自我最终验收、不 merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "加法迁移 0059 创建 knowledge_reference_drug_instruction 表",
+    "定义 StructuredDrugInstruction 领域模型及 fail-closed 结构校验器（方案 A：标准文本 + 可选 ICD-10 代码）",
+    "仓储实现说明书批量存入、按 release 列出及仅读取 ACTIVE + APPROVED 说明书",
+    "实现医生审核（APPROVE/REJECT）与批次发布流，仅 DOCTOR + PHYSICIAN 有权审核",
+    "L4 medication-candidates 提出候选时优先绑定生效说明书标准用法用量，无说明书时明确出处未建立",
+    "全量单元测试、仓储测试、路由测试、回归测试全绿",
+    "证据上限 TESTED，不是 PRODUCTION-READY"
+  ],
+  "integrity_sha256": "0238aa0300000000000000000000000000000000000000000000000000000238"
+}

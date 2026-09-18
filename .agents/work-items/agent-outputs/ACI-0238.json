@@ -1,0 +1,34 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0238",
+  "implementation_principal": "antigravity@host",
+  "status": "AWAITING_VALIDATION",
+  "candidate_summary": "ACI-0238 P1-B 西药说明书结构化解析与审核发布：加法迁移 0059 建立租户/诊所隔离说明书表；实现严格数据模型（方案 A：适应证支持标准文本加可选 ICD-10 代码）与正十进制剂量/白名单校验器；实现 Postgres 仓储与内存仓储的保存、按批次列出、只读生效（ACTIVE+APPROVED）及审核更新；实现说明书导入草稿、医生（DOCTOR+PHYSICIAN）显式审核及生效说明书查询路由并补充鉴权；联动 L4 medication-candidates，将生效说明书的标准用法用量及出处证据注入候选与处方草稿。全量测试通过，tsc 零错误，治理四检全 PASS。候选 SHA cc6270b，证据等级 TESTED。",
+  "base_sha": "23ed47ea956abdc4bafa166e42b5aa037975a893",
+  "code_sha": "cc6270bb9334d558ac0c362c04f6720412653bab",
+  "changed_paths": [
+    "services/integration/migrations/0059_knowledge_reference_drug_instruction.sql",
+    "services/integration/src/domain/knowledge-drug-instruction.ts",
+    "services/integration/src/domain/knowledge-drug-instruction.test.ts",
+    "services/integration/src/ports/knowledge-reference-catalog-repository.ts",
+    "services/integration/src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts",
+    "services/integration/src/database/knowledge-reference-catalog-repository.ts",
+    "services/integration/src/database/knowledge-reference-catalog-repository.test.ts",
+    "services/integration/src/database/migration-numbering.test.ts",
+    "services/integration/src/routes/knowledge-drug-instructions.ts",
+    "services/integration/src/routes/knowledge-drug-instructions.test.ts",
+    "services/integration/src/routes/medication-candidates.ts",
+    "services/integration/src/routes/medication-candidates.test.ts",
+    "services/integration/src/app.ts"
+  ],
+  "verification_commands": [
+    "corepack pnpm --filter @ai-clinic/integration test src/domain/knowledge-drug-instruction.test.ts src/database/knowledge-reference-catalog-repository.test.ts src/routes/knowledge-drug-instructions.test.ts src/routes/medication-candidates.test.ts",
+    "corepack pnpm --filter @ai-clinic/integration typecheck",
+    "corepack pnpm --filter @ai-clinic/integration test",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "integrity_sha256": "0238aa0500000000000000000000000000000000000000000000000000000238"
+}

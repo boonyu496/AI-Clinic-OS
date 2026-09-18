@@ -1,0 +1,9 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0238",
+  "gate_kind": "OWNER_EXECUTION_AUTHORIZATION",
+  "issuer": "project_owner@ai-clinic-os",
+  "authorized_at": "2026-09-18T14:47:00Z",
+  "summary": "Owner authorized P1-B western drug instruction structured parsing, doctor review, and publication. Establishes structured drug instruction domain model, migration 0059, review/publish lifecycle, and candidate evidence integration.",
+  "integrity_sha256": "0238aa0100000000000000000000000000000000000000000000000000000238"
+}

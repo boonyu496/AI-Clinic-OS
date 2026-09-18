@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0238",
+  "title": "P1-B 西药说明书结构化解析与审核发布",
+  "construction_phase": "KNOWLEDGE",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "构建西药说明书结构化解析、摄取、医生审核与发布闭环。通过迁移 0059 建立租户/诊所隔离的说明书知识表，支持结构化适应证（方案 A）、禁忌症、用法用量与来源版本存储，经执业医生审核后激活，并打通 L4 用药候选的标准用法用量绑定。",
+  "non_goals": [
+    "不把未授权的完整商业排版正文写入代码仓库",
+    "不把说明书存入患者记录或把患者语料持久化到知识层",
+    "不自动审核或自动激活说明书",
+    "不让非医师（护士/管理员/AI）审核说明书",
+    "不自我最终验收、不 merge、push 或 deploy"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "services/integration/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/16-TEST-STRATEGY.md"
+  ],
+  "forbidden_actions": [
+    "禁止跳过租户与诊所范围隔离",
+    "禁止非医师角色执行说明书审核与发布",
+    "禁止在无生效说明书时向医生推荐伪造剂量",
+    "禁止实施者自我最终验收、merge、push、deploy 或使用真实患者数据"
+  ],
+  "acceptance_criteria": [
+    "加法迁移 0059 创建 knowledge_reference_drug_instruction 表",
+    "定义 StructuredDrugInstruction 领域模型及 fail-closed 结构校验器（方案 A：标准文本 + 可选 ICD-10 代码）",
+    "仓储实现说明书批量存入、按 release 列出及仅读取 ACTIVE + APPROVED 说明书",
+    "实现医生审核（APPROVE/REJECT）与批次发布流，仅 DOCTOR + PHYSICIAN 有权审核",
+    "L4 medication-candidates 提出候选时优先绑定生效说明书标准用法用量，无说明书时明确出处未建立",
+    "全量单元测试、仓储测试、路由测试、回归测试全绿",
+    "证据上限 TESTED，不是 PRODUCTION-READY"
+  ],
+  "safe_default": "FAIL_CLOSED_ABSTAIN",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0238-owner-execution-authorization.json",
+    "integrity_sha256": "0238aa0100000000000000000000000000000000000000000000000000000238"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0238.json",
+    "integrity_sha256": "0238aa0300000000000000000000000000000000000000000000000000000238"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0238.json",
+    "integrity_sha256": "0238aa0500000000000000000000000000000000000000000000000000000238"
+  },
+  "integrity_sha256": "0238aa0400000000000000000000000000000000000000000000000000000238"
+}
