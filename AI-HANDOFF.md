@@ -5067,3 +5067,32 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   2. 未获所有者授权前严禁自签、merge、push 或 deploy；
   3. 不要开始 WP-4.2。
 - 建议技能：`handoff`、`governance`。
+
+## 2026-09-18 11:15 GMT+8 — cursor@host — ACI-0234 独立复核 FAIL 一次性返修冻结
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-18 11:15 GMT+8；**AWAITING_VALIDATION**。工单 ACI-0234 保持该状态。证据上限 `TESTED`。真实 PostgreSQL 首写交错 `UNVERIFIED`（无 TEST_DATABASE_URL）。不是 `INTEGRATION-VERIFIED`、不是 `E2E-VERIFIED`、不是 `PRODUCTION-READY`。未合入、未 push、未部署。
+- 任务目标：按独立复核 FAIL 一次性返修 P0-1、P1-2/3/4、P2-5/6。
+- 完成结果：
+  1. **P0-1**：合成码/`SYN-*` 不得确认；GB/T 正式目录空则 `DIAGNOSIS_CATALOG_UNAVAILABLE`；未把 TCM 改回 ICD-10。
+  2. **P1-2**：TCM-only 生成与伪造 apply 均拒绝 `WESTERN_DRUG`；`TCM_PATENT_RX` 保持未接线。
+  3. **P1-3**：区分审计失败与 `OUTCOME_UNKNOWN`；0053 按原键保存回执；旧键同载荷只读重放。
+  4. **P1-4**：事务内锁定平台目录父行；假 SQL 契约测试覆盖 FOR UPDATE；真库交错未跑。
+  5. **P2-5/6**：平台切换清空并禁用保存；医生端 GET 失败不假装西医 ICD-10；切片 Prettier PASS。
+  6. **冻结 SHA**：代码 `ead19cda00a321e9caa4fdc43975c45480d1cd37`。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0234.json`。
+- 实际执行的检查及结果：
+  - integration 定向 11 文件 / 74 PASS / 1 skipped；
+  - doctor-web 定向 5 文件 / 50 PASS；
+  - 双端 `tsc --noEmit` PASS；切片 Prettier check PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 正式 Condition 仍属 Medplum；配置与回执属 Integration；
+  - 合成夹具不能污染正式诊断；UI 隐藏仍不是授权。
+- 阻塞或剩余风险：
+  - 真实 PostgreSQL 双首写交错 UNVERIFIED；
+  - 浏览器走查与 E2E 未测；中药包未会签。
+- 下一步明确动作：
+  1. 非 cursor@host 对代码 SHA `ead19cda00a321e9caa4fdc43975c45480d1cd37` 再审；
+  2. 未获授权前严禁自签、merge、push 或 deploy；
+  3. 不要开始 WP-4.2。
+- 建议技能：`handoff`、`governance`。

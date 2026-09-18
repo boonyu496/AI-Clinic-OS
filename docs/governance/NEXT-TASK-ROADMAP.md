@@ -68,14 +68,14 @@
 44. ACI-0223 是融合版 V2 登录壳层/管理员/Dex边界还原切片：认证与管理壳层令牌化；已独立复核（VR-022301 PASS）并经所有者验收合入。
 45. ACI-0224 是平台管理员首版纵向切片：平台开通/停用、密钥分配、讯飞/LLM 运行时与管理员 UI；已独立复核（VR-022401 PASS）并经所有者验收合入。
 46. ACI-0225 是平台录音部署阻断安全修复切片：音频事务审计、删除/留存重试、AAD、Provider 出站与 legacy 修正；已独立复核（VR-022501 PASS）并经所有者验收合入。
-47. ACI-0231～0233 已独立复核并经所有者验收合入 main。ACI-0234 是 Phase 4 WP-4.1 诊所医学类型软件切片：隔离候选 `candidate/clinic-phase4-wp41`；待非 cursor@host 独立复核。**不是 WP-4.2，不是 PRODUCTION-READY。**
+47. ACI-0231～0233 已独立复核并经所有者验收合入 main。ACI-0234 是 Phase 4 WP-4.1 诊所医学类型软件切片：隔离候选 `candidate/clinic-phase4-wp41`；独立复核 FAIL 后 cursor@host 一次性返修代码 SHA `ead19cda00a321e9caa4fdc43975c45480d1cd37`；待非 cursor@host 再审。**不是 WP-4.2，不是 PRODUCTION-READY。**
 
 
 ## 下一步任务看板
 
 | 顺序 | Task / Gate                       | 当前状态                   | 进入下一步的条件                                                                       |
 | ---: | --------------------------------- | -------------------------- | -------------------------------------------------------------------------------------- |
-|    1 | ACI-0234 WP-4.1 诊所医学类型      | AWAITING_VALIDATION        | 隔离软件切片；派生预设；未配置 ICD-10 横幅；待非 cursor@host 复核；禁止自我验收 |
+|    1 | ACI-0234 WP-4.1 诊所医学类型      | AWAITING_VALIDATION        | 返修 SHA `ead19cd`；待非 cursor@host 再审；真库交错 UNVERIFIED；禁止自我验收 |
 |    2 | ACI-0210 R1 密钥治理              | AWAITING_VALIDATION        | D-03 修正 + ADR-031 Proposed；禁止自我验收；代码属 ACI-0211                            |
 |    3 | ACI-0211 R1 密钥运行时            | AWAITING_VALIDATION        | 平台管理员密钥 API + 讯飞 ASR / 可切换大模型；独立复核延后统一复核                     |
 |    4 | ACI-0212 R2 会话与接诊恢复        | AWAITING_VALIDATION        | HttpOnly 会话恢复 + 今日板接诊恢复；平台管理员页面后置；独立复核延后统一复核           |
