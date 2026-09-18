@@ -1203,6 +1203,28 @@ export interface ClinicMedicalProfileView {
   updatedBy: string | null;
 }
 
+export interface ClinicMedicalProfilePendingWrite {
+  status: "IN_PROGRESS" | "OUTCOME_UNKNOWN";
+  idempotencyKey: string;
+  actorId: string;
+  medicineType: ClinicMedicineType;
+  createdAt: string;
+}
+
+export interface ClinicMedicalProfileOperationView {
+  receipt: {
+    idempotencyKey: string;
+    payloadHash: string;
+    status: "SUCCEEDED" | "OUTCOME_UNKNOWN";
+    medicineType: ClinicMedicineType;
+    version: number;
+    createdAt: string;
+  };
+  profile: ClinicMedicalProfileView | null;
+  currentProfile: ClinicMedicalProfileView;
+  historical: boolean;
+}
+
 export async function getClinicMedicalProfile(): Promise<ClinicMedicalProfileView> {
   const response = await apiRequest<{
     data: { profile: ClinicMedicalProfileView };
@@ -1213,13 +1235,22 @@ export async function getClinicMedicalProfile(): Promise<ClinicMedicalProfileVie
 export async function getPlatformClinicMedicalProfile(input: {
   tenantId: string;
   clinicId: string;
-}): Promise<ClinicMedicalProfileView> {
+}): Promise<{
+  profile: ClinicMedicalProfileView;
+  pendingWrite: ClinicMedicalProfilePendingWrite | null;
+}> {
   const response = await apiRequest<{
-    data: { profile: ClinicMedicalProfileView };
+    data: {
+      profile: ClinicMedicalProfileView;
+      pendingWrite: ClinicMedicalProfilePendingWrite | null;
+    };
   }>(
     `/v1/platform-admin/tenants/${encodeURIComponent(input.tenantId)}/clinics/${encodeURIComponent(input.clinicId)}/medical-profile`,
   );
-  return response.data.profile;
+  return {
+    profile: response.data.profile,
+    pendingWrite: response.data.pendingWrite ?? null,
+  };
 }
 
 export async function putPlatformClinicMedicalProfile(input: {
@@ -1228,9 +1259,19 @@ export async function putPlatformClinicMedicalProfile(input: {
   medicineType: ClinicMedicineType;
   expectedVersion: number;
   idempotencyKey: string;
-}): Promise<{ profile: ClinicMedicalProfileView; replayed: boolean }> {
+}): Promise<{
+  profile: ClinicMedicalProfileView;
+  currentProfile?: ClinicMedicalProfileView;
+  replayed: boolean;
+  historical?: boolean;
+}> {
   const response = await apiRequest<{
-    data: { profile: ClinicMedicalProfileView; replayed: boolean };
+    data: {
+      profile: ClinicMedicalProfileView;
+      currentProfile?: ClinicMedicalProfileView;
+      replayed: boolean;
+      historical?: boolean;
+    };
   }>(
     `/v1/platform-admin/tenants/${encodeURIComponent(input.tenantId)}/clinics/${encodeURIComponent(input.clinicId)}/medical-profile`,
     {
@@ -1252,29 +1293,9 @@ export async function getPlatformClinicMedicalProfileOperation(input: {
   tenantId: string;
   clinicId: string;
   idempotencyKey: string;
-}): Promise<{
-  receipt: {
-    idempotencyKey: string;
-    payloadHash: string;
-    status: "SUCCEEDED" | "OUTCOME_UNKNOWN";
-    medicineType: ClinicMedicineType;
-    version: number;
-    createdAt: string;
-  };
-  profile: ClinicMedicalProfileView | null;
-}> {
+}): Promise<ClinicMedicalProfileOperationView> {
   const response = await apiRequest<{
-    data: {
-      receipt: {
-        idempotencyKey: string;
-        payloadHash: string;
-        status: "SUCCEEDED" | "OUTCOME_UNKNOWN";
-        medicineType: ClinicMedicineType;
-        version: number;
-        createdAt: string;
-      };
-      profile: ClinicMedicalProfileView | null;
-    };
+    data: ClinicMedicalProfileOperationView;
   }>(
     `/v1/platform-admin/tenants/${encodeURIComponent(input.tenantId)}/clinics/${encodeURIComponent(input.clinicId)}/medical-profile/operations/${encodeURIComponent(input.idempotencyKey)}`,
   );

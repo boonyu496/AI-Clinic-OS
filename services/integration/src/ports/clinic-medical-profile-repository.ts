@@ -3,6 +3,7 @@ import type {
   ClinicMedicalProfileOperationReceipt,
   ClinicMedicalProfileRecord,
   ClinicMedicalProfileScope,
+  ClinicMedicalProfileWriteIntent,
   ClinicMedicineType,
 } from "../domain/clinic-medical-profile.js";
 
@@ -24,6 +25,23 @@ export class ClinicMedicalProfileOutcomeUnknownError extends Error {
   constructor(message = "clinic medical profile write outcome unknown") {
     super(message);
     this.name = "ClinicMedicalProfileOutcomeUnknownError";
+  }
+}
+
+export class ClinicMedicalProfileWritePendingError extends Error {
+  constructor(
+    message = "clinic medical profile has an unresolved write",
+    readonly intent?: ClinicMedicalProfileWriteIntent,
+  ) {
+    super(message);
+    this.name = "ClinicMedicalProfileWritePendingError";
+  }
+}
+
+export class ClinicMedicalProfileIntentUnavailableError extends Error {
+  constructor(message = "clinic medical profile write intent unavailable") {
+    super(message);
+    this.name = "ClinicMedicalProfileIntentUnavailableError";
   }
 }
 
@@ -54,9 +72,12 @@ export interface ClinicMedicalProfileRepository {
   find(
     scope: ClinicMedicalProfileScope,
   ): Promise<ClinicMedicalProfileRecord | null>;
+  findPendingWrite(
+    scope: ClinicMedicalProfileScope,
+  ): Promise<ClinicMedicalProfileWriteIntent | null>;
   findReceipt(input: {
     scope: ClinicMedicalProfileScope;
-    actorId: string;
+    actorId?: string;
     idempotencyKey: string;
   }): Promise<ClinicMedicalProfileOperationReceipt | null>;
   saveWithAudit(

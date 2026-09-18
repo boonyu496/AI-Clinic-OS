@@ -52,5 +52,6 @@ describe("integration migration numbering", () => {
     expect(names).toContain(
       "0053_clinic_medical_profile_operation_receipt.sql",
     );
+    expect(names).toContain("0054_clinic_medical_profile_write_intent.sql");
   });
 });

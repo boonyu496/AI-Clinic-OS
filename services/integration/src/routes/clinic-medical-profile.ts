@@ -10,6 +10,7 @@ import {
   clinicMedicalProfilePayloadHash,
   clinicMedicalProfileResourceHash,
   clinicMedicineTypes,
+  publicClinicMedicalProfilePendingWrite,
   toClinicMedicalProfileView,
   unconfiguredClinicMedicalProfileView,
   type ClinicMedicalProfileOperationReceipt,
@@ -25,7 +26,9 @@ import {
   ClinicMedicalProfileClinicMissingError,
   ClinicMedicalProfileConflictError,
   ClinicMedicalProfileIdempotencyConflictError,
+  ClinicMedicalProfileIntentUnavailableError,
   ClinicMedicalProfileOutcomeUnknownError,
+  ClinicMedicalProfileWritePendingError,
 } from "../ports/clinic-medical-profile-repository.js";
 import type { PlatformClinicRegistry } from "../ports/platform-clinic-registry.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
@@ -151,6 +154,25 @@ function mapWriteError(error: unknown): AppError {
       true,
     );
   }
+  if (error instanceof ClinicMedicalProfileWritePendingError) {
+    const originalKey = error.intent?.idempotencyKey;
+    return new AppError(
+      409,
+      "CLINIC_MEDICAL_PROFILE_WRITE_PENDING",
+      originalKey
+        ? `该诊所有未决医学类型写入（原操作键 ${originalKey}）。确认前不能换新键或其他管理员写入。`
+        : "该诊所有未决医学类型写入。确认前不能换新键或其他管理员写入。",
+      true,
+    );
+  }
+  if (error instanceof ClinicMedicalProfileIntentUnavailableError) {
+    return new AppError(
+      503,
+      "CLINIC_MEDICAL_PROFILE_INTENT_UNAVAILABLE",
+      "无法预登记诊所医学类型写入意图，未尝试保存配置。",
+      true,
+    );
+  }
   if (error instanceof ClinicMedicalProfileAuditWriteError) {
     return new AppError(
       503,
@@ -260,12 +282,20 @@ export function registerClinicMedicalProfileRoutes(
         ...platformGuard,
       });
       const params = platformClinicParamsSchema.parse(request.params);
+      const pendingWrite = options.clinicMedicalProfileRepository
+        ? publicClinicMedicalProfilePendingWrite(
+            await options.clinicMedicalProfileRepository.findPendingWrite(
+              params,
+            ),
+          )
+        : null;
       return {
         data: {
           profile: await readView(
             options.clinicMedicalProfileRepository,
             params,
           ),
+          pendingWrite,
         },
         correlationId: request.id,
       };
@@ -275,7 +305,7 @@ export function registerClinicMedicalProfileRoutes(
   app.get(
     "/v1/platform-admin/tenants/:tenantId/clinics/:clinicId/medical-profile/operations/:idempotencyKey",
     async (request) => {
-      const { principal } = await authorizePlatformRequest(request, options, {
+      await authorizePlatformRequest(request, options, {
         action: authorizationActionIds.CLINIC_MEDICAL_PROFILE_MANAGE,
         ...platformGuard,
       });
@@ -291,7 +321,6 @@ export function registerClinicMedicalProfileRoutes(
       );
       const receipt = await repository.findReceipt({
         scope: { tenantId: params.tenantId, clinicId: params.clinicId },
-        actorId: principal.id,
         idempotencyKey: params.idempotencyKey,
       });
       if (!receipt) {
@@ -314,6 +343,8 @@ export function registerClinicMedicalProfileRoutes(
           },
           profile:
             receipt.status === "SUCCEEDED" ? viewFromReceipt(receipt) : null,
+          currentProfile: await readView(repository, params),
+          historical: receipt.status === "SUCCEEDED",
         },
         correlationId: request.id,
       };
@@ -341,6 +372,27 @@ export function registerClinicMedicalProfileRoutes(
         "平台诊所目录尚未配置，不能写入医学类型。",
       );
       const payloadHash = clinicMedicalProfilePayloadHash(body.medicineType);
+      const pendingWrite = await repository.findPendingWrite(params);
+      if (
+        pendingWrite &&
+        (pendingWrite.actorId !== principal.id ||
+          pendingWrite.idempotencyKey !== key)
+      ) {
+        throw mapWriteError(
+          new ClinicMedicalProfileWritePendingError(
+            "clinic medical profile has an unresolved write",
+            pendingWrite,
+          ),
+        );
+      }
+      if (pendingWrite && pendingWrite.payloadHash !== payloadHash) {
+        throw new AppError(
+          409,
+          "CLINIC_MEDICAL_PROFILE_IDEMPOTENCY_CONFLICT",
+          "同一幂等键不能改为另一种医学类型。",
+          false,
+        );
+      }
       const existingReceipt = await repository.findReceipt({
         scope: params,
         actorId: principal.id,
@@ -366,10 +418,20 @@ export function registerClinicMedicalProfileRoutes(
         return {
           data: {
             profile: viewFromReceipt(existingReceipt),
+            currentProfile: await readView(repository, params),
             replayed: true,
+            historical: true,
           },
           correlationId: request.id,
         };
+      }
+      if (pendingWrite) {
+        throw new AppError(
+          503,
+          "CLINIC_MEDICAL_PROFILE_OUTCOME_UNKNOWN",
+          "诊所医学类型写入结果无法确认。不得把它记成审计失败或配置未落库。请用原幂等键核对回执，确认前不要改类型或换新键。",
+          true,
+        );
       }
       const existing = await repository.find(params);
       const clinic = await registry.find(params);
@@ -403,7 +465,12 @@ export function registerClinicMedicalProfileRoutes(
           },
         });
         return {
-          data: { profile: toClinicMedicalProfileView(saved), replayed: false },
+          data: {
+            profile: toClinicMedicalProfileView(saved),
+            currentProfile: toClinicMedicalProfileView(saved),
+            replayed: false,
+            historical: false,
+          },
           correlationId: request.id,
         };
       } catch (error) {

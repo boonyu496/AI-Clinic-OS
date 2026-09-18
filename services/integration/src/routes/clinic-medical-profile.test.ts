@@ -12,10 +12,12 @@ const headers = {
   "x-correlation-id": "clinic-medical-profile-1",
 };
 
-function platformAdminPrincipal(): AuthenticatedPrincipal {
+function platformAdminPrincipal(
+  id = "platform-admin-1",
+): AuthenticatedPrincipal {
   const scope = { tenantId: "tenant-a", clinicId: "clinic-a" };
   return {
-    id: "platform-admin-1",
+    id,
     roleAssignments: [{ role: "PLATFORM_ADMIN", ...scope, active: true }],
     clinicMemberships: [{ ...scope, active: true }],
     clinicalQualifications: [],
@@ -281,5 +283,178 @@ describe("clinic medical profile routes", () => {
       },
     });
     expect(response.statusCode).toBe(400);
+  });
+
+  it("rejects a new key or another admin after an unknown clinic-scope write", async () => {
+    const repository = new InMemoryClinicMedicalProfileRepository();
+    repository.persistUnknownWithoutWrite = true;
+    const registry = new InMemoryPlatformClinicRegistry();
+    const app = buildApp({
+      principalResolver: resolverFor(platformAdminPrincipal()),
+      clinicMedicalProfileRepository: repository,
+      platformClinicRegistry: registry,
+    });
+    apps.push(app);
+    await provisionClinic(app);
+    const unknown = await app.inject({
+      method: "PUT",
+      url: "/v1/platform-admin/tenants/tenant-a/clinics/clinic-a/medical-profile",
+      headers: { ...headers, "idempotency-key": "assign-unknown-original" },
+      payload: { medicineType: "WESTERN", expectedVersion: 0 },
+    });
+    expect(unknown.statusCode).toBe(503);
+    const loaded = await app.inject({
+      method: "GET",
+      url: "/v1/platform-admin/tenants/tenant-a/clinics/clinic-a/medical-profile",
+      headers,
+    });
+    expect(loaded.statusCode).toBe(200);
+    expect(loaded.json().data.pendingWrite).toMatchObject({
+      status: "OUTCOME_UNKNOWN",
+      idempotencyKey: "assign-unknown-original",
+    });
+    expect(loaded.json().data.profile.configured).toBe(false);
+
+    for (const payload of [
+      { medicineType: "TCM", expectedVersion: 0 },
+      { medicineType: "WESTERN", expectedVersion: 0 },
+    ]) {
+      const blocked = await app.inject({
+        method: "PUT",
+        url: "/v1/platform-admin/tenants/tenant-a/clinics/clinic-a/medical-profile",
+        headers: { ...headers, "idempotency-key": "assign-unknown-new" },
+        payload,
+      });
+      expect(blocked.statusCode).toBe(409);
+      expect(blocked.json().error.code).toBe(
+        "CLINIC_MEDICAL_PROFILE_WRITE_PENDING",
+      );
+      expect(blocked.json().error.message).toContain("assign-unknown-original");
+    }
+
+    const otherAdmin = buildApp({
+      principalResolver: resolverFor(
+        platformAdminPrincipal("platform-admin-2"),
+      ),
+      clinicMedicalProfileRepository: repository,
+      platformClinicRegistry: registry,
+    });
+    apps.push(otherAdmin);
+    const otherWrite = await otherAdmin.inject({
+      method: "PUT",
+      url: "/v1/platform-admin/tenants/tenant-a/clinics/clinic-a/medical-profile",
+      headers: { ...headers, "idempotency-key": "other-admin-key" },
+      payload: { medicineType: "WESTERN", expectedVersion: 0 },
+    });
+    expect(otherWrite.statusCode).toBe(409);
+    expect(otherWrite.json().error.code).toBe(
+      "CLINIC_MEDICAL_PROFILE_WRITE_PENDING",
+    );
+    expect(repository.audits).toHaveLength(0);
+    expect(
+      await repository.find({ tenantId: "tenant-a", clinicId: "clinic-a" }),
+    ).toBeNull();
+  });
+
+  it("still blocks a new key when the unknown receipt cannot be saved", async () => {
+    const repository = new InMemoryClinicMedicalProfileRepository();
+    repository.persistUnknownWithoutWrite = true;
+    repository.failRememberUnknown = true;
+    const registry = new InMemoryPlatformClinicRegistry();
+    const first = buildApp({
+      principalResolver: resolverFor(platformAdminPrincipal()),
+      clinicMedicalProfileRepository: repository,
+      platformClinicRegistry: registry,
+    });
+    apps.push(first);
+    await provisionClinic(first);
+    expect(
+      (
+        await first.inject({
+          method: "PUT",
+          url: "/v1/platform-admin/tenants/tenant-a/clinics/clinic-a/medical-profile",
+          headers: { ...headers, "idempotency-key": "assign-unknown-lost" },
+          payload: { medicineType: "WESTERN", expectedVersion: 0 },
+        })
+      ).statusCode,
+    ).toBe(503);
+    const restarted = buildApp({
+      principalResolver: resolverFor(platformAdminPrincipal()),
+      clinicMedicalProfileRepository: repository,
+      platformClinicRegistry: registry,
+    });
+    apps.push(restarted);
+    const blocked = await restarted.inject({
+      method: "PUT",
+      url: "/v1/platform-admin/tenants/tenant-a/clinics/clinic-a/medical-profile",
+      headers: { ...headers, "idempotency-key": "after-restart" },
+      payload: { medicineType: "TCM", expectedVersion: 0 },
+    });
+    expect(blocked.statusCode).toBe(409);
+    expect(blocked.json().error.code).toBe(
+      "CLINIC_MEDICAL_PROFILE_WRITE_PENDING",
+    );
+    const original = await restarted.inject({
+      method: "PUT",
+      url: "/v1/platform-admin/tenants/tenant-a/clinics/clinic-a/medical-profile",
+      headers: { ...headers, "idempotency-key": "assign-unknown-lost" },
+      payload: { medicineType: "WESTERN", expectedVersion: 0 },
+    });
+    expect(original.statusCode).toBe(503);
+    expect(original.json().error.code).toBe(
+      "CLINIC_MEDICAL_PROFILE_OUTCOME_UNKNOWN",
+    );
+    const mismatched = await restarted.inject({
+      method: "PUT",
+      url: "/v1/platform-admin/tenants/tenant-a/clinics/clinic-a/medical-profile",
+      headers: { ...headers, "idempotency-key": "assign-unknown-lost" },
+      payload: { medicineType: "TCM", expectedVersion: 0 },
+    });
+    expect(mismatched.statusCode).toBe(409);
+    expect(mismatched.json().error.code).toBe(
+      "CLINIC_MEDICAL_PROFILE_IDEMPOTENCY_CONFLICT",
+    );
+  });
+
+  it("does not treat a historical success replay as the current profile", async () => {
+    const repository = new InMemoryClinicMedicalProfileRepository();
+    const registry = new InMemoryPlatformClinicRegistry();
+    const app = buildApp({
+      principalResolver: resolverFor(platformAdminPrincipal()),
+      clinicMedicalProfileRepository: repository,
+      platformClinicRegistry: registry,
+    });
+    apps.push(app);
+    await provisionClinic(app);
+    await app.inject({
+      method: "PUT",
+      url: "/v1/platform-admin/tenants/tenant-a/clinics/clinic-a/medical-profile",
+      headers: { ...headers, "idempotency-key": "assign-western-old" },
+      payload: { medicineType: "WESTERN", expectedVersion: 0 },
+    });
+    await app.inject({
+      method: "PUT",
+      url: "/v1/platform-admin/tenants/tenant-a/clinics/clinic-a/medical-profile",
+      headers: { ...headers, "idempotency-key": "assign-tcm-new" },
+      payload: { medicineType: "TCM", expectedVersion: 1 },
+    });
+    const replay = await app.inject({
+      method: "PUT",
+      url: "/v1/platform-admin/tenants/tenant-a/clinics/clinic-a/medical-profile",
+      headers: { ...headers, "idempotency-key": "assign-western-old" },
+      payload: { medicineType: "WESTERN", expectedVersion: 2 },
+    });
+    expect(replay.json().data.historical).toBe(true);
+    expect(replay.json().data.profile.medicineType).toBe("WESTERN");
+    expect(replay.json().data.currentProfile.medicineType).toBe("TCM");
+    expect(replay.json().data.currentProfile.version).toBe(2);
+    const lookup = await app.inject({
+      method: "GET",
+      url: "/v1/platform-admin/tenants/tenant-a/clinics/clinic-a/medical-profile/operations/assign-western-old",
+      headers,
+    });
+    expect(lookup.json().data.historical).toBe(true);
+    expect(lookup.json().data.profile.medicineType).toBe("WESTERN");
+    expect(lookup.json().data.currentProfile.medicineType).toBe("TCM");
   });
 });

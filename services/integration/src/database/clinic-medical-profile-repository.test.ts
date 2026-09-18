@@ -50,15 +50,23 @@ function fakeDatabase(options: {
   existingVersion?: number;
 }): TransactionalSqlExecutor & { statements: string[] } {
   const statements: string[] = [];
+  let transactions = 0;
   const executor: TransactionalSqlExecutor & { statements: string[] } = {
     statements,
-    query: async () => ({ rows: [] }),
+    query: async (text) => {
+      statements.push(text);
+      return { rows: [] };
+    },
     transaction: async (work) => {
+      transactions += 1;
       const trx: SqlExecutor = {
         query: async (text) => {
           statements.push(text);
           if (text.includes("FROM platform_clinic_registry")) {
             return { rows: [{ tenant_id: "tenant-a", clinic_id: "clinic-a" }] };
+          }
+          if (text.includes("clinic_medical_profile_write_intent")) {
+            return { rows: [] };
           }
           if (text.includes("clinic_medical_profile_operation_receipt")) {
             return { rows: [] };
@@ -113,7 +121,7 @@ function fakeDatabase(options: {
         },
       };
       const result = await work(trx);
-      if (options.failCommit) {
+      if (options.failCommit && transactions >= 2) {
         throw new SqlTransactionCommitUnknownError();
       }
       return result;
@@ -136,6 +144,11 @@ describe("Postgres clinic medical profile repository SQL contract", () => {
     });
     expect(database.statements[0]).toContain("platform_clinic_registry");
     expect(database.statements[0]).toContain("FOR UPDATE");
+    expect(
+      database.statements.some((sql) =>
+        sql.includes("INSERT INTO clinic_medical_profile_write_intent"),
+      ),
+    ).toBe(true);
     expect(
       database.statements.some((sql) =>
         sql.includes("INSERT INTO clinic_medical_profile "),

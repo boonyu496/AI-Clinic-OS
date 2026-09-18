@@ -7,9 +7,10 @@ import { InMemoryClinicMedicalProfileRepository } from "./in-memory-clinic-medic
 import {
   ClinicMedicalProfileAuditWriteError,
   ClinicMedicalProfileClinicMissingError,
-  ClinicMedicalProfileConflictError,
   ClinicMedicalProfileIdempotencyConflictError,
+  ClinicMedicalProfileIntentUnavailableError,
   ClinicMedicalProfileOutcomeUnknownError,
+  ClinicMedicalProfileWritePendingError,
 } from "../../ports/clinic-medical-profile-repository.js";
 
 function record(
@@ -153,10 +154,58 @@ describe("in-memory clinic medical profile repository", () => {
         record: record({ version: 2, key: "key-2" }),
         previousVersion: 1,
         audit: audit(record({ version: 2, key: "key-2" })),
+        expectedVersion: 1,
+        clinicExists: true,
+        payloadHash: clinicMedicalProfilePayloadHash("WESTERN"),
+      }),
+    ).rejects.toBeInstanceOf(ClinicMedicalProfileWritePendingError);
+  });
+
+  it("keeps a clinic-scope gate when the unknown receipt insert is swallowed", async () => {
+    const repository = new InMemoryClinicMedicalProfileRepository();
+    repository.persistUnknownWithoutWrite = true;
+    repository.failRememberUnknown = true;
+    await expect(
+      repository.saveWithAudit({
+        record: record(),
+        previousVersion: null,
+        audit: audit(),
         expectedVersion: 0,
         clinicExists: true,
         payloadHash: clinicMedicalProfilePayloadHash("WESTERN"),
       }),
-    ).rejects.toBeInstanceOf(ClinicMedicalProfileConflictError);
+    ).rejects.toBeInstanceOf(ClinicMedicalProfileOutcomeUnknownError);
+    expect(
+      await repository.findPendingWrite({
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+      }),
+    ).toMatchObject({ status: "IN_PROGRESS", idempotencyKey: "key-1" });
+    await expect(
+      repository.saveWithAudit({
+        record: record({ key: "key-2", medicineType: "TCM" }),
+        previousVersion: null,
+        audit: { ...audit(), actorId: "platform-admin-2" },
+        expectedVersion: 0,
+        clinicExists: true,
+        payloadHash: clinicMedicalProfilePayloadHash("TCM"),
+      }),
+    ).rejects.toBeInstanceOf(ClinicMedicalProfileWritePendingError);
+    repository.failIntentInsert = true;
+    const other = new InMemoryClinicMedicalProfileRepository();
+    other.failIntentInsert = true;
+    await expect(
+      other.saveWithAudit({
+        record: record(),
+        previousVersion: null,
+        audit: audit(),
+        expectedVersion: 0,
+        clinicExists: true,
+        payloadHash: clinicMedicalProfilePayloadHash("WESTERN"),
+      }),
+    ).rejects.toBeInstanceOf(ClinicMedicalProfileIntentUnavailableError);
+    expect(
+      await other.find({ tenantId: "tenant-a", clinicId: "clinic-a" }),
+    ).toBeNull();
   });
 });

@@ -403,3 +403,46 @@ export interface ClinicMedicalProfileOperationReceipt {
   resourceHash: string;
   createdAt: string;
 }
+
+export const clinicMedicalProfileWriteIntentStatuses = [
+  "IN_PROGRESS",
+  "OUTCOME_UNKNOWN",
+] as const;
+
+export type ClinicMedicalProfileWriteIntentStatus =
+  (typeof clinicMedicalProfileWriteIntentStatuses)[number];
+
+export interface ClinicMedicalProfileWriteIntent {
+  tenantId: string;
+  clinicId: string;
+  actorId: string;
+  idempotencyKey: string;
+  payloadHash: string;
+  status: ClinicMedicalProfileWriteIntentStatus;
+  medicineType: ClinicMedicineType;
+  expectedVersion: number;
+  correlationId: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export function publicClinicMedicalProfilePendingWrite(
+  intent: ClinicMedicalProfileWriteIntent | null,
+): {
+  status: ClinicMedicalProfileWriteIntentStatus;
+  idempotencyKey: string;
+  actorId: string;
+  medicineType: ClinicMedicineType;
+  createdAt: string;
+} | null {
+  if (!intent) {
+    return null;
+  }
+  return {
+    status: intent.status,
+    idempotencyKey: intent.idempotencyKey,
+    actorId: intent.actorId,
+    medicineType: intent.medicineType,
+    createdAt: intent.createdAt,
+  };
+}
