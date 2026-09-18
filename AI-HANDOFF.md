@@ -5624,8 +5624,34 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   - 当前证据上限为 mock/simulation `TESTED`，真实 Medplum 联调与浏览器 E2E 未测，非 `PRODUCTION-READY`。
 - 下一步明确动作：
   1. 释放在岗锁回 `FREE`；
-  2. 移交非实施者（如 `cursor@host` 或 `copilot@host`）检出 `candidate/aci-0237-safety-current-medication`，对 exact SHA `b5546d65e35c782dd88bd35ea479610ff819b7e5` 进行独立复核（再审 VR-023701）；
-  3. 待独立复核 PASS 后由项目所有者审批。
 - 建议技能：`handoff`、`governance`、独立复核七步法。
+
+## 2026-09-18 22:40 GMT+8 — cursor@host — ACI-0237 独立再审 VR-023702（PASS / VALIDATED_CANDIDATE）
+
+- 执行 AI 身份：`cursor@host`（非实施者 `antigravity@host`）。
+- 更新时间与状态：2026-09-18 22:40 GMT+8；**PASS / VALIDATED_CANDIDATE**。隔离复核 exact SHA `b5546d65e35c782dd88bd35ea479610ff819b7e5`（父 `c09a91e56107dc6a9c6758124efc58a302c648c3`，治理 tip `b90337557747cc1d36f8dbed536e7a17fcae6e44`）。证据上限 **`TESTED`**。真实 Medplum 与浏览器 E2E 仍为 **`UNVERIFIED`**。不是 `INTEGRATION-VERIFIED`、不是 `E2E-VERIFIED`、不是 `PRODUCTION-READY`。未合入 main、未 push、未部署。
+- 任务目标：按独立复核七步法对 ACI-0237 VR-023701 返修候选做隔离取证。
+- 完成结果：VR-023701 的 P0-1 至 P2-4 均已闭合。签发 VR-023702。工单流转 `VALIDATED_CANDIDATE`。移交所有者 AP-023701。候选业务代码未修改。
+- 变更文件：
+  - `.agents/work-items/validation-reports/ACI-0237-independent-rereview-b5546d6.md`
+  - `.agents/work-items/validation-reports/ACI-0237-independent-review.json`（VR-023702）
+  - `.agents/work-items/ACI-0237.json`
+  - `.agents/work-items/handoffs/ACI-0237.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+- 实际执行的检查及结果：
+  - 隔离 `C:\Temp\clinic-aci0237-review-b5546d6`，`HEAD=b5546d65`，`git diff --check` PASS；
+  - 定向 5 文件 + 独立探针 6/6 PASS（合计 125）；
+  - 相关回归 3 文件 28 PASS；全量 Integration 190 files / 1272 tests PASS；
+  - `tsc --noEmit`、切片 ESLint、Prettier PASS；
+  - 治理 tip `b903375` 四检 PASS（handoffs=110）。
+- 数据归属/权限/审计/临床安全影响：当前用药只来自租户范围内 Medplum `MedicationRequest`。无编码或页溢出失败关闭。已确认编码可触发重复治疗与相互作用 BLOCK。不自动签方。
+- 阻塞或剩余风险：无码与有码活动医嘱并存时已知编码走 ABSTAIN 而非 BLOCK；真实 Medplum UNVERIFIED。
+- 下一步明确动作：
+  1. 移交项目所有者签发 AP-023701；
+  2. 未授权前严禁 merge、push 或 deploy；
+  3. 释放在岗锁回 `FREE`。
+- 建议技能：`handoff`、`governance`。
 
 

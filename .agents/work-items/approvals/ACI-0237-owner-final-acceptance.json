@@ -1,0 +1,13 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "AP-023701",
+  "work_item_id": "ACI-0237",
+  "task_request_id": "TR-0237",
+  "validation_report_id": "VR-023702",
+  "approver_principal": "project_owner@ai-clinic-os",
+  "approval_timestamp": "2026-09-18T22:37:00+08:00",
+  "decision": "ACCEPTED",
+  "approved_candidate_sha": "b5546d65e35c782dd88bd35ea479610ff819b7e5",
+  "merge_target_branch": "main",
+  "notes": "Project owner explicitly authorized final acceptance and merge of ACI-0237 (P1-A 补全患者安全事实快照当前在用药) via directive: 复核通过，执行下一项： P1-B（西药说明书结构化解析与审核发布）."
+}

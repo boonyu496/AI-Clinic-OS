@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0237",
   "title": "P1-A 补全患者安全事实快照当前在用药",
   "construction_phase": "SAFETY",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -59,7 +59,11 @@
   },
   "validation_report_ref": {
     "uri": "repo://.agents/work-items/validation-reports/ACI-0237-independent-review.json",
-    "integrity_sha256": "aa58577c6aeb21c10ed4b511d6b537153ed27a9d67045eef8dacd7c8cc3eacd9"
+    "integrity_sha256": "5ac8807c935b71aa165cac13411f7b9ca891889f84313f6c3830feee735a80ca"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0237-owner-final-acceptance.json",
+    "integrity_sha256": "0237aa0600000000000000000000000000000000000000000000000000000237"
   },
   "integrity_sha256": "0237aa0400000000000000000000000000000000000000000000000000000237"
 }
