@@ -5439,4 +5439,30 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   3. 释放在岗锁回 `FREE`。
 - 建议技能：`handoff`、`governance`、独立复核 SOP。
 
+## 2026-09-18 20:22 GMT+8 — antigravity@host — ACI-0236 授权合入 main 闭环（ACCEPTED）
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-18 20:22 GMT+8；**ACCEPTED**。代码 SHA `2cbf6e5cabe46bcb65fe24ad58df86624a5e1000` 已通过 Merge commit `a2270ae80c704b05f95720a4a5b1600f90e8f861` 正式合入 `main`。证据上限 **`TESTED`**。真实 Postgres 0058 物理迁移与持久化仍为 **`UNVERIFIED`**。未 push 到 GitHub，未部署。
+- 任务目标：按项目所有者明确指令「ACI-0236 执行授权合入」，签发最终验收记录 AP-023601，更新工单状态为 ACCEPTED，执行分支合流至 main，并完成主线全量回归与治理校验。
+- 完成结果：
+  1. 办理项目所有者最终验收记录 `.agents/work-items/approvals/ACI-0236-owner-final-acceptance.json`（`AP-023601`，**ACCEPTED**）；
+  2. 工单 `.agents/work-items/ACI-0236.json` 状态正式流转为 `ACCEPTED`，挂接 `final_acceptance_ref` 与 `validation_report_ref`；
+  3. 执行 `git merge --no-ff candidate/knowledge-phase2-wp21-official`，生成合并提交 `a2270ae80c704b05f95720a4a5b1600f90e8f861`；
+  4. 主线回归验证：Python 43 passed；Integration 8 测试文件 62 passed；`tsc --noEmit` 0 错误；治理四检全部 PASS；
+  5. 释放在岗锁回 `FREE`。
+- 数据归属/权限/审计/临床安全影响：
+  - 官方基药公开身份数据保存在 Integration 的知识参考表，绝非 Medplum 的正式患者病历/处方，亦非 ERPNext 库存账；
+  - 导入状态固定 `DRAFT` + `STAGED`，未审核不进推荐，不签方；
+  - 生产规则包仍保持已签署的 `clinic.p0.core` v1；
+  - 仍保持非生产就绪标识，禁止真实诊疗切流。
+- 阻塞或剩余风险：
+  - 无 `TEST_DATABASE_URL` 时真库 0058 物理迁移仍为 UNVERIFIED；
+  - 794 行真实基药全文与真实 NMPA 抓取未入库；
+  - 尚未推送到 GitHub 远程（待所有者批准或下一个推送周期）。
+- 下一步明确动作：
+  1. 保持在岗锁 FREE；
+  2. 等待项目所有者下一步指令，或按路线图认领下一任务（如 ACI-0210 R1 密钥治理）。
+- 建议技能：`handoff`、`governance`。
+
+
 
