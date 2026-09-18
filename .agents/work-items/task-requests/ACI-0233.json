@@ -1,0 +1,135 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0233a031-1709-4a33-a233-170917194000",
+  "work_item_id": "ACI-0233",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "doctor-workspace",
+  "correlation_id": "0233a031-1709-4a33-a233-170917194001",
+  "causation_id": "0233a031-1709-4a33-a233-170917194002",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0233-owner-execution-authorization.json",
+        "integrity_sha256": "780edbb057a557dc2954b6bd53c81a5836ad5a880814fa974f1a1b42634c647f",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者 2026-09-17 指令继续执行 WP-3.3；隔离软件切片，不合入 main、不 push/deploy、不把 L4 标为已通过、不把未会签中药包标生产就绪。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "f6e9eb27888d5ec2ee8f50496a4e9ab890bd1fed478ace708bde66e86182c5b8"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0233-owner-execution-authorization.json",
+      "integrity_sha256": "3e6e8305e50090ea853c843d4f1501ea89a1b7ea5a8380753b44b0660cd6117d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0233-owner-execution-authorization.json",
+      "integrity_sha256": "780edbb057a557dc2954b6bd53c81a5836ad5a880814fa974f1a1b42634c647f",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/implementation_plan.md",
+      "integrity_sha256": "739fb9ebb6b6a69cd1d9a8e9f679702547798a6d8a4f0a5524da70ed850e2399",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
+      "integrity_sha256": "cf989ebb5b12b219db734ed7eacbe2e46338eebba7abec6f60c9527dde3d1e50",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0233-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "按 docs/implementation_plan.md 知识 Phase 3 工作包 3.3，在隔离候选上用 L4 用药候选替换医生工作台硬编码推荐假数据；方剂候选可区分并写入处方草稿；针灸/艾灸展示诚实不可用，不建第二套临床表。",
+  "non_goals": [
+    "不 merge ACI-0231/0232 入 main，不 push、deploy",
+    "不把 L4 候选标为已通过或 PRODUCTION-READY",
+    "不实现 Medplum Procedure 针灸写路径或 clinic.acupuncture_record",
+    "不把未会签 clinic.p0.tcm-core 标为生产钉扎",
+    "不由实施者最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/README.md",
+    "docs/implementation_plan.md",
+    "docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
+    "apps/doctor-web/src/**"
+  ],
+  "forbidden_actions": [
+    "禁止把 L4 候选标为已通过",
+    "禁止创建 MedicationRequest、签方、收费或发药",
+    "禁止新建第二套针灸临床记录表",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://docs/07-AI-CLINICAL-SAFETY.md",
+      "integrity_sha256": "937e1b50cb51be4804f218ffbe5e0bdd7047a73b80d34c84ddcfb798f325352a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
+      "integrity_sha256": "cf989ebb5b12b219db734ed7eacbe2e46338eebba7abec6f60c9527dde3d1e50",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/implementation_plan.md",
+      "integrity_sha256": "739fb9ebb6b6a69cd1d9a8e9f679702547798a6d8a4f0a5524da70ed850e2399",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "隔离候选新 exact SHA",
+    "医生工作台 L4 卡片替换硬编码头孢克肟/蒲地蓝",
+    "方剂候选可区分；针灸诚实不可用卡",
+    "VisitSafetyCheckPanel 渲染真实 summary"
+  ],
+  "acceptance_criteria": [
+    "工作台不再展示硬编码头孢克肟/蒲地蓝推荐",
+    "L4 卡片不出现已通过绿标",
+    "BLOCKED 不可 apply；须显式请求",
+    "TCM_FORMULA 显示方剂且引擎 PASS 不得构成 L4 通过",
+    "安全核验面板不宣称终审通过或伪造库存充足",
+    "针灸卡不提供第二套临床表写路径",
+    "TaskRequest 通过自身 Schema 且引用真实内容哈希"
+  ],
+  "fallback": "L4/知识失败时保持手工开方、签方、收费和发药可用。",
+  "integrity_sha256": "fab82ea05e68e931ee64696ed6433ed941fc3d51e7636d2323462e305ebb3511"
+}

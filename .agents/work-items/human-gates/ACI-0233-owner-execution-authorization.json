@@ -1,0 +1,9 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0233",
+  "gate_kind": "OWNER_EXECUTION_AUTHORIZATION",
+  "issuer": "project_owner@ai-clinic-os",
+  "authorized_at": "2026-09-17T11:37:00Z",
+  "summary": "Owner instructed 继续执行3.3 after ACI-0232 independent review PASS. Isolated WP-3.3 software slice: replace hardcoded AI medication demo with L4 candidate UI. Not merge, push, deploy, 已通过 green badge, unsigned TCM production pin, or acupuncture second clinical table.",
+  "integrity_sha256": "780edbb057a557dc2954b6bd53c81a5836ad5a880814fa974f1a1b42634c647f"
+}

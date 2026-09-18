@@ -170,6 +170,7 @@ export function App({
         onLeaveVisit={() => setVisitWorkspaceOpen(false)}
         onOpenAppointmentBooking={() => setAppointmentBookingOpen(true)}
         onOpenQuickVisit={() => setQuickVisitOpen(true)}
+        onOpenManualPrescription={() => changeRoleNav("L4 安全处方")}
         onResumeVisit={openVisitWorkspace}
         visitWorkspaceOpen={visitWorkspaceOpen}
         {...(activeVisit ? { activeVisit } : {})}

@@ -8,6 +8,7 @@ import { DoctorTodayHome } from "./DoctorTodayHome";
 import { NeedEncounter } from "./NeedEncounter";
 import { PatientDirectoryPage } from "./PatientDirectoryPage";
 import { KnowledgeReviewPanel } from "./KnowledgeReviewPanel";
+import { KnowledgeRetrievalPanel } from "./KnowledgeRetrievalPanel";
 import type { WorkspaceNavItem } from "./workspace-model";
 
 export function DoctorWorkspaceView({
@@ -16,6 +17,7 @@ export function DoctorWorkspaceView({
   onLeaveVisit,
   onOpenQuickVisit,
   onResumeVisit,
+  onOpenManualPrescription,
   operatorLabel,
   visitWorkspaceOpen,
 }: {
@@ -28,6 +30,7 @@ export function DoctorWorkspaceView({
   onOpenAppointmentBooking: () => void;
   onLeaveVisit: () => void;
   onOpenQuickVisit: () => void;
+  onOpenManualPrescription: () => void;
   onResumeVisit: (
     patient: PatientCandidate,
     encounter: EncounterSummary,
@@ -85,6 +88,7 @@ export function DoctorWorkspaceView({
         key={activeVisit.encounter.id}
         onLeaveVisit={onLeaveVisit}
         onOpenQuickVisit={onOpenQuickVisit}
+        onOpenManualPrescription={onOpenManualPrescription}
         {...(operatorLabel ? { operatorLabel } : {})}
       />
     );
@@ -97,6 +101,7 @@ export function DoctorWorkspaceView({
         key={activeVisit.encounter.id}
         onLeaveVisit={onLeaveVisit}
         onOpenQuickVisit={onOpenQuickVisit}
+        onOpenManualPrescription={onOpenManualPrescription}
         {...(operatorLabel ? { operatorLabel } : {})}
       />
     );
@@ -104,6 +109,10 @@ export function DoctorWorkspaceView({
 
   if (activeNav === "知识审核") {
     return <KnowledgeReviewPanel />;
+  }
+
+  if (activeNav === "知识检索") {
+    return <KnowledgeRetrievalPanel />;
   }
 
   if (activeNav === "病历采集") {

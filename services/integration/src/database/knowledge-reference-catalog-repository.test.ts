@@ -469,4 +469,34 @@ describe("PostgresKnowledgeReferenceCatalogRepository", () => {
       }),
     ).rejects.toBeInstanceOf(KnowledgeWriteOutcomeUnknownError);
   });
+
+  it("filters identity-row SQL by APPROVED review_status across catalog tables", async () => {
+    const query = vi.fn().mockResolvedValue({ rows: [] });
+    const repository = new PostgresKnowledgeReferenceCatalogRepository({
+      query,
+      transaction: async (work) => work({ query } as SqlExecutor),
+    });
+    await repository.listIdentityRows({
+      tenantId: "ten_a",
+      clinicId: "cli_a",
+      releaseId: "rel-1",
+      reviewStatus: "APPROVED",
+    });
+    const sql = query.mock.calls.map((call) => String(call[0]));
+    expect(sql).toHaveLength(5);
+    expect(
+      sql.every(
+        (statement) =>
+          statement.includes("review_status") &&
+          statement.includes("AND review_status = $4"),
+      ),
+    ).toBe(true);
+    expect(
+      query.mock.calls.every(
+        (call) =>
+          JSON.stringify(call[1]) ===
+          JSON.stringify(["ten_a", "cli_a", "rel-1", "APPROVED"]),
+      ),
+    ).toBe(true);
+  });
 });

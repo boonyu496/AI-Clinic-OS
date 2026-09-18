@@ -1,0 +1,67 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0233",
+  "title": "用药知识 Phase 3 WP-3.3 前端替换软件切片",
+  "construction_phase": "SAFETY",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "doctor-workspace",
+  "objective": "按 docs/implementation_plan.md 知识 Phase 3 工作包 3.3，在隔离候选上用 L4 用药候选替换硬编码推荐假数据；方剂候选可区分并写入草稿；针灸诚实不可用。不签方、不标已通过。",
+  "non_goals": [
+    "不 merge ACI-0231/0232、不 push、不 deploy",
+    "不把 L4 候选或未会签中药包标为已通过/生产就绪",
+    "不实现针灸 Procedure 写路径或第二套临床表",
+    "不由实施者最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/README.md",
+    "docs/implementation_plan.md",
+    "docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
+    "apps/doctor-web/src/**",
+    "services/integration/src/domain/medication-candidates.test.ts",
+    "services/integration/src/routes/medication-candidates.test.ts",
+    "services/integration/src/routes/prescriptions.test.ts"
+  ],
+  "forbidden_actions": [
+    "禁止把 L4 候选标为已通过",
+    "禁止创建 MedicationRequest、签方、收费或发药",
+    "禁止新建第二套针灸临床记录表",
+    "禁止实施者自签、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "工作台不再展示硬编码头孢克肟/蒲地蓝推荐",
+    "L4 卡片不出现已通过绿标",
+    "BLOCKED 或字段不完整时 UI 与服务端均不可 apply",
+    "工作台不展示虚构慢病/过敏/历史处方；可见处方表与正式草稿同源",
+    "TCM_FORMULA 可区分且不得当作 L4 安全通过",
+    "安全核验面板渲染真实 summary，不伪造库存通过",
+    "针灸卡不提供第二套临床表写路径"
+  ],
+  "safe_default": "MANUAL_WORKFLOW",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0233-owner-execution-authorization.json",
+    "integrity_sha256": "780edbb057a557dc2954b6bd53c81a5836ad5a880814fa974f1a1b42634c647f"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0233.json",
+    "integrity_sha256": "fab82ea05e68e931ee64696ed6433ed941fc3d51e7636d2323462e305ebb3511"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0233.json",
+    "integrity_sha256": "cd1d8f3f2e7f16bfbb200934020b96fd13a9db252e4af6a33ce39488d7c02f32"
+  },
+  "integrity_sha256": "565fe7408066e84486f1f91648dd236eeee4d015286a9ca9894f4d0db0cc2e71"
+}

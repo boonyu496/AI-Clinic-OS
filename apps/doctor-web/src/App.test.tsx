@@ -8,6 +8,7 @@ import {
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { App, DoctorWorkspacePanel } from "./App";
 import { BillingPanel } from "./AppBillingPanel";
+import { resetEncounterDraftWriteGateForTests } from "./api/encounter-draft-write-gate";
 
 function jsonResponse(body: unknown, ok = true): Response {
   return {
@@ -56,6 +57,34 @@ function ignoreDeviceMap(
     }
     if (String(url).includes("/clinical-scribe/")) {
       return Promise.resolve(jsonResponse({ data: { session: null } }));
+    }
+    if (String(url).includes("/v1/knowledge/search")) {
+      return Promise.resolve(
+        jsonResponse({
+          data: {
+            state: "empty",
+            profile: {
+              profileId: "clinic.p0.combined-default.v1",
+              name: "中西医结合诊所默认",
+            },
+            items: [],
+            abstention: {
+              code: "EMPTY_PUBLISHED_KNOWLEDGE",
+              message:
+                "本诊所还没有已审核发布的知识参考。请先完成知识审核，或继续手工病历和开方。",
+            },
+            retrievalMode: "KEYWORD_ONLY",
+            embedding: {
+              available: false,
+              model: null,
+              syntheticTestOnly: false,
+            },
+            isPatientRecord: false,
+            isL4: false,
+            assistanceOnly: true,
+          },
+        }),
+      );
     }
     if (String(url).includes("/v1/knowledge/sources")) {
       return Promise.resolve(
@@ -147,6 +176,34 @@ function ignoreTodayBoard(
         ),
       );
     }
+    if (String(url).includes("/v1/knowledge/search")) {
+      return Promise.resolve(
+        jsonResponse({
+          data: {
+            state: "empty",
+            profile: {
+              profileId: "clinic.p0.combined-default.v1",
+              name: "中西医结合诊所默认",
+            },
+            items: [],
+            abstention: {
+              code: "EMPTY_PUBLISHED_KNOWLEDGE",
+              message:
+                "本诊所还没有已审核发布的知识参考。请先完成知识审核，或继续手工病历和开方。",
+            },
+            retrievalMode: "KEYWORD_ONLY",
+            embedding: {
+              available: false,
+              model: null,
+              syntheticTestOnly: false,
+            },
+            isPatientRecord: false,
+            isL4: false,
+            assistanceOnly: true,
+          },
+        }),
+      );
+    }
     if (String(url).includes("/v1/knowledge/sources")) {
       return Promise.resolve(
         jsonResponse({
@@ -227,6 +284,7 @@ function workspaceAndNoteFetch(workspace: unknown) {
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  resetEncounterDraftWriteGateForTests();
   vi.unstubAllGlobals();
 });
 
@@ -374,6 +432,9 @@ describe("Doctor Web patient slice", () => {
       )
       .mockResolvedValueOnce(
         jsonResponse({ data: { prescription: null, uiCopy: {} } }),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse({ data: { prescription: null, uiCopy: {} } }),
       );
     vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
@@ -396,7 +457,7 @@ describe("Doctor Web patient slice", () => {
       await screen.findByRole("heading", { name: "医生草稿" }),
     ).toBeInTheDocument();
     expect(screen.queryByText("已进入接诊")).not.toBeInTheDocument();
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(10));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(11));
     const confirmationRequest = fetchMock.mock.calls[2];
     expect(confirmationRequest?.[0]).toBe("/api/v1/patients/patient-1/confirm");
     const encounterRequest = fetchMock.mock.calls[3];
@@ -504,6 +565,9 @@ describe("Doctor Web patient slice", () => {
       )
       .mockResolvedValueOnce(
         jsonResponse({ data: { prescription: null, uiCopy: {} } }),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse({ data: { prescription: null, uiCopy: {} } }),
       );
     vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
@@ -528,7 +592,7 @@ describe("Doctor Web patient slice", () => {
     expect(
       screen.queryByRole("dialog", { name: "直接接诊" }),
     ).not.toBeInTheDocument();
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(11));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(12));
     const patientRequest = fetchMock.mock.calls[2];
     expect(patientRequest?.[0]).toBe("/api/v1/patients");
     expect(patientRequest?.[1]).toMatchObject({
@@ -1084,6 +1148,9 @@ describe("Doctor Web patient slice", () => {
         jsonResponse({ data: { prescription: null, uiCopy: {} } }),
       )
       .mockResolvedValueOnce(
+        jsonResponse({ data: { prescription: null, uiCopy: {} } }),
+      )
+      .mockResolvedValueOnce(
         jsonResponse({
           data: {
             note: {
@@ -1134,9 +1201,12 @@ describe("Doctor Web patient slice", () => {
     fireEvent.click(screen.getByRole("button", { name: "保存医生草稿" }));
 
     expect(await screen.findByText(/当前草稿版本：1/)).toBeInTheDocument();
-    const noteRequest = fetchMock.mock.calls[10];
-    expect(noteRequest?.[0]).toBe("/api/v1/encounters/encounter-1/note-draft");
-    expect(noteRequest?.[1]).toMatchObject({
+    const notePuts = fetchMock.mock.calls.filter(
+      (call) =>
+        String(call[0]).includes("/note-draft") && call[1]?.method === "PUT",
+    );
+    expect(notePuts[0]?.[0]).toBe("/api/v1/encounters/encounter-1/note-draft");
+    expect(notePuts[0]?.[1]).toMatchObject({
       method: "PUT",
       headers: expect.objectContaining({
         "Idempotency-Key": expect.stringMatching(/^note-draft-/),
@@ -1149,8 +1219,11 @@ describe("Doctor Web patient slice", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "保存医生草稿" }));
     expect(await screen.findByText(/当前草稿版本：2/)).toBeInTheDocument();
-    const updateRequest = fetchMock.mock.calls[11];
-    expect(updateRequest?.[1]).toMatchObject({
+    const updatePuts = fetchMock.mock.calls.filter(
+      (call) =>
+        String(call[0]).includes("/note-draft") && call[1]?.method === "PUT",
+    );
+    expect(updatePuts[1]?.[1]).toMatchObject({
       body: JSON.stringify({ subjective: "咳嗽明显好转", expectedVersion: 1 }),
     });
     expect(
@@ -3452,6 +3525,7 @@ describe("Today task board", () => {
     });
     vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
 
+    const onOpenManualPrescription = vi.fn();
     render(
       <DoctorWorkspacePanel
         encounter={{
@@ -3460,6 +3534,7 @@ describe("Today task board", () => {
           status: "in-progress",
           startedAt: "2026-08-19T01:00:00.000Z",
         }}
+        onOpenManualPrescription={onOpenManualPrescription}
       />,
     );
 
@@ -3490,8 +3565,18 @@ describe("Today task board", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "前往处方开立" }));
     expect(screen.getByText("当前接诊处方")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "前往药品目录检索" }));
-    expect(screen.getByLabelText("检索本诊所药品目录")).toBeInTheDocument();
+    expect(
+      screen.queryByPlaceholderText(/输入药品拼音首字母/),
+    ).not.toBeInTheDocument();
+    const manualButtons = screen.getAllByRole("button", {
+      name: "前往手工开方（处方签署）",
+    });
+    const manual = manualButtons[0];
+    if (!manual) {
+      throw new Error("missing visible manual prescription entry");
+    }
+    fireEvent.click(manual);
+    expect(onOpenManualPrescription).toHaveBeenCalledTimes(1);
   });
 });
 

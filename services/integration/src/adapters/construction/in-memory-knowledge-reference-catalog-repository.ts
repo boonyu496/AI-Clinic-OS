@@ -17,6 +17,7 @@ import type {
 import type {
   KnowledgeReviewIdentityRow,
   KnowledgeReviewReleaseRecord,
+  KnowledgeReviewStatus,
 } from "../../domain/knowledge-review.js";
 import type { KnowledgeReferenceCatalogRepository } from "../../ports/knowledge-reference-catalog-repository.js";
 
@@ -64,6 +65,28 @@ function toReviewRelease(
     reviewedAt: record.reviewedAt ?? null,
     isPatientRecord: false,
   };
+}
+
+function inIdentityScope(
+  row: {
+    releaseId: string;
+    tenantId: string;
+    clinicId: string;
+    reviewStatus: string;
+  },
+  scope: {
+    tenantId: string;
+    clinicId: string;
+    releaseId: string;
+    reviewStatus?: KnowledgeReviewStatus;
+  },
+): boolean {
+  return (
+    row.releaseId === scope.releaseId &&
+    row.tenantId === scope.tenantId &&
+    row.clinicId === scope.clinicId &&
+    (!scope.reviewStatus || row.reviewStatus === scope.reviewStatus)
+  );
 }
 
 export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeReferenceCatalogRepository {
@@ -226,78 +249,55 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
     tenantId: string;
     clinicId: string;
     releaseId: string;
+    reviewStatus?: KnowledgeReviewStatus;
   }): Promise<KnowledgeReviewIdentityRow[]> {
     const drugs = this.drugs
-      .filter(
-        (row) =>
-          row.releaseId === scope.releaseId &&
-          row.tenantId === scope.tenantId &&
-          row.clinicId === scope.clinicId,
-      )
+      .filter((row) => inIdentityScope(row, scope))
       .map((row) => ({
         kind: "drug" as const,
         code: row.nedlCode ?? row.id,
         displayName: row.genericName,
+        reviewStatus: row.reviewStatus,
       }));
     const herbs = this.herbs
-      .filter(
-        (row) =>
-          row.releaseId === scope.releaseId &&
-          row.tenantId === scope.tenantId &&
-          row.clinicId === scope.clinicId,
-      )
+      .filter((row) => inIdentityScope(row, scope))
       .map((row) => ({
         kind: "herb" as const,
         code: row.nedlCode,
         displayName: row.genericName,
+        reviewStatus: row.reviewStatus,
       }));
     const formulas = this.formulas
-      .filter(
-        (row) =>
-          row.releaseId === scope.releaseId &&
-          row.tenantId === scope.tenantId &&
-          row.clinicId === scope.clinicId,
-      )
+      .filter((row) => inIdentityScope(row, scope))
       .map((row) => ({
         kind: "formula" as const,
         code: row.aliases[0] ?? row.formulaCode,
         displayName: row.formulaName,
+        reviewStatus: row.reviewStatus,
       }));
     const classics = this.classicTexts
-      .filter(
-        (row) =>
-          row.releaseId === scope.releaseId &&
-          row.tenantId === scope.tenantId &&
-          row.clinicId === scope.clinicId,
-      )
+      .filter((row) => inIdentityScope(row, scope))
       .map((row) => ({
         kind: "classic" as const,
         code: row.textCode,
         displayName: row.bookTitle,
+        reviewStatus: row.reviewStatus,
       }));
     const diagnoses = this.diagnosisCodes
-      .filter(
-        (row) =>
-          row.releaseId === scope.releaseId &&
-          row.tenantId === scope.tenantId &&
-          row.clinicId === scope.clinicId,
-      )
+      .filter((row) => inIdentityScope(row, scope))
       .map((row) => ({
         kind: "diagnosis" as const,
         code: row.code,
         displayName: row.display,
+        reviewStatus: row.reviewStatus,
       }));
     const points = this.acupoints
-      .filter(
-        (row) =>
-          row.releaseId === scope.releaseId &&
-          row.tenantId === scope.tenantId &&
-          row.clinicId === scope.clinicId,
-      )
+      .filter((row) => inIdentityScope(row, scope))
       .map((row) => ({
         kind: "acupoint" as const,
         code: row.code,
         displayName: row.chineseName,
+        reviewStatus: row.reviewStatus,
       }));
     return [
       ...drugs,

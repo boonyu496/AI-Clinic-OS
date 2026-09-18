@@ -3,6 +3,7 @@ import { LocalInventoryStatusProvider } from "./database/local-inventory-status-
 import { PostgresClinicalDrugErpMappingRepository } from "./database/clinical-drug-erp-mapping-repository.js";
 import { PostgresKnowledgeSourceCatalogRepository } from "./database/knowledge-source-catalog-repository.js";
 import { PostgresKnowledgeReferenceCatalogRepository } from "./database/knowledge-reference-catalog-repository.js";
+import { PostgresKnowledgeRetrievalChunkRepository } from "./database/knowledge-retrieval-chunk-repository.js";
 import {
   PostgresEncounterNoteRepository,
   type TransactionalSqlExecutor,
@@ -11,6 +12,7 @@ import { PostgresPrescriptionDraftRepository } from "./database/prescription-dra
 import type { ClinicalDrugErpMappingRepository } from "./ports/clinical-drug-erp-mapping-repository.js";
 import type { KnowledgeSourceCatalogRepository } from "./ports/knowledge-source-catalog-repository.js";
 import type { KnowledgeReferenceCatalogRepository } from "./ports/knowledge-reference-catalog-repository.js";
+import type { KnowledgeRetrievalChunkRepository } from "./ports/knowledge-retrieval-chunk-repository.js";
 import type { DrugCatalogReader } from "./ports/drug-catalog-reader.js";
 import type { InventoryStatusReader } from "./ports/inventory-status-reader.js";
 import type { PrescriptionDraftRepository } from "./ports/prescription-draft-repository.js";
@@ -23,6 +25,7 @@ export interface ClinicalWriteRuntime {
   clinicalDrugErpMappingRepository: ClinicalDrugErpMappingRepository;
   knowledgeSourceCatalogRepository: KnowledgeSourceCatalogRepository;
   knowledgeReferenceCatalogRepository: KnowledgeReferenceCatalogRepository;
+  knowledgeRetrievalChunkRepository: KnowledgeRetrievalChunkRepository;
 }
 
 export function resolveClinicalWriteRuntime(input: {
@@ -45,5 +48,7 @@ export function resolveClinicalWriteRuntime(input: {
       new PostgresKnowledgeSourceCatalogRepository(input.database),
     knowledgeReferenceCatalogRepository:
       new PostgresKnowledgeReferenceCatalogRepository(input.database),
+    knowledgeRetrievalChunkRepository:
+      new PostgresKnowledgeRetrievalChunkRepository(input.database),
   };
 }

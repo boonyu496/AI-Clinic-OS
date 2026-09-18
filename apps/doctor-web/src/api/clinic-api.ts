@@ -1,3 +1,17 @@
+import {
+  beginEncounterDraftWrite,
+  blockedDraftWriteReason,
+  confirmEncounterDraftWriteOutcome,
+  DRAFT_WRITE_OUTCOME_UNKNOWN,
+  draftWritePayloadDigest,
+  encounterDraftWriteCopy,
+  isDefiniteDraftWriteRejection,
+  markEncounterDraftWriteUnverifiable,
+  readMedicationCandidateApplyReceipt,
+  readPrescriptionDraftSaveReceipt,
+  type EncounterDraftWriteKind,
+} from "./encounter-draft-write-gate";
+
 export interface PatientCandidate {
   id: string;
   displayName: string;
@@ -606,6 +620,7 @@ export class ClinicApiError extends Error {
   constructor(
     readonly code: string,
     message: string,
+    readonly status?: number,
   ) {
     super(message);
     this.name = "ClinicApiError";
@@ -627,11 +642,21 @@ async function apiRequest<T>(
       ...authorizationHeader(),
     },
   });
-  const payload = (await response.json()) as T & ApiErrorPayload;
+  let payload: T & ApiErrorPayload;
+  try {
+    payload = (await response.json()) as T & ApiErrorPayload;
+  } catch {
+    throw new ClinicApiError(
+      "REQUEST_FAILED",
+      "响应无法解析。未当作已保存。",
+      response.status,
+    );
+  }
   if (!response.ok) {
     throw new ClinicApiError(
       payload.error?.code ?? "REQUEST_FAILED",
       payload.error?.message ?? "请求未完成，请稍后重试。",
+      response.status,
     );
   }
 
@@ -2758,6 +2783,44 @@ export async function getPrescriptionDraft(encounterId: string): Promise<{
   return response.data;
 }
 
+function occupyEncounterDraftWrite(
+  encounterId: string,
+  operationKey: string,
+  kind: EncounterDraftWriteKind,
+  payloadDigest?: string,
+): void {
+  const blocked = blockedDraftWriteReason(encounterId);
+  if (blocked) {
+    throw new ClinicApiError(DRAFT_WRITE_OUTCOME_UNKNOWN, blocked);
+  }
+  if (
+    !beginEncounterDraftWrite({
+      encounterId,
+      operationKey,
+      kind,
+      ...(payloadDigest ? { payloadDigest } : {}),
+    })
+  ) {
+    throw new ClinicApiError(
+      DRAFT_WRITE_OUTCOME_UNKNOWN,
+      blockedDraftWriteReason(encounterId) ?? encounterDraftWriteCopy.blocked,
+    );
+  }
+}
+
+function settleEncounterDraftWriteFailure(
+  encounterId: string,
+  operationKey: string,
+  kind: EncounterDraftWriteKind,
+  error: unknown,
+): void {
+  if (isDefiniteDraftWriteRejection(error)) {
+    confirmEncounterDraftWriteOutcome(encounterId, operationKey);
+    return;
+  }
+  markEncounterDraftWriteUnverifiable({ encounterId, operationKey, kind });
+}
+
 export async function savePrescriptionDraft(
   encounterId: string,
   lines: PrescriptionLineInput[],
@@ -2767,25 +2830,53 @@ export async function savePrescriptionDraft(
     copiedFrom?: PrescriptionCopiedFrom | null;
   },
 ): Promise<PrescriptionDraft> {
-  const response = await apiRequest<{
-    data: { prescription: PrescriptionDraft };
-  }>(`/v1/encounters/${encodeURIComponent(encounterId)}/prescription-draft`, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-      "Idempotency-Key": idempotencyKey,
-    },
-    body: JSON.stringify({
+  occupyEncounterDraftWrite(
+    encounterId,
+    idempotencyKey,
+    "rx-draft",
+    draftWritePayloadDigest({
       lines,
-      ...(options?.expectedVersion !== undefined
-        ? { expectedVersion: options.expectedVersion }
-        : {}),
-      ...(options && "copiedFrom" in options
-        ? { copiedFrom: options.copiedFrom }
-        : {}),
+      expectedVersion: options?.expectedVersion,
+      copiedFrom: options?.copiedFrom,
     }),
-  });
-  return response.data.prescription;
+  );
+  try {
+    const response = await apiRequest<{
+      data: { prescription: PrescriptionDraft };
+    }>(`/v1/encounters/${encodeURIComponent(encounterId)}/prescription-draft`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify({
+        lines,
+        ...(options?.expectedVersion !== undefined
+          ? { expectedVersion: options.expectedVersion }
+          : {}),
+        ...(options && "copiedFrom" in options
+          ? { copiedFrom: options.copiedFrom }
+          : {}),
+      }),
+    });
+    const parsed = readPrescriptionDraftSaveReceipt(response);
+    if (!parsed.ok) {
+      throw new ClinicApiError(
+        DRAFT_WRITE_OUTCOME_UNKNOWN,
+        `${parsed.reason}。未当作已保存。`,
+      );
+    }
+    confirmEncounterDraftWriteOutcome(encounterId, idempotencyKey);
+    return response.data.prescription;
+  } catch (error) {
+    settleEncounterDraftWriteFailure(
+      encounterId,
+      idempotencyKey,
+      "rx-draft",
+      error,
+    );
+    throw error;
+  }
 }
 
 export async function evaluatePrescriptionDraft(
@@ -3006,6 +3097,7 @@ export interface KnowledgeReviewIdentityRow {
   kind: "drug" | "herb" | "formula" | "classic" | "diagnosis" | "acupoint";
   code: string;
   displayName: string;
+  reviewStatus?: string;
 }
 
 export interface KnowledgeReleaseListView {
@@ -3072,6 +3164,138 @@ export async function publishKnowledgeRelease(
     body: JSON.stringify({ auditId }),
   });
   return response.data.release;
+}
+
+export interface KnowledgeEvidencePackItem {
+  evidenceId: string;
+  chunkId: string;
+  knowledgeDomain: string;
+  sourceType: string;
+  title: string;
+  version: string;
+  displayLabel: string;
+  snippet: string;
+  code: string;
+  identityKind: KnowledgeReviewIdentityRow["kind"];
+  releaseId: string;
+  contentSha256: string;
+  originalSource: string;
+  keywordScore: number;
+  vectorScore: number | null;
+  weightedScore: number;
+  isL4Candidate: false;
+  assistanceOnly: true;
+}
+
+export interface KnowledgeSearchView {
+  state: "ready" | "empty" | "insufficient";
+  profile: { profileId: string; name: string };
+  items: KnowledgeEvidencePackItem[];
+  abstention: { code: string; message: string } | null;
+  retrievalMode: "HYBRID" | "KEYWORD_ONLY";
+  embedding: {
+    available: boolean;
+    model: string | null;
+    syntheticTestOnly: boolean;
+  };
+  isPatientRecord: false;
+  isL4: false;
+  assistanceOnly: true;
+}
+
+export async function searchClinicKnowledge(
+  query: string,
+  options?: { domain?: string; profileId?: string },
+): Promise<KnowledgeSearchView> {
+  const response = await apiRequest<{ data: KnowledgeSearchView }>(
+    "/v1/knowledge/search",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        query,
+        ...(options?.domain ? { domain: options.domain } : {}),
+        ...(options?.profileId ? { profileId: options.profileId } : {}),
+      }),
+    },
+  );
+  return response.data;
+}
+
+export interface MedicationCandidateView {
+  state: "ready" | "abstained" | "degraded";
+  draftOnly: true;
+  formalState: "blocked";
+  isL4: true;
+  assistanceOnly: true;
+  knowledgeDegraded: boolean;
+  abstention: { code: string; message: string } | null;
+  candidates: Array<{
+    candidateId: string;
+    kind: "WESTERN_DRUG" | "TCM_HERB" | "TCM_FORMULA";
+    displayName: string;
+    selectable: boolean;
+    draftOnly: true;
+    formalState: "blocked";
+    safety: { l4Overall: string; l4SafetyPassed: boolean };
+    evidence: Array<{ displayLabel?: string; sourceType?: string }>;
+  }>;
+}
+
+export async function requestMedicationCandidates(
+  encounterId: string,
+): Promise<MedicationCandidateView> {
+  const response = await apiRequest<{ data: MedicationCandidateView }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/medication-candidates`,
+    { method: "POST" },
+  );
+  return response.data;
+}
+
+export async function applyMedicationCandidate(
+  encounterId: string,
+  candidateId: string,
+  idempotencyKey: string,
+): Promise<{
+  signed: false;
+  draftOnly: true;
+  formalState: "blocked";
+  prescription: { id: string; encounterId: string; version: number };
+}> {
+  occupyEncounterDraftWrite(
+    encounterId,
+    idempotencyKey,
+    "l4-apply",
+    draftWritePayloadDigest({ candidateId }),
+  );
+  try {
+    const response = await apiRequest<unknown>(
+      `/v1/encounters/${encodeURIComponent(encounterId)}/medication-candidates/${encodeURIComponent(candidateId)}/apply`,
+      {
+        method: "POST",
+        headers: {
+          "Idempotency-Key": idempotencyKey,
+        },
+      },
+    );
+    const parsed = readMedicationCandidateApplyReceipt(response);
+    if (!parsed.ok) {
+      throw new ClinicApiError(
+        DRAFT_WRITE_OUTCOME_UNKNOWN,
+        `${parsed.reason}。未当作已保存。`,
+      );
+    }
+    confirmEncounterDraftWriteOutcome(encounterId, idempotencyKey);
+    return parsed.value;
+  } catch (error) {
+    settleEncounterDraftWriteFailure(
+      encounterId,
+      idempotencyKey,
+      "l4-apply",
+      error,
+    );
+    throw error;
+  }
 }
 
 export type DisplayFontScale = "standard" | "large" | "extra-large";

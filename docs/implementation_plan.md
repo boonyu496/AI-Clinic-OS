@@ -749,6 +749,7 @@ interface KnowledgeProfile {
     "KB-TCM-CLASSICS": 0.3; // 经典古籍：低权重，体现但不喧宾夺主
     "KB-TCM-SCHOOL": 0.2; // 流派知识：更低权重
     "KB-CLINIC-INTERNAL": 0.8; // 诊所内部知识
+    "KB-SYNTHETIC-TEST": 0.1; // 合成/未核验来源：可检索但不得当官方说明书
   };
 
   // 显示规则
@@ -945,17 +946,23 @@ integrated_clinic:
   - 知识条目 embedding 生成
   - 混合检索（向量 + 关键词 + metadata filter）
   - Knowledge Profile 权重机制
+    （当前软件切片 ACI-0231：诊所范围 ACTIVE+APPROVED 身份行 L0 检索与
+     Evidence Pack；测试用确定性哈希 embedding；0051 JSONB 索引。
+     不是 L4，不是患者向量，不是 OpenSearch/Neo4j）
 
 工作包 3.2：L4 用药候选推荐
-  - 候选推荐 API（需要 ADR 批准 L4 授权）
-  - LLM 结构化输出（MedicationCandidate / TCMFormulaCandidate）
-  - Safety Engine 自动评估
-  - 证据追溯链
+  - 候选推荐 API（ADR-035 已接受为软件切片；ACI-0232）
+  - 默认合成确定性提出器；可选 LLM 适配器生产不接线
+  - Safety Engine 先评（西药 clinic.p0.core v1；中药 tcm-core 未会签）
+  - Evidence Pack 溯源；draftOnly；不签方
+    （当前软件切片：显式医师请求、最多 4 条、跨药种无规则包则弃答。
+     不是 PRODUCTION-READY。WP-3.3 替换硬编码推荐卡片，仍不得标已通过）
 
 工作包 3.3：前端替换
-  - 用真实知识检索结果替换硬编码假数据
-  - 中药方剂处方 UI
-  - 针灸/艾灸记录 UI
+  - 用真实 L4 候选替换硬编码假数据（ACI-0233 软件切片）
+  - 中药方剂在 L4 卡中可区分并写入处方草稿；非正式、不签方
+  - 针灸/艾灸记录 UI：诚实不可用卡，正式操作仍属 Medplum Procedure
+    （当前软件切片：不标已通过；不建第二套针灸临床表；不是 PRODUCTION-READY）
 ```
 
 ### Phase 4：诊所差异化与完善（2-4 周）

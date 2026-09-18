@@ -1,0 +1,9 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0233",
+  "approval_kind": "OWNER_EXECUTION_AUTHORIZATION",
+  "issuer": "project_owner@ai-clinic-os",
+  "authorized_at": "2026-09-17T11:37:00Z",
+  "summary": "Owner authorized isolated WP-3.3 frontend replacement software slice. Not merge, push, deploy, production-ready, or marking L4 candidates as passed.",
+  "integrity_sha256": "3e6e8305e50090ea853c843d4f1501ea89a1b7ea5a8380753b44b0660cd6117d"
+}

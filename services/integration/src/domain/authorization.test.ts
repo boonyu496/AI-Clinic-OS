@@ -63,6 +63,7 @@ describe("authorization action catalog", () => {
       "CLINICAL_SCRIBE_READ",
       "CLINICAL_SCRIBE_CONTROL",
       "PRESCRIPTION_SAFETY_EVALUATE",
+      "MEDICATION_CANDIDATE_REQUEST",
       "PRESCRIPTION_DRAFT_READ",
       "PRESCRIPTION_DRAFT_WRITE",
       "PRESCRIPTION_DRAFT_DECLINE",
@@ -75,6 +76,8 @@ describe("authorization action catalog", () => {
       "KNOWLEDGE_RELEASE_READ",
       "KNOWLEDGE_RELEASE_REVIEW",
       "KNOWLEDGE_RELEASE_PUBLISH",
+      "KNOWLEDGE_RETRIEVAL_READ",
+      "KNOWLEDGE_RETRIEVAL_INDEX",
       "DRUG_CATALOG_READ",
       "CLINICAL_DRUG_ERP_MAPPING_READ",
       "CLINICAL_DRUG_ERP_MAPPING_WRITE",
@@ -188,6 +191,11 @@ describe("authorization action catalog", () => {
       allowedRoles: ["DOCTOR"],
       requiredQualification: "PHYSICIAN",
     });
+    expect(authorizationActionCatalog.MEDICATION_CANDIDATE_REQUEST).toEqual({
+      resourceKind: "PRESCRIPTION_SAFETY",
+      allowedRoles: ["DOCTOR"],
+      requiredQualification: "PHYSICIAN",
+    });
     expect(authorizationActionCatalog.PRESCRIPTION_DRAFT_WRITE).toEqual({
       resourceKind: "PRESCRIPTION",
       allowedRoles: ["DOCTOR", "NURSE"],
@@ -224,6 +232,11 @@ describe("authorization action catalog", () => {
       requiredQualification: null,
     });
     expect(authorizationActionCatalog.KNOWLEDGE_RELEASE_REVIEW).toEqual({
+      resourceKind: "KNOWLEDGE_REFERENCE",
+      allowedRoles: ["DOCTOR"],
+      requiredQualification: "PHYSICIAN",
+    });
+    expect(authorizationActionCatalog.KNOWLEDGE_RETRIEVAL_READ).toEqual({
       resourceKind: "KNOWLEDGE_REFERENCE",
       allowedRoles: ["DOCTOR"],
       requiredQualification: "PHYSICIAN",
@@ -704,6 +717,70 @@ describe("evaluateAuthorization", () => {
         resourceScope: scope,
       }),
     ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+  });
+
+  it("allows only a qualified doctor to request L4 medication candidates", () => {
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal(),
+        action: "MEDICATION_CANDIDATE_REQUEST",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({
+          roleAssignments: [{ role: "NURSE", ...scope, active: true }],
+          clinicalQualifications: [
+            { type: "REGISTERED_NURSE", ...scope, active: true },
+          ],
+        }),
+        action: "MEDICATION_CANDIDATE_REQUEST",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({ clinicalQualifications: [] }),
+        action: "MEDICATION_CANDIDATE_REQUEST",
+        resourceScope: scope,
+      }),
+    ).toEqual({
+      outcome: "DENY",
+      reason: "CLINICAL_QUALIFICATION_REQUIRED",
+    });
+  });
+
+  it("allows only a qualified doctor to search clinic knowledge retrieval", () => {
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal(),
+        action: "KNOWLEDGE_RETRIEVAL_READ",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({
+          roleAssignments: [{ role: "NURSE", ...scope, active: true }],
+          clinicalQualifications: [
+            { type: "REGISTERED_NURSE", ...scope, active: true },
+          ],
+        }),
+        action: "KNOWLEDGE_RETRIEVAL_READ",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "DENY", reason: "ROLE_ASSIGNMENT_REQUIRED" });
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal({ clinicalQualifications: [] }),
+        action: "KNOWLEDGE_RETRIEVAL_INDEX",
+        resourceScope: scope,
+      }),
+    ).toEqual({
+      outcome: "DENY",
+      reason: "CLINICAL_QUALIFICATION_REQUIRED",
+    });
   });
 
   it("allows only a qualified doctor to review or publish clinic knowledge releases", () => {

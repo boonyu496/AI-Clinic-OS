@@ -1,0 +1,535 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { InMemoryKnowledgeReferenceCatalogRepository } from "../adapters/construction/in-memory-knowledge-reference-catalog-repository.js";
+import { InMemoryMedicationCandidateAuditRepository } from "../adapters/medication-candidates/in-memory-medication-candidate-audit-repository.js";
+import { InMemoryMedicationCandidateRunRepository } from "../adapters/medication-candidates/in-memory-medication-candidate-run-repository.js";
+import { SyntheticMedicationCandidateProposer } from "../adapters/medication-candidates/synthetic-medication-candidate-proposer.js";
+import { createClinicP0CoreRulePack } from "../adapters/safety/clinic-p0-core-rule-pack.js";
+import { buildApp } from "../app.js";
+import type { AuthenticatedPrincipal } from "../domain/authorization.js";
+import type { ConditionDto } from "../domain/clinical-history.js";
+import type { AllergyDto } from "../domain/clinical-records.js";
+import type { DrugCatalogItem } from "../domain/drug-catalog.js";
+import type { ProposedMedicationCandidate } from "../domain/medication-candidates.js";
+import { prescriptionUiCopy } from "../domain/prescription.js";
+import type { ClinicalGateway } from "../ports/clinical-gateway.js";
+import type { ClinicalRecordGateway } from "../ports/clinical-record-gateway.js";
+import type { DrugCatalogReader } from "../ports/drug-catalog-reader.js";
+import type { MedicationCandidateProposer } from "../ports/medication-candidate-proposer.js";
+import type { PrescriptionDraftRepository } from "../ports/prescription-draft-repository.js";
+import type { PrincipalResolver } from "../ports/principal-resolver.js";
+import type { SafetyRulePackProvider } from "../ports/safety-rule-pack-provider.js";
+
+const apps: ReturnType<typeof buildApp>[] = [];
+const headers = {
+  "x-tenant-id": "tenant-a",
+  "x-clinic-id": "clinic-a",
+  "x-correlation-id": "l4-cand-1",
+};
+const CATALOG_ID = "8faa5868-e2ad-4e1a-95b9-85c6f4e0c101";
+
+afterEach(async () => {
+  await Promise.all(apps.splice(0).map(async (app) => app.close()));
+});
+
+function principalFor(
+  role: AuthenticatedPrincipal["roleAssignments"][number]["role"],
+): PrincipalResolver {
+  const scope = { tenantId: "tenant-a", clinicId: "clinic-a" };
+  return {
+    resolve: vi.fn().mockResolvedValue({
+      id: `${role.toLowerCase()}-1`,
+      roleAssignments: [{ role, ...scope, active: true }],
+      clinicMemberships: [{ ...scope, active: true }],
+      clinicalQualifications:
+        role === "DOCTOR"
+          ? [{ type: "PHYSICIAN", ...scope, active: true }]
+          : role === "NURSE"
+            ? [{ type: "REGISTERED_NURSE", ...scope, active: true }]
+            : [],
+    }),
+  };
+}
+
+function condition(): ConditionDto {
+  return {
+    id: "cond-1",
+    version: "1",
+    encounterId: "encounter-7",
+    clinicalStatus: "active",
+    verificationStatus: "confirmed",
+    code: [
+      {
+        system: "http://snomed.info/sct",
+        code: "54150009",
+        display: "上呼吸道感染",
+      },
+    ],
+  };
+}
+
+function penicillinAllergy(): AllergyDto {
+  return {
+    id: "allergy-1",
+    version: "1",
+    clinicalStatus: "active",
+    verificationStatus: "confirmed",
+    code: [{ system: "http://snomed.info/sct", code: "PENICILLIN" }],
+    recordedDate: "2026-09-17T00:00:00.000Z",
+    recorderReference: "PractitionerRole/role-1",
+    noKnownAllergy: false,
+  };
+}
+
+function gateway(): ClinicalGateway {
+  return {
+    checkReady: vi.fn().mockResolvedValue(undefined),
+    searchPatientCandidates: vi.fn().mockResolvedValue([]),
+    getPatientCandidate: vi.fn(),
+    registerPatient: vi.fn(),
+    startEncounter: vi.fn(),
+    getEncounter: vi.fn().mockResolvedValue({
+      id: "encounter-7",
+      patientId: "patient-7",
+      status: "in-progress",
+      startedAt: "2026-08-13T00:00:00.000Z",
+    }),
+    getDoctorWorkspace: vi.fn().mockResolvedValue({
+      patient: {
+        id: "patient-7",
+        displayName: "张三",
+        birthDate: "1990-01-15",
+        identityConfirmation: "recorded",
+      },
+      currentEncounter: {
+        id: "encounter-7",
+        patientId: "patient-7",
+        status: "in-progress",
+        startedAt: "2026-08-13T00:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    }),
+    syncFormalMedicationRequest: vi.fn(),
+  };
+}
+
+function records(
+  overrides: Partial<ClinicalRecordGateway> = {},
+): ClinicalRecordGateway {
+  return {
+    assertPatientScope: vi.fn().mockResolvedValue(undefined),
+    assertEncounterScope: vi.fn().mockResolvedValue({ patientId: "patient-7" }),
+    assertCareRelationship: vi.fn().mockResolvedValue(undefined),
+    listVitalSigns: vi.fn().mockResolvedValue([]),
+    readVitalSign: vi.fn(),
+    createVitalSign: vi.fn(),
+    correctVitalSign: vi.fn(),
+    listAllergies: vi.fn().mockResolvedValue([]),
+    listConditions: vi.fn().mockResolvedValue([condition()]),
+    createCondition: vi.fn(),
+    readAllergy: vi.fn(),
+    createAllergy: vi.fn(),
+    verifyAllergy: vi.fn(),
+    correctAllergy: vi.fn(),
+    findVitalSignByIdempotencyReference: vi.fn(),
+    findConditionByIdempotencyReference: vi.fn(),
+    findAllergyByIdempotencyReference: vi.fn(),
+    ...overrides,
+  };
+}
+
+function catalogItem(): DrugCatalogItem {
+  return {
+    id: CATALOG_ID,
+    name: "阿莫西林胶囊",
+    genericName: "阿莫西林",
+    clinicalCode: "AMOXICILLIN",
+    baseStockUnit: "capsule",
+    status: "ACTIVE",
+    sourceSystem: "LOCAL_MVP",
+    createdAt: "2026-09-17T00:00:00.000Z",
+    updatedAt: "2026-09-17T00:00:00.000Z",
+    doseProfile: {
+      strengthAmount: "500",
+      strengthUnit: "mg",
+      dispensingUnit: "capsule",
+    },
+  };
+}
+
+function drugCatalogReader(item = catalogItem()): DrugCatalogReader {
+  return {
+    search: vi.fn().mockResolvedValue([item]),
+    findById: vi.fn().mockResolvedValue(item),
+  };
+}
+
+function safetyProvider(): SafetyRulePackProvider {
+  const pack = createClinicP0CoreRulePack();
+  return { getActivePack: vi.fn().mockResolvedValue(pack) };
+}
+
+function proposerOf(
+  items: ProposedMedicationCandidate[],
+): MedicationCandidateProposer {
+  return {
+    id: "test-proposer",
+    version: "test-proposer",
+    liveLlm: false,
+    propose: vi.fn().mockResolvedValue(items),
+  };
+}
+
+async function appWith(overrides: Parameters<typeof buildApp>[0] = {}) {
+  const app = buildApp({
+    principalResolver: principalFor("DOCTOR"),
+    clinicalGateway: gateway(),
+    clinicalRecordGateway: records(),
+    safetyRulePackProvider: safetyProvider(),
+    knowledgeReferenceCatalogRepository:
+      new InMemoryKnowledgeReferenceCatalogRepository(),
+    medicationCandidateAuditRepository:
+      new InMemoryMedicationCandidateAuditRepository(),
+    medicationCandidateRunRepository:
+      new InMemoryMedicationCandidateRunRepository(),
+    medicationCandidateProposer: new SyntheticMedicationCandidateProposer(),
+    drugCatalogReader: drugCatalogReader(),
+    ...overrides,
+  });
+  apps.push(app);
+  return app;
+}
+
+describe("medication candidate API", () => {
+  it("abstains without a confirmed diagnosis on the current encounter", async () => {
+    const audit = new InMemoryMedicationCandidateAuditRepository();
+    const app = await appWith({
+      clinicalRecordGateway: records({
+        listConditions: vi.fn().mockResolvedValue([]),
+      }),
+      medicationCandidateAuditRepository: audit,
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data.abstention.code).toBe("NO_CONFIRMED_DIAGNOSIS");
+    expect(response.json().data.candidates).toEqual([]);
+    expect(audit.records[0]?.event).toBe("L4_MEDICATION_CANDIDATE_GENERATED");
+  });
+
+  it("denies a nurse", async () => {
+    const app = await appWith({
+      principalResolver: principalFor("NURSE"),
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(response.statusCode).toBe(403);
+    expect(response.json().error.code).toBe(
+      "MEDICATION_CANDIDATE_ACCESS_FORBIDDEN",
+    );
+  });
+
+  it("abstains on mixed western and TCM proposals", async () => {
+    const app = await appWith({
+      medicationCandidateProposer: proposerOf([
+        {
+          candidateId: "l4:west",
+          kind: "WESTERN_DRUG",
+          code: "PARACETAMOL",
+          displayName: "对乙酰氨基酚",
+          evidence: [],
+        },
+        {
+          candidateId: "l4:tcm",
+          kind: "TCM_HERB",
+          code: "gancao",
+          displayName: "甘草",
+          evidence: [],
+        },
+      ]),
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data.abstention.code).toBe(
+      "CROSS_FORMULARY_UNAVAILABLE",
+    );
+    expect(response.json().data.candidates).toEqual([]);
+  });
+
+  it("keeps TCM engine PASS from becoming an L4 safety pass", async () => {
+    const app = await appWith({
+      medicationCandidateProposer: proposerOf([
+        {
+          candidateId: "l4:gancao",
+          kind: "TCM_HERB",
+          code: "gancao",
+          displayName: "甘草",
+          evidence: [],
+        },
+      ]),
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data.candidates[0].safety.l4SafetyPassed).toBe(
+      false,
+    );
+    expect(response.json().data.candidates[0].safety.l4Overall).not.toBe(
+      "PASS",
+    );
+    expect(
+      response.json().data.candidates[0].safety.rulePackProductionPinned,
+    ).toBe(false);
+    expect(response.json().data.candidates[0].draftOnly).toBe(true);
+    expect(response.json().data.candidates[0].formalState).toBe("blocked");
+  });
+
+  it("does not allow applying a BLOCKED candidate and never signs", async () => {
+    const runs = new InMemoryMedicationCandidateRunRepository();
+    const drafts: PrescriptionDraftRepository = {
+      findDraft: vi.fn().mockResolvedValue(undefined),
+      saveDraft: vi.fn(),
+      bindSafety: vi.fn(),
+      signDraft: vi.fn(),
+      declineDraft: vi.fn(),
+    };
+    const app = await appWith({
+      clinicalRecordGateway: records({
+        listAllergies: vi.fn().mockResolvedValue([penicillinAllergy()]),
+      }),
+      medicationCandidateRunRepository: runs,
+      prescriptionDraftRepository: drafts,
+      medicationCandidateProposer: proposerOf([
+        {
+          candidateId: "l4:amox",
+          kind: "WESTERN_DRUG",
+          code: "AMOXICILLIN",
+          displayName: "阿莫西林",
+          catalogItemId: CATALOG_ID,
+          evidence: [],
+          catalogBoundUsage: {
+            doseAmount: "500",
+            doseUnit: "mg",
+            route: "oral",
+            frequency: "tid",
+            durationDays: "7",
+          },
+        },
+      ]),
+    });
+    const generated = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(generated.statusCode).toBe(200);
+    expect(generated.json().data.candidates[0].selectable).toBe(false);
+    expect(generated.json().data.candidates[0].safety.l4Overall).toBe(
+      "BLOCKED",
+    );
+
+    const applied = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates/l4:amox/apply",
+      headers: { ...headers, "idempotency-key": "l4-apply-1" },
+    });
+    expect(applied.statusCode).toBe(409);
+    expect(applied.json().error.code).toBe("MEDICATION_CANDIDATE_BLOCKED");
+    expect(drafts.saveDraft).not.toHaveBeenCalled();
+    expect(drafts.signDraft).not.toHaveBeenCalled();
+  });
+
+  it("rejects a stored selectable+BLOCKED contradiction without writing a draft", async () => {
+    const runs = new InMemoryMedicationCandidateRunRepository();
+    const drafts: PrescriptionDraftRepository = {
+      findDraft: vi.fn().mockResolvedValue(undefined),
+      saveDraft: vi.fn(),
+      bindSafety: vi.fn(),
+      signDraft: vi.fn(),
+      declineDraft: vi.fn(),
+    };
+    await runs.save({
+      runId: "run-contradiction",
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      encounterId: "encounter-7",
+      patientId: "patient-7",
+      createdAt: "2026-09-17T00:00:00.000Z",
+      candidates: [
+        {
+          candidateId: "l4:contradiction",
+          kind: "WESTERN_DRUG",
+          code: "AMOXICILLIN",
+          displayName: "阿莫西林",
+          catalogItemId: CATALOG_ID,
+          evidence: [],
+          safety: {
+            engineVersion: "1",
+            rulePackId: "p0",
+            rulePackVersion: "1",
+            rulePackContentHash: "a".repeat(64),
+            rulePackProductionPinned: false,
+            engineOverall: "BLOCKED",
+            l4Overall: "BLOCKED",
+            l4SafetyPassed: false,
+            findings: [],
+          },
+          selectable: true,
+          draftOnly: true,
+          formalState: "blocked",
+          isL4: true,
+          assistanceOnly: true,
+        },
+      ],
+    });
+    const app = await appWith({
+      medicationCandidateRunRepository: runs,
+      prescriptionDraftRepository: drafts,
+    });
+    const applied = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates/l4:contradiction/apply",
+      headers: { ...headers, "idempotency-key": "l4-apply-contradiction" },
+    });
+    expect(applied.statusCode).toBe(409);
+    expect(applied.json().error.code).toBe("MEDICATION_CANDIDATE_BLOCKED");
+    expect(drafts.saveDraft).not.toHaveBeenCalled();
+    expect(drafts.signDraft).not.toHaveBeenCalled();
+  });
+
+  it("writes a non-blocked western candidate into the prescription draft only", async () => {
+    const runs = new InMemoryMedicationCandidateRunRepository();
+    const saved = {
+      id: "rx-1",
+      encounterId: "encounter-7",
+      patientId: "patient-7",
+      status: "DRAFT_AI_GENERATED",
+      version: 1,
+      authorId: "doctor-1",
+      lines: [],
+      provenance: {
+        sourceType: "AI_GENERATED",
+        authorId: "doctor-1",
+        contentHash: "a".repeat(64),
+        updatedAt: "2026-09-17T00:00:00.000Z",
+      },
+      uiCopy: prescriptionUiCopy,
+      signGate: {
+        allowed: false,
+        code: "SAFETY_EVALUATION_MISSING_OR_STALE",
+        message: "必须先对当前草稿版本完成安全检查。",
+      },
+      updatedAt: "2026-09-17T00:00:00.000Z",
+    };
+    const drafts: PrescriptionDraftRepository = {
+      findDraft: vi.fn().mockResolvedValue(undefined),
+      saveDraft: vi.fn().mockResolvedValue(saved),
+      bindSafety: vi.fn(),
+      signDraft: vi.fn(),
+      declineDraft: vi.fn(),
+    };
+    const app = await appWith({
+      medicationCandidateRunRepository: runs,
+      prescriptionDraftRepository: drafts,
+      medicationCandidateProposer: proposerOf([
+        {
+          candidateId: "l4:para",
+          kind: "WESTERN_DRUG",
+          code: "PARACETAMOL",
+          displayName: "对乙酰氨基酚",
+          catalogItemId: CATALOG_ID,
+          evidence: [],
+          catalogBoundUsage: {
+            doseAmount: "500",
+            doseUnit: "mg",
+            route: "oral",
+            frequency: "tid",
+            durationDays: "3",
+          },
+        },
+      ]),
+      drugCatalogReader: drugCatalogReader({
+        ...catalogItem(),
+        clinicalCode: "PARACETAMOL",
+        name: "对乙酰氨基酚片",
+      }),
+    });
+    const generated = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(generated.statusCode).toBe(200);
+    expect(generated.json().data.candidates[0].selectable).toBe(true);
+    const applied = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates/l4:para/apply",
+      headers: { ...headers, "idempotency-key": "l4-apply-ok" },
+    });
+    expect(applied.statusCode).toBe(200);
+    expect(applied.json().data.signed).toBe(false);
+    expect(applied.json().data.draftOnly).toBe(true);
+    expect(drafts.saveDraft).toHaveBeenCalledTimes(1);
+    expect(drafts.signDraft).not.toHaveBeenCalled();
+    expect(
+      vi.mocked(drafts.saveDraft).mock.calls[0]?.[0].draft.sourceType,
+    ).toBe("AI_GENERATED");
+  });
+
+  it("degrades when knowledge retrieval is unconfigured and does not block the route contract", async () => {
+    const app = await appWith({
+      knowledgeReferenceCatalogRepository: undefined,
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data.knowledgeDegraded).toBe(true);
+    expect(response.json().data.abstention.code).toBe("KNOWLEDGE_UNAVAILABLE");
+  });
+
+  it("fail-closes generation when L4 audit cannot be written", async () => {
+    const app = await appWith({
+      medicationCandidateAuditRepository: {
+        recordGeneration: vi.fn().mockRejectedValue(new Error("audit down")),
+      },
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(response.statusCode).toBe(503);
+    expect(response.json().error.code).toBe(
+      "L4_MEDICATION_CANDIDATE_AUDIT_FAILED",
+    );
+  });
+
+  it("does not wire the optional live LLM proposer from the app entry", () => {
+    const appSource = readFileSync(
+      path.join(path.dirname(fileURLToPath(import.meta.url)), "../app.ts"),
+      "utf8",
+    );
+    expect(appSource).not.toContain(
+      "openai-compatible-medication-candidate-proposer",
+    );
+  });
+});

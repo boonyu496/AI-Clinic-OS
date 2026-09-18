@@ -1,0 +1,9 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0232",
+  "approval_kind": "OWNER_EXECUTION_AUTHORIZATION",
+  "issuer": "project_owner@ai-clinic-os",
+  "authorized_at": "2026-09-17T10:27:00Z",
+  "summary": "Owner authorized isolated WP-3.2 L4 medication-candidate software slice after ADR-035 software-slice acceptance. Not merge, push, deploy, production-ready, or unsigned TCM pack promotion.",
+  "integrity_sha256": "012eae9f4db738ea4f4bf0b3f5ae89c2cf950973e61e30d21b7737933263509c"
+}

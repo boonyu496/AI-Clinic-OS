@@ -8,9 +8,11 @@ import {
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DispensePanel, PrescriptionPanel } from "./AppPrescriptionPanel";
 import { MIXED_COPY_SOURCE_MESSAGE } from "./workspace/prescription-reuse";
+import { resetEncounterDraftWriteGateForTests } from "./api/encounter-draft-write-gate";
 
 afterEach(() => {
   cleanup();
+  resetEncounterDraftWriteGateForTests();
   vi.unstubAllGlobals();
 });
 
@@ -258,9 +260,19 @@ describe("PrescriptionPanel", () => {
         };
       }
       if (url.includes("/prescription-draft") && method === "PUT") {
+        const body = JSON.parse(String(init?.body ?? "{}")) as {
+          lines?: unknown[];
+        };
         return {
           ok: true,
-          json: async () => ({ data: { prescription: draft } }),
+          json: async () => ({
+            data: {
+              prescription: {
+                ...draft,
+                lines: body.lines ?? draft.lines,
+              },
+            },
+          }),
         };
       }
       if (url.includes("/v1/drugs")) {

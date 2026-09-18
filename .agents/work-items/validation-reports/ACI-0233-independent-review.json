@@ -1,0 +1,96 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-023301",
+  "work_item_id": "ACI-0233",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "4f34421d5d9e9f75f9774e7be8a698bb9f5b1fef (tip ed682fe1970fdca861719086321f448e5950eea4, base 6de58b81b81293d6c35dc6be4a1173f6dc287db8)",
+  "commands": [
+    "clean isolated clone C:/Temp/clinic-aci0233-review-4f34, 52/52 changed_paths exact match, git diff --check, offline frozen install",
+    "Doctor Web full test suite (44 files, 236 tests), typecheck tsc --noEmit, slice eslint and prettier",
+    "Integration prescription and L4 targeted test suite (4 files, 53 tests), typecheck tsc --noEmit",
+    "Governance validations: check-governance, check-work-items, check-handoffs (106 tasks), check-sensitive-logs",
+    "Independent adversarial probes: fuzzy 503 outcome unknown lock, arbitrary 409 lock, whitelisted 409 clean unlock, invalid 200 receipt fail-closed, GET does not clear lock",
+    "real PostgreSQL physical migrations, physical transaction concurrency, multi-tab real browser E2E"
+  ],
+  "results": [
+    {
+      "command": "clean isolated clone C:/Temp/clinic-aci0233-review-4f34, 52/52 changed_paths exact match, git diff --check, offline frozen install",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0233-independent-rereview-4f34.md",
+        "integrity_sha256": "b4cb2234b278551642949d801abbe7a7b76c06f22fa4f4b6fed22530276b1899"
+      }
+    },
+    {
+      "command": "Doctor Web full test suite (44 files, 236 tests), typecheck tsc --noEmit, slice eslint and prettier",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0233-independent-rereview-4f34.md",
+        "integrity_sha256": "b4cb2234b278551642949d801abbe7a7b76c06f22fa4f4b6fed22530276b1899"
+      }
+    },
+    {
+      "command": "Integration prescription and L4 targeted test suite (4 files, 53 tests), typecheck tsc --noEmit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0233-independent-rereview-4f34.md",
+        "integrity_sha256": "b4cb2234b278551642949d801abbe7a7b76c06f22fa4f4b6fed22530276b1899"
+      }
+    },
+    {
+      "command": "Governance validations: check-governance, check-work-items, check-handoffs (106 tasks), check-sensitive-logs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0233-independent-rereview-4f34.md",
+        "integrity_sha256": "b4cb2234b278551642949d801abbe7a7b76c06f22fa4f4b6fed22530276b1899"
+      }
+    },
+    {
+      "command": "Independent adversarial probes: fuzzy 503 outcome unknown lock, arbitrary 409 lock, whitelisted 409 clean unlock, invalid 200 receipt fail-closed, GET does not clear lock",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0233-independent-rereview-4f34.md",
+        "integrity_sha256": "b4cb2234b278551642949d801abbe7a7b76c06f22fa4f4b6fed22530276b1899"
+      }
+    },
+    {
+      "command": "real PostgreSQL physical migrations, physical transaction concurrency, multi-tab real browser E2E",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0233-independent-rereview-4f34.md",
+        "integrity_sha256": "b4cb2234b278551642949d801abbe7a7b76c06f22fa4f4b6fed22530276b1899"
+      }
+    }
+  ],
+  "coverage": [
+    "R4-1: Fuzzy 503, invalid bodies, and non-whitelisted 409 keep the write gate locked with original operationKey; only pre-write rejections in whitelist clear the gate",
+    "R4-2: Manual draft PUT occupies encounter write gate before sending; concurrent apply or PUT is blocked in-flight; lost PUT receipt locks encounter gate",
+    "R4-3: /apply runtime schema verification validates data object, signed:false, draftOnly:true, formalState:blocked, and valid prescription identity before clearing gate",
+    "R4-4: Unknown outcome surfaces original operation ID, paper continuity guidance, and LIVE/RECOVERY BLOCKED banner; view-only draft action does not unlock write gate",
+    "Server scope separation: implementer submitted .agents/work-items/ACI-0233-R4-backend-scope-request.md and refrained from modifying backend files",
+    "Doctor Web 44 files 236 tests PASS, Integration 4 files 53 tests PASS, 5 independent adversarial probes PASS, both tsc --noEmit PASS, slice ESLint and Prettier PASS, all 4 governance scripts PASS"
+  ],
+  "unverified_items": [
+    "Real PostgreSQL physical transaction concurrency and commit receipt drop",
+    "Live external LLM provider network endpoint connectivity",
+    "Multi-tab real browser E2E concurrent write walkthroughs",
+    "Server-side persistent key replay, key-based read query, and atomic CAS version update (awaiting owner scope approval)"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0233-independent-rereview-4f34.md",
+      "integrity_sha256": "b4cb2234b278551642949d801abbe7a7b76c06f22fa4f4b6fed22530276b1899"
+    }
+  ],
+  "integrity_sha256": "03e400a6b5d6973bef92218fcf089cba6e4d33506d5f313b54cacbd7ad0201b2"
+}

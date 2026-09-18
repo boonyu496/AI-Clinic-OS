@@ -51,6 +51,7 @@ export const authorizationActionIds = {
   CLINICAL_SCRIBE_READ: "CLINICAL_SCRIBE_READ",
   CLINICAL_SCRIBE_CONTROL: "CLINICAL_SCRIBE_CONTROL",
   PRESCRIPTION_SAFETY_EVALUATE: "PRESCRIPTION_SAFETY_EVALUATE",
+  MEDICATION_CANDIDATE_REQUEST: "MEDICATION_CANDIDATE_REQUEST",
   PRESCRIPTION_DRAFT_READ: "PRESCRIPTION_DRAFT_READ",
   PRESCRIPTION_DRAFT_WRITE: "PRESCRIPTION_DRAFT_WRITE",
   PRESCRIPTION_DRAFT_DECLINE: "PRESCRIPTION_DRAFT_DECLINE",
@@ -63,6 +64,8 @@ export const authorizationActionIds = {
   KNOWLEDGE_RELEASE_READ: "KNOWLEDGE_RELEASE_READ",
   KNOWLEDGE_RELEASE_REVIEW: "KNOWLEDGE_RELEASE_REVIEW",
   KNOWLEDGE_RELEASE_PUBLISH: "KNOWLEDGE_RELEASE_PUBLISH",
+  KNOWLEDGE_RETRIEVAL_READ: "KNOWLEDGE_RETRIEVAL_READ",
+  KNOWLEDGE_RETRIEVAL_INDEX: "KNOWLEDGE_RETRIEVAL_INDEX",
   DRUG_CATALOG_READ: "DRUG_CATALOG_READ",
   CLINICAL_DRUG_ERP_MAPPING_READ: "CLINICAL_DRUG_ERP_MAPPING_READ",
   CLINICAL_DRUG_ERP_MAPPING_WRITE: "CLINICAL_DRUG_ERP_MAPPING_WRITE",
@@ -321,6 +324,11 @@ export const authorizationActionCatalog: Record<
     allowedRoles: ["DOCTOR"],
     requiredQualification: "PHYSICIAN",
   },
+  [authorizationActionIds.MEDICATION_CANDIDATE_REQUEST]: {
+    resourceKind: "PRESCRIPTION_SAFETY",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
+  },
   [authorizationActionIds.PRESCRIPTION_DRAFT_READ]: {
     resourceKind: "PRESCRIPTION",
     allowedRoles: ["DOCTOR", "NURSE"],
@@ -377,6 +385,16 @@ export const authorizationActionCatalog: Record<
     requiredQualification: "PHYSICIAN",
   },
   [authorizationActionIds.KNOWLEDGE_RELEASE_PUBLISH]: {
+    resourceKind: "KNOWLEDGE_REFERENCE",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
+  },
+  [authorizationActionIds.KNOWLEDGE_RETRIEVAL_READ]: {
+    resourceKind: "KNOWLEDGE_REFERENCE",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
+  },
+  [authorizationActionIds.KNOWLEDGE_RETRIEVAL_INDEX]: {
     resourceKind: "KNOWLEDGE_REFERENCE",
     allowedRoles: ["DOCTOR"],
     requiredQualification: "PHYSICIAN",
