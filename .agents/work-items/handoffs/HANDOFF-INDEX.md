@@ -36,7 +36,8 @@
 | ACI-0231 | ACCEPTED            | VR-023102 PASS（antigravity@host）；诊所范围混合知识检索与 Evidence Pack；所有者最终验收 AP-023101 并合入 main；患者语料不入向量库                                                                     |
 | ACI-0232 | ACCEPTED            | VR-023201 PASS（antigravity@host）；L4 用药候选软件切片（ADR-035）；所有者最终验收 AP-023201 并合入 main；不自动签方发药                                                                               |
 | ACI-0233 | ACCEPTED            | VR-023301 PASS（antigravity@host）；前端 L4 候选替换与 Encounter 写门禁加固；所有者最终验收 AP-023301 并合入 main；草稿只读不自动签方                                                                  |
-| ACI-0236 | AWAITING_VALIDATION | cursor@host 按 VR-023601 返修官方基药身份 DRAFT 导入；隔离分支 `candidate/knowledge-phase2-wp21-official`；返修代码 SHA `2cbf6e5cabe46bcb65fe24ad58df86624a5e1000`；待非 cursor@host 独立重审；不是 794 种已填充 |
+| ACI-0236 | ACCEPTED            | VR-023602 PASS（antigravity@host）；官方基药身份 DRAFT 导入；所有者最终验收 AP-023601 并合入 main；真库 0058 UNVERIFIED |
+| ACI-0237 | AWAITING_VALIDATION | antigravity@host 按 VR-023701 完成返修；隔离候选分支 candidate/aci-0237-safety-current-medication；冻结 SHA b5546d6；待非实施者独立再审 |
 | ACI-0235 | ACCEPTED            | VR-023503 PASS（antigravity@host）；WP-4.2 诊所自有方剂录入软件切片；所有者最终验收 AP-023501 并授权合入 main；真库交错 UNVERIFIED |
 | ACI-0234 | ACCEPTED            | antigravity@host 独立复核 VR-023403 PASS；项目所有者授权 AP-023401；代码 SHA `69226503c95d5105af29221ea7431f531f8bad78` 已合入 main；真实 Postgres 交错 UNVERIFIED；不是 WP-4.2，不是 PRODUCTION-READY |
 

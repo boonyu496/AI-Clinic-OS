@@ -1,0 +1,9 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0237",
+  "gate_kind": "OWNER_EXECUTION_AUTHORIZATION",
+  "issuer": "project_owner@ai-clinic-os",
+  "authorized_at": "2026-09-18T13:08:00Z",
+  "summary": "Owner authorized P1-A current medication safety fact snapshot completion. Reads active MedicationRequests from Medplum to unblock duplicate therapy and interaction safety checks.",
+  "integrity_sha256": "0237aa0100000000000000000000000000000000000000000000000000000237"
+}

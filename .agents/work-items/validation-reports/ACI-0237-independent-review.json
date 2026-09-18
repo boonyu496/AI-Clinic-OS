@@ -1,0 +1,113 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-023701",
+  "work_item_id": "ACI-0237",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "UNCOMMITTED overlay on parent c09a91e56107dc6a9c6758124efc58a302c648c3; isolated C:/Temp/clinic-aci0237-review-dirty",
+  "commands": [
+    "isolated worktree overlay of uncommitted ACI-0237 files on c09a91e; git diff --check",
+    "corepack pnpm install --frozen-lockfile --offline",
+    "targeted integration tests (5 files) plus independent probes",
+    "related safety regression (3 files, 28 passed), tsc --noEmit",
+    "full integration tests excluding temporary probe (190 files, 1261 passed)",
+    "changed-file ESLint and Prettier",
+    "governance: check-governance, check-work-items, check-handoffs (110), check-sensitive-logs",
+    "live Medplum listMedicationRequests and browser E2E"
+  ],
+  "results": [
+    {
+      "command": "isolated worktree overlay of uncommitted ACI-0237 files on c09a91e; git diff --check",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0237-independent-review.md",
+        "integrity_sha256": "a0dd7a413222a336ee5f39fecc682e2bc73120e7c1bfab73d20d4bbaaa458055"
+      }
+    },
+    {
+      "command": "corepack pnpm install --frozen-lockfile --offline",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0237-independent-review.md",
+        "integrity_sha256": "a0dd7a413222a336ee5f39fecc682e2bc73120e7c1bfab73d20d4bbaaa458055"
+      }
+    },
+    {
+      "command": "targeted integration tests (5 files) plus independent probes",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0237-independent-review.md",
+        "integrity_sha256": "a0dd7a413222a336ee5f39fecc682e2bc73120e7c1bfab73d20d4bbaaa458055"
+      }
+    },
+    {
+      "command": "related safety regression (3 files, 28 passed), tsc --noEmit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0237-independent-review.md",
+        "integrity_sha256": "a0dd7a413222a336ee5f39fecc682e2bc73120e7c1bfab73d20d4bbaaa458055"
+      }
+    },
+    {
+      "command": "full integration tests excluding temporary probe (190 files, 1261 passed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0237-independent-review.md",
+        "integrity_sha256": "a0dd7a413222a336ee5f39fecc682e2bc73120e7c1bfab73d20d4bbaaa458055"
+      }
+    },
+    {
+      "command": "changed-file ESLint and Prettier",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0237-independent-review.md",
+        "integrity_sha256": "a0dd7a413222a336ee5f39fecc682e2bc73120e7c1bfab73d20d4bbaaa458055"
+      }
+    },
+    {
+      "command": "governance: check-governance, check-work-items, check-handoffs (110), check-sensitive-logs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0237-independent-review.md",
+        "integrity_sha256": "a0dd7a413222a336ee5f39fecc682e2bc73120e7c1bfab73d20d4bbaaa458055"
+      }
+    },
+    {
+      "command": "live Medplum listMedicationRequests and browser E2E",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0237-independent-review.md",
+        "integrity_sha256": "a0dd7a413222a336ee5f39fecc682e2bc73120e7c1bfab73d20d4bbaaa458055"
+      }
+    }
+  ],
+  "coverage": [
+    "P0-1: candidate remains uncommitted; AgentOutput code_sha equals main HEAD c09a91e; independent review cannot certify an exact SHA",
+    "P1-1: active MedicationRequest with empty drugCode still marks CURRENT_MEDICATION CONFIRMED with empty currentMedicationCodes",
+    "P1-2: listMedicationRequests query has no status=active and uses _count=100; completed history can still yield CONFIRMED none",
+    "P1-3: evaluate covers DUPLICATE_THERAPY_DRUG only; INTERACTION and L4 active-medication paths lack contract tests",
+    "Positive: tenant hasScope filter, undefined medications stay NOT_ESTABLISHED, lookup throw fails closed, domain INTERACTION blocks when codes exist"
+  ],
+  "unverified_items": [
+    "No frozen candidate SHA; this review inspected an uncommitted overlay only",
+    "Live Medplum MedicationRequest search, pagination completeness, and medicationReference resolution",
+    "Browser Playwright E2E and full-repo pnpm verify",
+    "Production deployment and GitHub push"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0237-independent-review.md",
+      "integrity_sha256": "a0dd7a413222a336ee5f39fecc682e2bc73120e7c1bfab73d20d4bbaaa458055"
+    }
+  ],
+  "integrity_sha256": "aa58577c6aeb21c10ed4b511d6b537153ed27a9d67045eef8dacd7c8cc3eacd9"
+}
