@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0236",
   "title": "WP-2.1 官方基药公开身份 DRAFT 导入软件切片",
   "construction_phase": "SAFETY",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -67,5 +67,13 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0236.json",
     "integrity_sha256": "15ff22251c8e6adcdc39ff41da28bf2de91a5e0657031d23fa85d368e40274bb"
   },
-  "integrity_sha256": "351aa5d4dd2cd35dd6454cf0a2936f763bd95d8d8a0c35b78a514ae0dcfc6cab"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0236-independent-review.json",
+    "integrity_sha256": "28c46726b223261282be5e17994a0fe6c21978fea5735a6068f1258864ff8a17"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0236-owner-final-acceptance.json",
+    "integrity_sha256": "9f15018294096b9e8f6d62fdf09168b801344286ca69146c6347adb2a58c6a7b"
+  },
+  "integrity_sha256": "bf9a3826e519e97883b224deb041a7aa7e22baefd8483c95d010605e28a8b861"
 }

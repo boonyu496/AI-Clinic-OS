@@ -5404,3 +5404,39 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   2. 未获授权前严禁自签、merge、push 或 deploy。
 - 建议技能：`handoff`、独立复核七步法。
 
+## 2026-09-18 20:10 GMT+8 — antigravity@host — ACI-0236 官方基药身份导入 VR-023602 独立复核（PASS / VALIDATED_CANDIDATE）
+
+- 执行 AI 身份：`antigravity@host`（非实施者 `cursor@host` 独立第三方复核）。
+- 更新时间与状态：2026-09-18 20:10 GMT+8；**PASS / VALIDATED_CANDIDATE**。隔离复核 exact SHA `2cbf6e5cabe46bcb65fe24ad58df86624a5e1000`（直接父 `ac3ab3172c02ae1798bbc0c43a888a8a75455620`，治理 tip `c614d9944cf713b717f88d72fdb115fb14d761aa`）。证据上限 **`TESTED`**。真实 Postgres 0058 物理迁移与持久化仍为 **`UNVERIFIED`**。不是 `INTEGRATION-VERIFIED`、不是 `E2E-VERIFIED`、不是 `PRODUCTION-READY`。未合入 main、未 push、未部署。实施者未自签。
+- 任务目标与结果：按独立复核七步法对 ACI-0236 VR-023601 三项 P1 返修进行隔离取证与对抗性安全审查：
+  1. **未映射 NMPA 不得入库**：Python `product_links_by_nedl` 增加重复编码/冲突文号拦截，纯 NEDL 行夹带未核验批准文号或厂家坚决抛出 `KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED`；TS `drugsFromOfficialIdentityPayload` 对照 `westernKnowledgeWp21OfficialProductLinks` 强校验，伪造文号、link 不符、重复映射均失败关闭，不写 release 与 child 行。7 项对抗性探针全数拦截。
+  2. **提交回执丢失保持结果不明**：共享 persist helper 在保存异常时通过原 `releaseId/auditId` 做只读核对，已成功则标记成功，未核实则保持 `KNOWLEDGE_WRITE_OUTCOME_UNKNOWN`，禁止伪造 `IMPORT_FAILED` 失败审计；CLI 明确提醒操作者不要换新键盲重试。
+  3. **官方 DRAFT 带可审核锚点**：Python 解析器自动计算摘录 SHA 并填充 `sourceRevision`、标记 `TEST_EXTRACT_UNVERIFIED` 或 `OPERATOR_NOTICE_UNVERIFIED`；TS 持久化锚定 `sourceUrl`、`versionLabel` 与 `sourceRevision`；自称已核验公告被坚决阻断。
+- 变更文件：
+  - 复核工件：`.agents/work-items/validation-reports/ACI-0236-independent-rereview-2cbf6e5.md`、`.agents/work-items/validation-reports/ACI-0236-independent-review.json`（VR-023602）；
+  - 工单流转：`.agents/work-items/ACI-0236.json`、`.agents/work-items/handoffs/ACI-0236.md`、`docs/governance/NEXT-TASK-ROADMAP.md`；
+  - 治理交接：`AI-HANDOFF.md`、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`；
+  - 候选业务代码未作任何修改；独立复核探针在隔离 worktree 内执行后已彻底清理，隔离 worktree 已 prune 注销。
+- 实际执行的检查及结果：
+  - 隔离 Worktree `C:\Temp\clinic-aci0236-review-2cbf6e5` 检出 exact SHA `2cbf6e5cabe46bcb65fe24ad58df86624a5e1000`，`git diff --check` PASS；
+  - Python `test_ingestion_scaffold.py`：43 PASS；
+  - Integration 定向 5 文件 38 PASS；相关回归 8 文件 62 PASS；
+  - 独立对抗性探针 7 项全部 PASS（越权租户/角色、未映射文号、文号跨码挪用、回执丢失对账、假失败审计防范、来源锚点与非核验防御）；
+  - Integration `tsc --noEmit` PASS；TS ESLint / Prettier PASS；
+  - 治理脚本 `check-governance`、`check-work-items`、`check-handoffs`（tasks=109）、`check-sensitive-logs` 全绿 PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 官方基药公开身份数据严格归属于 Integration 的诊所知识参考，绝非 Medplum 的正式患者病历/处方（`Patient` / `MedicationRequest`）或 ERPNext 库存账；
+  - 状态机严格固定 `DRAFT` + `STAGED`，无任何自动发布或签方路径；
+  - 角色严格限定 `westernKnowledgeFixtureImporterRole` 与白名单租户/诊所；
+  - 真实凭据与生产环境物理隔离。
+- 阻塞或剩余风险：
+  - 未配置 `TEST_DATABASE_URL`，真库 0058 物理迁移与持久化仍为 `UNVERIFIED`；
+  - 794 行真实基药全文与真实 NMPA 抓取未入库；
+  - 未跑全量 `pnpm verify`、未跑浏览器端 Playwright E2E。
+- 下一步明确动作：
+  1. 工单处于 `VALIDATED_CANDIDATE`，移交项目所有者（`project_owner@ai-clinic-os`）进行人类门禁审批（AP-023601）；
+  2. 未获所有者最终验收与授权前，严禁自行 merge、push 到 GitHub 或部署到生产环境；
+  3. 释放在岗锁回 `FREE`。
+- 建议技能：`handoff`、`governance`、独立复核 SOP。
+
+
