@@ -230,12 +230,17 @@ export function registerMedicationCandidateRoutes(
       );
       const encounter = await gateway.getEncounter(context, currentEncounterId);
       const capturedAt = options.now?.() ?? new Date();
-      const [workspace, allergies, conditions, timeZone] = await Promise.all([
-        gateway.getDoctorWorkspace(context, encounter.id),
-        clinicalRecordGateway.listAllergies(context, encounter.patientId),
-        clinicalRecordGateway.listConditions(context, encounter.patientId),
-        clinicTimeZone(options.clinicProfileReadPort, context),
-      ]);
+      const [workspace, allergies, conditions, medications, timeZone] =
+        await Promise.all([
+          gateway.getDoctorWorkspace(context, encounter.id),
+          clinicalRecordGateway.listAllergies(context, encounter.patientId),
+          clinicalRecordGateway.listConditions(context, encounter.patientId),
+          clinicalRecordGateway.listMedicationRequests(
+            context,
+            encounter.patientId,
+          ),
+          clinicTimeZone(options.clinicProfileReadPort, context),
+        ]);
       if (workspace.patient.id !== encounter.patientId) {
         throw new AppError(
           409,
@@ -251,6 +256,7 @@ export function registerMedicationCandidateRoutes(
         encounterId: encounter.id,
         allergies,
         conditions,
+        medications,
         ...(workspace.patient.birthDate
           ? { birthDate: workspace.patient.birthDate }
           : {}),

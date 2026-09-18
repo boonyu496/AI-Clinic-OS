@@ -256,3 +256,10 @@ ACI-0187 将 intent 终态转换限定为单调状态：只有 `PENDING` 可被�
 - `POST /v1/follow-ups`：要求 `Idempotency-Key`、`patientId`、`encounterId`、带 offset 的 `dueAt` 与受控 `reasonCode`。服务端先写尝试审计，再重读同范围 Encounter 并核验其 Patient，随后执行 conditional create。
 - `POST /v1/follow-ups/:followUpId/complete` 与 `/cancel`：要求 `Idempotency-Key`、不透明 `expectedVersion`；取消另需受控 `cancellationCode`。仅允许 `requested -> completed|cancelled`，精确重放可返回原结果，其他重复或陈旧版本返回冲突。
 - `FOLLOW_UP_MODULE_ENABLED` 默认关闭。关闭、审计或 Medplum 不可用时只关闭随访能力，不阻断接诊、病历、签方、收费或发药；本阶段不发送短信/患者消息、不生成医疗建议、不自动创建 Task。
+
+## ACI-0237 患者安全事实快照当前在用药契约
+
+- 服务端安全事实快照中的当前在用药事实（`CURRENT_MEDICATION`）必须仅从租户范围内 Medplum `MedicationRequest` 读取，查询强制附加 `status=active` 过滤。
+- 查询结果若达到单页最大数量限制（如 `_count=100`）且未获取后续完整页，必须抛出 `502 CLINICAL_RECORD_PAGE_OVERFLOW` 失败关闭，禁止将截断页当成完整阴性事实。
+- 若存在 `status=active` 但缺少正式药品编码（`drugCode` 为空或仅存在无法识别的引用）的活动医嘱，必须将 `CURRENT_MEDICATION` 族状态置为 `NOT_ESTABLISHED`，禁止标为 `CONFIRMED`（未见活动在用药）。
+- 当 `CURRENT_MEDICATION` 为 `NOT_ESTABLISHED` 时，安全引擎对重复治疗（`DUPLICATE_THERAPY`）与药物相互作用（`INTERACTION`）必须双重派发 `ABSTAIN` 判定，绝不静默放行。

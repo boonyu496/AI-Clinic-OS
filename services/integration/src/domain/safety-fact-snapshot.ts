@@ -5,6 +5,11 @@ import {
   isConfirmedConditionFact,
 } from "./clinical-history.js";
 import type { AllergyDto } from "./clinical-records.js";
+import type { MedicationRequestDto } from "./medication-record.js";
+import {
+  isConfirmedActiveMedicationFact,
+  isUncodedActiveMedicationFact,
+} from "./medication-record.js";
 import { ageYearsAt } from "./prescription-print.js";
 import type {
   PatientSafetyContext,
@@ -35,7 +40,12 @@ export const safetyFactFamilyStatuses = [
 export type SafetyFactFamilyStatus = (typeof safetyFactFamilyStatuses)[number];
 
 export interface SafetyFactSourceRef {
-  resourceType: "Patient" | "AllergyIntolerance" | "Condition" | "Observation";
+  resourceType:
+    | "Patient"
+    | "AllergyIntolerance"
+    | "Condition"
+    | "Observation"
+    | "MedicationRequest";
   id: string;
   version?: string;
 }
@@ -103,6 +113,7 @@ export interface AssembleSafetyFactSnapshotInput {
   birthDate?: string;
   allergies: readonly AllergyDto[];
   conditions: readonly ConditionDto[];
+  medications?: readonly MedicationRequestDto[];
 }
 
 function family(
@@ -121,9 +132,7 @@ function family(
 
 function conditionCodesOf(items: readonly ConditionDto[]): string[] {
   return [
-    ...new Set(
-      items.flatMap((item) => item.code.map((coding) => coding.code)),
-    ),
+    ...new Set(items.flatMap((item) => item.code.map((coding) => coding.code))),
   ];
 }
 
@@ -156,21 +165,13 @@ function assembleAge(input: AssembleSafetyFactSnapshotInput): {
   const captured = new Date(input.capturedAt);
   if (Number.isNaN(captured.getTime())) {
     return {
-      family: family(
-        "AGE",
-        "NOT_ESTABLISHED",
-        "采集时间无效，不能计算年龄。",
-      ),
+      family: family("AGE", "NOT_ESTABLISHED", "采集时间无效，不能计算年龄。"),
     };
   }
   const ageYears = ageYearsAt(input.birthDate, captured, input.timeZone);
   if (ageYears === undefined) {
     return {
-      family: family(
-        "AGE",
-        "NOT_ESTABLISHED",
-        "出生日期无法换算为有效年龄。",
-      ),
+      family: family("AGE", "NOT_ESTABLISHED", "出生日期无法换算为有效年龄。"),
     };
   }
   return {
@@ -352,6 +353,67 @@ function assembleRedFlag(confirmed: readonly ConditionDto[]): {
   };
 }
 
+function assembleCurrentMedication(
+  medications: readonly MedicationRequestDto[] | undefined,
+): {
+  family: SafetyFactFamily;
+  codes: string[];
+} {
+  if (medications === undefined) {
+    return {
+      family: family(
+        "CURRENT_MEDICATION",
+        "NOT_ESTABLISHED",
+        "当前在用药清单尚未由临床事实源提供，不能视为无在用药。",
+      ),
+      codes: [],
+    };
+  }
+
+  const allActive = medications.filter((item) => item.status === "active");
+  const uncodedActive = allActive.filter(isUncodedActiveMedicationFact);
+
+  if (uncodedActive.length > 0) {
+    return {
+      family: family(
+        "CURRENT_MEDICATION",
+        "NOT_ESTABLISHED",
+        `存在 ${uncodedActive.length} 条编码缺失或无法识别的活动在用药医嘱，无法安全确立在用药事实。`,
+      ),
+      codes: [],
+    };
+  }
+
+  const active = allActive.filter(isConfirmedActiveMedicationFact);
+  const activeCodes = [
+    ...new Set(
+      active
+        .map((item) => item.drugCode.trim())
+        .filter((code) => code.length > 0),
+    ),
+  ];
+
+  if (active.length > 0) {
+    return {
+      family: family(
+        "CURRENT_MEDICATION",
+        "CONFIRMED",
+        `已确认 ${active.length} 条活动在用药（${activeCodes.length} 种药品）。`,
+      ),
+      codes: activeCodes,
+    };
+  }
+
+  return {
+    family: family(
+      "CURRENT_MEDICATION",
+      "CONFIRMED",
+      "已从临床事实源核验，未见活动在用药记录。",
+    ),
+    codes: [],
+  };
+}
+
 function canonicalJson(value: unknown): string {
   if (Array.isArray(value)) {
     return `[${value.map((item) => canonicalJson(item)).join(",")}]`;
@@ -359,10 +421,7 @@ function canonicalJson(value: unknown): string {
   if (value && typeof value === "object") {
     return `{${Object.entries(value as Record<string, unknown>)
       .sort(([left], [right]) => left.localeCompare(right))
-      .map(
-        ([key, nested]) =>
-          `${JSON.stringify(key)}:${canonicalJson(nested)}`,
-      )
+      .map(([key, nested]) => `${JSON.stringify(key)}:${canonicalJson(nested)}`)
       .join(",")}}`;
   }
   return JSON.stringify(value);
@@ -415,11 +474,7 @@ export function assembleSafetyFactSnapshot(
           "NOT_ESTABLISHED",
           "当前接诊没有已确认诊断。空列表不是无疾病。",
         );
-  const currentMedication = family(
-    "CURRENT_MEDICATION",
-    "NOT_ESTABLISHED",
-    "当前在用药清单尚未由临床事实源提供，不能视为无在用药。",
-  );
+  const currentMedication = assembleCurrentMedication(input.medications);
 
   const families = [
     age.family,
@@ -428,7 +483,7 @@ export function assembleSafetyFactSnapshot(
     hepatic.family,
     renal.family,
     conditionFamily,
-    currentMedication,
+    currentMedication.family,
     redFlag.family,
   ];
   const incompleteFamilies = families
@@ -444,7 +499,7 @@ export function assembleSafetyFactSnapshot(
     conditionEstablishment:
       confirmedConditions.length > 0 ? "ESTABLISHED" : "NOT_ESTABLISHED",
     conditionCodes: conditionCodesOf(confirmedConditions),
-    currentMedicationCodes: [],
+    currentMedicationCodes: currentMedication.codes,
     redFlagEstablishment: redFlag.establishment,
     redFlagCodes: redFlag.codes,
     ...(age.ageYears !== undefined ? { ageYears: age.ageYears } : {}),
@@ -459,6 +514,11 @@ export function assembleSafetyFactSnapshot(
     })),
     ...input.conditions.map((item) => ({
       resourceType: "Condition" as const,
+      id: item.id,
+      ...(item.version ? { version: item.version } : {}),
+    })),
+    ...(input.medications ?? []).map((item) => ({
+      resourceType: "MedicationRequest" as const,
       id: item.id,
       ...(item.version ? { version: item.version } : {}),
     })),
@@ -501,22 +561,43 @@ export function applySafetyFactSnapshot(
   evaluation: PrescriptionSafetyEvaluation,
   snapshot: SafetyFactSnapshot,
 ): PrescriptionSafetyEvaluation {
-  if (
-    snapshot.coverageComplete ||
-    evaluation.overallOutcome === "BLOCKED"
-  ) {
+  if (snapshot.coverageComplete || evaluation.overallOutcome === "BLOCKED") {
     return evaluation;
   }
   const extra = snapshot.families
     .filter((item) => item.status !== "CONFIRMED")
-    .map((item) => ({
-      checkKind: familyCheckKind(item.id),
-      outcome: "ABSTAIN" as const,
-      code: `SAFETY_FACT_${item.id}_INCOMPLETE`,
-      message: `「${item.label}」${item.statusLabel}。${item.detail}不能视为该项已通过。`,
-      drugCodes: [],
-      lineIds: [],
-    }));
+    .flatMap((item) => {
+      if (item.id === "CURRENT_MEDICATION") {
+        return [
+          {
+            checkKind: "DUPLICATE_THERAPY" as const,
+            outcome: "ABSTAIN" as const,
+            code: `SAFETY_FACT_${item.id}_INCOMPLETE`,
+            message: `「${item.label}」${item.statusLabel}。${item.detail}不能视为该项已通过。`,
+            drugCodes: [],
+            lineIds: [],
+          },
+          {
+            checkKind: "INTERACTION" as const,
+            outcome: "ABSTAIN" as const,
+            code: `SAFETY_FACT_${item.id}_INCOMPLETE`,
+            message: `「${item.label}」${item.statusLabel}。${item.detail}不能视为该项已通过。`,
+            drugCodes: [],
+            lineIds: [],
+          },
+        ];
+      }
+      return [
+        {
+          checkKind: familyCheckKind(item.id),
+          outcome: "ABSTAIN" as const,
+          code: `SAFETY_FACT_${item.id}_INCOMPLETE`,
+          message: `「${item.label}」${item.statusLabel}。${item.detail}不能视为该项已通过。`,
+          drugCodes: [],
+          lineIds: [],
+        },
+      ];
+    });
   return {
     ...evaluation,
     overallOutcome: "ABSTAINED",
