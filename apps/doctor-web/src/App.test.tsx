@@ -137,6 +137,28 @@ function ignoreTodayBoard(
   mock: (url: string, init?: RequestInit) => ReturnType<typeof fetch>,
 ) {
   return ignoreDeviceMap((url, init) => {
+    if (String(url).includes("/v1/clinic/medical-profile")) {
+      return Promise.resolve(
+        jsonResponse({
+          data: {
+            profile: {
+              configured: false,
+              medicineType: null,
+              rxModes: [],
+              knowledgeDomains: [],
+              safetyRulePacks: [],
+              knowledgeProfileId: null,
+              diagnosisSystems: ["http://hl7.org/fhir/sid/icd-10"],
+              unconfiguredBanner:
+                "医学类型未配置。当前接诊仍按既有 ICD-10 诊断路径，不猜测中医病证系统。平台管理员配置后才会切换知识域、处方模式与诊断编码。",
+              version: 0,
+              updatedAt: null,
+              updatedBy: null,
+            },
+          },
+        }),
+      );
+    }
     if (String(url).includes("/v1/appointments")) {
       return Promise.resolve(
         jsonResponse(

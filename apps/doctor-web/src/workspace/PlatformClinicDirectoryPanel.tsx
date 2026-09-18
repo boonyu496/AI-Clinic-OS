@@ -3,11 +3,16 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   bindPlatformClinicExternalSystems,
   createPlatformTenantClinic,
+  getPlatformClinicMedicalProfile,
   getPlatformTenantClinics,
+  putPlatformClinicMedicalProfile,
   transitionPlatformClinic,
   verifyPlatformClinicBindings,
+  type ClinicMedicineType,
+  type ClinicMedicalProfileView,
   type PlatformClinicRecord,
 } from "../api/clinic-api";
+import { clinicMedicineTypeLabels } from "./clinic-medical-profile";
 import { errorMessage } from "./ui-helpers";
 
 function statusLabel(status: PlatformClinicRecord["status"]): string {
@@ -64,6 +69,11 @@ export function PlatformClinicDirectoryPanel({
     "确认当前诊所已有的 Medplum 与 ERP 绑定可用于保管供应商密钥。",
   );
   const createKey = useRef(`platform-clinic:${crypto.randomUUID()}`);
+  const medicalKey = useRef(`medical-profile:${crypto.randomUUID()}`);
+  const [medicalProfile, setMedicalProfile] =
+    useState<ClinicMedicalProfileView>();
+  const [medicineType, setMedicineType] =
+    useState<ClinicMedicineType>("INTEGRATED");
 
   async function load() {
     try {
@@ -96,6 +106,31 @@ export function PlatformClinicDirectoryPanel({
     selectedClinic?.binding.medplumOrganizationRef,
     selectedClinic?.binding.erpCompanyRef,
   ]);
+
+  useEffect(() => {
+    if (!selectedClinic) {
+      setMedicalProfile(undefined);
+      return;
+    }
+    let cancelled = false;
+    void getPlatformClinicMedicalProfile({
+      tenantId: selectedClinic.tenantId,
+      clinicId: selectedClinic.clinicId,
+    })
+      .then((profile) => {
+        if (cancelled) return;
+        setMedicalProfile(profile);
+        if (profile.medicineType) {
+          setMedicineType(profile.medicineType);
+        }
+      })
+      .catch((requestError) => {
+        if (!cancelled) setError(errorMessage(requestError));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedClinic?.tenantId, selectedClinic?.clinicId]);
 
   async function create(event: FormEvent) {
     event.preventDefault();
@@ -167,6 +202,23 @@ export function PlatformClinicDirectoryPanel({
       onSelectClinic(clinic);
       setReason("");
       await load();
+    });
+  }
+
+  async function assignMedicineType() {
+    if (!selectedClinic) return;
+    await mutate(async () => {
+      const result = await putPlatformClinicMedicalProfile({
+        tenantId: selectedClinic.tenantId,
+        clinicId: selectedClinic.clinicId,
+        medicineType,
+        expectedVersion: medicalProfile?.version ?? 0,
+        idempotencyKey: medicalKey.current,
+      });
+      setMedicalProfile(result.profile);
+      if (!result.replayed) {
+        medicalKey.current = `medical-profile:${crypto.randomUUID()}`;
+      }
     });
   }
 
@@ -287,7 +339,46 @@ export function PlatformClinicDirectoryPanel({
               <dt>绑定核验</dt>
               <dd>{bindingVerificationLabel(selectedClinic)}</dd>
             </div>
+            <div>
+              <dt>医学类型</dt>
+              <dd>
+                {medicalProfile?.configured && medicalProfile.medicineType
+                  ? clinicMedicineTypeLabels[medicalProfile.medicineType]
+                  : "未配置"}
+              </dd>
+            </div>
           </dl>
+
+          <form
+            className="clinic-admin-scribe-form"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void assignMedicineType();
+            }}
+          >
+            <label>
+              诊所医学类型
+              <select
+                aria-label="诊所医学类型"
+                value={medicineType}
+                onChange={(event) =>
+                  setMedicineType(event.target.value as ClinicMedicineType)
+                }
+              >
+                <option value="WESTERN">西医诊所</option>
+                <option value="TCM">中医诊所</option>
+                <option value="INTEGRATED">中西医结合诊所</option>
+              </select>
+            </label>
+            <p>
+              处方模式、知识域、诊断编码与安全规则包由所选类型派生，不能在此发明规则包。中药包
+              clinic.p0.tcm-core 仍未会签；跨药种 clinic.p0.cross-check
+              未授权，不会写入。
+            </p>
+            <Button disabled={busy} type="submit">
+              保存医学类型
+            </Button>
+          </form>
 
           {selectedClinic.status === "ACTIVE" &&
             selectedClinic.binding.provenance !== "PLATFORM_VERIFIED" && (

@@ -73,6 +73,7 @@ import type { DisplayPreferencesRepository } from "./ports/display-preferences-r
 import type { AppointmentAuditRepository } from "./ports/appointment-audit-repository.js";
 import type { FollowUpAuditRepository } from "./ports/follow-up-audit-repository.js";
 import type { PlatformClinicRegistry } from "./ports/platform-clinic-registry.js";
+import type { ClinicMedicalProfileRepository } from "./ports/clinic-medical-profile-repository.js";
 import type { ClinicalScribeProviderRuntime } from "./application/clinical-scribe-provider-runtime.js";
 import { registerAiDraftRoutes } from "./routes/ai-drafts.js";
 import { registerBillingRoutes } from "./routes/billing.js";
@@ -80,6 +81,7 @@ import { registerClinicOpsDeviceRoutes } from "./routes/clinic-ops-devices.js";
 import { registerTodayBoardRoutes } from "./routes/today-board.js";
 import { registerInventoryReminderRoutes } from "./routes/inventory-reminders.js";
 import { registerClinicAdminRoutes } from "./routes/clinic-admin.js";
+import { registerClinicMedicalProfileRoutes } from "./routes/clinic-medical-profile.js";
 import { registerPlatformAdminRoutes } from "./routes/platform-admin.js";
 import { registerClinicalNoteRoutes } from "./routes/clinical-notes.js";
 import { registerClinicalRecordRoutes } from "./routes/clinical-records.js";
@@ -190,6 +192,7 @@ export interface BuildAppOptions {
   protectedTrafficReady?: boolean;
   clinicErpHttpRuntime?: "configured" | "unconfigured";
   platformClinicRegistry?: PlatformClinicRegistry;
+  clinicMedicalProfileRepository?: ClinicMedicalProfileRepository;
 }
 
 function erpPlatformCheck(
@@ -556,6 +559,12 @@ export function buildApp(options: BuildAppOptions = {}) {
     ...(options.clinicalWriteIntentRepository
       ? { clinicalWriteIntentRepository: options.clinicalWriteIntentRepository }
       : {}),
+    ...(options.clinicMedicalProfileRepository
+      ? {
+          clinicMedicalProfileRepository:
+            options.clinicMedicalProfileRepository,
+        }
+      : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
       : {}),
@@ -685,6 +694,12 @@ export function buildApp(options: BuildAppOptions = {}) {
     ...(options.knowledgeEmbeddingProvider
       ? { knowledgeEmbeddingProvider: options.knowledgeEmbeddingProvider }
       : {}),
+    ...(options.clinicMedicalProfileRepository
+      ? {
+          clinicMedicalProfileRepository:
+            options.clinicMedicalProfileRepository,
+        }
+      : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
       : {}),
@@ -699,6 +714,12 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     ...(options.clinicProfileReadPort
       ? { clinicProfileReadPort: options.clinicProfileReadPort }
+      : {}),
+    ...(options.clinicMedicalProfileRepository
+      ? {
+          clinicMedicalProfileRepository:
+            options.clinicMedicalProfileRepository,
+        }
       : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
@@ -1059,6 +1080,21 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     ...(options.providerTestEndpointsEnabled
       ? { providerTestEndpointsEnabled: true }
+      : {}),
+    authorizationService,
+  });
+  registerClinicMedicalProfileRoutes(app, {
+    ...(options.clinicMedicalProfileRepository
+      ? {
+          clinicMedicalProfileRepository:
+            options.clinicMedicalProfileRepository,
+        }
+      : {}),
+    ...(options.platformClinicRegistry
+      ? { platformClinicRegistry: options.platformClinicRegistry }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
       : {}),
     authorizationService,
   });

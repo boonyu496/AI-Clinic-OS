@@ -10,9 +10,16 @@ import {
   indexClinicPublishedKnowledge,
   searchClinicPublishedKnowledge,
 } from "../domain/knowledge-retrieval-entry.js";
+import {
+  assertKnowledgeDomainAllowed,
+  resolveClinicKnowledgeProfile,
+  toClinicMedicalProfileView,
+  unconfiguredClinicMedicalProfileView,
+} from "../domain/clinic-medical-profile.js";
 import { requestContextSchema } from "../domain/patient.js";
 import { AppError } from "../errors.js";
 import type { AuthorizationService } from "../ports/authorization-service.js";
+import type { ClinicMedicalProfileRepository } from "../ports/clinic-medical-profile-repository.js";
 import type { KnowledgeEmbeddingProvider } from "../ports/knowledge-embedding-provider.js";
 import type { KnowledgeReferenceCatalogRepository } from "../ports/knowledge-reference-catalog-repository.js";
 import type { KnowledgeRetrievalChunkRepository } from "../ports/knowledge-retrieval-chunk-repository.js";
@@ -22,6 +29,7 @@ export interface KnowledgeRetrievalRouteOptions {
   knowledgeReferenceCatalogRepository?: KnowledgeReferenceCatalogRepository;
   knowledgeRetrievalChunkRepository?: KnowledgeRetrievalChunkRepository;
   knowledgeEmbeddingProvider?: KnowledgeEmbeddingProvider;
+  clinicMedicalProfileRepository?: ClinicMedicalProfileRepository;
   principalResolver?: PrincipalResolver;
   authorizationService?: AuthorizationService;
 }
@@ -104,10 +112,23 @@ export function registerKnowledgeRetrievalRoutes(
       "KNOWLEDGE_RETRIEVAL_STORE_UNCONFIGURED",
       "知识参考仓储尚未配置。手工病历和开方仍可用。",
     );
+    const medicalProfile = options.clinicMedicalProfileRepository
+      ? toClinicMedicalProfileView(
+          await options.clinicMedicalProfileRepository.find(context),
+        )
+      : unconfiguredClinicMedicalProfileView;
+    const knowledgeProfile = resolveClinicKnowledgeProfile({
+      view: medicalProfile,
+      ...(body.profileId ? { requestedProfileId: body.profileId } : {}),
+    });
+    assertKnowledgeDomainAllowed({
+      view: medicalProfile,
+      ...(body.domain ? { domain: body.domain } : {}),
+    });
     const result = await searchClinicPublishedKnowledge({
       ...context,
       query: body.query,
-      ...(body.profileId ? { profileId: body.profileId } : {}),
+      profileId: knowledgeProfile.profileId,
       ...(body.domain ? { domain: body.domain } : {}),
       catalog,
       ...(options.knowledgeRetrievalChunkRepository

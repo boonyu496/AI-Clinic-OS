@@ -19,6 +19,13 @@ import {
   type MedicationCandidateResult,
 } from "../domain/medication-candidates.js";
 import {
+  assertCandidateKindAllowed,
+  rxModeAllowsCandidateKind,
+  toClinicMedicalProfileView,
+  unconfiguredClinicMedicalProfileView,
+  type ClinicMedicalProfileView,
+} from "../domain/clinic-medical-profile.js";
+import {
   idempotencyKeySchema,
   requestContextSchema,
   type RequestContext,
@@ -37,6 +44,7 @@ import { searchClinicPublishedKnowledge } from "../domain/knowledge-retrieval-en
 import { AppError } from "../errors.js";
 import type { AuthorizationService } from "../ports/authorization-service.js";
 import type { ClinicProfileReadPort } from "../ports/clinic-profile-read-port.js";
+import type { ClinicMedicalProfileRepository } from "../ports/clinic-medical-profile-repository.js";
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
 import type { ClinicalRecordGateway } from "../ports/clinical-record-gateway.js";
 import type { DrugCatalogReader } from "../ports/drug-catalog-reader.js";
@@ -56,6 +64,7 @@ export interface MedicationCandidateRouteOptions {
   clinicalGateway?: ClinicalGateway;
   clinicalRecordGateway?: ClinicalRecordGateway;
   clinicProfileReadPort?: ClinicProfileReadPort;
+  clinicMedicalProfileRepository?: ClinicMedicalProfileRepository;
   principalResolver?: PrincipalResolver;
   authorizationService?: AuthorizationService;
   safetyRulePackProvider?: SafetyRulePackProvider;
@@ -137,6 +146,18 @@ function requireAllowed(
       false,
     );
   }
+}
+
+async function clinicMedicalProfileView(
+  options: MedicationCandidateRouteOptions,
+  context: RequestContext,
+): Promise<ClinicMedicalProfileView> {
+  if (!options.clinicMedicalProfileRepository) {
+    return unconfiguredClinicMedicalProfileView;
+  }
+  return toClinicMedicalProfileView(
+    await options.clinicMedicalProfileRepository.find(context),
+  );
 }
 
 function auditActor(
@@ -317,6 +338,14 @@ export function registerMedicationCandidateRoutes(
         }
       }
 
+      const medicalProfile = await clinicMedicalProfileView(options, context);
+      result = {
+        ...result,
+        candidates: result.candidates.filter((candidate) =>
+          rxModeAllowsCandidateKind(medicalProfile, candidate.kind),
+        ),
+      };
+
       try {
         await audit.recordGeneration({
           event: "L4_MEDICATION_CANDIDATE_GENERATED",
@@ -413,6 +442,10 @@ export function registerMedicationCandidateRoutes(
           false,
         );
       }
+      assertCandidateKindAllowed({
+        view: await clinicMedicalProfileView(options, context),
+        kind: candidate.kind,
+      });
       if (!candidateIsSelectableForDraft(candidate)) {
         throw new AppError(
           409,

@@ -14,6 +14,8 @@ const api = vi.hoisted(() => ({
   bindPlatformClinicExternalSystems: vi.fn(),
   verifyPlatformClinicBindings: vi.fn(),
   transitionPlatformClinic: vi.fn(),
+  getPlatformClinicMedicalProfile: vi.fn(),
+  putPlatformClinicMedicalProfile: vi.fn(),
 }));
 
 vi.mock("../api/clinic-api", () => api);
@@ -23,9 +25,26 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
+const unconfiguredMedicalProfile = {
+  configured: false,
+  medicineType: null,
+  rxModes: [],
+  knowledgeDomains: [],
+  safetyRulePacks: [],
+  knowledgeProfileId: null,
+  diagnosisSystems: ["http://hl7.org/fhir/sid/icd-10"],
+  unconfiguredBanner: "医学类型未配置。",
+  version: 0,
+  updatedAt: null,
+  updatedBy: null,
+};
+
 describe("PlatformClinicDirectoryPanel", () => {
   it("creates a pending tenant and primary clinic without claiming activation", async () => {
     api.getPlatformTenantClinics.mockResolvedValue([]);
+    api.getPlatformClinicMedicalProfile.mockResolvedValue(
+      unconfiguredMedicalProfile,
+    );
     const clinic = {
       tenantId: "tenant-new",
       clinicId: "clinic-new",
@@ -97,6 +116,9 @@ describe("PlatformClinicDirectoryPanel", () => {
       updatedAt: "2026-09-14T00:00:00.000Z",
     };
     api.getPlatformTenantClinics.mockResolvedValue([clinic]);
+    api.getPlatformClinicMedicalProfile.mockResolvedValue(
+      unconfiguredMedicalProfile,
+    );
     api.verifyPlatformClinicBindings.mockResolvedValue({
       ...clinic,
       statusVersion: 6,
@@ -133,5 +155,66 @@ describe("PlatformClinicDirectoryPanel", () => {
       }),
     );
     expect(api.transitionPlatformClinic).not.toHaveBeenCalled();
+  });
+
+  it("lets a platform admin assign a frozen western medical type", async () => {
+    const clinic = {
+      tenantId: "tenant-local",
+      clinicId: "clinic-local",
+      tenantDisplayName: "本地租户",
+      clinicDisplayName: "本地诊所",
+      timezone: "Asia/Shanghai",
+      status: "ACTIVE" as const,
+      statusVersion: 5,
+      binding: {
+        medplumOrganizationRef: "Organization/local",
+        erpCompanyRef: "LOCAL",
+        verifiedAt: "2026-09-14T10:00:00.000Z",
+        provenance: "PLATFORM_VERIFIED" as const,
+      },
+      suspensionReason: null,
+      createdAt: "2026-09-14T00:00:00.000Z",
+      updatedAt: "2026-09-14T00:00:00.000Z",
+    };
+    api.getPlatformTenantClinics.mockResolvedValue([clinic]);
+    api.getPlatformClinicMedicalProfile.mockResolvedValue(
+      unconfiguredMedicalProfile,
+    );
+    api.putPlatformClinicMedicalProfile.mockResolvedValue({
+      profile: {
+        ...unconfiguredMedicalProfile,
+        configured: true,
+        medicineType: "WESTERN",
+        rxModes: ["WESTERN_RX", "TCM_PATENT_RX"],
+        knowledgeProfileId: "clinic.p0.western-default.v1",
+        unconfiguredBanner: null,
+        version: 1,
+      },
+      replayed: false,
+    });
+    render(
+      <PlatformClinicDirectoryPanel
+        selectedClinic={clinic}
+        onSelectClinic={vi.fn()}
+      />,
+    );
+    expect(await screen.findByText("未配置")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("诊所医学类型"), {
+      target: { value: "WESTERN" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "保存医学类型" }));
+    await waitFor(() =>
+      expect(api.putPlatformClinicMedicalProfile).toHaveBeenCalledWith(
+        expect.objectContaining({
+          tenantId: "tenant-local",
+          clinicId: "clinic-local",
+          medicineType: "WESTERN",
+          expectedVersion: 0,
+        }),
+      ),
+    );
+    expect(
+      screen.getAllByText("西医诊所").some((node) => node.tagName === "DD"),
+    ).toBe(true);
   });
 });

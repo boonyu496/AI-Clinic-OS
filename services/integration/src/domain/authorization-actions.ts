@@ -86,6 +86,8 @@ export const authorizationActionIds = {
   PRINT_RETRY: "PRINT_RETRY",
   BARCODE_SCAN: "BARCODE_SCAN",
   CLINIC_PROFILE_READ: "CLINIC_PROFILE_READ",
+  CLINIC_MEDICAL_PROFILE_READ: "CLINIC_MEDICAL_PROFILE_READ",
+  CLINIC_MEDICAL_PROFILE_MANAGE: "CLINIC_MEDICAL_PROFILE_MANAGE",
   CLINIC_STAFF_ROSTER_READ: "CLINIC_STAFF_ROSTER_READ",
   CLINIC_WORKSPACE_CAPABILITY_SCOPE_READ:
     "CLINIC_WORKSPACE_CAPABILITY_SCOPE_READ",
@@ -497,6 +499,16 @@ export const authorizationActionCatalog: Record<
   [authorizationActionIds.CLINIC_PROFILE_READ]: {
     resourceKind: "CLINIC_PROFILE",
     allowedRoles: ["CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.CLINIC_MEDICAL_PROFILE_READ]: {
+    resourceKind: "CLINIC_PROFILE",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.CLINIC_MEDICAL_PROFILE_MANAGE]: {
+    resourceKind: "PLATFORM_OPERATIONS",
+    allowedRoles: ["PLATFORM_ADMIN"],
     requiredQualification: null,
   },
   [authorizationActionIds.CLINIC_STAFF_ROSTER_READ]: {

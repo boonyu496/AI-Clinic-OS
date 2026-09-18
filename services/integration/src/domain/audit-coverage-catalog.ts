@@ -349,6 +349,17 @@ export const AUDIT_COVERAGE_CATALOG: readonly AuditCoverageEntry[] = [
       "services/integration/src/routes/display-preferences.test.ts",
   },
   {
+    family: "PLATFORM",
+    event: "CLINIC_MEDICAL_PROFILE_UPDATED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/domain/clinic-medical-profile.ts",
+      "services/integration/src/routes/clinic-medical-profile.ts",
+    ],
+    failClosedEvidence:
+      "services/integration/src/routes/clinic-medical-profile.test.ts",
+  },
+  {
     family: "AUDIT_META",
     event: "AUDIT_QUERY_OR_EXPORT",
     status: "GAP_DOCUMENTED",

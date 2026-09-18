@@ -8,6 +8,17 @@ import {
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { KnowledgeRetrievalPanel } from "./KnowledgeRetrievalPanel";
 
+vi.mock("./use-clinic-medical-profile", () => ({
+  useClinicMedicalProfile: () => ({
+    profile: {
+      configured: false,
+      medicineType: null,
+      knowledgeProfileId: null,
+    },
+    error: undefined,
+  }),
+}));
+
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();

@@ -717,4 +717,49 @@ describe("ClinicalRecordApplicationService", () => {
       }),
     );
   });
+
+  it("rejects a TCM diagnosis coding when the clinic is western", async () => {
+    const createCondition = vi.fn();
+    const service = new ClinicalRecordApplicationService({
+      gateway: gateway({ createCondition }),
+      accessAuditRepository: { recordRead: vi.fn() },
+      writeIntentRepository: intentRepository(),
+      clinicMedicalProfileRepository: {
+        find: vi.fn().mockResolvedValue({
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          medicineType: "WESTERN",
+          version: 1,
+          lastIdempotencyKey: "key-1",
+          lastCorrelationId: "corr-1",
+          createdAt: "2026-09-18T00:00:00.000Z",
+          updatedAt: "2026-09-18T00:00:00.000Z",
+          updatedBy: "platform-admin-1",
+        }),
+        saveWithAudit: vi.fn(),
+      },
+    });
+
+    await expect(
+      service.confirmCondition({
+        context,
+        encounterId: "encounter-1",
+        actor,
+        correlationId: "corr-condition-tcm",
+        idempotencyKey: "idem-condition-tcm",
+        condition: {
+          encounterId: "encounter-1",
+          code: [
+            {
+              system: "urn:cn:gb-t-15657:2021",
+              code: "SYN-TCM-COLD",
+            },
+          ],
+          clinicalStatus: "active",
+          verificationStatus: "confirmed",
+        },
+      }),
+    ).rejects.toMatchObject({ code: "DIAGNOSIS_SYSTEM_NOT_ENABLED" });
+    expect(createCondition).not.toHaveBeenCalled();
+  });
 });

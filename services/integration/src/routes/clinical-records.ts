@@ -28,6 +28,7 @@ import type { AuthorizationService } from "../ports/authorization-service.js";
 import type { ClinicalAccessAuditRepository } from "../ports/clinical-access-audit-repository.js";
 import type { ClinicalRecordGateway } from "../ports/clinical-record-gateway.js";
 import type { ClinicalWriteIntentRepository } from "../ports/clinical-write-intent-repository.js";
+import type { ClinicMedicalProfileRepository } from "../ports/clinic-medical-profile-repository.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
 
 const encounterParamsSchema = z.object({
@@ -51,6 +52,7 @@ export interface ClinicalRecordRouteOptions {
   clinicalRecordGateway?: ClinicalRecordGateway;
   clinicalAccessAuditRepository?: ClinicalAccessAuditRepository;
   clinicalWriteIntentRepository?: ClinicalWriteIntentRepository;
+  clinicMedicalProfileRepository?: ClinicMedicalProfileRepository;
   principalResolver?: PrincipalResolver;
   authorizationService: AuthorizationService;
 }
@@ -208,6 +210,12 @@ function buildService(options: ClinicalRecordRouteOptions) {
     gateway,
     accessAuditRepository,
     writeIntentRepository,
+    ...(options.clinicMedicalProfileRepository
+      ? {
+          clinicMedicalProfileRepository:
+            options.clinicMedicalProfileRepository,
+        }
+      : {}),
   });
 }
 

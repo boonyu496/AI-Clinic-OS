@@ -795,7 +795,7 @@ interface KnowledgeProfile {
 
 ### 8.1 诊所医学类型配置
 
-> `platform.clinic_medical_profile` **不是 Phase 1 交付物**，须另批准。西药生产规则包 ID 是 `clinic.p0.core` v1，不存在 `clinic.p0.western-core.v1`。
+> `platform.clinic_medical_profile` **不是 Phase 1 交付物**，须另批准。西药生产规则包 ID 是 `clinic.p0.core` v1，不存在 `clinic.p0.western-core.v1`。ACI-0234 / ADR-036 已把 WP-4.1 **软件切片**落到 Integration 表 `clinic_medical_profile`（主键 `(tenant_id, clinic_id)`，不是下方草稿里的 `clinic_id UUID`）。计划草稿 SQL 不得当作已应用 schema。
 
 ```sql
 -- DEFERRED. Not in Phase 1. Do not treat as authorized schema.
@@ -968,10 +968,11 @@ integrated_clinic:
 ### Phase 4：诊所差异化与完善（2-4 周）
 
 ```text
-工作包 4.1：诊所类型配置
-  - Platform Admin 诊所医学类型配置 UI
-  - 根据诊所类型动态显示/隐藏功能模块
-  - 中医/西医/中西医诊断编码自动切换
+工作包 4.1：诊所类型配置（ACI-0234 软件切片，隔离候选；不是 PRODUCTION-READY）
+  - Platform Admin 诊所医学类型配置 UI（只提交 WESTERN|TCM|INTEGRATED）
+  - 根据诊所类型动态显示/隐藏功能模块（服务端仍强制诊断系统与 rx_mode）
+  - 中医/西医/中西医诊断编码自动切换；未配置保留 ICD-10 + 横幅
+  - 明确未做：WP-4.2；正式 GB/T 导入；cross-check 包；中药包会签
 
 工作包 4.2：医生知识维护
   - 诊所医生自行补充/修正药品信息的界面

@@ -18,7 +18,13 @@ import type {
 import { isNoKnownAllergyCoding } from "../domain/clinical-records.js";
 import { assertEffectiveTimeAllowed } from "../domain/clinical-records.js";
 import { AppError } from "../errors.js";
+import {
+  assertDiagnosisSystemAllowed,
+  toClinicMedicalProfileView,
+  unconfiguredClinicMedicalProfileView,
+} from "../domain/clinic-medical-profile.js";
 import type { ClinicalAccessAuditRepository } from "../ports/clinical-access-audit-repository.js";
+import type { ClinicMedicalProfileRepository } from "../ports/clinic-medical-profile-repository.js";
 import type { ClinicalRecordGateway } from "../ports/clinical-record-gateway.js";
 import type {
   ClinicalWriteEvent,
@@ -80,6 +86,7 @@ export interface ClinicalRecordApplicationDependencies {
   gateway: ClinicalRecordGateway;
   accessAuditRepository: ClinicalAccessAuditRepository;
   writeIntentRepository: ClinicalWriteIntentRepository;
+  clinicMedicalProfileRepository?: ClinicMedicalProfileRepository;
 }
 
 export class ClinicalRecordApplicationService {
@@ -300,6 +307,19 @@ export class ClinicalRecordApplicationService {
         "只有具备医师资格的医生可以确认并签署诊断。",
         false,
       );
+    }
+    const medicalProfile = this.dependencies.clinicMedicalProfileRepository
+      ? toClinicMedicalProfileView(
+          await this.dependencies.clinicMedicalProfileRepository.find(
+            input.context,
+          ),
+        )
+      : unconfiguredClinicMedicalProfileView;
+    for (const coding of input.condition.code) {
+      assertDiagnosisSystemAllowed({
+        view: medicalProfile,
+        system: coding.system,
+      });
     }
     const encounter = await this.dependencies.gateway.assertEncounterScope(
       input.context,
