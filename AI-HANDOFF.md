@@ -5380,3 +5380,27 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 数据归属/权限/审计/临床安全影响：只读复核不改变运行态。知识参考仍属 Integration，非 Medplum 病历/处方或 ERP；现有正例固定 DRAFT/STAGED，但 NMPA 声明、审计不明态与来源追溯不足，不能通过验收。
 - 阻塞和下一步：实施者在受控隔离候选修复三项并提供新 SHA/父链、反例与自检；另一非实施者重审。不得自签、merge、push 或 deploy；真实 Postgres 仍 `UNVERIFIED`。
 - 建议技能：独立复核 SOP、治理流程；无专名可用技能。
+
+## 2026-09-18 19:48 GMT+8 — cursor@host — ACI-0236 VR-023601 三项 P1 返修
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-18 19:48 GMT+8；**AWAITING_VALIDATION**。隔离候选 `candidate/knowledge-phase2-wp21-official`。返修代码 SHA `2cbf6e5cabe46bcb65fe24ad58df86624a5e1000`（父 `ac3ab3172c02ae1798bbc0c43a888a8a75455620`）。证据上限 **`TESTED`**。真实 Postgres persist **`UNVERIFIED`**。不是 `INTEGRATION-VERIFIED`、不是 `E2E-VERIFIED`、不是 `PRODUCTION-READY`。未合入、未 push、未部署。不是 794 种已填充。实施者未自签。
+- 任务目标：按 VR-023601 一次性修复三项阻断：未映射 NMPA 可入库、提交回执丢失误报失败审计、官方来源 URL/版本为 null。
+- 完成结果：
+  1. Python 合并器与 TS `importWesternOfficialIdentity` 均对照显式 `productLinks`；伪造 `generatedBy` + 未映射批准文号失败关闭；纯 NEDL 不得携未核验文号/厂家；重复 link 拒绝。
+  2. 共享 persist helper 在 `KNOWLEDGE_WRITE_OUTCOME_UNKNOWN` 时用原 `releaseId/auditId` 只读核对；已成功则返回成功，核不实则持续不明，不写 `IMPORT_FAILED`；CLI 提示不要换新键盲重试。
+  3. 官方 DRAFT 批次写入 `sourceUrl` / `versionLabel` / `sourceRevision`（摘录哈希）与 `TEST_EXTRACT_UNVERIFIED` 或 `OPERATOR_NOTICE_UNVERIFIED`，不得自称已核验公告。
+- 变更文件：返修提交 12 个路径见 `git show --stat 2cbf6e5cabe46bcb65fe24ad58df86624a5e1000`；本条治理更新见 `AI-ONDUTY.md`、`AI-HANDOFF.md`、`.agents/work-items/handoffs/**`、`docs/governance/NEXT-TASK-ROADMAP.md`。
+- 实际执行的检查及结果：
+  - Python `test_ingestion_scaffold.py` 43 PASS
+  - Integration 8 文件 71 PASS（含官方负例、回执丢失、来源锚点、CLI 不明态、方剂/审核回归）
+  - Integration `tsc --noEmit` PASS
+  - 改动 TS ESLint PASS；Prettier 已写回
+  - 全量 `pnpm verify`、真库 0058 迁移、浏览器 E2E 未跑
+- 数据归属/权限/审计/临床安全影响：官方身份仍属 Integration 知识参考，不是 Patient / MedicationRequest / ERP。导入仍固定 DRAFT+STAGED。不明态不伪造失败审计。测试摘录不得标已核验说明书。
+- 阻塞或剩余风险：无 `TEST_DATABASE_URL` 时真库 persist UNVERIFIED；794 行真实摘录与医生审核发布未做。
+- 下一步明确动作：
+  1. 非 cursor@host 对 SHA `2cbf6e5cabe46bcb65fe24ad58df86624a5e1000` 独立重审；
+  2. 未获授权前严禁自签、merge、push 或 deploy。
+- 建议技能：`handoff`、独立复核七步法。
+

@@ -76,7 +76,7 @@
 
 | 顺序 | Task / Gate                       | 当前状态                   | 进入下一步的条件                                                                                 |
 | ---: | --------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------ |
-|    1 | ACI-0236 WP-2.1 官方基药身份      | AWAITING_VALIDATION        | 待非 cursor@host 对隔离候选 exact SHA 独立复核；实施者不得自签；不是 794 种已填充                |
+|    1 | ACI-0236 WP-2.1 官方基药身份      | AWAITING_VALIDATION        | 待非 cursor@host 对返修 SHA `2cbf6e5cabe46bcb65fe24ad58df86624a5e1000` 独立重审；实施者不得自签；不是 794 种已填充 |
 |    2 | ACI-0235 WP-4.2 诊所自有方剂      | ACCEPTED                   | VR-023503 PASS；所有者授权 AP-023501；代码 SHA `c75980d` 已合入 main；真库交错 UNVERIFIED        |
 |    3 | ACI-0234 WP-4.1 诊所医学类型      | ACCEPTED                   | VR-023403 PASS；所有者授权 AP-023401；代码 SHA `6922650` 已合入 main；真库交错 UNVERIFIED        |
 |    3 | ACI-0210 R1 密钥治理              | AWAITING_VALIDATION        | D-03 修正 + ADR-031 Proposed；禁止自我验收；代码属 ACI-0211                                      |
