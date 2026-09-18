@@ -991,12 +991,12 @@ integrated_clinic:
 1. **同意**从登记的 GitHub 开源项目导入数据作为知识库基础（tcm-db、TCM-Ancient-Books、TCMOC，以及 yuanyanyao）。导入保持 `DRAFT`，须诊所医生审核后才能启用。
 2. **接受**使用 Python 脚本从药监局公开查询页面采集公开显示字段。默认 dry-run；live 须显式确认；禁止登录/验证码/限流绕过。
 3. **先做安全规则数据**，再做批量知识库填充。
-4. **先完成数据基础设施，再提交 ADR 批准 L4 用药候选。** 见 [ADR-035](./adr/ADR-035-L4-MEDICATION-CANDIDATES.md)（`Proposed`，尚未接受，未实现 L4 API）。
+4. **L4 用药候选软件切片已接受（ADR-035），生产能力未完成。** 见 [ADR-035](./adr/ADR-035-L4-MEDICATION-CANDIDATES.md)（2026-09-17 所有者已接受为 `Accepted — 仅软件切片`，ACI-0232/0233 已合入 main；但西药结构化知识未审核发布、患者安全事实不完整、PostgreSQL 持久化未实现、中药包未会签，不是 `PRODUCTION-READY`）。
 
 > [!WARNING]
 > **重要约束提醒**（来自 [07-AI-CLINICAL-SAFETY.md](./07-AI-CLINICAL-SAFETY.md)）：
 >
-> - L4 用药方案候选**需要独立批准**；ADR-035 在基础设施完成后提交，**接受前不得实现或启用**
+> - L4 用药方案候选**软件切片已接受**（ACI-0232/0233 已合入）；从软件切片推进到生产就绪仍需：西药知识结构化+审核发布、患者安全事实完整（当前用药与相互作用）、PostgreSQL 持久化、E2E 验证、诊所医生会签，中药包未会签前不得用于生产推荐
 > - 商业药典/规则许可需另行 ADR
 > - 所有导入的知识数据最终必须经过诊所医生审核
 > - Safety Engine 扩展后必须运行完整临床安全回归测试

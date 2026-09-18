@@ -5464,5 +5464,22 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   2. 等待项目所有者下一步指令，或按路线图认领下一任务（如 ACI-0210 R1 密钥治理）。
 - 建议技能：`handoff`、`governance`。
 
+## 2026-09-18 20:52 GMT+8 — antigravity@host — implementation_plan.md 第十节 ADR-035 状态修正（TESTED / 文档修订）
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-18 20:52 GMT+8；`TESTED`（仅文档修订）。
+- 任务目标：根据 Copilot 审查建议逐项对比审核结果及所有者确认，执行第一步修复：更新 `docs/implementation_plan.md` 第十节关键决策确认中关于 ADR-035 的过时描述。
+- 完成结果：修正 `docs/implementation_plan.md` 第 994 行与第 999 行关于 ADR-035 状态的表述，从原先过时的「`Proposed`，尚未接受，未实现 L4 API」更新为已合入的真实状态「2026-09-17 所有者已接受为 `Accepted — 仅软件切片`，ACI-0232/0233 已合入 main；但西药结构化知识未审核发布、患者安全事实不完整、PostgreSQL 持久化未实现、中药包未会签，不是 `PRODUCTION-READY`」，消除歧义与误导。
+- 变更文件：`docs/implementation_plan.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际执行的检查及结果：
+  - `git diff docs/implementation_plan.md` 严格核对差异仅针对第十节 ADR-035 描述；
+  - 治理四检通过：`check-governance.mjs` PASS、`check-work-items.mjs` PASS、`check-handoffs.mjs` PASS (109)、`check-sensitive-logs.mjs` PASS。
+- 数据归属/权限/审计/临床安全影响：纯文档修正，无代码与数据库变更，不改变任何数据归属、权限、审计或临床安全行为；继续明确 L4 用药候选仅为软件切片，非生产就绪。
+- 阻塞或剩余风险：无。真实用药推荐落地仍受限于结构化西药知识审核发布（依赖后续新工单）、患者当前用药安全事实快照补全、持久化等前置条件。
+- 下一步明确动作：
+  1. 待所有者或团队按优先级推进后续实质工单：P1-A（补全 Medplum MedicationRequest 患者当前用药事实快照）与 P1-B（西药说明书结构化导入并经医生审核发布）；
+  2. 释放锁为 `FREE`。
+- 建议技能：`handoff`、`governance`。
+
 
 
