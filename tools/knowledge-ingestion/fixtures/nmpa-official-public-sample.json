@@ -1,0 +1,13 @@
+{
+  "licenseKind": "NMPA_PUBLIC_QUERY",
+  "reviewStatus": "DRAFT",
+  "note": "Public-field identity sidecar for tests. Not a live NMPA product-page dump and not label prose.",
+  "items": [
+    {
+      "approvalNumber": "国药准字H00000001",
+      "genericName": "阿莫西林",
+      "dosageForm": "胶囊剂",
+      "manufacturer": "公开查询示范企业"
+    }
+  ]
+}

@@ -1060,6 +1060,316 @@ class IngestionScaffoldTests(unittest.TestCase):
         self.assertIn("clinic.p0.tcm-core", completed.stdout)
         self.assertIn("productionPinned False", completed.stdout)
 
+    def test_nmpa_merge_by_name_is_refused(self) -> None:
+        completed = subprocess.run(
+            [sys.executable, str(SCRIPTS / "scrape_nmpa.py"), "--merge-by-name"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(completed.returncode, 2)
+        self.assertIn("KNOWLEDGE_AMBIGUOUS_IDENTITY", completed.stderr)
+
+
+class OfficialNedlIdentityTests(unittest.TestCase):
+    OFFICIAL_GENERATED_BY = (
+        "tools/knowledge-ingestion/scripts/parse_nedl_identity.py"
+    )
+
+    def test_official_identity_dry_run_stays_draft(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "official.json"
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "parse_nedl_identity.py"),
+                    "--nmpa",
+                    str(ROOT / "fixtures" / "nmpa-official-public-sample.json"),
+                    "--output",
+                    str(output),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            payload = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(payload["datasetId"], "nedl-2026-identity")
+            self.assertEqual(payload["sourceKind"], "OFFICIAL")
+            self.assertEqual(payload["licenseKind"], "OFFICIAL_PUBLIC_NOTICE")
+            self.assertEqual(payload["reviewStatus"], "DRAFT")
+            self.assertEqual(payload["releaseStatus"], "STAGED")
+            self.assertEqual(payload["persistStatus"], "NOT_PERSISTED")
+            self.assertEqual(payload["generatedBy"], self.OFFICIAL_GENERATED_BY)
+            self.assertFalse(payload["isPatientRecord"])
+            codes = {item["nedlCode"]: item for item in payload["items"]}
+            self.assertEqual(codes["NEDL-W-001"]["dataSource"], "NEDL_NMPA_PUBLIC")
+            self.assertEqual(
+                codes["NEDL-W-001"]["approvalNumber"],
+                "国药准字H00000001",
+            )
+            self.assertEqual(codes["NEDL-P-001"]["dataSource"], "NEDL_2026")
+            self.assertNotIn("indications", codes["NEDL-W-001"])
+            self.assertFalse(codes["NEDL-W-001"]["nedlCode"].startswith("SYN-"))
+            self.assertIn("wrote", completed.stdout)
+
+    def test_official_identity_without_nmpa_sidecar_is_pure_nedl(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "official.json"
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "parse_nedl_identity.py"),
+                    "--output",
+                    str(output),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            payload = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(completed.returncode, 0)
+            self.assertTrue(
+                all(item["dataSource"] == "NEDL_2026" for item in payload["items"])
+            )
+
+    def test_official_live_pdf_without_ack_is_refused(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "out.json"
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "parse_nedl_identity.py"),
+                    "--live-nedl-pdf",
+                    "--output",
+                    str(output),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(completed.returncode, 2)
+            self.assertIn("KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED", completed.stderr)
+            self.assertFalse(output.exists())
+
+    def test_official_live_pdf_http_403_fails_closed(self) -> None:
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+        import threading
+
+        class Forbidden(BaseHTTPRequestHandler):
+            def do_GET(self) -> None:
+                self.send_response(403)
+                self.end_headers()
+
+            def log_message(self, format: str, *args: object) -> None:
+                return
+
+        server = HTTPServer(("127.0.0.1", 0), Forbidden)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                output = Path(tmp) / "out.json"
+                url = f"http://127.0.0.1:{server.server_address[1]}/nedl.pdf"
+                completed = subprocess.run(
+                    [
+                        sys.executable,
+                        str(SCRIPTS / "parse_nedl_identity.py"),
+                        "--live-nedl-pdf",
+                        "--accept-public-policy",
+                        "--source-url",
+                        url,
+                        "--delay-seconds",
+                        "1",
+                        "--output",
+                        str(output),
+                    ],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(completed.returncode, 2)
+                self.assertIn("HTTP 403", completed.stderr)
+                self.assertFalse(output.exists())
+        finally:
+            server.shutdown()
+            server.server_close()
+
+    def test_official_pdf_extract_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            pdf = Path(tmp) / "scan.pdf"
+            output = Path(tmp) / "out.json"
+            pdf.write_bytes(b"%PDF-1.4 fake scan")
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "parse_nedl_identity.py"),
+                    "--nedl",
+                    str(pdf),
+                    "--output",
+                    str(output),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(completed.returncode, 2)
+            self.assertIn("KNOWLEDGE_ROW_INVALID", completed.stderr)
+            self.assertFalse(output.exists())
+
+    def test_official_merge_by_name_is_refused(self) -> None:
+        completed = subprocess.run(
+            [
+                sys.executable,
+                str(SCRIPTS / "parse_nedl_identity.py"),
+                "--merge-by-name",
+            ],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(completed.returncode, 2)
+        self.assertIn("KNOWLEDGE_AMBIGUOUS_IDENTITY", completed.stderr)
+
+    def test_official_syn_prefix_herb_prose_and_duplicate_fail(self) -> None:
+        cases = [
+            (
+                {
+                    "licenseKind": "OFFICIAL_PUBLIC_NOTICE",
+                    "datasetId": "nedl-2026-identity",
+                    "items": [
+                        {
+                            "nedlCode": "SYN-001",
+                            "genericName": "阿莫西林",
+                            "drugType": "WESTERN",
+                        }
+                    ],
+                },
+                "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
+            ),
+            (
+                {
+                    "licenseKind": "OFFICIAL_PUBLIC_NOTICE",
+                    "datasetId": "nedl-2026-identity",
+                    "items": [
+                        {
+                            "nedlCode": "NEDL-H-001",
+                            "genericName": "甘草",
+                            "drugType": "TCM_HERB",
+                        }
+                    ],
+                },
+                "KNOWLEDGE_TCM_HERB_NOT_IN_WP21",
+            ),
+            (
+                {
+                    "licenseKind": "OFFICIAL_PUBLIC_NOTICE",
+                    "datasetId": "nedl-2026-identity",
+                    "items": [
+                        {
+                            "nedlCode": "NEDL-W-009",
+                            "genericName": "阿莫西林",
+                            "drugType": "WESTERN",
+                            "indications": "说明书正文",
+                        }
+                    ],
+                },
+                "KNOWLEDGE_COPYRIGHTED_PROSE_FORBIDDEN",
+            ),
+            (
+                {
+                    "licenseKind": "OFFICIAL_PUBLIC_NOTICE",
+                    "datasetId": "nedl-2026-identity",
+                    "items": [
+                        {
+                            "nedlCode": "NEDL-W-001",
+                            "genericName": "阿莫西林",
+                            "drugType": "WESTERN",
+                        },
+                        {
+                            "nedlCode": "NEDL-W-001",
+                            "genericName": "阿莫西林胶囊",
+                            "drugType": "WESTERN",
+                        },
+                    ],
+                },
+                "KNOWLEDGE_AMBIGUOUS_IDENTITY",
+            ),
+        ]
+        for payload, code in cases:
+            with self.subTest(code=code, name=payload["items"][0]["genericName"]):
+                with tempfile.TemporaryDirectory() as tmp:
+                    nedl = Path(tmp) / "nedl.json"
+                    output = Path(tmp) / "out.json"
+                    nedl.write_text(
+                        json.dumps(payload, ensure_ascii=False),
+                        encoding="utf-8",
+                    )
+                    completed = subprocess.run(
+                        [
+                            sys.executable,
+                            str(SCRIPTS / "parse_nedl_identity.py"),
+                            "--nedl",
+                            str(nedl),
+                            "--output",
+                            str(output),
+                        ],
+                        capture_output=True,
+                        text=True,
+                    )
+                    self.assertEqual(completed.returncode, 2)
+                    self.assertIn(code, completed.stderr)
+                    self.assertFalse(output.exists())
+
+    def test_official_unmapped_nmpa_sidecar_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            nmpa = Path(tmp) / "nmpa.json"
+            output = Path(tmp) / "out.json"
+            nmpa.write_text(
+                json.dumps(
+                    {
+                        "licenseKind": "NMPA_PUBLIC_QUERY",
+                        "reviewStatus": "DRAFT",
+                        "items": [
+                            {
+                                "approvalNumber": "国药准字H99999999",
+                                "genericName": "阿莫西林",
+                            }
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "parse_nedl_identity.py"),
+                    "--nmpa",
+                    str(nmpa),
+                    "--output",
+                    str(output),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(completed.returncode, 2)
+            self.assertIn("KNOWLEDGE_AMBIGUOUS_IDENTITY", completed.stderr)
+            self.assertFalse(output.exists())
+
+    def test_official_success_refuses_existing_custom_output(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "private-notes.json"
+            original = b'{"ownerNote":"KEEP-OFFICIAL"}'
+            output.write_bytes(original)
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "parse_nedl_identity.py"),
+                    "--output",
+                    str(output),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(completed.returncode, 2)
+            self.assertIn("KNOWLEDGE_ROW_INVALID", completed.stderr)
+            self.assertEqual(output.read_bytes(), original)
+
 
 if __name__ == "__main__":
     unittest.main()

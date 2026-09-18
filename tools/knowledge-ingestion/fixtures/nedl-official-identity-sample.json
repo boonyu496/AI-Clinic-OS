@@ -1,0 +1,21 @@
+{
+  "licenseKind": "OFFICIAL_PUBLIC_NOTICE",
+  "datasetId": "nedl-2026-identity",
+  "note": "Official-shaped public-policy identity extract for tests. Not the 794-row 2026 catalog, not a PDF, and not for clinical use until clinic-doctor review.",
+  "items": [
+    {
+      "nedlCode": "NEDL-W-001",
+      "genericName": "阿莫西林",
+      "drugType": "WESTERN",
+      "dosageForm": "胶囊剂",
+      "strength": "0.25g",
+      "pinyin": "amoxicillin"
+    },
+    {
+      "nedlCode": "NEDL-P-001",
+      "genericName": "复方丹参片",
+      "drugType": "TCM_PATENT",
+      "dosageForm": "片剂"
+    }
+  ]
+}

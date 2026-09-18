@@ -34,6 +34,16 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--delay-seconds", type=float, default=2.0)
     parser.add_argument("--fixture", type=Path, default=DEFAULT_FIXTURE)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument(
+        "--product-json",
+        type=Path,
+        help="Operator-supplied NMPA_PUBLIC_QUERY public-field sidecar. Not live product pages.",
+    )
+    parser.add_argument(
+        "--merge-by-name",
+        action="store_true",
+        help="Forbidden. Official NEDL merge uses explicit productLinks only.",
+    )
     return parser.parse_args()
 
 
@@ -42,6 +52,21 @@ def load_fixture(path: Path) -> dict:
     if payload.get("licenseKind") != "SYNTHETIC_TEST_ONLY":
         raise SystemExit("fixture must be marked SYNTHETIC_TEST_ONLY")
     return payload
+
+
+def load_operator_public_fields(path: Path) -> dict:
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if payload.get("licenseKind") != "NMPA_PUBLIC_QUERY":
+        raise SystemExit("operator sidecar must be marked NMPA_PUBLIC_QUERY")
+    if payload.get("reviewStatus") in {"APPROVED", "PUBLISHED", "ACTIVE"}:
+        raise SystemExit("operator sidecar must not arrive pre-approved")
+    return {
+        **payload,
+        "reviewStatus": "DRAFT",
+        "dryRun": True,
+        "homeUrl": HOME_URL,
+        "note": "Operator-supplied public fields only. Merge into NEDL via parse_nedl_identity.py productLinks.",
+    }
 
 
 def fetch_public_home(delay_seconds: float) -> dict:
@@ -79,11 +104,20 @@ def write_output(path: Path, payload: dict) -> None:
 
 def main() -> int:
     args = parse_args()
+    if args.merge_by_name:
+        print(
+            "KNOWLEDGE_AMBIGUOUS_IDENTITY: Refusing name-based NMPA merge; "
+            "use explicit productLinks in parse_nedl_identity.py.",
+            file=sys.stderr,
+        )
+        return 2
     if args.live:
         if not args.accept_public_query:
             print("Refusing live fetch without --accept-public-query.", file=sys.stderr)
             return 2
         payload = fetch_public_home(args.delay_seconds)
+    elif args.product_json:
+        payload = load_operator_public_fields(args.product_json)
     else:
         payload = load_fixture(args.fixture)
         payload = {

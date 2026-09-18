@@ -31,6 +31,12 @@
     "collectionPolicy": "public-display-only",
     "liveFetchDefault": false
   },
+  "nedlOfficialPublicNotice": {
+    "datasetId": "nedl-2026-identity",
+    "collectionPolicy": "operator-structured-extract-default",
+    "livePdfDefault": false,
+    "note": "Official identity fields only. PDF/scan is not parsed. 794-row catalog bodies stay out of git."
+  },
   "firstPartySafety": {
     "rulePackId": "clinic.p0.tcm-core",
     "resource": "services/integration/resources/safety/clinic-p0-tcm-core-v1.json",

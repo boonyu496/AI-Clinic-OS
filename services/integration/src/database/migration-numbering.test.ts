@@ -56,5 +56,8 @@ describe("integration migration numbering", () => {
     expect(names).toContain("0055_knowledge_clinic_formula_author_audit.sql");
     expect(names).toContain("0056_knowledge_clinic_formula_operation.sql");
     expect(names).toContain("0057_knowledge_clinic_formula_catalog_lock.sql");
+    expect(names).toContain(
+      "0058_knowledge_official_public_notice_license.sql",
+    );
   });
 });

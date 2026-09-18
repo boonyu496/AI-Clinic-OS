@@ -174,4 +174,53 @@ describe("stageWesternKnowledgeRelease", () => {
       message: westernKnowledgeIngestionCopy.liveRefused,
     });
   });
+
+  it("stages official public-policy identity as DRAFT and refuses SYN- mix", () => {
+    const official = stageWesternKnowledgeRelease(
+      command({
+        datasetId: "nedl-2026-identity",
+        sourceKind: "OFFICIAL",
+        licenseKind: "OFFICIAL_PUBLIC_NOTICE",
+        title: "国家基本药物目录公开身份",
+        publisher: "National Essential Drug List public notice",
+        drugs: [
+          {
+            id: "drug-official-1",
+            drugType: "WESTERN",
+            genericName: "阿莫西林",
+            nedlCode: "NEDL-W-001",
+            dataSource: "NEDL_2026",
+          },
+          {
+            id: "drug-official-2",
+            drugType: "TCM_PATENT",
+            genericName: "复方丹参片",
+            nedlCode: "NEDL-P-001",
+            dataSource: "NEDL_NMPA_PUBLIC",
+            approvalNumber: "国药准字H00000001",
+          },
+        ],
+      }),
+    );
+    expect(official.ok).toBe(true);
+    if (!official.ok) return;
+    expect(official.release.reviewStatus).toBe("DRAFT");
+    expect(official.release.status).toBe("STAGED");
+    expect(official.release.licenseKind).toBe("OFFICIAL_PUBLIC_NOTICE");
+    expect(official.audit.eventType).toBe("KNOWLEDGE_RELEASE_IMPORTED");
+
+    expect(
+      stageWesternKnowledgeRelease(
+        command({
+          datasetId: "nedl-2026-identity",
+          sourceKind: "OFFICIAL",
+          licenseKind: "OFFICIAL_PUBLIC_NOTICE",
+          drugs: [{ ...western, dataSource: "NEDL_2026" }],
+        }),
+      ),
+    ).toMatchObject({
+      ok: false,
+      code: "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
+    });
+  });
 });

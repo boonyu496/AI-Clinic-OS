@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { InMemoryKnowledgeReferenceCatalogRepository } from "../adapters/construction/in-memory-knowledge-reference-catalog-repository.js";
+import { stableWesternKnowledgeDrugId } from "../domain/knowledge-western-ingestion.js";
 import {
   parseStageWesternKnowledgeArgs,
   stageWesternKnowledgeFromCli,
@@ -141,5 +142,77 @@ describe("stageWesternKnowledgeFromCli", () => {
     expect(result.message).toContain("KNOWLEDGE_ACTOR_NOT_AUTHORIZED");
     expect(repository.drugs).toEqual([]);
     expect(repository.audits).toEqual([]);
+  });
+
+  it("routes official generatedBy payloads to the official env allowlist", async () => {
+    const tempDir = await mkdtemp(path.join(tmpdir(), "wp21-official-cli-"));
+    const payload = path.join(tempDir, "official.json");
+    await writeFile(
+      payload,
+      JSON.stringify({
+        datasetId: "nedl-2026-identity",
+        sourceKind: "OFFICIAL",
+        licenseKind: "OFFICIAL_PUBLIC_NOTICE",
+        reviewStatus: "DRAFT",
+        releaseStatus: "STAGED",
+        persistStatus: "NOT_PERSISTED",
+        generatedBy: "tools/knowledge-ingestion/scripts/parse_nedl_identity.py",
+        isPatientRecord: false,
+        items: [
+          {
+            sourceIdentityId: stableWesternKnowledgeDrugId("NEDL-W-001"),
+            genericName: "阿莫西林",
+            drugType: "WESTERN",
+            nedlCode: "NEDL-W-001",
+            dataSource: "NEDL_2026",
+          },
+        ],
+      }),
+    );
+    const syntheticOnly = await stageWesternKnowledgeFromCli(
+      {
+        payload,
+        correlationId: "corr-wp21-official",
+        releaseId: RELEASE_ID,
+        auditId: AUDIT_ID,
+        importedAt: "2026-09-18T00:00:00.000Z",
+      },
+      trustedEnv,
+      { repository: new InMemoryKnowledgeReferenceCatalogRepository() },
+    );
+    expect(syntheticOnly.ok).toBe(false);
+    expect(syntheticOnly.message).toContain("KNOWLEDGE_ACTOR_NOT_AUTHORIZED");
+
+    const repository = new InMemoryKnowledgeReferenceCatalogRepository();
+    const result = await stageWesternKnowledgeFromCli(
+      {
+        payload,
+        correlationId: "corr-wp21-official",
+        releaseId: RELEASE_ID,
+        auditId: AUDIT_ID,
+        importedAt: "2026-09-18T00:00:00.000Z",
+      },
+      {
+        KNOWLEDGE_WP21_OFFICIAL_TENANT_ID: "ten_a",
+        KNOWLEDGE_WP21_OFFICIAL_CLINIC_ID: "cli_a",
+        KNOWLEDGE_WP21_OFFICIAL_ACTOR_ID: "importer@host",
+      },
+      { repository },
+    );
+    expect(result.ok).toBe(true);
+    expect(result.message).toContain("reviewStatus=DRAFT");
+    expect(result.message).toContain("status=STAGED");
+    expect(repository.drugs).toHaveLength(1);
+    expect(repository.drugs[0]).toMatchObject({
+      nedlCode: "NEDL-W-001",
+      dataSource: "NEDL_2026",
+      reviewStatus: "DRAFT",
+    });
+    expect(repository.releases[0]).toMatchObject({
+      sourceKind: "OFFICIAL",
+      licenseKind: "OFFICIAL_PUBLIC_NOTICE",
+      status: "STAGED",
+      reviewStatus: "DRAFT",
+    });
   });
 });

@@ -1,0 +1,9 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0236",
+  "gate_kind": "OWNER_EXECUTION_AUTHORIZATION",
+  "issuer": "project_owner@ai-clinic-os",
+  "authorized_at": "2026-09-18T10:11:00Z",
+  "summary": "Owner selected official NEDL/NMPA public identity DRAFT ingest. Isolated WP-2.1 official identity software slice only: identity fields, STAGED, no label prose, no auto-review, synthetic gates unchanged. Not 794-row fill, not TCM countersign, not merge/push/deploy.",
+  "integrity_sha256": "8bb93560a4476515df023d0bc1275e159e40ddcba102efe4a7dc0a445cc53f59"
+}

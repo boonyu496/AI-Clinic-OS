@@ -5320,3 +5320,52 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   1. 按交付路线图看板，下一待认领任务为 ACI-0210（R1 密钥治理）或项目所有者指定的工作包；
   2. 保持在岗锁 FREE，等待下一轮任务领取。
 - 建议技能：`handoff`、`governance`。
+
+## 2026-09-18 17:30 GMT+8 — cursor@host — 用药知识实施计划对照 WP-4.2 完成后只读复审
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-18 17:30 GMT+8；**ASSESSMENT**（只读复审）。证据上限仍为工单已声明等级，不因本复审升格。
+- 任务目标：对照 Antigravity 原规划 `implementation_plan.md` 与仓库现行 `docs/implementation_plan.md`，在 ACI-0235 / WP-4.2 已合入 main 后重新判断是否完整执行，以及仍需修改的问题。
+- 完成结果：
+  1. **WP-4.2 授权切片已完成并合入。** ACI-0235 状态 `ACCEPTED`，独立复核 VR-023503 PASS，所有者审批 AP-023501，代码 SHA `c75980dda7839bd5c4a68b367857bdc431fcd36b` 已合入 main。交付内容仅为诊所自有方剂录入（DRAFT+STAGED，复用审核/发布），不是药品信息修正，不是诊所级安全规则会签。证据上限 `TESTED`，真库交错 `UNVERIFIED`，不是 `PRODUCTION-READY`。
+  2. **原规划全文仍未执行完。** Phase 1–4 落地的是「软件切片 + 合成夹具」，不是 794 种基药/live NMPA/GitHub 全文入库，也不是生产知识库。
+  3. **WP-4.2 原三项只完成 1/3。** 已做：诊所自有方剂。未做（ADR-037 明确另批）：医生改药品信息界面、诊所级安全规则扩展与会签。
+- 变更文件：`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。未改产品代码、迁移、ADR 正文。
+- 实际执行的检查及结果：只读核对工单 ACI-0227～0235、ADR-035/036/037、迁移 0048–0057、`tools/knowledge-ingestion`、方剂路由与 `ClinicFormulaAuthoringPanel` 接线。未跑测试、未 merge/push/deploy。
+- 数据归属/权限/审计/临床安全影响：无运行时变更。自撰方剂仍属 Integration 诊所知识参考，不是 MedicationRequest / ERP。中药包仍未会签。
+- 阻塞或剩余风险：见本会话对用户的复审结论。文档漂移（ADR-035/036/037 仍写「未合入 main」；计划 §9 WP-4.1 仍写「明确未做 WP-4.2」；§10 仍写 ADR-035 为 Proposed；ACI-0227 仍为 AWAITING_VALIDATION）需另授权才能改。
+- 下一步明确动作：
+  1. 不得把本复审当作实施授权；不要开始药品信息修正或规则会签。
+  2. 下一可领取任务仍为 ACI-0210 或所有者指定工作包。
+- 建议技能：`handoff`、`governance`。
+
+## 2026-09-18 18:45 GMT+8 — cursor@host — ACI-0236 官方基药身份 DRAFT 导入软件切片
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-18 18:45 GMT+8；**AWAITING_VALIDATION**。隔离候选 `candidate/knowledge-phase2-wp21-official`。代码 SHA 待冻结提交后回填。证据上限 **`TESTED`**。真实 Postgres persist **`UNVERIFIED`**。不是 `INTEGRATION-VERIFIED`、不是 `E2E-VERIFIED`、不是 `PRODUCTION-READY`。未合入、未 push、未部署。不是 794 种已填充。
+- 任务目标：按 ACI-0236 / ADR-038 增加官方基药公开身份 DRAFT 导入通道，且不放宽合成 WP-2.1 门禁。
+- 完成结果：
+  1. 新建 HIGH 工单 ACI-0236、人类门禁、TaskRequest、ADR-038。
+  2. 加法迁移 0058：`license_kind` 增加 `OFFICIAL_PUBLIC_NOTICE`，不改写 0048。
+  3. `parse_nedl_identity.py` + 官方形态测试夹具 + `wp21-official-import-allowlist.json`；NMPA 侧车仅显式 productLinks。
+  4. 平行 `importWesternOfficialIdentity`；`stage-western-knowledge` 按 `generatedBy` 分流；合成入口仍拒绝非 `SYNTHETIC_TEST_ONLY` 与未登记行。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0236.json`。
+- 实际执行的检查及结果：
+  - Python `test_ingestion_scaffold.py` 37 PASS
+  - Integration 定向 5 文件 30 PASS
+  - Integration `tsc --noEmit` PASS
+  - 改动 TS ESLint PASS；Prettier 已写回
+  - `check-governance` / `check-work-items` / `check-handoffs` / 敏感日志扫描 PASS
+  - 全量 `pnpm verify` 未跑
+- 数据归属/权限/审计/临床安全影响：
+  - 官方身份仍属 Integration 诊所知识参考，不是 Patient / MedicationRequest / ERP；
+  - 导入固定 DRAFT+STAGED；审计为既有 `KNOWLEDGE_RELEASE_IMPORTED` / `IMPORT_FAILED`，不含说明书正文；
+  - 合成 WP-2.1 门禁未放宽；官方 `SYN-` 混入失败关闭；
+  - DRAFT 官方行不进 WP-3.1，不得显示为已核验说明书。
+- 阻塞或剩余风险：
+  - 无 `TEST_DATABASE_URL` 时真库 persist UNVERIFIED；
+  - 794 行真实摘录、诊所医生审核发布、中药包会签均未做。
+- 下一步明确动作：
+  1. 冻结 exact SHA 后由非 cursor@host 独立复核；
+  2. 未获授权前严禁自签、merge、push 或 deploy。
+- 建议技能：`handoff`、`governance`、独立复核七步法。
