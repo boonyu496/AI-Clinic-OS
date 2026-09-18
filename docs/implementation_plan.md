@@ -912,10 +912,12 @@ integrated_clinic:
 工作包 2.1：西药知识导入
   - 基本药物目录 794 种 → drug_catalog
     （当前软件切片：合成 NEDL 夹具身份行 → knowledge_reference_drug，DRAFT/STAGED；
-     不是 794 种官方目录已入库）
+     ACI-0236 另提供平行官方身份通道：公开身份摘录 → DRAFT/STAGED，不是 794 种
+     已入库，不是自动审核发布）
   - NMPA 药品注册信息采集（先采集基药范围）
-    （当前软件切片：与 NMPA 公开字段夹具按唯一身份合并；同名多批准号与
-     TCM_HERB 失败关闭；live 产品页仍拒绝）
+    （当前软件切片：合成路径与 NMPA 公开字段夹具按唯一身份合并；官方路径仅经
+     显式 productLinks 合并操作者提供的 NMPA_PUBLIC_QUERY 侧车；同名多批准号与
+     TCM_HERB 失败关闭；live 产品页默认拒绝，403/412/429 失败关闭）
   - yuanyanyao 药品说明书导入（有结构化的品种）
     （当前软件切片：身份字段夹具，不复制说明书正文，不 clone GitHub）
 

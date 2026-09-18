@@ -119,6 +119,10 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
   failNextDrugId: string | null = null;
   failNextSuccessAudit = false;
   failNextCommitAck = false;
+  failNextStagedCommitAck = false;
+  failNextUnpersistedCommitAck = false;
+  failNextPersistAudit = false;
+  failNextConfirmRead = false;
   beforeClinicFormulaCommit?: () => Promise<void> | void;
 
   async listReleaseContent(scope: {
@@ -194,6 +198,10 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
     const acupointSnapshot = this.acupoints.map((row) => ({ ...row }));
     const auditSnapshot = this.audits.map(cloneAudit);
     try {
+      if (this.failNextUnpersistedCommitAck) {
+        this.failNextUnpersistedCommitAck = false;
+        throw new KnowledgeWriteOutcomeUnknownError();
+      }
       this.releases.push(cloneRelease(input.release));
       for (const drug of drugs) {
         if (this.failNextDrugId && drug.id === this.failNextDrugId) {
@@ -231,9 +239,24 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
       this.audits.splice(0, this.audits.length, ...auditSnapshot);
       throw error;
     }
+    if (this.failNextStagedCommitAck) {
+      this.failNextStagedCommitAck = false;
+      throw new KnowledgeWriteOutcomeUnknownError();
+    }
   }
 
   async persistAudit(audit: KnowledgeIngestionAuditRecord): Promise<void> {
+    if (this.failNextPersistAudit) {
+      this.failNextPersistAudit = false;
+      throw new KnowledgeImportPersistError(
+        "synthetic failure-audit persist failure",
+      );
+    }
+    if (this.audits.some((existing) => existing.id === audit.id)) {
+      throw new KnowledgeIdentityConflictError(
+        "唯一约束冲突: knowledge_ingestion_audit_pkey",
+      );
+    }
     this.audits.push(cloneAudit(audit));
   }
 
@@ -255,6 +278,10 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
     clinicId: string;
     releaseId: string;
   }): Promise<KnowledgeReviewReleaseRecord | null> {
+    if (this.failNextConfirmRead) {
+      this.failNextConfirmRead = false;
+      throw new KnowledgeWriteOutcomeUnknownError();
+    }
     const match = this.releases.find(
       (release) =>
         release.id === scope.releaseId &&
@@ -454,6 +481,10 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
     clinicId: string;
     releaseId: string;
   }): Promise<KnowledgeReferenceDrugRecord[]> {
+    if (this.failNextConfirmRead) {
+      this.failNextConfirmRead = false;
+      throw new KnowledgeWriteOutcomeUnknownError();
+    }
     return this.drugs
       .filter(
         (drug) =>
@@ -468,6 +499,10 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
     tenantId: string;
     clinicId: string;
   }): Promise<KnowledgeIngestionAuditRecord[]> {
+    if (this.failNextConfirmRead) {
+      this.failNextConfirmRead = false;
+      throw new KnowledgeWriteOutcomeUnknownError();
+    }
     return this.audits
       .filter(
         (audit) =>

@@ -2,9 +2,11 @@
 
 Phase 1 scaffold plus Phase 2 WP-2.1/WP-2.2 fixture staging for clinic
 **reference** data. This directory is not the Knowledge Engine runtime, not a
-patient record, and not an L4 recommender. WP-2.1 does not load 794 official
-NEDL rows, live NMPA product pages, or GitHub clone bodies. WP-2.2 does not
-clone tcm-db / TCM-Ancient-Books / TCMOC, does not live-fetch GB/T 15657, and
+patient record, and not an L4 recommender. WP-2.1 synthetic path does not load
+794 official NEDL rows, live NMPA product pages, or GitHub clone bodies.
+ACI-0236 adds a **parallel official identity path** that still stays DRAFT and
+does not copy 794-row PDFs or label prose into git. WP-2.2 does not clone
+tcm-db / TCM-Ancient-Books / TCMOC, does not live-fetch GB/T 15657, and
 does not copy classic-book prose.
 
 Owner decisions recorded 2026-09-16:
@@ -37,7 +39,8 @@ tools/knowledge-ingestion/
 ├── scripts/
 │   ├── scrape_nmpa.py           # public NMPA query collector (dry-run default)
 │   ├── import_github.py         # clone/record GitHub sources (no clone default)
-│   ├── import_western_reference.py  # WP-2.1 identity merge (not the persist path)
+│   ├── import_western_reference.py  # WP-2.1 synthetic identity merge
+│   ├── parse_nedl_identity.py       # ACI-0236 official identity parse (not persist)
 │   ├── import_tcm_reference.py      # WP-2.2 identity merge (not the persist path)
 │   └── build_safety_rules.py    # pointer to the first-party TCM pack
 └── data/                        # git-ignored raw downloads
@@ -48,14 +51,18 @@ tools/knowledge-ingestion/
 ```bash
 python tools/knowledge-ingestion/scripts/scrape_nmpa.py
 python tools/knowledge-ingestion/scripts/import_western_reference.py
+python tools/knowledge-ingestion/scripts/parse_nedl_identity.py
 python tools/knowledge-ingestion/scripts/import_tcm_reference.py
 # persist the merged JSON through Integration (requires DATABASE_URL and
-# allowlisted KNOWLEDGE_WP21_* or KNOWLEDGE_WP22_* identities; see
-# fixtures/wp21-import-allowlist.json and wp22-import-allowlist.json).
+# allowlisted KNOWLEDGE_WP21_* or KNOWLEDGE_WP21_OFFICIAL_* or KNOWLEDGE_WP22_*
+# identities; see fixtures/wp21-import-allowlist.json,
+# wp21-official-import-allowlist.json and wp22-import-allowlist.json).
 # Env matching is not IAM.
 # pnpm --filter @ai-clinic/integration exec tsx src/database/stage-western-knowledge.ts \
 #   --payload tools/knowledge-ingestion/data/processed/western-reference-draft.json \
 #   --correlation-id corr-wp21 --release-id <uuid> --audit-id <uuid>
+# Official identity payload generatedBy parse_nedl_identity.py uses the
+# KNOWLEDGE_WP21_OFFICIAL_* allowlist and importWesternOfficialIdentity.
 # pnpm --filter @ai-clinic/integration exec tsx src/database/stage-tcm-knowledge.ts \
 #   --payload tools/knowledge-ingestion/data/processed/tcm-reference-draft.json \
 #   --correlation-id corr-wp22 --release-id <uuid> --audit-id <uuid>
@@ -79,10 +86,21 @@ conflicts, and `TCM_HERB` fail closed. An existing custom `--output` is never
 overwritten or deleted, regardless of JSON content. Failure may discard only a
 canonical artifact at the default controlled output; success may replace that
 same default path and uses a unique temp file. Persist is
-`services/integration/src/database/stage-western-knowledge.ts`, which calls
-`importWesternKnowledgeFixtures` using the WP-2.1 allowlisted importer identity
-(not CLI roles) and writes release + drugs + success audit in one transaction. Live NEDL PDF, live
-NMPA product extract, and yuanyanyao clone flags fail closed. Rows stay DRAFT.
+`services/integration/src/database/stage-western-knowledge.ts`, which routes by
+payload `generatedBy`: synthetic fixtures call `importWesternKnowledgeFixtures`
+using `KNOWLEDGE_WP21_*`; official identity calls `importWesternOfficialIdentity`
+using `KNOWLEDGE_WP21_OFFICIAL_*`. CLI roles are not authorization. Success
+writes release + drugs + audit in one transaction. Live NEDL PDF, live NMPA
+product extract, and yuanyanyao clone flags still fail closed on this persist
+CLI. Official PDF download belongs to `parse_nedl_identity.py` with
+`--live-nedl-pdf --accept-public-policy` and still needs a JSON/CSV identity
+extract. Rows stay DRAFT. Official `nedlCode` must not use `SYN-`.
+NMPA sidecar merge uses explicit `productLinks` only; persist re-checks the
+same mapping and rejects self-filled `generatedBy` plus unmapped approval
+numbers. Official payloads keep `sourceUrl`, `versionLabel`, extract hash, and
+an unverified provenance marker for clinic-doctor review. Lost commit receipts
+return `KNOWLEDGE_WRITE_OUTCOME_UNKNOWN`; confirm the original release/audit
+ids and do not retry with new keys.
 WP-2.2 `import_tcm_reference.py` merges synthetic herb/formula/classic/
 diagnosis/acupoint identity fixtures by explicit codes in
 `fixtures/wp22-import-allowlist.json`. Name matching is not identity.

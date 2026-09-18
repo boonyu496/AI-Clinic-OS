@@ -4,9 +4,15 @@ import path from "node:path";
 import { Pool } from "pg";
 import {
   importWesternKnowledgeMergedFile,
+  isOfficialWesternIdentityPayload,
+  parseWesternKnowledgePayload,
   resolveWesternKnowledgeImportAuthority,
+  resolveWesternOfficialIdentityImportAuthority,
 } from "../domain/knowledge-western-import-entry.js";
-import { isKnowledgeCatalogUuid } from "../domain/knowledge-western-ingestion.js";
+import {
+  isKnowledgeCatalogUuid,
+  isKnowledgeWriteOutcomeUnknownError,
+} from "../domain/knowledge-western-ingestion.js";
 import type { KnowledgeReferenceCatalogRepository } from "../ports/knowledge-reference-catalog-repository.js";
 import { PostgresSqlDatabase } from "./encounter-note-repository.js";
 import { PostgresKnowledgeReferenceCatalogRepository } from "./knowledge-reference-catalog-repository.js";
@@ -79,14 +85,31 @@ export async function stageWesternKnowledgeFromCli(
   env: NodeJS.ProcessEnv = process.env,
   dependencies: {
     repository?: KnowledgeReferenceCatalogRepository;
+    readFile?: (payloadPath: string) => Promise<string>;
   } = {},
 ): Promise<{ ok: boolean; message: string }> {
-  const authority = resolveWesternKnowledgeImportAuthority({
-    env,
+  const readPayload =
+    dependencies.readFile ?? ((payloadPath) => readFile(payloadPath, "utf8"));
+  let officialPayload = false;
+  try {
+    const raw = JSON.parse(await readPayload(args.payload)) as Record<
+      string,
+      unknown
+    >;
+    officialPayload = isOfficialWesternIdentityPayload(
+      parseWesternKnowledgePayload(raw),
+    );
+  } catch {
+    officialPayload = false;
+  }
+  const claimed = {
     ...(args.claimedTenantId ? { claimedTenantId: args.claimedTenantId } : {}),
     ...(args.claimedClinicId ? { claimedClinicId: args.claimedClinicId } : {}),
     ...(args.claimedActorId ? { claimedActorId: args.claimedActorId } : {}),
-  });
+  };
+  const authority = officialPayload
+    ? resolveWesternOfficialIdentityImportAuthority({ env, ...claimed })
+    : resolveWesternKnowledgeImportAuthority({ env, ...claimed });
   if (!authority.ok) {
     return { ok: false, message: `${authority.code}: ${authority.message}` };
   }
@@ -116,16 +139,30 @@ export async function stageWesternKnowledgeFromCli(
       auditId: args.auditId,
       importedAt: args.importedAt,
       payloadPath: args.payload,
-      readFile: (payloadPath) => readFile(payloadPath, "utf8"),
+      readFile: readPayload,
       repository,
     });
     if (!result.ok) {
+      if (result.code === "KNOWLEDGE_WRITE_OUTCOME_UNKNOWN") {
+        return {
+          ok: false,
+          message: `${result.code}: ${result.message} 请用原 releaseId=${args.releaseId} auditId=${args.auditId} 核对，不要换新键盲重试。`,
+        };
+      }
       return { ok: false, message: `${result.code}: ${result.message}` };
     }
     return {
       ok: true,
       message: `staged release=${result.release.id} reviewStatus=DRAFT status=STAGED rows=${result.drugs.length}`,
     };
+  } catch (error) {
+    if (isKnowledgeWriteOutcomeUnknownError(error)) {
+      return {
+        ok: false,
+        message: `KNOWLEDGE_WRITE_OUTCOME_UNKNOWN: ${error.message} 请用原 releaseId=${args.releaseId} auditId=${args.auditId} 核对，不要换新键盲重试。`,
+      };
+    }
+    throw error;
   } finally {
     await pool?.end();
   }

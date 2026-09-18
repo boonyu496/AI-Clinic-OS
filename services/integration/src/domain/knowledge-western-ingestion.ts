@@ -36,7 +36,9 @@ export class KnowledgeImportPersistError extends Error {
 export class KnowledgeWriteOutcomeUnknownError extends Error {
   readonly code = "KNOWLEDGE_WRITE_OUTCOME_UNKNOWN" as const;
 
-  constructor(message = "知识写入提交结果无法确认。") {
+  constructor(
+    message = "知识写入提交结果无法确认。请用同一 releaseId/auditId 只读核对，不要换新键盲重试。",
+  ) {
     super(message);
     this.name = "KnowledgeWriteOutcomeUnknownError";
   }
@@ -57,6 +59,7 @@ export function isKnowledgeWriteOutcomeUnknownError(
 export const westernKnowledgeDrugIdNamespace =
   "3d1c6f2a-0b71-5e4a-9f33-7c8e2a91d014";
 export const westernKnowledgeSyntheticDatasetId = "nedl-2026-synthetic";
+export const westernKnowledgeOfficialDatasetId = "nedl-2026-identity";
 export const westernKnowledgeFixtureImporterRole =
   "KNOWLEDGE_FIXTURE_IMPORTER" as const;
 const catalogUuidPattern =
@@ -100,12 +103,41 @@ export function westernKnowledgeDrugRowId(input: {
 
 export const westernKnowledgeGeneratedBy =
   "tools/knowledge-ingestion/scripts/import_western_reference.py";
+export const westernKnowledgeOfficialGeneratedBy =
+  "tools/knowledge-ingestion/scripts/parse_nedl_identity.py";
 
 export const westernKnowledgeWp21Allowlist = {
   tenantIds: ["ten_a"],
   clinicIds: ["cli_a", "cli_b"],
   actorIds: ["importer@host"],
 } as const;
+
+export const westernKnowledgeWp21OfficialAllowlist = {
+  tenantIds: ["ten_a"],
+  clinicIds: ["cli_a", "cli_b"],
+  actorIds: ["importer@host"],
+} as const;
+
+export const westernKnowledgeWp21OfficialProductLinks = [
+  {
+    nedlCode: "NEDL-W-001",
+    genericName: "阿莫西林",
+    nmpaApprovalNumber: "国药准字H00000001",
+  },
+] as const;
+
+export const westernKnowledgeOfficialTestSourceUrl =
+  "repo://tools/knowledge-ingestion/fixtures/nedl-official-identity-sample.json";
+export const westernKnowledgeOfficialUnverifiedSourceUrl =
+  "unverified://operator-extract";
+export const westernKnowledgeOfficialUnverifiedVersionLabel =
+  "unverified-extract";
+export const westernKnowledgeOfficialProvenanceStatuses = [
+  "TEST_EXTRACT_UNVERIFIED",
+  "OPERATOR_NOTICE_UNVERIFIED",
+] as const;
+export const westernKnowledgeImportUnknownMessage =
+  "知识写入提交结果无法确认。请用同一 releaseId/auditId 只读核对，不要换新键盲重试。";
 
 export const westernKnowledgeNedlAnchoredDataSources = [
   "NEDL_SYNTHETIC",
@@ -205,11 +237,18 @@ export const westernKnowledgeDrugTypes = ["WESTERN", "TCM_PATENT"] as const;
 export type WesternKnowledgeDrugType =
   (typeof westernKnowledgeDrugTypes)[number];
 
+export const officialWesternIdentityDataSources = [
+  "NEDL_2026",
+  "NEDL_NMPA_PUBLIC",
+] as const;
+
 export const westernKnowledgeDataSources = [
   "NEDL_SYNTHETIC",
   "NMPA_PUBLIC_QUERY_FIXTURE",
   "YUANYANYAO_FIXTURE",
   "NEDL_NMPA_MERGED_FIXTURE",
+  "NEDL_2026",
+  "NEDL_NMPA_PUBLIC",
 ] as const;
 export type WesternKnowledgeDataSource =
   (typeof westernKnowledgeDataSources)[number];
@@ -220,6 +259,7 @@ export const westernKnowledgeLicenseKinds = [
   "OPEN_SOURCE",
   "NMPA_PUBLIC_QUERY",
   "PUBLIC_DOMAIN",
+  "OFFICIAL_PUBLIC_NOTICE",
 ] as const;
 export type WesternKnowledgeLicenseKind =
   (typeof westernKnowledgeLicenseKinds)[number];
@@ -251,7 +291,8 @@ export type KnowledgeWesternIngestionFailureCode =
   | "KNOWLEDGE_CLINIC_FORMULA_AUDIT_FAILED"
   | "KNOWLEDGE_CLINIC_FORMULA_OUTCOME_UNKNOWN"
   | "KNOWLEDGE_CLINIC_FORMULA_IDEMPOTENCY_CONFLICT"
-  | "KNOWLEDGE_CLINIC_FORMULA_WRITE_PENDING";
+  | "KNOWLEDGE_CLINIC_FORMULA_WRITE_PENDING"
+  | "KNOWLEDGE_WRITE_OUTCOME_UNKNOWN";
 
 export interface WesternKnowledgeDrugInput {
   id: string;
@@ -508,7 +549,25 @@ export function stageWesternKnowledgeRelease(
     return failed(command, "KNOWLEDGE_EMPTY_RELEASE", "西药导入批次不得为空。");
   }
 
+  const officialRelease =
+    command.sourceKind === "OFFICIAL" ||
+    command.licenseKind === "OFFICIAL_PUBLIC_NOTICE" ||
+    command.datasetId === westernKnowledgeOfficialDatasetId;
+  if (
+    officialRelease &&
+    (command.sourceKind !== "OFFICIAL" ||
+      command.licenseKind !== "OFFICIAL_PUBLIC_NOTICE" ||
+      command.datasetId !== westernKnowledgeOfficialDatasetId)
+  ) {
+    return failed(
+      command,
+      "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
+      "官方身份入库必须使用 OFFICIAL + OFFICIAL_PUBLIC_NOTICE + nedl-2026-identity。",
+    );
+  }
+
   const seenGenericNames = new Set<string>();
+  const seenNedlCodes = new Set<string>();
   for (const drug of command.drugs) {
     const child = evaluateKnowledgeChildScope({
       release: { tenantId, clinicId },
@@ -552,6 +611,16 @@ export function stageWesternKnowledgeRelease(
         "本切片只接受 WESTERN 或 TCM_PATENT 身份行。",
       );
     }
+    const officialDataSource = (
+      officialWesternIdentityDataSources as readonly string[]
+    ).includes(drug.dataSource);
+    if (officialRelease !== officialDataSource) {
+      return failed(
+        command,
+        "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
+        "合成夹具与官方身份数据源不得混进同一批次。",
+      );
+    }
     if (
       !westernKnowledgeDataSources.includes(
         drug.dataSource as WesternKnowledgeDataSource,
@@ -560,8 +629,33 @@ export function stageWesternKnowledgeRelease(
       return failed(
         command,
         "KNOWLEDGE_ROW_INVALID",
-        "本切片只接受合成/夹具数据源，不得把 live 采集标成已导入。",
+        "本切片只接受已登记的合成夹具或官方身份数据源，不得把 live 采集标成已导入。",
       );
+    }
+    const nedlCode = drug.nedlCode?.trim() ?? "";
+    if (officialRelease) {
+      if (!nedlCode) {
+        return failed(
+          command,
+          "KNOWLEDGE_ROW_INVALID",
+          "官方身份行必须有 NEDL 编码，拒绝自由文本药名。",
+        );
+      }
+      if (nedlCode.startsWith("SYN-")) {
+        return failed(
+          command,
+          "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
+          "官方身份编码不得使用 SYN- 前缀。",
+        );
+      }
+      if (seenNedlCodes.has(nedlCode)) {
+        return failed(
+          command,
+          "KNOWLEDGE_AMBIGUOUS_IDENTITY",
+          westernKnowledgeIngestionCopy.ambiguousIdentity,
+        );
+      }
+      seenNedlCodes.add(nedlCode);
     }
     if (drug.indications?.trim() || drug.labelProse?.trim()) {
       return failed(

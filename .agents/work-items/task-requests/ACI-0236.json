@@ -1,0 +1,150 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0236a031-1809-4a36-a236-180918120000",
+  "work_item_id": "ACI-0236",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "0236a031-1809-4a36-a236-180918120001",
+  "causation_id": "0236a031-1809-4a36-a236-180918120002",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0236-owner-execution-authorization.json",
+        "integrity_sha256": "8bb93560a4476515df023d0bc1275e159e40ddcba102efe4a7dc0a445cc53f59",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者选择官方 NEDL/NMPA 公开身份 DRAFT 导入；仅授权隔离 WP-2.1 官方身份软件切片。不是 794 种已填充、不是说明书正文、不是自动审核、不合入、不 push、不 deploy。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "8bb93560a4476515df023d0bc1275e159e40ddcba102efe4a7dc0a445cc53f59"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0236-owner-execution-authorization.json",
+      "integrity_sha256": "8bb93560a4476515df023d0bc1275e159e40ddcba102efe4a7dc0a445cc53f59",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0236-owner-execution-authorization.json",
+      "integrity_sha256": "8bb93560a4476515df023d0bc1275e159e40ddcba102efe4a7dc0a445cc53f59",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/implementation_plan.md",
+      "integrity_sha256": "c48ded06b834934e14b7d7dcf27d143ebe5a1f52b383fa989aa96a744a302c46",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/06-KNOWLEDGE-ARCHITECTURE.md",
+      "integrity_sha256": "52aa3ff99949d7327dd3db9f0e9ac052d4650609a41acf8a55bf5b08603deac5",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/adr/ADR-038-OFFICIAL-NEDL-IDENTITY-INGEST.md",
+      "integrity_sha256": "c89ab75227ed98e91ca61d98af2d2760f008e9ca37131a3b596b83c5b714d8f4",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0236-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "按 docs/implementation_plan.md WP-2.1 与 ADR-038，在隔离候选上实现官方基药公开身份 DRAFT 导入软件切片：身份字段入库、保持 STAGED、禁止说明书正文与自动审核；合成 WP-2.1 入口门禁不得放宽。",
+  "non_goals": [
+    "不把 794 种目录正文、PDF、说明书写入 git",
+    "不自动 APPROVED / ACTIVE",
+    "不打开合成入口接受官方行",
+    "不改写已会签 clinic.p0.core v1，不钉扎 clinic.p0.tcm-core",
+    "不 clone yuanyanyao、不填中医古籍、不改药品信息 UI",
+    "不 merge、不 push、不 deploy、不由实施者最终验收",
+    "不宣称已填充 794 种或 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/README.md",
+    "docs/implementation_plan.md",
+    "docs/adr/ADR-INDEX.md",
+    "docs/adr/ADR-038-OFFICIAL-NEDL-IDENTITY-INGEST.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "tools/knowledge-ingestion/**",
+    "services/integration/src/domain/**",
+    "services/integration/src/ports/**",
+    "services/integration/src/adapters/construction/**",
+    "services/integration/src/database/**",
+    "services/integration/migrations/**"
+  ],
+  "forbidden_actions": [
+    "禁止改写已会签 clinic.p0.core v1 JSON 或生产钉扎",
+    "禁止把未审核知识行标为现行临床知识或安全通过",
+    "禁止登录/验证码/限流绕过",
+    "禁止实施者自签、merge、push、deploy 或使用真实患者数据"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://docs/implementation_plan.md",
+      "integrity_sha256": "c48ded06b834934e14b7d7dcf27d143ebe5a1f52b383fa989aa96a744a302c46",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/06-KNOWLEDGE-ARCHITECTURE.md",
+      "integrity_sha256": "52aa3ff99949d7327dd3db9f0e9ac052d4650609a41acf8a55bf5b08603deac5",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/adr/ADR-038-OFFICIAL-NEDL-IDENTITY-INGEST.md",
+      "integrity_sha256": "c89ab75227ed98e91ca61d98af2d2760f008e9ca37131a3b596b83c5b714d8f4",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "隔离候选新 exact SHA",
+    "ADR-038 官方身份摄取软件切片",
+    "加法迁移 0058 OFFICIAL_PUBLIC_NOTICE",
+    "parse_nedl_identity.py 与官方形态测试夹具",
+    "平行 importWesternOfficialIdentity，合成入口门禁保持",
+    "官方测试摘录 DRAFT+STAGED"
+  ],
+  "acceptance_criteria": [
+    "合成 WP-2.1 回归：live 标志仍拒绝；未登记行仍拒绝",
+    "官方测试摘录入库后 review_status=DRAFT 且 status=STAGED",
+    "说明书字段、TCM_HERB、SYN- 混入、按名合并、重复 NEDL 码、无 ack 的 live PDF 均失败关闭",
+    "无 NMPA 侧车时纯 NEDL 身份可入；有显式批准文号映射时可合并",
+    "审计写入导入成功/失败，不含说明书正文",
+    "证据上限 TESTED，不是 INTEGRATION-VERIFIED/E2E/PRODUCTION-READY"
+  ],
+  "fallback": "知识导入失败时保持手工病历、手工开方、签方、收费和发药可用。",
+  "integrity_sha256": "971b33e7d30d56d0adf95540fc3124457296e1eb01b99d7dc2c3879e5abb1d66"
+}

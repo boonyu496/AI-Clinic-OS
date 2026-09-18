@@ -1,0 +1,13 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "AP-023601",
+  "work_item_id": "ACI-0236",
+  "task_request_id": "TR-0236",
+  "validation_report_id": "VR-023602",
+  "approver_principal": "project_owner@ai-clinic-os",
+  "approval_timestamp": "2026-09-18T20:16:00+08:00",
+  "decision": "ACCEPTED",
+  "approved_candidate_sha": "2cbf6e5cabe46bcb65fe24ad58df86624a5e1000",
+  "merge_target_branch": "main",
+  "notes": "Project owner explicitly authorized final acceptance and merge of ACI-0236 (WP-2.1 Official NEDL Identity DRAFT Ingest Software Slice) via directive ACI-0236 执行授权合入."
+}

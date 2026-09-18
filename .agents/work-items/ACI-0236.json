@@ -1,0 +1,79 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0236",
+  "title": "WP-2.1 官方基药公开身份 DRAFT 导入软件切片",
+  "construction_phase": "SAFETY",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "按 docs/implementation_plan.md WP-2.1 与 ADR-038，在隔离候选上把官方基药公开身份导入为 DRAFT/STAGED knowledge_reference_drug。合成入口门禁不放宽。不自动审核，不写说明书正文。",
+  "non_goals": [
+    "不把 794 种目录正文、PDF、说明书写入 git",
+    "不自动 APPROVED / ACTIVE",
+    "不打开合成入口接受官方行",
+    "不改写已会签 clinic.p0.core v1，不钉扎 clinic.p0.tcm-core",
+    "不 clone yuanyanyao、不填中医古籍、不改药品信息 UI",
+    "不 merge、push、deploy 或由实施者最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/README.md",
+    "docs/implementation_plan.md",
+    "docs/adr/ADR-INDEX.md",
+    "docs/adr/ADR-038-OFFICIAL-NEDL-IDENTITY-INGEST.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "tools/knowledge-ingestion/**",
+    "services/integration/src/domain/**",
+    "services/integration/src/ports/**",
+    "services/integration/src/adapters/construction/**",
+    "services/integration/src/database/**",
+    "services/integration/migrations/**"
+  ],
+  "forbidden_actions": [
+    "禁止改写已会签 clinic.p0.core v1 JSON 或生产钉扎",
+    "禁止把未审核知识行标为现行临床知识或安全通过",
+    "禁止登录/验证码/限流绕过",
+    "禁止实施者自签、merge、push、deploy 或使用真实患者数据"
+  ],
+  "acceptance_criteria": [
+    "合成 WP-2.1 回归：live 标志仍拒绝；未登记行仍拒绝",
+    "官方测试摘录入库后必须 DRAFT 且 STAGED",
+    "说明书字段、TCM_HERB、SYN- 混入、按名合并、重复 NEDL 码、无 ack 的 live PDF 均失败关闭",
+    "无 NMPA 侧车时纯 NEDL 身份可入；有显式批准文号映射时可合并",
+    "审计写入导入成功/失败，不含说明书正文",
+    "证据上限 TESTED，不是 INTEGRATION-VERIFIED/E2E/PRODUCTION-READY"
+  ],
+  "safe_default": "MANUAL_WORKFLOW",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0236-owner-execution-authorization.json",
+    "integrity_sha256": "8bb93560a4476515df023d0bc1275e159e40ddcba102efe4a7dc0a445cc53f59"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0236.json",
+    "integrity_sha256": "971b33e7d30d56d0adf95540fc3124457296e1eb01b99d7dc2c3879e5abb1d66"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0236.json",
+    "integrity_sha256": "15ff22251c8e6adcdc39ff41da28bf2de91a5e0657031d23fa85d368e40274bb"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0236-independent-review.json",
+    "integrity_sha256": "28c46726b223261282be5e17994a0fe6c21978fea5735a6068f1258864ff8a17"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0236-owner-final-acceptance.json",
+    "integrity_sha256": "9f15018294096b9e8f6d62fdf09168b801344286ca69146c6347adb2a58c6a7b"
+  },
+  "integrity_sha256": "bf9a3826e519e97883b224deb041a7aa7e22baefd8483c95d010605e28a8b861"
+}

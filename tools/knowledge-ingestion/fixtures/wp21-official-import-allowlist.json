@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "wp21-official-v1",
+  "purpose": "Construction-time official public-policy identity importer identities and explicit NEDL→NMPA product links for ACI-0236. Not clinical authorization, not IAM, not the 794-row catalog, and not a substitute for database credentials.",
+  "allowedTenantIds": ["ten_a"],
+  "allowedClinicIds": ["cli_a", "cli_b"],
+  "allowedActorIds": ["importer@host"],
+  "allowedDatasetId": "nedl-2026-identity",
+  "generatedBy": "tools/knowledge-ingestion/scripts/parse_nedl_identity.py",
+  "fixtures": {
+    "nedl": {
+      "file": "nedl-official-identity-sample.json",
+      "sha256": "22281f3c34666c2d260859f726eb6333fb87f9172e52c02cfea6f2b9a2524ac2"
+    },
+    "nmpa": {
+      "file": "nmpa-official-public-sample.json",
+      "sha256": "3da3a4abb35c5abe26838f330c6294f98e97d22afcb05d42e998fd5b8b6735ad"
+    }
+  },
+  "productLinks": [
+    {
+      "nedlCode": "NEDL-W-001",
+      "genericName": "阿莫西林",
+      "nmpaApprovalNumber": "国药准字H00000001"
+    }
+  ],
+  "note": "KNOWLEDGE_WP21_OFFICIAL_* process env must match this list. DATABASE_URL remains an independent least-privilege operator secret. Name plus dosage form is not a product identity. The 794-row content hash is written at persist time and is not pinned in git."
+}

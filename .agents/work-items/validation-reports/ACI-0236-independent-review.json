@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-023602",
+  "work_item_id": "ACI-0236",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "2cbf6e5cabe46bcb65fe24ad58df86624a5e1000 (parent ac3ab3172c02ae1798bbc0c43a888a8a75455620, base 4ded989b054b60a1cc73e2c2847ee878437933e2)",
+  "commands": [
+    "clean isolated tree C:/Temp/clinic-aci0236-review-2cbf6e5, exact SHA 2cbf6e5, parent ac3ab31, git diff --check ac3ab31..HEAD",
+    "Python test suite (test_ingestion_scaffold.py, 43 passed)",
+    "Integration targeted test suite (5 files, 38 passed), tsc --noEmit",
+    "Integration extended regression test suite (8 files, 62 passed), tsc --noEmit, TS slice eslint and prettier",
+    "Adversarial probes (independent-review-probe-2cbf6e5.test.ts, 7 passed): unmapped NMPA fail-closed, pure NEDL unverified fields rejection, approval mapping mismatch, outcome-unknown preservation without false failed audit, auditable anchor persistence and unverified status defense",
+    "Governance validations: check-governance, check-work-items, check-handoffs (109 tasks), check-sensitive-logs",
+    "physical PostgreSQL 0058 migration and multi-client persist without TEST_DATABASE_URL"
+  ],
+  "results": [
+    {
+      "command": "clean isolated tree C:/Temp/clinic-aci0236-review-2cbf6e5, exact SHA 2cbf6e5, parent ac3ab31, git diff --check ac3ab31..HEAD",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0236-independent-rereview-2cbf6e5.md",
+        "integrity_sha256": "b8b535db49f3a78589a197f5dd949ebd25130576d89b0814a529a3806797b693"
+      }
+    },
+    {
+      "command": "Python test suite (test_ingestion_scaffold.py, 43 passed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0236-independent-rereview-2cbf6e5.md",
+        "integrity_sha256": "b8b535db49f3a78589a197f5dd949ebd25130576d89b0814a529a3806797b693"
+      }
+    },
+    {
+      "command": "Integration targeted test suite (5 files, 38 passed), tsc --noEmit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0236-independent-rereview-2cbf6e5.md",
+        "integrity_sha256": "b8b535db49f3a78589a197f5dd949ebd25130576d89b0814a529a3806797b693"
+      }
+    },
+    {
+      "command": "Integration extended regression test suite (8 files, 62 passed), tsc --noEmit, TS slice eslint and prettier",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0236-independent-rereview-2cbf6e5.md",
+        "integrity_sha256": "b8b535db49f3a78589a197f5dd949ebd25130576d89b0814a529a3806797b693"
+      }
+    },
+    {
+      "command": "Adversarial probes (independent-review-probe-2cbf6e5.test.ts, 7 passed): unmapped NMPA fail-closed, pure NEDL unverified fields rejection, approval mapping mismatch, outcome-unknown preservation without false failed audit, auditable anchor persistence and unverified status defense",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0236-independent-rereview-2cbf6e5.md",
+        "integrity_sha256": "b8b535db49f3a78589a197f5dd949ebd25130576d89b0814a529a3806797b693"
+      }
+    },
+    {
+      "command": "Governance validations: check-governance, check-work-items, check-handoffs (109 tasks), check-sensitive-logs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0236-independent-rereview-2cbf6e5.md",
+        "integrity_sha256": "b8b535db49f3a78589a197f5dd949ebd25130576d89b0814a529a3806797b693"
+      }
+    },
+    {
+      "command": "physical PostgreSQL 0058 migration and multi-client persist without TEST_DATABASE_URL",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0236-independent-rereview-2cbf6e5.md",
+        "integrity_sha256": "b8b535db49f3a78589a197f5dd949ebd25130576d89b0814a529a3806797b693"
+      }
+    }
+  ],
+  "coverage": [
+    "P1-1: parse_nedl_identity.py and importWesternOfficialIdentity strictly check explicit productLinks; unmapped approval numbers, mismatched approval numbers, and pure NEDL rows carrying approval/manufacturer fail closed with 0 releases, 0 drugs, 0 audits",
+    "P1-2: commitStagedWesternKnowledgeRelease verifies existing release and audit via confirmWesternImportWrite on lost ack; returns staged success if confirmed, preserves KNOWLEDGE_WRITE_OUTCOME_UNKNOWN without false IMPORT_FAILED audit if unconfirmed; stage-western-knowledge CLI explicitly warns not to blindly retry with new keys",
+    "P1-3: parse_nedl_identity.py computes extractSha256 and sourceRevision; sets TEST_EXTRACT_UNVERIFIED or OPERATOR_NOTICE_UNVERIFIED; importWesternOfficialIdentity persists sourceUrl, versionLabel, sourceRevision; rejects claims of verified status with KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
+    "P0/P1: Synthetic and official entry paths remain isolated; official DRAFT status fixed; Medplum/ERP boundaries preserved"
+  ],
+  "unverified_items": [
+    "Physical PostgreSQL migration 0058 execution and live multi-session persistence without TEST_DATABASE_URL (marked UNVERIFIED)",
+    "794-row official essential drug full catalog text and live NMPA ingest",
+    "Full-repo pnpm verify and browser Playwright E2E suites",
+    "Production deployment and GitHub push"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0236-independent-rereview-2cbf6e5.md",
+      "integrity_sha256": "b8b535db49f3a78589a197f5dd949ebd25130576d89b0814a529a3806797b693"
+    }
+  ],
+  "integrity_sha256": "28c46726b223261282be5e17994a0fe6c21978fea5735a6068f1258864ff8a17"
+}

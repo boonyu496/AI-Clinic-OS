@@ -34,11 +34,11 @@ P0 使用 PostgreSQL + pgvector + 对象存储，采用 metadata filter、关键
 
 ## 用药知识参考目录（Phase 1 基础设施）
 
-状态：`DRAFT` 表结构已建。WP-2.1 只提供合成 NEDL/NMPA/yuanyanyao 身份夹具的
-DRAFT/STAGED 导入路径：Python 合并身份行并生成可复现的 **来源身份** UUID
+状态：`DRAFT` 表结构已建。WP-2.1 合成路径保持：合成 NEDL/NMPA/yuanyanyao 身份夹具的
+DRAFT/STAGED 导入，Python 合并身份行并生成可复现的 **来源身份** UUID
 （`nedl:{code}`）；Integration `importWesternKnowledgeFixtures` /
 `stage-western-knowledge` 再按 `tenant/clinic/release/nedlCode` 生成 **批次行 ID**，
-以符合 0048 `knowledge_reference_drug.id` 全局主键。入口只接受已登记的三份合成夹具
+以符合 0048 `knowledge_reference_drug.id` 全局主键。合成入口只接受已登记的三份合成夹具
 产品行（允许名单中的 fixture 哈希与 `productLinks`），以及受控合并器产物；
 `generatedBy` 不能单独证明内容。租户/诊所/操作者必须命中已登记的 WP-2.1 夹具导入
 允许名单，进程环境变量不是独立授权证明。不是 794 种基药已入库，不是 live NMPA，
@@ -47,6 +47,19 @@ DRAFT/STAGED 导入路径：Python 合并身份行并生成可复现的 **来源
 `TCM_HERB` 必须失败关闭。失败时只删除默认受控输出路径上可验证的本工具规范产物；
 任何已存在的自定义 `--output` 文件一律不得覆盖或删除，不论信封或 `items`
 如何完整。成功路径同样不得覆盖已存在的自定义文件。
+
+ACI-0236 增加**平行官方身份通道**，不打开合成入口：`parse_nedl_identity.py` 读取
+git-ignored JSON/CSV 公开身份摘录（仓库只提交 2–3 行官方形态测试夹具），可选
+NMPA 公开字段侧车仅经显式 `productLinks` 合并。Integration
+`importWesternOfficialIdentity` 使用 `sourceKind=OFFICIAL`、
+`licenseKind=OFFICIAL_PUBLIC_NOTICE`（加法迁移 0058）、`datasetId=nedl-2026-identity`，
+行级 `dataSource` 为 `NEDL_2026` 或 `NEDL_NMPA_PUBLIC`。导入保持 DRAFT/STAGED，
+不得自动审核发布。Live NEDL PDF 仅 `--live-nedl-pdf --accept-public-policy`
+可落到 git-ignored `data/raw/`；HTTP 403/412/429 与验证码失败关闭。合成脚本的
+`--live-nedl-pdf` 继续拒绝。官方 `nedlCode` 不得使用 `SYN-` 前缀。794 行正文与
+PDF 不进 git；`content_sha256` 在入库时写入 release。DRAFT 官方行不得进入 WP-3.1，
+也不得显示为已核验说明书；诊所医生审核发布后 `sourceKind=OFFICIAL` 才可标
+`KB-DRUG-OFFICIAL`。不是 794 种已填充，不是 PRODUCTION-READY。
 
 WP-2.2 在同一 0048 知识参考层提供合成中医夹具 DRAFT/STAGED 导入：tcm-db 身份
 饮片/方剂、古籍身份条目（仅合成示范原文标记）、合成 GB/T 病证编码与穴位。
@@ -76,6 +89,7 @@ Integration 迁移 `0048_knowledge_reference_catalog.sql` 增加平台知识参�
 - 发布批次、子行与导入审计均必须有 `tenant_id` 与 `clinic_id`。本切片只实现诊所作用域知识行。平台公共参考租户模型须另以被接受的 tenant-model ADR 批准后才能设计启用、ACTIVE 发布或跨诊所消费路径；本迁移不得插入或激活该类行。
 - ACTIVE dataset 与 content hash 唯一性绑定 `(tenant_id, clinic_id)`，两个诊所可以各自发布同一 dataset/同一内容哈希。`knowledge_reference_drug.id` 仍是全局主键，因此同一来源药在不同诊所或不同 release 必须使用不同行 ID；`nedl_code` 保留可追溯来源身份。
 - WP-2.1 夹具导入允许名单见 `tools/knowledge-ingestion/fixtures/wp21-import-allowlist.json`，含 fixture 内容哈希与 NEDL→NMPA/yuanyanyao 产品映射。`KNOWLEDGE_WP21_TENANT_ID` / `CLINIC_ID` / `ACTOR_ID` 只能与该名单一致，不能把任意进程环境当作已验证授权。入库还须核对已登记产品行。`DATABASE_URL` 是独立的最小权限操作凭据，本切片不把它伪装成 IAM。
+- WP-2.1 官方身份允许名单见 `tools/knowledge-ingestion/fixtures/wp21-official-import-allowlist.json`。`KNOWLEDGE_WP21_OFFICIAL_TENANT_ID` / `CLINIC_ID` / `ACTOR_ID` 只能与该名单一致。`stage-western-knowledge` 按 payload `generatedBy` 分流；合成 payload 仍走旧入口。加法迁移 `0058_knowledge_official_public_notice_license.sql` 仅为 `license_kind` 增加 `OFFICIAL_PUBLIC_NOTICE`，不改写 0048。官方持久化入口必须再核验显式 `productLinks`，`generatedBy` 不能证明批准文号。官方 DRAFT 批次保留 `sourceUrl` / `versionLabel` / 摘录哈希，测试或操作者摘录一律标未核验，不得自称已核验公告。提交回执丢失返回 `KNOWLEDGE_WRITE_OUTCOME_UNKNOWN`，用原键核对，不得误写失败审计或换新键盲重试。
 - WP-2.2 夹具导入允许名单见 `tools/knowledge-ingestion/fixtures/wp22-import-allowlist.json`。`KNOWLEDGE_WP22_TENANT_ID` / `CLINIC_ID` / `ACTOR_ID` 只能与该名单一致。中药饮片写入 `knowledge_reference_drug`（`drug_type=TCM_HERB`，`nedl_code` 保存显式 `herbCode`）；方剂显式编码写入 `knowledge_tcm_formula.aliases`。WP-2.1 西药入口仍拒绝 `TCM_HERB`。
 - 不把患者语料写入这些表。WP-3.1 只为已发布身份行建立诊所范围检索索引，不把患者记录向量化。针灸/艾灸正式操作仍属 Medplum Procedure，不建第二套临床记录表。
 - 采集脚手架在 `tools/knowledge-ingestion/`。GitHub 克隆与 NMPA 原始页在 `data/raw/`，不进 git。

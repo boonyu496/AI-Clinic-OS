@@ -1,14 +1,14 @@
 # AI On-Duty Lock
 
-- status: FREE
-- principal: none
-- claimed_at:
-- last_activity_at: 2026-09-18T17:20:00+08:00
-- current_task: none
-- allowed_paths: none
-- initial_sha:
-- takeover_note: antigravity@host released after human-authorized merge of ACI-0235 into main. Code SHA c75980dda7839bd5c4a68b367857bdc431fcd36b accepted by owner (AP-023501).
-- result_pointer: AI-HANDOFF.md 2026-09-18 17:15 GMT+8 antigravity@host ACI-0235 human gate acceptance and merge to main
-- remaining_risks: real Postgres interleave UNVERIFIED without TEST_DATABASE_URL; TCM pack unsigned; browser/E2E not run; evidence ceiling TESTED; not PRODUCTION-READY
-- next_action: claim next task from NEXT-TASK-ROADMAP.md (e.g. ACI-0210 R1 key governance) or as directed by owner
-- next_claimable_task: ACI-0210 or as directed by owner
+- status: ACTIVE
+- principal: antigravity@host
+- claimed_at: 2026-09-18T20:18:00+08:00
+- last_activity_at: 2026-09-18T20:18:00+08:00
+- current_task: ACI-0236 owner authorized final acceptance and merge into main
+- allowed_paths: .agents/work-items/**, AI-ONDUTY.md, AI-HANDOFF.md, docs/governance/**, services/**, tools/**, docs/**
+- initial_sha: c614d9944cf713b717f88d72fdb115fb14d761aa
+- takeover_note: antigravity@host claimed lock per project owner directive 'ACI-0236 执行授权合入'.
+- result_pointer: main (merging candidate/knowledge-phase2-wp21-official 2cbf6e5cabe46bcb65fe24ad58df86624a5e1000)
+- remaining_risks: Real Postgres persist still UNVERIFIED; not 794-row fill; not PRODUCTION-READY
+- next_action: record AP-023601, update work item to ACCEPTED, merge into main, run full regression, release lock
+- next_claimable_task: next scheduled roadmap task after ACI-0236 merge
