@@ -21,6 +21,7 @@ import type {
   KnowledgeTcmDiagnosisCodeRecord,
   KnowledgeTcmFormulaRecord,
 } from "../domain/knowledge-tcm-ingestion.js";
+import type { StructuredDrugInstruction } from "../domain/knowledge-drug-instruction.js";
 
 export interface RegisterClinicFormulaIntentInput {
   tenantId: string;
@@ -150,4 +151,27 @@ export interface KnowledgeReferenceCatalogRepository {
     actorId: string;
     auditId: string;
   }): Promise<void>;
+  saveDrugInstructions(input: {
+    releaseId: string;
+    tenantId: string;
+    clinicId: string;
+    instructions: readonly StructuredDrugInstruction[];
+    audit?: KnowledgeIngestionAuditRecord;
+  }): Promise<void>;
+  findActiveDrugInstruction(scope: {
+    tenantId: string;
+    clinicId: string;
+    drugCode: string;
+  }): Promise<StructuredDrugInstruction | null>;
+  listDrugInstructionsByRelease(scope: {
+    tenantId: string;
+    clinicId: string;
+    releaseId: string;
+  }): Promise<StructuredDrugInstruction[]>;
+  reviewDrugInstruction(input: {
+    instructionId: string;
+    tenantId: string;
+    clinicId: string;
+    reviewStatus: "APPROVED" | "REJECTED";
+  }): Promise<StructuredDrugInstruction>;
 }

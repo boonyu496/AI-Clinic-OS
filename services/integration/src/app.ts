@@ -91,6 +91,7 @@ import { registerDrugCatalogRoutes } from "./routes/drug-catalog.js";
 import { registerKnowledgeSourceRoutes } from "./routes/knowledge-sources.js";
 import { registerKnowledgeReleaseRoutes } from "./routes/knowledge-releases.js";
 import { registerKnowledgeClinicFormulaRoutes } from "./routes/knowledge-clinic-formulas.js";
+import { registerKnowledgeDrugInstructionRoutes } from "./routes/knowledge-drug-instructions.js";
 import { registerKnowledgeRetrievalRoutes } from "./routes/knowledge-retrieval.js";
 import { registerMedicationCandidateRoutes } from "./routes/medication-candidates.js";
 import { registerEncounterRoutes } from "./routes/encounters.js";
@@ -667,6 +668,19 @@ export function buildApp(options: BuildAppOptions = {}) {
     authorizationService,
   });
   registerKnowledgeReleaseRoutes(app, {
+    ...(options.knowledgeReferenceCatalogRepository
+      ? {
+          knowledgeReferenceCatalogRepository:
+            options.knowledgeReferenceCatalogRepository,
+        }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    ...(options.now ? { now: options.now } : {}),
+    authorizationService,
+  });
+  registerKnowledgeDrugInstructionRoutes(app, {
     ...(options.knowledgeReferenceCatalogRepository
       ? {
           knowledgeReferenceCatalogRepository:

@@ -41,6 +41,7 @@ import {
 } from "../domain/prescription-usage.js";
 import { assembleSafetyFactSnapshot } from "../domain/safety-fact-snapshot.js";
 import { searchClinicPublishedKnowledge } from "../domain/knowledge-retrieval-entry.js";
+import type { KnowledgeEvidencePackItem } from "../domain/knowledge-retrieval.js";
 import { AppError } from "../errors.js";
 import type { AuthorizationService } from "../ports/authorization-service.js";
 import type { ClinicProfileReadPort } from "../ports/clinic-profile-read-port.js";
@@ -318,13 +319,66 @@ export function registerMedicationCandidateRoutes(
             evidence,
             catalogItems,
           });
+          const enrichedProposed = await Promise.all(
+            proposed.map(async (cand) => {
+              if (
+                cand.kind === "WESTERN_DRUG" &&
+                options.knowledgeReferenceCatalogRepository
+              ) {
+                const instruction =
+                  await options.knowledgeReferenceCatalogRepository.findActiveDrugInstruction(
+                    {
+                      tenantId: context.tenantId,
+                      clinicId: context.clinicId,
+                      drugCode: cand.code,
+                    },
+                  );
+                if (instruction) {
+                  const instructionEvidence: KnowledgeEvidencePackItem = {
+                    evidenceId: `instruction:${instruction.id}`,
+                    chunkId: `instruction-chunk:${instruction.id}`,
+                    knowledgeDomain: "KB-DRUG-OFFICIAL",
+                    sourceType: "OFFICIAL_DRUG_INSTRUCTION",
+                    title: `${instruction.genericName} 说明书 (${instruction.versionLabel})`,
+                    version: instruction.versionLabel,
+                    displayLabel: `${instruction.genericName} 药品说明书`,
+                    snippet: `成人用法用量：一次 ${instruction.adultDosage.doseAmount}${instruction.adultDosage.doseUnit}，${instruction.adultDosage.route}给药，${instruction.adultDosage.frequency}。出处：${instruction.sourceName}`,
+                    code: instruction.drugCode,
+                    identityKind: "drug",
+                    releaseId: instruction.releaseId,
+                    contentSha256: "",
+                    originalSource: instruction.sourceName,
+                    keywordScore: 1,
+                    vectorScore: null,
+                    weightedScore: 1,
+                    isL4Candidate: false,
+                    assistanceOnly: true,
+                  };
+                  return {
+                    ...cand,
+                    catalogBoundUsage: {
+                      doseAmount: instruction.adultDosage.doseAmount,
+                      doseUnit: instruction.adultDosage.doseUnit,
+                      route: instruction.adultDosage.route,
+                      frequency: instruction.adultDosage.frequency,
+                      durationDays: String(
+                        instruction.adultDosage.minDurationDays ?? 3,
+                      ),
+                    },
+                    evidence: [...cand.evidence, instructionEvidence],
+                  };
+                }
+              }
+              return cand;
+            }),
+          );
           const westernPack =
             await options.safetyRulePackProvider.getActivePack(context);
           const tcmPack = createClinicP0TcmCoreRulePack();
           result = assembleMedicationCandidateResult({
             snapshot,
             diagnoses,
-            proposed,
+            proposed: enrichedProposed,
             westernPack,
             tcmPack,
             patientId: encounter.patientId,
@@ -473,24 +527,65 @@ export function registerMedicationCandidateRoutes(
         candidate.catalogItemId,
       );
       const prefill = catalog ? catalogPrefillFromDoseProfile(catalog) : {};
-      const doseUnit = prefill.doseUnit ?? "mg";
+
+      let usageFromInstruction: {
+        doseAmount?: string;
+        doseUnit?: string;
+        route?: "oral" | "iv" | "im" | "sc" | "topical" | "inhale" | "rectal";
+        frequency?: "once" | "bid" | "tid" | "qid" | "qhs" | "prn" | "q8h";
+        durationDays?: string;
+      } = {};
+      if (
+        options.knowledgeReferenceCatalogRepository &&
+        candidate.kind === "WESTERN_DRUG"
+      ) {
+        const activeInst =
+          await options.knowledgeReferenceCatalogRepository.findActiveDrugInstruction(
+            {
+              tenantId: context.tenantId,
+              clinicId: context.clinicId,
+              drugCode: catalog?.clinicalCode ?? candidate.code,
+            },
+          );
+        if (activeInst) {
+          usageFromInstruction = {
+            doseAmount: activeInst.adultDosage.doseAmount,
+            doseUnit: activeInst.adultDosage.doseUnit,
+            route: activeInst.adultDosage.route,
+            frequency: activeInst.adultDosage.frequency,
+            durationDays: String(activeInst.adultDosage.minDurationDays ?? 3),
+          };
+        }
+      }
+
+      const doseUnit = (usageFromInstruction.doseUnit ??
+        prefill.doseUnit ??
+        "mg") as "mg" | "mcg" | "g" | "mL" | "IU" | "unit";
       const dispensingUnit = prefill.dispensingUnit ?? "tablet";
+      const route = usageFromInstruction.route ?? "oral";
+      const frequency = usageFromInstruction.frequency ?? "bid";
+      const durationDays = usageFromInstruction.durationDays ?? "3";
+      const doseAmount =
+        usageFromInstruction.doseAmount ??
+        catalog?.doseProfile?.strengthAmount ??
+        "1";
+
       const draftLine = {
         lineId: `l4-${candidate.candidateId}`.slice(0, 64),
         catalogItemId: candidate.catalogItemId,
         drugCode: catalog?.clinicalCode ?? candidate.code,
         drugDisplayName: catalog?.name ?? candidate.displayName,
         allergenCodes: [] as string[],
-        doseAmount: catalog?.doseProfile?.strengthAmount ?? "1",
+        doseAmount,
         doseUnit,
-        route: "oral" as const,
-        frequency: "bid" as const,
-        durationDays: "3",
+        route,
+        frequency,
+        durationDays,
         totalQuantity: "1",
         dispensingUnit,
         doseUnitLabel: clinicalStrengthUnitLabels[doseUnit],
-        routeLabel: prescriptionRouteLabels.oral,
-        frequencyLabel: prescriptionFrequencyLabels.bid,
+        routeLabel: prescriptionRouteLabels[route],
+        frequencyLabel: prescriptionFrequencyLabels[frequency],
         dispensingUnitLabel: clinicalDispensingUnitLabels[dispensingUnit],
       };
       try {

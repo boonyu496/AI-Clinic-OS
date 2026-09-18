@@ -36,6 +36,8 @@ import type {
   RegisterClinicFormulaIntentInput,
   SaveClinicAuthoredFormulaInput,
 } from "../ports/knowledge-reference-catalog-repository.js";
+import type { StructuredDrugInstruction } from "../domain/knowledge-drug-instruction.js";
+import { AppError } from "../errors.js";
 import {
   SqlTransactionCommitUnknownError,
   type SqlExecutor,
@@ -159,7 +161,68 @@ export const updateKnowledgeChildReviewSql = [
   `UPDATE knowledge_classic_text SET review_status = $1 WHERE release_id = $2 AND tenant_id = $3 AND clinic_id = $4`,
   `UPDATE knowledge_tcm_diagnosis_code SET review_status = $1 WHERE release_id = $2 AND tenant_id = $3 AND clinic_id = $4`,
   `UPDATE knowledge_acupoint SET review_status = $1 WHERE release_id = $2 AND tenant_id = $3 AND clinic_id = $4`,
+  `UPDATE knowledge_reference_drug_instruction SET review_status = $1 WHERE release_id = $2 AND tenant_id = $3 AND clinic_id = $4`,
 ] as const;
+
+export const insertKnowledgeDrugInstructionSql = `
+INSERT INTO knowledge_reference_drug_instruction (
+  id, release_id, tenant_id, clinic_id, drug_code, generic_name,
+  approval_number, dosage_form, strength, indications, contraindications,
+  adult_dosage, pediatric_dosage, precautions, interactions, adverse_reactions,
+  source_name, source_url, version_label, published_date, review_status
+) VALUES (
+  $1, $2, $3, $4, $5, $6, $7, $8, $9, $10::jsonb, $11::jsonb,
+  $12::jsonb, $13::jsonb, $14::jsonb, $15::jsonb, $16::jsonb, $17, $18, $19, $20, $21
+)
+ON CONFLICT (tenant_id, clinic_id, release_id, drug_code) DO UPDATE SET
+  generic_name = EXCLUDED.generic_name,
+  approval_number = EXCLUDED.approval_number,
+  dosage_form = EXCLUDED.dosage_form,
+  strength = EXCLUDED.strength,
+  indications = EXCLUDED.indications,
+  contraindications = EXCLUDED.contraindications,
+  adult_dosage = EXCLUDED.adult_dosage,
+  pediatric_dosage = EXCLUDED.pediatric_dosage,
+  precautions = EXCLUDED.precautions,
+  interactions = EXCLUDED.interactions,
+  adverse_reactions = EXCLUDED.adverse_reactions,
+  source_name = EXCLUDED.source_name,
+  source_url = EXCLUDED.source_url,
+  version_label = EXCLUDED.version_label,
+  published_date = EXCLUDED.published_date,
+  review_status = EXCLUDED.review_status,
+  updated_at = CURRENT_TIMESTAMP`.trim();
+
+export const findActiveDrugInstructionSql = `
+SELECT i.id, i.release_id, i.tenant_id, i.clinic_id, i.drug_code, i.generic_name,
+       i.approval_number, i.dosage_form, i.strength, i.indications, i.contraindications,
+       i.adult_dosage, i.pediatric_dosage, i.precautions, i.interactions, i.adverse_reactions,
+       i.source_name, i.source_url, i.version_label, i.published_date, i.review_status
+  FROM knowledge_reference_drug_instruction i
+  JOIN knowledge_ingestion_release r
+    ON r.id = i.release_id AND r.tenant_id = i.tenant_id AND r.clinic_id = i.clinic_id
+ WHERE i.tenant_id = $1 AND i.clinic_id = $2 AND i.drug_code = $3
+   AND i.review_status = 'APPROVED'
+   AND r.status = 'ACTIVE' AND r.review_status = 'APPROVED'
+ LIMIT 1`.trim();
+
+export const listDrugInstructionsByReleaseSql = `
+SELECT id, release_id, tenant_id, clinic_id, drug_code, generic_name,
+       approval_number, dosage_form, strength, indications, contraindications,
+       adult_dosage, pediatric_dosage, precautions, interactions, adverse_reactions,
+       source_name, source_url, version_label, published_date, review_status
+  FROM knowledge_reference_drug_instruction
+ WHERE tenant_id = $1 AND clinic_id = $2 AND release_id = $3
+ ORDER BY drug_code ASC`.trim();
+
+export const updateDrugInstructionReviewSql = `
+UPDATE knowledge_reference_drug_instruction
+   SET review_status = $1, updated_at = CURRENT_TIMESTAMP
+ WHERE tenant_id = $2 AND clinic_id = $3 AND id = $4
+ RETURNING id, release_id, tenant_id, clinic_id, drug_code, generic_name,
+           approval_number, dosage_form, strength, indications, contraindications,
+           adult_dosage, pediatric_dosage, precautions, interactions, adverse_reactions,
+           source_name, source_url, version_label, published_date, review_status`.trim();
 
 export const listKnowledgeAuditsSql = `
 SELECT id, tenant_id, clinic_id, event_type, release_id, actor_id, actor_role,
@@ -1551,6 +1614,96 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
       [scope.tenantId, scope.clinicId, scope.actorId, scope.auditId],
     );
   }
+
+  async saveDrugInstructions(input: {
+    releaseId: string;
+    tenantId: string;
+    clinicId: string;
+    instructions: readonly StructuredDrugInstruction[];
+    audit?: KnowledgeIngestionAuditRecord;
+  }): Promise<void> {
+    await runKnowledgeWriteTransaction(this.sql, async (trx) => {
+      for (const inst of input.instructions) {
+        await trx.query(insertKnowledgeDrugInstructionSql, [
+          inst.id,
+          inst.releaseId,
+          inst.tenantId,
+          inst.clinicId,
+          inst.drugCode,
+          inst.genericName,
+          inst.approvalNumber ?? null,
+          inst.dosageForm ?? null,
+          inst.strength ?? null,
+          JSON.stringify(inst.indications),
+          JSON.stringify(inst.contraindications),
+          JSON.stringify(inst.adultDosage),
+          inst.pediatricDosage ? JSON.stringify(inst.pediatricDosage) : null,
+          inst.precautions ? JSON.stringify(inst.precautions) : null,
+          inst.interactions ? JSON.stringify(inst.interactions) : null,
+          inst.adverseReactions ? JSON.stringify(inst.adverseReactions) : null,
+          inst.sourceName,
+          inst.sourceUrl ?? null,
+          inst.versionLabel,
+          inst.publishedDate ?? null,
+          inst.reviewStatus,
+        ]);
+      }
+      if (input.audit) {
+        await insertAudit(trx, input.audit);
+      }
+    });
+  }
+
+  async findActiveDrugInstruction(scope: {
+    tenantId: string;
+    clinicId: string;
+    drugCode: string;
+  }): Promise<StructuredDrugInstruction | null> {
+    const result = await this.sql.query(findActiveDrugInstructionSql, [
+      scope.tenantId,
+      scope.clinicId,
+      scope.drugCode,
+    ]);
+    const row = result.rows[0];
+    if (!row) return null;
+    return mapDrugInstructionRow(row);
+  }
+
+  async listDrugInstructionsByRelease(scope: {
+    tenantId: string;
+    clinicId: string;
+    releaseId: string;
+  }): Promise<StructuredDrugInstruction[]> {
+    const result = await this.sql.query(listDrugInstructionsByReleaseSql, [
+      scope.tenantId,
+      scope.clinicId,
+      scope.releaseId,
+    ]);
+    return result.rows.map(mapDrugInstructionRow);
+  }
+
+  async reviewDrugInstruction(input: {
+    instructionId: string;
+    tenantId: string;
+    clinicId: string;
+    reviewStatus: "APPROVED" | "REJECTED";
+  }): Promise<StructuredDrugInstruction> {
+    const result = await this.sql.query(updateDrugInstructionReviewSql, [
+      input.reviewStatus,
+      input.tenantId,
+      input.clinicId,
+      input.instructionId,
+    ]);
+    const row = result.rows[0];
+    if (!row) {
+      throw new AppError(
+        404,
+        "DRUG_INSTRUCTION_NOT_FOUND",
+        "未找到指定西药说明书。",
+      );
+    }
+    return mapDrugInstructionRow(row);
+  }
 }
 
 function mapFormulaReceiptRow(row: {
@@ -1613,4 +1766,50 @@ async function selectFormulaReceiptForUpdate(
   const row = result.rows[0];
   if (!row) return null;
   return mapFormulaReceiptRow(row);
+}
+
+function parseJsonIfNeeded<T>(val: unknown, fallback: T): T {
+  if (typeof val === "string") {
+    try {
+      return JSON.parse(val) as T;
+    } catch {
+      return fallback;
+    }
+  }
+  if (val && typeof val === "object") {
+    return val as T;
+  }
+  return fallback;
+}
+
+function mapDrugInstructionRow(row: any): StructuredDrugInstruction {
+  return {
+    id: row.id,
+    releaseId: row.release_id,
+    tenantId: row.tenant_id,
+    clinicId: row.clinic_id,
+    drugCode: row.drug_code,
+    genericName: row.generic_name,
+    approvalNumber: row.approval_number ?? null,
+    dosageForm: row.dosage_form ?? null,
+    strength: row.strength ?? null,
+    indications: parseJsonIfNeeded(row.indications, []),
+    contraindications: parseJsonIfNeeded(row.contraindications, []),
+    adultDosage: parseJsonIfNeeded(row.adult_dosage, null) as any,
+    pediatricDosage: row.pediatric_dosage
+      ? parseJsonIfNeeded(row.pediatric_dosage, null)
+      : null,
+    precautions: row.precautions ? parseJsonIfNeeded(row.precautions, []) : [],
+    interactions: row.interactions
+      ? parseJsonIfNeeded(row.interactions, [])
+      : [],
+    adverseReactions: row.adverse_reactions
+      ? parseJsonIfNeeded(row.adverse_reactions, [])
+      : [],
+    sourceName: row.source_name,
+    sourceUrl: row.source_url ?? null,
+    versionLabel: row.version_label,
+    publishedDate: row.published_date ?? null,
+    reviewStatus: row.review_status,
+  };
 }

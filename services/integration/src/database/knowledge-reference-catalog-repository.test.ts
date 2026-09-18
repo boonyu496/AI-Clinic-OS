@@ -18,6 +18,7 @@ import {
   listKnowledgeDrugsSql,
   listKnowledgeReleaseContentSql,
 } from "./knowledge-reference-catalog-repository.js";
+import { InMemoryKnowledgeReferenceCatalogRepository } from "../adapters/construction/in-memory-knowledge-reference-catalog-repository.js";
 
 const release = {
   id: "rel-1",
@@ -506,5 +507,260 @@ describe("PostgresKnowledgeReferenceCatalogRepository", () => {
           JSON.stringify(["ten_a", "cli_a", "rel-1", "APPROVED"]),
       ),
     ).toBe(true);
+  });
+
+  it("saves and queries drug instructions correctly in Postgres repository", async () => {
+    const query = vi
+      .fn()
+      .mockImplementation(async (sql: string, params?: unknown[]) => {
+        if (
+          sql.includes("knowledge_reference_drug_instruction") &&
+          sql.includes("JOIN knowledge_ingestion_release")
+        ) {
+          return {
+            rows: [
+              {
+                id: "inst-1",
+                release_id: "rel-1",
+                tenant_id: "ten_a",
+                clinic_id: "cli_a",
+                drug_code: "SYN-001",
+                generic_name: "阿莫西林胶囊",
+                approval_number: "国药准字H12345678",
+                dosage_form: "胶囊剂",
+                strength: "0.25g",
+                indications: JSON.stringify([
+                  { text: "扁桃体炎", icd10Code: "J03" },
+                ]),
+                contraindications: JSON.stringify([{ text: "青霉素过敏禁用" }]),
+                adult_dosage: JSON.stringify({
+                  doseAmount: "500",
+                  doseUnit: "mg",
+                  route: "oral",
+                  frequency: "tid",
+                }),
+                pediatric_dosage: null,
+                precautions: JSON.stringify(["皮试"]),
+                interactions: JSON.stringify([]),
+                adverse_reactions: JSON.stringify([]),
+                source_name: "药监局规范",
+                source_url: null,
+                version_label: "2024V1",
+                published_date: "2024-01-01",
+                review_status: "APPROVED",
+              },
+            ],
+          };
+        }
+        return { rows: [] };
+      });
+
+    const repository = new PostgresKnowledgeReferenceCatalogRepository({
+      query,
+      transaction: async (work) => work({ query } as SqlExecutor),
+    });
+
+    await repository.saveDrugInstructions({
+      releaseId: "rel-1",
+      tenantId: "ten_a",
+      clinicId: "cli_a",
+      instructions: [
+        {
+          id: "inst-1",
+          releaseId: "rel-1",
+          tenantId: "ten_a",
+          clinicId: "cli_a",
+          drugCode: "SYN-001",
+          genericName: "阿莫西林胶囊",
+          indications: [{ text: "扁桃体炎", icd10Code: "J03" }],
+          contraindications: [{ text: "青霉素过敏禁用" }],
+          adultDosage: {
+            doseAmount: "500",
+            doseUnit: "mg",
+            route: "oral",
+            frequency: "tid",
+          },
+          sourceName: "药监局规范",
+          versionLabel: "2024V1",
+          reviewStatus: "DRAFT",
+        },
+      ],
+    });
+
+    expect(query).toHaveBeenCalled();
+    const insertCall = query.mock.calls.find((c) =>
+      String(c[0]).includes("INSERT INTO knowledge_reference_drug_instruction"),
+    );
+    expect(insertCall).toBeDefined();
+
+    const active = await repository.findActiveDrugInstruction({
+      tenantId: "ten_a",
+      clinicId: "cli_a",
+      drugCode: "SYN-001",
+    });
+    expect(active?.drugCode).toBe("SYN-001");
+    expect(active?.adultDosage.doseAmount).toBe("500");
+    expect(active?.indications).toEqual([
+      { text: "扁桃体炎", icd10Code: "J03" },
+    ]);
+  });
+
+  it("handles drug instructions lifecycle correctly in InMemory repository", async () => {
+    const memoryRepo = new InMemoryKnowledgeReferenceCatalogRepository();
+    // 1. Initial stage: release is STAGED and DRAFT
+    await memoryRepo.saveStagedRelease({
+      release: {
+        id: "rel-inst-1",
+        tenantId: "ten_test",
+        clinicId: "cli_test",
+        datasetId: "ds-instructions",
+        sourceKind: "SYNTHETIC_TEST_ONLY",
+        title: "说明书测试集",
+        publisher: "测试",
+        versionLabel: "2026-v1",
+        licenseKind: "SYNTHETIC_TEST_ONLY",
+        sourceUrl: null,
+        sourceRevision: null,
+        contentSha256: "b".repeat(64),
+        rowCount: 1,
+        status: "STAGED",
+        reviewStatus: "DRAFT",
+        importedBy: "doctor-1",
+        importedAt: "2026-09-18T00:00:00.000Z",
+        isPatientRecord: false,
+      },
+      audit: {
+        id: "aud-inst-1",
+        tenantId: "ten_test",
+        clinicId: "cli_test",
+        eventType: "KNOWLEDGE_RELEASE_IMPORTED",
+        releaseId: "rel-inst-1",
+        actorId: "doctor-1",
+        actorRole: "DOCTOR",
+        correlationId: "corr-1",
+        datasetId: "ds-instructions",
+        contentSha256: "b".repeat(64),
+        rowCount: 1,
+        failureCode: null,
+        recordedAt: "2026-09-18T00:00:00.000Z",
+      },
+    });
+
+    await memoryRepo.saveDrugInstructions({
+      releaseId: "rel-inst-1",
+      tenantId: "ten_test",
+      clinicId: "cli_test",
+      instructions: [
+        {
+          id: "inst-test-1",
+          releaseId: "rel-inst-1",
+          tenantId: "ten_test",
+          clinicId: "cli_test",
+          drugCode: "W-AMOX",
+          genericName: "阿莫西林胶囊",
+          indications: [{ text: "中耳炎", icd10Code: "H66" }],
+          contraindications: [{ text: "青霉素过敏" }],
+          adultDosage: {
+            doseAmount: "500",
+            doseUnit: "mg",
+            route: "oral",
+            frequency: "tid",
+          },
+          sourceName: "官方说明书范本",
+          versionLabel: "2024V1",
+          reviewStatus: "DRAFT",
+        },
+      ],
+    });
+
+    // Not visible because release is STAGED/DRAFT and instruction is DRAFT
+    let active = await memoryRepo.findActiveDrugInstruction({
+      tenantId: "ten_test",
+      clinicId: "cli_test",
+      drugCode: "W-AMOX",
+    });
+    expect(active).toBeNull();
+
+    // Doctor reviews instruction to APPROVED
+    const reviewed = await memoryRepo.reviewDrugInstruction({
+      instructionId: "inst-test-1",
+      tenantId: "ten_test",
+      clinicId: "cli_test",
+      reviewStatus: "APPROVED",
+    });
+    expect(reviewed.reviewStatus).toBe("APPROVED");
+
+    // Still not active because release is not ACTIVE + APPROVED
+    active = await memoryRepo.findActiveDrugInstruction({
+      tenantId: "ten_test",
+      clinicId: "cli_test",
+      drugCode: "W-AMOX",
+    });
+    expect(active).toBeNull();
+
+    // Now review release and publish release
+    await memoryRepo.saveReviewedRelease({
+      release: {
+        ...(await memoryRepo.getRelease({
+          tenantId: "ten_test",
+          clinicId: "cli_test",
+          releaseId: "rel-inst-1",
+        }))!,
+        reviewStatus: "APPROVED",
+        reviewedBy: "doctor-1",
+        reviewedAt: "2026-09-18T01:00:00.000Z",
+      },
+      audit: {
+        id: "aud-inst-rev",
+        tenantId: "ten_test",
+        clinicId: "cli_test",
+        eventType: "KNOWLEDGE_RELEASE_APPROVED",
+        releaseId: "rel-inst-1",
+        actorId: "doctor-1",
+        actorRole: "DOCTOR",
+        correlationId: "corr-2",
+        datasetId: "ds-instructions",
+        contentSha256: "b".repeat(64),
+        rowCount: 1,
+        failureCode: null,
+        recordedAt: "2026-09-18T01:00:00.000Z",
+      },
+    });
+
+    await memoryRepo.savePublishedRelease({
+      release: {
+        ...(await memoryRepo.getRelease({
+          tenantId: "ten_test",
+          clinicId: "cli_test",
+          releaseId: "rel-inst-1",
+        }))!,
+        status: "ACTIVE",
+      },
+      audit: {
+        id: "aud-inst-pub",
+        tenantId: "ten_test",
+        clinicId: "cli_test",
+        eventType: "KNOWLEDGE_RELEASE_ACTIVATED",
+        releaseId: "rel-inst-1",
+        actorId: "doctor-1",
+        actorRole: "DOCTOR",
+        correlationId: "corr-3",
+        datasetId: "ds-instructions",
+        contentSha256: "b".repeat(64),
+        rowCount: 1,
+        failureCode: null,
+        recordedAt: "2026-09-18T02:00:00.000Z",
+      },
+    });
+
+    // Now it MUST be found and active!
+    active = await memoryRepo.findActiveDrugInstruction({
+      tenantId: "ten_test",
+      clinicId: "cli_test",
+      drugCode: "W-AMOX",
+    });
+    expect(active).not.toBeNull();
+    expect(active?.drugCode).toBe("W-AMOX");
+    expect(active?.indications).toEqual([{ text: "中耳炎", icd10Code: "H66" }]);
   });
 });

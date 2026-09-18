@@ -59,5 +59,6 @@ describe("integration migration numbering", () => {
     expect(names).toContain(
       "0058_knowledge_official_public_notice_license.sql",
     );
+    expect(names).toContain("0059_knowledge_reference_drug_instruction.sql");
   });
 });

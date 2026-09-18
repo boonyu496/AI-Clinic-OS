@@ -36,6 +36,8 @@ import type {
   RegisterClinicFormulaIntentInput,
   SaveClinicAuthoredFormulaInput,
 } from "../../ports/knowledge-reference-catalog-repository.js";
+import type { StructuredDrugInstruction } from "../../domain/knowledge-drug-instruction.js";
+import { AppError } from "../../errors.js";
 
 function cloneRelease(
   record: KnowledgeReferenceReleaseRecord,
@@ -116,6 +118,7 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
   readonly audits: KnowledgeIngestionAuditRecord[] = [];
   readonly clinicFormulaReceipts: ClinicFormulaOperationReceipt[] = [];
   readonly clinicFormulaIntents: ClinicFormulaWriteIntent[] = [];
+  readonly drugInstructions: StructuredDrugInstruction[] = [];
   failNextDrugId: string | null = null;
   failNextSuccessAudit = false;
   failNextCommitAck = false;
@@ -893,5 +896,94 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
     if (index >= 0) {
       this.clinicFormulaIntents.splice(index, 1);
     }
+  }
+
+  async saveDrugInstructions(input: {
+    releaseId: string;
+    tenantId: string;
+    clinicId: string;
+    instructions: readonly StructuredDrugInstruction[];
+    audit?: KnowledgeIngestionAuditRecord;
+  }): Promise<void> {
+    for (const item of input.instructions) {
+      const idx = this.drugInstructions.findIndex(
+        (d) =>
+          d.tenantId === input.tenantId &&
+          d.clinicId === input.clinicId &&
+          d.releaseId === input.releaseId &&
+          d.drugCode === item.drugCode,
+      );
+      if (idx >= 0) {
+        this.drugInstructions[idx] = { ...item };
+      } else {
+        this.drugInstructions.push({ ...item });
+      }
+    }
+    if (input.audit) {
+      await this.persistAudit(input.audit);
+    }
+  }
+
+  async findActiveDrugInstruction(scope: {
+    tenantId: string;
+    clinicId: string;
+    drugCode: string;
+  }): Promise<StructuredDrugInstruction | null> {
+    const activeReleases = this.releases.filter(
+      (r) =>
+        r.tenantId === scope.tenantId &&
+        r.clinicId === scope.clinicId &&
+        r.status === "ACTIVE" &&
+        r.reviewStatus === "APPROVED",
+    );
+    const activeReleaseIds = new Set(activeReleases.map((r) => r.id));
+
+    const item = this.drugInstructions.find(
+      (d) =>
+        d.tenantId === scope.tenantId &&
+        d.clinicId === scope.clinicId &&
+        d.drugCode === scope.drugCode &&
+        d.reviewStatus === "APPROVED" &&
+        activeReleaseIds.has(d.releaseId),
+    );
+    return item ? { ...item } : null;
+  }
+
+  async listDrugInstructionsByRelease(scope: {
+    tenantId: string;
+    clinicId: string;
+    releaseId: string;
+  }): Promise<StructuredDrugInstruction[]> {
+    return this.drugInstructions
+      .filter(
+        (d) =>
+          d.tenantId === scope.tenantId &&
+          d.clinicId === scope.clinicId &&
+          d.releaseId === scope.releaseId,
+      )
+      .map((d) => ({ ...d }));
+  }
+
+  async reviewDrugInstruction(input: {
+    instructionId: string;
+    tenantId: string;
+    clinicId: string;
+    reviewStatus: "APPROVED" | "REJECTED";
+  }): Promise<StructuredDrugInstruction> {
+    const item = this.drugInstructions.find(
+      (d) =>
+        d.id === input.instructionId &&
+        d.tenantId === input.tenantId &&
+        d.clinicId === input.clinicId,
+    );
+    if (!item) {
+      throw new AppError(
+        404,
+        "DRUG_INSTRUCTION_NOT_FOUND",
+        "未找到指定西药说明书。",
+      );
+    }
+    item.reviewStatus = input.reviewStatus;
+    return { ...item };
   }
 }

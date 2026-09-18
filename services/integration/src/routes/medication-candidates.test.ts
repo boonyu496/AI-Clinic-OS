@@ -711,4 +711,139 @@ describe("medication candidate API", () => {
     expect(applied.json().error.code).toBe("MEDICATION_CANDIDATE_BLOCKED");
     expect(drafts.saveDraft).not.toHaveBeenCalled();
   });
+
+  it("enriches western medication candidate with approved instruction dosage and applies it to draft", async () => {
+    const catalogRepo = new InMemoryKnowledgeReferenceCatalogRepository();
+    const releaseId = "11111111-2222-3333-4444-555555555555";
+    await catalogRepo.saveStagedRelease({
+      release: {
+        id: releaseId,
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        datasetId: "instruction-set",
+        sourceKind: "SYNTHETIC_TEST_ONLY",
+        title: "说明书批次",
+        publisher: "NMPA",
+        versionLabel: "2024V1",
+        licenseKind: "SYNTHETIC_TEST_ONLY",
+        sourceUrl: null,
+        sourceRevision: null,
+        contentSha256: "c".repeat(64),
+        rowCount: 1,
+        status: "ACTIVE",
+        reviewStatus: "APPROVED",
+        importedBy: "doctor-chief",
+        importedAt: "2026-09-18T00:00:00.000Z",
+        reviewedBy: "doctor-chief",
+        reviewedAt: "2026-09-18T00:00:00.000Z",
+        isPatientRecord: false,
+      },
+      audit: {
+        id: "22222222-3333-4444-5555-666666666666",
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        eventType: "KNOWLEDGE_RELEASE_ACTIVATED",
+        releaseId,
+        actorId: "doctor-chief",
+        actorRole: "DOCTOR",
+        correlationId: "corr-inst",
+        datasetId: "instruction-set",
+        contentSha256: "c".repeat(64),
+        rowCount: 1,
+        failureCode: null,
+        recordedAt: "2026-09-18T00:00:00.000Z",
+      },
+    });
+
+    await catalogRepo.saveDrugInstructions({
+      releaseId,
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      instructions: [
+        {
+          id: "33333333-4444-5555-6666-777777777777",
+          releaseId,
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          drugCode: "AMOXICILLIN",
+          genericName: "阿莫西林胶囊",
+          indications: [{ text: "呼吸道感染", icd10Code: "J06" }],
+          contraindications: [{ text: "青霉素过敏" }],
+          adultDosage: {
+            doseAmount: "500",
+            doseUnit: "mg",
+            route: "oral",
+            frequency: "tid",
+            minDurationDays: 5,
+            maxDurationDays: 7,
+          },
+          sourceName: "官方说明书范本",
+          versionLabel: "2024V1",
+          reviewStatus: "APPROVED",
+        },
+      ],
+    });
+
+    const drafts: PrescriptionDraftRepository = {
+      saveDraft: vi.fn().mockImplementation(async (d) => d),
+      findDraft: vi.fn().mockResolvedValue(null),
+      listDrafts: vi.fn().mockResolvedValue([]),
+    };
+
+    const app = await appWith({
+      knowledgeReferenceCatalogRepository: catalogRepo,
+      prescriptionDraftRepository: drafts,
+      medicationCandidateProposer: proposerOf([
+        {
+          candidateId: "l4:amox",
+          kind: "WESTERN_DRUG",
+          code: "AMOXICILLIN",
+          displayName: "阿莫西林",
+          catalogItemId: CATALOG_ID,
+          evidence: [],
+        },
+      ]),
+    });
+
+    const generated = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(generated.statusCode).toBe(200);
+    const body = generated.json();
+    const candidate = body.data.candidates.find(
+      (c: { code: string }) => c.code === "AMOXICILLIN",
+    );
+    expect(candidate).toBeDefined();
+    // Verify instruction evidence injected
+    const instructionEvidence = candidate.evidence.find(
+      (e: { evidenceId: string }) => e.evidenceId.startsWith("instruction:"),
+    );
+    expect(instructionEvidence).toBeDefined();
+    expect(instructionEvidence.title).toContain("阿莫西林胶囊 说明书");
+
+    // Apply candidate to draft
+    const applied = await app.inject({
+      method: "POST",
+      url: `/v1/encounters/encounter-7/medication-candidates/${candidate.candidateId}/apply`,
+      headers: { ...headers, "idempotency-key": "l4-apply-with-instruction" },
+    });
+    expect(applied.statusCode).toBe(200);
+    expect(drafts.saveDraft).toHaveBeenCalledWith(
+      expect.objectContaining({
+        draft: expect.objectContaining({
+          lines: expect.arrayContaining([
+            expect.objectContaining({
+              doseAmount: "500",
+              doseUnit: "mg",
+              route: "oral",
+              frequency: "tid",
+              durationDays: "5",
+            }),
+          ]),
+        }),
+      }),
+    );
+  });
 });
