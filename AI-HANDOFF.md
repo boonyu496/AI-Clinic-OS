@@ -4837,3 +4837,22 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：服务端 apply 回执重放与原子版本更新不在本切片；中药包未会签；隐藏 PrescriptionPanel 仍并存但 PUT 受门禁拦截。实施者不得验收自己的候选。
 - 下一步明确动作：非 cursor@host 对代码 SHA `01bd3ba558887727598f17315fc84c6fcea6a200` 按 C1–C3 独立复核；不得自签、merge、push、deploy。
 - 建议技能：handoff、独立复核七步法。
+
+## 2026-09-18 09:30 GMT+8 — cursor@host — ACI-0233 R4-1-R4-4 一次性返修（AWAITING_VALIDATION）
+
+- 执行 AI 身份：cursor@host
+- 更新时间与状态：2026-09-18 09:30 GMT+8；工单 ACI-0233 保持 AWAITING_VALIDATION。证据等级最多 TESTED。不是独立复核，不是 INTEGRATION-VERIFIED / E2E-VERIFIED / PRODUCTION-READY。未 merge/push/deploy。
+- 任务目标：按第四轮独立复核 FAIL R4-1–R4-4 在隔离候选一次性返修并冻结新 SHA。
+- 完成结果：模糊 503/无效错误体不再清锁或换键；手工草稿 PUT 发送前占用同一 Encounter 写门禁；apply 先校验成功回执再解锁，200 {data:null} 不算成功；未知结果展示纸质连续性、原操作 ID 与 LIVE/RECOVERY BLOCKED，并申请后端扩围。代码冻结 SHA `4f34421d5d9e9f75f9774e7be8a698bb9f5b1fef`。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0233.json`。
+- 实际执行的检查及结果：
+  - doctor-web 全套 44 文件 / 236 PASS。
+  - doctor-web 定向含 clinic-api 延迟 PUT/apply 交错、503、模糊 409、200-null。
+  - integration prescription+L4 4 文件 / 53 PASS。
+  - 两端 tsc --noEmit PASS。
+  - 切片 ESLint / Prettier PASS。
+  - 未运行：全量 pnpm verify、真库、浏览器 E2E、push/deploy。
+- 数据归属/权限/审计/临床安全影响：点选仍只写处方草稿，不签方。待核实锁定期间不得并行写同一 Encounter 草稿。AI 失败仍不阻断未锁定时的手工开方入口。
+- 阻塞或剩余风险：跨标签串行、持久回执重放与原子版本更新不在本切片，已写入扩围申请；中药包未会签。实施者不得验收自己的候选。
+- 下一步明确动作：非 cursor@host 对代码 SHA `4f34421d5d9e9f75f9774e7be8a698bb9f5b1fef` 按 R4-1–R4-4 独立复核；不得自签、merge、push、deploy。
+- 建议技能：handoff、独立复核七步法。

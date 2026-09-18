@@ -3,10 +3,11 @@
   "work_item_id": "ACI-0233",
   "implementation_principal": "cursor@host",
   "status": "AWAITING_VALIDATION",
-  "candidate_summary": "WP-3.3 R3 repair after independent rereview FAIL of fa45337: visible Rx table is read-only (no delete PUT); L4 apply uses a stable operation key; lost apply receipt locks all same-Encounter draft writes (apply, draft PUT, hidden/manual prescription controls) and does not unlock from an old GET or restore green 已同步. Server operation-receipt replay remains out of scope. Code SHA 01bd3ba558887727598f17315fc84c6fcea6a200. Not 已通过, not PRODUCTION-READY.",
+  "candidate_summary": "WP-3.3 R4 repair after independent rereview FAIL of 01bd3ba: fuzzy 503/invalid 200 bodies keep the original Encounter write key; draft PUT occupies the same gate before send; apply validates receipt schema before unlock; unknown outcomes show paper continuity and LIVE/RECOVERY BLOCKED. Server receipt replay remains out of scope. Code SHA 4f34421d5d9e9f75f9774e7be8a698bb9f5b1fef. Not 已通过, not PRODUCTION-READY.",
   "base_sha": "6de58b81b81293d6c35dc6be4a1173f6dc287db8",
-  "code_sha": "01bd3ba558887727598f17315fc84c6fcea6a200",
+  "code_sha": "4f34421d5d9e9f75f9774e7be8a698bb9f5b1fef",
   "changed_paths": [
+    ".agents/work-items/ACI-0233-R4-backend-scope-request.md",
     ".agents/work-items/ACI-0233.json",
     ".agents/work-items/agent-outputs/ACI-0233.json",
     ".agents/work-items/approvals/ACI-0233-owner-execution-authorization.json",
@@ -14,9 +15,10 @@
     ".agents/work-items/handoffs/HANDOFF-INDEX.md",
     ".agents/work-items/human-gates/ACI-0233-owner-execution-authorization.json",
     ".agents/work-items/task-requests/ACI-0233.json",
-    ".agents/work-items/validation-reports/ACI-0233-independent-review.md",
+    ".agents/work-items/validation-reports/ACI-0233-independent-rereview-01bd.md",
     ".agents/work-items/validation-reports/ACI-0233-independent-rereview-b2a6.md",
     ".agents/work-items/validation-reports/ACI-0233-independent-rereview-fa453.md",
+    ".agents/work-items/validation-reports/ACI-0233-independent-review.md",
     "AI-HANDOFF.md",
     "AI-ONDUTY.md",
     "apps/doctor-web/src/App.test.tsx",
@@ -59,9 +61,9 @@
     "services/integration/src/routes/prescriptions.test.ts"
   ],
   "verification_commands": [
-    "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run src/workspace/visible-prescription-draft.test.ts src/workspace/VisiblePrescriptionDraftTable.test.tsx src/workspace/visit-fact-copy.test.ts src/workspace/VisitHistoryCompanionCard.test.tsx src/workspace/MedicationCandidatesPanel.test.tsx src/workspace/VisitSafetyCheckPanel.test.tsx src/workspace/visit-safety-tone.test.ts src/workspace/CrossPanelDraftLock.test.tsx src/api/encounter-draft-write-gate.test.ts src/api/clinic-api.test.ts src/App.test.tsx",
+    "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run src/workspace/visible-prescription-draft.test.ts src/workspace/VisiblePrescriptionDraftTable.test.tsx src/workspace/visit-fact-copy.test.ts src/workspace/VisitHistoryCompanionCard.test.tsx src/workspace/MedicationCandidatesPanel.test.tsx src/workspace/VisitSafetyCheckPanel.test.tsx src/workspace/visit-safety-tone.test.ts src/workspace/CrossPanelDraftLock.test.tsx src/api/encounter-draft-write-gate.test.ts src/api/clinic-api.test.ts src/App.test.tsx src/AppPrescriptionPanel.test.tsx",
     "corepack pnpm --filter @ai-clinic/doctor-web exec tsc --noEmit",
     "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/prescription.test.ts src/routes/prescriptions.test.ts src/domain/medication-candidates.test.ts src/routes/medication-candidates.test.ts"
   ],
-  "integrity_sha256": "1335ed4de6f86bcf1b663bd4baf9eb45436e7ac37143b3ba410f7aa0027c15d6"
+  "integrity_sha256": "d1f8933d47c28b8a81f66e7c90da03ec75f0b88e65e870b418e7918f1b6fe789"
 }

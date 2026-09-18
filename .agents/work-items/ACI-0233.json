@@ -61,7 +61,7 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0233.json",
-    "integrity_sha256": "d8005c1c5382275631bc04de9846e82ac258433fbf2f02507e1d2f59386a31c9"
+    "integrity_sha256": "cd1d8f3f2e7f16bfbb200934020b96fd13a9db252e4af6a33ce39488d7c02f32"
   },
-  "integrity_sha256": "e74124a0f1ff9fb76edf1cf5978364da08fec775b271e222d278886c3768c9fe"
+  "integrity_sha256": "565fe7408066e84486f1f91648dd236eeee4d015286a9ca9894f4d0db0cc2e71"
 }
