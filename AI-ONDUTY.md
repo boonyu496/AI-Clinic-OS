@@ -1,14 +1,14 @@
 # AI On-Duty Lock
 
-- status: ACTIVE
-- principal: cursor@host
-- claimed_at: 2026-09-18T13:32:00+08:00
-- last_activity_at: 2026-09-18T13:32:00+08:00
-- current_task: ACI-0235 Phase 4 WP-4.2 clinic-owned formula authoring software slice
-- allowed_paths: .agents/work-items/**; AI-ONDUTY.md; AI-HANDOFF.md; docs/05-INTEGRATION-CONTRACT.md; docs/06-KNOWLEDGE-ARCHITECTURE.md; docs/09-RBAC-PERMISSIONS.md; docs/10-AUDIT-SPEC.md; docs/README.md; docs/implementation_plan.md; docs/adr/ADR-INDEX.md; docs/adr/ADR-037-CLINIC-AUTHORED-FORMULA.md; docs/governance/NEXT-TASK-ROADMAP.md; apps/doctor-web/src/**; services/integration/src/**; services/integration/migrations/**
-- initial_sha: 6239eac309b4c6d606f96eda8e86bfaf6bfc4902
-- takeover_note: Owner instructed 继续执行4.2. Isolated candidate D:\chengxu\clinic-os-phase4-wp42 / candidate/clinic-phase4-wp42. Clinic-owned formula authoring only. Not drug-info edit, not clinic safety-pack countersign, not unsigned TCM pin, not merge/push/deploy, not self-accept.
-- result_pointer: none yet
-- remaining_risks: TCM pack unsigned; evidence ceiling TESTED
-- next_action: register ACI-0235 and implement clinic-owned formula authoring on isolated candidate
-- next_claimable_task: ACI-0235
+- status: FREE
+- principal: none
+- claimed_at:
+- last_activity_at: 2026-09-18T14:05:00+08:00
+- current_task: none
+- allowed_paths: none
+- initial_sha:
+- takeover_note: cursor@host released after freezing ACI-0235 WP-4.2 clinic-owned formula authoring on isolated candidate/clinic-phase4-wp42. Code SHA db184f5290db6ec5e3b1fa00013e5318d87736df. AWAITING_VALIDATION. Do not self-accept, merge, push, or deploy. Do not implement drug-info edit or clinic safety-pack countersign.
+- result_pointer: AI-HANDOFF.md 2026-09-18 13:58 GMT+8 cursor@host ACI-0235 freeze AWAITING_VALIDATION
+- remaining_risks: real Postgres UNVERIFIED without TEST_DATABASE_URL; TCM pack unsigned; browser/E2E not run; evidence ceiling TESTED; not PRODUCTION-READY
+- next_action: non-cursor@host independent review of code SHA db184f5290db6ec5e3b1fa00013e5318d87736df per INDEPENDENT-REVIEW-PROTOCOL.md
+- next_claimable_task: ACI-0235 independent review (not cursor@host)

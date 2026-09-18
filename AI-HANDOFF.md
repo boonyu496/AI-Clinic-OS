@@ -5195,3 +5195,33 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   1. 按交付路线图看板，下一待认领任务为 ACI-0210（R1 密钥治理）或后续工作包；
   2. 保持在岗锁 FREE，等待下一轮任务领取。
 - 建议技能：`handoff`、`governance`。
+
+## 2026-09-18 13:58 GMT+8 — cursor@host — ACI-0235 WP-4.2 诊所自有方剂软件切片冻结
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-18 13:58 GMT+8；**AWAITING_VALIDATION**。隔离候选 `candidate/clinic-phase4-wp42`。代码 SHA `db184f5290db6ec5e3b1fa00013e5318d87736df`。证据上限 **`TESTED`**。不是 `INTEGRATION-VERIFIED`、不是 `E2E-VERIFIED`、不是 `PRODUCTION-READY`。未合入、未 push、未部署。
+- 任务目标：按所有者指令「继续执行4.2」，只做诊所自有方剂录入软件切片（ADR-037 / ACI-0235）。
+- 完成结果：
+  1. 同范围医师可把本诊所经验方写入 `INTERNAL` + `FIRST_PARTY_CLINIC_AUTHORED` 的 `DRAFT + STAGED` 批次。
+  2. 仅已配置 `TCM` 或 `INTEGRATED` 诊所可写；西医与未配置失败关闭。
+  3. 组成必须引用本诊所 `ACTIVE + APPROVED` 饮片编码。
+  4. 第三方导入者仍不得自审；诊所自撰允许同一医师两次显式审核与发布，不得从 DRAFT 直接 ACTIVE。
+  5. 审计失败不保存；未实施药品信息修正或诊所级安全规则会签。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0235.json`。
+- 实际执行的检查及结果：
+  - Integration 定向 knowledge-clinic-formula / knowledge-review / authorization / clinic-formulas routes / knowledge-releases / migration-numbering / audit-coverage：PASS
+  - doctor-web ClinicFormulaAuthoringPanel + KnowledgeReviewPanel：13 PASS
+  - 双端 `tsc --noEmit` PASS
+  - 治理三检与敏感日志扫描 PASS
+- 数据归属/权限/审计/临床安全影响：
+  - 方剂行仍属诊所范围知识参考，不是 Patient / MedicationRequest / ERP 库存；
+  - `KNOWLEDGE_CLINIC_FORMULA_AUTHOR` 仅 DOCTOR+PHYSICIAN；
+  - 成功审计 `KNOWLEDGE_CLINIC_FORMULA_AUTHORED`，失败关闭；
+  - 未会签中药包仍未钉扎。
+- 阻塞或剩余风险：
+  - 真实 PostgreSQL UNVERIFIED；浏览器/E2E 未测；中药包未会签。
+- 下一步明确动作：
+  1. 非 cursor@host 对代码 SHA `db184f5290db6ec5e3b1fa00013e5318d87736df` 独立复核；
+  2. 未获授权前严禁自签、merge、push 或 deploy；
+  3. 不要实施药品信息修正或诊所级规则会签。
+- 建议技能：`handoff`、`governance`、独立复核七步法。

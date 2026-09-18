@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0235",
   "title": "Phase 4 WP-4.2 诊所自有方剂录入软件切片",
   "construction_phase": "SAFETY",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -66,5 +66,9 @@
     "uri": "repo://.agents/work-items/task-requests/ACI-0235.json",
     "integrity_sha256": "a732bc050663bf9fa4f7cacf36c3a06d0c1b4382d14ba86eed75ed56a2aa9a24"
   },
-  "integrity_sha256": "831a9d201f164b58cf1a4de4353db3b78b268aeda8a19fcb9e8a14d8538c73d4"
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0235.json",
+    "integrity_sha256": "f67eae805926c58873e3bcd7409f6841b1acb2be3947176dc38603517120448e"
+  },
+  "integrity_sha256": "998b8af4a21fbc1a4ca58e9c6ba785e12ee08d92f0c7f18ff966157f8f5c5aeb"
 }
