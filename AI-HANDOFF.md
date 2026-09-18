@@ -5096,3 +5096,32 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   2. 未获授权前严禁自签、merge、push 或 deploy；
   3. 不要开始 WP-4.2。
 - 建议技能：`handoff`、`governance`。
+
+## 2026-09-18 12:05 GMT+8 — cursor@host — ACI-0234 第二轮独立复核 FAIL 一次性返修冻结
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-18 12:05 GMT+8；**AWAITING_VALIDATION**。工单 ACI-0234 保持该状态。证据上限 `TESTED`。真实 PostgreSQL 首写交错 `UNVERIFIED`（无 TEST_DATABASE_URL）。不是 `INTEGRATION-VERIFIED`、不是 `E2E-VERIFIED`、不是 `PRODUCTION-READY`。未合入、未 push、未部署。
+- 任务目标：按第二轮独立复核 FAIL 一次性返修 P1-1/2/3 与 P2-4/5。
+- 完成结果：
+  1. **P1-1**：诊所级写意图 0054；未知后同/异 actor 新键拒绝；未知回执保存失败仍保持 `IN_PROGRESS`；无 HTTP 解闸。
+  2. **P1-2**：平台 GET 返回 `pendingWrite` 与原操作键；A→B→A 与 remount 从服务端恢复，不能换新键。
+  3. **P1-3**：GET/PUT 按发起时 tenant/clinic 与请求代次隔离；A 晚到成功不写入 B。
+  4. **P2-4**：历史成功回执附 `currentProfile` 与 `historical=true`，页面不把它当当前配置。
+  5. **P2-5**：AgentOutput `changed_paths` 含 `docs/governance/NEXT-TASK-ROADMAP.md`；ADR-036 Prettier PASS。
+  6. **冻结 SHA**：代码 `69226503c95d5105af29221ea7431f531f8bad78`。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0234.json`。
+- 实际执行的检查及结果：
+  - integration 定向 11 文件 / 78 PASS / 1 skipped；
+  - doctor-web 定向 5 文件 / 53 PASS；
+  - 双端 `tsc --noEmit` PASS；切片 TS/MD Prettier check PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 正式 Condition 仍属 Medplum；配置、回执与未决写闸属 Integration；
+  - UI 隐藏仍不是授权；GET 不解闸。
+- 阻塞或剩余风险：
+  - 真实 PostgreSQL 双首写交错 UNVERIFIED；
+  - 浏览器走查与 E2E 未测；中药包未会签。
+- 下一步明确动作：
+  1. 非 cursor@host 对代码 SHA `69226503c95d5105af29221ea7431f531f8bad78` 再审；
+  2. 未获授权前严禁自签、merge、push 或 deploy；
+  3. 不要开始 WP-4.2。
+- 建议技能：`handoff`、`governance`、独立复核七步法。
