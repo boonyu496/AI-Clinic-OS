@@ -786,4 +786,264 @@ describe("clinic authored formula routes", () => {
     expect(missing.statusCode).toBe(200);
     expect(missing.json().data.receipt.status).toBe("OUTCOME_UNKNOWN");
   });
+
+  it("rejects rebinding the same auditId and payload to a different releaseId", async () => {
+    const catalog = new InMemoryKnowledgeReferenceCatalogRepository();
+    const profiles = new InMemoryClinicMedicalProfileRepository();
+    await seedApprovedHerb(catalog);
+    await seedMedicineType(profiles, "TCM");
+    const app = buildApp({
+      principalResolver: principal("DOCTOR"),
+      knowledgeReferenceCatalogRepository: catalog,
+      clinicMedicalProfileRepository: profiles,
+    });
+    apps.push(app);
+    const first = await app.inject({
+      method: "POST",
+      url: "/v1/knowledge/clinic-formulas",
+      headers: formulaHeaders,
+      payload: formulaPayload,
+    });
+    expect(first.statusCode).toBe(200);
+    const authored = catalog.audits.filter(
+      (row) => row.eventType === "KNOWLEDGE_CLINIC_FORMULA_AUTHORED",
+    ).length;
+    const otherRelease = "aeaeaeae-6666-4666-8666-666666666666";
+    const rebound = await app.inject({
+      method: "POST",
+      url: "/v1/knowledge/clinic-formulas",
+      headers: formulaHeaders,
+      payload: { ...formulaPayload, releaseId: otherRelease },
+    });
+    expect(rebound.statusCode).toBe(409);
+    expect(rebound.json().error.code).toBe(
+      "KNOWLEDGE_CLINIC_FORMULA_IDEMPOTENCY_CONFLICT",
+    );
+    expect(
+      catalog.audits.filter(
+        (row) => row.eventType === "KNOWLEDGE_CLINIC_FORMULA_AUTHORED",
+      ).length,
+    ).toBe(authored);
+    expect(
+      catalog.audits.some(
+        (row) => row.eventType === "KNOWLEDGE_CLINIC_FORMULA_AUTHOR_FAILED",
+      ),
+    ).toBe(false);
+    expect(catalog.releases.some((row) => row.id === otherRelease)).toBe(false);
+  });
+
+  it("rejects a same-code herb published after pre-read and before save", async () => {
+    const catalog = new InMemoryKnowledgeReferenceCatalogRepository();
+    const profiles = new InMemoryClinicMedicalProfileRepository();
+    await seedApprovedHerb(catalog);
+    await seedMedicineType(profiles, "TCM");
+    const otherRelease = "99999999-aaaa-4aaa-8aaa-999999999999";
+    const otherHerb = "88888888-aaaa-4aaa-8aaa-888888888888";
+    catalog.beforeClinicFormulaCommit = () => {
+      catalog.beforeClinicFormulaCommit = undefined;
+      catalog.releases.push({
+        id: otherRelease,
+        tenantId: "ten_a",
+        clinicId: "cli_a",
+        datasetId: "tcm-other",
+        sourceKind: "SYNTHETIC_TEST_ONLY",
+        title: "另一合成饮片",
+        publisher: "synthetic",
+        versionLabel: "other-v1",
+        licenseKind: "SYNTHETIC_TEST_ONLY",
+        sourceUrl: null,
+        sourceRevision: null,
+        contentSha256: "d".repeat(64),
+        rowCount: 1,
+        status: "ACTIVE",
+        reviewStatus: "APPROVED",
+        importedBy: "importer@host",
+        importedAt: "2026-09-17T00:00:00.000Z",
+        isPatientRecord: false,
+      });
+      catalog.herbs.push({
+        id: otherHerb,
+        releaseId: otherRelease,
+        tenantId: "ten_a",
+        clinicId: "cli_a",
+        drugType: "TCM_HERB",
+        genericName: "另一味合成饮片",
+        pinyin: null,
+        aliases: null,
+        nedlCode: "HERB-001",
+        tcmCategory: null,
+        tcmNature: null,
+        tcmFlavor: null,
+        tcmMeridians: null,
+        tcmToxicity: null,
+        dataSource: "TCM_DB_SYNTHETIC",
+        reviewStatus: "APPROVED",
+        isPatientRecord: false,
+      });
+    };
+    const app = buildApp({
+      principalResolver: principal("DOCTOR"),
+      knowledgeReferenceCatalogRepository: catalog,
+      clinicMedicalProfileRepository: profiles,
+    });
+    apps.push(app);
+    const created = await app.inject({
+      method: "POST",
+      url: "/v1/knowledge/clinic-formulas",
+      headers: formulaHeaders,
+      payload: formulaPayload,
+    });
+    expect(created.statusCode).toBe(409);
+    expect(created.json().error.code).toBe("KNOWLEDGE_AMBIGUOUS_IDENTITY");
+    expect(
+      catalog.releases.some(
+        (row) => row.datasetId === "clinic.formula.CLINIC-COLD",
+      ),
+    ).toBe(false);
+    expect(
+      catalog.audits.some(
+        (row) =>
+          row.eventType === "KNOWLEDGE_CLINIC_FORMULA_AUTHORED" &&
+          row.failureCode === null,
+      ),
+    ).toBe(false);
+  });
+
+  it("does not treat another doctor's succeeded receipt as clinic pending write", async () => {
+    const catalog = new InMemoryKnowledgeReferenceCatalogRepository();
+    const profiles = new InMemoryClinicMedicalProfileRepository();
+    await seedApprovedHerb(catalog);
+    await seedMedicineType(profiles, "TCM");
+    const appA = buildApp({
+      principalResolver: principal("DOCTOR"),
+      knowledgeReferenceCatalogRepository: catalog,
+      clinicMedicalProfileRepository: profiles,
+    });
+    const appB = buildApp({
+      principalResolver: principal("DOCTOR", "doctor-2"),
+      knowledgeReferenceCatalogRepository: catalog,
+      clinicMedicalProfileRepository: profiles,
+    });
+    apps.push(appA, appB);
+    const first = await appA.inject({
+      method: "POST",
+      url: "/v1/knowledge/clinic-formulas",
+      headers: formulaHeaders,
+      payload: formulaPayload,
+    });
+    expect(first.statusCode).toBe(200);
+    const pendingB = await appB.inject({
+      method: "GET",
+      url: "/v1/knowledge/clinic-formulas/pending-write",
+      headers,
+    });
+    expect(pendingB.statusCode).toBe(200);
+    expect(pendingB.json().data.pendingWrite).toBeNull();
+    expect(pendingB.json().data.isOwn).toBe(false);
+    expect(pendingB.json().data.ownLatestReceipt).toBeNull();
+    const second = await appB.inject({
+      method: "POST",
+      url: "/v1/knowledge/clinic-formulas",
+      headers: {
+        ...headers,
+        "idempotency-key": "abababab-2222-4222-8222-222222222222",
+      },
+      payload: {
+        ...formulaPayload,
+        releaseId: "acacacac-6666-4666-8666-666666666666",
+        auditId: "abababab-2222-4222-8222-222222222222",
+        formulaCode: "CLINIC-B",
+        formulaName: "医师乙方",
+      },
+    });
+    expect(second.statusCode).toBe(200);
+  });
+
+  it("keeps a foreign unknown write gated and allows audited confirmed-absent reconcile", async () => {
+    const catalog = new InMemoryKnowledgeReferenceCatalogRepository();
+    const profiles = new InMemoryClinicMedicalProfileRepository();
+    await seedApprovedHerb(catalog);
+    await seedMedicineType(profiles, "TCM");
+    catalog.clinicFormulaReceipts.push({
+      tenantId: "ten_a",
+      clinicId: "cli_a",
+      actorId: "doctor-1",
+      auditId: FORMULA_AUDIT,
+      releaseId: FORMULA_RELEASE_ID,
+      payloadHash: "a".repeat(64),
+      status: "OUTCOME_UNKNOWN",
+      formulaCode: "CLINIC-COLD",
+      formulaName: "本诊所感冒方",
+      correlationId: "clinic-formula-1",
+      createdAt: "2026-09-18T00:00:00.000Z",
+    });
+    const appA = buildApp({
+      principalResolver: principal("DOCTOR"),
+      knowledgeReferenceCatalogRepository: catalog,
+      clinicMedicalProfileRepository: profiles,
+    });
+    const appB = buildApp({
+      principalResolver: principal("DOCTOR", "doctor-2"),
+      knowledgeReferenceCatalogRepository: catalog,
+      clinicMedicalProfileRepository: profiles,
+    });
+    apps.push(appA, appB);
+    const pendingB = await appB.inject({
+      method: "GET",
+      url: "/v1/knowledge/clinic-formulas/pending-write",
+      headers,
+    });
+    expect(pendingB.json().data.pendingWrite?.actorId).toBe("doctor-1");
+    expect(pendingB.json().data.isOwn).toBe(false);
+    const blocked = await appB.inject({
+      method: "POST",
+      url: "/v1/knowledge/clinic-formulas",
+      headers: {
+        ...headers,
+        "idempotency-key": "abababab-2222-4222-8222-222222222222",
+      },
+      payload: {
+        ...formulaPayload,
+        releaseId: "acacacac-6666-4666-8666-666666666666",
+        auditId: "abababab-2222-4222-8222-222222222222",
+        formulaCode: "CLINIC-B",
+      },
+    });
+    expect(blocked.statusCode).toBe(409);
+    expect(blocked.json().error.code).toBe(
+      "KNOWLEDGE_CLINIC_FORMULA_WRITE_PENDING",
+    );
+    const foreignReconcile = await appB.inject({
+      method: "POST",
+      url: `/v1/knowledge/clinic-formulas/operations/${FORMULA_AUDIT}/reconcile`,
+      headers,
+      payload: {
+        releaseId: FORMULA_RELEASE_ID,
+        payloadHash: "a".repeat(64),
+      },
+    });
+    expect(foreignReconcile.statusCode).toBe(409);
+    const reconciled = await appA.inject({
+      method: "POST",
+      url: `/v1/knowledge/clinic-formulas/operations/${FORMULA_AUDIT}/reconcile`,
+      headers,
+      payload: {
+        releaseId: FORMULA_RELEASE_ID,
+        payloadHash: "a".repeat(64),
+      },
+    });
+    expect(reconciled.statusCode).toBe(200);
+    expect(reconciled.json().data.receipt.status).toBe("CONFIRMED_ABSENT");
+    expect(
+      catalog.audits.some(
+        (row) => row.eventType === "KNOWLEDGE_CLINIC_FORMULA_RECONCILED",
+      ),
+    ).toBe(true);
+    const pendingAfter = await appB.inject({
+      method: "GET",
+      url: "/v1/knowledge/clinic-formulas/pending-write",
+      headers,
+    });
+    expect(pendingAfter.json().data.pendingWrite).toBeNull();
+  });
 });

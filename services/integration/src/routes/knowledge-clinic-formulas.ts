@@ -13,6 +13,10 @@ import {
 import {
   ambiguousHerbCodes,
   clinicAuthoredFormulaRoles,
+  KnowledgeClinicFormulaGuardError,
+  KnowledgeClinicFormulaIdempotencyConflictError,
+  KnowledgeClinicFormulaWritePendingError,
+  type ClinicFormulaOperationReceipt,
   type ClinicFormulaWriteIntent,
 } from "../domain/knowledge-clinic-formula.js";
 import type { StageClinicAuthoredFormulaResult } from "../domain/knowledge-clinic-formula.js";
@@ -58,6 +62,19 @@ function pendingWriteDto(pending: ClinicFormulaWriteIntent | null) {
     actorId: pending.actorId,
     formulaCode: pending.formulaCode,
     createdAt: pending.createdAt,
+  };
+}
+
+function receiptDto(receipt: ClinicFormulaOperationReceipt | null) {
+  if (!receipt) return null;
+  return {
+    auditId: receipt.auditId,
+    releaseId: receipt.releaseId,
+    payloadHash: receipt.payloadHash,
+    status: receipt.status,
+    formulaCode: receipt.formulaCode,
+    createdAt: receipt.createdAt,
+    actorId: receipt.actorId,
   };
 }
 
@@ -248,9 +265,17 @@ export function registerKnowledgeClinicFormulaRoutes(
     );
     const pendingWrite =
       await repository.findClinicFormulaPendingWrite(context);
+    const ownLatestReceipt = await repository.findOwnClinicFormulaLatestReceipt(
+      {
+        ...context,
+        actorId: principal.id,
+      },
+    );
     return {
       data: {
         pendingWrite: pendingWriteDto(pendingWrite),
+        isOwn: pendingWrite?.actorId === principal.id,
+        ownLatestReceipt: receiptDto(ownLatestReceipt),
         isPatientRecord: false,
         isL4: false,
       },
@@ -314,6 +339,8 @@ export function registerKnowledgeClinicFormulaRoutes(
               status: "OUTCOME_UNKNOWN" as const,
             },
             pendingWrite: pendingWriteDto(pendingWrite),
+            isOwn: pendingWrite?.actorId === principal.id,
+            ownLatestReceipt: receiptDto(receipt),
             isPatientRecord: false,
             isL4: false,
           },
@@ -331,11 +358,99 @@ export function registerKnowledgeClinicFormulaRoutes(
             createdAt: receipt.createdAt,
           },
           pendingWrite: pendingWriteDto(pendingWrite),
+          isOwn: pendingWrite?.actorId === principal.id,
           isPatientRecord: false,
           isL4: false,
         },
         correlationId: request.id,
       };
+    },
+  );
+
+  app.post(
+    "/v1/knowledge/clinic-formulas/operations/:auditId/reconcile",
+    async (request) => {
+      const context = requestContext(request);
+      const params = z
+        .object({ auditId: z.string().uuid() })
+        .parse(request.params);
+      const body = z
+        .object({
+          releaseId: z.string().uuid(),
+          payloadHash: z.string().length(64),
+        })
+        .parse(request.body);
+      const resolver = requireConfigured(
+        options.principalResolver,
+        "KNOWLEDGE_REVIEW_IDENTITY_UNCONFIGURED",
+        "知识审核身份校验尚未配置。",
+      );
+      const authorizationService = requireConfigured(
+        options.authorizationService,
+        "KNOWLEDGE_REVIEW_AUTHORIZATION_UNCONFIGURED",
+        "知识审核授权服务尚未配置。",
+      );
+      const principal = await resolver.resolve(request);
+      requireAllowed(
+        authorizationService,
+        principal,
+        authorizationActionIds.KNOWLEDGE_CLINIC_FORMULA_AUTHOR,
+        context,
+      );
+      const repository = requireConfigured(
+        options.knowledgeReferenceCatalogRepository,
+        "KNOWLEDGE_REVIEW_STORE_UNCONFIGURED",
+        "知识参考仓储尚未配置。手工病历和开方仍可用。",
+      );
+      const existing = await repository.findClinicFormulaReceipt({
+        ...context,
+        actorId: principal.id,
+        auditId: params.auditId,
+      });
+      const pendingWrite =
+        await repository.findClinicFormulaPendingWrite(context);
+      try {
+        const receipt = await repository.confirmClinicFormulaAbsent({
+          ...context,
+          actorId: principal.id,
+          actorRole: "DOCTOR",
+          auditId: params.auditId,
+          releaseId: body.releaseId,
+          payloadHash: body.payloadHash,
+          formulaCode: existing?.formulaCode ?? pendingWrite?.formulaCode ?? "",
+          formulaName: existing?.formulaName ?? "",
+          correlationId: String(request.id),
+          recordedAt: (options.now?.() ?? new Date()).toISOString(),
+        });
+        const nextPending =
+          await repository.findClinicFormulaPendingWrite(context);
+        return {
+          data: {
+            receipt: receiptDto(receipt),
+            pendingWrite: pendingWriteDto(nextPending),
+            isOwn: nextPending?.actorId === principal.id,
+            isPatientRecord: false,
+            isL4: false,
+          },
+          correlationId: request.id,
+        };
+      } catch (error) {
+        if (error instanceof KnowledgeClinicFormulaIdempotencyConflictError) {
+          throw new AppError(409, error.code, error.message, false);
+        }
+        if (error instanceof KnowledgeClinicFormulaWritePendingError) {
+          throw new AppError(409, error.code, error.message, false);
+        }
+        if (error instanceof KnowledgeClinicFormulaGuardError) {
+          throw new AppError(409, error.code, error.message, false);
+        }
+        throw new AppError(
+          503,
+          "KNOWLEDGE_CLINIC_FORMULA_OUTCOME_UNKNOWN",
+          "诊所自有方剂对账结果无法确认，请按原 auditId、releaseId 与 payloadHash 核对操作回执，不要换新键盲重试。手工病历和开方仍可用。",
+          false,
+        );
+      }
     },
   );
 

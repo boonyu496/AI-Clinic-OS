@@ -78,7 +78,13 @@ describe("ClinicFormulaAuthoringPanel", () => {
         }
         if (url.includes("/v1/knowledge/clinic-formulas/pending-write")) {
           return jsonResponse({
-            data: { pendingWrite: null, isPatientRecord: false, isL4: false },
+            data: {
+              pendingWrite: null,
+              isOwn: false,
+              ownLatestReceipt: null,
+              isPatientRecord: false,
+              isL4: false,
+            },
           });
         }
         if (url.includes("/v1/knowledge/clinic-formulas/herb-identities")) {
@@ -176,7 +182,13 @@ describe("ClinicFormulaAuthoringPanel", () => {
         }
         if (url.includes("/v1/knowledge/clinic-formulas/pending-write")) {
           return jsonResponse({
-            data: { pendingWrite: null, isPatientRecord: false, isL4: false },
+            data: {
+              pendingWrite: null,
+              isOwn: false,
+              ownLatestReceipt: null,
+              isPatientRecord: false,
+              isL4: false,
+            },
           });
         }
         if (url.includes("/v1/knowledge/clinic-formulas/herb-identities")) {
@@ -235,6 +247,8 @@ describe("ClinicFormulaAuthoringPanel", () => {
                     createdAt: "2026-09-18T00:00:00.000Z",
                   }
                 : null,
+              isOwn: posted,
+              ownLatestReceipt: null,
               isPatientRecord: false,
               isL4: false,
             },
@@ -278,6 +292,14 @@ describe("ClinicFormulaAuthoringPanel", () => {
                 actorId: "doctor-1",
                 formulaCode: "CLINIC-COLD",
                 createdAt: "2026-09-18T00:00:00.000Z",
+              },
+              isOwn: true,
+              ownLatestReceipt: {
+                auditId: AUDIT_ID,
+                releaseId: RELEASE_ID,
+                payloadHash: PAYLOAD_HASH,
+                status: "OUTCOME_UNKNOWN",
+                actorId: "doctor-1",
               },
               isPatientRecord: false,
               isL4: false,
@@ -339,6 +361,14 @@ describe("ClinicFormulaAuthoringPanel", () => {
                 formulaCode: "CLINIC-COLD",
                 createdAt: "2026-09-18T00:00:00.000Z",
               },
+              isOwn: true,
+              ownLatestReceipt: {
+                auditId: AUDIT_ID,
+                releaseId: RELEASE_ID,
+                payloadHash: PAYLOAD_HASH,
+                status: "OUTCOME_UNKNOWN",
+                actorId: "doctor-1",
+              },
               isPatientRecord: false,
               isL4: false,
             },
@@ -367,6 +397,14 @@ describe("ClinicFormulaAuthoringPanel", () => {
                 formulaCode: "CLINIC-COLD",
                 createdAt: "2026-09-18T00:00:00.000Z",
               },
+              isOwn: true,
+              ownLatestReceipt: {
+                auditId: AUDIT_ID,
+                releaseId: RELEASE_ID,
+                payloadHash: PAYLOAD_HASH,
+                status: "OUTCOME_UNKNOWN",
+                actorId: "doctor-1",
+              },
               isPatientRecord: false,
               isL4: false,
             },
@@ -387,6 +425,192 @@ describe("ClinicFormulaAuthoringPanel", () => {
       0,
     );
     expect(onLockChange).toHaveBeenCalledWith(true);
+    expect(
+      screen.getByRole("button", { name: "保存为待审核草稿" }),
+    ).toBeDisabled();
+  });
+
+  it("locks foreign unresolved writes without using the other doctor's keys", async () => {
+    const onLockChange = vi.fn();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("/v1/clinic/medical-profile")) {
+          return jsonResponse({ data: { profile: tcmProfile } });
+        }
+        if (url.includes("/v1/knowledge/clinic-formulas/pending-write")) {
+          return jsonResponse({
+            data: {
+              pendingWrite: {
+                status: "OUTCOME_UNKNOWN",
+                auditId: AUDIT_ID,
+                releaseId: RELEASE_ID,
+                payloadHash: PAYLOAD_HASH,
+                actorId: "doctor-a",
+                formulaCode: "CLINIC-COLD",
+                createdAt: "2026-09-18T00:00:00.000Z",
+              },
+              isOwn: false,
+              ownLatestReceipt: null,
+              isPatientRecord: false,
+              isL4: false,
+            },
+          });
+        }
+        if (url.includes("/v1/knowledge/clinic-formulas/herb-identities")) {
+          return jsonResponse({
+            data: { herbs: [herb], isPatientRecord: false, isL4: false },
+          });
+        }
+        if (url.includes("/v1/knowledge/clinic-formulas/operations/")) {
+          throw new Error("foreign actor must not reconcile with own keys");
+        }
+        throw new Error(url);
+      }),
+    );
+    render(
+      <ClinicFormulaAuthoringPanel
+        locked={false}
+        onCreated={vi.fn()}
+        onLockChange={onLockChange}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "录入本诊所经验方" }));
+    expect(
+      await screen.findAllByText(/诊所写闸由其他医师占用/),
+    ).not.toHaveLength(0);
+    expect(onLockChange).toHaveBeenCalledWith(true);
+    expect(
+      screen.getByRole("button", { name: "保存为待审核草稿" }),
+    ).toBeDisabled();
+    expect(
+      screen.queryByRole("button", { name: "核对操作回执" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "刷新写闸" }),
+    ).toBeInTheDocument();
+  });
+
+  it("unlocks after a foreign gate refresh shows the clinic write is clear", async () => {
+    const onLockChange = vi.fn();
+    let gated = true;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("/v1/clinic/medical-profile")) {
+          return jsonResponse({ data: { profile: tcmProfile } });
+        }
+        if (url.includes("/v1/knowledge/clinic-formulas/pending-write")) {
+          return jsonResponse({
+            data: {
+              pendingWrite: gated
+                ? {
+                    status: "OUTCOME_UNKNOWN",
+                    auditId: AUDIT_ID,
+                    releaseId: RELEASE_ID,
+                    payloadHash: PAYLOAD_HASH,
+                    actorId: "doctor-a",
+                    formulaCode: "CLINIC-COLD",
+                    createdAt: "2026-09-18T00:00:00.000Z",
+                  }
+                : null,
+              isOwn: false,
+              ownLatestReceipt: null,
+              isPatientRecord: false,
+              isL4: false,
+            },
+          });
+        }
+        if (url.includes("/v1/knowledge/clinic-formulas/herb-identities")) {
+          return jsonResponse({
+            data: { herbs: [herb], isPatientRecord: false, isL4: false },
+          });
+        }
+        throw new Error(url);
+      }),
+    );
+    render(
+      <ClinicFormulaAuthoringPanel
+        locked={false}
+        onCreated={vi.fn()}
+        onLockChange={onLockChange}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "录入本诊所经验方" }));
+    expect(
+      await screen.findByRole("button", { name: "刷新写闸" }),
+    ).toBeInTheDocument();
+    gated = false;
+    fireEvent.click(screen.getByRole("button", { name: "刷新写闸" }));
+    await waitFor(() => expect(onLockChange).toHaveBeenCalledWith(false));
+    expect(screen.getByLabelText("方剂名称")).toBeEnabled();
+    expect(
+      screen.queryByRole("button", { name: "刷新写闸" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("keeps the current pending write locked when pending-write read fails", async () => {
+    const onLockChange = vi.fn();
+    let failPending = false;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("/v1/clinic/medical-profile")) {
+          return jsonResponse({ data: { profile: tcmProfile } });
+        }
+        if (url.includes("/v1/knowledge/clinic-formulas/pending-write")) {
+          if (failPending) {
+            return jsonResponse(
+              { error: { code: "UNAVAILABLE", message: "读失败" } },
+              false,
+              503,
+            );
+          }
+          return jsonResponse({
+            data: {
+              pendingWrite: {
+                status: "OUTCOME_UNKNOWN",
+                auditId: AUDIT_ID,
+                releaseId: RELEASE_ID,
+                payloadHash: PAYLOAD_HASH,
+                actorId: "doctor-a",
+                formulaCode: "CLINIC-COLD",
+                createdAt: "2026-09-18T00:00:00.000Z",
+              },
+              isOwn: false,
+              ownLatestReceipt: null,
+              isPatientRecord: false,
+              isL4: false,
+            },
+          });
+        }
+        if (url.includes("/v1/knowledge/clinic-formulas/herb-identities")) {
+          return jsonResponse({
+            data: { herbs: [herb], isPatientRecord: false, isL4: false },
+          });
+        }
+        throw new Error(url);
+      }),
+    );
+    render(
+      <ClinicFormulaAuthoringPanel
+        locked={false}
+        onCreated={vi.fn()}
+        onLockChange={onLockChange}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "录入本诊所经验方" }));
+    expect(
+      await screen.findByRole("button", { name: "刷新写闸" }),
+    ).toBeInTheDocument();
+    expect(onLockChange).toHaveBeenCalledWith(true);
+    failPending = true;
+    fireEvent.click(screen.getByRole("button", { name: "刷新写闸" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("读失败");
+    expect(onLockChange).not.toHaveBeenCalledWith(false);
     expect(
       screen.getByRole("button", { name: "保存为待审核草稿" }),
     ).toBeDisabled();

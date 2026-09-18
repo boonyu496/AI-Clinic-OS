@@ -19,7 +19,7 @@ Phase 4 工作包 4.2 列出三项：药品信息补充/修正、诊所级安全
 5. **生命周期：** 录入固定 `review_status=DRAFT` 且 `status=STAGED`。不得从录入直接 `ACTIVE`。发布复用 ACI-0230：先显式审核为 `APPROVED`，再显式发布为本诊所参考。不是平台公共知识，不是 L4，不是签方。
 6. **SOLO 自撰例外：** 第三方导入者仍不得审核或发布自己导入的批次。诊所自撰（`INTERNAL` + `FIRST_PARTY_CLINIC_AUTHORED`）允许同一具备医师资格的医生执行审核与发布，但必须是两次独立显式动作，页面保存不得静默升格。
 7. **权限：** `KNOWLEDGE_CLINIC_FORMULA_AUTHOR` 仅同范围 `DOCTOR + PHYSICIAN`。护士、诊所管理员、平台管理员、AI 默认拒绝。审核/发布仍用既有 `KNOWLEDGE_RELEASE_REVIEW` / `KNOWLEDGE_RELEASE_PUBLISH`。
-8. **审计与回执：** 成功写入 `KNOWLEDGE_CLINIC_FORMULA_AUTHORED`。已知审计失败 `503 KNOWLEDGE_CLINIC_FORMULA_AUDIT_FAILED` 且不保存。`COMMIT` 回执不明 `503 KNOWLEDGE_CLINIC_FORMULA_OUTCOME_UNKNOWN`，不得宣称未保存，不得换新 `auditId` 盲重试。原键同载荷只读重放；异载荷冲突。未核实前写闸保持。医学类型与饮片有效性在提交事务内锁定复核。
+8. **审计与回执：** 成功写入 `KNOWLEDGE_CLINIC_FORMULA_AUTHORED`。已知审计失败 `503 KNOWLEDGE_CLINIC_FORMULA_AUDIT_FAILED` 且不保存。`COMMIT` 回执不明 `503 KNOWLEDGE_CLINIC_FORMULA_OUTCOME_UNKNOWN`，不得宣称未保存，不得换新 `auditId` 盲重试。操作键为 `auditId + releaseId + payloadHash`；完全相同只读重放，任一字段不同 409。诊所未决写闸对同诊所医师可见；已成功回执仅原 actor 可恢复。未知且实际回滚须经原键 `CONFIRMED_ABSENT` 对账并写 `KNOWLEDGE_CLINIC_FORMULA_RECONCILED`。医学类型与饮片有效身份在提交事务内锁定复核，并与饮片审核/发布共用 catalog 锁。
 9. **明确不做：** 药品信息修正 UI；诊所级规则包扩展/会签；merge/push/deploy；把未会签中药包或本切片标为 `PRODUCTION-READY`。
 
 ## 备选方案与取舍
@@ -38,6 +38,6 @@ Phase 4 工作包 4.2 列出三项：药品信息补充/修正、诊所级安全
 
 ## 迁移、回滚与验证
 
-- 迁移 `0055_knowledge_clinic_formula_author_audit.sql` 仅为审计事件补 CHECK。`0056_knowledge_clinic_formula_operation.sql` 增加原键操作回执与诊所写闸。共享环境接受前可删除 0056 表并还原 0050 的事件集合。
+- 迁移 `0055_knowledge_clinic_formula_author_audit.sql` 仅为审计事件补 CHECK。`0056_knowledge_clinic_formula_operation.sql` 增加原键操作回执与诊所写闸。`0057_knowledge_clinic_formula_catalog_lock.sql` 增加诊所 catalog 锁、`CONFIRMED_ABSENT` 与对账事件。共享环境接受前可删除 0057 锁表、还原 0056 回执 CHECK、删除 0056 表并还原 0050 的事件集合。
 - 回滚：不接线录入路由即诊所无法新增自有方剂；既有手工开方不受影响。
-- 验证必须包含：未配置/西医拒绝；INTEGRATED/TCM 可录入 DRAFT；缺失/空码/歧义饮片失败关闭；原键同载荷重放；事务内医学类型与饮片状态复核；未知写须按原回执核对且不得凭旧 GET/404 解锁；第三方导入仍不得自审；诊所自撰可自审但不得从 DRAFT 直接发布；审计失败不保存。真实 PostgreSQL 在无 `TEST_DATABASE_URL` 时保持 `UNVERIFIED`。
+- 验证必须包含：未配置/西医拒绝；INTEGRATED/TCM 可录入 DRAFT；缺失/空码/歧义饮片失败关闭；原键同载荷重放与改绑 releaseId 409；事务内医学类型与饮片全码身份复核；未知写须按原回执核对且不得凭旧 GET/404 解锁；他人成功回执不得当作 pending；未知回滚可审计对账为未见提交；第三方导入仍不得自审；诊所自撰可自审但不得从 DRAFT 直接发布；审计失败不保存。真实 PostgreSQL 在无 `TEST_DATABASE_URL` 时保持 `UNVERIFIED`。

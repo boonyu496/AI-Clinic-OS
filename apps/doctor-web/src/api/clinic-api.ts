@@ -3314,16 +3314,26 @@ export interface ClinicFormulaPendingWrite {
   createdAt: string;
 }
 
-export interface ClinicFormulaOperationView {
-  receipt: {
-    auditId: string;
-    releaseId: string;
-    payloadHash: string;
-    status: "SUCCEEDED" | "OUTCOME_UNKNOWN";
-    formulaCode?: string;
-    createdAt?: string;
-  };
+export interface ClinicFormulaReceiptSummary {
+  auditId: string;
+  releaseId: string;
+  payloadHash: string;
+  status: "SUCCEEDED" | "OUTCOME_UNKNOWN" | "CONFIRMED_ABSENT";
+  formulaCode?: string;
+  createdAt?: string;
+  actorId?: string;
+}
+
+export interface ClinicFormulaWriteGateView {
   pendingWrite: ClinicFormulaPendingWrite | null;
+  isOwn: boolean;
+  ownLatestReceipt: ClinicFormulaReceiptSummary | null;
+}
+
+export interface ClinicFormulaOperationView {
+  receipt: ClinicFormulaReceiptSummary;
+  pendingWrite: ClinicFormulaPendingWrite | null;
+  isOwn?: boolean;
 }
 
 export interface ClinicAuthoredFormulaView {
@@ -3359,15 +3369,18 @@ export async function listClinicFormulaHerbIdentities(): Promise<
   return response.data.herbs;
 }
 
-export async function getClinicFormulaPendingWrite(): Promise<ClinicFormulaPendingWrite | null> {
+export async function getClinicFormulaPendingWrite(): Promise<ClinicFormulaWriteGateView> {
   const response = await apiRequest<{
-    data: {
-      pendingWrite: ClinicFormulaPendingWrite | null;
+    data: ClinicFormulaWriteGateView & {
       isPatientRecord: false;
       isL4: false;
     };
   }>("/v1/knowledge/clinic-formulas/pending-write");
-  return response.data.pendingWrite ?? null;
+  return {
+    pendingWrite: response.data.pendingWrite ?? null,
+    isOwn: Boolean(response.data.isOwn),
+    ownLatestReceipt: response.data.ownLatestReceipt ?? null,
+  };
 }
 
 export async function getClinicFormulaOperation(input: {
@@ -3381,6 +3394,25 @@ export async function getClinicFormulaOperation(input: {
   });
   const response = await apiRequest<{ data: ClinicFormulaOperationView }>(
     `/v1/knowledge/clinic-formulas/operations/${encodeURIComponent(input.auditId)}?${params.toString()}`,
+  );
+  return response.data;
+}
+
+export async function reconcileClinicFormulaAbsent(input: {
+  auditId: string;
+  releaseId: string;
+  payloadHash: string;
+}): Promise<ClinicFormulaOperationView> {
+  const response = await apiRequest<{ data: ClinicFormulaOperationView }>(
+    `/v1/knowledge/clinic-formulas/operations/${encodeURIComponent(input.auditId)}/reconcile`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        releaseId: input.releaseId,
+        payloadHash: input.payloadHash,
+      }),
+    },
   );
   return response.data;
 }

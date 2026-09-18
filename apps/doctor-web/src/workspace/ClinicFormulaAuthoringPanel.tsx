@@ -5,8 +5,10 @@ import {
   getClinicFormulaPendingWrite,
   getClinicMedicalProfile,
   listClinicFormulaHerbIdentities,
+  reconcileClinicFormulaAbsent,
   type ClinicFormulaHerbIdentity,
   type ClinicFormulaPendingWrite,
+  type ClinicFormulaWriteGateView,
   type ClinicMedicalProfileView,
 } from "../api/clinic-api";
 import { errorMessage } from "./ui-helpers";
@@ -59,9 +61,33 @@ export function ClinicFormulaAuthoringPanel(props: {
     auditId: string;
     payloadHash: string;
   }>();
+  const [foreignGate, setForeignGate] = useState(false);
 
-  async function restorePending(nextPending: ClinicFormulaPendingWrite | null) {
-    if (!nextPending) return;
+  async function applyWriteGate(gate: ClinicFormulaWriteGateView) {
+    if (!gate.pendingWrite) {
+      if (foreignGate || pending) {
+        setForeignGate(false);
+        setPending(undefined);
+        props.onLockChange(false);
+      } else {
+        setForeignGate(false);
+      }
+      return;
+    }
+    props.onLockChange(true);
+    if (!gate.isOwn) {
+      setForeignGate(true);
+      setPending(undefined);
+      setError(
+        `诊所写闸由其他医师占用（操作 ID ${gate.pendingWrite.auditId}）。只读等待其核实，不能用本人操作键核对。手工病历和开方仍可用。`,
+      );
+      return;
+    }
+    setForeignGate(false);
+    await restoreOwnPending(gate.pendingWrite);
+  }
+
+  async function restoreOwnPending(nextPending: ClinicFormulaPendingWrite) {
     const keys = {
       releaseId: nextPending.releaseId,
       auditId: nextPending.auditId,
@@ -71,7 +97,8 @@ export function ClinicFormulaAuthoringPanel(props: {
     props.onLockChange(true);
     const next = await getClinicFormulaOperation(keys);
     if (
-      next.receipt.status === "SUCCEEDED" &&
+      (next.receipt.status === "SUCCEEDED" ||
+        next.receipt.status === "CONFIRMED_ABSENT") &&
       next.receipt.auditId === keys.auditId &&
       next.receipt.releaseId === keys.releaseId &&
       next.receipt.payloadHash === keys.payloadHash
@@ -89,7 +116,7 @@ export function ClinicFormulaAuthoringPanel(props: {
   async function loadForm() {
     setBusy(true);
     try {
-      const [nextProfile, nextHerbs, nextPending] = await Promise.all([
+      const [nextProfile, nextHerbs, nextGate] = await Promise.all([
         getClinicMedicalProfile(),
         listClinicFormulaHerbIdentities(),
         getClinicFormulaPendingWrite(),
@@ -99,16 +126,19 @@ export function ClinicFormulaAuthoringPanel(props: {
       setHerbKey(nextHerbs[0] ? herbOptionKey(nextHerbs[0]) : "");
       setError(undefined);
       setOpen(true);
-      await restorePending(nextPending);
+      await applyWriteGate(nextGate);
     } catch (requestError) {
       setError(errorMessage(requestError));
+      if (pending || foreignGate) {
+        props.onLockChange(true);
+      }
     } finally {
       setBusy(false);
     }
   }
 
   async function submit() {
-    if (props.locked || pending) return;
+    if (props.locked || pending || foreignGate) return;
     const releaseId = crypto.randomUUID();
     const auditId = crypto.randomUUID();
     setBusy(true);
@@ -126,13 +156,13 @@ export function ClinicFormulaAuthoringPanel(props: {
       await props.onCreated();
     } catch (requestError) {
       if (isKnowledgeWriteOutcomeUnknown(requestError)) {
-        const serverPending = await getClinicFormulaPendingWrite().catch(
+        const serverGate = await getClinicFormulaPendingWrite().catch(
           () => null,
         );
         const nextPending = {
-          releaseId: serverPending?.releaseId || releaseId,
-          auditId: serverPending?.auditId || auditId,
-          payloadHash: serverPending?.payloadHash || "",
+          releaseId: serverGate?.pendingWrite?.releaseId || releaseId,
+          auditId: serverGate?.pendingWrite?.auditId || auditId,
+          payloadHash: serverGate?.pendingWrite?.payloadHash || "",
         };
         setPending(nextPending);
         props.onLockChange(true);
@@ -151,12 +181,14 @@ export function ClinicFormulaAuthoringPanel(props: {
     try {
       const next = await getClinicFormulaOperation(pending);
       if (
-        next.receipt.status === "SUCCEEDED" &&
+        (next.receipt.status === "SUCCEEDED" ||
+          next.receipt.status === "CONFIRMED_ABSENT") &&
         next.receipt.auditId === pending.auditId &&
         next.receipt.releaseId === pending.releaseId &&
         next.receipt.payloadHash === pending.payloadHash
       ) {
         setPending(undefined);
+        setForeignGate(false);
         props.onLockChange(false);
         setError(undefined);
         await props.onCreated();
@@ -167,6 +199,50 @@ export function ClinicFormulaAuthoringPanel(props: {
       );
     } catch (requestError) {
       setError(errorMessage(requestError));
+      props.onLockChange(true);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function confirmAbsent() {
+    if (!pending) return;
+    setBusy(true);
+    try {
+      const next = await reconcileClinicFormulaAbsent(pending);
+      if (
+        next.receipt.status === "CONFIRMED_ABSENT" &&
+        next.receipt.auditId === pending.auditId &&
+        next.receipt.releaseId === pending.releaseId &&
+        next.receipt.payloadHash === pending.payloadHash
+      ) {
+        setPending(undefined);
+        setForeignGate(false);
+        props.onLockChange(false);
+        setError(undefined);
+        return;
+      }
+      setError(
+        `操作 ID ${pending.auditId} 仍未核实。请按原键核对，不要换新操作 ID，也不要凭未见批次解锁。手工病历和开方仍可用。`,
+      );
+      props.onLockChange(true);
+    } catch (requestError) {
+      setError(errorMessage(requestError));
+      props.onLockChange(true);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function refreshWriteGate() {
+    setBusy(true);
+    try {
+      const nextGate = await getClinicFormulaPendingWrite();
+      setError(undefined);
+      await applyWriteGate(nextGate);
+    } catch (requestError) {
+      setError(errorMessage(requestError));
+      props.onLockChange(true);
     } finally {
       setBusy(false);
     }
@@ -195,6 +271,18 @@ export function ClinicFormulaAuthoringPanel(props: {
       <h3>本诊所经验方</h3>
       <p>录入后仍是草稿，必须再审核、再发布。这不是处方、不是签方、不是 L4。</p>
       {error ? <p role="alert">{error}</p> : null}
+      {foreignGate ? (
+        <p>
+          <span>诊所写闸由其他医师占用，当前只能只读等待。</span>{" "}
+          <button
+            type="button"
+            onClick={() => void refreshWriteGate()}
+            disabled={busy}
+          >
+            刷新写闸
+          </button>
+        </p>
+      ) : null}
       {pending ? (
         <p>
           <span>
@@ -206,6 +294,13 @@ export function ClinicFormulaAuthoringPanel(props: {
             disabled={busy}
           >
             核对操作回执
+          </button>{" "}
+          <button
+            type="button"
+            onClick={() => void confirmAbsent()}
+            disabled={busy}
+          >
+            对账为未见提交
           </button>
         </p>
       ) : null}
@@ -227,7 +322,9 @@ export function ClinicFormulaAuthoringPanel(props: {
               <input
                 value={formulaCode}
                 onChange={(event) => setFormulaCode(event.target.value)}
-                disabled={busy || Boolean(pending) || props.locked}
+                disabled={
+                  busy || Boolean(pending) || foreignGate || props.locked
+                }
               />
             </label>
           </p>
@@ -237,7 +334,9 @@ export function ClinicFormulaAuthoringPanel(props: {
               <input
                 value={formulaName}
                 onChange={(event) => setFormulaName(event.target.value)}
-                disabled={busy || Boolean(pending) || props.locked}
+                disabled={
+                  busy || Boolean(pending) || foreignGate || props.locked
+                }
               />
             </label>
           </p>
@@ -247,7 +346,9 @@ export function ClinicFormulaAuthoringPanel(props: {
               <select
                 value={herbKey}
                 onChange={(event) => setHerbKey(event.target.value)}
-                disabled={busy || Boolean(pending) || props.locked}
+                disabled={
+                  busy || Boolean(pending) || foreignGate || props.locked
+                }
               >
                 {herbs.map((herb) => (
                   <option key={herbOptionKey(herb)} value={herbOptionKey(herb)}>
@@ -264,7 +365,9 @@ export function ClinicFormulaAuthoringPanel(props: {
                 onChange={(event) =>
                   setRole(event.target.value as ClinicFormulaRole)
                 }
-                disabled={busy || Boolean(pending) || props.locked}
+                disabled={
+                  busy || Boolean(pending) || foreignGate || props.locked
+                }
               >
                 {roles.map((item) => (
                   <option key={item} value={item}>
@@ -300,7 +403,7 @@ export function ClinicFormulaAuthoringPanel(props: {
                       ],
                 );
               }}
-              disabled={busy || Boolean(pending) || props.locked}
+              disabled={busy || Boolean(pending) || foreignGate || props.locked}
             >
               加入组成
             </button>
@@ -319,6 +422,7 @@ export function ClinicFormulaAuthoringPanel(props: {
               disabled={
                 busy ||
                 Boolean(pending) ||
+                foreignGate ||
                 props.locked ||
                 composition.length === 0 ||
                 formulaName.trim().length === 0

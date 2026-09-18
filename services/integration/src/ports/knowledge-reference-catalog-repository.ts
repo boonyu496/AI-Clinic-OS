@@ -122,6 +122,11 @@ export interface KnowledgeReferenceCatalogRepository {
     tenantId: string;
     clinicId: string;
   }): Promise<ClinicFormulaWriteIntent | null>;
+  findOwnClinicFormulaLatestReceipt(input: {
+    tenantId: string;
+    clinicId: string;
+    actorId: string;
+  }): Promise<ClinicFormulaOperationReceipt | null>;
   findClinicFormulaReceipt(input: {
     tenantId: string;
     clinicId: string;
@@ -134,6 +139,11 @@ export interface KnowledgeReferenceCatalogRepository {
   markClinicFormulaOutcomeUnknown(
     input: RegisterClinicFormulaIntentInput,
   ): Promise<void>;
+  confirmClinicFormulaAbsent(
+    input: RegisterClinicFormulaIntentInput & {
+      actorRole: string;
+    },
+  ): Promise<ClinicFormulaOperationReceipt>;
   clearClinicFormulaIntent(scope: {
     tenantId: string;
     clinicId: string;

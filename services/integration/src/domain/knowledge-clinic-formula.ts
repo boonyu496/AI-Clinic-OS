@@ -56,7 +56,7 @@ export interface ClinicFormulaOperationReceipt {
   auditId: string;
   releaseId: string;
   payloadHash: string;
-  status: "SUCCEEDED" | "OUTCOME_UNKNOWN";
+  status: "SUCCEEDED" | "OUTCOME_UNKNOWN" | "CONFIRMED_ABSENT";
   formulaCode: string;
   formulaName: string;
   correlationId: string;
@@ -87,12 +87,79 @@ export function clinicFormulaReceiptAsPendingWrite(
     auditId: receipt.auditId,
     releaseId: receipt.releaseId,
     payloadHash: receipt.payloadHash,
-    status: receipt.status,
+    status: "OUTCOME_UNKNOWN",
     formulaCode: receipt.formulaCode,
     correlationId: receipt.correlationId,
     createdAt: receipt.createdAt,
     updatedAt: receipt.createdAt,
   };
+}
+
+export function resolveClinicFormulaIntentRegistration(input: {
+  auditId: string;
+  releaseId: string;
+  payloadHash: string;
+  formulaName: string;
+  pending: ClinicFormulaWriteIntent | ClinicFormulaOperationReceipt | null;
+  receipt: ClinicFormulaOperationReceipt | null;
+}):
+  | { kind: "proceed" }
+  | { kind: "replay"; receipt: ClinicFormulaOperationReceipt }
+  | { kind: "unknown"; receipt: ClinicFormulaOperationReceipt } {
+  const requested = {
+    auditId: input.auditId,
+    releaseId: input.releaseId,
+    payloadHash: input.payloadHash,
+  };
+  if (input.receipt) {
+    if (!clinicFormulaOperationKeyEquals(input.receipt, requested)) {
+      throw new KnowledgeClinicFormulaIdempotencyConflictError();
+    }
+    if (input.receipt.status === "CONFIRMED_ABSENT") {
+      throw new KnowledgeClinicFormulaIdempotencyConflictError(
+        "原操作键已对账为未见提交，不能再用于新写入。",
+      );
+    }
+    if (input.receipt.status === "OUTCOME_UNKNOWN") {
+      return { kind: "unknown", receipt: input.receipt };
+    }
+    return { kind: "replay", receipt: input.receipt };
+  }
+  if (input.pending) {
+    if (input.pending.auditId !== input.auditId) {
+      throw new KnowledgeClinicFormulaWritePendingError(
+        "本诊所尚有未核实的自有方剂写入，不能换新操作键。",
+        "status" in input.pending && "updatedAt" in input.pending
+          ? (input.pending as ClinicFormulaWriteIntent)
+          : clinicFormulaReceiptAsPendingWrite(
+              input.pending as ClinicFormulaOperationReceipt,
+            ),
+      );
+    }
+    if (
+      input.pending.releaseId !== input.releaseId ||
+      input.pending.payloadHash !== input.payloadHash
+    ) {
+      throw new KnowledgeClinicFormulaIdempotencyConflictError();
+    }
+    return {
+      kind: "unknown",
+      receipt: {
+        tenantId: input.pending.tenantId,
+        clinicId: input.pending.clinicId,
+        actorId: input.pending.actorId,
+        auditId: input.pending.auditId,
+        releaseId: input.pending.releaseId,
+        payloadHash: input.pending.payloadHash,
+        status: "OUTCOME_UNKNOWN",
+        formulaCode: input.pending.formulaCode,
+        formulaName: input.formulaName,
+        correlationId: input.pending.correlationId,
+        createdAt: input.pending.createdAt,
+      },
+    };
+  }
+  return { kind: "proceed" };
 }
 
 export class KnowledgeClinicFormulaIdempotencyConflictError extends Error {
@@ -208,6 +275,17 @@ export function clinicAuthoredFormulaPayloadHash(input: {
       sourceVersionLabel: part.sourceVersionLabel,
     })),
   });
+}
+
+export function clinicFormulaOperationKeyEquals(
+  left: { auditId: string; releaseId: string; payloadHash: string },
+  right: { auditId: string; releaseId: string; payloadHash: string },
+): boolean {
+  return (
+    left.auditId === right.auditId &&
+    left.releaseId === right.releaseId &&
+    left.payloadHash === right.payloadHash
+  );
 }
 
 export function herbIdentityKey(identity: {

@@ -284,7 +284,8 @@ export interface KnowledgeIngestionAuditRecord {
     | "KNOWLEDGE_RELEASE_ACTIVATED"
     | "KNOWLEDGE_RELEASE_ACTIVATE_FAILED"
     | "KNOWLEDGE_CLINIC_FORMULA_AUTHORED"
-    | "KNOWLEDGE_CLINIC_FORMULA_AUTHOR_FAILED";
+    | "KNOWLEDGE_CLINIC_FORMULA_AUTHOR_FAILED"
+    | "KNOWLEDGE_CLINIC_FORMULA_RECONCILED";
   releaseId: string | null;
   actorId: string;
   actorRole: string;

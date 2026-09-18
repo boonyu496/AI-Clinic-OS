@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   ambiguousHerbCodes,
   officialHerbIdentityCode,
+  resolveClinicFormulaIntentRegistration,
   stageClinicAuthoredFormula,
+  KnowledgeClinicFormulaIdempotencyConflictError,
 } from "./knowledge-clinic-formula.js";
 
 const RELEASE_ID = "aaaaaaaa-1111-4111-8111-111111111111";
@@ -184,5 +186,46 @@ describe("stageClinicAuthoredFormula", () => {
       }),
     );
     expect(result.ok).toBe(true);
+  });
+});
+
+describe("resolveClinicFormulaIntentRegistration", () => {
+  const receipt = {
+    tenantId: "ten_a",
+    clinicId: "cli_a",
+    actorId: "doctor-1",
+    auditId: AUDIT_ID,
+    releaseId: RELEASE_ID,
+    payloadHash: "a".repeat(64),
+    status: "SUCCEEDED" as const,
+    formulaCode: "CLINIC-COLD",
+    formulaName: "本诊所感冒方",
+    correlationId: "corr-wp42",
+    createdAt: "2026-09-18T05:40:00.000Z",
+  };
+
+  it("rejects the same auditId and payload rebound to another releaseId", () => {
+    expect(() =>
+      resolveClinicFormulaIntentRegistration({
+        auditId: AUDIT_ID,
+        releaseId: "eeeeeeee-5555-4555-8555-555555555555",
+        payloadHash: "a".repeat(64),
+        formulaName: "本诊所感冒方",
+        pending: null,
+        receipt,
+      }),
+    ).toThrow(KnowledgeClinicFormulaIdempotencyConflictError);
+  });
+
+  it("replays only the original auditId, releaseId and payloadHash", () => {
+    const resolved = resolveClinicFormulaIntentRegistration({
+      auditId: AUDIT_ID,
+      releaseId: RELEASE_ID,
+      payloadHash: "a".repeat(64),
+      formulaName: "本诊所感冒方",
+      pending: null,
+      receipt,
+    });
+    expect(resolved.kind).toBe("replay");
   });
 });

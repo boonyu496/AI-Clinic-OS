@@ -25,6 +25,7 @@ describe("Postgres clinic formula authoring locks", () => {
             {
               id: "herb-1",
               release_id: "rel-herb",
+              generic_name: "合成示范饮片",
               drug_type: "TCM_HERB",
               nedl_code: "HERB-001",
               review_status: "APPROVED",
@@ -134,6 +135,16 @@ describe("Postgres clinic formula authoring locks", () => {
     );
     expect(profileIndex).toBeGreaterThanOrEqual(0);
     expect(insertIndex).toBeGreaterThan(profileIndex);
+    const lockIndex = statements.findIndex((sql) =>
+      sql.includes("knowledge_clinic_catalog_lock"),
+    );
+    const identityIndex = statements.findIndex((sql) =>
+      sql.includes("nedl_code = ANY"),
+    );
+    expect(lockIndex).toBeGreaterThanOrEqual(0);
+    expect(lockIndex).toBeLessThan(profileIndex);
+    expect(identityIndex).toBeGreaterThan(lockIndex);
+    expect(identityIndex).toBeLessThan(insertIndex);
   });
 
   it("rejects a western profile discovered inside the save transaction", async () => {
@@ -212,6 +223,120 @@ describe("Postgres clinic formula authoring locks", () => {
         }),
       }),
     ).rejects.toBeInstanceOf(KnowledgeClinicFormulaGuardError);
+  });
+
+  it("rejects newly published same-code identities inside the save transaction", async () => {
+    const query = vi.fn(async (sql: string) => {
+      if (String(sql).includes("clinic_medical_profile")) {
+        return { rows: [{ medicine_type: "TCM" }] };
+      }
+      if (String(sql).includes("nedl_code = ANY")) {
+        return {
+          rows: [
+            {
+              id: "herb-1",
+              release_id: "rel-herb",
+              generic_name: "合成示范饮片",
+              nedl_code: "HERB-001",
+              version_label: "wp22-v1",
+            },
+            {
+              id: "herb-2",
+              release_id: "rel-herb-b",
+              generic_name: "另一味合成饮片",
+              nedl_code: "HERB-001",
+              version_label: "other-v1",
+            },
+          ],
+        };
+      }
+      return { rows: [] };
+    });
+    const repository = new PostgresKnowledgeReferenceCatalogRepository({
+      query,
+      transaction: async (work) => work({ query } as SqlExecutor),
+    });
+    await expect(
+      repository.saveClinicAuthoredFormula({
+        release: {
+          id: "rel-formula",
+          tenantId: "ten_a",
+          clinicId: "cli_a",
+          datasetId: "clinic.formula.CLINIC-COLD",
+          sourceKind: "INTERNAL",
+          title: "本诊所经验方",
+          publisher: "本诊所",
+          versionLabel: "clinic-authored-v1",
+          licenseKind: "FIRST_PARTY_CLINIC_AUTHORED",
+          sourceUrl: null,
+          sourceRevision: null,
+          contentSha256: "a".repeat(64),
+          rowCount: 1,
+          status: "STAGED",
+          reviewStatus: "DRAFT",
+          importedBy: "doctor-1",
+          importedAt: "2026-09-18T00:00:00.000Z",
+          isPatientRecord: false,
+        },
+        formula: {
+          id: "formula-1",
+          releaseId: "rel-formula",
+          tenantId: "ten_a",
+          clinicId: "cli_a",
+          formulaCode: "CLINIC-COLD",
+          formulaName: "本诊所感冒方",
+          formulaPinyin: null,
+          aliases: ["CLINIC-COLD"],
+          sourceType: "CLINIC",
+          sourceBook: null,
+          sourceChapter: null,
+          composition: [
+            {
+              herbCode: "HERB-001",
+              role: "JUN",
+              sourceReleaseId: "rel-herb",
+              sourceRowId: "herb-1",
+              sourceVersionLabel: "wp22-v1",
+            },
+          ],
+          functions: null,
+          indications: null,
+          tcmPattern: null,
+          copyrightStatus: "FIRST_PARTY_CLINIC_AUTHORED",
+          reviewStatus: "DRAFT",
+        },
+        audit: {
+          id: "audit-1",
+          tenantId: "ten_a",
+          clinicId: "cli_a",
+          eventType: "KNOWLEDGE_CLINIC_FORMULA_AUTHORED",
+          releaseId: "rel-formula",
+          actorId: "doctor-1",
+          actorRole: "DOCTOR",
+          correlationId: "corr-1",
+          datasetId: "clinic.formula.CLINIC-COLD",
+          contentSha256: "a".repeat(64),
+          rowCount: 1,
+          failureCode: null,
+          recordedAt: "2026-09-18T00:00:00.000Z",
+        },
+        payloadHash: "a".repeat(64),
+        actorId: "doctor-1",
+        herbSources: [
+          {
+            code: "HERB-001",
+            displayName: "合成示范饮片",
+            sourceReleaseId: "rel-herb",
+            sourceRowId: "herb-1",
+            sourceVersionLabel: "wp22-v1",
+          },
+        ],
+        readMedicineType: async () => ({
+          configured: true,
+          medicineType: "TCM",
+        }),
+      }),
+    ).rejects.toMatchObject({ code: "KNOWLEDGE_AMBIGUOUS_IDENTITY" });
   });
 });
 
@@ -489,6 +614,75 @@ describeWithPostgres("Postgres clinic formula first-write interleave", () => {
       await locker.query("ROLLBACK").catch(() => undefined);
       locker.release();
       writer.release();
+    }
+  });
+
+  it("rejects overlapping saveClinicAuthoredFormula after a second session publishes a same-code herb", async () => {
+    await seedClinic("TCM");
+    const locker = await pool.connect();
+    try {
+      await locker.query("BEGIN");
+      await locker.query(
+        `INSERT INTO knowledge_clinic_catalog_lock (tenant_id, clinic_id)
+         VALUES ($1, $2)
+         ON CONFLICT (tenant_id, clinic_id) DO NOTHING`,
+        [tenantId, clinicId],
+      );
+      await locker.query(
+        `SELECT tenant_id FROM knowledge_clinic_catalog_lock
+          WHERE tenant_id = $1 AND clinic_id = $2
+          FOR UPDATE`,
+        [tenantId, clinicId],
+      );
+      const savePromise = repository.saveClinicAuthoredFormula(
+        formulaInput(
+          "CLINIC-OVERLAP",
+          "34343434-0235-4235-8235-343434343434",
+          "35353535-0235-4235-8235-353535353535",
+        ),
+      );
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      await locker.query(
+        `INSERT INTO knowledge_ingestion_release (
+             id, tenant_id, clinic_id, dataset_id, source_kind, title, publisher,
+             version_label, license_kind, content_sha256, row_count, status,
+             review_status, imported_by
+           ) VALUES ($1, $2, $3, $4, 'SYNTHETIC_TEST_ONLY', $5, $6, $7,
+                     'SYNTHETIC_TEST_ONLY', $8, 1, 'ACTIVE', 'APPROVED', $9)`,
+        [
+          "cccccccc-0235-4235-8235-cccccccccccc",
+          tenantId,
+          clinicId,
+          "tcm-herb-aci0235-b",
+          "另一合成饮片",
+          "synthetic",
+          "other-v1",
+          "e".repeat(64),
+          actorId,
+        ],
+      );
+      await locker.query(
+        `INSERT INTO knowledge_reference_drug (
+             id, release_id, tenant_id, clinic_id, drug_type, generic_name,
+             nedl_code, data_source, review_status
+           ) VALUES ($1, $2, $3, $4, 'TCM_HERB', $5, $6, $7, 'APPROVED')`,
+        [
+          "dddddddd-0235-4235-8235-dddddddddddd",
+          "cccccccc-0235-4235-8235-cccccccccccc",
+          tenantId,
+          clinicId,
+          "另一味合成饮片",
+          "HERB-001",
+          "TCM_DB_SYNTHETIC",
+        ],
+      );
+      await locker.query("COMMIT");
+      await expect(savePromise).rejects.toMatchObject({
+        code: "KNOWLEDGE_AMBIGUOUS_IDENTITY",
+      });
+    } finally {
+      await locker.query("ROLLBACK").catch(() => undefined);
+      locker.release();
     }
   });
 });
