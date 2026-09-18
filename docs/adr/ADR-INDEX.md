@@ -47,7 +47,8 @@
 | [ADR-032](./ADR-032-CLINICAL-DRUG-ERP-ITEM-MAPPING.md) | Clinical Drug / ERP Item Mapping | DR-09、ADR-004、ADR-006、ACI-0215 | `Accepted — ACI-0215 development/test implementation only` | 项目所有者已授权实施；独立复核延后到统一复核；不得标生产就绪 |
 | [ADR-033](./ADR-033-PLATFORM-TENANT-CLINIC-LIFECYCLE-AND-PROVIDER-RUNTIME.md) | Platform Tenant/Clinic Lifecycle and Provider Runtime | ADR-002、ADR-009、ADR-031、ACI-0224 | `Accepted — ACI-0224 local implementation only` | 项目所有者已授权实施；租户隔离/迁移/审计需非实施者独立复核 |
 | [ADR-034](./ADR-034-REMOTE-H5-CLINICAL-SCRIBE-CAPTURE.md) | Remote H5 Clinical Scribe Capture | ACI-0226、SCRIBE-01 | `Accepted for implementation; independent review still required` | 项目所有者；候选须 exact SHA 独立复核与 Android Edge 真机验收 |
-| [ADR-035](./ADR-035-L4-MEDICATION-CANDIDATES.md) | L4 Medication Candidates | `docs/07-*`、ADR-011、ADR-028、Knowledge Phase 1 | `Proposed — not accepted, not implemented` | 项目所有者 + 诊所执业医师；接受前不得实现 L4 API |
+| [ADR-035](./ADR-035-L4-MEDICATION-CANDIDATES.md) | L4 Medication Candidates | `docs/07-*`、ADR-011、ADR-028、Knowledge Phase 1 | `Accepted — software slice only (ACI-0232/0233)` | 项目所有者接受软件切片；中药包未会签、不得标生产就绪 |
+| [ADR-036](./ADR-036-CLINIC-MEDICAL-PROFILE.md) | Clinic Medical Type Profile | ADR-002、ADR-035、`docs/implementation_plan.md` §8、ACI-0234 | `Accepted — WP-4.1 software slice only` | 项目所有者（已通过 Phase 4 执行指令）；候选须其他 AI 独立复核 |
 
 ## Acceptance Protocol
 

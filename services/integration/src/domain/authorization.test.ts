@@ -98,6 +98,8 @@ describe("authorization action catalog", () => {
       "PRINT_RETRY",
       "BARCODE_SCAN",
       "CLINIC_PROFILE_READ",
+      "CLINIC_MEDICAL_PROFILE_READ",
+      "CLINIC_MEDICAL_PROFILE_MANAGE",
       "CLINIC_STAFF_ROSTER_READ",
       "CLINIC_WORKSPACE_CAPABILITY_SCOPE_READ",
       "STAFF_INVITATION_CREATE",
@@ -321,6 +323,16 @@ describe("authorization action catalog", () => {
     expect(authorizationActionCatalog.CLINIC_PROFILE_READ).toEqual({
       resourceKind: "CLINIC_PROFILE",
       allowedRoles: ["CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.CLINIC_MEDICAL_PROFILE_READ).toEqual({
+      resourceKind: "CLINIC_PROFILE",
+      allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.CLINIC_MEDICAL_PROFILE_MANAGE).toEqual({
+      resourceKind: "PLATFORM_OPERATIONS",
+      allowedRoles: ["PLATFORM_ADMIN"],
       requiredQualification: null,
     });
     expect(authorizationActionCatalog.CLINIC_STAFF_ROSTER_READ).toEqual({

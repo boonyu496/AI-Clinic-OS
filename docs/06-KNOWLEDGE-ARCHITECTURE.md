@@ -80,3 +80,4 @@ Integration 迁移 `0048_knowledge_reference_catalog.sql` 增加平台知识参�
 - 不把患者语料写入这些表。WP-3.1 只为已发布身份行建立诊所范围检索索引，不把患者记录向量化。针灸/艾灸正式操作仍属 Medplum Procedure，不建第二套临床记录表。
 - 采集脚手架在 `tools/knowledge-ingestion/`。GitHub 克隆与 NMPA 原始页在 `data/raw/`，不进 git。
 - 中药安全规则是第一方并行包 `clinic.p0.tcm-core` v1，**不是**已会签 `clinic.p0.core` v1 的原地改写，生产钉扎仍只有西药包。
+- ACI-0234 / WP-4.1：已配置诊所的 L0 检索使用派生 Knowledge Profile（西医 `clinic.p0.western-default.v1`、中医 `clinic.p0.tcm-default.v1`、结合 `clinic.p0.combined-default.v1`）。客户端不得改用其他 profile 以扩大知识域。未配置诊所保持结合默认权重。这不是知识库已填充，也不是把未会签中药包标生产就绪。

@@ -1,0 +1,153 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0234a031-1809-4a34-a234-180910010000",
+  "work_item_id": "ACI-0234",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "0234a031-1809-4a34-a234-180910010001",
+  "causation_id": "0234a031-1809-4a34-a234-180910010002",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0234-owner-execution-authorization.json",
+        "integrity_sha256": "9ee86e8c50adb2665f5d236e99830ac2079b48c4912de018ca04eeb7210ebd9a",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者 2026-09-18 指令继续执行 Phase 4；仅授权隔离 WP-4.1 诊所医学类型软件切片。不是 WP-4.2，不合入、不 push、不 deploy。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "9ee86e8c50adb2665f5d236e99830ac2079b48c4912de018ca04eeb7210ebd9a"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0234-owner-execution-authorization.json",
+      "integrity_sha256": "9ee86e8c50adb2665f5d236e99830ac2079b48c4912de018ca04eeb7210ebd9a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0234-owner-execution-authorization.json",
+      "integrity_sha256": "9ee86e8c50adb2665f5d236e99830ac2079b48c4912de018ca04eeb7210ebd9a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/implementation_plan.md",
+      "integrity_sha256": "5d324fd682083b528f0140dd941adb8bd9d5cbed7b8f39ae4b9748f804ddb8d5",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/adr/ADR-036-CLINIC-MEDICAL-PROFILE.md",
+      "integrity_sha256": "622fe383bb7f46df8bfc462db229efdb239a43975f88ec45e9b6794ff63fc8fa",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0234-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "按 docs/implementation_plan.md Phase 4 工作包 4.1 与 ADR-036，在隔离候选上实现冻结诊所医学类型 WESTERN|TCM|INTEGRATED：仅存 medicine_type，派生 rx_modes/knowledge_domains/safety_rule_packs/knowledge_profile_id/diagnosis_systems；未配置诊所保持 FHIR ICD-10 与横幅；平台管理员切换与医生诊断目录；服务端诊断/L4/知识允许列表。不签方，不钉扎未会签中药包。",
+  "non_goals": [
+    "不实施 WP-4.2",
+    "不 merge、不 push、不 deploy",
+    "不把未会签 clinic.p0.tcm-core 标为 productionPinned",
+    "不授权 clinic.p0.cross-check",
+    "不新建针灸第二套临床表",
+    "不由实施者最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/README.md",
+    "docs/implementation_plan.md",
+    "docs/adr/ADR-INDEX.md",
+    "docs/adr/ADR-036-CLINIC-MEDICAL-PROFILE.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "apps/doctor-web/src/**",
+    "services/integration/src/**",
+    "services/integration/migrations/**"
+  ],
+  "forbidden_actions": [
+    "禁止把未会签 clinic.p0.tcm-core 钉扎为生产规则包",
+    "禁止授权或假装启用 clinic.p0.cross-check",
+    "禁止客户端 JSON 发明 rx_modes 或 knowledge_profile",
+    "禁止用 UI 隐藏代替服务端授权",
+    "禁止创建 MedicationRequest、签方、收费或发药",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://docs/implementation_plan.md",
+      "integrity_sha256": "5d324fd682083b528f0140dd941adb8bd9d5cbed7b8f39ae4b9748f804ddb8d5",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/adr/ADR-036-CLINIC-MEDICAL-PROFILE.md",
+      "integrity_sha256": "622fe383bb7f46df8bfc462db229efdb239a43975f88ec45e9b6794ff63fc8fa",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "ad57e661c8c65a68f2f25035425f0a5327ae25cc1f34d7540f30d0c1977cc503",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/07-AI-CLINICAL-SAFETY.md",
+      "integrity_sha256": "0f0bdbaf21acdf8df758ca3c2d0afd4cc25e3324d63d6376fb015b58d6788658",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "隔离候选新 exact SHA",
+    "clinic_medical_profile 迁移主键 (tenant_id, clinic_id)",
+    "GET/PUT 诊所医学配置与派生预设",
+    "未配置诊所 ICD-10 横幅与服务端诊断/L4/知识门禁",
+    "平台管理员医学类型切换与医生诊断目录"
+  ],
+  "acceptance_criteria": [
+    "仅存 medicine_type，派生包不可由客户端 JSON 发明",
+    "未配置诊所保持 ICD-10 且展示横幅，不猜测中医",
+    "INTEGRATED 不得启用未授权 clinic.p0.cross-check",
+    "clinic.p0.tcm-core 保持 signed=false productionPinned=false",
+    "西医诊所服务端拒绝 GB/T 诊断系统与中药候选 apply",
+    "UI 隐藏针灸不得代替服务端授权",
+    "PUT 审计失败则配置更新失败关闭",
+    "证据上限 TESTED，不是 INTEGRATION-VERIFIED/E2E/PRODUCTION-READY"
+  ],
+  "fallback": "配置或知识失败时保持手工 ICD-10 病历、手工开方、签方、收费和发药可用。",
+  "integrity_sha256": "686075e25ead683daf77a94a8f8d28c603c14fec673b5b701862895d7abfc9d9"
+}

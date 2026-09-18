@@ -1,0 +1,40 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0234",
+  "implementation_principal": "cursor@host",
+  "status": "AWAITING_VALIDATION",
+  "candidate_summary": "ACI-0234 second-round rereview FAIL repair P1-1/2/3 P2-4/5: clinic-scope pending write gate, server-restored original key, in-flight request isolation, historical receipts not current config, AgentOutput includes NEXT-TASK-ROADMAP, ADR-036 Prettier. Code SHA 69226503c95d5105af29221ea7431f531f8bad78. Real Postgres interleave UNVERIFIED. Not PRODUCTION-READY.",
+  "base_sha": "ead19cda00a321e9caa4fdc43975c45480d1cd37",
+  "code_sha": "69226503c95d5105af29221ea7431f531f8bad78",
+  "changed_paths": [
+    ".agents/work-items/ACI-0234.json",
+    ".agents/work-items/agent-outputs/ACI-0234.json",
+    ".agents/work-items/handoffs/ACI-0234.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-HANDOFF.md",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/workspace/PlatformClinicDirectoryPanel.test.tsx",
+    "apps/doctor-web/src/workspace/PlatformClinicDirectoryPanel.tsx",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/adr/ADR-036-CLINIC-MEDICAL-PROFILE.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "services/integration/migrations/0054_clinic_medical_profile_write_intent.sql",
+    "services/integration/src/adapters/construction/in-memory-clinic-medical-profile-repository.test.ts",
+    "services/integration/src/adapters/construction/in-memory-clinic-medical-profile-repository.ts",
+    "services/integration/src/database/clinic-medical-profile-repository.test.ts",
+    "services/integration/src/database/clinic-medical-profile-repository.ts",
+    "services/integration/src/database/migration-numbering.test.ts",
+    "services/integration/src/domain/clinic-medical-profile.ts",
+    "services/integration/src/ports/clinic-medical-profile-repository.ts",
+    "services/integration/src/routes/clinic-medical-profile.test.ts",
+    "services/integration/src/routes/clinic-medical-profile.ts"
+  ],
+  "verification_commands": [
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/clinic-medical-profile.test.ts src/domain/diagnosis-code-catalog.test.ts src/domain/knowledge-profile.test.ts src/domain/authorization.test.ts src/routes/clinic-medical-profile.test.ts src/adapters/construction/in-memory-clinic-medical-profile-repository.test.ts src/application/clinical-record-application-service.test.ts src/database/migration-numbering.test.ts src/database/clinic-medical-profile-repository.test.ts src/routes/medication-candidates.test.ts src/routes/knowledge-retrieval.test.ts",
+    "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run src/workspace/clinic-medical-profile.test.ts src/workspace/EncounterDiagnosisPanel.test.tsx src/workspace/PlatformClinicDirectoryPanel.test.tsx src/workspace/KnowledgeRetrievalPanel.test.tsx src/App.test.tsx",
+    "corepack pnpm --filter @ai-clinic/integration exec tsc --noEmit",
+    "corepack pnpm --filter @ai-clinic/doctor-web exec tsc --noEmit"
+  ],
+  "integrity_sha256": "9ae9426a213fee9353b1cea4afbe185bb54005ccb02b9315734c89f77c0f75f9"
+}

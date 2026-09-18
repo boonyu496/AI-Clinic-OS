@@ -2,12 +2,20 @@ import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   bindPlatformClinicExternalSystems,
+  ClinicApiError,
   createPlatformTenantClinic,
+  getPlatformClinicMedicalProfile,
+  getPlatformClinicMedicalProfileOperation,
   getPlatformTenantClinics,
+  putPlatformClinicMedicalProfile,
   transitionPlatformClinic,
   verifyPlatformClinicBindings,
+  type ClinicMedicineType,
+  type ClinicMedicalProfilePendingWrite,
+  type ClinicMedicalProfileView,
   type PlatformClinicRecord,
 } from "../api/clinic-api";
+import { clinicMedicineTypeLabels } from "./clinic-medical-profile";
 import { errorMessage } from "./ui-helpers";
 
 function statusLabel(status: PlatformClinicRecord["status"]): string {
@@ -29,8 +37,8 @@ function canManageUnverifiedBindings(clinic: PlatformClinicRecord): boolean {
 function canVerifyBindings(clinic: PlatformClinicRecord): boolean {
   return Boolean(
     canManageUnverifiedBindings(clinic) &&
-      clinic.binding.medplumOrganizationRef &&
-      clinic.binding.erpCompanyRef,
+    clinic.binding.medplumOrganizationRef &&
+    clinic.binding.erpCompanyRef,
   );
 }
 
@@ -64,6 +72,21 @@ export function PlatformClinicDirectoryPanel({
     "确认当前诊所已有的 Medplum 与 ERP 绑定可用于保管供应商密钥。",
   );
   const createKey = useRef(`platform-clinic:${crypto.randomUUID()}`);
+  const medicalKey = useRef(`medical-profile:${crypto.randomUUID()}`);
+  const loadGeneration = useRef(0);
+  const selectedScopeRef = useRef<string | undefined>(undefined);
+  const [medicalProfile, setMedicalProfile] =
+    useState<ClinicMedicalProfileView>();
+  const [medicineType, setMedicineType] = useState<ClinicMedicineType | "">("");
+  const [profileScopeKey, setProfileScopeKey] = useState<string>();
+  const [profileLoadState, setProfileLoadState] = useState<
+    "idle" | "loading" | "ready" | "error"
+  >("idle");
+  const [writeLocked, setWriteLocked] = useState(false);
+  const [pendingWrite, setPendingWrite] =
+    useState<ClinicMedicalProfilePendingWrite | null>(null);
+  const [historicalNotice, setHistoricalNotice] = useState<string>();
+  const [operationReceiptText, setOperationReceiptText] = useState<string>();
 
   async function load() {
     try {
@@ -96,6 +119,66 @@ export function PlatformClinicDirectoryPanel({
     selectedClinic?.binding.medplumOrganizationRef,
     selectedClinic?.binding.erpCompanyRef,
   ]);
+
+  useEffect(() => {
+    if (!selectedClinic) {
+      selectedScopeRef.current = undefined;
+      setMedicalProfile(undefined);
+      setMedicineType("");
+      setProfileScopeKey(undefined);
+      setProfileLoadState("idle");
+      setPendingWrite(null);
+      setHistoricalNotice(undefined);
+      setOperationReceiptText(undefined);
+      return;
+    }
+    const scopeKey = `${selectedClinic.tenantId}:${selectedClinic.clinicId}`;
+    const generation = ++loadGeneration.current;
+    selectedScopeRef.current = scopeKey;
+    setMedicalProfile(undefined);
+    setMedicineType("");
+    setProfileScopeKey(undefined);
+    setProfileLoadState("loading");
+    setHistoricalNotice(undefined);
+    setOperationReceiptText(undefined);
+    let cancelled = false;
+    void getPlatformClinicMedicalProfile({
+      tenantId: selectedClinic.tenantId,
+      clinicId: selectedClinic.clinicId,
+    })
+      .then((result) => {
+        if (cancelled) return;
+        if (generation !== loadGeneration.current) return;
+        if (selectedScopeRef.current !== scopeKey) return;
+        setMedicalProfile(result.profile);
+        setMedicineType(result.profile.medicineType ?? "");
+        setProfileScopeKey(scopeKey);
+        setProfileLoadState("ready");
+        if (result.pendingWrite) {
+          medicalKey.current = result.pendingWrite.idempotencyKey;
+          setPendingWrite(result.pendingWrite);
+          setWriteLocked(true);
+        } else {
+          medicalKey.current = `medical-profile:${scopeKey}:${crypto.randomUUID()}`;
+          setPendingWrite(null);
+          setWriteLocked(false);
+        }
+      })
+      .catch((requestError) => {
+        if (cancelled) return;
+        if (generation !== loadGeneration.current) return;
+        if (selectedScopeRef.current !== scopeKey) return;
+        setMedicalProfile(undefined);
+        setMedicineType("");
+        setProfileScopeKey(undefined);
+        setProfileLoadState("error");
+        setWriteLocked(true);
+        setError(errorMessage(requestError));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedClinic?.tenantId, selectedClinic?.clinicId]);
 
   async function create(event: FormEvent) {
     event.preventDefault();
@@ -170,6 +253,184 @@ export function PlatformClinicDirectoryPanel({
     });
   }
 
+  async function assignMedicineType() {
+    if (!selectedClinic) return;
+    const scopeKey = `${selectedClinic.tenantId}:${selectedClinic.clinicId}`;
+    if (
+      profileLoadState !== "ready" ||
+      profileScopeKey !== scopeKey ||
+      !medicineType ||
+      writeLocked ||
+      pendingWrite
+    ) {
+      return;
+    }
+    const captured = {
+      tenantId: selectedClinic.tenantId,
+      clinicId: selectedClinic.clinicId,
+      scopeKey,
+      generation: loadGeneration.current,
+      medicineType,
+      expectedVersion: medicalProfile?.version ?? 0,
+      idempotencyKey: medicalKey.current,
+    };
+    await mutate(async () => {
+      try {
+        const result = await putPlatformClinicMedicalProfile(captured);
+        applyMedicalWriteResult(captured, result);
+      } catch (requestError) {
+        applyMedicalWriteError(captured, requestError);
+        throw requestError;
+      }
+    });
+  }
+
+  function isCurrentMedicalRequest(captured: {
+    scopeKey: string;
+    generation: number;
+  }): boolean {
+    return (
+      selectedScopeRef.current === captured.scopeKey &&
+      loadGeneration.current === captured.generation
+    );
+  }
+
+  function applyCurrentProfile(
+    captured: { scopeKey: string },
+    profile: ClinicMedicalProfileView,
+  ): void {
+    setMedicalProfile(profile);
+    setMedicineType(profile.medicineType ?? "");
+    setProfileScopeKey(captured.scopeKey);
+    medicalKey.current = `medical-profile:${captured.scopeKey}:${crypto.randomUUID()}`;
+    setWriteLocked(false);
+    setPendingWrite(null);
+  }
+
+  function applyMedicalWriteResult(
+    captured: {
+      scopeKey: string;
+      generation: number;
+      medicineType: ClinicMedicineType;
+    },
+    result: {
+      profile: ClinicMedicalProfileView;
+      currentProfile?: ClinicMedicalProfileView;
+      replayed: boolean;
+      historical?: boolean;
+    },
+  ): void {
+    if (result.replayed || result.historical) {
+      setHistoricalNotice(
+        "这是历史操作回执，不是当前配置。已按当前诊所重新读取。",
+      );
+      if (!isCurrentMedicalRequest(captured)) {
+        return;
+      }
+      if (result.currentProfile) {
+        applyCurrentProfile(captured, result.currentProfile);
+        return;
+      }
+      void refreshMedicalProfile(captured.scopeKey, captured.generation);
+      return;
+    }
+    if (!isCurrentMedicalRequest(captured)) {
+      return;
+    }
+    applyCurrentProfile(captured, result.profile);
+  }
+
+  function applyMedicalWriteError(
+    captured: {
+      tenantId: string;
+      clinicId: string;
+      scopeKey: string;
+      generation: number;
+      medicineType: ClinicMedicineType;
+      idempotencyKey: string;
+    },
+    requestError: unknown,
+  ): void {
+    const locked =
+      requestError instanceof ClinicApiError &&
+      (requestError.code === "CLINIC_MEDICAL_PROFILE_OUTCOME_UNKNOWN" ||
+        requestError.code === "CLINIC_MEDICAL_PROFILE_WRITE_PENDING");
+    if (!locked) {
+      return;
+    }
+    const nextPending: ClinicMedicalProfilePendingWrite = {
+      status: "OUTCOME_UNKNOWN",
+      idempotencyKey: captured.idempotencyKey,
+      actorId: "current-operator",
+      medicineType: captured.medicineType,
+      createdAt: new Date().toISOString(),
+    };
+    if (!isCurrentMedicalRequest(captured)) {
+      return;
+    }
+    medicalKey.current = captured.idempotencyKey;
+    setPendingWrite(nextPending);
+    setWriteLocked(true);
+  }
+
+  async function refreshMedicalProfile(
+    scopeKey: string,
+    generation: number,
+  ): Promise<void> {
+    const [tenantId, clinicId] = scopeKey.split(":");
+    if (!tenantId || !clinicId) return;
+    try {
+      const result = await getPlatformClinicMedicalProfile({
+        tenantId,
+        clinicId,
+      });
+      if (generation !== loadGeneration.current) return;
+      if (selectedScopeRef.current !== scopeKey) return;
+      applyCurrentProfile({ scopeKey }, result.profile);
+      if (result.pendingWrite) {
+        medicalKey.current = result.pendingWrite.idempotencyKey;
+        setPendingWrite(result.pendingWrite);
+        setWriteLocked(true);
+      }
+    } catch (requestError) {
+      if (generation !== loadGeneration.current) return;
+      setError(errorMessage(requestError));
+    }
+  }
+
+  async function verifyOriginalKey() {
+    if (!selectedClinic || !pendingWrite) return;
+    const capturedScope = `${selectedClinic.tenantId}:${selectedClinic.clinicId}`;
+    const generation = loadGeneration.current;
+    try {
+      const result = await getPlatformClinicMedicalProfileOperation({
+        tenantId: selectedClinic.tenantId,
+        clinicId: selectedClinic.clinicId,
+        idempotencyKey: pendingWrite.idempotencyKey,
+      });
+      if (
+        generation !== loadGeneration.current ||
+        selectedScopeRef.current !== capturedScope
+      ) {
+        return;
+      }
+      setOperationReceiptText(
+        `历史操作结果：${result.receipt.status} ${result.receipt.medicineType} v${result.receipt.version}。这不是当前配置。`,
+      );
+      setMedicalProfile(result.currentProfile);
+      setMedicineType(result.currentProfile.medicineType ?? "");
+    } catch (requestError) {
+      if (
+        generation !== loadGeneration.current ||
+        selectedScopeRef.current !== capturedScope
+      ) {
+        return;
+      }
+      setOperationReceiptText("原键核对失败。未决写入仍锁定，不能换新键。");
+      setError(errorMessage(requestError));
+    }
+  }
+
   async function mutate(operation: () => Promise<void>) {
     setBusy(true);
     setError(undefined);
@@ -208,6 +469,7 @@ export function PlatformClinicDirectoryPanel({
                 <li key={`${clinic.tenantId}:${clinic.clinicId}`}>
                   <button
                     className="platform-clinic-select"
+                    disabled={busy}
                     onClick={() => onSelectClinic(clinic)}
                     type="button"
                   >
@@ -287,7 +549,96 @@ export function PlatformClinicDirectoryPanel({
               <dt>绑定核验</dt>
               <dd>{bindingVerificationLabel(selectedClinic)}</dd>
             </div>
+            <div>
+              <dt>医学类型</dt>
+              <dd>
+                {profileLoadState === "loading"
+                  ? "读取中"
+                  : profileLoadState === "error"
+                    ? "读取失败"
+                    : medicalProfile?.configured && medicalProfile.medicineType
+                      ? clinicMedicineTypeLabels[medicalProfile.medicineType]
+                      : "未配置"}
+              </dd>
+            </div>
           </dl>
+
+          <form
+            className="clinic-admin-scribe-form"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void assignMedicineType();
+            }}
+          >
+            <label>
+              诊所医学类型
+              <select
+                aria-label="诊所医学类型"
+                value={medicineType}
+                disabled={
+                  profileLoadState !== "ready" ||
+                  profileScopeKey !==
+                    `${selectedClinic.tenantId}:${selectedClinic.clinicId}` ||
+                  writeLocked ||
+                  Boolean(pendingWrite)
+                }
+                onChange={(event) =>
+                  setMedicineType(event.target.value as ClinicMedicineType | "")
+                }
+              >
+                <option value="">请选择医学类型</option>
+                <option value="WESTERN">西医诊所</option>
+                <option value="TCM">中医诊所</option>
+                <option value="INTEGRATED">中西医结合诊所</option>
+              </select>
+            </label>
+            <p>
+              处方模式、知识域、诊断编码与安全规则包由所选类型派生，不能在此发明规则包。中药包
+              clinic.p0.tcm-core 仍未会签；跨药种 clinic.p0.cross-check
+              未授权，不会写入。未配置诊所必须明确选择，不会沿用上一诊所或默认中西医结合。
+            </p>
+            {writeLocked || pendingWrite ? (
+              <p className="clinic-admin-notice" role="alert">
+                上次保存结果无法确认。未决操作键：
+                {pendingWrite?.idempotencyKey ?? medicalKey.current}
+                。普通读取、切换页面或重载不能解除该锁。请只读核对原键；仅可核实的事务与审计证据才能调和。
+              </p>
+            ) : null}
+            {historicalNotice ? (
+              <p className="clinic-admin-notice" role="status">
+                {historicalNotice}
+              </p>
+            ) : null}
+            {operationReceiptText ? (
+              <p className="clinic-admin-notice" role="status">
+                {operationReceiptText}
+              </p>
+            ) : null}
+            {pendingWrite ? (
+              <Button
+                disabled={busy}
+                onClick={() => void verifyOriginalKey()}
+                type="button"
+                variant="secondary"
+              >
+                只读核对原键
+              </Button>
+            ) : null}
+            <Button
+              disabled={
+                busy ||
+                writeLocked ||
+                Boolean(pendingWrite) ||
+                !medicineType ||
+                profileLoadState !== "ready" ||
+                profileScopeKey !==
+                  `${selectedClinic.tenantId}:${selectedClinic.clinicId}`
+              }
+              type="submit"
+            >
+              保存医学类型
+            </Button>
+          </form>
 
           {selectedClinic.status === "ACTIVE" &&
             selectedClinic.binding.provenance !== "PLATFORM_VERIFIED" && (

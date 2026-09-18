@@ -30,6 +30,14 @@ export interface KnowledgeProfile {
   displayRules: KnowledgeProfileDisplayRules;
 }
 
+const defaultDisplayRules: KnowledgeProfileDisplayRules = {
+  maxClassicResults: 2,
+  classicPosition: "AFTER_OFFICIAL",
+  classicLabel: "经典参考",
+  schoolLabel: "流派观点（非官方指南）",
+  conflictDisplay: "SIDE_BY_SIDE",
+};
+
 export const defaultClinicKnowledgeProfile: KnowledgeProfile = {
   profileId: "clinic.p0.combined-default.v1",
   name: "中西医结合诊所默认",
@@ -43,13 +51,45 @@ export const defaultClinicKnowledgeProfile: KnowledgeProfile = {
     "KB-CLINIC-INTERNAL": 0.8,
     "KB-SYNTHETIC-TEST": 0.1,
   },
-  displayRules: {
-    maxClassicResults: 2,
-    classicPosition: "AFTER_OFFICIAL",
-    classicLabel: "经典参考",
-    schoolLabel: "流派观点（非官方指南）",
-    conflictDisplay: "SIDE_BY_SIDE",
+  displayRules: defaultDisplayRules,
+};
+
+export const westernClinicKnowledgeProfile: KnowledgeProfile = {
+  profileId: "clinic.p0.western-default.v1",
+  name: "西医诊所默认",
+  domainWeights: {
+    "KB-OFFICIAL-CLINICAL": 1,
+    "KB-DRUG-OFFICIAL": 1,
+    "KB-PHARMACOPOEIA-CN": 0.9,
+    "KB-TCM-OFFICIAL": 0,
+    "KB-TCM-CLASSICS": 0,
+    "KB-TCM-SCHOOL": 0,
+    "KB-CLINIC-INTERNAL": 0.8,
+    "KB-SYNTHETIC-TEST": 0.1,
   },
+  displayRules: defaultDisplayRules,
+};
+
+export const tcmClinicKnowledgeProfile: KnowledgeProfile = {
+  profileId: "clinic.p0.tcm-default.v1",
+  name: "中医诊所默认",
+  domainWeights: {
+    "KB-OFFICIAL-CLINICAL": 0,
+    "KB-DRUG-OFFICIAL": 0,
+    "KB-PHARMACOPOEIA-CN": 0.9,
+    "KB-TCM-OFFICIAL": 1,
+    "KB-TCM-CLASSICS": 0.4,
+    "KB-TCM-SCHOOL": 0.2,
+    "KB-CLINIC-INTERNAL": 0.8,
+    "KB-SYNTHETIC-TEST": 0.1,
+  },
+  displayRules: defaultDisplayRules,
+};
+
+const knowledgeProfiles: Record<string, KnowledgeProfile> = {
+  [defaultClinicKnowledgeProfile.profileId]: defaultClinicKnowledgeProfile,
+  [westernClinicKnowledgeProfile.profileId]: westernClinicKnowledgeProfile,
+  [tcmClinicKnowledgeProfile.profileId]: tcmClinicKnowledgeProfile,
 };
 
 export function isKnowledgeDomain(value: string): value is KnowledgeDomain {
@@ -59,10 +99,10 @@ export function isKnowledgeDomain(value: string): value is KnowledgeDomain {
 export function resolveKnowledgeProfile(
   profileId: string | undefined,
 ): KnowledgeProfile | null {
-  if (!profileId || profileId === defaultClinicKnowledgeProfile.profileId) {
+  if (!profileId) {
     return defaultClinicKnowledgeProfile;
   }
-  return null;
+  return knowledgeProfiles[profileId] ?? null;
 }
 
 export function isOfficialKnowledgeSourceKind(sourceKind: string): boolean {

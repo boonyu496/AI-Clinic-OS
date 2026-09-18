@@ -3,9 +3,11 @@ import {
   searchClinicKnowledge,
   type KnowledgeSearchView,
 } from "../api/clinic-api";
+import { useClinicMedicalProfile } from "./use-clinic-medical-profile";
 import { errorMessage } from "./ui-helpers";
 
 export function KnowledgeRetrievalPanel() {
+  const medicalProfile = useClinicMedicalProfile();
   const [query, setQuery] = useState("");
   const [result, setResult] = useState<KnowledgeSearchView>();
   const [error, setError] = useState<string>();
@@ -29,7 +31,11 @@ export function KnowledgeRetrievalPanel() {
     setResult(undefined);
     setError(undefined);
     try {
-      const next = await searchClinicKnowledge(trimmed);
+      const next = await searchClinicKnowledge(trimmed, {
+        ...(medicalProfile.profile?.knowledgeProfileId
+          ? { profileId: medicalProfile.profile.knowledgeProfileId }
+          : {}),
+      });
       if (seq !== searchSeq.current) {
         return;
       }

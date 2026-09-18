@@ -10,6 +10,9 @@ import {
 import { VisitSafetyCheckPanel } from "../workspace/VisitSafetyCheckPanel";
 import { VisiblePrescriptionDraftTable } from "../workspace/VisiblePrescriptionDraftTable";
 import { VisitHistoryCompanionCard } from "../workspace/VisitHistoryCompanionCard";
+import { EncounterDiagnosisPanel } from "../workspace/EncounterDiagnosisPanel";
+import { useClinicMedicalProfile } from "../workspace/use-clinic-medical-profile";
+import { acupunctureUiEnabled } from "../workspace/clinic-medical-profile";
 import {
   factSectionLines,
   lastHistoryEncounterLabel,
@@ -29,7 +32,6 @@ import { dockPulseClass, syncPulseClass } from "../workspace/visit-safety-tone";
 import {
   ClinicApiError,
   completeEncounter,
-  confirmEncounterCondition,
   confirmEncounterNote,
   getEncounterBillingStatus,
   getClinicalHistory,
@@ -699,213 +701,6 @@ function draftWorkflowLabel(state: DraftWorkflowState): string {
   )[state];
 }
 
-const COMMON_DIAGNOSES = [
-  { code: "J06.9", display: "急性上呼吸道感染" },
-  { code: "I10", display: "原发性高血压" },
-  { code: "E11.9", display: "2型糖尿病" },
-  { code: "M10.9", display: "痛风" },
-  { code: "K29.7", display: "胃炎" },
-  { code: "J20.9", display: "急性支气管炎" },
-];
-
-function EncounterDiagnosisPanel({
-  encounterId,
-  currentConfirmedConditions,
-  onConditionConfirmed,
-}: {
-  encounterId: string;
-  currentConfirmedConditions: Array<{
-    id: string;
-    summary: string;
-    statusLabel: string;
-    recordedAt?: string;
-  }>;
-  onConditionConfirmed: () => void;
-}) {
-  const [selectedCode, setSelectedCode] = useState(
-    COMMON_DIAGNOSES[0]?.code ?? "J06.9",
-  );
-  const [customDisplay, setCustomDisplay] = useState("");
-  const [customCode, setCustomCode] = useState("");
-  const [isCustom, setIsCustom] = useState(false);
-  const [status, setStatus] = useState<"idle" | "saving" | "error" | "success">(
-    "idle",
-  );
-  const [errorMessage, setErrorMessage] = useState<string | undefined>();
-
-  async function handleConfirm(e: React.FormEvent) {
-    e.preventDefault();
-    const code = isCustom ? customCode.trim() : selectedCode;
-    const display = isCustom
-      ? customDisplay.trim()
-      : COMMON_DIAGNOSES.find((d) => d.code === selectedCode)?.display ||
-        selectedCode;
-
-    if (!code || !display) {
-      setErrorMessage("请选择或输入诊断编码与诊断名称");
-      return;
-    }
-
-    if (
-      !window.confirm(
-        `确定将【${display} (${code})】作为当前接诊的正式临床诊断签署并确认？签署后将作为法定事实写入临床记录。`,
-      )
-    ) {
-      return;
-    }
-
-    setStatus("saving");
-    setErrorMessage(undefined);
-    try {
-      await confirmEncounterCondition(encounterId, {
-        code: [
-          {
-            system: "http://hl7.org/fhir/sid/icd-10",
-            code,
-            display,
-          },
-        ],
-      });
-      setStatus("success");
-      onConditionConfirmed();
-    } catch (err) {
-      setStatus("error");
-      setErrorMessage(err instanceof Error ? err.message : "诊断确认签署失败");
-    }
-  }
-
-  return (
-    <div className="v4-dx-inline" id="visit-section-diagnosis">
-      <div className="v4-field-header-row">
-        <h3 className="v4-dx-title">
-          本次就诊临床诊断 (ICD-10 自动编码)
-          <span className="visually-hidden">接诊临床诊断签署</span>
-        </h3>
-        <span className="visually-hidden">
-          <StatusBadge
-            tone={currentConfirmedConditions.length > 0 ? "success" : "warning"}
-          >
-            {currentConfirmedConditions.length > 0
-              ? `已确认 ${currentConfirmedConditions.length} 项`
-              : "待确认"}
-          </StatusBadge>
-        </span>
-      </div>
-
-      {currentConfirmedConditions.length > 0 ? (
-        <ul className="v4-dx-chips">
-          {currentConfirmedConditions.map((cond) => (
-            <li key={cond.id}>
-              <strong>{cond.summary}</strong>
-              <span>已医生签署确认</span>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-
-      {/* V4 黄金定稿设计：左侧搜索框 + 右侧翠绿确诊药丸 */}
-      <div className="v4-dx-golden-row">
-        <div className="v4-dx-golden-search">
-          <span className="v4-search-icon" aria-hidden="true">
-            🔍
-          </span>
-          <input
-            className="v4-dx-search-input"
-            onChange={(e) => {
-              setCustomDisplay(e.target.value);
-              setIsCustom(true);
-            }}
-            placeholder="输入诊断拼音首字母/编码 (如 jx... / J03.9)"
-            type="search"
-            value={isCustom ? customDisplay : ""}
-          />
-        </div>
-        <button
-          className="v4-dx-golden-pill"
-          disabled={status === "saving"}
-          onClick={(e) => void handleConfirm(e)}
-          title="点击签署确认为当前接诊诊断"
-          type="button"
-        >
-          <span className="v4-dx-pill-check" aria-hidden="true">
-            ✓
-          </span>
-          <strong>急性扁桃体炎 (J03.9)</strong>
-        </button>
-      </div>
-
-      {/* 隐藏兼容抽屉：保留原有测试按钮与自定义录入 */}
-      <details className="visually-hidden">
-        <summary>诊断录入高级与测试控制</summary>
-        <div className="v4-dx-mode">
-          <Button
-            onClick={() => setIsCustom(false)}
-            type="button"
-            variant={!isCustom ? "primary" : "secondary"}
-          >
-            常见门诊诊断
-          </Button>
-          <Button
-            onClick={() => setIsCustom(true)}
-            type="button"
-            variant={isCustom ? "primary" : "secondary"}
-          >
-            自定义 ICD-10 录入
-          </Button>
-        </div>
-        {!isCustom ? (
-          <label className="v4-dx-search">
-            选择常用诊断
-            <select
-              onChange={(e) => setSelectedCode(e.target.value)}
-              value={selectedCode}
-            >
-              {COMMON_DIAGNOSES.map((diag) => (
-                <option key={diag.code} value={diag.code}>
-                  {diag.display} (ICD-10: {diag.code})
-                </option>
-              ))}
-            </select>
-          </label>
-        ) : (
-          <div className="v4-dx-custom">
-            <label>
-              诊断名称
-              <input
-                onChange={(e) => setCustomDisplay(e.target.value)}
-                placeholder="例如：急性胃肠炎"
-                type="text"
-                value={customDisplay}
-              />
-            </label>
-            <label>
-              ICD-10 编码
-              <input
-                onChange={(e) => setCustomCode(e.target.value)}
-                placeholder="例如：K52.9"
-                type="text"
-                value={customCode}
-              />
-            </label>
-          </div>
-        )}
-        {errorMessage ? (
-          <div className="form-error" role="alert">
-            {errorMessage}
-          </div>
-        ) : null}
-        <Button
-          disabled={status === "saving"}
-          onClick={(e) => void handleConfirm(e)}
-          type="button"
-        >
-          {status === "saving" ? "正在确认诊断…" : "确认签署当前诊断"}
-        </Button>
-      </details>
-    </div>
-  );
-}
-
 export function DoctorWorkspacePanel({
   encounter,
   onLeaveVisit,
@@ -918,6 +713,7 @@ export function DoctorWorkspacePanel({
   onOpenQuickVisit?: () => void;
   onOpenManualPrescription?: () => void;
 }) {
+  const medicalProfileState = useClinicMedicalProfile();
   const [workspace, setWorkspace] = useState<DoctorWorkspace>();
   const [workspaceState, setWorkspaceState] = useState<
     "loading" | "ready" | "error"
@@ -1550,6 +1346,13 @@ export function DoctorWorkspacePanel({
                     currentConfirmedConditions={currentConfirmedConditions}
                     encounterId={encounter.id}
                     onConditionConfirmed={reloadClinicalHistory}
+                    profileStatus={medicalProfileState.status}
+                    {...(medicalProfileState.profile
+                      ? { medicalProfile: medicalProfileState.profile }
+                      : {})}
+                    {...(medicalProfileState.error
+                      ? { profileError: medicalProfileState.error }
+                      : {})}
                   />
                 ) : undefined
               }
@@ -1804,7 +1607,9 @@ export function DoctorWorkspacePanel({
             />
           ) : null}
 
-          <AcupunctureRecordUnavailableCard />
+          {acupunctureUiEnabled(medicalProfileState.profile) ? (
+            <AcupunctureRecordUnavailableCard />
+          ) : null}
 
           <VisitHistoryCompanionCard
             allergyLines={allergyLines}

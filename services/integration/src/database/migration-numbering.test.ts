@@ -48,5 +48,10 @@ describe("integration migration numbering", () => {
     expect(names).toContain("0049_knowledge_release_review_audit.sql");
     expect(names).toContain("0050_knowledge_release_review_decision_audit.sql");
     expect(names).toContain("0051_knowledge_retrieval_chunk.sql");
+    expect(names).toContain("0052_clinic_medical_profile.sql");
+    expect(names).toContain(
+      "0053_clinic_medical_profile_operation_receipt.sql",
+    );
+    expect(names).toContain("0054_clinic_medical_profile_write_intent.sql");
   });
 });

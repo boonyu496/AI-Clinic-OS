@@ -49,6 +49,7 @@ import { PostgresInventoryReminderAuditRepository } from "./database/inventory-r
 import { AuditedPrincipalResolver } from "./adapters/construction/audited-principal-resolver.js";
 import { selectRuntimeResolver } from "./runtime-resolver-selection.js";
 import { PostgresPlatformClinicRegistry } from "./database/platform-clinic-registry.js";
+import { PostgresClinicMedicalProfileRepository } from "./database/clinic-medical-profile-repository.js";
 import { PostgresClinicalScribeRepository } from "./database/clinical-scribe-repository.js";
 import { PostgresClinicalScribeCaptureRepository } from "./database/clinical-scribe-capture-repository.js";
 import { PostgresClinicalScribeTranscriptRepository } from "./database/clinical-scribe-transcript-repository.js";
@@ -110,6 +111,9 @@ const scribeConsentMaterialStore = databaseDependencies
   : undefined;
 const platformClinicRegistry = databaseDependencies
   ? new PostgresPlatformClinicRegistry(databaseDependencies.database)
+  : undefined;
+const clinicMedicalProfileRepository = databaseDependencies
+  ? new PostgresClinicMedicalProfileRepository(databaseDependencies.database)
   : undefined;
 const clinicalScribeRepository = databaseDependencies
   ? new PostgresClinicalScribeRepository(databaseDependencies.database)
@@ -427,6 +431,7 @@ const app = buildApp({
     environment.SCRIBE_PROVIDER_TEST_ENDPOINTS_ENABLED,
   ...(providerSecretCustody ? { providerSecretCustody } : {}),
   ...(platformClinicRegistry ? { platformClinicRegistry } : {}),
+  ...(clinicMedicalProfileRepository ? { clinicMedicalProfileRepository } : {}),
   ...(scribeConsentMaterialStore
     ? {
         scribeConsentMaterialStore,

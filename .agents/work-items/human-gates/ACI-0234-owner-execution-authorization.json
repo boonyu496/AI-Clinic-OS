@@ -1,0 +1,9 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0234",
+  "gate_kind": "OWNER_EXECUTION_AUTHORIZATION",
+  "issuer": "project_owner@ai-clinic-os",
+  "authorized_at": "2026-09-18T02:01:00Z",
+  "summary": "Owner instructed 继续执行Phase 4. Isolated WP-4.1 software slice only: clinic medical type WESTERN|TCM|INTEGRATED, derived presets, unconfigured ICD-10 banner. Not WP-4.2, not unsigned TCM production pin, not cross-check pack, not merge/push/deploy.",
+  "integrity_sha256": "9ee86e8c50adb2665f5d236e99830ac2079b48c4912de018ca04eeb7210ebd9a"
+}

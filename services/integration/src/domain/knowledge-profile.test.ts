@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   domainDisplayLabel,
   resolveKnowledgeDomain,
+  resolveKnowledgeProfile,
 } from "./knowledge-profile.js";
 
 describe("knowledge profile source mapping", () => {
@@ -43,5 +44,19 @@ describe("knowledge profile source mapping", () => {
       }),
     ).toBe("KB-DRUG-OFFICIAL");
     expect(domainDisplayLabel("KB-DRUG-OFFICIAL")).toBe("药品说明书/药典标准");
+  });
+
+  it("resolves western and tcm clinic knowledge profiles without inventing new domains", () => {
+    expect(
+      resolveKnowledgeProfile("clinic.p0.western-default.v1")?.domainWeights[
+        "KB-TCM-CLASSICS"
+      ],
+    ).toBe(0);
+    expect(
+      resolveKnowledgeProfile("clinic.p0.tcm-default.v1")?.domainWeights[
+        "KB-DRUG-OFFICIAL"
+      ],
+    ).toBe(0);
+    expect(resolveKnowledgeProfile("unknown-profile")).toBeNull();
   });
 });
