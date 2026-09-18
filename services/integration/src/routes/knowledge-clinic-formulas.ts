@@ -10,7 +10,11 @@ import {
   authorClinicFormula,
   listApprovedClinicHerbIdentities,
 } from "../domain/knowledge-clinic-formula-entry.js";
-import { clinicAuthoredFormulaRoles } from "../domain/knowledge-clinic-formula.js";
+import {
+  ambiguousHerbCodes,
+  clinicAuthoredFormulaRoles,
+  type ClinicFormulaWriteIntent,
+} from "../domain/knowledge-clinic-formula.js";
 import type { StageClinicAuthoredFormulaResult } from "../domain/knowledge-clinic-formula.js";
 import { isKnowledgeCatalogUuid } from "../domain/knowledge-western-ingestion.js";
 import { requestContextSchema } from "../domain/patient.js";
@@ -28,21 +32,34 @@ export interface KnowledgeClinicFormulaRouteOptions {
   now?: () => Date;
 }
 
+const compositionItemSchema = z.object({
+  herbCode: z.string().min(1).max(32),
+  role: z.enum(clinicAuthoredFormulaRoles),
+  sourceReleaseId: z.string().uuid(),
+  sourceRowId: z.string().uuid(),
+  sourceVersionLabel: z.string().min(1).max(64),
+});
+
 const authorBodySchema = z.object({
   releaseId: z.string().uuid(),
   auditId: z.string().uuid(),
   formulaCode: z.string().min(3).max(32),
   formulaName: z.string().min(1).max(64),
-  composition: z
-    .array(
-      z.object({
-        herbCode: z.string().min(1).max(32),
-        role: z.enum(clinicAuthoredFormulaRoles),
-      }),
-    )
-    .min(1)
-    .max(12),
+  composition: z.array(compositionItemSchema).min(1).max(12),
 });
+
+function pendingWriteDto(pending: ClinicFormulaWriteIntent | null) {
+  if (!pending) return null;
+  return {
+    status: pending.status,
+    auditId: pending.auditId,
+    releaseId: pending.releaseId,
+    payloadHash: pending.payloadHash,
+    actorId: pending.actorId,
+    formulaCode: pending.formulaCode,
+    createdAt: pending.createdAt,
+  };
+}
 
 function firstHeader(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
@@ -87,6 +104,26 @@ function requireAllowed(
   }
 }
 
+function requireIdempotencyKey(request: FastifyRequest, auditId: string): void {
+  const header = firstHeader(request.headers["idempotency-key"]);
+  if (!header) {
+    throw new AppError(
+      400,
+      "KNOWLEDGE_ROW_INVALID",
+      "诊所自有方剂写入必须携带与 auditId 一致的 Idempotency-Key。",
+      false,
+    );
+  }
+  if (header !== auditId) {
+    throw new AppError(
+      409,
+      "KNOWLEDGE_CLINIC_FORMULA_IDEMPOTENCY_CONFLICT",
+      "Idempotency-Key 必须与请求体 auditId 一致。",
+      false,
+    );
+  }
+}
+
 function authorHttpError(
   result: Extract<StageClinicAuthoredFormulaResult, { ok: false }>,
 ): AppError {
@@ -104,6 +141,38 @@ function authorHttpError(
     return new AppError(503, result.code, result.message, false);
   }
   return new AppError(409, result.code, result.message, false);
+}
+
+function releaseDto(
+  result: Extract<StageClinicAuthoredFormulaResult, { ok: true }>,
+) {
+  return {
+    release: {
+      id: result.release.id,
+      datasetId: result.release.datasetId,
+      title: result.release.title,
+      sourceKind: result.release.sourceKind,
+      licenseKind: result.release.licenseKind,
+      rowCount: result.release.rowCount,
+      status: result.release.status,
+      reviewStatus: result.release.reviewStatus,
+      importedAt: result.release.importedAt,
+      reviewedAt: result.release.reviewedAt ?? null,
+      publishedClinicScoped: false,
+      isPatientRecord: false as const,
+      isL4: false as const,
+    },
+    formula: {
+      formulaCode: result.formula.formulaCode,
+      formulaName: result.formula.formulaName,
+      composition: result.formula.composition,
+      sourceType: result.formula.sourceType,
+      reviewStatus: result.formula.reviewStatus,
+    },
+    replayed: Boolean(result.replayed),
+    isPatientRecord: false,
+    isL4: false,
+  };
 }
 
 export function registerKnowledgeClinicFormulaRoutes(
@@ -138,15 +207,137 @@ export function registerKnowledgeClinicFormulaRoutes(
       ...context,
       repository,
     });
+    const ambiguous = ambiguousHerbCodes(herbs);
     return {
       data: {
-        herbs,
+        herbs: herbs.map((herb) => ({
+          ...herb,
+          kind: "herb" as const,
+          ambiguousCode: ambiguous.has(herb.code),
+        })),
         isPatientRecord: false,
         isL4: false,
       },
       correlationId: request.id,
     };
   });
+
+  app.get("/v1/knowledge/clinic-formulas/pending-write", async (request) => {
+    const context = requestContext(request);
+    const resolver = requireConfigured(
+      options.principalResolver,
+      "KNOWLEDGE_REVIEW_IDENTITY_UNCONFIGURED",
+      "知识审核身份校验尚未配置。",
+    );
+    const authorizationService = requireConfigured(
+      options.authorizationService,
+      "KNOWLEDGE_REVIEW_AUTHORIZATION_UNCONFIGURED",
+      "知识审核授权服务尚未配置。",
+    );
+    const principal = await resolver.resolve(request);
+    requireAllowed(
+      authorizationService,
+      principal,
+      authorizationActionIds.KNOWLEDGE_CLINIC_FORMULA_AUTHOR,
+      context,
+    );
+    const repository = requireConfigured(
+      options.knowledgeReferenceCatalogRepository,
+      "KNOWLEDGE_REVIEW_STORE_UNCONFIGURED",
+      "知识参考仓储尚未配置。手工病历和开方仍可用。",
+    );
+    const pendingWrite =
+      await repository.findClinicFormulaPendingWrite(context);
+    return {
+      data: {
+        pendingWrite: pendingWriteDto(pendingWrite),
+        isPatientRecord: false,
+        isL4: false,
+      },
+      correlationId: request.id,
+    };
+  });
+
+  app.get(
+    "/v1/knowledge/clinic-formulas/operations/:auditId",
+    async (request) => {
+      const context = requestContext(request);
+      const params = z
+        .object({ auditId: z.string().uuid() })
+        .parse(request.params);
+      const query = z
+        .object({
+          releaseId: z.string().uuid(),
+          payloadHash: z.string().length(64),
+        })
+        .parse(request.query);
+      const resolver = requireConfigured(
+        options.principalResolver,
+        "KNOWLEDGE_REVIEW_IDENTITY_UNCONFIGURED",
+        "知识审核身份校验尚未配置。",
+      );
+      const authorizationService = requireConfigured(
+        options.authorizationService,
+        "KNOWLEDGE_REVIEW_AUTHORIZATION_UNCONFIGURED",
+        "知识审核授权服务尚未配置。",
+      );
+      const principal = await resolver.resolve(request);
+      requireAllowed(
+        authorizationService,
+        principal,
+        authorizationActionIds.KNOWLEDGE_CLINIC_FORMULA_AUTHOR,
+        context,
+      );
+      const repository = requireConfigured(
+        options.knowledgeReferenceCatalogRepository,
+        "KNOWLEDGE_REVIEW_STORE_UNCONFIGURED",
+        "知识参考仓储尚未配置。手工病历和开方仍可用。",
+      );
+      const receipt = await repository.findClinicFormulaReceipt({
+        ...context,
+        actorId: principal.id,
+        auditId: params.auditId,
+      });
+      const pendingWrite =
+        await repository.findClinicFormulaPendingWrite(context);
+      if (
+        !receipt ||
+        receipt.releaseId !== query.releaseId ||
+        receipt.payloadHash !== query.payloadHash
+      ) {
+        return {
+          data: {
+            receipt: {
+              auditId: params.auditId,
+              releaseId: query.releaseId,
+              payloadHash: query.payloadHash,
+              status: "OUTCOME_UNKNOWN" as const,
+            },
+            pendingWrite: pendingWriteDto(pendingWrite),
+            isPatientRecord: false,
+            isL4: false,
+          },
+          correlationId: request.id,
+        };
+      }
+      return {
+        data: {
+          receipt: {
+            auditId: receipt.auditId,
+            releaseId: receipt.releaseId,
+            payloadHash: receipt.payloadHash,
+            status: receipt.status,
+            formulaCode: receipt.formulaCode,
+            createdAt: receipt.createdAt,
+          },
+          pendingWrite: pendingWriteDto(pendingWrite),
+          isPatientRecord: false,
+          isL4: false,
+        },
+        correlationId: request.id,
+      };
+    },
+  );
 
   app.post("/v1/knowledge/clinic-formulas", async (request) => {
     const context = requestContext(request);
@@ -162,6 +353,7 @@ export function registerKnowledgeClinicFormulaRoutes(
         false,
       );
     }
+    requireIdempotencyKey(request, body.auditId);
     const resolver = requireConfigured(
       options.principalResolver,
       "KNOWLEDGE_REVIEW_IDENTITY_UNCONFIGURED",
@@ -208,32 +400,7 @@ export function registerKnowledgeClinicFormulaRoutes(
         throw authorHttpError(result);
       }
       return {
-        data: {
-          release: {
-            id: result.release.id,
-            datasetId: result.release.datasetId,
-            title: result.release.title,
-            sourceKind: result.release.sourceKind,
-            licenseKind: result.release.licenseKind,
-            rowCount: result.release.rowCount,
-            status: result.release.status,
-            reviewStatus: result.release.reviewStatus,
-            importedAt: result.release.importedAt,
-            reviewedAt: result.release.reviewedAt ?? null,
-            publishedClinicScoped: false,
-            isPatientRecord: false as const,
-            isL4: false as const,
-          },
-          formula: {
-            formulaCode: result.formula.formulaCode,
-            formulaName: result.formula.formulaName,
-            composition: result.formula.composition,
-            sourceType: result.formula.sourceType,
-            reviewStatus: result.formula.reviewStatus,
-          },
-          isPatientRecord: false,
-          isL4: false,
-        },
+        data: releaseDto(result),
         correlationId: request.id,
       };
     } catch (error) {
@@ -241,7 +408,7 @@ export function registerKnowledgeClinicFormulaRoutes(
       throw new AppError(
         503,
         "KNOWLEDGE_CLINIC_FORMULA_OUTCOME_UNKNOWN",
-        "诊所自有方剂提交结果无法确认，请按原 auditId 与 releaseId 核对批次状态，不要换新键盲重试。手工病历和开方仍可用。",
+        "诊所自有方剂提交结果无法确认，请按原 auditId、releaseId 与 payloadHash 核对操作回执，不要换新键盲重试。手工病历和开方仍可用。",
         false,
       );
     }

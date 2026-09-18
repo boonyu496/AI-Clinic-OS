@@ -3297,7 +3297,33 @@ export interface ClinicFormulaHerbIdentity {
   kind: "herb";
   code: string;
   displayName: string;
+  sourceReleaseId: string;
+  sourceRowId: string;
+  sourceVersionLabel: string;
+  ambiguousCode?: boolean;
   reviewStatus?: string;
+}
+
+export interface ClinicFormulaPendingWrite {
+  status: "IN_PROGRESS" | "OUTCOME_UNKNOWN" | "SUCCEEDED";
+  auditId: string;
+  releaseId: string;
+  payloadHash: string;
+  actorId: string;
+  formulaCode: string;
+  createdAt: string;
+}
+
+export interface ClinicFormulaOperationView {
+  receipt: {
+    auditId: string;
+    releaseId: string;
+    payloadHash: string;
+    status: "SUCCEEDED" | "OUTCOME_UNKNOWN";
+    formulaCode?: string;
+    createdAt?: string;
+  };
+  pendingWrite: ClinicFormulaPendingWrite | null;
 }
 
 export interface ClinicAuthoredFormulaView {
@@ -3305,10 +3331,17 @@ export interface ClinicAuthoredFormulaView {
   formula: {
     formulaCode: string;
     formulaName: string;
-    composition: Array<{ herbCode: string; role: string }>;
+    composition: Array<{
+      herbCode: string;
+      role: string;
+      sourceReleaseId?: string;
+      sourceRowId?: string;
+      sourceVersionLabel?: string;
+    }>;
     sourceType: "CLINIC";
     reviewStatus: string;
   };
+  replayed?: boolean;
   isPatientRecord: false;
   isL4: false;
 }
@@ -3326,6 +3359,32 @@ export async function listClinicFormulaHerbIdentities(): Promise<
   return response.data.herbs;
 }
 
+export async function getClinicFormulaPendingWrite(): Promise<ClinicFormulaPendingWrite | null> {
+  const response = await apiRequest<{
+    data: {
+      pendingWrite: ClinicFormulaPendingWrite | null;
+      isPatientRecord: false;
+      isL4: false;
+    };
+  }>("/v1/knowledge/clinic-formulas/pending-write");
+  return response.data.pendingWrite ?? null;
+}
+
+export async function getClinicFormulaOperation(input: {
+  auditId: string;
+  releaseId: string;
+  payloadHash: string;
+}): Promise<ClinicFormulaOperationView> {
+  const params = new URLSearchParams({
+    releaseId: input.releaseId,
+    payloadHash: input.payloadHash,
+  });
+  const response = await apiRequest<{ data: ClinicFormulaOperationView }>(
+    `/v1/knowledge/clinic-formulas/operations/${encodeURIComponent(input.auditId)}?${params.toString()}`,
+  );
+  return response.data;
+}
+
 export async function authorClinicFormula(input: {
   releaseId: string;
   auditId: string;
@@ -3334,13 +3393,19 @@ export async function authorClinicFormula(input: {
   composition: Array<{
     herbCode: string;
     role: "JUN" | "CHEN" | "ZUO" | "SHI";
+    sourceReleaseId: string;
+    sourceRowId: string;
+    sourceVersionLabel: string;
   }>;
 }): Promise<ClinicAuthoredFormulaView> {
   const response = await apiRequest<{ data: ClinicAuthoredFormulaView }>(
     "/v1/knowledge/clinic-formulas",
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": input.auditId,
+      },
       body: JSON.stringify(input),
     },
   );

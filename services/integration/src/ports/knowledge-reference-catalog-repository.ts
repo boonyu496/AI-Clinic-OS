@@ -1,3 +1,14 @@
+import type { ClinicMedicineType } from "../domain/clinic-medical-profile.js";
+import type {
+  ClinicAuthoredHerbIdentity,
+  ClinicFormulaOperationReceipt,
+  ClinicFormulaWriteIntent,
+} from "../domain/knowledge-clinic-formula.js";
+import type {
+  KnowledgeReviewIdentityRow,
+  KnowledgeReviewReleaseRecord,
+  KnowledgeReviewStatus,
+} from "../domain/knowledge-review.js";
 import type {
   KnowledgeIngestionAuditRecord,
   KnowledgeReferenceDrugRecord,
@@ -10,11 +21,32 @@ import type {
   KnowledgeTcmDiagnosisCodeRecord,
   KnowledgeTcmFormulaRecord,
 } from "../domain/knowledge-tcm-ingestion.js";
-import type {
-  KnowledgeReviewIdentityRow,
-  KnowledgeReviewReleaseRecord,
-  KnowledgeReviewStatus,
-} from "../domain/knowledge-review.js";
+
+export interface RegisterClinicFormulaIntentInput {
+  tenantId: string;
+  clinicId: string;
+  actorId: string;
+  auditId: string;
+  releaseId: string;
+  payloadHash: string;
+  formulaCode: string;
+  formulaName: string;
+  correlationId: string;
+  recordedAt: string;
+}
+
+export interface SaveClinicAuthoredFormulaInput {
+  release: KnowledgeReferenceReleaseRecord;
+  formula: KnowledgeTcmFormulaRecord;
+  audit: KnowledgeIngestionAuditRecord;
+  payloadHash: string;
+  actorId: string;
+  herbSources: ClinicAuthoredHerbIdentity[];
+  readMedicineType: () => Promise<{
+    configured: boolean;
+    medicineType: ClinicMedicineType | null;
+  } | null>;
+}
 
 export interface KnowledgeReferenceCatalogRepository {
   listReleaseContent(scope: {
@@ -74,4 +106,38 @@ export interface KnowledgeReferenceCatalogRepository {
     tenantId: string;
     clinicId: string;
   }): Promise<KnowledgeIngestionAuditRecord[]>;
+  listFormulas(scope: {
+    tenantId: string;
+    clinicId: string;
+    releaseId: string;
+  }): Promise<KnowledgeTcmFormulaRecord[]>;
+  registerClinicFormulaIntent(
+    input: RegisterClinicFormulaIntentInput,
+  ): Promise<
+    | { kind: "proceed" }
+    | { kind: "replay"; receipt: ClinicFormulaOperationReceipt }
+    | { kind: "unknown"; receipt: ClinicFormulaOperationReceipt }
+  >;
+  findClinicFormulaPendingWrite(scope: {
+    tenantId: string;
+    clinicId: string;
+  }): Promise<ClinicFormulaWriteIntent | null>;
+  findClinicFormulaReceipt(input: {
+    tenantId: string;
+    clinicId: string;
+    actorId: string;
+    auditId: string;
+  }): Promise<ClinicFormulaOperationReceipt | null>;
+  saveClinicAuthoredFormula(
+    input: SaveClinicAuthoredFormulaInput,
+  ): Promise<{ replayed: boolean }>;
+  markClinicFormulaOutcomeUnknown(
+    input: RegisterClinicFormulaIntentInput,
+  ): Promise<void>;
+  clearClinicFormulaIntent(scope: {
+    tenantId: string;
+    clinicId: string;
+    actorId: string;
+    auditId: string;
+  }): Promise<void>;
 }

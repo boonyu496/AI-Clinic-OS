@@ -36,6 +36,94 @@ export type ClinicFormulaAuthorFailureCode =
 export interface ClinicAuthoredFormulaCompositionItem {
   herbCode: string;
   role: ClinicAuthoredFormulaRole;
+  sourceReleaseId: string;
+  sourceRowId: string;
+  sourceVersionLabel: string;
+}
+
+export interface ClinicAuthoredHerbIdentity {
+  code: string;
+  displayName: string;
+  sourceReleaseId: string;
+  sourceRowId: string;
+  sourceVersionLabel: string;
+}
+
+export interface ClinicFormulaOperationReceipt {
+  tenantId: string;
+  clinicId: string;
+  actorId: string;
+  auditId: string;
+  releaseId: string;
+  payloadHash: string;
+  status: "SUCCEEDED" | "OUTCOME_UNKNOWN";
+  formulaCode: string;
+  formulaName: string;
+  correlationId: string;
+  createdAt: string;
+}
+
+export interface ClinicFormulaWriteIntent {
+  tenantId: string;
+  clinicId: string;
+  actorId: string;
+  auditId: string;
+  releaseId: string;
+  payloadHash: string;
+  status: "IN_PROGRESS" | "OUTCOME_UNKNOWN" | "SUCCEEDED";
+  formulaCode: string;
+  correlationId: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export function clinicFormulaReceiptAsPendingWrite(
+  receipt: ClinicFormulaOperationReceipt,
+): ClinicFormulaWriteIntent {
+  return {
+    tenantId: receipt.tenantId,
+    clinicId: receipt.clinicId,
+    actorId: receipt.actorId,
+    auditId: receipt.auditId,
+    releaseId: receipt.releaseId,
+    payloadHash: receipt.payloadHash,
+    status: receipt.status,
+    formulaCode: receipt.formulaCode,
+    correlationId: receipt.correlationId,
+    createdAt: receipt.createdAt,
+    updatedAt: receipt.createdAt,
+  };
+}
+
+export class KnowledgeClinicFormulaIdempotencyConflictError extends Error {
+  readonly code = "KNOWLEDGE_CLINIC_FORMULA_IDEMPOTENCY_CONFLICT" as const;
+
+  constructor(message = "同一操作键不能绑定不同方剂载荷。") {
+    super(message);
+    this.name = "KnowledgeClinicFormulaIdempotencyConflictError";
+  }
+}
+
+export class KnowledgeClinicFormulaWritePendingError extends Error {
+  readonly code = "KNOWLEDGE_CLINIC_FORMULA_WRITE_PENDING" as const;
+
+  constructor(
+    message = "本诊所尚有未核实的自有方剂写入，不能换新操作键。",
+    readonly intent?: ClinicFormulaWriteIntent,
+  ) {
+    super(message);
+    this.name = "KnowledgeClinicFormulaWritePendingError";
+  }
+}
+
+export class KnowledgeClinicFormulaGuardError extends Error {
+  constructor(
+    readonly code: ClinicFormulaAuthorFailureCode,
+    message: string,
+  ) {
+    super(message);
+    this.name = "KnowledgeClinicFormulaGuardError";
+  }
 }
 
 export interface StageClinicAuthoredFormulaCommand {
@@ -52,8 +140,9 @@ export interface StageClinicAuthoredFormulaCommand {
   composition: ClinicAuthoredFormulaCompositionItem[];
   medicineType: ClinicMedicineType | null;
   clinicConfigured: boolean;
-  approvedHerbCodes: string[];
+  approvedHerbIdentities: ClinicAuthoredHerbIdentity[];
   existingReleases: Array<{
+    id: string;
     tenantId: string;
     clinicId: string;
     datasetId: string;
@@ -68,6 +157,8 @@ export type StageClinicAuthoredFormulaResult =
       release: KnowledgeReferenceReleaseRecord;
       formula: KnowledgeTcmFormulaRecord;
       audit: KnowledgeIngestionAuditRecord;
+      payloadHash: string;
+      replayed?: boolean;
     }
   | {
       ok: false;
@@ -75,6 +166,13 @@ export type StageClinicAuthoredFormulaResult =
       message: string;
       audit: KnowledgeIngestionAuditRecord;
     };
+
+export function officialHerbIdentityCode(
+  value: string | null | undefined,
+): string | null {
+  const code = value?.trim() ?? "";
+  return code.length > 0 ? code : null;
+}
 
 export function clinicAuthoredFormulaDatasetId(formulaCode: string): string {
   return `${clinicAuthoredFormulaDatasetPrefix}${formulaCode}`;
@@ -88,6 +186,73 @@ export function clinicAllowsAuthoredFormula(input: {
     input.configured &&
     (input.medicineType === "TCM" || input.medicineType === "INTEGRATED")
   );
+}
+
+export function clinicAuthoredFormulaPayloadHash(input: {
+  tenantId: string;
+  clinicId: string;
+  formulaCode: string;
+  formulaName: string;
+  composition: ClinicAuthoredFormulaCompositionItem[];
+}): string {
+  return hashCanonicalJson({
+    tenantId: input.tenantId,
+    clinicId: input.clinicId,
+    formulaCode: input.formulaCode.trim(),
+    formulaName: input.formulaName.trim(),
+    composition: input.composition.map((part) => ({
+      herbCode: part.herbCode.trim(),
+      role: part.role,
+      sourceReleaseId: part.sourceReleaseId,
+      sourceRowId: part.sourceRowId,
+      sourceVersionLabel: part.sourceVersionLabel,
+    })),
+  });
+}
+
+export function herbIdentityKey(identity: {
+  sourceReleaseId: string;
+  sourceRowId: string;
+}): string {
+  return `${identity.sourceReleaseId}:${identity.sourceRowId}`;
+}
+
+export function equivalentHerbIdentities(
+  left: Pick<ClinicAuthoredHerbIdentity, "code" | "displayName">,
+  right: Pick<ClinicAuthoredHerbIdentity, "code" | "displayName">,
+): boolean {
+  return left.code === right.code && left.displayName === right.displayName;
+}
+
+export function ambiguousHerbCodes(
+  identities: ClinicAuthoredHerbIdentity[],
+): Set<string> {
+  const grouped = new Map<string, ClinicAuthoredHerbIdentity[]>();
+  for (const identity of identities) {
+    const current = grouped.get(identity.code) ?? [];
+    current.push(identity);
+    grouped.set(identity.code, current);
+  }
+  const ambiguous = new Set<string>();
+  for (const [code, rows] of grouped) {
+    const unique = rows.filter(
+      (row, index) =>
+        rows.findIndex(
+          (candidate) =>
+            candidate.sourceRowId === row.sourceRowId &&
+            candidate.sourceReleaseId === row.sourceReleaseId,
+        ) === index,
+    );
+    if (
+      unique.length > 1 &&
+      unique.some((row) =>
+        unique.some((other) => !equivalentHerbIdentities(row, other)),
+      )
+    ) {
+      ambiguous.add(code);
+    }
+  }
+  return ambiguous;
 }
 
 function failed(
@@ -185,20 +350,35 @@ export function stageClinicAuthoredFormula(
       "自有方剂组成必须有 1 到 12 味已发布饮片。",
     );
   }
+  const approvedBySource = new Map(
+    command.approvedHerbIdentities.map((identity) => [
+      herbIdentityKey(identity),
+      identity,
+    ]),
+  );
+  const ambiguous = ambiguousHerbCodes(command.approvedHerbIdentities);
   const seenHerbCodes = new Set<string>();
+  const seenSources = new Set<string>();
+  const composition: ClinicAuthoredFormulaCompositionItem[] = [];
   for (const part of command.composition) {
-    const herbCode = part.herbCode.trim();
+    const herbCode = officialHerbIdentityCode(part.herbCode);
     if (!herbCode || herbCode.length > 32) {
-      return failed(command, "KNOWLEDGE_ROW_INVALID", "组成饮片编码非法。");
-    }
-    if (seenHerbCodes.has(herbCode)) {
       return failed(
         command,
-        "KNOWLEDGE_AMBIGUOUS_IDENTITY",
-        `组成重复引用饮片 ${herbCode}。`,
+        "KNOWLEDGE_ROW_INVALID",
+        "组成必须引用非空的正式饮片编码，不得用名称代替。",
       );
     }
-    seenHerbCodes.add(herbCode);
+    if (
+      !isKnowledgeCatalogUuid(part.sourceReleaseId) ||
+      !isKnowledgeCatalogUuid(part.sourceRowId)
+    ) {
+      return failed(
+        command,
+        "KNOWLEDGE_ROW_INVALID",
+        "组成必须引用精确的已发布饮片来源 release 与行。",
+      );
+    }
     if (
       !clinicAuthoredFormulaRoles.includes(
         part.role as ClinicAuthoredFormulaRole,
@@ -210,21 +390,45 @@ export function stageClinicAuthoredFormula(
         "组成角色只允许 JUN、CHEN、ZUO 或 SHI。",
       );
     }
-    if (!command.approvedHerbCodes.includes(herbCode)) {
+    if (ambiguous.has(herbCode)) {
+      return failed(
+        command,
+        "KNOWLEDGE_AMBIGUOUS_IDENTITY",
+        `饮片编码 ${herbCode} 指向多条不等价已发布身份，必须先消除编码歧义。`,
+      );
+    }
+    if (seenHerbCodes.has(herbCode) || seenSources.has(herbIdentityKey(part))) {
+      return failed(
+        command,
+        "KNOWLEDGE_AMBIGUOUS_IDENTITY",
+        `组成重复引用饮片 ${herbCode}。`,
+      );
+    }
+    const approved = approvedBySource.get(herbIdentityKey(part));
+    if (
+      !approved ||
+      approved.code !== herbCode ||
+      approved.sourceVersionLabel !== part.sourceVersionLabel
+    ) {
       return failed(
         command,
         "KNOWLEDGE_CLINIC_FORMULA_HERB_NOT_APPROVED",
-        `组成引用了本诊所未发布或未审核通过的饮片 ${herbCode}。`,
+        `组成引用了本诊所未发布、未审核或空正式编码的饮片 ${herbCode}。`,
       );
     }
+    seenHerbCodes.add(herbCode);
+    seenSources.add(herbIdentityKey(part));
+    composition.push({
+      herbCode,
+      role: part.role,
+      sourceReleaseId: part.sourceReleaseId,
+      sourceRowId: part.sourceRowId,
+      sourceVersionLabel: part.sourceVersionLabel,
+    });
   }
 
   const datasetId = clinicAuthoredFormulaDatasetId(formulaCode);
-  const composition = command.composition.map((part) => ({
-    herbCode: part.herbCode.trim(),
-    role: part.role,
-  }));
-  const contentSha256 = hashCanonicalJson({
+  const payloadHash = clinicAuthoredFormulaPayloadHash({
     tenantId: command.tenantId,
     clinicId: command.clinicId,
     formulaCode,
@@ -233,6 +437,7 @@ export function stageClinicAuthoredFormula(
   });
   const duplicateDataset = command.existingReleases.find(
     (release) =>
+      release.id !== command.releaseId &&
       release.tenantId === command.tenantId &&
       release.clinicId === command.clinicId &&
       release.datasetId === datasetId &&
@@ -247,9 +452,10 @@ export function stageClinicAuthoredFormula(
   }
   const duplicateHash = command.existingReleases.find(
     (release) =>
+      release.id !== command.releaseId &&
       release.tenantId === command.tenantId &&
       release.clinicId === command.clinicId &&
-      release.contentSha256 === contentSha256,
+      release.contentSha256 === payloadHash,
   );
   if (duplicateHash) {
     return failed(
@@ -309,7 +515,7 @@ export function stageClinicAuthoredFormula(
     licenseKind: "FIRST_PARTY_CLINIC_AUTHORED",
     sourceUrl: null,
     sourceRevision: null,
-    contentSha256,
+    contentSha256: payloadHash,
     rowCount: 1,
     status: "STAGED",
     reviewStatus: "DRAFT",
@@ -321,6 +527,7 @@ export function stageClinicAuthoredFormula(
     ok: true,
     release,
     formula,
+    payloadHash,
     audit: {
       id: command.auditId,
       tenantId: command.tenantId,
@@ -331,7 +538,7 @@ export function stageClinicAuthoredFormula(
       actorRole: command.actorRole,
       correlationId: command.correlationId,
       datasetId,
-      contentSha256,
+      contentSha256: payloadHash,
       rowCount: 1,
       failureCode: null,
       recordedAt: command.authoredAt,

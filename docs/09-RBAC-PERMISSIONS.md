@@ -66,7 +66,7 @@ Doctor Web（ACI-0156）把 P0 界面拆成四个工作台外壳：医生接诊�
 - `DISPENSE_LEAFLET_READ`：同范围 `DOCTOR` 或 `NURSE` 可查看许可说明书摘要；单独管理员与 AI 默认拒绝。说明书不是患者病历。
 - `KNOWLEDGE_SOURCE_READ`：同范围 `DOCTOR` 或 `NURSE` 可读取本诊所知识来源清单与出处字段。单独 `CLINIC_ADMIN` 与 AI 默认拒绝，避免把诊所管理后台当成临床知识目录。该授权不授予写知识、签方、发药或复制药典正文。
 - `KNOWLEDGE_RELEASE_READ` / `KNOWLEDGE_RELEASE_REVIEW` / `KNOWLEDGE_RELEASE_PUBLISH`：仅同范围 `DOCTOR + PHYSICIAN` 可读取、审核或把本诊所知识参考批次发布为诊所范围 `ACTIVE`。护士、单独管理员与 AI 默认拒绝。第三方导入者不得审核或发布自己导入的批次。诊所自撰（`INTERNAL` + `FIRST_PARTY_CLINIC_AUTHORED`）允许同一医师两次显式审核与发布。不得从 `DRAFT` 直接 `ACTIVE`。该授权不授予 L4 推荐、签方、发药或平台公共知识发布。
-- `KNOWLEDGE_CLINIC_FORMULA_AUTHOR`：ACI-0235 / WP-4.2 仅同范围 `DOCTOR + PHYSICIAN` 可把本诊所经验方写入 `DRAFT + STAGED`。仅已配置 `TCM` 或 `INTEGRATED` 诊所可写。组成必须引用本诊所已发布 `APPROVED` 饮片编码。护士、诊所管理员、平台管理员与 AI 默认拒绝。该授权不授予签方、直接 `ACTIVE`、药品信息修正或安全规则会签。
+- `KNOWLEDGE_CLINIC_FORMULA_AUTHOR`：ACI-0235 / WP-4.2 仅同范围 `DOCTOR + PHYSICIAN` 可把本诊所经验方写入 `DRAFT + STAGED`。仅已配置 `TCM` 或 `INTEGRATED` 诊所可写。组成必须引用本诊所已发布 `APPROVED` 且非空正式编码的饮片精确来源。护士、诊所管理员、平台管理员与 AI 默认拒绝。该授权不授予签方、直接 `ACTIVE`、药品信息修正或安全规则会签。未核实写闸不得由其他键绕过。
 - `KNOWLEDGE_RETRIEVAL_READ` / `KNOWLEDGE_RETRIEVAL_INDEX`：仅同范围 `DOCTOR + PHYSICIAN` 可检索本诊所已发布知识出处，或为现行身份行建立检索索引。护士、单独管理员与 AI 默认拒绝。该授权不授予 L4 推荐、签方、发药，也不允许把患者语料写入知识索引。
 - `MEDICATION_CANDIDATE_REQUEST`：ACI-0232 / WP-3.2 仅同范围 `DOCTOR + PHYSICIAN` 可对当前进行中 Encounter **显式请求** L4 用药候选，或将非 `BLOCKED` 条目写入处方草稿。护士、诊所管理员与 AI 默认拒绝。该授权不授予签方、收费或发药；`BLOCKED` 不可点选。
 - `BILLING_SERVICE_ITEM_READ` / `BILLING_CHARGE_CREATE` / `BILLING_CHARGE_READ` / `BILLING_CHARGE_POST` / `BILLING_PAYMENT_RECORD` / `BILLING_REFUND_RECORD`：同范围 `DOCTOR`、`NURSE` 或 `CLINIC_ADMIN` 可读取价目、创建收费单、过账、登记现金或外部已确认付款，以及在净已收范围内退款。AI 默认拒绝。护士可收款和退款，仍不得签方，也不得作废收费单或读取日结。

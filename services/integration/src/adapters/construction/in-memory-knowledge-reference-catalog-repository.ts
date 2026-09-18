@@ -19,7 +19,21 @@ import type {
   KnowledgeReviewReleaseRecord,
   KnowledgeReviewStatus,
 } from "../../domain/knowledge-review.js";
-import type { KnowledgeReferenceCatalogRepository } from "../../ports/knowledge-reference-catalog-repository.js";
+import {
+  clinicAllowsAuthoredFormula,
+  clinicFormulaReceiptAsPendingWrite,
+  KnowledgeClinicFormulaGuardError,
+  KnowledgeClinicFormulaIdempotencyConflictError,
+  KnowledgeClinicFormulaWritePendingError,
+  officialHerbIdentityCode,
+  type ClinicFormulaOperationReceipt,
+  type ClinicFormulaWriteIntent,
+} from "../../domain/knowledge-clinic-formula.js";
+import type {
+  KnowledgeReferenceCatalogRepository,
+  RegisterClinicFormulaIntentInput,
+  SaveClinicAuthoredFormulaInput,
+} from "../../ports/knowledge-reference-catalog-repository.js";
 
 function cloneRelease(
   record: KnowledgeReferenceReleaseRecord,
@@ -98,9 +112,12 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
   readonly diagnosisCodes: KnowledgeTcmDiagnosisCodeRecord[] = [];
   readonly acupoints: KnowledgeAcupointRecord[] = [];
   readonly audits: KnowledgeIngestionAuditRecord[] = [];
+  readonly clinicFormulaReceipts: ClinicFormulaOperationReceipt[] = [];
+  readonly clinicFormulaIntents: ClinicFormulaWriteIntent[] = [];
   failNextDrugId: string | null = null;
   failNextSuccessAudit = false;
   failNextCommitAck = false;
+  beforeClinicFormulaCommit?: () => Promise<void> | void;
 
   async listReleaseContent(scope: {
     tenantId: string;
@@ -261,12 +278,22 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
       }));
     const herbs = this.herbs
       .filter((row) => inIdentityScope(row, scope))
-      .map((row) => ({
-        kind: "herb" as const,
-        code: row.nedlCode,
-        displayName: row.genericName,
-        reviewStatus: row.reviewStatus,
-      }));
+      .map((row) => {
+        const officialCode = officialHerbIdentityCode(row.nedlCode);
+        const release = this.releases.find(
+          (candidate) => candidate.id === row.releaseId,
+        );
+        return {
+          kind: "herb" as const,
+          code: officialCode ?? "",
+          displayName: row.genericName,
+          reviewStatus: row.reviewStatus,
+          id: row.id,
+          releaseId: row.releaseId,
+          officialCode,
+          sourceVersionLabel: release?.versionLabel ?? "",
+        };
+      });
     const formulas = this.formulas
       .filter((row) => inIdentityScope(row, scope))
       .map((row) => ({
@@ -444,5 +471,258 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
           audit.clinicId === scope.clinicId,
       )
       .map(cloneAudit);
+  }
+
+  async listFormulas(scope: {
+    tenantId: string;
+    clinicId: string;
+    releaseId: string;
+  }): Promise<KnowledgeTcmFormulaRecord[]> {
+    return this.formulas
+      .filter(
+        (row) =>
+          row.tenantId === scope.tenantId &&
+          row.clinicId === scope.clinicId &&
+          row.releaseId === scope.releaseId,
+      )
+      .map((row) => ({ ...row, composition: [...row.composition] }));
+  }
+
+  async findClinicFormulaPendingWrite(scope: {
+    tenantId: string;
+    clinicId: string;
+  }): Promise<ClinicFormulaWriteIntent | null> {
+    const intent = this.clinicFormulaIntents.find(
+      (row) =>
+        row.tenantId === scope.tenantId && row.clinicId === scope.clinicId,
+    );
+    if (intent) return intent;
+    const receipts = this.clinicFormulaReceipts.filter(
+      (row) =>
+        row.tenantId === scope.tenantId && row.clinicId === scope.clinicId,
+    );
+    const latest = receipts.at(-1);
+    return latest ? clinicFormulaReceiptAsPendingWrite(latest) : null;
+  }
+
+  async findClinicFormulaReceipt(input: {
+    tenantId: string;
+    clinicId: string;
+    actorId: string;
+    auditId: string;
+  }): Promise<ClinicFormulaOperationReceipt | null> {
+    return (
+      this.clinicFormulaReceipts.find(
+        (row) =>
+          row.tenantId === input.tenantId &&
+          row.clinicId === input.clinicId &&
+          row.actorId === input.actorId &&
+          row.auditId === input.auditId,
+      ) ?? null
+    );
+  }
+
+  async registerClinicFormulaIntent(
+    input: RegisterClinicFormulaIntentInput,
+  ): Promise<
+    | { kind: "proceed" }
+    | { kind: "replay"; receipt: ClinicFormulaOperationReceipt }
+    | { kind: "unknown"; receipt: ClinicFormulaOperationReceipt }
+  > {
+    const intent = this.clinicFormulaIntents.find(
+      (row) =>
+        row.tenantId === input.tenantId && row.clinicId === input.clinicId,
+    );
+    const unresolvedReceipt = this.clinicFormulaReceipts.find(
+      (row) =>
+        row.tenantId === input.tenantId &&
+        row.clinicId === input.clinicId &&
+        row.status === "OUTCOME_UNKNOWN",
+    );
+    const pending = intent ?? unresolvedReceipt;
+    if (pending && pending.auditId !== input.auditId) {
+      throw new KnowledgeClinicFormulaWritePendingError(
+        "本诊所尚有未核实的自有方剂写入，不能换新操作键。",
+        intent ?? clinicFormulaReceiptAsPendingWrite(unresolvedReceipt!),
+      );
+    }
+    if (pending && pending.payloadHash !== input.payloadHash) {
+      throw new KnowledgeClinicFormulaIdempotencyConflictError();
+    }
+    const receipt = await this.findClinicFormulaReceipt(input);
+    if (receipt) {
+      if (receipt.payloadHash !== input.payloadHash) {
+        throw new KnowledgeClinicFormulaIdempotencyConflictError();
+      }
+      if (receipt.status === "OUTCOME_UNKNOWN") {
+        return { kind: "unknown", receipt };
+      }
+      return { kind: "replay", receipt };
+    }
+    if (pending) {
+      return {
+        kind: "unknown",
+        receipt: {
+          tenantId: pending.tenantId,
+          clinicId: pending.clinicId,
+          actorId: pending.actorId,
+          auditId: pending.auditId,
+          releaseId: pending.releaseId,
+          payloadHash: pending.payloadHash,
+          status: "OUTCOME_UNKNOWN",
+          formulaCode: pending.formulaCode,
+          formulaName: input.formulaName,
+          correlationId: pending.correlationId,
+          createdAt: pending.createdAt,
+        },
+      };
+    }
+    this.clinicFormulaIntents.push({
+      tenantId: input.tenantId,
+      clinicId: input.clinicId,
+      actorId: input.actorId,
+      auditId: input.auditId,
+      releaseId: input.releaseId,
+      payloadHash: input.payloadHash,
+      status: "IN_PROGRESS",
+      formulaCode: input.formulaCode,
+      correlationId: input.correlationId,
+      createdAt: input.recordedAt,
+      updatedAt: input.recordedAt,
+    });
+    return { kind: "proceed" };
+  }
+
+  async saveClinicAuthoredFormula(
+    input: SaveClinicAuthoredFormulaInput,
+  ): Promise<{ replayed: boolean }> {
+    await this.beforeClinicFormulaCommit?.();
+    const existing = await this.findClinicFormulaReceipt({
+      tenantId: input.release.tenantId,
+      clinicId: input.release.clinicId,
+      actorId: input.actorId,
+      auditId: input.audit.id,
+    });
+    if (existing?.status === "SUCCEEDED") {
+      if (existing.payloadHash !== input.payloadHash) {
+        throw new KnowledgeClinicFormulaIdempotencyConflictError();
+      }
+      return { replayed: true };
+    }
+    const profile = await input.readMedicineType();
+    if (
+      !clinicAllowsAuthoredFormula({
+        configured: Boolean(profile?.configured),
+        medicineType: profile?.medicineType ?? null,
+      })
+    ) {
+      throw new KnowledgeClinicFormulaGuardError(
+        "KNOWLEDGE_CLINIC_FORMULA_NOT_ENABLED",
+        "仅已配置中医或中西医结合的诊所可以录入自有方剂，未配置或西医诊所不得猜测中医。",
+      );
+    }
+    for (const source of input.herbSources) {
+      const herb = this.herbs.find(
+        (row) =>
+          row.id === source.sourceRowId &&
+          row.releaseId === source.sourceReleaseId &&
+          row.tenantId === input.release.tenantId &&
+          row.clinicId === input.release.clinicId,
+      );
+      const release = this.releases.find(
+        (row) =>
+          row.id === source.sourceReleaseId &&
+          row.tenantId === input.release.tenantId &&
+          row.clinicId === input.release.clinicId,
+      );
+      const officialCode = officialHerbIdentityCode(herb?.nedlCode);
+      if (
+        !herb ||
+        !release ||
+        herb.drugType !== "TCM_HERB" ||
+        herb.reviewStatus !== "APPROVED" ||
+        release.status !== "ACTIVE" ||
+        release.reviewStatus !== "APPROVED" ||
+        officialCode !== source.code ||
+        release.versionLabel !== source.sourceVersionLabel
+      ) {
+        throw new KnowledgeClinicFormulaGuardError(
+          "KNOWLEDGE_CLINIC_FORMULA_HERB_NOT_APPROVED",
+          `组成引用了本诊所未发布、未审核或空正式编码的饮片 ${source.code}。`,
+        );
+      }
+    }
+    await this.saveStagedRelease({
+      release: input.release,
+      formulas: [input.formula],
+      audit: input.audit,
+    });
+    this.clinicFormulaReceipts.push({
+      tenantId: input.release.tenantId,
+      clinicId: input.release.clinicId,
+      actorId: input.actorId,
+      auditId: input.audit.id,
+      releaseId: input.release.id,
+      payloadHash: input.payloadHash,
+      status: "SUCCEEDED",
+      formulaCode: input.formula.formulaCode,
+      formulaName: input.formula.formulaName,
+      correlationId: input.audit.correlationId,
+      createdAt: input.audit.recordedAt,
+    });
+    await this.clearClinicFormulaIntent({
+      tenantId: input.release.tenantId,
+      clinicId: input.release.clinicId,
+      actorId: input.actorId,
+      auditId: input.audit.id,
+    });
+    if (this.failNextCommitAck) {
+      this.failNextCommitAck = false;
+      throw new KnowledgeWriteOutcomeUnknownError();
+    }
+    return { replayed: false };
+  }
+
+  async markClinicFormulaOutcomeUnknown(
+    input: RegisterClinicFormulaIntentInput,
+  ): Promise<void> {
+    const intent = await this.findClinicFormulaPendingWrite(input);
+    if (intent && intent.auditId === input.auditId) {
+      intent.status = "OUTCOME_UNKNOWN";
+      intent.updatedAt = input.recordedAt;
+    }
+    if (!(await this.findClinicFormulaReceipt(input))) {
+      this.clinicFormulaReceipts.push({
+        tenantId: input.tenantId,
+        clinicId: input.clinicId,
+        actorId: input.actorId,
+        auditId: input.auditId,
+        releaseId: input.releaseId,
+        payloadHash: input.payloadHash,
+        status: "OUTCOME_UNKNOWN",
+        formulaCode: input.formulaCode,
+        formulaName: input.formulaName,
+        correlationId: input.correlationId,
+        createdAt: input.recordedAt,
+      });
+    }
+  }
+
+  async clearClinicFormulaIntent(scope: {
+    tenantId: string;
+    clinicId: string;
+    actorId: string;
+    auditId: string;
+  }): Promise<void> {
+    const index = this.clinicFormulaIntents.findIndex(
+      (row) =>
+        row.tenantId === scope.tenantId &&
+        row.clinicId === scope.clinicId &&
+        row.actorId === scope.actorId &&
+        row.auditId === scope.auditId,
+    );
+    if (index >= 0) {
+      this.clinicFormulaIntents.splice(index, 1);
+    }
   }
 }

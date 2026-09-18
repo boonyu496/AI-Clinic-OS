@@ -53,6 +53,10 @@ export interface KnowledgeReviewIdentityRow {
   code: string;
   displayName: string;
   reviewStatus?: KnowledgeReviewStatus;
+  id?: string;
+  releaseId?: string;
+  officialCode?: string | null;
+  sourceVersionLabel?: string;
 }
 
 export interface ReviewKnowledgeReleaseCommand {

@@ -488,7 +488,8 @@ describe("PostgresKnowledgeReferenceCatalogRepository", () => {
       sql.every(
         (statement) =>
           statement.includes("review_status") &&
-          statement.includes("AND review_status = $4"),
+          (statement.includes("AND review_status = $4") ||
+            statement.includes("AND d.review_status = $4")),
       ),
     ).toBe(true);
     expect(

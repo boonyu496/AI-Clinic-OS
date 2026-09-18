@@ -217,7 +217,13 @@ export interface KnowledgeTcmFormulaRecord {
   sourceType: "CLASSIC" | "OFFICIAL" | "SCHOOL" | "CLINIC";
   sourceBook: string | null;
   sourceChapter: null;
-  composition: Array<{ herbCode: string; role: string }>;
+  composition: Array<{
+    herbCode: string;
+    role: string;
+    sourceReleaseId?: string;
+    sourceRowId?: string;
+    sourceVersionLabel?: string;
+  }>;
   functions: null;
   indications: null;
   tcmPattern: null;

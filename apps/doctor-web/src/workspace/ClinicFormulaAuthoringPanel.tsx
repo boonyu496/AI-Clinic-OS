@@ -1,20 +1,22 @@
 import { useState } from "react";
 import {
   authorClinicFormula,
+  getClinicFormulaOperation,
+  getClinicFormulaPendingWrite,
   getClinicMedicalProfile,
-  getKnowledgeRelease,
   listClinicFormulaHerbIdentities,
   type ClinicFormulaHerbIdentity,
+  type ClinicFormulaPendingWrite,
   type ClinicMedicalProfileView,
 } from "../api/clinic-api";
 import { errorMessage } from "./ui-helpers";
 import {
   isKnowledgeWriteOutcomeUnknown,
-  knowledgeWriteLanded,
   knowledgeWriteUnknownMessage,
 } from "./knowledge-review-write";
 
 const roles = ["JUN", "CHEN", "ZUO", "SHI"] as const;
+type ClinicFormulaRole = (typeof roles)[number];
 
 function medicineTypeAllowsFormula(
   profile?: ClinicMedicalProfileView,
@@ -23,6 +25,10 @@ function medicineTypeAllowsFormula(
     Boolean(profile?.configured) &&
     (profile?.medicineType === "TCM" || profile?.medicineType === "INTEGRATED")
   );
+}
+
+function herbOptionKey(herb: ClinicFormulaHerbIdentity): string {
+  return `${herb.sourceReleaseId}:${herb.sourceRowId}`;
 }
 
 export function ClinicFormulaAuthoringPanel(props: {
@@ -35,31 +41,65 @@ export function ClinicFormulaAuthoringPanel(props: {
   const [herbs, setHerbs] = useState<ClinicFormulaHerbIdentity[]>();
   const [formulaCode, setFormulaCode] = useState("CLINIC-");
   const [formulaName, setFormulaName] = useState("");
-  const [herbCode, setHerbCode] = useState("");
-  const [role, setRole] = useState<(typeof roles)[number]>("JUN");
+  const [herbKey, setHerbKey] = useState("");
+  const [role, setRole] = useState<ClinicFormulaRole>("JUN");
   const [composition, setComposition] = useState<
-    Array<{ herbCode: string; role: (typeof roles)[number] }>
+    Array<{
+      herbCode: string;
+      role: ClinicFormulaRole;
+      sourceReleaseId: string;
+      sourceRowId: string;
+      sourceVersionLabel: string;
+    }>
   >([]);
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
   const [pending, setPending] = useState<{
     releaseId: string;
     auditId: string;
+    payloadHash: string;
   }>();
-  const [pendingNotSeen, setPendingNotSeen] = useState(false);
+
+  async function restorePending(nextPending: ClinicFormulaPendingWrite | null) {
+    if (!nextPending) return;
+    const keys = {
+      releaseId: nextPending.releaseId,
+      auditId: nextPending.auditId,
+      payloadHash: nextPending.payloadHash,
+    };
+    setPending(keys);
+    props.onLockChange(true);
+    const next = await getClinicFormulaOperation(keys);
+    if (
+      next.receipt.status === "SUCCEEDED" &&
+      next.receipt.auditId === keys.auditId &&
+      next.receipt.releaseId === keys.releaseId &&
+      next.receipt.payloadHash === keys.payloadHash
+    ) {
+      setPending(undefined);
+      props.onLockChange(false);
+      setError(undefined);
+      return;
+    }
+    setError(
+      `操作 ID ${keys.auditId} 仍未核实。请按原键核对，不要换新操作 ID，也不要凭未见批次解锁。手工病历和开方仍可用。`,
+    );
+  }
 
   async function loadForm() {
     setBusy(true);
     try {
-      const [nextProfile, nextHerbs] = await Promise.all([
+      const [nextProfile, nextHerbs, nextPending] = await Promise.all([
         getClinicMedicalProfile(),
         listClinicFormulaHerbIdentities(),
+        getClinicFormulaPendingWrite(),
       ]);
       setProfile(nextProfile);
       setHerbs(nextHerbs);
-      setHerbCode(nextHerbs[0]?.code ?? "");
+      setHerbKey(nextHerbs[0] ? herbOptionKey(nextHerbs[0]) : "");
       setError(undefined);
       setOpen(true);
+      await restorePending(nextPending);
     } catch (requestError) {
       setError(errorMessage(requestError));
     } finally {
@@ -86,10 +126,17 @@ export function ClinicFormulaAuthoringPanel(props: {
       await props.onCreated();
     } catch (requestError) {
       if (isKnowledgeWriteOutcomeUnknown(requestError)) {
-        setPending({ releaseId, auditId });
-        setPendingNotSeen(false);
+        const serverPending = await getClinicFormulaPendingWrite().catch(
+          () => null,
+        );
+        const nextPending = {
+          releaseId: serverPending?.releaseId || releaseId,
+          auditId: serverPending?.auditId || auditId,
+          payloadHash: serverPending?.payloadHash || "",
+        };
+        setPending(nextPending);
         props.onLockChange(true);
-        setError(knowledgeWriteUnknownMessage(auditId));
+        setError(knowledgeWriteUnknownMessage(nextPending.auditId));
       } else {
         setError(errorMessage(requestError));
       }
@@ -102,45 +149,27 @@ export function ClinicFormulaAuthoringPanel(props: {
     if (!pending) return;
     setBusy(true);
     try {
-      const next = await getKnowledgeRelease(pending.releaseId);
+      const next = await getClinicFormulaOperation(pending);
       if (
-        knowledgeWriteLanded(
-          {
-            action: "AUTHOR",
-            releaseId: pending.releaseId,
-            auditId: pending.auditId,
-          },
-          next.release,
-        )
+        next.receipt.status === "SUCCEEDED" &&
+        next.receipt.auditId === pending.auditId &&
+        next.receipt.releaseId === pending.releaseId &&
+        next.receipt.payloadHash === pending.payloadHash
       ) {
         setPending(undefined);
-        setPendingNotSeen(false);
         props.onLockChange(false);
         setError(undefined);
         await props.onCreated();
-      } else {
-        setPendingNotSeen(true);
-        setError(
-          `未见操作 ID ${pending.auditId} 的提交结果。可核对后确认未见提交，不要换新操作 ID。`,
-        );
+        return;
       }
+      setError(
+        `操作 ID ${pending.auditId} 仍未核实。请按原键核对，不要换新操作 ID，也不要凭未见批次解锁。手工病历和开方仍可用。`,
+      );
     } catch (requestError) {
-      setPendingNotSeen(true);
       setError(errorMessage(requestError));
     } finally {
       setBusy(false);
     }
-  }
-
-  function acknowledgeUnsubmitted() {
-    if (!pending || !pendingNotSeen) return;
-    const auditId = pending.auditId;
-    setPending(undefined);
-    setPendingNotSeen(false);
-    props.onLockChange(false);
-    setError(
-      `已确认未见操作 ID ${auditId} 的提交，可以开始新的录入。请自行留存该 ID 备查。`,
-    );
   }
 
   if (!open) {
@@ -159,6 +188,7 @@ export function ClinicFormulaAuthoringPanel(props: {
   }
 
   const allowed = medicineTypeAllowsFormula(profile);
+  const selectedHerb = herbs?.find((herb) => herbOptionKey(herb) === herbKey);
 
   return (
     <section aria-label="诊所自有方剂">
@@ -167,25 +197,16 @@ export function ClinicFormulaAuthoringPanel(props: {
       {error ? <p role="alert">{error}</p> : null}
       {pending ? (
         <p>
+          <span>
+            原操作 ID {pending.auditId}。写闸保持关闭，直到服务端回执核实成功。
+          </span>{" "}
           <button
             type="button"
             onClick={() => void reconcilePending()}
             disabled={busy}
           >
-            核对批次状态
+            核对操作回执
           </button>
-          {pendingNotSeen ? (
-            <>
-              {" "}
-              <button
-                type="button"
-                onClick={acknowledgeUnsubmitted}
-                disabled={busy}
-              >
-                确认未见提交后再操作
-              </button>
-            </>
-          ) : null}
         </p>
       ) : null}
       {!allowed ? (
@@ -195,7 +216,7 @@ export function ClinicFormulaAuthoringPanel(props: {
       ) : null}
       {allowed && herbs?.length === 0 ? (
         <p role="status">
-          本诊所还没有已审核发布的饮片参考，无法组成经验方。请先完成饮片批次审核，或继续手工开方。
+          本诊所还没有已审核发布且带正式编码的饮片参考，无法组成经验方。请先完成饮片批次审核，或继续手工开方。
         </p>
       ) : null}
       {allowed && herbs && herbs.length > 0 ? (
@@ -224,13 +245,14 @@ export function ClinicFormulaAuthoringPanel(props: {
             <label>
               饮片
               <select
-                value={herbCode}
-                onChange={(event) => setHerbCode(event.target.value)}
+                value={herbKey}
+                onChange={(event) => setHerbKey(event.target.value)}
                 disabled={busy || Boolean(pending) || props.locked}
               >
                 {herbs.map((herb) => (
-                  <option key={herb.code} value={herb.code}>
+                  <option key={herbOptionKey(herb)} value={herbOptionKey(herb)}>
                     {herb.code} · {herb.displayName}
+                    {herb.ambiguousCode ? ` · ${herb.sourceVersionLabel}` : ""}
                   </option>
                 ))}
               </select>
@@ -240,24 +262,42 @@ export function ClinicFormulaAuthoringPanel(props: {
               <select
                 value={role}
                 onChange={(event) =>
-                  setRole(event.target.value as (typeof roles)[number])
+                  setRole(event.target.value as ClinicFormulaRole)
                 }
                 disabled={busy || Boolean(pending) || props.locked}
               >
-                <option value="JUN">君 JUN</option>
-                <option value="CHEN">臣 CHEN</option>
-                <option value="ZUO">佐 ZUO</option>
-                <option value="SHI">使 SHI</option>
+                {roles.map((item) => (
+                  <option key={item} value={item}>
+                    {item === "JUN"
+                      ? "君 JUN"
+                      : item === "CHEN"
+                        ? "臣 CHEN"
+                        : item === "ZUO"
+                          ? "佐 ZUO"
+                          : "使 SHI"}
+                  </option>
+                ))}
               </select>
             </label>{" "}
             <button
               type="button"
               onClick={() => {
-                if (!herbCode) return;
+                if (!selectedHerb) return;
                 setComposition((current) =>
-                  current.some((part) => part.herbCode === herbCode)
+                  current.some(
+                    (part) => part.sourceRowId === selectedHerb.sourceRowId,
+                  )
                     ? current
-                    : [...current, { herbCode, role }],
+                    : [
+                        ...current,
+                        {
+                          herbCode: selectedHerb.code,
+                          role,
+                          sourceReleaseId: selectedHerb.sourceReleaseId,
+                          sourceRowId: selectedHerb.sourceRowId,
+                          sourceVersionLabel: selectedHerb.sourceVersionLabel,
+                        },
+                      ],
                 );
               }}
               disabled={busy || Boolean(pending) || props.locked}
@@ -267,7 +307,7 @@ export function ClinicFormulaAuthoringPanel(props: {
           </p>
           <ul>
             {composition.map((part) => (
-              <li key={part.herbCode}>
+              <li key={part.sourceRowId}>
                 {part.herbCode} · {part.role}
               </li>
             ))}

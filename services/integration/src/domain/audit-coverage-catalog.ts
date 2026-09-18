@@ -191,6 +191,7 @@ export const AUDIT_COVERAGE_CATALOG: readonly AuditCoverageEntry[] = [
       "services/integration/src/domain/knowledge-clinic-formula-entry.ts",
       "services/integration/src/routes/knowledge-clinic-formulas.ts",
       "services/integration/migrations/0055_knowledge_clinic_formula_author_audit.sql",
+      "services/integration/migrations/0056_knowledge_clinic_formula_operation.sql",
     ],
     failClosedEvidence:
       "services/integration/src/routes/knowledge-clinic-formulas.test.ts",

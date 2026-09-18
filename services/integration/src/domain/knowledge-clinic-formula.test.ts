@@ -1,8 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { stageClinicAuthoredFormula } from "./knowledge-clinic-formula.js";
+import {
+  ambiguousHerbCodes,
+  officialHerbIdentityCode,
+  stageClinicAuthoredFormula,
+} from "./knowledge-clinic-formula.js";
 
 const RELEASE_ID = "aaaaaaaa-1111-4111-8111-111111111111";
 const AUDIT_ID = "bbbbbbbb-2222-4222-8222-222222222222";
+const HERB_RELEASE_ID = "cccccccc-3333-4333-8333-333333333333";
+const HERB_ROW_ID = "dddddddd-4444-4444-8444-444444444444";
+
+const approvedHerb = {
+  code: "HERB-001",
+  displayName: "合成示范饮片",
+  sourceReleaseId: HERB_RELEASE_ID,
+  sourceRowId: HERB_ROW_ID,
+  sourceVersionLabel: "wp22-v1",
+};
 
 function command(
   overrides: Partial<Parameters<typeof stageClinicAuthoredFormula>[0]> = {},
@@ -18,10 +32,18 @@ function command(
     authoredAt: "2026-09-18T05:40:00.000Z",
     formulaCode: "CLINIC-COLD",
     formulaName: "本诊所感冒方",
-    composition: [{ herbCode: "HERB-001", role: "JUN" as const }],
+    composition: [
+      {
+        herbCode: "HERB-001",
+        role: "JUN" as const,
+        sourceReleaseId: HERB_RELEASE_ID,
+        sourceRowId: HERB_ROW_ID,
+        sourceVersionLabel: "wp22-v1",
+      },
+    ],
     medicineType: "TCM" as const,
     clinicConfigured: true,
-    approvedHerbCodes: ["HERB-001"],
+    approvedHerbIdentities: [approvedHerb],
     existingReleases: [],
     ...overrides,
   };
@@ -41,6 +63,11 @@ describe("stageClinicAuthoredFormula", () => {
     expect(result.formula.reviewStatus).toBe("DRAFT");
     expect(result.formula.functions).toBeNull();
     expect(result.formula.indications).toBeNull();
+    expect(result.formula.composition[0]).toMatchObject({
+      herbCode: "HERB-001",
+      sourceReleaseId: HERB_RELEASE_ID,
+      sourceRowId: HERB_ROW_ID,
+    });
     expect(result.audit.eventType).toBe("KNOWLEDGE_CLINIC_FORMULA_AUTHORED");
   });
 
@@ -62,7 +89,7 @@ describe("stageClinicAuthoredFormula", () => {
 
   it("rejects composition herbs that are not clinic-approved", () => {
     const result = stageClinicAuthoredFormula(
-      command({ approvedHerbCodes: [] }),
+      command({ approvedHerbIdentities: [] }),
     );
     expect(result.ok).toBe(false);
     if (result.ok) return;
@@ -72,11 +99,61 @@ describe("stageClinicAuthoredFormula", () => {
     );
   });
 
+  it("rejects empty official codes and ambiguous same-code identities", () => {
+    expect(officialHerbIdentityCode(null)).toBeNull();
+    expect(officialHerbIdentityCode("  ")).toBeNull();
+    const emptyCode = stageClinicAuthoredFormula(
+      command({
+        composition: [
+          {
+            herbCode: "   ",
+            role: "JUN",
+            sourceReleaseId: HERB_RELEASE_ID,
+            sourceRowId: HERB_ROW_ID,
+            sourceVersionLabel: "wp22-v1",
+          },
+        ],
+      }),
+    );
+    expect(emptyCode.ok).toBe(false);
+    if (emptyCode.ok) return;
+    expect(emptyCode.code).toBe("KNOWLEDGE_ROW_INVALID");
+
+    const second = {
+      ...approvedHerb,
+      displayName: "另一味合成饮片",
+      sourceReleaseId: "eeeeeeee-5555-4555-8555-555555555555",
+      sourceRowId: "ffffffff-6666-4666-8666-666666666666",
+      sourceVersionLabel: "other-v1",
+    };
+    expect([...ambiguousHerbCodes([approvedHerb, second])]).toEqual([
+      "HERB-001",
+    ]);
+    const ambiguous = stageClinicAuthoredFormula(
+      command({
+        approvedHerbIdentities: [approvedHerb, second],
+        composition: [
+          {
+            herbCode: "HERB-001",
+            role: "JUN",
+            sourceReleaseId: approvedHerb.sourceReleaseId,
+            sourceRowId: approvedHerb.sourceRowId,
+            sourceVersionLabel: approvedHerb.sourceVersionLabel,
+          },
+        ],
+      }),
+    );
+    expect(ambiguous.ok).toBe(false);
+    if (ambiguous.ok) return;
+    expect(ambiguous.code).toBe("KNOWLEDGE_AMBIGUOUS_IDENTITY");
+  });
+
   it("rejects a duplicate staged or active dataset for the same formula code", () => {
     const result = stageClinicAuthoredFormula(
       command({
         existingReleases: [
           {
+            id: "99999999-9999-4999-8999-999999999999",
             tenantId: "ten_a",
             clinicId: "cli_a",
             datasetId: "clinic.formula.CLINIC-COLD",
@@ -89,5 +166,23 @@ describe("stageClinicAuthoredFormula", () => {
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(result.code).toBe("KNOWLEDGE_ACTIVE_DATASET_CONFLICT");
+  });
+
+  it("does not treat the original release as a dataset conflict", () => {
+    const result = stageClinicAuthoredFormula(
+      command({
+        existingReleases: [
+          {
+            id: RELEASE_ID,
+            tenantId: "ten_a",
+            clinicId: "cli_a",
+            datasetId: "clinic.formula.CLINIC-COLD",
+            status: "STAGED",
+            contentSha256: "c".repeat(64),
+          },
+        ],
+      }),
+    );
+    expect(result.ok).toBe(true);
   });
 });
