@@ -64,6 +64,7 @@ export const authorizationActionIds = {
   KNOWLEDGE_RELEASE_READ: "KNOWLEDGE_RELEASE_READ",
   KNOWLEDGE_RELEASE_REVIEW: "KNOWLEDGE_RELEASE_REVIEW",
   KNOWLEDGE_RELEASE_PUBLISH: "KNOWLEDGE_RELEASE_PUBLISH",
+  KNOWLEDGE_CLINIC_FORMULA_AUTHOR: "KNOWLEDGE_CLINIC_FORMULA_AUTHOR",
   KNOWLEDGE_RETRIEVAL_READ: "KNOWLEDGE_RETRIEVAL_READ",
   KNOWLEDGE_RETRIEVAL_INDEX: "KNOWLEDGE_RETRIEVAL_INDEX",
   DRUG_CATALOG_READ: "DRUG_CATALOG_READ",
@@ -387,6 +388,11 @@ export const authorizationActionCatalog: Record<
     requiredQualification: "PHYSICIAN",
   },
   [authorizationActionIds.KNOWLEDGE_RELEASE_PUBLISH]: {
+    resourceKind: "KNOWLEDGE_REFERENCE",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
+  },
+  [authorizationActionIds.KNOWLEDGE_CLINIC_FORMULA_AUTHOR]: {
     resourceKind: "KNOWLEDGE_REFERENCE",
     allowedRoles: ["DOCTOR"],
     requiredQualification: "PHYSICIAN",

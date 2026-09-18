@@ -12,6 +12,16 @@ export type KnowledgeReviewStatus = "DRAFT" | "APPROVED" | "REJECTED";
 export type KnowledgeReleaseLifecycleStatus =
   "STAGED" | "ACTIVE" | "SUPERSEDED" | "REVOKED";
 
+export function isClinicAuthoredFirstParty(release: {
+  sourceKind: string;
+  licenseKind: string;
+}): boolean {
+  return (
+    release.sourceKind === "INTERNAL" &&
+    release.licenseKind === "FIRST_PARTY_CLINIC_AUTHORED"
+  );
+}
+
 export type KnowledgeReviewFailureCode =
   | KnowledgeWesternIngestionFailureCode
   | "KNOWLEDGE_ACTIVE_DATASET_CONFLICT"
@@ -43,6 +53,10 @@ export interface KnowledgeReviewIdentityRow {
   code: string;
   displayName: string;
   reviewStatus?: KnowledgeReviewStatus;
+  id?: string;
+  releaseId?: string;
+  officialCode?: string | null;
+  sourceVersionLabel?: string;
 }
 
 export interface ReviewKnowledgeReleaseCommand {
@@ -169,7 +183,10 @@ export function reviewKnowledgeRelease(
       "知识审核不得处理患者记录。",
     );
   }
-  if (command.actorId === command.release.importedBy) {
+  if (
+    command.actorId === command.release.importedBy &&
+    !isClinicAuthoredFirstParty(command.release)
+  ) {
     return failed(
       failBase,
       "KNOWLEDGE_REVIEW_NOT_AUTHORIZED",
@@ -262,7 +279,10 @@ export function publishKnowledgeRelease(
       "不得发布其他租户或诊所的知识批次。",
     );
   }
-  if (command.actorId === command.release.importedBy) {
+  if (
+    command.actorId === command.release.importedBy &&
+    !isClinicAuthoredFirstParty(command.release)
+  ) {
     return failed(
       failBase,
       "KNOWLEDGE_ACTIVATION_NOT_AUTHORIZED",
@@ -273,7 +293,7 @@ export function publishKnowledgeRelease(
     return failed(
       failBase,
       "KNOWLEDGE_ACTIVATION_NOT_AUTHORIZED",
-      "发布前必须先由另一位诊所医生审核为 APPROVED，不得从 DRAFT 直接发布。",
+      "发布前必须先审核为 APPROVED，不得从 DRAFT 直接发布。",
     );
   }
   if (command.release.status !== "STAGED") {

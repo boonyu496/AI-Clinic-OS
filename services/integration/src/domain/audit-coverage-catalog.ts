@@ -184,6 +184,34 @@ export const AUDIT_COVERAGE_CATALOG: readonly AuditCoverageEntry[] = [
   },
   {
     family: "KNOWLEDGE",
+    event: "KNOWLEDGE_CLINIC_FORMULA_AUTHORED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/domain/knowledge-clinic-formula.ts",
+      "services/integration/src/domain/knowledge-clinic-formula-entry.ts",
+      "services/integration/src/routes/knowledge-clinic-formulas.ts",
+      "services/integration/migrations/0055_knowledge_clinic_formula_author_audit.sql",
+      "services/integration/migrations/0056_knowledge_clinic_formula_operation.sql",
+      "services/integration/migrations/0057_knowledge_clinic_formula_catalog_lock.sql",
+    ],
+    failClosedEvidence:
+      "services/integration/src/routes/knowledge-clinic-formulas.test.ts",
+  },
+  {
+    family: "KNOWLEDGE",
+    event: "KNOWLEDGE_CLINIC_FORMULA_RECONCILED",
+    status: "IMPLEMENTED",
+    sourceFiles: [
+      "services/integration/src/domain/knowledge-clinic-formula.ts",
+      "services/integration/src/database/knowledge-reference-catalog-repository.ts",
+      "services/integration/src/routes/knowledge-clinic-formulas.ts",
+      "services/integration/migrations/0057_knowledge_clinic_formula_catalog_lock.sql",
+    ],
+    failClosedEvidence:
+      "services/integration/src/routes/knowledge-clinic-formulas.test.ts",
+  },
+  {
+    family: "KNOWLEDGE",
     event: "KNOWLEDGE_RETRIEVAL_VIEWED",
     status: "GAP_DOCUMENTED",
     sourceFiles: ["services/integration/src/routes/knowledge-retrieval.ts"],

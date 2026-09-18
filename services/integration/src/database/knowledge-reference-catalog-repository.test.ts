@@ -287,21 +287,28 @@ describe("PostgresKnowledgeReferenceCatalogRepository", () => {
     expect(query.mock.calls[0]?.[1]).toEqual(["ten_a", "cli_a"]);
     expect(query.mock.calls[1]?.[0]).toBe(listKnowledgeDrugsSql);
     expect(query.mock.calls[1]?.[1]).toEqual(["ten_a", "cli_a", "rel-1"]);
-    expect(query.mock.calls[2]?.[0]).toBe(insertKnowledgeReleaseSql);
-    expect(query.mock.calls[2]?.[1]?.slice(0, 3)).toEqual([
+    expect(String(query.mock.calls[2]?.[0])).toContain(
+      "knowledge_clinic_catalog_lock",
+    );
+    expect(query.mock.calls[2]?.[1]).toEqual(["ten_a", "cli_a"]);
+    expect(String(query.mock.calls[3]?.[0])).toContain(
+      "knowledge_clinic_catalog_lock",
+    );
+    expect(query.mock.calls[4]?.[0]).toBe(insertKnowledgeReleaseSql);
+    expect(query.mock.calls[4]?.[1]?.slice(0, 3)).toEqual([
       "rel-1",
       "ten_a",
       "cli_a",
     ]);
-    expect(query.mock.calls[2]?.[1]).toContain("STAGED");
-    expect(query.mock.calls[2]?.[1]).toContain("DRAFT");
-    expect(query.mock.calls[3]?.[0]).toBe(insertKnowledgeDrugSql);
-    expect(query.mock.calls[3]?.[1]?.slice(2, 5)).toEqual([
+    expect(query.mock.calls[4]?.[1]).toContain("STAGED");
+    expect(query.mock.calls[4]?.[1]).toContain("DRAFT");
+    expect(query.mock.calls[5]?.[0]).toBe(insertKnowledgeDrugSql);
+    expect(query.mock.calls[5]?.[1]?.slice(2, 5)).toEqual([
       "ten_a",
       "cli_a",
       "WESTERN",
     ]);
-    expect(query.mock.calls[4]?.[0]).toBe(insertKnowledgeAuditSql);
+    expect(query.mock.calls[6]?.[0]).toBe(insertKnowledgeAuditSql);
     expect(insertKnowledgeReleaseSql).toContain("tenant_id");
     expect(insertKnowledgeReleaseSql).toContain("clinic_id");
   });
@@ -488,7 +495,8 @@ describe("PostgresKnowledgeReferenceCatalogRepository", () => {
       sql.every(
         (statement) =>
           statement.includes("review_status") &&
-          statement.includes("AND review_status = $4"),
+          (statement.includes("AND review_status = $4") ||
+            statement.includes("AND d.review_status = $4")),
       ),
     ).toBe(true);
     expect(

@@ -49,6 +49,7 @@
 | [ADR-034](./ADR-034-REMOTE-H5-CLINICAL-SCRIBE-CAPTURE.md) | Remote H5 Clinical Scribe Capture | ACI-0226、SCRIBE-01 | `Accepted for implementation; independent review still required` | 项目所有者；候选须 exact SHA 独立复核与 Android Edge 真机验收 |
 | [ADR-035](./ADR-035-L4-MEDICATION-CANDIDATES.md) | L4 Medication Candidates | `docs/07-*`、ADR-011、ADR-028、Knowledge Phase 1 | `Accepted — software slice only (ACI-0232/0233)` | 项目所有者接受软件切片；中药包未会签、不得标生产就绪 |
 | [ADR-036](./ADR-036-CLINIC-MEDICAL-PROFILE.md) | Clinic Medical Type Profile | ADR-002、ADR-035、`docs/implementation_plan.md` §8、ACI-0234 | `Accepted — WP-4.1 software slice only` | 项目所有者（已通过 Phase 4 执行指令）；候选须其他 AI 独立复核 |
+| [ADR-037](./ADR-037-CLINIC-AUTHORED-FORMULA.md) | Clinic-authored Formula | ADR-036、ACI-0230、`docs/implementation_plan.md` §9、ACI-0235 | `Accepted — WP-4.2 formula software slice only` | 项目所有者（已通过 继续执行4.2 指令）；候选须其他 AI 独立复核 |
 
 ## Acceptance Protocol
 

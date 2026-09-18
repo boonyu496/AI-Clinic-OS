@@ -3293,6 +3293,157 @@ export async function publishKnowledgeRelease(
   return response.data.release;
 }
 
+export interface ClinicFormulaHerbIdentity {
+  kind: "herb";
+  code: string;
+  displayName: string;
+  sourceReleaseId: string;
+  sourceRowId: string;
+  sourceVersionLabel: string;
+  ambiguousCode?: boolean;
+  reviewStatus?: string;
+}
+
+export interface ClinicFormulaPendingWrite {
+  status: "IN_PROGRESS" | "OUTCOME_UNKNOWN" | "SUCCEEDED";
+  auditId: string;
+  releaseId: string;
+  payloadHash: string;
+  actorId: string;
+  formulaCode: string;
+  createdAt: string;
+}
+
+export interface ClinicFormulaReceiptSummary {
+  auditId: string;
+  releaseId: string;
+  payloadHash: string;
+  status: "SUCCEEDED" | "OUTCOME_UNKNOWN" | "CONFIRMED_ABSENT";
+  formulaCode?: string;
+  createdAt?: string;
+  actorId?: string;
+}
+
+export interface ClinicFormulaWriteGateView {
+  pendingWrite: ClinicFormulaPendingWrite | null;
+  isOwn: boolean;
+  ownLatestReceipt: ClinicFormulaReceiptSummary | null;
+}
+
+export interface ClinicFormulaOperationView {
+  receipt: ClinicFormulaReceiptSummary;
+  pendingWrite: ClinicFormulaPendingWrite | null;
+  isOwn?: boolean;
+}
+
+export interface ClinicAuthoredFormulaView {
+  release: KnowledgeReleaseSummary;
+  formula: {
+    formulaCode: string;
+    formulaName: string;
+    composition: Array<{
+      herbCode: string;
+      role: string;
+      sourceReleaseId?: string;
+      sourceRowId?: string;
+      sourceVersionLabel?: string;
+    }>;
+    sourceType: "CLINIC";
+    reviewStatus: string;
+  };
+  replayed?: boolean;
+  isPatientRecord: false;
+  isL4: false;
+}
+
+export async function listClinicFormulaHerbIdentities(): Promise<
+  ClinicFormulaHerbIdentity[]
+> {
+  const response = await apiRequest<{
+    data: {
+      herbs: ClinicFormulaHerbIdentity[];
+      isPatientRecord: false;
+      isL4: false;
+    };
+  }>("/v1/knowledge/clinic-formulas/herb-identities");
+  return response.data.herbs;
+}
+
+export async function getClinicFormulaPendingWrite(): Promise<ClinicFormulaWriteGateView> {
+  const response = await apiRequest<{
+    data: ClinicFormulaWriteGateView & {
+      isPatientRecord: false;
+      isL4: false;
+    };
+  }>("/v1/knowledge/clinic-formulas/pending-write");
+  return {
+    pendingWrite: response.data.pendingWrite ?? null,
+    isOwn: Boolean(response.data.isOwn),
+    ownLatestReceipt: response.data.ownLatestReceipt ?? null,
+  };
+}
+
+export async function getClinicFormulaOperation(input: {
+  auditId: string;
+  releaseId: string;
+  payloadHash: string;
+}): Promise<ClinicFormulaOperationView> {
+  const params = new URLSearchParams({
+    releaseId: input.releaseId,
+    payloadHash: input.payloadHash,
+  });
+  const response = await apiRequest<{ data: ClinicFormulaOperationView }>(
+    `/v1/knowledge/clinic-formulas/operations/${encodeURIComponent(input.auditId)}?${params.toString()}`,
+  );
+  return response.data;
+}
+
+export async function reconcileClinicFormulaAbsent(input: {
+  auditId: string;
+  releaseId: string;
+  payloadHash: string;
+}): Promise<ClinicFormulaOperationView> {
+  const response = await apiRequest<{ data: ClinicFormulaOperationView }>(
+    `/v1/knowledge/clinic-formulas/operations/${encodeURIComponent(input.auditId)}/reconcile`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        releaseId: input.releaseId,
+        payloadHash: input.payloadHash,
+      }),
+    },
+  );
+  return response.data;
+}
+
+export async function authorClinicFormula(input: {
+  releaseId: string;
+  auditId: string;
+  formulaCode: string;
+  formulaName: string;
+  composition: Array<{
+    herbCode: string;
+    role: "JUN" | "CHEN" | "ZUO" | "SHI";
+    sourceReleaseId: string;
+    sourceRowId: string;
+    sourceVersionLabel: string;
+  }>;
+}): Promise<ClinicAuthoredFormulaView> {
+  const response = await apiRequest<{ data: ClinicAuthoredFormulaView }>(
+    "/v1/knowledge/clinic-formulas",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": input.auditId,
+      },
+      body: JSON.stringify(input),
+    },
+  );
+  return response.data;
+}
+
 export interface KnowledgeEvidencePackItem {
   evidenceId: string;
   chunkId: string;

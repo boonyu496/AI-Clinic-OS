@@ -99,6 +99,33 @@ describe("reviewKnowledgeRelease", () => {
     expect(result.audit.eventType).toBe("KNOWLEDGE_RELEASE_REVIEW_FAILED");
   });
 
+  it("lets the clinic-authored author review as a second explicit action", () => {
+    const result = reviewKnowledgeRelease({
+      release: {
+        ...stagedDraft(),
+        datasetId: "clinic.formula.CLINIC-COLD",
+        sourceKind: "INTERNAL",
+        licenseKind: "FIRST_PARTY_CLINIC_AUTHORED",
+        importedBy: "doctor-1",
+      },
+      identityRows: [
+        { kind: "formula", code: "CLINIC-COLD", displayName: "本诊所感冒方" },
+      ],
+      tenantId: "ten_a",
+      clinicId: "cli_a",
+      actorId: "doctor-1",
+      actorRole: "DOCTOR",
+      correlationId: "corr-wp42",
+      auditId: AUDIT_ID,
+      reviewedAt: "2026-09-18T05:44:00.000Z",
+      decision: "APPROVE",
+    });
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.release.reviewStatus).toBe("APPROVED");
+    expect(result.release.status).toBe("STAGED");
+  });
+
   it("refuses to review another clinic's release", () => {
     const result = reviewKnowledgeRelease({
       release: stagedDraft(),
@@ -162,5 +189,49 @@ describe("publishKnowledgeRelease", () => {
     if (result.ok) return;
     expect(result.code).toBe("KNOWLEDGE_ACTIVATION_NOT_AUTHORIZED");
     expect(result.audit.eventType).toBe("KNOWLEDGE_RELEASE_ACTIVATE_FAILED");
+  });
+
+  it("lets a clinic-authored author publish only after a separate APPROVE", () => {
+    const authored = {
+      ...stagedDraft(),
+      datasetId: "clinic.formula.CLINIC-COLD",
+      sourceKind: "INTERNAL",
+      licenseKind: "FIRST_PARTY_CLINIC_AUTHORED",
+      importedBy: "doctor-1",
+    };
+    const skipped = publishKnowledgeRelease({
+      release: authored,
+      tenantId: "ten_a",
+      clinicId: "cli_a",
+      actorId: "doctor-1",
+      actorRole: "DOCTOR",
+      correlationId: "corr-wp42",
+      auditId: AUDIT_ID,
+      publishedAt: "2026-09-18T05:45:00.000Z",
+      existingActive: [],
+    });
+    expect(skipped.ok).toBe(false);
+    if (skipped.ok) return;
+    expect(skipped.code).toBe("KNOWLEDGE_ACTIVATION_NOT_AUTHORIZED");
+
+    const published = publishKnowledgeRelease({
+      release: {
+        ...authored,
+        reviewStatus: "APPROVED",
+        reviewedBy: "doctor-1",
+        reviewedAt: "2026-09-18T05:44:00.000Z",
+      },
+      tenantId: "ten_a",
+      clinicId: "cli_a",
+      actorId: "doctor-1",
+      actorRole: "DOCTOR",
+      correlationId: "corr-wp42",
+      auditId: AUDIT_ID,
+      publishedAt: "2026-09-18T05:45:00.000Z",
+      existingActive: [],
+    });
+    expect(published.ok).toBe(true);
+    if (!published.ok) return;
+    expect(published.release.status).toBe("ACTIVE");
   });
 });

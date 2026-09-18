@@ -1,0 +1,152 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0235a031-1809-4a35-a235-180913320000",
+  "work_item_id": "ACI-0235",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "0235a031-1809-4a35-a235-180913320001",
+  "causation_id": "0235a031-1809-4a35-a235-180913320002",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0235-owner-execution-authorization.json",
+        "integrity_sha256": "0805bad72a5be6bd37c5184c920455271fe0f925a33f3993d5d0a409193f852e",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者 2026-09-18 指令继续执行4.2；仅授权隔离 WP-4.2 诊所自有方剂录入软件切片。不是药品信息修正、不是诊所级安全规则扩展/会签、不合入、不 push、不 deploy。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0805bad72a5be6bd37c5184c920455271fe0f925a33f3993d5d0a409193f852e"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0235-owner-execution-authorization.json",
+      "integrity_sha256": "0805bad72a5be6bd37c5184c920455271fe0f925a33f3993d5d0a409193f852e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0235-owner-execution-authorization.json",
+      "integrity_sha256": "0805bad72a5be6bd37c5184c920455271fe0f925a33f3993d5d0a409193f852e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/implementation_plan.md",
+      "integrity_sha256": "5d324fd682083b528f0140dd941adb8bd9d5cbed7b8f39ae4b9748f804ddb8d5",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/06-KNOWLEDGE-ARCHITECTURE.md",
+      "integrity_sha256": "23fb21197190d57f1353c3a79181abf1995b32cddccf2bf17732c54110e96671",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "ac1bddf74393bc47cf1d63410f9deb4ca99e84d20463bea7a727699072065157",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "MANUAL_WORKFLOW",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0235-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "按 docs/implementation_plan.md Phase 4 工作包 4.2 与 ADR-037，在隔离候选上实现诊所自有方剂录入软件切片：同范围医师提交 FIRST_PARTY_CLINIC_AUTHORED + INTERNAL 的 DRAFT/STAGED 方剂；组成必须引用本诊所已发布 APPROVED 饮片编码；西医与未配置诊所失败关闭；复用既有审核/发布，诊所自撰允许同一医师两次显式动作。不签方，不改药品信息，不会签安全规则包。",
+  "non_goals": [
+    "不实施药品信息补充/修正界面",
+    "不实施诊所级安全规则扩展或会签",
+    "不 merge、不 push、不 deploy",
+    "不把未会签 clinic.p0.tcm-core 标为 productionPinned",
+    "不授权 clinic.p0.cross-check",
+    "不新建针灸第二套临床表",
+    "不由实施者最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/README.md",
+    "docs/implementation_plan.md",
+    "docs/adr/ADR-INDEX.md",
+    "docs/adr/ADR-037-CLINIC-AUTHORED-FORMULA.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "apps/doctor-web/src/**",
+    "services/integration/src/**",
+    "services/integration/migrations/**"
+  ],
+  "forbidden_actions": [
+    "禁止把未会签 clinic.p0.tcm-core 钉扎为生产规则包",
+    "禁止授权或假装启用 clinic.p0.cross-check",
+    "禁止写入古籍全文或版权说明书正文",
+    "禁止用 UI 隐藏代替服务端授权",
+    "禁止创建 MedicationRequest、签方、收费或发药",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://docs/implementation_plan.md",
+      "integrity_sha256": "5d324fd682083b528f0140dd941adb8bd9d5cbed7b8f39ae4b9748f804ddb8d5",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/06-KNOWLEDGE-ARCHITECTURE.md",
+      "integrity_sha256": "23fb21197190d57f1353c3a79181abf1995b32cddccf2bf17732c54110e96671",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "ac1bddf74393bc47cf1d63410f9deb4ca99e84d20463bea7a727699072065157",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "隔离候选新 exact SHA",
+    "ADR-037 诊所自有方剂软件切片",
+    "POST 诊所自有方剂 DRAFT/STAGED 与审计失败关闭",
+    "西医/未配置诊所服务端拒绝",
+    "组成饮片必须是本诊所已发布 APPROVED 编码",
+    "医生端录入界面与既有审核/发布复用"
+  ],
+  "acceptance_criteria": [
+    "仅 TCM 或 INTEGRATED 已配置诊所可录入自有方剂",
+    "组成必须引用本诊所 ACTIVE+APPROVED 饮片编码，缺失失败关闭",
+    "入库保持 DRAFT+STAGED，不得直接 ACTIVE 或签方",
+    "第三方导入者仍不得自审；诊所自撰允许同一医师两次显式审核与发布",
+    "审计失败不保存；COMMIT 不明不得宣称未保存",
+    "证据上限 TESTED，不是 INTEGRATION-VERIFIED/E2E/PRODUCTION-READY"
+  ],
+  "fallback": "知识录入失败时保持手工病历、手工开方、签方、收费和发药可用。",
+  "integrity_sha256": "a732bc050663bf9fa4f7cacf36c3a06d0c1b4382d14ba86eed75ed56a2aa9a24"
+}

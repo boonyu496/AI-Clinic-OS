@@ -18,7 +18,24 @@ import type {
   KnowledgeReviewReleaseRecord,
   KnowledgeReviewStatus,
 } from "../domain/knowledge-review.js";
-import type { KnowledgeReferenceCatalogRepository } from "../ports/knowledge-reference-catalog-repository.js";
+import {
+  ambiguousHerbCodes,
+  clinicAllowsAuthoredFormula,
+  clinicFormulaOperationKeyEquals,
+  clinicFormulaReceiptAsPendingWrite,
+  KnowledgeClinicFormulaGuardError,
+  KnowledgeClinicFormulaIdempotencyConflictError,
+  KnowledgeClinicFormulaWritePendingError,
+  officialHerbIdentityCode,
+  resolveClinicFormulaIntentRegistration,
+  type ClinicFormulaOperationReceipt,
+  type ClinicFormulaWriteIntent,
+} from "../domain/knowledge-clinic-formula.js";
+import type {
+  KnowledgeReferenceCatalogRepository,
+  RegisterClinicFormulaIntentInput,
+  SaveClinicAuthoredFormulaInput,
+} from "../ports/knowledge-reference-catalog-repository.js";
 import {
   SqlTransactionCommitUnknownError,
   type SqlExecutor,
@@ -190,6 +207,25 @@ async function runKnowledgeWriteTransaction<T>(
     }
     throw error;
   }
+}
+
+async function lockKnowledgeClinicCatalog(
+  sql: SqlExecutor,
+  tenantId: string,
+  clinicId: string,
+): Promise<void> {
+  await sql.query(
+    `INSERT INTO knowledge_clinic_catalog_lock (tenant_id, clinic_id)
+     VALUES ($1, $2)
+     ON CONFLICT (tenant_id, clinic_id) DO NOTHING`,
+    [tenantId, clinicId],
+  );
+  await sql.query(
+    `SELECT tenant_id FROM knowledge_clinic_catalog_lock
+      WHERE tenant_id = $1 AND clinic_id = $2
+      FOR UPDATE`,
+    [tenantId, clinicId],
+  );
 }
 
 function mapUniqueViolation(error: unknown): Error {
@@ -382,6 +418,11 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
     const acupoints = input.acupoints ?? [];
     try {
       await this.sql.transaction(async (transaction) => {
+        await lockKnowledgeClinicCatalog(
+          transaction,
+          input.release.tenantId,
+          input.release.clinicId,
+        );
         await insertRelease(transaction, input.release);
         for (const drug of drugs) {
           await insertDrug(transaction, drug);
@@ -531,13 +572,22 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
   }): Promise<KnowledgeReviewIdentityRow[]> {
     const { filter, params } = identityListQuery(scope);
     const drugs = await this.sql.query<{
+      id: string;
+      release_id: string;
       drug_type: string;
       generic_name: string;
       nedl_code: string | null;
       review_status: KnowledgeReviewStatus;
+      version_label: string;
     }>(
-      `SELECT drug_type, generic_name, nedl_code, review_status FROM knowledge_reference_drug
-        WHERE tenant_id = $1 AND clinic_id = $2 AND release_id = $3${filter}`,
+      `SELECT d.id, d.release_id, d.drug_type, d.generic_name, d.nedl_code, d.review_status,
+              r.version_label
+         FROM knowledge_reference_drug d
+         JOIN knowledge_ingestion_release r
+           ON r.id = d.release_id AND r.tenant_id = d.tenant_id AND r.clinic_id = d.clinic_id
+        WHERE d.tenant_id = $1 AND d.clinic_id = $2 AND d.release_id = $3${
+          scope.reviewStatus ? " AND d.review_status = $4" : ""
+        }`,
       params,
     );
     const formulas = await this.sql.query<{
@@ -577,13 +627,22 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
       params,
     );
     return [
-      ...drugs.rows.map((row) => ({
-        kind:
-          row.drug_type === "TCM_HERB" ? ("herb" as const) : ("drug" as const),
-        code: row.nedl_code ?? row.generic_name,
-        displayName: row.generic_name,
-        reviewStatus: row.review_status,
-      })),
+      ...drugs.rows.map((row) => {
+        const officialCode = officialHerbIdentityCode(row.nedl_code);
+        const isHerb = row.drug_type === "TCM_HERB";
+        return {
+          kind: isHerb ? ("herb" as const) : ("drug" as const),
+          code: isHerb
+            ? (officialCode ?? "")
+            : (officialCode ?? row.generic_name),
+          displayName: row.generic_name,
+          reviewStatus: row.review_status,
+          id: row.id,
+          releaseId: row.release_id,
+          officialCode,
+          sourceVersionLabel: row.version_label,
+        };
+      }),
       ...formulas.rows.map((row) => ({
         kind: "formula" as const,
         code: row.aliases?.[0] ?? row.formula_name,
@@ -641,6 +700,11 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
     audit: KnowledgeIngestionAuditRecord;
   }): Promise<void> {
     await runKnowledgeWriteTransaction(this.sql, async (transaction) => {
+      await lockKnowledgeClinicCatalog(
+        transaction,
+        input.release.tenantId,
+        input.release.clinicId,
+      );
       const updated = await transaction.query(updateKnowledgeReleaseReviewSql, [
         input.release.reviewStatus,
         input.release.reviewedBy,
@@ -669,6 +733,11 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
     audit: KnowledgeIngestionAuditRecord;
   }): Promise<void> {
     await runKnowledgeWriteTransaction(this.sql, async (transaction) => {
+      await lockKnowledgeClinicCatalog(
+        transaction,
+        input.release.tenantId,
+        input.release.clinicId,
+      );
       const updated = await transaction.query(
         updateKnowledgeReleasePublishSql,
         [input.release.id, input.release.tenantId, input.release.clinicId],
@@ -766,4 +835,782 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
           : row.recorded_at.toISOString(),
     }));
   }
+
+  async listFormulas(scope: {
+    tenantId: string;
+    clinicId: string;
+    releaseId: string;
+  }): Promise<KnowledgeTcmFormulaRecord[]> {
+    const result = await this.sql.query<{
+      id: string;
+      release_id: string;
+      tenant_id: string;
+      clinic_id: string;
+      formula_name: string;
+      formula_pinyin: string | null;
+      aliases: string[] | null;
+      source_type: KnowledgeTcmFormulaRecord["sourceType"];
+      source_book: string | null;
+      composition: KnowledgeTcmFormulaRecord["composition"];
+      copyright_status: KnowledgeTcmFormulaRecord["copyrightStatus"];
+      review_status: KnowledgeTcmFormulaRecord["reviewStatus"];
+    }>(
+      `SELECT id, release_id, tenant_id, clinic_id, formula_name, formula_pinyin, aliases,
+              source_type, source_book, composition, copyright_status, review_status
+         FROM knowledge_tcm_formula
+        WHERE tenant_id = $1 AND clinic_id = $2 AND release_id = $3`,
+      [scope.tenantId, scope.clinicId, scope.releaseId],
+    );
+    return result.rows.map((row) => ({
+      id: row.id,
+      releaseId: row.release_id,
+      tenantId: row.tenant_id,
+      clinicId: row.clinic_id,
+      formulaCode: row.aliases?.[0] ?? "",
+      formulaName: row.formula_name,
+      formulaPinyin: row.formula_pinyin,
+      aliases: row.aliases ?? [],
+      sourceType: row.source_type,
+      sourceBook: row.source_book,
+      sourceChapter: null,
+      composition: row.composition,
+      functions: null,
+      indications: null,
+      tcmPattern: null,
+      copyrightStatus: row.copyright_status,
+      reviewStatus: row.review_status,
+    }));
+  }
+
+  async findClinicFormulaPendingWrite(scope: {
+    tenantId: string;
+    clinicId: string;
+  }): Promise<ClinicFormulaWriteIntent | null> {
+    const result = await this.sql.query<{
+      tenant_id: string;
+      clinic_id: string;
+      actor_id: string;
+      audit_id: string;
+      release_id: string;
+      payload_hash: string;
+      status: ClinicFormulaWriteIntent["status"];
+      formula_code: string;
+      correlation_id: string;
+      created_at: Date | string;
+      updated_at: Date | string;
+    }>(
+      `SELECT tenant_id, clinic_id, actor_id, audit_id, release_id, payload_hash,
+              status, formula_code, correlation_id, created_at, updated_at
+         FROM knowledge_clinic_formula_write_intent
+        WHERE tenant_id = $1 AND clinic_id = $2`,
+      [scope.tenantId, scope.clinicId],
+    );
+    const row = result.rows[0];
+    if (row) {
+      return {
+        tenantId: row.tenant_id,
+        clinicId: row.clinic_id,
+        actorId: row.actor_id,
+        auditId: row.audit_id,
+        releaseId: row.release_id,
+        payloadHash: row.payload_hash,
+        status: row.status,
+        formulaCode: row.formula_code,
+        correlationId: row.correlation_id,
+        createdAt: iso(row.created_at) ?? "",
+        updatedAt: iso(row.updated_at) ?? "",
+      };
+    }
+    const receipt = await this.sql.query<{
+      tenant_id: string;
+      clinic_id: string;
+      actor_id: string;
+      audit_id: string;
+      release_id: string;
+      payload_hash: string;
+      status: ClinicFormulaOperationReceipt["status"];
+      formula_code: string;
+      formula_name: string;
+      correlation_id: string;
+      created_at: Date | string;
+    }>(
+      `SELECT tenant_id, clinic_id, actor_id, audit_id, release_id, payload_hash,
+              status, formula_code, formula_name, correlation_id, created_at
+         FROM knowledge_clinic_formula_operation_receipt
+        WHERE tenant_id = $1 AND clinic_id = $2 AND status = 'OUTCOME_UNKNOWN'
+        ORDER BY created_at DESC
+        LIMIT 1`,
+      [scope.tenantId, scope.clinicId],
+    );
+    const latest = receipt.rows[0];
+    if (!latest) return null;
+    return clinicFormulaReceiptAsPendingWrite({
+      tenantId: latest.tenant_id,
+      clinicId: latest.clinic_id,
+      actorId: latest.actor_id,
+      auditId: latest.audit_id,
+      releaseId: latest.release_id,
+      payloadHash: latest.payload_hash,
+      status: latest.status,
+      formulaCode: latest.formula_code,
+      formulaName: latest.formula_name,
+      correlationId: latest.correlation_id,
+      createdAt: iso(latest.created_at) ?? "",
+    });
+  }
+
+  async findOwnClinicFormulaLatestReceipt(input: {
+    tenantId: string;
+    clinicId: string;
+    actorId: string;
+  }): Promise<ClinicFormulaOperationReceipt | null> {
+    const result = await this.sql.query<{
+      tenant_id: string;
+      clinic_id: string;
+      actor_id: string;
+      audit_id: string;
+      release_id: string;
+      payload_hash: string;
+      status: ClinicFormulaOperationReceipt["status"];
+      formula_code: string;
+      formula_name: string;
+      correlation_id: string;
+      created_at: Date | string;
+    }>(
+      `SELECT tenant_id, clinic_id, actor_id, audit_id, release_id, payload_hash,
+              status, formula_code, formula_name, correlation_id, created_at
+         FROM knowledge_clinic_formula_operation_receipt
+        WHERE tenant_id = $1 AND clinic_id = $2 AND actor_id = $3
+        ORDER BY created_at DESC
+        LIMIT 1`,
+      [input.tenantId, input.clinicId, input.actorId],
+    );
+    const row = result.rows[0];
+    if (!row) return null;
+    return mapFormulaReceiptRow(row);
+  }
+
+  async findClinicFormulaReceipt(input: {
+    tenantId: string;
+    clinicId: string;
+    actorId: string;
+    auditId: string;
+  }): Promise<ClinicFormulaOperationReceipt | null> {
+    const result = await this.sql.query<{
+      tenant_id: string;
+      clinic_id: string;
+      actor_id: string;
+      audit_id: string;
+      release_id: string;
+      payload_hash: string;
+      status: ClinicFormulaOperationReceipt["status"];
+      formula_code: string;
+      formula_name: string;
+      correlation_id: string;
+      created_at: Date | string;
+    }>(
+      `SELECT tenant_id, clinic_id, actor_id, audit_id, release_id, payload_hash,
+              status, formula_code, formula_name, correlation_id, created_at
+         FROM knowledge_clinic_formula_operation_receipt
+        WHERE tenant_id = $1 AND clinic_id = $2 AND actor_id = $3 AND audit_id = $4`,
+      [input.tenantId, input.clinicId, input.actorId, input.auditId],
+    );
+    const row = result.rows[0];
+    if (!row) return null;
+    return {
+      tenantId: row.tenant_id,
+      clinicId: row.clinic_id,
+      actorId: row.actor_id,
+      auditId: row.audit_id,
+      releaseId: row.release_id,
+      payloadHash: row.payload_hash,
+      status: row.status,
+      formulaCode: row.formula_code,
+      formulaName: row.formula_name,
+      correlationId: row.correlation_id,
+      createdAt: iso(row.created_at) ?? "",
+    };
+  }
+
+  async registerClinicFormulaIntent(
+    input: RegisterClinicFormulaIntentInput,
+  ): Promise<
+    | { kind: "proceed" }
+    | { kind: "replay"; receipt: ClinicFormulaOperationReceipt }
+    | { kind: "unknown"; receipt: ClinicFormulaOperationReceipt }
+  > {
+    return this.sql.transaction(async (trx) => {
+      await lockKnowledgeClinicCatalog(trx, input.tenantId, input.clinicId);
+      const locked = await trx.query<{
+        tenant_id: string;
+        clinic_id: string;
+        actor_id: string;
+        audit_id: string;
+        release_id: string;
+        payload_hash: string;
+        status: ClinicFormulaWriteIntent["status"];
+        formula_code: string;
+        correlation_id: string;
+        created_at: Date | string;
+        updated_at: Date | string;
+      }>(
+        `SELECT tenant_id, clinic_id, actor_id, audit_id, release_id, payload_hash,
+                status, formula_code, correlation_id, created_at, updated_at
+           FROM knowledge_clinic_formula_write_intent
+          WHERE tenant_id = $1 AND clinic_id = $2
+          FOR UPDATE`,
+        [input.tenantId, input.clinicId],
+      );
+      const pendingIntent = locked.rows[0]
+        ? {
+            tenantId: locked.rows[0].tenant_id,
+            clinicId: locked.rows[0].clinic_id,
+            actorId: locked.rows[0].actor_id,
+            auditId: locked.rows[0].audit_id,
+            releaseId: locked.rows[0].release_id,
+            payloadHash: locked.rows[0].payload_hash,
+            status: locked.rows[0].status,
+            formulaCode: locked.rows[0].formula_code,
+            correlationId: locked.rows[0].correlation_id,
+            createdAt: iso(locked.rows[0].created_at) ?? "",
+            updatedAt: iso(locked.rows[0].updated_at) ?? "",
+          }
+        : null;
+      const unknownReceipts = await trx.query<{
+        tenant_id: string;
+        clinic_id: string;
+        actor_id: string;
+        audit_id: string;
+        release_id: string;
+        payload_hash: string;
+        status: ClinicFormulaOperationReceipt["status"];
+        formula_code: string;
+        formula_name: string;
+        correlation_id: string;
+        created_at: Date | string;
+      }>(
+        `SELECT tenant_id, clinic_id, actor_id, audit_id, release_id, payload_hash,
+                status, formula_code, formula_name, correlation_id, created_at
+           FROM knowledge_clinic_formula_operation_receipt
+          WHERE tenant_id = $1 AND clinic_id = $2 AND status = 'OUTCOME_UNKNOWN'
+          FOR UPDATE`,
+        [input.tenantId, input.clinicId],
+      );
+      const otherUnknown = unknownReceipts.rows.find(
+        (row) => row.audit_id !== input.auditId,
+      );
+      const matchingUnknown = unknownReceipts.rows.find(
+        (row) => row.audit_id === input.auditId,
+      );
+      const pending =
+        pendingIntent ??
+        (otherUnknown
+          ? clinicFormulaReceiptAsPendingWrite(
+              mapFormulaReceiptRow(otherUnknown),
+            )
+          : matchingUnknown
+            ? clinicFormulaReceiptAsPendingWrite(
+                mapFormulaReceiptRow(matchingUnknown),
+              )
+            : null);
+      const receipt = await selectFormulaReceiptForUpdate(trx, input);
+      const resolved = resolveClinicFormulaIntentRegistration({
+        auditId: input.auditId,
+        releaseId: input.releaseId,
+        payloadHash: input.payloadHash,
+        formulaName: input.formulaName,
+        pending,
+        receipt,
+      });
+      if (resolved.kind !== "proceed") return resolved;
+      await trx.query(
+        `INSERT INTO knowledge_clinic_formula_write_intent (
+           tenant_id, clinic_id, actor_id, audit_id, release_id, payload_hash,
+           status, formula_code, correlation_id, created_at, updated_at
+         ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
+        [
+          input.tenantId,
+          input.clinicId,
+          input.actorId,
+          input.auditId,
+          input.releaseId,
+          input.payloadHash,
+          "IN_PROGRESS",
+          input.formulaCode,
+          input.correlationId,
+          input.recordedAt,
+          input.recordedAt,
+        ],
+      );
+      return { kind: "proceed" as const };
+    });
+  }
+
+  async saveClinicAuthoredFormula(
+    input: SaveClinicAuthoredFormulaInput,
+  ): Promise<{ replayed: boolean }> {
+    try {
+      return await this.sql.transaction(async (trx) => {
+        await lockKnowledgeClinicCatalog(
+          trx,
+          input.release.tenantId,
+          input.release.clinicId,
+        );
+        const receipt = await selectFormulaReceiptForUpdate(trx, {
+          tenantId: input.release.tenantId,
+          clinicId: input.release.clinicId,
+          actorId: input.actorId,
+          auditId: input.audit.id,
+        });
+        if (receipt) {
+          if (
+            !clinicFormulaOperationKeyEquals(receipt, {
+              auditId: input.audit.id,
+              releaseId: input.release.id,
+              payloadHash: input.payloadHash,
+            })
+          ) {
+            throw new KnowledgeClinicFormulaIdempotencyConflictError();
+          }
+          if (receipt.status === "SUCCEEDED") {
+            return { replayed: true };
+          }
+          if (receipt.status === "CONFIRMED_ABSENT") {
+            throw new KnowledgeClinicFormulaIdempotencyConflictError(
+              "原操作键已对账为未见提交，不能再用于新写入。",
+            );
+          }
+        }
+        const profile = await trx.query<{ medicine_type: string }>(
+          `SELECT medicine_type FROM clinic_medical_profile
+            WHERE tenant_id = $1 AND clinic_id = $2
+            FOR UPDATE`,
+          [input.release.tenantId, input.release.clinicId],
+        );
+        const medicineType = profile.rows[0]?.medicine_type ?? null;
+        if (
+          !clinicAllowsAuthoredFormula({
+            configured: Boolean(profile.rows[0]),
+            medicineType:
+              medicineType === "TCM" ||
+              medicineType === "INTEGRATED" ||
+              medicineType === "WESTERN"
+                ? medicineType
+                : null,
+          })
+        ) {
+          throw new KnowledgeClinicFormulaGuardError(
+            "KNOWLEDGE_CLINIC_FORMULA_NOT_ENABLED",
+            "仅已配置中医或中西医结合的诊所可以录入自有方剂，未配置或西医诊所不得猜测中医。",
+          );
+        }
+        const sourceIds = [...input.herbSources].sort((left, right) =>
+          left.sourceRowId.localeCompare(right.sourceRowId),
+        );
+        const compositionCodes = [
+          ...new Set(sourceIds.map((source) => source.code)),
+        ];
+        if (compositionCodes.length > 0) {
+          const live = await trx.query<{
+            id: string;
+            release_id: string;
+            generic_name: string;
+            nedl_code: string | null;
+            version_label: string;
+          }>(
+            `SELECT d.id, d.release_id, d.generic_name, d.nedl_code, r.version_label
+               FROM knowledge_reference_drug d
+               JOIN knowledge_ingestion_release r
+                 ON r.id = d.release_id AND r.tenant_id = d.tenant_id AND r.clinic_id = d.clinic_id
+              WHERE d.tenant_id = $1 AND d.clinic_id = $2
+                AND d.drug_type = 'TCM_HERB'
+                AND d.review_status = 'APPROVED'
+                AND r.status = 'ACTIVE'
+                AND r.review_status = 'APPROVED'
+                AND d.nedl_code = ANY($3::text[])
+              FOR UPDATE OF d, r`,
+            [input.release.tenantId, input.release.clinicId, compositionCodes],
+          );
+          const liveIdentities = live.rows.flatMap((row) => {
+            const code = officialHerbIdentityCode(row.nedl_code);
+            if (!code) return [];
+            return [
+              {
+                code,
+                displayName: row.generic_name,
+                sourceReleaseId: row.release_id,
+                sourceRowId: row.id,
+                sourceVersionLabel: row.version_label,
+              },
+            ];
+          });
+          const ambiguous = ambiguousHerbCodes(liveIdentities);
+          for (const source of sourceIds) {
+            if (ambiguous.has(source.code)) {
+              throw new KnowledgeClinicFormulaGuardError(
+                "KNOWLEDGE_AMBIGUOUS_IDENTITY",
+                `饮片编码 ${source.code} 指向多条不等价已发布身份，必须先消除编码歧义。`,
+              );
+            }
+          }
+        }
+        for (const source of sourceIds) {
+          await trx.query(
+            `SELECT id, status, review_status, version_label
+               FROM knowledge_ingestion_release
+              WHERE tenant_id = $1 AND clinic_id = $2 AND id = $3
+              FOR UPDATE`,
+            [
+              input.release.tenantId,
+              input.release.clinicId,
+              source.sourceReleaseId,
+            ],
+          );
+          const herb = await trx.query<{
+            id: string;
+            release_id: string;
+            drug_type: string;
+            nedl_code: string | null;
+            review_status: string;
+            version_label: string;
+            status: string;
+            release_review_status: string;
+          }>(
+            `SELECT d.id, d.release_id, d.drug_type, d.nedl_code, d.review_status,
+                    r.version_label, r.status, r.review_status AS release_review_status
+               FROM knowledge_reference_drug d
+               JOIN knowledge_ingestion_release r
+                 ON r.id = d.release_id AND r.tenant_id = d.tenant_id AND r.clinic_id = d.clinic_id
+              WHERE d.tenant_id = $1 AND d.clinic_id = $2 AND d.id = $3
+              FOR UPDATE OF d, r`,
+            [
+              input.release.tenantId,
+              input.release.clinicId,
+              source.sourceRowId,
+            ],
+          );
+          const row = herb.rows[0];
+          const officialCode = officialHerbIdentityCode(row?.nedl_code);
+          if (
+            !row ||
+            row.release_id !== source.sourceReleaseId ||
+            row.drug_type !== "TCM_HERB" ||
+            row.review_status !== "APPROVED" ||
+            row.status !== "ACTIVE" ||
+            row.release_review_status !== "APPROVED" ||
+            officialCode !== source.code ||
+            row.version_label !== source.sourceVersionLabel
+          ) {
+            throw new KnowledgeClinicFormulaGuardError(
+              "KNOWLEDGE_CLINIC_FORMULA_HERB_NOT_APPROVED",
+              `组成引用了本诊所未发布、未审核或空正式编码的饮片 ${source.code}。`,
+            );
+          }
+        }
+        await insertRelease(trx, input.release);
+        await trx.query(insertKnowledgeFormulaSql, [
+          input.formula.id,
+          input.formula.releaseId,
+          input.formula.tenantId,
+          input.formula.clinicId,
+          input.formula.formulaName,
+          input.formula.formulaPinyin,
+          JSON.stringify(input.formula.aliases),
+          input.formula.sourceType,
+          input.formula.sourceBook,
+          input.formula.sourceChapter,
+          JSON.stringify(input.formula.composition),
+          input.formula.functions,
+          input.formula.indications,
+          input.formula.tcmPattern,
+          input.formula.copyrightStatus,
+          input.formula.reviewStatus,
+        ]);
+        await insertAudit(trx, input.audit);
+        await trx.query(
+          `INSERT INTO knowledge_clinic_formula_operation_receipt (
+             tenant_id, clinic_id, actor_id, audit_id, release_id, payload_hash,
+             status, formula_code, formula_name, correlation_id, created_at
+           ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
+          [
+            input.release.tenantId,
+            input.release.clinicId,
+            input.actorId,
+            input.audit.id,
+            input.release.id,
+            input.payloadHash,
+            "SUCCEEDED",
+            input.formula.formulaCode,
+            input.formula.formulaName,
+            input.audit.correlationId,
+            input.audit.recordedAt,
+          ],
+        );
+        await trx.query(
+          `DELETE FROM knowledge_clinic_formula_write_intent
+            WHERE tenant_id = $1 AND clinic_id = $2
+              AND actor_id = $3 AND audit_id = $4`,
+          [
+            input.release.tenantId,
+            input.release.clinicId,
+            input.actorId,
+            input.audit.id,
+          ],
+        );
+        return { replayed: false };
+      });
+    } catch (error) {
+      if (error instanceof SqlTransactionCommitUnknownError) {
+        throw new KnowledgeWriteOutcomeUnknownError();
+      }
+      if (isUniqueViolation(error)) {
+        throw mapUniqueViolation(error);
+      }
+      throw error;
+    }
+  }
+
+  async markClinicFormulaOutcomeUnknown(
+    input: RegisterClinicFormulaIntentInput,
+  ): Promise<void> {
+    await this.sql.query(
+      `UPDATE knowledge_clinic_formula_write_intent
+          SET status = 'OUTCOME_UNKNOWN', updated_at = $4
+        WHERE tenant_id = $1 AND clinic_id = $2 AND audit_id = $3`,
+      [input.tenantId, input.clinicId, input.auditId, input.recordedAt],
+    );
+    await this.sql.query(
+      `INSERT INTO knowledge_clinic_formula_operation_receipt (
+         tenant_id, clinic_id, actor_id, audit_id, release_id, payload_hash,
+         status, formula_code, formula_name, correlation_id, created_at
+       ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+       ON CONFLICT (tenant_id, clinic_id, actor_id, audit_id)
+       DO NOTHING`,
+      [
+        input.tenantId,
+        input.clinicId,
+        input.actorId,
+        input.auditId,
+        input.releaseId,
+        input.payloadHash,
+        "OUTCOME_UNKNOWN",
+        input.formulaCode,
+        input.formulaName,
+        input.correlationId,
+        input.recordedAt,
+      ],
+    );
+  }
+
+  async confirmClinicFormulaAbsent(
+    input: RegisterClinicFormulaIntentInput & { actorRole: string },
+  ): Promise<ClinicFormulaOperationReceipt> {
+    return this.sql.transaction(async (trx) => {
+      await lockKnowledgeClinicCatalog(trx, input.tenantId, input.clinicId);
+      const pendingIntent = await trx.query<{
+        actor_id: string;
+        audit_id: string;
+        release_id: string;
+        payload_hash: string;
+        formula_code: string;
+        correlation_id: string;
+        created_at: Date | string;
+      }>(
+        `SELECT actor_id, audit_id, release_id, payload_hash, formula_code,
+                correlation_id, created_at
+           FROM knowledge_clinic_formula_write_intent
+          WHERE tenant_id = $1 AND clinic_id = $2
+          FOR UPDATE`,
+        [input.tenantId, input.clinicId],
+      );
+      const intent = pendingIntent.rows[0];
+      if (intent && intent.actor_id !== input.actorId) {
+        throw new KnowledgeClinicFormulaWritePendingError();
+      }
+      if (
+        intent &&
+        (intent.audit_id !== input.auditId ||
+          intent.release_id !== input.releaseId ||
+          intent.payload_hash !== input.payloadHash)
+      ) {
+        throw new KnowledgeClinicFormulaIdempotencyConflictError();
+      }
+      const unknownOthers = await trx.query<{ actor_id: string }>(
+        `SELECT actor_id FROM knowledge_clinic_formula_operation_receipt
+          WHERE tenant_id = $1 AND clinic_id = $2 AND status = 'OUTCOME_UNKNOWN'
+            AND NOT (actor_id = $3 AND audit_id = $4)
+          FOR UPDATE`,
+        [input.tenantId, input.clinicId, input.actorId, input.auditId],
+      );
+      if (unknownOthers.rows[0]) {
+        throw new KnowledgeClinicFormulaWritePendingError();
+      }
+      const existing = await selectFormulaReceiptForUpdate(trx, input);
+      if (existing) {
+        if (
+          existing.releaseId !== input.releaseId ||
+          existing.payloadHash !== input.payloadHash
+        ) {
+          throw new KnowledgeClinicFormulaIdempotencyConflictError();
+        }
+        if (existing.status === "SUCCEEDED") {
+          throw new KnowledgeClinicFormulaIdempotencyConflictError(
+            "原操作已成功落库，不能对账为未见提交。",
+          );
+        }
+        if (existing.status === "CONFIRMED_ABSENT") {
+          return existing;
+        }
+      }
+      const release = await trx.query<{ id: string }>(
+        `SELECT id FROM knowledge_ingestion_release
+          WHERE tenant_id = $1 AND clinic_id = $2 AND id = $3`,
+        [input.tenantId, input.clinicId, input.releaseId],
+      );
+      const successAudit = await trx.query<{ id: string }>(
+        `SELECT id FROM knowledge_ingestion_audit
+          WHERE tenant_id = $1 AND clinic_id = $2 AND id = $3
+            AND event_type = 'KNOWLEDGE_CLINIC_FORMULA_AUTHORED'
+            AND failure_code IS NULL`,
+        [input.tenantId, input.clinicId, input.auditId],
+      );
+      if (release.rows[0] || successAudit.rows[0]) {
+        throw new KnowledgeClinicFormulaIdempotencyConflictError(
+          "原操作已留下批次或成功审计，不能对账为未见提交。",
+        );
+      }
+      await trx.query(
+        `INSERT INTO knowledge_clinic_formula_operation_receipt (
+           tenant_id, clinic_id, actor_id, audit_id, release_id, payload_hash,
+           status, formula_code, formula_name, correlation_id, created_at
+         ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+         ON CONFLICT (tenant_id, clinic_id, actor_id, audit_id)
+         DO UPDATE SET status = 'CONFIRMED_ABSENT'`,
+        [
+          input.tenantId,
+          input.clinicId,
+          input.actorId,
+          input.auditId,
+          input.releaseId,
+          input.payloadHash,
+          "CONFIRMED_ABSENT",
+          input.formulaCode,
+          input.formulaName,
+          input.correlationId,
+          input.recordedAt,
+        ],
+      );
+      await trx.query(
+        `DELETE FROM knowledge_clinic_formula_write_intent
+          WHERE tenant_id = $1 AND clinic_id = $2
+            AND actor_id = $3 AND audit_id = $4`,
+        [input.tenantId, input.clinicId, input.actorId, input.auditId],
+      );
+      await insertAudit(trx, {
+        id: crypto.randomUUID(),
+        tenantId: input.tenantId,
+        clinicId: input.clinicId,
+        eventType: "KNOWLEDGE_CLINIC_FORMULA_RECONCILED",
+        releaseId: input.releaseId,
+        actorId: input.actorId,
+        actorRole: input.actorRole,
+        correlationId: input.correlationId,
+        datasetId: "",
+        contentSha256: input.payloadHash,
+        rowCount: 0,
+        failureCode: null,
+        recordedAt: input.recordedAt,
+      });
+      return {
+        tenantId: input.tenantId,
+        clinicId: input.clinicId,
+        actorId: input.actorId,
+        auditId: input.auditId,
+        releaseId: input.releaseId,
+        payloadHash: input.payloadHash,
+        status: "CONFIRMED_ABSENT",
+        formulaCode: input.formulaCode,
+        formulaName: input.formulaName,
+        correlationId: input.correlationId,
+        createdAt: input.recordedAt,
+      };
+    });
+  }
+
+  async clearClinicFormulaIntent(scope: {
+    tenantId: string;
+    clinicId: string;
+    actorId: string;
+    auditId: string;
+  }): Promise<void> {
+    await this.sql.query(
+      `DELETE FROM knowledge_clinic_formula_write_intent
+        WHERE tenant_id = $1 AND clinic_id = $2
+          AND actor_id = $3 AND audit_id = $4
+          AND status = 'IN_PROGRESS'`,
+      [scope.tenantId, scope.clinicId, scope.actorId, scope.auditId],
+    );
+  }
+}
+
+function mapFormulaReceiptRow(row: {
+  tenant_id: string;
+  clinic_id: string;
+  actor_id: string;
+  audit_id: string;
+  release_id: string;
+  payload_hash: string;
+  status: ClinicFormulaOperationReceipt["status"];
+  formula_code: string;
+  formula_name: string;
+  correlation_id: string;
+  created_at: Date | string;
+}): ClinicFormulaOperationReceipt {
+  return {
+    tenantId: row.tenant_id,
+    clinicId: row.clinic_id,
+    actorId: row.actor_id,
+    auditId: row.audit_id,
+    releaseId: row.release_id,
+    payloadHash: row.payload_hash,
+    status: row.status,
+    formulaCode: row.formula_code,
+    formulaName: row.formula_name,
+    correlationId: row.correlation_id,
+    createdAt: iso(row.created_at) ?? "",
+  };
+}
+
+async function selectFormulaReceiptForUpdate(
+  sql: SqlExecutor,
+  input: {
+    tenantId: string;
+    clinicId: string;
+    actorId: string;
+    auditId: string;
+  },
+): Promise<ClinicFormulaOperationReceipt | null> {
+  const result = await sql.query<{
+    tenant_id: string;
+    clinic_id: string;
+    actor_id: string;
+    audit_id: string;
+    release_id: string;
+    payload_hash: string;
+    status: ClinicFormulaOperationReceipt["status"];
+    formula_code: string;
+    formula_name: string;
+    correlation_id: string;
+    created_at: Date | string;
+  }>(
+    `SELECT tenant_id, clinic_id, actor_id, audit_id, release_id, payload_hash,
+            status, formula_code, formula_name, correlation_id, created_at
+       FROM knowledge_clinic_formula_operation_receipt
+      WHERE tenant_id = $1 AND clinic_id = $2 AND actor_id = $3 AND audit_id = $4
+      FOR UPDATE`,
+    [input.tenantId, input.clinicId, input.actorId, input.auditId],
+  );
+  const row = result.rows[0];
+  if (!row) return null;
+  return mapFormulaReceiptRow(row);
 }

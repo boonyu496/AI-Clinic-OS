@@ -1,0 +1,74 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0235",
+  "title": "Phase 4 WP-4.2 诊所自有方剂录入软件切片",
+  "construction_phase": "SAFETY",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "按 docs/implementation_plan.md Phase 4 工作包 4.2 与 ADR-037，在隔离候选上实现诊所自有方剂录入：同范围医师写入 FIRST_PARTY_CLINIC_AUTHORED 的 DRAFT/STAGED 方剂；组成必须引用本诊所已发布 APPROVED 饮片；西医与未配置失败关闭；复用审核/发布。不签方，不改药品信息，不会签安全规则。",
+  "non_goals": [
+    "不实施药品信息补充/修正界面",
+    "不实施诊所级安全规则扩展或会签",
+    "不 merge、不 push、不 deploy",
+    "不把未会签 clinic.p0.tcm-core 标为 productionPinned",
+    "不授权 clinic.p0.cross-check",
+    "不新建针灸第二套临床表",
+    "不由实施者最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/README.md",
+    "docs/implementation_plan.md",
+    "docs/adr/ADR-INDEX.md",
+    "docs/adr/ADR-037-CLINIC-AUTHORED-FORMULA.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "apps/doctor-web/src/**",
+    "services/integration/src/**",
+    "services/integration/migrations/**"
+  ],
+  "forbidden_actions": [
+    "禁止把未会签 clinic.p0.tcm-core 钉扎为生产规则包",
+    "禁止授权或假装启用 clinic.p0.cross-check",
+    "禁止写入古籍全文或版权说明书正文",
+    "禁止用 UI 隐藏代替服务端授权",
+    "禁止创建 MedicationRequest、签方、收费或发药",
+    "禁止实施者自我最终验收、merge、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "仅 TCM 或 INTEGRATED 已配置诊所可录入自有方剂",
+    "组成必须引用本诊所 ACTIVE+APPROVED 饮片编码，缺失失败关闭",
+    "入库保持 DRAFT+STAGED，不得直接 ACTIVE 或签方",
+    "第三方导入者仍不得自审；诊所自撰允许同一医师两次显式审核与发布",
+    "审计失败不保存；COMMIT 不明不得宣称未保存",
+    "证据上限 TESTED，不是 INTEGRATION-VERIFIED/E2E/PRODUCTION-READY"
+  ],
+  "safe_default": "MANUAL_WORKFLOW",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0235-owner-execution-authorization.json",
+    "integrity_sha256": "0805bad72a5be6bd37c5184c920455271fe0f925a33f3993d5d0a409193f852e"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0235.json",
+    "integrity_sha256": "a732bc050663bf9fa4f7cacf36c3a06d0c1b4382d14ba86eed75ed56a2aa9a24"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0235.json",
+    "integrity_sha256": "27498e23162fd34c3c8dc5615e3903203da6327901842f5c533fb308872473b4"
+  },
+  "integrity_sha256": "0f22b2e2c8af6d67ee5d4dbbaf22f660aea920f471531b5a084b1be67576261e"
+}
