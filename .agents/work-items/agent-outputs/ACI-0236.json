@@ -3,9 +3,9 @@
   "work_item_id": "ACI-0236",
   "implementation_principal": "cursor@host",
   "status": "AWAITING_VALIDATION",
-  "candidate_summary": "ACI-0236 WP-2.1 official NEDL/NMPA public identity DRAFT ingest software slice. Parallel importWesternOfficialIdentity; synthetic WP-2.1 gates unchanged; 0058 OFFICIAL_PUBLIC_NOTICE; parse_nedl_identity.py. Not 794-row fill, not label prose, not auto-review, not PRODUCTION-READY. Real Postgres persist UNVERIFIED without TEST_DATABASE_URL.",
+  "candidate_summary": "ACI-0236 WP-2.1 official NEDL/NMPA public identity DRAFT ingest software slice. Parallel importWesternOfficialIdentity; synthetic WP-2.1 gates unchanged; 0058 OFFICIAL_PUBLIC_NOTICE; parse_nedl_identity.py. Code SHA ae50ffe0dc1d67b28bfcc52fcc087cb6d28d4489. Not 794-row fill, not label prose, not auto-review, not PRODUCTION-READY. Real Postgres persist UNVERIFIED without TEST_DATABASE_URL.",
   "base_sha": "4ded989b054b60a1cc73e2c2847ee878437933e2",
-  "code_sha": "pending-freeze",
+  "code_sha": "ae50ffe0dc1d67b28bfcc52fcc087cb6d28d4489",
   "changed_paths": [
     ".agents/work-items/ACI-0236.json",
     ".agents/work-items/agent-outputs/ACI-0236.json",
@@ -48,5 +48,5 @@
     "node .agents/scripts/check-handoffs.mjs",
     "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs"
   ],
-  "integrity_sha256": "4ab31299849800c9cba579e42657169191e6e213a4f050c3f53729858e03657e"
+  "integrity_sha256": "2436c7c36c54b9388a3b0a40aac23a8ed97f9c44fe6ffdc20c987e24ec4775e2"
 }

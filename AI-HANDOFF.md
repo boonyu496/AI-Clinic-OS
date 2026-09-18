@@ -5342,7 +5342,7 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 ## 2026-09-18 18:45 GMT+8 — cursor@host — ACI-0236 官方基药身份 DRAFT 导入软件切片
 
 - 执行 AI 身份：`cursor@host`
-- 更新时间与状态：2026-09-18 18:45 GMT+8；**AWAITING_VALIDATION**。隔离候选 `candidate/knowledge-phase2-wp21-official`。代码 SHA 待冻结提交后回填。证据上限 **`TESTED`**。真实 Postgres persist **`UNVERIFIED`**。不是 `INTEGRATION-VERIFIED`、不是 `E2E-VERIFIED`、不是 `PRODUCTION-READY`。未合入、未 push、未部署。不是 794 种已填充。
+- 更新时间与状态：2026-09-18 18:45 GMT+8；**AWAITING_VALIDATION**。隔离候选 `candidate/knowledge-phase2-wp21-official`。代码 SHA `ae50ffe0dc1d67b28bfcc52fcc087cb6d28d4489`。证据上限 **`TESTED`**。真实 Postgres persist **`UNVERIFIED`**。不是 `INTEGRATION-VERIFIED`、不是 `E2E-VERIFIED`、不是 `PRODUCTION-READY`。未合入、未 push、未部署。不是 794 种已填充。
 - 任务目标：按 ACI-0236 / ADR-038 增加官方基药公开身份 DRAFT 导入通道，且不放宽合成 WP-2.1 门禁。
 - 完成结果：
   1. 新建 HIGH 工单 ACI-0236、人类门禁、TaskRequest、ADR-038。
@@ -5366,6 +5366,6 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   - 无 `TEST_DATABASE_URL` 时真库 persist UNVERIFIED；
   - 794 行真实摘录、诊所医生审核发布、中药包会签均未做。
 - 下一步明确动作：
-  1. 冻结 exact SHA 后由非 cursor@host 独立复核；
+  1. 非 cursor@host 对代码 SHA `ae50ffe0dc1d67b28bfcc52fcc087cb6d28d4489` 独立复核；
   2. 未获授权前严禁自签、merge、push 或 deploy。
 - 建议技能：`handoff`、`governance`、独立复核七步法。
