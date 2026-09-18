@@ -9,6 +9,7 @@ import {
   isUnknownDraftWriteFailure,
   l4ApplyOperationKey,
   markEncounterDraftWriteUnverifiable,
+  readMedicationCandidateApplyReceipt,
   resetEncounterDraftWriteGateForTests,
   restoreEncounterDraftWriteGateFromStorageForTests,
 } from "./encounter-draft-write-gate";
@@ -63,22 +64,139 @@ describe("encounter draft write gate", () => {
     });
   });
 
-  it("classifies transport loss as unknown and 4xx ClinicApiError as definite", () => {
+  it("does not overwrite an occupied encounter gate", () => {
+    expect(
+      beginEncounterDraftWrite({
+        encounterId: "encounter-7",
+        operationKey: "l4-apply:encounter-7:l4-ok:nonce-1",
+        kind: "l4-apply",
+      }),
+    ).toBe(true);
+    expect(
+      beginEncounterDraftWrite({
+        encounterId: "encounter-7",
+        operationKey: "rx-draft-other",
+        kind: "rx-draft",
+      }),
+    ).toBe(false);
+    expect(getEncounterDraftWriteGate("encounter-7")?.operationKey).toBe(
+      "l4-apply:encounter-7:l4-ok:nonce-1",
+    );
+  });
+
+  it("classifies only allowlisted pre-write 4xx codes as definite", () => {
     expect(isUnknownDraftWriteFailure(new TypeError("Failed to fetch"))).toBe(
       true,
     );
     expect(
       isDefiniteDraftWriteRejection(
-        new ClinicApiError("MEDICATION_CANDIDATE_BLOCKED", "阻断"),
+        new ClinicApiError("MEDICATION_CANDIDATE_BLOCKED", "阻断", 409),
       ),
     ).toBe(true);
     expect(
-      isDefiniteDraftWriteRejection(new TypeError("Failed to fetch")),
+      isDefiniteDraftWriteRejection(
+        new ClinicApiError(
+          "MEDICATION_CANDIDATE_CATALOG_UNBOUND",
+          "未绑定",
+          409,
+        ),
+      ),
+    ).toBe(true);
+    expect(
+      isDefiniteDraftWriteRejection(
+        new ClinicApiError(
+          "MEDICATION_CANDIDATE_ACCESS_FORBIDDEN",
+          "越权",
+          403,
+        ),
+      ),
+    ).toBe(true);
+    expect(
+      isDefiniteDraftWriteRejection(
+        new ClinicApiError("VALIDATION_ERROR", "至少一行", 400),
+      ),
+    ).toBe(true);
+    expect(
+      isDefiniteDraftWriteRejection(
+        new ClinicApiError("REQUEST_FAILED", "upstream", 503),
+      ),
     ).toBe(false);
     expect(
       isUnknownDraftWriteFailure(
-        new ClinicApiError("VALIDATION_ERROR", "至少一行"),
+        new ClinicApiError("REQUEST_FAILED", "upstream", 503),
+      ),
+    ).toBe(true);
+    expect(
+      isDefiniteDraftWriteRejection(
+        new ClinicApiError("PRESCRIPTION_VERSION_CONFLICT", "版本冲突", 409),
       ),
     ).toBe(false);
+    expect(
+      isDefiniteDraftWriteRejection(
+        new ClinicApiError("MEDICATION_CANDIDATE_BLOCKED", "阻断", 503),
+      ),
+    ).toBe(false);
+    expect(
+      isDefiniteDraftWriteRejection(
+        new ClinicApiError("MEDICATION_CANDIDATE_BLOCKED", "阻断"),
+      ),
+    ).toBe(false);
+    expect(
+      isDefiniteDraftWriteRejection(new TypeError("Failed to fetch")),
+    ).toBe(false);
+  });
+
+  it("rejects apply receipts that are missing, signed, or contradictory", () => {
+    expect(readMedicationCandidateApplyReceipt({ data: null }).ok).toBe(false);
+    expect(
+      readMedicationCandidateApplyReceipt({
+        data: { signed: true, draftOnly: true, formalState: "blocked" },
+      }).ok,
+    ).toBe(false);
+    expect(
+      readMedicationCandidateApplyReceipt({
+        data: {
+          signed: false,
+          draftOnly: true,
+          formalState: "passed",
+          prescription: { id: "rx-1", encounterId: "encounter-7", version: 1 },
+        },
+      }).ok,
+    ).toBe(false);
+    expect(
+      readMedicationCandidateApplyReceipt({
+        data: {
+          signed: false,
+          draftOnly: true,
+          formalState: "blocked",
+        },
+      }).ok,
+    ).toBe(false);
+    expect(
+      readMedicationCandidateApplyReceipt({
+        data: {
+          signed: false,
+          draftOnly: true,
+          formalState: "blocked",
+          prescription: {
+            id: "rx-1",
+            encounterId: "encounter-7",
+            version: 1,
+          },
+        },
+      }),
+    ).toEqual({
+      ok: true,
+      value: {
+        signed: false,
+        draftOnly: true,
+        formalState: "blocked",
+        prescription: {
+          id: "rx-1",
+          encounterId: "encounter-7",
+          version: 1,
+        },
+      },
+    });
   });
 });

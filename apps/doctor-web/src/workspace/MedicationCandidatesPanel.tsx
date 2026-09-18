@@ -117,7 +117,7 @@ export function MedicationCandidatesPanel({
     setBusy(true);
     setApplyMessage(undefined);
     try {
-      const applied = await applyMedicationCandidate(
+      await applyMedicationCandidate(
         scopedEncounter,
         candidateId,
         operationKey,
@@ -129,11 +129,7 @@ export function MedicationCandidatesPanel({
         return;
       }
       applyKeysRef.current.delete(candidateId);
-      setApplyMessage(
-        applied.signed
-          ? "异常：候选不得签方。"
-          : "已写入处方草稿（非正式，须医生签署）。",
-      );
+      setApplyMessage("已写入处方草稿（非正式，须医生签署）。");
       onDraftApplied?.();
     } catch (requestError) {
       if (
@@ -203,19 +199,33 @@ export function MedicationCandidatesPanel({
           </button>
         </p>
         {writeGate ? (
-          <p role="alert">{blockedDraftWriteReason(encounterId)}</p>
-        ) : null}
-        {writeGate ? (
-          <p>
-            <button
-              className="v4-btn-manual-rx"
-              type="button"
-              onClick={() => void reconcileOriginalApply()}
-              disabled={busy}
-            >
-              {encounterDraftWriteCopy.reconcileAction}
-            </button>
-          </p>
+          <>
+            <p role="alert">{blockedDraftWriteReason(encounterId)}</p>
+            <p role="status">{encounterDraftWriteCopy.paperContinuity}</p>
+            <p role="status">{encounterDraftWriteCopy.liveRecoveryBlocked}</p>
+            <p>
+              <button
+                className="v4-btn-manual-rx"
+                type="button"
+                onClick={() => void reconcileOriginalApply()}
+                disabled={busy}
+              >
+                {encounterDraftWriteCopy.reconcileAction}
+              </button>
+            </p>
+            {onOpenManualPrescription ? (
+              <p>
+                <button
+                  className="v4-btn-manual-rx"
+                  type="button"
+                  onClick={() => onOpenManualPrescription()}
+                  disabled={busy}
+                >
+                  {encounterDraftWriteCopy.viewDraftAction}
+                </button>
+              </p>
+            ) : null}
+          </>
         ) : null}
         {error ? <p role="alert">{error}</p> : null}
         {applyMessage ? <p role="status">{applyMessage}</p> : null}

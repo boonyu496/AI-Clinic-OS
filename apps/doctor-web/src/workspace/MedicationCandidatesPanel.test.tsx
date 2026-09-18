@@ -81,7 +81,16 @@ describe("MedicationCandidatesPanel", () => {
         return {
           ok: true,
           json: async () => ({
-            data: { signed: false, draftOnly: true, formalState: "blocked" },
+            data: {
+              signed: false,
+              draftOnly: true,
+              formalState: "blocked",
+              prescription: {
+                id: "rx-1",
+                encounterId: "encounter-7",
+                version: 1,
+              },
+            },
           }),
         };
       }
@@ -570,8 +579,117 @@ describe("MedicationCandidatesPanel unknown apply outcome", () => {
     );
     expect(keys).toEqual([keys[0]]);
     expect(onOpenManualPrescription).not.toHaveBeenCalled();
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: encounterDraftWriteCopy.viewDraftAction,
+      }),
+    );
+    expect(onOpenManualPrescription).toHaveBeenCalledTimes(1);
+    expect(
+      screen.getByRole("button", {
+        name: medicationCandidateCopy.manualEntryAction,
+      }),
+    ).toBeDisabled();
     expect(
       fetchMock.mock.calls.filter((call) => String(call[0]).includes("/apply")),
     ).toHaveLength(1);
+    expect(
+      screen.getByText(encounterDraftWriteCopy.paperContinuity),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(encounterDraftWriteCopy.liveRecoveryBlocked),
+    ).toBeInTheDocument();
+  });
+
+  it("keeps the original apply key after 503 REQUEST_FAILED and does not mint a second key", async () => {
+    const keys: string[] = [];
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      if (String(url).includes("/apply")) {
+        keys.push(new Headers(init?.headers).get("Idempotency-Key") ?? "");
+        return {
+          ok: false,
+          status: 503,
+          json: async () => ({
+            error: { code: "REQUEST_FAILED", message: "upstream unavailable" },
+          }),
+        };
+      }
+      if (
+        String(url).includes("/medication-candidates") &&
+        init?.method === "POST"
+      ) {
+        return { ok: true, json: async () => ({ data: readyCandidates }) };
+      }
+      throw new Error(`unexpected ${String(url)}`);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<MedicationCandidatesPanel encounterId="encounter-7" />);
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: medicationCandidateCopy.requestAction,
+      }),
+    );
+    await screen.findByText("对乙酰氨基酚");
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: medicationCandidateCopy.applyAction,
+      }),
+    );
+    expect(
+      await screen.findByText(/本接诊有处方写入结果待核实/),
+    ).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: medicationCandidateCopy.applyAction,
+      }),
+    );
+    expect(keys).toEqual([keys[0]]);
+    expect(keys[0]).toMatch(/^l4-apply:encounter-7:l4-ok:/);
+    expect(screen.queryByText(/已写入处方草稿/)).not.toBeInTheDocument();
+  });
+
+  it("does not unlock after 200 {data:null} and does not show a green sync receipt", async () => {
+    const keys: string[] = [];
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      if (String(url).includes("/apply")) {
+        keys.push(new Headers(init?.headers).get("Idempotency-Key") ?? "");
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({ data: null }),
+        };
+      }
+      if (
+        String(url).includes("/medication-candidates") &&
+        init?.method === "POST"
+      ) {
+        return { ok: true, json: async () => ({ data: readyCandidates }) };
+      }
+      throw new Error(`unexpected ${String(url)}`);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<MedicationCandidatesPanel encounterId="encounter-7" />);
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: medicationCandidateCopy.requestAction,
+      }),
+    );
+    await screen.findByText("对乙酰氨基酚");
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: medicationCandidateCopy.applyAction,
+      }),
+    );
+    expect(
+      await screen.findByText(/本接诊有处方写入结果待核实/),
+    ).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: medicationCandidateCopy.applyAction,
+      }),
+    );
+    expect(keys).toHaveLength(1);
+    expect(screen.queryByText(/已写入处方草稿/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/草稿已同步/)).not.toBeInTheDocument();
   });
 });

@@ -48,6 +48,7 @@ import { useEncounterDraftWriteGate } from "./workspace/use-encounter-draft-writ
 import {
   blockedDraftWriteReason,
   DRAFT_WRITE_OUTCOME_UNKNOWN,
+  encounterDraftWriteCopy,
 } from "./api/encounter-draft-write-gate";
 import {
   dispensingUnitOptions,
@@ -1595,7 +1596,11 @@ function PrescriptionWorkspace({
           ) : null}
           {error ? <p role="alert">{error}</p> : null}
           {draftWritesLocked ? (
-            <p role="alert">{blockedDraftWriteReason(encounterId)}</p>
+            <>
+              <p role="alert">{blockedDraftWriteReason(encounterId)}</p>
+              <p role="status">{encounterDraftWriteCopy.paperContinuity}</p>
+              <p role="status">{encounterDraftWriteCopy.liveRecoveryBlocked}</p>
+            </>
           ) : null}
           <div className="prescription-panel__actions">
             {!signed ? (

@@ -21,7 +21,10 @@ import {
   visibleDraftLineCount,
 } from "../workspace/visible-prescription-draft";
 import { useEncounterDraftWriteGate } from "../workspace/use-encounter-draft-write-gate";
-import { blockedDraftWriteReason } from "../api/encounter-draft-write-gate";
+import {
+  blockedDraftWriteReason,
+  encounterDraftWriteCopy,
+} from "../api/encounter-draft-write-gate";
 import { dockPulseClass, syncPulseClass } from "../workspace/visit-safety-tone";
 import {
   ClinicApiError,
@@ -1578,7 +1581,26 @@ export function DoctorWorkspacePanel({
                 <div className="v4-rx-manual-entry">
                   <p>{visibleDraftCopy.manualEntryHint}</p>
                   {draftWritesLocked ? (
-                    <p role="alert">{blockedDraftWriteReason(encounter.id)}</p>
+                    <>
+                      <p role="alert">
+                        {blockedDraftWriteReason(encounter.id)}
+                      </p>
+                      <p role="status">
+                        {encounterDraftWriteCopy.paperContinuity}
+                      </p>
+                      <p role="status">
+                        {encounterDraftWriteCopy.liveRecoveryBlocked}
+                      </p>
+                    </>
+                  ) : null}
+                  {draftWritesLocked && onOpenManualPrescription ? (
+                    <Button
+                      onClick={() => onOpenManualPrescription()}
+                      type="button"
+                      variant="secondary"
+                    >
+                      {encounterDraftWriteCopy.viewDraftAction}
+                    </Button>
                   ) : null}
                   <Button
                     onClick={() => onOpenManualPrescription?.()}
