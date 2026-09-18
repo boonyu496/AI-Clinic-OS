@@ -25,13 +25,14 @@ export interface KnowledgeDrugInstructionRouteOptions {
 
 const batchInstructionBodySchema = z.object({
   instructions: z.array(z.record(z.string(), z.unknown())),
-  auditId: z.string().uuid().optional(),
+  auditId: z.string().uuid(),
 });
 
 const reviewInstructionBodySchema = z.object({
   instructionId: z.string().uuid(),
   reviewStatus: z.enum(["APPROVED", "REJECTED"]),
   notes: z.string().optional(),
+  auditId: z.string().uuid(),
 });
 
 function firstHeader(value: string | string[] | undefined): string | undefined {
@@ -82,7 +83,7 @@ export function registerKnowledgeDrugInstructionRoutes(
   options: KnowledgeDrugInstructionRouteOptions,
 ): void {
   // 1. POST /v1/knowledge/releases/:releaseId/drug-instructions
-  // 导入/暂存结构化说明书批次 (初始 reviewStatus 强制为 DRAFT)
+  // 导入/暂存结构化说明书批次 (初始 reviewStatus 强制为 DRAFT，仅限 STAGED+DRAFT 批次)
   app.post(
     "/v1/knowledge/releases/:releaseId/drug-instructions",
     async (request, reply) => {
@@ -104,7 +105,7 @@ export function registerKnowledgeDrugInstructionRoutes(
       requireAllowed(
         authorizationService,
         principal,
-        authorizationActionIds.KNOWLEDGE_RELEASE_READ,
+        authorizationActionIds.KNOWLEDGE_RELEASE_REVIEW,
         context,
       );
 
@@ -122,6 +123,13 @@ export function registerKnowledgeDrugInstructionRoutes(
           "未找到指定知识参考批次。",
         );
       }
+      if (release.status !== "STAGED" || release.reviewStatus !== "DRAFT") {
+        throw new AppError(
+          409,
+          "KNOWLEDGE_RELEASE_NOT_STAGED",
+          "只有处于 STAGED 且 DRAFT 状态的批次才能导入说明书。已生效或已归档批次不得追加说明书。",
+        );
+      }
 
       const instructions: StructuredDrugInstruction[] = body.instructions.map(
         (item) => {
@@ -136,7 +144,6 @@ export function registerKnowledgeDrugInstructionRoutes(
       );
 
       const nowIso = (options.now ? options.now() : new Date()).toISOString();
-      const auditId = body.auditId ?? crypto.randomUUID();
 
       await repository.saveDrugInstructions({
         releaseId,
@@ -144,7 +151,7 @@ export function registerKnowledgeDrugInstructionRoutes(
         clinicId: context.clinicId,
         instructions,
         audit: {
-          id: auditId,
+          id: body.auditId,
           tenantId: context.tenantId,
           clinicId: context.clinicId,
           eventType: "KNOWLEDGE_RELEASE_IMPORTED",
@@ -226,7 +233,7 @@ export function registerKnowledgeDrugInstructionRoutes(
   );
 
   // 3. POST /v1/knowledge/releases/:releaseId/drug-instructions/review
-  // 执业医师显式审核说明书 (严格限制 DOCTOR + PHYSICIAN)
+  // 执业医师显式审核说明书 (严格限制 DOCTOR + PHYSICIAN，自审隔离，同事务审计)
   app.post(
     "/v1/knowledge/releases/:releaseId/drug-instructions/review",
     async (request) => {
@@ -293,32 +300,56 @@ export function registerKnowledgeDrugInstructionRoutes(
         );
       }
 
-      const updated = await repository.reviewDrugInstruction({
-        instructionId: body.instructionId,
-        tenantId: context.tenantId,
-        clinicId: context.clinicId,
-        reviewStatus: body.reviewStatus,
-      });
+      if (release.importedBy && release.importedBy === principal.id) {
+        throw new AppError(
+          403,
+          "KNOWLEDGE_REVIEW_ACCESS_FORBIDDEN",
+          "知识导入者不得审核自己导入的批次下的说明书。",
+          false,
+        );
+      }
 
       const nowIso = (options.now ? options.now() : new Date()).toISOString();
-      await repository.persistAudit({
-        id: crypto.randomUUID(),
+      const auditRecord = {
+        id: body.auditId,
         tenantId: context.tenantId,
         clinicId: context.clinicId,
         eventType:
           body.reviewStatus === "APPROVED"
-            ? "KNOWLEDGE_RELEASE_APPROVED"
-            : "KNOWLEDGE_RELEASE_REJECTED",
+            ? ("KNOWLEDGE_RELEASE_APPROVED" as const)
+            : ("KNOWLEDGE_RELEASE_REJECTED" as const),
         releaseId,
         actorId: principal.id,
-        actorRole: "DOCTOR",
+        actorRole: "DOCTOR" as const,
         correlationId: String(request.id),
         datasetId: release.datasetId,
         contentSha256: release.contentSha256,
         rowCount: 1,
         failureCode: null,
         recordedAt: nowIso,
-      });
+      };
+
+      let updated: StructuredDrugInstruction;
+      try {
+        updated = await repository.reviewDrugInstruction({
+          instructionId: body.instructionId,
+          releaseId,
+          tenantId: context.tenantId,
+          clinicId: context.clinicId,
+          reviewStatus: body.reviewStatus,
+          audit: auditRecord,
+        });
+      } catch (error) {
+        if (error instanceof AppError) {
+          throw error;
+        }
+        throw new AppError(
+          503,
+          "KNOWLEDGE_REVIEW_AUDIT_FAILED",
+          "说明书审核审计持久化失败，状态已回滚。",
+          false,
+        );
+      }
 
       return {
         ok: true,
@@ -333,10 +364,43 @@ export function registerKnowledgeDrugInstructionRoutes(
   );
 
   // 4. GET /v1/knowledge/drugs/:drugCode/instruction
-  // 查询生效西药说明书 (仅返回所属 release 为 ACTIVE+APPROVED 且自身为 APPROVED)
+  // 查询生效西药说明书 (严格鉴权: DOCTOR + PHYSICIAN, 仅返回所属 release 为 ACTIVE+APPROVED 且自身为 APPROVED)
   app.get("/v1/knowledge/drugs/:drugCode/instruction", async (request) => {
     const context = requestContext(request);
     const drugCode = (request.params as { drugCode: string }).drugCode;
+
+    const resolver = requireConfigured(
+      options.principalResolver,
+      "KNOWLEDGE_REVIEW_IDENTITY_UNCONFIGURED",
+      "知识身份校验服务尚未配置。",
+    );
+    const authorizationService = requireConfigured(
+      options.authorizationService,
+      "KNOWLEDGE_REVIEW_AUTHORIZATION_UNCONFIGURED",
+      "知识授权服务尚未配置。",
+    );
+    const principal = await resolver.resolve(request);
+    requireAllowed(
+      authorizationService,
+      principal,
+      authorizationActionIds.KNOWLEDGE_RELEASE_READ,
+      context,
+    );
+
+    const inScope = principal.clinicMemberships.some(
+      (m) =>
+        m.active &&
+        m.tenantId === context.tenantId &&
+        m.clinicId === context.clinicId,
+    );
+    if (!inScope) {
+      throw new AppError(
+        403,
+        "KNOWLEDGE_REVIEW_ACCESS_FORBIDDEN",
+        "无权跨租户或跨诊所查询药品说明书。",
+        false,
+      );
+    }
 
     const repository = requireConfigured(
       options.knowledgeReferenceCatalogRepository,

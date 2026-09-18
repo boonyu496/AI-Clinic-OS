@@ -53,12 +53,13 @@ export interface ProposedMedicationCandidate {
   displayName: string;
   evidence: KnowledgeEvidencePackItem[];
   catalogItemId?: string;
+  instructionStatus?: "CONFIRMED" | "NOT_ESTABLISHED" | undefined;
   catalogBoundUsage?: {
     doseAmount: string;
     doseUnit: "mg" | "mcg" | "g" | "mL" | "IU" | "unit";
     route: "oral" | "iv" | "im" | "sc" | "topical" | "inhale" | "rectal";
     frequency: "once" | "bid" | "tid" | "qid" | "qhs" | "prn" | "q8h";
-    durationDays: string;
+    durationDays?: string | undefined;
   };
 }
 
@@ -82,6 +83,14 @@ export interface MedicationCandidateItem {
   catalogItemId: string | null;
   evidence: KnowledgeEvidencePackItem[];
   safety: MedicationCandidateSafetySummary;
+  instructionStatus?: "CONFIRMED" | "NOT_ESTABLISHED" | undefined;
+  dosageInstruction?: {
+    doseAmount: string;
+    doseUnit: string;
+    route: string;
+    frequency: string;
+    durationDays?: string | undefined;
+  };
   selectable: boolean;
   draftOnly: true;
   formalState: "blocked";
@@ -315,6 +324,25 @@ export function evaluateProposedMedicationCandidate(input: {
       displayName: input.candidate.displayName,
       catalogItemId: input.candidate.catalogItemId ?? null,
       evidence: input.candidate.evidence,
+      ...(input.candidate.instructionStatus !== undefined
+        ? { instructionStatus: input.candidate.instructionStatus }
+        : {}),
+      ...(input.candidate.catalogBoundUsage
+        ? {
+            dosageInstruction: {
+              doseAmount: input.candidate.catalogBoundUsage.doseAmount,
+              doseUnit: input.candidate.catalogBoundUsage.doseUnit,
+              route: input.candidate.catalogBoundUsage.route,
+              frequency: input.candidate.catalogBoundUsage.frequency,
+              ...(input.candidate.catalogBoundUsage.durationDays
+                ? {
+                    durationDays:
+                      input.candidate.catalogBoundUsage.durationDays,
+                  }
+                : {}),
+            },
+          }
+        : {}),
       safety: {
         engineVersion: evaluation.engineVersion,
         rulePackId: evaluation.rulePackId,

@@ -17,25 +17,12 @@ function catalogBoundWesternUsage(
   code: string,
   displayName: string,
 ): Pick<ProposedMedicationCandidate, "catalogBoundUsage"> {
-  const match = catalogItems.find(
-    (item) =>
-      item.status === "ACTIVE" &&
-      (item.clinicalCode === code ||
-        item.name === displayName ||
-        item.genericName === displayName),
-  );
-  if (!match?.doseProfile) {
-    return {};
-  }
-  return {
-    catalogBoundUsage: {
-      doseAmount: match.doseProfile.strengthAmount,
-      doseUnit: match.doseProfile.strengthUnit,
-      route: "oral",
-      frequency: "bid",
-      durationDays: "3",
-    },
-  };
+  void catalogItems;
+  void code;
+  void displayName;
+  // Non-negotiable: synthetic proposer must not invent dosage, route, frequency,
+  // or durationDays without an active, clinician-approved drug instruction.
+  return {};
 }
 
 function kindOf(

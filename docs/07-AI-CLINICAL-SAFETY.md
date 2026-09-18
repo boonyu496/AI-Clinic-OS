@@ -40,6 +40,8 @@ ACI-0231 / WP-3.1 增加诊所范围 **L0 知识检索**：只展示已审核发
 
 ACI-0234 / WP-4.1 诊所医学类型只改变已启用的诊断编码系统、知识权重与 L4 处方模式过滤。它不放宽 Safety Engine、不签署中药包、不启用 `clinic.p0.cross-check`，也不能让 UI 隐藏替代服务端 `DIAGNOSIS_SYSTEM_NOT_ENABLED` / `DIAGNOSIS_CODE_NOT_IN_CATALOG` / `DIAGNOSIS_CATALOG_UNAVAILABLE` / `RX_MODE_NOT_ENABLED`。未配置诊所保持既有受控 ICD-10 路径。GB/T 15657 系统可以出现在中医/中西医结合预设中，但正式目录未导入前该系统签署入口必须停用；合成夹具不得写成 Condition。`TCM_PATENT_RX` 未接线，不得把普通 `WESTERN_DRUG` 推断为中成药。
 
+ACI-0238：西药说明书参考目录为 L4 用药候选提供结构化成人用法用量与出处证据。严禁在无生效说明书时向医生推荐伪造剂量；当药品未建立生效说明书（或说明书未激活）时，候选生成必须显式标记 `instructionStatus: "NOT_ESTABLISHED"`，出处证据包中不得伪造说明书条目。生效说明书缺少最小疗程天数（`minDurationDays`）时，系统严禁兜底硬编码填充（如 `durationDays: "3"`），处方草稿点选写入（`/apply`）端点必须对未建立疗程天数的西药候选拒绝写入（409），促使医生手工指定疗程，严禁将未经验证的默认疗程写入处方草稿。
+
 真实 DeepSeek 调用只被授权用于 development/test 的合成、非患者数据验证。真实患者数据外发、生产诊所启用、自动诊疗与任何 L3–L5 能力均需要独立批准，不能由本开关、Provider、Prompt 或 UI 绕过。
 
 正式生产前需要独立的临床安全、隐私、网络安全、医疗器械软件属性和法律合规评估；本政策不能替代专业意见。

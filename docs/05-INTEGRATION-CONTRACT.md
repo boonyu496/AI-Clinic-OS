@@ -263,3 +263,15 @@ ACI-0187 将 intent 终态转换限定为单调状态：只有 `PENDING` 可被�
 - 查询结果若达到单页最大数量限制（如 `_count=100`）且未获取后续完整页，必须抛出 `502 CLINICAL_RECORD_PAGE_OVERFLOW` 失败关闭，禁止将截断页当成完整阴性事实。
 - 若存在 `status=active` 但缺少正式药品编码（`drugCode` 为空或仅存在无法识别的引用）的活动医嘱，必须将 `CURRENT_MEDICATION` 族状态置为 `NOT_ESTABLISHED`，禁止标为 `CONFIRMED`（未见活动在用药）。
 - 当 `CURRENT_MEDICATION` 为 `NOT_ESTABLISHED` 时，安全引擎对重复治疗（`DUPLICATE_THERAPY`）与药物相互作用（`INTERACTION`）必须双重派发 `ABSTAIN` 判定，绝不静默放行。
+
+## ACI-0238 结构化西药说明书参考目录与审核契约
+
+- 路由与鉴权：
+  - `POST /v1/knowledge/releases/:releaseId/drug-instructions`：动作 `KNOWLEDGE_RELEASE_REVIEW`。仅允许在处于 `status=STAGED && reviewStatus=DRAFT` 的批次下导入说明书；已生效（`ACTIVE`）或已归档批次拒绝追加（409 `KNOWLEDGE_RELEASE_NOT_STAGED`）。导入说明书初始状态强制为 `DRAFT`。请求体必须提供 `auditId: z.string().uuid()` 与说明书条目数组。
+  - `POST /v1/knowledge/releases/:releaseId/drug-instructions/review`：动作 `KNOWLEDGE_RELEASE_REVIEW`（同范围 `DOCTOR + PHYSICIAN`）。严格禁止导入者自审（`release.importedBy === principal.id` 拦截 403 `KNOWLEDGE_REVIEW_ACCESS_FORBIDDEN`）。审核更新与审计写入在同一事务中失败关闭；若审计持久化失败，说明书回滚为 `DRAFT`，对外返回 503 `KNOWLEDGE_REVIEW_AUDIT_FAILED`。审核路径强制校验说明书归属批次（`instruction.releaseId === releaseId`，跨批次报 404），且仅草稿状态可审核（非草稿报 409 `KNOWLEDGE_DRUG_INSTRUCTION_NOT_DRAFT`）。
+  - `GET /v1/knowledge/drugs/:drugCode/instruction`：生效说明书查询端点必须解析请求主体并执行 `KNOWLEDGE_RELEASE_READ` 授权（同范围 `DOCTOR + PHYSICIAN`）。无主体、护士、管理员或跨诊所请求一律 403 `KNOWLEDGE_REVIEW_ACCESS_FORBIDDEN`。仅当批次处于 `ACTIVE + APPROVED` 且说明书处于 `APPROVED` 时才对外可见，否则 404。
+  - `GET /v1/knowledge/releases/:releaseId/drug-instructions`：列表读取要求 `KNOWLEDGE_RELEASE_READ`。
+- L4 用药候选富集与处方草稿写入：
+  - 若查询到生效说明书，为候选注入出处证据并标记 `instructionStatus: "CONFIRMED"`；证据哈希 `contentSha256` 严禁空串；说明书缺少 `minDurationDays` 时不得伪造疗程。
+  - 若未查询到生效说明书，显式标记 `instructionStatus: "NOT_ESTABLISHED"`；严禁在无生效说明书时向医生推荐伪造剂量。
+  - 点选候选写入处方草稿（`apply` 端点）：若候选未建立标准疗程（缺少 `durationDays`），安全引擎判定阻断且端点拒绝写入（409），绝不将硬编码的 `durationDays: "3"` 写入处方草稿。

@@ -905,6 +905,9 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
     instructions: readonly StructuredDrugInstruction[];
     audit?: KnowledgeIngestionAuditRecord;
   }): Promise<void> {
+    if (input.audit) {
+      await this.persistAudit(input.audit);
+    }
     for (const item of input.instructions) {
       const idx = this.drugInstructions.findIndex(
         (d) =>
@@ -918,9 +921,6 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
       } else {
         this.drugInstructions.push({ ...item });
       }
-    }
-    if (input.audit) {
-      await this.persistAudit(input.audit);
     }
   }
 
@@ -966,15 +966,18 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
 
   async reviewDrugInstruction(input: {
     instructionId: string;
+    releaseId: string;
     tenantId: string;
     clinicId: string;
     reviewStatus: "APPROVED" | "REJECTED";
+    audit: KnowledgeIngestionAuditRecord;
   }): Promise<StructuredDrugInstruction> {
     const item = this.drugInstructions.find(
       (d) =>
         d.id === input.instructionId &&
         d.tenantId === input.tenantId &&
-        d.clinicId === input.clinicId,
+        d.clinicId === input.clinicId &&
+        d.releaseId === input.releaseId,
     );
     if (!item) {
       throw new AppError(
@@ -983,6 +986,14 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
         "未找到指定西药说明书。",
       );
     }
+    if (item.reviewStatus !== "DRAFT") {
+      throw new AppError(
+        409,
+        "KNOWLEDGE_DRUG_INSTRUCTION_NOT_DRAFT",
+        "只有草稿状态的西药说明书才能进行审核。",
+      );
+    }
+    await this.persistAudit(input.audit);
     item.reviewStatus = input.reviewStatus;
     return { ...item };
   }

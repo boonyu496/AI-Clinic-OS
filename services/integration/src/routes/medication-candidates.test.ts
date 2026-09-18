@@ -446,7 +446,78 @@ describe("medication candidate API", () => {
       signDraft: vi.fn(),
       declineDraft: vi.fn(),
     };
+    const catalogRepo = new InMemoryKnowledgeReferenceCatalogRepository();
+    const releaseId = "11111111-2222-3333-4444-555555555555";
+    await catalogRepo.saveStagedRelease({
+      release: {
+        id: releaseId,
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        datasetId: "instruction-set",
+        sourceKind: "SYNTHETIC_TEST_ONLY",
+        title: "说明书批次",
+        publisher: "NMPA",
+        versionLabel: "2024V1",
+        licenseKind: "SYNTHETIC_TEST_ONLY",
+        sourceUrl: null,
+        sourceRevision: null,
+        contentSha256: "c".repeat(64),
+        rowCount: 1,
+        status: "ACTIVE",
+        reviewStatus: "APPROVED",
+        importedBy: "doctor-chief",
+        importedAt: "2026-09-18T00:00:00.000Z",
+        reviewedBy: "doctor-chief",
+        reviewedAt: "2026-09-18T00:00:00.000Z",
+        isPatientRecord: false,
+      },
+      audit: {
+        id: "22222222-3333-4444-5555-666666666666",
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        eventType: "KNOWLEDGE_RELEASE_ACTIVATED",
+        releaseId,
+        actorId: "doctor-chief",
+        actorRole: "DOCTOR",
+        correlationId: "corr-inst",
+        datasetId: "instruction-set",
+        contentSha256: "c".repeat(64),
+        rowCount: 1,
+        failureCode: null,
+        recordedAt: "2026-09-18T00:00:00.000Z",
+      },
+    });
+    await catalogRepo.saveDrugInstructions({
+      releaseId,
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      instructions: [
+        {
+          id: "33333333-4444-5555-6666-777777777777",
+          releaseId,
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          drugCode: "PARACETAMOL",
+          genericName: "对乙酰氨基酚片",
+          indications: [{ text: "发热、轻中度疼痛" }],
+          contraindications: [{ text: "严重肝功能不全" }],
+          adultDosage: {
+            doseAmount: "500",
+            doseUnit: "mg",
+            route: "oral",
+            frequency: "tid",
+            minDurationDays: 3,
+            maxDurationDays: 7,
+          },
+          sourceName: "官方说明书范本",
+          versionLabel: "2024V1",
+          reviewStatus: "APPROVED",
+        },
+      ],
+    });
+
     const app = await appWith({
+      knowledgeReferenceCatalogRepository: catalogRepo,
       medicationCandidateRunRepository: runs,
       prescriptionDraftRepository: drafts,
       medicationCandidateProposer: proposerOf([
@@ -816,6 +887,7 @@ describe("medication candidate API", () => {
       (c: { code: string }) => c.code === "AMOXICILLIN",
     );
     expect(candidate).toBeDefined();
+    expect(candidate.instructionStatus).toBe("CONFIRMED");
     // Verify instruction evidence injected
     const instructionEvidence = candidate.evidence.find(
       (e: { evidenceId: string }) => e.evidenceId.startsWith("instruction:"),
@@ -845,5 +917,168 @@ describe("medication candidate API", () => {
         }),
       }),
     );
+  });
+
+  it("marks candidate as NOT_ESTABLISHED and rejects apply with 409 when no active instruction exists (P1-5)", async () => {
+    const catalogRepo = new InMemoryKnowledgeReferenceCatalogRepository();
+    const drafts: PrescriptionDraftRepository = {
+      saveDraft: vi.fn().mockImplementation(async (d) => d),
+      findDraft: vi.fn().mockResolvedValue(null),
+      listDrafts: vi.fn().mockResolvedValue([]),
+    };
+
+    const app = await appWith({
+      knowledgeReferenceCatalogRepository: catalogRepo,
+      prescriptionDraftRepository: drafts,
+      medicationCandidateProposer: proposerOf([
+        {
+          candidateId: "l4:amox",
+          kind: "WESTERN_DRUG",
+          code: "AMOXICILLIN",
+          displayName: "阿莫西林",
+          catalogItemId: CATALOG_ID,
+          evidence: [],
+        },
+      ]),
+    });
+
+    const generated = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(generated.statusCode).toBe(200);
+    const body = generated.json();
+    const candidate = body.data.candidates.find(
+      (c: { code: string }) => c.code === "AMOXICILLIN",
+    );
+    expect(candidate).toBeDefined();
+    expect(candidate.instructionStatus).toBe("NOT_ESTABLISHED");
+
+    // Apply candidate to draft MUST fail with 409 and not write to draft
+    const applied = await app.inject({
+      method: "POST",
+      url: `/v1/encounters/encounter-7/medication-candidates/${candidate.candidateId}/apply`,
+      headers: { ...headers, "idempotency-key": "l4-apply-no-instruction" },
+    });
+    expect(applied.statusCode).toBe(409);
+    expect(drafts.saveDraft).not.toHaveBeenCalled();
+  });
+
+  it("does not fake durationDays=3 when instruction lacks minDurationDays and rejects apply with 409 (P1-5)", async () => {
+    const catalogRepo = new InMemoryKnowledgeReferenceCatalogRepository();
+    const releaseId = "11111111-2222-4333-8444-555555555555";
+    await catalogRepo.saveStagedRelease({
+      release: {
+        id: releaseId,
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        datasetId: "instruction-set",
+        sourceKind: "SYNTHETIC_TEST_ONLY",
+        title: "说明书批次",
+        publisher: "NMPA",
+        versionLabel: "2026-v1",
+        licenseKind: "SYNTHETIC_TEST_ONLY",
+        sourceUrl: null,
+        sourceRevision: null,
+        contentSha256: "c".repeat(64),
+        rowCount: 1,
+        status: "ACTIVE",
+        reviewStatus: "APPROVED",
+        importedBy: "doctor-chief",
+        importedAt: "2026-09-18T00:00:00.000Z",
+        reviewedBy: "doctor-chief",
+        reviewedAt: "2026-09-18T00:00:00.000Z",
+        isPatientRecord: false,
+      },
+      audit: {
+        id: "22222222-3333-4444-8555-666666666666",
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        eventType: "KNOWLEDGE_RELEASE_ACTIVATED",
+        releaseId,
+        actorId: "doctor-chief",
+        actorRole: "DOCTOR",
+        correlationId: "corr-inst",
+        datasetId: "instruction-set",
+        contentSha256: "c".repeat(64),
+        rowCount: 1,
+        failureCode: null,
+        recordedAt: "2026-09-18T00:00:00.000Z",
+      },
+    });
+
+    await catalogRepo.saveDrugInstructions({
+      releaseId,
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      instructions: [
+        {
+          id: "33333333-4444-4555-8666-777777777777",
+          releaseId,
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          drugCode: "AMOXICILLIN",
+          genericName: "阿莫西林胶囊",
+          indications: [{ text: "呼吸道感染", icd10Code: "J06" }],
+          contraindications: [{ text: "青霉素过敏" }],
+          adultDosage: {
+            doseAmount: "500",
+            doseUnit: "mg",
+            route: "oral",
+            frequency: "tid",
+            // minDurationDays intentionally omitted
+          },
+          sourceName: "官方说明书范本",
+          versionLabel: "2024V1",
+          reviewStatus: "APPROVED",
+        },
+      ],
+    });
+
+    const drafts: PrescriptionDraftRepository = {
+      saveDraft: vi.fn().mockImplementation(async (d) => d),
+      findDraft: vi.fn().mockResolvedValue(null),
+      listDrafts: vi.fn().mockResolvedValue([]),
+    };
+
+    const app = await appWith({
+      knowledgeReferenceCatalogRepository: catalogRepo,
+      prescriptionDraftRepository: drafts,
+      medicationCandidateProposer: proposerOf([
+        {
+          candidateId: "l4:amox",
+          kind: "WESTERN_DRUG",
+          code: "AMOXICILLIN",
+          displayName: "阿莫西林",
+          catalogItemId: CATALOG_ID,
+          evidence: [],
+        },
+      ]),
+    });
+
+    const generated = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(generated.statusCode).toBe(200);
+    const body = generated.json();
+    const candidate = body.data.candidates.find(
+      (c: { code: string }) => c.code === "AMOXICILLIN",
+    );
+    expect(candidate).toBeDefined();
+    expect(candidate.instructionStatus).toBe("CONFIRMED");
+    // CRITICAL: candidate MUST NOT have faked durationDays = "3"
+    expect(candidate.catalogBoundUsage?.durationDays).toBeUndefined();
+
+    // Apply candidate to draft MUST fail with 409 because duration is missing/blocked and not save draft
+    const applied = await app.inject({
+      method: "POST",
+      url: `/v1/encounters/encounter-7/medication-candidates/${candidate.candidateId}/apply`,
+      headers: { ...headers, "idempotency-key": "l4-apply-missing-duration" },
+    });
+    expect(applied.statusCode).toBe(409);
+    expect(drafts.saveDraft).not.toHaveBeenCalled();
   });
 });

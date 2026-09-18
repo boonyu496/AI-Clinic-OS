@@ -684,9 +684,25 @@ describe("PostgresKnowledgeReferenceCatalogRepository", () => {
     // Doctor reviews instruction to APPROVED
     const reviewed = await memoryRepo.reviewDrugInstruction({
       instructionId: "inst-test-1",
+      releaseId: "rel-inst-1",
       tenantId: "ten_test",
       clinicId: "cli_test",
       reviewStatus: "APPROVED",
+      audit: {
+        id: "aud-inst-appr",
+        tenantId: "ten_test",
+        clinicId: "cli_test",
+        eventType: "KNOWLEDGE_RELEASE_APPROVED",
+        releaseId: "rel-inst-1",
+        actorId: "doctor-1",
+        actorRole: "DOCTOR",
+        correlationId: "corr-inst-rev",
+        datasetId: "ds-instructions",
+        contentSha256: "b".repeat(64),
+        rowCount: 1,
+        failureCode: null,
+        recordedAt: "2026-09-18T01:00:00.000Z",
+      },
     });
     expect(reviewed.reviewStatus).toBe("APPROVED");
 

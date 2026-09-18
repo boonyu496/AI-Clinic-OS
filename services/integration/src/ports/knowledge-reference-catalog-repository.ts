@@ -170,8 +170,10 @@ export interface KnowledgeReferenceCatalogRepository {
   }): Promise<StructuredDrugInstruction[]>;
   reviewDrugInstruction(input: {
     instructionId: string;
+    releaseId: string;
     tenantId: string;
     clinicId: string;
     reviewStatus: "APPROVED" | "REJECTED";
+    audit: KnowledgeIngestionAuditRecord;
   }): Promise<StructuredDrugInstruction>;
 }

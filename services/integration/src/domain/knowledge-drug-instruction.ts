@@ -70,14 +70,14 @@ export interface StructuredDrugInstruction {
   indications: readonly DrugIndication[];
   contraindications: readonly DrugContraindication[];
   adultDosage: StructuredDrugDosage;
-  pediatricDosage?: PediatricDosageGuidance | null;
-  precautions?: readonly string[];
-  interactions?: readonly DrugInteractionNotice[];
-  adverseReactions?: readonly string[];
+  pediatricDosage?: PediatricDosageGuidance | null | undefined;
+  precautions?: readonly string[] | undefined;
+  interactions?: readonly DrugInteractionNotice[] | undefined;
+  adverseReactions?: readonly string[] | undefined;
   sourceName: string;
-  sourceUrl?: string | null;
+  sourceUrl?: string | null | undefined;
   versionLabel: string;
-  publishedDate?: string | null;
+  publishedDate?: string | null | undefined;
   reviewStatus: "DRAFT" | "APPROVED" | "REJECTED";
 }
 
@@ -365,9 +365,8 @@ export function validateStructuredDrugInstruction(
     pediatricDosage:
       typeof raw.pediatricDosage === "object" && raw.pediatricDosage !== null
         ? {
-            allowed: Boolean(
-              (raw.pediatricDosage as Record<string, unknown>).allowed,
-            ),
+            allowed:
+              (raw.pediatricDosage as Record<string, unknown>).allowed === true,
             guidance:
               typeof (raw.pediatricDosage as Record<string, unknown>)
                 .guidance === "string"

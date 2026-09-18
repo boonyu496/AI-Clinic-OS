@@ -204,6 +204,7 @@ SELECT i.id, i.release_id, i.tenant_id, i.clinic_id, i.drug_code, i.generic_name
  WHERE i.tenant_id = $1 AND i.clinic_id = $2 AND i.drug_code = $3
    AND i.review_status = 'APPROVED'
    AND r.status = 'ACTIVE' AND r.review_status = 'APPROVED'
+ ORDER BY i.created_at DESC
  LIMIT 1`.trim();
 
 export const listDrugInstructionsByReleaseSql = `
@@ -218,7 +219,7 @@ SELECT id, release_id, tenant_id, clinic_id, drug_code, generic_name,
 export const updateDrugInstructionReviewSql = `
 UPDATE knowledge_reference_drug_instruction
    SET review_status = $1, updated_at = CURRENT_TIMESTAMP
- WHERE tenant_id = $2 AND clinic_id = $3 AND id = $4
+ WHERE tenant_id = $2 AND clinic_id = $3 AND release_id = $4 AND id = $5 AND review_status = 'DRAFT'
  RETURNING id, release_id, tenant_id, clinic_id, drug_code, generic_name,
            approval_number, dosage_form, strength, indications, contraindications,
            adult_dosage, pediatric_dosage, precautions, interactions, adverse_reactions,
@@ -1659,11 +1660,10 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
     clinicId: string;
     drugCode: string;
   }): Promise<StructuredDrugInstruction | null> {
-    const result = await this.sql.query(findActiveDrugInstructionSql, [
-      scope.tenantId,
-      scope.clinicId,
-      scope.drugCode,
-    ]);
+    const result = await this.sql.query<KnowledgeDrugInstructionDbRow>(
+      findActiveDrugInstructionSql,
+      [scope.tenantId, scope.clinicId, scope.drugCode],
+    );
     const row = result.rows[0];
     if (!row) return null;
     return mapDrugInstructionRow(row);
@@ -1674,35 +1674,60 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
     clinicId: string;
     releaseId: string;
   }): Promise<StructuredDrugInstruction[]> {
-    const result = await this.sql.query(listDrugInstructionsByReleaseSql, [
-      scope.tenantId,
-      scope.clinicId,
-      scope.releaseId,
-    ]);
+    const result = await this.sql.query<KnowledgeDrugInstructionDbRow>(
+      listDrugInstructionsByReleaseSql,
+      [scope.tenantId, scope.clinicId, scope.releaseId],
+    );
     return result.rows.map(mapDrugInstructionRow);
   }
 
   async reviewDrugInstruction(input: {
     instructionId: string;
+    releaseId: string;
     tenantId: string;
     clinicId: string;
     reviewStatus: "APPROVED" | "REJECTED";
+    audit: KnowledgeIngestionAuditRecord;
   }): Promise<StructuredDrugInstruction> {
-    const result = await this.sql.query(updateDrugInstructionReviewSql, [
-      input.reviewStatus,
-      input.tenantId,
-      input.clinicId,
-      input.instructionId,
-    ]);
-    const row = result.rows[0];
-    if (!row) {
-      throw new AppError(
-        404,
-        "DRUG_INSTRUCTION_NOT_FOUND",
-        "未找到指定西药说明书。",
+    return await runKnowledgeWriteTransaction(this.sql, async (trx) => {
+      const result = await trx.query<KnowledgeDrugInstructionDbRow>(
+        updateDrugInstructionReviewSql,
+        [
+          input.reviewStatus,
+          input.tenantId,
+          input.clinicId,
+          input.releaseId,
+          input.instructionId,
+        ],
       );
-    }
-    return mapDrugInstructionRow(row);
+      const row = result.rows[0];
+      if (!row) {
+        const check = await trx.query<{ review_status: string }>(
+          `SELECT review_status FROM knowledge_reference_drug_instruction
+            WHERE tenant_id = $1 AND clinic_id = $2 AND release_id = $3 AND id = $4`,
+          [
+            input.tenantId,
+            input.clinicId,
+            input.releaseId,
+            input.instructionId,
+          ],
+        );
+        if (check.rows.length === 0) {
+          throw new AppError(
+            404,
+            "DRUG_INSTRUCTION_NOT_FOUND",
+            "未找到指定西药说明书。",
+          );
+        }
+        throw new AppError(
+          409,
+          "KNOWLEDGE_DRUG_INSTRUCTION_NOT_DRAFT",
+          "只有草稿状态的西药说明书才能进行审核。",
+        );
+      }
+      await insertAudit(trx, input.audit);
+      return mapDrugInstructionRow(row);
+    });
   }
 }
 
@@ -1782,7 +1807,39 @@ function parseJsonIfNeeded<T>(val: unknown, fallback: T): T {
   return fallback;
 }
 
-function mapDrugInstructionRow(row: any): StructuredDrugInstruction {
+export interface KnowledgeDrugInstructionDbRow {
+  id: string;
+  release_id: string;
+  tenant_id: string;
+  clinic_id: string;
+  drug_code: string;
+  generic_name: string;
+  approval_number: string | null;
+  dosage_form: string | null;
+  strength: string | null;
+  indications: unknown;
+  contraindications: unknown;
+  adult_dosage: unknown;
+  pediatric_dosage: unknown | null;
+  precautions: unknown | null;
+  interactions: unknown | null;
+  adverse_reactions: unknown | null;
+  source_name: string;
+  source_url: string | null;
+  version_label: string;
+  published_date: string | null;
+  review_status: "DRAFT" | "APPROVED" | "REJECTED";
+}
+
+function mapDrugInstructionRow(
+  row: KnowledgeDrugInstructionDbRow,
+): StructuredDrugInstruction {
+  const adult = parseJsonIfNeeded<
+    StructuredDrugInstruction["adultDosage"] | null
+  >(row.adult_dosage, null);
+  if (!adult) {
+    throw new Error("西药说明书行成人用法用量数据损坏。");
+  }
   return {
     id: row.id,
     releaseId: row.release_id,
@@ -1793,18 +1850,31 @@ function mapDrugInstructionRow(row: any): StructuredDrugInstruction {
     approvalNumber: row.approval_number ?? null,
     dosageForm: row.dosage_form ?? null,
     strength: row.strength ?? null,
-    indications: parseJsonIfNeeded(row.indications, []),
-    contraindications: parseJsonIfNeeded(row.contraindications, []),
-    adultDosage: parseJsonIfNeeded(row.adult_dosage, null) as any,
+    indications: parseJsonIfNeeded<StructuredDrugInstruction["indications"]>(
+      row.indications,
+      [],
+    ),
+    contraindications: parseJsonIfNeeded<
+      StructuredDrugInstruction["contraindications"]
+    >(row.contraindications, []),
+    adultDosage: adult,
     pediatricDosage: row.pediatric_dosage
-      ? parseJsonIfNeeded(row.pediatric_dosage, null)
+      ? parseJsonIfNeeded<StructuredDrugInstruction["pediatricDosage"]>(
+          row.pediatric_dosage,
+          null,
+        )
       : null,
-    precautions: row.precautions ? parseJsonIfNeeded(row.precautions, []) : [],
+    precautions: row.precautions
+      ? parseJsonIfNeeded<string[]>(row.precautions, [])
+      : [],
     interactions: row.interactions
-      ? parseJsonIfNeeded(row.interactions, [])
+      ? parseJsonIfNeeded<StructuredDrugInstruction["interactions"]>(
+          row.interactions,
+          [],
+        )
       : [],
     adverseReactions: row.adverse_reactions
-      ? parseJsonIfNeeded(row.adverse_reactions, [])
+      ? parseJsonIfNeeded<string[]>(row.adverse_reactions, [])
       : [],
     sourceName: row.source_name,
     sourceUrl: row.source_url ?? null,

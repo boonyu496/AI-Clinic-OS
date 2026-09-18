@@ -95,3 +95,12 @@ Integration 迁移 `0048_knowledge_reference_catalog.sql` 增加平台知识参�
 - 采集脚手架在 `tools/knowledge-ingestion/`。GitHub 克隆与 NMPA 原始页在 `data/raw/`，不进 git。
 - 中药安全规则是第一方并行包 `clinic.p0.tcm-core` v1，**不是**已会签 `clinic.p0.core` v1 的原地改写，生产钉扎仍只有西药包。
 - ACI-0234 / WP-4.1：已配置诊所的 L0 检索使用派生 Knowledge Profile（西医 `clinic.p0.western-default.v1`、中医 `clinic.p0.tcm-default.v1`、结合 `clinic.p0.combined-default.v1`）。客户端不得改用其他 profile 以扩大知识域。未配置诊所保持结合默认权重。这不是知识库已填充，也不是把未会签中药包标生产就绪。
+
+## 结构化西药说明书参考目录与审核（ACI-0238）
+
+- 加法迁移 `0059_knowledge_reference_drug_instruction.sql` 建立结构化西药说明书表 `knowledge_reference_drug_instruction`，外键包含 `(release_id, tenant_id, clinic_id)`，唯一约束为 `(tenant_id, clinic_id, release_id, drug_code)`。说明书包括适应证（文本与可选 ICD-10）、禁忌症、成人用法用量、儿科指导及注意事项。
+- 说明书初始导入强制为 `DRAFT`，且仅允许在处于 `status=STAGED && reviewStatus=DRAFT` 的批次下导入；已处于 `ACTIVE` 的生效批次不得追加导入（409 `KNOWLEDGE_RELEASE_NOT_STAGED`）。
+- 说明书审核由执业医师（`DOCTOR + PHYSICIAN`）显式执行，且严格遵守导入者自审隔离（`release.importedBy === principal.id` 报 403 拒绝）。
+- 审核状态更新与审计持久化在同一事务中完成；若审计持久化失败，说明书状态回滚为 `DRAFT`，接口返回 503 `KNOWLEDGE_REVIEW_AUDIT_FAILED`，实现失败关闭。
+- 生效说明书查询（`findActiveDrugInstruction` 与 `GET /v1/knowledge/drugs/:drugCode/instruction`）要求说明书所属批次处于 `ACTIVE + APPROVED` 且说明书行本身处于 `APPROVED`。GET 查询接口必须执行主体解析与权限校验，未授权请求拒绝（403）。
+- 说明书数据作为诊所范围知识参考层，绝不持久化为 Medplum 患者事实记录或第二套患者数据。

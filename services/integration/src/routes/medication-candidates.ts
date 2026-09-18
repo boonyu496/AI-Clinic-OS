@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import { createClinicP0TcmCoreRulePack } from "../adapters/safety/clinic-p0-tcm-core-rule-pack.js";
 import { SyntheticMedicationCandidateProposer } from "../adapters/medication-candidates/synthetic-medication-candidate-proposer.js";
@@ -334,6 +334,11 @@ export function registerMedicationCandidateRoutes(
                     },
                   );
                 if (instruction) {
+                  const sha = createHash("sha256")
+                    .update(
+                      `${instruction.drugCode}:${instruction.genericName}:${instruction.versionLabel}`,
+                    )
+                    .digest("hex");
                   const instructionEvidence: KnowledgeEvidencePackItem = {
                     evidenceId: `instruction:${instruction.id}`,
                     chunkId: `instruction-chunk:${instruction.id}`,
@@ -346,7 +351,7 @@ export function registerMedicationCandidateRoutes(
                     code: instruction.drugCode,
                     identityKind: "drug",
                     releaseId: instruction.releaseId,
-                    contentSha256: "",
+                    contentSha256: sha,
                     originalSource: instruction.sourceName,
                     keywordScore: 1,
                     vectorScore: null,
@@ -356,18 +361,27 @@ export function registerMedicationCandidateRoutes(
                   };
                   return {
                     ...cand,
+                    instructionStatus: "CONFIRMED" as const,
                     catalogBoundUsage: {
                       doseAmount: instruction.adultDosage.doseAmount,
                       doseUnit: instruction.adultDosage.doseUnit,
                       route: instruction.adultDosage.route,
                       frequency: instruction.adultDosage.frequency,
-                      durationDays: String(
-                        instruction.adultDosage.minDurationDays ?? 3,
-                      ),
+                      ...(instruction.adultDosage.minDurationDays !== undefined
+                        ? {
+                            durationDays: String(
+                              instruction.adultDosage.minDurationDays,
+                            ),
+                          }
+                        : {}),
                     },
                     evidence: [...cand.evidence, instructionEvidence],
                   };
                 }
+                return {
+                  ...cand,
+                  instructionStatus: "NOT_ESTABLISHED" as const,
+                };
               }
               return cand;
             }),
@@ -553,7 +567,9 @@ export function registerMedicationCandidateRoutes(
             doseUnit: activeInst.adultDosage.doseUnit,
             route: activeInst.adultDosage.route,
             frequency: activeInst.adultDosage.frequency,
-            durationDays: String(activeInst.adultDosage.minDurationDays ?? 3),
+            ...(activeInst.adultDosage.minDurationDays !== undefined
+              ? { durationDays: String(activeInst.adultDosage.minDurationDays) }
+              : {}),
           };
         }
       }
@@ -564,7 +580,15 @@ export function registerMedicationCandidateRoutes(
       const dispensingUnit = prefill.dispensingUnit ?? "tablet";
       const route = usageFromInstruction.route ?? "oral";
       const frequency = usageFromInstruction.frequency ?? "bid";
-      const durationDays = usageFromInstruction.durationDays ?? "3";
+      const durationDays = usageFromInstruction.durationDays;
+      if (!durationDays) {
+        throw new AppError(
+          409,
+          "MEDICATION_CANDIDATE_DURATION_NOT_ESTABLISHED",
+          "用药候选缺疗程天数，禁止伪造疗程写入处方草稿。请医生手工指定疗程。",
+          false,
+        );
+      }
       const doseAmount =
         usageFromInstruction.doseAmount ??
         catalog?.doseProfile?.strengthAmount ??
