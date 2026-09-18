@@ -20,6 +20,8 @@ import {
   visibleDraftCopy,
   visibleDraftLineCount,
 } from "../workspace/visible-prescription-draft";
+import { useEncounterDraftWriteGate } from "../workspace/use-encounter-draft-write-gate";
+import { blockedDraftWriteReason } from "../api/encounter-draft-write-gate";
 import { dockPulseClass, syncPulseClass } from "../workspace/visit-safety-tone";
 import {
   ClinicApiError,
@@ -1086,10 +1088,13 @@ export function DoctorWorkspacePanel({
   const [visibleDraftLoad, setVisibleDraftLoad] = useState<
     "loading" | "ready" | "error" | "unverifiable"
   >("loading");
+  const draftWriteGate = useEncounterDraftWriteGate(encounter.id);
+  const draftWritesLocked = Boolean(draftWriteGate);
 
   const totalRxKinds = visibleDraftLineCount(visibleDraft);
   const draftReceipt = draftSyncReceipt({
     loadState: visibleDraftLoad,
+    writeLocked: draftWritesLocked,
     ...(visibleDraft?.updatedAt
       ? { updatedAt: formatDateTime(visibleDraft.updatedAt) }
       : {}),
@@ -1572,11 +1577,14 @@ export function DoctorWorkspacePanel({
                 </div>
                 <div className="v4-rx-manual-entry">
                   <p>{visibleDraftCopy.manualEntryHint}</p>
+                  {draftWritesLocked ? (
+                    <p role="alert">{blockedDraftWriteReason(encounter.id)}</p>
+                  ) : null}
                   <Button
                     onClick={() => onOpenManualPrescription?.()}
                     type="button"
                     variant="secondary"
-                    disabled={!onOpenManualPrescription}
+                    disabled={!onOpenManualPrescription || draftWritesLocked}
                   >
                     {visibleDraftCopy.manualEntryAction}
                   </Button>
@@ -1586,9 +1594,7 @@ export function DoctorWorkspacePanel({
               <VisiblePrescriptionDraftTable
                 encounterId={encounter.id}
                 reloadToken={prescriptionDraftEpoch}
-                onMutated={() =>
-                  setPrescriptionDraftEpoch((epoch) => epoch + 1)
-                }
+                writeLocked={draftWritesLocked}
                 onSnapshot={(snapshot) => {
                   setVisibleDraftLoad(snapshot.loadState);
                   setVisibleDraft(snapshot.draft);

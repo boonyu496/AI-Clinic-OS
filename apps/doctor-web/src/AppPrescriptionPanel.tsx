@@ -44,6 +44,11 @@ import {
   type FrequentCatalogPin,
   type PrescriptionHistorySource,
 } from "./workspace/prescription-reuse";
+import { useEncounterDraftWriteGate } from "./workspace/use-encounter-draft-write-gate";
+import {
+  blockedDraftWriteReason,
+  DRAFT_WRITE_OUTCOME_UNKNOWN,
+} from "./api/encounter-draft-write-gate";
 import {
   dispensingUnitOptions,
   doseUnitOptions,
@@ -473,6 +478,8 @@ function PrescriptionWorkspace({
   >([]);
   const [reuseSourceLabel, setReuseSourceLabel] = useState<string>();
   const [copiedFrom, setCopiedFrom] = useState<PrescriptionCopiedFrom>();
+  const draftWriteGate = useEncounterDraftWriteGate(encounterId);
+  const draftWritesLocked = Boolean(draftWriteGate);
 
   useEffect(() => {
     let active = true;
@@ -692,6 +699,7 @@ function PrescriptionWorkspace({
   const canSave =
     !signed &&
     !working &&
+    !draftWritesLocked &&
     lines.some(lineIsComplete) &&
     lines.filter(lineHasContent).every(lineIsComplete);
   const mappedErpItemCode =
@@ -876,6 +884,13 @@ function PrescriptionWorkspace({
 
   async function persistDraft(): Promise<PrescriptionDraft> {
     const completeLines = lines.filter(lineIsComplete);
+    if (draftWritesLocked) {
+      throw new ClinicApiError(
+        DRAFT_WRITE_OUTCOME_UNKNOWN,
+        blockedDraftWriteReason(encounterId) ??
+          "本接诊有处方写入结果待核实。未当作已保存。",
+      );
+    }
     if (
       completeLines.length === 0 ||
       !lines.filter(lineHasContent).every(lineIsComplete)
@@ -1005,8 +1020,15 @@ function PrescriptionWorkspace({
           ? "warning"
           : "info";
   const signDisabled =
-    signed || working || !draft || dirty || blocked || safetyUnavailable;
-  const evaluateDisabled = signed || working || !draft || dirty;
+    signed ||
+    working ||
+    !draft ||
+    dirty ||
+    blocked ||
+    safetyUnavailable ||
+    draftWritesLocked;
+  const evaluateDisabled =
+    signed || working || !draft || dirty || draftWritesLocked;
   const totalSuggestion = suggestedDispenseTotal({
     doseAmount: line.doseAmount,
     doseUnit: line.doseUnit,
@@ -1572,6 +1594,9 @@ function PrescriptionWorkspace({
             </label>
           ) : null}
           {error ? <p role="alert">{error}</p> : null}
+          {draftWritesLocked ? (
+            <p role="alert">{blockedDraftWriteReason(encounterId)}</p>
+          ) : null}
           <div className="prescription-panel__actions">
             {!signed ? (
               <Button
@@ -1617,7 +1642,9 @@ function PrescriptionWorkspace({
               </Button>
             ) : null}
             <Button
-              disabled={signed || working || !draft || dirty}
+              disabled={
+                signed || working || !draft || dirty || draftWritesLocked
+              }
               onClick={() =>
                 void run(async () => {
                   const declined = await declinePrescription(

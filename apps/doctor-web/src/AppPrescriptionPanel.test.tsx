@@ -8,9 +8,11 @@ import {
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DispensePanel, PrescriptionPanel } from "./AppPrescriptionPanel";
 import { MIXED_COPY_SOURCE_MESSAGE } from "./workspace/prescription-reuse";
+import { resetEncounterDraftWriteGateForTests } from "./api/encounter-draft-write-gate";
 
 afterEach(() => {
   cleanup();
+  resetEncounterDraftWriteGateForTests();
   vi.unstubAllGlobals();
 });
 

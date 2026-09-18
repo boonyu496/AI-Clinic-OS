@@ -11,9 +11,14 @@ import {
   MedicationCandidatesPanel,
 } from "./MedicationCandidatesPanel";
 import { medicationCandidateCopy } from "./medication-candidate-copy";
+import {
+  encounterDraftWriteCopy,
+  resetEncounterDraftWriteGateForTests,
+} from "../api/encounter-draft-write-gate";
 
 afterEach(() => {
   cleanup();
+  resetEncounterDraftWriteGateForTests();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
@@ -459,5 +464,114 @@ describe("MedicationCandidatesPanel fail-closed apply", () => {
     await waitFor(() => {
       expect(screen.queryByText("旧接诊药")).not.toBeInTheDocument();
     });
+  });
+});
+
+describe("MedicationCandidatesPanel unknown apply outcome", () => {
+  const readyCandidates = {
+    state: "ready",
+    draftOnly: true,
+    formalState: "blocked",
+    knowledgeDegraded: false,
+    abstention: null,
+    candidates: [
+      {
+        candidateId: "l4-ok",
+        kind: "WESTERN_DRUG",
+        displayName: "对乙酰氨基酚",
+        selectable: true,
+        draftOnly: true,
+        formalState: "blocked",
+        safety: { l4Overall: "ABSTAINED", l4SafetyPassed: false },
+        evidence: [{ displayLabel: "合成夹具（非官方出处）" }],
+      },
+    ],
+  };
+
+  it("keeps the original apply key after a lost receipt and does not POST a second key", async () => {
+    const keys: string[] = [];
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      if (String(url).includes("/apply")) {
+        keys.push(new Headers(init?.headers).get("Idempotency-Key") ?? "");
+        throw new TypeError("Failed to fetch");
+      }
+      if (
+        String(url).includes("/medication-candidates") &&
+        init?.method === "POST"
+      ) {
+        return { ok: true, json: async () => ({ data: readyCandidates }) };
+      }
+      if (String(url).includes("/prescription-draft")) {
+        return {
+          ok: true,
+          json: async () => ({
+            data: {
+              prescription: {
+                id: "rx-1",
+                encounterId: "encounter-7",
+                status: "DRAFT",
+                version: 1,
+                lines: [{ lineId: "keep", drugDisplayName: "旧行" }],
+                updatedAt: "2026-09-17T12:00:00.000Z",
+              },
+            },
+          }),
+        };
+      }
+      throw new Error(`unexpected ${String(url)}`);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const onOpenManualPrescription = vi.fn();
+    render(
+      <MedicationCandidatesPanel
+        encounterId="encounter-7"
+        onOpenManualPrescription={onOpenManualPrescription}
+      />,
+    );
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: medicationCandidateCopy.requestAction,
+      }),
+    );
+    await screen.findByText("对乙酰氨基酚");
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: medicationCandidateCopy.applyAction,
+      }),
+    );
+    expect(
+      await screen.findByText(/本接诊有处方写入结果待核实/),
+    ).toBeInTheDocument();
+    expect(keys).toHaveLength(1);
+    expect(keys[0]).toMatch(/^l4-apply:encounter-7:l4-ok:/);
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: medicationCandidateCopy.applyAction,
+      }),
+    );
+    expect(keys).toHaveLength(1);
+    expect(
+      screen.getByRole("button", {
+        name: medicationCandidateCopy.manualEntryAction,
+      }),
+    ).toBeDisabled();
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: encounterDraftWriteCopy.reconcileAction,
+      }),
+    );
+    expect(
+      await screen.findByText(/只读核对仍不能证明原操作成功或失败/),
+    ).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: medicationCandidateCopy.applyAction,
+      }),
+    );
+    expect(keys).toEqual([keys[0]]);
+    expect(onOpenManualPrescription).not.toHaveBeenCalled();
+    expect(
+      fetchMock.mock.calls.filter((call) => String(call[0]).includes("/apply")),
+    ).toHaveLength(1);
   });
 });

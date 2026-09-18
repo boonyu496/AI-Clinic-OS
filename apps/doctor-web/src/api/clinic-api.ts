@@ -1,3 +1,12 @@
+import {
+  beginEncounterDraftWrite,
+  blockedDraftWriteReason,
+  confirmEncounterDraftWriteOutcome,
+  DRAFT_WRITE_OUTCOME_UNKNOWN,
+  isDefiniteDraftWriteRejection,
+  markEncounterDraftWriteUnverifiable,
+} from "./encounter-draft-write-gate";
+
 export interface PatientCandidate {
   id: string;
   displayName: string;
@@ -2767,6 +2776,10 @@ export async function savePrescriptionDraft(
     copiedFrom?: PrescriptionCopiedFrom | null;
   },
 ): Promise<PrescriptionDraft> {
+  const blocked = blockedDraftWriteReason(encounterId);
+  if (blocked) {
+    throw new ClinicApiError(DRAFT_WRITE_OUTCOME_UNKNOWN, blocked);
+  }
   const response = await apiRequest<{
     data: { prescription: PrescriptionDraft };
   }>(`/v1/encounters/${encodeURIComponent(encounterId)}/prescription-draft`, {
@@ -3164,20 +3177,43 @@ export async function requestMedicationCandidates(
 export async function applyMedicationCandidate(
   encounterId: string,
   candidateId: string,
+  idempotencyKey: string,
 ): Promise<{ signed: boolean; draftOnly: true; formalState: "blocked" }> {
-  const response = await apiRequest<{
-    data: { signed: boolean; draftOnly: true; formalState: "blocked" };
-  }>(
-    `/v1/encounters/${encodeURIComponent(encounterId)}/medication-candidates/${encodeURIComponent(candidateId)}/apply`,
-    {
-      method: "POST",
-      headers: {
-        "Idempotency-Key":
-          globalThis.crypto?.randomUUID?.() ?? `l4-apply-${Date.now()}`,
+  const blocked = blockedDraftWriteReason(encounterId);
+  if (blocked) {
+    throw new ClinicApiError(DRAFT_WRITE_OUTCOME_UNKNOWN, blocked);
+  }
+  beginEncounterDraftWrite({
+    encounterId,
+    operationKey: idempotencyKey,
+    kind: "l4-apply",
+  });
+  try {
+    const response = await apiRequest<{
+      data: { signed: boolean; draftOnly: true; formalState: "blocked" };
+    }>(
+      `/v1/encounters/${encodeURIComponent(encounterId)}/medication-candidates/${encodeURIComponent(candidateId)}/apply`,
+      {
+        method: "POST",
+        headers: {
+          "Idempotency-Key": idempotencyKey,
+        },
       },
-    },
-  );
-  return response.data;
+    );
+    confirmEncounterDraftWriteOutcome(encounterId, idempotencyKey);
+    return response.data;
+  } catch (error) {
+    if (isDefiniteDraftWriteRejection(error)) {
+      confirmEncounterDraftWriteOutcome(encounterId, idempotencyKey);
+    } else {
+      markEncounterDraftWriteUnverifiable({
+        encounterId,
+        operationKey: idempotencyKey,
+        kind: "l4-apply",
+      });
+    }
+    throw error;
+  }
 }
 
 export type DisplayFontScale = "standard" | "large" | "extra-large";

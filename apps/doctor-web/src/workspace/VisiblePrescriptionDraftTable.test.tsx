@@ -1,30 +1,13 @@
-import {
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-} from "@testing-library/react";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { VisiblePrescriptionDraftTable } from "./VisiblePrescriptionDraftTable";
-import {
-  draftDeleteOperationKey,
-  visibleDraftCopy,
-} from "./visible-prescription-draft";
+import { visibleDraftCopy } from "./visible-prescription-draft";
 
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
-
-function namedButton(name: string, index = 0) {
-  const button = screen.getAllByRole("button", { name })[index];
-  if (!button) {
-    throw new Error(`missing button ${name} at ${index}`);
-  }
-  return button;
-}
 
 function line(id: string, name: string) {
   return {
@@ -76,30 +59,6 @@ function jsonResponse(body: unknown, ok = true, status = 200) {
   };
 }
 
-function rejectEmptyLinesPut(url: string, init: RequestInit | undefined) {
-  if (
-    String(url).includes("/prescription-draft") &&
-    (init?.method === "PUT" || init?.method === "POST")
-  ) {
-    const body = JSON.parse(String(init.body ?? "{}")) as {
-      lines?: unknown[];
-    };
-    if (!Array.isArray(body.lines) || body.lines.length < 1) {
-      return jsonResponse(
-        {
-          error: {
-            code: "VALIDATION_ERROR",
-            message: "处方草稿至少需要一行。",
-          },
-        },
-        false,
-        400,
-      );
-    }
-  }
-  return undefined;
-}
-
 describe("VisiblePrescriptionDraftTable", () => {
   it("shows the formal draft after apply reload and does not keep a second local list", async () => {
     const fetchMock = vi.fn(async (url: string) => {
@@ -140,6 +99,12 @@ describe("VisiblePrescriptionDraftTable", () => {
     expect(
       screen.getAllByText(visibleDraftCopy.amountUnknown).length,
     ).toBeGreaterThan(0);
+    expect(
+      screen.getByText(visibleDraftCopy.tableReadOnly),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "删除" }),
+    ).not.toBeInTheDocument();
 
     fetchMock.mockImplementation(async (url: string) => {
       if (String(url).includes("/prescription")) {
@@ -174,158 +139,48 @@ describe("VisiblePrescriptionDraftTable", () => {
     expect(screen.getByText("对乙酰氨基酚")).toBeInTheDocument();
   });
 
-  it("does not PUT an empty lines array when only one draft row remains", async () => {
+  it("never PUTs from the visible table even when more than one draft row exists", async () => {
     const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
-      const rejected = rejectEmptyLinesPut(url, init);
-      if (rejected) return rejected;
-      if (
-        String(url).includes("/prescription-draft") &&
-        (init?.method === "PUT" || init?.method === "POST")
-      ) {
-        throw new Error("last-line delete must not PUT");
+      if (init?.method === "PUT" || init?.method === "POST") {
+        throw new Error("visible table must not write");
       }
-      if (String(url).includes("/prescription-draft")) {
-        return jsonResponse({
-          data: {
-            prescription: draft(
-              [line("keep", "对乙酰氨基酚")],
-              "2026-09-17T12:00:00.000Z",
-            ),
-          },
-        });
-      }
-      throw new Error(`unexpected ${String(url)}`);
+      return jsonResponse({
+        data: {
+          prescription: draft(
+            [line("keep", "对乙酰氨基酚"), line("drop", "布洛芬")],
+            "2026-09-17T12:00:00.000Z",
+          ),
+        },
+      });
     });
     vi.stubGlobal("fetch", fetchMock);
-
     render(
       <VisiblePrescriptionDraftTable
         encounterId="encounter-7"
         reloadToken={0}
       />,
     );
-    await screen.findByText("对乙酰氨基酚");
-    const remove = screen.getByRole("button", { name: "删除" });
-    expect(remove).toBeDisabled();
-    expect(remove).toHaveAttribute(
-      "title",
-      visibleDraftCopy.lastLineDeleteDisabled,
-    );
-    fireEvent.click(remove);
+    await screen.findByText("布洛芬");
+    expect(
+      screen.queryByRole("button", { name: "删除" }),
+    ).not.toBeInTheDocument();
+    expect(screen.getAllByText(visibleDraftCopy.readOnlyStatus).length).toBe(2);
     expect(
       fetchMock.mock.calls.some(
         (call) => call[1]?.method === "PUT" || call[1]?.method === "POST",
       ),
     ).toBe(false);
-    expect(screen.getByText("对乙酰氨基酚")).toBeInTheDocument();
   });
 
-  it("deletes one of two lines through the draft API with a stable operation key", async () => {
-    const keys: string[] = [];
-    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
-      const rejected = rejectEmptyLinesPut(url, init);
-      if (rejected) return rejected;
-      if (
-        String(url).includes("/prescription-draft") &&
-        (init?.method === "PUT" || init?.method === "POST")
-      ) {
-        const body = JSON.parse(String(init.body ?? "{}")) as {
-          lines?: Array<{ lineId: string }>;
-        };
-        expect(body.lines?.map((item) => item.lineId)).toEqual(["keep"]);
-        const header = new Headers(init.headers);
-        keys.push(header.get("Idempotency-Key") ?? "");
-        return jsonResponse({
-          data: {
-            prescription: draft(
-              [line("keep", "对乙酰氨基酚")],
-              "2026-09-17T12:02:00.000Z",
-              { version: 2 },
-            ),
-          },
-        });
-      }
-      if (String(url).includes("/prescription-draft")) {
-        return jsonResponse({
-          data: {
-            prescription: draft(
-              [line("keep", "对乙酰氨基酚"), line("drop", "布洛芬")],
-              "2026-09-17T12:00:00.000Z",
-            ),
-          },
-        });
-      }
-      throw new Error(`unexpected ${String(url)}`);
-    });
-    vi.stubGlobal("fetch", fetchMock);
-
-    render(
-      <VisiblePrescriptionDraftTable
-        encounterId="encounter-7"
-        reloadToken={0}
-      />,
-    );
-    await screen.findByText("布洛芬");
-    fireEvent.click(namedButton("删除", 1));
-    await waitFor(() => {
-      expect(screen.queryByText("布洛芬")).not.toBeInTheDocument();
-    });
-    expect(screen.getByText("对乙酰氨基酚")).toBeInTheDocument();
-    expect(keys).toEqual([draftDeleteOperationKey("encounter-7", "drop", 1)]);
-  });
-
-  it("does not enable delete for SIGNED or DECLINED drafts", async () => {
+  it("keeps GET-only loading when an encounter write gate is locked", async () => {
     const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
       if (init?.method === "PUT" || init?.method === "POST") {
-        throw new Error("signed draft must not be rewritten");
+        throw new Error("locked table must not write");
       }
       return jsonResponse({
         data: {
           prescription: draft(
-            [line("keep", "对乙酰氨基酚"), line("drop", "布洛芬")],
-            "2026-09-17T12:00:00.000Z",
-            { status: "SIGNED" },
-          ),
-        },
-      });
-    });
-    vi.stubGlobal("fetch", fetchMock);
-    render(
-      <VisiblePrescriptionDraftTable
-        encounterId="encounter-7"
-        reloadToken={0}
-      />,
-    );
-    await screen.findByText("布洛芬");
-    for (const button of screen.getAllByRole("button", { name: "删除" })) {
-      expect(button).toBeDisabled();
-      expect(button).toHaveAttribute("title", visibleDraftCopy.signedReadOnly);
-    }
-  });
-
-  it("keeps original rows after a definite 4xx write rejection", async () => {
-    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
-      const rejected = rejectEmptyLinesPut(url, init);
-      if (rejected) return rejected;
-      if (
-        String(url).includes("/prescription-draft") &&
-        (init?.method === "PUT" || init?.method === "POST")
-      ) {
-        return jsonResponse(
-          {
-            error: {
-              code: "PRESCRIPTION_VERSION_CONFLICT",
-              message: "处方草稿版本已变化，请刷新后重试。",
-            },
-          },
-          false,
-          409,
-        );
-      }
-      return jsonResponse({
-        data: {
-          prescription: draft(
-            [line("keep", "对乙酰氨基酚"), line("drop", "布洛芬")],
+            [line("keep", "对乙酰氨基酚")],
             "2026-09-17T12:00:00.000Z",
           ),
         },
@@ -336,143 +191,13 @@ describe("VisiblePrescriptionDraftTable", () => {
       <VisiblePrescriptionDraftTable
         encounterId="encounter-7"
         reloadToken={0}
+        writeLocked
       />,
     );
-    await screen.findByText("布洛芬");
-    fireEvent.click(namedButton("删除", 1));
+    await screen.findByText("对乙酰氨基酚");
+    expect(screen.getByRole("alert").textContent).toMatch(/待核实/);
     expect(
-      await screen.findByText("处方草稿版本已变化，请刷新后重试。"),
-    ).toBeInTheDocument();
-    expect(screen.getByText("对乙酰氨基酚")).toBeInTheDocument();
-    expect(screen.getByText("布洛芬")).toBeInTheDocument();
-    expect(
-      screen.queryByText(visibleDraftCopy.outcomeUnknown),
+      screen.queryByRole("button", { name: "删除" }),
     ).not.toBeInTheDocument();
-  });
-
-  it("timeout-after-commit uses GET as source of truth and one operation key", async () => {
-    const keys: string[] = [];
-    let putCalls = 0;
-    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
-      const rejected = rejectEmptyLinesPut(url, init);
-      if (rejected) return rejected;
-      if (
-        String(url).includes("/prescription-draft") &&
-        (init?.method === "PUT" || init?.method === "POST")
-      ) {
-        putCalls += 1;
-        const header = new Headers(init.headers);
-        keys.push(header.get("Idempotency-Key") ?? "");
-        throw new TypeError("Failed to fetch");
-      }
-      if (String(url).includes("/prescription-draft")) {
-        if (putCalls > 0) {
-          return jsonResponse({
-            data: {
-              prescription: draft(
-                [line("keep", "对乙酰氨基酚")],
-                "2026-09-17T12:03:00.000Z",
-                { version: 2 },
-              ),
-            },
-          });
-        }
-        return jsonResponse({
-          data: {
-            prescription: draft(
-              [line("keep", "对乙酰氨基酚"), line("drop", "布洛芬")],
-              "2026-09-17T12:00:00.000Z",
-            ),
-          },
-        });
-      }
-      throw new Error(`unexpected ${String(url)}`);
-    });
-    vi.stubGlobal("fetch", fetchMock);
-    const snapshots: string[] = [];
-    render(
-      <VisiblePrescriptionDraftTable
-        encounterId="encounter-7"
-        reloadToken={0}
-        onSnapshot={(snapshot) => snapshots.push(snapshot.loadState)}
-      />,
-    );
-    await screen.findByText("布洛芬");
-    fireEvent.click(namedButton("删除", 1));
-    fireEvent.click(namedButton("删除", 1));
-    await waitFor(() => {
-      expect(snapshots).toContain("unverifiable");
-    });
-    await waitFor(() => {
-      expect(screen.queryByText("布洛芬")).not.toBeInTheDocument();
-    });
-    expect(putCalls).toBe(1);
-    expect(keys).toEqual([draftDeleteOperationKey("encounter-7", "drop", 1)]);
-    expect(screen.queryByText(/草稿已同步/)).not.toBeInTheDocument();
-  });
-
-  it("keeps the unverifiable lock until GET returns and reuses the same key", async () => {
-    const keys: string[] = [];
-    let putCalls = 0;
-    let releaseGet: (() => void) | undefined;
-    const heldGet = new Promise<void>((resolve) => {
-      releaseGet = resolve;
-    });
-    const twoLines = draft(
-      [line("keep", "对乙酰氨基酚"), line("drop", "布洛芬")],
-      "2026-09-17T12:00:00.000Z",
-    );
-    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
-      const rejected = rejectEmptyLinesPut(url, init);
-      if (rejected) return rejected;
-      if (
-        String(url).includes("/prescription-draft") &&
-        (init?.method === "PUT" || init?.method === "POST")
-      ) {
-        putCalls += 1;
-        const header = new Headers(init.headers);
-        keys.push(header.get("Idempotency-Key") ?? "");
-        throw new TypeError("Failed to fetch");
-      }
-      if (String(url).includes("/prescription-draft")) {
-        if (putCalls > 0) {
-          await heldGet;
-        }
-        return jsonResponse({ data: { prescription: twoLines } });
-      }
-      throw new Error(`unexpected ${String(url)}`);
-    });
-    vi.stubGlobal("fetch", fetchMock);
-    const snapshots: string[] = [];
-    render(
-      <VisiblePrescriptionDraftTable
-        encounterId="encounter-7"
-        reloadToken={0}
-        onSnapshot={(snapshot) => snapshots.push(snapshot.loadState)}
-      />,
-    );
-    await screen.findByText("布洛芬");
-    fireEvent.click(namedButton("删除", 1));
-    expect(
-      await screen.findByText(visibleDraftCopy.outcomeUnknown),
-    ).toBeInTheDocument();
-    for (const button of screen.getAllByRole("button", { name: "删除" })) {
-      expect(button).toBeDisabled();
-    }
-    fireEvent.click(namedButton("删除", 1));
-    expect(putCalls).toBe(1);
-    releaseGet?.();
-    await waitFor(() => {
-      expect(namedButton("删除", 1)).not.toBeDisabled();
-    });
-    fireEvent.click(namedButton("删除", 1));
-    await waitFor(() => {
-      expect(putCalls).toBe(2);
-    });
-    expect(keys).toEqual([
-      draftDeleteOperationKey("encounter-7", "drop", 1),
-      draftDeleteOperationKey("encounter-7", "drop", 1),
-    ]);
-    expect(snapshots).toContain("unverifiable");
   });
 });

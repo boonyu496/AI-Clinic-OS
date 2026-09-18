@@ -8,6 +8,7 @@ import {
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { App, DoctorWorkspacePanel } from "./App";
 import { BillingPanel } from "./AppBillingPanel";
+import { resetEncounterDraftWriteGateForTests } from "./api/encounter-draft-write-gate";
 
 function jsonResponse(body: unknown, ok = true): Response {
   return {
@@ -283,6 +284,7 @@ function workspaceAndNoteFetch(workspace: unknown) {
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  resetEncounterDraftWriteGateForTests();
   vi.unstubAllGlobals();
 });
 

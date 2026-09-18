@@ -1,15 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 import {
   applyMedicationCandidate,
+  getPrescriptionDraft,
   requestMedicationCandidates,
   type MedicationCandidateView,
 } from "../api/clinic-api";
+import {
+  blockedDraftWriteReason,
+  encounterDraftWriteCopy,
+  getEncounterDraftWriteGate,
+  isDefiniteDraftWriteRejection,
+  l4ApplyOperationKey,
+} from "../api/encounter-draft-write-gate";
 import { candidateMayApplyToDraft } from "./candidate-apply-gate";
 import {
   medicationCandidateCopy,
   medicationCandidateKindLabel,
 } from "./medication-candidate-copy";
 import { errorMessage } from "./ui-helpers";
+import { useEncounterDraftWriteGate } from "./use-encounter-draft-write-gate";
 
 export function MedicationCandidatesPanel({
   encounterId,
@@ -26,7 +35,10 @@ export function MedicationCandidatesPanel({
   const [applyMessage, setApplyMessage] = useState<string>();
   const requestSeq = useRef(0);
   const activeEncounter = useRef(encounterId);
+  const applyKeysRef = useRef(new Map<string, string>());
   activeEncounter.current = encounterId;
+  const writeGate = useEncounterDraftWriteGate(encounterId);
+  const writeLocked = Boolean(writeGate);
 
   useEffect(() => {
     requestSeq.current += 1;
@@ -34,7 +46,22 @@ export function MedicationCandidatesPanel({
     setError(undefined);
     setApplyMessage(undefined);
     setBusy(false);
+    applyKeysRef.current = new Map();
   }, [encounterId]);
+
+  function applyOperationKey(candidateId: string): string {
+    const locked = getEncounterDraftWriteGate(encounterId);
+    if (locked?.kind === "l4-apply") {
+      return locked.operationKey;
+    }
+    const existing = applyKeysRef.current.get(candidateId);
+    if (existing) return existing;
+    const nonce =
+      globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(16)}`;
+    const key = l4ApplyOperationKey(encounterId, candidateId, nonce);
+    applyKeysRef.current.set(candidateId, key);
+    return key;
+  }
 
   async function requestCandidates() {
     const seq = (requestSeq.current += 1);
@@ -81,12 +108,19 @@ export function MedicationCandidatesPanel({
       setError("该候选不可写入草稿。已阻断或字段不完整时不会发起点选。");
       return;
     }
+    const blocked = blockedDraftWriteReason(scopedEncounter);
+    if (blocked) {
+      setError(blocked);
+      return;
+    }
+    const operationKey = applyOperationKey(candidateId);
     setBusy(true);
     setApplyMessage(undefined);
     try {
       const applied = await applyMedicationCandidate(
         scopedEncounter,
         candidateId,
+        operationKey,
       );
       if (
         seq !== requestSeq.current ||
@@ -94,6 +128,7 @@ export function MedicationCandidatesPanel({
       ) {
         return;
       }
+      applyKeysRef.current.delete(candidateId);
       setApplyMessage(
         applied.signed
           ? "异常：候选不得签方。"
@@ -107,6 +142,9 @@ export function MedicationCandidatesPanel({
       ) {
         return;
       }
+      if (isDefiniteDraftWriteRejection(requestError)) {
+        applyKeysRef.current.delete(candidateId);
+      }
       setError(errorMessage(requestError));
     } finally {
       if (
@@ -115,6 +153,24 @@ export function MedicationCandidatesPanel({
       ) {
         setBusy(false);
       }
+    }
+  }
+
+  async function reconcileOriginalApply() {
+    const gate = getEncounterDraftWriteGate(encounterId);
+    if (!gate) return;
+    setBusy(true);
+    try {
+      await getPrescriptionDraft(encounterId);
+      setError(
+        `${encounterDraftWriteCopy.reconcileUnchanged} 原操作 ${gate.operationKey}。${encounterDraftWriteCopy.serverReceiptMissing}`,
+      );
+    } catch {
+      setError(
+        `${encounterDraftWriteCopy.reconcileFailed} 原操作 ${gate.operationKey}。`,
+      );
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -146,9 +202,24 @@ export function MedicationCandidatesPanel({
             {medicationCandidateCopy.requestAction}
           </button>
         </p>
+        {writeGate ? (
+          <p role="alert">{blockedDraftWriteReason(encounterId)}</p>
+        ) : null}
+        {writeGate ? (
+          <p>
+            <button
+              className="v4-btn-manual-rx"
+              type="button"
+              onClick={() => void reconcileOriginalApply()}
+              disabled={busy}
+            >
+              {encounterDraftWriteCopy.reconcileAction}
+            </button>
+          </p>
+        ) : null}
         {error ? <p role="alert">{error}</p> : null}
         {applyMessage ? <p role="status">{applyMessage}</p> : null}
-        {!result && !error ? (
+        {!result && !error && !writeGate ? (
           <p role="status">{medicationCandidateCopy.idle}</p>
         ) : null}
         {result?.knowledgeDegraded ? (
@@ -197,7 +268,7 @@ export function MedicationCandidatesPanel({
                       : "v4-btn-add-mini v4-btn-add-mini--blocked"
                   }
                   type="button"
-                  disabled={busy || !mayApply}
+                  disabled={busy || !mayApply || writeLocked}
                   onClick={() => void apply(candidate.candidateId)}
                 >
                   {mayApply
@@ -213,7 +284,7 @@ export function MedicationCandidatesPanel({
           className="v4-btn-manual-rx"
           type="button"
           onClick={() => onOpenManualPrescription?.()}
-          disabled={!onOpenManualPrescription}
+          disabled={!onOpenManualPrescription || writeLocked}
         >
           {medicationCandidateCopy.manualEntryAction}
         </button>
