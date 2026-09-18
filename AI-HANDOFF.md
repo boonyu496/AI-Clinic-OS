@@ -5256,3 +5256,34 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   2. 未获授权前严禁自签、merge、push 或 deploy；
   3. 不要实施药品信息修正或诊所级规则会签。
 - 建议技能：`handoff`、`governance`、独立复核七步法。
+
+## 2026-09-18 16:40 GMT+8 — cursor@host — ACI-0235 二次独立复核 FAIL 一次性返修冻结
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-18 16:40 GMT+8；**AWAITING_VALIDATION**。隔离候选 `candidate/clinic-phase4-wp42`。代码 SHA `c75980dda7839bd5c4a68b367857bdc431fcd36b`。证据上限 **`TESTED`**。真实 Postgres 交错 **`UNVERIFIED`**。不是 `INTEGRATION-VERIFIED`、不是 `E2E-VERIFIED`、不是 `PRODUCTION-READY`。未合入、未 push、未部署。
+- 任务目标：按二次独立复核报告一次性返修 P1-1/2/3 与 P2。
+- 完成结果：
+  1. 同一 `auditId` 与载荷改绑 `releaseId` 稳定 409 `KNOWLEDGE_CLINIC_FORMULA_IDEMPOTENCY_CONFLICT`，不新写、不追加失败审计。
+  2. 保存事务内重查组成编码的全部 `ACTIVE+APPROVED` 身份；饮片审核/发布与方剂保存共用 `knowledge_clinic_catalog_lock`；歧义 409 且回滚方剂与成功审计。
+  3. 诊所未决写闸仅 intent/`OUTCOME_UNKNOWN`；已成功回执只给原 actor。医生 A 成功后医生 B 可录入。
+  4. 原键可审计对账为 `CONFIRMED_ABSENT` 并写 `KNOWLEDGE_CLINIC_FORMULA_RECONCILED`；补真实双会话重叠测试（无 `TEST_DATABASE_URL` 时 skip）。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0235.json`。
+- 实际执行的检查及结果：
+  - Integration 定向 9 文件 70 PASS / 4 skipped
+  - 相关 knowledge/profile 回归 10 文件 62 PASS
+  - doctor-web 定向 2 文件 17 PASS
+  - 两端 `tsc --noEmit` PASS
+  - 改动 TS/TSX 切片 ESLint PASS；改动 TS/TSX/MD Prettier PASS
+  - 治理四检在治理冻结提交后执行
+- 数据归属/权限/审计/临床安全影响：
+  - 方剂行仍属诊所范围知识参考，不是 Patient / MedicationRequest / ERP 库存；
+  - `KNOWLEDGE_CLINIC_FORMULA_AUTHOR` 仅 DOCTOR+PHYSICIAN；
+  - 0057 catalog 锁与对账事件不是患者记录；
+  - 未会签中药包仍未钉扎。
+- 阻塞或剩余风险：
+  - 真实 PostgreSQL UNVERIFIED；浏览器/E2E 未测；中药包未会签。
+- 下一步明确动作：
+  1. 非 cursor@host 对代码 SHA `c75980dda7839bd5c4a68b367857bdc431fcd36b` 独立复核；
+  2. 未获授权前严禁自签、merge、push 或 deploy；
+  3. 不要实施药品信息修正或诊所级规则会签。
+- 建议技能：`handoff`、`governance`、独立复核七步法。
