@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0232",
   "title": "用药知识 Phase 3 WP-3.2 L4 用药候选软件切片",
   "construction_phase": "SAFETY",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -62,5 +62,13 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0232.json",
     "integrity_sha256": "c5a5c34caa565b57dc72f4125dac4d7d3c8f557e08f69a259d1c9af7b7568a4c"
   },
-  "integrity_sha256": "5ada65412a50f743d21335827ad0a9a9c440697181fb830351e1069b4b0cfc9d"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0232-independent-review.json",
+    "integrity_sha256": "ca66d0c8a9331e7af602e227dd3f7adf65b5b6c9b68b113e9141dacec37170bd"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0232-owner-final-acceptance.json",
+    "integrity_sha256": "437eaa26109fbefb4306981e0e934c5c6497e371135bd6887b8a621cee239239"
+  },
+  "integrity_sha256": "f58d590e114ac9648e57d044f3764cfafa946a212e8127bfad04f94082781e92"
 }

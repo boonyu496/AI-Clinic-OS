@@ -1,0 +1,13 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "AP-023101",
+  "work_item_id": "ACI-0231",
+  "task_request_id": "TR-0231",
+  "validation_report_id": "VR-023102",
+  "approver_principal": "project_owner@ai-clinic-os",
+  "approval_timestamp": "2026-09-18T09:50:00+08:00",
+  "decision": "ACCEPTED",
+  "approved_candidate_sha": "1760592fe1d5fa518b1762230c785fdae14006e7",
+  "merge_target_branch": "main",
+  "notes": "Project owner authorized review, acceptance, and gate merge of ACI-0231 (WP-3.1 Clinic Hybrid Retrieval & Evidence Pack) via explicit directive."
+}

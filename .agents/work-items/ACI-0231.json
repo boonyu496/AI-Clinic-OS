@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0231",
   "title": "用药知识 Phase 3 WP-3.1 诊所范围混合知识检索",
   "construction_phase": "SAFETY",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -64,5 +64,13 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0231.json",
     "integrity_sha256": "3b0234ec4bce0f8a9869ef348f7df27324d3a145328dec9954f8e17dffe84fe6"
   },
-  "integrity_sha256": "8ec5ba694c595192fe8ca31ae23d9c0c76d93e199b54bfcaf06715a3529b2358"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0231-independent-review-r2.json",
+    "integrity_sha256": "a4c0d6ca3364387424dd824563f91d786c9a3c73624c4bbe37c1814c7c4c0626"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0231-owner-final-acceptance.json",
+    "integrity_sha256": "5a09691954a78fc9008042387b7f5e83a96c5f9fa12eb8773116eec8fe12914f"
+  },
+  "integrity_sha256": "08a89f7130f3e45819d959a9297298cbc3b1750e8ca3e4028d0832759579cbf0"
 }

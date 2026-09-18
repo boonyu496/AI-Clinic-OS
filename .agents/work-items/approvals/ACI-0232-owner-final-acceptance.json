@@ -1,0 +1,13 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "AP-023201",
+  "work_item_id": "ACI-0232",
+  "task_request_id": "TR-0232",
+  "validation_report_id": "VR-023201",
+  "approver_principal": "project_owner@ai-clinic-os",
+  "approval_timestamp": "2026-09-18T09:50:00+08:00",
+  "decision": "ACCEPTED",
+  "approved_candidate_sha": "70a185a12d966e20f17e767531d19fce01ac2999",
+  "merge_target_branch": "main",
+  "notes": "Project owner authorized review, acceptance, and gate merge of ACI-0232 (WP-3.2 L4 Medication Candidates Software Slice) via explicit directive."
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "AP-023301",
+  "work_item_id": "ACI-0233",
+  "task_request_id": "TR-0233",
+  "validation_report_id": "VR-023301",
+  "approver_principal": "project_owner@ai-clinic-os",
+  "approval_timestamp": "2026-09-18T09:50:00+08:00",
+  "decision": "ACCEPTED",
+  "approved_candidate_sha": "4f34421d5d9e9f75f9774e7be8a698bb9f5b1fef",
+  "merge_target_branch": "main",
+  "notes": "Project owner authorized review, acceptance, and gate merge of ACI-0233 (WP-3.3 Frontend L4 Candidate Replacement) via explicit directive."
+}

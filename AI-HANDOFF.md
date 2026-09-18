@@ -4998,3 +4998,43 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   2. 由项目所有者对 ACI-0231/0232/0233 签发人类门禁与合入授权；
   3. 未获授权前严禁自签、merge、push 或 deploy。
 - 建议技能：`handoff`、`governance`。
+## 2026-09-18 09:55 GMT+8 — antigravity@host — ACI-0231/0232/0233 知识 Phase 3 项目所有者最终验收授权与合入闭环
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-18 09:55 GMT+8；`ACCEPTED`。工单 ACI-0231、ACI-0232、ACI-0233 经项目所有者明确授权（“授权并合入”），全部流转为 `ACCEPTED` 并成功合入 `main`。证据等级：软件切片 `TESTED`（44/44 doctor-web 测试 236 PASS、Integration 处方/L4/检索 6 文件 62 PASS、双端 tsc 0 错误、治理四检 PASS）。不是 `INTEGRATION-VERIFIED`、不是 `E2E-VERIFIED`、不是 `PRODUCTION-READY`。
+- 任务目标：响应项目所有者指令（“授权并合入”），办理知识 Phase 3（WP-3.1 混合知识检索 ACI-0231、WP-3.2 L4 用药候选软件切片 ACI-0232、WP-3.3 前端 L4 候选替换与写门禁 ACI-0233）项目所有者最终验收记录，将候选分支安全合入 `main` 并完成全量回归与治理闭环。
+- 完成结果：
+  1. **办理项目所有者最终验收记录**：
+     - `.agents/work-items/approvals/ACI-0231-owner-final-acceptance.json`（`AP-023101`，`ACCEPTED`）
+     - `.agents/work-items/approvals/ACI-0232-owner-final-acceptance.json`（`AP-023201`，`ACCEPTED`）
+     - `.agents/work-items/approvals/ACI-0233-owner-final-acceptance.json`（`AP-023301`，`ACCEPTED`）
+  2. **受控工单流转与自哈希闭环**：
+     - 更新 `.agents/work-items/ACI-0231.json`、`ACI-0232.json`、`ACI-0233.json` 状态至 `ACCEPTED`，链接对应的 `validation_report_ref` 与 `final_acceptance_ref`，自哈希校验通过。
+     - 同步更新 `.agents/work-items/handoffs/HANDOFF-INDEX.md` 及三份工单交接文件 `ACI-0231.md`、`ACI-0232.md`、`ACI-0233.md`。
+  3. **知识 Phase 3 候选完整合入 main**：
+     - 将分支 `candidate/knowledge-phase3-wp33` 完整合入交付分支 `main`（merge commit `ab52804`），按时序完整保留全部历史交接记录，零业务代码冲突。
+  4. **全套自动化回归验证**：
+     - `doctor-web` 全套测试 44 文件 / 236 测试 100% 全部通过（耗时 25.9s）；
+     - `integration` 处方、L4 与知识检索测试 6 文件 / 62 测试 100% 全部通过；
+     - 双端 `tsc --noEmit` 0 错误通过；
+     - 治理四检（`check-governance.mjs`、`check-work-items.mjs`、`check-handoffs.mjs` tasks=106、`check-sensitive-logs.mjs` 含自测）100% 全部 PASS。
+- 变更文件：
+  - `.agents/work-items/ACI-0231.json`、`ACI-0232.json`、`ACI-0233.json`
+  - `.agents/work-items/approvals/ACI-0231-owner-final-acceptance.json`、`ACI-0232-owner-final-acceptance.json`、`ACI-0233-owner-final-acceptance.json`
+  - `.agents/work-items/handoffs/ACI-0231.md`、`ACI-0232.md`、`ACI-0233.md`、`HANDOFF-INDEX.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 数据归属/权限/审计/临床安全影响：
+  - 维持 Medplum（临床）与 ERPNext（运营）事实源边界不变；
+  - 知识 Phase 3 候选方案仅供辅助，草稿写入严禁自动签方、收费或发药；
+  - 严格保持实施者（cursor@host）≠ 独立复核者（antigravity@host）≠ 审批者（project_owner@ai-clinic-os）三权分立；
+  - 生产密钥保持 WITHHELD，fail-closed 机制保持生效。
+- 阻塞或剩余风险：
+  - 真实物理 PostgreSQL 事务与并发、真实外部大模型生产网络端点、多标签浏览器 E2E 仍为 `NOT_RUN`；
+  - 生产环境装配与上线门禁仍需现场设备走查与生产前演练。
+- 下一步明确动作：
+  1. 提交本次所有者验收治理工件至 `main`；
+  2. 推送 `main` 至 GitHub 远程仓库 `origin/main`；
+  3. 释放在岗锁回 `FREE`，等待所有者下一步指令。
+- 建议技能：`handoff`、`governance`。

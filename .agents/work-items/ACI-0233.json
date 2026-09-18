@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0233",
   "title": "用药知识 Phase 3 WP-3.3 前端替换软件切片",
   "construction_phase": "SAFETY",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -63,5 +63,13 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0233.json",
     "integrity_sha256": "cd1d8f3f2e7f16bfbb200934020b96fd13a9db252e4af6a33ce39488d7c02f32"
   },
-  "integrity_sha256": "565fe7408066e84486f1f91648dd236eeee4d015286a9ca9894f4d0db0cc2e71"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0233-independent-review.json",
+    "integrity_sha256": "2de1274336b2c8a34a743580216560e335a4b2aa884c0af225863723f43a081e"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0233-owner-final-acceptance.json",
+    "integrity_sha256": "3703130a3abf17ecb79b58791f1935ead9edcf7ce5a0f81dee1491c90044b706"
+  },
+  "integrity_sha256": "0e6928b2a2f267e441fc0a6517f6a41e7e5fbebc797026e04db90fca903e1350"
 }
