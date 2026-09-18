@@ -221,7 +221,7 @@ export interface KnowledgeTcmFormulaRecord {
   functions: null;
   indications: null;
   tcmPattern: null;
-  copyrightStatus: "SYNTHETIC_TEST_ONLY";
+  copyrightStatus: "SYNTHETIC_TEST_ONLY" | "FIRST_PARTY_CLINIC_AUTHORED";
   reviewStatus: "DRAFT" | "APPROVED" | "REJECTED";
 }
 

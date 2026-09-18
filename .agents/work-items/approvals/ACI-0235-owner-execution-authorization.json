@@ -1,0 +1,9 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0235",
+  "gate_kind": "OWNER_EXECUTION_AUTHORIZATION",
+  "issuer": "project_owner@ai-clinic-os",
+  "authorized_at": "2026-09-18T05:32:00Z",
+  "summary": "Owner instructed 继续执行4.2. Isolated WP-4.2 software slice only: clinic-owned TCM formula authoring with DRAFT+STAGED then existing review/publish. Not drug-info edit, not clinic safety-pack extension/countersign, not unsigned TCM production pin, not merge/push/deploy.",
+  "integrity_sha256": "0805bad72a5be6bd37c5184c920455271fe0f925a33f3993d5d0a409193f852e"
+}

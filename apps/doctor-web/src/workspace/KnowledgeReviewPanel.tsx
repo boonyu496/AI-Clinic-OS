@@ -14,6 +14,7 @@ import {
   knowledgeWriteUnknownMessage,
   type KnowledgePendingWrite,
 } from "./knowledge-review-write";
+import { ClinicFormulaAuthoringPanel } from "./ClinicFormulaAuthoringPanel";
 
 function lifecycleLabel(release: KnowledgeReleaseSummary): string {
   if (release.status === "ACTIVE") {
@@ -35,6 +36,7 @@ export function KnowledgeReviewPanel() {
   const [busy, setBusy] = useState(false);
   const [pendingWrite, setPendingWrite] = useState<KnowledgePendingWrite>();
   const [pendingNotSeen, setPendingNotSeen] = useState(false);
+  const [authoringLocked, setAuthoringLocked] = useState(false);
 
   async function refreshList() {
     const result = await listKnowledgeReleases();
@@ -176,7 +178,7 @@ export function KnowledgeReviewPanel() {
     );
   }
 
-  const writesLocked = Boolean(pendingWrite);
+  const writesLocked = Boolean(pendingWrite) || authoringLocked;
   const canReview =
     detail?.release.status === "STAGED" &&
     detail.release.reviewStatus === "DRAFT";
@@ -275,6 +277,11 @@ export function KnowledgeReviewPanel() {
           </p>
         </section>
       ) : null}
+      <ClinicFormulaAuthoringPanel
+        locked={Boolean(pendingWrite)}
+        onCreated={refreshList}
+        onLockChange={setAuthoringLocked}
+      />
     </article>
   );
 }

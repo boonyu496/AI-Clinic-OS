@@ -1,7 +1,7 @@
 import { ClinicApiError } from "../api/clinic-api";
 
 export type KnowledgePendingWrite = {
-  action: "REVIEW" | "PUBLISH";
+  action: "REVIEW" | "PUBLISH" | "AUTHOR";
   releaseId: string;
   auditId: string;
   decision?: "APPROVE" | "REJECT";
@@ -11,7 +11,8 @@ export function isKnowledgeWriteOutcomeUnknown(error: unknown): boolean {
   if (error instanceof ClinicApiError) {
     return (
       error.code === "KNOWLEDGE_REVIEW_OUTCOME_UNKNOWN" ||
-      error.code === "KNOWLEDGE_PUBLISH_OUTCOME_UNKNOWN"
+      error.code === "KNOWLEDGE_PUBLISH_OUTCOME_UNKNOWN" ||
+      error.code === "KNOWLEDGE_CLINIC_FORMULA_OUTCOME_UNKNOWN"
     );
   }
   if (!(error instanceof Error)) {
@@ -31,6 +32,9 @@ export function knowledgeWriteLanded(
   }
   if (pending.action === "PUBLISH") {
     return release.status === "ACTIVE";
+  }
+  if (pending.action === "AUTHOR") {
+    return release.status === "STAGED" && release.reviewStatus === "DRAFT";
   }
   if (pending.decision === "REJECT") {
     return release.reviewStatus === "REJECTED";

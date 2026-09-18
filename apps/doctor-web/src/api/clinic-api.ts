@@ -3293,6 +3293,60 @@ export async function publishKnowledgeRelease(
   return response.data.release;
 }
 
+export interface ClinicFormulaHerbIdentity {
+  kind: "herb";
+  code: string;
+  displayName: string;
+  reviewStatus?: string;
+}
+
+export interface ClinicAuthoredFormulaView {
+  release: KnowledgeReleaseSummary;
+  formula: {
+    formulaCode: string;
+    formulaName: string;
+    composition: Array<{ herbCode: string; role: string }>;
+    sourceType: "CLINIC";
+    reviewStatus: string;
+  };
+  isPatientRecord: false;
+  isL4: false;
+}
+
+export async function listClinicFormulaHerbIdentities(): Promise<
+  ClinicFormulaHerbIdentity[]
+> {
+  const response = await apiRequest<{
+    data: {
+      herbs: ClinicFormulaHerbIdentity[];
+      isPatientRecord: false;
+      isL4: false;
+    };
+  }>("/v1/knowledge/clinic-formulas/herb-identities");
+  return response.data.herbs;
+}
+
+export async function authorClinicFormula(input: {
+  releaseId: string;
+  auditId: string;
+  formulaCode: string;
+  formulaName: string;
+  composition: Array<{
+    herbCode: string;
+    role: "JUN" | "CHEN" | "ZUO" | "SHI";
+  }>;
+}): Promise<ClinicAuthoredFormulaView> {
+  const response = await apiRequest<{ data: ClinicAuthoredFormulaView }>(
+    "/v1/knowledge/clinic-formulas",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    },
+  );
+  return response.data;
+}
+
 export interface KnowledgeEvidencePackItem {
   evidenceId: string;
   chunkId: string;

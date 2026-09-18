@@ -76,6 +76,7 @@ describe("authorization action catalog", () => {
       "KNOWLEDGE_RELEASE_READ",
       "KNOWLEDGE_RELEASE_REVIEW",
       "KNOWLEDGE_RELEASE_PUBLISH",
+      "KNOWLEDGE_CLINIC_FORMULA_AUTHOR",
       "KNOWLEDGE_RETRIEVAL_READ",
       "KNOWLEDGE_RETRIEVAL_INDEX",
       "DRUG_CATALOG_READ",
@@ -234,6 +235,11 @@ describe("authorization action catalog", () => {
       requiredQualification: null,
     });
     expect(authorizationActionCatalog.KNOWLEDGE_RELEASE_REVIEW).toEqual({
+      resourceKind: "KNOWLEDGE_REFERENCE",
+      allowedRoles: ["DOCTOR"],
+      requiredQualification: "PHYSICIAN",
+    });
+    expect(authorizationActionCatalog.KNOWLEDGE_CLINIC_FORMULA_AUTHOR).toEqual({
       resourceKind: "KNOWLEDGE_REFERENCE",
       allowedRoles: ["DOCTOR"],
       requiredQualification: "PHYSICIAN",
@@ -807,6 +813,13 @@ describe("evaluateAuthorization", () => {
       evaluateAuthorization({
         principal: doctorPrincipal(),
         action: "KNOWLEDGE_RELEASE_PUBLISH",
+        resourceScope: scope,
+      }),
+    ).toEqual({ outcome: "ALLOW" });
+    expect(
+      evaluateAuthorization({
+        principal: doctorPrincipal(),
+        action: "KNOWLEDGE_CLINIC_FORMULA_AUTHOR",
         resourceScope: scope,
       }),
     ).toEqual({ outcome: "ALLOW" });
