@@ -38,6 +38,7 @@ import type {
   ConditionDto,
   ConditionRecordInput,
 } from "../../domain/clinical-history.js";
+import type { MedicationRequestDto } from "../../domain/medication-record.js";
 import type {
   AllergyCorrectionInput,
   AllergyDto,
@@ -1025,6 +1026,35 @@ function taskConceptCode(
   system: string,
 ): string | undefined {
   return concept?.coding?.find((coding) => coding.system === system)?.code;
+}
+
+function toMedicationRequestDto(
+  request: IdentifiedMedicationRequest,
+): MedicationRequestDto {
+  const version = resourceVersion(request);
+  const encounterId = referenceId(request.encounter?.reference, "Encounter");
+  const coding = request.medicationCodeableConcept?.coding?.find(
+    (item) => typeof item.code === "string" && item.code.trim().length > 0,
+  );
+  let drugCode = coding?.code?.trim() ?? "";
+  if (!drugCode && request.medicationReference?.identifier?.value) {
+    drugCode = request.medicationReference.identifier.value.trim();
+  }
+  const drugDisplayName =
+    request.medicationCodeableConcept?.text ??
+    coding?.display ??
+    request.medicationReference?.display;
+
+  return {
+    id: request.id,
+    ...(version ? { version } : {}),
+    ...(encounterId ? { encounterId } : {}),
+    status: request.status ?? "unknown",
+    ...(request.intent ? { intent: request.intent } : {}),
+    drugCode,
+    ...(drugDisplayName ? { drugDisplayName } : {}),
+    ...(request.authoredOn ? { authoredOn: request.authoredOn } : {}),
+  };
 }
 
 export class MedplumClinicalGateway
@@ -2820,6 +2850,36 @@ export class MedplumClinicalGateway
           referenceId(item.subject?.reference, "Patient") === patientId,
       )
       .map(toConditionDto);
+  }
+
+  async listMedicationRequests(
+    context: RequestContext,
+    patientId: string,
+  ): Promise<MedicationRequestDto[]> {
+    const requests = await this.fromMedplum(() =>
+      this.transport.searchMedicationRequests({
+        subject: `Patient/${patientId}`,
+        status: "active",
+        _tag: `${SCOPE_TAG_SYSTEM}|${scopeCode(context)}`,
+        _sort: "-_lastUpdated",
+        _count: 100,
+      }),
+    );
+    if (requests.length >= 100) {
+      throw new AppError(
+        502,
+        "CLINICAL_RECORD_PAGE_OVERFLOW",
+        "活动在用药记录达到单页查询上限，无法确保完整性，已触发安全中断。",
+        false,
+      );
+    }
+    return requests
+      .filter(
+        (item) =>
+          hasScope(item, context) &&
+          referenceId(item.subject?.reference, "Patient") === patientId,
+      )
+      .map(toMedicationRequestDto);
   }
 
   async createCondition(input: {

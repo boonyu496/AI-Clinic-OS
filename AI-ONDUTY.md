@@ -1,14 +1,14 @@
 # AI On-Duty Lock
 
-- status: FREE
-- principal: none
-- claimed_at: none
-- last_activity_at: 2026-09-18T20:53:00+08:00
-- current_task: none
-- allowed_paths: none
-- initial_sha: none
-- takeover_note: antigravity@host released lock after completing doc update to docs/implementation_plan.md (section 10 ADR-035 status fix).
-- result_pointer: AI-HANDOFF.md record 2026-09-18 20:52 GMT+8
-- remaining_risks: none (doc-only update)
-- next_action: wait for next owner directive or claim next roadmap task (e.g. P1-A safety-fact snapshot or P1-B drug catalog ingestion)
-- next_claimable_task: ACI-0210 (R1 key governance) or next roadmap task
+- status: ACTIVE
+- principal: antigravity@host
+- claimed_at: 2026-09-18T22:38:00+08:00
+- last_activity_at: 2026-09-18T22:38:00+08:00
+- current_task: ACI-0237 owner final acceptance AP-023701, merge to main, and plan P1-B
+- allowed_paths: .agents/work-items/**, AI-ONDUTY.md, AI-HANDOFF.md, docs/**, services/integration/**
+- initial_sha: b90337557747cc1d36f8dbed536e7a17fcae6e44
+- takeover_note: none
+- result_pointer: in-progress
+- remaining_risks: High-risk governance and clinical knowledge operations
+- next_action: record AP-023701, accept ACI-0237, merge candidate/aci-0237-safety-current-medication to main, then establish P1-B work item
+- next_claimable_task: none while ACTIVE

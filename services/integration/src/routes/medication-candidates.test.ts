@@ -130,6 +130,7 @@ function records(
     correctVitalSign: vi.fn(),
     listAllergies: vi.fn().mockResolvedValue([]),
     listConditions: vi.fn().mockResolvedValue([condition()]),
+    listMedicationRequests: vi.fn().mockResolvedValue([]),
     createCondition: vi.fn(),
     readAllergy: vi.fn(),
     createAllergy: vi.fn(),
@@ -618,6 +619,96 @@ describe("medication candidate API", () => {
     });
     expect(applied.statusCode).toBe(409);
     expect(applied.json().error.code).toBe("RX_MODE_NOT_ENABLED");
+    expect(drafts.saveDraft).not.toHaveBeenCalled();
+  });
+
+  it("blocks and marks candidate unselectable when active medication causes drug interaction under clinic.p0.core, rejecting apply", async () => {
+    const runs = new InMemoryMedicationCandidateRunRepository();
+    const drafts: PrescriptionDraftRepository = {
+      findDraft: vi.fn().mockResolvedValue(undefined),
+      saveDraft: vi.fn(),
+      bindSafety: vi.fn(),
+      signDraft: vi.fn(),
+      declineDraft: vi.fn(),
+    };
+    const ibuItem = {
+      ...catalogItem(),
+      id: "ibu-cat-1",
+      clinicalCode: "IBUPROFEN",
+      name: "布洛芬缓释胶囊",
+      genericName: "布洛芬",
+    };
+    const app = await appWith({
+      medicationCandidateRunRepository: runs,
+      prescriptionDraftRepository: drafts,
+      drugCatalogReader: {
+        search: vi.fn().mockResolvedValue([ibuItem]),
+        findById: vi.fn().mockResolvedValue(ibuItem),
+      },
+      safetyRulePackProvider: safetyProvider(),
+      clinicalRecordGateway: records({
+        listMedicationRequests: vi.fn().mockResolvedValue([
+          {
+            id: "mr-warfarin",
+            patientId: "patient-7",
+            status: "active",
+            intent: "order",
+            drugCode: "WARFARIN",
+            drugDisplayName: "华法林钠片",
+            authoredOn: "2026-09-01T00:00:00.000Z",
+          },
+        ]),
+      }),
+      medicationCandidateProposer: proposerOf([
+        {
+          candidateId: "l4:cand-ibu",
+          kind: "WESTERN_DRUG",
+          code: "IBUPROFEN",
+          displayName: "布洛芬缓释胶囊",
+          catalogItemId: "ibu-cat-1",
+          evidence: [
+            {
+              evidenceId: "ev-1",
+              title: "上感用药",
+              reference: "指南",
+              sourceType: "CLINIC_PUBLISHED",
+              summary: "用于解热镇痛",
+            },
+          ],
+        },
+      ]),
+    });
+
+    const generated = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(generated.statusCode).toBe(200);
+    const body = generated.json();
+    const candidate = body.data.candidates.find(
+      (c: { candidateId: string }) => c.candidateId === "l4:cand-ibu",
+    );
+    expect(candidate).toBeDefined();
+    expect(candidate.safety.l4Overall).toBe("BLOCKED");
+    expect(candidate.selectable).toBe(false);
+    expect(candidate.safety.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "INTERACTION",
+          outcome: "BLOCK",
+          code: "INTERACTION_MATCH",
+        }),
+      ]),
+    );
+
+    const applied = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates/l4:cand-ibu/apply",
+      headers: { ...headers, "idempotency-key": "l4-apply-blocked" },
+    });
+    expect(applied.statusCode).toBe(409);
+    expect(applied.json().error.code).toBe("MEDICATION_CANDIDATE_BLOCKED");
     expect(drafts.saveDraft).not.toHaveBeenCalled();
   });
 });

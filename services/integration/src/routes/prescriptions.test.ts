@@ -1,5 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createEmptyClinicRulePack } from "../adapters/safety/safety-rule-packs.js";
+import {
+  createEmptyClinicRulePack,
+  withContentHash,
+} from "../adapters/safety/safety-rule-packs.js";
+import { createClinicP0CoreRulePack } from "../adapters/safety/clinic-p0-core-rule-pack.js";
 import { buildApp } from "../app.js";
 import type { AuthenticatedPrincipal } from "../domain/authorization.js";
 import {
@@ -200,6 +204,7 @@ function recordGateway(
     correctVitalSign: vi.fn(),
     listAllergies: vi.fn().mockResolvedValue([]),
     listConditions: vi.fn().mockResolvedValue([]),
+    listMedicationRequests: vi.fn().mockResolvedValue([]),
     createCondition: vi.fn(),
     readAllergy: vi.fn(),
     createAllergy: vi.fn(),
@@ -960,10 +965,12 @@ describe("prescription draft evaluate snapshot", () => {
       "NOT_ESTABLISHED",
     );
     expect(body.data.evaluation.overallOutcome).toBe("ABSTAINED");
-    expect(body.data.snapshot.coverageComplete).toBe(false);
-    expect(body.data.snapshot.incompleteFamilies).toEqual(
-      expect.arrayContaining(["ALLERGY", "CURRENT_MEDICATION"]),
-    );
+    expect(body.data.snapshot.incompleteFamilies).toContain("ALLERGY");
+    expect(
+      body.data.snapshot.families.find(
+        (item: { id: string }) => item.id === "CURRENT_MEDICATION",
+      )?.status,
+    ).toBe("CONFIRMED");
     expect(bindSafety.mock.calls[0]?.[0].boundSafety.snapshotHash).toBe(
       body.data.snapshot.inputHash,
     );
@@ -1047,5 +1054,148 @@ describe("prescription draft evaluate snapshot", () => {
     expect(response.json().error.code).toBe(
       "SAFETY_EVALUATION_MISSING_OR_STALE",
     );
+  });
+
+  it("blocks evaluation when active current medication causes duplicate therapy", async () => {
+    const app = await appWith({
+      safetyRulePackProvider: {
+        getActivePack: vi.fn().mockResolvedValue(
+          withContentHash({
+            ...createEmptyClinicRulePack(),
+            coverage: {
+              ...createEmptyClinicRulePack().coverage,
+              DUPLICATE_THERAPY: "COVERED",
+            },
+          }),
+        ),
+      },
+      clinicalRecordGateway: recordGateway({
+        listMedicationRequests: vi.fn().mockResolvedValue([
+          {
+            id: "mr-active-1",
+            patientId: "patient-7",
+            status: "active",
+            intent: "order",
+            drugCode: "AMOX",
+            drugDisplayName: "阿莫西林胶囊",
+            authoredOn: "2026-09-01T00:00:00.000Z",
+          },
+        ]),
+      }),
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/prescription-draft/evaluate",
+      headers,
+      payload: {},
+    });
+    expect(response.statusCode).toBe(200);
+    const body = response.json();
+    expect(body.data.evaluation.overallOutcome).toBe("BLOCKED");
+    expect(body.data.evaluation.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "DUPLICATE_THERAPY",
+          outcome: "BLOCK",
+          code: "DUPLICATE_THERAPY_DRUG",
+          drugCodes: ["AMOX"],
+        }),
+      ]),
+    );
+    expect(body.data.snapshot.patientContext.currentMedicationCodes).toEqual([
+      "AMOX",
+    ]);
+    expect(
+      body.data.snapshot.families.find(
+        (item: { id: string }) => item.id === "CURRENT_MEDICATION",
+      )?.status,
+    ).toBe("CONFIRMED");
+    expect(body.data.snapshot.sourceRefs).toEqual(
+      expect.arrayContaining([
+        {
+          resourceType: "MedicationRequest",
+          id: "mr-active-1",
+        },
+      ]),
+    );
+  });
+
+  it("blocks evaluation and rejects sign when active current medication causes drug interaction under clinic.p0.core", async () => {
+    const ibuLine: PrescriptionLineInput = {
+      ...line,
+      drugCode: "IBUPROFEN",
+      drugDisplayName: "布洛芬片",
+    };
+    let currentDraft = draft({ lines: [ibuLine] });
+    const repo = repository({
+      findDraft: vi.fn(async () => currentDraft),
+      bindSafety: vi.fn(async (input) => {
+        currentDraft = {
+          ...currentDraft,
+          boundSafety: input.boundSafety,
+          signGate: {
+            allowed: false,
+            code: "SAFETY_BLOCKED_NO_OVERRIDE",
+            message: "处方存在被安全规则阻断的项目，不能签署。",
+          },
+        };
+        return currentDraft;
+      }),
+    });
+    const clinicalGateway = gateway();
+    const app = await appWith({
+      prescriptionDraftRepository: repo,
+      clinicalGateway,
+      safetyRulePackProvider: {
+        getActivePack: vi.fn().mockResolvedValue(createClinicP0CoreRulePack()),
+      },
+      clinicalRecordGateway: recordGateway({
+        listMedicationRequests: vi.fn().mockResolvedValue([
+          {
+            id: "mr-warfarin",
+            patientId: "patient-7",
+            status: "active",
+            intent: "order",
+            drugCode: "WARFARIN",
+            drugDisplayName: "华法林钠片",
+            authoredOn: "2026-09-01T00:00:00.000Z",
+          },
+        ]),
+      }),
+    });
+
+    const evalResponse = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/prescription-draft/evaluate",
+      headers,
+      payload: {},
+    });
+    expect(evalResponse.statusCode).toBe(200);
+    const body = evalResponse.json();
+    expect(body.data.evaluation.overallOutcome).toBe("BLOCKED");
+    expect(body.data.evaluation.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "INTERACTION",
+          outcome: "BLOCK",
+          code: "INTERACTION_MATCH",
+          drugCodes: expect.arrayContaining(["WARFARIN", "IBUPROFEN"]),
+        }),
+      ]),
+    );
+
+    const signResponse = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/prescription-sign",
+      headers,
+      payload: {
+        acknowledgmentCode: "SAFETY_INCOMPLETE_ACKNOWLEDGED",
+        acknowledgmentText: "已知晓",
+      },
+    });
+    expect(signResponse.statusCode).toBe(409);
+    expect(signResponse.json().error.code).toBe("SAFETY_BLOCKED_NO_OVERRIDE");
+    expect(clinicalGateway.syncFormalMedicationRequest).not.toHaveBeenCalled();
+    expect(repo.signDraft).not.toHaveBeenCalled();
   });
 });

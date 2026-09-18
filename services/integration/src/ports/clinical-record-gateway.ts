@@ -12,6 +12,7 @@ import type {
   VitalSignDto,
   VitalSignInput,
 } from "../domain/clinical-records.js";
+import type { MedicationRequestDto } from "../domain/medication-record.js";
 import type { RequestContext } from "../domain/patient.js";
 
 export interface ClinicalRecordGateway {
@@ -60,6 +61,10 @@ export interface ClinicalRecordGateway {
     context: RequestContext,
     patientId: string,
   ): Promise<ConditionDto[]>;
+  listMedicationRequests(
+    context: RequestContext,
+    patientId: string,
+  ): Promise<MedicationRequestDto[]>;
   createCondition(input: {
     context: RequestContext;
     patientId: string;

@@ -291,7 +291,11 @@ class FakeTransport implements MedplumTransport {
     return docRef;
   }
 
-  async searchMedicationRequests(): Promise<IdentifiedMedicationRequest[]> {
+  lastMedicationRequestSearchQuery?: Record<string, string | number>;
+  async searchMedicationRequests(
+    query?: Record<string, string | number>,
+  ): Promise<IdentifiedMedicationRequest[]> {
+    this.lastMedicationRequestSearchQuery = query;
     return this.medicationRequests;
   }
 
@@ -2085,6 +2089,160 @@ describe("Medplum clinical gateway", () => {
         },
       ],
     );
+  });
+
+  it("lists scoped medication requests for a patient and maps to MedicationRequestDto", async () => {
+    const transport = new FakeTransport();
+    transport.medicationRequests = [
+      {
+        resourceType: "MedicationRequest",
+        id: "mr-1",
+        status: "active",
+        intent: "order",
+        subject: { reference: "Patient/patient-1" },
+        encounter: { reference: "Encounter/encounter-1" },
+        meta: {
+          tag: [
+            {
+              system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+              code: "tenant-a:clinic-a",
+            },
+          ],
+          versionId: "1",
+        },
+        medicationCodeableConcept: {
+          coding: [{ code: "SYN.AMOX", display: "阿莫西林胶囊" }],
+          text: "阿莫西林胶囊",
+        },
+        authoredOn: "2026-09-18T10:00:00.000Z",
+      },
+      {
+        resourceType: "MedicationRequest",
+        id: "mr-foreign",
+        status: "active",
+        intent: "order",
+        subject: { reference: "Patient/patient-1" },
+        meta: {
+          tag: [
+            {
+              system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+              code: "ten-other:cli-other",
+            },
+          ],
+          versionId: "1",
+        },
+        medicationCodeableConcept: {
+          coding: [{ code: "SYN.OTHER", display: "其他药" }],
+        },
+      },
+      {
+        resourceType: "MedicationRequest",
+        id: "mr-other-patient",
+        status: "active",
+        intent: "order",
+        subject: { reference: "Patient/patient-2" },
+        meta: {
+          tag: [
+            {
+              system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+              code: "tenant-a:clinic-a",
+            },
+          ],
+          versionId: "1",
+        },
+        medicationCodeableConcept: {
+          coding: [{ code: "SYN.AMOX", display: "阿莫西林胶囊" }],
+        },
+      },
+    ];
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    const result = await gateway.listMedicationRequests(context, "patient-1");
+    expect(transport.lastMedicationRequestSearchQuery).toEqual({
+      subject: "Patient/patient-1",
+      status: "active",
+      _tag: "https://ai-clinic.local/fhir/tag/clinic-scope|tenant-a:clinic-a",
+      _sort: "-_lastUpdated",
+      _count: 100,
+    });
+    expect(result).toEqual([
+      {
+        id: "mr-1",
+        version: "1",
+        encounterId: "encounter-1",
+        status: "active",
+        intent: "order",
+        drugCode: "SYN.AMOX",
+        drugDisplayName: "阿莫西林胶囊",
+        authoredOn: "2026-09-18T10:00:00.000Z",
+      },
+    ]);
+  });
+
+  it("decodes drugCode from medicationReference identifier and display when codeable concept is absent", async () => {
+    const transport = new FakeTransport();
+    transport.medicationRequests = [
+      {
+        resourceType: "MedicationRequest",
+        id: "mr-ref",
+        status: "active",
+        intent: "order",
+        subject: { reference: "Patient/patient-1" },
+        meta: {
+          tag: [
+            {
+              system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+              code: "tenant-a:clinic-a",
+            },
+          ],
+          versionId: "1",
+        },
+        medicationReference: {
+          reference: "Medication/med-1",
+          display: "华法林钠片",
+          identifier: {
+            system: "https://ai-clinic.local/drug-code",
+            value: "WARFARIN",
+          },
+        },
+      },
+    ];
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    const result = await gateway.listMedicationRequests(context, "patient-1");
+    expect(result).toEqual([
+      expect.objectContaining({
+        id: "mr-ref",
+        drugCode: "WARFARIN",
+        drugDisplayName: "华法林钠片",
+      }),
+    ]);
+  });
+
+  it("fails closed with CLINICAL_RECORD_PAGE_OVERFLOW when medication requests hit the 100-page limit", async () => {
+    const transport = new FakeTransport();
+    transport.medicationRequests = Array.from({ length: 100 }, (_, i) => ({
+      resourceType: "MedicationRequest" as const,
+      id: `mr-${i}`,
+      status: "active" as const,
+      subject: { reference: "Patient/patient-1" },
+      meta: {
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+      medicationCodeableConcept: {
+        coding: [{ code: `DRUG-${i}`, display: `Drug ${i}` }],
+      },
+    }));
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    await expect(
+      gateway.listMedicationRequests(context, "patient-1"),
+    ).rejects.toMatchObject({
+      code: "CLINICAL_RECORD_PAGE_OVERFLOW",
+      statusCode: 502,
+    });
   });
 
   it("creates a FHIR Condition bound to the encounter", async () => {

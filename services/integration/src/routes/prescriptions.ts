@@ -264,12 +264,23 @@ async function captureSafetyFactSnapshot(input: {
   patientId: string;
   capturedAt: Date;
 }): Promise<SafetyFactSnapshot> {
-  const [workspace, allergies, conditions, timeZone] = await Promise.all([
-    input.clinicalGateway.getDoctorWorkspace(input.context, input.encounterId),
-    input.clinicalRecordGateway.listAllergies(input.context, input.patientId),
-    input.clinicalRecordGateway.listConditions(input.context, input.patientId),
-    clinicTimeZone(input.clinicProfileReadPort, input.context),
-  ]);
+  const [workspace, allergies, conditions, medications, timeZone] =
+    await Promise.all([
+      input.clinicalGateway.getDoctorWorkspace(
+        input.context,
+        input.encounterId,
+      ),
+      input.clinicalRecordGateway.listAllergies(input.context, input.patientId),
+      input.clinicalRecordGateway.listConditions(
+        input.context,
+        input.patientId,
+      ),
+      input.clinicalRecordGateway.listMedicationRequests(
+        input.context,
+        input.patientId,
+      ),
+      clinicTimeZone(input.clinicProfileReadPort, input.context),
+    ]);
   if (workspace.patient.id !== input.patientId) {
     throw new AppError(
       409,
@@ -285,6 +296,7 @@ async function captureSafetyFactSnapshot(input: {
     encounterId: input.encounterId,
     allergies,
     conditions,
+    medications,
     ...(workspace.patient.birthDate
       ? { birthDate: workspace.patient.birthDate }
       : {}),

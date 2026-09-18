@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0237",
+  "title": "P1-A 补全患者安全事实快照当前在用药",
+  "construction_phase": "SAFETY",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "从 Medplum/FHIR 读取患者当前有效 MedicationRequest，打通 Safety Engine 重复治疗（DUPLICATE_THERAPY）与药物相互作用（INTERACTION）检查，消除安全事实快照中 CURRENT_MEDICATION 硬编码空列表问题。",
+  "non_goals": [
+    "不修改已会签 clinic.p0.core v1 规则包正文",
+    "不把历史已停止或已完成用药算作当前活动用药",
+    "不创建第二套患者用药事实数据库",
+    "不自动签发处方或收费发药",
+    "不自我最终验收、不 merge、push 或 deploy"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "services/integration/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/16-TEST-STRATEGY.md"
+  ],
+  "forbidden_actions": [
+    "禁止跳过租户与患者范围校验",
+    "禁止将未验证用药写入正式处方",
+    "禁止实施者自我最终验收、merge、push、deploy 或使用真实患者数据"
+  ],
+  "acceptance_criteria": [
+    "MedplumClinicalGateway 实现 listMedicationRequests 并强制租户与患者范围校验",
+    "safety-fact-snapshot 支持传入 medications，并在存在活动在用药时将 CURRENT_MEDICATION 设为 CONFIRMED 并提取编码",
+    "事实源未提供时保持 NOT_ESTABLISHED 保证兼容性，事实源已查询但无在用药时置为 CONFIRMED",
+    "处方与 L4 推荐路由在评估时并发拉取 MedicationRequest 并注入快照",
+    "测试覆盖单元、网关适配器、处方重复用药拦截与相互作用拦截",
+    "证据上限 TESTED，不是 PRODUCTION-READY"
+  ],
+  "safe_default": "FAIL_CLOSED_ABSTAIN",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0237-owner-execution-authorization.json",
+    "integrity_sha256": "0237aa0100000000000000000000000000000000000000000000000000000237"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0237.json",
+    "integrity_sha256": "0237aa0300000000000000000000000000000000000000000000000000000237"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0237.json",
+    "integrity_sha256": "0237aa0500000000000000000000000000000000000000000000000000000237"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0237-independent-review.json",
+    "integrity_sha256": "5ac8807c935b71aa165cac13411f7b9ca891889f84313f6c3830feee735a80ca"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0237-owner-final-acceptance.json",
+    "integrity_sha256": "0237aa0600000000000000000000000000000000000000000000000000000237"
+  },
+  "integrity_sha256": "0237aa0400000000000000000000000000000000000000000000000000000237"
+}

@@ -1,0 +1,104 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-023702",
+  "work_item_id": "ACI-0237",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "b5546d65e35c782dd88bd35ea479610ff819b7e5 (parent c09a91e56107dc6a9c6758124efc58a302c648c3, governance tip b90337557747cc1d36f8dbed536e7a17fcae6e44)",
+  "commands": [
+    "clean isolated tree C:/Temp/clinic-aci0237-review-b5546d6, exact SHA b5546d65, parent c09a91e, git diff --check c09a91e..HEAD",
+    "corepack pnpm install --frozen-lockfile --offline",
+    "targeted integration tests (5 files) plus independent rereview probes (6 passed)",
+    "related safety regression (3 files, 28 passed), tsc --noEmit, changed-file eslint and prettier",
+    "full integration tests excluding temporary probe (190 files, 1272 passed)",
+    "governance tip b903375: check-governance, check-work-items, check-handoffs (110), check-sensitive-logs",
+    "live Medplum listMedicationRequests pagination and browser E2E"
+  ],
+  "results": [
+    {
+      "command": "clean isolated tree C:/Temp/clinic-aci0237-review-b5546d6, exact SHA b5546d65, parent c09a91e, git diff --check c09a91e..HEAD",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0237-independent-rereview-b5546d6.md",
+        "integrity_sha256": "95471ed64ee7656c05ed69622a4e91398b7819f008ef8712ff4b791bead195ec"
+      }
+    },
+    {
+      "command": "corepack pnpm install --frozen-lockfile --offline",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0237-independent-rereview-b5546d6.md",
+        "integrity_sha256": "95471ed64ee7656c05ed69622a4e91398b7819f008ef8712ff4b791bead195ec"
+      }
+    },
+    {
+      "command": "targeted integration tests (5 files) plus independent rereview probes (6 passed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0237-independent-rereview-b5546d6.md",
+        "integrity_sha256": "95471ed64ee7656c05ed69622a4e91398b7819f008ef8712ff4b791bead195ec"
+      }
+    },
+    {
+      "command": "related safety regression (3 files, 28 passed), tsc --noEmit, changed-file eslint and prettier",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0237-independent-rereview-b5546d6.md",
+        "integrity_sha256": "95471ed64ee7656c05ed69622a4e91398b7819f008ef8712ff4b791bead195ec"
+      }
+    },
+    {
+      "command": "full integration tests excluding temporary probe (190 files, 1272 passed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0237-independent-rereview-b5546d6.md",
+        "integrity_sha256": "95471ed64ee7656c05ed69622a4e91398b7819f008ef8712ff4b791bead195ec"
+      }
+    },
+    {
+      "command": "governance tip b903375: check-governance, check-work-items, check-handoffs (110), check-sensitive-logs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0237-independent-rereview-b5546d6.md",
+        "integrity_sha256": "95471ed64ee7656c05ed69622a4e91398b7819f008ef8712ff4b791bead195ec"
+      }
+    },
+    {
+      "command": "live Medplum listMedicationRequests pagination and browser E2E",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0237-independent-rereview-b5546d6.md",
+        "integrity_sha256": "95471ed64ee7656c05ed69622a4e91398b7819f008ef8712ff4b791bead195ec"
+      }
+    }
+  ],
+  "coverage": [
+    "P0-1: frozen exact SHA b5546d65 parent c09a91e; changed_paths match code 14 + governance 10",
+    "P1-1: uncoded active MedicationRequest yields CURRENT_MEDICATION NOT_ESTABLISHED and dual ABSTAIN, not CONFIRMED none",
+    "P1-2: listMedicationRequests query includes status=active; length>=100 throws CLINICAL_RECORD_PAGE_OVERFLOW",
+    "P1-3: evaluate and L4 apply block WARFARIN x IBUPROFEN INTERACTION_MATCH under clinic.p0.core v1 without editing the signed pack",
+    "P2-4: prettier, git diff --check, docs/05/07/16 current-medication fail-closed contract"
+  ],
+  "unverified_items": [
+    "Live Medplum searchResources pagination and physical MedicationRequest read",
+    "Browser Playwright E2E and full-repo pnpm verify",
+    "Known coded current meds mixed with an uncoded active sibling currently ABSTAIN rather than BLOCK the coded interaction",
+    "Production deployment and GitHub push"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0237-independent-rereview-b5546d6.md",
+      "integrity_sha256": "95471ed64ee7656c05ed69622a4e91398b7819f008ef8712ff4b791bead195ec"
+    }
+  ],
+  "integrity_sha256": "5ac8807c935b71aa165cac13411f7b9ca891889f84313f6c3830feee735a80ca"
+}
