@@ -3,9 +3,9 @@
   "work_item_id": "ACI-0235",
   "implementation_principal": "cursor@host",
   "status": "AWAITING_VALIDATION",
-  "candidate_summary": "ACI-0235 WP-4.2 clinic-owned formula software slice: TCM/INTEGRATED clinics stage FIRST_PARTY_CLINIC_AUTHORED INTERNAL formulas as DRAFT/STAGED; composition must cite clinic ACTIVE+APPROVED herbs; western/unconfigured fail closed; clinic-authored SOLO may review then publish as two explicit actions; third-party importer still cannot self-review. Code SHA db184f5290db6ec5e3b1fa00013e5318d87736df. Not drug-info edit, not clinic safety-pack countersign, not PRODUCTION-READY.",
+  "candidate_summary": "ACI-0235 WP-4.2 repair of independent review FAIL: durable original-key formula receipts and clinic write gate; same-key same-payload replay; unique non-empty official herb identity with source release/row/version; in-transaction medicine-type and herb revalidation; unused roles used at runtime. Code SHA 5dc6a313ca5cd351f3d9f4c2faa4c553f5ce8b1a. Not drug-info edit, not clinic safety-pack countersign, not PRODUCTION-READY. Real Postgres dual-session tests skip without TEST_DATABASE_URL (UNVERIFIED).",
   "base_sha": "6239eac309b4c6d606f96eda8e86bfaf6bfc4902",
-  "code_sha": "db184f5290db6ec5e3b1fa00013e5318d87736df",
+  "code_sha": "5dc6a313ca5cd351f3d9f4c2faa4c553f5ce8b1a",
   "changed_paths": [
     ".agents/work-items/ACI-0235.json",
     ".agents/work-items/agent-outputs/ACI-0235.json",
@@ -14,6 +14,7 @@
     ".agents/work-items/handoffs/HANDOFF-INDEX.md",
     ".agents/work-items/human-gates/ACI-0235-owner-execution-authorization.json",
     ".agents/work-items/task-requests/ACI-0235.json",
+    ".agents/work-items/validation-reports/ACI-0235-independent-review-b8f034.md",
     "AI-HANDOFF.md",
     "AI-ONDUTY.md",
     "apps/doctor-web/src/api/clinic-api.ts",
@@ -31,7 +32,12 @@
     "docs/governance/NEXT-TASK-ROADMAP.md",
     "docs/implementation_plan.md",
     "services/integration/migrations/0055_knowledge_clinic_formula_author_audit.sql",
+    "services/integration/migrations/0056_knowledge_clinic_formula_operation.sql",
+    "services/integration/src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts",
     "services/integration/src/app.ts",
+    "services/integration/src/database/knowledge-clinic-formula-persist.test.ts",
+    "services/integration/src/database/knowledge-reference-catalog-repository.test.ts",
+    "services/integration/src/database/knowledge-reference-catalog-repository.ts",
     "services/integration/src/database/migration-numbering.test.ts",
     "services/integration/src/domain/audit-coverage-catalog.ts",
     "services/integration/src/domain/authorization-actions.ts",
@@ -43,14 +49,15 @@
     "services/integration/src/domain/knowledge-review.ts",
     "services/integration/src/domain/knowledge-tcm-ingestion.ts",
     "services/integration/src/domain/knowledge-western-ingestion.ts",
+    "services/integration/src/ports/knowledge-reference-catalog-repository.ts",
     "services/integration/src/routes/knowledge-clinic-formulas.test.ts",
     "services/integration/src/routes/knowledge-clinic-formulas.ts"
   ],
   "verification_commands": [
-    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/knowledge-clinic-formula.test.ts src/domain/knowledge-review.test.ts src/domain/authorization.test.ts src/routes/knowledge-clinic-formulas.test.ts src/routes/knowledge-releases.test.ts src/database/migration-numbering.test.ts src/domain/audit-coverage-catalog.test.ts",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/knowledge-clinic-formula.test.ts src/domain/knowledge-review.test.ts src/domain/authorization.test.ts src/routes/knowledge-clinic-formulas.test.ts src/routes/knowledge-releases.test.ts src/database/migration-numbering.test.ts src/domain/audit-coverage-catalog.test.ts src/database/knowledge-reference-catalog-repository.test.ts src/database/knowledge-clinic-formula-persist.test.ts",
     "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run src/workspace/ClinicFormulaAuthoringPanel.test.tsx src/workspace/KnowledgeReviewPanel.test.tsx",
     "corepack pnpm --filter @ai-clinic/integration exec tsc --noEmit",
     "corepack pnpm --filter @ai-clinic/doctor-web exec tsc --noEmit"
   ],
-  "integrity_sha256": "f67eae805926c58873e3bcd7409f6841b1acb2be3947176dc38603517120448e"
+  "integrity_sha256": "b345b0a18dd62cc55d7f2bbc293e764f42799802fa0d4cdc77390c1c81c992c4"
 }

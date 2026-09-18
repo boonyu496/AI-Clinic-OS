@@ -5225,3 +5225,34 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   2. 未获授权前严禁自签、merge、push 或 deploy；
   3. 不要实施药品信息修正或诊所级规则会签。
 - 建议技能：`handoff`、`governance`、独立复核七步法。
+
+## 2026-09-18 15:32 GMT+8 — cursor@host — ACI-0235 独立复核 FAIL 一次性返修冻结
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-18 15:32 GMT+8；**AWAITING_VALIDATION**。隔离候选 `candidate/clinic-phase4-wp42`。代码 SHA `5dc6a313ca5cd351f3d9f4c2faa4c553f5ce8b1a`。证据上限 **`TESTED`**。真实 Postgres 双会话 **`UNVERIFIED`**。不是 `INTEGRATION-VERIFIED`、不是 `E2E-VERIFIED`、不是 `PRODUCTION-READY`。未合入、未 push、未部署。
+- 任务目标：按独立复核报告一次性返修 P1-1/2/3/4 与 P2-5。
+- 完成结果：
+  1. 未知写入保留原 `auditId+releaseId+payloadHash` 回执与诊所写闸；GET 404 不能解锁；remount 从 pending-write 恢复原键。
+  2. 同键同载荷重放原回执，不新增业务写或失败审计；同键异载荷 409。
+  3. 正式饮片编码必须非空；同码指向不等价身份失败关闭；组成保存精确来源 release/row/version。
+  4. 保存事务内 `FOR UPDATE` 复核医学类型与饮片状态；补真实 PostgreSQL 双会话测试（无 `TEST_DATABASE_URL` 时 skip）。
+  5. `roles` 用于角色下拉；切片 ESLint PASS。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0235.json`。
+- 实际执行的检查及结果：
+  - Integration 定向 9 文件 63 PASS / 3 skipped
+  - doctor-web 定向 2 文件 14 PASS
+  - 两端 `tsc --noEmit` PASS
+  - 改动 TS/TSX 切片 ESLint PASS
+  - 治理四检在治理冻结提交后执行
+- 数据归属/权限/审计/临床安全影响：
+  - 方剂行仍属诊所范围知识参考，不是 Patient / MedicationRequest / ERP 库存；
+  - `KNOWLEDGE_CLINIC_FORMULA_AUTHOR` 仅 DOCTOR+PHYSICIAN；
+  - 0056 回执与写闸不是患者记录；
+  - 未会签中药包仍未钉扎。
+- 阻塞或剩余风险：
+  - 真实 PostgreSQL UNVERIFIED；浏览器/E2E 未测；中药包未会签。
+- 下一步明确动作：
+  1. 非 cursor@host 对代码 SHA `5dc6a313ca5cd351f3d9f4c2faa4c553f5ce8b1a` 独立复核；
+  2. 未获授权前严禁自签、merge、push 或 deploy；
+  3. 不要实施药品信息修正或诊所级规则会签。
+- 建议技能：`handoff`、`governance`、独立复核七步法。

@@ -36,7 +36,7 @@
 | ACI-0231 | ACCEPTED            | VR-023102 PASS（antigravity@host）；诊所范围混合知识检索与 Evidence Pack；所有者最终验收 AP-023101 并合入 main；患者语料不入向量库                                                                     |
 | ACI-0232 | ACCEPTED            | VR-023201 PASS（antigravity@host）；L4 用药候选软件切片（ADR-035）；所有者最终验收 AP-023201 并合入 main；不自动签方发药                                                                               |
 | ACI-0233 | ACCEPTED            | VR-023301 PASS（antigravity@host）；前端 L4 候选替换与 Encounter 写门禁加固；所有者最终验收 AP-023301 并合入 main；草稿只读不自动签方                                                                  |
-| ACI-0235 | AWAITING_VALIDATION | cursor@host WP-4.2 诊所自有方剂录入软件切片；代码 SHA `db184f5290db6ec5e3b1fa00013e5318d87736df`；隔离候选 `candidate/clinic-phase4-wp42`；待非 cursor@host 独立复核；不是 PRODUCTION-READY            |
+| ACI-0235 | AWAITING_VALIDATION | cursor@host WP-4.2 诊所自有方剂录入返修；代码 SHA `5dc6a313ca5cd351f3d9f4c2faa4c553f5ce8b1a`；隔离候选 `candidate/clinic-phase4-wp42`；待非 cursor@host 再审；不是 PRODUCTION-READY                    |
 | ACI-0234 | ACCEPTED            | antigravity@host 独立复核 VR-023403 PASS；项目所有者授权 AP-023401；代码 SHA `69226503c95d5105af29221ea7431f531f8bad78` 已合入 main；真实 Postgres 交错 UNVERIFIED；不是 WP-4.2，不是 PRODUCTION-READY |
 
 | ACI-0208 | ACCEPTED | VR-020801 PASS（antigravity@host）；演示收费过账与演示药 FEFO 预览；所有者最终验收并合入交付基线 |
