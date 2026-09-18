@@ -1,0 +1,94 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-023503",
+  "work_item_id": "ACI-0235",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "c75980dda7839bd5c4a68b367857bdc431fcd36b (tip c1df216a216476287c2c248f73dbe653b90b3603, base 6239eac309b4c6d606f96eda8e86bfaf6bfc4902)",
+  "commands": [
+    "clean isolated tree D:/chengxu/clinic-os-phase4-wp42, 47/47 changed_paths exact match, git diff --check 6239eac..HEAD",
+    "Integration targeted test suite (4 files, 23 passed, 4 skipped), tsc --noEmit",
+    "Doctor Web targeted test suite (ClinicFormulaAuthoringPanel.test.tsx, 7 passed), tsc --noEmit, TS/TSX slice eslint and prettier",
+    "Governance validations: check-governance, check-work-items, check-handoffs (108 tasks), check-sensitive-logs",
+    "Adversarial checks: P1-1 releaseId rebinding 409 idempotency conflict, P1-2 in-transaction ambiguous herb code check with 0057 catalog lock 409, P1-3 cross-actor pending gate isolation and foreign gate refresh / own reconcile",
+    "physical PostgreSQL 0055/0056/0057 migration interleave without TEST_DATABASE_URL"
+  ],
+  "results": [
+    {
+      "command": "clean isolated tree D:/chengxu/clinic-os-phase4-wp42, 47/47 changed_paths exact match, git diff --check 6239eac..HEAD",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0235-independent-rereview-c1df21.md",
+        "integrity_sha256": "b0c8c6309c50a212cc39f7cc4f53ba2ccba36dc8c17ffc7716dbae8e4572522d"
+      }
+    },
+    {
+      "command": "Integration targeted test suite (4 files, 23 passed, 4 skipped), tsc --noEmit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0235-independent-rereview-c1df21.md",
+        "integrity_sha256": "b0c8c6309c50a212cc39f7cc4f53ba2ccba36dc8c17ffc7716dbae8e4572522d"
+      }
+    },
+    {
+      "command": "Doctor Web targeted test suite (ClinicFormulaAuthoringPanel.test.tsx, 7 passed), tsc --noEmit, TS/TSX slice eslint and prettier",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0235-independent-rereview-c1df21.md",
+        "integrity_sha256": "b0c8c6309c50a212cc39f7cc4f53ba2ccba36dc8c17ffc7716dbae8e4572522d"
+      }
+    },
+    {
+      "command": "Governance validations: check-governance, check-work-items, check-handoffs (108 tasks), check-sensitive-logs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0235-independent-rereview-c1df21.md",
+        "integrity_sha256": "b0c8c6309c50a212cc39f7cc4f53ba2ccba36dc8c17ffc7716dbae8e4572522d"
+      }
+    },
+    {
+      "command": "Adversarial checks: P1-1 releaseId rebinding 409 idempotency conflict, P1-2 in-transaction ambiguous herb code check with 0057 catalog lock 409, P1-3 cross-actor pending gate isolation and foreign gate refresh / own reconcile",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0235-independent-rereview-c1df21.md",
+        "integrity_sha256": "b0c8c6309c50a212cc39f7cc4f53ba2ccba36dc8c17ffc7716dbae8e4572522d"
+      }
+    },
+    {
+      "command": "physical PostgreSQL 0055/0056/0057 migration interleave without TEST_DATABASE_URL",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0235-independent-rereview-c1df21.md",
+        "integrity_sha256": "b0c8c6309c50a212cc39f7cc4f53ba2ccba36dc8c17ffc7716dbae8e4572522d"
+      }
+    }
+  ],
+  "coverage": [
+    "P1-1: sameClinicFormulaOperationKey validates (auditId, releaseId, payloadHash); releaseId excluded from formula payload SHA; rebinding same auditId to different releaseId returns 409 KNOWLEDGE_CLINIC_FORMULA_IDEMPOTENCY_CONFLICT with zero new releases and zero new audits",
+    "P1-2: 0057 knowledge_clinic_catalog_lock locks (tenant_id, clinic_id) across herb review, activate, revoke, and formula save; in-transaction full active+approved herb identity lookup detects ambiguities and rolls back formula and audit with 409 KNOWLEDGE_AMBIGUOUS_IDENTITY",
+    "P1-3: getClinicFormulaWriteGate exposes only IN_PROGRESS intents and OUTCOME_UNKNOWN receipts; doctor A success clears gate; doctor B can author immediately; foreign unknown gate renders read-only wait with refresh gate button and prevents foreign key inspection; audited reconcile to CONFIRMED_ABSENT unlocks gate",
+    "P2: Formal two-session PostgreSQL concurrency test added; skipped when TEST_DATABASE_URL is not provided; evidence remains strictly TESTED"
+  ],
+  "unverified_items": [
+    "Physical PostgreSQL migrations 0055/0056/0057 and physical two-session first-write interleave without TEST_DATABASE_URL (marked UNVERIFIED)",
+    "Multi-browser real user E2E walkthroughs against live Dex OIDC and live integration backend",
+    "Formal clinical review and signing of clinic.p0.tcm-core and clinic.p0.cross-check rule packs",
+    "Push to GitHub origin or production cloud deployment"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0235-independent-rereview-c1df21.md",
+      "integrity_sha256": "b0c8c6309c50a212cc39f7cc4f53ba2ccba36dc8c17ffc7716dbae8e4572522d"
+    }
+  ],
+  "integrity_sha256": "529b2c05b10d75c77f0530543476ef4e0697168e52eaee9aa62dc5f065cdeb61"
+}

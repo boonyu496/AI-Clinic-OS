@@ -69,13 +69,13 @@
 45. ACI-0224 是平台管理员首版纵向切片：平台开通/停用、密钥分配、讯飞/LLM 运行时与管理员 UI；已独立复核（VR-022401 PASS）并经所有者验收合入。
 46. ACI-0225 是平台录音部署阻断安全修复切片：音频事务审计、删除/留存重试、AAD、Provider 出站与 legacy 修正；已独立复核（VR-022501 PASS）并经所有者验收合入。
 47. ACI-0231～0234 已独立复核并经所有者验收合入 main。ACI-0234 是 Phase 4 WP-4.1 诊所医学类型软件切片：VR-023403 PASS，所有者授权 AP-023401 已合入 main。**不是 PRODUCTION-READY。**
-48. ACI-0235 是 Phase 4 WP-4.2 诊所自有方剂录入软件切片：代码 SHA `c75980dda7839bd5c4a68b367857bdc431fcd36b`；二次独立复核 FAIL 后已返修，待非 cursor@host 再审。药品信息修正与诊所级规则会签未做。**不是 PRODUCTION-READY。**
+48. ACI-0235 是 Phase 4 WP-4.2 诊所自有方剂录入软件切片：VR-023503 PASS，所有者授权 AP-023501 已合入 main。药品信息修正与诊所级规则会签未做。**不是 PRODUCTION-READY。**
 
 ## 下一步任务看板
 
 | 顺序 | Task / Gate                       | 当前状态                   | 进入下一步的条件                                                                                         |
 | ---: | --------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------- |
-|    1 | ACI-0235 WP-4.2 诊所自有方剂      | AWAITING_VALIDATION        | 代码 SHA `c75980d`；二次独立复核 FAIL 后已返修；待非 cursor@host 再审；禁止自我验收、merge、push、deploy |
+|    1 | ACI-0235 WP-4.2 诊所自有方剂      | ACCEPTED                   | VR-023503 PASS；所有者授权 AP-023501；代码 SHA `c75980d` 已合入 main；真库交错 UNVERIFIED |
 |    2 | ACI-0234 WP-4.1 诊所医学类型      | ACCEPTED                   | VR-023403 PASS；所有者授权 AP-023401；代码 SHA `6922650` 已合入 main；真库交错 UNVERIFIED                |
 |    3 | ACI-0210 R1 密钥治理              | AWAITING_VALIDATION        | D-03 修正 + ADR-031 Proposed；禁止自我验收；代码属 ACI-0211                                              |
 |    4 | ACI-0211 R1 密钥运行时            | AWAITING_VALIDATION        | 平台管理员密钥 API + 讯飞 ASR / 可切换大模型；独立复核延后统一复核                                       |

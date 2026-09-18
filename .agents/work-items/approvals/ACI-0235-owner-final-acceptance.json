@@ -1,0 +1,13 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "AP-023501",
+  "work_item_id": "ACI-0235",
+  "task_request_id": "TR-0235",
+  "validation_report_id": "VR-023503",
+  "approver_principal": "project_owner@ai-clinic-os",
+  "approval_timestamp": "2026-09-18T17:03:59+08:00",
+  "decision": "ACCEPTED",
+  "approved_candidate_sha": "c75980dda7839bd5c4a68b367857bdc431fcd36b",
+  "merge_target_branch": "main",
+  "notes": "Project owner authorized review, acceptance, and gate merge of ACI-0235 (Phase 4 WP-4.2 Clinic-Authored Formula Software Slice) via explicit directive '授权合入'."
+}

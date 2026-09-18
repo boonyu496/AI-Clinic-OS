@@ -5287,3 +5287,36 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   2. 未获授权前严禁自签、merge、push 或 deploy；
   3. 不要实施药品信息修正或诊所级规则会签。
 - 建议技能：`handoff`、`governance`、独立复核七步法。
+## 2026-09-18 17:15 GMT+8 — antigravity@host — ACI-0235 人类门禁授权最终验收与合入 main
+
+- 执行 AI 身份：`antigravity@host`（执行合入与治理闭环，非候选实施者 `cursor@host`）。
+- 更新时间与状态：2026-09-18 17:15 GMT+8；**ACCEPTED**。工单 ACI-0235 已由项目所有者明确指令授权（AP-023501），状态流转为 ACCEPTED，并已合入 main。证据上限严格为 **`TESTED`**。真实 PostgreSQL 并发交错 **`UNVERIFIED`**。不是 `INTEGRATION-VERIFIED`、不是 `E2E-VERIFIED`、不是 `PRODUCTION-READY`。未 push、未部署。
+- 任务目标：依据项目所有者明确授权指令（“授权合入”），执行 ACI-0235（WP-4.2 诊所自有方剂录入软件切片）的人类门禁最终验收归档、分支合并与治理闭环。
+- 完成结果：
+  1. 签署人类门禁最终验收审批：`.agents/work-items/approvals/ACI-0235-owner-final-acceptance.json`（编号 `AP-023501`，决定 `ACCEPTED`，批准代码 SHA `c75980dda7839bd5c4a68b367857bdc431fcd36b`）。
+  2. 提交独立复核报告：`.agents/work-items/validation-reports/ACI-0235-independent-rereview-c1df21.md`（`VR-023503`，PASS）与 `ACI-0235-independent-review.json`。
+  3. 更新工单 `.agents/work-items/ACI-0235.json`：状态置为 `ACCEPTED`，记录 `validation_report_ref` 与 `final_acceptance_ref`，重算自哈希 `integrity_sha256`。
+  4. 合并分支：通过 `git merge --no-ff` 将 `candidate/clinic-phase4-wp42` 治理 tip `c1df216a216476287c2c248f73dbe653b90b3603` 合入 `main`。
+  5. 更新 Task 交接 `.agents/work-items/handoffs/ACI-0235.md` 与索引 `HANDOFF-INDEX.md`，状态流转为 `ACCEPTED`。
+  6. 更新路线图 `docs/governance/NEXT-TASK-ROADMAP.md`：ACI-0235 标记为 ACCEPTED。
+- 实际执行的检查及结果：
+  - `node .agents/scripts/check-governance.mjs`：PASS（agents=13, schemas=5）；
+  - `node .agents/scripts/check-work-items.mjs`：PASS（CONTROLLED_WORK_ITEMS_AND_CI）；
+  - `node .agents/scripts/check-handoffs.mjs`：PASS（tasks=108）；
+  - `node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs`：PASS；
+  - Integration 定向 4 文件 / 23 PASS / 4 skipped；doctor-web 定向 1 文件 / 7 PASS；双端 `tsc --noEmit` PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 自撰方剂仍属 Integration 的诊所知识参考，绝非 Medplum 正式病历/处方（MedicationRequest）和 ERP 库存账；
+  - 授权仅限同诊所 DOCTOR+PHYSICIAN；
+  - 0057 catalog 锁保证并发饮片发布与方剂保存的串行一致性；
+  - 操作回执与未决门禁保证幂等与跨医生写入隔离，支持受控 CONFIRMED_ABSENT 对账；
+  - 未会签中药核心包保持未钉扎。
+- 阻塞或剩余风险：
+  - 真实 PostgreSQL 并发交错仍为 `UNVERIFIED`；浏览器/E2E 未测；
+  - 证据上限为 `TESTED`，非生产就绪；
+  - 尚未推送到 GitHub（待所有者批准或在下一个推送周期执行）；
+  - 药品信息修正与诊所级规则会签未做。
+- 下一步明确动作：
+  1. 按交付路线图看板，下一待认领任务为 ACI-0210（R1 密钥治理）或项目所有者指定的工作包；
+  2. 保持在岗锁 FREE，等待下一轮任务领取。
+- 建议技能：`handoff`、`governance`。
