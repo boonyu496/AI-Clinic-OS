@@ -9,7 +9,10 @@ import {
   resolveWesternKnowledgeImportAuthority,
   resolveWesternOfficialIdentityImportAuthority,
 } from "../domain/knowledge-western-import-entry.js";
-import { isKnowledgeCatalogUuid } from "../domain/knowledge-western-ingestion.js";
+import {
+  isKnowledgeCatalogUuid,
+  isKnowledgeWriteOutcomeUnknownError,
+} from "../domain/knowledge-western-ingestion.js";
 import type { KnowledgeReferenceCatalogRepository } from "../ports/knowledge-reference-catalog-repository.js";
 import { PostgresSqlDatabase } from "./encounter-note-repository.js";
 import { PostgresKnowledgeReferenceCatalogRepository } from "./knowledge-reference-catalog-repository.js";
@@ -140,12 +143,26 @@ export async function stageWesternKnowledgeFromCli(
       repository,
     });
     if (!result.ok) {
+      if (result.code === "KNOWLEDGE_WRITE_OUTCOME_UNKNOWN") {
+        return {
+          ok: false,
+          message: `${result.code}: ${result.message} 请用原 releaseId=${args.releaseId} auditId=${args.auditId} 核对，不要换新键盲重试。`,
+        };
+      }
       return { ok: false, message: `${result.code}: ${result.message}` };
     }
     return {
       ok: true,
       message: `staged release=${result.release.id} reviewStatus=DRAFT status=STAGED rows=${result.drugs.length}`,
     };
+  } catch (error) {
+    if (isKnowledgeWriteOutcomeUnknownError(error)) {
+      return {
+        ok: false,
+        message: `KNOWLEDGE_WRITE_OUTCOME_UNKNOWN: ${error.message} 请用原 releaseId=${args.releaseId} auditId=${args.auditId} 核对，不要换新键盲重试。`,
+      };
+    }
+    throw error;
   } finally {
     await pool?.end();
   }

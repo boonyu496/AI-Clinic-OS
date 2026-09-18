@@ -1107,8 +1107,17 @@ class OfficialNedlIdentityTests(unittest.TestCase):
                 "国药准字H00000001",
             )
             self.assertEqual(codes["NEDL-P-001"]["dataSource"], "NEDL_2026")
+            self.assertIsNone(codes["NEDL-P-001"].get("approvalNumber"))
             self.assertNotIn("indications", codes["NEDL-W-001"])
             self.assertFalse(codes["NEDL-W-001"]["nedlCode"].startswith("SYN-"))
+            self.assertEqual(
+                payload["sourceUrl"],
+                "repo://tools/knowledge-ingestion/fixtures/nedl-official-identity-sample.json",
+            )
+            self.assertEqual(payload["versionLabel"], "wp21-official-test-extract")
+            self.assertEqual(payload["provenanceStatus"], "TEST_EXTRACT_UNVERIFIED")
+            self.assertTrue(payload["sourceRevision"].startswith("extract-sha256:"))
+            self.assertEqual(len(payload["extractSha256"]), 64)
             self.assertIn("wrote", completed.stdout)
 
     def test_official_identity_without_nmpa_sidecar_is_pure_nedl(self) -> None:
@@ -1130,6 +1139,10 @@ class OfficialNedlIdentityTests(unittest.TestCase):
             self.assertTrue(
                 all(item["dataSource"] == "NEDL_2026" for item in payload["items"])
             )
+            self.assertTrue(
+                all(not item.get("approvalNumber") for item in payload["items"])
+            )
+            self.assertEqual(payload["provenanceStatus"], "TEST_EXTRACT_UNVERIFIED")
 
     def test_official_live_pdf_without_ack_is_refused(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -1369,6 +1382,211 @@ class OfficialNedlIdentityTests(unittest.TestCase):
             self.assertEqual(completed.returncode, 2)
             self.assertIn("KNOWLEDGE_ROW_INVALID", completed.stderr)
             self.assertEqual(output.read_bytes(), original)
+
+    def test_official_duplicate_product_links_fail_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            allowlist = json.loads(
+                (ROOT / "fixtures" / "wp21-official-import-allowlist.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            allowlist["productLinks"].append(dict(allowlist["productLinks"][0]))
+            allowlist_path = Path(tmp) / "allowlist.json"
+            output = Path(tmp) / "out.json"
+            allowlist_path.write_text(
+                json.dumps(allowlist, ensure_ascii=False), encoding="utf-8"
+            )
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "parse_nedl_identity.py"),
+                    "--allowlist",
+                    str(allowlist_path),
+                    "--output",
+                    str(output),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(completed.returncode, 2)
+            self.assertIn("KNOWLEDGE_AMBIGUOUS_IDENTITY", completed.stderr)
+            self.assertFalse(output.exists())
+
+    def test_official_nedl_approval_without_sidecar_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            nedl = Path(tmp) / "nedl.json"
+            output = Path(tmp) / "out.json"
+            nedl.write_text(
+                json.dumps(
+                    {
+                        "licenseKind": "OFFICIAL_PUBLIC_NOTICE",
+                        "datasetId": "nedl-2026-identity",
+                        "items": [
+                            {
+                                "nedlCode": "NEDL-W-001",
+                                "genericName": "阿莫西林",
+                                "drugType": "WESTERN",
+                                "approvalNumber": "国药准字H00000001",
+                            }
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "parse_nedl_identity.py"),
+                    "--nedl",
+                    str(nedl),
+                    "--output",
+                    str(output),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(completed.returncode, 2)
+            self.assertIn("KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED", completed.stderr)
+            self.assertFalse(output.exists())
+
+    def test_official_tampered_pinned_extract_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            nedl = Path(tmp) / "nedl-official-identity-sample.json"
+            output = Path(tmp) / "out.json"
+            payload = json.loads(
+                (ROOT / "fixtures" / "nedl-official-identity-sample.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            payload["items"][0]["genericName"] = "篡改药名"
+            nedl.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "parse_nedl_identity.py"),
+                    "--nedl",
+                    str(nedl),
+                    "--output",
+                    str(output),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(completed.returncode, 2)
+            self.assertIn("KNOWLEDGE_ROW_INVALID", completed.stderr)
+            self.assertFalse(output.exists())
+
+    def test_official_sidecar_source_conflict_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            nedl = Path(tmp) / "nedl.json"
+            nmpa = Path(tmp) / "nmpa.json"
+            output = Path(tmp) / "out.json"
+            nedl.write_text(
+                json.dumps(
+                    {
+                        "licenseKind": "OFFICIAL_PUBLIC_NOTICE",
+                        "datasetId": "nedl-2026-identity",
+                        "sourceUrl": "https://example.invalid/nedl",
+                        "items": [
+                            {
+                                "nedlCode": "NEDL-W-001",
+                                "genericName": "阿莫西林",
+                                "drugType": "WESTERN",
+                            }
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            nmpa.write_text(
+                json.dumps(
+                    {
+                        "licenseKind": "NMPA_PUBLIC_QUERY",
+                        "sourceUrl": "https://example.invalid/other-notice",
+                        "items": [
+                            {
+                                "approvalNumber": "国药准字H00000001",
+                                "genericName": "阿莫西林",
+                            }
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "parse_nedl_identity.py"),
+                    "--nedl",
+                    str(nedl),
+                    "--nmpa",
+                    str(nmpa),
+                    "--output",
+                    str(output),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(completed.returncode, 2)
+            self.assertIn("KNOWLEDGE_AMBIGUOUS_IDENTITY", completed.stderr)
+            self.assertFalse(output.exists())
+
+    def test_official_operator_source_url_stays_unverified(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "official.json"
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "parse_nedl_identity.py"),
+                    "--source-url",
+                    "https://example.invalid/nedl-2026.pdf",
+                    "--version-label",
+                    "2026-public-notice",
+                    "--output",
+                    str(output),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            payload = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(completed.returncode, 0)
+            self.assertEqual(payload["sourceUrl"], "https://example.invalid/nedl-2026.pdf")
+            self.assertEqual(payload["versionLabel"], "2026-public-notice")
+            self.assertEqual(payload["provenanceStatus"], "OPERATOR_NOTICE_UNVERIFIED")
+            self.assertEqual(payload["reviewStatus"], "DRAFT")
+
+    def test_official_custom_extract_without_source_is_marked_unverified(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            nedl = Path(tmp) / "custom-nedl.json"
+            output = Path(tmp) / "out.json"
+            nedl.write_text(
+                (ROOT / "fixtures" / "nedl-official-identity-sample.json").read_text(
+                    encoding="utf-8"
+                ),
+                encoding="utf-8",
+            )
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "parse_nedl_identity.py"),
+                    "--nedl",
+                    str(nedl),
+                    "--output",
+                    str(output),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            payload = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(completed.returncode, 0)
+            self.assertEqual(payload["sourceUrl"], "unverified://operator-extract")
+            self.assertEqual(payload["versionLabel"], "unverified-extract")
+            self.assertEqual(payload["provenanceStatus"], "OPERATOR_NOTICE_UNVERIFIED")
 
 
 if __name__ == "__main__":

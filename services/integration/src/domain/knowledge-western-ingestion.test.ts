@@ -160,11 +160,14 @@ describe("stageWesternKnowledgeRelease", () => {
       ],
     ] as const;
 
-    for (const [input, code] of cases) {
+    for (const [index, [input, code]] of cases.entries()) {
       const result = stageWesternKnowledgeRelease(input);
       expect(result).toMatchObject({ ok: false, code });
       if (!result.ok && result.audit.tenantId && result.audit.clinicId) {
-        await repository.persistAudit(result.audit);
+        await repository.persistAudit({
+          ...result.audit,
+          id: `aud-${index + 1}`,
+        });
       }
     }
 

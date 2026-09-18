@@ -36,7 +36,9 @@ export class KnowledgeImportPersistError extends Error {
 export class KnowledgeWriteOutcomeUnknownError extends Error {
   readonly code = "KNOWLEDGE_WRITE_OUTCOME_UNKNOWN" as const;
 
-  constructor(message = "知识写入提交结果无法确认。") {
+  constructor(
+    message = "知识写入提交结果无法确认。请用同一 releaseId/auditId 只读核对，不要换新键盲重试。",
+  ) {
     super(message);
     this.name = "KnowledgeWriteOutcomeUnknownError";
   }
@@ -115,6 +117,27 @@ export const westernKnowledgeWp21OfficialAllowlist = {
   clinicIds: ["cli_a", "cli_b"],
   actorIds: ["importer@host"],
 } as const;
+
+export const westernKnowledgeWp21OfficialProductLinks = [
+  {
+    nedlCode: "NEDL-W-001",
+    genericName: "阿莫西林",
+    nmpaApprovalNumber: "国药准字H00000001",
+  },
+] as const;
+
+export const westernKnowledgeOfficialTestSourceUrl =
+  "repo://tools/knowledge-ingestion/fixtures/nedl-official-identity-sample.json";
+export const westernKnowledgeOfficialUnverifiedSourceUrl =
+  "unverified://operator-extract";
+export const westernKnowledgeOfficialUnverifiedVersionLabel =
+  "unverified-extract";
+export const westernKnowledgeOfficialProvenanceStatuses = [
+  "TEST_EXTRACT_UNVERIFIED",
+  "OPERATOR_NOTICE_UNVERIFIED",
+] as const;
+export const westernKnowledgeImportUnknownMessage =
+  "知识写入提交结果无法确认。请用同一 releaseId/auditId 只读核对，不要换新键盲重试。";
 
 export const westernKnowledgeNedlAnchoredDataSources = [
   "NEDL_SYNTHETIC",
@@ -268,7 +291,8 @@ export type KnowledgeWesternIngestionFailureCode =
   | "KNOWLEDGE_CLINIC_FORMULA_AUDIT_FAILED"
   | "KNOWLEDGE_CLINIC_FORMULA_OUTCOME_UNKNOWN"
   | "KNOWLEDGE_CLINIC_FORMULA_IDEMPOTENCY_CONFLICT"
-  | "KNOWLEDGE_CLINIC_FORMULA_WRITE_PENDING";
+  | "KNOWLEDGE_CLINIC_FORMULA_WRITE_PENDING"
+  | "KNOWLEDGE_WRITE_OUTCOME_UNKNOWN";
 
 export interface WesternKnowledgeDrugInput {
   id: string;

@@ -51,6 +51,16 @@ class ParseError(Exception):
         self.code = code
 
 
+TEST_FIXTURE_SOURCE_URL = (
+    "repo://tools/knowledge-ingestion/fixtures/nedl-official-identity-sample.json"
+)
+TEST_FIXTURE_VERSION_LABEL = "wp21-official-test-extract"
+UNVERIFIED_SOURCE_URL = "unverified://operator-extract"
+UNVERIFIED_VERSION_LABEL = "unverified-extract"
+PROVENANCE_TEST_EXTRACT = "TEST_EXTRACT_UNVERIFIED"
+PROVENANCE_OPERATOR_NOTICE = "OPERATOR_NOTICE_UNVERIFIED"
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--nedl", type=Path, default=DEFAULT_NEDL)
@@ -61,6 +71,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--live-nedl-pdf", action="store_true")
     parser.add_argument("--accept-public-policy", action="store_true")
     parser.add_argument("--source-url", default="")
+    parser.add_argument("--version-label", default="")
     parser.add_argument("--merge-by-name", action="store_true")
     parser.add_argument("--delay-seconds", type=float, default=2.0)
     return parser.parse_args()
@@ -82,9 +93,11 @@ def load_allowlist(path: Path) -> dict:
 
 
 def product_links_by_nedl(allowlist: dict) -> dict[str, dict]:
-    links = {}
+    links: dict[str, dict] = {}
+    seen_approvals: dict[str, str] = {}
     for link in allowlist.get("productLinks") or []:
         code = str(link.get("nedlCode") or "").strip()
+        approval = str(link.get("nmpaApprovalNumber") or "").strip()
         if not code:
             raise ParseError("KNOWLEDGE_ROW_INVALID", "product link missing nedlCode")
         if code.startswith("SYN-"):
@@ -92,6 +105,19 @@ def product_links_by_nedl(allowlist: dict) -> dict[str, dict]:
                 "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
                 f"official product link must not use synthetic code {code}",
             )
+        if code in links:
+            raise ParseError(
+                "KNOWLEDGE_AMBIGUOUS_IDENTITY",
+                f"product link nedlCode {code} is duplicated; refusing silent overwrite",
+            )
+        if approval:
+            previous = seen_approvals.get(approval)
+            if previous and previous != code:
+                raise ParseError(
+                    "KNOWLEDGE_AMBIGUOUS_IDENTITY",
+                    f"product link approval {approval} maps to {previous} and {code}",
+                )
+            seen_approvals[approval] = code
         links[code] = link
     return links
 
@@ -105,7 +131,7 @@ def maybe_verify_pinned_fixture(path: Path, key: str, allowlist: dict) -> None:
             return
         raise ParseError("KNOWLEDGE_ROW_INVALID", f"allowlist missing pinned {key} fixture")
     default_path = (ROOT / "fixtures" / pinned_file).resolve()
-    if path.resolve() != default_path:
+    if path.resolve() != default_path and path.name != pinned_file:
         return
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     if digest != pinned_hash:
@@ -317,15 +343,30 @@ def merge_official_identity(
                             "KNOWLEDGE_AMBIGUOUS_IDENTITY",
                             f"NMPA genericName {sidecar_name} does not match NEDL {name}",
                         )
+                    sidecar_source = str(
+                        nmpa_row.get("sourceUrl") or (nmpa or {}).get("sourceUrl") or ""
+                    ).strip()
+                    nedl_source = str(item.get("sourceUrl") or nedl.get("sourceUrl") or "").strip()
+                    if sidecar_source and nedl_source and sidecar_source != nedl_source:
+                        raise ParseError(
+                            "KNOWLEDGE_AMBIGUOUS_IDENTITY",
+                            f"NMPA sidecar source {sidecar_source} does not match NEDL source {nedl_source}",
+                        )
                     conflict_identity_fields(item, nmpa_row, "NEDL", "NMPA", name)
+        extract_approval = str(item.get("approvalNumber") or "").strip()
+        extract_manufacturer = str(item.get("manufacturer") or "").strip()
+        if not nmpa_row and (extract_approval or extract_manufacturer):
+            raise ParseError(
+                "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
+                f"pure NEDL row {nedl_code} must not carry unverified NMPA approval or manufacturer",
+            )
         rows.append(
             {
                 "sourceIdentityId": stable_source_identity_id(nedl_code),
                 "drugType": drug_type,
                 "genericName": name,
                 "pinyin": item.get("pinyin") or (nmpa_row or {}).get("pinyin"),
-                "approvalNumber": (nmpa_row or {}).get("approvalNumber")
-                or item.get("approvalNumber"),
+                "approvalNumber": (nmpa_row or {}).get("approvalNumber"),
                 "nedlCode": nedl_code,
                 "dosageForm": item.get("dosageForm") or (nmpa_row or {}).get("dosageForm"),
                 "strength": item.get("strength") or (nmpa_row or {}).get("strength"),
@@ -427,7 +468,22 @@ def is_canonical_generated_payload(payload: object) -> bool:
     items = payload.get("items")
     if not isinstance(items, list) or not items:
         return False
-    return all(is_canonical_generated_item(item) for item in items)
+    if not all(is_canonical_generated_item(item) for item in items):
+        return False
+    if payload.get("provenanceStatus") not in {
+        PROVENANCE_TEST_EXTRACT,
+        PROVENANCE_OPERATOR_NOTICE,
+    }:
+        return False
+    if not str(payload.get("sourceUrl") or "").strip():
+        return False
+    if not str(payload.get("versionLabel") or "").strip():
+        return False
+    if not str(payload.get("sourceRevision") or "").strip():
+        return False
+    if not str(payload.get("extractSha256") or "").strip():
+        return False
+    return True
 
 
 def is_default_controlled_output(path: Path) -> bool:
@@ -479,6 +535,51 @@ def write_payload_atomically(path: Path, payload: dict) -> None:
         raise
 
 
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def official_extract_revision(nedl: Path, nmpa: Path | None) -> tuple[str, str]:
+    nedl_sha = sha256_file(nedl)
+    if nmpa is None:
+        return nedl_sha, f"extract-sha256:{nedl_sha}"
+    nmpa_sha = sha256_file(nmpa)
+    combined = hashlib.sha256(
+        f"nedl:{nedl_sha}\nnmpa:{nmpa_sha}".encode("utf-8")
+    ).hexdigest()
+    return combined, f"extract-sha256:{combined}"
+
+
+def official_payload_provenance(
+    nedl: Path,
+    nmpa: Path | None,
+    source_url: str,
+    version_label: str,
+) -> dict[str, str]:
+    extract_sha256, source_revision = official_extract_revision(nedl, nmpa)
+    declared_url = source_url.strip()
+    declared_version = version_label.strip()
+    try:
+        is_pinned_test = nedl.resolve() == DEFAULT_NEDL.resolve()
+    except OSError:
+        is_pinned_test = False
+    if is_pinned_test and not declared_url:
+        return {
+            "sourceUrl": TEST_FIXTURE_SOURCE_URL,
+            "versionLabel": declared_version or TEST_FIXTURE_VERSION_LABEL,
+            "sourceRevision": source_revision,
+            "extractSha256": extract_sha256,
+            "provenanceStatus": PROVENANCE_TEST_EXTRACT,
+        }
+    return {
+        "sourceUrl": declared_url or UNVERIFIED_SOURCE_URL,
+        "versionLabel": declared_version or UNVERIFIED_VERSION_LABEL,
+        "sourceRevision": source_revision,
+        "extractSha256": extract_sha256,
+        "provenanceStatus": PROVENANCE_OPERATOR_NOTICE,
+    }
+
+
 def fail_run(output: Path, code: str, message: str) -> int:
     discard_stale_generated_output(output)
     print(f"{code}: {message}", file=sys.stderr)
@@ -515,6 +616,12 @@ def main() -> int:
             nmpa_payload,
             product_links_by_nedl(allowlist),
         )
+        provenance = official_payload_provenance(
+            args.nedl,
+            nmpa_path,
+            args.source_url,
+            args.version_label,
+        )
         payload = {
             "datasetId": "nedl-2026-identity",
             "sourceKind": "OFFICIAL",
@@ -524,7 +631,8 @@ def main() -> int:
             "persistStatus": "NOT_PERSISTED",
             "generatedBy": GENERATED_BY,
             "isPatientRecord": False,
-            "note": "Official public-policy identity fields only. Persist via Integration official import entry. Not 794 catalog rows in git. Not label prose.",
+            "note": "Official public-policy identity fields only. Persist via Integration official import entry. Test or operator extracts stay unverified until clinic-doctor review. Not 794 catalog rows in git. Not label prose.",
+            **provenance,
             "items": rows,
         }
         write_payload_atomically(args.output, payload)

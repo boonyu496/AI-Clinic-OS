@@ -2,9 +2,9 @@ import type { KnowledgeReferenceCatalogRepository } from "../ports/knowledge-ref
 import {
   KnowledgeContentHashConflictError,
   KnowledgeIdentityConflictError,
-  KnowledgeImportPersistError,
   findWesternKnowledgeWp21CatalogRow,
   isKnowledgeCatalogUuid,
+  isKnowledgeWriteOutcomeUnknownError,
   officialWesternIdentityDataSources,
   stableWesternKnowledgeDrugId,
   stageWesternKnowledgeRelease,
@@ -12,12 +12,17 @@ import {
   westernKnowledgeDrugTypes,
   westernKnowledgeFixtureImporterRole,
   westernKnowledgeGeneratedBy,
+  westernKnowledgeImportUnknownMessage,
   westernKnowledgeNedlAnchoredDataSources,
   westernKnowledgeOfficialDatasetId,
   westernKnowledgeOfficialGeneratedBy,
+  westernKnowledgeOfficialProvenanceStatuses,
+  westernKnowledgeOfficialUnverifiedSourceUrl,
+  westernKnowledgeOfficialUnverifiedVersionLabel,
   westernKnowledgeSyntheticDatasetId,
   westernKnowledgeWp21Allowlist,
   westernKnowledgeWp21OfficialAllowlist,
+  westernKnowledgeWp21OfficialProductLinks,
   type KnowledgeWesternIngestionFailureCode,
   type StageWesternKnowledgeResult,
   type WesternKnowledgeDrugInput,
@@ -33,6 +38,11 @@ export interface MergedWesternKnowledgePayload {
   persistStatus?: string;
   generatedBy?: string;
   isPatientRecord?: boolean;
+  sourceUrl?: string;
+  versionLabel?: string;
+  sourceRevision?: string;
+  extractSha256?: string;
+  provenanceStatus?: string;
   items: Array<Record<string, unknown>>;
 }
 
@@ -512,56 +522,7 @@ export async function importWesternKnowledgeFixtures(
     }
     return staged;
   }
-  try {
-    await request.repository.saveStagedRelease(staged);
-    return staged;
-  } catch (error) {
-    const code: KnowledgeWesternIngestionFailureCode =
-      error instanceof KnowledgeContentHashConflictError
-        ? "KNOWLEDGE_CONTENT_HASH_CONFLICT"
-        : error instanceof KnowledgeIdentityConflictError
-          ? "KNOWLEDGE_ID_CONFLICT"
-          : "KNOWLEDGE_ROW_INVALID";
-    const audit = {
-      id: request.auditId,
-      tenantId: request.tenantId,
-      clinicId: request.clinicId,
-      eventType: "KNOWLEDGE_RELEASE_IMPORT_FAILED" as const,
-      releaseId: null,
-      actorId: request.actorId,
-      actorRole: request.actorRole,
-      correlationId: request.correlationId,
-      datasetId: request.payload.datasetId,
-      contentSha256: staged.release.contentSha256,
-      rowCount: parsed.drugs.length,
-      failureCode: code,
-      recordedAt: request.importedAt,
-    };
-    try {
-      await request.repository.persistAudit(audit);
-    } catch (auditError) {
-      throw new KnowledgeImportPersistError(
-        `导入失败审计无法写入: ${String(auditError)}`,
-      );
-    }
-    if (error instanceof KnowledgeContentHashConflictError) {
-      return {
-        ok: false,
-        code: "KNOWLEDGE_CONTENT_HASH_CONFLICT",
-        message: error.message,
-        audit,
-      };
-    }
-    if (error instanceof KnowledgeIdentityConflictError) {
-      return {
-        ok: false,
-        code: "KNOWLEDGE_ID_CONFLICT",
-        message: error.message,
-        audit,
-      };
-    }
-    throw error;
-  }
+  return commitStagedWesternKnowledgeRelease(request, staged);
 }
 
 export function parseWesternKnowledgePayload(
@@ -590,6 +551,19 @@ export function parseWesternKnowledgePayload(
       : {}),
     ...(typeof raw.generatedBy === "string"
       ? { generatedBy: raw.generatedBy }
+      : {}),
+    ...(typeof raw.sourceUrl === "string" ? { sourceUrl: raw.sourceUrl } : {}),
+    ...(typeof raw.versionLabel === "string"
+      ? { versionLabel: raw.versionLabel }
+      : {}),
+    ...(typeof raw.sourceRevision === "string"
+      ? { sourceRevision: raw.sourceRevision }
+      : {}),
+    ...(typeof raw.extractSha256 === "string"
+      ? { extractSha256: raw.extractSha256 }
+      : {}),
+    ...(typeof raw.provenanceStatus === "string"
+      ? { provenanceStatus: raw.provenanceStatus }
       : {}),
   };
 }
@@ -736,6 +710,19 @@ function officialPayloadFailure(
       message: "官方身份入口只接受受控 parse_nedl_identity.py 产物。",
     };
   }
+  const provenanceStatus = asTrimmedString(payload.provenanceStatus);
+  if (
+    provenanceStatus &&
+    !(westernKnowledgeOfficialProvenanceStatuses as readonly string[]).includes(
+      provenanceStatus,
+    )
+  ) {
+    return {
+      code: "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
+      message:
+        "官方身份摘录不得自称为已核验公告，只允许测试或操作者未核验标记。",
+    };
+  }
   return null;
 }
 
@@ -864,6 +851,50 @@ export function drugsFromOfficialIdentityPayload(
       }
       seenApprovals.set(approvalNumber, genericName);
     }
+    const manufacturer = asTrimmedString(item.manufacturer);
+    const mappedLink = westernKnowledgeWp21OfficialProductLinks.find(
+      (link) => link.nedlCode === nedlCode,
+    );
+    if (dataSource === "NEDL_NMPA_PUBLIC") {
+      if (!mappedLink) {
+        return {
+          ok: false,
+          code: "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
+          message:
+            "NEDL_NMPA_PUBLIC 必须命中已登记的显式 productLinks，generatedBy 不能证明批准文号。",
+        };
+      }
+      if (!approvalNumber || approvalNumber !== mappedLink.nmpaApprovalNumber) {
+        return {
+          ok: false,
+          code: "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
+          message: `批准文号必须等于 productLinks 中 ${nedlCode} 的已登记映射。`,
+        };
+      }
+    }
+    if (dataSource === "NEDL_2026" && (approvalNumber || manufacturer)) {
+      return {
+        ok: false,
+        code: "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
+        message: "纯 NEDL 行不得携带未核验批准文号或厂家。",
+      };
+    }
+    if (approvalNumber || manufacturer) {
+      if (!mappedLink) {
+        return {
+          ok: false,
+          code: "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
+          message: "未登记在显式 productLinks 中的批准文号或厂家不得入库。",
+        };
+      }
+      if (approvalNumber && approvalNumber !== mappedLink.nmpaApprovalNumber) {
+        return {
+          ok: false,
+          code: "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
+          message: `批准文号 ${approvalNumber} 与 productLinks 映射不一致。`,
+        };
+      }
+    }
     if (asTrimmedString(item.indications) || asTrimmedString(item.labelProse)) {
       return {
         ok: false,
@@ -885,11 +916,146 @@ export function drugsFromOfficialIdentityPayload(
       nedlCode,
       dosageForm: asTrimmedString(item.dosageForm) || null,
       strength: asTrimmedString(item.strength) || null,
-      manufacturer: asTrimmedString(item.manufacturer) || null,
+      manufacturer: manufacturer || null,
       dataSource,
     });
   }
   return { ok: true, drugs };
+}
+
+function officialReleaseProvenance(payload: MergedWesternKnowledgePayload): {
+  sourceUrl: string;
+  sourceRevision: string;
+  versionLabel: string;
+} {
+  const extractSha256 = asTrimmedString(payload.extractSha256);
+  const sourceRevision =
+    asTrimmedString(payload.sourceRevision) ||
+    (extractSha256
+      ? `extract-sha256:${extractSha256}`
+      : "unverified:missing-extract-hash");
+  return {
+    sourceUrl:
+      asTrimmedString(payload.sourceUrl) ||
+      westernKnowledgeOfficialUnverifiedSourceUrl,
+    sourceRevision,
+    versionLabel:
+      asTrimmedString(payload.versionLabel) ||
+      westernKnowledgeOfficialUnverifiedVersionLabel,
+  };
+}
+
+function unknownImportResult(
+  request: WesternKnowledgeImportRequest,
+  staged: Extract<StageWesternKnowledgeResult, { ok: true }>,
+): StageWesternKnowledgeResult {
+  return {
+    ok: false,
+    code: "KNOWLEDGE_WRITE_OUTCOME_UNKNOWN",
+    message: westernKnowledgeImportUnknownMessage,
+    audit: staged.audit,
+  };
+}
+
+async function confirmWesternImportWrite(
+  request: WesternKnowledgeImportRequest,
+  staged: Extract<StageWesternKnowledgeResult, { ok: true }>,
+): Promise<"confirmed" | "absent" | "unknown"> {
+  try {
+    const release = await request.repository.getRelease({
+      tenantId: request.tenantId,
+      clinicId: request.clinicId,
+      releaseId: request.releaseId,
+    });
+    const drugs = await request.repository.listDrugs({
+      tenantId: request.tenantId,
+      clinicId: request.clinicId,
+      releaseId: request.releaseId,
+    });
+    const audits = await request.repository.listAudits({
+      tenantId: request.tenantId,
+      clinicId: request.clinicId,
+    });
+    const imported = audits.find((row) => row.id === request.auditId);
+    if (
+      release &&
+      release.status === "STAGED" &&
+      release.reviewStatus === "DRAFT" &&
+      drugs.length === staged.drugs.length &&
+      imported &&
+      imported.eventType === "KNOWLEDGE_RELEASE_IMPORTED" &&
+      imported.failureCode === null
+    ) {
+      return "confirmed";
+    }
+    return "absent";
+  } catch {
+    return "unknown";
+  }
+}
+
+async function recordDeterminedImportFailure(
+  request: WesternKnowledgeImportRequest,
+  staged: Extract<StageWesternKnowledgeResult, { ok: true }>,
+  error: unknown,
+): Promise<StageWesternKnowledgeResult> {
+  const code: KnowledgeWesternIngestionFailureCode =
+    error instanceof KnowledgeContentHashConflictError
+      ? "KNOWLEDGE_CONTENT_HASH_CONFLICT"
+      : error instanceof KnowledgeIdentityConflictError
+        ? "KNOWLEDGE_ID_CONFLICT"
+        : "KNOWLEDGE_ROW_INVALID";
+  const audit = {
+    id: request.auditId,
+    tenantId: request.tenantId,
+    clinicId: request.clinicId,
+    eventType: "KNOWLEDGE_RELEASE_IMPORT_FAILED" as const,
+    releaseId: null,
+    actorId: request.actorId,
+    actorRole: request.actorRole,
+    correlationId: request.correlationId,
+    datasetId: request.payload.datasetId,
+    contentSha256: staged.release.contentSha256,
+    rowCount: staged.drugs.length,
+    failureCode: code,
+    recordedAt: request.importedAt,
+  };
+  try {
+    await request.repository.persistAudit(audit);
+  } catch {
+    return unknownImportResult(request, staged);
+  }
+  if (
+    error instanceof KnowledgeContentHashConflictError ||
+    error instanceof KnowledgeIdentityConflictError
+  ) {
+    return {
+      ok: false,
+      code,
+      message: error instanceof Error ? error.message : String(error),
+      audit,
+    };
+  }
+  throw error;
+}
+
+async function commitStagedWesternKnowledgeRelease(
+  request: WesternKnowledgeImportRequest,
+  staged: Extract<StageWesternKnowledgeResult, { ok: true }>,
+): Promise<StageWesternKnowledgeResult> {
+  try {
+    await request.repository.saveStagedRelease(staged);
+    return staged;
+  } catch (error) {
+    const confirmed = await confirmWesternImportWrite(request, staged);
+    if (confirmed === "confirmed") {
+      return staged;
+    }
+    if (isKnowledgeWriteOutcomeUnknownError(error) || confirmed === "unknown") {
+      return unknownImportResult(request, staged);
+    }
+    return recordDeterminedImportFailure(request, staged, error);
+  }
 }
 
 async function persistWesternKnowledgeImport(
@@ -901,7 +1067,13 @@ async function persistWesternKnowledgeImport(
         code: KnowledgeWesternIngestionFailureCode;
         message: string;
       },
-  defaults: { title: string; publisher: string; versionLabel: string },
+  defaults: {
+    title: string;
+    publisher: string;
+    versionLabel: string;
+    sourceUrl?: string | null;
+    sourceRevision?: string | null;
+  },
 ): Promise<StageWesternKnowledgeResult> {
   const baseCommand = {
     releaseId: request.releaseId,
@@ -912,8 +1084,12 @@ async function persistWesternKnowledgeImport(
     sourceKind: request.payload.sourceKind,
     title: request.title ?? defaults.title,
     publisher: request.publisher ?? defaults.publisher,
-    versionLabel: request.versionLabel ?? defaults.versionLabel,
+    versionLabel:
+      request.versionLabel ??
+      (asTrimmedString(request.payload.versionLabel) || defaults.versionLabel),
     licenseKind: request.payload.licenseKind,
+    sourceUrl: defaults.sourceUrl ?? null,
+    sourceRevision: defaults.sourceRevision ?? null,
     actorId: request.actorId,
     actorRole: request.actorRole,
     correlationId: request.correlationId,
@@ -974,56 +1150,7 @@ async function persistWesternKnowledgeImport(
     }
     return staged;
   }
-  try {
-    await request.repository.saveStagedRelease(staged);
-    return staged;
-  } catch (error) {
-    const code: KnowledgeWesternIngestionFailureCode =
-      error instanceof KnowledgeContentHashConflictError
-        ? "KNOWLEDGE_CONTENT_HASH_CONFLICT"
-        : error instanceof KnowledgeIdentityConflictError
-          ? "KNOWLEDGE_ID_CONFLICT"
-          : "KNOWLEDGE_ROW_INVALID";
-    const audit = {
-      id: request.auditId,
-      tenantId: request.tenantId,
-      clinicId: request.clinicId,
-      eventType: "KNOWLEDGE_RELEASE_IMPORT_FAILED" as const,
-      releaseId: null,
-      actorId: request.actorId,
-      actorRole: request.actorRole,
-      correlationId: request.correlationId,
-      datasetId: request.payload.datasetId,
-      contentSha256: staged.release.contentSha256,
-      rowCount: parsed.drugs.length,
-      failureCode: code,
-      recordedAt: request.importedAt,
-    };
-    try {
-      await request.repository.persistAudit(audit);
-    } catch (auditError) {
-      throw new KnowledgeImportPersistError(
-        `导入失败审计无法写入: ${String(auditError)}`,
-      );
-    }
-    if (error instanceof KnowledgeContentHashConflictError) {
-      return {
-        ok: false,
-        code: "KNOWLEDGE_CONTENT_HASH_CONFLICT",
-        message: error.message,
-        audit,
-      };
-    }
-    if (error instanceof KnowledgeIdentityConflictError) {
-      return {
-        ok: false,
-        code: "KNOWLEDGE_ID_CONFLICT",
-        message: error.message,
-        audit,
-      };
-    }
-    throw error;
-  }
+  return commitStagedWesternKnowledgeRelease(request, staged);
 }
 
 export async function importWesternOfficialIdentity(
@@ -1120,10 +1247,13 @@ export async function importWesternOfficialIdentity(
     clinicId: scope.clinicId,
     releaseId: request.releaseId,
   });
+  const provenance = officialReleaseProvenance(request.payload);
   return persistWesternKnowledgeImport(request, parsed, {
     title: "国家基本药物目录公开身份",
     publisher: "National Essential Drug List public notice",
-    versionLabel: "wp21-official-v1",
+    versionLabel: provenance.versionLabel,
+    sourceUrl: provenance.sourceUrl,
+    sourceRevision: provenance.sourceRevision,
   });
 }
 

@@ -95,7 +95,12 @@ product extract, and yuanyanyao clone flags still fail closed on this persist
 CLI. Official PDF download belongs to `parse_nedl_identity.py` with
 `--live-nedl-pdf --accept-public-policy` and still needs a JSON/CSV identity
 extract. Rows stay DRAFT. Official `nedlCode` must not use `SYN-`.
-NMPA sidecar merge uses explicit `productLinks` only.
+NMPA sidecar merge uses explicit `productLinks` only; persist re-checks the
+same mapping and rejects self-filled `generatedBy` plus unmapped approval
+numbers. Official payloads keep `sourceUrl`, `versionLabel`, extract hash, and
+an unverified provenance marker for clinic-doctor review. Lost commit receipts
+return `KNOWLEDGE_WRITE_OUTCOME_UNKNOWN`; confirm the original release/audit
+ids and do not retry with new keys.
 WP-2.2 `import_tcm_reference.py` merges synthetic herb/formula/classic/
 diagnosis/acupoint identity fixtures by explicit codes in
 `fixtures/wp22-import-allowlist.json`. Name matching is not identity.

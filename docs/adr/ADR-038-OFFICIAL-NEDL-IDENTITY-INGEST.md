@@ -21,7 +21,9 @@ WP-2.1 现有入口只接受 `SYNTHETIC_TEST_ONLY` 与硬编码两行合成目�
 7. **Live PDF 下载默认关。** 仅 `--live-nedl-pdf --accept-public-policy` 才允许从卫健委公开文件落到 git-ignored `data/raw/`。合成导入脚本的 `--live-nedl-pdf` 继续拒绝。HTTP 403/412/429 失败关闭。禁止登录/验证码/限流绕过。
 8. **NMPA 为可选侧车。** 合并只能走显式 `productLinks`（`nedlCode → approvalNumber`），禁止按通用名猜测。未映射基药行仍可纯 NEDL 入库。同名不同文号不得静默覆盖。
 9. **编码规则。** 官方 `nedlCode` 不得使用 `SYN-` 前缀；合成夹具不得混进官方 payload。重复编码、空码、自由文本药名失败关闭。
-10. **明确不做：** 不 clone yuanyanyao；不填中医古籍；不改药品信息 UI；不会签；不 merge/push/deploy；不宣称已填充 794 种；不是 `PRODUCTION-READY`。
+11. **NMPA 映射在持久化入口再核验。** Python 合并器与 `importWesternOfficialIdentity` 都必须对照显式 `productLinks`。`generatedBy` 不能证明批准文号。未映射行不得带 `NEDL_NMPA_PUBLIC`、批准文号或厂家。重复或冲突 link 失败关闭。仓库 TypeScript 只钉测试摘录的一条映射，不得固化 794 行。
+12. **官方 DRAFT 必须保留可审核来源锚点。** payload/release 写入 `sourceUrl`、`versionLabel`、`sourceRevision`（摘录哈希）与 `provenanceStatus`（仅 `TEST_EXTRACT_UNVERIFIED` 或 `OPERATOR_NOTICE_UNVERIFIED`）。缺失时标记未核验，不得写 `null` 冒充已核验公告。
+13. **提交回执丢失保持结果不明。** 共享 persist helper 与合成同构路径遇到 `KNOWLEDGE_WRITE_OUTCOME_UNKNOWN` 时，用原 `releaseId/auditId` 只读核对成功审计与 DRAFT/STAGED 行；已成功则返回成功，核不实则持续不明，禁止误写 `IMPORT_FAILED`，禁止换新键盲重试。
 
 ## 备选方案与取舍
 
@@ -41,4 +43,4 @@ WP-2.1 现有入口只接受 `SYNTHETIC_TEST_ONLY` 与硬编码两行合成目�
 
 - 迁移 `0058_knowledge_official_public_notice_license.sql` 仅为 `license_kind` 增加 `OFFICIAL_PUBLIC_NOTICE`。共享环境接受前可还原 CHECK。
 - 回滚：不接线官方入口即无法入库官方身份；既有合成 WP-2.1 与手工开方不受影响。
-- 验证必须包含：合成 live 标志仍拒绝；未登记合成行仍拒绝；官方测试摘录 `DRAFT+STAGED`；说明书字段、`TCM_HERB`、`SYN-` 混入、按名合并、重复 NEDL 码、无 ack 的 live PDF 均失败关闭；无 NMPA 侧车时可纯 NEDL 入库。
+- 验证必须包含：合成 live 标志仍拒绝；未登记合成行仍拒绝；官方测试摘录 `DRAFT+STAGED`；说明书字段、`TCM_HERB`、`SYN-` 混入、按名合并、重复 NEDL 码、无 ack 的 live PDF 均失败关闭；无 NMPA 侧车时可纯 NEDL 入库；伪造 `generatedBy` 的未映射批准文号不得入库；提交已成但回执丢失不得误报失败审计；官方 release 必须带未核验来源 URL/版本/摘录哈希。
