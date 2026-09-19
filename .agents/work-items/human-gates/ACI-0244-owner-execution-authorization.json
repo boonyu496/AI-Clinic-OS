@@ -1,0 +1,9 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0244",
+  "gate_kind": "OWNER_EXECUTION_AUTHORIZATION",
+  "issuer": "project_owner@ai-clinic-os",
+  "authorized_at": "2026-09-19T08:48:00Z",
+  "summary": "Owner directed cursor@host to claim 31-plan T1: create a controlled work item first, then plan. Optional TCM co-sign and complete formula modeling (WP-1.2 / WP-4.2). Special authorization, source and qualification review. Do not rewrite the signed western pack. Independent review MUST be a non-cursor@host AI; implementer MUST NOT nominate a named reviewer. Physician co-sign remains a human gate. Incomplete T1 keeps production TCM recommendation closed. Do not implement X1/P1. Do not merge/push/deploy. AP-023901 / AP-024001 / AP-024101 / AP-024201 / AP-024301 remain owner decisions.",
+  "integrity_sha256": "0244aa0100000000000000000000000000000000000000000000000000000244"
+}

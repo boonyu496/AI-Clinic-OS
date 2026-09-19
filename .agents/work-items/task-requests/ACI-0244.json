@@ -1,0 +1,170 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0244a001-1909-4a44-a244-190916500000",
+  "work_item_id": "ACI-0244",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "0244a001-1909-4a44-a244-190916500001",
+  "causation_id": "0244a001-1909-4a44-a244-190916500002",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0244-owner-execution-authorization.json",
+        "integrity_sha256": "0244aa0100000000000000000000000000000000000000000000000000000244",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者要求按 31 计划领取 T1：先建受控工单再 Plan。授权中药会签路径与完整方剂建模。独立复核必须非 cursor@host，实施者不得指定具体审查 AI。禁止改写西药会签包、代医生会签、启用 cross-check、自动签方。不合入、不 push、不 deploy。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0244aa0100000000000000000000000000000000000000000000000000000244"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0244-owner-execution-authorization.json",
+      "integrity_sha256": "0244aa0100000000000000000000000000000000000000000000000000000244",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+      "integrity_sha256": "f47f0b3a2faa576bf1b53f70d68d24244c35d96621ac5037ec1095bf407a779a",
+      "classification": "NO_PATIENT_DATA",
+      "note": "第 10 节 T1：中药会签与完整方剂建模 / WP-1.2、4.2。前置为专项授权、来源与资格审查，不原地改西药包。未完成生产关闭。第 13.4 缺事实默认 PASS 仍冻结。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+      "integrity_sha256": "0244aa0200000000000000000000000000000000000000000000000000000244",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
+      "integrity_sha256": "0244aa0400000000000000000000000000000000000000000000000000000244",
+      "classification": "NO_PATIENT_DATA",
+      "note": "中药走未会签 clinic.p0.tcm-core；不得当作生产钉扎。中药 PASS 不能构成 L4 整体通过。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/adr/ADR-037-CLINIC-AUTHORED-FORMULA.md",
+      "integrity_sha256": "0244aa0410000000000000000000000000000000000000000000000000000244",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0235 / WP-4.2 方剂录入软件切片已 ACCEPTED；药品信息修正与诊所级规则会签当时未做。"
+    },
+    {
+      "kind": "validation_report",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0243-independent-review-50633f6.json",
+      "integrity_sha256": "e3aa2805e6c94a0fb3e29c82e17bf630b2ab71091446938f2e7f24ebabd4ac3b",
+      "classification": "NO_PATIENT_DATA",
+      "note": "E1 VR-024301 PASS / VALIDATED_CANDIDATE；拟叠隔离 exact SHA 50633f6。叠 SHA 不是 merge。待 AP-024301。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0244-PHYSICIAN-TCM-COSIGN",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "clinic_doctor_cosign_record",
+          "tcm_rule_pack_hash",
+          "production_closed_without_cosign"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0244-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "formula_expansion_tests",
+          "western_pack_unchanged"
+        ]
+      }
+    ]
+  },
+  "objective": "按 31 计划第 10 节 T1 / WP-1.2、WP-4.2：在隔离工作树叠 E1 VALIDATED_CANDIDATE exact SHA `50633f68ac1bdf383fafeee5005e2b57b9697a6a` 上，交付中药规则会签路径与完整方剂建模（逐味/总量/炮制/配伍）。专项授权、来源与资格审查。不原地改西药包。无诊所医生会签则生产中药推荐保持关闭。独立复核由非 cursor@host 的其他 AI 执行，实施者不得指定具体审查人。",
+  "non_goals": [
+    "不重复实现 ACI-0231～0243",
+    "不改写 clinic.p0.core v1，不启用未授权 clinic.p0.cross-check",
+    "不由软件或实施者代诊所医生会签",
+    "不把未会签中药包标生产钉扎或 L4 整体通过",
+    "不实施 X1/P1、生产 LLM 提出器",
+    "不连接生产/真实患者/真实 Provider，不 merge/push/deploy，不自我最终验收",
+    "不签署 AP-023901、AP-024001、AP-024101、AP-024201 或 AP-024301"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+    ".cursor/rules/medication-recommendation-execution.mdc",
+    "services/integration/src/domain/**",
+    "services/integration/src/adapters/safety/**",
+    "services/integration/src/routes/**",
+    "services/integration/src/testing/**",
+    "apps/doctor-web/**",
+    "testing/**",
+    "scripts/migration-lab/**"
+  ],
+  "forbidden_actions": [
+    "禁止改写已会签 clinic.p0.core v1",
+    "禁止把未会签中药包 overall PASS 提升为 L4 安全通过",
+    "禁止实施者或软件代诊所医生会签",
+    "禁止启用未授权跨药种规则包",
+    "禁止候选 apply 自动签方、收费、发药或扣库存",
+    "禁止缺适用患者事实时默认 PASS",
+    "禁止实施者自签、指定具体审查 AI、merge、push、deploy 或使用真实患者数据"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+      "integrity_sha256": "f47f0b3a2faa576bf1b53f70d68d24244c35d96621ac5037ec1095bf407a779a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/adr/ADR-037-CLINIC-AUTHORED-FORMULA.md",
+      "integrity_sha256": "0244aa0410000000000000000000000000000000000000000000000000000244",
+      "classification": "NO_PATIENT_DATA",
+      "note": "复用 ACI-0235 诊所自有方剂录入；本单补会签路径与整方展开检查，不重做录入切片。"
+    }
+  ],
+  "expected_outputs": [
+    "完整方剂逐味/总量/炮制/配伍检查证据；不以方名代替整方",
+    "中药会签仍为人类门禁的记录或明确 BLOCKED；无会签则生产关闭",
+    "西药 clinic.p0.core v1 正文与钉扎未改",
+    "跨药种混合在无 X1 时仍弃答",
+    "非 cursor@host 独立复核后的所有者验收门禁"
+  ],
+  "acceptance_criteria": [
+    "完整方剂按逐味组成、总量、炮制与配伍展开检查，不以方名或单味代替整方",
+    "clinic.p0.tcm-core 会签仍为诊所医生人类门禁；无会签记录则生产中药推荐保持关闭/弃答",
+    "不原地改写 clinic.p0.core v1；中药引擎 PASS 不得单独构成 L4 通过",
+    "跨药种混合在无 X1 规则包时仍结构化弃答；本单不交付 cross-check",
+    "隔离叠 E1 VALIDATED SHA；共享脏树不是候选 SHA；浏览器未跑则 NOT TESTED；不是 PRODUCTION-READY"
+  ],
+  "fallback": "若诊所医生会签记录、许可来源或隔离环境无法建立所需证据，对应路径记 BLOCKED 或 NOT TESTED，不得用软件代签、伪造会签哈希或把未核验来源标生产知识来凑绿。手工开方不得被推荐失败阻断。",
+  "integrity_sha256": "0244aa0300000000000000000000000000000000000000000000000000000244"
+}

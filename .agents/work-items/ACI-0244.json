@@ -1,0 +1,81 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0244",
+  "title": "T1 中药会签与完整方剂建模（WP-1.2 / WP-4.2）",
+  "construction_phase": "SAFETY",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "按 31 计划第 10 节 T1：在隔离树叠 E1 VALIDATED_CANDIDATE exact SHA 上，交付中药规则会签路径与完整方剂建模（逐味/总量/炮制/配伍检查）。专项授权、来源与资格审查。不原地改西药会签包。未完成人类会签则生产中药推荐保持关闭。独立复核必须由非 cursor@host 的其他 AI 执行，实施者不得预先指定具体审查人。不是 PRODUCTION-READY。",
+  "non_goals": [
+    "不重复实现 ACI-0231～0243",
+    "不改写已会签 clinic.p0.core v1",
+    "不把未会签 clinic.p0.tcm-core 标为 productionPinned 或 L4 整体通过",
+    "不实施 X1 跨药种规则包 clinic.p0.cross-check",
+    "不实施 P1、生产 LLM 提出器、真实患者/真实 Provider",
+    "不由软件或实施者代诊所医生会签规则包",
+    "不把 tcm-db 或其他未核验许可来源写成已许可生产知识",
+    "不自动签方、收费或发药",
+    "不把第 13.4 节写成可执行默认 PASS",
+    "不 merge/push/deploy，不自我最终验收",
+    "不签署 AP-023901、AP-024001、AP-024101、AP-024201 或 AP-024301"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+    ".cursor/rules/medication-recommendation-execution.mdc",
+    "services/integration/src/domain/**",
+    "services/integration/src/adapters/safety/**",
+    "services/integration/src/routes/**",
+    "services/integration/src/testing/**",
+    "apps/doctor-web/**",
+    "testing/**",
+    "scripts/migration-lab/**"
+  ],
+  "forbidden_actions": [
+    "禁止改写已会签 clinic.p0.core v1 JSON 正文或生产钉扎",
+    "禁止把未会签中药包 overall PASS 提升为 L4 安全通过",
+    "禁止实施者或软件代诊所医生会签",
+    "禁止启用未授权 clinic.p0.cross-check 或把中西药混合写成整体安全通过",
+    "禁止候选 apply 自动签方、收费、发药或扣库存",
+    "禁止缺适用患者事实时默认 PASS",
+    "禁止新建平行推荐服务、第二套草稿库或第二套审核系统",
+    "禁止实施者自我最终验收、指定具体审查 AI、merge、push、deploy 或使用真实患者数据"
+  ],
+  "acceptance_criteria": [
+    "完整方剂按逐味组成、总量、炮制与配伍展开检查，不以方名或单味代替整方",
+    "clinic.p0.tcm-core 会签仍为诊所医生人类门禁；无会签记录则生产中药推荐保持关闭/弃答",
+    "不原地改写 clinic.p0.core v1；中药引擎 PASS 不得单独构成 L4 通过",
+    "跨药种混合在无 X1 规则包时仍结构化弃答；本单不交付 cross-check",
+    "隔离叠 E1 VALIDATED SHA；共享脏树不是候选 SHA；浏览器未跑则 NOT TESTED；不是 PRODUCTION-READY"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "reviewer.independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0244-owner-execution-authorization.json",
+    "integrity_sha256": "0244aa0100000000000000000000000000000000000000000000000000000244"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0244.json",
+    "integrity_sha256": "0244aa0300000000000000000000000000000000000000000000000000000244"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0244.json",
+    "integrity_sha256": "0244aa0500000000000000000000000000000000000000000000000000000244"
+  },
+  "integrity_sha256": "0244aa0700000000000000000000000000000000000000000000000000000244"
+}
