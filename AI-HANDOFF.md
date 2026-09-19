@@ -5792,3 +5792,20 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 下一步明确动作：释放共享在岗锁回 `FREE`；移交 `antigravity@host` 对隔离 HEAD exact SHA 出具 VR-024201。未经另授不 merge/push/deploy。不要 `/loop` 连到 E1。
 - 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。
 
+## 2026-09-19 15:20 GMT+8 — cursor@host — ACI-0242 K1 返修完成（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 15:20 GMT+8；**AWAITING_VALIDATION**。隔离 `C:/Temp/clinic-aci0242-k1` 分支 `candidate/aci-0242-k1`。返修实施提交 `9686c38167a83c1a860227059aeab07357b1e852`（父提交失败复核 `02b29f7b8f9bb91282378ceb93a87fb7bdef1cca`）。共享脏树不是候选 SHA。领域/路由 **`TESTED`**；隔离真库缺包失败关闭 + 探针撤回/原键重放 **`INTEGRATION-VERIFIED`**。实际发布清单 **`BLOCKED`**。未合入、未 push、未部署。不得签发 VR-024201。
+- 任务目标：修复 `codex@vm` 对 exact SHA `02b29f7` 的 REQUEST_CHANGES（非 VR-024201）。
+- 完成结果：
+  1. 撤回成功后原 `auditId` 重放返回既有 `REVOKED`，不得补写失败审计或撞主键。
+  2. 同键异操作 `409 KNOWLEDGE_ID_CONFLICT`，不得改状态。
+  3. 许可 JSON 经 `parseWesternLicensedAllowlist` 注入实际 importer/CLI；无包仍失败关闭。
+  4. 同步 `docs/09-*`、`docs/10-*`。AgentOutput 区分 `code_sha` 与治理 stamp 路径。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0242.json`。
+- 实际检查：相关测试 45 PASS；扩展知识回归 82 PASS；tsc/eslint/prettier PASS；隔离 Postgres PASS（cleanupVerified=true）。浏览器 E2E `NOT_TESTED`。
+- 数据归属/权限/审计/临床安全影响：知识仍属 Knowledge Engine。不自动签方/发药。许可与医师内容审核仍为人类门禁。第 13.4 节仍冻结。
+- 阻塞或剩余风险：无许可包；无医师内容审核；AP-023901/AP-024001/AP-024101 仍待；西药 ingest 原键重放仍 BLOCKED。
+- 下一步明确动作：释放共享在岗锁回 `FREE`；移交 `antigravity@host` 对隔离 HEAD exact SHA 出具 VR-024201。未经另授不 merge/push/deploy。不要 `/loop` 连到 E1。
+- 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。
+

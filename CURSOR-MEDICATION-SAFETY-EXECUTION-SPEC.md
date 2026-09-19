@@ -25,7 +25,7 @@
 - ACI-0239 V1 隔离 Postgres 0059 与合成说明书纵向已独立复核 `VALIDATED_CANDIDATE`（exact SHA `0acaaec3abe4e0ecd33aef0f71b1776245e0103b`，VR-023901）；待所有者 AP-023901。浏览器 E2E `NOT_TESTED`。
 - ACI-0240 S1 已独立复核 `VALIDATED_CANDIDATE`（exact SHA `c76dab5eced8eec12a2bd190667f91830017b9c7`，VR-024001）；待所有者 AP-024001。证据上限 `TESTED`。共享/生产路径内存 run/audit 要等 R1 合入。
 - ACI-0241 R1 已独立复核 `VALIDATED_CANDIDATE`（exact SHA `ecf5bb37c9e7066c233bc99df8dd9f9b188f70d8`，VR-024101）；待所有者 AP-024101。persist/restart 上限 `INTEGRATION-VERIFIED`。
-- ACI-0242 K1 已在隔离分支 `candidate/aci-0242-k1` 实施（实施 SHA `c96fc2709b33ed48ba12b8854ff4d29816af544a`，叠 R1 `ecf5bb3`），状态 `AWAITING_VALIDATION`。无许可包，实际发布清单 `BLOCKED`。浏览器 E2E `NOT_TESTED`。交 `antigravity@host` 复核。不得自签 VR-024201。
+- ACI-0242 K1 返修已在隔离分支 `candidate/aci-0242-k1` 实施（实施 SHA `9686c38167a83c1a860227059aeab07357b1e852`，叠失败复核 `02b29f7` / R1 `ecf5bb3`），状态 `AWAITING_VALIDATION`。无许可包，实际发布清单 `BLOCKED`。浏览器 E2E `NOT_TESTED`。交 `antigravity@host` 复核。不得自签 VR-024201。
 - 未经单独授权不得 merge / push / deploy，不得标 `PRODUCTION-READY`。
 
 K1 工单：**ACI-0242**。实施者已交独立复核，不要另建同范围工单。不要 `/loop` 连到 E1。叠 SHA 不是 merge。AP-023901 / AP-024001 / AP-024101 仍待所有者决定。

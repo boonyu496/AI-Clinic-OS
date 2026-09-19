@@ -31,6 +31,8 @@
     "docs/05-INTEGRATION-CONTRACT.md",
     "docs/06-KNOWLEDGE-ARCHITECTURE.md",
     "docs/08-EVIDENCE-POLICY.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
     "docs/16-TEST-STRATEGY.md",
     "docs/README.md",
     "CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
