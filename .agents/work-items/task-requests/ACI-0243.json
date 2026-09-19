@@ -1,0 +1,174 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0243a001-1909-4a43-a243-190915430000",
+  "work_item_id": "ACI-0243",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "0243a001-1909-4a43-a243-190915430001",
+  "causation_id": "0243a001-1909-4a43-a243-190915430002",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0243-owner-execution-authorization.json",
+        "integrity_sha256": "0243aa0100000000000000000000000000000000000000000000000000000243",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者要求按 31 计划领取 E1：先建受控工单再 Plan。授权综合合成临床闭环。禁止把合成知识标成 K1、自动签方/收费/发药、缺事实默认 PASS。不合入、不 push、不 deploy。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0243aa0100000000000000000000000000000000000000000000000000000243"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0243-owner-execution-authorization.json",
+      "integrity_sha256": "0243aa0100000000000000000000000000000000000000000000000000000243",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+      "integrity_sha256": "f47f0b3a2faa576bf1b53f70d68d24244c35d96621ac5037ec1095bf407a779a",
+      "classification": "NO_PATIENT_DATA",
+      "note": "第 10 节 E1 / Phase 5 / 第 12.1。可先用明确标识的合成已审核知识，不等待实际 K1 发布。第 13.4 缺事实默认 PASS 仍冻结。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+      "integrity_sha256": "0243aa0200000000000000000000000000000000000000000000000000000243",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "validation_report",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0239-independent-review-0acaaec.json",
+      "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "NO_PATIENT_DATA",
+      "note": "V1 VR-023901；E1 前置软件切片，待 AP-023901。"
+    },
+    {
+      "kind": "validation_report",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0240-independent-review-c76dab5.json",
+      "integrity_sha256": "0240bb0100000000000000000000000000000000000000000000000000000240",
+      "classification": "NO_PATIENT_DATA",
+      "note": "S1 VR-024001；E1 前置软件切片，待 AP-024001。"
+    },
+    {
+      "kind": "validation_report",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0241-independent-review-ecf5bb3.json",
+      "integrity_sha256": "e5da261a3866e1fc9e534f93b6c54c4b8caf191b15258dcd9a4fe5d01d76e249",
+      "classification": "NO_PATIENT_DATA",
+      "note": "R1 VR-024101；E1 前置软件切片，待 AP-024101。"
+    },
+    {
+      "kind": "validation_report",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0242-independent-review-d04324d.json",
+      "integrity_sha256": "0242bb0100000000000000000000000000000000000000000000000000000242",
+      "classification": "NO_PATIENT_DATA",
+      "note": "K1 VR-024201 PASS / VALIDATED_CANDIDATE；发布清单 BLOCKED。E1 可叠该 SHA，不是 merge，合成知识不能关闭 K1。待 AP-024201。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0243-SYNTHETIC-NOT-K1",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "synthetic_knowledge_label",
+          "k1_publish_list_still_blocked"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0243-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test",
+          "sign_boundary",
+          "p0_manual_path"
+        ]
+      }
+    ]
+  },
+  "objective": "按 31 计划第 10 节 E1 / Phase 5 / WP-3.3 与测试工作包：在隔离工作树叠 K1 VALIDATED_CANDIDATE exact SHA `d04324d9bf2a0460a6dbc39e372829ebb26f4bc7` 上，用明确标识的合成已审核知识验证综合合成临床闭环：显式请求候选→证据→草稿、医生显式签方边界、核心手工路径及既有 P0 链路。不等待实际 K1 发布。合成知识不得冒充 K1。库存/价格不得进入推荐结论。缺适用事实不得默认 PASS。",
+  "non_goals": [
+    "不重复实现 ACI-0231～0242",
+    "不改写 clinic.p0.core v1，不启用未会签中药/跨药种包",
+    "不把合成夹具、官方身份 DRAFT 或软件探针标成已许可 K1 ACTIVE 知识",
+    "不自动签方、不自动创建正式 MedicationRequest、收费或发药",
+    "不把第 13.4 节「无记录也可 PASS」当作可执行政策",
+    "不实施 T1/X1/P1、生产 LLM 提出器",
+    "不连接生产/真实患者/真实 Provider，不 merge/push/deploy，不自我最终验收",
+    "不签署 AP-023901、AP-024001、AP-024101 或 AP-024201"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+    ".cursor/rules/medication-recommendation-execution.mdc",
+    "services/integration/src/domain/**",
+    "services/integration/src/routes/**",
+    "services/integration/src/testing/**",
+    "apps/doctor-web/**",
+    "testing/**",
+    "scripts/migration-lab/**"
+  ],
+  "forbidden_actions": [
+    "禁止把合成知识标成 K1 已关闭或已许可 ACTIVE 知识",
+    "禁止候选 apply 自动签方、收费、发药或扣库存",
+    "禁止缺适用患者事实时默认 PASS",
+    "禁止新建平行推荐服务、第二套草稿库或第二套审核系统",
+    "禁止实施者自签、merge、push、deploy 或使用真实患者数据"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+      "integrity_sha256": "f47f0b3a2faa576bf1b53f70d68d24244c35d96621ac5037ec1095bf407a779a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
+      "integrity_sha256": "0243aa0400000000000000000000000000000000000000000000000000000243",
+      "classification": "NO_PATIENT_DATA",
+      "note": "L4 候选软件切片；apply 只写草稿；正式签方仍走既有独立流程。"
+    }
+  ],
+  "expected_outputs": [
+    "隔离合成闭环证据：显式请求候选、证据、草稿、医生显式签方边界",
+    "核心手工路径与既有 P0 链路验证结果，与候选→草稿分开报告",
+    "合成知识明确标识，不得关闭 K1；K1 发布清单仍 BLOCKED",
+    "负例：缺事实弃答、护士/跨诊所拒绝、库存价格不进入推荐",
+    "非实施者独立复核后的所有者验收门禁"
+  ],
+  "acceptance_criteria": [
+    "用明确标识的合成已审核知识跑通显式请求→证据→草稿；正式签方仍为医生显式动作",
+    "候选 apply 不得创建正式 MedicationRequest、收费或发药；库存/价格不得改变推荐结论",
+    "核心手工路径与既有 P0 链路分别报告；合成知识不能冒充 K1",
+    "缺适用事实、知识不可用或安全引擎不可用时弃答/降级，不得默认 PASS",
+    "隔离叠 K1 VALIDATED SHA；共享脏树不是候选 SHA；浏览器未跑则 NOT TESTED；不是 PRODUCTION-READY"
+  ],
+  "fallback": "若合成 FHIR 读链、隔离 Postgres 或浏览器环境无法建立所需证据，对应路径记 BLOCKED 或 NOT TESTED，不得用伪造完整快照、前端 mock 或把合成知识标成 K1 来凑绿。手工开方不得被推荐失败阻断。",
+  "integrity_sha256": "0243aa0300000000000000000000000000000000000000000000000000000243"
+}

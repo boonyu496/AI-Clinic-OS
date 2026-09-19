@@ -5809,3 +5809,21 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 下一步明确动作：释放共享在岗锁回 `FREE`；移交 `antigravity@host` 对隔离 HEAD exact SHA 出具 VR-024201。未经另授不 merge/push/deploy。不要 `/loop` 连到 E1。
 - 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。
 
+## 2026-09-19 16:10 GMT+8 — cursor@host — ACI-0243 E1 实施完成（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 16:10 GMT+8；**AWAITING_VALIDATION**。隔离 `C:/Temp/clinic-aci0243-e1` 分支 `candidate/aci-0243-e1`。实施提交 `ba966653b3f0216d6ea8a81261e2ac6cfc8e1e57`（父提交 K1 VALIDATED `d04324d9bf2a0460a6dbc39e372829ebb26f4bc7`）。共享脏树不是候选 SHA。领域/路由 **`TESTED`**；隔离 Postgres 合成闭环 **`INTEGRATION-VERIFIED`**。K1 发布清单仍 **`BLOCKED`**。浏览器 E2E **`NOT_TESTED`**。未合入、未 push、未部署。不得签发 VR-024301。
+- 任务目标：31 计划 E1：综合合成临床闭环（WP-3.3）。
+- 完成结果：
+  1. 标识 `SYNTHETIC_TEST_ONLY` 已审核知识 → 显式候选/证据 → apply 仅草稿。
+  2. 医生 `prescription-sign` 之后才调用 `syncFormalMedicationRequest`。
+  3. apply 不调用收费/发药/扣库存；库存 Reader 与价格不进入候选路由。
+  4. 知识不可用时手工草稿仍可显式签方；无安全引擎 `SAFETY_ENGINE_UNAVAILABLE`；跨租户 403。
+  5. 既有 P0 rehearsal 与 billing/dispense/encounters 套件分开报告。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0243.json`。
+- 实际检查：闭环 6 PASS；定向 P0 路由 95 PASS；Doctor Web 面板 13 PASS；p0-rehearsal ok（SYNTHETIC_TEST_ONLY）；tsc/eslint/prettier PASS；隔离 Postgres `run-aci0243-host-postgres.mjs` PASS（cleanupVerified=true）。浏览器 E2E `NOT_TESTED`。
+- 数据归属/权限/审计/临床安全影响：知识仍属 Knowledge Engine，不是第二套病历。正式签方仍为医生显式动作。合成知识不得冒充 K1。第 13.4 节仍冻结。
+- 阻塞或剩余风险：K1 内容门仍 BLOCKED；AP-023901/024001/024101/024201 仍待；浏览器 E2E 未跑；不是 PRODUCTION-READY。
+- 下一步明确动作：共享在岗锁回 `FREE`；移交 `antigravity@host` 对隔离 HEAD exact SHA 出具 VR-024301。未经另授不 merge/push/deploy。不要 `/loop` 连到 T1/X1/P1。
+- 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。
+

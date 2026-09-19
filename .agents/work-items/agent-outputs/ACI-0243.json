@@ -1,0 +1,38 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0243",
+  "implementation_principal": "cursor@host",
+  "status": "AWAITING_VALIDATION",
+  "candidate_summary": "ACI-0243 E1 synthetic clinical closed loop on labeled SYNTHETIC_TEST_ONLY knowledge: explicit candidates, apply stays draft-only, clinician prescription-sign creates MedicationRequest. Apply does not bill, dispense, or mutate stock. Safety engine unavailable abstains. Cross-tenant generate/apply 403. Manual draft remains signable when L4 knowledge is down. Isolated Postgres PASS. K1 publish list unchanged BLOCKED. Browser E2E NOT_TESTED. Implementer must not self-accept or issue VR-024301.",
+  "base_sha": "d04324d9bf2a0460a6dbc39e372829ebb26f4bc7",
+  "code_sha": "ba966653b3f0216d6ea8a81261e2ac6cfc8e1e57",
+  "review_scope_note": "code_sha lists the implementation commit (base_sha..code_sha). Independent review MUST use isolated HEAD after the subsequent docs(governance) stamp. The stamp commit adds only governance paths listed in stamp_paths and is not a second implementation SHA.",
+  "changed_paths": [
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "scripts/migration-lab/run-aci0243-host-postgres.mjs",
+    "services/integration/src/testing/aci0243-postgres-closed-loop.test.ts",
+    "services/integration/src/testing/aci0243-synthetic-closed-loop.test.ts"
+  ],
+  "stamp_paths": [
+    ".agents/work-items/ACI-0243.json",
+    ".agents/work-items/agent-outputs/ACI-0243.json",
+    ".agents/work-items/handoffs/ACI-0243.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/human-gates/ACI-0243-owner-execution-authorization.json",
+    ".agents/work-items/task-requests/ACI-0243.json",
+    "AI-HANDOFF.md",
+    "CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md"
+  ],
+  "verification_commands": [
+    "node ./node_modules/vitest/vitest.mjs run src/testing/aci0243-synthetic-closed-loop.test.ts src/routes/prescriptions.test.ts src/routes/billing.test.ts src/routes/dispensing.test.ts src/routes/stock-posting.test.ts src/routes/encounters.test.ts",
+    "node ./node_modules/typescript/bin/tsc --noEmit",
+    "eslint and prettier on changed files",
+    "git diff --check",
+    "node testing/rehearsal/run-p0-rehearsal.mjs --self-test",
+    "node scripts/migration-lab/run-aci0243-host-postgres.mjs"
+  ],
+  "integrity_sha256": "0243aa0500000000000000000000000000000000000000000000000000000243"
+}
