@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   publishKnowledgeRelease,
   reviewKnowledgeRelease,
+  revokeKnowledgeRelease,
   type KnowledgeReviewReleaseRecord,
 } from "./knowledge-review.js";
 
@@ -233,5 +234,81 @@ describe("publishKnowledgeRelease", () => {
     expect(published.ok).toBe(true);
     if (!published.ok) return;
     expect(published.release.status).toBe("ACTIVE");
+  });
+});
+
+describe("revokeKnowledgeRelease", () => {
+  function licensedActive(): KnowledgeReviewReleaseRecord {
+    return {
+      id: RELEASE_ID,
+      tenantId: "ten_a",
+      clinicId: "cli_a",
+      datasetId: "clinic-licensed-western",
+      sourceKind: "INTERNAL",
+      title: "许可路径软件探针",
+      publisher: "clinic-licensed",
+      versionLabel: "pack-v1",
+      licenseKind: "FIRST_PARTY_LICENSED",
+      contentSha256: "b".repeat(64),
+      rowCount: 1,
+      status: "ACTIVE",
+      reviewStatus: "APPROVED",
+      importedBy: "importer@host",
+      importedAt: "2026-09-19T00:00:00.000Z",
+      reviewedBy: "doctor-1",
+      reviewedAt: "2026-09-19T00:05:00.000Z",
+      isPatientRecord: false,
+    };
+  }
+
+  it("revokes ACTIVE+APPROVED to REVOKED and records KNOWLEDGE_RELEASE_REVOKED", () => {
+    const result = revokeKnowledgeRelease({
+      release: licensedActive(),
+      tenantId: "ten_a",
+      clinicId: "cli_a",
+      actorId: "doctor-1",
+      actorRole: "DOCTOR",
+      correlationId: "corr-aci-0242",
+      auditId: AUDIT_ID,
+      revokedAt: "2026-09-19T06:30:00.000Z",
+    });
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.release.status).toBe("REVOKED");
+    expect(result.release.reviewStatus).toBe("APPROVED");
+    expect(result.audit.eventType).toBe("KNOWLEDGE_RELEASE_REVOKED");
+  });
+
+  it("rejects the importer as revoker for third-party licensed batches", () => {
+    const result = revokeKnowledgeRelease({
+      release: licensedActive(),
+      tenantId: "ten_a",
+      clinicId: "cli_a",
+      actorId: "importer@host",
+      actorRole: "DOCTOR",
+      correlationId: "corr-aci-0242",
+      auditId: AUDIT_ID,
+      revokedAt: "2026-09-19T06:30:00.000Z",
+    });
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.code).toBe("KNOWLEDGE_ACTIVATION_NOT_AUTHORIZED");
+    expect(result.audit.eventType).toBe("KNOWLEDGE_RELEASE_REVOKE_FAILED");
+  });
+
+  it("refuses to revoke a STAGED draft", () => {
+    const result = revokeKnowledgeRelease({
+      release: stagedDraft(),
+      tenantId: "ten_a",
+      clinicId: "cli_a",
+      actorId: "doctor-1",
+      actorRole: "DOCTOR",
+      correlationId: "corr-aci-0242",
+      auditId: AUDIT_ID,
+      revokedAt: "2026-09-19T06:30:00.000Z",
+    });
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.code).toBe("KNOWLEDGE_REVIEW_STATE_INVALID");
   });
 });

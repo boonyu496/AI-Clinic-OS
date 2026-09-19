@@ -23,6 +23,8 @@ import {
   westernKnowledgeWp21Allowlist,
   westernKnowledgeWp21OfficialAllowlist,
   westernKnowledgeWp21OfficialProductLinks,
+  westernKnowledgeLicensedGeneratedBy,
+  evaluateWesternLicensedImportGate,
   type KnowledgeWesternIngestionFailureCode,
   type StageWesternKnowledgeResult,
   type WesternKnowledgeDrugInput,
@@ -43,6 +45,7 @@ export interface MergedWesternKnowledgePayload {
   sourceRevision?: string;
   extractSha256?: string;
   provenanceStatus?: string;
+  allowedUse?: string;
   items: Array<Record<string, unknown>>;
 }
 
@@ -562,6 +565,9 @@ export function parseWesternKnowledgePayload(
     ...(typeof raw.extractSha256 === "string"
       ? { extractSha256: raw.extractSha256 }
       : {}),
+    ...(typeof raw.allowedUse === "string"
+      ? { allowedUse: raw.allowedUse }
+      : {}),
     ...(typeof raw.provenanceStatus === "string"
       ? { provenanceStatus: raw.provenanceStatus }
       : {}),
@@ -572,6 +578,12 @@ export function isOfficialWesternIdentityPayload(
   payload: MergedWesternKnowledgePayload,
 ): boolean {
   return payload.generatedBy === westernKnowledgeOfficialGeneratedBy;
+}
+
+export function isLicensedWesternPayload(
+  payload: MergedWesternKnowledgePayload,
+): boolean {
+  return payload.generatedBy === westernKnowledgeLicensedGeneratedBy;
 }
 
 export function resolveWesternOfficialIdentityImportAuthority(input: {
@@ -1257,6 +1269,100 @@ export async function importWesternOfficialIdentity(
   });
 }
 
+export async function importWesternLicensedKnowledge(
+  request: WesternKnowledgeImportRequest,
+): Promise<StageWesternKnowledgeResult> {
+  const gate = evaluateWesternLicensedImportGate({
+    tenantId: request.tenantId,
+    clinicId: request.clinicId,
+    actorId: request.actorId,
+    payload: request.payload,
+  });
+  const failedAudit = (
+    code: KnowledgeWesternIngestionFailureCode,
+    message: string,
+  ): StageWesternKnowledgeResult => ({
+    ok: false,
+    code,
+    message,
+    audit: {
+      id: isKnowledgeCatalogUuid(request.auditId)
+        ? request.auditId
+        : "00000000-0000-4000-8000-000000000000",
+      tenantId: request.tenantId,
+      clinicId: request.clinicId,
+      eventType: "KNOWLEDGE_RELEASE_IMPORT_FAILED",
+      releaseId: null,
+      actorId: request.actorId,
+      actorRole: request.actorRole,
+      correlationId: request.correlationId,
+      datasetId: request.payload.datasetId,
+      contentSha256: null,
+      rowCount: 0,
+      failureCode: code,
+      recordedAt: request.importedAt,
+    },
+  });
+  if (!gate.ok) {
+    const result = failedAudit(gate.code, gate.message);
+    if (result.audit.tenantId && result.audit.clinicId) {
+      await request.repository.persistAudit(result.audit);
+    }
+    return result;
+  }
+  if (request.actorRole !== westernKnowledgeFixtureImporterRole) {
+    const result = failedAudit(
+      "KNOWLEDGE_ACTOR_NOT_AUTHORIZED",
+      "许可知识入库只记录可信导入身份，不接受自填角色。",
+    );
+    await request.repository.persistAudit(result.audit);
+    return result;
+  }
+  if (
+    !isKnowledgeCatalogUuid(request.releaseId) ||
+    !isKnowledgeCatalogUuid(request.auditId)
+  ) {
+    const result = failedAudit(
+      "KNOWLEDGE_ROW_INVALID",
+      "releaseId 与 auditId 必须是 0048 合同 UUID。",
+    );
+    await request.repository.persistAudit(result.audit);
+    return result;
+  }
+  const drugs = request.payload.items.map((item) => {
+    const approvalNumber = asTrimmedString(item.approvalNumber);
+    return {
+      id: westernKnowledgeDrugRowId({
+        tenantId: request.tenantId,
+        clinicId: request.clinicId,
+        releaseId: request.releaseId,
+        nedlCode: approvalNumber,
+      }),
+      drugType: "WESTERN",
+      genericName: asTrimmedString(item.genericName),
+      approvalNumber,
+      dosageForm: asTrimmedString(item.dosageForm) || null,
+      strength: asTrimmedString(item.strength) || null,
+      manufacturer: asTrimmedString(item.manufacturer) || null,
+      dataSource: "LICENSED_STRUCTURED_FIELDS",
+      nedlCode: asTrimmedString(item.nedlCode) || null,
+    };
+  });
+  return persistWesternKnowledgeImport(
+    request,
+    { ok: true, drugs },
+    {
+      title: "诊所许可西药知识",
+      publisher: "clinic-licensed",
+      versionLabel: request.payload.versionLabel ?? "",
+      sourceUrl: request.payload.sourceUrl ?? null,
+      sourceRevision: request.payload.extractSha256
+        ? `extract-sha256:${request.payload.extractSha256}`
+        : null,
+    },
+  );
+}
+
 export async function importWesternKnowledgeMergedFile(
   request: Omit<WesternKnowledgeImportRequest, "payload"> & {
     payloadPath: string;
@@ -1268,6 +1374,12 @@ export async function importWesternKnowledgeMergedFile(
     unknown
   >;
   const payload = parseWesternKnowledgePayload(raw);
+  if (isLicensedWesternPayload(payload)) {
+    return importWesternLicensedKnowledge({
+      ...request,
+      payload,
+    });
+  }
   if (isOfficialWesternIdentityPayload(payload)) {
     return importWesternOfficialIdentity({
       ...request,

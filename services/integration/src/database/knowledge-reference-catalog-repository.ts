@@ -155,6 +155,13 @@ UPDATE knowledge_ingestion_release
    AND status = 'STAGED' AND review_status = 'APPROVED'
  RETURNING id`.trim();
 
+export const updateKnowledgeReleaseRevokeSql = `
+UPDATE knowledge_ingestion_release
+   SET status = 'REVOKED'
+ WHERE id = $1 AND tenant_id = $2 AND clinic_id = $3
+   AND status = 'ACTIVE' AND review_status = 'APPROVED'
+ RETURNING id`.trim();
+
 export const updateKnowledgeChildReviewSql = [
   `UPDATE knowledge_reference_drug SET review_status = $1 WHERE release_id = $2 AND tenant_id = $3 AND clinic_id = $4`,
   `UPDATE knowledge_tcm_formula SET review_status = $1 WHERE release_id = $2 AND tenant_id = $3 AND clinic_id = $4`,
@@ -808,6 +815,28 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
       );
       if (updated.rows.length !== 1) {
         throw new KnowledgeIdentityConflictError("发布批次状态已变化。");
+      }
+      await insertAudit(transaction, input.audit);
+    });
+  }
+
+  async saveRevokedRelease(input: {
+    release: KnowledgeReviewReleaseRecord;
+    audit: KnowledgeIngestionAuditRecord;
+  }): Promise<void> {
+    await runKnowledgeWriteTransaction(this.sql, async (transaction) => {
+      await lockKnowledgeClinicCatalog(
+        transaction,
+        input.release.tenantId,
+        input.release.clinicId,
+      );
+      const updated = await transaction.query(updateKnowledgeReleaseRevokeSql, [
+        input.release.id,
+        input.release.tenantId,
+        input.release.clinicId,
+      ]);
+      if (updated.rows.length !== 1) {
+        throw new KnowledgeIdentityConflictError("撤回批次状态已变化。");
       }
       await insertAudit(transaction, input.audit);
     });

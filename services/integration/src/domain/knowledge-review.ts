@@ -89,6 +89,17 @@ export interface PublishKnowledgeReleaseCommand {
   }>;
 }
 
+export interface RevokeKnowledgeReleaseCommand {
+  release: KnowledgeReviewReleaseRecord;
+  tenantId: string;
+  clinicId: string;
+  actorId: string;
+  actorRole: string;
+  correlationId: string;
+  auditId: string;
+  revokedAt: string;
+}
+
 export type KnowledgeReviewResult =
   | {
       ok: true;
@@ -114,7 +125,9 @@ function failed(
     datasetId: string;
     recordedAt: string;
     eventType:
-      "KNOWLEDGE_RELEASE_REVIEW_FAILED" | "KNOWLEDGE_RELEASE_ACTIVATE_FAILED";
+      | "KNOWLEDGE_RELEASE_REVIEW_FAILED"
+      | "KNOWLEDGE_RELEASE_ACTIVATE_FAILED"
+      | "KNOWLEDGE_RELEASE_REVOKE_FAILED";
   },
   code: KnowledgeReviewFailureCode,
   message: string,
@@ -341,6 +354,87 @@ export function publishKnowledgeRelease(
       rowCount: command.release.rowCount,
       failureCode: null,
       recordedAt: command.publishedAt,
+    },
+  };
+}
+
+export function revokeKnowledgeRelease(
+  command: RevokeKnowledgeReleaseCommand,
+): KnowledgeReviewResult {
+  const failBase = {
+    auditId: command.auditId,
+    tenantId: command.tenantId,
+    clinicId: command.clinicId,
+    releaseId: command.release.id,
+    actorId: command.actorId,
+    actorRole: command.actorRole,
+    correlationId: command.correlationId,
+    datasetId: command.release.datasetId,
+    recordedAt: command.revokedAt,
+    eventType: "KNOWLEDGE_RELEASE_REVOKE_FAILED" as const,
+  };
+  if (
+    !isKnowledgeCatalogUuid(command.release.id) ||
+    !isKnowledgeCatalogUuid(command.auditId)
+  ) {
+    return failed(
+      failBase,
+      "KNOWLEDGE_ROW_INVALID",
+      "releaseId 与 auditId 必须是 UUID。",
+    );
+  }
+  if (
+    command.tenantId !== command.release.tenantId ||
+    command.clinicId !== command.release.clinicId
+  ) {
+    return failed(
+      failBase,
+      "KNOWLEDGE_CROSS_SCOPE_REFERENCE",
+      "不得撤回其他租户或诊所的知识批次。",
+    );
+  }
+  if (
+    command.actorId === command.release.importedBy &&
+    !isClinicAuthoredFirstParty(command.release)
+  ) {
+    return failed(
+      failBase,
+      "KNOWLEDGE_ACTIVATION_NOT_AUTHORIZED",
+      "知识导入者不得撤回自己导入的批次。",
+    );
+  }
+  if (
+    command.release.status !== "ACTIVE" ||
+    command.release.reviewStatus !== "APPROVED"
+  ) {
+    return failed(
+      failBase,
+      "KNOWLEDGE_REVIEW_STATE_INVALID",
+      "只有已发布的 ACTIVE + APPROVED 批次可以撤回。",
+    );
+  }
+  const release: KnowledgeReviewReleaseRecord = {
+    ...command.release,
+    status: "REVOKED",
+    reviewStatus: "APPROVED",
+  };
+  return {
+    ok: true,
+    release,
+    audit: {
+      id: command.auditId,
+      tenantId: command.tenantId,
+      clinicId: command.clinicId,
+      eventType: "KNOWLEDGE_RELEASE_REVOKED",
+      releaseId: command.release.id,
+      actorId: command.actorId,
+      actorRole: command.actorRole,
+      correlationId: command.correlationId,
+      datasetId: command.release.datasetId,
+      contentSha256: command.release.contentSha256,
+      rowCount: command.release.rowCount,
+      failureCode: null,
+      recordedAt: command.revokedAt,
     },
   };
 }

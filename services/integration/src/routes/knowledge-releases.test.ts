@@ -532,4 +532,74 @@ describe("knowledge release review API", () => {
       ),
     ).toBe(false);
   });
+
+  it("lets a physician revoke ACTIVE knowledge and excludes it from later reads", async () => {
+    const repository = await seededRepo();
+    const revokeAudit = "eeeeeeee-5555-4555-8555-555555555501";
+    const app = buildApp({
+      principalResolver: principal("DOCTOR"),
+      knowledgeReferenceCatalogRepository: repository,
+    });
+    apps.push(app);
+    const reviewed = await app.inject({
+      method: "POST",
+      url: `/v1/knowledge/releases/${RELEASE_ID}/review`,
+      headers,
+      payload: { decision: "APPROVE", auditId: REVIEW_AUDIT },
+    });
+    expect(reviewed.statusCode).toBe(200);
+    const published = await app.inject({
+      method: "POST",
+      url: `/v1/knowledge/releases/${RELEASE_ID}/publish`,
+      headers,
+      payload: { auditId: PUBLISH_AUDIT },
+    });
+    expect(published.statusCode).toBe(200);
+    const importerApp = buildApp({
+      principalResolver: principal("DOCTOR", "importer@host"),
+      knowledgeReferenceCatalogRepository: repository,
+    });
+    apps.push(importerApp);
+    const importerRevoke = await importerApp.inject({
+      method: "POST",
+      url: `/v1/knowledge/releases/${RELEASE_ID}/revoke`,
+      headers,
+      payload: { auditId: "ffffffff-6666-4666-8666-666666666602" },
+    });
+    expect(importerRevoke.statusCode).toBe(403);
+    const revoked = await app.inject({
+      method: "POST",
+      url: `/v1/knowledge/releases/${RELEASE_ID}/revoke`,
+      headers,
+      payload: { auditId: revokeAudit },
+    });
+    expect(revoked.statusCode).toBe(200);
+    expect(revoked.json().data.release).toMatchObject({
+      status: "REVOKED",
+      reviewStatus: "APPROVED",
+      publishedClinicScoped: false,
+      isL4: false,
+    });
+    expect(repository.releases[0]?.status).toBe("REVOKED");
+    expect(
+      repository.audits.some(
+        (row) =>
+          row.id === revokeAudit &&
+          row.eventType === "KNOWLEDGE_RELEASE_REVOKED",
+      ),
+    ).toBe(true);
+
+    const nurseApp = buildApp({
+      principalResolver: principal("NURSE"),
+      knowledgeReferenceCatalogRepository: repository,
+    });
+    apps.push(nurseApp);
+    const nurse = await nurseApp.inject({
+      method: "POST",
+      url: `/v1/knowledge/releases/${RELEASE_ID}/revoke`,
+      headers,
+      payload: { auditId: "ffffffff-6666-4666-8666-666666666601" },
+    });
+    expect(nurse.statusCode).toBe(403);
+  });
 });

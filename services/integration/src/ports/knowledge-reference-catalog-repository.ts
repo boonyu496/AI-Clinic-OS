@@ -98,6 +98,10 @@ export interface KnowledgeReferenceCatalogRepository {
     release: KnowledgeReviewReleaseRecord;
     audit: KnowledgeIngestionAuditRecord;
   }): Promise<void>;
+  saveRevokedRelease(input: {
+    release: KnowledgeReviewReleaseRecord;
+    audit: KnowledgeIngestionAuditRecord;
+  }): Promise<void>;
   listDrugs(scope: {
     tenantId: string;
     clinicId: string;

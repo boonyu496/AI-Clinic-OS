@@ -479,6 +479,41 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
     }
   }
 
+  async saveRevokedRelease(input: {
+    release: KnowledgeReviewReleaseRecord;
+    audit: KnowledgeIngestionAuditRecord;
+  }): Promise<void> {
+    await this.beforeClinicFormulaCommit?.();
+    const index = this.releases.findIndex(
+      (release) =>
+        release.id === input.release.id &&
+        release.tenantId === input.release.tenantId &&
+        release.clinicId === input.release.clinicId,
+    );
+    if (index < 0) {
+      throw new KnowledgeIdentityConflictError("撤回批次不存在。");
+    }
+    if (this.releases[index]?.status !== "ACTIVE") {
+      throw new KnowledgeIdentityConflictError("只有 ACTIVE 批次可以撤回。");
+    }
+    if (this.failNextSuccessAudit) {
+      this.failNextSuccessAudit = false;
+      throw new KnowledgeImportPersistError(
+        "synthetic revoke-audit persist failure",
+      );
+    }
+    this.releases[index] = {
+      ...this.releases[index]!,
+      status: "REVOKED",
+      reviewStatus: input.release.reviewStatus,
+    };
+    this.audits.push(cloneAudit(input.audit));
+    if (this.failNextCommitAck) {
+      this.failNextCommitAck = false;
+      throw new KnowledgeWriteOutcomeUnknownError();
+    }
+  }
+
   async listDrugs(scope: {
     tenantId: string;
     clinicId: string;

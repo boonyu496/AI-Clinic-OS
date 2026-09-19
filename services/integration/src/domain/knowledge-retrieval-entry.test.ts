@@ -171,6 +171,62 @@ describe("searchClinicPublishedKnowledge", () => {
     expect(otherClinic.abstention?.code).toBe("EMPTY_PUBLISHED_KNOWLEDGE");
   });
 
+  it("does not search REVOKED knowledge after withdrawal", async () => {
+    const catalog = await stagedThenPublished();
+    const ready = await searchClinicPublishedKnowledge({
+      tenantId: "ten_a",
+      clinicId: "cli_a",
+      query: "合成示范西药",
+      catalog,
+    });
+    expect(ready.state).toBe("ready");
+    await catalog.saveRevokedRelease({
+      release: {
+        id: RELEASE_ID,
+        tenantId: "ten_a",
+        clinicId: "cli_a",
+        datasetId: "nedl-2026-synthetic",
+        sourceKind: "SYNTHETIC_TEST_ONLY",
+        title: "合成西药夹具",
+        publisher: "synthetic",
+        versionLabel: "wp21-v1",
+        licenseKind: "SYNTHETIC_TEST_ONLY",
+        contentSha256: "a".repeat(64),
+        rowCount: 1,
+        status: "REVOKED",
+        reviewStatus: "APPROVED",
+        importedBy: "importer@host",
+        importedAt: "2026-09-17T00:00:00.000Z",
+        reviewedBy: "doctor-1",
+        reviewedAt: "2026-09-17T01:00:00.000Z",
+        isPatientRecord: false,
+      },
+      audit: {
+        id: "dddddddd-4444-4444-8444-444444444444",
+        tenantId: "ten_a",
+        clinicId: "cli_a",
+        eventType: "KNOWLEDGE_RELEASE_REVOKED",
+        releaseId: RELEASE_ID,
+        actorId: "doctor-1",
+        actorRole: "DOCTOR",
+        correlationId: "corr-revoke",
+        datasetId: "nedl-2026-synthetic",
+        contentSha256: "a".repeat(64),
+        rowCount: 1,
+        failureCode: null,
+        recordedAt: "2026-09-17T02:00:00.000Z",
+      },
+    });
+    const withdrawn = await searchClinicPublishedKnowledge({
+      tenantId: "ten_a",
+      clinicId: "cli_a",
+      query: "合成示范西药",
+      catalog,
+    });
+    expect(withdrawn.state).toBe("empty");
+    expect(withdrawn.abstention?.code).toBe("EMPTY_PUBLISHED_KNOWLEDGE");
+  });
+
   it("does not search STAGED drafts and can persist synthetic embeddings", async () => {
     const catalog = new InMemoryKnowledgeReferenceCatalogRepository();
     await catalog.saveStagedRelease({

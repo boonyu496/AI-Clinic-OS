@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "wp21-licensed-v1",
+  "purpose": "Construction-time licensed western knowledge importer identities for ACI-0242 K1. Not clinical authorization, not a drug list, and not a substitute for an owner license pack.",
+  "allowedTenantIds": ["ten_a"],
+  "allowedClinicIds": ["cli_a", "cli_b"],
+  "allowedActorIds": ["importer@host"],
+  "allowedDatasetId": "clinic-licensed-western",
+  "generatedBy": "tools/knowledge-ingestion/fixtures/wp21-licensed-import-allowlist.json",
+  "licensePack": null,
+  "productLinks": [],
+  "note": "Owner has not supplied a license pack or selected western-drug list. Empty productLinks is intentional. Do not invent drugs, copy unauthorized full text, or treat synthetic/official-identity success as K1 closed."
+}

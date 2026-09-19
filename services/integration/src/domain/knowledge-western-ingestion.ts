@@ -126,6 +126,162 @@ export const westernKnowledgeWp21OfficialProductLinks = [
   },
 ] as const;
 
+export const westernKnowledgeLicensedDatasetId = "clinic-licensed-western";
+export const westernKnowledgeLicensedGeneratedBy =
+  "tools/knowledge-ingestion/fixtures/wp21-licensed-import-allowlist.json";
+
+export interface WesternLicensedProductLink {
+  genericName: string;
+  approvalNumber: string;
+  dosageForm: string;
+  strength: string;
+  manufacturer: string;
+}
+
+export interface WesternLicensedAllowlist {
+  tenantIds: readonly string[];
+  clinicIds: readonly string[];
+  actorIds: readonly string[];
+  datasetId: string;
+  licensePack: {
+    sourceUrl: string;
+    versionLabel: string;
+    licenseKind: "FIRST_PARTY_LICENSED";
+    allowedUse: string;
+    contentSha256: string;
+  } | null;
+  productLinks: readonly WesternLicensedProductLink[];
+}
+
+export const westernKnowledgeWp21LicensedAllowlist: WesternLicensedAllowlist = {
+  tenantIds: ["ten_a"],
+  clinicIds: ["cli_a", "cli_b"],
+  actorIds: ["importer@host"],
+  datasetId: westernKnowledgeLicensedDatasetId,
+  licensePack: null,
+  productLinks: [],
+};
+
+export function evaluateWesternLicensedImportGate(input: {
+  tenantId: string;
+  clinicId: string;
+  actorId: string;
+  payload: {
+    datasetId: string;
+    sourceKind: string;
+    licenseKind: string;
+    generatedBy?: string;
+    sourceUrl?: string;
+    versionLabel?: string;
+    extractSha256?: string;
+    allowedUse?: string;
+    isPatientRecord?: boolean;
+    items: Array<Record<string, unknown>>;
+  };
+  allowlist?: WesternLicensedAllowlist;
+}):
+  | { ok: true }
+  | { ok: false; code: KnowledgeWesternIngestionFailureCode; message: string } {
+  const allowlist = input.allowlist ?? westernKnowledgeWp21LicensedAllowlist;
+  if (
+    !(allowlist.tenantIds as readonly string[]).includes(input.tenantId) ||
+    !(allowlist.clinicIds as readonly string[]).includes(input.clinicId) ||
+    !(allowlist.actorIds as readonly string[]).includes(input.actorId)
+  ) {
+    return {
+      ok: false,
+      code: "KNOWLEDGE_ACTOR_NOT_AUTHORIZED",
+      message: "许可知识导入只接受已登记的租户/诊所/操作者，不得自填任意身份。",
+    };
+  }
+  if (input.payload.isPatientRecord) {
+    return {
+      ok: false,
+      code: "KNOWLEDGE_ROW_INVALID",
+      message: "知识参考导入不得声明为患者病历。",
+    };
+  }
+  if (
+    input.payload.sourceKind !== "INTERNAL" ||
+    input.payload.licenseKind !== "FIRST_PARTY_LICENSED" ||
+    input.payload.datasetId !== allowlist.datasetId ||
+    input.payload.generatedBy !== westernKnowledgeLicensedGeneratedBy
+  ) {
+    return {
+      ok: false,
+      code: "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
+      message:
+        "许可西药入口只接受 INTERNAL + FIRST_PARTY_LICENSED，不得用合成夹具或官方身份冒充。",
+    };
+  }
+  const pack = allowlist.licensePack;
+  if (
+    pack === null ||
+    allowlist.productLinks.length === 0 ||
+    !pack.sourceUrl.trim() ||
+    !pack.versionLabel.trim() ||
+    !/^[a-f0-9]{64}$/.test(pack.contentSha256) ||
+    pack.allowedUse !== "clinic-scoped-structured-fields"
+  ) {
+    return {
+      ok: false,
+      code: "KNOWLEDGE_LICENSE_PACK_REQUIRED",
+      message:
+        "缺少所有者许可包或选定药品清单，不得导入可发布正文，也不得编造药品。",
+    };
+  }
+  if (
+    input.payload.sourceUrl !== pack.sourceUrl ||
+    input.payload.versionLabel !== pack.versionLabel ||
+    input.payload.extractSha256 !== pack.contentSha256 ||
+    input.payload.allowedUse !== pack.allowedUse
+  ) {
+    return {
+      ok: false,
+      code: "KNOWLEDGE_LICENSE_PACK_REQUIRED",
+      message: "许可包来源、版本、用途或内容哈希与已登记许可不一致。",
+    };
+  }
+  if (input.payload.items.length === 0) {
+    return {
+      ok: false,
+      code: "KNOWLEDGE_EMPTY_RELEASE",
+      message: "许可西药导入批次不得为空。",
+    };
+  }
+  for (const item of input.payload.items) {
+    const genericName =
+      typeof item.genericName === "string" ? item.genericName.trim() : "";
+    const approvalNumber =
+      typeof item.approvalNumber === "string" ? item.approvalNumber.trim() : "";
+    const linked = allowlist.productLinks.find(
+      (row) =>
+        row.genericName === genericName &&
+        row.approvalNumber === approvalNumber,
+    );
+    if (!linked) {
+      return {
+        ok: false,
+        code: "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
+        message: "许可入口只接受许可包内已登记产品身份，不得编造药品。",
+      };
+    }
+    if (
+      (typeof item.indications === "string" && item.indications.trim()) ||
+      (typeof item.labelProse === "string" && item.labelProse.trim()) ||
+      item.adultDosage !== undefined
+    ) {
+      return {
+        ok: false,
+        code: "KNOWLEDGE_COPYRIGHTED_PROSE_FORBIDDEN",
+        message:
+          "许可入口只保存必要结构化身份字段，不得写入无授权说明书正文或剂量。",
+      };
+    }
+  }
+  return { ok: true };
+}
+
 export const westernKnowledgeOfficialTestSourceUrl =
   "repo://tools/knowledge-ingestion/fixtures/nedl-official-identity-sample.json";
 export const westernKnowledgeOfficialUnverifiedSourceUrl =
@@ -249,6 +405,7 @@ export const westernKnowledgeDataSources = [
   "NEDL_NMPA_MERGED_FIXTURE",
   "NEDL_2026",
   "NEDL_NMPA_PUBLIC",
+  "LICENSED_STRUCTURED_FIELDS",
 ] as const;
 export type WesternKnowledgeDataSource =
   (typeof westernKnowledgeDataSources)[number];
@@ -256,6 +413,7 @@ export type WesternKnowledgeDataSource =
 export const westernKnowledgeLicenseKinds = [
   "SYNTHETIC_TEST_ONLY",
   "FIRST_PARTY_CLINIC_AUTHORED",
+  "FIRST_PARTY_LICENSED",
   "OPEN_SOURCE",
   "NMPA_PUBLIC_QUERY",
   "PUBLIC_DOMAIN",
@@ -274,6 +432,7 @@ export type KnowledgeWesternIngestionFailureCode =
   | "KNOWLEDGE_REVIEW_NOT_AUTHORIZED"
   | "KNOWLEDGE_ACTIVATION_NOT_AUTHORIZED"
   | "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED"
+  | "KNOWLEDGE_LICENSE_PACK_REQUIRED"
   | "KNOWLEDGE_COPYRIGHTED_PROSE_FORBIDDEN"
   | "KNOWLEDGE_TCM_HERB_NOT_IN_WP21"
   | "KNOWLEDGE_AMBIGUOUS_IDENTITY"
@@ -286,6 +445,8 @@ export type KnowledgeWesternIngestionFailureCode =
   | "KNOWLEDGE_PUBLISH_AUDIT_FAILED"
   | "KNOWLEDGE_REVIEW_OUTCOME_UNKNOWN"
   | "KNOWLEDGE_PUBLISH_OUTCOME_UNKNOWN"
+  | "KNOWLEDGE_REVOKE_AUDIT_FAILED"
+  | "KNOWLEDGE_REVOKE_OUTCOME_UNKNOWN"
   | "KNOWLEDGE_CLINIC_FORMULA_NOT_ENABLED"
   | "KNOWLEDGE_CLINIC_FORMULA_HERB_NOT_APPROVED"
   | "KNOWLEDGE_CLINIC_FORMULA_AUDIT_FAILED"
@@ -324,6 +485,8 @@ export interface KnowledgeIngestionAuditRecord {
     | "KNOWLEDGE_RELEASE_REVIEW_FAILED"
     | "KNOWLEDGE_RELEASE_ACTIVATED"
     | "KNOWLEDGE_RELEASE_ACTIVATE_FAILED"
+    | "KNOWLEDGE_RELEASE_REVOKED"
+    | "KNOWLEDGE_RELEASE_REVOKE_FAILED"
     | "KNOWLEDGE_CLINIC_FORMULA_AUTHORED"
     | "KNOWLEDGE_CLINIC_FORMULA_AUTHOR_FAILED"
     | "KNOWLEDGE_CLINIC_FORMULA_RECONCILED";
@@ -565,6 +728,21 @@ export function stageWesternKnowledgeRelease(
       "官方身份入库必须使用 OFFICIAL + OFFICIAL_PUBLIC_NOTICE + nedl-2026-identity。",
     );
   }
+  const licensedRelease =
+    command.licenseKind === "FIRST_PARTY_LICENSED" ||
+    command.datasetId === westernKnowledgeLicensedDatasetId;
+  if (
+    licensedRelease &&
+    (command.sourceKind !== "INTERNAL" ||
+      command.licenseKind !== "FIRST_PARTY_LICENSED" ||
+      command.datasetId !== westernKnowledgeLicensedDatasetId)
+  ) {
+    return failed(
+      command,
+      "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
+      "许可西药入库必须使用 INTERNAL + FIRST_PARTY_LICENSED + clinic-licensed-western。",
+    );
+  }
 
   const seenGenericNames = new Set<string>();
   const seenNedlCodes = new Set<string>();
@@ -619,6 +797,16 @@ export function stageWesternKnowledgeRelease(
         command,
         "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
         "合成夹具与官方身份数据源不得混进同一批次。",
+      );
+    }
+    if (
+      licensedRelease !==
+      (drug.dataSource === "LICENSED_STRUCTURED_FIELDS")
+    ) {
+      return failed(
+        command,
+        "KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED",
+        "许可西药与合成/官方数据源不得混进同一批次。",
       );
     }
     if (
