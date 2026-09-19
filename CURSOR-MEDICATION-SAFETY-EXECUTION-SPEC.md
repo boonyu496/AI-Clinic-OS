@@ -22,12 +22,13 @@
 - 在岗锁空闲时才可写入共享工作树。
 - ACI-0231～0237 软件范围已 `ACCEPTED`，禁止重复实现。
 - ACI-0238 软件范围已 `ACCEPTED`（业务 SHA `30c358a55b085ab21123096fe512a3ef789461a7`）；G0 / AP-023801 已完成。
-- ACI-0239 V1 隔离 Postgres 0059 与合成说明书纵向已独立复核 `VALIDATED_CANDIDATE`（exact SHA `0acaaec3abe4e0ecd33aef0f71b1776245e0103b`）；待所有者 AP-023901。R1 内存 run/audit `BLOCKED`；浏览器 E2E `NOT_TESTED`。
-- ACI-0240 S1 已在隔离分支 `candidate/aci-0240-s1` 实施（实施 SHA `a4064900e76fbe1642a6bec5fcddf03d381d40d5`），状态 `AWAITING_VALIDATION`；证据上限 `TESTED`；浏览器 E2E `NOT_TESTED`。交 `antigravity@host` 复核隔离 HEAD exact SHA。
-- ACI-0241 R1 已在隔离分支 `candidate/aci-0241-r1` 实施（实施 SHA `2686314e62623938b91837236c556083b99c6dac`，叠 S1 `c76dab5`），状态 `AWAITING_VALIDATION`。persist/restart 上限 `INTEGRATION-VERIFIED`。知识 ingest/batch publish 原键重放 `BLOCKED`。浏览器 E2E `NOT_TESTED`。交 `antigravity@host` 复核。不得自签 VR-024101。
+- ACI-0239 V1 隔离 Postgres 0059 与合成说明书纵向已独立复核 `VALIDATED_CANDIDATE`（exact SHA `0acaaec3abe4e0ecd33aef0f71b1776245e0103b`，VR-023901）；待所有者 AP-023901。浏览器 E2E `NOT_TESTED`。
+- ACI-0240 S1 已独立复核 `VALIDATED_CANDIDATE`（exact SHA `c76dab5eced8eec12a2bd190667f91830017b9c7`，VR-024001）；待所有者 AP-024001。证据上限 `TESTED`。共享/生产路径内存 run/audit 要等 R1 合入。
+- ACI-0241 R1 已独立复核 `VALIDATED_CANDIDATE`（exact SHA `ecf5bb37c9e7066c233bc99df8dd9f9b188f70d8`，VR-024101）；待所有者 AP-024101。persist/restart 上限 `INTEGRATION-VERIFIED`。
+- ACI-0242 K1 已在隔离分支 `candidate/aci-0242-k1` 实施（实施 SHA `c96fc2709b33ed48ba12b8854ff4d29816af544a`，叠 R1 `ecf5bb3`），状态 `AWAITING_VALIDATION`。无许可包，实际发布清单 `BLOCKED`。浏览器 E2E `NOT_TESTED`。交 `antigravity@host` 复核。不得自签 VR-024201。
 - 未经单独授权不得 merge / push / deploy，不得标 `PRODUCTION-READY`。
 
-R1 工单：**ACI-0241**。实施者已交独立复核，不要另建同范围工单。不要 `/loop` 连到 K1。
+K1 工单：**ACI-0242**。实施者已交独立复核，不要另建同范围工单。不要 `/loop` 连到 E1。叠 SHA 不是 merge。AP-023901 / AP-024001 / AP-024101 仍待所有者决定。
 
 ## 2. 每次开工粘贴的提示词
 
@@ -39,7 +40,7 @@ R1 工单：**ACI-0241**。实施者已交独立复核，不要另建同范围�
 @CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md、
 @docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md 第 1/3/10 节及本工单对应节。
 
-本次只做：ACI-XXXX / 标签 V1（或你指定的下一张）。禁止扩大到下一 Phase。
+本次只做：ACI-XXXX / 标签 K1（或你指定的下一张）。禁止扩大到下一 Phase。
 禁止：重复 ACI-0231～0238；重写 clinic.p0.core v1；把库存/价格纳入推荐；自动签方/发药；
 把缺事实当成 PASS；merge / push / deploy；实施者自我最终验收。
 

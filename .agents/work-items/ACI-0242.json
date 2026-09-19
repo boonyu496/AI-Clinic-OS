@@ -1,0 +1,79 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0242",
+  "title": "K1 首批真实许可西药知识（WP-2.1/2.3）",
+  "construction_phase": "KNOWLEDGE",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "按 31 计划第 10 节 K1 与 Phase 1 / 第 9.2：在隔离树叠 R1 exact SHA 上，为首批真实许可西药知识走既有 WP-2.1 导入与 WP-2.3 审核发布，不得新建第二套审核系统。交付实际发布清单（来源、许可、版本、状态、内容哈希）、DRAFT/STAGED 导入、导入者不得自审、诊所范围 ACTIVE+APPROVED 须医师第二次显式发布、以及撤回演练。无许可包/无医师审核证据必须失败关闭。不承诺 794 种基药。合成夹具成功不能关闭本门。",
+  "non_goals": [
+    "不重复实现 ACI-0231～0241",
+    "不改写 clinic.p0.core v1，不启用未会签中药/跨药种包",
+    "不承诺填满 794 种 NEDL，不把第 13.5 节 Top 30 写成已授权说明书正文",
+    "不抓取/复制无授权说明书全文或药典原文",
+    "不由实施者预选临床剂量或冒充医师内容审核",
+    "不把合成夹具、官方身份 DRAFT 或 V1 纵向绿标成已许可 ACTIVE 知识",
+    "不实施 E1、生产 LLM 提出器、真实患者/真实 Provider",
+    "不把第 13.4 节写成可执行默认 PASS",
+    "不 merge/push/deploy，不自我最终验收",
+    "不签署 AP-023901、AP-024001 或 AP-024101"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/08-EVIDENCE-POLICY.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+    ".cursor/rules/medication-recommendation-execution.mdc",
+    "services/integration/src/domain/**",
+    "services/integration/src/routes/**",
+    "services/integration/src/database/**",
+    "services/integration/src/testing/**",
+    "services/integration/migrations/**",
+    "tools/knowledge-ingestion/**",
+    "scripts/migration-lab/**"
+  ],
+  "forbidden_actions": [
+    "禁止无许可包或无医师审核证据将知识标为 ACTIVE+APPROVED",
+    "禁止导入者审核或发布自己导入的批次",
+    "禁止复制无授权全文、打开合成入口接受官方/许可正文、或把官方身份 DRAFT 当说明书",
+    "禁止实施者编造药品清单或临床剂量",
+    "禁止新建第二套知识审核状态机或平行知识库",
+    "禁止实施者自我最终验收、merge、push、deploy 或使用真实患者数据"
+  ],
+  "acceptance_criteria": [
+    "存在所有者选定的小批量西药实际发布清单，含来源、许可种类、版本、状态与内容哈希",
+    "导入固定 DRAFT+STAGED；第三方导入者不得自审；护士/管理员不得审核",
+    "诊所医师审核与第二次显式发布后才可为诊所范围 ACTIVE+APPROVED；缺任一证据失败关闭",
+    "至少一次撤回/下架演练，ACTIVE 行不得继续进入检索/候选",
+    "复用既有 knowledge_reference_* 与审核/发布端点，不新建第二套审核系统",
+    "隔离叠 R1 SHA 的真库路径；共享脏树不是候选 SHA；浏览器未跑则 NOT TESTED；不是 PRODUCTION-READY"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0242-owner-execution-authorization.json",
+    "integrity_sha256": "0242aa0100000000000000000000000000000000000000000000000000000242"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0242.json",
+    "integrity_sha256": "0242aa0300000000000000000000000000000000000000000000000000000242"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0242.json",
+    "integrity_sha256": "0242aa0500000000000000000000000000000000000000000000000000000242"
+  },
+  "integrity_sha256": "0242aa0700000000000000000000000000000000000000000000000000000242"
+}

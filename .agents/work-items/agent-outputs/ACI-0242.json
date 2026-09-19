@@ -1,0 +1,38 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0242",
+  "implementation_principal": "cursor@host",
+  "status": "AWAITING_VALIDATION",
+  "candidate_summary": "ACI-0242 K1: FIRST_PARTY_LICENSED western import gate fails closed without an owner license pack; POST /v1/knowledge/releases/:releaseId/revoke withdraws ACTIVE+APPROVED to REVOKED. Actual publish list BLOCKED. Western ingest original-key replay remains BLOCKED. Implementer must not self-accept or issue VR-024201.",
+  "base_sha": "ecf5bb37c9e7066c233bc99df8dd9f9b188f70d8",
+  "code_sha": "c96fc2709b33ed48ba12b8854ff4d29816af544a",
+  "changed_paths": [
+    ".agents/work-items/evidence/ACI-0242-k1-publish-list.json",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/16-TEST-STRATEGY.md",
+    "scripts/migration-lab/run-aci0242-host-postgres.mjs",
+    "services/integration/migrations/0061_knowledge_release_revoke_audit.sql",
+    "services/integration/src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts",
+    "services/integration/src/database/knowledge-reference-catalog-repository.ts",
+    "services/integration/src/domain/knowledge-retrieval-entry.test.ts",
+    "services/integration/src/domain/knowledge-review-entry.ts",
+    "services/integration/src/domain/knowledge-review.test.ts",
+    "services/integration/src/domain/knowledge-review.ts",
+    "services/integration/src/domain/knowledge-western-import-entry.ts",
+    "services/integration/src/domain/knowledge-western-ingestion.ts",
+    "services/integration/src/domain/knowledge-western-licensed-import.test.ts",
+    "services/integration/src/ports/knowledge-reference-catalog-repository.ts",
+    "services/integration/src/routes/knowledge-releases.test.ts",
+    "services/integration/src/routes/knowledge-releases.ts",
+    "services/integration/src/testing/aci0242-postgres-licensed.test.ts",
+    "tools/knowledge-ingestion/fixtures/wp21-licensed-import-allowlist.json"
+  ],
+  "verification_commands": [
+    "node ./node_modules/vitest/vitest.mjs run src/domain/knowledge-western-licensed-import.test.ts src/domain/knowledge-review.test.ts src/domain/knowledge-retrieval-entry.test.ts src/routes/knowledge-releases.test.ts",
+    "node ./node_modules/typescript/bin/tsc --noEmit",
+    "eslint and prettier on changed files",
+    "node scripts/migration-lab/run-aci0242-host-postgres.mjs"
+  ],
+  "integrity_sha256": "0242aa0500000000000000000000000000000000000000000000000000000242"
+}

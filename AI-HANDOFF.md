@@ -5772,3 +5772,23 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。
 
 
+
+## 2026-09-19 14:35 GMT+8 — cursor@host — ACI-0242 K1 实施完成（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 14:35 GMT+8；**AWAITING_VALIDATION**。隔离 `C:/Temp/clinic-aci0242-k1` 分支 `candidate/aci-0242-k1`。实施提交 `c96fc2709b33ed48ba12b8854ff4d29816af544a`（父提交 R1 `ecf5bb37c9e7066c233bc99df8dd9f9b188f70d8`）。共享脏树不是候选 SHA。领域/路由 **`TESTED`**；隔离真库许可路径+撤回 **`INTEGRATION-VERIFIED`**。实际发布清单 **`BLOCKED`**。未合入、未 push、未部署。不得签发 VR-024201。
+- 任务目标：31 计划 K1：首批真实许可西药知识（WP-2.1/2.3）。所有者确认 Plan 时未附许可包。
+- 完成结果：
+  1. `FIRST_PARTY_LICENSED` 许可入口 + 空 allowlist；缺包 `KNOWLEDGE_LICENSE_PACK_REQUIRED`。
+  2. 合成/官方身份不得走许可入口。
+  3. `POST /v1/knowledge/releases/:releaseId/revoke`；导入者不得撤回第三方批次。
+  4. 加法迁移 0061 审计 CHECK `KNOWLEDGE_RELEASE_REVOKE_FAILED`。
+  5. 检索/候选排除 REVOKED。发布清单工件空表 + BLOCKED。
+  6. 西药 ingest 原键重放仍 BLOCKED。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0242.json`。
+- 实际检查：许可导入/审核/检索/撤回 31 PASS；相关知识回归 50 PASS；tsc/eslint/prettier PASS；隔离 Postgres `run-aci0242-host-postgres.mjs` PASS（cleanupVerified=true）。浏览器 E2E `NOT_TESTED`。
+- 数据归属/权限/审计/临床安全影响：知识仍属 Knowledge Engine，不是第二套病历。不自动签方/发药。许可与医师内容审核仍为人类门禁。第 13.4 节仍冻结。探针批次不得当作已发布许可知识。
+- 阻塞或剩余风险：无许可包；无医师内容审核；AP-023901/AP-024001/AP-024101 仍待；§11.4 Evidence 哈希完整性 BLOCKED。
+- 下一步明确动作：释放共享在岗锁回 `FREE`；移交 `antigravity@host` 对隔离 HEAD exact SHA 出具 VR-024201。未经另授不 merge/push/deploy。不要 `/loop` 连到 E1。
+- 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。
+

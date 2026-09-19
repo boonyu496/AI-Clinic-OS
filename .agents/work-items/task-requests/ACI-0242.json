@@ -1,0 +1,194 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0242a001-1909-4a42-a242-190914080000",
+  "work_item_id": "ACI-0242",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "0242a001-1909-4a42-a242-190914080001",
+  "causation_id": "0242a001-1909-4a42-a242-190914080002",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0242-owner-execution-authorization.json",
+        "integrity_sha256": "0242aa0100000000000000000000000000000000000000000000000000000242",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者要求按 31 计划领取 K1：先建受控工单再 Plan。授权首批真实许可西药知识走既有 WP-2.1/2.3。禁止 794 种承诺、无授权全文、实施者预选剂量或自审。不合入、不 push、不 deploy。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0242aa0100000000000000000000000000000000000000000000000000000242"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0242-owner-execution-authorization.json",
+      "integrity_sha256": "0242aa0100000000000000000000000000000000000000000000000000000242",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+      "integrity_sha256": "f47f0b3a2faa576bf1b53f70d68d24244c35d96621ac5037ec1095bf407a779a",
+      "classification": "NO_PATIENT_DATA",
+      "note": "第 10 节 K1 / Phase 1 / 第 9.2 / 第 13.5。许可与医师内容审核分开。第 13.4 缺事实默认 PASS 仍冻结。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+      "integrity_sha256": "0242aa0200000000000000000000000000000000000000000000000000000242",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/06-KNOWLEDGE-ARCHITECTURE.md",
+      "integrity_sha256": "0242aa0400000000000000000000000000000000000000000000000000000242",
+      "classification": "NO_PATIENT_DATA",
+      "note": "WP-2.1 导入固定 DRAFT+STAGED；WP-2.3 诊所医师审核后再显式发布为 ACTIVE+APPROVED。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/adr/ADR-038-OFFICIAL-NEDL-IDENTITY-INGEST.md",
+      "integrity_sha256": "0242aa0500000000000000000000000000000000000000000000000000000242",
+      "classification": "NO_PATIENT_DATA",
+      "note": "官方基药身份是 DRAFT-only 软件切片，不是说明书正文，不是 794 种已填充，不能关闭 K1。"
+    },
+    {
+      "kind": "validation_report",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0241-independent-review-ecf5bb3.json",
+      "integrity_sha256": "e5da261a3866e1fc9e534f93b6c54c4b8caf191b15258dcd9a4fe5d01d76e249",
+      "classification": "NO_PATIENT_DATA",
+      "note": "R1 VR-024101 PASS / VALIDATED_CANDIDATE；K1 叠该 exact SHA，不是 merge。待 AP-024101。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0242-LICENSE-PACK",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "license_pack",
+          "source_version_hash",
+          "owner_selected_drug_list"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0242-PHYSICIAN-CONTENT-REVIEW",
+        "when": "BEFORE_ACTIVE_PUBLISH",
+        "approver_role": "PHYSICIAN",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "physician_review_actor",
+          "review_decision_audit",
+          "explicit_publish_action"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0242-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test",
+          "publish_list",
+          "withdrawal_drill"
+        ]
+      }
+    ]
+  },
+  "objective": "按 31 计划第 10 节 K1 / WP-2.1、2.3 与 Phase 1 / 第 9.2：在隔离工作树叠 R1 exact SHA `ecf5bb37c9e7066c233bc99df8dd9f9b188f70d8` 上，为首批真实许可西药知识登记来源/许可/版本/内容哈希，走既有导入→诊所医师审核→诊所范围发布，并做撤回演练。导入保持 DRAFT/STAGED；导入者不得自审；无许可或无医师审核不得 ACTIVE+APPROVED。所有者与目标医师选定小批量西药清单；Plan 与实施者不得预选临床剂量。复用 `knowledge_reference_*` 与既有审核/发布端点。",
+  "non_goals": [
+    "不重复实现 ACI-0231～0241",
+    "不改写 clinic.p0.core v1，不启用未会签中药/跨药种包",
+    "不承诺 794 种 NEDL 已填充，不把第 13.5 节 Top 30 当已授权全文",
+    "不抓取 NMPA/药典/说明书无授权全文",
+    "不由 AI 实施者充当医师内容审核人或编造剂量",
+    "不把合成夹具或官方身份 DRAFT 标成已许可 ACTIVE 知识",
+    "不实施 E1、生产 LLM 提出器",
+    "不把第 13.4 节「无记录也可 PASS」当作可执行政策",
+    "不连接生产/真实患者/真实 Provider，不 merge/push/deploy，不自我最终验收",
+    "不签署 AP-023901、AP-024001 或 AP-024101"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/08-EVIDENCE-POLICY.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+    ".cursor/rules/medication-recommendation-execution.mdc",
+    "services/integration/src/domain/**",
+    "services/integration/src/routes/**",
+    "services/integration/src/database/**",
+    "services/integration/src/testing/**",
+    "services/integration/migrations/**",
+    "tools/knowledge-ingestion/**",
+    "scripts/migration-lab/**"
+  ],
+  "forbidden_actions": [
+    "禁止无许可包或无医师审核证据将知识标为 ACTIVE+APPROVED",
+    "禁止导入者审核或发布自己导入的批次",
+    "禁止复制无授权全文、放宽合成入口、或把官方身份 DRAFT 当说明书正文",
+    "禁止实施者编造药品清单或临床剂量",
+    "禁止新建第二套知识审核状态机或平行知识库",
+    "禁止实施者自签、merge、push、deploy 或使用真实患者数据"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+      "integrity_sha256": "f47f0b3a2faa576bf1b53f70d68d24244c35d96621ac5037ec1095bf407a779a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/06-KNOWLEDGE-ARCHITECTURE.md",
+      "integrity_sha256": "0242aa0400000000000000000000000000000000000000000000000000000242",
+      "classification": "NO_PATIENT_DATA",
+      "note": "既有 WP-2.1 合成/官方身份入口与 WP-2.3 审核发布。K1 不得放宽合成门禁。"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://tools/knowledge-ingestion/fixtures/wp21-official-import-allowlist.json",
+      "integrity_sha256": "0242aa0600000000000000000000000000000000000000000000000000000242",
+      "classification": "NO_PATIENT_DATA",
+      "note": "官方身份允许名单不是许可说明书正文，不能单独关闭 K1。"
+    }
+  ],
+  "expected_outputs": [
+    "所有者选定的首批西药实际发布清单：来源、许可、版本、状态、内容哈希",
+    "许可包登记（URL/版本/许可种类/允许用途/内容哈希）；缺包失败关闭",
+    "隔离真库 DRAFT/STAGED 导入；导入者≠审核者；诊所医师审核后再显式发布",
+    "至少一次撤回/下架演练证据",
+    "复用既有 knowledge_reference_* 与审核/发布端点的证明，无第二套审核系统",
+    "非实施者独立复核后的所有者验收门禁"
+  ],
+  "acceptance_criteria": [
+    "存在所有者选定的小批量西药实际发布清单，含来源、许可种类、版本、状态与内容哈希",
+    "导入固定 DRAFT+STAGED；第三方导入者不得自审；护士/管理员不得审核",
+    "诊所医师审核与第二次显式发布后才可为诊所范围 ACTIVE+APPROVED；缺任一证据失败关闭",
+    "至少一次撤回/下架演练，ACTIVE 行不得继续进入检索/候选",
+    "复用既有 knowledge_reference_* 与审核/发布端点，不新建第二套审核系统",
+    "隔离叠 R1 SHA 的真库路径；共享脏树不是候选 SHA；合成夹具成功不能关闭本门",
+    "不承诺 794 种；浏览器未跑则 NOT TESTED；不是 PRODUCTION-READY"
+  ],
+  "fallback": "若所有者未提供许可包与选定药品清单、或没有可分离的医师审核主体，对应路径保持 DRAFT/STAGED 或 BLOCKED，不得为了变绿而复制无授权全文、放宽合成入口、或由实施者自审自发布。手工开方不得被知识导入失败阻断。",
+  "integrity_sha256": "0242aa0300000000000000000000000000000000000000000000000000000242"
+}
