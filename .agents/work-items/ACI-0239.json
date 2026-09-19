@@ -1,0 +1,63 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0239",
+  "title": "V1 0059 真库与合成说明书纵向验证",
+  "construction_phase": "TESTING",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "按 31 计划第 10 节 V1，在隔离环境验证 ACI-0238 已验收切片：临时物理 PostgreSQL 完整迁移链含 0059；合成说明书导入→审核→发布→L4 候选→处方草稿及拒绝路径。优先取证，不重写已有审核/推荐系统；S1/R1 缺口记 BLOCKED。",
+  "non_goals": [
+    "不重复实现 ACI-0231～0238",
+    "不改写 clinic.p0.core v1，不启用未会签中药/跨药种包",
+    "不在本工单实现剩余患者事实、整方重评或生产级 run/audit 持久回执",
+    "不导入真实许可说明书，不把合成夹具写成 K1 已发布",
+    "不连接生产/真实患者/真实 Provider，不 merge/push/deploy，不自我最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+    "CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+    "services/integration/src/database/**",
+    "services/integration/src/testing/**",
+    "services/integration/migrations/**",
+    "scripts/migration-lab/**",
+    "testing/**"
+  ],
+  "forbidden_actions": [
+    "禁止连接生产或非隔离数据库，禁止验证结束后保留容器/卷/测试凭据",
+    "禁止为通过 V1 而重写推荐/安全引擎或放宽 BLOCKED/ABSTAIN",
+    "禁止实施者自我最终验收、merge、push、deploy 或使用真实患者数据"
+  ],
+  "acceptance_criteria": [
+    "隔离物理 Postgres 空库迁移链含 0059，租户/诊所/release 约束可复核",
+    "合成导入→医师审核→发布→候选→草稿至少一条正向路径，并覆盖未审核与越权拒绝",
+    "审核/审计同事务失败关闭在真库证明，或明确 BLOCKED/NOT TESTED",
+    "S1/R1 缺口只登记不修复；证据上限按实跑命令，未跑浏览器则 NOT TESTED，不是 PRODUCTION-READY"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0239-owner-execution-authorization.json",
+    "integrity_sha256": "ff47eb3b4e34cc4f0f17d358d5aa52a9c2999c85f4c9b950f976f08ffc756c44"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0239.json",
+    "integrity_sha256": "08981af0c7fcfabded5fe853f78b7bc59895704945cbdf2f1e03e2b8da64e9c7"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0239.json",
+    "integrity_sha256": "69492d78879cd5ec7d89dd8d2b1e44aaa6c48fae69ad9bc4eb5d535d1c0df139"
+  },
+  "integrity_sha256": "66ced2bc1e4b80396f0451bd2791c8f811d547b72ec8a9c3af121b98c7300105"
+}

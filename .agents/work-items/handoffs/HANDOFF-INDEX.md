@@ -39,6 +39,7 @@
 | ACI-0236 | ACCEPTED            | VR-023602 PASS（antigravity@host）；官方基药身份 DRAFT 导入；所有者最终验收 AP-023601 并合入 main；真库 0058 UNVERIFIED |
 | ACI-0237 | ACCEPTED            | VR-023702 PASS（cursor@host）；代码 SHA b5546d65；P1-A 患者当前在用药安全事实快照；所有者最终验收 AP-023701 并授权合入 main；真库/浏览器 E2E UNVERIFIED |
 | ACI-0238 | IN_PROGRESS         | antigravity@host 实施中；P1-B 西药说明书结构化解析与审核发布；方案 A；隔离候选分支 candidate/aci-0238-drug-instruction-review |
+| ACI-0239 | AWAITING_VALIDATION | R2 返修：同一隔离 Postgres HTTP 导入→审核→发布→草稿；跨诊所 APPROVED+ACTIVE；清理 fail-closed；R1 BLOCKED；E2E NOT_TESTED；待 antigravity@host exact-SHA 复核 |
 | ACI-0235 | ACCEPTED            | VR-023503 PASS（antigravity@host）；WP-4.2 诊所自有方剂录入软件切片；所有者最终验收 AP-023501 并授权合入 main；真库交错 UNVERIFIED |
 | ACI-0234 | ACCEPTED            | antigravity@host 独立复核 VR-023403 PASS；项目所有者授权 AP-023401；代码 SHA `69226503c95d5105af29221ea7431f531f8bad78` 已合入 main；真实 Postgres 交错 UNVERIFIED；不是 WP-4.2，不是 PRODUCTION-READY |
 

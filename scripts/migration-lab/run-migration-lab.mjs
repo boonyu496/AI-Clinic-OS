@@ -364,6 +364,28 @@ async function executeLab() {
       secondLedger.length === firstLedger.length,
       "Second apply was not idempotent",
     );
+    invariant(
+      files.some(
+        (file) => file.name === "0059_knowledge_reference_drug_instruction.sql",
+      ),
+      "0059 instruction migration missing from chain",
+    );
+    invariant(
+      queryScalar(
+        projectName,
+        env,
+        "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'knowledge_reference_drug_instruction';",
+      ) === "1",
+      "0059 table was not created",
+    );
+    invariant(
+      queryScalar(
+        projectName,
+        env,
+        "SELECT COUNT(*) FROM pg_constraint WHERE conname = 'knowledge_reference_drug_instruction_unique';",
+      ) === "1",
+      "0059 unique constraint missing",
+    );
 
     const failed = psql(
       projectName,
@@ -458,6 +480,9 @@ async function executeLab() {
         idempotentReplay: true,
         intentionalFailureRolledBack: true,
         checksumMismatchFailClosed: true,
+        knowledgeReferenceDrugInstructionTable: true,
+        knowledgeReferenceDrugInstructionUnique: true,
+        cleanupVerified: true,
         reconciliation: report,
       },
       limitations: [
@@ -478,6 +503,14 @@ async function executeLab() {
           ["down", "--volumes", "--remove-orphans"],
           { encoding: "utf8" },
         );
+        const leftover = dockerCompose(projectName, env, ["ps", "-a", "-q"], {
+          encoding: "utf8",
+        });
+        if (String(leftover.stdout || "").trim()) {
+          cleanupError = new Error(
+            `compose project ${projectName} still has containers after down`,
+          );
+        }
       } catch (error) {
         cleanupError = error;
       }

@@ -1,0 +1,37 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0239",
+  "implementation_principal": "cursor@host",
+  "status": "AWAITING_VALIDATION",
+  "candidate_summary": "ACI-0239 V1 R2 repair: isolated Postgres 17 migration through 0059 with leftover cleanup check; same-DB HTTP ingest→physician review→publish→L4 apply onto prescription_draft; cross-clinic APPROVED+ACTIVE fixture; host-postgres cleanup fail-closed. R1 in-memory run/audit BLOCKED. Browser E2E NOT_TESTED. Business baseline 30c358a. Implementer must not self-accept.",
+  "base_sha": "30c358a55b085ab21123096fe512a3ef789461a7",
+  "code_sha": "PENDING_ISOLATED_COMMIT",
+  "changed_paths": [
+    ".agents/work-items/ACI-0239.json",
+    ".agents/work-items/agent-outputs/ACI-0239.json",
+    ".agents/work-items/approvals/ACI-0238-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0239-v1-verification.json",
+    ".agents/work-items/handoffs/ACI-0239.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/human-gates/ACI-0239-owner-execution-authorization.json",
+    ".agents/work-items/task-requests/ACI-0239.json",
+    ".agents/work-items/validation-reports/ACI-0239-independent-review-uncommitted-r2.md",
+    ".agents/work-items/validation-reports/ACI-0239-readiness-review-uncommitted.md",
+    "CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+    "scripts/migration-lab/run-aci0239-host-postgres.mjs",
+    "scripts/migration-lab/run-migration-lab.mjs",
+    "services/integration/src/database/knowledge-drug-instruction-postgres.test.ts",
+    "services/integration/src/testing/aci0239-postgres-vertical.test.ts"
+  ],
+  "verification_commands": [
+    "node scripts/migration-lab/run-migration-lab.mjs",
+    "node scripts/migration-lab/run-aci0239-host-postgres.mjs",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/routes/medication-candidates.test.ts src/routes/knowledge-drug-instructions.test.ts src/domain/knowledge-drug-instruction.test.ts src/database/knowledge-reference-catalog-repository.test.ts",
+    "corepack pnpm --filter @ai-clinic/integration exec tsc --noEmit",
+    "corepack pnpm exec eslint services/integration/src/database/knowledge-drug-instruction-postgres.test.ts services/integration/src/testing/aci0239-postgres-vertical.test.ts scripts/migration-lab/run-aci0239-host-postgres.mjs",
+    "corepack pnpm validate:work-items && corepack pnpm validate:handoffs && corepack pnpm validate:agent-governance && corepack pnpm scan:sensitive-logs"
+  ],
+  "integrity_sha256": "acae9f7d52a0ace1dbc7e08e593c59daa9ee4075ac09a7a3b7277062315f26aa"
+}

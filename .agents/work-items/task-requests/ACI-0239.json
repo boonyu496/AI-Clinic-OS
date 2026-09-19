@@ -1,0 +1,134 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0239a001-1909-4a39-a239-190908380000",
+  "work_item_id": "ACI-0239",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "correlation_id": "0239a001-1909-4a39-a239-190908380001",
+  "causation_id": "0239a001-1909-4a39-a239-190908380002",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0239-owner-execution-authorization.json",
+        "integrity_sha256": "ff47eb3b4e34cc4f0f17d358d5aa52a9c2999c85f4c9b950f976f08ffc756c44",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者要求按 31 计划领取 V1：先建受控工单再 Plan。授权隔离物理 PostgreSQL 0059 与合成说明书纵向验证，不是真实知识发布，不合入、不 push、不 deploy。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0239aa0100000000000000000000000000000000000000000000000000000239"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0239-owner-execution-authorization.json",
+      "integrity_sha256": "ff47eb3b4e34cc4f0f17d358d5aa52a9c2999c85f4c9b950f976f08ffc756c44",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+      "integrity_sha256": "f47f0b3a2faa576bf1b53f70d68d24244c35d96621ac5037ec1095bf407a779a",
+      "classification": "NO_PATIENT_DATA",
+      "note": "第 10 节 V1：0059 真库与合成纵向验证；发现 S1/R1 缺口记 BLOCKED，不在 V1 内修完。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+      "integrity_sha256": "9d63eea2b6329f96017c7f9c7ec3a80ff9d1103bf36b342985e5f892460bbcea",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0238-owner-final-acceptance.json",
+      "integrity_sha256": "f1204efde406a5c5a5e12ec7708807c86bb144f6d8be7e07687c7ca40e492523",
+      "classification": "NO_PATIENT_DATA",
+      "note": "G0 / AP-023801 软件验收已完成；V1 验证其 0059 与合成纵向，不重复实现 ACI-0238。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0239-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "在隔离环境对 ACI-0238 已验收软件切片做 31 计划 V1 验证：临时物理 PostgreSQL 完整迁移链含 0059；合成说明书导入→医师审核→发布→L4 候选→处方草稿及拒绝路径；记录 PASS/FAIL/BLOCKED/NOT TESTED。优先验证已有实现，不重写审核系统，不补 S1/R1 产品能力。",
+  "non_goals": [
+    "不重复实现 ACI-0231～0238 已验收软件范围",
+    "不改写已会签 clinic.p0.core v1，不启用未会签中药或跨药种规则包",
+    "不在 V1 内实现剩余患者事实、完整处方重评或生产级持久回执（S1/R1）",
+    "不导入真实许可说明书正文，不把合成夹具标为 K1 已发布",
+    "不连接生产、共享开发库、真实患者、真实 Medplum/ERP/Provider",
+    "不 merge、push、deploy，不由实施者最终验收，不宣称 INTEGRATION-VERIFIED 以外未证明的等级"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+    "CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+    "services/integration/src/database/**",
+    "services/integration/src/testing/**",
+    "services/integration/migrations/**",
+    "scripts/migration-lab/**",
+    "testing/**"
+  ],
+  "forbidden_actions": [
+    "禁止连接生产或非隔离数据库，禁止保留验证容器、卷或测试凭据",
+    "禁止重写 medication-candidates、Safety Engine 或 clinic.p0.core v1 以“修完”S1/R1",
+    "禁止把缺适用事实当成 PASS，禁止自动签方、收费、发药",
+    "禁止实施者自签、merge、push、deploy 或使用真实患者数据"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+      "integrity_sha256": "f47f0b3a2faa576bf1b53f70d68d24244c35d96621ac5037ec1095bf407a779a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/migrations/0059_knowledge_reference_drug_instruction.sql",
+      "integrity_sha256": "42667ff9b09168fa64aa2d427221a2adcd80815e8334d24a26a83cc72076213d",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "隔离物理 PostgreSQL 迁移链含 0059 的 PASS/FAIL/BLOCKED 报告",
+    "合成导入→审核→发布→候选→草稿及拒绝路径证据",
+    "S1/R1 缺口 BLOCKED 登记而非在本工单修复",
+    "非实施者独立复核后的所有者验收门禁"
+  ],
+  "acceptance_criteria": [
+    "空库完整迁移链应用到 0059；knowledge_reference_drug_instruction 约束与租户/诊所/release 隔离可在物理 Postgres 复核",
+    "合成说明书导入保持 DRAFT；仅 DOCTOR+PHYSICIAN 可审核；ACTIVE 批次不可追加",
+    "审核与审计同事务失败关闭可在真库证明，或明确标 BLOCKED/NOT TESTED 并给出原因",
+    "已审核 ACTIVE 知识可进入 L4 候选；未审核/跨诊所/无诊断/BLOCKED 不可 apply 到草稿",
+    "正向合成纵向至少一条导入→审核→发布→候选→草稿；失败路径至少覆盖未审核与越权",
+    "发现持久回执或剩余事实缺口记 BLOCKED，不在本工单扩大实现",
+    "证据按实际命令分级；浏览器 E2E 未跑则 NOT TESTED；不是 PRODUCTION-READY"
+  ],
+  "fallback": "验证失败或环境不可用时停止对共享/生产库的任何写入，保留手工开方路径，工单记 BLOCKED 或 NOT TESTED，不把 mock 绿写成真库通过。",
+  "integrity_sha256": "2996d27bfae74cffd41bdb40933b6b45f65a0739ad7645b27f06525ac958b182"
+}

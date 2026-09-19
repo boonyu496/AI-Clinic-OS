@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0239",
+  "classification": "SYNTHETIC_NO_PATIENT_DATA",
+  "production_ready": false,
+  "business_baseline_sha": "30c358a55b085ab21123096fe512a3ef789461a7",
+  "isolated_worktree": "C:/Temp/clinic-aci0239-v1",
+  "isolated_branch": "candidate/aci-0239-v1-verification",
+  "candidate_commit": "PENDING_ISOLATED_COMMIT",
+  "parent_sha": "30c358a55b085ab21123096fe512a3ef789461a7",
+  "executed_at": "2026-09-19T02:19:09Z",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "repair_of": "ACI-0239-independent-review-uncommitted-r2",
+  "results": [
+    {
+      "id": "migration-lab-0059",
+      "command": "node scripts/migration-lab/run-migration-lab.mjs",
+      "status": "PASS",
+      "evidence_level": "INTEGRATION-VERIFIED",
+      "notes": "Isolated ephemeral postgres:17-alpine only. 54 migrations applied twice; 0059 table and unique constraint present; compose down leftover check empty; cleanupVerified true. Not production Postgres."
+    },
+    {
+      "id": "instruction-and-vertical-postgres",
+      "command": "node scripts/migration-lab/run-aci0239-host-postgres.mjs",
+      "status": "PASS",
+      "evidence_level": "INTEGRATION-VERIFIED",
+      "notes": "Same isolated host-mapped Postgres: instruction DRAFT/APPROVED/ACTIVE/cross-clinic APPROVED+ACTIVE isolation/audit rollback; HTTP ingest→physician review→release publish→L4 generate→apply onto prescription_draft; unpublished NOT_ESTABLISHED 409; nurse review 403. cleanupVerified true; docker inspect of lab container returns no such object."
+    },
+    {
+      "id": "candidate-draft-mock",
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run src/routes/medication-candidates.test.ts src/routes/knowledge-drug-instructions.test.ts src/domain/knowledge-drug-instruction.test.ts src/database/knowledge-reference-catalog-repository.test.ts",
+      "status": "PASS",
+      "evidence_level": "TESTED",
+      "notes": "4 files, 47 tests. Regression only. Not a substitute for the isolated Postgres vertical."
+    },
+    {
+      "id": "typecheck",
+      "command": "corepack pnpm --filter @ai-clinic/integration exec tsc --noEmit",
+      "status": "PASS",
+      "evidence_level": "STATIC"
+    },
+    {
+      "id": "lint-slice",
+      "command": "corepack pnpm exec eslint services/integration/src/database/knowledge-drug-instruction-postgres.test.ts services/integration/src/testing/aci0239-postgres-vertical.test.ts scripts/migration-lab/run-aci0239-host-postgres.mjs",
+      "status": "PASS",
+      "evidence_level": "STATIC"
+    },
+    {
+      "id": "candidate-run-audit-persistence",
+      "command": "static inspection services/integration/src/server.ts plus restarted InMemoryMedicationCandidateRunRepository in aci0239-postgres-vertical.test.ts",
+      "status": "BLOCKED",
+      "evidence_level": "STATIC",
+      "gap": "R1",
+      "notes": "Production wiring still uses in-memory run/audit repositories. Vertical test proves apply after a fresh in-memory run store returns 404 MEDICATION_CANDIDATE_NOT_FOUND. Restart recovery is not INTEGRATION-VERIFIED."
+    },
+    {
+      "id": "browser-e2e",
+      "command": "not run",
+      "status": "NOT_TESTED",
+      "evidence_level": "NONE",
+      "notes": "ACI-0239 allowed_paths exclude apps/doctor-web. No E2E-VERIFIED claim."
+    }
+  ],
+  "limitations": [
+    "No real patient, Medplum, ERPNext, or production database.",
+    "Synthetic fixtures only; not K1 licensed knowledge publication.",
+    "ERP drug catalog in the vertical remains a test double; knowledge instruction and prescription_draft are physical Postgres.",
+    "Not PRODUCTION-READY."
+  ]
+}

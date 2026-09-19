@@ -1,0 +1,23 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "AP-023801",
+  "work_item_id": "ACI-0238",
+  "task_request_id": "TR-0238",
+  "validation_report_id": "VR-023802",
+  "approver_principal": "project_owner@ai-clinic-os",
+  "approval_timestamp": "2026-09-19T01:18:44.7559675+08:00",
+  "decision": "ACCEPTED",
+  "approved_candidate_sha": "30c358a55b085ab21123096fe512a3ef789461a7",
+  "recorded_by": "codex@host",
+  "authorization_scope": "SOFTWARE_FINAL_ACCEPTANCE_ONLY",
+  "excluded_authorizations": [
+    "MERGE",
+    "PUSH",
+    "DEPLOY",
+    "PRODUCTION_ENABLEMENT",
+    "REAL_PATIENT_DATA",
+    "REAL_PROVIDER",
+    "REAL_KNOWLEDGE_CONTENT_PUBLICATION"
+  ],
+  "notes": "仓库所有者在当前会话明确要求执行第 1 步：签发 AP-023801 最终验收，接受已通过 VR-023802 独立复核的 ACI-0238 业务代码 SHA 30c358a。codex@host 仅代为记录所有者决定，不是 AI 自我最终验收。接受范围为西药说明书结构化解析、审核与 L4 绑定的软件切片；证据上限 TESTED（mock/simulation），0059 物理 PostgreSQL、浏览器 E2E 与真实许可知识填充未验证。本次没有授权 merge/push/deploy、生产启用、真实患者/Provider 或实际知识内容审核发布。"
+}
