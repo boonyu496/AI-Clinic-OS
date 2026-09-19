@@ -6,7 +6,7 @@
   "business_baseline_sha": "0acaaec3abe4e0ecd33aef0f71b1776245e0103b",
   "isolated_worktree": "C:/Temp/clinic-aci0240-s1",
   "isolated_branch": "candidate/aci-0240-s1",
-  "candidate_commit": "PENDING_STAMP",
+  "candidate_commit": "c6cb9844d35fa804266acfb41b82147e812910a5",
   "parent_sha": "53e262fcc3aae1cf4a5e3fc36001c106c4f333ae",
   "executed_at": "2026-09-19T03:56:00Z",
   "implementation_principal": "cursor@host",
