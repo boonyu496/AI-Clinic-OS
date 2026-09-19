@@ -1,0 +1,170 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0245a001-1909-4a45-a245-190918200000",
+  "work_item_id": "ACI-0245",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "0245a001-1909-4a45-a245-190918200001",
+  "causation_id": "0245a001-1909-4a45-a245-190918200002",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0245-owner-execution-authorization.json",
+        "integrity_sha256": "0245aa0100000000000000000000000000000000000000000000000000000245",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者要求按 31 计划领取 X1：先建受控工单再 Plan。授权跨药种成分级混合检查。独立复核必须非 cursor@host，实施者不得指定具体审查 AI。禁止改写西药会签包、代医生会签、编造相互作用表、把未会签 cross-check 标生产通过、自动签方。不合入、不 push、不 deploy。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0245aa0100000000000000000000000000000000000000000000000000000245"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0245-owner-execution-authorization.json",
+      "integrity_sha256": "0245aa0100000000000000000000000000000000000000000000000000000245",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+      "integrity_sha256": "f47f0b3a2faa576bf1b53f70d68d24244c35d96621ac5037ec1095bf407a779a",
+      "classification": "NO_PATIENT_DATA",
+      "note": "第 10 节 X1：跨药种规则 / WP-3.2、4.1。前置为范围/规则治理决策。可验收：现有用药 + 草稿 + 候选中的成分级混合检查；未完成整体弃答。第 11.3 节要求检查实际用药组合及复方成分，不能仅检查候选 kind。第 13.4 缺事实默认 PASS 仍冻结。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+      "integrity_sha256": "0245aa0200000000000000000000000000000000000000000000000000000245",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
+      "integrity_sha256": "0244aa0400000000000000000000000000000000000000000000000000000244",
+      "classification": "NO_PATIENT_DATA",
+      "note": "中西药并用且无 clinic.p0.cross-check 时必须弃答。跨药种包未会签不得当作生产钉扎。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/adr/ADR-036-CLINIC-MEDICAL-PROFILE.md",
+      "integrity_sha256": "0245aa0410000000000000000000000000000000000000000000000000000245",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0234 / WP-4.1 / ADR-036 诊所医学类型已 ACCEPTED；当时明确不授权 clinic.p0.cross-check。本单补跨药种检查路径，不重做医学配置切片。"
+    },
+    {
+      "kind": "validation_report",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0244-independent-review-09734bd.json",
+      "integrity_sha256": "1961303c231a62bfd6cc5dfd113b767f5b68b1254b369dd47541568605010bd4",
+      "classification": "NO_PATIENT_DATA",
+      "note": "T1 VR-024401 PASS / VALIDATED_CANDIDATE；拟叠隔离 exact SHA 09734bd。叠 SHA 不是 merge。待 AP-024401。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0245-PHYSICIAN-CROSS-CHECK-COSIGN",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "clinic_doctor_cosign_record",
+          "cross_check_rule_pack_hash",
+          "mixed_formulary_closed_without_cosign"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0245-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "ingredient_level_mixed_tests",
+          "western_pack_unchanged"
+        ]
+      }
+    ]
+  },
+  "objective": "按 31 计划第 10 节 X1 / WP-3.2、WP-4.1：在隔离工作树叠 T1 VALIDATED_CANDIDATE exact SHA `09734bd6ad822f30d0a04888562ae956641f36ac` 上，交付跨药种成分级混合检查（现有活动用药 + 草稿全部行/方剂逐味 + 本次候选）。未会签 clinic.p0.cross-check 不得生产钉扎。缺覆盖则整体弃答。独立复核由非 cursor@host 的其他 AI 执行，实施者不得指定具体审查人。",
+  "non_goals": [
+    "不重复实现 ACI-0231～0244",
+    "不改写 clinic.p0.core v1，不把未会签 tcm-core 或 cross-check 标生产钉扎",
+    "不由软件或实施者代诊所医生会签",
+    "不编造中西药相互作用表或未核验来源条目",
+    "不实施 P1、生产 LLM 提出器",
+    "不连接生产/真实患者/真实 Provider，不 merge/push/deploy，不自我最终验收",
+    "不签署 AP-023901、AP-024001、AP-024101、AP-024201、AP-024301 或 AP-024401"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+    ".cursor/rules/medication-recommendation-execution.mdc",
+    "services/integration/src/domain/**",
+    "services/integration/src/adapters/safety/**",
+    "services/integration/src/routes/**",
+    "services/integration/src/testing/**",
+    "apps/doctor-web/**",
+    "testing/**",
+    "scripts/migration-lab/**"
+  ],
+  "forbidden_actions": [
+    "禁止改写已会签 clinic.p0.core v1",
+    "禁止把未会签中药包或跨药种包 overall PASS 提升为 L4 安全通过",
+    "禁止实施者或软件代诊所医生会签",
+    "禁止在缺覆盖时把中西药混合写成整体安全通过",
+    "禁止候选 apply 自动签方、收费、发药或扣库存",
+    "禁止缺适用患者事实时默认 PASS",
+    "禁止实施者自签、指定具体审查 AI、merge、push、deploy 或使用真实患者数据"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+      "integrity_sha256": "f47f0b3a2faa576bf1b53f70d68d24244c35d96621ac5037ec1095bf407a779a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/07-AI-CLINICAL-SAFETY.md",
+      "integrity_sha256": "0245aa0420000000000000000000000000000000000000000000000000000245",
+      "classification": "NO_PATIENT_DATA",
+      "note": "中西药并用且无 clinic.p0.cross-check 时必须弃答。"
+    }
+  ],
+  "expected_outputs": [
+    "成分级混合检查证据：现有用药 + 草稿 + 候选，不以候选 kind 代替实际组合",
+    "跨药种会签仍为人类门禁的记录或明确 BLOCKED；无会签或未覆盖则整体弃答",
+    "西药 clinic.p0.core v1 正文与钉扎未改；未会签 tcm-core 未钉扎",
+    "未完成时混合路径仍结构化整体弃答",
+    "非 cursor@host 独立复核后的所有者验收门禁"
+  ],
+  "acceptance_criteria": [
+    "跨药种判断检查现有活动用药 + 草稿全部行/方剂逐味成分 + 本次候选的实际组合，不能只看返回候选列表的 kind",
+    "clinic.p0.cross-check 会签仍为诊所医生人类门禁；无会签或规则未覆盖则混合路径整体弃答，不得 l4SafetyPassed",
+    "不原地改写 clinic.p0.core v1；不把未会签 tcm-core 标生产钉扎",
+    "未完成或无法展开成分时保持结构化整体弃答；本单不交付 P1",
+    "隔离叠 T1 VALIDATED SHA；共享脏树不是候选 SHA；浏览器未跑则 NOT TESTED；不是 PRODUCTION-READY"
+  ],
+  "fallback": "若诊所医生会签记录、许可来源、成分展开或隔离环境无法建立所需证据，对应路径记 BLOCKED 或 NOT TESTED，不得用软件代签、伪造会签哈希、编造相互作用表或把未核验来源标生产知识来凑绿。手工开方不得被推荐失败阻断。",
+  "integrity_sha256": "0245aa0300000000000000000000000000000000000000000000000000000245"
+}

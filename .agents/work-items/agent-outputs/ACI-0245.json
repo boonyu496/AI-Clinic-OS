@@ -1,0 +1,47 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0245",
+  "implementation_principal": "cursor@host",
+  "status": "AWAITING_VALIDATION",
+  "candidate_summary": "ACI-0245 X1 ingredient-level mixed-formulary checks stacked on T1 VALIDATED 09734bd. Per-candidate mix uses FHIR active MedicationRequest, Encounter prescription draft lines, and that candidate's expanded ingredients. Mixed proposal menus no longer empty the run. Unsigned clinic.p0.cross-check has empty pairwiseRules and cannot be production-pinned. INTEGRATED may list the unsigned unpinned pack; signed/pinned remains unauthorized. Unexpanded patents and missing coverage abstain; l4SafetyPassed stays false. Apply remains draft-only. Western clinic.p0.core v1 hash unchanged. Implementer must not self-accept, name a reviewer AI, or issue VR-024501.",
+  "base_sha": "09734bd6ad822f30d0a04888562ae956641f36ac",
+  "code_sha": "37a265461caae431c44d215d765fecf6c0da1a29",
+  "review_scope_note": "code_sha is the implementation commit stacked on T1 VALIDATED base_sha 09734bd. Independent review MUST use isolated HEAD after the subsequent docs(governance) stamp. The stamp commit adds only governance paths listed in stamp_paths and is not a second implementation SHA. Reviewer MUST be a non-cursor@host principal; implementer MUST NOT nominate a named AI. Shared dirty HEAD is not a candidate SHA. Stacking is not merge.",
+  "changed_paths": [
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/16-TEST-STRATEGY.md",
+    "services/integration/resources/safety/clinic-p0-cross-check-v1.json",
+    "services/integration/src/adapters/safety/clinic-p0-cross-check-rule-pack.test.ts",
+    "services/integration/src/adapters/safety/clinic-p0-cross-check-rule-pack.ts",
+    "services/integration/src/domain/clinic-medical-profile.test.ts",
+    "services/integration/src/domain/clinic-medical-profile.ts",
+    "services/integration/src/domain/cross-check-rule-pack-cosign.test.ts",
+    "services/integration/src/domain/cross-check-rule-pack-cosign.ts",
+    "services/integration/src/domain/cross-formulary-catalog.ts",
+    "services/integration/src/domain/cross-formulary.test.ts",
+    "services/integration/src/domain/cross-formulary.ts",
+    "services/integration/src/domain/medication-candidates.test.ts",
+    "services/integration/src/domain/medication-candidates.ts",
+    "services/integration/src/routes/clinic-medical-profile.test.ts",
+    "services/integration/src/routes/medication-candidates.test.ts",
+    "services/integration/src/routes/medication-candidates.ts"
+  ],
+  "stamp_paths": [
+    ".agents/work-items/ACI-0245.json",
+    ".agents/work-items/agent-outputs/ACI-0245.json",
+    ".agents/work-items/handoffs/ACI-0245.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/human-gates/ACI-0245-owner-execution-authorization.json",
+    ".agents/work-items/task-requests/ACI-0245.json",
+    "AI-HANDOFF.md",
+    "CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md"
+  ],
+  "verification_commands": [
+    "node ./node_modules/vitest/vitest.mjs run src/domain/cross-formulary.test.ts src/domain/medication-candidates.test.ts src/domain/clinic-medical-profile.test.ts src/domain/cross-check-rule-pack-cosign.test.ts src/adapters/safety/clinic-p0-cross-check-rule-pack.test.ts src/routes/medication-candidates.test.ts src/routes/clinic-medical-profile.test.ts src/domain/tcm-rule-pack-cosign.test.ts src/adapters/safety/clinic-p0-core-rule-pack.test.ts",
+    "node ./node_modules/typescript/bin/tsc --noEmit",
+    "eslint and prettier on changed files",
+    "git diff --check"
+  ],
+  "integrity_sha256": "0245aa0500000000000000000000000000000000000000000000000000000245"
+}

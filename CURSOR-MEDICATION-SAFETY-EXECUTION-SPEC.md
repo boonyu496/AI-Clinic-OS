@@ -27,10 +27,11 @@
 - ACI-0241 R1 已独立复核 `VALIDATED_CANDIDATE`（exact SHA `ecf5bb37c9e7066c233bc99df8dd9f9b188f70d8`，VR-024101）；待所有者 AP-024101。persist/restart 上限 `INTEGRATION-VERIFIED`。
 - ACI-0242 K1 已独立复核 `VALIDATED_CANDIDATE`（exact SHA `d04324d9bf2a0460a6dbc39e372829ebb26f4bc7`，VR-024201）；待所有者 AP-024201。实际发布清单 `BLOCKED`。浏览器 E2E `NOT_TESTED`。
 - ACI-0243 E1 已独立复核 `VALIDATED_CANDIDATE`（exact SHA `50633f68ac1bdf383fafeee5005e2b57b9697a6a`，VR-024301）；待所有者 AP-024301。合成知识不得关闭 K1。K1 发布清单仍 `BLOCKED`。浏览器 E2E `NOT_TESTED`。
-- ACI-0244 T1 隔离返修完成，状态 `AWAITING_VALIDATION`。前次 FAIL SHA `66f8850064221f908d51a239007c15a682307e9d`。返修实施 SHA `b81dd1345ebb9697af0f36c0b15d915df04c739f` 叠该失败 stamp 与 E1 `50633f6`。会签仍 BLOCKED。交非 `cursor@host` 独立复核，不得指定具体审查 AI。不得自签 VR-024401。
+- ACI-0244 T1 已独立复核 `VALIDATED_CANDIDATE`（exact SHA `09734bd6ad822f30d0a04888562ae956641f36ac`，VR-024401）；待所有者 AP-024401。会签仍 BLOCKED。浏览器 E2E `NOT_TESTED`。
+- ACI-0245 X1 隔离实施完成，状态 `AWAITING_VALIDATION`。实施 SHA `37a265461caae431c44d215d765fecf6c0da1a29` 叠 T1 VALIDATED `09734bd`。交非 `cursor@host` 独立复核，不得指定具体审查 AI。不得自签 VR-024501。会签/覆盖未完成则混合路径弃答。
 - 未经单独授权不得 merge / push / deploy，不得标 `PRODUCTION-READY`。
 
-T1 工单：**ACI-0244**。P1 返修已交独立复核，不要另建同范围工单。不要 `/loop` 连到 X1/P1。叠 SHA 不是 merge。AP-023901 / AP-024001 / AP-024101 / AP-024201 / AP-024301 仍待所有者决定。
+X1 工单：**ACI-0245**。不要另建同范围工单。不要 `/loop` 连到 P1。叠 SHA 不是 merge。AP-023901 / AP-024001 / AP-024101 / AP-024201 / AP-024301 / AP-024401 仍待所有者决定。
 
 ## 2. 每次开工粘贴的提示词
 
@@ -42,8 +43,8 @@ T1 工单：**ACI-0244**。P1 返修已交独立复核，不要另建同范围�
 @CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md、
 @docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md 第 1/3/10 节及本工单对应节。
 
-本次只做：ACI-XXXX / 标签 K1（或你指定的下一张）。禁止扩大到下一 Phase。
-禁止：重复 ACI-0231～0238；重写 clinic.p0.core v1；把库存/价格纳入推荐；自动签方/发药；
+本次只做：ACI-XXXX / 标签 E1（或你指定的下一张）。禁止扩大到下一 Phase。
+禁止：重复 ACI-0231～0242；重写 clinic.p0.core v1；把库存/价格纳入推荐；自动签方/发药；
 把缺事实当成 PASS；merge / push / deploy；实施者自我最终验收。
 
 先 Plan Mode 列出：复用的现有模块、允许路径、测试命令、停止条件。我确认后再改代码。

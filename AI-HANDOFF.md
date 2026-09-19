@@ -5861,3 +5861,20 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 下一步明确动作：共享在岗锁回 `FREE`；移交非 `cursor@host` 的其他 AI 对隔离 HEAD exact SHA 出具 VR-024401。实施者不得点名审查人。未经另授不 merge/push/deploy。不要 `/loop` 连到 X1/P1。
 - 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。复核对象是隔离树 stamp HEAD，不是共享脏树。
 
+## 2026-09-19 18:45 GMT+8 — cursor@host — ACI-0245 X1 成分级混合检查实施完成（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 18:45 GMT+8；**AWAITING_VALIDATION**。隔离 `C:/Temp/clinic-aci0245-x1` 分支 `candidate/aci-0245-x1`。实施提交 `37a265461caae431c44d215d765fecf6c0da1a29`（父提交 T1 VALIDATED `09734bd6ad822f30d0a04888562ae956641f36ac`）。共享脏树不是候选 SHA。领域/路由 **`TESTED`**。会签人类门 **`BLOCKED`**。真库/浏览器 **`NOT_TESTED`**。未合入、未 push、未部署。不得签发 VR-024501。
+- 任务目标：31 计划 X1：跨药种成分级混合检查（WP-3.2 / WP-4.1）。
+- 完成结果：
+  1. 备选西药与中药不当同服，不再整次清空。
+  2. 路由读取本 Encounter 草稿与已确认在用药编码；方剂继续 T1 绑定展开；活动西药 + 已发布方剂、草稿饮片 + 西药候选均混合弃答。
+  3. 中成药无组成 `CROSS_FORMULARY_INGREDIENT_UNEXPANDED`。未会签 `clinic.p0.cross-check` 空 pairwise，软件不能钉扎。
+  4. INTEGRATED 只列 unsigned/unpinned；signed/pinned 拒绝。西药 `clinic.p0.core` v1 哈希不变。apply 仍草稿。`l4SafetyPassed` 仍 false。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0245.json`。
+- 实际检查：相关 9 files / 86 passed；tsc/eslint/prettier PASS；`git diff --check` PASS。真库 `NOT_TESTED`。浏览器 E2E `NOT_TESTED`。
+- 数据归属/权限/审计/临床安全影响：知识仍属 Knowledge Engine。不改写已会签西药包。正式签方仍为医生显式动作。跨药种会签仍为诊所医生人类门禁。第 13.4 节仍冻结。不编造相互作用表。
+- 阻塞或剩余风险：无诊所医生会签记录；AP 门仍待；不是 PRODUCTION-READY；不是 VALIDATED_CANDIDATE。
+- 下一步明确动作：共享在岗锁回 `FREE`；移交非 `cursor@host` 的其他 AI 对隔离 stamp HEAD 出具 VR-024501。实施者不得点名审查人。未经另授不 merge/push/deploy。不要 `/loop` 连到 P1。
+- 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。复核对象是隔离树 stamp HEAD，不是共享脏树。
+
