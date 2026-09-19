@@ -7164,3 +7164,15 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：新 Candidate SHA 待本轮本地提交后冻结；隔离正式复核尚未对修复后 SHA 重跑；主机未重装。
 - 下一步明确动作：本地提交后由非 `cursor@host`（指定 `antigravity@host`）在干净目录对新 SHA 做七步法复核。未经另授不 push/deploy。
 - 建议技能：独立复核七步法。
+
+## 2026-09-20 01:45 GMT+8 — cursor@host — ACI-0248 格式返修 Candidate SHA 已冻结
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-20 01:45 GMT+8；**IMPLEMENTED_CANDIDATE / AWAITING_VALIDATION / GO_LIVE_WITHHELD**。已本地 commit，未 push。
+- 任务目标：冻结 VR-024803 格式返修的 exact Candidate SHA。
+- 完成结果：
+  - Candidate SHA：`7f37e46c2f327993be06e65ee71e9aebb600ebe5`
+  - Parent SHA：`24cf94a833e3045a2efbf016db2a98c458a2d599`
+  - `git diff --check 24cf94a..HEAD` PASS；`git diff --check f2d0f220..HEAD` PASS
+- 下一步明确动作：由非 `cursor@host`（指定 `antigravity@host`）在干净目录检出 `7f37e46c2f327993be06e65ee71e9aebb600ebe5` 做七步法复核。未经另授不 push/deploy。
+- 建议技能：独立复核七步法。

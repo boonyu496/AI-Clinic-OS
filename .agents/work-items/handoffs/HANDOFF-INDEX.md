@@ -48,7 +48,7 @@
 | ACI-0245 | ACCEPTED            | VR-024501 PASS（antigravity@host）；exact SHA d3c17c4；返修实施 18fa77a；AP-024501 所有者最终验收；医师会签门 BLOCKED；已合入 main 交付基线                                                            |
 | ACI-0246 | ACCEPTED            | VR-024601 PASS（antigravity@host）；exact SHA cb32a4a；实施 e0d9782；AP-024601 所有者最终验收；生产启用 WITHHELD；已合入 main 交付基线                                                                 |
 | ACI-0247 | ACCEPTED            | VR-024701 PASS（antigravity@host）；修复四类质量门禁；所有者最终验收 AP-024701 并授权合入 main；生产启用 WITHHELD                                                                                      |
-| ACI-0248 | AWAITING_VALIDATION | cursor@host 已按 VR-024803 修复 4 处尾随空格与 2 处 Prettier 表格；待非 cursor@host 对新 exact SHA 隔离复核；未 push/deploy；不是 PRODUCTION-READY                                                     |
+| ACI-0248 | AWAITING_VALIDATION | cursor@host 已按 VR-024803 修复并提交 `7f37e46c`（parent `24cf94a`）；待非 cursor@host 隔离复核；未 push/deploy；不是 PRODUCTION-READY                                                                 |
 | ACI-0235 | ACCEPTED            | VR-023503 PASS（antigravity@host）；WP-4.2 诊所自有方剂录入软件切片；所有者最终验收 AP-023501 并授权合入 main；真库交错 UNVERIFIED                                                                     |
 | ACI-0234 | ACCEPTED            | antigravity@host 独立复核 VR-023403 PASS；项目所有者授权 AP-023401；代码 SHA `69226503c95d5105af29221ea7431f531f8bad78` 已合入 main；真实 Postgres 交错 UNVERIFIED；不是 WP-4.2，不是 PRODUCTION-READY |
 
