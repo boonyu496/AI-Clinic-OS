@@ -7103,3 +7103,64 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：隔离正式复核尚未对上述 SHA 重跑；主机未重装。
 - 下一步明确动作：由非 `cursor@host`（指定 `antigravity@host`）在干净目录检出 `a86fc0574ce7fc55e85d3685ec1c68de95c42426` 做七步法复核。未经另授不 push/deploy。
 - 建议技能：独立复核七步法。
+
+## 2026-09-20 01:36 GMT+8 — antigravity@host — ACI-0248 七步法独立复核未通过（FAIL / REQUEST_CHANGES）
+
+- 执行 AI 身份：`antigravity@host`（独立第三方复核，非实施者 `codex@host`，亦非提交冻结者 `cursor@host`）。
+- 更新时间与状态：2026-09-20 01:36 GMT+8；**FAIL / REQUEST_CHANGES / AWAITING_VALIDATION / GO_LIVE_WITHHELD**。未 commit、未 push、未 SSH、未部署、未改 DNS。
+- 任务目标：严格遵循 `INDEPENDENT-REVIEW-PROTOCOL.md` 七步法，在干净隔离工作树中对 ACI-0248 候选 SHA `a86fc0574ce7fc55e85d3685ec1c68de95c42426`（父提交 `f2d0f220f3a38ac3b6cf7f83f3fb458eae94705f`）执行对抗性独立复核。
+- 完成结果：签发正式独立复核报告 `VR-024803`（`.agents/work-items/validation-reports/ACI-0248-independent-review-a86fc05.md` 与 `.json`）。
+  1. 架构与实现质量：北京双机拆分（临床+经营）、Compose 环回绑定、Dex TLS verify-full、Medplum binary 持久卷、autossh 持久自愈隧道及 Fail-Closed 环境变量控制均已在软件物料级就绪；
+  2. 门禁失败阻断项：发现 `git diff --check` 在候选提交中失败（4 处尾随空格），且 `corepack pnpm run format:check` 失败（2 处表格 Prettier 差异阻断全仓 verify）；
+  3. 依据七步法 SOP 第 0 节与第 6 节，坚决判定 FAIL / REQUEST_CHANGES，输出一次性修复要求，不带瑕疵放行。
+- 变更文件：
+  - 新增：`.agents/work-items/validation-reports/ACI-0248-independent-review-a86fc05.md`
+  - 新增：`.agents/work-items/validation-reports/ACI-0248-independent-review-a86fc05.json`
+  - 更新：`.agents/work-items/handoffs/ACI-0248.md`
+  - 更新：`.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - 追加：`AI-HANDOFF.md`
+  - 覆盖：`C:\Temp\ai-clinic-os-handoff.md`
+  - 更新：`AI-ONDUTY.md`
+- 实际检查（在 `C:\Temp` 隔离工作树中独立执行）：
+  - `git rev-parse HEAD` -> `a86fc0574ce7fc55e85d3685ec1c68de95c42426` PASS
+  - `git log -1 --pretty=format:"%P"` -> `f2d0f220f3a38ac3b6cf7f83f3fb458eae94705f` PASS
+  - `git diff --name-only <parent>..HEAD` -> 38 文件全部在 allowed_paths 内 PASS
+  - `git diff --check <parent>..HEAD` -> **FAIL**（4 个 Markdown 文件第 3 行存在尾随空格）
+  - `test:production-platform` -> 2 files / 18 passed PASS
+  - `validate-production-bom.mjs`（self-test + catalog） -> PASS
+  - `validate:deployment-security` -> PASS（development/test scope only）
+  - 治理五检（governance, work-items, handoffs, sensitive-logs） -> PASS
+  - 业务测试套件 `test` -> 47 files / 256 passed PASS
+  - `typecheck` -> 全项目通过 PASS
+  - `lint` -> PASS
+  - `build` -> 全部包构建通过 PASS
+  - 运维演练套件自测（recovery, migration, rehearsal, pilot, golive） -> 全部 PASS
+  - `format:check` -> **FAIL**（`HANDOFF-INDEX.md` 与 `ACI-0248-independent-review-r2-working-tree.md` 表格排版未通过 Prettier）
+  - 对抗性负例：Compose 空变量拦截、示例 env 空占位拦截均成功 Fail-Closed；合成变量下正向语法解析合规 PASS。
+- 数据归属/权限/审计/临床安全影响：未改产品业务代码、未改数据归属与权限逻辑。真实患者 FORBIDDEN，DNS/重装/密钥/部署均 WITHHELD。
+- 阻塞或剩余风险：当前候选提交包含 4 处尾随空格和 2 处格式差异，导致全仓质量门禁 `verify` 无法通过；北京主机尚未重装，真实集成与 E2E 仍 UNVERIFIED。
+- 下一步明确动作：
+  1. 实施者一次性修复阻断项：删除 4 处尾随空格（`infra/docker/production/README.md:3`, `cross-host-tunnel.md:3`, `host-prep-clean-reinstall.md:3`, `staff-identity-plan.md:3`），并对 2 处 Markdown 文件执行 Prettier 格式化（`.agents/work-items/handoffs/HANDOFF-INDEX.md`, `.agents/work-items/validation-reports/ACI-0248-independent-review-r2-working-tree.md`）；
+  2. 实施者本地提交生成新的 Candidate SHA；
+  3. 由非实施者在干净隔离目录对新 SHA 重新运行七步法复核；
+  4. 未经另授不 push、不 SSH、不部署、不改 DNS。
+- 建议技能：独立复核七步法。
+
+## 2026-09-20 01:42 GMT+8 — cursor@host — ACI-0248 VR-024803 格式返修（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-20 01:42 GMT+8；**IMPLEMENTED_CANDIDATE / AWAITING_VALIDATION / GO_LIVE_WITHHELD**。未 push、未 SSH、未部署、未改 DNS。绝非 `PRODUCTION-READY`。
+- 任务目标：按 VR-024803 一次性修复阻断项：4 处行尾空格与 2 处 Prettier 表格。
+- 完成结果：
+  1. 已删除 `infra/docker/production/README.md`、`cross-host-tunnel.md`、`host-prep-clean-reinstall.md`、`staff-identity-plan.md` 第 3 行行尾空格；
+  2. 已对 `.agents/work-items/handoffs/HANDOFF-INDEX.md` 与 `.agents/work-items/validation-reports/ACI-0248-independent-review-r2-working-tree.md` 执行 `npx prettier --write`；
+  3. 工作树 `corepack pnpm run format:check` 退出码 0。
+- 变更文件：上述 6 个指定文件，以及 ACI-0248 交接/AgentOutput；纳入 VR-024803 报告以便后续隔离复核；未纳入 `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`。
+- 实际检查：
+  - 四文件第 3 行 `repr` 已无尾随空格
+  - `corepack pnpm run format:check` -> PASS
+  - `git diff --check` 针对四份生产文档 -> PASS
+- 数据归属/权限/审计/临床安全影响：未改产品功能或数据归属。真实患者 FORBIDDEN。DNS/重装/密钥/部署仍 WITHHELD。
+- 阻塞或剩余风险：新 Candidate SHA 待本轮本地提交后冻结；隔离正式复核尚未对修复后 SHA 重跑；主机未重装。
+- 下一步明确动作：本地提交后由非 `cursor@host`（指定 `antigravity@host`）在干净目录对新 SHA 做七步法复核。未经另授不 push/deploy。
+- 建议技能：独立复核七步法。

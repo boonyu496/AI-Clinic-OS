@@ -9,15 +9,15 @@
 
 ## 对 Codex 预审缺口的独立核对
 
-| 预审项 | 返修后独立观察 | 本轮是否关闭 |
-| ------ | -------------- | ------------ |
-| P1-1 exact SHA / 隔离目录 | HEAD 仍是 ACI-0247；工作树脏且混有工单外文件（如 `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`）；`git diff --check` 通过，但无 candidate SHA | **未关闭（本轮阻断 PASS）** |
-| P1-2 lab/cloud-test 运行物 | 两份 Compose 不再引用 `cloud-test` / `erpnext-lab`；Integration 与 ERP 镜像为 `${…:?digest}`；经营机列出 backend/frontend/websocket/queue/scheduler | 软件目录级关闭 |
-| P1-3 Dex / TOTP 接线 | Dex 注入 `DEX_*`；init 脚本建库；`MFA_ENCRYPTION_KEY_HEX:?`；integration-postgres TLS + Dex `verify-full` + CA | 软件目录级关闭 |
-| P1-4 隧道不确定 | 单一 autossh；`EnvironmentFile`；`BatchMode` / `StrictHostKeyChecking` / `known_hosts`；文档 `permitopen=127.0.0.1:8104`；无 WireGuard 歧路 | 软件目录级关闭 |
-| P1-5 Medplum Binary | `file:/app/medplum/binary` + `prod-clinical-medplum-binary` 卷 | 软件目录级关闭 |
-| P1-6 缺变量/密钥门禁 | `${VAR:?}`；BOM 校验器接入部署安全扫描；空 `.env.example` 下 `docker compose config` 失败关闭（临床缺 `DEX_POSTGRES_PASSWORD`，经营缺 `PROD_ERPNEXT_IMAGE`） | 软件目录级关闭 |
-| P2-1 format | 本切片相关 yml/md/ts Prettier 通过；未重跑全仓 `format:check`（共享脏树） | 切片级通过 |
+| 预审项                     | 返修后独立观察                                                                                                                                               | 本轮是否关闭                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------- |
+| P1-1 exact SHA / 隔离目录  | HEAD 仍是 ACI-0247；工作树脏且混有工单外文件（如 `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`）；`git diff --check` 通过，但无 candidate SHA                      | **未关闭（本轮阻断 PASS）** |
+| P1-2 lab/cloud-test 运行物 | 两份 Compose 不再引用 `cloud-test` / `erpnext-lab`；Integration 与 ERP 镜像为 `${…:?digest}`；经营机列出 backend/frontend/websocket/queue/scheduler          | 软件目录级关闭              |
+| P1-3 Dex / TOTP 接线       | Dex 注入 `DEX_*`；init 脚本建库；`MFA_ENCRYPTION_KEY_HEX:?`；integration-postgres TLS + Dex `verify-full` + CA                                               | 软件目录级关闭              |
+| P1-4 隧道不确定            | 单一 autossh；`EnvironmentFile`；`BatchMode` / `StrictHostKeyChecking` / `known_hosts`；文档 `permitopen=127.0.0.1:8104`；无 WireGuard 歧路                  | 软件目录级关闭              |
+| P1-5 Medplum Binary        | `file:/app/medplum/binary` + `prod-clinical-medplum-binary` 卷                                                                                               | 软件目录级关闭              |
+| P1-6 缺变量/密钥门禁       | `${VAR:?}`；BOM 校验器接入部署安全扫描；空 `.env.example` 下 `docker compose config` 失败关闭（临床缺 `DEX_POSTGRES_PASSWORD`，经营缺 `PROD_ERPNEXT_IMAGE`） | 软件目录级关闭              |
+| P2-1 format                | 本切片相关 yml/md/ts Prettier 通过；未重跑全仓 `format:check`（共享脏树）                                                                                    | 切片级通过                  |
 
 上述“软件目录级关闭”只证明工作树文本与本地失败关闭断言，**不能**代替隔离 SHA 复核或真实装配。
 

@@ -1,6 +1,6 @@
 # 北京双机纯净生产装配物料（ACI-0248 / D-02-B）
 
-状态：`DRAFT / SYNTHETIC_BOM_ONLY / LIVE_ASSEMBLY_WITHHELD`  
+状态：`DRAFT / SYNTHETIC_BOM_ONLY / LIVE_ASSEMBLY_WITHHELD`
 证据上限：`TESTED`（本地物料与失败关闭断言）。**不是** `INTEGRATION-VERIFIED`、**不是** `E2E-VERIFIED`、**不是** `PRODUCTION-READY`、**不是** T-06 完成。
 
 本目录是 D-02-B 初期过渡的**两套独立 Docker Compose 物料草案**：临床机与经营机。生产域名 `clinic.boonai.cn` 的 DNS 仍锁闭。真实密钥、云主机密码、私钥、员工口令与 TOTP 种子 **MUST NOT** 入库。本工单 **未授权** SSH、重装、push、deploy 或改 DNS。

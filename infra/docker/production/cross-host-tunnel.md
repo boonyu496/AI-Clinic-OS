@@ -1,6 +1,6 @@
 # 跨机自愈加密通道（ACI-0248）
 
-状态：`DRAFT / TUNNEL_CATALOG_ONLY / LIVE_ASSEMBLY_WITHHELD`  
+状态：`DRAFT / TUNNEL_CATALOG_ONLY / LIVE_ASSEMBLY_WITHHELD`
 临床机 Integration 访问经营机 ERPNext 的唯一规划路径：由 `systemd` 托管的非交互 autossh 本地转发，把经营机 `127.0.0.1:8104` 映射到临床机 `127.0.0.1:8104`。经营机 ERP、MariaDB 和 Redis 不绑定公网。
 
 禁止：临时手工 `ssh -L`、关闭主机密钥校验、口令登录、开放公网 8104/3306、把隧道私钥提交到 Git。

@@ -1,6 +1,6 @@
 # 北京双机 Debian 12 纯净重装与 Swap（ACI-0248）
 
-状态：`DRAFT / OPERATOR_GUIDE_ONLY / LIVE_REBUILD_WITHHELD`  
+状态：`DRAFT / OPERATOR_GUIDE_ONLY / LIVE_REBUILD_WITHHELD`
 本文件不是重装授权，也不是 SSH/deploy 授权。真实云控制台操作只能由项目所有者执行。
 
 ## 1. 为什么必须重装

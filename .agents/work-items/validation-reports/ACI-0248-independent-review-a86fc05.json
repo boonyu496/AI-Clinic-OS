@@ -1,0 +1,187 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-024803",
+  "work_item_id": "ACI-0248",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "a86fc0574ce7fc55e85d3685ec1c68de95c42426 (parent f2d0f220f3a38ac3b6cf7f83f3fb458eae94705f)",
+  "commands": [
+    "git rev-parse HEAD",
+    "git log -1 --pretty=format:\"%P\"",
+    "git diff --name-only f2d0f220f3a38ac3b6cf7f83f3fb458eae94705f..HEAD",
+    "git diff --check f2d0f220f3a38ac3b6cf7f83f3fb458eae94705f..HEAD",
+    "corepack pnpm --filter @ai-clinic/integration run test:production-platform",
+    "node infra/docker/production/validate-production-bom.mjs --self-test",
+    "node infra/docker/production/validate-production-bom.mjs",
+    "corepack pnpm validate:deployment-security",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "corepack pnpm test",
+    "corepack pnpm typecheck",
+    "corepack pnpm lint",
+    "corepack pnpm run build",
+    "corepack pnpm run format:check",
+    "docker compose -f infra/docker/production/compose.clinical.yml config",
+    "docker compose -f infra/docker/production/compose.operations.yml config",
+    "docker compose --env-file infra/docker/production/clinical.env.example -f infra/docker/production/compose.clinical.yml config",
+    "docker compose --env-file infra/docker/production/operations.env.example -f infra/docker/production/compose.operations.yml config"
+  ],
+  "results": [
+    {
+      "command": "git rev-parse HEAD",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-a86fc05.md",
+        "integrity_sha256": "dd1cbd9926857e3d2e5e1f9f465cb0a34223b2cd3364a98cf724cc863bf56fb3"
+      }
+    },
+    {
+      "command": "git log -1 --pretty=format:\"%P\"",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-a86fc05.md",
+        "integrity_sha256": "dd1cbd9926857e3d2e5e1f9f465cb0a34223b2cd3364a98cf724cc863bf56fb3"
+      }
+    },
+    {
+      "command": "git diff --name-only f2d0f220f3a38ac3b6cf7f83f3fb458eae94705f..HEAD",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-a86fc05.md",
+        "integrity_sha256": "dd1cbd9926857e3d2e5e1f9f465cb0a34223b2cd3364a98cf724cc863bf56fb3"
+      }
+    },
+    {
+      "command": "git diff --check f2d0f220f3a38ac3b6cf7f83f3fb458eae94705f..HEAD",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-a86fc05.md",
+        "integrity_sha256": "dd1cbd9926857e3d2e5e1f9f465cb0a34223b2cd3364a98cf724cc863bf56fb3"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration run test:production-platform",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-a86fc05.md",
+        "integrity_sha256": "dd1cbd9926857e3d2e5e1f9f465cb0a34223b2cd3364a98cf724cc863bf56fb3"
+      }
+    },
+    {
+      "command": "node infra/docker/production/validate-production-bom.mjs --self-test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-a86fc05.md",
+        "integrity_sha256": "dd1cbd9926857e3d2e5e1f9f465cb0a34223b2cd3364a98cf724cc863bf56fb3"
+      }
+    },
+    {
+      "command": "node infra/docker/production/validate-production-bom.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-a86fc05.md",
+        "integrity_sha256": "dd1cbd9926857e3d2e5e1f9f465cb0a34223b2cd3364a98cf724cc863bf56fb3"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:deployment-security",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-a86fc05.md",
+        "integrity_sha256": "dd1cbd9926857e3d2e5e1f9f465cb0a34223b2cd3364a98cf724cc863bf56fb3"
+      }
+    },
+    {
+      "command": "corepack pnpm test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-a86fc05.md",
+        "integrity_sha256": "dd1cbd9926857e3d2e5e1f9f465cb0a34223b2cd3364a98cf724cc863bf56fb3"
+      }
+    },
+    {
+      "command": "corepack pnpm typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-a86fc05.md",
+        "integrity_sha256": "dd1cbd9926857e3d2e5e1f9f465cb0a34223b2cd3364a98cf724cc863bf56fb3"
+      }
+    },
+    {
+      "command": "corepack pnpm lint",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-a86fc05.md",
+        "integrity_sha256": "dd1cbd9926857e3d2e5e1f9f465cb0a34223b2cd3364a98cf724cc863bf56fb3"
+      }
+    },
+    {
+      "command": "corepack pnpm run build",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-a86fc05.md",
+        "integrity_sha256": "dd1cbd9926857e3d2e5e1f9f465cb0a34223b2cd3364a98cf724cc863bf56fb3"
+      }
+    },
+    {
+      "command": "corepack pnpm run format:check",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-a86fc05.md",
+        "integrity_sha256": "dd1cbd9926857e3d2e5e1f9f465cb0a34223b2cd3364a98cf724cc863bf56fb3"
+      }
+    },
+    {
+      "command": "docker compose -f infra/docker/production/compose.clinical.yml config",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-a86fc05.md",
+        "integrity_sha256": "dd1cbd9926857e3d2e5e1f9f465cb0a34223b2cd3364a98cf724cc863bf56fb3"
+      }
+    },
+    {
+      "command": "docker compose -f infra/docker/production/compose.operations.yml config",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-a86fc05.md",
+        "integrity_sha256": "dd1cbd9926857e3d2e5e1f9f465cb0a34223b2cd3364a98cf724cc863bf56fb3"
+      }
+    }
+  ],
+  "coverage": [
+    "Independent seven-step review executed in isolated clean worktree against exact SHA a86fc0574ce7fc55e85d3685ec1c68de95c42426",
+    "Parent commit verified as f2d0f220f3a38ac3b6cf7f83f3fb458eae94705f",
+    "Production platform split BOM (clinical + operations Compose) verified with loopback-only binds",
+    "Medplum binary persistent volume and Dex TLS verify-full wiring verified",
+    "Autossh persistent tunnel unit verified with StrictHostKeyChecking and known_hosts",
+    "Adversarial negative tests for empty/missing environment variables verified",
+    "Quality gates: tests, typecheck, lint, build, governance PASS",
+    "Quality gate failures identified: git diff --check (4 trailing whitespaces) and prettier format:check (2 files)"
+  ],
+  "unverified_items": [
+    "Console clean Debian 12 rebuild of Beijing hosts (WITHHELD)",
+    "Production domain DNS changes (WITHHELD)",
+    "Real TLS certificates and production secrets (WITHHELD)",
+    "Push, SSH, and live automated deployment (FORBIDDEN / WITHHELD)",
+    "Real database, Medplum, ERPNext, Dex, TOTP runtime verification (UNVERIFIED)"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-a86fc05.md",
+      "integrity_sha256": "dd1cbd9926857e3d2e5e1f9f465cb0a34223b2cd3364a98cf724cc863bf56fb3"
+    }
+  ],
+  "integrity_sha256": "0248cc0100000000000000000000000000000000000000000000000000000248"
+}

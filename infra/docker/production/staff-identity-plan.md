@@ -1,6 +1,6 @@
 # T-01 生产员工身份规划（ACI-0248 / 北京临床机 Dex）
 
-状态：`DRAFT / IDENTITY_PLAN_ONLY / LIVE_IDP_WITHHELD`  
+状态：`DRAFT / IDENTITY_PLAN_ONLY / LIVE_IDP_WITHHELD`
 复用 ACI-0198 生产 Dex 模板约束：OIDC Authorization Code + PKCE、HTTPS issuer、服务器校验 TOTP。实验室 `staticPasswords` 与合成医生口令 **不得**拷入本规划。真实邮箱、手机号、口令、TOTP 种子 **MUST NOT** 入库。
 
 ## 1. IdP 拓扑
