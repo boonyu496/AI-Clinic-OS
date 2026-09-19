@@ -13,7 +13,7 @@
 - 叠 X1 `d3c17c426474b25b1f626bfb492e9bfb27350066` 不是 merge
 - 浏览器 / 真库 / 现场 / 生产 IAM：本单未跑，记 `NOT_TESTED` 或 `WITHHELD`
 
-候选 SHA 在隔离树 `C:/Temp/clinic-aci0246-p1` 冻结后回填。实施者不得自签 VR-024601，不得点名审查 AI。
+- 候选 SHA（实施）：`6697033b7fcbb1b91ce9415d22c6ee7ea46391cf`。独立复核使用隔离树冻结 stamp HEAD。实施者不得自签 VR-024601，不得点名审查 AI。
 
 ## 1. 交付计划 T-01～T-10
 

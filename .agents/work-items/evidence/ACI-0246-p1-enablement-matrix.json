@@ -18,7 +18,7 @@
   },
   "shared_head_not_candidate": "8c277d96905130ceb3c7cf582c8d1955f01dcf22",
   "x1_stack_is_not_merge": "d3c17c426474b25b1f626bfb492e9bfb27350066",
-  "candidate_sha": "PENDING_FREEZE",
+  "candidate_sha": "6697033b7fcbb1b91ce9415d22c6ee7ea46391cf",
   "t_gates": [
     {
       "id": "T-01",
