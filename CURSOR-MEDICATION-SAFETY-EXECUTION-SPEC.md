@@ -27,10 +27,10 @@
 - ACI-0241 R1 已独立复核 `VALIDATED_CANDIDATE`（exact SHA `ecf5bb37c9e7066c233bc99df8dd9f9b188f70d8`，VR-024101）；待所有者 AP-024101。persist/restart 上限 `INTEGRATION-VERIFIED`。
 - ACI-0242 K1 已独立复核 `VALIDATED_CANDIDATE`（exact SHA `d04324d9bf2a0460a6dbc39e372829ebb26f4bc7`，VR-024201）；待所有者 AP-024201。实际发布清单 `BLOCKED`。浏览器 E2E `NOT_TESTED`。
 - ACI-0243 E1 已独立复核 `VALIDATED_CANDIDATE`（exact SHA `50633f68ac1bdf383fafeee5005e2b57b9697a6a`，VR-024301）；待所有者 AP-024301。合成知识不得关闭 K1。K1 发布清单仍 `BLOCKED`。浏览器 E2E `NOT_TESTED`。
-- ACI-0244 T1 隔离实施完成，状态 `AWAITING_VALIDATION`。实施 SHA `2a301c85960f8a4ade5f85f5374f3ce8702402c0` 叠 E1 `50633f6`。会签仍 BLOCKED。交非 `cursor@host` 独立复核，不得指定具体审查 AI。不得自签 VR-024401。
+- ACI-0244 T1 隔离返修完成，状态 `AWAITING_VALIDATION`。前次 FAIL SHA `66f8850064221f908d51a239007c15a682307e9d`。返修实施 SHA `b81dd1345ebb9697af0f36c0b15d915df04c739f` 叠该失败 stamp 与 E1 `50633f6`。会签仍 BLOCKED。交非 `cursor@host` 独立复核，不得指定具体审查 AI。不得自签 VR-024401。
 - 未经单独授权不得 merge / push / deploy，不得标 `PRODUCTION-READY`。
 
-T1 工单：**ACI-0244**。实施者已交独立复核，不要另建同范围工单。不要 `/loop` 连到 X1/P1。叠 SHA 不是 merge。AP-023901 / AP-024001 / AP-024101 / AP-024201 / AP-024301 仍待所有者决定。
+T1 工单：**ACI-0244**。P1 返修已交独立复核，不要另建同范围工单。不要 `/loop` 连到 X1/P1。叠 SHA 不是 merge。AP-023901 / AP-024001 / AP-024101 / AP-024201 / AP-024301 仍待所有者决定。
 
 ## 2. 每次开工粘贴的提示词
 

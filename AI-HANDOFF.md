@@ -5844,3 +5844,20 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 下一步明确动作：共享在岗锁回 `FREE`；移交非 `cursor@host` 的其他 AI 对隔离 HEAD exact SHA 出具 VR-024401。实施者不得点名审查人。未经另授不 merge/push/deploy。不要 `/loop` 连到 X1/P1。
 - 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。复核对象是隔离树 stamp HEAD，不是共享脏树。
 
+## 2026-09-19 18:05 GMT+8 — cursor@host — ACI-0244 T1 P1 返修完成（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 18:05 GMT+8；**AWAITING_VALIDATION**。隔离 `C:/Temp/clinic-aci0244-t1` 分支 `candidate/aci-0244-t1`。返修实施提交 `b81dd1345ebb9697af0f36c0b15d915df04c739f`（父提交失败复核 stamp `66f8850064221f908d51a239007c15a682307e9d`；E1 基线 `50633f68ac1bdf383fafeee5005e2b57b9697a6a`）。共享脏树不是候选 SHA。领域/路由 **`TESTED`**。会签人类门 **`BLOCKED`**。真库/浏览器 **`NOT_TESTED`**。未合入、未 push、未部署。不得签发 VR-024401。
+- 任务目标：修复 `66f8850` 独立复核 REQUEST_CHANGES（P1-1 默认路由绑定已发布组成、P1-2 正十进制 `amountG`、P1-3 受控炮制进入 Safety Engine）。
+- 完成结果：
+  1. 默认候选路由用 `getRelease` + `listFormulas` + 饮片身份绑定 `ACTIVE+APPROVED` 组成后再展开；成功路径测试不再直接注入 `formulaComposition`。
+  2. `amountG` 经 `parsePositiveDecimalAmount`；非法 `"abc"` 与历史脏值结构化 `TCM_AMOUNT_NOT_ESTABLISHED`。
+  3. 炮制仅 `RAW`/`PREPARED`，目录 `clinic.p0.tcm-core.processing-v1`，进入未会签引擎 `TCM_PROCESSING`；未知/未覆盖/版本不一致弃答。
+  4. 西药包哈希不变；跨药种仍 `CROSS_FORMULARY_UNAVAILABLE`；apply 仍草稿；`l4SafetyPassed` 仍 false；会签仍 BLOCKED。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0244.json`。
+- 实际检查：相关 12 files / 152 passed；tsc/eslint/prettier PASS；`git diff --check` PASS。真库 `NOT_TESTED`。浏览器 E2E `NOT_TESTED`。
+- 数据归属/权限/审计/临床安全影响：知识仍属 Knowledge Engine。不改写已会签西药包。正式签方仍为医生显式动作。中药会签仍为诊所医生人类门禁。第 13.4 节仍冻结。
+- 阻塞或剩余风险：无诊所医生会签记录；AP 门仍待；不是 PRODUCTION-READY；不是 VALIDATED_CANDIDATE。
+- 下一步明确动作：共享在岗锁回 `FREE`；移交非 `cursor@host` 的其他 AI 对隔离 HEAD exact SHA 出具 VR-024401。实施者不得点名审查人。未经另授不 merge/push/deploy。不要 `/loop` 连到 X1/P1。
+- 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。复核对象是隔离树 stamp HEAD，不是共享脏树。
+
