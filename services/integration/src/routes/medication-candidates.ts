@@ -1,8 +1,8 @@
 import { createHash, randomUUID } from "node:crypto";
 import type { FastifyInstance, FastifyRequest } from "fastify";
+import { z } from "zod";
 import { createClinicP0TcmCoreRulePack } from "../adapters/safety/clinic-p0-tcm-core-rule-pack.js";
 import { SyntheticMedicationCandidateProposer } from "../adapters/medication-candidates/synthetic-medication-candidate-proposer.js";
-import { InMemoryMedicationCandidateRunRepository } from "../adapters/medication-candidates/in-memory-medication-candidate-run-repository.js";
 import { authorizationActionIds } from "../domain/authorization-actions.js";
 import type {
   AuthenticatedPrincipal,
@@ -63,7 +63,10 @@ import type { DrugCatalogReader } from "../ports/drug-catalog-reader.js";
 import type { KnowledgeEmbeddingProvider } from "../ports/knowledge-embedding-provider.js";
 import type { KnowledgeReferenceCatalogRepository } from "../ports/knowledge-reference-catalog-repository.js";
 import type { KnowledgeRetrievalChunkRepository } from "../ports/knowledge-retrieval-chunk-repository.js";
+import { medicationCandidateApplyPayloadHash } from "../domain/medication-candidate-apply.js";
 import type {
+  MedicationCandidateApplyReceiptRepository,
+  MedicationCandidateApplyWriter,
   MedicationCandidateAuditRepository,
   MedicationCandidateRunRepository,
 } from "../ports/medication-candidate-audit-repository.js";
@@ -86,6 +89,8 @@ export interface MedicationCandidateRouteOptions {
   medicationCandidateProposer?: MedicationCandidateProposer;
   medicationCandidateRunRepository?: MedicationCandidateRunRepository;
   medicationCandidateAuditRepository?: MedicationCandidateAuditRepository;
+  medicationCandidateApplyReceiptRepository?: MedicationCandidateApplyReceiptRepository;
+  medicationCandidateApplyWriter?: MedicationCandidateApplyWriter;
   prescriptionDraftRepository?: PrescriptionDraftRepository;
   drugCatalogReader?: DrugCatalogReader;
   now?: () => Date;
@@ -93,7 +98,9 @@ export interface MedicationCandidateRouteOptions {
 
 const DEFAULT_CLINIC_TIMEZONE = "Asia/Shanghai";
 const defaultProposer = new SyntheticMedicationCandidateProposer();
-const defaultRuns = new InMemoryMedicationCandidateRunRepository();
+const applyBodySchema = z.strictObject({
+  expectedVersion: z.number().int().min(0).default(0),
+});
 
 function firstHeader(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
@@ -213,7 +220,6 @@ export function registerMedicationCandidateRoutes(
   options: MedicationCandidateRouteOptions,
 ): void {
   const proposer = options.medicationCandidateProposer ?? defaultProposer;
-  const runs = options.medicationCandidateRunRepository ?? defaultRuns;
 
   app.post(
     "/v1/encounters/:encounterId/medication-candidates",
@@ -244,6 +250,11 @@ export function registerMedicationCandidateRoutes(
         options.medicationCandidateAuditRepository,
         "L4_MEDICATION_CANDIDATE_AUDIT_UNCONFIGURED",
         "L4 用药候选审计尚未配置，系统不会生成候选。",
+      );
+      const runs = requireConfigured(
+        options.medicationCandidateRunRepository,
+        "L4_MEDICATION_CANDIDATE_RUN_UNCONFIGURED",
+        "L4 用药候选运行仓储尚未配置。手工开方仍可用。",
       );
       const principal = await resolver.resolve(request);
       requireAllowed(
@@ -530,6 +541,21 @@ export function registerMedicationCandidateRoutes(
         "MEDICATION_CANDIDATE_AUTHORIZATION_UNCONFIGURED",
         "用药候选授权服务尚未配置。",
       );
+      const runs = requireConfigured(
+        options.medicationCandidateRunRepository,
+        "L4_MEDICATION_CANDIDATE_RUN_UNCONFIGURED",
+        "L4 用药候选运行仓储尚未配置。请重新显式请求。",
+      );
+      const applyWriter = requireConfigured(
+        options.medicationCandidateApplyWriter,
+        "L4_MEDICATION_CANDIDATE_APPLY_UNCONFIGURED",
+        "L4 点选回执尚未配置，不能写入处方草稿。",
+      );
+      const receipts = requireConfigured(
+        options.medicationCandidateApplyReceiptRepository,
+        "L4_MEDICATION_CANDIDATE_APPLY_UNCONFIGURED",
+        "L4 点选回执尚未配置，不能写入处方草稿。",
+      );
       const principal = await resolver.resolve(request);
       requireAllowed(
         authorizationService,
@@ -537,6 +563,8 @@ export function registerMedicationCandidateRoutes(
         authorizationActionIds.MEDICATION_CANDIDATE_REQUEST,
         context,
       );
+      const applyBody = applyBodySchema.parse(request.body ?? {});
+      const key = idempotencyKey(request);
       const encounter = await gateway.getEncounter(context, currentEncounterId);
       const candidate = await runs.findCandidate({
         tenantId: context.tenantId,
@@ -728,7 +756,37 @@ export function registerMedicationCandidateRoutes(
         encounterId: encounter.id,
         patientId: encounter.patientId,
       });
-      if (candidate.kind === "WESTERN_DRUG") {
+      const payloadHash = medicationCandidateApplyPayloadHash({
+        encounterId: encounter.id,
+        candidateId,
+        expectedVersion: applyBody.expectedVersion,
+      });
+      const existingReceipt = await receipts.find({
+        tenantId: context.tenantId,
+        clinicId: context.clinicId,
+        actorId: principal.id,
+        idempotencyKey: key,
+      });
+      if (!existingReceipt) {
+        if (existing) {
+          if (applyBody.expectedVersion !== existing.version) {
+            throw new AppError(
+              409,
+              "PRESCRIPTION_VERSION_CONFLICT",
+              "处方草稿版本冲突，请刷新后重试。",
+              false,
+            );
+          }
+        } else if (applyBody.expectedVersion !== 0) {
+          throw new AppError(
+            409,
+            "PRESCRIPTION_VERSION_CONFLICT",
+            "处方草稿版本冲突，请刷新后重试。",
+            false,
+          );
+        }
+      }
+      if (!existingReceipt && candidate.kind === "WESTERN_DRUG") {
         const packProvider = requireConfigured(
           options.safetyRulePackProvider,
           "SAFETY_ENGINE_UNAVAILABLE",
@@ -779,25 +837,137 @@ export function registerMedicationCandidateRoutes(
         ),
         draftLine,
       ];
-      const saved = await repository.saveDraft({
-        context,
-        encounterId: encounter.id,
-        patientId: encounter.patientId,
-        authorId: principal.id,
-        idempotencyKey: idempotencyKey(request),
-        draft: {
-          lines,
-          sourceType: "AI_GENERATED",
-          ...(existing ? { expectedVersion: existing.version } : {}),
-        },
-        correlationId: request.id,
-      });
+      let committed;
+      try {
+        committed = await applyWriter.commitApply({
+          tenantId: context.tenantId,
+          clinicId: context.clinicId,
+          actorId: principal.id,
+          idempotencyKey: key,
+          payloadHash,
+          encounterId: encounter.id,
+          patientId: encounter.patientId,
+          candidateId,
+          correlationId: request.id,
+          draftSave: {
+            context,
+            encounterId: encounter.id,
+            patientId: encounter.patientId,
+            authorId: principal.id,
+            idempotencyKey: key,
+            draft: {
+              lines,
+              sourceType: "AI_GENERATED",
+              ...(existing
+                ? { expectedVersion: applyBody.expectedVersion }
+                : {}),
+            },
+            correlationId: request.id,
+          },
+          applyAudit: {
+            event: "L4_MEDICATION_CANDIDATE_APPLIED",
+            tenantId: context.tenantId,
+            clinicId: context.clinicId,
+            patientId: encounter.patientId,
+            encounterId: encounter.id,
+            actorId: principal.id,
+            actorRole: auditActor(principal, context).actorRole,
+            correlationId: request.id,
+            candidateId,
+            idempotencyKey: key,
+            payloadHash,
+            draftVersion: existing?.version ?? 0,
+          },
+        });
+      } catch (error) {
+        if (error instanceof AppError) {
+          throw error;
+        }
+        throw new AppError(
+          503,
+          "L4_MEDICATION_CANDIDATE_APPLY_AUDIT_FAILED",
+          "L4 点选审计写入失败，未确认处方草稿。请按原操作键对账。",
+          true,
+        );
+      }
+      const saved =
+        committed.kind === "replay" ? committed.receipt.draft : committed.draft;
+      if (!saved) {
+        throw new AppError(
+          503,
+          "MEDICATION_CANDIDATE_APPLY_OUTCOME_UNKNOWN",
+          "点选结果尚未核实，请按原操作键对账，不要换新键重试。",
+          true,
+        );
+      }
       return {
         data: {
           prescription: saved,
           draftOnly: true,
           formalState: "blocked" as const,
           signed: false,
+        },
+        correlationId: request.id,
+      };
+    },
+  );
+
+  app.get(
+    "/v1/encounters/:encounterId/medication-candidate-apply-operations/:idempotencyKey",
+    async (request) => {
+      const context = requestContext(request);
+      const currentEncounterId = encounterId(request);
+      const resolver = requireConfigured(
+        options.principalResolver,
+        "MEDICATION_CANDIDATE_IDENTITY_UNCONFIGURED",
+        "用药候选身份校验尚未配置。",
+      );
+      const authorizationService = requireConfigured(
+        options.authorizationService,
+        "MEDICATION_CANDIDATE_AUTHORIZATION_UNCONFIGURED",
+        "用药候选授权服务尚未配置。",
+      );
+      const receipts = requireConfigured(
+        options.medicationCandidateApplyReceiptRepository,
+        "L4_MEDICATION_CANDIDATE_APPLY_UNCONFIGURED",
+        "L4 点选回执尚未配置。",
+      );
+      const principal = await resolver.resolve(request);
+      requireAllowed(
+        authorizationService,
+        principal,
+        authorizationActionIds.MEDICATION_CANDIDATE_REQUEST,
+        context,
+      );
+      const idempotencyKeyParam = (
+        request.params as { idempotencyKey?: string }
+      ).idempotencyKey;
+      const key = idempotencyKeySchema.parse(idempotencyKeyParam);
+      const receipt = await receipts.find({
+        tenantId: context.tenantId,
+        clinicId: context.clinicId,
+        actorId: principal.id,
+        idempotencyKey: key,
+      });
+      if (!receipt || receipt.encounterId !== currentEncounterId) {
+        throw new AppError(
+          404,
+          "MEDICATION_CANDIDATE_APPLY_OPERATION_NOT_FOUND",
+          "未找到该操作键的点选回执。",
+          false,
+        );
+      }
+      return {
+        data: {
+          receipt: {
+            idempotencyKey: receipt.idempotencyKey,
+            payloadHash: receipt.payloadHash,
+            status: receipt.status,
+            candidateId: receipt.candidateId,
+            draftVersion: receipt.draftVersion,
+            createdAt: receipt.createdAt,
+          },
+          prescription: receipt.status === "SUCCEEDED" ? receipt.draft : null,
         },
         correlationId: request.id,
       };

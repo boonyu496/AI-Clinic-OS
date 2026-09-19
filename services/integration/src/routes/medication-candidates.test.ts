@@ -5,6 +5,10 @@ import { fileURLToPath } from "node:url";
 import { InMemoryClinicMedicalProfileRepository } from "../adapters/construction/in-memory-clinic-medical-profile-repository.js";
 import { InMemoryKnowledgeReferenceCatalogRepository } from "../adapters/construction/in-memory-knowledge-reference-catalog-repository.js";
 import { InMemoryMedicationCandidateAuditRepository } from "../adapters/medication-candidates/in-memory-medication-candidate-audit-repository.js";
+import {
+  InMemoryMedicationCandidateApplyReceiptRepository,
+  InMemoryMedicationCandidateApplyWriter,
+} from "../adapters/medication-candidates/in-memory-medication-candidate-apply-receipt-repository.js";
 import { InMemoryMedicationCandidateRunRepository } from "../adapters/medication-candidates/in-memory-medication-candidate-run-repository.js";
 import { SyntheticMedicationCandidateProposer } from "../adapters/medication-candidates/synthetic-medication-candidate-proposer.js";
 import { createClinicP0CoreRulePack } from "../adapters/safety/clinic-p0-core-rule-pack.js";
@@ -192,6 +196,25 @@ function proposerOf(
 }
 
 async function appWith(overrides: Parameters<typeof buildApp>[0] = {}) {
+  const audit =
+    overrides.medicationCandidateAuditRepository ??
+    new InMemoryMedicationCandidateAuditRepository();
+  const receipts =
+    overrides.medicationCandidateApplyReceiptRepository ??
+    new InMemoryMedicationCandidateApplyReceiptRepository();
+  const runs =
+    overrides.medicationCandidateRunRepository ??
+    new InMemoryMedicationCandidateRunRepository();
+  const drafts = overrides.prescriptionDraftRepository;
+  const writer =
+    overrides.medicationCandidateApplyWriter ??
+    (drafts
+      ? new InMemoryMedicationCandidateApplyWriter({
+          receipts,
+          drafts,
+          audit,
+        })
+      : undefined);
   const app = buildApp({
     principalResolver: principalFor("DOCTOR"),
     clinicalGateway: gateway(),
@@ -199,13 +222,13 @@ async function appWith(overrides: Parameters<typeof buildApp>[0] = {}) {
     safetyRulePackProvider: safetyProvider(),
     knowledgeReferenceCatalogRepository:
       new InMemoryKnowledgeReferenceCatalogRepository(),
-    medicationCandidateAuditRepository:
-      new InMemoryMedicationCandidateAuditRepository(),
-    medicationCandidateRunRepository:
-      new InMemoryMedicationCandidateRunRepository(),
     medicationCandidateProposer: new SyntheticMedicationCandidateProposer(),
     drugCatalogReader: drugCatalogReader(),
     ...overrides,
+    medicationCandidateAuditRepository: audit,
+    medicationCandidateRunRepository: runs,
+    medicationCandidateApplyReceiptRepository: receipts,
+    ...(writer ? { medicationCandidateApplyWriter: writer } : {}),
   });
   apps.push(app);
   return app;
@@ -1599,6 +1622,7 @@ describe("medication candidate API", () => {
       method: "POST",
       url: "/v1/encounters/encounter-7/medication-candidates/l4:aspirin-dup/apply",
       headers: { ...headers, "idempotency-key": "l4-apply-whole-rx" },
+      payload: { expectedVersion: 1 },
     });
     expect(applied.statusCode).toBe(409);
     expect(applied.json().error.code).toBe("WHOLE_PRESCRIPTION_BLOCKED");
@@ -1752,5 +1776,364 @@ describe("medication candidate API", () => {
     expect(applied.statusCode).toBe(200);
     expect(applied.json().data.signed).toBe(false);
     expect(drafts.saveDraft).toHaveBeenCalledTimes(1);
+  });
+
+  it("replays the same apply key and conflicts on a different payload", async () => {
+    const saved = {
+      id: "rx-replay",
+      encounterId: "encounter-7",
+      patientId: "patient-7",
+      status: "DRAFT_AI_GENERATED",
+      version: 1,
+      authorId: "doctor-1",
+      lines: [],
+      provenance: {
+        sourceType: "AI_GENERATED",
+        authorId: "doctor-1",
+        contentHash: "a".repeat(64),
+        updatedAt: "2026-09-17T00:00:00.000Z",
+      },
+      uiCopy: prescriptionUiCopy,
+      signGate: {
+        allowed: false,
+        code: "SAFETY_EVALUATION_MISSING_OR_STALE",
+        message: "必须先对当前草稿版本完成安全检查。",
+      },
+      updatedAt: "2026-09-17T00:00:00.000Z",
+    };
+    const drafts: PrescriptionDraftRepository = {
+      findDraft: vi.fn().mockResolvedValue(undefined),
+      saveDraft: vi.fn().mockResolvedValue(saved),
+      bindSafety: vi.fn(),
+      signDraft: vi.fn(),
+      declineDraft: vi.fn(),
+    };
+    const catalogRepo = new InMemoryKnowledgeReferenceCatalogRepository();
+    const releaseId = "11111111-2222-3333-4444-555555555577";
+    await catalogRepo.saveStagedRelease({
+      release: {
+        id: releaseId,
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        datasetId: "instruction-set",
+        sourceKind: "SYNTHETIC_TEST_ONLY",
+        title: "说明书批次",
+        publisher: "NMPA",
+        versionLabel: "2024V1",
+        licenseKind: "SYNTHETIC_TEST_ONLY",
+        sourceUrl: null,
+        sourceRevision: null,
+        contentSha256: "c".repeat(64),
+        rowCount: 1,
+        status: "ACTIVE",
+        reviewStatus: "APPROVED",
+        importedBy: "doctor-chief",
+        importedAt: "2026-09-18T00:00:00.000Z",
+        reviewedBy: "doctor-chief",
+        reviewedAt: "2026-09-18T00:00:00.000Z",
+        isPatientRecord: false,
+      },
+      audit: {
+        id: "22222222-3333-4444-5555-666666666677",
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        eventType: "KNOWLEDGE_RELEASE_ACTIVATED",
+        releaseId,
+        actorId: "doctor-chief",
+        actorRole: "DOCTOR",
+        correlationId: "corr-replay",
+        datasetId: "instruction-set",
+        contentSha256: "c".repeat(64),
+        rowCount: 1,
+        failureCode: null,
+        recordedAt: "2026-09-18T00:00:00.000Z",
+      },
+    });
+    await catalogRepo.saveDrugInstructions({
+      releaseId,
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      instructions: [
+        {
+          id: "33333333-4444-5555-6666-777777777777",
+          releaseId,
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          drugCode: "PARACETAMOL",
+          genericName: "对乙酰氨基酚片",
+          indications: [{ text: "发热", icd10Code: "J06.9" }],
+          contraindications: [{ text: "严重肝功能不全" }],
+          adultDosage: {
+            doseAmount: "500",
+            doseUnit: "mg",
+            route: "oral",
+            frequency: "tid",
+            minDurationDays: 3,
+          },
+          sourceName: "官方说明书范本",
+          versionLabel: "2024V1",
+          reviewStatus: "APPROVED",
+        },
+      ],
+    });
+    const app = await appWith({
+      knowledgeReferenceCatalogRepository: catalogRepo,
+      prescriptionDraftRepository: drafts,
+      medicationCandidateProposer: proposerOf([
+        {
+          candidateId: "l4:para",
+          kind: "WESTERN_DRUG",
+          code: "PARACETAMOL",
+          displayName: "对乙酰氨基酚",
+          catalogItemId: CATALOG_ID,
+          evidence: [],
+          catalogBoundUsage: {
+            doseAmount: "500",
+            doseUnit: "mg",
+            route: "oral",
+            frequency: "tid",
+            durationDays: "3",
+          },
+        },
+      ]),
+      drugCatalogReader: drugCatalogReader({
+        ...catalogItem(),
+        clinicalCode: "PARACETAMOL",
+        name: "对乙酰氨基酚片",
+      }),
+    });
+    const generated = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(generated.statusCode).toBe(200);
+    const first = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates/l4:para/apply",
+      headers: { ...headers, "idempotency-key": "l4-apply-replay" },
+      payload: { expectedVersion: 0 },
+    });
+    expect(first.statusCode).toBe(200);
+    const replay = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates/l4:para/apply",
+      headers: { ...headers, "idempotency-key": "l4-apply-replay" },
+      payload: { expectedVersion: 0 },
+    });
+    expect(replay.statusCode).toBe(200);
+    expect(drafts.saveDraft).toHaveBeenCalledTimes(1);
+    const conflict = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates/l4:para/apply",
+      headers: { ...headers, "idempotency-key": "l4-apply-replay" },
+      payload: { expectedVersion: 1 },
+    });
+    expect(conflict.statusCode).toBe(409);
+    expect(conflict.json().error.code).toBe(
+      "MEDICATION_CANDIDATE_APPLY_IDEMPOTENCY_CONFLICT",
+    );
+    const receipt = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/medication-candidate-apply-operations/l4-apply-replay",
+      headers,
+    });
+    expect(receipt.statusCode).toBe(200);
+    expect(receipt.json().data.receipt.status).toBe("SUCCEEDED");
+    const nurseApp = await appWith({
+      principalResolver: principalFor("NURSE"),
+      prescriptionDraftRepository: drafts,
+    });
+    const nurseLookup = await nurseApp.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/medication-candidate-apply-operations/l4-apply-replay",
+      headers,
+    });
+    expect(nurseLookup.statusCode).toBe(403);
+  });
+
+  it("rejects apply when the client expectedVersion does not match the stored draft", async () => {
+    const drafts: PrescriptionDraftRepository = {
+      findDraft: vi.fn().mockResolvedValue({
+        id: "rx-stale",
+        encounterId: "encounter-7",
+        patientId: "patient-7",
+        status: "DRAFT",
+        version: 2,
+        authorId: "doctor-1",
+        lines: [],
+        provenance: {
+          sourceType: "manual",
+          authorId: "doctor-1",
+          contentHash: "a".repeat(64),
+          updatedAt: "2026-09-17T00:00:00.000Z",
+        },
+        uiCopy: prescriptionUiCopy,
+        signGate: {
+          allowed: false,
+          code: "SAFETY_EVALUATION_MISSING_OR_STALE",
+          message: "必须先对当前草稿版本完成安全检查。",
+        },
+        updatedAt: "2026-09-17T00:00:00.000Z",
+      }),
+      saveDraft: vi.fn(),
+      bindSafety: vi.fn(),
+      signDraft: vi.fn(),
+      declineDraft: vi.fn(),
+    };
+    const catalogRepo = new InMemoryKnowledgeReferenceCatalogRepository();
+    const releaseId = "11111111-2222-3333-4444-555555555578";
+    await catalogRepo.saveStagedRelease({
+      release: {
+        id: releaseId,
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        datasetId: "instruction-set",
+        sourceKind: "SYNTHETIC_TEST_ONLY",
+        title: "说明书批次",
+        publisher: "NMPA",
+        versionLabel: "2024V1",
+        licenseKind: "SYNTHETIC_TEST_ONLY",
+        sourceUrl: null,
+        sourceRevision: null,
+        contentSha256: "e".repeat(64),
+        rowCount: 1,
+        status: "ACTIVE",
+        reviewStatus: "APPROVED",
+        importedBy: "doctor-chief",
+        importedAt: "2026-09-18T00:00:00.000Z",
+        reviewedBy: "doctor-chief",
+        reviewedAt: "2026-09-18T00:00:00.000Z",
+        isPatientRecord: false,
+      },
+      audit: {
+        id: "22222222-3333-4444-5555-666666666678",
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        eventType: "KNOWLEDGE_RELEASE_ACTIVATED",
+        releaseId,
+        actorId: "doctor-chief",
+        actorRole: "DOCTOR",
+        correlationId: "corr-stale",
+        datasetId: "instruction-set",
+        contentSha256: "e".repeat(64),
+        rowCount: 1,
+        failureCode: null,
+        recordedAt: "2026-09-18T00:00:00.000Z",
+      },
+    });
+    await catalogRepo.saveDrugInstructions({
+      releaseId,
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      instructions: [
+        {
+          id: "33333333-4444-5555-6666-777777777778",
+          releaseId,
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          drugCode: "PARACETAMOL",
+          genericName: "对乙酰氨基酚片",
+          indications: [{ text: "发热", icd10Code: "J06.9" }],
+          contraindications: [{ text: "严重肝功能不全" }],
+          adultDosage: {
+            doseAmount: "500",
+            doseUnit: "mg",
+            route: "oral",
+            frequency: "tid",
+            minDurationDays: 3,
+          },
+          sourceName: "官方说明书范本",
+          versionLabel: "2024V1",
+          reviewStatus: "APPROVED",
+        },
+      ],
+    });
+    const app = await appWith({
+      knowledgeReferenceCatalogRepository: catalogRepo,
+      prescriptionDraftRepository: drafts,
+      medicationCandidateProposer: proposerOf([
+        {
+          candidateId: "l4:para",
+          kind: "WESTERN_DRUG",
+          code: "PARACETAMOL",
+          displayName: "对乙酰氨基酚",
+          catalogItemId: CATALOG_ID,
+          evidence: [],
+          catalogBoundUsage: {
+            doseAmount: "500",
+            doseUnit: "mg",
+            route: "oral",
+            frequency: "tid",
+            durationDays: "3",
+          },
+        },
+      ]),
+      drugCatalogReader: drugCatalogReader({
+        ...catalogItem(),
+        clinicalCode: "PARACETAMOL",
+        name: "对乙酰氨基酚片",
+      }),
+    });
+    const generated = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(generated.statusCode).toBe(200);
+    const applied = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates/l4:para/apply",
+      headers: { ...headers, "idempotency-key": "l4-apply-stale" },
+      payload: { expectedVersion: 0 },
+    });
+    expect(applied.statusCode).toBe(409);
+    expect(applied.json().error.code).toBe("PRESCRIPTION_VERSION_CONFLICT");
+    expect(drafts.saveDraft).not.toHaveBeenCalled();
+  });
+
+  it("returns 503 when L4 persist is unconfigured and denies clinic admin receipt lookup", async () => {
+    const unconfigured = buildApp({
+      principalResolver: principalFor("DOCTOR"),
+      clinicalGateway: gateway(),
+      clinicalRecordGateway: records(),
+      safetyRulePackProvider: safetyProvider(),
+      knowledgeReferenceCatalogRepository:
+        new InMemoryKnowledgeReferenceCatalogRepository(),
+      medicationCandidateProposer: new SyntheticMedicationCandidateProposer(),
+      drugCatalogReader: drugCatalogReader(),
+    });
+    apps.push(unconfigured);
+    const generated = await unconfigured.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(generated.statusCode).toBe(503);
+    expect(generated.json().error.code).toBe(
+      "L4_MEDICATION_CANDIDATE_AUDIT_UNCONFIGURED",
+    );
+    const applied = await unconfigured.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates/l4:para/apply",
+      headers: { ...headers, "idempotency-key": "l4-apply-unconfigured" },
+      payload: { expectedVersion: 0 },
+    });
+    expect(applied.statusCode).toBe(503);
+    expect(applied.json().error.code).toBe(
+      "PRESCRIPTION_WORKFLOW_UNCONFIGURED",
+    );
+    const admin = await appWith({
+      principalResolver: principalFor("CLINIC_ADMIN"),
+    });
+    const lookup = await admin.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/medication-candidate-apply-operations/l4-apply-replay",
+      headers,
+    });
+    expect(lookup.statusCode).toBe(403);
+    expect(lookup.json().error.code).toBe(
+      "MEDICATION_CANDIDATE_ACCESS_FORBIDDEN",
+    );
   });
 });

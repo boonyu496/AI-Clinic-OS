@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   applyMedicationCandidate,
   getPrescriptionDraft,
+  lookupMedicationCandidateApplyReceipt,
   requestMedicationCandidates,
   type MedicationCandidateView,
 } from "../api/clinic-api";
@@ -117,10 +118,15 @@ export function MedicationCandidatesPanel({
     setBusy(true);
     setApplyMessage(undefined);
     try {
+      const current = await getPrescriptionDraft(scopedEncounter).catch(() => ({
+        prescription: null,
+      }));
+      const expectedVersion = current.prescription?.version ?? 0;
       await applyMedicationCandidate(
         scopedEncounter,
         candidateId,
         operationKey,
+        expectedVersion,
       );
       if (
         seq !== requestSeq.current ||
@@ -157,13 +163,29 @@ export function MedicationCandidatesPanel({
     if (!gate) return;
     setBusy(true);
     try {
+      const lookedUp = await lookupMedicationCandidateApplyReceipt(
+        encounterId,
+        gate.operationKey,
+      );
+      if (lookedUp.receipt.status === "OUTCOME_UNKNOWN") {
+        setError(
+          `${encounterDraftWriteCopy.reconcileUnchanged} 原操作 ${gate.operationKey}。提交结果不明，请按原键对账。`,
+        );
+        return;
+      }
       await getPrescriptionDraft(encounterId);
       setError(
-        `${encounterDraftWriteCopy.reconcileUnchanged} 原操作 ${gate.operationKey}。${encounterDraftWriteCopy.serverReceiptMissing}`,
+        `${encounterDraftWriteCopy.reconcileUnchanged} 原操作 ${gate.operationKey}。`,
       );
-    } catch {
+    } catch (requestError) {
+      const status =
+        requestError &&
+        typeof requestError === "object" &&
+        "status" in requestError
+          ? Number((requestError as { status?: number }).status)
+          : undefined;
       setError(
-        `${encounterDraftWriteCopy.reconcileFailed} 原操作 ${gate.operationKey}。`,
+        `${status === 404 ? encounterDraftWriteCopy.reconcileUnchanged : encounterDraftWriteCopy.reconcileFailed} 原操作 ${gate.operationKey}。`,
       );
     } finally {
       setBusy(false);

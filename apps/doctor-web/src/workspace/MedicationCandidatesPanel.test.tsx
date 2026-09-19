@@ -564,8 +564,21 @@ describe("MedicationCandidatesPanel unknown apply outcome", () => {
   it("keeps the original apply key after a lost receipt and does not POST a second key", async () => {
     const keys: string[] = [];
     const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      if (String(url).includes("medication-candidate-apply-operations")) {
+        return {
+          ok: false,
+          status: 404,
+          json: async () => ({
+            error: {
+              code: "MEDICATION_CANDIDATE_APPLY_OPERATION_NOT_FOUND",
+              message: "未找到",
+            },
+          }),
+        };
+      }
       if (String(url).includes("/apply")) {
         keys.push(new Headers(init?.headers).get("Idempotency-Key") ?? "");
+        expect(init?.body).toBe(JSON.stringify({ expectedVersion: 1 }));
         throw new TypeError("Failed to fetch");
       }
       if (

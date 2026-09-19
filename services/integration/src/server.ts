@@ -28,9 +28,8 @@ import { PostgresSqlDatabase } from "./database/encounter-note-repository.js";
 import { LocalSafetyRulePackProvider } from "./adapters/safety/local-safety-rule-pack-provider.js";
 import { loadSignedClinicP0CoreRulePack } from "./adapters/safety/signed-clinic-rule-pack-loader.js";
 import { clinicP0CoreV1ContentHash } from "./adapters/safety/clinic-p0-core-rule-pack.js";
-import { InMemoryMedicationCandidateAuditRepository } from "./adapters/medication-candidates/in-memory-medication-candidate-audit-repository.js";
-import { InMemoryMedicationCandidateRunRepository } from "./adapters/medication-candidates/in-memory-medication-candidate-run-repository.js";
 import { SyntheticMedicationCandidateProposer } from "./adapters/medication-candidates/synthetic-medication-candidate-proposer.js";
+import { PostgresMedicationCandidateStore } from "./database/medication-candidate-store.js";
 import { PostgresPrescriptionSafetyAuditRepository } from "./database/prescription-safety-audit-repository.js";
 import { PostgresEncounterAccessAuditRepository } from "./database/encounter-access-audit-repository.js";
 import { PostgresClinicalAccessAuditRepository } from "./database/clinical-access-audit-repository.js";
@@ -181,10 +180,9 @@ const prescriptionSafetyAuditRepository = databaseDependencies
   ? new PostgresPrescriptionSafetyAuditRepository(databaseDependencies.database)
   : undefined;
 
-const medicationCandidateAuditRepository =
-  new InMemoryMedicationCandidateAuditRepository();
-const medicationCandidateRunRepository =
-  new InMemoryMedicationCandidateRunRepository();
+const medicationCandidateStore = databaseDependencies
+  ? new PostgresMedicationCandidateStore(databaseDependencies.database)
+  : undefined;
 const medicationCandidateProposer = new SyntheticMedicationCandidateProposer();
 
 const safetyRulePackProvider = new LocalSafetyRulePackProvider(
@@ -455,8 +453,14 @@ const app = buildApp({
   ...(prescriptionSafetyAuditRepository
     ? { prescriptionSafetyAuditRepository }
     : {}),
-  medicationCandidateAuditRepository,
-  medicationCandidateRunRepository,
+  ...(medicationCandidateStore
+    ? {
+        medicationCandidateAuditRepository: medicationCandidateStore,
+        medicationCandidateRunRepository: medicationCandidateStore,
+        medicationCandidateApplyReceiptRepository: medicationCandidateStore,
+        medicationCandidateApplyWriter: medicationCandidateStore,
+      }
+    : {}),
   medicationCandidateProposer,
   safetyRulePackProvider,
   clinicalAuditOperationKey:

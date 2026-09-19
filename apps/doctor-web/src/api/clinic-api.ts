@@ -3534,6 +3534,7 @@ export async function applyMedicationCandidate(
   encounterId: string,
   candidateId: string,
   idempotencyKey: string,
+  expectedVersion = 0,
 ): Promise<{
   signed: false;
   draftOnly: true;
@@ -3544,7 +3545,7 @@ export async function applyMedicationCandidate(
     encounterId,
     idempotencyKey,
     "l4-apply",
-    draftWritePayloadDigest({ candidateId }),
+    draftWritePayloadDigest({ candidateId, expectedVersion }),
   );
   try {
     const response = await apiRequest<unknown>(
@@ -3552,8 +3553,10 @@ export async function applyMedicationCandidate(
       {
         method: "POST",
         headers: {
+          "Content-Type": "application/json",
           "Idempotency-Key": idempotencyKey,
         },
+        body: JSON.stringify({ expectedVersion }),
       },
     );
     const parsed = readMedicationCandidateApplyReceipt(response);
@@ -3574,6 +3577,38 @@ export async function applyMedicationCandidate(
     );
     throw error;
   }
+}
+
+export async function lookupMedicationCandidateApplyReceipt(
+  encounterId: string,
+  idempotencyKey: string,
+): Promise<{
+  receipt: {
+    idempotencyKey: string;
+    payloadHash: string;
+    status: "SUCCEEDED" | "OUTCOME_UNKNOWN";
+    candidateId: string;
+    draftVersion: number | null;
+    createdAt: string;
+  };
+  prescription: { id: string; encounterId: string; version: number } | null;
+}> {
+  const response = await apiRequest<{
+    data: {
+      receipt: {
+        idempotencyKey: string;
+        payloadHash: string;
+        status: "SUCCEEDED" | "OUTCOME_UNKNOWN";
+        candidateId: string;
+        draftVersion: number | null;
+        createdAt: string;
+      };
+      prescription: { id: string; encounterId: string; version: number } | null;
+    };
+  }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/medication-candidate-apply-operations/${encodeURIComponent(idempotencyKey)}`,
+  );
+  return response.data;
 }
 
 export type DisplayFontScale = "standard" | "large" | "extra-large";

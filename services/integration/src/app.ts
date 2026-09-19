@@ -49,6 +49,8 @@ import type { KnowledgeRetrievalChunkRepository } from "./ports/knowledge-retrie
 import type { KnowledgeEmbeddingProvider } from "./ports/knowledge-embedding-provider.js";
 import type { MedicationCandidateProposer } from "./ports/medication-candidate-proposer.js";
 import type {
+  MedicationCandidateApplyReceiptRepository,
+  MedicationCandidateApplyWriter,
   MedicationCandidateAuditRepository,
   MedicationCandidateRunRepository,
 } from "./ports/medication-candidate-audit-repository.js";
@@ -161,6 +163,8 @@ export interface BuildAppOptions {
   medicationCandidateProposer?: MedicationCandidateProposer;
   medicationCandidateRunRepository?: MedicationCandidateRunRepository;
   medicationCandidateAuditRepository?: MedicationCandidateAuditRepository;
+  medicationCandidateApplyReceiptRepository?: MedicationCandidateApplyReceiptRepository;
+  medicationCandidateApplyWriter?: MedicationCandidateApplyWriter;
   inventoryStatusReader?: InventoryStatusReader;
   erpNextInventoryReader?: ErpNextInventoryReader;
   inventoryReminderErpItemCodes?: readonly string[];
@@ -792,6 +796,18 @@ export function buildApp(options: BuildAppOptions = {}) {
       ? {
           medicationCandidateAuditRepository:
             options.medicationCandidateAuditRepository,
+        }
+      : {}),
+    ...(options.medicationCandidateApplyReceiptRepository
+      ? {
+          medicationCandidateApplyReceiptRepository:
+            options.medicationCandidateApplyReceiptRepository,
+        }
+      : {}),
+    ...(options.medicationCandidateApplyWriter
+      ? {
+          medicationCandidateApplyWriter:
+            options.medicationCandidateApplyWriter,
         }
       : {}),
     ...(options.prescriptionDraftRepository

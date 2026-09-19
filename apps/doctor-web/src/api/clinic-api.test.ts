@@ -285,6 +285,24 @@ describe("encounter draft write API gate", () => {
     );
   });
 
+  it("sends client expectedVersion in the apply JSON body", async () => {
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      if (String(url).includes("/apply")) {
+        expect(init?.body).toBe(JSON.stringify({ expectedVersion: 3 }));
+        return applySuccess();
+      }
+      throw new Error(`unexpected ${String(url)}`);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    await applyMedicationCandidate(
+      "encounter-7",
+      "l4-ok",
+      "l4-apply:encounter-7:l4-ok:nonce-version",
+      3,
+    );
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it("clears the lock after definite unbound and forbidden pre-write rejections", async () => {
     const fetchMock = vi.fn(async (url: string) => {
       if (String(url).includes("/l4-unbound/apply")) {

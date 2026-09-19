@@ -193,6 +193,13 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
   async saveDraft(
     input: SavePrescriptionDraftInput,
   ): Promise<PrescriptionDraft> {
+    return this.database.transaction((tx) => this.saveDraftWith(tx, input));
+  }
+
+  async saveDraftWith(
+    tx: SqlExecutor,
+    input: SavePrescriptionDraftInput,
+  ): Promise<PrescriptionDraft> {
     const draft = prescriptionDraftInputSchema.parse(input.draft);
     const contentHash = prescriptionContentHash(draft.lines);
     const idempotencyHash = hash(input.idempotencyKey);
@@ -200,36 +207,36 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
     const status =
       sourceType === "AI_GENERATED" ? "DRAFT_AI_GENERATED" : "DRAFT";
 
-    return this.database.transaction(async (tx) => {
-      const existing = await tx.query<PrescriptionDraftRow>(
-        `SELECT ${RETURNING_COLUMNS}
+    const existing = await tx.query<PrescriptionDraftRow>(
+      `SELECT ${RETURNING_COLUMNS}
          FROM prescription_draft
          WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3`,
-        [input.context.tenantId, input.context.clinicId, input.encounterId],
-      );
-      const current = existing.rows[0];
-      if (current) {
-        assertEditable(current.status);
-        if (
-          draft.expectedVersion !== undefined &&
-          draft.expectedVersion !== current.version
-        ) {
-          throw new AppError(
-            409,
-            "PRESCRIPTION_VERSION_CONFLICT",
-            "处方草稿版本冲突，请刷新后重试。",
-            false,
-          );
-        }
-        const nextOriginalAiSnapshotHash =
-          current.original_ai_snapshot_hash ??
-          (sourceType === "AI_GENERATED" ? contentHash : null);
-        const copiedFromSpecified = draft.copiedFrom !== undefined;
-        const copiedFromJson = draft.copiedFrom
-          ? JSON.stringify(draft.copiedFrom)
-          : null;
-        const updated = await tx.query<PrescriptionDraftRow>(
-          `UPDATE prescription_draft
+      [input.context.tenantId, input.context.clinicId, input.encounterId],
+    );
+    const current = existing.rows[0];
+    if (current) {
+      assertEditable(current.status);
+      if (
+        draft.expectedVersion !== undefined &&
+        draft.expectedVersion !== current.version
+      ) {
+        throw new AppError(
+          409,
+          "PRESCRIPTION_VERSION_CONFLICT",
+          "处方草稿版本冲突，请刷新后重试。",
+          false,
+        );
+      }
+      const nextOriginalAiSnapshotHash =
+        current.original_ai_snapshot_hash ??
+        (sourceType === "AI_GENERATED" ? contentHash : null);
+      const copiedFromSpecified = draft.copiedFrom !== undefined;
+      const copiedFromJson = draft.copiedFrom
+        ? JSON.stringify(draft.copiedFrom)
+        : null;
+      const casVersion = draft.expectedVersion ?? current.version;
+      const updated = await tx.query<PrescriptionDraftRow>(
+        `UPDATE prescription_draft
            SET patient_id = $4, status = $5, version = version + 1, author_id = $6,
                lines_json = $7::jsonb, content_hash = $8, source_type = $9,
                original_ai_snapshot_hash = $10, safety_overall_outcome = NULL,
@@ -243,39 +250,9 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
                copied_from_json = CASE WHEN $14 THEN $13::jsonb ELSE copied_from_json END,
                updated_at = CURRENT_TIMESTAMP
            WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3
+             AND version = $15
            RETURNING ${RETURNING_COLUMNS}`,
-          [
-            input.context.tenantId,
-            input.context.clinicId,
-            input.encounterId,
-            input.patientId,
-            status,
-            input.authorId,
-            JSON.stringify(draft.lines),
-            contentHash,
-            sourceType,
-            nextOriginalAiSnapshotHash,
-            idempotencyHash,
-            input.correlationId,
-            copiedFromJson,
-            copiedFromSpecified,
-          ],
-        );
-        return toDraft(updated.rows[0]!);
-      }
-
-      const created = await tx.query<PrescriptionDraftRow>(
-        `INSERT INTO prescription_draft (
-           id, tenant_id, clinic_id, encounter_id, patient_id, status, version,
-           author_id, lines_json, content_hash, source_type,
-           original_ai_snapshot_hash, idempotency_key_hash, last_correlation_id,
-           copied_from_json
-         ) VALUES (
-           $1, $2, $3, $4, $5, $6, 1, $7, $8::jsonb, $9, $10, $11, $12, $13, $14::jsonb
-         )
-         RETURNING ${RETURNING_COLUMNS}`,
         [
-          randomUUID(),
           input.context.tenantId,
           input.context.clinicId,
           input.encounterId,
@@ -285,14 +262,53 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
           JSON.stringify(draft.lines),
           contentHash,
           sourceType,
-          sourceType === "AI_GENERATED" ? contentHash : null,
+          nextOriginalAiSnapshotHash,
           idempotencyHash,
           input.correlationId,
-          draft.copiedFrom ? JSON.stringify(draft.copiedFrom) : null,
+          copiedFromJson,
+          copiedFromSpecified,
+          casVersion,
         ],
       );
-      return toDraft(created.rows[0]!);
-    });
+      if (!updated.rows[0]) {
+        throw new AppError(
+          409,
+          "PRESCRIPTION_VERSION_CONFLICT",
+          "处方草稿版本冲突，请刷新后重试。",
+          false,
+        );
+      }
+      return toDraft(updated.rows[0]);
+    }
+
+    const created = await tx.query<PrescriptionDraftRow>(
+      `INSERT INTO prescription_draft (
+           id, tenant_id, clinic_id, encounter_id, patient_id, status, version,
+           author_id, lines_json, content_hash, source_type,
+           original_ai_snapshot_hash, idempotency_key_hash, last_correlation_id,
+           copied_from_json
+         ) VALUES (
+           $1, $2, $3, $4, $5, $6, 1, $7, $8::jsonb, $9, $10, $11, $12, $13, $14::jsonb
+         )
+         RETURNING ${RETURNING_COLUMNS}`,
+      [
+        randomUUID(),
+        input.context.tenantId,
+        input.context.clinicId,
+        input.encounterId,
+        input.patientId,
+        status,
+        input.authorId,
+        JSON.stringify(draft.lines),
+        contentHash,
+        sourceType,
+        sourceType === "AI_GENERATED" ? contentHash : null,
+        idempotencyHash,
+        input.correlationId,
+        draft.copiedFrom ? JSON.stringify(draft.copiedFrom) : null,
+      ],
+    );
+    return toDraft(created.rows[0]!);
   }
 
   async bindSafety(
