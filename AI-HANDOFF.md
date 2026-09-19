@@ -5714,7 +5714,7 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 ## 2026-09-19 11:16 GMT+8 — cursor@host — ACI-0240 S1 实施完成（AWAITING_VALIDATION）
 
 - 执行 AI 身份：`cursor@host`
-- 更新时间与状态：2026-09-19 11:16 GMT+8；**AWAITING_VALIDATION**。隔离工作树 `C:/Temp/clinic-aci0240-s1`，分支 `candidate/aci-0240-s1`，父提交 `0acaaec3abe4e0ecd33aef0f71b1776245e0103b`。候选 SHA 待本轮提交盖章。证据上限 **`TESTED`**。未合入 main、未 push、未部署。
+- 更新时间与状态：2026-09-19 11:16 GMT+8；**AWAITING_VALIDATION**。隔离工作树 `C:/Temp/clinic-aci0240-s1`，分支 `candidate/aci-0240-s1`，实施提交 `a4064900e76fbe1642a6bec5fcddf03d381d40d5`（父提交 `0acaaec3abe4e0ecd33aef0f71b1776245e0103b`）。证据上限 **`TESTED`**。未合入 main、未 push、未部署。
 - 任务目标：31 计划 S1 / WP-3.2：剩余患者事实适用性、诊断-说明书适应证/人群匹配、apply 整方重评。
 - 完成结果：
   1. gateway `listSafetyObservations` 进入快照；空列表/读取失败不得 NORMAL；Condition 与 Observation 对立编码 CONFLICT；仅命中既有妊娠/肝肾码表时升格。
@@ -5729,9 +5729,8 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 数据归属/权限/审计/临床安全影响：Observation/过敏/诊断/在用药仍只从租户范围 FHIR 适配器读取，不新建患者表。知识说明书仍属参考层。缺适用事实弃答；整方阻断不写入草稿。不自动签方/发药。第 13.4 节仍冻结。
 - 阻塞或剩余风险：共享树脏；ACI-0239 待 AP-023901；叠在 V1 不等于已合入。实施者不得自签。
 - 下一步明确动作：
-  1. 隔离提交并盖章 exact SHA；
-  2. 释放共享在岗锁回 `FREE`；
-  3. 移交 `antigravity@host` 对 exact SHA 出具 VR-024001；未经另授不 merge/push/deploy。不要 `/loop` 连到 R1。
+  1. 释放共享在岗锁回 `FREE`；
+  2. 移交 `antigravity@host` 对隔离 HEAD exact SHA 出具 VR-024001；未经另授不 merge/push/deploy。不要 `/loop` 连到 R1。
 - 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。
 
 

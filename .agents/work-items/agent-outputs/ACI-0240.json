@@ -5,7 +5,7 @@
   "status": "AWAITING_VALIDATION",
   "candidate_summary": "ACI-0240 S1: Observation into safety snapshot (empty/failed never NORMAL; Condition vs Observation CONFLICT); exact ICD indication match and pediatric adultDosage abstention; apply-time whole-prescription re-evaluation of current meds + draft + this candidate. BLOCKED does not write prescription_draft. Fake FHIR gateway only. R1/K1 not implemented. Browser E2E NOT_TESTED. Implementer must not self-accept.",
   "base_sha": "0acaaec3abe4e0ecd33aef0f71b1776245e0103b",
-  "code_sha": "PENDING_STAMP",
+  "code_sha": "a4064900e76fbe1642a6bec5fcddf03d381d40d5",
   "changed_paths": [
     ".agents/work-items/ACI-0240.json",
     ".agents/work-items/agent-outputs/ACI-0240.json",

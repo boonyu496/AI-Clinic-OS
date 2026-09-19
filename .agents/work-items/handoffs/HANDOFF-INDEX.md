@@ -183,7 +183,7 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 ## 当前安全下一步
 
-0. ACI-0240 S1 为 `AWAITING_VALIDATION`（隔离分支 `candidate/aci-0240-s1`）。交 `antigravity@host` 对 exact SHA 独立复核。未经另授不 merge/push/deploy。ACI-0239 仍为 V1 `VALIDATED_CANDIDATE` `0acaaec`，待 AP-023901。第 13.4 节缺事实默认 PASS 仍冻结。
+0. ACI-0240 S1 为 `AWAITING_VALIDATION`（隔离分支 `candidate/aci-0240-s1`，实施 SHA `a4064900e76fbe1642a6bec5fcddf03d381d40d5`）。交 `antigravity@host` 对隔离 HEAD exact SHA 独立复核。未经另授不 merge/push/deploy。ACI-0239 仍为 V1 `VALIDATED_CANDIDATE` `0acaaec`，待 AP-023901。第 13.4 节缺事实默认 PASS 仍冻结。
 1. ACI-0209～0218 已由 antigravity@host 统一复核并出具 VR-020901～VR-021801 全部 PASS，所有者正式授权最终验收、交付合入、推送远程与云测试预览站部署。
 2. 真实试点与生产部署仍服从交付计划第 13.1 / 13.2 节门禁，非真实患者切流。
 
