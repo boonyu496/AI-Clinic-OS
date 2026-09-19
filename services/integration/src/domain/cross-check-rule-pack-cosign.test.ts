@@ -77,7 +77,7 @@ describe("cross-check rule pack co-sign remain closed", () => {
     expect(raw.pairwiseRules).toEqual([]);
     expect(raw.signed).toBe(false);
     expect(raw.productionPinned).toBe(false);
-    expect(raw.coverage.CROSS_FORMULARY_MIX).toBe("COVERED");
+    expect(raw.coverage.CROSS_FORMULARY_MIX).toBe("NOT_COVERED");
     expect(raw.contentHash).toBe(pack.contentHash);
   });
 });

@@ -239,16 +239,39 @@ async function assembleCrossFormularyBackground(input: {
   const currentMedicationConfirmed =
     input.snapshot.families.find((family) => family.id === "CURRENT_MEDICATION")
       ?.status === "CONFIRMED";
+  const failClosed = (): {
+    ingredients: ReturnType<
+      typeof collectBackgroundCrossFormularyIngredients
+    >["ingredients"];
+    unexpanded: true;
+    currentMedicationNotEstablished: false;
+    tcmPatentCodes: Set<string>;
+  } => ({
+    ingredients: [],
+    unexpanded: true,
+    currentMedicationNotEstablished: false,
+    tcmPatentCodes: new Set(),
+  });
+  if (!input.drafts) {
+    return failClosed();
+  }
   let draftDrugCodes: string[] = [];
-  if (input.drafts) {
+  try {
     const draft = await input.drafts.findDraft({
       context: input.context,
       encounterId: input.encounterId,
       patientId: input.patientId,
     });
-    draftDrugCodes = (draft?.lines ?? [])
-      .map((line) => line.drugCode.trim())
-      .filter((code) => code.length > 0);
+    if (
+      draft &&
+      (draft.patientId !== input.patientId ||
+        draft.encounterId !== input.encounterId)
+    ) {
+      return failClosed();
+    }
+    draftDrugCodes = (draft?.lines ?? []).map((line) => line.drugCode);
+  } catch {
+    return failClosed();
   }
   const index = await loadPublishedIngredientIndex({
     tenantId: input.context.tenantId,

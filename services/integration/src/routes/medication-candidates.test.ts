@@ -195,6 +195,81 @@ function proposerOf(
   };
 }
 
+function trustedEmptyDrafts(): PrescriptionDraftRepository {
+  return {
+    findDraft: vi.fn().mockResolvedValue(undefined),
+    saveDraft: vi.fn(),
+    bindSafety: vi.fn(),
+    signDraft: vi.fn(),
+    declineDraft: vi.fn(),
+  };
+}
+
+async function seedPublishedWesternIdentities(
+  catalog: InMemoryKnowledgeReferenceCatalogRepository,
+  codes: readonly string[],
+  input: { releaseId: string; contentSha256: string },
+): Promise<void> {
+  await catalog.saveStagedRelease({
+    release: {
+      id: input.releaseId,
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      datasetId: `clinic.western.${input.releaseId.slice(0, 8)}`,
+      sourceKind: "INTERNAL",
+      title: "已发布西药身份",
+      publisher: "本诊所",
+      versionLabel: "x1-v1",
+      licenseKind: "FIRST_PARTY_CLINIC_AUTHORED",
+      sourceUrl: null,
+      sourceRevision: null,
+      contentSha256: input.contentSha256,
+      rowCount: codes.length,
+      status: "ACTIVE",
+      reviewStatus: "APPROVED",
+      importedBy: "doctor-1",
+      importedAt: "2026-09-19T00:00:00.000Z",
+      reviewedBy: "doctor-1",
+      reviewedAt: "2026-09-19T00:00:00.000Z",
+      isPatientRecord: false,
+    },
+    drugs: codes.map((code, index) => ({
+      id: `ffffffff-${input.releaseId.slice(9, 13)}-4fff-8fff-${String(index + 1).padStart(12, "0")}`,
+      releaseId: input.releaseId,
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      drugType: "WESTERN" as const,
+      genericName: code,
+      pinyin: null,
+      aliases: null,
+      approvalNumber: null,
+      atcCode: null,
+      nedlCode: code,
+      dosageForm: "片剂",
+      strength: null,
+      manufacturer: null,
+      dataSource: "NEDL_SYNTHETIC" as const,
+      reviewStatus: "APPROVED" as const,
+      isPatientRecord: false as const,
+    })),
+    audit: {
+      id: `eeeeeeee-${input.releaseId.slice(9, 13)}-4eee-8eee-eeeeeeeeeeee`,
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      eventType: "KNOWLEDGE_RELEASE_ACTIVATED",
+      releaseId: input.releaseId,
+      actorId: "doctor-1",
+      actorRole: "DOCTOR",
+      correlationId: "corr-west-id",
+      datasetId: `clinic.western.${input.releaseId.slice(0, 8)}`,
+      contentSha256: input.contentSha256,
+      rowCount: codes.length,
+      failureCode: null,
+      recordedAt: "2026-09-19T00:00:00.000Z",
+    },
+  });
+}
+
 async function appWith(overrides: Parameters<typeof buildApp>[0] = {}) {
   const audit =
     overrides.medicationCandidateAuditRepository ??
@@ -205,7 +280,9 @@ async function appWith(overrides: Parameters<typeof buildApp>[0] = {}) {
   const runs =
     overrides.medicationCandidateRunRepository ??
     new InMemoryMedicationCandidateRunRepository();
-  const drafts = overrides.prescriptionDraftRepository;
+  const drafts = Object.hasOwn(overrides, "prescriptionDraftRepository")
+    ? overrides.prescriptionDraftRepository
+    : trustedEmptyDrafts();
   const writer =
     overrides.medicationCandidateApplyWriter ??
     (drafts
@@ -229,6 +306,7 @@ async function appWith(overrides: Parameters<typeof buildApp>[0] = {}) {
     medicationCandidateRunRepository: runs,
     medicationCandidateApplyReceiptRepository: receipts,
     ...(writer ? { medicationCandidateApplyWriter: writer } : {}),
+    ...(drafts ? { prescriptionDraftRepository: drafts } : {}),
   });
   apps.push(app);
   return app;
@@ -756,6 +834,11 @@ describe("medication candidate API", () => {
       signDraft: vi.fn(),
       declineDraft: vi.fn(),
     };
+    const catalog = new InMemoryKnowledgeReferenceCatalogRepository();
+    await seedPublishedWesternIdentities(catalog, ["WARFARIN", "IBUPROFEN"], {
+      releaseId: "aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa",
+      contentSha256: "11".repeat(32),
+    });
     const ibuItem = {
       ...catalogItem(),
       id: "ibu-cat-1",
@@ -766,6 +849,7 @@ describe("medication candidate API", () => {
     const app = await appWith({
       medicationCandidateRunRepository: runs,
       prescriptionDraftRepository: drafts,
+      knowledgeReferenceCatalogRepository: catalog,
       drugCatalogReader: {
         search: vi.fn().mockResolvedValue([ibuItem]),
         findById: vi.fn().mockResolvedValue(ibuItem),
@@ -1587,6 +1671,14 @@ describe("medication candidate API", () => {
         },
       ],
     });
+    await seedPublishedWesternIdentities(
+      catalogRepo,
+      ["IBUPROFEN", "ASPIRIN"],
+      {
+        releaseId: "cccccccc-2222-4222-8222-cccccccccccc",
+        contentSha256: "44".repeat(32),
+      },
+    );
     const drafts: PrescriptionDraftRepository = {
       saveDraft: vi.fn(),
       findDraft: vi.fn().mockResolvedValue({
@@ -1723,6 +1815,10 @@ describe("medication candidate API", () => {
           reviewStatus: "APPROVED",
         },
       ],
+    });
+    await seedPublishedWesternIdentities(catalogRepo, ["WARFARIN"], {
+      releaseId: "bbbbbbbb-2222-4222-8222-bbbbbbbbbbbb",
+      contentSha256: "22".repeat(32),
     });
     const drafts: PrescriptionDraftRepository = {
       saveDraft: vi.fn().mockImplementation(async (input) => ({
@@ -2115,6 +2211,171 @@ describe("medication candidate API", () => {
     expect(applied.statusCode).toBe(409);
     expect(applied.json().error.code).toBe("PRESCRIPTION_VERSION_CONFLICT");
     expect(drafts.saveDraft).not.toHaveBeenCalled();
+  });
+
+  it("fails closed when generate has no prescription draft repository", async () => {
+    const app = await appWith({
+      prescriptionDraftRepository: undefined,
+      medicationCandidateProposer: proposerOf([
+        {
+          candidateId: "l4:para-nodraft",
+          kind: "WESTERN_DRUG",
+          code: "PARACETAMOL",
+          displayName: "对乙酰氨基酚",
+          evidence: [],
+        },
+      ]),
+    });
+    const generated = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(generated.statusCode).toBe(200);
+    const candidate = generated.json().data.candidates[0];
+    expect(candidate.selectable).toBe(false);
+    expect(candidate.safety.l4SafetyPassed).toBe(false);
+    expect(candidate.safety.findings[0]).toMatchObject({
+      checkKind: "CROSS_FORMULARY_MIX",
+      outcome: "ABSTAIN",
+      code: "CROSS_FORMULARY_INGREDIENT_UNEXPANDED",
+    });
+  });
+
+  it("fails closed when findDraft throws or returns a draft bound to another patient", async () => {
+    const throwingDrafts: PrescriptionDraftRepository = {
+      findDraft: vi.fn().mockRejectedValue(new Error("draft store down")),
+      saveDraft: vi.fn(),
+      bindSafety: vi.fn(),
+      signDraft: vi.fn(),
+      declineDraft: vi.fn(),
+    };
+    const crossedDrafts: PrescriptionDraftRepository = {
+      findDraft: vi.fn().mockResolvedValue({
+        id: "draft-other",
+        encounterId: "encounter-7",
+        patientId: "patient-other",
+        version: 1,
+        lines: [],
+      }),
+      saveDraft: vi.fn(),
+      bindSafety: vi.fn(),
+      signDraft: vi.fn(),
+      declineDraft: vi.fn(),
+    };
+    const proposed = proposerOf([
+      {
+        candidateId: "l4:para-draft-fail",
+        kind: "WESTERN_DRUG",
+        code: "PARACETAMOL",
+        displayName: "对乙酰氨基酚",
+        evidence: [],
+      },
+    ]);
+    for (const drafts of [throwingDrafts, crossedDrafts]) {
+      const app = await appWith({
+        prescriptionDraftRepository: drafts,
+        medicationCandidateProposer: proposed,
+      });
+      const generated = await app.inject({
+        method: "POST",
+        url: "/v1/encounters/encounter-7/medication-candidates",
+        headers,
+      });
+      expect(generated.statusCode).toBe(200);
+      const candidate = generated.json().data.candidates[0];
+      expect(candidate.selectable).toBe(false);
+      expect(candidate.safety.l4SafetyPassed).toBe(false);
+      expect(candidate.safety.findings[0].code).toBe(
+        "CROSS_FORMULARY_INGREDIENT_UNEXPANDED",
+      );
+    }
+  });
+
+  it("fails closed when an unpublished current-medication or draft code cannot be classified", async () => {
+    const drafts: PrescriptionDraftRepository = {
+      findDraft: vi.fn().mockResolvedValue({
+        id: "draft-unknown",
+        encounterId: "encounter-7",
+        patientId: "patient-7",
+        version: 1,
+        lines: [
+          {
+            lineId: "draft-unknown-line",
+            catalogItemId: CATALOG_ID,
+            drugCode: "UNKNOWN_COMPOUND",
+            drugDisplayName: "未知复方",
+            allergenCodes: [],
+            doseAmount: "1",
+            doseUnit: "tablet",
+            route: "oral",
+            frequency: "tid",
+            durationDays: "3",
+            totalQuantity: "1",
+            dispensingUnit: "box",
+            doseUnitLabel: "片",
+            routeLabel: "口服",
+            frequencyLabel: "每日三次",
+            dispensingUnitLabel: "盒",
+          },
+        ],
+      }),
+      saveDraft: vi.fn(),
+      bindSafety: vi.fn(),
+      signDraft: vi.fn(),
+      declineDraft: vi.fn(),
+    };
+    const unpublishedCurrent = await appWith({
+      prescriptionDraftRepository: trustedEmptyDrafts(),
+      clinicalRecordGateway: records({
+        listMedicationRequests: vi.fn().mockResolvedValue([
+          {
+            id: "mr-unknown",
+            patientId: "patient-7",
+            status: "active",
+            intent: "order",
+            drugCode: "UNKNOWN_CODE",
+            drugDisplayName: "未知在用药",
+            authoredOn: "2026-09-01T00:00:00.000Z",
+          },
+        ]),
+      }),
+      medicationCandidateProposer: proposerOf([
+        {
+          candidateId: "l4:para-unknown-current",
+          kind: "WESTERN_DRUG",
+          code: "PARACETAMOL",
+          displayName: "对乙酰氨基酚",
+          evidence: [],
+        },
+      ]),
+    });
+    const unpublishedDraft = await appWith({
+      prescriptionDraftRepository: drafts,
+      medicationCandidateProposer: proposerOf([
+        {
+          candidateId: "l4:para-unknown-draft",
+          kind: "WESTERN_DRUG",
+          code: "PARACETAMOL",
+          displayName: "对乙酰氨基酚",
+          evidence: [],
+        },
+      ]),
+    });
+    for (const app of [unpublishedCurrent, unpublishedDraft]) {
+      const generated = await app.inject({
+        method: "POST",
+        url: "/v1/encounters/encounter-7/medication-candidates",
+        headers,
+      });
+      expect(generated.statusCode).toBe(200);
+      const candidate = generated.json().data.candidates[0];
+      expect(candidate.selectable).toBe(false);
+      expect(candidate.safety.l4SafetyPassed).toBe(false);
+      expect(candidate.safety.findings[0].code).toBe(
+        "CROSS_FORMULARY_INGREDIENT_UNEXPANDED",
+      );
+    }
   });
 
   it("returns 503 when L4 persist is unconfigured and denies clinic admin receipt lookup", async () => {
@@ -2694,6 +2955,10 @@ describe("medication candidate published TCM formula expansion", () => {
   it("abstains a published formula candidate when an active western medication is already in use", async () => {
     const catalog = new InMemoryKnowledgeReferenceCatalogRepository();
     await seedIncompatFormula(catalog);
+    await seedPublishedWesternIdentities(catalog, ["AMOXICILLIN"], {
+      releaseId: "aaaaaaaa-3333-4333-8333-aaaaaaaaaaaa",
+      contentSha256: "33".repeat(32),
+    });
     const drafts: PrescriptionDraftRepository = {
       findDraft: vi.fn().mockResolvedValue(undefined),
       saveDraft: vi.fn(),

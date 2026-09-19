@@ -19,6 +19,7 @@ export function unsignedCrossCheckSafetyIdentity(): {
     contentHash: pin.contentHash,
     signed: false,
     productionPinned: false,
+    coverage: pin.coverage,
     hasPairwiseCoverage: false,
   };
 }

@@ -5,8 +5,8 @@
   "signed": false,
   "productionPinned": false,
   "coverage": {
-    "CROSS_FORMULARY_MIX": "COVERED"
+    "CROSS_FORMULARY_MIX": "NOT_COVERED"
   },
   "pairwiseRules": [],
-  "contentHash": "4b7df22d32142418987bf5ed2fb281f4c827765c8bcb8b63b89c0fbd212856ab"
+  "contentHash": "3789a1cc18353afc0987d6d175374619d67a0da5d4f7fb9e0909a99841b5cfc8"
 }

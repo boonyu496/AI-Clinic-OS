@@ -273,6 +273,76 @@ describe("medication candidate domain", () => {
     expect(result.candidates[0]?.safety.findings[0]?.code).toBe(
       "CROSS_FORMULARY_INGREDIENT_UNEXPANDED",
     );
+    expect(result.candidates[0]?.safety.engineVersion).toBe(
+      "cross-formulary-mix-v1",
+    );
+  });
+
+  it("changes inputHash when candidate knowledge classification or cross-check pack identity changes", () => {
+    const baseline = assembleMedicationCandidateResult({
+      snapshot: snapshot(),
+      diagnoses: [condition()],
+      proposed: [proposed()],
+      westernPack,
+      tcmPack,
+      patientId: "patient-1",
+      encounterId: "encounter-1",
+    });
+    const classified = assembleMedicationCandidateResult({
+      snapshot: snapshot(),
+      diagnoses: [condition()],
+      proposed: [proposed({ knowledgeDrugType: "TCM_PATENT" })],
+      westernPack,
+      tcmPack,
+      patientId: "patient-1",
+      encounterId: "encounter-1",
+    });
+    const knowledgeVersion = assembleMedicationCandidateResult({
+      snapshot: snapshot(),
+      diagnoses: [condition()],
+      proposed: [
+        proposed({
+          evidence: [
+            evidence({ version: "wp32-v2", contentSha256: "b".repeat(64) }),
+          ],
+        }),
+      ],
+      westernPack,
+      tcmPack,
+      patientId: "patient-1",
+      encounterId: "encounter-1",
+    });
+    const otherPack = assembleMedicationCandidateResult({
+      snapshot: snapshot(),
+      diagnoses: [condition()],
+      proposed: [proposed()],
+      westernPack,
+      tcmPack,
+      patientId: "patient-1",
+      encounterId: "encounter-1",
+      crossCheckPack: {
+        rulePackId: "clinic.p0.cross-check",
+        rulePackVersion: "1",
+        contentHash: "c".repeat(64),
+        signed: false,
+        productionPinned: false,
+        coverage: "NOT_COVERED",
+        hasPairwiseCoverage: false,
+      },
+    });
+    const replay = assembleMedicationCandidateResult({
+      snapshot: snapshot(),
+      diagnoses: [condition()],
+      proposed: [proposed()],
+      westernPack,
+      tcmPack,
+      patientId: "patient-1",
+      encounterId: "encounter-1",
+    });
+    expect(classified.inputHash).not.toBe(baseline.inputHash);
+    expect(knowledgeVersion.inputHash).not.toBe(baseline.inputHash);
+    expect(otherPack.inputHash).not.toBe(baseline.inputHash);
+    expect(replay.inputHash).toBe(baseline.inputHash);
   });
 
   it("fails closed when current medications are not established", () => {

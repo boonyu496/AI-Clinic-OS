@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { unsignedCrossCheckSafetyIdentity } from "./cross-check-rule-pack-cosign.js";
 import {
   classifyPublishedIngredientCode,
   collectBackgroundCrossFormularyIngredients,
@@ -7,11 +8,7 @@ import {
   evaluateCrossFormularyMix,
 } from "./cross-formulary.js";
 
-const unsignedPack = {
-  signed: false,
-  productionPinned: false,
-  hasPairwiseCoverage: false,
-};
+const unsignedPack = unsignedCrossCheckSafetyIdentity();
 
 describe("cross-formulary ingredient mix", () => {
   it("does not treat mixed alternative candidates as simultaneous use", () => {
@@ -92,27 +89,32 @@ describe("cross-formulary ingredient mix", () => {
         candidate: [{ source: "CANDIDATE", code: "gancao", side: "TCM" }],
         unexpanded: false,
         pack: {
+          ...unsignedPack,
           signed: true,
           productionPinned: false,
           hasPairwiseCoverage: true,
+          coverage: "COVERED",
         },
       }),
     ).toEqual({ outcome: "ABSTAIN", code: CROSS_FORMULARY_UNAVAILABLE });
   });
 
-  it("classifies published herb and western codes and refuses patents without composition", () => {
+  it("classifies published herb and western codes and refuses patents, formulas, blanks, unknowns, and ambiguous codes", () => {
     const herbCodes = new Set(["gancao"]);
     const westernDrugCodes = new Set(["PARACETAMOL"]);
     const tcmPatentCodes = new Set(["PUDILAN"]);
     const formulaCodes = new Set(["XIAOQINGLONG"]);
+    const index = {
+      herbCodes,
+      westernDrugCodes,
+      tcmPatentCodes,
+      formulaCodes,
+    };
     expect(
       classifyPublishedIngredientCode({
         code: "gancao",
         source: "DRAFT",
-        herbCodes,
-        westernDrugCodes,
-        tcmPatentCodes,
-        formulaCodes,
+        ...index,
       }),
     ).toEqual({
       ok: true,
@@ -120,29 +122,54 @@ describe("cross-formulary ingredient mix", () => {
     });
     expect(
       classifyPublishedIngredientCode({
-        code: "UNKNOWN_CODE",
+        code: "PARACETAMOL",
         source: "CURRENT_MEDICATION",
-        herbCodes,
-        westernDrugCodes,
-        tcmPatentCodes,
-        formulaCodes,
+        ...index,
       }),
     ).toEqual({
       ok: true,
       ingredient: {
         source: "CURRENT_MEDICATION",
-        code: "UNKNOWN_CODE",
+        code: "PARACETAMOL",
         side: "WESTERN",
       },
     });
     expect(
       classifyPublishedIngredientCode({
+        code: "UNKNOWN_CODE",
+        source: "CURRENT_MEDICATION",
+        ...index,
+      }),
+    ).toEqual({ ok: false, code: CROSS_FORMULARY_INGREDIENT_UNEXPANDED });
+    expect(
+      classifyPublishedIngredientCode({
+        code: "  ",
+        source: "DRAFT",
+        ...index,
+      }),
+    ).toEqual({ ok: false, code: CROSS_FORMULARY_INGREDIENT_UNEXPANDED });
+    expect(
+      classifyPublishedIngredientCode({
         code: "PUDILAN",
         source: "CURRENT_MEDICATION",
-        herbCodes,
-        westernDrugCodes,
-        tcmPatentCodes,
-        formulaCodes,
+        ...index,
+      }),
+    ).toEqual({ ok: false, code: CROSS_FORMULARY_INGREDIENT_UNEXPANDED });
+    expect(
+      classifyPublishedIngredientCode({
+        code: "XIAOQINGLONG",
+        source: "DRAFT",
+        ...index,
+      }),
+    ).toEqual({ ok: false, code: CROSS_FORMULARY_INGREDIENT_UNEXPANDED });
+    expect(
+      classifyPublishedIngredientCode({
+        code: "SHARED",
+        source: "CURRENT_MEDICATION",
+        herbCodes: new Set(["SHARED"]),
+        westernDrugCodes: new Set(["SHARED"]),
+        tcmPatentCodes: new Set(),
+        formulaCodes: new Set(),
       }),
     ).toEqual({ ok: false, code: CROSS_FORMULARY_INGREDIENT_UNEXPANDED });
   });
@@ -173,6 +200,14 @@ describe("cross-formulary ingredient mix", () => {
       unexpanded: false,
       currentMedicationNotEstablished: false,
     });
+    expect(
+      collectBackgroundCrossFormularyIngredients({
+        currentMedicationCodes: ["UNKNOWN_CODE"],
+        currentMedicationConfirmed: true,
+        draftDrugCodes: [""],
+        ...index,
+      }).unexpanded,
+    ).toBe(true);
     expect(
       collectBackgroundCrossFormularyIngredients({
         currentMedicationCodes: ["PUDILAN"],

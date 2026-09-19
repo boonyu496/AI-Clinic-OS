@@ -1,6 +1,11 @@
 export const CROSS_FORMULARY_UNAVAILABLE = "CROSS_FORMULARY_UNAVAILABLE";
 export const CROSS_FORMULARY_INGREDIENT_UNEXPANDED =
   "CROSS_FORMULARY_INGREDIENT_UNEXPANDED";
+export const crossFormularyEngineVersion = "cross-formulary-mix-v1";
+
+export const crossFormularyCoverageStates = ["COVERED", "NOT_COVERED"] as const;
+export type CrossFormularyCoverageState =
+  (typeof crossFormularyCoverageStates)[number];
 
 export const crossFormularyIngredientSides = ["WESTERN", "TCM"] as const;
 export type CrossFormularyIngredientSide =
@@ -21,8 +26,12 @@ export interface CrossFormularyIngredient {
 }
 
 export interface CrossFormularyPackPin {
+  rulePackId: string;
+  rulePackVersion: string;
+  contentHash: string;
   signed: boolean;
   productionPinned: boolean;
+  coverage: CrossFormularyCoverageState;
   hasPairwiseCoverage: boolean;
 }
 
@@ -56,7 +65,8 @@ export function evaluateCrossFormularyMix(input: {
   if (
     input.pack.signed === true &&
     input.pack.productionPinned === true &&
-    input.pack.hasPairwiseCoverage === true
+    input.pack.hasPairwiseCoverage === true &&
+    input.pack.coverage === "COVERED"
   ) {
     return { outcome: "SINGLE_FORMULARY" };
   }
@@ -123,12 +133,20 @@ export function classifyPublishedIngredientCode(input: {
 }):
   | { ok: true; ingredient: CrossFormularyIngredient }
   | { ok: false; code: typeof CROSS_FORMULARY_INGREDIENT_UNEXPANDED } {
-  void input.westernDrugCodes;
   const code = input.code.trim();
-  if (input.tcmPatentCodes.has(code) || input.formulaCodes.has(code)) {
+  if (!code) {
     return { ok: false, code: CROSS_FORMULARY_INGREDIENT_UNEXPANDED };
   }
-  if (input.herbCodes.has(code)) {
+  const herb = input.herbCodes.has(code);
+  const western = input.westernDrugCodes.has(code);
+  const patent = input.tcmPatentCodes.has(code);
+  const formula = input.formulaCodes.has(code);
+  const hitCount =
+    Number(herb) + Number(western) + Number(patent) + Number(formula);
+  if (hitCount !== 1 || patent || formula) {
+    return { ok: false, code: CROSS_FORMULARY_INGREDIENT_UNEXPANDED };
+  }
+  if (herb) {
     return {
       ok: true,
       ingredient: { source: input.source, code, side: "TCM" },

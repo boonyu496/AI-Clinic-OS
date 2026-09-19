@@ -32,6 +32,7 @@ import {
   type TcmFormulaExpansionFailureCode,
 } from "./tcm-formula-expansion.js";
 import {
+  crossFormularyEngineVersion,
   evaluateCrossFormularyMix,
   type CrossFormularyAbstentionCode,
   type CrossFormularyIngredient,
@@ -443,9 +444,9 @@ function candidateCrossFormularyIngredients(
 
 function crossFormularySafetyItem(input: {
   candidate: ProposedMedicationCandidate;
-  tcmPack: TcmSafetyRulePack;
   code: CrossFormularyAbstentionCode;
 }): MedicationCandidateItem {
+  const pack = unsignedCrossCheckSafetyIdentity();
   return {
     candidateId: input.candidate.candidateId,
     kind: input.candidate.kind,
@@ -454,10 +455,10 @@ function crossFormularySafetyItem(input: {
     catalogItemId: input.candidate.catalogItemId ?? null,
     evidence: input.candidate.evidence,
     safety: {
-      engineVersion: tcmSafetyEngineVersion,
-      rulePackId: unsignedCrossCheckSafetyIdentity().rulePackId,
-      rulePackVersion: unsignedCrossCheckSafetyIdentity().rulePackVersion,
-      rulePackContentHash: unsignedCrossCheckSafetyIdentity().contentHash,
+      engineVersion: crossFormularyEngineVersion,
+      rulePackId: pack.rulePackId,
+      rulePackVersion: pack.rulePackVersion,
+      rulePackContentHash: pack.contentHash,
       rulePackProductionPinned: false,
       engineOverall: "ABSTAINED",
       l4Overall: "ABSTAINED",
@@ -540,7 +541,6 @@ export function evaluateProposedMedicationCandidate(input: {
   if (mix.outcome === "ABSTAIN") {
     return crossFormularySafetyItem({
       candidate: input.candidate,
-      tcmPack: input.tcmPack,
       code: mix.code,
     });
   }
@@ -684,6 +684,8 @@ export function assembleMedicationCandidateResult(input: {
   currentMedicationNotEstablished?: boolean;
   crossCheckPack?: CrossFormularyPackPin;
 }): MedicationCandidateResult {
+  const crossCheckPack =
+    input.crossCheckPack ?? unsignedCrossCheckSafetyIdentity();
   const inputHash = hashCanonicalJson({
     snapshotHash: input.snapshot.inputHash,
     diagnosisCodes: input.diagnoses.flatMap((item) =>
@@ -693,6 +695,10 @@ export function assembleMedicationCandidateResult(input: {
       candidateId: item.candidateId,
       kind: item.kind,
       code: item.code,
+      knowledgeDrugType: item.knowledgeDrugType ?? null,
+      knowledgeReleaseId: item.evidence[0]?.releaseId ?? null,
+      knowledgeVersion: item.evidence[0]?.version ?? null,
+      knowledgeContentSha256: item.evidence[0]?.contentSha256 ?? null,
       ...(item.herbAmountG ? { herbAmountG: item.herbAmountG } : {}),
       ...(item.herbProcessing ? { herbProcessing: item.herbProcessing } : {}),
       ...(item.herbProcessingSourceVersion
@@ -707,7 +713,20 @@ export function assembleMedicationCandidateResult(input: {
     })),
     westernPackHash: input.westernPack.contentHash,
     tcmPackHash: input.tcmPack.contentHash,
-    engineVersions: [safetyEngineVersion, tcmSafetyEngineVersion],
+    crossCheckPack: {
+      rulePackId: crossCheckPack.rulePackId,
+      rulePackVersion: crossCheckPack.rulePackVersion,
+      contentHash: crossCheckPack.contentHash,
+      signed: crossCheckPack.signed,
+      productionPinned: crossCheckPack.productionPinned,
+      coverage: crossCheckPack.coverage,
+      hasPairwiseCoverage: crossCheckPack.hasPairwiseCoverage,
+    },
+    engineVersions: [
+      safetyEngineVersion,
+      tcmSafetyEngineVersion,
+      crossFormularyEngineVersion,
+    ],
     backgroundIngredients: input.backgroundIngredients ?? [],
     backgroundUnexpanded: input.backgroundUnexpanded === true,
     currentMedicationNotEstablished:
