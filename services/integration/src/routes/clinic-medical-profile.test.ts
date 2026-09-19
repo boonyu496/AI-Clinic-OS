@@ -148,6 +148,45 @@ describe("clinic medical profile routes", () => {
     expect(read.json().data.profile.medicineType).toBe("WESTERN");
   });
 
+  it("lists unsigned unpinned cross-check on INTEGRATED and still rejects client pack JSON", async () => {
+    const repository = new InMemoryClinicMedicalProfileRepository();
+    const registry = new InMemoryPlatformClinicRegistry();
+    const adminApp = buildApp({
+      principalResolver: resolverFor(platformAdminPrincipal()),
+      clinicMedicalProfileRepository: repository,
+      platformClinicRegistry: registry,
+    });
+    apps.push(adminApp);
+    await provisionClinic(adminApp);
+    const assigned = await adminApp.inject({
+      method: "PUT",
+      url: "/v1/platform-admin/tenants/tenant-a/clinics/clinic-a/medical-profile",
+      headers: { ...headers, "idempotency-key": "assign-integrated-1" },
+      payload: { medicineType: "INTEGRATED", expectedVersion: 0 },
+    });
+    expect(assigned.statusCode).toBe(200);
+    expect(assigned.json().data.profile.safetyRulePacks).toEqual(
+      expect.arrayContaining([
+        {
+          packId: "clinic.p0.cross-check",
+          signed: false,
+          productionPinned: false,
+        },
+      ]),
+    );
+    expect(
+      assigned
+        .json()
+        .data.profile.safetyRulePacks.find(
+          (pack: { packId: string }) => pack.packId === "clinic.p0.cross-check",
+        ),
+    ).toEqual({
+      packId: "clinic.p0.cross-check",
+      signed: false,
+      productionPinned: false,
+    });
+  });
+
   it("does not persist when audit cannot be written and keeps tcm-core unsigned", async () => {
     const repository = new InMemoryClinicMedicalProfileRepository();
     repository.failAudit = true;

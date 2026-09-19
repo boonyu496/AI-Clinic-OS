@@ -269,7 +269,7 @@ describe("medication candidate API", () => {
     );
   });
 
-  it("abstains on mixed western and TCM proposals", async () => {
+  it("evaluates mixed western and TCM proposal alternatives separately", async () => {
     const app = await appWith({
       medicationCandidateProposer: proposerOf([
         {
@@ -294,10 +294,32 @@ describe("medication candidate API", () => {
       headers,
     });
     expect(response.statusCode).toBe(200);
-    expect(response.json().data.abstention.code).toBe(
-      "CROSS_FORMULARY_UNAVAILABLE",
-    );
-    expect(response.json().data.candidates).toEqual([]);
+    const body = response.json().data as {
+      abstention: { code: string } | null;
+      candidates: Array<{
+        kind: string;
+        selectable: boolean;
+        safety: {
+          l4SafetyPassed: boolean;
+          findings: Array<{ code: string }>;
+        };
+      }>;
+    };
+    expect(body.abstention).toBeNull();
+    expect(body.candidates).toHaveLength(2);
+    expect(body.candidates.map((item) => item.kind)).toEqual([
+      "WESTERN_DRUG",
+      "TCM_HERB",
+    ]);
+    expect(
+      body.candidates.every(
+        (item) =>
+          !item.safety.findings.some(
+            (finding) => finding.code === "CROSS_FORMULARY_UNAVAILABLE",
+          ),
+      ),
+    ).toBe(true);
+    expect(body.candidates[1]?.safety.l4SafetyPassed).toBe(false);
   });
 
   it("keeps TCM engine PASS from becoming an L4 safety pass", async () => {
@@ -2667,5 +2689,132 @@ describe("medication candidate published TCM formula expansion", () => {
           (item: { code: string }) => item.code === "CLINIC-INCOMPAT",
         ),
     ).toBe(false);
+  });
+
+  it("abstains a published formula candidate when an active western medication is already in use", async () => {
+    const catalog = new InMemoryKnowledgeReferenceCatalogRepository();
+    await seedIncompatFormula(catalog);
+    const drafts: PrescriptionDraftRepository = {
+      findDraft: vi.fn().mockResolvedValue(undefined),
+      saveDraft: vi.fn(),
+      bindSafety: vi.fn(),
+      signDraft: vi.fn(),
+      declineDraft: vi.fn(),
+    };
+    const app = await appWith({
+      knowledgeReferenceCatalogRepository: catalog,
+      prescriptionDraftRepository: drafts,
+      medicationCandidateProposer: new SyntheticMedicationCandidateProposer(),
+      clinicalRecordGateway: records({
+        listMedicationRequests: vi.fn().mockResolvedValue([
+          {
+            id: "mr-amox",
+            patientId: "patient-7",
+            status: "active",
+            intent: "order",
+            drugCode: "AMOXICILLIN",
+            drugDisplayName: "阿莫西林胶囊",
+            authoredOn: "2026-09-01T00:00:00.000Z",
+          },
+        ]),
+      }),
+    });
+    const generated = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(generated.statusCode).toBe(200);
+    const formula = generated
+      .json()
+      .data.candidates.find(
+        (item: { code: string }) => item.code === "CLINIC-INCOMPAT",
+      );
+    expect(formula).toBeDefined();
+    expect(formula.selectable).toBe(false);
+    expect(formula.safety.l4SafetyPassed).toBe(false);
+    expect(formula.safety.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "CROSS_FORMULARY_MIX",
+          outcome: "ABSTAIN",
+          code: "CROSS_FORMULARY_UNAVAILABLE",
+        }),
+      ]),
+    );
+    const applied = await app.inject({
+      method: "POST",
+      url: `/v1/encounters/encounter-7/medication-candidates/${formula.candidateId}/apply`,
+      headers: { ...headers, "idempotency-key": "l4-apply-mix" },
+      payload: { expectedVersion: 0 },
+    });
+    expect(applied.statusCode).toBe(409);
+    expect(applied.json().error.code).toBe("MEDICATION_CANDIDATE_BLOCKED");
+    expect(drafts.saveDraft).not.toHaveBeenCalled();
+    expect(drafts.signDraft).not.toHaveBeenCalled();
+  });
+
+  it("abstains a western candidate when the encounter draft already has a published herb", async () => {
+    const catalog = new InMemoryKnowledgeReferenceCatalogRepository();
+    await seedIncompatFormula(catalog);
+    const drafts: PrescriptionDraftRepository = {
+      findDraft: vi.fn().mockResolvedValue({
+        id: "draft-herb",
+        encounterId: "encounter-7",
+        patientId: "patient-7",
+        version: 1,
+        lines: [
+          {
+            lineId: "draft-gancao",
+            catalogItemId: CATALOG_ID,
+            drugCode: "gancao",
+            drugDisplayName: "甘草",
+            allergenCodes: [],
+            doseAmount: "6",
+            doseUnit: "g",
+            route: "oral",
+            frequency: "tid",
+            durationDays: "3",
+            totalQuantity: "1",
+            dispensingUnit: "bag",
+            doseUnitLabel: "g",
+            routeLabel: "口服",
+            frequencyLabel: "每日三次",
+            dispensingUnitLabel: "袋",
+          },
+        ],
+      }),
+      saveDraft: vi.fn(),
+      bindSafety: vi.fn(),
+      signDraft: vi.fn(),
+      declineDraft: vi.fn(),
+    };
+    const app = await appWith({
+      knowledgeReferenceCatalogRepository: catalog,
+      prescriptionDraftRepository: drafts,
+      medicationCandidateProposer: proposerOf([
+        {
+          candidateId: "l4:para-mix",
+          kind: "WESTERN_DRUG",
+          code: "PARACETAMOL",
+          displayName: "对乙酰氨基酚",
+          evidence: [],
+        },
+      ]),
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(response.statusCode).toBe(200);
+    const western = response.json().data.candidates[0];
+    expect(western.selectable).toBe(false);
+    expect(western.safety.l4SafetyPassed).toBe(false);
+    expect(western.safety.findings[0]).toMatchObject({
+      checkKind: "CROSS_FORMULARY_MIX",
+      outcome: "ABSTAIN",
+      code: "CROSS_FORMULARY_UNAVAILABLE",
+    });
   });
 });

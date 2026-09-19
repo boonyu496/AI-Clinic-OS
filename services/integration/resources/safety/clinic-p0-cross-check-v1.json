@@ -1,0 +1,12 @@
+{
+  "rulePackId": "clinic.p0.cross-check",
+  "rulePackVersion": "1",
+  "license": "FIRST_PARTY_CLINIC_AUTHORED",
+  "signed": false,
+  "productionPinned": false,
+  "coverage": {
+    "CROSS_FORMULARY_MIX": "COVERED"
+  },
+  "pairwiseRules": [],
+  "contentHash": "4b7df22d32142418987bf5ed2fb281f4c827765c8bcb8b63b89c0fbd212856ab"
+}

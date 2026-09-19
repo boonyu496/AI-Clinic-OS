@@ -31,6 +31,13 @@ import {
   type TcmFormulaCompositionLine,
   type TcmFormulaExpansionFailureCode,
 } from "./tcm-formula-expansion.js";
+import {
+  evaluateCrossFormularyMix,
+  type CrossFormularyAbstentionCode,
+  type CrossFormularyIngredient,
+  type CrossFormularyPackPin,
+} from "./cross-formulary.js";
+import { unsignedCrossCheckSafetyIdentity } from "./cross-check-rule-pack-cosign.js";
 
 export const l4MedicationCandidateMax = 4;
 export const l4SoftwareSliceId = "aci-0232-wp32-software-slice";
@@ -77,6 +84,7 @@ export interface ProposedMedicationCandidate {
   herbProcessingSourceVersion?: string;
   formulaComposition?: readonly TcmFormulaCompositionLine[];
   tcmCatalogBindFailure?: TcmFormulaExpansionFailureCode;
+  knowledgeDrugType?: "WESTERN" | "TCM_PATENT";
 }
 
 export interface MedicationCandidateSafetySummary {
@@ -397,6 +405,107 @@ function applyWesternApplicabilityGate(
   };
 }
 
+function candidateCrossFormularyIngredients(
+  candidate: ProposedMedicationCandidate,
+): { unexpanded: boolean; ingredients: CrossFormularyIngredient[] } {
+  if (candidate.knowledgeDrugType === "TCM_PATENT") {
+    return { unexpanded: true, ingredients: [] };
+  }
+  if (candidate.kind === "WESTERN_DRUG") {
+    return {
+      unexpanded: false,
+      ingredients: [
+        { source: "CANDIDATE", code: candidate.code, side: "WESTERN" },
+      ],
+    };
+  }
+  if (candidate.kind === "TCM_HERB") {
+    return {
+      unexpanded: false,
+      ingredients: [{ source: "CANDIDATE", code: candidate.code, side: "TCM" }],
+    };
+  }
+  if (
+    candidate.tcmCatalogBindFailure ||
+    !candidate.formulaComposition?.length
+  ) {
+    return { unexpanded: true, ingredients: [] };
+  }
+  return {
+    unexpanded: false,
+    ingredients: candidate.formulaComposition.map((line) => ({
+      source: "CANDIDATE" as const,
+      code: line.herbCode,
+      side: "TCM" as const,
+    })),
+  };
+}
+
+function crossFormularySafetyItem(input: {
+  candidate: ProposedMedicationCandidate;
+  tcmPack: TcmSafetyRulePack;
+  code: CrossFormularyAbstentionCode;
+}): MedicationCandidateItem {
+  return {
+    candidateId: input.candidate.candidateId,
+    kind: input.candidate.kind,
+    code: input.candidate.code,
+    displayName: input.candidate.displayName,
+    catalogItemId: input.candidate.catalogItemId ?? null,
+    evidence: input.candidate.evidence,
+    safety: {
+      engineVersion: tcmSafetyEngineVersion,
+      rulePackId: unsignedCrossCheckSafetyIdentity().rulePackId,
+      rulePackVersion: unsignedCrossCheckSafetyIdentity().rulePackVersion,
+      rulePackContentHash: unsignedCrossCheckSafetyIdentity().contentHash,
+      rulePackProductionPinned: false,
+      engineOverall: "ABSTAINED",
+      l4Overall: "ABSTAINED",
+      l4SafetyPassed: false,
+      findings: [
+        {
+          checkKind: "CROSS_FORMULARY_MIX",
+          outcome: "ABSTAIN",
+          code: input.code,
+        },
+      ],
+    },
+    selectable: false,
+    draftOnly: true,
+    formalState: "blocked",
+    isL4: true,
+    assistanceOnly: true,
+  };
+}
+
+function candidateMixIsUnexpanded(input: {
+  candidate: ProposedMedicationCandidate;
+  extractedUnexpanded: boolean;
+  background: readonly CrossFormularyIngredient[];
+  backgroundUnexpanded?: boolean;
+}): boolean {
+  if (input.backgroundUnexpanded === true) {
+    return true;
+  }
+  if (input.candidate.knowledgeDrugType === "TCM_PATENT") {
+    return true;
+  }
+  if (!input.extractedUnexpanded) {
+    return false;
+  }
+  const hasWesternBackground = input.background.some(
+    (item) => item.side === "WESTERN",
+  );
+  const hasTcmBackground = input.background.some((item) => item.side === "TCM");
+  if (hasWesternBackground && input.candidate.kind !== "WESTERN_DRUG") {
+    return true;
+  }
+  if (hasTcmBackground && input.candidate.kind === "WESTERN_DRUG") {
+    return true;
+  }
+  return false;
+}
+
 export function evaluateProposedMedicationCandidate(input: {
   candidate: ProposedMedicationCandidate;
   patientId: string;
@@ -405,7 +514,36 @@ export function evaluateProposedMedicationCandidate(input: {
   westernPack: SafetyRulePack;
   tcmPack: TcmSafetyRulePack;
   confirmedDiagnoses?: readonly { system: string; code: string }[];
+  backgroundIngredients?: readonly CrossFormularyIngredient[];
+  backgroundUnexpanded?: boolean;
+  currentMedicationNotEstablished?: boolean;
+  crossCheckPack?: CrossFormularyPackPin;
 }): MedicationCandidateItem {
+  const extracted = candidateCrossFormularyIngredients(input.candidate);
+  const background = input.backgroundIngredients ?? [];
+  const mix = evaluateCrossFormularyMix({
+    background,
+    candidate: extracted.ingredients,
+    unexpanded: candidateMixIsUnexpanded({
+      candidate: input.candidate,
+      extractedUnexpanded: extracted.unexpanded,
+      background,
+      ...(input.backgroundUnexpanded === true
+        ? { backgroundUnexpanded: true }
+        : {}),
+    }),
+    ...(input.currentMedicationNotEstablished === true
+      ? { currentMedicationNotEstablished: true }
+      : {}),
+    pack: input.crossCheckPack ?? unsignedCrossCheckSafetyIdentity(),
+  });
+  if (mix.outcome === "ABSTAIN") {
+    return crossFormularySafetyItem({
+      candidate: input.candidate,
+      tcmPack: input.tcmPack,
+      code: mix.code,
+    });
+  }
   if (isWesternCandidateKind(input.candidate.kind)) {
     const evaluation = evaluatePrescriptionSafety(
       {
@@ -541,6 +679,10 @@ export function assembleMedicationCandidateResult(input: {
   encounterId: string;
   proposerId?: string;
   proposerVersion?: string;
+  backgroundIngredients?: readonly CrossFormularyIngredient[];
+  backgroundUnexpanded?: boolean;
+  currentMedicationNotEstablished?: boolean;
+  crossCheckPack?: CrossFormularyPackPin;
 }): MedicationCandidateResult {
   const inputHash = hashCanonicalJson({
     snapshotHash: input.snapshot.inputHash,
@@ -566,6 +708,10 @@ export function assembleMedicationCandidateResult(input: {
     westernPackHash: input.westernPack.contentHash,
     tcmPackHash: input.tcmPack.contentHash,
     engineVersions: [safetyEngineVersion, tcmSafetyEngineVersion],
+    backgroundIngredients: input.backgroundIngredients ?? [],
+    backgroundUnexpanded: input.backgroundUnexpanded === true,
+    currentMedicationNotEstablished:
+      input.currentMedicationNotEstablished === true,
   });
 
   if (input.diagnoses.length === 0) {
@@ -587,15 +733,6 @@ export function assembleMedicationCandidateResult(input: {
     });
   }
 
-  if (isMixedFormulary(capped)) {
-    return emptyMedicationCandidateResult({
-      snapshotHash: input.snapshot.inputHash,
-      inputHash,
-      abstention: medicationCandidateAbstention("CROSS_FORMULARY_UNAVAILABLE"),
-      ...optionalProposer(input),
-    });
-  }
-
   const confirmedDiagnoses = input.diagnoses.flatMap((item) => item.code);
   const candidates = capped.map((candidate) =>
     evaluateProposedMedicationCandidate({
@@ -606,6 +743,16 @@ export function assembleMedicationCandidateResult(input: {
       westernPack: input.westernPack,
       tcmPack: input.tcmPack,
       confirmedDiagnoses,
+      ...(input.backgroundIngredients
+        ? { backgroundIngredients: input.backgroundIngredients }
+        : {}),
+      ...(input.backgroundUnexpanded === true
+        ? { backgroundUnexpanded: true }
+        : {}),
+      ...(input.currentMedicationNotEstablished === true
+        ? { currentMedicationNotEstablished: true }
+        : {}),
+      ...(input.crossCheckPack ? { crossCheckPack: input.crossCheckPack } : {}),
     }),
   );
 

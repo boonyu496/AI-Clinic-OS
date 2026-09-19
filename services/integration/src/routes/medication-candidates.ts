@@ -53,6 +53,9 @@ import {
 } from "../domain/safety-fact-snapshot.js";
 import { searchClinicPublishedKnowledge } from "../domain/knowledge-retrieval-entry.js";
 import type { KnowledgeEvidencePackItem } from "../domain/knowledge-retrieval.js";
+import { collectBackgroundCrossFormularyIngredients } from "../domain/cross-formulary.js";
+import { loadPublishedIngredientIndex } from "../domain/cross-formulary-catalog.js";
+import { unsignedCrossCheckSafetyIdentity } from "../domain/cross-check-rule-pack-cosign.js";
 import { listApprovedClinicHerbIdentities } from "../domain/knowledge-clinic-formula-entry.js";
 import { bindPublishedTcmFormulaComposition } from "../domain/tcm-formula-catalog-bind.js";
 import { tcmProcessingCatalogVersion } from "../domain/tcm-processing.js";
@@ -216,6 +219,53 @@ async function loadSafetyObservations(
   } catch {
     return null;
   }
+}
+
+async function assembleCrossFormularyBackground(input: {
+  snapshot: ReturnType<typeof assembleSafetyFactSnapshot>;
+  context: RequestContext;
+  encounterId: string;
+  patientId: string;
+  catalog: KnowledgeReferenceCatalogRepository;
+  drafts: PrescriptionDraftRepository | undefined;
+}): Promise<{
+  ingredients: ReturnType<
+    typeof collectBackgroundCrossFormularyIngredients
+  >["ingredients"];
+  unexpanded: boolean;
+  currentMedicationNotEstablished: boolean;
+  tcmPatentCodes: Set<string>;
+}> {
+  const currentMedicationConfirmed =
+    input.snapshot.families.find((family) => family.id === "CURRENT_MEDICATION")
+      ?.status === "CONFIRMED";
+  let draftDrugCodes: string[] = [];
+  if (input.drafts) {
+    const draft = await input.drafts.findDraft({
+      context: input.context,
+      encounterId: input.encounterId,
+      patientId: input.patientId,
+    });
+    draftDrugCodes = (draft?.lines ?? [])
+      .map((line) => line.drugCode.trim())
+      .filter((code) => code.length > 0);
+  }
+  const index = await loadPublishedIngredientIndex({
+    tenantId: input.context.tenantId,
+    clinicId: input.context.clinicId,
+    repository: input.catalog,
+  });
+  const collected = collectBackgroundCrossFormularyIngredients({
+    currentMedicationCodes:
+      input.snapshot.patientContext.currentMedicationCodes,
+    currentMedicationConfirmed,
+    draftDrugCodes,
+    herbCodes: index.herbCodes,
+    westernDrugCodes: index.westernDrugCodes,
+    tcmPatentCodes: index.tcmPatentCodes,
+    formulaCodes: index.formulaCodes,
+  });
+  return { ...collected, tcmPatentCodes: index.tcmPatentCodes };
 }
 
 export function registerMedicationCandidateRoutes(
@@ -491,16 +541,36 @@ export function registerMedicationCandidateRoutes(
           const westernPack =
             await options.safetyRulePackProvider.getActivePack(context);
           const tcmPack = createClinicP0TcmCoreRulePack();
+          const background = await assembleCrossFormularyBackground({
+            snapshot,
+            context,
+            encounterId: encounter.id,
+            patientId: encounter.patientId,
+            catalog: options.knowledgeReferenceCatalogRepository,
+            drafts: options.prescriptionDraftRepository,
+          });
+          const proposedWithPatentIdentity = enrichedProposed.map((cand) =>
+            cand.kind === "WESTERN_DRUG" &&
+            background.tcmPatentCodes.has(cand.code)
+              ? { ...cand, knowledgeDrugType: "TCM_PATENT" as const }
+              : cand,
+          );
           result = assembleMedicationCandidateResult({
             snapshot,
             diagnoses,
-            proposed: enrichedProposed,
+            proposed: proposedWithPatentIdentity,
             westernPack,
             tcmPack,
             patientId: encounter.patientId,
             encounterId: encounter.id,
             proposerId: proposer.id,
             proposerVersion: proposer.version,
+            backgroundIngredients: background.ingredients,
+            ...(background.unexpanded ? { backgroundUnexpanded: true } : {}),
+            ...(background.currentMedicationNotEstablished
+              ? { currentMedicationNotEstablished: true }
+              : {}),
+            crossCheckPack: unsignedCrossCheckSafetyIdentity(),
           });
         } catch {
           result = emptyMedicationCandidateResult({

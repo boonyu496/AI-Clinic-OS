@@ -168,6 +168,11 @@ const INTEGRATED_PRESET: DerivedClinicMedicalProfile = {
       signed: false,
       productionPinned: false,
     },
+    {
+      packId: UNAUTHORIZED_CROSS_CHECK_PACK_ID,
+      signed: false,
+      productionPinned: false,
+    },
   ],
   knowledgeProfileId: INTEGRATED_KNOWLEDGE_PROFILE_ID,
   diagnosisSystems: [
@@ -353,7 +358,11 @@ export function assertKnowledgeDomainAllowed(input: {
 export function clinicMedicalProfileContainsUnauthorizedCrossCheck(
   packs: readonly ClinicSafetyRulePackBinding[],
 ): boolean {
-  return packs.some((pack) => pack.packId === UNAUTHORIZED_CROSS_CHECK_PACK_ID);
+  return packs.some(
+    (pack) =>
+      pack.packId === UNAUTHORIZED_CROSS_CHECK_PACK_ID &&
+      (pack.signed || pack.productionPinned),
+  );
 }
 
 export function clinicMedicalProfilePayloadHash(

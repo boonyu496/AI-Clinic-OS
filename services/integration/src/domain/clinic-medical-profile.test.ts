@@ -31,6 +31,20 @@ describe("clinic medical profile presets", () => {
       deriveClinicMedicalProfile("INTEGRATED").safetyRulePacks.map(
         (pack) => pack.packId,
       ),
+    ).toContain(UNAUTHORIZED_CROSS_CHECK_PACK_ID);
+    expect(
+      deriveClinicMedicalProfile("INTEGRATED").safetyRulePacks.find(
+        (pack) => pack.packId === UNAUTHORIZED_CROSS_CHECK_PACK_ID,
+      ),
+    ).toEqual({
+      packId: UNAUTHORIZED_CROSS_CHECK_PACK_ID,
+      signed: false,
+      productionPinned: false,
+    });
+    expect(
+      deriveClinicMedicalProfile("WESTERN").safetyRulePacks.map(
+        (pack) => pack.packId,
+      ),
     ).not.toContain(UNAUTHORIZED_CROSS_CHECK_PACK_ID);
     expect(deriveClinicMedicalProfile("TCM").safetyRulePacks).toEqual([
       {
@@ -44,6 +58,24 @@ describe("clinic medical profile presets", () => {
         deriveClinicMedicalProfile("INTEGRATED").safetyRulePacks,
       ),
     ).toBe(false);
+    expect(
+      clinicMedicalProfileContainsUnauthorizedCrossCheck([
+        {
+          packId: UNAUTHORIZED_CROSS_CHECK_PACK_ID,
+          signed: true,
+          productionPinned: false,
+        },
+      ]),
+    ).toBe(true);
+    expect(
+      clinicMedicalProfileContainsUnauthorizedCrossCheck([
+        {
+          packId: UNAUTHORIZED_CROSS_CHECK_PACK_ID,
+          signed: false,
+          productionPinned: true,
+        },
+      ]),
+    ).toBe(true);
   });
 
   it("keeps unconfigured clinics on the existing ICD-10 path and does not guess TCM", () => {

@@ -149,7 +149,7 @@ describe("medication candidate domain", () => {
     expect(result.formalState).toBe("blocked");
   });
 
-  it("fail-closes mixed western and TCM proposals without a cross-check pack", () => {
+  it("evaluates mixed western and TCM proposal alternatives separately", () => {
     const result = assembleMedicationCandidateResult({
       snapshot: snapshot(),
       diagnoses: [condition()],
@@ -160,6 +160,9 @@ describe("medication candidate domain", () => {
           kind: "TCM_HERB",
           code: "gancao",
           displayName: "甘草",
+          herbAmountG: "6",
+          herbProcessing: "RAW",
+          herbProcessingSourceVersion: tcmProcessingCatalogVersion,
           evidence: [
             evidence({
               evidenceId: "rel-1:herb:gancao",
@@ -175,8 +178,119 @@ describe("medication candidate domain", () => {
       patientId: "patient-1",
       encounterId: "encounter-1",
     });
-    expect(result.candidates).toEqual([]);
-    expect(result.abstention?.code).toBe("CROSS_FORMULARY_UNAVAILABLE");
+    expect(result.abstention).toBeNull();
+    expect(result.candidates).toHaveLength(2);
+    expect(
+      result.candidates.map((item) =>
+        item.safety.findings.some(
+          (finding) => finding.code === "CROSS_FORMULARY_UNAVAILABLE",
+        ),
+      ),
+    ).toEqual([false, false]);
+    expect(result.candidates[0]?.kind).toBe("WESTERN_DRUG");
+    expect(result.candidates[1]?.kind).toBe("TCM_HERB");
+    expect(result.candidates[1]?.safety.l4SafetyPassed).toBe(false);
+  });
+
+  it("abstains a TCM candidate when a current western medication is already in use", () => {
+    const result = assembleMedicationCandidateResult({
+      snapshot: snapshot(),
+      diagnoses: [condition()],
+      proposed: [
+        proposed({
+          candidateId: "l4:herb:gancao",
+          kind: "TCM_HERB",
+          code: "gancao",
+          displayName: "甘草",
+          herbAmountG: "6",
+          herbProcessing: "RAW",
+          herbProcessingSourceVersion: tcmProcessingCatalogVersion,
+          evidence: [
+            evidence({
+              identityKind: "herb",
+              code: "gancao",
+              title: "甘草",
+            }),
+          ],
+        }),
+      ],
+      westernPack,
+      tcmPack,
+      patientId: "patient-1",
+      encounterId: "encounter-1",
+      backgroundIngredients: [
+        {
+          source: "CURRENT_MEDICATION",
+          code: "AMOXICILLIN",
+          side: "WESTERN",
+        },
+      ],
+    });
+    expect(result.candidates).toHaveLength(1);
+    expect(result.candidates[0]?.selectable).toBe(false);
+    expect(result.candidates[0]?.safety.l4SafetyPassed).toBe(false);
+    expect(result.candidates[0]?.safety.findings[0]?.code).toBe(
+      "CROSS_FORMULARY_UNAVAILABLE",
+    );
+  });
+
+  it("abstains a western candidate when the current draft already has a TCM herb", () => {
+    const result = assembleMedicationCandidateResult({
+      snapshot: snapshot(),
+      diagnoses: [condition()],
+      proposed: [proposed()],
+      westernPack,
+      tcmPack,
+      patientId: "patient-1",
+      encounterId: "encounter-1",
+      backgroundIngredients: [{ source: "DRAFT", code: "gancao", side: "TCM" }],
+    });
+    expect(result.candidates[0]?.selectable).toBe(false);
+    expect(result.candidates[0]?.safety.findings[0]?.code).toBe(
+      "CROSS_FORMULARY_UNAVAILABLE",
+    );
+  });
+
+  it("abstains a TCM patent candidate without expandable composition", () => {
+    const result = assembleMedicationCandidateResult({
+      snapshot: snapshot(),
+      diagnoses: [condition()],
+      proposed: [
+        proposed({
+          candidateId: "l4:patent:pudilan",
+          code: "PUDILAN",
+          displayName: "蒲地蓝",
+          knowledgeDrugType: "TCM_PATENT",
+        }),
+      ],
+      westernPack,
+      tcmPack,
+      patientId: "patient-1",
+      encounterId: "encounter-1",
+    });
+    expect(result.candidates[0]?.selectable).toBe(false);
+    expect(result.candidates[0]?.safety.l4SafetyPassed).toBe(false);
+    expect(result.candidates[0]?.safety.findings[0]?.code).toBe(
+      "CROSS_FORMULARY_INGREDIENT_UNEXPANDED",
+    );
+  });
+
+  it("fails closed when current medications are not established", () => {
+    const result = assembleMedicationCandidateResult({
+      snapshot: snapshot(),
+      diagnoses: [condition()],
+      proposed: [proposed()],
+      westernPack,
+      tcmPack,
+      patientId: "patient-1",
+      encounterId: "encounter-1",
+      currentMedicationNotEstablished: true,
+    });
+    expect(result.candidates[0]?.selectable).toBe(false);
+    expect(result.candidates[0]?.safety.l4SafetyPassed).toBe(false);
+    expect(result.candidates[0]?.safety.findings[0]?.code).toBe(
+      "CROSS_FORMULARY_INGREDIENT_UNEXPANDED",
+    );
   });
 
   it("does not treat TCM engine PASS as an L4 safety pass", () => {
