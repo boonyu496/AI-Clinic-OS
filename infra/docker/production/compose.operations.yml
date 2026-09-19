@@ -1,0 +1,226 @@
+name: clinic-os-production-operations
+
+# ACI-0248 / D-02-B operations-host Compose draft.
+# DRAFT / LIVE_ASSEMBLY_WITHHELD. Not PRODUCTION-READY.
+# Do not start until Debian 12 console reinstall is complete.
+# Do not publish MariaDB or ERPNext to the public internet.
+# The custom immutable image must contain the pinned Frappe, ERPNext and Marley apps.
+
+x-erpnext-runtime: &erpnext-runtime
+  image: ${PROD_ERPNEXT_IMAGE:?PROD_ERPNEXT_IMAGE must be pinned by digest}
+  restart: unless-stopped
+  volumes:
+    - prod-operations-erpnext-sites:/home/frappe/frappe-bench/sites
+  networks:
+    - clinic-production-operations
+
+x-erpnext-worker: &erpnext-worker
+  <<: *erpnext-runtime
+  depends_on:
+    erpnext-configurator:
+      condition: service_completed_successfully
+  mem_limit: 384m
+
+services:
+  mariadb:
+    image: mariadb:11.8
+    environment:
+      MARIADB_ROOT_PASSWORD: ${PROD_MARIADB_ROOT_PASSWORD:?PROD_MARIADB_ROOT_PASSWORD is required}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+      - --bind-address=0.0.0.0
+    volumes:
+      - prod-operations-mariadb:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD
+        - healthcheck.sh
+        - --connect
+        - --innodb_initialized
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    mem_limit: 512m
+    restart: unless-stopped
+    networks:
+      - clinic-production-operations
+
+  erpnext-redis-cache:
+    image: redis:7-alpine
+    command:
+      - redis-server
+      - --requirepass
+      - ${PROD_ERPNEXT_REDIS_CACHE_PASSWORD:?PROD_ERPNEXT_REDIS_CACHE_PASSWORD is required}
+    volumes:
+      - prod-operations-erpnext-redis-cache:/data
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - -a
+        - ${PROD_ERPNEXT_REDIS_CACHE_PASSWORD:?PROD_ERPNEXT_REDIS_CACHE_PASSWORD is required}
+        - ping
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 64m
+    restart: unless-stopped
+    networks:
+      - clinic-production-operations
+
+  erpnext-redis-queue:
+    image: redis:7-alpine
+    command:
+      - redis-server
+      - --requirepass
+      - ${PROD_ERPNEXT_REDIS_QUEUE_PASSWORD:?PROD_ERPNEXT_REDIS_QUEUE_PASSWORD is required}
+    volumes:
+      - prod-operations-erpnext-redis-queue:/data
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - -a
+        - ${PROD_ERPNEXT_REDIS_QUEUE_PASSWORD:?PROD_ERPNEXT_REDIS_QUEUE_PASSWORD is required}
+        - ping
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 64m
+    restart: unless-stopped
+    networks:
+      - clinic-production-operations
+
+  erpnext-configurator:
+    image: ${PROD_ERPNEXT_IMAGE:?PROD_ERPNEXT_IMAGE must be pinned by digest}
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      erpnext-redis-cache:
+        condition: service_healthy
+      erpnext-redis-queue:
+        condition: service_healthy
+    entrypoint:
+      - /bin/sh
+      - -c
+    command:
+      - >-
+        bench set-config -g db_host "$${DB_HOST}";
+        bench set-config -gp db_port "$${DB_PORT}";
+        bench set-config -g redis_cache "$${REDIS_CACHE}";
+        bench set-config -g redis_queue "$${REDIS_QUEUE}";
+        bench set-config -g redis_socketio "$${REDIS_QUEUE}";
+        bench set-config -gp socketio_port "$${SOCKETIO_PORT}"
+    environment:
+      DB_HOST: mariadb
+      DB_PORT: 3306
+      REDIS_CACHE: redis://:${PROD_ERPNEXT_REDIS_CACHE_PASSWORD:?PROD_ERPNEXT_REDIS_CACHE_PASSWORD is required}@erpnext-redis-cache:6379
+      REDIS_QUEUE: redis://:${PROD_ERPNEXT_REDIS_QUEUE_PASSWORD:?PROD_ERPNEXT_REDIS_QUEUE_PASSWORD is required}@erpnext-redis-queue:6379
+      SOCKETIO_PORT: 9000
+    volumes:
+      - prod-operations-erpnext-sites:/home/frappe/frappe-bench/sites
+    restart: "no"
+    networks:
+      - clinic-production-operations
+
+  erpnext-backend:
+    <<: *erpnext-runtime
+    depends_on:
+      erpnext-configurator:
+        condition: service_completed_successfully
+    environment:
+      GUNICORN_WORKERS: 2
+      GUNICORN_THREADS: 2
+      GUNICORN_TIMEOUT: 120
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -fsS
+        - -H
+        - "Host: ${PROD_ERPNEXT_SITE:?PROD_ERPNEXT_SITE is required}"
+        - http://127.0.0.1:8000/api/method/frappe.ping
+      interval: 15s
+      timeout: 10s
+      retries: 60
+      start_period: 300s
+    mem_limit: 768m
+
+  erpnext-websocket:
+    <<: *erpnext-runtime
+    depends_on:
+      erpnext-configurator:
+        condition: service_completed_successfully
+    command:
+      - node
+      - /home/frappe/frappe-bench/apps/frappe/socketio.js
+    mem_limit: 128m
+
+  erpnext-queue-short:
+    <<: *erpnext-worker
+    command:
+      - bench
+      - worker
+      - --queue
+      - short,default
+
+  erpnext-queue-long:
+    <<: *erpnext-worker
+    command:
+      - bench
+      - worker
+      - --queue
+      - long,default,short
+
+  erpnext-scheduler:
+    <<: *erpnext-worker
+    command:
+      - bench
+      - schedule
+    mem_limit: 256m
+
+  erpnext-frontend:
+    <<: *erpnext-runtime
+    depends_on:
+      erpnext-backend:
+        condition: service_healthy
+      erpnext-websocket:
+        condition: service_started
+    command:
+      - nginx-entrypoint.sh
+    environment:
+      BACKEND: erpnext-backend:8000
+      SOCKETIO: erpnext-websocket:9000
+      FRAPPE_SITE_NAME_HEADER: ${PROD_ERPNEXT_SITE:?PROD_ERPNEXT_SITE is required}
+      UPSTREAM_REAL_IP_ADDRESS: 127.0.0.1
+      UPSTREAM_REAL_IP_HEADER: X-Forwarded-For
+      UPSTREAM_REAL_IP_RECURSIVE: "off"
+      PROXY_READ_TIMEOUT: 120
+      CLIENT_MAX_BODY_SIZE: 10m
+    ports:
+      - "127.0.0.1:8104:8080"
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -fsS
+        - -H
+        - "Host: ${PROD_ERPNEXT_SITE:?PROD_ERPNEXT_SITE is required}"
+        - http://127.0.0.1:8080/api/method/frappe.ping
+      interval: 15s
+      timeout: 10s
+      retries: 60
+      start_period: 300s
+    mem_limit: 128m
+
+networks:
+  clinic-production-operations:
+    driver: bridge
+
+volumes:
+  prod-operations-mariadb:
+  prod-operations-erpnext-redis-cache:
+  prod-operations-erpnext-redis-queue:
+  prod-operations-erpnext-sites:

@@ -255,6 +255,22 @@ corepack pnpm test:production-platform
 
 该门禁证明 Medplum/ERPNext/PostgreSQL/Dex/Integration 与 clinic/company/warehouse/customer 映射清单、写入失败关闭、禁止北京预览站升生产、禁止密钥入库。它不 SSH 成都或北京主机，不是 T-06 完成，也不重开 D-02。
 
+## 北京双机纯净重装物料（ACI-0248 / D-02-B）
+
+D-02-B 初期过渡把北京临床机与经营机在 **Debian 12 控制台纯净重装之后** 作为冷启动生产候选。Compose、Swap、autossh 自愈隧道与 T-01 身份规划草案在 `infra/docker/production/`。production Compose 不引用 lab/cloud-test 运行物，应用镜像必须以不可变 digest 注入；Medplum Binary 使用持久卷。安全扫描会递归检查回环端口和 production BOM 语义。
+
+```powershell
+corepack pnpm test:production-platform
+corepack pnpm validate:deployment-security
+node infra/docker/production/validate-production-bom.mjs \
+  --clinical-env /etc/clinic-os/clinical.env \
+  --operations-env /etc/clinic-os/operations.env
+```
+
+两个环境文件参数必须成对提供；该门禁会拒绝未用 `@sha256:` digest 固定的 Integration 或 ERPNext/Marley 应用镜像。省略参数只验证仓库软件目录，不能作为主机装配证据。
+
+该门禁证明两套独立 Compose、脏预览站升产失败关闭、8 GiB/4 GiB Swap、禁止 lab 运行物、必需变量失败关闭、autossh 单一路径、Dex/TOTP 接线、Binary 持久卷与仓库占位文件检查。它不证明镜像已发布或签名，不是主机已重装，不是 DNS 已改，不是 T-06 完成，也不是 `PRODUCTION-READY`。
+
 ## 纸质连续性与试点监控（ACI-0137）
 
 系统不可写时走 `docs/18-PAPER-CONTINUITY.md`；试点值班看 `docs/19-PILOT-MONITOR.md`。可机检配置在 `infra/operations/pilot-monitor/`：

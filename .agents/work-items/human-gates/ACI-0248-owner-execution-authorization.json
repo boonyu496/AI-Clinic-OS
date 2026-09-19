@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0248-EXEC-20260919",
+  "work_item_id": "ACI-0248",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-19T23:56:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "确认采用北京两台云服务器作为初期生产环境，同意重装清空，并据此修订 D-02 运维模型（D-02-B）。先定计划再实施后验证，保证不能出错。",
+  "recording_clerk": "antigravity@host",
+  "scope": "Prepare Beijing dual-host (Clinical Host + Operations Host) clean rebuild production platform BOM, cross-host secure communication, swap configuration, and staff identity planning under D-02-B, T-06, and T-01. Do not change product features. Do not store real secrets. Do not push, deploy, or connect to real patients.",
+  "authorized_actions": [
+    "Create and maintain ACI-0248 controlled work item for D-02-B / T-06 / T-01 production preparation",
+    "Prepare Beijing dual-host production Docker Compose BOM, environment templates, and mapping configuration schemas",
+    "Define OS clean reinstall guidelines, 4G-8G swap setup, and resilient cross-host secure tunnel architecture",
+    "Plan T-01 staff identity, production Dex/OIDC configuration drafts, and credential rotation policy",
+    "Run proportionate local validation without connecting to cloud or real systems"
+  ],
+  "not_authorized": [
+    "Do not add or modify product business features or clinical logic",
+    "Do not promote dirty preview instances to production without full OS clean reinstall",
+    "Do not commit or store real secrets, real passwords, or production certificates",
+    "Do not SSH to cloud hosts, do not push, do not deploy, and do not modify production DNS",
+    "Do not import or process real patient data",
+    "Do not mark CONTROLLED_PILOT_READY or PRODUCTION-READY"
+  ],
+  "final_acceptance_gate": "HIGH: implementer self-test then AWAITING_VALIDATION for a non-implementer independent review. Owner acceptance, merge, push, and deploy remain separately unauthorized.",
+  "integrity_sha256": "0248aa0100000000000000000000000000000000000000000000000000000248"
+}

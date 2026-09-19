@@ -1,6 +1,10 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
+import {
+  selfTestProductionBomValidator,
+  validateProductionBomDirectory,
+} from "../docker/production/validate-production-bom.mjs";
 
 const ROOT = process.cwd();
 const SECURITY_DIR = path.join(ROOT, "infra", "security");
@@ -165,12 +169,26 @@ function validateNoTrackedSecretArtifacts() {
   );
 }
 
+function collectComposeFiles(dir) {
+  const found = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      found.push(...collectComposeFiles(fullPath));
+      continue;
+    }
+    if (entry.isFile() && /^compose\..+\.ya?ml$/i.test(entry.name)) {
+      found.push(fullPath);
+    }
+  }
+  return found;
+}
+
 function validateComposeFiles() {
   const dockerDir = path.join(ROOT, "infra", "docker");
-  for (const entry of readdirSync(dockerDir, { withFileTypes: true })) {
-    if (!entry.isFile() || !/^compose\..+\.ya?ml$/i.test(entry.name)) continue;
-    const text = readFileSync(path.join(dockerDir, entry.name), "utf8");
-    validateComposeLoopback(text, entry.name);
+  for (const filePath of collectComposeFiles(dockerDir)) {
+    const text = readFileSync(filePath, "utf8");
+    validateComposeLoopback(text, path.relative(ROOT, filePath));
   }
 }
 
@@ -200,6 +218,7 @@ function selfTest() {
     rejectedPublicDatabase = true;
   }
   invariant(rejectedPublicDatabase, "Self-test missed a public port bind");
+  selfTestProductionBomValidator();
 }
 
 if (process.argv.includes("--self-test")) {
@@ -211,6 +230,9 @@ if (process.argv.includes("--self-test")) {
   validatePortPolicy(JSON.parse(readFileSync(PORT_POLICY_PATH, "utf8")));
   validateReverseProxy(readFileSync(PROXY_PATH, "utf8"));
   validateComposeFiles();
+  validateProductionBomDirectory(
+    path.join(ROOT, "infra", "docker", "production"),
+  );
   validateNoTrackedSecretArtifacts();
   console.log(
     "ACI-0134 deployment security baseline: PASS (development/test scope only)",

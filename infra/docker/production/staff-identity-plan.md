@@ -1,0 +1,50 @@
+# T-01 生产员工身份规划（ACI-0248 / 北京临床机 Dex）
+
+状态：`DRAFT / IDENTITY_PLAN_ONLY / LIVE_IDP_WITHHELD`  
+复用 ACI-0198 生产 Dex 模板约束：OIDC Authorization Code + PKCE、HTTPS issuer、服务器校验 TOTP。实验室 `staticPasswords` 与合成医生口令 **不得**拷入本规划。真实邮箱、手机号、口令、TOTP 种子 **MUST NOT** 入库。
+
+## 1. IdP 拓扑
+
+| 项         | 规划值                                                                          | 现状          |
+| ---------- | ------------------------------------------------------------------------------- | ------------- |
+| Issuer     | `https://clinic.boonai.cn/dex`                                                  | DNS WITHHELD  |
+| 运行位置   | 临床机 Compose `dex` 服务                                                       | 未装配        |
+| 存储       | 临床机 `integration-postgres` 内独立 Dex 数据库/角色；TLS verify-full + 固定 CA | 占位符        |
+| Client     | 公共 PKCE 客户端 `ai-clinic-doctor-web`                                         | 无真实 secret |
+| MFA        | 首次生产登录必须服务器校验 TOTP；SMS 不得作为唯一 MFA                           | 软件已有门禁  |
+| 实验室 Dex | 禁止复用 `dex.integration-lab.yaml`                                             | 已分文件      |
+
+长期成都 VPC Dex 模板仍在 `infra/docker/dex.production.yaml.example`。D-02-B 过渡把同一份约束落到临床机 `dex.yaml.example`，issuer 不变。未改 DNS 前不要对公网签发该 issuer。
+
+Compose 必须注入 `DEX_POSTGRES_DATABASE/USER/PASSWORD/HOST` 与 `DEX_OIDC_CLIENT_ID`；初始化脚本只创建隔离数据库和最小登录角色。PostgreSQL 服务器证书 SAN 必须包含 `integration-postgres`，Dex 用固定 CA 做 `verify-full`。Integration 的 `MFA_ENCRYPTION_KEY_HEX` 为空时 TOTP 建立失败关闭，真实值只能存在于主机 secret 管理路径。
+
+## 2. 员工名册（占位，非真实账号）
+
+D-01：1 名医生 + 可选 1 名护士；SOLO 时医生可兼任管理员，但护士 **不得**获得医师资格。
+
+| 岗位占位        | 角色          | 资格                                   | TOTP | 账号占位                    |
+| --------------- | ------------- | -------------------------------------- | ---- | --------------------------- |
+| physician-01    | PHYSICIAN     | 本诊所执业资格须 `verifyQualification` | 必填 | `physician-01@clinic.local` |
+| nurse-01        | NURSE（可选） | 不得授予 PHYSICIAN                     | 必填 | `nurse-01@clinic.local`     |
+| clinic-admin-01 | CLINIC_ADMIN  | 可与医师同一自然人兼任                 | 必填 | `admin-01@clinic.local`     |
+
+开通顺序（人类在生产 IdP 执行，本工单不执行）：
+
+1. 空库起步后开通诊所 tenant/clinic。
+2. 创建 Dex 用户（无静态口令文件入库）。
+3. 绑定角色与资格；护士禁止医师动作。
+4. 员工首次登录完成 TOTP 登记；仅“已绑定”标记不能代替当次校验。
+5. 会话撤销与账号禁用走现有 Integration 契约。
+
+## 3. 密钥轮换
+
+沿用 `CREDENTIAL_ROTATE`：只登记 Medplum client、ERP API、Dex OIDC、Postgres 角色的**版本号**。请求体与本文件都不得携带密钥材料。轮换后旧版本进入 `ROTATING` → `REVOKED` → `DESTROYED`。源码与普通日志禁止作为密钥来源。
+
+云控制台子账号虚拟 MFA 与员工应用 TOTP 分开保管。恢复码只留离线，不进 git。
+
+## 4. 失败关闭
+
+- 实验室 static password 出现在生产 Dex 配置 → 拒绝
+- 真实 secretValue 写入装配记录 → `SECRET_MATERIAL_FORBIDDEN`
+- MFA 关闭或仅 SMS → 拒绝
+- 护士被授予 PHYSICIAN → 拒绝（既有授权规则，本规划不放宽）

@@ -1,0 +1,152 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0248a010-1909-4a48-8248-200000480010",
+  "work_item_id": "ACI-0248",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "identity-governance",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0248a001-1909-4a48-a248-190923370001",
+  "causation_id": "0248a001-1909-4a48-a248-190923370000",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0248-owner-execution-authorization.json",
+        "integrity_sha256": "0248aa0100000000000000000000000000000000000000000000000000000248",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized the D-02-B / T-06 / T-01 Beijing dual-host BOM draft. Live rebuild, DNS, secrets, push and deploy remain withheld."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0248aa0100000000000000000000000000000000000000000000000000000248"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0248-self-validation.md",
+      "integrity_sha256": "0248aa0500000000000000000000000000000000000000000000000000000248",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer targeted tests and typecheck only. Live Beijing rebuild remains not run."
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0248-codex-repair-validation.md",
+      "integrity_sha256": "09871672ca3d071ebe41c8629aa5f2c7f5add0105e2cc1d32db1b8100415b6ee",
+      "classification": "NO_PATIENT_DATA",
+      "note": "codex@host repair self-evidence only; independent acceptance remains pending."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0248-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "live_rebuild_withheld_check"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0248 repair candidate removes lab runtime reuse, requires digest-pinned application images, supplies a multi-process ERP topology, wires Dex/PostgreSQL TLS and TOTP prerequisites, persists Medplum Binary storage, and defines one host-key-verified autossh topology. Live host rebuild, DNS, real secrets, merge, push and deploy remain withheld.",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0248-self-validation.md",
+      "integrity_sha256": "0248aa0500000000000000000000000000000000000000000000000000000248",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0248-codex-repair-validation.md",
+      "integrity_sha256": "09871672ca3d071ebe41c8629aa5f2c7f5add0105e2cc1d32db1b8100415b6ee",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://infra/docker/production/compose.clinical.yml",
+      "integrity_sha256": "0248aa0200000000000000000000000000000000000000000000000000000248",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/production-platform-assembly-policy.ts",
+      "integrity_sha256": "0248aa0700000000000000000000000000000000000000000000000000000248",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "document",
+      "uri": "repo://docs/23-PRODUCTION-PLATFORM.md",
+      "integrity_sha256": "0248aa0300000000000000000000000000000000000000000000000000000248",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "BeijingDualHostCleanRebuildPin@ACI-0248",
+    "BeijingDualHostCleanRebuildDrill@ACI-0248"
+  ],
+  "risk_and_fallback": "High-risk assembly candidate. If review finds SSH to Beijing hosts, dirty preview promotion, secret material, DNS change, or a claim that T-06 is complete or PRODUCTION-READY, reject the candidate. No production system was changed.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-cursor@host reviewer inspects the candidate and issues a ValidationReport",
+      "reviewer confirms live Debian 12 rebuild remains WITHHELD",
+      "reviewer confirms dual-host split, dirty-promotion reject, and placeholder identity",
+      "T-06 checkbox stays open until authorized live assembly exists"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not yet issued",
+      "exact candidate SHA not yet committed",
+      "Beijing host console reinstall remains WITHHELD",
+      "merge, push, deploy and production actions are not authorized"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0248-owner-execution-authorization.json",
+        "integrity_sha256": "0248aa0100000000000000000000000000000000000000000000000000000248",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Software-slice execution only; not live rebuild, merge, push or production authorization."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/codex-host",
+      "integrity_sha256": "9959b5a5cb339701a5464004eb6ff119bf31eea8a62434173b422d4e9ed0f7f3",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "693b9c8f0fe6389dc251fdd04d421b3e69d4fb3f3aa1fe550d3106a01b4801f9",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "f15585ad5c758ecff78e8538b2dd99c1bd4a9d4b4045ce5da1f602b26a79570e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0248aa0600000000000000000000000000000000000000000000000000000248"
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0248a001-1909-4a48-a248-190923370000",
+  "work_item_id": "ACI-0248",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "identity-governance",
+  "correlation_id": "0248a001-1909-4a48-a248-190923370001",
+  "causation_id": "0248a001-1909-4a48-a248-190923370002",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0248-owner-execution-authorization.json",
+        "integrity_sha256": "0248aa0100000000000000000000000000000000000000000000000000000248",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者授权按 D-02-B / T-06 / T-01 准备北京双机纯净生产物料清单、跨机通信加固、Swap 配置及员工身份规划。不改动产品功能，不存入真实密钥。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0248aa0100000000000000000000000000000000000000000000000000000248"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0248-owner-execution-authorization.json",
+      "integrity_sha256": "0248aa0100000000000000000000000000000000000000000000000000000248",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0248-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "按 D-02-B、T-06 与 T-01 准备北京双机（临床+经营）纯净重装生产平台物料清单、跨机自愈安全通信、Swap 防 OOM 配置及员工身份规划。不改动产品功能，不存入真实密钥，不部署，不连接真实患者。",
+  "non_goals": [
+    "不改动现有产品业务逻辑或页面 UI 功能",
+    "不直接将带有旧测试数据的脏机提升为生产",
+    "不引入真实密码、云密钥或私钥",
+    "不执行云端部署、不修改生产 DNS、不执行 git push",
+    "不接入或处理真实患者数据",
+    "不声称 CONTROLLED_PILOT_READY 或 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "infra/docker/production/**",
+    "infra/security/**",
+    "docs/23-PRODUCTION-PLATFORM.md",
+    "docs/15-DEPLOYMENT.md",
+    "docs/governance/**",
+    ".agents/work-items/**",
+    "services/integration/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止改动产品功能代码",
+    "禁止带脏将现有测试机直接设为生产",
+    "禁止存入真实密钥或生产环境密码",
+    "禁止未经授权的 push、deploy 或连接真实患者/生产 DNS",
+    "禁止实施者自我最终验收或把本工单标为 PRODUCTION-READY"
+  ],
+  "inputs": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0248-owner-execution-authorization.json",
+      "integrity_sha256": "0248aa0100000000000000000000000000000000000000000000000000000248",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "北京双机纯净生产 Docker Compose 拓扑物料草案（临床机与经营机独立 compose）",
+    "操作系统重装指引、4G~8G Swap 配置与跨机自愈守护方案",
+    "T-01 生产 Dex 身份拓扑与 TOTP 规划",
+    "相关配置映射失败关闭断言与本地自检脚本",
+    "实施者自测后停在 AWAITING_VALIDATION"
+  ],
+  "acceptance_criteria": [
+    "双机生产物料清单与映射失败关闭规则具备确定性自检",
+    "明确要求彻底操作系统纯净重装后方可部署，消除历史测试污染",
+    "生产 Dex 配置与身份规划不含真实凭据，仅保留环境变量占位符与密钥轮换规程",
+    "全量既有测试、lint、format 保持通过",
+    "未经另授不执行 push、deploy，不连接真实患者"
+  ],
+  "fallback": "若装配方案发现关键依赖冲突或安全风险，停止实施并保持失败关闭，等待人类决策。",
+  "integrity_sha256": "0248aa0300000000000000000000000000000000000000000000000000000248"
+}

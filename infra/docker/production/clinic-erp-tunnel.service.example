@@ -1,0 +1,27 @@
+# ACI-0248 persistent tunnel unit shape. Placeholders only.
+# Do not enable on a host from this repository copy.
+# Private keys stay on the clinical host filesystem.
+
+[Unit]
+Description=Persistent Integration-to-ERPNext tunnel
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Restart=always
+RestartSec=5
+Environment=AUTOSSH_GATETIME=0
+EnvironmentFile=/etc/clinic-os/tunnel.env
+ExecStartPre=/usr/bin/test -s /etc/clinic-os/tunnel_ed25519
+ExecStartPre=/usr/bin/test -s /etc/clinic-os/known_hosts
+ExecStart=/usr/bin/autossh -M 0 -N -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/etc/clinic-os/known_hosts -i /etc/clinic-os/tunnel_ed25519 -L 127.0.0.1:8104:127.0.0.1:8104 tunnel@${OPERATIONS_HOST}
+User=clinic-tunnel
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/etc/clinic-os
+
+[Install]
+WantedBy=multi-user.target

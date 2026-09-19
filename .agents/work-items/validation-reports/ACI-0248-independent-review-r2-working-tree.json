@@ -1,0 +1,117 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-024802",
+  "work_item_id": "ACI-0248",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "dirty-worktree-on-f2d0f220f3a38ac3b6cf7f83f3fb458eae94705f",
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --check",
+    "corepack pnpm --filter @ai-clinic/integration run test:production-platform",
+    "corepack pnpm --filter @ai-clinic/integration run typecheck",
+    "node infra/docker/production/validate-production-bom.mjs --self-test",
+    "node infra/docker/production/validate-production-bom.mjs",
+    "corepack pnpm validate:deployment-security",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "docker compose --env-file infra/docker/production/clinical.env.example -f infra/docker/production/compose.clinical.yml config",
+    "docker compose --env-file infra/docker/production/operations.env.example -f infra/docker/production/compose.operations.yml config"
+  ],
+  "results": [
+    {
+      "command": "git rev-parse HEAD",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-r2-working-tree.md",
+        "integrity_sha256": "0248aa0800000000000000000000000000000000000000000000000000000248"
+      }
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-r2-working-tree.md",
+        "integrity_sha256": "0248aa0800000000000000000000000000000000000000000000000000000248"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration run test:production-platform",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-r2-working-tree.md",
+        "integrity_sha256": "0248aa0800000000000000000000000000000000000000000000000000000248"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration run typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-r2-working-tree.md",
+        "integrity_sha256": "0248aa0800000000000000000000000000000000000000000000000000000248"
+      }
+    },
+    {
+      "command": "node infra/docker/production/validate-production-bom.mjs --self-test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-r2-working-tree.md",
+        "integrity_sha256": "0248aa0800000000000000000000000000000000000000000000000000000248"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:deployment-security",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-r2-working-tree.md",
+        "integrity_sha256": "0248aa0800000000000000000000000000000000000000000000000000000248"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-r2-working-tree.md",
+        "integrity_sha256": "0248aa0800000000000000000000000000000000000000000000000000000248"
+      }
+    },
+    {
+      "command": "docker compose --env-file infra/docker/production/clinical.env.example -f infra/docker/production/compose.clinical.yml config",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-r2-working-tree.md",
+        "integrity_sha256": "0248aa0800000000000000000000000000000000000000000000000000000248"
+      }
+    }
+  ],
+  "coverage": [
+    "Independent re-run of production-platform tests and BOM validator after codex@host repair",
+    "Fail-closed docker compose interpolation on empty required secrets and image digests",
+    "Protocol isolation/exact-SHA gate",
+    "No live host, DNS, patient data or production claim"
+  ],
+  "unverified_items": [
+    "Exact Candidate SHA and isolated clean checkout",
+    "Live Debian 12 rebuild of Beijing hosts",
+    "Real Medplum/ERPNext/PostgreSQL/OIDC/TOTP/E2E",
+    "Production DNS, certificates, backups and deploy"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-r2-working-tree.md",
+      "integrity_sha256": "0248aa0800000000000000000000000000000000000000000000000000000248"
+    }
+  ],
+  "integrity_sha256": "0248aa0900000000000000000000000000000000000000000000000000000248"
+}

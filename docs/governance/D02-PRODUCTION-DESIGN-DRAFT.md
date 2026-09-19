@@ -81,4 +81,17 @@
 2. T-05：用合成数据做上海加密备份的隔离恢复与对账。
 3. 试点门禁签字后才能改 `clinic.boonai.cn` DNS。
 
-当前状态：`OPS_MODEL_FROZEN / OWNER_APPROVED / DO_NOT_REOPEN / NO_DEPLOYMENT_AUTHORIZATION`。
+当前状态：`OPS_MODEL_FROZEN_WITH_D02B_TRANSITION / OWNER_APPROVED / DO_NOT_REOPEN / NO_DEPLOYMENT_AUTHORIZATION`。
+
+## 8. D-02-B 补充修订：北京双机初期低成本纯净重装方案
+
+2026-09-19，项目所有者做出业务战略与冷启动成本决策：
+
+1. **服务范围**：面向全国用户提供服务，解除原遂宁本地单点必须在成都的硬性绑定。
+2. **硬件复用与彻底清空**：初期复用现有北京两台云服务器（CVM `82.156.85.60`、轻量云 `154.8.237.187`），但**必须在腾讯云控制台对两台主机进行全新 Debian 12 纯净重装**，彻底消灭宝塔面板、历史测试数据与临时密钥，满足 [D-06A 空库起步](file:///d:/chengxu/Clinic%20Management%20System/docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md#L42) 红线。
+3. **性能与网络加固**：
+   - 临床机与经营机各配置 4G~8G Swap 分区，防止 2C4G 内存受限发生 OOM。
+   - 废除脆弱的手动临时 SSH 隧道，采用开机常驻守护自愈加密通道进行跨机通信。
+4. **测试环境让位**：公网测试预览站让位，后续日常开发转为本地合成验证。
+
+ACI-0248 已把过渡期物料草案落到 `infra/docker/production/`（两套独立 Compose、重装与 Swap 指引、跨机自愈隧道、T-01 身份占位）。该落盘不是主机已重装，不是 DNS 已改，不是 `PRODUCTION-READY`。

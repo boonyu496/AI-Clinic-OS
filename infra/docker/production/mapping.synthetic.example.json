@@ -1,0 +1,10 @@
+{
+  "tenantId": "tenant-synthetic-01",
+  "clinicId": "clinic-synthetic-01",
+  "company": "SYNTHETIC_COMPANY",
+  "warehouse": "SYNTHETIC_WAREHOUSE",
+  "customer": "SYNTHETIC_CUSTOMER",
+  "timezone": "Asia/Shanghai",
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "note": "ACI-0248 mapping envelope for fail-closed tests. Lab fixture AI Clinic Synthetic is forbidden. Not a live production mapping."
+}

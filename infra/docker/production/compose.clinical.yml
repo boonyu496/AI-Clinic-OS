@@ -1,0 +1,234 @@
+name: clinic-os-production-clinical
+
+# ACI-0248 / D-02-B clinical-host Compose draft.
+# DRAFT / LIVE_ASSEMBLY_WITHHELD. Not PRODUCTION-READY.
+# Do not start until Debian 12 console reinstall is complete.
+# Do not promote clinic-preview.boonai.cn or dirty test volumes.
+# Host-published ports bind 127.0.0.1 only. ERPNext stays on the operations host.
+# Required variables use ${VAR:?message}; blank placeholders must fail before startup.
+
+services:
+  integration-postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${PROD_INTEGRATION_DB:?PROD_INTEGRATION_DB is required}
+      POSTGRES_USER: ${PROD_INTEGRATION_USER:?PROD_INTEGRATION_USER is required}
+      POSTGRES_PASSWORD: ${PROD_INTEGRATION_PASSWORD:?PROD_INTEGRATION_PASSWORD is required}
+      DEX_POSTGRES_DATABASE: ${DEX_POSTGRES_DATABASE:?DEX_POSTGRES_DATABASE is required}
+      DEX_POSTGRES_USER: ${DEX_POSTGRES_USER:?DEX_POSTGRES_USER is required}
+      DEX_POSTGRES_PASSWORD: ${DEX_POSTGRES_PASSWORD:?DEX_POSTGRES_PASSWORD is required}
+    command:
+      - postgres
+      - -c
+      - listen_addresses=*
+      - -c
+      - ssl=on
+      - -c
+      - ssl_cert_file=/run/secrets/postgres/tls.crt
+      - -c
+      - ssl_key_file=/run/secrets/postgres/tls.key
+      - -c
+      - ssl_ca_file=/run/secrets/postgres/ca.crt
+    volumes:
+      - prod-clinical-integration-pg:/var/lib/postgresql/data
+      - ./init/00-create-dex-database.sh:/docker-entrypoint-initdb.d/00-create-dex-database.sh:ro
+      - ${PROD_POSTGRES_TLS_DIR:?PROD_POSTGRES_TLS_DIR is required}:/run/secrets/postgres:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 256m
+    restart: unless-stopped
+    networks:
+      - clinic-production-clinical
+
+  medplum-postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${PROD_MEDPLUM_DB:?PROD_MEDPLUM_DB is required}
+      POSTGRES_USER: ${PROD_MEDPLUM_USER:?PROD_MEDPLUM_USER is required}
+      POSTGRES_PASSWORD: ${PROD_MEDPLUM_PASSWORD:?PROD_MEDPLUM_PASSWORD is required}
+    command:
+      - postgres
+      - -c
+      - listen_addresses=*
+      - -c
+      - default_transaction_isolation=REPEATABLE READ
+    volumes:
+      - prod-clinical-medplum-pg:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 256m
+    restart: unless-stopped
+    networks:
+      - clinic-production-clinical
+
+  medplum-redis:
+    image: redis:7-alpine
+    command:
+      - redis-server
+      - --requirepass
+      - ${PROD_MEDPLUM_REDIS_PASSWORD:?PROD_MEDPLUM_REDIS_PASSWORD is required}
+    volumes:
+      - prod-clinical-medplum-redis:/data
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - -a
+        - ${PROD_MEDPLUM_REDIS_PASSWORD:?PROD_MEDPLUM_REDIS_PASSWORD is required}
+        - ping
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 64m
+    restart: unless-stopped
+    networks:
+      - clinic-production-clinical
+
+  medplum-server:
+    image: medplum/medplum-server:5.1.29
+    depends_on:
+      medplum-postgres:
+        condition: service_healthy
+      medplum-redis:
+        condition: service_healthy
+    command:
+      - env
+    environment:
+      MEDPLUM_PORT: 8103
+      MEDPLUM_BASE_URL: http://medplum-server:8103/
+      MEDPLUM_APP_BASE_URL: ${PROD_PUBLIC_ORIGIN:?PROD_PUBLIC_ORIGIN is required}/
+      MEDPLUM_STORAGE_BASE_URL: http://medplum-server:8103/storage/
+      MEDPLUM_DATABASE_HOST: medplum-postgres
+      MEDPLUM_DATABASE_PORT: 5432
+      MEDPLUM_DATABASE_DBNAME: ${PROD_MEDPLUM_DB:?PROD_MEDPLUM_DB is required}
+      MEDPLUM_DATABASE_USERNAME: ${PROD_MEDPLUM_USER:?PROD_MEDPLUM_USER is required}
+      MEDPLUM_DATABASE_PASSWORD: ${PROD_MEDPLUM_PASSWORD:?PROD_MEDPLUM_PASSWORD is required}
+      MEDPLUM_REDIS_HOST: medplum-redis
+      MEDPLUM_REDIS_PORT: 6379
+      MEDPLUM_REDIS_PASSWORD: ${PROD_MEDPLUM_REDIS_PASSWORD:?PROD_MEDPLUM_REDIS_PASSWORD is required}
+      MEDPLUM_BINARY_STORAGE: file:/app/medplum/binary
+      MEDPLUM_ALLOWED_ORIGINS: ${PROD_PUBLIC_ORIGIN:?PROD_PUBLIC_ORIGIN is required}
+      MEDPLUM_INTROSPECTION_ENABLED: "false"
+      MEDPLUM_VM_CONTEXT_BOTS_ENABLED: "false"
+      MEDPLUM_DEFAULT_SUPER_ADMIN_EMAIL: ${MEDPLUM_ADMIN_EMAIL:?MEDPLUM_ADMIN_EMAIL is required}
+      MEDPLUM_DEFAULT_SUPER_ADMIN_PASSWORD: ${MEDPLUM_ADMIN_PASSWORD:?MEDPLUM_ADMIN_PASSWORD is required}
+      MEDPLUM_DEFAULT_SUPER_ADMIN_CLIENT_ID: ${MEDPLUM_CLIENT_ID:?MEDPLUM_CLIENT_ID is required}
+      MEDPLUM_DEFAULT_SUPER_ADMIN_CLIENT_SECRET: ${MEDPLUM_CLIENT_SECRET:?MEDPLUM_CLIENT_SECRET is required}
+    volumes:
+      - prod-clinical-medplum-binary:/app/medplum/binary
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch("http://127.0.0.1:8103/healthcheck").then((r)=>r.ok?process.exit(0):process.exit(1)).catch(()=>process.exit(1))
+      interval: 15s
+      timeout: 10s
+      retries: 40
+      start_period: 120s
+    mem_limit: 768m
+    restart: unless-stopped
+    networks:
+      - clinic-production-clinical
+
+  dex:
+    image: dexidp/dex:v2.41.1
+    depends_on:
+      integration-postgres:
+        condition: service_healthy
+    command:
+      - dex
+      - serve
+      - /etc/dex/config.yaml
+    environment:
+      DEX_POSTGRES_DATABASE: ${DEX_POSTGRES_DATABASE:?DEX_POSTGRES_DATABASE is required}
+      DEX_POSTGRES_USER: ${DEX_POSTGRES_USER:?DEX_POSTGRES_USER is required}
+      DEX_POSTGRES_PASSWORD: ${DEX_POSTGRES_PASSWORD:?DEX_POSTGRES_PASSWORD is required}
+      DEX_POSTGRES_HOST: ${DEX_POSTGRES_HOST:?DEX_POSTGRES_HOST is required}
+      DEX_OIDC_CLIENT_ID: ${DEX_OIDC_CLIENT_ID:?DEX_OIDC_CLIENT_ID is required}
+    volumes:
+      - ./dex.yaml.example:/etc/dex/config.yaml:ro
+      - ${PROD_POSTGRES_CA_FILE:?PROD_POSTGRES_CA_FILE is required}:/etc/dex/postgres/ca.crt:ro
+    ports:
+      - "127.0.0.1:5556:5556"
+    mem_limit: 64m
+    restart: unless-stopped
+    networks:
+      - clinic-production-clinical
+
+  integration:
+    image: ${PROD_INTEGRATION_IMAGE:?PROD_INTEGRATION_IMAGE must be pinned by digest}
+    depends_on:
+      integration-postgres:
+        condition: service_healthy
+      medplum-server:
+        condition: service_healthy
+      dex:
+        condition: service_started
+    environment:
+      NODE_ENV: production
+      INTEGRATION_HOST: 0.0.0.0
+      INTEGRATION_PORT: 3001
+      DATABASE_URL: postgresql://${PROD_INTEGRATION_USER:?PROD_INTEGRATION_USER is required}:${PROD_INTEGRATION_PASSWORD:?PROD_INTEGRATION_PASSWORD is required}@integration-postgres:5432/${PROD_INTEGRATION_DB:?PROD_INTEGRATION_DB is required}?sslmode=verify-full
+      NODE_EXTRA_CA_CERTS: /etc/ssl/certs/clinic-postgres-ca.crt
+      IAM_RUNTIME_MODE: production_verified
+      OIDC_ISSUER: ${PROD_OIDC_ISSUER:?PROD_OIDC_ISSUER is required}
+      OIDC_AUDIENCE: ai-clinic-integration
+      MFA_ENFORCEMENT_ENABLED: "true"
+      MFA_ENCRYPTION_KEY_HEX: ${MFA_ENCRYPTION_KEY_HEX:?MFA_ENCRYPTION_KEY_HEX is required}
+      IDENTITY_ONBOARDING_BOOTSTRAP_ENABLED: "false"
+      MEDPLUM_BASE_URL: http://medplum-server:8103/
+      MEDPLUM_CLIENT_ID: ${MEDPLUM_CLIENT_ID:?MEDPLUM_CLIENT_ID is required}
+      MEDPLUM_CLIENT_SECRET: ${MEDPLUM_CLIENT_SECRET:?MEDPLUM_CLIENT_SECRET is required}
+      MEDPLUM_PATIENT_NUMBER_SYSTEM: https://ai-clinic.local/fhir/identifier/patient-number
+      ERPNEXT_BASE_URL: ${ERPNEXT_BASE_URL:?ERPNEXT_BASE_URL is required}
+      ERPNEXT_SITE_HOST: ${ERPNEXT_SITE_HOST:?ERPNEXT_SITE_HOST is required}
+      ERPNEXT_API_KEY: ${ERPNEXT_API_KEY:-}
+      ERPNEXT_API_SECRET: ${ERPNEXT_API_SECRET:-}
+      ERPNEXT_INVENTORY_API_KEY: ${ERPNEXT_INVENTORY_API_KEY:?ERPNEXT_INVENTORY_API_KEY is required}
+      ERPNEXT_INVENTORY_API_SECRET: ${ERPNEXT_INVENTORY_API_SECRET:?ERPNEXT_INVENTORY_API_SECRET is required}
+      ERPNEXT_BILLING_API_KEY: ${ERPNEXT_BILLING_API_KEY:?ERPNEXT_BILLING_API_KEY is required}
+      ERPNEXT_BILLING_API_SECRET: ${ERPNEXT_BILLING_API_SECRET:?ERPNEXT_BILLING_API_SECRET is required}
+      ERPNEXT_COMPANY: ${ERPNEXT_COMPANY:?ERPNEXT_COMPANY is required}
+      ERPNEXT_RECEIVABLE_ACCOUNT: ${ERPNEXT_RECEIVABLE_ACCOUNT:?ERPNEXT_RECEIVABLE_ACCOUNT is required}
+      ERPNEXT_INCOME_ACCOUNT: ${ERPNEXT_INCOME_ACCOUNT:?ERPNEXT_INCOME_ACCOUNT is required}
+      ERPNEXT_CASH_ACCOUNT: ${ERPNEXT_CASH_ACCOUNT:?ERPNEXT_CASH_ACCOUNT is required}
+      ERPNEXT_TIMEOUT_MS: ${ERPNEXT_TIMEOUT_MS:-10000}
+      CLINIC_ERP_TENANT_ID: ${CLINIC_ERP_TENANT_ID:?CLINIC_ERP_TENANT_ID is required}
+      CLINIC_ERP_CLINIC_ID: ${CLINIC_ERP_CLINIC_ID:?CLINIC_ERP_CLINIC_ID is required}
+      ERPNEXT_WAREHOUSE: ${ERPNEXT_WAREHOUSE:?ERPNEXT_WAREHOUSE is required}
+      ERPNEXT_CUSTOMER: ${ERPNEXT_CUSTOMER:?ERPNEXT_CUSTOMER is required}
+      CLINIC_TIMEZONE: ${CLINIC_TIMEZONE:?CLINIC_TIMEZONE is required}
+      CLINICAL_AUDIT_OPERATION_KEY: ${CLINICAL_AUDIT_OPERATION_KEY:?CLINICAL_AUDIT_OPERATION_KEY is required}
+      PROVIDER_SECRET_ENCRYPTION_KEY_HEX: ${PROVIDER_SECRET_ENCRYPTION_KEY_HEX:-}
+      SCRIBE_AUDIO_ENCRYPTION_KEY_HEX: ${SCRIBE_AUDIO_ENCRYPTION_KEY_HEX:-}
+    volumes:
+      - ${PROD_POSTGRES_CA_FILE:?PROD_POSTGRES_CA_FILE is required}:/etc/ssl/certs/clinic-postgres-ca.crt:ro
+    ports:
+      - "127.0.0.1:3001:3001"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    mem_limit: 512m
+    restart: unless-stopped
+    networks:
+      - clinic-production-clinical
+
+networks:
+  clinic-production-clinical:
+    driver: bridge
+
+volumes:
+  prod-clinical-integration-pg:
+  prod-clinical-medplum-pg:
+  prod-clinical-medplum-redis:
+  prod-clinical-medplum-binary:

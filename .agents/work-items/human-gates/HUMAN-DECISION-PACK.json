@@ -20,6 +20,7 @@
   "decisions": {
     "D-01": "STAFFING_MODEL_FROZEN_DO_NOT_REOPEN",
     "D-02": "OPS_MODEL_FROZEN_DO_NOT_REOPEN_NO_DEPLOYMENT_AUTHORIZATION",
+    "D-02-B": "BEIJING_DUAL_HOST_CLEAN_REBUILD_INITIAL_PRODUCTION_NOT_GO_LIVE",
     "D-03": "ENABLE_LATER_RUNTIME_LOCKED_KEYS_VIA_PLATFORM_ADMIN_DO_NOT_REOPEN_NOT_GO_LIVE",
     "D-04": "CLINIC_DOCTOR_SIGNED_THIS_HASH_DO_NOT_REOPEN_NOT_GO_LIVE",
     "D-05": "EXISTING_SOLO_RULES_FROZEN_DO_NOT_REOPEN_NOT_GO_LIVE",
@@ -40,6 +41,22 @@
     "section_131": "NOT_SIGNED",
     "section_132": "GO_LIVE_WITHHELD",
     "human_gate": "repo://.agents/work-items/human-gates/G0-GO-LIVE-TRACK-FREEZE.json"
+  },
+  "d02_b": {
+    "status": "BEIJING_DUAL_HOST_CLEAN_REBUILD_INITIAL_PRODUCTION_NOT_GO_LIVE",
+    "recorded_at": "2026-09-19T23:56:00+08:00",
+    "authorization_source": "direct owner instruction in the current conversation",
+    "owner_instruction": "确认采用北京两台云服务器作为初期生产环境，同意重装清空，并据此修订 D-02 运维模型。你在执行调整的时候要先定计划再实施后验证，保证不能出错。",
+    "clinical_host": "82.156.85.60",
+    "operations_host": "154.8.237.187",
+    "requirement": "CLEAN_OS_REINSTALL_EMPTY_START_REQUIRED",
+    "preview_promotion_dirty": "FORBIDDEN",
+    "swap_virtual_memory": "4G_TO_8G_REQUIRED",
+    "cross_host_security": "RESILIENT_SECURE_TUNNEL_OR_INTERNAL_PEERING",
+    "real_patients": "FORBIDDEN",
+    "production_dns": "FORBIDDEN",
+    "push": "NOT_AUTHORIZED",
+    "deploy": "NOT_AUTHORIZED"
   },
   "d03": {
     "work_item_id": "ACI-0210",

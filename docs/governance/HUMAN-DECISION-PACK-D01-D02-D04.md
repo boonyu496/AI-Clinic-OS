@@ -32,17 +32,17 @@ D-02 详细拓扑草案仍见 [D02-PRODUCTION-DESIGN-DRAFT.md](./D02-PRODUCTION-
 
 ## 2. 一页总表
 
-| ID    | 状态                                                                                    | 冻结内容摘要                                                                    | 后续完善怎么做                                          |
-| ----- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| D-01  | `STAFFING_MODEL_FROZEN / DO_NOT_REOPEN`                                                 | 每诊所 1 名有证医生；有护士再加护士；其余职责可兼任                             | 新诊所复制本模式；运行时资格走 T-01                     |
-| D-02  | `OPS_MODEL_FROZEN / DO_NOT_REOPEN / NO_DEPLOYMENT_AUTHORIZATION`                        | 同一人兼任；腾讯云标准条款；成都主运行 + 上海加密备份；员工 IdP 为 Dex          | 生产 Dex 走 T-01；恢复演练走 T-05；本冻结不改 DNS       |
-| D-04  | `CLINIC_DOCTOR_SIGNED_THIS_HASH / DO_NOT_REOPEN / NOT_GO_LIVE`                          | `clinic.p0.core` v1 hash `fe32095a…`，26 种成人口服药；目录外弃答               | 按药典/公开信息完善须新 version/hash 再签               |
-| D-03  | `ENABLE_LATER / RUNTIME_LOCKED / KEYS_VIA_PLATFORM_ADMIN / DO_NOT_REOPEN / NOT_GO_LIVE` | 准备启用录音/转写；运行时先关；供应商密钥仅平台管理员配置；诊所只读脱敏能力状态 | 真正给患者用前须批准告知全文；运行时代码走 ACI-0211     |
-| D-05  | `EXISTING_SOLO_RULES_FROZEN / DO_NOT_REOPEN / NOT_GO_LIVE`                              | 医生二次核验后自助发药；护士可发药不可签方；价目认 ERP；正式处方用已有字段清单  | 现场打印走查走 T-08；不要发明第二套发药/打印政策        |
-| D-06A | `EMPTY_START / NO_HISTORICAL_IMPORT / DO_NOT_REOPEN / NOT_GO_LIVE`                      | 空库起步；暂不迁历史患者/药品/库存/欠款                                         | 以后要迁最小集合须新开受控工单；T-07 不得提前跑真实数据 |
-| D-06B | `DEVICE_AGNOSTIC / NO_MODEL_BINDING / DO_NOT_REOPEN / NOT_GO_LIVE`                      | 通用打印 + HID 扫码；不绑型号；不要求统一采购                                   | 现场接线和走查走 T-08；不要回头改设备无关口径           |
-| D-07  | `PILOT_NOT_NOW / RULES_FROZEN / DO_NOT_REOPEN / NOT_GO_LIVE`                            | 现在不上真实患者；人员/数据/支持/停止沿用已冻口径；不定开诊日                   | 真正开诊走第 13.1 节；5 日观察走 P-03；不要回头改规则   |
-| G0    | `GO_LIVE_TRACK_FROZEN / NO_NEW_FEATURES / NOT_GO_LIVE`                                  | 停止新增产品功能，只做上线收口；不授权真实患者、生产 DNS、push 或部署           | 下一步是质量门禁修复并冻 SHA；不是第 13.1/13.2 节签字   |
+| ID            | 状态                                                                                    | 冻结内容摘要                                                                                                                                            | 后续完善怎么做                                              |
+| ------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| D-01          | `STAFFING_MODEL_FROZEN / DO_NOT_REOPEN`                                                 | 每诊所 1 名有证医生；有护士再加护士；其余职责可兼任                                                                                                     | 新诊所复制本模式；运行时资格走 T-01                         |
+| D-02 / D-02-B | `OPS_MODEL_FROZEN_WITH_D02B_TRANSITION / NO_DEPLOYMENT_AUTHORIZATION`                   | 同一人兼任；腾讯云标准条款；所有者 2026-09-19 确认 D-02-B：初期采用北京双机（临床+经营）纯净重装方案服务全国用户，严禁带测试脏数据转产；员工 IdP 为 Dex | 生产 Dex 走 T-01；重装后空库装配走 ACI-0248；本冻结不改 DNS |
+| D-04          | `CLINIC_DOCTOR_SIGNED_THIS_HASH / DO_NOT_REOPEN / NOT_GO_LIVE`                          | `clinic.p0.core` v1 hash `fe32095a…`，26 种成人口服药；目录外弃答                                                                                       | 按药典/公开信息完善须新 version/hash 再签                   |
+| D-03          | `ENABLE_LATER / RUNTIME_LOCKED / KEYS_VIA_PLATFORM_ADMIN / DO_NOT_REOPEN / NOT_GO_LIVE` | 准备启用录音/转写；运行时先关；供应商密钥仅平台管理员配置；诊所只读脱敏能力状态                                                                         | 真正给患者用前须批准告知全文；运行时代码走 ACI-0211         |
+| D-05          | `EXISTING_SOLO_RULES_FROZEN / DO_NOT_REOPEN / NOT_GO_LIVE`                              | 医生二次核验后自助发药；护士可发药不可签方；价目认 ERP；正式处方用已有字段清单                                                                          | 现场打印走查走 T-08；不要发明第二套发药/打印政策            |
+| D-06A         | `EMPTY_START / NO_HISTORICAL_IMPORT / DO_NOT_REOPEN / NOT_GO_LIVE`                      | 空库起步；暂不迁历史患者/药品/库存/欠款                                                                                                                 | 以后要迁最小集合须新开受控工单；T-07 不得提前跑真实数据     |
+| D-06B         | `DEVICE_AGNOSTIC / NO_MODEL_BINDING / DO_NOT_REOPEN / NOT_GO_LIVE`                      | 通用打印 + HID 扫码；不绑型号；不要求统一采购                                                                                                           | 现场接线和走查走 T-08；不要回头改设备无关口径               |
+| D-07          | `PILOT_NOT_NOW / RULES_FROZEN / DO_NOT_REOPEN / NOT_GO_LIVE`                            | 现在不上真实患者；人员/数据/支持/停止沿用已冻口径；不定开诊日                                                                                           | 真正开诊走第 13.1 节；5 日观察走 P-03；不要回头改规则       |
+| G0            | `GO_LIVE_TRACK_FROZEN / NO_NEW_FEATURES / NOT_GO_LIVE`                                  | 停止新增产品功能，只做上线收口；不授权真实患者、生产 DNS、push 或部署                                                                                   | 下一步是质量门禁修复并冻 SHA；不是第 13.1/13.2 节签字       |
 
 真实数据、真实设备、受控试点、生产部署和生产 DNS：`FORBIDDEN / WITHHELD`。
 
@@ -433,6 +433,7 @@ D-01～D-07 均已写入本文。不要再为它们拆分文件。
 
 - D-01：`STAFFING_MODEL_FROZEN / OWNER_APPROVED / DO_NOT_REOPEN`
 - D-02：`OPS_MODEL_FROZEN / OWNER_APPROVED / DO_NOT_REOPEN / NO_DEPLOYMENT_AUTHORIZATION`
+- D-02-B：`BEIJING_DUAL_HOST_CLEAN_REBUILD_INITIAL_PRODUCTION / OWNER_APPROVED / NOT_GO_LIVE`
 - D-03：`ENABLE_LATER / RUNTIME_LOCKED / KEYS_VIA_PLATFORM_ADMIN / OWNER_APPROVED / DO_NOT_REOPEN / NOT_GO_LIVE`
 - D-04：`CLINIC_DOCTOR_SIGNED_THIS_HASH / OWNER_APPROVED / DO_NOT_REOPEN / NOT_GO_LIVE`
 - D-05：`EXISTING_SOLO_RULES_FROZEN / OWNER_APPROVED / DO_NOT_REOPEN / NOT_GO_LIVE`
@@ -474,3 +475,56 @@ D-01～D-07 均已写入本文。不要再为它们拆分文件。
 | 有人要继续加功能或新 UI       | 拒绝。指向本文第 13 节。                              |
 | 要修测试/lint/format 以冻 SHA | 另开受控工单，范围仅限当前质量门禁；不 push、不部署。 |
 | 要接真实患者或改生产 DNS      | 拒绝。须第 13.1/13.2 节人类签字和单独授权。           |
+
+## 14. ACI-0248 — 成都生产平台物料与生产身份规划授权
+
+状态：`OWNER_APPROVED / RELEASE_PREP_AUTHORIZED / NOT_GO_LIVE`。
+
+记录时间：2026-09-19 23:36 +08:00。来源：项目所有者在当前会话中的明确授权指令。机检记录：`.agents/work-items/human-gates/ACI-0248-owner-execution-authorization.json`。
+
+所有者原文：
+
+> 授权立项并签发下一张受控工单（为 ACI-0248：按 T-06 生产平台与 T-01 生产身份准备成都生产物料清单、映射配置及员工身份规划，不改动产品功能，不存入真实密钥）
+
+### 授权范围（MUST）
+
+1. 按 T-06 生产平台与 T-01 生产身份规划成都生产 Docker Compose 物料清单、映射校验脚本及 Dex/员工身份规划。
+2. 保持真实密钥、凭据或证书 WITHHELD，仅使用环境变量占位与安全模板。
+3. 允许路径：`infra/docker/production/**`, `infra/security/**`, `docs/23-PRODUCTION-PLATFORM.md`, `docs/15-DEPLOYMENT.md`, `docs/governance/**`, `.agents/work-items/**`。
+
+### 禁止事项（MUST NOT）
+
+- 严禁修改现有产品业务逻辑、页面 UI 或临床安全代码。
+- 严禁存入真实密钥、云账号密码或生产证书。
+- 严禁执行未经授权的 `git push`、云端部署或改动生产 DNS。
+- 严禁引入真实患者数据，严禁宣称 `PRODUCTION-READY`。
+
+## 15. D-02-B — 北京双机初期低成本纯净重装方案（不是新的 D-0x）
+
+状态：`BEIJING_DUAL_HOST_CLEAN_REBUILD_INITIAL_PRODUCTION / OWNER_APPROVED / NOT_GO_LIVE`。
+
+记录时间：2026-09-19 23:56 +08:00。来源：项目所有者在当前会话中的书面确认指令。机检记录：`.agents/work-items/human-gates/HUMAN-DECISION-PACK.json` 与 `.agents/work-items/human-gates/ACI-0248-owner-execution-authorization.json`。
+
+所有者原文：
+
+> 确认采用北京两台云服务器作为初期生产环境，同意重装清空，并据此修订 D-02 运维模型。你在执行调整的时候要先定计划再实施后验证，保证不能出错。
+
+### 决策与架构修订要点（MUST）
+
+1. **服务范围泛化**：解除原遂宁单点限制，以北京双机作为全国初期生产运行节点，兼顾冷启动低成本与低并发业务承载。
+2. **彻底格式化清空（空库起步硬红线）**：
+   - 严禁将现有含有历史测试数据的环境直接转为生产。
+   - 必须在云控制台将两台主机（临床机 `82.156.85.60`、经营机 `154.8.237.187`）执行**全新纯净操作系统重装（Debian 12 64 位）**，彻底消除宝塔环境、旧日志、弱测试密码和测试脏库。
+3. **双机分工与资源配置**：
+   - 临床机（CVM 2C4G）：Doctor Web 生产静态站、Nginx（`clinic.boonai.cn`）、Integration、Medplum、Postgres x2、Dex、Redis，开辟 8G Swap 虚拟内存防 OOM。
+   - 经营机（轻量云 2C4G）：ERPNext + Marley、MariaDB、Redis，开辟 4G Swap 虚拟内存。
+4. **跨机自愈安全通信**：
+   - 废弃临时手动 SSH 隧道，采用开机常驻守护自愈加密通道或白名单受限访问，确保 Integration 与 ERPNext 之间通信高可用。
+5. **测试环境让位**：
+   - 确认原预览站 `clinic-preview.boonai.cn` 让位下线，后续日常研发迭代通过本地沙盒与合成回归验证，未获单独授权前不得直接往生产机推送未复核代码。
+
+### 禁止事项（MUST NOT）
+
+- 严禁直接使用现有含有测试数据的镜像或数据库作为生产环境。
+- 严禁在代码库、工单或配置文件中提交真实云主机密码或私钥。
+- 严禁未经另行授权执行 `git push`、修改正式生产 DNS 或连接真实患者。

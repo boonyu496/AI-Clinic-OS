@@ -6089,6 +6089,37 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 下一步明确动作：共享锁 `FREE`；`antigravity@host` 对 exact SHA `c76dab5eced8eec12a2bd190667f91830017b9c7` 重核后再决定 VR-024001。未经另授不 merge/push/deploy。不要 `/loop` 连到 R1。
 - 建议技能：独立复核七步法。
 
+## 2026-09-20 01:10 GMT+8 — codex@host — ACI-0248 预审缺口直接返修（IMPLEMENTED_CANDIDATE / AWAITING_VALIDATION）
+
+- 执行 AI 身份：`codex@host`（返修实施者；不得自作最终独立验收）。
+- 更新时间与状态：2026-09-20 01:10 GMT+8；**IMPLEMENTED_CANDIDATE / TESTED / AWAITING_VALIDATION / GO_LIVE_WITHHELD**。未 commit、未 push、未 SSH、未部署、未改生产 DNS、未写入真实密钥。不是主机已重装，不是 T-06 完成，绝非 `PRODUCTION-READY`。
+- 任务目标：按项目所有者“由你直接返修”指令，关闭 ACI-0248 工作树预审报告中的 production lab 依赖、Dex/TOTP、隧道、Binary 持久化、secret 门禁与格式缺口，不扩展到真实主机或生产动作。
+- 完成结果：
+  1. 临床 Compose 改为要求 digest 固定的 Integration 应用镜像；补齐 Integration PostgreSQL TLS、Dex 独立数据库/角色初始化、Dex CA 校验、TOTP 加密密钥要求及 Medplum Binary 持久卷。
+  2. 经营 Compose 去除 `erpnext-lab`，改为 backend、frontend、websocket、short/long queue、scheduler、MariaDB 与分离 Redis 的多进程拓扑；ERP 仍只发布 `127.0.0.1:8104`。
+  3. 跨机通道收敛为唯一 autossh + systemd 路径，要求受限专用账号、固定 `known_hosts`、专用私钥和非交互失败关闭；禁止手工临时 `ssh -L`。
+  4. 新增 `validate-production-bom.mjs` 并接入部署安全扫描，拒绝 lab 运行物、非回环端口、仓库内密钥夹具、缺失装配接线和运行环境中的可变应用镜像引用。
+  5. 新增返修证据 `.agents/work-items/evidence/ACI-0248-codex-repair-validation.md`，更新 WorkItem 实施主体、AgentOutput 和交接；状态保持 `AWAITING_VALIDATION`。
+- 主要变更文件：
+  - `infra/docker/production/**`
+  - `infra/security/validate-deployment-security.mjs`
+  - `services/integration/src/testing/beijing-dual-host-production-bom.test.ts`
+  - `docs/15-DEPLOYMENT.md`、`docs/23-PRODUCTION-PLATFORM.md`
+  - `.agents/work-items/ACI-0248.json`、`agent-outputs/ACI-0248.json`、`evidence/ACI-0248-codex-repair-validation.md`、`handoffs/ACI-0248.md`、`HANDOFF-INDEX.md`
+- 实际执行的检查及结果：
+  - production BOM validator self-test / catalog validation -> PASS
+  - `corepack pnpm --filter @ai-clinic/integration run test:production-platform` -> 2 files / 18 tests PASS
+  - `corepack pnpm --filter @ai-clinic/integration run typecheck` -> PASS
+  - `corepack pnpm validate:deployment-security` -> PASS
+  - 两份 Compose 以合成无真实凭据环境执行 `config --quiet` -> PASS；缺必填变量负例按预期失败
+  - `corepack pnpm format:check` -> PASS
+  - WorkItems / Handoffs / Governance / SensitiveLogs 四检 -> PASS
+  - `git diff --check` -> PASS
+- 数据归属/权限/审计/临床安全影响：Medplum/FHIR 临床事实归属和 ERPNext 经营事实归属不变，跨系统仍仅经 Integration；未改产品权限或临床行为。新增装配门禁保护 TLS、密钥占位、回环监听与 Binary 持久化；真实患者继续 `FORBIDDEN`。
+- 阻塞或剩余风险：当前共享脏工作树没有 exact Candidate/Parent SHA；未验证真实镜像、证书、备份恢复、OIDC/TOTP、跨机网络、运行态健康、真库或 E2E；两台北京主机尚未执行 Debian 12 控制台纯净重装。
+- 下一步明确动作：由非 `codex@host` 的验证主体在获得 exact SHA 后于干净隔离目录重新独立复核。未经另授不得 commit、push、merge、SSH、deploy、重装或改 DNS。
+- 建议技能：独立复核七步法、`karpathy-guidelines`（保持返修范围最小且可验证）。
+
 ## 2026-09-19 12:15 GMT+8 — antigravity@host — ACI-0240 独立技术复核通过（VALIDATED_CANDIDATE / VR-024001）
 
 - 执行 AI 身份：`antigravity@host`
@@ -6897,3 +6928,162 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 下一步明确动作：在岗锁释放为 `FREE`；等待项目所有者推进下一阶段生产准备与装配工作；未经另授不 push/deploy。
 - 建议技能：`handoff`、`governance`。
 
+## 2026-09-19 23:40 GMT+8 — antigravity@host — ACI-0248 受控工单立项与所有者授权签发（READY_FOR_IMPLEMENTATION）
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-19 23:40 GMT+8；**READY_FOR_IMPLEMENTATION / GO_LIVE_WITHHELD**。仅完成治理工单立项与人类授权记录，未改动任何业务功能代码，未部署、未推送、未改生产 DNS。绝非 `PRODUCTION-READY`。
+- 任务目标：响应项目所有者明确指令「授权立项并签发下一张受控工单（为 ACI-0248：按 T-06 生产平台与 T-01 生产身份准备成都生产物料清单、映射配置及员工身份规划，不改动产品功能，不存入真实密钥）」，创建并签发 ACI-0248 工单及其相关授权证据链。
+- 完成结果：
+  1. 签署所有者执行授权记录 `APR-ACI0248-EXEC-20260919`（`.agents/work-items/human-gates/ACI-0248-owner-execution-authorization.json`）。
+  2. 签发标准 TaskRequest 报文（`.agents/work-items/task-requests/ACI-0248.json`），明确范围限定在生产平台 Docker Compose 物料草案、环境校验机制及员工身份规划，禁止真实凭据入库。
+  3. 创建 ACI-0248 受控工单（`.agents/work-items/ACI-0248.json`），状态置为 `READY_FOR_IMPLEMENTATION`，指定实施者为 `cursor@host`、独立复核人为 `antigravity@host`、审批人为 `project_owner@ai-clinic-os`。
+  4. 创建任务交接文档（`.agents/work-items/handoffs/ACI-0248.md`）并更新交接索引 `HANDOFF-INDEX.md`。
+  5. 在 `docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md` 追加第 14 节记录所有者授权事实。
+  6. 释放在岗锁回 `FREE`，等待实施者领取任务。
+- 变更文件：
+  - `.agents/work-items/human-gates/ACI-0248-owner-execution-authorization.json`
+  - `.agents/work-items/task-requests/ACI-0248.json`
+  - `.agents/work-items/ACI-0248.json`
+  - `.agents/work-items/handoffs/ACI-0248.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md`
+  - `AI-ONDUTY.md`
+  - `AI-HANDOFF.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - `node .agents/scripts/check-work-items.mjs` -> CONSTRUCTION_WORK_ITEMS=PASS
+  - `node .agents/scripts/check-handoffs.mjs` -> HANDOFF_CONTINUITY=PASS (tasks=121)
+  - `node .agents/scripts/check-governance.mjs` -> AGENT_GOVERNANCE_CONSTRUCTION=PASS
+  - `node .agents/scripts/check-sensitive-logs.mjs` -> SENSITIVE_LOG_SCAN=PASS
+- 数据归属/权限/审计/临床安全影响：
+  - 未修改任何产品业务代码，仅为上线前 N2 生产平台装配与身份规划立项。
+  - 维持真实凭据 WITHHELD，严禁真实密钥入库。
+  - 维持真实患者数据严格 `FORBIDDEN`，维持生产 DNS 锁闭。
+  - 绝不是 `PRODUCTION-READY`，上线状态维持 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：
+  - 生产环境 CVM 尚未装配，生产数据库与真实 Medplum/ERP 边界待装配与验证。
+  - 真实员工 TOTP 凭据和生产密钥仍严格脱机保管。
+- 下一步明确动作：由实施者（如 `cursor@host`）上岗领取 ACI-0248，按工单范围编写生产平台物料清单与身份规划草案；自测后置于 `AWAITING_VALIDATION` 交由非实施者独立复核。未经另授严禁 push/deploy。
+- 建议技能：`handoff`、`governance`。
+
+## 2026-09-20 00:00 GMT+8 — antigravity@host — D-02 运维模型修订为 D-02-B（北京双机初期纯净重装方案）与 ACI-0248 对齐（ACCEPTED / READY_FOR_IMPLEMENTATION）
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-20 00:00 GMT+8；**READY_FOR_IMPLEMENTATION / GO_LIVE_WITHHELD**。仅完成人类决策包 D-02-B 方案修订、工单 ACI-0248 目标对齐与平台装配策略更新。未改动任何业务功能代码，未部署、未推送、未改生产 DNS。绝非 `PRODUCTION-READY`。
+- 任务目标：按项目所有者明确批准的实施计划（Plan），正式修订 D-02 运维模型为 D-02-B（确认初期采用北京两台云服务器作为生产环境，同意在云控制台彻底清空重装纯净系统，解除原遂宁本地单点必须在成都的硬性绑定），并对齐 ACI-0248 与平台装配策略。
+- 完成结果：
+  1. 人类决策包单一入口（`docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md`）修订第 2 节一页总表、第 12 节裁决并追加第 15 节，完整记录《D-02-B 北京双机初期低成本纯净重装方案》所有者书面授权事实。
+  2. 决策机检文件（`.agents/work-items/human-gates/HUMAN-DECISION-PACK.json`）补登 `D-02-B` 与 `d02_b` 约束。
+  3. ACI-0248 授权凭证、TaskRequest、WorkItem 及交接台账（`ACI-0248-owner-execution-authorization.json`、`ACI-0248.json`、`ACI-0248.md`、`HANDOFF-INDEX.md`）全面对齐为“北京双机纯净装配 Compose、4G~8G Swap 防 OOM、跨机自愈安全通信与员工身份规划”。
+  4. 生产平台装配目录（`docs/23-PRODUCTION-PLATFORM.md`）与草案（`docs/governance/D02-PRODUCTION-DESIGN-DRAFT.md`）完成同步更新，明确重装清空前禁止把带脏测试机提拔为生产。
+  5. 领域装配策略（`production-platform-assembly-policy.ts`）增加 `BEIJING_DUAL_HOST_CLEAN_REBUILD` 目标物料分类校验，配套单元测试全部通过（9/9 PASS）。
+  6. 全仓格式检查（Prettier）、类型检查（Typecheck 4/4 packages 0 errors）、治理机检四检（WorkItems/Handoffs/Governance/SensitiveLogs）100% 通过。
+  7. 释放在岗锁回 `FREE`，等待实施者领取任务。
+- 变更文件：
+  - `docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md`
+  - `.agents/work-items/human-gates/HUMAN-DECISION-PACK.json`
+  - `.agents/work-items/human-gates/ACI-0248-owner-execution-authorization.json`
+  - `.agents/work-items/task-requests/ACI-0248.json`
+  - `.agents/work-items/ACI-0248.json`
+  - `.agents/work-items/handoffs/ACI-0248.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `docs/governance/D02-PRODUCTION-DESIGN-DRAFT.md`
+  - `docs/23-PRODUCTION-PLATFORM.md`
+  - `services/integration/src/domain/production-platform-assembly-policy.ts`
+  - `services/integration/src/domain/production-platform-assembly-policy.test.ts`
+  - `AI-ONDUTY.md`
+  - `AI-HANDOFF.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - `vitest run src/domain/production-platform-assembly-policy.test.ts` -> 9/9 PASS
+  - `node .agents/scripts/check-work-items.mjs` -> CONSTRUCTION_WORK_ITEMS=PASS
+  - `node .agents/scripts/check-handoffs.mjs` -> HANDOFF_CONTINUITY=PASS (tasks=121)
+  - `node .agents/scripts/check-governance.mjs` -> AGENT_GOVERNANCE_CONSTRUCTION=PASS
+  - `node .agents/scripts/check-sensitive-logs.mjs` -> SENSITIVE_LOG_SCAN=PASS
+  - `corepack pnpm format:check` -> All matched files use Prettier code style!
+  - `corepack pnpm typecheck` -> 4 workspace projects Done, 0 errors
+- 数据归属/权限/审计/临床安全影响：
+  - 严格保持空库起步原则（D-06A），重申真实生产启用前两台主机必须在控制台彻底重装纯净 Debian 12，消除历史测试脏数据污染。
+  - 真实密钥、云主机密码严格 WITHHELD，严禁入库。
+  - 维持真实患者数据严格 `FORBIDDEN`，维持生产 DNS 锁闭。
+  - 绝不是 `PRODUCTION-READY`，上线状态维持 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：
+  - 生产两台主机需由所有者择机在腾讯云控制台执行“重装系统（Debian 12 纯净版）”。
+  - 跨机自愈安全隧道与两套独立生产 Compose 文件待 ACI-0248 实施者编写产出。
+- 下一步明确动作：由实施者（如 `cursor@host`）在 `AI-ONDUTY.md` 领取 ACI-0248，按工单范围编写北京双机纯净重装生产物料清单与身份规划草案；自测后置于 `AWAITING_VALIDATION` 交由非实施者独立复核。未经另授严禁 push/deploy。
+- 建议技能：`handoff`、`governance`。
+
+## 2026-09-20 00:50 GMT+8 — cursor@host — ACI-0248 北京双机纯净生产物料草案（IMPLEMENTED_CANDIDATE / AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-20 00:50 GMT+8；**IMPLEMENTED_CANDIDATE / AWAITING_VALIDATION / GO_LIVE_WITHHELD**。未 commit、未 push、未 SSH、未部署、未改生产 DNS。绝非 `PRODUCTION-READY`。
+- 任务目标：按 D-02-B、T-06 与 T-01 准备北京双机（临床+经营）纯净重装生产平台物料清单、跨机自愈安全通信、Swap 防 OOM 配置及员工身份规划。不改动产品功能，不存入真实密钥。
+- 完成结果：
+  1. 落盘 `infra/docker/production/`：临床机与经营机独立 Compose、环境变量占位、Debian 12 重装与 8GiB/4GiB Swap 指引、跨机自愈隧道、Dex/TOTP 身份规划。
+  2. 领域装配策略增加脏预览站升产失败关闭、双机组件拆分、隧道与身份规划闸；`test:production-platform` 16/16 PASS。
+  3. 部署安全扫描改为递归检查 production Compose 回环绑定。
+  4. 工单状态置为 `AWAITING_VALIDATION`，交非 cursor@host 独立复核。
+- 变更文件：
+  - `infra/docker/production/**`（Compose、env 占位、重装/隧道/身份/Nginx 草案）
+  - `services/integration/src/domain/production-platform-assembly-policy.ts` 与测试
+  - `services/integration/src/testing/beijing-dual-host-production-bom.test.ts`
+  - `infra/security/validate-deployment-security.mjs`
+  - `docs/23-PRODUCTION-PLATFORM.md`、`docs/15-DEPLOYMENT.md`、`docs/governance/D02-PRODUCTION-DESIGN-DRAFT.md`、`docs/governance/NEXT-TASK-ROADMAP.md`
+  - `.agents/work-items/ACI-0248.json`、`agent-outputs/ACI-0248.json`、`evidence/ACI-0248-self-validation.md`、`handoffs/ACI-0248.md`、`HANDOFF-INDEX.md`
+  - `AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - `corepack pnpm --filter @ai-clinic/integration run test:production-platform` -> 2 files / 16 passed
+  - `corepack pnpm --filter @ai-clinic/integration run typecheck` -> PASS
+  - `corepack pnpm validate:deployment-security` -> PASS
+  - `vitest run src/testing/production-dex-template.test.ts` -> 1 passed
+  - `node .agents/scripts/check-work-items.mjs` -> CONSTRUCTION_WORK_ITEMS=PASS
+  - `node .agents/scripts/check-handoffs.mjs` -> HANDOFF_CONTINUITY=PASS (tasks=121)
+  - `node .agents/scripts/check-governance.mjs` -> AGENT_GOVERNANCE_CONSTRUCTION=PASS
+  - `node .agents/scripts/check-sensitive-logs.mjs` -> SENSITIVE_LOG_SCAN=PASS
+  - 根 `pnpm verify`、全量 Integration 套件、云主机 SSH 未跑。
+- 数据归属/权限/审计/临床安全影响：
+  - 未改产品功能或 UI。Medplum/FHIR 与 ERPNext 归属不变。
+  - 临床机与经营机仍经 Integration 通信；映射失败关闭；实验室 fixture 不得当生产映射。
+  - 真实密钥、员工口令、TOTP 种子未入库。护士不得授予 PHYSICIAN。
+  - 真实患者数据 `FORBIDDEN`；生产 DNS 锁闭。
+- 阻塞或剩余风险：
+  - 两台主机须由所有者在腾讯云控制台纯净重装 Debian 12 后方可装配。
+  - 无精确候选 SHA；待 `antigravity@host` 独立复核。
+  - 上线状态维持 `GO_LIVE_WITHHELD`。
+- 下一步明确动作：由非 `cursor@host`（`antigravity@host`）独立复核 ACI-0248。未经另授不 commit/push/deploy，不 SSH，不改 DNS。
+- 建议技能：独立复核七步法。
+
+
+## 2026-09-20 本轮 — codex@host — ACI-0248 独立预审未通过（FAIL / REQUEST_CHANGES）
+
+- 执行 AI 身份：`codex@host`（非实施者预审）。
+- 更新时间与状态：2026-09-20 本轮；**FAIL / REQUEST_CHANGES / AWAITING_VALIDATION / GO_LIVE_WITHHELD**。因候选未 commit、没有 exact Candidate SHA 与 Parent SHA，按独立复核总则不能签发正式 PASS。未 commit、未 push、未 SSH、未部署、未改 DNS。
+- 任务目标：对 ACI-0248 D-02-B 北京双机软件物料候选做独立、对抗性复核，不把本地字符串测试当真实装配或生产证据。
+- 完成结果：签发预审报告 `.agents/work-items/validation-reports/ACI-0248-independent-preflight-working-tree.md`。发现 production Compose 直接复用 cloud-test/erpnext-lab 运行物；Dex 数据库/环境与 Integration TOTP 密钥未闭环；隧道 unit 缺目标变量且 WireGuard 路径与 loopback 监听矛盾；Medplum 文件 Binary 无持久卷；secret 扫描不覆盖未跟踪 production infra；format gate 失败。
+- 变更文件：仅新增预审报告，并更新 ACI-0248 交接、根交接、临时快照与在岗锁；未修改候选实现。
+- 实际检查：production-platform 16/16 PASS；Integration typecheck PASS；ESLint PASS；deployment-security PASS（仅 development/test scope）；治理四检 PASS；两份 `docker compose config` 语法 PASS；`format:check` FAIL（2 files）；`git diff --check` FAIL（2 处）；formal exact-SHA/isolation gate FAIL。
+- 数据归属/权限/审计/临床安全影响：未改产品功能、数据归属、权限或审计实现。真实患者仍 FORBIDDEN，DNS/重装/密钥/部署仍 WITHHELD。Binary 持久化缺口若带入真实环境会威胁临床附件持久性，因此必须在生产装配前修复。
+- 阻塞或剩余风险：当前只能算共享工作树预审，不是正式独立 ValidationReport PASS；全量 Integration、真库、真实 Medplum/ERP、OIDC/TOTP、E2E、主机重装和部署均未验证。
+- 下一步明确动作：实施者一次性按报告修复，获得相应提交授权后冻结 Candidate/Parent SHA 和真实 `changed_paths`；再由非实施者在干净隔离目录正式复核。未经另授不 merge/push/SSH/deploy/改 DNS。
+- 建议技能：独立复核七步法。
+
+## 2026-09-20 01:20 GMT+8 — cursor@host — ACI-0248 返修后独立复核（VR-024802 FAIL / REQUEST_CHANGES）
+
+- 执行 AI 身份：`cursor@host`（非 `codex@host` 返修实施者。须披露：曾写 ACI-0248 初版草案，对残留未改写文件存在利益冲突残余；本轮未改候选实现。）
+- 更新时间与状态：2026-09-20 01:20 GMT+8；**FAIL / REQUEST_CHANGES / AWAITING_VALIDATION / GO_LIVE_WITHHELD**。因无 exact Candidate SHA，七步法第 2 步不能完成，不得签发 PASS。未 commit、未 push、未 SSH、未部署、未改 DNS。
+- 任务目标：按所有者“请复核 ACI-0248”对 `codex@host` 返修做对抗性独立复核。
+- 完成结果：签发 VR-024802（`.agents/work-items/validation-reports/ACI-0248-independent-review-r2-working-tree.md` 与 `.json`）。独立确认预审 P1-2～P1-6 在工作树软件目录级已关闭（含空 `.env.example` 下 compose config 失败关闭）。P1-1 exact SHA / 隔离目录仍阻断正式 PASS。
+- 变更文件：仅复核报告与交接；未修改候选实现。
+- 实际检查：
+  - `git rev-parse HEAD` -> `f2d0f220…`（ACI-0247，不是本候选）FAIL
+  - `git diff --check` -> PASS
+  - `test:production-platform` -> 18/18 PASS
+  - Integration typecheck -> PASS
+  - production BOM validator -> PASS
+  - `validate:deployment-security` -> PASS（development/test scope only）
+  - 治理四检 -> PASS
+  - `docker compose config` 用仓库 example -> 缺必填变量非零退出（负例 PASS）
+- 数据归属/权限/审计/临床安全影响：未改产品功能或数据归属。真实患者仍 FORBIDDEN。DNS/重装/密钥/部署仍 WITHHELD。
+- 阻塞或剩余风险：无精确 SHA；共享脏树混有工单外文件；真实镜像/证书/跨机网络/OIDC/TOTP/E2E/主机重装均 UNVERIFIED。
+- 下一步明确动作：所有者授权后冻结仅含 ACI-0248 范围的 Candidate/Parent SHA；再由非该提交实施者在干净目录正式复核。未经另授不 merge/push/SSH/deploy/改 DNS。
+- 建议技能：独立复核七步法。

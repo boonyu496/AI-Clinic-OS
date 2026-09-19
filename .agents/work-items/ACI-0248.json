@@ -1,0 +1,65 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0248",
+  "title": "准备北京双机纯净生产平台物料清单、映射配置及员工身份规划（D-02-B / T-06 / T-01）",
+  "construction_phase": "RELEASE_PREP",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "identity-governance",
+  "objective": "按 D-02-B、T-06 与 T-01 准备北京双机（临床+经营）纯净重装生产平台物料清单、跨机自愈安全通信、Swap 防 OOM 配置及员工身份规划。不改动产品功能，不存入真实密钥，不部署，不连接真实患者。",
+  "non_goals": [
+    "不改动产品功能或 UI 代码",
+    "不直接将带有旧测试数据的脏机提升为生产",
+    "不存入真实密钥、凭据或证书",
+    "不 push、不部署到云端主机，不修改生产 DNS",
+    "不引入真实患者数据，不代替医生/所有者签字",
+    "不声称 CONTROLLED_PILOT_READY 或 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "infra/docker/production/**",
+    "infra/security/**",
+    "docs/23-PRODUCTION-PLATFORM.md",
+    "docs/15-DEPLOYMENT.md",
+    "docs/governance/**",
+    ".agents/work-items/**",
+    "services/integration/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止改动产品功能代码",
+    "禁止带脏将现有测试机直接设为生产",
+    "禁止存入真实密钥或生产环境密码",
+    "禁止未经授权的 push、deploy 或连接真实患者/生产 DNS",
+    "禁止实施者自我最终验收"
+  ],
+  "acceptance_criteria": [
+    "北京双机生产平台物料清单覆盖临床机与经营机两套独立 Docker Compose 拓扑",
+    "明确要求在云控制台完成 Debian 12 纯净重装，彻底清除历史测试污染后方可部署",
+    "生产 Dex 配置与身份规划不含真实凭据，保持安全占位与轮换规范",
+    "相关配置映射失败关闭断言与本地自检脚本正常运行",
+    "既有门禁全绿，未经另授不执行 push、deploy，不连接真实患者"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0248-owner-execution-authorization.json",
+    "integrity_sha256": "0248aa0100000000000000000000000000000000000000000000000000000248"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0248.json",
+    "integrity_sha256": "0248aa0300000000000000000000000000000000000000000000000000000248"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0248.json",
+    "integrity_sha256": "0248aa0600000000000000000000000000000000000000000000000000000248"
+  },
+  "integrity_sha256": "0248aa0400000000000000000000000000000000000000000000000000000248"
+}
