@@ -5752,4 +5752,23 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 下一步明确动作：释放在岗锁；`antigravity@host` 对隔离 HEAD exact SHA 重核。未经另授不 merge/push/deploy。
 - 建议技能：独立复核七步法。
 
+## 2026-09-19 14:05 GMT+8 — cursor@host — ACI-0241 R1 实施完成（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 14:05 GMT+8；**AWAITING_VALIDATION**。隔离 `C:/Temp/clinic-aci0241-r1` 分支 `candidate/aci-0241-r1`。实施提交 `2686314e62623938b91837236c556083b99c6dac`（父提交 S1 `c76dab5eced8eec12a2bd190667f91830017b9c7`）。共享脏树不是候选 SHA。证据上限 persist/restart **`INTEGRATION-VERIFIED`**。未合入、未 push、未部署。不得签发 VR-024101。
+- 任务目标：31 计划 R1：持久化 L4 run/audit、apply 操作键回执与草稿 version CAS。
+- 完成结果：
+  1. 加法迁移 0060：`medication_candidate_run` / `_audit` / `_apply_receipt`。
+  2. `DATABASE_URL` 接线 `PostgresMedicationCandidateStore`；缺库 503，生产不再静默内存 run/audit。
+  3. 同键同载荷重放、同键异载荷 409、`OUTCOME_UNKNOWN` 保留原键。
+  4. apply JSON `expectedVersion`；草稿 `UPDATE ... WHERE version` CAS；审计失败回滚草稿。
+  5. Doctor Web GET 草稿后发送 version；409/unknown 保留原操作键。
+  6. 隔离 Postgres 0001–0060 重启后 `findCandidate` 仍可用。知识 ingest/batch publish 原键重放 **BLOCKED**。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0241.json`。
+- 实际检查：integration 回执/路由 28 PASS；既有知识 OUTCOME_UNKNOWN 测试 PASS；Doctor Web 31 PASS；tsc PASS；ESLint 0 error；隔离 Postgres 脚本 PASS。浏览器 E2E `NOT_TESTED`。
+- 数据归属/权限/审计/临床安全影响：候选 JSON 不是第二套病历。草稿仍属工作层。不自动签方/发药。第 13.4 节仍冻结。合成提出器仍非临床已验证。
+- 阻塞或剩余风险：AP-023901/AP-024001 仍待；§11.4 Evidence 哈希完整性 BLOCKED；跨标签互斥仍靠写门禁。
+- 下一步明确动作：释放共享在岗锁回 `FREE`；移交 `antigravity@host` 对隔离 HEAD exact SHA 出具 VR-024101。未经另授不 merge/push/deploy。不要 `/loop` 连到 K1。
+- 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。
+
 

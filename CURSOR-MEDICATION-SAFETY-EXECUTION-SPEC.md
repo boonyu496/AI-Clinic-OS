@@ -24,9 +24,10 @@
 - ACI-0238 软件范围已 `ACCEPTED`（业务 SHA `30c358a55b085ab21123096fe512a3ef789461a7`）；G0 / AP-023801 已完成。
 - ACI-0239 V1 隔离 Postgres 0059 与合成说明书纵向已独立复核 `VALIDATED_CANDIDATE`（exact SHA `0acaaec3abe4e0ecd33aef0f71b1776245e0103b`）；待所有者 AP-023901。R1 内存 run/audit `BLOCKED`；浏览器 E2E `NOT_TESTED`。
 - ACI-0240 S1 已在隔离分支 `candidate/aci-0240-s1` 实施（实施 SHA `a4064900e76fbe1642a6bec5fcddf03d381d40d5`），状态 `AWAITING_VALIDATION`；证据上限 `TESTED`；浏览器 E2E `NOT_TESTED`。交 `antigravity@host` 复核隔离 HEAD exact SHA。
+- ACI-0241 R1 已在隔离分支 `candidate/aci-0241-r1` 实施（实施 SHA `2686314e62623938b91837236c556083b99c6dac`，叠 S1 `c76dab5`），状态 `AWAITING_VALIDATION`。persist/restart 上限 `INTEGRATION-VERIFIED`。知识 ingest/batch publish 原键重放 `BLOCKED`。浏览器 E2E `NOT_TESTED`。交 `antigravity@host` 复核。不得自签 VR-024101。
 - 未经单独授权不得 merge / push / deploy，不得标 `PRODUCTION-READY`。
 
-S1 工单：**ACI-0240**。实施者已交独立复核，不要另建同范围工单。V1 不要重复领取。
+R1 工单：**ACI-0241**。实施者已交独立复核，不要另建同范围工单。不要 `/loop` 连到 K1。
 
 ## 2. 每次开工粘贴的提示词
 

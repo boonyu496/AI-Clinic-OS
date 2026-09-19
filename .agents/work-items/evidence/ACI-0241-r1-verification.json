@@ -1,0 +1,63 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0241",
+  "evidence_id": "ACI-0241-r1-verification",
+  "implementation_principal": "cursor@host",
+  "base_sha": "c76dab5eced8eec12a2bd190667f91830017b9c7",
+  "code_sha": "2686314e62623938b91837236c556083b99c6dac",
+  "evidence_ceiling": "INTEGRATION-VERIFIED for isolated Postgres persist/restart only",
+  "not_claimed": [
+    "E2E-VERIFIED",
+    "PRODUCTION-READY",
+    "K1 licensed knowledge",
+    "clinically verified LLM proposer"
+  ],
+  "results": [
+    {
+      "name": "medication-candidate apply receipts unit/route",
+      "status": "PASS",
+      "notes": "28 tests: domain apply + medication-candidates routes + knowledge coverage scan"
+    },
+    {
+      "name": "existing knowledge OUTCOME_UNKNOWN tests",
+      "status": "PASS",
+      "notes": "official import, review, stage-western-knowledge, knowledge-releases"
+    },
+    {
+      "name": "doctor-web apply expectedVersion and original-key",
+      "status": "PASS",
+      "notes": "31 tests across clinic-api, panel, write-gate"
+    },
+    {
+      "name": "tsc --noEmit integration and doctor-web",
+      "status": "PASS"
+    },
+    {
+      "name": "isolated postgres 0001-0060 persist/restart",
+      "status": "PASS",
+      "notes": "scripts/migration-lab/run-aci0241-host-postgres.mjs ISOLATED_POSTGRES; productionReady false"
+    },
+    {
+      "name": "browser E2E",
+      "status": "NOT_TESTED"
+    }
+  ],
+  "blocked_items": [
+    {
+      "id": "ingestOriginalKeyReplay",
+      "status": "BLOCKED",
+      "notes": "Western ingest keeps KNOWLEDGE_WRITE_OUTCOME_UNKNOWN and original releaseId/auditId; not actor+idempotency_key HTTP receipt replay. Not rewritten in R1."
+    },
+    {
+      "id": "batchPublishOriginalKeyReplay",
+      "status": "BLOCKED",
+      "notes": "Knowledge publish OUTCOME_UNKNOWN exists via persistOrReconcile; not actor+key receipts like clinic formula. Not rewritten in R1."
+    },
+    {
+      "id": "evidenceContentHashCompleteness",
+      "status": "BLOCKED",
+      "notes": "31-plan §11.4 drugCode:genericName:versionLabel evidence hash completeness not in this slice."
+    }
+  ],
+  "integrity_sha256": "0241aa0600000000000000000000000000000000000000000000000000000241"
+}

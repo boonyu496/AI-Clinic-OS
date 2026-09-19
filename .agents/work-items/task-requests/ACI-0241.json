@@ -1,0 +1,171 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0241a001-1909-4a41-a241-190912400000",
+  "work_item_id": "ACI-0241",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "0241a001-1909-4a41-a241-190912400001",
+  "causation_id": "0241a001-1909-4a41-a241-190912400002",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0241-owner-execution-authorization.json",
+        "integrity_sha256": "a43b17382a10e2e12dbd86c853407ef03ae1cad20f6de5b8b365f738412028f1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者要求按 31 计划领取 R1：先建受控工单再 Plan。授权在既有 run/audit/draft 端口上做持久回执、并发 CAS 与加法迁移。禁止平行推荐库。不合入、不 push、不 deploy。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "a43b17382a10e2e12dbd86c853407ef03ae1cad20f6de5b8b365f738412028f1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0241-owner-execution-authorization.json",
+      "integrity_sha256": "a43b17382a10e2e12dbd86c853407ef03ae1cad20f6de5b8b365f738412028f1",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+      "integrity_sha256": "f47f0b3a2faa576bf1b53f70d68d24244c35d96621ac5037ec1095bf407a779a",
+      "classification": "NO_PATIENT_DATA",
+      "note": "第 10 节 R1 / Phase 4 / 第 11.4；WP-3.2、3.3。第 13.4 缺事实默认 PASS 仍冻结。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+      "integrity_sha256": "cf7ffc7d34cb58cd82294bb9288dfb88d24b0d7379c29eb515130916695cdd69",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/ACI-0233-R4-backend-scope-request.md",
+      "integrity_sha256": "cd2f9370e6ab053783716bdb609afe219f89b0de5c4e843eee12c46b664c3876",
+      "classification": "NO_PATIENT_DATA",
+      "note": "R1 承接 ACI-0233-R4 扩围：操作键回执、只读对账、草稿 CAS。"
+    },
+    {
+      "kind": "validation_report",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0240-independent-review-c76dab5.json",
+      "integrity_sha256": "bbabbc6e798e4a18147e80aa0f910fd2950e908f160c98c1e333f9b389ffc2c2",
+      "classification": "NO_PATIENT_DATA",
+      "note": "S1 VR-024001 PASS / VALIDATED_CANDIDATE；R1 叠该 SHA，不等待 merge。"
+    },
+    {
+      "kind": "validation_report",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0239-independent-review-0acaaec.json",
+      "integrity_sha256": "050234c6fc86274add1ee03bf4652be17365c3dfc2eabd01bef0f1924cab2204",
+      "classification": "NO_PATIENT_DATA",
+      "note": "V1 已记内存 run/audit 重启丢失为 R1 BLOCKED。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0241-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "按 31 计划第 10 节 R1 / WP-3.2、3.3 与第 11.4 / Phase 4：在既有候选 run/audit 与 prescription_draft 端口上建立受控 Postgres 适配器与加法迁移；为 apply 提供操作键回执（同键同载荷重放、同键异载荷冲突、COMMIT 后 OUTCOME_UNKNOWN）；草稿原子版本 CAS 使用医生所见 expectedVersion；草稿写入与审计失败关闭同事务。用隔离 Postgres 证明重启恢复。知识导入/审核/发布回执核实现有能力或显式 BLOCKED，不得静默跳过。",
+  "non_goals": [
+    "不重复实现 ACI-0231～0240 已验收或已验证范围",
+    "不改写 clinic.p0.core v1，不启用未会签中药/跨药种包",
+    "不把第 13.4 节「无记录也可 PASS」当作可执行政策",
+    "不新建平行推荐服务或第二套草稿/患者库",
+    "不把合成提出器标为已通过临床验证，不实施 K1 许可知识或生产 LLM 提出器",
+    "不把库存/价格纳入推荐，不自动签方/发药",
+    "不连接生产/真实患者/真实 Provider，不 merge/push/deploy，不自我最终验收",
+    "不签署 AP-023901 或 AP-024001"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+    ".cursor/rules/medication-recommendation-execution.mdc",
+    "services/integration/src/domain/**",
+    "services/integration/src/routes/**",
+    "services/integration/src/adapters/**",
+    "services/integration/src/ports/**",
+    "services/integration/src/database/**",
+    "services/integration/src/testing/**",
+    "services/integration/src/server.ts",
+    "services/integration/migrations/**",
+    "scripts/migration-lab/**",
+    "apps/doctor-web/src/workspace/**",
+    "apps/doctor-web/src/api/**",
+    "testing/**"
+  ],
+  "forbidden_actions": [
+    "禁止新建平行推荐数据库、第二套草稿存储或绕过既有端口",
+    "禁止 apply 用服务端最新 version 冒充医生所见 expectedVersion",
+    "禁止审计失败仍返回普通成功，或把 OUTCOME_UNKNOWN 当回滚/手工降级成功",
+    "禁止无 DATABASE_URL 时静默用内存仓储冒充生产持久路径",
+    "禁止实施者自签、merge、push、deploy 或使用真实患者数据"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+      "integrity_sha256": "f47f0b3a2faa576bf1b53f70d68d24244c35d96621ac5037ec1095bf407a779a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/server.ts",
+      "integrity_sha256": "8fd70193c28d23c0d18d50ada3700807a731ce772801a196a4cc226e205722de",
+      "classification": "NO_PATIENT_DATA",
+      "note": "生产仍构造 InMemoryMedicationCandidateRunRepository 与 InMemoryMedicationCandidateAuditRepository。"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/database/prescription-draft-repository.ts",
+      "integrity_sha256": "ca43daf0219fc61fb75813c204ca1d441555cd6cc9fa0c4fa79a6240559484e9",
+      "classification": "NO_PATIENT_DATA",
+      "note": "先 SELECT 再 UPDATE（WHERE 无 version 条件）；apply 注入服务端 existing.version。"
+    }
+  ],
+  "expected_outputs": [
+    "0060 加法迁移与 Postgres run/audit/apply 回执适配器，DATABASE_URL 存在时接线，缺失时 fail-closed 而非假成功",
+    "同键同载荷重放、同键异载荷冲突、COMMIT 后 OUTCOME_UNKNOWN 保留原键的测试",
+    "客户端 expectedVersion 原子 CAS；审计与草稿同事务失败关闭",
+    "隔离 Postgres 重启后仍能按 run/candidate 恢复 apply 的证据",
+    "知识导入/审核/发布回执核验 PASS 或显式 BLOCKED",
+    "非实施者独立复核后的所有者验收门禁"
+  ],
+  "acceptance_criteria": [
+    "DATABASE_URL 存在时生产路径不再静默使用内存 run/audit 仓储",
+    "相同操作键相同载荷重放终态；同键异载荷 409 且不重复写草稿或审计",
+    "COMMIT 后回执不明返回稳定 OUTCOME_UNKNOWN，保留原键，禁止换新键盲重试",
+    "apply 必须携带医生所见 expectedVersion；过期客户端不得覆盖他人草稿",
+    "草稿写入成功点与审计写入同事务；审计失败不得普通成功",
+    "隔离 Postgres 证明重启恢复候选 run；合成数据即可",
+    "Phase 4.10 知识导入/审核/发布回执核验或显式 BLOCKED，不得静默跳过",
+    "不实现 K1；浏览器未跑则 NOT TESTED；不是 PRODUCTION-READY"
+  ],
+  "fallback": "若缺少 DATABASE_URL、迁移或既有草稿端口无法原子 CAS，对应路径 fail-closed 并保持手工开方；不得为了变绿而保留内存仓储冒充持久化。知识回执缺口记 BLOCKED。",
+  "integrity_sha256": "0241aa0300000000000000000000000000000000000000000000000000000241"
+}
