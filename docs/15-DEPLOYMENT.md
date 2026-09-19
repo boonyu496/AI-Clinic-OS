@@ -315,3 +315,7 @@ corepack pnpm test:go-live-decision
 ```
 
 该门禁证明第 13.2 节条件与回退动作存在，并在缺少三方「正式上线签字」时失败关闭。它不是生产启用，也不是 `PRODUCTION-READY`。
+
+## P1 现场与生产准入矩阵（ACI-0246）
+
+31 计划 P1 / Phase 6 的 fail-closed 台账见 `.agents/work-items/evidence/ACI-0246-p1-enablement-matrix.md`。对照交付计划 T-01～T-10 与第 13.1/13.2 节。总状态 `SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD`。这不是试点已签字、不是上线、不是 `PRODUCTION-READY`。

@@ -27,11 +27,10 @@
 - ACI-0241 R1 已独立复核 `VALIDATED_CANDIDATE`（exact SHA `ecf5bb37c9e7066c233bc99df8dd9f9b188f70d8`，VR-024101）；待所有者 AP-024101。persist/restart 上限 `INTEGRATION-VERIFIED`。
 - ACI-0242 K1 已独立复核 `VALIDATED_CANDIDATE`（exact SHA `d04324d9bf2a0460a6dbc39e372829ebb26f4bc7`，VR-024201）；待所有者 AP-024201。实际发布清单 `BLOCKED`。浏览器 E2E `NOT_TESTED`。
 - ACI-0243 E1 已独立复核 `VALIDATED_CANDIDATE`（exact SHA `50633f68ac1bdf383fafeee5005e2b57b9697a6a`，VR-024301）；待所有者 AP-024301。合成知识不得关闭 K1。K1 发布清单仍 `BLOCKED`。浏览器 E2E `NOT_TESTED`。
-- ACI-0244 T1 已独立复核 `VALIDATED_CANDIDATE`（exact SHA `09734bd6ad822f30d0a04888562ae956641f36ac`，VR-024401）；待所有者 AP-024401。会签仍 BLOCKED。浏览器 E2E `NOT_TESTED`。
-- ACI-0245 X1 FAIL 返修完成，状态 `AWAITING_VALIDATION`。返修实施 SHA `18fa77a676474702a090c1bb30b485356cebd017` 叠失败 stamp `da7b8b9` / T1 VALIDATED `09734bd`。交非 `cursor@host` 独立复核，不得指定具体审查 AI。不得自签 VR-024501。未知编码不得反推西药；空 pairwise 为 `NOT_COVERED`；会签/覆盖未完成则混合路径弃答。
-- 未经单独授权不得 merge / push / deploy，不得标 `PRODUCTION-READY`。
+- ACI-0244 T1 已独立复核 `VALIDATED_CANDIDATE`（exact SHA `09734bd6ad822f30d0a04888562ae956641f36ac`，VR-024401）；AP-024401 已签发。会签仍 BLOCKED。浏览器 E2E `NOT_TESTED`。
+- ACI-0245 X1 已独立复核 `VALIDATED_CANDIDATE`（exact SHA `d3c17c426474b25b1f626bfb492e9bfb27350066`，VR-024501）；AP-024501 已签发。会签仍 BLOCKED。浏览器 E2E `NOT_TESTED`。不是 `PRODUCTION-READY`。
+- ACI-0246 P1 现场与生产准入矩阵已独立复核 `VALIDATED_CANDIDATE`（exact SHA `cb32a4a162b5621e7517afd821f84787d347cab0`，VR-024601）；AP-024601 已签发。总状态 `SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD`。所有者已明确授权全系列合入 main 交付基线。
 
-X1 工单：**ACI-0245**。不要另建同范围工单。不要 `/loop` 连到 P1。叠 SHA 不是 merge。AP-023901 / AP-024001 / AP-024101 / AP-024201 / AP-024301 / AP-024401 仍待所有者决定。
 
 ## 2. 每次开工粘贴的提示词
 
@@ -43,8 +42,8 @@ X1 工单：**ACI-0245**。不要另建同范围工单。不要 `/loop` 连到 P
 @CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md、
 @docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md 第 1/3/10 节及本工单对应节。
 
-本次只做：ACI-XXXX / 标签 E1（或你指定的下一张）。禁止扩大到下一 Phase。
-禁止：重复 ACI-0231～0242；重写 clinic.p0.core v1；把库存/价格纳入推荐；自动签方/发药；
+本次只做：ACI-XXXX（按受控工单领取）。禁止扩大到下一 Phase。
+禁止：重复 ACI-0231～0246；重写 clinic.p0.core v1；把库存/价格纳入推荐；自动签方/发药；
 把缺事实当成 PASS；merge / push / deploy；实施者自我最终验收。
 
 先 Plan Mode 列出：复用的现有模块、允许路径、测试命令、停止条件。我确认后再改代码。

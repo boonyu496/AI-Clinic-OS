@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0241",
   "title": "R1 候选 run/audit 持久回执与并发",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -73,5 +73,13 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0241.json",
     "integrity_sha256": "0241aa0500000000000000000000000000000000000000000000000000000241"
   },
-  "integrity_sha256": "0241aa0700000000000000000000000000000000000000000000000000000241"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0241-independent-review-ecf5bb3.json",
+    "integrity_sha256": "e5da261a3866e1fc9e534f93b6c54c4b8caf191b15258dcd9a4fe5d01d76e249"
+  },
+  "integrity_sha256": "2fd744690abe914c1d7842511ef91e2162c2eefeabecc3c653afd3bb9cfeb003",
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0241-owner-final-acceptance.json",
+    "integrity_sha256": "736d5ddc7ebc6c3a0c911517890a9186148ecfe56d5a698b61f2bfe2019f158b"
+  }
 }

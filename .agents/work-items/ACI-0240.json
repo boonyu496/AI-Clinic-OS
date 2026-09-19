@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0240",
   "title": "S1 剩余患者事实适用性与 apply 整方重评",
   "construction_phase": "SAFETY",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -62,5 +62,13 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0240.json",
     "integrity_sha256": "7b8e0ae8864bd4d2cc51e12be2fd4e3c3bd7173d3ebfec9ed5bee23a4fd065e9"
   },
-  "integrity_sha256": "e866d464f0b15382240e0006765cc7a49ee00366dbda523e18f6bbb1f614b8ad"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0240-independent-review-c76dab5.json",
+    "integrity_sha256": "bbabbc6e798e4a18147e80aa0f910fd2950e908f160c98c1e333f9b389ffc2c2"
+  },
+  "integrity_sha256": "40e3cb92479d2e482ffb0bab0899a3439092bd9e44215728922c78a00573d10c",
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0240-owner-final-acceptance.json",
+    "integrity_sha256": "be580144c4d285c0400701c0d7e7e7f9c8e7c26fa66f5dd40ca07a6a1339fa3d"
+  }
 }

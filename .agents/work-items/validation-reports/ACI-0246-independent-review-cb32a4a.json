@@ -1,0 +1,89 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-024601",
+  "work_item_id": "ACI-0246",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "cb32a4a162b5621e7517afd821f84787d347cab0 (implementation e0d978219cb0c075ac9ca84d04161ba00652b195, prior_fail 4b25b597e33f9d66f0af37607f3b93eeefd893f1, base 8c277d96905130ceb3c7cf582c8d1955f01dcf22)",
+  "commands": [
+    "node .agents/work-items/evidence/check-aci0246-p1-sources.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test ; node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "node .agents/work-items/evidence/check-aci0246-p1-sources.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0246-independent-review-cb32a4a.md",
+        "integrity_sha256": "ea2f6782adc02dea087c10713e208215430d8c9c244466adaf9239634d30c904"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0246-independent-review-cb32a4a.md",
+        "integrity_sha256": "ea2f6782adc02dea087c10713e208215430d8c9c244466adaf9239634d30c904"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0246-independent-review-cb32a4a.md",
+        "integrity_sha256": "ea2f6782adc02dea087c10713e208215430d8c9c244466adaf9239634d30c904"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0246-independent-review-cb32a4a.md",
+        "integrity_sha256": "ea2f6782adc02dea087c10713e208215430d8c9c244466adaf9239634d30c904"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs --self-test ; node .agents/scripts/check-sensitive-logs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0246-independent-review-cb32a4a.md",
+        "integrity_sha256": "ea2f6782adc02dea087c10713e208215430d8c9c244466adaf9239634d30c904"
+      }
+    }
+  ],
+  "coverage": [
+    "P1-1 repair verified: in-tree consolidation of ACI-0238 ACCEPTED (VR-023802 PASS + AP-023801), ACI-0239-0245 VALIDATED_CANDIDATE PASS VRs, and K1 BLOCKED publish list",
+    "P1-2 repair verified: 31-plan consolidated in-tree and resolvable from docs/README.md with intact Phase 6 / P1 / section 13.4",
+    "P1-3 repair verified: changed_paths matches 8c277d9..HEAD with zero path discrepancies",
+    "P1-4 repair verified: real SHA-256 for human_gate_record, task_request_ref, agent_output_ref, and WorkItem self-hash",
+    "P2-1 repair verified: unified AWAITING_VALIDATION lifecycle status across workitem, agent-output, handoff, and index",
+    "Production enablement matrix: status strictly locked to SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD; production_ready false"
+  ],
+  "unverified_items": [
+    "Production enablement (WITHHELD)",
+    "Section 13.1 controlled clinical pilot (DEFERRED_UNTIL_REAL_CLINIC / FORBIDDEN)",
+    "Section 13.2 go-live authorization (GO_LIVE_WITHHELD)",
+    "Physician human co-sign for TCM and cross-check rule packs (BLOCKED)",
+    "Owner final approval AP-023901 through AP-024601 (UNSIGNED)",
+    "Real Medplum, ERPNext, PostgreSQL, production IAM, and browser E2E (NOT_TESTED / WITHHELD)"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0246-independent-review-cb32a4a.md",
+      "integrity_sha256": "ea2f6782adc02dea087c10713e208215430d8c9c244466adaf9239634d30c904"
+    }
+  ],
+  "integrity_sha256": "0246bb0100000000000000000000000000000000000000000000000000000246"
+}

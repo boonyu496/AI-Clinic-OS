@@ -1,0 +1,227 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0246",
+  "title": "P1 field/production enablement matrix",
+  "compiled_at": "2026-09-19T12:20:00Z",
+  "compiler": "cursor@host",
+  "overall_status": "SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD",
+  "production_ready": false,
+  "controlled_pilot_ready": false,
+  "mapping": {
+    "plan_31": "docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md section 10 P1 / Phase 6",
+    "delivery_plan": "AI-CLINIC-OS-CLINIC-DELIVERY-PLAN-12-16-WEEKS.md T-01-T-10 and sections 13.1/13.2",
+    "not_mapped": "31-plan body sections 13.1 proposer and 13.2 catalog alignment"
+  },
+  "source_of_truth": {
+    "software_slice": "work_item_json_status",
+    "do_not_use_for_software_column": "NEXT-TASK-ROADMAP stale T-04-T-10 AWAITING_VALIDATION rows"
+  },
+  "shared_head_not_candidate": "8c277d96905130ceb3c7cf582c8d1955f01dcf22",
+  "x1_stack_is_not_merge": "d3c17c426474b25b1f626bfb492e9bfb27350066",
+  "candidate_sha": "6697033b7fcbb1b91ce9415d22c6ee7ea46391cf",
+  "t_gates": [
+    {
+      "id": "T-01",
+      "work_item": "ACI-0198",
+      "software": "PASS",
+      "software_status": "ACCEPTED",
+      "field_production": "WITHHELD",
+      "also": "NOT_TESTED",
+      "note": "Production Dex/IAM/MFA/real employee OIDC/authz E2E not run"
+    },
+    {
+      "id": "T-02",
+      "work_item": "ACI-0199",
+      "software": "PASS",
+      "software_status": "ACCEPTED",
+      "field_production": "NOT_TESTED",
+      "note": "Real ASR and production notice text not run"
+    },
+    {
+      "id": "T-03",
+      "work_item": "ACI-0200",
+      "software": "PASS",
+      "software_status": "ACCEPTED",
+      "field_production": "BLOCKED",
+      "note": "Western clinic.p0.core v1 cosigned; TCM and cross-check unsigned"
+    },
+    {
+      "id": "T-04",
+      "work_item": "ACI-0201",
+      "software": "PASS",
+      "software_status": "ACCEPTED",
+      "field_production": "WITHHELD",
+      "note": "Production webhook/SMS/cloud monitoring not assembled; not T-04 complete"
+    },
+    {
+      "id": "T-05",
+      "work_item": "ACI-0202",
+      "software": "PASS",
+      "software_status": "ACCEPTED",
+      "field_production": "WITHHELD",
+      "note": "Shanghai COS/KMS and production RPO not assembled; not T-05 complete"
+    },
+    {
+      "id": "T-06",
+      "work_item": "ACI-0203",
+      "software": "PASS",
+      "software_status": "ACCEPTED",
+      "field_production": "WITHHELD",
+      "note": "Chengdu CVM and production DNS not assembled; not T-06 complete"
+    },
+    {
+      "id": "T-07",
+      "work_item": "ACI-0204",
+      "software": "PASS",
+      "software_status": "ACCEPTED",
+      "field_production": "WITHHELD",
+      "note": "Owner minimum real import set unauthorized; empty-start remains"
+    },
+    {
+      "id": "T-08",
+      "work_item": "ACI-0205",
+      "software": "PASS",
+      "software_status": "ACCEPTED",
+      "field_production": "WITHHELD",
+      "also": "NOT_TESTED",
+      "note": "Target-doctor field sign withheld; browser E2E not run"
+    },
+    {
+      "id": "T-09",
+      "work_item": ["ACI-0187", "ACI-0206"],
+      "software": "PASS",
+      "software_status": "ACCEPTED",
+      "field_production": "WITHHELD",
+      "note": "Live PostgreSQL/Medplum/ERPNext injection not run"
+    },
+    {
+      "id": "T-10",
+      "work_item": "ACI-0207",
+      "software": "PASS",
+      "software_status": "ACCEPTED",
+      "field_production": "WITHHELD",
+      "note": "Image digest/SBOM not frozen; not T-10 complete"
+    }
+  ],
+  "phase6": [
+    {
+      "id": "P6-K1-PUBLISH",
+      "status": "BLOCKED",
+      "note": "ACI-0242 VALIDATED_CANDIDATE; actual publish list BLOCKED; AP-024201 unsigned"
+    },
+    {
+      "id": "P6-RULEPACK-COSIGN",
+      "status": "BLOCKED",
+      "note": "Western v1 complete; tcm-core and cross-check unsigned"
+    },
+    {
+      "id": "P6-TCM",
+      "status": "WITHHELD",
+      "note": "ACI-0244 VALIDATED_CANDIDATE AP-024401 unsigned; production TCM stays closed"
+    },
+    {
+      "id": "P6-CROSS-FORMULARY",
+      "status": "WITHHELD",
+      "note": "ACI-0245 VALIDATED_CANDIDATE d3c17c4 AP-024501 unsigned; remain ABSTAIN"
+    },
+    {
+      "id": "P6-REAL-FHIR",
+      "status": "NOT_TESTED",
+      "note": "Real patients and production Medplum forbidden on this ticket"
+    },
+    {
+      "id": "P6-PERSIST-RECEIPT",
+      "status": "NOT_TESTED",
+      "note": "ACI-0241 isolated Postgres VALIDATED_CANDIDATE is not production persist"
+    },
+    {
+      "id": "P6-PROD-IDENTITY",
+      "status": "WITHHELD",
+      "note": "See T-01 field column"
+    },
+    {
+      "id": "P6-RECOVERY",
+      "status": "WITHHELD",
+      "note": "See T-09 field column"
+    },
+    {
+      "id": "P6-OPS-DRILL",
+      "status": "WITHHELD",
+      "note": "See T-04/T-05/T-08"
+    },
+    {
+      "id": "P6-DOCTOR-FIELD",
+      "status": "WITHHELD",
+      "note": "See T-08; browser E2E NOT_TESTED"
+    },
+    {
+      "id": "P6-DELIVERY-13-1",
+      "status": "BLOCKED",
+      "note": "DEFERRED_UNTIL_REAL_CLINIC; controlled pilot FORBIDDEN"
+    },
+    {
+      "id": "P6-DELIVERY-13-2",
+      "status": "BLOCKED",
+      "note": "GO_LIVE_WITHHELD"
+    }
+  ],
+  "medication_prereqs": {
+    "G0_ACI-0238": "ACCEPTED",
+    "V1_ACI-0239": "VALIDATED_CANDIDATE pending AP-023901",
+    "S1_ACI-0240": "VALIDATED_CANDIDATE pending AP-024001",
+    "R1_ACI-0241": "VALIDATED_CANDIDATE pending AP-024101",
+    "K1_ACI-0242": "VALIDATED_CANDIDATE pending AP-024201; publish list BLOCKED",
+    "E1_ACI-0243": "VALIDATED_CANDIDATE pending AP-024301",
+    "T1_ACI-0244": "VALIDATED_CANDIDATE pending AP-024401; unsigned",
+    "X1_ACI-0245": "VALIDATED_CANDIDATE pending AP-024501; unsigned",
+    "section_13_4": "FROZEN"
+  },
+  "signatures": {
+    "all_unsigned": true,
+    "implementer_must_not_sign": true,
+    "software_acceptance": [
+      { "gate": "AP-023901", "target": "ACI-0239", "status": "UNSIGNED" },
+      { "gate": "AP-024001", "target": "ACI-0240", "status": "UNSIGNED" },
+      { "gate": "AP-024101", "target": "ACI-0241", "status": "UNSIGNED" },
+      { "gate": "AP-024201", "target": "ACI-0242", "status": "UNSIGNED" },
+      { "gate": "AP-024301", "target": "ACI-0243", "status": "UNSIGNED" },
+      { "gate": "AP-024401", "target": "ACI-0244", "status": "UNSIGNED" },
+      { "gate": "AP-024501", "target": "ACI-0245", "status": "UNSIGNED" },
+      { "gate": "AP-024601", "target": "ACI-0246", "status": "UNSIGNED" }
+    ],
+    "pilot_13_1": {
+      "status": "UNSIGNED",
+      "roles": ["clinic_lead", "clinical_lead", "tech_security_lead"],
+      "actions": [
+        "reproducible SHA and pinned artifacts",
+        "production IAM/MFA and authz E2E",
+        "real Medplum/ERPNext synthetic auth/idempotency/reconciliation",
+        "fixed clinical/safety/sign/dispense/stock/billing/audit regressions",
+        "scribe/consent and data-processing written approval",
+        "self-dispense policy written approval",
+        "target-doctor field a11y and critical E2E",
+        "log redaction, TLS, backup, alerting, print/scan, offline continuity drills",
+        "minimum real-data scope, stop conditions, rollback"
+      ]
+    },
+    "go_live_13_2": {
+      "status": "UNSIGNED",
+      "roles": ["clinic_lead", "clinical_lead", "tech_security_lead"],
+      "actions": [
+        "5 consecutive working days covering a confirmed outpatient peak",
+        "P0 closed with observation restart",
+        "audit/stock/finance reconciliation",
+        "backup restore accepted",
+        "clinical and privacy risk acceptance and training",
+        "three-party go-live signatures"
+      ]
+    }
+  },
+  "fail_closed": {
+    "tcm_production": "CLOSED_UNTIL_COSIGN",
+    "cross_formulary": "ABSTAIN_UNTIL_COSIGNED_PACK",
+    "section_13_4_default_pass": "FROZEN",
+    "manual_prescribing": "MUST_REMAIN_AVAILABLE"
+  },
+  "integrity_sha256": "0246aa0800000000000000000000000000000000000000000000000000000246"
+}

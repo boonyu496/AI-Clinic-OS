@@ -1,0 +1,133 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-024001",
+  "work_item_id": "ACI-0240",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "c76dab5eced8eec12a2bd190667f91830017b9c7 (implementation c6cb9844d35fa804266acfb41b82147e812910a5, parent 0acaaec3abe4e0ecd33aef0f71b1776245e0103b)",
+  "commands": [
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/medication-candidate-applicability.test.ts src/domain/safety-fact-snapshot.test.ts src/routes/medication-candidates.test.ts src/adapters/medplum/medplum-clinical-gateway.test.ts",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/routes/prescriptions.test.ts",
+    "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run src/workspace/MedicationCandidatesPanel.test.tsx src/workspace/candidate-apply-gate.test.ts",
+    "corepack pnpm --filter @ai-clinic/integration exec tsc --noEmit",
+    "corepack pnpm --filter @ai-clinic/doctor-web exec tsc --noEmit",
+    "corepack pnpm exec eslint apps/doctor-web/src/workspace/MedicationCandidatesPanel.test.tsx apps/doctor-web/src/workspace/medication-candidate-copy.ts services/integration/src/adapters/medplum/medplum-clinical-gateway.ts services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts services/integration/src/domain/medication-candidate-applicability.ts services/integration/src/domain/medication-candidate-applicability.test.ts services/integration/src/domain/medication-candidates.ts services/integration/src/domain/safety-fact-snapshot.ts services/integration/src/domain/safety-fact-snapshot.test.ts services/integration/src/ports/clinical-record-gateway.ts services/integration/src/routes/medication-candidates.ts services/integration/src/routes/medication-candidates.test.ts services/integration/src/routes/prescriptions.ts services/integration/src/routes/prescriptions.test.ts services/integration/src/testing/aci0239-postgres-vertical.test.ts",
+    "corepack pnpm exec prettier --check $(git diff --name-only 0acaaec..HEAD)",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/medication-candidate-applicability.test.ts src/domain/safety-fact-snapshot.test.ts src/routes/medication-candidates.test.ts src/adapters/medplum/medplum-clinical-gateway.test.ts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0240-independent-review-c76dab5.md",
+        "integrity_sha256": "8f9bfa325a5e983664f33df2485bfa68011efbffb47443477644ff2208db9839"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run src/routes/prescriptions.test.ts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0240-independent-review-c76dab5.md",
+        "integrity_sha256": "8f9bfa325a5e983664f33df2485bfa68011efbffb47443477644ff2208db9839"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run src/workspace/MedicationCandidatesPanel.test.tsx src/workspace/candidate-apply-gate.test.ts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0240-independent-review-c76dab5.md",
+        "integrity_sha256": "8f9bfa325a5e983664f33df2485bfa68011efbffb47443477644ff2208db9839"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec tsc --noEmit; corepack pnpm --filter @ai-clinic/doctor-web exec tsc --noEmit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0240-independent-review-c76dab5.md",
+        "integrity_sha256": "8f9bfa325a5e983664f33df2485bfa68011efbffb47443477644ff2208db9839"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint (15 changed files)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0240-independent-review-c76dab5.md",
+        "integrity_sha256": "8f9bfa325a5e983664f33df2485bfa68011efbffb47443477644ff2208db9839"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check (26 changed files)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0240-independent-review-c76dab5.md",
+        "integrity_sha256": "8f9bfa325a5e983664f33df2485bfa68011efbffb47443477644ff2208db9839"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0240-independent-review-c76dab5.md",
+        "integrity_sha256": "8f9bfa325a5e983664f33df2485bfa68011efbffb47443477644ff2208db9839"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0240-independent-review-c76dab5.md",
+        "integrity_sha256": "8f9bfa325a5e983664f33df2485bfa68011efbffb47443477644ff2208db9839"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0240-independent-review-c76dab5.md",
+        "integrity_sha256": "8f9bfa325a5e983664f33df2485bfa68011efbffb47443477644ff2208db9839"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0240-independent-review-c76dab5.md",
+        "integrity_sha256": "8f9bfa325a5e983664f33df2485bfa68011efbffb47443477644ff2208db9839"
+      }
+    }
+  ],
+  "coverage": [
+    "P1-1: In-use medications stay in currentMedicationCodes and do not trigger missing prescription line required fields",
+    "P1-2: Indications matching strictly requires approved ICD-10 systems (SNOMED collisions reject)",
+    "P1-3: Safety fact snapshot observation mapping strictly requires SNOMED system (LOINC collisions reject)",
+    "P1-4: Observation freshness adheres to ADR-008 5-minute future skew; missing, illegal, or future timestamps yield EXPIRED",
+    "P1-5: Observation single-page query overflow (>=100) fails closed with CLINICAL_RECORD_PAGE_OVERFLOW",
+    "GOVERNANCE: AgentOutput changed_paths aligns 100% with git diff --name-only; Prettier passes across all 26 files"
+  ],
+  "unverified_items": [
+    "Real Medplum and physical FHIR integration (NOT_TESTED)",
+    "Browser Playwright E2E automation (NOT_TESTED)",
+    "Persistent candidate run and audit receipts (R1 remains BLOCKED)",
+    "Production release and deployment (forbidden without human gate)"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0240-independent-review-c76dab5.md",
+      "integrity_sha256": "8f9bfa325a5e983664f33df2485bfa68011efbffb47443477644ff2208db9839"
+    }
+  ],
+  "integrity_sha256": "0240bb0100000000000000000000000000000000000000000000000000000240"
+}

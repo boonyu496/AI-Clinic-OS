@@ -1,0 +1,80 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0246",
+  "title": "P1 现场与生产准入（T-01～T-10 / 13.1 / 13.2）",
+  "construction_phase": "RELEASE_PREP",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "按 31 计划第 10 节 P1 / Phase 6：整理现场与生产准入证据矩阵，对照交付计划 T-01～T-10 与第 13.1/13.2 节人类签字。前置为 E1、实际 K1、生产身份、恢复/现场证据；若启用中药或中西药并用另需 T1/X1。可验收结果是 fail-closed 的 SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD 台账，以及人类分别签认软件接受、试点、上线所需的外部动作清单。不是把 VALIDATED 切片直接标 PRODUCTION-READY。独立复核必须由非 cursor@host 的其他 AI 执行，实施者不得预先指定具体审查人。",
+  "non_goals": [
+    "不重复实现 ACI-0231～0245",
+    "不把本领取当作 AP-023901、AP-024001、AP-024101、AP-024201、AP-024301、AP-024401 或 AP-024501",
+    "不 merge、push、deploy，不连接生产/真实患者/真实 Provider",
+    "不改写已会签 clinic.p0.core v1，不把未会签 tcm-core 或 cross-check 标生产钉扎",
+    "不把 31 计划第 13.4 节写成可执行默认 PASS",
+    "不实施 31 计划第 13.1 节生产提出器、第 13.5 节 Top 30 知识填充或第 13.6 节整方重评代码",
+    "不由软件或实施者代诊所医生会签、代所有者试点/上线签字",
+    "不自动签方、收费或发药",
+    "不自我最终验收，不指定具体审查 AI"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+    "CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+    ".cursor/rules/medication-recommendation-execution.mdc"
+  ],
+  "forbidden_actions": [
+    "禁止 merge、push、deploy 或把隔离 SHA 叠进共享脏树冒充合入",
+    "禁止连接真实患者、生产 IAM、生产 Dex、上海 COS/KMS 或真实 Provider",
+    "禁止改写已会签 clinic.p0.core v1 JSON 正文或生产钉扎",
+    "禁止把未会签中药包或跨药种包标为 productionPinned 或 L4 安全通过",
+    "禁止缺适用患者事实时默认 PASS",
+    "禁止候选 apply 自动签方、收费、发药或扣库存",
+    "禁止用软件切片测试绿、合成彩排或 VALIDATED_CANDIDATE 宣称 PRODUCTION-READY",
+    "禁止实施者自我最终验收、指定具体审查 AI 或代签人类试点/上线门禁"
+  ],
+  "acceptance_criteria": [
+    "产出对照 31 计划 Phase 6 与交付计划 T-01～T-10、13.1/13.2 的准入矩阵，每项记 PASS/FAIL/BLOCKED/NOT_TESTED/WITHHELD，缺证据不得记通过",
+    "明确 SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD；不得把 ACI-0239～0245 VALIDATED_CANDIDATE 写成已上线",
+    "分别列出软件接受、试点、上线三类人类签字与外部动作；本单不得代签",
+    "中药推荐未会签则生产关闭；跨药种无会签包则保持弃答；第 13.4 节仍冻结",
+    "共享脏树不是候选 SHA；叠 X1 SHA 不是 merge；浏览器/真库/现场未跑则 NOT_TESTED；不是 PRODUCTION-READY"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "reviewer.independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0246-owner-execution-authorization.json",
+    "integrity_sha256": "867a7d7e39bbad3e1322a25082b9f93492bfc5acbd3293dc2af7c47e4df104f3"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0246.json",
+    "integrity_sha256": "3d6077f9abdbe7dd07098816f377d1faba3e7e3afbf1f13455e8076df217e7bb"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0246.json",
+    "integrity_sha256": "a3e9f9646d0df331231069e25e7d3558a4a3d86e9ad70d75aac28214d7499230"
+  },
+  "integrity_sha256": "28616a573f21e53c409624e1db8f71dd354cf815d2072409cf51b5a27b169560",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0246-independent-review-cb32a4a.json",
+    "integrity_sha256": "ee847a37234940534e6bc1bf73a5f3d3eb560b5c3f7ffcb9afc41695dcd8dbc6"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0246-owner-final-acceptance.json",
+    "integrity_sha256": "423316ba2ab2e405b7c5bf6cc85983df0f42577f201ece500e5b7dabdd4d54e9"
+  }
+}

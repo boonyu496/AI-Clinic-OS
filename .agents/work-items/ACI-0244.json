@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0244",
   "title": "T1 中药会签与完整方剂建模（WP-1.2 / WP-4.2）",
   "construction_phase": "SAFETY",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -63,7 +63,7 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "cursor@host",
-  "validation_principal": "reviewer.independent",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
     "uri": "repo://.agents/work-items/human-gates/ACI-0244-owner-execution-authorization.json",
@@ -77,5 +77,13 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0244.json",
     "integrity_sha256": "0244aa0500000000000000000000000000000000000000000000000000000244"
   },
-  "integrity_sha256": "0244aa0700000000000000000000000000000000000000000000000000000244"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0244-independent-review-09734bd.json",
+    "integrity_sha256": "1961303c231a62bfd6cc5dfd113b767f5b68b1254b369dd47541568605010bd4"
+  },
+  "integrity_sha256": "ef5c2db94915ff81b1192f23b219a33eff2256ae5ea778b1777fb37d0819d8cd",
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0244-owner-final-acceptance.json",
+    "integrity_sha256": "e7fcedf60d56da26d60453e88dac7e44921bec28c82496b71f56c37bd92ae4f6"
+  }
 }

@@ -1,0 +1,104 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-023802",
+  "work_item_id": "ACI-0238",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "30c358a55b085ab21123096fe512a3ef789461a7 (parent 79310c86dadc85ac5ec4e4354d60ddfac5c8b088, governance tip 8c277d96905130ceb3c7cf582c8d1955f01dcf22)",
+  "commands": [
+    "clean isolated tree C:/Temp/clinic-aci0238-review-30c358a, exact SHA 30c358a, parent 79310c86, git diff --check 79310c86..HEAD",
+    "corepack pnpm install --frozen-lockfile --offline",
+    "targeted integration tests (4 files, 47 passed) plus independent rereview probes (11 passed)",
+    "related knowledge regression (3 files, 25 passed), tsc --noEmit, changed-file eslint and prettier",
+    "full integration tests excluding temporary probe (192 files, 1300 passed)",
+    "governance checks after writing this report",
+    "physical Postgres migration 0059 and browser E2E"
+  ],
+  "results": [
+    {
+      "command": "clean isolated tree C:/Temp/clinic-aci0238-review-30c358a, exact SHA 30c358a, parent 79310c86, git diff --check 79310c86..HEAD",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0238-independent-rereview-30c358a.md",
+        "integrity_sha256": "b16ded1fac9064342d5f76918bf646e09837e68cdd00b8a976a893b14d3baa23"
+      }
+    },
+    {
+      "command": "corepack pnpm install --frozen-lockfile --offline",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0238-independent-rereview-30c358a.md",
+        "integrity_sha256": "b16ded1fac9064342d5f76918bf646e09837e68cdd00b8a976a893b14d3baa23"
+      }
+    },
+    {
+      "command": "targeted integration tests (4 files, 47 passed) plus independent rereview probes (11 passed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0238-independent-rereview-30c358a.md",
+        "integrity_sha256": "b16ded1fac9064342d5f76918bf646e09837e68cdd00b8a976a893b14d3baa23"
+      }
+    },
+    {
+      "command": "related knowledge regression (3 files, 25 passed), tsc --noEmit, changed-file eslint and prettier",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0238-independent-rereview-30c358a.md",
+        "integrity_sha256": "b16ded1fac9064342d5f76918bf646e09837e68cdd00b8a976a893b14d3baa23"
+      }
+    },
+    {
+      "command": "full integration tests excluding temporary probe (192 files, 1300 passed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0238-independent-rereview-30c358a.md",
+        "integrity_sha256": "b16ded1fac9064342d5f76918bf646e09837e68cdd00b8a976a893b14d3baa23"
+      }
+    },
+    {
+      "command": "governance checks after writing this report",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0238-independent-rereview-30c358a.md",
+        "integrity_sha256": "b16ded1fac9064342d5f76918bf646e09837e68cdd00b8a976a893b14d3baa23"
+      }
+    },
+    {
+      "command": "physical Postgres migration 0059 and browser E2E",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0238-independent-rereview-30c358a.md",
+        "integrity_sha256": "b16ded1fac9064342d5f76918bf646e09837e68cdd00b8a976a893b14d3baa23"
+      }
+    }
+  ],
+  "coverage": [
+    "P1-1: GET instruction requires principal and KNOWLEDGE_RELEASE_READ; nurse and cross-clinic 403",
+    "P1-2: persistAudit failure leaves DRAFT and returns 503 KNOWLEDGE_REVIEW_AUDIT_FAILED",
+    "P1-3: review URL releaseId binding 404; REJECTED cannot be re-approved 409",
+    "P1-4: ACTIVE release import 409 KNOWLEDGE_RELEASE_NOT_STAGED",
+    "P1-5: NOT_ESTABLISHED marker; missing minDurationDays does not forge 3; apply refuses",
+    "P2-6: KNOWLEDGE_RELEASE_REVIEW import, required auditId, importer self-review 403, docs, typed row mapper"
+  ],
+  "unverified_items": [
+    "Live Postgres migration 0059 and reviewDrugInstruction same-transaction rollback",
+    "Browser Playwright E2E and full-repo pnpm verify",
+    "Production deployment and GitHub push"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0238-independent-rereview-30c358a.md",
+      "integrity_sha256": "b16ded1fac9064342d5f76918bf646e09837e68cdd00b8a976a893b14d3baa23"
+    }
+  ],
+  "integrity_sha256": "c62afd5bd52be0cc00547b69ae60104edb46aa597283632aab179e09bb334785"
+}

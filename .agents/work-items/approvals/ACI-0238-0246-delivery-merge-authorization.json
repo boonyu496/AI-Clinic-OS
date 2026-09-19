@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "AP-0238-0246-MERGE",
+  "work_item_ids": [
+    "ACI-0238",
+    "ACI-0239",
+    "ACI-0240",
+    "ACI-0241",
+    "ACI-0242",
+    "ACI-0243",
+    "ACI-0244",
+    "ACI-0245",
+    "ACI-0246"
+  ],
+  "approver_principal": "project_owner@ai-clinic-os",
+  "approval_timestamp": "2026-09-19T21:08:00+08:00",
+  "decision": "ACCEPTED",
+  "recorded_by": "antigravity@host",
+  "target_branch": "main",
+  "directive": "授权全部执行合入",
+  "authorization_scope": "FULL_DELIVERY_MERGE_TO_MAIN",
+  "production_enablement": "WITHHELD",
+  "notes": "项目所有者在当前会话明确授权将已独立复核全部 PASS 的 ACI-0238～ACI-0246 全系列切片合入 main 交付基线。生产准入矩阵明确维持 SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD，严禁真实医疗生产启用，严禁把辅助草稿当正式医疗行为。"
+}

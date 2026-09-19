@@ -38,14 +38,15 @@
 | ACI-0233 | ACCEPTED            | VR-023301 PASS（antigravity@host）；前端 L4 候选替换与 Encounter 写门禁加固；所有者最终验收 AP-023301 并合入 main；草稿只读不自动签方                                                                  |
 | ACI-0236 | ACCEPTED            | VR-023602 PASS（antigravity@host）；官方基药身份 DRAFT 导入；所有者最终验收 AP-023601 并合入 main；真库 0058 UNVERIFIED                                                                                |
 | ACI-0237 | ACCEPTED            | VR-023702 PASS（cursor@host）；代码 SHA b5546d65；P1-A 患者当前在用药安全事实快照；所有者最终验收 AP-023701 并授权合入 main；真库/浏览器 E2E UNVERIFIED                                                |
-| ACI-0238 | ACCEPTED            | VR-023802 PASS（cursor@host）；业务 SHA 30c358a；AP-023801 所有者软件最终验收；未合入 main/未 push/未部署；0059/E2E UNVERIFIED                                                                         |
-| ACI-0239 | VALIDATED_CANDIDATE | VR-023901 PASS（antigravity@host）；exact SHA 0acaaec；实现 5688c92；待所有者 AP-023901；R1 BLOCKED；E2E NOT_TESTED；未 merge/push/deploy                                                              |
-| ACI-0240 | VALIDATED_CANDIDATE | VR-024001 PASS（antigravity@host）；exact SHA c76dab5；实施 c6cb984；待所有者 AP-024001；E2E NOT_TESTED；未 merge/push/deploy                                                                          |
-| ACI-0241 | VALIDATED_CANDIDATE | VR-024101 PASS（antigravity@host）；exact SHA ecf5bb3；实施 2686314；待所有者 AP-024101；E2E NOT_TESTED；未 merge/push/deploy                                                                          |
-| ACI-0242 | VALIDATED_CANDIDATE | VR-024201 PASS（antigravity@host）；exact SHA d04324d；返修实施 9686c38；待所有者 AP-024201；发布清单 BLOCKED；E2E NOT_TESTED；未 merge/push/deploy                                                    |
-| ACI-0243 | VALIDATED_CANDIDATE | VR-024301 PASS（antigravity@host）；exact SHA 50633f6；实施 ba96665；待所有者 AP-024301；K1 发布清单仍 BLOCKED；E2E NOT_TESTED；未 merge/push/deploy                                                   |
-| ACI-0244 | VALIDATED_CANDIDATE | VR-024401 PASS（antigravity@host）；exact SHA 09734bd；返修实施 b81dd13；默认路由绑定已发布组成 + 正十进制 amountG + TCM_PROCESSING；待所有者 AP-024401；会签门 BLOCKED；真库/浏览器 NOT_TESTED；未 merge/push/deploy |
-| ACI-0245 | AWAITING_VALIDATION | cursor@host 返修实施 SHA 18fa77a 叠失败 stamp da7b8b9 / T1 VALIDATED 09734bd；未知编码 fail-closed、草稿仓储必接、inputHash 绑定、NOT_COVERED 空 pairwise；交非 cursor@host 独立复核，不得指定具体审查 AI；不得自签 VR-024501；不实施 P1；未 merge/push/deploy |
+| ACI-0238 | ACCEPTED | VR-023802 PASS（cursor@host）；业务 SHA 30c358a；AP-023801 所有者软件最终验收；已合入 main 交付基线；0059/E2E UNVERIFIED |
+| ACI-0239 | ACCEPTED | VR-023901 PASS（antigravity@host）；exact SHA 0acaaec；实现 5688c92；AP-023901 所有者最终验收；已合入 main 交付基线 |
+| ACI-0240 | ACCEPTED | VR-024001 PASS（antigravity@host）；exact SHA c76dab5；实施 c6cb984；AP-024001 所有者最终验收；已合入 main 交付基线 |
+| ACI-0241 | ACCEPTED | VR-024101 PASS（antigravity@host）；exact SHA ecf5bb3；实施 2686314；AP-024101 所有者最终验收；已合入 main 交付基线 |
+| ACI-0242 | ACCEPTED | VR-024201 PASS（antigravity@host）；exact SHA d04324d；返修实施 9686c38；AP-024201 所有者最终验收；发布清单仍 BLOCKED；已合入 main 交付基线 |
+| ACI-0243 | ACCEPTED | VR-024301 PASS（antigravity@host）；exact SHA 50633f6；实施 ba96665；AP-024301 所有者最终验收；K1 发布清单仍 BLOCKED；已合入 main 交付基线 |
+| ACI-0244 | ACCEPTED | VR-024401 PASS（antigravity@host）；exact SHA 09734bd；返修实施 b81dd13；AP-024401 所有者最终验收；医师会签门 BLOCKED；已合入 main 交付基线 |
+| ACI-0245 | ACCEPTED | VR-024501 PASS（antigravity@host）；exact SHA d3c17c4；返修实施 18fa77a；AP-024501 所有者最终验收；医师会签门 BLOCKED；已合入 main 交付基线 |
+| ACI-0246 | ACCEPTED | VR-024601 PASS（antigravity@host）；exact SHA cb32a4a；实施 e0d9782；AP-024601 所有者最终验收；生产启用 WITHHELD；已合入 main 交付基线 |
 | ACI-0235 | ACCEPTED            | VR-023503 PASS（antigravity@host）；WP-4.2 诊所自有方剂录入软件切片；所有者最终验收 AP-023501 并授权合入 main；真库交错 UNVERIFIED                                                                     |
 | ACI-0234 | ACCEPTED            | antigravity@host 独立复核 VR-023403 PASS；项目所有者授权 AP-023401；代码 SHA `69226503c95d5105af29221ea7431f531f8bad78` 已合入 main；真实 Postgres 交错 UNVERIFIED；不是 WP-4.2，不是 PRODUCTION-READY |
 
@@ -188,7 +189,8 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 ## 当前安全下一步
 
-0. ACI-0245 X1 为 `AWAITING_VALIDATION`。隔离实施 SHA `37a265461caae431c44d215d765fecf6c0da1a29` 叠 T1 VALIDATED `09734bd6ad822f30d0a04888562ae956641f36ac`。复核对象是隔离 stamp HEAD，不是共享脏树。独立复核必须非 `cursor@host`，实施者不得指定具体审查人。不得自签 VR-024501。不要 `/loop` 连到 P1。ACI-0244 为 `VALIDATED_CANDIDATE`（VR-024401），待 AP-024401。ACI-0243 待 AP-024301。ACI-0242 待 AP-024201。ACI-0239 待 AP-023901，ACI-0240 待 AP-024001，ACI-0241 待 AP-024101。未经另授不 merge/push/deploy。第 13.4 节缺事实默认 PASS 仍冻结。
+0. ACI-0238～ACI-0246 经所有者指令「授权全部执行合入」，已签发 AP-023901～AP-024601 及 AP-0238-0246-MERGE，全系列安全合入 main 交付基线。生产准入矩阵维持 `SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD`，未实施真实试点与生产启用。
+
 1. ACI-0209～0218 已由 antigravity@host 统一复核并出具 VR-020901～VR-021801 全部 PASS，所有者正式授权最终验收、交付合入、推送远程与云测试预览站部署。
 2. 真实试点与生产部署仍服从交付计划第 13.1 / 13.2 节门禁，非真实患者切流。
 

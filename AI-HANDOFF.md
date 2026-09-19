@@ -5711,46 +5711,433 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   3. 未经复核通过与所有者签发 AP-023801 前，严禁合入 main 分支。
 - 建议技能：`handoff`、`governance`、独立复核七步法。
 
-## 2026-09-19 11:16 GMT+8 — cursor@host — ACI-0240 S1 实施完成（AWAITING_VALIDATION）
+## 2026-09-18 23:22 GMT+8 — cursor@host — ACI-0238 独立复核 VR-023801（FAIL / REQUEST_CHANGES）
+
+- 执行 AI 身份：`cursor@host`（非实施者 `antigravity@host`）。
+- 更新时间与状态：2026-09-18 23:22 GMT+8；**FAIL / REQUEST_CHANGES**。被审代码 SHA `cc6270bb9334d558ac0c362c04f6720412653bab`，父提交 `23ed47ea956abdc4bafa166e42b5aa037975a893`。证据上限 mock/simulation。不是 `INTEGRATION-VERIFIED`、不是 `E2E-VERIFIED`、不是 `PRODUCTION-READY`。未合入、未 push、未部署。
+- 任务目标：按独立复核七步法复核 P1-B（ACI-0238）西药说明书结构化解析、医生审核发布与 L4 用法用量绑定。
+- 完成结果：签发 VR-023801。工单保持 `AWAITING_VALIDATION`。一次性返修见 `.agents/work-items/validation-reports/ACI-0238-independent-review.md`。
+- 变更文件：
+  - `.agents/work-items/validation-reports/ACI-0238-independent-review.md`
+  - `.agents/work-items/validation-reports/ACI-0238-independent-review.json`
+  - `.agents/work-items/ACI-0238.json`
+  - `.agents/work-items/handoffs/ACI-0238.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - 候选业务代码未修改
+- 实际执行的检查及结果：
+  - 隔离 `C:\Temp\clinic-aci0238-review-cc6270b`，`HEAD=cc6270bb`，父 `23ed47ea`，`git diff --check` PASS；changed_paths 13/13；
+  - 定向 4 文件 38 PASS；独立探针 6 FAIL / 1 PASS（护士 403）；
+  - 相关回归 16 PASS；全量 Integration 排除探针 192 files / 1291 tests PASS；
+  - `tsc --noEmit` PASS；改动 TS Prettier PASS；`mapDrugInstructionRow` ESLint `any` FAIL。
+- 数据归属/权限/审计/临床安全影响：说明书仍属知识参考层。当前 GET 生效说明书无身份校验；审核成功可在审计失败后保持 APPROVED；可向已 ACTIVE 批次追加说明书；L4 在缺疗程时写入伪造 3 天。不自动签方或发药。
+- 阻塞或剩余风险：P1-1 至 P1-5 失败关闭缺口；物理 Postgres 0059 UNVERIFIED。
+- 下一步明确动作：
+  1. 实施者按 VR-023801 一次性返修并提交新 exact SHA；
+  2. 非实施者对冻结 SHA 再审；
+  3. 未再审 PASS 前禁止 merge / push / deploy；
+  4. 释放在岗锁回 `FREE`。
+- 建议技能：`handoff`、独立复核七步法。
+
+## 2026-09-19 00:05 GMT+8 — antigravity@host — ACI-0238 按 VR-023801 一次性返修完成，冻结新候选 SHA
+
+- 执行 AI 身份：`antigravity@host`（实施者）。
+- 更新时间与状态：2026-09-19 00:05 GMT+8；`TESTED`。工单维持 `AWAITING_VALIDATION`。候选代码 SHA `30c358a55b085ab21123096fe512a3ef789461a7`，直接父提交 `79310c86dadc85ac5ec4e4354d60ddfac5c8b088`。证据上限 mock/simulation。不是 `INTEGRATION-VERIFIED`、不是 `E2E-VERIFIED`、不是 `PRODUCTION-READY`。未合入、未 push、未部署。
+- 任务目标：严格对照 VR-023801 独立复核裁决及一次性返修清单，彻底修复 P1-1 至 P2-6 全部阻断与合规项，建立失败关闭负例测试，更新契约文档与治理工件，冻结新 exact SHA 移交非实施者独立再审。
+- 完成结果：
+  1. **P1-1 修复**：`GET /v1/knowledge/drugs/:drugCode/instruction` 解析调用方主体，鉴权 `KNOWLEDGE_RELEASE_READ`（仅同范围 `DOCTOR + PHYSICIAN`），无主体/护士/平台管理员/跨诊所医生一律 403 拒绝。
+  2. **P1-2 修复**：说明书审核状态变更与成功审计在同一事务中完成；仓储与路由在审计持久化失败时回滚为 `DRAFT`，对外返回 503 `KNOWLEDGE_REVIEW_AUDIT_FAILED`，行保持 `DRAFT`。
+  3. **P1-3 修复**：审核端点与仓储强制绑定 URL `releaseId`（`instruction.releaseId === releaseId`，未命中报 404）；严格限制仅草稿可审（非草稿报 409 `KNOWLEDGE_DRUG_INSTRUCTION_NOT_DRAFT`）。
+  4. **P1-4 修复**：说明书导入端点强制校验批次状态为 `status === "STAGED" && reviewStatus === "DRAFT"`，已处于 `ACTIVE` 的生效批次禁止追加导入（409 `KNOWLEDGE_RELEASE_NOT_STAGED`）。
+  5. **P1-5 修复**：无生效说明书时生成候选显式标记 `instructionStatus: "NOT_ESTABLISHED"`；说明书缺 `minDurationDays` 时严禁伪造 `"3"` 天疗程；未建立疗程天数的西药候选点选写入处方草稿（`/apply`）端点拒绝写入（409）。
+  6. **P2-6 修复**：导入动作改用 `KNOWLEDGE_RELEASE_REVIEW` 写入鉴权；入参强制要求 UUID `auditId`；说明书审核增加导入者自审隔离拦截（`release.importedBy === principal.id` 报 403）；去除 `any`（定义 `KnowledgeDrugInstructionDbRow` 接口）；`pediatricDosage.allowed` 改为严格布尔比较；`findActiveDrugInstructionSql` 增加 `ORDER BY i.created_at DESC LIMIT 1`；`contentSha256` 真实计算；同步更新 `docs/05, 06, 07, 16` 与 `HANDOFF-INDEX.md`。
+- 变更文件（代码提交 `30c358a`）：
+  - `docs/05-INTEGRATION-CONTRACT.md`
+  - `docs/06-KNOWLEDGE-ARCHITECTURE.md`
+  - `docs/07-AI-CLINICAL-SAFETY.md`
+  - `docs/16-TEST-STRATEGY.md`
+  - `services/integration/src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts`
+  - `services/integration/src/adapters/medication-candidates/synthetic-medication-candidate-proposer.ts`
+  - `services/integration/src/database/knowledge-reference-catalog-repository.test.ts`
+  - `services/integration/src/database/knowledge-reference-catalog-repository.ts`
+  - `services/integration/src/domain/knowledge-drug-instruction.ts`
+  - `services/integration/src/domain/medication-candidates.ts`
+  - `services/integration/src/ports/knowledge-reference-catalog-repository.ts`
+  - `services/integration/src/routes/knowledge-drug-instructions.test.ts`
+  - `services/integration/src/routes/knowledge-drug-instructions.ts`
+  - `services/integration/src/routes/medication-candidates.test.ts`
+  - `services/integration/src/routes/medication-candidates.ts`
+- 实际执行的检查及结果：
+  - 定向负例与正向测试：`knowledge-drug-instructions.test.ts` 11 PASS，`medication-candidates.test.ts` 15 PASS，合计 26 PASS；
+  - 知识域回归测试：5 文件 36 PASS；
+  - 仓储与迁移测试：`knowledge-reference-catalog-repository.test.ts` 9 PASS；
+  - 全量 Integration 测试：192 files passed，1300 tests passed，25 skipped；
+  - 类型检查：`tsc --noEmit` 0 error；
+  - 代码规范：Prettier 检查通过，ESLint 0 warning 0 error；
+  - `git diff --check`：PASS（无多余空白或冲突符号）；
+  - 治理四检：`check-governance.mjs` PASS，`check-work-items.mjs` PASS，`check-handoffs.mjs` PASS (111 tasks)，`check-sensitive-logs.mjs` PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 说明书数据继续属于诊所范围知识参考层（`knowledge_reference_drug_instruction`），不写入 Medplum 患者病历；
+  - 严格保持多租户与诊所隔离 `(tenant_id, clinic_id)`；
+  - 权限控制：说明书审核与生效查询仅限 `DOCTOR + PHYSICIAN`，增加导入者自审隔离与导入写入鉴权；
+  - 审核与审计严格原子化事务，失败关闭为 DRAFT 并报警；
+  - L4 推荐继续遵循辅助性质，无生效说明书或缺疗程时拒绝伪造写入草稿，严禁自动签署或发药。
+- 阻塞或剩余风险：
+  - 本工单属于 HIGH 风险工单，实施者 `antigravity@host` 严禁自我最终验收，必须由非实施者（如 `cursor@host`）基于候选 exact SHA `30c358a55b085ab21123096fe512a3ef789461a7` 执行独立复核 VR-023802；
+  - 物理 Postgres 迁移 0059 与浏览器 E2E 仍为 `UNVERIFIED`；
+  - 证据上限为 `TESTED`，非 `PRODUCTION-READY`。
+- 下一步明确动作：
+  1. 释放 `AI-ONDUTY.md` 在岗锁回 `FREE`；
+  2. 移交非实施者独立复核（建议 `cursor@host`），基于候选 SHA `30c358a55b085ab21123096fe512a3ef789461a7` 开展 VR-023802 独立复核；
+  3. 未经复核通过并由所有者授权前，工单保持 `AWAITING_VALIDATION`，严禁合入 main、push 或部署。
+- 建议技能：`handoff`、独立复核七步法。
+
+## 2026-09-19 00:12 GMT+8 — cursor@host — ACI-0238 独立再审 VR-023802（PASS / VALIDATED_CANDIDATE）
+
+- 执行 AI 身份：`cursor@host`（非实施者 `antigravity@host`）。
+- 更新时间与状态：2026-09-19 00:12 GMT+8；**PASS / VALIDATED_CANDIDATE**。被审代码 SHA `30c358a55b085ab21123096fe512a3ef789461a7`，父提交 `79310c86dadc85ac5ec4e4354d60ddfac5c8b088`。证据上限 mock/simulation `TESTED`。不是 `INTEGRATION-VERIFIED`、不是 `E2E-VERIFIED`、不是 `PRODUCTION-READY`。未合入、未 push、未部署。
+- 任务目标：按独立复核七步法再审 VR-023801 一次性返修后的 P1-B 西药说明书解析、审核发布与 L4 绑定。
+- 完成结果：签发 VR-023802。工单置为 `VALIDATED_CANDIDATE`。详见 `.agents/work-items/validation-reports/ACI-0238-independent-rereview-30c358a.md`。
+- 变更文件：
+  - `.agents/work-items/validation-reports/ACI-0238-independent-rereview-30c358a.md`
+  - `.agents/work-items/validation-reports/ACI-0238-independent-rereview-30c358a.json`
+  - `.agents/work-items/ACI-0238.json`
+  - `.agents/work-items/handoffs/ACI-0238.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - 候选业务代码未修改
+- 实际执行的检查及结果：
+  - 隔离 `C:\Temp\clinic-aci0238-review-30c358a`，`HEAD=30c358a`，父 `79310c86`，`git diff --check` PASS；changed_paths 15/15；
+  - 定向 4 文件 47 PASS；独立探针 11/11 PASS；
+  - 相关回归 25 PASS；全量 Integration 排除探针 192 files / 1300 tests PASS；
+  - `tsc --noEmit` PASS；切片 ESLint PASS；Prettier PASS。
+- 数据归属/权限/审计/临床安全影响：说明书仍属知识参考层。GET 生效说明书需医师鉴权。审核与审计失败关闭回滚 DRAFT。ACTIVE 批次不得追加。无说明书或缺疗程不得伪造 3 天写入草稿。不自动签方或发药。
+- 阻塞或剩余风险：真库 0059 UNVERIFIED；proposer 自带 catalogBoundUsage 时生成仍可能展示剂量但 apply 拒绝；COMMIT 不明未单独映射 OUTCOME_UNKNOWN。
+- 下一步明确动作：
+  1. 移交项目所有者签发 AP-023801；
+  2. 未授权前严禁 merge、push 或 deploy；
+  3. 释放在岗锁回 `FREE`。
+- 建议技能：`handoff`、governance。
+
+## 2026-09-19T00:18:27+08:00 — codex@host — ACI-0238 所有者门禁与下一步快速核查
+
+- 执行 AI 身份：codex@host；状态：READ_ONLY_ASSESSMENT，不替代独立复核或所有者验收。
+- 目标与结果：按在岗锁、最新交接、工单、VR-023802、路线图和交付计划核对下一步。ACI-0238 为 VALIDATED_CANDIDATE，代码 SHA 30c358a55b085ab21123096fe512a3ef789461a7，当前 HEAD 8c277d9；仅发现执行授权记录，最终验收 AP-023801 待签发。
+- 变更文件：仅 AI-ONDUTY.md、AI-HANDOFF.md 与 C:/Temp/ai-clinic-os-handoff.md；保留 cursor@host 的 7 项未提交治理/再审工件，未改业务代码或工单状态。
+- 实际检查：治理、工单、交接三检 PASS（111 tasks）；git diff --check PASS。报告中的 1300 项 Integration 测试为 cursor@host 既有证据，本轮未重跑；未执行真实数据库、浏览器 E2E、全量 verify、远程核验、merge/push/deploy。
+- 数据归属/权限/审计/临床安全影响：无运行时变更，维持知识层与患者记录隔离、医师显式确认及失败关闭边界。
+- 剩余风险：0059 真库迁移/事务与浏览器 E2E UNVERIFIED；说明书来源和实际填充不等于软件切片完成。NEXT-TASK-ROADMAP 和项目进度清单含旧状态，执行以最新工单为准。
+- 下一步：所有者审阅 VR-023802 后办理 AP-023801，明确本地合入范围；随后另建受控合成真库与浏览器验证工作项，覆盖导入→审核→发布→候选→处方草稿及拒绝路径。push/deploy 需分别授权。
+- 建议技能：独立复核协议；涉及浏览器验证时使用 frontend-testing-debugging。
+
+## 2026-09-19 只读审查｜copilot@host｜药品推荐与安全检查落地复核
+
+- 状态：`REVIEW_ONLY / NO_BUSINESS_CODE_CHANGE`。
+- 任务目标：依据 `docs/implementation_plan.md` 核对药品推荐、安全检查的已完成能力、未完成门禁和最小落地顺序，避免重复建设。
+- 完成结果：确认 ACI-0231（知识检索）、ACI-0232（L4 候选）、ACI-0233（医生端接入）、ACI-0234（医学类型配置）、ACI-0235（诊所自有方剂）及 ACI-0236（官方基药身份 DRAFT 导入）已有软件切片/治理验收证据；确认生产知识审核发布、跨药种规则包、中药包会签、真实 PostgreSQL/运行时/E2E、持久回执和生产身份仍未闭环。
+- 变更文件：仅 `AI-ONDUTY.md`、本交接记录；未修改业务代码、规则包、迁移或 API。
+- 实际检查：读取实施计划、文档索引、进度清单、路线图、ADR-035～037、相关领域/路由/规则/测试；确认 `HEAD=8c277d9`，既有工作树改动属于 ACI-0238；`git diff --check -- AI-ONDUTY.md` 通过。未运行应用测试、真实数据库、真实平台或浏览器 E2E。
+- 数据归属/权限/审计/临床安全影响：无运行时影响；继续保持 Medplum/FHIR 临床事实、ERPNext/Marley 经营事实、知识层隔离、服务端范围授权、确定性 Safety Engine、医生显式签方和 L5 禁止不变。
+- 阻塞或剩余风险：当前可称“软件切片已实现/已测试证据”，不可称生产推荐或上线；0059 真库、真实知识 APPROVED/PUBLISHED、跨药种 `clinic.p0.cross-check`、中药规则会签、真实患者安全事实完整性、持久化候选运行/审计与 apply 回执仍需受控工单。
+- 下一步明确动作：按最终答复的 Phase 0～6 顺序推进；一次只领取一个受控工单，先完成知识与安全规则门禁，再做真实闭环验证，最后才讨论生产启用。
+- 建议技能：独立复核协议、临床安全测试、数据库迁移/运行时验证、frontend-testing-debugging。
+## 2026-09-19 — codex@host — 31 用药推荐与安全执行计划审查补充
+
+- 执行 AI 身份：`codex@host`；状态：`DOCUMENT_REVIEW_AND_SUPPLEMENT / NO_BUSINESS_CODE_CHANGE`。本轮由所有者请求审查并补充计划，映射 WP-3.2/3.3 连续性；不代签业务候选验收。
+- 目标与结果：对照实际 `docs/implementation_plan.md`（用户给出的 `docs/implementation/_plan.md` 不存在）、ACI-0231～0238、AP/VR 与当前代码，确认原稿总体方向合理，但进度滞后及部分 apply/依赖门禁不一致；直接补正第 1～7 节并新增第 9～12 节，补充来源许可、患者事实、产品/人群/适应证、组合安全与过期重评、持久回执/原子并发/审计/哈希、验收矩阵。详见原文，不重复实施已验收能力。
+- 基线：共享分支 `candidate/aci-0238-drug-instruction-review`，起始 `HEAD=8c277d96905130ceb3c7cf582c8d1955f01dcf22`；ACI-0238 被审业务 SHA `30c358a55b085ab21123096fe512a3ef789461a7`。保护此前 ACI-0238 工单、handoff/index、VR 工件与长期日志改动；未改这些工件或工单状态。原稿备份在本会话 work/，文档保持未提交。
+- 变更文件：`docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md`、`docs/README.md`（只增加索引一行）、`AI-ONDUTY.md`、本日志追加与 `C:/Temp/ai-clinic-os-handoff.md`。另在本会话 outputs/ 保存审查补充版供阅读。
+- 实际检查：目标计划与索引 Prettier PASS；治理、工单、交接和敏感日志检查 PASS；`git diff --check` 无空白错误，未跟踪计划与原稿 `git diff --no-index --check` 无空白错误（差异存在返回 1）。全仓 `corepack pnpm format:check` FAIL：既有多处格式告警及 `infra/docker/cloud-test/dex-web/templates/footer.html` 单独片段的 HTML 解析错误；未扩大范围修复。联网核验官方目录统计及两个源仓库 README 许可，不执行数据抓取/导入。
+- 数据归属/权限/审计/临床安全影响：只有文档变化；保持 FHIR 临床事实、ERP 经营事实与知识层隔离、BLOCKED 不可覆盖、医师显式签方及必需安全/审计失败关闭。不用本计划改变既有 ABSTAINED 草稿/签方政策；政策变化须专项批准。
+- 未执行：本轮未重跑应用测试、全量 verify、0059 物理 PostgreSQL、FHIR/ERP 集成、浏览器 E2E、真实 Provider、远程核验、merge/push/deploy；既有 VR-023802 的测试结果只作历史证据引用。
+- 剩余风险：ACI-0238 `VALIDATED_CANDIDATE` 等待 AP-023801；0059 真库/E2E 未验证；真实知识许可与发布、剩余事实/适用性、完整处方重评、持久回执、中药/跨药种生产会签未闭环。计划仍为 DRAFT，不是生产启用授权。
+- 下一步：所有者审阅 VR-023802 后决定 AP-023801；软件范围接受后另建受控 0059 真库与合成纵向验证工单，按本计划第 10～12 节依赖与矩阵推进。中药可选分支未完成保持生产关闭/弃答。
+- 建议技能：业务候选独立复核协议；真库验证时选用迁移/故障注入工作流，浏览器验证时使用 frontend-testing-debugging。
+
+## 2026-09-19 — antigravity@host — 31 用药推荐与安全执行计划综合审查与临床可用性增强补充
+
+- 执行 AI 身份：`antigravity@host`；状态：`DOCUMENT_REVIEW_AND_SUPPLEMENT / NO_BUSINESS_CODE_CHANGE`。
+- 任务目标：依据用户要求，结合 `docs/implementation_plan.md`（Copilot 方案）与当前仓库真实实施进度，对 `docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md`（Codex 方案）进行全面综合审查与可用性补强，确保落地后医生能真正使用用药辅助能力。
+- 完成结果：
+  1. 审查裁决：确认 Copilot 方案提供了全面的医学知识库与多类型诊所设想，但脱离现有代码进展（ACI-0231~0238）、缺乏法律版权防线与工程防御；Codex 方案架构与防御体系极强、严格遵从 `AGENTS.md`，但在临床真实接诊闭环上存在提出器算法缺失、物料目录绑定断裂（409 拦截）、疗程天数死锁、化验 Observation 门诊不可得等实操盲区。
+  2. 方案补充：在 `docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md` 增补第 13 节，制定了真实临床提出器两阶段算法、知识库与诊所本地物料目录双向对齐规约、疗程天数前端快捷补偿机制、基层门诊患者事实分级采集核验机制、基层门诊 Top 30 核心西药垂直切片落地清单，以及整方动态重评机制。
+- 变更文件：
+  - `docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md`（更新前言说明，增补第 13 节）
+  - `AI-ONDUTY.md`（状态流转）
+  - `AI-HANDOFF.md`（追加本条记录）
+  - `C:\Temp\ai-clinic-os-handoff.md`（覆盖快照）
+- 实际检查：
+  - `git diff --check docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md` PASS（无格式/空白错误）；
+  - 核心代码核查：核验 `services/integration/src/domain/medication-candidates.ts`、`routes/medication-candidates.ts`、`synthetic-medication-candidate-proposer.ts` 及前端 `MedicationCandidatesPanel.tsx`，确认提出的 409 阻断点和真实提出器缺口与代码一致；
+  - 未修改业务代码，未重跑真实数据库或集成测试。
+- 数据归属/权限/审计/临床安全影响：仅文档与规划更新；维持知识层与正式事实层物理隔离，维持“辅助不越权签方、Safety Engine 确定性阻断、全链路审计”红线不变。
+- 阻塞或剩余风险：AP-023801 待所有者签发；0059 物理库迁移待在隔离环境验证；Top 30 核心西药说明书真实数据灌装与审核仍需受控工单执行。
+- 下一步明确动作：
+  1. 移交所有者裁定 AP-023801；
+  2. 启动“Top 30 核心西药真实提出器与目录对齐”受控工单，依照第 13 节规约落实代码与数据灌装；
+  3. 释放在岗锁回 `FREE`。
+- 建议技能：`handoff`、governance。
+
+## 2026-09-19 — codex@host — 记录所有者 AP-023801 最终验收
+
+- 执行 AI 身份：codex@host；状态：OWNER_ACCEPTANCE_RECORDED / ACI-0238 ACCEPTED。
+- 授权来源：仓库所有者在当前会话明确要求执行第 1 步，签发 AP-023801，最终接受已独立复核的业务 SHA 30c358a。所有者为 project_owner@ai-clinic-os，codex@host 仅记录决定；实施者 antigravity@host、独立复核者 cursor@host / VR-023802 保持不变。
+- 完成结果：新增 .agents/work-items/approvals/ACI-0238-owner-final-acceptance.json，绑定业务 exact SHA 30c358a55b085ab21123096fe512a3ef789461a7；工单更新 ACCEPTED 并引用实际批准文件 SHA-256，Task handoff/index 与执行计划顶部同步门禁完成。闭合软件最终验收，不代表实际知识内容审核发布或生产启用。
+- 变更范围：仅 AP-023801、ACI-0238 工单与交接/index、31 计划门禁提示、在岗锁和长期/临时交接；保护既有其他改动和独立复核报告，业务代码未改。未 commit/merge/push/deploy。
+- 实际检查：核对 VR-023802 PASS 与完整候选 SHA；候选至当前 HEAD 的变更仅为治理文件，业务路径无未提交差异。批准/工单/Task handoff 定向 Prettier PASS；治理、工单、敏感日志检查 PASS。交接检查首次因状态行附注未符合枚举而 FAIL，已改为纯 ACCEPTED 并复检；diff 空白首次发现此前日志末尾空行，本次追加交接后复检。全仓格式检查仍有既有格式及 Dex footer.html HTML 片段解析问题，未扩大范围修复。
+- 数据归属/权限/审计/临床安全影响：只记录人类软件验收；FHIR/ERP/知识分层、医生显式确认、失败关闭和规则会签边界不变。本次批准明文排除 merge/push/deploy、生产启用、真实患者/Provider 与实际知识内容发布。
+- 剩余风险：证据上限仍 TESTED（mock/simulation）；0059 物理 PostgreSQL、浏览器 E2E、实际许可说明书填充及后续可靠性未验证。本轮未重跑应用测试、真库/平台/浏览器验证或全量 verify。
+- 下一步：另行授权并建立真库与合成纵向验证受控工作项；如需要本地合入 main，单独取得明确授权，不把 AP-023801 推断成合入或发布授权。
+- 建议技能：后续验证使用独立复核协议与 frontend-testing-debugging。
+
+## 2026-09-19T08:31:00+08:00 — cursor@host — 31 计划 Cursor 执行规范与短规则
+
+- 执行 AI 身份：`cursor@host`；状态：`DOCUMENT_ONLY / NO_BUSINESS_CODE_CHANGE`。
+- 任务目标：按已确认计划写入 Cursor 开工协议、短规则与文档索引，使后续会话一次只领取一张受控工单并强制质量技能；不实施 V1、不建新 ACI。
+- 完成结果：新增根目录执行规范与 `.cursor/rules/medication-recommendation-execution.mdc`；`docs/README.md` 增加 DRAFT 索引行；因 `.cursor/` 原被 gitignore 整目录忽略，增加白名单以便短规则可入库。未改业务代码、迁移、规则包或 ACI-0238 工单。
+- 变更文件：
+  - `CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md`（新增）
+  - `.cursor/rules/medication-recommendation-execution.mdc`（新增）
+  - `docs/README.md`（索引一行）
+  - `.gitignore`（`.cursor/rules/medication-recommendation-execution.mdc` 白名单）
+  - `AI-ONDUTY.md`、本记录与 `C:\Temp\ai-clinic-os-handoff.md`
+- 实际检查：目标 Markdown Prettier PASS；`git diff --check` 针对本轮文档路径 PASS。未运行应用测试、0059 真库、浏览器 E2E、全量 `format:check`/`verify`、merge/push/deploy。保护此前 ACI-0238 治理/31 计划未提交改动。
+- 数据归属/权限/审计/临床安全影响：仅执行协议与索引；临床红线写进规范（缺适用事实不得默认 PASS、禁止自动签方、禁止自我验收）。无运行时变更。
+- 阻塞或剩余风险：V1 工单尚未建立；0059 真库与浏览器 E2E 仍 UNVERIFIED；规范是 DRAFT，不是生产启用授权。
+- 下一步明确动作：
+  1. 所有者开新聊天，粘贴规范第 2 节提示词，授权建立并领取 V1（0059 真库 + 合成纵向验证）受控工单；
+  2. 未经单独授权不 merge/push/deploy；
+  3. 释放在岗锁回 `FREE`。
+- 建议技能：下一张 V1 使用独立复核协议、迁移/真库验证与 frontend-testing-debugging；实现时调用 karpathy-guidelines、tdd、codebase-design。
+
+## 2026-09-19T08:42:00+08:00 — cursor@host — 建立 ACI-0239（31 计划 V1）并给出实施 Plan
+
+- 执行 AI 身份：`cursor@host`；状态：`READY_FOR_IMPLEMENTATION / NO_BUSINESS_CODE_CHANGE`。
+- 任务目标：按所有者“按规范领取 V1，先出工单再 Plan”建立受控工单 ACI-0239，并给出真库/合成纵向执行计划；本轮不跑 0059、不改业务代码。
+- 完成结果：新增 ACI-0239 工单、TaskRequest、OWNER_EXECUTION_AUTHORIZATION、Task 交接；HANDOFF-INDEX 增加一行；执行规范注明 V1=ACI-0239。治理检查 PASS（tasks=112）。
+- 变更文件：`.agents/work-items/ACI-0239.json`、`task-requests/ACI-0239.json`、`human-gates/ACI-0239-owner-execution-authorization.json`、`handoffs/ACI-0239.md`、`handoffs/HANDOFF-INDEX.md`、`CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md`、`AI-ONDUTY.md`、本记录与 `C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：`validate:work-items` PASS；`validate:handoffs` PASS（112）；`validate:agent-governance` PASS；`scan:sensitive-logs` PASS。未运行应用测试、物理 Postgres、浏览器 E2E、全量 verify、merge/push/deploy。保护此前未提交的 ACI-0238 治理与 31 计划文件。
+- 数据归属/权限/审计/临床安全影响：仅治理工单。说明书仍属知识层；V1 只许隔离合成库；缺适用事实不得默认 PASS；不自动签方。
+- 阻塞或剩余风险：0059 真库与浏览器 E2E 仍 UNVERIFIED；候选 run/audit 仍接内存仓储，纵向可能在 R1 处 BLOCKED。共享树仍脏，实施不得以脏树当候选 SHA。
+- 下一步明确动作：
+  1. 所有者确认下方 V1 Plan 后，由 `cursor@host` 在隔离 Postgres 执行；
+  2. 完成后交 `antigravity@host` 独立复核 exact SHA；
+  3. 未经另授不 merge/push/deploy。
+- 建议技能：karpathy-guidelines、tdd、diagnosing-bugs；真库用 migration-lab；独立复核协议。
+
+## 2026-09-19T09:15:00+08:00 — cursor@host — ACI-0239 V1 隔离 0059 与合成纵向取证
+
+- 执行 AI 身份：`cursor@host`；状态：`AWAITING_VALIDATION / IMPLEMENTER_SELF_CHECK_ONLY`。
+- 任务目标：按 ACI-0239 在隔离物理 PostgreSQL 验证 0059 与合成说明书导入→审核→发布→候选→草稿；S1/R1 缺口只登记。
+- 完成结果：干净工作树 `C:/Temp/clinic-aci0239-v1` 基于业务基线 `30c358a`；真实 migration-lab PASS（54 文件，0059 表与唯一约束，幂等重放）；host-mapped Postgres 说明书纵向 PASS（DRAFT 不可读、医师审核+ACTIVE 后可读、跨诊所隔离、审计失败回滚 DRAFT）；mock 候选/说明书 4 文件 47 测试 PASS；tsc/eslint 切片 PASS；治理四检 PASS。R1 内存 run/audit 仓储 `BLOCKED`。浏览器 E2E `NOT_TESTED`。未 commit，不得把共享脏树 HEAD 当候选 SHA。实施者未自我最终验收。
+- 变更文件：`.agents/work-items/ACI-0239.json`、`agent-outputs/ACI-0239.json`、`evidence/ACI-0239-v1-verification.json`、`handoffs/ACI-0239.md`、`handoffs/HANDOFF-INDEX.md`、`docs/16-TEST-STRATEGY.md`、`CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md`、`scripts/migration-lab/run-migration-lab.mjs`、`scripts/migration-lab/run-aci0239-host-postgres.mjs`、`services/integration/src/database/knowledge-drug-instruction-postgres.test.ts`。
+- 实际检查：见 `.agents/work-items/evidence/ACI-0239-v1-verification.json`。真库路径上限 `INTEGRATION-VERIFIED`（仅隔离合成库所跑命令）；候选 apply 为 mock `TESTED`。未跑全仓 `format:check`/`verify`、真实 FHIR/ERP、浏览器 E2E。
+- 数据归属/权限/审计/临床安全影响：说明书仍属知识层；合成夹具不是 K1 已发布。未改 0059 正文、会签规则包、medication-candidates 领域/路由、Doctor Web。缺适用事实不得默认 PASS。审核审计失败仍关闭为 DRAFT。
+- 阻塞或剩余风险：`server.ts` 仍接线内存 MedicationCandidate run/audit 仓储（R1）；候选 SHA 未冻结；共享树仍有 ACI-0238 未提交治理文件。
+- 下一步明确动作：
+  1. 由 `antigravity@host` 对 exact SHA 做独立复核（当前为 UNCOMMITTED 工作树/文件，所有者若授权可先 commit 冻结）；
+  2. 实施者 `cursor@host` 不得自签最终验收；
+  3. 未经另授不 merge/push/deploy。
+- 建议技能：独立复核七步法；不要 `/loop` 连到 S1。
+
+## 2026-09-19T09:40:00+08:00 — codex@vm — ACI-0239 未固化候选复核就绪性阻断
+
+- 执行 AI 身份：`codex@vm`；状态：`BLOCKED / NOT REVIEWABLE`，工单保持 `AWAITING_VALIDATION`。
+- 任务目标：按独立复核协议核对 ACI-0239 V1 候选、治理链和实施者证据；不改候选业务代码，不替实施者 commit/merge/push/deploy。
+- 完成结果：确认 AgentOutput/evidence 的候选均为 `UNCOMMITTED`；`C:/Temp/clinic-aci0239-v1` 在当前主机不存在且 worktree 注册项 prunable，无法 detached exact-SHA 复核。另确认 TaskRequest 引用的 31 计划、执行规范和 ACI-0238 最终批准在 `30c358a`/`8c277d9` 均不存在，只在共享脏树中，候选治理链尚不自洽。详细报告：`.agents/work-items/validation-reports/ACI-0239-readiness-review-uncommitted.md`。
+- 变更文件：仅复核报告、`.agents/work-items/handoffs/ACI-0239.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md` 与系统临时交接快照；未改 0059、仓储、路由、测试或 Doctor Web。
+- 实际检查：在 `30c358a` detached 临时副本中复制 AgentOutput 声明的 12 个当前共享路径；Node 24.19.0 / pnpm 11.19.0 离线安装；定向 4 文件 `47/47 PASS`；Integration `tsc --noEmit` PASS；切片 ESLint/Prettier PASS；work-items/handoffs/governance/sensitive-log 四检 PASS。两项 Postgres 脚本均因当前主机 `DOCKER_ENGINE_UNAVAILABLE` 未执行，不能独立确认实施者真库 PASS。
+- 数据归属/权限/审计/临床安全影响：零业务写入；仅合成知识验证审查。R1 内存 run/audit 继续 `BLOCKED`，浏览器 E2E 继续 `NOT_TESTED`；不得把 mock 47 测试提升为真库全纵向、E2E 或生产证据。
+- 阻塞或剩余风险：没有 exact Candidate SHA/Parent SHA；原候选字节不可读取；治理证据依赖共享未提交文件；工单指定最终验证主体仍为 `antigravity@host`；当前 `codex@vm` 无 Docker。
+- 下一步明确动作：所有者明确授权 commit 后，由 `cursor@host` 在干净隔离工作树重建并冻结完整候选/治理 tip，确保所有 `repo://` 引用在干净 clone 可解析、`changed_paths` 完整、临时交接同步；随后由 `antigravity@host` 在有 Docker 的独立主机正式 exact-SHA 复核。未经另授不 merge/push/deploy。
+- 建议技能：独立复核协议、迁移实验室；后续不要在共享脏树直接补提交。
+
+## 2026-09-19T10:07:00+08:00 — codex@vm — ACI-0239 未固化候选独立复核补充 R2
+
+- 执行 AI 身份：`codex@vm`；状态：`BLOCKED / NOT REVIEWABLE`，当前证据包 `REQUEST_CHANGES`，工单保持 `AWAITING_VALIDATION`。
+- 任务目标：独立复核 ACI-0239 V1 的未固化候选与真库/纵向证据声明；不改候选业务代码，不 commit/merge/push/deploy。
+- 完成结果：确认 exact SHA 与治理依赖阻断仍存在；新增识别三项证据缺口：真库说明书段与内存候选→草稿段未形成同一 PostgreSQL 全链、跨诊所真库测试未把另一诊所置为 APPROVED+ACTIVE、验证容器清理失败不会使脚本失败。报告：`.agents/work-items/validation-reports/ACI-0239-independent-review-uncommitted-r2.md`。
+- 变更文件：仅复核报告、ACI-0239 Task handoff、`AI-HANDOFF.md`、`AI-ONDUTY.md` 与系统临时交接快照；未改迁移、仓储、路由、测试或 Doctor Web。
+- 实际检查：在 `30c358a` detached 临时工作树只覆盖声明 12 路径；Node 24.19.0 / pnpm 11.19.0 离线安装；4 files / 47 tests PASS；Integration typecheck、两个新增文件 ESLint、切片 Prettier 与治理四检 PASS；两项 PostgreSQL 脚本均因 `DOCKER_ENGINE_UNAVAILABLE` exit 1。探针不是候选验收。
+- 数据归属/权限/审计/临床安全影响：零业务写入；说明书仍属知识层，合成夹具不是 K1 发布。R1 内存 run/audit 继续 `BLOCKED`，浏览器 E2E 继续 `NOT_TESTED`。
+- 阻塞或剩余风险：无 exact candidate/parent SHA；治理引用依赖共享未提交文件；完整真库纵向未证；物理跨诊所断言不足；清理未 fail-closed；本机无 Docker。
+- 下一步明确动作：所有者明确授权 commit 后，由 `cursor@host` 在干净隔离工作树重建并冻结完整 candidate/治理 tip，修正测试与清理证据；再由 `antigravity@host` 在 Docker 可用主机 detached exact SHA 正式复核。未经另授不 merge/push/deploy。
+- 建议技能：独立复核协议、迁移实验室；不要把不同证据层级拼成全链 PASS。
+
+## 2026-09-19T10:30:00+08:00 — cursor@host — ACI-0239 R2 返修并冻结隔离候选 SHA
+
+- 执行 AI 身份：`cursor@host`；状态：`AWAITING_VALIDATION / R2_REPAIR`。
+- 任务目标：按 `ACI-0239-independent-review-uncommitted-r2` 一次性返修，不自我最终验收。
+- 完成结果：
+  1. 跨诊所真库夹具改为另一诊所 `APPROVED` instruction + `ACTIVE` release，且正向读取另一诊所成功后再断言本诊所为 null。
+  2. host-postgres 与 migration-lab 清理 fail-closed（`docker rm`/`compose ps` 检查，失败非 0）。
+  3. 新增同一隔离 Postgres HTTP 纵向：导入 DRAFT → 护士 403 → 未发布 apply 409 → 医师审核/发布 → L4 apply 到 `prescription_draft`；新内存 run 仓储 apply 404 记 R1 BLOCKED。
+  4. 隔离工作树 `C:/Temp/clinic-aci0239-v1` 分支 `candidate/aci-0239-v1-verification` 已提交。复核 exact SHA（tip）`0acaaec3abe4e0ecd33aef0f71b1776245e0103b`；实现提交 `5688c92127ff9c72fa060779514592a8bd70f449`；Parent/基线 `30c358a55b085ab21123096fe512a3ef789461a7`。未在共享脏树提交，未 merge/push/deploy。
+- 变更文件：说明书 Postgres 测试、`src/testing/aci0239-postgres-vertical.test.ts`、`run-aci0239-host-postgres.mjs`、`run-migration-lab.mjs`、ACI-0239 工单/证据/交接、31 计划与 CURSOR 规范纳入隔离提交。
+- 实际检查：migration-lab PASS（cleanupVerified）；host-postgres PASS（cleanupVerified，容器 inspect 无对象）；mock 47 PASS；tsc/eslint PASS；治理四检 PASS。未跑浏览器 E2E、全仓 format:check/verify、真实 FHIR/ERP。
+- 数据归属/权限/审计/临床安全影响：说明书仍属知识层；合成夹具不是 K1。未改 0059 正文、会签规则包、medication-candidates 领域/生产接线、Doctor Web。缺适用事实不得默认 PASS。
+- 阻塞或剩余风险：R1 内存 run/audit 仍 BLOCKED；E2E NOT_TESTED；共享树仍脏。实施者不得自签。
+- 下一步明确动作：`antigravity@host` 在 Docker 可用主机 detached 检出 `0acaaec3abe4e0ecd33aef0f71b1776245e0103b` 正式复核。未经另授不 merge/push/deploy。
+- 建议技能：独立复核七步法；不要 `/loop` 连到 S1。
+
+## 2026-09-19T10:42:00+08:00 — antigravity@host — ACI-0239 exact SHA 0acaaec 独立复核通过
+
+- 执行 AI 身份：`antigravity@host`；状态：`VALIDATED_CANDIDATE`。
+- 任务目标：严格遵守 `INDEPENDENT-REVIEW-PROTOCOL.md` 七步法，对 ACI-0239 隔离工作树 `C:/Temp/clinic-aci0239-v1` 的 exact SHA `0acaaec3abe4e0ecd33aef0f71b1776245e0103b`（实现提交 `5688c92127ff9c72fa060779514592a8bd70f449`，业务基线 `30c358a55b085ab21123096fe512a3ef789461a7`）开展非实施者独立复核与真机 Docker 取证。
+- 完成结果：
+  1. 确认候选 exact SHA 与治理闭环：17 项 `changed_paths` 100% 吻合，`git diff --check` 无冲突/异常空白。
+  2. R2 返修项独立验证全部闭环：
+     - 跨诊所真库断言：`publishApprovedInstruction` 在 `otherClinicId` 激活后读取成功，本诊所返回 `null`。
+     - 容器清理 fail-closed：`run-aci0239-host-postgres.mjs`（`docker inspect` 确认容器彻底销毁）与 `run-migration-lab.mjs`（`compose ps -a -q` 确认无残留容器）实跑均验证 `cleanupVerified: true`。
+     - 真实 Postgres 17 HTTP 全链：导入 DRAFT → 护士审核 403 → 未发布 apply 409（草稿库无记录）→ 医师审核与发布 → L4 apply 200 写入真实 Postgres `prescription_draft`（500mg tid 5天）；新内存仓储重放 apply 404，准确暴露 R1 缺口。
+  3. 出具独立复核报告 `VR-023901`（`.agents/work-items/validation-reports/ACI-0239-independent-review-0acaaec.md` 与 `.json`），裁决 `PASS / VALIDATED_CANDIDATE`。工单状态推进至 `VALIDATED_CANDIDATE`。
+- 变更文件：
+  - `.agents/work-items/validation-reports/ACI-0239-independent-review-0acaaec.md`
+  - `.agents/work-items/validation-reports/ACI-0239-independent-review-0acaaec.json`
+  - `.agents/work-items/ACI-0239.json`
+  - `.agents/work-items/handoffs/ACI-0239.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际检查：
+  - `node scripts/migration-lab/run-migration-lab.mjs`：PASS（54 迁移全链幂等、回滚、校验和防篡改、0059 约束及容器清理通过）。
+  - `node scripts/migration-lab/run-aci0239-host-postgres.mjs`：PASS（Postgres 17 容器、0059 迁移、说明书 4 项测试、纵向全链 2 项测试全部通过，inspect 销毁核验通过）。
+  - Vitest 定向回归（4 files / 47 tests）：PASS。
+  - Integration `tsc --noEmit`：PASS。
+  - 切片 ESLint 与 Prettier：PASS。
+  - 治理四检（`check-work-items`、`check-handoffs`、`check-governance`、`check-sensitive-logs`）：全部 PASS。
+- 数据归属/权限/审计/临床安全影响：说明书仍属知识层；合成说明书与测试数据未污染真实临床数据。未改动 `clinic.p0.core` v1 会签规则包；未修改 0059 迁移正文或 production wiring；不引入自动签方或自动发药。
+- 阻塞或剩余风险：
+  - R1：生产接线仍为内存 candidate run/audit 仓储，重启无法恢复（已在测试中实证 404 并记录为 BLOCKED）。
+  - 浏览器 E2E 仍为 `NOT_TESTED`。
+  - 非 K1 真实说明书发布；不是 `PRODUCTION-READY`。
+  - 实施者与复核者均不得自行 merge/push/deploy。
+- 下一步明确动作：移交项目所有者 `project_owner@ai-clinic-os` 执行人类门禁（AP-023901）；未获所有者书面授权前严禁 merge/push/deploy。
+- 建议技能：`INDEPENDENT-REVIEW-PROTOCOL.md`、人类门禁审批。
+
+## 2026-09-19T11:00:00+08:00 — cursor@host — 领取 S1 并建立 ACI-0240（仅工单与 Plan，无业务代码）
+
+- 执行 AI 身份：`cursor@host`；状态：`READY_FOR_IMPLEMENTATION`（治理）；业务代码未改。
+- 任务目标：按所有者“领取 S1，先出工单再 Plan”建立 31 计划第 10 节 S1 / WP-3.2 受控工单，并给出实施 Plan 待确认。
+- 完成结果：工单 ACI-0240 已建（HIGH / SAFETY / `READY_FOR_IMPLEMENTATION`）。实施者 `cursor@host`，独立复核 `antigravity@host`，审批 `project_owner@ai-clinic-os`。人类门禁 `.agents/work-items/human-gates/ACI-0240-owner-execution-authorization.json`（hash `9f82bb0a47750360e752e75bbce86ca70549d4c9ba9fbc09b8e63681cbdad2c5`）。TaskRequest hash `bf94d77e2eb7ff051ce2514399314b5df8f3b93d168df53b5cb01deaec36cfbf`。CURSOR 规范已指向 S1=`ACI-0240`；V1 ACI-0239 保持 `VALIDATED_CANDIDATE` exact SHA `0acaaec3abe4e0ecd33aef0f71b1776245e0103b`，待 AP-023901。本轮未改 domain/routes/adapters/UI。
+- 变更文件：`.agents/work-items/ACI-0240.json`、`task-requests/ACI-0240.json`、`human-gates/ACI-0240-owner-execution-authorization.json`、`handoffs/ACI-0240.md`、`handoffs/HANDOFF-INDEX.md`、`CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：`validate:work-items` / `validate:handoffs` / `validate:agent-governance` / `scan:sensitive-logs` 四检 PASS。未跑应用测试、真库、浏览器。
+- 数据归属/权限/审计/临床安全影响：零业务写入。第 13.4 节缺事实默认 PASS 仍冻结。不得把无 Observation/肝肾/妊娠记录写成 NORMAL。不是 K1/R1，不是 PRODUCTION-READY。
+- 阻塞或剩余风险：共享树仍脏；V1 未 merge。快照已将空 Condition 标 `NOT_ESTABLISHED`，但 Observation 未接入候选路由；适应证匹配与 apply 整方重评仍缺。实施者不得自签。
+- 下一步明确动作：所有者确认下方 S1 Plan 后，新开或本会话改 Agent 由 `cursor@host` 在隔离工作树实施 ACI-0240；完成后交 `antigravity@host` 复核 exact SHA。未经另授不 merge/push/deploy。不要 `/loop` 连到 R1。
+- 建议技能：karpathy-guidelines、tdd、codebase-design；实施时不要重写 `clinic.p0.core` v1。
+
+## 2026-09-19 11:18 GMT+8 — cursor@host — ACI-0240 S1 实施完成（AWAITING_VALIDATION）
 
 - 执行 AI 身份：`cursor@host`
-- 更新时间与状态：2026-09-19 11:16 GMT+8；**AWAITING_VALIDATION**。隔离工作树 `C:/Temp/clinic-aci0240-s1`，分支 `candidate/aci-0240-s1`，实施提交 `a4064900e76fbe1642a6bec5fcddf03d381d40d5`（父提交 `0acaaec3abe4e0ecd33aef0f71b1776245e0103b`）。证据上限 **`TESTED`**。未合入 main、未 push、未部署。
+- 更新时间与状态：2026-09-19 11:18 GMT+8；**AWAITING_VALIDATION**。隔离工作树 `C:/Temp/clinic-aci0240-s1`，分支 `candidate/aci-0240-s1`。**复核 exact SHA：`53e262fcc3aae1cf4a5e3fc36001c106c4f333ae`**（实施提交 `a4064900e76fbe1642a6bec5fcddf03d381d40d5`，父提交 `0acaaec3abe4e0ecd33aef0f71b1776245e0103b`）。证据上限 **`TESTED`**。未合入 main、未 push、未部署。共享脏树不是候选 SHA。
 - 任务目标：31 计划 S1 / WP-3.2：剩余患者事实适用性、诊断-说明书适应证/人群匹配、apply 整方重评。
 - 完成结果：
-  1. gateway `listSafetyObservations` 进入快照；空列表/读取失败不得 NORMAL；Condition 与 Observation 对立编码 CONFLICT；仅命中既有妊娠/肝肾码表时升格。
-  2. 确诊 ICD 与已审核说明书 `indications[].icd10Code` 精确匹配；纯文本适应证与儿科套用 `adultDosage` 弃答，不可 apply。
-  3. apply 组装在用药 + 草稿行 + 本次候选后重跑 Safety Engine；`BLOCKED` 返回 409 `WHOLE_PRESCRIPTION_BLOCKED` 且不 `saveDraft`。不改签方 ACK 契约。
-  4. fake ClinicalRecordGateway 正向路径 + 既有过敏/妊娠/肝肾负例回归。面板展示整方阻断中文文案。
-- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0240.json` 的 `changed_paths`。
-- 实际执行的检查及结果：
-  - 隔离 Vitest：`safety-fact-snapshot` + `medication-candidate-applicability` + `medication-candidates` 路由 3 文件 49 PASS；Doctor Web 面板/gate 16 PASS。
-  - `services/integration` `tsc --noEmit` PASS；切片 ESLint 0 error；Prettier 已写回。
-  - 真库/真实 Medplum/浏览器 E2E：`NOT_TESTED`。R1 持久回执：`BLOCKED`（本工单不做）。
-- 数据归属/权限/审计/临床安全影响：Observation/过敏/诊断/在用药仍只从租户范围 FHIR 适配器读取，不新建患者表。知识说明书仍属参考层。缺适用事实弃答；整方阻断不写入草稿。不自动签方/发药。第 13.4 节仍冻结。
+  1. `listSafetyObservations` 进入快照；空列表/读取失败不得 NORMAL；Condition 与 Observation 对立编码 CONFLICT。
+  2. 确诊 ICD 与已审核说明书 `indications[].icd10Code` 精确匹配；纯文本适应证与儿科套用 `adultDosage` 弃答。
+  3. apply 组装在用药 + 草稿行 + 本次候选后重跑 Safety Engine；`BLOCKED` 为 409 `WHOLE_PRESCRIPTION_BLOCKED` 且不写入草稿。
+  4. fake ClinicalRecordGateway 正向路径 + 既有安全负例回归；面板展示整方阻断中文文案。不改签方契约。
+- 变更文件：仅隔离分支。治理副本已同步到共享树工单/交接。业务代码不要从共享脏树取证。
+- 实际执行的检查及结果（隔离树）：
+  - Vitest 49 + Doctor Web 16 PASS；integration `tsc --noEmit` PASS；切片 ESLint 0 error。
+  - 治理四检 PASS（handoffs=113）。
+  - 真库/真实 Medplum/浏览器 E2E：`NOT_TESTED`。R1：`BLOCKED`。
+- 数据归属/权限/审计/临床安全影响：Observation 等仍只从租户范围 FHIR 适配器读取。缺适用事实弃答。不自动签方/发药。第 13.4 节仍冻结。
 - 阻塞或剩余风险：共享树脏；ACI-0239 待 AP-023901；叠在 V1 不等于已合入。实施者不得自签。
 - 下一步明确动作：
-  1. 释放共享在岗锁回 `FREE`；
-  2. 移交 `antigravity@host` 对隔离 HEAD exact SHA 出具 VR-024001；未经另授不 merge/push/deploy。不要 `/loop` 连到 R1。
+  1. 共享在岗锁回 `FREE`；
+  2. `antigravity@host` 对 exact SHA `53e262fcc3aae1cf4a5e3fc36001c106c4f333ae` 出具 VR-024001；
+  3. 未经另授不 merge/push/deploy。不要 `/loop` 连到 R1。
 - 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。
 
-## 2026-09-19 11:57 GMT+8 — cursor@host — ACI-0240 按 53e262f REQUEST_CHANGES 最小返修（仍 AWAITING_VALIDATION）
+## 2026-09-19 16:26 GMT+8 — codex@vm — ACI-0243 交 antigravity@host 派发受阻（LIVE_BLOCKED）
+
+- 执行 AI 身份：`codex@vm`（只做派发核对；未冒充 `antigravity@host`，未签发 `VR-024301`）
+- 更新时间与状态：2026-09-19 16:26 GMT+8；ACI-0243 保持 `AWAITING_VALIDATION`。exact SHA `50633f68ac1bdf383fafeee5005e2b57b9697a6a` → 实施 SHA `ba966653b3f0216d6ea8a81261e2ac6cfc8e1e57` → K1 父提交 `d04324d9bf2a0460a6dbc39e372829ebb26f4bc7` 的 Git 对象与父链已核对匹配。
+- 任务目标：把冻结的 E1 exact SHA 交给真实 `antigravity@host` 做非实施者独立复核并出具 VR-024301。
+- 完成结果：正式复核指令已写入 `.agents/work-items/handoffs/ACI-0243.md`，但实际派发为 `LIVE_BLOCKED / NOT_DELIVERED`。本 VM 上 host 隔离目录不存在；computer-use 没有 Antigravity 窗口且 native app 启动接口不可用；本机只有未完成 staging `agy.exe`，启动失败；WSL 无发行版；CAO 9889/9890 未监听；共享 CAO worker 是 sandbox implementation-only，不能当 Clinic reviewer。
+- 变更文件：`.agents/work-items/handoffs/ACI-0243.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`、`AI-ONDUTY.md`。未修改候选业务代码、工单状态或验证报告。
+- 实际检查：Git exact SHA/父链 PASS；WorkItem 为 `AWAITING_VALIDATION` 且 validation principal=`antigravity@host`；在岗锁起始为 FREE；Antigravity/WSL/CAO live route 检查均不可用。未运行候选测试、PostgreSQL 或浏览器 E2E，未生成 VR。
+- 数据归属/权限/审计/临床安全影响：无业务数据或代码变更。E1 仍只允许 `SYNTHETIC_TEST_ONLY`；K1 清单继续 BLOCKED；不能把派发准备升级为独立验收。
+- 阻塞或剩余风险：必须在真实 host 上恢复/打开 Antigravity、完成 CLI 登录与 reviewer 身份后接单；浏览器 L4 E2E、真实 Medplum 仍未测；不是 PRODUCTION-READY。
+- 下一步明确动作：在 host 侧 `C:/Temp/clinic-aci0243-e1` 由 `antigravity@host` 按交接包复核 exact SHA，并将 VR-024301 回写仓库；未经另授不 merge/push/deploy，不连做 T1/X1/P1。
+- 建议技能：`INDEPENDENT-REVIEW-PROTOCOL.md`。
+
+## 2026-09-19T11:39:00+08:00 — codex@vm — ACI-0240 exact SHA 技术复核失败
+
+- 执行 AI 身份：`codex@vm`；状态：`REQUEST_CHANGES / FAIL`。本报告不是指定主体 `antigravity@host` 的 `VR-024001`。
+- 任务目标：只读复核 exact SHA `53e262fcc3aae1cf4a5e3fc36001c106c4f333ae`（实施提交 `a4064900e76fbe1642a6bec5fcddf03d381d40d5`，父提交 `0acaaec3abe4e0ecd33aef0f71b1776245e0103b`）；不 merge/push/deploy，不实施 R1。
+- 完成结果：三条独立临时负向探针均失败并复现缺陷：无关在用药被当成本次处方行触发四个必填 `BLOCK`；非 ICD Condition 同码被当作 ICD 精确命中；非 SNOMED Observation 同码被映射为肝功能受损。静态复核另确认 `EXPIRED` 无实现、Observation 单页上限无 fail closed。出具 `.agents/work-items/validation-reports/ACI-0240-independent-review-53e262f-codex-vm.md`。
+- 变更文件：只新增上述复核报告，并追加本交接与 `.agents/work-items/handoffs/ACI-0240.md`；临时探针已删除，候选业务代码未改。
+- 实际检查：候选原定向 Integration 3 文件/49 PASS、Doctor Web 2 文件/16 PASS；Integration/Doctor Web `tsc --noEmit` PASS；改动 TS/TSX ESLint PASS；治理四检 PASS。独立负向探针 3/3 失败（证明缺陷）。`git diff --check` PASS；实际 24 路径而 AgentOutput 23 路径，漏 `AI-HANDOFF.md`；全 24 路径 Prettier FAIL（`HANDOFF-INDEX.md`）。
+- 数据归属/权限/审计/临床安全影响：FHIR/知识/处方归属未变；未触碰真实患者或外部系统。错误编码体系匹配可制造错误安全事实/适应证命中，在用药建模错误会误阻断手工开方；当前 SHA 不可验收。
+- 阻塞或剩余风险：真实 Medplum、浏览器 E2E `NOT_TESTED`；R1 持久回执 `BLOCKED`；ACI-0239 仍待 AP-023901；不是 K1，不是 `PRODUCTION-READY`。
+- 下一步明确动作：实施者按复核报告最小修复并冻结新 SHA；指定验证主体 `antigravity@host` 对新 SHA 重跑负例与候选套件，再决定 `VR-024001`。未经另授不 merge/push/deploy，不连做 R1。
+- 建议技能：独立复核七步法；临床编码体系与事实新鲜度需采用已批准合同，禁止现场发明策略。
+
+## 2026-09-19 11:58 GMT+8 — cursor@host — ACI-0240 按 53e262f REQUEST_CHANGES 最小返修（仍 AWAITING_VALIDATION）
 
 - 执行 AI 身份：`cursor@host`
-- 更新时间与状态：2026-09-19 11:57 GMT+8；**AWAITING_VALIDATION**。隔离 `C:/Temp/clinic-aci0240-s1` 分支 `candidate/aci-0240-s1`。返修实施提交 `c6cb9844d35fa804266acfb41b82147e812910a5`（父提交 `53e262fcc3aae1cf4a5e3fc36001c106c4f333ae`）。证据上限 **`TESTED`**。未合入、未 push、未部署。不得签发 VR-024001。
-- 任务目标：修复 codex@vm 阻断项 P1-1～P1-5 及 AgentOutput/Prettier 治理缺口。
-- 完成结果：
-  1. 在用药只进入 `currentMedicationCodes`，不再当作本次处方行做剂量/途径/频次/疗程必填。
-  2. 适应证匹配只接受已批准 ICD-10 体系（FHIR ICD-10 与 NHC clinical）；SNOMED 同码不命中。
-  3. Observation 安全映射要求 `http://snomed.info/sct`；LOINC 同码不升格。
-  4. 映射 Observation 缺时间、非法时间或超出 ADR-008 五分钟未来偏差 → 族状态 `EXPIRED`；未发明临床回顾窗口。
-  5. `listSafetyObservations` 在 `_count=100` 截断时 `CLINICAL_RECORD_PAGE_OVERFLOW` fail closed。
-  6. AgentOutput 补列 `AI-HANDOFF.md`；`HANDOFF-INDEX.md` 已 Prettier。
-- 变更文件：见 agent-output `changed_paths`。复核报告副本 `.agents/work-items/validation-reports/ACI-0240-independent-review-53e262f-codex-vm.md`。
-- 实际检查：applicability+snapshot+candidates 路由+gateway 123 PASS；Doctor Web 16 PASS；tsc PASS；ESLint 0 error。
-- 数据归属/权限/审计/临床安全影响：仍只读租户范围 FHIR。不自动签方。第 13.4 节仍冻结。
+- 更新时间与状态：2026-09-19 11:58 GMT+8；**AWAITING_VALIDATION**。隔离 `C:/Temp/clinic-aci0240-s1` 分支 `candidate/aci-0240-s1`。**复核 exact SHA：`c76dab5eced8eec12a2bd190667f91830017b9c7`**（实施 `c6cb9844d35fa804266acfb41b82147e812910a5`，父提交 `53e262fcc3aae1cf4a5e3fc36001c106c4f333ae`）。证据上限 **`TESTED`**。未合入、未 push、未部署。共享脏树不是候选 SHA。不得签发 VR-024001。
+- 任务目标：修复 P1-1～P1-5 及 AgentOutput/Prettier 治理缺口。
+- 完成结果：在用药只进 `currentMedicationCodes`；ICD 匹配校验批准体系；Observation 仅 SNOMED 映射；缺/非法/超出 ADR-008 五分钟偏差为 `EXPIRED`；Observation 单页 100 fail closed；AgentOutput 含 `AI-HANDOFF.md`；全路径 Prettier 通过。
+- 实际检查：隔离 Vitest 123 + Doctor Web 16 PASS；tsc PASS；治理四检 PASS；`prettier --check` 对 `0acaaec..HEAD` 全部路径 PASS。
+- 数据归属/权限/审计/临床安全影响：仍只读租户范围 FHIR。不自动签方。第 13.4 节仍冻结。未发明临床回顾窗口。
 - 阻塞或剩余风险：真实 Medplum/浏览器 E2E `NOT_TESTED`；R1 `BLOCKED`。
-- 下一步明确动作：释放在岗锁；`antigravity@host` 对隔离 HEAD exact SHA 重核。未经另授不 merge/push/deploy。
+- 下一步明确动作：共享锁 `FREE`；`antigravity@host` 对 exact SHA `c76dab5eced8eec12a2bd190667f91830017b9c7` 重核后再决定 VR-024001。未经另授不 merge/push/deploy。不要 `/loop` 连到 R1。
 - 建议技能：独立复核七步法。
+
+## 2026-09-19 12:15 GMT+8 — antigravity@host — ACI-0240 独立技术复核通过（VALIDATED_CANDIDATE / VR-024001）
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-19 12:15 GMT+8；**VALIDATED_CANDIDATE**。隔离工作树 `C:/Temp/clinic-aci0240-s1`，分支 `candidate/aci-0240-s1`。**复核 exact SHA：`c76dab5eced8eec12a2bd190667f91830017b9c7`**（实施提交 `c6cb9844d35fa804266acfb41b82147e812910a5`，父提交 `53e262fcc3aae1cf4a5e3fc36001c106c4f333ae`，业务基线 Parent `0acaaec3abe4e0ecd33aef0f71b1776245e0103b`）。证据上限 **`TESTED`**。未合入 main、未 push、未部署。
+- 任务目标：按 `INDEPENDENT-REVIEW-PROTOCOL.md` 七步法对 ACI-0240 返修提交 exact SHA `c76dab5eced8eec12a2bd190667f91830017b9c7` 执行非实施者独立技术复核，裁决并签发 `VR-024001`。
+- 完成结果：
+  1. 确认前序 5 项阻断缺陷 P1-1～P1-5 已全部彻底修复并具备负向对抗测试覆盖：在用药只进入 `currentMedicationCodes` 不再当处方行必填；适应证严格校验已批准 ICD-10 体系；Observation 映射严格限定 SNOMED 体系；缺失/非法/超出 ADR-008 5 分钟未来偏差标记为 `EXPIRED` 且未发明回顾窗口；单页 100 条 Observation 溢出 502 fail closed。
+  2. `git diff --name-only 0acaaec..HEAD`（26 项）与 `agent-outputs/ACI-0240.json` 声明 100% 对齐，`git diff --check` 无空白冲突错误，26 路径 `prettier --check` 全部 PASS。
+  3. 出具独立复核报告 `VR-024001`（`.agents/work-items/validation-reports/ACI-0240-independent-review-c76dab5.md` 与 `.json`），工单状态流转至 `VALIDATED_CANDIDATE`。
+- 变更文件：
+  - `.agents/work-items/validation-reports/ACI-0240-independent-review-c76dab5.md`
+  - `.agents/work-items/validation-reports/ACI-0240-independent-review-c76dab5.json`
+  - `.agents/work-items/ACI-0240.json`
+  - `.agents/work-items/handoffs/ACI-0240.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `AI-HANDOFF.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+  - `AI-ONDUTY.md`
+- 实际执行的检查及结果（隔离树与工作区）：
+  - Integration Vitest 定向（4 files / 114 tests）：PASS。
+  - Integration 处方路由 Vitest（1 file / 28 tests）：PASS。
+  - Doctor Web 前端 Vitest（2 files / 16 tests）：PASS。
+  - 前后端 TypeScript 类型检查（`tsc --noEmit`）：PASS。
+  - 15 个变更 TS/TSX 文件 ESLint：PASS。
+  - 26 个变更文件全量 Prettier：PASS。
+  - 治理四检（`check-work-items`、`check-handoffs`、`check-governance`、`check-sensitive-logs`）：全部 PASS。
+  - 真实 Medplum / 真实患者数据 / 浏览器 Playwright E2E：`NOT_TESTED`。
+  - 候选运行与审计持久化（R1）：`BLOCKED`。
+- 数据归属/权限/审计/临床安全影响：事实与处方仍属 FHIR 边界；说明书仍属只读知识层。在用药分离与编码体系白名单严格防止误阻断与同码冒充；apply 整方重评在安全阻断时拒绝落盘并返回 409；无自动签方发药，未发明临床策略。
+- 阻塞或剩余风险：
+  - ACI-0239 仍待 AP-023901；
+  - R1 候选持久化仍阻塞；
+  - 浏览器 E2E 仍为 `NOT_TESTED`；
+  - 实施者与复核者严禁自行 merge/push/deploy；必须经人类所有者批准（AP-024001）。
+- 下一步明确动作：移交项目所有者 `project_owner@ai-clinic-os` 审查 VR-024001 并执行人类门禁（AP-024001）；严禁在获得所有者书面批准前合入 main、push 远端或部署。
+- 建议技能：`INDEPENDENT-REVIEW-PROTOCOL.md`、人类门禁审批流程。
+
+## 2026-09-19 12:40 GMT+8 — cursor@host — 领取 ACI-0241 R1（READY_FOR_IMPLEMENTATION，先工单再 Plan）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 12:40 GMT+8；**READY_FOR_IMPLEMENTATION**。共享 `HEAD 8c277d96905130ceb3c7cf582c8d1955f01dcf22` 仍脏，不是候选 SHA。拟叠隔离 S1 exact SHA `c76dab5eced8eec12a2bd190667f91830017b9c7`。本轮无业务代码。
+- 任务目标：按所有者“领取 R1，先出工单再 Plan”建立 ACI-0241。
+- 完成结果：工单、TaskRequest、人类门禁、Task 交接、HANDOFF-INDEX、CURSOR 规范指针已就位。等待所有者确认 Plan 后再改代码。
+- 变更文件：`.agents/work-items/ACI-0241.json`；`task-requests/ACI-0241.json`；`human-gates/ACI-0241-owner-execution-authorization.json`；`handoffs/ACI-0241.md`；`handoffs/HANDOFF-INDEX.md`；`CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md`；`.cursor/rules/medication-recommendation-execution.mdc`；`AI-ONDUTY.md`；`AI-HANDOFF.md`。
+- 实际检查：领取结束时跑治理四检。未跑业务测试、真库、浏览器。
+- 数据归属/权限/审计/临床安全影响：无业务代码。不改变 FHIR/ERP 归属。第 13.4 节仍冻结。
+- 阻塞或剩余风险：AP-023901、AP-024001 仍待；生产内存 run/audit 仍在；叠 SHA 不是 merge。
+- 下一步明确动作：所有者确认 R1 Plan；确认后隔离实施；交 `antigravity@host` 复核。未经另授不 merge/push/deploy。不要 `/loop` 连到 K1。
+- 建议技能：`tdd`、`karpathy-guidelines`、`codebase-design`。
 
 ## 2026-09-19 14:05 GMT+8 — cursor@host — ACI-0241 R1 实施完成（AWAITING_VALIDATION）
 
@@ -5771,12 +6158,64 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 下一步明确动作：释放共享在岗锁回 `FREE`；移交 `antigravity@host` 对隔离 HEAD exact SHA 出具 VR-024101。未经另授不 merge/push/deploy。不要 `/loop` 连到 K1。
 - 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。
 
+## 2026-09-19 14:10 GMT+8 — antigravity@host — ACI-0241 独立技术复核通过（VALIDATED_CANDIDATE / VR-024101）
 
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-19 14:10 GMT+8；**VALIDATED_CANDIDATE**。隔离工作树 `C:/Temp/clinic-aci0241-r1`，分支 `candidate/aci-0241-r1`。**复核 exact SHA：`ecf5bb37c9e7066c233bc99df8dd9f9b188f70d8`**（实施提交 `2686314e62623938b91837236c556083b99c6dac`，父提交 S1 `c76dab5eced8eec12a2bd190667f91830017b9c7`）。证据上限 persist/restart **`INTEGRATION-VERIFIED`**，领域/路由/组件 **`TESTED`**。未合入 main、未 push、未部署。
+- 任务目标：按 `INDEPENDENT-REVIEW-PROTOCOL.md` 七步法对 ACI-0241 R1 实施提交 exact SHA `ecf5bb37c9e7066c233bc99df8dd9f9b188f70d8` 执行非实施者独立技术复核，裁决并签发 `VR-024101`。
+- 完成结果：
+  1. 确认加法迁移 0060 建立 `medication_candidate_run`、`medication_candidate_audit` 与 `medication_candidate_apply_receipt`，带 tenant/clinic 复合主键与完整回滚 DROP 定义，无破坏性变更。
+  2. 确认 `DATABASE_URL` 接线 `PostgresMedicationCandidateStore`；未配库时生产抛出 503 明确中断（fail-closed），不再静默使用内存仓储。
+  3. 确认同键同载荷重放返回 200 不重复写草稿；同键不同载荷返回 409 冲突；OUTCOME_UNKNOWN 锁闭原键并返回 503，禁止盲重试。
+  4. 确认客户端携带 `expectedVersion`，草稿更新执行 `version = $casVersion` 原子 CAS；草稿、审计与回执收敛至单一数据库事务，审计失败草稿完整回滚。
+  5. 确认 Doctor Web 读取版本后传入 `expectedVersion`，锁定态展示纸质连续性与只读重新核对入口，开方/点选按钮置灰保护。
+  6. 确认隔离 Postgres 17 容器迁移与重启测试通过（`cleanupVerified: true`）；知识库 Ingest / Release 原键重放显式标记为 `BLOCKED`。
+  7. 出具独立复核报告 `VR-024101`（`.agents/work-items/validation-reports/ACI-0241-independent-review-ecf5bb3.md` 与 `.json`），工单状态流转至 `VALIDATED_CANDIDATE`。
+- 变更文件：
+  - `.agents/work-items/validation-reports/ACI-0241-independent-review-ecf5bb3.md`
+  - `.agents/work-items/validation-reports/ACI-0241-independent-review-ecf5bb3.json`
+  - `.agents/work-items/ACI-0241.json`
+  - `.agents/work-items/handoffs/ACI-0241.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `AI-HANDOFF.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+  - `AI-ONDUTY.md`
+- 实际执行的检查及结果（隔离树与工作区）：
+  - Integration 候选/回执测试（3 files / 28 tests）：PASS。
+  - 既有知识库回归（4 files / 34 tests）：PASS。
+  - Doctor Web 前端测试（3 files / 31 tests）：PASS。
+  - 前后端 TypeScript 类型检查（`tsc --noEmit`）：PASS。
+  - 18 个变更 TS/TSX 文件 ESLint：PASS。
+  - 31 个格式化受支持变更文件 Prettier：PASS。
+  - 隔离 Postgres 17 容器实验室（`run-aci0241-host-postgres.mjs`）：PASS（`cleanupVerified: true`，无容器残留）。
+  - 治理四检（`check-work-items`、`check-handoffs`、`check-governance`、`check-sensitive-logs`）：全部 PASS。
+  - 真实 Medplum / 真实患者数据 / 浏览器 Playwright E2E：`NOT_TESTED`。
+- 数据归属/权限/审计/临床安全影响：事实与草稿仍分别归属于 FHIR 与工作层数据库；生产路径去除了静默内存回退风险；同事务提交杜绝了有草稿无审计的临床安全隐患；非 K1 生产说明书发布；未自动签方发药。
+- 阻塞或剩余风险：
+  - AP-023901 与 AP-024001 仍待所有者签署；
+  - 西药 Ingest / 批量 Publish 原键重放仍 `BLOCKED`；
+  - 浏览器 E2E 仍为 `NOT_TESTED`；
+  - 实施者与复核者严禁自行 merge/push/deploy；必须经人类所有者批准（AP-024101）。
+- 下一步明确动作：移交项目所有者 `project_owner@ai-clinic-os` 审查 VR-024101 并执行人类门禁（AP-024101）；严禁在获得所有者书面批准前合入 main、push 远端或部署。
+- 建议技能：`INDEPENDENT-REVIEW-PROTOCOL.md`、人类门禁审批流程。
 
-## 2026-09-19 14:35 GMT+8 — cursor@host — ACI-0242 K1 实施完成（AWAITING_VALIDATION）
+## 2026-09-19 14:08 GMT+8 — cursor@host — 领取 ACI-0242 K1（READY_FOR_IMPLEMENTATION，先工单再 Plan）
 
 - 执行 AI 身份：`cursor@host`
-- 更新时间与状态：2026-09-19 14:35 GMT+8；**AWAITING_VALIDATION**。隔离 `C:/Temp/clinic-aci0242-k1` 分支 `candidate/aci-0242-k1`。实施提交 `c96fc2709b33ed48ba12b8854ff4d29816af544a`（父提交 R1 `ecf5bb37c9e7066c233bc99df8dd9f9b188f70d8`）。共享脏树不是候选 SHA。领域/路由 **`TESTED`**；隔离真库许可路径+撤回 **`INTEGRATION-VERIFIED`**。实际发布清单 **`BLOCKED`**。未合入、未 push、未部署。不得签发 VR-024201。
+- 更新时间与状态：2026-09-19 14:08 GMT+8；**READY_FOR_IMPLEMENTATION**。共享 `HEAD 8c277d96905130ceb3c7cf582c8d1955f01dcf22` 仍脏，不是候选 SHA。拟叠隔离 R1 exact SHA `ecf5bb37c9e7066c233bc99df8dd9f9b188f70d8`。本轮无业务代码。
+- 任务目标：按所有者“领取 K1，先出工单再 Plan”建立 ACI-0242。
+- 完成结果：工单、TaskRequest、人类门禁、Task 交接、HANDOFF-INDEX、CURSOR 规范指针已就位。等待所有者确认 Plan 后再改代码。
+- 变更文件：`.agents/work-items/ACI-0242.json`；`task-requests/ACI-0242.json`；`human-gates/ACI-0242-owner-execution-authorization.json`；`handoffs/ACI-0242.md`；`handoffs/HANDOFF-INDEX.md`；`CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md`；`.cursor/rules/medication-recommendation-execution.mdc`；`AI-ONDUTY.md`；`AI-HANDOFF.md`。
+- 实际检查：领取结束时跑治理四检。未跑业务测试、真库、浏览器。
+- 数据归属/权限/审计/临床安全影响：无业务代码。不改变 FHIR/ERP 归属。知识仍属 Knowledge Engine，不是第二套病历。许可与医师内容审核仍为人类门禁。第 13.4 节仍冻结。
+- 阻塞或剩余风险：许可包与所有者选定药品清单尚未作为执行输入；医师审核不能由导入者/`cursor@host` 替代；AP-023901、AP-024001、AP-024101 仍待；西药 ingest 原键重放仍 BLOCKED；叠 SHA 不是 merge。
+- 下一步明确动作：所有者确认 K1 Plan；确认后隔离实施；缺许可包则 BLOCKED，不得编造药品或复制无授权全文。交 `antigravity@host` 复核。未经另授不 merge/push/deploy。不要 `/loop` 连到 E1。
+- 建议技能：`tdd`、`karpathy-guidelines`、`codebase-design`。
+
+## 2026-09-19 14:40 GMT+8 — cursor@host — ACI-0242 K1 实施完成（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 14:40 GMT+8；**AWAITING_VALIDATION**。隔离 `C:/Temp/clinic-aci0242-k1` 分支 `candidate/aci-0242-k1`。隔离 HEAD（复核 exact SHA）`02b29f7b8f9bb91282378ceb93a87fb7bdef1cca`；实施提交 `c96fc2709b33ed48ba12b8854ff4d29816af544a`（父提交 R1 `ecf5bb37c9e7066c233bc99df8dd9f9b188f70d8`）。共享脏树不是候选 SHA。领域/路由 **`TESTED`**；隔离真库许可路径+撤回 **`INTEGRATION-VERIFIED`**。实际发布清单 **`BLOCKED`**。未合入、未 push、未部署。不得签发 VR-024201。
 - 任务目标：31 计划 K1：首批真实许可西药知识（WP-2.1/2.3）。所有者确认 Plan 时未附许可包。
 - 完成结果：
   1. `FIRST_PARTY_LICENSED` 许可入口 + 空 allowlist；缺包 `KNOWLEDGE_LICENSE_PACK_REQUIRED`。
@@ -5789,14 +6228,27 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 实际检查：许可导入/审核/检索/撤回 31 PASS；相关知识回归 50 PASS；tsc/eslint/prettier PASS；隔离 Postgres `run-aci0242-host-postgres.mjs` PASS（cleanupVerified=true）。浏览器 E2E `NOT_TESTED`。
 - 数据归属/权限/审计/临床安全影响：知识仍属 Knowledge Engine，不是第二套病历。不自动签方/发药。许可与医师内容审核仍为人类门禁。第 13.4 节仍冻结。探针批次不得当作已发布许可知识。
 - 阻塞或剩余风险：无许可包；无医师内容审核；AP-023901/AP-024001/AP-024101 仍待；§11.4 Evidence 哈希完整性 BLOCKED。
-- 下一步明确动作：释放共享在岗锁回 `FREE`；移交 `antigravity@host` 对隔离 HEAD exact SHA 出具 VR-024201。未经另授不 merge/push/deploy。不要 `/loop` 连到 E1。
+- 下一步明确动作：共享在岗锁已回 `FREE`；移交 `antigravity@host` 对隔离 HEAD exact SHA `02b29f7b8f9bb91282378ceb93a87fb7bdef1cca` 出具 VR-024201。未经另授不 merge/push/deploy。不要 `/loop` 连到 E1。
 - 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。
 
-## 2026-09-19 15:20 GMT+8 — cursor@host — ACI-0242 K1 返修完成（AWAITING_VALIDATION）
+## 2026-09-19 14:54 GMT+8 — codex@vm — ACI-0242 exact SHA 技术复核未通过（REQUEST_CHANGES）
+
+- 执行 AI 身份：`codex@vm`（非实施者；不是工单指定的 `antigravity@host`，不冒充 `VR-024201`）
+- 更新时间与状态：2026-09-19 14:54 GMT+8；对 exact SHA `02b29f7b8f9bb91282378ceb93a87fb7bdef1cca` 完成独立技术复核，裁决 **REQUEST_CHANGES / FAIL**。工单保持 `AWAITING_VALIDATION`；实际发布清单保持 `BLOCKED`。未 merge、push、deploy。
+- 任务目标：按独立复核七步法核对许可失败关闭、撤回事务/审计/重放、检索排除、真库证据边界和 exact-tip 治理完整性。
+- 完成结果：发现两项 P1：一是撤回成功后按原 `auditId` 重放会在写失败审计时撞 `knowledge_ingestion_audit_pkey`，路由返回 `KNOWLEDGE_REVOKE_OUTCOME_UNKNOWN`；二是许可 JSON 工件未接入实际 importer，填充工件仍会使用硬编码空 allowlist。另发现 exact-tip whitespace/Prettier、权限/审计文档同步及 AgentOutput exact-tip 清单口径问题。
+- 变更文件：`.agents/work-items/validation-reports/ACI-0242-independent-review-02b29f7-codex-vm.md`；`.agents/work-items/handoffs/ACI-0242.md`；`AI-HANDOFF.md`；`C:\Temp\ai-clinic-os-handoff.md`；`AI-ONDUTY.md`。未修改候选业务代码。
+- 实际检查：候选定向 4 文件/31 测试 PASS；扩展知识回归 9 文件/60 测试 PASS；integration typecheck PASS；改动 TS/MJS ESLint PASS；治理四检 PASS；`git diff --check` FAIL；变更文件 Prettier FAIL（2 文件）；独立原键重放探针 FAIL 并复现主键冲突，探针已删除、复核树 clean。PostgreSQL 脚本因本机 `docker ENOENT` 未进入测试，记 `NOT_VERIFIED / ENVIRONMENT_BLOCKED`。
+- 数据归属/权限/审计/临床安全影响：知识仍归 Knowledge Engine，不涉及患者记录或自动签方/发药；空许可包仍安全失败关闭。撤回重放不能收敛会破坏审计对账语义，但未发现撤回后内容仍可检索的证据。
+- 阻塞或剩余风险：真实许可包/药品清单和医师内容审核均未提供；K1 内容门未关闭；浏览器 E2E、真实 Medplum 未测试；西药 ingest 原键重放仍 BLOCKED；AP-023901/AP-024001/AP-024101 仍待。
+- 下一步明确动作：实施者在原隔离分支做最小返修，补撤回同键重放/异键冲突三层测试，接通唯一经校验许可配置边界，同步 09/10 文档并修复 exact-tip 格式后冻结新 SHA；再由 `antigravity@host` 重跑并决定是否签发 `VR-024201`。未经另授不 merge/push/deploy，不连做 E1。
+- 建议技能：`INDEPENDENT-REVIEW-PROTOCOL.md`。
+
+## 2026-09-19 15:25 GMT+8 — cursor@host — ACI-0242 K1 返修完成（AWAITING_VALIDATION）
 
 - 执行 AI 身份：`cursor@host`
-- 更新时间与状态：2026-09-19 15:20 GMT+8；**AWAITING_VALIDATION**。隔离 `C:/Temp/clinic-aci0242-k1` 分支 `candidate/aci-0242-k1`。返修实施提交 `9686c38167a83c1a860227059aeab07357b1e852`（父提交失败复核 `02b29f7b8f9bb91282378ceb93a87fb7bdef1cca`）。共享脏树不是候选 SHA。领域/路由 **`TESTED`**；隔离真库缺包失败关闭 + 探针撤回/原键重放 **`INTEGRATION-VERIFIED`**。实际发布清单 **`BLOCKED`**。未合入、未 push、未部署。不得签发 VR-024201。
-- 任务目标：修复 `codex@vm` 对 exact SHA `02b29f7` 的 REQUEST_CHANGES（非 VR-024201）。
+- 更新时间与状态：2026-09-19 15:25 GMT+8；**AWAITING_VALIDATION**。隔离 `C:/Temp/clinic-aci0242-k1` 分支 `candidate/aci-0242-k1`。隔离 HEAD（复核 exact SHA）`d04324d9bf2a0460a6dbc39e372829ebb26f4bc7`；返修实施提交 `9686c38167a83c1a860227059aeab07357b1e852`（父提交失败复核 `02b29f7b8f9bb91282378ceb93a87fb7bdef1cca`）。共享脏树不是候选 SHA。领域/路由 **`TESTED`**；隔离真库缺包失败关闭 + 探针撤回/原键重放 **`INTEGRATION-VERIFIED`**。实际发布清单 **`BLOCKED`**。未合入、未 push、未部署。不得签发 VR-024201。
+- 任务目标：修复 `codex@vm` 对 exact SHA `02b29f7` 的 REQUEST_CHANGES（该报告不是 VR-024201）。
 - 完成结果：
   1. 撤回成功后原 `auditId` 重放返回既有 `REVOKED`，不得补写失败审计或撞主键。
   2. 同键异操作 `409 KNOWLEDGE_ID_CONFLICT`，不得改状态。
@@ -5806,60 +6258,219 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 实际检查：相关测试 45 PASS；扩展知识回归 82 PASS；tsc/eslint/prettier PASS；隔离 Postgres PASS（cleanupVerified=true）。浏览器 E2E `NOT_TESTED`。
 - 数据归属/权限/审计/临床安全影响：知识仍属 Knowledge Engine。不自动签方/发药。许可与医师内容审核仍为人类门禁。第 13.4 节仍冻结。
 - 阻塞或剩余风险：无许可包；无医师内容审核；AP-023901/AP-024001/AP-024101 仍待；西药 ingest 原键重放仍 BLOCKED。
-- 下一步明确动作：释放共享在岗锁回 `FREE`；移交 `antigravity@host` 对隔离 HEAD exact SHA 出具 VR-024201。未经另授不 merge/push/deploy。不要 `/loop` 连到 E1。
+- 下一步明确动作：共享在岗锁已回 `FREE`；移交 `antigravity@host` 对隔离 HEAD exact SHA `d04324d9bf2a0460a6dbc39e372829ebb26f4bc7` 出具 VR-024201。未经另授不 merge/push/deploy。不要 `/loop` 连到 E1。
 - 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。
 
-## 2026-09-19 16:10 GMT+8 — cursor@host — ACI-0243 E1 实施完成（AWAITING_VALIDATION）
+## 2026-09-19 15:32 GMT+8 — antigravity@host — ACI-0242 exact SHA d04324d 独立复核通过（VR-024201 PASS）
+
+- 执行 AI 身份：`antigravity@host`（工单指定独立复核人，非实施者 `cursor@host`）
+- 更新时间与状态：2026-09-19 15:32 GMT+8；**VALIDATED_CANDIDATE**。隔离 `C:/Temp/clinic-aci0242-k1` 分支 `candidate/aci-0242-k1`。复核 exact SHA（隔离 HEAD）`d04324d9bf2a0460a6dbc39e372829ebb26f4bc7`；返修实施提交 `9686c38167a83c1a860227059aeab07357b1e852`（父提交失败复核 `02b29f7b8f9bb91282378ceb93a87fb7bdef1cca`，业务基线 Parent `ecf5bb37c9e7066c233bc99df8dd9f9b188f70d8`）。共享脏树不是候选 SHA。领域/路由 **`TESTED`**；隔离真库缺包失败关闭 + 探针撤回/原键重放 **`INTEGRATION-VERIFIED`**。实际发布清单严格保持 **`BLOCKED`**。未合入、未 push、未部署。签发独立复核报告 `VR-024201 PASS`，移交项目所有者人类门禁。
+- 任务目标：严格遵守 `INDEPENDENT-REVIEW-PROTOCOL.md` 七步法，对 ACI-0242 隔离工作树 exact SHA `d04324d9bf2a0460a6dbc39e372829ebb26f4bc7` 开展非实施者独立技术复核与隔离 Docker 真库取证，核验前序 P1-1 与 P1-2 缺陷返修情况。
+- 完成结果：
+  1. P1-1 缺陷完全修复：`knowledge-review-entry.ts:380-422` 优先核对既有审计，同操作成功撤回原键重放直接返回既有 `REVOKED`，不写重复审计、杜绝主键冲突；同键异操作稳定返回 409 `KNOWLEDGE_ID_CONFLICT`，保护审计表与批次状态。
+  2. P1-2 缺陷完全修复：`parseWesternLicensedAllowlist` 校验 JSON 并通过基础设施层注入实际 importer/CLI；领域层删除硬编码空 allowlist；缺包时严格 409 `KNOWLEDGE_LICENSE_PACK_REQUIRED` fail-closed。
+  3. 文档与格式合规：`docs/09-*` 补充 `knowledge:revoke` 权限，`docs/10-*` 补充撤回审计规范；AgentOutput 清晰分离 12 个实施变更路径与 6 个治理 stamp 路径；`git diff --check` 零空白异常；Prettier 30 文件全部 PASS。
+  4. 出具独立复核报告 `VR-024201`（`.agents/work-items/validation-reports/ACI-0242-independent-review-d04324d.md` 与 `.json`），裁决 `PASS / VALIDATED_CANDIDATE`。工单状态推进至 `VALIDATED_CANDIDATE`。
+- 变更文件：
+  - `.agents/work-items/validation-reports/ACI-0242-independent-review-d04324d.md`
+  - `.agents/work-items/validation-reports/ACI-0242-independent-review-d04324d.json`
+  - `.agents/work-items/ACI-0242.json`
+  - `.agents/work-items/handoffs/ACI-0242.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `AI-HANDOFF.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+  - `AI-ONDUTY.md`
+- 实际检查：
+  - 候选及撤回定向测试：5 files, 45 passed (1.92s)
+  - 知识库全量回归：26 passed, 1 skipped, 165 passed tests (2.79s)
+  - Integration `tsc --noEmit`：PASS (0 error, 0 warning)
+  - 改动 TS 文件 ESLint：PASS (0 error, 0 warning)
+  - Prettier：30 files PASS
+  - `git diff --check ecf5bb3..d04324d`：PASS（零空白错误，零冲突标记）
+  - 隔离 Postgres 17 容器实验室（`run-aci0242-host-postgres.mjs`）：PASS（`licensedPublishList=BLOCKED`, `cleanupVerified=true`）
+  - 治理四检：`check-work-items` PASS、`check-handoffs` PASS (tasks=115)、`check-governance` PASS、`check-sensitive-logs` PASS
+- 数据归属/权限/审计/临床安全影响：知识仍属 Knowledge Engine，不作为病历；合成探针撤回演练不等于真实许可西药知识已发布，实际发布清单保持空表且显式 `BLOCKED`；不自动签方/发药。
+- 阻塞或剩余风险：无真实许可包；无诊所医师内容审核；K1 内容门仍为 `BLOCKED`；AP-023901/AP-024001/AP-024101/AP-024201 仍待人类所有者签字；浏览器 E2E 与真实 Medplum 记录为 `NOT_TESTED`；西药 Ingest 批次原键重放仍保持 `BLOCKED`；不是 `PRODUCTION-READY`。
+- 下一步明确动作：
+  1. 移交项目所有者（`project_owner@ai-clinic-os`）审查人类门禁 AP-024201。
+  2. 未经另授不 merge/push/deploy，不要 `/loop` 连到 E1。
+  3. 释放在岗锁回 `FREE`。
+- 建议技能：独立复核协议、`INDEPENDENT-REVIEW-PROTOCOL.md`。
+
+## 2026-09-19 15:50 GMT+8 — cursor@host — 领取 ACI-0243 E1（READY_FOR_IMPLEMENTATION，先工单再 Plan）
 
 - 执行 AI 身份：`cursor@host`
-- 更新时间与状态：2026-09-19 16:10 GMT+8；**AWAITING_VALIDATION**。隔离 `C:/Temp/clinic-aci0243-e1` 分支 `candidate/aci-0243-e1`。实施提交 `ba966653b3f0216d6ea8a81261e2ac6cfc8e1e57`（父提交 K1 VALIDATED `d04324d9bf2a0460a6dbc39e372829ebb26f4bc7`）。共享脏树不是候选 SHA。领域/路由 **`TESTED`**；隔离 Postgres 合成闭环 **`INTEGRATION-VERIFIED`**。K1 发布清单仍 **`BLOCKED`**。浏览器 E2E **`NOT_TESTED`**。未合入、未 push、未部署。不得签发 VR-024301。
-- 任务目标：31 计划 E1：综合合成临床闭环（WP-3.3）。
-- 完成结果：
-  1. 标识 `SYNTHETIC_TEST_ONLY` 已审核知识 → 显式候选/证据 → apply 仅草稿。
-  2. 医生 `prescription-sign` 之后才调用 `syncFormalMedicationRequest`。
-  3. apply 不调用收费/发药/扣库存；库存 Reader 与价格不进入候选路由。
-  4. 知识不可用时手工草稿仍可显式签方；无安全引擎 `SAFETY_ENGINE_UNAVAILABLE`；跨租户 403。
-  5. 既有 P0 rehearsal 与 billing/dispense/encounters 套件分开报告。
-- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0243.json`。
-- 实际检查：闭环 6 PASS；定向 P0 路由 95 PASS；Doctor Web 面板 13 PASS；p0-rehearsal ok（SYNTHETIC_TEST_ONLY）；tsc/eslint/prettier PASS；隔离 Postgres `run-aci0243-host-postgres.mjs` PASS（cleanupVerified=true）。浏览器 E2E `NOT_TESTED`。
-- 数据归属/权限/审计/临床安全影响：知识仍属 Knowledge Engine，不是第二套病历。正式签方仍为医生显式动作。合成知识不得冒充 K1。第 13.4 节仍冻结。
-- 阻塞或剩余风险：K1 内容门仍 BLOCKED；AP-023901/024001/024101/024201 仍待；浏览器 E2E 未跑；不是 PRODUCTION-READY。
-- 下一步明确动作：共享在岗锁回 `FREE`；移交 `antigravity@host` 对隔离 HEAD exact SHA 出具 VR-024301。未经另授不 merge/push/deploy。不要 `/loop` 连到 T1/X1/P1。
-- 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。
+- 更新时间与状态：2026-09-19 15:50 GMT+8；**READY_FOR_IMPLEMENTATION**。共享 `HEAD 8c277d96905130ceb3c7cf582c8d1955f01dcf22` 仍脏，不是候选 SHA。拟叠隔离 K1 VALIDATED_CANDIDATE exact SHA `d04324d9bf2a0460a6dbc39e372829ebb26f4bc7`（返修实施 `9686c38167a83c1a860227059aeab07357b1e852`）。叠 SHA 不是 merge。本轮无业务代码。
+- 任务目标：按所有者“领取 E1，先出工单再 Plan”建立 ACI-0243。
+- 完成结果：工单、TaskRequest、人类门禁、Task 交接、HANDOFF-INDEX、CURSOR 规范指针已就位。等待所有者确认 Plan 后再改代码。可先用明确标识的合成已审核知识，不等待实际 K1 发布。合成知识不得冒充 K1。
+- 变更文件：`.agents/work-items/ACI-0243.json`；`task-requests/ACI-0243.json`；`human-gates/ACI-0243-owner-execution-authorization.json`；`handoffs/ACI-0243.md`；`handoffs/HANDOFF-INDEX.md`；`CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md`；`.cursor/rules/medication-recommendation-execution.mdc`；`AI-ONDUTY.md`；`AI-HANDOFF.md`。
+- 实际检查：领取结束时跑治理四检。未跑业务测试、真库、浏览器。
+- 数据归属/权限/审计/临床安全影响：无业务代码。不改变 FHIR/ERP 归属。知识仍属 Knowledge Engine，不是第二套病历。正式签方仍为医生显式动作。第 13.4 节仍冻结。K1 发布清单仍 `BLOCKED`，本单不得关闭。
+- 阻塞或剩余风险：AP-023901、AP-024001、AP-024101、AP-024201 仍待；真实 Medplum/真实患者仍禁止；浏览器 E2E 未跑；叠 SHA 不是 merge。
+- 下一步明确动作：所有者确认 E1 Plan；确认后从 K1 VALIDATED exact SHA 开隔离工作树实施。交 `antigravity@host` 复核。未经另授不 merge/push/deploy。不要 `/loop` 连到 T1/X1/P1。
+- 建议技能：`tdd`、`karpathy-guidelines`、`codebase-design`。
 
-## 2026-09-19 17:15 GMT+8 — cursor@host — ACI-0244 T1 实施完成（AWAITING_VALIDATION）
+## 2026-09-19 16:20 GMT+8 — cursor@host — ACI-0243 E1 冻结交复核（AWAITING_VALIDATION，exact SHA 50633f6）
 
 - 执行 AI 身份：`cursor@host`
-- 更新时间与状态：2026-09-19 17:15 GMT+8；**AWAITING_VALIDATION**。隔离 `C:/Temp/clinic-aci0244-t1` 分支 `candidate/aci-0244-t1`。实施提交 `2a301c85960f8a4ade5f85f5374f3ce8702402c0`（父提交 E1 VALIDATED `50633f68ac1bdf383fafeee5005e2b57b9697a6a`）。共享脏树不是候选 SHA。领域/路由 **`TESTED`**。会签人类门 **`BLOCKED`**。真库/浏览器 **`NOT_TESTED`**。未合入、未 push、未部署。不得签发 VR-024401。
-- 任务目标：31 计划 T1：中药会签路径与完整方剂建模（WP-1.2 / WP-4.2）。
+- 更新时间与状态：2026-09-19 16:20 GMT+8；**AWAITING_VALIDATION**。隔离工作树 `C:/Temp/clinic-aci0243-e1` 分支 `candidate/aci-0243-e1`。复核 exact HEAD `50633f68ac1bdf383fafeee5005e2b57b9697a6a`；实施 SHA `ba966653b3f0216d6ea8a81261e2ac6cfc8e1e57`（父提交 K1 VALIDATED `d04324d9bf2a0460a6dbc39e372829ebb26f4bc7`）。共享脏树 `8c277d9` 不是候选 SHA。叠 SHA 不是 merge。领域/路由 **`TESTED`**；隔离 Postgres 合成闭环 **`INTEGRATION-VERIFIED`**。K1 发布清单仍 **`BLOCKED`**。浏览器 E2E **`NOT_TESTED`**。未合入、未 push、未部署。不得签发 VR-024301。
+- 任务目标：31 计划 E1 / Phase 5 / WP-3.3：综合合成临床闭环测试工作包。
 - 完成结果：
-  1. `TCM_FORMULA` 展开组成后再跑既有中药引擎；十八反与同物异名总量走现有检查族。
-  2. 缺组成、`amountG` 或炮制依据弃答，不再硬编码 `9g`。
-  3. `clinic.p0.tcm-core` 仍 `productionPinned=false`；`l4SafetyPassed` 仍 false；软件旗标不能钉扎。
-  4. 西药 `clinic.p0.core` v1 哈希不变；跨药种仍 `CROSS_FORMULARY_UNAVAILABLE`；apply 仍草稿。
-- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0244.json`。
-- 实际检查：相关领域/路由 62 PASS；方剂录入/安全回归/签方/医学配置 48 PASS；tsc/eslint/prettier PASS。真库 `NOT_TESTED`。浏览器 E2E `NOT_TESTED`。
-- 数据归属/权限/审计/临床安全影响：知识仍属 Knowledge Engine。不改写已会签西药包。正式签方仍为医生显式动作。中药会签仍为诊所医生人类门禁。第 13.4 节仍冻结。
-- 阻塞或剩余风险：无诊所医生会签记录；AP 门仍待；不是 PRODUCTION-READY。
-- 下一步明确动作：共享在岗锁回 `FREE`；移交非 `cursor@host` 的其他 AI 对隔离 HEAD exact SHA 出具 VR-024401。实施者不得点名审查人。未经另授不 merge/push/deploy。不要 `/loop` 连到 X1/P1。
-- 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。复核对象是隔离树 stamp HEAD，不是共享脏树。
+  1. 标识 `SYNTHETIC_TEST_ONLY` / `KB-SYNTHETIC-TEST` 已审核知识 → 显式 `medication-candidates` → Evidence Pack 仍合成。
+  2. apply 只写 `prescription_draft`；spy 证明未调用 `syncFormalMedicationRequest`、收费、发药、扣库存。
+  3. 医生显式 `prescription-sign` 之后才允许正式 MedicationRequest spy。
+  4. 知识不可用时同一 Encounter 手工草稿仍可签；`SAFETY_ENGINE_UNAVAILABLE` 弃答；跨租户 generate/apply 403；库存/价格不改变推荐结论。
+  5. P0 rehearsal 与 billing/dispense/encounters 定向测试分开报告，不把 P0 绿写成 L4 已闭环。
+  6. `docs/05`、`docs/07`、`docs/16`、`docs/README.md` 只同步已证明行为。共享治理包已改为 AWAITING_VALIDATION。
+- 变更文件：隔离实施见 `.agents/work-items/agent-outputs/ACI-0243.json`。共享树仅治理/交接：`ACI-0243.json`、`agent-outputs/ACI-0243.json`、`handoffs/ACI-0243.md`、`HANDOFF-INDEX.md`、`CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md`。
+- 实际检查：闭环 6 PASS；定向 P0 路由 95 PASS；Doctor Web 面板 13 PASS；`run-p0-rehearsal.mjs --self-test` ok（TESTED / SYNTHETIC_TEST_ONLY）；tsc/eslint/prettier PASS；`node scripts/migration-lab/run-aci0243-host-postgres.mjs` PASS（cleanupVerified=true，k1PublishList=UNCHANGED_BLOCKED）。本条写完后跑共享树治理四检。
+- 数据归属/权限/审计/临床安全影响：知识仍属 Knowledge Engine，不是第二套病历。Medplum 仍为临床 SoT。正式签方仍为医生显式动作。合成知识不得冒充 K1。第 13.4 节缺事实默认 PASS 仍冻结。不改变收费/发药/库存归属。
+- 阻塞或剩余风险：K1 内容门仍 BLOCKED；AP-023901/024001/024101/024201 仍待；浏览器 L4 面板 E2E 未跑；不是 PRODUCTION-READY。共享脏树不得当候选 SHA。
+- 下一步明确动作：在岗锁回 `FREE`；移交 `antigravity@host` 对隔离 HEAD `50633f68ac1bdf383fafeee5005e2b57b9697a6a` 出具 VR-024301。实施者不得自签。未经另授不 merge/push/deploy。不要 `/loop` 连到 T1/X1/P1。
+- 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。复核对象是隔离树 stamp HEAD，不是共享 `8c277d9`。
 
-## 2026-09-19 18:05 GMT+8 — cursor@host — ACI-0244 T1 P1 返修完成（AWAITING_VALIDATION）
+## 2026-09-19 17:34 GMT+8 — codex@vm — ACI-0244 exact SHA 66f8850 独立复核未通过
+
+- 执行 AI 身份：`codex@vm`（非实施者，满足 `reviewer.independent`）。
+- 更新时间与状态：2026-09-19 17:34 GMT+8；**AWAITING_VALIDATION / FAIL / REQUEST_CHANGES**。复核 exact SHA `66f8850064221f908d51a239007c15a682307e9d`；实施 SHA `2a301c85960f8a4ade5f85f5374f3ce8702402c0`；基线 `50633f68ac1bdf383fafeee5005e2b57b9697a6a`。未签发 `VR-024401 PASS`，未 merge/push/deploy。
+- 任务目标：按独立复核七步法核对 T1 完整方剂逐味/总量/炮制/配伍检查、未会签失败关闭、西药包不变及跨药种弃答。
+- 完成结果：exact SHA/父链、14 个实施路径与 8 个 stamp 路径全部吻合；原有 62 + 48 测试、tsc、ESLint、Prettier、治理四检通过。独立裁决 FAIL：默认提出器及 route enrichment 没有从已发布方剂读取 `formulaComposition`，实际路由只能组成未展开弃答；`amountG` 仅判非空，探针 `abc` 被接受；`processing` 仅判非空且进入中药引擎前被丢弃，不构成炮制检查。
+- 变更文件：`.agents/work-items/validation-reports/ACI-0244-independent-review-66f8850.md`、`.agents/work-items/handoffs/ACI-0244.md`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。候选业务代码未修改。
+- 实际检查：目标 6 files / 62 tests PASS；相关 3 files / 48 tests PASS；非法剂量独立探针 1 FAIL（证明缺陷，之后撤回）；integration typecheck PASS；切片 ESLint/Prettier PASS；治理四检 PASS；`git diff --check` PASS。
+- 数据归属/权限/审计/临床安全影响：知识仍属 Knowledge Engine；未改 FHIR/ERP 归属；未会签 `clinic.p0.tcm-core` 继续 `productionPinned=false`；中药 PASS 不提升 L4；apply/签方边界未扩张。真库、真实 Medplum、浏览器 E2E `NOT_TESTED`；医生会签 `BLOCKED`；不是 `PRODUCTION-READY`。
+- 阻塞或剩余风险：需一次性修复方剂组成运行时接线、正十进制用量验证与结构化弃答、受控炮制身份及 Safety Engine 规则参与。AP-023901/024001/024101/024201/024301 仍待。
+- 下一步明确动作：实施者在受控隔离树交新实施 SHA 与治理 tip，补真实路由纵向及非法剂量/炮制负例；由非实施者再审新 exact SHA。不要连做到 X1/P1；未经另授不 merge/push/deploy。
+- 建议技能：独立复核协议、临床安全 TDD、代码调用链审查。
+
+## 2026-09-19 16:48 GMT+8 — antigravity@host — ACI-0243 exact SHA 50633f6 独立复核通过（VR-024301 PASS）
+
+- 执行 AI 身份：`antigravity@host`（工单指定独立复核人，非实施者 `cursor@host`）
+- 更新时间与状态：2026-09-19 16:48 GMT+8；**VALIDATED_CANDIDATE**。隔离 `C:/Temp/clinic-aci0243-e1` 分支 `candidate/aci-0243-e1`。复核 exact SHA（隔离 HEAD）`50633f68ac1bdf383fafeee5005e2b57b9697a6a`；实施提交 `ba966653b3f0216d6ea8a81261e2ac6cfc8e1e57`（父提交 K1 VALIDATED `d04324d9bf2a0460a6dbc39e372829ebb26f4bc7`）。共享脏树不是候选 SHA。领域/路由 **`TESTED`**；隔离 Postgres 合成闭环 **`INTEGRATION-VERIFIED`**。实际许可发布清单严格保持 **`BLOCKED`**。未合入、未 push、未部署。签发独立复核报告 `VR-024301 PASS`，移交项目所有者人类门禁。
+- 任务目标：严格遵守 `INDEPENDENT-REVIEW-PROTOCOL.md` 七步法，对 ACI-0243 隔离工作树 exact SHA `50633f68ac1bdf383fafeee5005e2b57b9697a6a` 开展非实施者独立技术复核与真机 Docker 取证，核验 L4 合成闭环、缺口负例、手工开方保通以及隔离真库闭环情况。
+- 完成结果：
+  1. L4 合成闭环验证：使用 `SYNTHETIC_TEST_ONLY` 已审核知识生成显式候选与证据；候选 apply 仅写入 `prescription_draft`（状态 `DRAFT_AI_GENERATED`），返回 `signed: false, draftOnly: true, formalState: "blocked"`，绝不调用 `clinicalGateway.syncFormalMedicationRequest`；必须由医生显式执行 `POST /v1/encounters/:id/prescription-sign`，才正式同步 `MedicationRequest` 并流转草稿至 `SIGNED`。
+  2. 临床事实与经营副作用隔离：apply 过程中通过 spies 验证零收费（`createCharge`/`postCharge` 为 0）、零发药（`dispense.save` 为 0）、零库存变动（`stock.save` 为 0）；高单价零库存药品在候选生成时不调用 `inventoryStatusReader.findByDrugId`，路由不读取价格与库存。
+  3. 异常与边界弃答（Fail-Closed）：安全规则包未配置时弃答 `SAFETY_ENGINE_UNAVAILABLE`，绝不默认 `PASS`；无已确认诊断时弃答 `NO_CONFIRMED_DIAGNOSIS` 且零草稿写入；跨租户/跨诊所访问返回 403 `MEDICATION_CANDIDATE_ACCESS_FORBIDDEN`。
+  4. L4 不可用时手工开方保通：知识仓储未配置时候选路由返回 `knowledgeDegraded: true` 与 `KNOWLEDGE_UNAVAILABLE` 弃答；同一接诊内医生仍可通过标准 PUT 手工录入草稿，评估后显式签署生成正式处方。
+  5. 隔离 Postgres 17 容器全闭环：拉起临时容器全量执行 0001-0061 迁移，导入合成说明书、审核、发布、生成候选、apply 写入 Postgres 真实草稿、安全评估、显式签方同步正式医嘱，验证容器销毁无残留（`cleanupVerified: true`）。
+  6. 出具独立复核报告 `VR-024301`（`.agents/work-items/validation-reports/ACI-0243-independent-review-50633f6.md` 与 `.json`），裁决 `PASS / VALIDATED_CANDIDATE`。工单状态推进至 `VALIDATED_CANDIDATE`。
+- 变更文件：
+  - `.agents/work-items/validation-reports/ACI-0243-independent-review-50633f6.md`
+  - `.agents/work-items/validation-reports/ACI-0243-independent-review-50633f6.json`
+  - `.agents/work-items/ACI-0243.json`
+  - `.agents/work-items/handoffs/ACI-0243.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `AI-HANDOFF.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+  - `AI-ONDUTY.md`
+- 实际检查：
+  - Integration 候选、闭环与核心路由定向测试：6 files, 95 passed (2.95s)
+  - P0 rehearsal 自测脚本：PASS（16 steps, microOk: true, degradedOk: true, 10 forbidden blocked）
+  - Integration `tsc --noEmit`：PASS (0 error, 0 warning)
+  - 改动 TS 文件 ESLint：PASS (0 error, 0 warning)
+  - `git diff --check d04324d..50633f6`：PASS（零空白错误，零冲突标记）
+  - 隔离 Postgres 17 容器实验室（`run-aci0243-host-postgres.mjs`）：PASS（`cleanupVerified=true`）
+  - 治理四检：`check-work-items` PASS、`check-handoffs` PASS (tasks=116)、`check-governance` PASS、`check-sensitive-logs` PASS
+- 数据归属/权限/审计/临床安全影响：知识仍归 Knowledge Engine；合成知识标注 `SYNTHETIC_TEST_ONLY`，绝不关闭 K1；候选 apply 不自动签方、不财务过账、不发药、不扣库存；开方权始终在执业医师显式操作。
+- 阻塞或剩余风险：K1 实际许可西药发布清单仍 `BLOCKED`；真实 Medplum 与浏览器 L4 E2E 记录为 `NOT_TESTED`；AP-023901/AP-024001/AP-024101/AP-024201/AP-024301 仍待人类所有者签字；不是 `PRODUCTION-READY`。
+- 下一步明确动作：
+  1. 移交项目所有者（`project_owner@ai-clinic-os`）审查人类门禁 AP-024301。
+  2. 未经另授不 merge/push/deploy，不要 `/loop` 连到 T1/X1/P1。
+  3. 释放在岗锁回 `FREE`。
+- 建议技能：独立复核协议、`INDEPENDENT-REVIEW-PROTOCOL.md`。
+
+## 2026-09-19 16:50 GMT+8 — cursor@host — 领取 ACI-0244 T1（READY_FOR_IMPLEMENTATION，先工单再 Plan）
 
 - 执行 AI 身份：`cursor@host`
-- 更新时间与状态：2026-09-19 18:05 GMT+8；**AWAITING_VALIDATION**。隔离 `C:/Temp/clinic-aci0244-t1` 分支 `candidate/aci-0244-t1`。返修实施提交 `b81dd1345ebb9697af0f36c0b15d915df04c739f`（父提交失败复核 stamp `66f8850064221f908d51a239007c15a682307e9d`；E1 基线 `50633f68ac1bdf383fafeee5005e2b57b9697a6a`）。共享脏树不是候选 SHA。领域/路由 **`TESTED`**。会签人类门 **`BLOCKED`**。真库/浏览器 **`NOT_TESTED`**。未合入、未 push、未部署。不得签发 VR-024401。
-- 任务目标：修复 `66f8850` 独立复核 REQUEST_CHANGES（P1-1 默认路由绑定已发布组成、P1-2 正十进制 `amountG`、P1-3 受控炮制进入 Safety Engine）。
+- 更新时间与状态：2026-09-19 16:50 GMT+8；**READY_FOR_IMPLEMENTATION**。共享 `HEAD 8c277d96905130ceb3c7cf582c8d1955f01dcf22` 仍脏，不是候选 SHA。拟叠隔离 E1 VALIDATED_CANDIDATE exact SHA `50633f68ac1bdf383fafeee5005e2b57b9697a6a`。叠 SHA 不是 merge。本轮无业务代码。
+- 任务目标：按所有者“领取 T1，先出工单再 Plan”建立 ACI-0244。所有者要求：独立复核只能是非 `cursor@host`，实施者不得指定某个审查 AI。
+- 完成结果：工单、TaskRequest、人类门禁、Task 交接、HANDOFF-INDEX、CURSOR 规范指针已就位。等待所有者确认 Plan 后再改代码。中药会签仍为诊所医生人类门禁。未完成则生产中药推荐关闭。
+- 变更文件：`.agents/work-items/ACI-0244.json`；`task-requests/ACI-0244.json`；`human-gates/ACI-0244-owner-execution-authorization.json`；`handoffs/ACI-0244.md`；`handoffs/HANDOFF-INDEX.md`；`CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md`；`.cursor/rules/medication-recommendation-execution.mdc`；`AI-ONDUTY.md`；`AI-HANDOFF.md`。
+- 实际检查：领取结束时跑治理四检。未跑业务测试、真库、浏览器。
+- 数据归属/权限/审计/临床安全影响：无业务代码。不改变 FHIR/ERP 归属。知识仍属 Knowledge Engine。不改写已会签 `clinic.p0.core` v1。正式签方仍为医生显式动作。第 13.4 节仍冻结。中药包在无会签前不得生产钉扎。
+- 阻塞或剩余风险：诊所医生会签未发生；许可来源未核验；X1 不在本单；AP-023901、AP-024001、AP-024101、AP-024201、AP-024301 仍待；真实 Medplum/真实患者仍禁止。
+- 下一步明确动作：所有者确认 T1 Plan；确认后从 E1 VALIDATED exact SHA 开隔离工作树实施。完成后由非 `cursor@host` 的其他 AI 独立复核，不得点名具体审查人。未经另授不 merge/push/deploy。不要 `/loop` 连到 X1/P1。
+- 建议技能：`tdd`、`karpathy-guidelines`、`codebase-design`。复核派发只写非 cursor 主体，不写某个工具名。
+
+## 2026-09-19 17:18 GMT+8 — cursor@host — ACI-0244 T1 冻结交复核（AWAITING_VALIDATION，exact SHA 66f8850）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 17:18 GMT+8；**AWAITING_VALIDATION**。隔离工作树 `C:/Temp/clinic-aci0244-t1` 分支 `candidate/aci-0244-t1`。复核 exact HEAD `66f8850064221f908d51a239007c15a682307e9d`；实施 SHA `2a301c85960f8a4ade5f85f5374f3ce8702402c0`（父提交 E1 VALIDATED `50633f68ac1bdf383fafeee5005e2b57b9697a6a`）。共享脏树 `8c277d9` 不是候选 SHA。叠 SHA 不是 merge。领域/路由 **`TESTED`**。会签人类门 **`BLOCKED`**。真库/浏览器 **`NOT_TESTED`**。未合入、未 push、未部署。不得签发 VR-024401。
+- 任务目标：31 计划 T1 / WP-1.2、WP-4.2：中药会签路径与完整方剂建模。
 - 完成结果：
-  1. 默认候选路由用 `getRelease` + `listFormulas` + 饮片身份绑定 `ACTIVE+APPROVED` 组成后再展开；成功路径测试不再直接注入 `formulaComposition`。
-  2. `amountG` 经 `parsePositiveDecimalAmount`；非法 `"abc"` 与历史脏值结构化 `TCM_AMOUNT_NOT_ESTABLISHED`。
+  1. `TCM_FORMULA` 展开组成后再评估；十八反与同物异名总量走现有引擎。
+  2. 缺组成/用量/炮制弃答，不再硬编码 `9g`。
+  3. 未会签中药包保持非钉扎；`l4SafetyPassed` 仍 false。
+  4. 西药包哈希不变；跨药种仍弃答；apply 仍只写草稿。
+- 变更文件：隔离实施见 `.agents/work-items/agent-outputs/ACI-0244.json`。共享树仅治理/交接。
+- 实际检查：领域/路由 62 PASS；方剂录入/安全回归/签方/医学配置 48 PASS；tsc/eslint/prettier PASS。本条写完后跑共享树治理四检。
+- 数据归属/权限/审计/临床安全影响：知识仍属 Knowledge Engine。不改写已会签西药包。会签仍为诊所医生人类门禁。第 13.4 节仍冻结。
+- 阻塞或剩余风险：无诊所医生会签；AP-023901/024001/024101/024201/024301 仍待；不是 PRODUCTION-READY。
+- 下一步明确动作：在岗锁回 `FREE`；移交非 `cursor@host` 的其他 AI 对隔离 HEAD `66f8850064221f908d51a239007c15a682307e9d` 出具 VR-024401。实施者不得点名审查人。未经另授不 merge/push/deploy。不要 `/loop` 连到 X1/P1。
+- 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。复核对象是隔离树 stamp HEAD，不是共享 `8c277d9`。
+
+## 2026-09-19 18:05 GMT+8 — cursor@host — ACI-0244 T1 P1 返修冻结交复核（AWAITING_VALIDATION，exact SHA 09734bd）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 18:05 GMT+8；**AWAITING_VALIDATION**。隔离工作树 `C:/Temp/clinic-aci0244-t1` 分支 `candidate/aci-0244-t1`。复核 exact HEAD `09734bd6ad822f30d0a04888562ae956641f36ac`；返修实施 SHA `b81dd1345ebb9697af0f36c0b15d915df04c739f`（父提交失败复核 stamp `66f8850064221f908d51a239007c15a682307e9d`；E1 VALIDATED 基线 `50633f68ac1bdf383fafeee5005e2b57b9697a6a`）。共享脏树 `8c277d9` 不是候选 SHA。叠 SHA 不是 merge。领域/路由 **`TESTED`**。会签人类门 **`BLOCKED`**。真库/浏览器 **`NOT_TESTED`**。未合入、未 push、未部署。不得签发 VR-024401。不是 `VALIDATED_CANDIDATE`。不是 `PRODUCTION-READY`。
+- 任务目标：修复 `66f8850` 独立复核 FAIL / REQUEST_CHANGES（P1-1 默认路由绑定已发布方剂组成、P1-2 正十进制 `amountG`、P1-3 受控炮制进入 Safety Engine）。
+- 完成结果：
+  1. 默认 `POST /v1/encounters/:encounterId/medication-candidates` 用 `getRelease` + `listFormulas` + 饮片身份绑定本诊所 `ACTIVE+APPROVED` 组成后再展开；成功路径测试不再直接注入 `formulaComposition`。
+  2. `amountG` 必须是大于 0 的正十进制；脏值 `"abc"` 结构化 `TCM_AMOUNT_NOT_ESTABLISHED`，不得变成 500。
   3. 炮制仅 `RAW`/`PREPARED`，目录 `clinic.p0.tcm-core.processing-v1`，进入未会签引擎 `TCM_PROCESSING`；未知/未覆盖/版本不一致弃答。
-  4. 西药包哈希不变；跨药种仍 `CROSS_FORMULARY_UNAVAILABLE`；apply 仍草稿；`l4SafetyPassed` 仍 false；会签仍 BLOCKED。
-- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0244.json`。
-- 实际检查：相关 12 files / 152 passed；tsc/eslint/prettier PASS；`git diff --check` PASS。真库 `NOT_TESTED`。浏览器 E2E `NOT_TESTED`。
-- 数据归属/权限/审计/临床安全影响：知识仍属 Knowledge Engine。不改写已会签西药包。正式签方仍为医生显式动作。中药会签仍为诊所医生人类门禁。第 13.4 节仍冻结。
-- 阻塞或剩余风险：无诊所医生会签记录；AP 门仍待；不是 PRODUCTION-READY；不是 VALIDATED_CANDIDATE。
-- 下一步明确动作：共享在岗锁回 `FREE`；移交非 `cursor@host` 的其他 AI 对隔离 HEAD exact SHA 出具 VR-024401。实施者不得点名审查人。未经另授不 merge/push/deploy。不要 `/loop` 连到 X1/P1。
-- 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。复核对象是隔离树 stamp HEAD，不是共享脏树。
+  4. 西药 `clinic.p0.core` v1 哈希不变；跨药种仍 `CROSS_FORMULARY_UNAVAILABLE`；apply 仍只写草稿；`l4SafetyPassed` 仍 false。
+- 变更文件：隔离实施见 `.agents/work-items/agent-outputs/ACI-0244.json`。共享树仅治理/交接。
+- 实际检查：隔离相关 12 files / 152 passed；integration `tsc --noEmit` PASS；ESLint 0 error；Prettier PASS；`git diff --check` PASS。真库 `NOT_TESTED`。浏览器 E2E `NOT_TESTED`。本条写完后跑共享树治理四检。
+- 数据归属/权限/审计/临床安全影响：知识仍属 Knowledge Engine。不改写已会签西药包。会签仍为诊所医生人类门禁。第 13.4 节仍冻结。
+- 阻塞或剩余风险：无诊所医生会签；AP-023901/024001/024101/024201/024301 仍待；不是 PRODUCTION-READY。
+- 下一步明确动作：在岗锁回 `FREE`；移交非 `cursor@host` 的其他 AI 对隔离 HEAD `09734bd6ad822f30d0a04888562ae956641f36ac` 出具 VR-024401。实施者不得点名审查人。未经另授不 merge/push/deploy。不要 `/loop` 连到 X1/P1。
+- 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。复核对象是隔离树 stamp HEAD，不是共享 `8c277d9`。
+
+## 2026-09-19 18:12 GMT+8 — antigravity@host — ACI-0244 独立技术复核通过（VALIDATED_CANDIDATE / VR-024401）
+
+- 执行 AI 身份：`antigravity@host`（工单指定独立复核主体，非实施者 `cursor@host`）
+- 更新时间与状态：2026-09-19 18:12 GMT+8；**VALIDATED_CANDIDATE**。隔离工作树 `C:/Temp/clinic-aci0244-t1`，分支 `candidate/aci-0244-t1`。复核 exact HEAD `09734bd6ad822f30d0a04888562ae956641f36ac`；返修实施 SHA `b81dd1345ebb9697af0f36c0b15d915df04c739f`（父提交失败复核 stamp `66f8850064221f908d51a239007c15a682307e9d`；E1 VALIDATED 基线 `50633f68ac1bdf383fafeee5005e2b57b9697a6a`）。证据等级：领域/路由 **`TESTED`**；会签人类门 **`BLOCKED`**；物理真库/浏览器 E2E **`NOT_TESTED`**。未合入、未 push、未部署。签发独立复核报告 `VR-024401 PASS`。移交项目所有者人类门禁 `AP-024401`。
+- 任务目标：严格依据 `INDEPENDENT-REVIEW-PROTOCOL.md` 对 ACI-0244 返修 exact SHA `09734bd` 开展非实施者独立技术复核。
+- 完成结果：
+  1. P1-1 闭环验证：默认候选路由按本诊所 `ACTIVE+APPROVED` 读取方剂组成并展开，经默认 `SyntheticMedicationCandidateProposer` 测试真实命中十八反、同物异名总量、撤回与跨诊所隔离，不再将手工注入作为唯一证据。
+  2. P1-2 闭环验证：`amountG` 正十进制防线生效；脏值 `"abc"`、`"0"`、`"-1"` 结构化弃答 `TCM_AMOUNT_NOT_ESTABLISHED`，录入入口拦截于 400，无 500、无通用 `KNOWLEDGE_UNAVAILABLE`，不可选且不写草稿。
+  3. P1-3 闭环验证：受控炮制 `RAW`/`PREPARED` 绑定目录 `clinic.p0.tcm-core.processing-v1` 进入未会签中医规则引擎 `TCM_PROCESSING` 规则族；未知、未覆盖或版本不一致结构化弃答。
+  4. 红线与不变量：已会签西药包 `clinic.p0.core` v1 哈希完全不变；中西跨药种保持 `CROSS_FORMULARY_UNAVAILABLE`；中药规则包 `productionPinned: false` 且 `l4SafetyPassed` 保持 `false`；医师会签仍为人类门禁；apply 仅草稿、不扣库存、不发药、不收费。
+- 变更文件：
+  - `.agents/work-items/validation-reports/ACI-0244-independent-review-09734bd.md`
+  - `.agents/work-items/validation-reports/ACI-0244-independent-review-09734bd.json`
+  - `.agents/work-items/ACI-0244.json`
+  - `.agents/work-items/handoffs/ACI-0244.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际检查：
+  - 目标与相关 Vitest 12 files / 152 passed；
+  - 独立对抗性探针 5 项全部通过（脏剂量、非法炮制、规则哈希比对、版本不一致弃答）；
+  - Integration `tsc --noEmit`：PASS (0 error)；
+  - ESLint（21 个改动 TS 文件）：PASS；
+  - Prettier（22 个改动文件）：PASS；
+  - `git diff --check 50633f6..09734bd`：PASS；
+  - 治理四检（check-governance, check-work-items, check-handoffs, check-sensitive-logs）：全部 PASS；
+  - migration-lab 自检：PASS。
+- 数据归属/权限/审计/临床安全影响：知识层与临床事实层严格物理隔离；不代医生签署会签记录；处方草稿不越权转正式处方。
+- 阻塞或剩余风险：AP-023901/024001/024101/024201/024301 仍待；中药规则人类会签未发生；物理数据库与浏览器 E2E 未测；不是 PRODUCTION-READY。
+- 下一步明确动作：在岗锁释放回 `FREE`；移交项目所有者（`project_owner@ai-clinic-os`）进行 AP-024401 人类门禁审查。不要 `/loop` 连到 X1/P1。未经另授不 merge/push/deploy。
+- 建议技能：人类门禁审批、`INDEPENDENT-REVIEW-PROTOCOL.md`。
+
+## 2026-09-19 18:20 GMT+8 — cursor@host — 领取 ACI-0245 X1（READY_FOR_IMPLEMENTATION，先工单再 Plan）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 18:20 GMT+8；**READY_FOR_IMPLEMENTATION**。共享 `HEAD 8c277d96905130ceb3c7cf582c8d1955f01dcf22` 仍脏，不是候选 SHA。拟叠隔离 T1 VALIDATED_CANDIDATE exact SHA `09734bd6ad822f30d0a04888562ae956641f36ac`。叠 SHA 不是 merge。本轮无业务代码。
+- 任务目标：按所有者“领取 X1，先出工单再 Plan”建立 ACI-0245。所有者要求：独立复核只能是非 `cursor@host`，实施者不得指定某个审查 AI。
+- 完成结果：工单、TaskRequest、人类门禁、Task 交接、HANDOFF-INDEX、CURSOR 规范指针已就位。等待所有者确认 Plan 后再改代码。跨药种会签仍为诊所医生人类门禁。未完成或规则未覆盖则中西药并用保持整体弃答。
+- 变更文件：`.agents/work-items/ACI-0245.json`；`task-requests/ACI-0245.json`；`human-gates/ACI-0245-owner-execution-authorization.json`；`handoffs/ACI-0245.md`；`handoffs/HANDOFF-INDEX.md`；`CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md`；`.cursor/rules/medication-recommendation-execution.mdc`；`docs/README.md`；`AI-ONDUTY.md`；`AI-HANDOFF.md`。
+- 实际检查：领取结束时跑治理四检。未跑业务测试、真库、浏览器。
+- 数据归属/权限/审计/临床安全影响：无业务代码。不改变 FHIR/ERP 归属。知识仍属 Knowledge Engine。不改写已会签 `clinic.p0.core` v1。正式签方仍为医生显式动作。第 13.4 节仍冻结。跨药种包在无会签前不得生产钉扎。
+- 阻塞或剩余风险：诊所医生会签未发生；许可来源未核验；P1 不在本单；AP-023901、AP-024001、AP-024101、AP-024201、AP-024301、AP-024401 仍待；真实 Medplum/真实患者仍禁止。
+- 下一步明确动作：所有者确认 X1 Plan；确认后从 T1 VALIDATED exact SHA 开隔离工作树实施。完成后由非 `cursor@host` 的其他 AI 独立复核，不得点名具体审查人。未经另授不 merge/push/deploy。不要 `/loop` 连到 P1。
+- 建议技能：`tdd`、`karpathy-guidelines`、`codebase-design`。复核派发只写非 cursor 主体，不写某个工具名。
 
 ## 2026-09-19 18:45 GMT+8 — cursor@host — ACI-0245 X1 成分级混合检查实施完成（AWAITING_VALIDATION）
 
@@ -5878,37 +6489,170 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 下一步明确动作：共享在岗锁回 `FREE`；移交非 `cursor@host` 的其他 AI 对隔离 stamp HEAD 出具 VR-024501。实施者不得点名审查人。未经另授不 merge/push/deploy。不要 `/loop` 连到 P1。
 - 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。复核对象是隔离树 stamp HEAD，不是共享脏树。
 
-## 2026-09-19 20:00 GMT+8 — cursor@host — ACI-0245 X1 FAIL 返修完成（AWAITING_VALIDATION）
+## 2026-09-19 19:07 GMT+8 — codex@vm — ACI-0245 exact SHA da7b8b9 独立复核未通过
+
+- 执行 AI 身份：`codex@vm`（非实施者，满足 `reviewer.independent`）。
+- 更新时间与状态：2026-09-19 19:07 GMT+8；**AWAITING_VALIDATION / FAIL / REQUEST_CHANGES**。复核 exact SHA `da7b8b925ea3171acf9b197e16aa1a716b62dcf4`；实施 SHA `37a265461caae431c44d215d765fecf6c0da1a29`；T1 基线 `09734bd6ad822f30d0a04888562ae956641f36ac`。未签发 `VR-024501 PASS`，未 merge/push/deploy。
+- 任务目标：按独立复核七步法核对 X1「FHIR 活动用药 + Encounter 草稿 + 单候选展开成分」逐条混合检查、未会签失败关闭及规则包证据。
+- 完成结果：exact SHA/父链、18 个实施路径与 8 个 stamp 路径全部吻合；原有 9 files / 86 tests、固定临床安全 4 files / 48 tests、tsc、ESLint、Prettier、治理四检通过。独立裁决 FAIL：未知编码被默认归为 WESTERN；草稿仓储缺失被当作空草稿；候选 `knowledgeDrugType` 与 cross-check pack/engine 未进入 `inputHash`；空 pairwise 包却声明 `COVERED`。
+- 变更文件：`.agents/work-items/validation-reports/ACI-0245-independent-review-da7b8b9.md`、`.agents/work-items/handoffs/ACI-0245.md`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。候选业务代码未修改。
+- 实际检查：X1 目标 9 files / 86 tests PASS；固定临床安全 4 files / 48 tests PASS；三项临时对抗探针 FAIL（证明缺陷，之后撤回）；integration typecheck PASS；切片 ESLint/Prettier PASS；治理四检 PASS；`git diff --check` PASS。
+- 数据归属/权限/审计/临床安全影响：FHIR 仍是活动用药事实来源，Knowledge Engine 仍提供分类/成分；未改 ERP、正式签方或 apply 草稿边界；西药包未改。`clinic.p0.cross-check` 会签仍 `BLOCKED`。真库、真实 Medplum、浏览器 E2E `NOT_TESTED`；不是 `PRODUCTION-READY`。
+- 阻塞或剩余风险：需一次性修复严格分类、草稿读取 fail-closed、输入哈希/引擎证据及空覆盖语义。AP-023901/024001/024101/024201/024301/024401 仍待。
+- 下一步明确动作：实施者在受控隔离树交新实施 SHA 与治理 stamp，补报告中的正式负例；由非实施者再审新 exact SHA。不要连做到 P1；未经另授不 merge/push/deploy。
+- 建议技能：独立复核协议、临床安全 TDD、证据哈希审查。
+- 清理说明：独立 Git worktree 已注销；`C:\Temp\clinic-aci0245-review-da7b8b9-codex-vm` 的离线依赖残留因执行策略拒绝递归删除，需本机维护者清理。该目录不是候选 SHA，也未注册为 worktree。
+
+## 2026-09-19 20:02 GMT+8 — cursor@host — ACI-0245 X1 FAIL 返修完成（AWAITING_VALIDATION）
 
 - 执行 AI 身份：`cursor@host`
-- 更新时间与状态：2026-09-19 20:00 GMT+8；**AWAITING_VALIDATION**。隔离 `C:/Temp/clinic-aci0245-x1` 分支 `candidate/aci-0245-x1`。返修实施提交 `18fa77a676474702a090c1bb30b485356cebd017`（父提交失败复核 stamp `da7b8b925ea3171acf9b197e16aa1a716b62dcf4`；T1 基线 `09734bd6ad822f30d0a04888562ae956641f36ac`）。共享脏树不是候选 SHA。领域/路由 **`TESTED`**。会签人类门 **`BLOCKED`**。真库/浏览器 **`NOT_TESTED`**。未合入、未 push、未部署。不得签发 VR-024501。不是 `VALIDATED_CANDIDATE`，不是 `PRODUCTION-READY`。
-- 任务目标：修复 `da7b8b9` 独立复核 FAIL / REQUEST_CHANGES（P1-1 未知编码不得默认西药、P1-2 草稿仓储必接、P1-3 inputHash 绑定分类与包身份、P1-4 空 pairwise 不得 COVERED）。
+- 更新时间与状态：2026-09-19 20:02 GMT+8；**AWAITING_VALIDATION**。隔离 `C:/Temp/clinic-aci0245-x1` 分支 `candidate/aci-0245-x1`。返修实施 SHA `18fa77a676474702a090c1bb30b485356cebd017`；治理 stamp HEAD `d3c17c426474b25b1f626bfb492e9bfb27350066`（父提交失败复核 stamp `da7b8b925ea3171acf9b197e16aa1a716b62dcf4`）。共享脏树不是候选 SHA。领域/路由 **`TESTED`**。会签人类门 **`BLOCKED`**。真库/浏览器 **`NOT_TESTED`**。未合入、未 push、未部署。不得签发 VR-024501。不是 `VALIDATED_CANDIDATE`，不是 `PRODUCTION-READY`。
+- 任务目标：修复 `da7b8b9` 独立复核 FAIL / REQUEST_CHANGES（未知编码不得默认西药、草稿仓储必接、inputHash 绑定分类与包身份、空 pairwise 不得 COVERED）。
 - 完成结果：
-  1. 仅精确已发布西药码 → WESTERN、饮片码 → TCM；中成药/方剂/未知/空白/跨系统同码 → `CROSS_FORMULARY_INGREDIENT_UNEXPANDED`。
-  2. 生成路径缺失草稿仓储、`findDraft` 抛错或跨患者/跨 Encounter 失败关闭；只有可信 `undefined/null` 才表示无草稿。
-  3. `inputHash` 绑定 `knowledgeDrugType`、知识发布/版本/哈希、cross-check 包身份与 `cross-formulary-mix-v1`；混合弃答不再冒用中药引擎版本。
-  4. `clinic.p0.cross-check` 覆盖改为 `NOT_COVERED`；加载器拒绝 `COVERED`+空 pairwise。西药 `clinic.p0.core` v1 哈希不变。apply 仍草稿。`l4SafetyPassed` 仍 false。
-- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0245.json`。
-- 实际检查：相关 9 files / 92 passed；固定临床安全回归 4 files / 46 passed；tsc/eslint/prettier PASS；`git diff --check` PASS。真库 `NOT_TESTED`。浏览器 E2E `NOT_TESTED`。
+  1. 仅精确已发布西药码 → WESTERN、饮片码 → TCM；未知/空白/跨系统同码/中成药/方剂无法展开 → `CROSS_FORMULARY_INGREDIENT_UNEXPANDED`。
+  2. 生成路径缺失草稿仓储、`findDraft` 抛错或跨范围失败关闭；只有可信 `undefined/null` 才表示无草稿。
+  3. `inputHash` 绑定 `knowledgeDrugType`、知识发布/版本/哈希、cross-check 包身份与 `cross-formulary-mix-v1`。
+  4. 空 pairwise 覆盖为 `NOT_COVERED`；加载器拒绝 `COVERED`+空包。西药包哈希不变。apply 仍草稿。`l4SafetyPassed` 仍 false。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0245.json`。原 FAIL 报告仍在 `.agents/work-items/validation-reports/ACI-0245-independent-review-da7b8b9.md`。
+- 实际检查：相关 9 files / 92 passed；固定临床安全回归 4 files / 46 passed；tsc/eslint/prettier PASS；`git diff --check` PASS；治理四检 PASS。真库 `NOT_TESTED`。浏览器 E2E `NOT_TESTED`。
 - 数据归属/权限/审计/临床安全影响：知识仍属 Knowledge Engine。不改写已会签西药包。正式签方仍为医生显式动作。跨药种会签仍为诊所医生人类门禁。第 13.4 节仍冻结。不编造相互作用表。
 - 阻塞或剩余风险：无诊所医生会签记录；AP 门仍待；不是 PRODUCTION-READY；不是 VALIDATED_CANDIDATE。
-- 下一步明确动作：共享在岗锁回 `FREE`；移交非 `cursor@host` 的其他 AI 对隔离 stamp HEAD 出具 VR-024501。实施者不得点名审查人。未经另授不 merge/push/deploy。不要 `/loop` 连到 P1。
+- 下一步明确动作：共享在岗锁回 `FREE`；移交非 `cursor@host` 的其他 AI 对隔离 stamp HEAD `d3c17c4` 出具 VR-024501。实施者不得点名审查人。未经另授不 merge/push/deploy。不要 `/loop` 连到 P1。
 - 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。复核对象是隔离树 stamp HEAD，不是共享脏树。
 
-## 2026-09-19 20:00 GMT+8 — cursor@host — ACI-0245 X1 FAIL 返修完成（AWAITING_VALIDATION）
+## 2026-09-19 20:12 GMT+8 — antigravity@host — ACI-0245 X1 独立复核完成（VR-024501 PASS / VALIDATED_CANDIDATE）
+
+- 执行 AI 身份：`antigravity@host`（独立复核人，非实施者主体，满足 `reviewer.independent`）。
+- 更新时间与状态：2026-09-19 20:12 GMT+8；**VALIDATED_CANDIDATE**。签发 `VR-024501 PASS`。被审对象：隔离工作树 `C:/Temp/clinic-aci0245-x1` 分支 `candidate/aci-0245-x1`；治理 stamp HEAD exact SHA `d3c17c426474b25b1f626bfb492e9bfb27350066`；返修实施 SHA `18fa77a676474702a090c1bb30b485356cebd017`（父提交失败复核 stamp `da7b8b925ea3171acf9b197e16aa1a716b62dcf4`；基线 T1 `09734bd6ad822f30d0a04888562ae956641f36ac`）。共享脏树（`8c277d9`）不是候选 SHA。未合入、未 push、未部署。不是 `PRODUCTION-READY`。
+- 任务目标：严格依据 `INDEPENDENT-REVIEW-PROTOCOL.md` 对前序复核 FAIL 的四项阻断（P1-1 至 P1-4）开展全量独立重测、源码审计与对抗探针复核。
+- 完成结果：
+  1. P1-1 验证通过：未知在用药/草稿编码、空白码、跨系统同码歧义、中成药/方剂未逐味展开一律结构化返回 `CROSS_FORMULARY_INGREDIENT_UNEXPANDED`，彻底移除反推西药旁路；候选不可选且 `l4SafetyPassed=false`。
+  2. P1-2 验证通过：生成路径必须接线草稿仓储，仓储缺失、`findDraft` 抛错、草稿跨患者/跨接诊均 fail-closed，仅可信读到 undefined/null 才表示空草稿；手工开方不受阻。
+  3. P1-3 验证通过：`inputHash` 规范化显式绑定候选 `knowledgeDrugType`、知识发布版本与哈希、cross-check 包身份与覆盖状态，以及独立引擎版本 `cross-formulary-mix-v1`；弃答项不再冒用中药引擎版本。
+  4. P1-4 验证通过：空 pairwise 包覆盖状态纠正为 `NOT_COVERED`，加载器 `assertCrossCheckCoverageConsistency` 强制拒绝 `COVERED`+空规则；软件维持 `productionPinned=false`。
+  5. 安全与架构不变性：西药核心规则包 `clinic.p0.core` v1 内容哈希保持不变，华法林相互作用与整方阻断正常生效；apply 仅写草稿；医师会签仍为人类门禁 `BLOCKED`。
+- 变更文件：`.agents/work-items/validation-reports/ACI-0245-independent-review-d3c17c4.md`、`.agents/work-items/validation-reports/ACI-0245-independent-review-d3c17c4.json`、`.agents/work-items/ACI-0245.json`、`.agents/work-items/handoffs/ACI-0245.md`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。隔离工作树保持 clean。
+- 实际检查：X1 自动化套件 9 files / 92 passed；固定临床安全回归 4 files / 46 passed；TypeScript `tsc --noEmit` 0 errors；TS ESLint 0 errors；Prettier PASS；`git diff --check 09734bd..d3c17c4` PASS；仓库治理四检全过；11 项独立对抗性探针全过。真实 Medplum / PostgreSQL 及浏览器 E2E 为 `NOT_TESTED`。
+- 数据归属/权限/审计/临床安全影响：恪守 Medplum / Knowledge Engine 边界；未改写西药核心规则包；医生会签仍为人类门禁；无自动签方/发药/扣费。
+- 阻塞或剩余风险：规则包医生会签仍为人类门禁（BLOCKED）；待人类所有者签发 AP-024501；禁止 merge/push/deploy；禁止连跳 P1。
+- 下一步明确动作：在岗锁释放为 `FREE`；保持 `VALIDATED_CANDIDATE`，等待项目所有者人类门禁审批。
+- 建议技能：`INDEPENDENT-REVIEW-PROTOCOL.md`、治理与人类门禁签署。
+
+## 2026-09-19 20:15 GMT+8 — cursor@host — 领取 ACI-0246 P1（READY_FOR_IMPLEMENTATION，先工单再 Plan）
 
 - 执行 AI 身份：`cursor@host`
-- 更新时间与状态：2026-09-19 20:00 GMT+8；**AWAITING_VALIDATION**。隔离 `C:/Temp/clinic-aci0245-x1` 分支 `candidate/aci-0245-x1`。返修实施提交 `18fa77a676474702a090c1bb30b485356cebd017`（父提交失败复核 stamp `da7b8b925ea3171acf9b197e16aa1a716b62dcf4`；T1 基线 `09734bd6ad822f30d0a04888562ae956641f36ac`）。共享脏树不是候选 SHA。领域/路由 **`TESTED`**。会签人类门 **`BLOCKED`**。真库/浏览器 **`NOT_TESTED`**。未合入、未 push、未部署。不得签发 VR-024501。不是 `VALIDATED_CANDIDATE`，不是 `PRODUCTION-READY`。
-- 任务目标：修复 `da7b8b9` 独立复核 FAIL / REQUEST_CHANGES（P1-1 未知编码不得默认西药、P1-2 草稿仓储必接、P1-3 inputHash 绑定分类与包身份、P1-4 空 pairwise 不得 COVERED）。
-- 完成结果：
-  1. 仅精确已发布西药码 → WESTERN、饮片码 → TCM；中成药/方剂/未知/空白/跨系统同码 → `CROSS_FORMULARY_INGREDIENT_UNEXPANDED`。
-  2. 生成路径缺失草稿仓储、`findDraft` 抛错或跨患者/跨 Encounter 失败关闭；只有可信 `undefined/null` 才表示无草稿。
-  3. `inputHash` 绑定 `knowledgeDrugType`、知识发布/版本/哈希、cross-check 包身份与 `cross-formulary-mix-v1`；混合弃答不再冒用中药引擎版本。
-  4. `clinic.p0.cross-check` 覆盖改为 `NOT_COVERED`；加载器拒绝 `COVERED`+空 pairwise。西药 `clinic.p0.core` v1 哈希不变。apply 仍草稿。`l4SafetyPassed` 仍 false。
-- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0245.json`。
-- 实际检查：相关 9 files / 92 passed；固定临床安全回归 4 files / 46 passed；tsc/eslint/prettier PASS；`git diff --check` PASS。真库 `NOT_TESTED`。浏览器 E2E `NOT_TESTED`。
-- 数据归属/权限/审计/临床安全影响：知识仍属 Knowledge Engine。不改写已会签西药包。正式签方仍为医生显式动作。跨药种会签仍为诊所医生人类门禁。第 13.4 节仍冻结。不编造相互作用表。
-- 阻塞或剩余风险：无诊所医生会签记录；AP 门仍待；不是 PRODUCTION-READY；不是 VALIDATED_CANDIDATE。
-- 下一步明确动作：共享在岗锁回 `FREE`；移交非 `cursor@host` 的其他 AI 对隔离 stamp HEAD 出具 VR-024501。实施者不得点名审查人。未经另授不 merge/push/deploy。不要 `/loop` 连到 P1。
-- 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。复核对象是隔离树 stamp HEAD，不是共享脏树。
+- 更新时间与状态：2026-09-19 20:15 GMT+8；**READY_FOR_IMPLEMENTATION**。共享 `HEAD 8c277d96905130ceb3c7cf582c8d1955f01dcf22` 仍脏，不是候选 SHA。X1 VALIDATED_CANDIDATE exact SHA `d3c17c426474b25b1f626bfb492e9bfb27350066`（VR-024501）待 AP-024501。叠 SHA 不是 merge。本轮无业务代码。
+- 任务目标：按所有者“领取 P1，先出工单再 Plan”建立 ACI-0246。现场与生产准入映射交付计划 T-01～T-10 与第 13.1/13.2 节人类签字。所有者要求：独立复核只能是非 `cursor@host`，实施者不得指定某个审查 AI。
+- 完成结果：工单、TaskRequest、人类门禁、Task 交接、HANDOFF-INDEX、CURSOR 规范指针已就位。等待所有者确认 Plan 后再写准入矩阵。本领取不是 AP-024501，不是 merge/push/deploy，不是真实患者，不是 PRODUCTION-READY。
+- 变更文件：`.agents/work-items/ACI-0246.json`；`task-requests/ACI-0246.json`；`human-gates/ACI-0246-owner-execution-authorization.json`；`handoffs/ACI-0246.md`；`handoffs/HANDOFF-INDEX.md`；`CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md`；`.cursor/rules/medication-recommendation-execution.mdc`；`docs/README.md`；`AI-ONDUTY.md`；`AI-HANDOFF.md`。
+- 实际检查：治理四检 PASS（work-items / handoffs / agent-governance / sensitive-logs）。未跑业务测试、真库、浏览器、现场。
+- 数据归属/权限/审计/临床安全影响：无业务代码。不改变 FHIR/ERP 归属。知识仍属 Knowledge Engine。不改写已会签 `clinic.p0.core` v1。正式签方仍为医生显式动作。第 13.4 节仍冻结。中药未会签须生产关闭；跨药种无会签包保持弃答。
+- 阻塞或剩余风险：AP-023901/024001/024101/024201/024301/024401/024501 仍待；K1 发布清单 BLOCKED；T1/X1 会签 BLOCKED；交付计划第 13.1 节 `DEFERRED_UNTIL_REAL_CLINIC`；真实 Medplum/真实患者仍禁止。
+- 下一步明确动作：所有者确认 P1 Plan；确认后只在允许路径写 fail-closed 准入矩阵。完成后由非 `cursor@host` 的其他 AI 独立复核，不得点名具体审查人。未经另授不 merge/push/deploy。不要 `/loop`。
+- 建议技能：`karpathy-guidelines`、独立复核七步法。复核派发只写非 cursor 主体，不写某个工具名。
 
+## 2026-09-19 20:20 GMT+8 — cursor@host — ACI-0246 P1 准入矩阵（IMPLEMENTED_CANDIDATE）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 20:20 GMT+8；**IMPLEMENTED_CANDIDATE**。隔离树 `C:/Temp/clinic-aci0246-p1` 分支 `candidate/aci-0246-p1`。复核 exact SHA `4b25b597e33f9d66f0af37607f3b93eeefd893f1`；实施 SHA `6697033b7fcbb1b91ce9415d22c6ee7ea46391cf`（父 `8c277d96905130ceb3c7cf582c8d1955f01dcf22`）。共享脏树不是候选 SHA。未叠 X1 `d3c17c4`。未合入、未 push、未部署。不是 `PRODUCTION-READY`。
+- 任务目标：按确认 Plan 写 fail-closed 现场/生产准入矩阵，对照交付计划 T-01～T-10 与第 13.1/13.2 节。
+- 完成结果：总状态 `SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD`。三类人类签字全部 UNSIGNED。本单不是 AP-023901～AP-024601。
+- 变更文件：`.agents/work-items/evidence/ACI-0246-p1-enablement-matrix.md` 与 JSON；工单/交接/agent-output；`docs/15-DEPLOYMENT.md`；`docs/16-TEST-STRATEGY.md`；`docs/README.md`；`docs/governance/NEXT-TASK-ROADMAP.md`；`CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md`。未编辑 31 计划正文。
+- 实际检查：治理四检 PASS（work-items / handoffs / agent-governance / sensitive-logs）。未跑业务测试、真库、浏览器、现场。
+- 数据归属/权限/审计/临床安全影响：无业务代码。不改变 FHIR/ERP 归属。知识仍属 Knowledge Engine。不改写已会签 `clinic.p0.core` v1。正式签方仍为医生显式动作。第 13.4 节仍冻结。中药未会签须生产关闭；跨药种无会签包保持弃答。
+- 阻塞或剩余风险：AP-023901/024001/024101/024201/024301/024401/024501 仍待；K1 发布清单 BLOCKED；T1/X1 会签 BLOCKED；交付计划第 13.1 节 `DEFERRED_UNTIL_REAL_CLINIC`；真实 Medplum/真实患者仍禁止。
+- 下一步明确动作：由非 `cursor@host` 的其他 AI 对隔离树 exact SHA 独立复核 VR-024601，不得点名具体审查人。未经另授不 merge/push/deploy。不要 `/loop`。
+- 建议技能：独立复核七步法。复核派发只写非 cursor 主体，不写某个工具名。
+
+## 2026-09-19 20:44 GMT+8 — codex@vm — ACI-0246 P1 独立复核未通过
+
+- 执行 AI 身份：`codex@vm`（非实施者，满足 `reviewer.independent`）。
+- 更新时间与状态：2026-09-19 20:44 GMT+8；**AWAITING_VALIDATION / FAIL / REQUEST_CHANGES**。复核 exact SHA `4b25b597e33f9d66f0af37607f3b93eeefd893f1`；实施 SHA `6697033b7fcbb1b91ce9415d22c6ee7ea46391cf`；父提交 `8c277d96905130ceb3c7cf582c8d1955f01dcf22`。未签发 `VR-024601 PASS`，未 merge/push/deploy。
+- 任务目标：独立复核 P1 现场/生产准入矩阵的固定来源、T-01～T-10 与 Phase 6 对账、人类签字及 fail-closed 状态。
+- 完成结果：exact SHA/父链、diff check、治理四检与生产 fail-closed 边界通过；语义证据审计失败。候选没有 ACI-0239～0245、K1 发布清单或 31 计划，且候选内 ACI-0238 仍 `AWAITING_VALIDATION`、VR-023801 为 FAIL，却被矩阵写成 ACCEPTED。AgentOutput 多报 1 个 changed path；3 个治理引用哈希均为占位值且与目标文件不匹配。
+- 变更文件：`.agents/work-items/validation-reports/ACI-0246-independent-review-4b25b59.md`、`.agents/work-items/ACI-0246.json`、`.agents/work-items/handoffs/ACI-0246.md`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。候选未修改。
+- 实际检查：Node 24.19.0；`git diff --check` PASS；治理四检 PASS；冻结来源存在性/状态对账 FAIL；changed_paths 集合 FAIL；引用 SHA-256 复算 0/3 match。业务测试、真库、真实 Medplum/ERPNext、浏览器、现场与生产均未执行。
+- 数据归属/权限/审计/临床安全影响：无业务代码或数据归属变化；中药生产继续关闭，跨药种继续弃答，正式签方仍为医生显式动作。矩阵仍不是试点或上线授权。
+- 阻塞或剩余风险：需把依赖的治理/VR/AP/计划证据固化到可复现候选或不可变已提交基线；修复断链、真实哈希、路径清单与状态一致性。所有 AP、K1/T1/X1 会签、第 13.1/13.2 节继续 BLOCKED/WITHHELD。
+- 下一步明确动作：实施者只做证据链返修，交新实施 SHA 与治理 stamp；无需叠 X1 业务代码。由非实施者再审新 exact SHA。未经另授不 merge/push/deploy，不连做其他切片。
+- 建议技能：`INDEPENDENT-REVIEW-PROTOCOL.md`、证据哈希与治理快照审计。
+
+## 2026-09-19 20:57 GMT+8 — cursor@host — ACI-0246 P1 FAIL 返修冻结（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 20:57 GMT+8；**AWAITING_VALIDATION**。隔离树 `C:/Temp/clinic-aci0246-p1` 分支 `candidate/aci-0246-p1`。治理 stamp HEAD / 再审 exact SHA `cb32a4a162b5621e7517afd821f84787d347cab0`；返修实施 SHA `e0d978219cb0c075ac9ca84d04161ba00652b195`；失败复核 SHA `4b25b597e33f9d66f0af37607f3b93eeefd893f1`；父提交 `8c277d96905130ceb3c7cf582c8d1955f01dcf22`。共享脏树不是候选 SHA。未叠 X1 业务代码。未合入、未 push、未部署。未签发 VR-024601。不是 `PRODUCTION-READY`。
+- 任务目标：按 `ACI-0246-independent-review-4b25b59.md` 修复 FAIL（复核未通过，不是复核不了）：补齐来源证据、README 31 计划断链、真实 SHA-256、changed_paths、WorkItem/AgentOutput 状态一致性。
+- 完成结果：
+  1. P1-1：候选内固化 ACI-0238 ACCEPTED（VR-023802 PASS + AP-023801）、ACI-0239～0245 VALIDATED_CANDIDATE 及对应 PASS VR、K1 发布清单 BLOCKED。
+  2. P1-2：31 计划原文原样纳入候选，README 链接可解析；未改计划正文。
+  3. P1-3：`changed_paths` 与 `git diff --name-only 8c277d9..HEAD` 一致，不再申报 gitignore 的 `.cursor/rules/...`。
+  4. P1-4：human_gate / task_request / agent_output 引用为真实 whole-file SHA-256，3/3 匹配。
+  5. P2-1：WorkItem 与 AgentOutput 统一 `AWAITING_VALIDATION`。
+  6. 可复现检查：`node .agents/work-items/evidence/check-aci0246-p1-sources.mjs` 在隔离 HEAD 与独立 detached worktree 均为 PASS。生产结论仍 `SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD`。
+- 变更文件：见隔离树 `.agents/work-items/agent-outputs/ACI-0246.json` 的 `changed_paths`。FAIL 报告仍在 `.agents/work-items/validation-reports/ACI-0246-independent-review-4b25b59.md`。
+- 实际检查：来源检查 PASS；`validate:work-items` / `handoffs` / `agent-governance` / `scan:sensitive-logs` PASS；`git diff --check` 仅 31 计划 EOF 空行警告（原文原样保留，未改计划正文）。未跑业务测试、真库、浏览器、现场。
+- 数据归属/权限/审计/临床安全影响：无业务代码。不改变 FHIR/ERP 归属。知识仍属 Knowledge Engine。不改写已会签 `clinic.p0.core` v1。正式签方仍为医生显式动作。第 13.4 节仍冻结。中药未会签须生产关闭；跨药种无会签包保持弃答。
+- 阻塞或剩余风险：AP-023901/024001/024101/024201/024301/024401/024501/024601 仍 UNSIGNED；K1 发布清单 BLOCKED；T1/X1 会签 BLOCKED；交付计划第 13.1 节 `DEFERRED_UNTIL_REAL_CLINIC`。治理四检通过不能覆盖语义证据链；不得把本单写成生产启用。
+- 下一步明确动作：共享在岗锁回 `FREE`；由非 `cursor@host` 的其他 AI 对隔离 stamp HEAD `cb32a4a162b5621e7517afd821f84787d347cab0` 再审，实施者不得点名审查人、不得签发 VR-024601。未经另授不 merge/push/deploy。不要 `/loop`。
+- 建议技能：`INDEPENDENT-REVIEW-PROTOCOL.md`、证据哈希与治理快照审计。复核对象是隔离树 stamp HEAD，不是共享脏树。
+
+## 2026-09-19 21:04 GMT+8 — antigravity@host — ACI-0246 P1 独立复核完成（VR-024601 PASS / VALIDATED_CANDIDATE）
+
+- 执行 AI 身份：`antigravity@host`（独立复核人，满足非 `cursor@host` 独立主体要求，未参与本工单实施，非实施者自审）。
+- 更新时间与状态：2026-09-19 21:04 GMT+8；**VALIDATED_CANDIDATE**。签发 `VR-024601 PASS`。复核对象：隔离工作树 `C:/Temp/clinic-aci0246-p1` 分支 `candidate/aci-0246-p1`；治理 stamp HEAD exact SHA `cb32a4a162b5621e7517afd821f84787d347cab0`；返修实施 SHA `e0d978219cb0c075ac9ca84d04161ba00652b195`；前序失败复核 SHA `4b25b597e33f9d66f0af37607f3b93eeefd893f1`；父提交 `8c277d96905130ceb3c7cf582c8d1955f01dcf22`。共享脏树不是候选 SHA。未合入、未 push、未部署。不是 `PRODUCTION-READY`。生产门禁明确维持 `SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD`。
+- 任务目标：严格按独立复核规范对 ACI-0246 P1 FAIL 项（P1-1 至 P1-4、P2-1）开展来源证据链、断链修复、真实哈希、路径与状态一致性复核。
+- 完成结果：
+  1. P1-1 验证通过：ACI-0238 ACCEPTED（VR-023802 PASS + AP-023801）、ACI-0239～0245 VALIDATED_CANDIDATE PASS VRs、K1 发布清单 BLOCKED 完整固化进树，脱离共享脏树可独立复现。
+  2. P1-2 验证通过：31 计划正文原样固化进候选，README 链接正常解析，正文包含 Phase 6、P1 及第 13.4 节。
+  3. P1-3 验证通过：`changed_paths` 53 项与 `git diff --name-only 8c277d9..HEAD` 逐项对应无差集。
+  4. P1-4 验证通过：human_gate / task_request / agent_output 三项外链引用均为真实文件 SHA-256，WorkItem 自哈希准确匹配，无占位哈希。
+  5. P2-1 验证通过：WorkItem、AgentOutput、handoff、index 与矩阵统一标记为受控的 `AWAITING_VALIDATION`。
+  6. 准入结论：生产启用状态严格锁定为 `SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD`，`production_ready: false`，交付计划 13.1/13.2 人类门禁全部受控阻断。
+- 变更文件：`.agents/work-items/validation-reports/ACI-0246-independent-review-cb32a4a.md`、`.agents/work-items/validation-reports/ACI-0246-independent-review-cb32a4a.json`、`.agents/work-items/ACI-0246.json`、`.agents/work-items/handoffs/ACI-0246.md`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。隔离树保持 clean。
+- 实际检查：`check-aci0246-p1-sources.mjs` PASS；仓库治理四检（work-items / handoffs / agent-governance / sensitive-logs）全 PASS；路径差集为 0；哈希 3/3 严格匹配。未执行业务代码、真库、浏览器 E2E、现场测试。
+- 数据归属/权限/审计/临床安全影响：无业务代码改动。未改变数据归属。不改写已会签西药核心规则包。正式签方仍为医生显式动作。中药推荐未会签生产关闭，跨药种无会签保持弃答。
+- 阻塞或剩余风险：AP-023901～AP-024601 仍待所有者审批；K1/T1/X1 医生会签仍 BLOCKED；第 13.1 节真实试点 FORBIDDEN；第 13.2 节上线 WITHHELD。
+- 下一步明确动作：在岗锁释放为 `FREE`；保持 `VALIDATED_CANDIDATE`，等待项目所有者人类门禁审批（AP-024601）；严禁未经授权 merge/push/deploy。
+- 建议技能：`INDEPENDENT-REVIEW-PROTOCOL.md`、治理与人类门禁签署。
+
+
+## 2026-09-19 21:08 GMT+8 — antigravity@host — ACI-0238～ACI-0246 所有者最终验收与交付合入 main（ACCEPTED）
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-19 21:08 GMT+8；**ACCEPTED**。已全部合入 main 交付基线。
+- 任务目标：落实项目所有者在当前会话的明确指令「授权全部执行合入」，代为记录 ACI-0239～ACI-0246 所有者最终验收（AP-023901～AP-024601）及交付合入授权（AP-0238-0246-MERGE），将已独立复核全部 PASS 的 ACI-0238～ACI-0246 全系列候选切片完整合入 main 交付基线。
+- 完成结果：
+  1. 签发所有者最终验收记录：AP-023901（V1）、AP-024001（S1）、AP-024101（R1）、AP-024201（K1）、AP-024301（E1）、AP-024401（T1）、AP-024501（X1）、AP-024601（P1）及全系列交付合入授权 AP-0238-0246-MERGE。
+  2. 工单状态更新：ACI-0238～ACI-0246 统一置为 ACCEPTED，自哈希均通过校验。
+  3. 分支合入：完成候选代码链（candidate/aci-0245-x1，SHA d3c17c4，累积包含 ACI-0238～0245 全部业务与测试实现）与准入矩阵分支（candidate/aci-0246-p1，SHA cb32a4a）向 main 分支的合并与冲突消解。
+  4. 生产门禁严格锁定：生产准入矩阵维持 SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD，未实施现场试点与生产启用，绝不是 PRODUCTION-READY。
+- 变更文件：
+  - .agents/work-items/ 目录全部工单 JSON（ACI-0238～ACI-0246）；
+  - .agents/work-items/approvals/ 目录下全部 AP 审批文件；
+  - .agents/work-items/handoffs/ 全部任务交接文档及 HANDOFF-INDEX.md；
+  - docs/16-TEST-STRATEGY.md；
+  - CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md；
+  - AI-HANDOFF.md 与 AI-ONDUTY.md。
+- 实际检查：
+  - 治理四检（check-governance.mjs、check-work-items.mjs、check-handoffs.mjs、check-sensitive-logs.mjs）全 PASS；
+  - 集成安全回归测试 suite（clinical-safety-regression.suite.test.ts 4 files / 46 tests）全 PASS；
+  - 领域核心与推荐测试（medication-candidates、cross-formulary、tcm-formula-expansion、tcm-prescription-safety 等）全 PASS；
+  - TypeScript 类型检查（tsc --noEmit）0 error；
+  - git diff --check 无冲突标记。
+- 数据归属/权限/审计/临床安全影响：
+  - Medplum/FHIR 继续为临床事实唯一真实来源；
+  - ERPNext 继续为经营与库存唯一真实来源；
+  - 知识库归属于 Knowledge Engine；
+  - 用药候选生成与点选写入（apply）严格限制在 prescription_draft 草稿层面，严禁自动签发处方、收费或扣减库存；
+  - clinic.p0.core v1 规则包正文与哈希未发生修改；
+  - clinic.p0.tcm-core 与 clinic.p0.cross-check 规则包保持 unpinned，医师会签门阻断；
+  - 生产启用维持 WITHHELD，不是 PRODUCTION-READY。
+- 阻塞或剩余风险：
+  - 真实医疗机构现场试点（交付计划第 13.1 节）与生产启用（第 13.2 节）仍受控阻断，待真实环境人类签署；
+  - K1 官方药品说明书实际发布清单仍处于 BLOCKED；
+  - 中药饮片与跨药种混合检查规则包医师会签仍处于 BLOCKED。
+- 下一步明确动作：
+  1. 释放在岗锁 AI-ONDUTY.md 回 FREE；
+  2. 覆盖系统临时快照 C:\Temp\ai-clinic-os-handoff.md；
+  3. 完成 main 分支提交与交付报告。
+- 建议技能：治理交接与分支交付。

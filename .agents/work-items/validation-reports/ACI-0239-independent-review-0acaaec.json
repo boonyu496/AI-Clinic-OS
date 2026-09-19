@@ -1,0 +1,131 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-023901",
+  "work_item_id": "ACI-0239",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "0acaaec3abe4e0ecd33aef0f71b1776245e0103b (implementation 5688c92127ff9c72fa060779514592a8bd70f449, parent 30c358a55b085ab21123096fe512a3ef789461a7)",
+  "commands": [
+    "node scripts/migration-lab/run-migration-lab.mjs",
+    "node scripts/migration-lab/run-aci0239-host-postgres.mjs",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/routes/medication-candidates.test.ts src/routes/knowledge-drug-instructions.test.ts src/domain/knowledge-drug-instruction.test.ts src/database/knowledge-reference-catalog-repository.test.ts",
+    "corepack pnpm --filter @ai-clinic/integration exec tsc --noEmit",
+    "corepack pnpm exec eslint services/integration/src/database/knowledge-drug-instruction-postgres.test.ts services/integration/src/testing/aci0239-postgres-vertical.test.ts scripts/migration-lab/run-aci0239-host-postgres.mjs",
+    "corepack pnpm exec prettier --check services/integration/src/database/knowledge-drug-instruction-postgres.test.ts services/integration/src/testing/aci0239-postgres-vertical.test.ts scripts/migration-lab/run-aci0239-host-postgres.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "node scripts/migration-lab/run-migration-lab.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0239-independent-review-0acaaec.md",
+        "integrity_sha256": "58a0fa72235ef6860bee5a92b9772dcd8850295ea3e8b5f57081edd326ef1cb9"
+      }
+    },
+    {
+      "command": "node scripts/migration-lab/run-aci0239-host-postgres.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0239-independent-review-0acaaec.md",
+        "integrity_sha256": "58a0fa72235ef6860bee5a92b9772dcd8850295ea3e8b5f57081edd326ef1cb9"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run src/routes/medication-candidates.test.ts src/routes/knowledge-drug-instructions.test.ts src/domain/knowledge-drug-instruction.test.ts src/database/knowledge-reference-catalog-repository.test.ts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0239-independent-review-0acaaec.md",
+        "integrity_sha256": "58a0fa72235ef6860bee5a92b9772dcd8850295ea3e8b5f57081edd326ef1cb9"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec tsc --noEmit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0239-independent-review-0acaaec.md",
+        "integrity_sha256": "58a0fa72235ef6860bee5a92b9772dcd8850295ea3e8b5f57081edd326ef1cb9"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint services/integration/src/database/knowledge-drug-instruction-postgres.test.ts services/integration/src/testing/aci0239-postgres-vertical.test.ts scripts/migration-lab/run-aci0239-host-postgres.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0239-independent-review-0acaaec.md",
+        "integrity_sha256": "58a0fa72235ef6860bee5a92b9772dcd8850295ea3e8b5f57081edd326ef1cb9"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check services/integration/src/database/knowledge-drug-instruction-postgres.test.ts services/integration/src/testing/aci0239-postgres-vertical.test.ts scripts/migration-lab/run-aci0239-host-postgres.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0239-independent-review-0acaaec.md",
+        "integrity_sha256": "58a0fa72235ef6860bee5a92b9772dcd8850295ea3e8b5f57081edd326ef1cb9"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0239-independent-review-0acaaec.md",
+        "integrity_sha256": "58a0fa72235ef6860bee5a92b9772dcd8850295ea3e8b5f57081edd326ef1cb9"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0239-independent-review-0acaaec.md",
+        "integrity_sha256": "58a0fa72235ef6860bee5a92b9772dcd8850295ea3e8b5f57081edd326ef1cb9"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0239-independent-review-0acaaec.md",
+        "integrity_sha256": "58a0fa72235ef6860bee5a92b9772dcd8850295ea3e8b5f57081edd326ef1cb9"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0239-independent-review-0acaaec.md",
+        "integrity_sha256": "58a0fa72235ef6860bee5a92b9772dcd8850295ea3e8b5f57081edd326ef1cb9"
+      }
+    }
+  ],
+  "coverage": [
+    "R2-1: Cross-clinic physical isolation verified in PostgreSQL with otherClinicId APPROVED+ACTIVE and current clinic null",
+    "R2-2: Fail-closed container cleanup verified for both docker rm -f inspect and docker compose ps -a -q",
+    "R2-3: Full HTTP vertical on isolated PostgreSQL: DRAFT import, nurse review 403, unapproved candidate apply 409, physician review and release publish, L4 candidate apply writing prescription_draft",
+    "R2-4: Exact SHA 0acaaec frozen in isolated worktree C:/Temp/clinic-aci0239-v1, matching 17 changed paths",
+    "R1-GAP: In-memory candidate run/audit repository restart loss demonstrated (apply 404 MEDICATION_CANDIDATE_NOT_FOUND) and truthfully recorded as BLOCKED"
+  ],
+  "unverified_items": [
+    "Production-level candidate run and audit database persistence (R1 gap remains BLOCKED)",
+    "Browser Playwright E2E verification on apps/doctor-web (NOT_TESTED)",
+    "K1 real licensed drug instruction knowledge base ingest (synthetic fixtures only)",
+    "Production deployment, remote git push, and main branch merge (forbidden before human gate)"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0239-independent-review-0acaaec.md",
+      "integrity_sha256": "58a0fa72235ef6860bee5a92b9772dcd8850295ea3e8b5f57081edd326ef1cb9"
+    }
+  ],
+  "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

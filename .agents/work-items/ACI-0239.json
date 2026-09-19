@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0239",
   "title": "V1 0059 真库与合成说明书纵向验证",
   "construction_phase": "TESTING",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -59,5 +59,13 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0239.json",
     "integrity_sha256": "69492d78879cd5ec7d89dd8d2b1e44aaa6c48fae69ad9bc4eb5d535d1c0df139"
   },
-  "integrity_sha256": "66ced2bc1e4b80396f0451bd2791c8f811d547b72ec8a9c3af121b98c7300105"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0239-independent-review-0acaaec.json",
+    "integrity_sha256": "050234c6fc86274add1ee03bf4652be17365c3dfc2eabd01bef0f1924cab2204"
+  },
+  "integrity_sha256": "8dd394c5e7d459e75f203043479454afda4d4ab9d58123a17c277765c0aae395",
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0239-owner-final-acceptance.json",
+    "integrity_sha256": "508ce2c816072af39b36923652ffc683d7e421138756df82508afaa862b05570"
+  }
 }

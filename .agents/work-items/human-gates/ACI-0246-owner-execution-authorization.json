@@ -1,0 +1,9 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0246",
+  "gate_kind": "OWNER_EXECUTION_AUTHORIZATION",
+  "issuer": "project_owner@ai-clinic-os",
+  "authorized_at": "2026-09-19T12:10:00Z",
+  "summary": "Owner directed cursor@host to claim 31-plan P1: create a controlled work item first, then plan. Field and production admission mapped to delivery-plan T-01–T-10 and 13.1/13.2. Acceptable result is a fail-closed enablement matrix and separate human signatures for software acceptance, pilot, and go-live. This claim is not AP-024501, not merge/push/deploy, not real patients, not PRODUCTION-READY. Independent review MUST be a non-cursor@host AI; implementer MUST NOT nominate a named reviewer. Do not rewrite clinic.p0.core v1. Do not unfreeze 31-plan §13.4. Do not pin unsigned tcm-core or cross-check.",
+  "integrity_sha256": "0246aa0100000000000000000000000000000000000000000000000000000246"
+}

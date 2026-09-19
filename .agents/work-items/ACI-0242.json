@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0242",
   "title": "K1 首批真实许可西药知识（WP-2.1/2.3）",
   "construction_phase": "KNOWLEDGE",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -77,5 +77,13 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0242.json",
     "integrity_sha256": "0242aa0500000000000000000000000000000000000000000000000000000242"
   },
-  "integrity_sha256": "0242aa0700000000000000000000000000000000000000000000000000000242"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0242-independent-review-d04324d.json",
+    "integrity_sha256": "4735b73d0a59c6bb0cf22dd2acaa577c1ebcac432998979dce99d73d0103b349"
+  },
+  "integrity_sha256": "a87abb21fc3e8a5e14d6dda54422fae7f48562b964590dd2ae8619af07586661",
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0242-owner-final-acceptance.json",
+    "integrity_sha256": "a0493b2c64499a040ae8410dc5fa74f644cb32abf052dbeba85dd794e4287501"
+  }
 }

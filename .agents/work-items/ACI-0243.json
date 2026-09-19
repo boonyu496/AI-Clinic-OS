@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0243",
   "title": "E1 综合合成临床闭环（WP-3.3 / 测试工作包）",
   "construction_phase": "TESTING",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -69,5 +69,13 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0243.json",
     "integrity_sha256": "0243aa0500000000000000000000000000000000000000000000000000000243"
   },
-  "integrity_sha256": "0243aa0700000000000000000000000000000000000000000000000000000243"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0243-independent-review-50633f6.json",
+    "integrity_sha256": "e3aa2805e6c94a0fb3e29c82e17bf630b2ab71091446938f2e7f24ebabd4ac3b"
+  },
+  "integrity_sha256": "39d41c8b81245a43ec451a7310a9eff48ae8e4f8af38a5482a52f21734a5ffb1",
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0243-owner-final-acceptance.json",
+    "integrity_sha256": "f8fd2cecadaddbd48ef703e9c034ff1404f3a0bb41b298d55ec1b342c6ed7957"
+  }
 }

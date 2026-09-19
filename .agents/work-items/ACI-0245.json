@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0245",
   "title": "X1 跨药种规则（WP-3.2 / WP-4.1）",
   "construction_phase": "SAFETY",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -63,7 +63,7 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "cursor@host",
-  "validation_principal": "reviewer.independent",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
     "uri": "repo://.agents/work-items/human-gates/ACI-0245-owner-execution-authorization.json",
@@ -77,5 +77,13 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0245.json",
     "integrity_sha256": "0245aa0500000000000000000000000000000000000000000000000000000245"
   },
-  "integrity_sha256": "0245aa0700000000000000000000000000000000000000000000000000000245"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0245-independent-review-d3c17c4.json",
+    "integrity_sha256": "90c450e3e4b03aaa94593f4b820ab36adf695f24cd039a745b2b0d4fefc31987"
+  },
+  "integrity_sha256": "765dd5c685eca7ac5ffc4b10b48f1383d9e3ac5e462489552e0ef200af4ac6d6",
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0245-owner-final-acceptance.json",
+    "integrity_sha256": "d421eceb359e1fdbc4c2991eda67ccf2a3a48ad4bccbf94e3ee263b4af30b462"
+  }
 }

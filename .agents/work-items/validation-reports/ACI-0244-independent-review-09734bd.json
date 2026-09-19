@@ -1,0 +1,132 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-024401",
+  "work_item_id": "ACI-0244",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "09734bd6ad822f30d0a04888562ae956641f36ac (implementation b81dd1345ebb9697af0f36c0b15d915df04c739f, prior_fail 66f8850064221f908d51a239007c15a682307e9d, base 50633f68ac1bdf383fafeee5005e2b57b9697a6a)",
+  "commands": [
+    "node ./node_modules/vitest/vitest.mjs run src/domain/tcm-formula-expansion.test.ts src/domain/tcm-formula-catalog-bind.test.ts src/domain/medication-candidates.test.ts src/domain/tcm-rule-pack-cosign.test.ts src/domain/knowledge-clinic-formula.test.ts src/domain/tcm-prescription-safety.test.ts src/adapters/safety/clinic-p0-tcm-core-rule-pack.test.ts src/routes/knowledge-clinic-formulas.test.ts src/routes/medication-candidates.test.ts src/domain/clinical-safety-regression.suite.test.ts src/routes/prescriptions.test.ts src/routes/clinic-medical-profile.test.ts",
+    "node ./node_modules/typescript/bin/tsc --noEmit",
+    "npx eslint (21 changed TS files)",
+    "npx prettier --check (22 changed files)",
+    "git diff --check 50633f6..09734bd",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs",
+    "node scripts/migration-lab/run-migration-lab.mjs --self-test"
+  ],
+  "results": [
+    {
+      "command": "node ./node_modules/vitest/vitest.mjs run src/domain/tcm-formula-expansion.test.ts src/domain/tcm-formula-catalog-bind.test.ts src/domain/medication-candidates.test.ts src/domain/tcm-rule-pack-cosign.test.ts src/domain/knowledge-clinic-formula.test.ts src/domain/tcm-prescription-safety.test.ts src/adapters/safety/clinic-p0-tcm-core-rule-pack.test.ts src/routes/knowledge-clinic-formulas.test.ts src/routes/medication-candidates.test.ts src/domain/clinical-safety-regression.suite.test.ts src/routes/prescriptions.test.ts src/routes/clinic-medical-profile.test.ts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0244-independent-review-09734bd.md",
+        "integrity_sha256": "ed38ed4ab8df4cd88db399be45c09c52d6fc7f9ca7a7e3eb5f1e026d4f66c677"
+      }
+    },
+    {
+      "command": "node ./node_modules/typescript/bin/tsc --noEmit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0244-independent-review-09734bd.md",
+        "integrity_sha256": "ed38ed4ab8df4cd88db399be45c09c52d6fc7f9ca7a7e3eb5f1e026d4f66c677"
+      }
+    },
+    {
+      "command": "npx eslint (21 changed TS files)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0244-independent-review-09734bd.md",
+        "integrity_sha256": "ed38ed4ab8df4cd88db399be45c09c52d6fc7f9ca7a7e3eb5f1e026d4f66c677"
+      }
+    },
+    {
+      "command": "npx prettier --check (22 changed files)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0244-independent-review-09734bd.md",
+        "integrity_sha256": "ed38ed4ab8df4cd88db399be45c09c52d6fc7f9ca7a7e3eb5f1e026d4f66c677"
+      }
+    },
+    {
+      "command": "git diff --check 50633f6..09734bd",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0244-independent-review-09734bd.md",
+        "integrity_sha256": "ed38ed4ab8df4cd88db399be45c09c52d6fc7f9ca7a7e3eb5f1e026d4f66c677"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0244-independent-review-09734bd.md",
+        "integrity_sha256": "ed38ed4ab8df4cd88db399be45c09c52d6fc7f9ca7a7e3eb5f1e026d4f66c677"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0244-independent-review-09734bd.md",
+        "integrity_sha256": "ed38ed4ab8df4cd88db399be45c09c52d6fc7f9ca7a7e3eb5f1e026d4f66c677"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0244-independent-review-09734bd.md",
+        "integrity_sha256": "ed38ed4ab8df4cd88db399be45c09c52d6fc7f9ca7a7e3eb5f1e026d4f66c677"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0244-independent-review-09734bd.md",
+        "integrity_sha256": "ed38ed4ab8df4cd88db399be45c09c52d6fc7f9ca7a7e3eb5f1e026d4f66c677"
+      }
+    },
+    {
+      "command": "node scripts/migration-lab/run-migration-lab.mjs --self-test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0244-independent-review-09734bd.md",
+        "integrity_sha256": "ed38ed4ab8df4cd88db399be45c09c52d6fc7f9ca7a7e3eb5f1e026d4f66c677"
+      }
+    }
+  ],
+  "coverage": [
+    "P1-1 repair verified: default medication candidates route binds published ACTIVE+APPROVED formula composition via getRelease+listFormulas+herb identities before expansion",
+    "P1-2 repair verified: amountG strictly parsed with positive decimal schema; dirty values yield TCM_AMOUNT_NOT_ESTABLISHED with selectable false and zero 500/KNOWLEDGE_UNAVAILABLE",
+    "P1-3 repair verified: controlled processing RAW/PREPARED with catalog version clinic.p0.tcm-core.processing-v1 enters TCM_PROCESSING safety check family; unknown/uncovered/mismatched versions strictly abstain",
+    "Safety invariant: clinic.p0.tcm-core candidate pin keeps productionPinned false; l4SafetyPassed remains strictly false",
+    "Western formulary integrity: clinic.p0.core v1 JSON content hash unchanged; mixed formulary remains CROSS_FORMULARY_UNAVAILABLE",
+    "Apply boundary: apply writes prescription_draft only; formal sign-off remains independent explicit physician action"
+  ],
+  "unverified_items": [
+    "Physician human co-sign for clinic.p0.tcm-core (BLOCKED)",
+    "Real Medplum service and physical FHIR integration (NOT_TESTED)",
+    "Browser Playwright E2E automation (NOT_TESTED)",
+    "Production release and deployment (forbidden without human gate)"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0244-independent-review-09734bd.md",
+      "integrity_sha256": "ed38ed4ab8df4cd88db399be45c09c52d6fc7f9ca7a7e3eb5f1e026d4f66c677"
+    }
+  ],
+  "integrity_sha256": "0244bb0100000000000000000000000000000000000000000000000000000244"
+}

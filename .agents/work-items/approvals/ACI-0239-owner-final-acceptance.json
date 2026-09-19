@@ -1,0 +1,21 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "AP-023901",
+  "work_item_id": "ACI-0239",
+  "task_request_id": "TR-0239",
+  "validation_report_id": "VR-023901",
+  "approver_principal": "project_owner@ai-clinic-os",
+  "approval_timestamp": "2026-09-19T21:08:00+08:00",
+  "decision": "ACCEPTED",
+  "approved_candidate_sha": "0acaaec3abe4e0ecd33aef0f71b1776245e0103b",
+  "recorded_by": "antigravity@host",
+  "authorization_scope": "SOFTWARE_ACCEPTANCE_AND_DELIVERY_MERGE",
+  "merge_target_branch": "main",
+  "excluded_authorizations": [
+    "PRODUCTION_ENABLEMENT",
+    "REAL_PATIENT_DATA",
+    "REAL_PROVIDER",
+    "REAL_KNOWLEDGE_CONTENT_PUBLICATION"
+  ],
+  "notes": "项目所有者在当前会话明确指令「授权全部执行合入」。antigravity@host 代为记录所有者决定，接受已通过 VR-023901 独立复核 PASS 的 ACI-0239（V1 0059 真库与合成说明书纵向验证）候选切片并授权合入 main 交付基线。生产启用严格保持 WITHHELD，不等于 PRODUCTION-READY。"
+}

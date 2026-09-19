@@ -1,0 +1,133 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-024201",
+  "work_item_id": "ACI-0242",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "d04324d9bf2a0460a6dbc39e372829ebb26f4bc7 (implementation 9686c38167a83c1a860227059aeab07357b1e852, parent 02b29f7b8f9bb91282378ceb93a87fb7bdef1cca, base ecf5bb37c9e7066c233bc99df8dd9f9b188f70d8)",
+  "commands": [
+    "node ./node_modules/vitest/vitest.mjs run src/domain/knowledge-western-licensed-import.test.ts src/domain/knowledge-review.test.ts src/domain/knowledge-retrieval-entry.test.ts src/routes/knowledge-releases.test.ts src/database/stage-western-knowledge.test.ts",
+    "node ./node_modules/vitest/vitest.mjs run knowledge",
+    "node ./node_modules/typescript/bin/tsc --noEmit",
+    "node ./node_modules/eslint/bin/eslint.js (8 changed TS files)",
+    "node ./node_modules/prettier/bin/prettier.cjs --check (30 changed files)",
+    "node scripts/migration-lab/run-aci0242-host-postgres.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "node ./node_modules/vitest/vitest.mjs run src/domain/knowledge-western-licensed-import.test.ts src/domain/knowledge-review.test.ts src/domain/knowledge-retrieval-entry.test.ts src/routes/knowledge-releases.test.ts src/database/stage-western-knowledge.test.ts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0242-independent-review-d04324d.md",
+        "integrity_sha256": "737ee23ce748a8c23eb2a0c51fc3eed76c88469391b00549763e0185418aed34"
+      }
+    },
+    {
+      "command": "node ./node_modules/vitest/vitest.mjs run knowledge",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0242-independent-review-d04324d.md",
+        "integrity_sha256": "737ee23ce748a8c23eb2a0c51fc3eed76c88469391b00549763e0185418aed34"
+      }
+    },
+    {
+      "command": "node ./node_modules/typescript/bin/tsc --noEmit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0242-independent-review-d04324d.md",
+        "integrity_sha256": "737ee23ce748a8c23eb2a0c51fc3eed76c88469391b00549763e0185418aed34"
+      }
+    },
+    {
+      "command": "node ./node_modules/eslint/bin/eslint.js (8 changed TS files)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0242-independent-review-d04324d.md",
+        "integrity_sha256": "737ee23ce748a8c23eb2a0c51fc3eed76c88469391b00549763e0185418aed34"
+      }
+    },
+    {
+      "command": "node ./node_modules/prettier/bin/prettier.cjs --check (30 changed files)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0242-independent-review-d04324d.md",
+        "integrity_sha256": "737ee23ce748a8c23eb2a0c51fc3eed76c88469391b00549763e0185418aed34"
+      }
+    },
+    {
+      "command": "node scripts/migration-lab/run-aci0242-host-postgres.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0242-independent-review-d04324d.md",
+        "integrity_sha256": "737ee23ce748a8c23eb2a0c51fc3eed76c88469391b00549763e0185418aed34"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0242-independent-review-d04324d.md",
+        "integrity_sha256": "737ee23ce748a8c23eb2a0c51fc3eed76c88469391b00549763e0185418aed34"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0242-independent-review-d04324d.md",
+        "integrity_sha256": "737ee23ce748a8c23eb2a0c51fc3eed76c88469391b00549763e0185418aed34"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0242-independent-review-d04324d.md",
+        "integrity_sha256": "737ee23ce748a8c23eb2a0c51fc3eed76c88469391b00549763e0185418aed34"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0242-independent-review-d04324d.md",
+        "integrity_sha256": "737ee23ce748a8c23eb2a0c51fc3eed76c88469391b00549763e0185418aed34"
+      }
+    }
+  ],
+  "coverage": [
+    "P1-1: revokeClinicKnowledgeRelease checks existing audit before fail audit; original-key success replay returns existing REVOKED with no duplicate audit or primary key collision; conflicting payload returns 409 KNOWLEDGE_ID_CONFLICT without state alteration",
+    "P1-2: parseWesternLicensedAllowlist validates JSON schema and licensePack; CLI reads wp21-licensed-import-allowlist.json and injects allowlist into importWesternKnowledgeMergedFile and importWesternLicensedKnowledge; no domain hardcoded empty constants; missing owner pack fails closed with 409 KNOWLEDGE_LICENSE_PACK_REQUIRED",
+    "Docs 09 (RBAC) and 10 (Audit) synced with knowledge:revoke and KNOWLEDGE_RELEASE_REVOKED / KNOWLEDGE_RELEASE_REVOKE_FAILED specifications",
+    "AgentOutput cleanly separates 12 code_sha changed paths from 6 stamp paths",
+    "Actual licensed publish list explicitly marked BLOCKED; software probe batch used for withdraw verification without fabricating licensed knowledge",
+    "Isolated Postgres 17 container lab passes all migrations, licensed fail-closed ingest, software probe withdraw, original-key replay, conflict rejection, and verified container cleanup"
+  ],
+  "unverified_items": [
+    "Real owner western licensed pack and clinician-reviewed drug list (BLOCKED)",
+    "Real Medplum and physical FHIR integration (NOT_TESTED)",
+    "Browser Playwright E2E automation (NOT_TESTED)",
+    "Western ingest original-key replay (BLOCKED)",
+    "Production release and deployment (forbidden without human gate)"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0242-independent-review-d04324d.md",
+      "integrity_sha256": "737ee23ce748a8c23eb2a0c51fc3eed76c88469391b00549763e0185418aed34"
+    }
+  ],
+  "integrity_sha256": "0242bb0100000000000000000000000000000000000000000000000000000242"
+}
