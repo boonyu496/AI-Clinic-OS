@@ -340,7 +340,7 @@ describe("dispense label and leaflet API", () => {
       clinicalRecordAuditRepository: { append: vi.fn(async () => undefined) },
       clinicalAuditOperationKey: "test-audit-key",
       inventoryBatchNow: () => new Date("2026-09-06T16:30:00.000Z"),
-    clinicalDrugErpMappingRepository: seededSynthDrugErpMapping(),
+      clinicalDrugErpMappingRepository: seededSynthDrugErpMapping(),
     });
     apps.push(unverified);
     const missing = await unverified.inject({
@@ -380,7 +380,7 @@ describe("dispense label and leaflet API", () => {
       clinicalRecordAuditRepository: { append: vi.fn(async () => undefined) },
       clinicalAuditOperationKey: "test-audit-key",
       inventoryBatchNow: () => new Date("2026-09-06T16:30:00.000Z"),
-    clinicalDrugErpMappingRepository: seededSynthDrugErpMapping(),
+      clinicalDrugErpMappingRepository: seededSynthDrugErpMapping(),
     });
     apps.push(seed);
     expect(
@@ -437,7 +437,7 @@ describe("dispense label and leaflet API", () => {
       clinicalRecordAuditRepository: { append: vi.fn(async () => undefined) },
       clinicalAuditOperationKey: "test-audit-key",
       inventoryBatchNow: () => new Date("2026-09-06T16:30:00.000Z"),
-    clinicalDrugErpMappingRepository: seededSynthDrugErpMapping(),
+      clinicalDrugErpMappingRepository: seededSynthDrugErpMapping(),
     });
     apps.push(expired);
     const expiredResponse = await expired.inject({
@@ -515,7 +515,7 @@ describe("dispense label and leaflet API", () => {
       clinicalRecordAuditRepository: { append: vi.fn(async () => undefined) },
       clinicalAuditOperationKey: "test-audit-key",
       inventoryBatchNow: () => new Date("2026-09-06T16:30:00.000Z"),
-    clinicalDrugErpMappingRepository: seededSynthDrugErpMapping(),
+      clinicalDrugErpMappingRepository: seededSynthDrugErpMapping(),
     });
     apps.push(doctorSeed);
     expect(
@@ -578,7 +578,7 @@ describe("dispense label and leaflet API", () => {
       clinicalRecordAuditRepository: { append: vi.fn(async () => undefined) },
       clinicalAuditOperationKey: "test-audit-key",
       inventoryBatchNow: () => new Date("2026-09-06T16:30:00.000Z"),
-    clinicalDrugErpMappingRepository: seededSynthDrugErpMapping(),
+      clinicalDrugErpMappingRepository: seededSynthDrugErpMapping(),
     });
     apps.push(adminApp);
     const adminPrint = await adminApp.inject({

@@ -5,9 +5,7 @@ function clone(record: KnowledgeSourceRecord): KnowledgeSourceRecord {
   return { ...record };
 }
 
-export class InMemoryKnowledgeSourceCatalogRepository
-  implements KnowledgeSourceCatalogRepository
-{
+export class InMemoryKnowledgeSourceCatalogRepository implements KnowledgeSourceCatalogRepository {
   readonly records: KnowledgeSourceRecord[] = [];
 
   seed(record: KnowledgeSourceRecord): void {

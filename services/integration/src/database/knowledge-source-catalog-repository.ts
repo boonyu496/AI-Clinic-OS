@@ -63,9 +63,7 @@ function mapRow(row: CatalogRow): KnowledgeSourceRecord {
   };
 }
 
-export class PostgresKnowledgeSourceCatalogRepository
-  implements KnowledgeSourceCatalogRepository
-{
+export class PostgresKnowledgeSourceCatalogRepository implements KnowledgeSourceCatalogRepository {
   constructor(private readonly sql: SqlExecutor) {}
 
   async listForClinic(scope: {

@@ -47,8 +47,8 @@ export function canVerifyPlatformClinicBindings(
 ): boolean {
   return Boolean(
     canRecordPlatformClinicBindings(clinic) &&
-      clinic.binding.medplumOrganizationRef &&
-      clinic.binding.erpCompanyRef,
+    clinic.binding.medplumOrganizationRef &&
+    clinic.binding.erpCompanyRef,
   );
 }
 

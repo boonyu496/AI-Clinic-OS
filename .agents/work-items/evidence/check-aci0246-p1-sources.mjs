@@ -20,7 +20,8 @@ import path from "node:path";
 
 const ROOT = process.cwd();
 const BASE = "8c277d96905130ceb3c7cf582c8d1955f01dcf22";
-const CATALOG_REL = ".agents/work-items/evidence/ACI-0246-p1-source-catalog.json";
+const CATALOG_REL =
+  ".agents/work-items/evidence/ACI-0246-p1-source-catalog.json";
 const PLACEHOLDER = /0246aa0|0000000000000000/;
 const writeCatalog = process.argv.includes("--write-catalog");
 const errors = [];
@@ -29,7 +30,9 @@ function abs(p) {
   return path.join(ROOT, p);
 }
 function fileSha(relPath) {
-  return createHash("sha256").update(fs.readFileSync(abs(relPath))).digest("hex");
+  return createHash("sha256")
+    .update(fs.readFileSync(abs(relPath)))
+    .digest("hex");
 }
 function jsonSelfSha(obj) {
   const copy = JSON.parse(JSON.stringify(obj));
@@ -57,7 +60,8 @@ const SOURCES = [
       ".agents/work-items/validation-reports/ACI-0238-independent-rereview-30c358a.json",
     vr_conclusion: "PASS",
     ap_id: "AP-023801",
-    ap_path: ".agents/work-items/approvals/ACI-0238-owner-final-acceptance.json",
+    ap_path:
+      ".agents/work-items/approvals/ACI-0238-owner-final-acceptance.json",
     ap_decision: "ACCEPTED",
   },
   {
@@ -164,7 +168,8 @@ const SOURCES = [
   },
 ];
 
-const PLAN31 = "docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md";
+const PLAN31 =
+  "docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md";
 const README = "docs/README.md";
 const MATRIX = ".agents/work-items/evidence/ACI-0246-p1-enablement-matrix.md";
 const WORK = ".agents/work-items/ACI-0246.json";
@@ -188,12 +193,16 @@ for (const src of SOURCES) {
     errors.push(`${src.id}: VR id ${vr.report_id} != ${src.vr_id}`);
   }
   if (vr.conclusion !== src.vr_conclusion) {
-    errors.push(`${src.id}: VR conclusion ${vr.conclusion} != ${src.vr_conclusion}`);
+    errors.push(
+      `${src.id}: VR conclusion ${vr.conclusion} != ${src.vr_conclusion}`,
+    );
   }
   if (src.ap_path) {
     const ap = readJson(src.ap_path);
     if (ap.decision !== src.ap_decision) {
-      errors.push(`${src.id}: AP decision ${ap.decision} != ${src.ap_decision}`);
+      errors.push(
+        `${src.id}: AP decision ${ap.decision} != ${src.ap_decision}`,
+      );
     }
   }
   if (src.extra?.k1_list) {
@@ -220,13 +229,18 @@ mustExist(HANDOFF, "handoff");
 
 if (fs.existsSync(abs(PLAN31))) {
   const plan = fs.readFileSync(abs(PLAN31), "utf8");
-  if (!plan.includes("### Phase 6")) errors.push("31-plan missing Phase 6 heading");
+  if (!plan.includes("### Phase 6"))
+    errors.push("31-plan missing Phase 6 heading");
   if (!plan.includes("| P1")) errors.push("31-plan missing P1 row");
   if (!plan.includes("### 13.4")) errors.push("31-plan missing section 13.4");
 }
 if (fs.existsSync(abs(README))) {
   const readme = fs.readFileSync(abs(README), "utf8");
-  if (!readme.includes("31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md")) {
+  if (
+    !readme.includes(
+      "31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+    )
+  ) {
     errors.push("docs/README.md missing 31-plan link");
   }
 }
@@ -235,7 +249,9 @@ if (fs.existsSync(abs(MATRIX))) {
   if (!matrix.includes("VR-023802")) {
     errors.push("matrix must cite VR-023802 for G0");
   }
-  if (!matrix.includes("SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD")) {
+  if (
+    !matrix.includes("SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD")
+  ) {
     errors.push("matrix missing overall WITHHELD status");
   }
   for (const src of SOURCES) {
@@ -243,7 +259,11 @@ if (fs.existsSync(abs(MATRIX))) {
   }
 }
 
-if (fs.existsSync(abs(WORK)) && fs.existsSync(abs(OUTPUT)) && fs.existsSync(abs(HANDOFF))) {
+if (
+  fs.existsSync(abs(WORK)) &&
+  fs.existsSync(abs(OUTPUT)) &&
+  fs.existsSync(abs(HANDOFF))
+) {
   const work = readJson(WORK);
   const output = readJson(OUTPUT);
   const handoff = fs.readFileSync(abs(HANDOFF), "utf8");
@@ -354,7 +374,11 @@ const catalog = {
 };
 
 if (writeCatalog) {
-  fs.writeFileSync(abs(CATALOG_REL), `${JSON.stringify(catalog, null, 2)}\n`, "utf8");
+  fs.writeFileSync(
+    abs(CATALOG_REL),
+    `${JSON.stringify(catalog, null, 2)}\n`,
+    "utf8",
+  );
 }
 
 if (fs.existsSync(abs(CATALOG_REL)) && !writeCatalog) {

@@ -42,10 +42,7 @@ describe("PlatformAdminWorkspaceView", () => {
     ]);
 
     render(
-      <PlatformAdminWorkspaceView
-        activeNav="密钥与能力"
-        readiness="ready"
-      />,
+      <PlatformAdminWorkspaceView activeNav="密钥与能力" readiness="ready" />,
     );
 
     expect((await screen.findAllByText(/clinic-local/)).length).toBeGreaterThan(

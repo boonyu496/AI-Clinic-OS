@@ -101,7 +101,9 @@ describe("DeepSeekProviderAdapter", () => {
 
   it("does not append chat/completions twice when the stored endpoint is already the chat URL", () => {
     expect(
-      deepSeekChatCompletionsUrl("https://api.deepseek.com/v1/chat/completions"),
+      deepSeekChatCompletionsUrl(
+        "https://api.deepseek.com/v1/chat/completions",
+      ),
     ).toBe("https://api.deepseek.com/v1/chat/completions");
   });
 

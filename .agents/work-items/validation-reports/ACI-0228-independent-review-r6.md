@@ -14,15 +14,15 @@
 
 ## 独立测试和未验证
 
-| 检查 | 结果 |
-| --- | --- |
-| exact SHA、9/9 差异清单、`c0376ba..5c2d3ec` diff --check、offline frozen install | PASS；267 缓存包、零下载 |
-| Python scaffold | 18 PASS |
-| 定向 Integration Vitest | 4 files / 28 PASS |
-| Integration 全套 | 167 files / 1120 PASS；10 files / 20 SKIPPED |
-| Integration tsc、切片 ESLint/Prettier、check-work-items、3 工单 JSON 自哈希 | PASS |
-| check-handoffs | FAIL；基点 ACI-0226 Task handoff 缺失，非本候选新增 |
-| 独立文件所有权探针 | FAIL；自定义完整伪产物被覆盖、删除 |
+| 检查                                                                             | 结果                                                |
+| -------------------------------------------------------------------------------- | --------------------------------------------------- |
+| exact SHA、9/9 差异清单、`c0376ba..5c2d3ec` diff --check、offline frozen install | PASS；267 缓存包、零下载                            |
+| Python scaffold                                                                  | 18 PASS                                             |
+| 定向 Integration Vitest                                                          | 4 files / 28 PASS                                   |
+| Integration 全套                                                                 | 167 files / 1120 PASS；10 files / 20 SKIPPED        |
+| Integration tsc、切片 ESLint/Prettier、check-work-items、3 工单 JSON 自哈希      | PASS                                                |
+| check-handoffs                                                                   | FAIL；基点 ACI-0226 Task handoff 缺失，非本候选新增 |
+| 独立文件所有权探针                                                               | FAIL；自定义完整伪产物被覆盖、删除                  |
 
 本机无 `psql`/`docker`，未执行真 PostgreSQL 0048 主键、事务回滚/并发/tenant-clinic 隔离及审计持久化；未运行全量 `pnpm verify`（ACI-0226 handoff 基点失败）。未 live NMPA/NEDL、clone、794 官方行、WP-2.2/2.3、L4、临床审核、浏览器 E2E、部署。知识参考 DRAFT/STAGED 不是患者病历或 ERP 库存；fake/静态 PASS 不能升格为真实集成/生产验收。
 

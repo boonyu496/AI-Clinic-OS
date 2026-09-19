@@ -37,7 +37,9 @@ export function KnowledgeSourcesPanel() {
       {abstention ? (
         <p role="status">{abstention}</p>
       ) : (
-        <p>下列来源已登记出处。官方指南、经典和诊所内部材料分开展示，不是患者病历。</p>
+        <p>
+          下列来源已登记出处。官方指南、经典和诊所内部材料分开展示，不是患者病历。
+        </p>
       )}
       {view?.sources?.map((source) => (
         <details className="visit-tech-details" key={source.id}>

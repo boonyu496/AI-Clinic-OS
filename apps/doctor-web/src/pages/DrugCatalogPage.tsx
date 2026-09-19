@@ -235,285 +235,294 @@ export function DrugCatalogPage() {
 
       {section === "catalog" ? (
         <>
-      <form
-        aria-label="药品搜索"
-        className="drug-search"
-        onSubmit={(event) => void submitSearch(event)}
-      >
-        <label className="drug-search__field">
-          药品名称、通用名或别名
-          <input
-            aria-autocomplete="list"
-            aria-controls={listboxId}
-            aria-expanded={suggestOpen}
-            autoComplete="off"
-            name="drug-search"
-            onChange={(event) => setQuery(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Escape") {
-                setSuggestOpen(false);
-              }
+          <form
+            aria-label="药品搜索"
+            className="drug-search"
+            onSubmit={(event) => void submitSearch(event)}
+          >
+            <label className="drug-search__field">
+              药品名称、通用名或别名
+              <input
+                aria-autocomplete="list"
+                aria-controls={listboxId}
+                aria-expanded={suggestOpen}
+                autoComplete="off"
+                name="drug-search"
+                onChange={(event) => setQuery(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") {
+                    setSuggestOpen(false);
+                  }
+                }}
+                placeholder="例如：阿莫西林或拼音 amxl"
+                role="combobox"
+                type="search"
+                value={query}
+              />
+              {suggestOpen && suggestions.length > 0 ? (
+                <ul
+                  className="drug-search__suggestions"
+                  id={listboxId}
+                  role="listbox"
+                >
+                  {suggestions.map((drug) => (
+                    <li key={drug.id} role="presentation">
+                      <button
+                        className="drug-search__suggestion"
+                        onClick={() => pickSuggestion(drug)}
+                        role="option"
+                        type="button"
+                      >
+                        <strong>
+                          {drug.name}
+                          {drug.genericName ? ` / ${drug.genericName}` : ""}
+                        </strong>
+                        <span>
+                          {drug.specification ?? "规格未记录"} ·{" "}
+                          {drug.dosageForm ?? "剂型未记录"} ·{" "}
+                          {drug.brandName ?? "无商品名"}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </label>
+            <Button
+              disabled={state === "loading"}
+              type="submit"
+              variant="primary"
+            >
+              {state === "loading" ? "正在查询…" : "搜索药品"}
+            </Button>
+          </form>
+
+          <form
+            aria-label="HID 扫码"
+            className="drug-search"
+            onSubmit={(event) => {
+              event.preventDefault();
+              setScanMessage(undefined);
+              void scanBarcode(scanInput, "DRUG_LOOKUP")
+                .then((scan) => {
+                  if (scan.outcome === "MATCHED" && scan.candidates[0]) {
+                    setScanMessage(
+                      `扫码命中候选 ${scan.candidates[0].displayName}。不会自动发药或收费。`,
+                    );
+                    void selectDrug(scan.candidates[0].drugId);
+                    return;
+                  }
+                  if (scan.outcome === "AMBIGUOUS") {
+                    setScanMessage(
+                      "条码对应多条目录，请人工选择。不会自动发药。",
+                    );
+                    return;
+                  }
+                  setScanMessage("未识别该条码，可以重新扫描。");
+                })
+                .catch((requestError) => {
+                  setScanMessage(errorMessage(requestError));
+                });
             }}
-            placeholder="例如：阿莫西林或拼音 amxl"
-            role="combobox"
-            type="search"
-            value={query}
-          />
-          {suggestOpen && suggestions.length > 0 ? (
-            <ul
-              className="drug-search__suggestions"
-              id={listboxId}
-              role="listbox"
-            >
-              {suggestions.map((drug) => (
-                <li key={drug.id} role="presentation">
-                  <button
-                    className="drug-search__suggestion"
-                    onClick={() => pickSuggestion(drug)}
-                    role="option"
-                    type="button"
-                  >
-                    <strong>
-                      {drug.name}
-                      {drug.genericName ? ` / ${drug.genericName}` : ""}
-                    </strong>
-                    <span>
-                      {drug.specification ?? "规格未记录"} ·{" "}
-                      {drug.dosageForm ?? "剂型未记录"} ·{" "}
-                      {drug.brandName ?? "无商品名"}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </label>
-        <Button disabled={state === "loading"} type="submit" variant="primary">
-          {state === "loading" ? "正在查询…" : "搜索药品"}
-        </Button>
-      </form>
+          >
+            <label>
+              HID 扫码枪输入
+              <input
+                autoComplete="off"
+                name="barcode-scan"
+                onChange={(event) => setScanInput(event.target.value)}
+                placeholder="将扫码枪对准后回车"
+                value={scanInput}
+              />
+            </label>
+            <Button type="submit">查找条码</Button>
+          </form>
+          {scanMessage && <p role="status">{scanMessage}</p>}
 
-      <form
-        aria-label="HID 扫码"
-        className="drug-search"
-        onSubmit={(event) => {
-          event.preventDefault();
-          setScanMessage(undefined);
-          void scanBarcode(scanInput, "DRUG_LOOKUP")
-            .then((scan) => {
-              if (scan.outcome === "MATCHED" && scan.candidates[0]) {
-                setScanMessage(
-                  `扫码命中候选 ${scan.candidates[0].displayName}。不会自动发药或收费。`,
-                );
-                void selectDrug(scan.candidates[0].drugId);
-                return;
-              }
-              if (scan.outcome === "AMBIGUOUS") {
-                setScanMessage("条码对应多条目录，请人工选择。不会自动发药。");
-                return;
-              }
-              setScanMessage("未识别该条码，可以重新扫描。");
-            })
-            .catch((requestError) => {
-              setScanMessage(errorMessage(requestError));
-            });
-        }}
-      >
-        <label>
-          HID 扫码枪输入
-          <input
-            autoComplete="off"
-            name="barcode-scan"
-            onChange={(event) => setScanInput(event.target.value)}
-            placeholder="将扫码枪对准后回车"
-            value={scanInput}
-          />
-        </label>
-        <Button type="submit">查找条码</Button>
-      </form>
-      {scanMessage && <p role="status">{scanMessage}</p>}
-
-      {error && (
-        <section className="drug-catalog-error" role="alert">
-          <strong>药品目录暂不可用</strong>
-          <span>{error}</span>
-        </section>
-      )}
-
-      <section className="drug-catalog-layout">
-        <Card className="drug-catalog-list-card" title="药品列表">
-          {state === "loading" && (
-            <div className="drug-catalog-loading" role="status">
-              正在加载药品目录…
-            </div>
-          )}
-          {state === "ready" && drugs.length === 0 && (
-            <div className="empty-state empty-state--compact">
-              <span aria-hidden="true" className="empty-check">
-                ·
-              </span>
-              <strong>
-                {query.trim() ? "未找到匹配药品" : "尚未建立药品目录"}
-              </strong>
-              <p>
-                {query.trim()
-                  ? "请调整关键词后重试。"
-                  : "当前诊所尚无可读取的本地药品目录数据。"}
-              </p>
-            </div>
-          )}
-          {state === "ready" && drugs.length > 0 && (
-            <ul className="drug-catalog-list">
-              {drugs.map((drug) => (
-                <li key={drug.id}>
-                  <div>
-                    <strong>{drug.name}</strong>
-                    <span>
-                      {drug.specification ?? "规格未记录"} ·{" "}
-                      {drug.dosageForm ?? "剂型未记录"}
-                    </span>
-                    <span>
-                      来源：
-                      {drug.sourceSystem === "LOCAL_MVP"
-                        ? "本地 MVP 目录"
-                        : drug.sourceSystem}{" "}
-                      · 更新于：{formatDateTime(drug.updatedAt)}
-                    </span>
-                  </div>
-                  <div className="drug-catalog-list__actions">
-                    <StatusBadge tone={drugStatusTone(drug.status)}>
-                      {drugStatusLabel(drug.status)}
-                    </StatusBadge>
-                    <Button
-                      onClick={() => void selectDrug(drug.id)}
-                      variant="quiet"
-                    >
-                      查看详情
-                    </Button>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Card>
-
-        <Card className="drug-catalog-detail-card" title="药品详情">
-          {detailState === "loading" && (
-            <div className="drug-catalog-loading" role="status">
-              正在加载药品详情…
-            </div>
-          )}
-          {detailState === "error" && (
-            <div className="drug-catalog-error" role="alert">
-              <strong>无法读取药品详情</strong>
-              <span>{detailError}</span>
-            </div>
-          )}
-          {detailState === "idle" && !selectedDrug && (
-            <div className="empty-state empty-state--compact">
-              <span aria-hidden="true" className="empty-icon">
-                ·
-              </span>
-              <strong>选择一个药品查看详情</strong>
-              <p>详情仅展示目录信息，不包含库存、处方、发药或临床推荐。</p>
-            </div>
-          )}
-          {detailState === "idle" && selectedDrug && (
-            <section
-              aria-label={`${selectedDrug.name}详情`}
-              className="drug-catalog-detail"
-            >
-              <div className="drug-catalog-detail__title">
-                <div>
-                  <h3>{selectedDrug.name}</h3>
-                  <p>{selectedDrug.genericName ?? "通用名未记录"}</p>
-                </div>
-                <StatusBadge tone={drugStatusTone(selectedDrug.status)}>
-                  状态：{drugStatusLabel(selectedDrug.status)}
-                </StatusBadge>
-              </div>
-              <dl>
-                <div>
-                  <dt>规格</dt>
-                  <dd>{selectedDrug.specification ?? "未记录"}</dd>
-                </div>
-                <div>
-                  <dt>剂型</dt>
-                  <dd>{selectedDrug.dosageForm ?? "未记录"}</dd>
-                </div>
-                <div>
-                  <dt>分类</dt>
-                  <dd>{selectedDrug.category ?? "未分类"}</dd>
-                </div>
-                <div>
-                  <dt>基础库存单位</dt>
-                  <dd>{selectedDrug.baseStockUnit}</dd>
-                </div>
-                <div>
-                  <dt>来源</dt>
-                  <dd>
-                    {selectedDrug.sourceSystem === "LOCAL_MVP"
-                      ? "本地 MVP 目录"
-                      : selectedDrug.sourceSystem}
-                  </dd>
-                </div>
-                <div>
-                  <dt>更新时间</dt>
-                  <dd>{formatDateTime(selectedDrug.updatedAt)}</dd>
-                </div>
-              </dl>
-              <section
-                aria-label="库存状态（信息参考）"
-                className="drug-catalog-inventory-status"
-              >
-                <h4>库存状态（信息参考）</h4>
-                {inventoryState === "loading" && (
-                  <div className="drug-catalog-loading" role="status">
-                    正在读取库存状态…
-                  </div>
-                )}
-                {inventoryState === "error" && (
-                  <div className="drug-catalog-error" role="alert">
-                    <strong>库存状态暂不可用</strong>
-                    <span>{inventoryError}</span>
-                  </div>
-                )}
-                {inventoryState === "ready" && inventoryStatus && (
-                  <>
-                    <StatusBadge
-                      tone={inventoryStatusTone(inventoryStatus.status)}
-                    >
-                      {inventoryStatusLabel(inventoryStatus.status)}
-                    </StatusBadge>
-                    <dl>
-                      <div>
-                        <dt>状态来源</dt>
-                        <dd>
-                          {inventoryStatus.source?.label ?? "未接入库存来源"}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt>源数据更新时间</dt>
-                        <dd>
-                          {inventoryStatus.sourceUpdatedAt
-                            ? formatDateTime(inventoryStatus.sourceUpdatedAt)
-                            : "无源数据"}
-                        </dd>
-                      </div>
-                    </dl>
-                  </>
-                )}
-                <p className="drug-catalog-detail__notice">
-                  库存状态仅说明是否存在可读的运营状态信息，不构成临床建议、患者适用性判断、处方依据、发药确认、库存预留或实时库存承诺。请按独立的临床与发药流程完成确认。
-                </p>
-              </section>
-              <p className="drug-catalog-detail__notice">
-                目录状态仅供药品识别，不构成患者适用性、处方、发药或库存可用性判断。
-              </p>
+          {error && (
+            <section className="drug-catalog-error" role="alert">
+              <strong>药品目录暂不可用</strong>
+              <span>{error}</span>
             </section>
           )}
-        </Card>
-      </section>
+
+          <section className="drug-catalog-layout">
+            <Card className="drug-catalog-list-card" title="药品列表">
+              {state === "loading" && (
+                <div className="drug-catalog-loading" role="status">
+                  正在加载药品目录…
+                </div>
+              )}
+              {state === "ready" && drugs.length === 0 && (
+                <div className="empty-state empty-state--compact">
+                  <span aria-hidden="true" className="empty-check">
+                    ·
+                  </span>
+                  <strong>
+                    {query.trim() ? "未找到匹配药品" : "尚未建立药品目录"}
+                  </strong>
+                  <p>
+                    {query.trim()
+                      ? "请调整关键词后重试。"
+                      : "当前诊所尚无可读取的本地药品目录数据。"}
+                  </p>
+                </div>
+              )}
+              {state === "ready" && drugs.length > 0 && (
+                <ul className="drug-catalog-list">
+                  {drugs.map((drug) => (
+                    <li key={drug.id}>
+                      <div>
+                        <strong>{drug.name}</strong>
+                        <span>
+                          {drug.specification ?? "规格未记录"} ·{" "}
+                          {drug.dosageForm ?? "剂型未记录"}
+                        </span>
+                        <span>
+                          来源：
+                          {drug.sourceSystem === "LOCAL_MVP"
+                            ? "本地 MVP 目录"
+                            : drug.sourceSystem}{" "}
+                          · 更新于：{formatDateTime(drug.updatedAt)}
+                        </span>
+                      </div>
+                      <div className="drug-catalog-list__actions">
+                        <StatusBadge tone={drugStatusTone(drug.status)}>
+                          {drugStatusLabel(drug.status)}
+                        </StatusBadge>
+                        <Button
+                          onClick={() => void selectDrug(drug.id)}
+                          variant="quiet"
+                        >
+                          查看详情
+                        </Button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Card>
+
+            <Card className="drug-catalog-detail-card" title="药品详情">
+              {detailState === "loading" && (
+                <div className="drug-catalog-loading" role="status">
+                  正在加载药品详情…
+                </div>
+              )}
+              {detailState === "error" && (
+                <div className="drug-catalog-error" role="alert">
+                  <strong>无法读取药品详情</strong>
+                  <span>{detailError}</span>
+                </div>
+              )}
+              {detailState === "idle" && !selectedDrug && (
+                <div className="empty-state empty-state--compact">
+                  <span aria-hidden="true" className="empty-icon">
+                    ·
+                  </span>
+                  <strong>选择一个药品查看详情</strong>
+                  <p>详情仅展示目录信息，不包含库存、处方、发药或临床推荐。</p>
+                </div>
+              )}
+              {detailState === "idle" && selectedDrug && (
+                <section
+                  aria-label={`${selectedDrug.name}详情`}
+                  className="drug-catalog-detail"
+                >
+                  <div className="drug-catalog-detail__title">
+                    <div>
+                      <h3>{selectedDrug.name}</h3>
+                      <p>{selectedDrug.genericName ?? "通用名未记录"}</p>
+                    </div>
+                    <StatusBadge tone={drugStatusTone(selectedDrug.status)}>
+                      状态：{drugStatusLabel(selectedDrug.status)}
+                    </StatusBadge>
+                  </div>
+                  <dl>
+                    <div>
+                      <dt>规格</dt>
+                      <dd>{selectedDrug.specification ?? "未记录"}</dd>
+                    </div>
+                    <div>
+                      <dt>剂型</dt>
+                      <dd>{selectedDrug.dosageForm ?? "未记录"}</dd>
+                    </div>
+                    <div>
+                      <dt>分类</dt>
+                      <dd>{selectedDrug.category ?? "未分类"}</dd>
+                    </div>
+                    <div>
+                      <dt>基础库存单位</dt>
+                      <dd>{selectedDrug.baseStockUnit}</dd>
+                    </div>
+                    <div>
+                      <dt>来源</dt>
+                      <dd>
+                        {selectedDrug.sourceSystem === "LOCAL_MVP"
+                          ? "本地 MVP 目录"
+                          : selectedDrug.sourceSystem}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>更新时间</dt>
+                      <dd>{formatDateTime(selectedDrug.updatedAt)}</dd>
+                    </div>
+                  </dl>
+                  <section
+                    aria-label="库存状态（信息参考）"
+                    className="drug-catalog-inventory-status"
+                  >
+                    <h4>库存状态（信息参考）</h4>
+                    {inventoryState === "loading" && (
+                      <div className="drug-catalog-loading" role="status">
+                        正在读取库存状态…
+                      </div>
+                    )}
+                    {inventoryState === "error" && (
+                      <div className="drug-catalog-error" role="alert">
+                        <strong>库存状态暂不可用</strong>
+                        <span>{inventoryError}</span>
+                      </div>
+                    )}
+                    {inventoryState === "ready" && inventoryStatus && (
+                      <>
+                        <StatusBadge
+                          tone={inventoryStatusTone(inventoryStatus.status)}
+                        >
+                          {inventoryStatusLabel(inventoryStatus.status)}
+                        </StatusBadge>
+                        <dl>
+                          <div>
+                            <dt>状态来源</dt>
+                            <dd>
+                              {inventoryStatus.source?.label ??
+                                "未接入库存来源"}
+                            </dd>
+                          </div>
+                          <div>
+                            <dt>源数据更新时间</dt>
+                            <dd>
+                              {inventoryStatus.sourceUpdatedAt
+                                ? formatDateTime(
+                                    inventoryStatus.sourceUpdatedAt,
+                                  )
+                                : "无源数据"}
+                            </dd>
+                          </div>
+                        </dl>
+                      </>
+                    )}
+                    <p className="drug-catalog-detail__notice">
+                      库存状态仅说明是否存在可读的运营状态信息，不构成临床建议、患者适用性判断、处方依据、发药确认、库存预留或实时库存承诺。请按独立的临床与发药流程完成确认。
+                    </p>
+                  </section>
+                  <p className="drug-catalog-detail__notice">
+                    目录状态仅供药品识别，不构成患者适用性、处方、发药或库存可用性判断。
+                  </p>
+                </section>
+              )}
+            </Card>
+          </section>
         </>
       ) : null}
     </section>

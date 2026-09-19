@@ -8,13 +8,13 @@
 
 ## VR-023701 返修核对
 
-| 项 | 要求 | 再审结果 |
-| --- | --- | --- |
-| P0-1 | 冻结 exact SHA | PASS。`HEAD=b5546d65`，父 `c09a91e`。代码 14 路径 + 治理 10 路径与 AgentOutput `changed_paths` 合计 24 项一致。`git diff --check` 两段提交均为空（PASS）。 |
-| P1-1 | 无编码活动用药不得 CONFIRMED 空清单 | PASS。`isUncodedActiveMedicationFact` + 快照 `NOT_ESTABLISHED`；`applySafetyFactSnapshot` 对重复治疗与相互作用双重 `ABSTAIN`。独立探针：空 `drugCode` 与仅 `Medication/…` 引用均不得视为无在用药。 |
-| P1-2 | `status=active` 与截断失败关闭 | PASS。查询含 `status: "active"`；`length >= 100` 抛 `502 CLINICAL_RECORD_PAGE_OVERFLOW`。独立探针复现精确错误码。 |
-| P1-3 | 相互作用合同测试 | PASS。`/evaluate` 在 `clinic.p0.core` 下 `WARFARIN`×`IBUPROFEN` → `INTERACTION_MATCH`，签方 409 `SAFETY_BLOCKED_NO_OVERRIDE`；L4 generate `l4Overall=BLOCKED` 且 apply 409 `MEDICATION_CANDIDATE_BLOCKED`。 |
-| P2-4 | Prettier、空白符、合同 | PASS。改动 TS/MD Prettier PASS；`docs/05`、`07`、`16` 已写当前用药失败关闭契约。 |
+| 项   | 要求                                | 再审结果                                                                                                                                                                                                    |
+| ---- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P0-1 | 冻结 exact SHA                      | PASS。`HEAD=b5546d65`，父 `c09a91e`。代码 14 路径 + 治理 10 路径与 AgentOutput `changed_paths` 合计 24 项一致。`git diff --check` 两段提交均为空（PASS）。                                                  |
+| P1-1 | 无编码活动用药不得 CONFIRMED 空清单 | PASS。`isUncodedActiveMedicationFact` + 快照 `NOT_ESTABLISHED`；`applySafetyFactSnapshot` 对重复治疗与相互作用双重 `ABSTAIN`。独立探针：空 `drugCode` 与仅 `Medication/…` 引用均不得视为无在用药。          |
+| P1-2 | `status=active` 与截断失败关闭      | PASS。查询含 `status: "active"`；`length >= 100` 抛 `502 CLINICAL_RECORD_PAGE_OVERFLOW`。独立探针复现精确错误码。                                                                                           |
+| P1-3 | 相互作用合同测试                    | PASS。`/evaluate` 在 `clinic.p0.core` 下 `WARFARIN`×`IBUPROFEN` → `INTERACTION_MATCH`，签方 409 `SAFETY_BLOCKED_NO_OVERRIDE`；L4 generate `l4Overall=BLOCKED` 且 apply 409 `MEDICATION_CANDIDATE_BLOCKED`。 |
+| P2-4 | Prettier、空白符、合同              | PASS。改动 TS/MD Prettier PASS；`docs/05`、`07`、`16` 已写当前用药失败关闭契约。                                                                                                                            |
 
 ## 已验证正向边界
 

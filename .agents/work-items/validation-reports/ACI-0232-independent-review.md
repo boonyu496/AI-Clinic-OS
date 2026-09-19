@@ -44,6 +44,7 @@
 ## 3. 独立对抗性探针实测结果
 
 在隔离环境中编写并执行了 6 项对抗性探针（探针已清理，工作树保持 clean）：
+
 1. **PROBE 1: DOCTOR 无 PHYSICIAN 执业资质调用 L4 接口** -> 403 阻断 PASS；
 2. **PROBE 2: 工作台患者与接诊患者 ID 不匹配** -> 409 `MEDICATION_CANDIDATE_PATIENT_SCOPE_MISMATCH` 阻断 PASS；
 3. **PROBE 3: 存在其他接诊诊断但本接诊无确认诊断** -> 200 结构化弃答 `NO_CONFIRMED_DIAGNOSIS` PASS；
@@ -76,6 +77,7 @@
 ## 5. 未验证事项与非生产声明 (NON-CLAIMS)
 
 本候选属于 ADR-035 接受的**软件切片**，严禁宣称 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`：
+
 1. 真实物理 PostgreSQL 生产数据库迁移与物理并发测试未运行（当前使用内存仓储适配器）；
 2. 真实外部大模型 API 端点联调未运行（保持合成提出器）；
 3. 多端浏览器物理走查与真实网络 E2E 未运行；

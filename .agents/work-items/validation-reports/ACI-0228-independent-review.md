@@ -15,15 +15,15 @@
 
 ## 本次实跑与边界
 
-| 检查 | 实际结果 |
-| --- | --- |
-| detached SHA / parent 差异空白 / offline frozen install | PASS；267 cached packages，0 download，`git diff --check` PASS |
-| 定向 Integration Vitest（western/domain、repository、scope） | 3 files / 7 tests PASS；仅内存/SQL mock/纯函数 |
-| Integration 全套 Vitest | 165 files / 1096 tests PASS；10 files / 20 tests SKIPPED |
-| Integration `tsc --noEmit`、本切片 TS ESLint、目标文件 Prettier | PASS |
-| Python ingestion scaffold | 6 tests PASS；均不写 PostgreSQL |
-| `check-work-items` / `check-handoffs` | PASS / FAIL；后者仅报告基点 ACI-0226 缺 Task handoff |
-| 自定义歧义/饮片内存探针 | 复现 `TCM_HERB` 和同名覆盖，C3 FAIL |
+| 检查                                                            | 实际结果                                                       |
+| --------------------------------------------------------------- | -------------------------------------------------------------- |
+| detached SHA / parent 差异空白 / offline frozen install         | PASS；267 cached packages，0 download，`git diff --check` PASS |
+| 定向 Integration Vitest（western/domain、repository、scope）    | 3 files / 7 tests PASS；仅内存/SQL mock/纯函数                 |
+| Integration 全套 Vitest                                         | 165 files / 1096 tests PASS；10 files / 20 tests SKIPPED       |
+| Integration `tsc --noEmit`、本切片 TS ESLint、目标文件 Prettier | PASS                                                           |
+| Python ingestion scaffold                                       | 6 tests PASS；均不写 PostgreSQL                                |
+| `check-work-items` / `check-handoffs`                           | PASS / FAIL；后者仅报告基点 ACI-0226 缺 Task handoff           |
+| 自定义歧义/饮片内存探针                                         | 复现 `TCM_HERB` 和同名覆盖，C3 FAIL                            |
 
 未运行真 PostgreSQL 0048 迁移/事务/回滚/跨诊所实测；前序 ACI-0227 也因环境缺真库证据而 BLOCKED。未跑全量 `pnpm verify`（已知 ACI-0226 交接门禁先阻断）；未触碰 live NMPA、NEDL PDF、GitHub、真实患者、Medplum/ERPNext、浏览器或部署。静态和 mock 绿灯不是 INTEGRATION-VERIFIED/E2E/生产许可。数据所有权仍是知识参考层，医生确认、租户隔离、审计与生产 `clinic.p0.core` v1 不得松动。
 

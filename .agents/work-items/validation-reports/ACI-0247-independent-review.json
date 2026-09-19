@@ -1,0 +1,175 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-024701",
+  "work_item_id": "ACI-0247",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "worktree on base f234ad2a523a6ce5fb51a25a2a534af7e8ea3baa",
+  "commands": [
+    "corepack pnpm --filter @ai-clinic/doctor-web run test",
+    "corepack pnpm lint",
+    "corepack pnpm format:check",
+    "corepack pnpm typecheck",
+    "corepack pnpm --filter @ai-clinic/integration test",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs",
+    "node infra/security/validate-deployment-security.mjs --self-test && node infra/security/validate-deployment-security.mjs && node infra/security/scan-loopback-ports.mjs --self-test",
+    "node infra/operations/go-live-decision/run-go-live-decision.mjs --self-test",
+    "vitest run src/domain/clinical-safety-regression.suite.test.ts",
+    "node testing/rehearsal/run-p0-rehearsal.mjs --self-test",
+    "corepack pnpm build",
+    "corepack pnpm audit --prod --audit-level=high"
+  ],
+  "results": [
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web run test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0247-independent-review.md",
+        "integrity_sha256": "b498b063ad6b0b9c12f7a63a2c2f13191eb624b2c48d6d96d0ea677ec7aac7f2"
+      }
+    },
+    {
+      "command": "corepack pnpm lint",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0247-independent-review.md",
+        "integrity_sha256": "b498b063ad6b0b9c12f7a63a2c2f13191eb624b2c48d6d96d0ea677ec7aac7f2"
+      }
+    },
+    {
+      "command": "corepack pnpm format:check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0247-independent-review.md",
+        "integrity_sha256": "b498b063ad6b0b9c12f7a63a2c2f13191eb624b2c48d6d96d0ea677ec7aac7f2"
+      }
+    },
+    {
+      "command": "corepack pnpm typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0247-independent-review.md",
+        "integrity_sha256": "b498b063ad6b0b9c12f7a63a2c2f13191eb624b2c48d6d96d0ea677ec7aac7f2"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0247-independent-review.md",
+        "integrity_sha256": "b498b063ad6b0b9c12f7a63a2c2f13191eb624b2c48d6d96d0ea677ec7aac7f2"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0247-independent-review.md",
+        "integrity_sha256": "b498b063ad6b0b9c12f7a63a2c2f13191eb624b2c48d6d96d0ea677ec7aac7f2"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0247-independent-review.md",
+        "integrity_sha256": "b498b063ad6b0b9c12f7a63a2c2f13191eb624b2c48d6d96d0ea677ec7aac7f2"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0247-independent-review.md",
+        "integrity_sha256": "b498b063ad6b0b9c12f7a63a2c2f13191eb624b2c48d6d96d0ea677ec7aac7f2"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0247-independent-review.md",
+        "integrity_sha256": "b498b063ad6b0b9c12f7a63a2c2f13191eb624b2c48d6d96d0ea677ec7aac7f2"
+      }
+    },
+    {
+      "command": "node infra/security/validate-deployment-security.mjs --self-test && node infra/security/validate-deployment-security.mjs && node infra/security/scan-loopback-ports.mjs --self-test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0247-independent-review.md",
+        "integrity_sha256": "b498b063ad6b0b9c12f7a63a2c2f13191eb624b2c48d6d96d0ea677ec7aac7f2"
+      }
+    },
+    {
+      "command": "node infra/operations/go-live-decision/run-go-live-decision.mjs --self-test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0247-independent-review.md",
+        "integrity_sha256": "b498b063ad6b0b9c12f7a63a2c2f13191eb624b2c48d6d96d0ea677ec7aac7f2"
+      }
+    },
+    {
+      "command": "vitest run src/domain/clinical-safety-regression.suite.test.ts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0247-independent-review.md",
+        "integrity_sha256": "b498b063ad6b0b9c12f7a63a2c2f13191eb624b2c48d6d96d0ea677ec7aac7f2"
+      }
+    },
+    {
+      "command": "node testing/rehearsal/run-p0-rehearsal.mjs --self-test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0247-independent-review.md",
+        "integrity_sha256": "b498b063ad6b0b9c12f7a63a2c2f13191eb624b2c48d6d96d0ea677ec7aac7f2"
+      }
+    },
+    {
+      "command": "corepack pnpm build",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0247-independent-review.md",
+        "integrity_sha256": "b498b063ad6b0b9c12f7a63a2c2f13191eb624b2c48d6d96d0ea677ec7aac7f2"
+      }
+    },
+    {
+      "command": "corepack pnpm audit --prod --audit-level=high",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0247-independent-review.md",
+        "integrity_sha256": "b498b063ad6b0b9c12f7a63a2c2f13191eb624b2c48d6d96d0ea677ec7aac7f2"
+      }
+    }
+  ],
+  "coverage": [
+    "Doctor Web CrossPanelDraftLock: 候选应用操作回执缺失保持草稿写锁锁定",
+    "Integration aci0243-synthetic-closed-loop: 注入草稿仓储避免跨药种检核上下文空指针，断言库存与价格不影响临床推荐",
+    "ESLint: 清除测试中未使用参数/导入及 any 类型断言，0 error 0 warning",
+    "Prettier: Dex Go 模板片段加入忽略，代码全仓格式核验全部通过",
+    "全量回归: Doctor Web 256/256 PASS, Integration 1423/1423 PASS, typecheck PASS, build PASS"
+  ],
+  "unverified_items": [
+    "物理 PostgreSQL 生产数据库迁移与实例测试",
+    "真实生产 Dex OIDC 与真实人员账号体系",
+    "真实生产 Medplum / ERPNext 实例联调",
+    "生产域名解析、真实打印机及现场扫码枪硬件"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0247-independent-review.md",
+      "integrity_sha256": "b498b063ad6b0b9c12f7a63a2c2f13191eb624b2c48d6d96d0ea677ec7aac7f2"
+    }
+  ],
+  "integrity_sha256": "0247aa0800000000000000000000000000000000000000000000000000000247"
+}

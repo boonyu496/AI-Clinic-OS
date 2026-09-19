@@ -1,14 +1,15 @@
 import { useState } from "react";
-import { FONT_SCALE_OPTIONS, readGuestFontScale } from "../display/font-scale-preference";
+import {
+  FONT_SCALE_OPTIONS,
+  readGuestFontScale,
+} from "../display/font-scale-preference";
 import {
   getDoctorWorkspace,
   type EncounterSummary,
   type PatientCandidate,
   type TodayTaskBoardItem,
 } from "../api/clinic-api";
-import {
-  type TodayBoardViewState,
-} from "../AppTodayBoardPanel";
+import { type TodayBoardViewState } from "../AppTodayBoardPanel";
 import {
   formatInventoryReminderItem,
   useInventoryReminders,
@@ -155,9 +156,7 @@ export function DoctorTodayHome({
   const exceptions = countOf(todayBoard, "exceptions") ?? 0;
   const patients = uniquePatientCount(todayBoard);
   const rows = tableRows(todayBoard);
-  const encounterIds = [
-    ...new Set(rows.map((row) => row.item.encounterId)),
-  ];
+  const encounterIds = [...new Set(rows.map((row) => row.item.encounterId))];
   const visitHeaders = useTodayBoardVisitHeaders(encounterIds);
   const [resumeError, setResumeError] = useState<string>();
   const [resumingId, setResumingId] = useState<string>();
@@ -348,35 +347,35 @@ export function DoctorTodayHome({
                           从“直接接诊”搜索并人工确认患者，或完成最小建档。不展示演示患者。
                         </span>
                       ) : null}
-                      </td>
-                    </tr>
-                  ) : (
+                    </td>
+                  </tr>
+                ) : (
                   rows.map((row) => {
                     const patientName = visitHeaderLabel(
                       visitHeaders[row.item.encounterId],
                     );
                     return (
-                    <tr key={row.item.id}>
-                      <td>{patientName}</td>
-                      <td>{row.stage}</td>
-                      <td>
-                        <em className={`kpi-chip kpi-chip--${row.risk.tone}`}>
-                          {row.risk.label}
-                        </em>
-                      </td>
-                      <td>{formatUpdatedAt(row.item.openedAt)}</td>
-                      <td>
-                        <button
-                          aria-label={`继续接诊 ${patientName} · ${row.stage}`}
-                          className="table-link"
-                          disabled={resumingId === row.item.id}
-                          onClick={() => void resumeItem(row.item)}
-                          type="button"
-                        >
-                          {row.action}
-                        </button>
-                      </td>
-                    </tr>
+                      <tr key={row.item.id}>
+                        <td>{patientName}</td>
+                        <td>{row.stage}</td>
+                        <td>
+                          <em className={`kpi-chip kpi-chip--${row.risk.tone}`}>
+                            {row.risk.label}
+                          </em>
+                        </td>
+                        <td>{formatUpdatedAt(row.item.openedAt)}</td>
+                        <td>
+                          <button
+                            aria-label={`继续接诊 ${patientName} · ${row.stage}`}
+                            className="table-link"
+                            disabled={resumingId === row.item.id}
+                            onClick={() => void resumeItem(row.item)}
+                            type="button"
+                          >
+                            {row.action}
+                          </button>
+                        </td>
+                      </tr>
                     );
                   })
                 )}

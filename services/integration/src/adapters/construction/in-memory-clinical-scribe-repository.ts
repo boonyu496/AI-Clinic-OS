@@ -70,7 +70,10 @@ function currentSessionRank(session: ClinicalScribeSession): number {
 
 function scopedSessions(
   sessions: Iterable<ClinicalScribeSession>,
-  input: { context?: { tenantId: string; clinicId: string }; encounterId: string },
+  input: {
+    context?: { tenantId: string; clinicId: string };
+    encounterId: string;
+  },
 ): ClinicalScribeSession[] {
   return [...sessions].filter(
     (session) => scopeKey(session) === scopeKey(input),
@@ -101,8 +104,8 @@ export class InMemoryClinicalScribeRepository implements ClinicalScribeRepositor
       const replay = this.sessions.get(replayId);
       if (replay) return { session: clone(replay), replayed: true };
     }
-    const existing = scopedSessions(this.sessions.values(), input).find((session) =>
-      isOpenRecordingSession(session.status),
+    const existing = scopedSessions(this.sessions.values(), input).find(
+      (session) => isOpenRecordingSession(session.status),
     );
     if (existing) {
       throw new AppError(

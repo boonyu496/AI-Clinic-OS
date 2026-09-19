@@ -55,14 +55,12 @@ function principal(): AuthenticatedPrincipal {
 
 function gateway(): ClinicalGateway {
   return {
-    getEncounter: vi
-      .fn()
-      .mockResolvedValue({
-        id: "encounter-1",
-        patientId: "patient-1",
-        status: "in-progress",
-        startedAt: "2026-09-16T00:00:00.000Z",
-      }),
+    getEncounter: vi.fn().mockResolvedValue({
+      id: "encounter-1",
+      patientId: "patient-1",
+      status: "in-progress",
+      startedAt: "2026-09-16T00:00:00.000Z",
+    }),
   } as unknown as ClinicalGateway;
 }
 

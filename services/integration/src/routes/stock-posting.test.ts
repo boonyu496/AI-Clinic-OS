@@ -512,7 +512,7 @@ describe("stock posting API", () => {
         }),
       } as ClinicProfileReadPort,
       inventoryBatchNow: () => new Date("2026-09-06T16:30:00.000Z"),
-    clinicalDrugErpMappingRepository: seededSynthDrugErpMapping(),
+      clinicalDrugErpMappingRepository: seededSynthDrugErpMapping(),
       principalResolver: {
         resolve: vi.fn().mockResolvedValue(
           doctorPrincipal({
@@ -599,7 +599,7 @@ describe("stock posting API", () => {
         }),
       } as ClinicProfileReadPort,
       inventoryBatchNow: () => new Date("2026-09-06T16:30:00.000Z"),
-    clinicalDrugErpMappingRepository: seededSynthDrugErpMapping(),
+      clinicalDrugErpMappingRepository: seededSynthDrugErpMapping(),
     });
     apps.push(unverified);
     const missing = await unverified.inject({

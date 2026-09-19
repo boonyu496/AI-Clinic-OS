@@ -1,0 +1,20 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "AP-024701",
+  "work_item_id": "ACI-0247",
+  "task_request_id": "TR-0247",
+  "validation_report_id": "VR-024701",
+  "approver_principal": "project_owner@ai-clinic-os",
+  "approval_timestamp": "2026-09-19T23:30:00+08:00",
+  "decision": "ACCEPTED",
+  "recorded_by": "antigravity@host",
+  "authorization_scope": "QUALITY_GATE_REPAIR_AND_DELIVERY_MERGE",
+  "merge_target_branch": "main",
+  "excluded_authorizations": [
+    "PRODUCTION_ENABLEMENT",
+    "REAL_PATIENT_DATA",
+    "REAL_PROVIDER",
+    "PUSH_AND_DEPLOY"
+  ],
+  "notes": "项目所有者在当前会话明确指令「独立复核 ACI-0247，通过就合入」。antigravity@host 独立复核 VR-024701 PASS，代为记录所有者最终验收决定，接受质量门禁修复切片并授权合入 main。生产启用严格保持 WITHHELD，不等于 PRODUCTION-READY。"
+}

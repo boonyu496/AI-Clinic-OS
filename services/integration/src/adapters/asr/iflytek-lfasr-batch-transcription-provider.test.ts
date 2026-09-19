@@ -34,11 +34,13 @@ const orderResult = JSON.stringify({
 
 describe("Iflytek LFASR batch transcription", () => {
   it("signs with HMAC-SHA1 and parses medical lattice segments", () => {
-    const signa = createIflytekLfasrSigna("appid1234", "secret1234", "1700000000");
+    const signa = createIflytekLfasrSigna(
+      "appid1234",
+      "secret1234",
+      "1700000000",
+    );
     expect(signa).toMatch(/^[A-Za-z0-9+/=]+$/);
-    expect(
-      parseIflytekLfasrOrderResult(orderResult, 4_000),
-    ).toEqual([
+    expect(parseIflytekLfasrOrderResult(orderResult, 4_000)).toEqual([
       {
         startMs: 0,
         endMs: 1_500,
@@ -160,9 +162,8 @@ describe("Iflytek LFASR batch transcription", () => {
   });
 
   it("keeps a nested empty-segments code when the lattice has no usable text", async () => {
-    await expect(
-      async () =>
-        parseIflytekLfasrOrderResult(JSON.stringify({ lattice: [] }), 1_000),
+    await expect(async () =>
+      parseIflytekLfasrOrderResult(JSON.stringify({ lattice: [] }), 1_000),
     ).rejects.toMatchObject({
       code: "ASR_INVALID_RESPONSE",
       cause: { code: "empty-segments" },

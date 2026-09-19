@@ -791,6 +791,7 @@ describe("ACI-0243 E1 synthetic clinical closed loop", () => {
   it("does not change candidate conclusions when inventory or price spies are present", async () => {
     const catalog = new InMemoryKnowledgeReferenceCatalogRepository();
     await seedSyntheticApproved(catalog);
+    const drafts = new MemoryPrescriptionDraftRepository();
     const proposer = proposerOf([paraCandidate()]);
     const pricedItem = {
       ...catalogItem(),
@@ -806,6 +807,7 @@ describe("ACI-0243 E1 synthetic clinical closed loop", () => {
     };
     const app = await appWith({
       knowledgeReferenceCatalogRepository: catalog,
+      prescriptionDraftRepository: drafts,
       medicationCandidateProposer: proposer,
       drugCatalogReader: drugCatalogReader(pricedItem),
       inventoryStatusReader: inventory,

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0247-EXEC-20260919",
+  "work_item_id": "ACI-0247",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-19T23:14:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "授权修复当前质量门禁：仅 Doctor Web 1 项失败、Integration 1 项失败、lint 9 个错误和 format/Dex 模板，不改产品功能，不 push、不部署。",
+  "recording_clerk": "cursor@host",
+  "scope": "Fix currently reproduced quality-gate failures only: Doctor Web 1 FAIL, Integration 1 FAIL, lint 9 errors, and format/Dex template. Do not change product behavior. Do not push or deploy.",
+  "authorized_actions": [
+    "Create ACI-0247 controlled work item",
+    "Repair the listed quality-gate failures with the smallest safe change",
+    "Run proportionate local verification bound to this candidate"
+  ],
+  "not_authorized": [
+    "Do not add product features",
+    "Do not weaken fail-closed clinical, inventory isolation, or draft-write lock behavior",
+    "Do not merge, push, deploy, change production DNS, or use real patients",
+    "Do not mark CONTROLLED_PILOT_READY or PRODUCTION-READY"
+  ],
+  "final_acceptance_gate": "MODERATE: implementer self-test then AWAITING_VALIDATION for a non-cursor@host independent review. Owner acceptance, merge, push, and deploy remain separately unauthorized.",
+  "integrity_sha256": "0247aa0100000000000000000000000000000000000000000000000000000247"
+}

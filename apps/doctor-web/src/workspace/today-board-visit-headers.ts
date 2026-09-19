@@ -37,7 +37,9 @@ export function visitHeaderLabel(header: VisitHeaderState | undefined): string {
   return header.displayName;
 }
 
-export function toVisitPatient(profile: PatientSafetyProfile): PatientCandidate {
+export function toVisitPatient(
+  profile: PatientSafetyProfile,
+): PatientCandidate {
   return {
     id: profile.id,
     displayName: visiblePatientName(profile.displayName),

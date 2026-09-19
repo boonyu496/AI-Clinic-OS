@@ -4,10 +4,7 @@
   "work_item_id": "ACI-0219",
   "message_type": "AGENT_OUTPUT",
   "producer": "requirements-governance",
-  "consumer": [
-    "verification-release",
-    "orchestrator"
-  ],
+  "consumer": ["verification-release", "orchestrator"],
   "correlation_id": "0219a219-0219-40219-90219-0219a2190002",
   "causation_id": "0219a219-0219-40219-80219-0219a2190001",
   "risk_level": "MEDIUM",
@@ -63,17 +60,11 @@
       "classification": "NO_PATIENT_DATA"
     }
   ],
-  "contracts_produced": [
-    "FigmaV2CoverageLedger@ACI-0219"
-  ],
+  "contracts_produced": ["FigmaV2CoverageLedger@ACI-0219"],
   "risk_and_fallback": "Do not treat unit PASS as visual PASS. Do not merge, push, or deploy. Independent review required.",
   "handoff": {
-    "next_agents": [
-      "verification-release"
-    ],
-    "acceptance_conditions": [
-      "non-cursor@host review of bound SHA"
-    ],
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": ["non-cursor@host review of bound SHA"],
     "blocked_by": [
       "independent ValidationReport not yet issued",
       "Figma login wall for remaining node properties"

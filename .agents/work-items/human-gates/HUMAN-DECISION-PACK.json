@@ -16,7 +16,7 @@
     "repo://.agents/work-items/human-gates/D02-P0-OPS-MODEL.json",
     "repo://.agents/work-items/human-gates/D04-P0-RULE-PACK-SIGNOFF.json"
   ],
-  "later_h_items": "No remaining D-0x items. Section 13.1/13.2 remain delivery-plan gates. Do not create new D0x-P0-*.md entry files.",
+  "later_h_items": "No remaining D-0x items. G0 go-live track freeze is recorded in this pack as a non-D chapter. Section 13.1/13.2 remain delivery-plan gates. Do not create new D0x-P0-*.md entry files.",
   "decisions": {
     "D-01": "STAFFING_MODEL_FROZEN_DO_NOT_REOPEN",
     "D-02": "OPS_MODEL_FROZEN_DO_NOT_REOPEN_NO_DEPLOYMENT_AUTHORIZATION",
@@ -25,7 +25,21 @@
     "D-05": "EXISTING_SOLO_RULES_FROZEN_DO_NOT_REOPEN_NOT_GO_LIVE",
     "D-06A": "EMPTY_START_NO_HISTORICAL_IMPORT_DO_NOT_REOPEN_NOT_GO_LIVE",
     "D-06B": "DEVICE_AGNOSTIC_NO_MODEL_BINDING_DO_NOT_REOPEN_NOT_GO_LIVE",
-    "D-07": "PILOT_NOT_NOW_RULES_FROZEN_DO_NOT_REOPEN_NOT_GO_LIVE"
+    "D-07": "PILOT_NOT_NOW_RULES_FROZEN_DO_NOT_REOPEN_NOT_GO_LIVE",
+    "G0": "GO_LIVE_TRACK_FROZEN_NO_NEW_FEATURES_NOT_GO_LIVE"
+  },
+  "g0": {
+    "status": "GO_LIVE_TRACK_FROZEN_NO_NEW_FEATURES_NOT_GO_LIVE",
+    "recorded_at": "2026-09-19T23:10:00+08:00",
+    "authorization_source": "direct owner instruction in the current Cursor conversation",
+    "owner_instruction": "我确认停止新增产品功能，只做上线轨道。当前不授权真实患者、生产 DNS、push 或部署。",
+    "real_patients": "FORBIDDEN",
+    "production_dns": "FORBIDDEN",
+    "push": "NOT_AUTHORIZED",
+    "deploy": "NOT_AUTHORIZED",
+    "section_131": "NOT_SIGNED",
+    "section_132": "GO_LIVE_WITHHELD",
+    "human_gate": "repo://.agents/work-items/human-gates/G0-GO-LIVE-TRACK-FREEZE.json"
   },
   "d03": {
     "work_item_id": "ACI-0210",
@@ -111,10 +125,11 @@
     "section_132": "GO_LIVE_WITHHELD"
   },
   "follow_on_ai_rules": [
-    "Read docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md before any D-01, D-02, D-03, D-04, D-05, D-06A, D-06B, D-07, staffing, IdP, backup, DNS, pharmacopoeia, DDI, ASR, LLM, dispense, billing, print, scan, migration or pilot task.",
+    "Read docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md before any D-01, D-02, D-03, D-04, D-05, D-06A, D-06B, D-07, G0, staffing, IdP, backup, DNS, pharmacopoeia, DDI, ASR, LLM, dispense, billing, print, scan, migration, go-live-track or pilot task.",
     "Do not recreate D01-P0-STAFFING-MODEL.md, D02-P0-OPS-MODEL.md, D03-P0-*.md, D04-P0-RULE-PACK-SIGNOFF.md, D05-P0-*.md, D06A-P0-*.md, D06B-P0-*.md or D07-P0-*.md.",
     "Do not invent a go-live date, 5-day observation calendar, hospital pilot office or 24-hour support roster to reopen D-07.",
-    "Do not treat this freeze as section 13.1 sign-off, controlled pilot start or go-live."
+    "Do not treat this freeze as section 13.1 sign-off, controlled pilot start or go-live.",
+    "G0 freeze stops new product features and authorizes go-live closeout only. It does not authorize real patients, production DNS, git push, or deploy."
   ],
   "approved_at": "2026-09-12T23:46:00+08:00",
   "approval_principal": "project_owner@ai-clinic-os",

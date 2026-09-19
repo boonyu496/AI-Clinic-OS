@@ -144,8 +144,7 @@ export class InMemoryClinicalDrugErpMappingRepository implements ClinicalDrugErp
     const { tenantId, clinicId } = command.scope;
     const record = this.records.find(
       (item) =>
-        item.id === command.mappingId &&
-        sameScope(item, tenantId, clinicId),
+        item.id === command.mappingId && sameScope(item, tenantId, clinicId),
     );
     if (!record) {
       throw new AppError(

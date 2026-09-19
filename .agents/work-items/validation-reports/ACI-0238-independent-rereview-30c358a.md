@@ -9,13 +9,13 @@
 
 ## VR-023801 返修核对
 
-| 项 | 要求 | 再审结果 |
-| --- | --- | --- |
-| P1-1 | 生效说明书 GET 必须解析主体并授权 | PASS。`KNOWLEDGE_RELEASE_READ`。独立探针：无 `principalResolver` 不得 200（503 未配置）；护士 403；跨诊所医师 403。 |
-| P1-2 | 审核与审计同一失败关闭事务 | PASS。仓储 `reviewDrugInstruction` 带 `audit`；内存 `failNextPersistAudit` 后行仍 `DRAFT`，HTTP 503 `KNOWLEDGE_REVIEW_AUDIT_FAILED`。Postgres SQL 在同一 `runKnowledgeWriteTransaction` 中 `UPDATE … review_status='DRAFT'` 再 `insertAudit`。真库事务 `UNVERIFIED`。 |
-| P1-3 | 审核绑定 URL `releaseId`，仅 DRAFT 可审 | PASS。跨批次 instructionId → 404，B 行仍 DRAFT。`REJECTED` 再 `APPROVE` → 409 `KNOWLEDGE_DRUG_INSTRUCTION_NOT_DRAFT`。 |
-| P1-4 | 不得向 ACTIVE 批次导入 | PASS。ACTIVE 导入 409 `KNOWLEDGE_RELEASE_NOT_STAGED`。 |
-| P1-5 | 无说明书或缺疗程不得伪造 3 天 | PASS。生成 `instructionStatus: NOT_ESTABLISHED`；无说明书 apply 409 `MEDICATION_CANDIDATE_DURATION_NOT_ESTABLISHED` 且不 `saveDraft`。缺 `minDurationDays` 时 `dosageInstruction.durationDays` 不是 `"3"`，apply 409 且不写草稿。合成 proposer 不再发明 oral/bid/3。 |
+| 项   | 要求                                        | 再审结果                                                                                                                                                                                                                                                                                     |
+| ---- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P1-1 | 生效说明书 GET 必须解析主体并授权           | PASS。`KNOWLEDGE_RELEASE_READ`。独立探针：无 `principalResolver` 不得 200（503 未配置）；护士 403；跨诊所医师 403。                                                                                                                                                                          |
+| P1-2 | 审核与审计同一失败关闭事务                  | PASS。仓储 `reviewDrugInstruction` 带 `audit`；内存 `failNextPersistAudit` 后行仍 `DRAFT`，HTTP 503 `KNOWLEDGE_REVIEW_AUDIT_FAILED`。Postgres SQL 在同一 `runKnowledgeWriteTransaction` 中 `UPDATE … review_status='DRAFT'` 再 `insertAudit`。真库事务 `UNVERIFIED`。                        |
+| P1-3 | 审核绑定 URL `releaseId`，仅 DRAFT 可审     | PASS。跨批次 instructionId → 404，B 行仍 DRAFT。`REJECTED` 再 `APPROVE` → 409 `KNOWLEDGE_DRUG_INSTRUCTION_NOT_DRAFT`。                                                                                                                                                                       |
+| P1-4 | 不得向 ACTIVE 批次导入                      | PASS。ACTIVE 导入 409 `KNOWLEDGE_RELEASE_NOT_STAGED`。                                                                                                                                                                                                                                       |
+| P1-5 | 无说明书或缺疗程不得伪造 3 天               | PASS。生成 `instructionStatus: NOT_ESTABLISHED`；无说明书 apply 409 `MEDICATION_CANDIDATE_DURATION_NOT_ESTABLISHED` 且不 `saveDraft`。缺 `minDurationDays` 时 `dosageInstruction.durationDays` 不是 `"3"`，apply 409 且不写草稿。合成 proposer 不再发明 oral/bid/3。                         |
 | P2-6 | 写入鉴权、auditId、自审隔离、文档、去 `any` | PASS。导入改 `KNOWLEDGE_RELEASE_REVIEW`；body 强制 UUID `auditId`；`release.importedBy === principal.id` → 403；`docs/05/06/07/16` 已写契约；`KnowledgeDrugInstructionDbRow` 替代 `any`；`pediatricDosage.allowed === true`；`ORDER BY i.created_at DESC`；证据 `contentSha256` 为真实哈希。 |
 
 ## 已验证正向边界

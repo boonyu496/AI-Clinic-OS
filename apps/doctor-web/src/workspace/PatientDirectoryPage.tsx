@@ -37,7 +37,6 @@ function parseDirectorySearch(raw: string): PatientSearchInput | undefined {
   return { name: query };
 }
 
-
 export function PatientDirectoryPage({
   onOpenQuickVisit,
   onStartVisit,

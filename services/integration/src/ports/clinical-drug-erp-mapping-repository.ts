@@ -5,8 +5,7 @@ import type {
 } from "../domain/clinical-drug-erp-mapping.js";
 
 export type ClinicalDrugErpMappingAuditAction =
-  | "CLINICAL_DRUG_ERP_MAPPING_WRITE"
-  | "CLINICAL_DRUG_ERP_MAPPING_DEACTIVATE";
+  "CLINICAL_DRUG_ERP_MAPPING_WRITE" | "CLINICAL_DRUG_ERP_MAPPING_DEACTIVATE";
 
 export interface ClinicalDrugErpMappingAuditInput {
   tenantId: string;
@@ -23,8 +22,7 @@ export interface ClinicalDrugErpMappingAuditInput {
   failureCode?: string;
 }
 
-export interface ConfirmClinicalDrugErpMappingCommand
-  extends ConfirmClinicalDrugErpMappingInput {
+export interface ConfirmClinicalDrugErpMappingCommand extends ConfirmClinicalDrugErpMappingInput {
   scope: ResourceScope;
   actorId: string;
   actorRole: string;

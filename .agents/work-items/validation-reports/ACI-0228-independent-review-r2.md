@@ -16,16 +16,16 @@
 
 ## 本轮实际检查与未验证边界
 
-| 检查 | 结果 |
-| --- | --- |
-| clean detached exact SHA；`ee4e411..c97d1a5` changed_paths 19/19；差异空白 | PASS |
-| offline frozen install | PASS，267 cached packages，0 downloads，未改 lockfile |
-| 定向 Vitest（导入入口、仓储、CLI、领域、scope） | 5 files / 19 tests PASS；内存仓储与 SQL fake |
-| Integration 全套 Vitest | 167 files / 1108 tests PASS；10 files / 20 tests SKIPPED |
-| Integration typecheck、切片 ESLint、目标 Prettier；Python scaffold | PASS；Python 8 tests PASS |
-| WorkItem/TaskRequest/AgentOutput 自哈希与 repo 引用；changed_paths | 3 自哈希、11 引用、19/19 路径 PASS；哈希非人类签名 |
-| `check-work-items` / `check-handoffs` | PASS / FAIL；后者仅基点 ACI-0226 缺 Task handoff |
-| 独立身份/UUID/来源探针 | 非 UUID、A/B 交叉拼接、NEDL 同名双行、非合成来源 `ok=true` 均复现；见 R2-C1/C3/C4 |
+| 检查                                                                       | 结果                                                                              |
+| -------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| clean detached exact SHA；`ee4e411..c97d1a5` changed_paths 19/19；差异空白 | PASS                                                                              |
+| offline frozen install                                                     | PASS，267 cached packages，0 downloads，未改 lockfile                             |
+| 定向 Vitest（导入入口、仓储、CLI、领域、scope）                            | 5 files / 19 tests PASS；内存仓储与 SQL fake                                      |
+| Integration 全套 Vitest                                                    | 167 files / 1108 tests PASS；10 files / 20 tests SKIPPED                          |
+| Integration typecheck、切片 ESLint、目标 Prettier；Python scaffold         | PASS；Python 8 tests PASS                                                         |
+| WorkItem/TaskRequest/AgentOutput 自哈希与 repo 引用；changed_paths         | 3 自哈希、11 引用、19/19 路径 PASS；哈希非人类签名                                |
+| `check-work-items` / `check-handoffs`                                      | PASS / FAIL；后者仅基点 ACI-0226 缺 Task handoff                                  |
+| 独立身份/UUID/来源探针                                                     | 非 UUID、A/B 交叉拼接、NEDL 同名双行、非合成来源 `ok=true` 均复现；见 R2-C1/C3/C4 |
 
 未运行完整 `pnpm verify`（ACI-0226 基点交接门禁既有阻断）；当前主机无 `psql`/`docker`，没有真实 PostgreSQL 0048 迁移、事务/回滚、唯一性/并发、跨诊所的集成证据。未访问远端 NMPA/NEDL/GitHub、真实患者、Medplum/ERPNext、浏览器/E2E/部署。单元/假事务的 1108 PASS 不代表真实数据库、人工审核、临床安全或生产就绪。知识仍非病历，生产 `clinic.p0.core` v1 未改，ADR-035 Proposed。
 

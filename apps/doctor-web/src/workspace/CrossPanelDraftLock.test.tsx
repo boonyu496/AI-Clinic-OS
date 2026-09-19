@@ -31,6 +31,18 @@ describe("cross-panel encounter draft write lock", () => {
         applyKeys.push(new Headers(init?.headers).get("Idempotency-Key") ?? "");
         throw new TypeError("Failed to fetch");
       }
+      if (String(url).includes("medication-candidate-apply-operations")) {
+        return {
+          ok: false,
+          status: 404,
+          json: async () => ({
+            error: {
+              code: "MEDICATION_CANDIDATE_APPLY_OPERATION_NOT_FOUND",
+              message: "未找到",
+            },
+          }),
+        };
+      }
       if (
         String(url).includes("/medication-candidates") &&
         init?.method === "POST"

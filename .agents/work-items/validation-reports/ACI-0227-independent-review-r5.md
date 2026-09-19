@@ -18,22 +18,22 @@
 
 ## 本轮实际检查
 
-| 检查 | 结果 |
-| --- | --- |
-| offline frozen install --ignore-scripts | PASS，267 cached packages，0 downloads，lockfile 未变 |
-| 完整切片变更 md/json/ts Prettier | PASS；C1 保持关闭 |
-| git diff --check base..candidate | PASS |
-| 完整切片变更 TS ESLint | PASS；C2 关闭 |
-| Integration 定向 Vitest，8 文件 | 59 tests PASS |
-| Integration exec tsc --noEmit | PASS |
-| Integration 全套 exec vitest run | 163 files / 1092 tests PASS；既有 10 files / 20 tests SKIPPED |
-| Python test_ingestion_scaffold.py | 4 tests PASS，仅离线脚手架 |
-| 原软件反例、69 配伍身份组成员组合 | PASS；0 个相应 checkKind 预期配伍漏阻断 |
-| 公共 visibility / cross tenant/clinic 子行负例 | 非诊所 visibility 拒绝，三个跨 scope 组合拒绝，同 scope 允许 |
-| WorkItem / TaskRequest 自身 schema | Draft202012Validator + FormatChecker，各 0 errors |
-| 9 repo 引用原始字节哈希 / 5 工件自哈希 | 全部 PASS，0 mismatch；不是人类签名验证 |
-| corepack pnpm verify | FAIL 于基点 ACI-0226 缺 Task handoff；agent-governance/work-items PASS，无本工单交接错误 |
-| postgres/psql 可用性 / docker info ServerVersion | 无 postgres/psql；Docker exit 1，dockerDesktopLinuxEngine pipe 不存在 |
+| 检查                                             | 结果                                                                                     |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| offline frozen install --ignore-scripts          | PASS，267 cached packages，0 downloads，lockfile 未变                                    |
+| 完整切片变更 md/json/ts Prettier                 | PASS；C1 保持关闭                                                                        |
+| git diff --check base..candidate                 | PASS                                                                                     |
+| 完整切片变更 TS ESLint                           | PASS；C2 关闭                                                                            |
+| Integration 定向 Vitest，8 文件                  | 59 tests PASS                                                                            |
+| Integration exec tsc --noEmit                    | PASS                                                                                     |
+| Integration 全套 exec vitest run                 | 163 files / 1092 tests PASS；既有 10 files / 20 tests SKIPPED                            |
+| Python test_ingestion_scaffold.py                | 4 tests PASS，仅离线脚手架                                                               |
+| 原软件反例、69 配伍身份组成员组合                | PASS；0 个相应 checkKind 预期配伍漏阻断                                                  |
+| 公共 visibility / cross tenant/clinic 子行负例   | 非诊所 visibility 拒绝，三个跨 scope 组合拒绝，同 scope 允许                             |
+| WorkItem / TaskRequest 自身 schema               | Draft202012Validator + FormatChecker，各 0 errors                                        |
+| 9 repo 引用原始字节哈希 / 5 工件自哈希           | 全部 PASS，0 mismatch；不是人类签名验证                                                  |
+| corepack pnpm verify                             | FAIL 于基点 ACI-0226 缺 Task handoff；agent-governance/work-items PASS，无本工单交接错误 |
+| postgres/psql 可用性 / docker info ServerVersion | 无 postgres/psql；Docker exit 1，dockerDesktopLinuxEngine pipe 不存在                    |
 
 原软件反例再次复跑：缺剂量规则 banxia=999 -> ABSTAINED；guangui+rougui -> BLOCKED；chansu=0 -> ZodError；伪造哈希、COVERED 空十八反以及重新计算哈希后的空族均拒绝。16 对十八反、9 对十九畏及声明身份组成员的 69 个组合命中对应族 BLOCK。仅验证软件对包内声明的一致性，不证明医学阈值、完整药材覆盖或 L4 安全通过。
 

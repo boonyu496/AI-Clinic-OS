@@ -10,16 +10,16 @@
 
 ## 上轮 R1–R8 对照
 
-| 项目 | 本轮结果 | 独立证据与限制 |
-| --- | --- | --- |
-| R1 无剂量规则 | PASS（软件子项） | 原包 banxia="999" 现为 ABSTAINED / TCM_DOSE_RULE_UNWRITTEN，不再 PASS；毒性 NOT_APPLICABLE 的医学依据未验证，见下文 |
-| R2 别名重复 | PASS | guangui+rougui 现为 BLOCKED；同物异名与配伍身份组分离，附子/川乌不会误判同一药品；累计剂量测试通过 |
-| R3 零/非法剂量 | PASS | 原 chansu="0" 输入被 ZodError 拒绝；零、小数零、负数、指数格式及倒置规则范围回归通过 |
-| R4 包完整性 | PASS（已复跑反例） | 伪造哈希、陈旧哈希的空族、重算哈希后的 COVERED 空十八反均被拒绝；加载器比较候选 pin，全正文 snapshot 比较与重算通过 |
-| R5 tenant/clinic | PARTIAL / BLOCKED | release/五类子行/audit 均为 NOT NULL scope，子行有 composite FK，dataset/hash uniqueness 已 scoped；真实 PostgreSQL 未验证；公共分支与保留 ID 仍有发现 B2/B3 |
-| R6 治理证据 | PARTIAL / FAIL | TaskRequest Schema 0 errors，10 处本地引用原始字节哈希匹配，5 个工件去 integrity 的规范化自哈希匹配；WorkItem 自身 schema 仍 FAIL，见 B1 |
-| R7 ADR 安全契约 | PASS（提案文本补全） | 已补服务端患者快照、全处方/跨药种、逐族未知弃答、完整 provenance、正式动作审计失败关闭与手工降级；仍 Proposed，无 L4 实现验收 |
-| R8 计划冲突 | PASS（范围/否决标注） | 第二针灸临床表标 REJECTED，真实 rulePack ID 已更正，clinic_medical_profile 明确延后；临床阈值争议仅标待裁定，不把候选值当已核实临床标准 |
+| 项目             | 本轮结果              | 独立证据与限制                                                                                                                                               |
+| ---------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| R1 无剂量规则    | PASS（软件子项）      | 原包 banxia="999" 现为 ABSTAINED / TCM_DOSE_RULE_UNWRITTEN，不再 PASS；毒性 NOT_APPLICABLE 的医学依据未验证，见下文                                          |
+| R2 别名重复      | PASS                  | guangui+rougui 现为 BLOCKED；同物异名与配伍身份组分离，附子/川乌不会误判同一药品；累计剂量测试通过                                                           |
+| R3 零/非法剂量   | PASS                  | 原 chansu="0" 输入被 ZodError 拒绝；零、小数零、负数、指数格式及倒置规则范围回归通过                                                                         |
+| R4 包完整性      | PASS（已复跑反例）    | 伪造哈希、陈旧哈希的空族、重算哈希后的 COVERED 空十八反均被拒绝；加载器比较候选 pin，全正文 snapshot 比较与重算通过                                          |
+| R5 tenant/clinic | PARTIAL / BLOCKED     | release/五类子行/audit 均为 NOT NULL scope，子行有 composite FK，dataset/hash uniqueness 已 scoped；真实 PostgreSQL 未验证；公共分支与保留 ID 仍有发现 B2/B3 |
+| R6 治理证据      | PARTIAL / FAIL        | TaskRequest Schema 0 errors，10 处本地引用原始字节哈希匹配，5 个工件去 integrity 的规范化自哈希匹配；WorkItem 自身 schema 仍 FAIL，见 B1                     |
+| R7 ADR 安全契约  | PASS（提案文本补全）  | 已补服务端患者快照、全处方/跨药种、逐族未知弃答、完整 provenance、正式动作审计失败关闭与手工降级；仍 Proposed，无 L4 实现验收                                |
+| R8 计划冲突      | PASS（范围/否决标注） | 第二针灸临床表标 REJECTED，真实 rulePack ID 已更正，clinic_medical_profile 明确延后；临床阈值争议仅标待裁定，不把候选值当已核实临床标准                      |
 
 固定候选中 16 对十八反、9 对十九畏及其配伍组成员的 reviewer 参数化输入，共 69 个组合，全部命中相应族的 BLOCK（0 漏阻断）。这是对包内声明的一致性验证，不是验证其医学正确性或覆盖所有药材。
 
@@ -63,20 +63,20 @@
 
 ## 独立执行记录
 
-| 命令或检查 | 实际结果 |
-| --- | --- |
-| detached worktree add candidate；rev-parse HEAD；status | exact SHA 匹配；初始干净 |
-| corepack pnpm install --offline --frozen-lockfile --ignore-scripts | PASS，267 包缓存复用，无下载、tracked lockfile 未变 |
-| Integration 定向 Vitest（上轮 7 文件 + knowledge-reference-scope.test.ts） | 8 files / 63 tests PASS |
-| Integration corepack pnpm exec tsc --noEmit | PASS，exit 0 |
-| Integration corepack pnpm exec vitest run | 163 files / 1092 tests PASS；既有 10 files / 20 tests SKIPPED |
-| python tools/knowledge-ingestion/scripts/test_ingestion_scaffold.py | 4 tests OK |
-| corepack pnpm verify | exit 1；handoff 两项错误，见 B4 |
-| reviewer tsx ../../review-probes-r2.ts | 成功重跑旧反例、重哈希空族负例、69 组合与新 scope 反例；输出见上文 |
-| TaskRequest / WorkItem Draft202012Validator | 分别 0 / 1 errors |
-| 本地 URI 内容完整性检查 | 10 refs PASS；WorkItem/TaskRequest/AgentOutput/approval/human-gate 共 5 个规范化 self hashes PASS |
-| base..candidate 保护路径 diff | server、western JSON、production pin、routes、doctor-web 全为空 |
-| git diff --exit-code 7faaa07 | exit 0；仅 reviewer 新脚本未跟踪 |
+| 命令或检查                                                                 | 实际结果                                                                                          |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| detached worktree add candidate；rev-parse HEAD；status                    | exact SHA 匹配；初始干净                                                                          |
+| corepack pnpm install --offline --frozen-lockfile --ignore-scripts         | PASS，267 包缓存复用，无下载、tracked lockfile 未变                                               |
+| Integration 定向 Vitest（上轮 7 文件 + knowledge-reference-scope.test.ts） | 8 files / 63 tests PASS                                                                           |
+| Integration corepack pnpm exec tsc --noEmit                                | PASS，exit 0                                                                                      |
+| Integration corepack pnpm exec vitest run                                  | 163 files / 1092 tests PASS；既有 10 files / 20 tests SKIPPED                                     |
+| python tools/knowledge-ingestion/scripts/test_ingestion_scaffold.py        | 4 tests OK                                                                                        |
+| corepack pnpm verify                                                       | exit 1；handoff 两项错误，见 B4                                                                   |
+| reviewer tsx ../../review-probes-r2.ts                                     | 成功重跑旧反例、重哈希空族负例、69 组合与新 scope 反例；输出见上文                                |
+| TaskRequest / WorkItem Draft202012Validator                                | 分别 0 / 1 errors                                                                                 |
+| 本地 URI 内容完整性检查                                                    | 10 refs PASS；WorkItem/TaskRequest/AgentOutput/approval/human-gate 共 5 个规范化 self hashes PASS |
+| base..candidate 保护路径 diff                                              | server、western JSON、production pin、routes、doctor-web 全为空                                   |
+| git diff --exit-code 7faaa07                                               | exit 0；仅 reviewer 新脚本未跟踪                                                                  |
 
 候选 Integration README 不存在，已读取其 package/tsconfig、领域/适配器、tests、相关迁移及采集 README；ADR、索引、受控工件与上輪返修差异用于约束本轮范围。检查工件存在和内容哈希，不等于确认它是实际所有者签名。
 

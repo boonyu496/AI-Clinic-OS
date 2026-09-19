@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0247a001-1909-4a47-a247-190923180000",
+  "work_item_id": "ACI-0247",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "correlation_id": "0247a001-1909-4a47-a247-190923180001",
+  "causation_id": "0247a001-1909-4a47-a247-190923180002",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0247-owner-execution-authorization.json",
+        "integrity_sha256": "0247aa0100000000000000000000000000000000000000000000000000000247",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者授权仅修复当前质量门禁失败。不改产品功能。不 push、不部署。不是试点或上线授权。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0247aa0100000000000000000000000000000000000000000000000000000247"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0247-owner-execution-authorization.json",
+      "integrity_sha256": "0247aa0100000000000000000000000000000000000000000000000000000247",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0247-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "修复当前已复现的质量门禁失败：Doctor Web 1 项、Integration 1 项、lint 9 个错误、format/Dex 模板。保持失败关闭与库存不影响临床推荐。不改产品功能。",
+  "non_goals": [
+    "不新增产品功能或 UI 能力",
+    "不削弱草稿写锁失败关闭或库存隔离",
+    "不 merge、push、deploy，不接真实患者，不改生产 DNS",
+    "不自我最终验收，不声称 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/**",
+    "services/integration/**",
+    "infra/docker/cloud-test/dex-web/**",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md"
+  ],
+  "forbidden_actions": [
+    "禁止改产品功能",
+    "禁止削弱失败关闭或让库存影响临床推荐",
+    "禁止 merge、push、deploy 或连接真实患者/生产凭据",
+    "禁止实施者自我最终验收或把本单标 PRODUCTION-READY"
+  ],
+  "inputs": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0247-owner-execution-authorization.json",
+      "integrity_sha256": "0247aa0100000000000000000000000000000000000000000000000000000247",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "Doctor Web 与 Integration 当前失败项清零",
+    "lint 0 error",
+    "format:check 通过，含 Dex 模板可被 Prettier 解析",
+    "实施者自测后停在 AWAITING_VALIDATION"
+  ],
+  "acceptance_criteria": [
+    "Doctor Web 原 1 项失败修复且失败关闭文案仍在",
+    "Integration 原 1 项失败修复且库存/价格不得改变候选可选性",
+    "eslint 0 error",
+    "prettier --check . 通过",
+    "不 push、不部署、不是 PRODUCTION-READY"
+  ],
+  "fallback": "若修复需要改产品行为或放宽安全门禁，停止并保持失败，不得删测、跳过或弱化断言。",
+  "integrity_sha256": "0247aa0300000000000000000000000000000000000000000000000000000247"
+}

@@ -84,7 +84,7 @@ describe("OpenAI-compatible note draft generator", () => {
               finish_reason: "stop",
               message: {
                 content:
-                  "```json\n{\"chiefComplaint\":\"咳嗽两天\",\"exam\":null,\"limitations\":[]}\n```",
+                  '```json\n{"chiefComplaint":"咳嗽两天","exam":null,"limitations":[]}\n```',
               },
             },
           ],
@@ -143,33 +143,35 @@ describe("OpenAI-compatible note draft generator", () => {
   });
 
   it("falls back to deepseek-chat when a custom model is rejected with HTTP 400", async () => {
-    const fetchImplementation = vi.fn().mockImplementation(async (_url, init) => {
-      const body = JSON.parse(String(init.body)) as { model?: string };
-      if (body.model !== "deepseek-chat") {
+    const fetchImplementation = vi
+      .fn()
+      .mockImplementation(async (_url, init) => {
+        const body = JSON.parse(String(init.body)) as { model?: string };
+        if (body.model !== "deepseek-chat") {
+          return {
+            ok: false,
+            status: 400,
+            json: async () => ({ error: { code: "invalid_request_error" } }),
+          };
+        }
         return {
-          ok: false,
-          status: 400,
-          json: async () => ({ error: { code: "invalid_request_error" } }),
-        };
-      }
-      return {
-        ok: true,
-        json: async () => ({
-          choices: [
-            {
-              finish_reason: "stop",
-              message: {
-                content: JSON.stringify({
-                  chiefComplaint: "咳嗽两天",
-                  exam: null,
-                  limitations: [],
-                }),
+          ok: true,
+          json: async () => ({
+            choices: [
+              {
+                finish_reason: "stop",
+                message: {
+                  content: JSON.stringify({
+                    chiefComplaint: "咳嗽两天",
+                    exam: null,
+                    limitations: [],
+                  }),
+                },
               },
-            },
-          ],
-        }),
-      };
-    });
+            ],
+          }),
+        };
+      });
     const generator = new OpenAiCompatibleNoteDraftGenerator({
       vendor: "DEEPSEEK",
       apiKey: "synthetic-deepseek-key",

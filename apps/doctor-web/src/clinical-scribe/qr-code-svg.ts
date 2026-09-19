@@ -219,8 +219,7 @@ export function generateQrMatrix(text: string): boolean[][] {
     for (let i = 0; i < 6; i++) r8[i] = (formatBits[i] ?? 0) === 1;
     r8[7] = (formatBits[6] ?? 0) === 1;
     r8[8] = (formatBits[7] ?? 0) === 1;
-    for (let i = 0; i < 8; i++)
-      r8[size - 1 - i] = (formatBits[i] ?? 0) === 1;
+    for (let i = 0; i < 8; i++) r8[size - 1 - i] = (formatBits[i] ?? 0) === 1;
   }
   const r7 = matrix[7];
   if (r7) r7[8] = (formatBits[8] ?? 0) === 1;

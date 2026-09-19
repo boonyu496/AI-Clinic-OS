@@ -50,7 +50,9 @@ describe("prescription draft domain", () => {
     ).toThrow();
     expect(() =>
       prescriptionDraftWriteSchema.parse({
-        lines: [{ ...line, catalogItemId: undefined, totalQuantity: undefined }],
+        lines: [
+          { ...line, catalogItemId: undefined, totalQuantity: undefined },
+        ],
       }),
     ).toThrow();
   });

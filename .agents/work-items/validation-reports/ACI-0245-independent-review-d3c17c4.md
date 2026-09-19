@@ -14,6 +14,7 @@
 ## 1. 前序四项阻断（P1-1 至 P1-4）返修验证
 
 ### P1-1 未知在用药/草稿编码分类（PASS）
+
 - 源码审计：`services/integration/src/domain/cross-formulary.ts:133-159`
   - 彻底移除 `void input.westernDrugCodes` 旁路。
   - `classifyPublishedIngredientCode` 计算命中计数 `hitCount = Number(herb) + Number(western) + Number(patent) + Number(formula)`。
@@ -22,6 +23,7 @@
 - 领域与路由联动：未展开成分导致 `background.unexpanded: true`，候选 `selectable: false`，`safety.l4SafetyPassed: false`，安全 findings 返回 `CROSS_FORMULARY_INGREDIENT_UNEXPANDED`。
 
 ### P1-2 生成路径草稿仓储接线（PASS）
+
 - 源码审计：`services/integration/src/routes/medication-candidates.ts:242-275`
   - `assembleCrossFormularyBackground` 明确定义 `failClosed()` 闭包。
   - 若 `options.prescriptionDraftRepository` 为 undefined / 缺失，立即触发 `failClosed()`，返回 `unexpanded: true`。
@@ -31,6 +33,7 @@
 - 业务韧性：草稿仓储缺失仅导致 L4 跨药种候选结构化弃答不可选，手工开方路径完全不受阻。
 
 ### P1-3 inputHash 绑定完整性与独立引擎标识（PASS）
+
 - 源码审计：
   - `services/integration/src/domain/medication-candidates.ts:445-465`：混合弃答项安全标识绑定独立的 `crossFormularyEngineVersion`（`cross-formulary-mix-v1`），不再冒用 `tcmSafetyEngineVersion`。
   - `services/integration/src/domain/medication-candidates.ts:687-735`：`inputHash` 规范化计算显式绑定：
@@ -41,6 +44,7 @@
 - 独立探针证明：仅变更 `knowledgeDrugType` 或跨药种包属性，`inputHash` 必然严格变化；完全相同输入确定性重现。
 
 ### P1-4 空 pairwise 规则包覆盖声明与加载器防御（PASS）
+
 - 资源文件：`services/integration/resources/safety/clinic-p0-cross-check-v1.json` 将 `coverage.CROSS_FORMULARY_MIX` 纠正为 `"NOT_COVERED"`，内容哈希更新为 `3789a1cc18353afc0987d6d175374619d67a0da5d4f7fb9e0909a99841b5cfc8`。
 - 加载器防御：`services/integration/src/adapters/safety/clinic-p0-cross-check-rule-pack.ts` 实现 `assertCrossCheckCoverageConsistency`，凡声明 `COVERED` 但 `pairwiseRules` 为空者，强制抛出 `CrossCheckRulePackIntegrityError` 拒绝加载。
 - 生产钉扎安全：未会签规则包 `productionPinned: false`、`signed: false`，软件绝对无法生产钉扎。
@@ -60,22 +64,28 @@
 所有命令均在隔离工作树 `C:/Temp/clinic-aci0245-x1`（HEAD `d3c17c4`）中独立执行：
 
 1. **X1 领域与路由自动化套件（9 files / 92 tests passed）**：
+
    ```bash
    node ./node_modules/vitest/vitest.mjs run src/domain/cross-formulary.test.ts src/domain/medication-candidates.test.ts src/domain/clinic-medical-profile.test.ts src/domain/cross-check-rule-pack-cosign.test.ts src/adapters/safety/clinic-p0-cross-check-rule-pack.test.ts src/routes/medication-candidates.test.ts src/routes/clinic-medical-profile.test.ts src/domain/tcm-rule-pack-cosign.test.ts src/adapters/safety/clinic-p0-core-rule-pack.test.ts
    ```
-   *结果：PASS（9 files, 92 passed, 2.27s）*
+
+   _结果：PASS（9 files, 92 passed, 2.27s）_
 
 2. **固定临床安全回归套件（4 files / 46 tests passed）**：
+
    ```bash
    node ./node_modules/vitest/vitest.mjs run src/domain/clinical-safety-regression.suite.test.ts src/domain/prescription-safety.test.ts src/domain/tcm-prescription-safety.test.ts src/adapters/safety/clinic-p0-tcm-core-rule-pack.test.ts
    ```
-   *结果：PASS（4 files, 46 passed, 532ms）*
+
+   _结果：PASS（4 files, 46 passed, 532ms）_
 
 3. **TypeScript 严格类型检查**：
+
    ```bash
    node ./node_modules/typescript/bin/tsc --noEmit
    ```
-   *结果：PASS（exit 0，零类型错误）*
+
+   _结果：PASS（exit 0，零类型错误）_
 
 4. **代码风格与格式检查**：
    - ESLint（全部 14 个修改 TS 文件）：PASS（0 errors, 0 warnings）

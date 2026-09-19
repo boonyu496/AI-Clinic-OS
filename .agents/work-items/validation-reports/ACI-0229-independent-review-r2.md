@@ -39,17 +39,17 @@
 
 ## 本轮检查与验证边界对照表
 
-| 检查项 | 实际执行与验证方式 | 结果 |
-| --- | --- | --- |
-| 隔离环境与提交一致性 | `clinic-aci0229-r2-5386fca` clean detached clone，`git diff --check`，27/27 改动路径精确匹配 | PASS |
-| 离线依赖锁定安装 | `pnpm install --frozen-lockfile --offline`（267 cached packages，0 downloaded） | PASS |
-| Python 合成知识导入套件 | `pytest tools/knowledge-ingestion/tests/test_ingestion_scaffold.py`（27 tests） | PASS (27/27) |
-| 定向 Integration 单元测试 | Vitest 定向运行 WP-2.2 3 个测试文件 + WP-2.1 回归 4 个测试文件（共 7 个测试文件） | PASS (38/38) |
-| 全量 Integration 测试套件 | `pnpm --filter @ai-clinic-os/integration test`（170 files / 1130 tests） | PASS (1130 PASS, 20 SKIPPED) |
-| 类型与代码规范检查 | `pnpm --filter @ai-clinic-os/integration typecheck`，ESLint，Prettier | PASS |
-| 治理工单密码级自哈希与引用 | `pnpm check-work-items`（3 份工单自哈希与 11 处 `repo://` 字节哈希 100% 校验） | PASS |
-| 第二轮独立对抗性负例探针 | TS 入口权限校验、未授权参数拒绝、散文拦截、穴位/古籍拦截、租户诊所隔离等深层探针 | PASS (全部拦截并闭环审计) |
-| 真实数据库与全量 CI 边界 | 未连接物理 PostgreSQL 执行 0048 迁移；`check-handoffs` 仍受基点 ACI-0226 handoff 缺失阻断 | 真实记录边界 |
+| 检查项                     | 实际执行与验证方式                                                                           | 结果                         |
+| -------------------------- | -------------------------------------------------------------------------------------------- | ---------------------------- |
+| 隔离环境与提交一致性       | `clinic-aci0229-r2-5386fca` clean detached clone，`git diff --check`，27/27 改动路径精确匹配 | PASS                         |
+| 离线依赖锁定安装           | `pnpm install --frozen-lockfile --offline`（267 cached packages，0 downloaded）              | PASS                         |
+| Python 合成知识导入套件    | `pytest tools/knowledge-ingestion/tests/test_ingestion_scaffold.py`（27 tests）              | PASS (27/27)                 |
+| 定向 Integration 单元测试  | Vitest 定向运行 WP-2.2 3 个测试文件 + WP-2.1 回归 4 个测试文件（共 7 个测试文件）            | PASS (38/38)                 |
+| 全量 Integration 测试套件  | `pnpm --filter @ai-clinic-os/integration test`（170 files / 1130 tests）                     | PASS (1130 PASS, 20 SKIPPED) |
+| 类型与代码规范检查         | `pnpm --filter @ai-clinic-os/integration typecheck`，ESLint，Prettier                        | PASS                         |
+| 治理工单密码级自哈希与引用 | `pnpm check-work-items`（3 份工单自哈希与 11 处 `repo://` 字节哈希 100% 校验）               | PASS                         |
+| 第二轮独立对抗性负例探针   | TS 入口权限校验、未授权参数拒绝、散文拦截、穴位/古籍拦截、租户诊所隔离等深层探针             | PASS (全部拦截并闭环审计)    |
+| 真实数据库与全量 CI 边界   | 未连接物理 PostgreSQL 执行 0048 迁移；`check-handoffs` 仍受基点 ACI-0226 handoff 缺失阻断    | 真实记录边界                 |
 
 ## 声明与结论
 

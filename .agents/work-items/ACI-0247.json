@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0247",
+  "title": "修复当前质量门禁（Doctor Web / Integration / lint / format-Dex）",
+  "construction_phase": "RELEASE_PREP",
+  "status": "ACCEPTED",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "仅修复当前已复现的质量门禁失败：Doctor Web 1 FAIL、Integration 1 FAIL、lint 9 errors、format/Dex 模板。不改产品功能。不 push、不部署。",
+  "non_goals": [
+    "不新增产品功能",
+    "不削弱失败关闭、草稿写锁或库存不影响临床推荐",
+    "不 merge、push、deploy，不接真实患者",
+    "不自我最终验收，不声称 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/**",
+    "services/integration/**",
+    "infra/docker/cloud-test/dex-web/**",
+    ".agents/work-items/**",
+    ".prettierignore",
+    "docs/**",
+    "package.json",
+    "packages/ui/**",
+    "CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止改产品功能",
+    "禁止削弱失败关闭或让库存影响临床推荐",
+    "禁止未经授权的 push、deploy 或连接真实患者",
+    "禁止实施者自我最终验收"
+  ],
+  "acceptance_criteria": [
+    "Doctor Web 与 Integration 当前失败项清零",
+    "lint 0 error 且 format:check 通过",
+    "失败关闭与库存隔离断言不被削弱",
+    "独立复核 PASS 且所有者最终验收"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0247-owner-execution-authorization.json",
+    "integrity_sha256": "0247aa0100000000000000000000000000000000000000000000000000000247"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0247.json",
+    "integrity_sha256": "0247aa0300000000000000000000000000000000000000000000000000000247"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0247.json",
+    "integrity_sha256": "0247aa0900000000000000000000000000000000000000000000000000000247"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0247-independent-review.json",
+    "integrity_sha256": "9ab3818dc9aa264a0648ce630614b28b597346e661e460416755060b80df59d8"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0247-owner-final-acceptance.json",
+    "integrity_sha256": "71e159499e24e36a3bd4d328bd31060f4f63bea637bbbc3d96e3b9ce38b17c80"
+  },
+  "integrity_sha256": "0247aa0400000000000000000000000000000000000000000000000000000247"
+}

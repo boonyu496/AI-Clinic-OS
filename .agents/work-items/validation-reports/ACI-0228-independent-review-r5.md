@@ -21,15 +21,15 @@
 
 ## 实跑证据与未验证
 
-| 检查 | 结果 |
-| --- | --- |
-| detached exact SHA、13/13 changed paths、diff --check、offline frozen install | PASS；267 缓存包，零下载 |
-| Python scaffold | 16 PASS |
-| 定向 Integration Vitest | 4 files / 28 PASS |
-| Integration 全套 | 167 files / 1120 PASS；10 files / 20 SKIPPED |
-| Integration tsc、切片 ESLint/Prettier、check-work-items | PASS |
-| check-handoffs | FAIL；基点 ACI-0226 Task handoff 缺失，非本候选新增 |
-| 独立受控夹具、弱键、跨 release 行 ID、伪造行及外部文件探针 | 前四项 PASS；标记伪装文件覆盖/删除 FAIL |
+| 检查                                                                          | 结果                                                |
+| ----------------------------------------------------------------------------- | --------------------------------------------------- |
+| detached exact SHA、13/13 changed paths、diff --check、offline frozen install | PASS；267 缓存包，零下载                            |
+| Python scaffold                                                               | 16 PASS                                             |
+| 定向 Integration Vitest                                                       | 4 files / 28 PASS                                   |
+| Integration 全套                                                              | 167 files / 1120 PASS；10 files / 20 SKIPPED        |
+| Integration tsc、切片 ESLint/Prettier、check-work-items                       | PASS                                                |
+| check-handoffs                                                                | FAIL；基点 ACI-0226 Task handoff 缺失，非本候选新增 |
+| 独立受控夹具、弱键、跨 release 行 ID、伪造行及外部文件探针                    | 前四项 PASS；标记伪装文件覆盖/删除 FAIL             |
 
 本机无 `psql`/`docker`，未运行真 PostgreSQL 0048 的 PK、回滚、并发、隔离、审计持久化；未跑全量 `pnpm verify`（ACI-0226 handoff 基点失败）。未 live NMPA/NEDL、clone GitHub、794 官方行、WP-2.2/2.3、L4、临床医生审核、浏览器 E2E 或部署。知识参考行仍应 DRAFT/STAGED，非患者病历/ERP 库存；不能把 fake/静态 PASS 称为 Integration/E2E/Production 验收。
 

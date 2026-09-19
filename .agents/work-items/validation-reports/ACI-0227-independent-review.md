@@ -11,17 +11,17 @@
 
 ## PASS / FAIL / BLOCKED / NOT TESTED
 
-| 项目 | 状态 | 独立证据 |
-| --- | --- | --- |
-| 固定 candidate/base、隔离和主体区分 | PASS | detached HEAD 精确等于 candidate；测试前 tracked/untracked 均干净；验证后 tracked diff 为空，仅新增 reviewer 的 review-probes.ts |
-| 西药正文、生产 pin、server、routes、doctor-web 未变 | PASS | base..candidate 对这些保护路径的 git diff 为空；生产非测试 TCM 引用仅存在于新引擎/规则工厂，无应用或路由调用 |
-| 既有规则快照正文的实际哈希 | PASS | 独立调用 hashCanonicalJson 对 JSON 去掉 contentHash 后重算，等于 57b9a710961c46dcfb44d758478040dbb9ba24570cdfb28d18b0e0101941b192；不是临床会签 |
-| 定向安全回归、0048 名称、类型检查、Python | PASS | Vitest 7 files / 53 tests；tsc --noEmit exit 0；Python 4 tests OK |
-| Integration 全套现有 Vitest | PASS（有限） | 162 files / 1082 tests PASS；既有 10 files / 20 tests SKIPPED，未删除或改变测试；不含真实边界保证 |
-| 定向反例、规则完整性、0048 scope、TaskRequest | FAIL | 见 R1–R6；既有自验未覆盖这些反例 |
-| 全量 verify | BLOCKED | agent-governance 与 work-items 静态门禁 PASS 后，HANDOFF_CONTINUITY 因缺 ACI-0226 Task handoff 停止；base 中该文件也不存在，候选未删除它 |
-| 医学值、规则来源、执业范围、版权/数据源真实性 | NOT TESTED | 未以权威来源或执业医师验证临床阈值/禁慎用值/许可；本报告中的药材输入仅用于复核软件行为，不是剂量或配伍指导 |
-| 真数据库迁移/回滚、跨租户运行态、Provider、live NMPA、clone、浏览器 E2E、部署 | NOT TESTED | 未执行；本切片无 L4 API/UI，测试不等于这些边界已验证；未读取凭据或触达患者/远端系统 |
+| 项目                                                                          | 状态         | 独立证据                                                                                                                                        |
+| ----------------------------------------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| 固定 candidate/base、隔离和主体区分                                           | PASS         | detached HEAD 精确等于 candidate；测试前 tracked/untracked 均干净；验证后 tracked diff 为空，仅新增 reviewer 的 review-probes.ts                |
+| 西药正文、生产 pin、server、routes、doctor-web 未变                           | PASS         | base..candidate 对这些保护路径的 git diff 为空；生产非测试 TCM 引用仅存在于新引擎/规则工厂，无应用或路由调用                                    |
+| 既有规则快照正文的实际哈希                                                    | PASS         | 独立调用 hashCanonicalJson 对 JSON 去掉 contentHash 后重算，等于 57b9a710961c46dcfb44d758478040dbb9ba24570cdfb28d18b0e0101941b192；不是临床会签 |
+| 定向安全回归、0048 名称、类型检查、Python                                     | PASS         | Vitest 7 files / 53 tests；tsc --noEmit exit 0；Python 4 tests OK                                                                               |
+| Integration 全套现有 Vitest                                                   | PASS（有限） | 162 files / 1082 tests PASS；既有 10 files / 20 tests SKIPPED，未删除或改变测试；不含真实边界保证                                               |
+| 定向反例、规则完整性、0048 scope、TaskRequest                                 | FAIL         | 见 R1–R6；既有自验未覆盖这些反例                                                                                                                |
+| 全量 verify                                                                   | BLOCKED      | agent-governance 与 work-items 静态门禁 PASS 后，HANDOFF_CONTINUITY 因缺 ACI-0226 Task handoff 停止；base 中该文件也不存在，候选未删除它        |
+| 医学值、规则来源、执业范围、版权/数据源真实性                                 | NOT TESTED   | 未以权威来源或执业医师验证临床阈值/禁慎用值/许可；本报告中的药材输入仅用于复核软件行为，不是剂量或配伍指导                                      |
+| 真数据库迁移/回滚、跨租户运行态、Provider、live NMPA、clone、浏览器 E2E、部署 | NOT TESTED   | 未执行；本切片无 L4 API/UI，测试不等于这些边界已验证；未读取凭据或触达患者/远端系统                                                             |
 
 全量 verify 在 handoff 门禁停止，后续敏感日志扫描、部署/恢复门禁、依赖审计、格式、lint、全工作区 typecheck/test/build 未经该命令执行。本轮另行执行的 Integration tsc/Vitest 见上表，不能填补其它项目验证。
 

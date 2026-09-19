@@ -23,18 +23,21 @@
 ## 二、二次复核三大阻断负例（P1-1、P1-2、P1-3）核验
 
 ### P1-1 改绑 releaseId
+
 - 规则：同一 auditId、同一内容哈希、不同 releaseId 在意图登记、回执和重放都按三元组比对；改绑稳定 409 `KNOWLEDGE_CLINIC_FORMULA_IDEMPOTENCY_CONFLICT`，不新写、不追加失败审计；releaseId 不进入内容 SHA。
 - 实现：`sameClinicFormulaOperationKey` 校验 `(auditId, releaseId, payloadHash)`，`clinicAuthoredFormulaPayloadHash` 计算内容哈希时不包含 `releaseId`。同键不同 releaseId 抛出 `ClinicFormulaIdempotencyConflictDomainError`（409）。
 - 测试：`routes/knowledge-clinic-formulas.test.ts` 中 `it("rejects rebinding the same auditId and payload to a different releaseId")` 验证 409、无新增 release、无新增成功或失败审计。
 - 结论：**PASS**。
 
 ### P1-2 预读后同码歧义
+
 - 规则：方剂保存事务内重查组成编码的全部 ACTIVE+APPROVED 身份；饮片审核/发布与方剂保存共用 `knowledge_clinic_catalog_lock`。歧义时回滚方剂和成功审计，返回 409 `KNOWLEDGE_AMBIGUOUS_IDENTITY`。
 - 实现：新增迁移 `0057_knowledge_clinic_formula_catalog_lock.sql`，建立 `knowledge_clinic_catalog_lock`。饮片审核、激活、撤销与方剂保存统一在事务内对 `(tenant_id, clinic_id)` 执行 `FOR UPDATE` 排他锁。在事务内全码复核全部有效身份，若存在同码多条不等价饮片，抛出 409 `KNOWLEDGE_AMBIGUOUS_IDENTITY`，事务与审计回滚。
 - 测试：`routes/knowledge-clinic-formulas.test.ts` 中 `it("rejects a same-code herb published after pre-read and before save")` 拦截验证回滚与 409。
 - 结论：**PASS**。
 
 ### P1-3 跨医生写闸
+
 - 规则：诊所未决写闸只暴露 intent / `OUTCOME_UNKNOWN`；`SUCCEEDED` 回执仅原操作者可恢复。医生 A 成功后，医生 B 可以继续录入。他人占用时只读等待，不能拿别人的操作键对账。
 - 实现：`getClinicFormulaWriteGate` 仅查询活动写意图与 `OUTCOME_UNKNOWN` 回执，不再暴露其他医生的 `SUCCEEDED`。医生 A 成功后写闸为空，医生 B 查询 `pending-write` 返回 `pendingWrite: null`，可立即正常录入方剂。他人未决占用时，界面展示只读等待并提供“刷新诊所写锁”按钮，禁止用本人键核对他人事务。原医生可通过 `POST /operations/{auditId}/reconcile` 恢复并对账为 `CONFIRMED_ABSENT`。
 - 测试：后端测试与前端测试（`ClinicFormulaAuthoringPanel.test.tsx` 7 项用例）全数通过。

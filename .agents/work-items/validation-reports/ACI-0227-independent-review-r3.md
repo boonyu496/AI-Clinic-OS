@@ -9,12 +9,12 @@
 
 ## B1–B4 关闭核对
 
-| 项目 | 本轮结果 | 独立证据与限制 |
-| --- | --- | --- |
-| B1 WorkItem schema | PASS | 候选自身 Draft202012Validator + FormatChecker：WorkItem 0 errors、TaskRequest 0 errors；没有放宽 schema。9 处 repo URI 文件字节哈希、5 个去根 integrity 的规范化自哈希全部匹配 |
-| B2 未接受公共模型 | PASS（本阶段设计路径） | 领域对 PLATFORM_PUBLIC_CANDIDATE / PLATFORM_PUBLIC / UNKNOWN / 空 visibility 均拒绝，code=KNOWLEDGE_PUBLIC_MODEL_NOT_AUTHORIZED；0048 删除 visibility 列及公共分支，所有行仅按 tenant/clinic 限定。未新增公共读写/激活/跨诊所消费路径；真实 SQL 执行仍未验证 |
-| B3 保留 ID 不一致 | PASS（移除该模型分支） | 移除保留 ID 的特殊领域语义及 SQL 限制。省略 visibility 或 CLINIC_SCOPED 时，旧 ID 字符串与普通 scope 字符串同等处理，不再授权公共语义。未证明真实租户归属；后续 API 必须取已认证服务端 membership，不能把本纯函数当作权限校验 |
-| B4 本工单交接门禁 | PASS | ACI-0227 恢复更新日志与历史节点；本轮 verify 的 handoff 错误只剩基点既有 ACI-0226 缺文件，无 ACI-0227 缺章节错误 |
+| 项目               | 本轮结果               | 独立证据与限制                                                                                                                                                                                                                                               |
+| ------------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| B1 WorkItem schema | PASS                   | 候选自身 Draft202012Validator + FormatChecker：WorkItem 0 errors、TaskRequest 0 errors；没有放宽 schema。9 处 repo URI 文件字节哈希、5 个去根 integrity 的规范化自哈希全部匹配                                                                               |
+| B2 未接受公共模型  | PASS（本阶段设计路径） | 领域对 PLATFORM_PUBLIC_CANDIDATE / PLATFORM_PUBLIC / UNKNOWN / 空 visibility 均拒绝，code=KNOWLEDGE_PUBLIC_MODEL_NOT_AUTHORIZED；0048 删除 visibility 列及公共分支，所有行仅按 tenant/clinic 限定。未新增公共读写/激活/跨诊所消费路径；真实 SQL 执行仍未验证 |
+| B3 保留 ID 不一致  | PASS（移除该模型分支） | 移除保留 ID 的特殊领域语义及 SQL 限制。省略 visibility 或 CLINIC_SCOPED 时，旧 ID 字符串与普通 scope 字符串同等处理，不再授权公共语义。未证明真实租户归属；后续 API 必须取已认证服务端 membership，不能把本纯函数当作权限校验                                |
+| B4 本工单交接门禁  | PASS                   | ACI-0227 恢复更新日志与历史节点；本轮 verify 的 handoff 错误只剩基点既有 ACI-0226 缺文件，无 ACI-0227 缺章节错误                                                                                                                                             |
 
 原 R1–R4 反例复跑：banxia=999 -> ABSTAINED / TCM_DOSE_RULE_UNWRITTEN；guangui+rougui -> BLOCKED；chansu=0 -> ZodError；伪造哈希、COVERED 空族以及重新计算哈希后的空十八反均拒绝。包内声明的 16 对十八反、9 对十九畏及身份组成员共 69 个组合，全部命中对应 checkKind 的 BLOCK，0 漏阻断。这是软件声明一致性，不是医学准确性或全药材覆盖验收。
 
@@ -38,21 +38,21 @@
 
 ## 实际执行
 
-| 检查 | 结果 |
-| --- | --- |
-| detached 固定 SHA；保护生产/业务路径 diff | PASS；candidate 实施树干净；reviewer tracked diff 为空；未改主树业务资产 |
-| corepack pnpm install --offline --frozen-lockfile --ignore-scripts | PASS；267 cached packages，0 downloads，未改变 lockfile |
-| Integration 定向 Vitest，8 文件 | 59 tests PASS（具体选择见下文；不与上轮不同选择的 63 项混算） |
-| Integration exec tsc --noEmit | PASS |
-| Integration exec vitest run | 163 files / 1092 tests PASS；既有 10 files / 20 tests SKIPPED |
-| Python test_ingestion_scaffold.py | 4 tests PASS，仅离线脚手架 |
-| reviewer review-probes-r3.ts | 原反例/visibility/scope/69 配伍组合结果如上 |
-| WorkItem/TaskRequest 自身 schema；9 引用/5 自哈希 | PASS；哈希不等于人类签名或批准 |
-| 新 scope 两个 TS 文件 ESLint | PASS |
-| candidate 变更范围 Prettier | FAIL，10 files；C1 |
-| previous..candidate / base..candidate diff --check | PASS / FAIL；C1 |
-| corepack pnpm verify | FAIL；agent-governance/work-items PASS，HANDOFF_CONTINUITY 仅基点 ACI-0226 缺 Task handoff；后续门禁未执行 |
-| postgres/psql 可用性；docker info ServerVersion | 无 postgres/psql；Docker info exit 1，dockerDesktopLinuxEngine pipe 不存在 |
+| 检查                                                               | 结果                                                                                                       |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| detached 固定 SHA；保护生产/业务路径 diff                          | PASS；candidate 实施树干净；reviewer tracked diff 为空；未改主树业务资产                                   |
+| corepack pnpm install --offline --frozen-lockfile --ignore-scripts | PASS；267 cached packages，0 downloads，未改变 lockfile                                                    |
+| Integration 定向 Vitest，8 文件                                    | 59 tests PASS（具体选择见下文；不与上轮不同选择的 63 项混算）                                              |
+| Integration exec tsc --noEmit                                      | PASS                                                                                                       |
+| Integration exec vitest run                                        | 163 files / 1092 tests PASS；既有 10 files / 20 tests SKIPPED                                              |
+| Python test_ingestion_scaffold.py                                  | 4 tests PASS，仅离线脚手架                                                                                 |
+| reviewer review-probes-r3.ts                                       | 原反例/visibility/scope/69 配伍组合结果如上                                                                |
+| WorkItem/TaskRequest 自身 schema；9 引用/5 自哈希                  | PASS；哈希不等于人类签名或批准                                                                             |
+| 新 scope 两个 TS 文件 ESLint                                       | PASS                                                                                                       |
+| candidate 变更范围 Prettier                                        | FAIL，10 files；C1                                                                                         |
+| previous..candidate / base..candidate diff --check                 | PASS / FAIL；C1                                                                                            |
+| corepack pnpm verify                                               | FAIL；agent-governance/work-items PASS，HANDOFF_CONTINUITY 仅基点 ACI-0226 缺 Task handoff；后续门禁未执行 |
+| postgres/psql 可用性；docker info ServerVersion                    | 无 postgres/psql；Docker info exit 1，dockerDesktopLinuxEngine pipe 不存在                                 |
 
 定向命令（仓库根执行）：
 

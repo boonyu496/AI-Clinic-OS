@@ -47,12 +47,11 @@ export function DrugErpMappingPanel() {
 
   useEffect(() => {
     let active = true;
-    void refresh()
-      .catch((requestError) => {
-        if (!active) return;
-        setError(errorMessage(requestError));
-        setState("unavailable");
-      });
+    void refresh().catch((requestError) => {
+      if (!active) return;
+      setError(errorMessage(requestError));
+      setState("unavailable");
+    });
     return () => {
       active = false;
     };
@@ -88,7 +87,8 @@ export function DrugErpMappingPanel() {
       {state === "ready" && (
         <>
           <p>
-            只能人工确认目录药品 UUID 与 ERP 商品编码。系统不会按药名或拼音自动绑定。
+            只能人工确认目录药品 UUID 与 ERP
+            商品编码。系统不会按药名或拼音自动绑定。
           </p>
           <ul className="clinic-admin-staff-list">
             {(mappings ?? []).length === 0 ? (
@@ -100,7 +100,8 @@ export function DrugErpMappingPanel() {
                     <strong>{item.erpItemCode}</strong>
                     <span>目录 {item.catalogItemId}</span>
                     <span>
-                      {item.specification} · {item.status} · v{item.mappingVersion}
+                      {item.specification} · {item.status} · v
+                      {item.mappingVersion}
                     </span>
                   </div>
                   {item.status === "ACTIVE" ? (
@@ -187,7 +188,8 @@ export function DrugErpMappingPanel() {
               </ul>
             ) : null}
             <p>
-              已选目录：{selectedName || "未选择"} ({catalogItemId || "无 UUID"})
+              已选目录：{selectedName || "未选择"} ({catalogItemId || "无 UUID"}
+              )
             </p>
             <label>
               ERP 商品编码
@@ -235,7 +237,9 @@ export function DrugErpMappingPanel() {
               <input
                 required
                 value={unitConversionVersion}
-                onChange={(event) => setUnitConversionVersion(event.target.value)}
+                onChange={(event) =>
+                  setUnitConversionVersion(event.target.value)
+                }
               />
             </label>
             <label className="clinic-admin-scribe-form__check">
@@ -247,7 +251,10 @@ export function DrugErpMappingPanel() {
               我确认这是人工核对后的唯一映射，不是按药名、拼音或相似字符串自动匹配。
             </label>
             {error ? <p role="alert">{error}</p> : null}
-            <Button disabled={working || !acknowledged || !catalogItemId} type="submit">
+            <Button
+              disabled={working || !acknowledged || !catalogItemId}
+              type="submit"
+            >
               确认映射
             </Button>
           </form>

@@ -44,9 +44,7 @@
         "when": "BEFORE_EXECUTION",
         "approver_role": "PROJECT_OWNER",
         "decision": "APPROVE_OR_REJECT",
-        "evidence_kinds": [
-          "owner_chat_authorization"
-        ]
+        "evidence_kinds": ["owner_chat_authorization"]
       }
     ]
   },

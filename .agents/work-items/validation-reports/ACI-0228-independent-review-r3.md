@@ -23,16 +23,16 @@
 
 ## 实跑证据与未验证
 
-| 检查 | 实际结果 |
-| --- | --- |
-| detached SHA、16/16 AgentOutput changed_paths、`c97d1a5..0c7ed0d` diff --check | PASS |
-| offline frozen install | PASS；267 cached packages，0 downloads |
-| 定向 Integration Vitest（含 scope） | 5 files / 26 tests PASS |
-| Integration 全套 | 167 files / 1115 tests PASS；10 files / 20 tests SKIPPED |
-| Integration typecheck、切片 ESLint/Prettier、Python scaffold | PASS；Python 10 tests PASS |
-| WorkItem / TaskRequest / AgentOutput 自哈希、repo 引用 | 3 自哈希 / 11 引用 PASS；不是人类签名 |
-| `check-work-items` / `check-handoffs` | PASS / FAIL；后者仅基点 ACI-0226 缺 Task handoff |
-| 独立反例 | 姓名空键合并、重复 NEDL 编码 ID、跨诊所固定 ID、自填 env 和合成标签准入均复现；见 R3-1/2/3 |
+| 检查                                                                           | 实际结果                                                                                   |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| detached SHA、16/16 AgentOutput changed_paths、`c97d1a5..0c7ed0d` diff --check | PASS                                                                                       |
+| offline frozen install                                                         | PASS；267 cached packages，0 downloads                                                     |
+| 定向 Integration Vitest（含 scope）                                            | 5 files / 26 tests PASS                                                                    |
+| Integration 全套                                                               | 167 files / 1115 tests PASS；10 files / 20 tests SKIPPED                                   |
+| Integration typecheck、切片 ESLint/Prettier、Python scaffold                   | PASS；Python 10 tests PASS                                                                 |
+| WorkItem / TaskRequest / AgentOutput 自哈希、repo 引用                         | 3 自哈希 / 11 引用 PASS；不是人类签名                                                      |
+| `check-work-items` / `check-handoffs`                                          | PASS / FAIL；后者仅基点 ACI-0226 缺 Task handoff                                           |
+| 独立反例                                                                       | 姓名空键合并、重复 NEDL 编码 ID、跨诊所固定 ID、自填 env 和合成标签准入均复现；见 R3-1/2/3 |
 
 当前主机没有 `psql`/`docker`；未执行真 PostgreSQL 0048 迁移、跨诊所 PK/并发、事务回滚和失败审计，亦未执行全量 `pnpm verify`（ACI-0226 交接门禁先阻断）。未访问真实患者、Medplum/ERPNext、live 外部来源、浏览器/E2E、部署。知识参考层不是病历；`clinic.p0.core` v1 生产钉扎不变，ADR-035 仍 Proposed；没有独立临床会签或发布许可。
 

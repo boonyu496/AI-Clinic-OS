@@ -378,9 +378,9 @@ describe("Clinic Admin scribe runtime custody", () => {
     expect(JSON.stringify(configured.json())).not.toContain(
       "synthetic-asr-key-never-echo",
     );
-    expect(await custody.hasConfiguredSecret(headersScope, "ASR_TRANSCRIPTION")).toBe(
-      false,
-    );
+    expect(
+      await custody.hasConfiguredSecret(headersScope, "ASR_TRANSCRIPTION"),
+    ).toBe(false);
 
     const status = await app.inject({
       method: "GET",

@@ -235,7 +235,10 @@ async function appendAuditOrThrow(
 }
 
 function mapInventoryReadError(error: unknown): never {
-  if (error instanceof Error && error.message === "INVALID_OR_STALE_ERP_INVENTORY_SNAPSHOT") {
+  if (
+    error instanceof Error &&
+    error.message === "INVALID_OR_STALE_ERP_INVENTORY_SNAPSHOT"
+  ) {
     throw new AppError(
       409,
       "FEFO_SNAPSHOT_STALE",
@@ -378,8 +381,8 @@ async function encounterFefoPreview(input: {
         lineId: line.lineId,
         mappingOutcome: "UNAVAILABLE",
         requestedQuantity: line.totalQuantity,
-        requestedUnit: requestedDispensePreviewFromSignedLine(line)
-          .requestedUnit,
+        requestedUnit:
+          requestedDispensePreviewFromSignedLine(line).requestedUnit,
         preview: null,
         recommendedIdentity: null,
         block: { code, message },

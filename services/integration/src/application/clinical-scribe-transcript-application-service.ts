@@ -78,9 +78,7 @@ function domainError(error: unknown): AppError {
   }
   if (error instanceof AsrBatchTranscriptionError) {
     const nestedCause =
-      error.cause &&
-      typeof error.cause === "object" &&
-      "code" in error.cause
+      error.cause && typeof error.cause === "object" && "code" in error.cause
         ? error.cause
         : error;
     return new AppError(503, error.code, error.message, error.retryable, {
@@ -313,9 +311,8 @@ export class ClinicalScribeTranscriptApplicationService {
       input.context,
       input.encounterId,
     );
-    const session = await this.dependencies.sessionRepository.findScopedSession(
-      input,
-    );
+    const session =
+      await this.dependencies.sessionRepository.findScopedSession(input);
     if (!session) {
       throw new AppError(
         404,

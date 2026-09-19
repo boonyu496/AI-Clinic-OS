@@ -1,4 +1,10 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DrugErpMappingPanel } from "./AppDrugErpMappingPanel";
 
@@ -67,7 +73,9 @@ describe("DrugErpMappingPanel", () => {
     fireEvent.change(screen.getByLabelText("检索本诊所临床药品"), {
       target: { value: "阿莫西林" },
     });
-    fireEvent.click(await screen.findByRole("button", { name: /选择 阿莫西林胶囊/ }));
+    fireEvent.click(
+      await screen.findByRole("button", { name: /选择 阿莫西林胶囊/ }),
+    );
     fireEvent.change(screen.getByLabelText("ERP 商品编码"), {
       target: { value: "ACI0146-SYNTH-DRUG" },
     });
@@ -75,9 +83,7 @@ describe("DrugErpMappingPanel", () => {
       target: { value: "synthetic-uom-v1" },
     });
     expect(screen.getByRole("button", { name: "确认映射" })).toBeDisabled();
-    fireEvent.click(
-      screen.getByLabelText(/我确认这是人工核对后的唯一映射/),
-    );
+    fireEvent.click(screen.getByLabelText(/我确认这是人工核对后的唯一映射/));
     expect(screen.getByRole("button", { name: "确认映射" })).toBeEnabled();
     fireEvent.click(screen.getByRole("button", { name: "确认映射" }));
     await waitFor(() => {
@@ -99,6 +105,8 @@ describe("DrugErpMappingPanel", () => {
       erpItemCode: "ACI0146-SYNTH-DRUG",
       humanConfirmedUniqueMapping: true,
     });
-    expect(JSON.parse(String(writeCall?.[1]?.body)).chineseName).toBeUndefined();
+    expect(
+      JSON.parse(String(writeCall?.[1]?.body)).chineseName,
+    ).toBeUndefined();
   });
 });

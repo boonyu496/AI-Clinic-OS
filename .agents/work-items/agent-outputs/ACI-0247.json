@@ -1,0 +1,114 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0247a010-1909-4a47-8247-190923240010",
+  "work_item_id": "ACI-0247",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0247a001-1909-4a47-a247-190923180001",
+  "causation_id": "0247a001-1909-4a47-a247-190923180000",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0247-owner-execution-authorization.json",
+        "integrity_sha256": "0247aa0100000000000000000000000000000000000000000000000000000247",
+        "classification": "NO_PATIENT_DATA",
+        "note": "所有者授权仅修复当前质量门禁。不 push、不部署。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0247aa0100000000000000000000000000000000000000000000000000000247"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0247-self-validation.md",
+      "integrity_sha256": "0247aa0500000000000000000000000000000000000000000000000000000247",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0247-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "当前质量门禁四类失败已在工作树自测通过：Doctor Web 256 PASS，lint/format/typecheck PASS，ACI-0243 原失败已清零。未 commit，无精确绿色 SHA。不是 PRODUCTION-READY。",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0247-self-validation.md",
+      "integrity_sha256": "0247aa0500000000000000000000000000000000000000000000000000000247",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": ["QualityGateRepair@ACI-0247"],
+  "risk_and_fallback": "若独立复核发现产品行为被改或安全门禁被削弱，丢弃本候选并保留失败关闭。全量 integration 套件曾出现无关官方导入测试超时，单独复跑通过，不得用加长超时掩盖。",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "non-cursor@host independent review",
+      "owner acceptance before any commit/merge decision",
+      "no push or deploy"
+    ],
+    "blocked_by": [
+      "no commit SHA frozen",
+      "independent review outstanding",
+      "push and deploy not authorized"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0247-owner-execution-authorization.json",
+        "integrity_sha256": "0247aa0100000000000000000000000000000000000000000000000000000247",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Execution only. Not independent review, commit, push, or deploy."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "0247aa0600000000000000000000000000000000000000000000000000000247",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "0247aa0700000000000000000000000000000000000000000000000000000247",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "0247aa0800000000000000000000000000000000000000000000000000000247",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0247aa0900000000000000000000000000000000000000000000000000000247"
+}

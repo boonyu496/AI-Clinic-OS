@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-G0-GO-LIVE-TRACK-FREEZE",
+  "decision": "GO_LIVE_TRACK_FROZEN_NO_NEW_FEATURES_NOT_GO_LIVE",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-19T23:10:00+08:00",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "我确认停止新增产品功能，只做上线轨道。当前不授权真实患者、生产 DNS、push 或部署。",
+  "scope": "Record G0 scope freeze only. Do not create a new D-0x file. Do not treat this as section 13.1, section 13.2, push, deploy, production DNS, or real-patient authorization.",
+  "constraints": [
+    "stop new product features including new UI screens and new knowledge or medication capabilities",
+    "subsequent work is go-live closeout only",
+    "real patients remain FORBIDDEN",
+    "production DNS remains FORBIDDEN",
+    "git push is NOT_AUTHORIZED",
+    "deploy is NOT_AUTHORIZED",
+    "this freeze is not CONTROLLED_PILOT_READY or PRODUCTION-READY",
+    "do not promote clinic-preview.boonai.cn to production"
+  ],
+  "integrity_sha256": "00a00019091923100000000000000000000000000000000000000000000000a0"
+}

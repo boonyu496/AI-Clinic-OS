@@ -548,9 +548,8 @@ describe("dispense verification API", () => {
   });
 
   it("fails closed without an ACTIVE mapping and does not query ERP inventory", async () => {
-    const { InMemoryClinicalDrugErpMappingRepository } = await import(
-      "../adapters/construction/in-memory-clinical-drug-erp-mapping-repository.js"
-    );
+    const { InMemoryClinicalDrugErpMappingRepository } =
+      await import("../adapters/construction/in-memory-clinical-drug-erp-mapping-repository.js");
     const reader = inventoryReader();
     const app = await appWith({
       erpNextInventoryReader: reader,
@@ -607,9 +606,8 @@ describe("dispense verification API", () => {
   });
 
   it("does not query ERP on GET when the catalog item is unmapped", async () => {
-    const { InMemoryClinicalDrugErpMappingRepository } = await import(
-      "../adapters/construction/in-memory-clinical-drug-erp-mapping-repository.js"
-    );
+    const { InMemoryClinicalDrugErpMappingRepository } =
+      await import("../adapters/construction/in-memory-clinical-drug-erp-mapping-repository.js");
     const reader = inventoryReader();
     const app = await appWith({
       erpNextInventoryReader: reader,

@@ -163,20 +163,20 @@ export function BillingPanel({
           </StatusBadge>
         </header>
       ) : (
-      <header className="page-heading">
-        <div>
-          <p className="eyebrow">经营信息参考</p>
-          <h2>经营收费</h2>
-          <p>
-            {state === "configured"
-              ? "服务项目价目来自 ERP 快照；付款只登记现金或外部已确认结果。作废与退款保留原单，日结差异只显示不改账。"
-              : "服务项目、收费记录和日报由独立经营来源提供。"}
-          </p>
-        </div>
-        <StatusBadge tone={state === "configured" ? "success" : "neutral"}>
-          {state === "configured" ? "收费单据" : "仅查看"}
-        </StatusBadge>
-      </header>
+        <header className="page-heading">
+          <div>
+            <p className="eyebrow">经营信息参考</p>
+            <h2>经营收费</h2>
+            <p>
+              {state === "configured"
+                ? "服务项目价目来自 ERP 快照；付款只登记现金或外部已确认结果。作废与退款保留原单，日结差异只显示不改账。"
+                : "服务项目、收费记录和日报由独立经营来源提供。"}
+            </p>
+          </div>
+          <StatusBadge tone={state === "configured" ? "success" : "neutral"}>
+            {state === "configured" ? "收费单据" : "仅查看"}
+          </StatusBadge>
+        </header>
       )}
 
       <Card title="经营收费来源状态">
@@ -320,8 +320,8 @@ export function BillingPanel({
                 ) : null}
                 {(charge.lines ?? []).map((line) => (
                   <p key={`${line.lineId}-ids`}>
-                    {line.serviceNameSnapshot} · 项目{" "}
-                    {line.serviceItemId} · ERP {line.erpItemCode}
+                    {line.serviceNameSnapshot} · 项目 {line.serviceItemId} · ERP{" "}
+                    {line.erpItemCode}
                   </p>
                 ))}
               </details>

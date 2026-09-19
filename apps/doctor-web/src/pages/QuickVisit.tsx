@@ -180,125 +180,130 @@ export function QuickVisit({
               先搜索历史患者；系统只给出候选，必须由医护人员人工确认。
             </p>
             <div className="quick-visit-layout">
-            <form className="quick-visit-form" onSubmit={findPatients}>
-              <label>
-                姓名
-                <input
-                  autoComplete="off"
-                  name="name"
-                  onChange={(event) => setName(event.target.value)}
-                  type="text"
-                  value={name}
-                />
-              </label>
-              <label>
-                手机号
-                <input
-                  autoComplete="off"
-                  inputMode="tel"
-                  name="phone"
-                  onChange={(event) => setPhone(event.target.value)}
-                  type="tel"
-                  value={phone}
-                />
-              </label>
-              <label>
-                患者号
-                <input
-                  autoComplete="off"
-                  name="patientNumber"
-                  onChange={(event) => setPatientNumber(event.target.value)}
-                  type="text"
-                  value={patientNumber}
-                />
-              </label>
-              <div className="form-row">
+              <form className="quick-visit-form" onSubmit={findPatients}>
                 <label>
-                  性别
-                  <select
-                    name="gender"
-                    onChange={(event) =>
-                      setGender(
-                        event.target.value
-                          ? (event.target
-                              .value as PatientRegistrationInput["gender"])
-                          : undefined,
-                      )
-                    }
-                    value={gender ?? ""}
-                  >
-                    <option value="">请选择</option>
-                    <option value="female">女</option>
-                    <option value="male">男</option>
-                    <option value="other">其他</option>
-                    <option value="unknown">未知</option>
-                  </select>
-                </label>
-                <label>
-                  出生日期
+                  姓名
                   <input
-                    name="birthDate"
-                    onChange={(event) => setBirthDate(event.target.value)}
-                    type="date"
-                    value={birthDate}
+                    autoComplete="off"
+                    name="name"
+                    onChange={(event) => setName(event.target.value)}
+                    type="text"
+                    value={name}
                   />
                 </label>
-              </div>
-              <Button disabled={working} type="submit" variant="primary">
-                {working ? "正在处理…" : "搜索历史患者"}
-              </Button>
-            </form>
-
-            {error && (
-              <div className="form-error" role="alert">
-                {error}
-              </div>
-            )}
-
-            {searched && (
-              <section aria-label="患者搜索结果" className="candidate-results">
-                <div className="candidate-results__heading">
-                  <strong>
-                    {candidates.length > 0
-                      ? `发现 ${candidates.length} 位候选患者`
-                      : "未找到历史患者"}
-                  </strong>
-                  <span>请核对脱敏信息，系统不会自动确认身份。</span>
-                </div>
-                {candidates.map((candidate) => (
-                  <article className="patient-candidate" key={candidate.id}>
-                    <div>
-                      <strong>{candidate.displayName}</strong>
-                      <span>
-                        {genderLabel(candidate.gender)}
-                        {candidate.birthDate ? ` · ${candidate.birthDate}` : ""}
-                      </span>
-                      {candidate.maskedPhone && (
-                        <span>手机号：{candidate.maskedPhone}</span>
-                      )}
-                      {candidate.patientNumber && (
-                        <span>患者号：{candidate.patientNumber}</span>
-                      )}
-                    </div>
-                    <Button
-                      disabled={working}
-                      onClick={() => void beginEncounter(candidate)}
+                <label>
+                  手机号
+                  <input
+                    autoComplete="off"
+                    inputMode="tel"
+                    name="phone"
+                    onChange={(event) => setPhone(event.target.value)}
+                    type="tel"
+                    value={phone}
+                  />
+                </label>
+                <label>
+                  患者号
+                  <input
+                    autoComplete="off"
+                    name="patientNumber"
+                    onChange={(event) => setPatientNumber(event.target.value)}
+                    type="text"
+                    value={patientNumber}
+                  />
+                </label>
+                <div className="form-row">
+                  <label>
+                    性别
+                    <select
+                      name="gender"
+                      onChange={(event) =>
+                        setGender(
+                          event.target.value
+                            ? (event.target
+                                .value as PatientRegistrationInput["gender"])
+                            : undefined,
+                        )
+                      }
+                      value={gender ?? ""}
                     >
-                      确认并接诊
-                    </Button>
-                  </article>
-                ))}
-                <Button
-                  disabled={working}
-                  onClick={() => void createAndBeginEncounter()}
-                  variant="quiet"
-                >
-                  {candidates.length > 0
-                    ? "以上均不是，创建新患者并接诊"
-                    : "创建新患者并接诊"}
+                      <option value="">请选择</option>
+                      <option value="female">女</option>
+                      <option value="male">男</option>
+                      <option value="other">其他</option>
+                      <option value="unknown">未知</option>
+                    </select>
+                  </label>
+                  <label>
+                    出生日期
+                    <input
+                      name="birthDate"
+                      onChange={(event) => setBirthDate(event.target.value)}
+                      type="date"
+                      value={birthDate}
+                    />
+                  </label>
+                </div>
+                <Button disabled={working} type="submit" variant="primary">
+                  {working ? "正在处理…" : "搜索历史患者"}
                 </Button>
-              </section>
-            )}
+              </form>
+
+              {error && (
+                <div className="form-error" role="alert">
+                  {error}
+                </div>
+              )}
+
+              {searched && (
+                <section
+                  aria-label="患者搜索结果"
+                  className="candidate-results"
+                >
+                  <div className="candidate-results__heading">
+                    <strong>
+                      {candidates.length > 0
+                        ? `发现 ${candidates.length} 位候选患者`
+                        : "未找到历史患者"}
+                    </strong>
+                    <span>请核对脱敏信息，系统不会自动确认身份。</span>
+                  </div>
+                  {candidates.map((candidate) => (
+                    <article className="patient-candidate" key={candidate.id}>
+                      <div>
+                        <strong>{candidate.displayName}</strong>
+                        <span>
+                          {genderLabel(candidate.gender)}
+                          {candidate.birthDate
+                            ? ` · ${candidate.birthDate}`
+                            : ""}
+                        </span>
+                        {candidate.maskedPhone && (
+                          <span>手机号：{candidate.maskedPhone}</span>
+                        )}
+                        {candidate.patientNumber && (
+                          <span>患者号：{candidate.patientNumber}</span>
+                        )}
+                      </div>
+                      <Button
+                        disabled={working}
+                        onClick={() => void beginEncounter(candidate)}
+                      >
+                        确认并接诊
+                      </Button>
+                    </article>
+                  ))}
+                  <Button
+                    disabled={working}
+                    onClick={() => void createAndBeginEncounter()}
+                    variant="quiet"
+                  >
+                    {candidates.length > 0
+                      ? "以上均不是，创建新患者并接诊"
+                      : "创建新患者并接诊"}
+                  </Button>
+                </section>
+              )}
             </div>
           </>
         )}

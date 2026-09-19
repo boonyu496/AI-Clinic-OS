@@ -31,7 +31,6 @@
 - ACI-0245 X1 已独立复核 `VALIDATED_CANDIDATE`（exact SHA `d3c17c426474b25b1f626bfb492e9bfb27350066`，VR-024501）；AP-024501 已签发。会签仍 BLOCKED。浏览器 E2E `NOT_TESTED`。不是 `PRODUCTION-READY`。
 - ACI-0246 P1 现场与生产准入矩阵已独立复核 `VALIDATED_CANDIDATE`（exact SHA `cb32a4a162b5621e7517afd821f84787d347cab0`，VR-024601）；AP-024601 已签发。总状态 `SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD`。所有者已明确授权全系列合入 main 交付基线。
 
-
 ## 2. 每次开工粘贴的提示词
 
 每次开**新聊天**，粘贴以下全文，把 `ACI-XXXX` / 标签换成当前工单，并 `@` 该工单 JSON。不要在同一超长会话里连做 V1→S1→R1。

@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  allowedDoseUnits,
-  allowedFrequencies,
-  allowedRoutes,
   validateStructuredDrugInstruction,
   type StructuredDrugInstruction,
 } from "./knowledge-drug-instruction.js";
@@ -179,7 +176,8 @@ describe("knowledge-drug-instruction domain model", () => {
         ...validInstructionInput,
         adultDosage: {
           ...validInstructionInput.adultDosage,
-          doseUnit: "tablets" as any,
+          doseUnit:
+            "tablets" as unknown as StructuredDrugInstruction["adultDosage"]["doseUnit"],
         },
       }),
     ).toThrow('剂量单位 doseUnit "tablets" 不在允许列表中');
@@ -191,7 +189,8 @@ describe("knowledge-drug-instruction domain model", () => {
         ...validInstructionInput,
         adultDosage: {
           ...validInstructionInput.adultDosage,
-          route: "sublingual" as any,
+          route:
+            "sublingual" as unknown as StructuredDrugInstruction["adultDosage"]["route"],
         },
       }),
     ).toThrow('给药途径 route "sublingual" 不在允许列表中');
@@ -201,7 +200,8 @@ describe("knowledge-drug-instruction domain model", () => {
         ...validInstructionInput,
         adultDosage: {
           ...validInstructionInput.adultDosage,
-          frequency: "every2hours" as any,
+          frequency:
+            "every2hours" as unknown as StructuredDrugInstruction["adultDosage"]["frequency"],
         },
       }),
     ).toThrow('给药频次 frequency "every2hours" 不在允许列表中');
@@ -224,7 +224,8 @@ describe("knowledge-drug-instruction domain model", () => {
     expect(() =>
       validateStructuredDrugInstruction({
         ...validInstructionInput,
-        reviewStatus: "PUBLISHED" as any,
+        reviewStatus:
+          "PUBLISHED" as unknown as StructuredDrugInstruction["reviewStatus"],
       }),
     ).toThrow('审核状态 reviewStatus "PUBLISHED" 无效。');
   });

@@ -30,6 +30,7 @@
 ## 二、VR-023601 三项阻断项（P1）返修核验
 
 ### P1-1：未映射 NMPA 不得入库（显式映射核验与失败关闭）
+
 - **复核规则**：Python 合并器和 TS `importWesternOfficialIdentity` 必须对照显式 `productLinks`。伪造 `generatedBy`、未登记批准文号、link 不符、重复 link、纯 NEDL 行夹带批准文号/厂家，必须全部失败关闭，不写入 release 与 child 行。
 - **代码实现**：
   1. `tools/knowledge-ingestion/scripts/parse_nedl_identity.py`：`product_links_by_nedl` 增加重复 `nedlCode` 冲突检测及跨码批准文号冲突检测；`merge_official_identity` 强制校验侧车数据源一致性；纯 NEDL 行若夹带批准文号或厂家，坚决抛出 `KNOWLEDGE_LIVE_SOURCE_NOT_AUTHORIZED`；批准文号必须严格取自 NMPA 侧车已核验数据。
@@ -42,6 +43,7 @@
 - **裁决**：**PASS**。
 
 ### P1-2：提交回执丢失保持结果不明（原键只读核对与不明态传播）
+
 - **复核规则**：共享 persist helper 在回执丢失时通过原 `releaseId/auditId` 做只读核对；若真实已写入则记成功，核不实或读取超时则返回 `KNOWLEDGE_WRITE_OUTCOME_UNKNOWN`，绝不得误写 `KNOWLEDGE_RELEASE_IMPORT_FAILED` 审计；CLI 明确要求不得换新键盲重试。
 - **代码实现**：
   1. `knowledge-western-import-entry.ts`：新增 `commitStagedWesternKnowledgeRelease` 与 `confirmWesternImportWrite`。当保存事务抛出异常时，先只读检查库中是否存在对应 `releaseId`（STAGED+DRAFT、行数一致）及 `auditId` 成功审计。若核实已写成，返回 staged 成功；若未核实或读取异常，保持 `KNOWLEDGE_WRITE_OUTCOME_UNKNOWN` 并保留原 `auditId`，禁止写假失败审计。
@@ -53,6 +55,7 @@
 - **裁决**：**PASS**。
 
 ### P1-3：官方 DRAFT 带可审核锚点（来源 URL/版本/摘录哈希落库）
+
 - **复核规则**：官方 DRAFT 批次写入 `sourceUrl`、`versionLabel`、`sourceRevision`（摘录哈希）；测试夹具标记为 `TEST_EXTRACT_UNVERIFIED`，操作者摘录标记为 `OPERATOR_NOTICE_UNVERIFIED`，不得自称已核验公告。
 - **代码实现**：
   1. `parse_nedl_identity.py`：新增 `official_extract_revision` 与 `official_payload_provenance`，自动计算输入摘录的 SHA-256 哈希作为 `sourceRevision`；受控测试夹具写入 `TEST_EXTRACT_UNVERIFIED`，外部传入标记为 `OPERATOR_NOTICE_UNVERIFIED`；
@@ -69,16 +72,16 @@
 
 在隔离工作树 `C:\Temp\clinic-aci0236-review-2cbf6e5` 独立执行：
 
-| 检查项 | 命令 | 执行结果 | 耗时/备注 |
-| :--- | :--- | :--- | :--- |
-| **Python 测试** | `python tools/knowledge-ingestion/scripts/test_ingestion_scaffold.py` | **43 passed** | 10.45s，覆盖官方与合成脚手架 |
-| **Integration 定向** | `pnpm --filter @ai-clinic/integration exec vitest run ...` (5 文件) | **38 passed** | 1.45s，含官方导入、CLI、迁移编号 |
-| **Integration 扩展** | `vitest run ...` (8 文件) | **62 passed** | 4.61s，含方剂、审核、发布全链路回归 |
-| **独立复核探针** | `vitest run src/domain/independent-review-probe-2cbf6e5.test.ts` | **7 passed** | 334ms，7 项对抗性安全负例全绿 |
-| **TypeScript 检查** | `pnpm --filter @ai-clinic/integration exec tsc --noEmit` | **PASS (0 errors)** | 编译 0 错误 |
-| **代码样式检查** | `pnpm exec prettier --check ...` | **PASS** | 全部符合 Prettier 规范 |
-| **静态语法分析** | `pnpm exec eslint ...` | **PASS (0 errors/warnings)** | 0 报错 |
-| **治理脚本四检** | `check-governance` / `check-work-items` / `check-handoffs` (109 tasks) / `check-sensitive-logs` | **PASS** | 全绿 |
+| 检查项               | 命令                                                                                            | 执行结果                     | 耗时/备注                           |
+| :------------------- | :---------------------------------------------------------------------------------------------- | :--------------------------- | :---------------------------------- |
+| **Python 测试**      | `python tools/knowledge-ingestion/scripts/test_ingestion_scaffold.py`                           | **43 passed**                | 10.45s，覆盖官方与合成脚手架        |
+| **Integration 定向** | `pnpm --filter @ai-clinic/integration exec vitest run ...` (5 文件)                             | **38 passed**                | 1.45s，含官方导入、CLI、迁移编号    |
+| **Integration 扩展** | `vitest run ...` (8 文件)                                                                       | **62 passed**                | 4.61s，含方剂、审核、发布全链路回归 |
+| **独立复核探针**     | `vitest run src/domain/independent-review-probe-2cbf6e5.test.ts`                                | **7 passed**                 | 334ms，7 项对抗性安全负例全绿       |
+| **TypeScript 检查**  | `pnpm --filter @ai-clinic/integration exec tsc --noEmit`                                        | **PASS (0 errors)**          | 编译 0 错误                         |
+| **代码样式检查**     | `pnpm exec prettier --check ...`                                                                | **PASS**                     | 全部符合 Prettier 规范              |
+| **静态语法分析**     | `pnpm exec eslint ...`                                                                          | **PASS (0 errors/warnings)** | 0 报错                              |
+| **治理脚本四检**     | `check-governance` / `check-work-items` / `check-handoffs` (109 tasks) / `check-sensitive-logs` | **PASS**                     | 全绿                                |
 
 ---
 

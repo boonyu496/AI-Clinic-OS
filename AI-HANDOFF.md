@@ -6656,3 +6656,244 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   2. 覆盖系统临时快照 C:\Temp\ai-clinic-os-handoff.md；
   3. 完成 main 分支提交与交付报告。
 - 建议技能：治理交接与分支交付。
+
+## 2026-09-19 21:30 GMT+8 — cursor@host — 用药推荐软件切片自查并发布到合成预览（DEPLOYED_PREVIEW）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 21:30 GMT+8；**DEPLOYED_PREVIEW / SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD**。本地 `main` HEAD `f234ad2a523a6ce5fb51a25a2a534af7e8ea3baa`（含合入 `cf30d0c`）。未 push origin（仍领先 origin/main 55）。未改 `clinic.boonai.cn` DNS。不是 `PRODUCTION-READY`，不是 `E2E-VERIFIED`。
+- 任务目标：所有者要求自查医生用药推荐是否全部做完；若无问题则部署到线上。线上按既有合成入口理解为 `https://clinic-preview.boonai.cn/`，不是正式生产域名。
+- 完成结果：
+  1. 软件切片 ACI-0238～ACI-0246 已 ACCEPTED 并合入本地 main。医生工作台已接线 `MedicationCandidatesPanel`；apply 只写处方草稿。
+  2. 本地测试：integration 用药/安全相关 11 files / 126 passed；doctor-web `MedicationCandidatesPanel` 1 file / 13 passed；integration 与 doctor-web `tsc --noEmit` PASS。
+  3. 合成预览已发布：前端 `current` → `/opt/clinic-preview/releases/v2-med-rec-f234ad2-20260919`（`index-cpPHuVF1.js` / `index-CEXJlkXk.css`）。Integration 叠加 dist 与迁移 `0048`–`0061`（含 0059 说明书、0060 候选 run/audit、0061 撤回审计）。公网 `/api/health/ready` 为 ok。未认证 `POST /v1/encounters/:id/medication-candidates` 返回 400 校验错误而非 404。
+  4. 浏览器：预览登录页可打开；静态包含「用药方案候选 / 请求用药候选」。登录后接诊点选候选本轮 `NOT_TESTED`。
+- 变更文件：`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`；`AI-ONDUTY.md`；`AI-HANDOFF.md`；`C:\Temp\ai-clinic-os-handoff.md`。临床机 `/opt/clinic-preview/releases/v2-med-rec-f234ad2-20260919` 与 Integration 容器 dist/migrations/resources。未改经营机、未改 `.env.cloud-test`。
+- 实际检查：本地定向 Vitest 与 tsc 如上。云端健康检查 PASS；迁移账本已含 0048–0061；公网 HTML 已切新资源。未跑全量 integration、未跑浏览器登录后 E2E、未连真实患者、未 push。
+- 数据归属/权限/审计/临床安全影响：Medplum 仍为临床事实源，ERPNext 仍为经营库存源，知识仍属 Knowledge Engine。候选 apply 仍只写 `prescription_draft`。正式签方仍为医生显式动作。已会签西药 `clinic.p0.core` v1 未改写。中药/跨药种未会签保持关闭/弃答。第 13.4 节仍冻结。
+- 阻塞或剩余风险：K1 真实许可说明书发布清单仍 BLOCKED，预览上无官方已发布知识时 L4 会诚实弃答/空候选。T1/X1 医师会签仍 BLOCKED。交付计划第 13.1/13.2 节仍 WITHHELD。本地 main 未推远程。回滚前端：`ln -sfn /opt/clinic-preview/releases/v2-doctor-workspace-v4-golden-final-20260916-29 /opt/clinic-preview/current`。Integration 回滚包：`/root/integration-pre-med-rec-f234ad2.tgz`。
+- 下一步明确动作：所有者硬刷新 `https://clinic-preview.boonai.cn/` 用合成医生账号进入接诊，查看右侧「用药方案候选」。若要官方说明书真实候选，需另开 K1 许可包与医师审核发布。不要把本预览升为 `clinic.boonai.cn` 生产。
+- 建议技能：合成云主机操作、浏览器实链核验。
+
+## 2026-09-19 21:45 GMT+8 — cursor@host — 正式上线缺口只读评估（ASSESSMENT）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 21:45 GMT+8；**ASSESSMENT**。只读对照 `PROJECT-PROGRESS-AND-REMAINING-WORK.md`、`NEXT-TASK-ROADMAP.md`、ACI-0246 准入矩阵、交付计划第 13 节、`HUMAN-DECISION-PACK`、`docs/20-GO-LIVE-ROLLBACK.md` 与末条交接。未改业务代码、未 merge/push/deploy。不是 `PRODUCTION-READY`。
+- 任务目标：回答所有者「正式上线还差什么、为什么做了这么多仍未上线」。
+- 完成结果：结论是软件切片高完成度、合成预览已部署，正式上线仍为 `PRODUCTION_ENABLEMENT_WITHHELD`。未关项是 T-01～T-10 现场/生产列、K1/TCM 会签、第 13.1/13.2 节人类签字；D-07 已冻结为现在不上真实患者。拖延主因是把「代码闭环」当成「上线」，以及 V2 UI / 用药知识等平行扩围，而不是 P0 主路径还缺一整块功能。
+- 变更文件：`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：只读文档与最新交接；未跑测试、真库、浏览器、现场。
+- 数据归属/权限/审计/临床安全影响：无代码变更。临床事实仍归 Medplum，经营库存仍归 ERPNext，知识仍归 Knowledge Engine。真实患者与生产 DNS 继续禁止。
+- 阻塞或剩余风险：与末条预览交接相同；本评估不关闭任何 T 项或 13 节门禁。
+- 下一步明确动作：若目标改为上线，停止新增产品切片，按 T-06 → T-01 → T-05 → T-04 → T-08 → 第 13.1 节推进生产装配与试点签字。不要把 `clinic-preview.boonai.cn` 升为生产。
+- 建议技能：`handoff`。
+
+## 2026-09-19 21:50 GMT+8 — cursor@host — 只做上线执行顺序（ASSESSMENT）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 21:50 GMT+8；**ASSESSMENT**。只读给出顺序，不定日期。未改业务代码，未开生产工单，未部署。不是 `PRODUCTION-READY`。
+- 任务目标：按「只做上线、不再加功能」列出执行顺序。
+- 完成结果：顺序为锁定范围 → 钉发布 SHA/T-10 → T-06 成都装配 → T-01 生产身份 → T-04 告警与 T-05 备份恢复 → T-09 故障注入 → 生产栈 P0 合成 E2E → T-08 现场走查 → P-02 培训 → 第 13.1 节签字 → P-03 空库真实试点 → 第 13.2 节签字。T-02/T-07/K1/中药会签/V2/新功能明确后置或跳过。
+- 变更文件：`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：对照进度清单 T/P 项与 D-01～D-07 冻结口径。未跑测试/现场。
+- 数据归属/权限/审计/临床安全影响：无代码变更。本顺序不是部署授权；T-06 仍须所有者另开受控工单。
+- 阻塞或剩余风险：D-07 仍为现在不上真实患者，第 13.1 节签字前不得录入真实病人。
+- 下一步明确动作：等待所有者确认本顺序并授权第一张生产装配工单（钉 SHA + T-10，随后 T-06）。
+- 建议技能：`handoff`。
+
+## 2026-09-19 21:55 GMT+8 — cursor@host — 中西药/知识数据/用药推荐/录音完成度核对（ASSESSMENT）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 21:55 GMT+8；**ASSESSMENT**。只读核对规则包、知识夹具、K1 清单、L4 提出器与录音运行时。未改业务代码。不是 `PRODUCTION-READY`。
+- 任务目标：核实中西药是否写好、数据是否已采集、用药推荐与就诊录音是否完成。
+- 完成结果：软件切片均已写好。西药安全包 26 种已会签；中药安全包约 59 味已写未会签；跨药种 pairwise 为空。知识库只有合成/官方身份样例（NEDL 2 条、中药夹具各 1 条），K1 许可包与发布清单为空。L4 默认合成提出器，无已发布许可知识则空候选/弃答。录音链路代码与讯飞适配器已写，D-03 仍 RUNTIME_LOCKED，未配密钥、未批告知全文则 fail-closed。
+- 变更文件：`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：读取 `clinic-p0-core-v1.json`、`clinic-p0-tcm-core-v1.json`、`clinic-p0-cross-check-v1.json`、K1 清单、wp21/wp22 夹具、synthetic proposer、D-03、runtime-locked ASR、讯飞 adapter。未连真库、未跑浏览器。
+- 数据归属/权限/审计/临床安全影响：无代码变更。知识仍属 Knowledge Engine；录音默认关且手工病历不阻断。
+- 阻塞或剩余风险：中药会签、跨药种规则、K1 许可清单、患者告知全文、平台 ASR 密钥仍缺。不得把软件切片写成数据已采集或录音已接通。
+- 下一步明确动作：若中西药与录音都要进上线轨道，先补人类门禁（中药会签、告知全文、密钥）和首批许可知识，再进入生产装配；不要重开 D-03 为已接通。
+- 建议技能：`handoff`。
+
+## 2026-09-19 22:00 GMT+8 — cursor@host — 更正：预览站讯飞密钥已配置（ASSESSMENT）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 22:00 GMT+8；**ASSESSMENT / CORRECTION**。前序把「仓库无密钥 + D-03 生产默认关」误写成「讯飞未配置」。已在临床机 Integration Postgres 核验状态列，未读取密文、未打印密钥。
+- 任务目标：复核所有者「讯飞 AppID/APIKey 已配置」的现场事实。
+- 完成结果：`platform_provider_secret` 中 `tenant-local` 的 `ASR_TRANSCRIPTION`=`IFLYTEK` `ACTIVE` v2，`LLM_NOTE_DRAFT`=`DEEPSEEK` `ACTIVE` v1；`clinic_provider_capability` 对 `clinic-local` 两项均为 `AVAILABLE`。另有告知材料 `preview-scribe-consent-v1` `APPROVED`（预览诊所，不是生产域名）。与 `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md` 已记载的保管记录和 2026-09-14 转写探针一致。
+- 变更文件：`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：远程只读 SQL 状态列；禁止输出 ciphertext/env。未改容器、未改 DNS。
+- 数据归属/权限/审计/临床安全影响：无代码变更。合成预览保管事实不等于 `clinic.boonai.cn` 生产启用。
+- 阻塞或剩余风险：前序审查方法错误已确认。后续不得再把预览讯飞密钥列为未完成。K1、中药会签、第 13.1/13.2 节仍 WITHHELD。
+- 下一步明确动作：上线轨道不再收集讯飞密钥。预览录音剩余风险是生产切流与真实患者告知，不是「没配 AppID」。
+- 建议技能：`handoff`。核对运行时先读 `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md` 再查托管表状态，不要用 git 空密钥推断现场。
+
+## 2026-09-19 22:35 GMT+8 — copilot@host — 新增项目完成度与上线评估提示词
+
+- 执行 AI 身份：`copilot@host`
+- 更新时间与状态：2026-09-19 22:35 GMT+8；**IMPLEMENTED / TESTED（仅文档）**。未改业务代码，未部署，未推送，不是 `PRODUCTION-READY`。
+- 任务目标：提供一份小白可理解、能约束后续 AI 做真实完成度和生产上线剩余步骤盘点的可复制提示词。
+- 完成结果：新增只读调查顺序、证据等级、核心流程检查、上线门禁、剩余步骤表格、禁止误判清单和三档上线结论；已登记文档索引。
+- 变更文件：`docs/governance/PROJECT-COMPLETION-AND-GO-LIVE-REPORT-PROMPT.md`、`docs/README.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`。
+- 实际检查及结果：`corepack pnpm exec prettier --check docs/governance/PROJECT-COMPLETION-AND-GO-LIVE-REPORT-PROMPT.md AI-ONDUTY.md` 通过；未运行应用测试，因为本次仅文档变更。
+- 数据归属/权限/审计/临床安全影响：仅新增评估提示词，不改变任何数据源、权限、审计、临床确认或生产门禁；提示词明确禁止读取真实患者数据和把合成证据写成生产就绪。
+- 阻塞或剩余风险：该文件为 `DRAFT`，后续报告仍必须核对当前 SHA、工单和实际命令；提示词本身不是项目评估结果，也不是上线批准。
+- 下一步明确动作：使用该提示词对当前发布候选进行一次独立的只读完成度和上线剩余步骤报告。
+- 建议技能：`handoff`。
+
+## 2026-09-19 22:30 GMT+8 — antigravity@host — 项目完成度与生产上线准备度独立评估报告落盘（ASSESSMENT / GO_LIVE_WITHHELD）
+
+- 执行 AI 身份：`antigravity@host`（交付审计助手，非实施者独立评估人）。
+- 更新时间与状态：2026-09-19 22:30 GMT+8；**ASSESSMENT / GO_LIVE_WITHHELD**。未改业务代码，未部署，未推送，严禁连接真实患者数据，绝不是 `PRODUCTION-READY`。
+- 任务目标：严格按受控提示词要求，对当前仓库（SHA `f234ad2`）开展一次全量只读调查，核查代码入口、权限、隔离、数据归属、审计、测试命令及生产门禁，输出适合小白阅读的完整项目完成度与生产准备度评估报告并落盘为 `.md` 文档。
+- 完成结果：
+  1. 完成全流程穿透式只读审计，生成报告文件：`docs/governance/PROJECT-COMPLETION-AND-GO-LIVE-ASSESSMENT-REPORT.md`，并在 `docs/README.md` 登记索引；
+  2. 明确给出核心判断：当前**绝对不可以**用于真实诊所；终局上线判断定为 **`GO_LIVE_WITHHELD`**；
+  3. 梳理完成度总表（覆盖 18 项能力）、13 个核心流程穿透检查、4 个阶段上线前剩余步骤表、7 类常见误判澄清，以及按优先级排序的 10 个下一步动作。
+- 变更文件：
+  - `docs/governance/PROJECT-COMPLETION-AND-GO-LIVE-ASSESSMENT-REPORT.md`（新增评估报告）
+  - `docs/README.md`（登记报告索引）
+  - `AI-ONDUTY.md`（更新审计指针与在岗状态）
+  - `AI-HANDOFF.md`（本交接记录）
+  - `C:\Temp\ai-clinic-os-handoff.md`（覆盖临时快照）
+- 实际执行的检查及结果：
+  - `git status -s; git rev-parse HEAD; git branch --show-current` -> main / f234ad2；
+  - `corepack pnpm validate:agent-governance` -> PASS；
+  - `corepack pnpm validate:work-items` -> PASS；
+  - `corepack pnpm validate:handoffs` -> PASS (tasks=119)；
+  - `corepack pnpm scan:sensitive-logs` -> PASS（零违规泄露）；
+  - `corepack pnpm validate:deployment-security` -> PASS；
+  - `corepack pnpm test:go-live-decision` -> PASS（明确报告 SYNTHETIC_TEST_ONLY，blockedCount: 12）；
+  - `corepack pnpm test:p0-rehearsal` -> PASS（16 步单机流程通过）；
+  - `corepack pnpm test:recovery-drill` / `test:migration-lab` / `test:pilot-monitor` -> 全部 PASS；
+  - `test:alert-ops` / `test:offsite-restore` / `test:production-platform` / `test:historical-import` / `test:field-walkthrough` / `test:live-reliability` / `test:release-supply-chain` -> 全部 PASS；
+  - `vitest run src/domain/clinical-safety-regression.suite.test.ts` -> 5/5 PASS；
+  - `test:t09-reliability` -> 11 文件 146 测试全部 PASS；
+  - `corepack pnpm typecheck` -> 4 个子包 0 错误 PASS；
+  - `corepack pnpm audit:dependencies` -> 0 高危漏洞 PASS；
+  - `corepack pnpm --filter @ai-clinic/doctor-web run test` -> FAIL（46 passed, 1 failed: `CrossPanelDraftLock.test.tsx` 锁定提示文案预期差异）；
+  - `corepack pnpm format:check` -> FAIL（Dex 模板 HTML 解析语法错误及部分文件未格式化）。
+- 数据归属/权限/审计/临床安全影响：
+  - 本次仅为治理审计与报告文档落盘，不修改任何业务代码，不改变 Medplum/FHIR、ERPNext/Marley 或 Knowledge Engine 数据归属；
+  - 维持最小权限隔离，维持严格医生手动签方与确认病历红线，维持审计失败关闭；
+  - 确认真实患者与生产 DNS 依然严格处于 `FORBIDDEN / WITHHELD`。
+- 阻塞或剩余风险：
+  - 生产成都云服务器与真实域名未装配；真实员工 OIDC/TOTP 身份未建立；
+  - 异地备份与告警通道未实测；现场打印机扫码枪未走查；
+  - 药品官方说明书许可清单 BLOCKED，中药规则未会签；
+  - 交付计划第 13.1 节与第 13.2 节人类签字完全为空白；
+  - 前端 1 处测试失败与 Prettier 格式错误需要后续开发人员修复。
+- 下一步明确动作：
+  1. 修复 `doctor-web` 前端测试用例与 Prettier 格式错误；
+  2. 锁定发布候选镜像摘要（T-10）；
+  3. 推进 T-06 成都生产环境装配与 T-01 员工身份落地；
+  4. 保持在岗锁 `FREE`，等待项目所有者下一步指令。
+- 建议技能：`handoff`、`governance`。
+
+## 2026-09-19 22:42 GMT+8 — cursor@host — 独立评估报告改放到自有路径
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 22:42 GMT+8；**ASSESSMENT**。未改业务代码。
+- 任务目标：不覆盖其他 AI 的评估报告，把 `cursor@host` 报告放到独立文件。
+- 完成结果：本评估现位于 `docs/governance/PROJECT-COMPLETION-AND-GO-LIVE-ASSESSMENT-REPORT-cursor-host-2026-09-19.md`。共用路径已交还 `antigravity@host` 原文。
+- 变更文件：上述报告、`docs/README.md`、本交接。
+- 实际检查：两份文件文首身份分别为 `cursor@host` 与 `antigravity@host`。
+- 数据归属/权限/审计/临床安全影响：仅文档路径调整。
+- 阻塞或剩余风险：上线判断仍为 `GO_LIVE_WITHHELD`。
+- 下一步明确动作：无。
+- 建议技能：`handoff`。
+
+## 2026-09-19 22:59 GMT+8 — codex@host — 三份上线评估汇总与跨 AI 上线助手
+
+- 执行 AI 身份：`codex@host`。
+- 更新时间与状态：2026-09-19 22:59 GMT+8；**ASSESSMENT / GO_LIVE_WITHHELD**。未改业务代码，未部署、未推送、未改生产 DNS。
+- 任务目标：结合三份指定报告与当前仓库实测生成一份汇总评估，删除三份原报告，并设计任意 AI 可使用的生产上线助手。
+- 完成结果：新增 `PROJECT-COMPLETION-AND-GO-LIVE-CONSOLIDATED-ASSESSMENT-2026-09-19.md` 与 `PRODUCTION-GO-LIVE-ASSISTANT-AGENT.md`；更新 `docs/README.md` 和本任务结果指针；三份用户点名的原报告已精确删除。Agent 使用厂商无关 Markdown 提示词，按最早未关闭门禁只推荐一个下一动作。
+- 变更文件：`docs/governance/PROJECT-COMPLETION-AND-GO-LIVE-CONSOLIDATED-ASSESSMENT-2026-09-19.md`、`docs/governance/PRODUCTION-GO-LIVE-ASSISTANT-AGENT.md`、`docs/README.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`；删除三份指定原报告。
+- 实际检查：治理三检 PASS；敏感日志扫描 PASS；go-live 自检为 `SYNTHETIC_TEST_ONLY / blockedCount=12`；typecheck/build PASS；Doctor Web 255/256（1 FAIL）；Integration 1422 passed / 1 failed / 36 skipped；lint 9 errors；全仓 format FAIL；新报告、Agent 与文档索引的定向 Prettier PASS；`git diff --check` PASS。
+- 数据归属/权限/审计/临床安全影响：仅治理文档与索引；不改变 FHIR/ERP/Knowledge Engine 归属，不改变医生确认、发药核验、审计失败关闭或试点/生产门禁。
+- 阻塞或剩余风险：尚无全绿可复现发布候选；生产平台/身份/真实 FHIR 与 ERP 未验证；K1 BLOCKED；中药/跨药种未会签；现场、恢复、培训、观察期和第 13.1/13.2 节人类签字未完成。
+- 下一步明确动作：项目所有者先确认停止新增功能、只做上线轨道；随后由开发在受控工单内修复当前测试/lint/format 失败并冻结精确 SHA。未经另授不 merge/push/deploy，不接真实患者。
+- 建议技能：`skill-creator`（已用于跨 AI Agent 结构）、`karpathy-guidelines`、独立复核七步法。
+
+## 2026-09-19 23:08 GMT+8 — cursor@host — 生产上线助手只读导航（ASSESSMENT）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 23:08 GMT+8；**ASSESSMENT / GO_LIVE_WITHHELD**。只读导航，未改业务代码，未部署、未推送、未改生产 DNS。
+- 任务目标：按 `docs/governance/PRODUCTION-GO-LIVE-ASSISTANT-AGENT.md` 现场复核，回答“现在唯一该做什么”。
+- 完成结果：最早未关闭阶段仍是 **N0**。仓库 `main` 仍为 `f234ad2`，相对 `origin/main` ahead 55；无项目所有者书面确认“停止新增功能、只做上线轨道”。D-07 仍为 `PILOT_NOT_NOW`；第 13.1/13.2 节未签。
+- 变更文件：`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：读取 AGENTS.md、AI-ONDUTY.md、本文件末条、docs/README.md、汇总评估、交付计划第 13 节、HUMAN-DECISION-PACK、go-live policy、NEXT-TASK-ROADMAP；`git rev-parse HEAD` = `f234ad2a523a6ce5fb51a25a2a534af7e8ea3baa`。未复跑测试。
+- 数据归属/权限/审计/临床安全影响：无代码变更。未把预览站升为生产，未把软件切片写成生产就绪。
+- 阻塞或剩余风险：N0 未关闭前不得开始修测试/lint、不得装配成都生产、不得接真实患者。共享工作树仍有未提交治理文档，不得擅自归因或清理。
+- 下一步明确动作：项目所有者书面确认停止新增产品功能并只做上线轨道；该确认不授权真实患者、生产 DNS、push 或部署。
+- 建议技能：`handoff`。
+
+## 2026-09-19 23:16 GMT+8 — cursor@host — 记录 G0 上线轨道冻结（ASSESSMENT）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 23:16 GMT+8；**ASSESSMENT / GO_LIVE_WITHHELD**。已记录所有者 G0 确认。未改业务代码，未部署、未推送、未改生产 DNS。不是 `CONTROLLED_PILOT_READY` 或 `PRODUCTION-READY`。
+- 任务目标：把项目所有者书面确认写入人类决策包，关闭 N0。
+- 完成结果：G0 已冻结。所有者原文已写入决策包第 13 节与 `G0-GO-LIVE-TRACK-FREEZE.json`。明确不授权真实患者、生产 DNS、push 或部署；D-07 仍为 `PILOT_NOT_NOW`。最早未关闭阶段现为 **N1**。
+- 变更文件：`docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md`、`.agents/work-items/human-gates/HUMAN-DECISION-PACK.json`、`.agents/work-items/human-gates/G0-GO-LIVE-TRACK-FREEZE.json`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：JSON 可解析；定向 Prettier 已写入决策包 Markdown。未复跑测试、未开质量门禁工单、未改业务代码。
+- 数据归属/权限/审计/临床安全影响：仅记录人类范围冻结。未改变 FHIR/ERP 归属、医生确认、发药核验或第 13.1/13.2 节。
+- 阻塞或剩余风险：质量门禁仍失败，无绿色精确 SHA。无受控工单不得改业务代码。共享脏树既有治理文档不得擅自清理。
+- 下一步明确动作：项目所有者授权一张质量门禁修复工单（仅 Doctor Web 1 FAIL、Integration 1 FAIL、lint 9、format/Dex），不改产品功能，不 push、不部署。
+- 建议技能：`handoff`。
+
+## 2026-09-19 23:24 GMT+8 — cursor@host — ACI-0247 质量门禁修复自测（IMPLEMENTED_CANDIDATE）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 23:24 GMT+8；**IMPLEMENTED_CANDIDATE / AWAITING_VALIDATION / GO_LIVE_WITHHELD**。未 commit、未 push、未部署。不是 `PRODUCTION-READY`。
+- 任务目标：仅修复当前质量门禁失败。
+- 完成结果：Doctor Web 原失败已过；ACI-0243 原失败已过；lint 0 error；format:check 通过。工作树未提交，无精确绿色 SHA。
+- 变更文件：语义修复为 `CrossPanelDraftLock.test.tsx`、`aci0243-synthetic-closed-loop.test.ts`、两份 lint 测试、`.prettierignore` 与 ACI-0247 工单；其余多为机械 Prettier。
+- 实际检查：Doctor Web 256 PASS；lint/format/typecheck PASS；治理三检 PASS。Integration 全量一次出现无关 5s timeout，单独复跑 11/11 PASS。根 `pnpm verify` 未整包重跑。
+- 数据归属/权限/审计/临床安全影响：未改产品功能。草稿写锁仍失败关闭。库存/价格不得改变候选可选性。
+- 阻塞或剩余风险：无 commit SHA；待非 cursor@host 独立复核。Prettier 触及大量历史文件。
+- 下一步明确动作：由非 cursor@host 独立复核 ACI-0247。未经另授不 commit/push/deploy。
+- 建议技能：独立复核七步法。
+
+## 2026-09-19 23:32 GMT+8 — antigravity@host — ACI-0247 独立复核通过与受控合入（ACCEPTED）
+
+- 执行 AI 身份：`antigravity@host`（独立复核人，满足非 `cursor@host` 独立主体要求）。
+- 更新时间与状态：2026-09-19 23:32 GMT+8；**ACCEPTED / VALIDATED_CANDIDATE**。签发 `VR-024701`，记录所有者最终验收 `AP-024701`，完成本地受控合入。未 push、未部署。绝非 `PRODUCTION-READY`。
+- 任务目标：按项目所有者明确指令「独立复核 ACI-0247，通过就合入」，对实施者 `cursor@host` 提交的质量门禁修复候选进行非实施者独立复核；通过后签署治理报告并合入主线。
+- 完成结果：
+  1. 独立运行全量门禁与安全验证全部通过：Doctor Web 256 测试全绿（含 `CrossPanelDraftLock`）、Integration 1423 测试全绿（原 `aci0243-synthetic-closed-loop` 清零）、ESLint 0 error、Prettier 全仓格式通过、4 项目 typecheck 全通过、治理三检 PASS、敏感日志扫描 PASS、部署安全检查 PASS、上线决策 PASS（SYNTHETIC_TEST_ONLY / blockedCount=12）、临床安全回归 5/5 PASS、P0 彩排 16 步 PASS、生产打包 build PASS、依赖审计 0 高危漏洞。
+  2. 签署独立验证报告 `VR-024701`（`.agents/work-items/validation-reports/ACI-0247-independent-review.md` 及 `.json`）。
+  3. 基于所有者明确授权指令，生成所有者最终验收单 `AP-024701` 并将工单状态升级为 `ACCEPTED`。
+  4. 工作树完整合入 `main`，产生精确绿色提交 SHA。
+- 变更文件：
+  - 前端测试修复：`apps/doctor-web/src/workspace/CrossPanelDraftLock.test.tsx`
+  - 集成测试修复：`services/integration/src/testing/aci0243-synthetic-closed-loop.test.ts`
+  - 代码规范与格式：`infra/docker/cloud-test/dex-web/templates/footer.html` 忽略、全仓 Prettier 格式统一、测试类型及未引用变量清理
+  - 治理工单与报告：`.agents/work-items/ACI-0247.json`、`agent-outputs/ACI-0247.json`、`approvals/ACI-0247-owner-final-acceptance.json`、`validation-reports/ACI-0247-independent-review.*`、`handoffs/ACI-0247.md`、`HANDOFF-INDEX.md`
+  - 协作状态：`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - `corepack pnpm --filter @ai-clinic/doctor-web run test` -> 47 files / 256 passed
+  - `corepack pnpm lint` -> 0 errors, 0 warnings
+  - `corepack pnpm format:check` -> PASS (All matched files use Prettier code style)
+  - `corepack pnpm typecheck` -> 4 of 5 packages Done, 0 errors
+  - `corepack pnpm --filter @ai-clinic/integration test` -> 203 passed / 15 skipped / 1423 tests passed / 0 failed
+  - `node .agents/scripts/check-work-items.mjs` -> CONSTRUCTION_WORK_ITEMS=PASS
+  - `node .agents/scripts/check-handoffs.mjs` -> HANDOFF_CONTINUITY=PASS (tasks=120)
+  - `node .agents/scripts/check-governance.mjs` -> AGENT_GOVERNANCE_CONSTRUCTION=PASS
+  - `node .agents/scripts/check-sensitive-logs.mjs` -> PASS
+  - `node infra/security/validate-deployment-security.mjs` -> PASS
+  - `node infra/operations/go-live-decision/run-go-live-decision.mjs --self-test` -> PASS (SYNTHETIC_TEST_ONLY)
+  - `vitest run src/domain/clinical-safety-regression.suite.test.ts` -> 5/5 PASS
+  - `node testing/rehearsal/run-p0-rehearsal.mjs --self-test` -> 16 steps PASS
+  - `corepack pnpm build` -> PASS
+  - `corepack pnpm audit:dependencies` -> PASS (No known vulnerabilities found)
+- 数据归属/权限/审计/临床安全影响：
+  - 未修改任何产品业务代码，仅为质量门禁测试与格式修复。
+  - 草稿写锁与失败关闭逻辑保持严格生效。
+  - 库存与价格信息对临床用药推荐的可选性与结论依然严格物理隔离（不断言库存影响推荐）。
+  - Medplum/FHIR 与 ERPNext 数据所有权完全不变。
+  - 真实患者数据与生产 DNS 依然处于严格 `FORBIDDEN / WITHHELD` 状态。
+- 阻塞或剩余风险：
+  - 生产环境尚未搭建；真实员工 OIDC/TOTP 身份未建立；生产 DNS/push/deploy 仍未授权。
+  - 绝不是 `PRODUCTION-READY`，上线状态维持 `GO_LIVE_WITHHELD`。
+- 下一步明确动作：在岗锁释放为 `FREE`；等待项目所有者推进下一阶段生产准备与装配工作；未经另授不 push/deploy。
+- 建议技能：`handoff`、`governance`。
+

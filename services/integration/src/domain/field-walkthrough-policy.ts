@@ -35,10 +35,7 @@ export const requiredWalkthroughChecks = [
 
 export type WalkthroughCheck = (typeof requiredWalkthroughChecks)[number];
 
-export function evaluateVendorBinding(input: {
-  model?: string;
-  sdk?: string;
-}):
+export function evaluateVendorBinding(input: { model?: string; sdk?: string }):
   | { outcome: "DEVICE_AGNOSTIC" }
   | {
       outcome: "REJECTED";

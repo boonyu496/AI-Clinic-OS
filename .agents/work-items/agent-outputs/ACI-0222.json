@@ -4,10 +4,7 @@
   "work_item_id": "ACI-0222",
   "message_type": "AGENT_OUTPUT",
   "producer": "dispense-financial-reconciliation",
-  "consumer": [
-    "verification-release",
-    "orchestrator"
-  ],
+  "consumer": ["verification-release", "orchestrator"],
   "correlation_id": "0222a222-0222-40222-90222-0222a2220002",
   "causation_id": "0222a222-0222-40222-80222-0222a2220001",
   "risk_level": "HIGH",
@@ -63,17 +60,11 @@
       "classification": "NO_PATIENT_DATA"
     }
   ],
-  "contracts_produced": [
-    "BillingDispenseV2Layout@ACI-0222"
-  ],
+  "contracts_produced": ["BillingDispenseV2Layout@ACI-0222"],
   "risk_and_fallback": "Do not treat unit PASS as visual PASS. Do not merge, push, or deploy. Independent review required.",
   "handoff": {
-    "next_agents": [
-      "verification-release"
-    ],
-    "acceptance_conditions": [
-      "non-cursor@host review of bound SHA"
-    ],
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": ["non-cursor@host review of bound SHA"],
     "blocked_by": [
       "independent ValidationReport not yet issued",
       "purchasing and stock-move pages remain BLOCKED_CAPABILITY"

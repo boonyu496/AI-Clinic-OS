@@ -510,50 +510,48 @@ describe("PostgresKnowledgeReferenceCatalogRepository", () => {
   });
 
   it("saves and queries drug instructions correctly in Postgres repository", async () => {
-    const query = vi
-      .fn()
-      .mockImplementation(async (sql: string, params?: unknown[]) => {
-        if (
-          sql.includes("knowledge_reference_drug_instruction") &&
-          sql.includes("JOIN knowledge_ingestion_release")
-        ) {
-          return {
-            rows: [
-              {
-                id: "inst-1",
-                release_id: "rel-1",
-                tenant_id: "ten_a",
-                clinic_id: "cli_a",
-                drug_code: "SYN-001",
-                generic_name: "阿莫西林胶囊",
-                approval_number: "国药准字H12345678",
-                dosage_form: "胶囊剂",
-                strength: "0.25g",
-                indications: JSON.stringify([
-                  { text: "扁桃体炎", icd10Code: "J03" },
-                ]),
-                contraindications: JSON.stringify([{ text: "青霉素过敏禁用" }]),
-                adult_dosage: JSON.stringify({
-                  doseAmount: "500",
-                  doseUnit: "mg",
-                  route: "oral",
-                  frequency: "tid",
-                }),
-                pediatric_dosage: null,
-                precautions: JSON.stringify(["皮试"]),
-                interactions: JSON.stringify([]),
-                adverse_reactions: JSON.stringify([]),
-                source_name: "药监局规范",
-                source_url: null,
-                version_label: "2024V1",
-                published_date: "2024-01-01",
-                review_status: "APPROVED",
-              },
-            ],
-          };
-        }
-        return { rows: [] };
-      });
+    const query = vi.fn().mockImplementation(async (sql: string) => {
+      if (
+        sql.includes("knowledge_reference_drug_instruction") &&
+        sql.includes("JOIN knowledge_ingestion_release")
+      ) {
+        return {
+          rows: [
+            {
+              id: "inst-1",
+              release_id: "rel-1",
+              tenant_id: "ten_a",
+              clinic_id: "cli_a",
+              drug_code: "SYN-001",
+              generic_name: "阿莫西林胶囊",
+              approval_number: "国药准字H12345678",
+              dosage_form: "胶囊剂",
+              strength: "0.25g",
+              indications: JSON.stringify([
+                { text: "扁桃体炎", icd10Code: "J03" },
+              ]),
+              contraindications: JSON.stringify([{ text: "青霉素过敏禁用" }]),
+              adult_dosage: JSON.stringify({
+                doseAmount: "500",
+                doseUnit: "mg",
+                route: "oral",
+                frequency: "tid",
+              }),
+              pediatric_dosage: null,
+              precautions: JSON.stringify(["皮试"]),
+              interactions: JSON.stringify([]),
+              adverse_reactions: JSON.stringify([]),
+              source_name: "药监局规范",
+              source_url: null,
+              version_label: "2024V1",
+              published_date: "2024-01-01",
+              review_status: "APPROVED",
+            },
+          ],
+        };
+      }
+      return { rows: [] };
+    });
 
     const repository = new PostgresKnowledgeReferenceCatalogRepository({
       query,

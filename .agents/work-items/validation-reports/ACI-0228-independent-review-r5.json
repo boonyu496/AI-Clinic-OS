@@ -24,27 +24,42 @@
     {
       "command": "detached exact SHA, 13 changed paths, diff --check and offline frozen install",
       "status": "PASS",
-      "evidence_ref": { "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r5.md", "integrity_sha256": "591e8eaeb7fa37854fb5c7093d7029b2eb2f0682311064da20a835fbcdcdf39f" }
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r5.md",
+        "integrity_sha256": "591e8eaeb7fa37854fb5c7093d7029b2eb2f0682311064da20a835fbcdcdf39f"
+      }
     },
     {
       "command": "Python scaffold 16 tests, targeted Vitest 28 tests, full Integration Vitest 1120 tests",
       "status": "PASS",
-      "evidence_ref": { "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r5.md", "integrity_sha256": "591e8eaeb7fa37854fb5c7093d7029b2eb2f0682311064da20a835fbcdcdf39f" }
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r5.md",
+        "integrity_sha256": "591e8eaeb7fa37854fb5c7093d7029b2eb2f0682311064da20a835fbcdcdf39f"
+      }
     },
     {
       "command": "Integration tsc, scoped ESLint and Prettier, work-item and handoff checks",
       "status": "FAIL",
-      "evidence_ref": { "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r5.md", "integrity_sha256": "591e8eaeb7fa37854fb5c7093d7029b2eb2f0682311064da20a835fbcdcdf39f" }
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r5.md",
+        "integrity_sha256": "591e8eaeb7fa37854fb5c7093d7029b2eb2f0682311064da20a835fbcdcdf39f"
+      }
     },
     {
       "command": "pinned fixture hash, weak join, forged catalog row, same-clinic two-release and marker-bearing foreign output probes",
       "status": "FAIL",
-      "evidence_ref": { "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r5.md", "integrity_sha256": "591e8eaeb7fa37854fb5c7093d7029b2eb2f0682311064da20a835fbcdcdf39f" }
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r5.md",
+        "integrity_sha256": "591e8eaeb7fa37854fb5c7093d7029b2eb2f0682311064da20a835fbcdcdf39f"
+      }
     },
     {
       "command": "real PostgreSQL 0048 and full verify",
       "status": "NOT_RUN",
-      "evidence_ref": { "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r5.md", "integrity_sha256": "591e8eaeb7fa37854fb5c7093d7029b2eb2f0682311064da20a835fbcdcdf39f" }
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r5.md",
+        "integrity_sha256": "591e8eaeb7fa37854fb5c7093d7029b2eb2f0682311064da20a835fbcdcdf39f"
+      }
     }
   ],
   "coverage": [
@@ -59,7 +74,10 @@
   ],
   "conclusion": "FAIL",
   "evidence": [
-    { "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r5.md", "integrity_sha256": "591e8eaeb7fa37854fb5c7093d7029b2eb2f0682311064da20a835fbcdcdf39f" }
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0228-independent-review-r5.md",
+      "integrity_sha256": "591e8eaeb7fa37854fb5c7093d7029b2eb2f0682311064da20a835fbcdcdf39f"
+    }
   ],
   "integrity_sha256": "dd753f4ca2a78c823081697a84b1d576c3204f8890d803d10598aa86d5f21a29"
 }

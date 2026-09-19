@@ -75,14 +75,22 @@ export async function convertBrowserAudioToWav(blob: Blob): Promise<{
   const context = new AudioContext();
   try {
     const decoded = await context.decodeAudioData(await blob.arrayBuffer());
-    const channels = Array.from({ length: decoded.numberOfChannels }, (_, index) =>
-      decoded.getChannelData(index),
+    const channels = Array.from(
+      { length: decoded.numberOfChannels },
+      (_, index) => decoded.getChannelData(index),
     );
-    const samples = resampleToMono(channels, decoded.sampleRate, TARGET_SAMPLE_RATE);
+    const samples = resampleToMono(
+      channels,
+      decoded.sampleRate,
+      TARGET_SAMPLE_RATE,
+    );
     const wav = encodePcm16MonoWav(samples, TARGET_SAMPLE_RATE);
     return {
       blob: new Blob([wav.buffer as ArrayBuffer], { type: "audio/wav" }),
-      durationMs: Math.max(1_000, Math.round((samples.length / TARGET_SAMPLE_RATE) * 1_000)),
+      durationMs: Math.max(
+        1_000,
+        Math.round((samples.length / TARGET_SAMPLE_RATE) * 1_000),
+      ),
     };
   } finally {
     await context.close();

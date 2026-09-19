@@ -534,8 +534,8 @@ export function RemoteClinicalScribeCard({
               />
               <div className="v4-qr-info">
                 <p className="v4-qr-guide-step">
-                  <strong>第 1 步：</strong>
-                  用 Android 手机（推荐 Edge 浏览器）或相机扫码打开。
+                  <strong>第 1 步：</strong>用 Android 手机（推荐 Edge
+                  浏览器）或相机扫码打开。
                 </p>
                 <p className="v4-qr-guide-step">
                   <strong>第 2 步：</strong>

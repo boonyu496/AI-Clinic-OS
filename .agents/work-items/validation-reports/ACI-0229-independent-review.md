@@ -26,20 +26,21 @@
 
 ## 独立测试和未验证
 
-| 检查 | 结果 |
-| --- | --- |
-| exact SHA、27/27 差异清单、`fded750..5386fca` diff --check、offline frozen install | PASS；267 缓存包、零下载 |
-| Python scaffold（`test_ingestion_scaffold.py`） | 27 PASS |
-| 定向 Integration Vitest（WP-2.2 3 个 + WP-2.1 4 个） | 7 files / 38 PASS |
-| Integration 全套 Vitest | 170 files / 1130 PASS；10 files / 20 SKIPPED |
-| Integration tsc、切片 ESLint/Prettier、check-work-items、3 工单 JSON 自哈希、11 处 repo 引用 | PASS |
-| check-handoffs | FAIL；基点 ACI-0226 Task handoff 缺失，非本候选新增 |
-| 独立对抗性探针（38 项负例与正例测试） | 38/38 PASS；字节级与错误码完全符合预期 |
+| 检查                                                                                         | 结果                                                |
+| -------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| exact SHA、27/27 差异清单、`fded750..5386fca` diff --check、offline frozen install           | PASS；267 缓存包、零下载                            |
+| Python scaffold（`test_ingestion_scaffold.py`）                                              | 27 PASS                                             |
+| 定向 Integration Vitest（WP-2.2 3 个 + WP-2.1 4 个）                                         | 7 files / 38 PASS                                   |
+| Integration 全套 Vitest                                                                      | 170 files / 1130 PASS；10 files / 20 SKIPPED        |
+| Integration tsc、切片 ESLint/Prettier、check-work-items、3 工单 JSON 自哈希、11 处 repo 引用 | PASS                                                |
+| check-handoffs                                                                               | FAIL；基点 ACI-0226 Task handoff 缺失，非本候选新增 |
+| 独立对抗性探针（38 项负例与正例测试）                                                        | 38/38 PASS；字节级与错误码完全符合预期              |
 
 本机无 `psql`/`docker`，未执行真 PostgreSQL 0048 主键、事务回滚/并发/tenant-clinic 隔离及审计持久化；未运行全量 `pnpm verify`（因基点 ACI-0226 handoff 缺失阻断）。未 live clone、官方 GB/T 抓取、全文古籍、WP-2.3 审核升格、L4、临床审核、浏览器 E2E、部署。知识参考 DRAFT/STAGED 不是患者病历或 ERP 库存；fake/静态 PASS 不能升格为真实集成/生产验收。
 
 ## 结论与后续
 
 本轮独立复核结论为 **PASS**。
+
 - 本轮仅新增本独立复核报告（`.md` / `.json`）、追加长期交接记录、覆盖系统临时交接快照、释放在岗锁；未修改候选业务代码，不自行 merge/push/deploy。
 - 候选已满足工单 ACI-0229 软件切片验收标准，具备提交所有者人类门禁审批（Human Gate `approval_principal: project_owner@ai-clinic-os`）条件。

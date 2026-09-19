@@ -183,131 +183,133 @@ export function FollowUpPanel({
           </p>
         </div>
       </header>
-    <Card
-      className="follow-up-panel"
-      title="员工随访"
-      action={
-        <label className="appointment-date-filter">
-          <span>到期日期</span>
-          <input
-            aria-label="随访到期日期"
-            onChange={(event) => setDate(event.target.value)}
-            type="date"
-            value={date}
-          />
-        </label>
-      }
-    >
-      <p className="appointment-board__guidance">
-        仅记录员工待办，不发送患者消息，也不会自动产生诊断、处方或治疗建议。
-      </p>
-      {encounter && status === "ready" && (
-        <div className="follow-up-create" aria-label="创建当前接诊随访">
-          <label>
-            随访时间（诊所时区）
+      <Card
+        className="follow-up-panel"
+        title="员工随访"
+        action={
+          <label className="appointment-date-filter">
+            <span>到期日期</span>
             <input
-              onChange={(event) => setDueAt(event.target.value)}
-              type="datetime-local"
-              value={dueAt}
+              aria-label="随访到期日期"
+              onChange={(event) => setDate(event.target.value)}
+              type="date"
+              value={date}
             />
           </label>
-          <label>
-            类型
-            <select
-              onChange={(event) =>
-                setReasonCode(
-                  event.target.value as FollowUpSummary["reasonCode"],
-                )
-              }
-              value={reasonCode}
+        }
+      >
+        <p className="appointment-board__guidance">
+          仅记录员工待办，不发送患者消息，也不会自动产生诊断、处方或治疗建议。
+        </p>
+        {encounter && status === "ready" && (
+          <div className="follow-up-create" aria-label="创建当前接诊随访">
+            <label>
+              随访时间（诊所时区）
+              <input
+                onChange={(event) => setDueAt(event.target.value)}
+                type="datetime-local"
+                value={dueAt}
+              />
+            </label>
+            <label>
+              类型
+              <select
+                onChange={(event) =>
+                  setReasonCode(
+                    event.target.value as FollowUpSummary["reasonCode"],
+                  )
+                }
+                value={reasonCode}
+              >
+                <option value="ROUTINE">常规随访</option>
+                <option value="SYMPTOM_CHECK">症状回访</option>
+                <option value="RESULT_REVIEW">结果复核</option>
+                <option value="MEDICATION_REVIEW">用药复核</option>
+              </select>
+            </label>
+            <Button
+              disabled={!dueAt || workingId === "create"}
+              onClick={() => void create()}
             >
-              <option value="ROUTINE">常规随访</option>
-              <option value="SYMPTOM_CHECK">症状回访</option>
-              <option value="RESULT_REVIEW">结果复核</option>
-              <option value="MEDICATION_REVIEW">用药复核</option>
-            </select>
-          </label>
-          <Button
-            disabled={!dueAt || workingId === "create"}
-            onClick={() => void create()}
-          >
-            {workingId === "create" ? "正在创建…" : "创建随访"}
-          </Button>
-        </div>
-      )}
-      {status === "loading" && <p role="status">正在读取随访…</p>}
-      {(status === "disabled" || status === "error") && (
-        <div className="form-error" role="alert">
-          {message}
-        </div>
-      )}
-      {status === "ready" && items.length === 0 && <p>该日期没有随访任务。</p>}
-      {status === "ready" && items.length > 0 && (
-        <ol className="appointment-time-rail">
-          {items.map((item) => {
-            const statusMeta = statusCopy[item.status];
-            return (
-              <li className="appointment-row" key={item.id}>
-                <time dateTime={item.dueAt}>
-                  {new Intl.DateTimeFormat("zh-CN", {
-                    timeZone: "Asia/Shanghai",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                    hour12: false,
-                  }).format(new Date(item.dueAt))}
-                </time>
-                <div className="appointment-row__body">
-                  <div>
-                    <strong>{item.patient.displayName}</strong>
-                    <span>{reasonCopy[item.reasonCode]}</span>
+              {workingId === "create" ? "正在创建…" : "创建随访"}
+            </Button>
+          </div>
+        )}
+        {status === "loading" && <p role="status">正在读取随访…</p>}
+        {(status === "disabled" || status === "error") && (
+          <div className="form-error" role="alert">
+            {message}
+          </div>
+        )}
+        {status === "ready" && items.length === 0 && (
+          <p>该日期没有随访任务。</p>
+        )}
+        {status === "ready" && items.length > 0 && (
+          <ol className="appointment-time-rail">
+            {items.map((item) => {
+              const statusMeta = statusCopy[item.status];
+              return (
+                <li className="appointment-row" key={item.id}>
+                  <time dateTime={item.dueAt}>
+                    {new Intl.DateTimeFormat("zh-CN", {
+                      timeZone: "Asia/Shanghai",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                      hour12: false,
+                    }).format(new Date(item.dueAt))}
+                  </time>
+                  <div className="appointment-row__body">
+                    <div>
+                      <strong>{item.patient.displayName}</strong>
+                      <span>{reasonCopy[item.reasonCode]}</span>
+                    </div>
+                    <StatusBadge tone={statusMeta.tone}>
+                      {statusMeta.label}
+                    </StatusBadge>
                   </div>
-                  <StatusBadge tone={statusMeta.tone}>
-                    {statusMeta.label}
-                  </StatusBadge>
-                </div>
-                {item.status === "requested" && (
-                  <div className="appointment-row__actions">
-                    <Button
-                      disabled={workingId === item.id}
-                      onClick={() => void complete(item)}
-                      variant="primary"
-                    >
-                      标记完成
-                    </Button>
-                    <select
-                      aria-label={`取消随访原因 ${item.patient.displayName}`}
-                      onChange={(event) =>
-                        setCancellationCodes((current) => ({
-                          ...current,
-                          [item.id]: event.target.value as NonNullable<
-                            FollowUpSummary["cancellationCode"]
-                          >,
-                        }))
-                      }
-                      value={cancellationCodes[item.id] ?? ""}
-                    >
-                      <option value="">选择取消原因</option>
-                      <option value="NO_LONGER_NEEDED">不再需要</option>
-                      <option value="DUPLICATE">重复任务</option>
-                      <option value="ENTERED_IN_ERROR">录入错误</option>
-                    </select>
-                    <Button
-                      disabled={
-                        workingId === item.id || !cancellationCodes[item.id]
-                      }
-                      onClick={() => void cancel(item)}
-                      variant="quiet"
-                    >
-                      取消随访
-                    </Button>
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ol>
-      )}
-    </Card>
+                  {item.status === "requested" && (
+                    <div className="appointment-row__actions">
+                      <Button
+                        disabled={workingId === item.id}
+                        onClick={() => void complete(item)}
+                        variant="primary"
+                      >
+                        标记完成
+                      </Button>
+                      <select
+                        aria-label={`取消随访原因 ${item.patient.displayName}`}
+                        onChange={(event) =>
+                          setCancellationCodes((current) => ({
+                            ...current,
+                            [item.id]: event.target.value as NonNullable<
+                              FollowUpSummary["cancellationCode"]
+                            >,
+                          }))
+                        }
+                        value={cancellationCodes[item.id] ?? ""}
+                      >
+                        <option value="">选择取消原因</option>
+                        <option value="NO_LONGER_NEEDED">不再需要</option>
+                        <option value="DUPLICATE">重复任务</option>
+                        <option value="ENTERED_IN_ERROR">录入错误</option>
+                      </select>
+                      <Button
+                        disabled={
+                          workingId === item.id || !cancellationCodes[item.id]
+                        }
+                        onClick={() => void cancel(item)}
+                        variant="quiet"
+                      >
+                        取消随访
+                      </Button>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        )}
+      </Card>
     </section>
   );
 }

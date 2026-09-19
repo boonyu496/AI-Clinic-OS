@@ -10,19 +10,19 @@
 
 ## C1 关闭与语义等价核对
 
-| 核对 | 独立结果 |
-| --- | --- |
-| 完整切片变更 md/json/ts 的 Prettier | PASS；包含上轮 C1 所列 10 文件 |
-| git diff --check base..candidate | PASS，无上轮新计划尾空格/候选交接 EOF 空行错误 |
-| 本轮变更的 5 个业务/测试 TS 文件 | TypeScript parse 无诊断；AST 节点种类、标识符、字面值与递归子节点指纹相同。未见业务规则/临床值或断言变化 |
-| ADR-035 / implementation_plan / docs README | 使用同配置格式化 previous 内容，与 candidate 归一 CRLF 后全文相等，PASS |
-| drug-catalog schema | JSON 深层对象排序后相等，无 schema 放宽 |
-| WorkItem / TaskRequest | 去除各层 integrity_sha256 后结构和值均与 previous 相同，PASS；引用刷新另校验实际字节 |
-| AI-HANDOFF | 仅 EOF 空白改变，trimEnd 后原记录全文相等 |
-| HANDOFF-INDEX | 除 ACI-0227 当前修复摘要由 r2 B1–B4 更新为 r3 C1 外，等于 previous 的格式化结果；状态仍 AWAITING_VALIDATION，没有验收升级 |
-| AgentOutput / Task handoff | 人工核对范围、当前修复摘要、previous SHA、命令与更新日志变化；AgentOutput 的 15 个 changed_paths 与真实提交列表完全一致 |
-| 0048 / 中药候选包 JSON | 相对 previous 字节无变化；未更改迁移语义或医学阈值 |
-| 西药生产路径 / server/routes / doctor-web | 相对 base 受保护路径 diff 为空；未改变已会签西药包正文/生产加载路径，未实现 L4 |
+| 核对                                        | 独立结果                                                                                                                  |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| 完整切片变更 md/json/ts 的 Prettier         | PASS；包含上轮 C1 所列 10 文件                                                                                            |
+| git diff --check base..candidate            | PASS，无上轮新计划尾空格/候选交接 EOF 空行错误                                                                            |
+| 本轮变更的 5 个业务/测试 TS 文件            | TypeScript parse 无诊断；AST 节点种类、标识符、字面值与递归子节点指纹相同。未见业务规则/临床值或断言变化                  |
+| ADR-035 / implementation_plan / docs README | 使用同配置格式化 previous 内容，与 candidate 归一 CRLF 后全文相等，PASS                                                   |
+| drug-catalog schema                         | JSON 深层对象排序后相等，无 schema 放宽                                                                                   |
+| WorkItem / TaskRequest                      | 去除各层 integrity_sha256 后结构和值均与 previous 相同，PASS；引用刷新另校验实际字节                                      |
+| AI-HANDOFF                                  | 仅 EOF 空白改变，trimEnd 后原记录全文相等                                                                                 |
+| HANDOFF-INDEX                               | 除 ACI-0227 当前修复摘要由 r2 B1–B4 更新为 r3 C1 外，等于 previous 的格式化结果；状态仍 AWAITING_VALIDATION，没有验收升级 |
+| AgentOutput / Task handoff                  | 人工核对范围、当前修复摘要、previous SHA、命令与更新日志变化；AgentOutput 的 15 个 changed_paths 与真实提交列表完全一致   |
+| 0048 / 中药候选包 JSON                      | 相对 previous 字节无变化；未更改迁移语义或医学阈值                                                                        |
+| 西药生产路径 / server/routes / doctor-web   | 相对 base 受保护路径 diff 为空；未改变已会签西药包正文/生产加载路径，未实现 L4                                            |
 
 最初对 HANDOFF-INDEX 做严格格式化全文比较时有 1 个不等项；随后精确定位为 ACI-0227 摘要更新，按该已声明元数据变化重算后 PASS，未将它误报为纯空白或业务语义变化。其余业务 TS、ADR/计划与 schema 的等价核对通过。
 
@@ -38,21 +38,21 @@
 
 ## 实际验证
 
-| 检查 | 结果 |
-| --- | --- |
-| corepack pnpm install --offline --frozen-lockfile --ignore-scripts | PASS，267 cached packages、0 downloads，lockfile 未变 |
-| 定向 Integration Vitest（与上轮相同 8 文件） | 59 tests PASS |
-| Integration exec tsc --noEmit | PASS |
-| Integration exec vitest run | 163 files / 1092 tests PASS；既有 10 files / 20 tests SKIPPED |
-| Python test_ingestion_scaffold.py | 4 tests PASS，仅离线脚手架 |
-| reviewer 既有反例 / 69 个配伍组成员组合 | PASS，0 个预期配伍族漏阻断 |
-| reviewer visibility / scope | 公共/未知/空 visibility 拒绝；三个跨租户/诊所子行组合拒绝；同 scope 允许 |
-| WorkItem / TaskRequest 自身 schema | Draft202012Validator + FormatChecker，分别 0 errors |
-| 9 处 repo 文件字节引用 / 5 工件规范化自哈希 | 全部 PASS，0 mismatch；内容完整性不等于所有者签名或批准 |
-| 切片 Prettier / base diff --check | PASS / PASS；C1 已关闭 |
-| 切片 TS ESLint / 两文件复跑 | FAIL / FAIL，C2 两处 errors |
-| corepack pnpm verify | FAIL；agent-governance/work-items PASS；HANDOFF_CONTINUITY 仅报基点 ACI-0226 缺 Task handoff |
-| docker info ServerVersion；postgres/psql | Docker exit 1，Linux engine pipe 不存在；无 postgres/psql 命令 |
+| 检查                                                               | 结果                                                                                         |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| corepack pnpm install --offline --frozen-lockfile --ignore-scripts | PASS，267 cached packages、0 downloads，lockfile 未变                                        |
+| 定向 Integration Vitest（与上轮相同 8 文件）                       | 59 tests PASS                                                                                |
+| Integration exec tsc --noEmit                                      | PASS                                                                                         |
+| Integration exec vitest run                                        | 163 files / 1092 tests PASS；既有 10 files / 20 tests SKIPPED                                |
+| Python test_ingestion_scaffold.py                                  | 4 tests PASS，仅离线脚手架                                                                   |
+| reviewer 既有反例 / 69 个配伍组成员组合                            | PASS，0 个预期配伍族漏阻断                                                                   |
+| reviewer visibility / scope                                        | 公共/未知/空 visibility 拒绝；三个跨租户/诊所子行组合拒绝；同 scope 允许                     |
+| WorkItem / TaskRequest 自身 schema                                 | Draft202012Validator + FormatChecker，分别 0 errors                                          |
+| 9 处 repo 文件字节引用 / 5 工件规范化自哈希                        | 全部 PASS，0 mismatch；内容完整性不等于所有者签名或批准                                      |
+| 切片 Prettier / base diff --check                                  | PASS / PASS；C1 已关闭                                                                       |
+| 切片 TS ESLint / 两文件复跑                                        | FAIL / FAIL，C2 两处 errors                                                                  |
+| corepack pnpm verify                                               | FAIL；agent-governance/work-items PASS；HANDOFF_CONTINUITY 仅报基点 ACI-0226 缺 Task handoff |
+| docker info ServerVersion；postgres/psql                           | Docker exit 1，Linux engine pipe 不存在；无 postgres/psql 命令                               |
 
 既有软件反例：缺剂量规则 banxia=999 -> ABSTAINED；guangui+rougui -> BLOCKED；chansu=0 -> ZodError；伪造哈希、COVERED 空十八反、重算哈希后的空族 -> 拒绝。16 对十八反与 9 对十九畏及声明身份组成员的 69 个组合均命中相应 checkKind BLOCK。这只证明软件对包内声明的一致性，不证明医学正确性、全药材覆盖或 L4 安全通过。
 

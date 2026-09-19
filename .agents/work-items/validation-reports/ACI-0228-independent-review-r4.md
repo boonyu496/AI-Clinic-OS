@@ -14,15 +14,15 @@
 
 ## 已验证与边界
 
-| 检查 | 独立结果 |
-| --- | --- |
+| 检查                                                                                   | 独立结果                                                                         |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | exact SHA detached、15 项差异、`0c7ed0d..967b79c` diff --check、offline frozen install | PASS；安装 267 缓存包、零下载；生成的 Python `__pycache__` 仅在本地验证 checkout |
-| Python ingestion scaffold | 13 PASS |
-| 定向 Integration Vitest | 4 files / 27 PASS |
-| Integration 全套 | 167 files / 1119 PASS；10 files / 20 SKIPPED |
-| Integration `tsc --noEmit`、切片 ESLint/Prettier、`check-work-items` | PASS |
-| `check-handoffs` | FAIL；候选基点 ACI-0226 缺 Task handoff，非本候选新增 |
-| 独立反例 | R4-1 误并字段；R4-2 伪造行入库且成功审计；R4-3 外部文件被覆盖：均复现 |
+| Python ingestion scaffold                                                              | 13 PASS                                                                          |
+| 定向 Integration Vitest                                                                | 4 files / 27 PASS                                                                |
+| Integration 全套                                                                       | 167 files / 1119 PASS；10 files / 20 SKIPPED                                     |
+| Integration `tsc --noEmit`、切片 ESLint/Prettier、`check-work-items`                   | PASS                                                                             |
+| `check-handoffs`                                                                       | FAIL；候选基点 ACI-0226 缺 Task handoff，非本候选新增                            |
+| 独立反例                                                                               | R4-1 误并字段；R4-2 伪造行入库且成功审计；R4-3 外部文件被覆盖：均复现            |
 
 未运行真 PostgreSQL 0048（当前主机无 `psql`/`docker`），因此不能证明数据库事务、主键、回滚、并发、隔离和审计持久化；未运行全量 `pnpm verify`（已有 ACI-0226 handoff 基点失败）；未 live 采集、浏览器 E2E、Medplum/ERPNext、部署。`knowledge_reference_drug` 是知识参考层而非病历；仅 DRAFT/STAGED，正式审核、生产启用与 ADR-035/L4 均无授权。软件测试 PASS 不等于 Integration/E2E/Production 验收。
 

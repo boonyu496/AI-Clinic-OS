@@ -19,37 +19,37 @@
 
 ## 1. 交付计划 T-01～T-10
 
-| ID | 软件切片 | 软件列 | 现场/生产列 | 依据 |
-| --- | --- | --- | --- | --- |
-| T-01 | ACI-0198 生产身份/密钥链 | PASS（ACCEPTED，VR-019801） | WITHHELD / NOT_TESTED | 生产 Dex、IAM/MFA、真实员工 OIDC、越权 E2E 未做 |
-| T-02 | ACI-0199 录音/ASR | PASS（ACCEPTED，VR-019901） | NOT_TESTED | 真实 ASR、生产告知全文、KMS/对象存储未做 |
-| T-03 | ACI-0200 Safety 规则治理 | PASS（西药 `clinic.p0.core` v1 会签 ACCEPTED，VR-020001） | BLOCKED | 中药/跨药种会签未完成；未会签不得生产钉扎 |
-| T-04 | ACI-0201 告警运营 | PASS（工单 ACCEPTED） | WITHHELD | 生产 webhook/短信/云监控未装配；不是 T-04 完成 |
-| T-05 | ACI-0202 异地恢复 | PASS（工单 ACCEPTED） | WITHHELD | 上海 COS/KMS 与生产 RPO 未装配；不是 T-05 完成 |
-| T-06 | ACI-0203 生产平台 | PASS（工单 ACCEPTED） | WITHHELD | 成都 CVM、生产 DNS 未装配；不是 T-06 完成 |
-| T-07 | ACI-0204 历史导入 | PASS（工单 ACCEPTED） | WITHHELD | 所有者最小真实导入集合未授权；空库起步 |
-| T-08 | ACI-0205 现场走查 | PASS（工单 ACCEPTED） | WITHHELD / NOT_TESTED | 目标医生现场签字未做；浏览器 E2E 未跑 |
-| T-09 | ACI-0187 合成可靠性 + ACI-0206 live 注入目录 | PASS（两工单 ACCEPTED） | WITHHELD | live PostgreSQL/Medplum/ERPNext 注入未做 |
-| T-10 | ACI-0207 发布工件 | PASS（工单 ACCEPTED） | WITHHELD | 镜像 digest/SBOM 未冻结；不是 T-10 完成 |
+| ID   | 软件切片                                     | 软件列                                                    | 现场/生产列           | 依据                                            |
+| ---- | -------------------------------------------- | --------------------------------------------------------- | --------------------- | ----------------------------------------------- |
+| T-01 | ACI-0198 生产身份/密钥链                     | PASS（ACCEPTED，VR-019801）                               | WITHHELD / NOT_TESTED | 生产 Dex、IAM/MFA、真实员工 OIDC、越权 E2E 未做 |
+| T-02 | ACI-0199 录音/ASR                            | PASS（ACCEPTED，VR-019901）                               | NOT_TESTED            | 真实 ASR、生产告知全文、KMS/对象存储未做        |
+| T-03 | ACI-0200 Safety 规则治理                     | PASS（西药 `clinic.p0.core` v1 会签 ACCEPTED，VR-020001） | BLOCKED               | 中药/跨药种会签未完成；未会签不得生产钉扎       |
+| T-04 | ACI-0201 告警运营                            | PASS（工单 ACCEPTED）                                     | WITHHELD              | 生产 webhook/短信/云监控未装配；不是 T-04 完成  |
+| T-05 | ACI-0202 异地恢复                            | PASS（工单 ACCEPTED）                                     | WITHHELD              | 上海 COS/KMS 与生产 RPO 未装配；不是 T-05 完成  |
+| T-06 | ACI-0203 生产平台                            | PASS（工单 ACCEPTED）                                     | WITHHELD              | 成都 CVM、生产 DNS 未装配；不是 T-06 完成       |
+| T-07 | ACI-0204 历史导入                            | PASS（工单 ACCEPTED）                                     | WITHHELD              | 所有者最小真实导入集合未授权；空库起步          |
+| T-08 | ACI-0205 现场走查                            | PASS（工单 ACCEPTED）                                     | WITHHELD / NOT_TESTED | 目标医生现场签字未做；浏览器 E2E 未跑           |
+| T-09 | ACI-0187 合成可靠性 + ACI-0206 live 注入目录 | PASS（两工单 ACCEPTED）                                   | WITHHELD              | live PostgreSQL/Medplum/ERPNext 注入未做        |
+| T-10 | ACI-0207 发布工件                            | PASS（工单 ACCEPTED）                                     | WITHHELD              | 镜像 digest/SBOM 未冻结；不是 T-10 完成         |
 
 T-04～T-10 的软件列以 `.agents/work-items/ACI-0201.json`～`ACI-0207.json` 的 `ACCEPTED` 为准。路线图里残留的 `AWAITING_VALIDATION` 不得用来把软件列改成未复核，也不得把现场列改成通过。
 
 ## 2. 31 计划 Phase 6 前置
 
-| 条件 | 状态 | 说明 |
-| --- | --- | --- |
-| 首批药品许可与诊所医生审核发布 | BLOCKED | K1 实际发布清单 BLOCKED；ACI-0242 `VALIDATED_CANDIDATE` 待 AP-024201 |
-| 规则包版本/哈希/会签完整 | BLOCKED | 西药 v1 会签完整；`clinic.p0.tcm-core` 与 `clinic.p0.cross-check` 未会签 |
-| 中药推荐已会签，或生产关闭 | WITHHELD | T1 ACI-0244 `VALIDATED_CANDIDATE` 待 AP-024401；未会签则生产中药推荐保持关闭 |
-| 中西药混合会签包，或保持弃答 | WITHHELD | X1 ACI-0245 `VALIDATED_CANDIDATE` exact SHA `d3c17c4` 待 AP-024501；无会签包保持弃答 |
-| 真实 FHIR 患者事实读取与范围授权 | NOT_TESTED | 本单禁止连接真实患者/生产 Medplum；E1 只证明合成闭环 |
-| 候选运行/审计/草稿/回执持久化 | NOT_TESTED | R1 隔离 Postgres `VALIDATED_CANDIDATE` 待 AP-024101；不是生产持久化 |
-| 生产身份、医生资格、租户/诊所边界 | WITHHELD | 见 T-01 现场列 |
-| PostgreSQL/Medplum/ERPNext 故障恢复与对账 | WITHHELD | 见 T-09 现场列 |
-| 监控、告警、备份、恢复、纸质连续性、回滚演练 | WITHHELD | 见 T-04/T-05/T-08 与 ACI-0137/0138 |
-| 目标医生现场操作与可访问性验收 | WITHHELD | 见 T-08；浏览器 E2E `NOT_TESTED` |
-| 交付计划第 13.1 节试点签字 | BLOCKED | `DEFERRED_UNTIL_REAL_CLINIC`；受控真实试点 `FORBIDDEN` |
-| 交付计划第 13.2 节上线签字 | BLOCKED | `GO_LIVE_WITHHELD`；观察周期与三方签字均未发生 |
+| 条件                                         | 状态       | 说明                                                                                 |
+| -------------------------------------------- | ---------- | ------------------------------------------------------------------------------------ |
+| 首批药品许可与诊所医生审核发布               | BLOCKED    | K1 实际发布清单 BLOCKED；ACI-0242 `VALIDATED_CANDIDATE` 待 AP-024201                 |
+| 规则包版本/哈希/会签完整                     | BLOCKED    | 西药 v1 会签完整；`clinic.p0.tcm-core` 与 `clinic.p0.cross-check` 未会签             |
+| 中药推荐已会签，或生产关闭                   | WITHHELD   | T1 ACI-0244 `VALIDATED_CANDIDATE` 待 AP-024401；未会签则生产中药推荐保持关闭         |
+| 中西药混合会签包，或保持弃答                 | WITHHELD   | X1 ACI-0245 `VALIDATED_CANDIDATE` exact SHA `d3c17c4` 待 AP-024501；无会签包保持弃答 |
+| 真实 FHIR 患者事实读取与范围授权             | NOT_TESTED | 本单禁止连接真实患者/生产 Medplum；E1 只证明合成闭环                                 |
+| 候选运行/审计/草稿/回执持久化                | NOT_TESTED | R1 隔离 Postgres `VALIDATED_CANDIDATE` 待 AP-024101；不是生产持久化                  |
+| 生产身份、医生资格、租户/诊所边界            | WITHHELD   | 见 T-01 现场列                                                                       |
+| PostgreSQL/Medplum/ERPNext 故障恢复与对账    | WITHHELD   | 见 T-09 现场列                                                                       |
+| 监控、告警、备份、恢复、纸质连续性、回滚演练 | WITHHELD   | 见 T-04/T-05/T-08 与 ACI-0137/0138                                                   |
+| 目标医生现场操作与可访问性验收               | WITHHELD   | 见 T-08；浏览器 E2E `NOT_TESTED`                                                     |
+| 交付计划第 13.1 节试点签字                   | BLOCKED    | `DEFERRED_UNTIL_REAL_CLINIC`；受控真实试点 `FORBIDDEN`                               |
+| 交付计划第 13.2 节上线签字                   | BLOCKED    | `GO_LIVE_WITHHELD`；观察周期与三方签字均未发生                                       |
 
 用药软件前置（不是生产启用；均以本候选内文件为准，见 source catalog）：
 
@@ -75,15 +75,15 @@ T-04～T-10 的软件列以 `.agents/work-items/ACI-0201.json`～`ACI-0207.json`
 
 ### 4.1 软件接受
 
-| 门禁 | 对象 | 状态 |
-| --- | --- | --- |
-| AP-023901 | V1 ACI-0239 | UNSIGNED |
-| AP-024001 | S1 ACI-0240 | UNSIGNED |
-| AP-024101 | R1 ACI-0241 | UNSIGNED |
-| AP-024201 | K1 ACI-0242 | UNSIGNED |
-| AP-024301 | E1 ACI-0243 | UNSIGNED |
-| AP-024401 | T1 ACI-0244 | UNSIGNED |
-| AP-024501 | X1 ACI-0245 | UNSIGNED |
+| 门禁      | 对象                 | 状态     |
+| --------- | -------------------- | -------- |
+| AP-023901 | V1 ACI-0239          | UNSIGNED |
+| AP-024001 | S1 ACI-0240          | UNSIGNED |
+| AP-024101 | R1 ACI-0241          | UNSIGNED |
+| AP-024201 | K1 ACI-0242          | UNSIGNED |
+| AP-024301 | E1 ACI-0243          | UNSIGNED |
+| AP-024401 | T1 ACI-0244          | UNSIGNED |
+| AP-024501 | X1 ACI-0245          | UNSIGNED |
 | AP-024601 | 本矩阵独立复核通过后 | UNSIGNED |
 
 缺任一项不得把对应切片写成已上线。本领取不是上述任一 AP。

@@ -38,15 +38,16 @@
 | ACI-0233 | ACCEPTED            | VR-023301 PASS（antigravity@host）；前端 L4 候选替换与 Encounter 写门禁加固；所有者最终验收 AP-023301 并合入 main；草稿只读不自动签方                                                                  |
 | ACI-0236 | ACCEPTED            | VR-023602 PASS（antigravity@host）；官方基药身份 DRAFT 导入；所有者最终验收 AP-023601 并合入 main；真库 0058 UNVERIFIED                                                                                |
 | ACI-0237 | ACCEPTED            | VR-023702 PASS（cursor@host）；代码 SHA b5546d65；P1-A 患者当前在用药安全事实快照；所有者最终验收 AP-023701 并授权合入 main；真库/浏览器 E2E UNVERIFIED                                                |
-| ACI-0238 | ACCEPTED | VR-023802 PASS（cursor@host）；业务 SHA 30c358a；AP-023801 所有者软件最终验收；已合入 main 交付基线；0059/E2E UNVERIFIED |
-| ACI-0239 | ACCEPTED | VR-023901 PASS（antigravity@host）；exact SHA 0acaaec；实现 5688c92；AP-023901 所有者最终验收；已合入 main 交付基线 |
-| ACI-0240 | ACCEPTED | VR-024001 PASS（antigravity@host）；exact SHA c76dab5；实施 c6cb984；AP-024001 所有者最终验收；已合入 main 交付基线 |
-| ACI-0241 | ACCEPTED | VR-024101 PASS（antigravity@host）；exact SHA ecf5bb3；实施 2686314；AP-024101 所有者最终验收；已合入 main 交付基线 |
-| ACI-0242 | ACCEPTED | VR-024201 PASS（antigravity@host）；exact SHA d04324d；返修实施 9686c38；AP-024201 所有者最终验收；发布清单仍 BLOCKED；已合入 main 交付基线 |
-| ACI-0243 | ACCEPTED | VR-024301 PASS（antigravity@host）；exact SHA 50633f6；实施 ba96665；AP-024301 所有者最终验收；K1 发布清单仍 BLOCKED；已合入 main 交付基线 |
-| ACI-0244 | ACCEPTED | VR-024401 PASS（antigravity@host）；exact SHA 09734bd；返修实施 b81dd13；AP-024401 所有者最终验收；医师会签门 BLOCKED；已合入 main 交付基线 |
-| ACI-0245 | ACCEPTED | VR-024501 PASS（antigravity@host）；exact SHA d3c17c4；返修实施 18fa77a；AP-024501 所有者最终验收；医师会签门 BLOCKED；已合入 main 交付基线 |
-| ACI-0246 | ACCEPTED | VR-024601 PASS（antigravity@host）；exact SHA cb32a4a；实施 e0d9782；AP-024601 所有者最终验收；生产启用 WITHHELD；已合入 main 交付基线 |
+| ACI-0238 | ACCEPTED            | VR-023802 PASS（cursor@host）；业务 SHA 30c358a；AP-023801 所有者软件最终验收；已合入 main 交付基线；0059/E2E UNVERIFIED                                                                               |
+| ACI-0239 | ACCEPTED            | VR-023901 PASS（antigravity@host）；exact SHA 0acaaec；实现 5688c92；AP-023901 所有者最终验收；已合入 main 交付基线                                                                                    |
+| ACI-0240 | ACCEPTED            | VR-024001 PASS（antigravity@host）；exact SHA c76dab5；实施 c6cb984；AP-024001 所有者最终验收；已合入 main 交付基线                                                                                    |
+| ACI-0241 | ACCEPTED            | VR-024101 PASS（antigravity@host）；exact SHA ecf5bb3；实施 2686314；AP-024101 所有者最终验收；已合入 main 交付基线                                                                                    |
+| ACI-0242 | ACCEPTED            | VR-024201 PASS（antigravity@host）；exact SHA d04324d；返修实施 9686c38；AP-024201 所有者最终验收；发布清单仍 BLOCKED；已合入 main 交付基线                                                            |
+| ACI-0243 | ACCEPTED            | VR-024301 PASS（antigravity@host）；exact SHA 50633f6；实施 ba96665；AP-024301 所有者最终验收；K1 发布清单仍 BLOCKED；已合入 main 交付基线                                                             |
+| ACI-0244 | ACCEPTED            | VR-024401 PASS（antigravity@host）；exact SHA 09734bd；返修实施 b81dd13；AP-024401 所有者最终验收；医师会签门 BLOCKED；已合入 main 交付基线                                                            |
+| ACI-0245 | ACCEPTED            | VR-024501 PASS（antigravity@host）；exact SHA d3c17c4；返修实施 18fa77a；AP-024501 所有者最终验收；医师会签门 BLOCKED；已合入 main 交付基线                                                            |
+| ACI-0246 | ACCEPTED            | VR-024601 PASS（antigravity@host）；exact SHA cb32a4a；实施 e0d9782；AP-024601 所有者最终验收；生产启用 WITHHELD；已合入 main 交付基线                                                                 |
+| ACI-0247 | ACCEPTED            | VR-024701 PASS（antigravity@host）；修复四类质量门禁；所有者最终验收 AP-024701 并授权合入 main；生产启用 WITHHELD                                                                                      |
 | ACI-0235 | ACCEPTED            | VR-023503 PASS（antigravity@host）；WP-4.2 诊所自有方剂录入软件切片；所有者最终验收 AP-023501 并授权合入 main；真库交错 UNVERIFIED                                                                     |
 | ACI-0234 | ACCEPTED            | antigravity@host 独立复核 VR-023403 PASS；项目所有者授权 AP-023401；代码 SHA `69226503c95d5105af29221ea7431f531f8bad78` 已合入 main；真实 Postgres 交错 UNVERIFIED；不是 WP-4.2，不是 PRODUCTION-READY |
 

@@ -288,7 +288,7 @@ export class PostgresClinicalScribeRepository implements ClinicalScribeRepositor
       let inserted;
       try {
         inserted = await transaction.query<ClinicalScribeSessionRow>(
-        `INSERT INTO clinical_scribe_session (
+          `INSERT INTO clinical_scribe_session (
           id, tenant_id, clinic_id, encounter_id, patient_id, actor_id,
           actor_role, status, storage_state, storage_object_ref,
           consent_material_version, consent_material_hash, consent_subject,
@@ -298,23 +298,23 @@ export class PostgresClinicalScribeRepository implements ClinicalScribeRepositor
           $1, $2, $3, $4, $5, $6, 'DOCTOR', 'RECORDING', 'READY', $7,
           $8, $9, $10, $11, $12, $13, 1, $14, $14, $15
         ) RETURNING ${RETURNING_COLUMNS}`,
-        [
-          input.sessionId,
-          input.context.tenantId,
-          input.context.clinicId,
-          input.encounterId,
-          input.patientId,
-          input.actor.id,
-          input.storageObjectRef,
-          input.consent.materialVersion,
-          input.consent.materialContentSha256,
-          input.consent.subject,
-          input.consent.method,
-          input.consent.confirmedAt,
-          startHash,
-          input.startedAt,
-          input.expiresAt,
-        ],
+          [
+            input.sessionId,
+            input.context.tenantId,
+            input.context.clinicId,
+            input.encounterId,
+            input.patientId,
+            input.actor.id,
+            input.storageObjectRef,
+            input.consent.materialVersion,
+            input.consent.materialContentSha256,
+            input.consent.subject,
+            input.consent.method,
+            input.consent.confirmedAt,
+            startHash,
+            input.startedAt,
+            input.expiresAt,
+          ],
         );
       } catch (error) {
         if (isUniqueViolation(error)) {

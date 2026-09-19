@@ -57,7 +57,9 @@ export function useInventoryReminders(): InventoryReminderViewState {
   return state;
 }
 
-export function formatInventoryReminderItem(item: InventoryReminderItem): string {
+export function formatInventoryReminderItem(
+  item: InventoryReminderItem,
+): string {
   return `${kindCopy[item.kind]} · ${item.erpItemCode} · 批次 ${item.batchNumber} · 效期 ${item.expiryDate}`;
 }
 

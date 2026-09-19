@@ -85,7 +85,9 @@ export function ScribeRuntimePanel() {
         <div className="clinic-admin-unavailable" role="alert">
           <strong>转写运行时暂不可用</strong>
           <span>{error}</span>
-          <span>未分配能力或未批准告知全文前，录音保持关闭，请继续手工病历。</span>
+          <span>
+            未分配能力或未批准告知全文前，录音保持关闭，请继续手工病历。
+          </span>
         </div>
       )}
       {state === "ready" && status && (
