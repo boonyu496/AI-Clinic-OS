@@ -39,6 +39,7 @@
 | ACI-0236 | ACCEPTED            | VR-023602 PASS（antigravity@host）；官方基药身份 DRAFT 导入；所有者最终验收 AP-023601 并合入 main；真库 0058 UNVERIFIED |
 | ACI-0237 | ACCEPTED            | VR-023702 PASS（cursor@host）；代码 SHA b5546d65；P1-A 患者当前在用药安全事实快照；所有者最终验收 AP-023701 并授权合入 main；真库/浏览器 E2E UNVERIFIED |
 | ACI-0238 | AWAITING_VALIDATION | antigravity@host 已按 VR-023801 完成一次性返修；候选代码 SHA 30c358a（父 79310c8）；关闭 P1-1 至 P2-6；待非实施者独立再审；证据上限 TESTED，真库 0059 UNVERIFIED |
+| ACI-0246 | IMPLEMENTED_CANDIDATE | cursor@host P1 fail-closed 现场/生产准入矩阵；SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD；不是 AP-023901～AP-024501；不是 merge/push/deploy；不是 PRODUCTION-READY；交非 cursor@host 独立复核，不得指定具体审查 AI |
 | ACI-0235 | ACCEPTED            | VR-023503 PASS（antigravity@host）；WP-4.2 诊所自有方剂录入软件切片；所有者最终验收 AP-023501 并授权合入 main；真库交错 UNVERIFIED |
 | ACI-0234 | ACCEPTED            | antigravity@host 独立复核 VR-023403 PASS；项目所有者授权 AP-023401；代码 SHA `69226503c95d5105af29221ea7431f531f8bad78` 已合入 main；真实 Postgres 交错 UNVERIFIED；不是 WP-4.2，不是 PRODUCTION-READY |
 
@@ -181,6 +182,7 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 ## 当前安全下一步
 
+0. ACI-0246 P1 为 `IMPLEMENTED_CANDIDATE`。fail-closed 准入矩阵总状态 `SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD`。交非 `cursor@host` 独立复核 VR-024601，实施者不得点名审查人。不是 AP-024501，不是 merge/push/deploy，不是 PRODUCTION-READY。交付计划第 13.1 节仍 `DEFERRED_UNTIL_REAL_CLINIC`。第 13.4 节缺事实默认 PASS 仍冻结。
 1. ACI-0209～0218 已由 antigravity@host 统一复核并出具 VR-020901～VR-021801 全部 PASS，所有者正式授权最终验收、交付合入、推送远程与云测试预览站部署。
 2. 真实试点与生产部署仍服从交付计划第 13.1 / 13.2 节门禁，非真实患者切流。
 

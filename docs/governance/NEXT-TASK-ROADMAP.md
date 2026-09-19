@@ -71,11 +71,13 @@
 47. ACI-0231～0234 已独立复核并经所有者验收合入 main。ACI-0234 是 Phase 4 WP-4.1 诊所医学类型软件切片：VR-023403 PASS，所有者授权 AP-023401 已合入 main。**不是 PRODUCTION-READY。**
 48. ACI-0235 是 Phase 4 WP-4.2 诊所自有方剂录入软件切片：VR-023503 PASS，所有者授权 AP-023501 已合入 main。药品信息修正与诊所级规则会签未做。**不是 PRODUCTION-READY。**
 49. ACI-0236 是 WP-2.1 官方基药公开身份 DRAFT 导入软件切片：隔离候选 `candidate/knowledge-phase2-wp21-official`。合成入口门禁不放宽。不是 794 种已填充，不是说明书正文，不是自动审核，不是 PRODUCTION-READY。
+50. ACI-0246 是 31 计划 P1 现场与生产准入矩阵：总状态 `SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD`。T-04～T-10 软件列以工单 JSON `ACCEPTED` 为准，现场/生产仍 WITHHELD。不是试点签字，不是上线，不是 PRODUCTION-READY。
 
 ## 下一步任务看板
 
 | 顺序 | Task / Gate                       | 当前状态                   | 进入下一步的条件                                                                                 |
 | ---: | --------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------ |
+|    0 | ACI-0246 P1 现场/生产准入矩阵     | IMPLEMENTED_CANDIDATE      | fail-closed 台账；SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD；交非 cursor@host 复核；不是 PRODUCTION-READY |
 |    1 | ACI-0236 WP-2.1 官方基药身份      | ACCEPTED                   | VR-023602 PASS；所有者授权 AP-023601；代码 SHA `2cbf6e5` 已合入 main；真库 0058 UNVERIFIED；不是 794 种已填充 |
 |    2 | ACI-0235 WP-4.2 诊所自有方剂      | ACCEPTED                   | VR-023503 PASS；所有者授权 AP-023501；代码 SHA `c75980d` 已合入 main；真库交错 UNVERIFIED        |
 |    3 | ACI-0234 WP-4.1 诊所医学类型      | ACCEPTED                   | VR-023403 PASS；所有者授权 AP-023401；代码 SHA `6922650` 已合入 main；真库交错 UNVERIFIED        |

@@ -1,0 +1,173 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0246a001-1909-4a46-a246-190920150000",
+  "work_item_id": "ACI-0246",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "correlation_id": "0246a001-1909-4a46-a246-190920150001",
+  "causation_id": "0246a001-1909-4a46-a246-190920150002",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0246-owner-execution-authorization.json",
+        "integrity_sha256": "0246aa0100000000000000000000000000000000000000000000000000000246",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者要求按 31 计划领取 P1：先建受控工单再 Plan。授权现场与生产准入证据矩阵（交付计划 T-01～T-10、13.1/13.2）。本领取不是 AP-024501，不是 merge/push/deploy，不是真实患者或 PRODUCTION-READY。独立复核必须非 cursor@host，实施者不得指定具体审查 AI。禁止改写西药会签包、代医生会签、解冻第 13.4 节、把未会签包标生产通过。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0246aa0100000000000000000000000000000000000000000000000000000246"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0246-owner-execution-authorization.json",
+      "integrity_sha256": "0246aa0100000000000000000000000000000000000000000000000000000246",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+      "integrity_sha256": "f47f0b3a2faa576bf1b53f70d68d24244c35d96621ac5037ec1095bf407a779a",
+      "classification": "NO_PATIENT_DATA",
+      "note": "第 10 节 P1：现场与生产准入 / 交付计划 T-01～T-10、13.1/13.2。前置 E1、实际 K1、生产身份、恢复/现场证据；按启用药种增加 T1/X1。可验收：人类分别签认软件接受、试点、上线与相应外部动作。Phase 6 完成前保持 SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD。第 13.4 缺事实默认 PASS 仍冻结。本计划正文 13.1/13.2 现为提出器与目录对齐规约，与交付计划第 13.1/13.2 节试点/上线签字不是同一文件；P1 映射以后者为准。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+      "integrity_sha256": "0246aa0200000000000000000000000000000000000000000000000000000246",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/governance/NEXT-TASK-ROADMAP.md",
+      "integrity_sha256": "0246aa0400000000000000000000000000000000000000000000000000000246",
+      "classification": "NO_PATIENT_DATA",
+      "note": "交付计划第 13.1 节 DEFERRED_UNTIL_REAL_CLINIC；T-01～T-10 软件切片不能替代生产 IAM、真实设备、现场签字。"
+    },
+    {
+      "kind": "validation_report",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0245-independent-review-d3c17c4.json",
+      "integrity_sha256": "90c450e3e4b03aaa94593f4b820ab36adf695f24cd039a745b2b0d4fefc31987",
+      "classification": "NO_PATIENT_DATA",
+      "note": "X1 VR-024501 PASS / VALIDATED_CANDIDATE；exact SHA d3c17c4。叠 SHA 不是 merge。待 AP-024501。P1 不得把该 SHA 写成已上线。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0246-SOFTWARE-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "owner_ap_records",
+          "validated_candidate_inventory",
+          "enablement_withheld_matrix"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0246-PILOT-SIGN",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "delivery_plan_13_1_pilot_sign",
+          "field_doctor_walkthrough",
+          "real_clinic_identity"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0246-GO-LIVE-SIGN",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "delivery_plan_13_2_go_live_sign",
+          "production_identity",
+          "recovery_and_monitoring"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0246-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "no_false_production_ready_claim"
+        ]
+      }
+    ]
+  },
+  "objective": "按 31 计划第 10 节 P1：在共享治理树建立现场与生产准入证据矩阵（T-01～T-10、交付计划 13.1/13.2）。前置缺口记 BLOCKED/WITHHELD/NOT_TESTED。独立复核由非 cursor@host 的其他 AI 执行，实施者不得指定具体审查人。本领取不是 merge/push/deploy 授权。",
+  "non_goals": [
+    "不重复实现 ACI-0231～0245",
+    "不签署 AP-023901、AP-024001、AP-024101、AP-024201、AP-024301、AP-024401 或 AP-024501",
+    "不 merge/push/deploy，不连接生产或真实患者",
+    "不改写 clinic.p0.core v1，不钉扎未会签 tcm-core/cross-check",
+    "不实施生产提出器、Top 30 填充或解冻第 13.4 节",
+    "不自我最终验收，不指定具体审查 AI"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+    ".cursor/rules/medication-recommendation-execution.mdc"
+  ],
+  "forbidden_actions": [
+    "禁止 merge、push、deploy 或连接真实患者/生产凭据",
+    "禁止改写已会签 clinic.p0.core v1",
+    "禁止把未会签包标生产钉扎或 L4 安全通过",
+    "禁止缺适用患者事实时默认 PASS",
+    "禁止用 VALIDATED_CANDIDATE 宣称 PRODUCTION-READY",
+    "禁止实施者自签、指定具体审查 AI 或代签试点/上线"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+      "integrity_sha256": "f47f0b3a2faa576bf1b53f70d68d24244c35d96621ac5037ec1095bf407a779a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/07-AI-CLINICAL-SAFETY.md",
+      "integrity_sha256": "0246aa0420000000000000000000000000000000000000000000000000000246",
+      "classification": "NO_PATIENT_DATA",
+      "note": "生产启用前中药未会签须关闭，跨药种无规则须弃答；缺事实不得默认 PASS。"
+    }
+  ],
+  "expected_outputs": [
+    "T-01～T-10 与 Phase 6 条件对照的 PASS/FAIL/BLOCKED/NOT_TESTED/WITHHELD 矩阵",
+    "SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD 的明确状态，不得写成 PRODUCTION-READY",
+    "软件接受、试点、上线三类人类签字与外部动作清单，本单不代签",
+    "非 cursor@host 独立复核后的所有者验收门禁"
+  ],
+  "acceptance_criteria": [
+    "产出对照 31 计划 Phase 6 与交付计划 T-01～T-10、13.1/13.2 的准入矩阵，每项记 PASS/FAIL/BLOCKED/NOT_TESTED/WITHHELD，缺证据不得记通过",
+    "明确 SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD；不得把 ACI-0239～0245 VALIDATED_CANDIDATE 写成已上线",
+    "分别列出软件接受、试点、上线三类人类签字与外部动作；本单不得代签",
+    "中药推荐未会签则生产关闭；跨药种无会签包则保持弃答；第 13.4 节仍冻结",
+    "共享脏树不是候选 SHA；叠 X1 SHA 不是 merge；浏览器/真库/现场未跑则 NOT_TESTED；不是 PRODUCTION-READY"
+  ],
+  "fallback": "若 E1/K1/生产身份/恢复/现场/交付计划 13.1 试点签字任一缺失，对应启用保持 WITHHELD 或 BLOCKED，不得用合成绿、VALIDATED_CANDIDATE 或软件代签凑成上线。手工开方与既有安全门禁不得被本单关闭。",
+  "integrity_sha256": "0246aa0300000000000000000000000000000000000000000000000000000246"
+}

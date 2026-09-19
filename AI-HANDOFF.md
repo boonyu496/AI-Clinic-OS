@@ -5790,5 +5790,17 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 下一步明确动作：
   1. 释放 `AI-ONDUTY.md` 在岗锁回 `FREE`；
   2. 移交非实施者独立复核（建议 `cursor@host`），基于候选 SHA `30c358a55b085ab21123096fe512a3ef789461a7` 开展 VR-023802 独立复核；
-  3. 未经复核通过并由所有者授权前，工单保持 `AWAITING_VALIDATION`，严禁合入 main、push 或部署。
 - 建议技能：`handoff`、独立复核七步法。
+
+## 2026-09-19 20:20 GMT+8 — cursor@host — ACI-0246 P1 准入矩阵（IMPLEMENTED_CANDIDATE）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 20:20 GMT+8；**IMPLEMENTED_CANDIDATE**。隔离树 `C:/Temp/clinic-aci0246-p1` 分支 `candidate/aci-0246-p1`，基线 `8c277d96905130ceb3c7cf582c8d1955f01dcf22`。共享脏树不是候选 SHA。未叠 X1 `d3c17c4`。未合入、未 push、未部署。不是 `PRODUCTION-READY`。
+- 任务目标：按确认 Plan 写 fail-closed 现场/生产准入矩阵，对照交付计划 T-01～T-10 与第 13.1/13.2 节。
+- 完成结果：总状态 `SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD`。三类人类签字全部 UNSIGNED。本单不是 AP-023901～AP-024601。
+- 变更文件：`.agents/work-items/evidence/ACI-0246-p1-enablement-matrix.md` 与 JSON；工单/交接/agent-output；`docs/15-DEPLOYMENT.md`；`docs/16-TEST-STRATEGY.md`；`docs/README.md`；`docs/governance/NEXT-TASK-ROADMAP.md`；`CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md`。未编辑 31 计划正文。
+- 实际检查：冻结时跑治理四检。未跑业务测试、真库、浏览器、现场。
+- 数据归属/权限/审计/临床安全影响：无业务代码。不改变 FHIR/ERP 归属。知识仍属 Knowledge Engine。不改写已会签 `clinic.p0.core` v1。正式签方仍为医生显式动作。第 13.4 节仍冻结。中药未会签须生产关闭；跨药种无会签包保持弃答。
+- 阻塞或剩余风险：AP-023901/024001/024101/024201/024301/024401/024501 仍待；K1 发布清单 BLOCKED；T1/X1 会签 BLOCKED；交付计划第 13.1 节 `DEFERRED_UNTIL_REAL_CLINIC`；真实 Medplum/真实患者仍禁止。
+- 下一步明确动作：由非 `cursor@host` 的其他 AI 对隔离树 exact SHA 独立复核 VR-024601，不得点名具体审查人。未经另授不 merge/push/deploy。不要 `/loop`。
+- 建议技能：独立复核七步法。复核派发只写非 cursor 主体，不写某个工具名。

@@ -1,0 +1,34 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0246",
+  "implementation_principal": "cursor@host",
+  "status": "AWAITING_VALIDATION",
+  "candidate_summary": "ACI-0246 P1 fail-closed field/production enablement matrix against delivery-plan T-01–T-10 and sections 13.1/13.2. Overall SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD. Not PRODUCTION-READY. Signatures remain UNSIGNED. Implementer must not self-accept, name a reviewer AI, or issue VR-024601. Shared dirty HEAD 8c277d9 is not a candidate SHA. Stacking X1 d3c17c4 is not merge.",
+  "base_sha": "8c277d96905130ceb3c7cf582c8d1955f01dcf22",
+  "code_sha": "PENDING_FREEZE",
+  "review_scope_note": "Independent review MUST use isolated tree C:/Temp/clinic-aci0246-p1 HEAD after freeze. Reviewer MUST be a non-cursor@host principal; implementer MUST NOT nominate a named AI. No L4/Safety/Knowledge business code in this ticket. Do not treat VALIDATED_CANDIDATE slices as production enablement.",
+  "changed_paths": [
+    ".agents/work-items/ACI-0246.json",
+    ".agents/work-items/agent-outputs/ACI-0246.json",
+    ".agents/work-items/evidence/ACI-0246-p1-enablement-matrix.json",
+    ".agents/work-items/evidence/ACI-0246-p1-enablement-matrix.md",
+    ".agents/work-items/handoffs/ACI-0246.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/human-gates/ACI-0246-owner-execution-authorization.json",
+    ".agents/work-items/task-requests/ACI-0246.json",
+    ".cursor/rules/medication-recommendation-execution.mdc",
+    "AI-HANDOFF.md",
+    "CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md"
+  ],
+  "verification_commands": [
+    "npm run validate:work-items",
+    "npm run validate:handoffs",
+    "npm run validate:agent-governance",
+    "npm run scan:sensitive-logs"
+  ],
+  "integrity_sha256": "0246aa0500000000000000000000000000000000000000000000000000000246"
+}
