@@ -200,6 +200,8 @@ describe("medication candidate domain", () => {
           kind: "TCM_HERB",
           code: "gancao",
           displayName: "甘草",
+          herbAmountG: "6",
+          herbProcessing: "RAW",
           evidence: [
             evidence({
               identityKind: "herb",
@@ -318,5 +320,195 @@ describe("medication candidate domain", () => {
       assistanceOnly: true,
     };
     expect(candidateIsSelectableForDraft(contradictory)).toBe(false);
+  });
+
+  it("expands a formula and runs incompatibility on the herb list, never as L4 pass", () => {
+    const snap = snapshot();
+    const result = assembleMedicationCandidateResult({
+      snapshot: {
+        ...snap,
+        patientContext: {
+          ...snap.patientContext,
+          pregnancyLactation: "NOT_PREGNANT_OR_LACTATING",
+        },
+      },
+      diagnoses: [condition()],
+      proposed: [
+        proposed({
+          candidateId: "l4:formula:incompat",
+          kind: "TCM_FORMULA",
+          code: "CLINIC-INCOMPAT",
+          displayName: "甘草甘遂方",
+          formulaComposition: [
+            {
+              herbCode: "gancao",
+              herbName: "甘草",
+              amountG: "6",
+              processing: "RAW",
+            },
+            {
+              herbCode: "gansui",
+              herbName: "甘遂",
+              amountG: "1.5",
+              processing: "PREPARED",
+            },
+          ],
+          evidence: [
+            evidence({
+              identityKind: "formula",
+              code: "CLINIC-INCOMPAT",
+              title: "甘草甘遂方",
+            }),
+          ],
+        }),
+      ],
+      westernPack,
+      tcmPack,
+      patientId: "patient-1",
+      encounterId: "encounter-1",
+    });
+    expect(result.candidates).toHaveLength(1);
+    expect(result.candidates[0]?.safety.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "TCM_EIGHTEEN_INCOMPATIBLES",
+          code: "EIGHTEEN_INCOMPATIBLE_MATCH",
+        }),
+      ]),
+    );
+    expect(result.candidates[0]?.safety.engineOverall).toBe("BLOCKED");
+    expect(result.candidates[0]?.safety.l4SafetyPassed).toBe(false);
+    expect(result.candidates[0]?.selectable).toBe(false);
+    expect(result.candidates[0]?.draftOnly).toBe(true);
+    expect(result.candidates[0]?.formalState).toBe("blocked");
+    expect(result.tcmPackProductionPinned).toBe(false);
+  });
+
+  it("accumulates same-substance formula lines instead of evaluating a formula name", () => {
+    const snap = snapshot();
+    const result = assembleMedicationCandidateResult({
+      snapshot: {
+        ...snap,
+        patientContext: {
+          ...snap.patientContext,
+          pregnancyLactation: "NOT_PREGNANT_OR_LACTATING",
+        },
+      },
+      diagnoses: [condition()],
+      proposed: [
+        proposed({
+          candidateId: "l4:formula:dup",
+          kind: "TCM_FORMULA",
+          code: "CLINIC-DUP",
+          displayName: "桂枝重复方",
+          formulaComposition: [
+            {
+              herbCode: "guangui",
+              herbName: "官桂",
+              amountG: "3",
+              processing: "RAW",
+            },
+            {
+              herbCode: "rougui",
+              herbName: "肉桂",
+              amountG: "3",
+              processing: "RAW",
+            },
+          ],
+        }),
+      ],
+      westernPack,
+      tcmPack,
+      patientId: "patient-1",
+      encounterId: "encounter-1",
+    });
+    expect(result.candidates[0]?.safety.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "TCM_DUPLICATE_HERB",
+          code: "TCM_DUPLICATE_HERB_IN_PRESCRIPTION",
+        }),
+      ]),
+    );
+    expect(result.candidates[0]?.safety.l4SafetyPassed).toBe(false);
+  });
+
+  it("abstains a formula without inventing 9g when amount or processing is missing", () => {
+    const unnamed = assembleMedicationCandidateResult({
+      snapshot: snapshot(),
+      diagnoses: [condition()],
+      proposed: [
+        proposed({
+          candidateId: "l4:formula:name-only",
+          kind: "TCM_FORMULA",
+          code: "CLINIC-COLD",
+          displayName: "感冒方",
+        }),
+      ],
+      westernPack,
+      tcmPack,
+      patientId: "patient-1",
+      encounterId: "encounter-1",
+    });
+    expect(unnamed.candidates[0]?.safety.engineOverall).toBe("ABSTAINED");
+    expect(unnamed.candidates[0]?.safety.l4SafetyPassed).toBe(false);
+    expect(unnamed.candidates[0]?.safety.findings[0]?.code).toBe(
+      "TCM_FORMULA_COMPOSITION_UNEXPANDED",
+    );
+    expect(JSON.stringify(unnamed.candidates[0]?.safety)).not.toContain('"9"');
+
+    const missingAmount = assembleMedicationCandidateResult({
+      snapshot: snapshot(),
+      diagnoses: [condition()],
+      proposed: [
+        proposed({
+          candidateId: "l4:formula:no-dose",
+          kind: "TCM_FORMULA",
+          code: "CLINIC-COLD",
+          displayName: "感冒方",
+          formulaComposition: [
+            {
+              herbCode: "gancao",
+              herbName: "甘草",
+              processing: "RAW",
+            },
+          ],
+        }),
+      ],
+      westernPack,
+      tcmPack,
+      patientId: "patient-1",
+      encounterId: "encounter-1",
+    });
+    expect(missingAmount.candidates[0]?.safety.findings[0]?.code).toBe(
+      "TCM_AMOUNT_NOT_ESTABLISHED",
+    );
+
+    const missingProcessing = assembleMedicationCandidateResult({
+      snapshot: snapshot(),
+      diagnoses: [condition()],
+      proposed: [
+        proposed({
+          candidateId: "l4:formula:no-process",
+          kind: "TCM_FORMULA",
+          code: "CLINIC-COLD",
+          displayName: "感冒方",
+          formulaComposition: [
+            {
+              herbCode: "gancao",
+              herbName: "甘草",
+              amountG: "6",
+            },
+          ],
+        }),
+      ],
+      westernPack,
+      tcmPack,
+      patientId: "patient-1",
+      encounterId: "encounter-1",
+    });
+    expect(missingProcessing.candidates[0]?.safety.findings[0]?.code).toBe(
+      "TCM_PROCESSING_NOT_ESTABLISHED",
+    );
   });
 });

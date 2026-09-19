@@ -39,6 +39,8 @@ export interface ClinicAuthoredFormulaCompositionItem {
   sourceReleaseId: string;
   sourceRowId: string;
   sourceVersionLabel: string;
+  amountG?: string;
+  processing?: string;
 }
 
 export interface ClinicAuthoredHerbIdentity {
@@ -273,6 +275,8 @@ export function clinicAuthoredFormulaPayloadHash(input: {
       sourceReleaseId: part.sourceReleaseId,
       sourceRowId: part.sourceRowId,
       sourceVersionLabel: part.sourceVersionLabel,
+      ...(part.amountG ? { amountG: part.amountG.trim() } : {}),
+      ...(part.processing ? { processing: part.processing.trim() } : {}),
     })),
   });
 }
@@ -502,6 +506,8 @@ export function stageClinicAuthoredFormula(
       sourceReleaseId: part.sourceReleaseId,
       sourceRowId: part.sourceRowId,
       sourceVersionLabel: part.sourceVersionLabel,
+      ...(part.amountG ? { amountG: part.amountG.trim() } : {}),
+      ...(part.processing ? { processing: part.processing.trim() } : {}),
     });
   }
 

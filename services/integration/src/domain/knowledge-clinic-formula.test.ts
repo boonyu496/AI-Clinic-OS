@@ -73,6 +73,39 @@ describe("stageClinicAuthoredFormula", () => {
     expect(result.audit.eventType).toBe("KNOWLEDGE_CLINIC_FORMULA_AUTHORED");
   });
 
+  it("keeps amountG and processing optional and does not default a 9g dose", () => {
+    const withoutDose = stageClinicAuthoredFormula(command());
+    expect(withoutDose.ok).toBe(true);
+    if (!withoutDose.ok) return;
+    expect(withoutDose.formula.composition[0]?.amountG).toBeUndefined();
+    expect(withoutDose.formula.composition[0]?.processing).toBeUndefined();
+    expect(JSON.stringify(withoutDose.formula.composition)).not.toContain(
+      '"9"',
+    );
+
+    const withDose = stageClinicAuthoredFormula(
+      command({
+        composition: [
+          {
+            herbCode: "HERB-001",
+            role: "JUN",
+            sourceReleaseId: HERB_RELEASE_ID,
+            sourceRowId: HERB_ROW_ID,
+            sourceVersionLabel: "wp22-v1",
+            amountG: "6",
+            processing: "RAW",
+          },
+        ],
+      }),
+    );
+    expect(withDose.ok).toBe(true);
+    if (!withDose.ok) return;
+    expect(withDose.formula.composition[0]).toMatchObject({
+      amountG: "6",
+      processing: "RAW",
+    });
+  });
+
   it("rejects unconfigured and western clinics", () => {
     const unconfigured = stageClinicAuthoredFormula(
       command({ clinicConfigured: false, medicineType: null }),

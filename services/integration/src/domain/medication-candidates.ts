@@ -26,6 +26,10 @@ import {
   type TcmSafetyOverallOutcome,
   type TcmSafetyRulePack,
 } from "./tcm-prescription-safety.js";
+import {
+  expandTcmCandidateForSafety,
+  type TcmFormulaCompositionLine,
+} from "./tcm-formula-expansion.js";
 
 export const l4MedicationCandidateMax = 4;
 export const l4SoftwareSliceId = "aci-0232-wp32-software-slice";
@@ -67,6 +71,9 @@ export interface ProposedMedicationCandidate {
     durationDays?: string | undefined;
   };
   indications?: readonly DrugIndication[];
+  herbAmountG?: string;
+  herbProcessing?: string;
+  formulaComposition?: readonly TcmFormulaCompositionLine[];
 }
 
 export interface MedicationCandidateSafetySummary {
@@ -284,12 +291,41 @@ function westernSafetyLine(candidate: ProposedMedicationCandidate) {
   };
 }
 
-function tcmSafetyHerb(candidate: ProposedMedicationCandidate) {
+function tcmExpansionSafetyItem(input: {
+  candidate: ProposedMedicationCandidate;
+  tcmPack: TcmSafetyRulePack;
+  code: string;
+}): MedicationCandidateItem {
+  const outcome = l4OutcomeForTcm("ABSTAINED");
   return {
-    lineId: candidate.candidateId,
-    herbCode: candidate.code,
-    herbName: candidate.displayName,
-    amountG: "9",
+    candidateId: input.candidate.candidateId,
+    kind: input.candidate.kind,
+    code: input.candidate.code,
+    displayName: input.candidate.displayName,
+    catalogItemId: input.candidate.catalogItemId ?? null,
+    evidence: input.candidate.evidence,
+    safety: {
+      engineVersion: tcmSafetyEngineVersion,
+      rulePackId: input.tcmPack.rulePackId,
+      rulePackVersion: input.tcmPack.rulePackVersion,
+      rulePackContentHash: input.tcmPack.contentHash,
+      rulePackProductionPinned: false,
+      engineOverall: "ABSTAINED",
+      l4Overall: outcome.l4Overall,
+      l4SafetyPassed: false,
+      findings: [
+        {
+          checkKind: "TCM_FORMULA_EXPANSION",
+          outcome: "ABSTAIN",
+          code: input.code,
+        },
+      ],
+    },
+    selectable: outcome.selectable,
+    draftOnly: true,
+    formalState: "blocked",
+    isL4: true,
+    assistanceOnly: true,
   };
 }
 
@@ -433,13 +469,21 @@ export function evaluateProposedMedicationCandidate(input: {
     });
   }
 
+  const expansion = expandTcmCandidateForSafety(input.candidate);
+  if (!expansion.ok) {
+    return tcmExpansionSafetyItem({
+      candidate: input.candidate,
+      tcmPack: input.tcmPack,
+      code: expansion.code,
+    });
+  }
   const evaluation = evaluateTcmPrescriptionSafety(
     {
       patientId: input.patientId,
       encounterId: input.encounterId,
       actorQualification: "PHYSICIAN",
       pregnancyLactation: input.patientContext.pregnancyLactation,
-      herbs: [tcmSafetyHerb(input.candidate)],
+      herbs: expansion.herbs,
     },
     input.tcmPack,
   );

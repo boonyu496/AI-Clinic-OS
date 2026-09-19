@@ -308,6 +308,8 @@ describe("medication candidate API", () => {
           kind: "TCM_HERB",
           code: "gancao",
           displayName: "甘草",
+          herbAmountG: "6",
+          herbProcessing: "RAW",
           evidence: [],
         },
       ]),

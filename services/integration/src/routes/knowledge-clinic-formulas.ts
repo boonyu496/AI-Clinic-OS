@@ -42,6 +42,8 @@ const compositionItemSchema = z.object({
   sourceReleaseId: z.string().uuid(),
   sourceRowId: z.string().uuid(),
   sourceVersionLabel: z.string().min(1).max(64),
+  amountG: z.string().min(1).max(32).optional(),
+  processing: z.string().min(1).max(32).optional(),
 });
 
 const authorBodySchema = z.object({
@@ -502,7 +504,15 @@ export function registerKnowledgeClinicFormulaRoutes(
         authoredAt: (options.now?.() ?? new Date()).toISOString(),
         formulaCode: body.formulaCode,
         formulaName: body.formulaName,
-        composition: body.composition,
+        composition: body.composition.map((part) => ({
+          herbCode: part.herbCode,
+          role: part.role,
+          sourceReleaseId: part.sourceReleaseId,
+          sourceRowId: part.sourceRowId,
+          sourceVersionLabel: part.sourceVersionLabel,
+          ...(part.amountG ? { amountG: part.amountG } : {}),
+          ...(part.processing ? { processing: part.processing } : {}),
+        })),
         repository,
         ...(options.clinicMedicalProfileRepository
           ? {
