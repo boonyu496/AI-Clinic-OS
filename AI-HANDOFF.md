@@ -7087,3 +7087,19 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：无精确 SHA；共享脏树混有工单外文件；真实镜像/证书/跨机网络/OIDC/TOTP/E2E/主机重装均 UNVERIFIED。
 - 下一步明确动作：所有者授权后冻结仅含 ACI-0248 范围的 Candidate/Parent SHA；再由非该提交实施者在干净目录正式复核。未经另授不 merge/push/SSH/deploy/改 DNS。
 - 建议技能：独立复核七步法。
+
+## 2026-09-20 01:25 GMT+8 — cursor@host — ACI-0248 本地候选 SHA 已冻结（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-20 01:25 GMT+8；**IMPLEMENTED_CANDIDATE / AWAITING_VALIDATION / GO_LIVE_WITHHELD**。已本地 commit，未 push、未 SSH、未部署、未改 DNS。绝非 `PRODUCTION-READY`。
+- 任务目标：按所有者授权把 ACI-0248 候选提交到本地 main，冻结 exact SHA 供隔离复核。
+- 完成结果：
+  - Candidate SHA：`a86fc0574ce7fc55e85d3685ec1c68de95c42426`
+  - Parent SHA：`f2d0f220f3a38ac3b6cf7f83f3fb458eae94705f`
+  - 未纳入 `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`（工单允许路径外）。
+- 变更文件：见 `git diff --name-only f2d0f220f3a38ac3b6cf7f83f3fb458eae94705f..a86fc0574ce7fc55e85d3685ec1c68de95c42426`。
+- 实际检查：提交后工作区仍保留未纳入的 synthetic-hosts 文档与在岗锁；本条为 SHA 冻结记录。
+- 数据归属/权限/审计/临床安全影响：未改生产系统。真实患者 FORBIDDEN。DNS/重装/push 仍 WITHHELD。
+- 阻塞或剩余风险：隔离正式复核尚未对上述 SHA 重跑；主机未重装。
+- 下一步明确动作：由非 `cursor@host`（指定 `antigravity@host`）在干净目录检出 `a86fc0574ce7fc55e85d3685ec1c68de95c42426` 做七步法复核。未经另授不 push/deploy。
+- 建议技能：独立复核七步法。

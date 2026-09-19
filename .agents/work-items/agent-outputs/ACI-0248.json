@@ -61,7 +61,7 @@
     ]
   },
   "claim_status": "IMPLEMENTED_CANDIDATE",
-  "summary": "ACI-0248 repair candidate removes lab runtime reuse, requires digest-pinned application images, supplies a multi-process ERP topology, wires Dex/PostgreSQL TLS and TOTP prerequisites, persists Medplum Binary storage, and defines one host-key-verified autossh topology. Live host rebuild, DNS, real secrets, merge, push and deploy remain withheld.",
+  "summary": "ACI-0248 candidate SHA a86fc0574ce7fc55e85d3685ec1c68de95c42426 (parent f2d0f220f3a38ac3b6cf7f83f3fb458eae94705f). Dual-host clean-rebuild BOM: digest-pinned application images, Dex/TOTP wiring, Medplum binary volume, host-key-verified autossh. Live rebuild, DNS, secrets, push and deploy remain withheld.",
   "artifacts": [
     {
       "kind": "test",
@@ -102,16 +102,15 @@
   "handoff": {
     "next_agents": ["verification-release"],
     "acceptance_conditions": [
-      "a non-cursor@host reviewer inspects the candidate and issues a ValidationReport",
+      "a non-cursor@host reviewer inspects exact SHA a86fc0574ce7fc55e85d3685ec1c68de95c42426 in an isolated directory and issues a ValidationReport",
       "reviewer confirms live Debian 12 rebuild remains WITHHELD",
       "reviewer confirms dual-host split, dirty-promotion reject, and placeholder identity",
       "T-06 checkbox stays open until authorized live assembly exists"
     ],
     "blocked_by": [
-      "independent ValidationReport not yet issued",
-      "exact candidate SHA not yet committed",
+      "isolated independent ValidationReport not yet issued against exact SHA a86fc0574ce7fc55e85d3685ec1c68de95c42426",
       "Beijing host console reinstall remains WITHHELD",
-      "merge, push, deploy and production actions are not authorized"
+      "push, deploy and production actions are not authorized"
     ]
   },
   "approval_status": {
