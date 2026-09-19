@@ -45,7 +45,7 @@
 | ACI-0242 | VALIDATED_CANDIDATE | VR-024201 PASS（antigravity@host）；exact SHA d04324d；返修实施 9686c38；待所有者 AP-024201；发布清单 BLOCKED；E2E NOT_TESTED；未 merge/push/deploy                                                    |
 | ACI-0243 | VALIDATED_CANDIDATE | VR-024301 PASS（antigravity@host）；exact SHA 50633f6；实施 ba96665；待所有者 AP-024301；K1 发布清单仍 BLOCKED；E2E NOT_TESTED；未 merge/push/deploy                                                   |
 | ACI-0244 | VALIDATED_CANDIDATE | VR-024401 PASS（antigravity@host）；exact SHA 09734bd；返修实施 b81dd13；默认路由绑定已发布组成 + 正十进制 amountG + TCM_PROCESSING；待所有者 AP-024401；会签门 BLOCKED；真库/浏览器 NOT_TESTED；未 merge/push/deploy |
-| ACI-0245 | AWAITING_VALIDATION | cursor@host 隔离实施 SHA 37a2654 叠 T1 VALIDATED 09734bd；成分级混合检查；未会签 cross-check 不能钉扎；交非 cursor@host 独立复核，不得指定具体审查 AI；不得自签 VR-024501；不实施 P1；未 merge/push/deploy |
+| ACI-0245 | AWAITING_VALIDATION | cursor@host 返修实施 SHA 18fa77a 叠失败 stamp da7b8b9 / T1 VALIDATED 09734bd；未知编码 fail-closed、草稿仓储必接、inputHash 绑定、NOT_COVERED 空 pairwise；交非 cursor@host 独立复核，不得指定具体审查 AI；不得自签 VR-024501；不实施 P1；未 merge/push/deploy |
 | ACI-0235 | ACCEPTED            | VR-023503 PASS（antigravity@host）；WP-4.2 诊所自有方剂录入软件切片；所有者最终验收 AP-023501 并授权合入 main；真库交错 UNVERIFIED                                                                     |
 | ACI-0234 | ACCEPTED            | antigravity@host 独立复核 VR-023403 PASS；项目所有者授权 AP-023401；代码 SHA `69226503c95d5105af29221ea7431f531f8bad78` 已合入 main；真实 Postgres 交错 UNVERIFIED；不是 WP-4.2，不是 PRODUCTION-READY |
 

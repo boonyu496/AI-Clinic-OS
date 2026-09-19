@@ -28,7 +28,7 @@
 - ACI-0242 K1 已独立复核 `VALIDATED_CANDIDATE`（exact SHA `d04324d9bf2a0460a6dbc39e372829ebb26f4bc7`，VR-024201）；待所有者 AP-024201。实际发布清单 `BLOCKED`。浏览器 E2E `NOT_TESTED`。
 - ACI-0243 E1 已独立复核 `VALIDATED_CANDIDATE`（exact SHA `50633f68ac1bdf383fafeee5005e2b57b9697a6a`，VR-024301）；待所有者 AP-024301。合成知识不得关闭 K1。K1 发布清单仍 `BLOCKED`。浏览器 E2E `NOT_TESTED`。
 - ACI-0244 T1 已独立复核 `VALIDATED_CANDIDATE`（exact SHA `09734bd6ad822f30d0a04888562ae956641f36ac`，VR-024401）；待所有者 AP-024401。会签仍 BLOCKED。浏览器 E2E `NOT_TESTED`。
-- ACI-0245 X1 隔离实施完成，状态 `AWAITING_VALIDATION`。实施 SHA `37a265461caae431c44d215d765fecf6c0da1a29` 叠 T1 VALIDATED `09734bd`。交非 `cursor@host` 独立复核，不得指定具体审查 AI。不得自签 VR-024501。会签/覆盖未完成则混合路径弃答。
+- ACI-0245 X1 FAIL 返修完成，状态 `AWAITING_VALIDATION`。返修实施 SHA `18fa77a676474702a090c1bb30b485356cebd017` 叠失败 stamp `da7b8b9` / T1 VALIDATED `09734bd`。交非 `cursor@host` 独立复核，不得指定具体审查 AI。不得自签 VR-024501。未知编码不得反推西药；空 pairwise 为 `NOT_COVERED`；会签/覆盖未完成则混合路径弃答。
 - 未经单独授权不得 merge / push / deploy，不得标 `PRODUCTION-READY`。
 
 X1 工单：**ACI-0245**。不要另建同范围工单。不要 `/loop` 连到 P1。叠 SHA 不是 merge。AP-023901 / AP-024001 / AP-024101 / AP-024201 / AP-024301 / AP-024401 仍待所有者决定。

@@ -58,7 +58,8 @@
     "clinic.p0.cross-check 会签仍为诊所医生人类门禁；无会签或规则未覆盖则混合路径整体弃答，不得 l4SafetyPassed",
     "不原地改写 clinic.p0.core v1；不把未会签 tcm-core 标生产钉扎",
     "未完成或无法展开成分时保持结构化整体弃答；本单不交付 P1",
-    "隔离叠 T1 VALIDATED SHA；共享脏树不是候选 SHA；浏览器未跑则 NOT TESTED；不是 PRODUCTION-READY"
+    "隔离叠 T1 VALIDATED SHA；共享脏树不是候选 SHA；浏览器未跑则 NOT TESTED；不是 PRODUCTION-READY",
+    "未知在用药/草稿编码不得默认西药；草稿仓储缺失不得当成空草稿；空 pairwise 不得声明 COVERED"
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "cursor@host",

@@ -5878,3 +5878,37 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 下一步明确动作：共享在岗锁回 `FREE`；移交非 `cursor@host` 的其他 AI 对隔离 stamp HEAD 出具 VR-024501。实施者不得点名审查人。未经另授不 merge/push/deploy。不要 `/loop` 连到 P1。
 - 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。复核对象是隔离树 stamp HEAD，不是共享脏树。
 
+## 2026-09-19 20:00 GMT+8 — cursor@host — ACI-0245 X1 FAIL 返修完成（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 20:00 GMT+8；**AWAITING_VALIDATION**。隔离 `C:/Temp/clinic-aci0245-x1` 分支 `candidate/aci-0245-x1`。返修实施提交 `18fa77a676474702a090c1bb30b485356cebd017`（父提交失败复核 stamp `da7b8b925ea3171acf9b197e16aa1a716b62dcf4`；T1 基线 `09734bd6ad822f30d0a04888562ae956641f36ac`）。共享脏树不是候选 SHA。领域/路由 **`TESTED`**。会签人类门 **`BLOCKED`**。真库/浏览器 **`NOT_TESTED`**。未合入、未 push、未部署。不得签发 VR-024501。不是 `VALIDATED_CANDIDATE`，不是 `PRODUCTION-READY`。
+- 任务目标：修复 `da7b8b9` 独立复核 FAIL / REQUEST_CHANGES（P1-1 未知编码不得默认西药、P1-2 草稿仓储必接、P1-3 inputHash 绑定分类与包身份、P1-4 空 pairwise 不得 COVERED）。
+- 完成结果：
+  1. 仅精确已发布西药码 → WESTERN、饮片码 → TCM；中成药/方剂/未知/空白/跨系统同码 → `CROSS_FORMULARY_INGREDIENT_UNEXPANDED`。
+  2. 生成路径缺失草稿仓储、`findDraft` 抛错或跨患者/跨 Encounter 失败关闭；只有可信 `undefined/null` 才表示无草稿。
+  3. `inputHash` 绑定 `knowledgeDrugType`、知识发布/版本/哈希、cross-check 包身份与 `cross-formulary-mix-v1`；混合弃答不再冒用中药引擎版本。
+  4. `clinic.p0.cross-check` 覆盖改为 `NOT_COVERED`；加载器拒绝 `COVERED`+空 pairwise。西药 `clinic.p0.core` v1 哈希不变。apply 仍草稿。`l4SafetyPassed` 仍 false。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0245.json`。
+- 实际检查：相关 9 files / 92 passed；固定临床安全回归 4 files / 46 passed；tsc/eslint/prettier PASS；`git diff --check` PASS。真库 `NOT_TESTED`。浏览器 E2E `NOT_TESTED`。
+- 数据归属/权限/审计/临床安全影响：知识仍属 Knowledge Engine。不改写已会签西药包。正式签方仍为医生显式动作。跨药种会签仍为诊所医生人类门禁。第 13.4 节仍冻结。不编造相互作用表。
+- 阻塞或剩余风险：无诊所医生会签记录；AP 门仍待；不是 PRODUCTION-READY；不是 VALIDATED_CANDIDATE。
+- 下一步明确动作：共享在岗锁回 `FREE`；移交非 `cursor@host` 的其他 AI 对隔离 stamp HEAD 出具 VR-024501。实施者不得点名审查人。未经另授不 merge/push/deploy。不要 `/loop` 连到 P1。
+- 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。复核对象是隔离树 stamp HEAD，不是共享脏树。
+
+## 2026-09-19 20:00 GMT+8 — cursor@host — ACI-0245 X1 FAIL 返修完成（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 20:00 GMT+8；**AWAITING_VALIDATION**。隔离 `C:/Temp/clinic-aci0245-x1` 分支 `candidate/aci-0245-x1`。返修实施提交 `18fa77a676474702a090c1bb30b485356cebd017`（父提交失败复核 stamp `da7b8b925ea3171acf9b197e16aa1a716b62dcf4`；T1 基线 `09734bd6ad822f30d0a04888562ae956641f36ac`）。共享脏树不是候选 SHA。领域/路由 **`TESTED`**。会签人类门 **`BLOCKED`**。真库/浏览器 **`NOT_TESTED`**。未合入、未 push、未部署。不得签发 VR-024501。不是 `VALIDATED_CANDIDATE`，不是 `PRODUCTION-READY`。
+- 任务目标：修复 `da7b8b9` 独立复核 FAIL / REQUEST_CHANGES（P1-1 未知编码不得默认西药、P1-2 草稿仓储必接、P1-3 inputHash 绑定分类与包身份、P1-4 空 pairwise 不得 COVERED）。
+- 完成结果：
+  1. 仅精确已发布西药码 → WESTERN、饮片码 → TCM；中成药/方剂/未知/空白/跨系统同码 → `CROSS_FORMULARY_INGREDIENT_UNEXPANDED`。
+  2. 生成路径缺失草稿仓储、`findDraft` 抛错或跨患者/跨 Encounter 失败关闭；只有可信 `undefined/null` 才表示无草稿。
+  3. `inputHash` 绑定 `knowledgeDrugType`、知识发布/版本/哈希、cross-check 包身份与 `cross-formulary-mix-v1`；混合弃答不再冒用中药引擎版本。
+  4. `clinic.p0.cross-check` 覆盖改为 `NOT_COVERED`；加载器拒绝 `COVERED`+空 pairwise。西药 `clinic.p0.core` v1 哈希不变。apply 仍草稿。`l4SafetyPassed` 仍 false。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0245.json`。
+- 实际检查：相关 9 files / 92 passed；固定临床安全回归 4 files / 46 passed；tsc/eslint/prettier PASS；`git diff --check` PASS。真库 `NOT_TESTED`。浏览器 E2E `NOT_TESTED`。
+- 数据归属/权限/审计/临床安全影响：知识仍属 Knowledge Engine。不改写已会签西药包。正式签方仍为医生显式动作。跨药种会签仍为诊所医生人类门禁。第 13.4 节仍冻结。不编造相互作用表。
+- 阻塞或剩余风险：无诊所医生会签记录；AP 门仍待；不是 PRODUCTION-READY；不是 VALIDATED_CANDIDATE。
+- 下一步明确动作：共享在岗锁回 `FREE`；移交非 `cursor@host` 的其他 AI 对隔离 stamp HEAD 出具 VR-024501。实施者不得点名审查人。未经另授不 merge/push/deploy。不要 `/loop` 连到 P1。
+- 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。复核对象是隔离树 stamp HEAD，不是共享脏树。
+
