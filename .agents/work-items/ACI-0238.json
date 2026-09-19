@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0238",
   "title": "P1-B 西药说明书结构化解析与审核发布",
   "construction_phase": "KNOWLEDGE",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -61,8 +61,12 @@
     "integrity_sha256": "0238aa0500000000000000000000000000000000000000000000000000000238"
   },
   "validation_report_ref": {
-    "uri": "repo://.agents/work-items/validation-reports/ACI-0238-independent-review.json",
-    "integrity_sha256": "08cc2c2e48a1e566a0bf163a58fdc5c065d806bd4ffdf4eb2f30e31c00a9a09a"
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0238-independent-rereview-30c358a.json",
+    "integrity_sha256": "c62afd5bd52be0cc00547b69ae60104edb46aa597283632aab179e09bb334785"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0238-owner-final-acceptance.json",
+    "integrity_sha256": "f1204efde406a5c5a5e12ec7708807c86bb144f6d8be7e07687c7ca40e492523"
   },
   "integrity_sha256": "0238aa0400000000000000000000000000000000000000000000000000000238"
 }

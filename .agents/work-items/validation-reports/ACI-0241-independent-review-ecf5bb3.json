@@ -1,0 +1,143 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-024101",
+  "work_item_id": "ACI-0241",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "ecf5bb37c9e7066c233bc99df8dd9f9b188f70d8 (implementation 2686314e62623938b91837236c556083b99c6dac, base c76dab5eced8eec12a2bd190667f91830017b9c7)",
+  "commands": [
+    "node ./node_modules/vitest/vitest.mjs run src/domain/medication-candidate-apply.test.ts src/routes/medication-candidates.test.ts src/testing/aci0241-knowledge-receipt-coverage.test.ts",
+    "node ./node_modules/vitest/vitest.mjs run src/domain/knowledge-western-official-import-entry.test.ts src/domain/knowledge-review.test.ts src/database/stage-western-knowledge.test.ts src/routes/knowledge-releases.test.ts",
+    "node ./node_modules/vitest/vitest.mjs run src/api/clinic-api.test.ts src/workspace/MedicationCandidatesPanel.test.tsx src/api/encounter-draft-write-gate.test.ts",
+    "node ./node_modules/typescript/bin/tsc --noEmit (services/integration & apps/doctor-web)",
+    "node ./node_modules/eslint/bin/eslint.js (18 changed ts/tsx files)",
+    "node ./node_modules/prettier/bin/prettier.cjs --check (31 changed supported files)",
+    "node scripts/migration-lab/run-aci0241-host-postgres.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "node ./node_modules/vitest/vitest.mjs run src/domain/medication-candidate-apply.test.ts src/routes/medication-candidates.test.ts src/testing/aci0241-knowledge-receipt-coverage.test.ts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0241-independent-review-ecf5bb3.md",
+        "integrity_sha256": "95897ccdd3ff72fddc4cd5946c21613f118f14cbb619303fb2698458f9af5c92"
+      }
+    },
+    {
+      "command": "node ./node_modules/vitest/vitest.mjs run src/domain/knowledge-western-official-import-entry.test.ts src/domain/knowledge-review.test.ts src/database/stage-western-knowledge.test.ts src/routes/knowledge-releases.test.ts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0241-independent-review-ecf5bb3.md",
+        "integrity_sha256": "95897ccdd3ff72fddc4cd5946c21613f118f14cbb619303fb2698458f9af5c92"
+      }
+    },
+    {
+      "command": "node ./node_modules/vitest/vitest.mjs run src/api/clinic-api.test.ts src/workspace/MedicationCandidatesPanel.test.tsx src/api/encounter-draft-write-gate.test.ts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0241-independent-review-ecf5bb3.md",
+        "integrity_sha256": "95897ccdd3ff72fddc4cd5946c21613f118f14cbb619303fb2698458f9af5c92"
+      }
+    },
+    {
+      "command": "node ./node_modules/typescript/bin/tsc --noEmit (services/integration & apps/doctor-web)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0241-independent-review-ecf5bb3.md",
+        "integrity_sha256": "95897ccdd3ff72fddc4cd5946c21613f118f14cbb619303fb2698458f9af5c92"
+      }
+    },
+    {
+      "command": "node ./node_modules/eslint/bin/eslint.js (18 changed files)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0241-independent-review-ecf5bb3.md",
+        "integrity_sha256": "95897ccdd3ff72fddc4cd5946c21613f118f14cbb619303fb2698458f9af5c92"
+      }
+    },
+    {
+      "command": "node ./node_modules/prettier/bin/prettier.cjs --check (31 changed files)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0241-independent-review-ecf5bb3.md",
+        "integrity_sha256": "95897ccdd3ff72fddc4cd5946c21613f118f14cbb619303fb2698458f9af5c92"
+      }
+    },
+    {
+      "command": "node scripts/migration-lab/run-aci0241-host-postgres.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0241-independent-review-ecf5bb3.md",
+        "integrity_sha256": "95897ccdd3ff72fddc4cd5946c21613f118f14cbb619303fb2698458f9af5c92"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0241-independent-review-ecf5bb3.md",
+        "integrity_sha256": "95897ccdd3ff72fddc4cd5946c21613f118f14cbb619303fb2698458f9af5c92"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0241-independent-review-ecf5bb3.md",
+        "integrity_sha256": "95897ccdd3ff72fddc4cd5946c21613f118f14cbb619303fb2698458f9af5c92"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0241-independent-review-ecf5bb3.md",
+        "integrity_sha256": "95897ccdd3ff72fddc4cd5946c21613f118f14cbb619303fb2698458f9af5c92"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0241-independent-review-ecf5bb3.md",
+        "integrity_sha256": "95897ccdd3ff72fddc4cd5946c21613f118f14cbb619303fb2698458f9af5c92"
+      }
+    }
+  ],
+  "coverage": [
+    "Additive migration 0060 establishes medication_candidate_run, medication_candidate_audit, and medication_candidate_apply_receipt with tenant/clinic scoping",
+    "DATABASE_URL presence wires PostgresMedicationCandidateStore; missing DB returns 503 fail-closed (no silent in-memory fallback on production path)",
+    "Idempotency replay on same key and payload returns 200 without duplicate draft writes; payload change returns 409 conflict",
+    "OUTCOME_UNKNOWN records unknown receipt and rejects subsequent retries with 503 while preserving original idempotency key",
+    "apply enforces client expectedVersion and updates draft via atomic version CAS; draft update, apply audit, and receipt share single transaction with rollback on audit failure",
+    "Doctor Web reads draft version, passes expectedVersion, locks write gate on in-flight/unverifiable, and provides read-only original key reconciliation",
+    "Knowledge ingest and batch-publish original-key replay explicitly verified and declared as BLOCKED",
+    "Isolated Postgres 17 container lab passes 0001-0060 migrations, test suites, restart recovery, and verified cleanup"
+  ],
+  "unverified_items": [
+    "Real Medplum and physical FHIR integration (NOT_TESTED)",
+    "Browser Playwright E2E automation (NOT_TESTED)",
+    "Western ingest / batch-publish actor+idempotency-key replay (BLOCKED)",
+    "Production release and deployment (forbidden without human gate)"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0241-independent-review-ecf5bb3.md",
+      "integrity_sha256": "95897ccdd3ff72fddc4cd5946c21613f118f14cbb619303fb2698458f9af5c92"
+    }
+  ],
+  "integrity_sha256": "0241bb0100000000000000000000000000000000000000000000000000000241"
+}

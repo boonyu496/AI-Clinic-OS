@@ -1,0 +1,13 @@
+{
+  "work_item_id": "ACI-0242",
+  "title": "K1 first-batch licensed western publish list",
+  "status": "BLOCKED",
+  "reason": "Owner confirmed the K1 Plan without attaching a license pack or selected western-drug list. The committed allowlist productLinks and licensePack are empty by design.",
+  "license_pack": null,
+  "rows": [],
+  "withdrawal_drill": "SOFTWARE_VERIFIED_ON_PROBE_BATCH",
+  "synthetic_or_official_identity_closes_k1": false,
+  "not_794_nedl": true,
+  "production_ready": false,
+  "integrity_sha256": "0242aa0800000000000000000000000000000000000000000000000000000242"
+}

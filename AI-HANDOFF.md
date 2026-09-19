@@ -5804,3 +5804,16 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：AP-023901/024001/024101/024201/024301/024401/024501 仍待；K1 发布清单 BLOCKED；T1/X1 会签 BLOCKED；交付计划第 13.1 节 `DEFERRED_UNTIL_REAL_CLINIC`；真实 Medplum/真实患者仍禁止。
 - 下一步明确动作：由非 `cursor@host` 的其他 AI 对隔离树 exact SHA 独立复核 VR-024601，不得点名具体审查人。未经另授不 merge/push/deploy。不要 `/loop`。
 - 建议技能：独立复核七步法。复核派发只写非 cursor 主体，不写某个工具名。
+
+## 2026-09-19 20:52 GMT+8 — cursor@host — ACI-0246 P1 FAIL 返修（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 20:52 GMT+8；**AWAITING_VALIDATION**。4b25b59 独立复核 FAIL / REQUEST_CHANGES（复核未通过，不是复核不了）。未签发 VR-024601。未叠 X1 业务代码。未 merge/push/deploy。不是 PRODUCTION-READY。
+- 任务目标：按 FAIL 清单固化 ACI-0238～0245/K1/31 计划来源、真实哈希、changed_paths 与状态一致性。
+- 完成结果：G0 引用 VR-023802 PASS 与 AP-023801；31 计划原文纳入候选；来源检查脚本可在干净树运行。现场/生产结论仍 WITHHELD。
+- 变更文件：见 agent-output changed_paths。未改 31 计划正文内容。
+- 实际检查：冻结后跑来源检查与治理四检。
+- 数据归属/权限/审计/临床安全影响：无业务代码。不改写 clinic.p0.core v1。第 13.4 节仍冻结。
+- 阻塞或剩余风险：AP 仍 UNSIGNED；K1 清单 BLOCKED；T1/X1 会签 BLOCKED；第 13.1 节 DEFERRED_UNTIL_REAL_CLINIC。
+- 下一步明确动作：由非 cursor@host 对新 exact SHA 再审。不得点名审查人。不要 /loop。
+- 建议技能：独立复核七步法。

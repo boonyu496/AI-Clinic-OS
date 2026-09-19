@@ -1,0 +1,81 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0241",
+  "title": "R1 候选 run/audit 持久回执与并发",
+  "construction_phase": "INTEGRATION",
+  "status": "VALIDATED_CANDIDATE",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "按 31 计划第 10 节 R1（WP-3.2、3.3）与第 11.4 / Phase 4：复用既有 run/audit/draft 端口，加 Postgres 适配器与加法迁移 0060；apply 操作键回执与客户端 expectedVersion 原子 CAS；草稿与审计失败关闭同事务。隔离 Postgres 证明重启恢复。知识导入/审核/发布回执核验或显式 BLOCKED。不得新建平行推荐库。",
+  "non_goals": [
+    "不重复实现 ACI-0231～0240",
+    "不改写 clinic.p0.core v1，不启用未会签中药/跨药种包",
+    "不新建平行推荐服务或第二套草稿/患者库",
+    "不实施 K1，不把合成提出器标为临床已验证",
+    "不把第 13.4 节写成可执行默认 PASS",
+    "不连接生产/真实患者/真实 Provider，不 merge/push/deploy，不自我最终验收",
+    "不签署 AP-023901 或 AP-024001"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+    ".cursor/rules/medication-recommendation-execution.mdc",
+    "services/integration/src/domain/**",
+    "services/integration/src/routes/**",
+    "services/integration/src/adapters/**",
+    "services/integration/src/ports/**",
+    "services/integration/src/database/**",
+    "services/integration/src/testing/**",
+    "services/integration/src/server.ts",
+    "services/integration/migrations/**",
+    "scripts/migration-lab/**",
+    "apps/doctor-web/src/workspace/**",
+    "apps/doctor-web/src/api/**",
+    "testing/**"
+  ],
+  "forbidden_actions": [
+    "禁止新建平行推荐库或第二套草稿存储",
+    "禁止用服务端最新 version 冒充医生所见 expectedVersion",
+    "禁止审计失败仍普通成功，或把 OUTCOME_UNKNOWN 当回滚成功",
+    "禁止实施者自我最终验收、merge、push、deploy 或使用真实患者数据"
+  ],
+  "acceptance_criteria": [
+    "DATABASE_URL 存在时生产路径不再静默使用内存 run/audit 仓储",
+    "同键同载荷重放终态；同键异载荷冲突且不重复写入",
+    "COMMIT 后 OUTCOME_UNKNOWN 保留原键，禁止换新键盲重试",
+    "apply 携带客户端 expectedVersion；版本冲突不覆盖他人草稿",
+    "草稿与审计同事务失败关闭；隔离 Postgres 重启可恢复候选",
+    "知识导入/审核/发布回执核验或显式 BLOCKED；未跑浏览器则 NOT TESTED；不是 PRODUCTION-READY"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0241-owner-execution-authorization.json",
+    "integrity_sha256": "a43b17382a10e2e12dbd86c853407ef03ae1cad20f6de5b8b365f738412028f1"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0241.json",
+    "integrity_sha256": "5351664afe12274d57b89bf1b9cd14440f8c4f7afd7f2704048e8e88ed521f18"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0241.json",
+    "integrity_sha256": "0241aa0500000000000000000000000000000000000000000000000000000241"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0241-independent-review-ecf5bb3.json",
+    "integrity_sha256": "e5da261a3866e1fc9e534f93b6c54c4b8caf191b15258dcd9a4fe5d01d76e249"
+  },
+  "integrity_sha256": "0241aa0700000000000000000000000000000000000000000000000000000241"
+}

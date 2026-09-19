@@ -1,0 +1,132 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-024501",
+  "work_item_id": "ACI-0245",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "d3c17c426474b25b1f626bfb492e9bfb27350066 (implementation 18fa77a676474702a090c1bb30b485356cebd017, prior_fail da7b8b925ea3171acf9b197e16aa1a716b62dcf4, base 09734bd6ad822f30d0a04888562ae956641f36ac)",
+  "commands": [
+    "node ./node_modules/vitest/vitest.mjs run src/domain/cross-formulary.test.ts src/domain/medication-candidates.test.ts src/domain/clinic-medical-profile.test.ts src/domain/cross-check-rule-pack-cosign.test.ts src/adapters/safety/clinic-p0-cross-check-rule-pack.test.ts src/routes/medication-candidates.test.ts src/routes/clinic-medical-profile.test.ts src/domain/tcm-rule-pack-cosign.test.ts src/adapters/safety/clinic-p0-core-rule-pack.test.ts",
+    "node ./node_modules/vitest/vitest.mjs run src/domain/clinical-safety-regression.suite.test.ts src/domain/prescription-safety.test.ts src/domain/tcm-prescription-safety.test.ts src/adapters/safety/clinic-p0-tcm-core-rule-pack.test.ts",
+    "node ./node_modules/typescript/bin/tsc --noEmit",
+    "npx eslint (14 changed TS files)",
+    "npx prettier --check (15 changed files)",
+    "git diff --check 09734bd..d3c17c4",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test ; node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "node ./node_modules/vitest/vitest.mjs run src/domain/cross-formulary.test.ts src/domain/medication-candidates.test.ts src/domain/clinic-medical-profile.test.ts src/domain/cross-check-rule-pack-cosign.test.ts src/adapters/safety/clinic-p0-cross-check-rule-pack.test.ts src/routes/medication-candidates.test.ts src/routes/clinic-medical-profile.test.ts src/domain/tcm-rule-pack-cosign.test.ts src/adapters/safety/clinic-p0-core-rule-pack.test.ts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0245-independent-review-d3c17c4.md",
+        "integrity_sha256": "e3ffcdd11b6c20a2087cbce6f3bd59409fdbc914b95f10f2c7854d95fbd9fc96"
+      }
+    },
+    {
+      "command": "node ./node_modules/vitest/vitest.mjs run src/domain/clinical-safety-regression.suite.test.ts src/domain/prescription-safety.test.ts src/domain/tcm-prescription-safety.test.ts src/adapters/safety/clinic-p0-tcm-core-rule-pack.test.ts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0245-independent-review-d3c17c4.md",
+        "integrity_sha256": "e3ffcdd11b6c20a2087cbce6f3bd59409fdbc914b95f10f2c7854d95fbd9fc96"
+      }
+    },
+    {
+      "command": "node ./node_modules/typescript/bin/tsc --noEmit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0245-independent-review-d3c17c4.md",
+        "integrity_sha256": "e3ffcdd11b6c20a2087cbce6f3bd59409fdbc914b95f10f2c7854d95fbd9fc96"
+      }
+    },
+    {
+      "command": "npx eslint (14 changed TS files)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0245-independent-review-d3c17c4.md",
+        "integrity_sha256": "e3ffcdd11b6c20a2087cbce6f3bd59409fdbc914b95f10f2c7854d95fbd9fc96"
+      }
+    },
+    {
+      "command": "npx prettier --check (15 changed files)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0245-independent-review-d3c17c4.md",
+        "integrity_sha256": "e3ffcdd11b6c20a2087cbce6f3bd59409fdbc914b95f10f2c7854d95fbd9fc96"
+      }
+    },
+    {
+      "command": "git diff --check 09734bd..d3c17c4",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0245-independent-review-d3c17c4.md",
+        "integrity_sha256": "e3ffcdd11b6c20a2087cbce6f3bd59409fdbc914b95f10f2c7854d95fbd9fc96"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0245-independent-review-d3c17c4.md",
+        "integrity_sha256": "e3ffcdd11b6c20a2087cbce6f3bd59409fdbc914b95f10f2c7854d95fbd9fc96"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0245-independent-review-d3c17c4.md",
+        "integrity_sha256": "e3ffcdd11b6c20a2087cbce6f3bd59409fdbc914b95f10f2c7854d95fbd9fc96"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0245-independent-review-d3c17c4.md",
+        "integrity_sha256": "e3ffcdd11b6c20a2087cbce6f3bd59409fdbc914b95f10f2c7854d95fbd9fc96"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs --self-test ; node .agents/scripts/check-sensitive-logs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0245-independent-review-d3c17c4.md",
+        "integrity_sha256": "e3ffcdd11b6c20a2087cbce6f3bd59409fdbc914b95f10f2c7854d95fbd9fc96"
+      }
+    }
+  ],
+  "coverage": [
+    "P1-1 repair verified: unknown/blank/ambiguous/patent/formula codes strictly fail closed to CROSS_FORMULARY_INGREDIENT_UNEXPANDED with selectable false and l4SafetyPassed false",
+    "P1-2 repair verified: draft repository is wired into medication candidate generation; missing repository, findDraft error, and patient/encounter mismatch strictly fail closed to unexpanded",
+    "P1-3 repair verified: inputHash binds candidate knowledgeDrugType, knowledge publication release/version/contentSha256, cross-check pack identity and coverage, and engine version cross-formulary-mix-v1",
+    "P1-4 repair verified: clinic-p0-cross-check-v1.json coverage corrected to NOT_COVERED; loader assertCrossCheckCoverageConsistency rejects COVERED with empty pairwise rules",
+    "Safety invariant: clinic.p0.core v1 JSON content hash fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b completely unchanged; western interaction engine intact",
+    "Apply boundary: apply writes prescription_draft only; formal sign-off remains independent explicit physician action"
+  ],
+  "unverified_items": [
+    "Physician human co-sign for clinic.p0.cross-check (BLOCKED)",
+    "Real Medplum service and physical FHIR integration (NOT_TESTED)",
+    "Browser Playwright E2E automation (NOT_TESTED)",
+    "Production release and deployment (forbidden without human gate)"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0245-independent-review-d3c17c4.md",
+      "integrity_sha256": "e3ffcdd11b6c20a2087cbce6f3bd59409fdbc914b95f10f2c7854d95fbd9fc96"
+    }
+  ],
+  "integrity_sha256": "0245bb0100000000000000000000000000000000000000000000000000000245"
+}

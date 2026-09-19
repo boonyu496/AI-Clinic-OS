@@ -2,18 +2,20 @@
 
 - Work item：ACI-0246
 - 编制：2026-09-19 `cursor@host`
-- 对照：31 计划第 10 节 P1 / Phase 6；交付计划 T-01～T-10 与第 13.1/13.2 节
+- 对照：本候选内 `docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md` 第 10 节 P1 / Phase 6；交付计划 T-01～T-10 与第 13.1/13.2 节
 - 不对照：31 计划正文第 13.1/13.2 节（提出器 / 目录对齐）
+- 来源冻结：`.agents/work-items/evidence/ACI-0246-p1-source-catalog.json`；检查 `node .agents/work-items/evidence/check-aci0246-p1-sources.mjs`
 - 总状态：`SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD`
 - `PRODUCTION-READY`：false
 - `CONTROLLED_PILOT_READY`：false
+- 本单状态：`AWAITING_VALIDATION`（FAIL 返修后再审，不得自签 VR-024601）
 - 本单不代签；缺证据不得记 `PASS`
 - 软件切片以工单 JSON 为准，不以 `NEXT-TASK-ROADMAP.md` 过期的 T-04～T-10 `AWAITING_VALIDATION` 行顶替
 - 共享脏树 `HEAD 8c277d96905130ceb3c7cf582c8d1955f01dcf22` 不是候选 SHA
 - 叠 X1 `d3c17c426474b25b1f626bfb492e9bfb27350066` 不是 merge
 - 浏览器 / 真库 / 现场 / 生产 IAM：本单未跑，记 `NOT_TESTED` 或 `WITHHELD`
 
-- 候选 SHA（实施）：`6697033b7fcbb1b91ce9415d22c6ee7ea46391cf`。独立复核使用隔离树冻结 stamp HEAD。实施者不得自签 VR-024601，不得点名审查 AI。
+- 候选 SHA 在返修 stamp 后回填。实施者不得自签 VR-024601，不得点名审查 AI。
 
 ## 1. 交付计划 T-01～T-10
 
@@ -49,15 +51,17 @@ T-04～T-10 的软件列以 `.agents/work-items/ACI-0201.json`～`ACI-0207.json`
 | 交付计划第 13.1 节试点签字 | BLOCKED | `DEFERRED_UNTIL_REAL_CLINIC`；受控真实试点 `FORBIDDEN` |
 | 交付计划第 13.2 节上线签字 | BLOCKED | `GO_LIVE_WITHHELD`；观察周期与三方签字均未发生 |
 
-用药软件前置（不是生产启用）：
+用药软件前置（不是生产启用；均以本候选内文件为准，见 source catalog）：
 
-- G0 ACI-0238：`ACCEPTED`（业务 SHA `30c358a`）
-- V1 ACI-0239：`VALIDATED_CANDIDATE` `0acaaec`，待 AP-023901
-- S1 ACI-0240：`VALIDATED_CANDIDATE` `c76dab5`，待 AP-024001
-- R1 ACI-0241：`VALIDATED_CANDIDATE` `ecf5bb3`，待 AP-024101
-- K1 ACI-0242：`VALIDATED_CANDIDATE` `d04324d`，发布清单 BLOCKED，待 AP-024201
-- E1 ACI-0243：`VALIDATED_CANDIDATE` `50633f6`，待 AP-024301；合成知识不得关闭 K1
-- T1/X1：未会签；第 13.4 节缺事实默认 PASS 仍冻结
+- G0 ACI-0238：`ACCEPTED`。本树 `.agents/work-items/ACI-0238.json`；VR-023802 `.agents/work-items/validation-reports/ACI-0238-independent-rereview-30c358a.json` conclusion PASS；AP-023801 `.agents/work-items/approvals/ACI-0238-owner-final-acceptance.json`。业务 SHA `30c358a55b085ab21123096fe512a3ef789461a7`。不得把本树内历史 `ACI-0238-independent-review.json`（VR-023801 FAIL）当作 G0 通过证据。
+- V1 ACI-0239：`VALIDATED_CANDIDATE` exact SHA `0acaaec3abe4e0ecd33aef0f71b1776245e0103b`；VR-023901 PASS；AP-023901 UNSIGNED
+- S1 ACI-0240：`VALIDATED_CANDIDATE` exact SHA `c76dab5eced8eec12a2bd190667f91830017b9c7`；VR-024001 PASS；AP-024001 UNSIGNED
+- R1 ACI-0241：`VALIDATED_CANDIDATE` exact SHA `ecf5bb37c9e7066c233bc99df8dd9f9b188f70d8`；VR-024101 PASS；AP-024101 UNSIGNED
+- K1 ACI-0242：`VALIDATED_CANDIDATE` exact SHA `d04324d9bf2a0460a6dbc39e372829ebb26f4bc7`；VR-024201 PASS；实际发布清单 `.agents/work-items/evidence/ACI-0242-k1-publish-list.json` 为 `BLOCKED`；AP-024201 UNSIGNED
+- E1 ACI-0243：`VALIDATED_CANDIDATE` exact SHA `50633f68ac1bdf383fafeee5005e2b57b9697a6a`；VR-024301 PASS；AP-024301 UNSIGNED；合成知识不得关闭 K1
+- T1 ACI-0244：`VALIDATED_CANDIDATE` exact SHA `09734bd6ad822f30d0a04888562ae956641f36ac`；VR-024401 PASS；AP-024401 UNSIGNED；未会签则生产中药关闭
+- X1 ACI-0245：`VALIDATED_CANDIDATE` exact SHA `d3c17c426474b25b1f626bfb492e9bfb27350066`；VR-024501 PASS；AP-024501 UNSIGNED；无会签包保持弃答
+- 第 13.4 节缺事实默认 PASS 仍冻结
 
 ## 3. 交付计划 13.1 / 13.2
 

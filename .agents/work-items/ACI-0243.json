@@ -1,0 +1,77 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0243",
+  "title": "E1 综合合成临床闭环（WP-3.3 / 测试工作包）",
+  "construction_phase": "TESTING",
+  "status": "VALIDATED_CANDIDATE",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "按 31 计划第 10 节 E1 与 Phase 5：在隔离树叠 K1 VALIDATED_CANDIDATE exact SHA 上，用明确标识的合成已审核知识验证综合合成临床闭环。交付候选/草稿/医生显式签方边界、核心手工路径及既有 P0 链路验证。不等待实际 K1 发布。合成知识不得冒充 K1。缺适用事实不得默认 PASS。不是 PRODUCTION-READY。",
+  "non_goals": [
+    "不重复实现 ACI-0231～0242",
+    "不改写 clinic.p0.core v1，不启用未会签中药/跨药种包",
+    "不把合成夹具标成已许可 K1 ACTIVE 知识",
+    "不自动签方、收费或发药",
+    "不把第 13.4 节写成可执行默认 PASS",
+    "不实施 T1/X1/P1、生产 LLM 提出器、真实患者/真实 Provider",
+    "不 merge/push/deploy，不自我最终验收",
+    "不签署 AP-023901、AP-024001、AP-024101 或 AP-024201"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+    ".cursor/rules/medication-recommendation-execution.mdc",
+    "services/integration/src/domain/**",
+    "services/integration/src/routes/**",
+    "services/integration/src/testing/**",
+    "apps/doctor-web/**",
+    "testing/**",
+    "scripts/migration-lab/**"
+  ],
+  "forbidden_actions": [
+    "禁止把合成知识标成 K1 已关闭或已许可 ACTIVE 知识",
+    "禁止候选 apply 自动签方、收费、发药或扣库存",
+    "禁止缺适用患者事实时默认 PASS",
+    "禁止新建平行推荐服务、第二套草稿库或第二套审核系统",
+    "禁止实施者自我最终验收、merge、push、deploy 或使用真实患者数据"
+  ],
+  "acceptance_criteria": [
+    "用明确标识的合成已审核知识跑通显式请求→证据→草稿；正式签方仍为医生显式动作",
+    "候选 apply 不得创建正式 MedicationRequest、收费或发药；库存/价格不得改变推荐结论",
+    "核心手工路径与既有 P0 链路分别报告；合成知识不能冒充 K1",
+    "缺适用事实、知识不可用或安全引擎不可用时弃答/降级，不得默认 PASS",
+    "隔离叠 K1 VALIDATED SHA；共享脏树不是候选 SHA；浏览器未跑则 NOT TESTED；不是 PRODUCTION-READY"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0243-owner-execution-authorization.json",
+    "integrity_sha256": "0243aa0100000000000000000000000000000000000000000000000000000243"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0243.json",
+    "integrity_sha256": "0243aa0300000000000000000000000000000000000000000000000000000243"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0243.json",
+    "integrity_sha256": "0243aa0500000000000000000000000000000000000000000000000000000243"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0243-independent-review-50633f6.json",
+    "integrity_sha256": "e3aa2805e6c94a0fb3e29c82e17bf630b2ab71091446938f2e7f24ebabd4ac3b"
+  },
+  "integrity_sha256": "0243aa0700000000000000000000000000000000000000000000000000000243"
+}
