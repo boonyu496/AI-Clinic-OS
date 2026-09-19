@@ -5711,4 +5711,27 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   3. 未经复核通过与所有者签发 AP-023801 前，严禁合入 main 分支。
 - 建议技能：`handoff`、`governance`、独立复核七步法。
 
+## 2026-09-19 11:16 GMT+8 — cursor@host — ACI-0240 S1 实施完成（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 11:16 GMT+8；**AWAITING_VALIDATION**。隔离工作树 `C:/Temp/clinic-aci0240-s1`，分支 `candidate/aci-0240-s1`，父提交 `0acaaec3abe4e0ecd33aef0f71b1776245e0103b`。候选 SHA 待本轮提交盖章。证据上限 **`TESTED`**。未合入 main、未 push、未部署。
+- 任务目标：31 计划 S1 / WP-3.2：剩余患者事实适用性、诊断-说明书适应证/人群匹配、apply 整方重评。
+- 完成结果：
+  1. gateway `listSafetyObservations` 进入快照；空列表/读取失败不得 NORMAL；Condition 与 Observation 对立编码 CONFLICT；仅命中既有妊娠/肝肾码表时升格。
+  2. 确诊 ICD 与已审核说明书 `indications[].icd10Code` 精确匹配；纯文本适应证与儿科套用 `adultDosage` 弃答，不可 apply。
+  3. apply 组装在用药 + 草稿行 + 本次候选后重跑 Safety Engine；`BLOCKED` 返回 409 `WHOLE_PRESCRIPTION_BLOCKED` 且不 `saveDraft`。不改签方 ACK 契约。
+  4. fake ClinicalRecordGateway 正向路径 + 既有过敏/妊娠/肝肾负例回归。面板展示整方阻断中文文案。
+- 变更文件：见 `.agents/work-items/agent-outputs/ACI-0240.json` 的 `changed_paths`。
+- 实际执行的检查及结果：
+  - 隔离 Vitest：`safety-fact-snapshot` + `medication-candidate-applicability` + `medication-candidates` 路由 3 文件 49 PASS；Doctor Web 面板/gate 16 PASS。
+  - `services/integration` `tsc --noEmit` PASS；切片 ESLint 0 error；Prettier 已写回。
+  - 真库/真实 Medplum/浏览器 E2E：`NOT_TESTED`。R1 持久回执：`BLOCKED`（本工单不做）。
+- 数据归属/权限/审计/临床安全影响：Observation/过敏/诊断/在用药仍只从租户范围 FHIR 适配器读取，不新建患者表。知识说明书仍属参考层。缺适用事实弃答；整方阻断不写入草稿。不自动签方/发药。第 13.4 节仍冻结。
+- 阻塞或剩余风险：共享树脏；ACI-0239 待 AP-023901；叠在 V1 不等于已合入。实施者不得自签。
+- 下一步明确动作：
+  1. 隔离提交并盖章 exact SHA；
+  2. 释放共享在岗锁回 `FREE`；
+  3. 移交 `antigravity@host` 对 exact SHA 出具 VR-024001；未经另授不 merge/push/deploy。不要 `/loop` 连到 R1。
+- 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。
+
 

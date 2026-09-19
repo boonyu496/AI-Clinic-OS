@@ -7,6 +7,7 @@ import { evaluatePrescriptionSafety } from "./prescription-safety.js";
 import {
   applySafetyFactSnapshot,
   assembleSafetyFactSnapshot,
+  type SafetyObservationDto,
 } from "./safety-fact-snapshot.js";
 
 const capturedAt = "2026-09-14T00:00:00.000Z";
@@ -51,6 +52,18 @@ function medication(
     drugCode: "SYN.AMOX",
     drugDisplayName: "阿莫西林胶囊",
     authoredOn: "2026-09-18T10:00:00.000Z",
+    ...overrides,
+  };
+}
+
+function observation(
+  overrides: Partial<SafetyObservationDto> = {},
+): SafetyObservationDto {
+  return {
+    id: "obs-1",
+    version: "1",
+    status: "final",
+    code: [{ system: "http://snomed.info/sct", code: "235856003" }],
     ...overrides,
   };
 }
@@ -436,5 +449,57 @@ describe("applySafetyFactSnapshot", () => {
           f.code === "SAFETY_FACT_CURRENT_MEDICATION_INCOMPLETE",
       ),
     ).toBe(true);
+  });
+
+  it("does not treat an empty Observation list as normal hepatic, renal, or not-pregnant", () => {
+    const result = snapshot({ observations: [] });
+    expect(result.patientContext.hepaticFunction).toBe("NOT_ESTABLISHED");
+    expect(result.patientContext.renalFunction).toBe("NOT_ESTABLISHED");
+    expect(result.patientContext.pregnancyLactation).toBe("NOT_ESTABLISHED");
+    expect(result.families.find((item) => item.id === "HEPATIC")?.status).toBe(
+      "NOT_ESTABLISHED",
+    );
+  });
+
+  it("does not invent NORMAL organs when Observation read failed", () => {
+    const result = snapshot({ observations: null });
+    expect(result.patientContext.hepaticFunction).toBe("NOT_ESTABLISHED");
+    expect(result.patientContext.renalFunction).toBe("NOT_ESTABLISHED");
+    expect(result.coverageComplete).toBe(false);
+  });
+
+  it("establishes hepatic impairment from a final Observation using the existing code map", () => {
+    const result = snapshot({
+      observations: [observation()],
+    });
+    expect(result.patientContext.hepaticFunction).toBe("IMPAIRED");
+    expect(result.families.find((item) => item.id === "HEPATIC")?.status).toBe(
+      "CONFIRMED",
+    );
+    expect(result.sourceRefs).toEqual(
+      expect.arrayContaining([
+        { resourceType: "Observation", id: "obs-1", version: "1" },
+      ]),
+    );
+  });
+
+  it("marks pregnancy conflict when Condition and Observation map opposing states", () => {
+    const result = snapshot({
+      conditions: [
+        condition({
+          code: [{ system: "http://snomed.info/sct", code: "77386006" }],
+        }),
+      ],
+      observations: [
+        observation({
+          id: "obs-lact",
+          code: [{ system: "http://snomed.info/sct", code: "69840006" }],
+        }),
+      ],
+    });
+    expect(
+      result.families.find((item) => item.id === "PREGNANCY_LACTATION")?.status,
+    ).toBe("CONFLICT");
+    expect(result.patientContext.pregnancyLactation).toBe("NOT_ESTABLISHED");
   });
 });

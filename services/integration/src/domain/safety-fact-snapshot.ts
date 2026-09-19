@@ -105,6 +105,14 @@ const RED_FLAG_CODE_MAP: Record<string, string> = {
   "48867003": "SEVERE_BRADYCARDIA",
 };
 
+export interface SafetyObservationDto {
+  id: string;
+  version?: string;
+  status: string;
+  code: Array<{ system: string; code: string; display?: string }>;
+  effectiveDateTime?: string;
+}
+
 export interface AssembleSafetyFactSnapshotInput {
   capturedAt: string;
   timeZone: string;
@@ -114,6 +122,7 @@ export interface AssembleSafetyFactSnapshotInput {
   allergies: readonly AllergyDto[];
   conditions: readonly ConditionDto[];
   medications?: readonly MedicationRequestDto[];
+  observations?: readonly SafetyObservationDto[] | null;
 }
 
 function family(
@@ -137,7 +146,7 @@ function conditionCodesOf(items: readonly ConditionDto[]): string[] {
 }
 
 function hasMappedCode(
-  items: readonly ConditionDto[],
+  items: readonly { code: Array<{ system: string; code: string }> }[],
   codes: ReadonlySet<string>,
 ): boolean {
   return items.some((item) =>
@@ -146,6 +155,23 @@ function hasMappedCode(
         (coding.system === SNOMED || coding.system.length > 0) &&
         codes.has(coding.code),
     ),
+  );
+}
+
+const CONFIRMED_OBSERVATION_STATUSES = new Set([
+  "final",
+  "amended",
+  "corrected",
+]);
+
+function confirmedObservations(
+  observations: readonly SafetyObservationDto[] | null | undefined,
+): SafetyObservationDto[] {
+  if (!observations) {
+    return [];
+  }
+  return observations.filter((item) =>
+    CONFIRMED_OBSERVATION_STATUSES.has(item.status),
   );
 }
 
@@ -242,12 +268,19 @@ function assembleAllergy(allergies: readonly AllergyDto[]): {
   };
 }
 
-function assemblePregnancy(confirmed: readonly ConditionDto[]): {
+function assemblePregnancy(
+  confirmed: readonly ConditionDto[],
+  observations: readonly SafetyObservationDto[],
+): {
   family: SafetyFactFamily;
   value: PatientSafetyContext["pregnancyLactation"];
 } {
-  const pregnant = hasMappedCode(confirmed, PREGNANCY_CODES);
-  const lactating = hasMappedCode(confirmed, LACTATION_CODES);
+  const pregnant =
+    hasMappedCode(confirmed, PREGNANCY_CODES) ||
+    hasMappedCode(observations, PREGNANCY_CODES);
+  const lactating =
+    hasMappedCode(confirmed, LACTATION_CODES) ||
+    hasMappedCode(observations, LACTATION_CODES);
   if (pregnant && lactating) {
     return {
       family: family(
@@ -291,14 +324,15 @@ function assemblePregnancy(confirmed: readonly ConditionDto[]): {
 function assembleOrgan(
   id: "HEPATIC" | "RENAL",
   confirmed: readonly ConditionDto[],
+  observations: readonly SafetyObservationDto[],
 ): {
   family: SafetyFactFamily;
   value: PatientSafetyContext["hepaticFunction"];
 } {
-  const impaired = hasMappedCode(
-    confirmed,
-    id === "HEPATIC" ? HEPATIC_IMPAIRED_CODES : RENAL_IMPAIRED_CODES,
-  );
+  const codes =
+    id === "HEPATIC" ? HEPATIC_IMPAIRED_CODES : RENAL_IMPAIRED_CODES;
+  const impaired =
+    hasMappedCode(confirmed, codes) || hasMappedCode(observations, codes);
   const organLabel = id === "HEPATIC" ? "肝功能" : "肾功能";
   if (impaired) {
     return {
@@ -456,11 +490,12 @@ export function assembleSafetyFactSnapshot(
     throw new Error("采集时间无效。");
   }
   const confirmedConditions = input.conditions.filter(isConfirmedConditionFact);
+  const observations = confirmedObservations(input.observations);
   const age = assembleAge(input);
   const allergy = assembleAllergy(input.allergies);
-  const pregnancy = assemblePregnancy(confirmedConditions);
-  const hepatic = assembleOrgan("HEPATIC", confirmedConditions);
-  const renal = assembleOrgan("RENAL", confirmedConditions);
+  const pregnancy = assemblePregnancy(confirmedConditions, observations);
+  const hepatic = assembleOrgan("HEPATIC", confirmedConditions, observations);
+  const renal = assembleOrgan("RENAL", confirmedConditions, observations);
   const redFlag = assembleRedFlag(confirmedConditions);
   const conditionFamily =
     confirmedConditions.length > 0
@@ -519,6 +554,11 @@ export function assembleSafetyFactSnapshot(
     })),
     ...(input.medications ?? []).map((item) => ({
       resourceType: "MedicationRequest" as const,
+      id: item.id,
+      ...(item.version ? { version: item.version } : {}),
+    })),
+    ...observations.map((item) => ({
+      resourceType: "Observation" as const,
       id: item.id,
       ...(item.version ? { version: item.version } : {}),
     })),

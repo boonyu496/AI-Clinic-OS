@@ -14,6 +14,7 @@ import type {
 } from "../domain/clinical-records.js";
 import type { MedicationRequestDto } from "../domain/medication-record.js";
 import type { RequestContext } from "../domain/patient.js";
+import type { SafetyObservationDto } from "../domain/safety-fact-snapshot.js";
 
 export interface ClinicalRecordGateway {
   assertPatientScope(context: RequestContext, patientId: string): Promise<void>;
@@ -65,6 +66,10 @@ export interface ClinicalRecordGateway {
     context: RequestContext,
     patientId: string,
   ): Promise<MedicationRequestDto[]>;
+  listSafetyObservations(
+    context: RequestContext,
+    patientId: string,
+  ): Promise<SafetyObservationDto[]>;
   createCondition(input: {
     context: RequestContext;
     patientId: string;

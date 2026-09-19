@@ -12,6 +12,7 @@ export const medicationCandidateCopy = {
   manualEntryAction: "前往手工开方（处方签署）",
   manualEntryHint:
     "知识或用药候选不可用时，请到处方签署页手工开方。AI 失败不阻断手工路径。",
+  wholePrescriptionBlocked: "整方安全检查已阻断，不能把该候选写入处方草稿。",
   westernKind: "西药候选",
   herbKind: "中药饮片候选",
   formulaKind: "中药方剂候选",

@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0240",
+  "classification": "SYNTHETIC_NO_PATIENT_DATA",
+  "production_ready": false,
+  "business_baseline_sha": "0acaaec3abe4e0ecd33aef0f71b1776245e0103b",
+  "isolated_worktree": "C:/Temp/clinic-aci0240-s1",
+  "isolated_branch": "candidate/aci-0240-s1",
+  "candidate_commit": "PENDING_STAMP",
+  "parent_sha": "0acaaec3abe4e0ecd33aef0f71b1776245e0103b",
+  "executed_at": "2026-09-19T03:15:00Z",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "results": [
+    {
+      "id": "snapshot-observation",
+      "command": "vitest run src/domain/safety-fact-snapshot.test.ts",
+      "status": "PASS",
+      "evidence_level": "TESTED",
+      "notes": "Empty Observation list and failed read (null) stay NOT_ESTABLISHED; hepatic Observation IMPAIRED; pregnancy vs lactation CONFLICT. Never NORMAL from absence."
+    },
+    {
+      "id": "indication-population-apply-domain",
+      "command": "vitest run src/domain/medication-candidate-applicability.test.ts",
+      "status": "PASS",
+      "evidence_level": "TESTED",
+      "notes": "Exact ICD match; text-only indications ABSTAIN; pediatric adultDosage ABSTAIN; whole-prescription BLOCKED does not allow write."
+    },
+    {
+      "id": "routes-generate-apply",
+      "command": "vitest run src/routes/medication-candidates.test.ts",
+      "status": "PASS",
+      "evidence_level": "TESTED",
+      "notes": "Fake ClinicalRecordGateway. Indication mismatch and pediatric 409; whole-prescription BLOCKED does not saveDraft; synthetic hepatic Observation + NKA + matching ICD PARACETAMOL apply 200. Existing allergy/pregnancy/hepatic negatives remain."
+    },
+    {
+      "id": "doctor-web-panel",
+      "command": "vitest run src/workspace/MedicationCandidatesPanel.test.tsx src/workspace/candidate-apply-gate.test.ts",
+      "status": "PASS",
+      "evidence_level": "TESTED",
+      "notes": "16 tests. 409 WHOLE_PRESCRIPTION_BLOCKED shows Chinese copy and does not claim draft write. Not browser E2E."
+    },
+    {
+      "id": "typecheck",
+      "command": "tsc --noEmit (services/integration)",
+      "status": "PASS",
+      "evidence_level": "STATIC"
+    },
+    {
+      "id": "lint-slice",
+      "command": "eslint S1 TypeScript files from isolated worktree root",
+      "status": "PASS",
+      "evidence_level": "STATIC"
+    },
+    {
+      "id": "prettier-slice",
+      "command": "prettier --write on S1 changed files",
+      "status": "PASS",
+      "evidence_level": "STATIC"
+    },
+    {
+      "id": "real-medplum-patient",
+      "command": "not run",
+      "status": "NOT_TESTED",
+      "evidence_level": "NONE",
+      "notes": "Synthetic fake gateway only. listVitalSigns is not used as lab stand-in."
+    },
+    {
+      "id": "browser-e2e",
+      "command": "not run",
+      "status": "NOT_TESTED",
+      "evidence_level": "NONE",
+      "notes": "No Playwright/browser pass. Not E2E-VERIFIED."
+    },
+    {
+      "id": "candidate-run-audit-persistence",
+      "command": "static inspection; out of S1 scope",
+      "status": "BLOCKED",
+      "evidence_level": "STATIC",
+      "gap": "R1",
+      "notes": "Production run/audit remains in-memory. Not implemented in ACI-0240."
+    }
+  ],
+  "limitations": [
+    "No real patient, Medplum, ERPNext, or production database.",
+    "Synthetic fixtures only; not K1 licensed knowledge publication.",
+    "Stacking S1 on V1 SHA 0acaaec is not merge of ACI-0239; AP-023901 still pending.",
+    "Evidence ceiling TESTED. Not PRODUCTION-READY."
+  ]
+}

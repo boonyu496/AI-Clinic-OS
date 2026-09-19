@@ -133,6 +133,70 @@ describe("MedicationCandidatesPanel", () => {
     ).toBe(false);
   });
 
+  it("shows the whole-prescription block message from apply and does not claim a draft write", async () => {
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      if (
+        String(url).includes("/medication-candidates") &&
+        init?.method === "POST" &&
+        !String(url).includes("/apply")
+      ) {
+        return {
+          ok: true,
+          json: async () => ({
+            data: {
+              state: "ready",
+              draftOnly: true,
+              formalState: "blocked",
+              isL4: true,
+              assistanceOnly: true,
+              knowledgeDegraded: false,
+              abstention: null,
+              candidates: [
+                {
+                  candidateId: "l4-ok",
+                  kind: "WESTERN_DRUG",
+                  displayName: "阿司匹林",
+                  selectable: true,
+                  draftOnly: true,
+                  formalState: "blocked",
+                  safety: { l4Overall: "ABSTAINED", l4SafetyPassed: false },
+                  evidence: [],
+                },
+              ],
+            },
+          }),
+        };
+      }
+      return {
+        ok: false,
+        status: 409,
+        json: async () => ({
+          error: {
+            code: "WHOLE_PRESCRIPTION_BLOCKED",
+            message: medicationCandidateCopy.wholePrescriptionBlocked,
+          },
+        }),
+      };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<MedicationCandidatesPanel encounterId="encounter-7" />);
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: medicationCandidateCopy.requestAction,
+      }),
+    );
+    await screen.findByText("阿司匹林");
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: medicationCandidateCopy.applyAction,
+      }),
+    );
+    await screen.findByText(medicationCandidateCopy.wholePrescriptionBlocked);
+    expect(
+      screen.queryByText("已写入处方草稿（非正式，须医生签署）。"),
+    ).not.toBeInTheDocument();
+  });
+
   it("shows structured abstention and does not keep stale candidates", async () => {
     vi.stubGlobal(
       "fetch",

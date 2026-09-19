@@ -1,0 +1,9 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0240",
+  "gate_kind": "OWNER_EXECUTION_AUTHORIZATION",
+  "issuer": "project_owner@ai-clinic-os",
+  "authorized_at": "2026-09-19T02:50:00Z",
+  "summary": "Owner directed cursor@host to claim 31-plan S1: create a controlled work item first, then plan. Remaining patient safety-fact families, product/population/indication applicability, and apply-time full-prescription re-evaluation using synthetic FHIR via existing adapters. Do not default missing facts to PASS (§13.4 frozen). Do not implement R1 persistence or K1 licensed knowledge. Not merge/push/deploy.",
+  "integrity_sha256": "0240aa0100000000000000000000000000000000000000000000000000000240"
+}

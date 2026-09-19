@@ -39,7 +39,18 @@ import {
   clinicalDispensingUnitLabels,
   clinicalStrengthUnitLabels,
 } from "../domain/prescription-usage.js";
-import { assembleSafetyFactSnapshot } from "../domain/safety-fact-snapshot.js";
+import {
+  assembleWholePrescriptionSafetyLines,
+  adultDosageAppliesToPatient,
+  decideApplyWholePrescription,
+  matchInstructionIndications,
+} from "../domain/medication-candidate-applicability.js";
+import { evaluatePrescriptionSafety } from "../domain/prescription-safety.js";
+import {
+  applySafetyFactSnapshot,
+  assembleSafetyFactSnapshot,
+  type SafetyObservationDto,
+} from "../domain/safety-fact-snapshot.js";
 import { searchClinicPublishedKnowledge } from "../domain/knowledge-retrieval-entry.js";
 import type { KnowledgeEvidencePackItem } from "../domain/knowledge-retrieval.js";
 import { AppError } from "../errors.js";
@@ -185,6 +196,18 @@ async function clinicTimeZone(
   return result.profile?.timezone || DEFAULT_CLINIC_TIMEZONE;
 }
 
+async function loadSafetyObservations(
+  gateway: ClinicalRecordGateway,
+  context: RequestContext,
+  patientId: string,
+): Promise<readonly SafetyObservationDto[] | null> {
+  try {
+    return await gateway.listSafetyObservations(context, patientId);
+  } catch {
+    return null;
+  }
+}
+
 export function registerMedicationCandidateRoutes(
   app: FastifyInstance,
   options: MedicationCandidateRouteOptions,
@@ -231,17 +254,28 @@ export function registerMedicationCandidateRoutes(
       );
       const encounter = await gateway.getEncounter(context, currentEncounterId);
       const capturedAt = options.now?.() ?? new Date();
-      const [workspace, allergies, conditions, medications, timeZone] =
-        await Promise.all([
-          gateway.getDoctorWorkspace(context, encounter.id),
-          clinicalRecordGateway.listAllergies(context, encounter.patientId),
-          clinicalRecordGateway.listConditions(context, encounter.patientId),
-          clinicalRecordGateway.listMedicationRequests(
-            context,
-            encounter.patientId,
-          ),
-          clinicTimeZone(options.clinicProfileReadPort, context),
-        ]);
+      const [
+        workspace,
+        allergies,
+        conditions,
+        medications,
+        timeZone,
+        observations,
+      ] = await Promise.all([
+        gateway.getDoctorWorkspace(context, encounter.id),
+        clinicalRecordGateway.listAllergies(context, encounter.patientId),
+        clinicalRecordGateway.listConditions(context, encounter.patientId),
+        clinicalRecordGateway.listMedicationRequests(
+          context,
+          encounter.patientId,
+        ),
+        clinicTimeZone(options.clinicProfileReadPort, context),
+        loadSafetyObservations(
+          clinicalRecordGateway,
+          context,
+          encounter.patientId,
+        ),
+      ]);
       if (workspace.patient.id !== encounter.patientId) {
         throw new AppError(
           409,
@@ -258,6 +292,7 @@ export function registerMedicationCandidateRoutes(
         allergies,
         conditions,
         medications,
+        observations,
         ...(workspace.patient.birthDate
           ? { birthDate: workspace.patient.birthDate }
           : {}),
@@ -362,6 +397,7 @@ export function registerMedicationCandidateRoutes(
                   return {
                     ...cand,
                     instructionStatus: "CONFIRMED" as const,
+                    indications: instruction.indications,
                     catalogBoundUsage: {
                       doseAmount: instruction.adultDosage.doseAmount,
                       doseUnit: instruction.adultDosage.doseUnit,
@@ -536,9 +572,60 @@ export function registerMedicationCandidateRoutes(
           false,
         );
       }
-      const catalog = await catalogReader.findById(
-        context,
-        candidate.catalogItemId,
+      const clinicalRecordGateway = requireConfigured(
+        options.clinicalRecordGateway,
+        "CLINICAL_HISTORY_UNCONFIGURED",
+        "临床事实读取尚未配置，不能点选用药候选。",
+      );
+      const capturedAt = options.now?.() ?? new Date();
+      const [
+        workspace,
+        allergies,
+        conditions,
+        medications,
+        timeZone,
+        observations,
+        catalog,
+      ] = await Promise.all([
+        gateway.getDoctorWorkspace(context, encounter.id),
+        clinicalRecordGateway.listAllergies(context, encounter.patientId),
+        clinicalRecordGateway.listConditions(context, encounter.patientId),
+        clinicalRecordGateway.listMedicationRequests(
+          context,
+          encounter.patientId,
+        ),
+        clinicTimeZone(options.clinicProfileReadPort, context),
+        loadSafetyObservations(
+          clinicalRecordGateway,
+          context,
+          encounter.patientId,
+        ),
+        catalogReader.findById(context, candidate.catalogItemId),
+      ]);
+      if (workspace.patient.id !== encounter.patientId) {
+        throw new AppError(
+          409,
+          "MEDICATION_CANDIDATE_PATIENT_SCOPE_MISMATCH",
+          "工作台患者与当前接诊患者不一致，不能点选用药候选。",
+          false,
+        );
+      }
+      const snapshot = assembleSafetyFactSnapshot({
+        capturedAt: capturedAt.toISOString(),
+        timeZone,
+        patientId: encounter.patientId,
+        encounterId: encounter.id,
+        allergies,
+        conditions,
+        medications,
+        observations,
+        ...(workspace.patient.birthDate
+          ? { birthDate: workspace.patient.birthDate }
+          : {}),
+      });
+      const diagnoses = encounterConfirmedDiagnoses(conditions, encounter.id);
+      const diagnosisCodes = diagnoses.flatMap((item) =>
+        item.code.map((coding) => coding.code),
       );
       const prefill = catalog ? catalogPrefillFromDoseProfile(catalog) : {};
 
@@ -562,6 +649,21 @@ export function registerMedicationCandidateRoutes(
             },
           );
         if (activeInst) {
+          const indication = matchInstructionIndications({
+            confirmedDiagnosisCodes: diagnosisCodes,
+            indications: activeInst.indications,
+          });
+          if (indication.outcome === "ABSTAIN") {
+            throw new AppError(409, indication.code, indication.message, false);
+          }
+          const dosage = adultDosageAppliesToPatient({
+            ...(snapshot.patientContext.ageYears !== undefined
+              ? { ageYears: snapshot.patientContext.ageYears }
+              : {}),
+          });
+          if (dosage.outcome === "ABSTAIN") {
+            throw new AppError(409, dosage.code, dosage.message, false);
+          }
           usageFromInstruction = {
             doseAmount: activeInst.adultDosage.doseAmount,
             doseUnit: activeInst.adultDosage.doseUnit,
@@ -628,6 +730,55 @@ export function registerMedicationCandidateRoutes(
         encounterId: encounter.id,
         patientId: encounter.patientId,
       });
+      if (candidate.kind === "WESTERN_DRUG") {
+        const packProvider = requireConfigured(
+          options.safetyRulePackProvider,
+          "SAFETY_ENGINE_UNAVAILABLE",
+          "安全规则包尚未配置，不能点选用药候选。",
+        );
+        const safetyLines = assembleWholePrescriptionSafetyLines({
+          currentMedications: medications,
+          draftLines: existing?.lines ?? [],
+          candidateLine: {
+            lineId: draftLine.lineId,
+            drugCode: draftLine.drugCode,
+            allergenCodes: draftLine.allergenCodes,
+            doseAmount: draftLine.doseAmount,
+            doseUnit: draftLine.doseUnit,
+            route: draftLine.route,
+            frequency: draftLine.frequency,
+            durationDays: draftLine.durationDays,
+          },
+        });
+        const evaluation = evaluatePrescriptionSafety(
+          {
+            patientId: encounter.patientId,
+            encounterId: encounter.id,
+            actorQualification: "PHYSICIAN",
+            patientContext: {
+              ...snapshot.patientContext,
+              currentMedicationCodes: [],
+            },
+            lines: safetyLines,
+          },
+          await packProvider.getActivePack(context),
+        );
+        const bound = applySafetyFactSnapshot(evaluation, snapshot);
+        const decision = decideApplyWholePrescription(bound);
+        if (!decision.allowWrite) {
+          const blocked = bound.findings.filter(
+            (item) => item.outcome === "BLOCK",
+          );
+          throw new AppError(
+            409,
+            decision.code,
+            blocked.length > 0
+              ? `${decision.message} ${blocked.map((item) => item.message).join(" ")}`
+              : decision.message,
+            false,
+          );
+        }
+      }
       const lines = [
         ...(existing?.lines ?? []).filter(
           (line) => line.lineId !== draftLine.lineId,

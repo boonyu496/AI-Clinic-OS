@@ -1,0 +1,42 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0240",
+  "implementation_principal": "cursor@host",
+  "status": "AWAITING_VALIDATION",
+  "candidate_summary": "ACI-0240 S1: Observation into safety snapshot (empty/failed never NORMAL; Condition vs Observation CONFLICT); exact ICD indication match and pediatric adultDosage abstention; apply-time whole-prescription re-evaluation of current meds + draft + this candidate. BLOCKED does not write prescription_draft. Fake FHIR gateway only. R1/K1 not implemented. Browser E2E NOT_TESTED. Implementer must not self-accept.",
+  "base_sha": "0acaaec3abe4e0ecd33aef0f71b1776245e0103b",
+  "code_sha": "PENDING_STAMP",
+  "changed_paths": [
+    ".agents/work-items/ACI-0240.json",
+    ".agents/work-items/agent-outputs/ACI-0240.json",
+    ".agents/work-items/evidence/ACI-0240-s1-verification.json",
+    ".agents/work-items/handoffs/ACI-0240.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/human-gates/ACI-0240-owner-execution-authorization.json",
+    ".agents/work-items/task-requests/ACI-0240.json",
+    "CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "apps/doctor-web/src/workspace/MedicationCandidatesPanel.test.tsx",
+    "apps/doctor-web/src/workspace/medication-candidate-copy.ts",
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+    "services/integration/src/domain/medication-candidate-applicability.ts",
+    "services/integration/src/domain/medication-candidate-applicability.test.ts",
+    "services/integration/src/domain/medication-candidates.ts",
+    "services/integration/src/domain/safety-fact-snapshot.ts",
+    "services/integration/src/domain/safety-fact-snapshot.test.ts",
+    "services/integration/src/ports/clinical-record-gateway.ts",
+    "services/integration/src/routes/medication-candidates.ts",
+    "services/integration/src/routes/medication-candidates.test.ts",
+    "services/integration/src/routes/prescriptions.ts",
+    "services/integration/src/routes/prescriptions.test.ts",
+    "services/integration/src/testing/aci0239-postgres-vertical.test.ts"
+  ],
+  "verification_commands": [
+    "vitest run src/domain/safety-fact-snapshot.test.ts src/domain/medication-candidate-applicability.test.ts src/routes/medication-candidates.test.ts",
+    "vitest run src/workspace/MedicationCandidatesPanel.test.tsx src/workspace/candidate-apply-gate.test.ts",
+    "tsc --noEmit",
+    "eslint S1 TypeScript files",
+    "corepack pnpm validate:work-items && corepack pnpm validate:handoffs && corepack pnpm validate:agent-governance && corepack pnpm scan:sensitive-logs"
+  ],
+  "integrity_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

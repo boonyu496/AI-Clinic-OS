@@ -5,6 +5,11 @@ import {
 } from "./clinical-history.js";
 import type { DrugCatalogItem } from "./drug-catalog.js";
 import type { KnowledgeEvidencePackItem } from "./knowledge-retrieval.js";
+import type { DrugIndication } from "./knowledge-drug-instruction.js";
+import {
+  adultDosageAppliesToPatient,
+  matchInstructionIndications,
+} from "./medication-candidate-applicability.js";
 import {
   evaluatePrescriptionSafety,
   type PatientSafetyContext,
@@ -61,6 +66,7 @@ export interface ProposedMedicationCandidate {
     frequency: "once" | "bid" | "tid" | "qid" | "qhs" | "prn" | "q8h";
     durationDays?: string | undefined;
   };
+  indications?: readonly DrugIndication[];
 }
 
 export interface MedicationCandidateSafetySummary {
@@ -297,6 +303,61 @@ function findingSummary(
   }));
 }
 
+function applyWesternApplicabilityGate(
+  item: MedicationCandidateItem,
+  input: {
+    diagnosisCodes: readonly string[];
+    indications?: readonly DrugIndication[];
+    ageYears?: number;
+  },
+): MedicationCandidateItem {
+  if (item.safety.l4Overall === "BLOCKED") {
+    return item;
+  }
+  const extra: Array<{ checkKind: string; outcome: string; code: string }> = [];
+  let selectable = item.selectable;
+  if (input.indications) {
+    const indication = matchInstructionIndications({
+      confirmedDiagnosisCodes: input.diagnosisCodes,
+      indications: input.indications,
+    });
+    if (indication.outcome === "ABSTAIN") {
+      selectable = false;
+      extra.push({
+        checkKind: "CATALOG",
+        outcome: "ABSTAIN",
+        code: indication.code,
+      });
+    }
+  }
+  if (item.dosageInstruction) {
+    const dosage = adultDosageAppliesToPatient({
+      ...(input.ageYears !== undefined ? { ageYears: input.ageYears } : {}),
+    });
+    if (dosage.outcome === "ABSTAIN") {
+      selectable = false;
+      extra.push({
+        checkKind: "AGE",
+        outcome: "ABSTAIN",
+        code: dosage.code,
+      });
+    }
+  }
+  if (extra.length === 0) {
+    return item;
+  }
+  return {
+    ...item,
+    selectable,
+    safety: {
+      ...item.safety,
+      l4Overall: "ABSTAINED",
+      l4SafetyPassed: false,
+      findings: [...item.safety.findings, ...extra],
+    },
+  };
+}
+
 export function evaluateProposedMedicationCandidate(input: {
   candidate: ProposedMedicationCandidate;
   patientId: string;
@@ -304,6 +365,7 @@ export function evaluateProposedMedicationCandidate(input: {
   patientContext: PatientSafetyContext;
   westernPack: SafetyRulePack;
   tcmPack: TcmSafetyRulePack;
+  diagnosisCodes?: readonly string[];
 }): MedicationCandidateItem {
   if (isWesternCandidateKind(input.candidate.kind)) {
     const evaluation = evaluatePrescriptionSafety(
@@ -317,7 +379,7 @@ export function evaluateProposedMedicationCandidate(input: {
       input.westernPack,
     );
     const outcome = l4OutcomeForWestern(evaluation.overallOutcome);
-    return {
+    const item: MedicationCandidateItem = {
       candidateId: input.candidate.candidateId,
       kind: input.candidate.kind,
       code: input.candidate.code,
@@ -360,6 +422,15 @@ export function evaluateProposedMedicationCandidate(input: {
       isL4: true,
       assistanceOnly: true,
     };
+    return applyWesternApplicabilityGate(item, {
+      diagnosisCodes: input.diagnosisCodes ?? [],
+      ...(input.candidate.indications
+        ? { indications: input.candidate.indications }
+        : {}),
+      ...(input.patientContext.ageYears !== undefined
+        ? { ageYears: input.patientContext.ageYears }
+        : {}),
+    });
   }
 
   const evaluation = evaluateTcmPrescriptionSafety(
@@ -465,6 +536,9 @@ export function assembleMedicationCandidateResult(input: {
     });
   }
 
+  const diagnosisCodes = input.diagnoses.flatMap((item) =>
+    item.code.map((coding) => coding.code),
+  );
   const candidates = capped.map((candidate) =>
     evaluateProposedMedicationCandidate({
       candidate,
@@ -473,6 +547,7 @@ export function assembleMedicationCandidateResult(input: {
       patientContext: input.snapshot.patientContext,
       westernPack: input.westernPack,
       tcmPack: input.tcmPack,
+      diagnosisCodes,
     }),
   );
 

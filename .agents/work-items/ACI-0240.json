@@ -1,0 +1,66 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0240",
+  "title": "S1 剩余患者事实适用性与 apply 整方重评",
+  "construction_phase": "SAFETY",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "integration",
+  "objective": "按 31 计划第 10 节 S1（WP-3.2）：复用 ACI-0237 快照与 clinic.p0.core v1，补齐剩余适用患者事实读取、已确认诊断与已审核说明书的适应证/人群匹配，以及 apply 时对在用药+草稿+本次候选的整方重评。缺适用事实必须 ABSTAIN，不得把第 13.4 节写成可执行默认 PASS。",
+  "non_goals": [
+    "不重复实现 ACI-0231～0239",
+    "不改写 clinic.p0.core v1，不启用未会签中药/跨药种包",
+    "不在本工单实现 R1 生产级 run/audit 持久化",
+    "不导入真实许可说明书，不把合成夹具写成 K1",
+    "不把无肝肾/过敏/妊娠记录视为正常成人而 PASS",
+    "不连接生产/真实患者/真实 Provider，不 merge/push/deploy，不自我最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/16-TEST-STRATEGY.md",
+    "CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+    "services/integration/src/domain/**",
+    "services/integration/src/routes/**",
+    "services/integration/src/adapters/**",
+    "services/integration/src/ports/**",
+    "services/integration/src/testing/**",
+    "apps/doctor-web/src/workspace/**",
+    "testing/**"
+  ],
+  "forbidden_actions": [
+    "禁止用客户端字段或模型输出冒充 FHIR 事实",
+    "禁止缺适用事实时默认 PASS 或伪造 NORMAL/非妊娠",
+    "禁止实施者自我最终验收、merge、push、deploy 或使用真实患者数据"
+  ],
+  "acceptance_criteria": [
+    "适用检查族未建立/冲突/过期/读取失败时弃答或按规则包阻断，不得默认 PASS",
+    "已确认禁忌负例保持 BLOCKED 且不可 apply",
+    "诊断与已审核说明书适应证不匹配时不可 apply",
+    "apply 整方重评覆盖在用药+草稿+候选；组合 BLOCKED 不可写入",
+    "至少一条合成 FHIR 适配器正向路径；未跑浏览器则 NOT TESTED；不是 PRODUCTION-READY"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0240-owner-execution-authorization.json",
+    "integrity_sha256": "9f82bb0a47750360e752e75bbce86ca70549d4c9ba9fbc09b8e63681cbdad2c5"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0240.json",
+    "integrity_sha256": "bf94d77e2eb7ff051ce2514399314b5df8f3b93d168df53b5cb01deaec36cfbf"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0240.json",
+    "integrity_sha256": "b88e4826014fecd4f2a28f7ad7bdb9a3d8b65e43ec1615865a7e7797cc4591ba"
+  },
+  "integrity_sha256": "e866d464f0b15382240e0006765cc7a49ee00366dbda523e18f6bbb1f614b8ad"
+}

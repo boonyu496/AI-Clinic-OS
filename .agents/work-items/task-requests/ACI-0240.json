@@ -1,0 +1,135 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0240a001-1909-4a40-a240-190910520000",
+  "work_item_id": "ACI-0240",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "correlation_id": "0240a001-1909-4a40-a240-190910520001",
+  "causation_id": "0240a001-1909-4a40-a240-190910520002",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0240-owner-execution-authorization.json",
+        "integrity_sha256": "9f82bb0a47750360e752e75bbce86ca70549d4c9ba9fbc09b8e63681cbdad2c5",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者要求按 31 计划领取 S1：先建受控工单再 Plan。授权剩余患者安全事实适用性、诊断-说明书匹配与 apply 整方重评（合成 FHIR）。禁止把缺事实默认 PASS。不合入、不 push、不 deploy。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "9f82bb0a47750360e752e75bbce86ca70549d4c9ba9fbc09b8e63681cbdad2c5"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0240-owner-execution-authorization.json",
+      "integrity_sha256": "9f82bb0a47750360e752e75bbce86ca70549d4c9ba9fbc09b8e63681cbdad2c5",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+      "integrity_sha256": "f47f0b3a2faa576bf1b53f70d68d24244c35d96621ac5037ec1095bf407a779a",
+      "classification": "NO_PATIENT_DATA",
+      "note": "第 10 节 S1 / 第 11.1–11.3 / 第 13.6；第 13.4 缺事实默认 PASS 仍冻结。"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+      "integrity_sha256": "fe14937ea896198179da29fee2e1683285559b7a867b81a27e16b61dfddcafb5",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "validation_report",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0239-independent-review-0acaaec.json",
+      "integrity_sha256": "050234c6fc86274add1ee03bf4652be17365c3dfc2eabd01bef0f1924cab2204",
+      "classification": "NO_PATIENT_DATA",
+      "note": "V1 VR-023901 PASS / VALIDATED_CANDIDATE；S1 不重复 V1，不等待 merge。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0240-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report",
+          "test"
+        ]
+      }
+    ]
+  },
+  "objective": "按 31 计划第 10 节 S1 / WP-3.2：在现有 Safety Engine 与快照上补齐剩余适用患者事实读取、已确认诊断与已审核说明书适应证/人群匹配，以及 apply 时对「在用药 + 草稿行 + 本次候选」的整方重评。使用既有临床适配器的合成 FHIR 数据跑通至少一条正向路径，并覆盖缺失事实弃答与已建立禁忌阻断。",
+  "non_goals": [
+    "不重复实现 ACI-0231～0239 已验收或已验证范围",
+    "不改写 clinic.p0.core v1，不启用未会签中药/跨药种包",
+    "不把第 13.4 节「无记录也可 PASS」当作可执行政策",
+    "不在本工单实现 R1 生产级 run/audit 持久回执",
+    "不导入真实许可说明书，不把合成夹具写成 K1 已发布",
+    "不把库存/价格纳入推荐，不自动签方/发药",
+    "不连接生产/真实患者/真实 Provider，不 merge/push/deploy，不自我最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/16-TEST-STRATEGY.md",
+    "CURSOR-MEDICATION-SAFETY-EXECUTION-SPEC.md",
+    "services/integration/src/domain/**",
+    "services/integration/src/routes/**",
+    "services/integration/src/adapters/**",
+    "services/integration/src/ports/**",
+    "services/integration/src/testing/**",
+    "apps/doctor-web/src/workspace/**",
+    "testing/**"
+  ],
+  "forbidden_actions": [
+    "禁止用页面输入、请求头或模型自报内容冒充 FHIR 安全事实",
+    "禁止缺适用事实时默认 PASS 或伪造 NORMAL/非妊娠",
+    "禁止重写已会签规则包或新建第二套患者事实/草稿库",
+    "禁止实施者自签、merge、push、deploy 或使用真实患者数据"
+  ],
+  "inputs": [
+    {
+      "kind": "spec",
+      "uri": "repo://docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+      "integrity_sha256": "f47f0b3a2faa576bf1b53f70d68d24244c35d96621ac5037ec1095bf407a779a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/safety-fact-snapshot.ts",
+      "integrity_sha256": "6dfbe2046d22e94127e72a0d6f8042158be471a9f42a7a896df11fe0a170d8f3",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "剩余适用事实族从既有 FHIR 适配器进入快照的 PASS/FAIL/BLOCKED 报告",
+    "诊断-说明书适应证匹配与 apply 整方重评的正向及负例证据",
+    "缺适用事实 ABSTAIN、已确认禁忌 BLOCKED、不得 apply 的测试",
+    "非实施者独立复核后的所有者验收门禁"
+  ],
+  "acceptance_criteria": [
+    "适用检查族缺失、冲突、过期、未覆盖或读取失败时 ABSTAIN（或规则包规定的 BLOCKED），不得默认 PASS",
+    "已确认妊娠/肝肾受损等既有会签负例保持 BLOCKED 且不可 apply",
+    "已确认诊断与已审核 ACTIVE 说明书适应证无法匹配时弃答，禁止仅因药名检索命中而 apply",
+    "apply 将在用药 + 当前草稿行 + 本次候选作为一张处方重评；组合 BLOCKED 时不可写入",
+    "至少一条经既有临床适配器合成 FHIR（非伪造完整快照）的可重复正向路径",
+    "不实现 R1 持久回执；浏览器未跑则 NOT TESTED；不是 PRODUCTION-READY"
+  ],
+  "fallback": "若缺少会签规则、FHIR 读链或许可知识，对应路径记 BLOCKED/NOT TESTED 并保持手工开方；不得为了变绿而补「正常」事实。",
+  "integrity_sha256": "0240aa0300000000000000000000000000000000000000000000000000000240"
+}

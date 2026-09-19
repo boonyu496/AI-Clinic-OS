@@ -37,6 +37,7 @@ import {
   applySafetyFactSnapshot,
   assembleSafetyFactSnapshot,
   type SafetyFactSnapshot,
+  type SafetyObservationDto,
 } from "../domain/safety-fact-snapshot.js";
 import { AppError } from "../errors.js";
 import type { AuthorizationService } from "../ports/authorization-service.js";
@@ -255,6 +256,18 @@ async function clinicTimeZone(
   return result.profile?.timezone || DEFAULT_CLINIC_TIMEZONE;
 }
 
+async function loadPrescriptionSafetyObservations(
+  gateway: ClinicalRecordGateway,
+  context: RequestContext,
+  patientId: string,
+): Promise<readonly SafetyObservationDto[] | null> {
+  try {
+    return await gateway.listSafetyObservations(context, patientId);
+  } catch {
+    return null;
+  }
+}
+
 async function captureSafetyFactSnapshot(input: {
   clinicalGateway: ClinicalGateway;
   clinicalRecordGateway: ClinicalRecordGateway;
@@ -264,23 +277,28 @@ async function captureSafetyFactSnapshot(input: {
   patientId: string;
   capturedAt: Date;
 }): Promise<SafetyFactSnapshot> {
-  const [workspace, allergies, conditions, medications, timeZone] =
-    await Promise.all([
-      input.clinicalGateway.getDoctorWorkspace(
-        input.context,
-        input.encounterId,
-      ),
-      input.clinicalRecordGateway.listAllergies(input.context, input.patientId),
-      input.clinicalRecordGateway.listConditions(
-        input.context,
-        input.patientId,
-      ),
-      input.clinicalRecordGateway.listMedicationRequests(
-        input.context,
-        input.patientId,
-      ),
-      clinicTimeZone(input.clinicProfileReadPort, input.context),
-    ]);
+  const [
+    workspace,
+    allergies,
+    conditions,
+    medications,
+    timeZone,
+    observations,
+  ] = await Promise.all([
+    input.clinicalGateway.getDoctorWorkspace(input.context, input.encounterId),
+    input.clinicalRecordGateway.listAllergies(input.context, input.patientId),
+    input.clinicalRecordGateway.listConditions(input.context, input.patientId),
+    input.clinicalRecordGateway.listMedicationRequests(
+      input.context,
+      input.patientId,
+    ),
+    clinicTimeZone(input.clinicProfileReadPort, input.context),
+    loadPrescriptionSafetyObservations(
+      input.clinicalRecordGateway,
+      input.context,
+      input.patientId,
+    ),
+  ]);
   if (workspace.patient.id !== input.patientId) {
     throw new AppError(
       409,
@@ -297,6 +315,7 @@ async function captureSafetyFactSnapshot(input: {
     allergies,
     conditions,
     medications,
+    observations,
     ...(workspace.patient.birthDate
       ? { birthDate: workspace.patient.birthDate }
       : {}),

@@ -203,6 +203,11 @@ describeWithPostgres(
             code: "54150009",
             display: "上呼吸道感染",
           },
+          {
+            system: "http://hl7.org/fhir/sid/icd-10",
+            code: "J03",
+            display: "急性扁桃体炎",
+          },
         ],
       };
     }
@@ -256,6 +261,7 @@ describeWithPostgres(
         listAllergies: vi.fn().mockResolvedValue([]),
         listConditions: vi.fn().mockResolvedValue([condition()]),
         listMedicationRequests: vi.fn().mockResolvedValue([]),
+        listSafetyObservations: vi.fn().mockResolvedValue([]),
         createCondition: vi.fn(),
         readAllergy: vi.fn(),
         createAllergy: vi.fn(),

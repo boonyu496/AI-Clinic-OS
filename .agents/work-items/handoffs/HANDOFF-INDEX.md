@@ -40,6 +40,7 @@
 | ACI-0237 | ACCEPTED            | VR-023702 PASS（cursor@host）；代码 SHA b5546d65；P1-A 患者当前在用药安全事实快照；所有者最终验收 AP-023701 并授权合入 main；真库/浏览器 E2E UNVERIFIED |
 | ACI-0238 | IN_PROGRESS         | antigravity@host 实施中；P1-B 西药说明书结构化解析与审核发布；方案 A；隔离候选分支 candidate/aci-0238-drug-instruction-review |
 | ACI-0239 | AWAITING_VALIDATION | R2 返修：同一隔离 Postgres HTTP 导入→审核→发布→草稿；跨诊所 APPROVED+ACTIVE；清理 fail-closed；R1 BLOCKED；E2E NOT_TESTED；待 antigravity@host exact-SHA 复核 |
+| ACI-0240 | AWAITING_VALIDATION | S1 剩余患者事实与 apply 整方重评；cursor@host 实施于隔离分支 candidate/aci-0240-s1；待 antigravity@host 复核 exact SHA；§13.4 冻结；不是 K1/R1 |
 | ACI-0235 | ACCEPTED            | VR-023503 PASS（antigravity@host）；WP-4.2 诊所自有方剂录入软件切片；所有者最终验收 AP-023501 并授权合入 main；真库交错 UNVERIFIED |
 | ACI-0234 | ACCEPTED            | antigravity@host 独立复核 VR-023403 PASS；项目所有者授权 AP-023401；代码 SHA `69226503c95d5105af29221ea7431f531f8bad78` 已合入 main；真实 Postgres 交错 UNVERIFIED；不是 WP-4.2，不是 PRODUCTION-READY |
 
@@ -182,6 +183,7 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 ## 当前安全下一步
 
+0. ACI-0240 S1 为 `AWAITING_VALIDATION`（隔离分支 `candidate/aci-0240-s1`）。交 `antigravity@host` 对 exact SHA 独立复核。未经另授不 merge/push/deploy。ACI-0239 仍为 V1 `VALIDATED_CANDIDATE` `0acaaec`，待 AP-023901。第 13.4 节缺事实默认 PASS 仍冻结。
 1. ACI-0209～0218 已由 antigravity@host 统一复核并出具 VR-020901～VR-021801 全部 PASS，所有者正式授权最终验收、交付合入、推送远程与云测试预览站部署。
 2. 真实试点与生产部署仍服从交付计划第 13.1 / 13.2 节门禁，非真实患者切流。
 

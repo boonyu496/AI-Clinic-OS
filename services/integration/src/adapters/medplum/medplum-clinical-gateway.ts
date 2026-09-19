@@ -39,6 +39,7 @@ import type {
   ConditionRecordInput,
 } from "../../domain/clinical-history.js";
 import type { MedicationRequestDto } from "../../domain/medication-record.js";
+import type { SafetyObservationDto } from "../../domain/safety-fact-snapshot.js";
 import type {
   AllergyCorrectionInput,
   AllergyDto,
@@ -769,6 +770,46 @@ function invalidClinicalResponse(): never {
     "临床数据平台返回了不符合已批准契约的资源。",
     false,
   );
+}
+
+function hasVitalSignsCategory(observation: IdentifiedObservation): boolean {
+  return (
+    observation.category?.some(
+      (category) =>
+        codingCode(category.coding, OBSERVATION_CATEGORY_SYSTEM) ===
+        "vital-signs",
+    ) === true
+  );
+}
+
+function toSafetyObservationDto(
+  observation: IdentifiedObservation,
+): SafetyObservationDto {
+  return {
+    id: observation.id,
+    ...(observation.meta?.versionId
+      ? { version: observation.meta.versionId }
+      : {}),
+    status: observation.status ?? "unknown",
+    code: (observation.code?.coding ?? [])
+      .filter(
+        (
+          coding,
+        ): coding is { system: string; code: string; display?: string } =>
+          typeof coding.system === "string" &&
+          coding.system.length > 0 &&
+          typeof coding.code === "string" &&
+          coding.code.length > 0,
+      )
+      .map((coding) => ({
+        system: coding.system,
+        code: coding.code,
+        ...(coding.display ? { display: coding.display } : {}),
+      })),
+    ...(typeof observation.effectiveDateTime === "string"
+      ? { effectiveDateTime: observation.effectiveDateTime }
+      : {}),
+  };
 }
 
 function toVitalSignDto(observation: IdentifiedObservation): VitalSignDto {
@@ -2880,6 +2921,28 @@ export class MedplumClinicalGateway
           referenceId(item.subject?.reference, "Patient") === patientId,
       )
       .map(toMedicationRequestDto);
+  }
+
+  async listSafetyObservations(
+    context: RequestContext,
+    patientId: string,
+  ): Promise<SafetyObservationDto[]> {
+    const observations = await this.fromMedplum(() =>
+      this.transport.searchObservations({
+        patient: `Patient/${patientId}`,
+        _tag: `${SCOPE_TAG_SYSTEM}|${scopeCode(context)}`,
+        _sort: "-date",
+        _count: 100,
+      }),
+    );
+    return observations
+      .filter(
+        (item) =>
+          hasScope(item, context) &&
+          referenceId(item.subject?.reference, "Patient") === patientId &&
+          !hasVitalSignsCategory(item),
+      )
+      .map(toSafetyObservationDto);
   }
 
   async createCondition(input: {
