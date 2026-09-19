@@ -1,8 +1,8 @@
 import type { DrugIndication } from "./knowledge-drug-instruction.js";
 import {
-  isConfirmedActiveMedicationFact,
-  type MedicationRequestDto,
-} from "./medication-record.js";
+  FHIR_ICD10_SYSTEM,
+  NHC_ICD10_CLINICAL_SYSTEM,
+} from "./clinic-medical-profile.js";
 import type {
   PrescriptionSafetyEvaluation,
   PrescriptionSafetyLine,
@@ -29,8 +29,17 @@ function normalizeIcd(code: string): string {
   return code.trim().toUpperCase();
 }
 
+const APPROVED_ICD10_SYSTEMS = new Set([
+  FHIR_ICD10_SYSTEM,
+  NHC_ICD10_CLINICAL_SYSTEM,
+]);
+
+export function isApprovedIcd10System(system: string): boolean {
+  return APPROVED_ICD10_SYSTEMS.has(system);
+}
+
 export function matchInstructionIndications(input: {
-  confirmedDiagnosisCodes: readonly string[];
+  confirmedDiagnoses: readonly { system: string; code: string }[];
   indications: readonly DrugIndication[];
 }): IndicationMatchResult {
   const instructionCodes = input.indications
@@ -51,9 +60,12 @@ export function matchInstructionIndications(input: {
   }
 
   const diagnoses = new Set(
-    input.confirmedDiagnosisCodes
-      .filter((code) => code.trim().length > 0)
-      .map(normalizeIcd),
+    input.confirmedDiagnoses
+      .filter(
+        (item) =>
+          isApprovedIcd10System(item.system) && item.code.trim().length > 0,
+      )
+      .map((item) => normalizeIcd(item.code)),
   );
   const matched = instructionCodes.filter((code) => diagnoses.has(code));
   if (matched.length === 0) {
@@ -120,23 +132,13 @@ function toSafetyLine(line: DraftSafetyLine): PrescriptionSafetyLine {
 }
 
 export function assembleWholePrescriptionSafetyLines(input: {
-  currentMedications: readonly MedicationRequestDto[];
   draftLines: readonly DraftSafetyLine[];
   candidateLine: PrescriptionSafetyLine;
 }): PrescriptionSafetyLine[] {
-  const currentLines = input.currentMedications
-    .filter(isConfirmedActiveMedicationFact)
-    .map((item) =>
-      toSafetyLine({
-        lineId: `current:${item.id}`.slice(0, 64),
-        drugCode: item.drugCode.trim(),
-        allergenCodes: [],
-      }),
-    );
   const draftLines = input.draftLines
     .filter((line) => line.lineId !== input.candidateLine.lineId)
     .map(toSafetyLine);
-  return [...currentLines, ...draftLines, toSafetyLine(input.candidateLine)];
+  return [...draftLines, toSafetyLine(input.candidateLine)];
 }
 
 export function decideApplyWholePrescription(

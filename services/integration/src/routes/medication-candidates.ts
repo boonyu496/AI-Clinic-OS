@@ -624,9 +624,7 @@ export function registerMedicationCandidateRoutes(
           : {}),
       });
       const diagnoses = encounterConfirmedDiagnoses(conditions, encounter.id);
-      const diagnosisCodes = diagnoses.flatMap((item) =>
-        item.code.map((coding) => coding.code),
-      );
+      const diagnosisCodings = diagnoses.flatMap((item) => item.code);
       const prefill = catalog ? catalogPrefillFromDoseProfile(catalog) : {};
 
       let usageFromInstruction: {
@@ -650,7 +648,7 @@ export function registerMedicationCandidateRoutes(
           );
         if (activeInst) {
           const indication = matchInstructionIndications({
-            confirmedDiagnosisCodes: diagnosisCodes,
+            confirmedDiagnoses: diagnosisCodings,
             indications: activeInst.indications,
           });
           if (indication.outcome === "ABSTAIN") {
@@ -737,7 +735,6 @@ export function registerMedicationCandidateRoutes(
           "安全规则包尚未配置，不能点选用药候选。",
         );
         const safetyLines = assembleWholePrescriptionSafetyLines({
-          currentMedications: medications,
           draftLines: existing?.lines ?? [],
           candidateLine: {
             lineId: draftLine.lineId,
@@ -755,10 +752,7 @@ export function registerMedicationCandidateRoutes(
             patientId: encounter.patientId,
             encounterId: encounter.id,
             actorQualification: "PHYSICIAN",
-            patientContext: {
-              ...snapshot.patientContext,
-              currentMedicationCodes: [],
-            },
+            patientContext: snapshot.patientContext,
             lines: safetyLines,
           },
           await packProvider.getActivePack(context),

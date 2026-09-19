@@ -306,7 +306,7 @@ function findingSummary(
 function applyWesternApplicabilityGate(
   item: MedicationCandidateItem,
   input: {
-    diagnosisCodes: readonly string[];
+    confirmedDiagnoses: readonly { system: string; code: string }[];
     indications?: readonly DrugIndication[];
     ageYears?: number;
   },
@@ -318,7 +318,7 @@ function applyWesternApplicabilityGate(
   let selectable = item.selectable;
   if (input.indications) {
     const indication = matchInstructionIndications({
-      confirmedDiagnosisCodes: input.diagnosisCodes,
+      confirmedDiagnoses: input.confirmedDiagnoses,
       indications: input.indications,
     });
     if (indication.outcome === "ABSTAIN") {
@@ -365,7 +365,7 @@ export function evaluateProposedMedicationCandidate(input: {
   patientContext: PatientSafetyContext;
   westernPack: SafetyRulePack;
   tcmPack: TcmSafetyRulePack;
-  diagnosisCodes?: readonly string[];
+  confirmedDiagnoses?: readonly { system: string; code: string }[];
 }): MedicationCandidateItem {
   if (isWesternCandidateKind(input.candidate.kind)) {
     const evaluation = evaluatePrescriptionSafety(
@@ -423,7 +423,7 @@ export function evaluateProposedMedicationCandidate(input: {
       assistanceOnly: true,
     };
     return applyWesternApplicabilityGate(item, {
-      diagnosisCodes: input.diagnosisCodes ?? [],
+      confirmedDiagnoses: input.confirmedDiagnoses ?? [],
       ...(input.candidate.indications
         ? { indications: input.candidate.indications }
         : {}),
@@ -536,9 +536,7 @@ export function assembleMedicationCandidateResult(input: {
     });
   }
 
-  const diagnosisCodes = input.diagnoses.flatMap((item) =>
-    item.code.map((coding) => coding.code),
-  );
+  const confirmedDiagnoses = input.diagnoses.flatMap((item) => item.code);
   const candidates = capped.map((candidate) =>
     evaluateProposedMedicationCandidate({
       candidate,
@@ -547,7 +545,7 @@ export function assembleMedicationCandidateResult(input: {
       patientContext: input.snapshot.patientContext,
       westernPack: input.westernPack,
       tcmPack: input.tcmPack,
-      diagnosisCodes,
+      confirmedDiagnoses,
     }),
   );
 

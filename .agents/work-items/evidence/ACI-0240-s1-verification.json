@@ -6,39 +6,47 @@
   "business_baseline_sha": "0acaaec3abe4e0ecd33aef0f71b1776245e0103b",
   "isolated_worktree": "C:/Temp/clinic-aci0240-s1",
   "isolated_branch": "candidate/aci-0240-s1",
-  "candidate_commit": "a4064900e76fbe1642a6bec5fcddf03d381d40d5",
-  "parent_sha": "0acaaec3abe4e0ecd33aef0f71b1776245e0103b",
-  "executed_at": "2026-09-19T03:15:00Z",
+  "candidate_commit": "PENDING_STAMP",
+  "parent_sha": "53e262fcc3aae1cf4a5e3fc36001c106c4f333ae",
+  "executed_at": "2026-09-19T03:56:00Z",
   "implementation_principal": "cursor@host",
   "validation_principal": "antigravity@host",
+  "repair_of": "ACI-0240-independent-review-53e262f-codex-vm",
   "results": [
     {
-      "id": "snapshot-observation",
+      "id": "p1-1-current-meds-not-lines",
+      "command": "vitest run src/domain/medication-candidate-applicability.test.ts src/routes/medication-candidates.test.ts",
+      "status": "PASS",
+      "evidence_level": "TESTED",
+      "notes": "Unrelated current SYN.WARF/WARFARIN does not emit MISSING_DOSE/ROUTE/FREQUENCY/DURATION. Interaction uses INTERACTION_MATCH; draft NSAID pair uses DUPLICATE_THERAPY_CLASS. Current meds stay in patientContext.currentMedicationCodes."
+    },
+    {
+      "id": "p1-2-icd-system",
+      "command": "vitest run src/domain/medication-candidate-applicability.test.ts src/routes/medication-candidates.test.ts",
+      "status": "PASS",
+      "evidence_level": "TESTED",
+      "notes": "Only FHIR ICD-10 and NHC ICD-10 clinical systems match instruction icd10Code. SNOMED J06.9 does not match."
+    },
+    {
+      "id": "p1-3-obs-system",
       "command": "vitest run src/domain/safety-fact-snapshot.test.ts",
       "status": "PASS",
       "evidence_level": "TESTED",
-      "notes": "Empty Observation list and failed read (null) stay NOT_ESTABLISHED; hepatic Observation IMPAIRED; pregnancy vs lactation CONFLICT. Never NORMAL from absence."
+      "notes": "LOINC coding reusing SNOMED 235856003 stays hepatic NOT_ESTABLISHED."
     },
     {
-      "id": "indication-population-apply-domain",
-      "command": "vitest run src/domain/medication-candidate-applicability.test.ts",
+      "id": "p1-4-expired",
+      "command": "vitest run src/domain/safety-fact-snapshot.test.ts",
       "status": "PASS",
       "evidence_level": "TESTED",
-      "notes": "Exact ICD match; text-only indications ABSTAIN; pediatric adultDosage ABSTAIN; whole-prescription BLOCKED does not allow write."
+      "notes": "Mapped Observation missing time or later than ADR-008 five-minute clock skew is EXPIRED, value NOT_ESTABLISHED. No clinical lookback TTL invented."
     },
     {
-      "id": "routes-generate-apply",
-      "command": "vitest run src/routes/medication-candidates.test.ts",
+      "id": "p1-5-observation-overflow",
+      "command": "vitest run src/adapters/medplum/medplum-clinical-gateway.test.ts",
       "status": "PASS",
       "evidence_level": "TESTED",
-      "notes": "Fake ClinicalRecordGateway. Indication mismatch and pediatric 409; whole-prescription BLOCKED does not saveDraft; synthetic hepatic Observation + NKA + matching ICD PARACETAMOL apply 200. Existing allergy/pregnancy/hepatic negatives remain."
-    },
-    {
-      "id": "doctor-web-panel",
-      "command": "vitest run src/workspace/MedicationCandidatesPanel.test.tsx src/workspace/candidate-apply-gate.test.ts",
-      "status": "PASS",
-      "evidence_level": "TESTED",
-      "notes": "16 tests. 409 WHOLE_PRESCRIPTION_BLOCKED shows Chinese copy and does not claim draft write. Not browser E2E."
+      "notes": "listSafetyObservations throws CLINICAL_RECORD_PAGE_OVERFLOW at 100 results, matching listMedicationRequests."
     },
     {
       "id": "typecheck",
@@ -47,44 +55,30 @@
       "evidence_level": "STATIC"
     },
     {
-      "id": "lint-slice",
-      "command": "eslint S1 TypeScript files from isolated worktree root",
+      "id": "doctor-web-panel",
+      "command": "vitest run src/workspace/MedicationCandidatesPanel.test.tsx src/workspace/candidate-apply-gate.test.ts",
       "status": "PASS",
-      "evidence_level": "STATIC"
-    },
-    {
-      "id": "prettier-slice",
-      "command": "prettier --write on S1 changed files",
-      "status": "PASS",
-      "evidence_level": "STATIC"
-    },
-    {
-      "id": "real-medplum-patient",
-      "command": "not run",
-      "status": "NOT_TESTED",
-      "evidence_level": "NONE",
-      "notes": "Synthetic fake gateway only. listVitalSigns is not used as lab stand-in."
+      "evidence_level": "TESTED",
+      "notes": "16 tests. Unchanged panel contract."
     },
     {
       "id": "browser-e2e",
       "command": "not run",
       "status": "NOT_TESTED",
-      "evidence_level": "NONE",
-      "notes": "No Playwright/browser pass. Not E2E-VERIFIED."
+      "evidence_level": "NONE"
     },
     {
       "id": "candidate-run-audit-persistence",
-      "command": "static inspection; out of S1 scope",
+      "command": "out of S1 scope",
       "status": "BLOCKED",
       "evidence_level": "STATIC",
-      "gap": "R1",
-      "notes": "Production run/audit remains in-memory. Not implemented in ACI-0240."
+      "gap": "R1"
     }
   ],
   "limitations": [
     "No real patient, Medplum, ERPNext, or production database.",
-    "Synthetic fixtures only; not K1 licensed knowledge publication.",
-    "Stacking S1 on V1 SHA 0acaaec is not merge of ACI-0239; AP-023901 still pending.",
-    "Evidence ceiling TESTED. Not PRODUCTION-READY."
+    "No Observation lookback TTL; EXPIRED covers missing/illegal/future-beyond-ADR-008-skew only.",
+    "Keep AWAITING_VALIDATION. Do not issue VR-024001 from implementer.",
+    "Not PRODUCTION-READY."
   ]
 }

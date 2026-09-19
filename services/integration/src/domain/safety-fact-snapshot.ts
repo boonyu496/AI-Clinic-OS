@@ -151,9 +151,7 @@ function hasMappedCode(
 ): boolean {
   return items.some((item) =>
     item.code.some(
-      (coding) =>
-        (coding.system === SNOMED || coding.system.length > 0) &&
-        codes.has(coding.code),
+      (coding) => coding.system === SNOMED && codes.has(coding.code),
     ),
   );
 }
@@ -163,6 +161,37 @@ const CONFIRMED_OBSERVATION_STATUSES = new Set([
   "amended",
   "corrected",
 ]);
+
+const EFFECTIVE_TIME_FUTURE_SKEW_MS = 5 * 60_000;
+
+function isCurrentObservation(
+  observation: SafetyObservationDto,
+  capturedAt: Date,
+): boolean {
+  if (!observation.effectiveDateTime) {
+    return false;
+  }
+  const timestamp = Date.parse(observation.effectiveDateTime);
+  if (!Number.isFinite(timestamp)) {
+    return false;
+  }
+  return timestamp <= capturedAt.getTime() + EFFECTIVE_TIME_FUTURE_SKEW_MS;
+}
+
+function classifyMappedObservation(
+  observations: readonly SafetyObservationDto[],
+  codes: ReadonlySet<string>,
+  capturedAt: Date,
+): "CURRENT" | "EXPIRED" | "NONE" {
+  const mapped = observations.filter((item) => hasMappedCode([item], codes));
+  if (mapped.some((item) => isCurrentObservation(item, capturedAt))) {
+    return "CURRENT";
+  }
+  if (mapped.length > 0) {
+    return "EXPIRED";
+  }
+  return "NONE";
+}
 
 function confirmedObservations(
   observations: readonly SafetyObservationDto[] | null | undefined,
@@ -271,16 +300,25 @@ function assembleAllergy(allergies: readonly AllergyDto[]): {
 function assemblePregnancy(
   confirmed: readonly ConditionDto[],
   observations: readonly SafetyObservationDto[],
+  capturedAt: Date,
 ): {
   family: SafetyFactFamily;
   value: PatientSafetyContext["pregnancyLactation"];
 } {
-  const pregnant =
-    hasMappedCode(confirmed, PREGNANCY_CODES) ||
-    hasMappedCode(observations, PREGNANCY_CODES);
-  const lactating =
-    hasMappedCode(confirmed, LACTATION_CODES) ||
-    hasMappedCode(observations, LACTATION_CODES);
+  const pregnantCondition = hasMappedCode(confirmed, PREGNANCY_CODES);
+  const lactatingCondition = hasMappedCode(confirmed, LACTATION_CODES);
+  const pregnantObservation = classifyMappedObservation(
+    observations,
+    PREGNANCY_CODES,
+    capturedAt,
+  );
+  const lactatingObservation = classifyMappedObservation(
+    observations,
+    LACTATION_CODES,
+    capturedAt,
+  );
+  const pregnant = pregnantCondition || pregnantObservation === "CURRENT";
+  const lactating = lactatingCondition || lactatingObservation === "CURRENT";
   if (pregnant && lactating) {
     return {
       family: family(
@@ -311,6 +349,16 @@ function assemblePregnancy(
       value: "LACTATING",
     };
   }
+  if (pregnantObservation === "EXPIRED" || lactatingObservation === "EXPIRED") {
+    return {
+      family: family(
+        "PREGNANCY_LACTATION",
+        "EXPIRED",
+        "妊娠/哺乳 Observation 缺少可解析的有效时间，或晚于采集时间超过已批准的五分钟时钟偏差，不能视为当前事实。",
+      ),
+      value: "NOT_ESTABLISHED",
+    };
+  }
   return {
     family: family(
       "PREGNANCY_LACTATION",
@@ -325,19 +373,35 @@ function assembleOrgan(
   id: "HEPATIC" | "RENAL",
   confirmed: readonly ConditionDto[],
   observations: readonly SafetyObservationDto[],
+  capturedAt: Date,
 ): {
   family: SafetyFactFamily;
   value: PatientSafetyContext["hepaticFunction"];
 } {
   const codes =
     id === "HEPATIC" ? HEPATIC_IMPAIRED_CODES : RENAL_IMPAIRED_CODES;
-  const impaired =
-    hasMappedCode(confirmed, codes) || hasMappedCode(observations, codes);
   const organLabel = id === "HEPATIC" ? "肝功能" : "肾功能";
+  const observationState = classifyMappedObservation(
+    observations,
+    codes,
+    capturedAt,
+  );
+  const impaired =
+    hasMappedCode(confirmed, codes) || observationState === "CURRENT";
   if (impaired) {
     return {
       family: family(id, "CONFIRMED", `已确认诊断匹配${organLabel}受损。`),
       value: "IMPAIRED",
+    };
+  }
+  if (observationState === "EXPIRED") {
+    return {
+      family: family(
+        id,
+        "EXPIRED",
+        `${organLabel} Observation 缺少可解析的有效时间，或晚于采集时间超过已批准的五分钟时钟偏差，不能视为当前事实。`,
+      ),
+      value: "NOT_ESTABLISHED",
     };
   }
   return {
@@ -493,9 +557,23 @@ export function assembleSafetyFactSnapshot(
   const observations = confirmedObservations(input.observations);
   const age = assembleAge(input);
   const allergy = assembleAllergy(input.allergies);
-  const pregnancy = assemblePregnancy(confirmedConditions, observations);
-  const hepatic = assembleOrgan("HEPATIC", confirmedConditions, observations);
-  const renal = assembleOrgan("RENAL", confirmedConditions, observations);
+  const pregnancy = assemblePregnancy(
+    confirmedConditions,
+    observations,
+    captured,
+  );
+  const hepatic = assembleOrgan(
+    "HEPATIC",
+    confirmedConditions,
+    observations,
+    captured,
+  );
+  const renal = assembleOrgan(
+    "RENAL",
+    confirmedConditions,
+    observations,
+    captured,
+  );
   const redFlag = assembleRedFlag(confirmedConditions);
   const conditionFamily =
     confirmedConditions.length > 0

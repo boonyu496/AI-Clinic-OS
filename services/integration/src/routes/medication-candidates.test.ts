@@ -1202,6 +1202,144 @@ describe("medication candidate API", () => {
     expect(drafts.saveDraft).not.toHaveBeenCalled();
   });
 
+  it("does not match instruction ICD-10 from a SNOMED coding with the same code string", async () => {
+    const catalogRepo = new InMemoryKnowledgeReferenceCatalogRepository();
+    const releaseId = "99999999-2222-3333-4444-555555555555";
+    await catalogRepo.saveStagedRelease({
+      release: {
+        id: releaseId,
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        datasetId: "instruction-set",
+        sourceKind: "SYNTHETIC_TEST_ONLY",
+        title: "说明书批次",
+        publisher: "NMPA",
+        versionLabel: "2024V1",
+        licenseKind: "SYNTHETIC_TEST_ONLY",
+        sourceUrl: null,
+        sourceRevision: null,
+        contentSha256: "e".repeat(64),
+        rowCount: 1,
+        status: "ACTIVE",
+        reviewStatus: "APPROVED",
+        importedBy: "doctor-chief",
+        importedAt: "2026-09-18T00:00:00.000Z",
+        reviewedBy: "doctor-chief",
+        reviewedAt: "2026-09-18T00:00:00.000Z",
+        isPatientRecord: false,
+      },
+      audit: {
+        id: "aaaaaaaa-3333-4444-5555-666666666666",
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        eventType: "KNOWLEDGE_RELEASE_ACTIVATED",
+        releaseId,
+        actorId: "doctor-chief",
+        actorRole: "DOCTOR",
+        correlationId: "corr-inst",
+        datasetId: "instruction-set",
+        contentSha256: "e".repeat(64),
+        rowCount: 1,
+        failureCode: null,
+        recordedAt: "2026-09-18T00:00:00.000Z",
+      },
+    });
+    await catalogRepo.saveDrugInstructions({
+      releaseId,
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      instructions: [
+        {
+          id: "bbbbbbbb-4444-5555-6666-777777777777",
+          releaseId,
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          drugCode: "PARACETAMOL",
+          genericName: "对乙酰氨基酚片",
+          indications: [{ text: "发热", icd10Code: "J06.9" }],
+          contraindications: [{ text: "严重肝功能不全" }],
+          adultDosage: {
+            doseAmount: "500",
+            doseUnit: "mg",
+            route: "oral",
+            frequency: "tid",
+            minDurationDays: 3,
+            maxDurationDays: 7,
+          },
+          sourceName: "官方说明书范本",
+          versionLabel: "2024V1",
+          reviewStatus: "APPROVED",
+        },
+      ],
+    });
+    const drafts: PrescriptionDraftRepository = {
+      saveDraft: vi.fn(),
+      findDraft: vi.fn().mockResolvedValue(undefined),
+      listDrafts: vi.fn().mockResolvedValue([]),
+    };
+    const app = await appWith({
+      clinicalRecordGateway: records({
+        listConditions: vi.fn().mockResolvedValue([
+          {
+            id: "cond-snomed-only",
+            version: "1",
+            encounterId: "encounter-7",
+            clinicalStatus: "active",
+            verificationStatus: "confirmed",
+            code: [
+              {
+                system: "http://snomed.info/sct",
+                code: "J06.9",
+                display: "not an ICD-10 coding",
+              },
+            ],
+          },
+        ]),
+      }),
+      knowledgeReferenceCatalogRepository: catalogRepo,
+      prescriptionDraftRepository: drafts,
+      medicationCandidateProposer: proposerOf([
+        {
+          candidateId: "l4:para-snomed",
+          kind: "WESTERN_DRUG",
+          code: "PARACETAMOL",
+          displayName: "对乙酰氨基酚",
+          catalogItemId: CATALOG_ID,
+          evidence: [],
+        },
+      ]),
+      drugCatalogReader: drugCatalogReader({
+        ...catalogItem(),
+        clinicalCode: "PARACETAMOL",
+        name: "对乙酰氨基酚片",
+      }),
+    });
+    const generated = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(generated.statusCode).toBe(200);
+    expect(generated.json().data.candidates[0].selectable).toBe(false);
+    expect(
+      generated
+        .json()
+        .data.candidates[0].safety.findings.some(
+          (item: { code: string }) => item.code === "INDICATION_NOT_MATCHED",
+        ),
+    ).toBe(true);
+    const applied = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates/l4:para-snomed/apply",
+      headers: {
+        ...headers,
+        "idempotency-key": "l4-apply-snomed-icd-collision",
+      },
+    });
+    expect(applied.statusCode).toBe(409);
+    expect(drafts.saveDraft).not.toHaveBeenCalled();
+  });
+
   it("rejects apply of adultDosage to a pediatric patient", async () => {
     const catalogRepo = new InMemoryKnowledgeReferenceCatalogRepository();
     const releaseId = "77777777-2222-3333-4444-555555555555";
@@ -1567,6 +1705,17 @@ describe("medication candidate API", () => {
             version: "1",
             status: "final",
             code: [{ system: "http://snomed.info/sct", code: "235856003" }],
+            effectiveDateTime: "2026-09-13T10:00:00.000Z",
+          },
+        ]),
+        listMedicationRequests: vi.fn().mockResolvedValue([
+          {
+            id: "mr-warf",
+            version: "1",
+            status: "active",
+            intent: "order",
+            drugCode: "WARFARIN",
+            drugDisplayName: "华法林",
           },
         ]),
       }),

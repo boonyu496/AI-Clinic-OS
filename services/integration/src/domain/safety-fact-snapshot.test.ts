@@ -64,6 +64,7 @@ function observation(
     version: "1",
     status: "final",
     code: [{ system: "http://snomed.info/sct", code: "235856003" }],
+    effectiveDateTime: "2026-09-13T10:00:00.000Z",
     ...overrides,
   };
 }
@@ -494,6 +495,7 @@ describe("applySafetyFactSnapshot", () => {
         observation({
           id: "obs-lact",
           code: [{ system: "http://snomed.info/sct", code: "69840006" }],
+          effectiveDateTime: "2026-09-13T10:00:00.000Z",
         }),
       ],
     });
@@ -501,5 +503,47 @@ describe("applySafetyFactSnapshot", () => {
       result.families.find((item) => item.id === "PREGNANCY_LACTATION")?.status,
     ).toBe("CONFLICT");
     expect(result.patientContext.pregnancyLactation).toBe("NOT_ESTABLISHED");
+  });
+
+  it("does not establish hepatic impairment from a LOINC coding that reuses a SNOMED code", () => {
+    const result = snapshot({
+      observations: [
+        observation({
+          code: [{ system: "http://loinc.org", code: "235856003" }],
+        }),
+      ],
+    });
+    expect(result.patientContext.hepaticFunction).toBe("NOT_ESTABLISHED");
+    expect(result.families.find((item) => item.id === "HEPATIC")?.status).toBe(
+      "NOT_ESTABLISHED",
+    );
+  });
+
+  it("marks hepatic EXPIRED when a mapped Observation has no effective time", () => {
+    const result = snapshot({
+      observations: [
+        observation({
+          effectiveDateTime: undefined,
+        }),
+      ],
+    });
+    expect(result.patientContext.hepaticFunction).toBe("NOT_ESTABLISHED");
+    expect(result.families.find((item) => item.id === "HEPATIC")?.status).toBe(
+      "EXPIRED",
+    );
+  });
+
+  it("marks hepatic EXPIRED when Observation time is later than the ADR-008 five-minute clock skew", () => {
+    const result = snapshot({
+      observations: [
+        observation({
+          effectiveDateTime: "2026-09-14T00:06:00.000Z",
+        }),
+      ],
+    });
+    expect(result.patientContext.hepaticFunction).toBe("NOT_ESTABLISHED");
+    expect(result.families.find((item) => item.id === "HEPATIC")?.status).toBe(
+      "EXPIRED",
+    );
   });
 });

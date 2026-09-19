@@ -5733,4 +5733,23 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   2. 移交 `antigravity@host` 对隔离 HEAD exact SHA 出具 VR-024001；未经另授不 merge/push/deploy。不要 `/loop` 连到 R1。
 - 建议技能：独立复核七步法、`INDEPENDENT-REVIEW-PROTOCOL.md`。
 
+## 2026-09-19 11:57 GMT+8 — cursor@host — ACI-0240 按 53e262f REQUEST_CHANGES 最小返修（仍 AWAITING_VALIDATION）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-19 11:57 GMT+8；**AWAITING_VALIDATION**。隔离 `C:/Temp/clinic-aci0240-s1` 分支 `candidate/aci-0240-s1`。父提交 `53e262fcc3aae1cf4a5e3fc36001c106c4f333ae`。新 exact SHA 待盖章。证据上限 **`TESTED`**。未合入、未 push、未部署。不得签发 VR-024001。
+- 任务目标：修复 codex@vm 阻断项 P1-1～P1-5 及 AgentOutput/Prettier 治理缺口。
+- 完成结果：
+  1. 在用药只进入 `currentMedicationCodes`，不再当作本次处方行做剂量/途径/频次/疗程必填。
+  2. 适应证匹配只接受已批准 ICD-10 体系（FHIR ICD-10 与 NHC clinical）；SNOMED 同码不命中。
+  3. Observation 安全映射要求 `http://snomed.info/sct`；LOINC 同码不升格。
+  4. 映射 Observation 缺时间、非法时间或超出 ADR-008 五分钟未来偏差 → 族状态 `EXPIRED`；未发明临床回顾窗口。
+  5. `listSafetyObservations` 在 `_count=100` 截断时 `CLINICAL_RECORD_PAGE_OVERFLOW` fail closed。
+  6. AgentOutput 补列 `AI-HANDOFF.md`；`HANDOFF-INDEX.md` 已 Prettier。
+- 变更文件：见 agent-output `changed_paths`。复核报告副本 `.agents/work-items/validation-reports/ACI-0240-independent-review-53e262f-codex-vm.md`。
+- 实际检查：applicability+snapshot+candidates 路由+gateway 123 PASS；Doctor Web 16 PASS；tsc PASS；ESLint 0 error。
+- 数据归属/权限/审计/临床安全影响：仍只读租户范围 FHIR。不自动签方。第 13.4 节仍冻结。
+- 阻塞或剩余风险：真实 Medplum/浏览器 E2E `NOT_TESTED`；R1 `BLOCKED`。
+- 下一步明确动作：盖章新 SHA 后释放在岗锁；`antigravity@host` 对新 exact SHA 重核。未经另授不 merge/push/deploy。
+- 建议技能：独立复核七步法。
+
 

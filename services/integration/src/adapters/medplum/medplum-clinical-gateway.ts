@@ -2935,6 +2935,14 @@ export class MedplumClinicalGateway
         _count: 100,
       }),
     );
+    if (observations.length >= 100) {
+      throw new AppError(
+        502,
+        "CLINICAL_RECORD_PAGE_OVERFLOW",
+        "安全相关 Observation 达到单页查询上限，无法确保完整性，已触发安全中断。",
+        false,
+      );
+    }
     return observations
       .filter(
         (item) =>

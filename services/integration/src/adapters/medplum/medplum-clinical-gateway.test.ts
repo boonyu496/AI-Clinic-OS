@@ -2245,6 +2245,39 @@ describe("Medplum clinical gateway", () => {
     });
   });
 
+  it("fails closed with CLINICAL_RECORD_PAGE_OVERFLOW when safety observations hit the 100-page limit", async () => {
+    const transport = new FakeTransport();
+    transport.observations = Array.from({ length: 100 }, (_, i) => ({
+      resourceType: "Observation" as const,
+      id: `obs-${i}`,
+      status: "final" as const,
+      subject: { reference: "Patient/patient-1" },
+      meta: {
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-a:clinic-a",
+          },
+        ],
+      },
+      code: {
+        coding: [
+          {
+            system: "http://snomed.info/sct",
+            code: "235856003",
+          },
+        ],
+      },
+    }));
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    await expect(
+      gateway.listSafetyObservations(context, "patient-1"),
+    ).rejects.toMatchObject({
+      code: "CLINICAL_RECORD_PAGE_OVERFLOW",
+      statusCode: 502,
+    });
+  });
+
   it("creates a FHIR Condition bound to the encounter", async () => {
     const transport = new FakeTransport();
     const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
