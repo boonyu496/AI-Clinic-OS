@@ -6,7 +6,7 @@
   "candidate_summary": "ACI-0246 P1 FAIL repair: freeze ACI-0238-0245/K1/31-plan source evidence in-tree, cite VR-023802 not FAIL VR-023801, real SHA-256 refs, changed_paths match 8c277d9..HEAD, unified AWAITING_VALIDATION. Overall still SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD. Not PRODUCTION-READY. Implementer must not self-issue VR-024601 or name a reviewer.",
   "base_sha": "8c277d96905130ceb3c7cf582c8d1955f01dcf22",
   "failed_review_sha": "4b25b597e33f9d66f0af37607f3b93eeefd893f1",
-  "code_sha": "PENDING_FREEZE",
+  "code_sha": "e0d978219cb0c075ac9ca84d04161ba00652b195",
   "review_scope_note": "Independent review MUST use isolated tree C:/Temp/clinic-aci0246-p1 HEAD after freeze. Reviewer MUST be a non-cursor@host principal. Run node .agents/work-items/evidence/check-aci0246-p1-sources.mjs on a clean checkout of that SHA without the shared dirty tree.",
   "changed_paths": [
     ".agents/work-items/ACI-0238.json",
@@ -69,5 +69,5 @@
     "npm run validate:agent-governance",
     "npm run scan:sensitive-logs"
   ],
-  "integrity_sha256": "c8ba0feacb59b3eddb4ae8f1a1f13c84e7630f0007b1119a849a74379564e465"
+  "integrity_sha256": "d1895857f83f368ab297e616f53118bbc7572e44d4fc537ec4e5d103405dec90"
 }
