@@ -5,6 +5,7 @@ import {
   TCM_FORMULA_COMPOSITION_UNEXPANDED,
   TCM_PROCESSING_NOT_ESTABLISHED,
 } from "./tcm-formula-expansion.js";
+import { tcmProcessingCatalogVersion } from "./tcm-processing.js";
 
 describe("expandTcmCandidateForSafety", () => {
   it("abstains when a formula has only a name and cannot expand composition", () => {
@@ -31,6 +32,7 @@ describe("expandTcmCandidateForSafety", () => {
           herbCode: "gancao",
           herbName: "甘草",
           processing: "RAW",
+          processingSourceVersion: tcmProcessingCatalogVersion,
         },
       ],
     });
@@ -38,6 +40,52 @@ describe("expandTcmCandidateForSafety", () => {
     if (result.ok) return;
     expect(result.code).toBe(TCM_AMOUNT_NOT_ESTABLISHED);
     expect(JSON.stringify(result)).not.toContain('"9"');
+  });
+
+  it.each([
+    "",
+    "   ",
+    "abc",
+    "0",
+    "-1",
+    "1e3",
+    "NaN",
+    "Infinity",
+    "9999999999999",
+  ])("abstains unstructured amountG %j instead of throwing", (amountG) => {
+    const result = expandTcmCandidateForSafety({
+      kind: "TCM_FORMULA",
+      candidateId: "l4:formula:cold",
+      code: "CLINIC-COLD",
+      displayName: "感冒方",
+      formulaComposition: [
+        {
+          herbCode: "gancao",
+          herbName: "甘草",
+          amountG,
+          processing: "RAW",
+          processingSourceVersion: tcmProcessingCatalogVersion,
+        },
+      ],
+    });
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.code).toBe(TCM_AMOUNT_NOT_ESTABLISHED);
+  });
+
+  it("accepts a canonical positive decimal amount", () => {
+    const result = expandTcmCandidateForSafety({
+      kind: "TCM_HERB",
+      candidateId: "l4:herb:gancao",
+      code: "gancao",
+      displayName: "甘草",
+      herbAmountG: "6.50",
+      herbProcessing: "RAW",
+      herbProcessingSourceVersion: tcmProcessingCatalogVersion,
+    });
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.herbs[0]?.amountG).toBe("6.5");
   });
 
   it("abstains when processing evidence is not established", () => {
@@ -59,6 +107,21 @@ describe("expandTcmCandidateForSafety", () => {
     expect(result.code).toBe(TCM_PROCESSING_NOT_ESTABLISHED);
   });
 
+  it("abstains unknown processing text instead of treating it as established", () => {
+    const result = expandTcmCandidateForSafety({
+      kind: "TCM_HERB",
+      candidateId: "l4:herb:gancao",
+      code: "gancao",
+      displayName: "甘草",
+      herbAmountG: "6",
+      herbProcessing: "任意文本",
+      herbProcessingSourceVersion: tcmProcessingCatalogVersion,
+    });
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.code).toBe(TCM_PROCESSING_NOT_ESTABLISHED);
+  });
+
   it("expands a complete formula into herb lines without defaulting doses", () => {
     const result = expandTcmCandidateForSafety({
       kind: "TCM_FORMULA",
@@ -72,6 +135,7 @@ describe("expandTcmCandidateForSafety", () => {
           role: "JUN",
           amountG: "6",
           processing: "RAW",
+          processingSourceVersion: tcmProcessingCatalogVersion,
         },
         {
           herbCode: "gansui",
@@ -79,6 +143,7 @@ describe("expandTcmCandidateForSafety", () => {
           role: "ZUO",
           amountG: "1.5",
           processing: "PREPARED",
+          processingSourceVersion: tcmProcessingCatalogVersion,
         },
       ],
     });
@@ -90,12 +155,16 @@ describe("expandTcmCandidateForSafety", () => {
         herbCode: "gancao",
         herbName: "甘草",
         amountG: "6",
+        processingCode: "RAW",
+        processingSourceVersion: tcmProcessingCatalogVersion,
       },
       {
         lineId: "l4:formula:incompat:gansui",
         herbCode: "gansui",
         herbName: "甘遂",
         amountG: "1.5",
+        processingCode: "PREPARED",
+        processingSourceVersion: tcmProcessingCatalogVersion,
       },
     ]);
   });
@@ -116,6 +185,7 @@ describe("expandTcmCandidateForSafety", () => {
       displayName: "甘草",
       herbAmountG: "6",
       herbProcessing: "RAW",
+      herbProcessingSourceVersion: tcmProcessingCatalogVersion,
     });
     expect(result.ok).toBe(true);
     if (!result.ok) return;
@@ -125,6 +195,8 @@ describe("expandTcmCandidateForSafety", () => {
         herbCode: "gancao",
         herbName: "甘草",
         amountG: "6",
+        processingCode: "RAW",
+        processingSourceVersion: tcmProcessingCatalogVersion,
       },
     ]);
   });

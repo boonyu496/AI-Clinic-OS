@@ -15,6 +15,7 @@ import {
   type ProposedMedicationCandidate,
 } from "./medication-candidates.js";
 import { assembleSafetyFactSnapshot } from "./safety-fact-snapshot.js";
+import { tcmProcessingCatalogVersion } from "./tcm-processing.js";
 
 const westernPack = createClinicP0CoreRulePack();
 const tcmPack = createClinicP0TcmCoreRulePack();
@@ -202,6 +203,7 @@ describe("medication candidate domain", () => {
           displayName: "甘草",
           herbAmountG: "6",
           herbProcessing: "RAW",
+          herbProcessingSourceVersion: tcmProcessingCatalogVersion,
           evidence: [
             evidence({
               identityKind: "herb",
@@ -345,12 +347,14 @@ describe("medication candidate domain", () => {
               herbName: "甘草",
               amountG: "6",
               processing: "RAW",
+              processingSourceVersion: tcmProcessingCatalogVersion,
             },
             {
               herbCode: "gansui",
               herbName: "甘遂",
               amountG: "1.5",
               processing: "PREPARED",
+              processingSourceVersion: tcmProcessingCatalogVersion,
             },
           ],
           evidence: [
@@ -407,12 +411,14 @@ describe("medication candidate domain", () => {
               herbName: "官桂",
               amountG: "3",
               processing: "RAW",
+              processingSourceVersion: tcmProcessingCatalogVersion,
             },
             {
               herbCode: "rougui",
               herbName: "肉桂",
               amountG: "3",
               processing: "RAW",
+              processingSourceVersion: tcmProcessingCatalogVersion,
             },
           ],
         }),

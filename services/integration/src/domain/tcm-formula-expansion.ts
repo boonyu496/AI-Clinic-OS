@@ -1,3 +1,8 @@
+import { parsePositiveDecimalAmount } from "./drug-dose.js";
+import {
+  parseTcmProcessingCode,
+  type TcmProcessingCode,
+} from "./tcm-processing.js";
 import type { TcmPrescriptionHerbLine } from "./tcm-prescription-safety.js";
 
 export const TCM_FORMULA_COMPOSITION_UNEXPANDED =
@@ -5,11 +10,20 @@ export const TCM_FORMULA_COMPOSITION_UNEXPANDED =
 export const TCM_AMOUNT_NOT_ESTABLISHED = "TCM_AMOUNT_NOT_ESTABLISHED" as const;
 export const TCM_PROCESSING_NOT_ESTABLISHED =
   "TCM_PROCESSING_NOT_ESTABLISHED" as const;
+export const TCM_FORMULA_RELEASE_NOT_CURRENT =
+  "TCM_FORMULA_RELEASE_NOT_CURRENT" as const;
+export const TCM_FORMULA_VERSION_MISMATCH =
+  "TCM_FORMULA_VERSION_MISMATCH" as const;
+export const TCM_FORMULA_AMBIGUOUS_IDENTITY =
+  "TCM_FORMULA_AMBIGUOUS_IDENTITY" as const;
 
 export type TcmFormulaExpansionFailureCode =
   | typeof TCM_FORMULA_COMPOSITION_UNEXPANDED
   | typeof TCM_AMOUNT_NOT_ESTABLISHED
-  | typeof TCM_PROCESSING_NOT_ESTABLISHED;
+  | typeof TCM_PROCESSING_NOT_ESTABLISHED
+  | typeof TCM_FORMULA_RELEASE_NOT_CURRENT
+  | typeof TCM_FORMULA_VERSION_MISMATCH
+  | typeof TCM_FORMULA_AMBIGUOUS_IDENTITY;
 
 export interface TcmFormulaCompositionLine {
   herbCode: string;
@@ -17,6 +31,7 @@ export interface TcmFormulaCompositionLine {
   role?: "JUN" | "CHEN" | "ZUO" | "SHI";
   amountG?: string;
   processing?: string;
+  processingSourceVersion?: string;
 }
 
 export interface TcmCandidateExpansionInput {
@@ -26,6 +41,7 @@ export interface TcmCandidateExpansionInput {
   displayName: string;
   herbAmountG?: string;
   herbProcessing?: string;
+  herbProcessingSourceVersion?: string;
   formulaComposition?: readonly TcmFormulaCompositionLine[];
 }
 
@@ -33,27 +49,21 @@ export type TcmCandidateExpansionResult =
   | { ok: true; herbs: TcmPrescriptionHerbLine[] }
   | { ok: false; code: TcmFormulaExpansionFailureCode };
 
-function processingEstablished(value: string | undefined): boolean {
-  return typeof value === "string" && value.trim().length > 0;
-}
-
-function amountEstablished(value: string | undefined): boolean {
-  return typeof value === "string" && value.trim().length > 0;
-}
-
 function expandHerbLine(input: {
   lineId: string;
   herbCode: string;
   herbName: string;
   amountG?: string;
   processing?: string;
+  processingSourceVersion?: string;
 }): TcmCandidateExpansionResult {
-  const amountG = input.amountG?.trim();
-  const processing = input.processing?.trim();
-  if (!amountEstablished(amountG)) {
+  const amountG = parsePositiveDecimalAmount(input.amountG);
+  if (!amountG) {
     return { ok: false, code: TCM_AMOUNT_NOT_ESTABLISHED };
   }
-  if (!processingEstablished(processing)) {
+  const processingCode = parseTcmProcessingCode(input.processing);
+  const processingSourceVersion = input.processingSourceVersion?.trim();
+  if (!processingCode || !processingSourceVersion) {
     return { ok: false, code: TCM_PROCESSING_NOT_ESTABLISHED };
   }
   return {
@@ -64,6 +74,8 @@ function expandHerbLine(input: {
         herbCode: input.herbCode,
         herbName: input.herbName,
         amountG,
+        processingCode,
+        processingSourceVersion,
       },
     ],
   };
@@ -80,6 +92,11 @@ export function expandTcmCandidateForSafety(
       ...(candidate.herbAmountG ? { amountG: candidate.herbAmountG } : {}),
       ...(candidate.herbProcessing
         ? { processing: candidate.herbProcessing }
+        : {}),
+      ...(candidate.herbProcessingSourceVersion
+        ? {
+            processingSourceVersion: candidate.herbProcessingSourceVersion,
+          }
         : {}),
     });
   }
@@ -101,6 +118,9 @@ export function expandTcmCandidateForSafety(
       herbName: part.herbName,
       ...(part.amountG ? { amountG: part.amountG } : {}),
       ...(part.processing ? { processing: part.processing } : {}),
+      ...(part.processingSourceVersion
+        ? { processingSourceVersion: part.processingSourceVersion }
+        : {}),
     });
     if (!expanded.ok) {
       return expanded;
@@ -109,3 +129,5 @@ export function expandTcmCandidateForSafety(
   }
   return { ok: true, herbs };
 }
+
+export type { TcmProcessingCode };

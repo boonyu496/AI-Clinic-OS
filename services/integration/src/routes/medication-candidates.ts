@@ -53,6 +53,9 @@ import {
 } from "../domain/safety-fact-snapshot.js";
 import { searchClinicPublishedKnowledge } from "../domain/knowledge-retrieval-entry.js";
 import type { KnowledgeEvidencePackItem } from "../domain/knowledge-retrieval.js";
+import { listApprovedClinicHerbIdentities } from "../domain/knowledge-clinic-formula-entry.js";
+import { bindPublishedTcmFormulaComposition } from "../domain/tcm-formula-catalog-bind.js";
+import { tcmProcessingCatalogVersion } from "../domain/tcm-processing.js";
 import { AppError } from "../errors.js";
 import type { AuthorizationService } from "../ports/authorization-service.js";
 import type { ClinicProfileReadPort } from "../ports/clinic-profile-read-port.js";
@@ -367,6 +370,58 @@ export function registerMedicationCandidateRoutes(
           });
           const enrichedProposed = await Promise.all(
             proposed.map(async (cand) => {
+              if (
+                cand.kind === "TCM_FORMULA" &&
+                options.knowledgeReferenceCatalogRepository
+              ) {
+                const formulaEvidence = cand.evidence.find(
+                  (item) =>
+                    item.identityKind === "formula" && item.code === cand.code,
+                );
+                if (!formulaEvidence) {
+                  return {
+                    ...cand,
+                    tcmCatalogBindFailure:
+                      "TCM_FORMULA_COMPOSITION_UNEXPANDED" as const,
+                  };
+                }
+                const [release, formulas, herbIdentities] = await Promise.all([
+                  options.knowledgeReferenceCatalogRepository.getRelease({
+                    tenantId: context.tenantId,
+                    clinicId: context.clinicId,
+                    releaseId: formulaEvidence.releaseId,
+                  }),
+                  options.knowledgeReferenceCatalogRepository.listFormulas({
+                    tenantId: context.tenantId,
+                    clinicId: context.clinicId,
+                    releaseId: formulaEvidence.releaseId,
+                  }),
+                  listApprovedClinicHerbIdentities({
+                    tenantId: context.tenantId,
+                    clinicId: context.clinicId,
+                    repository: options.knowledgeReferenceCatalogRepository,
+                  }),
+                ]);
+                const bound = bindPublishedTcmFormulaComposition({
+                  kind: cand.kind,
+                  code: cand.code,
+                  evidence: cand.evidence,
+                  release,
+                  formulas,
+                  herbIdentities,
+                  processingCatalogVersion: tcmProcessingCatalogVersion,
+                });
+                if (!bound.ok) {
+                  return {
+                    ...cand,
+                    tcmCatalogBindFailure: bound.code,
+                  };
+                }
+                return {
+                  ...cand,
+                  formulaComposition: bound.formulaComposition,
+                };
+              }
               if (
                 cand.kind === "WESTERN_DRUG" &&
                 options.knowledgeReferenceCatalogRepository

@@ -29,6 +29,7 @@ import {
 import {
   expandTcmCandidateForSafety,
   type TcmFormulaCompositionLine,
+  type TcmFormulaExpansionFailureCode,
 } from "./tcm-formula-expansion.js";
 
 export const l4MedicationCandidateMax = 4;
@@ -73,7 +74,9 @@ export interface ProposedMedicationCandidate {
   indications?: readonly DrugIndication[];
   herbAmountG?: string;
   herbProcessing?: string;
+  herbProcessingSourceVersion?: string;
   formulaComposition?: readonly TcmFormulaCompositionLine[];
+  tcmCatalogBindFailure?: TcmFormulaExpansionFailureCode;
 }
 
 export interface MedicationCandidateSafetySummary {
@@ -321,7 +324,7 @@ function tcmExpansionSafetyItem(input: {
         },
       ],
     },
-    selectable: outcome.selectable,
+    selectable: false,
     draftOnly: true,
     formalState: "blocked",
     isL4: true,
@@ -469,7 +472,9 @@ export function evaluateProposedMedicationCandidate(input: {
     });
   }
 
-  const expansion = expandTcmCandidateForSafety(input.candidate);
+  const expansion = input.candidate.tcmCatalogBindFailure
+    ? { ok: false as const, code: input.candidate.tcmCatalogBindFailure }
+    : expandTcmCandidateForSafety(input.candidate);
   if (!expansion.ok) {
     return tcmExpansionSafetyItem({
       candidate: input.candidate,
@@ -546,6 +551,17 @@ export function assembleMedicationCandidateResult(input: {
       candidateId: item.candidateId,
       kind: item.kind,
       code: item.code,
+      ...(item.herbAmountG ? { herbAmountG: item.herbAmountG } : {}),
+      ...(item.herbProcessing ? { herbProcessing: item.herbProcessing } : {}),
+      ...(item.herbProcessingSourceVersion
+        ? { herbProcessingSourceVersion: item.herbProcessingSourceVersion }
+        : {}),
+      ...(item.formulaComposition
+        ? { formulaComposition: item.formulaComposition }
+        : {}),
+      ...(item.tcmCatalogBindFailure
+        ? { tcmCatalogBindFailure: item.tcmCatalogBindFailure }
+        : {}),
     })),
     westernPackHash: input.westernPack.contentHash,
     tcmPackHash: input.tcmPack.contentHash,

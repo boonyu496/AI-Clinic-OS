@@ -106,6 +106,51 @@ describe("stageClinicAuthoredFormula", () => {
     });
   });
 
+  it("rejects non-positive or non-decimal amountG instead of inventing 9g", () => {
+    for (const amountG of ["abc", "0", "-1", "1e3"]) {
+      const result = stageClinicAuthoredFormula(
+        command({
+          composition: [
+            {
+              herbCode: "HERB-001",
+              role: "JUN",
+              sourceReleaseId: HERB_RELEASE_ID,
+              sourceRowId: HERB_ROW_ID,
+              sourceVersionLabel: "wp22-v1",
+              amountG,
+              processing: "RAW",
+            },
+          ],
+        }),
+      );
+      expect(result.ok).toBe(false);
+      if (result.ok) return;
+      expect(result.code).toBe("KNOWLEDGE_ROW_INVALID");
+      expect(JSON.stringify(result)).not.toContain('"9"');
+    }
+  });
+
+  it("rejects unknown processing identities", () => {
+    const result = stageClinicAuthoredFormula(
+      command({
+        composition: [
+          {
+            herbCode: "HERB-001",
+            role: "JUN",
+            sourceReleaseId: HERB_RELEASE_ID,
+            sourceRowId: HERB_ROW_ID,
+            sourceVersionLabel: "wp22-v1",
+            amountG: "6",
+            processing: "任意文本" as never,
+          },
+        ],
+      }),
+    );
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.code).toBe("KNOWLEDGE_ROW_INVALID");
+  });
+
   it("rejects unconfigured and western clinics", () => {
     const unconfigured = stageClinicAuthoredFormula(
       command({ clinicConfigured: false, medicineType: null }),

@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { hashCanonicalJson } from "../../domain/canonical-json-hash.js";
+import { tcmProcessingCatalogVersion } from "../../domain/tcm-processing.js";
 import {
   parseValidatedTcmSafetyRulePack,
   tcmSafetyCheckKinds,
@@ -22,7 +23,7 @@ import {
 export const clinicP0TcmCoreRulePackId = "clinic.p0.tcm-core";
 export const clinicP0TcmCoreRulePackVersion = "1";
 export const clinicP0TcmCoreV1ContentHash =
-  "1f65c96a768a6a46b6e32c7fd1ba5393b977e895cf74829f0cce450b6c2fd57c";
+  "e0ba6e2378da989c59f77a52dc125f993075683d1b10d20a864e6e19d864dfa3";
 
 function covered(): TcmSafetyRulePack["coverage"] {
   return Object.fromEntries(
@@ -298,8 +299,14 @@ export function createClinicP0TcmCoreRulePack(): TcmSafetyRulePack {
       TCM_PREGNANCY_FORBIDDEN: pregnancyListed
         ? ("RULE" as const)
         : ("UNWRITTEN" as const),
+      TCM_PROCESSING: "RULE" as const,
     };
   });
+
+  const processingRules = coreHerbCodes.map((herbCode) => ({
+    herbCode,
+    allowedCodes: ["RAW", "PREPARED"] as Array<"RAW" | "PREPARED">,
+  }));
 
   return withTcmContentHash({
     rulePackId: clinicP0TcmCoreRulePackId,
@@ -315,6 +322,8 @@ export function createClinicP0TcmCoreRulePack(): TcmSafetyRulePack {
     pregnancyForbiddenHerbs,
     toxicHerbs,
     herbDoseRanges,
+    processingCatalogVersion: tcmProcessingCatalogVersion,
+    processingRules,
   });
 }
 

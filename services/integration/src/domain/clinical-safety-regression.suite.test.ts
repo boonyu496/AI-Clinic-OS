@@ -28,6 +28,7 @@ import {
 } from "./prescription-safety.js";
 import { createClinicP0TcmCoreRulePack } from "../adapters/safety/clinic-p0-tcm-core-rule-pack.js";
 import { evaluateTcmPrescriptionSafety } from "./tcm-prescription-safety.js";
+import { tcmProcessingCatalogVersion } from "./tcm-processing.js";
 
 const pack = createSyntheticTestRulePack();
 
@@ -481,6 +482,19 @@ describe("fixed clinical-safety regression suite", () => {
 
 describe("fixed TCM clinical-safety regression", () => {
   const tcmPack = createClinicP0TcmCoreRulePack();
+  const tcmHerb = (
+    lineId: string,
+    herbCode: string,
+    herbName: string,
+    amountG: string,
+  ) => ({
+    lineId,
+    herbCode,
+    herbName,
+    amountG,
+    processingCode: "RAW" as const,
+    processingSourceVersion: tcmProcessingCatalogVersion,
+  });
 
   it("blocks 十八反/十九畏/妊娠禁忌/毒性超量 and does not treat unknown pregnancy as a pass", () => {
     const eighteen = evaluateTcmPrescriptionSafety(
@@ -489,8 +503,8 @@ describe("fixed TCM clinical-safety regression", () => {
         actorQualification: "PHYSICIAN",
         pregnancyLactation: "NOT_PREGNANT_OR_LACTATING",
         herbs: [
-          { lineId: "a", herbCode: "gancao", herbName: "甘草", amountG: "6" },
-          { lineId: "b", herbCode: "gansui", herbName: "甘遂", amountG: "1" },
+          tcmHerb("a", "gancao", "甘草", "6"),
+          tcmHerb("b", "gansui", "甘遂", "1"),
         ],
       },
       tcmPack,
@@ -503,13 +517,8 @@ describe("fixed TCM clinical-safety regression", () => {
         actorQualification: "PHYSICIAN",
         pregnancyLactation: "NOT_PREGNANT_OR_LACTATING",
         herbs: [
-          { lineId: "a", herbCode: "renshen", herbName: "人参", amountG: "9" },
-          {
-            lineId: "b",
-            herbCode: "wulingzhi",
-            herbName: "五灵脂",
-            amountG: "9",
-          },
+          tcmHerb("a", "renshen", "人参", "9"),
+          tcmHerb("b", "wulingzhi", "五灵脂", "9"),
         ],
       },
       tcmPack,
@@ -521,9 +530,7 @@ describe("fixed TCM clinical-safety regression", () => {
         patientId: "11111111-1111-4111-8111-111111111111",
         actorQualification: "PHYSICIAN",
         pregnancyLactation: "PREGNANT",
-        herbs: [
-          { lineId: "a", herbCode: "chuanwu", herbName: "川乌", amountG: "3" },
-        ],
+        herbs: [tcmHerb("a", "chuanwu", "川乌", "3")],
       },
       tcmPack,
     );
@@ -534,14 +541,7 @@ describe("fixed TCM clinical-safety regression", () => {
         patientId: "11111111-1111-4111-8111-111111111111",
         actorQualification: "PHYSICIAN",
         pregnancyLactation: "NOT_PREGNANT_OR_LACTATING",
-        herbs: [
-          {
-            lineId: "a",
-            herbCode: "maqianzi",
-            herbName: "马钱子",
-            amountG: "2",
-          },
-        ],
+        herbs: [tcmHerb("a", "maqianzi", "马钱子", "2")],
       },
       tcmPack,
     );
@@ -552,9 +552,7 @@ describe("fixed TCM clinical-safety regression", () => {
         patientId: "11111111-1111-4111-8111-111111111111",
         actorQualification: "PHYSICIAN",
         pregnancyLactation: "NOT_ESTABLISHED",
-        herbs: [
-          { lineId: "a", herbCode: "gancao", herbName: "甘草", amountG: "6" },
-        ],
+        herbs: [tcmHerb("a", "gancao", "甘草", "6")],
       },
       tcmPack,
     );

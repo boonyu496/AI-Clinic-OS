@@ -52,6 +52,15 @@ export const decimalAmountSchema = z
   .transform(canonicalizeDecimalAmount)
   .refine((value) => Number(value) > 0, "剂量强度必须大于 0。");
 
+export function parsePositiveDecimalAmount(value: unknown): string | null {
+  try {
+    const parsed = decimalAmountSchema.safeParse(value);
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
+}
+
 export const drugDoseProfileSchema = z.object({
   strengthAmount: decimalAmountSchema,
   strengthUnit: z.enum(clinicalStrengthUnits),

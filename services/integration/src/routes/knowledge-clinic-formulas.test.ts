@@ -294,6 +294,37 @@ describe("clinic authored formula routes", () => {
     );
   });
 
+  it("rejects non-decimal amountG at the author API without inventing 9g", async () => {
+    const catalog = new InMemoryKnowledgeReferenceCatalogRepository();
+    const profiles = new InMemoryClinicMedicalProfileRepository();
+    await seedApprovedHerb(catalog);
+    await seedMedicineType(profiles, "TCM");
+    const app = buildApp({
+      principalResolver: principal("DOCTOR"),
+      knowledgeReferenceCatalogRepository: catalog,
+      clinicMedicalProfileRepository: profiles,
+    });
+    apps.push(app);
+    const created = await app.inject({
+      method: "POST",
+      url: "/v1/knowledge/clinic-formulas",
+      headers: formulaHeaders,
+      payload: {
+        ...formulaPayload,
+        composition: [
+          {
+            ...formulaPayload.composition[0],
+            amountG: "abc",
+            processing: "RAW",
+          },
+        ],
+      },
+    });
+    expect(created.statusCode).toBe(400);
+    expect(created.json().error.code).not.toBe("KNOWLEDGE_UNAVAILABLE");
+    expect(JSON.stringify(created.json())).not.toContain('"9"');
+  });
+
   it("rejects nurses, missing herbs, and audit persist failure", async () => {
     const catalog = new InMemoryKnowledgeReferenceCatalogRepository();
     const profiles = new InMemoryClinicMedicalProfileRepository();

@@ -2,7 +2,7 @@
   "rulePackId": "clinic.p0.tcm-core",
   "rulePackVersion": "1",
   "license": "FIRST_PARTY_CLINIC_AUTHORED",
-  "contentHash": "1f65c96a768a6a46b6e32c7fd1ba5393b977e895cf74829f0cce450b6c2fd57c",
+  "contentHash": "e0ba6e2378da989c59f77a52dc125f993075683d1b10d20a864e6e19d864dfa3",
   "coverage": {
     "TCM_CATALOG": "COVERED",
     "TCM_EIGHTEEN_INCOMPATIBLES": "COVERED",
@@ -11,6 +11,7 @@
     "TCM_TOXIC_HERB": "COVERED",
     "TCM_DOSE_RANGE": "COVERED",
     "TCM_DUPLICATE_HERB": "COVERED",
+    "TCM_PROCESSING": "COVERED",
     "TCM_PROFESSIONAL_AUTHORITY": "COVERED"
   },
   "coreHerbCodes": [
@@ -201,355 +202,414 @@
       "herbCode": "badou",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "RULE"
+      "TCM_PREGNANCY_FORBIDDEN": "RULE",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "baiji",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "bailian",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "baishao",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "banmao",
       "TCM_DOSE_RANGE": "RULE",
       "TCM_TOXIC_HERB": "RULE",
-      "TCM_PREGNANCY_FORBIDDEN": "RULE"
+      "TCM_PREGNANCY_FORBIDDEN": "RULE",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "banxia",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "RULE"
+      "TCM_PREGNANCY_FORBIDDEN": "RULE",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "beimu",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "beishashen",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "caowu",
       "TCM_DOSE_RANGE": "RULE",
       "TCM_TOXIC_HERB": "RULE",
-      "TCM_PREGNANCY_FORBIDDEN": "RULE"
+      "TCM_PREGNANCY_FORBIDDEN": "RULE",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "chansu",
       "TCM_DOSE_RANGE": "RULE",
       "TCM_TOXIC_HERB": "RULE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "chishao",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "chishizhi",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "chuanbeimu",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "chuanwu",
       "TCM_DOSE_RANGE": "RULE",
       "TCM_TOXIC_HERB": "RULE",
-      "TCM_PREGNANCY_FORBIDDEN": "RULE"
+      "TCM_PREGNANCY_FORBIDDEN": "RULE",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "dahuang",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "RULE"
+      "TCM_PREGNANCY_FORBIDDEN": "RULE",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "daji",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "danshen",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "dingxiang",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "ezhu",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "RULE"
+      "TCM_PREGNANCY_FORBIDDEN": "RULE",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "fuzi",
       "TCM_DOSE_RANGE": "RULE",
       "TCM_TOXIC_HERB": "RULE",
-      "TCM_PREGNANCY_FORBIDDEN": "RULE"
+      "TCM_PREGNANCY_FORBIDDEN": "RULE",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "gancao",
       "TCM_DOSE_RANGE": "RULE",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "gansui",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "RULE"
+      "TCM_PREGNANCY_FORBIDDEN": "RULE",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "gualou",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "gualoupi",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "gualouren",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "guangui",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "haizao",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "honghua",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "RULE"
+      "TCM_PREGNANCY_FORBIDDEN": "RULE",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "kushen",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "langdu",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "lilu",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "liuhuang",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "mangxiao",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "RULE"
+      "TCM_PREGNANCY_FORBIDDEN": "RULE",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "maqianzi",
       "TCM_DOSE_RANGE": "RULE",
       "TCM_TOXIC_HERB": "RULE",
-      "TCM_PREGNANCY_FORBIDDEN": "RULE"
+      "TCM_PREGNANCY_FORBIDDEN": "RULE",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "mituoseng",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "nanshashen",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "pishuang",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "puxiao",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "RULE"
+      "TCM_PREGNANCY_FORBIDDEN": "RULE",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "qianniuzi",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "quanxie",
       "TCM_DOSE_RANGE": "RULE",
       "TCM_TOXIC_HERB": "RULE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "renshen",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "rougui",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "sanleng",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "RULE"
+      "TCM_PREGNANCY_FORBIDDEN": "RULE",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "shaoyao",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "shashen",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "shexiang",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "RULE"
+      "TCM_PREGNANCY_FORBIDDEN": "RULE",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "shuiyin",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "taoren",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "RULE"
+      "TCM_PREGNANCY_FORBIDDEN": "RULE",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "tianhuafen",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "wugong",
       "TCM_DOSE_RANGE": "RULE",
       "TCM_TOXIC_HERB": "RULE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "wulingzhi",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "wutou",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "xijiao",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "xixin",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "xuanshen",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "yaxiao",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "yuanhua",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "RULE"
+      "TCM_PREGNANCY_FORBIDDEN": "RULE",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "yujin",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     },
     {
       "herbCode": "zhebeimu",
       "TCM_DOSE_RANGE": "UNWRITTEN",
       "TCM_TOXIC_HERB": "NOT_APPLICABLE",
-      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN"
+      "TCM_PREGNANCY_FORBIDDEN": "UNWRITTEN",
+      "TCM_PROCESSING": "RULE"
     }
   ],
   "eighteenIncompatibleRules": [
@@ -901,6 +961,245 @@
       "herbCode": "wugong",
       "maxDoseG": "3",
       "unit": "g"
+    }
+  ],
+  "processingCatalogVersion": "clinic.p0.tcm-core.processing-v1",
+  "processingRules": [
+    {
+      "herbCode": "badou",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "baiji",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "bailian",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "baishao",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "banmao",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "banxia",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "beimu",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "beishashen",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "caowu",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "chansu",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "chishao",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "chishizhi",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "chuanbeimu",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "chuanwu",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "dahuang",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "daji",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "danshen",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "dingxiang",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "ezhu",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "fuzi",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "gancao",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "gansui",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "gualou",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "gualoupi",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "gualouren",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "guangui",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "haizao",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "honghua",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "kushen",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "langdu",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "lilu",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "liuhuang",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "mangxiao",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "maqianzi",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "mituoseng",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "nanshashen",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "pishuang",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "puxiao",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "qianniuzi",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "quanxie",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "renshen",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "rougui",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "sanleng",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "shaoyao",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "shashen",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "shexiang",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "shuiyin",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "taoren",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "tianhuafen",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "wugong",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "wulingzhi",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "wutou",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "xijiao",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "xixin",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "xuanshen",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "yaxiao",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "yuanhua",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "yujin",
+      "allowedCodes": ["RAW", "PREPARED"]
+    },
+    {
+      "herbCode": "zhebeimu",
+      "allowedCodes": ["RAW", "PREPARED"]
     }
   ]
 }

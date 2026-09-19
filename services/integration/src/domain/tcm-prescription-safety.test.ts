@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { createClinicP0TcmCoreRulePack } from "../adapters/safety/clinic-p0-tcm-core-rule-pack.js";
 import { hashCanonicalJson } from "./canonical-json-hash.js";
+import { tcmProcessingCatalogVersion } from "./tcm-processing.js";
 import {
   evaluateTcmPrescriptionSafety,
   parseValidatedTcmSafetyRulePack,
@@ -23,7 +24,14 @@ function herb(
   herbName: string,
   amountG = "9",
 ) {
-  return { lineId, herbCode, herbName, amountG };
+  return {
+    lineId,
+    herbCode,
+    herbName,
+    amountG,
+    processingCode: "RAW" as const,
+    processingSourceVersion: tcmProcessingCatalogVersion,
+  };
 }
 
 function input(
@@ -214,6 +222,8 @@ describe("evaluateTcmPrescriptionSafety", () => {
             lineId: "line-1",
             herbCode: "fuzi",
             herbName: "附子",
+            processingCode: "RAW",
+            processingSourceVersion: tcmProcessingCatalogVersion,
           },
         ],
       }),
@@ -446,6 +456,132 @@ describe("TCM rule pack integrity", () => {
         expect.objectContaining({
           checkKind: "TCM_DUPLICATE_HERB",
           code: "TCM_DUPLICATE_HERB_IN_PRESCRIPTION",
+        }),
+      ]),
+    );
+  });
+});
+
+describe("TCM processing family", () => {
+  it("passes a controlled RAW identity that participates in findings", () => {
+    const result = evaluateTcmPrescriptionSafety(input(), pack);
+    expect(result.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "TCM_PROCESSING",
+          outcome: "PASS",
+          code: "TCM_PROCESSING_COVERED",
+        }),
+      ]),
+    );
+  });
+
+  it("abstains when processing source version does not match the pack", () => {
+    const result = evaluateTcmPrescriptionSafety(
+      input({
+        herbs: [
+          {
+            ...herb("line-1", "gancao", "甘草", "6"),
+            processingSourceVersion: "stale-processing-v0",
+          },
+        ],
+      }),
+      pack,
+    );
+    expect(result.overallOutcome).toBe("ABSTAINED");
+    expect(result.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "TCM_PROCESSING",
+          outcome: "ABSTAIN",
+          code: "TCM_PROCESSING_SOURCE_VERSION_MISMATCH",
+        }),
+      ]),
+    );
+  });
+
+  it("abstains processing that the herb rule does not allow", () => {
+    const syntheticPayload = payloadWithoutHash(pack);
+    const narrowed = {
+      ...syntheticPayload,
+      processingRules: syntheticPayload.processingRules.map((rule) =>
+        rule.herbCode === "gancao"
+          ? { ...rule, allowedCodes: ["PREPARED"] as Array<"PREPARED"> }
+          : rule,
+      ),
+    };
+    const synthetic = parseValidatedTcmSafetyRulePack({
+      ...narrowed,
+      contentHash: hashCanonicalJson(narrowed),
+    });
+    const result = evaluateTcmPrescriptionSafety(input(), synthetic);
+    expect(result.overallOutcome).toBe("ABSTAINED");
+    expect(result.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "TCM_PROCESSING",
+          outcome: "ABSTAIN",
+          code: "TCM_PROCESSING_NOT_COVERED",
+        }),
+      ]),
+    );
+  });
+
+  it("abstains when the processing family is unwritten for the herb", () => {
+    const syntheticPayload = payloadWithoutHash(pack);
+    const unwritten = {
+      ...syntheticPayload,
+      processingRules: syntheticPayload.processingRules.filter(
+        (rule) => rule.herbCode !== "gancao",
+      ),
+      herbFamilyApplicability: syntheticPayload.herbFamilyApplicability.map(
+        (row) =>
+          row.herbCode === "gancao"
+            ? { ...row, TCM_PROCESSING: "UNWRITTEN" as const }
+            : row,
+      ),
+    };
+    const synthetic = parseValidatedTcmSafetyRulePack({
+      ...unwritten,
+      contentHash: hashCanonicalJson(unwritten),
+    });
+    const result = evaluateTcmPrescriptionSafety(input(), synthetic);
+    expect(result.overallOutcome).toBe("ABSTAINED");
+    expect(result.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "TCM_PROCESSING",
+          code: "TCM_PROCESSING_UNWRITTEN",
+        }),
+      ]),
+    );
+  });
+
+  it("abstains when processing is not applicable to the herb", () => {
+    const syntheticPayload = payloadWithoutHash(pack);
+    const notApplicable = {
+      ...syntheticPayload,
+      processingRules: syntheticPayload.processingRules.filter(
+        (rule) => rule.herbCode !== "gancao",
+      ),
+      herbFamilyApplicability: syntheticPayload.herbFamilyApplicability.map(
+        (row) =>
+          row.herbCode === "gancao"
+            ? { ...row, TCM_PROCESSING: "NOT_APPLICABLE" as const }
+            : row,
+      ),
+    };
+    const synthetic = parseValidatedTcmSafetyRulePack({
+      ...notApplicable,
+      contentHash: hashCanonicalJson(notApplicable),
+    });
+    const result = evaluateTcmPrescriptionSafety(input(), synthetic);
+    expect(result.overallOutcome).toBe("ABSTAINED");
+    expect(result.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "TCM_PROCESSING",
+          code: "TCM_PROCESSING_NOT_APPLICABLE",
         }),
       ]),
     );

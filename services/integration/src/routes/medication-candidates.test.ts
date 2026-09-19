@@ -310,6 +310,7 @@ describe("medication candidate API", () => {
           displayName: "甘草",
           herbAmountG: "6",
           herbProcessing: "RAW",
+          herbProcessingSourceVersion: "clinic.p0.tcm-core.processing-v1",
           evidence: [],
         },
       ]),
@@ -2137,5 +2138,534 @@ describe("medication candidate API", () => {
     expect(lookup.json().error.code).toBe(
       "MEDICATION_CANDIDATE_ACCESS_FORBIDDEN",
     );
+  });
+});
+
+describe("medication candidate published TCM formula expansion", () => {
+  const HERB_RELEASE_ID = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
+  const FORMULA_RELEASE_ID = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
+  const GANCAO_ID = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+  const GANSU_ID = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
+  const GUANGUI_ID = "11111111-1111-4111-8111-111111111111";
+  const ROUGUI_ID = "22222222-2222-4222-8222-222222222222";
+
+  function herbRecord(input: {
+    id: string;
+    code: string;
+    name: string;
+    clinicId?: string;
+  }) {
+    return {
+      id: input.id,
+      releaseId: HERB_RELEASE_ID,
+      tenantId: "tenant-a",
+      clinicId: input.clinicId ?? "clinic-a",
+      drugType: "TCM_HERB" as const,
+      genericName: input.name,
+      pinyin: null,
+      aliases: null,
+      nedlCode: input.code,
+      tcmCategory: null,
+      tcmNature: null,
+      tcmFlavor: null,
+      tcmMeridians: null,
+      tcmToxicity: null,
+      dataSource: "TCM_DB_SYNTHETIC" as const,
+      reviewStatus: "DRAFT" as const,
+      isPatientRecord: false as const,
+    };
+  }
+
+  function audit(id: string, releaseId: string, eventType: string) {
+    return {
+      id,
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      eventType,
+      releaseId,
+      actorId: "doctor-1",
+      actorRole: "DOCTOR",
+      correlationId: "corr-t1",
+      datasetId: "clinic.formula.CLINIC-INCOMPAT",
+      contentSha256: "c".repeat(64),
+      rowCount: 1,
+      failureCode: null,
+      recordedAt: "2026-09-19T00:00:00.000Z",
+    };
+  }
+
+  async function publishRelease(
+    catalog: InMemoryKnowledgeReferenceCatalogRepository,
+    input: {
+      id: string;
+      datasetId: string;
+      title: string;
+      versionLabel: string;
+      contentSha256: string;
+      clinicId?: string;
+      herbs?: ReturnType<typeof herbRecord>[];
+      formulas?: Parameters<
+        InMemoryKnowledgeReferenceCatalogRepository["saveStagedRelease"]
+      >[0]["formulas"];
+    },
+  ) {
+    const clinicId = input.clinicId ?? "clinic-a";
+    await catalog.saveStagedRelease({
+      release: {
+        id: input.id,
+        tenantId: "tenant-a",
+        clinicId,
+        datasetId: input.datasetId,
+        sourceKind: "INTERNAL",
+        title: input.title,
+        publisher: "本诊所",
+        versionLabel: input.versionLabel,
+        licenseKind: "FIRST_PARTY_CLINIC_AUTHORED",
+        sourceUrl: null,
+        sourceRevision: null,
+        contentSha256: input.contentSha256,
+        rowCount: 1,
+        status: "STAGED",
+        reviewStatus: "DRAFT",
+        importedBy: "doctor-1",
+        importedAt: "2026-09-19T00:00:00.000Z",
+        isPatientRecord: false,
+      },
+      ...(input.herbs ? { herbs: input.herbs } : {}),
+      ...(input.formulas ? { formulas: input.formulas } : {}),
+      audit: {
+        ...audit(
+          `${input.id.slice(0, 8)}-1111-4111-8111-111111111111`,
+          input.id,
+          "KNOWLEDGE_RELEASE_IMPORTED",
+        ),
+        clinicId,
+        datasetId: input.datasetId,
+        contentSha256: input.contentSha256,
+      },
+    });
+    const reviewed = {
+      id: input.id,
+      tenantId: "tenant-a",
+      clinicId,
+      datasetId: input.datasetId,
+      sourceKind: "INTERNAL",
+      title: input.title,
+      publisher: "本诊所",
+      versionLabel: input.versionLabel,
+      licenseKind: "FIRST_PARTY_CLINIC_AUTHORED",
+      contentSha256: input.contentSha256,
+      rowCount: 1,
+      status: "STAGED" as const,
+      reviewStatus: "APPROVED" as const,
+      importedBy: "doctor-1",
+      importedAt: "2026-09-19T00:00:00.000Z",
+      reviewedBy: "doctor-1",
+      reviewedAt: "2026-09-19T00:00:00.000Z",
+      isPatientRecord: false as const,
+    };
+    await catalog.saveReviewedRelease({
+      release: reviewed,
+      audit: {
+        ...audit(
+          `${input.id.slice(0, 8)}-2222-4222-8222-222222222222`,
+          input.id,
+          "KNOWLEDGE_RELEASE_APPROVED",
+        ),
+        clinicId,
+        datasetId: input.datasetId,
+        contentSha256: input.contentSha256,
+      },
+    });
+    await catalog.savePublishedRelease({
+      release: { ...reviewed, status: "ACTIVE" },
+      audit: {
+        ...audit(
+          `${input.id.slice(0, 8)}-3333-4333-8333-333333333333`,
+          input.id,
+          "KNOWLEDGE_RELEASE_ACTIVATED",
+        ),
+        clinicId,
+        datasetId: input.datasetId,
+        contentSha256: input.contentSha256,
+      },
+    });
+  }
+
+  async function seedIncompatFormula(
+    catalog: InMemoryKnowledgeReferenceCatalogRepository,
+    compositionOverrides?: Array<Record<string, string>>,
+  ) {
+    await publishRelease(catalog, {
+      id: HERB_RELEASE_ID,
+      datasetId: "tcm-herbs-gancao-gansui",
+      title: "甘草甘遂饮片",
+      versionLabel: "wp22-v1",
+      contentSha256: "a".repeat(64),
+      herbs: [
+        herbRecord({ id: GANCAO_ID, code: "gancao", name: "甘草" }),
+        herbRecord({ id: GANSU_ID, code: "gansui", name: "甘遂" }),
+      ],
+    });
+    await publishRelease(catalog, {
+      id: FORMULA_RELEASE_ID,
+      datasetId: "clinic.formula.CLINIC-INCOMPAT",
+      title: "上呼吸道感染甘草甘遂方",
+      versionLabel: "clinic-authored-v1",
+      contentSha256: "c".repeat(64),
+      formulas: [
+        {
+          id: "formula-incompat",
+          releaseId: FORMULA_RELEASE_ID,
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          formulaCode: "CLINIC-INCOMPAT",
+          formulaName: "上呼吸道感染甘草甘遂方",
+          formulaPinyin: null,
+          aliases: ["CLINIC-INCOMPAT"],
+          sourceType: "CLINIC",
+          sourceBook: null,
+          sourceChapter: null,
+          composition: compositionOverrides ?? [
+            {
+              herbCode: "gancao",
+              role: "JUN",
+              sourceReleaseId: HERB_RELEASE_ID,
+              sourceRowId: GANCAO_ID,
+              sourceVersionLabel: "wp22-v1",
+              amountG: "6",
+              processing: "RAW",
+            },
+            {
+              herbCode: "gansui",
+              role: "ZUO",
+              sourceReleaseId: HERB_RELEASE_ID,
+              sourceRowId: GANSU_ID,
+              sourceVersionLabel: "wp22-v1",
+              amountG: "1.5",
+              processing: "PREPARED",
+            },
+          ],
+          functions: null,
+          indications: null,
+          tcmPattern: null,
+          copyrightStatus: "FIRST_PARTY_CLINIC_AUTHORED",
+          reviewStatus: "DRAFT",
+        },
+      ],
+    });
+  }
+
+  it("expands a published formula through the default proposer and blocks 十八反", async () => {
+    const catalog = new InMemoryKnowledgeReferenceCatalogRepository();
+    await seedIncompatFormula(catalog);
+    const app = await appWith({
+      knowledgeReferenceCatalogRepository: catalog,
+      medicationCandidateProposer: new SyntheticMedicationCandidateProposer(),
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(response.statusCode).toBe(200);
+    const body = response.json().data;
+    const formula = body.candidates.find(
+      (item: { code: string }) => item.code === "CLINIC-INCOMPAT",
+    );
+    expect(formula).toBeDefined();
+    expect(formula.safety.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "TCM_EIGHTEEN_INCOMPATIBLES",
+          outcome: "BLOCK",
+          code: "EIGHTEEN_INCOMPATIBLE_MATCH",
+        }),
+      ]),
+    );
+    expect(formula.safety.l4SafetyPassed).toBe(false);
+    expect(formula.selectable).toBe(false);
+    expect(formula.draftOnly).toBe(true);
+  });
+
+  it("expands published same-substance totals through the default proposer", async () => {
+    const catalog = new InMemoryKnowledgeReferenceCatalogRepository();
+    await publishRelease(catalog, {
+      id: HERB_RELEASE_ID,
+      datasetId: "tcm-herbs-gui",
+      title: "桂类饮片",
+      versionLabel: "wp22-v1",
+      contentSha256: "a".repeat(64),
+      herbs: [
+        herbRecord({ id: GUANGUI_ID, code: "guangui", name: "官桂" }),
+        herbRecord({ id: ROUGUI_ID, code: "rougui", name: "肉桂" }),
+      ],
+    });
+    await publishRelease(catalog, {
+      id: FORMULA_RELEASE_ID,
+      datasetId: "clinic.formula.CLINIC-DUP",
+      title: "上呼吸道感染官桂肉桂方",
+      versionLabel: "clinic-authored-v1",
+      contentSha256: "c".repeat(64),
+      formulas: [
+        {
+          id: "formula-dup",
+          releaseId: FORMULA_RELEASE_ID,
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          formulaCode: "CLINIC-DUP",
+          formulaName: "上呼吸道感染官桂肉桂方",
+          formulaPinyin: null,
+          aliases: ["CLINIC-DUP"],
+          sourceType: "CLINIC",
+          sourceBook: null,
+          sourceChapter: null,
+          composition: [
+            {
+              herbCode: "guangui",
+              role: "JUN",
+              sourceReleaseId: HERB_RELEASE_ID,
+              sourceRowId: GUANGUI_ID,
+              sourceVersionLabel: "wp22-v1",
+              amountG: "3",
+              processing: "RAW",
+            },
+            {
+              herbCode: "rougui",
+              role: "ZUO",
+              sourceReleaseId: HERB_RELEASE_ID,
+              sourceRowId: ROUGUI_ID,
+              sourceVersionLabel: "wp22-v1",
+              amountG: "3",
+              processing: "RAW",
+            },
+          ],
+          functions: null,
+          indications: null,
+          tcmPattern: null,
+          copyrightStatus: "FIRST_PARTY_CLINIC_AUTHORED",
+          reviewStatus: "DRAFT",
+        },
+      ],
+    });
+    const app = await appWith({
+      knowledgeReferenceCatalogRepository: catalog,
+      medicationCandidateProposer: new SyntheticMedicationCandidateProposer(),
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    const formula = response
+      .json()
+      .data.candidates.find(
+        (item: { code: string }) => item.code === "CLINIC-DUP",
+      );
+    expect(formula.safety.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "TCM_DUPLICATE_HERB",
+          code: "TCM_DUPLICATE_HERB_IN_PRESCRIPTION",
+        }),
+      ]),
+    );
+    expect(formula.safety.l4SafetyPassed).toBe(false);
+  });
+
+  it("abstains a published formula that still lacks amount or processing", async () => {
+    const catalog = new InMemoryKnowledgeReferenceCatalogRepository();
+    await seedIncompatFormula(catalog, [
+      {
+        herbCode: "gancao",
+        role: "JUN",
+        sourceReleaseId: HERB_RELEASE_ID,
+        sourceRowId: GANCAO_ID,
+        sourceVersionLabel: "wp22-v1",
+      },
+    ]);
+    const app = await appWith({
+      knowledgeReferenceCatalogRepository: catalog,
+      medicationCandidateProposer: new SyntheticMedicationCandidateProposer(),
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    const formula = response
+      .json()
+      .data.candidates.find(
+        (item: { code: string }) => item.code === "CLINIC-INCOMPAT",
+      );
+    expect(formula.safety.findings[0].code).toBe("TCM_AMOUNT_NOT_ESTABLISHED");
+    expect(formula.selectable).toBe(false);
+    expect(response.json().data.abstention).toBeNull();
+  });
+
+  it("abstains dirty persisted amountG without 500 or KNOWLEDGE_UNAVAILABLE", async () => {
+    const catalog = new InMemoryKnowledgeReferenceCatalogRepository();
+    await seedIncompatFormula(catalog, [
+      {
+        herbCode: "gancao",
+        role: "JUN",
+        sourceReleaseId: HERB_RELEASE_ID,
+        sourceRowId: GANCAO_ID,
+        sourceVersionLabel: "wp22-v1",
+        amountG: "abc",
+        processing: "RAW",
+      },
+    ]);
+    const app = await appWith({
+      knowledgeReferenceCatalogRepository: catalog,
+      medicationCandidateProposer: new SyntheticMedicationCandidateProposer(),
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data.abstention?.code).not.toBe(
+      "KNOWLEDGE_UNAVAILABLE",
+    );
+    const formula = response
+      .json()
+      .data.candidates.find(
+        (item: { code: string }) => item.code === "CLINIC-INCOMPAT",
+      );
+    expect(formula.safety.findings[0].code).toBe("TCM_AMOUNT_NOT_ESTABLISHED");
+    expect(formula.selectable).toBe(false);
+    expect(formula.draftOnly).toBe(true);
+  });
+
+  it("does not propose a revoked clinic formula", async () => {
+    const catalog = new InMemoryKnowledgeReferenceCatalogRepository();
+    await seedIncompatFormula(catalog);
+    await catalog.saveRevokedRelease({
+      release: {
+        id: FORMULA_RELEASE_ID,
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        datasetId: "clinic.formula.CLINIC-INCOMPAT",
+        sourceKind: "INTERNAL",
+        title: "上呼吸道感染甘草甘遂方",
+        publisher: "本诊所",
+        versionLabel: "clinic-authored-v1",
+        licenseKind: "FIRST_PARTY_CLINIC_AUTHORED",
+        contentSha256: "c".repeat(64),
+        rowCount: 1,
+        status: "REVOKED",
+        reviewStatus: "APPROVED",
+        importedBy: "doctor-1",
+        importedAt: "2026-09-19T00:00:00.000Z",
+        reviewedBy: "doctor-1",
+        reviewedAt: "2026-09-19T00:00:00.000Z",
+        isPatientRecord: false,
+      },
+      audit: audit(
+        "eeeeeeee-4444-4444-8444-444444444444",
+        FORMULA_RELEASE_ID,
+        "KNOWLEDGE_RELEASE_REVOKED",
+      ),
+    });
+    const app = await appWith({
+      knowledgeReferenceCatalogRepository: catalog,
+      medicationCandidateProposer: new SyntheticMedicationCandidateProposer(),
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(response.statusCode).toBe(200);
+    expect(
+      response
+        .json()
+        .data.candidates.some(
+          (item: { code: string }) => item.code === "CLINIC-INCOMPAT",
+        ),
+    ).toBe(false);
+  });
+
+  it("does not use another clinic's same formula code", async () => {
+    const catalog = new InMemoryKnowledgeReferenceCatalogRepository();
+    await publishRelease(catalog, {
+      id: HERB_RELEASE_ID,
+      datasetId: "tcm-herbs-other",
+      title: "甘草甘遂饮片",
+      versionLabel: "wp22-v1",
+      contentSha256: "a".repeat(64),
+      clinicId: "clinic-b",
+      herbs: [
+        herbRecord({
+          id: GANCAO_ID,
+          code: "gancao",
+          name: "甘草",
+          clinicId: "clinic-b",
+        }),
+        herbRecord({
+          id: GANSU_ID,
+          code: "gansui",
+          name: "甘遂",
+          clinicId: "clinic-b",
+        }),
+      ],
+    });
+    await publishRelease(catalog, {
+      id: FORMULA_RELEASE_ID,
+      datasetId: "clinic.formula.CLINIC-INCOMPAT",
+      title: "上呼吸道感染甘草甘遂方",
+      versionLabel: "clinic-authored-v1",
+      contentSha256: "c".repeat(64),
+      clinicId: "clinic-b",
+      formulas: [
+        {
+          id: "formula-other",
+          releaseId: FORMULA_RELEASE_ID,
+          tenantId: "tenant-a",
+          clinicId: "clinic-b",
+          formulaCode: "CLINIC-INCOMPAT",
+          formulaName: "上呼吸道感染甘草甘遂方",
+          formulaPinyin: null,
+          aliases: ["CLINIC-INCOMPAT"],
+          sourceType: "CLINIC",
+          sourceBook: null,
+          sourceChapter: null,
+          composition: [
+            {
+              herbCode: "gancao",
+              role: "JUN",
+              sourceReleaseId: HERB_RELEASE_ID,
+              sourceRowId: GANCAO_ID,
+              sourceVersionLabel: "wp22-v1",
+              amountG: "6",
+              processing: "RAW",
+            },
+          ],
+          functions: null,
+          indications: null,
+          tcmPattern: null,
+          copyrightStatus: "FIRST_PARTY_CLINIC_AUTHORED",
+          reviewStatus: "DRAFT",
+        },
+      ],
+    });
+    const app = await appWith({
+      knowledgeReferenceCatalogRepository: catalog,
+      medicationCandidateProposer: new SyntheticMedicationCandidateProposer(),
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(
+      response
+        .json()
+        .data.candidates.some(
+          (item: { code: string }) => item.code === "CLINIC-INCOMPAT",
+        ),
+    ).toBe(false);
   });
 });

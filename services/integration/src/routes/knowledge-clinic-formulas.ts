@@ -20,7 +20,9 @@ import {
   type ClinicFormulaWriteIntent,
 } from "../domain/knowledge-clinic-formula.js";
 import type { StageClinicAuthoredFormulaResult } from "../domain/knowledge-clinic-formula.js";
+import { parsePositiveDecimalAmount } from "../domain/drug-dose.js";
 import { isKnowledgeCatalogUuid } from "../domain/knowledge-western-ingestion.js";
+import { tcmProcessingCodes } from "../domain/tcm-processing.js";
 import { requestContextSchema } from "../domain/patient.js";
 import { AppError } from "../errors.js";
 import type { AuthorizationService } from "../ports/authorization-service.js";
@@ -42,8 +44,16 @@ const compositionItemSchema = z.object({
   sourceReleaseId: z.string().uuid(),
   sourceRowId: z.string().uuid(),
   sourceVersionLabel: z.string().min(1).max(64),
-  amountG: z.string().min(1).max(32).optional(),
-  processing: z.string().min(1).max(32).optional(),
+  amountG: z
+    .string()
+    .max(32)
+    .optional()
+    .refine(
+      (value) =>
+        value === undefined || parsePositiveDecimalAmount(value) !== null,
+      "用量必须是大于 0 的十进制克数，不得使用默认 9g。",
+    ),
+  processing: z.enum(tcmProcessingCodes).optional(),
 });
 
 const authorBodySchema = z.object({

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { hashCanonicalJson } from "./canonical-json-hash.js";
 import { decimalAmountSchema } from "./drug-dose.js";
+import { tcmProcessingCodes } from "./tcm-processing.js";
 
 /**
  * TCM prescription safety engine.
@@ -33,6 +34,7 @@ export const tcmSafetyCheckKinds = [
   "TCM_TOXIC_HERB",
   "TCM_DOSE_RANGE",
   "TCM_DUPLICATE_HERB",
+  "TCM_PROCESSING",
   "TCM_PROFESSIONAL_AUTHORITY",
 ] as const;
 
@@ -67,6 +69,7 @@ const tcmCoverageSchema = z.object({
   TCM_TOXIC_HERB: z.enum(["COVERED", "NOT_COVERED"]),
   TCM_DOSE_RANGE: z.enum(["COVERED", "NOT_COVERED"]),
   TCM_DUPLICATE_HERB: z.enum(["COVERED", "NOT_COVERED"]),
+  TCM_PROCESSING: z.enum(["COVERED", "NOT_COVERED"]),
   TCM_PROFESSIONAL_AUTHORITY: z.enum(["COVERED", "NOT_COVERED"]),
 });
 
@@ -110,6 +113,7 @@ export const tcmSafetyRulePackSchema = z.object({
       TCM_DOSE_RANGE: z.enum(tcmHerbFamilyApplicabilityStates),
       TCM_TOXIC_HERB: z.enum(tcmHerbFamilyApplicabilityStates),
       TCM_PREGNANCY_FORBIDDEN: z.enum(tcmHerbFamilyApplicabilityStates),
+      TCM_PROCESSING: z.enum(tcmHerbFamilyApplicabilityStates),
     }),
   ),
   eighteenIncompatibleRules: z.array(
@@ -145,15 +149,24 @@ export const tcmSafetyRulePackSchema = z.object({
     }),
   ),
   herbDoseRanges: z.array(herbDoseRangeSchema),
+  processingCatalogVersion: z.string().min(1).max(64),
+  processingRules: z.array(
+    z.object({
+      herbCode: herbCodeSchema,
+      allowedCodes: z.array(z.enum(tcmProcessingCodes)).min(1),
+    }),
+  ),
 });
 
 export type TcmSafetyRulePack = z.infer<typeof tcmSafetyRulePackSchema>;
 
 export const tcmPrescriptionHerbLineSchema = z.object({
-  lineId: z.string().min(1).max(64),
+  lineId: z.string().min(1).max(128),
   herbCode: herbCodeSchema,
   herbName: z.string().min(1),
   amountG: decimalAmountSchema.optional(),
+  processingCode: z.enum(tcmProcessingCodes),
+  processingSourceVersion: z.string().min(1).max(64),
 });
 
 export type TcmPrescriptionHerbLine = z.infer<
@@ -209,6 +222,7 @@ const PER_HERB_FAMILIES = [
   "TCM_DOSE_RANGE",
   "TCM_TOXIC_HERB",
   "TCM_PREGNANCY_FORBIDDEN",
+  "TCM_PROCESSING",
 ] as const;
 
 type PerHerbFamily = (typeof PER_HERB_FAMILIES)[number];
@@ -350,14 +364,17 @@ function assertApplicabilityConsistency(pack: TcmSafetyRulePack): void {
   const pregnancyCodes = pack.pregnancyForbiddenHerbs.map(
     (rule) => rule.herbCode,
   );
+  const processingCodes = pack.processingRules.map((rule) => rule.herbCode);
   assertUniqueCodes(doseCodes, "herbDoseRanges");
   assertUniqueCodes(toxicCodes, "toxicHerbs");
   assertUniqueCodes(pregnancyCodes, "pregnancyForbiddenHerbs");
+  assertUniqueCodes(processingCodes, "processingRules");
 
   const familyRules: Record<PerHerbFamily, string[]> = {
     TCM_DOSE_RANGE: doseCodes,
     TCM_TOXIC_HERB: toxicCodes,
     TCM_PREGNANCY_FORBIDDEN: pregnancyCodes,
+    TCM_PROCESSING: processingCodes,
   };
 
   for (const row of pack.herbFamilyApplicability) {
@@ -448,6 +465,12 @@ export function parseValidatedTcmSafetyRulePack(
     parsed.herbDoseRanges,
     "剂量范围",
   );
+  assertCoveredFamilyHasRules(
+    parsed,
+    "TCM_PROCESSING",
+    parsed.processingRules,
+    "炮制",
+  );
   assertApplicabilityConsistency(parsed);
   return parsed;
 }
@@ -499,6 +522,8 @@ function evaluateCoveredKind(
       return evaluateTcmDoseRange(input, pack);
     case "TCM_DUPLICATE_HERB":
       return evaluateDuplicateHerb(input, pack);
+    case "TCM_PROCESSING":
+      return evaluateTcmProcessing(input, pack);
     case "TCM_PROFESSIONAL_AUTHORITY":
       return evaluateTcmAuthority(input);
   }
@@ -944,6 +969,95 @@ function evaluateDuplicateHerb(
       outcome: "PASS",
       code: "TCM_NO_DUPLICATE_HERB",
       message: "未发现同物异名或重复中药。",
+    }),
+  ];
+}
+
+function processingRuleForHerb(
+  herbCode: string,
+  pack: TcmSafetyRulePack,
+): TcmSafetyRulePack["processingRules"][number] | undefined {
+  const identity = sameSubstanceCode(herbCode, pack);
+  return pack.processingRules.find(
+    (rule) =>
+      rule.herbCode === herbCode ||
+      sameSubstanceCode(rule.herbCode, pack) === identity,
+  );
+}
+
+function evaluateTcmProcessing(
+  input: TcmPrescriptionSafetyInput,
+  pack: TcmSafetyRulePack,
+): TcmSafetyFinding[] {
+  const findings: TcmSafetyFinding[] = [];
+
+  for (const herb of input.herbs) {
+    if (herb.processingSourceVersion !== pack.processingCatalogVersion) {
+      findings.push(
+        finding({
+          checkKind: "TCM_PROCESSING",
+          outcome: "ABSTAIN",
+          code: "TCM_PROCESSING_SOURCE_VERSION_MISMATCH",
+          message: `中药「${herb.herbName}」炮制来源版本与规则包不一致，不能视为已通过。`,
+          herbCodes: [herb.herbCode],
+          lineIds: [herb.lineId],
+        }),
+      );
+      continue;
+    }
+
+    const applicability =
+      applicabilityFor(herb.herbCode, pack)?.TCM_PROCESSING ?? "UNWRITTEN";
+    if (applicability === "NOT_APPLICABLE") {
+      findings.push(
+        finding({
+          checkKind: "TCM_PROCESSING",
+          outcome: "ABSTAIN",
+          code: "TCM_PROCESSING_NOT_APPLICABLE",
+          message: `中药「${herb.herbName}」当前炮制检查不适用，不能视为已通过。`,
+          herbCodes: [herb.herbCode],
+          lineIds: [herb.lineId],
+        }),
+      );
+      continue;
+    }
+
+    const rule = processingRuleForHerb(herb.herbCode, pack);
+    if (applicability === "UNWRITTEN" || !rule) {
+      findings.push(
+        finding({
+          checkKind: "TCM_PROCESSING",
+          outcome: "ABSTAIN",
+          code: "TCM_PROCESSING_UNWRITTEN",
+          message: `中药「${herb.herbName}」未写入炮制规则，不能视为已通过。`,
+          herbCodes: [herb.herbCode],
+          lineIds: [herb.lineId],
+        }),
+      );
+      continue;
+    }
+
+    if (!rule.allowedCodes.includes(herb.processingCode)) {
+      findings.push(
+        finding({
+          checkKind: "TCM_PROCESSING",
+          outcome: "ABSTAIN",
+          code: "TCM_PROCESSING_NOT_COVERED",
+          message: `中药「${herb.herbName}」的炮制「${herb.processingCode}」未被规则覆盖，不能视为已通过。`,
+          herbCodes: [herb.herbCode],
+          lineIds: [herb.lineId],
+        }),
+      );
+    }
+  }
+
+  if (findings.length > 0) return findings;
+  return [
+    finding({
+      checkKind: "TCM_PROCESSING",
+      outcome: "PASS",
+      code: "TCM_PROCESSING_COVERED",
+      message: "炮制身份已按受控目录与规则包来源版本核对。",
     }),
   ];
 }

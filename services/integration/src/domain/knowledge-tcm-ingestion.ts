@@ -223,6 +223,8 @@ export interface KnowledgeTcmFormulaRecord {
     sourceReleaseId?: string;
     sourceRowId?: string;
     sourceVersionLabel?: string;
+    amountG?: string;
+    processing?: string;
   }>;
   functions: null;
   indications: null;

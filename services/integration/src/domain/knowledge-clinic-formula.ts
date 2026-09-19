@@ -1,4 +1,9 @@
 import { hashCanonicalJson } from "./canonical-json-hash.js";
+import { parsePositiveDecimalAmount } from "./drug-dose.js";
+import {
+  parseTcmProcessingCode,
+  type TcmProcessingCode,
+} from "./tcm-processing.js";
 import type { ClinicMedicineType } from "./clinic-medical-profile.js";
 import {
   evaluateKnowledgeChildScope,
@@ -40,7 +45,7 @@ export interface ClinicAuthoredFormulaCompositionItem {
   sourceRowId: string;
   sourceVersionLabel: string;
   amountG?: string;
-  processing?: string;
+  processing?: TcmProcessingCode;
 }
 
 export interface ClinicAuthoredHerbIdentity {
@@ -500,14 +505,38 @@ export function stageClinicAuthoredFormula(
     }
     seenHerbCodes.add(herbCode);
     seenSources.add(herbIdentityKey(part));
+    let amountG: string | undefined;
+    if (part.amountG !== undefined && part.amountG.trim().length > 0) {
+      const parsedAmount = parsePositiveDecimalAmount(part.amountG);
+      if (!parsedAmount) {
+        return failed(
+          command,
+          "KNOWLEDGE_ROW_INVALID",
+          `组成饮片 ${herbCode} 的用量必须是大于 0 的十进制克数，不得编造默认剂量。`,
+        );
+      }
+      amountG = parsedAmount;
+    }
+    let processing: TcmProcessingCode | undefined;
+    if (part.processing !== undefined && String(part.processing).trim()) {
+      const parsedProcessing = parseTcmProcessingCode(part.processing);
+      if (!parsedProcessing) {
+        return failed(
+          command,
+          "KNOWLEDGE_ROW_INVALID",
+          `组成饮片 ${herbCode} 的炮制必须是受控身份 RAW 或 PREPARED。`,
+        );
+      }
+      processing = parsedProcessing;
+    }
     composition.push({
       herbCode,
       role: part.role,
       sourceReleaseId: part.sourceReleaseId,
       sourceRowId: part.sourceRowId,
       sourceVersionLabel: part.sourceVersionLabel,
-      ...(part.amountG ? { amountG: part.amountG.trim() } : {}),
-      ...(part.processing ? { processing: part.processing.trim() } : {}),
+      ...(amountG ? { amountG } : {}),
+      ...(processing ? { processing } : {}),
     });
   }
 
