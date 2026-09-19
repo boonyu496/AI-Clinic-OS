@@ -153,14 +153,155 @@ export interface WesternLicensedAllowlist {
   productLinks: readonly WesternLicensedProductLink[];
 }
 
-export const westernKnowledgeWp21LicensedAllowlist: WesternLicensedAllowlist = {
-  tenantIds: ["ten_a"],
-  clinicIds: ["cli_a", "cli_b"],
-  actorIds: ["importer@host"],
-  datasetId: westernKnowledgeLicensedDatasetId,
-  licensePack: null,
-  productLinks: [],
-};
+export function parseWesternLicensedAllowlist(raw: unknown):
+  | { ok: true; allowlist: WesternLicensedAllowlist }
+  | {
+      ok: false;
+      code: KnowledgeWesternIngestionFailureCode;
+      message: string;
+    } {
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {
+    return {
+      ok: false,
+      code: "KNOWLEDGE_ROW_INVALID",
+      message: "许可允许名单必须是 JSON 对象。",
+    };
+  }
+  const document = raw as Record<string, unknown>;
+  const tenantIds = asStringList(document.allowedTenantIds);
+  const clinicIds = asStringList(document.allowedClinicIds);
+  const actorIds = asStringList(document.allowedActorIds);
+  const datasetId =
+    typeof document.allowedDatasetId === "string"
+      ? document.allowedDatasetId.trim()
+      : "";
+  if (
+    tenantIds.length === 0 ||
+    clinicIds.length === 0 ||
+    actorIds.length === 0 ||
+    datasetId !== westernKnowledgeLicensedDatasetId
+  ) {
+    return {
+      ok: false,
+      code: "KNOWLEDGE_ROW_INVALID",
+      message: "许可允许名单缺少已登记的租户、诊所、操作者或数据集。",
+    };
+  }
+  let licensePack: WesternLicensedAllowlist["licensePack"] = null;
+  if (document.licensePack !== null && document.licensePack !== undefined) {
+    if (
+      typeof document.licensePack !== "object" ||
+      Array.isArray(document.licensePack)
+    ) {
+      return {
+        ok: false,
+        code: "KNOWLEDGE_ROW_INVALID",
+        message: "许可包字段必须是对象或 null。",
+      };
+    }
+    const pack = document.licensePack as Record<string, unknown>;
+    const sourceUrl =
+      typeof pack.sourceUrl === "string" ? pack.sourceUrl.trim() : "";
+    const versionLabel =
+      typeof pack.versionLabel === "string" ? pack.versionLabel.trim() : "";
+    const allowedUse =
+      typeof pack.allowedUse === "string" ? pack.allowedUse.trim() : "";
+    const contentSha256 =
+      typeof pack.contentSha256 === "string" ? pack.contentSha256.trim() : "";
+    if (
+      pack.licenseKind !== "FIRST_PARTY_LICENSED" ||
+      !sourceUrl ||
+      !versionLabel ||
+      allowedUse !== "clinic-scoped-structured-fields" ||
+      !/^[a-f0-9]{64}$/.test(contentSha256)
+    ) {
+      return {
+        ok: false,
+        code: "KNOWLEDGE_LICENSE_PACK_REQUIRED",
+        message: "许可包来源、版本、用途或内容哈希无效。",
+      };
+    }
+    licensePack = {
+      sourceUrl,
+      versionLabel,
+      licenseKind: "FIRST_PARTY_LICENSED",
+      allowedUse,
+      contentSha256,
+    };
+  }
+  const productLinks = Array.isArray(document.productLinks)
+    ? document.productLinks
+    : null;
+  if (productLinks === null) {
+    return {
+      ok: false,
+      code: "KNOWLEDGE_ROW_INVALID",
+      message: "许可允许名单必须包含 productLinks 数组。",
+    };
+  }
+  const parsedLinks: WesternLicensedProductLink[] = [];
+  for (const row of productLinks) {
+    if (typeof row !== "object" || row === null || Array.isArray(row)) {
+      return {
+        ok: false,
+        code: "KNOWLEDGE_ROW_INVALID",
+        message: "许可产品链接必须是对象。",
+      };
+    }
+    const item = row as Record<string, unknown>;
+    const genericName =
+      typeof item.genericName === "string" ? item.genericName.trim() : "";
+    const approvalNumber =
+      typeof item.approvalNumber === "string" ? item.approvalNumber.trim() : "";
+    const dosageForm =
+      typeof item.dosageForm === "string" ? item.dosageForm.trim() : "";
+    const strength =
+      typeof item.strength === "string" ? item.strength.trim() : "";
+    const manufacturer =
+      typeof item.manufacturer === "string" ? item.manufacturer.trim() : "";
+    if (
+      !genericName ||
+      !approvalNumber ||
+      !dosageForm ||
+      !strength ||
+      !manufacturer
+    ) {
+      return {
+        ok: false,
+        code: "KNOWLEDGE_ROW_INVALID",
+        message: "许可产品链接必须含通用名、批准文号、剂型、规格与厂家。",
+      };
+    }
+    parsedLinks.push({
+      genericName,
+      approvalNumber,
+      dosageForm,
+      strength,
+      manufacturer,
+    });
+  }
+  return {
+    ok: true,
+    allowlist: {
+      tenantIds,
+      clinicIds,
+      actorIds,
+      datasetId,
+      licensePack,
+      productLinks: parsedLinks,
+    },
+  };
+}
+
+function asStringList(value: unknown): string[] {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+  return value
+    .filter((item): item is string => typeof item === "string")
+    .map((item) => item.trim())
+    .filter((item) => item.length > 0);
+}
 
 export function evaluateWesternLicensedImportGate(input: {
   tenantId: string;
@@ -178,11 +319,11 @@ export function evaluateWesternLicensedImportGate(input: {
     isPatientRecord?: boolean;
     items: Array<Record<string, unknown>>;
   };
-  allowlist?: WesternLicensedAllowlist;
+  allowlist: WesternLicensedAllowlist;
 }):
   | { ok: true }
   | { ok: false; code: KnowledgeWesternIngestionFailureCode; message: string } {
-  const allowlist = input.allowlist ?? westernKnowledgeWp21LicensedAllowlist;
+  const allowlist = input.allowlist;
   if (
     !(allowlist.tenantIds as readonly string[]).includes(input.tenantId) ||
     !(allowlist.clinicIds as readonly string[]).includes(input.clinicId) ||

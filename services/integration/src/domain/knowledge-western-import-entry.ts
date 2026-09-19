@@ -29,6 +29,7 @@ import {
   type StageWesternKnowledgeResult,
   type WesternKnowledgeDrugInput,
   type WesternKnowledgeLicenseKind,
+  type WesternLicensedAllowlist,
 } from "./knowledge-western-ingestion.js";
 
 export interface MergedWesternKnowledgePayload {
@@ -63,6 +64,7 @@ export interface WesternKnowledgeImportRequest {
   versionLabel?: string;
   payload: MergedWesternKnowledgePayload;
   repository: KnowledgeReferenceCatalogRepository;
+  licensedAllowlist?: WesternLicensedAllowlist;
 }
 
 function asTrimmedString(value: unknown): string {
@@ -1272,12 +1274,6 @@ export async function importWesternOfficialIdentity(
 export async function importWesternLicensedKnowledge(
   request: WesternKnowledgeImportRequest,
 ): Promise<StageWesternKnowledgeResult> {
-  const gate = evaluateWesternLicensedImportGate({
-    tenantId: request.tenantId,
-    clinicId: request.clinicId,
-    actorId: request.actorId,
-    payload: request.payload,
-  });
   const failedAudit = (
     code: KnowledgeWesternIngestionFailureCode,
     message: string,
@@ -1302,6 +1298,23 @@ export async function importWesternLicensedKnowledge(
       failureCode: code,
       recordedAt: request.importedAt,
     },
+  });
+  if (!request.licensedAllowlist) {
+    const result = failedAudit(
+      "KNOWLEDGE_LICENSE_PACK_REQUIRED",
+      "许可入口必须注入经校验的允许名单，不得使用领域层硬编码空表。",
+    );
+    if (result.audit.tenantId && result.audit.clinicId) {
+      await request.repository.persistAudit(result.audit);
+    }
+    return result;
+  }
+  const gate = evaluateWesternLicensedImportGate({
+    tenantId: request.tenantId,
+    clinicId: request.clinicId,
+    actorId: request.actorId,
+    payload: request.payload,
+    allowlist: request.licensedAllowlist,
   });
   if (!gate.ok) {
     const result = failedAudit(gate.code, gate.message);

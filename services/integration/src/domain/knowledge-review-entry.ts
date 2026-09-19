@@ -377,11 +377,49 @@ export async function revokeClinicKnowledgeRelease(input: {
       },
     };
   }
+  const existingAudit = (
+    await input.repository.listAudits({
+      tenantId: input.tenantId,
+      clinicId: input.clinicId,
+    })
+  ).find((row) => row.id === input.auditId);
   const release = await input.repository.getRelease({
     tenantId: input.tenantId,
     clinicId: input.clinicId,
     releaseId: input.releaseId,
   });
+  if (existingAudit) {
+    const sameSuccessfulRevoke =
+      existingAudit.eventType === "KNOWLEDGE_RELEASE_REVOKED" &&
+      existingAudit.releaseId === input.releaseId &&
+      existingAudit.actorId === input.actorId &&
+      existingAudit.failureCode === null &&
+      release?.status === "REVOKED" &&
+      release.reviewStatus === "APPROVED";
+    if (sameSuccessfulRevoke && release) {
+      return { ok: true, release, audit: existingAudit };
+    }
+    return {
+      ok: false,
+      code: "KNOWLEDGE_ID_CONFLICT",
+      message: "同一 auditId 已用于不同知识操作，不得改状态或补写审计。",
+      audit: {
+        id: input.auditId,
+        tenantId: input.tenantId,
+        clinicId: input.clinicId,
+        eventType: "KNOWLEDGE_RELEASE_REVOKE_FAILED",
+        releaseId: input.releaseId,
+        actorId: input.actorId,
+        actorRole: input.actorRole,
+        correlationId: input.correlationId,
+        datasetId: existingAudit.datasetId,
+        contentSha256: null,
+        rowCount: 0,
+        failureCode: "KNOWLEDGE_ID_CONFLICT",
+        recordedAt: input.revokedAt,
+      },
+    };
+  }
   if (!release) {
     const result: KnowledgeReviewResult = {
       ok: false,

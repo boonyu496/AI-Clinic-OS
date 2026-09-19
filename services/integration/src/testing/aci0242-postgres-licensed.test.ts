@@ -15,6 +15,7 @@ import { PostgresKnowledgeReferenceCatalogRepository } from "../database/knowled
 import type { AuthenticatedPrincipal } from "../domain/authorization.js";
 import { importWesternLicensedKnowledge } from "../domain/knowledge-western-import-entry.js";
 import {
+  parseWesternLicensedAllowlist,
   westernKnowledgeFixtureImporterRole,
   westernKnowledgeLicensedGeneratedBy,
 } from "../domain/knowledge-western-ingestion.js";
@@ -37,6 +38,19 @@ const REVIEW_AUDIT = "02420000-0242-4242-8242-0000000000c2";
 const PUBLISH_AUDIT = "02420000-0242-4242-8242-0000000000c3";
 const REVOKE_AUDIT = "02420000-0242-4242-8242-0000000000c4";
 
+const emptyOwnerAllowlist = parseWesternLicensedAllowlist({
+  schemaVersion: "wp21-licensed-v1",
+  allowedTenantIds: ["ten_a"],
+  allowedClinicIds: ["cli_a", "cli_b"],
+  allowedActorIds: ["importer@host"],
+  allowedDatasetId: "clinic-licensed-western",
+  licensePack: null,
+  productLinks: [],
+});
+if (!emptyOwnerAllowlist.ok) {
+  throw new Error(emptyOwnerAllowlist.message);
+}
+
 describeWithPostgres(
   "ACI-0242 isolated Postgres licensed path and withdraw",
   () => {
@@ -58,25 +72,25 @@ describeWithPostgres(
       await resetScope();
     });
 
-  async function resetScope() {
-    for (const scope of [
-      { tenantId, clinicId },
-      { tenantId: "ten_a", clinicId: "cli_a" },
-    ]) {
-      await database.query(
-        `DELETE FROM knowledge_reference_drug WHERE tenant_id = $1 AND clinic_id = $2`,
-        [scope.tenantId, scope.clinicId],
-      );
-      await database.query(
-        `DELETE FROM knowledge_ingestion_audit WHERE tenant_id = $1 AND clinic_id = $2`,
-        [scope.tenantId, scope.clinicId],
-      );
-      await database.query(
-        `DELETE FROM knowledge_ingestion_release WHERE tenant_id = $1 AND clinic_id = $2`,
-        [scope.tenantId, scope.clinicId],
-      );
+    async function resetScope() {
+      for (const scope of [
+        { tenantId, clinicId },
+        { tenantId: "ten_a", clinicId: "cli_a" },
+      ]) {
+        await database.query(
+          `DELETE FROM knowledge_reference_drug WHERE tenant_id = $1 AND clinic_id = $2`,
+          [scope.tenantId, scope.clinicId],
+        );
+        await database.query(
+          `DELETE FROM knowledge_ingestion_audit WHERE tenant_id = $1 AND clinic_id = $2`,
+          [scope.tenantId, scope.clinicId],
+        );
+        await database.query(
+          `DELETE FROM knowledge_ingestion_release WHERE tenant_id = $1 AND clinic_id = $2`,
+          [scope.tenantId, scope.clinicId],
+        );
+      }
     }
-  }
 
     function principalFor(
       role: AuthenticatedPrincipal["roleAssignments"][number]["role"],
@@ -97,10 +111,10 @@ describeWithPostgres(
     }
 
     it("fails licensed ingest without an owner pack and withdraws a software probe batch", async () => {
-    const ingest = await importWesternLicensedKnowledge({
-      tenantId: "ten_a",
-      clinicId: "cli_a",
-      actorId: "importer@host",
+      const ingest = await importWesternLicensedKnowledge({
+        tenantId: "ten_a",
+        clinicId: "cli_a",
+        actorId: "importer@host",
         actorRole: westernKnowledgeFixtureImporterRole,
         correlationId: "corr-aci-0242-licensed",
         releaseId: RELEASE_ID,
@@ -126,15 +140,16 @@ describeWithPostgres(
           ],
         },
         repository: catalog,
+        licensedAllowlist: emptyOwnerAllowlist.allowlist,
       });
       expect(ingest).toMatchObject({
         ok: false,
         code: "KNOWLEDGE_LICENSE_PACK_REQUIRED",
       });
-    const releasesAfterIngest = await catalog.listReleases({
-      tenantId: "ten_a",
-      clinicId: "cli_a",
-    });
+      const releasesAfterIngest = await catalog.listReleases({
+        tenantId: "ten_a",
+        clinicId: "cli_a",
+      });
       expect(releasesAfterIngest).toEqual([]);
 
       await catalog.saveStagedRelease({
@@ -226,6 +241,21 @@ describeWithPostgres(
         publishedIdentities.map((row) => row.identity.displayName),
       ).toEqual(["许可路径软件探针"]);
 
+      const conflict = await app.inject({
+        method: "POST",
+        url: `/v1/knowledge/releases/${RELEASE_ID}/revoke`,
+        headers,
+        payload: { auditId: PUBLISH_AUDIT },
+      });
+      expect(conflict.statusCode).toBe(409);
+      expect(conflict.json().error.code).toBe("KNOWLEDGE_ID_CONFLICT");
+      const stillActive = await catalog.getRelease({
+        tenantId,
+        clinicId,
+        releaseId: RELEASE_ID,
+      });
+      expect(stillActive?.status).toBe("ACTIVE");
+
       const revoked = await app.inject({
         method: "POST",
         url: `/v1/knowledge/releases/${RELEASE_ID}/revoke`,
@@ -234,6 +264,14 @@ describeWithPostgres(
       });
       expect(revoked.statusCode).toBe(200);
       expect(revoked.json().data.release.status).toBe("REVOKED");
+      const replay = await app.inject({
+        method: "POST",
+        url: `/v1/knowledge/releases/${RELEASE_ID}/revoke`,
+        headers,
+        payload: { auditId: REVOKE_AUDIT },
+      });
+      expect(replay.statusCode).toBe(200);
+      expect(replay.json().data.release.status).toBe("REVOKED");
       const afterWithdraw = await listPublishedKnowledgeIdentities(catalog, {
         tenantId,
         clinicId,
@@ -241,8 +279,9 @@ describeWithPostgres(
       expect(afterWithdraw).toEqual([]);
       const audits = await catalog.listAudits({ tenantId, clinicId });
       expect(
-        audits.some((row) => row.eventType === "KNOWLEDGE_RELEASE_REVOKED"),
-      ).toBe(true);
+        audits.filter((row) => row.eventType === "KNOWLEDGE_RELEASE_REVOKED"),
+      ).toHaveLength(1);
+      expect(audits.filter((row) => row.id === REVOKE_AUDIT)).toHaveLength(1);
     });
   },
 );

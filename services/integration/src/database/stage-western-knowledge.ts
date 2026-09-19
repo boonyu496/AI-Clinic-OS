@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
 import { Pool } from "pg";
 import {
@@ -12,6 +12,8 @@ import {
 import {
   isKnowledgeCatalogUuid,
   isKnowledgeWriteOutcomeUnknownError,
+  parseWesternLicensedAllowlist,
+  westernKnowledgeLicensedGeneratedBy,
 } from "../domain/knowledge-western-ingestion.js";
 import type { KnowledgeReferenceCatalogRepository } from "../ports/knowledge-reference-catalog-repository.js";
 import { PostgresSqlDatabase } from "./encounter-note-repository.js";
@@ -91,16 +93,19 @@ export async function stageWesternKnowledgeFromCli(
   const readPayload =
     dependencies.readFile ?? ((payloadPath) => readFile(payloadPath, "utf8"));
   let officialPayload = false;
+  let licensedPayload = false;
   try {
     const raw = JSON.parse(await readPayload(args.payload)) as Record<
       string,
       unknown
     >;
-    officialPayload = isOfficialWesternIdentityPayload(
-      parseWesternKnowledgePayload(raw),
-    );
+    const parsed = parseWesternKnowledgePayload(raw);
+    officialPayload = isOfficialWesternIdentityPayload(parsed);
+    licensedPayload =
+      parsed.generatedBy === westernKnowledgeLicensedGeneratedBy;
   } catch {
     officialPayload = false;
+    licensedPayload = false;
   }
   const claimed = {
     ...(args.claimedTenantId ? { claimedTenantId: args.claimedTenantId } : {}),
@@ -129,6 +134,25 @@ export async function stageWesternKnowledgeFromCli(
     );
   }
   try {
+    let licensedAllowlist;
+    if (licensedPayload) {
+      const allowlistPath =
+        env.KNOWLEDGE_WP21_LICENSED_ALLOWLIST_PATH?.trim() ||
+        path.resolve(
+          path.dirname(fileURLToPath(import.meta.url)),
+          "../../../../tools/knowledge-ingestion/fixtures/wp21-licensed-import-allowlist.json",
+        );
+      const parsedAllowlist = parseWesternLicensedAllowlist(
+        JSON.parse(await readFile(allowlistPath, "utf8")) as unknown,
+      );
+      if (!parsedAllowlist.ok) {
+        return {
+          ok: false,
+          message: `${parsedAllowlist.code}: ${parsedAllowlist.message}`,
+        };
+      }
+      licensedAllowlist = parsedAllowlist.allowlist;
+    }
     const result = await importWesternKnowledgeMergedFile({
       tenantId: authority.tenantId,
       clinicId: authority.clinicId,
@@ -141,6 +165,7 @@ export async function stageWesternKnowledgeFromCli(
       payloadPath: args.payload,
       readFile: readPayload,
       repository,
+      ...(licensedAllowlist ? { licensedAllowlist } : {}),
     });
     if (!result.ok) {
       if (result.code === "KNOWLEDGE_WRITE_OUTCOME_UNKNOWN") {

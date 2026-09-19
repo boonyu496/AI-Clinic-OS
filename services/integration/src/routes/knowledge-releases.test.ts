@@ -602,4 +602,59 @@ describe("knowledge release review API", () => {
     });
     expect(nurse.statusCode).toBe(403);
   });
+
+  it("replays the original revoke auditId as 200 and conflicts on a reused key", async () => {
+    const repository = await seededRepo();
+    const revokeAudit = "eeeeeeee-5555-4555-8555-555555555501";
+    const app = buildApp({
+      principalResolver: principal("DOCTOR"),
+      knowledgeReferenceCatalogRepository: repository,
+    });
+    apps.push(app);
+    const reviewed = await app.inject({
+      method: "POST",
+      url: `/v1/knowledge/releases/${RELEASE_ID}/review`,
+      headers,
+      payload: { decision: "APPROVE", auditId: REVIEW_AUDIT },
+    });
+    expect(reviewed.statusCode).toBe(200);
+    const published = await app.inject({
+      method: "POST",
+      url: `/v1/knowledge/releases/${RELEASE_ID}/publish`,
+      headers,
+      payload: { auditId: PUBLISH_AUDIT },
+    });
+    expect(published.statusCode).toBe(200);
+    const conflict = await app.inject({
+      method: "POST",
+      url: `/v1/knowledge/releases/${RELEASE_ID}/revoke`,
+      headers,
+      payload: { auditId: PUBLISH_AUDIT },
+    });
+    expect(conflict.statusCode).toBe(409);
+    expect(conflict.json().error.code).toBe("KNOWLEDGE_ID_CONFLICT");
+    expect(repository.releases[0]?.status).toBe("ACTIVE");
+    const revoked = await app.inject({
+      method: "POST",
+      url: `/v1/knowledge/releases/${RELEASE_ID}/revoke`,
+      headers,
+      payload: { auditId: revokeAudit },
+    });
+    expect(revoked.statusCode).toBe(200);
+    const replay = await app.inject({
+      method: "POST",
+      url: `/v1/knowledge/releases/${RELEASE_ID}/revoke`,
+      headers,
+      payload: { auditId: revokeAudit },
+    });
+    expect(replay.statusCode).toBe(200);
+    expect(replay.json().data.release.status).toBe("REVOKED");
+    expect(
+      repository.audits.filter(
+        (row) =>
+          row.id === revokeAudit &&
+          row.eventType === "KNOWLEDGE_RELEASE_REVOKED",
+      ),
+    ).toHaveLength(1);
+  });
 });
