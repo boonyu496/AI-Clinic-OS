@@ -27,8 +27,11 @@ oauth2:
   responseTypes:
     - code
 enablePasswordDB: true
+# Public PKCE client id. Dex does not interpolate $DEX_OIDC_CLIENT_ID from
+# the process environment; keep this literal in sync with DEX_OIDC_CLIENT_ID
+# in clinical.env.example. Not a secret.
 staticClients:
-  - id: $DEX_OIDC_CLIENT_ID
+  - id: ai-clinic-doctor-web
     name: AI Clinic Doctor Web
     public: true
     redirectURIs:

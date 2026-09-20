@@ -184,7 +184,8 @@ services:
       NODE_EXTRA_CA_CERTS: /etc/ssl/certs/clinic-postgres-ca.crt
       IAM_RUNTIME_MODE: production_verified
       OIDC_ISSUER: ${PROD_OIDC_ISSUER:?PROD_OIDC_ISSUER is required}
-      OIDC_AUDIENCE: ai-clinic-integration
+      # Must match Dex public PKCE client id / Doctor Web client (not Medplum).
+      OIDC_AUDIENCE: ai-clinic-doctor-web
       MFA_ENFORCEMENT_ENABLED: "true"
       MFA_ENCRYPTION_KEY_HEX: ${MFA_ENCRYPTION_KEY_HEX:?MFA_ENCRYPTION_KEY_HEX is required}
       IDENTITY_ONBOARDING_BOOTSTRAP_ENABLED: "false"

@@ -1,6 +1,6 @@
 # 北京双机纯净生产装配物料（ACI-0248 / D-02-B）
 
-状态：`DRAFT / TUNNEL_LISTENER_ENABLED / HOST_KEY_CONSOLE_VERIFIED / FIREWALL_HOST_CLOSED / IMAGE_DIGEST_HOST_PINNED / COMPOSE_STARTED / EMPTY_SITE_CREATED / SELF_HEAL_VERIFIED / GO_LIVE_WITHHELD`
+状态：`DRAFT / TUNNEL_LISTENER_ENABLED / HOST_KEY_CONSOLE_VERIFIED / FIREWALL_HOST_CLOSED / IMAGE_DIGEST_HOST_PINNED / COMPOSE_STARTED / EMPTY_SITE_CREATED / SELF_HEAL_VERIFIED / LOOPBACK_DOCTOR_WEB_SERVED / LOGIN_WALL / GO_LIVE_WITHHELD`
 证据上限：软件物料 `TESTED`；主机侧 Debian 12 重装 + Swap + Docker CE + 单向 8104 持久转发；主机键独立通道已核验；主机 iptables 已收口（公网不放 80/443）；经营机/临床机 Compose 已启动空站点；隧道自愈已由实施者演练并通过非实施者独立实机复核（VR-024808 PASS / AP-024803 ACCEPTED）。**不是** `INTEGRATION-VERIFIED`、**不是** `PRODUCTION-READY`、**不是** T-06 完成。
 
 本目录是 D-02-B 初期过渡的**两套独立 Docker Compose 物料草案**：临床机与经营机。生产域名 `clinic.boonai.cn` 的 DNS 仍锁闭。真实密钥、云主机密码、私钥、员工口令与 TOTP 种子 **MUST NOT** 入库。2026-09-20 所有者已授权防火墙收口、镜像 digest、主机 env 与 Compose。DNS / 80/443 / push 仍未授权。生产 Integration 与 ERPNext/Marley 镜像已在目标角色主机由 production Dockerfile 构建，digest 写入 `/etc/clinic-os/*.env`（未回传仓库）。经营机空站点 `erp.internal` 与临床机 Compose 已启动。DNS / 80/443 / push 仍未授权。

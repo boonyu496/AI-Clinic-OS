@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0249-EXEC-SYNTHETIC-STAFF-TOTP-20260920",
+  "work_item_id": "ACI-0249",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-20T17:37:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "只在主机上建合成员工 + TOTP（口令不得入库）",
+  "recording_clerk": "cursor@host",
+  "scope": "Create one synthetic physician on the Beijing clinical host Dex plus server-side TOTP. Passwords and TOTP seeds stay in a host-only 0600 file and MUST NOT enter git, chat, or evidence bodies.",
+  "authorized_actions": [
+    "Create a host-only Dex staticPasswords entry for physician-01@clinic.local",
+    "Insert tenant-scoped identity_user, membership, DOCTOR role, and PHYSICIAN qualification for issuer https://clinic.boonai.cn/dex",
+    "Enroll and confirm a host-only TOTP secret using MFA_ENCRYPTION_KEY_HEX already on the host",
+    "Write plaintext password and TOTP seed only to /root/aci0249-synthetic-physician-login.txt mode 0600",
+    "Align host Integration OIDC_AUDIENCE to the Doctor Web public client if token verification would otherwise fail closed"
+  ],
+  "not_authorized": [
+    "Do not copy staticPasswords, passwords, or TOTP seeds into the git repository",
+    "Do not change public DNS for clinic.boonai.cn",
+    "Do not open host firewall or cloud security-group 80/443 to the internet",
+    "Do not git push",
+    "Do not import or chart real patients",
+    "Do not create real staff accounts",
+    "Do not disable MFA, clinician confirmation, or tenant isolation",
+    "Do not mark PRODUCTION-READY",
+    "Do not self-accept this high-risk live walkthrough"
+  ],
+  "final_acceptance_gate": "HIGH: implementer self-test then AWAITING_VALIDATION for a non-cursor@host independent review."
+}

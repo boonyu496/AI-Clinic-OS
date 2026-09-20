@@ -1,0 +1,89 @@
+# ACI-0249 loopback-only clinical Nginx for Doctor Web live walkthrough.
+# DRAFT / DNS_WITHHELD / NO_PUBLIC_80_443. Not PRODUCTION-READY.
+# Do not listen on 0.0.0.0:80/443. Public DNS remains withheld.
+# Port 443 is required so Dex issuer https://clinic.boonai.cn/dex and
+# redirect https://clinic.boonai.cn/auth/callback stay exact. TLS files
+# stay on the host secret path; never git.
+# Host-only: docker0 / Compose-bridge :443 may also be bound so Integration
+# can fetch Dex JWKS. That is not a public listener.
+
+server {
+    listen 127.0.0.1:80 default_server;
+    server_name clinic.boonai.cn 127.0.0.1 localhost;
+    return 308 https://$host$request_uri;
+}
+
+server {
+    listen 127.0.0.1:443 ssl default_server;
+    server_name clinic.boonai.cn 127.0.0.1 localhost;
+
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_certificate /etc/clinic-os/loopback-tls/clinic.boonai.cn.crt;
+    ssl_certificate_key /etc/clinic-os/loopback-tls/clinic.boonai.cn.key;
+    ssl_session_cache shared:TLS:10m;
+    ssl_session_timeout 10m;
+    ssl_session_tickets off;
+
+    server_tokens off;
+    client_max_body_size 10m;
+
+    root /opt/clinic-os/current/site;
+    index index.html;
+
+    location /api/ {
+        proxy_pass http://127.0.0.1:3001/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Request-Id $request_id;
+    }
+
+    location /dex/ {
+        proxy_pass http://127.0.0.1:5556/dex/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
+
+# HTTP 8080 exists only so workstation browsers that reject the
+# loopback self-signed certificate can still open the login shell.
+# OIDC issuer/redirect remain https://clinic.boonai.cn; this port is
+# not a production origin and must stay on 127.0.0.1.
+server {
+    listen 127.0.0.1:8080 default_server;
+    server_name 127.0.0.1 localhost;
+
+    server_tokens off;
+    client_max_body_size 10m;
+
+    root /opt/clinic-os/current/site;
+    index index.html;
+
+    location /api/ {
+        proxy_pass http://127.0.0.1:3001/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto http;
+        proxy_set_header X-Request-Id $request_id;
+    }
+
+    location /dex/ {
+        proxy_pass http://127.0.0.1:5556/dex/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto http;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

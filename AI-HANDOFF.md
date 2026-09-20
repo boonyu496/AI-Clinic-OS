@@ -7561,3 +7561,109 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   2. 向项目所有者汇报本地合入已完成；
   3. 下一工作包按路线图由所有者授权领取（如 N3 医生端真实浏览器走查与联调）。
 - 建议技能：Docker Compose 生产编排、治理交接协议。
+
+## 2026-09-20 16:58 GMT+8 — cursor@host — ACI-0249 N3 医生端回环/SSH 真实浏览器走查（LOGIN_WALL / AWAITING_VALIDATION / GO_LIVE_WITHHELD）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-20 16:58 GMT+8。`AWAITING_VALIDATION / LOOPBACK_DOCTOR_WEB_SERVED / LOGIN_WALL / LIVE_IDP_WITHHELD / GO_LIVE_WITHHELD`。未 push、未改 DNS、未开公网 80/443。绝非 `E2E-VERIFIED`，绝非 `PRODUCTION-READY`。
+- 任务目标：按所有者「开启 N3 医生端真实浏览器走查与联调」在北京双机装配上用真实浏览器走医生端，仅回环/SSH 隧道、仅合成数据。
+- 完成结果：
+  1. 登记 ACI-0249 与所有者执行授权；临床机安装 Nginx 后纠偏为仅 `127.0.0.1:80/443/8080`（apt 默认站点曾短暂 `0.0.0.0:80`，已 stop/reload 消除）。
+  2. 回环自签 TLS + Doctor Web 静态站 `index-Cyyl9v7N.js`（OIDC issuer `https://clinic.boonai.cn/dex`，client `ai-clinic-doctor-web`）。
+  3. 工作站 SSH `-L` 443/80/8080；`http://127.0.0.1:8080/` 真实浏览器打开「员工安全登录」。点击「使用员工账号登录」后跳向 `clinic.boonai.cn` 失败关闭（工作站解析到 `198.18.0.64` fake-ip；无管理员 hosts；浏览器拒回环自签证书）。
+  4. `curl --resolve` 可见 Dex “Log in with Email”；未提交口令；无 live 员工。公网 `82.156.85.60:80/443` HTTP 000 timeout。
+- 变更文件：ACI-0249 工单/授权/证据/交接、回环 Nginx 示例、`docs/15`、`docs/23`、路线图、`infra/docker/production/README.md`、本交接。未改产品业务代码。`.env.production.local` 仅本机构建、已 gitignore。
+- 实际检查：`validate:work-items` PASS；`validate:handoffs` PASS；BOM validator PASS；`beijing-dual-host-production-bom.test.ts` 4/4 PASS；临床机 `ss` 仅回环 80/443/8080；公网 curl 000。未跑登录后 P0 就诊、未跑 Playwright 云 E2E。
+- 数据归属/权限/审计/临床安全影响：未改临床/库存/收费规则。未创建 Dex 用户或 TOTP。全程合成。真实患者 FORBIDDEN。
+- 阻塞或剩余风险：无管理员 hosts/证书信任则 OIDC 无法完成；`LIVE_IDP_WITHHELD`；实施者不得自验收。
+- 下一步明确动作：非 `cursor@host` 按独立复核协议实机复核 ACI-0249。未经另授不 push、不改 DNS、不开公网 80/443、不建真实员工。
+- 建议技能：独立复核协议。
+
+## 2026-09-20 17:21 GMT+8 — cursor@host — ACI-0249 主机名联调 https://clinic.boonai.cn（Dex 登录页 / 未改公网 DNS）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-20 17:21 GMT+8。`HOSTNAME_WALKTHROUGH_REACHED_DEX / LIVE_IDP_WITHHELD / AWAITING_VALIDATION / GO_LIVE_WITHHELD`。未改公网 DNS、未开公网 80/443、未 push。绝非 `PRODUCTION-READY`。
+- 任务目标：回答是否必须进入真实 `clinic.boonai.cn` 联调；若需要则按所有者授权执行。
+- 完成结果：OIDC 必须使用该主机名，但不需要公网解析或对互联网开放 80/443。经 SSH 隧道打开 `https://clinic.boonai.cn/`。Dex 原 `$DEX_OIDC_CLIENT_ID` 未展开导致 `Invalid client_id`；已改为字面量 `ai-clinic-doctor-web` 并重启 Dex。现已到达 Dex 邮箱/口令页。未提交口令，无 live 员工。
+- 变更文件：`infra/docker/production/dex.yaml.example`（主机已同步）、授权 JSON、主机名走查证据与截图、工单交接、`docs/15`、本交接。
+- 实际检查：Playwright 地址栏为 `https://clinic.boonai.cn/dex/auth?...client_id=ai-clinic-doctor-web`；BOM 测试 4/4 PASS。公网对照仍 timeout/SSL 失败。
+- 数据归属/权限/审计/临床安全影响：未改临床规则。未创建员工口令或 TOTP。真实患者 FORBIDDEN。
+- 阻塞或剩余风险：`LIVE_IDP_WITHHELD`；Integration `OIDC_AUDIENCE=ai-clinic-integration` 可能与 Doctor Web client 不一致；实施者不得自验收。
+- 下一步明确动作：非 `cursor@host` 独立复核。若要越过 Dex 登录，须另授主机侧合成员工 + TOTP（口令不得入库）。未经另授不 push、不改公网 DNS、不开公网 80/443。
+- 建议技能：独立复核协议。
+
+## 2026-09-20 17:52 GMT+8 — cursor@host — ACI-0249 主机合成医师 + 已确认 TOTP（口令未入库）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-20 17:52 GMT+8。`HOST_SYNTHETIC_PHYSICIAN_PROVISIONED / TOTP_CONFIRMED / AWAITING_VALIDATION / GO_LIVE_WITHHELD`。未 push、未改公网 DNS、未开公网 80/443。绝非 `E2E-VERIFIED`，绝非 `PRODUCTION-READY`。
+- 任务目标：按所有者「只在主机上建合成员工 + TOTP（口令不得入库）」在北京临床机开通合成医师与服务端 TOTP。
+- 完成结果：
+  1. 合成邮箱 `physician-01@clinic.local`；Dex/`identity_user` id `02490000-0000-4000-8000-000000000001`；租户 `CLN-PROD-001` / 诊所 `CLN-MAIN-001`；角色 `DOCTOR`；资格 `PHYSICIAN`；`staff_mfa_totp=CONFIRMED`。
+  2. 明文口令与 TOTP 种子只在 `/root/aci0249-synthetic-physician-login.txt`（0600）。仓库 `dex.yaml.example` 仍无 `staticPasswords`。
+  3. 主机 Compose `OIDC_AUDIENCE` 改为 `ai-clinic-doctor-web`；Nginx 另听 Docker 网桥 `:443`；Integration 容器内 Dex discovery 200。
+- 变更文件：授权 JSON、合成员工证据、ACI-0249 交接与索引、`docs/15`、`docs/23`、路线图、回环 Nginx 示例注释、身份规划状态、本交接。未把口令或 TOTP 种子写入仓库。
+- 实际检查：身份行 count=1；TOTP `CONFIRMED`；Dex discovery OK；Integration JWKS 200；公网 80/443 HTTP 000；`ss` 无 `0.0.0.0:80/443`。未跑登录后浏览器 P0，未跑云 E2E。
+- 数据归属/权限/审计/临床安全影响：未改临床/库存/收费规则。未关闭 MFA。全程合成。真实患者 FORBIDDEN。直连 SQL 开通身份行，未走邀请 API；TOTP 以主机 MFA 密钥封存后标为已确认。
+- 阻塞或剩余风险：未在真实浏览器提交该账号口令/TOTP；仓库 Compose 仍为旧 `OIDC_AUDIENCE`；实施者不得自验收。
+- 下一步明确动作：非 `cursor@host` 独立复核 ACI-0249。未经另授不 push、不改公网 DNS、不开公网 80/443。若继续 N3 登录后走查须另授。
+- 建议技能：独立复核协议。
+
+## 2026-09-20 18:05 GMT+8 — cursor@host — 生产上线助手只读导航（GO_LIVE_WITHHELD / N3）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-20 18:05 GMT+8。`ASSESSMENT / GO_LIVE_WITHHELD`。只读导航，未改业务代码，未部署，未 push，未改 DNS。
+- 任务目标：按生产上线助手回答「我不知道下一步做什么」。
+- 完成结果：N0 已冻结。ACI-0249 为当前 N3 高风险工单，状态 `AWAITING_VALIDATION`，但工作树未提交，HEAD 仍为 `7b42cd04`，没有可复核的 exact SHA。唯一下一步是所有者授权本地 commit ACI-0249（禁止 push），再交非 `cursor@host` 独立复核。
+- 变更文件：本交接、`AI-ONDUTY.md`、临时快照。
+- 实际检查：`git status` 显示 ACI-0249 工单/证据未入库；工单 validation_principal 为 `antigravity@host`。未重跑全量质量门禁。
+- 数据归属/权限/审计/临床安全影响：无。
+- 阻塞或剩余风险：实施者不得自验收；未提交则无法按独立复核协议检出 SHA。
+- 下一步明确动作：所有者授权本地 commit ACI-0249，禁止 push。
+- 建议技能：独立复核协议。
+
+## 2026-09-20 18:20 GMT+8 — antigravity@host — ACI-0249 非实施者独立预审与实机穿透取证（VR-024901 FAIL / REQUEST_CHANGES / UNCOMMITTED_CANDIDATE）
+
+- 执行 AI 身份：`antigravity@host`（独立第三方复核者，非实施者 `cursor@host`）
+- 更新时间与状态：2026-09-20 18:20 GMT+8。`FAIL / REQUEST_CHANGES / AWAITING_VALIDATION / GO_LIVE_WITHHELD`。工作树未提交，未生成 exact Candidate SHA。双机实机穿透取证全绿但前置门禁未满足。未 push、未改生产 DNS、未开 80/443。绝非 `PRODUCTION-READY`。
+- 任务目标：响应项目所有者指令（“独立复核协议审 ACI-0249”），依据《非实施者独立复核操作规范与标准流程》（`INDEPENDENT-REVIEW-PROTOCOL.md`）对 ACI-0249 进行对抗性复核与实机穿透取证。
+- 完成结果：
+  1. 签发独立预审报告：`.agents/work-items/validation-reports/ACI-0249-independent-review-working-tree.json` 与 `.md`（`VR-024901`，判定结论 **FAIL / REQUEST_CHANGES (PRE-FLIGHT / UNCOMMITTED_CANDIDATE)**）；
+  2. 阻断项确认：
+     - **P1-1（协议前置门禁缺失）**：ACI-0249 候选物料保留在工作树中未提交，HEAD 仍为 `7b42cd04`，无 40 位 exact Candidate SHA，正式独立复核不可在隔离环境闭环；
+     - **P1-2（OIDC_AUDIENCE 配置漂移）**：主机 Integration 运行物已使用 `ai-clinic-doctor-web`，而仓库 Compose 模板仍为 `ai-clinic-integration`，须在提交前同步对齐；
+  3. 双机实机穿透取证（PASS）：
+     - 端口隔离：`ss -lntp` 证实 Nginx 仅监听 `127.0.0.1:80/443/8080` 及容器网桥 `172.17.0.1/172.18.0.1:443`，`0.0.0.0:80/443` 完全不存在；工作站探测全部公网端口返回 HTTP 000（DROP）；
+     - 凭据隔离：Git 仓库 `dex.yaml.example` 无 `staticPasswords`，明文口令及 TOTP 种子仅存在于主机 `/root/aci0249-synthetic-physician-login.txt`（0600 root）；
+     - 身份源事实：Postgres `identity_user`（`02490000-0000-4000-8000-000000000001`，ACTIVE）、诊所成员、角色 DOCTOR、资格 PHYSICIAN 及 `staff_mfa_totp`（CONFIRMED）全部实机核验通过；
+     - 容器联通：Integration 容器内经 HTTPS 成功发现 Dex discovery（issuer 匹配）及 JWKS 公钥（count=1）；
+     - 事实源保护：Medplum 患者 5 条全为合成（真实患者数为 0）；经营机 ERP MariaDB 水位（SINV=4, PAY=3, STE=4, Bin=73.0）零漂移；公网 DNS 未解析至双机。
+- 变更文件：`.agents/work-items/validation-reports/ACI-0249-independent-review-working-tree.json`、`.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。未改产品业务代码。
+- 实际检查：
+  - 双机 SSH 实时穿透核验（端口、Nginx 配置、证书权限、Dex 配置、Postgres 身份表、容器内 fetch、MariaDB 水位）；
+  - 本地工作站公网及 DNS 探测（HTTP 000）；
+  - `test:production-platform` 18/18 PASS；
+  - `validate-production-bom.mjs` PASS；
+  - 治理三检（governance / handoffs tasks=122 / work-items）PASS；
+  - `git diff --check` PASS。
+- 数据归属/权限/审计/临床安全影响：Medplum 是临床唯一事实源，ERPNext 是进销存唯一事实源；无任何真实患者数据；主机合成员工严格租户隔离；密码凭据不入库。
+- 阻塞或剩余风险：工作树未提交（无 exact SHA）；无浏览器真实会话登录 E2E（停在 Dex 登录墙）；`LIVE_IDP_WITHHELD`；`GO_LIVE_WITHHELD`。
+- 下一步明确动作：
+  1. 请项目所有者明确授权本地 commit ACI-0249 候选物料（禁止 push）以冻结 exact Candidate SHA；
+  2. 提交前同步修复 `compose.clinical.yml` 中的 `OIDC_AUDIENCE=ai-clinic-doctor-web`；
+  3. 由非实施者在隔离目录检出 exact SHA 完成正式复核（VR-024902 PASS）并移交所有者最终验收。
+- 建议技能：独立复核协议、生产装配。
+
+## 2026-09-20 18:38 GMT+8 — cursor@host — ACI-0249 修复 VR-024901 P1-1/P1-2（本地 commit / 禁止 push）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-20 18:38 GMT+8。`IMPLEMENTED_CANDIDATE / AWAITING_VALIDATION / GO_LIVE_WITHHELD`。已按所有者「复核不通过，请修复」对齐仓库 `OIDC_AUDIENCE` 并本地 commit。未 push、未改 DNS、未开公网 80/443。绝非 `PRODUCTION-READY`。
+- 任务目标：关闭 VR-024901 阻断项 P1-1（exact SHA）与 P1-2（Compose audience 漂移）。
+- 完成结果：
+  1. 仓库 `infra/docker/production/compose.clinical.yml` 的 `OIDC_AUDIENCE` 改为 `ai-clinic-doctor-web`，与主机 Integration 及 Dex/Doctor Web public client 一致。
+  2. ACI-0249 工单、授权、证据、预审报告与相关文档纳入本地 commit，形成可在隔离目录检出的 Candidate SHA。
+- 变更文件：见本提交。未把口令或 TOTP 种子写入仓库。
+- 实际检查：`validate:work-items`、`validate:handoffs`、`validate:agent-governance`、BOM validator、`test:production-platform`；`git diff --check`。未跑登录后浏览器 P0。
+- 数据归属/权限/审计/临床安全影响：未改临床规则，未关闭 MFA。全程合成。真实患者 FORBIDDEN。
+- 阻塞或剩余风险：实施者不得自验收；登录后 P0 未走；`GO_LIVE_WITHHELD`。
+- 下一步明确动作：`antigravity@host` 在隔离目录检出本提交 SHA，出具 VR-024902。未经另授不 push。
+- 建议技能：独立复核协议。

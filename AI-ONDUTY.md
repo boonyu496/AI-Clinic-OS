@@ -2,13 +2,13 @@
 
 - status: FREE
 - principal: none
-- claimed_at: none
-- last_activity_at: 2026-09-20T16:38:00+08:00
+- claimed_at:
+- last_activity_at: 2026-09-20T18:38:00+08:00
 - current_task: none
 - allowed_paths: none
-- initial_sha: 3f3fa00e988eebe67439075383e0d70d77a300ce
-- takeover_note: none
-- result_pointer: AI-HANDOFF.md 2026-09-20 16:38 GMT+8 antigravity@host ACCEPTED / SELF_HEAL_VERIFIED / GO_LIVE_WITHHELD
-- remaining_risks: GO_LIVE_WITHHELD; no DNS/80/443; no push; Marley desk assets unbuilt; 2C4G OOM risk
-- next_action: Owner authorizes next stage (N3 doctor web browser walkthrough or pilot hardening). Do not push, change DNS, or open 80/443 unless separately authorized.
-- next_claimable_task: N3 doctor web live browser walkthrough and trial alignment
+- initial_sha: 7b42cd04e52ca215aed8ab0108b0c8e0965bf44b
+- takeover_note: cursor@host released after VR-024901 P1 remediations. Repo OIDC_AUDIENCE aligned. Local commit only. No push. Not PRODUCTION-READY.
+- result_pointer: AI-HANDOFF.md last record; infra/docker/production/compose.clinical.yml OIDC_AUDIENCE=ai-clinic-doctor-web
+- remaining_risks: GO_LIVE_WITHHELD; browser post-login P0 not walked; implementer must not self-accept
+- next_action: antigravity@host isolates the new exact SHA and issues VR-024902
+- next_claimable_task: Independent review of ACI-0249 exact SHA (not by cursor@host)

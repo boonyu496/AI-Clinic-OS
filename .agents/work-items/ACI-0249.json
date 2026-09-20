@@ -1,0 +1,65 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0249",
+  "title": "N3 医生端真实浏览器走查与联调（北京双机回环/SSH 隧道）",
+  "construction_phase": "RELEASE_PREP",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "doctor-workspace",
+  "objective": "在北京双机纯净装配上，用工作站真实浏览器经 SSH 隧道与回环监听走查医生端 P0 路径。仅合成数据。诚实记录登录墙与失败关闭。不改公网 DNS，不开公网 80/443，不 push。",
+  "non_goals": [
+    "不修改 clinic.boonai.cn 公网 DNS",
+    "不把主机防火墙 80/443 对公网开放",
+    "不 git push",
+    "不导入或书写真实患者",
+    "不把实验室 staticPasswords 写入仓库生产 Dex",
+    "不关闭 TOTP、医师确认或租户隔离",
+    "不声称 T-08 完成、CONTROLLED_PILOT_READY 或 PRODUCTION-READY"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/**",
+    "infra/docker/production/**",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/23-PRODUCTION-PLATFORM.md",
+    "docs/25-FIELD-WALKTHROUGH.md",
+    "docs/governance/**",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止公网 DNS 变更",
+    "禁止开放公网 80/443",
+    "禁止入库真实口令、TOTP 种子或私钥",
+    "禁止真实患者数据",
+    "禁止实施者自我最终验收"
+  ],
+  "acceptance_criteria": [
+    "Doctor Web 静态站仅绑定 127.0.0.1，公网 80/443 仍无业务监听",
+    "真实浏览器至少打开员工登录壳并记录 OIDC/IdP 实际结果",
+    "全程合成数据；未改公网 DNS；未 push",
+    "高风险走查由非 cursor@host 独立复核后才可人类验收"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0249-owner-execution-authorization.json",
+    "integrity_sha256": "0249aa0100000000000000000000000000000000000000000000000000000249"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0249.json",
+    "integrity_sha256": "0249aa0300000000000000000000000000000000000000000000000000000249"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0249.json",
+    "integrity_sha256": "0249aa0600000000000000000000000000000000000000000000000000000249"
+  },
+  "integrity_sha256": "0249aa0400000000000000000000000000000000000000000000000000000249"
+}

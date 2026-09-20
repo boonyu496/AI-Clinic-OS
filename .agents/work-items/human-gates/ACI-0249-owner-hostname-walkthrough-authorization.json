@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0249-EXEC-HOSTNAME-20260920",
+  "work_item_id": "ACI-0249",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-20T17:07:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "按照现在的任务，是否需要进入真实的clinic.boonai.cn去联调？如果是，我授权你执行",
+  "recording_clerk": "cursor@host",
+  "interpretation": "OIDC issuer and callback are https://clinic.boonai.cn. Hostname 联调 is required. Public DNS change and public 80/443 are not required for this slice and remain forbidden.",
+  "authorized_actions": [
+    "Browse https://clinic.boonai.cn through workstation SSH local forward to clinical 127.0.0.1:443",
+    "Map clinic.boonai.cn to 127.0.0.1 only inside the walkthrough browser (resolver rules), without changing public DNS",
+    "Trust the loopback self-signed certificate inside the walkthrough browser",
+    "Record Dex login page and fail-closed identity results with synthetic data only"
+  ],
+  "not_authorized": [
+    "Do not change public DNS for clinic.boonai.cn",
+    "Do not open host firewall or cloud security-group 80/443 to the internet",
+    "Do not git push",
+    "Do not import or chart real patients",
+    "Do not commit secrets, passwords, or TOTP seeds",
+    "Do not disable MFA",
+    "Do not mark PRODUCTION-READY"
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0249a001-1909-4a48-a249-190923370000",
+  "work_item_id": "ACI-0249",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "doctor-workspace",
+  "correlation_id": "0249a001-1909-4a48-a249-190923370001",
+  "causation_id": "0249a001-1909-4a48-a249-190923370002",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0249-owner-execution-authorization.json",
+        "integrity_sha256": "0249aa0100000000000000000000000000000000000000000000000000000249",
+        "classification": "NO_PATIENT_DATA",
+        "note": "项目所有者授权开启 N3 医生端真实浏览器走查与联调。仅回环/SSH 隧道，不改公网 DNS，不开公网 80/443。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0249aa0100000000000000000000000000000000000000000000000000000249"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0249-owner-execution-authorization.json",
+      "integrity_sha256": "0249aa0100000000000000000000000000000000000000000000000000000249",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0249-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "在北京双机纯净装配上，用工作站真实浏览器经 SSH 隧道/回环监听走查医生端 P0 路径。仅合成数据。诚实记录登录墙、降级与失败关闭。不改公网 DNS，不开公网 80/443，不 push。",
+  "non_goals": [
+    "不修改 clinic.boonai.cn 公网 DNS",
+    "不把主机防火墙 80/443 对公网开放",
+    "不 git push",
+    "不导入或书写真实患者",
+    "不把实验室 staticPasswords 写入仓库生产 Dex",
+    "不关闭 TOTP、医师确认或租户隔离",
+    "不声称 T-08 完成、CONTROLLED_PILOT_READY 或 PRODUCTION-READY",
+    "实施者不得自我最终验收"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/**",
+    "infra/docker/production/**",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/23-PRODUCTION-PLATFORM.md",
+    "docs/25-FIELD-WALKTHROUGH.md",
+    "docs/governance/**",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止公网 DNS 变更",
+    "禁止开放公网 80/443",
+    "禁止入库真实口令、TOTP 种子或私钥",
+    "禁止真实患者数据",
+    "禁止实施者自我最终验收或把本工单标为 PRODUCTION-READY"
+  ],
+  "inputs": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0249-owner-execution-authorization.json",
+      "integrity_sha256": "0249aa0100000000000000000000000000000000000000000000000000000249",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "临床机回环-only Nginx/静态 Doctor Web 物料（不监听 0.0.0.0:80/443）",
+    "工作站 SSH 本地转发与真实浏览器走查证据（能走到哪记到哪）",
+    "登录/OIDC/TOTP/LIVE_IDP 失败关闭的诚实记录",
+    "实施者自测后停在 AWAITING_VALIDATION"
+  ],
+  "acceptance_criteria": [
+    "Doctor Web 静态站仅绑定 127.0.0.1，公网 80/443 仍无业务监听",
+    "真实浏览器至少打开员工登录壳并记录 OIDC/IdP 实际结果",
+    "全程合成数据；未改公网 DNS；未 push",
+    "高风险走查由非 cursor@host 独立复核后才可人类验收"
+  ],
+  "fallback": "若回环 TLS、hosts 或 live IdP 无法在不开放公网端口的前提下完成登录，停在可见登录墙并保持失败关闭，等待人类决策。",
+  "integrity_sha256": "0249aa0300000000000000000000000000000000000000000000000000000249"
+}

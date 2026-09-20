@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0249-EXEC-N3-WALKTHROUGH-20260920",
+  "work_item_id": "ACI-0249",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-20T16:43:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "开启 N3 医生端真实浏览器走查与联调（Doctor Web Live Browser Walkthrough）",
+  "recording_clerk": "cursor@host",
+  "scope": "Live Doctor Web browser walkthrough against the Beijing dual-host assembly using workstation SSH tunnels and loopback-only listeners. Synthetic data only.",
+  "authorized_actions": [
+    "Create ACI-0249 controlled work item for N3 Doctor Web live browser walkthrough",
+    "Serve Doctor Web static assets bound only to 127.0.0.1 on the clinical host or workstation",
+    "Open SSH local forwards to clinical 127.0.0.1:3001 and 127.0.0.1:5556",
+    "Exercise the P0 visit path in a real browser with synthetic patients only",
+    "Record login, degraded, and fail-closed evidence honestly"
+  ],
+  "not_authorized": [
+    "Do not change public DNS for clinic.boonai.cn",
+    "Do not open host firewall 80/443 to the internet",
+    "Do not git push",
+    "Do not import or chart real patients",
+    "Do not install Baota",
+    "Do not disable MFA, clinician confirmation, or tenant isolation",
+    "Do not commit secrets, passwords, or TOTP seeds",
+    "Do not mark T-08 complete, CONTROLLED_PILOT_READY, or PRODUCTION-READY",
+    "Do not self-accept this high-risk live walkthrough"
+  ],
+  "final_acceptance_gate": "HIGH: implementer self-test then AWAITING_VALIDATION for a non-cursor@host independent review."
+}

@@ -1,7 +1,9 @@
 # T-01 生产员工身份规划（ACI-0248 / 北京临床机 Dex）
 
-状态：`DRAFT / IDENTITY_PLAN_ONLY / LIVE_IDP_WITHHELD`
+状态：`DRAFT / HOST_SYNTHETIC_PHYSICIAN_PROVISIONED / GO_LIVE_WITHHELD`
 复用 ACI-0198 生产 Dex 模板约束：OIDC Authorization Code + PKCE、HTTPS issuer、服务器校验 TOTP。实验室 `staticPasswords` 与合成医生口令 **不得**拷入本规划。真实邮箱、手机号、口令、TOTP 种子 **MUST NOT** 入库。
+
+2026-09-20 所有者授权后，临床机已开通合成医师 `physician-01@clinic.local` 与已确认 TOTP。明文口令与 TOTP 种子只在主机 `/root/aci0249-synthetic-physician-login.txt`（0600）。仓库 Dex 示例仍无 `staticPasswords`。这不是 live 真实员工，不是浏览器 P0 E2E，不是 `PRODUCTION-READY`。
 
 ## 1. IdP 拓扑
 

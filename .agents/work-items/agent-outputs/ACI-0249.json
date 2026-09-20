@@ -1,0 +1,134 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0249a010-1909-4a48-a249-200000490010",
+  "work_item_id": "ACI-0249",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "doctor-workspace",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0249a001-1909-4a48-a249-190923370001",
+  "causation_id": "0249a001-1909-4a48-a249-190923370000",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0249-owner-execution-authorization.json",
+        "integrity_sha256": "0249aa0100000000000000000000000000000000000000000000000000000249",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized N3 Doctor Web live browser walkthrough via loopback/SSH tunnel only."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0249aa0100000000000000000000000000000000000000000000000000000249"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0249-n3-loopback-walkthrough.md",
+      "integrity_sha256": "0249aa0500000000000000000000000000000000000000000000000000000249",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer live loopback/SSH/browser evidence. Login wall. Not E2E-VERIFIED."
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0249-synthetic-staff-totp.md",
+      "integrity_sha256": "0249aa0700000000000000000000000000000000000000000000000000000249",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Host-only synthetic physician plus confirmed TOTP. No secrets in git."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0249-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0249 provisioned a host-only synthetic physician (physician-01@clinic.local) with confirmed TOTP. Passwords and TOTP seeds stay in /root/aci0249-synthetic-physician-login.txt mode 0600 and are not in git. Dex discovery and Integration JWKS succeed on-host. Browser post-login P0 not walked. Not PRODUCTION-READY.",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0249-n3-loopback-walkthrough.md",
+      "integrity_sha256": "0249aa0500000000000000000000000000000000000000000000000000000249",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0249-synthetic-staff-totp.md",
+      "integrity_sha256": "0249aa0700000000000000000000000000000000000000000000000000000249",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://infra/docker/production/nginx.clinic.boonai.cn.loopback.conf.example",
+      "integrity_sha256": "0249aa0200000000000000000000000000000000000000000000000000000249",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "DoctorWebLoopbackWalkthrough@ACI-0249"
+  ],
+  "risk_and_fallback": "If review finds a public 0.0.0.0:80/443 business listener, a DNS change, committed passwords/TOTP seeds, or a PRODUCTION-READY claim, reject. Browser login after Dex+TOTP was not walked.",
+  "handoff": {
+    "next_agents": ["verification-release"],
+    "acceptance_conditions": [
+      "a non-cursor@host reviewer independently reproduces loopback and docker-bridge binds, public-port absence, host-only synthetic user, and repo Dex without staticPasswords",
+      "reviewer confirms passwords and TOTP seeds are only in the host 0600 file"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not yet issued",
+      "browser post-login P0 walkthrough not yet authorized as completed"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0249-owner-execution-authorization.json",
+        "integrity_sha256": "0249aa0100000000000000000000000000000000000000000000000000000249",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Walkthrough execution only; not public DNS, not public 80/443, not PRODUCTION-READY."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "0249aa0800000000000000000000000000000000000000000000000000000249",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/antigravity-host",
+      "integrity_sha256": "693b9c8f0fe6389dc251fdd04d421b3e69d4fb3f3aa1fe550d3106a01b4801f9",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "f15585ad5c758ecff78e8538b2dd99c1bd4a9d4b4045ce5da1f602b26a79570e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0249aa0600000000000000000000000000000000000000000000000000000249"
+}

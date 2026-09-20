@@ -85,6 +85,12 @@ ssh -i "C:\Users\陈雨\Downloads\os.pem" -p 22 -o IdentitiesOnly=yes root@154.8
 
 2026-09-20 `antigravity@host`：完成自愈演练非实施者独立实机复核（`VR-024808 PASS / AP-024803 ACCEPTED`）。实测验证 `NRestarts=1`，journalctl 记录中断 6 秒内自动拉起，`frappe.ping` 与 Integration `/health/live`、`/health/ready` 恢复 ok；经营机 `sshd` 16h+ 持续运行未受影响；ERP MariaDB 水位（SINV=4, PAY=3, STE=4, Bin=73.0）完全一致零漂移；公网全部端口 HTTP 000。状态正式晋级为 **`SELF_HEAL_VERIFIED`**。生产启用仍保持 `GO_LIVE_WITHHELD`。未改 DNS、未 push、未开 80/443。
 
+2026-09-20 `cursor@host`：所有者授权开启 N3 医生端真实浏览器走查（ACI-0249）。临床机回环 Nginx 绑定 `127.0.0.1:80/443/8080`，静态 Doctor Web `index-Cyyl9v7N.js`；工作站 SSH 隧道打开 `http://127.0.0.1:8080/` 员工登录壳。OIDC 跳转 `https://clinic.boonai.cn/dex` 因无管理员 hosts、DNS 仍 WITHHELD 而失败关闭。Live 员工账号未建。apt 安装 Nginx 时默认站点曾短暂监听 `0.0.0.0:80`，已停掉并纠偏为仅回环。未改 DNS、未 push、未开公网 80/443。**不是** 浏览器 P0 E2E，**不是** `PRODUCTION-READY`。
+
+2026-09-20 `cursor@host`：所有者确认 OIDC 联调须进入主机名 `clinic.boonai.cn`，并授权执行。**未改公网 DNS、未开公网 80/443。** 经 SSH 隧道打开 `https://clinic.boonai.cn/`，修复 Dex static client id 字面量 `ai-clinic-doctor-web` 后到达 Dex 邮箱/口令页。无 live 员工、未提交口令。Integration `OIDC_AUDIENCE` 仍为 `ai-clinic-integration`。不是 `PRODUCTION-READY`。
+
+2026-09-20 `cursor@host`：所有者授权「只在主机上建合成员工 + TOTP（口令不得入库）」。临床机已开通合成医师 `physician-01@clinic.local`（Dex `userID`/`identity_user.id` `02490000-0000-4000-8000-000000000001`），租户 `CLN-PROD-001` / 诊所 `CLN-MAIN-001`，角色 `DOCTOR`，资格 `PHYSICIAN`，`staff_mfa_totp` 为 `CONFIRMED`。明文口令与 TOTP 种子只在 `/root/aci0249-synthetic-physician-login.txt`（0600），未入库、未写入证据正文。主机 Dex 有 `staticPasswords`；仓库 `dex.yaml.example` 仍无。主机 Integration `OIDC_AUDIENCE=ai-clinic-doctor-web`，容器内 `https://clinic.boonai.cn/dex/.well-known/openid-configuration` 返回 200。Nginx 另绑 Docker 网桥 `172.17.0.1:443` 与 `172.18.0.1:443` 供 JWKS，不是 `0.0.0.0`。公网 80/443 仍 HTTP 000。未做登录后浏览器 P0。不是 `PRODUCTION-READY`。
+
 ## 临床机上已部署（ACI-0162，`TESTED`）
 
 源码树：`/opt/clinic-os`（compose：`infra/docker/compose.cloud-test.yml`）。

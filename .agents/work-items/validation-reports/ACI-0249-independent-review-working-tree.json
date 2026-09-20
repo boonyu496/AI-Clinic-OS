@@ -1,0 +1,115 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-024901",
+  "work_item_id": "ACI-0249",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "CLN-PROD-001",
+    "clinic_id": "CLN-MAIN-001"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "LIVE_DUAL_HOST_INDEPENDENT_PREFLIGHT_AND_FORENSIC_REVIEW",
+  "commit_or_tree_ref": "uncommitted-working-tree-on-7b42cd04e52ca215aed8ab0108b0c8e0965bf44b",
+  "parent_commit": "7b42cd04e52ca215aed8ab0108b0c8e0965bf44b",
+  "reviewed_artifacts": [
+    ".agents/work-items/ACI-0249.json",
+    ".agents/work-items/agent-outputs/ACI-0249.json",
+    ".agents/work-items/evidence/ACI-0249-n3-loopback-walkthrough.md",
+    ".agents/work-items/evidence/ACI-0249-hostname-walkthrough.md",
+    ".agents/work-items/evidence/ACI-0249-synthetic-staff-totp.md",
+    ".agents/work-items/handoffs/ACI-0249.md",
+    "infra/docker/production/dex.yaml.example",
+    "infra/docker/production/staff-identity-plan.md",
+    "infra/docker/production/nginx.clinic.boonai.cn.loopback.conf.example"
+  ],
+  "verifications": [
+    {
+      "target": "protocol exact candidate sha gate",
+      "check": "candidate committed as exact SHA for isolated checkout",
+      "expected": "exact 40-character candidate SHA committed, clean worktree",
+      "actual": "candidate changes are uncommitted in the working tree on 7b42cd04",
+      "status": "FAIL"
+    },
+    {
+      "target": "clinical host nginx listening binds",
+      "check": "ports 80, 443, 8080 bound only to loopback and docker bridges",
+      "expected": "127.0.0.1:80/443/8080, 172.17.0.1:443, 172.18.0.1:443; no 0.0.0.0:80/443",
+      "actual": "ss -lntp verified only 127.0.0.1 and 172.17.0.1/172.18.0.1 bound; 0.0.0.0:80/443 completely absent",
+      "status": "PASS"
+    },
+    {
+      "target": "repository secrets gate",
+      "check": "dex.yaml.example and repo files contain no passwords or totp seeds",
+      "expected": "no staticPasswords, no plaintext passwords, no totp seeds in git",
+      "actual": "dex.yaml.example has enablePasswordDB: true, no staticPasswords; secrets check PASS",
+      "status": "PASS"
+    },
+    {
+      "target": "clinical host credential storage",
+      "check": "credentials stored only on host in root 0600 file",
+      "expected": "/root/aci0249-synthetic-physician-login.txt mode 0600 root:root",
+      "actual": "-rw------- 1 root root 542 Sep 20 17:47 /root/aci0249-synthetic-physician-login.txt verified",
+      "status": "PASS"
+    },
+    {
+      "target": "postgres identity domain records",
+      "check": "identity_user, membership, role, qualification, and confirmed TOTP",
+      "expected": "user 02490000-0000-4000-8000-000000000001 ACTIVE, CLN-PROD-001/CLN-MAIN-001, DOCTOR, PHYSICIAN, staff_mfa_totp CONFIRMED",
+      "actual": "all rows independently queried and verified in clinic_integration database; encrypted TOTP confirmed",
+      "status": "PASS"
+    },
+    {
+      "target": "integration container dex discovery over https",
+      "check": "fetch https://clinic.boonai.cn/dex/.well-known/openid-configuration and /keys inside container",
+      "expected": "returns issuer https://clinic.boonai.cn/dex and JWKS keys",
+      "actual": "node inside integration container successfully fetched discovery (issuer match) and JWKS (1 key)",
+      "status": "PASS"
+    },
+    {
+      "target": "clinical and operations host perimeter probes",
+      "check": "all public HTTP/HTTPS ports fail-closed from workstation",
+      "expected": "HTTP 000 on 82.156.85.60:80/443/8080/3001/5556 and 154.8.237.187:80/443/8104/3306",
+      "actual": "all probes returned HTTP 000 (DROP/timeout); Baota absent; DNS does not point to dual hosts",
+      "status": "PASS"
+    },
+    {
+      "target": "clinical medplum patient data boundary",
+      "check": "zero real patient records in medplum database",
+      "expected": "all patients synthetic",
+      "actual": "5 patients total, 5 matching 合成患者-*, 0 non-synthetic",
+      "status": "PASS"
+    },
+    {
+      "target": "operations erpnext database ledger watermarks",
+      "check": "zero drift in sales invoice, payment entry, stock entry, bin qty",
+      "expected": "sinv=4 (ACC-SINV-2026-00004), pay=3, ste=4 (MAT-STE-2026-00004), Bin Stores - CLN=73.0",
+      "actual": "sinv=4, pay=3, ste=4, Bin=73.0 exactly verified in _5097540fc825678b",
+      "status": "PASS"
+    },
+    {
+      "target": "repository compose oidc audience alignment",
+      "check": "compose.clinical.yml OIDC_AUDIENCE matches live host runtime",
+      "expected": "OIDC_AUDIENCE aligned between repo and live host",
+      "actual": "repo compose.clinical.yml still has OIDC_AUDIENCE=ai-clinic-integration while live host has ai-clinic-doctor-web",
+      "status": "FAIL"
+    }
+  ],
+  "overall_status": "FAIL",
+  "conclusion": "FAIL / REQUEST_CHANGES (PRE-FLIGHT / UNCOMMITTED_CANDIDATE)",
+  "evidence_grade": "LIVE_FORENSIC_VERIFIED_BUT_UNCOMMITTED",
+  "remediation_actions": [
+    "P1-1: Project owner authorizes local commit of ACI-0249 candidate files to freeze exact Candidate SHA (strictly without push)",
+    "P1-2: Align compose.clinical.yml in candidate so OIDC_AUDIENCE matches live host runtime (ai-clinic-doctor-web)",
+    "P1-3: Non-implementer antigravity@host isolates exact SHA in clean temp directory, runs full 7-step review suite, and issues formal VR-024902 PASS / AWAITING_HUMAN_GATE"
+  ],
+  "remaining_risks": [
+    "UNCOMMITTED_CANDIDATE",
+    "NO_BROWSER_E2E_LOGIN_OR_P0_VISIT",
+    "LIVE_IDP_WITHHELD",
+    "GO_LIVE_WITHHELD",
+    "NO_PUBLIC_DNS_OR_PORTS_80_443"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "startedAt": "2026-09-20T09:20:21.140Z",
+  "steps": [
+    {
+      "step": "open_origin",
+      "status": 200,
+      "url": "https://clinic.boonai.cn/",
+      "title": "AI Clinic OS"
+    },
+    {
+      "step": "after_oidc_click",
+      "url": "https://clinic.boonai.cn/dex/auth?response_type=code&client_id=ai-clinic-doctor-web&redirect_uri=https%3A%2F%2Fclinic.boonai.cn%2Fauth%2Fcallback&scope=openid+profile+email&state=sM-RetGR2sAPdxi9-QauwKWREQIrce0w&code_challenge=jXSzsFoJNCp7cf5bgfJAPMuX7ei8GR4by3w8d2vYlp4&code_challenge_method=S256",
+      "title": "dex",
+      "bodyText": "Log in to Your Account\nEmail Address\nPassword\nLogin"
+    }
+  ],
+  "finishedAt": "2026-09-20T09:20:28.492Z"
+}
